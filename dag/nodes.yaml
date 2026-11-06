@@ -10202,3 +10202,443 @@ nodes:
     source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) :: ClassicalRH.LeeYang.Brandt167.brandt167_zeros_on_circle @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean; unit34)"
     receipts: []
     blueprint: thm:rh-ruelle-brandt167-brandt167-zeros-on-circle
+  - id: RH_ConnectLeeYang_affine_inverse
+    name: RH.ConnectLeeYang.affine_inverse
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ρ : ℂ) : (1 : ℂ) / 2 + toT ρ * I = ρ`. Route: none; affine inverse for toT written inline.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.affine_inverse @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-affine-inverse
+  - id: RH_ConnectLeeYang_rh_iff_realRooted_approximants
+    name: RH.ConnectLeeYang.rh_iff_realRooted_approximants
+    tier: Theorem
+    statement: >-
+      Lean statement: `: _root_.RiemannHypothesis ↔ ∃ F : ℕ → ℂ → ℂ, (∀ k, Differentiable ℂ (F k)) ∧ (∀ k z, F k z = 0 → z.im = 0) ∧ TendstoLocallyUniformly F xiLine atTop`. Route: real-zero door (equivalence); RH <-> exists real-rooted entire approximants of xiLine.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.rh_iff_realRooted_approximants @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-rh-iff-realrooted-approximants
+  - id: RH_ConnectLeeYang_zeros_on_circle
+    name: RH.ConnectLeeYang.zeros_on_circle
+    tier: Theorem
+    statement: >-
+      Lean statement: `{P : ℂ → ℂ} (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0) (hSI : ∀ z : ℂ, z ≠ 0 → P z = 0 → P ((starRingEnd ℂ z)⁻¹) = 0) {z : ℂ} (hz : P z = 0) : ‖z‖ = 1`. Route: real-zero door (Lee-Yang class); Lee-Yang + self-inversive => zeros on circle.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.zeros_on_circle @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-zeros-on-circle
+  - id: RH_ConnectLeeYang_realZeros_of_leeYang
+    name: RH.ConnectLeeYang.realZeros_of_leeYang
+    tier: Theorem
+    statement: >-
+      Lean statement: `{P : ℂ → ℂ} {c : ℂ} {σ : ℝ} (hσ : 0 < σ) (hc : c ≠ 0) (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0) (hSI : ∀ z : ℂ, z ≠ 0 → P z = 0 → P ((starRingEnd ℂ z)⁻¹) = 0) (t : ℂ) (ht : c * P (Complex.exp (I * (σ : ℂ) * t)) = 0) : t.im = 0`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) and siteProd route; Lee-Yang polynomial in e^{i sigma t} has real zeros.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.realZeros_of_leeYang @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-realzeros-of-leeyang
+  - id: RH_ConnectLeeYang_rh_of_leeYang_approximants
+    name: RH.ConnectLeeYang.rh_of_leeYang_approximants
+    tier: Theorem
+    statement: >-
+      Lean statement: `(P : ℕ → ℂ → ℂ) (hPd : ∀ k, Differentiable ℂ (P k)) (c : ℕ → ℂ) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0) (hLY : ∀ k z, ‖z‖ < 1 → P k z ≠ 0) (hSI : ∀ k z, z ≠ 0 → P k z = 0 → P k ((starRingEnd ℂ z)⁻¹) = 0) (hconv : TendstoLocallyUniformly (fun k t => c k * P k (Complex.exp (I * (σ k : ℂ) * t))) xiLine atTop) : _root_.RiemannHypothesis`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) and siteProd route; DOOR (RH): Lee-Yang approximants P_k(e^{i sigma_k t}) -> xiLine.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.rh_of_leeYang_approximants @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-rh-of-leeyang-approximants
+  - id: RH_ConnectLeeYang_siteProd_differentiable
+    name: RH.ConnectLeeYang.siteProd_differentiable
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ι : Type*} (F : Finset ι) (c : ι → ℝ) : Differentiable ℂ (siteProd F c)`. Route: siteProd route; siteProd entire.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.siteProd_differentiable @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-siteprod-differentiable
+  - id: RH_ConnectLeeYang_siteProd_LY
+    name: RH.ConnectLeeYang.siteProd_LY
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ) (hc : ∀ i ∈ F, c i ^ 2 ≤ 4) (z : ℂ) (hz : ‖z‖ < 1) : siteProd F c z ≠ 0`. Route: siteProd route (uses sealed RH.LeeYangPrimes.prod_sites); siteProd is Lee-Yang on the open disc.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.siteProd_LY @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-siteprod-ly
+  - id: RH_ConnectLeeYang_siteProd_SI
+    name: RH.ConnectLeeYang.siteProd_SI
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ι : Type*} (F : Finset ι) (c : ι → ℝ) (z : ℂ) (hz0 : z ≠ 0) (h : siteProd F c z = 0) : siteProd F c ((starRingEnd ℂ z)⁻¹) = 0`. Route: siteProd route; siteProd self-inversive.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.siteProd_SI @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-siteprod-si
+  - id: RH_ConnectLeeYang_siteProd_realZeros
+    name: RH.ConnectLeeYang.siteProd_realZeros
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ) (hc : ∀ i ∈ F, c i ^ 2 ≤ 4) {σ : ℝ} (hσ : 0 < σ) (t : ℂ) (ht : siteProd F c (Complex.exp (I * (σ : ℂ) * t)) = 0) : t.im = 0`. Route: siteProd route; siteProd(e^{i sigma t}) has real zeros.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.siteProd_realZeros @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-siteprod-realzeros
+  - id: RH_ConnectLeeYang_rh_of_siteProd_approximants
+    name: RH.ConnectLeeYang.rh_of_siteProd_approximants
+    tier: Theorem
+    statement: >-
+      Lean statement: `(F : ℕ → Finset ℕ) (c : ℕ → ℕ → ℝ) (hc : ∀ k, ∀ i ∈ F k, c k i ^ 2 ≤ 4) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (C : ℕ → ℂ) (hC : ∀ k, C k ≠ 0) (hconv : TendstoLocallyUniformly (fun k t => C k * siteProd (F k) (c k) (Complex.exp (I * (σ k : ℂ) * t))) xiLine atTop) : _root_.RiemannHypothesis`. Route: DOOR (RH) sibling of sealed RH.LeeYangHurwitz door, but through the t-plane real-zero door; products of squeezed sites -> xiLine locally uniformly => RH.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.rh_of_siteProd_approximants @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-rh-of-siteprod-approximants
+  - id: RH_ConnectLeeYang_rh_of_realRooted_polynomials
+    name: RH.ConnectLeeYang.rh_of_realRooted_polynomials
+    tier: Theorem
+    statement: >-
+      Lean statement: `(p : ℕ → ℂ[X]) (hroots : ∀ k z, (p k).eval z = 0 → z.im = 0) (hconv : TendstoLocallyUniformly (fun k z => (p k).eval z) xiLine atTop) : _root_.RiemannHypothesis`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); door (RH) for real-rooted polynomials.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.rh_of_realRooted_polynomials @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-rh-of-realrooted-polynomials
+  - id: RH_ConnectLeeYang_rh_of_deBruijn_sequence
+    name: RH.ConnectLeeYang.rh_of_deBruijn_sequence
+    tier: Theorem
+    statement: >-
+      Lean statement: `(H : ℝ → ℂ → ℂ) (t : ℕ → ℝ) (c : ℂ) (hc : c ≠ 0) (hd : ∀ x, Differentiable ℂ (H x)) (hreal : ∀ k z, H (t k) z = 0 → z.im = 0) (hconv : TendstoLocallyUniformly (fun k z => H (t k) z) (fun z => c * xiLine z) atTop) : _root_.RiemannHypothesis`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); door (RH) for de Bruijn-Newman sequence H t_k.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) :: RH.ConnectLeeYang.rh_of_deBruijn_sequence @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-rh-of-debruijn-sequence
+  - id: RH_ConnectRuelle_isingZ_inv
+    name: RH.ConnectRuelle.isingZ_inv
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (hJsymm : ∀ i j, J i j = J j i) (β : ℝ) (z : Fin n → ℂ) (hz : ∀ i, z i ≠ 0) : isingZ n J β z = (∏ i, z i) * isingZ n J β (fun i => (z i)⁻¹)`. Route: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); inversion identity Z(z)=prod z * Z(1/z).
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.isingZ_inv @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-isingz-inv
+  - id: RH_ConnectRuelle_isingZ_ne_zero_of_norm_gt_one
+    name: RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i) (z : Fin n → ℂ) (hz : ∀ i, 1 < ‖z i‖) : isingZ n J β z ≠ 0`. Route: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); Lee-Yang outside the polydisc.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-isingz-ne-zero-of-norm-gt-one
+  - id: RH_ConnectRuelle_norm_wFug
+    name: RH.ConnectRuelle.norm_wFug
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (σ : ℝ) (ω : Fin n → ℝ) (t : ℂ) (i : Fin n) : ‖wFug σ ω t i‖ = Real.exp (-(σ * ω i * t.im))`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); |e^{i sigma w t}| = exp(-sigma w Im t).
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.norm_wFug @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-norm-wfug
+  - id: RH_ConnectRuelle_wZ_zeros_real
+    name: RH.ConnectRuelle.wZ_zeros_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ) (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i) (hσ : 0 < σ) (hω : ∀ i, 0 < ω i) (hc : c ≠ 0) (t : ℂ) (h : wZ n J β σ ω c t = 0) : t.im = 0`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); every zero of centered Ising approximant wZ is real (finite-volume Newman).
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.wZ_zeros_real @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-wz-zeros-real
+  - id: RH_ConnectRuelle_wZ_differentiable
+    name: RH.ConnectRuelle.wZ_differentiable
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ) : Differentiable ℂ (wZ n J β σ ω c)`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); wZ entire.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.wZ_differentiable @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-wz-differentiable
+  - id: RH_ConnectRuelle_wZ_eq_sum
+    name: RH.ConnectRuelle.wZ_eq_sum
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c t : ℂ) : wZ n J β σ ω c t = c * ∑ S : Finset (Fin n), (Real.exp (-2 * β * (S.sum fun i => (Finset.univ \ S).sum fun j => J i j)) : ℂ) * Complex.exp (I * ((σ * (∑ i ∈ S, ω i - (∑ i, ω i) / 2) : ℝ) : ℂ) * t)`. Route: none; wZ is the Fourier transform of a positive atomic measure.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.wZ_eq_sum @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-wz-eq-sum
+  - id: RH_ConnectRuelle_rh_of_leeYang_ising_approximants
+    name: RH.ConnectRuelle.rh_of_leeYang_ising_approximants
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ) (c : ℕ → ℂ) (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i) (hσ : ∀ k, 0 < σ k) (hω : ∀ k i, 0 < ω k i) (hc : ∀ k, c k ≠ 0) (hconv : TendstoLocallyUniformly (fun k t => wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t) xiLine atTop) : _root_.RiemannHypothesis`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); DOOR (RH): Xi is locally uniform limit of centered ferromagnetic Ising partition functions => RH.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.rh_of_leeYang_ising_approximants @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-rh-of-leeyang-ising-approximants
+  - id: RH_ConnectRuelle_rh_of_xiIsLeeYangLimit
+    name: RH.ConnectRuelle.rh_of_xiIsLeeYangLimit
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : XiIsLeeYangLimit) : _root_.RiemannHypothesis`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); DOOR (RH) with hypothesis packaged as XiIsLeeYangLimit.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.rh_of_xiIsLeeYangLimit @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-rh-of-xiisleeyanglimit
+  - id: RH_ConnectRuelle_rh_of_leeYang_ising_diagonal
+    name: RH.ConnectRuelle.rh_of_leeYang_ising_diagonal
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (c : ℕ → ℂ) (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0) (hconv : TendstoLocallyUniformly (fun k t => wZ (n k) (J k) (β k) (σ k) (fun _ => 1) (c k) t) xiLine atTop) : _root_.RiemannHypothesis`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); DOOR (RH), omega=1 diagonal case.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.rh_of_leeYang_ising_diagonal @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-rh-of-leeyang-ising-diagonal
+  - id: RH_ConnectRuelle_exists_ne_zero_of_isOpen
+    name: RH.ConnectRuelle.exists_ne_zero_of_isOpen
+    tier: Theorem
+    statement: >-
+      Lean statement: `{F : ℂ → ℂ} (hF : Differentiable ℂ F) (hne : ∃ w, F w ≠ 0) {U : Set ℂ} (hU : IsOpen U) (hU0 : U.Nonempty) : ∃ z ∈ U, F z ≠ 0`. Route: none; identity theorem helper.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.exists_ne_zero_of_isOpen @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-exists-ne-zero-of-isopen
+  - id: RH_ConnectRuelle_realRooted_limit_realZeros
+    name: RH.ConnectRuelle.realRooted_limit_realZeros
+    tier: Theorem
+    statement: >-
+      Lean statement: `{G : ℕ → ℂ → ℂ} {F : ℂ → ℂ} (hGd : ∀ k, Differentiable ℂ (G k)) (hGreal : ∀ k z, G k z = 0 → z.im = 0) (hconv : TendstoLocallyUniformly G F atTop) (hne : ∃ w, F w ≠ 0) : ∀ z, F z = 0 → z.im = 0`. Route: none; Newman closure: nonzero locally uniform limit of real-rooted entire functions is real-rooted (sealed Hurwitz on two half planes).
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.realRooted_limit_realZeros @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-realrooted-limit-realzeros
+  - id: RH_ConnectRuelle_leeYang_limit_realZeros
+    name: RH.ConnectRuelle.leeYang_limit_realZeros
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ) (c : ℕ → ℂ) (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i) (hσ : ∀ k, 0 < σ k) (hω : ∀ k i, 0 < ω k i) (hc : ∀ k, c k ≠ 0) {F : ℂ → ℂ} (hconv : TendstoLocallyUniformly (fun k t => wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t) F atTop) (hne : ∃ w, F w ≠ 0) : ∀ z, F z = 0 → z.im = 0`. Route: none; closure for wZ limits.
+    source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) :: RH.ConnectRuelle.leeYang_limit_realZeros @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-leeyang-limit-realzeros
+  - id: RH_Ruelle_PrimonFerromagnet_norm_primeFugacity
+    name: RH.Ruelle.PrimonFerromagnet.norm_primeFugacity
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (p : Fin n → ℝ) (s : ℂ) (i : Fin n) (hp : 0 < p i) : ‖primeFugacity p s i‖ = (p i) ^ (1 / 2 - s.re)`. Route: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); |p^(1/2-s)|=p^(1/2-Re s).
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean (whole file; commit 3fa75e06, the primon ferromagnet) :: RHClose.PrimonFerromagnet.norm_primeFugacity @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-ruelle-primonferromagnet-norm-primefugacity
+  - id: RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_half_lt_re
+    name: RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i) (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (hs : 1 / 2 < s.re) : primonZ n J β p s ≠ 0`. Route: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); coupled primon stage zero-free on Re s>1/2 (ruelle_core); the zero-freeness input of rh_of_primon_stages.
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean (whole file; commit 3fa75e06, the primon ferromagnet) :: RHClose.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-ruelle-primonferromagnet-primonz-ne-zero-of-half-lt-re
+  - id: RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_re_lt_half
+    name: RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i) (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (hs : s.re < 1 / 2) : primonZ n J β p s ≠ 0`. Route: none; zero-free on Re s<1/2.
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean (whole file; commit 3fa75e06, the primon ferromagnet) :: RHClose.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-ruelle-primonferromagnet-primonz-ne-zero-of-re-lt-half
+  - id: RH_Ruelle_PrimonFerromagnet_primonZ_zero_re
+    name: RH.Ruelle.PrimonFerromagnet.primonZ_zero_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i) (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (h : primonZ n J β p s = 0) : s.re = 1 / 2`. Route: none; zeros of primonZ lie on Re s=1/2 (critical-line theorem for finite primon ferromagnets).
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean (whole file; commit 3fa75e06, the primon ferromagnet) :: RHClose.PrimonFerromagnet.primonZ_zero_re @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-ruelle-primonferromagnet-primonz-zero-re
+  - id: RH_Ruelle_PrimonFerromagnet_primonZ_zero_coupling
+    name: RH.Ruelle.PrimonFerromagnet.primonZ_zero_coupling
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (β : ℝ) (p : Fin n → ℝ) (s : ℂ) : primonZ n (fun _ _ => 0) β p s = ∏ i, (1 + (p i : ℂ) ^ ((1 / 2 : ℂ) - s))`. Route: none; J=0: primonZ = prod(1+p^(1/2-s)).
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean (whole file; commit 3fa75e06, the primon ferromagnet) :: RHClose.PrimonFerromagnet.primonZ_zero_coupling @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-ruelle-primonferromagnet-primonz-zero-coupling
+  - id: RH_Ruelle_PrimonFerromagnet_free_gas_zero_re_half
+    name: RH.Ruelle.PrimonFerromagnet.free_gas_zero_re_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (h : ∏ i, (1 + (p i : ℂ) ^ ((1 / 2 : ℂ) - s)) = 0) : s.re = 1 / 2`. Route: none; finite free gas zeros on Re s=1/2.
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean (whole file; commit 3fa75e06, the primon ferromagnet) :: RHClose.PrimonFerromagnet.free_gas_zero_re_half @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-ruelle-primonferromagnet-free-gas-zero-re-half
+  - id: RH_ConnectRuelle_primeFugacity_eq_wFug
+    name: RH.ConnectRuelle.primeFugacity_eq_wFug
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) (s : ℂ) : primeFugacity p s = wFug 1 (fun i => Real.log (p i)) (I * (s - 1 / 2))`. Route: none; prime fugacity = t-plane wFug (s-plane/t-plane dictionary).
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean (whole file; commit 3fa75e06, rh_of_primon_stages) :: RH.ConnectRuelle.primeFugacity_eq_wFug @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-primefugacity-eq-wfug
+  - id: RH_ConnectRuelle_primonZ_differentiable
+    name: RH.ConnectRuelle.primonZ_differentiable
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) : Differentiable ℂ (fun s => primonZ n J β p s)`. Route: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); primonZ entire in s.
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean (whole file; commit 3fa75e06, rh_of_primon_stages) :: RH.ConnectRuelle.primonZ_differentiable @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-primonz-differentiable
+  - id: RH_ConnectRuelle_rh_of_primon_stages
+    name: RH.ConnectRuelle.rh_of_primon_stages
+    tier: Theorem
+    statement: >-
+      Lean statement: `(L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0) (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β : ℕ → ℝ) (p : ∀ k, Fin (n k) → ℝ) (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i) (hp : ∀ k i, 1 < p k i) (hconv : TendstoLocallyUniformlyOn (fun k s => primonZ (n k) (J k) (β k) (p k) s) L atTop {s : ℂ | 1 / 2 < s.re}) : _root_.RiemannHypothesis`. Route: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); DOOR (RH): coupled primon stages -> L analytic on Re>1/2, L(2)<>0, L vanishes at zeta zeros => RH.
+    source: "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean (whole file; commit 3fa75e06, rh_of_primon_stages) :: RH.ConnectRuelle.rh_of_primon_stages @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-rh-of-primon-stages
+  - id: RH_ConnectRuelle_B167_eq_brandt167
+    name: RH.ConnectRuelle.B167_eq_brandt167
+    tier: Theorem
+    statement: >-
+      Lean statement: `: B167 = brandt167`. Route: none; identifies thesis B167 with sealed RH.Thesis.Ramanujan167.brandt167 (decide +kernel).
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.B167_eq_brandt167 @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-b167-eq-brandt167
+  - id: RH_ConnectRuelle_B167_apply_eq
+    name: RH.ConnectRuelle.B167_apply_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ i j : Fin 15, B167 i j = brandt167 i j`. Route: none; entrywise form of B167_eq_brandt167.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.B167_apply_eq @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-b167-apply-eq
+  - id: RH_ConnectRuelle_eichler_mass
+    name: RH.ConnectRuelle.eichler_mass
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ i : Fin 15, eichlerWeights i * mass167 i = 6`. Route: none; eichlerWeights i * mass167 i = 6.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.eichler_mass @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-eichler-mass
+  - id: RH_ConnectRuelle_J167_eq_Jsealed
+    name: RH.ConnectRuelle.J167_eq_Jsealed
+    tier: Theorem
+    statement: >-
+      Lean statement: `: J167 = Jsealed`. Route: none; J167 = (brandt167 + transpose)/6.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.J167_eq_Jsealed @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-j167-eq-jsealed
+  - id: RH_ConnectRuelle_Jmass_symm
+    name: RH.ConnectRuelle.Jmass_symm
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ i j, Jmass i j = Jmass j i`. Route: none; coupling hypothesis for the 167 instances.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.Jmass_symm @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-jmass-symm
+  - id: RH_ConnectRuelle_Jmass_nonneg
+    name: RH.ConnectRuelle.Jmass_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ i j, 0 ≤ Jmass i j`. Route: none; coupling hypothesis for the 167 instances.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.Jmass_nonneg @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-jmass-nonneg
+  - id: RH_ConnectRuelle_Jsealed_symm
+    name: RH.ConnectRuelle.Jsealed_symm
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ i j, Jsealed i j = Jsealed j i`. Route: none; coupling hypothesis for the 167 instances.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.Jsealed_symm @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-jsealed-symm
+  - id: RH_ConnectRuelle_Jsealed_nonneg
+    name: RH.ConnectRuelle.Jsealed_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ i j, 0 ≤ Jsealed i j`. Route: none; coupling hypothesis for the 167 instances.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.Jsealed_nonneg @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-jsealed-nonneg
+  - id: RH_ConnectRuelle_ising167_ne_zero
+    name: RH.ConnectRuelle.ising167_ne_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) : isingZ 15 Jmass β z ≠ 0`. Route: none; Lee-Yang for the sealed 167 graph, coupling Jmass.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ising167_ne_zero @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ising167-ne-zero
+  - id: RH_ConnectRuelle_ising167_ne_zero_sealed
+    name: RH.ConnectRuelle.ising167_ne_zero_sealed
+    tier: Theorem
+    statement: >-
+      Lean statement: `(β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) : isingZ 15 Jsealed β z ≠ 0`. Route: none; Lee-Yang for the sealed 167 graph, coupling Jsealed.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ising167_ne_zero_sealed @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ising167-ne-zero-sealed
+  - id: RH_ConnectRuelle_ising167_zeros_on_circle
+    name: RH.ConnectRuelle.ising167_zeros_on_circle
+    tier: Theorem
+    statement: >-
+      Lean statement: `(β : ℝ) (hβ : 0 < β) : ∀ z : ℂ, isingZ_diag 15 Jmass β z = 0 → ‖z‖ = 1`. Route: none; circle theorem for 167 Ising, coupling Jmass.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ising167_zeros_on_circle @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ising167-zeros-on-circle
+  - id: RH_ConnectRuelle_ising167_zeros_on_circle_sealed
+    name: RH.ConnectRuelle.ising167_zeros_on_circle_sealed
+    tier: Theorem
+    statement: >-
+      Lean statement: `(β : ℝ) (hβ : 0 < β) : ∀ z : ℂ, isingZ_diag 15 Jsealed β z = 0 → ‖z‖ = 1`. Route: none; circle theorem for 167 Ising, coupling Jsealed.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ising167_zeros_on_circle_sealed @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ising167-zeros-on-circle-sealed
+  - id: RH_ConnectRuelle_brandt167_two_circle_theorems
+    name: RH.ConnectRuelle.brandt167_two_circle_theorems
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (∀ β : ℝ, 0 < β → ∀ z : ℂ, isingZ_diag 15 Jmass β z = 0 → ‖z‖ = 1) ∧ (∀ (v : Fin 15 → ℝ) (lam : ℝ), brandt167.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v → (fun i => (mass167 i : ℝ)) ⬝ᵥ v = 0 → v ≠ 0 → ∀ u : ℂ, 2 * u ^ 2 - lam * u + 1 = 0 → Complex.normSq u = 1 / 2)`. Route: none; conjunction: Lee-Yang circle (Jmass) and sealed Ihara circle.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.brandt167_two_circle_theorems @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-brandt167-two-circle-theorems
+  - id: RH_ConnectRuelle_ihara_factor_eq_site
+    name: RH.ConnectRuelle.ihara_factor_eq_site
+    tier: Theorem
+    statement: >-
+      Lean statement: `(lam : ℝ) (u : ℂ) : 2 * u ^ 2 - lam * u + 1 = 1 - ((lam / Real.sqrt 2 : ℝ) : ℂ) * (((Real.sqrt 2 : ℝ) : ℂ) * u) + (((Real.sqrt 2 : ℝ) : ℂ) * u) ^ 2`. Route: none; 2u^2-lam u+1 = 1-c w+w^2 with w=sqrt2 u, c=lam/sqrt2: Ihara factor is the sealed LeeYangPrimes.site shape.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ihara_factor_eq_site @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ihara-factor-eq-site
+  - id: RH_ConnectRuelle_ramanujan_iff_site
+    name: RH.ConnectRuelle.ramanujan_iff_site
+    tier: Theorem
+    statement: >-
+      Lean statement: `(lam : ℝ) : lam ^ 2 ≤ 8 ↔ (lam / Real.sqrt 2) ^ 2 ≤ 4`. Route: none; lam^2<=8 iff (lam/sqrt2)^2<=4 (Ramanujan = site hypothesis).
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ramanujan_iff_site @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ramanujan-iff-site
+  - id: RH_ConnectRuelle_ising167_centered_zeros_real
+    name: RH.ConnectRuelle.ising167_centered_zeros_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `(β σ : ℝ) (hβ : 0 < β) (hσ : 0 < σ) (c : ℂ) (hc : c ≠ 0) (t : ℂ) (h : wZ 15 Jmass β σ (fun _ => 1) c t = 0) : t.im = 0`. Route: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants); level-167 centered approximant is real-rooted.
+    source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) :: RH.ConnectRuelle.ising167_centered_zeros_real @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectruelle-ising167-centered-zeros-real
+  - id: RH_ConnectLeeYang_leaf_of_leeYang_stages
+    name: RH.ConnectLeeYang.leaf_of_leeYang_stages
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RH.Hub.Leaf`. Route: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages; DOOR (Leaf) of the Lee-Yang stage door.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.leaf_of_leeYang_stages @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-leaf-of-leeyang-stages
+  - id: RH_ConnectLeeYang_photonFree_of_leeYang_stages
+    name: RH.ConnectLeeYang.photonFree_of_leeYang_stages
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RH.Thesis.PhotonFree.PhotonFreePositivity`. Route: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages; DOOR (PhotonFreePositivity).
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.photonFree_of_leeYang_stages @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-photonfree-of-leeyang-stages
+  - id: RH_ConnectLeeYang_stability_of_leeYang_stages
+    name: RH.ConnectLeeYang.stability_of_leeYang_stages
+    tier: Theorem
+    statement: >-
+      Lean statement: `: StabilityHypothesis`. Route: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages; DOOR (StabilityHypothesis).
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.stability_of_leeYang_stages @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-stability-of-leeyang-stages
+  - id: RH_ConnectLeeYang_widenCore_of_leeYang_stages
+    name: RH.ConnectLeeYang.widenCore_of_leeYang_stages
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g`. Route: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages -> OPEN RH.Stitch.TransferStep.widen_core; discharges the live open input widen_core from the stage hypotheses.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.widenCore_of_leeYang_stages @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-widencore-of-leeyang-stages
+  - id: RH_ConnectLeeYang_L_ne_zero_of_stages
+    name: RH.ConnectLeeYang.L_ne_zero_of_stages
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ s : ℂ, 1 / 2 < s.re → L s ≠ 0`. Route: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages; limit L zero-free on Re>1/2 under stage hypotheses.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.L_ne_zero_of_stages @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-l-ne-zero-of-stages
+  - id: RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
+    name: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔ _root_.RiemannHypothesis`. Route: equivalence of open widen_core with RH; widen_core hypothesis (all n) <-> RH.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-widen-core-iff-riemannhypothesis

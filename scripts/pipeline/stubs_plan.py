@@ -47,6 +47,9 @@ D2B={}
 for b,v in C['external_bundles'].items():
     for m,n in v['decls']: D2B[n]=b
 NODES={v['src']:v for v in C['nodes']}
+IB=C.get('imported_bundles',{})   # unit 35: {source name: bundle} of definitions frozen by an EARLIER unit (sealed bundles), used here through an
+# imported module of that unit (no copy in this unit's sources): a statement that names one imports that bundle
+D2B.update(IB)
 def text(m,f,end):   # declaration text [declStart, end) with qualified references renamed; returns (text, referenced consts)
     b=TXT[m]; s=f['declStart']['offset']; seg=b[s:end]; ed={}; cs=set()
     for r in REFS[m]:
@@ -54,6 +57,7 @@ def text(m,f,end):   # declaration text [declStart, end) with qualified referenc
         if not (s<=a and z<=end): continue
         c=parent(ROWS[m],r['const'])
         if c: cs.add(c)
+        elif r['const'] in IB: cs.add(r['const'])   # unit 35
         t=b[a:z].decode('utf-8'); nt=t if t in NS else nsren(t)   # unit 11: a reference spelled exactly as a renamed namespace is a constant: kept
         if nt!=t: ed[(a-s,z-s)]=nt.encode()
     for (a,z),rp in sorted(ed.items(),reverse=True): seg=seg[:a]+rp+seg[z:]
@@ -66,6 +70,7 @@ def scoped_context(m,upto):   # unit 17: the namespaces and sections still open 
         inc=any(a<=pos<z for a,z in cs); pos+=len(ln)+1
         if inc: cont=False; continue
         tgt=st[-1][2] if st else root
+        if cont=='open' and ln[:1] in (' ','\t') and ln.strip(): tgt[-1]+=' '+' '.join(nsren(x) for x in ln.split()); continue   # unit 35: an `open` continued on indented lines
         if cont and ln[:1] in (' ','\t') and ln.strip(): tgt[-1]+='\n'+ln; continue
         cont=False
         mm=re.match(r'^namespace (\S+)\s*$',ln); ms=re.match(r'^(noncomputable )?section\b',ln)
@@ -76,7 +81,7 @@ def scoped_context(m,upto):   # unit 17: the namespaces and sections still open 
             for _ in range(k):
                 if st: st.pop()
         elif ln.rstrip().endswith(' in'): continue
-        elif ln.startswith('open '): tgt.append('open '+' '.join(nsren(x) for x in ln[5:].split()))
+        elif ln.startswith('open '): tgt.append('open '+' '.join(nsren(x) for x in ln[5:].split())); cont='open'
         elif ln.startswith('variable '): tgt.append(ln.rstrip()); cont=True
         elif ln.startswith('universe '): tgt.append(ln.rstrip())
         elif ln.startswith(('include ','omit ')) and not ln.rstrip().endswith(' in'): tgt.append(ln.rstrip())   # unit 29: a scope-level `include n` keeps a variable in the statements below it
@@ -209,6 +214,11 @@ def wrap_scoped(ns,ctx,body,avail):   # unit 17: one declaration in its own `sec
     nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']; out=[]
     for x in ctx:
         if x.startswith('open '):
+            ex=re.match(r'^open (\S+) (\(.*\))$',x)   # unit 35: `open X (a b)` opens names of X: kept or dropped whole
+            if ex:
+                k=ex.group(1)
+                if not (projns(ns,k) and not any(c in avail for c in cands(ns,k))): out.append(x)
+                continue
             toks=[k for k in x[5:].split() if not (projns(ns,k) and not any(c in avail for c in cands(ns,k)))]
             if toks and toks!=['scoped']: out.append('open '+' '.join(toks))
         else: out.append(x)
@@ -230,6 +240,7 @@ def repo_ns(mods):   # unit 12: the namespaces the imported rh-lean modules decl
 RNS={x for x in repo_ns([d+'.'+f[:-5] for d in ('Definitions','Theorems') for f in sorted(os.listdir(os.path.join(REPO,d))) if f.endswith('.lean')]) if x=='RH' or x.startswith('RH.')}
 # --- bundles
 BNS={}; BREPO={}
+for b in set(IB.values()): BNS[b]=repo_ns(['Definitions.'+b]); BREPO[b]={'Definitions.'+b}   # unit 35: an imported sealed bundle's namespaces
 MORD={c['module']:i for i,c in enumerate(C['modules'])}
 TACTICS=['Mathlib.Tactic.Linarith','Mathlib.Tactic.NormNum','Mathlib.Tactic.Ring','Mathlib.Tactic.Positivity','Mathlib.Tactic.LinearCombination','Mathlib.Tactic.FieldSimp',
     'Mathlib.Tactic.FunProp','Mathlib.Tactic.GCongr','Mathlib.Tactic.Push','Mathlib.Tactic.Set','Mathlib.Tactic.SimpRw','Mathlib.Tactic.Convert','Mathlib.Tactic.ByContra']

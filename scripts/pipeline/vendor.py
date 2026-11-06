@@ -217,6 +217,10 @@ for c in MODS:
     body = scrub_comments(vendor_names(nsren_text('\n'.join(lead + lines[i:]))))
     imps = [re.sub(r'^import Plans\.', 'import Vendor.', x).split(' --')[0].rstrip() for x in imps]
     imps += [f'import Definitions.{b}' for b in sorted(used_bundles)]
+    # unit 35: theorems of an EARLIER unit (config `imported_nodes`, {name: Theorems module}) are used here under their frozen
+    # names (that unit's vendored copies are `_vendored`): import each sealed statement whose last name component the body spells
+    IN = CFG.get('imported_nodes', {})
+    imps += sorted({f'import {mo}' for n, mo in IN.items() if re.search(r"(?<![\w'])" + re.escape(n.rsplit('.', 1)[-1]) + r"(?![\w'])", body)})
     imps += [f'import {m}' for m in (vd or {}).get('imports', [])]
     hdr = (f'-- VENDORED from {c["plan"]}@{c["plan_commit"]} {c["section"]}: the module laid out at Gate A as {M}, minus the\n'
            f'-- declarations frozen in {sorted(bundles.get(M, {}).keys())}, namespaces {NSREN} applied, node theorems renamed `_vendored`.\n'

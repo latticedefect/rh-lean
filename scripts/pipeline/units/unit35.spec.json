@@ -1,0 +1,62 @@
+{
+ "unit": "unit35",
+ "why": "Tom 2026-11-06 (\"why aren't you putting the routes in the dag\"): unit 35 seals the Lee-Yang doors on top of unit 34's Ruelle core (triage dag/triage/B7_ruelle_leeyang.md; sorry-free, pure trio): connect_leeyang/RealZeroDoor (the Lee-Yang / real-zero approximant doors), ruelle/LeeYangFamily (rh_of_leeYang_ising_approximants: xi as a limit of Ising partition functions), ruelle/PrimonFerromagnet and PrimonStages (rh_of_primon_stages, sibling of the sealed riemannHypothesis_of_leeYang_stages), ruelle/Ising167, and connect_leeyang/Composites (the sealed stage door composed with the hub, and widenCore_of_leeYang_stages onto the live widen_core). connect_leeyang/RealZeroDoor is laid out as Plans.Nov01.Ruelle.RealZeroDoor, the module LeeYangFamily imports. Theorems the triage found already sealed (via RH.Thesis.Polya) or copies get no node. XiHub left for later: it defines the same RH.ConnectLeeYang names as RealZeroDoor.",
+ "tom": "Tom 2026-11-06: 'why aren't you putting the routes in the dag'",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "files": [
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "file": "connect_leeyang/RealZeroDoor.lean",
+   "why": "Lee-Yang and real-zero approximant doors"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "file": "ruelle/LeeYangFamily.lean",
+   "why": "xi as a Lee-Yang limit of Ising partition functions"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "file": "ruelle/PrimonFerromagnet.lean",
+   "why": "the primon ferromagnet"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonStages",
+   "file": "ruelle/PrimonStages.lean",
+   "why": "rh_of_primon_stages"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "file": "ruelle/Ising167.lean",
+   "why": "Lee-Yang and Ihara on the 167 graph"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "file": "connect_leeyang/Composites.lean",
+   "why": "the stage door through the hub, and onto widen_core"
+  }
+ ],
+ "namespace_renames": {
+  "ClassicalRH.LeeYang": "RH.Ruelle",
+  "ClassicalRH.BrandtData": "RH.Ruelle.BrandtData",
+  "RHClose.PrimonFerromagnet": "RH.Ruelle.PrimonFerromagnet"
+ },
+ "import_bundles": [
+  "Def_RH_Ruelle_Proof",
+  "Def_RH_Ruelle_NSpinFull",
+  "Def_RH_Ruelle_BrandtData",
+  "Def_RH_Ruelle_Brandt167"
+ ],
+ "extra_build": [
+  "work_unit34/w/build"
+ ],
+ "bundle_prefix": "Def_RH_LeeYangDoors_",
+ "triage": [
+  "dag/triage/B7_ruelle_leeyang.tsv"
+ ],
+ "chapter": "c38_unit35_leeyang_doors",
+ "title": "Unit 35: the Lee--Yang doors (2026-11-06)",
+ "intro": "From intake/raw/plans\\_2026-11-01/ruelle and connect\\_leeyang (Tom: ``why aren't you putting the routes in the dag''). The Lee--Yang and real-zero approximant doors, the Ising and primon-stage doors on unit 34's Ruelle theorem, and their compositions with the hub and the live widening step. Triage: dag/triage/B7\\_ruelle\\_leeyang.md.",
+ "import_units": [
+  "unit34"
+ ]
+}

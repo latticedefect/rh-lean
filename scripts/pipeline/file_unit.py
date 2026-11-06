@@ -32,6 +32,13 @@ def triage():
             if len(c) >= 3 and c[0] != 'file': T[c[1]] = c
     return T
 DROP = tuple(SPEC.get('drop', ['IN_DAG', 'IN_MATHLIB', 'COPY']))
+def imported_bundles():   # spec `import_bundles`: sealed Def bundles of earlier units whose definitions this unit's statements use
+    out = {}
+    for b in SPEC.get('import_bundles', []):
+        h = open(os.path.join(REPO, 'Definitions', b + '.lean'), encoding='utf-8').readline()
+        for n in h.split(' :: ', 1)[1].split(','): out[n.strip()] = b
+    return out
+EXTRA = ':'.join(os.path.join(REPO, d) for d in SPEC.get('extra_build', []))   # spec `extra_build`: earlier units' work builds (their Plans.* oleans)
 def run_rows():
     R = {}
     for f in SPEC['files']:
@@ -71,7 +78,10 @@ def config(bundle):
            'source_env': "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
            'scoped_context': True, 'modules': mods, 'namespace_renames': SPEC.get('namespace_renames', {}),
            'external_bundles': {b: {'decls': d, 'why': f"the definitions (and the lemmas their values use) that the {U} node statements of {d[0][0].split('.')[-1]}.lean need; frozen with this unit"} for b, d in bundles.items()},
-           'open_statements': {}, 'extra_imports': {}, 'mathlib_renames': {}, 'proof_patches': {}, 'nodes': nodes}
+           'open_statements': {}, 'extra_imports': {}, 'mathlib_renames': {}, 'proof_patches': {}, 'nodes': nodes,
+           'imported_bundles': imported_bundles(),
+           'imported_nodes': {n['rh']: 'Theorems.Thm_' + n['rh'].replace('.', '_') for u in SPEC.get('import_units', [])
+                              for n in json.load(open(os.path.join(REPO, 'scripts/pipeline/units', u + '.json')))['nodes']}}
     json.dump(cfg, open(CFGP, 'w'), indent=1, ensure_ascii=False)
     return cfg, dropped
 def layout(cfg):
@@ -82,7 +92,9 @@ def layout(cfg):
 LEAN = lambda: sh('lake', 'env', 'which', 'lean').strip()
 BASE = lambda: sh('lake', 'env', 'printenv', 'LEAN_PATH').strip()
 def compile_all(cfg):
-    lean, base = LEAN(), BASE(); env = dict(os.environ, LEAN_PATH=f'{W}/build:{base}'); os.makedirs(f'{W}/log', exist_ok=True)
+    for d in SPEC.get('extra_build', []):   # Lean resolves a module prefix in the first search-path root that has it: copy, do not chain
+        os.makedirs(f'{W}/build', exist_ok=True); subprocess.run(['cp', '-Rn', os.path.join(REPO, d) + '/.', f'{W}/build/'], check=True)
+    lean, base = LEAN(), BASE(); env = dict(os.environ, LEAN_PATH=f'{W}/build:' + (EXTRA + ':' if EXTRA else '') + base); os.makedirs(f'{W}/log', exist_ok=True)
     for c in cfg['modules']:
         p = c['module'].replace('.', '/'); os.makedirs(os.path.dirname(f'{W}/build/{p}'), exist_ok=True)
         r = subprocess.run([lean, '-DautoImplicit=false', '-R', f'{W}/src', '-o', f'{W}/build/{p}.olean', '-i', f'{W}/build/{p}.ilean', f'{W}/src/{p}.lean'],
@@ -91,7 +103,7 @@ def compile_all(cfg):
         errs = (r.stdout + r.stderr).count('error:'); print(f"{c['module']}: exit {r.returncode}, errors {errs}")
         if r.returncode: sys.exit(f'compile failed: {W}/log/{c["module"]}.txt')
 def stage_all(cfg):
-    lean, base = LEAN(), BASE(); env = dict(os.environ, LEAN_PATH=f'{W}/build:{base}')
+    lean, base = LEAN(), BASE(); env = dict(os.environ, LEAN_PATH=f'{W}/build:' + (EXTRA + ':' if EXTRA else '') + base)
     tm = open(os.path.join(REPO, 'work_unit33/w/used_mods.tmpl.lean'), encoding='utf-8').read()
     for c in cfg['modules']:
         m = c['module']; d = f'{W}/run/{m}'; os.makedirs(d, exist_ok=True); p = m.replace('.', '/')
@@ -111,9 +123,10 @@ def closure(cfg):
     for c in cfg['modules']:
         for l in open(f"{W}/run/{c['module']}/decl_graph.jsonl"):
             if l.strip(): r = json.loads(l); R[r['userName']] = r
-    def par(x):
+    own = {c['module'] for c in cfg['modules']}
+    def par(x):   # a declaration of an earlier unit's module (imported Plans.*) is sealed already: the closure stops there
         while x in R and R[x]['startLine'] <= 0 and '.' in x: x = x.rsplit('.', 1)[0]
-        return x if x in R and R[x]['startLine'] > 0 else None
+        return x if x in R and R[x]['startLine'] > 0 and R[x]['module'] in own else None
     seen = set()
     for n in cfg['nodes']:
         todo = [par(d) for d in R[n['src']]['typeDeps']]

@@ -1,0 +1,472 @@
+{
+ "unit": "unit35",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-06 (\"why aren't you putting the routes in the dag\"): unit 35 seals the Lee-Yang doors on top of unit 34's Ruelle core (triage dag/triage/B7_ruelle_leeyang.md; sorry-free, pure trio): connect_leeyang/RealZeroDoor (the Lee-Yang / real-zero approximant doors), ruelle/LeeYangFamily (rh_of_leeYang_ising_approximants: xi as a limit of Ising partition functions), ruelle/PrimonFerromagnet and PrimonStages (rh_of_primon_stages, sibling of the sealed riemannHypothesis_of_leeYang_stages), ruelle/Ising167, and connect_leeyang/Composites (the sealed stage door composed with the hub, and widenCore_of_leeYang_stages onto the live widen_core). connect_leeyang/RealZeroDoor is laid out as Plans.Nov01.Ruelle.RealZeroDoor, the module LeeYangFamily imports. Theorems the triage found already sealed (via RH.Thesis.Polya) or copies get no node. XiHub left for later: it defines the same RH.ConnectLeeYang names as RealZeroDoor.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "file": "connect_leeyang/RealZeroDoor.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "file": "ruelle/LeeYangFamily.lean",
+   "plan": "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "file": "ruelle/PrimonFerromagnet.lean",
+   "plan": "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, the primon ferromagnet)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonStages",
+   "file": "ruelle/PrimonStages.lean",
+   "plan": "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, rh_of_primon_stages)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "file": "ruelle/Ising167.lean",
+   "plan": "intake/raw/plans_2026-11-01/ruelle/Ising167.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "file": "connect_leeyang/Composites.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "ClassicalRH.LeeYang": "RH.Ruelle",
+  "ClassicalRH.BrandtData": "RH.Ruelle.BrandtData",
+  "RHClose.PrimonFerromagnet": "RH.Ruelle.PrimonFerromagnet"
+ },
+ "external_bundles": {
+  "Def_RH_LeeYangDoors_RealZeroDoor": {
+   "decls": [
+    [
+     "Plans.Nov01.Ruelle.RealZeroDoor",
+     "RH.ConnectLeeYang.xiLine"
+    ],
+    [
+     "Plans.Nov01.Ruelle.RealZeroDoor",
+     "RH.ConnectLeeYang.toT"
+    ],
+    [
+     "Plans.Nov01.Ruelle.RealZeroDoor",
+     "RH.ConnectLeeYang.siteProd"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit35 node statements of RealZeroDoor.lean need; frozen with this unit"
+  },
+  "Def_RH_LeeYangDoors_LeeYangFamily": {
+   "decls": [
+    [
+     "Plans.Nov01.Ruelle.LeeYangFamily",
+     "RH.ConnectRuelle.wFug"
+    ],
+    [
+     "Plans.Nov01.Ruelle.LeeYangFamily",
+     "RH.ConnectRuelle.wZ"
+    ],
+    [
+     "Plans.Nov01.Ruelle.LeeYangFamily",
+     "RH.ConnectRuelle.XiIsLeeYangLimit"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit35 node statements of LeeYangFamily.lean need; frozen with this unit"
+  },
+  "Def_RH_LeeYangDoors_PrimonFerromagnet": {
+   "decls": [
+    [
+     "Plans.Nov01.Ruelle.PrimonFerromagnet",
+     "RHClose.PrimonFerromagnet.primeFugacity"
+    ],
+    [
+     "Plans.Nov01.Ruelle.PrimonFerromagnet",
+     "RHClose.PrimonFerromagnet.primonZ"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit35 node statements of PrimonFerromagnet.lean need; frozen with this unit"
+  },
+  "Def_RH_LeeYangDoors_Ising167": {
+   "decls": [
+    [
+     "Plans.Nov01.Ruelle.Ising167",
+     "RH.ConnectRuelle.Jsealed"
+    ],
+    [
+     "Plans.Nov01.Ruelle.Ising167",
+     "RH.ConnectRuelle.Jmass"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit35 node statements of Ising167.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.affine_inverse",
+   "rh": "RH.ConnectLeeYang.affine_inverse"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.rh_iff_realRooted_approximants",
+   "rh": "RH.ConnectLeeYang.rh_iff_realRooted_approximants"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.zeros_on_circle",
+   "rh": "RH.ConnectLeeYang.zeros_on_circle"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.realZeros_of_leeYang",
+   "rh": "RH.ConnectLeeYang.realZeros_of_leeYang"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.rh_of_leeYang_approximants",
+   "rh": "RH.ConnectLeeYang.rh_of_leeYang_approximants"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.siteProd_differentiable",
+   "rh": "RH.ConnectLeeYang.siteProd_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.siteProd_LY",
+   "rh": "RH.ConnectLeeYang.siteProd_LY"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.siteProd_SI",
+   "rh": "RH.ConnectLeeYang.siteProd_SI"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.siteProd_realZeros",
+   "rh": "RH.ConnectLeeYang.siteProd_realZeros"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.rh_of_siteProd_approximants",
+   "rh": "RH.ConnectLeeYang.rh_of_siteProd_approximants"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.rh_of_realRooted_polynomials",
+   "rh": "RH.ConnectLeeYang.rh_of_realRooted_polynomials"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.RealZeroDoor",
+   "src": "RH.ConnectLeeYang.rh_of_deBruijn_sequence",
+   "rh": "RH.ConnectLeeYang.rh_of_deBruijn_sequence"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.isingZ_inv",
+   "rh": "RH.ConnectRuelle.isingZ_inv"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one",
+   "rh": "RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.norm_wFug",
+   "rh": "RH.ConnectRuelle.norm_wFug"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.wZ_zeros_real",
+   "rh": "RH.ConnectRuelle.wZ_zeros_real"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.wZ_differentiable",
+   "rh": "RH.ConnectRuelle.wZ_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.wZ_eq_sum",
+   "rh": "RH.ConnectRuelle.wZ_eq_sum"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.rh_of_leeYang_ising_approximants",
+   "rh": "RH.ConnectRuelle.rh_of_leeYang_ising_approximants"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.rh_of_xiIsLeeYangLimit",
+   "rh": "RH.ConnectRuelle.rh_of_xiIsLeeYangLimit"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.rh_of_leeYang_ising_diagonal",
+   "rh": "RH.ConnectRuelle.rh_of_leeYang_ising_diagonal"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.exists_ne_zero_of_isOpen",
+   "rh": "RH.ConnectRuelle.exists_ne_zero_of_isOpen"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.realRooted_limit_realZeros",
+   "rh": "RH.ConnectRuelle.realRooted_limit_realZeros"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.LeeYangFamily",
+   "src": "RH.ConnectRuelle.leeYang_limit_realZeros",
+   "rh": "RH.ConnectRuelle.leeYang_limit_realZeros"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "src": "RHClose.PrimonFerromagnet.norm_primeFugacity",
+   "rh": "RH.Ruelle.PrimonFerromagnet.norm_primeFugacity"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "src": "RHClose.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re",
+   "rh": "RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "src": "RHClose.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half",
+   "rh": "RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "src": "RHClose.PrimonFerromagnet.primonZ_zero_re",
+   "rh": "RH.Ruelle.PrimonFerromagnet.primonZ_zero_re"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "src": "RHClose.PrimonFerromagnet.primonZ_zero_coupling",
+   "rh": "RH.Ruelle.PrimonFerromagnet.primonZ_zero_coupling"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonFerromagnet",
+   "src": "RHClose.PrimonFerromagnet.free_gas_zero_re_half",
+   "rh": "RH.Ruelle.PrimonFerromagnet.free_gas_zero_re_half"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonStages",
+   "src": "RH.ConnectRuelle.primeFugacity_eq_wFug",
+   "rh": "RH.ConnectRuelle.primeFugacity_eq_wFug"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonStages",
+   "src": "RH.ConnectRuelle.primonZ_differentiable",
+   "rh": "RH.ConnectRuelle.primonZ_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.PrimonStages",
+   "src": "RH.ConnectRuelle.rh_of_primon_stages",
+   "rh": "RH.ConnectRuelle.rh_of_primon_stages"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.B167_eq_brandt167",
+   "rh": "RH.ConnectRuelle.B167_eq_brandt167"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.B167_apply_eq",
+   "rh": "RH.ConnectRuelle.B167_apply_eq"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.eichler_mass",
+   "rh": "RH.ConnectRuelle.eichler_mass"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.J167_eq_Jsealed",
+   "rh": "RH.ConnectRuelle.J167_eq_Jsealed"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.Jmass_symm",
+   "rh": "RH.ConnectRuelle.Jmass_symm"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.Jmass_nonneg",
+   "rh": "RH.ConnectRuelle.Jmass_nonneg"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.Jsealed_symm",
+   "rh": "RH.ConnectRuelle.Jsealed_symm"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.Jsealed_nonneg",
+   "rh": "RH.ConnectRuelle.Jsealed_nonneg"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ising167_ne_zero",
+   "rh": "RH.ConnectRuelle.ising167_ne_zero"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ising167_ne_zero_sealed",
+   "rh": "RH.ConnectRuelle.ising167_ne_zero_sealed"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ising167_zeros_on_circle",
+   "rh": "RH.ConnectRuelle.ising167_zeros_on_circle"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ising167_zeros_on_circle_sealed",
+   "rh": "RH.ConnectRuelle.ising167_zeros_on_circle_sealed"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.brandt167_two_circle_theorems",
+   "rh": "RH.ConnectRuelle.brandt167_two_circle_theorems"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ihara_factor_eq_site",
+   "rh": "RH.ConnectRuelle.ihara_factor_eq_site"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ramanujan_iff_site",
+   "rh": "RH.ConnectRuelle.ramanujan_iff_site"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Ising167",
+   "src": "RH.ConnectRuelle.ising167_centered_zeros_real",
+   "rh": "RH.ConnectRuelle.ising167_centered_zeros_real"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "src": "RH.ConnectLeeYang.leaf_of_leeYang_stages",
+   "rh": "RH.ConnectLeeYang.leaf_of_leeYang_stages"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "src": "RH.ConnectLeeYang.photonFree_of_leeYang_stages",
+   "rh": "RH.ConnectLeeYang.photonFree_of_leeYang_stages"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "src": "RH.ConnectLeeYang.stability_of_leeYang_stages",
+   "rh": "RH.ConnectLeeYang.stability_of_leeYang_stages"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "src": "RH.ConnectLeeYang.widenCore_of_leeYang_stages",
+   "rh": "RH.ConnectLeeYang.widenCore_of_leeYang_stages"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "src": "RH.ConnectLeeYang.L_ne_zero_of_stages",
+   "rh": "RH.ConnectLeeYang.L_ne_zero_of_stages"
+  },
+  {
+   "module": "Plans.Nov01.ConnectLeeYang.Composites",
+   "src": "RH.ConnectLeeYang.widen_core_iff_riemannHypothesis",
+   "rh": "RH.ConnectLeeYang.widen_core_iff_riemannHypothesis"
+  }
+ ],
+ "imported_bundles": {
+  "ClassicalRH.LeeYang.Proof.conj": "Def_RH_Ruelle_Proof",
+  "ClassicalRH.LeeYang.Proof.uncoupled_partition": "Def_RH_Ruelle_Proof",
+  "ClassicalRH.LeeYang.NSpinFull.isingZ": "Def_RH_Ruelle_NSpinFull",
+  "ClassicalRH.LeeYang.NSpinFull.isingWeight": "Def_RH_Ruelle_NSpinFull",
+  "ClassicalRH.LeeYang.NSpinFull.updateEdge": "Def_RH_Ruelle_NSpinFull",
+  "ClassicalRH.BrandtData.B167": "Def_RH_Ruelle_BrandtData",
+  "ClassicalRH.BrandtData.orbitA_kernel": "Def_RH_Ruelle_BrandtData",
+  "ClassicalRH.BrandtData.eichlerWeights": "Def_RH_Ruelle_BrandtData",
+  "ClassicalRH.BrandtData.D167": "Def_RH_Ruelle_BrandtData",
+  "ClassicalRH.LeeYang.Brandt167.J167": "Def_RH_Ruelle_Brandt167",
+  "ClassicalRH.LeeYang.Brandt167.isingZ_diag": "Def_RH_Ruelle_Brandt167",
+  "ClassicalRH.LeeYang.Brandt167.isingWeight": "Def_RH_Ruelle_Brandt167"
+ },
+ "imported_nodes": {
+  "RH.Ruelle.Proof.base_case_nonvanishing": "Theorems.Thm_RH_Ruelle_Proof_base_case_nonvanishing",
+  "RH.Ruelle.Proof.no_zeros_outside_of_no_zeros_inside": "Theorems.Thm_RH_Ruelle_Proof_no_zeros_outside_of_no_zeros_inside",
+  "RH.Ruelle.Proof.zeros_on_unit_circle": "Theorems.Thm_RH_Ruelle_Proof_zeros_on_unit_circle",
+  "RH.Ruelle.Proof.blaschke_norm_eq_on_circle": "Theorems.Thm_RH_Ruelle_Proof_blaschke_norm_eq_on_circle",
+  "RH.Ruelle.Proof.normSq_le_one_of_norm_le_one": "Theorems.Thm_RH_Ruelle_Proof_normSq_le_one_of_norm_le_one",
+  "RH.Ruelle.Proof.lee_yang_two_spins": "Theorems.Thm_RH_Ruelle_Proof_lee_yang_two_spins",
+  "RH.Ruelle.Proof.lee_yang_circle_two_spins": "Theorems.Thm_RH_Ruelle_Proof_lee_yang_circle_two_spins",
+  "RH.Ruelle.Proof.norm_mul_lt_one": "Theorems.Thm_RH_Ruelle_Proof_norm_mul_lt_one",
+  "RH.Ruelle.Proof.blaschke_real": "Theorems.Thm_RH_Ruelle_Proof_blaschke_real",
+  "RH.Ruelle.Proof.lee_yang_three_spins_real": "Theorems.Thm_RH_Ruelle_Proof_lee_yang_three_spins_real",
+  "RH.Ruelle.Proof.uncoupled_nonvanishing": "Theorems.Thm_RH_Ruelle_Proof_uncoupled_nonvanishing",
+  "RH.Ruelle.Full.single_edge_nonvanishing": "Theorems.Thm_RH_Ruelle_Full_single_edge_nonvanishing",
+  "RH.Ruelle.Full.uncoupled_base": "Theorems.Thm_RH_Ruelle_Full_uncoupled_base",
+  "RH.Ruelle.Full.brandt_ising_nonvanishing_real": "Theorems.Thm_RH_Ruelle_Full_brandt_ising_nonvanishing_real",
+  "RH.Ruelle.AsanoLemma.exists_unit_aligning": "Theorems.Thm_RH_Ruelle_AsanoLemma_exists_unit_aligning",
+  "RH.Ruelle.AsanoLemma.asano_general": "Theorems.Thm_RH_Ruelle_AsanoLemma_asano_general",
+  "RH.Ruelle.AsanoLemma.biaffine_split": "Theorems.Thm_RH_Ruelle_AsanoLemma_biaffine_split",
+  "RH.Ruelle.NSpinFull.ising_weight_pos": "Theorems.Thm_RH_Ruelle_NSpinFull_ising_weight_pos",
+  "RH.Ruelle.NSpinFull.ising_weight_le_one": "Theorems.Thm_RH_Ruelle_NSpinFull_ising_weight_le_one",
+  "RH.Ruelle.NSpinFull.ising_weight_empty": "Theorems.Thm_RH_Ruelle_NSpinFull_ising_weight_empty",
+  "RH.Ruelle.NSpinFull.isingZ_zero": "Theorems.Thm_RH_Ruelle_NSpinFull_isingZ_zero",
+  "RH.Ruelle.NSpinFull.isingZ_eq_sum": "Theorems.Thm_RH_Ruelle_NSpinFull_isingZ_eq_sum",
+  "RH.Ruelle.NSpinFull.updateEdge_symm": "Theorems.Thm_RH_Ruelle_NSpinFull_updateEdge_symm",
+  "RH.Ruelle.NSpinFull.updateEdge_nonneg": "Theorems.Thm_RH_Ruelle_NSpinFull_updateEdge_nonneg",
+  "RH.Ruelle.NSpinFull.updateEdge_comm": "Theorems.Thm_RH_Ruelle_NSpinFull_updateEdge_comm",
+  "RH.Ruelle.NSpinFull.updateEdge_updateEdge_cancel": "Theorems.Thm_RH_Ruelle_NSpinFull_updateEdge_updateEdge_cancel",
+  "RH.Ruelle.NSpinFull.isingWeight_updateEdge_ne": "Theorems.Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_ne",
+  "RH.Ruelle.NSpinFull.isingWeight_updateEdge_ij": "Theorems.Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_ij",
+  "RH.Ruelle.NSpinFull.isingWeight_updateEdge_io": "Theorems.Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_io",
+  "RH.Ruelle.NSpinFull.isingWeight_updateEdge_oj": "Theorems.Thm_RH_Ruelle_NSpinFull_isingWeight_updateEdge_oj",
+  "RH.Ruelle.NSpinFull.edge_step": "Theorems.Thm_RH_Ruelle_NSpinFull_edge_step",
+  "RH.Ruelle.NSpinFull.ruelle_core_aux": "Theorems.Thm_RH_Ruelle_NSpinFull_ruelle_core_aux",
+  "RH.Ruelle.NSpinFull.ruelle_core": "Theorems.Thm_RH_Ruelle_NSpinFull_ruelle_core",
+  "RH.Ruelle.NSpinFull.ruelle_asano_factorization": "Theorems.Thm_RH_Ruelle_NSpinFull_ruelle_asano_factorization",
+  "RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic": "Theorems.Thm_RH_Ruelle_NSpinFull_lee_yang_n_spin_ferromagnetic",
+  "RH.Ruelle.NSpinFull.lee_yang_at_level_167": "Theorems.Thm_RH_Ruelle_NSpinFull_lee_yang_at_level_167",
+  "RH.Ruelle.BrandtData.B167_threeRegular": "Theorems.Thm_RH_Ruelle_BrandtData_B167_threeRegular",
+  "RH.Ruelle.BrandtData.orbitA_kernel_ne_zero": "Theorems.Thm_RH_Ruelle_BrandtData_orbitA_kernel_ne_zero",
+  "RH.Ruelle.BrandtData.orbitA_divisibility": "Theorems.Thm_RH_Ruelle_BrandtData_orbitA_divisibility",
+  "RH.Ruelle.BrandtData.B167_eichler_relation": "Theorems.Thm_RH_Ruelle_BrandtData_B167_eichler_relation",
+  "RH.Ruelle.BrandtData.eichlerWeights_pos": "Theorems.Thm_RH_Ruelle_BrandtData_eichlerWeights_pos",
+  "RH.Ruelle.Brandt167.B167_pair_sum_range": "Theorems.Thm_RH_Ruelle_Brandt167_B167_pair_sum_range",
+  "RH.Ruelle.Brandt167.J167_symm": "Theorems.Thm_RH_Ruelle_Brandt167_J167_symm",
+  "RH.Ruelle.Brandt167.J167_nonneg": "Theorems.Thm_RH_Ruelle_Brandt167_J167_nonneg",
+  "RH.Ruelle.Brandt167.J167_le_one": "Theorems.Thm_RH_Ruelle_Brandt167_J167_le_one",
+  "RH.Ruelle.Brandt167.lee_yang_brandt167": "Theorems.Thm_RH_Ruelle_Brandt167_lee_yang_brandt167",
+  "RH.Ruelle.Brandt167.isingZ_diag_eq_sum": "Theorems.Thm_RH_Ruelle_Brandt167_isingZ_diag_eq_sum",
+  "RH.Ruelle.Brandt167.isingWeight_compl": "Theorems.Thm_RH_Ruelle_Brandt167_isingWeight_compl",
+  "RH.Ruelle.Brandt167.isingZ_diag_self_inversive": "Theorems.Thm_RH_Ruelle_Brandt167_isingZ_diag_self_inversive",
+  "RH.Ruelle.Brandt167.brandt167_zeros_on_circle": "Theorems.Thm_RH_Ruelle_Brandt167_brandt167_zeros_on_circle"
+ }
+}

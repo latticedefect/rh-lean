@@ -1226,6 +1226,7 @@ import Vendor.Nov01.CasimirMoments
 import Vendor.Nov01.Cert41
 import Vendor.Nov01.Cert83
 import Vendor.Nov01.Connect167
+import Vendor.Nov01.ConnectLeeYang.Composites
 import Vendor.Nov01.ConnectWeil
 import Vendor.Nov01.EvenGround
 import Vendor.Nov01.GoldenFive
@@ -1261,8 +1262,13 @@ import Vendor.Nov01.Ruelle.AsanoLemma
 import Vendor.Nov01.Ruelle.Brandt167
 import Vendor.Nov01.Ruelle.BrandtData
 import Vendor.Nov01.Ruelle.Full
+import Vendor.Nov01.Ruelle.Ising167
+import Vendor.Nov01.Ruelle.LeeYangFamily
 import Vendor.Nov01.Ruelle.NSpinFull
+import Vendor.Nov01.Ruelle.PrimonFerromagnet
+import Vendor.Nov01.Ruelle.PrimonStages
 import Vendor.Nov01.Ruelle.Proof
+import Vendor.Nov01.Ruelle.RealZeroDoor
 import Vendor.Nov01.SigmaLocalization
 import Vendor.Nov01.StepanovAuxiliary
 import Vendor.Nov01.StepanovDegreeBounds

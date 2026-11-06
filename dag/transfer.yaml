@@ -9221,3 +9221,263 @@ transfers:
     node: def:Def_RH_Ruelle_Brandt167
     stage: verified
     note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.Brandt167 by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.affine_inverse"
+    node: RH_ConnectLeeYang_affine_inverse
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.affine_inverse_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.rh_iff_realRooted_approximants"
+    node: RH_ConnectLeeYang_rh_iff_realRooted_approximants
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.rh_iff_realRooted_approximants_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.zeros_on_circle"
+    node: RH_ConnectLeeYang_zeros_on_circle
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.zeros_on_circle_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.realZeros_of_leeYang"
+    node: RH_ConnectLeeYang_realZeros_of_leeYang
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.realZeros_of_leeYang_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.rh_of_leeYang_approximants"
+    node: RH_ConnectLeeYang_rh_of_leeYang_approximants
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.rh_of_leeYang_approximants_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.siteProd_differentiable"
+    node: RH_ConnectLeeYang_siteProd_differentiable
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.siteProd_differentiable_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.siteProd_LY"
+    node: RH_ConnectLeeYang_siteProd_LY
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.siteProd_LY_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.siteProd_SI"
+    node: RH_ConnectLeeYang_siteProd_SI
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.siteProd_SI_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.siteProd_realZeros"
+    node: RH_ConnectLeeYang_siteProd_realZeros
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.siteProd_realZeros_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.rh_of_siteProd_approximants"
+    node: RH_ConnectLeeYang_rh_of_siteProd_approximants
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.rh_of_siteProd_approximants_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.rh_of_realRooted_polynomials"
+    node: RH_ConnectLeeYang_rh_of_realRooted_polynomials
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.rh_of_realRooted_polynomials_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.rh_of_deBruijn_sequence"
+    node: RH_ConnectLeeYang_rh_of_deBruijn_sequence
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.rh_of_deBruijn_sequence_vendored`, compiled once in module Vendor.Nov01.Ruelle.RealZeroDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.isingZ_inv"
+    node: RH_ConnectRuelle_isingZ_inv
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.isingZ_inv_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one"
+    node: RH_ConnectRuelle_isingZ_ne_zero_of_norm_gt_one
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.norm_wFug"
+    node: RH_ConnectRuelle_norm_wFug
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.norm_wFug_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.wZ_zeros_real"
+    node: RH_ConnectRuelle_wZ_zeros_real
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.wZ_zeros_real_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.wZ_differentiable"
+    node: RH_ConnectRuelle_wZ_differentiable
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.wZ_differentiable_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.wZ_eq_sum"
+    node: RH_ConnectRuelle_wZ_eq_sum
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.wZ_eq_sum_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.rh_of_leeYang_ising_approximants"
+    node: RH_ConnectRuelle_rh_of_leeYang_ising_approximants
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.rh_of_leeYang_ising_approximants_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.rh_of_xiIsLeeYangLimit"
+    node: RH_ConnectRuelle_rh_of_xiIsLeeYangLimit
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.rh_of_xiIsLeeYangLimit_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.rh_of_leeYang_ising_diagonal"
+    node: RH_ConnectRuelle_rh_of_leeYang_ising_diagonal
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.rh_of_leeYang_ising_diagonal_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.exists_ne_zero_of_isOpen"
+    node: RH_ConnectRuelle_exists_ne_zero_of_isOpen
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.exists_ne_zero_of_isOpen_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.realRooted_limit_realZeros"
+    node: RH_ConnectRuelle_realRooted_limit_realZeros
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.realRooted_limit_realZeros_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.leeYang_limit_realZeros"
+    node: RH_ConnectRuelle_leeYang_limit_realZeros
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.leeYang_limit_realZeros_vendored`, compiled once in module Vendor.Nov01.Ruelle.LeeYangFamily; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.norm_primeFugacity"
+    node: RH_Ruelle_PrimonFerromagnet_norm_primeFugacity
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.Ruelle.PrimonFerromagnet.norm_primeFugacity_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonFerromagnet; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re"
+    node: RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_half_lt_re
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonFerromagnet; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half"
+    node: RH_Ruelle_PrimonFerromagnet_primonZ_ne_zero_of_re_lt_half
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonFerromagnet; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.primonZ_zero_re"
+    node: RH_Ruelle_PrimonFerromagnet_primonZ_zero_re
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.Ruelle.PrimonFerromagnet.primonZ_zero_re_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonFerromagnet; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.primonZ_zero_coupling"
+    node: RH_Ruelle_PrimonFerromagnet_primonZ_zero_coupling
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.Ruelle.PrimonFerromagnet.primonZ_zero_coupling_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonFerromagnet; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.free_gas_zero_re_half"
+    node: RH_Ruelle_PrimonFerromagnet_free_gas_zero_re_half
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.Ruelle.PrimonFerromagnet.free_gas_zero_re_half_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonFerromagnet; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean@3fa75e06 (whole file; commit 3fa75e06, rh_of_primon_stages) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean) :: RH.ConnectRuelle.primeFugacity_eq_wFug"
+    node: RH_ConnectRuelle_primeFugacity_eq_wFug
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.primeFugacity_eq_wFug_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonStages; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean@3fa75e06 (whole file; commit 3fa75e06, rh_of_primon_stages) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean) :: RH.ConnectRuelle.primonZ_differentiable"
+    node: RH_ConnectRuelle_primonZ_differentiable
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.primonZ_differentiable_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonStages; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean@3fa75e06 (whole file; commit 3fa75e06, rh_of_primon_stages) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean) :: RH.ConnectRuelle.rh_of_primon_stages"
+    node: RH_ConnectRuelle_rh_of_primon_stages
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.rh_of_primon_stages_vendored`, compiled once in module Vendor.Nov01.Ruelle.PrimonStages; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.B167_eq_brandt167"
+    node: RH_ConnectRuelle_B167_eq_brandt167
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.B167_eq_brandt167_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.B167_apply_eq"
+    node: RH_ConnectRuelle_B167_apply_eq
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.B167_apply_eq_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.eichler_mass"
+    node: RH_ConnectRuelle_eichler_mass
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.eichler_mass_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.J167_eq_Jsealed"
+    node: RH_ConnectRuelle_J167_eq_Jsealed
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.J167_eq_Jsealed_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.Jmass_symm"
+    node: RH_ConnectRuelle_Jmass_symm
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.Jmass_symm_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.Jmass_nonneg"
+    node: RH_ConnectRuelle_Jmass_nonneg
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.Jmass_nonneg_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.Jsealed_symm"
+    node: RH_ConnectRuelle_Jsealed_symm
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.Jsealed_symm_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.Jsealed_nonneg"
+    node: RH_ConnectRuelle_Jsealed_nonneg
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.Jsealed_nonneg_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ising167_ne_zero"
+    node: RH_ConnectRuelle_ising167_ne_zero
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ising167_ne_zero_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ising167_ne_zero_sealed"
+    node: RH_ConnectRuelle_ising167_ne_zero_sealed
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ising167_ne_zero_sealed_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ising167_zeros_on_circle"
+    node: RH_ConnectRuelle_ising167_zeros_on_circle
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ising167_zeros_on_circle_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ising167_zeros_on_circle_sealed"
+    node: RH_ConnectRuelle_ising167_zeros_on_circle_sealed
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ising167_zeros_on_circle_sealed_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.brandt167_two_circle_theorems"
+    node: RH_ConnectRuelle_brandt167_two_circle_theorems
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.brandt167_two_circle_theorems_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ihara_factor_eq_site"
+    node: RH_ConnectRuelle_ihara_factor_eq_site
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ihara_factor_eq_site_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ramanujan_iff_site"
+    node: RH_ConnectRuelle_ramanujan_iff_site
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ramanujan_iff_site_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.ising167_centered_zeros_real"
+    node: RH_ConnectRuelle_ising167_centered_zeros_real
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectRuelle.ising167_centered_zeros_real_vendored`, compiled once in module Vendor.Nov01.Ruelle.Ising167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean@3fa75e06 (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean) :: RH.ConnectLeeYang.leaf_of_leeYang_stages"
+    node: RH_ConnectLeeYang_leaf_of_leeYang_stages
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.leaf_of_leeYang_stages_vendored`, compiled once in module Vendor.Nov01.ConnectLeeYang.Composites; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean@3fa75e06 (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean) :: RH.ConnectLeeYang.photonFree_of_leeYang_stages"
+    node: RH_ConnectLeeYang_photonFree_of_leeYang_stages
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.photonFree_of_leeYang_stages_vendored`, compiled once in module Vendor.Nov01.ConnectLeeYang.Composites; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean@3fa75e06 (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean) :: RH.ConnectLeeYang.stability_of_leeYang_stages"
+    node: RH_ConnectLeeYang_stability_of_leeYang_stages
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.stability_of_leeYang_stages_vendored`, compiled once in module Vendor.Nov01.ConnectLeeYang.Composites; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean@3fa75e06 (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean) :: RH.ConnectLeeYang.widenCore_of_leeYang_stages"
+    node: RH_ConnectLeeYang_widenCore_of_leeYang_stages
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.widenCore_of_leeYang_stages_vendored`, compiled once in module Vendor.Nov01.ConnectLeeYang.Composites; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean@3fa75e06 (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean) :: RH.ConnectLeeYang.L_ne_zero_of_stages"
+    node: RH_ConnectLeeYang_L_ne_zero_of_stages
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.L_ne_zero_of_stages_vendored`, compiled once in module Vendor.Nov01.ConnectLeeYang.Composites; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean@3fa75e06 (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean) :: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis"
+    node: RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
+    stage: verified
+    note: "unit35 node (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit35): `theorem solution : type_of% @RH.ConnectLeeYang.widen_core_iff_riemannHypothesis_vendored`, compiled once in module Vendor.Nov01.ConnectLeeYang.Composites; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.xiLine"
+    node: def:Def_RH_LeeYangDoors_RealZeroDoor
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.RealZeroDoor by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.toT"
+    node: def:Def_RH_LeeYangDoors_RealZeroDoor
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.RealZeroDoor by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and real-zero approximant doors) (intake copy intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean) :: RH.ConnectLeeYang.siteProd"
+    node: def:Def_RH_LeeYangDoors_RealZeroDoor
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.RealZeroDoor by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.wFug"
+    node: def:Def_RH_LeeYangDoors_LeeYangFamily
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.LeeYangFamily by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.wZ"
+    node: def:Def_RH_LeeYangDoors_LeeYangFamily
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.LeeYangFamily by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean@3fa75e06 (whole file; commit 3fa75e06, xi as a Lee-Yang limit of Ising partition functions) (intake copy intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean) :: RH.ConnectRuelle.XiIsLeeYangLimit"
+    node: def:Def_RH_LeeYangDoors_LeeYangFamily
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.LeeYangFamily by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.primeFugacity"
+    node: def:Def_RH_LeeYangDoors_PrimonFerromagnet
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.PrimonFerromagnet by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean@3fa75e06 (whole file; commit 3fa75e06, the primon ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean) :: RHClose.PrimonFerromagnet.primonZ"
+    node: def:Def_RH_LeeYangDoors_PrimonFerromagnet
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.PrimonFerromagnet by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.Jsealed"
+    node: def:Def_RH_LeeYangDoors_Ising167
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.Ising167 by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Ising167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang and Ihara on the 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Ising167.lean) :: RH.ConnectRuelle.Jmass"
+    node: def:Def_RH_LeeYangDoors_Ising167
+    stage: verified
+    note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.Ising167 by vendor.py, which imports the bundle"
