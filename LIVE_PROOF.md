@@ -4375,3 +4375,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   NEGATIVE (same file): `weight_eq_of_hecke` — Hecke compatibility on a shared prime forces equal weights; so
   `e8_d16_not_hecke` (σ₃(2) = 9 ≠ 129 = σ₇(2)) and `e8_level167_not_hecke` (weight 4 vs 2): with unnormalised Hecke
   eigenvalues `e_T` fails between rungs of different weight. Open: Leech rung, the Hecke weight normalisation, `U`.
+- CORRECTION (2026-11-06; Tom: "all brandt wt 2 is photon", "I thought we already had this"): the weight-`k` `WLevel` route
+  above was a wrong turn. Every Brandt level is weight 2 with photon eigenvalue `ℓ + 1` (sealed `BrandtTower.T_photon`), the
+  frozen `CascadeLevel`'s law; the lattice weights 4, 8 are theta weights, not Hecke levels of the cascade. The Brandt levels
+  of the chain 23 → 67 → 107 → 167 were already built and proved in `fill/FillM8.lean` (58 primes, `tower_levels`, re-compiled
+  2026-11-06 on the pin: 0 errors, pure trio; its 23 and 67 data are isomorphic to `RHClose/GoldenLevels23_67.lean`'s).
+  Fricke dimensions `(n₊, n₋)` along the chain: (3,0) → (4,2) → (8,2) → (13,2), monotone (`m8_levels.json`).
+- PROVED (2026-11-06, `fill/FillM8.lean` Part 3, pure trio; Tom: "Yes, build it"): `CascadeLevel.rescale` (photon `H := c • H`,
+  every field and `HodgeHyp` kept), `BrandtCert.normLevel` (`c = 166/(q − 1)`), `normLevel_photon_sq` (`B(H, H) = 83²` at every
+  level, the sealed `level167` value), `chain_photon_sq` (N23, N67, N107, N167). NOTES_M8 §4 item 1 done; items 3–5 open.

@@ -67,7 +67,7 @@ Not checked by Lean: that the integers are the Brandt matrix of the quaternion o
 
 `CascadeBridge` needs `ι` directed, `e : (L i).V →ₗ (L j).V` with `e_id`, `e_comp`, `e_B` (isometry of the Hodge form), `e_H`, `e_F`, `e_T`, the base `first = 167`, and `vis/U` with `U_compat`.
 Findings from the data (so what a transition map between *these* levels would need):
-1. **Photon normalisation.** `toCascadeLevel` takes `H = m` (`Σ m = (q−1)/2`), so `B H H = ((q−1)/2)²`; `e_B` + `e_H` force `B_j(H_j,H_j) = B_i(H_i,H_i)`, impossible for `q_i ≠ q_j`.
+1. **Photon normalisation** (DONE 2026-11-06, Part 3 of `FillM8.lean`: `normLevel`, `chain_photon_sq`).** `toCascadeLevel` takes `H = m` (`Σ m = (q−1)/2`), so `B H H = ((q−1)/2)²`; `e_B` + `e_H` force `B_j(H_j,H_j) = B_i(H_i,H_i)`, impossible for `q_i ≠ q_j`.
    `first_eq` pins the base photon norm to `83²`. So the builder needs `H := (83/Σm)·m` (every field and `HodgeHyp` are invariant under a positive rescaling of `H`; a variant of `toCascadeLevel`, not done here).
 2. **Fricke eigenspaces.** `e_F` + `e_B` make `e` an `F`-equivariant isometric embedding of positive definite spaces on `{Σx = 0}`, so `(n₊, n₋) = (#fixed + #2-cycles, #2-cycles)` of `fr` must be componentwise nondecreasing.
    Computed from `m8_levels.json`: **not monotone in `q`** (41: (4,0); 43: (3,1); 47: (5,0); 53: (4,1); 97: (5,3); 101: (8,1)), 40 of the 57 consecutive steps decrease in one coordinate. So the order is partial (e.g. 41 and 43 are incomparable; 53, with (4,1), dominates both).
