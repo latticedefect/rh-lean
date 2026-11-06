@@ -4275,3 +4275,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   the RH path), `GaussBoundary`, `CubicDisc`, `PacketFlip` (the Jensen d = 3 pieces); `WidenEps` — the dilation comparison is an
   ε = 0 knife edge at τ → ∞ and dead at τ = 0 for every constant. Not taken: AllSealed, Doors, L1, MagicAttempt (do not compile).
   What it changes: nothing at the root; every open step is still moving the zero-free boundary θ below 1.
+- INTAKE, the rest of the hammer scratch (Tom: "scratch pad is dangerous intake is our layer"; same folder, same namespaces,
+  `#print axioms` dropped): nine more pure-trio files that the first pass missed — `WidenTwo` (the n = 2 kernel K₂ = k − prime 2,
+  Weil's form at level 3 by Fourier, `widenCore_two_iff`), `WidenTwoQ` (on photon-free level-3 windows ĝ = (τ² + ¼)ĥ: the n = 2 rung
+  is the sign of ∫ ĥ²(τ² + ¼)²K₂ over all level-3 h), `WidenTwoTail` (K₂ ≥ 0.02 for τ ≥ 24), `WidenHammer` and `WidenDilate`
+  (overlapping copies: the Weil form of a stretched window, the step identity, `arch_drop`, `widen_iff_dilation`), `WidenKernelNoGo`
+  (every stretch λ > 1 fails in kernel form, incl. the integer step of widen_core), `StripCS` (autocorrelation ≤ edge-strip mass),
+  `ResonanceStrip` (ζ's zeros sit at s = ρ/2 with 0 < Re < ½ for every zero, so squeezing the surface spectrum toward Re s = ½ cannot
+  see RH; Casimir ρ(1 − ρ) has positive real part), `GalerkinStep` (Schur/Galerkin: coercive on both parts with a small cross term
+  ⇒ nonnegative); two files with open steps marked OPEN in their headers — `JensenClosed` (181 theorems, 178 pure trio, 3 through its
+  two skeleton sorries `jensen_hyperbolic_of_rh`, `gorz`, off the RH path) and `WidenCoreHammer` (the widening-core hole, 2 sorries);
+  and `uncompiled/` AllSealed, Doors, L1, MagicAttempt (do not compile at the pin; kept as material to read and rebuild).
