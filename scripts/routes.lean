@@ -1,0 +1,90 @@
+/-
+scripts/routes.lean — the routes to the root, read off the kernel environment (Tom 2026-11-06: "make sure we know what the
+live proof paths are ... the wiring and the hypothesis the individual routes"). Run from the repo root after `lake build`:
+  lake env lean scripts/routes.lean          (writes dag/routes.jsonl; scripts/routes.py renders dag/ROUTES.md)
+One JSON line per frozen statement (a constant declared in a `Theorems.*` module):
+  name, module, open (its value uses sorryAx directly), door (its conclusion is RiemannHypothesis, the thesis RH, the leaf,
+  or ζ s ≠ 0), equiv (an Iff with RiemannHypothesis on one side), hyps (its explicit binders, pretty-printed), concl,
+  reaches_open (the open frozen statements its proof reaches), used_by_doors (the doors whose proofs reach it),
+  live (reached from RH.riemann_hypothesis).
+-/
+import Solutions
+import Theorems
+open Lean Meta
+
+/-- Constants used by a declaration: its type and its value (theorem, definition or opaque). -/
+def usedConsts (ci : ConstantInfo) : Array Name :=
+  ci.type.getUsedConstants ++ (match ci with
+    | .thmInfo t => t.value.getUsedConstants | .defnInfo d => d.value.getUsedConstants
+    | .opaqueInfo d => d.value.getUsedConstants | _ => #[])
+
+/-- Everything reachable from `n` (types and values). -/
+partial def reach (env : Environment) (n : Name) : NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo : Array Name := #[n]
+  while h : todo.size > 0 do
+    let x := todo.back; todo := todo.pop
+    if seen.contains x then continue
+    seen := seen.insert x
+    if let some ci := env.find? x then todo := todo ++ usedConsts ci
+  return seen
+
+def isRHConcl (e : Expr) : Bool :=
+  e.isConstOf ``RiemannHypothesis || e.isConstOf `RH.Thesis.RiemannHypothesis || e.isConstOf `RH.Hub.Leaf ||
+  (e.isAppOfArity ``Ne 3 && (e.getArg! 1).getAppFn.isConstOf ``riemannZeta)
+
+def jstr (s : String) : String := (Json.str s).compress
+
+run_meta do
+  let env ← getEnv
+  let mods := env.header.moduleNames
+  let modOf (n : Name) : Option Name := (env.getModuleIdxFor? n).bind (fun i => mods[i.toNat]?)
+  -- frozen statements: user theorems declared in Theorems.* modules
+  let mut frozen : Array (Name × Name) := #[]
+  for (n, ci) in env.constants.toList do
+    if n.isInternal then continue
+    let some m := modOf n | continue
+    unless (`Theorems).isPrefixOf m do continue
+    if let .thmInfo _ := ci then frozen := frozen.push (n, m)
+  let frozenSet : NameSet := frozen.foldl (fun s (n, _) => s.insert n) {}
+  let isOpen (n : Name) : Bool := match env.find? n with
+    | some ci => (usedConsts ci).contains ``sorryAx | none => false
+  -- doors and equivalences
+  let mut doors : Array Name := #[]
+  let mut info : Std.HashMap Name (Bool × Bool × Array String × String) := {}
+  for (n, _) in frozen do
+    let some ci := env.find? n | continue
+    let (isDoor, isEquiv, hyps, concl) ← forallTelescope ci.type fun xs c => do
+      let mut hs : Array String := #[]
+      for x in xs do
+        let d ← x.fvarId!.getDecl
+        if d.binderInfo.isExplicit then
+          let nm := if d.userName.hasMacroScopes then "_" else d.userName.toString
+          hs := hs.push s!"({nm} : {← ppExpr d.type})"
+      let eq := c.isAppOfArity ``Iff 2 && (isRHConcl (c.getArg! 0) || isRHConcl (c.getArg! 1))
+      return (isRHConcl c, eq, hs, toString (← ppExpr c))
+    info := info.insert n (isDoor, isEquiv, hyps, concl)
+    if isDoor || isEquiv then doors := doors.push n
+  -- reachability: from the root, and from each door
+  let live := reach env `RH.riemann_hypothesis
+  let mut usedBy : Std.HashMap Name (Array Name) := {}
+  let mut reachOpen : Std.HashMap Name (Array Name) := {}
+  for d in doors do
+    let r := reach env d
+    let mut ro : Array Name := #[]
+    for x in r.toList do
+      if frozenSet.contains x && x != d then
+        usedBy := usedBy.insert x ((usedBy.getD x #[]).push d)
+        if isOpen x then ro := ro.push x
+    if isOpen d then ro := ro.push d
+    reachOpen := reachOpen.insert d ro
+  let rootOpen := live.toList.filter (fun x => frozenSet.contains x && isOpen x)
+  let mut out : Array String := #[]
+  for (n, m) in frozen do
+    let (isDoor, isEquiv, hyps, concl) := info.getD n (false, false, #[], "")
+    let arr (xs : Array String) := "[" ++ ",".intercalate (xs.map jstr).toList ++ "]"
+    out := out.push ("{" ++ s!"\"name\":{jstr n.toString},\"module\":{jstr m.toString},\"open\":{isOpen n}," ++
+      s!"\"door\":{isDoor},\"equiv\":{isEquiv},\"live\":{live.contains n},\"hyps\":{arr hyps},\"concl\":{jstr concl}," ++
+      s!"\"reaches_open\":{arr ((reachOpen.getD n #[]).map toString)},\"used_by_doors\":{arr ((usedBy.getD n #[]).map toString)}" ++ "}")
+  IO.FS.writeFile "dag/routes.jsonl" ("\n".intercalate out.toList ++ "\n")
+  logInfo s!"routes: {frozen.size} frozen statements, {doors.size} doors/equivalences, root reaches open: {rootOpen}"

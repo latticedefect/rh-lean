@@ -43,7 +43,10 @@ are the check, not a merge. Every step that adds work also files it: into the DA
 ## Checks you run before saying "done"
 `sh scripts/forbidden-scan.sh` · `sh scripts/lock-check.sh` · `/usr/bin/python3 scripts/receipts-index.py` ·
 `sh scripts/mk_roots.sh` (roots current) · `lake build` · `lake build FinalCheck` (report its axiom line as printed) ·
-`sh scripts/blueprint.sh` when statements changed. CI (`.github/workflows/ci.yml`) is manual-only for now.
+`sh scripts/blueprint.sh` when statements changed · `lake env lean scripts/routes.lean && /usr/bin/python3 scripts/routes.py`
+(regenerates `dag/ROUTES.md`: the live proof path, every route with its hypotheses, which routes use each statement; commit it
+with the change). Read `dag/ROUTES.md` before any proof work: it, not memory, is the map. CI (`.github/workflows/ci.yml`) is
+manual-only for now.
 
 ## Never
 `sorry` in a Solution; `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`,
