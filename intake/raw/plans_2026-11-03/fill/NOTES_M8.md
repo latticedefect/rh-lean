@@ -80,3 +80,14 @@ Needed to build the maps: (1) the renormalised builder, (2) a monotone cofinal c
 
 ## 5. Re-run
 `cd` here; `sage gen_m8.sage` (writes `m8_levels.json`), `python3 gen_m8_lean.py` (writes `_data.lean.txt`, the Part 2 body), splice after Part 1. Lean: `lean_diagnostic_messages` on `FillM8.lean` is clean (no errors, no warnings in Parts 1 and 2; Part 0 has the linter warnings of `EsTower.lean`).
+
+## 6. The tower by level divisibility (2026-11-06)
+
+Distinct prime levels do not carry a `T₂`-compatible tower (Part 4 and the scan in LIVE_PROOF §8: of the 58 levels only
+`23 → 67` and `23 → 199` join; nothing leaves 67, 107, 167 or 199). The standard Hecke-compatible tower is `167 → 167·N`
+by degeneracy maps. Part 5 builds the first rung, `N = 3`: `gen_501.sage` (proposal block filled before the run) generates
+the level-3 Eichler level in the 167 algebra in the supersingular model of `gen_m8.sage` (56 classes `(E, C₃)`; charpoly of
+`T₂` = Sage's `BrandtModule(167, 3)`), `l501.json` is its output. Kernel-checked: `good501`, `fib501`, `hecke501`, `fr501`.
+`formC_pull`: along a fibre map of index `ψ` the `J` part of `c J − Lap` scales by `ψ²`, the `Lap` part by `ψ`; so the
+level-`167·N` form is `(1/ψ) J − Lap` (`toCascadeLevelC`) and the map is `ψ^{−1/2}·pull`. `map167_501`: isometry, photon,
+Fricke, `T₂`. Next: `N = 5, 7, …` (each `T₂`-compatible since `2 ∤ N`), the maps `167·N → 167·NM`, and `e_comp`.

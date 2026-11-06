@@ -2273,3 +2273,358 @@ theorem map23_67 : ∃ e : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 6 → ℝ),
     exact h
 
 end RH.Plans.FillM8.Map23
+
+/-! # Part 5. The level `167·3` and the degeneracy map `167 → 167·3` (2026-11-06)
+
+Tom: "Levels 167·N", "Yes, 167·3". Between distinct prime levels a Hecke-compatible transition map exists only by
+coincidence (Part 4; `23 → 67`, and nothing from 67, 107 or 167 among the 58 levels). The standard Hecke-compatible tower
+is by level divisibility: forms of level 167 are old forms at level `167·N`, through the degeneracy maps, which commute
+with `T_ℓ` for `ℓ ∤ N` and with the Atkin–Lehner involution at 167. Here `N = 3`.
+
+Data (`gen_501.sage`, Sage 10.9, `l501.json`): the Brandt module of the level-3 Eichler order in the quaternion algebra
+ramified at 167, in the supersingular model of `gen_m8.sage` (same field, same `j` order, so the level-167 side is `c167`):
+56 classes `(E, C₃)`, masses `12/|Aut(E, C)|` (sum 332 = 4·83), `T₂` by 2-isogenies carrying `C`, Fricke = Frobenius,
+`deg501` = the degeneracy map `(E, C) ↦ E`. Provenance check (not kernel-checked): `charpoly(T₂)` equals that of Sage's
+quaternionic `BrandtModule(167, 3).hecke_matrix(2)`. Kernel-checked here: `good501` (Brandt facts), `fib501` (fibre
+masses `= 4·m₁₆₇`), `hecke501` (the degeneracy map is `T₂`-compatible), `fr501` (and Fricke-compatible).
+
+The form. Along a fibre map of index `ψ` the `J` part of `c·J − Lap` scales by `ψ²` and the `Lap` part by `ψ`
+(`formC_pull`), so `J − Lap` (FillM8's form at 167) pulls back isometrically from `¼·J − Lap` at `167·3` along
+`½ · pull`. `HodgeHyp` holds for every `c > 0` (`toCascadeLevelC`). `map167_501`: the map is an isometry, photon to photon,
+Fricke- and `T₂`-equivariant. -/
+
+namespace RH.Plans.FillM8.Deg501
+
+open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.Plans.FillM8
+
+section General
+
+variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+/-- `(Lap v)_i = μ vᵢ/mᵢ − Σⱼ Bᵢⱼ vⱼ/mⱼ`. -/
+theorem lap_mulVec_apply (m : ι → ℝ) (μ : ℝ) (B : Matrix ι ι ℝ) (v : ι → ℝ) (i : ι) :
+    (lap m μ B *ᵥ v) i = μ * (v i / m i) - ∑ j, B i j * (v j / m j) := by
+  simp only [mulVec, dotProduct, lap_apply, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul,
+    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  congr 1
+  · ring
+  · exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- The `c`-scaled Hodge form `c (Σ x)(Σ y) − x · Lap y`. -/
+noncomputable def formC (c μ : ℝ) (m : ι → ℝ) (B : Matrix ι ι ℝ) : LinearMap.BilinForm ℝ (ι → ℝ) :=
+  Matrix.toBilin' (c • Jm - lap m μ B)
+
+theorem formC_apply (c μ : ℝ) (m : ι → ℝ) (B : Matrix ι ι ℝ) (x y : ι → ℝ) :
+    formC c μ m B x y = c * ((∑ i, x i) * (∑ j, y j)) - x ⬝ᵥ (lap m μ B *ᵥ y) := by
+  have hJ : (c • (Jm : Matrix ι ι ℝ)) *ᵥ y = fun _ => c * ∑ j, y j := by
+    ext i; simp [Jm, mulVec, dotProduct, Matrix.smul_apply, Finset.mul_sum]
+  rw [formC, Matrix.toBilin'_apply', Matrix.sub_mulVec, dotProduct_sub, hJ]
+  congr 1
+  simp only [dotProduct]; rw [← Finset.sum_mul]; ring
+
+theorem hodgeLap_eq_formC (m : ι → ℝ) (μ : ℝ) (B : Matrix ι ι ℝ) : hodgeLap m μ B = formC 1 μ m B := by
+  rw [hodgeLap, formC, one_smul]
+
+/-- **The pullback along a fibre map** on mass-weighted vectors: `(pull x)_c = m3_c · x_{a c} / m1_{a c}`. -/
+noncomputable def pull (a : κ → ι) (m1 : ι → ℝ) (m3 : κ → ℝ) : (ι → ℝ) →ₗ[ℝ] (κ → ℝ) where
+  toFun x c := m3 c / m1 (a c) * x (a c)
+  map_add' x y := by funext c; simp [mul_add]
+  map_smul' r x := by funext c; simp; ring
+
+theorem pull_apply (a : κ → ι) (m1 : ι → ℝ) (m3 : κ → ℝ) (x : ι → ℝ) (c : κ) :
+    pull a m1 m3 x c = m3 c / m1 (a c) * x (a c) := rfl
+
+theorem sum_pull {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} (ψ : ℝ)
+    (hfib : ∀ j, ∑ c ∈ Finset.univ.filter (fun c => a c = j), m3 c = ψ * m1 j) (G : ι → ℝ) :
+    ∑ c, m3 c * G (a c) = ψ * ∑ j, m1 j * G j := by
+  rw [← Finset.sum_fiberwise Finset.univ a, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Finset.sum_congr rfl (g := fun c => m3 c * G j) (fun c hc => by rw [(Finset.mem_filter.mp hc).2]),
+    ← Finset.sum_mul, hfib j]
+  ring
+
+theorem pull_photon {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} (hm1 : ∀ j, m1 j ≠ 0) : pull a m1 m3 m1 = m3 := by
+  funext c; rw [pull_apply, div_mul_cancel₀ _ (hm1 (a c))]
+
+theorem lap_pull {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {B1 : Matrix ι ι ℝ} {B3 : Matrix κ κ ℝ}
+    (hm3 : ∀ c, m3 c ≠ 0)
+    (hH : ∀ c j, ∑ c' ∈ Finset.univ.filter (fun c' => a c' = j), B3 c c' = B1 (a c) j) (μ : ℝ) (x : ι → ℝ) :
+    lap m3 μ B3 *ᵥ pull a m1 m3 x = fun c => (lap m1 μ B1 *ᵥ x) (a c) := by
+  funext c
+  rw [lap_mulVec_apply, lap_mulVec_apply]
+  have h1 : ∀ c', pull a m1 m3 x c' / m3 c' = x (a c') / m1 (a c') := fun c' => by
+    rw [pull_apply]; field_simp [hm3 c']
+  simp only [h1]
+  congr 1
+  rw [← Finset.sum_fiberwise Finset.univ a]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Finset.sum_congr rfl (g := fun c' => B3 c c' * (x j / m1 j)) (fun c' hc => by
+    rw [(Finset.mem_filter.mp hc).2]), ← Finset.sum_mul, hH c j]
+
+/-- **The form pulls back with the two scalings `ψ²` (on `J`) and `ψ` (on `Lap`).** -/
+theorem formC_pull {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {B1 : Matrix ι ι ℝ} {B3 : Matrix κ κ ℝ} (ψ : ℝ)
+    (hm1 : ∀ j, m1 j ≠ 0) (hm3 : ∀ c, m3 c ≠ 0)
+    (hfib : ∀ j, ∑ c ∈ Finset.univ.filter (fun c => a c = j), m3 c = ψ * m1 j)
+    (hH : ∀ c j, ∑ c' ∈ Finset.univ.filter (fun c' => a c' = j), B3 c c' = B1 (a c) j) (c μ : ℝ) (x y : ι → ℝ) :
+    formC c μ m3 B3 (pull a m1 m3 x) (pull a m1 m3 y) = ψ * formC (c * ψ) μ m1 B1 x y := by
+  rw [formC_apply, formC_apply, lap_pull hm3 hH]
+  have hs : ∀ z : ι → ℝ, ∑ k, pull a m1 m3 z k = ψ * ∑ j, z j := fun z => by
+    have h := sum_pull ψ hfib (fun j => z j / m1 j)
+    have l : ∀ k, pull a m1 m3 z k = m3 k * (z (a k) / m1 (a k)) := fun k => by rw [pull_apply]; ring
+    have r : ∀ j, m1 j * (z j / m1 j) = z j := fun j => by field_simp [hm1 j]
+    simp only [l, r] at h ⊢; exact h
+  have hd : pull a m1 m3 x ⬝ᵥ (fun k => (lap m1 μ B1 *ᵥ y) (a k)) = ψ * (x ⬝ᵥ (lap m1 μ B1 *ᵥ y)) := by
+    have h := sum_pull ψ hfib (fun j => x j / m1 j * (lap m1 μ B1 *ᵥ y) j)
+    have l : ∀ k, pull a m1 m3 x k * (lap m1 μ B1 *ᵥ y) (a k)
+        = m3 k * (x (a k) / m1 (a k) * (lap m1 μ B1 *ᵥ y) (a k)) := fun k => by rw [pull_apply]; ring
+    have r : ∀ j, m1 j * (x j / m1 j * (lap m1 μ B1 *ᵥ y) j) = x j * (lap m1 μ B1 *ᵥ y) j := fun j => by
+      field_simp [hm1 j]
+    simp only [dotProduct, l, r] at h ⊢; exact h
+  rw [hs, hs, hd]; ring
+
+/-- **`T` commutes with the pullback** (`T = Bᵀ` on mass-weighted vectors). -/
+theorem pull_hecke {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {B1 : Matrix ι ι ℝ} {B3 : Matrix κ κ ℝ}
+    (hm1 : ∀ j, m1 j ≠ 0) (hm3 : ∀ c, m3 c ≠ 0)
+    (hH : ∀ c j, ∑ c' ∈ Finset.univ.filter (fun c' => a c' = j), B3 c c' = B1 (a c) j)
+    (hsa1 : ∀ i j, m1 i * B1 i j = m1 j * B1 j i) (hsa3 : ∀ c d, m3 c * B3 c d = m3 d * B3 d c) (x : ι → ℝ) :
+    pull a m1 m3 (B1ᵀ *ᵥ x) = B3ᵀ *ᵥ pull a m1 m3 x := by
+  funext c
+  simp only [pull_apply, mulVec, dotProduct, Matrix.transpose_apply]
+  have e3 : ∀ d, B3 d c * (m3 d / m1 (a d) * x (a d)) = m3 c * (B3 c d * (x (a d) / m1 (a d))) := fun d => by
+    have := hsa3 c d
+    field_simp [hm1 (a d), hm3 d]
+    linear_combination (x (a d)) * this.symm
+  have e1 : ∀ j, B1 j (a c) * x j = m1 (a c) * (B1 (a c) j * (x j / m1 j)) := fun j => by
+    have := hsa1 (a c) j
+    field_simp [hm1 j]
+    linear_combination (x j) * this.symm
+  simp only [e3, e1, ← Finset.mul_sum]
+  rw [← Finset.sum_fiberwise Finset.univ a (fun d => B3 c d * (x (a d) / m1 (a d)))]
+  have : ∀ j, ∑ d ∈ Finset.univ.filter (fun d => a d = j), B3 c d * (x (a d) / m1 (a d)) =
+      B1 (a c) j * (x j / m1 j) := fun j => by
+    rw [Finset.sum_congr rfl (g := fun d => B3 c d * (x j / m1 j)) (fun d hd => by
+      rw [(Finset.mem_filter.mp hd).2]), ← Finset.sum_mul, hH c j]
+  simp only [this]
+  field_simp [hm1 (a c)]
+
+end General
+
+/-- **Fricke commutes with the pullback** when `a` intertwines the involutions and the masses are invariant. -/
+theorem pull_fricke {ι κ : Type} {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {f1 : ι → ι} {f3 : κ → κ}
+    (hfr : ∀ c, a (f3 c) = f1 (a c)) (hm3 : ∀ c, m3 (f3 c) = m3 c) (hm1 : ∀ j, m1 (f1 j) = m1 j) (x : ι → ℝ) :
+    pull a m1 m3 (fun j => x (f1 j)) = fun c => pull a m1 m3 x (f3 c) := by
+  funext c; simp only [pull_apply, hfr, hm3, hm1]
+
+/-! ## A cascade level with the `c`-scaled form -/
+
+end RH.Plans.FillM8.Deg501
+
+namespace RH.EsTower.LevelData
+
+open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower
+
+variable {ι : Type} [Fintype ι] [DecidableEq ι] (L : LevelData ι)
+
+/-- The `c`-scaled kernel `c J − Lap`. -/
+noncomputable def KC (c : ℝ) : Matrix ι ι ℝ := c • Jm - lap L.m L.μ (L.B L.ℓ₀)
+
+theorem KC_eq (c : ℝ) (i j : ι) : L.KC c i j = L.K i j + (c - 1) := by
+  simp only [KC, K, Matrix.sub_apply, Matrix.smul_apply, Jm, Matrix.of_apply, smul_eq_mul, mul_one]; ring
+
+theorem KC_symm (c : ℝ) (i j : ι) : L.KC c i j = L.KC c j i := by rw [KC_eq, KC_eq, L.K_symm]
+
+theorem KC_fr (c : ℝ) (i j : ι) : L.KC c (L.fr i) (L.fr j) = L.KC c i j := by rw [KC_eq, KC_eq, L.K_fr]
+
+theorem BKC (c : ℝ) (ℓ : ℕ) (hℓ : ℓ ∈ L.primes) : L.B ℓ * L.KC c = L.KC c * (L.B ℓ)ᵀ := by
+  have hJ : L.B ℓ * Jm = Jm * (L.B ℓ)ᵀ := by
+    ext i j
+    simp only [Matrix.mul_apply, Jm, Matrix.of_apply, mul_one, one_mul, Matrix.transpose_apply]
+    rw [L.facts.rowSum ℓ hℓ i, L.facts.rowSum ℓ hℓ j]
+  have hK := L.BK ℓ hℓ
+  have hE : L.KC c = L.K + (c - 1) • Jm := by
+    ext i j; rw [KC_eq]; simp [Jm, Matrix.add_apply, Matrix.smul_apply]
+  rw [hE, Matrix.mul_add, Matrix.add_mul, hK, Matrix.mul_smul, Matrix.smul_mul, hJ]
+
+theorem KC_form (c : ℝ) (x y : ι → ℝ) :
+    Matrix.toBilin' (L.KC c) x y = RH.Plans.FillM8.Deg501.formC c L.μ L.m (L.B L.ℓ₀) x y := rfl
+
+/-- **The cascade level with the `c`-scaled Hodge form** `c J − Lap` (`c > 0`): same space, photon, Fricke and Hecke as
+`toCascadeLevel` (which is `c = 1`); `HodgeHyp` by the same Perron–Frobenius argument. -/
+noncomputable def toCascadeLevelC [Nonempty ι] (c : ℝ) (hc : 0 < c) : CascadeLevel where
+  V := ι → ℝ
+  B := Matrix.toBilin' (L.KC c)
+  H := L.m
+  F := LinearMap.funLeft ℝ ℝ L.fr
+  T := fun ℓ => Matrix.toLin' (L.B ℓ)ᵀ
+  level := L.q
+  level_prime := L.facts.q_prime
+  primes := L.primes
+  primes_prime := L.facts.primes_prime
+  symm := fun a b => by
+    rw [Matrix.toBilin'_apply', Matrix.toBilin'_apply']; exact bil_swap (L.KC c) (L.KC_symm c) a b
+  pos := by
+    rw [KC_form, RH.Plans.FillM8.Deg501.formC_apply, lap_mulVec_m L.m L.facts.m_pos _ L.μ L.rowSum0,
+      dotProduct_zero, sub_zero]
+    exact mul_pos hc (mul_pos L.sum_m_pos L.sum_m_pos)
+  hodge := fun D hD => by
+    rw [KC_form, RH.Plans.FillM8.Deg501.formC_apply, lap_mulVec_m L.m L.facts.m_pos _ L.μ L.rowSum0,
+      dotProduct_zero, sub_zero] at hD
+    have hs : ∑ i, D i = 0 := by
+      rcases mul_eq_zero.mp hD with h | h
+      · exact absurd h hc.ne'
+      · rcases mul_eq_zero.mp h with h | h
+        · exact h
+        · exact absurd h L.sum_m_pos.ne'
+    rw [KC_form, RH.Plans.FillM8.Deg501.formC_apply, hs]
+    have := lap_psd L.m L.facts.m_pos (L.B L.ℓ₀) L.μ (L.facts.nonneg L.ℓ₀ L.ℓ₀_mem) L.rowSum0
+      (L.facts.selfAdj L.ℓ₀ L.ℓ₀_mem) D
+    simp only [zero_mul, mul_zero, zero_sub]
+    linarith
+  F_invol := fun v => by ext i; simp [LinearMap.funLeft_apply, L.fr_invol i]
+  F_isom := fun a b => by
+    rw [Matrix.toBilin'_apply', Matrix.toBilin'_apply']
+    exact bil_perm L.fr L.fr_invol (L.KC c) (L.KC_fr c) a b
+  F_H := by ext i; simp [LinearMap.funLeft_apply, L.m_fr i]
+  T_selfAdj := fun ℓ hℓ a b => by
+    rw [Matrix.toBilin'_apply', Matrix.toBilin'_apply']
+    simp only [Matrix.toLin'_apply]
+    have e1 : ((L.B ℓ)ᵀ *ᵥ a) ⬝ᵥ (L.KC c *ᵥ b) = a ⬝ᵥ ((L.B ℓ * L.KC c) *ᵥ b) := by
+      rw [Matrix.mulVec_transpose, ← Matrix.mulVec_mulVec, ← Matrix.dotProduct_mulVec]
+    have e2 : a ⬝ᵥ (L.KC c *ᵥ ((L.B ℓ)ᵀ *ᵥ b)) = a ⬝ᵥ ((L.KC c * (L.B ℓ)ᵀ) *ᵥ b) := by
+      rw [Matrix.mulVec_mulVec]
+    rw [e1, e2, L.BKC c ℓ hℓ]
+  T_F := L.toCascadeLevel.T_F
+  T_H := L.toCascadeLevel.T_H
+
+end RH.EsTower.LevelData
+
+namespace RH.Plans.FillM8.Deg501
+
+open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.Plans.FillM8
+
+/-! ## The level `167·3` data -/
+
+/-- Brandt facts without the prime-level class count and mass formula (for an Eichler level). -/
+abbrev _root_.RH.Plans.FillM8.BrandtCert.GoodW {n : ℕ} (c : BrandtCert n) : Prop :=
+  (∀ i, 0 < c.mass i) ∧
+  (∀ i j, 0 ≤ c.B i j) ∧
+  (∀ i, ∑ j, c.B i j = 3) ∧
+  (∀ i j, c.mass i * c.B i j = c.mass j * c.B j i) ∧
+  (∀ i, c.fr (c.fr i) = i) ∧
+  (∀ i, c.mass (c.fr i) = c.mass i) ∧
+  (∀ i j, c.B (c.fr i) (c.fr j) = c.B i j)
+
+/-- `LevelData` from Eichler-level data; `q` is the ramified prime (its Atkin–Lehner involution is `fr`). -/
+noncomputable def _root_.RH.Plans.FillM8.BrandtCert.toLevelDataW {n : ℕ} (c : BrandtCert n) {q : ℕ} (hq : q.Prime)
+    (hq2 : q ≠ 2) (hg : c.GoodW) : LevelData (Fin n) where
+  q := q
+  m := fun i => (c.mass i : ℝ)
+  B := fun _ => (Matrix.of c.B).map (Int.cast : ℤ → ℝ)
+  primes := {2}
+  ℓ₀ := 2
+  ℓ₀_mem := Set.mem_singleton 2
+  facts :=
+    { q_prime := hq
+      primes_prime := fun ℓ hℓ => by
+        rw [Set.mem_singleton_iff.mp hℓ]; exact ⟨Nat.prime_two, fun h => hq2 h.symm⟩
+      m_pos := fun i => by exact_mod_cast hg.1 i
+      nonneg := fun ℓ _ i j => by
+        simp only [Matrix.map_apply, Matrix.of_apply]; exact_mod_cast hg.2.1 i j
+      rowSum := fun ℓ hℓ i => by
+        rw [Set.mem_singleton_iff.mp hℓ]
+        have h : ((∑ j, c.B i j : ℤ) : ℝ) = 3 := by exact_mod_cast hg.2.2.1 i
+        push_cast at h
+        simp only [Matrix.map_apply, Matrix.of_apply]
+        rw [h]; norm_num
+      selfAdj := fun ℓ _ i j => by
+        simp only [Matrix.map_apply, Matrix.of_apply]; exact_mod_cast hg.2.2.2.1 i j }
+  fr := c.fr
+  fr_invol := hg.2.2.2.2.1
+  m_fr := fun i => by simp only [hg.2.2.2.2.2.1 i]
+  B_fr := fun ℓ _ i j => by simp only [Matrix.map_apply, Matrix.of_apply, hg.2.2.2.2.2.2 i j]
+  B_comm := fun ℓ _ => rfl
+
+def c501 : BrandtCert 56 := ⟨mkMat 56 [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ![2, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+  ![0, 1, 2, 3, 5, 4, 6, 7, 9, 8, 10, 11, 13, 12, 14, 15, 16, 17, 19, 18, 20, 21, 23, 22, 24, 25, 27, 26, 28, 29, 31, 30, 32, 33, 35, 34, 36, 37, 39, 38, 54, 52, 53, 55, 50, 48, 49, 51, 45, 46, 44, 47, 41, 42, 40, 43]⟩
+
+/-- The degeneracy map `a : (E, C) ↦ E` from the level-`167·3` classes to the level-167 classes (indices of `c167`). -/
+def deg501 : Fin 56 → Fin 15 := ![0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14]
+
+theorem good501 : c501.GoodW := by decide +kernel
+
+/-- Fibre masses: over each level-167 class `j` the level-`167·3` masses sum to `4 · m₁₆₇(j)` (index `3 + 1`). -/
+theorem fib501 : ∀ j : Fin 15, ∑ c ∈ Finset.univ.filter (fun c => deg501 c = j), c501.mass c = 4 * c167.mass j := by
+  decide +kernel
+
+/-- The degeneracy map is `T₂`-compatible: the images of the 2-neighbours of `(E, C)` are the 2-neighbours of `E`. -/
+theorem hecke501 : ∀ (c : Fin 56) (j : Fin 15),
+    ∑ c' ∈ Finset.univ.filter (fun c' => deg501 c' = j), c501.B c c' = c167.B (deg501 c) j := by
+  decide +kernel
+
+/-- The degeneracy map is Fricke-compatible (Frobenius on both sides). -/
+theorem fr501 : ∀ c, deg501 (c501.fr c) = c167.fr (deg501 c) := by decide +kernel
+
+/-! ## The two levels and the map -/
+
+/-- The level-`167·3` data as `LevelData` (ramified prime 167). -/
+noncomputable def LD501 : LevelData (Fin 56) := c501.toLevelDataW (q := 167) (by norm_num) (by norm_num) good501
+
+/-- **The level-`167·3` cascade level**: form `¼ J − Lap`, photon `½ m₅₀₁`. -/
+noncomputable def N501 : CascadeLevel := (LD501.toCascadeLevelC (1 / 4) (by norm_num)).rescale (1 / 2) (by norm_num)
+
+/-- The level-167 cascade level of FillM8 (form `J − Lap`, photon `m₁₆₇`). -/
+noncomputable def C167 : CascadeLevel := c167.cascadeLevel (by norm_num) (by norm_num) good167
+
+noncomputable abbrev m167 : Fin 15 → ℝ := fun i => (c167.mass i : ℝ)
+noncomputable abbrev m501 : Fin 56 → ℝ := fun i => (c501.mass i : ℝ)
+noncomputable abbrev B167 : Matrix (Fin 15) (Fin 15) ℝ := (Matrix.of c167.B).map (Int.cast : ℤ → ℝ)
+noncomputable abbrev B501 : Matrix (Fin 56) (Fin 56) ℝ := (Matrix.of c501.B).map (Int.cast : ℤ → ℝ)
+
+theorem m167_ne : ∀ j, m167 j ≠ 0 := fun j => by
+  have := (good167.2.2.1 j); simp only [m167]; exact_mod_cast this.ne'
+theorem m501_ne : ∀ c, m501 c ≠ 0 := fun c => by
+  have := (good501.1 c); simp only [m501]; exact_mod_cast this.ne'
+
+theorem fibR : ∀ j, ∑ c ∈ Finset.univ.filter (fun c => deg501 c = j), m501 c = 4 * m167 j := fun j => by
+  have := congrArg (Int.cast : ℤ → ℝ) (fib501 j); push_cast at this; exact this
+
+theorem heckeR : ∀ c j, ∑ c' ∈ Finset.univ.filter (fun c' => deg501 c' = j), B501 c c' = B167 (deg501 c) j :=
+  fun c j => by
+    have := congrArg (Int.cast : ℤ → ℝ) (hecke501 c j); push_cast at this
+    simpa [B501, B167, Matrix.map_apply, Matrix.of_apply] using this
+
+theorem sa167 : ∀ i j, m167 i * B167 i j = m167 j * B167 j i := fun i j => by
+  simp only [m167, B167, Matrix.map_apply, Matrix.of_apply]; exact_mod_cast good167.2.2.2.2.2.1 i j
+theorem sa501 : ∀ i j, m501 i * B501 i j = m501 j * B501 j i := fun i j => by
+  simp only [m501, B501, Matrix.map_apply, Matrix.of_apply]; exact_mod_cast good501.2.2.2.1 i j
+
+/-- The map `e = ½ · pull`. -/
+noncomputable def e501 : (Fin 15 → ℝ) →ₗ[ℝ] (Fin 56 → ℝ) := (1 / 2 : ℝ) • pull deg501 m167 m501
+
+/-- **The degeneracy map `167 → 167·3` is a `CascadeBridge` transition map**: an isometry of the Hodge forms
+(`J − Lap` at 167, `¼ J − Lap` at `167·3`), photon to photon, and Fricke- and `T₂`-equivariant. -/
+theorem map167_501 :
+    (∀ a b, N501.B (e501 a) (e501 b) = C167.B a b) ∧ e501 C167.H = N501.H ∧
+    (∀ v, e501 (C167.F v) = N501.F (e501 v)) ∧ ∀ v, e501 (C167.T 2 v) = N501.T 2 (e501 v) := by
+  refine ⟨fun a b => ?_, ?_, fun v => ?_, fun v => ?_⟩
+  · show Matrix.toBilin' (LD501.KC (1 / 4)) (e501 a) (e501 b) = hodgeLap m167 LD501.μ B167 a b
+    rw [LD501.KC_form]
+    simp only [e501, LinearMap.smul_apply, LinearMap.map_smul, LinearMap.map_smul₂, smul_eq_mul]
+    have h := formC_pull (a := deg501) (m1 := m167) (m3 := m501) (B1 := B167) (B3 := B501) 4 m167_ne m501_ne fibR
+      heckeR (1 / 4) LD501.μ a b
+    rw [show LD501.m = m501 from rfl, show LD501.B LD501.ℓ₀ = B501 from rfl, h, hodgeLap_eq_formC]
+    norm_num
+    ring
+  · show (1 / 2 : ℝ) • pull deg501 m167 m501 m167 = (1 / 2 : ℝ) • m501
+    rw [pull_photon m167_ne]
+  · show (1 / 2 : ℝ) • pull deg501 m167 m501 (fun j => v (c167.fr j)) = fun c => ((1 / 2 : ℝ) • pull deg501 m167 m501 v) (c501.fr c)
+    rw [pull_fricke fr501 (fun c => by simp only [m501]; exact_mod_cast good501.2.2.2.2.2.1 c)
+      (fun j => by simp only [m167]; exact_mod_cast good167.2.2.2.2.2.2.2.1 j) v]
+    rfl
+  · have h := pull_hecke (a := deg501) m167_ne m501_ne heckeR sa167 sa501 (show Fin 15 → ℝ from v)
+    show (1 / 2 : ℝ) • pull deg501 m167 m501 (B167ᵀ *ᵥ (show Fin 15 → ℝ from v))
+      = B501ᵀ *ᵥ ((1 / 2 : ℝ) • pull deg501 m167 m501 (show Fin 15 → ℝ from v))
+    rw [h, Matrix.mulVec_smul]
+
+end RH.Plans.FillM8.Deg501

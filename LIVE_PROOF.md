@@ -4391,3 +4391,16 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `α = (1, √(5/2 + √5), √(5/2 − √5))` (not in `ℚ(√5)`). Generic lemmas `emb`, `emb_isom`, `emb_comm`, `emb_basis`. Corrects
   NOTES_M8 §4 item 3 ("e_T fails between prime levels"): false at 23 → 67. Proof hints: `fill/map23_67_certs.sage`.
   Open: 67 → 107 (is 67's spectrum {3, 2, φ⁻¹, −φ, (−3 ± √5)/2} inside 107's?), 107 → 167, and `U`.
+- NEG (2026-11-06; Tom: "Yes, check 67 → 107"; Sage on `m8_levels.json`, exact): **67 → 107 does not exist**: `T₂` at 67 has
+  eigenvalue 2 and the pair `(−3 ± √5)/2`, absent at 107, and the golden pair is Fricke-even at {23, 67, 199}, Fricke-odd
+  at {107, 167, 191, 251}. Over all 58 FillM8 levels (each `(T₂-factor, Fricke-sign)` block of `q` must occur in `q'`):
+  only `23 → 67`, `23 → 199` (and the trivial level 13) join; nothing leaves 67, 107, 167, 199. Distinct prime levels do not
+  form a Hecke-compatible tower.
+- PROVED (2026-11-06, `fill/FillM8.lean` Part 5, pure trio; Tom: "Levels 167·N", "Yes, 167·3"): **the first rung of the
+  167·N tower.** `gen_501.sage` + `l501.json`: level-3 Eichler level in the 167 algebra, 56 classes `(E, C₃)` (charpoly =
+  Sage `BrandtModule(167, 3)`; its `T₂` spectrum contains level 167's: golden pair and degree-12 block twice, photon once).
+  `good501`, `fib501` (fibre masses `4·m`), `hecke501`, `fr501` by `decide +kernel`; `formC_pull` (index `ψ`: `J` part `ψ²`,
+  `Lap` part `ψ`), `toCascadeLevelC` (`c J − Lap`, `HodgeHyp` for every `c > 0`), `N501` (form `¼ J − Lap`, photon `½ m`),
+  **`map167_501`**: `e = ½ · pull` along `(E, C) ↦ E` is an isometry from FillM8's level 167 to `N501`, photon to photon,
+  Fricke- and `T₂`-equivariant. Open: `N = 5, 7, …`, maps `167·N → 167·NM` and `e_comp`, a directed `CascadeBridge`
+  family, the photon norm against the sealed `level167` (`first_eq`), and `U`.
