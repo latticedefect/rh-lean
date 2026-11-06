@@ -4467,3 +4467,7 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (i+k)/2`) with `isOrder_Lam1`; `isOrder_O` duplicated it. Maximality was not proved anywhere (searched Theorems, Vendor,
   intake; FLT takes `IsMaximalOrder` as a hypothesis). Now **`isMaximalOrder_Lam1_41`**, `isEichlerOrder_Lam1_41` (the
   `hS` field of `Bridge167` on the sealed Ricci-strand order), pure trio.
+- PROVED (same day, `flt_laws/MaximalLam1.lean`, pure trio; Tom: "Generalise to all p"): **`isMaximalOrder_Lam1`**: the
+  sealed `Lam1 m ⊂ BB m = ℍ[ℚ, −1, −(4m+3)]` is a maximal order for every `m` with `p = 4m + 3` prime
+  (`isEichlerOrder_Lam1`; `isMaximalOrder_Lam1_41` for `p = 167` supersedes the transport in `Order167.lean`). Covers the
+  FillM8 Brandt levels `p ≡ 3 (mod 4)` (23, 67, 107, 167, 191, 199, 251, …).
