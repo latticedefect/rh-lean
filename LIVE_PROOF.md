@@ -4356,3 +4356,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `hardy_e8`, `hardy_d4`, `hardy_d2` (unconditional: Hardy's zeros put zeros of the E₈, ℤ⁴, ℤ² spectra on their lines Re s = 1,
   7 / 1, 3 / 1 beyond every height, through the sealed `mellin_P*reg_eq_zero_iff_zeta`). The collapse, the explicit formula,
   Jensen and Hardy are now one wired picture; the open input is still one statement (any rung's lines).
+- PROVED (same day, `dimension_collapse/DimCascade.lean`, pure trio; Tom: "its not the first level", "Yes, write it"): the
+  cascade bridge re-indexed in Tom's order. Rungs `k : ℕ` at `d = 8(k + 1)` (E₈, D16⁺, Leech, BW32, …), level 167 at rung 3
+  (`d = 32`, `eq167`), not at `first` as in the frozen `CascadeBridge`. `rh_of_dimCascade` (a `DimCascade` gives Mathlib RH
+  through the hub), `rung_rank_bound`, `cascade_continues` (with infinite Weil rank at one support the rung dimensions are
+  unbounded, so the cascade cannot stop at d = 32, dim 15). Open: constructing the rungs k ≠ 3 as `CascadeLevel`s (the sealed
+  E₈ / D16 rungs are Mellin spectra, not photon-Hodge forms) and the linear window maps `U`.
