@@ -4435,3 +4435,11 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `primeHeckeSet Λ' ℓ ⊆ primeHeckeSet R ℓ`. Through the sealed (vendored FLT) box splitting
   `Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox` (pure trio; the box splitting was already
   proved). Open: `hsep` (local stabiliser from global) and `hsurj` (an idele with prescribed local components).
+- PROVED (same day, `flt_laws/CosetConditions.lean`, pure trio): **the Hecke law for FLT's forgetful map at `ℓ ∤ N`,
+  `heckeIncidence_forget_eichler`**, on FLT's own `ClassSet`, `HeckeIncidence`, `primeHeckeSet`, `finiteIdeleStabilizer`:
+  for an Eichler order `Λ' ≤ R` (`1 ∈ Λ'`, both closed under products, f.g., `Λ'` spanning, `N R ⊆ Λ'`, no place above both
+  `ℓ` and `N`), the level-`R` Hecke count is the fibre sum of the level-`Λ'` counts. All three coset conditions proved:
+  `primeHeckeSet_subset` (hsub), `primeHeckeSet_sep` (hsep), `primeHeckeSet_surj` (hsurj), plus `stabilizer_le`; tools
+  `singleAdele`, `indAdele`, `adjUnit`, `localBox_mul_of_mem_stabilizer`. No data, no certificates. Open for the tower:
+  `|Γ ∩ xUx⁻¹| / 2 = classWeight` (to match `fibre_mass` with FLT's weights), FLT's `ClassSetHeckeLaws` as stated
+  (its `jointDelta` form), and `U`.
