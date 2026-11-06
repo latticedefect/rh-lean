@@ -4344,3 +4344,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Hejhal parameter sets, rejected by the consensus rule; it shows in every X_n as a persisting state, 24.1235 at n = 256, limit
   24.112). Restored: mean S_∞ on [2, 30] is +0.002 at c₀ = ½ (+0.252 at ¼), so c₀ = ½ is decided on the PSL₂(ℤ) side as well; RMS D₂₅₆
   on [6, 30] is 0.312 (was 0.585); "all 31 Maass eigenvalues r ≤ 30 persist" reads 32.
+- PROVED (same day, `intake/raw/plans_2026-11-05/dimension_collapse/DimensionCollapse.lean`, pure trio, no sorry; Tom: "you're
+  not wiring in the dimension collapse"): the sealed lattice ladder as one chain. `rh_iff_e8Lines` (RH ⟺ every E₈-spectrum zero
+  in 0 < Re s < 8 on Re s ∈ {1, 7}), `rh_iff_d4Lines` (RH ⟺ the ℤ⁴ lines {1, 3}), `e8Lines_iff_d4Lines`, `d2Lines_iff` (the D = 2
+  merge onto Re s = 1 ⟺ RH ∧ GRH(χ₋₄)), `d2Lines_imp_higher` (the collapse to D = 2 gives every rung above it). Each rung is an
+  equivalent form of RH; no rung is proved.
