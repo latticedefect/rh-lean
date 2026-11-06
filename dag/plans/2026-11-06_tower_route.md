@@ -8,8 +8,9 @@ Status: **SEALED** (tag `sealed/<id>`), **INTAKE** (proved, pure trio, in an int
 ```
 RiemannHypothesis (Mathlib)
  └ RH.riemann_hypothesis_of_zeta_ne_zero ............................................ SEALED
-    └ RH.zeta_ne_zero_of_half_lt_re (the leaf, `by sorry`) ............................ OPEN
-       └ (to wire) RH.CascadeBridge.rh_of_cascadeBridge : CascadeBridge → RH ............. SEALED
+    └ RH.zeta_ne_zero_of_half_lt_re (the leaf) ......................................... wired (2026-11-06) to the
+       stitched door: its one open input is RH.Stitch.TransferStep.widen_core (dag/plans/2026-11-06_wire_leaf.md)
+       └ (alternative) RH.CascadeBridge.rh_of_cascadeBridge : CascadeBridge → RH .......... SEALED, not wired
           ├ (A) the tower: levels + transition maps
           └ (B) the window map U (fields vis, vis_exhaust, U, U_orth, U_weil, U_F, U_T, U_compat)
 ```
@@ -25,12 +26,12 @@ statement node for the input, the leaf's closing line set to the door applied to
 | the tower must be unbounded | SEALED | `CascadeBridge.dimension_unbounded` |
 | level builder from Brandt facts (Hodge by Perron–Frobenius) | INTAKE | `fill/FillM8.lean` `toCascadeLevel`, `toCascadeLevelC`, `scaleForm` |
 | box splitting `Λ ⊗ Ẑ = ∏ Λ_v` | SEALED (vendored FLT) | `Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox` |
-| Hecke law of the forgetful map `ClassSet U' → ClassSet U` at `ℓ ∤ N` | INTAKE | `flt_laws/CosetConditions.lean` `heckeIncidence_forget_eichler` (hsub, hsep, hsurj, `stabilizer_le`) |
-| fibre masses `Σ 1/|Γ ∩ gU'g⁻¹| = [U:U']/|Γ ∩ xUx⁻¹|` | INTAKE | `flt_laws/FibreMass.lean` `fibre_mass` |
-| FLT's `classWeight = |Γ ∩ xUx⁻¹|/2` | INTAKE | `flt_laws/ClassWeight.lean` `classWeight_eq` |
+| Hecke law of the forgetful map `ClassSet U' → ClassSet U` at `ℓ ∤ N` | SEALED (unit 33) | `RH.FLTLaws.heckeIncidence_forget_eichler` (hsub, hsep, hsurj, `stabilizer_le`) |
+| fibre masses `Σ 1/|Γ ∩ gU'g⁻¹| = [U:U']/|Γ ∩ xUx⁻¹|` | SEALED (unit 33) | `RH.FLTLaws.fibre_mass` |
+| FLT's `classWeight = |Γ ∩ xUx⁻¹|/2` | SEALED (unit 33) | `RH.FLTLaws.classWeight_eq` |
 | pullback along a fibre map: isometry (`J` scales `ψ²`, `Lap` `ψ`), Hecke, Fricke, composition | INTAKE | `fill/FillM8.lean` Parts 5–6 `formC_pull`, `pull_hecke`, `pull_fricke`; `pull_comp` (checked, not committed) |
 | `Lam1 m` is an order in `ℍ[ℚ, −1, −(4m+3)]` | SEALED | `RH.Thesis.Ricci.CMOrders.isOrder_Lam1` |
-| `Lam1 m` is maximal for every prime `p = 4m + 3` | INTAKE | `flt_laws/MaximalLam1.lean` `isMaximalOrder_Lam1` |
+| `Lam1 m` is maximal for every prime `p = 4m + 3` | SEALED (unit 33) | `RH.MaximalLam1.isMaximalOrder_Lam1` |
 | ramified exactly at `p` (`IsDefiniteRamifiedExactlyAt (−1) (−p) p`) | OPEN | norm form `x² + y² + p(z² + w²)`; no Hilbert symbol in Mathlib |
 | mass self-adjointness of FLT's `T_ℓ` | OPEN | involution `h ↦ ℓh⁻¹` of `primeHeckeSet` + `fibre_mass`, `classWeight_eq` |
 | `B ⊗ ℚ_ℓ ≅ M₂(ℚ_ℓ)` (`ℓ ≠ p`) and row sums `ℓ + 1` | OPEN (hard) | local splitting; count of index-`ℓ` sublattices |
