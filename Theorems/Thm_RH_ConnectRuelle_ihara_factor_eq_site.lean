@@ -19,6 +19,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Matrix
 
+/-- `2u² - lam u + 1 = 1 - (lam/√2)(√2 u) + (√2 u)²`. -/
 @[blueprint "thm:rh-connectruelle-ihara-factor-eq-site"]
 theorem ihara_factor_eq_site (lam : ℝ) (u : ℂ) :
     2 * u ^ 2 - lam * u + 1 =

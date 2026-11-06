@@ -19,7 +19,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- `S N` is `2π`-periodic: `S N (φ - m * 2π) = S N φ` for integer `m`. -/
+/-- `S N` is `2π`-periodic: `S N (φ - m * 2π) = S N φ` for integer `m`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — S 2pi-periodic -/
 @[blueprint "thm:rh-squarewave-s-periodic"]
 lemma S_periodic (N : ℕ) (φ : ℝ) (m : ℤ) : S N (φ - m * (2 * Real.pi)) = S N φ := by p2m_exact_reverting @P2MW.S_RH_SquareWave_S_periodic.solution
 

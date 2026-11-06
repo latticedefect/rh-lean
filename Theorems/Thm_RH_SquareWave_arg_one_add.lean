@@ -21,7 +21,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- For `0 < φ < π`, `arg (1 + exp (φ I)) = φ / 2`. -/
+/-- For `0 < φ < π`, `arg (1 + exp (φ I)) = φ / 2`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — arg(1+e^{i phi}) -/
 @[blueprint "thm:rh-squarewave-arg-one-add"]
 lemma arg_one_add (φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) :
     arg (1 + Complex.exp (φ * I)) = φ / 2 := by p2m_exact_reverting @P2MW.S_RH_SquareWave_arg_one_add.solution

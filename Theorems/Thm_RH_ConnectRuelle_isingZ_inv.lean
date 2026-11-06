@@ -20,6 +20,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.Ruelle.NSpinFull
 
+/-- For symmetric `J` and all `z i ≠ 0`, `isingZ n J β z = (Π z i) * isingZ n J β (fun i => (z i)⁻¹)`. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — inversion identity Z(z)=prod z * Z(1/z) -/
 @[blueprint "thm:rh-connectruelle-isingz-inv"]
 theorem isingZ_inv (n : ℕ) (J : Fin n → Fin n → ℝ) (hJsymm : ∀ i j, J i j = J j i) (β : ℝ)
     (z : Fin n → ℂ) (hz : ∀ i, z i ≠ 0) :

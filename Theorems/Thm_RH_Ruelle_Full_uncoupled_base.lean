@@ -19,7 +19,7 @@ namespace RH.Ruelle.Full
 noncomputable section
 open Complex
 
-/-- **The uncoupled base case**: ∏(1+zᵢ) is nonvanishing for all n. -/
+/-- If all $\|z_i\|<1$ ($i<n$) then $\prod_i(1+z_i)\neq0$. -/
 @[blueprint "thm:rh-ruelle-full-uncoupled-base"]
 theorem uncoupled_base (n : ℕ) (z : Fin n → ℂ)
     (hz : ∀ i, ‖z i‖ < 1) :

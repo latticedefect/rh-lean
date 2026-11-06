@@ -16,8 +16,7 @@ namespace RH.Ruelle.AsanoLemma
 noncomputable section
 open Complex
 
-/-- **Helper**: given nonzero `u v : ℂ`, there is a unit-norm `w` with
-    `u * w` equal to the nonnegative real multiple `(‖u‖/‖v‖) • v` of `v`. -/
+/-- For nonzero complex $u,v$ there is $w$ with $\|w\|=1$ and $uw=(\|u\|/\|v\|)\,v$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — phase alignment for Asano's lemma -/
 @[blueprint "thm:rh-ruelle-asanolemma-exists-unit-aligning"]
 theorem exists_unit_aligning {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) :
     ∃ w : ℂ, ‖w‖ = 1 ∧ u * w = ((‖u‖ / ‖v‖ : ℝ) : ℂ) * v := by p2m_exact_reverting @P2MW.S_RH_Ruelle_AsanoLemma_exists_unit_aligning.solution

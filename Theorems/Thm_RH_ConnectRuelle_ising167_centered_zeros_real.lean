@@ -16,8 +16,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Thesis.Ramanujan167 Matrix
 
-/-- The centered Lee-Yang approximant of the sealed 167 graph, `c e^{-15 i sigma t / 2} Z(e^{i sigma t})`, has only real
-zeros. -/
+/-- For `β, σ > 0` and `c ≠ 0`, every zero `t` of the centered Lee-Yang approximant `wZ 15 Jmass β σ (fun _ => 1) c` is real. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — level-167 centered approximant is real-rooted -/
 @[blueprint "thm:rh-connectruelle-ising167-centered-zeros-real"]
 theorem ising167_centered_zeros_real (β σ : ℝ) (hβ : 0 < β) (hσ : 0 < σ) (c : ℂ) (hc : c ≠ 0) (t : ℂ)
     (h : wZ 15 Jmass β σ (fun _ => 1) c t = 0) : t.im = 0 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ising167_centered_zeros_real.solution

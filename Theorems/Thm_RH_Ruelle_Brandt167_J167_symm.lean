@@ -14,6 +14,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex
 
+/-- `J167` is symmetric: `J167 i j = J167 j i`. -/
 @[blueprint "thm:rh-ruelle-brandt167-j167-symm"]
 theorem J167_symm : ∀ i j : Fin 15, J167 i j = J167 j i := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Brandt167_J167_symm.solution
 

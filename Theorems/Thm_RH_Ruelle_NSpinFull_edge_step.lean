@@ -16,21 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- **The contraction step.** If `isingZ n J β` is nonvanishing on the whole
-    polydisc, so is `isingZ n (updateEdge n J i j t) β`, for `i ≠ j` and
-    `t ≥ 0`. Proof: write `isingZ n J β z = A + B·zᵢ + C·zⱼ + D·zᵢzⱼ` via
-    `biaffine_split` (`A,B,C,D` are the four filtered sums of `isingWeight`,
-    depending only on the spectator coordinates); form
-    `Q(x,x',y,y') := (A+Bx+Cy+Dxy)·(1+ax'+ay'+x'y')` (a product of two
-    independently nonvanishing multi-affine forms, the second being the
-    already-proven 2-spin kernel `Full.single_edge_nonvanishing` with real
-    `a = exp(-2βt) ∈ (0,1]`); contract `(x,x') → u` via `asano_general`
-    (applied for each fixed `y,y'`), then contract `(y,y') → v` via
-    `asano_general` again; the result is exactly
-    `A + aB·u + aC·v + D·uv ≠ 0` on the bidisc, which — by the four
-    weight-ratio facts above, re-assembled through `biaffine_split` applied
-    to `updateEdge n J i j t` — is exactly `isingZ n (updateEdge n J i j t) β`
-    evaluated at `u = zᵢ, v = zⱼ`. -/
+/-- For $\beta>0$, $i\ne j$ and $t\ge0$: if $Z_{J,\beta}$ is nonzero on the open unit polydisc, so is $Z$ for $J$ with $t$ added on edge $(i,j)$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — adding an edge of strength t>=0 preserves Lee-Yang -/
 @[blueprint "thm:rh-ruelle-nspinfull-edge-step"]
 theorem edge_step (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
     (hZ : ∀ z : Fin n → ℂ, (∀ k, ‖z k‖ < 1) → isingZ n J β z ≠ 0)

@@ -21,18 +21,7 @@ namespace RH.Ruelle.AsanoLemma
 noncomputable section
 open Complex
 
-/-- **The bi-affine split.** For ANY complex-valued weight `w` on
-    `Finset (Fin n)` (not depending on `z`), the multi-affine sum
-    `Σ_S w(S) · ∏_{k∈S} z(k)` splits, for two fixed distinct indices `i ≠ j`,
-    into the bi-affine form `A + z(i)·B + z(j)·C + z(i)·z(j)·D`, where
-    `A, B, C, D` are the four filtered sub-sums (over `i∉S∧j∉S`, `i∈S∧j∉S`,
-    `i∉S∧j∈S`, `i∈S∧j∈S` respectively, with the `z(i)` and/or `z(j)` factor
-    pulled out of the product via `Finset.erase`). This is the generic
-    combinatorial engine behind `isingZ`'s bi-affine structure in any two
-    spin coordinates: `isingZ`'s weight `exp(-2β·cut(S))` does not depend on
-    `z` at all, so `isingZ n J β z` is exactly an instance of this shape —
-    but `isingZ` itself lives in `NSpinFull.lean`, imported *after* this
-    file, so this lemma is proved here for a fully general weight `w`. -/
+/-- For any weight `w` on subsets of `Fin n` and distinct `i ≠ j`, the sum `Σ_S w S * Π_{k∈S} z k` equals the sum of four filtered sub-sums (S avoiding both i,j; containing only i; only j; both), with the factors `z i` and/or `z j` pulled out. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — split subset sum over (i,j) membership -/
 @[blueprint "thm:rh-ruelle-asanolemma-biaffine-split"]
 theorem biaffine_split {n : ℕ} (w : Finset (Fin n) → ℂ) (z : Fin n → ℂ)
     (i j : Fin n) (hij : i ≠ j) :

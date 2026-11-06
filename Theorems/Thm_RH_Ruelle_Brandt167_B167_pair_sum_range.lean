@@ -13,8 +13,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex RH.Ruelle.BrandtData
 
-/-- The integer bound underlying `J167`'s range: every entry pair sum lies in `[0, 6]`.
-    Discharged by `decide` over the 225 concrete integer entries of `B167`. -/
+/-- For all $i,j$, $0\le B_{ij}+B_{ji}\le6$. -/
 @[blueprint "thm:rh-ruelle-brandt167-b167-pair-sum-range"]
 theorem B167_pair_sum_range : ∀ i j : Fin 15, 0 ≤ B167 i j + B167 j i ∧ B167 i j + B167 j i ≤ 6 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Brandt167_B167_pair_sum_range.solution
 

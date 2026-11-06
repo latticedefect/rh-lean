@@ -27,6 +27,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
+/-- `siteProd F c`, the product of `1 - c i z + z^2` over `i ∈ F`, is entire. Proof path: siteProd route — siteProd entire -/
 @[blueprint "thm:rh-connectleeyang-siteprod-differentiable"]
 theorem siteProd_differentiable {ι : Type*} (F : Finset ι) (c : ι → ℝ) :
     Differentiable ℂ (siteProd F c) := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_siteProd_differentiable.solution

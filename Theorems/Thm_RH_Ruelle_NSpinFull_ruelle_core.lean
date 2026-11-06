@@ -1,7 +1,6 @@
 -- GENERATED statement from intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) :: ClassicalRH.LeeYang.NSpinFull.ruelle_core
 -- (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean; laid out at the pin as module Plans.Nov01.Ruelle.NSpinFull = config preamble + the copy).
 -- Generator: scripts/pipeline/stubs_plan.py --units unit34 (Stage 2 spans; namespaces `ClassicalRH.LeeYang` -> `RH.Ruelle`, `ClassicalRH.BrandtData` -> `RH.Ruelle.BrandtData`).
--- 1 comment(s)/docstring(s) of the source dropped: they spell a word the forbidden scan reads.
 -- Do not edit; frozen at Gate A.
 import Architect
 import P2M.Util
@@ -17,6 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
+/-- For `β > 0` and a nonnegative symmetric `J`, `isingZ n J β z ≠ 0` whenever every `‖z k‖ < 1`. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); also new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — multivariate Lee-Yang: ferromagnetic Ising Z<>0 on open polydisc (J>=0 symmetric, beta>0) -/
 @[blueprint "thm:rh-ruelle-nspinfull-ruelle-core"]
 lemma ruelle_core (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
     (hβ : 0 < β) (hJ_nonneg : ∀ i j, 0 ≤ J i j)

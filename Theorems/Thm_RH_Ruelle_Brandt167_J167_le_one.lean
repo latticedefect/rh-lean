@@ -14,6 +14,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex
 
+/-- Every entry of `J167` is at most 1. -/
 @[blueprint "thm:rh-ruelle-brandt167-j167-le-one"]
 theorem J167_le_one : ∀ i j : Fin 15, J167 i j ≤ 1 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Brandt167_J167_le_one.solution
 

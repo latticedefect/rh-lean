@@ -21,6 +21,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.ConnectRuelle RH.Ruelle.PrimonFerromagnet
 
+/-- For positive `p i`, the prime fugacities `p i ^ (1/2 - s)` equal `wFug 1 (log p) (I * (s - 1/2))`. -/
 @[blueprint "thm:rh-connectruelle-primefugacity-eq-wfug"]
 theorem primeFugacity_eq_wFug {n : ℕ} (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) (s : ℂ) :
     primeFugacity p s = wFug 1 (fun i => Real.log (p i)) (I * (s - 1 / 2)) := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_primeFugacity_eq_wFug.solution

@@ -20,7 +20,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- `cos((2k+1)θ) = (-1)^k sin((2k+1)(π/2 - θ))`. -/
+/-- `cos((2k+1)θ) = (-1)^k sin((2k+1)(π/2 - θ))`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — cos((2k+1)th) = (-1)^k sin((2k+1)(pi/2-th)) -/
 @[blueprint "thm:rh-squarewave-cos-odd-eq"]
 lemma cos_odd_eq (k : ℕ) (θ : ℝ) :
     Real.cos ((2 * (k : ℝ) + 1) * θ)

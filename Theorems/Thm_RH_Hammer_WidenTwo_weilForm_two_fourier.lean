@@ -30,8 +30,7 @@ section
 open RH.Thesis MeasureTheory
 open scoped ArithmeticFunction
 
-/-- **The n = 2 rung, exactly, in Fourier form**: on a photon-free level-3 window,
-`weilForm 2 g = (1/π) ∫₀^∞ ĝ(τ)² (k(τ) − √2 log 2 cos(τ log 2)) dτ`. -/
+/-- For a level-3 window $g$ with zero pole moment, $W_2(g)=\frac1\pi\int_0^\infty\hat g(\tau)^2K_2(\tau)\,d\tau$, where $K_2(\tau)=k(\tau)-\sqrt2\log2\cos(\tau\log2)$. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — exact Fourier form of the n=2 rung: W_2(g)=(1/pi) int_0^inf ghat^2 K2 on pole-free level-3 windows -/
 @[blueprint "thm:rh-hammer-widentwo-weilform-two-fourier"]
 theorem weilForm_two_fourier {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
     weilForm 2 g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenTwo_weilForm_two_fourier.solution

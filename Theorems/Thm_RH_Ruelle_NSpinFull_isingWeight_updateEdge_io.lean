@@ -19,9 +19,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Weight ratio, "i-only" class: `i ∈ S, j ∉ S` — adding the edge `(i,j)`
-    adds exactly `t` to the cut sum (the single term `(p,q) = (i,j)`), so the
-    weight is multiplied by `exp(-2βt)`. -/
+/-- For $i\ne j$, $i\in S$, $j\notin S$, adding $t$ on edge $(i,j)$ multiplies the weight of $S$ by $e^{-2\beta t}$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-io"]
 lemma isingWeight_updateEdge_io (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
     (hij : i ≠ j) (t : ℝ) (S : Finset (Fin n)) (hiS : i ∈ S) (hjS : j ∉ S) :

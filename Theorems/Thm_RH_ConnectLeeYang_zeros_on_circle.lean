@@ -21,8 +21,7 @@ namespace RH.ConnectLeeYang
 section
 open Complex Filter Topology
 
-/-- Self-inversive exclusion: no zero in the open unit disc, zeros reflected under `z ↦ 1/conj z`, ⟹ every zero
-lies on `|z| = 1`.  (Same mathematics as thesis `ClassicalRH/LeeYang/Proof.lean :: zeros_on_unit_circle`.) -/
+/-- If `P` has no zero in the open unit disc and `P z = 0` implies `P (1 / conj z) = 0` for `z ≠ 0`, then every zero of `P` has `‖z‖ = 1`. Proof path: real-zero door (Lee-Yang class) — Lee-Yang + self-inversive => zeros on circle -/
 @[blueprint "thm:rh-connectleeyang-zeros-on-circle"]
 theorem zeros_on_circle {P : ℂ → ℂ}
     (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0)

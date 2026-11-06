@@ -20,7 +20,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- `isingZ` unfolds to the `biaffine_split`-compatible weighted-sum shape. -/
+/-- $Z(z)=\sum_{S}\mathrm{isingWeight}(S)\prod_{k\in S}z_k$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: definition unfold -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingz-eq-sum"]
 lemma isingZ_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : Fin n → ℂ) :
     isingZ n J β z

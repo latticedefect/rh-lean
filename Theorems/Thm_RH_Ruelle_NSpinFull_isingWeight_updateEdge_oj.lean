@@ -19,8 +19,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Weight ratio, "j-only" class: symmetric to `isingWeight_updateEdge_io`
-    via `updateEdge_comm`. -/
+/-- For $i\ne j$, $i\notin S$, $j\in S$, adding $t$ on edge $(i,j)$ multiplies the weight of $S$ by $e^{-2\beta t}$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-oj"]
 lemma isingWeight_updateEdge_oj (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
     (hij : i ≠ j) (t : ℝ) (S : Finset (Fin n)) (hiS : i ∉ S) (hjS : j ∈ S) :

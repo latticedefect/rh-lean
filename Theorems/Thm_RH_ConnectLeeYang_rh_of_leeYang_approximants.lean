@@ -37,8 +37,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- **Lee–Yang representation of Ξ ⟹ RH** (the thesis's `rh_of_leeYangRepresentation`, with `ruelle_core` replaced by the
-hypothesis `hLY` (the thesis proves it for ferromagnetic Ising in `NSpinFull.ruelle_core`); the sealed Hurwitz door replaces the thesis's `HurwitzZeros.im_eq_zero_of_limit`). -/
+/-- If entire functions `P k` have no zero in the open unit disc and zero sets closed under `z ↦ 1/conj z`, and `c k * P k (exp (I σ_k t))` converges locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) and siteProd route — DOOR (RH): Lee-Yang approximants P_k(e^{i sigma_k t}) -> xiLine -/
 @[blueprint "thm:rh-connectleeyang-rh-of-leeyang-approximants"]
 theorem rh_of_leeYang_approximants (P : ℕ → ℂ → ℂ) (hPd : ∀ k, Differentiable ℂ (P k))
     (c : ℕ → ℂ) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0)

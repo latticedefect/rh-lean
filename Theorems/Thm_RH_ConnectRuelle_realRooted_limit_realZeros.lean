@@ -27,8 +27,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- **Newman's closure (the limit half of the Lee-Yang bridge).**  A locally uniform limit `F` of entire functions
-`G k` with only real zeros has only real zeros, unless `F ≡ 0`.  (Sealed Hurwitz on each open half plane.) -/
+/-- If entire `G k` have only real zeros and converge locally uniformly to `F` with `F w ≠ 0` for some `w`, then every zero of `F` is real. -/
 @[blueprint "thm:rh-connectruelle-realrooted-limit-realzeros"]
 theorem realRooted_limit_realZeros {G : ℕ → ℂ → ℂ} {F : ℂ → ℂ}
     (hGd : ∀ k, Differentiable ℂ (G k)) (hGreal : ∀ k z, G k z = 0 → z.im = 0)

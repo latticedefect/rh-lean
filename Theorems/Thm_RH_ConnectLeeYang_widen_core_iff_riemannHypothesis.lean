@@ -16,7 +16,7 @@ namespace RH.ConnectLeeYang
 section
 open Filter RH.Thesis
 
-/-- **`widen_core` is exactly RH.**  (⇒ sealed `riemannHypothesis_of_widen_core_vendored`; ⇐ hub + `widen_core_iff`.) -/
+/-- The statement that `0 ≤ weilForm n g` for all `n ≥ 2` with photon-free positivity at level `n` and every level-`(n+1)` window `g` with zero pole moment is equivalent to the Riemann Hypothesis. Proof path: equivalence of open widen_core with RH — widen_core hypothesis (all n) <-> RH -/
 @[blueprint "thm:rh-connectleeyang-widen-core-iff-riemannhypothesis"]
 theorem widen_core_iff_riemannHypothesis :
     (∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →

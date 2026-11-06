@@ -18,7 +18,7 @@ namespace RH.Hammer.WidenTwoTail
 section
 open RH.Thesis RH.Thesis.CC
 
-/-- The first 20 terms of the series `Σ termK n 24` sum to at least 6.4. -/
+/-- The first 20 terms of the series `Σ termK n 24` sum to at least 6.4. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — numeric: first 20 terms of the k-series at tau=24 sum >= 6.4 -/
 @[blueprint "thm:rh-hammer-widentwotail-partial-24"]
 lemma partial_24 : (6.4 : ℝ) ≤ ∑ n ∈ Finset.range 20, termK n 24 := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenTwoTail_partial_24.solution
 

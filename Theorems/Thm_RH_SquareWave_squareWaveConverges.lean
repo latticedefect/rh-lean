@@ -22,7 +22,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- For every `θ` with `cos θ ≠ 0`, the square-wave partial sums `squareWavePartialSum N θ` converge as `N → ∞` to `1` if `cos θ > 0` and to `-1` if `cos θ < 0`. -/
+/-- For every `θ` with `cos θ ≠ 0`, the square-wave partial sums `squareWavePartialSum N θ` converge as `N → ∞` to `1` if `cos θ > 0` and to `-1` if `cos θ < 0`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — square-wave series converges to +-1 away from cos=0 -/
 @[blueprint "thm:rh-squarewave-squarewaveconverges"]
 theorem squareWaveConverges :
     ∀ θ : ℝ, Real.cos θ ≠ 0 →

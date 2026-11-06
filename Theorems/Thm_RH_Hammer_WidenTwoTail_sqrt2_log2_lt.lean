@@ -16,7 +16,7 @@ namespace RH.Hammer.WidenTwoTail
 
 section
 
-/-- `√2 * log 2 < 0.99`. -/
+/-- `√2 * log 2 < 0.99`. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — numeric: sqrt2*log2 < 0.99 -/
 @[blueprint "thm:rh-hammer-widentwotail-sqrt2-log2-lt"]
 lemma sqrt2_log2_lt : Real.sqrt 2 * Real.log 2 < 0.99 := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenTwoTail_sqrt2_log2_lt.solution
 

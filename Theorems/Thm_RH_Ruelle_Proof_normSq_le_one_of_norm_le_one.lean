@@ -18,6 +18,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
+/-- If `‖a‖ ≤ 1` then `Complex.normSq a ≤ 1`. -/
 @[blueprint "thm:rh-ruelle-proof-normsq-le-one-of-norm-le-one"]
 theorem normSq_le_one_of_norm_le_one {a : ℂ} (ha : ‖a‖ ≤ 1) : Complex.normSq a ≤ 1 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Proof_normSq_le_one_of_norm_le_one.solution
 

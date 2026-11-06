@@ -20,7 +20,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- The square-wave partial sum satisfies `squareWavePartialSum N θ = (4/π) * S N (π/2 - θ)`. -/
+/-- The square-wave partial sum satisfies `squareWavePartialSum N θ = (4/π) * S N (π/2 - θ)`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — partial sums rewritten via S -/
 @[blueprint "thm:rh-squarewave-swp-eq"]
 lemma sWP_eq (N : ℕ) (θ : ℝ) :
     squareWavePartialSum N θ = (4 / Real.pi) * S N (Real.pi / 2 - θ) := by p2m_exact_reverting @P2MW.S_RH_SquareWave_sWP_eq.solution

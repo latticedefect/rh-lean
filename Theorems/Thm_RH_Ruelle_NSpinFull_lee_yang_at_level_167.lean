@@ -16,15 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- **The framework's Lee-Yang at level 167 for n spins.**
-
-    Specialization to the Brandt matrix B_q(167):
-    - n = 15 (or H(p) for general p)
-    - J = normalized Brandt matrix (Eichler: nonneg, symm after normalization)
-    - β = inverse temperature
-
-    The partition function of the Ising model on B_q(167) is nonvanishing
-    inside the polydisc at every temperature. -/
+/-- For any real `15 × 15` matrix `J` that is symmetric with entries in `[0, 1]`, any `β > 0` and any `z` with every `‖z k‖ < 1`, `isingZ 15 J β z ≠ 0`. -/
 @[blueprint "thm:rh-ruelle-nspinfull-lee-yang-at-level-167"]
 theorem lee_yang_at_level_167
     (J : Fin 15 → Fin 15 → ℝ) (β : ℝ) (hβ : 0 < β)

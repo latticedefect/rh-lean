@@ -16,8 +16,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- **Every zero of the centered Lee-Yang approximant is real.**  `Im t > 0`: every fugacity has norm `< 1`
-(`ruelle_core`).  `Im t < 0`: every fugacity has norm `> 1` (inversion identity + `ruelle_core`). -/
+/-- For $\beta,\sigma,\omega_i>0$, $J\ge0$ symmetric and $c\neq0$, every zero $t$ of the centered Lee-Yang approximant $wZ(t)=c\,e^{-i\sigma(\sum\omega_i)t/2}Z(e^{i\sigma\omega_it})$ is real. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — every zero of centered Ising approximant wZ is real (finite-volume Newman) -/
 @[blueprint "thm:rh-connectruelle-wz-zeros-real"]
 theorem wZ_zeros_real (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ)
     (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)

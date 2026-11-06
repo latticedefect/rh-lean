@@ -20,7 +20,7 @@ namespace RH.Hammer.WidenEps
 section
 open RH.Thesis RH.Thesis.GoldenNotEventually
 
-/-- If `Λ(n+1) > 0`, `ε ≥ 0`, then `archKernel (0/λ) - 2 * primeCos λ (n+1) 0 < (1 - ε) * (archKernel 0 - 2 * primeCos 1 n 0)` for every `λ`. -/
+/-- If `Λ(n+1) > 0`, `ε ≥ 0`, then `archKernel (0/λ) - 2 * primeCos λ (n+1) 0 < (1 - ε) * (archKernel 0 - 2 * primeCos 1 n 0)` for every `λ`. Proof path: widen_core dilation route (obstruction analysis) — at tau=0 the pointwise comparison fails for every eps>=0 and every stretch when Lambda(n+1)>0 (pointwise kernel domination is dead at both ends) -/
 @[blueprint "thm:rh-hammer-wideneps-kernel-ineq-fails-at-zero"]
 theorem kernel_ineq_fails_at_zero {lam ε : ℝ} (n : ℕ) (hε : 0 ≤ ε)
     (hΛ : 0 < ArithmeticFunction.vonMangoldt (n + 1)) :

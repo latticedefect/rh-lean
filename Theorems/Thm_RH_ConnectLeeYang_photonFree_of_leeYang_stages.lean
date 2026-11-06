@@ -38,6 +38,7 @@ variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
   (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
 include ha hL hL2 hLζ hconv
 
+/-- Under the Lee-Yang stage hypotheses, photon-free positivity holds: `weilForm x g ≥ 0` for every level-`x` window `g` (`x > 1`) with zero pole moment. Proof path: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — DOOR (PhotonFreePositivity) -/
 @[blueprint "thm:rh-connectleeyang-photonfree-of-leeyang-stages"]
 theorem photonFree_of_leeYang_stages : RH.Thesis.PhotonFree.PhotonFreePositivity := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_photonFree_of_leeYang_stages.solution
 

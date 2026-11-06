@@ -14,6 +14,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex
 
+/-- Every entry of `J167` is nonnegative. -/
 @[blueprint "thm:rh-ruelle-brandt167-j167-nonneg"]
 theorem J167_nonneg : ∀ i j : Fin 15, 0 ≤ J167 i j := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Brandt167_J167_nonneg.solution
 

@@ -44,6 +44,17 @@ def review():   # spec `review`: the docstring review (Tom: "making sure the doc
             if n == new or n.startswith(new + '.'): return old + n[len(new):]
         return n
     return {src(n): r for n, r in out.items()} | out
+def docstrings():   # Tom: docstrings rot the next session's context; "if anything it should be pointing the why on the proof path".
+    # Every node with a review row gets: what its Lean statement says (the review's corrected text, or its plain sentence when the
+    # source docstring was accurate), then why it is on the proof path (the triage's route and role). No status, history, dates.
+    T = triage(); out = {}
+    for n, r in review().items():
+        base = r['corrected'] if r['verdict'] in ('STALE', 'FALSE', 'MISSING') and r['corrected'] else r['words']
+        if not base: continue
+        tr = T.get(n, [])
+        why = f" Proof path: {tr[4]} — {tr[5]}" if len(tr) > 5 and tr[4] and tr[4].lower() not in ('none', '-') else ''
+        out[n] = (base.rstrip() + ('' if base.rstrip().endswith('.') else '.') + why).replace('-/', '- /')
+    return out
 def imported_bundles():   # spec `import_bundles`: sealed Def bundles of earlier units whose definitions this unit's statements use
     out = {}
     for b in SPEC.get('import_bundles', []):
@@ -73,12 +84,13 @@ def config(bundle):
         # theorem names with their enclosing namespace (nesting-aware, `end` closes)
         st = [];
         for ln in src.split('\n'):
-            m = re.match(r'^namespace (\S+)\s*$', ln); e = re.match(r'^end (\S+)\s*$', ln)
+            m = re.match(r'^namespace (\S+)\s*$', ln); sc = re.match(r'^(?:noncomputable )?section\b', ln); e = re.match(r'^end\b', ln)
             if m: st.append(m.group(1)); continue
+            if sc: st.append(None); continue   # a section opens a scope with no name: `end` must close it, not a namespace
             if e and st: st.pop(); continue
             t = re.match(r'^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma) (\S+)', ln)
             if t:
-                full = '.'.join(st + [t.group(1)])
+                full = '.'.join([x for x in st if x] + [t.group(1)])
                 v = T.get(full, [None, None, ''])[2]
                 if full in absorbed: continue
                 if v.startswith(DROP): dropped.append((full, v)); continue
@@ -95,7 +107,7 @@ def config(bundle):
            'external_bundles': {b: {'decls': d, 'why': f"the definitions (and the lemmas their values use) that the {U} node statements of {d[0][0].split('.')[-1]}.lean need; frozen with this unit"} for b, d in bundles.items()},
            'open_statements': {}, 'extra_imports': {}, 'mathlib_renames': {}, 'proof_patches': {}, 'nodes': nodes,
            'imported_bundles': imported_bundles(),
-           'docstrings': {n: r['corrected'] for n, r in review().items() if r['verdict'] in ('STALE', 'FALSE', 'MISSING') and r['corrected']},
+           'docstrings': docstrings(),
            'imported_nodes': {n['rh']: 'Theorems.Thm_' + n['rh'].replace('.', '_') for u in SPEC.get('import_units', [])
                               for n in json.load(open(os.path.join(REPO, 'scripts/pipeline/units', u + '.json')))['nodes']}}
     json.dump(cfg, open(CFGP, 'w'), indent=1, ensure_ascii=False)
@@ -154,6 +166,7 @@ def closure(cfg):
     return [[R[d]['module'], d] for d in sorted(seen, key=lambda d: ([c['module'] for c in cfg['modules']].index(R[d]['module']), R[d]['startLine']))]
 if STEP == 'stage':
     cfg, dropped = config([]); layout(cfg); compile_all(cfg); stage_all(cfg)
+    cfg, dropped = config([])   # now with Lean's declaration graph: only real declarations are nodes
     b = closure(cfg); json.dump(b, open(f'{W}/bundle.json', 'w'), indent=0, ensure_ascii=False)
     cfg, dropped = config(b); b2 = closure(cfg); assert b2 == b or set(map(tuple, b2)) <= set(map(tuple, b)), 'closure moved'
     print(f'{len(cfg["nodes"])} nodes, {len(b)} bundled declarations, {len(dropped)} dropped (already sealed / Mathlib / a copy):')

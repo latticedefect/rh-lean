@@ -21,7 +21,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Every weight in the Ising partition function is a positive real. -/
+/-- Every Ising weight $\exp(-2\beta\,\mathrm{cut}(S))$ is a positive real. -/
 @[blueprint "thm:rh-ruelle-nspinfull-ising-weight-pos"]
 lemma ising_weight_pos (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
     (S : Finset (Fin n)) :

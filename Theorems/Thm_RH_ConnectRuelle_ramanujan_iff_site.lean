@@ -18,7 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Matrix
 
-/-- The Ramanujan bound `lam^2 <= 8` is the sealed Lee-Yang site hypothesis `c^2 <= 4` for `c = lam / sqrt 2`. -/
+/-- For real `lam`, `lam ^ 2 ≤ 8` iff `(lam / √2) ^ 2 ≤ 4`. -/
 @[blueprint "thm:rh-connectruelle-ramanujan-iff-site"]
 theorem ramanujan_iff_site (lam : ℝ) : lam ^ 2 ≤ 8 ↔ (lam / Real.sqrt 2) ^ 2 ≤ 4 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ramanujan_iff_site.solution
 

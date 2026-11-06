@@ -14,8 +14,7 @@ namespace RH.Hammer.WidenHammer
 section
 open RH.Thesis
 
-/-- **The obstruction, kernel side:** the stretched window sees the archimedean kernel at `u/λ`, which is *smaller*
-(`archKernel_mono`), so dilation lowers the archimedean energy of every window. -/
+/-- For $\lambda\ge1$ and $u\ge0$, $k(u/\lambda)\le k(u)$. Proof path: widen_core dilation reformulation (LIVE input) — archKernel(u/lambda)<=archKernel u for lambda>=1: dilation lowers arch energy (obstruction side) -/
 @[blueprint "thm:rh-hammer-widenhammer-arch-drop"]
 theorem arch_drop (lam u : ℝ) (hl : 1 ≤ lam) (hu : 0 ≤ u) : archKernel (u / lam) ≤ archKernel u := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenHammer_arch_drop.solution
 

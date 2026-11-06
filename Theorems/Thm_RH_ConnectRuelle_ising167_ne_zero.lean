@@ -18,8 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.NSpinFull RH.Thesis.Ramanujan167 Matrix
 
-/-- **Lee-Yang on the sealed 167 graph (mass-symmetrised coupling).**  For every `beta > 0`, the Ising partition function
-of `m_i B_ij` has no zero in the open polydisc. -/
+/-- For every `β > 0` and every `z` with each `‖z k‖ < 1`, the Ising partition function with coupling `Jmass i j = mass167 i * brandt167 i j` is nonzero. -/
 @[blueprint "thm:rh-connectruelle-ising167-ne-zero"]
 theorem ising167_ne_zero (β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
     isingZ 15 Jmass β z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ising167_ne_zero.solution

@@ -28,8 +28,7 @@ namespace RH.Hammer.StripCS
 section
 open RH.Thesis MeasureTheory
 
-/-- **Strip Cauchy–Schwarz.** For an even window supported in `[-a, a]` and a shift `t`, the autocorrelation at `t` is at
-most the window's mass in the edge strip `E = [t - a, a]`: the only overlap of `g` and `g(· + t)`. -/
+/-- For a level-$x$ window $g$ and any shift $t$, $|A_g(t)|\le\int_{t-\frac12\log x}^{\frac12\log x}g(v)^2\,dv$. Proof path: widen_core step: bounds the activated comb term 2*Lambda(n)/sqrt n*A_g(log n) (see WidenPrime.WidenStep) — |A_g(t)| <= mass of g^2 in the edge strip [t-a,a] for even window of level x (a=log x/2) -/
 @[blueprint "thm:rh-hammer-stripcs-autocorr-le-edge"]
 theorem autocorr_le_edge {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) :
     |autocorr g t| ≤ ∫ v, Set.indicator (Set.Icc (t - Real.log x / 2) (Real.log x / 2)) (fun v => g v ^ 2) v := by p2m_exact_reverting @P2MW.S_RH_Hammer_StripCS_autocorr_le_edge.solution

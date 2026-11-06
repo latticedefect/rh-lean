@@ -33,7 +33,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- If `sin φ ≠ 0`, the partial sums of `Σ e^{i(2k+1)φ}/(2k+1)` form a Cauchy sequence. -/
+/-- If `sin φ ≠ 0`, the partial sums of `Σ e^{i(2k+1)φ}/(2k+1)` form a Cauchy sequence. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — Dirichlet-test Cauchy for sum e^{i(2k+1)phi}/(2k+1) -/
 @[blueprint "thm:rh-squarewave-cauchy-odd"]
 lemma cauchy_odd (φ : ℝ) (hs : Real.sin φ ≠ 0) :
     CauchySeq (fun M : ℕ => ∑ k ∈ Finset.range M,

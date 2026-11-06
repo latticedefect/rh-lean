@@ -27,7 +27,7 @@ namespace RH.Hammer.WidenTwoQ
 section
 open RH.Thesis MeasureTheory
 
-/-- For a level-3 window `g` with zero pole moment there is a level-3 window `h` with `∫₀^∞ ĝ² K₂ = ∫₀^∞ ĥ² (τ² + 1/4)² K₂`. -/
+/-- For a level-3 window `g` with zero pole moment there is a level-3 window `h` with `∫₀^∞ ĝ² K₂ = ∫₀^∞ ĥ² (τ² + 1/4)² K₂`. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — removes the pole constraint: pole-free level-3 g = h/4-h'', so the n=2 integral equals int hhat^2 (tau^2+1/4)^2 K2 over ALL level-3 h -/
 @[blueprint "thm:rh-hammer-widentwoq-rung-two-q"]
 theorem rung_two_Q {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
     ∃ h : ℝ → ℝ, IsWindow 3 h ∧

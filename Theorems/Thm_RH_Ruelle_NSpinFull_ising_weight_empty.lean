@@ -22,7 +22,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- The empty-set term contributes weight 1 (exp of zero). -/
+/-- The weight of the empty set is $\exp(0)=1$. -/
 @[blueprint "thm:rh-ruelle-nspinfull-ising-weight-empty"]
 lemma ising_weight_empty (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) :
     Real.exp (-2 * β * ((∅ : Finset (Fin n)).sum fun i =>

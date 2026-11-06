@@ -30,7 +30,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- The door is exactly RH: conversely RH makes `F k = Ξ` admissible.  (A restatement, not a reduction.) -/
+/-- The Riemann Hypothesis holds iff there are entire functions `F k` with only real zeros that converge locally uniformly to `xiLine` (the function `t ↦ ξ(1/2 + i t)`). Proof path: real-zero door (equivalence) — RH <-> exists real-rooted entire approximants of xiLine -/
 @[blueprint "thm:rh-connectleeyang-rh-iff-realrooted-approximants"]
 theorem rh_iff_realRooted_approximants :
     _root_.RiemannHypothesis ↔

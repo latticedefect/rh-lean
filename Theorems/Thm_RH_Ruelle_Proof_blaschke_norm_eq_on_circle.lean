@@ -19,7 +19,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- On the unit circle, equality: |conj(a) + z| = |1 + az|. -/
+/-- If $\|z\|^2=1$ then $\|\bar a+z\|=\|1+az\|$ for every complex $a$. -/
 @[blueprint "thm:rh-ruelle-proof-blaschke-norm-eq-on-circle"]
 theorem blaschke_norm_eq_on_circle {a z : ℂ} (hz : Complex.normSq z = 1) :
     ‖conj a + z‖ = ‖1 + a * z‖ := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Proof_blaschke_norm_eq_on_circle.solution

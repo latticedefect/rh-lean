@@ -14,7 +14,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- Λ vanishes at every nontrivial zero of ζ. -/
+/-- The completed zeta function $\Lambda$ vanishes at every nontrivial zero of $\zeta$. Proof path: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — Lambda vanishes at every nontrivial zero of zeta -/
 @[blueprint "thm:rh-hammer-resonancestrip-completedriemannzeta-eq-zero"]
 lemma completedRiemannZeta_eq_zero {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : completedRiemannZeta ρ = 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_completedRiemannZeta_eq_zero.solution
 

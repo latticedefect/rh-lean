@@ -29,7 +29,7 @@ namespace RH.Hammer.WidenHammer
 section
 open RH.Thesis RH.Thesis.Fib
 
-/-- For `y` and `λ > 0`, `weilForm y (h(·/λ))` equals `2 (λ M_λ(h))² + (1/π) λ ∫₀^∞ ĥ(u)² k(u/λ) du - 2 λ combAt λ y h`, where `M_λ` is the moment at rate `λ`. -/
+/-- For `y` and `λ > 0`, `weilForm y (h(·/λ))` equals `2 (λ M_λ(h))² + (1/π) λ ∫₀^∞ ĥ(u)² k(u/λ) du - 2 λ combAt λ y h`, where `M_λ` is the moment at rate `λ`. Proof path: widen_core dilation reformulation (LIVE input) — exact W of a stretched window h(./lambda) from sealed dilation lemmas -/
 @[blueprint "thm:rh-hammer-widenhammer-weilform-dilate"]
 theorem weilForm_dilate (y : ℝ) (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) :
     weilForm y (fun w => h (w / lam)) =

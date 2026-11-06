@@ -27,7 +27,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- For `0 < φ < π`, the partial sums `Σ_{k<M} sin((2k+1)φ)/(2k+1)` tend to `π/4`. -/
+/-- For `0 < φ < π`, the partial sums `Σ_{k<M} sin((2k+1)φ)/(2k+1)` tend to `π/4`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — Abel limit value pi/4 for 0<phi<pi -/
 @[blueprint "thm:rh-squarewave-tendsto-s-pos"]
 lemma tendsto_S_pos (φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) :
     Tendsto (fun M : ℕ => ∑ k ∈ Finset.range M,

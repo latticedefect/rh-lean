@@ -21,14 +21,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- **The induction engine.** Strong induction on the number `k` of nonzero
-    off-diagonal (ordered) pairs `(p,q)` of `J`: the base case `k = 0` means
-    `J` vanishes off the diagonal, so every cut sum is `0` and `isingZ`
-    collapses to the uncoupled product `∏(1+zᵢ)` (`uncoupled_nonvanishing`);
-    the step picks a nonzero pair `(i,j)`, zeroes it out via `updateEdge n J
-    i j (-(J i j))` (a symmetric, nonnegative matrix with strictly fewer
-    nonzero off-diagonal pairs), applies the induction hypothesis, and
-    restores the edge via `edge_step`. -/
+/-- For $\beta>0$, any nonnegative symmetric $J$ with exactly $k$ nonzero off-diagonal ordered pairs gives an Ising partition function that is nonzero on the open unit polydisc (strong induction on $k$). Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — strong induction on number of nonzero edges -/
 @[blueprint "thm:rh-ruelle-nspinfull-ruelle-core-aux"]
 theorem ruelle_core_aux (n : ℕ) (β : ℝ) (hβ : 0 < β) :
     ∀ k : ℕ, ∀ (J : Fin n → Fin n → ℝ),

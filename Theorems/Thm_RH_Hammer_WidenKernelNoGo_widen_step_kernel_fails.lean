@@ -19,7 +19,7 @@ namespace RH.Hammer.WidenKernelNoGo
 section
 open MeasureTheory RH.Thesis RH.Thesis.GoldenNotEventually
 
-/-- The integer step of `widen_core` specifically. -/
+/-- For $n\ge2$ the previous statement fails for the integer step $\lambda=\log(n+1)/\log n$, $y=n+1$: no $\tau_1$ makes the kernel inequality hold for all $\tau\ge\tau_1$. Proof path: widen_core dilation route (refutes a PROOF STRATEGY, not widen_core) — the integer step of widen_core cannot be proved by pointwise kernel domination -/
 @[blueprint "thm:rh-hammer-widenkernelnogo-widen-step-kernel-fails"]
 theorem widen_step_kernel_fails (n : ℕ) (hn : 2 ≤ n) (x : ℝ) :
     ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ →

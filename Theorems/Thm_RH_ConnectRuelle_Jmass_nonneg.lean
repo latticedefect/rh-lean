@@ -15,6 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Thesis.Ramanujan167 Matrix
 
+/-- Every entry of `Jmass` is nonnegative. -/
 @[blueprint "thm:rh-connectruelle-jmass-nonneg"]
 theorem Jmass_nonneg : ∀ i j, 0 ≤ Jmass i j := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_Jmass_nonneg.solution
 

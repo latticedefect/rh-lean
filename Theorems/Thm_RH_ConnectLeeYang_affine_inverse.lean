@@ -19,6 +19,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
+/-- For every `ρ`, `1/2 + toT ρ * I = ρ`, where `toT s = -I * (s - 1/2)`. -/
 @[blueprint "thm:rh-connectleeyang-affine-inverse"]
 theorem affine_inverse (ρ : ℂ) : (1 : ℂ) / 2 + toT ρ * I = ρ := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_affine_inverse.solution
 

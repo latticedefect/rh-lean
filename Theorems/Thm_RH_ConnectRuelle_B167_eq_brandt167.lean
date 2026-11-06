@@ -15,6 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.BrandtData RH.Thesis.Ramanujan167 Matrix
 
+/-- The two definitions of the Brandt matrix, `B167` and `brandt167`, are equal. -/
 @[blueprint "thm:rh-connectruelle-b167-eq-brandt167"]
 theorem B167_eq_brandt167 : B167 = brandt167 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_B167_eq_brandt167.solution
 

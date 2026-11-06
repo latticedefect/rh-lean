@@ -21,11 +21,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For ferromagnetic coupling and positive temperature, all weights are at most 1.
-    This is because the exponent -2β * (nonneg sum) is nonpositive
-    (corrected sign — see module docstring; the ported `ising_weight_ge_one`
-    was for the antiferromagnetic `+β` exponent and is false for this
-    definition). -/
+/-- For `β > 0` and nonnegative couplings `J`, every weight `exp(-2β·cut(S))` is at most 1. -/
 @[blueprint "thm:rh-ruelle-nspinfull-ising-weight-le-one"]
 lemma ising_weight_le_one (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
     (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (S : Finset (Fin n)) :

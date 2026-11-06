@@ -30,8 +30,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- A sequence of times `t k` with `H (t k)` entire and real-rooted and `H (t k) → c·Ξ`
-(thesis `RealRootedClosed.rh_of_zero_mem`, the `0 ∈ closure RealRootedTimes` direction). -/
+/-- If entire `H (t k)` with only real zeros converge locally uniformly to `c * xiLine` with `c ≠ 0`, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — door (RH) for de Bruijn-Newman sequence H t_k -/
 @[blueprint "thm:rh-connectleeyang-rh-of-debruijn-sequence"]
 theorem rh_of_deBruijn_sequence (H : ℝ → ℂ → ℂ) (t : ℕ → ℝ) (c : ℂ) (hc : c ≠ 0)
     (hd : ∀ x, Differentiable ℂ (H x))

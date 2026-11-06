@@ -32,7 +32,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.Ruelle.PrimonFerromagnet
 
-/-- **The sealed s-plane Hurwitz door with coupled Lee-Yang stages.** -/
+/-- If `L` is analytic on `Re s > 1/2`, `L 2 ≠ 0`, `L` vanishes at every zero of zeta with `Re s > 1/2`, `s ≠ 1`, and prime-fugacity ferromagnet stages (with `β > 0`, `J` nonnegative symmetric, `p i > 1`) converge locally uniformly to `L` on `Re s > 1/2`, then the Riemann Hypothesis holds. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — DOOR (RH): coupled primon stages -> L analytic on Re>1/2, L(2)<>0, L vanishes at zeta zeros => RH -/
 @[blueprint "thm:rh-connectruelle-rh-of-primon-stages"]
 theorem rh_of_primon_stages (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
     (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)

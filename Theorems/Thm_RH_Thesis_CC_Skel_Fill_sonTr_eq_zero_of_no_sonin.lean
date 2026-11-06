@@ -25,7 +25,7 @@ section
 open RH.Thesis MeasureTheory Real Set
 open scoped FourierTransform
 
-/-- If the Schwartz Sonin space is `{0}`, then `sonTr` is identically `0` (no unit vector exists). -/
+/-- If the only Schwartz Sonin function is $0$, then $\mathrm{sonTr}(g)=0$ for every $g$. Proof path: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — if the Schwartz Sonin space is {0} then sonTr=0 -/
 @[blueprint "thm:thesis-cc-skel-fill-sontr-eq-zero-of-no-sonin"]
 theorem sonTr_eq_zero_of_no_sonin (h : ∀ ξ : SchwartzMap ℝ ℂ, IsSonin 1 ξ → ξ = 0) (g : ℝ → ℝ) :
     sonTr g = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_Fill_sonTr_eq_zero_of_no_sonin.solution

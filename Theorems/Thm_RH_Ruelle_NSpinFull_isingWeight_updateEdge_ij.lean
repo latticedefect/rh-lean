@@ -16,9 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Weight ratio, "both" class: `i ∈ S, j ∈ S` — the weight is unchanged,
-    since the cut sum only involves pairs `(p,q)` with `p ∈ S, q ∉ S`, and
-    `q = i` or `q = j` is then impossible. -/
+/-- If both $i$ and $j$ are in $S$, adding $t$ on edge $(i,j)$ does not change the weight of $S$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-ij"]
 lemma isingWeight_updateEdge_ij (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
     (t : ℝ) (S : Finset (Fin n)) (hiS : i ∈ S) (hjS : j ∈ S) :

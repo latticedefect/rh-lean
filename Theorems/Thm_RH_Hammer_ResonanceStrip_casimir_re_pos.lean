@@ -14,8 +14,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- **Every ζ-zero Casimir has positive real part**: `Re(ρ(1−ρ)) = β(1−β) + γ² > 0` in the strip, so it can never be the
-photon's Casimir `0` (`GraphCasimir.photon_casimir_zero`), on or off the line. -/
+/-- For every nontrivial zero $\rho$ of $\zeta$, $\mathrm{Re}\big(\rho(1-\rho)\big)>0$. Proof path: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — Re(rho(1-rho))>0 for every nontrivial zero -/
 @[blueprint "thm:rh-hammer-resonancestrip-casimir-re-pos"]
 theorem casimir_re_pos {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : 0 < (ρ * (1 - ρ)).re := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_casimir_re_pos.solution
 

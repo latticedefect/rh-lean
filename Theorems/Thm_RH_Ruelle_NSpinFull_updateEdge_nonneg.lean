@@ -14,7 +14,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- `updateEdge` preserves nonnegativity when `t ≥ 0`. -/
+/-- If $J\ge0$ and $t\ge0$ then adding $t$ on edge $(i,j)$ keeps all entries nonnegative. -/
 @[blueprint "thm:rh-ruelle-nspinfull-updateedge-nonneg"]
 lemma updateEdge_nonneg (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ : ∀ p q, 0 ≤ J p q)
     (i j : Fin n) (t : ℝ) (ht : 0 ≤ t) : ∀ p q, 0 ≤ updateEdge n J i j t p q := by p2m_exact_reverting @P2MW.S_RH_Ruelle_NSpinFull_updateEdge_nonneg.solution

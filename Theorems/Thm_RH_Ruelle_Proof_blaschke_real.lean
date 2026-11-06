@@ -19,6 +19,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
+/-- For real `a` (`conj a = a`) with `normSq a ≤ 1` and `normSq z₁ ≤ 1`, `‖a + z₁‖ ≤ ‖1 + a * z₁‖`. -/
 @[blueprint "thm:rh-ruelle-proof-blaschke-real"]
 theorem blaschke_real {a z₁ : ℂ} (ha : Complex.normSq a ≤ 1)
     (hz₁ : Complex.normSq z₁ ≤ 1) (hreal : conj a = a) :

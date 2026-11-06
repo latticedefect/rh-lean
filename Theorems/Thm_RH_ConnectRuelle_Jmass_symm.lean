@@ -15,6 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Thesis.Ramanujan167 Matrix
 
+/-- `Jmass` is symmetric. -/
 @[blueprint "thm:rh-connectruelle-jmass-symm"]
 theorem Jmass_symm : ∀ i j, Jmass i j = Jmass j i := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_Jmass_symm.solution
 

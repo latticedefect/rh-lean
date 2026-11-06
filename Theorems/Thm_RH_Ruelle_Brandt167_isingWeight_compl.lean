@@ -18,7 +18,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex
 
-/-- Complement symmetry of the weight, from `J`'s symmetry: `weight(Sᶜ) = weight(S)`. -/
+/-- For symmetric $J$, the weight of the complement of $S$ equals the weight of $S$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — complement symmetry of weights (feeds inversion identity isingZ_inv and self-inversivity) -/
 @[blueprint "thm:rh-ruelle-brandt167-isingweight-compl"]
 theorem isingWeight_compl (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ_symm : ∀ i j, J i j = J j i)
     (β : ℝ) (S : Finset (Fin n)) :

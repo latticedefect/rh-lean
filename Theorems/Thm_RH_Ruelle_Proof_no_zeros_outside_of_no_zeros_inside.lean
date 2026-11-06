@@ -18,8 +18,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- No zeros outside: if f vanishes nowhere inside the disk and satisfies the self-inversive
-    identity f(z) = z^n · conj(f(1/conj(z))), then f vanishes nowhere outside the disk. -/
+/-- If $f:\mathbb C\to\mathbb C$ satisfies the self-inversive identity $f(z)=z^n\,\overline{f(1/\bar z)}$ for all $z\ne0$ and has no zero in the open unit disc, then it has no zero with $\|z\|>1$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — self-inversive polynomial: no zeros outside from none inside -/
 @[blueprint "thm:rh-ruelle-proof-no-zeros-outside-of-no-zeros-inside"]
 theorem no_zeros_outside_of_no_zeros_inside
     {f : ℂ → ℂ} {n : ℕ}

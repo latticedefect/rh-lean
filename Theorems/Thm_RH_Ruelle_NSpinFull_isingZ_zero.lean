@@ -14,7 +14,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For n = 0, the Ising partition function equals 1. -/
+/-- For $n=0$ the Ising partition function equals $1$. -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingz-zero"]
 lemma isingZ_zero (J : Fin 0 → Fin 0 → ℝ) (β : ℝ) (z : Fin 0 → ℂ) :
     isingZ 0 J β z = 1 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_NSpinFull_isingZ_zero.solution

@@ -30,7 +30,7 @@ section
 open RH.Thesis MeasureTheory
 open scoped ArithmeticFunction
 
-/-- `widen_core` at `n = 2` is exactly the sign of that integral on photon-free level-3 windows. -/
+/-- `WidenCore 2` (nonnegativity of $W_2$ on level-3 windows with zero pole moment) holds iff $\int_0^\infty\hat g^2K_2\ge0$ for all such windows $g$. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — RECASTS widen_core(n=2) as the sign of that integral; with sealed widen_core_iff this says PFLevel 3 <-> integral>=0 (does not close it) -/
 @[blueprint "thm:rh-hammer-widentwo-widencore-two-iff"]
 theorem widenCore_two_iff :
     RH.ConnectWeil.WidenCore 2 ↔ ∀ g : ℝ → ℝ, IsWindow 3 g → poleMoment g = 0 →

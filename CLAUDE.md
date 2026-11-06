@@ -37,6 +37,11 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   skeleton subtraction, `scripts/pipeline/vendor.py`) with a `-- GENERATED from <source>@<commit>` header, or a DAG
   composition (only frozen statements applied to each other, as `S_RH_riemann_hypothesis.lean`); the statement's closing
   line; `lake build`, `sh scripts/forbidden-scan.sh`, `sh scripts/lock-check.sh`; tag `sealed/<id>`.
+- Docstrings (Tom 2026-11-06: "it rots context", "it should be pointing the why on the proof path"): a docstring says what
+  its Lean statement says, then why it is on the proof path (the route and hypothesis it serves, from the triage), and nothing
+  else: no status, "PROVEN", dates, history, file references, labels from other projects, or claims beyond the Lean. Every
+  unit's docstrings are reviewed against the Lean before freezing (`dag/triage/docstrings_*.tsv`, spec `review`). Docstrings
+  are unverified text: read the Lean; status comes only from `lake build FinalCheck`, `#print axioms` and `dag/ROUTES.md`.
 - Ledger: every `Solutions/` and `Definitions/` file has a row in `dag/transfer.yaml`, written in the same commit.
 - Main always builds (`lake build`); never a solution with `sorry`, never an unreceipted number, never a stored status.
 

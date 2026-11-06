@@ -29,8 +29,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
 
-/-- **Two circle theorems for the 2-isogeny graph mod 167.**  Lee-Yang: zeros of the Ising partition function on
-`|z| = 1`.  Ihara (sealed): roots of the Ihara factor of every photon-free eigenvalue on `|u|^2 = 1/2`. -/
+/-- Both hold: for every `β > 0` the zeros of the one-variable Ising partition function with coupling `Jmass` lie on `‖z‖ = 1`; and for every real eigenvalue `lam` of `brandt167` with real eigenvector `v ≠ 0` orthogonal to `mass167`, every root `u` of `2u² - lam u + 1` has `normSq u = 1/2`. -/
 @[blueprint "thm:rh-connectruelle-brandt167-two-circle-theorems"]
 theorem brandt167_two_circle_theorems :
     (∀ β : ℝ, 0 < β → ∀ z : ℂ, isingZ_diag 15 Jmass β z = 0 → ‖z‖ = 1) ∧

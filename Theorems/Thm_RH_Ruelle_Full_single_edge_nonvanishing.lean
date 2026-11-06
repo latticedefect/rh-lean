@@ -16,11 +16,7 @@ namespace RH.Ruelle.Full
 noncomputable section
 open Complex
 
-/-- The partition function for a SINGLE coupling between sites i and j:
-    1 + a·zᵢ + a·zⱼ + zᵢ·zⱼ (for real a = conj a).
-
-    For the Lee-Yang proof: this is nonvanishing by `lee_yang_two_spins`
-    when |a| ≤ 1, |zᵢ| < 1, |zⱼ| < 1. PROVEN. -/
+/-- For real `a` with `|a| ≤ 1` and `‖zᵢ‖, ‖zⱼ‖ < 1`, the one-edge Ising polynomial `1 + a * zᵢ + a * zⱼ + zᵢ * zⱼ` is nonzero. -/
 @[blueprint "thm:rh-ruelle-full-single-edge-nonvanishing"]
 theorem single_edge_nonvanishing {a : ℝ} {zᵢ zⱼ : ℂ}
     (ha : |a| ≤ 1) (hzi : ‖zᵢ‖ < 1) (hzj : ‖zⱼ‖ < 1) :

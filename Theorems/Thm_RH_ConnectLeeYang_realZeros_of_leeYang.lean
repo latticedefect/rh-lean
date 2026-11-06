@@ -22,7 +22,7 @@ namespace RH.ConnectLeeYang
 section
 open Complex Filter Topology
 
-/-- **Lee–Yang parametrisation `z = e^{i σ t}`, `σ > 0`**: zeros of `c · P(e^{iσt})` are real. -/
+/-- If $P$ has no zero in the open unit disc, its zero set is closed under $z\mapsto1/\bar z$, $\sigma>0$ and $c\ne0$, then every zero $t$ of $c\,P(e^{i\sigma t})$ is real. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) and siteProd route — Lee-Yang polynomial in e^{i sigma t} has real zeros -/
 @[blueprint "thm:rh-connectleeyang-realzeros-of-leeyang"]
 theorem realZeros_of_leeYang {P : ℂ → ℂ} {c : ℂ} {σ : ℝ} (hσ : 0 < σ) (hc : c ≠ 0)
     (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0)

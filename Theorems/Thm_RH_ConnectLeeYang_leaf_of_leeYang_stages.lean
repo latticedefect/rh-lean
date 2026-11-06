@@ -38,6 +38,7 @@ variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
   (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
 include ha hL hL2 hLζ hconv
 
+/-- Under the Lee-Yang stage hypotheses (coefficients `a p ^ 2 ≤ 4 p`, an analytic `L` on `Re s > 1/2` with `L 2 ≠ 0`, vanishing at the zeta zeros there, and `stage a` converging locally uniformly to `L`), zeta has no zero with `Re s > 1/2`. Proof path: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — DOOR (Leaf) of the Lee-Yang stage door -/
 @[blueprint "thm:rh-connectleeyang-leaf-of-leeyang-stages"]
 theorem leaf_of_leeYang_stages : RH.Hub.Leaf := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_leaf_of_leeYang_stages.solution
 

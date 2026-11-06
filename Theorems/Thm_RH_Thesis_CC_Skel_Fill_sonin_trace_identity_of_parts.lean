@@ -24,7 +24,7 @@ section
 open RH.Thesis MeasureTheory Real Set
 open scoped FourierTransform
 
-/-- Finiteness of `sonTr g` for photon-free windows of level `x ∈ (1,2]`, together with the identity `sonTr g = archPart g + epsForm ε g` for some continuous even `ε`, implies the combined statement (finite and identity) for that `ε`. -/
+/-- Finiteness of `sonTr g` for photon-free windows of level `x ∈ (1,2]`, together with the identity `sonTr g = archPart g + epsForm ε g` for some continuous even `ε`, implies the combined statement (finite and identity) for that `ε`. Proof path: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — N1 = finiteness clause + identity clause -/
 @[blueprint "thm:thesis-cc-skel-fill-sonin-trace-identity-of-parts"]
 theorem sonin_trace_identity_of_parts
     (hfin : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤)

@@ -17,7 +17,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- If `2 * s ≠ 1` and `completedRiemannZeta (2 * s) = 0`, then `Re s < 1/2`. -/
+/-- If `2 * s ≠ 1` and `completedRiemannZeta (2 * s) = 0`, then `Re s < 1/2`. Proof path: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — a zeta-resonance at s!=1/2 has Re s<1/2 -/
 @[blueprint "thm:rh-hammer-resonancestrip-resonance-left-of-half"]
 theorem resonance_left_of_half {s : ℂ} (hs1 : 2 * s ≠ 1) (h : completedRiemannZeta (2 * s) = 0) : s.re < 1 / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_resonance_left_of_half.solution
 

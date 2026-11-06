@@ -15,6 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.BrandtData RH.Thesis.Ramanujan167 Matrix
 
+/-- For all `i j : Fin 15`, `B167 i j = brandt167 i j`. -/
 @[blueprint "thm:rh-connectruelle-b167-apply-eq"]
 theorem B167_apply_eq : ∀ i j : Fin 15, B167 i j = brandt167 i j := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_B167_apply_eq.solution
 

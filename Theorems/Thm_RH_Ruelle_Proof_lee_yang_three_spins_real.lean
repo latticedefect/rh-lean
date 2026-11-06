@@ -16,7 +16,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- **Lee-Yang for 3 spins, real coupling.** PROVEN. -/
+/-- For real `a` with `‖a‖ ≤ 1` and `‖z₁‖, ‖z₂‖, ‖z₃‖ < 1`, the product `(1 + a * z₂) * ((1 + a * z₁) + z₃ * (a + z₁))` is nonzero. -/
 @[blueprint "thm:rh-ruelle-proof-lee-yang-three-spins-real"]
 theorem lee_yang_three_spins_real {a z₁ z₂ z₃ : ℂ}
     (ha : ‖a‖ ≤ 1) (hreal : conj a = a)

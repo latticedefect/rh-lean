@@ -15,6 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Thesis.Ramanujan167 Matrix
 
+/-- Every entry of `Jsealed` is nonnegative. -/
 @[blueprint "thm:rh-connectruelle-jsealed-nonneg"]
 theorem Jsealed_nonneg : ∀ i j, 0 ≤ Jsealed i j := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_Jsealed_nonneg.solution
 

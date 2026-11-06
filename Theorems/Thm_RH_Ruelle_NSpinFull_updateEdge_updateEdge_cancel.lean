@@ -14,8 +14,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Composing two edge updates at the same edge: subtracting `J i j` then
-    adding it back recovers `J` (using symmetry of `J` for the `(j,i)` entry). -/
+/-- For symmetric $J$, subtracting $J_{ij}$ on edge $(i,j)$ and then adding it back returns $J$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: edge update -/
 @[blueprint "thm:rh-ruelle-nspinfull-updateedge-updateedge-cancel"]
 lemma updateEdge_updateEdge_cancel (n : ℕ) (J : Fin n → Fin n → ℝ)
     (hJ_symm : ∀ p q, J p q = J q p) (i j : Fin n) :

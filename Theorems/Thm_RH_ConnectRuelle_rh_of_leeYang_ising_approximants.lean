@@ -25,9 +25,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.ConnectLeeYang
 
-/-- **Lee-Yang approximants into the real-zero door.**  Every `wZ (n k) (J k) ...` is entire with only real zeros
-(`ruelle_core`), so the sealed Hurwitz door (`rh_of_realRooted_approximants`) leaves exactly one hypothesis:
-`hconv`, the locally uniform convergence to `xiLine`. -/
+/-- If centered Lee-Yang Ising approximants `wZ (n k) (J k) (β k) (σ k) (ω k) (c k)` with `β, σ, ω > 0`, `J` nonnegative symmetric, `c ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH): Xi is locally uniform limit of centered ferromagnetic Ising partition functions => RH -/
 @[blueprint "thm:rh-connectruelle-rh-of-leeyang-ising-approximants"]
 theorem rh_of_leeYang_ising_approximants
     (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ)

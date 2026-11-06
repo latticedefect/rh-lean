@@ -18,7 +18,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- All zeros on |z| = 1: no zeros inside + self-inversive → zeros only on the circle. -/
+/-- If $f$ satisfies $f(z)=z^n\,\overline{f(1/\bar z)}$ for $z\ne0$ and has no zero in the open unit disc, then every zero of $f$ has $\|z\|=1$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — self-inversive + zero-free inside => zeros on |z|=1 (used by Brandt167/Ising167 circle theorems) -/
 @[blueprint "thm:rh-ruelle-proof-zeros-on-unit-circle"]
 theorem zeros_on_unit_circle
     {f : ℂ → ℂ} {n : ℕ}

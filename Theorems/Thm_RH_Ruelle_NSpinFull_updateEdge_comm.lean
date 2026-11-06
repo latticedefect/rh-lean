@@ -14,7 +14,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- `updateEdge` is symmetric in the edge endpoints `i, j` (as a function). -/
+/-- Adding $t$ on edge $(i,j)$ is the same as adding it on $(j,i)$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: edge update -/
 @[blueprint "thm:rh-ruelle-nspinfull-updateedge-comm"]
 lemma updateEdge_comm (n : ℕ) (J : Fin n → Fin n → ℝ) (i j : Fin n) (t : ℝ) :
     updateEdge n J i j t = updateEdge n J j i t := by p2m_exact_reverting @P2MW.S_RH_Ruelle_NSpinFull_updateEdge_comm.solution

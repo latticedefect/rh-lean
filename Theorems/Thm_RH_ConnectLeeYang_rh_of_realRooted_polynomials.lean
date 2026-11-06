@@ -28,6 +28,7 @@ open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
 open Polynomial in
+/-- If complex polynomials `p k` with only real zeros converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — door (RH) for real-rooted polynomials -/
 @[blueprint "thm:rh-connectleeyang-rh-of-realrooted-polynomials"]
 theorem rh_of_realRooted_polynomials (p : ℕ → ℂ[X]) (hroots : ∀ k z, (p k).eval z = 0 → z.im = 0)
     (hconv : TendstoLocallyUniformly (fun k z => (p k).eval z) xiLine atTop) :

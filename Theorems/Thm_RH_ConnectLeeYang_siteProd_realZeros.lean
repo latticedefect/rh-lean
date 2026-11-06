@@ -23,8 +23,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- Zeros of `∏ (1 - c_i e^{iσt} + e^{2iσt})` are real (for `|c_i| ≤ 2`): the finite, uncoupled Lee–Yang
-approximants are real-rooted, (this is the sealed `prod_sites` + the circle exclusion). -/
+/-- If `c i ^ 2 ≤ 4` for all `i ∈ F`, `σ > 0` and `siteProd F c (exp (I σ t)) = 0`, then `t.im = 0`. Proof path: siteProd route — siteProd(e^{i sigma t}) has real zeros -/
 @[blueprint "thm:rh-connectleeyang-siteprod-realzeros"]
 theorem siteProd_realZeros {ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ)
     (hc : ∀ i ∈ F, c i ^ 2 ≤ 4) {σ : ℝ} (hσ : 0 < σ) (t : ℂ)

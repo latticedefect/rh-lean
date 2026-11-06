@@ -310,8 +310,8 @@ for v in C['nodes']:
     elif f['docstring']:
         k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
         t=bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
-    elif DOC is not None:
-        t=f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+t
+    elif DOC is not None:   # after any leading `open ... in` / `set_option ... in` lines: a docstring must sit on the declaration
+        pre=re.match(r'((?:(?:open|set_option) [^\n]* in\n)*)',t).group(1); t=pre+f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+t[len(pre):]
     elif SCOPED and DOC is None:   # unit 17: after any leading `open ... in` / `set_option ... in` lines; merged into an existing attribute list
         pre=re.match(r'((?:(?:open|set_option) [^\n]* in\n)*)',t).group(1); t=pre+f'@[blueprint "{lab}"]\n'+t[len(pre):]
     elif DOC is None: t=f'@[blueprint "{lab}"]\n'+t

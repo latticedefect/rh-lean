@@ -15,6 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Thesis.Ramanujan167 Matrix
 
+/-- `Jsealed` is symmetric. -/
 @[blueprint "thm:rh-connectruelle-jsealed-symm"]
 theorem Jsealed_symm : ∀ i j, Jsealed i j = Jsealed j i := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_Jsealed_symm.solution
 

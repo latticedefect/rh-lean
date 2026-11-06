@@ -16,6 +16,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
 
+/-- The coupling `J167` (on `B167`) equals `Jsealed` (on `brandt167`). -/
 @[blueprint "thm:rh-connectruelle-j167-eq-jsealed"]
 theorem J167_eq_Jsealed : J167 = Jsealed := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_J167_eq_Jsealed.solution
 

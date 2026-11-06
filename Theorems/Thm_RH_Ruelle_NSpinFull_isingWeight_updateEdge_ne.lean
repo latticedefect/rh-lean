@@ -16,9 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Weight ratio, "neither" class: `i ∉ S, j ∉ S` — the weight is unchanged
-    by adding the edge `(i,j)`, since the cut sum for `S` never sees the
-    `(i,j)`/`(j,i)` entries when neither endpoint is in `S`. -/
+/-- If neither $i$ nor $j$ is in $S$, adding $t$ on edge $(i,j)$ does not change the weight of $S$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-ne"]
 lemma isingWeight_updateEdge_ne (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
     (t : ℝ) (S : Finset (Fin n)) (hiS : i ∉ S) (hjS : j ∉ S) :

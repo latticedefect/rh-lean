@@ -17,10 +17,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex RH.Ruelle.Proof
 
-/-- **Self-inversivity of the diagonal Ising partition function**, for real symmetric `J`.
-    Proved directly from the `Finset`-sum definition: pairing each `S` with its complement
-    `Sᶜ` uses only `J`'s symmetry (`isingWeight_compl`) and elementary power arithmetic
-    (`pow_sub₀`). This is the hypothesis `zeros_on_unit_circle` needs. -/
+/-- For symmetric $J$ and $z\ne0$, $Z_{\rm diag}(z)=z^n\,\overline{Z_{\rm diag}(1/\bar z)}$ (the one-variable Ising partition function is self-inversive). -/
 @[blueprint "thm:rh-ruelle-brandt167-isingz-diag-self-inversive"]
 theorem isingZ_diag_self_inversive (n : ℕ) (J : Fin n → Fin n → ℝ)
     (hJ_symm : ∀ i j, J i j = J j i) (β : ℝ) :

@@ -15,15 +15,7 @@ namespace RH.Ruelle.AsanoLemma
 noncomputable section
 open Complex
 
-/-- **The general Asano contraction lemma** (Asano 1970 / Ruelle 2010,
-    Proposition 2.2). If `A + Bx + Cy + Dxy` never vanishes on the open
-    unit bidisc, then `‖D‖ ≤ ‖A‖`, and consequently `A + Dz` never
-    vanishes on the open unit disc. Proved by an elementary
-    triangle-inequality argument: the hypothesis is used to derive, for
-    each fixed `y` (resp. `x`) in the closed disc, a norm inequality
-    `‖B + Dy‖ ≤ ‖A + Cy‖` (resp. `‖C + Dx‖ ≤ ‖A + Bx‖`); specializing to
-    two well-chosen unit vectors and combining the two resulting
-    inequalities gives `‖D‖ ≤ ‖A‖`. -/
+/-- If $A+Bx+Cy+Dxy\neq0$ for all $\|x\|,\|y\|<1$, then $\|D\|\le\|A\|$ and $A+Dz\neq0$ for all $\|z\|<1$ (Asano contraction lemma). Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — Asano contraction: biaffine nonvanishing on disc^2 => |D|<=|A| and A+Dz<>0 (heart of ruelle_core) -/
 @[blueprint "thm:rh-ruelle-asanolemma-asano-general"]
 theorem asano_general (A B C D : ℂ)
     (h : ∀ x y : ℂ, ‖x‖ < 1 → ‖y‖ < 1 → A + B * x + C * y + D * (x * y) ≠ 0) :

@@ -25,6 +25,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
+/-- A non-identically-zero entire function is nonzero somewhere on every nonempty open set. -/
 @[blueprint "thm:rh-connectruelle-exists-ne-zero-of-isopen"]
 theorem exists_ne_zero_of_isOpen {F : ℂ → ℂ} (hF : Differentiable ℂ F) (hne : ∃ w, F w ≠ 0)
     {U : Set ℂ} (hU : IsOpen U) (hU0 : U.Nonempty) : ∃ z ∈ U, F z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_exists_ne_zero_of_isOpen.solution

@@ -20,13 +20,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- **Ruelle-Asano factorization**: if the uncoupled product ∏(1+zᵢ) is
-    nonvanishing, then the Ising partition function is nonvanishing.
-
-    Proven from `ruelle_core` — the uncoupled-product hypothesis is not
-    needed by `ruelle_core` (which proves nonvanishing unconditionally
-    from the ferromagnetic structure), but is kept in the statement for
-    compatibility with `lee_yang_n_spin_ferromagnetic` below. -/
+/-- For `β > 0` and a nonnegative symmetric `J`, if `Π (1 + z i) ≠ 0` then `isingZ n J β z ≠ 0`, for any `z` with every `‖z k‖ < 1`. -/
 @[blueprint "thm:rh-ruelle-nspinfull-ruelle-asano-factorization"]
 theorem ruelle_asano_factorization
     (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)

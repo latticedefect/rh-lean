@@ -18,7 +18,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- For every nontrivial zero `ρ` of zeta, `Λ(2 * (ρ/2)) = 0` and `0 < Re(ρ/2) < 1/2`. -/
+/-- For every nontrivial zero `ρ` of zeta, `Λ(2 * (ρ/2)) = 0` and `0 < Re(ρ/2) < 1/2`. Proof path: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — every zeta-resonance rho/2 of the modular-surface scattering matrix has 0<Re<1/2, on or off the line -/
 @[blueprint "thm:rh-hammer-resonancestrip-zeta-resonance-strip"]
 theorem zeta_resonance_strip {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) :
     completedRiemannZeta (2 * (ρ / 2)) = 0 ∧ 0 < (ρ / 2).re ∧ (ρ / 2).re < 1 / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_zeta_resonance_strip.solution

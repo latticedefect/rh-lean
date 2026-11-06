@@ -15,6 +15,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
+/-- If `‖a‖ ≤ 1` and `‖z‖ < 1` then `‖a * z‖ < 1`. -/
 @[blueprint "thm:rh-ruelle-proof-norm-mul-lt-one"]
 theorem norm_mul_lt_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ < 1) : ‖a * z‖ < 1 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Proof_norm_mul_lt_one.solution
 

@@ -26,8 +26,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- **Fourier form.**  `wZ` is a finite exponential sum with the *positive* weights `exp(-2 beta cut(S))`:
-the Fourier transform of a finite positive atomic measure on the points `sigma (w(S) - Omega/2)`. -/
+/-- $wZ(t)=c\sum_{S}e^{-2\beta\,\mathrm{cut}(S)}\exp\!\big(i\sigma(\sum_{i\in S}\omega_i-\tfrac12\sum_i\omega_i)t\big)$, a finite exponential sum with positive weights. -/
 @[blueprint "thm:rh-connectruelle-wz-eq-sum"]
 theorem wZ_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c t : ℂ) :
     wZ n J β σ ω c t =

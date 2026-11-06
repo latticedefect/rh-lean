@@ -14,7 +14,7 @@ namespace RH.Hammer.GalerkinStep
 
 section
 
-/-- **2×2 Schur step.** `m x² − 2β x y + c y² ≥ 0` when `m, c ≥ 0` and `β² ≤ m c`. -/
+/-- If $m,c\ge0$ and $\beta^2\le mc$ then $mx^2-2\beta xy+cy^2\ge0$ for all real $x,y$. Proof path: tool for RH.ConnectWeil.riemannHypothesis_of_matrices / widenCore_of_galerkin (PFMat); attached to no route — 2x2 Schur step: m x^2-2 beta x y+c y^2>=0 when m,c>=0, beta^2<=mc -/
 @[blueprint "thm:rh-hammer-galerkinstep-schur-two"]
 theorem schur_two {m c β x y : ℝ} (hm : 0 ≤ m) (hc : 0 ≤ c) (hβ : β ^ 2 ≤ m * c) :
     0 ≤ m * x ^ 2 - 2 * β * x * y + c * y ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_GalerkinStep_schur_two.solution

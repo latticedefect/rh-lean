@@ -39,7 +39,7 @@ variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
   (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
 include ha hL hL2 hLζ hconv
 
-/-- the sealed `widen_core` hypothesis, discharged by the Lee–Yang stage hypotheses. -/
+/-- Under the Lee-Yang stage hypotheses, for every `n ≥ 2` with photon-free positivity at level `n` and every level-`(n+1)` window `g` with zero pole moment, `0 ≤ weilForm n g`. Proof path: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages -> OPEN RH.Stitch.TransferStep.widen_core — discharges the live open input widen_core from the stage hypotheses -/
 @[blueprint "thm:rh-connectleeyang-widencore-of-leeyang-stages"]
 theorem widenCore_of_leeYang_stages :
     ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →

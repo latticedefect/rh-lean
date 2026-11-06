@@ -29,7 +29,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- For `‖w‖ < 1`, the series `Σ w^(2k+1)/(2k+1)` converges to `(log(1+w) - log(1-w))/2`. -/
+/-- For `‖w‖ < 1`, the series `Σ w^(2k+1)/(2k+1)` converges to `(log(1+w) - log(1-w))/2`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — odd-power log series (log(1+w)-log(1-w))/2 -/
 @[blueprint "thm:rh-squarewave-hassum-odd-log"]
 lemma hasSum_odd_log {w : ℂ} (hw : ‖w‖ < 1) :
     HasSum (fun k : ℕ => w ^ (2 * k + 1) / ((2 * k + 1 : ℕ) : ℂ))

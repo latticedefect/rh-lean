@@ -18,8 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.Ruelle.NSpinFull
 
-/-- The multivariate partition function is nonvanishing when every fugacity has norm `> 1`
-(from `ruelle_core` through `isingZ_inv`). -/
+/-- For $\beta>0$, $J\ge0$ symmetric and all $\|z_i\|>1$, the Ising partition function $Z_{J,\beta}(z)\neq0$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — Lee-Yang outside the polydisc -/
 @[blueprint "thm:rh-connectruelle-isingz-ne-zero-of-norm-gt-one"]
 theorem isingZ_ne_zero_of_norm_gt_one (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
     (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)

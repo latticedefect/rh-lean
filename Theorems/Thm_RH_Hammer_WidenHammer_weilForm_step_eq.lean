@@ -29,8 +29,7 @@ namespace RH.Hammer.WidenHammer
 section
 open RH.Thesis RH.Thesis.Fib
 
-/-- `widen_core` through dilation by `λ = log(n+1)/log n`: a level-`(n+1)` photon-free window `g` is `h(·/λ)` with
-`h = g(λ·)` a level-`n` window, and `weilForm n g` is `λ` times the stretched form of `h`. -/
+/-- For $n\ge2$ and a level-$(n+1)$ window $g$ with zero pole moment, with $\lambda=\log(n+1)/\log n$ and $h=g(\lambda\,\cdot)$, $W_n(g)=\lambda\big(\frac1\pi\int_0^\infty\hat h(u)^2k(u/\lambda)\,du-2\,\mathrm{combAt}_\lambda(n+1,h)\big)$. Proof path: widen_core dilation reformulation (LIVE input) — W_n(g)=lambda*(stretched form of h=g(lambda.)), lambda=log(n+1)/log n, n>=2, g pole-free level n+1 -/
 @[blueprint "thm:rh-hammer-widenhammer-weilform-step-eq"]
 theorem weilForm_step_eq (n : ℕ) (hn : 2 ≤ n) (g : ℝ → ℝ) (hg : IsWindow ((n : ℝ) + 1) g) (hM : poleMoment g = 0) :
     let lam := Real.log ((n : ℝ) + 1) / Real.log n

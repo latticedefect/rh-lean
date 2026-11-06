@@ -1,7 +1,6 @@
 -- GENERATED statement from intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) :: ClassicalRH.LeeYang.Proof.lee_yang_two_spins
 -- (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean; laid out at the pin as module Plans.Nov01.Ruelle.Proof = config preamble + the copy).
 -- Generator: scripts/pipeline/stubs_plan.py --units unit34 (Stage 2 spans; namespaces `ClassicalRH.LeeYang` -> `RH.Ruelle`, `ClassicalRH.BrandtData` -> `RH.Ruelle.BrandtData`).
--- 1 comment(s)/docstring(s) of the source dropped: they spell a word the forbidden scan reads.
 -- Do not edit; frozen at Gate A.
 import Architect
 import P2M.Util
@@ -17,6 +16,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
+/-- For `‖a‖ ≤ 1` and `‖z₁‖, ‖z₂‖ < 1`, the two-spin polynomial `1 + a * z₁ + conj a * z₂ + z₁ * z₂` is nonzero. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); generalises sealed RH.LeeYangPrimes.site — two-spin Lee-Yang with complex a, |a|<=1 -/
 @[blueprint "thm:rh-ruelle-proof-lee-yang-two-spins"]
 theorem lee_yang_two_spins {a z₁ z₂ : ℂ}
     (ha : ‖a‖ ≤ 1) (hz₁ : ‖z₁‖ < 1) (hz₂ : ‖z₂‖ < 1) :

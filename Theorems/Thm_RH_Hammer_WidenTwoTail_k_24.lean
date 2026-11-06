@@ -16,7 +16,7 @@ namespace RH.Hammer.WidenTwoTail
 section
 open RH.Thesis
 
-/-- The archimedean kernel at `24` is at least 1.01. -/
+/-- The archimedean kernel at `24` is at least 1.01. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — archKernel 24 >= 1.01 (from sealed archKernel_ge_partial + archKernel_zero_gt2) -/
 @[blueprint "thm:rh-hammer-widentwotail-k-24"]
 lemma k_24 : (1.01 : ℝ) ≤ archKernel 24 := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenTwoTail_k_24.solution
 

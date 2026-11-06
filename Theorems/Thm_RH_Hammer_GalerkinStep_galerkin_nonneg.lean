@@ -20,8 +20,7 @@ namespace RH.Hammer.GalerkinStep
 
 section
 
-/-- **Galerkin positivity.** For a quadratic form `Q = B(·,·)` on a real vector space split as `u = v + r`, if
-`Q v ≥ m‖v‖²`, `Q r ≥ c‖r‖²` and `|B v r| ≤ β ‖v‖ ‖r‖` with `β² ≤ m c`, then `Q u ≥ 0`. -/
+/-- If $B$ is a symmetric bilinear form with $mn_v^2\le B(v,v)$, $cn_r^2\le B(r,r)$, $|B(v,r)|\le\beta n_vn_r$, $m,c,n_v,n_r\ge0$ and $\beta^2\le mc$, then $B(v+r,v+r)\ge0$. Proof path: tool for RH.ConnectWeil.riemannHypothesis_of_matrices / widenCore_of_galerkin (PFMat); attached to no route — Galerkin positivity: Q v>=m|v|^2, Q r>=c|r|^2, |B v r|<=beta|v||r|, beta^2<=mc => Q(v+r)>=0 -/
 @[blueprint "thm:rh-hammer-galerkinstep-galerkin-nonneg"]
 theorem galerkin_nonneg {E : Type*} [AddCommGroup E] [Module ℝ E] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
     (hsym : ∀ a b, B a b = B b a) (nv nr : ℝ) (v r : E) {m c β : ℝ}

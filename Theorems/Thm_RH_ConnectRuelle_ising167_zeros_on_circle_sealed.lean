@@ -18,7 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
 
-/-- The same for the thesis coupling, now stated on the sealed `brandt167`. -/
+/-- For every `β > 0`, every zero `z` of the one-variable Ising partition function with coupling `Jsealed = (B + Bᵀ)/6` has `‖z‖ = 1`. -/
 @[blueprint "thm:rh-connectruelle-ising167-zeros-on-circle-sealed"]
 theorem ising167_zeros_on_circle_sealed (β : ℝ) (hβ : 0 < β) :
     ∀ z : ℂ, isingZ_diag 15 Jsealed β z = 0 → ‖z‖ = 1 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ising167_zeros_on_circle_sealed.solution

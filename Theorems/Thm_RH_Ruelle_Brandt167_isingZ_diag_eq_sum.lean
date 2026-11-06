@@ -22,6 +22,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex
 
+/-- The one-variable partition function `isingZ_diag n J β z` equals `Σ_S z^|S| * isingWeight n J β S`. -/
 @[blueprint "thm:rh-ruelle-brandt167-isingz-diag-eq-sum"]
 theorem isingZ_diag_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : ℂ) :
     isingZ_diag n J β z =
