@@ -4362,3 +4362,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   through the hub), `rung_rank_bound`, `cascade_continues` (with infinite Weil rank at one support the rung dimensions are
   unbounded, so the cascade cannot stop at d = 32, dim 15). Open: constructing the rungs k ≠ 3 as `CascadeLevel`s (the sealed
   E₈ / D16 rungs are Mellin spectra, not photon-Hodge forms) and the linear window maps `U`.
+- PROVED (same day, `dimension_collapse/WLevel.lean`, pure trio; Tom: "Generalise the level"): `WLevel`, the weight-`k`
+  cascade level (any level `N ≥ 1`, Hecke primes `p ∤ N`, photon eigenvalue `σ_{k−1}(p) = 1 + p^{k−1}`); every frozen
+  `CascadeLevel` is a weight-2 `WLevel` (`CascadeLevel.toW`, `level167W`). **`e8Rung`: the E₈ rung built** (weight 4, level 1,
+  `B = U ⊕ E₈(−1)`, photon `e + f`, `B(H,H) = 2`, Hodge hypothesis = the sealed `lattice_hodgeHyp`, signature (1, 9)).
+  `WCascade` (E₈ at rung 0, 167 at rung 3), `rh_of_wCascade`, `wRung_rank_bound`. Straight: the E₈ Hecke datum is the scalar
+  `σ₃(p)·id` (class number one), no constraint on `B`; the window side keeps the weight-2 `heckeW`, so `U_T` at the E₈ rung
+  pairs weight 2 with σ₃, unsettled. Open: rungs 1, 2 (D16⁺, Leech) and the window maps `U`.
