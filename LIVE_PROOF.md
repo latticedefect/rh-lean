@@ -4369,3 +4369,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `WCascade` (E₈ at rung 0, 167 at rung 3), `rh_of_wCascade`, `wRung_rank_bound`. Straight: the E₈ Hecke datum is the scalar
   `σ₃(p)·id` (class number one), no constraint on `B`; the window side keeps the weight-2 `heckeW`, so `U_T` at the E₈ rung
   pairs weight 2 with σ₃, unsettled. Open: rungs 1, 2 (D16⁺, Leech) and the window maps `U`.
+- PROVED (same day, `WLevel.lean`, pure trio; Tom: "D16⁺ rung"): **`d16Rung` built** (weight 8, level 1, `U ⊕ (E₈ ⊕ E₈)(−1)`,
+  dim 18 = the real form of `U ⊕ D16⁺(−1)`, Hodge hypothesis `B16_hodge` from the sealed `lattice_hodgeHyp` + `e8_posDef`);
+  `e8_to_d16` (`x ↦ (x, 0)`: photon-preserving Fricke-compatible isometry, the rung 0 → 1 map); `WCascade.eqD16`.
+  NEGATIVE (same file): `weight_eq_of_hecke` — Hecke compatibility on a shared prime forces equal weights; so
+  `e8_d16_not_hecke` (σ₃(2) = 9 ≠ 129 = σ₇(2)) and `e8_level167_not_hecke` (weight 4 vs 2): with unnormalised Hecke
+  eigenvalues `e_T` fails between rungs of different weight. Open: Leech rung, the Hecke weight normalisation, `U`.
