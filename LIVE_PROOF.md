@@ -4349,3 +4349,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   in 0 < Re s < 8 on Re s ∈ {1, 7}), `rh_iff_d4Lines` (RH ⟺ the ℤ⁴ lines {1, 3}), `e8Lines_iff_d4Lines`, `d2Lines_iff` (the D = 2
   merge onto Re s = 1 ⟺ RH ∧ GRH(χ₋₄)), `d2Lines_imp_higher` (the collapse to D = 2 gives every rung above it). Each rung is an
   equivalent form of RH; no rung is proved.
+- PROVED (same day, `dimension_collapse/CollapseBridge.lean` and `JensenHardyCollapse.lean`, pure trio; Tom: "are you wiring the
+  proofs", "we just did the work to set it up with jensen and hardy"): `e8Lines_iff_offLine_zero` and `d4Lines_iff_offLine_zero`
+  (each rung ⟺ the off-line part of the explicit formula vanishes on photon-free windows), `offLine_zero_of_d2Lines`;
+  `e8Lines_of_jensen`, `d4Lines_of_jensen` (Pólya: hyperbolic Jensen polynomials at every degree give the lines);
+  `hardy_e8`, `hardy_d4`, `hardy_d2` (unconditional: Hardy's zeros put zeros of the E₈, ℤ⁴, ℤ² spectra on their lines Re s = 1,
+  7 / 1, 3 / 1 beyond every height, through the sealed `mellin_P*reg_eq_zero_iff_zeta`). The collapse, the explicit formula,
+  Jensen and Hardy are now one wired picture; the open input is still one statement (any rung's lines).
