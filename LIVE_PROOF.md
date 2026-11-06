@@ -4454,4 +4454,6 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (coefficients from Sage). Sage only: disc `O` = 167 (maximal). First step to a `Bridge167` instance
   (`Def_RH_Thesis_Bridge167`, the sealed "unproved bridge"); `Order167FromHurwitz.lean` (intake) is a placeholder
   (`inMaximalOrder := True`, `by sage`), not used. Open: `IsMaximalOrder O`, `IsDefiniteRamifiedExactlyAt (−1) (−167) 167`,
-  class set `≃ Fin 15`, `T₂ = brandt167`.
+  class set `≃ Fin 15`, `T₂ = brandt167`. Same day: `coords_of_integral` (the arithmetic half of maximality: integral traces and
+  norms of `x`, `x + e₂` force `x ∈ O`; via `dvd_of_sq_add_sq`, −1 not a square mod 167), pure trio. Mathlib has no Hilbert
+  symbol (source grep at the pin: 0 matches); ramification will go through the norm form directly.
