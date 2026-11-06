@@ -12,7 +12,7 @@ Never pull in a file, script or patch that has not been read end to end.
 
 ## Environment
 Lean `v4.33.1` / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` (Prove2me's default). `lean-toolchain`,
-`lakefile.lean`, `lake-manifest.json` are committed and frozen; a change is a `bump/` branch with Tom's yes.
+`lakefile.lean`, `lake-manifest.json` are committed and frozen; a change needs Tom's yes.
 Build: `lake build` (Solutions, the default target); `lake build FinalCheck` is the axiom gate (fails until the root closes).
 Work on this repository only from a Claude Code session opened in this folder, so `.claude/settings.json` hooks bind.
 
@@ -26,16 +26,19 @@ Work on this repository only from a Claude Code session opened in this folder, s
 `literature/` · `paper/` · `docs/` · `scripts/` · `.github/`.
 
 ## The loop
-- Experiments: `exp/<name>` branch; the Sage script's proposal block is filled before the run; the run writes its receipt
-  folder; verdict negative ⇒ `LIVE_PROOF.md` §8 the same day; `scripts/receipts-index.py` regenerates `compute/INDEX.md`.
-- Statements: `replan/<topic>` branch, statements only: `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]` +
-  `scripts/lock-update.sh`; a blind read-back by an auditor that sees only the Lean; Tom confirms and merges (Gate A).
-- Solutions: `node/<id>` branch, one solution, generated from its source by the pipeline (`scripts/extract_decl_graph.lean`,
-  `scripts/extract_sketch_info.lean`, skeleton subtraction) with a `-- GENERATED from <source>@<commit>` header; the
-  statement's closing line; `lake build`, `sh scripts/forbidden-scan.sh`, `sh scripts/lock-check.sh`; PR; Tom merges
-  (Gate B); tag `sealed/<id>`. Never typed by hand.
+**No branches (Tom 2026-11-06: "should be main and just saving it"; "YES change the rules").** Two layers only: `intake/`
+(raw work) and the DAG (sealed). All work is committed on `main` as it goes; the Lean kernel and `lake build FinalCheck`
+are the check, not a merge. Every step that adds work also files it: into the DAG (`dag/nodes.yaml`) or `dag/backlog.tsv`.
+- Experiments: the Sage script's proposal block is filled before the run; the run writes its receipt folder; verdict
+  negative ⇒ `LIVE_PROOF.md` §8 the same day; `scripts/receipts-index.py` regenerates `compute/INDEX.md`.
+- Statements: `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]` + `scripts/lock-update.sh`; every open statement is
+  wired to the root through a sealed door, so `FinalCheck`'s `sorryAx` traces to named open nodes.
+- Solutions: generated from their source by the pipeline (`scripts/extract_decl_graph.lean`, `scripts/extract_sketch_info.lean`,
+  skeleton subtraction, `scripts/pipeline/vendor.py`) with a `-- GENERATED from <source>@<commit>` header, or a DAG
+  composition (only frozen statements applied to each other, as `S_RH_riemann_hypothesis.lean`); the statement's closing
+  line; `lake build`, `sh scripts/forbidden-scan.sh`, `sh scripts/lock-check.sh`; tag `sealed/<id>`.
 - Ledger: every `Solutions/` and `Definitions/` file has a row in `dag/transfer.yaml`, written in the same commit.
-- Main: never a solution with `sorry`, never an unconfirmed statement, never an unreceipted number, never a stored status.
+- Main always builds (`lake build`); never a solution with `sorry`, never an unreceipted number, never a stored status.
 
 ## Checks you run before saying "done"
 `sh scripts/forbidden-scan.sh` · `sh scripts/lock-check.sh` · `/usr/bin/python3 scripts/receipts-index.py` ·
@@ -46,5 +49,5 @@ Work on this repository only from a Claude Code session opened in this folder, s
 `sorry` in a Solution; `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`,
 `debug.skipKernelTC` anywhere; editing a committed `Theorems/` or `Definitions/`
 file beyond the closing line; a Solution importing its own statement; `import Mathlib` in a Solution (targeted imports);
-commits or pushes to `main`; force pushes; more than one node per branch; a status written by hand; Fable agents
+force pushes; work left uncommitted or on a side branch; a status written by hand; Fable agents
 (every agent call names Opus or Sonnet); uploading to Prove2me without Tom's yes.

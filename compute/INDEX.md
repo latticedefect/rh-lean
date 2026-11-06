@@ -61,3 +61,4 @@
 | 2026-11-03 | jitterbug_heegner |  | **?** |  | [2026-11-03_jitterbug_heegner](receipts/2026-11-03_jitterbug_heegner/) |
 | 2026-11-03 | screw_psi |  | **?** |  | [2026-11-03_screw_psi](receipts/2026-11-03_screw_psi/) |
 | 2026-11-04 | horn_levinson | Tom ("gabriels horn buddy..", "Levinson check first"; H96 on H95, Witten arXiv:2611.05051): in the dissolving (2,3,n) ladder, is PSL2(Z)'s threshold (zero-mode) constant c0 = (1/4)(1 - phi(1/2)) = 1/2 a constant of the cusp, visible state by state as F_0(r_k) = k down to the first rung at every n, or carried by the ladder's slide to threshold? | **POS** | none. | [2026-11-04_horn_levinson](receipts/2026-11-04_horn_levinson/) |
+| 2026-11-04 | weil_levinson |  | **?** |  | [2026-11-04_weil_levinson](receipts/2026-11-04_weil_levinson/) |
