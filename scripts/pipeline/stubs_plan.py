@@ -192,6 +192,7 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
             if tok in code: assert os.path.exists(os.path.join(PIN,mo.replace('.','/')+'.lean')),mo; out.add(mo)
     return out
 NOTATION_IMPORT={'!![':'Mathlib.LinearAlgebra.Matrix.Notation'}
+NS_IMPORT['goldenRatio']='Mathlib.NumberTheory.Real.GoldenRatio'   # unit 40: `open scoped goldenRatio` (φ, ψ) needs the module declaring the scoped notation
 if SCOPED: NS_IMPORT.update({'SchwartzMap':'Mathlib.Analysis.Distribution.SchwartzSpace.Basic','FourierTransform':'Mathlib.Analysis.Fourier.Notation'})   # unit 23 wave 2
 VENDOR_NS_IMPORT={'ModularCurve':'Vendor.FLT.Definitions.Def_ModularCurve_ClassicalModularPolynomials'}   # unit 23 wave 2: a namespace only Anthropic FLT's vendored definitions declare (library code under Vendor/FLT)
 PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
@@ -224,6 +225,11 @@ def wrap_scoped(ns,ctx,body,avail):   # unit 17: one declaration in its own `sec
             toks=[k for k in x[5:].split() if not (projns(ns,k) and not any(c in avail for c in cands(ns,k)))]
             if toks and toks!=['scoped']: out.append('open '+' '.join(toks))
         else: out.append(x)
+    def _keep_open_in(m):   # unit 40: an `open X in` prefix on a declaration names a namespace the imports may not declare (the source
+        # opened it without using it, so the used-modules pass records no import): drop the project namespaces not available
+        toks=[k for k in m.group(1).split() if not (projns(ns,k) and not any(c in avail for c in cands(ns,k)))]
+        return ('open '+' '.join(toks)+' in\n') if toks else ''
+    body=re.sub(r'^open ((?:[^\n(]|\([^)]*\))*?) in\n',_keep_open_in,body,flags=re.M)
     inner=('noncomputable section\n' if nc else 'section\n')+(('\n'.join(out)+'\n') if out else '')+'\n'+body.rstrip()+'\n\nend\n'
     return (f'namespace {ns}\n\n'+inner+f'\nend {ns}\n') if ns else inner
 def repo_ns(mods):   # unit 12: the namespaces the imported rh-lean modules declare (nesting-aware; with their prefixes)

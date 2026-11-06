@@ -1,0 +1,33 @@
+-- GENERATED statement from intake/raw/plans_2026-11-01/connect_groups/OrderLadder.lean@3fa75e06 (whole file; commit 3fa75e06, order ladder, A5 clause of galoisImage_cases) :: RH.Connect.OrderLadder.matrix_nonScalar_iff
+-- (intake copy intake/raw/plans_2026-11-01/connect_groups/OrderLadder.lean; laid out at the pin as module Plans.Nov01.OrderLadder = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit40 (Stage 2 spans; namespaces `RH.Plans.GoldenDigamma` -> `RH.GoldenDigamma`, `RH.Plans.Hammer.WeilCohnElkies` -> `RH.Hammer.WeilCohnElkies`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_Connect_OrderLadder_matrix_nonScalar_iff
+import Definitions.Def_RH_Lattice_OrderLadder
+import Mathlib.Algebra.Algebra.Defs
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.GroupWithZero.Defs
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Defs
+
+namespace RH.Connect.OrderLadder
+
+section
+open Matrix
+open scoped Quaternion
+variable {K : Type*} [Field K]
+
+/-- A 2 by 2 matrix is non-scalar exactly when it has a nonzero off-diagonal entry or unequal diagonal entries. -/
+@[blueprint "thm:rh-connect-orderladder-matrix-nonscalar-iff"]
+theorem matrix_nonScalar_iff (M : Matrix (Fin 2) (Fin 2) K) :
+    NonScalar (K := K) M ↔ (M 0 1 ≠ 0 ∨ M 1 0 ≠ 0 ∨ M 0 0 ≠ M 1 1) := by p2m_exact_reverting @P2MW.S_RH_Connect_OrderLadder_matrix_nonScalar_iff.solution
+
+end
+
+end RH.Connect.OrderLadder

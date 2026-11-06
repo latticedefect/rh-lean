@@ -1,0 +1,4574 @@
+{
+ "unit": "unit40",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-06 (\"okay this will take forever though to do are you going to deploy agents to work in parralel\"): unit 40 files batch B5 (dag/triage/B5_golden_lattice.md; sorry-free, std axioms): golden_icosian/GoldenSplit, IcosianGroup; thermo_47/Core, Jitter, Packing, Theta, Tower; connect_groups/BrandtGolden, CoxeterFrobenius, E8Arithmetic, Octavians, OrderLadder; e8fold/E8Fold; packing/MassFormula; packing_mine/DualCertificate, GeomTail; golden_digamma/GoldenDigamma; hammer/WeilCohnElkies (canonical: it contains hammer/EulerPoisson, hammer/Regroup and B3's hammer/HodgeOfDensity, so those three are left out of every unit); golden_fold/GoldenFoldVacuous. Whole files, no spans: the triage's cuts are IN_DAG/IN_MATHLIB/COPY theorems, which get no node and stay as helpers; no pasted block clashes by name (checked, no duplicate fully qualified names). Deferred / not filed: packing/CohnElkiesBesideWeil (imports the unbuilt SpherePacking port), both AxiomCheck.lean (no declarations, SpherePacking), cfsg/A4S4 (sealed Dickson), golden_icosian/IcosianData (first 46 lines of IcosianGroup), fold_door/FoldDoor (verbatim copy inside B6 FoldOrbits), packing/E8Theta (superseded by sealed thetaE8MF_eq_E4). Namespaces RH.Plans.GoldenDigamma -> RH.GoldenDigamma and RH.Plans.Hammer.WeilCohnElkies -> RH.Hammer.WeilCohnElkies; the rest are kept.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "file": "plans_2026-10-31/golden_icosian/GoldenSplit.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_icosian/GoldenSplit.lean",
+   "plan_commit": "1fa2b209",
+   "section": "(whole file; commit 1fa2b209, primes in Q(sqrt5) and chi5 arithmetic)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "file": "plans_2026-10-31/golden_icosian/IcosianGroup.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_icosian/IcosianGroup.lean",
+   "plan_commit": "1fa2b209",
+   "section": "(whole file; commit 1fa2b209, the 120 unit icosians as a finite subgroup of H, E8 twist trace (canonical; IcosianData is its first 46 lines, left out))",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "file": "plans_2026-10-31/thermo_47/Core.lean",
+   "plan": "intake/raw/plans_2026-10-31/thermo_47/Core.lean",
+   "plan_commit": "029fda21",
+   "section": "(whole file; commit 029fda21, Thermo47 core: Ihara / photon-gap block and numerology)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "file": "plans_2026-10-31/thermo_47/Jitter.lean",
+   "plan": "intake/raw/plans_2026-10-31/thermo_47/Jitter.lean",
+   "plan_commit": "029fda21",
+   "section": "(whole file; commit 029fda21, golden-angle jitter and class-number-one counts)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "file": "plans_2026-10-31/thermo_47/Packing.lean",
+   "plan": "intake/raw/plans_2026-10-31/thermo_47/Packing.lean",
+   "plan_commit": "029fda21",
+   "section": "(whole file; commit 029fda21, finite shell counts)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.ThermoTheta",
+   "file": "plans_2026-10-31/thermo_47/Theta.lean",
+   "plan": "intake/raw/plans_2026-10-31/thermo_47/Theta.lean",
+   "plan_commit": "029fda21",
+   "section": "(whole file; commit 029fda21, finite theta-shell checks)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "file": "plans_2026-10-31/thermo_47/Tower.lean",
+   "plan": "intake/raw/plans_2026-10-31/thermo_47/Tower.lean",
+   "plan_commit": "029fda21",
+   "section": "(whole file; commit 029fda21, lemmas on the sealed BrandtTower)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "file": "plans_2026-11-01/connect_groups/BrandtGolden.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_groups/BrandtGolden.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, Brandt-golden link)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "file": "plans_2026-11-01/connect_groups/CoxeterFrobenius.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_groups/CoxeterFrobenius.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, recomputed E197 traces)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "file": "plans_2026-11-01/connect_groups/E8Arithmetic.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_groups/E8Arithmetic.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, E8 Coxeter arithmetic (canonical for coxE8_phi30))",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "file": "plans_2026-11-01/connect_groups/Octavians.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_groups/Octavians.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, octavians, the 240 E8 roots)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "file": "plans_2026-11-01/connect_groups/OrderLadder.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_groups/OrderLadder.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, order ladder, A5 clause of galoisImage_cases)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "file": "plans_2026-11-01/e8fold/E8Fold.lean",
+   "plan": "intake/raw/plans_2026-11-01/e8fold/E8Fold.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, E8 fold (canonical for gR_golden, goldE8_trace, coxE8_isometry, cartanE8_symm, c6_pow_five))",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "file": "plans_2026-11-01/packing/MassFormula.lean",
+   "plan": "intake/raw/plans_2026-11-01/packing/MassFormula.lean",
+   "plan_commit": "3fa75e06",
+   "section": "(whole file; commit 3fa75e06, Eichler mass formula at 41/83/167)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.DualCertificate",
+   "file": "plans_2026-11-01/packing_mine/DualCertificate.lean",
+   "plan": "intake/raw/plans_2026-11-01/packing_mine/DualCertificate.lean",
+   "plan_commit": "fb0b6719",
+   "section": "(whole file; commit fb0b6719, Delsarte abstract step)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "file": "plans_2026-11-01/packing_mine/GeomTail.lean",
+   "plan": "intake/raw/plans_2026-11-01/packing_mine/GeomTail.lean",
+   "plan_commit": "fb0b6719",
+   "section": "(whole file; commit fb0b6719, geometric ratio tail bounds (Apache-2.0 header kept))",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "file": "plans_2026-11-03/golden_digamma/GoldenDigamma.lean",
+   "plan": "intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean",
+   "plan_commit": "348a7cff",
+   "section": "(whole file; commit 348a7cff, golden digamma (canonical; the SheetSwap.GD block in B6 is a partial copy))",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "file": "plans_2026-11-05/hammer/WeilCohnElkies.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WeilCohnElkies.lean",
+   "plan_commit": "a3f53b2a",
+   "section": "(whole file; commit a3f53b2a, Weil magic certificates, the new RH doors, the PFLevel recursion (canonical; contains EulerPoisson, Regroup and the HodgeOfDensity slice))",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov06.GoldenFoldVacuous",
+   "file": "plans_2026-11-06/golden_fold/GoldenFoldVacuous.lean",
+   "plan": "intake/raw/plans_2026-11-06/golden_fold/GoldenFoldVacuous.lean",
+   "plan_commit": "aec2e5fc",
+   "section": "(whole file; commit aec2e5fc, the sealed golden-fold door is Weil positivity; the linear-fold door)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.GoldenDigamma": "RH.GoldenDigamma",
+  "RH.Plans.Hammer.WeilCohnElkies": "RH.Hammer.WeilCohnElkies"
+ },
+ "external_bundles": {
+  "Def_RH_Lattice_GoldenSplit": {
+   "decls": [
+    [
+     "Plans.Oct31.GoldenSplit",
+     "GoldenIcosian.fact_prime_five"
+    ],
+    [
+     "Plans.Oct31.GoldenSplit",
+     "GoldenIcosian.chi5"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of GoldenSplit.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_IcosianGroup": {
+   "decls": [
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Z2"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.cm"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.noConfusion"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.rec"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.mk"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.casesOn"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.mk.noConfusion"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.x1"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.x3"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.x0"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.x2"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.instDecidableEqQ8"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.instDecidableEqQ8.decEq"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.mulRaw"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.nrdRaw"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.halfZ"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.half"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.twice"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.zero"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.one"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.hf"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.phiH"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.phiInvH"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.sgn"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.bools"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.type1"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.type2"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.evenPerms"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.mk"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.type3"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.units"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.inv"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.cv"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.R"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.conj"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.one0"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.genA"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.genB"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.gens"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.evalWord"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.wordR"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.words"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Uset"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.e8norm"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.mulPhiZ"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.mulPhi"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.roots"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.phiOne"
+    ],
+    [
+     "Plans.Oct31.IcosianGroup",
+     "GoldenIcosian.Q8.add"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of IcosianGroup.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_ThermoCore": {
+   "decls": [
+    [
+     "Plans.Oct31.ThermoCore",
+     "Thermo47.lucas"
+    ],
+    [
+     "Plans.Oct31.ThermoCore",
+     "Thermo47.cheb"
+    ],
+    [
+     "Plans.Oct31.ThermoCore",
+     "Thermo47.photonNorm"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of ThermoCore.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_ThermoJitter": {
+   "decls": [
+    [
+     "Plans.Oct31.ThermoJitter",
+     "Thermo47.Reduced"
+    ],
+    [
+     "Plans.Oct31.ThermoJitter",
+     "Thermo47.instDecidableReduced"
+    ],
+    [
+     "Plans.Oct31.ThermoJitter",
+     "Thermo47.box"
+    ],
+    [
+     "Plans.Oct31.ThermoJitter",
+     "Thermo47.redForms"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of ThermoJitter.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_ThermoPacking": {
+   "decls": [
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.cube"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.nrm"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.ssum"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.inner"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.D3shell"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.cuboct"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.layer"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.sqbox"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.Nhex"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.A2shell"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.chi3"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.emul"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.econj"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.enorm"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.eunits"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.Nsq"
+    ],
+    [
+     "Plans.Oct31.ThermoPacking",
+     "Thermo47.Z3shell"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of ThermoPacking.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_ThermoTheta": {
+   "decls": [
+    [
+     "Plans.Oct31.ThermoTheta",
+     "Thermo47.sig"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of ThermoTheta.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_ThermoTower": {
+   "decls": [
+    [
+     "Plans.Oct31.ThermoTower",
+     "Thermo47.Uc"
+    ],
+    [
+     "Plans.Oct31.ThermoTower",
+     "Thermo47.Pc"
+    ],
+    [
+     "Plans.Oct31.ThermoTower",
+     "Thermo47.Pop"
+    ],
+    [
+     "Plans.Oct31.ThermoTower",
+     "Thermo47.orb"
+    ],
+    [
+     "Plans.Oct31.ThermoTower",
+     "Thermo47.sigTwo"
+    ],
+    [
+     "Plans.Oct31.ThermoTower",
+     "Thermo47.fermatTwo"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of ThermoTower.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_BrandtGolden": {
+   "decls": [
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.brandt167"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.mass167"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.gold1"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.gold2"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.frob167"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.goldBlock"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.swapVec"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.massDot"
+    ],
+    [
+     "Plans.Nov01.BrandtGolden",
+     "RH.Connect.BrandtGolden.CuspidalFrobAL"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of BrandtGolden.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_CoxeterFrobenius": {
+   "decls": [
+    [
+     "Plans.Nov01.CoxeterFrobenius",
+     "RH.Connect.CoxeterFrobenius.numPoints"
+    ],
+    [
+     "Plans.Nov01.CoxeterFrobenius",
+     "RH.Connect.CoxeterFrobenius.aP"
+    ],
+    [
+     "Plans.Nov01.CoxeterFrobenius",
+     "RH.Connect.CoxeterFrobenius.coxeterPrimes"
+    ],
+    [
+     "Plans.Nov01.CoxeterFrobenius",
+     "RH.Connect.CoxeterFrobenius.aE197"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of CoxeterFrobenius.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_E8Arithmetic": {
+   "decls": [
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.coxE8"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.goldE8"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.cartanE8"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.cartanE8Inv"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e8Exponents"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.h4Exponents"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.cartanOfEdges"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.d4Aff"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.d4Marks"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e6Aff"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e6Marks"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e7Aff"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e7Marks"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e8Aff"
+    ],
+    [
+     "Plans.Nov01.E8Arithmetic",
+     "RH.Connect.E8Arithmetic.e8Marks"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of E8Arithmetic.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_Octavians": {
+   "decls": [
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.mk"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x0"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x1"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x2"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x3"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x4"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x5"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x6"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.x7"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.mul"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.normSq"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.dot"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.conj"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.e"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.neg"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.ofQuat"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.fanoLines"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.eI"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.thirdPoint"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.lineSets"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Omega"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.halfMul"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.pairings"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.OnLine"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.cartanE8"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.cartanE8Inv"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.coxE8"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.toVec"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.Oct.ofVec"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.simpleRoots"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.coords"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.fromCoords"
+    ],
+    [
+     "Plans.Nov01.Octavians",
+     "RH.Connect.Octavians.coxAct"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of Octavians.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_OrderLadder": {
+   "decls": [
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.NonScalar"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.companion"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.qtrd"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.qnrd"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.icosian5"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.E197"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.E197_Δ"
+    ],
+    [
+     "Plans.Nov01.OrderLadder",
+     "RH.Connect.OrderLadder.instIsEllipticRatE197"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of OrderLadder.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_E8Fold": {
+   "decls": [
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.coxE8"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.goldE8"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.cartanE8"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.V"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.ip"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.decode"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.enc"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.InBox"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.rootCodes"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.roots"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.orbVecs"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.numOrbits"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.cQ"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.gQ"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.pQ"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.gR"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.fG"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.proj"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.aR"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.Bf"
+    ],
+    [
+     "Plans.Nov01.E8Fold",
+     "RH.Connect.E8Fold.vR"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of E8Fold.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_MassFormula": {
+   "decls": [
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.brandt41"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.mass41"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.aut41"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.frob41"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.brandt83"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.mass83"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.aut83"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.frob83"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.aut167"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.swappedPairs"
+    ],
+    [
+     "Plans.Nov01.MassFormula",
+     "RH.Thesis.PackingMass.monsterPrimes"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of MassFormula.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_GeomTail": {
+   "decls": [
+    [
+     "Plans.Nov01.GeomTail",
+     "RH.Thesis.PackingMine.powGeomTerm"
+    ],
+    [
+     "Plans.Nov01.GeomTail",
+     "RH.Thesis.PackingMine.powGeomRatio"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of GeomTail.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_GoldenDigamma": {
+   "decls": [
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.imageSum"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.goldE8"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.gR"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.resA"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.resB"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.resolvent"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.zeta5"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.period1"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.period2"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.ellipticKernel"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.gaussMain"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.gaussLogSum"
+    ],
+    [
+     "Plans.Nov03.GoldenDigamma",
+     "RH.Plans.GoldenDigamma.GaussDigamma"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of GoldenDigamma.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_WeilCohnElkies": {
+   "decls": [
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.Kx"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagic"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicD"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagic2"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.poissonK"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.combRead"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.Ex"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicE"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.photonK"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicP"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicP.M"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicP.d"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicP.s"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.WeilMagicP.c"
+    ],
+    [
+     "Plans.Nov05.WeilCohnElkies",
+     "RH.Plans.Hammer.WeilCohnElkies.FullLevel"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of WeilCohnElkies.lean need; frozen with this unit"
+  },
+  "Def_RH_Lattice_GoldenFoldVacuous": {
+   "decls": [
+    [
+     "Plans.Nov06.GoldenFoldVacuous",
+     "RH.GoldenFold.LinearGoldenFold"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit40 node statements of GoldenFoldVacuous.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_apply",
+   "rh": "GoldenIcosian.chi5_apply"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_eq_one_iff",
+   "rh": "GoldenIcosian.chi5_eq_one_iff"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_eq_neg_one_iff",
+   "rh": "GoldenIcosian.chi5_eq_neg_one_iff"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.two_ne_zero_zmod",
+   "rh": "GoldenIcosian.two_ne_zero_zmod"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.root_iff_sq5",
+   "rh": "GoldenIcosian.root_iff_sq5"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_nat_eq_one_iff",
+   "rh": "GoldenIcosian.chi5_nat_eq_one_iff"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_nat_eq_neg_one_iff",
+   "rh": "GoldenIcosian.chi5_nat_eq_neg_one_iff"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.roots_of_root",
+   "rh": "GoldenIcosian.roots_of_root"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.roots_distinct",
+   "rh": "GoldenIcosian.roots_distinct"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.not_root_two",
+   "rh": "GoldenIcosian.not_root_two"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_two",
+   "rh": "GoldenIcosian.chi5_two"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.five_double_root",
+   "rh": "GoldenIcosian.five_double_root"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.five_factor",
+   "rh": "GoldenIcosian.five_factor"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_five",
+   "rh": "GoldenIcosian.chi5_five"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_norm_ne_neg_one",
+   "rh": "GoldenIcosian.chi5_norm_ne_neg_one"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.norm_form_real",
+   "rh": "GoldenIcosian.norm_form_real"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.chi5_values",
+   "rh": "GoldenIcosian.chi5_values"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.B2chi",
+   "rh": "GoldenIcosian.B2chi"
+  },
+  {
+   "module": "Plans.Oct31.GoldenSplit",
+   "src": "GoldenIcosian.mass_numerics",
+   "rh": "GoldenIcosian.mass_numerics"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.evenPerms_even",
+   "rh": "GoldenIcosian.evenPerms_even"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.units_length",
+   "rh": "GoldenIcosian.units_length"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.units_nodup",
+   "rh": "GoldenIcosian.units_nodup"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.units_nrd",
+   "rh": "GoldenIcosian.units_nrd"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_re",
+   "rh": "GoldenIcosian.R_re"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_imI",
+   "rh": "GoldenIcosian.R_imI"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_imJ",
+   "rh": "GoldenIcosian.R_imJ"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_imK",
+   "rh": "GoldenIcosian.R_imK"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.cv_cm",
+   "rh": "GoldenIcosian.cv_cm"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.cv_add",
+   "rh": "GoldenIcosian.cv_add"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.cv_sub",
+   "rh": "GoldenIcosian.cv_sub"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.cv_neg",
+   "rh": "GoldenIcosian.cv_neg"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_mulRaw",
+   "rh": "GoldenIcosian.R_mulRaw"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_twice",
+   "rh": "GoldenIcosian.R_twice"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_nrd",
+   "rh": "GoldenIcosian.R_nrd"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_conj",
+   "rh": "GoldenIcosian.R_conj"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.units_normSq_one",
+   "rh": "GoldenIcosian.units_normSq_one"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.units_conj_mem",
+   "rh": "GoldenIcosian.units_conj_mem"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.gens_mem",
+   "rh": "GoldenIcosian.gens_mem"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.gens_step",
+   "rh": "GoldenIcosian.gens_step"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_one0",
+   "rh": "GoldenIcosian.R_one0"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.evalWord_sound",
+   "rh": "GoldenIcosian.evalWord_sound"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.words_cert",
+   "rh": "GoldenIcosian.words_cert"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.words_len",
+   "rh": "GoldenIcosian.words_len"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.units_word",
+   "rh": "GoldenIcosian.units_word"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.gens_left",
+   "rh": "GoldenIcosian.gens_left"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.wordR_left",
+   "rh": "GoldenIcosian.wordR_left"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.Uset_mul_closed",
+   "rh": "GoldenIcosian.Uset_mul_closed"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.Uset_star_closed",
+   "rh": "GoldenIcosian.Uset_star_closed"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.Uset_one_mem",
+   "rh": "GoldenIcosian.Uset_one_mem"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.Uset_normSq",
+   "rh": "GoldenIcosian.Uset_normSq"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.cv_injective_phi",
+   "rh": "GoldenIcosian.cv_injective_phi"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_injective_phi",
+   "rh": "GoldenIcosian.R_injective_phi"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.Uset_ncard",
+   "rh": "GoldenIcosian.Uset_ncard"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.Uset_phi_group",
+   "rh": "GoldenIcosian.Uset_phi_group"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.nrdRaw_fst",
+   "rh": "GoldenIcosian.nrdRaw_fst"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.e8_twisted_trace",
+   "rh": "GoldenIcosian.e8_twisted_trace"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.cv_mulPhiZ",
+   "rh": "GoldenIcosian.cv_mulPhiZ"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_mulPhi",
+   "rh": "GoldenIcosian.R_mulPhi"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.roots_length",
+   "rh": "GoldenIcosian.roots_length"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.roots_nodup",
+   "rh": "GoldenIcosian.roots_nodup"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.roots_e8norm",
+   "rh": "GoldenIcosian.roots_e8norm"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.phi_sum_of_two_units",
+   "rh": "GoldenIcosian.phi_sum_of_two_units"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_add",
+   "rh": "GoldenIcosian.R_add"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.R_phiOne",
+   "rh": "GoldenIcosian.R_phiOne"
+  },
+  {
+   "module": "Plans.Oct31.IcosianGroup",
+   "src": "GoldenIcosian.phi_mul_unit_in_span",
+   "rh": "GoldenIcosian.phi_mul_unit_in_span"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.cheb3_values",
+   "rh": "Thermo47.cheb3_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.lucas_values",
+   "rh": "Thermo47.lucas_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.lucas_binet",
+   "rh": "Thermo47.lucas_binet"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.cheb3_eq_lucas",
+   "rh": "Thermo47.cheb3_eq_lucas"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.cheb3_eq_phi_add_inv",
+   "rh": "Thermo47.cheb3_eq_phi_add_inv"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.forty_seven_golden",
+   "rh": "Thermo47.forty_seven_golden"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.lucas_sq_sub",
+   "rh": "Thermo47.lucas_sq_sub"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.cheb3_disc",
+   "rh": "Thermo47.cheb3_disc"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.cheb3_disc_values",
+   "rh": "Thermo47.cheb3_disc_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.fib_values",
+   "rh": "Thermo47.fib_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.cheb_gt_two",
+   "rh": "Thermo47.cheb_gt_two"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.forty_seven_cubic",
+   "rh": "Thermo47.forty_seven_cubic"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.forty_seven_prime",
+   "rh": "Thermo47.forty_seven_prime"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.phase_cycle",
+   "rh": "Thermo47.phase_cycle"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photon_closure",
+   "rh": "Thermo47.photon_closure"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.electron_short",
+   "rh": "Thermo47.electron_short"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.lcm_general",
+   "rh": "Thermo47.lcm_general"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.ihara_closed",
+   "rh": "Thermo47.ihara_closed"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.ihara_closed_norm",
+   "rh": "Thermo47.ihara_closed_norm"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.ihara_photon",
+   "rh": "Thermo47.ihara_photon"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.ihara_open",
+   "rh": "Thermo47.ihara_open"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photon_gap",
+   "rh": "Thermo47.photon_gap"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photon_gap_pos",
+   "rh": "Thermo47.photon_gap_pos"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photon_gap_int",
+   "rh": "Thermo47.photon_gap_int"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.norm_q_cpow_neg",
+   "rh": "Thermo47.norm_q_cpow_neg"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.norm_eq_inv_sqrt_iff",
+   "rh": "Thermo47.norm_eq_inv_sqrt_iff"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.norm_eq_one_iff",
+   "rh": "Thermo47.norm_eq_one_iff"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.inv_add_inj",
+   "rh": "Thermo47.inv_add_inj"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.normalised_doubling",
+   "rh": "Thermo47.normalised_doubling"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photonNorm_eq",
+   "rh": "Thermo47.photonNorm_eq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photonNorm_doubling",
+   "rh": "Thermo47.photonNorm_doubling"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.photonNorm_one_ne_three",
+   "rh": "Thermo47.photonNorm_one_ne_three"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.orbit_ne_photonNorm",
+   "rh": "Thermo47.orbit_ne_photonNorm"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.fib_twelve",
+   "rh": "Thermo47.fib_twelve"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.fib_squares_upto",
+   "rh": "Thermo47.fib_squares_upto"
+  },
+  {
+   "module": "Plans.Oct31.ThermoCore",
+   "src": "Thermo47.alpha_backbone",
+   "rh": "Thermo47.alpha_backbone"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.mem_box",
+   "rh": "Thermo47.mem_box"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.redForms_neg4",
+   "rh": "Thermo47.redForms_neg4"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.redForms_neg3",
+   "rh": "Thermo47.redForms_neg3"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.redForms_neg4_eq",
+   "rh": "Thermo47.redForms_neg4_eq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.redForms_neg3_eq",
+   "rh": "Thermo47.redForms_neg3_eq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.redForms_two_of_ge_two",
+   "rh": "Thermo47.redForms_two_of_ge_two"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.redForms_neg15",
+   "rh": "Thermo47.redForms_neg15"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.classNumberOne_iff",
+   "rh": "Thermo47.classNumberOne_iff"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.integral_points",
+   "rh": "Thermo47.integral_points"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.integral_points_open",
+   "rh": "Thermo47.integral_points_open"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.two_cos_pi_div_five",
+   "rh": "Thermo47.two_cos_pi_div_five"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.two_cos_two_pi_div_five",
+   "rh": "Thermo47.two_cos_two_pi_div_five"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.goldenAngle_t_mem",
+   "rh": "Thermo47.goldenAngle_t_mem"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.goldenAngle_t_inv",
+   "rh": "Thermo47.goldenAngle_t_inv"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.goldenAngle_irrational",
+   "rh": "Thermo47.goldenAngle_irrational"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.commensurable_iff_rational",
+   "rh": "Thermo47.commensurable_iff_rational"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.golden_t_quadratic",
+   "rh": "Thermo47.golden_t_quadratic"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.orbit_forms_in_Q_sqrt5",
+   "rh": "Thermo47.orbit_forms_in_Q_sqrt5"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.second_half",
+   "rh": "Thermo47.second_half"
+  },
+  {
+   "module": "Plans.Oct31.ThermoJitter",
+   "src": "Thermo47.heegner_disc",
+   "rh": "Thermo47.heegner_disc"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.mem_cube",
+   "rh": "Thermo47.mem_cube"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.mem_D3shell",
+   "rh": "Thermo47.mem_D3shell"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_2",
+   "rh": "Thermo47.theta_D3_2"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_4",
+   "rh": "Thermo47.theta_D3_4"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_6",
+   "rh": "Thermo47.theta_D3_6"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_8",
+   "rh": "Thermo47.theta_D3_8"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_10",
+   "rh": "Thermo47.theta_D3_10"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_12",
+   "rh": "Thermo47.theta_D3_12"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_14",
+   "rh": "Thermo47.theta_D3_14"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_D3_odd",
+   "rh": "Thermo47.theta_D3_odd"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.D3_min_eq_cuboct",
+   "rh": "Thermo47.D3_min_eq_cuboct"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.cuboct_card",
+   "rh": "Thermo47.cuboct_card"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.cuboct_kissing",
+   "rh": "Thermo47.cuboct_kissing"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.cuboct_edges",
+   "rh": "Thermo47.cuboct_edges"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.layers_of_min",
+   "rh": "Thermo47.layers_of_min"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.in_plane_share",
+   "rh": "Thermo47.in_plane_share"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.layer_tables_4",
+   "rh": "Thermo47.layer_tables_4"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.layer_tables_6",
+   "rh": "Thermo47.layer_tables_6"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.layer_tables_8",
+   "rh": "Thermo47.layer_tables_8"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.planar3",
+   "rh": "Thermo47.planar3"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.shift_layer",
+   "rh": "Thermo47.shift_layer"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.layer0_is_A2",
+   "rh": "Thermo47.layer0_is_A2"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.mem_sqbox",
+   "rh": "Thermo47.mem_sqbox"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.mem_A2shell",
+   "rh": "Thermo47.mem_A2shell"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_1",
+   "rh": "Thermo47.theta_A2_1"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_3",
+   "rh": "Thermo47.theta_A2_3"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_4",
+   "rh": "Thermo47.theta_A2_4"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_7",
+   "rh": "Thermo47.theta_A2_7"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_9",
+   "rh": "Thermo47.theta_A2_9"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_12",
+   "rh": "Thermo47.theta_A2_12"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_13",
+   "rh": "Thermo47.theta_A2_13"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_zero",
+   "rh": "Thermo47.theta_A2_zero"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.theta_A2_dirichlet",
+   "rh": "Thermo47.theta_A2_dirichlet"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.enorm_mul",
+   "rh": "Thermo47.enorm_mul"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.emul_conj",
+   "rh": "Thermo47.emul_conj"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.enorm_nonneg",
+   "rh": "Thermo47.enorm_nonneg"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.eunit_iff",
+   "rh": "Thermo47.eunit_iff"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.eunits_mem",
+   "rh": "Thermo47.eunits_mem"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.eunits_card",
+   "rh": "Thermo47.eunits_card"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.units_eq_min_vectors",
+   "rh": "Thermo47.units_eq_min_vectors"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.layer0_card_eq_units",
+   "rh": "Thermo47.layer0_card_eq_units"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.square_kissing",
+   "rh": "Thermo47.square_kissing"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.octahedron_card",
+   "rh": "Thermo47.octahedron_card"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.ico_norm",
+   "rh": "Thermo47.ico_norm"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.ico_inner_edge",
+   "rh": "Thermo47.ico_inner_edge"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.ico_inner_edge'",
+   "rh": "Thermo47.ico_inner_edge'"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.ico_cos_sq",
+   "rh": "Thermo47.ico_cos_sq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.ico_slack",
+   "rh": "Thermo47.ico_slack"
+  },
+  {
+   "module": "Plans.Oct31.ThermoPacking",
+   "src": "Thermo47.ico_inner_irrational",
+   "rh": "Thermo47.ico_inner_irrational"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTheta",
+   "src": "Thermo47.E4_sq_eq_E8_upto",
+   "rh": "Thermo47.E4_sq_eq_E8_upto"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTheta",
+   "src": "Thermo47.sig_first",
+   "rh": "Thermo47.sig_first"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTheta",
+   "src": "Thermo47.leech_shells",
+   "rh": "Thermo47.leech_shells"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTheta",
+   "src": "Thermo47.e8_shells",
+   "rh": "Thermo47.e8_shells"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Uc_rec",
+   "rh": "Thermo47.Uc_rec"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pc_rec",
+   "rh": "Thermo47.Pc_rec"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pc_eq_Uc",
+   "rh": "Thermo47.Pc_eq_Uc"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pc_prod",
+   "rh": "Thermo47.Pc_prod"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pc_sq",
+   "rh": "Thermo47.Pc_sq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.map_Pc",
+   "rh": "Thermo47.map_Pc"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pc_photon",
+   "rh": "Thermo47.Pc_photon"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.T_pow_eq_aeval",
+   "rh": "Thermo47.T_pow_eq_aeval"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pop_eq",
+   "rh": "Thermo47.Pop_eq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pop_sq",
+   "rh": "Thermo47.Pop_sq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.T_sq",
+   "rh": "Thermo47.T_sq"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.aeval_mulVec_eigen",
+   "rh": "Thermo47.aeval_mulVec_eigen"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.sigma_prime",
+   "rh": "Thermo47.sigma_prime"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.Pop_photon",
+   "rh": "Thermo47.Pop_photon"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.sigma_rec",
+   "rh": "Thermo47.sigma_rec"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.sigma_two_pow",
+   "rh": "Thermo47.sigma_two_pow"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.sigTwo_values",
+   "rh": "Thermo47.sigTwo_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.orb_values",
+   "rh": "Thermo47.orb_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.agree_diverge",
+   "rh": "Thermo47.agree_diverge"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.chebyshev_step_fails",
+   "rh": "Thermo47.chebyshev_step_fails"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.sigTwo_step",
+   "rh": "Thermo47.sigTwo_step"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.fermat_values",
+   "rh": "Thermo47.fermat_values"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.fermat_step",
+   "rh": "Thermo47.fermat_step"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.forty_seven_not_sigma",
+   "rh": "Thermo47.forty_seven_not_sigma"
+  },
+  {
+   "module": "Plans.Oct31.ThermoTower",
+   "src": "Thermo47.cusp_gap",
+   "rh": "Thermo47.cusp_gap"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.frob167_comm",
+   "rh": "RH.Connect.BrandtGolden.frob167_comm"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.golden_mass_orthogonal",
+   "rh": "RH.Connect.BrandtGolden.golden_mass_orthogonal"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.brandt_on_golden",
+   "rh": "RH.Connect.BrandtGolden.brandt_on_golden"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.goldBlock_golden",
+   "rh": "RH.Connect.BrandtGolden.goldBlock_golden"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.goldBlock_det",
+   "rh": "RH.Connect.BrandtGolden.goldBlock_det"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.goldBlock_trace",
+   "rh": "RH.Connect.BrandtGolden.goldBlock_trace"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.brandt_golden_poly_gold1",
+   "rh": "RH.Connect.BrandtGolden.brandt_golden_poly_gold1"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.brandt_golden_poly_gold2",
+   "rh": "RH.Connect.BrandtGolden.brandt_golden_poly_gold2"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.frob_minus_space",
+   "rh": "RH.Connect.BrandtGolden.frob_minus_space"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.two_inert",
+   "rh": "RH.Connect.BrandtGolden.two_inert"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.no_golden_root_167",
+   "rh": "RH.Connect.BrandtGolden.no_golden_root_167"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.golden_massDot_zero",
+   "rh": "RH.Connect.BrandtGolden.golden_massDot_zero"
+  },
+  {
+   "module": "Plans.Nov01.BrandtGolden",
+   "src": "RH.Connect.BrandtGolden.golden_in_AL_plus",
+   "rh": "RH.Connect.BrandtGolden.golden_in_AL_plus"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.traces_first_ten",
+   "rh": "RH.Connect.CoxeterFrobenius.traces_first_ten"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.trace_59",
+   "rh": "RH.Connect.CoxeterFrobenius.trace_59"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.points_167",
+   "rh": "RH.Connect.CoxeterFrobenius.points_167"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.coxeter_pair_products",
+   "rh": "RH.Connect.CoxeterFrobenius.coxeter_pair_products"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.coxeter_sym_functions",
+   "rh": "RH.Connect.CoxeterFrobenius.coxeter_sym_functions"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.e2_is_minus_points_167",
+   "rh": "RH.Connect.CoxeterFrobenius.e2_is_minus_points_167"
+  },
+  {
+   "module": "Plans.Nov01.CoxeterFrobenius",
+   "src": "RH.Connect.CoxeterFrobenius.ladder_first_ten",
+   "rh": "RH.Connect.CoxeterFrobenius.ladder_first_ten"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.cartanE8_symm",
+   "rh": "RH.Connect.E8Arithmetic.cartanE8_symm"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_isometry",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_isometry"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.cartanE8_mul_inv",
+   "rh": "RH.Connect.E8Arithmetic.cartanE8_mul_inv"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_pow_thirty",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_pow_thirty"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_orderOf",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_orderOf"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_phi30",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_phi30"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.cyclotomic_thirty",
+   "rh": "RH.Connect.E8Arithmetic.cyclotomic_thirty"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_charpoly",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_charpoly"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_eigenvalue_iff",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_eigenvalue_iff"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.e8Exponents_eq_units",
+   "rh": "RH.Connect.E8Arithmetic.e8Exponents_eq_units"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.e8Exponents_card",
+   "rh": "RH.Connect.E8Arithmetic.e8Exponents_card"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.e8Exponents_sum",
+   "rh": "RH.Connect.E8Arithmetic.e8Exponents_sum"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.golden_of_cyclotomic_five",
+   "rh": "RH.Connect.E8Arithmetic.golden_of_cyclotomic_five"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_pow_six_order_five",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_pow_six_order_five"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_pow_six_cyclotomic5",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_pow_six_cyclotomic5"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coxE8_pow_six_ne_one",
+   "rh": "RH.Connect.E8Arithmetic.coxE8_pow_six_ne_one"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.goldE8_eq",
+   "rh": "RH.Connect.E8Arithmetic.goldE8_eq"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.goldE8_golden_conceptual",
+   "rh": "RH.Connect.E8Arithmetic.goldE8_golden_conceptual"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.goldE8_selfAdjoint",
+   "rh": "RH.Connect.E8Arithmetic.goldE8_selfAdjoint"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.goldE8_commutes",
+   "rh": "RH.Connect.E8Arithmetic.goldE8_commutes"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.h4_iff",
+   "rh": "RH.Connect.E8Arithmetic.h4_iff"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.seven_mul_h4",
+   "rh": "RH.Connect.E8Arithmetic.seven_mul_h4"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.coprime_mod_thirty",
+   "rh": "RH.Connect.E8Arithmetic.coprime_mod_thirty"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.prime_mod_thirty_mem",
+   "rh": "RH.Connect.E8Arithmetic.prime_mod_thirty_mem"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.h4_class_iff_five_dvd",
+   "rh": "RH.Connect.E8Arithmetic.h4_class_iff_five_dvd"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.cunningham_residues",
+   "rh": "RH.Connect.E8Arithmetic.cunningham_residues"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.cunningham_terminates",
+   "rh": "RH.Connect.E8Arithmetic.cunningham_terminates"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.chain_335",
+   "rh": "RH.Connect.E8Arithmetic.chain_335"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.golden_roots_along_chain",
+   "rh": "RH.Connect.E8Arithmetic.golden_roots_along_chain"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.fib_ranks_chain",
+   "rh": "RH.Connect.E8Arithmetic.fib_ranks_chain"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.mckay_marks",
+   "rh": "RH.Connect.E8Arithmetic.mckay_marks"
+  },
+  {
+   "module": "Plans.Nov01.E8Arithmetic",
+   "src": "RH.Connect.E8Arithmetic.mckay_120_is_exponent_sum",
+   "rh": "RH.Connect.E8Arithmetic.mckay_120_is_exponent_sum"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Oct.normSq_mul",
+   "rh": "RH.Connect.Octavians.Oct.normSq_mul"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Oct.mul_conj_self",
+   "rh": "RH.Connect.Octavians.Oct.mul_conj_self"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Oct.alternative_left",
+   "rh": "RH.Connect.Octavians.Oct.alternative_left"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Oct.not_assoc",
+   "rh": "RH.Connect.Octavians.Oct.not_assoc"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.ofQuat_mul",
+   "rh": "RH.Connect.Octavians.ofQuat_mul"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.fano_pairs",
+   "rh": "RH.Connect.Octavians.fano_pairs"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.product_on_lines",
+   "rh": "RH.Connect.Octavians.product_on_lines"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.eI_sq",
+   "rh": "RH.Connect.Octavians.eI_sq"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.fano_aut_card",
+   "rh": "RH.Connect.Octavians.fano_aut_card"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Omega_length",
+   "rh": "RH.Connect.Octavians.Omega_length"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Omega_nodup",
+   "rh": "RH.Connect.Octavians.Omega_nodup"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Omega_norm",
+   "rh": "RH.Connect.Octavians.Omega_norm"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Omega_integral",
+   "rh": "RH.Connect.Octavians.Omega_integral"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Omega_e8_distribution",
+   "rh": "RH.Connect.Octavians.Omega_e8_distribution"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.Omega_quaternion_lines",
+   "rh": "RH.Connect.Octavians.Omega_quaternion_lines"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.simple_mem",
+   "rh": "RH.Connect.Octavians.simple_mem"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.simple_gram",
+   "rh": "RH.Connect.Octavians.simple_gram"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.coords_roundtrip",
+   "rh": "RH.Connect.Octavians.coords_roundtrip"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.coxAct_mem",
+   "rh": "RH.Connect.Octavians.coxAct_mem"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.coxAct_orbits",
+   "rh": "RH.Connect.Octavians.coxAct_orbits"
+  },
+  {
+   "module": "Plans.Nov01.Octavians",
+   "src": "RH.Connect.Octavians.lattice_ring",
+   "rh": "RH.Connect.Octavians.lattice_ring"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.pow_three_of",
+   "rh": "RH.Connect.OrderLadder.pow_three_of"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.pow_four_of",
+   "rh": "RH.Connect.OrderLadder.pow_four_of"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.pow_five_of",
+   "rh": "RH.Connect.OrderLadder.pow_five_of"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.pow_six_of",
+   "rh": "RH.Connect.OrderLadder.pow_six_of"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.lin_aux",
+   "rh": "RH.Connect.OrderLadder.lin_aux"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.coeff_eq_zero_of_nonScalar",
+   "rh": "RH.Connect.OrderLadder.coeff_eq_zero_of_nonScalar"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.proj_order_three",
+   "rh": "RH.Connect.OrderLadder.proj_order_three"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.proj_order_four",
+   "rh": "RH.Connect.OrderLadder.proj_order_four"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.proj_order_five",
+   "rh": "RH.Connect.OrderLadder.proj_order_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.proj_order_five_full",
+   "rh": "RH.Connect.OrderLadder.proj_order_five_full"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.proj_order_six",
+   "rh": "RH.Connect.OrderLadder.proj_order_six"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.pow_five_scalar_of_trace",
+   "rh": "RH.Connect.OrderLadder.pow_five_scalar_of_trace"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.matrix_mul_self",
+   "rh": "RH.Connect.OrderLadder.matrix_mul_self"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.matrix_nonScalar_of_offdiag",
+   "rh": "RH.Connect.OrderLadder.matrix_nonScalar_of_offdiag"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.matrix_nonScalar_iff",
+   "rh": "RH.Connect.OrderLadder.matrix_nonScalar_iff"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.sl2_pow_five_iff",
+   "rh": "RH.Connect.OrderLadder.sl2_pow_five_iff"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_trace_of_order_five",
+   "rh": "RH.Connect.OrderLadder.golden_trace_of_order_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.companion_det",
+   "rh": "RH.Connect.OrderLadder.companion_det"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.companion_trace",
+   "rh": "RH.Connect.OrderLadder.companion_trace"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.companion_ne_one",
+   "rh": "RH.Connect.OrderLadder.companion_ne_one"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.exists_order_five_iff_golden_root",
+   "rh": "RH.Connect.OrderLadder.exists_order_five_iff_golden_root"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.gl2_projective_order_five",
+   "rh": "RH.Connect.OrderLadder.gl2_projective_order_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_hecke_projective",
+   "rh": "RH.Connect.OrderLadder.golden_hecke_projective"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_of_order_five",
+   "rh": "RH.Connect.OrderLadder.golden_of_order_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.quat_mul_self",
+   "rh": "RH.Connect.OrderLadder.quat_mul_self"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.quat_golden_of_order_five",
+   "rh": "RH.Connect.OrderLadder.quat_golden_of_order_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.quat_pow_five_of_golden",
+   "rh": "RH.Connect.OrderLadder.quat_pow_five_of_golden"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.icosian5_nrd",
+   "rh": "RH.Connect.OrderLadder.icosian5_nrd"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.icosian5_pow_five",
+   "rh": "RH.Connect.OrderLadder.icosian5_pow_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.icosian5_ne_one",
+   "rh": "RH.Connect.OrderLadder.icosian5_ne_one"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_root_iff_isSquare_five",
+   "rh": "RH.Connect.OrderLadder.golden_root_iff_isSquare_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.isSquare_natCast_zmod5",
+   "rh": "RH.Connect.OrderLadder.isSquare_natCast_zmod5"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.zmod5_golden",
+   "rh": "RH.Connect.OrderLadder.zmod5_golden"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.isSquare_five_iff_mod_five",
+   "rh": "RH.Connect.OrderLadder.isSquare_five_iff_mod_five"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.five_dvd_sq_sub_one_iff",
+   "rh": "RH.Connect.OrderLadder.five_dvd_sq_sub_one_iff"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_root_zmod_iff",
+   "rh": "RH.Connect.OrderLadder.golden_root_zmod_iff"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.exists_order_five_zmod_iff",
+   "rh": "RH.Connect.OrderLadder.exists_order_five_zmod_iff"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_root_iff_mod_thirty",
+   "rh": "RH.Connect.OrderLadder.golden_root_iff_mod_thirty"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.exists_order_five_alt",
+   "rh": "RH.Connect.OrderLadder.exists_order_five_alt"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.a5_image_golden",
+   "rh": "RH.Connect.OrderLadder.a5_image_golden"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.golden_root_of_quartic",
+   "rh": "RH.Connect.OrderLadder.golden_root_of_quartic"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.a5_image_golden_root",
+   "rh": "RH.Connect.OrderLadder.a5_image_golden_root"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.galoisImage_cases_Q_golden",
+   "rh": "RH.Connect.OrderLadder.galoisImage_cases_Q_golden"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.not_isSquare_five_rat",
+   "rh": "RH.Connect.OrderLadder.not_isSquare_five_rat"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.no_golden_root_rat",
+   "rh": "RH.Connect.OrderLadder.no_golden_root_rat"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.no_order_five_quaternion_Q",
+   "rh": "RH.Connect.OrderLadder.no_order_five_quaternion_Q"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.no_projective_order_five_quaternion_Q",
+   "rh": "RH.Connect.OrderLadder.no_projective_order_five_quaternion_Q"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.omega0_rung_three",
+   "rh": "RH.Connect.OrderLadder.omega0_rung_three"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.iB_rung_four",
+   "rh": "RH.Connect.OrderLadder.iB_rung_four"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.cm_orders_at_167",
+   "rh": "RH.Connect.OrderLadder.cm_orders_at_167"
+  },
+  {
+   "module": "Plans.Nov01.OrderLadder",
+   "src": "RH.Connect.OrderLadder.E197_galois_cases",
+   "rh": "RH.Connect.OrderLadder.E197_galois_cases"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.coxE8_pow_thirty",
+   "rh": "RH.Connect.E8Fold.coxE8_pow_thirty"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.goldE8_eq",
+   "rh": "RH.Connect.E8Fold.goldE8_eq"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.goldE8_golden",
+   "rh": "RH.Connect.E8Fold.goldE8_golden"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cartanE8_symm",
+   "rh": "RH.Connect.E8Fold.cartanE8_symm"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.coxE8_isometry",
+   "rh": "RH.Connect.E8Fold.coxE8_isometry"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.digit_aux",
+   "rh": "RH.Connect.E8Fold.digit_aux"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.decode_enc",
+   "rh": "RH.Connect.E8Fold.decode_enc"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.rootCodes_length",
+   "rh": "RH.Connect.E8Fold.rootCodes_length"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.rootCodes_nodup",
+   "rh": "RH.Connect.E8Fold.rootCodes_nodup"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_length",
+   "rh": "RH.Connect.E8Fold.roots_length"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.enc_decode_roots",
+   "rh": "RH.Connect.E8Fold.enc_decode_roots"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.mem_roots_iff",
+   "rh": "RH.Connect.E8Fold.mem_roots_iff"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_nodup",
+   "rh": "RH.Connect.E8Fold.roots_nodup"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.rootCodes_norm",
+   "rh": "RH.Connect.E8Fold.rootCodes_norm"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_norm_two",
+   "rh": "RH.Connect.E8Fold.roots_norm_two"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_map_closed",
+   "rh": "RH.Connect.E8Fold.roots_map_closed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.simple_mem_roots",
+   "rh": "RH.Connect.E8Fold.simple_mem_roots"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_closed_reflections",
+   "rh": "RH.Connect.E8Fold.roots_closed_reflections"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_neg_closed",
+   "rh": "RH.Connect.E8Fold.roots_neg_closed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c15_neg",
+   "rh": "RH.Connect.E8Fold.c15_neg"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c5_sum",
+   "rh": "RH.Connect.E8Fold.c5_sum"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c10_sum",
+   "rh": "RH.Connect.E8Fold.c10_sum"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c6_cyclotomic",
+   "rh": "RH.Connect.E8Fold.c6_cyclotomic"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c6_pow_five",
+   "rh": "RH.Connect.E8Fold.c6_pow_five"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c5_pow_six",
+   "rh": "RH.Connect.E8Fold.c5_pow_six"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c10_pow_three",
+   "rh": "RH.Connect.E8Fold.c10_pow_three"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cox_split",
+   "rh": "RH.Connect.E8Fold.cox_split"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c25_eq",
+   "rh": "RH.Connect.E8Fold.c25_eq"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cox_split_commute",
+   "rh": "RH.Connect.E8Fold.cox_split_commute"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_cox_closed",
+   "rh": "RH.Connect.E8Fold.roots_cox_closed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.enc_injOn_roots",
+   "rh": "RH.Connect.E8Fold.enc_injOn_roots"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c6_roots_orbits",
+   "rh": "RH.Connect.E8Fold.c6_roots_orbits"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c5_roots_orbits",
+   "rh": "RH.Connect.E8Fold.c5_roots_orbits"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c10_roots_orbits",
+   "rh": "RH.Connect.E8Fold.c10_roots_orbits"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c15_roots_orbits",
+   "rh": "RH.Connect.E8Fold.c15_roots_orbits"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cQ_pow",
+   "rh": "RH.Connect.E8Fold.cQ_pow"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cQ_pow_thirty",
+   "rh": "RH.Connect.E8Fold.cQ_pow_thirty"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cQ_c15",
+   "rh": "RH.Connect.E8Fold.cQ_c15"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cQ_c5_sum",
+   "rh": "RH.Connect.E8Fold.cQ_c5_sum"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cQ_c10_sum",
+   "rh": "RH.Connect.E8Fold.cQ_c10_sum"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.cQ_c6_cyc",
+   "rh": "RH.Connect.E8Fold.cQ_c6_cyc"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.fix_pow",
+   "rh": "RH.Connect.E8Fold.fix_pow"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c6_no_fixed",
+   "rh": "RH.Connect.E8Fold.c6_no_fixed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c5_no_fixed",
+   "rh": "RH.Connect.E8Fold.c5_no_fixed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c10_no_fixed",
+   "rh": "RH.Connect.E8Fold.c10_no_fixed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c15_no_fixed",
+   "rh": "RH.Connect.E8Fold.c15_no_fixed"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.fix_gcd",
+   "rh": "RH.Connect.E8Fold.fix_gcd"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.orbit_ncard",
+   "rh": "RH.Connect.E8Fold.orbit_ncard"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c6_orbit_card_five",
+   "rh": "RH.Connect.E8Fold.c6_orbit_card_five"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c5_orbit_card_six",
+   "rh": "RH.Connect.E8Fold.c5_orbit_card_six"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.c10_orbit_card_three",
+   "rh": "RH.Connect.E8Fold.c10_orbit_card_three"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.goldE8_trace",
+   "rh": "RH.Connect.E8Fold.goldE8_trace"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.gQ_golden",
+   "rh": "RH.Connect.E8Fold.gQ_golden"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.gQ_trace",
+   "rh": "RH.Connect.E8Fold.gQ_trace"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.pQ_sq",
+   "rh": "RH.Connect.E8Fold.pQ_sq"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.pQ_trace",
+   "rh": "RH.Connect.E8Fold.pQ_trace"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.fold_aux",
+   "rh": "RH.Connect.E8Fold.fold_aux"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.fG_apply",
+   "rh": "RH.Connect.E8Fold.fG_apply"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.fG_golden",
+   "rh": "RH.Connect.E8Fold.fG_golden"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.fG_trace",
+   "rh": "RH.Connect.E8Fold.fG_trace"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.proj_idem",
+   "rh": "RH.Connect.E8Fold.proj_idem"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.proj_trace",
+   "rh": "RH.Connect.E8Fold.proj_trace"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.proj_finrank",
+   "rh": "RH.Connect.E8Fold.proj_finrank"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.eigenspace_eq_range",
+   "rh": "RH.Connect.E8Fold.eigenspace_eq_range"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.finrank_eigenspace",
+   "rh": "RH.Connect.E8Fold.finrank_eigenspace"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.proj_add",
+   "rh": "RH.Connect.E8Fold.proj_add"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.golden_split",
+   "rh": "RH.Connect.E8Fold.golden_split"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.goldE8_selfadj",
+   "rh": "RH.Connect.E8Fold.goldE8_selfadj"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.gR_selfadj",
+   "rh": "RH.Connect.E8Fold.gR_selfadj"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.Bf_gR_left",
+   "rh": "RH.Connect.E8Fold.Bf_gR_left"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.gR_golden",
+   "rh": "RH.Connect.E8Fold.gR_golden"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.gR_gR_mulVec",
+   "rh": "RH.Connect.E8Fold.gR_gR_mulVec"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.proj_apply",
+   "rh": "RH.Connect.E8Fold.proj_apply"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.Bf_proj_left",
+   "rh": "RH.Connect.E8Fold.Bf_proj_left"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.Bf_proj_self",
+   "rh": "RH.Connect.E8Fold.Bf_proj_self"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.vR_mulVec",
+   "rh": "RH.Connect.E8Fold.vR_mulVec"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.Bf_vR",
+   "rh": "RH.Connect.E8Fold.Bf_vR"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.gR_vR",
+   "rh": "RH.Connect.E8Fold.gR_vR"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.shell_formula",
+   "rh": "RH.Connect.E8Fold.shell_formula"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_G_values",
+   "rh": "RH.Connect.E8Fold.roots_G_values"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_G_count_zero",
+   "rh": "RH.Connect.E8Fold.roots_G_count_zero"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.roots_G_count_neg_two",
+   "rh": "RH.Connect.E8Fold.roots_G_count_neg_two"
+  },
+  {
+   "module": "Plans.Nov01.E8Fold",
+   "src": "RH.Connect.E8Fold.two_shells",
+   "rh": "RH.Connect.E8Fold.two_shells"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.mass_aut41",
+   "rh": "RH.Thesis.PackingMass.mass_aut41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.mass_aut83",
+   "rh": "RH.Thesis.PackingMass.mass_aut83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.mass_aut167",
+   "rh": "RH.Thesis.PackingMass.mass_aut167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.eichler41",
+   "rh": "RH.Thesis.PackingMass.eichler41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.eichler83",
+   "rh": "RH.Thesis.PackingMass.eichler83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.eichler167",
+   "rh": "RH.Thesis.PackingMass.eichler167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.massDiv41",
+   "rh": "RH.Thesis.PackingMass.massDiv41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.massDiv83",
+   "rh": "RH.Thesis.PackingMass.massDiv83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.massDiv167",
+   "rh": "RH.Thesis.PackingMass.massDiv167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.massSum41",
+   "rh": "RH.Thesis.PackingMass.massSum41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.massSum83",
+   "rh": "RH.Thesis.PackingMass.massSum83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.massSum167",
+   "rh": "RH.Thesis.PackingMass.massSum167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.selfAdjoint41",
+   "rh": "RH.Thesis.PackingMass.selfAdjoint41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.selfAdjoint83",
+   "rh": "RH.Thesis.PackingMass.selfAdjoint83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.selfAdjoint167",
+   "rh": "RH.Thesis.PackingMass.selfAdjoint167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.rowSum41",
+   "rh": "RH.Thesis.PackingMass.rowSum41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.rowSum83",
+   "rh": "RH.Thesis.PackingMass.rowSum83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.rowSum167",
+   "rh": "RH.Thesis.PackingMass.rowSum167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.pairs41",
+   "rh": "RH.Thesis.PackingMass.pairs41"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.pairs83",
+   "rh": "RH.Thesis.PackingMass.pairs83"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.pairs167",
+   "rh": "RH.Thesis.PackingMass.pairs167"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.frob83_comm",
+   "rh": "RH.Thesis.PackingMass.frob83_comm"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.monsterPrimes_prime",
+   "rh": "RH.Thesis.PackingMass.monsterPrimes_prime"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.ogg_membership",
+   "rh": "RH.Thesis.PackingMass.ogg_membership"
+  },
+  {
+   "module": "Plans.Nov01.MassFormula",
+   "src": "RH.Thesis.PackingMass.chain_and_pairs",
+   "rh": "RH.Thesis.PackingMass.chain_and_pairs"
+  },
+  {
+   "module": "Plans.Nov01.DualCertificate",
+   "src": "RH.Thesis.PackingMine.card_le_of_dualCertificate",
+   "rh": "RH.Thesis.PackingMine.card_le_of_dualCertificate"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.powGeomRatio_nonneg",
+   "rh": "RH.Thesis.PackingMine.powGeomRatio_nonneg"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.powGeomRatio_mono_left",
+   "rh": "RH.Thesis.PackingMine.powGeomRatio_mono_left"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.powGeomTerm_nonneg",
+   "rh": "RH.Thesis.PackingMine.powGeomTerm_nonneg"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.add_two_div_add_one_eq_one_add_one_div",
+   "rh": "RH.Thesis.PackingMine.add_two_div_add_one_eq_one_add_one_div"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.add_two_div_add_one_le_of_le",
+   "rh": "RH.Thesis.PackingMine.add_two_div_add_one_le_of_le"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.powGeomTerm_succ_le_mul_ratio",
+   "rh": "RH.Thesis.PackingMine.powGeomTerm_succ_le_mul_ratio"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.powGeomTerm_add_le",
+   "rh": "RH.Thesis.PackingMine.powGeomTerm_add_le"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le",
+   "rh": "RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le"
+  },
+  {
+   "module": "Plans.Nov01.GeomTail",
+   "src": "RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le_two_mul",
+   "rh": "RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le_two_mul"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sqrt5_sq",
+   "rh": "RH.GoldenDigamma.sqrt5_sq"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.cos_two_pi_div_five",
+   "rh": "RH.GoldenDigamma.cos_two_pi_div_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.cos_four_pi_div_five",
+   "rh": "RH.GoldenDigamma.cos_four_pi_div_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.cos_two_pi_div_five_phi",
+   "rh": "RH.GoldenDigamma.cos_two_pi_div_five_phi"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.cos_four_pi_div_five_phi",
+   "rh": "RH.GoldenDigamma.cos_four_pi_div_five_phi"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_three",
+   "rh": "RH.GoldenDigamma.imageSum_three"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_four",
+   "rh": "RH.GoldenDigamma.imageSum_four"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_six",
+   "rh": "RH.GoldenDigamma.imageSum_six"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_five",
+   "rh": "RH.GoldenDigamma.imageSum_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.phi_inv_eq",
+   "rh": "RH.GoldenDigamma.phi_inv_eq"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.phi_eq_sqrt",
+   "rh": "RH.GoldenDigamma.phi_eq_sqrt"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.harmonic_denominator",
+   "rh": "RH.GoldenDigamma.harmonic_denominator"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.D_pos",
+   "rh": "RH.GoldenDigamma.D_pos"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sub_alpha_ne",
+   "rh": "RH.GoldenDigamma.sub_alpha_ne"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sub_beta_ne",
+   "rh": "RH.GoldenDigamma.sub_beta_ne"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.harmonic_golden_pair",
+   "rh": "RH.GoldenDigamma.harmonic_golden_pair"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_five_rational",
+   "rh": "RH.GoldenDigamma.imageSum_five_rational"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_five_orbits",
+   "rh": "RH.GoldenDigamma.imageSum_five_orbits"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.trace_square_eq_two_add_harmonic",
+   "rh": "RH.GoldenDigamma.trace_square_eq_two_add_harmonic"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ladder_s_three",
+   "rh": "RH.GoldenDigamma.ladder_s_three"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ladder_s_four",
+   "rh": "RH.GoldenDigamma.ladder_s_four"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ladder_s_six",
+   "rh": "RH.GoldenDigamma.ladder_s_six"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ladder_s_five_one",
+   "rh": "RH.GoldenDigamma.ladder_s_five_one"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ladder_s_five_two",
+   "rh": "RH.GoldenDigamma.ladder_s_five_two"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.s_five_roots",
+   "rh": "RH.GoldenDigamma.s_five_roots"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.golden_iff_ladder_five",
+   "rh": "RH.GoldenDigamma.golden_iff_ladder_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.goldE8_golden",
+   "rh": "RH.GoldenDigamma.goldE8_golden"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.goldE8_trace",
+   "rh": "RH.GoldenDigamma.goldE8_trace"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gR_golden",
+   "rh": "RH.GoldenDigamma.gR_golden"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gR_sq",
+   "rh": "RH.GoldenDigamma.gR_sq"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gR_trace",
+   "rh": "RH.GoldenDigamma.gR_trace"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.resAB1",
+   "rh": "RH.GoldenDigamma.resAB1"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.resAB2",
+   "rh": "RH.GoldenDigamma.resAB2"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.resolvent_left",
+   "rh": "RH.GoldenDigamma.resolvent_left"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.resolvent_trace",
+   "rh": "RH.GoldenDigamma.resolvent_trace"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.resolvent_right",
+   "rh": "RH.GoldenDigamma.resolvent_right"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.imageSum_five_eq_resolvent_trace",
+   "rh": "RH.GoldenDigamma.imageSum_five_eq_resolvent_trace"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gR_harmonic_factor",
+   "rh": "RH.GoldenDigamma.gR_harmonic_factor"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.zeta5_primitive",
+   "rh": "RH.GoldenDigamma.zeta5_primitive"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.zeta5_pow_five",
+   "rh": "RH.GoldenDigamma.zeta5_pow_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.zeta5_geom",
+   "rh": "RH.GoldenDigamma.zeta5_geom"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.periods_sum",
+   "rh": "RH.GoldenDigamma.periods_sum"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.periods_prod",
+   "rh": "RH.GoldenDigamma.periods_prod"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.frobenius_two_swaps",
+   "rh": "RH.GoldenDigamma.frobenius_two_swaps"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.periods_eq_cos",
+   "rh": "RH.GoldenDigamma.periods_eq_cos"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.periods_golden",
+   "rh": "RH.GoldenDigamma.periods_golden"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sin_two_pi_div_five",
+   "rh": "RH.GoldenDigamma.sin_two_pi_div_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sin_sq_pi_div_five",
+   "rh": "RH.GoldenDigamma.sin_sq_pi_div_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sin_mul_sin_five",
+   "rh": "RH.GoldenDigamma.sin_mul_sin_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.sin_pi_div_five_pos",
+   "rh": "RH.GoldenDigamma.sin_pi_div_five_pos"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ellipticKernel_five",
+   "rh": "RH.GoldenDigamma.ellipticKernel_five"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ellipticKernel_three",
+   "rh": "RH.GoldenDigamma.ellipticKernel_three"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ellipticKernel_four",
+   "rh": "RH.GoldenDigamma.ellipticKernel_four"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.ellipticKernel_six",
+   "rh": "RH.GoldenDigamma.ellipticKernel_six"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gauss_five_logsum_one",
+   "rh": "RH.GoldenDigamma.gauss_five_logsum_one"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gauss_five_logsum_two",
+   "rh": "RH.GoldenDigamma.gauss_five_logsum_two"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.gauss_five_coefficients_conjugate",
+   "rh": "RH.GoldenDigamma.gauss_five_coefficients_conjugate"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.digamma_one_fifth_of_gauss",
+   "rh": "RH.GoldenDigamma.digamma_one_fifth_of_gauss"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.digamma_two_fifths_of_gauss",
+   "rh": "RH.GoldenDigamma.digamma_two_fifths_of_gauss"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.harmonics_rational_three_four_six",
+   "rh": "RH.GoldenDigamma.harmonics_rational_three_four_six"
+  },
+  {
+   "module": "Plans.Nov03.GoldenDigamma",
+   "src": "RH.Plans.GoldenDigamma.harmonic_irrational_five",
+   "rh": "RH.GoldenDigamma.harmonic_irrational_five"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far",
+   "rh": "RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.spectral_cos_far",
+   "rh": "RH.Hammer.WeilCohnElkies.spectral_cos_far"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_cos",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_sq_cos"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.weilForm_eq_Kx",
+   "rh": "RH.Hammer.WeilCohnElkies.weilForm_eq_Kx"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magic",
+   "rh": "RH.Hammer.WeilCohnElkies.pfLevel_of_magic"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.spectral_density_far",
+   "rh": "RH.Hammer.WeilCohnElkies.spectral_density_far"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magicD",
+   "rh": "RH.Hammer.WeilCohnElkies.pfLevel_of_magicD"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_cossum",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_sq_cossum"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.spectral_cossum_far",
+   "rh": "RH.Hammer.WeilCohnElkies.spectral_cossum_far"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_Kx",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_sq_Kx"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magic2",
+   "rh": "RH.Hammer.WeilCohnElkies.pfLevel_of_magic2"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2",
+   "rh": "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.poisson_denom_pos",
+   "rh": "RH.Hammer.WeilCohnElkies.poisson_denom_pos"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.poissonK_pos",
+   "rh": "RH.Hammer.WeilCohnElkies.poissonK_pos"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.poissonK_le",
+   "rh": "RH.Hammer.WeilCohnElkies.poissonK_le"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.le_poissonK",
+   "rh": "RH.Hammer.WeilCohnElkies.le_poissonK"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.hasSum_tower",
+   "rh": "RH.Hammer.WeilCohnElkies.hasSum_tower"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.vonMangoldt_eq_double_sum",
+   "rh": "RH.Hammer.WeilCohnElkies.vonMangoldt_eq_double_sum"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.vonMangoldt_regroup",
+   "rh": "RH.Hammer.WeilCohnElkies.vonMangoldt_regroup"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.sqrt_pow_eq'",
+   "rh": "RH.Hammer.WeilCohnElkies.sqrt_pow_eq'"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.combRead_far",
+   "rh": "RH.Hammer.WeilCohnElkies.combRead_far"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.tower_integral",
+   "rh": "RH.Hammer.WeilCohnElkies.tower_integral"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_tower",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_sq_tower"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integral_sq_Ex",
+   "rh": "RH.Hammer.WeilCohnElkies.integral_sq_Ex"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_Ex",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_sq_Ex"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magicE",
+   "rh": "RH.Hammer.WeilCohnElkies.pfLevel_of_magicE"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE",
+   "rh": "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.Ex_zero",
+   "rh": "RH.Hammer.WeilCohnElkies.Ex_zero"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.Ex_zero_tendsto_atBot",
+   "rh": "RH.Hammer.WeilCohnElkies.Ex_zero_tendsto_atBot"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.spectral_density_set",
+   "rh": "RH.Hammer.WeilCohnElkies.spectral_density_set"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.photon_reads_pole",
+   "rh": "RH.Hammer.WeilCohnElkies.photon_reads_pole"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magicP",
+   "rh": "RH.Hammer.WeilCohnElkies.pfLevel_of_magicP"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP",
+   "rh": "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.photonK_zero",
+   "rh": "RH.Hammer.WeilCohnElkies.photonK_zero"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.chebyshev_slice",
+   "rh": "RH.Hammer.WeilCohnElkies.chebyshev_slice"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon",
+   "rh": "RH.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.fullLevel_of_domination",
+   "rh": "RH.Hammer.WeilCohnElkies.fullLevel_of_domination"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.isWindow_comp_mul",
+   "rh": "RH.Hammer.WeilCohnElkies.isWindow_comp_mul"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_full",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_sq_full"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.fullLevel_succ_of_domination",
+   "rh": "RH.Hammer.WeilCohnElkies.fullLevel_succ_of_domination"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.abs_photonK_le",
+   "rh": "RH.Hammer.WeilCohnElkies.abs_photonK_le"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.abs_primeSumK_le",
+   "rh": "RH.Hammer.WeilCohnElkies.abs_primeSumK_le"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.step_domination_eventually",
+   "rh": "RH.Hammer.WeilCohnElkies.step_domination_eventually"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrable_window_cos",
+   "rh": "RH.Hammer.WeilCohnElkies.integrable_window_cos"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.cosTransform_add_win",
+   "rh": "RH.Hammer.WeilCohnElkies.cosTransform_add_win"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.cosTransform_smul",
+   "rh": "RH.Hammer.WeilCohnElkies.cosTransform_smul"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.integrableOn_pair",
+   "rh": "RH.Hammer.WeilCohnElkies.integrableOn_pair"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.hodgeRealisation_of_density",
+   "rh": "RH.Hammer.WeilCohnElkies.hodgeRealisation_of_density"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.weilForm_eq_liftP",
+   "rh": "RH.Hammer.WeilCohnElkies.weilForm_eq_liftP"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.hodgeRealisation_of_magicP",
+   "rh": "RH.Hammer.WeilCohnElkies.hodgeRealisation_of_magicP"
+  },
+  {
+   "module": "Plans.Nov05.WeilCohnElkies",
+   "src": "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge",
+   "rh": "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge"
+  },
+  {
+   "module": "Plans.Nov06.GoldenFoldVacuous",
+   "src": "RH.GoldenFold.golden_fold_hyps_of_nonneg",
+   "rh": "RH.GoldenFold.golden_fold_hyps_of_nonneg"
+  },
+  {
+   "module": "Plans.Nov06.GoldenFoldVacuous",
+   "src": "RH.GoldenFold.zeta_ne_zero_of_linearGoldenFold",
+   "rh": "RH.GoldenFold.zeta_ne_zero_of_linearGoldenFold"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "GoldenIcosian.chi5_apply": "`chi5 a` equals the value `quadraticChar (ZMod 5) a` cast from `ℤ` to `ℂ`, for every `a : ZMod 5`.",
+  "GoldenIcosian.chi5_eq_one_iff": "For `a : ZMod 5`, `chi5 a = 1` holds exactly when `quadraticChar (ZMod 5) a = 1`.",
+  "GoldenIcosian.chi5_eq_neg_one_iff": "For `a : ZMod 5`, `chi5 a = -1` holds exactly when `quadraticChar (ZMod 5) a = -1`.",
+  "GoldenIcosian.two_ne_zero_zmod": "For a prime `q ≠ 2`, `(2 : ZMod q) ≠ 0`.",
+  "GoldenIcosian.root_iff_sq5": "For an odd prime q, the equation $x^2=x+1$ has a solution mod q exactly when 5 is a square mod q.",
+  "GoldenIcosian.chi5_nat_eq_one_iff": "For a prime q other than 2 and 5, $\\chi_5(q)=1$ exactly when $x^2=x+1$ has a root mod q.",
+  "GoldenIcosian.chi5_nat_eq_neg_one_iff": "For an odd prime q, $\\chi_5(q)=-1$ exactly when $x^2=x+1$ has no root mod q.",
+  "GoldenIcosian.roots_of_root": "Any two roots of $x^2=x+1$ mod a prime q are either equal or sum to 1.",
+  "GoldenIcosian.roots_distinct": "For a prime q other than 5, a root x of $x^2=x+1$ mod q differs from the other root $1-x$.",
+  "GoldenIcosian.not_root_two": "`X² = X + 1` has no root in `ZMod 2`.",
+  "GoldenIcosian.chi5_two": "`chi5 (2 : ZMod 5) = -1`.",
+  "GoldenIcosian.five_double_root": "For `x : ZMod 5`, `x ^ 2 = x + 1` holds exactly when `x = 3`.",
+  "GoldenIcosian.five_factor": "For every `x : ZMod 5`, `x ^ 2 - x - 1 = (x - 3) ^ 2`.",
+  "GoldenIcosian.chi5_five": "`chi5 (5 : ZMod 5) = 0`.",
+  "GoldenIcosian.chi5_norm_ne_neg_one": "The norm form $a^2+ab-b^2$ never has $\\chi_5$-value -1.",
+  "GoldenIcosian.norm_form_real": "For real a and b, $(a+b\\varphi)(a+b\\psi)=a^2+ab-b^2$ where $\\varphi,\\psi$ are the two golden ratios.",
+  "GoldenIcosian.chi5_values": "For `a : Fin 5`, the integer `quadraticChar (ZMod 5) (a.val : ZMod 5)` equals the entry of `![0, 1, -1, -1, 1]` at `a`.",
+  "GoldenIcosian.B2chi": "The sum $5\\sum_{a}\\chi_5(a)B_2(a/5)$ equals 4/5, the generalized Bernoulli number $B_{2,\\chi_5}$.",
+  "GoldenIcosian.mass_numerics": "In `ℚ`, `(1/2) * (1/12) * ((4/5)/2) = 1 / ((120 : ℚ)/2)`.",
+  "GoldenIcosian.evenPerms_even": "Every permutation in `evenPerms` has even inversion count (`inv σ % 2 == 0`).",
+  "GoldenIcosian.units_length": "`units.length = 120`.",
+  "GoldenIcosian.units_nodup": "The list `units` has no duplicates.",
+  "GoldenIcosian.units_nrd": "Every `u ∈ units` has `u.nrdRaw = (4, 0)`.",
+  "GoldenIcosian.R_re": "For `t : ℝ` and `p : Q8`, `(R t p).re = cv t p.x0`.",
+  "GoldenIcosian.R_imI": "For `t : ℝ` and `p : Q8`, `(R t p).imI = cv t p.x1`.",
+  "GoldenIcosian.R_imJ": "For `t : ℝ` and `p : Q8`, `(R t p).imJ = cv t p.x2`.",
+  "GoldenIcosian.R_imK": "For `t : ℝ` and `p : Q8`, `(R t p).imK = cv t p.x3`.",
+  "GoldenIcosian.cv_cm": "For `t` with `t ^ 2 = t + 1`, `cv t (cm x y) = 2 * (cv t x * cv t y)` for `x y : Z2`.",
+  "GoldenIcosian.cv_add": "`cv t (x + y) = cv t x + cv t y` for `x y : Z2`.",
+  "GoldenIcosian.cv_sub": "`cv t (x - y) = cv t x - cv t y` for `x y : Z2`.",
+  "GoldenIcosian.cv_neg": "`cv t (-x) = - cv t x` for `x : Z2`.",
+  "GoldenIcosian.R_mulRaw": "For t satisfying $t^2=t+1$, the raw integer product of two icosians evaluates to twice the quaternion product.",
+  "GoldenIcosian.R_twice": "`R t p.twice = (2 : ℝ) • R t p`.",
+  "GoldenIcosian.R_nrd": "For t satisfying $t^2=t+1$, the quaternion norm squared of `R t p` is `cv t p.nrdRaw / 2`.",
+  "GoldenIcosian.R_conj": "`R t p.conj = star (R t p)`.",
+  "GoldenIcosian.units_normSq_one": "Each of the 120 listed icosians has quaternion norm squared 1 when t satisfies $t^2=t+1$.",
+  "GoldenIcosian.units_conj_mem": "For every `u ∈ units`, `u.conj ∈ units`.",
+  "GoldenIcosian.gens_mem": "Every element of `gens` lies in `units`.",
+  "GoldenIcosian.gens_step": "Left multiplication by each generator sends the listed icosians to listed icosians, with an exactly even raw product.",
+  "GoldenIcosian.R_one0": "`R t one0 = 1` for every `t : ℝ`.",
+  "GoldenIcosian.evalWord_sound": "For `t` with `t ^ 2 = t + 1`, if `evalWord w = some r` then `R t r = wordR t w`.",
+  "GoldenIcosian.words_cert": "For each pair of `units.zip words`, `evalWord` of the word returns `some` of the icosian (checked by a Boolean).",
+  "GoldenIcosian.words_len": "`units.length ≤ words.length`.",
+  "GoldenIcosian.units_word": "For `t` with `t ^ 2 = t + 1`, every `u ∈ units` has `R t u = wordR t w` for some word `w`.",
+  "GoldenIcosian.gens_left": "For `t` with `t ^ 2 = t + 1`, `R t g * x ∈ Uset t` for every generator `g` and `x ∈ Uset t`.",
+  "GoldenIcosian.wordR_left": "For `t` with `t ^ 2 = t + 1`, `wordR t w * x ∈ Uset t` for every word `w` and `x ∈ Uset t`.",
+  "GoldenIcosian.Uset_mul_closed": "For t satisfying $t^2=t+1$, the set of 120 icosian quaternions is closed under multiplication.",
+  "GoldenIcosian.Uset_star_closed": "`star x ∈ Uset t` for every `x ∈ Uset t`.",
+  "GoldenIcosian.Uset_one_mem": "`(1 : Quaternion ℝ) ∈ Uset t`.",
+  "GoldenIcosian.Uset_normSq": "For `t` with `t ^ 2 = t + 1`, `Quaternion.normSq x = 1` for every `x ∈ Uset t`.",
+  "GoldenIcosian.cv_injective_phi": "`cv goldenRatio : Z2 → ℝ` is injective.",
+  "GoldenIcosian.R_injective_phi": "`R goldenRatio : Q8 → Quaternion ℝ` is injective.",
+  "GoldenIcosian.Uset_ncard": "At the golden ratio the icosian set has exactly 120 elements.",
+  "GoldenIcosian.Uset_phi_group": "`Uset goldenRatio` contains `1`, is closed under `*` and `star`, consists of quaternions of norm squared 1, and has `ncard = 120`.",
+  "GoldenIcosian.nrdRaw_fst": "`p.nrdRaw.1 = e8norm p` for `p : Q8`.",
+  "GoldenIcosian.e8_twisted_trace": "For `p : Q8`, `(e8norm p : ℝ) / 2 = 2 * (normSq (R goldenRatio p) / ((5 + √5)/2) + normSq (R goldenConj p) / ((5 - √5)/2))`.",
+  "GoldenIcosian.cv_mulPhiZ": "For `t` with `t ^ 2 = t + 1`, `cv t (mulPhiZ z) = t * cv t z`.",
+  "GoldenIcosian.R_mulPhi": "For `t` with `t ^ 2 = t + 1`, `R t p.mulPhi = t • R t p`.",
+  "GoldenIcosian.roots_length": "`roots.length = 240`.",
+  "GoldenIcosian.roots_nodup": "`roots.Nodup`.",
+  "GoldenIcosian.roots_e8norm": "All 240 listed roots have E8 norm value 4, i.e. squared length 2.",
+  "GoldenIcosian.phi_sum_of_two_units": "There exist `a b ∈ units` with `a.add b = phiOne`.",
+  "GoldenIcosian.R_add": "`R t (p.add q) = R t p + R t q`.",
+  "GoldenIcosian.R_phiOne": "For `t` with `t ^ 2 = t + 1`, `R t phiOne = t • (1 : Quaternion ℝ)`.",
+  "GoldenIcosian.phi_mul_unit_in_span": "Multiplying any unit icosian by the golden ratio gives a sum of two unit icosians.",
+  "Thermo47.cheb3_values": "`cheb 3 0 = 3`, `cheb 3 1 = 7`, `cheb 3 2 = 47`, `cheb 3 3 = 2207`.",
+  "Thermo47.lucas_values": "`lucas 2 = 3`, `lucas 4 = 7`, `lucas 8 = 47`, `lucas 16 = 2207`.",
+  "Thermo47.lucas_binet": "The n-th Lucas number equals $\\varphi^n+\\psi^n$.",
+  "Thermo47.cheb3_eq_lucas": "The k-th term of the orbit `cheb 3 k` is the Lucas number $L_{2^{k+1}}$.",
+  "Thermo47.cheb3_eq_phi_add_inv": "The k-th orbit term equals $\\varphi^{2^{k+1}}+\\varphi^{-2^{k+1}}$.",
+  "Thermo47.forty_seven_golden": "`(47 : ℝ) = goldenRatio ^ 8 + (goldenRatio ^ 8)⁻¹`.",
+  "Thermo47.lucas_sq_sub": "$L_n^2-5F_n^2=4(-1)^n$.",
+  "Thermo47.cheb3_disc": "The k-th orbit term squared minus 4 equals 5 times the square of the Fibonacci number $F_{2^{k+1}}$.",
+  "Thermo47.cheb3_disc_values": "$3^2-4=5\\cdot1^2$, $7^2-4=5\\cdot3^2$, $47^2-4=5\\cdot21^2$, $2207^2-4=5\\cdot987^2$.",
+  "Thermo47.fib_values": "`Nat.fib 2 = 1`, `Nat.fib 4 = 3`, `Nat.fib 8 = 21`, `Nat.fib 16 = 987`.",
+  "Thermo47.cheb_gt_two": "For an integer c above 2, the Chebyshev-type orbit stays above 2 and is strictly increasing.",
+  "Thermo47.forty_seven_cubic": "`(47 : ℕ) = 4 * 12 - 1`.",
+  "Thermo47.forty_seven_prime": "`Nat.Prime 47`.",
+  "Thermo47.phase_cycle": "`143 = 12 ^ 2 - 1` and `143 = 11 * 13`.",
+  "Thermo47.photon_closure": "`Nat.lcm 3 143 = 429`, `Nat.gcd 3 143 = 1` and `429 = 3 * 143`.",
+  "Thermo47.electron_short": "`428 = 429 - 1` and `428 = 4 * 107`.",
+  "Thermo47.lcm_general": "For coprime natural numbers `a` and `b`, `Nat.lcm a b = a * b`.",
+  "Thermo47.ihara_closed": "For real `q > 0` with `lam ^ 2 < 4 * q`, every complex root `u` of `q u² - lam u + 1 = 0` satisfies `q * ‖u‖ ^ 2 = 1`.",
+  "Thermo47.ihara_closed_norm": "For real `q > 0` with `lam ^ 2 < 4 * q`, every complex root `u` of `q u² - lam u + 1 = 0` satisfies `‖u‖ = 1 / √q`.",
+  "Thermo47.ihara_photon": "For real `q ≠ 0` and complex `u`, `q u² - (q+1) u + 1 = 0` holds exactly when `u = 1` or `u = 1/q`.",
+  "Thermo47.ihara_open": "For real `q > 0` with `4 * q < lam ^ 2`, the equation `q r² - lam r + 1 = 0` has a real root `r`.",
+  "Thermo47.photon_gap": "For real `q ≥ 0`, `(q + 1) - 2 * √q = (√q - 1) ^ 2`.",
+  "Thermo47.photon_gap_pos": "For real `q > 0` with `q ≠ 1`, `0 < (q + 1) - 2 * √q`.",
+  "Thermo47.photon_gap_int": "For an integer `q`, `4 * q < (q + 1) ^ 2` holds exactly when `q ≠ 1`.",
+  "Thermo47.norm_q_cpow_neg": "For real `q > 0` and complex `s`, `‖(q : ℂ) ^ (-s)‖ = q ^ (-s.re)`.",
+  "Thermo47.norm_eq_inv_sqrt_iff": "For $q>1$, $|q^{-s}|=1/\\sqrt q$ exactly when $\\mathrm{Re}\\,s=1/2$.",
+  "Thermo47.norm_eq_one_iff": "For real `q > 1` and complex `s`, `‖(q : ℂ) ^ (-s)‖ = 1` holds exactly when `s.re = 0`.",
+  "Thermo47.inv_add_inj": "The map $t\\mapsto t+1/t$ is injective on $t>1$.",
+  "Thermo47.normalised_doubling": "For nonzero x, $x^{2e}+x^{-2e}=(x^e+x^{-e})^2-2$.",
+  "Thermo47.photonNorm_eq": "For natural `ℓ > 0` and `e`, `photonNorm ℓ e = √ℓ ^ e + (√ℓ ^ e)⁻¹`.",
+  "Thermo47.photonNorm_doubling": "For natural ℓ>0 the normalised photon eigenvalue obeys $a(2e)=a(e)^2-2$.",
+  "Thermo47.photonNorm_one_ne_three": "For every natural `ℓ`, `photonNorm ℓ 1 ≠ 3`, where `photonNorm ℓ e = (ℓ^e + 1) / √ℓ^e`.",
+  "Thermo47.orbit_ne_photonNorm": "For natural `ℓ` and `k`, `photonNorm ℓ (2 ^ k) ≠ (cheb 3 k : ℝ)`, where `photonNorm ℓ e = (ℓ^e + 1) / √ℓ^e` and `cheb 3 k` is the orbit 3, 7, 47, 2207.",
+  "Thermo47.fib_twelve": "F_12 = 144 = 12², while F_2, F_6, F_24 are not the squares of 2, 6, 24.",
+  "Thermo47.fib_squares_upto": "For n below 31, the Fibonacci number F_n is a square only for n = 0, 1, 2, 12.",
+  "Thermo47.alpha_backbone": "`144 - 7 = 137` in `ℕ`.",
+  "Thermo47.mem_box": "`(a, b, c) ∈ box N` iff `0 ≤ a ≤ N`, `-N ≤ b ≤ N`, `0 ≤ c ≤ N`.",
+  "Thermo47.redForms_neg4": "Discriminant -4 has exactly one reduced binary quadratic form class.",
+  "Thermo47.redForms_neg3": "Discriminant -3 has exactly one reduced binary quadratic form class.",
+  "Thermo47.redForms_neg4_eq": "`redForms (-4) = {(1, 0, 1)}`.",
+  "Thermo47.redForms_neg3_eq": "`redForms (-3) = {(1, 1, 1)}`.",
+  "Thermo47.redForms_two_of_ge_two": "For coprime a, b with a ≥ 2 and 0 ≤ b ≤ a, discriminant b²−4a² has at least two reduced forms.",
+  "Thermo47.redForms_neg15": "Discriminant -15 has at least two reduced forms.",
+  "Thermo47.classNumberOne_iff": "For t=b/a in lowest terms in [0,1], the discriminant b²−4a² has exactly one reduced form iff a = 1.",
+  "Thermo47.integral_points": "The only integers t in [0,1] are 0 and 1, with $t^2-4$ equal to -4 and -3.",
+  "Thermo47.integral_points_open": "For an integer `t` with `|t| < 2`, `t = -1 ∨ t = 0 ∨ t = 1`.",
+  "Thermo47.two_cos_pi_div_five": "`2 * cos (π / 5) = goldenRatio`.",
+  "Thermo47.two_cos_two_pi_div_five": "`2 * cos (2 * π / 5) = goldenRatio - 1`.",
+  "Thermo47.goldenAngle_t_mem": "`0 < goldenRatio - 1` and `goldenRatio - 1 < 1`.",
+  "Thermo47.goldenAngle_t_inv": "`goldenRatio - 1 = goldenRatio⁻¹`.",
+  "Thermo47.goldenAngle_irrational": "`Irrational (goldenRatio - 1)`.",
+  "Thermo47.commensurable_iff_rational": "For real `t`, there is a nonzero real `c` with `c = a` and `c * t = b` for integers `a, b` iff `t` is the image of a rational number.",
+  "Thermo47.golden_t_quadratic": "`(goldenRatio - 1)^2 + (goldenRatio - 1) - 1 = 0`.",
+  "Thermo47.orbit_forms_in_Q_sqrt5": "`3^2-4 = 5*1^2`, `7^2-4 = 5*3^2`, `47^2-4 = 5*21^2`, `2207^2-4 = 5*987^2` in `ℤ`.",
+  "Thermo47.second_half": "For reals `t < 2`, `u^2 + t*u*(v-u) + (v-u)^2 = (2-t) * (u^2 - u*v + (1/(2-t)) * v^2)`.",
+  "Thermo47.heegner_disc": "For integer c, the form $x^2-xy+cy^2$ has discriminant $1-4c$.",
+  "Thermo47.mem_cube": "`(a, b, c) ∈ cube R` iff each coordinate lies in `[-R, R]`.",
+  "Thermo47.mem_D3shell": "For `n ≤ 15`, `v ∈ D3shell n` iff `nrm v = n` and `ssum v` is even.",
+  "Thermo47.theta_D3_2": "`(D3shell 2).card = 12`.",
+  "Thermo47.theta_D3_4": "`(D3shell 4).card = 6`.",
+  "Thermo47.theta_D3_6": "`(D3shell 6).card = 24`.",
+  "Thermo47.theta_D3_8": "`(D3shell 8).card = 12`.",
+  "Thermo47.theta_D3_10": "`(D3shell 10).card = 24`.",
+  "Thermo47.theta_D3_12": "`(D3shell 12).card = 8`.",
+  "Thermo47.theta_D3_14": "`(D3shell 14).card = 48`.",
+  "Thermo47.theta_D3_odd": "`(D3shell 1).card`, `(D3shell 3).card` and `(D3shell 5).card` are all 0.",
+  "Thermo47.D3_min_eq_cuboct": "`D3shell 2 = cuboct`.",
+  "Thermo47.cuboct_card": "`cuboct.card = 12`.",
+  "Thermo47.cuboct_kissing": "Distinct cuboctahedron vertices have inner product at most 1, so the 12 unit spheres around the central sphere do not overlap.",
+  "Thermo47.cuboct_edges": "The number of ordered pairs `(v, w)` of cuboctahedron vertices with `inner v w = 1` is 48.",
+  "Thermo47.layers_of_min": "Of the 12 norm-2 vectors of D3, 6 have coordinate sum 0, 3 have sum 2, 3 have sum -2, and none has any other sum.",
+  "Thermo47.in_plane_share": "`(layer 2 0).card * 2 = (D3shell 2).card` and `(layer 2 2).card + (layer 2 (-2)).card = (layer 2 0).card`.",
+  "Thermo47.layer_tables_4": "`(layer 4 2).card = 3`, `(layer 4 (-2)).card = 3` and `(layer 4 0).card = 0`.",
+  "Thermo47.layer_tables_6": "The norm-6 layers at heights 4, 2, 0, -2, -4 have sizes 3, 6, 6, 6, 3.",
+  "Thermo47.layer_tables_8": "The norm-8 layers at heights 4, 0, -4 have sizes 3, 6, 3.",
+  "Thermo47.planar3": "For integer v, $3|v|^2-s^2=(x-y)^2+(y-z)^2+(z-x)^2$ where s is the coordinate sum.",
+  "Thermo47.shift_layer": "Adding (2,2,2) raises the coordinate sum by 6 and leaves $3|v|^2-s^2$ unchanged.",
+  "Thermo47.layer0_is_A2": "The vector (a,b,-a-b) has coordinate sum 0 and norm $2(a^2+ab+b^2)$.",
+  "Thermo47.mem_sqbox": "`(a, b) ∈ sqbox R` iff `-R ≤ a ≤ R` and `-R ≤ b ≤ R`.",
+  "Thermo47.mem_A2shell": "For `n ≤ 13`, `p ∈ A2shell n` iff `Nhex p = n`.",
+  "Thermo47.theta_A2_1": "`(A2shell 1).card = 6`.",
+  "Thermo47.theta_A2_3": "`(A2shell 3).card = 6`.",
+  "Thermo47.theta_A2_4": "`(A2shell 4).card = 6`.",
+  "Thermo47.theta_A2_7": "`(A2shell 7).card = 12`.",
+  "Thermo47.theta_A2_9": "`(A2shell 9).card = 6`.",
+  "Thermo47.theta_A2_12": "`(A2shell 12).card = 6`.",
+  "Thermo47.theta_A2_13": "`(A2shell 13).card = 12`.",
+  "Thermo47.theta_A2_zero": "`(A2shell n).card = 0` for `n = 2, 5, 6, 8`.",
+  "Thermo47.theta_A2_dirichlet": "For `1 ≤ n ≤ 13`, `(A2shell n).card = 6 * ∑ d ∈ divisors n, chi3 d`.",
+  "Thermo47.enorm_mul": "`enorm (emul z w) = enorm z * enorm w` for `z w : ℤ × ℤ`.",
+  "Thermo47.emul_conj": "`emul z (econj z) = (enorm z, 0)` for `z : ℤ × ℤ`.",
+  "Thermo47.enorm_nonneg": "`0 ≤ enorm z` for `z : ℤ × ℤ`.",
+  "Thermo47.eunit_iff": "An Eisenstein integer has a multiplicative inverse exactly when its norm is 1.",
+  "Thermo47.eunits_mem": "`z ∈ eunits` iff `enorm z = 1`.",
+  "Thermo47.eunits_card": "`eunits.card = 6`.",
+  "Thermo47.units_eq_min_vectors": "`eunits.card = (A2shell 1).card`.",
+  "Thermo47.layer0_card_eq_units": "The number of minimal vectors of D3 in the middle layer equals the number of Eisenstein units, 6.",
+  "Thermo47.square_kissing": "Exactly 4 points of `sqbox 1` satisfy `Nsq p = 1`.",
+  "Thermo47.octahedron_card": "`(Z3shell 1).card = 6`, `(Z3shell 2).card = 12` and `Z3shell 2 = D3shell 2`.",
+  "Thermo47.ico_norm": "`1 ^ 2 + goldenRatio ^ 2 = goldenRatio + 2`.",
+  "Thermo47.ico_inner_edge": "`0*0 + 1*(-1) + goldenRatio*goldenRatio = goldenRatio` in `ℝ`.",
+  "Thermo47.ico_inner_edge'": "`0*1 + 1*goldenRatio + goldenRatio*0 = goldenRatio` in `ℝ`.",
+  "Thermo47.ico_cos_sq": "$(\\varphi+2)^2=5\\varphi^2$, so the squared cosine of the icosahedron edge angle is 1/5.",
+  "Thermo47.ico_slack": "`2 * goldenRatio < goldenRatio + 2`.",
+  "Thermo47.ico_inner_irrational": "`Irrational goldenRatio`.",
+  "Thermo47.E4_sq_eq_E8_upto": "For n from 1 to 14, $\\sigma_7(n)=\\sigma_3(n)+120\\sum_{m=1}^{n-1}\\sigma_3(m)\\sigma_3(n-m)$, the coefficientwise form of $E_4^2=E_8$.",
+  "Thermo47.sig_first": "`sig 3 1 = 1`, `sig 3 2 = 9`, `sig 3 3 = 28` and `sig 7 2 = 129`.",
+  "Thermo47.leech_shells": "`65520 * (sig 11 n - τ(n)) = 691 * r_n` for n = 1, 2, 3, 4, with `r_n = 0, 196560, 16773120, 398034000` and `τ(n) = 1, -24, 252, -1472`.",
+  "Thermo47.e8_shells": "The E8 theta coefficients are 240σ3(n): 240, 2160, 6720 for n = 1, 2, 3.",
+  "Thermo47.Uc_rec": "`Uc a n (m + 2) = a * Uc a n (m + 1) - n * Uc a n m`.",
+  "Thermo47.Pc_rec": "`Pc a n (m + 2) = a * Pc a n (m + 1) - n * Pc a n m`.",
+  "Thermo47.Pc_eq_Uc": "The power sum $P_{k+2}$ equals $U_{k+2}-nU_k$.",
+  "Thermo47.Pc_prod": "$P_jP_{j+k}=P_{2j+k}+n^jP_k$ in any commutative ring.",
+  "Thermo47.Pc_sq": "$P_e^2=P_{2e}+2n^e$.",
+  "Thermo47.map_Pc": "A ring homomorphism commutes with the power-sum chain.",
+  "Thermo47.Pc_photon": "With a = n+1 the power sums are $P_e=n^e+1$.",
+  "Thermo47.T_pow_eq_aeval": "The Hecke operator T(ℓ^k) is the chain Uc evaluated at the matrix T(ℓ).",
+  "Thermo47.Pop_eq": "For e ≥ 2, $P_e(\\ell)=T(\\ell^e)-\\ell T(\\ell^{e-2})$.",
+  "Thermo47.Pop_sq": "The power-sum operator squares as $P_e^2=P_{2e}+2\\ell^e$ times the identity.",
+  "Thermo47.T_sq": "For a prime ℓ not dividing p, $T(\\ell)^2=T(\\ell^2)+\\ell$.",
+  "Thermo47.aeval_mulVec_eigen": "If `M.mulVec v = c • v`, then `(aeval M f).mulVec v = (f.eval c) • v` for every polynomial `f`.",
+  "Thermo47.sigma_prime": "For a prime `ℓ`, `ArithmeticFunction.sigma 1 ℓ = ℓ + 1`.",
+  "Thermo47.Pop_photon": "The all-ones-type photon vector is an eigenvector of every power-sum operator with eigenvalue $\\ell^e+1$.",
+  "Thermo47.sigma_rec": "For prime ℓ, $\\sigma_1(\\ell^{k+2})+\\ell\\sigma_1(\\ell^k)=(\\ell+1)\\sigma_1(\\ell^{k+1})$.",
+  "Thermo47.sigma_two_pow": "$\\sigma_1(2^e)+1=2^{e+1}$.",
+  "Thermo47.sigTwo_values": "`sigTwo 0 = 3`, `sigTwo 1 = 7`, `sigTwo 2 = 31`, `sigTwo 3 = 511`, `sigTwo 4 = 131071`.",
+  "Thermo47.orb_values": "`orb 0 = 3`, `orb 1 = 7`, `orb 2 = 47`, `orb 3 = 2207`.",
+  "Thermo47.agree_diverge": "The divisor-sum sequence agrees with the orbit at k = 0, 1 and differs at k = 2, 3.",
+  "Thermo47.chebyshev_step_fails": "Applying $\\lambda\\mapsto\\lambda^2-2$ to 7 gives 47, not 31.",
+  "Thermo47.sigTwo_step": "$2(\\mathrm{sigTwo}(k+1)+1)=(\\mathrm{sigTwo}(k)+1)^2$.",
+  "Thermo47.fermat_values": "`fermatTwo 0..4 = 3, 5, 17, 257, 65537`.",
+  "Thermo47.fermat_step": "$F_{k+1}=F_k^2-2\\cdot 2^{2^k}$ for the Fermat-type sequence.",
+  "Thermo47.forty_seven_not_sigma": "No natural number has divisor sum 47.",
+  "Thermo47.cusp_gap": "For w orthogonal to the photon, the form of T(ℓ) on w is at most $(\\ell+1)-(\\sqrt\\ell-1)^2$ times the norm of w; this uses the Ramanujan bound packaged in `RH.BrandtTower`.",
+  "RH.Connect.BrandtGolden.frob167_comm": "`brandt167.submatrix frob167 frob167 = brandt167`.",
+  "RH.Connect.BrandtGolden.golden_mass_orthogonal": "`mass167 ⬝ᵥ gold1 = 0` and `mass167 ⬝ᵥ gold2 = 0`.",
+  "RH.Connect.BrandtGolden.brandt_on_golden": "The Brandt matrix sends gold1 to -gold2 and gold2 to -gold1-gold2.",
+  "RH.Connect.BrandtGolden.goldBlock_golden": "`goldBlock * goldBlock + goldBlock - 1 = 0`.",
+  "RH.Connect.BrandtGolden.goldBlock_det": "`goldBlock.det = -1`.",
+  "RH.Connect.BrandtGolden.goldBlock_trace": "`goldBlock.trace = -1`.",
+  "RH.Connect.BrandtGolden.brandt_golden_poly_gold1": "`(brandt167 * brandt167 + brandt167 - 1) *ᵥ gold1 = 0`.",
+  "RH.Connect.BrandtGolden.brandt_golden_poly_gold2": "`(brandt167 * brandt167 + brandt167 - 1) *ᵥ gold2 = 0`.",
+  "RH.Connect.BrandtGolden.frob_minus_space": "A rational vector is negated by the Frobenius swap exactly when it lies in the span of gold1 and gold2.",
+  "RH.Connect.BrandtGolden.two_inert": "`¬ ∃ t : ZMod 2, t ^ 2 + t - 1 = 0`.",
+  "RH.Connect.BrandtGolden.no_golden_root_167": "`¬ ∃ t : ZMod 167, t ^ 2 + t - 1 = 0`.",
+  "RH.Connect.BrandtGolden.golden_massDot_zero": "For rationals `a b`, `massDot (a • gold1 + b • gold2) = 0`.",
+  "RH.Connect.BrandtGolden.golden_in_AL_plus": "For a linear map `W` on `ℚ^15` satisfying `CuspidalFrobAL W` (that is, `W v = -swapVec v` whenever `massDot v = 0`), `W` fixes every vector `a • gold1 + b • gold2`.",
+  "RH.Connect.CoxeterFrobenius.traces_first_ten": "`[aP 2, aP 3, aP 5, aP 7, aP 11, aP 13, aP 17, aP 19, aP 23, aP 29] = [-2, 0, 0, -3, 4, -2, -8, -3, -3, 7]`.",
+  "RH.Connect.CoxeterFrobenius.trace_59": "`aP 59 = 0` and `numPoints 59 = 60`.",
+  "RH.Connect.CoxeterFrobenius.points_167": "`numPoints 167 = 156`.",
+  "RH.Connect.CoxeterFrobenius.coxeter_pair_products": "With the trace list aE197 at primes 2 to 29, the products pairing p with 30-p (1 with 29, 7 with 23, 11 with 19, 13 with 17) are 7, 9, -12, 16.",
+  "RH.Connect.CoxeterFrobenius.coxeter_sym_functions": "`9 + (-12) + 16 = 13`, `9*(-12) + 9*16 + (-12)*16 = -156` and `9*(-12)*16 = -1728` in `ℤ`.",
+  "RH.Connect.CoxeterFrobenius.e2_is_minus_points_167": "The second symmetric function of 9, -12, 16 equals minus the point count of the curve at 167.",
+  "RH.Connect.CoxeterFrobenius.ladder_first_ten": "Among the first ten primes, the squared trace lies in {0, p, 2p, 3p} only at p = 2, 3, 5, and the order-5 equation never holds.",
+  "RH.Connect.E8Arithmetic.cartanE8_symm": "`cartanE8ᵀ = cartanE8`.",
+  "RH.Connect.E8Arithmetic.coxE8_isometry": "The Coxeter matrix preserves the E8 form.",
+  "RH.Connect.E8Arithmetic.cartanE8_mul_inv": "`cartanE8 * cartanE8Inv = 1`.",
+  "RH.Connect.E8Arithmetic.coxE8_pow_thirty": "`coxE8 ^ 30 = 1`.",
+  "RH.Connect.E8Arithmetic.coxE8_orderOf": "The E8 Coxeter element has order exactly 30.",
+  "RH.Connect.E8Arithmetic.coxE8_phi30": "The Coxeter element satisfies $\\Phi_{30}(C)=0$.",
+  "RH.Connect.E8Arithmetic.cyclotomic_thirty": "`cyclotomic 30 ℤ = X^8 + X^7 - X^5 - X^4 - X^3 + X + 1`.",
+  "RH.Connect.E8Arithmetic.coxE8_charpoly": "`coxE8.charpoly = cyclotomic 30 ℤ`.",
+  "RH.Connect.E8Arithmetic.coxE8_eigenvalue_iff": "$\\zeta^m$ is an eigenvalue of the E8 Coxeter element exactly when m is coprime to 30.",
+  "RH.Connect.E8Arithmetic.e8Exponents_eq_units": "`e8Exponents = (Finset.range 30).filter (fun m => Nat.Coprime m 30)`.",
+  "RH.Connect.E8Arithmetic.e8Exponents_card": "`e8Exponents.card = Nat.totient 30` and `Nat.totient 30 = 8`.",
+  "RH.Connect.E8Arithmetic.e8Exponents_sum": "`∑ m ∈ e8Exponents, m = 120` and `8 * 30 / 2 = 120`.",
+  "RH.Connect.E8Arithmetic.golden_of_cyclotomic_five": "If g has order dividing 5 with $1+g+g^2+g^3+g^4=0$, then $t=g+g^4$ satisfies $t^2+t-1=0$.",
+  "RH.Connect.E8Arithmetic.coxE8_pow_six_order_five": "`(coxE8 ^ 6) ^ 5 = 1`.",
+  "RH.Connect.E8Arithmetic.coxE8_pow_six_cyclotomic5": "`1 + C^6 + (C^6)^2 + (C^6)^3 + (C^6)^4 = 0` for `C = coxE8`.",
+  "RH.Connect.E8Arithmetic.coxE8_pow_six_ne_one": "`coxE8 ^ 6 ≠ 1`.",
+  "RH.Connect.E8Arithmetic.goldE8_eq": "`goldE8 = coxE8 ^ 6 + coxE8 ^ 24`.",
+  "RH.Connect.E8Arithmetic.goldE8_golden_conceptual": "`goldE8 * goldE8 + goldE8 - 1 = 0`.",
+  "RH.Connect.E8Arithmetic.goldE8_selfAdjoint": "`(cartanE8 * goldE8)ᵀ = cartanE8 * goldE8`.",
+  "RH.Connect.E8Arithmetic.goldE8_commutes": "`coxE8 * goldE8 = goldE8 * coxE8`.",
+  "RH.Connect.E8Arithmetic.h4_iff": "For every `m ∈ e8Exponents`, `m ∈ h4Exponents` iff `m % 5 = 1` or `m % 5 = 4`.",
+  "RH.Connect.E8Arithmetic.seven_mul_h4": "`h4Exponents.image (fun a => (7 * a) % 30) = e8Exponents \\ h4Exponents`.",
+  "RH.Connect.E8Arithmetic.coprime_mod_thirty": "`Nat.Coprime (n % 30) 30 ↔ Nat.Coprime n 30`.",
+  "RH.Connect.E8Arithmetic.prime_mod_thirty_mem": "Every prime above 5 has residue mod 30 among the E8 exponents.",
+  "RH.Connect.E8Arithmetic.h4_class_iff_five_dvd": "For a prime p>5, p mod 30 is an H4 exponent exactly when 5 divides $p^2-1$.",
+  "RH.Connect.E8Arithmetic.cunningham_residues": "`41 % 30 = 11`, `83 % 30 = 23`, `167 % 30 = 17`, `11 ∈ h4Exponents`, `23 ∉ h4Exponents`, `17 ∉ h4Exponents`.",
+  "RH.Connect.E8Arithmetic.cunningham_terminates": "If p ≡ 11 mod 30, then 8p+7 is divisible by 5 and is not prime.",
+  "RH.Connect.E8Arithmetic.chain_335": "`2 * 167 + 1 = 335` and `335 = 5 * 67`.",
+  "RH.Connect.E8Arithmetic.golden_roots_along_chain": "`X² + X − 1` has a root in `ZMod 41` and none in `ZMod 83` or `ZMod 167`.",
+  "RH.Connect.E8Arithmetic.fib_ranks_chain": "`Nat.fib 40 % 41 = 0`, `Nat.fib 84 % 83 = 0`, `Nat.fib 168 % 167 = 0`, and no proper divisor d of 168 has `Nat.fib d % 167 = 0`.",
+  "RH.Connect.E8Arithmetic.mckay_marks": "For each of `d4`, `e6`, `e7`, `e8`: the affine Cartan matrix kills the marks vector, and the sum of squares of the marks is 8, 24, 48, 120 respectively.",
+  "RH.Connect.E8Arithmetic.mckay_120_is_exponent_sum": "The sum of squares of the E8 marks equals the sum of the E8 exponents, both 120.",
+  "RH.Connect.Octavians.Oct.normSq_mul": "The octonion norm is multiplicative.",
+  "RH.Connect.Octavians.Oct.mul_conj_self": "`mul x (conj x) = ⟨normSq x, 0, 0, 0, 0, 0, 0, 0⟩` for `x : Oct R`.",
+  "RH.Connect.Octavians.Oct.alternative_left": "Octonion multiplication is left alternative: $x(xy)=(xx)y$.",
+  "RH.Connect.Octavians.Oct.not_assoc": "Octonion multiplication is not associative: $(e_1e_3)e_4\\neq e_1(e_3e_4)$.",
+  "RH.Connect.Octavians.ofQuat_mul": "For quaternions `p q`, `ofQuat (p * q) = Oct.mul (ofQuat p) (ofQuat q)`.",
+  "RH.Connect.Octavians.fano_pairs": "Any two distinct points of the Fano plane lie on exactly one line.",
+  "RH.Connect.Octavians.product_on_lines": "The product of two distinct imaginary octonion units is plus or minus the unit at the third point of their Fano line.",
+  "RH.Connect.Octavians.eI_sq": "Each imaginary octonion unit squares to -1.",
+  "RH.Connect.Octavians.fano_aut_card": "The number of permutations of `Fin 7` that preserve `lineSets` is 168.",
+  "RH.Connect.Octavians.Omega_length": "`Omega.length = 240`.",
+  "RH.Connect.Octavians.Omega_nodup": "`Omega.Nodup`.",
+  "RH.Connect.Octavians.Omega_norm": "Each listed unit octavian has doubled norm `Oct.normSq u = 4`, i.e. norm 1.",
+  "RH.Connect.Octavians.Omega_integral": "For all `u, v ∈ Omega`, `Oct.dot u v % 2 = 0`.",
+  "RH.Connect.Octavians.Omega_e8_distribution": "Each root pairs with all 240 roots at values 2, 1, 0, -1, -2 exactly 1, 56, 126, 56, 1 times.",
+  "RH.Connect.Octavians.Omega_quaternion_lines": "`fanoLines.map (fun l => (Omega.filter (OnLine l)).length) = [8, 8, 24, 8, 24, 24, 8]`.",
+  "RH.Connect.Octavians.simple_mem": "`simpleRoots i ∈ Omega` for every `i`.",
+  "RH.Connect.Octavians.simple_gram": "`Oct.dot (simpleRoots i) (simpleRoots j) = 2 * cartanE8 i j` for all `i j`.",
+  "RH.Connect.Octavians.coords_roundtrip": "Every unit octavian is recovered from its integer coordinates in the simple-root basis.",
+  "RH.Connect.Octavians.coxAct_mem": "The Coxeter action maps the set of 240 unit octavians into itself.",
+  "RH.Connect.Octavians.coxAct_orbits": "Every unit octavian has Coxeter orbit of size exactly 30.",
+  "RH.Connect.Octavians.lattice_ring": "For all `i j`, `halfMul (simpleRoots i) (simpleRoots j) = some w` with `fromCoords (coords w) = w`.",
+  "RH.Connect.OrderLadder.pow_three_of": "If `x * x = t • x - d • 1` then `x ^ 3 = (t ^ 2 - d) • x - (t * d) • 1`.",
+  "RH.Connect.OrderLadder.pow_four_of": "If `x * x = t • x - d • 1` then `x ^ 4 = (t ^ 3 - 2 * d * t) • x - (d * (t ^ 2 - d)) • 1`.",
+  "RH.Connect.OrderLadder.pow_five_of": "If `x * x = t • x - d • 1` then `x ^ 5 = (t ^ 4 - 3 * d * t ^ 2 + d ^ 2) • x - (d * (t ^ 3 - 2 * d * t)) • 1`.",
+  "RH.Connect.OrderLadder.pow_six_of": "If `x * x = t • x - d • 1` then `x ^ 6 = (t ^ 5 - 4 * d * t ^ 3 + 3 * d ^ 2 * t) • x - (d * (t ^ 4 - 3 * d * t ^ 2 + d ^ 2)) • 1`.",
+  "RH.Connect.OrderLadder.lin_aux": "If `a • x - e • 1 = c • 1` then `a • x = (c + e) • 1`.",
+  "RH.Connect.OrderLadder.coeff_eq_zero_of_nonScalar": "If `x` is not a scalar multiple of `1` in a nontrivial `K`-algebra and `a • x = b • 1`, then `a = 0` and `b = 0`.",
+  "RH.Connect.OrderLadder.proj_order_three": "If a non-scalar x satisfies $x^2=tx-d$ and $x^3$ is scalar, then $t^2=d$.",
+  "RH.Connect.OrderLadder.proj_order_four": "If a non-scalar x satisfies $x^2=tx-d$ and $x^4$ is scalar, then $t(t^2-2d)=0$.",
+  "RH.Connect.OrderLadder.proj_order_five": "If a non-scalar `x` satisfies `x * x = t • x - d • 1` and `x ^ 5` is scalar, then `t ^ 4 - 3 * d * t ^ 2 + d ^ 2 = 0`.",
+  "RH.Connect.OrderLadder.proj_order_five_full": "If a non-scalar x with $x^2=tx-d$ has $x^5=c$ scalar, then $t^4-3dt^2+d^2=0$ and $c+d(t^3-2dt)=0$.",
+  "RH.Connect.OrderLadder.proj_order_six": "If a non-scalar `x` satisfies `x * x = t • x - d • 1` and `x ^ 6` is scalar, then `t * (t ^ 2 - d) * (t ^ 2 - 3 * d) = 0`.",
+  "RH.Connect.OrderLadder.pow_five_scalar_of_trace": "If $x^2=tx-d$ and $t^4-3dt^2+d^2=0$, then $x^5$ is the scalar $-d(t^3-2dt)$.",
+  "RH.Connect.OrderLadder.matrix_mul_self": "Every 2 by 2 matrix satisfies $M^2=(\\operatorname{tr}M)M-(\\det M)I$.",
+  "RH.Connect.OrderLadder.matrix_nonScalar_of_offdiag": "If a 2 by 2 matrix has a nonzero off-diagonal entry or unequal diagonal entries, it is not a scalar multiple of the identity.",
+  "RH.Connect.OrderLadder.matrix_nonScalar_iff": "A 2 by 2 matrix is non-scalar exactly when it has a nonzero off-diagonal entry or unequal diagonal entries.",
+  "RH.Connect.OrderLadder.sl2_pow_five_iff": "For a 2 by 2 matrix of determinant 1 over a field, $A^5=1$ iff $t^2+t-1=0$ or $A=1$, with $t=\\operatorname{tr}A$.",
+  "RH.Connect.OrderLadder.golden_trace_of_order_five": "For a 2 by 2 matrix `A` over a field with `A.det = 1`, `A ^ 5 = 1` and `A ≠ 1`, `A.trace ^ 2 + A.trace - 1 = 0`.",
+  "RH.Connect.OrderLadder.companion_det": "`(companion t).det = 1`.",
+  "RH.Connect.OrderLadder.companion_trace": "`(companion t).trace = t`.",
+  "RH.Connect.OrderLadder.companion_ne_one": "`companion t ≠ 1`.",
+  "RH.Connect.OrderLadder.exists_order_five_iff_golden_root": "SL2 over a field has an element of order 5 exactly when $t^2+t-1$ has a root in the field.",
+  "RH.Connect.OrderLadder.gl2_projective_order_five": "If a non-scalar 2 by 2 matrix has scalar fifth power, then $\\operatorname{tr}^4-3\\det\\operatorname{tr}^2+\\det^2=0$.",
+  "RH.Connect.OrderLadder.golden_hecke_projective": "In a commutative ring, if `lam ^ 2 + lam - 1 = 0` then `lam ^ 4 - 3 * p * lam ^ 2 + p ^ 2 = (p - 1) * (3 * lam + p - 2)`.",
+  "RH.Connect.OrderLadder.golden_of_order_five": "If $x^2=tx-1$, $x^5=1$, $x\\neq1$ and scalar x have square 1, then $t^2+t-1=0$.",
+  "RH.Connect.OrderLadder.quat_mul_self": "In a quaternion algebra, $x^2=\\operatorname{trd}(x)x-\\operatorname{nrd}(x)$.",
+  "RH.Connect.OrderLadder.quat_golden_of_order_five": "A norm-one quaternion of order 5 has golden reduced trace.",
+  "RH.Connect.OrderLadder.quat_pow_five_of_golden": "A norm-one quaternion with golden reduced trace satisfies $x^5=1$.",
+  "RH.Connect.OrderLadder.icosian5_nrd": "`qnrd (-1) (-1) icosian5 = 1`.",
+  "RH.Connect.OrderLadder.icosian5_pow_five": "`icosian5 ^ 5 = 1`.",
+  "RH.Connect.OrderLadder.icosian5_ne_one": "`icosian5 ≠ 1`.",
+  "RH.Connect.OrderLadder.golden_root_iff_isSquare_five": "For a prime `p ≠ 2`, `X² + X − 1` has a root in `ZMod p` iff `5` is a square in `ZMod p`.",
+  "RH.Connect.OrderLadder.isSquare_natCast_zmod5": "For `0 < m < 5`, `m` is a square in `ZMod 5` iff `m = 1` or `m = 4`.",
+  "RH.Connect.OrderLadder.zmod5_golden": "`(2 : ZMod 5)^2 + 2 - 1 = 0`.",
+  "RH.Connect.OrderLadder.isSquare_five_iff_mod_five": "For a prime `p > 5`, `5` is a square in `ZMod p` iff `p % 5 = 1` or `p % 5 = 4`.",
+  "RH.Connect.OrderLadder.five_dvd_sq_sub_one_iff": "For `ℓ ≥ 1`, `5 ∣ ℓ ^ 2 - 1` iff `ℓ % 5 = 1` or `ℓ % 5 = 4`.",
+  "RH.Connect.OrderLadder.golden_root_zmod_iff": "For a prime ℓ, $t^2+t-1$ has a root mod ℓ exactly when ℓ = 5 or 5 divides $\\ell^2-1$.",
+  "RH.Connect.OrderLadder.exists_order_five_zmod_iff": "SL2 over the field with ℓ elements has an element of order 5 exactly when ℓ = 5 or 5 divides $\\ell^2-1$.",
+  "RH.Connect.OrderLadder.golden_root_iff_mod_thirty": "For a prime ℓ>5, the golden equation has a root mod ℓ exactly when ℓ mod 30 is 1, 11, 19 or 29.",
+  "RH.Connect.OrderLadder.exists_order_five_alt": "There is an element of order 5 in `alternatingGroup (Fin 5)`.",
+  "RH.Connect.OrderLadder.a5_image_golden": "If a mod-ℓ representation has special projective image isomorphic to A5, some element has determinant 1 and trace satisfying $t^4-3t^2+1=0$.",
+  "RH.Connect.OrderLadder.golden_root_of_quartic": "A root of $t^4-3t^2+1$ in a field yields a root of $u^2+u-1$.",
+  "RH.Connect.OrderLadder.a5_image_golden_root": "If `specialProjImage ρ` is isomorphic to `alternatingGroup (Fin 5)` for `ρ : G →* GL (Fin 2) (ZMod ℓ)`, then `∃ t : ZMod ℓ, t ^ 2 + t - 1 = 0` and `ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1`.",
+  "RH.Connect.OrderLadder.galoisImage_cases_Q_golden": "For an elliptic curve `E` over `ℚ` and a prime `ℓ ≠ 2`, `specialProjImage (galoisRepQ E ℓ)` is solvable, or all of the target, or isomorphic to `alternatingGroup (Fin 5)` with a golden root in `ZMod ℓ` and an element of determinant 1 whose trace satisfies `t ^ 4 - 3 * t ^ 2 + 1 = 0`.",
+  "RH.Connect.OrderLadder.not_isSquare_five_rat": "`¬ IsSquare (5 : ℚ)`.",
+  "RH.Connect.OrderLadder.no_golden_root_rat": "`¬ ∃ t : ℚ, t ^ 2 + t - 1 = 0`.",
+  "RH.Connect.OrderLadder.no_order_five_quaternion_Q": "No quaternion algebra over Q has a norm-one element of order 5 other than 1.",
+  "RH.Connect.OrderLadder.no_projective_order_five_quaternion_Q": "No quaternion algebra over Q has a non-scalar element of nonzero norm whose fifth power is scalar.",
+  "RH.Connect.OrderLadder.omega0_rung_three": "For every integer m, the element ω of the j = 0 order has order 3, differs from 1, and has reduced trace -1.",
+  "RH.Connect.OrderLadder.iB_rung_four": "For every integer m, the element i of the j = 1728 order has order 4, its square is not 1, and its reduced trace is 0.",
+  "RH.Connect.OrderLadder.cm_orders_at_167": "The elements `jA 55` and `jB 41` both have reduced norm 167.",
+  "RH.Connect.OrderLadder.E197_galois_cases": "For a prime `ℓ ≠ 2`, the special projective image of `galoisRepQ E197 ℓ` is solvable, or the whole target, or isomorphic to `alternatingGroup (Fin 5)` with a golden root in `ZMod ℓ` and an element of determinant 1 whose trace satisfies `t ^ 4 - 3 * t ^ 2 + 1 = 0`.",
+  "RH.Connect.E8Fold.coxE8_pow_thirty": "`coxE8 ^ 30 = 1`.",
+  "RH.Connect.E8Fold.goldE8_eq": "`goldE8 = coxE8 ^ 6 + coxE8 ^ 24`.",
+  "RH.Connect.E8Fold.goldE8_golden": "`goldE8 * goldE8 + goldE8 - 1 = 0`.",
+  "RH.Connect.E8Fold.cartanE8_symm": "`cartanE8ᵀ = cartanE8`.",
+  "RH.Connect.E8Fold.coxE8_isometry": "`coxE8ᵀ * cartanE8 * coxE8 = cartanE8`.",
+  "RH.Connect.E8Fold.digit_aux": "If `c = a0 + 13 * (a1 + 13 * (… + 13 * a7))` with every digit `ai < 13`, then the base-13 digits of `c` are `a0, …, a7`.",
+  "RH.Connect.E8Fold.decode_enc": "`decode (enc w) = w` for every `w` with `InBox w`.",
+  "RH.Connect.E8Fold.rootCodes_length": "`rootCodes.length = 240`.",
+  "RH.Connect.E8Fold.rootCodes_nodup": "`rootCodes.Nodup`.",
+  "RH.Connect.E8Fold.roots_length": "`roots.length = 240`.",
+  "RH.Connect.E8Fold.enc_decode_roots": "Every `c ∈ rootCodes` has `InBox (decode c)` and `enc (decode c) = c`.",
+  "RH.Connect.E8Fold.mem_roots_iff": "A vector is a root exactly when it lies in the box and its packed code is in the code list.",
+  "RH.Connect.E8Fold.roots_nodup": "`roots.Nodup`.",
+  "RH.Connect.E8Fold.rootCodes_norm": "Every `c ∈ rootCodes` has `ip (decode c) (decode c) = 2`.",
+  "RH.Connect.E8Fold.roots_norm_two": "Every root has Gram norm 2.",
+  "RH.Connect.E8Fold.roots_map_closed": "A map sending every packed root to a packed root preserves the root set.",
+  "RH.Connect.E8Fold.simple_mem_roots": "Each standard basis vector is a root.",
+  "RH.Connect.E8Fold.roots_closed_reflections": "For each `i : Fin 8` and `v ∈ roots`, `v - (cartanE8 *ᵥ v) i • e_i ∈ roots`.",
+  "RH.Connect.E8Fold.roots_neg_closed": "The root set is closed under negation.",
+  "RH.Connect.E8Fold.c15_neg": "The Coxeter element to the 15th power is -1.",
+  "RH.Connect.E8Fold.c5_sum": "$C^5+C^{25}=1$.",
+  "RH.Connect.E8Fold.c10_sum": "$C^{10}+C^{20}=-1$.",
+  "RH.Connect.E8Fold.c6_cyclotomic": "$1+C^6+C^{12}+C^{18}+C^{24}=0$.",
+  "RH.Connect.E8Fold.c6_pow_five": "`(coxE8 ^ 6) ^ 5 = 1`.",
+  "RH.Connect.E8Fold.c5_pow_six": "`(coxE8 ^ 5) ^ 6 = 1`.",
+  "RH.Connect.E8Fold.c10_pow_three": "`(coxE8 ^ 10) ^ 3 = 1`.",
+  "RH.Connect.E8Fold.cox_split": "The Coxeter element factors as $C=C^{25}C^6$.",
+  "RH.Connect.E8Fold.c25_eq": "`coxE8 ^ 25 = (coxE8 ^ 5) ^ 5`.",
+  "RH.Connect.E8Fold.cox_split_commute": "`Commute (coxE8 ^ 25) (coxE8 ^ 6)`.",
+  "RH.Connect.E8Fold.roots_cox_closed": "The Coxeter element maps the root set into itself.",
+  "RH.Connect.E8Fold.enc_injOn_roots": "The packing map `enc` is injective on roots.",
+  "RH.Connect.E8Fold.c6_roots_orbits": "Every orbit of C^6 on the 240 roots has 5 distinct elements, and there are 48 such orbits.",
+  "RH.Connect.E8Fold.c5_roots_orbits": "Every orbit of C^5 on the roots has 6 distinct elements, and there are 40 such orbits.",
+  "RH.Connect.E8Fold.c10_roots_orbits": "Every orbit of C^10 on the roots has 3 distinct elements, and there are 80 such orbits.",
+  "RH.Connect.E8Fold.c15_roots_orbits": "Every orbit of C^15 on the roots has 2 distinct elements, and there are 120 such orbits.",
+  "RH.Connect.E8Fold.cQ_pow": "`cQ ^ n = (Int.castRingHom ℚ).mapMatrix (coxE8 ^ n)`.",
+  "RH.Connect.E8Fold.cQ_pow_thirty": "`cQ ^ 30 = 1`.",
+  "RH.Connect.E8Fold.cQ_c15": "`cQ ^ 15 = -1`.",
+  "RH.Connect.E8Fold.cQ_c5_sum": "`cQ ^ 5 + cQ ^ 25 = 1`.",
+  "RH.Connect.E8Fold.cQ_c10_sum": "`cQ ^ 10 + cQ ^ 20 = -1`.",
+  "RH.Connect.E8Fold.cQ_c6_cyc": "`1 + cQ ^ 6 + cQ ^ 12 + cQ ^ 18 + cQ ^ 24 = 0`.",
+  "RH.Connect.E8Fold.fix_pow": "If `g *ᵥ v = v` then `(g ^ k) *ᵥ v = v` for every natural `k`.",
+  "RH.Connect.E8Fold.c6_no_fixed": "A rational vector fixed by $C^6$ is zero.",
+  "RH.Connect.E8Fold.c5_no_fixed": "A rational vector fixed by $C^5$ is zero.",
+  "RH.Connect.E8Fold.c10_no_fixed": "A rational vector fixed by $C^{10}$ is zero.",
+  "RH.Connect.E8Fold.c15_no_fixed": "A rational vector fixed by $C^{15}$ is zero.",
+  "RH.Connect.E8Fold.fix_gcd": "If `g ^ a` and `g ^ b` both fix `v`, then `g ^ gcd a b` fixes `v`.",
+  "RH.Connect.E8Fold.orbit_ncard": "If $g^n=1$ and no proper divisor power fixes v, the orbit of v under g has exactly n elements.",
+  "RH.Connect.E8Fold.c6_orbit_card_five": "Every nonzero rational vector has a $C^6$-orbit of exactly 5 points.",
+  "RH.Connect.E8Fold.c5_orbit_card_six": "Every nonzero rational vector has a $C^5$-orbit of exactly 6 points.",
+  "RH.Connect.E8Fold.c10_orbit_card_three": "Every nonzero rational vector has a $C^{10}$-orbit of exactly 3 points.",
+  "RH.Connect.E8Fold.goldE8_trace": "`goldE8.trace = -4`.",
+  "RH.Connect.E8Fold.gQ_golden": "`gQ * gQ + gQ - 1 = 0`.",
+  "RH.Connect.E8Fold.gQ_trace": "`gQ.trace = -4`.",
+  "RH.Connect.E8Fold.pQ_sq": "With $P=G+\\tfrac12$, $P^2=\\tfrac54 I$.",
+  "RH.Connect.E8Fold.pQ_trace": "The matrix P has trace 0, equivalent to $\\operatorname{tr}G=-4$.",
+  "RH.Connect.E8Fold.fold_aux": "For $x^2=1-x$ and $t^2=5$, the element $(\\tfrac12+\\tfrac t{10})+\\tfrac t5x$ is a projector.",
+  "RH.Connect.E8Fold.fG_apply": "`fG v = gR *ᵥ v` for `v : Fin 8 → ℝ`.",
+  "RH.Connect.E8Fold.fG_golden": "`fG * fG = 1 - fG`.",
+  "RH.Connect.E8Fold.fG_trace": "`LinearMap.trace ℝ (Fin 8 → ℝ) fG = -4`.",
+  "RH.Connect.E8Fold.proj_idem": "For `t` with `t * t = 5`, `IsIdempotentElem (proj t)`.",
+  "RH.Connect.E8Fold.proj_trace": "`LinearMap.trace ℝ (Fin 8 → ℝ) (proj t) = 4` for every `t`.",
+  "RH.Connect.E8Fold.proj_finrank": "For $t^2=5$, the projector has range of dimension 4.",
+  "RH.Connect.E8Fold.eigenspace_eq_range": "For $t^2=5$, the eigenspace of G for $(t-1)/2$ is the range of the projector.",
+  "RH.Connect.E8Fold.finrank_eigenspace": "Each golden eigenspace of G has dimension 4.",
+  "RH.Connect.E8Fold.proj_add": "`proj (√5) + proj (-√5) = 1`.",
+  "RH.Connect.E8Fold.golden_split": "The eigenspaces of G for $1/\\varphi$ and $-\\varphi$ each have dimension 4 and are complementary.",
+  "RH.Connect.E8Fold.goldE8_selfadj": "`goldE8ᵀ * cartanE8 = cartanE8 * goldE8`.",
+  "RH.Connect.E8Fold.gR_selfadj": "`gRᵀ * aR = aR * gR`.",
+  "RH.Connect.E8Fold.Bf_gR_left": "G is self-adjoint for the E8 bilinear form.",
+  "RH.Connect.E8Fold.gR_golden": "`gR * gR = 1 - gR`.",
+  "RH.Connect.E8Fold.gR_gR_mulVec": "`gR *ᵥ (gR *ᵥ x) = x - gR *ᵥ x`.",
+  "RH.Connect.E8Fold.proj_apply": "`proj t x = (1/2 + t/10) • x + (t/5) • (gR *ᵥ x)`.",
+  "RH.Connect.E8Fold.Bf_proj_left": "The projector is self-adjoint for the E8 form.",
+  "RH.Connect.E8Fold.Bf_proj_self": "For $t^2=5$, $\\|Ex\\|^2=a\\|x\\|^2+b\\langle x,Gx\\rangle$ with $a=\\tfrac12+\\tfrac t{10}$, $b=\\tfrac t5$.",
+  "RH.Connect.E8Fold.vR_mulVec": "`vR (M *ᵥ v) = ((Int.castRingHom ℝ).mapMatrix M) *ᵥ vR v`.",
+  "RH.Connect.E8Fold.Bf_vR": "`Bf (vR v) (vR w) = (ip v w : ℝ)`.",
+  "RH.Connect.E8Fold.gR_vR": "`gR *ᵥ vR v = vR (goldE8 *ᵥ v)`.",
+  "RH.Connect.E8Fold.shell_formula": "For a root v, the projected squared length is $1+\\tfrac{1+\\langle v,Gv\\rangle}5\\sqrt5$.",
+  "RH.Connect.E8Fold.roots_G_values": "For every `v ∈ roots`, `ip v (goldE8 *ᵥ v) = 0 ∨ ip v (goldE8 *ᵥ v) = -2`.",
+  "RH.Connect.E8Fold.roots_G_count_zero": "Exactly 120 roots have `ip v (goldE8 *ᵥ v) = 0`.",
+  "RH.Connect.E8Fold.roots_G_count_neg_two": "Exactly 120 roots have `ip v (goldE8 *ᵥ v) = -2`.",
+  "RH.Connect.E8Fold.two_shells": "Every root projects to a vector of squared length `1 + √5/5` or `1 - √5/5`, `1 + √5/5 = φ² * (1 - √5/5)`, and `0 < 1 - √5/5`.",
+  "RH.Thesis.PackingMass.mass_aut41": "`mass41 i * aut41 i = 12` for every `i`.",
+  "RH.Thesis.PackingMass.mass_aut83": "`mass83 i * aut83 i = 12` for every `i`.",
+  "RH.Thesis.PackingMass.mass_aut167": "`mass167 i * aut167 i = 12` for every `i`.",
+  "RH.Thesis.PackingMass.eichler41": "`∑ i, 1 / aut41 i = (41 - 1) / 24` in `ℚ`.",
+  "RH.Thesis.PackingMass.eichler83": "`∑ i, 1 / aut83 i = (83 - 1) / 24` in `ℚ`.",
+  "RH.Thesis.PackingMass.eichler167": "`∑ i, 1 / aut167 i = (167 - 1) / 24` in `ℚ`.",
+  "RH.Thesis.PackingMass.massDiv41": "`∑ i, mass41 i / 12 = (41 - 1) / 24` in `ℚ`.",
+  "RH.Thesis.PackingMass.massDiv83": "`∑ i, mass83 i / 12 = (83 - 1) / 24` in `ℚ`.",
+  "RH.Thesis.PackingMass.massDiv167": "`∑ i, mass167 i / 12 = (167 - 1) / 24` in `ℚ`.",
+  "RH.Thesis.PackingMass.massSum41": "At level 41 the masses sum to 20, which is (41-1)/2.",
+  "RH.Thesis.PackingMass.massSum83": "`∑ i, mass83 i = 41`.",
+  "RH.Thesis.PackingMass.massSum167": "`∑ i, mass167 i = 83`.",
+  "RH.Thesis.PackingMass.selfAdjoint41": "`diagonal mass41 * brandt41` equals its transpose.",
+  "RH.Thesis.PackingMass.selfAdjoint83": "`diagonal mass83 * brandt83` equals its transpose.",
+  "RH.Thesis.PackingMass.selfAdjoint167": "`diagonal mass167 * brandt167` equals its transpose.",
+  "RH.Thesis.PackingMass.rowSum41": "`brandt41 *ᵥ (fun _ => 1) = fun _ => 3`.",
+  "RH.Thesis.PackingMass.rowSum83": "`brandt83 *ᵥ (fun _ => 1) = fun _ => 3`.",
+  "RH.Thesis.PackingMass.rowSum167": "`brandt167 *ᵥ (fun _ => 1) = fun _ => 3`.",
+  "RH.Thesis.PackingMass.pairs41": "`swappedPairs frob41 = 0`.",
+  "RH.Thesis.PackingMass.pairs83": "`swappedPairs frob83 = 1`.",
+  "RH.Thesis.PackingMass.pairs167": "`swappedPairs frob167 = 2`.",
+  "RH.Thesis.PackingMass.frob83_comm": "`brandt83.submatrix frob83 frob83 = brandt83`.",
+  "RH.Thesis.PackingMass.monsterPrimes_prime": "Every element of `monsterPrimes` is prime.",
+  "RH.Thesis.PackingMass.ogg_membership": "`41 ∈ monsterPrimes`, `83 ∉ monsterPrimes` and `167 ∉ monsterPrimes`.",
+  "RH.Thesis.PackingMass.chain_and_pairs": "41, 83 and 167 are primes with 83 = 2·41+1 and 167 = 2·83+1, and the Frobenius swaps 0, 1 and 2 pairs at levels 41, 83, 167.",
+  "RH.Thesis.PackingMine.card_le_of_dualCertificate": "For a finite set `C`, a kernel `K` and constants `a0 > 0`, `d ≥ 0` with `K u u ≤ d` on `C`, `K u v ≤ 0` for distinct `u v ∈ C`, and `a0 * |C|^2 ≤ ∑∑ K u v`, we get `|C| ≤ d / a0`.",
+  "RH.Thesis.PackingMine.powGeomRatio_nonneg": "For $q\\ge0$, the ratio bound powGeomRatio q k N is nonnegative.",
+  "RH.Thesis.PackingMine.powGeomRatio_mono_left": "powGeomRatio is monotone in q.",
+  "RH.Thesis.PackingMine.powGeomTerm_nonneg": "For $q\\ge0$, the term $(n+1)^kq^n$ is nonnegative.",
+  "RH.Thesis.PackingMine.add_two_div_add_one_eq_one_add_one_div": "For natural `n`, `(n + 2) / (n + 1) = 1 + 1 / (n + 1)` in `ℝ`.",
+  "RH.Thesis.PackingMine.add_two_div_add_one_le_of_le": "If `N ≤ n` then `(n + 2) / (n + 1) ≤ (N + 2) / (N + 1)` in `ℝ`.",
+  "RH.Thesis.PackingMine.powGeomTerm_succ_le_mul_ratio": "For `q ≥ 0` and `N ≤ n`, `powGeomTerm q k (n + 1) ≤ powGeomRatio q k N * powGeomTerm q k n`.",
+  "RH.Thesis.PackingMine.powGeomTerm_add_le": "For $q\\ge0$, the term at index N+m is at most the term at N times the ratio to the m.",
+  "RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le": "If the ratio at N is below 1, the tail sum from N is at most the first term over 1 minus the ratio.",
+  "RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le_two_mul": "If the ratio at N is at most 1/2, the tail sum from N is at most twice the first term.",
+  "RH.Plans.GoldenDigamma.sqrt5_sq": "`(√5 : ℝ) ^ 2 = 5`.",
+  "RH.Plans.GoldenDigamma.cos_two_pi_div_five": "`Real.cos (2 * π / 5) = (√5 - 1) / 4`.",
+  "RH.Plans.GoldenDigamma.cos_four_pi_div_five": "`Real.cos (4 * π / 5) = -((1 + √5) / 4)`.",
+  "RH.Plans.GoldenDigamma.cos_two_pi_div_five_phi": "`Real.cos (2 * π / 5) = φ⁻¹ / 2`.",
+  "RH.Plans.GoldenDigamma.cos_four_pi_div_five_phi": "`Real.cos (4 * π / 5) = -(φ / 2)`.",
+  "RH.Plans.GoldenDigamma.imageSum_three": "The order-3 image sum is an explicit sum over the rational harmonics $\\cos(2\\pi k/3)=-1/2$.",
+  "RH.Plans.GoldenDigamma.imageSum_four": "The order-4 image sum is an explicit sum over the rational harmonics 0, -1, 0.",
+  "RH.Plans.GoldenDigamma.imageSum_six": "The order-6 image sum is an explicit sum over the rational harmonics 1/2, -1/2, -1, -1/2, 1/2.",
+  "RH.Plans.GoldenDigamma.imageSum_five": "The order-5 image sum is an explicit sum over the golden harmonics $\\varphi^{-1}/2$ (twice) and $-\\varphi/2$ (twice).",
+  "RH.Plans.GoldenDigamma.phi_inv_eq": "`φ⁻¹ = φ - 1`.",
+  "RH.Plans.GoldenDigamma.phi_eq_sqrt": "`φ = (1 + √5) / 2`.",
+  "RH.Plans.GoldenDigamma.harmonic_denominator": "$(c-\\varphi^{-1}/2)(c+\\varphi/2)=c^2+c/2-1/4$.",
+  "RH.Plans.GoldenDigamma.D_pos": "For `c ≥ 1`, `0 < c ^ 2 + c / 2 - 1 / 4`.",
+  "RH.Plans.GoldenDigamma.sub_alpha_ne": "For `c ≥ 1`, `c - φ⁻¹ / 2 ≠ 0`.",
+  "RH.Plans.GoldenDigamma.sub_beta_ne": "For `c ≥ 1`, `c - (-(φ / 2)) ≠ 0`.",
+  "RH.Plans.GoldenDigamma.harmonic_golden_pair": "For $c\\ge1$, $1/(c-\\varphi^{-1}/2)=u+v\\sqrt5$ and $1/(c+\\varphi/2)=u-v\\sqrt5$ with $u=(c+1/4)/D$, $v=1/(4D)$.",
+  "RH.Plans.GoldenDigamma.imageSum_five_rational": "The order-5 image sum equals $\\tfrac45\\cosh(x/2)(\\cosh x+\\tfrac14)/(\\cosh^2x+\\tfrac12\\cosh x-\\tfrac14)$, which involves neither $\\sqrt5$ nor $\\varphi$.",
+  "RH.Plans.GoldenDigamma.imageSum_five_orbits": "The two harmonic orbits of the order-5 image sum have values $U\\pm V\\sqrt5$, and the image sum is $\\tfrac25$ times their sum.",
+  "RH.Plans.GoldenDigamma.trace_square_eq_two_add_harmonic": "For natural `n` and `k`, `4 * cos (π * k / n) ^ 2 = 2 + 2 * cos (2 * π * k / n)`.",
+  "RH.Plans.GoldenDigamma.ladder_s_three": "`2 + 2 * cos (2π * 1 / 3) = 1`.",
+  "RH.Plans.GoldenDigamma.ladder_s_four": "`2 + 2 * cos (2π * 1 / 4) = 2`.",
+  "RH.Plans.GoldenDigamma.ladder_s_six": "`2 + 2 * cos (2π * 1 / 6) = 3`.",
+  "RH.Plans.GoldenDigamma.ladder_s_five_one": "$2+2\\cos(2\\pi/5)=\\varphi^2$.",
+  "RH.Plans.GoldenDigamma.ladder_s_five_two": "$2+2\\cos(4\\pi/5)=\\varphi^{-2}$.",
+  "RH.Plans.GoldenDigamma.s_five_roots": "`(φ ^ 2) ^ 2 - 3 * φ ^ 2 + 1 = 0` and `((φ⁻¹) ^ 2) ^ 2 - 3 * (φ⁻¹) ^ 2 + 1 = 0`.",
+  "RH.Plans.GoldenDigamma.golden_iff_ladder_five": "In a commutative ring, $G^2+G-1=(G+2)^2-3(G+2)+1$.",
+  "RH.Plans.GoldenDigamma.goldE8_golden": "`goldE8 * goldE8 + goldE8 - 1 = 0`.",
+  "RH.Plans.GoldenDigamma.goldE8_trace": "`goldE8.trace = -4`.",
+  "RH.Plans.GoldenDigamma.gR_golden": "`gR * gR + gR - 1 = 0`.",
+  "RH.Plans.GoldenDigamma.gR_sq": "`gR * gR = 1 - gR`.",
+  "RH.Plans.GoldenDigamma.gR_trace": "`gR.trace = -4`.",
+  "RH.Plans.GoldenDigamma.resAB1": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `c * resA c - resB c / 2 = 1`.",
+  "RH.Plans.GoldenDigamma.resAB2": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `c * resB c - resA c / 2 + resB c / 2 = 0`.",
+  "RH.Plans.GoldenDigamma.resolvent_left": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `(c • 1 - (1/2) • gR) * resolvent c = 1`.",
+  "RH.Plans.GoldenDigamma.resolvent_trace": "`(resolvent c).trace = 8 * resA c - 4 * resB c`.",
+  "RH.Plans.GoldenDigamma.resolvent_right": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `resolvent c * (c • 1 - (1/2) • gR) = 1`.",
+  "RH.Plans.GoldenDigamma.imageSum_five_eq_resolvent_trace": "`imageSum 5 x = cosh (x/2) / 10 * (resolvent (cosh x)).trace`.",
+  "RH.Plans.GoldenDigamma.gR_harmonic_factor": "`(gR - (2 * cos (2π/5)) • 1) * (gR - (2 * cos (4π/5)) • 1) = 0`.",
+  "RH.Plans.GoldenDigamma.zeta5_primitive": "`IsPrimitiveRoot zeta5 5`.",
+  "RH.Plans.GoldenDigamma.zeta5_pow_five": "`zeta5 ^ 5 = 1`.",
+  "RH.Plans.GoldenDigamma.zeta5_geom": "`1 + zeta5 + zeta5 ^ 2 + zeta5 ^ 3 + zeta5 ^ 4 = 0`.",
+  "RH.Plans.GoldenDigamma.periods_sum": "`period1 + period2 = -1`.",
+  "RH.Plans.GoldenDigamma.periods_prod": "`period1 * period2 = -1`.",
+  "RH.Plans.GoldenDigamma.frobenius_two_swaps": "Squaring the exponent sends the first period to the second and the second to the first.",
+  "RH.Plans.GoldenDigamma.periods_eq_cos": "$\\zeta+\\zeta^4=2\\cos(2\\pi/5)$ and $\\zeta^2+\\zeta^3=2\\cos(4\\pi/5)$.",
+  "RH.Plans.GoldenDigamma.periods_golden": "The two periods equal $\\varphi^{-1}$ and $-\\varphi$.",
+  "RH.Plans.GoldenDigamma.sin_two_pi_div_five": "`sin (2π/5) = φ * sin (π/5)`.",
+  "RH.Plans.GoldenDigamma.sin_sq_pi_div_five": "`sin (π/5) ^ 2 = (5 - √5) / 8`.",
+  "RH.Plans.GoldenDigamma.sin_mul_sin_five": "`sin (π/5) * sin (2π/5) = √5 / 4`.",
+  "RH.Plans.GoldenDigamma.sin_pi_div_five_pos": "`0 < sin (π/5)`.",
+  "RH.Plans.GoldenDigamma.ellipticKernel_five": "The order-5 elliptic kernel equals $(\\cosh(3\\pi r/5)+\\varphi^{-1}\\cosh(\\pi r/5))/(5\\sin(\\pi/5)\\cosh\\pi r)$.",
+  "RH.Plans.GoldenDigamma.ellipticKernel_three": "The order-3 elliptic kernel is $2\\cosh(\\pi r/3)/(3\\sqrt3\\cosh\\pi r)$, with coefficients in $\\mathbb Q(\\sqrt3)$.",
+  "RH.Plans.GoldenDigamma.ellipticKernel_four": "The order-4 elliptic kernel is explicit with coefficients in $\\mathbb Q(\\sqrt2)$.",
+  "RH.Plans.GoldenDigamma.ellipticKernel_six": "The order-6 elliptic kernel is explicit with coefficients in $\\mathbb Q(\\sqrt3)$.",
+  "RH.Plans.GoldenDigamma.gauss_five_logsum_one": "`gaussLogSum 5 1` equals $-\\log\\sin(\\pi/5)-\\varphi\\log\\varphi$.",
+  "RH.Plans.GoldenDigamma.gauss_five_logsum_two": "`gaussLogSum 5 2` equals $-\\log\\sin(\\pi/5)+\\varphi^{-1}\\log\\varphi$.",
+  "RH.Plans.GoldenDigamma.gauss_five_coefficients_conjugate": "Minus the conjugate golden ratio equals the inverse golden ratio.",
+  "RH.Plans.GoldenDigamma.digamma_one_fifth_of_gauss": "If Gauss's digamma formula holds at 1/5, then $\\psi(1/5)=\\mathrm{gaussMain}(5,1)-\\log\\sin(\\pi/5)-\\varphi\\log\\varphi$.",
+  "RH.Plans.GoldenDigamma.digamma_two_fifths_of_gauss": "If `GaussDigamma 5 2` holds, then `Complex.digamma (2/5) = gaussMain 5 2 + (-log (sin (π/5)) + φ⁻¹ * log φ)`.",
+  "RH.Plans.GoldenDigamma.harmonics_rational_three_four_six": "`cos (2π/3)`, `cos (2π/4)` and `cos (2π/6)` are rational.",
+  "RH.Plans.GoldenDigamma.harmonic_irrational_five": "`Irrational (cos (2π/5))` and `Irrational (cos (4π/5))`.",
+  "RH.Plans.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far": "If `g` is a level-`x` window and `log x < t`, then `autocorr g t = 0`.",
+  "RH.Plans.Hammer.WeilCohnElkies.spectral_cos_far": "If `h` is a level-`x` window and `log x < t`, then `∫_{τ>0} cosTransform h τ ^ 2 * cos (τ t) = 0`.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_cos": "For a level-`x` window `g` and real `s`, `τ ↦ cosTransform g τ ^ 2 * cos (τ s)` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.weilForm_eq_Kx": "For a level-x window with zero pole moment, the Weil form equals $\\tfrac1\\pi\\int\\hat g^2K_x$.",
+  "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magic": "For `1 < x` and `M : WeilMagic x`, `RH.Thesis.Transfer.PFLevel x` holds.",
+  "RH.Plans.Hammer.WeilCohnElkies.spectral_density_far": "For a level-x window and an integrable density on frequencies above log x, the squared transform integrates to zero against the density's cosine transform.",
+  "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magicD": "For `1 < x` and `M : WeilMagicD x`, `RH.Thesis.Transfer.PFLevel x` holds.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_cossum": "For a level-`x` window `g` and finite cosine sum, `cosTransform g τ ^ 2 * ∑ c i * cos (τ * t i)` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.spectral_cossum_far": "If every `t i > log x` then `∫_{τ>0} cosTransform g τ ^ 2 * ∑ c i * cos (τ * t i) = 0` for a level-`x` window `g`.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_Kx": "For a level-`x` window `g`, `cosTransform g τ ^ 2 * Kx x τ` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magic2": "For `1 < x` and `C : WeilMagic2 x`, `RH.Thesis.Transfer.PFLevel x` holds, where `WeilMagic2 x` is a pair of far cosine sums with `(τ² + 1/4)² (Kx x τ + ∑ d j cos(τ s j)) ≥ 0`.",
+  "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2": "If `Nonempty (WeilMagic2 x)` for every real `x > 2`, then `RiemannHypothesis`.",
+  "RH.Plans.Hammer.WeilCohnElkies.poisson_denom_pos": "For `0 ≤ r < 1`, `0 < 1 - 2 * r * cos θ + r ^ 2`.",
+  "RH.Plans.Hammer.WeilCohnElkies.poissonK_pos": "For `0 ≤ r < 1`, `0 < poissonK r θ`.",
+  "RH.Plans.Hammer.WeilCohnElkies.poissonK_le": "For `0 ≤ r < 1`, `poissonK r θ ≤ (1 + r) / (1 - r)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.le_poissonK": "For `0 ≤ r < 1`, `(1 - r) / (1 + r) ≤ poissonK r θ`.",
+  "RH.Plans.Hammer.WeilCohnElkies.hasSum_tower": "For $0\\le r<1$, $\\sum_{k\\ge1}r^k\\cos(k\\theta)=(P_r(\\theta)-1)/2$.",
+  "RH.Plans.Hammer.WeilCohnElkies.vonMangoldt_eq_double_sum": "For `1 ≤ n ≤ M`, `Λ n` equals the sum over primes `p ≤ M` and `k ≤ M` with `p ^ k = n` of `log p`.",
+  "RH.Plans.Hammer.WeilCohnElkies.vonMangoldt_regroup": "$\\sum_{n\\le M}\\Lambda(n)F(n)=\\sum_{p\\le M}\\sum_k[p^k\\le M]\\log p\\,F(p^k)$.",
+  "RH.Plans.Hammer.WeilCohnElkies.sqrt_pow_eq'": "For `x ≥ 0`, `√(x ^ k) = √x ^ k`.",
+  "RH.Plans.Hammer.WeilCohnElkies.combRead_far": "For `1 < x`, a level-`x` window `g` and `⌊x⌋ < n`, `combRead g n = 0`.",
+  "RH.Plans.Hammer.WeilCohnElkies.tower_integral": "For one prime p, the integrated tower of local factors equals $-2$ times the sum over visible powers $p^k\\le\\lfloor x\\rfloor$ of $\\log p$ times what the comb reads at $p^k$.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_tower": "For a level-`x` window `g` and prime `p`, `cosTransform g τ ^ 2 * (log p * (1 - poissonK (1/√p) (τ log p)))` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.integral_sq_Ex": "For a level-x window with $x>1$, the integral of $\\hat g^2E_x$ equals the integral of $\\hat g^2K_x$.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_Ex": "For a level-`x` window `g`, `cosTransform g τ ^ 2 * Ex x τ` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magicE": "For `1 < x` and `C : WeilMagicE x`, `RH.Thesis.Transfer.PFLevel x` holds, where `WeilMagicE x` is a pair of far cosine sums lifting the Euler-completed kernel `Ex` to nonnegative.",
+  "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE": "If Euler-completed magic certificates exist at every level above 2, then RH holds.",
+  "RH.Plans.Hammer.WeilCohnElkies.Ex_zero": "At τ=0 the Euler-completed kernel equals $k(0)-\\sum_{p\\le x}2\\log p/(\\sqrt p-1)$.",
+  "RH.Plans.Hammer.WeilCohnElkies.Ex_zero_tendsto_atBot": "`Filter.Tendsto (fun N : ℕ => Ex N 0) Filter.atTop Filter.atBot`.",
+  "RH.Plans.Hammer.WeilCohnElkies.spectral_density_set": "For a level-x window and integrable density on a set S, the squared transform against the density's cosine transform is integrable and integrates to $\\pi\\int_S\\rho A_g$.",
+  "RH.Plans.Hammer.WeilCohnElkies.photon_reads_pole": "For a level-x window and $L\\ge\\log x$, the photon kernel integrates against the squared transform to $\\pi\\cdot$poleMoment squared.",
+  "RH.Plans.Hammer.WeilCohnElkies.pfLevel_of_magicP": "For `1 < x` and `C : WeilMagicP x`, `RH.Thesis.Transfer.PFLevel x` holds, where `WeilMagicP x` is a far cosine sum plus a constant multiple of the photon kernel lifting `Ex` to nonnegative.",
+  "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP": "If `Nonempty (WeilMagicP x)` for every real `x > 2`, then `RiemannHypothesis`.",
+  "RH.Plans.Hammer.WeilCohnElkies.photonK_zero": "For `L ≥ 0`, `photonK L 0 = 4 * sinh (L / 2)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.chebyshev_slice": "For x>1, $K_x(0)+2\\Pi_{\\log x}(0)=k(0)-2(\\sum_{n\\le x}\\Lambda(n)/\\sqrt n-2(\\sqrt x-1/\\sqrt x))$.",
+  "RH.Plans.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon": "For every level-x window, the Weil form equals $\\tfrac1\\pi\\int\\hat g^2(K_x+2\\Pi_{\\log x})$.",
+  "RH.Plans.Hammer.WeilCohnElkies.fullLevel_of_domination": "If the full kernel dominates (1-ε) times a kernel whose form is nonnegative on level-x windows, up to far cosine terms, then the full Weil form is nonnegative at level x.",
+  "RH.Plans.Hammer.WeilCohnElkies.isWindow_comp_mul": "If `g` is a level-`y` window, `lam > 0` and `log y ≤ lam * log x`, then `w ↦ g (lam * w)` is a level-`x` window.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_sq_full": "For a level-`x` window `g`, `cosTransform g τ ^ 2 * (Kx x τ + 2 * photonK (log x) τ)` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.fullLevel_succ_of_domination": "Full positivity at level n plus one domination of the stretched level-n kernel by the level-(n+1) kernel, up to far cosine terms, gives full positivity at level n+1.",
+  "RH.Plans.Hammer.WeilCohnElkies.abs_photonK_le": "For `L ≥ 0`, `|photonK L τ| ≤ 4 * sinh (L / 2)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.abs_primeSumK_le": "The absolute value of `∑_{n ≤ ⌊x⌋} Λ n / √n * cos (τ log n)` is at most `∑_{n ≤ ⌊x⌋} Λ n / √n`.",
+  "RH.Plans.Hammer.WeilCohnElkies.step_domination_eventually": "For $n\\ge2$ and $0<\\varepsilon\\le1$, the stretched level-n kernel is dominated by the level-(n+1) kernel for all sufficiently large τ.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrable_window_cos": "For a level-`x` window `g` and real `τ`, `w ↦ g w * cos (τ * w)` is integrable.",
+  "RH.Plans.Hammer.WeilCohnElkies.cosTransform_add_win": "For level-`x` windows `f` and `g`, `cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`.",
+  "RH.Plans.Hammer.WeilCohnElkies.cosTransform_smul": "`cosTransform (c • f) τ = c * cosTransform f τ`.",
+  "RH.Plans.Hammer.WeilCohnElkies.integrableOn_pair": "For `1 < x` and level-`x` windows `f` and `h`, `τ ↦ cosTransform f τ * cosTransform h τ * ρ x τ` is integrable on `(0, ∞)`.",
+  "RH.Plans.Hammer.WeilCohnElkies.hodgeRealisation_of_density": "If `ρ x τ ≥ 0` for `x > 1` and `τ > 0`, each `cosTransform g τ ^ 2 * ρ x τ` is integrable on level-`x` windows, and on photon-free windows `weilForm x g = (1/π) ∫ cosTransform g τ ^ 2 * ρ x τ`, then `Nonempty HodgeRealisation`.",
+  "RH.Plans.Hammer.WeilCohnElkies.weilForm_eq_liftP": "On a photon-free level-x window, the Weil form equals $\\tfrac1\\pi\\int\\hat g^2$ times the lift of the `WeilMagicP` certificate.",
+  "RH.Plans.Hammer.WeilCohnElkies.hodgeRealisation_of_magicP": "If `Nonempty (WeilMagicP x)` for every real `x > 1`, then `Nonempty RH.HodgeRealisation.HodgeRealisation`.",
+  "RH.Plans.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge": "If `Nonempty (WeilMagicP x)` for every real `x > 1`, then `RiemannHypothesis`.",
+  "RH.GoldenFold.golden_fold_hyps_of_nonneg": "If `0 ≤ weilForm x g` for all `x > 1` and level-`x` windows `g`, then there are `A : ℝ → (ℝ → ℝ) → ℝ` and `K : ℝ → ℝ → ℝ` with `‖K x v‖ ≤ φ⁻¹ * ‖v‖` and `weilForm x g = ‖A x g‖^2 - ‖K x (A x g)‖^2`, namely `A = √weilForm` and `K = 0`; so these nonlinear golden-fold hypotheses follow from Weil positivity on windows and `φ` plays no role.",
+  "RH.GoldenFold.zeta_ne_zero_of_linearGoldenFold": "For any `F : LinearGoldenFold Hp Hm` (linear `A x`, linear `K x` with `‖K x v‖ ≤ φ⁻¹ ‖v‖` for `x > 1`, and `weilForm x g = ‖A x g‖^2 - ‖K x (A x g)‖^2` on level-`x` windows), `riemannZeta s ≠ 0` for every `s` with `1/2 < s.re`.",
+  "RH.GoldenDigamma.sqrt5_sq": "`(√5 : ℝ) ^ 2 = 5`.",
+  "RH.GoldenDigamma.cos_two_pi_div_five": "`Real.cos (2 * π / 5) = (√5 - 1) / 4`.",
+  "RH.GoldenDigamma.cos_four_pi_div_five": "`Real.cos (4 * π / 5) = -((1 + √5) / 4)`.",
+  "RH.GoldenDigamma.cos_two_pi_div_five_phi": "`Real.cos (2 * π / 5) = φ⁻¹ / 2`.",
+  "RH.GoldenDigamma.cos_four_pi_div_five_phi": "`Real.cos (4 * π / 5) = -(φ / 2)`.",
+  "RH.GoldenDigamma.imageSum_three": "The order-3 image sum is an explicit sum over the rational harmonics $\\cos(2\\pi k/3)=-1/2$.",
+  "RH.GoldenDigamma.imageSum_four": "The order-4 image sum is an explicit sum over the rational harmonics 0, -1, 0.",
+  "RH.GoldenDigamma.imageSum_six": "The order-6 image sum is an explicit sum over the rational harmonics 1/2, -1/2, -1, -1/2, 1/2.",
+  "RH.GoldenDigamma.imageSum_five": "The order-5 image sum is an explicit sum over the golden harmonics $\\varphi^{-1}/2$ (twice) and $-\\varphi/2$ (twice).",
+  "RH.GoldenDigamma.phi_inv_eq": "`φ⁻¹ = φ - 1`.",
+  "RH.GoldenDigamma.phi_eq_sqrt": "`φ = (1 + √5) / 2`.",
+  "RH.GoldenDigamma.harmonic_denominator": "$(c-\\varphi^{-1}/2)(c+\\varphi/2)=c^2+c/2-1/4$.",
+  "RH.GoldenDigamma.D_pos": "For `c ≥ 1`, `0 < c ^ 2 + c / 2 - 1 / 4`.",
+  "RH.GoldenDigamma.sub_alpha_ne": "For `c ≥ 1`, `c - φ⁻¹ / 2 ≠ 0`.",
+  "RH.GoldenDigamma.sub_beta_ne": "For `c ≥ 1`, `c - (-(φ / 2)) ≠ 0`.",
+  "RH.GoldenDigamma.harmonic_golden_pair": "For $c\\ge1$, $1/(c-\\varphi^{-1}/2)=u+v\\sqrt5$ and $1/(c+\\varphi/2)=u-v\\sqrt5$ with $u=(c+1/4)/D$, $v=1/(4D)$.",
+  "RH.GoldenDigamma.imageSum_five_rational": "The order-5 image sum equals $\\tfrac45\\cosh(x/2)(\\cosh x+\\tfrac14)/(\\cosh^2x+\\tfrac12\\cosh x-\\tfrac14)$, which involves neither $\\sqrt5$ nor $\\varphi$.",
+  "RH.GoldenDigamma.imageSum_five_orbits": "The two harmonic orbits of the order-5 image sum have values $U\\pm V\\sqrt5$, and the image sum is $\\tfrac25$ times their sum.",
+  "RH.GoldenDigamma.trace_square_eq_two_add_harmonic": "For natural `n` and `k`, `4 * cos (π * k / n) ^ 2 = 2 + 2 * cos (2 * π * k / n)`.",
+  "RH.GoldenDigamma.ladder_s_three": "`2 + 2 * cos (2π * 1 / 3) = 1`.",
+  "RH.GoldenDigamma.ladder_s_four": "`2 + 2 * cos (2π * 1 / 4) = 2`.",
+  "RH.GoldenDigamma.ladder_s_six": "`2 + 2 * cos (2π * 1 / 6) = 3`.",
+  "RH.GoldenDigamma.ladder_s_five_one": "$2+2\\cos(2\\pi/5)=\\varphi^2$.",
+  "RH.GoldenDigamma.ladder_s_five_two": "$2+2\\cos(4\\pi/5)=\\varphi^{-2}$.",
+  "RH.GoldenDigamma.s_five_roots": "`(φ ^ 2) ^ 2 - 3 * φ ^ 2 + 1 = 0` and `((φ⁻¹) ^ 2) ^ 2 - 3 * (φ⁻¹) ^ 2 + 1 = 0`.",
+  "RH.GoldenDigamma.golden_iff_ladder_five": "In a commutative ring, $G^2+G-1=(G+2)^2-3(G+2)+1$.",
+  "RH.GoldenDigamma.goldE8_golden": "`goldE8 * goldE8 + goldE8 - 1 = 0`.",
+  "RH.GoldenDigamma.goldE8_trace": "`goldE8.trace = -4`.",
+  "RH.GoldenDigamma.gR_golden": "`gR * gR + gR - 1 = 0`.",
+  "RH.GoldenDigamma.gR_sq": "`gR * gR = 1 - gR`.",
+  "RH.GoldenDigamma.gR_trace": "`gR.trace = -4`.",
+  "RH.GoldenDigamma.resAB1": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `c * resA c - resB c / 2 = 1`.",
+  "RH.GoldenDigamma.resAB2": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `c * resB c - resA c / 2 + resB c / 2 = 0`.",
+  "RH.GoldenDigamma.resolvent_left": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `(c • 1 - (1/2) • gR) * resolvent c = 1`.",
+  "RH.GoldenDigamma.resolvent_trace": "`(resolvent c).trace = 8 * resA c - 4 * resB c`.",
+  "RH.GoldenDigamma.resolvent_right": "If `c ^ 2 + c / 2 - 1 / 4 ≠ 0` then `resolvent c * (c • 1 - (1/2) • gR) = 1`.",
+  "RH.GoldenDigamma.imageSum_five_eq_resolvent_trace": "`imageSum 5 x = cosh (x/2) / 10 * (resolvent (cosh x)).trace`.",
+  "RH.GoldenDigamma.gR_harmonic_factor": "`(gR - (2 * cos (2π/5)) • 1) * (gR - (2 * cos (4π/5)) • 1) = 0`.",
+  "RH.GoldenDigamma.zeta5_primitive": "`IsPrimitiveRoot zeta5 5`.",
+  "RH.GoldenDigamma.zeta5_pow_five": "`zeta5 ^ 5 = 1`.",
+  "RH.GoldenDigamma.zeta5_geom": "`1 + zeta5 + zeta5 ^ 2 + zeta5 ^ 3 + zeta5 ^ 4 = 0`.",
+  "RH.GoldenDigamma.periods_sum": "`period1 + period2 = -1`.",
+  "RH.GoldenDigamma.periods_prod": "`period1 * period2 = -1`.",
+  "RH.GoldenDigamma.frobenius_two_swaps": "Squaring the exponent sends the first period to the second and the second to the first.",
+  "RH.GoldenDigamma.periods_eq_cos": "$\\zeta+\\zeta^4=2\\cos(2\\pi/5)$ and $\\zeta^2+\\zeta^3=2\\cos(4\\pi/5)$.",
+  "RH.GoldenDigamma.periods_golden": "The two periods equal $\\varphi^{-1}$ and $-\\varphi$.",
+  "RH.GoldenDigamma.sin_two_pi_div_five": "`sin (2π/5) = φ * sin (π/5)`.",
+  "RH.GoldenDigamma.sin_sq_pi_div_five": "`sin (π/5) ^ 2 = (5 - √5) / 8`.",
+  "RH.GoldenDigamma.sin_mul_sin_five": "`sin (π/5) * sin (2π/5) = √5 / 4`.",
+  "RH.GoldenDigamma.sin_pi_div_five_pos": "`0 < sin (π/5)`.",
+  "RH.GoldenDigamma.ellipticKernel_five": "The order-5 elliptic kernel equals $(\\cosh(3\\pi r/5)+\\varphi^{-1}\\cosh(\\pi r/5))/(5\\sin(\\pi/5)\\cosh\\pi r)$.",
+  "RH.GoldenDigamma.ellipticKernel_three": "The order-3 elliptic kernel is $2\\cosh(\\pi r/3)/(3\\sqrt3\\cosh\\pi r)$, with coefficients in $\\mathbb Q(\\sqrt3)$.",
+  "RH.GoldenDigamma.ellipticKernel_four": "The order-4 elliptic kernel is explicit with coefficients in $\\mathbb Q(\\sqrt2)$.",
+  "RH.GoldenDigamma.ellipticKernel_six": "The order-6 elliptic kernel is explicit with coefficients in $\\mathbb Q(\\sqrt3)$.",
+  "RH.GoldenDigamma.gauss_five_logsum_one": "`gaussLogSum 5 1` equals $-\\log\\sin(\\pi/5)-\\varphi\\log\\varphi$.",
+  "RH.GoldenDigamma.gauss_five_logsum_two": "`gaussLogSum 5 2` equals $-\\log\\sin(\\pi/5)+\\varphi^{-1}\\log\\varphi$.",
+  "RH.GoldenDigamma.gauss_five_coefficients_conjugate": "Minus the conjugate golden ratio equals the inverse golden ratio.",
+  "RH.GoldenDigamma.digamma_one_fifth_of_gauss": "If Gauss's digamma formula holds at 1/5, then $\\psi(1/5)=\\mathrm{gaussMain}(5,1)-\\log\\sin(\\pi/5)-\\varphi\\log\\varphi$.",
+  "RH.GoldenDigamma.digamma_two_fifths_of_gauss": "If `GaussDigamma 5 2` holds, then `Complex.digamma (2/5) = gaussMain 5 2 + (-log (sin (π/5)) + φ⁻¹ * log φ)`.",
+  "RH.GoldenDigamma.harmonics_rational_three_four_six": "`cos (2π/3)`, `cos (2π/4)` and `cos (2π/6)` are rational.",
+  "RH.GoldenDigamma.harmonic_irrational_five": "`Irrational (cos (2π/5))` and `Irrational (cos (4π/5))`.",
+  "RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far": "If `g` is a level-`x` window and `log x < t`, then `autocorr g t = 0`.",
+  "RH.Hammer.WeilCohnElkies.spectral_cos_far": "If `h` is a level-`x` window and `log x < t`, then `∫_{τ>0} cosTransform h τ ^ 2 * cos (τ t) = 0`.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_sq_cos": "For a level-`x` window `g` and real `s`, `τ ↦ cosTransform g τ ^ 2 * cos (τ s)` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.weilForm_eq_Kx": "For a level-x window with zero pole moment, the Weil form equals $\\tfrac1\\pi\\int\\hat g^2K_x$.",
+  "RH.Hammer.WeilCohnElkies.pfLevel_of_magic": "For `1 < x` and `M : WeilMagic x`, `RH.Thesis.Transfer.PFLevel x` holds.",
+  "RH.Hammer.WeilCohnElkies.spectral_density_far": "For a level-x window and an integrable density on frequencies above log x, the squared transform integrates to zero against the density's cosine transform.",
+  "RH.Hammer.WeilCohnElkies.pfLevel_of_magicD": "For `1 < x` and `M : WeilMagicD x`, `RH.Thesis.Transfer.PFLevel x` holds.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_sq_cossum": "For a level-`x` window `g` and finite cosine sum, `cosTransform g τ ^ 2 * ∑ c i * cos (τ * t i)` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.spectral_cossum_far": "If every `t i > log x` then `∫_{τ>0} cosTransform g τ ^ 2 * ∑ c i * cos (τ * t i) = 0` for a level-`x` window `g`.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_sq_Kx": "For a level-`x` window `g`, `cosTransform g τ ^ 2 * Kx x τ` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.pfLevel_of_magic2": "For `1 < x` and `C : WeilMagic2 x`, `RH.Thesis.Transfer.PFLevel x` holds, where `WeilMagic2 x` is a pair of far cosine sums with `(τ² + 1/4)² (Kx x τ + ∑ d j cos(τ s j)) ≥ 0`.",
+  "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2": "If `Nonempty (WeilMagic2 x)` for every real `x > 2`, then `RiemannHypothesis`.",
+  "RH.Hammer.WeilCohnElkies.poisson_denom_pos": "For `0 ≤ r < 1`, `0 < 1 - 2 * r * cos θ + r ^ 2`.",
+  "RH.Hammer.WeilCohnElkies.poissonK_pos": "For `0 ≤ r < 1`, `0 < poissonK r θ`.",
+  "RH.Hammer.WeilCohnElkies.poissonK_le": "For `0 ≤ r < 1`, `poissonK r θ ≤ (1 + r) / (1 - r)`.",
+  "RH.Hammer.WeilCohnElkies.le_poissonK": "For `0 ≤ r < 1`, `(1 - r) / (1 + r) ≤ poissonK r θ`.",
+  "RH.Hammer.WeilCohnElkies.hasSum_tower": "For $0\\le r<1$, $\\sum_{k\\ge1}r^k\\cos(k\\theta)=(P_r(\\theta)-1)/2$.",
+  "RH.Hammer.WeilCohnElkies.vonMangoldt_eq_double_sum": "For `1 ≤ n ≤ M`, `Λ n` equals the sum over primes `p ≤ M` and `k ≤ M` with `p ^ k = n` of `log p`.",
+  "RH.Hammer.WeilCohnElkies.vonMangoldt_regroup": "$\\sum_{n\\le M}\\Lambda(n)F(n)=\\sum_{p\\le M}\\sum_k[p^k\\le M]\\log p\\,F(p^k)$.",
+  "RH.Hammer.WeilCohnElkies.sqrt_pow_eq'": "For `x ≥ 0`, `√(x ^ k) = √x ^ k`.",
+  "RH.Hammer.WeilCohnElkies.combRead_far": "For `1 < x`, a level-`x` window `g` and `⌊x⌋ < n`, `combRead g n = 0`.",
+  "RH.Hammer.WeilCohnElkies.tower_integral": "For one prime p, the integrated tower of local factors equals $-2$ times the sum over visible powers $p^k\\le\\lfloor x\\rfloor$ of $\\log p$ times what the comb reads at $p^k$.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_sq_tower": "For a level-`x` window `g` and prime `p`, `cosTransform g τ ^ 2 * (log p * (1 - poissonK (1/√p) (τ log p)))` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.integral_sq_Ex": "For a level-x window with $x>1$, the integral of $\\hat g^2E_x$ equals the integral of $\\hat g^2K_x$.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_sq_Ex": "For a level-`x` window `g`, `cosTransform g τ ^ 2 * Ex x τ` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.pfLevel_of_magicE": "For `1 < x` and `C : WeilMagicE x`, `RH.Thesis.Transfer.PFLevel x` holds, where `WeilMagicE x` is a pair of far cosine sums lifting the Euler-completed kernel `Ex` to nonnegative.",
+  "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE": "If Euler-completed magic certificates exist at every level above 2, then RH holds.",
+  "RH.Hammer.WeilCohnElkies.Ex_zero": "At τ=0 the Euler-completed kernel equals $k(0)-\\sum_{p\\le x}2\\log p/(\\sqrt p-1)$.",
+  "RH.Hammer.WeilCohnElkies.Ex_zero_tendsto_atBot": "`Filter.Tendsto (fun N : ℕ => Ex N 0) Filter.atTop Filter.atBot`.",
+  "RH.Hammer.WeilCohnElkies.spectral_density_set": "For a level-x window and integrable density on a set S, the squared transform against the density's cosine transform is integrable and integrates to $\\pi\\int_S\\rho A_g$.",
+  "RH.Hammer.WeilCohnElkies.photon_reads_pole": "For a level-x window and $L\\ge\\log x$, the photon kernel integrates against the squared transform to $\\pi\\cdot$poleMoment squared.",
+  "RH.Hammer.WeilCohnElkies.pfLevel_of_magicP": "For `1 < x` and `C : WeilMagicP x`, `RH.Thesis.Transfer.PFLevel x` holds, where `WeilMagicP x` is a far cosine sum plus a constant multiple of the photon kernel lifting `Ex` to nonnegative.",
+  "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP": "If `Nonempty (WeilMagicP x)` for every real `x > 2`, then `RiemannHypothesis`.",
+  "RH.Hammer.WeilCohnElkies.photonK_zero": "For `L ≥ 0`, `photonK L 0 = 4 * sinh (L / 2)`.",
+  "RH.Hammer.WeilCohnElkies.chebyshev_slice": "For x>1, $K_x(0)+2\\Pi_{\\log x}(0)=k(0)-2(\\sum_{n\\le x}\\Lambda(n)/\\sqrt n-2(\\sqrt x-1/\\sqrt x))$.",
+  "RH.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon": "For every level-x window, the Weil form equals $\\tfrac1\\pi\\int\\hat g^2(K_x+2\\Pi_{\\log x})$.",
+  "RH.Hammer.WeilCohnElkies.fullLevel_of_domination": "If the full kernel dominates (1-ε) times a kernel whose form is nonnegative on level-x windows, up to far cosine terms, then the full Weil form is nonnegative at level x.",
+  "RH.Hammer.WeilCohnElkies.isWindow_comp_mul": "If `g` is a level-`y` window, `lam > 0` and `log y ≤ lam * log x`, then `w ↦ g (lam * w)` is a level-`x` window.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_sq_full": "For a level-`x` window `g`, `cosTransform g τ ^ 2 * (Kx x τ + 2 * photonK (log x) τ)` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.fullLevel_succ_of_domination": "Full positivity at level n plus one domination of the stretched level-n kernel by the level-(n+1) kernel, up to far cosine terms, gives full positivity at level n+1.",
+  "RH.Hammer.WeilCohnElkies.abs_photonK_le": "For `L ≥ 0`, `|photonK L τ| ≤ 4 * sinh (L / 2)`.",
+  "RH.Hammer.WeilCohnElkies.abs_primeSumK_le": "The absolute value of `∑_{n ≤ ⌊x⌋} Λ n / √n * cos (τ log n)` is at most `∑_{n ≤ ⌊x⌋} Λ n / √n`.",
+  "RH.Hammer.WeilCohnElkies.step_domination_eventually": "For $n\\ge2$ and $0<\\varepsilon\\le1$, the stretched level-n kernel is dominated by the level-(n+1) kernel for all sufficiently large τ.",
+  "RH.Hammer.WeilCohnElkies.integrable_window_cos": "For a level-`x` window `g` and real `τ`, `w ↦ g w * cos (τ * w)` is integrable.",
+  "RH.Hammer.WeilCohnElkies.cosTransform_add_win": "For level-`x` windows `f` and `g`, `cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`.",
+  "RH.Hammer.WeilCohnElkies.cosTransform_smul": "`cosTransform (c • f) τ = c * cosTransform f τ`.",
+  "RH.Hammer.WeilCohnElkies.integrableOn_pair": "For `1 < x` and level-`x` windows `f` and `h`, `τ ↦ cosTransform f τ * cosTransform h τ * ρ x τ` is integrable on `(0, ∞)`.",
+  "RH.Hammer.WeilCohnElkies.hodgeRealisation_of_density": "If `ρ x τ ≥ 0` for `x > 1` and `τ > 0`, each `cosTransform g τ ^ 2 * ρ x τ` is integrable on level-`x` windows, and on photon-free windows `weilForm x g = (1/π) ∫ cosTransform g τ ^ 2 * ρ x τ`, then `Nonempty HodgeRealisation`.",
+  "RH.Hammer.WeilCohnElkies.weilForm_eq_liftP": "On a photon-free level-x window, the Weil form equals $\\tfrac1\\pi\\int\\hat g^2$ times the lift of the `WeilMagicP` certificate.",
+  "RH.Hammer.WeilCohnElkies.hodgeRealisation_of_magicP": "If `Nonempty (WeilMagicP x)` for every real `x > 1`, then `Nonempty RH.HodgeRealisation.HodgeRealisation`.",
+  "RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge": "If `Nonempty (WeilMagicP x)` for every real `x > 1`, then `RiemannHypothesis`."
+ },
+ "imported_nodes": {}
+}
