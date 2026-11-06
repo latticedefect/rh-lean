@@ -91,3 +91,7 @@ the level-3 Eichler level in the 167 algebra in the supersingular model of `gen_
 `formC_pull`: along a fibre map of index `ψ` the `J` part of `c J − Lap` scales by `ψ²`, the `Lap` part by `ψ`; so the
 level-`167·N` form is `(1/ψ) J − Lap` (`toCascadeLevelC`) and the map is `ψ^{−1/2}·pull`. `map167_501`: isometry, photon,
 Fricke, `T₂`. Next: `N = 5, 7, …` (each `T₂`-compatible since `2 ∤ N`), the maps `167·N → 167·NM`, and `e_comp`.
+Part 6 (same day; Tom: "Yes, 167·5"): the tower convention, form `ψ⁻² J − ψ⁻¹ Lap`, photon `m_N`, map = plain pullback
+(rational, composable: indices multiply), `CascadeLevel.scaleForm`, `towerLevel`, the generic `towerLevel_transition`
+(integer hypotheses only). `gen_167N.sage N` generalises `gen_501.sage` (over GF(167⁸)); `l167x5.json`: level `167·5`,
+84 classes, charpoly = Sage's `BrandtModule(167, 5)`. `map167_835`, and `map167_501T` (167·3 in the tower convention).

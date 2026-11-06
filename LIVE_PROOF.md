@@ -4404,3 +4404,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   **`map167_501`**: `e = ½ · pull` along `(E, C) ↦ E` is an isometry from FillM8's level 167 to `N501`, photon to photon,
   Fricke- and `T₂`-equivariant. Open: `N = 5, 7, …`, maps `167·N → 167·NM` and `e_comp`, a directed `CascadeBridge`
   family, the photon norm against the sealed `level167` (`first_eq`), and `U`.
+- PROVED (2026-11-06, `fill/FillM8.lean` Part 6, pure trio; Tom: "Yes, 167·5"): **the rung `167·5` and the tower
+  convention.** Every rung `167·N` (index `ψ` over 167) carries `ψ⁻² J − ψ⁻¹ Lap` with photon `m_N` (norm `83²` at every
+  rung) and every map is the plain pullback (rational; composes because the indices multiply). `CascadeLevel.scaleForm`,
+  `towerLevel`, `towerLevel_transition` (generic, from kernel-decided integer facts). `gen_167N.sage` + `l167x5.json`:
+  84 classes `(E, C₅)`, charpoly = Sage `BrandtModule(167, 5)` (level 167's spectrum twice as old forms, photon once).
+  `good835`, `fib835` (`6·m`), `hecke835`, `fr835`; **`map167_835`**, and `map167_501T`. Open: the maps `167·N → 167·NM`
+  (needs level `167·15`, both degeneracy maps) and `e_comp`, the directed `CascadeBridge` family, `first_eq`, and `U`.
