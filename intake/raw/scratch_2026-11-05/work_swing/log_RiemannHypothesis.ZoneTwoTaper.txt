@@ -1,0 +1,51 @@
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean:306:56: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean:546:19: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean:546:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean:932:40: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean:1246:46: warning: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZoneTwoTaper.lean:1712:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'RiemannHypothesis.ZoneTwoTaper.weilForm_neg_of_annihilated_near_of_dominated_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.cgCoeff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.norm_mellinWindow_taperWindow_le_farSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.drift_le_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.norm_mellinWindow_taperWindow_pow_le_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.far_key_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.far_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.farConst_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.tendsto_farConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.neg_zeroTransform_taperWindow_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.eventually_taper_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.ZoneTwoTaper.exists_window_weilForm_neg_taper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

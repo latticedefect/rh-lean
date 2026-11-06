@@ -1,0 +1,144 @@
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:112:16: warning: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hD, hzball]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:198:16: warning: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hD, hzball]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:247:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:404:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:605:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:607:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:797:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:799:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:812:4: warning: `DifferentiableOn.finset_prod` has been deprecated: Use `DifferentiableOn.finsetProd` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:900:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:902:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:956:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1037:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1039:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1120:4: warning: `DifferentiableOn.finset_prod` has been deprecated: Use `DifferentiableOn.finsetProd` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1187:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1223:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1218:42: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1327:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1374:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1599:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1663:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1891:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:1908:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2108:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2241:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2460:40: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2529:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2568:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2821:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/Hadamard.lean:2954:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead

@@ -1,0 +1,185 @@
+import Theorems.Thm_RH_BerryKeating_hasDerivAt_dilate
+import Theorems.Thm_RH_BerryKeating_bk_skew
+import Theorems.Thm_RH_BerryKeating_mellin_dilate
+import Theorems.Thm_RH_BerryKeating_norm_exp_eigen
+import Theorems.Thm_RH_BerryKeating_eigen_unitary_iff
+import Theorems.Thm_RH_BerryKeating_mellin_gaussian
+import Theorems.Thm_RH_BerryKeating_mellin_xi
+import Theorems.Thm_RH_BerryKeating_tsum_mellin_xi_periodized
+import Theorems.Thm_RH_BerryKeating_bk_area
+import Theorems.Thm_RH_BerryKeating_bk_count
+import Theorems.Thm_RH_BerryKeating_bk_density
+import Theorems.Thm_RH_BerryKeating_Operator_eigenvalue_real_of_isSelfAdjoint
+import Theorems.Thm_RH_BerryKeating_Operator_riemannHypothesis_of_berryKeating
+import Theorems.Thm_RH_BerryKeating_Theta_periodized_eq
+import Theorems.Thm_RH_BerryKeating_Theta_hasSum_xi_periodized
+import Theorems.Thm_RH_BerryKeating_Theta_hasMellin_strip
+import Theorems.Thm_RH_BerryKeating_Theta_hasMellin_thetaReg
+import Theorems.Thm_RH_BerryKeating_Theta_hasMellin_periodized
+import Theorems.Thm_RH_BerryKeating_Theta_hasMellin_periodizedReg
+import Theorems.Thm_RH_BerryKeating_Theta_completedRiemannZeta_eq_mellin_periodizedReg
+import Theorems.Thm_RH_BerryKeating_Theta_riemannZeta_eq_zero_iff_mellin_periodizedReg
+import Theorems.Thm_RH_BerryKeating_Plancherel_throat_spectral_exp
+import Theorems.Thm_RH_BerryKeating_Plancherel_throat_spectral
+import Theorems.Thm_RH_BerryKeating_Plancherel_integral_specM_sq
+import Theorems.Thm_RH_BerryKeating_Plancherel_throat_spectral_gammaR
+import Theorems.Thm_RH_BerryKeating_Plancherel_throat_spectral_gamma
+import Theorems.Thm_RH_BerryKeating_Plancherel_fourier_psi_eq_specM
+import Theorems.Thm_RH_BerryKeating_Plancherel_norm_Gamma_le
+import Theorems.Thm_RH_BerryKeating_Plancherel_psi_parseval
+import Theorems.Thm_RH_BerryKeating_Plancherel_throat_halfLine
+import Theorems.Thm_RH_BerryKeating_Density_re_digamma_sub_half_log_le
+import Theorems.Thm_RH_BerryKeating_Density_re_digamma_sub_log_le
+import Theorems.Thm_RH_BerryKeating_Density_tendsto_re_digamma_sub_log
+import Theorems.Thm_RH_BerryKeating_Density_archKernel_sub_log_le
+import Theorems.Thm_RH_BerryKeating_Density_archKernel_sub_log_tendsto
+import Theorems.Thm_RH_BerryKeating_Density_archKernel_div_sub_bk_tendsto
+import Theorems.Thm_RH_BerryKeating_Density_archKernel_div_sub_deriv_bkCount_tendsto
+import Theorems.Thm_RH_BerryKeating_Boundary_fricke_fricke
+import Theorems.Thm_RH_BerryKeating_Boundary_fricke_pairing
+import Theorems.Thm_RH_BerryKeating_Boundary_fricke_dilate
+import Theorems.Thm_RH_BerryKeating_Boundary_bk_fricke
+import Theorems.Thm_RH_BerryKeating_Boundary_bk_swaps_sectors
+import Theorems.Thm_RH_BerryKeating_Boundary_dirichlet_of_isOdd
+import Theorems.Thm_RH_BerryKeating_Boundary_neumann_of_isEven
+import Theorems.Thm_RH_BerryKeating_Boundary_halfLine_adjoint_eigen_plus
+import Theorems.Thm_RH_BerryKeating_Boundary_halfLine_ker_plus
+import Theorems.Thm_RH_BerryKeating_Boundary_halfLine_ker_minus
+import Theorems.Thm_RH_BerryKeating_Boundary_halfLine_adjoint_not_isSelfAdjoint
+import Theorems.Thm_RH_BerryKeating_Boundary_fullLine_ker_plus
+import Theorems.Thm_RH_BerryKeating_Boundary_fullLine_ker_minus
+import Theorems.Thm_RH_BerryKeating_Modular_dist_iy_dilate
+import Theorems.Thm_RH_BerryKeating_Modular_diagMat_isometry
+import Theorems.Thm_RH_BerryKeating_Modular_dilation_is_geodesic_translation
+import Theorems.Thm_RH_BerryKeating_Modular_S_smul_axisPt
+import Theorems.Thm_RH_BerryKeating_Modular_Sr_conj_diagMat
+import Theorems.Thm_RH_BerryKeating_Modular_fricke_dictionary
+import Theorems.Thm_RH_BerryKeating_Modular_fricke_eq_slash
+import Theorems.Thm_RH_BerryKeating_Modular_evenKernel_inv_of_S
+import Theorems.Thm_RH_BerryKeating_Modular_periodizedReg_isEven
+import Theorems.Thm_RH_BerryKeating_Modular_mellin_fricke
+import Theorems.Thm_RH_BerryKeating_Modular_mellin_periodizedReg_symm
+import Theorems.Thm_RH_BerryKeating_Modular_axisPt_mem_fd_iff
+import Theorems.Thm_RH_BerryKeating_Modular_dirichlet_on_axis
+import Theorems.Thm_RH_BerryKeating_Modular_orderOf_S
+import Theorems.Thm_RH_BerryKeating_Modular_orderOf_ST
+import Theorems.Thm_RH_BerryKeating_Modular_stabilizer_I_eq_pow
+import Theorems.Thm_RH_BerryKeating_Modular_stabilizer_rho_eq_pow
+import Theorems.Thm_RH_BerryKeating_Heisenberg_logDeriv_tate_critical
+import Theorems.Thm_RH_BerryKeating_Heisenberg_norm_tate_critical
+import Theorems.Thm_RH_BerryKeating_Heisenberg_tate_gaussC
+import Theorems.Thm_RH_BerryKeating_Heisenberg_heis_xi
+import Theorems.Thm_RH_BerryKeating_Heisenberg_heis_dilate_xi_eq_specQuad
+import Theorems.Thm_RH_BerryKeating_Heisenberg_archKernel_mono
+import Theorems.Thm_RH_BerryKeating_Heisenberg_archKernel_zero_le
+import Theorems.Thm_RH_BerryKeating_Heisenberg_archKernel_zero_le_heis_xi
+import Theorems.Thm_RH_BerryKeating_Heisenberg_specQuad_dilate
+import Theorems.Thm_RH_BerryKeating_Heisenberg_heis_dilate
+import Theorems.Thm_RH_LaxMilgram_lax_milgram
+import Theorems.Thm_RH_LaxMilgram_operator_of_coercive
+import Theorems.Thm_RH_LaxMilgram_norm_realisation_of_coercive
+import Theorems.Thm_RH_LPMargin_flux_identity
+import Theorems.Thm_RH_LPMargin_margin_eq
+import Theorems.Thm_RH_LPMargin_margin_single
+import Theorems.Thm_RH_LPMargin_margin_single_nonneg_iff
+import Theorems.Thm_RH_LPMargin_energy_pair_pos
+import Theorems.Thm_RH_LPMargin_margin_pair_neg
+import Theorems.Thm_RH_LPMargin_margin_line
+import Theorems.Thm_RH_LPMargin_energy_eq_integral
+import Theorems.Thm_RH_LPMargin_logDeriv_phi
+import Theorems.Thm_RH_LPMargin_logDeriv_phi_hasSum
+import Theorems.Thm_RH_LPMargin_digamma_duplication
+import Theorems.Thm_RH_LPMargin_arch_split
+
+#print axioms RH.BerryKeating.hasDerivAt_dilate
+#print axioms RH.BerryKeating.bk_skew
+#print axioms RH.BerryKeating.mellin_dilate
+#print axioms RH.BerryKeating.norm_exp_eigen
+#print axioms RH.BerryKeating.eigen_unitary_iff
+#print axioms RH.BerryKeating.mellin_gaussian
+#print axioms RH.BerryKeating.mellin_xi
+#print axioms RH.BerryKeating.tsum_mellin_xi_periodized
+#print axioms RH.BerryKeating.bk_area
+#print axioms RH.BerryKeating.bk_count
+#print axioms RH.BerryKeating.bk_density
+#print axioms RH.BerryKeating.Operator.eigenvalue_real_of_isSelfAdjoint
+#print axioms RH.BerryKeating.Operator.riemannHypothesis_of_berryKeating
+#print axioms RH.BerryKeating.Theta.periodized_eq
+#print axioms RH.BerryKeating.Theta.hasSum_xi_periodized
+#print axioms RH.BerryKeating.Theta.hasMellin_strip
+#print axioms RH.BerryKeating.Theta.hasMellin_thetaReg
+#print axioms RH.BerryKeating.Theta.hasMellin_periodized
+#print axioms RH.BerryKeating.Theta.hasMellin_periodizedReg
+#print axioms RH.BerryKeating.Theta.completedRiemannZeta_eq_mellin_periodizedReg
+#print axioms RH.BerryKeating.Theta.riemannZeta_eq_zero_iff_mellin_periodizedReg
+#print axioms RH.BerryKeating.Plancherel.throat_spectral_exp
+#print axioms RH.BerryKeating.Plancherel.throat_spectral
+#print axioms RH.BerryKeating.Plancherel.integral_specM_sq
+#print axioms RH.BerryKeating.Plancherel.throat_spectral_gammaR
+#print axioms RH.BerryKeating.Plancherel.throat_spectral_gamma
+#print axioms RH.BerryKeating.Plancherel.fourier_psi_eq_specM
+#print axioms RH.BerryKeating.Plancherel.norm_Gamma_le
+#print axioms RH.BerryKeating.Plancherel.psi_parseval
+#print axioms RH.BerryKeating.Plancherel.throat_halfLine
+#print axioms RH.BerryKeating.Density.re_digamma_sub_half_log_le
+#print axioms RH.BerryKeating.Density.re_digamma_sub_log_le
+#print axioms RH.BerryKeating.Density.tendsto_re_digamma_sub_log
+#print axioms RH.BerryKeating.Density.archKernel_sub_log_le
+#print axioms RH.BerryKeating.Density.archKernel_sub_log_tendsto
+#print axioms RH.BerryKeating.Density.archKernel_div_sub_bk_tendsto
+#print axioms RH.BerryKeating.Density.archKernel_div_sub_deriv_bkCount_tendsto
+#print axioms RH.BerryKeating.Boundary.fricke_fricke
+#print axioms RH.BerryKeating.Boundary.fricke_pairing
+#print axioms RH.BerryKeating.Boundary.fricke_dilate
+#print axioms RH.BerryKeating.Boundary.bk_fricke
+#print axioms RH.BerryKeating.Boundary.bk_swaps_sectors
+#print axioms RH.BerryKeating.Boundary.dirichlet_of_isOdd
+#print axioms RH.BerryKeating.Boundary.neumann_of_isEven
+#print axioms RH.BerryKeating.Boundary.halfLine_adjoint_eigen_plus
+#print axioms RH.BerryKeating.Boundary.halfLine_ker_plus
+#print axioms RH.BerryKeating.Boundary.halfLine_ker_minus
+#print axioms RH.BerryKeating.Boundary.halfLine_adjoint_not_isSelfAdjoint
+#print axioms RH.BerryKeating.Boundary.fullLine_ker_plus
+#print axioms RH.BerryKeating.Boundary.fullLine_ker_minus
+#print axioms RH.BerryKeating.Modular.dist_iy_dilate
+#print axioms RH.BerryKeating.Modular.diagMat_isometry
+#print axioms RH.BerryKeating.Modular.dilation_is_geodesic_translation
+#print axioms RH.BerryKeating.Modular.S_smul_axisPt
+#print axioms RH.BerryKeating.Modular.Sr_conj_diagMat
+#print axioms RH.BerryKeating.Modular.fricke_dictionary
+#print axioms RH.BerryKeating.Modular.fricke_eq_slash
+#print axioms RH.BerryKeating.Modular.evenKernel_inv_of_S
+#print axioms RH.BerryKeating.Modular.periodizedReg_isEven
+#print axioms RH.BerryKeating.Modular.mellin_fricke
+#print axioms RH.BerryKeating.Modular.mellin_periodizedReg_symm
+#print axioms RH.BerryKeating.Modular.axisPt_mem_fd_iff
+#print axioms RH.BerryKeating.Modular.dirichlet_on_axis
+#print axioms RH.BerryKeating.Modular.orderOf_S
+#print axioms RH.BerryKeating.Modular.orderOf_ST
+#print axioms RH.BerryKeating.Modular.stabilizer_I_eq_pow
+#print axioms RH.BerryKeating.Modular.stabilizer_rho_eq_pow
+#print axioms RH.BerryKeating.Heisenberg.logDeriv_tate_critical
+#print axioms RH.BerryKeating.Heisenberg.norm_tate_critical
+#print axioms RH.BerryKeating.Heisenberg.tate_gaussC
+#print axioms RH.BerryKeating.Heisenberg.heis_xi
+#print axioms RH.BerryKeating.Heisenberg.heis_dilate_xi_eq_specQuad
+#print axioms RH.BerryKeating.Heisenberg.archKernel_mono
+#print axioms RH.BerryKeating.Heisenberg.archKernel_zero_le
+#print axioms RH.BerryKeating.Heisenberg.archKernel_zero_le_heis_xi
+#print axioms RH.BerryKeating.Heisenberg.specQuad_dilate
+#print axioms RH.BerryKeating.Heisenberg.heis_dilate
+#print axioms RH.LaxMilgram.lax_milgram
+#print axioms RH.LaxMilgram.operator_of_coercive
+#print axioms RH.LaxMilgram.norm_realisation_of_coercive
+#print axioms RH.LPMargin.flux_identity
+#print axioms RH.LPMargin.margin_eq
+#print axioms RH.LPMargin.margin_single
+#print axioms RH.LPMargin.margin_single_nonneg_iff
+#print axioms RH.LPMargin.energy_pair_pos
+#print axioms RH.LPMargin.margin_pair_neg
+#print axioms RH.LPMargin.margin_line
+#print axioms RH.LPMargin.energy_eq_integral
+#print axioms RH.LPMargin.logDeriv_phi
+#print axioms RH.LPMargin.logDeriv_phi_hasSum
+#print axioms RH.LPMargin.digamma_duplication
+#print axioms RH.LPMargin.arch_split

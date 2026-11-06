@@ -1,0 +1,34 @@
+(expose_names; refine RH.BerryKeating.Operator.riemannHypothesis_of_berryKeating ?_ ?_ ?_)
+(expose_names; refine RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
+(expose_names; refine RH.Thesis.Polya.rh_of_realRooted_times (fun ⦃U⦄ => ?_) ?_)
+refine ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds.mpr ?_
+refine ConnesRZFrontier.weilPositive_iff_mathlib_RH.mp ?_
+refine RH.CascadeBridge.rh_of_cascadeBridge ?_
+refine RH.ConnectLeeYang.riemannHypothesis_of_evenSector ?_ ?_
+refine RH.ConnectLeeYang.riemannHypothesis_of_evenSector' ?_
+refine RH.ConnectLeeYang.riemannHypothesis_of_photonFreeEvenSector ?_ ?_
+refine RH.ConnectWeil.riemannHypothesis_of_allSpans ?_ ?_
+refine RH.ConnectWeil.riemannHypothesis_of_matrices ?_
+refine RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation.mpr ?_
+refine RH.HodgeRealisation.rh_of_hodgeRealisation ?_
+refine RH.Hub.leaf_iff_mathlibRH.mp ?_
+refine RH.Hurwitz.riemannHypothesis_of_zeroFree_limit ?_ (fun x => ?_) ?_ ?_ ?_ ?_ ?_ ?_
+refine RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages ?_ (fun p => ?_) ?_ ?_ ?_ ?_ ?_
+refine RH.NaturalHodge.rh_of_natural ?_
+refine RH.NaturalHodge.rh_of_natural_even ?_
+refine RH.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds.mpr ?_
+refine RH.P2M.ConnesRZFrontier.weilPositive_iff_mathlib_RH.mp ?_
+refine RH.PhotonSector.riemannHypothesis_of_photonTower ?_ fun K => ?_
+refine RH.Shot.rh_of_selfAdjoint ?_
+refine RH.Stitch.riemannHypothesis_of_widen_core ?_
+refine RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx ?_ (fun n => ?_) ?_
+refine RH.Thesis.BanachWiden.riemannHypothesis_of_fixedPoint_approx ?_ (fun n => ?_) ?_
+refine RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx ?_ (fun n => ?_) ?_
+refine RH.Thesis.BornHeight.nonempty_construction_iff.mp ?_
+refine RH.Thesis.BornHeight.riemannHypothesis_of_construction ?_
+refine RH.Thesis.Polya.rh_of_realRooted_approximants ?_ (fun k => ?_) ?_ ?_
+refine RH.Thesis.Polya.rh_of_realRooted_approximants_smul ?_ (fun a => ?_) ?_ ?_ ?_ ?_
+refine RH.Thesis.Polya.rh_of_realRooted_near_zero ?_
+refine RH.WeilParity.riemannHypothesis_of_sectors ?_ ?_ ?_ ?_
+refine RH.riemann_hypothesis_of_zeta_ne_zero ?_
+refine riemannHypothesis_iff_zeros_in_strip_on_line.mpr ?_

@@ -1,0 +1,185 @@
+import Theorems.Thm_RH_WeilCS_castelnuovo_severi
+import Theorems.Thm_RH_WeilCS_weil_bound
+import Theorems.Thm_RH_E8Hodge_e8_posDef
+import Theorems.Thm_RH_E8Hodge_e8_unimodular
+import Theorems.Thm_RH_E8Hodge_e8_even
+import Theorems.Thm_RH_E8Hodge_e8_roots_card
+import Theorems.Thm_RH_E8Hodge_e8_height_two_card
+import Theorems.Thm_RH_E8Hodge_hodge_index_abstract
+import Theorems.Thm_RH_E8Hodge_photonFree_iff_hodgeHyp
+import Theorems.Thm_RH_E8Hodge_hodge_perp_negSemidef
+import Theorems.Thm_RH_E8Hodge_hodge_perp_negDef
+import Theorems.Thm_RH_E8Hodge_lattice_hodgeHyp
+import Theorems.Thm_RH_E8Hodge_lattice_hodge_index
+import Theorems.Thm_RH_E8Hodge_lattice_signature_1_9
+import Theorems.Thm_RH_E8Hodge_lattice_photonFree
+import Theorems.Thm_RH_E8Hodge_shioda_e8
+import Theorems.Thm_RH_E8Hodge_height_int
+import Theorems.Thm_RH_HodgeRealisation_rh_of_hodgeRealisation
+import Theorems.Thm_RH_HodgeRealisation_rh_iff_nonempty_hodgeRealisation
+import Theorems.Thm_RH_HodgeRealisation_rank_obstruction
+import Theorems.Thm_RH_HodgeRealisation_rank_obstruction_gram
+import Theorems.Thm_RH_HodgeRealisation_rank_obstruction_lattice
+import Theorems.Thm_RH_HodgeRealisation_weilForm_combo_eq_weilGram
+import Theorems.Thm_RH_NaturalHodge_frickeW_eq_of_isWindow
+import Theorems.Thm_RH_NaturalHodge_isWindow_heckeW
+import Theorems.Thm_RH_NaturalHodge_poleMoment_heckeW
+import Theorems.Thm_RH_NaturalHodge_rh_of_natural
+import Theorems.Thm_RH_NaturalHodge_rh_of_natural_even
+import Theorems.Thm_RH_NaturalHodge_natural_iff_even_odd
+import Theorems.Thm_RH_NaturalHodge_NatData_hodgeHyp_iff_split
+import Theorems.Thm_RH_NaturalHodge_NatData_weilForm_level
+import Theorems.Thm_RH_NaturalHodge_NatData_hodge_descends
+import Theorems.Thm_RH_NaturalHodge_NatData_B_U_heckeW
+import Theorems.Thm_RH_NaturalHodge_oddLinear_iff
+import Theorems.Thm_RH_NaturalHodge_oddDiag_iff
+import Theorems.Thm_RH_NaturalHodge_finite167_photon_eigenvalue
+import Theorems.Thm_RH_NaturalHodge_finite167_even_hodge
+import Theorems.Thm_RH_NaturalHodge_finite167_odd_neg
+import Theorems.Thm_RH_E8Absorption_hasMellin_P8_epstein
+import Theorems.Thm_RH_E8Absorption_hasMellin_P8reg
+import Theorems.Thm_RH_E8Absorption_mellin_P8reg_eq_zero_iff
+import Theorems.Thm_RH_DLadder_thetaE8MF_eq_E4
+import Theorems.Thm_RH_DLadder_rE8_eq
+import Theorems.Thm_RH_DLadder_LSeriesHasSum_sigma3
+import Theorems.Thm_RH_DLadder_ZE8_eq_zeta
+import Theorems.Thm_RH_DLadder_ZE8cont_eq_Zfun
+import Theorems.Thm_RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DLadder_Z4_inversion
+import Theorems.Thm_RH_DLadder_Z2_inversion
+import Theorems.Thm_RH_DLadder_e8_lines_of_rh
+import Theorems.Thm_RH_DLadder_rh_strip_of_e8_lines
+import Theorems.Thm_RH_DLadder_hasSum_theta_q
+import Theorems.Thm_RH_DLadder_Low_two_squares_count
+import Theorems.Thm_RH_DLadder_Low_ZZ2_eq_zeta
+import Theorems.Thm_RH_DLadder_Low_hasMellin_P2reg
+import Theorems.Thm_RH_DLadder_Low_mellin_P2reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DLadder_Low_d2_lines_of_grh
+import Theorems.Thm_RH_DLadder_Low_d2_lines_of_rh
+import Theorems.Thm_RH_DLadder_Low_grh_strip_of_d2_lines
+import Theorems.Thm_RH_DLadder_Four_jacobi_four_squares
+import Theorems.Thm_RH_DLadder_Four_card_S_prime
+import Theorems.Thm_RH_DLadder_Four_card_S_eq
+import Theorems.Thm_RH_DLadder_Four_ZZ4_eq_zeta
+import Theorems.Thm_RH_DLadder_Four_hasMellin_P4reg
+import Theorems.Thm_RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DLadder_Four_d4_lines_of_rh
+import Theorems.Thm_RH_DLadder_Four_re_eq_two_of_four_cpow
+import Theorems.Thm_RH_DLadder_Four_d4_zeros_of_rh
+import Theorems.Thm_RH_DLadder_Four_rh_strip_of_d4_lines
+import Theorems.Thm_RH_CascadeBridge_LSeries_sigmaAway
+import Theorems.Thm_RH_CascadeBridge_photon_carries_zeta
+import Theorems.Thm_RH_CascadeBridge_brandtTower_photon_all
+import Theorems.Thm_RH_CascadeBridge_level167_photon_carries_sigma
+import Theorems.Thm_RH_CascadeBridge_rank_bound
+import Theorems.Thm_RH_CascadeBridge_window_rank_bound
+import Theorems.Thm_RH_CascadeBridge_level167_window_rank_le_14
+import Theorems.Thm_RH_CascadeBridge_rh_of_cascadeBridge
+import Theorems.Thm_RH_CascadeBridge_CascadeBridge_level_rank_bound
+import Theorems.Thm_RH_CascadeBridge_CascadeBridge_dimension_unbounded
+import Theorems.Thm_RH_CascadeBridge_level167_not_whole_bridge
+import Theorems.Thm_RH_CascadeBridge_D16Rung_thetaPairMF_eq
+import Theorems.Thm_RH_CascadeBridge_D16Rung_rPair_eq
+import Theorems.Thm_RH_CascadeBridge_D16Rung_ZPair_eq_zeta
+import Theorems.Thm_RH_CascadeBridge_D16Rung_mellin_P16reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_Hum167_cube_bijective_167
+import Theorems.Thm_RH_Hum167_no_order_three_167
+import Theorems.Thm_RH_Hum167_inert_omega_167
+import Theorems.Thm_RH_Hum167_inert_i_167
+import Theorems.Thm_RH_Hum167_inert_sqrt5_167
+import Theorems.Thm_RH_Hum167_mod_classes_167
+import Theorems.Thm_RH_Hum167_rational_cubic_residue_at_inert
+import Theorems.Thm_RH_Hum167_rational_cubic_residue_167
+
+#print axioms RH.WeilCS.castelnuovo_severi
+#print axioms RH.WeilCS.weil_bound
+#print axioms RH.E8Hodge.e8_posDef
+#print axioms RH.E8Hodge.e8_unimodular
+#print axioms RH.E8Hodge.e8_even
+#print axioms RH.E8Hodge.e8_roots_card
+#print axioms RH.E8Hodge.e8_height_two_card
+#print axioms RH.E8Hodge.hodge_index_abstract
+#print axioms RH.E8Hodge.photonFree_iff_hodgeHyp
+#print axioms RH.E8Hodge.hodge_perp_negSemidef
+#print axioms RH.E8Hodge.hodge_perp_negDef
+#print axioms RH.E8Hodge.lattice_hodgeHyp
+#print axioms RH.E8Hodge.lattice_hodge_index
+#print axioms RH.E8Hodge.lattice_signature_1_9
+#print axioms RH.E8Hodge.lattice_photonFree
+#print axioms RH.E8Hodge.shioda_e8
+#print axioms RH.E8Hodge.height_int
+#print axioms RH.HodgeRealisation.rh_of_hodgeRealisation
+#print axioms RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation
+#print axioms RH.HodgeRealisation.rank_obstruction
+#print axioms RH.HodgeRealisation.rank_obstruction_gram
+#print axioms RH.HodgeRealisation.rank_obstruction_lattice
+#print axioms RH.HodgeRealisation.weilForm_combo_eq_weilGram
+#print axioms RH.NaturalHodge.frickeW_eq_of_isWindow
+#print axioms RH.NaturalHodge.isWindow_heckeW
+#print axioms RH.NaturalHodge.poleMoment_heckeW
+#print axioms RH.NaturalHodge.rh_of_natural
+#print axioms RH.NaturalHodge.rh_of_natural_even
+#print axioms RH.NaturalHodge.natural_iff_even_odd
+#print axioms RH.NaturalHodge.NatData.hodgeHyp_iff_split
+#print axioms RH.NaturalHodge.NatData.weilForm_level
+#print axioms RH.NaturalHodge.NatData.hodge_descends
+#print axioms RH.NaturalHodge.NatData.B_U_heckeW
+#print axioms RH.NaturalHodge.oddLinear_iff
+#print axioms RH.NaturalHodge.oddDiag_iff
+#print axioms RH.NaturalHodge.finite167_photon_eigenvalue
+#print axioms RH.NaturalHodge.finite167_even_hodge
+#print axioms RH.NaturalHodge.finite167_odd_neg
+#print axioms RH.E8Absorption.hasMellin_P8_epstein
+#print axioms RH.E8Absorption.hasMellin_P8reg
+#print axioms RH.E8Absorption.mellin_P8reg_eq_zero_iff
+#print axioms RH.DLadder.thetaE8MF_eq_E4
+#print axioms RH.DLadder.rE8_eq
+#print axioms RH.DLadder.LSeriesHasSum_sigma3
+#print axioms RH.DLadder.ZE8_eq_zeta
+#print axioms RH.DLadder.ZE8cont_eq_Zfun
+#print axioms RH.DLadder.mellin_P8reg_eq_zero_iff_zeta
+#print axioms RH.DLadder.Z4_inversion
+#print axioms RH.DLadder.Z2_inversion
+#print axioms RH.DLadder.e8_lines_of_rh
+#print axioms RH.DLadder.rh_strip_of_e8_lines
+#print axioms RH.DLadder.hasSum_theta_q
+#print axioms RH.DLadder.Low.two_squares_count
+#print axioms RH.DLadder.Low.ZZ2_eq_zeta
+#print axioms RH.DLadder.Low.hasMellin_P2reg
+#print axioms RH.DLadder.Low.mellin_P2reg_eq_zero_iff_zeta
+#print axioms RH.DLadder.Low.d2_lines_of_grh
+#print axioms RH.DLadder.Low.d2_lines_of_rh
+#print axioms RH.DLadder.Low.grh_strip_of_d2_lines
+#print axioms RH.DLadder.Four.jacobi_four_squares
+#print axioms RH.DLadder.Four.card_S_prime
+#print axioms RH.DLadder.Four.card_S_eq
+#print axioms RH.DLadder.Four.ZZ4_eq_zeta
+#print axioms RH.DLadder.Four.hasMellin_P4reg
+#print axioms RH.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta
+#print axioms RH.DLadder.Four.d4_lines_of_rh
+#print axioms RH.DLadder.Four.re_eq_two_of_four_cpow
+#print axioms RH.DLadder.Four.d4_zeros_of_rh
+#print axioms RH.DLadder.Four.rh_strip_of_d4_lines
+#print axioms RH.CascadeBridge.LSeries_sigmaAway
+#print axioms RH.CascadeBridge.photon_carries_zeta
+#print axioms RH.CascadeBridge.brandtTower_photon_all
+#print axioms RH.CascadeBridge.level167_photon_carries_sigma
+#print axioms RH.CascadeBridge.rank_bound
+#print axioms RH.CascadeBridge.window_rank_bound
+#print axioms RH.CascadeBridge.level167_window_rank_le_14
+#print axioms RH.CascadeBridge.rh_of_cascadeBridge
+#print axioms RH.CascadeBridge.CascadeBridge.level_rank_bound
+#print axioms RH.CascadeBridge.CascadeBridge.dimension_unbounded
+#print axioms RH.CascadeBridge.level167_not_whole_bridge
+#print axioms RH.CascadeBridge.D16Rung.thetaPairMF_eq
+#print axioms RH.CascadeBridge.D16Rung.rPair_eq
+#print axioms RH.CascadeBridge.D16Rung.ZPair_eq_zeta
+#print axioms RH.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta
+#print axioms RH.Hum167.cube_bijective_167
+#print axioms RH.Hum167.no_order_three_167
+#print axioms RH.Hum167.inert_omega_167
+#print axioms RH.Hum167.inert_i_167
+#print axioms RH.Hum167.inert_sqrt5_167
+#print axioms RH.Hum167.mod_classes_167
+#print axioms RH.Hum167.rational_cubic_residue_at_inert
+#print axioms RH.Hum167.rational_cubic_residue_167

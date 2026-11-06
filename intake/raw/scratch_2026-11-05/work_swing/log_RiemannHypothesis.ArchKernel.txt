@@ -1,0 +1,21 @@
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ArchKernel.lean:236:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ArchKernel.lean:678:13: warning: `DifferentiableOn.finset_prod` has been deprecated: Use `DifferentiableOn.finsetProd` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ArchKernel.lean:1216:10: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead

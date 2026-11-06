@@ -1,0 +1,30 @@
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean:156:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean:602:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean:794:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean:866:50: warning: Variable name `a₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean:914:51: warning: Variable name `hDdef` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hDdef
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/ZeroSideSwap.lean:1278:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead

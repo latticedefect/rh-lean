@@ -1,0 +1,14 @@
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:178:28: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:751:8: warning: declaration uses `sorry`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:1219:47: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:1219:60: warning: Variable name `hC₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

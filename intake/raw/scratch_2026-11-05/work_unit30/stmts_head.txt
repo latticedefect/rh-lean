@@ -1,0 +1,3 @@
+S={}; K={}
+def add(name,stmt,sketch): S[name]=stmt; K[name]=sketch
+W='RH.WeilCS.'; E='RH.E8Hodge.'; HR='RH.HodgeRealisation.'; NH='RH.NaturalHodge.'; EA='RH.E8Absorption.'; DL='RH.DLadder.'; LO='RH.DLadder.Low.'; F4='RH.DLadder.Four.'; CB='RH.CascadeBridge.'; HM='RH.Hum167.'

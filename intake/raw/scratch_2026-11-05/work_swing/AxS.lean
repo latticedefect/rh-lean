@@ -1,0 +1,4 @@
+import RiemannHypothesis.TheSwing
+#print axioms RiemannHypothesis.TheSwing.stability_iff_rh
+#print axioms RiemannHypothesis.TheSwing.stability_of_rh
+#print axioms RiemannHypothesis.weil_criterion_windows_proved

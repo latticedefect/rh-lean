@@ -1,0 +1,28 @@
+'RiemannHypothesis.TaperAssembly.iteratedDeriv_two_mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.isWindow_iteratedDeriv_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperAssembly.mellinWindow_iteratedDeriv_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperAssembly.norm_mellinWindow_taperWindow_mul_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperAssembly.mainConst_eq_of_beta_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.annulusConst_le_at_inv_dial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.tendsto_pow_mul_exp_neg_mul_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperAssembly.tendsto_shift_pow_mul_exp_neg_mul_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperAssembly.tendsto_annulusRate_atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.annulus_net_rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.tendsto_exp_div_exp_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.margin_ceiling_lt_strip_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperAssembly.norm_mellinWindow_cosGaussWin_le_of_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperAssembly.tendsto_annulusLeg_div_marginCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

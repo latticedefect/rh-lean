@@ -1,0 +1,297 @@
+{
+ "BK": {},
+ "OP": {},
+ "TH": {},
+ "PL": {
+  "mellin_gaussian": [
+   "BK",
+   38,
+   55
+  ],
+  "mellin_xi": [
+   "BK",
+   57,
+   63
+  ]
+ },
+ "DE": {
+  "midpoint_bound": [
+   "ALS",
+   39,
+   73
+  ],
+  "summable_inv_sq_succ": [
+   "ALS",
+   76,
+   79
+  ],
+  "tailB": [
+   "ALS",
+   81,
+   82
+  ],
+  "tailB_term_le": [
+   "ALS",
+   84,
+   93
+  ],
+  "summable_tailB_term": [
+   "ALS",
+   95,
+   99
+  ],
+  "Gl": [
+   "ALS",
+   116,
+   117
+  ],
+  "partial_sum_bound": [
+   "ALS",
+   119,
+   150
+  ],
+  "hasSum_re_digamma": [
+   "ALS",
+   153,
+   164
+  ],
+  "harmonic_real": [
+   "ALS",
+   166,
+   168
+  ],
+  "tendsto_harm_sub": [
+   "ALS",
+   170,
+   196
+  ],
+  "half_log_sub_log_bounds": [
+   "ALS",
+   233,
+   249
+  ]
+ },
+ "BD": {
+  "bk": [
+   "BK",
+   79,
+   80
+  ],
+  "eigenvalue_real_of_isSelfAdjoint": [
+   "OP",
+   944,
+   954
+  ]
+ },
+ "MO": {
+  "fricke": [
+   "BD",
+   268,
+   269
+  ],
+  "logChart": [
+   "BD",
+   271,
+   272
+  ],
+  "logChart_fricke": [
+   "BD",
+   274,
+   279
+  ],
+  "IsEven": [
+   "BD",
+   281,
+   282
+  ],
+  "IsOdd": [
+   "BD",
+   284,
+   285
+  ],
+  "isEven_iff_logChart": [
+   "BD",
+   287,
+   297
+  ],
+  "isOdd_iff_logChart": [
+   "BD",
+   299,
+   310
+  ],
+  "periodized": [
+   "TH",
+   501,
+   502
+  ],
+  "hasSum_xi_periodized": [
+   "TH",
+   504,
+   517
+  ],
+  "poleTerm": [
+   "TH",
+   525,
+   526
+  ],
+  "periodizedReg": [
+   "TH",
+   528,
+   529
+  ],
+  "fricke_dilate": [
+   "BD",
+   608,
+   617
+  ]
+ },
+ "HE": {
+  "mellin_gaussian": [
+   "BK",
+   208,
+   225
+  ],
+  "hasSum_re_digamma": [
+   "ALS",
+   285,
+   297
+  ],
+  "mellin_xi": [
+   "BK",
+   344,
+   350
+  ],
+  "psi": [
+   "PL",
+   352,
+   353
+  ],
+  "fourier_psi": [
+   "PL",
+   355,
+   370
+  ],
+  "rexp_neg_image": [
+   "PL",
+   372,
+   374
+  ],
+  "rexp_neg_hasDeriv": [
+   "PL",
+   376,
+   380
+  ],
+  "rexp_neg_injOn": [
+   "PL",
+   382,
+   384
+  ],
+  "integral_Ioi_eq_exp_neg": [
+   "PL",
+   386,
+   393
+  ],
+  "integrable_Ioi_iff_exp_neg": [
+   "PL",
+   395,
+   401
+  ],
+  "r": [
+   "PL",
+   403,
+   404
+  ],
+  "psi_eq": [
+   "PL",
+   406,
+   407
+  ],
+  "continuous_r": [
+   "PL",
+   409,
+   411
+  ],
+  "r_eq_comp": [
+   "PL",
+   413,
+   420
+  ],
+  "integrable_r": [
+   "PL",
+   422,
+   432
+  ],
+  "norm_Gamma_le": [
+   "PL",
+   434,
+   442
+  ],
+  "norm_Gamma_quarter_le": [
+   "PL",
+   444,
+   470
+  ],
+  "norm_fourier_psi": [
+   "PL",
+   472,
+   485
+  ],
+  "norm_fourier_psi_le": [
+   "PL",
+   487,
+   504
+  ],
+  "integrable_psi": [
+   "PL",
+   506,
+   507
+  ],
+  "continuous_fourier_psi": [
+   "PL",
+   509,
+   512
+  ],
+  "integrable_fourier_psi": [
+   "PL",
+   514,
+   520
+  ],
+  "integral_fourier_mul": [
+   "PL",
+   523,
+   528
+  ],
+  "continuous_psi": [
+   "PL",
+   531,
+   532
+  ],
+  "fourier_psi_neg": [
+   "PL",
+   535,
+   542
+  ],
+  "xi_neg": [
+   "PL",
+   545,
+   546
+  ],
+  "specM": [
+   "PL",
+   549,
+   550
+  ],
+  "fourier_psi_eq_specM": [
+   "PL",
+   552,
+   557
+  ],
+  "mellin_dilate": [
+   "BK",
+   1083,
+   1096
+  ]
+ },
+ "LM": {},
+ "LP": {}
+}

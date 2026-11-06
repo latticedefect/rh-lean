@@ -1,0 +1,689 @@
+[Meta.synthInstance] ✅️ FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+  [Meta.synthInstance] ✅️ new goal FourierTransform 𝓢(ℝ⁸, ℂ) _tc.1
+    [Meta.synthInstance.instances] #[@SchwartzMap.instFourierTransform]
+  [Meta.synthInstance.apply] ✅️ apply @SchwartzMap.instFourierTransform to FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.tryResolve] ✅️ FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ) ≟ FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+      [Meta.synthInstance] ✅️ InnerProductSpace ℝ ℝ⁸
+        [Meta.synthInstance] ✅️ new goal InnerProductSpace ℝ ℝ⁸
+          [Meta.synthInstance.instances] #[@RCLike.innerProductSpace, @PiLp.innerProductSpace, @RCLike.toInnerProductSpaceReal]
+        [Meta.synthInstance.apply] ❌️ apply @RCLike.toInnerProductSpaceReal to InnerProductSpace ℝ ℝ⁸
+          [Meta.synthInstance.tryResolve] ❌️ InnerProductSpace ℝ ℝ⁸ ≟ InnerProductSpace ℝ ?m.27
+            [Meta.synthInstance] ❌️ RCLike ℝ⁸
+              [Meta.synthInstance] ✅️ no instances for RCLike ℝ⁸
+                [Meta.synthInstance.instances] #[]
+              [Meta.synthInstance] result <not-available>
+            [Meta.synthInstance] ❌️ RCLike ℝ⁸
+              [Meta.synthInstance] result <not-available> (cached)
+            [Meta.synthInstance] ❌️ RCLike ℝ⁸
+              [Meta.synthInstance] result <not-available> (cached)
+        [Meta.synthInstance.apply] ✅️ apply @PiLp.innerProductSpace to InnerProductSpace ℝ ℝ⁸
+          [Meta.synthInstance.tryResolve] ✅️ InnerProductSpace ℝ ℝ⁸ ≟ InnerProductSpace ℝ (PiLp 2 fun x ↦ ℝ)
+            [Meta.synthInstance] ✅️ Fin 8 → NormedAddCommGroup ℝ
+              [Meta.synthInstance] ✅️ new goal Fin 8 → NormedAddCommGroup ℝ
+                [Meta.synthInstance.instances] #[@NonUnitalNormedRing.toNormedAddCommGroup, normedAddCommGroup]
+              [Meta.synthInstance.apply] ✅️ apply normedAddCommGroup to Fin 8 → NormedAddCommGroup ℝ
+                [Meta.synthInstance.tryResolve] ✅️ NormedAddCommGroup ℝ ≟ NormedAddCommGroup ℝ
+                [Meta.synthInstance.answer] ✅️ Fin 8 → NormedAddCommGroup ℝ
+              [Meta.synthInstance] result fun i ↦ normedAddCommGroup
+          [Meta.synthInstance] ✅️ new goal InnerProductSpace ℝ ℝ
+            [Meta.synthInstance.instances] #[@RCLike.innerProductSpace, @RCLike.toInnerProductSpaceReal]
+        [Meta.synthInstance.apply] ✅️ apply @RCLike.toInnerProductSpaceReal to InnerProductSpace ℝ ℝ
+          [Meta.synthInstance.tryResolve] ✅️ InnerProductSpace ℝ ℝ ≟ InnerProductSpace ℝ ℝ
+            [Meta.synthInstance] ✅️ RCLike ℝ
+              [Meta.synthInstance] ✅️ new goal RCLike ℝ
+                [Meta.synthInstance.instances] #[Real.instRCLike]
+              [Meta.synthInstance.apply] ✅️ apply Real.instRCLike to RCLike ℝ
+                [Meta.synthInstance.tryResolve] ✅️ RCLike ℝ ≟ RCLike ℝ
+                [Meta.synthInstance.answer] ✅️ RCLike ℝ
+              [Meta.synthInstance] result Real.instRCLike
+          [Meta.synthInstance.answer] ✅️ InnerProductSpace ℝ ℝ
+        [Meta.synthInstance.resume] ✅️ propagating InnerProductSpace ℝ
+              ℝ to subgoal InnerProductSpace ℝ ℝ of InnerProductSpace ℝ ℝ⁸
+          [Meta.synthInstance.resume] size: 1
+        [Meta.synthInstance.resume] ✅️ propagating Fin 8 →
+              InnerProductSpace ℝ ℝ to subgoal Fin 8 → InnerProductSpace ℝ ℝ of InnerProductSpace ℝ ℝ⁸
+          [Meta.synthInstance.resume] size: 2
+          [Meta.synthInstance.answer] ✅️ InnerProductSpace ℝ ℝ⁸
+        [Meta.synthInstance] result PiLp.innerProductSpace fun x ↦ ℝ
+    [Meta.synthInstance] ✅️ new goal FiniteDimensional ℝ ℝ⁸
+      [Meta.synthInstance.instances] #[Module.instFiniteDimensionalOfIsReflexive, @Module.Finite.of_finite, Module.IsNoetherian.finite, Algebra.instFiniteOfIsQuadraticExtension, FiniteDimensional.complexToReal, Module.Finite.self, @RingHom.Finite.instFinite, FiniteDimensional.finiteDimensional_self, NumberField.instFiniteDimensional, WithLp.instModuleFinite, @FiniteDimensional.rclike_to_real]
+  [Meta.synthInstance.apply] ❌️ apply @FiniteDimensional.rclike_to_real to FiniteDimensional ℝ ℝ⁸
+    [Meta.synthInstance.tryResolve] ❌️ FiniteDimensional ℝ ℝ⁸ ≟ Module.Finite ℝ ?m.26
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] ✅️ no instances for RCLike ℝ⁸
+          [Meta.synthInstance.instances] #[]
+        [Meta.synthInstance] result <not-available>
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+  [Meta.synthInstance.apply] ✅️ apply WithLp.instModuleFinite to FiniteDimensional ℝ ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ FiniteDimensional ℝ ℝ⁸ ≟ Module.Finite ℝ (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i))
+    [Meta.synthInstance] ✅️ new goal Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+      [Meta.synthInstance.instances] #[Module.instFiniteDimensionalOfIsReflexive, @Module.Finite.of_finite, Module.IsNoetherian.finite, Algebra.instFiniteOfIsQuadraticExtension, FiniteDimensional.complexToReal, Module.Finite.self, @RingHom.Finite.instFinite, FiniteDimensional.finiteDimensional_self, NumberField.instFiniteDimensional, @Module.Finite.pi, FiniteDimensional.finiteDimensional_pi, FiniteDimensional.finiteDimensional_pi', @FiniteDimensional.rclike_to_real]
+  [Meta.synthInstance.apply] ❌️ apply @FiniteDimensional.rclike_to_real to Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.tryResolve] ❌️ Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i) ≟ Module.Finite ℝ ?m.33
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] ✅️ no instances for RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+          [Meta.synthInstance.instances] #[]
+        [Meta.synthInstance] result <not-available>
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+  [Meta.synthInstance.apply] ✅️ apply FiniteDimensional.finiteDimensional_pi' to Module.Finite ℝ
+        ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.tryResolve] ✅️ Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i) ≟ Module.Finite ℝ (Fin 8 → ℝ)
+    [Meta.synthInstance] ✅️ new goal Finite (Fin 8)
+      [Meta.synthInstance.instances] #[@Finite.of_subsingleton, @SetLike.instFinite, Finite.of_fintype, instFiniteProp]
+  [Meta.synthInstance.apply] ❌️ apply instFiniteProp to Finite (Fin 8)
+    [Meta.synthInstance.tryResolve] ❌️ Finite (Fin 8) ≟ Finite ?m.41
+  [Meta.synthInstance.apply] ✅️ apply Finite.of_fintype to Finite (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Finite (Fin 8) ≟ Finite (Fin 8)
+    [Meta.synthInstance] ✅️ new goal Fintype (Fin 8)
+      [Meta.synthInstance.instances] #[@SetLike.instFintype, @Unique.fintype, @CategoryTheory.FinCategory.fintypeObj, Fin.fintype]
+  [Meta.synthInstance.apply] ✅️ apply Fin.fintype to Fintype (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Fintype (Fin 8) ≟ Fintype (Fin 8)
+    [Meta.synthInstance.answer] ✅️ Fintype (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Fintype (Fin 8) to subgoal Fintype (Fin 8) of Finite (Fin 8)
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance.answer] ✅️ Finite (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Finite
+        (Fin 8) to subgoal Finite (Fin 8) of Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance] ✅️ new goal ∀ (i : Fin 8), FiniteDimensional ℝ ℝ
+      [Meta.synthInstance.instances] #[Module.instFiniteDimensionalOfIsReflexive, @Module.Finite.of_finite, Module.IsNoetherian.finite, Algebra.instFiniteOfIsQuadraticExtension, FiniteDimensional.complexToReal, Module.Finite.self, @RingHom.Finite.instFinite, FiniteDimensional.finiteDimensional_self, NumberField.instFiniteDimensional, @FiniteDimensional.rclike_to_real]
+  [Meta.synthInstance.apply] ✅️ apply @FiniteDimensional.rclike_to_real to ∀ (i : Fin 8), FiniteDimensional ℝ ℝ
+    [Meta.synthInstance.tryResolve] ✅️ FiniteDimensional ℝ ℝ ≟ Module.Finite ℝ ℝ
+      [Meta.synthInstance] ✅️ Fin 8 → RCLike ℝ
+        [Meta.synthInstance] ✅️ new goal Fin 8 → RCLike ℝ
+          [Meta.synthInstance.instances] #[Real.instRCLike]
+        [Meta.synthInstance.apply] ✅️ apply Real.instRCLike to Fin 8 → RCLike ℝ
+          [Meta.synthInstance.tryResolve] ✅️ RCLike ℝ ≟ RCLike ℝ
+          [Meta.synthInstance.answer] ✅️ Fin 8 → RCLike ℝ
+        [Meta.synthInstance] result fun i ↦ Real.instRCLike
+    [Meta.synthInstance.answer] ✅️ ∀ (i : Fin 8), FiniteDimensional ℝ ℝ
+  [Meta.synthInstance.resume] ✅️ propagating ∀ (i : Fin 8),
+        FiniteDimensional ℝ
+          ℝ to subgoal ∀ (i : Fin 8), FiniteDimensional ℝ ℝ of Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 3
+    [Meta.synthInstance.answer] ✅️ Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+  [Meta.synthInstance.resume] ✅️ propagating FiniteDimensional ℝ
+        (Fin 8 → ℝ) to subgoal Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i) of FiniteDimensional ℝ ℝ⁸
+    [Meta.synthInstance.resume] size: 4
+    [Meta.synthInstance.answer] ✅️ FiniteDimensional ℝ ℝ⁸
+  [Meta.synthInstance.resume] ✅️ propagating Module.Finite ℝ
+        (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i)) to subgoal FiniteDimensional ℝ ℝ⁸ of FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 5
+    [Meta.synthInstance] ✅️ new goal MeasurableSpace ℝ⁸
+      [Meta.synthInstance.instances] #[@RCLike.measurableSpace, @MeasureSpace.toMeasurableSpace, @UpgradedStandardBorel.toMeasurableSpace, WithLp.measurableSpace]
+  [Meta.synthInstance.apply] ✅️ apply WithLp.measurableSpace to MeasurableSpace ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ MeasurableSpace ℝ⁸ ≟ MeasurableSpace (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i))
+    [Meta.synthInstance] ✅️ new goal MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+      [Meta.synthInstance.instances] #[@RCLike.measurableSpace, @MeasureSpace.toMeasurableSpace, @UpgradedStandardBorel.toMeasurableSpace, @MeasurableSpace.pi]
+  [Meta.synthInstance.apply] ✅️ apply @MeasurableSpace.pi to MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.tryResolve] ✅️ MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i) ≟ MeasurableSpace (Fin 8 → ℝ)
+    [Meta.synthInstance] ✅️ new goal MeasurableSpace ℝ
+      [Meta.synthInstance.instances] #[@RCLike.measurableSpace, @MeasureSpace.toMeasurableSpace, @UpgradedStandardBorel.toMeasurableSpace, Real.measurableSpace]
+  [Meta.synthInstance.apply] ✅️ apply Real.measurableSpace to MeasurableSpace ℝ
+    [Meta.synthInstance.tryResolve] ✅️ MeasurableSpace ℝ ≟ MeasurableSpace ℝ
+    [Meta.synthInstance.answer] ✅️ MeasurableSpace ℝ
+  [Meta.synthInstance.resume] ✅️ propagating MeasurableSpace
+        ℝ to subgoal MeasurableSpace ℝ of MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 1
+  [Meta.synthInstance.resume] ✅️ propagating Fin 8 →
+        MeasurableSpace ℝ to subgoal Fin 8 → MeasurableSpace ℝ of MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance.answer] ✅️ MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+  [Meta.synthInstance.resume] ✅️ propagating MeasurableSpace
+        (Fin 8 → ℝ) to subgoal MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i) of MeasurableSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 3
+    [Meta.synthInstance.answer] ✅️ MeasurableSpace ℝ⁸
+  [Meta.synthInstance.resume] ✅️ propagating MeasurableSpace
+        (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i)) to subgoal MeasurableSpace ℝ⁸ of FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 9
+    [Meta.synthInstance] ✅️ new goal BorelSpace ℝ⁸
+      [Meta.synthInstance.instances] #[@RCLike.borelSpace, @Countable.instBorelSpace, @DiscreteMeasurableSpace.toBorelSpace, @UpgradedStandardBorel.toBorelSpace, PiLp.borelSpace]
+  [Meta.synthInstance.apply] ✅️ apply PiLp.borelSpace to BorelSpace ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ BorelSpace ℝ⁸ ≟ BorelSpace (PiLp 2 fun x ↦ ℝ)
+    [Meta.synthInstance] ✅️ new goal Countable (Fin 8)
+      [Meta.synthInstance.instances] #[@Subsingleton.to_countable, @Finite.to_countable, «Prop».countable, @countable_of_linear_succ_pred_arch, @Countable.of_linearOrder_locallyFiniteOrder, @Encodable.countable, @instCountableFin]
+  [Meta.synthInstance.apply] ✅️ apply @instCountableFin to Countable (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Countable (Fin 8) ≟ Countable (Fin 8)
+    [Meta.synthInstance.answer] ✅️ Countable (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Countable (Fin 8) to subgoal Countable (Fin 8) of BorelSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance] ✅️ new goal ∀ (i : Fin 8), BorelSpace ℝ
+      [Meta.synthInstance.instances] #[@RCLike.borelSpace, @Countable.instBorelSpace, @DiscreteMeasurableSpace.toBorelSpace, @UpgradedStandardBorel.toBorelSpace, Real.borelSpace]
+  [Meta.synthInstance.apply] ✅️ apply Real.borelSpace to ∀ (i : Fin 8), BorelSpace ℝ
+    [Meta.synthInstance.tryResolve] ✅️ BorelSpace ℝ ≟ BorelSpace ℝ
+    [Meta.synthInstance.answer] ✅️ ∀ (i : Fin 8), BorelSpace ℝ
+  [Meta.synthInstance.resume] ✅️ propagating ∀ (i : Fin 8),
+        BorelSpace ℝ to subgoal ∀ (i : Fin 8), BorelSpace ℝ of BorelSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance] ✅️ new goal ∀ (i : Fin 8), SecondCountableTopology ℝ
+      [Meta.synthInstance.instances] #[EMetric.secondCountable_of_sigmaCompact, TopologicalSpace.instSecondCountableTopologyOfCountableOfFirstCountableTopology, @instSecondCountableTopologyOfOrderTopologyOfCountable, @DiscreteTopology.secondCountableTopology_of_countable, @secondCountable_of_proper, @Finite.toSecondCountableTopology, UniformSpace.secondCountable_of_separable, TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace, @PolishSpace.toSecondCountableTopology, instSecondCountableTopologyReal]
+  [Meta.synthInstance.apply] ✅️ apply instSecondCountableTopologyReal to ∀ (i : Fin 8), SecondCountableTopology ℝ
+    [Meta.synthInstance.tryResolve] ✅️ SecondCountableTopology ℝ ≟ SecondCountableTopology ℝ
+    [Meta.synthInstance.answer] ✅️ ∀ (i : Fin 8), SecondCountableTopology ℝ
+  [Meta.synthInstance.resume] ✅️ propagating ∀ (i : Fin 8),
+        SecondCountableTopology ℝ to subgoal ∀ (i : Fin 8), SecondCountableTopology ℝ of BorelSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 3
+    [Meta.synthInstance.answer] ✅️ BorelSpace ℝ⁸
+  [Meta.synthInstance.resume] ✅️ propagating BorelSpace
+        (PiLp 2 fun x ↦ ℝ) to subgoal BorelSpace ℝ⁸ of FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 13
+    [Meta.synthInstance.answer] ✅️ FourierTransform 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+  [Meta.synthInstance] result SchwartzMap.instFourierTransform
+[Meta.synthInstance] ✅️ FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+  [Meta.synthInstance] ✅️ new goal FourierTransformInv 𝓢(ℝ⁸, ℂ) _tc.1
+    [Meta.synthInstance.instances] #[@SchwartzMap.instFourierTransformInv]
+  [Meta.synthInstance.apply] ✅️ apply @SchwartzMap.instFourierTransformInv to FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.tryResolve] ✅️ FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ) ≟ FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+      [Meta.synthInstance] ✅️ InnerProductSpace ℝ ℝ⁸
+        [Meta.synthInstance] result PiLp.innerProductSpace fun x ↦ ℝ (cached)
+    [Meta.synthInstance] ✅️ new goal FiniteDimensional ℝ ℝ⁸
+      [Meta.synthInstance.instances] #[Module.instFiniteDimensionalOfIsReflexive, @Module.Finite.of_finite, Module.IsNoetherian.finite, Algebra.instFiniteOfIsQuadraticExtension, FiniteDimensional.complexToReal, Module.Finite.self, @RingHom.Finite.instFinite, FiniteDimensional.finiteDimensional_self, NumberField.instFiniteDimensional, WithLp.instModuleFinite, @FiniteDimensional.rclike_to_real]
+  [Meta.synthInstance.apply] ❌️ apply @FiniteDimensional.rclike_to_real to FiniteDimensional ℝ ℝ⁸
+    [Meta.synthInstance.tryResolve] ❌️ FiniteDimensional ℝ ℝ⁸ ≟ Module.Finite ℝ ?m.26
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ℝ⁸
+        [Meta.synthInstance] result <not-available> (cached)
+  [Meta.synthInstance.apply] ✅️ apply WithLp.instModuleFinite to FiniteDimensional ℝ ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ FiniteDimensional ℝ ℝ⁸ ≟ Module.Finite ℝ (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i))
+    [Meta.synthInstance] ✅️ new goal Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+      [Meta.synthInstance.instances] #[Module.instFiniteDimensionalOfIsReflexive, @Module.Finite.of_finite, Module.IsNoetherian.finite, Algebra.instFiniteOfIsQuadraticExtension, FiniteDimensional.complexToReal, Module.Finite.self, @RingHom.Finite.instFinite, FiniteDimensional.finiteDimensional_self, NumberField.instFiniteDimensional, @Module.Finite.pi, FiniteDimensional.finiteDimensional_pi, FiniteDimensional.finiteDimensional_pi', @FiniteDimensional.rclike_to_real]
+  [Meta.synthInstance.apply] ❌️ apply @FiniteDimensional.rclike_to_real to Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.tryResolve] ❌️ Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i) ≟ Module.Finite ℝ ?m.33
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+      [Meta.synthInstance] ❌️ RCLike ((i : Fin 8) → (fun x ↦ ℝ) i)
+        [Meta.synthInstance] result <not-available> (cached)
+  [Meta.synthInstance.apply] ✅️ apply FiniteDimensional.finiteDimensional_pi' to Module.Finite ℝ
+        ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.tryResolve] ✅️ Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i) ≟ Module.Finite ℝ (Fin 8 → ℝ)
+    [Meta.synthInstance] ✅️ new goal Finite (Fin 8)
+      [Meta.synthInstance.instances] #[@Finite.of_subsingleton, @SetLike.instFinite, Finite.of_fintype, instFiniteProp]
+  [Meta.synthInstance.apply] ❌️ apply instFiniteProp to Finite (Fin 8)
+    [Meta.synthInstance.tryResolve] ❌️ Finite (Fin 8) ≟ Finite ?m.41
+  [Meta.synthInstance.apply] ✅️ apply Finite.of_fintype to Finite (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Finite (Fin 8) ≟ Finite (Fin 8)
+    [Meta.synthInstance] ✅️ new goal Fintype (Fin 8)
+      [Meta.synthInstance.instances] #[@SetLike.instFintype, @Unique.fintype, @CategoryTheory.FinCategory.fintypeObj, Fin.fintype]
+  [Meta.synthInstance.apply] ✅️ apply Fin.fintype to Fintype (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Fintype (Fin 8) ≟ Fintype (Fin 8)
+    [Meta.synthInstance.answer] ✅️ Fintype (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Fintype (Fin 8) to subgoal Fintype (Fin 8) of Finite (Fin 8)
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance.answer] ✅️ Finite (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Finite
+        (Fin 8) to subgoal Finite (Fin 8) of Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance] ✅️ new goal ∀ (i : Fin 8), FiniteDimensional ℝ ℝ
+      [Meta.synthInstance.instances] #[Module.instFiniteDimensionalOfIsReflexive, @Module.Finite.of_finite, Module.IsNoetherian.finite, Algebra.instFiniteOfIsQuadraticExtension, FiniteDimensional.complexToReal, Module.Finite.self, @RingHom.Finite.instFinite, FiniteDimensional.finiteDimensional_self, NumberField.instFiniteDimensional, @FiniteDimensional.rclike_to_real]
+  [Meta.synthInstance.apply] ✅️ apply @FiniteDimensional.rclike_to_real to ∀ (i : Fin 8), FiniteDimensional ℝ ℝ
+    [Meta.synthInstance.tryResolve] ✅️ FiniteDimensional ℝ ℝ ≟ Module.Finite ℝ ℝ
+      [Meta.synthInstance] ✅️ Fin 8 → RCLike ℝ
+        [Meta.synthInstance] result fun i ↦ Real.instRCLike (cached)
+    [Meta.synthInstance.answer] ✅️ ∀ (i : Fin 8), FiniteDimensional ℝ ℝ
+  [Meta.synthInstance.resume] ✅️ propagating ∀ (i : Fin 8),
+        FiniteDimensional ℝ
+          ℝ to subgoal ∀ (i : Fin 8), FiniteDimensional ℝ ℝ of Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 3
+    [Meta.synthInstance.answer] ✅️ Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i)
+  [Meta.synthInstance.resume] ✅️ propagating FiniteDimensional ℝ
+        (Fin 8 → ℝ) to subgoal Module.Finite ℝ ((i : Fin 8) → (fun x ↦ ℝ) i) of FiniteDimensional ℝ ℝ⁸
+    [Meta.synthInstance.resume] size: 4
+    [Meta.synthInstance.answer] ✅️ FiniteDimensional ℝ ℝ⁸
+  [Meta.synthInstance.resume] ✅️ propagating Module.Finite ℝ
+        (WithLp 2
+          ((i : Fin 8) → (fun x ↦ ℝ) i)) to subgoal FiniteDimensional ℝ ℝ⁸ of FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 5
+    [Meta.synthInstance] ✅️ new goal MeasurableSpace ℝ⁸
+      [Meta.synthInstance.instances] #[@RCLike.measurableSpace, @MeasureSpace.toMeasurableSpace, @UpgradedStandardBorel.toMeasurableSpace, WithLp.measurableSpace]
+  [Meta.synthInstance.apply] ✅️ apply WithLp.measurableSpace to MeasurableSpace ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ MeasurableSpace ℝ⁸ ≟ MeasurableSpace (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i))
+    [Meta.synthInstance] ✅️ new goal MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+      [Meta.synthInstance.instances] #[@RCLike.measurableSpace, @MeasureSpace.toMeasurableSpace, @UpgradedStandardBorel.toMeasurableSpace, @MeasurableSpace.pi]
+  [Meta.synthInstance.apply] ✅️ apply @MeasurableSpace.pi to MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.tryResolve] ✅️ MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i) ≟ MeasurableSpace (Fin 8 → ℝ)
+    [Meta.synthInstance] ✅️ new goal MeasurableSpace ℝ
+      [Meta.synthInstance.instances] #[@RCLike.measurableSpace, @MeasureSpace.toMeasurableSpace, @UpgradedStandardBorel.toMeasurableSpace, Real.measurableSpace]
+  [Meta.synthInstance.apply] ✅️ apply Real.measurableSpace to MeasurableSpace ℝ
+    [Meta.synthInstance.tryResolve] ✅️ MeasurableSpace ℝ ≟ MeasurableSpace ℝ
+    [Meta.synthInstance.answer] ✅️ MeasurableSpace ℝ
+  [Meta.synthInstance.resume] ✅️ propagating MeasurableSpace
+        ℝ to subgoal MeasurableSpace ℝ of MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 1
+  [Meta.synthInstance.resume] ✅️ propagating Fin 8 →
+        MeasurableSpace ℝ to subgoal Fin 8 → MeasurableSpace ℝ of MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance.answer] ✅️ MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i)
+  [Meta.synthInstance.resume] ✅️ propagating MeasurableSpace
+        (Fin 8 → ℝ) to subgoal MeasurableSpace ((i : Fin 8) → (fun x ↦ ℝ) i) of MeasurableSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 3
+    [Meta.synthInstance.answer] ✅️ MeasurableSpace ℝ⁸
+  [Meta.synthInstance.resume] ✅️ propagating MeasurableSpace
+        (WithLp 2 ((i : Fin 8) → (fun x ↦ ℝ) i)) to subgoal MeasurableSpace ℝ⁸ of FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 9
+    [Meta.synthInstance] ✅️ new goal BorelSpace ℝ⁸
+      [Meta.synthInstance.instances] #[@RCLike.borelSpace, @Countable.instBorelSpace, @DiscreteMeasurableSpace.toBorelSpace, @UpgradedStandardBorel.toBorelSpace, PiLp.borelSpace]
+  [Meta.synthInstance.apply] ✅️ apply PiLp.borelSpace to BorelSpace ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ BorelSpace ℝ⁸ ≟ BorelSpace (PiLp 2 fun x ↦ ℝ)
+    [Meta.synthInstance] ✅️ new goal Countable (Fin 8)
+      [Meta.synthInstance.instances] #[@Subsingleton.to_countable, @Finite.to_countable, «Prop».countable, @countable_of_linear_succ_pred_arch, @Countable.of_linearOrder_locallyFiniteOrder, @Encodable.countable, @instCountableFin]
+  [Meta.synthInstance.apply] ✅️ apply @instCountableFin to Countable (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Countable (Fin 8) ≟ Countable (Fin 8)
+    [Meta.synthInstance.answer] ✅️ Countable (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Countable (Fin 8) to subgoal Countable (Fin 8) of BorelSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance] ✅️ new goal ∀ (i : Fin 8), BorelSpace ℝ
+      [Meta.synthInstance.instances] #[@RCLike.borelSpace, @Countable.instBorelSpace, @DiscreteMeasurableSpace.toBorelSpace, @UpgradedStandardBorel.toBorelSpace, Real.borelSpace]
+  [Meta.synthInstance.apply] ✅️ apply Real.borelSpace to ∀ (i : Fin 8), BorelSpace ℝ
+    [Meta.synthInstance.tryResolve] ✅️ BorelSpace ℝ ≟ BorelSpace ℝ
+    [Meta.synthInstance.answer] ✅️ ∀ (i : Fin 8), BorelSpace ℝ
+  [Meta.synthInstance.resume] ✅️ propagating ∀ (i : Fin 8),
+        BorelSpace ℝ to subgoal ∀ (i : Fin 8), BorelSpace ℝ of BorelSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance] ✅️ new goal ∀ (i : Fin 8), SecondCountableTopology ℝ
+      [Meta.synthInstance.instances] #[EMetric.secondCountable_of_sigmaCompact, TopologicalSpace.instSecondCountableTopologyOfCountableOfFirstCountableTopology, @instSecondCountableTopologyOfOrderTopologyOfCountable, @DiscreteTopology.secondCountableTopology_of_countable, @secondCountable_of_proper, @Finite.toSecondCountableTopology, UniformSpace.secondCountable_of_separable, TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace, @PolishSpace.toSecondCountableTopology, instSecondCountableTopologyReal]
+  [Meta.synthInstance.apply] ✅️ apply instSecondCountableTopologyReal to ∀ (i : Fin 8), SecondCountableTopology ℝ
+    [Meta.synthInstance.tryResolve] ✅️ SecondCountableTopology ℝ ≟ SecondCountableTopology ℝ
+    [Meta.synthInstance.answer] ✅️ ∀ (i : Fin 8), SecondCountableTopology ℝ
+  [Meta.synthInstance.resume] ✅️ propagating ∀ (i : Fin 8),
+        SecondCountableTopology ℝ to subgoal ∀ (i : Fin 8), SecondCountableTopology ℝ of BorelSpace ℝ⁸
+    [Meta.synthInstance.resume] size: 3
+    [Meta.synthInstance.answer] ✅️ BorelSpace ℝ⁸
+  [Meta.synthInstance.resume] ✅️ propagating BorelSpace
+        (PiLp 2 fun x ↦ ℝ) to subgoal BorelSpace ℝ⁸ of FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 13
+    [Meta.synthInstance.answer] ✅️ FourierTransformInv 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+  [Meta.synthInstance] result SchwartzMap.instFourierTransformInv
+[Meta.synthInstance] ✅️ NormedAddCommGroup ℝ⁸
+  [Meta.synthInstance] ✅️ new goal NormedAddCommGroup ℝ⁸
+    [Meta.synthInstance.instances] #[@NonUnitalNormedRing.toNormedAddCommGroup, PiLp.normedAddCommGroup]
+  [Meta.synthInstance.apply] ✅️ apply PiLp.normedAddCommGroup to NormedAddCommGroup ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ NormedAddCommGroup ℝ⁸ ≟ NormedAddCommGroup (PiLp 2 fun x ↦ ℝ)
+    [Meta.synthInstance] ✅️ new goal Fact (1 ≤ 2)
+      [Meta.synthInstance.instances] #[fact_one_le_two_ennreal]
+  [Meta.synthInstance.apply] ✅️ apply fact_one_le_two_ennreal to Fact (1 ≤ 2)
+    [Meta.synthInstance.tryResolve] ✅️ Fact (1 ≤ 2) ≟ Fact (1 ≤ 2)
+    [Meta.synthInstance.answer] ✅️ Fact (1 ≤ 2)
+  [Meta.synthInstance.resume] ✅️ propagating Fact (1 ≤ 2) to subgoal Fact (1 ≤ 2) of NormedAddCommGroup ℝ⁸
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance] ✅️ new goal Fintype (Fin 8)
+      [Meta.synthInstance.instances] #[@SetLike.instFintype, @Unique.fintype, @CategoryTheory.FinCategory.fintypeObj, Fin.fintype]
+  [Meta.synthInstance.apply] ✅️ apply Fin.fintype to Fintype (Fin 8)
+    [Meta.synthInstance.tryResolve] ✅️ Fintype (Fin 8) ≟ Fintype (Fin 8)
+    [Meta.synthInstance.answer] ✅️ Fintype (Fin 8)
+  [Meta.synthInstance.resume] ✅️ propagating Fintype (Fin 8) to subgoal Fintype (Fin 8) of NormedAddCommGroup ℝ⁸
+    [Meta.synthInstance.resume] size: 2
+    [Meta.synthInstance] ✅️ new goal NormedAddCommGroup ℝ
+      [Meta.synthInstance.instances] #[@NonUnitalNormedRing.toNormedAddCommGroup, normedAddCommGroup]
+  [Meta.synthInstance.apply] ✅️ apply normedAddCommGroup to NormedAddCommGroup ℝ
+    [Meta.synthInstance.tryResolve] ✅️ NormedAddCommGroup ℝ ≟ NormedAddCommGroup ℝ
+    [Meta.synthInstance.answer] ✅️ NormedAddCommGroup ℝ
+  [Meta.synthInstance.resume] ✅️ propagating NormedAddCommGroup
+        ℝ to subgoal NormedAddCommGroup ℝ of NormedAddCommGroup ℝ⁸
+    [Meta.synthInstance.resume] size: 3
+  [Meta.synthInstance.resume] ✅️ propagating Fin 8 →
+        NormedAddCommGroup ℝ to subgoal Fin 8 → NormedAddCommGroup ℝ of NormedAddCommGroup ℝ⁸
+    [Meta.synthInstance.resume] size: 4
+    [Meta.synthInstance.answer] ✅️ NormedAddCommGroup ℝ⁸
+  [Meta.synthInstance] result PiLp.normedAddCommGroup 2 fun x ↦ ℝ
+[Meta.synthInstance] ✅️ NormedSpace ℝ ℝ⁸
+  [Meta.synthInstance] ✅️ new goal NormedSpace ℝ ℝ⁸
+    [Meta.synthInstance.instances] #[@NormedAlgebra.toNormedSpace, @NormedSpace.complexToReal, @NormedField.toNormedSpace, @InnerProductSpace.toNormedSpace, PiLp.normedSpace]
+  [Meta.synthInstance.apply] ✅️ apply PiLp.normedSpace to NormedSpace ℝ ℝ⁸
+    [Meta.synthInstance.tryResolve] ✅️ NormedSpace ℝ ℝ⁸ ≟ NormedSpace ℝ (PiLp 2 fun x ↦ ℝ)
+      [Meta.synthInstance] ✅️ Fin 8 → SeminormedAddCommGroup ℝ
+        [Meta.synthInstance] ✅️ new goal Fin 8 → SeminormedAddCommGroup ℝ
+          [Meta.synthInstance.instances] #[@NormedAddCommGroup.toSeminormedAddCommGroup, @NonUnitalSeminormedRing.toSeminormedAddCommGroup]
+        [Meta.synthInstance.apply] ✅️ apply @NonUnitalSeminormedRing.toSeminormedAddCommGroup to Fin 8 →
+              SeminormedAddCommGroup ℝ
+          [Meta.synthInstance.tryResolve] ✅️ SeminormedAddCommGroup ℝ ≟ SeminormedAddCommGroup ℝ
+          [Meta.synthInstance] ✅️ new goal NonUnitalSeminormedRing ℝ
+            [Meta.synthInstance.instances] #[@SeminormedRing.toNonUnitalSeminormedRing, @NonUnitalNormedRing.toNonUnitalSeminormedRing, @NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing]
+        [Meta.synthInstance.apply] ✅️ apply @NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing to NonUnitalSeminormedRing
+              ℝ
+          [Meta.synthInstance.tryResolve] ✅️ NonUnitalSeminormedRing ℝ ≟ NonUnitalSeminormedRing ℝ
+          [Meta.synthInstance] ✅️ new goal NonUnitalSeminormedCommRing ℝ
+            [Meta.synthInstance.instances] #[@NonUnitalNormedCommRing.toNonUnitalSeminormedCommRing, @SeminormedCommRing.toNonUnitalSeminormedCommRing]
+        [Meta.synthInstance.apply] ✅️ apply @SeminormedCommRing.toNonUnitalSeminormedCommRing to NonUnitalSeminormedCommRing
+              ℝ
+          [Meta.synthInstance.tryResolve] ✅️ NonUnitalSeminormedCommRing ℝ ≟ NonUnitalSeminormedCommRing ℝ
+          [Meta.synthInstance] ✅️ new goal SeminormedCommRing ℝ
+            [Meta.synthInstance.instances] #[@NormedCommRing.toSeminormedCommRing]
+        [Meta.synthInstance.apply] ✅️ apply @NormedCommRing.toSeminormedCommRing to SeminormedCommRing ℝ
+          [Meta.synthInstance.tryResolve] ✅️ SeminormedCommRing ℝ ≟ SeminormedCommRing ℝ
+          [Meta.synthInstance] ✅️ new goal NormedCommRing ℝ
+            [Meta.synthInstance.instances] #[@NormedField.toNormedCommRing, @CommCStarAlgebra.toNormedCommRing, normedCommRing]
+        [Meta.synthInstance.apply] ✅️ apply normedCommRing to NormedCommRing ℝ
+          [Meta.synthInstance.tryResolve] ✅️ NormedCommRing ℝ ≟ NormedCommRing ℝ
+          [Meta.synthInstance.answer] ✅️ NormedCommRing ℝ
+        [Meta.synthInstance.resume] ✅️ propagating NormedCommRing ℝ to subgoal NormedCommRing ℝ of SeminormedCommRing ℝ
+          [Meta.synthInstance.resume] size: 1
+          [Meta.synthInstance.answer] ✅️ SeminormedCommRing ℝ
+        [Meta.synthInstance.resume] ✅️ propagating SeminormedCommRing
+              ℝ to subgoal SeminormedCommRing ℝ of NonUnitalSeminormedCommRing ℝ
+          [Meta.synthInstance.resume] size: 2
+          [Meta.synthInstance.answer] ✅️ NonUnitalSeminormedCommRing ℝ
+        [Meta.synthInstance.resume] ✅️ propagating NonUnitalSeminormedCommRing
+              ℝ to subgoal NonUnitalSeminormedCommRing ℝ of NonUnitalSeminormedRing ℝ
+          [Meta.synthInstance.resume] size: 3
+          [Meta.synthInstance.answer] ✅️ NonUnitalSeminormedRing ℝ
+        [Meta.synthInstance.resume] ✅️ propagating NonUnitalSeminormedRing
+              ℝ to subgoal NonUnitalSeminormedRing ℝ of Fin 8 → SeminormedAddCommGroup ℝ
+          [Meta.synthInstance.resume] size: 4
+        [Meta.synthInstance.resume] ✅️ propagating Fin 8 →
+              NonUnitalSeminormedRing ℝ to subgoal Fin 8 → NonUnitalSeminormedRing ℝ of Fin 8 → SeminormedAddCommGroup ℝ
+          [Meta.synthInstance.resume] size: 8
+          [Meta.synthInstance.answer] ✅️ Fin 8 → SeminormedAddCommGroup ℝ
+        [Meta.synthInstance] result fun i ↦ NonUnitalSeminormedRing.toSeminormedAddCommGroup
+    [Meta.synthInstance] ✅️ new goal NormedSpace ℝ ℝ
+      [Meta.synthInstance.instances] #[@NormedAlgebra.toNormedSpace, @NormedSpace.complexToReal, @NormedField.toNormedSpace, @InnerProductSpace.toNormedSpace]
+  [Meta.synthInstance.apply] ✅️ apply @InnerProductSpace.toNormedSpace to NormedSpace ℝ ℝ
+    [Meta.synthInstance.tryResolve] ✅️ NormedSpace ℝ ℝ ≟ NormedSpace ℝ ℝ
+      [Meta.synthInstance] ✅️ RCLike ℝ
+        [Meta.synthInstance] ✅️ new goal RCLike ℝ
+          [Meta.synthInstance.instances] #[Real.instRCLike]
+        [Meta.synthInstance.apply] ✅️ apply Real.instRCLike to RCLike ℝ
+          [Meta.synthInstance.tryResolve] ✅️ RCLike ℝ ≟ RCLike ℝ
+          [Meta.synthInstance.answer] ✅️ RCLike ℝ
+        [Meta.synthInstance] result Real.instRCLike
+    [Meta.synthInstance] ✅️ new goal InnerProductSpace ℝ ℝ
+      [Meta.synthInstance.instances] #[@RCLike.innerProductSpace, @RCLike.toInnerProductSpaceReal]
+  [Meta.synthInstance.apply] ✅️ apply @RCLike.toInnerProductSpaceReal to InnerProductSpace ℝ ℝ
+    [Meta.synthInstance.tryResolve] ✅️ InnerProductSpace ℝ ℝ ≟ InnerProductSpace ℝ ℝ
+      [Meta.synthInstance] ✅️ RCLike ℝ
+        [Meta.synthInstance] result Real.instRCLike (cached)
+    [Meta.synthInstance.answer] ✅️ InnerProductSpace ℝ ℝ
+  [Meta.synthInstance.resume] ✅️ propagating InnerProductSpace ℝ ℝ to subgoal InnerProductSpace ℝ ℝ of NormedSpace ℝ ℝ
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance.answer] ✅️ NormedSpace ℝ ℝ
+  [Meta.synthInstance.resume] ✅️ propagating NormedSpace ℝ ℝ to subgoal NormedSpace ℝ ℝ of NormedSpace ℝ ℝ⁸
+    [Meta.synthInstance.resume] size: 2
+  [Meta.synthInstance.resume] ✅️ propagating Fin 8 →
+        NormedSpace ℝ ℝ to subgoal Fin 8 → NormedSpace ℝ ℝ of NormedSpace ℝ ℝ⁸
+    [Meta.synthInstance.resume] size: 4
+    [Meta.synthInstance.answer] ✅️ NormedSpace ℝ ℝ⁸
+  [Meta.synthInstance] result PiLp.normedSpace 2 ℝ fun x ↦ ℝ
+[Meta.synthInstance] ✅️ NormedAddCommGroup ℂ
+  [Meta.synthInstance] ✅️ new goal NormedAddCommGroup ℂ
+    [Meta.synthInstance.instances] #[@NonUnitalNormedRing.toNormedAddCommGroup, instNormedAddCommGroup]
+  [Meta.synthInstance.apply] ✅️ apply instNormedAddCommGroup to NormedAddCommGroup ℂ
+    [Meta.synthInstance.tryResolve] ✅️ NormedAddCommGroup ℂ ≟ NormedAddCommGroup ℂ
+    [Meta.synthInstance.answer] ✅️ NormedAddCommGroup ℂ
+  [Meta.synthInstance] result instNormedAddCommGroup
+[Meta.synthInstance] ✅️ NormedSpace ℝ ℂ
+  [Meta.synthInstance] ✅️ new goal NormedSpace ℝ ℂ
+    [Meta.synthInstance.instances] #[@NormedAlgebra.toNormedSpace, @NormedSpace.complexToReal, @NormedField.toNormedSpace, @InnerProductSpace.toNormedSpace]
+  [Meta.synthInstance.apply] ✅️ apply @InnerProductSpace.toNormedSpace to NormedSpace ℝ ℂ
+    [Meta.synthInstance.tryResolve] ✅️ NormedSpace ℝ ℂ ≟ NormedSpace ℝ ℂ
+      [Meta.synthInstance] ✅️ RCLike ℝ
+        [Meta.synthInstance] result Real.instRCLike (cached)
+    [Meta.synthInstance] ✅️ new goal InnerProductSpace ℝ ℂ
+      [Meta.synthInstance.instances] #[@RCLike.innerProductSpace, @RCLike.toInnerProductSpaceReal, instInnerProductSpaceRealComplex]
+  [Meta.synthInstance.apply] ✅️ apply instInnerProductSpaceRealComplex to InnerProductSpace ℝ ℂ
+    [Meta.synthInstance.tryResolve] ✅️ InnerProductSpace ℝ ℂ ≟ InnerProductSpace ℝ ℂ
+    [Meta.synthInstance.answer] ✅️ InnerProductSpace ℝ ℂ
+  [Meta.synthInstance.resume] ✅️ propagating InnerProductSpace ℝ ℂ to subgoal InnerProductSpace ℝ ℂ of NormedSpace ℝ ℂ
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance.answer] ✅️ NormedSpace ℝ ℂ
+  [Meta.synthInstance] result instInnerProductSpaceRealComplex.toNormedSpace
+[Meta.synthInstance] ✅️ OfNat ℕ 8
+  [Meta.synthInstance] ✅️ new goal OfNat ℕ 8
+    [Meta.synthInstance.instances] #[@Lean.Grind.Semiring.ofNat, @instOfNatAtLeastTwo, instOfNatNat]
+  [Meta.synthInstance.apply] ✅️ apply instOfNatNat to OfNat ℕ 8
+    [Meta.synthInstance.tryResolve] ✅️ OfNat ℕ 8 ≟ OfNat ℕ 8
+    [Meta.synthInstance.answer] ✅️ OfNat ℕ 8
+  [Meta.synthInstance] result instOfNatNat 8
+[Meta.synthInstance] ✅️ NormedAddCommGroup ℝ⁸
+  [Meta.synthInstance] result PiLp.normedAddCommGroup 2 fun x ↦ ℝ (cached)
+[Meta.synthInstance] ✅️ NormedSpace ℝ ℝ⁸
+  [Meta.synthInstance] result PiLp.normedSpace 2 ℝ fun x ↦ ℝ (cached)
+[Meta.synthInstance] ✅️ NormedAddCommGroup ℂ
+  [Meta.synthInstance] result instNormedAddCommGroup (cached)
+[Meta.synthInstance] ✅️ NormedSpace ℝ ℂ
+  [Meta.synthInstance] result instInnerProductSpaceRealComplex.toNormedSpace (cached)
+[Meta.synthInstance] ✅️ OfNat ℕ 8
+  [Meta.synthInstance] ✅️ new goal OfNat ℕ 8
+    [Meta.synthInstance.instances] #[@Lean.Grind.Semiring.ofNat, @instOfNatAtLeastTwo, instOfNatNat]
+  [Meta.synthInstance.apply] ✅️ apply instOfNatNat to OfNat ℕ 8
+    [Meta.synthInstance.tryResolve] ✅️ OfNat ℕ 8 ≟ OfNat ℕ 8
+    [Meta.synthInstance.answer] ✅️ OfNat ℕ 8
+  [Meta.synthInstance] result instOfNatNat 8
+[Meta.synthInstance] ✅️ FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+  [Meta.synthInstance] ✅️ new goal FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.instances] #[@SchwartzMap.instFourierPair]
+  [Meta.synthInstance.apply] ✅️ apply @SchwartzMap.instFourierPair to FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.tryResolve] ✅️ FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ) ≟ FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+      [Meta.synthInstance] ✅️ InnerProductSpace ℝ ℝ⁸
+        [Meta.synthInstance] result PiLp.innerProductSpace fun x ↦ ℝ (cached)
+    [Meta.synthInstance] ✅️ new goal CompleteSpace ℂ
+      [Meta.synthInstance.instances] #[@complete_of_compact, @complete_of_proper, @completeSpace_of_cauSeq_isComplete, @DiscreteUniformity.instCompleteSpace, @RCLike.toCompleteSpace, @TopologicalSpace.UpgradedIsCompletelyPseudoMetrizableSpace.toCompleteSpace, @TopologicalSpace.UpgradedIsCompletelyMetrizableSpace.toCompleteSpace, @NonUnitalCStarAlgebra.toCompleteSpace, @CStarAlgebra.toCompleteSpace, Complex.instCompleteSpace]
+  [Meta.synthInstance.apply] ✅️ apply Complex.instCompleteSpace to CompleteSpace ℂ
+    [Meta.synthInstance.tryResolve] ✅️ CompleteSpace ℂ ≟ CompleteSpace ℂ
+    [Meta.synthInstance.answer] ✅️ CompleteSpace ℂ
+  [Meta.synthInstance.resume] ✅️ propagating CompleteSpace ℂ to subgoal CompleteSpace ℂ of FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+    [Meta.synthInstance.resume] size: 1
+    [Meta.synthInstance.answer] ✅️ FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+  [Meta.synthInstance] result SchwartzMap.instFourierPair
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:343:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:346:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FourierPair 𝓢(ℝ⁸, ℂ) 𝓢(ℝ⁸, ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:347:58: error: unsolved goals
+x : ℝ⁸
+u : ℝ := ‖x‖ ^ 2
+hx : 0 < u
+hx2 : u ≠ 2
+hu : 0 < u
+hu2 : u ≠ 2
+hF : 𝓕 g = sorry
+⊢ sorry () = (↑π * I / 8640) • a + (I / (240 * ↑π)) • b
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:361:10: warning: `SchwartzMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:361:33: warning: `SchwartzMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:348:10: warning: This simp argument is unused:
+  g
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_smul, MagicFunction.a.Fourier.eig_a, MagicFunction.b.Fourier.eig_b,
+    -FourierTransform.fourierCLE_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:348:13: warning: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, map_smul, MagicFunction.a.Fourier.eig_a, MagicFunction.b.Fourier.eig_b,
+    -FourierTransform.fourierCLE_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:348:22: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, map_sub, MagicFunction.a.Fourier.eig_a, MagicFunction.b.Fourier.eig_b,
+    -FourierTransform.fourierCLE_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:348:32: warning: This simp argument is unused:
+  MagicFunction.a.Fourier.eig_a
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, map_sub, map_smul, MagicFunction.b.Fourier.eig_b, -FourierTransform.fourierCLE_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:348:63: warning: This simp argument is unused:
+  MagicFunction.b.Fourier.eig_b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, map_sub, map_smul, MagicFunction.a.Fourier.eig_a, -FourierTransform.fourierCLE_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:361:10: warning: This simp argument is unused:
+  SchwartzMap.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [SchwartzMap.smul_apply, smul_eq_mul, ha, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:361:33: warning: This simp argument is unused:
+  SchwartzMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [SchwartzMap.add_apply, smul_eq_mul, ha, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+work_spl_mi/probe/SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:854:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (𝓕 g) x
+in the target expression
+  (𝓕 g) x = ↑π / 2160 * ↑(Real.sin (π * ‖x‖ ^ 2 / 2)) ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, ↑(B t) * ↑(rexp (-π * ‖x‖ ^ 2 * t))
+
+case pos
+x : ℝ⁸
+hx : 0 < ‖x‖ ^ 2
+hx2 : ‖x‖ ^ 2 = 2
+hsin : Real.sin (π * ‖x‖ ^ 2 / 2) = 0
+hRHS : ↑π / 2160 * ↑(Real.sin (π * ‖x‖ ^ 2 / 2)) ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, ↑(B t) * ↑(rexp (-π * ‖x‖ ^ 2 * t)) = 0
+c : ℕ → ℝ := fun n ↦ 1 + 1 / (↑n + 1)
+xseq : ℕ → ℝ⁸ := fun n ↦ c n • x
+hc : Filter.Tendsto c Filter.atTop (𝓝 1)
+hxseq : Filter.Tendsto xseq Filter.atTop (𝓝 x)
+hFseq : Filter.Tendsto (fun n ↦ (𝓕 g) (xseq n)) Filter.atTop (𝓝 ((𝓕 g) x))
+useq : ℕ → ℝ := fun n ↦ ‖xseq n‖ ^ 2
+huseq_gt2 : ∀ (n : ℕ), 2 < useq n
+hEqseq :
+  ∀ (n : ℕ),
+    (𝓕 g) (xseq n) =
+      ↑π / 2160 * ↑(Real.sin (π * useq n / 2)) ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, ↑(B t) * ↑(rexp (-π * useq n * t))
+μ : Measure ℝ := volume.restrict (Set.Ioi 0)
+M : ℝ := ∫ (t : ℝ), ‖↑(B t) * ↑(rexp (-π * 2 * t))‖ ∂μ
+hM_int : Integrable (fun t ↦ ‖↑(B t) * ↑(rexp (-π * 2 * t))‖) μ
+hInt_bound : ∀ (n : ℕ), ‖∫ (t : ℝ) in Set.Ioi 0, ↑(B t) * ↑(rexp (-π * useq n * t))‖ ≤ M
+hsin_tendsto : Filter.Tendsto (fun n ↦ Real.sin (π * useq n / 2) ^ 2) Filter.atTop (𝓝 0)
+hRHSseq0 :
+  Filter.Tendsto
+    (fun n ↦ ↑π / 2160 * ↑(Real.sin (π * useq n / 2)) ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, ↑(B t) * ↑(rexp (-π * useq n * t)))
+    Filter.atTop (𝓝 0)
+hSeq0 : Filter.Tendsto (fun n ↦ (𝓕 g) (xseq n)) Filter.atTop (𝓝 0)
+hLHS : (𝓕 g) x = 0
+⊢ (𝓕 g) x = ↑π / 2160 * ↑(Real.sin (π * ‖x‖ ^ 2 / 2)) ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, ↑(B t) * ↑(rexp (-π * ‖x‖ ^ 2 * t))

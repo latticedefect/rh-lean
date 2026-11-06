@@ -1,0 +1,31 @@
+'RiemannHypothesis.TaperDrift.cosGaussWin_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.integral_gaussDrift_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.pow_le_factorial_div_pow_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.exp_mul_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.cgCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.abs_iteratedDeriv_cosGaussWin_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.annulusConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.integrable_domFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.integral_domFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannHypothesis.TaperDrift.abs_iteratedDeriv_taperWindow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.integral_abs_iteratedDeriv_taperWindow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.taper_iteratedDeriv_uniform_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.exists_uniform_taperWindow_L1_drift_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.norm_mellinWindow_le_integral_abs_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannHypothesis.TaperDrift.norm_mellinWindow_iteratedDeriv_taperWindow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

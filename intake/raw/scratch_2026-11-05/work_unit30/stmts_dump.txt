@@ -1,0 +1,1199 @@
+#### RH.BerryKeating.hasDerivAt_dilate
+namespace RH.BerryKeating
+section
+open Real MeasureTheory RH.Thesis.Throat
+/-- `H` generates the throat flow: `d/dx (U_x f)(u) = (U_x (A f))(u)`. -/
+@[blueprint "thm:rh-berrykeating-hasderivat-dilate"]
+theorem hasDerivAt_dilate {f : ℝ → ℝ} (hf : Differentiable ℝ f) (x u : ℝ) :
+    HasDerivAt (fun y => dilate y f u) (dilate x (bk f) u) x := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_hasDerivAt_dilate.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.bk_skew
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- `A` is skew, so `H = −iA` is symmetric: `⟨A f, g⟩ = −⟨f, A g⟩` for `C¹` compactly supported `f`, `g`. -/
+@[blueprint "thm:rh-berrykeating-bk-skew"]
+theorem bk_skew {f g : ℝ → ℝ} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g)
+    (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) :
+    ∫ u, bk f u * g u = -∫ u, f u * bk g u := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_bk_skew.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.mellin_dilate
+namespace RH.BerryKeating
+section
+open Real MeasureTheory RH.Thesis.Throat
+/-- The Mellin transform diagonalises the dilation flow: `𝓜(U_x f)(s) = e^{x(½ − s)} 𝓜f(s)`. -/
+@[blueprint "thm:rh-berrykeating-mellin-dilate"]
+theorem mellin_dilate (x : ℝ) (f : ℝ → ℝ) (s : ℂ) :
+    mellin (fun u => ((dilate x f u : ℝ) : ℂ)) s =
+      Complex.exp (x * (1 / 2 - s)) * mellin (fun u => ((f u : ℝ) : ℂ)) s := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_mellin_dilate.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.norm_exp_eigen
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- `|e^{x(½ − s)}| = e^{x(½ − Re s)}`. -/
+@[blueprint "thm:rh-berrykeating-norm-exp-eigen"]
+theorem norm_exp_eigen (x : ℝ) (s : ℂ) :
+    ‖Complex.exp (x * (1 / 2 - s))‖ = Real.exp (x * (1 / 2 - s.re)) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_norm_exp_eigen.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.eigen_unitary_iff
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- The Mellin multiplier of the flow is unitary for every `x` exactly on the critical line. -/
+@[blueprint "thm:rh-berrykeating-eigen-unitary-iff"]
+theorem eigen_unitary_iff (s : ℂ) :
+    (∀ x : ℝ, ‖Complex.exp (x * (1 / 2 - s))‖ = 1) ↔ s.re = 1 / 2 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_eigen_unitary_iff.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.mellin_gaussian
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- `∫₀^∞ e^{−πu²} u^{s−1} du = Γℝ(s)/2`. -/
+@[blueprint "thm:rh-berrykeating-mellin-gaussian"]
+theorem mellin_gaussian {s : ℂ} (hs : 0 < s.re) :
+    mellin (fun u : ℝ => ((exp (-π * u ^ 2) : ℝ) : ℂ)) s = Complex.Gammaℝ s / 2 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_mellin_gaussian.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.mellin_xi
+namespace RH.BerryKeating
+section
+open Real MeasureTheory RH.Thesis.Throat
+/-- The throat's ground state `ξ` has Mellin spectrum `2^{1/4} Γℝ(s)/2`. -/
+@[blueprint "thm:rh-berrykeating-mellin-xi"]
+theorem mellin_xi {s : ℂ} (hs : 0 < s.re) :
+    mellin (fun u => ((xi u : ℝ) : ℂ)) s = ((2 ^ (1 / 4 : ℝ) : ℝ) : ℂ) * (Complex.Gammaℝ s / 2) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_mellin_xi.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.tsum_mellin_xi_periodized
+namespace RH.BerryKeating
+section
+open Real MeasureTheory RH.Thesis.Throat
+/-- The ground state dilated by every positive integer: `∑ₙ 𝓜(ξ(n·))(s) = 2^{1/4}/2 · Λ(s)` for `Re s > 1`. -/
+@[blueprint "thm:rh-berrykeating-tsum-mellin-xi-periodized"]
+theorem tsum_mellin_xi_periodized {s : ℂ} (hs : 1 < s.re) :
+    ∑' n : ℕ, mellin (fun u => ((xi (((n : ℝ) + 1) * u) : ℝ) : ℂ)) s =
+      ((2 ^ (1 / 4 : ℝ) : ℝ) : ℂ) / 2 * completedRiemannZeta s := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_tsum_mellin_xi_periodized.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.bk_area
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- Area of the Berry–Keating phase-space region `{x ≥ ℓ, p ≥ ℓ′, xp ≤ E}`. -/
+@[blueprint "thm:rh-berrykeating-bk-area"]
+theorem bk_area {l l' E : ℝ} (hl : 0 < l) (hl' : 0 < l') (hE : 0 < E) :
+    ∫ x in l..E / l', (E / x - l') = E * log (E / (l * l')) - E + l * l' := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_bk_area.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.bk_count
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- With `ℓ = 1`, `ℓ′ = 2π` (one Planck cell `ℓℓ′ = 2π`), the semiclassical count `(E/2π)(log(E/2π) − 1) + 1`. -/
+@[blueprint "thm:rh-berrykeating-bk-count"]
+theorem bk_count {E : ℝ} (hE : 0 < E) :
+    (∫ x in (1 : ℝ)..E / (2 * π), (E / x - 2 * π)) / (2 * π) =
+      E / (2 * π) * (log (E / (2 * π)) - 1) + 1 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_bk_count.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.bk_density
+namespace RH.BerryKeating
+section
+open Real MeasureTheory
+/-- The Berry–Keating density of states `log(E/2π)/2π`. -/
+@[blueprint "thm:rh-berrykeating-bk-density"]
+theorem bk_density (E : ℝ) (hE : 0 < E) :
+    HasDerivAt (fun E => E / (2 * π) * (log (E / (2 * π)) - 1) + 1)
+      (log (E / (2 * π)) / (2 * π)) E := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_bk_density.solution
+end
+end RH.BerryKeating
+
+#### RH.BerryKeating.Operator.eigenvalue_real_of_isSelfAdjoint
+namespace RH.BerryKeating.Operator
+section
+open scoped InnerProductSpace
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+/-- An eigenvalue of an unbounded self-adjoint operator is real. -/
+@[blueprint "thm:rh-berrykeating-operator-eigenvalue-real-of-isselfadjoint"]
+theorem eigenvalue_real_of_isSelfAdjoint {A : E →ₗ.[ℂ] E} (hA : IsSelfAdjoint A)
+    {μ : ℂ} (v : A.domain) (hv : (v : E) ≠ 0) (hAv : A v = μ • (v : E)) : μ.im = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Operator_eigenvalue_real_of_isSelfAdjoint.solution
+end
+end RH.BerryKeating.Operator
+
+#### RH.BerryKeating.Operator.riemannHypothesis_of_berryKeating
+namespace RH.BerryKeating.Operator
+section
+open scoped InnerProductSpace
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+/-- **Hilbert–Pólya, unbounded, Berry–Keating normalisation.** Every nontrivial zero `ρ` an eigenvalue `−i(ρ − ½)` of a
+self-adjoint `A` ⟹ `RiemannHypothesis`. -/
+@[blueprint "thm:rh-berrykeating-operator-riemannhypothesis-of-berrykeating"]
+theorem riemannHypothesis_of_berryKeating (A : E →ₗ.[ℂ] E) (hA : IsSelfAdjoint A)
+    (hspec : ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 →
+      ∃ v : A.domain, (v : E) ≠ 0 ∧ A v = (-Complex.I * (s - 1 / 2)) • (v : E)) :
+    RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Operator_riemannHypothesis_of_berryKeating.solution
+end
+end RH.BerryKeating.Operator
+
+#### RH.BerryKeating.Theta.periodized_eq
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- **(a)** For `u > 0`, `P(u) = 2^{1/4} (ϑ(u²) − 1)/2` where `ϑ(t) = ∑_{n ∈ ℤ} e^{−π n² t}` is Mathlib's even
+theta kernel `evenKernel 0 t`. -/
+@[blueprint "thm:rh-berrykeating-theta-periodized-eq"]
+theorem periodized_eq {u : ℝ} (hu : 0 < u) :
+    periodized u = 2 ^ (1 / 4 : ℝ) * ((HurwitzZeta.evenKernel 0 (u ^ 2) - 1) / 2) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_periodized_eq.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.hasSum_xi_periodized
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- Positive-integer dilates of the ground state sum to `2^{1/4}(ϑ(u²) − 1)/2`. -/
+@[blueprint "thm:rh-berrykeating-theta-hassum-xi-periodized"]
+theorem hasSum_xi_periodized {u : ℝ} (hu : 0 < u) :
+    HasSum (fun n : ℕ => xi (((n : ℝ) + 1) * u))
+      (2 ^ (1 / 4 : ℝ) * ((evenKernel 0 (u ^ 2) - 1) / 2)) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_hasSum_xi_periodized.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.hasMellin_strip
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory HurwitzZeta
+/-- **Strip form of the weak FE-pair Mellin transform.** For `0 < Re s < k` the transform of
+`f − f₀ − ε x^{-k} g₀` (subtract BOTH constant terms) converges and equals `Λ(s)`. -/
+@[blueprint "thm:rh-berrykeating-theta-hasmellin-strip"]
+theorem hasMellin_strip (P : WeakFEPair ℂ) {s : ℂ} (h0 : 0 < s.re) (hk : s.re < P.k) :
+    HasMellin (fun x => P.f x - P.f₀ - (P.ε * ((x ^ (-P.k) : ℝ) : ℂ)) * P.g₀) s (P.Λ s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_hasMellin_strip.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.hasMellin_thetaReg
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- Strip form of the theta Mellin transform: for `0 < Re s < 1/2`, `Λ`-half of `ϑ − 1 − t^{-1/2}`. -/
+@[blueprint "thm:rh-berrykeating-theta-hasmellin-thetareg"]
+theorem hasMellin_thetaReg {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1 / 2) :
+    HasMellin thetaReg s ((hurwitzEvenFEPair 0).Λ s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_hasMellin_thetaReg.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.hasMellin_periodized
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- Beyond the strip, `Re s > 1`: the plain Mellin transform of `P` is `2^{1/4}/2 · Λ(s)` (the integral form of
+`tsum_mellin_xi_periodized`). -/
+@[blueprint "thm:rh-berrykeating-theta-hasmellin-periodized"]
+theorem hasMellin_periodized {s : ℂ} (h1 : 1 < s.re) :
+    HasMellin (fun u => ((periodized u : ℝ) : ℂ)) s
+      (((2 ^ (1 / 4 : ℝ) / 2 : ℝ) : ℂ) * completedRiemannZeta s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_hasMellin_periodized.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.hasMellin_periodizedReg
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- **(b), strip form.** For `0 < Re s < 1` the regularised periodized ground state
+`P(u) − 2^{1/4}/(2u)` has a convergent Mellin transform, equal to `2^{1/4}/2 · Λ(s)`. -/
+@[blueprint "thm:rh-berrykeating-theta-hasmellin-periodizedreg"]
+theorem hasMellin_periodizedReg {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) :
+    HasMellin (fun u => ((periodizedReg u : ℝ) : ℂ)) s
+      (((2 ^ (1 / 4 : ℝ) / 2 : ℝ) : ℂ) * completedRiemannZeta s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_hasMellin_periodizedReg.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.completedRiemannZeta_eq_mellin_periodizedReg
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- **(b), strip form, solved for `Λ`.** For `0 < Re s < 1`,
+`Λ(s) = (2/2^{1/4}) · 𝓜(P(u) − 2^{1/4}/(2u))(s)`. -/
+@[blueprint "thm:rh-berrykeating-theta-completedriemannzeta-eq-mellin-periodizedreg"]
+theorem completedRiemannZeta_eq_mellin_periodizedReg {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) :
+    completedRiemannZeta s =
+      ((2 / 2 ^ (1 / 4 : ℝ) : ℝ) : ℂ) * mellin (fun u => ((periodizedReg u : ℝ) : ℂ)) s := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_completedRiemannZeta_eq_mellin_periodizedReg.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Theta.riemannZeta_eq_zero_iff_mellin_periodizedReg
+namespace RH.BerryKeating.Theta
+section
+open Real MeasureTheory RH.Thesis.Throat HurwitzZeta
+/-- **Connes' spectral realisation, simplest form.** For `0 < Re s < 1`: `ζ(s) = 0` exactly when the regularised
+Mellin spectrum `𝓜(P(u) − 2^{1/4}/(2u))` of the periodized ground state vanishes at `s`. -/
+@[blueprint "thm:rh-berrykeating-theta-riemannzeta-eq-zero-iff-mellin-periodizedreg"]
+theorem riemannZeta_eq_zero_iff_mellin_periodizedReg {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) :
+    riemannZeta s = 0 ↔ mellin (fun u => ((periodizedReg u : ℝ) : ℂ)) s = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Theta_riemannZeta_eq_zero_iff_mellin_periodizedReg.solution
+end
+end RH.BerryKeating.Theta
+
+#### RH.BerryKeating.Plancherel.throat_spectral_exp
+namespace RH.BerryKeating.Plancherel
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis.Throat
+open scoped FourierTransform
+/-- **The spectral side of the throat (exponential form).** For real `x`,
+`1/√cosh x = (1/π) ∫_ℝ ‖𝓜ξ(½ + it)‖² e^{−ixt} dt`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-throat-spectral-exp"]
+theorem throat_spectral_exp (x : ℝ) :
+    ((1 / √(cosh x) : ℝ) : ℂ) =
+      ((1 / π : ℝ) : ℂ) * ∫ t : ℝ, Complex.exp (-((x * t : ℝ) : ℂ) * Complex.I) *
+        ((‖specM t‖ ^ 2 : ℝ) : ℂ) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_throat_spectral_exp.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.throat_spectral
+namespace RH.BerryKeating.Plancherel
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis.Throat
+open scoped FourierTransform
+/-- **The spectral side of the throat (real form).** For real `x`,
+`1/√cosh x = (1/π) ∫_ℝ ‖𝓜ξ(½ + it)‖² cos(x t) dt`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-throat-spectral"]
+theorem throat_spectral (x : ℝ) :
+    1 / √(cosh x) = (1 / π) * ∫ t : ℝ, ‖specM t‖ ^ 2 * Real.cos (x * t) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_throat_spectral.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.integral_specM_sq
+namespace RH.BerryKeating.Plancherel
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis.Throat
+open scoped FourierTransform
+/-- Normalisation (Mellin–Plancherel for `ξ`): `∫_ℝ ‖𝓜ξ(½ + it)‖² dt = π`, i.e. `(1/2π)∫‖𝓜ξ‖² = ∫₀^∞ ξ² = ½`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-integral-specm-sq"]
+theorem integral_specM_sq : ∫ t : ℝ, ‖specM t‖ ^ 2 = π := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_integral_specM_sq.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.throat_spectral_gammaR
+namespace RH.BerryKeating.Plancherel
+section
+open Real MeasureTheory
+open scoped FourierTransform
+/-- **The spectral side of the throat, `Γℝ` form.** For real `x`,
+`1/√cosh x = (√2/(4π)) ∫_ℝ ‖Γℝ(½ + it)‖² cos(x t) dt`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-throat-spectral-gammar"]
+theorem throat_spectral_gammaR (x : ℝ) :
+    1 / √(cosh x) = (√2 / (4 * π)) *
+      ∫ t : ℝ, ‖Complex.Gammaℝ (1 / 2 + (t : ℂ) * Complex.I)‖ ^ 2 * Real.cos (x * t) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_throat_spectral_gammaR.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.throat_spectral_gamma
+namespace RH.BerryKeating.Plancherel
+section
+open Real MeasureTheory
+open scoped FourierTransform
+/-- **The spectral side of the throat, Gamma form.** For real `x`,
+`1/√cosh x = (√2 / (4π√π)) ∫_ℝ ‖Γ(¼ + it/2)‖² cos(x t) dt` (`= (2π)^{−3/2} ∫ |Γ(¼+it/2)|² cos(xt) dt`). -/
+@[blueprint "thm:rh-berrykeating-plancherel-throat-spectral-gamma"]
+theorem throat_spectral_gamma (x : ℝ) :
+    1 / √(cosh x) = (√2 / (4 * π * √π)) *
+      ∫ t : ℝ, ‖Complex.Gamma (1 / 4 + ((t / 2 : ℝ) : ℂ) * Complex.I)‖ ^ 2 * Real.cos (x * t) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_throat_spectral_gamma.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.fourier_psi_eq_specM
+namespace RH.BerryKeating.Plancherel
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis.Throat
+open scoped FourierTransform
+/-- `𝓕ψ(t/2π) = 𝓜ξ(½ + it)`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-fourier-psi-eq-specm"]
+theorem fourier_psi_eq_specM (w : ℝ) : 𝓕 psi w = specM (2 * π * w) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_fourier_psi_eq_specM.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.norm_Gamma_le
+namespace RH.BerryKeating.Plancherel
+section
+open Real MeasureTheory
+open scoped FourierTransform
+/-- `‖Γ(z)‖ ≤ Γ(Re z)` for `Re z > 0`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-norm-gamma-le"]
+theorem norm_Gamma_le {z : ℂ} (hz : 0 < z.re) : ‖Complex.Gamma z‖ ≤ Real.Gamma z.re := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_norm_Gamma_le.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.psi_parseval
+namespace RH.BerryKeating.Plancherel
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis.Throat
+open scoped FourierTransform
+/-- **Parseval for `ψ`.** `∫ ψ(u+y) ψ(u) du = ∫ e^{2πiyw} 𝓕ψ(w) 𝓕ψ(−w) dw`. -/
+@[blueprint "thm:rh-berrykeating-plancherel-psi-parseval"]
+theorem psi_parseval (y : ℝ) :
+    ∫ u, psi (u + y) * psi u =
+      ∫ w, Complex.exp (((2 * π * y * w : ℝ) : ℂ) * Complex.I) * (𝓕 psi w * 𝓕 psi (-w)) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_psi_parseval.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Plancherel.throat_halfLine
+namespace RH.BerryKeating.Plancherel
+section
+open Real MeasureTheory RH.Thesis.Throat
+open scoped FourierTransform
+/-- The throat pairing over `ℝ` is twice the pairing over the half-line (`ξ` is even). -/
+@[blueprint "thm:rh-berrykeating-plancherel-throat-halfline"]
+theorem throat_halfLine (y : ℝ) :
+    ∫ v in Set.Ioi (0 : ℝ), xi v * dilate y xi v = 1 / √(cosh y) / 2 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Plancherel_throat_halfLine.solution
+end
+end RH.BerryKeating.Plancherel
+
+#### RH.BerryKeating.Density.re_digamma_sub_half_log_le
+namespace RH.BerryKeating.Density
+section
+open RH.Plans.DigammaFix.ArchLogSharp
+open Filter Topology
+/-- **Series-side estimate.** For `y ≥ 1`,
+`|Re ψ(¼ + iy) − ½ log(y² + 1/16)| ≤ ∑ₘ 2/((m − ¼)² + y²)`. -/
+@[blueprint "thm:rh-berrykeating-density-re-digamma-sub-half-log-le"]
+theorem re_digamma_sub_half_log_le {y : ℝ} (hy : 1 ≤ y) :
+    |(Complex.digamma (1 / 4 + (y : ℂ) * Complex.I)).re - Real.log (y ^ 2 + 1 / 16) / 2| ≤ tailB y := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_re_digamma_sub_half_log_le.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Density.re_digamma_sub_log_le
+namespace RH.BerryKeating.Density
+section
+open RH.Plans.DigammaFix.ArchLogSharp
+open Filter Topology
+/-- **Quantitative form.** For `y ≥ 1`, `|Re ψ(¼ + iy) − log y| ≤ ∑ₘ 2/((m−¼)² + y²) + 1/(32 y²)`. -/
+@[blueprint "thm:rh-berrykeating-density-re-digamma-sub-log-le"]
+theorem re_digamma_sub_log_le {y : ℝ} (hy : 1 ≤ y) :
+    |(Complex.digamma (1 / 4 + (y : ℂ) * Complex.I)).re - Real.log y| ≤ tailB y + 1 / (32 * y ^ 2) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_re_digamma_sub_log_le.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Density.tendsto_re_digamma_sub_log
+namespace RH.BerryKeating.Density
+section
+open Filter Topology
+/-- **Stirling for the digamma on the line `Re z = ¼`:** `Re ψ(¼ + iy) − log y → 0` as `y → +∞`. -/
+@[blueprint "thm:rh-berrykeating-density-tendsto-re-digamma-sub-log"]
+theorem tendsto_re_digamma_sub_log :
+    Tendsto (fun y : ℝ => (Complex.digamma (1 / 4 + (y : ℂ) * Complex.I)).re - Real.log y) atTop (𝓝 0) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_tendsto_re_digamma_sub_log.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Density.archKernel_sub_log_le
+namespace RH.BerryKeating.Density
+section
+open RH.Plans.DigammaFix.ArchLogSharp
+open Filter Topology
+/-- **Explicit error.** For `τ ≥ 2`, `|archKernel τ − log(τ/2π)| ≤ ∑ₘ 2/((m−¼)² + (τ/2)²) + 1/(32 (τ/2)²)`. -/
+@[blueprint "thm:rh-berrykeating-density-archkernel-sub-log-le"]
+theorem archKernel_sub_log_le {τ : ℝ} (hτ : 2 ≤ τ) :
+    |RH.Thesis.archKernel τ - Real.log (τ / (2 * Real.pi))| ≤ tailB (τ / 2) + 1 / (32 * (τ / 2) ^ 2) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_archKernel_sub_log_le.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Density.archKernel_sub_log_tendsto
+namespace RH.BerryKeating.Density
+section
+open Filter Topology
+/-- **The Weil archimedean kernel is the Berry–Keating log:** `archKernel τ − log(τ/2π) → 0` as `τ → +∞`
+(`archKernel τ = Re ψ(¼ + iτ/2) − log π`). -/
+@[blueprint "thm:rh-berrykeating-density-archkernel-sub-log-tendsto"]
+theorem archKernel_sub_log_tendsto :
+    Tendsto (fun τ : ℝ => RH.Thesis.archKernel τ - Real.log (τ / (2 * Real.pi))) atTop (𝓝 0) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_archKernel_sub_log_tendsto.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Density.archKernel_div_sub_bk_tendsto
+namespace RH.BerryKeating.Density
+section
+open Filter Topology
+/-- **The match with the Berry–Keating density, normalised:** `archKernel τ/2π − log(τ/2π)/2π → 0`. -/
+@[blueprint "thm:rh-berrykeating-density-archkernel-div-sub-bk-tendsto"]
+theorem archKernel_div_sub_bk_tendsto :
+    Tendsto (fun τ : ℝ => RH.Thesis.archKernel τ / (2 * Real.pi) - Real.log (τ / (2 * Real.pi)) / (2 * Real.pi))
+      atTop (𝓝 0) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_archKernel_div_sub_bk_tendsto.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Density.archKernel_div_sub_deriv_bkCount_tendsto
+namespace RH.BerryKeating.Density
+section
+open Filter Topology
+/-- **Weil archimedean kernel against the Berry–Keating semiclassical density:**
+`archKernel τ/2π − (d/dE)[(E/2π)(log(E/2π) − 1) + 1]_{E = τ} → 0` as `τ → +∞`. -/
+@[blueprint "thm:rh-berrykeating-density-archkernel-div-sub-deriv-bkcount-tendsto"]
+theorem archKernel_div_sub_deriv_bkCount_tendsto :
+    Tendsto (fun τ : ℝ => RH.Thesis.archKernel τ / (2 * Real.pi) - deriv bkCount τ) atTop (𝓝 0) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Density_archKernel_div_sub_deriv_bkCount_tendsto.solution
+end
+end RH.BerryKeating.Density
+
+#### RH.BerryKeating.Boundary.fricke_fricke
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+/-- `R` is an involution (off `u = 0`): `R (R f) = f`. -/
+@[blueprint "thm:rh-berrykeating-boundary-fricke-fricke"]
+theorem fricke_fricke {f : ℝ → ℝ} {u : ℝ} (hu : u ≠ 0) : fricke (fricke f) u = f u := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_fricke_fricke.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.fricke_pairing
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+/-- **`R` is an isometry of the throat pairing on `(0, ∞)`**: `∫₀^∞ (R f)(R g) du = ∫₀^∞ f g du`
+(no integrability needed; this is the change of variables `w = 1/u`, `dw = u⁻² du`). -/
+@[blueprint "thm:rh-berrykeating-boundary-fricke-pairing"]
+theorem fricke_pairing (f g : ℝ → ℝ) :
+    ∫ u in Ioi (0 : ℝ), fricke f u * fricke g u = ∫ u in Ioi (0 : ℝ), f u * g u := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_fricke_pairing.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.fricke_dilate
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter RH.Thesis.Throat
+open scoped Topology
+/-- **`R U_x = U_{−x} R`**: the Fricke reflection inverts the dilation flow, exactly (every `u`). -/
+@[blueprint "thm:rh-berrykeating-boundary-fricke-dilate"]
+theorem fricke_dilate (x : ℝ) (f : ℝ → ℝ) (u : ℝ) :
+    fricke (dilate x f) u = dilate (-x) (fricke f) u := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_fricke_dilate.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.bk_fricke
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+/-- **`A` anticommutes with `R`**: `A (R f) = −R (A f)` (`u ≠ 0`, `f` differentiable at `u⁻¹`). -/
+@[blueprint "thm:rh-berrykeating-boundary-bk-fricke"]
+theorem bk_fricke {f : ℝ → ℝ} {u : ℝ} (hu : u ≠ 0) (hf : DifferentiableAt ℝ f u⁻¹) :
+    bk (fricke f) u = -fricke (bk f) u := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_bk_fricke.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.bk_swaps_sectors
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+/-- `H = −iA` is `A` up to the unit `−i`, so it also swaps the sectors; the sector-PRESERVING operators are the
+even functions of `H`, e.g. the symmetrised flow `U_x + U_{−x}` (`fricke_cosh_dilate`). -/
+@[blueprint "thm:rh-berrykeating-boundary-bk-swaps-sectors"]
+theorem bk_swaps_sectors {f : ℝ → ℝ} (hd : ∀ u : ℝ, 0 < u → DifferentiableAt ℝ f u) :
+    (IsEven f → IsOdd (bk f)) ∧ (IsOdd f → IsEven (bk f)) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_bk_swaps_sectors.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.dirichlet_of_isOdd
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+/-- **Dirichlet datum.** An odd-sector function vanishes at the Fricke point: `f(1) = 0`, i.e. `φ_f(0) = 0`. -/
+@[blueprint "thm:rh-berrykeating-boundary-dirichlet-of-isodd"]
+theorem dirichlet_of_isOdd {f : ℝ → ℝ} (hf : IsOdd f) : f 1 = 0 ∧ logChart f 0 = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_dirichlet_of_isOdd.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.neumann_of_isEven
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+/-- **Neumann datum.** An even-sector function has `(A f)(1) = f′(1) + f(1)/2 = 0`, i.e. `φ_f′(0) = 0`
+(differentiability of `f` on `(0, ∞)` assumed). -/
+@[blueprint "thm:rh-berrykeating-boundary-neumann-of-iseven"]
+theorem neumann_of_isEven {f : ℝ → ℝ} (hf : IsEven f) (hd : ∀ u : ℝ, 0 < u → DifferentiableAt ℝ f u) :
+    bk f 1 = 0 ∧ deriv f 1 + f 1 / 2 = 0 ∧ HasDerivAt (logChart f) 0 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_neumann_of_isEven.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.halfLine_adjoint_eigen_plus
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+open scoped InnerProductSpace ComplexConjugate ContDiff LinearPMap
+/-- **`e^{−v}` solves `T† ψ = i ψ`** on the half-line: it lies in the domain of the adjoint of
+`T = −i d/dv` on `C_c^∞(0, ∞)` and is an eigenvector with eigenvalue `+i`. -/
+@[blueprint "thm:rh-berrykeating-boundary-halfline-adjoint-eigen-plus"]
+theorem halfLine_adjoint_eigen_plus :
+    ∃ hψ : psiPlus ∈ (Thalf†).domain, Thalf† ⟨psiPlus, hψ⟩ = Complex.I • psiPlus := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_halfLine_adjoint_eigen_plus.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.halfLine_ker_plus
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+open scoped InnerProductSpace ComplexConjugate ContDiff LinearPMap
+/-- **Deficiency space `N₊ = ker (T† − i)` is exactly the line spanned by `e^{−v}`** (dimension 1). -/
+@[blueprint "thm:rh-berrykeating-boundary-halfline-ker-plus"]
+theorem halfLine_ker_plus (ψ : (Thalf†).domain)
+    (h : Thalf† ψ = Complex.I • (ψ : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))))) :
+    ∃ c : ℂ, (ψ : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ)))) = c • psiPlus := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_halfLine_ker_plus.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.halfLine_ker_minus
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+open scoped InnerProductSpace ComplexConjugate ContDiff LinearPMap
+/-- **Deficiency space `N₋ = ker (T† + i)` is zero** on the half-line: the only candidate `e^{+v}` is not in
+`L²(0, ∞)`. Together with `halfLine_ker_plus`: deficiency indices `(1, 0)`. -/
+@[blueprint "thm:rh-berrykeating-boundary-halfline-ker-minus"]
+theorem halfLine_ker_minus (ψ : (Thalf†).domain)
+    (h : Thalf† ψ = (-Complex.I) • (ψ : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ))))) :
+    (ψ : Lp ℂ 2 (volume.restrict (Ioi (0 : ℝ)))) = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_halfLine_ker_minus.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.halfLine_adjoint_not_isSelfAdjoint
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+open scoped InnerProductSpace ComplexConjugate ContDiff LinearPMap
+/-- **The adjoint of the half-line operator is not self-adjoint** (it has the non-real eigenvalue `i`), so `T†` is
+not even symmetric and `T` is not essentially self-adjoint. -/
+@[blueprint "thm:rh-berrykeating-boundary-halfline-adjoint-not-isselfadjoint"]
+theorem halfLine_adjoint_not_isSelfAdjoint : ¬ IsSelfAdjoint (Thalf†) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_halfLine_adjoint_not_isSelfAdjoint.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.fullLine_ker_plus
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+open scoped InnerProductSpace ComplexConjugate ContDiff LinearPMap
+/-- **Full line, no boundary: deficiency `(0, 0)` on the `+i` side.** `T† ψ = i ψ` has only the zero solution
+in `L²(ℝ)`, because `e^{−v}` blows up at `−∞`. -/
+@[blueprint "thm:rh-berrykeating-boundary-fullline-ker-plus"]
+theorem fullLine_ker_plus (ψ : (Tfull†).domain)
+    (h : Tfull† ψ = Complex.I • (ψ : Lp ℂ 2 (volume.restrict (univ : Set ℝ)))) :
+    (ψ : Lp ℂ 2 (volume.restrict (univ : Set ℝ))) = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_fullLine_ker_plus.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Boundary.fullLine_ker_minus
+namespace RH.BerryKeating.Boundary
+section
+open RH.BerryKeating
+open Real MeasureTheory Set Filter
+open scoped Topology
+open scoped InnerProductSpace ComplexConjugate ContDiff LinearPMap
+/-- **Full line, no boundary: deficiency `(0, 0)` on the `−i` side**, because `e^{+v}` blows up at `+∞`. -/
+@[blueprint "thm:rh-berrykeating-boundary-fullline-ker-minus"]
+theorem fullLine_ker_minus (ψ : (Tfull†).domain)
+    (h : Tfull† ψ = (-Complex.I) • (ψ : Lp ℂ 2 (volume.restrict (univ : Set ℝ)))) :
+    (ψ : Lp ℂ 2 (volume.restrict (univ : Set ℝ))) = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Boundary_fullLine_ker_minus.solution
+end
+end RH.BerryKeating.Boundary
+
+#### RH.BerryKeating.Modular.dist_iy_dilate
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- On the imaginary axis the dilation `y ↦ eˣ y` is a translation: `dist(i y, i eˣ y) = |x|`. -/
+@[blueprint "thm:rh-berrykeating-modular-dist-iy-dilate"]
+theorem dist_iy_dilate (y : ℝ) (hy : 0 < y) (x : ℝ) :
+    dist (iy y hy) (iy (exp x * y) (by positivity)) = |x| := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_dist_iy_dilate.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.diagMat_isometry
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- `D_x` is an isometry of `ℍ` (Mathlib: `SL(2, ℝ)` acts isometrically). -/
+@[blueprint "thm:rh-berrykeating-modular-diagmat-isometry"]
+theorem diagMat_isometry (x : ℝ) : Isometry (fun z : ℍ => diagMat x • z) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_diagMat_isometry.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.dilation_is_geodesic_translation
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **Target 1, combined**: the dilation `iy ↦ i eˣ y` is the action of `diag(e^{x/2}, e^{-x/2})`,
+an isometry of `ℍ`, and moves every point of the axis by hyperbolic distance exactly `|x|`. -/
+@[blueprint "thm:rh-berrykeating-modular-dilation-is-geodesic-translation"]
+theorem dilation_is_geodesic_translation (x : ℝ) (y : ℝ) (hy : 0 < y) :
+    diagMat x • iy y hy = iy (exp x * y) (by positivity) ∧ dist (iy y hy) (diagMat x • iy y hy) = |x| := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_dilation_is_geodesic_translation.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.S_smul_axisPt
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **`S` acts on the imaginary axis as `i y ↦ i / y`, i.e. `v ↦ −v` in the log chart.** -/
+@[blueprint "thm:rh-berrykeating-modular-s-smul-axispt"]
+theorem S_smul_axisPt (v : ℝ) : ModularGroup.S • axisPt v = axisPt (-v) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_S_smul_axisPt.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.Sr_conj_diagMat
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **`S D_x S⁻¹ = D_{−x}` (matrix form in `SL₂(ℝ)`)** — the exact analogue of `R U_x = U_{−x} R`
+in `BKBoundary.lean`. -/
+@[blueprint "thm:rh-berrykeating-modular-sr-conj-diagmat"]
+theorem Sr_conj_diagMat (x : ℝ) : Sr * diagMat x * Sr⁻¹ = diagMat (-x) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_Sr_conj_diagMat.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.fricke_dictionary
+namespace RH.BerryKeating.Modular
+section
+open RH.BerryKeating.Boundary
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **Dictionary: BK throat ↔ Hartnoll–Yang modular geodesic.** Under `u = y` (`v = log u` the chart
+coordinate, the point `i eᵛ` of the imaginary axis):
+1. the throat flow `U_x` is the action of `D_x = diag(e^{x/2}, e^{−x/2})`: the chart value of `U_x f`
+   at `v` is the chart value of `f` at the log-height of `D_x · (i eᵛ)`;
+2. the Fricke reflection `R` is `S`: the chart value of `R f` at `v` is the chart value of `f` at the
+   log-height of `S · (i eᵛ)` (which is `−v`);
+3. both are intertwined as in `BKBoundary`: `R U_x = U_{−x} R` on the throat ↔ `S D_x = D_{−x} S` on `ℍ`;
+4. `D_x` moves the axis by hyperbolic distance `|x|`, and `S` fixes `i`, the chart origin `u = 1`. -/
+@[blueprint "thm:rh-berrykeating-modular-fricke-dictionary"]
+theorem fricke_dictionary (f : ℝ → ℝ) (x v : ℝ) :
+    logChart (RH.Thesis.Throat.dilate x f) v = logChart f (axisCoord (diagMat x • axisPt v)) ∧
+    logChart (fricke f) v = logChart f (axisCoord (ModularGroup.S • axisPt v)) ∧
+    (∀ u, fricke (RH.Thesis.Throat.dilate x f) u = RH.Thesis.Throat.dilate (-x) (fricke f) u) ∧
+    ModularGroup.S • (diagMat x • axisPt v) = diagMat (-x) • (ModularGroup.S • axisPt v) ∧
+    dist (axisPt v) (diagMat x • axisPt v) = |x| ∧
+    ModularGroup.S • axisPt 0 = axisPt 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_fricke_dictionary.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.fricke_eq_slash
+namespace RH.BerryKeating.Modular
+section
+open RH.BerryKeating.Boundary
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The weight factor `u⁻¹` of `R` is the (modulus of the) automorphy factor of `S`.**
+For `u > 0`, `(R f)(u) = |j(S, i u)|⁻¹ · f(Im(S · i u))` with `j(S, z) = c z + d = z`: the weight-one
+modulus slash of `f(Im ·)` by `S` at the point `i u` of the geodesic. -/
+@[blueprint "thm:rh-berrykeating-modular-fricke-eq-slash"]
+theorem fricke_eq_slash (f : ℝ → ℝ) (u : ℝ) (hu : 0 < u) :
+    fricke f u = ‖UpperHalfPlane.denom (ModularGroup.S : GL (Fin 2) ℝ) (iy u hu : ℂ)‖⁻¹ *
+      f (ModularGroup.S • iy u hu).im := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_fricke_eq_slash.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.evenKernel_inv_of_S
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The theta functional equation, derived from `jacobiTheta_S_smul`:** for `t > 0`,
+`ϑ(1/t) = √t · ϑ(t)` with `ϑ = evenKernel 0` (Mathlib's even theta kernel). -/
+@[blueprint "thm:rh-berrykeating-modular-evenkernel-inv-of-s"]
+theorem evenKernel_inv_of_S {t : ℝ} (ht : 0 < t) :
+    HurwitzZeta.evenKernel 0 t⁻¹ = t ^ (1 / 2 : ℝ) * HurwitzZeta.evenKernel 0 t := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_evenKernel_inv_of_S.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.periodizedReg_isEven
+namespace RH.BerryKeating.Modular
+section
+open RH.BerryKeating.Boundary RH.BerryKeating.Theta
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The regularised periodized ground state is exactly Fricke-even** (no defect):
+`R P_reg = P_reg`, i.e. `P_reg` lies in the even sector. -/
+@[blueprint "thm:rh-berrykeating-modular-periodizedreg-iseven"]
+theorem periodizedReg_isEven : IsEven periodizedReg := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_periodizedReg_isEven.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.mellin_fricke
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **Fricke reflection ↔ the Mellin symmetry `s ↦ 1 − s`** (any complex-valued `f`, any `s`; no
+convergence hypothesis, since the change of variables `w = 1/u` is an identity of Bochner integrals). -/
+@[blueprint "thm:rh-berrykeating-modular-mellin-fricke"]
+theorem mellin_fricke (f : ℝ → ℂ) (s : ℂ) :
+    mellin (fun t : ℝ => ((t⁻¹ : ℝ) : ℂ) * f t⁻¹) s = mellin f (1 - s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_mellin_fricke.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.mellin_periodizedReg_symm
+namespace RH.BerryKeating.Modular
+section
+open RH.BerryKeating.Theta
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The Mellin spectrum of the regularised periodized ground state is symmetric under `s ↦ 1 − s`**,
+because the state is Fricke-even (equivalently, `Λ(s) = Λ(1−s)` in the strip, via `BKTheta.lean`). -/
+@[blueprint "thm:rh-berrykeating-modular-mellin-periodizedreg-symm"]
+theorem mellin_periodizedReg_symm (s : ℂ) :
+    mellin (fun u => ((periodizedReg u : ℝ) : ℂ)) s = mellin (fun u => ((periodizedReg u : ℝ) : ℂ)) (1 - s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_mellin_periodizedReg_symm.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.axisPt_mem_fd_iff
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The axis meets the fundamental domain exactly in the ray `{i y : y ≥ 1}`** (`v ≥ 0` in the log chart). -/
+@[blueprint "thm:rh-berrykeating-modular-axispt-mem-fd-iff"]
+theorem axisPt_mem_fd_iff (v : ℝ) : axisPt v ∈ ModularGroup.fd ↔ 0 ≤ v := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_axisPt_mem_fd_iff.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.dirichlet_on_axis
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **Dirichlet on the whole axis for `σ`-odd functions** (this is the Hartnoll–Yang wall:
+odd Maass forms vanish on `Re τ = 0`): if `F ∘ σ = −F` then `F(i eᵛ) = 0` for every `v`. -/
+@[blueprint "thm:rh-berrykeating-modular-dirichlet-on-axis"]
+theorem dirichlet_on_axis {F : ℍ → ℝ} (hF : ∀ z, F (reflect z) = -F z) (v : ℝ) :
+    F (axisPt v) = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_dirichlet_on_axis.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.orderOf_S
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- `S` has order `4` in `SL₂(ℤ)`. -/
+@[blueprint "thm:rh-berrykeating-modular-orderof-s"]
+theorem orderOf_S : orderOf ModularGroup.S = 4 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_orderOf_S.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.orderOf_ST
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- `S T` has order `6` in `SL₂(ℤ)`. -/
+@[blueprint "thm:rh-berrykeating-modular-orderof-st"]
+theorem orderOf_ST : orderOf (ModularGroup.S * ModularGroup.T) = 6 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_orderOf_ST.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.stabilizer_I_eq_pow
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The corner `τ = i`: its stabiliser in `SL₂(ℤ)` is the cyclic group `⟨S⟩ = {1, S, S², S³}` of order 4**
+(`S² = −1`; the image in `PSL₂(ℤ)` has order 2). -/
+@[blueprint "thm:rh-berrykeating-modular-stabilizer-i-eq-pow"]
+theorem stabilizer_I_eq_pow (g : SL(2, ℤ)) :
+    g • UpperHalfPlane.I = UpperHalfPlane.I ↔ ∃ k < 4, g = ModularGroup.S ^ k := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_stabilizer_I_eq_pow.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Modular.stabilizer_rho_eq_pow
+namespace RH.BerryKeating.Modular
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+/-- **The corner `τ = ρ = e^{2πi/3}`: its stabiliser in `SL₂(ℤ)` is the cyclic group `⟨S T⟩` of order 6**
+(`(S T)³ = −1`; the image in `PSL₂(ℤ)` has order 3). -/
+@[blueprint "thm:rh-berrykeating-modular-stabilizer-rho-eq-pow"]
+theorem stabilizer_rho_eq_pow (g : SL(2, ℤ)) :
+    g • UpperHalfPlane.ρ = UpperHalfPlane.ρ ↔ ∃ k < 6, g = (ModularGroup.S * ModularGroup.T) ^ k := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_stabilizer_rho_eq_pow.solution
+end
+end RH.BerryKeating.Modular
+
+#### RH.BerryKeating.Heisenberg.logDeriv_tate_critical
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis
+open scoped FourierTransform
+/-- **The log-derivative of the Tate multiplier on the critical line is the archimedean kernel.**
+`(γ′/γ)(½+it) = archKernel t`, in particular real. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-logderiv-tate-critical"]
+theorem logDeriv_tate_critical (t : ℝ) :
+    logDeriv tate (1 / 2 + (t : ℂ) * Complex.I) = ((archKernel t : ℝ) : ℂ) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_logDeriv_tate_critical.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.norm_tate_critical
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis
+open scoped FourierTransform
+/-- **The Tate multiplier is unitary on the critical line**: `|γ(½+it)| = 1`. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-norm-tate-critical"]
+theorem norm_tate_critical (t : ℝ) : ‖tate (1 / 2 + (t : ℂ) * Complex.I)‖ = 1 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_norm_tate_critical.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.tate_gaussC
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis
+open scoped FourierTransform
+/-- **Tate's local functional equation for the dilated Gaussians.** For `c > 0` and `0 < Re s < 1`,
+`𝓜(ĝ)(s) = [Γℝ(s)/Γℝ(1−s)] · 𝓜(g)(1−s)` with `g = e^{−πc²u²}` (Mellin transform on `(0,∞)`,
+Fourier transform `e^{−2πixξ}`). The multiplier is `tate s = Γℝ(s)/Γℝ(1−s) = π^{½−s} Γ(s/2)/Γ((1−s)/2)`
+(the brief wrote the inverse `Γℝ(1−s)/Γℝ(s)`; that is the multiplier in `𝓜g(1−s) = γ·𝓜ĝ(s)`). -/
+@[blueprint "thm:rh-berrykeating-heisenberg-tate-gaussc"]
+theorem tate_gaussC {c : ℝ} (hc : 0 < c) {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) :
+    mellin (𝓕 (gaussC c)) s = tate s * mellin (gaussC c) (1 - s) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_tate_gaussC.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.heis_xi
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating RH.BerryKeating.Plancherel
+open Real MeasureTheory RH.Thesis RH.Thesis.Throat
+open scoped FourierTransform
+/-- **Item (3): the operator identity for the Gaussian ground state.**
+`∫ ln|u| ξ(u)² du + ∫ ln|w| (𝓕ξ)(w)² dw = (1/π) ∫_ℝ archKernel(t) ‖𝓜ξ(½+it)‖² dt`:
+the quadratic form of Heisenberg's `ln|x| + ln|p|` on `ξ` is the quadratic form of the Mellin multiplier
+`archKernel`. Constants: `∫ ‖𝓜ξ‖² = π` (`integral_specM_sq`), `‖ξ‖₂ = 1`, so the right side is
+`archKernel` averaged against the probability density `‖𝓜ξ‖²/π`. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-heis-xi"]
+theorem heis_xi : heis xi = (1 / π) * ∫ t : ℝ, archKernel t * ‖specM t‖ ^ 2 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_heis_xi.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.heis_dilate_xi_eq_specQuad
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis RH.Thesis.Throat
+open scoped FourierTransform
+/-- **Item (3) on the whole family `U_x ξ`:** for every width `x`,
+`∫ ln|u| (U_xξ)² + ∫ ln|w| (𝓕U_xξ)² = (1/π) ∫ archKernel(t) ‖𝓜(U_xξ)(½+it)‖² dt`. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-heis-dilate-xi-eq-specquad"]
+theorem heis_dilate_xi_eq_specQuad (x : ℝ) : heis (dilate x xi) = specQuad (dilate x xi) := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_heis_dilate_xi_eq_specQuad.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.archKernel_mono
+namespace RH.BerryKeating.Heisenberg
+section
+open Real MeasureTheory RH.Thesis
+open scoped FourierTransform
+/-- **Monotonicity of the archimedean kernel in `|t|`.** Each term of the digamma series increases
+with `|t|`, so `archKernel t ≤ archKernel u` whenever `|t| ≤ |u|`. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-archkernel-mono"]
+theorem archKernel_mono {t u : ℝ} (h : |t| ≤ |u|) : archKernel t ≤ archKernel u := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_archKernel_mono.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.archKernel_zero_le
+namespace RH.BerryKeating.Heisenberg
+section
+open Real MeasureTheory RH.Thesis
+open scoped FourierTransform
+/-- **`archKernel t ≥ archKernel 0 = ψ(¼) − log π`** for every `t`. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-archkernel-zero-le"]
+theorem archKernel_zero_le (t : ℝ) : archKernel 0 ≤ archKernel t := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_archKernel_zero_le.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.archKernel_zero_le_heis_xi
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis RH.Thesis.Throat
+open scoped FourierTransform
+/-- **Heisenberg's logarithmic uncertainty principle with the Weil constant, for `ξ`:**
+`∫ ln|u| ξ² + ∫ ln|w| (𝓕ξ)² ≥ ψ(¼) − log π` (with `‖ξ‖₂ = 1`). -/
+@[blueprint "thm:rh-berrykeating-heisenberg-archkernel-zero-le-heis-xi"]
+theorem archKernel_zero_le_heis_xi : archKernel 0 ≤ heis xi := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_archKernel_zero_le_heis_xi.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.specQuad_dilate
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis RH.Thesis.Throat
+open scoped FourierTransform
+/-- **The multiplier `archKernel` commutes with the Berry–Keating dilation flow**: `Q(U_x f) = Q(f)` for every
+real `f` and every `x` (both operators are multiplications in the Mellin variable). -/
+@[blueprint "thm:rh-berrykeating-heisenberg-specquad-dilate"]
+theorem specQuad_dilate (x : ℝ) (f : ℝ → ℝ) : specQuad (dilate x f) = specQuad f := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_specQuad_dilate.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.BerryKeating.Heisenberg.heis_dilate
+namespace RH.BerryKeating.Heisenberg
+section
+open RH.BerryKeating
+open Real MeasureTheory RH.Thesis RH.Thesis.Throat
+open scoped FourierTransform
+/-- **Dilation invariance of Heisenberg's logarithmic functional.** `ln|u|` shifts by `−x` and `ln|w|` by `+x`
+under `U_x`, so the sum `∫ ln|u| f² + ∫ ln|w| (𝓕f)²` is invariant, given Plancherel `‖𝓕f‖₂ = ‖f‖₂` and the
+integrability of the four integrands. -/
+@[blueprint "thm:rh-berrykeating-heisenberg-heis-dilate"]
+theorem heis_dilate (x : ℝ) {f : ℝ → ℝ} (h2 : Integrable (fun u => f u ^ 2))
+    (hl : Integrable (fun u => Real.log |u| * f u ^ 2))
+    (h2' : Integrable (fun u => fhat f u ^ 2))
+    (hl' : Integrable (fun u => Real.log |u| * fhat f u ^ 2))
+    (hP : ∫ u, fhat f u ^ 2 = ∫ u, f u ^ 2) : heis (dilate x f) = heis f := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Heisenberg_heis_dilate.solution
+end
+end RH.BerryKeating.Heisenberg
+
+#### RH.LaxMilgram.lax_milgram
+namespace RH.LaxMilgram
+section
+open scoped InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+/-- **Lax–Milgram** (Prove2me statement): a coercive continuous bilinear form induces a continuous linear isomorphism. -/
+@[blueprint "thm:rh-laxmilgram-lax-milgram"]
+theorem lax_milgram {B : V →L[ℝ] V →L[ℝ] ℝ} (coercive : IsCoercive B) : Nonempty (V ≃L[ℝ] V) := by p2m_exact_reverting @P2MW.S_RH_LaxMilgram_lax_milgram.solution
+end
+end RH.LaxMilgram
+
+#### RH.LaxMilgram.operator_of_coercive
+namespace RH.LaxMilgram
+section
+open scoped InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+/-- The operator of a coercive form: `⟪T v, w⟫ = B v w`, `T` invertible, with the coercivity margin. -/
+@[blueprint "thm:rh-laxmilgram-operator-of-coercive"]
+theorem operator_of_coercive {B : V →L[ℝ] V →L[ℝ] ℝ} (coercive : IsCoercive B) :
+    ∃ T : V ≃L[ℝ] V, (∀ v w, ⟪T v, w⟫_ℝ = B v w) ∧ ∃ C > 0, ∀ v, C * ‖v‖ ^ 2 ≤ ⟪T v, v⟫_ℝ := by p2m_exact_reverting @P2MW.S_RH_LaxMilgram_operator_of_coercive.solution
+end
+end RH.LaxMilgram
+
+#### RH.LaxMilgram.norm_realisation_of_coercive
+namespace RH.LaxMilgram
+section
+open scoped InnerProductSpace
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+omit [CompleteSpace V] in
+/-- A coercive form is a squared norm: `C‖v‖² ≤ B v v`, and `B v v = 0` only at `v = 0`. -/
+@[blueprint "thm:rh-laxmilgram-norm-realisation-of-coercive"]
+theorem norm_realisation_of_coercive {B : V →L[ℝ] V →L[ℝ] ℝ} (coercive : IsCoercive B) :
+    ∃ C > 0, (∀ v, C * ‖v‖ ^ 2 ≤ B v v) ∧ ∀ v, B v v = 0 ↔ v = 0 := by p2m_exact_reverting @P2MW.S_RH_LaxMilgram_norm_realisation_of_coercive.solution
+end
+end RH.LaxMilgram
+
+#### RH.LPMargin.flux_identity
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+/-- **The cusp flux is rank one.**  `2 Re⟨Bf,f⟩ = −|Σ c_i|²`. -/
+@[blueprint "thm:rh-lpmargin-flux-identity"]
+theorem flux_identity (w c : ι → ℂ) (hw : ∀ i, 0 < (w i).re) :
+    2 * (bpair w c).re = - Complex.normSq (∑ i, c i) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_flux_identity.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.margin_eq
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+@[blueprint "thm:rh-lpmargin-margin-eq"]
+theorem margin_eq (a : ℝ) (w c : ι → ℂ) (hw : ∀ i, 0 < (w i).re) :
+    margin a w c = (1 / 2) * Complex.normSq (∑ i, c i) - a * (energy w c).re := by p2m_exact_reverting @P2MW.S_RH_LPMargin_margin_eq.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.margin_single
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+/-- **The diagonal of the margin form is RH, zero by zero**: on the single resonance state `k_j`,
+`Q_a(k_j) = (Re w_j − a)/(2 Re w_j)`.  With `a = ¼` and `w_j = ρ/2` this vanishes exactly on the line. -/
+@[blueprint "thm:rh-lpmargin-margin-single"]
+theorem margin_single [DecidableEq ι] (a : ℝ) (w : ι → ℂ) (hw : ∀ i, 0 < (w i).re) (j : ι) :
+    margin a w (Pi.single j 1) = ((w j).re - a) / (2 * (w j).re) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_margin_single.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.margin_single_nonneg_iff
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+@[blueprint "thm:rh-lpmargin-margin-single-nonneg-iff"]
+theorem margin_single_nonneg_iff [DecidableEq ι] (a : ℝ) (w : ι → ℂ) (hw : ∀ i, 0 < (w i).re) (j : ι) :
+    0 ≤ margin a w (Pi.single j 1) ↔ a ≤ (w j).re := by p2m_exact_reverting @P2MW.S_RH_LPMargin_margin_single_nonneg_iff.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.energy_pair_pos
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+/-- Two distinct resonance states with `c = (1, −1)` have positive norm. -/
+@[blueprint "thm:rh-lpmargin-energy-pair-pos"]
+theorem energy_pair_pos (w : Fin 2 → ℂ) (hw : ∀ i, 0 < (w i).re) (hne : w 0 ≠ w 1) :
+    0 < (energy w ![1, -1]).re := by p2m_exact_reverting @P2MW.S_RH_LPMargin_energy_pair_pos.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.margin_pair_neg
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+/-- **The literal margin form is indefinite.**  For every `a > 0`, any two distinct resonance states
+`k_0, k_1` give a zero-flux state `k_0 − k_1` with `Q_a < 0`.  No hypothesis on where the `w_i` lie
+(beyond `Re > 0`): this is not RH-dependent. -/
+@[blueprint "thm:rh-lpmargin-margin-pair-neg"]
+theorem margin_pair_neg (a : ℝ) (ha : 0 < a) (w : Fin 2 → ℂ) (hw : ∀ i, 0 < (w i).re)
+    (hne : w 0 ≠ w 1) : margin a w ![1, -1] < 0 := by p2m_exact_reverting @P2MW.S_RH_LPMargin_margin_pair_neg.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.margin_line
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+/-- **On the unitary-zero line the margin form has no diagonal.**  For resonances `w_j = ¼ + i δ_j`
+and real coefficients `c`, with `u_{ij} = 2(δ_i − δ_j)` (the difference of the ordinates `γ`),
+`Q_{1/4}(Σ c_j k_j) = ½ Σ_{i,j} c_i c_j u_{ij}²/(1 + u_{ij}²)`.
+The kernel vanishes at `u = 0`, so the diagonal `Σ c_j²` (the Weil form) does not occur. -/
+@[blueprint "thm:rh-lpmargin-margin-line"]
+theorem margin_line (δ c : ι → ℝ) :
+    margin (1 / 4) (fun j => (1 / 4 : ℂ) + (δ j : ℂ) * Complex.I) (fun j => (c j : ℂ)) =
+      (1 / 2) * ∑ i, ∑ j, c i * c j * (4 * (δ i - δ j) ^ 2 / (1 + 4 * (δ i - δ j) ^ 2)) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_margin_line.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.energy_eq_integral
+namespace RH.LPMargin
+section
+open Complex
+variable {ι : Type*} [Fintype ι]
+/-- **Observability: the LP energy of a resonance state is the energy of its cusp output signal.**
+For `f = Σ c_i k_i` the outgoing signal is `y(u) = Σ_i c_i e^{−conj(w_i) u}` and
+`‖f‖² = ∫₀^∞ |y(u)|² du`.  (For `w_j = ¼ + iγ_j/2` the signal is `e^{−u/4} Σ c_j e^{−iγ_j u/2}`: the
+Weil explicit-formula trace at the translate `u/2`, times `e^{−u/4}`.) -/
+@[blueprint "thm:rh-lpmargin-energy-eq-integral"]
+theorem energy_eq_integral (w c : ι → ℂ) (hw : ∀ i, 0 < (w i).re) :
+    energy w c = ∫ u in Set.Ioi (0 : ℝ),
+      (((‖∑ i, c i * Complex.exp (-(starRingEnd ℂ (w i)) * (u : ℂ))‖ ^ 2 : ℝ)) : ℂ) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_energy_eq_integral.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.logDeriv_phi
+namespace RH.LPMargin
+section
+open Complex
+open ArithmeticFunction Real
+/-- **The explicit formula for `φ′/φ` (convergent region).**  For `Re s > 1`,
+`φ′/φ (s) = ψ(s − ½) − ψ(s) − 2 (Σ Λ(n) n^{1−2s} − Σ Λ(n) n^{−2s})`.
+The archimedean part is `ψ(s−½) − ψ(s)` (from `Γℝ(2s−1)/Γℝ(2s) = √π Γ(s−½)/Γ(s)`); the prime part is
+`−2 Σ Λ(n)(n − 1) n^{−2s}`; the `log π` terms cancel. -/
+@[blueprint "thm:rh-lpmargin-logderiv-phi"]
+theorem logDeriv_phi {s : ℂ} (hs : 1 < s.re) :
+    logDeriv phi s = Complex.digamma (s - 1 / 2) - Complex.digamma s
+      - 2 * (LSeries (fun n => (Λ n : ℂ)) (2 * s - 1) - LSeries (fun n => (Λ n : ℂ)) (2 * s)) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_logDeriv_phi.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.logDeriv_phi_hasSum
+namespace RH.LPMargin
+section
+open Complex
+open ArithmeticFunction Real
+/-- The same, as a convergent series: for `Re s > 1`,
+`Σ_n Λ(n)(n − 1) n^{−2s}` has sum `(ψ(s−½) − ψ(s) − φ′/φ(s))/2`. -/
+@[blueprint "thm:rh-lpmargin-logderiv-phi-hassum"]
+theorem logDeriv_phi_hasSum {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun n : ℕ => (Λ n : ℂ) * ((n : ℂ) - 1) / (n : ℂ) ^ (2 * s))
+      ((Complex.digamma (s - 1 / 2) - Complex.digamma s - logDeriv phi s) / 2) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_logDeriv_phi_hasSum.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.digamma_duplication
+namespace RH.LPMargin
+section
+open Complex
+open Real
+/-- **Legendre duplication for `ψ`**: `ψ(2z) = ½ψ(z) + ½ψ(z + ½) + log 2` for `Re z > 0`. -/
+@[blueprint "thm:rh-lpmargin-digamma-duplication"]
+theorem digamma_duplication {z : ℂ} (hz : 0 < z.re) :
+    Complex.digamma (2 * z) =
+      Complex.digamma z / 2 + Complex.digamma (z + 1 / 2) / 2 + (Real.log 2 : ℂ) := by p2m_exact_reverting @P2MW.S_RH_LPMargin_digamma_duplication.solution
+end
+end RH.LPMargin
+
+#### RH.LPMargin.arch_split
+namespace RH.LPMargin
+section
+open Complex
+open Real
+/-- **The archimedean part of `−φ′/φ` on the unitary line is even + odd Heisenberg kernel + `2 log 2`.**
+`2 Re ψ(½ + ir) − 2 log π = k_even(r) + k_odd(r) + 2 log 2`, where `k_even = RH.Thesis.archKernel`
+(Weil's kernel for `Γℝ(½+it)`) and `k_odd` is the same for `Γℝ(3/2+it)`.  So the scattering
+phase sees BOTH parities (the full `ℤ²` lattice, `Λ(2s)` rather than `Λ(s)`). -/
+@[blueprint "thm:rh-lpmargin-arch-split"]
+theorem arch_split (r : ℝ) :
+    2 * (Complex.digamma (1 / 2 + (r : ℂ) * Complex.I)).re - 2 * Real.log π =
+      RH.Thesis.archKernel r + archOdd r + 2 * Real.log 2 := by p2m_exact_reverting @P2MW.S_RH_LPMargin_arch_split.solution
+end
+end RH.LPMargin

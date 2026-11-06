@@ -1,0 +1,86 @@
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:178:28: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:451:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ρ'
+  has type
+    XiZeros
+  but is expected to have type
+    { u // xi u = 0 }
+  in the application
+    ↑ρ'
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:454:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ρ'
+  has type
+    XiZeros
+  but is expected to have type
+    { u // xi u = 0 }
+  in the application
+    ↑ρ'
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:457:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ρ'
+  has type
+    XiZeros
+  but is expected to have type
+    { u // xi u = 0 }
+  in the application
+    ↑ρ'
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:460:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ρ'
+  has type
+    XiZeros
+  but is expected to have type
+    { u // xi u = 0 }
+  in the application
+    ↑ρ'
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:463:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ρ'
+  has type
+    XiZeros
+  but is expected to have type
+    { u // xi u = 0 }
+  in the application
+    ↑ρ'
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:466:4: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ρ'
+  has type
+    XiZeros
+  but is expected to have type
+    { u // xi u = 0 }
+  in the application
+    ↑ρ'
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:751:8: warning: declaration uses `sorry`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:1219:47: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/tomblackburn/Developer/rh-lean/work_swing/src/RiemannHypothesis/KnifeT34.lean:1219:60: warning: Variable name `hC₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
