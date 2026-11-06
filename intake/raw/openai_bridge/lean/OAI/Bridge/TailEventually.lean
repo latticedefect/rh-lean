@@ -24,8 +24,8 @@ height can depend on `x` alone (`Y² ≥ 5 log x`), not on `N_k`.
   `PhotonLevelSignal.riemannHypothesis_of_photonLevels`, `HalfConnect` and OpenAI's chain at `½`.
 
 `TailEventually` is the input. For a fixed box it is what uniform convergence on compacts gives once `L(η₀)` has no zeros
-there (the front). So it is RH for `ζ·L(χ₋₃)` in its weakest local form. The levels themselves are hypotheses of the
-theorem: no `PhotonLevel` term is constructed in Lean yet.
+there (the front). So it is RH for `ζ·L(χ₋₃)` in its weakest local form. The constructed levels are
+`PhotonLevelCM.photonLevels`; `PhotonLevelsRH` discharges their level hypotheses.
 -/
 
 namespace OAI
