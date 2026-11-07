@@ -33,41 +33,41 @@ section Forms
 variable {p : ℕ} (B : BrandtTower p)
 
 /-- A real scalar acts on a complex vector as the corresponding complex scalar.
-Proof path: bookkeeping for the real form of step 5 on `ℂ^H`. -/
+Proof path: the natural Hodge route; bookkeeping for the real bilinear form of a Brandt level on `ℂ^H`. -/
 lemma real_smul_vec (c : ℝ) (u : Fin B.H → ℂ) : c • u = (c : ℂ) • u := by
   funext i; simp [Complex.real_smul]
 
 /-- The Eichler inner product is additive in its first argument.
-Proof path: makes the form of step 5 bilinear. -/
+Proof path: the natural Hodge route; makes the form of a Brandt level bilinear. -/
 lemma ip_add_left' (u u' v : Fin B.H → ℂ) : B.ip (u + u') v = B.ip u v + B.ip u' v := by
   rw [← B.ip_conj v (u + u'), B.ip_add_right, map_add, B.ip_conj, B.ip_conj]
 
 /-- A real scalar pulls out of the first argument of the Eichler inner product.
-Proof path: makes the form of step 5 real-bilinear. -/
+Proof path: the natural Hodge route; makes the form of a Brandt level real-bilinear. -/
 lemma ip_rsmul_left (c : ℝ) (u v : Fin B.H → ℂ) : B.ip (c • u) v = (c : ℂ) * B.ip u v := by
   rw [real_smul_vec, B.ip_smul_left]; simp
 
 /-- A real scalar pulls out of the second argument of the Eichler inner product.
-Proof path: makes the form of step 5 real-bilinear. -/
+Proof path: the natural Hodge route; makes the form of a Brandt level real-bilinear. -/
 lemma ip_rsmul_right (c : ℝ) (u v : Fin B.H → ℂ) : B.ip u (c • v) = (c : ℂ) * B.ip u v := by
   rw [real_smul_vec, B.ip_smul_right]
 
 /-- The photon coefficient `Re ⟪𝟙, u⟫` of a Brandt vector `u`.
-Proof path: the photon reflection in the form of step 5. -/
+Proof path: the natural Hodge route; the photon reflection in the form of a Brandt level. -/
 noncomputable def pc (u : Fin B.H → ℂ) : ℝ := (B.ip (photon B.H) u).re
 
 /-- The photon coefficient is additive.
-Proof path: makes the form of step 5 bilinear. -/
+Proof path: the natural Hodge route; makes the form of a Brandt level bilinear. -/
 lemma pc_add (u v : Fin B.H → ℂ) : pc B (u + v) = pc B u + pc B v := by
   simp [pc, B.ip_add_right]
 
 /-- The photon coefficient is homogeneous for real scalars.
-Proof path: makes the form of step 5 bilinear. -/
+Proof path: the natural Hodge route; makes the form of a Brandt level bilinear. -/
 lemma pc_smul (c : ℝ) (u : Fin B.H → ℂ) : pc B (c • u) = c * pc B u := by
   simp [pc, ip_rsmul_right]
 
 /-- The real bilinear form `B(u, v) = -Re ⟪u, v⟫ + 2 (Re ⟪𝟙, u⟫)(Re ⟪𝟙, v⟫) / mass` on `ℂ^H`: the negative Eichler form with the real photon direction reflected.
-Proof path: the form `B x` of the natural Hodge level built from a Brandt level (steps 5 and 9). -/
+Proof path: the natural Hodge route; the form `B x` of the natural Hodge level built from a Brandt level. -/
 noncomputable def brandtForm : LinearMap.BilinForm ℝ (Fin B.H → ℂ) :=
   LinearMap.mk₂ ℝ (fun u v => -(B.ip u v).re + 2 * pc B u * pc B v / B.mass)
     (fun u u' v => by
@@ -80,34 +80,34 @@ noncomputable def brandtForm : LinearMap.BilinForm ℝ (Fin B.H → ℂ) :=
       simp only [ip_rsmul_right, pc_smul, Complex.re_ofReal_mul]; ring)
 
 /-- The value of `brandtForm` on two vectors.
-Proof path: unfolding lemma for steps 5 and 9. -/
+Proof path: the natural Hodge route; unfolding lemma for the form of a Brandt level. -/
 lemma brandtForm_apply (u v : Fin B.H → ℂ) :
     brandtForm B u v = -(B.ip u v).re + 2 * pc B u * pc B v / B.mass := rfl
 
 
 /-- `brandtForm` is symmetric.
-Proof path: the `symm` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `symm` field of the natural Hodge level. -/
 lemma brandtForm_symm (u v : Fin B.H → ℂ) : brandtForm B u v = brandtForm B v u := by
   have h : (B.ip u v).re = (B.ip v u).re := by
     rw [← B.ip_conj u v]; simp
   simp only [brandtForm_apply, h]; ring
 
 /-- The all-ones photon scaled to unit `brandtForm`-length, `mass^{-1/2} • 𝟙`.
-Proof path: the photon `H x` of the natural Hodge level; the scaling makes it preserved by degeneracy maps (step 11). -/
+Proof path: the natural Hodge route; the photon `H x` of the natural Hodge level; the scaling makes it preserved by the scaling maps between levels. -/
 noncomputable def unitPhoton : Fin B.H → ℂ := (B.mass ^ (-(1 / 2 : ℝ))) • photon B.H
 
 /-- The photon coefficient of the all-ones vector is the mass.
-Proof path: evaluates `brandtForm` on the photon (steps 5 and 9). -/
+Proof path: the natural Hodge route; evaluates `brandtForm` on the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it. -/
 lemma pc_photon : pc B (photon B.H) = B.mass := by
   simp [pc, B.ip_photon_photon]
 
 /-- The real part of `⟪u, 𝟙⟫` is the photon coefficient of `u`.
-Proof path: evaluates `brandtForm` against the photon (steps 5 and 9). -/
+Proof path: the natural Hodge route; evaluates `brandtForm` against the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it. -/
 lemma ip_photon_right_re (u : Fin B.H → ℂ) : (B.ip u (photon B.H)).re = pc B u := by
   rw [pc, ← B.ip_conj]; simp
 
 /-- For a nonempty level, `B(u, 𝟙)` is the photon coefficient of `u`.
-Proof path: identifies `B`-orthogonality to the photon with vanishing photon coefficient (steps 5 and 9). -/
+Proof path: the natural Hodge route; identifies `B`-orthogonality to the photon with vanishing photon coefficient, for the Hodge hypothesis of a Brandt level. -/
 lemma brandtForm_photon_right (hH : 0 < B.H) (u : Fin B.H → ℂ) :
     brandtForm B u (photon B.H) = pc B u := by
   have hm := B.mass_pos hH
@@ -115,14 +115,14 @@ lemma brandtForm_photon_right (hH : 0 < B.H) (u : Fin B.H → ℂ) :
   field_simp; ring
 
 /-- For a nonempty level, `B(𝟙, u)` is the photon coefficient of `u`.
-Proof path: the symmetric counterpart of the previous identity (steps 5 and 9). -/
+Proof path: the natural Hodge route; evaluates `brandtForm` with the photon on the left, for the Hodge hypothesis of a Brandt level. -/
 lemma brandtForm_photon_left (hH : 0 < B.H) (u : Fin B.H → ℂ) :
     brandtForm B (photon B.H) u = pc B u := by
   rw [brandtForm_symm, brandtForm_photon_right B hH]
 
 
 /-- The unit photon has `B(H, H) > 0` at a nonempty Brandt level.
-Proof path: the `pos` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `pos` field of the natural Hodge level. -/
 lemma brandtForm_unit_pos (hH : 0 < B.H) :
     0 < brandtForm B (unitPhoton B) (unitPhoton B) := by
   have hm := B.mass_pos hH
@@ -134,7 +134,7 @@ lemma brandtForm_unit_pos (hH : 0 < B.H) :
   rw [h1]; positivity
 
 /-- A vector with `⟪𝟙, u⟫ = 0` is `B`-orthogonal to the unit photon.
-Proof path: the `orth` field of the natural Hodge level, applied to the cusp vectors `v g` (step 9). -/
+Proof path: the natural Hodge route; the `orth` field of the natural Hodge level, applied to the cusp vectors `v g`. -/
 lemma brandtForm_orth (hH : 0 < B.H) (u : Fin B.H → ℂ) (hu : B.ip (photon B.H) u = 0) :
     brandtForm B u (unitPhoton B) = 0 := by
   unfold unitPhoton
@@ -143,7 +143,7 @@ lemma brandtForm_orth (hH : 0 < B.H) (u : Fin B.H → ℂ) (hu : B.ip (photon B.
   simp [this]
 
 /-- At a nonempty Brandt level, `B(D, H) = 0` implies `B(D, D) ≤ 0` for the form `brandtForm` and the unit photon `H`.
-Proof path: step 5: the Hodge hypothesis of a Brandt level, the `hodge` field of the natural Hodge level of step 9. -/
+Proof path: the natural Hodge route; the Hodge hypothesis of a Brandt level, the `hodge` field of the natural Hodge level. -/
 lemma brandtLevel_hodgeHyp (hH : 0 < B.H) :
     RH.WeilCS.HodgeHyp (brandtForm B) (unitPhoton B) := by
   intro D hD
@@ -166,16 +166,16 @@ section Ops
 variable {p : ℕ} (B : BrandtTower p)
 
 /-- A complex matrix acting on `ℂ^H`, as a real-linear map.
-Proof path: the Fricke and Hecke operators of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the Fricke and Hecke operators of the natural Hodge level. -/
 noncomputable def opR (M : Matrix (Fin B.H) (Fin B.H) ℂ) : (Fin B.H → ℂ) →ₗ[ℝ] (Fin B.H → ℂ) :=
   (Matrix.mulVecLin M).restrictScalars ℝ
 
 /-- `opR M u` is `M *ᵥ u`.
-Proof path: unfolding lemma for step 9. -/
+Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level. -/
 lemma opR_apply (M : Matrix (Fin B.H) (Fin B.H) ℂ) (u : Fin B.H → ℂ) : opR B M u = M *ᵥ u := rfl
 
 /-- A matrix that is self-adjoint for the Eichler inner product and has photon eigenvalue `λ` multiplies the photon coefficient by `λ`.
-Proof path: transports the photon structure through the Brandt matrices (step 9). -/
+Proof path: the natural Hodge route; transports the photon structure through the Brandt matrices. -/
 lemma pc_mulVec (M : Matrix (Fin B.H) (Fin B.H) ℂ) (lam : ℝ)
     (hsa : ∀ u v, B.ip (M *ᵥ u) v = B.ip u (M *ᵥ v))
     (hph : M *ᵥ photon B.H = (lam : ℂ) • photon B.H) (u : Fin B.H → ℂ) :
@@ -184,7 +184,7 @@ lemma pc_mulVec (M : Matrix (Fin B.H) (Fin B.H) ℂ) (lam : ℝ)
   rw [← hsa, hph, B.ip_smul_left]; simp
 
 /-- A matrix that is self-adjoint for the Eichler inner product and has real photon eigenvalue is self-adjoint for `brandtForm`.
-Proof path: the `T_selfAdj` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level. -/
 lemma brandtForm_mulVec_left (M : Matrix (Fin B.H) (Fin B.H) ℂ) (lam : ℝ)
     (hsa : ∀ u v, B.ip (M *ᵥ u) v = B.ip u (M *ᵥ v))
     (hph : M *ᵥ photon B.H = (lam : ℂ) • photon B.H) (u v : Fin B.H → ℂ) :
@@ -193,7 +193,7 @@ lemma brandtForm_mulVec_left (M : Matrix (Fin B.H) (Fin B.H) ℂ) (lam : ℝ)
   ring
 
 /-- An involutive matrix, self-adjoint for the Eichler inner product and fixing the photon, is a `brandtForm`-isometry.
-Proof path: the `F_isom` field of the natural Hodge level, with the Atkin–Lehner involution as Fricke (step 9). -/
+Proof path: the natural Hodge route; the `F_isom` field of the natural Hodge level, with the Atkin–Lehner involution as Fricke. -/
 lemma brandtForm_invol (M : Matrix (Fin B.H) (Fin B.H) ℂ)
     (hsa : ∀ u v, B.ip (M *ᵥ u) v = B.ip u (M *ᵥ v)) (hsq : M * M = 1)
     (hph : M *ᵥ photon B.H = photon B.H) (u v : Fin B.H → ℂ) :
@@ -202,44 +202,44 @@ lemma brandtForm_invol (M : Matrix (Fin B.H) (Fin B.H) ℂ)
     Matrix.one_mulVec]
 
 /-- The real-linear functional `u ↦ Re ⟪𝟙, u⟫ / mass`.
-Proof path: defines the photon projection used for the level prime (step 9). -/
+Proof path: the natural Hodge route; defines the photon projection used for the Hecke operator at the level prime. -/
 noncomputable def pcLin : (Fin B.H → ℂ) →ₗ[ℝ] ℝ where
   toFun u := pc B u / B.mass
   map_add' u v := by simp [pc_add, add_div]
   map_smul' c u := by simp [pc_smul, mul_div_assoc]
 
 /-- The photon projection `u ↦ (Re ⟪𝟙, u⟫ / mass) 𝟙`.
-Proof path: corrects the photon eigenvalue of the Hecke operator at the level prime (step 9). -/
+Proof path: the natural Hodge route; corrects the photon eigenvalue of the Hecke operator at the level prime, so the Brandt data meet the natural Hodge Hecke law. -/
 noncomputable def photonProj : (Fin B.H → ℂ) →ₗ[ℝ] (Fin B.H → ℂ) := (pcLin B).smulRight (photon B.H)
 
 /-- The value of the photon projection.
-Proof path: unfolding lemma for step 9. -/
+Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level. -/
 lemma photonProj_apply (u : Fin B.H → ℂ) :
     photonProj B u = (pc B u / B.mass) • photon B.H := rfl
 
 
 /-- `B(Π u, v) = (Re ⟪𝟙, u⟫)(Re ⟪𝟙, v⟫) / mass` for the photon projection `Π`.
-Proof path: shows the photon projection is `B`-self-adjoint (step 9). -/
+Proof path: the natural Hodge route; shows the photon projection is `B`-self-adjoint, for the Hecke operator at the level prime. -/
 lemma brandtForm_photonProj_left (hH : 0 < B.H) (u v : Fin B.H → ℂ) :
     brandtForm B (photonProj B u) v = pc B u * pc B v / B.mass := by
   rw [photonProj_apply, map_smul, LinearMap.smul_apply, smul_eq_mul, brandtForm_photon_left B hH]
   ring
 
 /-- The photon projection is self-adjoint for `brandtForm`.
-Proof path: the `T_selfAdj` field at the level prime (step 9). -/
+Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level at the level prime. -/
 lemma brandtForm_photonProj_selfAdj (hH : 0 < B.H) (u v : Fin B.H → ℂ) :
     brandtForm B (photonProj B u) v = brandtForm B u (photonProj B v) := by
   rw [brandtForm_symm B u, brandtForm_photonProj_left B hH, brandtForm_photonProj_left B hH]; ring
 
 
 /-- The photon projection fixes the all-ones vector.
-Proof path: the `T_H` field at the level prime (step 9). -/
+Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level at the level prime. -/
 lemma photonProj_photon (hH : 0 < B.H) : photonProj B (photon B.H) = photon B.H := by
   have hm := B.mass_pos hH
   rw [photonProj_apply, pc_photon, div_self hm.ne', one_smul]
 
 /-- The photon projection is `u ↦ B(u, H) • H` for the unit photon `H`.
-Proof path: shows degeneracy maps commute with the photon projection (step 11). -/
+Proof path: the natural Hodge route; shows the scaling maps between levels commute with the photon projection. -/
 lemma photonProj_eq (hH : 0 < B.H) (u : Fin B.H → ℂ) :
     photonProj B u = brandtForm B u (unitPhoton B) • unitPhoton B := by
   have hm := B.mass_pos hH
@@ -252,34 +252,34 @@ lemma photonProj_eq (hH : 0 < B.H) (u : Fin B.H → ℂ) :
     _ = _ := by ring
 
 /-- The Hecke operator of the natural Hodge level at the prime `ℓ`: the Brandt matrix `T ℓ`, and at the level prime `p` the Atkin–Lehner involution `T p` plus `p` times the photon projection, so that every prime has photon eigenvalue `ℓ + 1`.
-Proof path: the `T` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T` field of the natural Hodge level. -/
 noncomputable def heckeHat (ℓ : ℕ) : (Fin B.H → ℂ) →ₗ[ℝ] (Fin B.H → ℂ) :=
   opR B (B.T ℓ) + (if ℓ = p then (p : ℝ) • photonProj B else 0)
 
 include B in
 /-- A prime different from the level prime is coprime to it.
-Proof path: lets the Brandt photon law apply at every prime other than the level (step 9). -/
+Proof path: the natural Hodge route; lets the Brandt photon law apply at every prime other than the level. -/
 lemma coprime_of_prime_ne {ℓ : ℕ} (hℓ : ℓ.Prime) (h : ℓ ≠ p) : Nat.Coprime ℓ p :=
   (Nat.coprime_primes hℓ B.level_prime).2 h
 
 /-- Every Brandt matrix is self-adjoint for the Eichler inner product.
-Proof path: the self-adjointness input of step 9. -/
+Proof path: the natural Hodge route; the self-adjointness input of the natural Hodge level. -/
 lemma T_selfAdj (n : ℕ) (u v : Fin B.H → ℂ) : B.ip (B.T n *ᵥ u) v = B.ip u (B.T n *ᵥ v) :=
   B.ip_mulVec_left n u v
 
 /-- At a prime `ℓ` different from the level, `T ℓ` multiplies the photon by `ℓ + 1`.
-Proof path: the photon eigenvalue input of step 9. -/
+Proof path: the natural Hodge route; the photon eigenvalue input of the natural Hodge level. -/
 lemma T_photon_real {ℓ : ℕ} (hℓ : ℓ.Prime) (h : ℓ ≠ p) :
     B.T ℓ *ᵥ photon B.H = (((ℓ : ℝ) + 1 : ℝ) : ℂ) • photon B.H := by
   rw [B.T_photon ℓ hℓ (coprime_of_prime_ne B hℓ h)]; push_cast; rfl
 
 /-- The Atkin–Lehner involution fixes the photon.
-Proof path: the Fricke photon input of step 9. -/
+Proof path: the natural Hodge route; the Fricke photon input of the natural Hodge level. -/
 lemma T_level_photon_real : B.T p *ᵥ photon B.H = ((1 : ℝ) : ℂ) • photon B.H := by
   rw [B.photon_level]; simp
 
 /-- `heckeHat B ℓ` is self-adjoint for `brandtForm` at every prime `ℓ`.
-Proof path: the `T_selfAdj` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level. -/
 lemma heckeHat_selfAdj (hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) (a b : Fin B.H → ℂ) :
     brandtForm B (heckeHat B ℓ a) b = brandtForm B a (heckeHat B ℓ b) := by
   by_cases h : ℓ = p
@@ -292,7 +292,7 @@ lemma heckeHat_selfAdj (hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) (a b : Fin 
     exact brandtForm_mulVec_left B (B.T ℓ) _ (T_selfAdj B ℓ) (T_photon_real B hℓ h) a b
 
 /-- `heckeHat B ℓ` commutes with the Atkin–Lehner involution.
-Proof path: the `T_F` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T_F` field of the natural Hodge level. -/
 lemma heckeHat_F (ℓ : ℕ) (a : Fin B.H → ℂ) :
     heckeHat B ℓ (opR B (B.T p) a) = opR B (B.T p) (heckeHat B ℓ a) := by
   have hF : ∀ r : ℝ, B.T p *ᵥ (r • photon B.H) = r • photon B.H := by
@@ -308,7 +308,7 @@ lemma heckeHat_F (ℓ : ℕ) (a : Fin B.H → ℂ) :
     rw [← B.T_level_comm ℓ]
 
 /-- `heckeHat B ℓ` multiplies the all-ones photon by `ℓ + 1` at every prime `ℓ`.
-Proof path: the `T_H` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level. -/
 lemma heckeHat_photon (hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) :
     heckeHat B ℓ (photon B.H) = ((ℓ : ℝ) + 1) • photon B.H := by
   by_cases h : ℓ = p
@@ -319,7 +319,7 @@ lemma heckeHat_photon (hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) :
   · simp only [heckeHat, h, if_false, add_zero, opR_apply, T_photon_real B hℓ h, real_smul_vec]
 
 /-- `heckeHat B ℓ` multiplies the unit photon by `ℓ + 1` at every prime `ℓ`.
-Proof path: the `T_H` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level. -/
 lemma heckeHat_H (hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) :
     heckeHat B ℓ (unitPhoton B) = ((ℓ : ℝ) + 1) • unitPhoton B := by
   unfold unitPhoton
@@ -331,21 +331,21 @@ section Pencil
 variable {p : ℕ} (B : BrandtTower p)
 
 /-- A real vector of the Brandt module as a complex vector.
-Proof path: lets the pencil results act on real vectors (step 5). -/
+Proof path: the natural Hodge route; lets the pencil results act on real vectors of a Brandt level. -/
 def toC (u : Fin B.H → ℝ) : Fin B.H → ℂ := fun i => (u i : ℂ)
 
 /-- `toC` is additive.
-Proof path: makes the pencil form of step 5 bilinear. -/
+Proof path: the natural Hodge route; makes the pencil form of a Brandt level bilinear. -/
 lemma toC_add (u v : Fin B.H → ℝ) : toC B (u + v) = toC B u + toC B v := by
   funext i; simp [toC]
 
 /-- `toC` is homogeneous for real scalars.
-Proof path: makes the pencil form of step 5 bilinear. -/
+Proof path: the natural Hodge route; makes the pencil form of a Brandt level bilinear. -/
 lemma toC_smul (c : ℝ) (u : Fin B.H → ℝ) : toC B (c • u) = (c : ℂ) • toC B u := by
   funext i; simp [toC]
 
 /-- The real bilinear form `-Re pen ℓ` on the real vectors of the Brandt module.
-Proof path: the pencil form whose Hodge hypothesis is step 5. -/
+Proof path: the natural Hodge route; the pencil form of a Brandt level, whose Hodge hypothesis holds on real vectors. -/
 noncomputable def penForm (ℓ : ℕ) : LinearMap.BilinForm ℝ (Fin B.H → ℝ) :=
   LinearMap.mk₂ ℝ (fun u v => -(B.pen ℓ (toC B u) (toC B v)).re)
     (fun u u' v => by simp only [toC_add, B.pen_add_left, Complex.add_re]; ring)
@@ -356,12 +356,12 @@ noncomputable def penForm (ℓ : ℕ) : LinearMap.BilinForm ℝ (Fin B.H → ℝ
       simp only [toC_smul, B.pen_smul_right, Complex.re_ofReal_mul]; ring)
 
 /-- The value of `penForm`.
-Proof path: unfolding lemma for step 5. -/
+Proof path: the natural Hodge route; unfolding lemma for the pencil form of a Brandt level. -/
 lemma penForm_apply (ℓ : ℕ) (u v : Fin B.H → ℝ) :
     penForm B ℓ u v = -(B.pen ℓ (toC B u) (toC B v)).re := rfl
 
 /-- At a prime `ℓ` prime to the level, `pen ℓ u 𝟙 = -(ℓ - 1)² ⟪u, 𝟙⟫`.
-Proof path: identifies orthogonality to the photon for the pencil form (step 5). -/
+Proof path: the natural Hodge route; identifies orthogonality to the photon for the pencil form of a Brandt level. -/
 lemma pen_photon_right (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (u : Fin B.H → ℂ) :
     B.pen ℓ u (photon B.H) = -(((ℓ : ℂ) - 1) ^ 2) * B.ip u (photon B.H) := by
   have h1 : B.ip (B.T ℓ *ᵥ u) (photon B.H) = ((ℓ : ℂ) + 1) * B.ip u (photon B.H) := by
@@ -371,7 +371,7 @@ lemma pen_photon_right (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p
   ring
 
 /-- On the real vectors of the Brandt module at a prime `ℓ` prime to the level, `penForm B ℓ D 𝟙 = 0` implies `penForm B ℓ D D ≤ 0`.
-Proof path: step 5: the Hodge hypothesis of the pencil form of a Brandt level, from the cusp positivity of the pencil. -/
+Proof path: the natural Hodge route; the Hodge hypothesis of the pencil form of a Brandt level, from the cusp positivity of the pencil. -/
 theorem pencilLevel_hodgeHyp (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) :
     RH.WeilCS.HodgeHyp (penForm B ℓ) (fun _ => (1 : ℝ)) := by
   intro D hD
@@ -404,7 +404,7 @@ section Fibre
 variable {p : ℕ}
 
 /-- A map `pr` from the finer Brandt level to the coarser one of the same prime level, of constant index `d > 0`, with the fibre-mass formula `Σ_{pr j = i} 1/w'_j = d / w_i` and the Hecke law `Σ_{pr j' = i} T'_ℓ[j, j'] = T_ℓ[pr j, i]` at every prime `ℓ`.
-Proof path: step 11: the matrix form of the two laws of the forgetful map of class sets, from which the scaling map of the tower is built. -/
+Proof path: the natural Hodge route; the matrix form of the two laws of the forgetful map of class sets, from which the scaling maps between levels are built. -/
 structure FibreMap (B' B : BrandtTower p) where
   pr : Fin B'.H → Fin B.H
   d : ℝ
@@ -417,17 +417,17 @@ namespace FibreMap
 variable {B' B : BrandtTower p} (F : FibreMap B' B)
 
 /-- Pullback along `pr`, scaled by `d^{-1/2}`.
-Proof path: step 11: the scaling map between two Brandt levels. -/
+Proof path: the natural Hodge route; the scaling map between two Brandt levels. -/
 noncomputable def ι : (Fin B.H → ℂ) →ₗ[ℝ] (Fin B'.H → ℂ) :=
   (F.d ^ (-(1 / 2 : ℝ))) • LinearMap.funLeft ℝ ℂ F.pr
 
 /-- The coordinates of `F.ι u`.
-Proof path: unfolding lemma for step 11. -/
+Proof path: the natural Hodge route; unfolding lemma for the scaling maps between levels. -/
 lemma ι_apply (u : Fin B.H → ℂ) (j : Fin B'.H) : F.ι u j = ((F.d ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * u (F.pr j) := by
   simp [ι, LinearMap.funLeft_apply, Complex.real_smul]
 
 /-- A sum over the finer class set of a function pulled back along `pr`, weighted by `1/w'`, is `d` times the corresponding sum over the coarser class set weighted by `1/w`.
-Proof path: the fibre-mass computation behind step 11. -/
+Proof path: the natural Hodge route; the fibre-mass computation behind the scaling maps between levels. -/
 lemma sum_fibre (f : Fin B.H → ℂ) :
     ∑ j, f (F.pr j) * (((B'.weight j)⁻¹ : ℝ) : ℂ) = ((F.d : ℝ) : ℂ) * ∑ i, f i * (((B.weight i)⁻¹ : ℝ) : ℂ) := by
   rw [← Finset.sum_fiberwise Finset.univ F.pr]
@@ -444,7 +444,7 @@ lemma sum_fibre (f : Fin B.H → ℂ) :
   rw [h']; push_cast; ring
 
 /-- The scaling map `ι` is an isometry for the Eichler inner products.
-Proof path: the `ι_B` input of step 11. -/
+Proof path: the natural Hodge route; the `ι_B` input of the scaling maps between levels. -/
 lemma ip_ι (a b : Fin B.H → ℂ) : B'.ip (F.ι a) (F.ι b) = B.ip a b := by
   have hc : ((F.d ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * ((F.d ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * (F.d : ℂ) = 1 := by
     have hd := F.d_pos
@@ -462,7 +462,7 @@ lemma ip_ι (a b : Fin B.H → ℂ) : B'.ip (F.ι a) (F.ι b) = B.ip a b := by
 
 
 /-- The mass of the finer level is `d` times the mass of the coarser one.
-Proof path: normalises the photon under scaling (step 11). -/
+Proof path: the natural Hodge route; normalises the photon under the scaling maps between levels. -/
 lemma mass_eq : B'.mass = F.d * B.mass := by
   have h := F.sum_fibre (fun _ => (1 : ℂ))
   simp only [one_mul] at h
@@ -470,12 +470,12 @@ lemma mass_eq : B'.mass = F.d * B.mass := by
   exact_mod_cast h
 
 /-- `ι` sends the all-ones vector to `d^{-1/2}` times the all-ones vector.
-Proof path: the photon input of step 11. -/
+Proof path: the natural Hodge route; the photon input of the scaling maps between levels. -/
 lemma ι_photon : F.ι (photon B.H) = (F.d ^ (-(1 / 2 : ℝ))) • photon B'.H := by
   funext j; simp [ι_apply, photon, Complex.real_smul]
 
 /-- The photon coefficient of `ι a` is `d^{1/2}` times that of `a`.
-Proof path: the photon input of step 11. -/
+Proof path: the natural Hodge route; the photon input of the scaling maps between levels. -/
 lemma pc_ι (a : Fin B.H → ℂ) : pc B' (F.ι a) = F.d ^ (1 / 2 : ℝ) * pc B a := by
   have hd := F.d_pos
   have h1 : (photon B'.H : Fin B'.H → ℂ) = (F.d ^ (1 / 2 : ℝ)) • F.ι (photon B.H) := by
@@ -485,7 +485,7 @@ lemma pc_ι (a : Fin B.H → ℂ) : pc B' (F.ι a) = F.d ^ (1 / 2 : ℝ) * pc B 
   simp
 
 /-- `ι` is an isometry for `brandtForm`.
-Proof path: step 11: the `ι_B` field of the natural Hodge level. -/
+Proof path: the natural Hodge route; the `ι_B` field of the natural Hodge level, from the scaling maps between levels. -/
 lemma brandtForm_ι (hH : 0 < B.H) (a b : Fin B.H → ℂ) :
     brandtForm B' (F.ι a) (F.ι b) = brandtForm B a b := by
   have hd := F.d_pos
@@ -498,7 +498,7 @@ lemma brandtForm_ι (hH : 0 < B.H) (a b : Fin B.H → ℂ) :
   rw [h3]; ring
 
 /-- `ι` sends the unit photon of the coarser level to the unit photon of the finer one.
-Proof path: step 11: the `ι_H` field of the natural Hodge level. -/
+Proof path: the natural Hodge route; the `ι_H` field of the natural Hodge level, from the scaling maps between levels. -/
 lemma ι_unitPhoton (hH : 0 < B.H) : F.ι (unitPhoton B) = unitPhoton B' := by
   have hd := F.d_pos
   have hm := B.mass_pos hH
@@ -506,7 +506,7 @@ lemma ι_unitPhoton (hH : 0 < B.H) : F.ι (unitPhoton B) = unitPhoton B' := by
   rw [map_smul, ι_photon, smul_smul, F.mass_eq, Real.mul_rpow hd.le hm.le, mul_comm]
 
 /-- `ι` commutes with the Brandt matrix `T ℓ` at every prime `ℓ`.
-Proof path: step 11: the `ι_T` field of the natural Hodge level, from the Hecke law of the forgetful map. -/
+Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level, from the Hecke law of the forgetful map of class sets. -/
 lemma ι_mulVec (ℓ : ℕ) (hℓ : ℓ.Prime) (u : Fin B.H → ℂ) :
     F.ι (B.T ℓ *ᵥ u) = B'.T ℓ *ᵥ F.ι u := by
   funext j
@@ -536,7 +536,7 @@ section Tower
 open RH.Thesis RH.NaturalHodge
 
 /-- A prime `p`, a Brandt tower `B x` at level `p` for every scale `x`, a linear window map `v x` into the Brandt module whose Gram form `Re ⟪v g, v g⟫` equals the truncated Weil form on every photon-free window `g` at level `x` with `v g` orthogonal to the photon, fixed by the Atkin–Lehner involution, intertwining the symmetrised prime translation `heckeW ℓ` with the Brandt matrix `T ℓ` at every prime `ℓ`; and scaling maps `ι x y` between the Brandt modules that are functorial, isometric for `brandtForm`, preserve the unit photon, carry `v x` to `v y` and commute with every `T ℓ`.
-Proof path: step 16: the input of the natural Hodge route; by step 9 it gives a natural Hodge realisation. -/
+Proof path: the natural Hodge route; the structure of its single open input, which gives a natural Hodge realisation. -/
 structure WindowRealisationTower where
   p : ℕ
   B : ℝ → BrandtTower p
@@ -560,15 +560,15 @@ structure WindowRealisationTower where
   ι_T : ∀ x y : ℝ, 1 < x → x ≤ y → ∀ ℓ : ℕ, ℓ.Prime → ∀ u, ι x y ((B x).T ℓ *ᵥ u) = (B y).T ℓ *ᵥ ι x y u
 
 /-- A window realisation on a tower of Brandt levels exists.
-Proof path: step 16: the single input from which the natural Hodge route concludes `RiemannHypothesis`. -/
+Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`. -/
 def windowRealisation_tower_statement : Prop := Nonempty WindowRealisationTower
 
 /-- A window realisation on a tower of Brandt levels exists.
-Proof path: step 16, the single input from which the natural Hodge route concludes `RiemannHypothesis`. -/
+Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`. -/
 theorem windowRealisation_tower : windowRealisation_tower_statement := by sorry
 
 /-- A window is fixed by the Fricke reflection of the log chart.
-Proof path: turns the Fricke-fixedness of `v x g` into the `F_U` field (step 9). -/
+Proof path: the natural Hodge route; turns the Fricke-fixedness of `v x g` into the `F_U` field of the natural Hodge level. -/
 lemma frickeW_eq_of_window (x : ℝ) (g : ℝ → ℝ) (hg : IsWindow x g) : frickeW g = g := by
   funext w; exact hg.even w
 
@@ -576,19 +576,19 @@ namespace WindowRealisationTower
 variable (R : WindowRealisationTower)
 
 /-- The photon coefficient of `v x g` vanishes on photon-free windows.
-Proof path: the cusp input of step 9. -/
+Proof path: the natural Hodge route; the cusp input of the natural Hodge level. -/
 lemma pc_v (x : ℝ) (hx : 1 < x) (g : ℝ → ℝ) (hg : IsWindow x g) (hM : poleMoment g = 0) :
     pc (R.B x) (R.v x g) = 0 := by
   simp [pc, R.v_cusp x hx g hg hM]
 
 /-- The photon projection of `v x g` vanishes on photon-free windows.
-Proof path: identifies `heckeHat` with `T ℓ` on the window vectors (step 9). -/
+Proof path: the natural Hodge route; identifies `heckeHat` with `T ℓ` on the window vectors, for the Hecke field of the natural Hodge level. -/
 lemma photonProj_v (x : ℝ) (hx : 1 < x) (g : ℝ → ℝ) (hg : IsWindow x g) (hM : poleMoment g = 0) :
     photonProj (R.B x) (R.v x g) = 0 := by
   rw [photonProj_apply, R.pc_v x hx g hg hM]; simp
 
 /-- On the vector `v x g` of a photon-free window, `heckeHat` is the Brandt matrix.
-Proof path: the `T_U` field of the natural Hodge level (step 9). -/
+Proof path: the natural Hodge route; the `T_U` field of the natural Hodge level. -/
 lemma heckeHat_v (x : ℝ) (hx : 1 < x) (ℓ : ℕ) (g : ℝ → ℝ) (hg : IsWindow x g) (hM : poleMoment g = 0) :
     heckeHat (R.B x) ℓ (R.v x g) = (R.B x).T ℓ *ᵥ R.v x g := by
   simp only [heckeHat, LinearMap.add_apply, opR_apply]
@@ -597,7 +597,7 @@ lemma heckeHat_v (x : ℝ) (hx : 1 < x) (ℓ : ℕ) (g : ℝ → ℝ) (hg : IsWi
   · simp
 
 /-- The scaling maps of a window realisation commute with the photon projection.
-Proof path: the `ι_T` field of the natural Hodge level at the level prime (step 9). -/
+Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level at the level prime. -/
 lemma ι_photonProj (x y : ℝ) (hx : 1 < x) (hxy : x ≤ y) (u : Fin (R.B x).H → ℂ) :
     R.ι x y (photonProj (R.B x) u) = photonProj (R.B y) (R.ι x y u) := by
   have hy : 1 < y := lt_of_lt_of_le hx hxy
@@ -609,7 +609,7 @@ end WindowRealisationTower
 
 
 /-- The natural Hodge realisation of a window realisation on Brandt levels: level `x` is the Brandt module `ℂ^H` with `brandtForm`, the unit photon, the window map `v x`, the Atkin–Lehner involution as Fricke, `heckeHat` as Hecke operators and the scaling maps `ι`.
-Proof path: step 9: feeds `RH.NaturalHodge.rh_of_natural`. -/
+Proof path: the natural Hodge route; feeds `RH.NaturalHodge.rh_of_natural`. -/
 noncomputable def eichlerGram_gives_naturalHodge (R : WindowRealisationTower) : NaturalHodgeRealisation where
   N x := Fin (R.B x).H → ℂ
   acg x := inferInstance
@@ -660,7 +660,7 @@ noncomputable def eichlerGram_gives_naturalHodge (R : WindowRealisationTower) : 
         · simp }
 
 /-- If a window realisation on a tower of Brandt levels exists, then `RiemannHypothesis` holds.
-Proof path: steps 5, 9 and the natural Hodge door, applied to step 16. -/
+Proof path: the natural Hodge route; the Hodge hypothesis of each Brandt level, the natural Hodge level built from it and the door `rh_of_natural`, applied to the single open input. -/
 theorem riemannHypothesis_of_windowRealisation_tower (h : windowRealisation_tower_statement) :
     _root_.RiemannHypothesis := by
   obtain ⟨R⟩ := h
@@ -674,7 +674,7 @@ open scoped Quaternion TensorProduct NumberField Pointwise
 open IsDedekindDomain QuaternionAlgebra CerednikDrinfeld RH.Thesis.Ricci.CMOrders
 
 /-- The Brandt data of the order `Lam1 m` at the prime `p = 4m + 3`: an enumeration `e` of the finite class set of `Lam1 m` by `Fin H`, matrices `T` that are FLT's prime Hecke matrices at every prime, weights that are FLT's class weights, and the laws of a Brandt tower for them (multiplicativity, the recursion at primes prime to `p`, Eichler's relation, the photon law, the Ramanujan bound, and the level involution).
-Proof path: step 3: the hypothesis from which `Lam1 m` gives a `BrandtTower p`; finiteness of the class set is the existence of `e`. -/
+Proof path: the natural Hodge route; the hypothesis from which `Lam1 m` gives a `BrandtTower p`; finiteness of the class set is the existence of `e`. -/
 structure Lam1BrandtData (m : ℤ) (p : ℕ) where
   level_prime : p.Prime
   H : ℕ
@@ -703,7 +703,7 @@ structure Lam1BrandtData (m : ℤ) (p : ℕ) where
   photon_level : T p *ᵥ BrandtTower.photon H = BrandtTower.photon H
 
 /-- The Brandt tower at level `p` of the Brandt data of `Lam1 m`.
-Proof path: step 3: supplies the Brandt levels of the natural Hodge route. -/
+Proof path: the natural Hodge route; supplies its Brandt levels from the maximal order `Lam1 m`. -/
 def brandtTower_of_Lam1 {m : ℤ} {p : ℕ} (D : Lam1BrandtData m p) : BrandtTower p where
   H := D.H
   T := D.T

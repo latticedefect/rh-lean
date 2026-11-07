@@ -1,0 +1,62 @@
+raw	clean
+Proof path: bookkeeping for the real form of step 5 on `ℂ^H`.	Proof path: the natural Hodge route; bookkeeping for the real bilinear form of a Brandt level on `ℂ^H`.
+Proof path: corrects the photon eigenvalue of the Hecke operator at the level prime (step 9).	Proof path: the natural Hodge route; corrects the photon eigenvalue of the Hecke operator at the level prime, so the Brandt data meet the natural Hodge Hecke law.
+Proof path: defines the photon projection used for the level prime (step 9).	Proof path: the natural Hodge route; defines the photon projection used for the Hecke operator at the level prime.
+Proof path: evaluates `brandtForm` against the photon (steps 5 and 9).	Proof path: the natural Hodge route; evaluates `brandtForm` against the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it.
+Proof path: evaluates `brandtForm` on the photon (steps 5 and 9).	Proof path: the natural Hodge route; evaluates `brandtForm` on the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it.
+Proof path: identifies `B`-orthogonality to the photon with vanishing photon coefficient (steps 5 and 9).	Proof path: the natural Hodge route; identifies `B`-orthogonality to the photon with vanishing photon coefficient, for the Hodge hypothesis of a Brandt level.
+Proof path: identifies `heckeHat` with `T ℓ` on the window vectors (step 9).	Proof path: the natural Hodge route; identifies `heckeHat` with `T ℓ` on the window vectors, for the Hecke field of the natural Hodge level.
+Proof path: identifies orthogonality to the photon for the pencil form (step 5).	Proof path: the natural Hodge route; identifies orthogonality to the photon for the pencil form of a Brandt level.
+Proof path: lets the Brandt photon law apply at every prime other than the level (step 9).	Proof path: the natural Hodge route; lets the Brandt photon law apply at every prime other than the level.
+Proof path: lets the pencil results act on real vectors (step 5).	Proof path: the natural Hodge route; lets the pencil results act on real vectors of a Brandt level.
+Proof path: makes the form of step 5 bilinear.	Proof path: the natural Hodge route; makes the form of a Brandt level bilinear.
+Proof path: makes the form of step 5 real-bilinear.	Proof path: the natural Hodge route; makes the form of a Brandt level real-bilinear.
+Proof path: makes the pencil form of step 5 bilinear.	Proof path: the natural Hodge route; makes the pencil form of a Brandt level bilinear.
+Proof path: normalises the photon under scaling (step 11).	Proof path: the natural Hodge route; normalises the photon under the scaling maps between levels.
+Proof path: shows degeneracy maps commute with the photon projection (step 11).	Proof path: the natural Hodge route; shows the scaling maps between levels commute with the photon projection.
+Proof path: shows the photon projection is `B`-self-adjoint (step 9).	Proof path: the natural Hodge route; shows the photon projection is `B`-self-adjoint, for the Hecke operator at the level prime.
+Proof path: step 11: the `ι_B` field of the natural Hodge level.	Proof path: the natural Hodge route; the `ι_B` field of the natural Hodge level, from the scaling maps between levels.
+Proof path: step 11: the `ι_H` field of the natural Hodge level.	Proof path: the natural Hodge route; the `ι_H` field of the natural Hodge level, from the scaling maps between levels.
+Proof path: step 11: the `ι_T` field of the natural Hodge level, from the Hecke law of the forgetful map.	Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level, from the Hecke law of the forgetful map of class sets.
+Proof path: step 11: the matrix form of the two laws of the forgetful map of class sets, from which the scaling map of the tower is built.	Proof path: the natural Hodge route; the matrix form of the two laws of the forgetful map of class sets, from which the scaling maps between levels are built.
+Proof path: step 11: the scaling map between two Brandt levels.	Proof path: the natural Hodge route; the scaling map between two Brandt levels.
+Proof path: step 16, the single input from which the natural Hodge route concludes `RiemannHypothesis`.	Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`.
+Proof path: step 16: the input of the natural Hodge route; by step 9 it gives a natural Hodge realisation.	Proof path: the natural Hodge route; the structure of its single open input, which gives a natural Hodge realisation.
+Proof path: step 16: the single input from which the natural Hodge route concludes `RiemannHypothesis`.	Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`.
+Proof path: step 3: supplies the Brandt levels of the natural Hodge route.	Proof path: the natural Hodge route; supplies its Brandt levels from the maximal order `Lam1 m`.
+Proof path: step 3: the hypothesis from which `Lam1 m` gives a `BrandtTower p`; finiteness of the class set is the existence of `e`.	Proof path: the natural Hodge route; the hypothesis from which `Lam1 m` gives a `BrandtTower p`; finiteness of the class set is the existence of `e`.
+Proof path: step 5: the Hodge hypothesis of a Brandt level, the `hodge` field of the natural Hodge level of step 9.	Proof path: the natural Hodge route; the Hodge hypothesis of a Brandt level, the `hodge` field of the natural Hodge level.
+Proof path: step 5: the Hodge hypothesis of the pencil form of a Brandt level, from the cusp positivity of the pencil.	Proof path: the natural Hodge route; the Hodge hypothesis of the pencil form of a Brandt level, from the cusp positivity of the pencil.
+Proof path: step 9: feeds `RH.NaturalHodge.rh_of_natural`.	Proof path: the natural Hodge route; feeds `RH.NaturalHodge.rh_of_natural`.
+Proof path: steps 5, 9 and the natural Hodge door, applied to step 16.	Proof path: the natural Hodge route; the Hodge hypothesis of each Brandt level, the natural Hodge level built from it and the door `rh_of_natural`, applied to the single open input.
+Proof path: the Fricke and Hecke operators of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the Fricke and Hecke operators of the natural Hodge level.
+Proof path: the Fricke photon input of step 9.	Proof path: the natural Hodge route; the Fricke photon input of the natural Hodge level.
+Proof path: the `F_isom` field of the natural Hodge level, with the Atkin–Lehner involution as Fricke (step 9).	Proof path: the natural Hodge route; the `F_isom` field of the natural Hodge level, with the Atkin–Lehner involution as Fricke.
+Proof path: the `T_F` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `T_F` field of the natural Hodge level.
+Proof path: the `T_H` field at the level prime (step 9).	Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level at the level prime.
+Proof path: the `T_H` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level.
+Proof path: the `T_U` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `T_U` field of the natural Hodge level.
+Proof path: the `T_selfAdj` field at the level prime (step 9).	Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level at the level prime.
+Proof path: the `T_selfAdj` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level.
+Proof path: the `T` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `T` field of the natural Hodge level.
+Proof path: the `orth` field of the natural Hodge level, applied to the cusp vectors `v g` (step 9).	Proof path: the natural Hodge route; the `orth` field of the natural Hodge level, applied to the cusp vectors `v g`.
+Proof path: the `pos` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `pos` field of the natural Hodge level.
+Proof path: the `symm` field of the natural Hodge level (step 9).	Proof path: the natural Hodge route; the `symm` field of the natural Hodge level.
+Proof path: the `ι_B` input of step 11.	Proof path: the natural Hodge route; the `ι_B` input of the scaling maps between levels.
+Proof path: the `ι_T` field of the natural Hodge level at the level prime (step 9).	Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level at the level prime.
+Proof path: the cusp input of step 9.	Proof path: the natural Hodge route; the cusp input of the natural Hodge level.
+Proof path: the fibre-mass computation behind step 11.	Proof path: the natural Hodge route; the fibre-mass computation behind the scaling maps between levels.
+Proof path: the form `B x` of the natural Hodge level built from a Brandt level (steps 5 and 9).	Proof path: the natural Hodge route; the form `B x` of the natural Hodge level built from a Brandt level.
+Proof path: the pencil form whose Hodge hypothesis is step 5.	Proof path: the natural Hodge route; the pencil form of a Brandt level, whose Hodge hypothesis holds on real vectors.
+Proof path: the photon `H x` of the natural Hodge level; the scaling makes it preserved by degeneracy maps (step 11).	Proof path: the natural Hodge route; the photon `H x` of the natural Hodge level; the scaling makes it preserved by the scaling maps between levels.
+Proof path: the photon eigenvalue input of step 9.	Proof path: the natural Hodge route; the photon eigenvalue input of the natural Hodge level.
+Proof path: the photon input of step 11.	Proof path: the natural Hodge route; the photon input of the scaling maps between levels.
+Proof path: the photon reflection in the form of step 5.	Proof path: the natural Hodge route; the photon reflection in the form of a Brandt level.
+Proof path: the self-adjointness input of step 9.	Proof path: the natural Hodge route; the self-adjointness input of the natural Hodge level.
+Proof path: the symmetric counterpart of the previous identity (steps 5 and 9).	Proof path: the natural Hodge route; evaluates `brandtForm` with the photon on the left, for the Hodge hypothesis of a Brandt level.
+Proof path: transports the photon structure through the Brandt matrices (step 9).	Proof path: the natural Hodge route; transports the photon structure through the Brandt matrices.
+Proof path: turns the Fricke-fixedness of `v x g` into the `F_U` field (step 9).	Proof path: the natural Hodge route; turns the Fricke-fixedness of `v x g` into the `F_U` field of the natural Hodge level.
+Proof path: unfolding lemma for step 11.	Proof path: the natural Hodge route; unfolding lemma for the scaling maps between levels.
+Proof path: unfolding lemma for step 5.	Proof path: the natural Hodge route; unfolding lemma for the pencil form of a Brandt level.
+Proof path: unfolding lemma for step 9.	Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level.
+Proof path: unfolding lemma for steps 5 and 9.	Proof path: the natural Hodge route; unfolding lemma for the form of a Brandt level.
