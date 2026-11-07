@@ -1,0 +1,75 @@
+# The Weil–Eichler chain: AxiomMath's Weil conjectures, FLT's Eichler–Shimura, the Brandt tower (2026-11-07)
+
+Tom: "we are evaluating if the axiom math can fill gaps and unlock", "test it in lean here in intake", "what we need to
+fiure out is Eichelr shiumar … no more finate shit … brandt tower", "Write it up". Read the Lean, not this page, when they
+disagree. Every file below is in `intake/raw/plans_2026-11-07/weil_deligne/` (rh-lean's own tests) or a byte copy in
+`intake/raw/axiommath_weil/`, `intake/raw/axiommath_stacks/` (MANIFEST rows of 2026-11-07); nothing here is in the DAG.
+
+Status words: **SEALED** (frozen, tag `sealed/<id>`), **COMPILED** (compiled at the pin v4.33.1 / Mathlib 0df444a,
+`#print axioms` `[propext, Classical.choice, Quot.sound]`, in an intake file), **CITED** (taken as a hypothesis in a
+COMPILED test, with its source named), **OPEN** (no proof and no source).
+
+## The chain
+
+```
+every Brandt level's Hodge hypothesis, at every Hecke prime, without certificates
+ └ RH.EsTower.pencil_hodge_of_eichler : EichlerCorrespondence → HodgeHyp (pencilForm …) ........... SEALED
+    └ RH.EsTower.EichlerCorrespondence m B primes .................................. COMPILED from BrandtHalf
+       │   (EichlerFromFLTWeil.lean, eichlerCorrespondence_of_brandtHalf)
+       ├ ESWeilDatum ℓ built from FLT's Pic⁰ maps ....................................... COMPILED
+       │   (ESWeilFromFLT.lean: Ver∘Fr = ℓ and T = Fr + Ver from Vendor/FLT; Fr∘Ver = ℓ derived from Fr surjective)
+       │  ├ its `weil` field: ‖α‖ = √ℓ for the eigenvalues of Fr ...................... COMPILED from cited inputs
+       │  │   (ESWeilFromWeilKummer.lean: AxiomMath weil_conjectures + Lefschetz count on V + Weil pairing,
+       │  │    through Deligne's Lemme 1.5.2, Stacks PositiveExponentialSums, compiled verbatim)
+       │  └ RH.EsTower.ESWeilDatum.hecke_eigenvalue_bound: Ramanujan for Fr + Ver ......... SEALED
+       └ BrandtHalf: Brandt cusp eigenvalues are eigenvalues of ρ T_ℓ .................. COMPILED from φ
+           (BrandtHalfFromEmbedding.lean, brandtHalf_of_embedding)
+           └ φ: a Hecke-equivariant embedding of the Brandt cusp module into V ............ OPEN (cited)
+```
+
+## Each link
+
+| link | status | Lean | source |
+|---|---|---|---|
+| Deligne's Lemme 1.5.2 (power-sum positivity ⇒ eigenvalue bound), plain and Rankin form | COMPILED (verbatim) | `Stacks.EtaleCohomology.norm_le_of_eventually_re_sum_pow_sub_sum_pow_nonneg`, `norm_le_of_forall_rankin` | AxiomMath/Stacks @ 012108f, Mathlib-only imports |
+| the Weil conjectures, Mathlib-only statement | CITED (statement elaborates at the pin; proof needs Stacks, not compiled here) | `WeilConjecturesStatement` (`hW`) | AxiomMath/Weil @ 27cdb20 `LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures` |
+| Lefschetz count on the Tate module V (`#X(E) = 1 + ℓ^m − ∑ λ^m`), with an extension of each degree | CITED | `hLef` | AxiomMath/Weil's Kummer sequence `Stacks.Kummer.exact_globalUnits_sheafH_rootsOfUnity_picard_of_smoothCurve` and trace formula; behind them more than 400 Stacks files (closure count capped at 400) |
+| Weil pairing: eigenvalues of Fr stable under `λ ↦ ℓ/λ` | CITED | `hdual` | — |
+| `weil` field of `ESWeilDatum` from the three above | COMPILED | `test_ramanujan_of_weil_kummer` | — |
+| Ver ∘ Fr = ℓ, T = Fr + Ver on `Pic⁰` in characteristic ℓ | COMPILED (FLT, vendored) | `frobeniusPullbackPushforwardGeomLevelPic0OfIsCurveOver`, `heckeFibreGeomLevelPic0OfIsCurveOver_eq_add` | anthropics/fermats-last-theorem @ 6e837e753555 |
+| Fr ∘ Ver = ℓ on `Pic⁰` | COMPILED from Fr surjective (CITED) | `fr_mul_ver` | not in FLT |
+| Tate realization ρ : End(Pic⁰) →+* End_ℂ V, V finite-dimensional | CITED | `ρ` | — |
+| `ESWeilDatum` from FLT's maps; Ramanujan for ρ T | COMPILED | `test_ramanujan_of_flt` | — |
+| Brandt half from φ | COMPILED | `brandtHalf_of_embedding` | — |
+| φ: the Brandt cusp module as the character group of the toric reduction of J₀(q) at q, Hecke-equivariantly inside the Tate module (= that of J₀(q) mod ℓ, good reduction at ℓ ≠ q) | **OPEN** | — | Deuring, Eichler, Ribet. FLT takes the Deuring bijection `ClassSet ≃ ssPlaces` as a hypothesis (`e`, `he` of `ssFrobMatrixC_apply_eq_classSetHeckeMatrix…`) and has no character group; AxiomMath/Weil has no modular curves; the thesis has `axiom jacquet_langlands`, `axiom brandt_eq_newform_hecke` and the structure `NormalizedHeckeLift` ("no existence claim") |
+| `EichlerCorrespondence` ⇒ Hodge hypothesis at every level | SEALED | `RH.EsTower.pencil_hodge_of_eichler` (also `ramanujan_of_eichler`, `pencil_of_eichler`, `lap_gap_of_eichler`) | — |
+
+What exists level by level instead: the FillM8 `LevelBundle` certificates (about 60 prime levels, `decide +kernel`) and the
+167 nodes (`brandt167_ramanujan`, `brandt167_eq_card_isoNbr`, `ssJ_frob167`). The chain above replaces them by one argument.
+
+## Where it sits on the routes
+
+The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
+`RH.CascadeBridge.rh_of_cascadeBridge`. Part (B), the window map `U` with `weilForm = −B(Ug, Ug)` exhausting every
+photon-free window, is untouched and is, by that plan, the RH-strength step. `dag/ROUTES.md` today: no route uses an
+`RH.EsTower` statement (0 of 28), and the live path's one open statement is `RH.Stitch.TransferStep.widen_core`.
+
+Rankin test (`RankinFromDeligne.lean`): Deligne's Rankin form gives Ramanujan at a level from the dominance of
+`∑_f (α_f^n + β_f^n)^{2i}` by a power-sum difference with `‖A_i‖ ≤ ℓ^{1+i}` (the H² bound of the tensor power); no node
+supplies that bound; the chain above does not need it.
+
+## Next, in order
+
+1. φ, the one OPEN link: Deuring's bijection at every level (FLT's `e`, `he` as a theorem), the character group of the
+   toric reduction of J₀(q) and its Hecke-equivariant embedding into the Tate module.
+2. The CITED links, each a port or a proof: ρ (Tate module of `Pic⁰`, finite-dimensional), Fr surjective on `Pic⁰`, the
+   Weil pairing on V, the Lefschetz count (AxiomMath's Kummer and trace formula; the Stacks closure first measured in full).
+3. Filing: the COMPILED tests as statement nodes and the chain's door to `pencil_hodge_of_eichler` (Gate A), once 1 and 2
+   are decided; the tower route's (B) is separate.
+
+## Files
+
+`RamanujanFromDeligne.lean`, `RankinFromDeligne.lean`, `ESWeilFromWeil.lean`, `ESWeilFromWeilKummer.lean`,
+`ESWeilFromFLT.lean`, `EichlerFromFLTWeil.lean`, `BrandtHalfFromEmbedding.lean`; layouts `layout.sh` (Stacks copy + test),
+`layout_flt.sh`, `layout_chain.sh` (in that order: `ESWeilFromFLT.lean`, `EichlerFromFLTWeil.lean`,
+`BrandtHalfFromEmbedding.lean`). Commits `19b19453` … `b8738266`.
