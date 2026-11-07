@@ -4,6 +4,8 @@ import Theorems.Thm_RH_ConnectWeil_widenCore_iff_allSpans_all
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Hub_hub
+import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
+import Vendor.Nov01.ConnectWeil
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.FieldSimp
@@ -38,6 +40,11 @@ With the sealed `stability_iff_rh` and `RH.Hub.hub` this gives RH itself by phot
 RH holds exactly when every finite span of windows is photon-free positive and its photon energy is positive or `≤ -1/2`, never in
 `(-1/2, 0]`. So the true invariant has a margin of 1/2 that `widen_core` does not ask for, and with the margin the window-by-window
 step needs no photon at all: one Schur complement of the whole Gram matrix `A₀ + 2ccᵀ` per window (`posSpan_step_iff`).
+
+Whole-form positivity on a span with a photon of nonzero energy is photon-free positivity plus the value `R(1 + 2R)` of the form at
+the single photon window (`posSpan_iff_photon_window`). At levels `1 < x ≤ 2` the photon-free part is the sealed
+`photonFree_le_two`, so the base case of the margin chain is exactly the energy margin `R ≤ -1/2` of every level-2 span with
+negative energy (`base_level_two_iff_energy`). Nothing here proves that margin.
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -826,5 +833,81 @@ theorem posSpan_step_iff {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o
   rw [e hψ, e (fun i => hψ (some i))]
   exact posM_step_iff (RH.ConnectWeil.gram x ψ) (RH.ConnectWeil.poleVec ψ) (fun i => by rw [← hS.apply])
     (gram_symm (fun i => hψ (some i)) x) w hw
+
+
+/-- On the photon `x₀` (`A x₀ = c`, energy `R = c·x₀`) the whole form `x₀ᵀAx₀ + 2(c·x₀)²` equals `R(1 + 2R)`. -/
+theorem photon_whole_value {A : Matrix ι ι ℝ} (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) :
+    x₀ ⬝ᵥ (A *ᵥ x₀) + 2 * (c ⬝ᵥ x₀) ^ 2 = (c ⬝ᵥ x₀) * (1 + 2 * (c ⬝ᵥ x₀)) := by
+  rw [hx, dotProduct_comm]; ring
+
+/-- **Positivity is photon-free positivity plus one vector.** With a photon of nonzero energy, the whole form `A + 2ccᵀ` is `⪰ 0` exactly when `A` is photon-free positive and the whole form is `≥ 0` at the photon itself. -/
+theorem posM_iff_pfm_photon [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ)
+    (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) :
+    PosM A c ↔ PFM A c ∧ 0 ≤ x₀ ⬝ᵥ (A *ᵥ x₀) + 2 * (c ⬝ᵥ x₀) ^ 2 := by
+  have hc : c ≠ 0 := by rintro rfl; simp at hR
+  rw [posM_iff_pfm_energy hA c, photon_whole_value c x₀ hx]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    rcases le_or_gt (c ⬝ᵥ x₀) 0 with hle | hpos
+    · rcases h2 x₀ hx hle with h0 | hR2
+      · exact absurd h0 hc
+      · nlinarith
+    · positivity
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, fun y hy hle => Or.inr ?_⟩
+    have hyx : c ⬝ᵥ y = c ⬝ᵥ x₀ := energy_unique hA c y x₀ hy hx
+    rw [hyx] at hle ⊢
+    have hlt : c ⬝ᵥ x₀ < 0 := lt_of_le_of_ne hle hR
+    nlinarith
+
+/-- For windows `φ` with a photon of nonzero energy, `weilForm x ≥ 0` on the whole span exactly when `PFMat x φ` holds and `weilForm x` is `≥ 0` at the single photon window `Σ x₀ᵢ φᵢ`. -/
+theorem posSpan_iff_photon_window {y : ℝ} {φ : ι → ℝ → ℝ} [DecidableEq ι] (hφ : ∀ i, RH.Thesis.IsWindow y (φ i))
+    (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≠ 0) :
+    RH.ConnectWeil.PosSpan x φ ↔
+      RH.ConnectWeil.PFMat x φ ∧ 0 ≤ RH.Thesis.weilForm x (RH.ConnectWeil.combo φ x₀) := by
+  have e : RH.ConnectWeil.PosSpan x φ ↔ PosM (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+    unfold RH.ConnectWeil.PosSpan PosM
+    simp only [RH.ConnectWeil.weilForm_combo_all hφ x]
+  rw [e, posM_iff_pfm_photon (gram_symm hφ x) _ x₀ hx hR, RH.ConnectWeil.weilForm_combo_all hφ x]
+  exact Iff.rfl
+
+/-- The Weil form at the photon window is `R(1 + 2R)`, `R` the photon energy. -/
+theorem weilForm_photon_window {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i))
+    (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) :
+    RH.Thesis.weilForm x (RH.ConnectWeil.combo φ x₀) =
+      (RH.ConnectWeil.poleVec φ ⬝ᵥ x₀) * (1 + 2 * (RH.ConnectWeil.poleVec φ ⬝ᵥ x₀)) := by
+  rw [RH.ConnectWeil.weilForm_combo_all hφ x, photon_whole_value _ x₀ hx]
+
+/-- **The base case of the margin chain, reduced to one window.** At levels `1 < x ≤ 2`, with the sealed photon-free base (`photonFree_le_two`), `weilForm x ≥ 0` on a span of level-`x` windows with a photon of nonzero energy is `weilForm x ≥ 0` at the photon window alone. -/
+theorem base_level_two_iff [DecidableEq ι] {x : ℝ} (hx1 : 1 < x) (hx2 : x ≤ 2) {φ : ι → ℝ → ℝ}
+    (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (x₀ : ι → ℝ)
+    (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≠ 0) :
+    RH.ConnectWeil.PosSpan x φ ↔ 0 ≤ RH.Thesis.weilForm x (RH.ConnectWeil.combo φ x₀) := by
+  rw [posSpan_iff_photon_window hφ x x₀ hx hR]
+  have hPF : RH.ConnectWeil.PFMat x φ := by
+    intro v hv
+    have h1 := RH.Stitch.B2.photonFree_le_two x hx1 hx2 _ (isWindow_combo hφ v)
+      (by rw [RH.ConnectWeil.poleMoment_combo' hφ v]; exact hv)
+    rw [RH.ConnectWeil.weilForm_combo_all hφ x, hv] at h1
+    simpa using h1
+  exact ⟨fun h => h.2, fun h => ⟨hPF, h⟩⟩
+
+
+/-- At levels `1 < x ≤ 2`, whole-form positivity on a span with photon energy `R ≠ 0` is exactly `R < 0 → R ≤ -1/2`: the base case of the margin chain is the energy margin of the level-2 spans, nothing else. -/
+theorem base_level_two_iff_energy [DecidableEq ι] {x : ℝ} (hx1 : 1 < x) (hx2 : x ≤ 2) {φ : ι → ℝ → ℝ}
+    (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (x₀ : ι → ℝ)
+    (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≠ 0) :
+    RH.ConnectWeil.PosSpan x φ ↔ (RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0 → RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≤ -1 / 2) := by
+  rw [base_level_two_iff hx1 hx2 hφ x₀ hx hR, weilForm_photon_window hφ x x₀ hx]
+  constructor
+  · intro h hlt; nlinarith
+  · intro h
+    rcases lt_or_gt_of_ne hR with hlt | hpos
+    · have := h hlt; nlinarith
+    · positivity
 
 end RH.ZQSwitch.OneWindow
