@@ -127,6 +127,10 @@ as the hypotheses `e`, `he`.
 Way around it: state (G), `he` and the Deuring bijection relationally, with `IsModuliPlaceOf K N x v` (a datum exists)
 instead of equalities with the `Classical.choose` place `moduliPlace`. Then (G1) is FLT's `isModuliPlaceOf_restrictAlong_inclusion`
 as it stands, and uniqueness is not needed for the count, only existence (A) of a datum at level `Nℓ` for each `(E, C ⊕ D)`.
+(G1) relational: COMPILED (`G1Rel.lean`, `g1_rel`). Remaining for (G), relationally: (A) a `ModuliTestDatum` at level `Nℓ`
+for each `(E, C ⊕ D)`; (G2) the `heckeBetaC` (`qExpand ℓ`) restriction of the roof place is a moduli place of `(E/D, φ C)`
+(the `ℓ`-analogue of FLT's `frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius`); (G3), (G4) as above;
+and `GeomFibreCount`, `he`, `e` restated with `IsModuliPlaceOf` in place of equalities with `moduliPlace`.
 
 ## Where it sits on the routes
 
