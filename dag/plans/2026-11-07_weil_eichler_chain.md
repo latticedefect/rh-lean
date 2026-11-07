@@ -48,6 +48,15 @@ every Brandt level's Hodge hypothesis, at every Hecke prime, without certificate
 What exists level by level instead: the FillM8 `LevelBundle` certificates (about 60 prime levels, `decide +kernel`) and the
 167 nodes (`brandt167_ramanujan`, `brandt167_eq_card_isoNbr`, `ssJ_frob167`). The chain above replaces them by one argument.
 
+## The short route (2026-11-07, `RamanujanFromPointCount.lean`, COMPILED)
+
+`test_ramanujan_of_pointCount` drops `ρ`, `φ`, `Pic⁰` and the Weil pairing: from AxiomMath's `weil_conjectures` for
+`X = X₀(q) mod ℓ` and one CITED point count, `#X(𝔽_{ℓ^m}) = 1 + ℓ^m − ∑_λ (α_λ^m + β_λ^m)` over the cusp eigenvalues
+`λ = α_λ + β_λ` (`α_λ β_λ = ℓ`) of `B_ℓ(q)`, Deligne's Lemme 1.5.2 gives `|λ| ≤ 2√ℓ` for every cusp eigenvalue, every
+`q`, every `ℓ ≠ q`. `EichlerCorrespondence` is equivalent to that bound (a two-dimensional `ESWeilDatum` with
+`Fr = diag(α, ᾱ)` realizes any `λ` with `λ² ≤ 4ℓ`; not yet written in Lean). So the whole of the Brandt side is one CITED
+input, the point count, plus the CITED scheme `X₀(q)` over `𝔽_ℓ` (smooth, proper, geometrically irreducible) for `hW`.
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
