@@ -132,6 +132,19 @@ for each `(E, C ⊕ D)`; (G2) the `heckeBetaC` (`qExpand ℓ`) restriction of th
 (the `ℓ`-analogue of FLT's `frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius`); (G3), (G4) as above;
 and `GeomFibreCount`, `he`, `e` restated with `IsModuliPlaceOf` in place of equalities with `moduliPlace`.
 
+### (G2) chased (2026-11-07)
+
+(G2), relationally: from a level-`Nℓ` `ModuliTestDatum` `D` (generator `gen`, `D_ℓ = ⟨N • gen⟩`, `C = ⟨ℓ • gen⟩`), build a
+level-`N` datum for `(E/D_ℓ, φ C)` on the same place `D.W` with `emb' = D.emb ∘ heckeBetaC`. Its fields:
+* the curve: the Vélu quotient over the valuation ring with reduction the quotient of the reduction — FLT
+  `WeierstrassCurve.exists_map_eq_veluQuotient_and_map_residue_eq_veluQuotient_reduceHom` (present);
+* `gen' = φ(gen)` of order `N`, `reduction` the point `(E/D_ℓ, φ C)`;
+* `emb_jqNFull`: `D.emb (j(dℓ τ)) = j(E/⟨(N/d) • gen⟩)` (a subgroup of order `dℓ`) must equal `j((E/D_ℓ)/⟨(N/d) • φ gen⟩)`: the
+  composite-quotient identity for `cyclicQuotientJ`. FLT has `cyclicQuotientJ_map`, `_congr`, `_congr_sigma`,
+  `_baseChange_map_eq_of_isAlgClosed`, `_variableChange_eq`; the composite identity was not found (OPEN).
+FLT's sealed `q′` analogue `frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius` is stated with
+`moduliPlace` equalities; how its proof avoids uniqueness is the first thing to read for (G2).
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
