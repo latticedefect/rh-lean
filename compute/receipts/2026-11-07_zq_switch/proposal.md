@@ -115,3 +115,35 @@ Expectation stated before running: arms A, B and D NEG for the same reason as th
 the phase derivative is not local); if the main arm is POS, A, B and D are POS (they are the main arm per character). Arm C NEG: the
 record has phi as a weight NEG (`kernel_ineq_not_eventually`, `golden_cx`, `pentagonal_rows`) and nothing selects phi in a Sonin
 sector ratio. Cap: 90 min for A, B and D together, 30 min for C, on top of the main arm's 90.
+
+## Amendment 2 (2026-11-07, Tom: "Run it"; written and committed before any computation, smoke tests included)
+Implementation details the text above leaves open, fixed here. No criterion, threshold or expectation changes.
+1. **Sector split, exact (corrects Amendment 1).** Amendment 1 assigned each prolate state to the sector of the sign of `mu_n`;
+   that is only the semiclassical picture. Exactly: F_S is a self-adjoint involution (`gamma_S(z) gamma_S(1 - z) = 1`), it swaps
+   P and P-hat, so it commutes with `S_Lambda = 1 - P v P-hat`, and with `U(g)` for even g (`fourier_theta`). Then
+   `G^+- = Tr(U(g) S_Lambda (1 +- F_S)/2 U(g)^*)`, both `>= 0`, `G^+ + G^- = G_cand`. On each prolate block span{psi_n, F psi_n}
+   (overlap `mu_n`) F has eigenvectors `psi_n +- F psi_n`; with the same normalisation as `h`,
+   `G^+- = (1/pi) int_0^inf ghat_i ghat_j sigma^+- dt`, `sigma^+- = (Theta_S' - 2 log Lambda +- sin(Theta_S(t) - 2 t log Lambda)/t)/2 + h^+-`,
+   `h^+ = sum_n mu_n (|psi~_n|^2 + Re(e^{i Theta} conj(psi~_n)^2)) / (1 + mu_n)`, `h^- = -sum_n mu_n (|psi~_n|^2 - Re(e^{i Theta} conj(psi~_n)^2)) / (1 - mu_n)`
+   (so `h^+ + h^- = h`). The `sin(Theta)/t` term is `Tr(U (1 - P - P-hat) F U^*)`: `Tr(U F U^*) = ghat(0)^2/2` and
+   `Tr(U P F U^*) = ghat(0)^2/4 + (1/2pi) int_0^inf ghat^2 sin(2 t log Lambda - Theta)/t dt`. Added validation **V4**: that identity
+   term against the hat basis directly (`sum_n psi~_n(t)^2 = b(t)^T O^{-1} b(t)`), relative Frobenius `<= 1e-2`; failure = method
+   error for every sector number (arms B, C, D sector reports). The sector check of Amendment 1 is then `G^+, G^- >= -1e-8` (largest
+   generalised eigenvalue scale), with `G^+ + G^- = G_cand` holding by construction.
+2. **V2** compares the model `(1/pi) int ghat^2 Theta_S' + 2 M0 M0^T` with the harness window form built from the primes of S below x
+   (for S without 2 at x = 2.99 the harness `W_x` itself has the prime 2, so "every S" against `W_x` was a slip). V1 reports
+   `||G_cand - W_model(S)|| / ||W_model(S)||`.
+3. **One hat-node set for every run**: `hat_nodes(depth + 2, R = 64)` with depth `-min Theta'` over all models below (the main
+   arm's {2, 3, 5} is the deepest), so every Delta is a difference on one basis.
+4. **Arm pairs (A, B, D1, D2).** P = the arm's three split and three inert primes, r its smallest split, i its smallest inert prime.
+   Trusted pairs scored: `(S, p) = ({}, p)` for every p in P, `({r}, i)` and `({i}, r)`. Comparator: the plain-zeta model (archimedean
+   `Gamma_R(z)`, no conductor) with the same S untwisted and p's factor `(1 - chi(p) p^{-z})^{-1}`. A pair is trusted when all four
+   models it uses pass the gates. Ramified primes have `chi(p) = 0`, a unit factor, and `Delta = 0` identically: not scored.
+   The character models: phase `exp(i t log(q/pi) + 2 i Im log Gamma((1/2 + a)/2 + i t/2)) prod_p (1 - chi(p) p^{-1/2+it})/(1 - chi(p) p^{-1/2-it})`,
+   a = 0 (chi_8, chi_5, chi_12) or 1 (chi_{-3}); chi values computed and asserted against the lists above.
+5. **Arm C.** rho_p over the main arm's Delta's (both levels). Controls: phi, sqrt 2, sqrt 3 and five ratios drawn uniformly from
+   (1.2, 2.0) by `numpy.random.default_rng(20261107)`. Dilated windows: the basis of `window_form(c a, J)` (exactly `g_j(w / c)` up to a
+   common constant, absorbed by the fit) for c in the same list, at S in {{}, {2}, {2, 3, 5}}, both levels; fit
+   `G_dil ~ alpha G^+ + beta G^-` entrywise by least squares, residual relative Frobenius, and the sector ratio of `G_dil` itself.
+6. `log det` on {M0 = 0} is reported as `sum log |nu|` over the generalised eigenvalues with the count of `nu <= 0` beside it.
+7. Run: `compute/sage/zq_switch/zq_switch.py` (`densities <group>`, then `analyze`); groups computed in at most two processes.
