@@ -126,12 +126,13 @@ open RH.Bridge.ArgumentPrinciple RH.Bridge.CMStrip.StripLevel RH.Bridge.VisibleZ
 section Bare
 variable (f : ℂ → ℂ)
 
-/-- `PhotonLevelExplicit.QΞ` for a bare level `f`. -/
+/-- The window form of a bare level `f`: `(2πi)⁻¹` times the boundary integral of `hPairHalf Φ Ψ · logDeriv f` round
+the rectangle with corners `a − T₀·I` and `b + T₀·I`. -/
 def QΞf (a b T₀ : ℝ) (Φ Ψ : ℂ → ℂ) : ℂ :=
   (2 * π * I)⁻¹ *
     rectIntegral (fun s => hPairHalf Φ Ψ s * logDeriv f s) (llc a T₀) (urc b T₀)
 
-/-- `PhotonLevelExplicit.zerosΞ` for a bare level `f`. -/
+/-- The zeros of `f` in the closed rectangle with corners `a − T₀·I` and `b + T₀·I`, as a finite set. -/
 def zerosΞf (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) (a b T₀ : ℝ) : Finset ℂ :=
   (finite_zeros_rect hent hne (llc a T₀) (urc b T₀)).toFinset
 
@@ -189,7 +190,8 @@ theorem QΞVf_eq_zero_sum (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0)
   rw [hsimple ρ hρ]
   simp
 
-/-- `PhotonLevelExplicit.levelZeroSumΞ` for a bare level `f`. -/
+/-- The `LevelZeroSum` of a bare level `f`: the window form `QΞVf` minus the ghost term `conj (P u) · P v`, the zeros
+`zerosΞf` as its visible zeros, and zero tail. -/
 def levelZeroSumΞf (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0)
     {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀)
     (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0)
