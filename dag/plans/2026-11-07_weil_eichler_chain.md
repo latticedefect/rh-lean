@@ -78,6 +78,18 @@ quaternion algebra at `ℓ`) and (G) the geometric fibre count on the degeneracy
 sealed `q′` theorem: the Deuring bijection `e`, `he`, and `hα`, `hβ`. It identifies Brandt `T_ℓ` with the `ℓ`-Hecke
 correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J₀(q)` (above) is a further step.
 
+### (G) chased (2026-11-07)
+
+`ssHeckeMatrixC q′ K N ℓ hα hβ y x = ∑ᶠ W, [β W = x ∧ α W = y] · e_β(W) · f_α(W)` over the places `W` of
+`charLDegeneracyRoof K N ℓ` (FLT `Def_ModularCurve_SSDegeneracyHecke.lean`). (G) splits as:
+* (G1) `β` sends the roof's moduli place of `(E, C, D)` to that of `(E, C)`; (G2) `α` sends it to that of `(E/D, φ C)`.
+  OPEN: FLT's only moduli-place theorem is the sealed `q′` one,
+  `frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius`; nothing on `restrictAlong` of a moduli place.
+* (G3) every roof place over `x` is such a moduli place. OPEN.
+* (G4) the weights count the `D`: `f = 1` over `K = K̄` (FLT `inertiaDegAlong_eq_one`) and `∑_{W ↦ x} e_β f_β = [roof : β base]`
+  (FLT sealed `AlgebraicCurve.Place.sum_ramificationIndex_mul_inertiaDeg`); `[roof : β base] = ℓ + 1` and `e_β(W)` = the number
+  of `D` with that place: OPEN.
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
