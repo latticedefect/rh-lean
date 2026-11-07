@@ -59,3 +59,13 @@ The correct statement: the margin is a separate, open quantitative fact; photon-
 
 ## Order, if Tom says go
 Step 3 first (Lean logic, no numerics, in intake), then `hM` (i)–(iii) only with Tom's yes to a kernel-checked certificate.
+
+## Correction to step 3 (same day, before any Lean was written)
+Step 3 does not connect to step 1. The band base gives levels `≤ 2.99` only; a limit `y → 3⁻` needs photon-free positivity at every
+level `y < 3`, and perturbing from 2.99 to 3 is ruled out by the margin (`band_hM`: `δa/a = 10⁻³` costs 88 % of it; 2.99 → 3 is
+`δa/a ≈ 3·10⁻³`). What survives:
+* the left-limit lemma (positivity of `weilForm 2` on level-3 photon-free windows iff on level-`y` ones for every `y < 3`) is true
+  and Lean-sized, but needs dilation continuity of the Weil form, which is not sealed (`RH.Flips` takes `DilationContinuous` as a
+  hypothesis), and it is fed only by a family of band certificates approaching 3;
+* the direct fix is `hM` at `x₀ = 3` itself: on level-3 windows `weilForm 3 = weilForm 2` (`weilForm_succ_eq`), so a band base at
+  `x₀ = 3` gives the rung with no limit. Its margin at 3 is not measured.
