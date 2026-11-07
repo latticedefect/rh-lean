@@ -6,6 +6,10 @@ import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Hub_hub
 import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
 import Vendor.Nov01.ConnectWeil
+import Theorems.Thm_RH_Flips_pfMat_of_nondeg_dilation
+import Theorems.Thm_RH_Flips_pdOn_path_iff
+import Theorems.Thm_RH_Flips_isWindow_dilFam
+import Theorems.Thm_RH_Flips_isWindow_undilate
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.FieldSimp
@@ -46,6 +50,11 @@ the single photon window (`posSpan_iff_photon_window`). At levels `1 < x ≤ 2` 
 `photonFree_le_two`, so the base case of the margin chain is exactly the energy margin `R ≤ -1/2` of every level-2 span with
 negative energy (`base_level_two_iff_energy`). Nothing here proves that margin, and no statement about photon-free windows alone
 can (`photonFree_data_blind`): adding `t M₀(g) M₀(h)` to the form leaves all photon-free data unchanged and breaks the margin.
+
+The dilation-path (flip) argument of `RH.Flips` meets the photon energy exactly: on `c^⊥` the form degenerates when the Gram matrix
+is singular or the photon energy vanishes (`nondegOn_iff_energy`). So along the path from the sealed level-2 base to level `n+1`,
+photon-free positivity survives while the photon energy stays off 0 (`pfMat_of_energy_dilation`); for the `n = 2` rung that is the
+stretch `t ∈ [2, 3]` where the prime 2 enters (`rung_two_of_energy`). Nothing here shows the energy stays off 0.
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -952,5 +961,79 @@ theorem photonFree_data_blind (A : Matrix ι ι ℝ) (c : ι → ℝ) (hc : c �
   obtain ⟨t, ht⟩ := not_posM_add_rankOne A c hc
   exact ⟨A + t • vecMulVec c c, fun u v hu hv => rankOne_agrees_on_photonFree A c t u v hu hv,
     pfm_add_rankOne A c t, ht⟩
+
+
+/-- **A flip is a zero of the photon energy.** For symmetric `A` with a photon `x₀` of a nonzero pole vector `c`, the form is nondegenerate on `c^⊥` exactly when `A` is nonsingular and the photon energy `c·x₀` is nonzero. The degeneracies of the dilation-path argument (`RH.Flips`) are the points where `A` becomes singular or the photon energy vanishes. -/
+theorem nondegOn_iff_energy {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hc : c ≠ 0) :
+    RH.Flips.NondegOn A c ↔ (∀ z, A *ᵥ z = 0 → z = 0) ∧ c ⬝ᵥ x₀ ≠ 0 := by
+  have hcz : ∀ z, A *ᵥ z = 0 → c ⬝ᵥ z = 0 := by
+    intro z hz
+    rw [← hx, dotProduct_comm, dot_mulVec_symm hA, hz, dotProduct_zero]
+  constructor
+  · intro h
+    refine ⟨fun z hz => h z (hcz z hz) (fun u _ => by rw [hz, dotProduct_zero]), fun hR => ?_⟩
+    have hx0 : x₀ = 0 := h x₀ (by rw [hR]) (fun u hu => by rw [hx, dotProduct_comm, hu])
+    exact hc (by rw [← hx, hx0, mulVec_zero])
+  · rintro ⟨hinj, hR⟩ w hw hrad
+    have hR' : c ⬝ᵥ x₀ ≠ 0 := hR
+    set R := c ⬝ᵥ x₀
+    set lam := x₀ ⬝ᵥ (A *ᵥ w) / R
+    set v := A *ᵥ w - lam • c
+    have hv : ∀ u, u ⬝ᵥ v = 0 := by
+      intro u
+      have hk : c ⬝ᵥ (u - ((c ⬝ᵥ u) / R) • x₀) = 0 := by
+        rw [dotProduct_sub, dotProduct_smul, smul_eq_mul, div_mul_cancel₀ _ hR', sub_self]
+      have h1 := hrad _ hk
+      have h2 : x₀ ⬝ᵥ v = 0 := by
+        simp only [v, dotProduct_sub, dotProduct_smul, smul_eq_mul, lam]
+        rw [dotProduct_comm x₀ c]; field_simp; ring
+      have h3 : (u - ((c ⬝ᵥ u) / R) • x₀) ⬝ᵥ (lam • c) = 0 := by
+        rw [dotProduct_smul, dotProduct_comm, hk, smul_zero]
+      have : u = (u - ((c ⬝ᵥ u) / R) • x₀) + ((c ⬝ᵥ u) / R) • x₀ := by abel
+      rw [this, add_dotProduct, smul_dotProduct, h2, smul_zero, add_zero]
+      simp only [v, dotProduct_sub, h1, h3, sub_zero]
+    have hv0 : v = 0 := dotProduct_self_eq_zero.mp (hv v)
+    have hAw : A *ᵥ (w - lam • x₀) = 0 := by
+      rw [mulVec_sub, mulVec_smul, hx]; simpa [v, sub_eq_zero] using hv0
+    have hw' : w = lam • x₀ := by rw [← sub_eq_zero]; exact hinj _ hAw
+    have : lam * R = 0 := by rw [hw', dotProduct_smul, smul_eq_mul] at hw; exact hw
+    have hlam : lam = 0 := (mul_eq_zero.mp this).resolve_right hR
+    rw [hw', hlam, zero_smul]
+
+
+/-- The photon-energy flip condition along the dilation path: at every support `t ∈ [2, b]` the pole vector is nonzero, the
+path Gram matrix is nonsingular, and the path photon has nonzero energy. -/
+def EnergyAlong (ψ : ι → ℝ → ℝ) (b : ℝ) : Prop :=
+  ∀ t ∈ Set.Icc 2 b, RH.Flips.pathPole ψ t ≠ 0 ∧ (∀ z, RH.Flips.pathGram ψ t *ᵥ z = 0 → z = 0) ∧
+    ∃ x₀, RH.Flips.pathGram ψ t *ᵥ x₀ = RH.Flips.pathPole ψ t ∧ RH.Flips.pathPole ψ t ⬝ᵥ x₀ ≠ 0
+
+/-- Nonvanishing photon energy and a nonsingular path Gram matrix along the dilation path give the sealed `NondegAlong`. -/
+theorem nondegAlong_of_energyAlong {ψ : ι → ℝ → ℝ} (hψ : ∀ i, RH.Thesis.IsWindow 2 (ψ i)) {b : ℝ}
+    (h : EnergyAlong ψ b) : RH.Flips.NondegAlong ψ b := by
+  intro t ht
+  obtain ⟨hc, hinj, x₀, hx, hR⟩ := h t ht
+  have ht1 : 1 < t := by linarith [ht.1]
+  have hS : (RH.Flips.pathGram ψ t).IsSymm :=
+    gram_symm (fun i => RH.Flips.isWindow_dilFam hψ ht1 i) t
+  exact ⟨hc, (nondegOn_iff_energy hS _ x₀ hx hc).2 ⟨hinj, hR⟩⟩
+
+/-- **`widen_core` along the flip path, by photon energy.** For a family of level-`(n+1)` windows whose undilated path from level 2 is continuous, photon-free positivity of `weilForm n` on the family follows when, at every support `t ∈ [2, n+1]`, the path Gram matrix is nonsingular and the path photon has nonzero energy. From the sealed `pfMat_of_nondeg_dilation`: positivity starts at level 2 and can only be lost at a zero of the photon energy. -/
+theorem pfMat_of_energy_dilation {n : ℕ} (hn : 1 ≤ n) {φ : ι → ℝ → ℝ}
+    (hφ : ∀ i, RH.Thesis.IsWindow ((n : ℝ) + 1) (φ i))
+    (hcont : RH.Flips.DilationContinuous (RH.Flips.undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1))
+    (hE : EnergyAlong (RH.Flips.undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1)) : RH.ConnectWeil.PFMat (n : ℝ) φ := by
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hb : (1 : ℝ) < (n : ℝ) + 1 := by linarith
+  exact RH.Flips.pfMat_of_nondeg_dilation hn hφ hcont
+    (nondegAlong_of_energyAlong (fun i => RH.Flips.isWindow_undilate hb hφ i) hE)
+
+/-- **The `n = 2` rung.** For level-3 windows with a continuous undilated path, photon-free positivity of `weilForm 2` follows when the path photon energy and the path Gram determinant do not vanish for `t ∈ [2, 3]`, the stretch over which the prime 2 enters. -/
+theorem rung_two_of_energy {ι : Type*} [Fintype ι] {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow 3 (φ i))
+    (hcont : RH.Flips.DilationContinuous (RH.Flips.undilate 3 φ) 3)
+    (hE : EnergyAlong (RH.Flips.undilate 3 φ) 3) : RH.ConnectWeil.PFMat 2 φ := by
+  have := @pfMat_of_energy_dilation ι _ 2 (by norm_num) φ (by norm_num; exact hφ) (by norm_num; exact hcont)
+    (by norm_num; exact hE)
+  simpa using this
 
 end RH.ZQSwitch.OneWindow
