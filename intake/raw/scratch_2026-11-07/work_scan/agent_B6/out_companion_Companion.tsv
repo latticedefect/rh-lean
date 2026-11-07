@@ -1,0 +1,79 @@
+thm	RH.Plans.Companion.primeComb_smul	[]	∀ (x c : ℝ) (g : ℝ → ℝ), RH.Thesis.primeComb x (c • g) = c ^ 2 * RH.Thesis.primeComb x g
+thm	RH.Plans.Companion.weilForm_smul	[]	∀ (x c : ℝ) (g : ℝ → ℝ), RH.Thesis.weilForm x (c • g) = c ^ 2 * RH.Thesis.weilForm x g
+def	RH.Plans.Companion.Hn	[]	ℕ → (ℝ → ℝ) →ₗ[ℝ] ℝ → ℝ
+thm	RH.Plans.Companion.Fp_pow_two	[]	∀ (p : ℕ), RH.Plans.Companion.Fp p ^ 2 = RH.Plans.Companion.Tdiag p * RH.Plans.Companion.Fp p - ↑p • 1
+def	RH.Plans.Companion.Pint	[]	ℕ → Module.End ℝ RH.Plans.Companion.Pair
+def	RH.Plans.Companion.trC	[]	Module.End ℝ RH.Plans.Companion.Pair → Module.End ℝ (ℝ → ℝ)
+thm	RH.Plans.Companion.weilForm_zero	[]	∀ (x : ℝ), RH.Thesis.weilForm x 0 = 0
+def	RH.Plans.Companion.archPart	[]	(ℝ → ℝ) → ℝ
+thm	RH.Plans.Companion.Fp_sq	[]	∀ (p : ℕ),  RH.Plans.Companion.Fp p * RH.Plans.Companion.Fp p = RH.Plans.Companion.Tdiag p * RH.Plans.Companion.Fp p - ↑p • 1
+def	RH.Plans.Companion.Wop	[]	ℕ → (ℝ → ℝ) →ₗ[ℝ] ℝ → ℝ
+def	RH.Plans.Companion.Tdiag	[]	ℕ → Module.End ℝ RH.Plans.Companion.Pair
+thm	RH.Plans.Companion.isWindow_smul	[]	∀ (c : ℝ) {y : ℝ} {g : ℝ → ℝ}, RH.Thesis.IsWindow y g → RH.Thesis.IsWindow y (c • g)
+thm	RH.Plans.Companion.poleMoment_smul	[]	∀ (c : ℝ) (g : ℝ → ℝ), RH.Thesis.poleMoment (c • g) = c * RH.Thesis.poleMoment g
+thm	RH.Plans.Companion.Hn_eq_Vop_add_Wop	[]	∀ (n : ℕ), RH.Plans.Companion.Hn n = RH.Plans.Companion.Vop n + RH.Plans.Companion.Wop n
+def	RH.Plans.Companion.Pair	[]	Type
+thm	RH.Plans.Companion.integrable_mul_shift	[]	∀ {g : ℝ → ℝ},  Continuous g →   HasCompactSupport g → ∀ (t : ℝ), MeasureTheory.Integrable (fun w => g w * g (w + t)) MeasureTheory.volume
+thm	RH.Plans.Companion.Vop_mul_Wop	[]	∀ (n : ℕ), RH.Plans.Companion.Vop n * RH.Plans.Companion.Wop n = ↑n • 1
+thm	RH.Plans.Companion.Pint_apply	[]	∀ (p : ℕ) (a b : ℝ → ℝ),  (RH.Plans.Companion.Pint p) (a, b) = ((RH.Plans.Companion.Vop p) a + (RH.Plans.Companion.Wop p) b, a + b)
+thm	RH.Plans.Companion.Fp_intertwine	[]	∀ (p : ℕ),  RH.Plans.Companion.Fp p * RH.Plans.Companion.Pint p =   RH.Plans.Companion.Pint p * (RH.Plans.Companion.Vop p).prodMap (RH.Plans.Companion.Wop p)
+thm	RH.Plans.Companion.sqrt_pow_eq	[]	∀ (x : ℝ), 0 ≤ x → ∀ (k : ℕ), √(x ^ k) = √x ^ k
+thm	RH.Plans.Companion.Vop_comm	[]	∀ (m n : ℕ), RH.Plans.Companion.Vop m * RH.Plans.Companion.Vop n = RH.Plans.Companion.Vop n * RH.Plans.Companion.Vop m
+def	RH.Plans.Companion.HeckeSelfAdjointW	[]	ℝ → ℕ → (ℝ → ℝ) → (ℝ → ℝ) → Prop
+thm	RH.Plans.Companion.companionUnitary_imp_mathlibRH	[]	RH.Plans.Companion.CompanionUnitary → RiemannHypothesis
+thm	RH.Plans.Companion.tau_zero	[]	RH.Plans.Companion.tau 0 = 1
+thm	RH.Plans.Companion.trC_smul	[]	∀ (c : ℝ) (A : Module.End ℝ RH.Plans.Companion.Pair), RH.Plans.Companion.trC (c • A) = c • RH.Plans.Companion.trC A
+def	RH.Plans.Companion.CompanionQ	[]	ℝ → ℕ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ
+thm	RH.Plans.Companion.weilForm_eq_arch_sub_lefschetz	[]	∀ {x y : ℝ} {g : ℝ → ℝ},  RH.Thesis.IsWindow y g →   RH.Thesis.weilForm x g =    RH.Plans.Companion.archPart g - RH.Plans.Companion.ip g ((RH.Plans.Companion.lefschetz x) g)
+thm	RH.Plans.Companion.companionQ_invariant	[]	∀ {y : ℝ} {p : ℕ} {u v : ℝ → ℝ},  RH.Plans.Companion.HeckeSelfAdjointW y p u v →   RH.Plans.Companion.CompanionQ y p (RH.NaturalHodge.heckeW p u - ↑p • v) u =    ↑p * RH.Plans.Companion.CompanionQ y p u v
+thm	RH.Plans.Companion.poleMoment_sub	[]	∀ {y : ℝ} {a b : ℝ → ℝ},  RH.Thesis.IsWindow y a →   RH.Thesis.IsWindow y b → RH.Thesis.poleMoment (a - b) = RH.Thesis.poleMoment a - RH.Thesis.poleMoment b
+thm	RH.Plans.Companion.integrable_g_Hn	[]	∀ {x : ℝ} {g : ℝ → ℝ},  RH.Thesis.IsWindow x g →   ∀ (n : ℕ), MeasureTheory.Integrable (fun w => g w * (RH.Plans.Companion.Hn n) g w) MeasureTheory.volume
+thm	RH.Plans.Companion.cosTransform_smul	[]	∀ (c : ℝ) (g : ℝ → ℝ) (τ : ℝ), RH.Thesis.cosTransform (c • g) τ = c * RH.Thesis.cosTransform g τ
+def	RH.Plans.Companion.CompanionUnitary	[]	Prop
+thm	RH.Plans.Companion.companionUnitary_imp_ramanujan	[]	RH.Plans.Companion.CompanionUnitary →  ∀ {p : ℕ},   Nat.Prime p →    ∀ {y : ℝ},     1 < y →      ∀ {v : ℝ → ℝ},       RH.Thesis.IsWindow y v →        RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW p v) →         RH.Thesis.poleMoment v = 0 →          RH.Thesis.weilForm y (RH.NaturalHodge.heckeW p v) ≤ 4 * ↑p * RH.Thesis.weilForm y v
+thm	RH.Plans.Companion.Fp_eigen	[]	∀ (p : ℕ) (c : ℝ),  (RH.Plans.Companion.Fp p)    ((√↑p * Real.exp (c * Real.log ↑p)) • RH.Plans.Companion.mode c, RH.Plans.Companion.mode c) =   (√↑p * Real.exp (c * Real.log ↑p)) •    ((√↑p * Real.exp (c * Real.log ↑p)) • RH.Plans.Companion.mode c, RH.Plans.Companion.mode c)
+thm	RH.Plans.Companion.Tdiag_apply	[]	∀ (p : ℕ) (u v : ℝ → ℝ),  (RH.Plans.Companion.Tdiag p) (u, v) = ((RH.Plans.Companion.Hn p) u, (RH.Plans.Companion.Hn p) v)
+thm	RH.Plans.Companion.comb_aux	[]	∀ (c A : ℝ) {n : ℝ}, 0 < n → c / √n * A = c / (2 * n) * (2 * √n * A)
+thm	RH.Plans.Companion.isWindow_zero	[]	∀ (y : ℝ), RH.Thesis.IsWindow y 0
+def	RH.Plans.Companion.WeilTriangle	[]	Prop
+thm	RH.Plans.Companion.Vop_mul	[]	∀ {m n : ℕ}, 0 < m → 0 < n → RH.Plans.Companion.Vop (m * n) = RH.Plans.Companion.Vop m * RH.Plans.Companion.Vop n
+thm	RH.Plans.Companion.autocorr_smul	[]	∀ (c : ℝ) (g : ℝ → ℝ) (t : ℝ), RH.Thesis.autocorr (c • g) t = c ^ 2 * RH.Thesis.autocorr g t
+thm	RH.Plans.Companion.Tdiag_fst	[]	∀ (p : ℕ) (x : RH.Plans.Companion.Pair), ((RH.Plans.Companion.Tdiag p) x).1 = (RH.Plans.Companion.Hn p) x.1
+thm	RH.Plans.Companion.companionUnitary_of	[]	RH.Thesis.PhotonFree.PhotonFreePositivity →  RH.Plans.Companion.RamanujanBound → RH.Plans.Companion.WeilTriangle → RH.Plans.Companion.CompanionUnitary
+thm	RH.Plans.Companion.integral_mul_shift_neg	[]	∀ {g : ℝ → ℝ} (t : ℝ), ∫ (w : ℝ), g w * g (w - t) = RH.Thesis.autocorr g t
+thm	RH.Plans.Companion.trC_Fp	[]	∀ (p : ℕ), RH.Plans.Companion.trC (RH.Plans.Companion.Fp p) = RH.Plans.Companion.Hn p
+thm	RH.Plans.Companion.ip_trC_Fp_pow	[]	∀ {x : ℝ} {g : ℝ → ℝ},  RH.Thesis.IsWindow x g →   ∀ (p k : ℕ),    RH.Plans.Companion.ip g ((RH.Plans.Companion.trC (RH.Plans.Companion.Fp p ^ k)) g) =     2 * √(↑p ^ k) * RH.Thesis.autocorr g (↑k * Real.log ↑p)
+thm	RH.Plans.Companion.Tdiag_snd	[]	∀ (p : ℕ) (x : RH.Plans.Companion.Pair), ((RH.Plans.Companion.Tdiag p) x).2 = (RH.Plans.Companion.Hn p) x.2
+def	RH.Plans.Companion.mode	[]	ℝ → ℝ → ℝ
+thm	RH.Plans.Companion.tau_mul	[]	∀ (s t : ℝ), RH.Plans.Companion.tau s * RH.Plans.Companion.tau t = RH.Plans.Companion.tau (s + t)
+thm	RH.Plans.Companion.Fp_apply	[]	∀ (p : ℕ) (u v : ℝ → ℝ), (RH.Plans.Companion.Fp p) (u, v) = ((RH.Plans.Companion.Hn p) u - ↑p • v, u)
+thm	RH.Plans.Companion.isWindow_continuous	[]	∀ {x : ℝ} {g : ℝ → ℝ}, RH.Thesis.IsWindow x g → Continuous g
+thm	RH.Plans.Companion.Tdiag_comm_Fp	[]	∀ (p q : ℕ), RH.Plans.Companion.Tdiag p * RH.Plans.Companion.Fp q = RH.Plans.Companion.Fp q * RH.Plans.Companion.Tdiag p
+thm	RH.Plans.Companion.trC_Fp_pow	[]	∀ (p k : ℕ), RH.Plans.Companion.trC (RH.Plans.Companion.Fp p ^ k) = RH.Plans.Companion.Hn (p ^ k)
+thm	RH.Plans.Companion.isWindow_hasCompactSupport	[]	∀ {x : ℝ} {g : ℝ → ℝ}, RH.Thesis.IsWindow x g → HasCompactSupport g
+thm	RH.Plans.Companion.Hn_mode	[]	∀ (n : ℕ) (c : ℝ),  (RH.Plans.Companion.Hn n) (RH.Plans.Companion.mode c) =   (√↑n * (Real.exp (c * Real.log ↑n) + Real.exp (-(c * Real.log ↑n)))) • RH.Plans.Companion.mode c
+def	RH.Plans.Companion.Fp	[]	ℕ → Module.End ℝ RH.Plans.Companion.Pair
+def	RH.Plans.Companion.ip	[]	(ℝ → ℝ) → (ℝ → ℝ) → ℝ
+thm	RH.Plans.Companion.trC_sub	[]	∀ (A B : Module.End ℝ RH.Plans.Companion.Pair),  RH.Plans.Companion.trC (A - B) = RH.Plans.Companion.trC A - RH.Plans.Companion.trC B
+thm	RH.Plans.Companion.trC_apply	[]	∀ (Φ : Module.End ℝ RH.Plans.Companion.Pair) (g : ℝ → ℝ), (RH.Plans.Companion.trC Φ) g = (Φ (g, 0)).1 + (Φ (0, g)).2
+thm	RH.Plans.Companion.Wop_mul_Vop	[]	∀ (n : ℕ), RH.Plans.Companion.Wop n * RH.Plans.Companion.Vop n = ↑n • 1
+thm	RH.Plans.Companion.comb_term_trace	[]	∀ {x : ℝ} {g : ℝ → ℝ},  RH.Thesis.IsWindow x g →   ∀ {p : ℕ},    Nat.Prime p →     ∀ {k : ℕ},      k ≠ 0 →       ArithmeticFunction.vonMangoldt (p ^ k) / √(↑p ^ k) * RH.Thesis.autocorr g (↑k * Real.log ↑p) =        Real.log ↑p / (2 * ↑p ^ k) *         RH.Plans.Companion.ip g ((RH.Plans.Companion.trC (RH.Plans.Companion.Fp p ^ k)) g)
+def	RH.Plans.Companion.tau	[]	ℝ → (ℝ → ℝ) →ₗ[ℝ] ℝ → ℝ
+thm	RH.Plans.Companion.companionUnitary_imp_thesisRH	[]	RH.Plans.Companion.CompanionUnitary → RH.Thesis.RiemannHypothesis
+thm	RH.Plans.Companion.trC_Tdiag_mul	[]	∀ (p : ℕ) (A : Module.End ℝ RH.Plans.Companion.Pair),  RH.Plans.Companion.trC (RH.Plans.Companion.Tdiag p * A) = RH.Plans.Companion.Hn p * RH.Plans.Companion.trC A
+thm	RH.Plans.Companion.companionUnitary_imp_leaf	[]	RH.Plans.Companion.CompanionUnitary → RH.Hub.Leaf
+thm	RH.Plans.Companion.tau_apply	[]	∀ (t : ℝ) (g : ℝ → ℝ) (w : ℝ), (RH.Plans.Companion.tau t) g w = g (w + t)
+thm	RH.Plans.Companion.Hn_apply	[]	∀ (n : ℕ) (g : ℝ → ℝ), (RH.Plans.Companion.Hn n) g = RH.NaturalHodge.heckeW n g
+thm	RH.Plans.Companion.Hn_mode_photon	[]	∀ {p : ℕ},  0 < p → (RH.Plans.Companion.Hn p) (RH.Plans.Companion.mode (1 / 2)) = (↑p + 1) • RH.Plans.Companion.mode (1 / 2)
+thm	RH.Plans.Companion.trC_one	[]	RH.Plans.Companion.trC 1 = 2 • 1
+thm	RH.Plans.Companion.isWindow_sub	[]	∀ {y : ℝ} {a b : ℝ → ℝ}, RH.Thesis.IsWindow y a → RH.Thesis.IsWindow y b → RH.Thesis.IsWindow y (a - b)
+thm	RH.Plans.Companion.ip_Hn	[]	∀ {x : ℝ} {g : ℝ → ℝ},  RH.Thesis.IsWindow x g →   ∀ (n : ℕ), RH.Plans.Companion.ip g ((RH.Plans.Companion.Hn n) g) = 2 * √↑n * RH.Thesis.autocorr g (Real.log ↑n)
+thm	RH.Plans.Companion.Hn_mul_Hn_pow	[]	∀ (p k : ℕ),  RH.Plans.Companion.Hn p * RH.Plans.Companion.Hn (p ^ (k + 1)) =   RH.Plans.Companion.Hn (p ^ (k + 2)) + ↑p • RH.Plans.Companion.Hn (p ^ k)
+thm	RH.Plans.Companion.primeComb_eq_ip	[]	∀ {x y : ℝ} {g : ℝ → ℝ},  RH.Thesis.IsWindow y g →   RH.Thesis.primeComb x g =    ∑ n ∈ Finset.Icc 1 ⌊x⌋₊,     ArithmeticFunction.vonMangoldt n / (2 * ↑n) * RH.Plans.Companion.ip g ((RH.Plans.Companion.Hn n) g)
+thm	RH.Plans.Companion.Hn_comm	[]	∀ (m n : ℕ), RH.Plans.Companion.Hn m * RH.Plans.Companion.Hn n = RH.Plans.Companion.Hn n * RH.Plans.Companion.Hn m
+def	RH.Plans.Companion.RamanujanBound	[]	Prop
+def	RH.Plans.Companion.Vop	[]	ℕ → (ℝ → ℝ) →ₗ[ℝ] ℝ → ℝ
+thm	RH.Plans.Companion.companionUnitary_imp_photonFree	[]	RH.Plans.Companion.CompanionUnitary → RH.Thesis.PhotonFree.PhotonFreePositivity
+thm	RH.Plans.Companion.Fp_noncomm	[]	∀ {p q : ℕ},  0 < p →   0 < q →    p ≠ q → RH.Plans.Companion.Fp p * RH.Plans.Companion.Fp q ≠ RH.Plans.Companion.Fp q * RH.Plans.Companion.Fp p
+thm	RH.Plans.Companion.Fp_pow_add_two	[]	∀ (p k : ℕ),  RH.Plans.Companion.Fp p ^ (k + 2) =   RH.Plans.Companion.Tdiag p * RH.Plans.Companion.Fp p ^ (k + 1) - ↑p • RH.Plans.Companion.Fp p ^ k
+def	RH.Plans.Companion.lefschetz	[]	ℝ → Module.End ℝ (ℝ → ℝ)

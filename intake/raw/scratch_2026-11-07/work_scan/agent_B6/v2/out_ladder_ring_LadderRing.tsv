@@ -1,0 +1,56 @@
+def	RH.LadderRing.sig	[]	ℕ → ℕ → ℤ	E
+thm	RH.LadderRing.qExpansion_discriminant_eq	[]	UpperHalfPlane.qExpansion 1 ModularForm.discriminant =  (1 / 1728) • (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄ ^ 3 - UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆ ^ 2)	E
+thm	RH.LadderRing.portDelta_eq_one_div_1728	[]	∀ (z : UpperHalfPlane), RH.LadderRing.portDelta z = 1 / 1728 * (RH.LadderRing.portE4 z ^ 3 - RH.LadderRing.portE6 z ^ 2)	L
+def	RH.LadderRing.portDelta	[]	UpperHalfPlane → ℂ	E
+def	RH.LadderRing.sq6	[]	ℕ → ℤ	E
+thm	RH.LadderRing.qExpansion_leech_first_four	[]	(PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 1 ∧  (PowerSeries.coeff 1) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 0 ∧   (PowerSeries.coeff 2) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 196560 ∧    (PowerSeries.coeff 3) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 16773120	L
+thm	RH.LadderRing.coe_deltaForm	[]	⇑RH.LadderRing.deltaForm = ModularForm.discriminant	L
+thm	RH.LadderRing.portE4_apply	[]	∀ (z : UpperHalfPlane), RH.LadderRing.portE4 z = ModularForm.E₄ z	L
+thm	RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq	[]	∀ (z : UpperHalfPlane), ModularForm.discriminant z = (RH.DLadder.thetaE8MF z ^ 3 - ModularForm.E₆ z ^ 2) / 1728	E
+def	RH.LadderRing.e6c	[]	ℕ → ℤ	E
+def	RH.LadderRing.cube4	[]	ℕ → ℤ	E
+def	RH.LadderRing.E4Z	[]	PowerSeries ℤ	E
+thm	RH.LadderRing.monoForm.congr_simp	[]	∀ (a a_1 : ℕ) (e_a : a = a_1) (b b_1 : ℕ) (e_b : b = b_1) (k : ℤ) (h : ↑a * 4 + ↑b * 6 = k),  RH.LadderRing.monoForm a b k h = RH.LadderRing.monoForm a_1 b_1 k (e_a ▸ e_b ▸ h)	L
+thm	RH.LadderRing.jm_eq_p24_mul_leech	[]	∀ n ∈ Finset.range 11, RH.LadderRing.jm n = RH.LadderRing.cauchy RH.LadderRing.p24 RH.LadderRing.leechc n	L
+thm	RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq_graded	[]	(DirectSum.of (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range) 12)   (ModularFormClass.modularForm CuspForm.discriminant) =  (1 / 1728) •   ((DirectSum.of (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range) 4) RH.DLadder.thetaE8MF ^ 3 -    (DirectSum.of (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range) 6) ModularForm.E₆ ^ 2)	E
+def	RH.LadderRing.cauchy	[]	(ℕ → ℤ) → (ℕ → ℤ) → ℕ → ℤ	E
+thm	RH.LadderRing.qExpansion_E6_coeff	[]	∀ (n : ℕ), (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆) = ↑(RH.LadderRing.e6c n)	L
+def	RH.LadderRing.leechForm	[]	ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 12	E
+def	RH.LadderRing.leechc	[]	ℕ → ℤ	E
+def	RH.LadderRing.dq	[]	ℕ → ℤ	E
+thm	RH.LadderRing.qExpansion_discriminant_coeff_tau	[]	∀ n < 12, (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ModularForm.discriminant) = ↑(RH.LadderRing.tauc n)	L
+thm	RH.LadderRing.coeff_E4Z_cube	[]	∀ (n : ℕ), (PowerSeries.coeff n) (RH.LadderRing.E4Z ^ 3) = RH.LadderRing.cube4 n	L
+def	RH.LadderRing.deltaForm	[]	ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 12	E
+thm	RH.LadderRing.portDelta_eq	[]	∀ (z : UpperHalfPlane), RH.LadderRing.portDelta z = ModularForm.discriminant z	L
+def	RH.LadderRing.portE6	[]	ModularForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma 1)) 6	E
+def	RH.LadderRing.portE4	[]	ModularForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma 1)) 4	E
+thm	RH.LadderRing.levelOne_generated_aux	[]	∀ (n : ℕ),  ∀ k ≤ ↑n,   ∀ (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k),    ∃ (P : MvPolynomial (Fin 2) ℂ),     ∀ (z : UpperHalfPlane), f z = (MvPolynomial.eval ![RH.DLadder.thetaE8MF z, ModularForm.E₆ z]) P	E
+thm	RH.LadderRing.portE6_apply	[]	∀ (z : UpperHalfPlane), RH.LadderRing.portE6 z = ModularForm.E₆ z	L
+def	RH.LadderRing.E6Z	[]	PowerSeries ℤ	E
+thm	RH.LadderRing.qExpansion_E4_eq	[]	UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄ = (PowerSeries.map (Int.castRingHom ℂ)) RH.LadderRing.E4Z	L
+def	RH.LadderRing.lst	[]	(ℕ → ℤ) → ℕ → List ℤ	E
+thm	RH.LadderRing.monoForm_apply	[]	∀ (a b : ℕ) (k : ℤ) (h : ↑a * 4 + ↑b * 6 = k) (z : UpperHalfPlane),  (RH.LadderRing.monoForm a b k h) z = RH.DLadder.thetaE8MF z ^ a * ModularForm.E₆ z ^ b	L
+def	RH.LadderRing.p24	[]	ℕ → ℤ	E
+thm	RH.LadderRing.p24_inverse	[]	∀ n ∈ Finset.range 11, RH.LadderRing.cauchy RH.LadderRing.dq RH.LadderRing.p24 n = if n = 0 then 1 else 0	L
+thm	RH.LadderRing.leech_values	[]	RH.LadderRing.lst RH.LadderRing.leechc 12 =  [1, 0, 196560, 16773120, 398034000, 4629381120, 34417656000, 187489935360, 814879774800, 2975551488000, 9486551299680,   27052945920000]	L
+def	RH.LadderRing.e4c	[]	ℕ → ℤ	E
+thm	RH.LadderRing.monoForm_coeff_zero	[]	∀ (a b : ℕ) (k : ℤ) (h : ↑a * 4 + ↑b * 6 = k),  (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑(RH.LadderRing.monoForm a b k h)) = 1	L
+thm	RH.LadderRing.levelOne_generated	[]	∀ (k : ℤ) (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k),  ∃ (P : MvPolynomial (Fin 2) ℂ),   ∀ (z : UpperHalfPlane), f z = (MvPolynomial.eval ![RH.DLadder.thetaE8MF z, ModularForm.E₆ z]) P	E
+thm	RH.LadderRing.split_off_discriminant	[]	∀ (a b : ℕ) (k : ℤ),  ↑a * 4 + ↑b * 6 = k →   ∀ (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k),    ∃ (g : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range (k - 12)),     ∀ (z : UpperHalfPlane),      f z =       (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑f) *         (RH.DLadder.thetaE8MF z ^ a * ModularForm.E₆ z ^ b) +        ModularForm.discriminant z * g z	E
+thm	RH.LadderRing.qExpansion_leech_coeff_values	[]	∀ n < 12, (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = ↑(RH.LadderRing.leechc n)	L
+thm	RH.LadderRing.tau_values	[]	RH.LadderRing.lst RH.LadderRing.tauc 12 = [0, 1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612]	L
+thm	RH.LadderRing.portE4_eq	[]	⇑RH.LadderRing.portE4 = ⇑ModularForm.E₄	L
+thm	RH.LadderRing.jm_times_delta	[]	∀ n ∈ Finset.range 11, RH.LadderRing.cauchy RH.LadderRing.dq RH.LadderRing.jm n = RH.LadderRing.leechc n	L
+thm	RH.LadderRing.qExpansion_discriminant_coeff	[]	∀ (n : ℕ),  (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ModularForm.discriminant) =   ↑(RH.LadderRing.cube4 n - RH.LadderRing.sq6 n) / 1728	L
+def	RH.LadderRing.monoForm	[]	(a b : ℕ) → (k : ℤ) → ↑a * 4 + ↑b * 6 = k → ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k	E
+thm	RH.LadderRing.coeff_E6Z_sq	[]	∀ (n : ℕ), (PowerSeries.coeff n) (RH.LadderRing.E6Z ^ 2) = RH.LadderRing.sq6 n	L
+thm	RH.LadderRing.qExpansion_E6_eq	[]	UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆ = (PowerSeries.map (Int.castRingHom ℂ)) RH.LadderRing.E6Z	L
+thm	RH.LadderRing.portE6_eq	[]	⇑RH.LadderRing.portE6 = ⇑ModularForm.E₆	L
+def	RH.LadderRing.jm	[]	ℕ → ℤ	E
+thm	RH.LadderRing.qExpansion_leech_coeff	[]	∀ (n : ℕ),  (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) =   ↑(RH.LadderRing.cube4 n) - 720 * (↑(RH.LadderRing.cube4 n - RH.LadderRing.sq6 n) / 1728)	L
+thm	RH.LadderRing.deltaForm_apply	[]	∀ (z : UpperHalfPlane), RH.LadderRing.deltaForm z = (ModularForm.E₄ z ^ 3 - ModularForm.E₆ z ^ 2) / 1728	L
+thm	RH.LadderRing.qExpansion_E4_coeff	[]	∀ (n : ℕ), (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄) = ↑(RH.LadderRing.e4c n)	L
+thm	RH.LadderRing.leechForm_apply	[]	∀ (z : UpperHalfPlane), RH.LadderRing.leechForm z = RH.DLadder.thetaE8MF z ^ 3 - 720 * ModularForm.discriminant z	L
+def	RH.LadderRing.tauc	[]	ℕ → ℤ	E
+thm	RH.LadderRing.tau_exact	[]	∀ n ∈ Finset.range 12, 1728 ∣ RH.LadderRing.cube4 n - RH.LadderRing.sq6 n	L
+thm	RH.LadderRing.coefficient_196884	[]	RH.LadderRing.jm 0 = 1 ∧  RH.LadderRing.jm 1 = 24 ∧   RH.LadderRing.jm 2 = 196884 ∧    RH.LadderRing.jm 2 =      RH.LadderRing.p24 2 * RH.LadderRing.leechc 0 + RH.LadderRing.p24 1 * RH.LadderRing.leechc 1 +       RH.LadderRing.p24 0 * RH.LadderRing.leechc 2 ∧     RH.LadderRing.p24 2 = 324 ∧      RH.LadderRing.leechc 0 = 1 ∧       RH.LadderRing.leechc 1 = 0 ∧ RH.LadderRing.leechc 2 = 196560 ∧ 196884 = 196560 + 324 ∧ 196884 = 196883 + 1	L

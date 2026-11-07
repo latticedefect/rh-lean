@@ -1,0 +1,96 @@
+def	RH.FoldOrbits.zetaOrbit	[]	ℂ → Set ℂ
+thm	RH.FoldOrbits.rungDefinite_of_mem_Ioc_four_five	[]	∀ {D : ℝ}, 4 < D → D ≤ 4 + 1 → RH.FoldOrbits.RungDefinite D
+thm	RH.FoldOrbits.spinAxis_sub_half	[]	∀ (D : ℝ), RH.FoldOrbits.spinAxis D - 1 / 2 = D / 2 - 1
+thm	RH.FoldOrbits.foldStep_iff_noSplit	[]	RH.FoldOrbits.FoldStep ↔ ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.NoSplit D
+def	RH.FoldOrbits.NoSplit	[]	ℝ → Prop
+def	RH.FoldOrbits.LambdaGRH	[]	{k : ℤ} → 0 < k → CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k → Prop
+def	RH.FoldOrbits.StripZero	[]	ℂ → Prop
+thm	RH.FoldOrbits.rh_iff_strip	[]	RiemannHypothesis ↔ ∀ (ρ : ℂ), RH.FoldOrbits.StripZero ρ → ρ.re = 1 / 2
+thm	RH.FoldOrbits.rungOrbit_meets_midpoint_iff	[]	∀ (D : ℝ) (ρ : ℂ), (∃ w ∈ RH.FoldOrbits.rungOrbit D ρ, w.re = D / 4) ↔ D = 4 * ρ.re ∨ D = 4 * (1 - ρ.re)
+thm	RH.FoldOrbits.rungRefl_axes	[]	∀ (D : ℝ), D / 2 - D / 4 = D / 4 ∧ D / 2 - 1 / 2 = RH.FoldOrbits.spinAxis D ∧ D / 2 - RH.FoldOrbits.spinAxis D = 1 / 2
+thm	RH.FoldOrbits.threeAxes_order	[]	∀ {D : ℝ}, 2 < D → 1 / 2 < D / 4 ∧ D / 4 < RH.FoldOrbits.spinAxis D
+def	RH.FoldOrbits.FoldStep	[]	Prop
+def	RH.FoldOrbits.orbitLines	[]	ℝ → ℝ → Set ℝ
+thm	RH.FoldOrbits.rh_of_foldStep	[]	RH.FoldOrbits.FoldStep → RiemannHypothesis
+thm	RH.FoldOrbits.threeAxes_merge_iff	[]	∀ (D : ℝ),  (1 / 2 = D / 4 ↔ D = 2) ∧ (D / 4 = RH.FoldOrbits.spinAxis D ↔ D = 2) ∧ (1 / 2 = RH.FoldOrbits.spinAxis D ↔ D = 2)
+thm	RH.FoldOrbits.lambdaGRH_fixed	[]	∀ {k : ℤ} (hk : 0 < k) (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k),  RH.FoldOrbits.LambdaGRH hk f → ∀ {s : ℂ}, ModularForm.Λ hk f s = 0 → (RH.FoldOrbits.rungRefl (2 * ↑k) s).re = s.re
+thm	RH.FoldOrbits.levelOne_funcEq	[]	∀ {k : ℤ} (hk : 0 < k) (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) (s : ℂ),  ModularForm.Λ hk f (↑k - s) = Complex.I ^ k * ModularForm.Λ hk f s
+def	RH.FoldOrbits.rungOrbit	[]	ℝ → ℂ → Set ℂ
+thm	RH.FoldOrbits.re_image_rungOrbit	[]	∀ (D : ℝ) (ρ : ℂ), (fun w => w.re) '' RH.FoldOrbits.rungOrbit D ρ = RH.FoldOrbits.orbitLines D ρ.re
+def	RH.FoldOrbits.OrbitFoldStep	[]	Prop
+thm	RH.FoldOrbits.rungOrbit_eq_grp_union	[]	∀ (D : ℝ) (ρ : ℂ), RH.FoldOrbits.rungOrbit D ρ = RH.FoldOrbits.grpOrbit D ρ ∪ RH.FoldOrbits.grpOrbit D (1 - ρ)
+thm	RH.FoldOrbits.cuspLine_eq_midpoint	[]	∀ (D : ℝ), RH.FoldOrbits.rungWeight D / 2 = D / 4
+thm	RH.FoldOrbits.spinAxis_twentyfour	[]	RH.FoldOrbits.spinAxis 24 = 23 / 2
+thm	RH.FoldOrbits.rungM_eq_LSeries_sigma	[]	∀ (k : ℕ),  1 ≤ k →   ∀ {w : ℂ}, ↑k < w.re → RH.FoldOrbits.rungM (2 * ↑k) w = LSeries (fun n => ↑((ArithmeticFunction.sigma (k - 1)) n)) w
+thm	RH.FoldOrbits.orbitDefinite_of_four_le	[]	∀ {D : ℝ}, 4 ≤ D → RH.FoldOrbits.OrbitDefinite D
+thm	RH.FoldOrbits.zeta_ne_zero_of_rh	[]	RiemannHypothesis → ∀ {s : ℂ}, 0 ≤ s.re → s.re ≠ 1 / 2 → riemannZeta s ≠ 0
+thm	RH.FoldOrbits.orbitLines_not_subset_of_offAxis	[]	∀ {D β : ℝ}, β ≠ 1 / 2 → ¬RH.FoldOrbits.orbitLines D β ⊆ {1 / 2, RH.FoldOrbits.spinAxis D}
+def	RH.FoldOrbits.rungM	[]	ℝ → ℂ → ℂ
+thm	RH.FoldOrbits.not_rungDefinite_twelve_add	[]	∀ (n : ℕ), ¬RH.FoldOrbits.RungDefinite (8 * ↑n + 12)
+def	RH.FoldOrbits.grpOrbit	[]	ℝ → ℂ → Set ℂ
+thm	RH.FoldOrbits.copy_re	[]	∀ (D : ℝ) (ρ : ℂ), (ρ + ↑(RH.FoldOrbits.spinAxis D - 1 / 2)).re = ρ.re + (RH.FoldOrbits.spinAxis D - 1 / 2)
+thm	RH.FoldOrbits.rungDefinite_gt_four_iff	[]	∀ {D : ℝ}, 4 < D → (RH.FoldOrbits.RungDefinite D ↔ ∀ (n : ℕ), D ≠ 8 * ↑n + 12)
+thm	RH.FoldOrbits.foldStep_iff_rh	[]	RH.FoldOrbits.FoldStep ↔ RiemannHypothesis
+thm	RH.FoldOrbits.cuspReflection_eq_rungRefl	[]	∀ (k : ℤ) (s : ℂ), ↑k - s = RH.FoldOrbits.rungRefl (2 * ↑k) s
+def	RH.FoldOrbits.rungRefl	[]	ℝ → ℂ → ℂ
+def	RH.FoldOrbits.completedRung	[]	ℝ → ℂ → ℂ
+thm	RH.FoldOrbits.rungDefinite_of_gt_four	[]	∀ {D : ℝ}, 4 < D → (∀ (n : ℕ), D ≠ 8 * ↑n + 12) → RH.FoldOrbits.RungDefinite D
+thm	RH.FoldOrbits.rungDefinite_iff_completed	[]	∀ {D : ℝ},  0 < D → (RH.FoldOrbits.RungDefinite D ↔ ∀ (t : ℝ), RH.FoldOrbits.completedRung D (↑D / 4 + ↑t * Complex.I) ≠ 0)
+thm	RH.FoldOrbits.discriminant_axes	[]	(RH.FoldOrbits.rungRefl 24 = fun s => 12 - s) ∧ 24 / 4 = 6 ∧ RH.FoldOrbits.spinAxis 24 = 23 / 2
+thm	RH.FoldOrbits.threeAxes_equidistant	[]	∀ (D : ℝ), RH.FoldOrbits.spinAxis D - D / 4 = D / 4 - 1 / 2
+thm	RH.FoldOrbits.conj_mem_rungOrbit	[]	∀ {D : ℝ} {ρ w : ℂ}, w ∈ RH.FoldOrbits.rungOrbit D ρ → (starRingEnd ℂ) w ∈ RH.FoldOrbits.rungOrbit D ρ
+thm	RH.FoldOrbits.foldStepPointwise_of_foldStep	[]	RH.FoldOrbits.FoldStep → RH.FoldOrbits.FoldStepPointwise
+thm	RH.FoldOrbits.rh_iff_no_badRung	[]	RiemannHypothesis ↔ ∀ (D : ℝ), 2 < D → D ≤ 4 → D ∉ RH.FoldOrbits.badRungs
+thm	RH.FoldOrbits.orbitFoldStep_iff_foldStep	[]	RH.FoldOrbits.OrbitFoldStep ↔ RH.FoldOrbits.FoldStep
+thm	RH.FoldOrbits.re_rungRefl	[]	∀ (D : ℝ) (w : ℂ), (RH.FoldOrbits.rungRefl D w).re = D / 2 - w.re
+thm	RH.FoldOrbits.levelOne_Λ_zero_iff	[]	∀ {k : ℤ} (hk : 0 < k) (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) (s : ℂ),  ModularForm.Λ hk f (RH.FoldOrbits.rungRefl (2 * ↑k) s) = 0 ↔ ModularForm.Λ hk f s = 0
+thm	RH.FoldOrbits.noSplit_iff_rh	[]	∀ (D : ℝ), RH.FoldOrbits.NoSplit D ↔ RiemannHypothesis
+thm	RH.FoldOrbits.orbitDefinite_iff_not_mem_badRungs	[]	∀ (D : ℝ), RH.FoldOrbits.OrbitDefinite D ↔ D ∉ RH.FoldOrbits.badRungs
+thm	RH.FoldOrbits.meets_midpoint_offAxis	[]	∀ {D : ℝ}, D ≠ 2 → ∀ {ρ : ℂ}, (∃ w ∈ RH.FoldOrbits.rungOrbit D ρ, w.re = D / 4) → ¬RH.FoldOrbits.OnAxes D ρ
+thm	RH.FoldOrbits.levelOne_L_zero_symm	[]	∀ {k : ℤ} (hk : 0 < k) (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) {s : ℂ},  0 < s.re → s.re < ↑k → (ModularForm.L hk f s = 0 ↔ ModularForm.L hk f (RH.FoldOrbits.rungRefl (2 * ↑k) s) = 0)
+thm	RH.FoldOrbits.spinAxis_two	[]	RH.FoldOrbits.spinAxis 2 = 1 / 2
+thm	RH.FoldOrbits.rungRefl_fixed_iff	[]	∀ (D : ℝ) (s : ℂ), (RH.FoldOrbits.rungRefl D s).re = s.re ↔ s.re = D / 4
+thm	RH.FoldOrbits.spinAxis_shift	[]	∀ (D : ℝ), RH.FoldOrbits.spinAxis D - 1 / 2 = D / 2 - 1
+thm	RH.FoldOrbits.onAxis_not_meets_midpoint	[]	∀ {D : ℝ}, D ≠ 2 → D / 4 ∉ RH.FoldOrbits.orbitLines D (1 / 2)
+thm	RH.FoldOrbits.rungDefinite_iff	[]	∀ (D : ℝ),  RH.FoldOrbits.RungDefinite D ↔   ∀ (t : ℝ), riemannZeta (↑D / 4 + ↑t * Complex.I) ≠ 0 ∧ riemannZeta (1 - ↑D / 4 + ↑t * Complex.I) ≠ 0
+def	RH.FoldOrbits.RungDefinite	[]	ℝ → Prop
+thm	RH.FoldOrbits.zeta_ne_zero_of_re_nonpos	[]	∀ {s : ℂ}, s.re ≤ 0 → (¬∃ n, s = -2 * (↑n + 1)) → riemannZeta s ≠ 0
+thm	RH.FoldOrbits.term_pow_eq	[]	∀ (m : ℕ) (w : ℂ),  LSeries.term (fun n => ↑((ArithmeticFunction.pow m) n)) w =   LSeries.term (fun n => ↑(ArithmeticFunction.zeta n)) (w - ↑m)
+thm	RH.FoldOrbits.eis_dirichlet	[]	∀ (m : ℕ) {w : ℂ},  ↑m + 1 < w.re → LSeries (fun n => ↑((ArithmeticFunction.sigma m) n)) w = riemannZeta w * riemannZeta (w - ↑m)
+thm	RH.FoldOrbits.rungM_copy_zero	[]	∀ (D : ℝ) {ρ : ℂ},  riemannZeta ρ = 0 → RH.FoldOrbits.rungM D ρ = 0 ∧ RH.FoldOrbits.rungM D (ρ + ↑(RH.FoldOrbits.spinAxis D - 1 / 2)) = 0
+thm	RH.FoldOrbits.rungM_zero_of_mem_rungOrbit	[]	∀ (D : ℝ) {ρ w : ℂ}, RH.FoldOrbits.StripZero ρ → w ∈ RH.FoldOrbits.rungOrbit D ρ → RH.FoldOrbits.rungM D w = 0
+thm	RH.FoldOrbits.rungDefinite_of_rh	[]	RiemannHypothesis → ∀ {D : ℝ}, 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D
+thm	RH.FoldOrbits.spinAxis_four	[]	RH.FoldOrbits.spinAxis 4 = 3 / 2
+thm	RH.FoldOrbits.onAxes_iff	[]	∀ (D : ℝ) (ρ : ℂ), RH.FoldOrbits.OnAxes D ρ ↔ ρ.re = 1 / 2
+thm	RH.FoldOrbits.spinAxis_midpoint	[]	∀ (D : ℝ), (1 / 2 + RH.FoldOrbits.spinAxis D) / 2 = D / 4
+def	RH.FoldOrbits.OnAxes	[]	ℝ → ℂ → Prop
+thm	RH.FoldOrbits.rungRefl_invol	[]	∀ (D : ℝ) (w : ℂ), RH.FoldOrbits.rungRefl D (RH.FoldOrbits.rungRefl D w) = w
+def	RH.FoldOrbits.FoldStepPointwise	[]	Prop
+thm	RH.FoldOrbits.onAxis_moved	[]	∀ {D : ℝ},  D ≠ 2 →   ∀ {ρ : ℂ},    ρ.re = 1 / 2 → (RH.FoldOrbits.rungRefl D ρ).re = RH.FoldOrbits.spinAxis D ∧ (RH.FoldOrbits.rungRefl D ρ).re ≠ ρ.re
+thm	RH.FoldOrbits.orbitLines_onAxis	[]	∀ (D : ℝ), RH.FoldOrbits.orbitLines D (1 / 2) = {1 / 2, RH.FoldOrbits.spinAxis D}
+thm	RH.FoldOrbits.rungM_eq_spin	[]	∀ (D : ℝ) (w : ℂ), RH.FoldOrbits.rungM D w = riemannZeta w * riemannZeta (w - ↑(RH.FoldOrbits.spinAxis D - 1 / 2))
+thm	RH.FoldOrbits.spinAxis_sixteen	[]	RH.FoldOrbits.spinAxis 16 = 15 / 2
+def	RH.FoldOrbits.badRungs	[]	Set ℝ
+thm	RH.FoldOrbits.orbitLines_nodup_iff	[]	∀ (D β : ℝ),  [β, 1 - β, β + (RH.FoldOrbits.spinAxis D - 1 / 2), RH.FoldOrbits.spinAxis D + 1 / 2 - β].Nodup ↔   β ≠ 1 / 2 ∧ D ≠ 2 ∧ D ≠ 4 * β ∧ D ≠ 4 * (1 - β)
+def	RH.FoldOrbits.spinAxis	[]	ℝ → ℝ
+thm	RH.FoldOrbits.zetaOrbit_zero	[]	∀ {ρ w : ℂ}, RH.FoldOrbits.StripZero ρ → w ∈ RH.FoldOrbits.zetaOrbit ρ → riemannZeta w = 0
+thm	RH.FoldOrbits.midpoint_mem_orbitLines_iff	[]	∀ (D β : ℝ), D / 4 ∈ RH.FoldOrbits.orbitLines D β ↔ D = 4 * β ∨ D = 4 * (1 - β)
+thm	RH.FoldOrbits.badRung_offAxis	[]	∀ {D : ℝ},  D ∈ RH.FoldOrbits.badRungs →   D ≠ 2 → ∃ ρ, RH.FoldOrbits.StripZero ρ ∧ ρ.re ≠ 1 / 2 ∧ D / 4 ∈ RH.FoldOrbits.orbitLines D ρ.re
+thm	RH.FoldOrbits.orbitLines_reflect	[]	∀ {D β x : ℝ}, x ∈ RH.FoldOrbits.orbitLines D β → D / 2 - x ∈ RH.FoldOrbits.orbitLines D β
+thm	RH.FoldOrbits.StripZero.one_sub	[]	∀ {ρ : ℂ}, RH.FoldOrbits.StripZero ρ → RH.FoldOrbits.StripZero (1 - ρ)
+thm	RH.FoldOrbits.rungDefinite_iff_orbitDefinite	[]	∀ {D : ℝ}, 0 < D → D ≤ 5 → (RH.FoldOrbits.RungDefinite D ↔ RH.FoldOrbits.OrbitDefinite D)
+thm	RH.FoldOrbits.spinAxis_eight	[]	RH.FoldOrbits.spinAxis 8 = 7 / 2
+thm	RH.FoldOrbits.threeAxes_distinct	[]	∀ {D : ℝ}, D ≠ 2 → 1 / 2 ≠ D / 4 ∧ D / 4 ≠ RH.FoldOrbits.spinAxis D ∧ 1 / 2 ≠ RH.FoldOrbits.spinAxis D
+thm	RH.FoldOrbits.discriminant_funcEq	[]	∀ (s : ℂ), ModularForm.Λ ⋯ CuspForm.discriminant (12 - s) = ModularForm.Λ ⋯ CuspForm.discriminant s
+thm	RH.FoldOrbits.rh_of_rungDefinite	[]	(∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D) → RiemannHypothesis
+thm	RH.FoldOrbits.rungM_rungRefl_zero	[]	∀ (D : ℝ) {w : ℂ},  RH.FoldOrbits.StripZero w ∨ RH.FoldOrbits.StripZero (w - ↑D / 2 + 1) →   RH.FoldOrbits.rungM D (RH.FoldOrbits.rungRefl D w) = 0
+thm	RH.FoldOrbits.foldStep_of_rh	[]	RiemannHypothesis → RH.FoldOrbits.FoldStep
+thm	RH.FoldOrbits.rungDefinite_four	[]	RH.FoldOrbits.RungDefinite 4
+def	RH.FoldOrbits.OrbitDefinite	[]	ℝ → Prop
+thm	RH.FoldOrbits.rungRefl_conj	[]	∀ (D : ℝ) (w : ℂ), RH.FoldOrbits.rungRefl D ((starRingEnd ℂ) w) = (starRingEnd ℂ) (RH.FoldOrbits.rungRefl D w)
+thm	RH.FoldOrbits.StripZero.conj	[]	∀ {ρ : ℂ}, RH.FoldOrbits.StripZero ρ → RH.FoldOrbits.StripZero ((starRingEnd ℂ) ρ)
+thm	RH.FoldOrbits.mem_rungOrbit	[]	∀ {D : ℝ} {ρ w : ℂ},  w ∈ RH.FoldOrbits.rungOrbit D ρ ↔   w ∈ RH.FoldOrbits.zetaOrbit ρ ∨ w - ↑(RH.FoldOrbits.spinAxis D - 1 / 2) ∈ RH.FoldOrbits.zetaOrbit ρ
+thm	RH.FoldOrbits.levelOne_L_zero_iff	[]	∀ {k : ℤ} (hk : 0 < k) (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) {s : ℂ},  0 < s.re → (ModularForm.L hk f s = 0 ↔ ModularForm.Λ hk f s = 0)
+def	RH.FoldOrbits.rungWeight	[]	ℝ → ℝ
+thm	RH.FoldOrbits.rungM_rungRefl	[]	∀ (D : ℝ) (w : ℂ), RH.FoldOrbits.rungM D (RH.FoldOrbits.rungRefl D w) = riemannZeta (↑D / 2 - w) * riemannZeta (1 - w)
+thm	RH.FoldOrbits.rungRefl_mem_rungOrbit	[]	∀ {D : ℝ} {ρ w : ℂ}, w ∈ RH.FoldOrbits.rungOrbit D ρ → RH.FoldOrbits.rungRefl D w ∈ RH.FoldOrbits.rungOrbit D ρ

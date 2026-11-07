@@ -1,0 +1,25 @@
+thm	TestH.ramanujan_of_levelForm	[]	∀ {ι : Type} [inst : Fintype ι] (L : RH.CMWindow.Level) {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ},  TestH.EichlerLevelForm L m B primes →   (∀ ℓ ∈ primes, Nat.Prime ℓ) →    ∀ ℓ ∈ primes, ∀ (v : ι → ℝ) (lam : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → (B ℓ).mulVec v = lam • v → |lam| ≤ 2 * √↑ℓ	L
+thm	TestF.primeCos_eq_dirichletKernel	[]	∀ (lam y τ : ℝ), RH.Thesis.GoldenKernel.primeCos lam y τ = RH.BandHM.dirichletKernel y (τ / lam)	E
+thm	TestC.nrd_eq_normSq	[]	∀ (q : Quaternion ℚ), QuaternionAlgebra.nrd q = Quaternion.normSq q	E
+thm	TestE.phi_same	[]	RH.LPMargin.phi = TestE.phiTri	L
+thm	TestA.ip_re_nonneg	[]	∀ {p : ℕ} (B : RH.BrandtTower p) (v : Fin B.H → ℂ), 0 ≤ (B.ip v v).re	E
+thm	TestB.orbitGram_of_kernel	[]	∀ {p : ℕ} (B : RH.BrandtTower p) (ℓ : ℕ),  Nat.Prime ℓ →   ℓ.Coprime p →    0 < B.H →     ∀ (v : Fin B.H → ℂ) (m : ℕ),      ∃ (hQ :       (Matrix.of fun (j k : Fin m) => B.pen ℓ ((B.T (ℓ ^ ↑j)).mulVec v) ((B.T (ℓ ^ ↑k)).mulVec v)).IsHermitian),       {i : Fin m | hQ.eigenvalues i < 0}.card ≤ 1	E
+thm	TestA.rh_of_eichlerGram_even	[]	∀ {p : ℕ} (B : RH.BrandtTower p),  (∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → RH.WeilParity.ArchIntegrable (RH.WeilParity.conv g g)) →   ∀ (ve : (ℝ → ℝ) → Fin B.H → ℂ),    (∀ (g : ℝ → ℝ),      RH.WeilParity.IsTest g →       (∀ (u : ℝ), g (-u) = g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = (B.ip (ve g) (ve g)).re) →     RiemannHypothesis	E
+def	TestC.ZOrder	[]	{a b : ℚ} → Submodule ℤ (QuaternionAlgebra ℚ a 0 b) → ℂ → ℂ	E
+def	TestC.HurwitzAbsorption	[]	Prop	E
+thm	TestG.weil_stepanov_of_hec	[]	∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] (f : Polynomial F),  Odd (Fintype.card F) →   3 ≤ f.natDegree →    f.coeff 0 ≠ 0 →     (¬∃ (g : Polynomial (AlgebraicClosure F)),        Polynomial.map (Algebra.algebraMap F (AlgebraicClosure F)) f = g ^ 2) →      16 * f.natDegree ^ 2 ≤ Fintype.card F →       |↑(Nat.card { p : F × F // p.2 ^ 2 = Polynomial.eval p.1 f }) - ↑(Fintype.card F)| ≤        8 * ↑f.natDegree * (↑(Fintype.card F).sqrt + 1)	E
+def	TestC.hq'	[]	ℤ → ℤ → ℤ → ℤ → QuaternionAlgebra ℚ (-1) 0 (-1)	E
+def	TestH.EichlerLevelForm	[]	{ι : Type} → [Fintype ι] → RH.CMWindow.Level → (ι → ℝ) → (ℕ → Matrix ι ι ℝ) → Set ℕ → Prop	E
+def	TestC.HurΛ	[]	Submodule ℤ (Quaternion ℚ)	E
+thm	TestC.hq_decomp	[]	∀ (m n r s : ℤ),  RH.DLadder.Four.hq m n r s =   m • RH.DLadder.Four.hq 1 0 0 0 + n • RH.DLadder.Four.hq 0 1 0 0 + r • RH.DLadder.Four.hq 0 0 1 0 +    s • RH.DLadder.Four.hq 0 0 0 1	E
+thm	TestD.heckeW_photonFree	[]	∀ {x : ℝ} {g : ℝ → ℝ} (p : ℕ),  0 < p → RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Thesis.poleMoment (RH.NaturalHodge.heckeW p g) = 0	E
+thm	TestE.photonFree_of_leeYang_stages	[]	∀ (a : ℕ → ℝ),  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →   ∀ (L : ℂ → ℂ),    AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re} →     L 2 ≠ 0 →      (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →       TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s : ℂ | 1 / 2 < s.re} →        RH.Thesis.PhotonFree.PhotonFreePositivity	E
+thm	TestF.combEnergy_eq	[]	∀ (x : ℝ) (g : ℝ → ℝ),  RH.Thesis.LevyEnergy.combEnergy x g =   (2 * RH.Thesis.LevyEnergy.combMass x * ∫ (w : ℝ), g w ^ 2) - 2 * RH.Thesis.GoldenKernel.combAt 1 x g	E
+thm	TestC.HurΛ_isOrder	[]	QuaternionAlgebra.IsOrder TestC.HurΛ	L
+thm	TestA.hpf_of_hGe	[]	∀ {p : ℕ} (B : RH.BrandtTower p) (ve : (ℝ → ℝ) → Fin B.H → ℂ),  (∀ (g : ℝ → ℝ),    RH.WeilParity.IsTest g →     (∀ (u : ℝ), g (-u) = g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = (B.ip (ve g) (ve g)).re) →   ∀ (g : ℝ → ℝ),    RH.WeilParity.IsTest g →     (∀ (u : ℝ), g (-u) = g u) → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.WeilParity.weil (RH.WeilParity.conv g g)	E
+def	TestE.WeilHodgeIndex	[]	Prop	E
+def	TestE.phiTri	[]	ℂ → ℂ	E
+thm	TestD.bridge_B_U_heckeW	[]	∀ (CB : RH.CascadeBridge.CascadeBridge) (i : CB.ι) (x : ℝ),  1 < x →   ∀ p ∈ (CB.L i).primes,    ∀ (g h g' h' : ↥(CB.vis i x)),     ↑g' = RH.NaturalHodge.heckeW p ↑g →      ↑h' = RH.NaturalHodge.heckeW p ↑h →       ((CB.L i).B ((CB.U i x) g')) ((CB.U i x) h) = ((CB.L i).B ((CB.U i x) g)) ((CB.U i x) h')	E
+thm	TestH.pfp_of_specZ	[]	∀ (C : RH.HodgeRealisation.SpecZCohomology), RH.Thesis.PhotonFree.PhotonFreePositivity	E
+thm	TestE.weilHodgeIndex_iff_photonFree	[]	TestE.WeilHodgeIndex ↔ RH.Thesis.PhotonFree.PhotonFreePositivity	L
+thm	TestE.hmat_of_widenCore	[]	∀ {n : ℕ} (φ : ℕ → ℝ → ℝ),  (∀ (k : ℕ), RH.Thesis.IsWindow (↑n + 1) (φ k)) →   RH.ConnectWeil.WidenCore n → ∀ (N : ℕ), RH.ConnectWeil.PFMat ↑n fun (i : Fin N) => φ ↑i	E

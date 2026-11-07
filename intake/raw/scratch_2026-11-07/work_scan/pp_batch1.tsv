@@ -1,0 +1,126 @@
+raw	count	example
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — 1+z<>0 for |z|<1 (one-spin Lee-Yang)	1	RH.Ruelle.Proof.base_case_nonvanishing
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — self-inversive polynomial: no zeros outside from none inside	1	RH.Ruelle.Proof.no_zeros_outside_of_no_zeros_inside
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — self-inversive + zero-free inside => zeros on |z|=1 (used by Brandt167/Ising167 circle theorems)	1	RH.Ruelle.Proof.zeros_on_unit_circle
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); generalises sealed RH.LeeYangPrimes.site — two-spin Lee-Yang with complex a, |a|<=1	1	RH.Ruelle.Proof.lee_yang_two_spins
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — J=0 case prod(1+z_i)<>0; base of ruelle_core_aux induction	1	RH.Ruelle.Proof.uncoupled_nonvanishing
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — phase alignment for Asano's lemma	1	RH.Ruelle.AsanoLemma.exists_unit_aligning
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — Asano contraction: biaffine nonvanishing on disc^2 => |D|<=|A| and A+Dz<>0 (heart of ruelle_core)	1	RH.Ruelle.AsanoLemma.asano_general
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — split subset sum over (i,j) membership	1	RH.Ruelle.AsanoLemma.biaffine_split
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: definition unfold	1	RH.Ruelle.NSpinFull.isingZ_eq_sum
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: edge update	3	RH.Ruelle.NSpinFull.updateEdge_symm
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma	4	RH.Ruelle.NSpinFull.isingWeight_updateEdge_ne
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — adding an edge of strength t>=0 preserves Lee-Yang	1	RH.Ruelle.NSpinFull.edge_step
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — strong induction on number of nonzero edges	1	RH.Ruelle.NSpinFull.ruelle_core_aux
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); also new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — multivariate Lee-Yang: ferromagnetic Ising Z<>0 on open polydisc (J>=0 symmetric, beta>0)	1	RH.Ruelle.NSpinFull.ruelle_core
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — complement symmetry of weights (feeds inversion identity isingZ_inv and self-inversivity)	1	RH.Ruelle.Brandt167.isingWeight_compl
+real-zero door (equivalence) — RH <-> exists real-rooted entire approximants of xiLine	1	RH.ConnectLeeYang.rh_iff_realRooted_approximants
+real-zero door (Lee-Yang class) — Lee-Yang + self-inversive => zeros on circle	1	RH.ConnectLeeYang.zeros_on_circle
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) and siteProd route — Lee-Yang polynomial in e^{i sigma t} has real zeros	1	RH.ConnectLeeYang.realZeros_of_leeYang
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) and siteProd route — DOOR (RH): Lee-Yang approximants P_k(e^{i sigma_k t}) -> xiLine	1	RH.ConnectLeeYang.rh_of_leeYang_approximants
+siteProd route — siteProd entire	1	RH.ConnectLeeYang.siteProd_differentiable
+siteProd route (uses sealed RH.LeeYangPrimes.prod_sites) — siteProd is Lee-Yang on the open disc	1	RH.ConnectLeeYang.siteProd_LY
+siteProd route — siteProd self-inversive	1	RH.ConnectLeeYang.siteProd_SI
+siteProd route — siteProd(e^{i sigma t}) has real zeros	1	RH.ConnectLeeYang.siteProd_realZeros
+DOOR (RH) sibling of sealed RH.LeeYangHurwitz door, but through the t-plane real-zero door — products of squeezed sites -> xiLine locally uniformly => RH	1	RH.ConnectLeeYang.rh_of_siteProd_approximants
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — door (RH) for real-rooted polynomials	1	RH.ConnectLeeYang.rh_of_realRooted_polynomials
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — door (RH) for de Bruijn-Newman sequence H t_k	1	RH.ConnectLeeYang.rh_of_deBruijn_sequence
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — inversion identity Z(z)=prod z * Z(1/z)	1	RH.ConnectRuelle.isingZ_inv
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — Lee-Yang outside the polydisc	1	RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — |e^{i sigma w t}| = exp(-sigma w Im t)	1	RH.ConnectRuelle.norm_wFug
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — every zero of centered Ising approximant wZ is real (finite-volume Newman)	1	RH.ConnectRuelle.wZ_zeros_real
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — wZ entire	1	RH.ConnectRuelle.wZ_differentiable
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH): Xi is locally uniform limit of centered ferromagnetic Ising partition functions => RH	1	RH.ConnectRuelle.rh_of_leeYang_ising_approximants
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH) with hypothesis packaged as XiIsLeeYangLimit	1	RH.ConnectRuelle.rh_of_xiIsLeeYangLimit
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH), omega=1 diagonal case	1	RH.ConnectRuelle.rh_of_leeYang_ising_diagonal
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — primonZ entire in s	1	RH.ConnectRuelle.primonZ_differentiable
+new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — DOOR (RH): coupled primon stages -> L analytic on Re>1/2, L(2)<>0, L vanishes at zeta zeros => RH	1	RH.ConnectRuelle.rh_of_primon_stages
+new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — level-167 centered approximant is real-rooted	1	RH.ConnectRuelle.ising167_centered_zeros_real
+sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — DOOR (Leaf) of the Lee-Yang stage door	1	RH.ConnectLeeYang.leaf_of_leeYang_stages
+sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — DOOR (PhotonFreePositivity)	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages
+sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — DOOR (StabilityHypothesis)	1	RH.ConnectLeeYang.stability_of_leeYang_stages
+sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages -> OPEN RH.Stitch.TransferStep.widen_core — discharges the live open input widen_core from the stage hypotheses	1	RH.ConnectLeeYang.widenCore_of_leeYang_stages
+sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — limit L zero-free on Re>1/2 under stage hypotheses	1	RH.ConnectLeeYang.L_ne_zero_of_stages
+equivalence of open widen_core with RH — widen_core hypothesis (all n) <-> RH	1	RH.ConnectLeeYang.widen_core_iff_riemannHypothesis
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — prime comb at x=2 is the single term (log 2/sqrt 2)*A_g(log 2)	1	RH.Hammer.WidenTwo.primeComb_two
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — exact Fourier form of the n=2 rung: W_2(g)=(1/pi) int_0^inf ghat^2 K2 on pole-free level-3 windows	1	RH.Hammer.WidenTwo.weilForm_two_fourier
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — RECASTS widen_core(n=2) as the sign of that integral; with sealed widen_core_iff this says PFLevel 3 <-> integral>=0 (does not close it)	1	RH.Hammer.WidenTwo.widenCore_two_iff
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — removes the pole constraint: pole-free level-3 g = h/4-h'', so the n=2 integral equals int hhat^2 (tau^2+1/4)^2 K2 over ALL level-3 h	1	RH.Hammer.WidenTwoQ.rung_two_Q
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — numeric: first 20 terms of the k-series at tau=24 sum >= 6.4	1	RH.Hammer.WidenTwoTail.partial_24
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — archKernel 24 >= 1.01 (from sealed archKernel_ge_partial + archKernel_zero_gt2)	1	RH.Hammer.WidenTwoTail.k_24
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — numeric: sqrt2*log2 < 0.99	1	RH.Hammer.WidenTwoTail.sqrt2_log2_lt
+widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — K2(tau) >= 0.02 for tau >= 24: the tail of the n=2 integrand is positive; with sealed archKernel_zero_lt_sharp (k(0)<-5.356, so K2(0)<0, Lean-checked) the whole difficulty is the head [0,24)	1	RH.Hammer.WidenTwoTail.K2_tail
+widen_core dilation reformulation (LIVE input) — exact W of a stretched window h(./lambda) from sealed dilation lemmas	1	RH.Hammer.WidenHammer.weilForm_dilate
+widen_core dilation reformulation (LIVE input) — W_n(g)=lambda*(stretched form of h=g(lambda.)), lambda=log(n+1)/log n, n>=2, g pole-free level n+1	1	RH.Hammer.WidenHammer.weilForm_step_eq
+widen_core dilation reformulation (LIVE input) — archKernel(u/lambda)<=archKernel u for lambda>=1: dilation lowers arch energy (obstruction side)	1	RH.Hammer.WidenHammer.arch_drop
+widen_core dilation reformulation (LIVE input) — widen_core at n  <->  DilationStep n : exact, "no loss, no gain" (reformulation, not a reduction)	1	RH.Hammer.WidenHammer.widen_iff_dilation
+widen_core dilation route (obstruction analysis) — |P_{lam,y}(tau)| <= sum_{n<=y} Lambda(n)/sqrt n	1	RH.Hammer.WidenEps.abs_primeCos_le
+widen_core dilation route (obstruction analysis) — the no-go is an eps=0 knife edge: for eps>0 the stretched kernel eventually dominates (1-eps)*original at large tau	1	RH.Hammer.WidenEps.kernel_ineq_eventually_eps
+widen_core dilation route (obstruction analysis) — at tau=0 the pointwise comparison fails for every eps>=0 and every stretch when Lambda(n+1)>0 (pointwise kernel domination is dead at both ends)	1	RH.Hammer.WidenEps.kernel_ineq_fails_at_zero
+widen_core dilation route (refutes a PROOF STRATEGY, not widen_core) — golden no-go for ANY stretch lam>1 and y>=2: pointwise kernel domination of the stretched step fails eventually	1	RH.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam
+widen_core dilation route (refutes a PROOF STRATEGY, not widen_core) — the integer step of widen_core cannot be proved by pointwise kernel domination	1	RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails
+widen_core step: bounds the activated comb term 2*Lambda(n)/sqrt n*A_g(log n) (see WidenPrime.WidenStep) — |A_g(t)| <= mass of g^2 in the edge strip [t-a,a] for even window of level x (a=log x/2)	1	RH.Hammer.StripCS.autocorr_le_edge
+tool for RH.ConnectWeil.riemannHypothesis_of_matrices / widenCore_of_galerkin (PFMat); attached to no route — 2x2 Schur step: m x^2-2 beta x y+c y^2>=0 when m,c>=0, beta^2<=mc	1	RH.Hammer.GalerkinStep.schur_two
+tool for RH.ConnectWeil.riemannHypothesis_of_matrices / widenCore_of_galerkin (PFMat); attached to no route — Galerkin positivity: Q v>=m|v|^2, Q r>=c|r|^2, |B v r|<=beta|v||r|, beta^2<=mc => Q(v+r)>=0	1	RH.Hammer.GalerkinStep.galerkin_nonneg
+none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — Lambda vanishes at every nontrivial zero of zeta	1	RH.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero
+none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — every zeta-resonance rho/2 of the modular-surface scattering matrix has 0<Re<1/2, on or off the line	1	RH.Hammer.ResonanceStrip.zeta_resonance_strip
+none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — Lambda(2s)!=0 for Re s>=1/2, s!=1/2: the squeeze half-plane is resonance-free unconditionally	1	RH.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re
+none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — a zeta-resonance at s!=1/2 has Re s<1/2	1	RH.Hammer.ResonanceStrip.resonance_left_of_half
+none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — Re(rho(1-rho))>0 for every nontrivial zero	1	RH.Hammer.ResonanceStrip.casimir_re_pos
+none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — a zero's Casimir is nonzero (never the photon's 0)	1	RH.Hammer.ResonanceStrip.casimir_ne_photon
+open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — every finite orthonormal Schwartz Sonin family lower-bounds sonTr	1	RH.Thesis.CC.Skel.Fill.sonTr_family_le
+open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — if the Schwartz Sonin space is {0} then sonTr=0	1	RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin
+open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — N2 follows from hid and SonTrUpper (pure algebra)	1	RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper
+open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — N1 = finiteness clause + identity clause	1	RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts
+open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — N1 is exactly SonTrFinite /\ SonTrIdentity	1	RH.Thesis.CC.Skel.Fill.N1_of_M3_M5
+open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — sealed Skel.eps_form_bound follows from SonTrUpper	1	RH.Thesis.CC.Skel.Fill.N2_of_U
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — odd-power log series (log(1+w)-log(1-w))/2	1	RH.SquareWave.hasSum_odd_log
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — Dirichlet-test Cauchy for sum e^{i(2k+1)phi}/(2k+1)	1	RH.SquareWave.cauchy_odd
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — arg(1+e^{i phi})	1	RH.SquareWave.arg_one_add
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — arg(1-e^{i phi})	1	RH.SquareWave.arg_one_sub
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — Abel limit value pi/4 for 0<phi<pi	1	RH.SquareWave.tendsto_S_pos
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — S odd	1	RH.SquareWave.S_neg
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — S 2pi-periodic	1	RH.SquareWave.S_periodic
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — limit for sin phi>0	1	RH.SquareWave.tendsto_S_of_sin_pos
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — limit for sin phi<0	1	RH.SquareWave.tendsto_S_of_sin_neg
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — cos((2k+1)th) = (-1)^k sin((2k+1)(pi/2-th))	1	RH.SquareWave.cos_odd_eq
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — partial sums rewritten via S	1	RH.SquareWave.sWP_eq
+none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — square-wave series converges to +-1 away from cos=0	1	RH.SquareWave.squareWaveConverges
+ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm	8	RH.EsTower.symm_bound
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound	7	RH.EsTower.pencil_bound
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — weighted graph Laplacian (mu - B)diag(1/m): PSD (Perron-Frobenius) and spectral gap	2	RH.EsTower.lap_gap
+ramanujan chain (hypothesis of pencil_of_eichler) — Eichler-Shimura: Fr+Ver=T, |eig Fr|=sqrt l gives real eigenvalues |a|<=2 sqrt l	4	RH.EsTower.es_real_bound
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — Ramanujan/pencil/gap from the EichlerCorrespondence hypothesis (the one missing link, kept as a Prop)	1	RH.EsTower.ramanujan_of_eichler
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — level-generic Hodge form J - Lap; HodgeHyp proved with PF only (this is the `hodge` field of a CascadeLevel)	1	RH.EsTower.hodgeLap_negdef
+ramanujan chain — Ihara RH: roots of l u^2 - lam u + 1 with lam^2<=4l have |u|^2=1/l (general l)	1	RH.EsTower.ihara_root_on_circle
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — generic level data -> CascadeLevel of dimension #classes; this is the "level builder" row of the tower table	2	RH.EsTower.cascadeLevel_dim
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — specialisation of the builder to the sealed level-167 data (sanity: BrandtFacts non-vacuous)	2	RH.EsTower.L167_ramanujan_abs
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — projection of the Good predicate / nonemptiness	1	RH.FillM8.BrandtCert.good_count
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — a good certificate gives a CascadeLevel at q: level q, finrank = ssCount q, B H H>0, HodgeHyp	1	RH.FillM8.BrandtCert.cascadeLevel_spec
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — L D L^T form with D>=0 is nonnegative	1	RH.FillM8.qform_ldl_nonneg
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — on a photon-free eigenvector N-form = s(8-lam^2) sum m v^2	1	RH.FillM8.qform_N
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — cast ZZ->QQ->RR of the N matrix	1	RH.FillM8.map_qN
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — cast of L D L^T	1	RH.FillM8.map_ldl
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — generic Ramanujan at l=2: photon-free eigenvalue lam^2<=8, from an LDL^T certificate	1	RH.FillM8.BrandtCert.ramanujan_sq
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — |lam|<=2 sqrt 2	1	RH.FillM8.BrandtCert.ramanujan_abs
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — Ihara RH of the level graph (|u|^2=1/2)	1	RH.FillM8.BrandtCert.ihara_rh
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form at the level (needs Ramanujan cert)	1	RH.FillM8.BrandtCert.pencil_hodge
+ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — spectral gap 3-2sqrt2 on degree-zero classes	1	RH.FillM8.BrandtCert.lap_gap_two
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — good + RamCert gives LevelBundle q	1	RH.FillM8.BrandtCert.bundle
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=11 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry)	1	RH.FillM8.good11
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=11	1	RH.FillM8.ram11
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 11: a CascadeLevel at q=11 with hodge, dim ssCount (via BrandtCert.bundle)	1	RH.FillM8.b11
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=13 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry)	1	RH.FillM8.good13
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=13	1	RH.FillM8.ram13
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 13: a CascadeLevel at q=13 with hodge, dim ssCount (via BrandtCert.bundle)	1	RH.FillM8.b13
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=17 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry)	1	RH.FillM8.good17
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=17	1	RH.FillM8.ram17
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 17: a CascadeLevel at q=17 with hodge, dim ssCount (via BrandtCert.bundle)	1	RH.FillM8.b17
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=19 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry)	1	RH.FillM8.good19
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=19	1	RH.FillM8.ram19
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 19: a CascadeLevel at q=19 with hodge, dim ssCount (via BrandtCert.bundle)	1	RH.FillM8.b19
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=23	1	RH.FillM8.ram23
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 23: a CascadeLevel at q=23 with hodge, dim ssCount (via BrandtCert.bundle)	1	RH.FillM8.b23
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=29 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry)	1	RH.FillM8.good29
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=29	1	RH.FillM8.ram29
+door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 29: a CascadeLevel at q=29 with hodge, dim ssCount (via BrandtCert.bundle)	1	RH.FillM8.b29

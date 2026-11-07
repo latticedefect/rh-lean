@@ -1,0 +1,128 @@
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.stability_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              RH.Thesis.StabilityHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.photonFree_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              RH.Thesis.PhotonFree.PhotonFreePositivity
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.affine_inverse_im [thm]
+∀ (ρ : ℂ), (-Complex.I * (ρ - 1 / 2)).im = 1 / 2 - ρ.re
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_one [thm]
+RH.Thesis.Xi.xi 1 = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_two_ne_zero [thm]
+RH.Thesis.Xi.xi 2 ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.leaf_iff_xi_zeros_on_line [thm]
+RH.Hub.Leaf ↔ ∀ (s : ℂ), RH.Thesis.Xi.xi s = 0 → s.re = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_door_hyps [thm]
+AnalyticOnNhd ℂ RH.Thesis.Xi.xi {s | 1 / 2 < s.re} ∧
+  RH.Thesis.Xi.xi 2 ≠ 0 ∧ ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → RH.Thesis.Xi.xi s = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.riemannHypothesis_of_zeroFree_xi_limit [thm]
+∀ (F : ℕ → ℂ → ℂ),
+  (∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}) →
+    (∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0) →
+      TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop {s | 1 / 2 < s.re} → RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_differentiable [thm]
+Differentiable ℂ RH.Thesis.Xi.xi
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.widenCore_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              ∀ (n : ℕ),
+                2 ≤ n →
+                  RH.Thesis.Transfer.PFLevel ↑n →
+                    ∀ (g : ℝ → ℝ),
+                      RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.re_one_half_add_mul_I [thm]
+∀ (t : ℂ), (1 / 2 + t * Complex.I).re = 1 / 2 - t.im
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_zero_iff [thm]
+∀ (ρ : ℂ), RH.Thesis.Xi.xi ρ = 0 ↔ RH.Thesis.IsNontrivialZero ρ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis [thm]
+(∀ (n : ℕ),
+    2 ≤ n →
+      RH.Thesis.Transfer.PFLevel ↑n →
+        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g) ↔
+  RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.zeta_eq_zero_of_xi_zero [thm]
+∀ {s : ℂ}, RH.Thesis.Xi.xi s = 0 → riemannZeta s = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.zeroFree_xi_limit_iff [thm]
+RiemannHypothesis ↔
+  ∃ F,
+    (∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}) ∧
+      (∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0) ∧
+        TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop {s | 1 / 2 < s.re}
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.leaf_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} → RH.Hub.Leaf
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_zero [thm]
+RH.Thesis.Xi.xi 0 = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xiLine_differentiable [thm]
+Differentiable ℂ RH.ConnectLeeYang.xiLine
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.leaf_iff_xiLine_real_zeros [thm]
+RH.Hub.Leaf ↔ ∀ (t : ℂ), RH.ConnectLeeYang.xiLine t = 0 → t.im = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.affine_inverse [thm]
+∀ (ρ : ℂ), 1 / 2 + -Complex.I * (ρ - 1 / 2) * Complex.I = ρ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xiLine [def]
+ℂ → ℂ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.leaf_iff_xi_zeroFree [thm]
+RH.Hub.Leaf ↔ ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_eq_completed [thm]
+∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → RH.Thesis.Xi.xi s = s * (s - 1) / 2 * completedRiemannZeta s
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_eq_zero_of_zeta_zero [thm]
+∀ {s : ℂ}, 1 / 2 < s.re → riemannZeta s = 0 → RH.Thesis.Xi.xi s = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.L_ne_zero_of_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              ∀ (s : ℂ), 1 / 2 < s.re → L s ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.riemannHypothesis_iff_xiLine_real_zeros [thm]
+RiemannHypothesis ↔ ∀ (t : ℂ), RH.ConnectLeeYang.xiLine t = 0 → t.im = 0
+

@@ -1,0 +1,13 @@
+import bridge_port.KappaRH
+41:lemma reflectFn_differentiable {Φ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) : Differentiable ℂ (reflectFn Φ) := by
+62:lemma hPairHalf_differentiable {Φ Ψ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) (hΨ : Differentiable ℂ Ψ) :
+68:lemma hPairHalf_line (Φ Ψ : ℂ → ℂ) (γ : ℝ) :
+75:lemma hPairHalf_of_re_eq_half (Φ Ψ : ℂ → ℂ) {ρ : ℂ} (hρ : ρ.re = 1 / 2) :
+83:lemma conj_gamma (s : ℂ) :
+91:lemma hPairHalf_partner (Φ Ψ : ℂ → ℂ) (s : ℂ) :
+101:lemma comb_differentiable (hΦ : ∀ i, Differentiable ℂ (Φ i)) (u : Fin m → ℂ) :
+138:lemma mem_zerosΞf {hent : Differentiable ℂ f} {hne : ∃ s, f s ≠ 0} {a b T₀ : ℝ} {ρ : ℂ} :
+142:lemma mem_zerosΞf_iff {hent : Differentiable ℂ f} {hne : ∃ s, f s ≠ 0} {a b T₀ : ℝ}
+151:theorem QΞf_eq_zero_sum_partner (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0)
+176:theorem QΞVf_eq_zero_sum (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0)
+238:theorem visible_on_line_of_κf (hpartner : ∀ s, f s = 0 → f (1 - starRingEnd ℂ s) = 0)

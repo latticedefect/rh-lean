@@ -1,0 +1,250 @@
+41 def phiTerm ::  (u : ℝ) (n : ℕ) : ℝ 
+46 theorem Phi_eq_tsum ::  (u : ℝ) : Phi u = ∑' n, phiTerm u n 
+48 theorem phiTerm_nonneg ::  {u : ℝ} (hu : 0 ≤ u) (n : ℕ) : 0 ≤ phiTerm u n 
+71 theorem phiTerm_one_pos ::  {u : ℝ} (hu : 0 ≤ u) : 0 < phiTerm u 1 
+88 theorem exp_neg_sq_le ::  {u : ℝ} (hu : 0 ≤ u) {n : ℕ} (hn : 1 ≤ n) : Real.exp (-(Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u))) ≤ Real.exp Real.pi * Real.exp (-Real.pi * n) * Real.exp (-(Real.pi * Real.exp (2 * u))) 
+100 theorem summable_phiTerm ::  {u : ℝ} (hu : 0 ≤ u) : Summable (phiTerm u) 
+131 theorem Phi_pos_of_nonneg ::  {u : ℝ} (hu : 0 ≤ u) : 0 < Phi u 
+136 theorem Phi_pos ::  (u : ℝ) : 0 < Phi u 
+143 def b :: le def b (m : ℕ) : ℝ 
+146 theorem integrableOn_pow_mul_Phi ::  (k : ℕ) : IntegrableOn (fun u : ℝ => u ^ k * Phi u) (Set.Ioi 0) 
+169 theorem b_pos ::  (m : ℕ) : 0 < b m 
+184 theorem xiLine_differentiable ::  : Differentiable ℂ xiLine 
+191 theorem hasSum_xiLine ::  (z : ℂ) : HasSum (fun m : ℕ => 4 * (-1) ^ m * (b m : ℂ) * z ^ (2 * m) / ((2 * m).factorial : ℂ)) (xiLine z) 
+214 def γ ::  (m : ℕ) : ℝ 
+216 theorem γ_pos ::  (m : ℕ) : 0 < γ m 
+222 theorem hasSum_xiLine_γ ::  (z : ℂ) : HasSum (fun m : ℕ => (γ m : ℂ) * (-z ^ 2) ^ m / (m.factorial : ℂ)) (xiLine z) 
+236 def jensenPoly ::  (d n : ℕ) : ℝ[X] 
+240 def Hyperbolic ::  (p : Polynomial ℝ) : Prop 
+242 theorem aeval_jensenPoly ::  (d n : ℕ) (w : ℂ) : Polynomial.aeval w (jensenPoly d n) = ∑ j ∈ Finset.range (d + 1), (((d.choose j : ℝ) * γ (n + j) : ℝ) : ℂ) * w ^ j 
+249 theorem quadratic_realRoots_iff ::  {a β c : ℝ} (ha : 0 < a) : (∀ z : ℂ, (c : ℂ) + 2 * β * z + a * z ^ 2 = 0 → z.im = 0) ↔ a * c ≤ β ^ 2 
+294 theorem aeval_jensenPoly_two ::  (n : ℕ) (z : ℂ) : Polynomial.aeval z (jensenPoly 2 n) = (γ n : ℂ) + 2 * (γ (n + 1) : ℝ) * z + (γ (n + 2) : ℝ) * z ^ 2 
+302 theorem γ_turan_iff_b ::  (n : ℕ) : γ (n + 2) * γ n ≤ γ (n + 1) ^ 2 ↔ (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 
+330 theorem hyperbolic_two_iff_turan ::  (n : ℕ) : Hyperbolic (jensenPoly 2 n) ↔ (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 
+343 def jw ::  (d j : ℕ) : ℝ 
+345 theorem jw_nonneg ::  (d j : ℕ) : 0 ≤ jw d j 
+347 theorem jw_le ::  (d j : ℕ) (hd : 1 ≤ d) : jw d j ≤ 1 / (j.factorial : ℝ) 
+356 theorem tendsto_jw ::  (j : ℕ) : Tendsto (fun d => jw d j) atTop (𝓝 (1 / (j.factorial : ℝ))) 
+366 def jensenApprox ::  (d : ℕ) (z : ℂ) : ℂ 
+369 theorem jensenApprox_eq_aeval ::  (d : ℕ) (z : ℂ) : jensenApprox d z = Polynomial.aeval (-z ^ 2 / (d : ℂ)) (jensenPoly d 0) 
+378 theorem jensenApprox_differentiable ::  (d : ℕ) : Differentiable ℂ (jensenApprox d) 
+382 theorem hasSum_jensenApprox ::  (d : ℕ) (z : ℂ) : HasSum (fun j : ℕ => ((jw d j * γ j : ℝ) : ℂ) * (-z ^ 2) ^ j) (jensenApprox d z) 
+390 theorem summable_γ_pow ::  (R : ℝ) : Summable (fun j : ℕ => γ j * (R ^ 2) ^ j / (j.factorial : ℝ)) 
+403 def jensenErr ::  (d : ℕ) (R : ℝ) : ℝ 
+406 theorem tendsto_jensenErr ::  (R : ℝ) : Tendsto (fun d => jensenErr d R) atTop (𝓝 0) 
+428 theorem norm_xiLine_sub_jensenApprox_le ::  {d : ℕ} (hd : 1 ≤ d) {R : ℝ} {z : ℂ} (hz : ‖z‖ ≤ R) : ‖xiLine z - jensenApprox d z‖ ≤ jensenErr d R 
+461 theorem tendstoLocallyUniformly_jensenApprox ::  : TendstoLocallyUniformly (fun k : ℕ => jensenApprox (k + 1)) xiLine atTop 
+475 theorem jensenApprox_realRooted ::  {d : ℕ} (hd : 1 ≤ d) (hH : Hyperbolic (jensenPoly d 0)) (z : ℂ) (hz : jensenApprox d z = 0) : z.im = 0 
+519 theorem rh_of_jensen_hyperbolic ::  (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) : _root_.RiemannHypothesis 
+538 def mom ::  (k : ℕ) : ℝ 
+543 theorem integral_pow_mul_deriv ::  {f' : ℝ → ℝ} (hderiv : ∀ t ∈ Set.Ioi (0 : ℝ), HasDerivAt f (f' t) t) (hint : ∀ k : ℕ, IntegrableOn (fun t => t ^ k * f t) (Set.Ioi 0)) (hint' : ∀ k : ℕ, IntegrableOn (fun t => t ^ k * f' t) (Set.Ioi 0)) (hzero : ∀ k : ℕ, Tendsto 
+568 theorem turan_of_monotone ::  {f' : ℝ → ℝ} (hderiv : ∀ t ∈ Set.Ioi (0 : ℝ), HasDerivAt f (f' t) t) (hpos : ∀ t ∈ Set.Ioi (0 : ℝ), 0 < f t) (hint : ∀ k : ℕ, IntegrableOn (fun t => t ^ k * f t) (Set.Ioi 0)) (hint' : ∀ k : ℕ, IntegrableOn (fun t => t ^ k * f' t)
+660 def phiTermD ::  (u : ℝ) (n : ℕ) : ℝ 
+666 theorem hasDerivAt_phiTerm ::  (n : ℕ) (u : ℝ) : HasDerivAt (fun u => phiTerm u n) (phiTermD u n) u 
+686 theorem lin_le_pi_exp ::  {u : ℝ} (hu : 0 ≤ u) : 13 * u / 2 ≤ Real.pi * Real.exp (2 * u) 
+692 theorem abs_phiTermD_le ::  {u : ℝ} (hu : 0 ≤ u) (n : ℕ) : |phiTermD u n| ≤ (15 * Real.pi ^ 2 + 8 * Real.pi + 4 * Real.pi ^ 3) * Real.exp Real.pi * ((n : ℝ) ^ 6 * Real.exp (-Real.pi * n)) * Real.exp (13 * u / 2 - Real.pi * Real.exp (2 * u)) 
+730 theorem summable_phiTermD_bound ::  : Summable (fun n : ℕ => (15 * Real.pi ^ 2 + 8 * Real.pi + 4 * Real.pi ^ 3) * Real.exp Real.pi * ((n : ℝ) ^ 6 * Real.exp (-Real.pi * n))) 
+736 theorem hasDerivAt_Phi ::  {u : ℝ} (hu : 0 < u) : HasDerivAt Phi (∑' n, phiTermD u n) u 
+753 theorem deriv_Phi_eq ::  {u : ℝ} (hu : 0 < u) : deriv Phi u = ∑' n, phiTermD u n 
+756 theorem abs_deriv_Phi_le ::  : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, 0 < u → |deriv Phi u| ≤ C * Real.exp (13 * u / 2 - Real.pi * Real.exp (2 * u)) 
+768 theorem phiTermD_eq ::  (u : ℝ) (n : ℕ) : phiTermD u n = Real.pi * (n : ℝ) ^ 2 * Real.exp (5 * u / 2) * (15 * (Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u)) - 15 / 2 - 4 * (Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u)) ^ 2) * Real.exp (-(Real.pi * (n : ℝ) ^ 2 *
+780 theorem phiTermD_neg ::  {u : ℝ} (hu : 1 / 100 ≤ u) {n : ℕ} (hn : 1 ≤ n) : phiTermD u n < 0 
+799 theorem summable_phiTermD ::  {u : ℝ} (hu : 0 ≤ u) : Summable (phiTermD u) 
+806 theorem deriv_Phi_neg_of_ge ::  {u : ℝ} (hu : 1 / 100 ≤ u) : deriv Phi u < 0 
+823 def PhiLogConcave ::  : Prop 
+825 theorem abs_Phi_le ::  : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C 
+833 theorem integrableOn_pow_mul_deriv_Phi ::  (k : ℕ) : IntegrableOn (fun u : ℝ => u ^ k * deriv Phi u) (Set.Ioi 0) 
+855 theorem tendsto_pow_mul_Phi_zero ::  (k : ℕ) : Tendsto (fun t => t ^ (k + 1) * Phi t) (𝓝[>] 0) (𝓝 0) 
+868 theorem tendsto_pow_mul_Phi_atTop ::  (k : ℕ) : Tendsto (fun t => t ^ k * Phi t) atTop (𝓝 0) 
+891 theorem turan_of_phiLogConcave ::  (hq : PhiLogConcave) (n : ℕ) : (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 
+899 theorem jensen_two_hyperbolic_of_phiLogConcave ::  (hq : PhiLogConcave) (n : ℕ) : Hyperbolic (jensenPoly 2 n) 
+913 def LC.pl ::  : List ℝ → ℝ → ℝ | [], _ => 0 | c :: cs, y => c + y * pl cs y  /-- The derivative of `pl cs`. -/
+918 def LC.plD ::  : List ℝ → ℝ → ℝ | [], _ => 0 | _ :: cs, y => pl cs y + y * plD cs y  /-- The absolute-value polynomial. -/
+923 def LC.absL ::  (cs : List ℝ) : List ℝ 
+925 theorem LC.pl_nil ::  (y : ℝ) : pl [] y = 0 
+926 theorem LC.pl_cons ::  (c : ℝ) (cs : List ℝ) (y : ℝ) : pl (c :: cs) y = c + y * pl cs y 
+927 theorem LC.plD_nil ::  (y : ℝ) : plD [] y = 0 
+928 theorem LC.plD_cons ::  (c : ℝ) (cs : List ℝ) (y : ℝ) : plD (c :: cs) y = pl cs y + y * plD cs y 
+929 theorem LC.absL_nil ::  : absL [] = [] 
+930 theorem LC.absL_cons ::  (c : ℝ) (cs : List ℝ) : absL (c :: cs) = |c| :: absL cs 
+932 theorem LC.hasDerivAt_pl ::  (cs : List ℝ) (y : ℝ) : HasDerivAt (pl cs) (plD cs y) y 
+943 theorem LC.pl_absL_nonneg ::  (cs : List ℝ) {y : ℝ} (hy : 0 ≤ y) : 0 ≤ pl (absL cs) y 
+948 theorem LC.plD_absL_nonneg ::  (cs : List ℝ) {y : ℝ} (hy : 0 ≤ y) : 0 ≤ plD (absL cs) y 
+953 theorem LC.abs_pl_le ::  (cs : List ℝ) {y : ℝ} (hy : 0 ≤ y) : |pl cs y| ≤ pl (absL cs) y 
+962 theorem LC.pl_absL_mono ::  (cs : List ℝ) {y z : ℝ} (hy : 0 ≤ y) (hyz : y ≤ z) : pl (absL cs) y ≤ pl (absL cs) z 
+972 theorem LC.plD_absL_mono ::  (cs : List ℝ) {y z : ℝ} (hy : 0 ≤ y) (hyz : y ≤ z) : plD (absL cs) y ≤ plD (absL cs) z 
+984 theorem LC.pl_absL_scale ::  (cs : List ℝ) {l y : ℝ} (hl : 1 ≤ l) (hy : 0 ≤ y) : pl (absL cs) (l * y) ≤ l ^ cs.length * pl (absL cs) y 
+1002 theorem LC.pl_absL_le_pow ::  (cs : List ℝ) {y : ℝ} (hy : 0 ≤ y) : pl (absL cs) y ≤ pl (absL cs) 1 * (1 + y) ^ cs.length 
+1024 theorem LC.abs_pl_sub_le ::  (cs : List ℝ) {y z R : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) (hyR : y ≤ R) (hzR : z ≤ R) : |pl cs y - pl cs z| ≤ |y - z| * plD (absL cs) R 
+1043 def LC.plUp ::  : List ℝ → ℝ → ℝ | [], _ => 0 | c :: cs, w => c + max 0 (w * plUp cs w)  @[simp] theorem plUp_nil (w : ℝ) : plUp [] w = 0 
+1048 theorem LC.plUp_cons ::  (c : ℝ) (cs : List ℝ) (w : ℝ) : plUp (c :: cs) w = c + max 0 (w * plUp cs w) 
+1050 theorem LC.pl_le_plUp ::  (cs : List ℝ) {s w : ℝ} (hs : 0 ≤ s) (hsw : s ≤ w) : pl cs s ≤ plUp cs w 
+1066 theorem LC.pl_nonneg_of_coeffs ::  (cs : List ℝ) (hc : ∀ c ∈ cs, 0 ≤ c) {s : ℝ} (hs : 0 ≤ s) : 0 ≤ pl cs s 
+1078 def LC.gT ::  (p : ℝ → ℝ) (u : ℝ) (n : ℕ) : ℝ 
+1083 def LC.gS ::  (p : ℝ → ℝ) (u : ℝ) : ℝ 
+1085 theorem LC.hasDerivAt_gT ::  {p p' q : ℝ → ℝ} (hp : ∀ y, HasDerivAt p (p' y) y) (hq : ∀ y, q y = 5 / 2 * p y + 2 * y * (p' y - p y)) (n : ℕ) (u : ℝ) : HasDerivAt (fun u => gT p u n) (gT q u n) u 
+1107 theorem LC.exp_two_mul_ge_half ::  {u : ℝ} (hu : -1 / 4 < u) : 1 / 2 ≤ Real.exp (2 * u) 
+1115 theorem LC.abs_gT_le ::  {q : ℝ → ℝ} {A : ℝ} {N : ℕ} (hA : 0 ≤ A) (hq : ∀ Y, 0 ≤ Y → |q Y| ≤ A * (1 + Y) ^ N) {u : ℝ} (hu : -1 / 4 < u) (n : ℕ) : |gT q u n| ≤ (2 * A * ((N + 3).factorial * 2 ^ (N + 3) * Real.exp (1 / 2))) * ((n : ℝ) ^ 0 * Real.exp (-(1 /
+1187 theorem LC.summable_gT ::  {q : ℝ → ℝ} {A : ℝ} {N : ℕ} (hA : 0 ≤ A) (hq : ∀ Y, 0 ≤ Y → |q Y| ≤ A * (1 + Y) ^ N) {u : ℝ} (hu : -1 / 4 < u) : Summable (gT q u) 
+1193 theorem LC.hasDerivAt_gS ::  {p p' q : ℝ → ℝ} (hp : ∀ y, HasDerivAt p (p' y) y) (hq : ∀ y, q y = 5 / 2 * p y + 2 * y * (p' y - p y)) {Ap Aq : ℝ} {Np Nq : ℕ} (hAp : 0 ≤ Ap) (hpb : ∀ Y, 0 ≤ Y → |p Y| ≤ Ap * (1 + Y) ^ Np) (hAq : 0 ≤ Aq) (hqb : ∀ Y, 0 ≤ Y → |q Y
+1207 theorem LC.pl_growth ::  (cs : List ℝ) : ∀ Y, 0 ≤ Y → |pl cs Y| ≤ pl (absL cs) 1 * (1 + Y) ^ cs.length 
+1210 theorem LC.hasDerivAt_gS_pl ::  {cs ds : List ℝ} (hq : ∀ y, pl ds y = 5 / 2 * pl cs y + 2 * y * (plD cs y - pl cs y)) {u : ℝ} (hu : -1 / 4 < u) : HasDerivAt (gS (pl cs)) (gS (pl ds) u) u 
+1219 def LC.cs ::  : ℕ → List ℝ | 0 => [-3, 2] | 1 => [-15 / 2, 15, -4] | 2 => [-75 / 4, 165 / 2, -56, 8] | 3 => [-375 / 8, 1635 / 4, -529, 180, -16] | 4 => [-1875 / 16, 15465 / 8, -4256, 2588, -528, 32] | 5 => [-9375 / 32, 142935 / 16, -126121 / 4
+1234 def LC.S ::  (k : ℕ) (u : ℝ) : ℝ 
+1236 theorem LC.hasDerivAt_S ::  {k : ℕ} (hk : k ≤ 5) {u : ℝ} (hu : -1 / 4 < u) : HasDerivAt (S k) (S (k + 1) u) u 
+1240 theorem LC.Phi_eq_S0 ::  : RH.Thesis.Polya.Phi = S 0 
+1251 theorem LC.S0_even ::  (u : ℝ) : S 0 (-u) = S 0 u 
+1255 theorem LC.parity_deriv ::  {f g : ℝ → ℝ} {a s : ℝ} (hf : ∀ u, |u| < a → f (-u) = s * f u) (hg : ∀ u, |u| < a → HasDerivAt f (g u) u) : ∀ u, |u| < a → g (-u) = -s * g u 
+1270 theorem LC.S_parity ::  : ∀ k : ℕ, k ≤ 5 → ∀ u, |u| < 1 / 4 → S k (-u) = (-1) ^ k * S k u 
+1281 theorem LC.S_odd_zero ::  {k : ℕ} (hk : k ≤ 5) (hodd : Odd k) : S k 0 = 0 
+1286 theorem LC.S1_zero ::  : S 1 0 = 0 
+1287 theorem LC.S3_zero ::  : S 3 0 = 0 
+1288 theorem LC.S5_zero ::  : S 5 0 = 0 
+1293 def LC.Yv ::  (u : ℝ) : ℝ 
+1296 def LC.Kf ::  (u : ℝ) : ℝ 
+1298 theorem LC.Kf_pos ::  (u : ℝ) : 0 < Kf u 
+1300 theorem LC.Yv_pos ::  (u : ℝ) : 0 < Yv u 
+1303 def LC.fN ::  (p : ℝ → ℝ) (y : ℝ) (n : ℕ) : ℝ 
+1306 theorem LC.gT_eq ::  (p : ℝ → ℝ) (u : ℝ) (n : ℕ) : gT p u n = Kf u * fN p (Yv u) n 
+1315 theorem LC.abs_fN_le ::  (c : List ℝ) {m : ℕ} (hm : 1 ≤ m) {y : ℝ} (hy : 0 ≤ y) (j : ℕ) : |fN (pl c) y (j + m)| ≤ ((m : ℝ) ^ 2 * pl (absL c) ((m : ℝ) ^ 2 * y) * Real.exp (-(((m : ℝ) ^ 2 - 1) * y))) * Real.exp (-((2 * m + 1) * y - 2 * (c.length + 1) / m))
+1369 theorem LC.gS_split ::  (c : List ℝ) {m : ℕ} (hm : 1 ≤ m) (u : ℝ) {q0 : ℝ} (hq0 : q0 < 1) (hq : Real.exp (-((2 * m + 1) * Yv u - 2 * (c.length + 1) / m)) ≤ q0) : ∃ ρ : ℝ, |ρ| ≤ (m : ℝ) ^ 2 * pl (absL c) ((m : ℝ) ^ 2 * Yv u) * Real.exp (-(((m : ℝ) ^ 2 - 
+1399 def LC.Dfun ::  (t : ℝ) : ℝ 
+1401 theorem LC.deriv_Phi_eq_S1 ::  {t : ℝ} (ht : -1 / 4 < t) : deriv RH.Thesis.Polya.Phi t = S 1 t 
+1404 theorem LC.monotone_of_D ::  (hpos : ∀ t, 0 < t → 0 < S 0 t) (hD : ∀ t, 0 < t → Dfun t ≤ 0) : MonotoneOn (fun t => -deriv RH.Thesis.Polya.Phi t / (t * RH.Thesis.Polya.Phi t)) (Set.Ioi 0) 
+1443 theorem LC.tanh_le ::  {t : ℝ} (ht : 0 ≤ t) : Yv t - Real.pi ≤ t * (Yv t + Real.pi) 
+1469 theorem LC.S_split2 ::  {k : ℕ} (hk : k ≤ 2) {t : ℝ} (hy : 4 ≤ Yv t) : ∃ ρ : ℝ, |ρ| ≤ 4000 / 999 * pl (absL (cs k)) (4 * Yv t) * Real.exp (-(3 * Yv t)) ∧ S k t = Kf t * (pl (cs k) (Yv t) + ρ) 
+1491 theorem LC.G_lower ::  {A B a0 a1 a2 r0 r1 r2 R0 R1 R2 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (h0 : |r0| ≤ R0) (h1 : |r1| ≤ R1) (h2 : |r2| ≤ R2) : A * (a1 ^ 2 - a0 * a2) + B * (a0 * a1) - (A * (2 * |a1| * R1 + |a0| * R2 + |a2| * R0 + R0 * R2) + B * (|a0| * R1 
+1518 def LC.b1f ::  (y : ℝ) : ℝ 
+1519 def LC.r0f ::  (y : ℝ) : ℝ 
+1520 def LC.r1f ::  (y : ℝ) : ℝ 
+1521 def LC.r2f ::  (y : ℝ) : ℝ 
+1522 def LC.pa2f ::  (y : ℝ) : ℝ 
+1523 def LC.K1f ::  (y : ℝ) : ℝ 
+1526 def LC.K2f ::  (y : ℝ) : ℝ 
+1527 def LC.Pf ::  (y : ℝ) : ℝ 
+1529 def LC.Tf ::  (x : ℝ) : ℝ 
+1530 def LC.Rf ::  (y : ℝ) : ℝ 
+1533 theorem LC.Rf_nonneg ::  {y : ℝ} (hy : 4.326 ≤ y) : 0 ≤ Rf y 
+1541 theorem LC.Yv_ge ::  {t : ℝ} (ht : 4 / 25 ≤ t) : 4.326 ≤ Yv t 
+1550 theorem LC.exp_neg_three_le ::  {y : ℝ} (hy : 4.326 ≤ y) : Real.exp (-(3 * y)) ≤ 2310611 / 1000000000000 
+1566 theorem LC.pl_cs0 ::  (y : ℝ) : pl (cs 0) y = 2 * y - 3 
+1567 theorem LC.pl_cs1 ::  (y : ℝ) : pl (cs 1) y = -(b1f y) 
+1568 def LC.a2f ::  (y : ℝ) : ℝ 
+1569 theorem LC.pl_cs2 ::  (y : ℝ) : pl (cs 2) y = a2f y 
+1571 theorem LC.pa_cs0 ::  (y : ℝ) : 4000 / 999 * pl (absL (cs 0)) (4 * y) = r0f y 
+1573 theorem LC.pa_cs1 ::  (y : ℝ) : 4000 / 999 * pl (absL (cs 1)) (4 * y) = r1f y 
+1575 theorem LC.pa_cs2 ::  (y : ℝ) : 4000 / 999 * pl (absL (cs 2)) (4 * y) = r2f y 
+1577 theorem LC.abs_a2f_le ::  {y : ℝ} (hy : 0 ≤ y) : |a2f y| ≤ pa2f y 
+1584 theorem LC.Pf_le_G1 ::  {y : ℝ} (hy : 4 ≤ y) : Pf y ≤ (y - Real.pi) * ((-b1f y) ^ 2 - (2 * y - 3) * a2f y) + (y + Real.pi) * ((2 * y - 3) * -b1f y) 
+1597 theorem LC.bracket_le ::  {y E : ℝ} (hy : 4 ≤ y) (hE : 0 ≤ E) : (y - Real.pi) * (2 * |-b1f y| * (r1f y * E) + |2 * y - 3| * (r2f y * E) + |a2f y| * (r0f y * E) + r0f y * E * (r2f y * E)) + (y + Real.pi) * (|2 * y - 3| * (r1f y * E) + |-b1f y| * (r0f y * E
+1623 theorem LC.poly_final ::  {y : ℝ} (hy : 4.326 ≤ y) : Real.exp (-(3 * y)) * K1f y + Real.exp (-(3 * y)) ^ 2 * K2f y ≤ Pf y 
+1678 theorem LC.G_nonneg ::  {y ρ0 ρ1 ρ2 : ℝ} (hy : 4.326 ≤ y) (h0 : |ρ0| ≤ r0f y * Real.exp (-(3 * y))) (h1 : |ρ1| ≤ r1f y * Real.exp (-(3 * y))) (h2 : |ρ2| ≤ r2f y * Real.exp (-(3 * y))) : 0 ≤ (y - Real.pi) * ((-b1f y + ρ1) ^ 2 - (2 * y - 3 + ρ0) * (a2f y 
+1692 theorem LC.D_nonpos_large ::  {t : ℝ} (ht : 4 / 25 ≤ t) (h0 : 0 < S 0 t) (h1 : S 1 t < 0) : Dfun t ≤ 0 
+1741 theorem LC.mono_of ::  {D : Set ℝ} (hD : Convex ℝ D) {f f' : ℝ → ℝ} (hd : ∀ x ∈ D, HasDerivAt f (f' x) x) (hnn : ∀ x ∈ D, 0 ≤ f' x) : MonotoneOn f D 
+1746 theorem LC.anti_of ::  {D : Set ℝ} (hD : Convex ℝ D) {f f' : ℝ → ℝ} (hd : ∀ x ∈ D, HasDerivAt f (f' x) x) (hnp : ∀ x ∈ D, f' x ≤ 0) : AntitoneOn f D 
+1752 def LC.u1 ::  : ℝ 
+1754 theorem LC.hasDerivAt_S_Icc ::  {k : ℕ} (hk : k ≤ 5) : ∀ x ∈ Set.Icc 0 u1, HasDerivAt (S k) (S (k + 1) x) x 
+1758 structure LC.Chain ::  : Prop where
+1765 theorem LC.zero_mem_Icc_u1 ::  : (0 : ℝ) ∈ Set.Icc 0 u1 
+1766 theorem LC.u1_mem_Icc_u1 ::  : u1 ∈ Set.Icc 0 u1 
+1768 theorem LC.chain_of ::  (hS6 : ∀ x ∈ Set.Icc 0 u1, S 6 x ≤ 0) (hS4u : 0 < S 4 u1) (hS2u : S 2 u1 < 0) : Chain 
+1790 theorem LC.nonneg_of_deriv ::  {f f' : ℝ → ℝ} (h0 : f 0 = 0) (hd : ∀ x ∈ Set.Icc 0 u1, HasDerivAt f (f' x) x) (hnn : ∀ x ∈ Set.Icc 0 u1, 0 ≤ f' x) : ∀ x ∈ Set.Icc 0 u1, 0 ≤ f x 
+1795 theorem LC.nonpos_of_deriv ::  {f f' : ℝ → ℝ} (h0 : f 0 = 0) (hd : ∀ x ∈ Set.Icc 0 u1, HasDerivAt f (f' x) x) (hnp : ∀ x ∈ Set.Icc 0 u1, f' x ≤ 0) : ∀ x ∈ Set.Icc 0 u1, f x ≤ 0 
+1801 theorem LC.g_nonneg ::  (C : Chain) : ∀ x ∈ Set.Icc 0 u1, 0 ≤ x * S 2 x - S 1 x 
+1810 theorem LC.k_nonpos ::  (C : Chain) : ∀ x ∈ Set.Icc 0 u1, x * S 4 x - S 3 x ≤ 0 
+1819 theorem LC.h_nonpos ::  (C : Chain) : ∀ x ∈ Set.Icc 0 u1, x ^ 2 * S 3 x - 3 * x * S 2 x + 3 * S 1 x ≤ 0 
+1830 theorem LC.beta_le_S4zero ::  (C : Chain) : ∀ x ∈ Set.Icc 0 u1, x * S 2 x - S 1 x ≤ S 4 0 * x ^ 3 / 3 
+1848 theorem LC.alpha_mono ::  (C : Chain) : MonotoneOn (fun x => S 1 x / x) (Set.Ioc 0 u1) 
+1857 theorem LC.beta_anti ::  (C : Chain) : AntitoneOn (fun x => (x * S 2 x - S 1 x) / x ^ 3) (Set.Ioc 0 u1) 
+1870 theorem LC.D_eq_cube ::  {t : ℝ} (ht : t ≠ 0) : Dfun t = t ^ 3 * (S 0 t * ((t * S 2 t - S 1 t) / t ^ 3) - (S 1 t / t) ^ 2) 
+1875 theorem LC.D_nonpos_first ::  (hpos : ∀ t, 0 < t → 0 < S 0 t) (C : Chain) {b A0 A4 al : ℝ} (hb : 0 < b) (hbu : b ≤ u1) (h0 : S 0 0 ≤ A0) (h4 : S 4 0 ≤ A4) (hal : S 1 b ≤ b * al) (hal0 : al < 0) (hA0 : 0 ≤ A0) (hfin : A0 * (A4 / 3) ≤ al ^ 2) : ∀ t ∈ Set.Ioc 0 
+1903 theorem LC.D_nonpos_mid ::  (hpos : ∀ t, 0 < t → 0 < S 0 t) (C : Chain) {a b A0 B al : ℝ} (ha : 0 < a) (hab : a ≤ b) (hbu : b ≤ u1) (h0 : S 0 a ≤ A0) (hB : a * S 2 a - S 1 a ≤ a ^ 3 * B) (hal : S 1 b ≤ b * al) (hal0 : al < 0) (hA0 : 0 ≤ A0) (hfin : A0 * B ≤
+1935 theorem LC.gS_split3 ::  (c : List ℝ) (hL : c.length ≤ 8) {u : ℝ} (hu : 0 ≤ u) : ∃ ρ : ℝ, |ρ| ≤ 18 * pl (absL c) (9 * Yv u) * Real.exp (-Yv u) ^ 8 ∧ gS (pl c) u = Kf u * (pl c (Yv u) + 4 * pl c (4 * Yv u) * Real.exp (-Yv u) ^ 3 + ρ) 
+1962 theorem LC.pl_encl ::  (c : List ℝ) {y ylo yhi : ℝ} (h0 : 0 ≤ ylo) (h1 : ylo ≤ y) (h2 : y ≤ yhi) : pl c ylo - (yhi - ylo) * plD (absL c) yhi ≤ pl c y ∧ pl c y ≤ pl c ylo + (yhi - ylo) * plD (absL c) yhi 
+1972 theorem LC.sigma_encl ::  (c : List ℝ) {y X ρ ylo yhi Xlo Xhi T : ℝ} (hy1 : ylo ≤ y) (hy2 : y ≤ yhi) (hylo : 0 ≤ ylo) (hX1 : Xlo ≤ X) (hX2 : X ≤ Xhi) (hXlo : 0 ≤ Xlo) (hρ : |ρ| ≤ T) : (pl c ylo - (yhi - ylo) * plD (absL c) yhi) + 4 * min ((pl c (4 * ylo) 
+2006 theorem LC.exp_encl ::  {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : ℕ) (hn : 0 < n) : ∑ i ∈ Finset.range n, x ^ i / (i.factorial : ℝ) ≤ Real.exp x ∧ Real.exp x ≤ ∑ i ∈ Finset.range n, x ^ i / (i.factorial : ℝ) + x ^ n * (n + 1) / (n.factorial * n) 
+2012 theorem LC.atoms_encl ::  {a Elo Ehi ylo yhi Ulo Uhi Flo Fhi : ℝ} (hE1 : Elo ≤ Real.exp (2 * a)) (hE2 : Real.exp (2 * a) ≤ Ehi) (hElo : 0 ≤ Elo) (hylo : ylo ≤ 3.141592 * Elo) (hyhi : 3.141593 * Ehi ≤ yhi) (hU1 : Ulo ≤ Real.exp (ylo / 8)) (hU2 : Real.exp (
+2049 def LC.sUp ::  (c : List ℝ) (ylo yhi Xlo Xhi : ℝ) : ℝ 
+2056 def LC.sLo ::  (c : List ℝ) (ylo yhi Xlo Xhi : ℝ) : ℝ 
+2063 theorem LC.gS_encl ::  (c : List ℝ) (hL : c.length ≤ 8) {a ylo yhi Xlo Xhi : ℝ} (ha : 0 ≤ a) (hy1 : ylo ≤ Yv a) (hy2 : Yv a ≤ yhi) (hylo : 0 ≤ ylo) (hX1 : Xlo ≤ Real.exp (-Yv a)) (hX2 : Real.exp (-Yv a) ≤ Xhi) (hXlo : 0 ≤ Xlo) : ∃ σ, gS (pl c) a = Kf a
+2080 theorem LC.gS_upper ::  (c : List ℝ) (hL : c.length ≤ 8) {a ylo yhi Xlo Xhi Khi σhi : ℝ} (ha : 0 ≤ a) (hy1 : ylo ≤ Yv a) (hy2 : Yv a ≤ yhi) (hylo : 0 ≤ ylo) (hX1 : Xlo ≤ Real.exp (-Yv a)) (hX2 : Real.exp (-Yv a) ≤ Xhi) (hXlo : 0 ≤ Xlo) (hK : Kf a ≤ Khi)
+2089 theorem LC.gS_upper_neg ::  (c : List ℝ) (hL : c.length ≤ 8) {a ylo yhi Xlo Xhi Klo σhi : ℝ} (ha : 0 ≤ a) (hy1 : ylo ≤ Yv a) (hy2 : Yv a ≤ yhi) (hylo : 0 ≤ ylo) (hX1 : Xlo ≤ Real.exp (-Yv a)) (hX2 : Real.exp (-Yv a) ≤ Xhi) (hXlo : 0 ≤ Xlo) (hK : Klo ≤ Kf a)
+2098 theorem LC.gS_lower ::  (c : List ℝ) (hL : c.length ≤ 8) {a ylo yhi Xlo Xhi Klo σlo : ℝ} (ha : 0 ≤ a) (hy1 : ylo ≤ Yv a) (hy2 : Yv a ≤ yhi) (hylo : 0 ≤ ylo) (hX1 : Xlo ≤ Real.exp (-Yv a)) (hX2 : Real.exp (-Yv a) ≤ Xhi) (hXlo : 0 ≤ Xlo) (hK : Klo ≤ Kf a)
+2109 theorem LC.gS_lin ::  {c d e : List ℝ} {a : ℝ} (he : ∀ y, pl e y = a * pl c y - pl d y) (u : ℝ) (hu : 0 ≤ u) : gS (pl e) u = a * gS (pl c) u - gS (pl d) u 
+2119 def LC.cb ::  (a : ℝ) : List ℝ 
+2121 theorem LC.pl_cb ::  (a y : ℝ) : pl (cb a) y = a * pl (cs 2) y - pl (cs 1) y 
+2124 theorem LC.beta_eq ::  (a : ℝ) (ha : 0 ≤ a) : a * S 2 a - S 1 a = gS (pl (cb a)) a 
+2128 theorem LC.sigma6_nonpos ::  {c sh1 sh2 : List ℝ} {yl yr Xlo Xhi y X ρ : ℝ} (hsh1 : ∀ s, pl sh1 s = pl c (yl + s)) (hsh2 : ∀ s, pl sh2 s = pl c (4 * yl + s)) (hy1 : yl ≤ y) (hy2 : y ≤ yr) (hyl : 0 ≤ yl) (hX1 : Xlo ≤ X) (hX2 : X ≤ Xhi) (hXlo : 0 ≤ Xlo) (hρ : 
+2166 theorem LC.atoms_0 ::  : (392699 / 125000 : ℝ) ≤ Yv 0 ∧ Yv 0 ≤ (3.141593 : ℝ) ∧ (108034758235033 / 2500000000000000 : ℝ) ≤ Real.exp (-Yv 0) ∧ Real.exp (-Yv 0) ≤ (216069732540181 / 5000000000000000 : ℝ) ∧ (3394011321931 / 25000000000000 : ℝ) ≤ Kf 0 ∧ Kf
+2181 theorem LC.atoms_a1 ::  : (2327340149 / 625000000 : ℝ) ≤ Yv (17 / 200 : ℝ) ∧ Yv (17 / 200 : ℝ) ≤ (18618727119 / 5000000000 : ℝ) ∧ (0.0241433711331729 : ℝ) ≤ Real.exp (-Yv (17 / 200 : ℝ)) ∧ Real.exp (-Yv (17 / 200 : ℝ)) ≤ (1886203105691 / 78125000000000 
+2200 theorem LC.atoms_a2 ::  : (19185745669 / 5000000000 : ℝ) ≤ Yv (1 / 10 : ℝ) ∧ Yv (1 / 10 : ℝ) ≤ (3.8371503553 : ℝ) ∧ (53887344560699 / 2500000000000000 : ℝ) ≤ Real.exp (-Yv (1 / 10 : ℝ)) ∧ Real.exp (-Yv (1 / 10 : ℝ)) ≤ (107774820768549 / 5000000000000000
+2219 theorem LC.atoms_a3 ::  : (19968730803 / 5000000000 : ℝ) ≤ Yv (3 / 25 : ℝ) ∧ Yv (3 / 25 : ℝ) ≤ (499218429 / 125000000 : ℝ) ∧ (36861034869931 / 2000000000000000 : ℝ) ≤ Real.exp (-Yv (3 / 25 : ℝ)) ∧ Real.exp (-Yv (3 / 25 : ℝ)) ≤ (0.0184305408676927 : ℝ) ∧
+2238 theorem LC.atoms_a4 ::  : (4.1567340333 : ℝ) ≤ Yv (7 / 50 : ℝ) ∧ Yv (7 / 50 : ℝ) ≤ (20783676783 / 5000000000 : ℝ) ∧ (0.0156585942933439 : ℝ) ≤ Real.exp (-Yv (7 / 50 : ℝ)) ∧ Real.exp (-Yv (7 / 50 : ℝ)) ≤ (31317230028921 / 2000000000000000 : ℝ) ∧ (0.06980
+2257 theorem LC.atoms_a5 ::  : (21631867837 / 5000000000 : ℝ) ≤ Yv (4 / 25 : ℝ) ∧ Yv (4 / 25 : ℝ) ≤ (21631874723 / 5000000000 : ℝ) ∧ (66076836006883 / 5000000000000000 : ℝ) ≤ Real.exp (-Yv (4 / 25 : ℝ)) ∧ Real.exp (-Yv (4 / 25 : ℝ)) ≤ (129056498063 / 9765625
+2276 theorem LC.S0_0 ::  : S 0 0 ≤ (0.13576063185203 : ℝ) * (1645165217049 / 500000000000 : ℝ) 
+2281 theorem LC.S0_a1 ::  : S 0 (17 / 200 : ℝ) ≤ (58629466263 / 625000000000 : ℝ) * (4.448998938187 : ℝ) 
+2286 theorem LC.S1_a1 ::  : S 1 (17 / 200 : ℝ) ≤ (1172587562021 / 12500000000000 : ℝ) * (-7.14666952697 : ℝ) 
+2291 theorem LC.B_a1 ::  : (17 / 200 : ℝ) * S 2 (17 / 200 : ℝ) - S 1 (17 / 200 : ℝ) ≤ (58629466263 / 625000000000 : ℝ) * (423296090717 / 500000000000 : ℝ) 
+2297 theorem LC.S0_a2 ::  : S 0 (1 / 10 : ℝ) ≤ (1739005043973 / 20000000000000 : ℝ) * (2337705118757 / 500000000000 : ℝ) 
+2302 theorem LC.S1_a2 ::  : S 1 (1 / 10 : ℝ) ≤ (4347505915579 / 50000000000000 : ℝ) * (-1108298382607 / 125000000000 : ℝ) 
+2307 theorem LC.B_a2 ::  : (1 / 10 : ℝ) * S 2 (1 / 10 : ℝ) - S 1 (1 / 10 : ℝ) ≤ (1739005043973 / 20000000000000 : ℝ) * (73044437273 / 50000000000 : ℝ) 
+2313 theorem LC.S0_a3 ::  : S 0 (3 / 25 : ℝ) ≤ (488490770743 / 6250000000000 : ℝ) * (124705495953 / 25000000000 : ℝ) 
+2318 theorem LC.S1_a3 ::  : S 1 (3 / 25 : ℝ) ≤ (0.07815839906877 : ℝ) * (-2853382910287 / 250000000000 : ℝ) 
+2323 theorem LC.B_a3 ::  : (3 / 25 : ℝ) * S 2 (3 / 25 : ℝ) - S 1 (3 / 25 : ℝ) ≤ (488490770743 / 6250000000000 : ℝ) * (85279850217 / 31250000000 : ℝ) 
+2329 theorem LC.S0_a4 ::  : S 0 (7 / 50 : ℝ) ≤ (0.06980818327551 : ℝ) * (1328483834171 / 250000000000 : ℝ) 
+2334 theorem LC.S1_a4 ::  : S 1 (7 / 50 : ℝ) ≤ (0.06980806867697 : ℝ) * (-3568986112499 / 250000000000 : ℝ) 
+2339 theorem LC.B_a4 ::  : (7 / 50 : ℝ) * S 2 (7 / 50 : ℝ) - S 1 (7 / 50 : ℝ) ≤ (0.06980818327551 : ℝ) * (4.68763895101 : ℝ) 
+2345 theorem LC.S1_a5 ::  : S 1 (4 / 25 : ℝ) ≤ (0.06193652139989 : ℝ) * (-17.483093151277 : ℝ) 
+2350 theorem LC.S4_0 ::  : S 4 0 ≤ (0.13576063185203 : ℝ) * (747884694049053 / 250000000000 : ℝ) 
+2355 theorem LC.S4_u1_pos ::  : 0 < S 4 u1 
+2363 theorem LC.S2_u1_neg ::  : S 2 u1 < 0 
+2372 theorem LC.Yv_range ::  {x : ℝ} (hx : x ∈ Set.Icc 0 u1) : (3.14 : ℝ) ≤ Yv x ∧ Yv x ≤ 4.33 
+2384 theorem LC.expneg_encl ::  {y yl yr Ulo Uhi : ℝ} (hy1 : yl ≤ y) (hy2 : y ≤ yr) (hU1 : Ulo ≤ Real.exp (yl / 8)) (hU2 : Real.exp (yr / 8) ≤ Uhi) (hUlo : 0 < Ulo) : 1 / Uhi ^ 8 ≤ Real.exp (-y) ∧ Real.exp (-y) ≤ 1 / Ulo ^ 8 
+2401 def LC.sh6_0 ::  : List ℝ 
+2402 def LC.sh6'_0 ::  : List ℝ 
+2403 theorem LC.sigma6_0 ::  {y X ρ : ℝ} (hy1 : (157 / 50 : ℝ) ≤ y) (hy2 : y ≤ (18 / 5 : ℝ)) (hX : X = Real.exp (-y)) (hρ : |ρ| ≤ 18 * pl (absL (cs 6)) (9 * y) * X ^ 8) : pl (cs 6) y + 4 * pl (cs 6) (4 * y) * X ^ 3 + ρ ≤ 0 
+2417 def LC.sh6_1 ::  : List ℝ 
+2418 def LC.sh6'_1 ::  : List ℝ 
+2419 theorem LC.sigma6_1 ::  {y X ρ : ℝ} (hy1 : (18 / 5 : ℝ) ≤ y) (hy2 : y ≤ (4 : ℝ)) (hX : X = Real.exp (-y)) (hρ : |ρ| ≤ 18 * pl (absL (cs 6)) (9 * y) * X ^ 8) : pl (cs 6) y + 4 * pl (cs 6) (4 * y) * X ^ 3 + ρ ≤ 0 
+2433 def LC.sh6_2 ::  : List ℝ 
+2434 def LC.sh6'_2 ::  : List ℝ 
+2435 theorem LC.sigma6_2 ::  {y X ρ : ℝ} (hy1 : (4 : ℝ) ≤ y) (hy2 : y ≤ (4.33 : ℝ)) (hX : X = Real.exp (-y)) (hρ : |ρ| ≤ 18 * pl (absL (cs 6)) (9 * y) * X ^ 8) : pl (cs 6) y + 4 * pl (cs 6) (4 * y) * X ^ 3 + ρ ≤ 0 
+2450 theorem LC.S6_nonpos ::  : ∀ x ∈ Set.Icc 0 u1, S 6 x ≤ 0 
+2463 theorem LC.D_nonpos_small ::  (hpos : ∀ t, 0 < t → 0 < S 0 t) : ∀ t ∈ Set.Ioc 0 u1, Dfun t ≤ 0 
+2494 theorem LC.phi_logConcave_of ::  (hpos : ∀ t, 0 < RH.Thesis.Polya.Phi t) (hneg : ∀ t, 1 / 100 ≤ t → deriv RH.Thesis.Polya.Phi t < 0) : MonotoneOn (fun t => -deriv RH.Thesis.Polya.Phi t / (t * RH.Thesis.Polya.Phi t)) (Set.Ioi 0) 
+2511 theorem phi_logConcave ::  : PhiLogConcave 
+2516 theorem turan ::  (n : ℕ) : (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 
+2520 theorem jensen_two_hyperbolic ::  (n : ℕ) : Hyperbolic (jensenPoly 2 n) 
+2524 theorem cubic_root_real_of_disc_nonneg ::  {a b c d : ℝ} (ha : a ≠ 0) (hdisc : 0 ≤ 18 * a * b * c * d - 4 * b ^ 3 * d + b ^ 2 * c ^ 2 - 4 * a * c ^ 3 - 27 * a ^ 2 * d ^ 2) {z : ℂ} (hz : (a : ℂ) * z ^ 3 + b * z ^ 2 + c * z + d = 0) : z.im = 0 
+2553 theorem aeval_jensenPoly_three ::  (n : ℕ) (z : ℂ) : Polynomial.aeval z (jensenPoly 3 n) = (γ n : ℂ) + 3 * (γ (n + 1) : ℝ) * z + 3 * (γ (n + 2) : ℝ) * z ^ 2 + (γ (n + 3) : ℝ) * z ^ 3 
+2560 theorem hyperbolic_three_of_HOT ::  (n : ℕ) (h : (γ (n + 1) * γ (n + 2) - γ n * γ (n + 3)) ^ 2 ≤ 4 * (γ (n + 1) ^ 2 - γ n * γ (n + 2)) * (γ (n + 2) ^ 2 - γ (n + 1) * γ (n + 3))) : Hyperbolic (jensenPoly 3 n) 
+2572 theorem γ_zero_eq ::  : γ 0 = 4 * b 0 
+2573 theorem γ_one_eq ::  : γ 1 = 2 * b 1 
+2574 theorem γ_two_eq ::  : γ 2 = b 2 / 3 
+2575 theorem γ_three_eq ::  : γ 3 = b 3 / 30 
+2578 theorem hyperbolic_three_zero_of_moments ::  (h : (2 * b 1 * b 2 / 3 - 2 * b 0 * b 3 / 15) ^ 2 ≤ 4 * (4 * b 1 ^ 2 - 4 * b 0 * b 2 / 3) * (b 2 ^ 2 / 9 - b 1 * b 3 / 15)) : Hyperbolic (jensenPoly 3 0) 
+2589 theorem hyperbolic_three_zero_of_mu ::  (c : ℝ) (hc : 0 < c) (μ : ℕ → ℝ) (hb0 : b 0 = μ 0 * c) (hb1 : b 1 = μ 1 * (c / 2)) (hb2 : b 2 = μ 2 * (3 * c / 4)) (hb3 : b 3 = μ 3 * (15 * c / 8)) (h : (μ 1 * μ 2 - μ 0 * μ 3) ^ 2 ≤ 4 * (μ 1 ^ 2 - μ 0 * μ 2) * (μ 2 ^ 2 - μ 1 * μ
+2606 def Rpk ::  (s : ℝ) : ℝ 
+2610 theorem b_eq_gamma_avg ::  (m : ℕ) : b m = ∫ s in Set.Ioi (0 : ℝ), (1 / 2) * s ^ ((m : ℝ) - 1 / 2) * Real.exp (-s) * Rpk s 
+2629 theorem deriv_Phi_neg_of_lt ::  {u : ℝ} (hu0 : 0 < u) (hu : u < 1 / 100) : deriv Phi u < 0 
+2644 theorem deriv_Phi_neg ::  {u : ℝ} (hu : 0 < u) : deriv Phi u < 0 
+2653 theorem jensen_hyperbolic_of_rh ::  (h : _root_.RiemannHypothesis) (d n : ℕ) : Hyperbolic (jensenPoly d n) 
+2658 theorem rh_iff_jensen_hyperbolic ::  : _root_.RiemannHypothesis ↔ ∀ d n : ℕ, Hyperbolic (jensenPoly d n) 
+2666 theorem gorz ::  (d : ℕ) : ∃ N : ℕ, ∀ n, N ≤ n → Hyperbolic (jensenPoly d n) 
+2678 def RH.DimensionCollapse.E8Lines ::  : Prop 
+2682 def RH.DimensionCollapse.D4Lines ::  : Prop 
+2686 def RH.DimensionCollapse.D2Lines ::  : Prop 
+2690 theorem RH.DimensionCollapse.rh_of_strip ::  (h : ∀ ρ : ℂ, riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → ρ.re = 1 / 2) : _root_.RiemannHypothesis 
+2699 theorem RH.DimensionCollapse.rh_iff_e8Lines ::  : _root_.RiemannHypothesis ↔ E8Lines 
+2704 theorem RH.DimensionCollapse.rh_iff_d4Lines ::  : _root_.RiemannHypothesis ↔ D4Lines 
+2709 theorem RH.DimensionCollapse.e8Lines_iff_d4Lines ::  : E8Lines ↔ D4Lines 
+2712 def RH.DimensionCollapse.GRHchi4 ::  : Prop 
+2716 theorem RH.DimensionCollapse.d2Lines_iff ::  : D2Lines ↔ _root_.RiemannHypothesis ∧ GRHchi4 
+2725 theorem RH.DimensionCollapse.d2Lines_imp_higher ::  (h : D2Lines) : D4Lines ∧ E8Lines 
+2738 theorem RH.JHCollapse.e8Lines_of_jensen ::  (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) : RH.DimensionCollapse.E8Lines 
+2743 theorem RH.JHCollapse.d4Lines_of_jensen ::  (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) : RH.DimensionCollapse.D4Lines 
+2746 lemma RH.JHCollapse.hardy_pos ::  (T : ℝ) : ∃ t : ℝ, T < t ∧ 0 < t ∧ riemannZeta (1 / 2 + t * Complex.I) = 0 
+2750 lemma RH.JHCollapse.ne_two_of_im ::  {s : ℂ} (h : s.im ≠ 0) : s ≠ 2 
+2754 theorem RH.JHCollapse.hardy_e8 ::  (T : ℝ) : ∃ t : ℝ, T < t ∧ mellin (fun u => ((RH.E8Absorption.P8reg u : ℝ) : ℂ)) (1 + 2 * t * Complex.I) = 0 ∧ mellin (fun u => ((RH.E8Absorption.P8reg u : ℝ) : ℂ)) (7 + 2 * t * Complex.I) = 0 
+2767 theorem RH.JHCollapse.hardy_d4 ::  (T : ℝ) : ∃ t : ℝ, T < t ∧ mellin (fun u => ((RH.DLadder.Four.P4reg u : ℝ) : ℂ)) (1 + 2 * t * Complex.I) = 0 ∧ mellin (fun u => ((RH.DLadder.Four.P4reg u : ℝ) : ℂ)) (3 + 2 * t * Complex.I) = 0 
+2781 theorem RH.JHCollapse.hardy_d2 ::  (T : ℝ) : ∃ t : ℝ, T < t ∧ mellin (fun u => ((RH.DLadder.Low.P2reg u : ℝ) : ℂ)) (1 + 2 * t * Complex.I) = 0 

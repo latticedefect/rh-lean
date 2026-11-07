@@ -1,0 +1,40 @@
+{
+ "unit": "unit43",
+ "why": "DRAFT, NOT RUN. Tom 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'. Files bridge_port/KappaRH.lean (deferred out of unit 42) alone. Its two import lines are replaced: bridge_port.ArgumentPrinciple by the sealed RH.ArgumentPrinciple Def bundle and the three Theorems the file uses, with an export block aliasing them into RH.Bridge.ArgumentPrinciple (checked in work_kappa/KappaRHr.lean: compiles at the pin, all declarations [propext, Classical.choice, Quot.sound]; the four shared statements are `rfl`-equal to the bridge_port ones, work_kappa/TypeEq.lean); bridge_port.VisibleZeros by Plans.Nov01.BridgeVisibleZeros (as unit 42 did for BridgeConnect). What the file proves: the argument-principle identity QXif = zero sum, levelZeroSumXif, and visible_on_line_of_kappaf, a conditional statement whose hypotheses (simple zeros, boundary zero-free, no negative plane of the ghosted form) are, for xi, RH plus simple zeros restated (dag/plans/2026-10-25_kappa_to_rh_assessment.md section 1). It is not a route to the root by itself: the tower form (PreTower, KappaOne, riemannHypothesis_of_kappaOne) is in work_kappa/KappaCandidates.lean and rests on the open sealed RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels.",
+ "tom": "Tom 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "file": "plans_2026-11-01/bridge_port/KappaRH.lean",
+   "why": "argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line",
+   "source_patches": [
+    {
+     "name": "import_rebased",
+     "why": "unit 43: bridge_port.ArgumentPrinciple is sealed as RH.ArgumentPrinciple (aliased by export); bridge_port.VisibleZeros is laid out as Plans.Nov01.BridgeVisibleZeros",
+     "old": "import bridge_port.ArgumentPrinciple\nimport bridge_port.VisibleZeros\n",
+     "new": "import Mathlib\nimport Definitions.Def_RH_ArgumentPrinciple_Rect\nimport Theorems.Thm_RH_ArgumentPrinciple_finite_zeros_rect\nimport Theorems.Thm_RH_ArgumentPrinciple_openRect_eq\nimport Theorems.Thm_RH_ArgumentPrinciple_two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire\nimport Plans.Nov01.BridgeVisibleZeros\n\nnamespace RH.Bridge.ArgumentPrinciple\nexport RH.ArgumentPrinciple (rect openRect bdry rectIntegral finite_zeros_rect openRect_eq\n  two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire)\nend RH.Bridge.ArgumentPrinciple\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_Kappa_",
+ "triage": [
+  "TODO: dag/triage/B9_kappa.tsv (verdict per declaration: the 17 theorems and the 11 defs; none of them duplicates a sealed node by type; llc/urc/reflectFn duplicate the bodies of sealed RH.CMStrip.StripLevel.llc/urc/reflectFn under different names)"
+ ],
+ "chapter": "TODO: c46_unit43_kappa",
+ "title": "Unit 43: the kappa window form (2026-11-0?)",
+ "intro": "TODO: from intake/raw plans\\_2026-11-01 bridge\\_port/KappaRH.lean, split off unit 42 (Tom: ``split kappa off into its own thing''). Say plainly that visible\\_on\\_line\\_of\\_kappaf is conditional and its hypotheses are RH-strength for xi.",
+ "review": [
+  "TODO: dag/triage/docstrings_u43.tsv"
+ ],
+ "proofpath": [
+  "TODO: dag/triage/proofpath_u43.tsv (route: OPEN RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels needs visible_on_line per level; this unit supplies visible_on_line_of_kappaf, but KappaOne / PreTower are not in this unit)"
+ ],
+ "todo_open_questions": [
+  "file KappaOne/PreTower/riemannHypothesis_of_kappaOne here? candidates in work_kappa/KappaCandidates.lean (proved from sealed open statement; axioms include sorryAx via it)",
+  "xi_conj is not proved (open in scratch)",
+  "verify the patched module compiles under the vendor.py wave layout (only checked as a standalone file against the sealed oleans)"
+ ]
+}

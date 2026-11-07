@@ -1,0 +1,56 @@
+thm	RH.Plans.RHCurves.bolza_weil2_3	[]	RH.Plans.RHCurves.parityOk 3 ↑(RH.Plans.RHCurves.bolzaCount 3) ↑(RH.Plans.RHCurves.bolzaCount2 3 2) ∧  RH.Plans.RHCurves.weil2_ok 3 (RH.Plans.RHCurves.e1 3 ↑(RH.Plans.RHCurves.bolzaCount 3))   (RH.Plans.RHCurves.e2 3 ↑(RH.Plans.RHCurves.bolzaCount 3) ↑(RH.Plans.RHCurves.bolzaCount2 3 2))	L
+thm	RH.Plans.RHCurves.nonres_13	[]	∀ (a : ZMod 13), a * a ≠ 2	E
+thm	RH.Plans.RHCurves.bolzaCount_11	[]	RH.Plans.RHCurves.bolzaCount 11 = 12	L
+def	RH.Plans.RHCurves.bolzaCount	[]	(p : ℕ) → [NeZero p] → ℕ	E
+def	RH.Plans.RHCurves.instDecidableParityOk	[]	(p N1 N2 : ℤ) → Decidable (RH.Plans.RHCurves.parityOk p N1 N2)	L
+thm	RH.Plans.RHCurves.kleinCount_11	[]	RH.Plans.RHCurves.kleinCount 11 = 12	L
+thm	RH.Plans.RHCurves.kleinCone_eq_13	[]	RH.Plans.RHCurves.kleinCone 13 = (13 - 1) * RH.Plans.RHCurves.kleinCount 13	L
+thm	RH.Plans.RHCurves.kleinCount_23	[]	RH.Plans.RHCurves.kleinCount 23 = 24	L
+thm	RH.Plans.RHCurves.bolzaCount_3	[]	RH.Plans.RHCurves.bolzaCount 3 = 4	L
+thm	RH.Plans.RHCurves.bolzaCount_17	[]	RH.Plans.RHCurves.bolzaCount 17 = 30	L
+def	RH.Plans.RHCurves.mul2	[]	{p : ℕ} → ZMod p → ZMod p × ZMod p → ZMod p × ZMod p → ZMod p × ZMod p	E
+thm	RH.Plans.RHCurves.nonres_3	[]	∀ (a : ZMod 3), a * a ≠ 2	E
+thm	RH.Plans.RHCurves.bolza_weil2_13	[]	RH.Plans.RHCurves.parityOk 13 ↑(RH.Plans.RHCurves.bolzaCount 13) ↑(RH.Plans.RHCurves.bolzaCount2 13 2) ∧  RH.Plans.RHCurves.weil2_ok 13 (RH.Plans.RHCurves.e1 13 ↑(RH.Plans.RHCurves.bolzaCount 13))   (RH.Plans.RHCurves.e2 13 ↑(RH.Plans.RHCurves.bolzaCount 13) ↑(RH.Plans.RHCurves.bolzaCount2 13 2))	L
+thm	RH.Plans.RHCurves.kleinCount_13	[]	RH.Plans.RHCurves.kleinCount 13 = 14	L
+thm	RH.Plans.RHCurves.klein_hasse_weil_counts	[]	(2 + 1 - ↑(RH.Plans.RHCurves.kleinCount 2)) ^ 2 ≤ 4 * 3 ^ 2 * 2 ∧  (3 + 1 - ↑(RH.Plans.RHCurves.kleinCount 3)) ^ 2 ≤ 4 * 3 ^ 2 * 3 ∧   (5 + 1 - ↑(RH.Plans.RHCurves.kleinCount 5)) ^ 2 ≤ 4 * 3 ^ 2 * 5 ∧    (11 + 1 - ↑(RH.Plans.RHCurves.kleinCount 11)) ^ 2 ≤ 4 * 3 ^ 2 * 11 ∧     (13 + 1 - ↑(RH.Plans.RHCurves.kleinCount 13)) ^ 2 ≤ 4 * 3 ^ 2 * 13 ∧      (17 + 1 - ↑(RH.Plans.RHCurves.kleinCount 17)) ^ 2 ≤ 4 * 3 ^ 2 * 17 ∧       (19 + 1 - ↑(RH.Plans.RHCurves.kleinCount 19)) ^ 2 ≤ 4 * 3 ^ 2 * 19 ∧        (23 + 1 - ↑(RH.Plans.RHCurves.kleinCount 23)) ^ 2 ≤ 4 * 3 ^ 2 * 23 ∧         (29 + 1 - ↑(RH.Plans.RHCurves.kleinCount 29)) ^ 2 ≤ 4 * 3 ^ 2 * 29 ∧          (31 + 1 - ↑(RH.Plans.RHCurves.kleinCount 31)) ^ 2 ≤ 4 * 3 ^ 2 * 31	L
+thm	RH.Plans.RHCurves.kleinCount_2	[]	RH.Plans.RHCurves.kleinCount 2 = 3	L
+thm	RH.Plans.RHCurves.bolzaCount_13	[]	RH.Plans.RHCurves.bolzaCount 13 = 14	L
+thm	RH.Plans.RHCurves.bolzaCount_23	[]	RH.Plans.RHCurves.bolzaCount 23 = 24	L
+def	RH.Plans.RHCurves.weil2_ok	[]	ℤ → ℤ → ℤ → Prop	E
+thm	RH.Plans.RHCurves.bolzaCount2_11	[]	RH.Plans.RHCurves.bolzaCount2 11 2 = 150	L
+thm	RH.Plans.RHCurves.bolzaCount_29	[]	RH.Plans.RHCurves.bolzaCount 29 = 30	L
+thm	RH.Plans.RHCurves.kleinCone_eq_5	[]	RH.Plans.RHCurves.kleinCone 5 = (5 - 1) * RH.Plans.RHCurves.kleinCount 5	L
+thm	RH.Plans.RHCurves.kleinCount_31	[]	RH.Plans.RHCurves.kleinCount 31 = 32	L
+thm	RH.Plans.RHCurves.bolzaCount_5	[]	RH.Plans.RHCurves.bolzaCount 5 = 6	L
+thm	RH.Plans.RHCurves.nonres_7	[]	∀ (a : ZMod 7), a * a ≠ 3	E
+thm	RH.Plans.RHCurves.bolzaCount2_7	[]	RH.Plans.RHCurves.bolzaCount2 7 3 = 78	L
+thm	RH.Plans.RHCurves.kleinCount_3	[]	RH.Plans.RHCurves.kleinCount 3 = 4	L
+thm	RH.Plans.RHCurves.kleinCone_eq_3	[]	RH.Plans.RHCurves.kleinCone 3 = (3 - 1) * RH.Plans.RHCurves.kleinCount 3	L
+thm	RH.Plans.RHCurves.kleinCone_eq_11	[]	RH.Plans.RHCurves.kleinCone 11 = (11 - 1) * RH.Plans.RHCurves.kleinCount 11	L
+thm	RH.Plans.RHCurves.nonres_5	[]	∀ (a : ZMod 5), a * a ≠ 2	E
+thm	RH.Plans.RHCurves.kleinCount_17	[]	RH.Plans.RHCurves.kleinCount 17 = 18	L
+thm	RH.Plans.RHCurves.bolzaCount2_5	[]	RH.Plans.RHCurves.bolzaCount2 5 2 = 6	L
+thm	RH.Plans.RHCurves.kleinCount_19	[]	RH.Plans.RHCurves.kleinCount 19 = 20	L
+thm	RH.Plans.RHCurves.kleinCount_7	[]	RH.Plans.RHCurves.kleinCount 7 = 8	L
+def	RH.Plans.RHCurves.quintic2	[]	{p : ℕ} → ZMod p → ZMod p × ZMod p → ZMod p × ZMod p	E
+def	RH.Plans.RHCurves.parityOk	[]	ℤ → ℤ → ℤ → Prop	E
+thm	RH.Plans.RHCurves.bolzaCount2_3	[]	RH.Plans.RHCurves.bolzaCount2 3 2 = 6	L
+thm	RH.Plans.RHCurves.bolzaCount_31	[]	RH.Plans.RHCurves.bolzaCount 31 = 32	L
+def	RH.Plans.RHCurves.e2	[]	ℤ → ℤ → ℤ → ℤ	E
+thm	RH.Plans.RHCurves.bolza_weil2_7	[]	RH.Plans.RHCurves.parityOk 7 ↑(RH.Plans.RHCurves.bolzaCount 7) ↑(RH.Plans.RHCurves.bolzaCount2 7 3) ∧  RH.Plans.RHCurves.weil2_ok 7 (RH.Plans.RHCurves.e1 7 ↑(RH.Plans.RHCurves.bolzaCount 7))   (RH.Plans.RHCurves.e2 7 ↑(RH.Plans.RHCurves.bolzaCount 7) ↑(RH.Plans.RHCurves.bolzaCount2 7 3))	L
+thm	RH.Plans.RHCurves.bolza_hasse_weil	[]	(3 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 3)) ^ 2 ≤ 4 * 2 ^ 2 * 3 ∧  (5 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 5)) ^ 2 ≤ 4 * 2 ^ 2 * 5 ∧   (7 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 7)) ^ 2 ≤ 4 * 2 ^ 2 * 7 ∧    (11 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 11)) ^ 2 ≤ 4 * 2 ^ 2 * 11 ∧     (13 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 13)) ^ 2 ≤ 4 * 2 ^ 2 * 13 ∧      (17 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 17)) ^ 2 ≤ 4 * 2 ^ 2 * 17 ∧       (19 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 19)) ^ 2 ≤ 4 * 2 ^ 2 * 19 ∧        (23 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 23)) ^ 2 ≤ 4 * 2 ^ 2 * 23 ∧         (29 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 29)) ^ 2 ≤ 4 * 2 ^ 2 * 29 ∧          (31 + 1 - ↑(RH.Plans.RHCurves.bolzaCount 31)) ^ 2 ≤ 4 * 2 ^ 2 * 31	L
+thm	RH.Plans.RHCurves.bolza_weil2_11	[]	RH.Plans.RHCurves.parityOk 11 ↑(RH.Plans.RHCurves.bolzaCount 11) ↑(RH.Plans.RHCurves.bolzaCount2 11 2) ∧  RH.Plans.RHCurves.weil2_ok 11 (RH.Plans.RHCurves.e1 11 ↑(RH.Plans.RHCurves.bolzaCount 11))   (RH.Plans.RHCurves.e2 11 ↑(RH.Plans.RHCurves.bolzaCount 11) ↑(RH.Plans.RHCurves.bolzaCount2 11 2))	L
+def	RH.Plans.RHCurves.kleinCount	[]	(p : ℕ) → [NeZero p] → ℕ	E
+thm	RH.Plans.RHCurves.bolzaCount2_13	[]	RH.Plans.RHCurves.bolzaCount2 13 2 = 118	L
+def	RH.Plans.RHCurves.instDecidableWeil2_ok	[]	(p e1 e2 : ℤ) → Decidable (RH.Plans.RHCurves.weil2_ok p e1 e2)	L
+thm	RH.Plans.RHCurves.bolzaCount_7	[]	RH.Plans.RHCurves.bolzaCount 7 = 8	L
+def	RH.Plans.RHCurves.bolzaCount2	[]	(p : ℕ) → [NeZero p] → ZMod p → ℕ	E
+thm	RH.Plans.RHCurves.nonres_11	[]	∀ (a : ZMod 11), a * a ≠ 2	E
+def	RH.Plans.RHCurves.kleinF	[]	{p : ℕ} → ZMod p → ZMod p → ZMod p → ZMod p	E
+thm	RH.Plans.RHCurves.bolza_weil2_5	[]	RH.Plans.RHCurves.parityOk 5 ↑(RH.Plans.RHCurves.bolzaCount 5) ↑(RH.Plans.RHCurves.bolzaCount2 5 2) ∧  RH.Plans.RHCurves.weil2_ok 5 (RH.Plans.RHCurves.e1 5 ↑(RH.Plans.RHCurves.bolzaCount 5))   (RH.Plans.RHCurves.e2 5 ↑(RH.Plans.RHCurves.bolzaCount 5) ↑(RH.Plans.RHCurves.bolzaCount2 5 2))	L
+def	RH.Plans.RHCurves.e1	[]	ℤ → ℤ → ℤ	E
+thm	RH.Plans.RHCurves.kleinCone_eq_2	[]	RH.Plans.RHCurves.kleinCone 2 = (2 - 1) * RH.Plans.RHCurves.kleinCount 2	L
+def	RH.Plans.RHCurves.kleinCone	[]	(p : ℕ) → [NeZero p] → ℕ	E
+thm	RH.Plans.RHCurves.kleinCount_5	[]	RH.Plans.RHCurves.kleinCount 5 = 6	L
+thm	RH.Plans.RHCurves.kleinCount_29	[]	RH.Plans.RHCurves.kleinCount 29 = 24	L
+thm	RH.Plans.RHCurves.bolzaCount_19	[]	RH.Plans.RHCurves.bolzaCount 19 = 20	L

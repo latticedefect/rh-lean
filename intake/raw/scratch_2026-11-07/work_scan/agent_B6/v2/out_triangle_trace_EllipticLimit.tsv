@@ -1,0 +1,50 @@
+thm	cos_half_minus	[]	∀ (a x : ℝ),  Complex.cos ((↑a - ↑x * Complex.I) / 2) =   ↑(Real.cos (a / 2) * Real.cosh (x / 2)) + ↑(Real.sin (a / 2) * Real.sinh (x / 2)) * Complex.I	E
+thm	csc_mean_limit	[]	Filter.Tendsto  (fun (n : ℕ) => 1 / (2 * ↑n) * ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) - Real.log ↑n / Real.pi)  Filter.atTop (nhds ((Real.eulerMascheroniConstant + Real.log 2 - Real.log Real.pi) / Real.pi))	E
+thm	continuous_dslope_sinh	[]	Continuous (dslope Real.sinh 0)	E
+thm	ellipticKernel_fourier	[]	∀ (a x : ℝ),  |a| < Real.pi →   MeasureTheory.Integrable (fun (r : ℝ) => Real.cosh (a * r) / Real.cosh (Real.pi * r) * Real.cos (x * r))     MeasureTheory.MeasureSpace.volume ∧    ∫ (r : ℝ), Real.cosh (a * r) / Real.cosh (Real.pi * r) * Real.cos (x * r) =     2 * Real.cos (a / 2) * Real.cosh (x / 2) / (Real.cosh x + Real.cos a)	E
+thm	integral_hh	[]	∀ (r S : ℝ),  HasSum (fun (j : ℕ) => r ^ 2 / ((↑j + 1 / 2) * ((↑j + 1 / 2) ^ 2 + r ^ 2))) S →   ∫ (p : ℝ) in 0..Real.pi, hh r p = Real.cosh (Real.pi * r) * S	L
+thm	dirichlet_sin	[]	∀ (p : ℝ) (M : ℕ), Real.sin p * ∑ j ∈ Finset.range M, Real.sin (↑(2 * j + 1) * p) = Real.sin (↑M * p) ^ 2	E
+def	logis	[]	ℝ → ℝ	E
+thm	ellipticKernel_eq	[]	∀ (n : ℕ) (r : ℝ),  1 ≤ n →   ellipticKernel n r =    1 / (2 * ↑n) * ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) -     (1 / ↑n *       ∑ k ∈ Finset.Ioo 0 n,        Real.sinh (r * (Real.pi * ↑k / ↑n)) * Real.sinh (r * (Real.pi - Real.pi * ↑k / ↑n)) /         Real.sin (Real.pi * ↑k / ↑n)) /      Real.cosh (Real.pi * r)	L
+thm	csc_sum_eq	[]	∀ (n : ℕ),  ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) =   ∑ k ∈ Finset.Ioo 0 n, Real.cos (Real.pi * ↑k / (2 * ↑n)) / Real.sin (Real.pi * ↑k / (2 * ↑n))	E
+thm	phiA_continuousOn	[]	ContinuousOn phiA (Set.Icc 0 1)	L
+thm	hasDerivAt_logis	[]	∀ (r : ℝ), HasDerivAt logis (2 * Real.pi * (logis r * (1 - logis r))) r	L
+def	hh	[]	ℝ → ℝ → ℝ	E
+thm	logis_image	[]	logis '' Set.univ = Set.Ioo 0 1	L
+def	ellipticKernel	[]	ℕ → ℝ → ℝ	E
+thm	cos_half_prod	[]	∀ (a x : ℝ),  Complex.cos ((↑a + ↑x * Complex.I) / 2) * Complex.cos ((↑a - ↑x * Complex.I) / 2) = ↑((Real.cosh x + Real.cos a) / 2)	E
+thm	cpow_logis	[]	∀ (s : ℂ) (r : ℝ),  ↑(logis r) ^ (s - 1) * (1 - ↑(logis r)) ^ (-s) * ↑(logis r * (1 - logis r)) =   Complex.exp ((2 * s - 1) * ↑Real.pi * ↑r) / (2 * ↑(Real.cosh (Real.pi * r)))	L
+thm	cot_sub_inv_bound	[]	∀ {x : ℝ}, 0 < x → x ≤ 1 → |Real.cos x / Real.sin x - 1 / x| ≤ 2 * x / 3	E
+thm	E_eq	[]	∀ (r p : ℝ),  Real.sinh (r * p) * Real.sinh (r * (Real.pi - p)) = (Real.cosh (Real.pi * r) - Real.cosh (r * (Real.pi - 2 * p))) / 2	E
+thm	Hq_mul_sin	[]	∀ (r : ℝ) {q : ℝ}, 0 ≤ q → q ≤ Real.pi / 2 → Hq r q * Real.sin q = Real.sinh (r * q) * Real.sinh (r * (Real.pi - q))	L
+thm	bn_limit	[]	∀ (r : ℝ),  Filter.Tendsto   (fun (n : ℕ) =>    1 / ↑n *     ∑ k ∈ Finset.Ioo 0 n,      Real.sinh (r * (Real.pi * ↑k / ↑n)) * Real.sinh (r * (Real.pi - Real.pi * ↑k / ↑n)) /       Real.sin (Real.pi * ↑k / ↑n))   Filter.atTop (nhds (1 / Real.pi * ∫ (p : ℝ) in 0..Real.pi, hh r p))	L
+thm	integral_hh_sin_sq	[]	∀ (r : ℝ) (M : ℕ),  ∫ (p : ℝ) in 0..Real.pi, hh r p * Real.sin (↑M * p) ^ 2 =   ∑ j ∈ Finset.range M, 4 * r ^ 2 * Real.cosh (Real.pi * r) / (↑(2 * j + 1) * (↑(2 * j + 1) ^ 2 + 4 * r ^ 2))	L
+thm	ellipticKernel_imageSum_sinh	[]	∀ (n : ℕ) (x : ℝ),  ∫ (r : ℝ), ellipticKernel n r * Real.cos (x * r) =   1 / ↑n *    ∑ k ∈ Finset.Ioo 0 n,     Real.cosh (x / 2) / (2 * ‖Complex.sinh ((↑x + ↑(2 * Real.pi * ↑k / ↑n) * Complex.I) / 2)‖ ^ 2)	L
+thm	ellipticKernel_limit	[]	∀ (r : ℝ),  Filter.Tendsto (fun (n : ℕ) => ellipticKernel n r - Real.log ↑n / Real.pi) Filter.atTop   (nhds (-((1 / 2 + ↑r * Complex.I).digamma.re + Real.log (2 * Real.pi)) / Real.pi))	L
+def	Hq	[]	ℝ → ℝ → ℝ	E
+def	phiA	[]	ℝ → ℝ	E
+thm	hh_continuousOn	[]	∀ (r : ℝ), ContinuousOn (hh r) (Set.Icc 0 Real.pi)	L
+thm	cosh_sub_cos_eq	[]	∀ (x φ : ℝ), Real.cosh x - Real.cos φ = 2 * ‖Complex.sinh ((↑x + ↑φ * Complex.I) / 2)‖ ^ 2	E
+thm	riemann_lebesgue_cos	[]	∀ {h : ℝ → ℝ},  ContinuousOn h (Set.Icc 0 Real.pi) →   Filter.Tendsto (fun (M : ℕ) => ∫ (p : ℝ) in 0..Real.pi, h p * Real.cos (2 * ↑M * p)) Filter.atTop (nhds 0)	E
+thm	cot_sum_zero	[]	∀ (n : ℕ), ∑ k ∈ Finset.Ioo 0 n, Real.cos (Real.pi * ↑k / ↑n) / Real.sin (Real.pi * ↑k / ↑n) = 0	E
+thm	ellipticKernel_imageSum	[]	∀ (n : ℕ) (x : ℝ),  MeasureTheory.Integrable (fun (r : ℝ) => ellipticKernel n r * Real.cos (x * r)) MeasureTheory.MeasureSpace.volume ∧   ∫ (r : ℝ), ellipticKernel n r * Real.cos (x * r) =    1 / ↑n * ∑ k ∈ Finset.Ioo 0 n, Real.cosh (x / 2) / (Real.cosh x - Real.cos (2 * Real.pi * ↑k / ↑n))	L
+thm	re_inv_ofReal_add	[]	∀ (a r : ℝ), (1 / (↑a + ↑r * Complex.I)).re = a / (a ^ 2 + r ^ 2)	E
+thm	logis_pos	[]	∀ (r : ℝ), 0 < logis r	L
+thm	sum_Ioo_eq_range	[]	∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),  1 ≤ n → ∑ k ∈ Finset.Ioo 0 n, f k = ∑ i ∈ Finset.range (n - 1), f (i + 1)	E
+thm	logis_strictMono	[]	StrictMono logis	L
+thm	cos_half_plus	[]	∀ (a x : ℝ),  Complex.cos ((↑a + ↑x * Complex.I) / 2) =   ↑(Real.cos (a / 2) * Real.cosh (x / 2)) - ↑(Real.sin (a / 2) * Real.sinh (x / 2)) * Complex.I	E
+thm	sinc_pos_of_mem	[]	∀ {q : ℝ}, 0 ≤ q → q ≤ Real.pi / 2 → 0 < Real.sinc q	E
+thm	dslope_sinh_mul	[]	∀ (x : ℝ), dslope Real.sinh 0 x * x = Real.sinh x	E
+thm	digamma_re_series	[]	∀ (r : ℝ),  HasSum (fun (j : ℕ) => r ^ 2 / ((↑j + 1 / 2) * ((↑j + 1 / 2) ^ 2 + r ^ 2)))   ((1 / 2 + ↑r * Complex.I).digamma.re + 2 * Real.log 2 + Real.eulerMascheroniConstant)	E
+thm	integral_E_sin_odd	[]	∀ (r : ℝ) (n : ℕ),  Odd n →   ∫ (p : ℝ) in 0..Real.pi, Real.sinh (r * p) * Real.sinh (r * (Real.pi - p)) * Real.sin (↑n * p) =    4 * r ^ 2 * Real.cosh (Real.pi * r) / (↑n * (↑n ^ 2 + 4 * r ^ 2))	E
+thm	sech_fourier	[]	∀ (ω : ℂ),  |ω.re| < Real.pi →   MeasureTheory.Integrable (fun (r : ℝ) => Complex.exp (ω * ↑r) / ↑(Real.cosh (Real.pi * r)))     MeasureTheory.MeasureSpace.volume ∧    ∫ (r : ℝ), Complex.exp (ω * ↑r) / ↑(Real.cosh (Real.pi * r)) = 1 / Complex.cos (ω / 2)	E
+thm	cos_half_sum	[]	∀ (a x : ℝ),  Complex.cos ((↑a + ↑x * Complex.I) / 2) + Complex.cos ((↑a - ↑x * Complex.I) / 2) =   ↑(2 * Real.cos (a / 2) * Real.cosh (x / 2))	E
+thm	integrable_of_ofReal	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable (fun (r : ℝ) => ↑(h r)) MeasureTheory.MeasureSpace.volume →   MeasureTheory.Integrable h MeasureTheory.MeasureSpace.volume	E
+thm	bn_eq	[]	∀ (r : ℝ) (n : ℕ),  1 ≤ n →   1 / ↑n *     ∑ k ∈ Finset.Ioo 0 n,      Real.sinh (r * (Real.pi * ↑k / ↑n)) * Real.sinh (r * (Real.pi - Real.pi * ↑k / ↑n)) /       Real.sin (Real.pi * ↑k / ↑n) =    1 / ↑n * ∑ k ∈ Finset.range n, hh r (Real.pi * ((↑k + 1) / ↑n)) - 1 / ↑n * hh r Real.pi	L
+thm	sin_sq_sub_sin_sq'	[]	∀ (A B : ℝ), Real.sin A ^ 2 - Real.sin B ^ 2 = Real.sin (A + B) * Real.sin (A - B)	E
+thm	integral_phiA	[]	∫ (u : ℝ) in 0..1, phiA u = 2 / Real.pi * Real.log (2 / Real.pi)	L
+thm	one_sub_logis	[]	∀ (r : ℝ), 1 - logis r = Real.exp (-(2 * Real.pi * r)) * logis r	L
+thm	riemann_sum_tendsto	[]	∀ {φ : ℝ → ℝ},  ContinuousOn φ (Set.Icc 0 1) →   Filter.Tendsto (fun (n : ℕ) => 1 / ↑n * ∑ k ∈ Finset.range n, φ ((↑k + 1) / ↑n)) Filter.atTop    (nhds (∫ (x : ℝ) in 0..1, φ x))	E
+thm	hh_mul_sin	[]	∀ (r : ℝ) {p : ℝ}, 0 ≤ p → p ≤ Real.pi → hh r p * Real.sin p = Real.sinh (r * p) * Real.sinh (r * (Real.pi - p))	L
+thm	logis_lt_one	[]	∀ (r : ℝ), logis r < 1	L
+thm	csc_sum_split	[]	∀ (n : ℕ),  1 ≤ n →   ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) =    2 * ↑n / Real.pi * (↑(harmonic n) - 1 / ↑n) + ↑n * (1 / ↑n * ∑ k ∈ Finset.range n, phiA ((↑k + 1) / ↑n)) +     2 / Real.pi	L

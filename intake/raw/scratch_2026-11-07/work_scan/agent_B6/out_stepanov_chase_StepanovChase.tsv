@@ -1,0 +1,6 @@
+thm	RH.Plans.StepanovChase.product_formula_step	[]	∀ {M N : ℤ}, M ∣ N → |N| < M → N = 0
+thm	RH.Plans.StepanovChase.adams_collapse_mod_p	[]	∀ (p n b : ℕ) [hp : Fact (Nat.Prime p)],  0 < b → b < p ^ n → Polynomial.map (Int.castRingHom (ZMod p)) ((Polynomial.hasseDeriv b) (Polynomial.X ^ p ^ n)) = 0
+thm	RH.Plans.StepanovChase.adams_comp	[]	∀ (m n : ℕ) (f : Polynomial ℤ), (Polynomial.expand ℤ m) ((Polynomial.expand ℤ n) f) = (Polynomial.expand ℤ (m * n)) f
+thm	RH.Plans.StepanovChase.adams_comm	[]	∀ (m n : ℕ) (f : Polynomial ℤ),  (Polynomial.expand ℤ m) ((Polynomial.expand ℤ n) f) = (Polynomial.expand ℤ n) ((Polynomial.expand ℤ m) f)
+thm	RH.Plans.StepanovChase.adams_lifts_frobenius	[]	∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (f : Polynomial ℤ),  Polynomial.map (Int.castRingHom (ZMod p)) ((Polynomial.expand ℤ p) f) =   Polynomial.map (Int.castRingHom (ZMod p)) f ^ p
+thm	RH.Plans.StepanovChase.hasseDeriv_X_pow_ne_zero_charZero	[]	∀ {F : Type u_1} [inst : Field F] [CharZero F] {q b : ℕ}, b ≤ q → (Polynomial.hasseDeriv b) (Polynomial.X ^ q) ≠ 0

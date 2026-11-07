@@ -1,0 +1,26 @@
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_digamma	[]	∀ {s : ℂ},  1 ≤ s.re →   s ≠ 1 →    logDeriv RH.Plans.TriangleGeometric.Scattering.Lam s =     -(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (s / 2).digamma + logDeriv riemannZeta s	L
+thm	RH.Plans.TriangleGeometric.Scattering.ne_zero_one_add	[]	∀ {r : ℝ}, r ≠ 0 → 1 + 2 * ↑r * Complex.I ≠ 0	E
+thm	RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half	[]	∀ {r : ℝ},  r ≠ 0 →   (logDeriv RH.Plans.TriangleGeometric.Scattering.phi (1 / 2 + ↑r * Complex.I)).re =    -4 * (logDeriv RH.Plans.TriangleGeometric.Scattering.Lam (1 + 2 * ↑r * Complex.I)).re	L
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_conj	[]	∀ {s : ℂ},  0 < s.re →   s ≠ 1 →    logDeriv RH.Plans.TriangleGeometric.Scattering.Lam ((starRingEnd ℂ) s) =     (starRingEnd ℂ) (logDeriv RH.Plans.TriangleGeometric.Scattering.Lam s)	L
+thm	RH.Plans.TriangleGeometric.Scattering.ne_one_one_add	[]	∀ {r : ℝ}, r ≠ 0 → 1 + 2 * ↑r * Complex.I ≠ 1	E
+def	RH.Plans.TriangleGeometric.Scattering.phi	[]	ℂ → ℂ	E
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_eq	[]	∀ {s : ℂ},  1 ≤ s.re →   s ≠ 1 → logDeriv RH.Plans.TriangleGeometric.Scattering.Lam s = logDeriv Complex.Gammaℝ s + logDeriv riemannZeta s	L
+thm	RH.Plans.TriangleGeometric.Scattering.re_one_sub	[]	∀ (r : ℝ), (1 - 2 * ↑r * Complex.I).re = 1	E
+thm	RH.Plans.TriangleGeometric.Scattering.ne_one_two_mul	[]	∀ {r : ℝ}, r ≠ 0 → 2 * ↑r * Complex.I ≠ 1	E
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_Gammaℝ	[]	∀ {s : ℂ}, 0 < s.re → logDeriv Complex.Gammaℝ s = -(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (s / 2).digamma	E
+thm	RH.Plans.TriangleGeometric.Scattering.Lam_eq_mul	[]	∀ {s : ℂ}, 0 < s.re → RH.Plans.TriangleGeometric.Scattering.Lam s = s.Gammaℝ * riemannZeta s	L
+thm	RH.Plans.TriangleGeometric.Scattering.Lam_ne_zero	[]	∀ {s : ℂ}, 1 ≤ s.re → RH.Plans.TriangleGeometric.Scattering.Lam s ≠ 0	L
+thm	RH.Plans.TriangleGeometric.Scattering.ne_one_one_sub	[]	∀ {r : ℝ}, r ≠ 0 → 1 - 2 * ↑r * Complex.I ≠ 1	E
+thm	RH.Plans.TriangleGeometric.Scattering.ne_zero_one_sub	[]	∀ {r : ℝ}, r ≠ 0 → 1 - 2 * ↑r * Complex.I ≠ 0	E
+thm	RH.Plans.TriangleGeometric.Scattering.differentiableAt_Lam	[]	∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → DifferentiableAt ℂ RH.Plans.TriangleGeometric.Scattering.Lam s	L
+thm	RH.Plans.TriangleGeometric.Scattering.differentiableAt_Gammaℝ	[]	∀ {s : ℂ}, 0 < s.re → DifferentiableAt ℂ Complex.Gammaℝ s	E
+thm	RH.Plans.TriangleGeometric.Scattering.Lam_one_sub	[]	∀ (s : ℂ), RH.Plans.TriangleGeometric.Scattering.Lam (1 - s) = RH.Plans.TriangleGeometric.Scattering.Lam s	L
+thm	RH.Plans.TriangleGeometric.Scattering.Lam_conj	[]	∀ {s : ℂ},  0 < s.re →   RH.Plans.TriangleGeometric.Scattering.Lam ((starRingEnd ℂ) s) =    (starRingEnd ℂ) (RH.Plans.TriangleGeometric.Scattering.Lam s)	L
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half	[]	∀ {r : ℝ},  r ≠ 0 →   logDeriv RH.Plans.TriangleGeometric.Scattering.phi (1 / 2 + ↑r * Complex.I) =    -2 *     (logDeriv RH.Plans.TriangleGeometric.Scattering.Lam (1 - 2 * ↑r * Complex.I) +      logDeriv RH.Plans.TriangleGeometric.Scattering.Lam (1 + 2 * ↑r * Complex.I))	L
+thm	RH.Plans.TriangleGeometric.Scattering.cont_density_split	[]	∀ {r : ℝ},  r ≠ 0 →   -(1 / (4 * Real.pi)) * (logDeriv RH.Plans.TriangleGeometric.Scattering.phi (1 / 2 + ↑r * Complex.I)).re =    1 / (2 * Real.pi) * ((1 / 2 + ↑r * Complex.I).digamma.re - Real.log Real.pi) +     1 / Real.pi * (logDeriv riemannZeta (1 + 2 * ↑r * Complex.I)).re	L
+thm	RH.Plans.TriangleGeometric.Scattering.re_one_add	[]	∀ (r : ℝ), (1 + 2 * ↑r * Complex.I).re = 1	E
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_one_sub	[]	∀ {s : ℂ},  s ≠ 0 →   s ≠ 1 →    logDeriv RH.Plans.TriangleGeometric.Scattering.Lam (1 - s) = -logDeriv RH.Plans.TriangleGeometric.Scattering.Lam s	L
+thm	RH.Plans.TriangleGeometric.Scattering.ne_zero_two_mul	[]	∀ {r : ℝ}, r ≠ 0 → 2 * ↑r * Complex.I ≠ 0	E
+thm	RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half_split	[]	∀ {r : ℝ},  r ≠ 0 →   (logDeriv RH.Plans.TriangleGeometric.Scattering.phi (1 / 2 + ↑r * Complex.I)).re =    2 * Real.log Real.pi - 2 * (1 / 2 + ↑r * Complex.I).digamma.re -     4 * (logDeriv riemannZeta (1 + 2 * ↑r * Complex.I)).re	L
+def	RH.Plans.TriangleGeometric.Scattering.Lam	[]	ℂ → ℂ	E
+thm	RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half_eq_re	[]	∀ {r : ℝ},  r ≠ 0 →   logDeriv RH.Plans.TriangleGeometric.Scattering.phi (1 / 2 + ↑r * Complex.I) =    -4 * ↑(logDeriv RH.Plans.TriangleGeometric.Scattering.Lam (1 + 2 * ↑r * Complex.I)).re	L

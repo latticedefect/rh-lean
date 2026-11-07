@@ -1,0 +1,7 @@
+import Scan.plans_2026_11_05.line_count.Wire
+#print axioms RH.LineCount.riemannHypothesis_iff_count
+#print axioms RH.LineCount.riemannHypothesis_iff_poisson
+#print axioms RH.Wire.riemannHypothesis_of_weil_eq_onLine
+#print axioms rh_iff_re_logDeriv_xi_nonneg
+#print axioms riemannHypothesis_of_all_rungs
+#print axioms riemannHypothesis_of_collapseRung_two

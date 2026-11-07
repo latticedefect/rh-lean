@@ -1,0 +1,36 @@
+thm	RH.Plans.RHCurves.gen_SL2_5	[]	Subgroup.closure {RH.Plans.RHCurves.S 5, RH.Plans.RHCurves.T 5} = ⊤
+thm	RH.Plans.RHCurves.bolza_gen	[]	Subgroup.closure {RH.Plans.RHCurves.sB, RH.Plans.RHCurves.tB} = ⊤
+thm	RH.Plans.RHCurves.riemann_hurwitz	[]	60 * (1 - 1 / 2 - 1 / 3 - 1 / 5) = 2 * 0 - 2 ∧  168 * (1 - 1 / 2 - 1 / 3 - 1 / 7) = 2 * 3 - 2 ∧ 48 * (1 - 1 / 2 - 1 / 3 - 1 / 8) = 2 * 2 - 2
+thm	RH.Plans.RHCurves.card_SL2_7	[]	Nat.card (RH.Plans.RHCurves.SL2 7) = 336
+thm	RH.Plans.RHCurves.bolza_tri	[]	RH.Plans.RHCurves.sB ^ 2 = 1 ∧  (RH.Plans.RHCurves.sB * RH.Plans.RHCurves.tB) ^ 3 = 1 ∧   RH.Plans.RHCurves.tB ^ 8 = 1 ∧ ∀ m < 8, 0 < m → RH.Plans.RHCurves.tB ^ m ≠ 1
+thm	RH.Plans.RHCurves.iter_subset_closure	[]	∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] (a b : G) (k : ℕ),  (∀ x ∈ ((RH.Plans.RHCurves.step a b)^[k] ({1}, {1})).1, x ∈ Subgroup.closure {a, b}) ∧   ∀ x ∈ ((RH.Plans.RHCurves.step a b)^[k] ({1}, {1})).2, x ∈ Subgroup.closure {a, b}
+thm	RH.Plans.RHCurves.gen_SL2_8	[]	Subgroup.closure {RH.Plans.RHCurves.S 8, RH.Plans.RHCurves.T 8} = ⊤
+thm	RH.Plans.RHCurves.card_PSL2_5	[]	Nat.card (RH.Plans.RHCurves.PSL2 5) = 60
+thm	RH.Plans.RHCurves.card_SL2_5	[]	Nat.card (RH.Plans.RHCurves.SL2 5) = 120
+thm	RH.Plans.RHCurves.psl_mk_eq_one	[]	∀ {n : ℕ} (x : RH.Plans.RHCurves.SL2 n), ↑x = 1 ↔ ∀ (g : RH.Plans.RHCurves.SL2 n), g * x = x * g
+def	RH.Plans.RHCurves.SL2	[]	ℕ → Type
+thm	RH.Plans.RHCurves.psl_tri	[]	∀ (n : ℕ) [NeZero n],  (∀ (g : RH.Plans.RHCurves.SL2 n), g * RH.Plans.RHCurves.S n ^ 2 = RH.Plans.RHCurves.S n ^ 2 * g) →   (∀ (g : RH.Plans.RHCurves.SL2 n),     g * (RH.Plans.RHCurves.S n * RH.Plans.RHCurves.T n) ^ 3 =      (RH.Plans.RHCurves.S n * RH.Plans.RHCurves.T n) ^ 3 * g) →    (∀ (g : RH.Plans.RHCurves.SL2 n), g * RH.Plans.RHCurves.T n ^ n = RH.Plans.RHCurves.T n ^ n * g) →     (∀ m < n,       0 < m → ¬∀ (g : RH.Plans.RHCurves.SL2 n), g * RH.Plans.RHCurves.T n ^ m = RH.Plans.RHCurves.T n ^ m * g) →      ↑(RH.Plans.RHCurves.S n) ^ 2 = 1 ∧       (↑(RH.Plans.RHCurves.S n) * ↑(RH.Plans.RHCurves.T n)) ^ 3 = 1 ∧ orderOf ↑(RH.Plans.RHCurves.T n) = n
+def	RH.Plans.RHCurves.tB	[]	RH.Plans.RHCurves.GL23
+thm	RH.Plans.RHCurves.card_GL23	[]	Nat.card RH.Plans.RHCurves.GL23 = 48
+thm	RH.Plans.RHCurves.gen_PSL2_5	[]	Subgroup.closure {↑(RH.Plans.RHCurves.S 5), ↑(RH.Plans.RHCurves.T 5)} = ⊤
+thm	RH.Plans.RHCurves.gen_PSL2	[]	∀ (n : ℕ),  Subgroup.closure {RH.Plans.RHCurves.S n, RH.Plans.RHCurves.T n} = ⊤ →   Subgroup.closure {↑(RH.Plans.RHCurves.S n), ↑(RH.Plans.RHCurves.T n)} = ⊤
+thm	RH.Plans.RHCurves.gen_PSL2_7	[]	Subgroup.closure {↑(RH.Plans.RHCurves.S 7), ↑(RH.Plans.RHCurves.T 7)} = ⊤
+def	RH.Plans.RHCurves.TriRel	[]	ℕ → Prop
+thm	RH.Plans.RHCurves.gen_SL2_7	[]	Subgroup.closure {RH.Plans.RHCurves.S 7, RH.Plans.RHCurves.T 7} = ⊤
+thm	RH.Plans.RHCurves.card_SL2_8	[]	Nat.card (RH.Plans.RHCurves.SL2 8) = 384
+thm	RH.Plans.RHCurves.closure_eq_top_of_iter	[]	∀ {G : Type u_1} [inst : Group G] [inst_1 : DecidableEq G] [inst_2 : Fintype G] (a b : G) (k : ℕ),  ((RH.Plans.RHCurves.step a b)^[k] ({1}, {1})).1 = Finset.univ → Subgroup.closure {a, b} = ⊤
+def	RH.Plans.RHCurves.step	[]	{G : Type u_1} → [Group G] → [DecidableEq G] → G → G → Finset G × Finset G → Finset G × Finset G
+def	RH.Plans.RHCurves.S	[]	(n : ℕ) → RH.Plans.RHCurves.SL2 n
+thm	RH.Plans.RHCurves.psl5_tri	[]	↑(RH.Plans.RHCurves.S 5) ^ 2 = 1 ∧  (↑(RH.Plans.RHCurves.S 5) * ↑(RH.Plans.RHCurves.T 5)) ^ 3 = 1 ∧ orderOf ↑(RH.Plans.RHCurves.T 5) = 5
+def	RH.Plans.RHCurves.instDecidableTriRelOfNeZeroNat	[]	(n : ℕ) → [NeZero n] → Decidable (RH.Plans.RHCurves.TriRel n)
+thm	RH.Plans.RHCurves.triRel_8	[]	RH.Plans.RHCurves.TriRel 8
+def	RH.Plans.RHCurves.PSL2	[]	ℕ → Type
+thm	RH.Plans.RHCurves.card_center_7	[]	Nat.card ↥(Subgroup.center (RH.Plans.RHCurves.SL2 7)) = 2
+thm	RH.Plans.RHCurves.psl7_tri	[]	↑(RH.Plans.RHCurves.S 7) ^ 2 = 1 ∧  (↑(RH.Plans.RHCurves.S 7) * ↑(RH.Plans.RHCurves.T 7)) ^ 3 = 1 ∧ orderOf ↑(RH.Plans.RHCurves.T 7) = 7
+def	RH.Plans.RHCurves.sB	[]	RH.Plans.RHCurves.GL23
+def	RH.Plans.RHCurves.GL23	[]	Type
+thm	RH.Plans.RHCurves.triRel_5	[]	RH.Plans.RHCurves.TriRel 5
+def	RH.Plans.RHCurves.T	[]	(n : ℕ) → RH.Plans.RHCurves.SL2 n
+thm	RH.Plans.RHCurves.card_center_5	[]	Nat.card ↥(Subgroup.center (RH.Plans.RHCurves.SL2 5)) = 2
+thm	RH.Plans.RHCurves.card_PSL2_7	[]	Nat.card (RH.Plans.RHCurves.PSL2 7) = 168
+thm	RH.Plans.RHCurves.triRel_7	[]	RH.Plans.RHCurves.TriRel 7

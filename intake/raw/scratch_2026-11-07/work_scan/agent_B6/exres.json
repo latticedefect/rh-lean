@@ -1,0 +1,1686 @@
+{
+"RH.AttackCurves.weil_rh_of_hodge": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.ihara_closure_of_trace_bound": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.autocorr_vanishes": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.eis_multiplier": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HMul \u211d \u211d \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.weilForm_zero": [
+"found",
+[
+"Try this:\n  [apply] exact fun x => RH.HodgeRealisation.weilForm_zero x"
+],
+[]
+],
+"RH.Plans.Companion.integrable_mul_shift": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.cosTransform_smul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.autocorr_smul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.isWindow_hasCompactSupport": [
+"found",
+[
+"Try this:\n  [apply] exact fun {x} {g} a => P2MW.S_RH_Thesis_Base_window_hasCompactSupport.solution a"
+],
+[]
+],
+"RH.FoldOrbits.zeta_ne_zero_of_rh": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.FoldOrbits.eis_dirichlet": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.differentiableAt_Gamma\u211d": [
+"found",
+[
+"Try this:\n  [apply] exact fun {s} a => P2MW.S_Zeta23_WeilEF_differentiableAt_GammaR.solution a"
+],
+[]
+],
+"RH.Plans.Horn.prime_sum_squares": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.ne_one_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.re_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.logDeriv_Gamma\u211d": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Wick.cosh_pole": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Cusp.edge_iff": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Shed.sealed_shed_no_odd": [
+"found",
+[
+"Try this:\n  [apply] exact fun {p} B {v} a {u} a_1 => RH.BrandtTower.odd_vanishes_at_fixed_vendored B a a_1"
+],
+[]
+],
+"RH.Plans.HornWick.Shed.sealed_photon_odd": [
+"found",
+[
+"Try this:\n  [apply] exact fun {p} B {u} a => RH.BrandtTower.photon_ip_odd_vendored B a"
+],
+[]
+],
+"RH.LadderRing.qExpansion_discriminant_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.LadderRing.levelOne_generated_aux": [
+"err",
+[],
+[
+"typeclass instance problem is stuck\n  Algebra (?m.42 n k) \u211d\n\nNote: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metavari"
+]
+],
+"RH.Plans.RHCurves.nonres_13": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.RHCurves.nonres_5": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestF.primeCos_eq_dirichletKernel": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestB.orbitGram_of_kernel": [
+"err",
+[],
+[
+"Invalid field `card`: The environment does not contain `Function.card`, so it is not possible to project the field `card` from an expression\n  {i | hQ.eigenvalues i < 0}\nof type `Fin m \u2192 Prop`",
+"failed to synthesize instance of type class\n  HPow \u2115 (Fin m) \u2115\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"failed to synthesize instance of type class\n  HPow \u2115 (Fin m) \u2115\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"TestC.hq_decomp": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestF.combEnergy_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestH.pfp_of_specZ": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.\u039b_ne_zero_of_one_le_re": [
+"found",
+[
+"Try this:\n  [apply] exact fun {s} a =>\n    P2MW.S_Zeta23_WeilEF_completedZeta_ne_zero_on_horizontals.Zeta23.RvM.completedRiemannZeta_ne_zero_of_one_le_re a"
+],
+[]
+],
+"RH.Paths.Scattering.casimir_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.cpow_succ_sq_neg": [
+"err",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u2115 \u2102 (?m.39 s k)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"invalid coercion notation, expected type is not known",
+"failed to synthesize instance of type class\n  HPow \u2115 \u2102 \u2115\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Paths.Scattering.integral_inv_sq_add_sq_cpow": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u211d \u2102 \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.archimedean_floor": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HAdd \u211d \u211d \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.hasSum_zeta_succ": [
+"err",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u2115 \u2102 (?m.39 k)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Paths.Scattering.casimir_half": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.\u039b_ne_zero_of_re_nonpos": [
+"found",
+[
+"Try this:\n  [apply] exact fun {s} a =>\n    P2MW.S_Zeta23_WeilEF_rectangle_identity.Zeta23.RvM.completedRiemannZeta_ne_zero_of_re_nonpos a"
+],
+[]
+],
+"RH.Plans.SheetSwap.GD.sub_beta_ne": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.D_pos": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.brandt167_gold2": [
+"found",
+[
+"Try this:\n  [apply] exact List.ofFn_inj.mp rfl"
+],
+[]
+],
+"RH.Plans.SheetSwap.sqrt5_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.cos_four_pi_div_five_phi": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.sl2_CH": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.cos_two_pi_div_five": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.sl2_order5_aux": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.SheetSwap.brandt167_gold1": [
+"found",
+[
+"Try this:\n  [apply] exact List.ofFn_inj.mp rfl"
+],
+[]
+],
+"RH.Plans.SheetSwap.GD.cos_two_pi_div_five_phi": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.StepanovChase.adams_collapse_mod_p": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.StepanovChase.adams_lifts_frobenius": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.riemann_lebesgue_cos": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.sinc_pos_of_mem": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.icosahedral_euler": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.sum_Ioo_eq_range": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.continuous_dslope_sinh": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.differentiableAt_Gamma\u211d": [
+"found",
+[
+"Try this:\n  [apply] exact fun {s} a => P2MW.S_Zeta23_WeilEF_differentiableAt_GammaR.solution a"
+],
+[]
+],
+"RH.Plans.TriangleFamily.Scattering.ne_one_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.sin_sq_sub_sin_sq'": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.re_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.defect_term_le": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.ne_zero_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.ne_zero_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.re_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.ne_one_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.re_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.sum_Ioo_eq_range": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.csc_mean_limit": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.TriangleGeometric.defect_summand": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.E_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.cot_sub_inv_bound": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.sinc_pos_of_mem": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.min_le_half_pi_sin": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.csc_sum_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"continuous_dslope_sinh": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"csc_sum_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"E_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"cot_sum_zero": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"cos_half_plus": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"digamma_re_series": [
+"err",
+[],
+[
+"(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may "
+]
+],
+"cos_half_sum": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"riemann_sum_tendsto": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.AttackCurves.closed_iff_trace_bound": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.re_div_one_sub_gt": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.trace_bound_of_closed": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.primeComb_smul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.isWindow_smul": [
+"found",
+[
+"Try this:\n  [apply] exact fun c {y} {g} a => RH.HodgeRealisation.isWindow_smul c a"
+],
+[]
+],
+"RH.Plans.Companion.sqrt_pow_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.comb_aux": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.integral_mul_shift_neg": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.isWindow_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.FoldOrbits.zeta_ne_zero_of_re_nonpos": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.FoldOrbits.discriminant_funcEq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.ne_zero_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.ne_zero_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.vonMangoldt_sq_weight": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.ne_one_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Arch.digamma_conj": [
+"found",
+[
+"Try this:\n  [apply] exact fun z => P2MW.S_ConnesGreen_gammaBracket_le_of_abs_le.digamma_conj z"
+],
+[]
+],
+"RH.Plans.HornWick.Ladder.golden_s": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Arch.digamma_reflect": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Ladder.golden_factor": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Arch.digamma_dup": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.LadderRing.levelOne_generated": [
+"err",
+[],
+[
+"typeclass instance problem is stuck\n  Algebra (?m.29 k) \u211d\n\nNote: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metavariab"
+]
+],
+"RH.Plans.RHCurves.nonres_3": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.RHCurves.nonres_11": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestC.nrd_eq_normSq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestA.rh_of_eichlerGram_even": [
+"found",
+[
+"Try this:\n  [apply] exact fun {p} B a ve a_1 => P2MW.S_RH_riemann_hypothesis.solution"
+],
+[]
+],
+"TestD.heckeW_photonFree": [
+"found",
+[
+"Try this:\n  [apply] exact fun {x} {g} p a a_1 a_2 => RH.NaturalHodge.poleMoment_heckeW_eq_zero p a a_1 a_2"
+],
+[]
+],
+"TestA.hpf_of_hGe": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestE.hmat_of_widenCore": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.casimir_im'": [
+"found",
+[
+"Try this:\n  [apply] exact fun s => RH.Thesis.GraphCasimir.casimir_im_eq s"
+],
+[]
+],
+"RH.Paths.Scattering.deriv_ofReal_cpow_eventually": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u211d \u2102 \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.zeta_zero_strip": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.hasSum_row_unfold": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Paths.Scattering.integrable_inv_sq_add_sq_cpow": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u211d \u2102 ?m.39\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.\u039b_two_mul_eventually_ne": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.rh_iff_zeta_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.zeta_eq_zero_iff_\u039b": [
+"found",
+[
+"Try this:\n  [apply] exact fun {s} a =>\n    Iff.symm\n      (P2MW.S_Zeta23_WeilEF_completedZeta_ne_zero_on_horizontals.Zeta23.RvM.completedRiemannZeta_eq_zero_iff_of_re_pos\n        a)"
+],
+[]
+],
+"RH.Plans.SheetSwap.sl2_pow_five": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.instFactForallNeRatHPowOfNatHAddHMul_scan": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.W_gold2": [
+"found",
+[
+"Try this:\n  [apply] exact List.ofFn_inj.mp rfl"
+],
+[]
+],
+"RH.Plans.SheetSwap.W_comm_B": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.SheetSwap.GD.harmonic_golden_pair": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.SheetSwap.W_gold1": [
+"found",
+[
+"Try this:\n  [apply] exact List.ofFn_inj.mp rfl"
+],
+[]
+],
+"RH.Plans.SheetSwap.lin_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.phi_inv_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.brandt167_eq": [
+"found",
+[
+"Try this:\n  [apply] exact Matrix.ext fun i => congrFun rfl"
+],
+[]
+],
+"RH.Plans.SheetSwap.no_sqrt5": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.StepanovChase.adams_comp": [
+"found",
+[
+"Try this:\n  [apply] exact fun m n f => Polynomial.expand_expand m n f"
+],
+[]
+],
+"RH.Plans.StepanovChase.hasseDeriv_X_pow_ne_zero_charZero": [
+"err",
+[],
+[
+"typeclass instance problem is stuck\n  Semiring ?m.16\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Semiring` contains metavariables. This argument m"
+]
+],
+"RH.Plans.TriangleFamily.min_le_half_pi_sin": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.dslope_sinh_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.bring_euler": [
+"err",
+[],
+[
+"maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+]
+],
+"RH.Plans.TriangleFamily.Scattering.ne_one_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.csc_mean_limit": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.TriangleFamily.defect_summand": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.dirichlet_sin": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.sinh_le_mul_cosh'": [
+"found",
+[
+"Try this:\n  [apply] exact fun {a} a_1 => CohnElkies.sinh_le_mul_cosh a_1"
+],
+[]
+],
+"RH.Plans.TriangleFamily.E_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.cot_sub_inv_bound": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.digamma_re_series": [
+"err",
+[],
+[
+"(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may "
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.ne_zero_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.ne_one_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.ne_zero_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.ne_zero_two_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.sinh_le_mul_cosh'": [
+"found",
+[
+"Try this:\n  [apply] exact fun {a} a_1 => CohnElkies.sinh_le_mul_cosh a_1"
+],
+[]
+],
+"RH.Plans.TriangleGeometric.continuous_dslope_sinh": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.sin_sq_sub_sin_sq'": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.mem_integerComplement_of_im_ne": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.digamma_re_series": [
+"err",
+[],
+[
+"(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may "
+]
+],
+"RH.Plans.TriangleGeometric.dslope_sinh_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.riemann_lebesgue_cos": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"cos_half_minus": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"ellipticKernel_fourier": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"cos_half_prod": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"cosh_sub_cos_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"re_inv_ofReal_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"sinc_pos_of_mem": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"integral_E_sin_odd": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"integrable_of_ofReal": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.power_sum_vanishes_roots_of_unity": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.AttackCurves.rankin_closure": [
+"found",
+[
+"Try this:\n  [apply] exact fun {\u03b9} [Fintype \u03b9] \u03b1 M C a a_1 i =>\n    P2MW.S_AlgebraicCurve_norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq.P2mRHRoots.norm_le_of_norm_sum_pow_le\n      \u03b1 a C a_1 i"
+],
+[]
+],
+"RH.AttackCurves.eis_even_form": [
+"err",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u211d \u2115 \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.Companion.weilForm_smul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.poleMoment_smul": [
+"found",
+[
+"Try this:\n  [apply] exact fun c g => RH.HodgeRealisation.poleMoment_smul c g"
+],
+[]
+],
+"RH.Plans.Companion.poleMoment_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Companion.isWindow_zero": [
+"found",
+[
+"Try this:\n  [apply] exact fun y => RH.HodgeRealisation.isWindow_zero y"
+],
+[]
+],
+"RH.Plans.Companion.isWindow_continuous": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.FoldOrbits.levelOne_funcEq": [
+"err",
+[],
+[
+"typeclass instance problem is stuck\n  (Matrix.SpecialLinearGroup.mapGL \u211d).range.IsArithmetic\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Subgroup."
+]
+],
+"RH.FoldOrbits.term_pow_eq": [
+"err",
+[],
+[
+"(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may "
+]
+],
+"RH.FoldOrbits.levelOne_L_zero_iff": [
+"err",
+[],
+[
+"typeclass instance problem is stuck\n  (Matrix.SpecialLinearGroup.mapGL \u211d).range.IsArithmetic\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Subgroup."
+]
+],
+"RH.Plans.Horn.Scattering.ne_zero_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.re_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.digamma_line_shift": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Horn.Scattering.ne_one_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Arch.re_cot_quarter": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Cusp.photon_hyperbolic": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Cusp.lt_edge_iff": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Arch.re_log_two": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.HornWick.Ladder.quad_of_inverse": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq_graded": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.LadderRing.split_off_discriminant": [
+"err",
+[],
+[
+"typeclass instance problem is stuck\n  Algebra (?m.92 a b k) \u211d\n\nNote: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metava"
+]
+],
+"RH.Plans.RHCurves.nonres_7": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.RHCurves.riemann_hurwitz": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestA.ip_re_nonneg": [
+"found",
+[
+"Try this:\n  [apply] exact fun {p} B v => P2MW.S_RH_BrandtTower_ip_self_re_nonneg.solution B v"
+],
+[]
+],
+"TestG.weil_stepanov_of_hec": [
+"err",
+[],
+[
+"failed to synthesize instance of type class\n  AddGroup \u2115\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"TestE.photonFree_of_leeYang_stages": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"TestD.bridge_B_U_heckeW": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.casimir_resonance_parabola": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.casimir_resonance_on_line": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HAdd \u211d \u211d \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.re_half_of_normSq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.graph_floor_167": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u2115 \u2102 \u211d\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"failed to synthesize instance of type class\n  HPow \u2115 \u2102 \u211d\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.casimir_floor_iff'": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.casimir_parabola_iff": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.casimir_re'": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Paths.Scattering.hasDerivAt_ofReal_cpow'": [
+"fail",
+[],
+[
+"failed to synthesize instance of type class\n  HPow \u211d \u2102 \u2102\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.Screw.lerch_summable": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.SheetSwap.GD.sub_alpha_ne": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.harmonic_denominator": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.sqrt5_sq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.sl2_trace_sq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.phi_eq_sqrt": [
+"found",
+[
+"Try this:\n  [apply] exact (div_eq_div_iff_comm 2 (1 + \u221a5) 2).mp rfl"
+],
+[]
+],
+"RH.Plans.SheetSwap.neg_sqrt5_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.sqrt5_lift_prop": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.GD.cos_four_pi_div_five": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.SheetSwap.coxE8_phi30": [
+"err",
+[],
+[
+"(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may "
+]
+],
+"RH.Plans.StepanovChase.product_formula_step": [
+"found",
+[
+"Try this:\n  [apply] exact fun {M N} a a_1 => Int.eq_zero_of_abs_lt_dvd a a_1"
+],
+[]
+],
+"RH.Plans.StepanovChase.adams_comm": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.ne_one_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.riemann_sum_tendsto": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"RH.Plans.TriangleFamily.Scattering.logDeriv_Gamma\u211d": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.ne_zero_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.Scattering.re_one_sub": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.sinh_mul_sinh_le": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.csc_sum_eq": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.defect_term_nonneg": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.re_inv_ofReal_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.mem_integerComplement_of_im_ne": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.integral_E_sin_odd": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleFamily.cot_sum_zero": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.ne_one_one_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.logDeriv_Gamma\u211d": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.Scattering.differentiableAt_Gamma\u211d": [
+"found",
+[
+"Try this:\n  [apply] exact fun {s} a => P2MW.S_Zeta23_WeilEF_differentiableAt_GammaR.solution a"
+],
+[]
+],
+"RH.Plans.TriangleGeometric.dirichlet_sin": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.re_inv_ofReal_add": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.sinh_mul_sinh_le": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.defect_term_nonneg": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.defect_term_le": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.integral_E_sin_odd": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.cot_sum_zero": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"RH.Plans.TriangleGeometric.riemann_sum_tendsto": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"csc_mean_limit": [
+"err",
+[],
+[
+"(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be "
+]
+],
+"dirichlet_sin": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"cot_sub_inv_bound": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"riemann_lebesgue_cos": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"sum_Ioo_eq_range": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"dslope_sinh_mul": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"sech_fourier": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+],
+"sin_sq_sub_sin_sq'": [
+"fail",
+[],
+[
+"`exact?` could not close the goal. Try `apply?` to see partial suggestions."
+]
+]
+}

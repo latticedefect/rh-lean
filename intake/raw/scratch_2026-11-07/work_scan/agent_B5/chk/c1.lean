@@ -1,0 +1,5 @@
+import Scan.plans_2026_10_31.cfsg.A4S4
+import Theorems.Thm_RH_CFSG_Glauberman_Dickson_huppert_II_8_17_b_order_twelve_four_sylow_three
+import Theorems.Thm_RH_CFSG_Glauberman_Dickson_huppert_II_8_17_c_order_twenty_four_four_sylow_three
+example : type_of% @RH.CFSG.A4S4.huppert_II_8_17_b_order_twelve_four_sylow_three := @RH.CFSG.Glauberman.Dickson.huppert_II_8_17_b_order_twelve_four_sylow_three
+example : type_of% @RH.CFSG.A4S4.huppert_II_8_17_c_order_twenty_four_four_sylow_three := @RH.CFSG.Glauberman.Dickson.huppert_II_8_17_c_order_twenty_four_four_sylow_three

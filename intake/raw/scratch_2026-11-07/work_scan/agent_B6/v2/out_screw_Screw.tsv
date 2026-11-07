@@ -1,0 +1,7 @@
+def	RH.Plans.Screw.lerch	[]	ℝ → ℝ	E
+thm	RH.Plans.Screw.lerch_summable	[]	∀ {z : ℝ}, 0 ≤ z → z ≤ 1 → Summable fun (k : ℕ) => z ^ k / (↑k + 1 / 4) ^ 2	E
+thm	RH.Plans.Screw.Psi_zero	[]	RH.Plans.Screw.Psi 0 = 0	L
+thm	RH.Plans.Screw.arch_series	[]	∀ {t : ℝ},  0 ≤ t →   1 / 4 * (RH.Plans.Screw.Cconst - Real.exp (-t / 2) * RH.Plans.Screw.lerch (Real.exp (-2 * t))) =    1 / 4 * ∑' (k : ℕ), (1 - Real.exp (-2 * (↑k + 1 / 4) * t)) / (↑k + 1 / 4) ^ 2	L
+def	RH.Plans.Screw.Psi	[]	ℝ → ℝ	E
+def	RH.Plans.Screw.Cconst	[]	ℝ	E
+def	RH.Plans.Screw.SuzukiCriterion	[]	Prop	E

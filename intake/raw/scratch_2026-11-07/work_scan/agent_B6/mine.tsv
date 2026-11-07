@@ -1,0 +1,942 @@
+Scattering.lean	RH.Paths.Scattering.archKernel_eq	NEW	
+Scattering.lean	RH.Paths.Scattering.phi_eq_classical	NEW	
+Scattering.lean	RH.Paths.Scattering.zeta_zero_strip	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.mk.sizeOf_spec	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.U_neg	NEW	
+Scattering.lean	RH.Paths.Scattering.phi_differentiableAt_of_half_lt_re	NEW	
+Scattering.lean	RH.Paths.Scattering.laxPhillips_modular_exists	NEW	
+Scattering.lean	RH.Paths.Scattering.isPole_phi_reflect	NEW	
+Scattering.lean	RH.Paths.Scattering.modular_floor	NEW	
+Scattering.lean	RH.Paths.Scattering.integrable_archKernel	NEW	
+Scattering.lean	RH.Paths.Scattering.archimedean_floor	NEW	
+Scattering.lean	RH.Paths.Scattering.eisensteinStar_eq_zeta_mul	NEW	
+Scattering.lean	RH.Paths.Scattering.norm_eisSummandS_le	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.U_add	NEW	
+Scattering.lean	RH.Paths.Scattering.rowFun_neg	NEW	
+Scattering.lean	RH.Paths.Scattering.rh_iff_resonances_re_le_quarter	NEW	
+Scattering.lean	RH.Paths.Scattering.hypLap_eisensteinE	NEW	
+Scattering.lean	RH.Paths.Scattering.hasSum_row	NEW	
+Scattering.lean	RH.Paths.Scattering.phi_one_sub	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.mk.injEq	NEW	
+Scattering.lean	RH.Paths.Scattering.integral_inv_sq_add_sq_cpow	NEW	
+Scattering.lean	RH.Paths.Scattering.eisSummandS_gammaSet	NEW	
+Scattering.lean	RH.Paths.Scattering.hasSum_colTerm	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.eigen_re_nonpos	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_re'	COPY_IN_OTHER_INTAKE	RH.Door4.casimir_re [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Casimir.casimir_re [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+Scattering.lean	RH.Paths.Scattering.rh_iff_resonances_quarter	NEW	
+Scattering.lean	RH.Paths.Scattering.Λ_two_mul_eventually_ne	NEW	
+Scattering.lean	RH.Paths.Scattering.cpow_succ_sq_neg	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_one_sub	NEW	
+Scattering.lean	RH.Paths.Scattering.hasSum_row_zero	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_im'	IN_DAG	RH.Thesis.GraphCasimir.casimir_im_eq [Vendor.Nov01.GraphCasimir]; RH.Door4.casimir_im [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Casimir.casimir_im [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.incoming	NEW	
+Scattering.lean	RH.Paths.Scattering.summable_eisensteinE	NEW	
+Scattering.lean	RH.Paths.Scattering.graph_floor_167	COPY_IN_OTHER_INTAKE	RH.Paths.Casimir.casimir_floor_167 [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+Scattering.lean	RH.Paths.Scattering.integrable_inv_sq_add_sq_cpow	NEW	
+Scattering.lean	RH.Paths.Scattering.integral_archKernel_x	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_resonance_parabola	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_half	NEW	
+Scattering.lean	RH.Paths.Scattering.deriv_ofReal_cpow_eventually	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.norm_Z_le	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.resonance_re_le_half_of_LP	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.outgoing	NEW	
+Scattering.lean	RH.Paths.Scattering.rh_iff_casimir_parabola	NEW	
+Scattering.lean	RH.Paths.Scattering.Λ_ne_zero_of_one_le_re	IN_DAG	P2MW.S_Zeta23_RvM_completedRiemannZeta_eq_zero_iff.Zeta23.RvM.completedRiemannZeta_ne_zero_of_one_le_re [Vendor.P2M.Sol.S_Zeta23_RvM_completedRiemannZeta_eq_zero_iff]; P2MW.S_Zeta23_WeilEF_rectangle_identity.Zeta23.RvM.completedRiemannZeta_ne_zero_of_one_le_re [Vendor.P2M.Sol.S_Zeta23_WeilEF_rectangle_identity]; P2MW.S_Zeta23_WeilEF_completedZeta_ne_zero_on_horizontals.Zeta23.RvM.completedRiemannZeta_ne_zero_of_one_le_re [Vendor.P2M.Sol.S_Zeta23_WeilEF_completedZeta_ne_zero_on_horizontals]
+Scattering.lean	RH.Paths.Scattering.integral_rowFun	NEW	
+Scattering.lean	RH.Paths.Scattering.hypLap_constantTerm	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.U_mem_Dm_orth	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.U_zero	NEW	
+Scattering.lean	RH.Paths.Scattering.rowFun_eq	NEW	
+Scattering.lean	RH.Paths.Scattering.rh_iff_zeta_two_mul	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.Dp_closed	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_parabola_iff	NEW	
+Scattering.lean	RH.Paths.Scattering.hasSum_zeta_succ	NEW	
+Scattering.lean	RH.Paths.Scattering.re_half_of_normSq	COPY_IN_OTHER_INTAKE	RH.Door4.re_half_of_normSq [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Casimir.re_half_of_normSq [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical	NEW	
+Scattering.lean	RH.Paths.Scattering.phi_mul_one_sub	NEW	
+Scattering.lean	RH.Paths.Scattering.isPole_phi_iff	NEW	
+Scattering.lean	RH.Paths.Scattering.norm_phi_critical	NEW	
+Scattering.lean	RH.Paths.Scattering.zeta_eq_zero_iff_Λ	NEW	
+Scattering.lean	RH.Paths.Scattering.hasDerivAt_ofReal_cpow'	IN_DAG	P2MW.S_RH_Bessel_ArchBessel_mul_besselKernel_eq_mul_sub.RH.Bessel.ArchBessel.IndexRecAux.hasDerivAt_ofReal_cpow [Solutions.S_RH_Bessel_ArchBessel_mul_besselKernel_eq_mul_sub]
+Scattering.lean	RH.Paths.Scattering.tendsto_phi_half	NEW	
+Scattering.lean	RH.Paths.Scattering.integrable_rowFun	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.mk.inj	NEW	
+Scattering.lean	RH.Paths.Scattering.casimir_resonance_on_line	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.Z_add	NEW	
+Scattering.lean	RH.Paths.Scattering.integral_archKernel_t	NEW	
+Scattering.lean	RH.Paths.Scattering.norm_archKernel	NEW	
+Scattering.lean	RH.Paths.Scattering.phi_ne_zero_of_re_eq_half	NEW	
+Scattering.lean	RH.Paths.Scattering.eisensteinE_constantTerm	NEW	
+Scattering.lean	RH.Paths.Scattering.resonance_im_ne_zero	NEW	
+Scattering.lean	RH.Paths.Scattering.norm_eisSummandS_le_of	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.mem_Dp_of	NEW	
+Scattering.lean	RH.Paths.Scattering.phi_mul_one_sub_iff	NEW	
+Scattering.lean	RH.Paths.Scattering.hasSum_row_unfold	NEW	
+Scattering.lean	RH.Paths.Scattering.three_floors	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.orth	NEW	
+Scattering.lean	RH.Paths.Scattering.summable_eisSummandS	NEW	
+Scattering.lean	RH.Paths.Scattering.Λ_ne_zero_of_re_nonpos	IN_DAG	P2MW.S_Zeta23_RvM_completedRiemannZeta_eq_zero_iff.Zeta23.RvM.completedRiemannZeta_ne_zero_of_re_nonpos [Vendor.P2M.Sol.S_Zeta23_RvM_completedRiemannZeta_eq_zero_iff]; P2MW.S_Zeta23_WeilEF_rectangle_identity.Zeta23.RvM.completedRiemannZeta_ne_zero_of_re_nonpos [Vendor.P2M.Sol.S_Zeta23_WeilEF_rectangle_identity]
+Scattering.lean	RH.Paths.Scattering.casimir_floor_iff'	COPY_IN_OTHER_INTAKE	RH.Door4.casimir_floor_iff [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Casimir.casimir_floor_iff [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+Scattering.lean	RH.Paths.Scattering.phi_conj	NEW	
+Scattering.lean	RH.Paths.Scattering.eisSummandS_eq_rowFun	NEW	
+Scattering.lean	RH.Paths.Scattering.hasSum_integral_eisSummandS	NEW	
+Scattering.lean	RH.Paths.Scattering.norm_phi_of_re_eq_half	NEW	
+Scattering.lean	RH.Paths.Scattering.integral_norm_archKernel_x	NEW	
+Scattering.lean	RH.Paths.Scattering.LaxPhillips.norm_eigenmode	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount2_7	NEW	
+PointCounts.lean	RH.Plans.RHCurves.klein_hasse_weil_counts	NEW	
+PointCounts.lean	RH.Plans.RHCurves.nonres_3	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_31	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCone_eq_3	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_7	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_11	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCone_eq_11	NEW	
+PointCounts.lean	RH.Plans.RHCurves.nonres_5	NEW	
+PointCounts.lean	RH.Plans.RHCurves.nonres_11	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCone_eq_5	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolza_weil2_7	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCone_eq_13	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_13	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_3	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_2	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_7	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolza_weil2_13	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolza_weil2_5	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_3	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_17	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_29	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_29	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolza_weil2_3	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount2_11	NEW	
+PointCounts.lean	RH.Plans.RHCurves.nonres_13	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_17	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount2_13	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_5	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCone_eq_2	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_23	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_23	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_19	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_19	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolza_hasse_weil	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount2_5	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_13	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_11	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolza_weil2_11	NEW	
+PointCounts.lean	RH.Plans.RHCurves.kleinCount_5	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount2_3	NEW	
+PointCounts.lean	RH.Plans.RHCurves.bolzaCount_31	NEW	
+PointCounts.lean	RH.Plans.RHCurves.nonres_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_SL2_8	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.psl5_tri	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.bolza_gen	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.triRel_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.gen_PSL2	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.triRel_8	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.gen_PSL2_5	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.gen_SL2_8	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.triRel_5	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.psl_tri	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_center_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.iter_subset_closure	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_SL2_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.riemann_hurwitz	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_center_5	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.closure_eq_top_of_iter	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.gen_PSL2_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_PSL2_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.psl_mk_eq_one	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.gen_SL2_7	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_SL2_5	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.psl7_tri	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_GL23	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.gen_SL2_5	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.card_PSL2_5	NEW	
+TriangleGroups.lean	RH.Plans.RHCurves.bolza_tri	NEW	
+EllipticLimit.lean	logis_strictMono	NEW	
+EllipticLimit.lean	logis_lt_one	NEW	
+EllipticLimit.lean	cos_half_prod	NEW	
+EllipticLimit.lean	csc_mean_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.csc_mean_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.csc_mean_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	hasDerivAt_logis	NEW	
+EllipticLimit.lean	integrable_of_ofReal	NEW	
+EllipticLimit.lean	Hq_mul_sin	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Hq_mul_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Hq_mul_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	csc_sum_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.csc_sum_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.csc_sum_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	sech_fourier	NEW	
+EllipticLimit.lean	sin_sq_sub_sin_sq'	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.sin_sq_sub_sin_sq' [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.sin_sq_sub_sin_sq' [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	sinc_pos_of_mem	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.sinc_pos_of_mem [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.sinc_pos_of_mem [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	cosh_sub_cos_eq	NEW	
+EllipticLimit.lean	hh_mul_sin	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.hh_mul_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.hh_mul_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	phiA_continuousOn	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.phiA_continuousOn [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.phiA_continuousOn [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	cos_half_plus	NEW	
+EllipticLimit.lean	ellipticKernel_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticKernel_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.ellipticKernel_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	hh_continuousOn	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.hh_continuousOn [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.hh_continuousOn [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	riemann_sum_tendsto	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.riemann_sum_tendsto [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.riemann_sum_tendsto [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	integral_phiA	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.integral_phiA [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.integral_phiA [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	dirichlet_sin	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.dirichlet_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.dirichlet_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	logis_pos	NEW	
+EllipticLimit.lean	ellipticKernel_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticKernel_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.ellipticKernel_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	integral_E_sin_odd	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.integral_E_sin_odd [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.integral_E_sin_odd [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	ellipticKernel_fourier	NEW	
+EllipticLimit.lean	one_sub_logis	NEW	
+EllipticLimit.lean	continuous_dslope_sinh	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.continuous_dslope_sinh [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.continuous_dslope_sinh [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	logis_image	NEW	
+EllipticLimit.lean	dslope_sinh_mul	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.dslope_sinh_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.dslope_sinh_mul [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	integral_hh_sin_sq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.integral_hh_sin_sq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.integral_hh_sin_sq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	cos_half_minus	NEW	
+EllipticLimit.lean	cpow_logis	NEW	
+EllipticLimit.lean	integral_hh	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.integral_hh [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.integral_hh [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	ellipticKernel_imageSum	NEW	
+EllipticLimit.lean	ellipticKernel_imageSum_sinh	NEW	
+EllipticLimit.lean	cot_sub_inv_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.cot_sub_inv_bound [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.cot_sub_inv_bound [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	cos_half_sum	NEW	
+EllipticLimit.lean	sum_Ioo_eq_range	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.sum_Ioo_eq_range [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.sum_Ioo_eq_range [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	csc_sum_split	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.csc_sum_split [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.csc_sum_split [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	bn_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.bn_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.bn_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	digamma_re_series	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.digamma_re_series [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.digamma_re_series [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	cot_sum_zero	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.cot_sum_zero [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.cot_sum_zero [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	riemann_lebesgue_cos	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.riemann_lebesgue_cos [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.riemann_lebesgue_cos [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	E_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.E_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.E_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	re_inv_ofReal_add	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.re_inv_ofReal_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.re_inv_ofReal_add [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+EllipticLimit.lean	bn_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.bn_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.bn_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+Rankin.lean	RH.AttackCurves.autocorr_vanishes	NEW	
+Rankin.lean	RH.AttackCurves.closed_iff_trace_bound	NEW	
+Rankin.lean	RH.AttackCurves.rankin_closure	NEW	
+Rankin.lean	RH.AttackCurves.power_sum_vanishes_roots_of_unity	NEW	
+Rankin.lean	RH.AttackCurves.ihara_closure_of_trace_bound	NEW	
+Rankin.lean	RH.AttackCurves.re_div_one_sub_gt	NEW	
+Rankin.lean	RH.AttackCurves.trace_bound_of_closed	NEW	
+Rankin.lean	RH.AttackCurves.weil_rh_of_hodge	NEW	
+Rung.lean	RH.AttackCurves.eis_multiplier	NEW	
+Rung.lean	RH.AttackCurves.eis_even_form	NEW	
+Rung.lean	RH.AttackCurves.eis_multiplier_sign	NEW	
+Companion.lean	RH.Plans.Companion.weilForm_smul	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.weilForm_smul [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.poleMoment_smul	IN_DAG	RH.HodgeRealisation.poleMoment_smul [Vendor.Nov02.HodgeRealisation]; RH.Plans.FillM3M7.poleMoment_smul [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.Tdiag_snd	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Tdiag_snd [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.comb_aux	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.comb_aux [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Hn_comm	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Hn_comm [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.integrable_mul_shift	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.integrable_mul_shift [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.comb_term_trace	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.comb_term_trace [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.weilForm_eq_arch_sub_lefschetz	NEW	
+Companion.lean	RH.Plans.Companion.Fp_sq	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Fp_sq [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Fp_intertwine	NEW	
+Companion.lean	RH.Plans.Companion.tau_apply	NEW	
+Companion.lean	RH.Plans.Companion.primeComb_smul	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.primeComb_smul [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.trC_Fp_pow	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_Fp_pow [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.companionUnitary_imp_leaf	NEW	
+Companion.lean	RH.Plans.Companion.integral_mul_shift_neg	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.integral_mul_shift_neg [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]; RH.Plans.WidenPrime.integral_mul_shift_neg [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.isWindow_hasCompactSupport	IN_DAG	P2MW.S_RH_Thesis_CC_window_hasCompactSupport.solution [Solutions.S_RH_Thesis_CC_window_hasCompactSupport]; P2MW.S_RH_Thesis_Base_window_hasCompactSupport.solution [Solutions.S_RH_Thesis_Base_window_hasCompactSupport]; RH.Thesis.CC.window_hasCompactSupport [Theorems.Thm_RH_Thesis_CC_window_hasCompactSupport]; RH.Thesis.CC.window_hasCompactSupport [intake/raw/plans_2026-10-31/connes_consani/Main.lean]; RH.Thesis.SonnetGrind.window_hasCompactSupport [intake/raw/plans_2026-10-31/sonnet_grind/Stitch.lean]
+Companion.lean	RH.Plans.Companion.Fp_eigen	NEW	
+Companion.lean	RH.Plans.Companion.Fp_noncomm	NEW	
+Companion.lean	RH.Plans.Companion.isWindow_zero	IN_DAG	RH.HodgeRealisation.isWindow_zero [Vendor.Nov02.HodgeRealisation]; RH.Plans.FillM3M7.isWindow_zero [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.companionUnitary_imp_photonFree	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.companionUnitary_imp_photonFree [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.isWindow_smul	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.isWindow_smul [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.integrable_g_Hn	NEW	
+Companion.lean	RH.Plans.Companion.trC_smul	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_smul [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Tdiag_fst	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Tdiag_fst [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Tdiag_apply	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Tdiag_apply [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Vop_mul	NEW	
+Companion.lean	RH.Plans.Companion.trC_Tdiag_mul	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_Tdiag_mul [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.trC_apply	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_apply [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.tau_zero	NEW	
+Companion.lean	RH.Plans.Companion.weilForm_zero	IN_DAG	RH.HodgeRealisation.weilForm_zero [Vendor.Nov02.HodgeRealisation]; RH.Plans.FillM3M7.weilForm_zero [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.Tdiag_comm_Fp	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Tdiag_comm_Fp [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Hn_eq_Vop_add_Wop	NEW	
+Companion.lean	RH.Plans.Companion.companionUnitary_imp_ramanujan	NEW	
+Companion.lean	RH.Plans.Companion.poleMoment_sub	NEW	
+Companion.lean	RH.Plans.Companion.companionUnitary_imp_mathlibRH	NEW	
+Companion.lean	RH.Plans.Companion.Hn_mode_photon	NEW	
+Companion.lean	RH.Plans.Companion.isWindow_continuous	COPY_IN_OTHER_INTAKE	RH.BostConnes.window_continuous [intake/raw/plans_2026-11-01/bostconnes/BCSpec.lean]; RH.Plans.FillM3M7.win_cont [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.Fp_pow_add_two	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Fp_pow_add_two [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Hn_mode	NEW	
+Companion.lean	RH.Plans.Companion.trC_Fp	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_Fp [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Vop_mul_Wop	NEW	
+Companion.lean	RH.Plans.Companion.companionUnitary_imp_thesisRH	NEW	
+Companion.lean	RH.Plans.Companion.Hn_apply	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Hn_apply [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Vop_comm	NEW	
+Companion.lean	RH.Plans.Companion.ip_Hn	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.ip_Hn [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.companionUnitary_of	NEW	
+Companion.lean	RH.Plans.Companion.autocorr_smul	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.autocorr_smul [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.ip_trC_Fp_pow	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.ip_trC_Fp_pow [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.isWindow_sub	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.isWindow_sub [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.trC_sub	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_sub [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.trC_one	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.trC_one [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.primeComb_eq_ip	NEW	
+Companion.lean	RH.Plans.Companion.Fp_apply	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Fp_apply [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Hn_mul_Hn_pow	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Hn_mul_Hn_pow [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.tau_mul	NEW	
+Companion.lean	RH.Plans.Companion.Fp_pow_two	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.Fp_pow_two [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]
+Companion.lean	RH.Plans.Companion.Pint_apply	NEW	
+Companion.lean	RH.Plans.Companion.Wop_mul_Vop	NEW	
+Companion.lean	RH.Plans.Companion.sqrt_pow_eq	COPY_IN_OTHER_INTAKE	RH.Plans.WidenPrime.sqrt_pow_eq [intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean]; RH.Plans.Hammer.WeilCohnElkies.sqrt_pow_eq' [intake/raw/plans_2026-11-05/hammer/WeilCohnElkies.lean]
+Companion.lean	RH.Plans.Companion.companionQ_invariant	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.companionQ_invariant [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]
+Companion.lean	RH.Plans.Companion.cosTransform_smul	COPY_IN_OTHER_INTAKE	RH.Plans.FillM3M7.cosTransform_smul [intake/raw/plans_2026-11-03/fill/FillM3M7.lean]; RH.Plans.Hammer.NaturalOfMeasure.cosTransform_smul [intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean]
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_midpoint	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_midpoint [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_shift	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_shift [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.threeAxes_merge_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_four	COPY_IN_OTHER_INTAKE	RH.Plans.Hammer.XiReflect.rungDefinite_four [intake/raw/plans_2026-11-05/hammer/XiReflect.lean]; rungDefinite_four [intake/raw/plans_2026-11-05/line_count/PoissonCount.lean]
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_twentyfour	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_twentyfour [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.rh_of_foldStep	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rh_of_foldStep [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.conj_mem_rungOrbit	NEW	
+FoldOrbits.lean	RH.FoldOrbits.orbitLines_onAxis	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_iff	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungDefinite_iff [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.meets_midpoint_offAxis	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_iff_completed	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungDefinite_iff_completed [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_gt_four_iff	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungDefinite_gt_four_iff [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.rh_of_rungDefinite	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rh_of_rungDefinite [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]; RH.Plans.Hammer.XiReflect.riemannHypothesis_of_all_rungs [intake/raw/plans_2026-11-05/hammer/XiReflect.lean]
+FoldOrbits.lean	RH.FoldOrbits.discriminant_funcEq	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungM_eq_spin	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungM_eq_spin [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.orbitLines_reflect	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungM_eq_LSeries_sigma	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungM_zero_of_mem_rungOrbit	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungRefl_conj	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungRefl_invol	NEW	
+FoldOrbits.lean	RH.FoldOrbits.foldStep_iff_noSplit	NEW	
+FoldOrbits.lean	RH.FoldOrbits.foldStep_iff_rh	COPY_IN_OTHER_INTAKE	RH.FoldDoor.foldStep_iff_rh [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.eis_dirichlet	NEW	
+FoldOrbits.lean	RH.FoldOrbits.orbitDefinite_iff_not_mem_badRungs	NEW	
+FoldOrbits.lean	RH.FoldOrbits.orbitDefinite_of_four_le	NEW	
+FoldOrbits.lean	RH.FoldOrbits.zeta_ne_zero_of_re_nonpos	COPY_IN_OTHER_INTAKE	RH.FoldDoor.zeta_ne_zero_of_re_nonpos [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.mem_rungOrbit	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungOrbit_meets_midpoint_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.foldStep_of_rh	COPY_IN_OTHER_INTAKE	RH.FoldDoor.foldStep_of_rh [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.re_rungRefl	NEW	
+FoldOrbits.lean	RH.FoldOrbits.levelOne_L_zero_symm	NEW	
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_eight	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_eight [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.levelOne_Λ_zero_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.zetaOrbit_zero	NEW	
+FoldOrbits.lean	RH.FoldOrbits.zeta_ne_zero_of_rh	COPY_IN_OTHER_INTAKE	RH.FoldDoor.zeta_ne_zero_of_rh [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.orbitLines_nodup_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rh_iff_no_badRung	NEW	
+FoldOrbits.lean	RH.FoldOrbits.levelOne_funcEq	NEW	
+FoldOrbits.lean	RH.FoldOrbits.term_pow_eq	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_of_rh	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungDefinite_of_rh [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.StripZero.conj	NEW	
+FoldOrbits.lean	RH.FoldOrbits.orbitLines_not_subset_of_offAxis	NEW	
+FoldOrbits.lean	RH.FoldOrbits.cuspLine_eq_midpoint	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungM_copy_zero	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungM_copy_zero [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_sub_half	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_shift [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_of_gt_four	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungDefinite_of_gt_four [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.threeAxes_order	NEW	
+FoldOrbits.lean	RH.FoldOrbits.onAxis_moved	NEW	
+FoldOrbits.lean	RH.FoldOrbits.onAxis_not_meets_midpoint	NEW	
+FoldOrbits.lean	RH.FoldOrbits.badRung_offAxis	NEW	
+FoldOrbits.lean	RH.FoldOrbits.threeAxes_equidistant	NEW	
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_two	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_two [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.threeAxes_distinct	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rh_iff_strip	NEW	
+FoldOrbits.lean	RH.FoldOrbits.re_image_rungOrbit	NEW	
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_four	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_four [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.cuspReflection_eq_rungRefl	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungOrbit_eq_grp_union	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_of_mem_Ioc_four_five	COPY_IN_OTHER_INTAKE	RH.FoldDoor.rungDefinite_of_mem_Ioc_four_five [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.discriminant_axes	NEW	
+FoldOrbits.lean	RH.FoldOrbits.copy_re	COPY_IN_OTHER_INTAKE	RH.FoldDoor.copy_re [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.rungRefl_fixed_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.onAxes_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.not_rungDefinite_twelve_add	COPY_IN_OTHER_INTAKE	RH.FoldDoor.not_rungDefinite_twelve_add [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.lambdaGRH_fixed	NEW	
+FoldOrbits.lean	RH.FoldOrbits.spinAxis_sixteen	COPY_IN_OTHER_INTAKE	RH.FoldDoor.spinAxis_sixteen [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.noSplit_iff_rh	NEW	
+FoldOrbits.lean	RH.FoldOrbits.foldStepPointwise_of_foldStep	COPY_IN_OTHER_INTAKE	RH.FoldDoor.foldStepPointwise_of_foldStep [intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean]
+FoldOrbits.lean	RH.FoldOrbits.rungDefinite_iff_orbitDefinite	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungM_rungRefl	NEW	
+FoldOrbits.lean	RH.FoldOrbits.orbitFoldStep_iff_foldStep	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungRefl_mem_rungOrbit	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungM_rungRefl_zero	NEW	
+FoldOrbits.lean	RH.FoldOrbits.levelOne_L_zero_iff	NEW	
+FoldOrbits.lean	RH.FoldOrbits.StripZero.one_sub	NEW	
+FoldOrbits.lean	RH.FoldOrbits.rungRefl_axes	NEW	
+FoldOrbits.lean	RH.FoldOrbits.midpoint_mem_orbitLines_iff	NEW	
+Horn.lean	RH.Plans.Horn.hornPositivity_iff_zeta_form	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.ne_one_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.ne_one_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.ne_one_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_Lam_digamma	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_digamma [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_digamma [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.pileup_lower_bound	NEW	
+Horn.lean	RH.Plans.Horn.hOf_pd	NEW	
+Horn.lean	RH.Plans.Horn.disc_nonneg	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_Gammaℝ	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_Gammaℝ [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Gammaℝ [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.prime_sum_squares	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.cont_density_split	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.cont_density_split [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.cont_density_split [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.vonMangoldt_sq_weight	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.Lam_ne_zero	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.Lam_ne_zero [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_ne_zero [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.pileup_vacuous	NEW	
+Horn.lean	RH.Plans.Horn.cont_scattering_integrated	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.cont_scattering_integrated [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Horn.lean	RH.Plans.Horn.Scattering.ne_zero_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.ne_zero_one_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.ne_zero_one_add [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.posTest_pd	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.lam_nonneg	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.Lam_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.Lam_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.re_logDeriv_phi_half	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.re_logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.hornLimit_iff_hypConverges	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.Lam_conj	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.Lam_conj [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_conj [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_phi_half_eq_re	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_phi_half_eq_re [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half_eq_re [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.rh_of_hornLimit	NEW	
+Horn.lean	RH.Plans.Horn.horn_regularised_zeta	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.dEig_sq	NEW	
+Horn.lean	RH.Plans.Horn.reg_limit	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.Lam_eq_mul	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.Lam_eq_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_eq_mul [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.contDensityGamma_eq_arch	NEW	
+Horn.lean	RH.Plans.Horn.pd_nonneg	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.mk.inj	NEW	
+Horn.lean	RH.Plans.Horn.cosS_sq	NEW	
+Horn.lean	RH.Plans.Horn.g0_pos	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.differentiableAt_Gammaℝ	IN_DAG	P2MW.S_Zeta23_WeilEF_differentiableAt_GammaR.solution [Vendor.P2M.Sol.S_Zeta23_WeilEF_differentiableAt_GammaR]; Zeta23.WeilEF.differentiableAt_GammaR [Vendor.P2M.Theorems.Thm_Zeta23_WeilEF_differentiableAt_GammaR]; RH.Plans.TriangleFamily.Scattering.differentiableAt_Gammaℝ [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.differentiableAt_Gammaℝ [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_phi_half	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.digamma_line_shift	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.re_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.re_one_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.re_one_add [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.limitPairing_eq_arch_sub_lefschetz	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_Lam_conj	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_conj [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_conj [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_Lam_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.muN_eq	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.ne_one_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.ne_one_one_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.ne_one_one_add [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.gamma_cancel	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.ne_zero_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.ne_zero_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.ne_zero_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.TraceData.mk.injEq	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.lam_tendsto	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.logDeriv_Lam_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_eq [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.SpectralTriple.selberg_param	NEW	
+Horn.lean	RH.Plans.Horn.limitPairing_eq_zeta	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.mk.sizeOf_spec	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.trace_pd_nonneg	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.trace_nonneg	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.ne_one_two_mul	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.ne_one_two_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.ne_one_two_mul [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.SpectralTriple.spar_ge	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.mk.injEq	NEW	
+Horn.lean	RH.Plans.Horn.TraceData.mk.inj	NEW	
+Horn.lean	RH.Plans.Horn.SpectralTriple.dEig_nonneg	NEW	
+Horn.lean	RH.Plans.Horn.TraceData.mk.sizeOf_spec	NEW	
+Horn.lean	RH.Plans.Horn.Scattering.differentiableAt_Lam	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.differentiableAt_Lam [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.differentiableAt_Lam [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.re_logDeriv_phi_half_split	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.re_logDeriv_phi_half_split [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half_split [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.re_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.re_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.re_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+Horn.lean	RH.Plans.Horn.Scattering.ne_zero_two_mul	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.Scattering.ne_zero_two_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]; RH.Plans.TriangleGeometric.Scattering.ne_zero_two_mul [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+HornWick.lean	RH.Plans.HornWick.Ladder.rung_six	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernel_eq_cont_sub_order_two	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.pow_succ_eq	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.flipKernel_pos	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.flipKernel_eq_ell2	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.lapQuad_pairs	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.rung_four	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.digamma_dup	COPY_IN_OTHER_INTAKE	AttackThermal.digamma_dup [intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean]
+HornWick.lean	RH.Plans.HornWick.Door.spectrum	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.lt_edge_iff	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernelOdd_sub_even	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.row_sum	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.sector_diff	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.hodgeQ_photon	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.mk.inj	NEW	
+HornWick.lean	RH.Plans.HornWick.Door.jitterbug	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.photon_fr_even	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.lapQuad_photon	NEW	
+HornWick.lean	RH.Plans.HornWick.Door.mk.injEq	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.mk.injEq	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernelOdd_split	NEW	
+HornWick.lean	RH.Plans.HornWick.cuspStatement_holds	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.ℓ_ge	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_eq_zero_iff	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_tendsto	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.photon_outside_ladder	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.golden_s	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.flipForm_nonneg	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.m_dot_B	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.re_cot_quarter	COPY_IN_OTHER_INTAKE	AttackThermal.re_cot_quarter [intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean]
+HornWick.lean	RH.Plans.HornWick.Shed.Level.photon_s_gt_four	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.only_photon_hyperbolic	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.hodgeQ_shed_eq	NEW	
+HornWick.lean	RH.Plans.HornWick.ladderStatement_holds	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.lapQuad_nonneg	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_two	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.cosh_pole	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.m_pos	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_zero_of_angle	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.hodgeQ_shed_nonpos	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.edge_iff	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_four	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.photon_hyperbolic	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_lt_four	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.digamma_conj	IN_DAG	P2MW.S_Zeta23_digamma_conj.solution [Vendor.P2M.Sol.S_Zeta23_digamma_conj]; Zeta23.digamma_conj [Vendor.P2M.Theorems.Thm_Zeta23_digamma_conj]; P2MW.S_ConnesGreen_gammaBracket_le_of_abs_le.digamma_conj [Vendor.P2M.Sol.S_ConnesGreen_gammaBracket_le_of_abs_le]; RH.Counting.B.digamma_conj [intake/raw/plans_2026-11-01/counting/Counting.lean]; AttackThermal.digamma_conj [intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean]
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_six	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.quad_of_inverse	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_closed	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.weilForm_le_cont	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.rung_three	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernel_lt_cont	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.re_log_two	COPY_IN_OTHER_INTAKE	AttackThermal.re_log_two [intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean]
+HornWick.lean	RH.Plans.HornWick.Wick.sector_even	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_four	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.golden_factor	NEW	
+HornWick.lean	RH.Plans.HornWick.Door.cuspWick	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_five	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.mk.sizeOf_spec	NEW	
+HornWick.lean	RH.Plans.HornWick.Door.openStep	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.sealed_shed_no_odd	IN_DAG	RH.BrandtTower.odd_vanishes_at_fixed_vendored [Vendor.Oct31.BrandtFixedOdd]; RH.BrandtTower.odd_vanishes_at_fixed [Theorems.Thm_RH_BrandtTower_odd_vanishes_at_fixed]; P2MW.S_RH_BrandtTower_odd_vanishes_at_fixed.solution [Solutions.S_RH_BrandtTower_odd_vanishes_at_fixed]
+HornWick.lean	RH.Plans.HornWick.Door.mk.sizeOf_spec	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.digamma_reflect	COPY_IN_OTHER_INTAKE	AttackThermal.digamma_reflect [intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean]
+HornWick.lean	RH.Plans.HornWick.Shed.Level.fr_invol	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.weilForm_wick	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.odd_sum_zero	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.rung_two	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_zero_of_pow_scalar	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.m_fr	NEW	
+HornWick.lean	RH.Plans.HornWick.rh_of_door	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.order_ladder	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_five	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernel_eq_thesis	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.sector_cancel	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernel_split	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.selfAdj	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_two	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.odd_vanishes_at_shed	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_six	NEW	
+HornWick.lean	RH.Plans.HornWick.photonFree_of_shedIsWeil	NEW	
+HornWick.lean	RH.Plans.HornWick.Wick.sector_odd	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.rung_five	NEW	
+HornWick.lean	RH.Plans.HornWick.rh_of_shedIsWeil	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.ellipticKernel_two	NEW	
+HornWick.lean	RH.Plans.HornWick.Door.shed	NEW	
+HornWick.lean	RH.Plans.HornWick.Cusp.ladderS_three	NEW	
+HornWick.lean	RH.Plans.HornWick.Door.mk.inj	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.hodgeQ_odd_nonpos	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.sealed_photon_odd	IN_DAG	P2MW.S_RH_BrandtTower_photon_ip_odd.solution [Solutions.S_RH_BrandtTower_photon_ip_odd]; RH.BrandtTower.photon_ip_odd [Theorems.Thm_RH_BrandtTower_photon_ip_odd]; RH.BrandtTower.photon_ip_odd_vendored [Vendor.Oct31.BrandtFixedOdd]
+HornWick.lean	RH.Plans.HornWick.Shed.Level.B_fr	NEW	
+HornWick.lean	RH.Plans.HornWick.Arch.archKernel_even_add_odd	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.chebA_three	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.odd_perp_photon	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.perp_of_eigen	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.photon_eigen	NEW	
+HornWick.lean	RH.Plans.HornWick.Ladder.hyperbolic_not_torsion	NEW	
+HornWick.lean	RH.Plans.HornWick.Shed.Level.B_nonneg	NEW	
+LadderRing.lean	RH.LadderRing.coeff_E6Z_sq	NEW	
+LadderRing.lean	RH.LadderRing.portE6_eq	NEW	
+LadderRing.lean	RH.LadderRing.levelOne_generated	NEW	
+LadderRing.lean	RH.LadderRing.deltaForm_apply	NEW	
+LadderRing.lean	RH.LadderRing.jm_times_delta	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_E6_coeff	NEW	
+LadderRing.lean	RH.LadderRing.monoForm_apply	NEW	
+LadderRing.lean	RH.LadderRing.monoForm_coeff_zero	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_leech_first_four	NEW	
+LadderRing.lean	RH.LadderRing.portDelta_eq_one_div_1728	NEW	
+LadderRing.lean	RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq_graded	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_leech_coeff_values	NEW	
+LadderRing.lean	RH.LadderRing.tau_exact	NEW	
+LadderRing.lean	RH.LadderRing.leech_values	NEW	
+LadderRing.lean	RH.LadderRing.portE4_eq	NEW	
+LadderRing.lean	RH.LadderRing.coe_deltaForm	NEW	
+LadderRing.lean	RH.LadderRing.portDelta_eq	NEW	
+LadderRing.lean	RH.LadderRing.tau_values	NEW	
+LadderRing.lean	RH.LadderRing.p24_inverse	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_discriminant_eq	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_discriminant_coeff_tau	NEW	
+LadderRing.lean	RH.LadderRing.coefficient_196884	NEW	
+LadderRing.lean	RH.LadderRing.portE6_apply	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_discriminant_coeff	NEW	
+LadderRing.lean	RH.LadderRing.split_off_discriminant	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_E6_eq	NEW	
+LadderRing.lean	RH.LadderRing.monoForm.congr_simp	NEW	
+LadderRing.lean	RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq	NEW	
+LadderRing.lean	RH.LadderRing.leechForm_apply	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_E4_eq	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_leech_coeff	NEW	
+LadderRing.lean	RH.LadderRing.qExpansion_E4_coeff	NEW	
+LadderRing.lean	RH.LadderRing.jm_eq_p24_mul_leech	NEW	
+LadderRing.lean	RH.LadderRing.levelOne_generated_aux	NEW	
+LadderRing.lean	RH.LadderRing.coeff_E4Z_cube	NEW	
+LadderRing.lean	RH.LadderRing.portE4_apply	NEW	
+check_feeds.lean	TestA.hpf_of_hGe	NEW	
+check_feeds.lean	TestE.hmat_of_widenCore	NEW	
+check_feeds.lean	TestC.HurΛ_isOrder	NEW	
+check_feeds.lean	TestE.photonFree_of_leeYang_stages	COPY_IN_OTHER_INTAKE	RH.ConnectLeeYang.photonFree_of_leeYang_stages [intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean]
+check_feeds.lean	TestB.orbitGram_of_kernel	IN_DAG	RH.LocalWeil.orbitGram_card_negEigen_le_one [Theorems.Thm_RH_LocalWeil_orbitGram_card_negEigen_le_one]; P2MW.S_RH_LocalWeil_orbitGram_card_negEigen_le_one.solution [Solutions.S_RH_LocalWeil_orbitGram_card_negEigen_le_one]
+check_feeds.lean	TestA.ip_re_nonneg	IN_DAG	RH.BrandtTower.ip_self_re_nonneg [Theorems.Thm_RH_BrandtTower_ip_self_re_nonneg]; P2MW.S_RH_BrandtTower_ip_self_re_nonneg.solution [Solutions.S_RH_BrandtTower_ip_self_re_nonneg]
+check_feeds.lean	TestE.phi_same	NEW	
+check_feeds.lean	TestH.ramanujan_of_levelForm	NEW	
+check_feeds.lean	TestC.hq_decomp	NEW	
+check_feeds.lean	TestG.weil_stepanov_of_hec	NEW	
+check_feeds.lean	TestD.bridge_B_U_heckeW	NEW	
+check_feeds.lean	TestF.combEnergy_eq	NEW	
+check_feeds.lean	TestF.primeCos_eq_dirichletKernel	NEW	
+check_feeds.lean	TestC.nrd_eq_normSq	NEW	
+check_feeds.lean	TestD.heckeW_photonFree	IN_DAG	RH.NaturalHodge.poleMoment_heckeW_eq_zero [Vendor.Nov02.NaturalHodge]
+check_feeds.lean	TestA.rh_of_eichlerGram_even	NEW	
+check_feeds.lean	TestH.pfp_of_specZ	NEW	
+check_feeds.lean	TestE.weilHodgeIndex_iff_photonFree	NEW	
+Screw.lean	RH.Plans.Screw.arch_series	NEW	
+Screw.lean	RH.Plans.Screw.lerch_summable	NEW	
+Screw.lean	RH.Plans.Screw.Psi_zero	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.scalar_lamneg_pos	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.sqrt5_sq	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.sqrt5_sq [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.iotaK_add	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.lam_mul_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.comp_trace	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.z5_prim	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.sum_one	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.z5_geom	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigmaV_castV	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.contrib_UV	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sheets_real	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.no_sqrt5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.star_rho_ne	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sq5_mul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.E_mul_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.orth_pn	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.lam_neg_r5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.resolvent_trace	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.resolvent_trace [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.eig_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.evK_r5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.cos_four_pi_div_five_phi	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.cos_four_pi_div_five_phi [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.sqrt5_lift_prop	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.gR_sq	COPY_IN_OTHER_INTAKE	RH.Connect.E8Fold.gR_golden [intake/raw/plans_2026-11-01/e8fold/E8Fold.lean]; RH.Plans.GoldenDigamma.gR_sq [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.neg_sqrt5_mul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigmaMat_smul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_sigma	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.jK_mk	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_r5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.idem_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.X_mul_E	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.lam_r5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.scalar_lam_pos	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_ne_id	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.trace_E_gR	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.W_gold1	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.imageSum_five_orbits	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.imageSum_five_orbits [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.E_idem	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sl2_order5_aux	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.r5_mul_self	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.E_mul_X	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.Bplane_trace	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.phi_inv_eq	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.phi_inv_eq [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.iotaK_smul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.E_neg_mul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.castZ_mulVec	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.cos_two_pi_div_five	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.cos_two_pi_div_five [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.GD.gR_trace	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.gR_trace [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.GD.imageSum_five_eq_resolvent_trace	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.imageSum_five_eq_resolvent_trace [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.E_add_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigmaMat_castZ	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.idem_pos	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.phi_eq_sqrt	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.phi_eq_sqrt [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.exps_are_units	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.E_neg_eq	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.E_map	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sig2_sq5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.frobHom_z5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.cos_four_pi_div_five	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.cos_four_pi_div_five [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.sheets_goldE8	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sheets_brandt167	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.companions	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.z5_pow_five	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.brandt167_gold1	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sqrt5_mul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.scalar_lam_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.gR_golden	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.gR_golden [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.star_mk5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.eigG_perp	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.lin_mul	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sig2_gX	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.cos_two_pi_div_five_phi	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.cos_two_pi_div_five_phi [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.sheetPair	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.swap_pos	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.lam_sq_add	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_lam	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.sub_alpha_ne	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.sub_alpha_ne [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.evR_mk	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_apply	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.one_swap_four_places	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.star_rho_add_star	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.scalar_lamneg_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.contrib_neg_eq	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.res_scalar	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.imageSum_five_rational	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.imageSum_five_rational [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.comp_ne_one	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.W_gold2	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.castZ_apply	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.resAB1	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.resAB1 [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.star_jK	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sig2_z5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.brandt167_gold2	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sig2_eigG	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.frobHom.congr_simp	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.z5_pow_mod	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.trace_E	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_comm_W	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.gX_golden	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.swap_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.sub_beta_ne	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.sub_beta_ne [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.coxE8_phi30	COPY_IN_OTHER_INTAKE	RH.Connect.E8Arithmetic.coxE8_phi30 [intake/raw/plans_2026-11-01/connect_groups/E8Arithmetic.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_fixed_iff	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.D_pos	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.D_pos [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.seven_swaps_exps	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.imageSum_five	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.imageSum_five [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.GD.harmonic_golden_pair	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.harmonic_golden_pair [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.Bk_iotaK	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.brandt167_eq	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.Xa_trace	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_ne_W	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.Xb_trace	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.contrib_eq	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.resAB2	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.resAB2 [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.orth_np	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigmaV_iotaK	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sl2_trace_sq	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.Vf_pos	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sl2_CH	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.rho_add_star	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.W_iotaK	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.brandt167_iota	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.zeta5_sheets	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.imageSum_eq_ev_trace	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.imageSum_split	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.frobHom_ext	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.contrib_pos_eq	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.order5_trace_cases	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.res_mul_E	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigmaV_mulVec	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.GD.harmonic_denominator	COPY_IN_OTHER_INTAKE	RH.Plans.GoldenDigamma.harmonic_denominator [intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean]
+SheetSwap.lean	RH.Plans.SheetSwap.eigG_par	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.order5_sheet	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.exps_disjoint	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigmaMat_comp	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.instFactForallNeRatHPowOfNatHAddHMul_scan	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.imageSum_eq_U	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.SheetPair.eig_pos	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.Xa_golden	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.lam_add_neg	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.E_scalar	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sigma_trace_order5	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.Xb_golden	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.sl2_pow_five	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.comp_det	NEW	
+SheetSwap.lean	RH.Plans.SheetSwap.W_comm_B	IN_DAG	RH.Thesis.FLT167.frobMat_comm [Vendor.Nov01.Connect167]
+SheetSwap.lean	RH.Plans.SheetSwap.Bplane_golden	NEW	
+StepanovChase.lean	RH.Plans.StepanovChase.adams_comp	NEW	
+StepanovChase.lean	RH.Plans.StepanovChase.hasseDeriv_X_pow_ne_zero_charZero	NEW	
+StepanovChase.lean	RH.Plans.StepanovChase.adams_lifts_frobenius	NEW	
+StepanovChase.lean	RH.Plans.StepanovChase.adams_collapse_mod_p	NEW	
+StepanovChase.lean	RH.Plans.StepanovChase.adams_comm	NEW	
+StepanovChase.lean	RH.Plans.StepanovChase.product_formula_step	IN_MATHLIB	Int.eq_zero_of_abs_lt_dvd [Mathlib.Algebra.Order.Group.Unbundled.Int]
+TriangleFamily.lean	RH.Plans.TriangleFamily.hh_mul_sin	COPY_IN_OTHER_INTAKE	hh_mul_sin [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.hh_mul_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.TriType.mk.sizeOf_spec	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_four	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.reDigammaOne_continuousOn	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.reDigammaOne_continuousOn [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticKernel_limit	COPY_IN_OTHER_INTAKE	ellipticKernel_limit [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.ellipticKernel_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellTerm_ofNat	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.ne_zero_two_mul	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_zero_two_mul [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.ne_zero_two_mul [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.triKernel_sub_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.triKernel_sub_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticKernel_continuous	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.ellipticKernel_continuous [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.SpectralData.mk.sizeOf_spec	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticKernel_dev_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.ellipticKernel_dev_bound [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellTerm_top	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_Gammaℝ	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Gammaℝ [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Gammaℝ [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.Lam_ne_zero	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_ne_zero [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_ne_zero [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.sinh_le_mul_cosh'	IN_DAG	CohnElkies.sinh_le_mul_cosh [Vendor.P2M.Definitions.Def_SpherePacking]; RH.Plans.TriangleGeometric.sinh_le_mul_cosh' [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_phi_half_eq_re	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_phi_half_eq_re [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half_eq_re [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_eight	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.remainder_vs_cusp_unconditional	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.remainder_vs_cusp_unconditional [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.reDigammaHalf_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.reDigammaHalf_bound [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ladder_limit	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.re_inv_ofReal_add	COPY_IN_OTHER_INTAKE	re_inv_ofReal_add [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.re_inv_ofReal_add [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticKernel_eq_defect	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.ellipticKernel_eq_defect [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.HyperbolicData.mk.injEq	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_corner_diff	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.ne_one_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_one_one_add [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.ne_one_one_add [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_bolza	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_continuous	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.ellipticTerm_continuous [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.sinc_pos_of_mem	COPY_IN_OTHER_INTAKE	sinc_pos_of_mem [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.sinc_pos_of_mem [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_bring	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.defect_term_nonneg	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.defect_term_nonneg [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.triKernel_sub_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.triKernel_sub_bound [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.icosahedral_euler	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.HyperbolicData.mk.sizeOf_spec	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.cont_scattering_integrated	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.cont_scattering_integrated [intake/raw/plans_2026-11-03/horn/Horn.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.defect_bounds	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.defect_bounds [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.Lam_eq_mul	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_eq_mul [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_eq_mul [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.TriType.mk.injEq	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.ellipticTerm_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.differentiableAt_Lam	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.differentiableAt_Lam [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.differentiableAt_Lam [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.integrable_h_reDigammaHalf	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.integrable_h_reDigammaHalf [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Hq_mul_sin	COPY_IN_OTHER_INTAKE	Hq_mul_sin [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.Hq_mul_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.csc_sum_eq	COPY_IN_OTHER_INTAKE	csc_sum_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.csc_sum_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_two	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.invOrd_coe	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.isHyperbolic_bring	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.HyperbolicData.term_spec	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_bring	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.ne_one_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_one_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.ne_one_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nh_geometric_limit	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.cuspDiff_zero	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.cuspDiff_zero [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.SpectralData.mk.inj	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.gFun_zero	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.bn_limit	COPY_IN_OTHER_INTAKE	bn_limit [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.bn_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.remainder_vs_cusp	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.remainder_vs_cusp [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_two_three_coe	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.Lam_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_sub_cusp_limit	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.integrable_h_nhKernel	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.TriType.mk.inj	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.hypDiff_limit	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.dirichlet_sin	COPY_IN_OTHER_INTAKE	dirichlet_sin [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.dirichlet_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.invOrd_top	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_digamma	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_digamma [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_digamma [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.ne_zero_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_zero_one_add [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.ne_zero_one_add [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_phi_half	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_phi_half [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_two_four_sub_two_three	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_sub_cusp	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.isHyperbolic_klein	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_linear_bound	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.ne_one_two_mul	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_one_two_mul [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.ne_one_two_mul [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_two_four_sub_two_three_closed	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.re_logDeriv_phi_half_split	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_logDeriv_phi_half_split [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half_split [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.sum_Ioo_eq_range	COPY_IN_OTHER_INTAKE	sum_Ioo_eq_range [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.sum_Ioo_eq_range [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_three	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.digamma_re_series	COPY_IN_OTHER_INTAKE	digamma_re_series [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.digamma_re_series [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.integral_hh_sin_sq	COPY_IN_OTHER_INTAKE	integral_hh_sin_sq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.integral_hh_sin_sq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.spectralLimit_of_hypDiff_limit	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.riemann_lebesgue_cos	COPY_IN_OTHER_INTAKE	riemann_lebesgue_cos [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.riemann_lebesgue_cos [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nh_remainder_vs_cusp	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.hypDifference_carries_primes	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.Lam_conj	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_conj [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.Lam_conj [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_klein	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_two_three_top	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_icosahedral	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.hypDiff_limit_zeta	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.defect_summand	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.defect_summand [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_sub_cusp_eq_tri	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.bn_eq	COPY_IN_OTHER_INTAKE	bn_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.bn_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.hh_continuousOn	COPY_IN_OTHER_INTAKE	hh_continuousOn [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.hh_continuousOn [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.HyperbolicData.len_pos	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_seven	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.isHyperbolic_psl	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.bring_euler	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.mem_integerComplement_of_im_ne	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.mem_integerComplement_of_im_ne [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.reDigammaOne_sub_half_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.reDigammaOne_sub_half_bound [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.integral_E_sin_odd	COPY_IN_OTHER_INTAKE	integral_E_sin_odd [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.integral_E_sin_odd [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.triangleArea_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.triangleArea_sub [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.isHyperbolic_bolza	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.genus_of_degree	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticKernel_eq	COPY_IN_OTHER_INTAKE	ellipticKernel_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.ellipticKernel_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_continuous	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.riemann_sum_tendsto	COPY_IN_OTHER_INTAKE	riemann_sum_tendsto [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.riemann_sum_tendsto [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.re_logDeriv_phi_half	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_logDeriv_phi_half [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.bolza_riemann_hurwitz	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.E_eq	COPY_IN_OTHER_INTAKE	E_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.E_eq [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.phiA_continuousOn	COPY_IN_OTHER_INTAKE	phiA_continuousOn [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.phiA_continuousOn [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.continuous_dslope_sinh	COPY_IN_OTHER_INTAKE	continuous_dslope_sinh [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.continuous_dslope_sinh [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.klein_riemann_hurwitz	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.integral_phiA	COPY_IN_OTHER_INTAKE	integral_phiA [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.integral_phiA [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.cont_density_split	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.cont_density_split [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.cont_density_split [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.triangle_geometric_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.triangle_geometric_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.SpectralData.mk.injEq	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.sin_sq_sub_sin_sq'	COPY_IN_OTHER_INTAKE	sin_sq_sub_sin_sq' [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.sin_sq_sub_sin_sq' [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.integral_hh	COPY_IN_OTHER_INTAKE	integral_hh [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.integral_hh [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_zero	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.re_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.re_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.integrable_h_reDigammaOne	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.integrable_h_reDigammaOne [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.csc_mean_limit	COPY_IN_OTHER_INTAKE	csc_mean_limit [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.csc_mean_limit [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_sub_cusp	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellTerm_coe	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.min_le_half_pi_sin	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.min_le_half_pi_sin [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.differentiableAt_Gammaℝ	IN_DAG	P2MW.S_Zeta23_WeilEF_differentiableAt_GammaR.solution [Vendor.P2M.Sol.S_Zeta23_WeilEF_differentiableAt_GammaR]; Zeta23.WeilEF.differentiableAt_GammaR [Vendor.P2M.Theorems.Thm_Zeta23_WeilEF_differentiableAt_GammaR]; RH.Plans.Horn.Scattering.differentiableAt_Gammaℝ [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.differentiableAt_Gammaℝ [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.cot_sum_zero	COPY_IN_OTHER_INTAKE	cot_sum_zero [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.cot_sum_zero [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_cusp_diff_eq_rung_diff	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.HyperbolicData.finite_below	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ladder_identity	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.ne_zero_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_zero_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.ne_zero_one_sub [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.dslope_sinh_mul	COPY_IN_OTHER_INTAKE	dslope_sinh_mul [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.dslope_sinh_mul [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_pos	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.re_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_one_add [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.re_one_add [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.defect_term_le	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.defect_term_le [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.HyperbolicData.mk.inj	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_eq	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_eq [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_eq [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.csc_sum_split	COPY_IN_OTHER_INTAKE	csc_sum_split [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.csc_sum_split [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.bring_riemann_hurwitz	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.triKernel_sub_pslKernel	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.triKernel_sub_pslKernel [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.cot_sub_inv_bound	COPY_IN_OTHER_INTAKE	cot_sub_inv_bound [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleGeometric.cot_sub_inv_bound [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.ellipticTerm_five	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_ladders_coincide	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_conj	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_conj [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_conj [intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.groupArea_bolza	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_klein	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.not_isHyperbolic_icosahedral	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.invOrd_ofNat	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_bound	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.ladderLimit_add_cont	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.triKernel_sub_continuous	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.triKernel_sub_continuous [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+TriangleFamily.lean	RH.Plans.TriangleFamily.nhKernel_two_four_sub_two_three	NEW	
+TriangleFamily.lean	RH.Plans.TriangleFamily.sinh_mul_sinh_le	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleGeometric.sinh_mul_sinh_le [intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.cont_density_split	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.cont_density_split [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.cont_density_split [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.ne_zero_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_zero_one_add [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.ne_zero_one_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.Lam_eq_mul	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_eq_mul [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.Lam_eq_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.Lam_conj	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_conj [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.Lam_conj [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.Lam_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.Lam_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.ne_zero_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_zero_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.ne_zero_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_phi_half [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_logDeriv_phi_half [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.re_logDeriv_phi_half [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_eq	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_eq [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.Lam_ne_zero	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.Lam_ne_zero [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.Lam_ne_zero [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_phi_half_eq_re	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_phi_half_eq_re [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_phi_half_eq_re [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.re_logDeriv_phi_half_split	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_logDeriv_phi_half_split [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.re_logDeriv_phi_half_split [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_Gammaℝ	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Gammaℝ [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_Gammaℝ [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_digamma	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_digamma [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_digamma [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.ne_one_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_one_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.ne_one_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.ne_zero_two_mul	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_zero_two_mul [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.ne_zero_two_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.differentiableAt_Gammaℝ	IN_DAG	P2MW.S_Zeta23_WeilEF_differentiableAt_GammaR.solution [Vendor.P2M.Sol.S_Zeta23_WeilEF_differentiableAt_GammaR]; Zeta23.WeilEF.differentiableAt_GammaR [Vendor.P2M.Theorems.Thm_Zeta23_WeilEF_differentiableAt_GammaR]; RH.Plans.Horn.Scattering.differentiableAt_Gammaℝ [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.differentiableAt_Gammaℝ [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.ne_one_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_one_one_add [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.ne_one_one_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.differentiableAt_Lam	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.differentiableAt_Lam [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.differentiableAt_Lam [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.logDeriv_Lam_conj	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.logDeriv_Lam_conj [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.logDeriv_Lam_conj [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.ne_one_two_mul	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.ne_one_two_mul [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.ne_one_two_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.re_one_sub	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_one_sub [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.re_one_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+Scattering.lean	RH.Plans.TriangleGeometric.Scattering.re_one_add	COPY_IN_OTHER_INTAKE	RH.Plans.Horn.Scattering.re_one_add [intake/raw/plans_2026-11-03/horn/Horn.lean]; RH.Plans.TriangleFamily.Scattering.re_one_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.hh_mul_sin	COPY_IN_OTHER_INTAKE	hh_mul_sin [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.hh_mul_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.integral_E_sin_odd	COPY_IN_OTHER_INTAKE	integral_E_sin_odd [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.integral_E_sin_odd [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticTerm_continuous	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticTerm_continuous [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticTerm_eq	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticTerm_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.integrable_h_reDigammaHalf	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.integrable_h_reDigammaHalf [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticKernel_dev_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticKernel_dev_bound [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.Hq_mul_sin	COPY_IN_OTHER_INTAKE	Hq_mul_sin [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.Hq_mul_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.reDigammaOne_continuousOn	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.reDigammaOne_continuousOn [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticKernel_continuous	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticKernel_continuous [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.sin_sq_sub_sin_sq'	COPY_IN_OTHER_INTAKE	sin_sq_sub_sin_sq' [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.sin_sq_sub_sin_sq' [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.reDigammaOne_sub_half_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.reDigammaOne_sub_half_bound [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.csc_mean_limit	COPY_IN_OTHER_INTAKE	csc_mean_limit [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.csc_mean_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.mem_integerComplement_of_im_ne	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.mem_integerComplement_of_im_ne [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.sum_Ioo_eq_range	COPY_IN_OTHER_INTAKE	sum_Ioo_eq_range [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.sum_Ioo_eq_range [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.triangleArea_sub	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.triangleArea_sub [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.defect_term_nonneg	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.defect_term_nonneg [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.csc_sum_split	COPY_IN_OTHER_INTAKE	csc_sum_split [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.csc_sum_split [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.triKernel_sub_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.triKernel_sub_bound [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.dslope_sinh_mul	COPY_IN_OTHER_INTAKE	dslope_sinh_mul [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.dslope_sinh_mul [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.triKernel_sub_pslKernel	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.triKernel_sub_pslKernel [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.phiA_continuousOn	COPY_IN_OTHER_INTAKE	phiA_continuousOn [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.phiA_continuousOn [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.digamma_re_series	COPY_IN_OTHER_INTAKE	digamma_re_series [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.digamma_re_series [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.integral_hh_sin_sq	COPY_IN_OTHER_INTAKE	integral_hh_sin_sq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.integral_hh_sin_sq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.dirichlet_sin	COPY_IN_OTHER_INTAKE	dirichlet_sin [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.dirichlet_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.integral_hh	COPY_IN_OTHER_INTAKE	integral_hh [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.integral_hh [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.hh_continuousOn	COPY_IN_OTHER_INTAKE	hh_continuousOn [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.hh_continuousOn [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.riemann_lebesgue_cos	COPY_IN_OTHER_INTAKE	riemann_lebesgue_cos [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.riemann_lebesgue_cos [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.sinh_le_mul_cosh'	IN_DAG	CohnElkies.sinh_le_mul_cosh [Vendor.P2M.Definitions.Def_SpherePacking]; RH.Plans.TriangleFamily.sinh_le_mul_cosh' [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.sinc_pos_of_mem	COPY_IN_OTHER_INTAKE	sinc_pos_of_mem [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.sinc_pos_of_mem [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.cot_sub_inv_bound	COPY_IN_OTHER_INTAKE	cot_sub_inv_bound [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.cot_sub_inv_bound [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.riemann_sum_tendsto	COPY_IN_OTHER_INTAKE	riemann_sum_tendsto [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.riemann_sum_tendsto [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.defect_term_le	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.defect_term_le [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.min_le_half_pi_sin	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.min_le_half_pi_sin [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.integral_phiA	COPY_IN_OTHER_INTAKE	integral_phiA [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.integral_phiA [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.remainder_vs_cusp	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.remainder_vs_cusp [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticKernel_eq	COPY_IN_OTHER_INTAKE	ellipticKernel_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.ellipticKernel_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.bn_limit	COPY_IN_OTHER_INTAKE	bn_limit [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.bn_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.defect_bounds	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.defect_bounds [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.triangle_geometric_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.triangle_geometric_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.defect_summand	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.defect_summand [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticKernel_eq_defect	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.ellipticKernel_eq_defect [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.triKernel_sub_limit	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.triKernel_sub_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.ellipticKernel_limit	COPY_IN_OTHER_INTAKE	ellipticKernel_limit [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.ellipticKernel_limit [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.re_inv_ofReal_add	COPY_IN_OTHER_INTAKE	re_inv_ofReal_add [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.re_inv_ofReal_add [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.reDigammaHalf_bound	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.reDigammaHalf_bound [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.bn_eq	COPY_IN_OTHER_INTAKE	bn_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.bn_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.continuous_dslope_sinh	COPY_IN_OTHER_INTAKE	continuous_dslope_sinh [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.continuous_dslope_sinh [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.cot_sum_zero	COPY_IN_OTHER_INTAKE	cot_sum_zero [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.cot_sum_zero [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.remainder_vs_cusp_unconditional	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.remainder_vs_cusp_unconditional [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.cuspDiff_zero	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.cuspDiff_zero [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.E_eq	COPY_IN_OTHER_INTAKE	E_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.E_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.sinh_mul_sinh_le	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.sinh_mul_sinh_le [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.triKernel_sub_continuous	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.triKernel_sub_continuous [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.csc_sum_eq	COPY_IN_OTHER_INTAKE	csc_sum_eq [intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean]; RH.Plans.TriangleFamily.csc_sum_eq [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]
+TriangleGeometric.lean	RH.Plans.TriangleGeometric.integrable_h_reDigammaOne	COPY_IN_OTHER_INTAKE	RH.Plans.TriangleFamily.integrable_h_reDigammaOne [intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean]

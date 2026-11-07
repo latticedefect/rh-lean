@@ -1,0 +1,114 @@
+def	RH.Plans.Horn.TraceData.noConfusion	[]	{P : Sort u} → {t t' : RH.Plans.Horn.TraceData} → t = t' → RH.Plans.Horn.TraceData.noConfusionType P t t'
+def	RH.Plans.Horn.TraceData.cont	[]	RH.Plans.Horn.TraceData → (ℝ → ℝ) → ℝ
+def	RH.Plans.Horn.HornPositivity	[]	((ℝ → ℝ) → Prop) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.Scattering.differentiableAt_Gammaℝ	[]	∀ {s : ℂ}, 0 < s.re → DifferentiableAt ℂ Complex.Gammaℝ s
+def	RH.Plans.Horn.TraceData.K	[]	RH.Plans.Horn.TraceData → ℝ → ℝ
+def	RH.Plans.Horn.HornBridge	[]	((ℝ → ℝ) → Prop) → RH.Plans.Horn.TraceData → Prop
+def	RH.Plans.Horn.TraceData.disc	[]	RH.Plans.Horn.TraceData → (ℝ → ℝ) → ℝ
+def	RH.Plans.Horn.Scattering.Lam	[]	ℂ → ℂ
+thm	RH.Plans.Horn.Scattering.logDeriv_phi_half_eq_re	[]	∀ {r : ℝ},  r ≠ 0 →   logDeriv RH.Plans.Horn.Scattering.phi (1 / 2 + ↑r * Complex.I) =    -4 * ↑(logDeriv RH.Plans.Horn.Scattering.Lam (1 + 2 * ↑r * Complex.I)).re
+thm	RH.Plans.Horn.muN_eq	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Plans.Horn.TraceData} {Dc : RH.Plans.Horn.TraceData},  (∀ (n : ℕ), (Dn n).IsCompact) →   (∀ (n : ℕ), RH.Plans.Horn.TraceData.Trace adm (Dn n)) →    RH.Plans.Horn.TraceData.Trace adm Dc →     RH.Plans.Horn.GeomIntegrable adm Dn Dc →      ∀ {h : ℝ → ℝ},       adm h → ∀ (n : ℕ), RH.Plans.Horn.muN Dn Dc n h = Dc.disc h + Dc.cont h + ((Dn n).hyp h - Dc.hyp h)
+thm	RH.Plans.Horn.reg_limit	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Plans.Horn.TraceData} {Dc : RH.Plans.Horn.TraceData},  RH.Plans.Horn.HornLimit adm Dn Dc →   RH.Plans.Horn.GeomLimit adm Dn Dc →    ∀ {h : ℝ → ℝ},     adm h →      Filter.Tendsto (fun n => (Dn n).disc h - Real.log ↑n * RH.Plans.Horn.g0 h) Filter.atTop       (nhds (Dc.disc h + Dc.cont h - Dc.par h + ∫ (r : ℝ), h r * RH.Plans.Horn.ellDensity r))
+def	RH.Plans.Horn.Scattering.phi	[]	ℂ → ℂ
+thm	RH.Plans.Horn.Scattering.ne_zero_one_sub	[]	∀ {r : ℝ}, r ≠ 0 → 1 - 2 * ↑r * Complex.I ≠ 0
+thm	RH.Plans.Horn.Scattering.logDeriv_Lam_eq	[]	∀ {s : ℂ},  1 ≤ s.re → s ≠ 1 → logDeriv RH.Plans.Horn.Scattering.Lam s = logDeriv Complex.Gammaℝ s + logDeriv riemannZeta s
+def	RH.Plans.Horn.g0	[]	(ℝ → ℝ) → ℝ
+thm	RH.Plans.Horn.Scattering.re_logDeriv_phi_half	[]	∀ {r : ℝ},  r ≠ 0 →   (logDeriv RH.Plans.Horn.Scattering.phi (1 / 2 + ↑r * Complex.I)).re =    -4 * (logDeriv RH.Plans.Horn.Scattering.Lam (1 + 2 * ↑r * Complex.I)).re
+def	RH.Plans.Horn.SpectralTriple.spar	[]	RH.Plans.Horn.SpectralTriple → ℕ → ℝ
+def	RH.Plans.Horn.ZetaPartIsPrimeSum	[]	((ℝ → ℝ) → Prop) → Prop
+thm	RH.Plans.Horn.Scattering.ne_zero_one_add	[]	∀ {r : ℝ}, r ≠ 0 → 1 + 2 * ↑r * Complex.I ≠ 0
+thm	RH.Plans.Horn.TraceData.mk.injEq	[]	∀ (K : ℝ → ℝ) (disc cont hyp par : (ℝ → ℝ) → ℝ) (K_1 : ℝ → ℝ) (disc_1 cont_1 hyp_1 par_1 : (ℝ → ℝ) → ℝ),  ({ K := K, disc := disc, cont := cont, hyp := hyp, par := par } =    { K := K_1, disc := disc_1, cont := cont_1, hyp := hyp_1, par := par_1 }) =   (K = K_1 ∧ disc = disc_1 ∧ cont = cont_1 ∧ hyp = hyp_1 ∧ par = par_1)
+def	RH.Plans.Horn.SpectralTriple.recOn	[]	{motive : RH.Plans.Horn.SpectralTriple → Sort u} →  (t : RH.Plans.Horn.SpectralTriple) →   ((lam : ℕ → ℝ) →     (lam_nonneg : ∀ (j : ℕ), 0 ≤ lam j) →      (lam_tendsto : Filter.Tendsto lam Filter.atTop Filter.atTop) →       motive { lam := lam, lam_nonneg := lam_nonneg, lam_tendsto := lam_tendsto }) →    motive t
+thm	RH.Plans.Horn.prime_sum_squares	[]	∀ (G : ℝ → ℝ),  ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n / ↑n * G (2 * Real.log ↑n) =   ∑' (m : ℕ),    (Set.range fun n => n ^ 2).indicator (fun m => ArithmeticFunction.vonMangoldt m / √↑m * G (Real.log ↑m)) m
+def	RH.Plans.Horn.SpectralTriple.dEig	[]	RH.Plans.Horn.SpectralTriple → ℕ → ℝ
+def	RH.Plans.Horn.PosTest	[]	((ℝ → ℝ) → Prop) → (ℝ → ℝ) → Prop
+def	RH.Plans.Horn.cosS	[]	ℝ → ℝ → ℝ
+def	RH.Plans.Horn.SpectralTriple.noConfusion	[]	{P : Sort u} → {t t' : RH.Plans.Horn.SpectralTriple} → t = t' → RH.Plans.Horn.SpectralTriple.noConfusionType P t t'
+thm	RH.Plans.Horn.SpectralTriple.trace_nonneg	[]	∀ (T : RH.Plans.Horn.SpectralTriple) {H : ℝ → ℝ}, RH.Plans.Horn.PosOnSpec H → 0 ≤ T.trace H
+thm	RH.Plans.Horn.pileup_vacuous	[]	∀ {h : ℝ → ℝ}, 0 < RH.Plans.Horn.g0 h → ∀ (c : ℝ), ∀ᶠ (n : ℕ) in Filter.atTop, -(Real.log ↑n * RH.Plans.Horn.g0 h) < c
+def	RH.Plans.Horn.SpectralTriple.mk.noConfusion	[]	{P : Sort u} →  {lam : ℕ → ℝ} →   {lam_nonneg : ∀ (j : ℕ), 0 ≤ lam j} →    {lam_tendsto : Filter.Tendsto lam Filter.atTop Filter.atTop} →     {lam' : ℕ → ℝ} →      {lam_nonneg' : ∀ (j : ℕ), 0 ≤ lam' j} →       {lam_tendsto' : Filter.Tendsto lam' Filter.atTop Filter.atTop} →        { lam := lam, lam_nonneg := lam_nonneg, lam_tendsto := lam_tendsto } =          { lam := lam', lam_nonneg := lam_nonneg', lam_tendsto := lam_tendsto' } →         (lam = lam' → P) → P
+def	RH.Plans.Horn.TraceData.hyp	[]	RH.Plans.Horn.TraceData → (ℝ → ℝ) → ℝ
+thm	RH.Plans.Horn.horn_regularised_zeta	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Plans.Horn.TraceData} {Dc : RH.Plans.Horn.TraceData},  RH.Plans.Horn.HornLimit adm Dn Dc →   RH.Plans.Horn.GeomLimit adm Dn Dc →    RH.Plans.Horn.ContIsScattering adm Dc →     RH.Plans.Horn.AdmOK adm →      ∀ {h : ℝ → ℝ},       adm h →        Filter.Tendsto (fun n => (Dn n).disc h - Real.log ↑n * RH.Plans.Horn.g0 h) Filter.atTop         (nhds          (Dc.disc h - RH.Plans.Horn.g0 h * Real.log (2 * Real.pi ^ 2) - Dc.par h + RH.Plans.Horn.zetaPart h))
+thm	RH.Plans.Horn.Scattering.Lam_ne_zero	[]	∀ {s : ℂ}, 1 ≤ s.re → RH.Plans.Horn.Scattering.Lam s ≠ 0
+def	RH.Plans.Horn.GeomIntegrable	[]	((ℝ → ℝ) → Prop) → (ℕ → RH.Plans.Horn.TraceData) → RH.Plans.Horn.TraceData → Prop
+def	RH.Plans.Horn.AdmOK	[]	((ℝ → ℝ) → Prop) → Prop
+thm	RH.Plans.Horn.Scattering.Lam_eq_mul	[]	∀ {s : ℂ}, 0 < s.re → RH.Plans.Horn.Scattering.Lam s = s.Gammaℝ * riemannZeta s
+thm	RH.Plans.Horn.Scattering.Lam_one_sub	[]	∀ (s : ℂ), RH.Plans.Horn.Scattering.Lam (1 - s) = RH.Plans.Horn.Scattering.Lam s
+def	RH.Plans.Horn.hOf	[]	(ℝ → ℝ) → ℝ → ℝ
+thm	RH.Plans.Horn.hornPositivity_iff_zeta_form	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dc : RH.Plans.Horn.TraceData},  RH.Plans.Horn.ContIsScattering adm Dc →   RH.Plans.Horn.AdmOK adm →    (RH.Plans.Horn.HornPositivity adm Dc ↔     ∀ (H : ℝ → ℝ),      RH.Plans.Horn.PosTest adm H →       RH.Plans.Horn.g0 (RH.Plans.Horn.hOf H) * Real.log (2 * Real.pi ^ 2) + Dc.par (RH.Plans.Horn.hOf H) ≤        Dc.disc (RH.Plans.Horn.hOf H) + RH.Plans.Horn.zetaPart (RH.Plans.Horn.hOf H))
+def	RH.Plans.Horn.TraceData.par	[]	RH.Plans.Horn.TraceData → (ℝ → ℝ) → ℝ
+thm	RH.Plans.Horn.Scattering.re_logDeriv_phi_half_split	[]	∀ {r : ℝ},  r ≠ 0 →   (logDeriv RH.Plans.Horn.Scattering.phi (1 / 2 + ↑r * Complex.I)).re =    2 * Real.log Real.pi - 2 * (1 / 2 + ↑r * Complex.I).digamma.re -     4 * (logDeriv riemannZeta (1 + 2 * ↑r * Complex.I)).re
+thm	RH.Plans.Horn.Scattering.ne_zero_two_mul	[]	∀ {r : ℝ}, r ≠ 0 → 2 * ↑r * Complex.I ≠ 0
+thm	RH.Plans.Horn.SpectralTriple.selberg_param	[]	∀ (T : RH.Plans.Horn.SpectralTriple) (j : ℕ), ∃ r, r ^ 2 = ↑(T.spar j) ∧ (r.im = 0 ∨ r.re = 0 ∧ |r.im| ≤ 1 / 2)
+thm	RH.Plans.Horn.TraceData.mk.inj	[]	∀ {K : ℝ → ℝ} {disc cont hyp par : (ℝ → ℝ) → ℝ} {K_1 : ℝ → ℝ} {disc_1 cont_1 hyp_1 par_1 : (ℝ → ℝ) → ℝ},  { K := K, disc := disc, cont := cont, hyp := hyp, par := par } =    { K := K_1, disc := disc_1, cont := cont_1, hyp := hyp_1, par := par_1 } →   K = K_1 ∧ disc = disc_1 ∧ cont = cont_1 ∧ hyp = hyp_1 ∧ par = par_1
+thm	RH.Plans.Horn.SpectralTriple.dEig_sq	[]	∀ (T : RH.Plans.Horn.SpectralTriple) (j : ℕ), T.dEig j ^ 2 = T.lam j
+thm	RH.Plans.Horn.hOf_pd	[]	∀ (g : ℝ → ℝ) (r : ℝ), RH.Plans.Horn.hOf (RH.Plans.Horn.pd g) r = (∫ (w : ℝ), g w * Real.cos (r * w)) ^ 2
+thm	RH.Plans.Horn.cosS_sq	[]	∀ (r w : ℝ), RH.Plans.Horn.cosS (r ^ 2) w = Real.cos (r * w)
+thm	RH.Plans.Horn.limitPairing_eq_zeta	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dc : RH.Plans.Horn.TraceData},  RH.Plans.Horn.ContIsScattering adm Dc →   RH.Plans.Horn.AdmOK adm →    ∀ {h : ℝ → ℝ},     adm h →      RH.Plans.Horn.limitPairing Dc h =       Dc.disc h - RH.Plans.Horn.g0 h * Real.log (2 * Real.pi ^ 2) - Dc.par h + RH.Plans.Horn.zetaPart h
+def	RH.Plans.Horn.TraceData.IsSpectrum	[]	((ℝ → ℝ) → Prop) → RH.Plans.Horn.TraceData → RH.Plans.Horn.SpectralTriple → Prop
+thm	RH.Plans.Horn.pd_nonneg	[]	∀ (g : ℝ → ℝ) (s : ℝ), 0 ≤ RH.Plans.Horn.pd g s
+thm	RH.Plans.Horn.Scattering.logDeriv_Lam_digamma	[]	∀ {s : ℂ},  1 ≤ s.re →   s ≠ 1 →    logDeriv RH.Plans.Horn.Scattering.Lam s =     -(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (s / 2).digamma + logDeriv riemannZeta s
+thm	RH.Plans.Horn.g0_pos	[]	∀ {h : ℝ → ℝ},  Continuous h →   (∀ (r : ℝ), 0 ≤ h r) →    MeasureTheory.Integrable h MeasureTheory.volume → ∀ {r0 : ℝ}, 0 < h r0 → 0 < RH.Plans.Horn.g0 h
+def	RH.Plans.Horn.HornLimit	[]	((ℝ → ℝ) → Prop) → (ℕ → RH.Plans.Horn.TraceData) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.SpectralTriple.mk.injEq	[]	∀ (lam : ℕ → ℝ) (lam_nonneg : ∀ (j : ℕ), 0 ≤ lam j) (lam_tendsto : Filter.Tendsto lam Filter.atTop Filter.atTop)  (lam_1 : ℕ → ℝ) (lam_nonneg_1 : ∀ (j : ℕ), 0 ≤ lam_1 j)  (lam_tendsto_1 : Filter.Tendsto lam_1 Filter.atTop Filter.atTop),  ({ lam := lam, lam_nonneg := lam_nonneg, lam_tendsto := lam_tendsto } =    { lam := lam_1, lam_nonneg := lam_nonneg_1, lam_tendsto := lam_tendsto_1 }) =   (lam = lam_1)
+thm	RH.Plans.Horn.Scattering.re_one_add	[]	∀ (r : ℝ), (1 + 2 * ↑r * Complex.I).re = 1
+def	RH.Plans.Horn.PosOnSpec	[]	(ℝ → ℝ) → Prop
+thm	RH.Plans.Horn.SpectralTriple.lam_tendsto	[]	∀ (self : RH.Plans.Horn.SpectralTriple), Filter.Tendsto self.lam Filter.atTop Filter.atTop
+def	RH.Plans.Horn.TraceData.noConfusionType	[]	Sort u → RH.Plans.Horn.TraceData → RH.Plans.Horn.TraceData → Sort u
+def	RH.Plans.Horn.TraceData.ctorIdx	[]	RH.Plans.Horn.TraceData → ℕ
+thm	RH.Plans.Horn.Scattering.differentiableAt_Lam	[]	∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → DifferentiableAt ℂ RH.Plans.Horn.Scattering.Lam s
+thm	RH.Plans.Horn.disc_nonneg	[]	∀ {adm : (ℝ → ℝ) → Prop} {D : RH.Plans.Horn.TraceData} {T : RH.Plans.Horn.SpectralTriple},  RH.Plans.Horn.TraceData.IsSpectrum adm D T →   ∀ {H : ℝ → ℝ}, RH.Plans.Horn.PosTest adm H → 0 ≤ D.disc (RH.Plans.Horn.hOf H)
+thm	RH.Plans.Horn.rh_of_hornLimit	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Plans.Horn.TraceData} {Dc : RH.Plans.Horn.TraceData},  RH.Plans.Horn.HornLimit adm Dn Dc →   RH.Plans.Horn.PositivityDescends adm Dn Dc → RH.Plans.Horn.HornBridge adm Dc → RiemannHypothesis
+def	RH.Plans.Horn.TraceData.mk.noConfusion	[]	{P : Sort u} →  {K : ℝ → ℝ} →   {disc cont hyp par : (ℝ → ℝ) → ℝ} →    {K' : ℝ → ℝ} →     {disc' cont' hyp' par' : (ℝ → ℝ) → ℝ} →      { K := K, disc := disc, cont := cont, hyp := hyp, par := par } =        { K := K', disc := disc', cont := cont', hyp := hyp', par := par' } →       (K = K' → disc = disc' → cont = cont' → hyp = hyp' → par = par' → P) → P
+def	RH.Plans.Horn.zetaPart	[]	(ℝ → ℝ) → ℝ
+def	RH.Plans.Horn.contDensityGamma	[]	ℝ → ℝ
+def	RH.Plans.Horn.HypConverges	[]	((ℝ → ℝ) → Prop) → (ℕ → RH.Plans.Horn.TraceData) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.Scattering.logDeriv_Lam_conj	[]	∀ {s : ℂ},  0 < s.re →   s ≠ 1 →    logDeriv RH.Plans.Horn.Scattering.Lam ((starRingEnd ℂ) s) =     (starRingEnd ℂ) (logDeriv RH.Plans.Horn.Scattering.Lam s)
+thm	RH.Plans.Horn.Scattering.ne_one_one_add	[]	∀ {r : ℝ}, r ≠ 0 → 1 + 2 * ↑r * Complex.I ≠ 1
+def	RH.Plans.Horn.SpectralTriple.trace	[]	RH.Plans.Horn.SpectralTriple → (ℝ → ℝ) → ℝ
+def	RH.Plans.Horn.TraceData.IsCompact	[]	RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.SpectralTriple.trace_pd_nonneg	[]	∀ (T : RH.Plans.Horn.SpectralTriple) (g : ℝ → ℝ), 0 ≤ T.trace (RH.Plans.Horn.pd g)
+def	RH.Plans.Horn.SpectralTriple.lam	[]	RH.Plans.Horn.SpectralTriple → ℕ → ℝ
+def	RH.Plans.Horn.TraceData.casesOn	[]	{motive : RH.Plans.Horn.TraceData → Sort u} →  (t : RH.Plans.Horn.TraceData) →   ((K : ℝ → ℝ) →     (disc cont hyp par : (ℝ → ℝ) → ℝ) → motive { K := K, disc := disc, cont := cont, hyp := hyp, par := par }) →    motive t
+thm	RH.Plans.Horn.vonMangoldt_sq_weight	[]	∀ (n : ℕ), ArithmeticFunction.vonMangoldt (n ^ 2) / √↑(n ^ 2) = ArithmeticFunction.vonMangoldt n / ↑n
+def	RH.Plans.Horn.PositivityDescends	[]	((ℝ → ℝ) → Prop) → (ℕ → RH.Plans.Horn.TraceData) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.SpectralTriple.mk.inj	[]	∀ {lam : ℕ → ℝ} {lam_nonneg : ∀ (j : ℕ), 0 ≤ lam j} {lam_tendsto : Filter.Tendsto lam Filter.atTop Filter.atTop}  {lam_1 : ℕ → ℝ} {lam_nonneg_1 : ∀ (j : ℕ), 0 ≤ lam_1 j}  {lam_tendsto_1 : Filter.Tendsto lam_1 Filter.atTop Filter.atTop},  { lam := lam, lam_nonneg := lam_nonneg, lam_tendsto := lam_tendsto } =    { lam := lam_1, lam_nonneg := lam_nonneg_1, lam_tendsto := lam_tendsto_1 } →   lam = lam_1
+thm	RH.Plans.Horn.posTest_pd	[]	∀ {adm : (ℝ → ℝ) → Prop} {g : ℝ → ℝ},  adm (RH.Plans.Horn.hOf (RH.Plans.Horn.pd g)) → RH.Plans.Horn.PosTest adm (RH.Plans.Horn.pd g)
+thm	RH.Plans.Horn.digamma_line_shift	[]	∀ (r : ℝ), (1 / 2 + ↑r * Complex.I).digamma = (1 / 4 + (↑(2 * r) - Complex.I / 2) / 2 * Complex.I).digamma
+thm	RH.Plans.Horn.cont_scattering_integrated	[]	∀ (h : ℝ → ℝ),  ∫ (r : ℝ), h r * (-(1 / (4 * Real.pi)) * (logDeriv RH.Plans.Horn.Scattering.phi (1 / 2 + ↑r * Complex.I)).re) =   ∫ (r : ℝ), h r * (RH.Plans.Horn.contDensityGamma r + RH.Plans.Horn.contDensityZeta r)
+def	RH.Plans.Horn.ContIsScattering	[]	((ℝ → ℝ) → Prop) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.Scattering.Lam_conj	[]	∀ {s : ℂ},  0 < s.re → RH.Plans.Horn.Scattering.Lam ((starRingEnd ℂ) s) = (starRingEnd ℂ) (RH.Plans.Horn.Scattering.Lam s)
+def	RH.Plans.Horn.SpectralTriple.noConfusionType	[]	Sort u → RH.Plans.Horn.SpectralTriple → RH.Plans.Horn.SpectralTriple → Sort u
+def	RH.Plans.Horn.cosTr	[]	(ℝ → ℝ) → ℝ → ℝ
+thm	RH.Plans.Horn.Scattering.re_one_sub	[]	∀ (r : ℝ), (1 - 2 * ↑r * Complex.I).re = 1
+def	RH.Plans.Horn.TraceData.Trace	[]	((ℝ → ℝ) → Prop) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.SpectralTriple.mk.sizeOf_spec	[]	∀ (lam : ℕ → ℝ) (lam_nonneg : ∀ (j : ℕ), 0 ≤ lam j) (lam_tendsto : Filter.Tendsto lam Filter.atTop Filter.atTop),  sizeOf { lam := lam, lam_nonneg := lam_nonneg, lam_tendsto := lam_tendsto } = 1
+def	RH.Plans.Horn.ellDensity	[]	ℝ → ℝ
+thm	RH.Plans.Horn.Scattering.ne_one_two_mul	[]	∀ {r : ℝ}, r ≠ 0 → 2 * ↑r * Complex.I ≠ 1
+def	RH.Plans.Horn.SpectralTriple.ctorIdx	[]	RH.Plans.Horn.SpectralTriple → ℕ
+thm	RH.Plans.Horn.pileup_lower_bound	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Plans.Horn.TraceData} {Dc : RH.Plans.Horn.TraceData}  {Tn : ℕ → RH.Plans.Horn.SpectralTriple},  (∀ (n : ℕ), RH.Plans.Horn.TraceData.IsSpectrum adm (Dn n) (Tn n)) →   RH.Plans.Horn.HornLimit adm Dn Dc →    RH.Plans.Horn.GeomLimit adm Dn Dc →     ∀ {H : ℝ → ℝ},      RH.Plans.Horn.PosTest adm H →       ∀ {ε : ℝ},        0 < ε →         ∀ᶠ (n : ℕ) in Filter.atTop,          -(Real.log ↑n * RH.Plans.Horn.g0 (RH.Plans.Horn.hOf H)) <           RH.Plans.Horn.limitPairing Dc (RH.Plans.Horn.hOf H) + ε
+def	RH.Plans.Horn.archKernelC	[]	ℂ → ℝ
+def	RH.Plans.Horn.pd	[]	(ℝ → ℝ) → ℝ → ℝ
+def	RH.Plans.Horn.reDigammaHalf	[]	ℝ → ℝ
+thm	RH.Plans.Horn.Scattering.logDeriv_Lam_one_sub	[]	∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → logDeriv RH.Plans.Horn.Scattering.Lam (1 - s) = -logDeriv RH.Plans.Horn.Scattering.Lam s
+def	RH.Plans.Horn.muN	[]	(ℕ → RH.Plans.Horn.TraceData) → RH.Plans.Horn.TraceData → ℕ → (ℝ → ℝ) → ℝ
+thm	RH.Plans.Horn.gamma_cancel	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable h MeasureTheory.volume →   MeasureTheory.Integrable (fun r => h r * RH.Plans.Horn.reDigammaHalf r) MeasureTheory.volume →    MeasureTheory.Integrable (fun r => h r * RH.Plans.Horn.contDensityZeta r) MeasureTheory.volume →     (∫ (r : ℝ), h r * RH.Plans.Horn.ellDensity r) +       ∫ (r : ℝ), h r * (RH.Plans.Horn.contDensityGamma r + RH.Plans.Horn.contDensityZeta r) =      -RH.Plans.Horn.g0 h * Real.log (2 * Real.pi ^ 2) + RH.Plans.Horn.zetaPart h
+thm	RH.Plans.Horn.contDensityGamma_eq_arch	[]	∀ (r : ℝ), RH.Plans.Horn.contDensityGamma r = 1 / (2 * Real.pi) * RH.Plans.Horn.archKernelC (↑(2 * r) - Complex.I / 2)
+def	RH.Plans.Horn.GeomLimit	[]	((ℝ → ℝ) → Prop) → (ℕ → RH.Plans.Horn.TraceData) → RH.Plans.Horn.TraceData → Prop
+thm	RH.Plans.Horn.SpectralTriple.lam_nonneg	[]	∀ (self : RH.Plans.Horn.SpectralTriple) (j : ℕ), 0 ≤ self.lam j
+def	RH.Plans.Horn.SpectralTriple.casesOn	[]	{motive : RH.Plans.Horn.SpectralTriple → Sort u} →  (t : RH.Plans.Horn.SpectralTriple) →   ((lam : ℕ → ℝ) →     (lam_nonneg : ∀ (j : ℕ), 0 ≤ lam j) →      (lam_tendsto : Filter.Tendsto lam Filter.atTop Filter.atTop) →       motive { lam := lam, lam_nonneg := lam_nonneg, lam_tendsto := lam_tendsto }) →    motive t
+def	RH.Plans.Horn.lefschetzOne	[]	(ℝ → ℝ) → ℝ
+def	RH.Plans.Horn.limitPairing	[]	RH.Plans.Horn.TraceData → (ℝ → ℝ) → ℝ
+def	RH.Plans.Horn.contDensityZeta	[]	ℝ → ℝ
+thm	RH.Plans.Horn.Scattering.logDeriv_phi_half	[]	∀ {r : ℝ},  r ≠ 0 →   logDeriv RH.Plans.Horn.Scattering.phi (1 / 2 + ↑r * Complex.I) =    -2 *     (logDeriv RH.Plans.Horn.Scattering.Lam (1 - 2 * ↑r * Complex.I) +      logDeriv RH.Plans.Horn.Scattering.Lam (1 + 2 * ↑r * Complex.I))
+thm	RH.Plans.Horn.SpectralTriple.spar_ge	[]	∀ (T : RH.Plans.Horn.SpectralTriple) (j : ℕ), -(1 / 4) ≤ T.spar j
+thm	RH.Plans.Horn.limitPairing_eq_arch_sub_lefschetz	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dc : RH.Plans.Horn.TraceData},  RH.Plans.Horn.ContIsScattering adm Dc →   RH.Plans.Horn.AdmOK adm →    RH.Plans.Horn.ZetaPartIsPrimeSum adm →     ∀ {h : ℝ → ℝ},      adm h → RH.Plans.Horn.limitPairing Dc h = RH.Plans.Horn.archOne Dc h - RH.Plans.Horn.lefschetzOne h
+thm	RH.Plans.Horn.Scattering.cont_density_split	[]	∀ {r : ℝ},  r ≠ 0 →   -(1 / (4 * Real.pi)) * (logDeriv RH.Plans.Horn.Scattering.phi (1 / 2 + ↑r * Complex.I)).re =    1 / (2 * Real.pi) * ((1 / 2 + ↑r * Complex.I).digamma.re - Real.log Real.pi) +     1 / Real.pi * (logDeriv riemannZeta (1 + 2 * ↑r * Complex.I)).re
+def	RH.Plans.Horn.archOne	[]	RH.Plans.Horn.TraceData → (ℝ → ℝ) → ℝ
+thm	RH.Plans.Horn.Scattering.ne_one_one_sub	[]	∀ {r : ℝ}, r ≠ 0 → 1 - 2 * ↑r * Complex.I ≠ 1
+thm	RH.Plans.Horn.SpectralTriple.dEig_nonneg	[]	∀ (T : RH.Plans.Horn.SpectralTriple) (j : ℕ), 0 ≤ T.dEig j
+def	RH.Plans.Horn.TraceData.recOn	[]	{motive : RH.Plans.Horn.TraceData → Sort u} →  (t : RH.Plans.Horn.TraceData) →   ((K : ℝ → ℝ) →     (disc cont hyp par : (ℝ → ℝ) → ℝ) → motive { K := K, disc := disc, cont := cont, hyp := hyp, par := par }) →    motive t
+thm	RH.Plans.Horn.hornLimit_iff_hypConverges	[]	∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Plans.Horn.TraceData} {Dc : RH.Plans.Horn.TraceData},  (∀ (n : ℕ), (Dn n).IsCompact) →   (∀ (n : ℕ), RH.Plans.Horn.TraceData.Trace adm (Dn n)) →    RH.Plans.Horn.TraceData.Trace adm Dc →     RH.Plans.Horn.GeomIntegrable adm Dn Dc →      (RH.Plans.Horn.HornLimit adm Dn Dc ↔ RH.Plans.Horn.HypConverges adm Dn Dc)
+thm	RH.Plans.Horn.Scattering.logDeriv_Gammaℝ	[]	∀ {s : ℂ}, 0 < s.re → logDeriv Complex.Gammaℝ s = -(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (s / 2).digamma
+thm	RH.Plans.Horn.TraceData.mk.sizeOf_spec	[]	∀ (K : ℝ → ℝ) (disc cont hyp par : (ℝ → ℝ) → ℝ),  sizeOf { K := K, disc := disc, cont := cont, hyp := hyp, par := par } = 1
+def	RH.Plans.Horn.gFun	[]	(ℝ → ℝ) → ℝ → ℝ

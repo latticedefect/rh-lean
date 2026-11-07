@@ -1,0 +1,70 @@
+thm	RH.Plans.TriangleGeometric.dirichlet_sin	[]	∀ (p : ℝ) (M : ℕ), Real.sin p * ∑ j ∈ Finset.range M, Real.sin (↑(2 * j + 1) * p) = Real.sin (↑M * p) ^ 2
+thm	RH.Plans.TriangleGeometric.triKernel_sub_pslKernel	[]	∀ (n : ℕ) (r : ℝ),  RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r =   -(r * Real.tanh (Real.pi * r)) / (2 * ↑n) + RH.Plans.TriangleGeometric.ellipticTerm n r
+thm	RH.Plans.TriangleGeometric.ellipticKernel_dev_bound	[]	∃ C,  0 ≤ C ∧   ∀ (n : ℕ) (r : ℝ), |RH.Plans.TriangleGeometric.ellipticKernel n r - Real.log ↑n / Real.pi| ≤ C + Real.pi * |r| / 2
+def	RH.Plans.TriangleGeometric.reDigammaHalf	[]	ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.sum_Ioo_eq_range	[]	∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),  1 ≤ n → ∑ k ∈ Finset.Ioo 0 n, f k = ∑ i ∈ Finset.range (n - 1), f (i + 1)
+thm	RH.Plans.TriangleGeometric.remainder_vs_cusp_unconditional	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable h MeasureTheory.volume →   MeasureTheory.Integrable (fun r => r * h r) MeasureTheory.volume →    Filter.Tendsto     (fun n =>      (∫ (r : ℝ), h r * (RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r)) -        Real.log ↑n * (1 / (2 * Real.pi) * ∫ (r : ℝ), h r) -       RH.Plans.TriangleGeometric.cuspPsiTerm h)     Filter.atTop (nhds (1 / (2 * Real.pi) * ∫ (r : ℝ), h r * RH.Plans.TriangleGeometric.cuspDiff r))
+thm	RH.Plans.TriangleGeometric.integrable_h_reDigammaOne	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable h MeasureTheory.volume →   MeasureTheory.Integrable (fun r => r * h r) MeasureTheory.volume →    MeasureTheory.Integrable (fun r => h r * RH.Plans.TriangleGeometric.reDigammaOne r) MeasureTheory.volume
+thm	RH.Plans.TriangleGeometric.sinh_le_mul_cosh'	[]	∀ {a : ℝ}, 0 ≤ a → Real.sinh a ≤ a * Real.cosh a
+thm	RH.Plans.TriangleGeometric.re_inv_ofReal_add	[]	∀ (a r : ℝ), (1 / (↑a + ↑r * Complex.I)).re = a / (a ^ 2 + r ^ 2)
+thm	RH.Plans.TriangleGeometric.csc_mean_limit	[]	Filter.Tendsto (fun n => 1 / (2 * ↑n) * ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) - Real.log ↑n / Real.pi)  Filter.atTop (nhds ((Real.eulerMascheroniConstant + Real.log 2 - Real.log Real.pi) / Real.pi))
+thm	RH.Plans.TriangleGeometric.continuous_dslope_sinh	[]	Continuous (dslope Real.sinh 0)
+thm	RH.Plans.TriangleGeometric.csc_sum_split	[]	∀ (n : ℕ),  1 ≤ n →   ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) =    2 * ↑n / Real.pi * (↑(harmonic n) - 1 / ↑n) +      ↑n * (1 / ↑n * ∑ k ∈ Finset.range n, RH.Plans.TriangleGeometric.phiA ((↑k + 1) / ↑n)) +     2 / Real.pi
+thm	RH.Plans.TriangleGeometric.sinh_mul_sinh_le	[]	∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → Real.sinh a * Real.sinh b ≤ a * Real.cosh (a + b)
+thm	RH.Plans.TriangleGeometric.ellipticTerm_eq	[]	∀ (m : ℕ) (r : ℝ),  RH.Plans.TriangleGeometric.ellipticTerm m r =   (∑ k ∈ Finset.Ioo 0 m,     Real.cosh ((Real.pi - 2 * Real.pi * ↑k / ↑m) * r) / (4 * ↑m * Real.sin (Real.pi * ↑k / ↑m))) /    Real.cosh (Real.pi * r)
+thm	RH.Plans.TriangleGeometric.hh_mul_sin	[]	∀ (r : ℝ) {p : ℝ},  0 ≤ p →   p ≤ Real.pi → RH.Plans.TriangleGeometric.hh r p * Real.sin p = Real.sinh (r * p) * Real.sinh (r * (Real.pi - p))
+def	RH.Plans.TriangleGeometric.cuspDiff	[]	ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.ellipticTerm_continuous	[]	∀ (n : ℕ), Continuous (RH.Plans.TriangleGeometric.ellipticTerm n)
+thm	RH.Plans.TriangleGeometric.defect_summand	[]	∀ (r q : ℝ),  0 < q →   q < Real.pi →    0 ≤ Real.sinh (r * q) * Real.sinh (r * (Real.pi - q)) / Real.sin q / Real.cosh (Real.pi * r) ∧     Real.sinh (r * q) * Real.sinh (r * (Real.pi - q)) / Real.sin q / Real.cosh (Real.pi * r) ≤ Real.pi * |r| / 2
+thm	RH.Plans.TriangleGeometric.hh_continuousOn	[]	∀ (r : ℝ), ContinuousOn (RH.Plans.TriangleGeometric.hh r) (Set.Icc 0 Real.pi)
+def	RH.Plans.TriangleGeometric.phiA	[]	ℝ → ℝ
+def	RH.Plans.TriangleGeometric.Hq	[]	ℝ → ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.ellipticKernel_limit	[]	∀ (r : ℝ),  Filter.Tendsto (fun n => RH.Plans.TriangleGeometric.ellipticKernel n r - Real.log ↑n / Real.pi) Filter.atTop   (nhds (-((1 / 2 + ↑r * Complex.I).digamma.re + Real.log (2 * Real.pi)) / Real.pi))
+thm	RH.Plans.TriangleGeometric.sin_sq_sub_sin_sq'	[]	∀ (A B : ℝ), Real.sin A ^ 2 - Real.sin B ^ 2 = Real.sin (A + B) * Real.sin (A - B)
+def	RH.Plans.TriangleGeometric.psl2Area	[]	ℝ
+thm	RH.Plans.TriangleGeometric.remainder_vs_cusp	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable h MeasureTheory.volume →   MeasureTheory.Integrable (fun r => r * h r) MeasureTheory.volume →    MeasureTheory.Integrable (fun r => h r * RH.Plans.TriangleGeometric.reDigammaOne r) MeasureTheory.volume →     Filter.Tendsto      (fun n =>       (∫ (r : ℝ), h r * (RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r)) -         Real.log ↑n * (1 / (2 * Real.pi) * ∫ (r : ℝ), h r) -        RH.Plans.TriangleGeometric.cuspPsiTerm h)      Filter.atTop (nhds (1 / (2 * Real.pi) * ∫ (r : ℝ), h r * RH.Plans.TriangleGeometric.cuspDiff r))
+thm	RH.Plans.TriangleGeometric.defect_term_nonneg	[]	∀ {x q : ℝ},  0 ≤ x →   0 < q → q < Real.pi → 0 ≤ Real.sinh (x * q) * Real.sinh (x * (Real.pi - q)) / (Real.sin q * Real.cosh (Real.pi * x))
+thm	RH.Plans.TriangleGeometric.bn_eq	[]	∀ (r : ℝ) (n : ℕ),  1 ≤ n →   1 / ↑n *     ∑ k ∈ Finset.Ioo 0 n,      Real.sinh (r * (Real.pi * ↑k / ↑n)) * Real.sinh (r * (Real.pi - Real.pi * ↑k / ↑n)) /       Real.sin (Real.pi * ↑k / ↑n) =    1 / ↑n * ∑ k ∈ Finset.range n, RH.Plans.TriangleGeometric.hh r (Real.pi * ((↑k + 1) / ↑n)) -     1 / ↑n * RH.Plans.TriangleGeometric.hh r Real.pi
+thm	RH.Plans.TriangleGeometric.cuspDiff_zero	[]	RH.Plans.TriangleGeometric.cuspDiff 0 = 2 * Real.log 2 - Real.log Real.pi
+thm	RH.Plans.TriangleGeometric.E_eq	[]	∀ (r p : ℝ),  Real.sinh (r * p) * Real.sinh (r * (Real.pi - p)) = (Real.cosh (Real.pi * r) - Real.cosh (r * (Real.pi - 2 * p))) / 2
+thm	RH.Plans.TriangleGeometric.mem_integerComplement_of_im_ne	[]	∀ {z : ℂ}, z.im ≠ 0 → z ∈ Complex.integerComplement
+thm	RH.Plans.TriangleGeometric.Hq_mul_sin	[]	∀ (r : ℝ) {q : ℝ},  0 ≤ q →   q ≤ Real.pi / 2 → RH.Plans.TriangleGeometric.Hq r q * Real.sin q = Real.sinh (r * q) * Real.sinh (r * (Real.pi - q))
+thm	RH.Plans.TriangleGeometric.defect_term_le	[]	∀ {x q : ℝ},  0 ≤ x →   0 < q →    q < Real.pi →     Real.sinh (x * q) * Real.sinh (x * (Real.pi - q)) / (Real.sin q * Real.cosh (Real.pi * x)) ≤ Real.pi * x / 2
+thm	RH.Plans.TriangleGeometric.cot_sub_inv_bound	[]	∀ {x : ℝ}, 0 < x → x ≤ 1 → |Real.cos x / Real.sin x - 1 / x| ≤ 2 * x / 3
+def	RH.Plans.TriangleGeometric.ellipticKernel	[]	ℕ → ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.digamma_re_series	[]	∀ (r : ℝ),  HasSum (fun j => r ^ 2 / ((↑j + 1 / 2) * ((↑j + 1 / 2) ^ 2 + r ^ 2)))   ((1 / 2 + ↑r * Complex.I).digamma.re + 2 * Real.log 2 + Real.eulerMascheroniConstant)
+thm	RH.Plans.TriangleGeometric.integral_E_sin_odd	[]	∀ (r : ℝ) (n : ℕ),  Odd n →   ∫ (p : ℝ) in 0..Real.pi, Real.sinh (r * p) * Real.sinh (r * (Real.pi - p)) * Real.sin (↑n * p) =    4 * r ^ 2 * Real.cosh (Real.pi * r) / (↑n * (↑n ^ 2 + 4 * r ^ 2))
+thm	RH.Plans.TriangleGeometric.integrable_h_reDigammaHalf	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable h MeasureTheory.volume →   MeasureTheory.Integrable (fun r => r * h r) MeasureTheory.volume →    MeasureTheory.Integrable (fun r => h r * RH.Plans.TriangleGeometric.reDigammaHalf r) MeasureTheory.volume
+thm	RH.Plans.TriangleGeometric.sinc_pos_of_mem	[]	∀ {q : ℝ}, 0 ≤ q → q ≤ Real.pi / 2 → 0 < Real.sinc q
+thm	RH.Plans.TriangleGeometric.dslope_sinh_mul	[]	∀ (x : ℝ), dslope Real.sinh 0 x * x = Real.sinh x
+thm	RH.Plans.TriangleGeometric.ellipticKernel_eq_defect	[]	∀ (n : ℕ),  1 ≤ n →   ∀ (r : ℝ),    RH.Plans.TriangleGeometric.ellipticKernel n r =     1 / (2 * ↑n) * ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) - RH.Plans.TriangleGeometric.defect n r
+thm	RH.Plans.TriangleGeometric.integral_hh	[]	∀ (r S : ℝ),  HasSum (fun j => r ^ 2 / ((↑j + 1 / 2) * ((↑j + 1 / 2) ^ 2 + r ^ 2))) S →   ∫ (p : ℝ) in 0..Real.pi, RH.Plans.TriangleGeometric.hh r p = Real.cosh (Real.pi * r) * S
+thm	RH.Plans.TriangleGeometric.triangle_geometric_limit	[]	∀ (h : ℝ → ℝ),  MeasureTheory.Integrable h MeasureTheory.volume →   MeasureTheory.Integrable (fun r => r * h r) MeasureTheory.volume →    Filter.Tendsto     (fun n =>      (∫ (r : ℝ), h r * (RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r)) -       Real.log ↑n / (2 * Real.pi) * ∫ (r : ℝ), h r)     Filter.atTop     (nhds (∫ (r : ℝ), h r * (-((1 / 2 + ↑r * Complex.I).digamma.re + Real.log (2 * Real.pi)) / (2 * Real.pi))))
+def	RH.Plans.TriangleGeometric.pslKernel	[]	ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.cot_sum_zero	[]	∀ (n : ℕ), ∑ k ∈ Finset.Ioo 0 n, Real.cos (Real.pi * ↑k / ↑n) / Real.sin (Real.pi * ↑k / ↑n) = 0
+thm	RH.Plans.TriangleGeometric.triangleArea_sub	[]	∀ (n : ℕ), RH.Plans.TriangleGeometric.triangleArea n - RH.Plans.TriangleGeometric.psl2Area = -(2 * Real.pi) / ↑n
+def	RH.Plans.TriangleGeometric.identityKernel	[]	ℝ → ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.min_le_half_pi_sin	[]	∀ {q : ℝ}, 0 ≤ q → q ≤ Real.pi → min q (Real.pi - q) ≤ Real.pi / 2 * Real.sin q
+thm	RH.Plans.TriangleGeometric.riemann_lebesgue_cos	[]	∀ {h : ℝ → ℝ},  ContinuousOn h (Set.Icc 0 Real.pi) →   Filter.Tendsto (fun M => ∫ (p : ℝ) in 0..Real.pi, h p * Real.cos (2 * ↑M * p)) Filter.atTop (nhds 0)
+def	RH.Plans.TriangleGeometric.triKernel	[]	ℕ → ℝ → ℝ
+def	RH.Plans.TriangleGeometric.ellipticTerm	[]	ℕ → ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.ellipticKernel_continuous	[]	∀ (n : ℕ), Continuous (RH.Plans.TriangleGeometric.ellipticKernel n)
+thm	RH.Plans.TriangleGeometric.riemann_sum_tendsto	[]	∀ {φ : ℝ → ℝ},  ContinuousOn φ (Set.Icc 0 1) →   Filter.Tendsto (fun n => 1 / ↑n * ∑ k ∈ Finset.range n, φ ((↑k + 1) / ↑n)) Filter.atTop    (nhds (∫ (x : ℝ) in 0..1, φ x))
+thm	RH.Plans.TriangleGeometric.defect_bounds	[]	∀ (n : ℕ),  1 ≤ n →   ∀ (r : ℝ), 0 ≤ RH.Plans.TriangleGeometric.defect n r ∧ RH.Plans.TriangleGeometric.defect n r ≤ Real.pi * |r| / 2
+thm	RH.Plans.TriangleGeometric.integral_phiA	[]	∫ (u : ℝ) in 0..1, RH.Plans.TriangleGeometric.phiA u = 2 / Real.pi * Real.log (2 / Real.pi)
+thm	RH.Plans.TriangleGeometric.reDigammaOne_sub_half_bound	[]	∃ M, ∀ (r : ℝ), r ≠ 0 → |RH.Plans.TriangleGeometric.reDigammaOne r - RH.Plans.TriangleGeometric.reDigammaHalf r| ≤ M
+thm	RH.Plans.TriangleGeometric.reDigammaHalf_bound	[]	∃ A, 0 ≤ A ∧ ∀ (r : ℝ), |RH.Plans.TriangleGeometric.reDigammaHalf r| ≤ A + 4 * Real.pi * |r|
+thm	RH.Plans.TriangleGeometric.bn_limit	[]	∀ (r : ℝ),  Filter.Tendsto   (fun n =>    1 / ↑n *     ∑ k ∈ Finset.Ioo 0 n,      Real.sinh (r * (Real.pi * ↑k / ↑n)) * Real.sinh (r * (Real.pi - Real.pi * ↑k / ↑n)) /       Real.sin (Real.pi * ↑k / ↑n))   Filter.atTop (nhds (1 / Real.pi * ∫ (p : ℝ) in 0..Real.pi, RH.Plans.TriangleGeometric.hh r p))
+thm	RH.Plans.TriangleGeometric.integral_hh_sin_sq	[]	∀ (r : ℝ) (M : ℕ),  ∫ (p : ℝ) in 0..Real.pi, RH.Plans.TriangleGeometric.hh r p * Real.sin (↑M * p) ^ 2 =   ∑ j ∈ Finset.range M, 4 * r ^ 2 * Real.cosh (Real.pi * r) / (↑(2 * j + 1) * (↑(2 * j + 1) ^ 2 + 4 * r ^ 2))
+thm	RH.Plans.TriangleGeometric.triKernel_sub_bound	[]	∃ C,  0 ≤ C ∧   ∀ (n : ℕ) (r : ℝ),    |RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r -       Real.log ↑n / (2 * Real.pi)| ≤     C + 2 * |r|
+thm	RH.Plans.TriangleGeometric.triKernel_sub_continuous	[]	∀ (n : ℕ),  Continuous fun r =>   RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r - Real.log ↑n / (2 * Real.pi)
+def	RH.Plans.TriangleGeometric.reDigammaOne	[]	ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.reDigammaOne_continuousOn	[]	ContinuousOn RH.Plans.TriangleGeometric.reDigammaOne {0}ᶜ
+def	RH.Plans.TriangleGeometric.triangleArea	[]	ℕ → ℝ
+thm	RH.Plans.TriangleGeometric.triKernel_sub_limit	[]	∀ (r : ℝ),  Filter.Tendsto   (fun n =>    RH.Plans.TriangleGeometric.triKernel n r - RH.Plans.TriangleGeometric.pslKernel r - Real.log ↑n / (2 * Real.pi))   Filter.atTop (nhds (-((1 / 2 + ↑r * Complex.I).digamma.re + Real.log (2 * Real.pi)) / (2 * Real.pi)))
+def	RH.Plans.TriangleGeometric.hh	[]	ℝ → ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.ellipticKernel_eq	[]	∀ (n : ℕ) (r : ℝ),  1 ≤ n →   RH.Plans.TriangleGeometric.ellipticKernel n r =    1 / (2 * ↑n) * ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) -     (1 / ↑n *       ∑ k ∈ Finset.Ioo 0 n,        Real.sinh (r * (Real.pi * ↑k / ↑n)) * Real.sinh (r * (Real.pi - Real.pi * ↑k / ↑n)) /         Real.sin (Real.pi * ↑k / ↑n)) /      Real.cosh (Real.pi * r)
+def	RH.Plans.TriangleGeometric.defect	[]	ℕ → ℝ → ℝ
+thm	RH.Plans.TriangleGeometric.csc_sum_eq	[]	∀ (n : ℕ),  ∑ k ∈ Finset.Ioo 0 n, 1 / Real.sin (Real.pi * ↑k / ↑n) =   ∑ k ∈ Finset.Ioo 0 n, Real.cos (Real.pi * ↑k / (2 * ↑n)) / Real.sin (Real.pi * ↑k / (2 * ↑n))
+thm	RH.Plans.TriangleGeometric.phiA_continuousOn	[]	ContinuousOn RH.Plans.TriangleGeometric.phiA (Set.Icc 0 1)
+def	RH.Plans.TriangleGeometric.cuspPsiTerm	[]	(ℝ → ℝ) → ℝ

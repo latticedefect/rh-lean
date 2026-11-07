@@ -1,0 +1,1152 @@
+@@ Plans.Nov01.Ruelle.AsanoLemma :: ClassicalRH.LeeYang.AsanoLemma.asano_general [thm]
+∀ (A B C D : ℂ),
+  (∀ (x y : ℂ), ‖x‖ < 1 → ‖y‖ < 1 → A + B * x + C * y + D * (x * y) ≠ 0) →
+    ‖D‖ ≤ ‖A‖ ∧ ∀ (z : ℂ), ‖z‖ < 1 → A + D * z ≠ 0
+
+@@ Plans.Nov01.Ruelle.AsanoLemma :: ClassicalRH.LeeYang.AsanoLemma.biaffine_split [thm]
+∀ {n : ℕ} (w : Finset (Fin n) → ℂ) (z : Fin n → ℂ) (i j : Fin n),
+  i ≠ j →
+    ∑ S, w S * ∏ k ∈ S, z k =
+      ∑ S with i ∉ S ∧ j ∉ S, w S * ∏ k ∈ S, z k + z i * ∑ S with i ∈ S ∧ j ∉ S, w S * ∏ k ∈ S.erase i, z k +
+          z j * ∑ S with i ∉ S ∧ j ∈ S, w S * ∏ k ∈ S.erase j, z k +
+        z i * z j * ∑ S with i ∈ S ∧ j ∈ S, w S * ∏ k ∈ (S.erase i).erase j, z k
+
+@@ Plans.Nov01.Ruelle.AsanoLemma :: ClassicalRH.LeeYang.AsanoLemma.exists_unit_aligning [thm]
+∀ {u v : ℂ}, u ≠ 0 → v ≠ 0 → ∃ w, ‖w‖ = 1 ∧ u * w = ↑(‖u‖ / ‖v‖) * v
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.B167_pair_sum_range [thm]
+∀ (i j : Fin 15),
+  0 ≤ ClassicalRH.BrandtData.B167 i j + ClassicalRH.BrandtData.B167 j i ∧
+    ClassicalRH.BrandtData.B167 i j + ClassicalRH.BrandtData.B167 j i ≤ 6
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.J167 [def]
+Fin 15 → Fin 15 → ℝ
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.J167_le_one [thm]
+∀ (i j : Fin 15), ClassicalRH.LeeYang.Brandt167.J167 i j ≤ 1
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.J167_nonneg [thm]
+∀ (i j : Fin 15), 0 ≤ ClassicalRH.LeeYang.Brandt167.J167 i j
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.J167_symm [thm]
+∀ (i j : Fin 15), ClassicalRH.LeeYang.Brandt167.J167 i j = ClassicalRH.LeeYang.Brandt167.J167 j i
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.brandt167_zeros_on_circle [thm]
+∀ (β : ℝ),
+  0 < β → ∀ (z : ℂ), ClassicalRH.LeeYang.Brandt167.isingZ_diag 15 ClassicalRH.LeeYang.Brandt167.J167 β z = 0 → ‖z‖ = 1
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.isingWeight [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → ℝ → Finset (Fin n) → ℝ
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.isingWeight_compl [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ),
+  (∀ (i j : Fin n), J i j = J j i) →
+    ∀ (β : ℝ) (S : Finset (Fin n)),
+      ClassicalRH.LeeYang.Brandt167.isingWeight n J β (Finset.univ \ S) =
+        ClassicalRH.LeeYang.Brandt167.isingWeight n J β S
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.isingZ_diag [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → ℝ → ℂ → ℂ
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.isingZ_diag_eq_sum [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : ℂ),
+  ClassicalRH.LeeYang.Brandt167.isingZ_diag n J β z =
+    ∑ S, z ^ S.card * ↑(ClassicalRH.LeeYang.Brandt167.isingWeight n J β S)
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.isingZ_diag_self_inversive [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ),
+  (∀ (i j : Fin n), J i j = J j i) →
+    ∀ (β : ℝ) (z : ℂ),
+      z ≠ 0 →
+        ClassicalRH.LeeYang.Brandt167.isingZ_diag n J β z =
+          z ^ n *
+            ClassicalRH.LeeYang.Proof.conj
+              (ClassicalRH.LeeYang.Brandt167.isingZ_diag n J β (1 / ClassicalRH.LeeYang.Proof.conj z))
+
+@@ Plans.Nov01.Ruelle.Brandt167 :: ClassicalRH.LeeYang.Brandt167.lee_yang_brandt167 [thm]
+∀ (β : ℝ),
+  0 < β →
+    ∀ (z : Fin 15 → ℂ),
+      (∀ (k : Fin 15), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ 15 ClassicalRH.LeeYang.Brandt167.J167 β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.B167 [def]
+Matrix (Fin 15) (Fin 15) ℤ
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.B167_eichler_relation [thm]
+ClassicalRH.BrandtData.B167 * ClassicalRH.BrandtData.D167 =
+  ClassicalRH.BrandtData.D167 * ClassicalRH.BrandtData.B167.transpose
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.B167_threeRegular [thm]
+∀ (i : Fin 15), ∑ j, ClassicalRH.BrandtData.B167 i j = 3
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.D167 [def]
+Matrix (Fin 15) (Fin 15) ℤ
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.eichlerWeights [def]
+Fin 15 → ℤ
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.eichlerWeights_pos [thm]
+∀ (i : Fin 15), 0 < ClassicalRH.BrandtData.eichlerWeights i
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.orbitA_divisibility [thm]
+(ClassicalRH.BrandtData.B167 ^ 2 + ClassicalRH.BrandtData.B167 - 1).mulVec ClassicalRH.BrandtData.orbitA_kernel = 0
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.orbitA_kernel [def]
+Fin 15 → ℤ
+
+@@ Plans.Nov01.Ruelle.BrandtData :: ClassicalRH.BrandtData.orbitA_kernel_ne_zero [thm]
+ClassicalRH.BrandtData.orbitA_kernel ≠ 0
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling [ind]
+ℕ → Type
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.casesOn [def]
+{n : ℕ} →
+  {motive : ClassicalRH.LeeYang.Full.RealCoupling n → Sort u} →
+    (t : ClassicalRH.LeeYang.Full.RealCoupling n) →
+      ((edges : List (Fin n × Fin n)) →
+          (strengths : List ℝ) →
+            (len_eq : edges.length = strengths.length) →
+              (strengths_le : ∀ a ∈ strengths, |a| ≤ 1) →
+                motive { edges := edges, strengths := strengths, len_eq := len_eq, strengths_le := strengths_le }) →
+        motive t
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.ctorIdx [def]
+{n : ℕ} → ClassicalRH.LeeYang.Full.RealCoupling n → ℕ
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.edges [def]
+{n : ℕ} → ClassicalRH.LeeYang.Full.RealCoupling n → List (Fin n × Fin n)
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.len_eq [thm]
+∀ {n : ℕ} (self : ClassicalRH.LeeYang.Full.RealCoupling n), self.edges.length = self.strengths.length
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.mk.inj [thm]
+∀ {n : ℕ} {edges : List (Fin n × Fin n)} {strengths : List ℝ} {len_eq : edges.length = strengths.length}
+  {strengths_le : ∀ a ∈ strengths, |a| ≤ 1} {edges_1 : List (Fin n × Fin n)} {strengths_1 : List ℝ}
+  {len_eq_1 : edges_1.length = strengths_1.length} {strengths_le_1 : ∀ a ∈ strengths_1, |a| ≤ 1},
+  { edges := edges, strengths := strengths, len_eq := len_eq, strengths_le := strengths_le } =
+      { edges := edges_1, strengths := strengths_1, len_eq := len_eq_1, strengths_le := strengths_le_1 } →
+    edges = edges_1 ∧ strengths = strengths_1
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.mk.injEq [thm]
+∀ {n : ℕ} (edges : List (Fin n × Fin n)) (strengths : List ℝ) (len_eq : edges.length = strengths.length)
+  (strengths_le : ∀ a ∈ strengths, |a| ≤ 1) (edges_1 : List (Fin n × Fin n)) (strengths_1 : List ℝ)
+  (len_eq_1 : edges_1.length = strengths_1.length) (strengths_le_1 : ∀ a ∈ strengths_1, |a| ≤ 1),
+  ({ edges := edges, strengths := strengths, len_eq := len_eq, strengths_le := strengths_le } =
+      { edges := edges_1, strengths := strengths_1, len_eq := len_eq_1, strengths_le := strengths_le_1 }) =
+    (edges = edges_1 ∧ strengths = strengths_1)
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.mk.noConfusion [def]
+{n : ℕ} →
+  {P : Sort u} →
+    {edges : List (Fin n × Fin n)} →
+      {strengths : List ℝ} →
+        {len_eq : edges.length = strengths.length} →
+          {strengths_le : ∀ a ∈ strengths, |a| ≤ 1} →
+            {edges' : List (Fin n × Fin n)} →
+              {strengths' : List ℝ} →
+                {len_eq' : edges'.length = strengths'.length} →
+                  {strengths_le' : ∀ a ∈ strengths', |a| ≤ 1} →
+                    { edges := edges, strengths := strengths, len_eq := len_eq, strengths_le := strengths_le } =
+                        { edges := edges', strengths := strengths', len_eq := len_eq', strengths_le := strengths_le' } →
+                      (edges ≍ edges' → strengths = strengths' → P) → P
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.mk.sizeOf_spec [thm]
+∀ {n : ℕ} (edges : List (Fin n × Fin n)) (strengths : List ℝ) (len_eq : edges.length = strengths.length)
+  (strengths_le : ∀ a ∈ strengths, |a| ≤ 1),
+  sizeOf { edges := edges, strengths := strengths, len_eq := len_eq, strengths_le := strengths_le } =
+    1 + sizeOf edges + sizeOf strengths + sizeOf len_eq
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.noConfusion [def]
+{P : Sort u} →
+  {n : ℕ} →
+    {t : ClassicalRH.LeeYang.Full.RealCoupling n} →
+      {n' : ℕ} →
+        {t' : ClassicalRH.LeeYang.Full.RealCoupling n'} →
+          n = n' → t ≍ t' → ClassicalRH.LeeYang.Full.RealCoupling.noConfusionType P t t'
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.noConfusionType [def]
+Sort u →
+  {n : ℕ} → ClassicalRH.LeeYang.Full.RealCoupling n → {n' : ℕ} → ClassicalRH.LeeYang.Full.RealCoupling n' → Sort u
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.recOn [def]
+{n : ℕ} →
+  {motive : ClassicalRH.LeeYang.Full.RealCoupling n → Sort u} →
+    (t : ClassicalRH.LeeYang.Full.RealCoupling n) →
+      ((edges : List (Fin n × Fin n)) →
+          (strengths : List ℝ) →
+            (len_eq : edges.length = strengths.length) →
+              (strengths_le : ∀ a ∈ strengths, |a| ≤ 1) →
+                motive { edges := edges, strengths := strengths, len_eq := len_eq, strengths_le := strengths_le }) →
+        motive t
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.strengths [def]
+{n : ℕ} → ClassicalRH.LeeYang.Full.RealCoupling n → List ℝ
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.RealCoupling.strengths_le [thm]
+∀ {n : ℕ} (self : ClassicalRH.LeeYang.Full.RealCoupling n), ∀ a ∈ self.strengths, |a| ≤ 1
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.brandt_ising_nonvanishing_real [thm]
+∀ (n : ℕ) (A : Fin n → Fin n → ℝ),
+  (∀ (i j : Fin n), 0 ≤ A i j) →
+    (∀ (i j : Fin n), A i j ≤ 1) →
+      (∀ (i j : Fin n), A i j = A j i) →
+        ∀ (z : Fin n → ℂ),
+          (∀ (k : Fin n), ‖z k‖ < 1) → ∀ (i j : Fin n), i < j → 1 + ↑(A i j) * z i + ↑(A i j) * z j + z i * z j ≠ 0
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.lee_yang_at_framework_level [thm]
+∀ (n : ℕ) (A : Fin n → Fin n → ℝ),
+  (∀ (i j : Fin n), 0 ≤ A i j) →
+    (∀ (i j : Fin n), A i j ≤ 1) →
+      (∀ (i j : Fin n), A i j = A j i) →
+        ∀ (z : Fin n → ℂ),
+          (∀ (k : Fin n), ‖z k‖ < 1) → ∀ (i j : Fin n), i < j → 1 + ↑(A i j) * z i + ↑(A i j) * z j + z i * z j ≠ 0
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.single_edge_nonvanishing [thm]
+∀ {a : ℝ} {zᵢ zⱼ : ℂ}, |a| ≤ 1 → ‖zᵢ‖ < 1 → ‖zⱼ‖ < 1 → 1 + ↑a * zᵢ + ↑a * zⱼ + zᵢ * zⱼ ≠ 0
+
+@@ Plans.Nov01.Ruelle.Full :: ClassicalRH.LeeYang.Full.uncoupled_base [thm]
+∀ (n : ℕ) (z : Fin n → ℂ), (∀ (i : Fin n), ‖z i‖ < 1) → ∏ i, (1 + z i) ≠ 0
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.B167_apply_eq [thm]
+∀ (i j : Fin 15), ClassicalRH.BrandtData.B167 i j = RH.Thesis.Ramanujan167.brandt167 i j
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.B167_eq_brandt167 [thm]
+ClassicalRH.BrandtData.B167 = RH.Thesis.Ramanujan167.brandt167
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.J167_eq_Jsealed [thm]
+ClassicalRH.LeeYang.Brandt167.J167 = RH.ConnectRuelle.Jsealed
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.Jmass [def]
+Fin 15 → Fin 15 → ℝ
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.Jmass_nonneg [thm]
+∀ (i j : Fin 15), 0 ≤ RH.ConnectRuelle.Jmass i j
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.Jmass_symm [thm]
+∀ (i j : Fin 15), RH.ConnectRuelle.Jmass i j = RH.ConnectRuelle.Jmass j i
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.Jsealed [def]
+Fin 15 → Fin 15 → ℝ
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.Jsealed_nonneg [thm]
+∀ (i j : Fin 15), 0 ≤ RH.ConnectRuelle.Jsealed i j
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.Jsealed_symm [thm]
+∀ (i j : Fin 15), RH.ConnectRuelle.Jsealed i j = RH.ConnectRuelle.Jsealed j i
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.brandt167_ihara_rh_via_site [thm]
+∀ (v : Fin 15 → ℝ) (lam : ℝ),
+  (RH.Thesis.Ramanujan167.brandt167.map Int.cast).mulVec v = lam • v →
+    (fun i => ↑(RH.Thesis.Ramanujan167.mass167 i)) ⬝ᵥ v = 0 →
+      v ≠ 0 → ∀ (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 0 → Complex.normSq u = 1 / 2
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.brandt167_two_circle_theorems [thm]
+(∀ (β : ℝ), 0 < β → ∀ (z : ℂ), ClassicalRH.LeeYang.Brandt167.isingZ_diag 15 RH.ConnectRuelle.Jmass β z = 0 → ‖z‖ = 1) ∧
+  ∀ (v : Fin 15 → ℝ) (lam : ℝ),
+    (RH.Thesis.Ramanujan167.brandt167.map Int.cast).mulVec v = lam • v →
+      (fun i => ↑(RH.Thesis.Ramanujan167.mass167 i)) ⬝ᵥ v = 0 →
+        v ≠ 0 → ∀ (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 0 → Complex.normSq u = 1 / 2
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.eichler_mass [thm]
+∀ (i : Fin 15), ClassicalRH.BrandtData.eichlerWeights i * RH.Thesis.Ramanujan167.mass167 i = 6
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ihara_factor_eq_site [thm]
+∀ (lam : ℝ) (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 1 - ↑(lam / √2) * (↑√2 * u) + (↑√2 * u) ^ 2
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ihara_rh_of_leeYang_site [thm]
+∀ (lam : ℝ), lam ^ 2 ≤ 8 → ∀ (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 0 → Complex.normSq u = 1 / 2
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ising167_centered_zeros_real [thm]
+∀ (β σ : ℝ),
+  0 < β →
+    0 < σ →
+      ∀ (c : ℂ), c ≠ 0 → ∀ (t : ℂ), RH.ConnectRuelle.wZ 15 RH.ConnectRuelle.Jmass β σ (fun x => 1) c t = 0 → t.im = 0
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ising167_ne_zero [thm]
+∀ (β : ℝ),
+  0 < β →
+    ∀ (z : Fin 15 → ℂ),
+      (∀ (k : Fin 15), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ 15 RH.ConnectRuelle.Jmass β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ising167_ne_zero_sealed [thm]
+∀ (β : ℝ),
+  0 < β →
+    ∀ (z : Fin 15 → ℂ),
+      (∀ (k : Fin 15), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ 15 RH.ConnectRuelle.Jsealed β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ising167_zeros_on_circle [thm]
+∀ (β : ℝ), 0 < β → ∀ (z : ℂ), ClassicalRH.LeeYang.Brandt167.isingZ_diag 15 RH.ConnectRuelle.Jmass β z = 0 → ‖z‖ = 1
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ising167_zeros_on_circle_sealed [thm]
+∀ (β : ℝ), 0 < β → ∀ (z : ℂ), ClassicalRH.LeeYang.Brandt167.isingZ_diag 15 RH.ConnectRuelle.Jsealed β z = 0 → ‖z‖ = 1
+
+@@ Plans.Nov01.Ruelle.Ising167 :: RH.ConnectRuelle.ramanujan_iff_site [thm]
+∀ (lam : ℝ), lam ^ 2 ≤ 8 ↔ (lam / √2) ^ 2 ≤ 4
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.XiIsLeeYangLimit [def]
+Prop
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.exists_ne_zero_of_isOpen [thm]
+∀ {F : ℂ → ℂ}, Differentiable ℂ F → (∃ w, F w ≠ 0) → ∀ {U : Set ℂ}, IsOpen U → U.Nonempty → ∃ z ∈ U, F z ≠ 0
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.isingZ_inv [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ),
+  (∀ (i j : Fin n), J i j = J j i) →
+    ∀ (β : ℝ) (z : Fin n → ℂ),
+      (∀ (i : Fin n), z i ≠ 0) →
+        ClassicalRH.LeeYang.NSpinFull.isingZ n J β z =
+          (∏ i, z i) * ClassicalRH.LeeYang.NSpinFull.isingZ n J β fun i => (z i)⁻¹
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        ∀ (z : Fin n → ℂ), (∀ (i : Fin n), 1 < ‖z i‖) → ClassicalRH.LeeYang.NSpinFull.isingZ n J β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.leeYang_limit_realZeros [thm]
+∀ (n : ℕ → ℕ) (J : (k : ℕ) → Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : (k : ℕ) → Fin (n k) → ℝ) (c : ℕ → ℂ),
+  (∀ (k : ℕ), 0 < β k) →
+    (∀ (k : ℕ) (i j : Fin (n k)), 0 ≤ J k i j) →
+      (∀ (k : ℕ) (i j : Fin (n k)), J k i j = J k j i) →
+        (∀ (k : ℕ), 0 < σ k) →
+          (∀ (k : ℕ) (i : Fin (n k)), 0 < ω k i) →
+            (∀ (k : ℕ), c k ≠ 0) →
+              ∀ {F : ℂ → ℂ},
+                TendstoLocallyUniformly (fun k t => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t) F
+                    Filter.atTop →
+                  (∃ w, F w ≠ 0) → ∀ (z : ℂ), F z = 0 → z.im = 0
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.norm_wFug [thm]
+∀ {n : ℕ} (σ : ℝ) (ω : Fin n → ℝ) (t : ℂ) (i : Fin n), ‖RH.ConnectRuelle.wFug σ ω t i‖ = Real.exp (-(σ * ω i * t.im))
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.realRooted_limit_realZeros [thm]
+∀ {G : ℕ → ℂ → ℂ} {F : ℂ → ℂ},
+  (∀ (k : ℕ), Differentiable ℂ (G k)) →
+    (∀ (k : ℕ) (z : ℂ), G k z = 0 → z.im = 0) →
+      TendstoLocallyUniformly G F Filter.atTop → (∃ w, F w ≠ 0) → ∀ (z : ℂ), F z = 0 → z.im = 0
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.rh_of_leeYang_ising_approximants [thm]
+∀ (n : ℕ → ℕ) (J : (k : ℕ) → Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : (k : ℕ) → Fin (n k) → ℝ) (c : ℕ → ℂ),
+  (∀ (k : ℕ), 0 < β k) →
+    (∀ (k : ℕ) (i j : Fin (n k)), 0 ≤ J k i j) →
+      (∀ (k : ℕ) (i j : Fin (n k)), J k i j = J k j i) →
+        (∀ (k : ℕ), 0 < σ k) →
+          (∀ (k : ℕ) (i : Fin (n k)), 0 < ω k i) →
+            (∀ (k : ℕ), c k ≠ 0) →
+              TendstoLocallyUniformly (fun k t => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t)
+                  RH.ConnectLeeYang.xiLine Filter.atTop →
+                RiemannHypothesis
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.rh_of_leeYang_ising_diagonal [thm]
+∀ (n : ℕ → ℕ) (J : (k : ℕ) → Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (c : ℕ → ℂ),
+  (∀ (k : ℕ), 0 < β k) →
+    (∀ (k : ℕ) (i j : Fin (n k)), 0 ≤ J k i j) →
+      (∀ (k : ℕ) (i j : Fin (n k)), J k i j = J k j i) →
+        (∀ (k : ℕ), 0 < σ k) →
+          (∀ (k : ℕ), c k ≠ 0) →
+            TendstoLocallyUniformly (fun k t => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (fun x => 1) (c k) t)
+                RH.ConnectLeeYang.xiLine Filter.atTop →
+              RiemannHypothesis
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.rh_of_xiIsLeeYangLimit [thm]
+RH.ConnectRuelle.XiIsLeeYangLimit → RiemannHypothesis
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.wFug [def]
+{n : ℕ} → ℝ → (Fin n → ℝ) → ℂ → Fin n → ℂ
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.wZ [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → ℝ → ℝ → (Fin n → ℝ) → ℂ → ℂ → ℂ
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.wZ_differentiable [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ), Differentiable ℂ (RH.ConnectRuelle.wZ n J β σ ω c)
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.wZ_eq_sum [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c t : ℂ),
+  RH.ConnectRuelle.wZ n J β σ ω c t =
+    c *
+      ∑ S,
+        ↑(Real.exp (-2 * β * ∑ i ∈ S, ∑ j ∈ Finset.univ \ S, J i j)) *
+          Complex.exp (Complex.I * ↑(σ * (∑ i ∈ S, ω i - (∑ i, ω i) / 2)) * t)
+
+@@ Plans.Nov01.Ruelle.LeeYangFamily :: RH.ConnectRuelle.wZ_zeros_real [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        0 < σ → (∀ (i : Fin n), 0 < ω i) → c ≠ 0 → ∀ (t : ℂ), RH.ConnectRuelle.wZ n J β σ ω c t = 0 → t.im = 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.edge_step [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (z : Fin n → ℂ), (∀ (k : Fin n), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ n J β z ≠ 0) →
+      ∀ (i j : Fin n),
+        i ≠ j →
+          ∀ (t : ℝ),
+            0 ≤ t →
+              ∀ (z : Fin n → ℂ),
+                (∀ (k : Fin n), ‖z k‖ < 1) →
+                  ClassicalRH.LeeYang.NSpinFull.isingZ n (ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t) β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingWeight [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → ℝ → Finset (Fin n) → ℂ
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_ij [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n) (t : ℝ) (S : Finset (Fin n)),
+  i ∈ S →
+    j ∈ S →
+      ClassicalRH.LeeYang.NSpinFull.isingWeight n (ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t) β S =
+        ClassicalRH.LeeYang.NSpinFull.isingWeight n J β S
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_io [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n),
+  i ≠ j →
+    ∀ (t : ℝ) (S : Finset (Fin n)),
+      i ∈ S →
+        j ∉ S →
+          ClassicalRH.LeeYang.NSpinFull.isingWeight n (ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t) β S =
+            ↑(Real.exp (-2 * β * t)) * ClassicalRH.LeeYang.NSpinFull.isingWeight n J β S
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_ne [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n) (t : ℝ) (S : Finset (Fin n)),
+  i ∉ S →
+    j ∉ S →
+      ClassicalRH.LeeYang.NSpinFull.isingWeight n (ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t) β S =
+        ClassicalRH.LeeYang.NSpinFull.isingWeight n J β S
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_oj [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n),
+  i ≠ j →
+    ∀ (t : ℝ) (S : Finset (Fin n)),
+      i ∉ S →
+        j ∈ S →
+          ClassicalRH.LeeYang.NSpinFull.isingWeight n (ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t) β S =
+            ↑(Real.exp (-2 * β * t)) * ClassicalRH.LeeYang.NSpinFull.isingWeight n J β S
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingZ [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → ℝ → (Fin n → ℂ) → ℂ
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingZ_eq_sum [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : Fin n → ℂ),
+  ClassicalRH.LeeYang.NSpinFull.isingZ n J β z = ∑ S, ClassicalRH.LeeYang.NSpinFull.isingWeight n J β S * ∏ k ∈ S, z k
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.isingZ_zero [thm]
+∀ (J : Fin 0 → Fin 0 → ℝ) (β : ℝ) (z : Fin 0 → ℂ), ClassicalRH.LeeYang.NSpinFull.isingZ 0 J β z = 1
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.ising_weight_empty [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ), Real.exp (-2 * β * ∑ i ∈ ∅, ∑ j ∈ Finset.univ \ ∅, J i j) = 1
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.ising_weight_le_one [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) → ∀ (S : Finset (Fin n)), Real.exp (-2 * β * ∑ i ∈ S, ∑ j ∈ Finset.univ \ S, J i j) ≤ 1
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.ising_weight_pos [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (S : Finset (Fin n)),
+  0 < Real.exp (-2 * β * ∑ i ∈ S, ∑ j ∈ Finset.univ \ S, J i j)
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.lee_yang_at_level_167 [thm]
+∀ (J : Fin 15 → Fin 15 → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin 15), 0 ≤ J i j) →
+      (∀ (i j : Fin 15), J i j ≤ 1) →
+        (∀ (i j : Fin 15), J i j = J j i) →
+          ∀ (z : Fin 15 → ℂ), (∀ (k : Fin 15), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ 15 J β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.lee_yang_n_spin_ferromagnetic [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j ≤ 1) →
+        (∀ (i j : Fin n), J i j = J j i) →
+          ∀ (z : Fin n → ℂ), (∀ (k : Fin n), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ n J β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.ruelle_asano_factorization [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        ∀ (z : Fin n → ℂ),
+          (∀ (k : Fin n), ‖z k‖ < 1) → ∏ i, (1 + z i) ≠ 0 → ClassicalRH.LeeYang.NSpinFull.isingZ n J β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.ruelle_core [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        ∀ (z : Fin n → ℂ), (∀ (k : Fin n), ‖z k‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ n J β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.ruelle_core_aux [thm]
+∀ (n : ℕ) (β : ℝ),
+  0 < β →
+    ∀ (k : ℕ) (J : Fin n → Fin n → ℝ),
+      {r | r.1 ≠ r.2 ∧ J r.1 r.2 ≠ 0}.card = k →
+        (∀ (p q : Fin n), 0 ≤ J p q) →
+          (∀ (p q : Fin n), J p q = J q p) →
+            ∀ (z : Fin n → ℂ), (∀ (m : Fin n), ‖z m‖ < 1) → ClassicalRH.LeeYang.NSpinFull.isingZ n J β z ≠ 0
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.updateEdge [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → Fin n → Fin n → ℝ → Fin n → Fin n → ℝ
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.updateEdge_comm [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (i j : Fin n) (t : ℝ),
+  ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t = ClassicalRH.LeeYang.NSpinFull.updateEdge n J j i t
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.updateEdge_nonneg [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ),
+  (∀ (p q : Fin n), 0 ≤ J p q) →
+    ∀ (i j : Fin n) (t : ℝ), 0 ≤ t → ∀ (p q : Fin n), 0 ≤ ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t p q
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.updateEdge_symm [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ),
+  (∀ (p q : Fin n), J p q = J q p) →
+    ∀ (i j : Fin n) (t : ℝ) (p q : Fin n),
+      ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t p q = ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j t q p
+
+@@ Plans.Nov01.Ruelle.NSpinFull :: ClassicalRH.LeeYang.NSpinFull.updateEdge_updateEdge_cancel [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ),
+  (∀ (p q : Fin n), J p q = J q p) →
+    ∀ (i j : Fin n),
+      ClassicalRH.LeeYang.NSpinFull.updateEdge n (ClassicalRH.LeeYang.NSpinFull.updateEdge n J i j (-J i j)) i j
+          (J i j) =
+        J
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.free_gas_zero_re_half [thm]
+∀ (n : ℕ) (p : Fin n → ℝ), (∀ (i : Fin n), 1 < p i) → ∀ (s : ℂ), ∏ i, (1 + ↑(p i) ^ (1 / 2 - s)) = 0 → s.re = 1 / 2
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.norm_primeFugacity [thm]
+∀ {n : ℕ} (p : Fin n → ℝ) (s : ℂ) (i : Fin n),
+  0 < p i → ‖RHClose.PrimonFerromagnet.primeFugacity p s i‖ = p i ^ (1 / 2 - s.re)
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.primeFugacity [def]
+{n : ℕ} → (Fin n → ℝ) → ℂ → Fin n → ℂ
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.primonZ [def]
+(n : ℕ) → (Fin n → Fin n → ℝ) → ℝ → (Fin n → ℝ) → ℂ → ℂ
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        ∀ (p : Fin n → ℝ),
+          (∀ (i : Fin n), 1 < p i) → ∀ (s : ℂ), 1 / 2 < s.re → RHClose.PrimonFerromagnet.primonZ n J β p s ≠ 0
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        ∀ (p : Fin n → ℝ),
+          (∀ (i : Fin n), 1 < p i) → ∀ (s : ℂ), s.re < 1 / 2 → RHClose.PrimonFerromagnet.primonZ n J β p s ≠ 0
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.primonZ_zero_coupling [thm]
+∀ (n : ℕ) (β : ℝ) (p : Fin n → ℝ) (s : ℂ),
+  RHClose.PrimonFerromagnet.primonZ n (fun x x_1 => 0) β p s = ∏ i, (1 + ↑(p i) ^ (1 / 2 - s))
+
+@@ Plans.Nov01.Ruelle.PrimonFerromagnet :: RHClose.PrimonFerromagnet.primonZ_zero_re [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ),
+  0 < β →
+    (∀ (i j : Fin n), 0 ≤ J i j) →
+      (∀ (i j : Fin n), J i j = J j i) →
+        ∀ (p : Fin n → ℝ),
+          (∀ (i : Fin n), 1 < p i) → ∀ (s : ℂ), RHClose.PrimonFerromagnet.primonZ n J β p s = 0 → s.re = 1 / 2
+
+@@ Plans.Nov01.Ruelle.PrimonStages :: RH.ConnectRuelle.primeFugacity_eq_wFug [thm]
+∀ {n : ℕ} (p : Fin n → ℝ),
+  (∀ (i : Fin n), 0 < p i) →
+    ∀ (s : ℂ),
+      RHClose.PrimonFerromagnet.primeFugacity p s =
+        RH.ConnectRuelle.wFug 1 (fun i => Real.log (p i)) (Complex.I * (s - 1 / 2))
+
+@@ Plans.Nov01.Ruelle.PrimonStages :: RH.ConnectRuelle.primonZ_differentiable [thm]
+∀ (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (p : Fin n → ℝ),
+  (∀ (i : Fin n), 0 < p i) → Differentiable ℂ fun s => RHClose.PrimonFerromagnet.primonZ n J β p s
+
+@@ Plans.Nov01.Ruelle.PrimonStages :: RH.ConnectRuelle.rh_of_primon_stages [thm]
+∀ (L : ℂ → ℂ),
+  AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+    L 2 ≠ 0 →
+      (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+        ∀ (n : ℕ → ℕ) (J : (k : ℕ) → Fin (n k) → Fin (n k) → ℝ) (β : ℕ → ℝ) (p : (k : ℕ) → Fin (n k) → ℝ),
+          (∀ (k : ℕ), 0 < β k) →
+            (∀ (k : ℕ) (i j : Fin (n k)), 0 ≤ J k i j) →
+              (∀ (k : ℕ) (i j : Fin (n k)), J k i j = J k j i) →
+                (∀ (k : ℕ) (i : Fin (n k)), 1 < p k i) →
+                  TendstoLocallyUniformlyOn (fun k s => RHClose.PrimonFerromagnet.primonZ (n k) (J k) (β k) (p k) s) L
+                      Filter.atTop {s | 1 / 2 < s.re} →
+                    RiemannHypothesis
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.asano_contraction [thm]
+∀ {g h w : ℂ}, g ≠ 0 → ‖w‖ < 1 → ‖h‖ ≤ ‖g‖ → g + w * h ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.base_case_nonvanishing [thm]
+∀ (z : ℂ), ‖z‖ < 1 → 1 + z ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.blaschke_identity [thm]
+∀ (a z : ℂ),
+  Complex.normSq (ClassicalRH.LeeYang.Proof.conj a + z) - Complex.normSq (1 + a * z) =
+    (Complex.normSq a - 1) * (1 - Complex.normSq z)
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.blaschke_norm_eq_on_circle [thm]
+∀ {a z : ℂ}, Complex.normSq z = 1 → ‖ClassicalRH.LeeYang.Proof.conj a + z‖ = ‖1 + a * z‖
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.blaschke_norm_le [thm]
+∀ {a z : ℂ}, Complex.normSq a ≤ 1 → Complex.normSq z ≤ 1 → ‖ClassicalRH.LeeYang.Proof.conj a + z‖ ≤ ‖1 + a * z‖
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.blaschke_real [thm]
+∀ {a z₁ : ℂ},
+  Complex.normSq a ≤ 1 → Complex.normSq z₁ ≤ 1 → ClassicalRH.LeeYang.Proof.conj a = a → ‖a + z₁‖ ≤ ‖1 + a * z₁‖
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.conj [def]
+ℂ → ℂ
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.eichler_is_ferromagnetic [thm]
+∀ (n : ℕ), 0 ≤ ArithmeticFunction.vonMangoldt n
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.lee_yang_circle_two_spins [thm]
+∀ {a : ℂ}, ‖a‖ ≤ 1 → ∀ (z : ℂ), 1 + a * z + ClassicalRH.LeeYang.Proof.conj a * z + z * z = 0 → ‖z‖ = 1
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.lee_yang_induction [thm]
+∀ {g h z : ℂ}, g ≠ 0 → ‖z‖ < 1 → ‖h‖ ≤ ‖g‖ → g + z * h ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.lee_yang_three_spins_real [thm]
+∀ {a z₁ z₂ z₃ : ℂ},
+  ‖a‖ ≤ 1 →
+    ClassicalRH.LeeYang.Proof.conj a = a →
+      ‖z₁‖ < 1 → ‖z₂‖ < 1 → ‖z₃‖ < 1 → (1 + a * z₂) * (1 + a * z₁ + z₃ * (a + z₁)) ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.lee_yang_two_spins [thm]
+∀ {a z₁ z₂ : ℂ}, ‖a‖ ≤ 1 → ‖z₁‖ < 1 → ‖z₂‖ < 1 → 1 + a * z₁ + ClassicalRH.LeeYang.Proof.conj a * z₂ + z₁ * z₂ ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.ne_zero_of_norm_lt [thm]
+∀ {a b : ℂ}, ‖a‖ < ‖b‖ → b + a ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.no_zeros_outside_of_no_zeros_inside [thm]
+∀ {f : ℂ → ℂ} {n : ℕ},
+  (∀ (z : ℂ), z ≠ 0 → f z = z ^ n * ClassicalRH.LeeYang.Proof.conj (f (1 / ClassicalRH.LeeYang.Proof.conj z))) →
+    (∀ (z : ℂ), ‖z‖ < 1 → f z ≠ 0) → ∀ (z : ℂ), 1 < ‖z‖ → f z ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.nonvanishing_of_ratio_bound [thm]
+∀ {g h w : ℂ}, g ≠ 0 → ‖w‖ < 1 → ‖h‖ ≤ ‖g‖ → g + w * h ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.normSq_le_one_of_norm_le_one [thm]
+∀ {a : ℂ}, ‖a‖ ≤ 1 → Complex.normSq a ≤ 1
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.norm_mul_lt_one [thm]
+∀ {a z : ℂ}, ‖a‖ ≤ 1 → ‖z‖ < 1 → ‖a * z‖ < 1
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.uncoupled_nonvanishing [thm]
+∀ (n : ℕ) (z : Fin n → ℂ), (∀ (i : Fin n), ‖z i‖ < 1) → ClassicalRH.LeeYang.Proof.uncoupled_partition n z ≠ 0
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.uncoupled_partition [def]
+(n : ℕ) → (Fin n → ℂ) → ℂ
+
+@@ Plans.Nov01.Ruelle.Proof :: ClassicalRH.LeeYang.Proof.zeros_on_unit_circle [thm]
+∀ {f : ℂ → ℂ} {n : ℕ},
+  (∀ (z : ℂ), z ≠ 0 → f z = z ^ n * ClassicalRH.LeeYang.Proof.conj (f (1 / ClassicalRH.LeeYang.Proof.conj z))) →
+    (∀ (z : ℂ), ‖z‖ < 1 → f z ≠ 0) → ∀ (z : ℂ), f z = 0 → ‖z‖ = 1
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.Pre [def]
+{W : Type} → [inst : AddCommGroup W] → [inst_1 : _root_.Module ℝ W] → (W →ₗ[ℝ] W →ₗ[ℝ] ℝ) → Type
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.exists_sqNorm_iff_nonneg [thm]
+∀ {W : Type} [inst : AddCommGroup W] [inst_1 : _root_.Module ℝ W] (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ),
+  (∀ (u v : W), (B u) v = (B v) u) → ((∃ H x x_1 U, ∀ (w : W), ‖U w‖ ^ 2 = (B w) w) ↔ ∀ (w : W), 0 ≤ (B w) w)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.gns_sq_norm [thm]
+∀ {A : Type u_1} [inst : NonUnitalCStarAlgebra A] [inst_1 : PartialOrder A] [inst_2 : StarOrderedRing A] (f : A →ₚ[ℂ] ℂ)
+  (a : A), ‖↑(f.toPreGNS a)‖ ^ 2 = (f (star a * a)).re
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.instAddCommGroupPre [def]
+{W : Type} →
+  [inst : AddCommGroup W] → [inst_1 : _root_.Module ℝ W] → (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) → AddCommGroup (RH.BostConnes.Pre B)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.instModuleRealPre [def]
+{W : Type} →
+  [inst : AddCommGroup W] →
+    [inst_1 : _root_.Module ℝ W] → (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) → _root_.Module ℝ (RH.BostConnes.Pre B)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.mkPre [def]
+{W : Type} →
+  [inst : AddCommGroup W] → [inst_1 : _root_.Module ℝ W] → (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) → W ≃ₗ[ℝ] RH.BostConnes.Pre B
+
+@@ Scan.plans_2026_11_01.bostconnes.BCGNS :: RH.BostConnes.preCore [def]
+{W : Type} →
+  [inst : AddCommGroup W] →
+    [inst_1 : _root_.Module ℝ W] →
+      (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) →
+        (∀ (u v : W), (B u) v = (B v) u) → (∀ (v : W), 0 ≤ (B v) v) → PreInnerProductSpace.Core ℝ (RH.BostConnes.Pre B)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.fermiGas_limit_ne_zero [thm]
+∀ {s : ℂ}, 3 / 2 < s.re → riemannZeta (s - 1 / 2) / riemannZeta (2 * s - 1) ≠ 0
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.fermiGas_tendsto_lee_yang [thm]
+∀ {s : ℂ},
+  3 / 2 < s.re →
+    Filter.Tendsto (fun N => ∏ p ∈ N.primesBelow, (1 + ↑p ^ (1 / 2 - s))) Filter.atTop
+      (nhds (riemannZeta (s - 1 / 2) / riemannZeta (2 * s - 1)))
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.fermiGas_tendsto_lee_yang.fermiGas_tendsto' [thm]
+∀ {s : ℂ},
+  1 < s.re →
+    Filter.Tendsto (fun N => ∏ p ∈ N.primesBelow, (1 + ↑p ^ (-s))) Filter.atTop
+      (nhds (riemannZeta s / riemannZeta (2 * s)))
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.primeFugacity_eq_bc [thm]
+∀ {n : ℕ} (p : Fin n → ℝ) (s : ℂ) (i : Fin n), RHClose.PrimonFerromagnet.primeFugacity p s i = ↑(p i) ^ (-(s - 1 / 2))
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.primeGas_zero_re [thm]
+∀ (S : Finset ℕ),
+  (∀ q ∈ S, Nat.Prime q) →
+    ∀ (J : Fin S.card → Fin S.card → ℝ) (β : ℝ),
+      0 < β →
+        (∀ (i j : Fin S.card), 0 ≤ J i j) →
+          (∀ (i j : Fin S.card), J i j = J j i) →
+            ∀ (s : ℂ), RHClose.PrimonFerromagnet.primonZ S.card J β (RH.BostConnes.primesOn S) s = 0 → s.re = 1 / 2
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.primesOn [def]
+(S : Finset ℕ) → Fin S.card → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.primonZ_zero_eq_bcFermi [thm]
+∀ (n : ℕ) (β : ℝ) (p : Fin n → ℝ) (s : ℂ),
+  RHClose.PrimonFerromagnet.primonZ n (fun x x_1 => 0) β p s = ∏ i, (1 + ↑(p i) ^ (-(s - 1 / 2)))
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.primon_fugacity_summable_iff [thm]
+∀ (σ : ℝ), (Summable fun p => ↑↑p ^ (1 / 2 - σ)) ↔ 3 / 2 < σ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCLeeYang :: RH.BostConnes.prod_primesOn [thm]
+∀ (S : Finset ℕ) (f : ℝ → ℂ), ∏ i, f (RH.BostConnes.primesOn S i) = ∏ q ∈ S, f ↑q
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcEuler [thm]
+∀ {s : ℂ},
+  1 < s.re → Filter.Tendsto (fun N => ∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s))⁻¹) Filter.atTop (nhds (riemannZeta s))
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcWeight [def]
+ℝ → ℕ → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcWeight_eq [thm]
+∀ (β : ℝ) (n : ℕ), RH.BostConnes.bcWeight β n = 1 / (↑n + 1) ^ β
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcZ [def]
+ℝ → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcZ_eq_tsum_nat [thm]
+∀ {β : ℝ}, 1 < β → RH.BostConnes.bcZ β = ∑' (n : ℕ), 1 / ↑n ^ β
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcZ_eq_zeta [thm]
+∀ {β : ℝ}, 1 < β → ↑(RH.BostConnes.bcZ β) = riemannZeta ↑β
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcZ_residue [thm]
+Filter.Tendsto (fun β => (β - 1) * RH.BostConnes.bcZ β) (nhdsWithin 1 (Set.Ioi 1)) (nhds 1)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcZ_summable_iff [thm]
+∀ (β : ℝ), Summable (RH.BostConnes.bcWeight β) ↔ 1 < β
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bcZ_tendsto_atTop [thm]
+Filter.Tendsto RH.BostConnes.bcZ (nhdsWithin 1 (Set.Ioi 1)) Filter.atTop
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.bc_local_factor [thm]
+∀ {β : ℝ},
+  0 < β → ∀ {p : ℕ}, 2 ≤ p → ∑' (k : ℕ), Real.exp (-β * (↑k * Real.log ↑p)) = (1 - Real.exp (-β * Real.log ↑p))⁻¹
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.fermiGas_tendsto [thm]
+∀ {s : ℂ},
+  1 < s.re →
+    Filter.Tendsto (fun N => ∏ p ∈ N.primesBelow, (1 + ↑p ^ (-s))) Filter.atTop
+      (nhds (riemannZeta s / riemannZeta (2 * s)))
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.norm_prime_cpow_lt_one [thm]
+∀ {s : ℂ}, 1 < s.re → ∀ {p : ℕ}, Nat.Prime p → ‖↑p ^ (-s)‖ < 1
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.not_summable_of_le_one [thm]
+∀ {β : ℝ}, β ≤ 1 → ¬Summable (RH.BostConnes.bcWeight β)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.one_add_eq_div [thm]
+∀ {x : ℂ}, ‖x‖ < 1 → 1 + x = (1 - x)⁻¹ / (1 - x ^ 2)⁻¹
+
+@@ Scan.plans_2026_11_01.bostconnes.BCPartition :: RH.BostConnes.primes_gas_summable_iff [thm]
+∀ (σ : ℝ), (Summable fun p => ↑↑p ^ (-σ)) ↔ 1 < σ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.arch [def]
+(ℝ → ℝ) → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.autocorr_posDef [thm]
+∀ {g : ℝ → ℝ},
+  Continuous g →
+    HasCompactSupport g →
+      ∀ {ι : Type u_1} (s : Finset ι) (t c : ι → ℝ), 0 ≤ ∑ i ∈ s, ∑ j ∈ s, c i * c j * RH.Thesis.autocorr g (t i - t j)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.dirichlet [def]
+ℝ → (ℝ → ℝ) → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.dirichlet_nonneg [thm]
+∀ (x : ℝ) (g : ℝ → ℝ), 0 ≤ RH.BostConnes.dirichlet x g
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.int_shift [thm]
+∀ {g : ℝ → ℝ},
+  Continuous g →
+    HasCompactSupport g → ∀ (a b : ℝ), MeasureTheory.Integrable (fun w => g (w + a) * g (w + b)) MeasureTheory.volume
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.lam [def]
+ℕ → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.lamSum [def]
+ℝ → ℝ
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.lamSum_nonneg [thm]
+∀ (x : ℝ), 0 ≤ RH.BostConnes.lamSum x
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.lam_nonneg [thm]
+∀ (n : ℕ), 0 ≤ RH.BostConnes.lam n
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.primeComb_eq_diag [thm]
+∀ (x : ℝ) (g : ℝ → ℝ),
+  RH.Thesis.primeComb x g = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, RH.BostConnes.lam n * RH.Thesis.autocorr g (Real.log ↑n)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.primeComb_eq_dirichlet [thm]
+∀ {x : ℝ} {g : ℝ → ℝ},
+  RH.Thesis.IsWindow x g →
+    RH.Thesis.primeComb x g = RH.BostConnes.lamSum x * RH.Thesis.autocorr g 0 - RH.BostConnes.dirichlet x g / 2
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.sqDist_eq [thm]
+∀ {g : ℝ → ℝ},
+  Continuous g →
+    HasCompactSupport g →
+      ∀ (t : ℝ), ∫ (w : ℝ), (g w - g (w + t)) ^ 2 = 2 * RH.Thesis.autocorr g 0 - 2 * RH.Thesis.autocorr g t
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.weilForm_eq_dirichlet [thm]
+∀ {x : ℝ} {g : ℝ → ℝ},
+  RH.Thesis.IsWindow x g →
+    RH.Thesis.weilForm x g =
+      2 * RH.Thesis.poleMoment g ^ 2 + RH.BostConnes.arch g - 2 * RH.BostConnes.lamSum x * RH.Thesis.autocorr g 0 +
+        RH.BostConnes.dirichlet x g
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.weilForm_ge_remainder [thm]
+∀ {x : ℝ} {g : ℝ → ℝ},
+  RH.Thesis.IsWindow x g →
+    RH.Thesis.weilForm x g ≥
+      2 * RH.Thesis.poleMoment g ^ 2 + RH.BostConnes.arch g - 2 * RH.BostConnes.lamSum x * RH.Thesis.autocorr g 0
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.weilForm_nonneg_iff_dominance [thm]
+∀ {x : ℝ} {g : ℝ → ℝ},
+  RH.Thesis.IsWindow x g →
+    (0 ≤ RH.Thesis.weilForm x g ↔
+      2 * RH.BostConnes.lamSum x * RH.Thesis.autocorr g 0 ≤
+        2 * RH.Thesis.poleMoment g ^ 2 + RH.BostConnes.arch g + RH.BostConnes.dirichlet x g)
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.window_compact [thm]
+∀ {x : ℝ} {g : ℝ → ℝ}, RH.Thesis.IsWindow x g → HasCompactSupport g
+
+@@ Scan.plans_2026_11_01.bostconnes.BCSpec :: RH.BostConnes.window_continuous [thm]
+∀ {x : ℝ} {g : ℝ → ℝ}, RH.Thesis.IsWindow x g → Continuous g
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.L_ne_zero_of_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              ∀ (s : ℂ), 1 / 2 < s.re → L s ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.L_ne_zero_of_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              ∀ (s : ℂ), 1 / 2 < s.re → L s ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.leaf_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} → RH.Hub.Leaf
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.leaf_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} → RH.Hub.Leaf
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.photonFree_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              RH.Thesis.PhotonFree.PhotonFreePositivity
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.photonFree_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              RH.Thesis.PhotonFree.PhotonFreePositivity
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.stability_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              RH.Thesis.StabilityHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.stability_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              RH.Thesis.StabilityHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.widenCore_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              ∀ (n : ℕ),
+                2 ≤ n →
+                  RH.Thesis.Transfer.PFLevel ↑n →
+                    ∀ (g : ℝ → ℝ),
+                      RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.widenCore_of_leeYang_stages [thm]
+∀ (a : ℕ → ℝ),
+  (∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p) →
+    ∀ (L : ℂ → ℂ),
+      AnalyticOnNhd ℂ L {s | 1 / 2 < s.re} →
+        L 2 ≠ 0 →
+          (∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0) →
+            TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re} →
+              ∀ (n : ℕ),
+                2 ≤ n →
+                  RH.Thesis.Transfer.PFLevel ↑n →
+                    ∀ (g : ℝ → ℝ),
+                      RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis [thm]
+(∀ (n : ℕ),
+    2 ≤ n →
+      RH.Thesis.Transfer.PFLevel ↑n →
+        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g) ↔
+  RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.Composites :: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis [thm]
+(∀ (n : ℕ),
+    2 ≤ n →
+      RH.Thesis.Transfer.PFLevel ↑n →
+        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g) ↔
+  RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.affine_inverse [thm]
+∀ (ρ : ℂ), 1 / 2 + RH.ConnectLeeYang.toT ρ * Complex.I = ρ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.realZeros_of_leeYang [thm]
+∀ {P : ℂ → ℂ} {c : ℂ} {σ : ℝ},
+  0 < σ →
+    c ≠ 0 →
+      (∀ (z : ℂ), ‖z‖ < 1 → P z ≠ 0) →
+        (∀ (z : ℂ), z ≠ 0 → P z = 0 → P ((starRingEnd ℂ) z)⁻¹ = 0) →
+          ∀ (t : ℂ), c * P (Complex.exp (Complex.I * ↑σ * t)) = 0 → t.im = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.rh_iff_realRooted_approximants [thm]
+RiemannHypothesis ↔
+  ∃ F,
+    (∀ (k : ℕ), Differentiable ℂ (F k)) ∧
+      (∀ (k : ℕ) (z : ℂ), F k z = 0 → z.im = 0) ∧ TendstoLocallyUniformly F RH.ConnectLeeYang.xiLine Filter.atTop
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.rh_of_deBruijn_sequence [thm]
+∀ (H : ℝ → ℂ → ℂ) (t : ℕ → ℝ) (c : ℂ),
+  c ≠ 0 →
+    (∀ (x : ℝ), Differentiable ℂ (H x)) →
+      (∀ (k : ℕ) (z : ℂ), H (t k) z = 0 → z.im = 0) →
+        TendstoLocallyUniformly (fun k z => H (t k) z) (fun z => c * RH.ConnectLeeYang.xiLine z) Filter.atTop →
+          RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.rh_of_leeYang_approximants [thm]
+∀ (P : ℕ → ℂ → ℂ),
+  (∀ (k : ℕ), Differentiable ℂ (P k)) →
+    ∀ (c : ℕ → ℂ) (σ : ℕ → ℝ),
+      (∀ (k : ℕ), 0 < σ k) →
+        (∀ (k : ℕ), c k ≠ 0) →
+          (∀ (k : ℕ) (z : ℂ), ‖z‖ < 1 → P k z ≠ 0) →
+            (∀ (k : ℕ) (z : ℂ), z ≠ 0 → P k z = 0 → P k ((starRingEnd ℂ) z)⁻¹ = 0) →
+              TendstoLocallyUniformly (fun k t => c k * P k (Complex.exp (Complex.I * ↑(σ k) * t)))
+                  RH.ConnectLeeYang.xiLine Filter.atTop →
+                RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.rh_of_realRooted_approximants [thm]
+∀ (F : ℕ → ℂ → ℂ),
+  (∀ (k : ℕ), Differentiable ℂ (F k)) →
+    (∀ (k : ℕ) (z : ℂ), F k z = 0 → z.im = 0) →
+      TendstoLocallyUniformly F RH.ConnectLeeYang.xiLine Filter.atTop → RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.rh_of_realRooted_polynomials [thm]
+∀ (p : ℕ → Polynomial ℂ),
+  (∀ (k : ℕ) (z : ℂ), Polynomial.eval z (p k) = 0 → z.im = 0) →
+    TendstoLocallyUniformly (fun k z => Polynomial.eval z (p k)) RH.ConnectLeeYang.xiLine Filter.atTop →
+      RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.rh_of_siteProd_approximants [thm]
+∀ (F : ℕ → Finset ℕ) (c : ℕ → ℕ → ℝ),
+  (∀ (k i : ℕ), i ∈ F k → c k i ^ 2 ≤ 4) →
+    ∀ (σ : ℕ → ℝ),
+      (∀ (k : ℕ), 0 < σ k) →
+        ∀ (C : ℕ → ℂ),
+          (∀ (k : ℕ), C k ≠ 0) →
+            TendstoLocallyUniformly
+                (fun k t => C k * RH.ConnectLeeYang.siteProd (F k) (c k) (Complex.exp (Complex.I * ↑(σ k) * t)))
+                RH.ConnectLeeYang.xiLine Filter.atTop →
+              RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.siteProd [def]
+{ι : Type u_1} → Finset ι → (ι → ℝ) → ℂ → ℂ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.siteProd_LY [thm]
+∀ {ι : Type u_1} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ),
+  (∀ i ∈ F, c i ^ 2 ≤ 4) → ∀ (z : ℂ), ‖z‖ < 1 → RH.ConnectLeeYang.siteProd F c z ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.siteProd_SI [thm]
+∀ {ι : Type u_1} (F : Finset ι) (c : ι → ℝ) (z : ℂ),
+  z ≠ 0 → RH.ConnectLeeYang.siteProd F c z = 0 → RH.ConnectLeeYang.siteProd F c ((starRingEnd ℂ) z)⁻¹ = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.siteProd_differentiable [thm]
+∀ {ι : Type u_1} (F : Finset ι) (c : ι → ℝ), Differentiable ℂ (RH.ConnectLeeYang.siteProd F c)
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.siteProd_realZeros [thm]
+∀ {ι : Type u_1} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ),
+  (∀ i ∈ F, c i ^ 2 ≤ 4) →
+    ∀ {σ : ℝ}, 0 < σ → ∀ (t : ℂ), RH.ConnectLeeYang.siteProd F c (Complex.exp (Complex.I * ↑σ * t)) = 0 → t.im = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.toT [def]
+ℂ → ℂ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.toT_continuous [thm]
+Continuous RH.ConnectLeeYang.toT
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.toT_im [thm]
+∀ (ρ : ℂ), (RH.ConnectLeeYang.toT ρ).im = 1 / 2 - ρ.re
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xiLine [def]
+ℂ → ℂ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xiLine_toT [thm]
+∀ (s : ℂ), RH.ConnectLeeYang.xiLine (RH.ConnectLeeYang.toT s) = RH.Thesis.Xi.xi s
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_differentiable [thm]
+Differentiable ℂ RH.Thesis.Xi.xi
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_eq_completed [thm]
+∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → RH.Thesis.Xi.xi s = s * (s - 1) / 2 * completedRiemannZeta s
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_eq_zero_of_zeta_zero [thm]
+∀ {s : ℂ}, 1 / 2 < s.re → riemannZeta s = 0 → RH.Thesis.Xi.xi s = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_one [thm]
+RH.Thesis.Xi.xi 1 = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_two_ne_zero [thm]
+RH.Thesis.Xi.xi 2 ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_zero [thm]
+RH.Thesis.Xi.xi 0 = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.xi_zero_iff [thm]
+∀ (ρ : ℂ), RH.Thesis.Xi.xi ρ = 0 ↔ RH.Thesis.IsNontrivialZero ρ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.RealZeroDoor :: RH.ConnectLeeYang.zeros_on_circle [thm]
+∀ {P : ℂ → ℂ},
+  (∀ (z : ℂ), ‖z‖ < 1 → P z ≠ 0) →
+    (∀ (z : ℂ), z ≠ 0 → P z = 0 → P ((starRingEnd ℂ) z)⁻¹ = 0) → ∀ {z : ℂ}, P z = 0 → ‖z‖ = 1
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.affine_inverse [thm]
+∀ (ρ : ℂ), 1 / 2 + -Complex.I * (ρ - 1 / 2) * Complex.I = ρ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.affine_inverse_im [thm]
+∀ (ρ : ℂ), (-Complex.I * (ρ - 1 / 2)).im = 1 / 2 - ρ.re
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.leaf_iff_xiLine_real_zeros [thm]
+RH.Hub.Leaf ↔ ∀ (t : ℂ), RH.ConnectLeeYang.xiLine t = 0 → t.im = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.leaf_iff_xi_zeroFree [thm]
+RH.Hub.Leaf ↔ ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.leaf_iff_xi_zeros_on_line [thm]
+RH.Hub.Leaf ↔ ∀ (s : ℂ), RH.Thesis.Xi.xi s = 0 → s.re = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.re_one_half_add_mul_I [thm]
+∀ (t : ℂ), (1 / 2 + t * Complex.I).re = 1 / 2 - t.im
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.riemannHypothesis_iff_xiLine_real_zeros [thm]
+RiemannHypothesis ↔ ∀ (t : ℂ), RH.ConnectLeeYang.xiLine t = 0 → t.im = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.riemannHypothesis_of_zeroFree_xi_limit [thm]
+∀ (F : ℕ → ℂ → ℂ),
+  (∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}) →
+    (∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0) →
+      TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop {s | 1 / 2 < s.re} → RiemannHypothesis
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xiLine [def]
+ℂ → ℂ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xiLine_differentiable [thm]
+Differentiable ℂ RH.ConnectLeeYang.xiLine
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_differentiable [thm]
+Differentiable ℂ RH.Thesis.Xi.xi
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_door_hyps [thm]
+AnalyticOnNhd ℂ RH.Thesis.Xi.xi {s | 1 / 2 < s.re} ∧
+  RH.Thesis.Xi.xi 2 ≠ 0 ∧ ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → RH.Thesis.Xi.xi s = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_eq_completed [thm]
+∀ {s : ℂ}, s ≠ 0 → s ≠ 1 → RH.Thesis.Xi.xi s = s * (s - 1) / 2 * completedRiemannZeta s
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_eq_zero_of_zeta_zero [thm]
+∀ {s : ℂ}, 1 / 2 < s.re → riemannZeta s = 0 → RH.Thesis.Xi.xi s = 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_one [thm]
+RH.Thesis.Xi.xi 1 = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_two_ne_zero [thm]
+RH.Thesis.Xi.xi 2 ≠ 0
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_zero [thm]
+RH.Thesis.Xi.xi 0 = 1 / 2
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.xi_zero_iff [thm]
+∀ (ρ : ℂ), RH.Thesis.Xi.xi ρ = 0 ↔ RH.Thesis.IsNontrivialZero ρ
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.zeroFree_xi_limit_iff [thm]
+RiemannHypothesis ↔
+  ∃ F,
+    (∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}) ∧
+      (∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0) ∧
+        TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop {s | 1 / 2 < s.re}
+
+@@ Scan.plans_2026_11_01.connect_leeyang.XiHub :: RH.ConnectLeeYang.zeta_eq_zero_of_xi_zero [thm]
+∀ {s : ℂ}, RH.Thesis.Xi.xi s = 0 → riemannZeta s = 0

@@ -1,0 +1,210 @@
+57 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.phi_two_mul ::  (v : ℝ) : RH.Thesis.Polya.Phi (2 * v) = DeBruijnNewman.Phi v 
+79 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.H_eq_two_mul_cnv ::  (t : ℝ) (z : ℂ) : RH.Thesis.Polya.H t z = 2 * DeBruijnNewman.H (4 * t) (2 * z) 
+102 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_iff_hasOnlyRealZeros ::  (t : ℝ) : RealRooted t ↔ DeBruijnNewman.HasOnlyRealZeros (4 * t) 
+123 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.nonneg_of_realRooted ::  {t : ℝ} (h : RealRooted t) : 0 ≤ t 
+129 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ::  : ℝ 
+132 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_eq ::  : LambdaT = DeBruijnNewman.Lambda / 4 
+148 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_nonneg ::  : 0 ≤ LambdaT 
+151 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.bddBelow_realRooted ::  : BddBelow {t : ℝ | RealRooted t} 
+157 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.StripAt ::  (t δ : ℝ) : Prop 
+159 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_iff_stripAt_zero ::  (t : ℝ) : RealRooted t ↔ StripAt t 0 
+165 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.StripAt.mono ::  {t δ δ' : ℝ} (h : StripAt t δ) (hδ : δ ≤ δ') : StripAt t δ' 
+175 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.DeBruijnStrip ::  : Prop 
+182 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.DeBruijnContraction ::  : Prop 
+186 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.deBruijnStrip_of_contraction ::  (hC : DeBruijnContraction) : DeBruijnStrip 
+195 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_mono ::  (hDB : DeBruijnStrip) {t₀ t : ℝ} (h : RealRooted t₀) (ht : t₀ ≤ t) : RealRooted t 
+199 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.deBruijnTransfer_of_strip ::  (hDB : DeBruijnStrip) {δ : ℝ} (hδ : 0 ≤ δ) : StripAt 0 δ → ∀ t : ℝ, δ ^ 2 / 2 ≤ t → RealRooted t 
+204 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_ray ::  (hDB : DeBruijnStrip) {t : ℝ} (hne : ∃ s, RealRooted s) (h : LambdaT < t) : RealRooted t 
+214 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.H_zero_eq_zero_iff ::  (z : ℂ) : H 0 z = 0 ↔ RH.Thesis.IsNontrivialZero (1 / 2 + I * z) 
+220 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.near_line_of_zero_free ::  {θ : ℝ} (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) {ρ : ℂ} (h : RH.Thesis.IsNontrivialZero ρ) : |ρ.re - 1 / 2| ≤ θ - 1 / 2 
+244 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripAt_zero_of_zero_free ::  {θ : ℝ} (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : StripAt 0 (θ - 1 / 2) 
+254 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaBound ::  (θ : ℝ) : ℝ 
+258 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_of_zero_free ::  (hDB : DeBruijnStrip) {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : ∀ t : ℝ, lambdaBound θ ≤ t → RealRooted t 
+265 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_zero_free ::  (hDB : DeBruijnStrip) {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : 0 ≤ LambdaT ∧ LambdaT ≤ lambdaBound θ 
+272 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambda_cnv_le_of_zero_free ::  (hDB : DeBruijnStrip) {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : DeBruijnNewman.Lambda ≤ 2 * (θ - 1 / 2) ^ 2 
+282 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_eighth ::  (hDB : DeBruijnStrip) : LambdaT ≤ 1 / 8 
+290 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_sevenEighths ::  (hDB : DeBruijnStrip) (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) : LambdaT ≤ 9 / 128 
+300 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius ::  (δ t : ℝ) : ℝ 
+304 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripAt_of_zero_free ::  (hC : DeBruijnContraction) {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) {t : ℝ} (ht : 0 ≤ t) : StripAt t (stripRadius (θ - 1 / 2) t) 
+311 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_zero ::  {δ : ℝ} (hδ : 0 ≤ δ) : stripRadius δ 0 = δ 
+316 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_pos_iff ::  {δ t : ℝ} : 0 < stripRadius δ t ↔ t < δ ^ 2 / 2 
+321 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_eq_zero ::  {δ t : ℝ} (h : δ ^ 2 / 2 ≤ t) : stripRadius δ t = 0 
+327 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_add ::  {δ s s' : ℝ} (hs : s ≤ δ ^ 2 / 2) : stripRadius (stripRadius δ s) s' = stripRadius δ (s + s') 
+337 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_of_zero_free_of_contraction ::  (hC : DeBruijnContraction) {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : ∀ t : ℝ, lambdaBound θ ≤ t → RealRooted t 
+346 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_zero_iff_rh ::  : RealRooted 0 ↔ _root_.RiemannHypothesis 
+373 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero ::  (hne : ∃ s, RealRooted s) (h : LambdaT ≤ 0) : _root_.RiemannHypothesis 
+381 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_eq_zero_of_rh ::  (hRH : _root_.RiemannHypothesis) : LambdaT = 0 
+386 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh ::  (hDB : DeBruijnStrip) {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : (0 ≤ LambdaT ∧ LambdaT ≤ lambdaBound θ) ∧ (lambdaBound θ = 0 ↔ θ = 1 / 2) ∧ (LambdaT ≤ 0 → _root_.RiemannHypothesis) 
+452 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.pair_identity ::  (ξ Y a y : ℝ) : (ξ ^ 2 + (Y + a - y) ^ 2) * (ξ ^ 2 + (Y + a + y) ^ 2) - (ξ ^ 2 + (Y - a - y) ^ 2) * (ξ ^ 2 + (Y - a + y) ^ 2) = 8 * a * Y * (ξ ^ 2 + Y ^ 2 + a ^ 2 - y ^ 2) 
+458 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.multiset_prod_lt ::  {ι : Type*} (S : Multiset ι) (hS : S ≠ 0) (u v : ι → ℝ) (hu : ∀ i ∈ S, 0 ≤ u i) (huv : ∀ i ∈ S, u i < v i) : (S.map u).prod < (S.map v).prod 
+479 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sq_norm_shift ::  (z r : ℂ) (a : ℝ) (sgn : ℝ) : ‖z + (sgn * a : ℝ) * I - r‖ ^ 2 = (z.re - r.re) ^ 2 + (z.im + sgn * a - r.im) ^ 2 
+484 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.pair_lt ::  (z r : ℂ) (a : ℝ) (ha : 0 < a) (hY : 0 < z.im) (hr : r.im ^ 2 < z.im ^ 2 + a ^ 2) : ‖z - a * I - r‖ * ‖z - a * I - starRingEnd ℂ r‖ < ‖z + a * I - r‖ * ‖z + a * I - starRingEnd ℂ r‖ 
+510 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.norm_prod_lt ::  (S : Multiset ℂ) (hS : S.map (starRingEnd ℂ) = S) (hne : S ≠ 0) (a : ℝ) (ha : 0 < a) (z : ℂ) (hY : 0 < z.im) (hr : ∀ r ∈ S, r.im ^ 2 < z.im ^ 2 + a ^ 2) : (S.map (fun r => ‖z - a * I - r‖)).prod < (S.map (fun r => ‖z + a * I - r‖)).prod 
+539 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.IsReal ::  (Q : ℂ[X]) : Prop 
+542 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosStep ::  (a : ℝ) (Q : ℂ[X]) : ℂ[X] 
+545 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_cosStep ::  (a : ℝ) (Q : ℂ[X]) (z : ℂ) : (cosStep a Q).eval z = (Q.eval (z + a * I) + Q.eval (z - a * I)) / 2 
+550 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_eq_prod ::  (Q : ℂ[X]) (z : ℂ) : Q.eval z = Q.leadingCoeff * (Q.roots.map (fun r => z - r)).prod 
+557 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.norm_eval_eq_prod ::  (Q : ℂ[X]) (z : ℂ) : ‖Q.eval z‖ = ‖Q.leadingCoeff‖ * (Q.roots.map (fun r => ‖z - r‖)).prod 
+564 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.roots_conj_of_isReal ::  {Q : ℂ[X]} (hQ : IsReal Q) : Q.roots.map (starRingEnd ℂ) = Q.roots 
+570 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.map_conj_shift_add ::  (a : ℝ) : ((X + C ((a : ℂ) * I) : ℂ[X]).map (starRingEnd ℂ)) = X - C ((a : ℂ) * I) 
+574 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.map_conj_shift_sub ::  (a : ℝ) : ((X - C ((a : ℂ) * I) : ℂ[X]).map (starRingEnd ℂ)) = X + C ((a : ℂ) * I) 
+578 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.isReal_cosStep ::  {Q : ℂ[X]} (hQ : IsReal Q) (a : ℝ) : IsReal (cosStep a Q) 
+586 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_conj_of_isReal ::  {Q : ℂ[X]} (hQ : IsReal Q) (z : ℂ) : Q.eval (starRingEnd ℂ z) = starRingEnd ℂ (Q.eval z) 
+594 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosStep_eval_ne_zero ::  {Q : ℂ[X]} (hQ : IsReal Q) (hdeg : 1 ≤ Q.natDegree) {a : ℝ} (ha : 0 < a) {b : ℝ} (hb : ∀ z, Q.eval z = 0 → |z.im| ≤ b) {z : ℂ} (hY : 0 < z.im) (hz : b ^ 2 - a ^ 2 < z.im ^ 2) : (cosStep a Q).eval z ≠ 0 
+622 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.natDegree_comp_shift ::  (Q : ℂ[X]) (c : ℂ) : (Q.comp (X + C c)).natDegree = Q.natDegree 
+626 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.natDegree_comp_shift' ::  (Q : ℂ[X]) (c : ℂ) : (Q.comp (X - C c)).natDegree = Q.natDegree 
+630 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.leadingCoeff_comp_shift ::  (Q : ℂ[X]) (c : ℂ) : (Q.comp (X + C c)).leadingCoeff = Q.leadingCoeff 
+634 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.leadingCoeff_comp_shift' ::  (Q : ℂ[X]) (c : ℂ) : (Q.comp (X - C c)).leadingCoeff = Q.leadingCoeff 
+638 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.natDegree_cosStep ::  (a : ℝ) {Q : ℂ[X]} (hQ : Q ≠ 0) : (cosStep a Q).natDegree = Q.natDegree 
+659 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosStep_C ::  (a : ℝ) (c : ℂ) : cosStep a (C c) = C c 
+667 structure RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Good ::  (Q : ℂ[X]) (b : ℝ) : Prop where
+672 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.good_cosStep ::  {Q : ℂ[X]} {b : ℝ} (hQ : Good Q b) {a : ℝ} (ha : 0 < a) : Good (cosStep a Q) (Real.sqrt (max (b ^ 2 - a ^ 2) 0)) 
+712 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.good_iter ::  {Q : ℂ[X]} {b : ℝ} (hb0 : 0 ≤ b) (hQ : Good Q b) {a : ℝ} (ha : 0 < a) (N : ℕ) : Good ((cosStep a)^[N] Q) (Real.sqrt (max (b ^ 2 - N * a ^ 2) 0)) 
+736 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.poly_strip ::  {Q : ℂ[X]} (hQ : IsReal Q) (hQ0 : Q ≠ 0) {b : ℝ} (hb0 : 0 ≤ b) (hb : ∀ z, Q.eval z = 0 → |z.im| ≤ b) {a : ℝ} (ha : 0 < a) (N : ℕ) : IsReal ((cosStep a)^[N] Q) ∧ (cosStep a)^[N] Q ≠ 0 ∧ ∀ z, ((cosStep a)^[N] Q).eval z = 0 → z.im ^ 2 ≤ max (b ^ 2 - N * a ^ 2) 0
+753 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp ::  (a : ℝ) (F : ℂ → ℂ) (z : ℂ) : ℂ 
+756 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm ::  (ψ : ℝ → ℝ) : Prop 
+760 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.ft ::  (ψ : ℝ → ℝ) (z : ℂ) : ℂ 
+763 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.norm_integrand_le ::  (ψ : ℝ → ℝ) (z : ℂ) {u : ℝ} (hu : 0 < u) : ‖((ψ u : ℝ) : ℂ) * Complex.cos (z * (u : ℂ))‖ ≤ |ψ u| * Real.exp (‖z‖ * u) 
+770 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm.integrable ::  {ψ : ℝ → ℝ} (h : Adm ψ) (z : ℂ) : IntegrableOn (fun u : ℝ => ((ψ u : ℝ) : ℂ) * Complex.cos (z * (u : ℂ))) (Ioi 0) 
+778 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosh_le_exp_abs ::  (x : ℝ) : Real.cosh x ≤ Real.exp |x| 
+784 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm.mul_cosh ::  {ψ : ℝ → ℝ} (h : Adm ψ) (a : ℝ) : Adm (fun u => ψ u * Real.cosh (a * u)) 
+801 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_ft ::  {ψ : ℝ → ℝ} (h : Adm ψ) (a : ℝ) : cosOp a (ft ψ) = ft (fun u => ψ u * Real.cosh (a * u)) 
+824 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm.mul_cosh_pow ::  {ψ : ℝ → ℝ} (h : Adm ψ) (a : ℝ) (N : ℕ) : Adm (fun u => ψ u * Real.cosh (a * u) ^ N) 
+834 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_iterate_ft ::  {ψ : ℝ → ℝ} (h : Adm ψ) (a : ℝ) (N : ℕ) : (cosOp a)^[N] (ft ψ) = ft (fun u => ψ u * Real.cosh (a * u) ^ N) 
+843 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psiT ::  (t : ℝ) (u : ℝ) : ℝ 
+845 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_eq_ft ::  (t : ℝ) : RH.Thesis.Polya.H t = ft (psiT t) 
+847 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.adm_psiT ::  (t : ℝ) : Adm (psiT t) 
+874 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.aSeq ::  (s : ℝ) (k : ℕ) : ℝ 
+876 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.aSeq_sq ::  {s : ℝ} (hs : 0 ≤ s) (k : ℕ) : aSeq s k ^ 2 = 2 * s / ((k : ℝ) + 1) 
+880 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.aSeq_pos ::  {s : ℝ} (hs : 0 < s) (k : ℕ) : 0 < aSeq s k 
+884 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.one_add_sq_div_two_le_cosh ::  (x : ℝ) : 1 + x ^ 2 / 2 ≤ Real.cosh x 
+893 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosh_pow_le ::  {s : ℝ} (hs : 0 ≤ s) (k : ℕ) (u : ℝ) : Real.cosh (aSeq s k * u) ^ (k + 1) ≤ Real.exp (s * u ^ 2) 
+904 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendsto_cosh_pow ::  {s : ℝ} (hs : 0 < s) (u : ℝ) : Tendsto (fun k : ℕ => Real.cosh (aSeq s k * u) ^ (k + 1)) atTop (𝓝 (Real.exp (s * u ^ 2))) 
+919 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psiT_add ::  (t s u : ℝ) : psiT (t + s) u = psiT t u * Real.exp (s * u ^ 2) 
+924 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.errInt ::  (t s R : ℝ) (k : ℕ) : ℝ 
+927 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.errInt_integrable ::  {t s : ℝ} (hs : 0 < s) (R : ℝ) (k : ℕ) : IntegrableOn (fun u => |psiT t u| * |Real.cosh (aSeq s k * u) ^ (k + 1) - Real.exp (s * u ^ 2)| * Real.exp (R * u)) (Ioi 0) 
+946 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendsto_errInt ::  {t s : ℝ} (hs : 0 < s) (R : ℝ) : Tendsto (errInt t s R) atTop (𝓝 0) 
+979 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.ft_dist_le ::  {t s : ℝ} (hs : 0 < s) {R : ℝ} {z : ℂ} (hz : ‖z‖ ≤ R) (k : ℕ) : dist ((cosOp (aSeq s k))^[k + 1] (RH.Thesis.Polya.H t) z) (RH.Thesis.Polya.H (t + s) z) ≤ errInt t s R k 
+1006 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_cosOp_H ::  (t : ℝ) {s : ℝ} (hs : 0 < s) : TendstoLocallyUniformly (fun (k : ℕ) (z : ℂ) => (cosOp (aSeq s k))^[k + 1] (RH.Thesis.Polya.H t) z) (RH.Thesis.Polya.H (t + s)) atTop 
+1032 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zOf ::  (u : ℂ) : ℂ 
+1034 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.half_add_zOf_mul_I ::  (u : ℂ) : (1 : ℂ) / 2 + zOf u * I = u 
+1038 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_zOf ::  {u : ℂ} (h : xi u = 0) : RH.Thesis.Polya.xiLine (zOf u) = 0 
+1044 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zOf_im_abs_le ::  {u : ℂ} (h : xi u = 0) : |(zOf u).im| ≤ 1 / 2 
+1053 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_zero_one_sub ::  {u : ℂ} (h : xi u = 0) : xi (1 - u) = 0 
+1060 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_zero_conj ::  {u : ℂ} (h : xi u = 0) : xi ((starRingEnd ℂ) u) = 0 
+1067 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.hasDerivAt_conj_comp_conj ::  {f : ℂ → ℂ} {f' z : ℂ} (h : HasDerivAt f f' z) : HasDerivAt (fun w => (starRingEnd ℂ) (f ((starRingEnd ℂ) w))) ((starRingEnd ℂ) f') ((starRingEnd ℂ) z) 
+1106 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.analyticAt_conj_comp_conj ::  {A : ℂ → ℂ} {z₀ : ℂ} (hA : AnalyticAt ℂ A z₀) : AnalyticAt ℂ (fun t => (starRingEnd ℂ) (A ((starRingEnd ℂ) t))) ((starRingEnd ℂ) z₀) 
+1128 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_reflect ::  (t : ℂ) : xi t = (starRingEnd ℂ) (xi ((starRingEnd ℂ) t)) 
+1134 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiDivisor_conj ::  (u₀ : XiZeros) : xiDivisor ((starRingEnd ℂ) u₀.val) = xiDivisor u₀.val 
+1171 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.conjZeroMap ::  (u : XiZeros) : XiZeros 
+1174 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.conjZeroMap_involutive ::  : Function.Involutive conjZeroMap 
+1181 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.conjZeroEquiv ::  : XiZeros ≃ XiZeros 
+1185 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiFactor_conj ::  (u : XiZeros) (s : ℂ) : xiFactor (conjZeroEquiv u) ((starRingEnd ℂ) s) = (starRingEnd ℂ) (xiFactor u s) 
+1193 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiProduct_conj ::  (s : ℂ) : xiProduct ((starRingEnd ℂ) s) = (starRingEnd ℂ) (xiProduct s) 
+1210 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.hadamard_B_real ::  : ∃ A : ℂ, ∃ B : ℝ, ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s 
+1280 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall ::  (n : ℕ) : Finset XiZeros 
+1292 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_mono ::  {m n : ℕ} (h : m ≤ n) : zerosBall m ⊆ zerosBall n 
+1298 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_exhaust ::  (F : Finset XiZeros) : ∃ n, F ⊆ zerosBall n 
+1309 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendsto_partialProduct ::  (A : ℂ) (B : ℝ) (hAB : ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s) : TendstoLocallyUniformly (fun n s => cexp (A + (B : ℂ) * s) * ∏ u ∈ zerosBall n, xiFactor u s) xi atTop 
+1354 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_one_sub ::  (s : ℂ) : xi (1 - s) = xi s 
+1361 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.analyticOrderAt_xi_one_sub ::  (w : ℂ) : analyticOrderAt xi (1 - w) = analyticOrderAt xi w 
+1383 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiDivisor_eq_of_analyticOrderAt_eq ::  {z : ℂ} {m : ℕ} (horder : analyticOrderAt xi z = (m : ℕ∞)) : xiDivisor z = (m : ℤ) 
+1391 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_at_I_div_two ::  : RH.Thesis.Polya.xiLine (I / 2) = 1 / 2 
+1398 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_differentiable ::  : Differentiable ℂ RH.Thesis.Polya.xiLine 
+1403 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiDivisor_one_sub ::  (u₀ : XiZeros) : xiDivisor (1 - u₀.val) = xiDivisor u₀.val 
+1410 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sigmaZeroMap ::  (u : XiZeros) : XiZeros 
+1413 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sigmaZeroMap_involutive ::  : Function.Involutive sigmaZeroMap 
+1420 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sigmaZeroEquiv ::  : XiZeros ≃ XiZeros 
+1423 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sigmaZeroEquiv_val ::  (u : XiZeros) : (sigmaZeroEquiv u).val = 1 - (starRingEnd ℂ) u.val 
+1427 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sigmaZeroMap_zOf ::  (u : XiZeros) : zOf (sigmaZeroEquiv u).val = (starRingEnd ℂ) (zOf u.val) 
+1439 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sigmaZeroMap_preserves_ball ::  (u : XiZeros) : ‖(sigmaZeroEquiv u).val - 1 / 2‖ = ‖u.val - 1 / 2‖ 
+1450 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiDivisor_sigmaZeroMap ::  (u : XiZeros) : xiDivisor (sigmaZeroEquiv u).val = xiDivisor u.val 
+1456 instance  :: private noncomputable instance : DecidableEq XiZeros 
+1459 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_sigma_invariant ::  (n : ℕ) : (zerosBall n).image sigmaZeroEquiv = zerosBall n 
+1477 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.exists_real_zeroPoly ::  (n : ℕ) : ∃ P : ℝ[X], P.map (algebraMap ℝ ℂ) = ∏ u ∈ zerosBall n, (X - C (zOf u.val)) ^ (xiDivisor u.val).toNat 
+1538 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiFactor_half_add ::  (u : XiZeros) (z : ℂ) : xiFactor u (1 / 2 + z * I) = ((-I / u.val) * (z - zOf u.val) * cexp (1 / (2 * u.val)) * cexp (z * I / u.val)) ^ (xiDivisor u.val).toNat 
+1560 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripP ::  (n : ℕ) : ℝ[X] 
+1562 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripP_spec ::  (n : ℕ) : (zStripP n).map (algebraMap ℝ ℂ) = ∏ u ∈ zerosBall n, (X - C (zOf u.val)) ^ (xiDivisor u.val).toNat 
+1568 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripD ::  (n : ℕ) : ℕ 
+1571 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripκ ::  (A : ℂ) (B : ℝ) (n : ℕ) : ℂ 
+1576 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripβ ::  (B : ℝ) (n : ℕ) : ℂ 
+1581 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.partialProduct_eq ::  (A : ℂ) (B : ℝ) (n : ℕ) (z : ℂ) : cexp (A + (B : ℂ) * (1 / 2 + z * I)) * ∏ u ∈ zerosBall n, xiFactor u (1 / 2 + z * I) = zStripκ A B n * cexp (zStripβ B n * z) * aeval z (zStripP n) 
+1629 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.conjZeroMap_preserves_ball ::  (u : XiZeros) : ‖(conjZeroEquiv u).val - 1 / 2‖ = ‖u.val - 1 / 2‖ 
+1637 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_conj_invariant ::  (n : ℕ) : (zerosBall n).image conjZeroEquiv = zerosBall n 
+1654 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sum_reciprocal_conj_invariant ::  (n : ℕ) : (starRingEnd ℂ) (∑ u ∈ zerosBall n, ((xiDivisor u.val).toNat : ℂ) / u.val) = ∑ u ∈ zerosBall n, ((xiDivisor u.val).toNat : ℂ) / u.val 
+1677 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripβ_re_zero ::  (B : ℝ) (n : ℕ) : (zStripβ B n).re = 0 
+1686 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.oneSubZeroMap ::  (u : XiZeros) : XiZeros 
+1688 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.oneSubZeroMap_involutive ::  : Function.Involutive oneSubZeroMap 
+1695 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.oneSubZeroEquiv ::  : XiZeros ≃ XiZeros 
+1698 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.oneSubZeroEquiv_val ::  (u : XiZeros) : (oneSubZeroEquiv u).val = 1 - u.val 
+1701 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.oneSubZeroMap_zOf ::  (u : XiZeros) : zOf (oneSubZeroEquiv u).val = -zOf u.val 
+1708 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.oneSubZeroMap_preserves_ball ::  (u : XiZeros) : ‖(oneSubZeroEquiv u).val - 1 / 2‖ = ‖u.val - 1 / 2‖ 
+1713 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiDivisor_oneSubZeroMap ::  (u : XiZeros) : xiDivisor (oneSubZeroEquiv u).val = xiDivisor u.val 
+1719 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_oneSub_invariant ::  (n : ℕ) : (zerosBall n).image oneSubZeroEquiv = zerosBall n 
+1735 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripP_eval ::  (n : ℕ) (w : ℂ) : aeval w (zStripP n) = ∏ u ∈ zerosBall n, (w - zOf u.val) ^ (xiDivisor u.val).toNat 
+1744 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripP_neg ::  (n : ℕ) (z : ℂ) : aeval (-z) (zStripP n) = (-1 : ℂ) ^ (zStripD n) * aeval z (zStripP n) 
+1764 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_affine ::  {g : ℕ → ℂ → ℂ} {f : ℂ → ℂ} (hconv : TendstoLocallyUniformly g f atTop) (a b : ℂ) : TendstoLocallyUniformly (fun k z => g k (a + z * b)) (fun z => f (a + z * b)) atTop 
+1777 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.G_tendsto ::  (A : ℂ) (B : ℝ) (hAB : ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s) : TendstoLocallyUniformly (fun n z => cexp (A + (B : ℂ) * (1 / 2 + z * I)) * ∏ u ∈ zerosBall n, xiFactor u (1 / 2 + z * I)) RH.Thesis.Polya.xiLine atTop 
+1787 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_neg_I_div_two ::  : RH.Thesis.Polya.xiLine (-I / 2) = 1 / 2 
+1795 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_tendsto_at ::  {g : ℕ → ℂ → ℂ} {f : ℂ → ℂ} (hg : TendstoLocallyUniformly g f atTop) (a : ℂ) : Filter.Tendsto (fun n => g n a) atTop (nhds (f a)) 
+1801 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripκ_ne_zero ::  (A : ℂ) (B : ℝ) (n : ℕ) : zStripκ A B n ≠ 0 
+1811 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zStripP_eval_I_div_two_ne_zero ::  (n : ℕ) : aeval (I / 2) (zStripP n) ≠ 0 
+1825 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.re_mul_I_div_two ::  (x : ℂ) : (x * (I / 2)).re = -x.im / 2 
+1830 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.re_mul_neg_I_div_two ::  (x : ℂ) : (x * (-I / 2)).re = x.im / 2 
+1838 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.β_tendsto_zero ::  (A : ℂ) (B : ℝ) (hAB : ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s) : Filter.Tendsto (zStripβ B) atTop (nhds 0) 
+1910 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.exp_β_tendsto_one ::  {β : ℕ → ℂ} (hβ : Filter.Tendsto β atTop (nhds 0)) : TendstoLocallyUniformly (fun n z => cexp (β n * z)) (fun _ => 1) atTop 
+1950 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.κP_tendsto ::  (A : ℂ) (B : ℝ) (hAB : ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s) : TendstoLocallyUniformly (fun n z => zStripκ A B n * aeval z (zStripP n)) RH.Thesis.Polya.xiLine atTop 
+1987 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_cosStep_iterate ::  (a : ℝ) (Q : ℂ[X]) (N : ℕ) (z : ℂ) : ((cosStep a)^[N] Q).eval z = (cosOp a)^[N] (fun w => Q.eval w) z 
+1995 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_const_mul ::  (a : ℝ) (κ : ℂ) (g : ℂ → ℂ) : cosOp a (fun w => κ * g w) = fun z => κ * cosOp a g z 
+1999 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_iterate_const_mul ::  (a : ℝ) (κ : ℂ) (g : ℂ → ℂ) (N : ℕ) : (cosOp a)^[N] (fun w => κ * g w) = fun z => κ * (cosOp a)^[N] g z 
+2006 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_cosOp ::  {g : ℕ → ℂ → ℂ} {f : ℂ → ℂ} (h : TendstoLocallyUniformly g f atTop) (a : ℝ) : TendstoLocallyUniformly (fun n => cosOp a (g n)) (cosOp a f) atTop 
+2030 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_cosOp_iterate ::  {g : ℕ → ℂ → ℂ} {f : ℂ → ℂ} (h : TendstoLocallyUniformly g f atTop) (a : ℝ) (N : ℕ) : TendstoLocallyUniformly (fun n => (cosOp a)^[N] (g n)) ((cosOp a)^[N] f) atTop 
+2040 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_real_pos ::  (σ : ℝ) : 0 < (RH.Thesis.Xi.xi σ).re ∧ (RH.Thesis.Xi.xi σ).im = 0 
+2062 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.PosOnImagAxis ::  (g : ℂ → ℂ) : Prop 
+2064 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.posOnImagAxis_cosOp ::  {g : ℂ → ℂ} (h : PosOnImagAxis g) (a : ℝ) : PosOnImagAxis (cosOp a g) 
+2077 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.posOnImagAxis_cosOp_iterate ::  {g : ℂ → ℂ} (h : PosOnImagAxis g) (a : ℝ) (N : ℕ) : PosOnImagAxis ((cosOp a)^[N] g) 
+2083 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.posOnImagAxis_xiLine ::  : PosOnImagAxis RH.Thesis.Polya.xiLine 
+2096 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn ::  (n : ℕ) : ℂ[X] 
+2098 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_isReal ::  (n : ℕ) : IsReal (Qn n) 
+2105 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_Qn ::  (n : ℕ) (z : ℂ) : (Qn n).eval z = aeval z (zStripP n) 
+2109 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_ne_zero ::  (n : ℕ) : Qn n ≠ 0 
+2116 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_root ::  {n : ℕ} {z : ℂ} (hz : (Qn n).eval z = 0) : ∃ u : XiZeros, z = zOf u.val 
+2128 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_zero_zOf ::  (u : XiZeros) : RH.Thesis.Polya.H 0 (zOf u.val) = 0 
+2131 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_roots_strip ::  {δ : ℝ} (hS : ∀ z, RH.Thesis.Polya.H 0 z = 0 → |z.im| ≤ δ) (n : ℕ) : ∀ z, (Qn n).eval z = 0 → |z.im| ≤ δ 
+2137 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.differentiable_cosOp ::  {g : ℂ → ℂ} (h : Differentiable ℂ g) (a : ℝ) : Differentiable ℂ (cosOp a g) 
+2141 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.differentiable_cosOp_iterate ::  {g : ℂ → ℂ} (h : Differentiable ℂ g) (a : ℝ) (N : ℕ) : Differentiable ℂ ((cosOp a)^[N] g) 
+2147 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Phi_nonneg ::  {u : ℝ} (hu : 0 ≤ u) : 0 ≤ RH.Thesis.Polya.Phi u 
+2170 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_imag_eq ::  (t y : ℝ) : RH.Thesis.Polya.H t (I * (y : ℂ)) = ((∫ u in Ioi (0 : ℝ), psiT t u * Real.cosh (y * u) : ℝ) : ℂ) 
+2182 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_imag_re_pos ::  {s : ℝ} (hs : 0 ≤ s) (y : ℝ) : 0 < (RH.Thesis.Polya.H s (I * (y : ℂ))).re 
+2220 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.StripAt ::  (t δ : ℝ) : Prop 
+2229 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.StripApprox ::  (F : ℂ → ℂ) (δ : ℝ) : Prop 
+2233 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psi_cosh_nonneg ::  (t y u : ℝ) (hu : 0 < u) : 0 ≤ psiT t u * Real.cosh (y * u) 
+2238 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psi_cosh_integrable ::  (t y : ℝ) : IntegrableOn (fun u => psiT t u * Real.cosh (y * u)) (Ioi 0) 
+2244 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.integral_psi_cosh_pos ::  (t y : ℝ) : 0 < ∫ u in Ioi (0 : ℝ), psiT t u * Real.cosh (y * u) 
+2272 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_posImag ::  (t : ℝ) : PosOnImagAxis (RH.Thesis.Polya.H t) 
+2278 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stage1_gen ::  {F : ℂ → ℂ} {δ : ℝ} (hδ : 0 ≤ δ) (hA : StripApprox F δ) (hpos : PosOnImagAxis F) {a : ℝ} (ha : 0 < a) (N : ℕ) {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U) (hreg : ∀ w ∈ U, max (δ ^ 2 - N * a ^ 2) 0 < w.im ^ 2) {y : ℝ} (hy : I * (y : ℂ) ∈ U) : ∀ w ∈ U,
+2310 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stage2_gen ::  {t₀ δ : ℝ} (hδ : 0 ≤ δ) (hA : StripApprox (RH.Thesis.Polya.H t₀) δ) {s : ℝ} (hs : 0 < s) {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U) (hreg : ∀ w ∈ U, max (δ ^ 2 - 2 * s) 0 < w.im ^ 2) {y : ℝ} (hy : I * (y : ℂ) ∈ U) : ∀ w ∈ U, RH.Thesis.Polya.H (t₀ + 
+2333 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.contraction_gen ::  {t₀ δ : ℝ} (hδ : 0 ≤ δ) (hS : StripAt t₀ δ) (hA : StripApprox (RH.Thesis.Polya.H t₀) δ) {t : ℝ} (ht : t₀ ≤ t) : StripAt t (Real.sqrt (δ ^ 2 - 2 * (t - t₀))) 
+2377 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_iff_stripAt_zero ::  (t : ℝ) : RH.Thesis.Polya.RealRooted t ↔ StripAt t 0 
+2386 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.DeBruijnStrip ::  : Prop 
+2390 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.DeBruijnContraction ::  : Prop 
+2394 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_of_contraction ::  (hC : DeBruijnContraction) : DeBruijnStrip 
+2408 def RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.HadamardStripApprox ::  : Prop 
+2412 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnContraction_of_hadamard ::  (hH : HadamardStripApprox) : DeBruijnContraction 
+2415 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_of_hadamard ::  (hH : HadamardStripApprox) : DeBruijnStrip 
+2420 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stripApprox_zero ::  {δ : ℝ} (hS : StripAt 0 δ) : StripApprox (RH.Thesis.Polya.H 0) δ 
+2446 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnContraction_at_zero ::  : ∀ δ : ℝ, 0 ≤ δ → StripAt 0 δ → ∀ t : ℝ, 0 ≤ t → StripAt t (Real.sqrt (δ ^ 2 - 2 * (t - 0))) 
+2452 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_at_zero ::  : ∀ δ : ℝ, 0 ≤ δ → StripAt 0 δ → ∀ t : ℝ, 0 + δ ^ 2 / 2 ≤ t → RH.Thesis.Polya.RealRooted t 
+2464 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_zero_eq_zero_iff ::  (z : ℂ) : RH.Thesis.Polya.H 0 z = 0 ↔ RH.Thesis.IsNontrivialZero (1 / 2 + I * z) 
+2470 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.near_line_of_zero_free ::  {θ : ℝ} (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) {ρ : ℂ} (h : RH.Thesis.IsNontrivialZero ρ) : |ρ.re - 1 / 2| ≤ θ - 1 / 2 
+2494 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stripAt_zero_of_zero_free ::  {θ : ℝ} (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : StripAt 0 (θ - 1 / 2) 
+2505 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_zero_free ::  {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : ∀ t : ℝ, (θ - 1 / 2) ^ 2 / 2 ≤ t → RH.Thesis.Polya.RealRooted t 
+2512 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_eighth ::  : ∀ t : ℝ, 1 / 8 ≤ t → RH.Thesis.Polya.RealRooted t 
+2518 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_sevenEighths ::  (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) : ∀ t : ℝ, 9 / 128 ≤ t → RH.Thesis.Polya.RealRooted t 
+2526 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stripAt_of_zero_free ::  {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) {t : ℝ} (ht : 0 ≤ t) : StripAt t (Real.sqrt ((θ - 1 / 2) ^ 2 - 2 * t)) 
+2532 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_of_ge_eighth ::  {t₀ δ : ℝ} (h : 1 / 8 ≤ t₀) : ∀ t : ℝ, t₀ + δ ^ 2 / 2 ≤ t → RH.Thesis.Polya.RealRooted t 
+2546 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.deBruijnTransfer_filled ::  (δ : ℝ) (hδ : 0 ≤ δ) (hS : StripAt 0 δ) : ∀ t : ℝ, δ ^ 2 / 2 ≤ t → RealRooted t 
+2551 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_zero_free_filled ::  {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : LambdaT ≤ (θ - 1 / 2) ^ 2 / 2 
+2556 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_eighth_filled ::  : LambdaT ≤ 1 / 8 
+2560 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_sevenEighths_filled ::  (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) : LambdaT ≤ 9 / 128 
+2566 theorem RH.Plans.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_squeeze ::  {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : 0 ≤ LambdaT ∧ LambdaT ≤ (θ - 1 / 2) ^ 2 / 2 
