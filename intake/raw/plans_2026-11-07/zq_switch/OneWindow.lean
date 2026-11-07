@@ -7,6 +7,13 @@ import Theorems.Thm_RH_Hub_hub
 import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
 import Theorems.Thm_RH_Stitch_TransferStep_weilForm_succ_eq
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_weilForm_eq_kernel_photon
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integral_sq_Ex
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integrableOn_sq_Ex
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integrableOn_sq_Kx
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integrableOn_sq_cossum
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_spectral_cossum_far
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_photon_reads_pole
 import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
 import Vendor.Nov01.ConnectWeil
 import Theorems.Thm_RH_Flips_pfMat_of_nondeg_dilation
@@ -67,6 +74,10 @@ cross-autocorrelation at `log 2` (`energy_prime_two`), which sees only the outer
 At window level the same boundedness closes the loop: if `weilForm n` is bounded below by any constant on the level-`(n+1)` windows
 with pole moment 1, `widen_core` holds at `n` (`widen_core_of_bddBelow`), and RH is exactly such a bound for every `n ≥ 2`
 (`rh_iff_bddBelow`). By scaling, a bound `m` is positivity of `weilForm n + (−m)M₀²`: the constant only enlarges the pole term.
+
+The sealed magic certificates fit the same picture: a `WeilMagicP x` with photon constant `c` gives `weilForm x ≥ (2 − c) M₀²` on every
+level-`x` window (`weilForm_ge_of_magicP`), so `c` bounds the photon depth of every span (`energy_le_of_magicP`: `R ≤ −1/c`), `c ≤ 2` is
+whole-form positivity (`fullLevel_of_magicP`), and any `c` gives the rung.
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -1263,5 +1274,73 @@ theorem rh_iff_bddBelow :
   · intro h
     exact RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ g hg hM =>
       widen_core_of_bddBelow (h n hn) (by omega) g hg hM
+
+
+
+/-- **The magic constant is the photon depth.** A magic certificate `WeilMagicP x` (the Euler-completed kernel plus far cosines plus `c` times the photon kernel, pointwise `≥ 0`) gives `weilForm x g ≥ (2 − c) M₀(g)²` for every level-`x` window, photon-free or not: the photon kernel reads the pole (`photon_reads_pole`), the far cosines read nothing. -/
+theorem weilForm_ge_of_magicP {x : ℝ} (hx : 1 < x) (C : RH.Hammer.WeilCohnElkies.WeilMagicP x) {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) :
+    (2 - C.c) * RH.Thesis.poleMoment g ^ 2 ≤ RH.Thesis.weilForm x g := by
+  set D : ℝ → ℝ := fun τ => ∑ j, C.d j * Real.cos (τ * C.s j)
+  have hK := RH.Hammer.WeilCohnElkies.integrableOn_sq_Ex hg
+  have hKx := RH.Hammer.WeilCohnElkies.integrableOn_sq_Kx hg
+  have hD := RH.Hammer.WeilCohnElkies.integrableOn_sq_cossum hg C.d C.s
+  have hD0 := RH.Hammer.WeilCohnElkies.spectral_cossum_far hg C.d C.s C.farS
+  obtain ⟨hP, hP0⟩ := RH.Hammer.WeilCohnElkies.photon_reads_pole hg (le_refl (Real.log x))
+  have hsum : ∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * (RH.Hammer.WeilCohnElkies.Ex x τ + D τ + C.c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ)
+      = (∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Ex x τ)
+        + (∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * D τ)
+        + C.c * ∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ := by
+    have h3 : IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Ex x τ + RH.Thesis.cosTransform g τ ^ 2 * D τ) (Set.Ioi 0) :=
+      hK.add hD
+    have h4 : IntegrableOn (fun τ => C.c * (RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ)) (Set.Ioi 0) :=
+      hP.const_mul C.c
+    calc ∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * (RH.Hammer.WeilCohnElkies.Ex x τ + D τ + C.c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ)
+        = ∫ τ in Set.Ioi (0:ℝ), ((RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Ex x τ + RH.Thesis.cosTransform g τ ^ 2 * D τ)
+            + C.c * (RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ)) := by congr 1; ext τ; ring
+      _ = (∫ τ in Set.Ioi (0:ℝ), (RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Ex x τ + RH.Thesis.cosTransform g τ ^ 2 * D τ))
+            + ∫ τ in Set.Ioi (0:ℝ), C.c * (RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ) := integral_add h3 h4
+      _ = _ := by rw [integral_add hK hD, integral_const_mul]
+  have hnn : 0 ≤ ∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * (RH.Hammer.WeilCohnElkies.Ex x τ + D τ + C.c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ) :=
+    setIntegral_nonneg measurableSet_Ioi fun τ hτ => mul_nonneg (sq_nonneg _) (C.lift τ hτ)
+  rw [hsum, hD0, hP0, RH.Hammer.WeilCohnElkies.integral_sq_Ex hx hg] at hnn
+  have hW := RH.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon hg
+  have hsplit : ∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * (RH.Hammer.WeilCohnElkies.Kx x τ + 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ)
+      = (∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Kx x τ) + 2 * (Real.pi * RH.Thesis.poleMoment g ^ 2) := by
+    rw [← hP0, ← integral_const_mul, ← integral_add hKx (hP.const_mul 2)]
+    congr 1; ext τ; ring
+  rw [hsplit] at hW
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have : RH.Thesis.weilForm x g = (1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Kx x τ) + 2 * RH.Thesis.poleMoment g ^ 2 := by
+    rw [hW]; field_simp
+  rw [this]
+  have h5 : 0 ≤ (1 / Real.pi) * ((∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Kx x τ) + 0 + C.c * (Real.pi * RH.Thesis.poleMoment g ^ 2)) :=
+    mul_nonneg (by positivity) hnn
+  have e : (1 / Real.pi) * ((∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Kx x τ) + 0 + C.c * (Real.pi * RH.Thesis.poleMoment g ^ 2))
+      = (1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.Kx x τ) + C.c * RH.Thesis.poleMoment g ^ 2 := by
+    field_simp; ring
+  rw [e] at h5
+  linarith
+
+
+/-- With a magic certificate of photon constant `c > 0` at level `x`, every span of level-`x` windows with a photon of negative energy has energy `R ≤ −1/c`. The certificate's `c` bounds the photon depth `1/|R|` of every span. -/
+theorem energy_le_of_magicP [DecidableEq ι] {x : ℝ} (hx : 1 < x) (C : RH.Hammer.WeilCohnElkies.WeilMagicP x)
+    {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (x₀ : ι → ℝ)
+    (hx₀ : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) (hc : 0 < C.c) :
+    RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≤ -1 / C.c := by
+  have hdeep : ∀ v, 0 ≤ v ⬝ᵥ (RH.ConnectWeil.gram x φ *ᵥ v) + C.c * (RH.ConnectWeil.poleVec φ ⬝ᵥ v) ^ 2 := by
+    intro v
+    have h1 := weilForm_ge_of_magicP hx C (isWindow_combo hφ v)
+    rw [RH.ConnectWeil.weilForm_combo_all hφ x v, RH.ConnectWeil.poleMoment_combo' hφ v] at h1
+    linarith
+  have := ((deep_iff (gram_symm hφ x) _ x₀ hx₀ hR.ne C.c).1 hdeep).2
+  rw [div_le_iff_of_neg hR] at this
+  rw [le_div_iff₀ hc]; linarith
+
+/-- A magic certificate with photon constant `c ≤ 2` gives whole-form positivity at level `x` (the energy margin `R ≤ −1/2`); any `c` gives photon-free positivity. -/
+theorem fullLevel_of_magicP {x : ℝ} (hx : 1 < x) (C : RH.Hammer.WeilCohnElkies.WeilMagicP x) (hc : C.c ≤ 2)
+    {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) : 0 ≤ RH.Thesis.weilForm x g := by
+  have := weilForm_ge_of_magicP hx C hg
+  nlinarith [sq_nonneg (RH.Thesis.poleMoment g)]
 
 end RH.ZQSwitch.OneWindow
