@@ -4471,3 +4471,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   sealed `Lam1 m ⊂ BB m = ℍ[ℚ, −1, −(4m+3)]` is a maximal order for every `m` with `p = 4m + 3` prime
   (`isEichlerOrder_Lam1`; `isMaximalOrder_Lam1_41` for `p = 167` supersedes the transport in `Order167.lean`). Covers the
   FillM8 Brandt levels `p ≡ 3 (mod 4)` (23, 67, 107, 167, 191, 199, 251, …).
+
+### 2026-11-07 — the n = 2 rung certificate search (Tom: "no go try and solve RH now you are ready")
+- NEG (`rung_two_magic`, receipt `compute/receipts/2026-11-07_rung_two_magic/`, proposal registered before computing
+  (commit 09bc9c87)): an LP search for a `RungMagic 2` certificate, `K₂ + Σ dⱼ cos(τsⱼ) + c·photonK(log 3) ≥ ε` on τ > 0
+  with every sⱼ ≥ log 3 (`widen_core_of_rungMagic`), finds no ε > 0: ε = −0.383, −0.281, −0.228 at T = 40, 60, 80 (fine
+  grid agrees to 1e−5), and the prime-2 × 1.01 control is the same to 1.3 %. Reading (post hoc): the ℓ¹ tail constraint
+  is active at every size, so a finite, non-decaying cosine sum is capped by k(T)'s log growth (Σ|dⱼ| = 1.11 → 1.73); the
+  negative is about this formulation, not the rung (duality ceiling λ(3) = 9.451e−4). Next: a decaying cosine density
+  (`WeilMagicD`, `pfLevel_of_magicD`), or constraints carried to much larger T, each registered first.
