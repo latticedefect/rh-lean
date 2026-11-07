@@ -97,6 +97,108 @@ def prose_of(stmt):
         s = ''
     return s, route
 
+# ---------------------------------------------------------------------------------------------------------------
+# AREA TABLE — one explicit, reviewable map: Lean namespace prefix -> area of mathematics. Deterministic: a statement
+# gets the area of the LONGEST dotted prefix of its namespace listed here (for statements in the anonymous namespace,
+# the key '[anonymous]'); anything unmatched is "Other". Tune this table, not the matching code. The area is a reading
+# aid derived from the name alone; it carries no status. Order of AREAS fixes legend order and colour.
+# ---------------------------------------------------------------------------------------------------------------
+AREAS = [
+    'Zeta and xi, analytic',
+    'Explicit formula and Weil positivity',
+    'Jensen-Polya, de Bruijn-Newman, Lee-Yang',
+    'Spectral: Connes, Berry-Keating, Ruelle',
+    'Brandt, quaternion and Hecke',
+    'Modular forms, CM and FLT data',
+    'Hodge, Gram and Krein-Langer',
+    'Zero counting, Hardy and argument principle',
+    'Special functions: digamma, Bessel, theta',
+    'Curves, triangle groups, E8 and lattices',
+    'Doors, hubs and reductions',
+    'Computation certificates',
+]
+OTHER = 'Other'
+AREA_OF_PREFIX = {
+    # zeta and xi, analytic
+    '[anonymous]': 0, 'RH.Thesis.Xi': 0, 'RH.Thesis.Reflection': 0, 'RH.Thesis.MoebiusDoor': 0, 'RH.Euler': 0,
+    'RH.Collab': 0, 'RH.DeepRH': 0, 'RH.Hurwitz': 0, 'RH.Thesis.EvenGround': 0, 'RH.Thesis.Golden': 0,
+    'RH.Thesis.GoldenFive': 0, 'RH.Thesis.GoldenNotEventually': 0, 'RH.Thesis.GoldenHighFreq': 0,
+    'RH.Thesis.GoldenKernel': 0,
+    # explicit formula and Weil positivity
+    'RH.Hammer.WeilCohnElkies': 1, 'RH.WeilParity': 1, 'RH.WeilWindow': 1, 'RH.WeilCS': 1, 'RH.LocalWeil': 1,
+    'RH.ConnectWeil': 1, 'RH.Bet': 1, 'RH.Paths': 1, 'RH.FreeItems': 1, 'RH.Thesis.Throat': 1,
+    'RH.Thesis.Base': 1, 'RH.Thesis.LevyEnergy': 1, 'RH.Thesis.Transfer': 1, 'RH.Thesis.PhotonFree': 1,
+    'RH.Thesis.Fib': 1, 'RH.Thesis.BanachWiden': 1, 'RH.Thesis.CasimirMoments': 1, 'RH.PhotonRenorm': 1,
+    'RH.PhotonSector': 1, 'RH.Bridge': 1, 'RH.P2M': 1, 'RH.LPMargin': 1, 'RH.ArchEnclosure': 1, 'RH.Window': 1,
+    'RH.Wire': 1, 'RH.Wiring': 1, 'RH.Stitch': 1, 'RH.Hammer.WidenHammer': 1, 'RH.Hammer.WidenTwoTail': 1,
+    'RH.Hammer.WidenTwo': 1, 'RH.Hammer.WidenEps': 1, 'RH.Hammer.WidenKernelNoGo': 1, 'RH.Hammer.WidenTwoQ': 1,
+    'RH.Hammer.GaussBoundary': 1, 'RH.Hammer.PacketFlip': 1, 'RH.WLevel': 1, 'RH.WalkAngle': 1,
+    'RH.Thesis.CasimirMomentPair': 1, 'RH.Thesis.PhotonSplit': 1,
+    # Jensen-Polya, de Bruijn-Newman, Lee-Yang
+    'RH.Hammer.JensenClosed': 2, 'RH.Hammer.DeBruijnWired': 2, 'RH.Hammer.GalerkinStep': 2,
+    'RH.DoorDeBruijn': 2, 'RH.Thesis.Polya': 2, 'RH.JHCollapse': 2, 'RH.ConnectLeeYang': 2, 'RH.LeeYangPrimes': 2,
+    'RH.LeeYangHurwitz': 2, 'RH.Plans': 2, 'RH.Hammer.StripCS': 2, 'RH.Hammer.ResonanceStrip': 2, 'RH.Thesis.DeBruijnBudget': 2,
+    # spectral
+    'RH.ConnesVS': 3, 'RH.Ruelle': 3, 'RH.ConnectRuelle': 3, 'RH.BerryKeating': 3, 'RH.HilbertPolya': 3,
+    'RH.Thesis.CC': 3, 'RH.Thesis.GraphCasimir': 3, 'RH.GraphRH': 3, 'RH.LaxMilgram': 3, 'RH.ScatteringChannel': 3,
+    'RH.SquareWave': 3,
+    # Brandt, quaternion, Hecke
+    'RH.BrandtTower': 4, 'RH.BrandtProbe': 4, 'RH.Connect.BrandtGolden': 4, 'RH.Connect.BrandtCharpoly': 4,
+    'RH.FillM8.BrandtCert': 4, 'RH.EsTower': 4, 'RH.Hum167': 4, 'RH.Span': 4, 'RH.Thesis.PackingMass': 4,
+    'RH.Thesis.PackingMine': 4, 'RH.Thesis.RicciBrandt167': 4, 'RH.Connect.Octavians': 4, 'RH.Shot': 4,
+    'RH.Companion': 4, 'RH.Ostmann': 4, 'RH.Thesis.HeckeLOperator': 4, 'RH.Thesis.Bridge167': 4,
+    # modular forms, CM, FLT data
+    'RH.FLTLaws': 5, 'RH.Thesis.FLT167': 5, 'RH.Thesis.Ricci': 5, 'RH.Thesis.Ramanujan167': 5,
+    'RH.Thesis.FrobeniusTrace': 5, 'RH.CMStrip': 5, 'RH.CMPoints': 5, 'RH.CMWindow': 5, 'RH.Doubling': 5,
+    'RH.LadderRing': 5, 'RH.Connect.CoxeterFrobenius': 5, 'RH.Connect.E8Arithmetic': 5, 'RH.CFSG': 5,
+    'RH.Thesis.Ramanujan': 5,
+    # Hodge, Gram, Krein-Langer
+    'RH.Hodge': 6, 'RH.NaturalHodge': 6, 'RH.E8Hodge': 6, 'RH.HodgeRealisation': 6, 'RH.PencilGaps': 6,
+    'RH.WilsonPencil': 6, 'RH.KreinLanger': 6, 'RH.NaturalOfMeasure': 6, 'RH.Flips': 1, 'RH.DualCancel': 6,
+    'RH.SymmetricLevels': 6, 'RH.DimensionCollapse': 6, 'RH.MaximalLam1': 4,
+    # zero counting, Hardy, argument principle
+    'RH.Counting': 7, 'RH.Hardy': 7, 'RH.LineCount': 7, 'RH.ArgumentPrinciple': 7, 'RH.StepanovChase': 7,
+    # special functions
+    'RH.Bessel': 8, 'RH.DigammaSeries': 8, 'RH.GoldenDigamma': 8, 'RH.GhostDigamma': 8, 'RH.Screw': 8,
+    'RH.Theta': 8, 'RH.Mellin': 8,
+    # curves, triangle groups, E8 and lattices
+    'RH.RHCurves': 9, 'RH.TriangleFamily': 9, 'RH.TriangleGeometric': 9, 'RH.Connect.E8Fold': 9,
+    'RH.FoldOrbits': 9, 'RH.SheetSwap': 9, 'RH.Golden': 9, 'RH.GoldenFold': 9, 'GoldenIcosian': 9, 'RH.Horn': 9,
+    'RH.HornWick': 9, 'RH.DLadder': 9, 'RH.DLadderMap': 9, 'RH.Connect.OrderLadder': 9, 'RH.E8Absorption': 9,
+    'RH.Thesis.RHCurves': 9, 'RH.Thesis.Ihara': 9, 'RH.AttackCurves': 9, 'RH.RiemannRochAttack': 9, 
+    # doors, hubs and reductions
+    'RH.Hub': 10, 'RH.DoorCascade': 10, 'RH.CascadeBridge': 10,
+    # computation certificates
+    'RH.FillM8': 11, 'Thermo47': 11, 'RH.LineCount.Cert': 11, 'RH.Thesis.Cert41': 11, 'RH.Thesis.Cert83': 11,
+}
+# Namespaces matched only exactly (their sub-namespaces are NOT swept in), so a broad parent never hides unclassified work.
+AREA_OF_EXACT = {'RH': 10, 'RH.Connect': 10, 'RH.Hammer': 2, 'RH.Thesis': 1}
+
+
+def area_of(namespace):
+    if namespace in AREA_OF_EXACT:
+        return AREAS[AREA_OF_EXACT[namespace]]
+    p = namespace.split('.')
+    for k in range(len(p), 0, -1):
+        a = AREA_OF_PREFIX.get('.'.join(p[:k]))
+        if a is not None:
+            return AREAS[a]
+    return OTHER
+
+
+def area_report(nodes):
+    """Print per-area counts and the top 30 unmatched namespace prefixes (three components) for tuning the table."""
+    from collections import Counter
+    cnt = Counter(x['ar'] for x in nodes)
+    tot = len(nodes)
+    print('areas (statements per area):')
+    for a in AREAS + [OTHER]:
+        print(f'  {cnt.get(a, 0):5d}  {100.0 * cnt.get(a, 0) / tot:5.1f}%  {a}')
+    un = Counter('.'.join(x['ns'].split('.')[:3]) for x in nodes if x['ar'] == OTHER)
+    print(f'unmatched namespace prefixes (top 30 of {len(un)}):')
+    for k, v in un.most_common(30):
+        print(f'  {v:5d}  {k}')
+
 
 def main():
     R = read_jsonl(P('dag', 'routes.jsonl'))
@@ -136,11 +238,14 @@ def main():
             'h': r['hyps'], 'c': r['concl'],
             'ro': ix(r['reaches_open']), 'ub': ix(r['used_by_doors']),
             'dp': ix(g['deps']), 'tw': ix(g['twins']), 'df': g['defs'],
-            'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
+            'ar': area_of(g['namespace']), 'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
         })
-    data = {'nodes': nodes, 'root': 'RH.riemann_hypothesis',
+    area_report(nodes)
+    data = {'areas': AREAS + [OTHER], 'nodes': nodes, 'root': 'RH.riemann_hypothesis',
             'counts': {'statements': len(nodes), 'edges': sum(len(x['dp']) for x in nodes),
                        'doors': sum(1 for x in nodes if x['d']), 'open': sum(1 for x in nodes if x['o'])}}
+    for x in nodes:   # the page carries the area as an index into data.areas
+        x['ar'] = data['areas'].index(x['ar'])
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = TEMPLATE.replace('/*__DATA__*/', blob)
     os.makedirs(P('dag', 'viewer'), exist_ok=True)
@@ -276,6 +381,20 @@ svg .more text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .kpi{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
 .kpi div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--muted)}
 .kpi b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip.ar{border-left:4px solid var(--ac,var(--line))}
+.dim{opacity:.22}
+svg .nd.dim{opacity:.18}
+svg .nd .arbar{stroke:none}
+#af{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:260px}
+.aleg{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px}
+.aleg a{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+.aleg a.on{border-color:var(--accent);font-weight:600;background:var(--soft)}
+.aleg a:hover{text-decoration:none;background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ac,var(--loose))}
+.abadge{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--muted);margin-right:6px}
+.livebanner{border:1.5px solid var(--live);background:var(--live-bg);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
+.abar{display:flex;height:12px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:4px 0 8px}
+.abar span{display:block;height:100%}
 </style>
 </head>
 <body>
@@ -284,12 +403,15 @@ svg .more text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
   <nav id="nav">
     <a href="#/live" data-v="live">0 · Live path</a>
     <a href="#/routes" data-v="routes">1 · Routes</a>
+    <a href="#route=" data-v="route">Route pages</a>
+    <a href="#/areas" data-v="areas">Areas</a>
     <a href="#/ns" data-v="ns">Namespaces</a>
     <a href="#/loose" data-v="loose">Loose</a>
     <a href="#/legend" data-v="legend">Legend</a>
   </nav>
   <div class="hist"><button onclick="history.back()" title="Back">&larr;</button><button onclick="history.forward()" title="Forward">&rarr;</button></div>
   <div class="spacer"></div>
+  <select id="af" title="Filter by area of mathematics"></select>
   <input id="q" type="search" placeholder="Search names (substring)…" autocomplete="off">
 </header>
 <div id="wrap"><main id="main"></main><aside id="side"></aside></div>
@@ -303,6 +425,15 @@ N.forEach((x, i) => x.dp.forEach(j => RD[j].push(i)));
 const USES = N.map(() => []);                     // door -> everything it reaches (from used_by_doors)
 N.forEach((x, i) => x.ub.forEach(d => USES[d].push(i)));
 const ROOT = BY.get(D.root);
+const AREAS = D.areas;
+const acol = k => k === AREAS.length - 1 ? 'hsl(0 0% 55%)' : `hsl(${Math.round(k * 360 / (AREAS.length - 1))} 62% 48%)`;
+let AF = -1;                                       // area filter: index into AREAS, -1 = all
+try { const v = sessionStorage.getItem('area'); if (v !== null && +v >= -1 && +v < AREAS.length) AF = +v; } catch (e) {}
+const inArea = i => AF < 0 || N[i].ar === AF;
+const AIDX = AREAS.map(() => []);
+N.forEach((x, i) => AIDX[x.ar].push(i));
+const areaDot = k => `<span class="dot" style="--ac:${acol(k)}"></span>`;
+const areaTag = i => `<span class="abadge">${areaDot(N[i].ar)}${esc(AREAS[N[i].ar])}</span>`;
 const isHelper = x => !x.d && !x.e;
 const isLoose = x => isHelper(x) && x.ub.length === 0;
 // open statements reachable along direct edges (cached)
@@ -337,14 +468,19 @@ function tex(s){ // light-touch LaTeX-to-text; registry prose only
 // ---------- routing ----------
 let SEL = null;
 function parseHash(){
-  const h = location.hash.replace(/^#\/?/, '');
+  const raw = location.hash;
+  if (raw.startsWith('#route=')){                  // #route=<door name>  (empty = the route index)
+    const [rp, rq] = raw.slice(7).split('&sel=');
+    return {view: 'route', arg: decodeURIComponent(rp), sel: rq ? decodeURIComponent(rq) : null};
+  }
+  const h = raw.replace(/^#\/?/, '');
   const [path, qs] = h.split('&sel=');
   const k = path.indexOf('/');
   const view = (k < 0 ? path : path.slice(0, k)) || 'live';
   const arg = k < 0 ? '' : decodeURIComponent(path.slice(k + 1));
   return {view, arg, sel: qs ? decodeURIComponent(qs) : null};
 }
-function viewHash(view, arg){ return '#/' + view + (arg ? '/' + enc(arg) : ''); }
+function viewHash(view, arg){ if (view === 'route') return '#route=' + enc(arg || ''); return '#/' + view + (arg ? '/' + enc(arg) : ''); }
 function go(view, arg){ location.hash = viewHash(view, arg); }
 function select(i){ // select keeps the current view, adds &sel= to the hash (so back/forward work)
   const {view, arg} = parseHash();
@@ -370,7 +506,8 @@ qEl.addEventListener('keydown', e => { if (e.key === 'Enter' && qEl.value.trim()
 function chip(i, opts){
   const x = N[i]; const cls = ['chip']; if (x.o) cls.push('open'); if (x.d || x.e) cls.push('door'); if (SEL === i) cls.push('sel');
   const label = opts && opts.full ? x.n : (opts && opts.label) || x.n;
-  return `<a href="${viewHash(x.d||x.e?'door':'node', x.n)}" class="${cls.join(' ')}" data-i="${i}" title="${esc(x.n)}">${esc(label)}</a>`;
+  cls.push('ar'); if (!inArea(i)) cls.push('dim');
+  return `<a href="${viewHash(x.d||x.e?'door':'node', x.n)}" class="${cls.join(' ')}" style="--ac:${acol(x.ar)}" data-i="${i}" title="${esc(x.n)} — ${esc(AREAS[x.ar])}">${esc(label)}</a>`;
 }
 function badges(x){
   let b = '';
@@ -410,6 +547,8 @@ function renderSide(){
       <a class="btn" href="${viewHash('node', x.n)}">Neighbourhood graph</a>
       ${x.d || x.e ? `<a class="btn" href="${viewHash('door', x.n)}">Route view</a>` : ''}
     </div>
+    <div class="sec">Area</div><div><a class="abadge" href="#/areas/${enc(AREAS[x.ar])}">${areaDot(x.ar)}${esc(AREAS[x.ar])}</a></div>
+    ${x.d || x.e ? `<div style="margin-top:6px"><a class="btn" href="${viewHash('route', x.n)}">Route page</a></div>` : ''}
     <div class="sec">Lean statement</div>${stmtPre(x)}`;
   if (x.en || x.rt){
     h += `<div class="sec">Plain English <span style="text-transform:none;font-weight:400">(nodes.yaml)</span></div>`;
@@ -483,10 +622,10 @@ function drawGraph(el, ids, opts){
   }
   for (const v of ids){
     const x = N[v], [px, py] = xy.get(v);
-    const cls = ['nd', x.o ? 'open' : 'sealed']; if (x.d) cls.push('door'); if (x.e && !x.d) cls.push('equiv'); if (opts.focus === v) cls.push('focus'); if (SEL === v) cls.push('sel');
+    const cls = ['nd', x.o ? 'open' : 'sealed']; if (x.d) cls.push('door'); if (x.e && !x.d) cls.push('equiv'); if (opts.focus === v) cls.push('focus'); if (SEL === v) cls.push('sel'); if (!inArea(v)) cls.push('dim');
     const ns = x.ns.replace(/^RH\./, '');
-    s += `<g class="${cls.join(' ')}" data-i="${v}" transform="translate(${px},${py})"><title>${esc(x.n)}${x.o ? ' (open)' : ''}</title>
-      <rect width="${BW}" height="${BH}" rx="7"/>${x.l ? `<rect class="livebar" x="0" y="0" width="5" height="${BH}" rx="2" style="stroke:none"/>` : ''}
+    s += `<g class="${cls.join(' ')}" data-i="${v}" transform="translate(${px},${py})"><title>${esc(x.n)}${x.o ? ' (open)' : ''} — ${esc(AREAS[x.ar])}</title>
+      <rect width="${BW}" height="${BH}" rx="7"/>${x.l ? `<rect class="livebar" x="0" y="0" width="5" height="${BH}" rx="2" style="stroke:none"/>` : ''}<rect class="arbar" x="${BW - 6}" y="0" width="6" height="${BH}" rx="2" fill="${acol(x.ar)}"/>
       <text x="10" y="17">${esc(cut(short(x.n), 31))}</text><text class="ns" x="10" y="32">${esc(tail(ns, 36))}</text></g>`;
   }
   if (opts.more) s += `<g class="more"><text x="${PAD}" y="${H - 8}">${esc(opts.more)}</text></g>`;
@@ -561,11 +700,12 @@ function routeCard(i){
   const x = N[i];
   const ro = x.ro.filter(j => j !== i);
   return `<div class="card"><div class="title"><a href="${viewHash('door', x.n)}">${esc(x.n)}</a></div>
-    <div class="meta">${badges(x)} uses ${USES[i].length} frozen statement${USES[i].length === 1 ? '' : 's'}${ro.length ? ' · rests on open ' + ro.map(j => chip(j)).join('') : ''}</div>
+    <div class="meta">${areaTag(i)}${badges(x)} <a href="${viewHash('route', x.n)}">route page</a> · uses ${USES[i].length} frozen statement${USES[i].length === 1 ? '' : 's'}${ro.length ? ' · rests on open ' + ro.map(j => chip(j)).join('') : ''}</div>
     ${stmtPre(x, 8)}</div>`;
 }
 function vRoutes(){
   const g = doorGroups();
+  for (const k of ['live', 'open', 'sealed', 'equivs']) g[k] = g[k].filter(inArea);
   const proofs = [...g.live, ...g.open, ...g.sealed].filter(i => !N[i].o && !N[i].h.length && !N[i].ro.length);
   M().innerHTML = `<h2>Level 1 · Every route to RH</h2>
     <p class="sub">A door concludes <code>RiemannHypothesis</code>, the thesis RH, the leaf, or <code>ζ s ≠ 0</code>. When a door is sealed, its explicit hypotheses are exactly what that route still needs. Click a door to open it.</p>
@@ -619,7 +759,7 @@ function vDoor(name){
   const usesNs = {};
   uses.forEach(j => (usesNs[N[j].ns] = usesNs[N[j].ns] || []).push(j));
   M().innerHTML = `<div class="note"><a href="#/routes">Routes</a> ›</div><h2 class="mono" style="font-size:17px;word-break:break-all">${esc(x.n)}</h2>
-    <div>${badges(x)} <span class="note">${esc(x.m)}</span></div>
+    <div>${areaTag(i)}${badges(x)} <span class="note">${esc(x.m)}</span> · <a href="${viewHash('route', x.n)}">route page</a></div>
     <p class="sub" style="margin-top:8px">${x.o ? 'This door is itself open: its proof uses <code>sorry</code>.' : ro.length ? 'Sealed, but its proof reaches open statements: ' + ro.map(j => chip(j)).join('') : x.h.length ? 'Sealed: its proof is closed, so these hypotheses are exactly what this route still needs.' : 'Sealed with no hypotheses.'}</p>
     <h3>Missing inputs (${x.h.length})</h3>
     <div class="inputs">${x.h.map(h => `<div class="input${inst(h) ? ' inst' : ''}"><div class="k">hypothesis</div><pre>${esc(h)}</pre></div>`).join('') || '<p class="note">None.</p>'}</div>
@@ -668,7 +808,7 @@ function nsStats(ids){
 }
 function vNs(arg){
   const groups = {};
-  N.forEach((x, i) => (groups[top2(x.ns || x.n)] = groups[top2(x.ns || x.n)] || []).push(i));
+  N.forEach((x, i) => { if (inArea(i)) (groups[top2(x.ns || x.n)] = groups[top2(x.ns || x.n)] || []).push(i); });
   if (arg){
     const ids = N.map((x, i) => i).filter(i => N[i].ns === arg || N[i].ns.startsWith(arg + '.'));
     const sub = {};
@@ -689,7 +829,7 @@ function vNs(arg){
     </tbody></table></div>`;
 }
 function vLoose(){
-  const ids = N.map((x, i) => i).filter(i => isLoose(N[i]));
+  const ids = N.map((x, i) => i).filter(i => isLoose(N[i]) && inArea(i));
   const g = {};
   ids.forEach(i => (g[top2(N[i].ns || N[i].n)] = g[top2(N[i].ns || N[i].n)] || []).push(i));
   const keys = Object.keys(g).sort((a, b) => g[b].length - g[a].length);
@@ -699,22 +839,118 @@ function vLoose(){
 function vSearch(q){
   qEl.value = q;
   const ql = q.toLowerCase();
-  const hits = N.map((x, i) => i).filter(i => N[i].n.toLowerCase().includes(ql));
+  const hits = N.map((x, i) => i).filter(i => inArea(i) && N[i].n.toLowerCase().includes(ql));
   hits.sort((a, b) => { const sa = short(N[a].n).toLowerCase().startsWith(ql) ? 0 : 1, sb = short(N[b].n).toLowerCase().startsWith(ql) ? 0 : 1; return sa - sb || (N[a].n < N[b].n ? -1 : 1); });
   M().innerHTML = `<h2>Search: <code>${esc(q)}</code></h2><p class="sub">${hits.length} statement${hits.length === 1 ? '' : 's'} whose name contains it${hits.length > 300 ? ' (first 300 shown)' : ''}.</p>
     ${hits.slice(0, 300).map(i => `<div class="card" style="padding:8px 12px"><div>${chip(i, {full: true})} ${badges(N[i])}</div><div class="note mono" style="margin-top:2px">⊢ ${esc(cut(N[i].c, 200))}</div></div>`).join('')}`;
+}
+
+// ---------- areas ----------
+function areaLegend(cur){
+  return `<div class="aleg"><a href="#/areas" class="${cur === -1 ? 'on' : ''}">All areas <span class="note">${N.length}</span></a>` +
+    AREAS.map((a, k) => `<a href="#/areas/${enc(a)}" class="${cur === k ? 'on' : ''}">${areaDot(k)}${esc(a)} <span class="note">${AIDX[k].length}</span></a>`).join('') + '</div>';
+}
+function vAreas(arg){
+  const k = AREAS.indexOf(arg);
+  if (k < 0){
+    const tot = N.length;
+    M().innerHTML = `<h2>Areas of mathematics</h2><p class="sub">Each statement is placed by its Lean namespace through one table in <code>scripts/viewer.py</code> (longest prefix wins; the rest is “Other”). The area is a reading aid from the name; it says nothing about status. Use the selector in the header to filter every list and dim the graphs.</p>
+      <div class="abar">${AREAS.map((a, j) => `<span style="width:${100 * AIDX[j].length / tot}%;background:${acol(j)}" title="${esc(a)}: ${AIDX[j].length}"></span>`).join('')}</div>
+      ${areaLegend(-1)}
+      <div class="card" style="padding:4px 6px;overflow-x:auto"><table><thead><tr><th>area</th><th class="num">statements</th><th class="num">doors / ≡</th><th class="num">open</th><th class="num">live</th><th class="num">loose</th></tr></thead><tbody>
+      ${AREAS.map((a, j) => { const ids = AIDX[j]; return `<tr class="ns-top" onclick="go('areas','${esc(a)}')"><td>${areaDot(j)} ${esc(a)}</td><td class="num">${ids.length}</td><td class="num">${ids.filter(i => N[i].d || N[i].e).length}</td><td class="num" style="color:var(--open)">${ids.filter(i => N[i].o).length || ''}</td><td class="num">${ids.filter(i => N[i].l).length || ''}</td><td class="num">${ids.filter(i => isLoose(N[i])).length || ''}</td></tr>`; }).join('')}
+      </tbody></table></div>`;
+    return;
+  }
+  const ids = AIDX[k];
+  const sub = {};
+  ids.forEach(i => (sub[N[i].ns] = sub[N[i].ns] || []).push(i));
+  const doors = ids.filter(i => N[i].d || N[i].e);
+  M().innerHTML = `<div class="note"><a href="#/areas">Areas</a> ›</div><h2>${areaDot(k)} ${esc(AREAS[k])}</h2>${areaLegend(k)}
+    <div class="kpi"><div><b>${ids.length}</b>statements</div><div><b>${doors.length}</b>doors / ≡</div><div><b>${ids.filter(i => N[i].o).length}</b>open</div><div><b>${ids.filter(i => N[i].l).length}</b>live</div><div><b>${Object.keys(sub).length}</b>namespaces</div></div>
+    ${doors.length ? `<h3>Doors in this area</h3><div>${doors.sort((a, b) => N[a].n < N[b].n ? -1 : 1).map(i => chip(i)).join('')}</div>` : ''}
+    <h3>Namespaces</h3>${Object.keys(sub).sort((a, b) => sub[b].length - sub[a].length).map(n => `<details class="card"><summary><code>${esc(n)}</code> <span class="note">${sub[n].length}</span></summary><div style="margin-top:6px">${sub[n].sort((a, b) => N[a].n < N[b].n ? -1 : 1).map(j => chip(j, {label: short(N[j].n)})).join('')}</div></details>`).join('')}`;
+}
+
+// ---------- route pages ----------
+// A route is a door (or an equivalence with RH). Everything shown is read from routes.jsonl / graph.jsonl:
+// the door's own open/sealed flag, its explicit hypotheses (Lean binders, which carry no status of their own),
+// the open statements its proof reaches, and the statements it uses (routes.jsonl used_by_doors, inverted).
+function routeList(){
+  const doors = N.map((x, i) => i).filter(i => N[i].d);
+  const eqs = N.map((x, i) => i).filter(i => N[i].e && !N[i].d);
+  return {doors, eqs};
+}
+function routeRow(i){
+  const x = N[i], ro = x.ro.filter(j => j !== i), u = USES[i];
+  const uo = u.filter(j => N[j].o).length;
+  return `<tr class="ns-top" onclick="go('route','${esc(x.n).replace(/'/g, "\\'")}')"><td>${areaDot(x.ar)} <a href="${viewHash('route', x.n)}">${esc(x.n)}</a></td>
+    <td>${x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>'}${x.l ? '<span class="badge b-live">live</span>' : ''}${x.e && !x.d ? '<span class="badge b-equiv">≡ RH</span>' : ''}</td>
+    <td class="num">${x.h.length}</td><td class="num">${u.length}</td><td class="num" style="color:var(--open)">${ro.length || ''}</td><td class="num">${uo || ''}</td></tr>`;
+}
+function vRouteIndex(){
+  const {doors, eqs} = routeList();
+  const byN = (a, b) => (N[a].n < N[b].n ? -1 : 1);
+  const live = doors.filter(i => N[i].l).sort(byN);
+  const rest = doors.filter(i => !N[i].l);
+  const rOpen = rest.filter(i => N[i].o || N[i].ro.some(j => j !== i)).sort(byN);
+  const rSealed = rest.filter(i => !(N[i].o || N[i].ro.some(j => j !== i))).sort(byN);
+  const head = '<thead><tr><th>route (door)</th><th>status</th><th class="num">hyps</th><th class="num">uses</th><th class="num">open reached</th><th class="num">open used</th></tr></thead>';
+  const tbl = ids => { ids = ids.filter(inArea); return ids.length ? `<div class="card" style="padding:4px 6px;overflow-x:auto"><table>${head}<tbody>${ids.map(routeRow).join('')}</tbody></table></div>` : '<p class="note">None in this area.</p>'; };
+  M().innerHTML = `<h2>Route pages</h2><p class="sub">One page per door: its statement, hypotheses, the open statements it rests on, and every statement it uses. Reach a page by <code>#route=&lt;door name&gt;</code>. ${AF >= 0 ? `Filtered to <b>${esc(AREAS[AF])}</b> (by the door's own area).` : ''}</p>
+    <div class="kpi"><div><b>${doors.length}</b>routes (doors)</div><div><b>${live.length}</b>live</div><div><b>${rOpen.length}</b>rest on open</div><div><b>${rSealed.length}</b>sealed reductions</div><div><b>${eqs.length}</b>equivalences with RH</div></div>
+    <h3>Live (${live.length}) — the root reaches these</h3>${tbl(live)}
+    <h3>Open or resting on open (${rOpen.length})</h3>${tbl(rOpen)}
+    <h3>Sealed reductions (${rSealed.length})</h3>${tbl(rSealed)}
+    <h3>Equivalences with RH (${eqs.length})</h3>${tbl(eqs.sort(byN))}`;
+}
+function vRoute(name){
+  if (!name) return vRouteIndex();
+  const i = BY.get(name);
+  if (i === undefined || !(N[i].d || N[i].e)) return vMissing(name);
+  const x = N[i], ro = x.ro.filter(j => j !== i);
+  const byN = (a, b) => (N[a].n < N[b].n ? -1 : 1);
+  const uses = USES[i].slice().sort(byN);
+  const uOpen = uses.filter(j => N[j].o), uSealed = uses.filter(j => !N[j].o);
+  const inst = h => /^\(inst|^\[/.test(h);
+  const liveOpen = N.map((y, j) => j).filter(j => N[j].l && N[j].o);
+  const perArea = AREAS.map((a, k) => [k, uses.filter(j => N[j].ar === k).length]).filter(t => t[1]).sort((a, b) => b[1] - a[1]);
+  const doors = routeList().doors.sort(byN);
+  const pos = doors.indexOf(i);
+  M().innerHTML = `<div class="note"><a href="#route=">Route pages</a> ›</div>
+    <h2 class="mono" style="font-size:17px;word-break:break-all">${esc(x.n)}</h2>
+    <div>${areaTag(i)}${badges(x)} <span class="note">${esc(x.m)}</span></div>
+    ${x.l ? `<div class="livebanner"><b>Live route.</b> <code>RH.riemann_hypothesis</code> reaches this statement, so <code>lake build FinalCheck</code> depends on it.
+      ${liveOpen.length ? `The open statement${liveOpen.length > 1 ? 's' : ''} on the live path: ${liveOpen.map(j => chip(j)).join('')}` : 'No open statement on the live path.'}</div>` : ''}
+    <p class="sub" style="margin-top:8px">${x.o ? 'This route\'s door is itself open: its proof uses <code>sorry</code>.' : ro.length ? 'The door is sealed, but its proof reaches open statements (below).' : x.h.length ? 'The door is sealed and reaches no open statement, so its hypotheses are exactly what this route still needs.' : 'Sealed, no hypotheses, reaches no open statement.'}</p>
+    <h3>Door statement</h3><div class="card">${stmtPre(x)}</div>
+    ${x.en ? `<p class="prose">${prose(x.en)} <span class="note">(nodes.yaml)</span></p>` : ''}
+    <h3>Hypotheses (${x.h.length})</h3>
+    <p class="note">These are the door's explicit Lean binders: what a caller must supply. Binders carry no status in the jsonl; status attaches to statements, listed next.</p>
+    <div class="inputs">${x.h.map(h => `<div class="input${inst(h) ? ' inst' : ''}"><div class="k">${inst(h) ? 'instance' : 'hypothesis'}</div><pre>${esc(h)}</pre></div>`).join('') || '<p class="note">None.</p>'}</div>
+    <h3>Open statements this route rests on (${ro.length + (x.o ? 1 : 0)})</h3>
+    <div>${(x.o ? [i] : []).concat(ro).map(j => chip(j)).join('') || '<span class="note">None: no open statement is reached.</span>'}</div>
+    <h3>Statements it uses (${uses.length}): ${uSealed.length} sealed, ${uOpen.length} open</h3>
+    ${perArea.length ? `<div class="abar">${perArea.map(([k, n]) => `<span style="width:${100 * n / uses.length}%;background:${acol(k)}" title="${esc(AREAS[k])}: ${n}"></span>`).join('')}</div>
+      <div class="aleg">${perArea.map(([k, n]) => `<a href="#/areas/${enc(AREAS[k])}">${areaDot(k)}${esc(AREAS[k])} <span class="note">${n}</span></a>`).join('')}</div>` : ''}
+    ${uOpen.length ? `<div class="sec" style="font-size:12px;font-weight:650;color:var(--muted);text-transform:uppercase">Open (${uOpen.length})</div><div>${uOpen.map(j => chip(j)).join('')}</div>` : ''}
+    <div class="sec" style="font-size:12px;font-weight:650;color:var(--muted);text-transform:uppercase;margin-top:8px">Sealed (${uSealed.length})</div>
+    <div>${uSealed.map(j => chip(j)).join('') || '<span class="note">None: the door uses no other frozen statement.</span>'}</div>
+    <div class="gtools" style="margin-top:14px"><a class="btn" href="${viewHash('door', x.n)}">Tree and graph view</a>
+      ${pos > 0 ? `<a class="btn" href="${viewHash('route', N[doors[pos - 1]].n)}">&larr; previous route</a>` : ''}${pos >= 0 && pos < doors.length - 1 ? `<a class="btn" href="${viewHash('route', N[doors[pos + 1]].n)}">next route &rarr;</a>` : ''}</div>`;
+  if (SEL === null){ SEL = i; renderSide(); }
 }
 
 function render(){
   const {view, arg, sel} = parseHash();
   const ns = sel !== null ? BY.get(sel) : undefined;
   SEL = ns === undefined ? null : ns;
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === view || (view === 'door' && a.dataset.v === 'routes')));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === view || (view === 'door' && a.dataset.v === 'routes') || (view === 'route' && a.dataset.v === 'route')));
   if (view !== 'search') qEl.value = '';
-  const sy = window.scrollY, same = render.last === view + '/' + arg;
-  render.last = view + '/' + arg;
+  const sy = window.scrollY, same = render.last === view + '/' + arg + '/' + AF;
+  render.last = view + '/' + arg + '/' + AF;
   if (!same || !sel){
-    ({live: vLive, routes: vRoutes, door: () => vDoor(arg), node: () => vNode(arg), ns: () => vNs(arg), loose: vLoose, search: () => vSearch(arg), legend: vLegend}[view] || vLive)();
+    ({live: vLive, routes: vRoutes, door: () => vDoor(arg), node: () => vNode(arg), ns: () => vNs(arg), loose: vLoose, search: () => vSearch(arg), legend: vLegend, areas: () => vAreas(arg), route: () => vRoute(arg)}[view] || vLive)();
     if (!same) window.scrollTo(0, 0);
   } else {
     // same view, new selection: just refresh highlights
@@ -725,6 +961,14 @@ function render(){
   renderSide();
   if (SEL !== null && window.innerWidth <= 1000 && same) document.getElementById('side').scrollIntoView({behavior: 'smooth'});
 }
+const afEl = document.getElementById('af');
+afEl.innerHTML = '<option value="-1">All areas</option>' + AREAS.map((a, k) => `<option value="${k}">${esc(a)} (${AIDX[k].length})</option>`).join('');
+afEl.value = String(AF);
+afEl.addEventListener('change', () => {
+  AF = +afEl.value;
+  try { sessionStorage.setItem('area', AF); } catch (e) {}
+  render();
+});
 render();
 </script>
 </body>
