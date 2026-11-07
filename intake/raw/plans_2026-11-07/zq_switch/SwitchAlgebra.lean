@@ -28,7 +28,7 @@ Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every 
 
 namespace RH.ZQSwitch
 
-/-- The hyperbolic form on `K × K`: `hypB u v = u.1 * v.2 + u.2 * v.1`. It is the form on the paper's local sign plane `H±`. -/
+/-- The hyperbolic form on `K × K`: `hypB u v = u.1 * v.2 + u.2 * v.1`. -/
 def hypB {K : Type*} [Field K] (u v : K × K) : K := u.1 * v.2 + u.2 * v.1
 
 /-- Over a field with `2 ≠ 0`, an isotropic vector of the hyperbolic form lies on an axis: `v.1 = 0 ∨ v.2 = 0`. -/
@@ -85,7 +85,7 @@ theorem hyp_lagrangian {K : Type*} [Field K] [NeZero (2:K)] (U : Submodule K (K 
     · rw [Submodule.span_le]
       simpa using h01
 
-/-- The orthogonal sum of two hyperbolic planes, `twoB x y = hypB x.1 y.1 + hypB x.2 y.2`: the paper's `H₊ ⊕ H₋`. -/
+/-- The orthogonal sum of two hyperbolic planes `H₊ ⊕ H₋`: `twoB x y = hypB x.1 y.1 + hypB x.2 y.2`. -/
 def twoB {K : Type*} [Field K] (x y : (K × K) × (K × K)) : K :=
   hypB x.1 y.1 + hypB x.2 y.2
 
@@ -201,7 +201,7 @@ theorem polar_detect {K V : Type*} [Field K] [NeZero (2:K)] [AddCommGroup V] [Mo
   simp at a
   tauto
 
-/-- The paper's sign-count bookkeeping on `(p, m)` = (number of + signs, number of − signs): the one-sign moves `(p, 0) → (p - 1, 1)`, `(0, m) → (1, m - 1)` for totals at least 2, and the mixed switch `(p, m) → (p - 1, m - 1)` for totals at least 3. -/
+/-- The sign-count steps on `(p, m)` = (number of + signs, number of − signs): the one-sign moves `(p, 0) → (p - 1, 1)` for `p ≥ 2` and `(0, m) → (1, m - 1)` for `m ≥ 2`, and the mixed switch `(p, m) → (p - 1, m - 1)` for `p, m ≥ 1` with `p + m ≥ 3`. -/
 inductive Step : ℕ × ℕ → ℕ × ℕ → Prop
   | pos (p : ℕ) (hp : 2 ≤ p) : Step (p, 0) (p - 1, 1)
   | neg (m : ℕ) (hm : 2 ≤ m) : Step (0, m) (1, m - 1)
