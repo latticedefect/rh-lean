@@ -16,7 +16,12 @@ photon-free positivity of the Weil Gram matrix `A₀` for every finite family of
 two numbers: the Schur complement `s = d - wᵀA₀w` of the new window and its pole defect `δ = c_new - c·w`, with `w` the
 Galerkin representer (`A₀ w = b`). For `δ ≠ 0` the test is `uᵀA₀u + (s/δ²)(c·u)² ≥ 0` on the old span; for `δ = 0` it is old
 positivity and `s ≥ 0`; a photon in the old span forces `s > 0`. The Weil Gram matrix is symmetric for windows (`gram_symm`),
-so `pfMat_option_iff` states this for `PFMat` itself. Nothing here decides the sign of `s` or the size of `s/δ²`.
+so `pfMat_option_iff` states this for `PFMat` itself. With the old span's photon `x₀` (`A₀x₀ = c`, energy `R = c·x₀`, the
+quantity of `pfSpan_iff_index_le_one`), the threshold is exactly `-1/R` (`deep_iff`), the step is the single sign condition
+`0 ≤ R (R s + δ²)` (`pfm_step_iff`), the new photon has energy `R + δ²/s` (`photon_step`), and for `s > 0` the energy only grows
+(`energy_mono`). Window by window, photon-free positivity propagates while the photon energy stays negative and fails from the
+first step where it turns positive (`chain_iff`, `chain_crossing`). Nothing here decides the sign of `s` or of `R` for real
+windows.
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -196,5 +201,251 @@ theorem pfMat_option_iff {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o
   have hS := gram_symm hψ x
   exact pfm_option_iff (RH.ConnectWeil.gram x ψ) (RH.ConnectWeil.poleVec ψ)
     (fun i => by rw [← hS.apply]) (gram_symm (fun i => hψ (some i)) x) w hw
+
+
+/-- With a photon `x₀` of the span (`A x₀ = c`, `R = c·x₀ ≠ 0`), every `u` splits `A`-orthogonally into a photon-free part and a multiple of `x₀`: `uᵀAu = kᵀAk + (c·u)²/R`, `k = u - ((c·u)/R) x₀`. -/
+theorem quad_photon {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : c ⬝ᵥ x₀ ≠ 0) (u : ι → ℝ) :
+    u ⬝ᵥ (A *ᵥ u) = (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀) ⬝ᵥ (A *ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀))
+      + (c ⬝ᵥ u) ^ 2 / (c ⬝ᵥ x₀) := by
+  set a := (c ⬝ᵥ u) / (c ⬝ᵥ x₀)
+  have h1 : u ⬝ᵥ (A *ᵥ x₀) = c ⬝ᵥ u := by rw [hx, dotProduct_comm]
+  have h2 : x₀ ⬝ᵥ (A *ᵥ x₀) = c ⬝ᵥ x₀ := by rw [hx, dotProduct_comm]
+  have h3 : x₀ ⬝ᵥ (A *ᵥ u) = c ⬝ᵥ u := by rw [← dot_mulVec_symm hA, h1]
+  simp only [mulVec_sub, mulVec_smul, dotProduct_sub, sub_dotProduct, dotProduct_smul, smul_dotProduct,
+    smul_eq_mul, h1, h2, h3]
+  have ha : a * (c ⬝ᵥ x₀) = c ⬝ᵥ u := by simp only [a]; field_simp
+  have e : (c ⬝ᵥ u) ^ 2 / (c ⬝ᵥ x₀) = a * (c ⬝ᵥ u) := by simp only [a]; field_simp
+  rw [e, ha]; ring
+
+/-- **Photon depth.** With a photon `x₀` (`A x₀ = c`, `R = c·x₀ ≠ 0`), `uᵀAu + σ (c·u)² ≥ 0` for all `u` exactly when the span is photon-free positive and `σ ≥ -1/R`. The threshold of the one-window test is `-1/R`; for `R < 0` it is `1/|R|`. -/
+theorem deep_iff {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : c ⬝ᵥ x₀ ≠ 0) (σ : ℝ) :
+    (∀ u, 0 ≤ u ⬝ᵥ (A *ᵥ u) + σ * (c ⬝ᵥ u) ^ 2) ↔ PFM A c ∧ -1 / (c ⬝ᵥ x₀) ≤ σ := by
+  constructor
+  · intro h
+    refine ⟨fun u hu => by simpa [hu] using h u, ?_⟩
+    have := h x₀
+    have h2 : x₀ ⬝ᵥ (A *ᵥ x₀) = c ⬝ᵥ x₀ := by rw [hx, dotProduct_comm]
+    rw [h2] at this
+    have hR2 : 0 < (c ⬝ᵥ x₀) ^ 2 := by positivity
+    have h4 : 0 ≤ (c ⬝ᵥ x₀ + σ * (c ⬝ᵥ x₀) ^ 2) / (c ⬝ᵥ x₀) ^ 2 := div_nonneg this hR2.le
+    have e : (c ⬝ᵥ x₀ + σ * (c ⬝ᵥ x₀) ^ 2) / (c ⬝ᵥ x₀) ^ 2 = σ - (-1 / (c ⬝ᵥ x₀)) := by
+      field_simp; ring
+    linarith
+  · rintro ⟨hPF, hσ⟩ u
+    rw [quad_photon hA c x₀ hx hR u]
+    have hk : c ⬝ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀) = 0 := by
+      simp only [dotProduct_sub, dotProduct_smul, smul_eq_mul]; field_simp; ring
+    have := hPF _ hk
+    have e : (c ⬝ᵥ u) ^ 2 / (c ⬝ᵥ x₀) + σ * (c ⬝ᵥ u) ^ 2 = (c ⬝ᵥ u) ^ 2 * (σ - (-1 / (c ⬝ᵥ x₀))) := by
+      field_simp; ring
+    have : 0 ≤ (c ⬝ᵥ u) ^ 2 * (σ - (-1 / (c ⬝ᵥ x₀))) := mul_nonneg (sq_nonneg _) (by linarith)
+    linarith
+
+/-- **The step criterion.** With Galerkin representer `w` and old photon `x₀` (`R ≠ 0`), photon-free positivity after adding one window is old photon-free positivity together with `0 ≤ R (R s + δ²)`, `s` the Schur complement and `δ` the pole defect. One sign condition per window. -/
+theorem pfm_step_iff (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ)
+    (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ)
+    (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none)
+    (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i))
+    (hR : (fun i => c (some i)) ⬝ᵥ x₀ ≠ 0) :
+    PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧
+      0 ≤ ((fun i => c (some i)) ⬝ᵥ x₀) * (((fun i => c (some i)) ⬝ᵥ x₀) *
+        (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2) := by
+  set R := (fun i => c (some i)) ⬝ᵥ x₀
+  set s := G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)
+  set δ := c none - (fun i => c (some i)) ⬝ᵥ w
+  have hR2 : 0 < R ^ 2 := by positivity
+  by_cases hδ : δ = 0
+  · rw [pfm_option_iff_of_delta_zero G c hG hA w hw hδ, hδ]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨h1, by nlinarith⟩
+    · rintro ⟨h1, h2⟩
+      refine ⟨h1, ?_⟩
+      have : 0 ≤ R ^ 2 * s := by nlinarith
+      by_contra hs; push Not at hs
+      nlinarith [mul_neg_of_pos_of_neg hR2 hs]
+  · rw [pfm_option_iff_of_delta_ne G c hG hA w hw hδ, deep_iff hA _ x₀ hx hR]
+    have hδ2 : 0 < δ ^ 2 := by positivity
+    have e : (s / δ ^ 2 - (-1 / R)) * (R ^ 2 * δ ^ 2) = R * (R * s + δ ^ 2) := by
+      field_simp; ring
+    constructor
+    · rintro ⟨h1, h2⟩
+      refine ⟨h1, ?_⟩
+      rw [← e]; exact mul_nonneg (by linarith) (by positivity)
+    · rintro ⟨h1, h2⟩
+      refine ⟨h1, ?_⟩
+      rw [← e] at h2
+      have := (mul_nonneg_iff_of_pos_right (by positivity : 0 < R ^ 2 * δ ^ 2)).1 h2
+      linarith
+
+
+/-- **Photon update.** For `s ≠ 0`, the shifted vector `(x₀ - (δ/s) w, δ/s)` is the photon of the enlarged span, and its energy is `R' = R + δ²/s`. -/
+theorem photon_step (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ)
+    (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ)
+    (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none)
+    (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i))
+    (hs : G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w) ≠ 0) :
+    G *ᵥ shiftVec x₀ w ((c none - (fun i => c (some i)) ⬝ᵥ w) / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))) = c ∧
+    c ⬝ᵥ shiftVec x₀ w ((c none - (fun i => c (some i)) ⬝ᵥ w) / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)))
+      = (fun i => c (some i)) ⬝ᵥ x₀ + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 /
+          (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) := by
+  set A := G.submatrix some some
+  set s := G none none - w ⬝ᵥ (A *ᵥ w)
+  set δ := c none - (fun i => c (some i)) ⬝ᵥ w
+  set t := δ / s
+  refine ⟨?_, ?_⟩
+  · funext o
+    cases o with
+    | none =>
+      simp only [mulVec, dotProduct, Fintype.sum_option, shiftVec, Option.elim, hG]
+      have e1 : ∑ i, G (some i) none * (x₀ i - t * w i)
+          = (A *ᵥ w) ⬝ᵥ x₀ - t * ((A *ᵥ w) ⬝ᵥ w) := by
+        rw [hw]; simp only [dotProduct, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
+        congr 1; exact Finset.sum_congr rfl fun _ _ => by ring
+      have e2 : (A *ᵥ w) ⬝ᵥ x₀ = (fun i => c (some i)) ⬝ᵥ w := by
+        rw [dotProduct_comm, dot_mulVec_symm hA, hx, dotProduct_comm]
+      have e3 : (A *ᵥ w) ⬝ᵥ w = w ⬝ᵥ (A *ᵥ w) := dotProduct_comm _ _
+      rw [e1, e2, e3]
+      have : t * s = δ := by simp only [t]; field_simp
+      simp only [s, δ] at this
+      linear_combination this
+    | some j =>
+      simp only [mulVec, dotProduct, Fintype.sum_option, shiftVec, Option.elim]
+      have hxj := congrFun hx j
+      have hwj := congrFun hw j
+      simp only [mulVec, dotProduct, submatrix_apply, A] at hxj hwj
+      have : ∑ i, G (some j) (some i) * (x₀ i - t * w i)
+          = ∑ i, G (some j) (some i) * x₀ i - t * ∑ i, G (some j) (some i) * w i := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun _ _ => by ring
+      rw [this, hxj, hwj]; ring
+  · rw [pole_shift]
+    simp only [t]; field_simp; ring
+
+
+/-- The photon energy `c·x₀` does not depend on the choice of `x₀` with `A x₀ = c` (`A` symmetric). -/
+theorem energy_unique {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x y : ι → ℝ) (hx : A *ᵥ x = c) (hy : A *ᵥ y = c) :
+    c ⬝ᵥ x = c ⬝ᵥ y := by
+  calc c ⬝ᵥ x = (A *ᵥ y) ⬝ᵥ x := by rw [hy]
+    _ = x ⬝ᵥ (A *ᵥ y) := dotProduct_comm _ _
+    _ = y ⬝ᵥ (A *ᵥ x) := dot_mulVec_symm hA x y
+    _ = c ⬝ᵥ y := by rw [hx, dotProduct_comm]
+
+/-- Photon-free positivity on the enlarged span implies it on the old span. -/
+theorem pfm_restrict (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ)
+    (hG : ∀ i, G none (some i) = G (some i) none) (h : PFM G c) :
+    PFM (G.submatrix some some) (fun i => c (some i)) := by
+  intro u hu
+  have := h (fun o => Option.elim o 0 u) (by simpa [dotProduct, Fintype.sum_option] using hu)
+  rw [quad_option G hG] at this
+  simpa using this
+
+/-- For a negative photon energy `R < 0` (the case of `pfSpan_iff_index_le_one`), the step criterion is `δ² ≤ |R| s`. -/
+theorem pfm_step_iff_of_neg (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ)
+    (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ)
+    (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none)
+    (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i))
+    (hR : (fun i => c (some i)) ⬝ᵥ x₀ < 0) :
+    PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧
+      (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 ≤
+        -((fun i => c (some i)) ⬝ᵥ x₀) * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) := by
+  rw [pfm_step_iff G c hG hA w hw x₀ hx hR.ne]
+  constructor
+  · rintro ⟨h1, h2⟩; exact ⟨h1, by nlinarith⟩
+  · rintro ⟨h1, h2⟩; exact ⟨h1, by nlinarith⟩
+
+/-- For `R < 0` and `s > 0`, the step criterion is that the new photon energy `R + δ²/s` stays `≤ 0`. -/
+theorem pfm_step_iff_energy (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ)
+    (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ)
+    (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none)
+    (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i))
+    (hR : (fun i => c (some i)) ⬝ᵥ x₀ < 0) (hs : 0 < G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) :
+    PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧
+      (fun i => c (some i)) ⬝ᵥ x₀ + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 /
+        (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) ≤ 0 := by
+  rw [pfm_step_iff_of_neg G c hG hA w hw x₀ hx hR]
+  have e : ∀ a b : ℝ, a + b / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) ≤ 0 ↔
+      b ≤ -a * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) := by
+    intro a b
+    rw [← sub_nonpos, show a + b / _ - 0 = (a * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) + b) /
+      (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) by field_simp; ring, div_nonpos_iff]
+    constructor
+    · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+      · linarith
+      · linarith
+    · intro h; right; exact ⟨by linarith, hs.le⟩
+  rw [e]
+
+/-- For `s > 0` the photon energy can only grow when a window is added: `R ≤ R + δ²/s`. -/
+theorem energy_mono (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (w : ι → ℝ)
+    (hs : 0 < G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) (x₀ : ι → ℝ) :
+    (fun i => c (some i)) ⬝ᵥ x₀ ≤ (fun i => c (some i)) ⬝ᵥ x₀ + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 /
+        (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) := by
+  have := div_nonneg (sq_nonneg (c none - (fun i => c (some i)) ⬝ᵥ w)) hs.le
+  linarith
+
+
+/-- The step criterion for the Weil form: for windows `ψ` on `Option ι`, Galerkin representer `w` and old photon `x₀` with `R < 0`, `PFMat x ψ` is `PFMat` of the old windows together with `δ² ≤ |R| s`. -/
+theorem pfMat_step_iff_of_neg {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ)
+    (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none)
+    (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ x₀ = RH.ConnectWeil.poleVec (fun i => ψ (some i)))
+    (hR : RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ < 0) :
+    RH.ConnectWeil.PFMat x ψ ↔ RH.ConnectWeil.PFMat x (fun i => ψ (some i)) ∧
+      (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) ^ 2 ≤
+        -(RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀) *
+          (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w)) := by
+  have hS := gram_symm hψ x
+  exact pfm_step_iff_of_neg (RH.ConnectWeil.gram x ψ) (RH.ConnectWeil.poleVec ψ)
+    (fun i => by rw [← hS.apply]) (gram_symm (fun i => hψ (some i)) x) w hw x₀ hx hR
+
+/-- The step criterion for the Weil form in energy form: for `R < 0` and `s > 0`, `PFMat x ψ` is `PFMat` of the old windows together with `R + δ²/s ≤ 0`. -/
+theorem pfMat_step_iff_energy {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ)
+    (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none)
+    (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ x₀ = RH.ConnectWeil.poleVec (fun i => ψ (some i)))
+    (hR : RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ < 0)
+    (hs : 0 < RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w)) :
+    RH.ConnectWeil.PFMat x ψ ↔ RH.ConnectWeil.PFMat x (fun i => ψ (some i)) ∧
+      RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ +
+        (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) ^ 2 /
+          (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w)) ≤ 0 := by
+  have hS := gram_symm hψ x
+  exact pfm_step_iff_energy (RH.ConnectWeil.gram x ψ) (RH.ConnectWeil.poleVec ψ)
+    (fun i => by rw [← hS.apply]) (gram_symm (fun i => hψ (some i)) x) w hw x₀ hx hR hs
+
+/-- The photon of the enlarged Weil span exists and has energy `R + δ²/s`. -/
+theorem pfMat_photon_step {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ)
+    (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none)
+    (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ x₀ = RH.ConnectWeil.poleVec (fun i => ψ (some i)))
+    (hs : RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w) ≠ 0) :
+    ∃ x₁ : Option ι → ℝ, RH.ConnectWeil.gram x ψ *ᵥ x₁ = RH.ConnectWeil.poleVec ψ ∧
+      RH.ConnectWeil.poleVec ψ ⬝ᵥ x₁ = RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ +
+        (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) ^ 2 /
+          (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w)) := by
+  have hS := gram_symm hψ x
+  exact ⟨_, photon_step (RH.ConnectWeil.gram x ψ) (RH.ConnectWeil.poleVec ψ)
+    (fun i => by rw [← hS.apply]) (gram_symm (fun i => hψ (some i)) x) w hw x₀ hx hs⟩
+
+
+/-- **Window by window.** If each step satisfies the energy criterion while the energy is negative, and the energy never decreases, then photon-free positivity at stage `N` is photon-free positivity at stage 0 as long as the energy at stage `N` is negative: positivity propagates for free while the photon energy stays below 0. -/
+theorem chain_iff (P : ℕ → Prop) (R : ℕ → ℝ) (hstep : ∀ N, R N < 0 → (P (N + 1) ↔ P N ∧ R (N + 1) ≤ 0))
+    (hmono : ∀ N, R N ≤ R (N + 1)) : ∀ N, R N < 0 → (P N ↔ P 0) := by
+  intro N
+  induction N with
+  | zero => intro _; exact Iff.rfl
+  | succ N ih =>
+    intro hN
+    have hN' : R N < 0 := lt_of_le_of_lt (hmono N) hN
+    rw [hstep N hN', ih hN']
+    exact ⟨fun h => h.1, fun h => ⟨h, hN.le⟩⟩
+
+/-- If the energy crosses from negative to positive at step `N → N + 1`, photon-free positivity fails at every later stage. Along any ordering of windows, `widen_core` can break only where the photon energy crosses 0. -/
+theorem chain_crossing (P : ℕ → Prop) (R : ℕ → ℝ) (hstep : ∀ N, R N < 0 → (P (N + 1) ↔ P N ∧ R (N + 1) ≤ 0))
+    (hrestrict : ∀ N, P (N + 1) → P N) (N : ℕ) (hN : R N < 0) (hN1 : 0 < R (N + 1)) :
+    ∀ M, N + 1 ≤ M → ¬ P M := by
+  intro M hM
+  induction M, hM using Nat.le_induction with
+  | base => intro h; have := ((hstep N hN).1 h).2; linarith
+  | succ M _ ih => exact fun h => ih (hrestrict M h)
 
 end RH.ZQSwitch.OneWindow
