@@ -19,9 +19,9 @@ import Theorems.Thm_zero_re_bounds
 The rung `D` (`2 < D ≤ 4`) of the fold is the line `Re w = D/4`; the rungs in `(D, 4]` are definite exactly when every
 zero of `ξ` has real part at most `D/4` (`rungs_iff_zeroFree`). This file states the map over the rungs as a
 reproducing-kernel realisation: at rung `D`, a complex inner product space `E` and a map `U` from the points to the right
-of the midpoint into `E` whose Gram kernel is the rung kernel
+of the rung into `E` whose Gram kernel is the rung kernel
 `K_D(s, t) = (ξ'/ξ(s) + conj (ξ'/ξ(t))) / (s + conj t − D/2)`.
-On the diagonal `K_D(s, s) = Re ξ'/ξ(s) / (Re s − D/4)`, so a realisation makes `Re ξ'/ξ ≥ 0` right of the midpoint;
+On the diagonal `K_D(s, s) = Re ξ'/ξ(s) / (Re s − D/4)`, so a realisation makes `Re ξ'/ξ ≥ 0` right of the rung;
 the sealed Lagarias criterion and `rungs_iff_zeroFree` then give the rungs above `D` and, over all rungs, RH.
 `rungMap_all` is the input of the route; `rungMap_of_zeroFree` is the converse of `zeroFree_of_rungMap`, so that the
 map at rung `D` is equivalent to the zero-free region `Re s > D/4`.
@@ -58,7 +58,7 @@ theorem rungKernel_self (D : ℝ) (s : ℂ) :
   ring
 
 /-- A map at rung `D` makes `Re ξ'/ξ(s) ≥ 0` at every `s` with `Re s > D/4` and `ξ s ≠ 0`. Proof path: the rung route
-through Lagarias's criterion; the positivity the realisation gives right of the midpoint. -/
+through Lagarias's criterion; the positivity the realisation gives on `Re s > D/4`. -/
 theorem re_logDeriv_xi_nonneg_of_rungMap {D : ℝ} (h : RungMap D) {s : ℂ} (hs : D / 4 < s.re) (hx : xi s ≠ 0) :
     0 ≤ (logDeriv xi s).re := by
   obtain ⟨E, _, _, U, hU⟩ := h
@@ -231,8 +231,8 @@ theorem norm_cayley_lt_one {a : ℂ} (ha : 0 < a.re) : ‖(a - 1) / (a + 1)‖ <
     nlinarith
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) h2
 
-/-- `‖cay a n‖² = 2/‖a+1‖² · (‖(a−1)/(a+1)‖²)ⁿ`. Proof path: the rung route through Lagarias's criterion; square-
-summability of the Cayley coordinates. -/
+/-- `‖cay a n‖² = 2/‖a+1‖² · (‖(a−1)/(a+1)‖²)ⁿ`. Proof path: the rung route through Lagarias's criterion; the
+square-summability of the Cayley coordinates. -/
 theorem norm_cay_sq (a : ℂ) (n : ℕ) :
     ‖cay a n‖ ^ 2 = 2 / ‖a + 1‖ ^ 2 * (‖(a - 1) / (a + 1)‖ ^ 2) ^ n := by
   unfold cay
@@ -292,9 +292,9 @@ theorem tsum_cay_mul_conj {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) :
   rw [tsum_congr hterm, tsum_mul_left, tsum_geometric_of_norm_lt_one hzw, h1zw]
   field_simp
 
-/-- The coordinates of the map at rung `D` with `θ = D/4`: `√m_ρ/(s−ρ)` at `ρ`, and `√(2 m_ρ (θ − Re ρ))/(s−ρ) · cay
-(s−θ) n` at `(ρ, n)`. Proof path: the rung route through Lagarias's criterion; the map whose Gram kernel is the rung
-kernel when every zero has real part at most `θ`. -/
+/-- The coordinates `rungVec θ s`: `√m_ρ/(s−ρ)` at `ρ`, and `√(2 m_ρ (θ − Re ρ))/(s−ρ) · cay (s−θ) n` at `(ρ, n)`.
+Proof path: the rung route through Lagarias's criterion; with `θ = D/4`, the map at rung `D`, whose Gram kernel is the
+rung kernel when every zero has real part at most `θ`. -/
 def rungVec (θ : ℝ) (s : ℂ) : XiZeros ⊕ (XiZeros × ℕ) → ℂ :=
   Sum.elim (fun u => (Real.sqrt (xiDivisor u.val) : ℂ) / (s - u.val))
     (fun p => (Real.sqrt (2 * xiDivisor p.1.val * (θ - p.1.val.re)) : ℂ) / (s - p.1.val) *
@@ -371,8 +371,9 @@ theorem sub_xiZero_ne_zero {s : ℂ} (hs : xi s ≠ 0) (u : XiZeros) : s - u.val
   rw [sub_eq_zero] at h
   exact hs (h ▸ u.prop)
 
-/-- The `ρ`-term of the Gram kernel of `rungVec` is `m_ρ (1/(s−ρ) + conj (1/(t−ρ))) / (s + conj t − 2θ)`. Proof path:
-the rung route through Lagarias's criterion; the termwise identity behind the map at rung `D`. -/
+/-- For `ξ s, ξ t ≠ 0`, `s + conj t − 2θ ≠ 0` and a zero `ρ` with `Re ρ ≤ θ`: the `ρ`-term of the Gram kernel of
+`rungVec θ`, its Cayley sum taken as `1/((s − θ) + conj (t − θ))`, is `m_ρ (1/(s−ρ) + conj (1/(t−ρ))) / (s + conj t − 2θ)`.
+Proof path: the rung route through Lagarias's criterion; the termwise identity behind the map at rung `D`. -/
 theorem rungVec_term {θ : ℝ} {s t : ℂ} (hxs : xi s ≠ 0) (hxt : xi t ≠ 0)
     (hP' : s + starRingEnd ℂ t - 2 * (θ : ℂ) ≠ 0) (u : XiZeros) (hu : u.val.re ≤ θ) :
     (Real.sqrt (xiDivisor u.val) : ℂ) / (s - u.val) *
@@ -410,8 +411,8 @@ theorem rungVec_term {θ : ℝ} {s t : ℂ} (hxs : xi s ≠ 0) (hxt : xi t ≠ 0
   field_simp
   linear_combination (s + starRingEnd ℂ t - 2 * (θ : ℂ)) * hX + hY + (xiDivisor u.val : ℂ) * hρ
 
-/-- If every zero has real part at most `θ`, `Re s, Re t > θ` and `ξ s, ξ t ≠ 0`, then `Σ_i rungVec θ s i · conj
-(rungVec θ t i) = (ξ'/ξ(s) + conj (ξ'/ξ(t))) / (s + conj t − 2θ)`. Proof path: the rung route through Lagarias's
+/-- If every zero has real part at most `θ`, `Re s, Re t > θ`, `ξ s, ξ t ≠ 0` and `Σ_i rungVec θ s i · conj (rungVec θ t i)`
+is summable, then its sum is `(ξ'/ξ(s) + conj (ξ'/ξ(t))) / (s + conj t − 2θ)`. Proof path: the rung route through Lagarias's
 criterion; the Gram kernel of the map at rung `D` is the rung kernel. -/
 theorem tsum_rungVec {θ : ℝ} (hθ : ∀ u : XiZeros, u.val.re ≤ θ) {s t : ℂ} (hs : θ < s.re)
     (ht : θ < t.re) (hxs : xi s ≠ 0) (hxt : xi t ≠ 0)
@@ -490,15 +491,15 @@ theorem riemannHypothesis_of_rungMap_all : _root_.RiemannHypothesis :=
 
 section OperatorDoor
 
-/-- The Cayley image `z = (s − θ − 1)/(s − θ + 1)` of the half-plane `Re s > θ` in the unit disc.
-Proof path: the rung route through Lagarias's criterion; the variable of the operator doors. -/
+/-- The Cayley variable `cayD θ s = (s − θ − 1)/(s − θ + 1)`.
+Proof path: the rung route through Lagarias's criterion; the variable of the operator doors, which takes `Re s > θ` into the unit disc. -/
 def cayD (θ : ℝ) (s : ℂ) : ℂ := (s - θ - 1) / (s - θ + 1)
 
 /-- For `Re s > θ`, `s − θ + 1 ≠ 0`. Proof path: the rung route through Lagarias's criterion; the Cayley image of the half-plane is defined. -/
 theorem cay_add_ne (θ : ℝ) {s : ℂ} (hs : θ < s.re) : s - θ + 1 ≠ 0 := by
   intro h; have := congrArg Complex.re h; simp at this; linarith
 
-/-- For `Re s > θ`, the Cayley image `cayD θ s` lies in the open unit disc. Proof path: the rung route through Lagarias's criterion; the resolvents of a contraction exist at every point right of the midpoint. -/
+/-- For `Re s > θ`, the Cayley image `cayD θ s` lies in the open unit disc. Proof path: the rung route through Lagarias's criterion; the resolvents of the operator doors exist at every `s` with `Re s > θ`. -/
 theorem norm_cay_lt_one (θ : ℝ) {s : ℂ} (hs : θ < s.re) : ‖cayD θ s‖ < 1 := by
   unfold cayD
   rw [norm_div, div_lt_one (norm_pos_iff.mpr (cay_add_ne θ hs))]
@@ -507,7 +508,7 @@ theorem norm_cay_lt_one (θ : ℝ) {s : ℂ} (hs : θ < s.re) : ‖cayD θ s‖ 
     simp; nlinarith
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) h1
 
-/-- `1 − cayD θ s = 2/(s − θ + 1)`. Proof path: the rung route through Lagarias's criterion; unfolding lemma for the Cayley image. -/
+/-- For `Re s > θ`, `1 − cayD θ s = 2/(s − θ + 1)`. Proof path: the rung route through Lagarias's criterion; the factor `1 − z` of the operator doors. -/
 theorem one_sub_cay (θ : ℝ) {s : ℂ} (hs : θ < s.re) : 1 - cayD θ s = 2 / (s - θ + 1) := by
   unfold cayD; field_simp [cay_add_ne θ hs]; ring
 
@@ -538,7 +539,7 @@ theorem key_identity (W : E →L[ℂ] E) (hW : ∀ x y, inner ℂ (W x) (W y) = 
   simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, hW] at e1 e2 ⊢
   linear_combination 2 * e1 - 2 * e2
 
-/-- For an isometry `W` and `‖z‖ < 1`, `x − zWx = v` has a solution (Neumann series). Proof path: the rung route through Lagarias's criterion; the resolvent of the isometry door. -/
+/-- For an isometry `W` of a complex Hilbert space and `‖z‖ < 1`, `x − zWx = v` has a solution (Neumann series). Proof path: the rung route through Lagarias's criterion; the resolvent of the isometry door. -/
 theorem exists_resolvent (W : E →L[ℂ] E) (hW : ∀ x y, inner ℂ (W x) (W y) = inner ℂ x y)
     {z : ℂ} (hz : ‖z‖ < 1) (v : E) : ∃ x : E, x - z • W x = v := by
   have hWn : ‖W‖ ≤ 1 := by
@@ -623,7 +624,7 @@ theorem key_identity_contr (W Dw : E →L[ℂ] E) (hD : ∀ x y, inner ℂ (Dw x
   linear_combination 2 * e1 - 2 * e2 - 2 * (z * starRingEnd ℂ w) * e3
 
 omit [CompleteSpace E] in
-/-- An operator `W` with a defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`) is a contraction, `‖W‖ ≤ 1`. Proof path: the rung route through Lagarias's criterion; the contraction of the contraction door. -/
+/-- An operator `W` with a defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`) is a contraction, `‖W‖ ≤ 1`. Proof path: the rung route through Lagarias's criterion; the defect identity makes `W` a contraction, so the resolvents of the contraction door exist. -/
 theorem norm_le_of_defect (W Dw : E →L[ℂ] E) (hD : ∀ x y, inner ℂ (Dw x) (Dw y) = inner ℂ x y - inner ℂ (W x) (W y)) :
     ‖W‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
@@ -633,7 +634,7 @@ theorem norm_le_of_defect (W Dw : E →L[ℂ] E) (hD : ∀ x y, inner ℂ (Dw x)
   have : ‖W x‖ ^ 2 ≤ ‖x‖ ^ 2 := by nlinarith [sq_nonneg ‖Dw x‖]
   rw [one_mul]; exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp this
 
-/-- For a contraction `W` and `‖z‖ < 1`, `x − zWx = v` has a solution (Neumann series). Proof path: the rung route through Lagarias's criterion; the resolvent of the contraction door. -/
+/-- For a contraction `W` of a complex Hilbert space and `‖z‖ < 1`, `x − zWx = v` has a solution (Neumann series). Proof path: the rung route through Lagarias's criterion; the resolvent of the contraction door. -/
 theorem exists_resolvent_contr (W : E →L[ℂ] E) (hW : ‖W‖ ≤ 1) {z : ℂ} (hz : ‖z‖ < 1) (v : E) :
     ∃ x : E, x - z • W x = v := by
   have hn : ‖z • W‖ < 1 := by
@@ -647,8 +648,8 @@ theorem exists_resolvent_contr (W : E →L[ℂ] E) (hW : ‖W‖ ≤ 1) {z : ℂ
   have := congrArg (fun T : E →L[ℂ] E => T v) h1
   simpa [sub_eq_add_neg] using this
 
-/-- The vector of the contraction door: `(1 − z) x` at index `0` and `(1 − z) zⁿ Dw x` at index `n ≥ 1`. Proof path:
-the rung route through Lagarias's criterion; the map `U s` of the contraction door. -/
+/-- `doorVec z x dx`: `(1 − z) x` at index `0` and `(1 − z) zⁿ dx` at index `n ≥ 1`. Proof path: the rung route through
+Lagarias's criterion; with `dx = Dw x`, the map `U s` of the contraction door. -/
 def doorVec (z : ℂ) (x dx : E) (n : ℕ) : E := if n = 0 then (1 - z) • x else ((1 - z) * z ^ n) • dx
 
 omit [CompleteSpace E] in
@@ -672,7 +673,8 @@ theorem doorVec_memℓp {z : ℂ} (hz : ‖z‖ < 1) (x dx : E) : Memℓp (fun n
     have hA : ‖1 - z‖ ^ 2 * ‖dx‖ ^ 2 ≤ A := le_add_of_nonneg_left (by positivity)
     exact mul_le_mul_of_nonneg_right hA h0
 
-/-- The contraction door: for `W` with defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`), `v` and real `c`, if
+/-- The contraction door: for `W` with defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`) on a complex Hilbert
+space, `v` and real `c`, if
 `ξ'/ξ(s) = 2⟪v, x⟫ − ⟪v, v⟫ + c·i` for every `s` with `Re s > D/4`, `ξ s ≠ 0`, and every `x` with `x − zWx = v`,
 `z = cayD (D/4) s`, then there is a map at rung `D`. Proof path: the rung route through Lagarias's criterion; a
 contraction realising `ξ'/ξ` gives the map at rung `D`. -/
