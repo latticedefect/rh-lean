@@ -126,6 +126,13 @@ so `(Nℓ : κ) ≠ 0`: (A) and (C) hold, and (G1) holds in equality form with `
 `isModuliPlaceOf_nonempty` at level `Nℓ`, restrict it (`isModuliPlaceOf_restrictAlong_inclusion`, as in `G1Rel.lean`), and
 conclude with `eq_of_isModuliPlaceOf` at level `N`. What remains for (G1) in Lean: the datum's level-`N` reduction point is
 `(E, ℓ • gen)` (the `hx'` of `g1_rel`). The relational restatement is not needed.
+(G1), equality form, the steps (2026-11-07): (i) level restriction of moduli points, `ModuliPoint (Nℓ) L → ModuliPoint N L`,
+`[E, g] ↦ [E, ℓ • g]`, well defined on FLT's quotient by `Gamma0Pair.Step` (variable change `γ`, `Q.gen = k • vcInvFun γ P.gen`,
+`k` coprime): needs `Point.vcInvFun γ (n • P) = n • Point.vcInvFun γ P`, which FLT does not state (no additive structure on
+`vcInvFun` in `Def_WeierstrassCurve_VariableChangePointEquiv.lean`) — OPEN, the first lemma to prove; (ii) its compatibility
+with `ModuliPoint.map` (FLT `mapPoint_nsmul`) and with `reduceHom` (an `AddMonoidHom`, `map_nsmul`) — gives `g1_rel`'s `hx'`;
+(iii) assembly: `isModuliPlaceOf_nonempty` at level `Nℓ`, the datum, `isModuliPlaceOf_restrictAlong_inclusion`,
+`eq_of_isModuliPlaceOf` at level `N`, `moduliPlace_zmultiples`.
 
 ### (G2) chased (2026-11-07)
 
