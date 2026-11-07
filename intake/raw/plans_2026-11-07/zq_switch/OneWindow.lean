@@ -1,4 +1,7 @@
 import Definitions.Def_RH_ConnectWeil
+import Theorems.Thm_RH_ConnectWeil_weilForm_combo_all
+import Theorems.Thm_RH_ConnectWeil_widenCore_iff_allSpans_all
+import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.FieldSimp
@@ -22,6 +25,12 @@ quantity of `pfSpan_iff_index_le_one`), the threshold is exactly `-1/R` (`deep_i
 (`energy_mono`). Window by window, photon-free positivity propagates while the photon energy stays negative and fails from the
 first step where it turns positive (`chain_iff`, `chain_crossing`). Nothing here decides the sign of `s` or of `R` for real
 windows.
+
+Globally (`pfm_iff_energy`): photon-free positivity is "at most one negative square" when the pole vector is nonzero with a photon of
+energy `≤ 0`, and `A₀ ⪰ 0` otherwise; so `widen_core` is that classification for every finite family of level-`(n+1)` windows
+(`widenCore_iff_energy`). Energy `≤ 0` is what allows the one negative square; it does not by itself give positivity. Positivity of
+the whole Weil form on a span with negative photon energy is photon-free positivity together with `R ≤ -1/2` (`posSpan_iff_energy`,
+extending the sealed `R = -1/2` case).
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -447,5 +456,208 @@ theorem chain_crossing (P : ℕ → Prop) (R : ℕ → ℝ) (hstep : ∀ N, R N 
   induction M, hM using Nat.le_induction with
   | base => intro h; have := ((hstep N hN).1 h).2; linarith
   | succ M _ ih => exact fun h => ih (hrestrict M h)
+
+
+/-- At most one negative square (real form): every plane has a nonzero vector where the form is `≥ 0`. -/
+def NNP {κ : Type*} [Fintype κ] (A : Matrix κ κ ℝ) : Prop :=
+  ∀ u v : κ → ℝ, ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ 0 ≤ (a • u + b • v) ⬝ᵥ (A *ᵥ (a • u + b • v))
+
+/-- Positive semidefinite. -/
+def PSD {κ : Type*} [Fintype κ] (A : Matrix κ κ ℝ) : Prop := ∀ u : κ → ℝ, 0 ≤ u ⬝ᵥ (A *ᵥ u)
+
+/-- The quadratic form on a plane: `(au + bv)ᵀA(au + bv) = a² uᵀAu + 2ab uᵀAv + b² vᵀAv` for symmetric `A`. -/
+theorem quad_two {A : Matrix ι ι ℝ} (hA : A.IsSymm) (u v : ι → ℝ) (a b : ℝ) :
+    (a • u + b • v) ⬝ᵥ (A *ᵥ (a • u + b • v)) =
+      a ^ 2 * (u ⬝ᵥ (A *ᵥ u)) + 2 * a * b * (u ⬝ᵥ (A *ᵥ v)) + b ^ 2 * (v ⬝ᵥ (A *ᵥ v)) := by
+  simp only [mulVec_add, mulVec_smul, dotProduct_add, add_dotProduct, dotProduct_smul, smul_dotProduct,
+    smul_eq_mul]
+  rw [dot_mulVec_symm hA v u]; ring
+
+/-- Photon-free positivity gives at most one negative square: every plane meets the pole hyperplane. -/
+theorem nnp_of_pfm {A : Matrix ι ι ℝ} {c : ι → ℝ} (h : PFM A c) : NNP A := by
+  intro u v
+  by_cases hu : c ⬝ᵥ u = 0
+  · exact ⟨1, 0, Or.inl one_ne_zero, h _ (by simpa using hu)⟩
+  · refine ⟨c ⬝ᵥ v, -(c ⬝ᵥ u), Or.inr (neg_ne_zero.mpr hu), h _ ?_⟩
+    simp only [dotProduct_add, dotProduct_smul, smul_eq_mul]; ring
+
+/-- With a photon of negative energy, at most one negative square gives photon-free positivity: the photon itself is the one negative direction, `A`-orthogonal to the pole hyperplane. -/
+theorem pfm_of_nnp_neg {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : c ⬝ᵥ x₀ < 0) (h : NNP A) : PFM A c := by
+  intro k hk
+  by_contra hneg; push Not at hneg
+  obtain ⟨a, b, hab, hq⟩ := h k x₀
+  rw [quad_two hA] at hq
+  have h1 : k ⬝ᵥ (A *ᵥ x₀) = 0 := by rw [hx, dotProduct_comm, hk]
+  have h2 : x₀ ⬝ᵥ (A *ᵥ x₀) = c ⬝ᵥ x₀ := by rw [hx, dotProduct_comm]
+  rw [h1, h2] at hq
+  rcases hab with ha | hb
+  · have : 0 < a ^ 2 := by positivity
+    nlinarith [sq_nonneg b, mul_neg_of_pos_of_neg this hneg]
+  · have : 0 < b ^ 2 := by positivity
+    nlinarith [sq_nonneg a, mul_neg_of_pos_of_neg this hR]
+
+/-- With a null photon (`c·x₀ = 0`, `c ≠ 0`), at most one negative square still gives photon-free positivity: the photon and any `u` with `c·u = 1` span a hyperbolic plane, and a negative photon-free vector would complete a negative plane. -/
+theorem pfm_of_nnp_zero {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : c ⬝ᵥ x₀ = 0) (hc : c ≠ 0) (h : NNP A) : PFM A c := by
+  intro k hk
+  by_contra hneg; push Not at hneg
+  have hcc : c ⬝ᵥ c ≠ 0 := fun h0 => hc (dotProduct_self_eq_zero.mp h0)
+  set u : ι → ℝ := (1 / (c ⬝ᵥ c)) • c
+  have hu : c ⬝ᵥ u = 1 := by simp only [u, dotProduct_smul, smul_eq_mul]; field_simp
+  set Qk := k ⬝ᵥ (A *ᵥ k)
+  set β := k ⬝ᵥ (A *ᵥ u)
+  set q := u ⬝ᵥ (A *ᵥ u)
+  set α := (β ^ 2 / Qk - 2 - q) / 2
+  set v := u + α • x₀
+  have hux : u ⬝ᵥ (A *ᵥ x₀) = 1 := by rw [hx, dotProduct_comm, hu]
+  have hkx : k ⬝ᵥ (A *ᵥ x₀) = 0 := by rw [hx, dotProduct_comm, hk]
+  have hxx : x₀ ⬝ᵥ (A *ᵥ x₀) = 0 := by rw [hx, dotProduct_comm, hR]
+  have hv : v ⬝ᵥ (A *ᵥ v) = β ^ 2 / Qk - 2 := by
+    have := quad_two hA u x₀ 1 α
+    simp only [one_smul, one_pow, one_mul] at this
+    simp only [v]; rw [this, hux, hxx]; simp only [α, q]; ring
+  have hkv : k ⬝ᵥ (A *ᵥ v) = β := by
+    simp only [v, mulVec_add, mulVec_smul, dotProduct_add, dotProduct_smul, smul_eq_mul, hkx]; ring
+  obtain ⟨s, t, hst, hq⟩ := h k v
+  rw [quad_two hA, hv, hkv] at hq
+  have hq' : 0 ≤ s ^ 2 * Qk + 2 * s * t * β + t ^ 2 * (β ^ 2 / Qk - 2) := hq
+  have hQk : Qk ≠ 0 := hneg.ne
+  have hd : Qk * (β ^ 2 / Qk - 2) = β ^ 2 - 2 * Qk := by field_simp
+  have key : Qk * (s ^ 2 * Qk + 2 * s * t * β + t ^ 2 * (β ^ 2 / Qk - 2)) =
+      (s * Qk + t * β) ^ 2 + t ^ 2 * (-2 * Qk) := by
+    have : Qk * (t ^ 2 * (β ^ 2 / Qk - 2)) = t ^ 2 * (Qk * (β ^ 2 / Qk - 2)) := by ring
+    rw [mul_add, mul_add, this, hd]; ring
+  have hpos : 0 < (s * Qk + t * β) ^ 2 + t ^ 2 * (-2 * Qk) := by
+    by_cases ht : t = 0
+    · have hs : s ≠ 0 := by rcases hst with h | h; exact h; exact absurd ht h
+      have h0 : 0 < (s * Qk) * (s * Qk) := mul_self_pos.mpr (mul_ne_zero hs hQk)
+      subst ht; nlinarith [h0]
+    · have : 0 < t ^ 2 := by positivity
+      nlinarith [sq_nonneg (s * Qk + t * β)]
+  have : Qk * (s ^ 2 * Qk + 2 * s * t * β + t ^ 2 * (β ^ 2 / Qk - 2)) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg hneg.le hq'
+  linarith
+
+/-- With a photon of positive energy, photon-free positivity forces `A ⪰ 0`: no negative square is allowed. -/
+theorem psd_of_pfm_pos {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : 0 < c ⬝ᵥ x₀) (h : PFM A c) : PSD A := by
+  intro u
+  rw [quad_photon hA c x₀ hx hR.ne' u]
+  have hk : c ⬝ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀) = 0 := by
+    simp only [dotProduct_sub, dotProduct_smul, smul_eq_mul]; field_simp; ring
+  have := h _ hk
+  have : 0 ≤ (c ⬝ᵥ u) ^ 2 / (c ⬝ᵥ x₀) := div_nonneg (sq_nonneg _) hR.le
+  linarith
+
+/-- Fredholm alternative for symmetric `A`: if no `x` has `A x = c`, some null vector `z` (`A z = 0`) has `c·z ≠ 0`. -/
+theorem exists_null_of_no_photon [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ)
+    (h : ∀ x, A *ᵥ x ≠ c) : ∃ z, A *ᵥ z = 0 ∧ c ⬝ᵥ z ≠ 0 := by
+  have hc : c ∉ LinearMap.range (Matrix.mulVecLin A) := by
+    rintro ⟨x, hx⟩; exact h x hx
+  obtain ⟨f, hf, hmap⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hc inferInstance
+  set z : ι → ℝ := fun i => f (Pi.single i 1)
+  have hfz : ∀ v, f v = z ⬝ᵥ v := by
+    intro v
+    conv_lhs => rw [show v = ∑ i, v i • Pi.single i (1 : ℝ) by
+      ext j; simp [Finset.sum_apply, Pi.single_apply]]
+    simp [map_sum, z, dotProduct, mul_comm]
+  have hz0 : ∀ v, z ⬝ᵥ (A *ᵥ v) = 0 := by
+    intro v
+    have : f (A *ᵥ v) ∈ Submodule.map f (LinearMap.range (Matrix.mulVecLin A)) :=
+      ⟨A *ᵥ v, ⟨v, rfl⟩, rfl⟩
+    rw [hmap] at this
+    rw [← hfz]; simpa using this
+  refine ⟨z, ?_, ?_⟩
+  · ext i
+    have := hz0 (Pi.single i 1)
+    rw [dot_mulVec_symm hA] at this
+    simpa [dotProduct, Pi.single_apply] using this
+  · rw [dotProduct_comm, ← hfz]; exact hf
+
+/-- Without a photon, photon-free positivity forces `A ⪰ 0`. -/
+theorem psd_of_pfm_no_photon [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ)
+    (hno : ∀ x, A *ᵥ x ≠ c) (h : PFM A c) : PSD A := by
+  obtain ⟨z, hz, hcz⟩ := exists_null_of_no_photon hA c hno
+  intro u
+  have hk : c ⬝ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ z)) • z) = 0 := by
+    simp only [dotProduct_sub, dotProduct_smul, smul_eq_mul]; field_simp; ring
+  have := h _ hk
+  have e : (u - ((c ⬝ᵥ u) / (c ⬝ᵥ z)) • z) ⬝ᵥ (A *ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ z)) • z)) = u ⬝ᵥ (A *ᵥ u) := by
+    have h1 : u ⬝ᵥ (A *ᵥ z) = 0 := by rw [hz, dotProduct_zero]
+    have h2 : z ⬝ᵥ (A *ᵥ u) = 0 := by rw [← dot_mulVec_symm hA, h1]
+    simp only [mulVec_sub, mulVec_smul, dotProduct_sub, sub_dotProduct, dotProduct_smul, smul_dotProduct,
+      smul_eq_mul, hz, dotProduct_zero, h2]; ring
+  linarith
+
+/-- The pole vector is nonzero and has a photon of energy `≤ 0`: the case in which one negative square is allowed. -/
+def NonposPhoton {κ : Type*} [Fintype κ] (A : Matrix κ κ ℝ) (c : κ → ℝ) : Prop :=
+  c ≠ 0 ∧ ∃ x₀, A *ᵥ x₀ = c ∧ c ⬝ᵥ x₀ ≤ 0
+
+/-- **The photon-energy classification.** For symmetric `A`: photon-free positivity on `c^⊥` is exactly "at most one negative square" when `c ≠ 0` has a photon of energy `≤ 0`, and exactly `A ⪰ 0` otherwise (positive energy, no photon, or `c = 0`). The photon energy decides whether the one negative square is allowed. -/
+theorem pfm_iff_energy [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) :
+    PFM A c ↔ (NonposPhoton A c → NNP A) ∧ (¬ NonposPhoton A c → PSD A) := by
+  constructor
+  · intro h
+    refine ⟨fun _ => nnp_of_pfm h, fun hE => ?_⟩
+    by_cases hc : c = 0
+    · intro u; exact h u (by simp [hc])
+    · by_cases hph : ∃ x, A *ᵥ x = c
+      · obtain ⟨x₀, hx⟩ := hph
+        have hR : 0 < c ⬝ᵥ x₀ := by
+          by_contra hle; push Not at hle; exact hE ⟨hc, x₀, hx, hle⟩
+        exact psd_of_pfm_pos hA c x₀ hx hR h
+      · push Not at hph
+        exact psd_of_pfm_no_photon hA c hph h
+  · rintro ⟨h1, h2⟩
+    by_cases hE : NonposPhoton A c
+    · obtain ⟨hc, x₀, hx, hle⟩ := hE
+      have hN := h1 ⟨hc, x₀, hx, hle⟩
+      rcases hle.lt_or_eq with hlt | heq
+      · exact pfm_of_nnp_neg hA c x₀ hx hlt hN
+      · exact pfm_of_nnp_zero hA c x₀ hx heq hc hN
+    · intro u _; exact h2 hE u
+
+/-- Positivity of the whole Weil form `vᵀA₀v + 2(c·v)²` on a span (`weilForm_combo_all`). -/
+def PosM {κ : Type*} [Fintype κ] (A : Matrix κ κ ℝ) (c : κ → ℝ) : Prop :=
+  ∀ u : κ → ℝ, 0 ≤ u ⬝ᵥ (A *ᵥ u) + 2 * (c ⬝ᵥ u) ^ 2
+
+/-- With a photon of negative energy `R`, positivity of the whole form `A + 2ccᵀ` is photon-free positivity together with `R ≤ -1/2`. -/
+theorem posM_iff_energy {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : c ⬝ᵥ x₀ < 0) : PosM A c ↔ PFM A c ∧ c ⬝ᵥ x₀ ≤ -1 / 2 := by
+  unfold PosM
+  rw [deep_iff hA c x₀ hx hR.ne 2]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    rw [div_le_iff_of_neg hR] at h2; linarith
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    rw [div_le_iff_of_neg hR]; linarith
+
+/-- Positivity of `weilForm x` on the span of windows `φ` with a photon of negative energy `R` is `PFMat x φ` together with `R ≤ -1/2`. This extends the sealed `posSpan_iff_pfMat_of_R_eq_all` (`R = -1/2`) to every negative energy: the pole term `2M₀²` pays for the photon exactly when `R ≤ -1/2`. -/
+theorem posSpan_iff_energy {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ)
+    (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) :
+    RH.ConnectWeil.PosSpan x φ ↔ RH.ConnectWeil.PFMat x φ ∧ RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≤ -1 / 2 := by
+  have e : RH.ConnectWeil.PosSpan x φ ↔ PosM (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+    unfold RH.ConnectWeil.PosSpan PosM
+    simp only [RH.ConnectWeil.weilForm_combo_all hφ x]
+  rw [e]; exact posM_iff_energy (gram_symm hφ x) _ x₀ hx hR
+
+/-- The photon-energy classification for `PFMat` on the Weil Gram matrix. -/
+theorem pfMat_iff_energy [DecidableEq ι] {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) :
+    RH.ConnectWeil.PFMat x φ ↔
+      (NonposPhoton (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) → NNP (RH.ConnectWeil.gram x φ)) ∧
+      (¬ NonposPhoton (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) → PSD (RH.ConnectWeil.gram x φ)) :=
+  pfm_iff_energy (gram_symm hφ x) _
+
+/-- **`widen_core` by photon energy.** `widen_core` at `n` holds exactly when, for every finite family of level-`(n+1)` windows, the Gram matrix `A₀` of `weilForm n` has at most one negative square if the pole vector is nonzero with a photon of energy `≤ 0`, and `A₀ ⪰ 0` otherwise. -/
+theorem widenCore_iff_energy (n : ℕ) :
+    RH.ConnectWeil.WidenCore n ↔ ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, RH.Thesis.IsWindow ((n : ℝ) + 1) (φ i)) →
+      (NonposPhoton (RH.ConnectWeil.gram (n : ℝ) φ) (RH.ConnectWeil.poleVec φ) → NNP (RH.ConnectWeil.gram (n : ℝ) φ)) ∧
+      (¬ NonposPhoton (RH.ConnectWeil.gram (n : ℝ) φ) (RH.ConnectWeil.poleVec φ) → PSD (RH.ConnectWeil.gram (n : ℝ) φ)) := by
+  rw [RH.ConnectWeil.widenCore_iff_allSpans_all]
+  exact forall_congr' fun N => forall_congr' fun φ => forall_congr' fun hφ => pfMat_iff_energy hφ _
 
 end RH.ZQSwitch.OneWindow
