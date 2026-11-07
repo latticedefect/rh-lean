@@ -4,6 +4,9 @@ import Theorems.Thm_RH_ConnectWeil_widenCore_iff_allSpans_all
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Hub_hub
+import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
+import Theorems.Thm_RH_Stitch_TransferStep_weilForm_succ_eq
+import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
 import Vendor.Nov01.ConnectWeil
 import Theorems.Thm_RH_Flips_pfMat_of_nondeg_dilation
@@ -60,6 +63,10 @@ The photon energy is a minimum: `1/R` is the minimum of the photon-free form ove
 (`inv_energy_le`, `inv_energy_attained`); boundedness there gives photon-free positivity (`pfm_of_bddBelow`) and the bound `-2` there is
 whole-form positivity (`posM_iff_ge_neg_two`). Switching on the prime 2 moves the energy by exactly `2 (log 2/√2) x₁ᵀ C₂ x₀`, `C₂` the
 cross-autocorrelation at `log 2` (`energy_prime_two`), which sees only the outer collars of the windows (`crossAutocorr_eq_zero_of_sep`).
+
+At window level the same boundedness closes the loop: if `weilForm n` is bounded below by any constant on the level-`(n+1)` windows
+with pole moment 1, `widen_core` holds at `n` (`widen_core_of_bddBelow`), and RH is exactly such a bound for every `n ≥ 2`
+(`rh_iff_bddBelow`). By scaling, a bound `m` is positivity of `weilForm n + (−m)M₀²`: the constant only enlarges the pole term.
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -1170,5 +1177,91 @@ theorem crossAutocorr_eq_zero_of_sep {g h : ℝ → ℝ} {a b t : ℝ} (hg : ∀
         exact lt_of_lt_of_le this (le_abs_self _)
       rw [hh _ h2, mul_zero]
   rw [this, MeasureTheory.integral_zero]
+
+
+/-- For `x > 1` there is a level-`x` window with positive pole moment (a smooth bump). -/
+theorem exists_window_pole_pos {x : ℝ} (hx : 1 < x) :
+    ∃ g : ℝ → ℝ, RH.Thesis.IsWindow x g ∧ 0 < RH.Thesis.poleMoment g := by
+  have hl : 0 < Real.log x / 2 := by have := Real.log_pos hx; linarith
+  let b : ContDiffBump (0 : ℝ) := ⟨Real.log x / 4, Real.log x / 2, by linarith, by linarith⟩
+  refine ⟨b, ⟨b.contDiff, fun w => b.neg w, ?_⟩, ?_⟩
+  · intro w hw
+    apply b.zero_of_le_dist
+    simpa [Real.dist_eq] using hw.le
+  · unfold RH.Thesis.poleMoment
+    have hcont : Continuous (fun w => b w * Real.exp (-w / 2)) := b.continuous.mul (by fun_prop)
+    have hint : Integrable (fun w => b w * Real.exp (-w / 2)) :=
+      hcont.integrable_of_hasCompactSupport b.hasCompactSupport.mul_right
+    rw [integral_pos_iff_support_of_nonneg (fun w => mul_nonneg (b.nonneg) (Real.exp_pos _).le) hint]
+    have : Function.support (fun w => b w * Real.exp (-w / 2)) = Metric.ball 0 (Real.log x / 2) := by
+      ext w
+      simp only [Function.mem_support, ne_eq, mul_eq_zero, (Real.exp_pos _).ne', or_false]
+      have := congrArg (fun s => w ∈ s) b.support_eq
+      simpa [Function.mem_support] using this
+    rw [this]
+    exact Metric.measure_ball_pos _ _ hl
+
+/-- On a span of windows with nonzero pole vector, a lower bound for `weilForm x` on the combinations with `M₀ = 1` gives `PFMat x`. -/
+theorem pfMat_of_bddBelow_span {κ : Type*} [Fintype κ] {y : ℝ} {φ : κ → ℝ → ℝ}
+    (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) (hc : RH.ConnectWeil.poleVec φ ≠ 0)
+    (m : ℝ) (hm : ∀ v, RH.Thesis.poleMoment (RH.ConnectWeil.combo φ v) = 1 →
+      m ≤ RH.Thesis.weilForm x (RH.ConnectWeil.combo φ v)) :
+    RH.ConnectWeil.PFMat x φ := by
+  have hS := gram_symm hφ x
+  refine pfm_of_bddBelow hS _ hc ⟨m - 2, fun u hu => ?_⟩
+  have := hm u (by rw [RH.ConnectWeil.poleMoment_combo' hφ u]; exact hu)
+  rw [RH.ConnectWeil.weilForm_combo_all hφ x, hu] at this
+  linarith
+
+/-- If `weilForm x` is bounded below by some constant on the level-`y` windows with pole moment 1, it is `≥ 0` on every photon-free level-`y` window: a photon-free window with negative value would drive the form to `-∞` along the pole hyperplane. -/
+theorem photonFree_of_bddBelow {x y : ℝ} (hy : 1 < y)
+    (hbdd : ∃ m : ℝ, ∀ g, RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm x g) :
+    ∀ g, RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g := by
+  obtain ⟨m, hm⟩ := hbdd
+  intro g hg hg0
+  obtain ⟨u₀, hu₀, hp⟩ := exists_window_pole_pos hy
+  let φ : Fin 2 → ℝ → ℝ := ![u₀, g]
+  have hφ : ∀ i, RH.Thesis.IsWindow y (φ i) := by
+    intro i; fin_cases i
+    · exact hu₀
+    · exact hg
+  have hc : RH.ConnectWeil.poleVec φ ≠ 0 := by
+    intro h
+    have := congrFun h 0
+    simp [RH.ConnectWeil.poleVec, φ] at this
+    linarith
+  have hPF := pfMat_of_bddBelow_span hφ x hc m (fun v hv => hm _ (isWindow_combo hφ v) hv)
+  have hv : RH.ConnectWeil.poleVec φ ⬝ᵥ ![0, 1] = 0 := by
+    simp [RH.ConnectWeil.poleVec, φ, dotProduct, Fin.sum_univ_two, hg0]
+  have := hPF ![0, 1] hv
+  have hcombo : RH.ConnectWeil.combo φ ![0, 1] = g := by
+    funext w; simp [RH.ConnectWeil.combo, φ, Fin.sum_univ_two]
+  have hW := RH.ConnectWeil.weilForm_combo_all hφ x ![0, 1]
+  rw [hcombo, hv] at hW
+  rw [hW]; simpa using this
+
+/-- **The rung from a lower bound.** If `weilForm n` is bounded below, by any constant, on the level-`(n+1)` windows with pole moment 1, then `widen_core` holds at `n` (without using photon-free positivity at level `n`). -/
+theorem widen_core_of_bddBelow {n : ℕ}
+    (hbdd : ∃ m : ℝ, ∀ g, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 1 →
+      m ≤ RH.Thesis.weilForm (n : ℝ) g) (hn : 1 ≤ n) :
+    ∀ g, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (n : ℝ) g := by
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  exact photonFree_of_bddBelow (by linarith) hbdd
+
+/-- **RH as a lower bound on the pole hyperplane.** `RiemannHypothesis` holds exactly when, for every `n ≥ 2`, `weilForm n` is bounded below by some constant on the level-`(n+1)` windows with pole moment 1. Through the sealed `riemannHypothesis_of_widen_core` one way, and `stability_iff_rh`, `RH.Hub.hub`, `weilForm_succ_eq` (bound 0) the other. -/
+theorem rh_iff_bddBelow :
+    RiemannHypothesis ↔ ∀ n : ℕ, 2 ≤ n → ∃ m : ℝ, ∀ g, RH.Thesis.IsWindow ((n : ℝ) + 1) g →
+      RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (n : ℝ) g := by
+  constructor
+  · intro hRH n hn
+    have hS : RH.Thesis.StabilityHypothesis :=
+      RH.Thesis.TheSwing.stability_iff_rh.2 ((RH.Hub.hub.out 1 2).1 hRH)
+    refine ⟨0, fun g hg _ => ?_⟩
+    rw [← RH.Stitch.TransferStep.weilForm_succ_eq hn hg]
+    have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    exact hS _ (by linarith) g hg
+  · intro h
+    exact RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ g hg hM =>
+      widen_core_of_bddBelow (h n hn) (by omega) g hg hM
 
 end RH.ZQSwitch.OneWindow
