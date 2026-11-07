@@ -70,6 +70,14 @@ modular curve (searched 2026-11-07). So every route to the point count ends at t
 spectrum equals the `T_ℓ` spectrum on `J₀(q)`. A consistency check needing no new theory: `dim` of the Brandt cusp module
 `= H(q) − 1 = g(X₀(q))`, and `card (A 1) = 2g`.
 
+## Deuring at every level: the `ℓ ≠ q′` Brandt–Hecke match (2026-11-07, `weil_positivity/HeckeMatch.lean`)
+
+From the paper-review session: FLT's supersingular `ℓ`-Hecke matrix equals the class-set Brandt matrix at `ℓ`, for every
+`ℓ ≠ q′`, `ℓ ∤ N`, COMPILED conditionally on two OPEN lemmas, (L4) `ℓ + 1` Hecke elements in distinct cosets (local
+quaternion algebra at `ℓ`) and (G) the geometric fibre count on the degeneracy roof; still hypotheses there, as in FLT's
+sealed `q′` theorem: the Deuring bijection `e`, `he`, and `hα`, `hβ`. It identifies Brandt `T_ℓ` with the `ℓ`-Hecke
+correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J₀(q)` (above) is a further step.
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
