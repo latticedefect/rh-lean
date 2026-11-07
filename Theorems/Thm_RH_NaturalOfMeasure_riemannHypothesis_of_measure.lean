@@ -34,7 +34,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis MeasureTheory
 
-/-- `riemannHypothesis_of_measure` states that under the hypotheses `hint` and `hW` of `naturalHodge_of_measure`, `RiemannHypothesis` holds. Proof path: RH.NaturalHodge.rh_of_natural — RH from such a measure (hyps: integrability of cosTransform^2 for each window + W_x(g)=(1/pi) int cosTransform^2 dmu); closes with the sealed rh_of_natural -/
+/-- `riemannHypothesis_of_measure` states that under the hypotheses `hint` and `hW` of `naturalHodge_of_measure`, `RiemannHypothesis` holds. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — RH from such a measure, given integrability of cosTransform² for each window and W_x(g) = (1/π) ∫ cosTransform² dμ. -/
 @[blueprint "thm:rh-naturalofmeasure-riemannhypothesis-of-measure"]
 theorem riemannHypothesis_of_measure (μ : Measure ℝ)
     (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → Integrable (fun τ => cosTransform g τ ^ 2) μ)

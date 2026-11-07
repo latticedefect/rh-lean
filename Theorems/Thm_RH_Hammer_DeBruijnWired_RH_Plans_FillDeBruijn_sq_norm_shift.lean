@@ -20,7 +20,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- The squared norm of $z+\mathrm{sgn}\cdot a\,i-r$ in real and imaginary coordinates. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 3 where it ends: RealRooted 0 ↔ RH, Λ_T ≤ 0 ⇒ RH -/
+/-- The squared norm of $z+\mathrm{sgn}\cdot a\,i-r$ in real and imaginary coordinates. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the endpoint of the flow chain: RealRooted 0 is equivalent to RH, and Λ_T ≤ 0 implies RH. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-sq-norm-shift"]
 theorem sq_norm_shift (z r : ℂ) (a : ℝ) (sgn : ℝ) :
     ‖z + (sgn * a : ℝ) * I - r‖ ^ 2 = (z.re - r.re) ^ 2 + (z.im + sgn * a - r.im) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_sq_norm_shift.solution

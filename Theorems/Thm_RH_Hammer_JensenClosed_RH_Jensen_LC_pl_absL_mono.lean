@@ -19,7 +19,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `0 <= y <= z`, `pl (absL cs) y <= pl (absL cs) z`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Horner-list polynomial calculus for the certified log-concavity proof -/
+/-- For `0 <= y <= z`, `pl (absL cs) y <= pl (absL cs) z`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Horner-list polynomial calculus for the certified log-concavity of Φ, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pl-absl-mono"]
 theorem pl_absL_mono (cs : List ℝ) {y z : ℝ} (hy : 0 ≤ y) (hyz : y ≤ z) :
     pl (absL cs) y ≤ pl (absL cs) z := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_pl_absL_mono.solution

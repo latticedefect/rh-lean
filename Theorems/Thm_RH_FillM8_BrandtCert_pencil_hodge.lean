@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- The pencil Hodge form built from a good certificate with a passing LDLᵀ certificate satisfies the Hodge index property with the constant photon. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form at the level (needs Ramanujan cert) -/
+/-- The pencil Hodge form built from a good certificate with a passing LDLᵀ certificate satisfies the Hodge index property with the constant photon. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form at the level, from a Ramanujan certificate. -/
 @[blueprint "thm:rh-fillm8-brandtcert-pencil-hodge"]
 theorem pencil_hodge [Nonempty (Fin n)] (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q) (r : RamCert n)
     (hr : r.Good c) :

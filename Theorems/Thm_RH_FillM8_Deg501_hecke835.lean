@@ -19,7 +19,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For all `c : Fin 84` and `j : Fin 15`, the sum of `c835.B c c'` over `c'` with `deg835 c' = j` equals `c167.B (deg835 c) j`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — Hecke compatibility -/
+/-- For all `c : Fin 84` and `j : Fin 15`, the sum of `c835.B c c'` over `c'` with `deg835 c' = j` equals `c167.B (deg835 c) j`; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — Hecke compatibility of the degeneracy map from level 167. -/
 @[blueprint "thm:rh-fillm8-deg501-hecke835"]
 theorem hecke835 : ∀ (c : Fin 84) (j : Fin 15),
     ∑ c' ∈ Finset.univ.filter (fun c' => deg835 c' = j), c835.B c c' = c167.B (deg835 c) j := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_hecke835.solution

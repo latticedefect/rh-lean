@@ -31,7 +31,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- The `n`-th kernel term `phiTerm · n` has derivative `phiTermD u n` at `u`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — derivative of Φ and Φ'<0 for u≥1/100 (discharges Turán hypotheses) -/
+/-- The `n`-th kernel term `phiTerm · n` has derivative `phiTermD u n` at `u`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the derivative of Φ and Φ' < 0 for u ≥ 1/100, supplying the Turán hypotheses for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-hasderivat-phiterm"]
 theorem hasDerivAt_phiTerm (n : ℕ) (u : ℝ) : HasDerivAt (fun u => phiTerm u n) (phiTermD u n) u := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_hasDerivAt_phiTerm.solution
 

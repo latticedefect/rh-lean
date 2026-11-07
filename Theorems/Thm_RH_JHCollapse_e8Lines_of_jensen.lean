@@ -13,7 +13,7 @@ namespace RH.JHCollapse
 section
 
 open RH.Hammer.JensenClosed.RH.Jensen in
-/-- If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $E_8$ line statement `E8Lines` holds. Proof path: RH.DLadder e8/d4/d2 lines (rh_strip_of_e8_lines, e8_lines_of_rh ...; dimension-collapse route, batch B1) — (∀d≥1, Hyperbolic(J^{d,0})) → E8Lines (≡ RH by rh_iff_e8Lines): Jensen route restated at E8 lines -/
+/-- If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $E_8$ line statement `E8Lines` holds. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — the Jensen route restated at the E8 lines: hyperbolicity of every Jensen polynomial of shift 0 implies E8Lines. -/
 @[blueprint "thm:rh-jhcollapse-e8lines-of-jensen"]
 theorem e8Lines_of_jensen (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) : RH.DimensionCollapse.E8Lines := by p2m_exact_reverting @P2MW.S_RH_JHCollapse_e8Lines_of_jensen.solution
 

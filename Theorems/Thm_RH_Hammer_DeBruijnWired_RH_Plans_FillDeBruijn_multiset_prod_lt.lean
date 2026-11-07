@@ -21,7 +21,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- For a nonzero multiset `S` with `0 <= u i < v i` on `S`, the product of `u` over `S` is strictly less than the product of `v`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 3 where it ends: RealRooted 0 ↔ RH, Λ_T ≤ 0 ⇒ RH -/
+/-- For a nonzero multiset `S` with `0 <= u i < v i` on `S`, the product of `u` over `S` is strictly less than the product of `v`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the endpoint of the flow chain: RealRooted 0 is equivalent to RH, and Λ_T ≤ 0 implies RH. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-multiset-prod-lt"]
 theorem multiset_prod_lt {ι : Type*} (S : Multiset ι) (hS : S ≠ 0) (u v : ι → ℝ)
     (hu : ∀ i ∈ S, 0 ≤ u i) (huv : ∀ i ∈ S, u i < v i) :

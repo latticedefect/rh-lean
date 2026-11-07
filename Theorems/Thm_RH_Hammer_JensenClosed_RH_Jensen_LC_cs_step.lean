@@ -22,7 +22,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `k <= 5`, `pl (cs (k+1)) y = 5/2 pl (cs k) y + 2 y (plD (cs k) y - pl (cs k) y)`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — auto field/inline simp lemma of LC -/
+/-- For `k <= 5`, `pl (cs (k+1)) y = 5/2 pl (cs k) y + 2 y (plD (cs k) y - pl (cs k) y)`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — a simplification lemma of the Horner-list polynomial calculus, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-cs-step"]
 theorem cs_step (k : ℕ) (hk : k ≤ 5) (y : ℝ) :
     pl (cs (k + 1)) y = 5 / 2 * pl (cs k) y + 2 * y * (plD (cs k) y - pl (cs k) y) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_cs_step.solution

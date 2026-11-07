@@ -17,7 +17,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `PhiLogConcave` holds: `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`, i.e. `log Phi(sqrt s)` is concave. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — PhiLogConcave proved (log Φ(√s) concave) -/
+/-- `PhiLogConcave` holds: `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`, i.e. `log Phi(sqrt s)` is concave. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — log Φ(√s) is concave, for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-phi-logconcave"]
 theorem phi_logConcave : PhiLogConcave := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_phi_logConcave.solution
 

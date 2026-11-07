@@ -30,7 +30,7 @@ section
 open RH.Thesis MeasureTheory
 open scoped ArithmeticFunction
 
-/-- For a level-3 window $g$ with zero pole moment, $W_2(g)=\frac1\pi\int_0^\infty\hat g(\tau)^2K_2(\tau)\,d\tau$, where $K_2(\tau)=k(\tau)-\sqrt2\log2\cos(\tau\log2)$. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — exact Fourier form of the n=2 rung: W_2(g)=(1/pi) int_0^inf ghat^2 K2 on pole-free level-3 windows -/
+/-- For a level-3 window $g$ with zero pole moment, $W_2(g)=\frac1\pi\int_0^\infty\hat g(\tau)^2K_2(\tau)\,d\tau$, where $K_2(\tau)=k(\tau)-\sqrt2\log2\cos(\tau\log2)$. Proof path: riemannHypothesis_of_widen_core (the widening step 0 ≤ weilForm n g for every integer n ≥ 2 with photon-free positivity at level n and every pole-free level-(n+1) window g implies RH) — the case n = 2: exact Fourier form of the n = 2 step: W_2(g) = (1/π)∫_0^∞ ĝ² K2 on pole-free level-3 windows. -/
 @[blueprint "thm:rh-hammer-widentwo-weilform-two-fourier"]
 theorem weilForm_two_fourier {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
     weilForm 2 g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenTwo_weilForm_two_fourier.solution

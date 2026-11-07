@@ -35,7 +35,7 @@ section
 open RH.Thesis MeasureTheory Real Set
 open scoped FourierTransform
 
-/-- For any finite orthonormal family of Schwartz Sonin functions $\xi_i$, $\sum_i\|\vartheta(g)\xi_i\|^2\le\mathrm{sonTr}(g)$. Proof path: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — every finite orthonormal Schwartz Sonin family lower-bounds sonTr -/
+/-- For any finite orthonormal family of Schwartz Sonin functions $\xi_i$, $\sum_i\|\vartheta(g)\xi_i\|^2\le\mathrm{sonTr}(g)$. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — every finite orthonormal family of Schwartz Sonin functions gives a lower bound for sonTr. -/
 @[blueprint "thm:thesis-cc-skel-fill-sontr-family-le"]
 theorem sonTr_family_le (g : ℝ → ℝ) {n : ℕ} (ξ : Fin n → SchwartzMap ℝ ℂ)
     (h1 : ∀ i, IsSonin 1 (ξ i))

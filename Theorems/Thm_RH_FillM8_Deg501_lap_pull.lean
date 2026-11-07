@@ -28,7 +28,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- If `m3 c ≠ 0` and the fibre sums of `B3` satisfy `∑ over fibre j of B3 c c' = B1 (a c) j`, then `lap m3 μ B3 *ᵥ pull a m1 m3 x = fun c => (lap m1 μ B1 *ᵥ x) (a c)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — Laplacian commutes with the pullback -/
+/-- If `m3 c ≠ 0` and the fibre sums of `B3` satisfy `∑ over fibre j of B3 c c' = B1 (a c) j`, then `lap m3 μ B3 *ᵥ pull a m1 m3 x = fun c => (lap m1 μ B1 *ᵥ x) (a c)`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the Laplacian commutes with pullback. -/
 @[blueprint "thm:rh-fillm8-deg501-lap-pull"]
 theorem lap_pull {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {B1 : Matrix ι ι ℝ} {B3 : Matrix κ κ ℝ}
     (hm3 : ∀ c, m3 c ≠ 0)

@@ -22,7 +22,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- A nonzero real polynomial with all roots in $|\mathrm{Im}|\le b$ is carried by $N$ cosine steps to a nonzero real polynomial whose roots satisfy $\mathrm{Im}^2\le\max(b^2-Na^2,0)$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — polynomial case of de Bruijn: real poly with roots in |Im|≤b ⇒ N cosine steps give Im² ≤ max(b²-N a²,0) -/
+/-- A nonzero real polynomial with all roots in $|\mathrm{Im}|\le b$ is carried by $N$ cosine steps to a nonzero real polynomial whose roots satisfy $\mathrm{Im}^2\le\max(b^2-Na^2,0)$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — polynomial case of de Bruijn: a real polynomial with roots in |Im| ≤ b has, after N cosine steps, roots with Im² ≤ max(b²-N a², 0). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-poly-strip"]
 theorem poly_strip {Q : ℂ[X]} (hQ : IsReal Q) (hQ0 : Q ≠ 0) {b : ℝ} (hb0 : 0 ≤ b)
     (hb : ∀ z, Q.eval z = 0 → |z.im| ≤ b) {a : ℝ} (ha : 0 < a) (N : ℕ) :

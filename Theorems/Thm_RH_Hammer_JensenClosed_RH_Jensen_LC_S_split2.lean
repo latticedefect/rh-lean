@@ -24,7 +24,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $k\le2$ and $y\ge4$, $S_k(t)=K(p_k(y)+\rho)$ with $|\rho|\le(4000/999)|p_k|(4y)e^{-3y}$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- For $k\le2$ and $y\ge4$, $S_k(t)=K(p_k(y)+\rho)$ with $|\rho|\le(4000/999)|p_k|(4y)e^{-3y}$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-s-split2"]
 theorem S_split2 {k : ℕ} (hk : k ≤ 2) {t : ℝ} (hy : 4 ≤ Yv t) :
     ∃ ρ : ℝ, |ρ| ≤ 4000 / 999 * pl (absL (cs k)) (4 * Yv t) * Real.exp (-(3 * Yv t)) ∧

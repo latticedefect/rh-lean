@@ -20,7 +20,7 @@ section
 open scoped RealInnerProductSpace
 variable {ℓ : ℕ} (D : ESWeilDatum ℓ)
 
-/-- For an `ESWeilDatum ℓ` `D` with `0 < ℓ`, every complex eigenvalue `a` of `D.T` has `a.im = 0` and `|a.re| ≤ 2 * √ℓ`. Proof path: ramanujan chain (hypothesis of pencil_of_eichler) — Eichler-Shimura: Fr+Ver=T, |eig Fr|=sqrt l gives real eigenvalues |a|<=2 sqrt l -/
+/-- For an `ESWeilDatum ℓ` `D` with `0 < ℓ`, every complex eigenvalue `a` of `D.T` has `a.im = 0` and `|a.re| ≤ 2 * √ℓ`. -/
 @[blueprint "thm:rh-estower-esweildatum-hecke-eigenvalue-bound"]
 theorem hecke_eigenvalue_bound (hℓ : 0 < ℓ) (a : ℂ) (ha : Module.End.HasEigenvalue D.T a) :
     a.im = 0 ∧ abs a.re ≤ 2 * Real.sqrt ℓ := by p2m_exact_reverting @P2MW.S_RH_EsTower_ESWeilDatum_hecke_eigenvalue_bound.solution

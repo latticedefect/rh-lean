@@ -24,7 +24,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Enclosures of $e^{2a}$, $e^{y/8}$, $e^{5a/2}$ give enclosures of $y=\pi e^{2a}$, $X=e^{-y}$ and $K=\pi e^{5a/2}X$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- Enclosures of $e^{2a}$, $e^{y/8}$, $e^{5a/2}$ give enclosures of $y=\pi e^{2a}$, $X=e^{-y}$ and $K=\pi e^{5a/2}X$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-atoms-encl"]
 theorem atoms_encl {a Elo Ehi ylo yhi Ulo Uhi Flo Fhi : ℝ} (hE1 : Elo ≤ Real.exp (2 * a))
     (hE2 : Real.exp (2 * a) ≤ Ehi) (hElo : 0 ≤ Elo) (hylo : ylo ≤ 3.141592 * Elo) (hyhi : 3.141593 * Ehi ≤ yhi)

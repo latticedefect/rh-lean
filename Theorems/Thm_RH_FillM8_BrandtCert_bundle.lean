@@ -15,7 +15,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- If `c.Good q`, `r.Good c`, `q` is prime and `q ≠ 2`, then `LevelBundle q` holds. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — good + RamCert gives LevelBundle q -/
+/-- If `c.Good q`, `r.Good c`, `q` is prime and `q ≠ 2`, then `LevelBundle q` holds. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — a good certificate together with a Ramanujan certificate gives a LevelBundle at q. -/
 @[blueprint "thm:rh-fillm8-brandtcert-bundle"]
 theorem BrandtCert.bundle {n : ℕ} (c : BrandtCert n) {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q)
     (r : RamCert n) (hr : r.Good c) : LevelBundle q := by p2m_exact_reverting @P2MW.S_RH_FillM8_BrandtCert_bundle.solution

@@ -24,7 +24,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $u\ge0$, $S=K(p(y)+4p(4y)e^{-3y}+\rho)$ with $|\rho|\le18|p|(9y)e^{-8y}$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- For $u\ge0$, $S=K(p(y)+4p(4y)e^{-3y}+\rho)$ with $|\rho|\le18|p|(9y)e^{-8y}$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-gs-split3"]
 theorem gS_split3 (c : List ℝ) (hL : c.length ≤ 8) {u : ℝ} (hu : 0 ≤ u) :
     ∃ ρ : ℝ, |ρ| ≤ 18 * pl (absL c) (9 * Yv u) * Real.exp (-Yv u) ^ 8 ∧

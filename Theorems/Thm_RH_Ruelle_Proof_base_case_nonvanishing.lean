@@ -15,7 +15,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- If $\|z\|<1$ then $1+z\neq 0$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — 1+z<>0 for |z|<1 (one-spin Lee-Yang) -/
+/-- If $\|z\|<1$ then $1+z\neq 0$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — one-spin Lee-Yang: 1+z is nonzero for |z| < 1. -/
 @[blueprint "thm:rh-ruelle-proof-base-case-nonvanishing"]
 theorem base_case_nonvanishing (z : ℂ) (hz : ‖z‖ < 1) : 1 + z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Proof_base_case_nonvanishing.solution
 

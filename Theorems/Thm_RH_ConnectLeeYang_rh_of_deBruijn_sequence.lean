@@ -30,7 +30,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- If entire `H (t k)` with only real zeros converge locally uniformly to `c * xiLine` with `c ≠ 0`, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — door (RH) for de Bruijn-Newman sequence H t_k -/
+/-- If entire `H (t k)` with only real zeros converge locally uniformly to `c * xiLine` with `c ≠ 0`, then the Riemann Hypothesis holds. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — RH from a sequence H(t_k, ·) of de Bruijn-Newman functions with only real zeros converging locally uniformly to c times xiLine. -/
 @[blueprint "thm:rh-connectleeyang-rh-of-debruijn-sequence"]
 theorem rh_of_deBruijn_sequence (H : ℝ → ℂ → ℂ) (t : ℕ → ℝ) (c : ℂ) (hc : c ≠ 0)
     (hd : ∀ x, Differentiable ℂ (H x))

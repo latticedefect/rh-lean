@@ -26,7 +26,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- For `L : LevelData ι` satisfying `EichlerCorrespondence L.m L.B L.primes` and `ℓ ∈ L.primes`, `HodgeHyp (pencilForm L.m (2 * √ℓ) (L.B ℓ)) (fun _ => 1)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound -/
+/-- For `L : LevelData ι` satisfying `EichlerCorrespondence L.m L.B L.primes` and `ℓ ∈ L.primes`, `HodgeHyp (pencilForm L.m (2 * √ℓ) (L.B ℓ)) (fun _ => 1)`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form from the Ramanujan bound. -/
 @[blueprint "thm:rh-estower-pencil-hodge-of-eichler"]
 theorem pencil_hodge_of_eichler [Nonempty ι] (L : LevelData ι) (hE : EichlerCorrespondence L.m L.B L.primes)
     (ℓ : ℕ) (hℓ : ℓ ∈ L.primes) :

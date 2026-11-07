@@ -25,7 +25,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- `pull a m1 m3 x c = m3 c / m1 (a c) * x (a c)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — pullback along a fibre map -/
+/-- `pull a m1 m3 x c = m3 c / m1 (a c) * x (a c)`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the pullback of vectors along a fibre map of the degeneracy map. -/
 @[blueprint "thm:rh-fillm8-deg501-pull-apply"]
 theorem pull_apply (a : κ → ι) (m1 : ι → ℝ) (m3 : κ → ℝ) (x : ι → ℝ) (c : κ) :
     pull a m1 m3 x c = m3 c / m1 (a c) * x (a c) := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_pull_apply.solution

@@ -16,7 +16,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- For $\beta,\sigma,\omega_i>0$, $J\ge0$ symmetric and $c\neq0$, every zero $t$ of the centered Lee-Yang approximant $wZ(t)=c\,e^{-i\sigma(\sum\omega_i)t/2}Z(e^{i\sigma\omega_it})$ is real. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — every zero of centered Ising approximant wZ is real (finite-volume Newman) -/
+/-- For $\beta,\sigma,\omega_i>0$, $J\ge0$ symmetric and $c\neq0$, every zero $t$ of the centered Lee-Yang approximant $wZ(t)=c\,e^{-i\sigma(\sum\omega_i)t/2}Z(e^{i\sigma\omega_it})$ is real. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — every zero of the centered Ising approximant wZ is real (finite-volume Newman). -/
 @[blueprint "thm:rh-connectruelle-wz-zeros-real"]
 theorem wZ_zeros_real (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ)
     (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)

@@ -38,7 +38,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis RH.NaturalHodge MeasureTheory
 
-/-- `naturalHodge_of_density` states that a nonnegative measurable density `ρ` on (0, ∞) satisfying the integrability hypothesis `hint` and the identity `hW` (for every window `g` at level `x > 1` with `poleMoment g = 0`, `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 * ρ τ`) yields `Nonempty NaturalHodgeRealisation`. Proof path: RH.NaturalHodge.rh_of_natural — density version: Nonempty NaturalHodgeRealisation from one positive density rho at every level -/
+/-- `naturalHodge_of_density` states that a nonnegative measurable density `ρ` on (0, ∞) satisfying the integrability hypothesis `hint` and the identity `hW` (for every window `g` at level `x > 1` with `poleMoment g = 0`, `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 * ρ τ`) yields `Nonempty NaturalHodgeRealisation`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — a NaturalHodgeRealisation from one positive density ρ at every level. -/
 @[blueprint "thm:rh-naturalofmeasure-naturalhodge-of-density"]
 theorem naturalHodge_of_density (ρ : ℝ → ℝ) (hρ0 : ∀ τ, 0 < τ → 0 ≤ ρ τ)
     (hρm : AEStronglyMeasurable ρ (volume.restrict (Set.Ioi 0)))

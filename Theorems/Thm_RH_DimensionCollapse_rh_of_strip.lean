@@ -16,7 +16,7 @@ namespace RH.DimensionCollapse
 
 section
 
-/-- If every zeta zero with real part strictly between 0 and 1 has real part 1/2, then Mathlib's RiemannHypothesis holds. Proof path: new RH-concluding door (hyp: strip statement); factors through RH.riemann_hypothesis_of_zeta_ne_zero — RH from the strip statement (zeros with 0<re<1 have re=1/2) -/
+/-- If every zeta zero with real part strictly between 0 and 1 has real part 1/2, then Mathlib's RiemannHypothesis holds. Proof path: rh_of_strip (every zero of riemannZeta with 0 < re < 1 having re = 1/2 implies RH) — the strip statement as hypothesis. -/
 @[blueprint "thm:rh-dimensioncollapse-rh-of-strip"]
 theorem rh_of_strip (h : ∀ ρ : ℂ, riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → ρ.re = 1 / 2) :
     _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_DimensionCollapse_rh_of_strip.solution

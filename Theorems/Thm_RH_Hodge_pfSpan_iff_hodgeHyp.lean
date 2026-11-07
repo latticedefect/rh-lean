@@ -24,7 +24,7 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 open RH.Thesis RH.ConnectWeil
 
-/-- For windows phi_i with ArchInt phi and gram x phi *ᵥ x0 = poleVec phi, PFSpan x phi holds iff HodgeHyp (negForm (gram x phi)) x0. Proof path: door RH.ConnectWeil.riemannHypothesis_of_matrices — PFSpan on a window span = Hodge hypothesis of -gram -/
+/-- For windows phi_i with ArchInt phi and gram x phi *ᵥ x0 = poleVec phi, PFSpan x phi holds iff HodgeHyp (negForm (gram x phi)) x0. Proof path: riemannHypothesis_of_matrices (photon-free positivity of the Weil Gram matrix on windows, for every n ≥ 2, implies RH) — photon-free positivity on a window span is the Hodge hypothesis for minus the Gram matrix. -/
 @[blueprint "thm:rh-hodge-pfspan-iff-hodgehyp"]
 theorem pfSpan_iff_hodgeHyp {ι : Type*} [Fintype ι] [DecidableEq ι] {y : ℝ} {φ : ι → ℝ → ℝ}
     (hφ : ∀ i, IsWindow y (φ i)) (hA : ArchInt φ) (x : ℝ) (x₀ : ι → ℝ)

@@ -13,7 +13,7 @@ namespace RH.DimensionCollapse
 section
 open RH.DLadder
 
-/-- RiemannHypothesis is equivalent to D4Lines, the statement that every zero of the Z^4 spectrum in 0<Re s<4 off the family 4^(1-s/2)=1 lies on Re s = 1 or Re s = 3. Proof path: doors RH.DLadder.* (e8_lines_of_rh, rh_strip_of_e8_lines, d4/d2 ladder) — RH <-> Z^4 lines -/
+/-- RiemannHypothesis is equivalent to D4Lines, the statement that every zero of the Z^4 spectrum in 0<Re s<4 off the family 4^(1-s/2)=1 lies on Re s = 1 or Re s = 3. Proof path: e8_lines_of_rh and rh_strip_of_e8_lines (RH puts the E8 spectrum on the two lines, and the E8 line statement forces every zero in the critical strip onto Re = 1/2) — RH is equivalent to every zero of the Z^4 spectrum lying on its critical lines. -/
 @[blueprint "thm:rh-dimensioncollapse-rh-iff-d4lines"]
 theorem rh_iff_d4Lines : _root_.RiemannHypothesis ↔ D4Lines := by p2m_exact_reverting @P2MW.S_RH_DimensionCollapse_rh_iff_d4Lines.solution
 

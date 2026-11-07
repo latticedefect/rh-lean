@@ -26,7 +26,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- From a strip of width $\delta$ at $t=0$, for every $t\ge0$ the zeros of $H_t$ lie in the strip of radius $\sqrt{\delta^2-2t}$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — UNCONDITIONAL strip contraction at t₀=0: δ ↦ √(δ²-2t) -/
+/-- From a strip of width $\delta$ at $t=0$, for every $t\ge0$ the zeros of $H_t$ lie in the strip of radius $\sqrt{\delta^2-2t}$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — strip contraction at t₀ = 0: δ ↦ √(δ²-2t). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-debruijncontraction-at-zero"]
 theorem deBruijnContraction_at_zero : ∀ δ : ℝ, 0 ≤ δ → StripAt 0 δ → ∀ t : ℝ, 0 ≤ t →
     StripAt t (Real.sqrt (δ ^ 2 - 2 * (t - 0))) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_deBruijnContraction_at_zero.solution

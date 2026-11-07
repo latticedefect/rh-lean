@@ -21,7 +21,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- `DeBruijnContraction` implies `DeBruijnStrip`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 8 statements: DeBruijnStrip/Contraction, t₀=0 unconditional -/
+/-- `DeBruijnContraction` implies `DeBruijnStrip`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the statements DeBruijnStrip and DeBruijnContraction, in the case t₀ = 0. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-debruijnstrip-of-contraction"]
 theorem deBruijnStrip_of_contraction (hC : DeBruijnContraction) : DeBruijnStrip := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_deBruijnStrip_of_contraction.solution
 

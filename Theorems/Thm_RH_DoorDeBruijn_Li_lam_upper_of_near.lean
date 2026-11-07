@@ -30,7 +30,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- For zero data with a dominant finite set `S` of zeros with `‖w‖ = r` and all others `<= q`, if `(w_i/r)^n` is within 1/2 of 1 for all i in `S`, then `D.lam n <= (∑ m_i over S) - r^n/2 + (n + n^2 q^n) * ∑' m_i/‖rho_i‖^2`. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — λ_n ≤ M - r^n/2 + O(n²q^n) along good n -/
+/-- For zero data with a dominant finite set `S` of zeros with `‖w‖ = r` and all others `<= q`, if `(w_i/r)^n` is within 1/2 of 1 for all i in `S`, then `D.lam n <= (∑ m_i over S) - r^n/2 + (n + n^2 q^n) * ∑' m_i/‖rho_i‖^2`. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the upper bound λ_n ≤ M - r^n/2 + O(n²q^n) along good n. -/
 @[blueprint "thm:rh-doordebruijn-li-lam-upper-of-near"]
 theorem lam_upper_of_near {ι : Type*} (D : ZeroData ι) (S : Finset ι) {r q : ℝ} (hr0 : 0 < r) (hq1 : 1 ≤ q)
     (hSne : S.Nonempty) (hSr : ∀ i ∈ S, ‖wOf (D.ρ i)‖ = r) (hSq : ∀ i ∉ S, ‖wOf (D.ρ i)‖ ≤ q) (n : ℕ)

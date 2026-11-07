@@ -22,7 +22,7 @@ section
 open Complex Finset Filter Topology
 variable {ι : Type*} (D : ZeroData ι)
 
-/-- For `1 < s`, only finitely many indices `i` of the zero data `D` have `s <= ‖wOf (D.rho i)‖`. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — finitely many zeros with |w|≥s>1 -/
+/-- For `1 < s`, only finitely many indices `i` of the zero data `D` have `s <= ‖wOf (D.rho i)‖`. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — finitely many zeros have |w| ≥ s > 1. -/
 @[blueprint "thm:rh-doordebruijn-li-zerodata-finite-norm-w-ge"]
 theorem finite_norm_w_ge {s : ℝ} (hs : 1 < s) : {i | s ≤ ‖wOf (D.ρ i)‖}.Finite := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_ZeroData_finite_norm_w_ge.solution
 

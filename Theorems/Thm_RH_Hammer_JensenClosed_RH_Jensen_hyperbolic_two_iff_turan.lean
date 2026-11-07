@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- The degree-2 Jensen polynomial at shift $n$ has only real zeros iff $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — degree-2 Jensen hyperbolic ⇔ Turán inequality in b_m -/
+/-- The degree-2 Jensen polynomial at shift $n$ has only real zeros iff $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-2 Jensen polynomial is hyperbolic exactly when the Turán inequality holds for the coefficients b_m. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-hyperbolic-two-iff-turan"]
 theorem hyperbolic_two_iff_turan (n : ℕ) :
     Hyperbolic (jensenPoly 2 n) ↔ (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_hyperbolic_two_iff_turan.solution

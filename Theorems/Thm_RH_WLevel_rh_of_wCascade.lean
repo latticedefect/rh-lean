@@ -14,7 +14,7 @@ section
 open RH.WeilCS RH.NaturalHodge RH.NaturalHodge.L167 RH.CascadeBridge
 open RH.Thesis
 
-/-- Any WCascade (rungs of WLevel with isometric, photon-, Fricke- and Hecke-compatible transition maps, exhausting visible windows, and linear maps U with weilForm x g = -B(U g, U g)) yields RiemannHypothesis, via the Hodge hypothesis on each rung and the hub equivalence with photon-free positivity. The statement is conditional on the WCascade data. Proof path: NEW ROUTE: hypothesis structure WCascade (WLevel rungs: E8 weight 4 rung 0, D16+ weight 8 rung 1, level 167 rung 3); factors through door RH.Hub.leaf_iff_photonFree / leaf_iff_mathlibRH — a WCascade proves RH -/
+/-- Any WCascade (rungs of WLevel with isometric, photon-, Fricke- and Hecke-compatible transition maps, exhausting visible windows, and linear maps U with weilForm x g = -B(U g, U g)) yields RiemannHypothesis, via the Hodge hypothesis on each rung and the hub equivalence with photon-free positivity. The statement is conditional on the WCascade data. Proof path: rh_of_wCascade (a WCascade, a directed system of weight-k levels with compatible transition maps, implies RH via the hub equivalences leaf_iff_photonFree and leaf_iff_mathlibRH) — the implication from a cascade of an E8 level, a D16+ level and level 167 to RH. -/
 @[blueprint "thm:rh-wlevel-rh-of-wcascade"]
 theorem rh_of_wCascade (C : WCascade) : _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_WLevel_rh_of_wCascade.solution
 

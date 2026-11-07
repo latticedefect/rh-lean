@@ -22,7 +22,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- For `rho != 0`, `1 < ‖wOf rho‖` holds iff `rho.re < 1/2`. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — |w|>1 ⇔ Re ρ<½ (off-line zero detector) -/
+/-- For `rho != 0`, `1 < ‖wOf rho‖` holds iff `rho.re < 1/2`. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — |w| > 1 exactly when Re ρ < ½, so w detects off-line zeros. -/
 @[blueprint "thm:rh-doordebruijn-li-one-lt-norm-wof-iff"]
 theorem one_lt_norm_wOf_iff {ρ : ℂ} (hρ : ρ ≠ 0) : 1 < ‖wOf ρ‖ ↔ ρ.re < 1 / 2 := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_one_lt_norm_wOf_iff.solution
 

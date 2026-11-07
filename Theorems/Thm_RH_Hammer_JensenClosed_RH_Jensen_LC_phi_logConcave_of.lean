@@ -30,7 +30,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- If `Phi t > 0` for all `t` and `deriv Phi t < 0` for `t >= 1/100`, then `-deriv Phi t / (t * Phi t)` is monotone on `(0, infinity)`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — main LogConcave theorem: Φ>0 ∧ Φ'<0 for t≥1/100 ⇒ -Φ'/(tΦ) monotone -/
+/-- If `Phi t > 0` for all `t` and `deriv Phi t < 0` for `t >= 1/100`, then `-deriv Phi t / (t * Phi t)` is monotone on `(0, infinity)`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ > 0 and Φ' < 0 for t ≥ 1/100 give monotonicity of -Φ'/(tΦ), i.e. log-concavity of Φ(√s), for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-phi-logconcave-of"]
 theorem phi_logConcave_of (hpos : ∀ t, 0 < RH.Thesis.Polya.Phi t)
     (hneg : ∀ t, 1 / 100 ≤ t → deriv RH.Thesis.Polya.Phi t < 0) :

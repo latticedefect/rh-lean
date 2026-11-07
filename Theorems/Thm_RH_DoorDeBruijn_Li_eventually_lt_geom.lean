@@ -22,7 +22,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- Eventually in $n$, $B(n+1)^Kq^n<r^n/2$ when $1\le q<r$. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — B(n+1)^K q^n < r^n/2 eventually -/
+/-- Eventually in $n$, $B(n+1)^Kq^n<r^n/2$ when $1\le q<r$. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — B(n+1)^K q^n < r^n/2 for all large n. -/
 @[blueprint "thm:rh-doordebruijn-li-eventually-lt-geom"]
 theorem eventually_lt_geom {q r : ℝ} (hq : 1 ≤ q) (hqr : q < r) (K : ℕ) (B : ℝ) :
     ∀ᶠ n : ℕ in atTop, B * (((n : ℝ) + 1) ^ K * q ^ n) < r ^ n / 2 := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_eventually_lt_geom.solution

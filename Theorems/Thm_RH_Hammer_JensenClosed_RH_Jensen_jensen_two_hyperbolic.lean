@@ -17,7 +17,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- Every degree-2 Jensen polynomial of $\Xi$ is hyperbolic. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — UNCONDITIONAL: every degree-2 Jensen polynomial of Ξ is hyperbolic (= Turán inequalities, CNV 1986) -/
+/-- Every degree-2 Jensen polynomial of $\Xi$ is hyperbolic. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — hyperbolicity of every degree-2 Jensen polynomial of Ξ, equivalent to the Turán inequalities; the degree-2 case of the door's hypothesis. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-jensen-two-hyperbolic"]
 theorem jensen_two_hyperbolic (n : ℕ) : Hyperbolic (jensenPoly 2 n) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_jensen_two_hyperbolic.solution
 

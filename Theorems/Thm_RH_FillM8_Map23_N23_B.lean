@@ -34,7 +34,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For `x y : Fin 3 → ℝ`, `N23.B x y = toBilin' K23 x y`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): N23_B -/
+/-- For `x y : Fin 3 → ℝ`, `N23.B x y = toBilin' K23 x y`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the normalised level-23 form is the explicit bilinear form of the kernel. -/
 @[blueprint "thm:rh-fillm8-map23-n23-b"]
 theorem N23_B (x y : Fin 3 → ℝ) : N23.B x y = toBilin' K23 x y := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_N23_B.solution
 

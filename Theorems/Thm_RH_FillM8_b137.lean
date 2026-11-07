@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 137` holds, obtained from `c137.bundle` with `good137`, `r137` and `ram137`: certificate data passing `Good 137` and an LDLᵀ certificate, `n = ssCount 137`, and a `CascadeLevel` of level `137`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 137: a CascadeLevel at q=137 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 137` holds, obtained from `c137.bundle` with `good137`, `r137` and `ram137`: certificate data passing `Good 137` and an LDLᵀ certificate, `n = ssCount 137`, and a `CascadeLevel` of level `137`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the level-137 cascade level, with its Hodge hypothesis and dimension equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-b137"]
 theorem b137 : LevelBundle 137 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b137.solution
 

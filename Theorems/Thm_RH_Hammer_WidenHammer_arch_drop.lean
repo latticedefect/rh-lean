@@ -14,7 +14,7 @@ namespace RH.Hammer.WidenHammer
 section
 open RH.Thesis
 
-/-- For $\lambda\ge1$ and $u\ge0$, $k(u/\lambda)\le k(u)$. Proof path: widen_core dilation reformulation (LIVE input) — archKernel(u/lambda)<=archKernel u for lambda>=1: dilation lowers arch energy (obstruction side) -/
+/-- For $\lambda\ge1$ and $u\ge0$, $k(u/\lambda)\le k(u)$. Proof path: riemannHypothesis_of_widen_core (the widening step 0 ≤ weilForm n g for every integer n ≥ 2 with photon-free positivity at level n and every pole-free level-(n+1) window g implies RH) — the dilation reformulation: archKernel(u/λ) ≤ archKernel(u) for λ ≥ 1: dilation lowers the archimedean energy. -/
 @[blueprint "thm:rh-hammer-widenhammer-arch-drop"]
 theorem arch_drop (lam u : ℝ) (hl : 1 ≤ lam) (hu : 0 ≤ u) : archKernel (u / lam) ≤ archKernel u := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenHammer_arch_drop.solution
 

@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- If `c.Good q` and `r.Good c`, any real eigenvector `v ≠ 0` of the integer matrix `c.B` with eigenvalue `lam` and `c.mass ⬝ᵥ v = 0` has `lam ^ 2 ≤ 8`. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — generic Ramanujan at l=2: photon-free eigenvalue lam^2<=8, from an LDL^T certificate -/
+/-- If `c.Good q` and `r.Good c`, any real eigenvector `v ≠ 0` of the integer matrix `c.B` with eigenvalue `lam` and `c.mass ⬝ᵥ v = 0` has `lam ^ 2 ≤ 8`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — generic Ramanujan bound at ℓ = 2: a photon-free eigenvalue satisfies λ² ≤ 8, from an LDLᵀ certificate. -/
 @[blueprint "thm:rh-fillm8-brandtcert-ramanujan-sq"]
 theorem ramanujan_sq (hg : c.Good q) (r : RamCert n) (hr : r.Good c) (v : Fin n → ℝ) (lam : ℝ)
     (hv : (Matrix.of c.B).map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)

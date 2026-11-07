@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- The Turan inequalities $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ hold for every $n$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — UNCONDITIONAL Turán inequalities (2n+1)b_n b_{n+2} ≤ (2n+3) b_{n+1}² -/
+/-- The Turan inequalities $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ hold for every $n$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the Turán inequalities (2n+1) b_n b_{n+2} ≤ (2n+3) b_{n+1}² for the Jensen coefficients. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-turan"]
 theorem turan (n : ℕ) : (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_turan.solution
 

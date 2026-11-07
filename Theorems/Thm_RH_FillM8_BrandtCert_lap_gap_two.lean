@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- On vectors with coordinate sum zero, the Laplacian form of a good certificate dominates (3 − 2√2) times the mass-weighted squared norm. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — spectral gap 3-2sqrt2 on degree-zero classes -/
+/-- On vectors with coordinate sum zero, the Laplacian form of a good certificate dominates (3 − 2√2) times the mass-weighted squared norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — spectral gap 3 − 2√2 on degree-zero classes. -/
 @[blueprint "thm:rh-fillm8-brandtcert-lap-gap-two"]
 theorem lap_gap_two (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q) (r : RamCert n) (hr : r.Good c)
     (x : Fin n → ℝ) (hx : ∑ i, x i = 0) :

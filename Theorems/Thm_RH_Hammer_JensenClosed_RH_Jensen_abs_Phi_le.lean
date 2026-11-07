@@ -19,7 +19,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- There is `C >= 0` with `|Phi u| <= C` for all `u >= 0`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — conditional d=2 Jensen hyperbolicity from PhiLogConcave -/
+/-- There is `C >= 0` with `|Phi u| <= C` for all `u >= 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — degree-2 Jensen hyperbolicity from log-concavity of Φ(√s). -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-abs-phi-le"]
 theorem abs_Phi_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_abs_Phi_le.solution
 

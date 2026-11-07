@@ -22,7 +22,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- Assuming `DeBruijnStrip` and a zero-free half-plane, $0\le\Lambda\le(\theta-\tfrac12)^2/2$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 2 glue: zero-free half-plane ⇒ strip ⇒ real-rooted (conditional on DeBruijnStrip) -/
+/-- Assuming `DeBruijnStrip` and a zero-free half-plane, $0\le\Lambda\le(\theta-\tfrac12)^2/2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — gluing a zero-free half-plane to the strip condition and then to real-rootedness, given DeBruijnStrip. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-lambdat-le-of-zero-free"]
 theorem lambdaT_le_of_zero_free (hDB : DeBruijnStrip) {θ : ℝ} (hθ : 1 / 2 ≤ θ)
     (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) :

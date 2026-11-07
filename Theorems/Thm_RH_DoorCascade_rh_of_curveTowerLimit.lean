@@ -18,7 +18,7 @@ open Filter Topology
 open RH.Thesis RH.WeilCS
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- CurveTowerLimit (every photon-free window value weilForm x g is a limit of Hodge negatives) implies Mathlib's RiemannHypothesis, via the hub equivalence with photon-free positivity. Proof path: NEW ROUTE (not in ROUTES.md); factors through door RH.Hub.leaf_iff_photonFree / leaf_iff_mathlibRH — CurveTowerLimit -> Mathlib RH via the hub -/
+/-- CurveTowerLimit (every photon-free window value weilForm x g is a limit of Hodge negatives) implies Mathlib's RiemannHypothesis, via the hub equivalence with photon-free positivity. Proof path: rh_of_curveTowerLimit (CurveTowerLimit implies RH, via the hub equivalences leaf_iff_photonFree and leaf_iff_mathlibRH) — the implication from the curve-tower limit statement to RH. -/
 @[blueprint "thm:rh-doorcascade-rh-of-curvetowerlimit"]
 theorem rh_of_curveTowerLimit (h : CurveTowerLimit) : _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_DoorCascade_rh_of_curveTowerLimit.solution
 

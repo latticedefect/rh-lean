@@ -18,7 +18,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- `1 / (-195 + 57 * s) = (-195 - 57 * s) / 21780`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): inv2 -/
+/-- `1 / (-195 + 57 * s) = (-195 - 57 * s) / 21780`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: a reciprocal of an eigenbasis norm at level 23 in terms of the square root of 5. -/
 @[blueprint "thm:rh-fillm8-map23-inv2"]
 theorem inv2 : 1 / (-195 + 57 * s) = (-195 - 57 * s) / 21780 := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_inv2.solution
 

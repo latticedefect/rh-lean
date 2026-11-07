@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- Under fibre-mass and fibre-Hecke hypotheses, the c-scaled form of pulled-back vectors equals ψ times the (cψ)-scaled form of the originals. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — J scales by psi^2 and Lap by psi under pullback: the pullback is an isometry up to the two scalings -/
+/-- Under fibre-mass and fibre-Hecke hypotheses, the c-scaled form of pulled-back vectors equals ψ times the (cψ)-scaled form of the originals. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — under pullback the form J scales by psi squared and the Laplacian by psi, so pullback is an isometry up to these two scalings. -/
 @[blueprint "thm:rh-fillm8-deg501-formc-pull"]
 theorem formC_pull {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {B1 : Matrix ι ι ℝ} {B3 : Matrix κ κ ℝ} (ψ : ℝ)
     (hm1 : ∀ j, m1 j ≠ 0) (hm3 : ∀ c, m3 c ≠ 0)

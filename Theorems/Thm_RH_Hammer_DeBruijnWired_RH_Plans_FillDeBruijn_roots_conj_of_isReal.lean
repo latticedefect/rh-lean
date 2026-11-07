@@ -27,7 +27,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- If `Q` is a real polynomial (`IsReal Q`), its root multiset is closed under complex conjugation. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 1 polynomial case: cosine step shrinks the Im-strip -/
+/-- If `Q` is a real polynomial (`IsReal Q`), its root multiset is closed under complex conjugation. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — polynomial case of the strip argument: a cosine step shrinks the imaginary strip. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-roots-conj-of-isreal"]
 theorem roots_conj_of_isReal {Q : ℂ[X]} (hQ : IsReal Q) :
     Q.roots.map (starRingEnd ℂ) = Q.roots := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_roots_conj_of_isReal.solution

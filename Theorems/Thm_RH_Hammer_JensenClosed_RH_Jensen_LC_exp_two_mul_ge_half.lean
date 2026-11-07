@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- For $u>-1/4$, $e^{2u}\ge1/2$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}} -/
+/-- For $u>-1/4$, $e^{2u}\ge1/2$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}}, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-exp-two-mul-ge-half"]
 theorem exp_two_mul_ge_half {u : ℝ} (hu : -1 / 4 < u) : 1 / 2 ≤ Real.exp (2 * u) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_exp_two_mul_ge_half.solution
 

@@ -25,7 +25,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.ConnectLeeYang
 
-/-- If diagonal ($\omega_i=1$) centered Ising approximants $c_ke^{-i\sigma_kn_kt/2}Z(e^{i\sigma_kt})$ with $\beta_k,\sigma_k>0$, $J_k\ge0$ symmetric, $c_k\ne0$ converge locally uniformly to $\Xi$, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH), omega=1 diagonal case -/
+/-- If diagonal ($\omega_i=1$) centered Ising approximants $c_ke^{-i\sigma_kn_kt/2}Z(e^{i\sigma_kt})$ with $\beta_k,\sigma_k>0$, $J_k\ge0$ symmetric, $c_k\ne0$ converge locally uniformly to $\Xi$, then the Riemann Hypothesis holds. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — the case where every frequency omega equals 1. -/
 @[blueprint "thm:rh-connectruelle-rh-of-leeyang-ising-diagonal"]
 theorem rh_of_leeYang_ising_diagonal
     (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (c : ℕ → ℂ)

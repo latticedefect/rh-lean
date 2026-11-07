@@ -22,7 +22,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- Assuming `DeBruijnStrip` and a zero-free half-plane: $0\le\Lambda\le(\theta-\tfrac12)^2/2$, the bound is 0 iff $\theta=\tfrac12$, and $\Lambda\le0$ implies RH. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — zero-free θ ⇒ 0≤Λ_T≤(θ-½)²/2, bound=0 iff θ=½, Λ_T≤0 ⇒ RH -/
+/-- Assuming `DeBruijnStrip` and a zero-free half-plane: $0\le\Lambda\le(\theta-\tfrac12)^2/2$, the bound is 0 iff $\theta=\tfrac12$, and $\Lambda\le0$ implies RH. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — a zero-free region Re s > θ gives 0 ≤ Λ_T ≤ (θ-½)²/2, the bound is 0 exactly when θ = ½, and Λ_T ≤ 0 implies RH. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-chain-ends-at-rh"]
 theorem chain_ends_at_rh (hDB : DeBruijnStrip) {θ : ℝ} (hθ : 1 / 2 ≤ θ)
     (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) :

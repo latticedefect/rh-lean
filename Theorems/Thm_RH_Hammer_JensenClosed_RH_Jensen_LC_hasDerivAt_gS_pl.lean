@@ -34,7 +34,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- If `pl ds y = 5/2 pl cs y + 2 y (plD cs y - pl cs y)`, then `gS (pl cs)` has derivative `gS (pl ds) u` at `u > -1/4`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}} -/
+/-- If `pl ds y = 5/2 pl cs y + 2 y (plD cs y - pl cs y)`, then `gS (pl cs)` has derivative `gS (pl ds) u` at `u > -1/4`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}}, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-hasderivat-gs-pl"]
 theorem hasDerivAt_gS_pl {cs ds : List ℝ}
     (hq : ∀ y, pl ds y = 5 / 2 * pl cs y + 2 * y * (plD cs y - pl cs y)) {u : ℝ} (hu : -1 / 4 < u) :

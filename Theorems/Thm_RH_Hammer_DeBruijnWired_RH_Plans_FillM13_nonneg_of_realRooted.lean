@@ -17,7 +17,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 
-/-- If `RealRooted t` (every zero of `H t` is real) then `0 <= t`. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — RealRooted t ⇒ t ≥ 0 (from sealed P2M Λ≥0) -/
+/-- If `RealRooted t` (every zero of `H t` is real) then `0 <= t`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — real-rootedness of H t forces t ≥ 0, from the nonnegativity of the de Bruijn–Newman constant Λ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-nonneg-of-realrooted"]
 theorem nonneg_of_realRooted {t : ℝ} (h : RealRooted t) : 0 ≤ t := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_nonneg_of_realRooted.solution
 

@@ -13,7 +13,7 @@ namespace RH.JHCollapse
 section
 
 open RH.Hammer.JensenClosed.RH.Jensen in
-/-- If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $\mathbb Z^4$ line statement `D4Lines` holds. Proof path: RH.DLadder e8/d4/d2 lines (rh_strip_of_e8_lines, e8_lines_of_rh ...; dimension-collapse route, batch B1) — (∀d≥1, Hyperbolic(J^{d,0})) → D4Lines (≡ RH by rh_iff_d4Lines) -/
+/-- If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $\mathbb Z^4$ line statement `D4Lines` holds. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — hyperbolicity of every Jensen polynomial of shift 0 implies D4Lines, which is equivalent to RH by rh_iff_d4Lines. -/
 @[blueprint "thm:rh-jhcollapse-d4lines-of-jensen"]
 theorem d4Lines_of_jensen (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) : RH.DimensionCollapse.D4Lines := by p2m_exact_reverting @P2MW.S_RH_JHCollapse_d4Lines_of_jensen.solution
 

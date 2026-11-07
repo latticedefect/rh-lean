@@ -24,7 +24,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.Thesis.Ramanujan167
 
-/-- `HodgeHyp (pencilForm L167data.m (2 * √2) (L167data.B 2)) (fun _ => 1)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — specialisation of the builder to the sealed level-167 data (sanity: BrandtFacts non-vacuous) -/
+/-- `HodgeHyp (pencilForm L167data.m (2 * √2) (L167data.B 2)) (fun _ => 1)`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — the level builder specialised to the level-167 data. -/
 @[blueprint "thm:rh-estower-l167-pencil-hodge"]
 theorem L167_pencil_hodge :
     RH.WeilCS.HodgeHyp (pencilForm L167data.m (2 * Real.sqrt 2) (L167data.B 2)) (fun _ => 1) := by p2m_exact_reverting @P2MW.S_RH_EsTower_L167_pencil_hodge.solution

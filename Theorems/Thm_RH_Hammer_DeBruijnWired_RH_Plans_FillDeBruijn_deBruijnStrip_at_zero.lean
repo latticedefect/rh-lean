@@ -26,7 +26,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- If every zero of $H_0$ has $|\mathrm{Im}\,z|\le\delta$ then $H_t$ is real-rooted for every $t\ge\delta^2/2$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — UNCONDITIONAL de Bruijn at t₀=0: StripAt 0 δ ⇒ RealRooted t for t ≥ δ²/2 -/
+/-- If every zero of $H_0$ has $|\mathrm{Im}\,z|\le\delta$ then $H_t$ is real-rooted for every $t\ge\delta^2/2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — de Bruijn at t₀ = 0: StripAt 0 δ implies RealRooted t for t ≥ δ²/2. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-debruijnstrip-at-zero"]
 theorem deBruijnStrip_at_zero : ∀ δ : ℝ, 0 ≤ δ → StripAt 0 δ → ∀ t : ℝ, 0 + δ ^ 2 / 2 ≤ t →
     RH.Thesis.Polya.RealRooted t := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_deBruijnStrip_at_zero.solution

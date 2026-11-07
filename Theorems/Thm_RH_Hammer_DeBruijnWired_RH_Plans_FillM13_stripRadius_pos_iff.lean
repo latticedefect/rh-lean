@@ -21,7 +21,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- The strip radius `stripRadius delta t` is positive iff `t < delta^2/2`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 bootstrap along the flow (strip radius) -/
+/-- The strip radius `stripRadius delta t` is positive iff `t < delta^2/2`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — bootstrap of the strip radius along the flow. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-stripradius-pos-iff"]
 theorem stripRadius_pos_iff {δ t : ℝ} : 0 < stripRadius δ t ↔ t < δ ^ 2 / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_stripRadius_pos_iff.solution
 

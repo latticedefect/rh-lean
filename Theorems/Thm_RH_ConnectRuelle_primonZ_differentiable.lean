@@ -25,7 +25,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.Ruelle.PrimonFerromagnet
 
-/-- For positive `p i`, `s ↦ primonZ n J β p s` is entire. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — primonZ entire in s -/
+/-- For positive `p i`, `s ↦ primonZ n J β p s` is entire. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — primonZ is entire in s. -/
 @[blueprint "thm:rh-connectruelle-primonz-differentiable"]
 theorem primonZ_differentiable (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) :
     Differentiable ℂ (fun s => primonZ n J β p s) := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_primonZ_differentiable.solution

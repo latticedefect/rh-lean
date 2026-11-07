@@ -22,7 +22,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- If $z\ne0$ is a zero of $\prod_{i\in F}(1-c_iz+z^2)$ (real $c_i$) then so is $1/\bar z$. Proof path: siteProd route — siteProd self-inversive -/
+/-- If $z\ne0$ is a zero of $\prod_{i\in F}(1-c_iz+z^2)$ (real $c_i$) then so is $1/\bar z$. Proof path: rh_of_siteProd_approximants (locally uniform convergence of squeezed site products to xiLine implies RH) — siteProd is self-inversive. -/
 @[blueprint "thm:rh-connectleeyang-siteprod-si"]
 theorem siteProd_SI {ι : Type*} (F : Finset ι) (c : ι → ℝ) (z : ℂ) (hz0 : z ≠ 0)
     (h : siteProd F c z = 0) : siteProd F c ((starRingEnd ℂ z)⁻¹) = 0 := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_siteProd_SI.solution

@@ -21,7 +21,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- A list polynomial satisfies the polynomial growth bound `|pl cs Y| <= pl (absL cs) 1 * (1+Y)^len` on $Y\ge0$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}} -/
+/-- A list polynomial satisfies the polynomial growth bound `|pl cs Y| <= pl (absL cs) 1 * (1+Y)^len` on $Y\ge0$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}}, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pl-growth"]
 theorem pl_growth (cs : List ℝ) : ∀ Y, 0 ≤ Y → |pl cs Y| ≤ pl (absL cs) 1 * (1 + Y) ^ cs.length := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_pl_growth.solution
 

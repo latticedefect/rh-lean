@@ -16,7 +16,7 @@ namespace RH.Hammer.WidenTwoTail
 section
 open RH.Thesis
 
-/-- For $\tau\ge24$, $K_2(\tau)\ge0.02$. Proof path: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2 — K2(tau) >= 0.02 for tau >= 24: the tail of the n=2 integrand is positive; with sealed archKernel_zero_lt_sharp (k(0)<-5.356, so K2(0)<0, Lean-checked) the whole difficulty is the head [0,24) -/
+/-- For $\tau\ge24$, $K_2(\tau)\ge0.02$. Proof path: riemannHypothesis_of_widen_core (the widening step 0 ≤ weilForm n g for every integer n ≥ 2 with photon-free positivity at level n and every pole-free level-(n+1) window g implies RH) — the case n = 2: K2(τ) ≥ 0.02 for τ ≥ 24, so the tail of the n = 2 integrand is positive. -/
 @[blueprint "thm:rh-hammer-widentwotail-k2-tail"]
 theorem K2_tail {τ : ℝ} (hτ : 24 ≤ τ) : 0.02 ≤ K2 τ := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenTwoTail_K2_tail.solution
 

@@ -29,7 +29,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `t > -1/4`, `deriv Phi t = S 1 t`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — q=-Φ'/(tΦ) monotone once D=tΦΦ''-tΦ'²-ΦΦ'≤0 -/
+/-- For `t > -1/4`, `deriv Phi t = S 1 t`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — monotonicity of q = -Φ'/(tΦ) once D = tΦΦ''-tΦ'²-ΦΦ' ≤ 0, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-deriv-phi-eq-s1"]
 theorem deriv_Phi_eq_S1 {t : ℝ} (ht : -1 / 4 < t) : deriv RH.Thesis.Polya.Phi t = S 1 t := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_deriv_Phi_eq_S1.solution
 

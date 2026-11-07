@@ -21,7 +21,7 @@ namespace RH.Hammer.JensenClosed.RH.Jensen
 section
 open Complex Filter Topology MeasureTheory
 
-/-- For $u\ge0$, $13u/2\le\pi e^{2u}$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — derivative of Φ and Φ'<0 for u≥1/100 (discharges Turán hypotheses) -/
+/-- For $u\ge0$, $13u/2\le\pi e^{2u}$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the derivative of Φ and Φ' < 0 for u ≥ 1/100, supplying the Turán hypotheses for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lin-le-pi-exp"]
 theorem lin_le_pi_exp {u : ℝ} (hu : 0 ≤ u) : 13 * u / 2 ≤ Real.pi * Real.exp (2 * u) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_lin_le_pi_exp.solution
 

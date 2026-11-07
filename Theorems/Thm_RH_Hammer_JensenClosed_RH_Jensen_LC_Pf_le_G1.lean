@@ -23,7 +23,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `y >= 4`, `Pf y <= (y - pi)((-b1f y)^2 - (2y-3) a2f y) + (y + pi)((2y-3)(-b1f y))`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- For `y >= 4`, `Pf y <= (y - pi)((-b1f y)^2 - (2y-3) a2f y) + (y + pi)((2y-3)(-b1f y))`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pf-le-g1"]
 theorem Pf_le_G1 {y : ℝ} (hy : 4 ≤ y) :
     Pf y ≤ (y - Real.pi) * ((-b1f y) ^ 2 - (2 * y - 3) * a2f y) + (y + Real.pi) * ((2 * y - 3) * -b1f y) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_Pf_le_G1.solution

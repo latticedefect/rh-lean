@@ -25,7 +25,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $u>-1/4$ and a polynomially bounded $q$, $|gT\,q\,u\,n|\le M\,e^{-n/2}$ for an explicit $M$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}} -/
+/-- For $u>-1/4$ and a polynomially bounded $q$, $|gT\,q\,u\,n|\le M\,e^{-n/2}$ for an explicit $M$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}}, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-abs-gt-le"]
 theorem abs_gT_le {q : ℝ → ℝ} {A : ℝ} {N : ℕ} (hA : 0 ≤ A) (hq : ∀ Y, 0 ≤ Y → |q Y| ≤ A * (1 + Y) ^ N)
     {u : ℝ} (hu : -1 / 4 < u) (n : ℕ) :

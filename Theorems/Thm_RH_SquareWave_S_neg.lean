@@ -16,7 +16,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- The partial sum `S N` is odd: `S N (-φ) = - S N φ`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — S odd -/
+/-- The partial sum `S N` is odd: `S N (-φ) = - S N φ`. -/
 @[blueprint "thm:rh-squarewave-s-neg"]
 lemma S_neg (N : ℕ) (φ : ℝ) : S N (-φ) = - S N φ := by p2m_exact_reverting @P2MW.S_RH_SquareWave_S_neg.solution
 

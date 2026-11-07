@@ -33,7 +33,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `jensenPoly 2 n` evaluates at `z` to `γ n + 2 γ(n+1) z + γ(n+2) z^2`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — defines Jensen poly/Hyperbolic; degree-2 hyperbolic ⇔ Turán inequality -/
+/-- `jensenPoly 2 n` evaluates at `z` to `γ n + 2 γ(n+1) z + γ(n+2) z^2`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the Jensen polynomial and hyperbolicity; the degree-2 Jensen polynomial is hyperbolic exactly when the Turán inequality holds. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-aeval-jensenpoly-two"]
 theorem aeval_jensenPoly_two (n : ℕ) (z : ℂ) :
     Polynomial.aeval z (jensenPoly 2 n) =

@@ -20,7 +20,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $\lambda\ge1$, $y\ge0$: $\mathrm{pl}|cs|(\lambda y)\le\lambda^{\mathrm{len}}\mathrm{pl}|cs|(y)$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Horner-list polynomial calculus for the certified log-concavity proof -/
+/-- For $\lambda\ge1$, $y\ge0$: $\mathrm{pl}|cs|(\lambda y)\le\lambda^{\mathrm{len}}\mathrm{pl}|cs|(y)$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Horner-list polynomial calculus for the certified log-concavity of Φ, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pl-absl-scale"]
 theorem pl_absL_scale (cs : List ℝ) {l y : ℝ} (hl : 1 ≤ l) (hy : 0 ≤ y) :
     pl (absL cs) (l * y) ≤ l ^ cs.length * pl (absL cs) y := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_pl_absL_scale.solution

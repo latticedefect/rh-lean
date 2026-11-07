@@ -27,7 +27,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- A zero-free half-plane `Re s > theta` (`theta >= 1/2`) gives, for every `t >= 0`, `StripAt t (sqrt ((theta - 1/2)^2 - 2t))`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — strip contraction along the flow from a zero-free half-plane -/
+/-- A zero-free half-plane `Re s > theta` (`theta >= 1/2`) gives, for every `t >= 0`, `StripAt t (sqrt ((theta - 1/2)^2 - 2t))`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — strip contraction along the flow from a zero-free half-plane. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-stripat-of-zero-free"]
 theorem stripAt_of_zero_free {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0)
     {t : ℝ} (ht : 0 ≤ t) : StripAt t (Real.sqrt ((θ - 1 / 2) ^ 2 - 2 * t)) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_stripAt_of_zero_free.solution

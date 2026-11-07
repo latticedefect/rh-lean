@@ -28,7 +28,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- `pencilForm m b B v w = (m ⬝ᵥ v) * (m ⬝ᵥ w) - b ^ 2 * ∑ i, m i * v i * w i + ∑ i, m i * (B *ᵥ v) i * (B *ᵥ w) i`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound -/
+/-- `pencilForm m b B v w = (m ⬝ᵥ v) * (m ⬝ᵥ w) - b ^ 2 * ∑ i, m i * v i * w i + ∑ i, m i * (B *ᵥ v) i * (B *ᵥ w) i`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form from the Ramanujan bound. -/
 @[blueprint "thm:rh-estower-pencilform-apply"]
 theorem pencilForm_apply (m : ι → ℝ) (b : ℝ) (B : Matrix ι ι ℝ) (v w : ι → ℝ) :
     pencilForm m b B v w = (m ⬝ᵥ v) * (m ⬝ᵥ w) - b ^ 2 * ∑ i, m i * v i * w i

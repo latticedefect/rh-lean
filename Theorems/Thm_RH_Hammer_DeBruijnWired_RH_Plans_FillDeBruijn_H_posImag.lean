@@ -23,7 +23,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- `PosOnImagAxis (H t)` for every `t`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 7 general t₀ reduced to HadamardStripApprox -/
+/-- `PosOnImagAxis (H t)` for every `t`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — general t₀ reduced to the Hadamard strip approximation. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-h-posimag"]
 theorem H_posImag (t : ℝ) : PosOnImagAxis (RH.Thesis.Polya.H t) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_H_posImag.solution
 

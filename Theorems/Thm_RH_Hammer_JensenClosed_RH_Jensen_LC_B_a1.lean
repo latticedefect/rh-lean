@@ -22,7 +22,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- `(17/200) * S 2 (17/200) - S 1 (17/200)` is at most an explicit product of `Kf` bound and constant. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — numeric certificates for Φ^(k) at grid points; Φ^(6)≤0 on [0,4/25] -/
+/-- `(17/200) * S 2 (17/200) - S 1 (17/200)` is at most an explicit product of `Kf` bound and constant. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — numeric bounds for Φ^(k) at grid points, giving Φ^(6) ≤ 0 on [0,4/25], in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-b-a1"]
 theorem B_a1 : (17 / 200 : ℝ) * S 2 (17 / 200 : ℝ) - S 1 (17 / 200 : ℝ) ≤ (58629466263 / 625000000000 : ℝ) * (423296090717 / 500000000000 : ℝ) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_B_a1.solution
 

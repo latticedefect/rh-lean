@@ -25,7 +25,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `jensenApprox (k+1)` converges to `xiLine` locally uniformly as `k → ∞`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — J^{d,0}(-z²/d) → Ξ locally uniformly (feeds Vendor rh_of_realRooted_approximants) -/
+/-- `jensenApprox (k+1)` converges to `xiLine` locally uniformly as `k → ∞`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the Jensen approximants J^{d,0}(-z²/d) converge locally uniformly to Ξ. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-tendstolocallyuniformly-jensenapprox"]
 theorem tendstoLocallyUniformly_jensenApprox :
     TendstoLocallyUniformly (fun k : ℕ => jensenApprox (k + 1)) xiLine atTop := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_tendstoLocallyUniformly_jensenApprox.solution

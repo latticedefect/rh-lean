@@ -57,7 +57,7 @@ open Filter Topology
 open RH.CMStrip RH.CMStrip.StripLevel
 variable {Tg : StripTarget}
 
-/-- For a StripLevel L and entire test functions Phi, Psi, with Lam nonzero on the horizontal edges and the left line Re s = 2 - X, QX L X b T Phi Psi equals (2 pi i)^-1 times a combination of the two horizontal edge integrals hEdge, the right vertical integral involving L.q, logDeriv Gamma and the von Mangoldt L-series, and the left vertical integral involving logDeriv of the completed theta function. Proof path: CMStrip route (no door; CMStrip.* unused by any route) — Q^(X) as edges via sealed StripLevel.Qlevel_edges (statement is the sealed Qlevel_edges rephrased at a=2-X) -/
+/-- For a StripLevel L and entire test functions Phi, Psi, with Lam nonzero on the horizontal edges and the left line Re s = 2 - X, QX L X b T Phi Psi equals (2 pi i)^-1 times a combination of the two horizontal edge integrals hEdge, the right vertical integral involving L.q, logDeriv Gamma and the von Mangoldt L-series, and the left vertical integral involving logDeriv of the completed theta function. -/
 @[blueprint "thm:rh-doorcascade-qx-prime-side"]
 theorem QX_prime_side (L : StripLevel Tg) {X b T : ℝ} (hab : 2 - X ≤ b) (hb : 9 / 2 < b) (hT : 0 ≤ T)
     (hhor : ∀ s : ℂ, 2 - X ≤ s.re → s.re ≤ b → |s.im| = T → L.Lam s ≠ 0)

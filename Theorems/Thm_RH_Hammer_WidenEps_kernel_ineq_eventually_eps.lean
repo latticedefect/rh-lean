@@ -17,7 +17,7 @@ namespace RH.Hammer.WidenEps
 section
 open RH.Thesis RH.Thesis.GoldenNotEventually
 
-/-- For `λ ≥ 1` and `0 < ε ≤ 1` there is `τ₁` such that for all `τ ≥ τ₁`, `(1 - ε) * (archKernel τ - 2 * primeCos 1 x τ) ≤ archKernel (τ / λ) - 2 * primeCos λ y τ`. Proof path: widen_core dilation route (obstruction analysis) — the no-go is an eps=0 knife edge: for eps>0 the stretched kernel eventually dominates (1-eps)*original at large tau -/
+/-- For `λ ≥ 1` and `0 < ε ≤ 1` there is `τ₁` such that for all `τ ≥ τ₁`, `(1 - ε) * (archKernel τ - 2 * primeCos 1 x τ) ≤ archKernel (τ / λ) - 2 * primeCos λ y τ`. -/
 @[blueprint "thm:rh-hammer-wideneps-kernel-ineq-eventually-eps"]
 theorem kernel_ineq_eventually_eps {lam x y ε : ℝ} (hl : 1 ≤ lam) (hε : 0 < ε) (hε1 : ε ≤ 1) :
     ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ →

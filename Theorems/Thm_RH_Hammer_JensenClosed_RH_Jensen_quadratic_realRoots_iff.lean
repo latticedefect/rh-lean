@@ -20,7 +20,7 @@ namespace RH.Hammer.JensenClosed.RH.Jensen
 section
 open Complex Filter Topology MeasureTheory
 
-/-- For $a>0$ the real quadratic $c+2\beta z+az^2$ has only real zeros iff $ac\le\beta^2$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — real quadratic has only real roots ⇔ ac ≤ β² -/
+/-- For $a>0$ the real quadratic $c+2\beta z+az^2$ has only real zeros iff $ac\le\beta^2$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — a real quadratic has only real roots exactly when ac ≤ β². -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-quadratic-realroots-iff"]
 theorem quadratic_realRoots_iff {a β c : ℝ} (ha : 0 < a) :
     (∀ z : ℂ, (c : ℂ) + 2 * β * z + a * z ^ 2 = 0 → z.im = 0) ↔ a * c ≤ β ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_quadratic_realRoots_iff.solution

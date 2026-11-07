@@ -18,7 +18,7 @@ open Filter Topology
 open RH.Thesis RH.WeilCS
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- RiemannHypothesis implies CurveTowerLimit: photon-free positivity gives weilForm x g >= 0, so the constant sequence weilForm x g consists of Hodge negatives (isHodgeNeg_of_nonneg) and converges to itself. Proof path: NEW ROUTE converse — RH -> CurveTowerLimit: the curve-tower statement is exactly RH -/
+/-- RiemannHypothesis implies CurveTowerLimit: photon-free positivity gives weilForm x g >= 0, so the constant sequence weilForm x g consists of Hodge negatives (isHodgeNeg_of_nonneg) and converges to itself. Proof path: rh_of_curveTowerLimit (CurveTowerLimit implies RH) — the converse implication: RH gives the curve-tower limit statement, so the two are equivalent. -/
 @[blueprint "thm:rh-doorcascade-curvetowerlimit-of-rh"]
 theorem curveTowerLimit_of_rh (h : _root_.RiemannHypothesis) : CurveTowerLimit := by p2m_exact_reverting @P2MW.S_RH_DoorCascade_curveTowerLimit_of_rh.solution
 

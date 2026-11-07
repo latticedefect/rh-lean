@@ -20,7 +20,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -Cb^n$, then every zero has real part at least 1/2. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — abstract: λ_n ≥ -C_b b^n ∀b>1 ⇒ all Re ρ ≥ ½ -/
+/-- If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -Cb^n$, then every zero has real part at least 1/2. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — a lower bound λ_n ≥ -C_b b^n for every b > 1 implies Re ρ ≥ ½ for all zeros ρ. -/
 @[blueprint "thm:rh-doordebruijn-li-re-ge-half-of-subexp-lower"]
 theorem re_ge_half_of_subexp_lower {ι : Type*} (D : ZeroData ι)
     (hC : ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ D.lam n) :

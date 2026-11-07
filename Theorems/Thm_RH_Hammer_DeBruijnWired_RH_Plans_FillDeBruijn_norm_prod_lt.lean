@@ -28,7 +28,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- For a conjugation-closed nonempty multiset of roots with $(\mathrm{Im}\,r)^2<Y^2+a^2$, the product of distances from $z-ia$ is strictly less than from $z+ia$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 3 where it ends: RealRooted 0 ↔ RH, Λ_T ≤ 0 ⇒ RH -/
+/-- For a conjugation-closed nonempty multiset of roots with $(\mathrm{Im}\,r)^2<Y^2+a^2$, the product of distances from $z-ia$ is strictly less than from $z+ia$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the endpoint of the flow chain: RealRooted 0 is equivalent to RH, and Λ_T ≤ 0 implies RH. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-norm-prod-lt"]
 theorem norm_prod_lt (S : Multiset ℂ) (hS : S.map (starRingEnd ℂ) = S) (hne : S ≠ 0)
     (a : ℝ) (ha : 0 < a) (z : ℂ) (hY : 0 < z.im)

@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 131` holds, obtained from `c131.bundle` with `good131`, `r131` and `ram131`: certificate data passing `Good 131` and an LDLᵀ certificate, `n = ssCount 131`, and a `CascadeLevel` of level `131`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 131: a CascadeLevel at q=131 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 131` holds, obtained from `c131.bundle` with `good131`, `r131` and `ram131`: certificate data passing `Good 131` and an LDLᵀ certificate, `n = ssCount 131`, and a `CascadeLevel` of level `131`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the level-131 cascade level, with its Hodge hypothesis and dimension equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-b131"]
 theorem b131 : LevelBundle 131 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b131.solution
 

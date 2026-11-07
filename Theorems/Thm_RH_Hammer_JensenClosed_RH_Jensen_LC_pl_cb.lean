@@ -19,7 +19,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- `pl (cb a) y = a * pl (cs 2) y - pl (cs 1) y`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- `pl (cb a) y = a * pl (cs 2) y - pl (cs 1) y`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pl-cb"]
 theorem pl_cb (a y : ℝ) : pl (cb a) y = a * pl (cs 2) y - pl (cs 1) y := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_pl_cb.solution
 

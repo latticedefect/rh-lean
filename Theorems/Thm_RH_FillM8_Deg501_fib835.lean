@@ -19,7 +19,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For every `j : Fin 15`, the sum of `c835.mass c` over those `c` with `deg835 c = j` equals `6 * c167.mass j`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — fibre masses 6*m167 -/
+/-- For every `j : Fin 15`, the sum of `c835.mass c` over those `c` with `deg835 c = j` equals `6 * c167.mass j`; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the fibre masses over level 167 are 6 times the level-167 masses. -/
 @[blueprint "thm:rh-fillm8-deg501-fib835"]
 theorem fib835 : ∀ j : Fin 15, ∑ c ∈ Finset.univ.filter (fun c => deg835 c = j), c835.mass c = 6 * c167.mass j := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_fib835.solution
 

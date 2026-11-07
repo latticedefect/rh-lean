@@ -17,7 +17,7 @@ namespace RH.Hammer.GaussBoundary
 section
 open Real MeasureTheory
 
-/-- The Gaussian moments satisfy the Turan inequality $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ with equality. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic rungs d=2,3 (boundary example; not an input) — Gaussian gives equality in the d=2 Turán inequality (2n+1)b_n b_{n+2}=(2n+3)b_{n+1}² -/
+/-- The Gaussian moments satisfy the Turan inequality $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ with equality. -/
 @[blueprint "thm:rh-hammer-gaussboundary-gauss-turan-exact"]
 theorem gauss_turan_exact (n : ℕ) :
     (2 * (n : ℝ) + 1) * bG n * bG (n + 2) = (2 * n + 3) * bG (n + 1) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_GaussBoundary_gauss_turan_exact.solution

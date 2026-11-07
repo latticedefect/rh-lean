@@ -23,7 +23,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open RH.Thesis.Polya
 
-/-- A zero-free half-plane $\mathrm{Re}\,s>\theta$ gives $\Lambda\le(\theta-\tfrac12)^2/2$ with no further hypothesis. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — WIRING: Λ_T ≤ (θ-½)²/2 from zero-free Re s>θ, unconditional -/
+/-- A zero-free half-plane $\mathrm{Re}\,s>\theta$ gives $\Lambda\le(\theta-\tfrac12)^2/2$ with no further hypothesis. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — Λ_T ≤ (θ-½)²/2 from a zero-free region Re s > θ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-lambdat-le-of-zero-free-filled"]
 theorem lambdaT_le_of_zero_free_filled {θ : ℝ} (hθ : 1 / 2 ≤ θ)
     (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : LambdaT ≤ (θ - 1 / 2) ^ 2 / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_lambdaT_le_of_zero_free_filled.solution

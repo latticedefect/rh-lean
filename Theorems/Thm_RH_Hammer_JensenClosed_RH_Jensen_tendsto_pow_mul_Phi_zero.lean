@@ -23,7 +23,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For every `k`, `t^(k+1) * Phi t` tends to 0 as `t → 0+`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — conditional d=2 Jensen hyperbolicity from PhiLogConcave -/
+/-- For every `k`, `t^(k+1) * Phi t` tends to 0 as `t → 0+`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — degree-2 Jensen hyperbolicity from log-concavity of Φ(√s). -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-tendsto-pow-mul-phi-zero"]
 theorem tendsto_pow_mul_Phi_zero (k : ℕ) :
     Tendsto (fun t => t ^ (k + 1) * Phi t) (𝓝[>] 0) (𝓝 0) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_tendsto_pow_mul_Phi_zero.solution

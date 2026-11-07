@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- If each fibre of `a` has `m3`-mass `ψ * m1 j`, then `∑ c, m3 c * G (a c) = ψ * ∑ j, m1 j * G j`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — sum of pullback -/
+/-- If each fibre of `a` has `m3`-mass `ψ * m1 j`, then `∑ c, m3 c * G (a c) = ψ * ∑ j, m1 j * G j`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the sum of entries of a pullback. -/
 @[blueprint "thm:rh-fillm8-deg501-sum-pull"]
 theorem sum_pull {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} (ψ : ℝ)
     (hfib : ∀ j, ∑ c ∈ Finset.univ.filter (fun c => a c = j), m3 c = ψ * m1 j) (G : ι → ℝ) :

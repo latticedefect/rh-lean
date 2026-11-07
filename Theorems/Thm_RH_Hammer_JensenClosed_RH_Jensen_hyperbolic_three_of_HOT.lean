@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- The degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality in $\gamma$ holds. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — d=3 rung: Hyperbolic(J^{3,n}) from the HOT (discriminant) inequality on γ -/
+/-- The degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality in $\gamma$ holds. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — hyperbolicity of the degree-3 Jensen polynomials from the discriminant inequality on γ. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-hyperbolic-three-of-hot"]
 theorem hyperbolic_three_of_HOT (n : ℕ)
     (h : (γ (n + 1) * γ (n + 2) - γ n * γ (n + 3)) ^ 2

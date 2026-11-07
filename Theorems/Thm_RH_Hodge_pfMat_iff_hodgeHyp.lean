@@ -23,7 +23,7 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 open RH.ConnectWeil
 
-/-- Given gram x phi *ᵥ x0 = poleVec phi, PFMat x phi holds iff HodgeHyp (negForm (gram x phi)) x0. Proof path: door RH.ConnectWeil.riemannHypothesis_of_matrices — sealed PFMat (photon-free Weil Gram matrix) = Hodge hypothesis -/
+/-- Given gram x phi *ᵥ x0 = poleVec phi, PFMat x phi holds iff HodgeHyp (negForm (gram x phi)) x0. Proof path: riemannHypothesis_of_matrices (photon-free positivity of the Weil Gram matrix on windows, for every n ≥ 2, implies RH) — photon-free positivity of the Weil Gram matrix is equivalent to the Hodge hypothesis. -/
 @[blueprint "thm:rh-hodge-pfmat-iff-hodgehyp"]
 theorem pfMat_iff_hodgeHyp {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ℝ) (φ : ι → ℝ → ℝ) (x₀ : ι → ℝ)
     (hx : gram x φ *ᵥ x₀ = poleVec φ) :

@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- If a real symmetric matrix $A$ has $As=\mu s$ and every eigenvalue with an eigenvector orthogonal to $s$ has absolute value at most $b$, then for $z\perp s$ we get $\|Az\|^2\le b^2\|z\|^2$ and $|z\cdot Az|\le b\|z\|^2$. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- If a real symmetric matrix $A$ has $As=\mu s$ and every eigenvalue with an eigenvector orthogonal to $s$ has absolute value at most $b$, then for $z\perp s$ we get $\|Az\|^2\le b^2\|z\|^2$ and $|z\cdot Az|\le b\|z\|^2$. -/
 @[blueprint "thm:rh-estower-cusp-bound"]
 theorem cusp_bound (A : Matrix ι ι ℝ) (hA : Aᵀ = A) (s : ι → ℝ) (μ : ℝ) (hs : A *ᵥ s = μ • s) (b : ℝ)
     (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → s ⬝ᵥ v = 0 → A *ᵥ v = ν • v → abs ν ≤ b)

@@ -18,7 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.Ruelle.NSpinFull
 
-/-- For $\beta>0$, $J\ge0$ symmetric and all $\|z_i\|>1$, the Ising partition function $Z_{J,\beta}(z)\neq0$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — Lee-Yang outside the polydisc -/
+/-- For $\beta>0$, $J\ge0$ symmetric and all $\|z_i\|>1$, the Ising partition function $Z_{J,\beta}(z)\neq0$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) and rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — Lee-Yang outside the polydisc: the Ising partition function is nonzero when the norm exceeds 1. -/
 @[blueprint "thm:rh-connectruelle-isingz-ne-zero-of-norm-gt-one"]
 theorem isingZ_ne_zero_of_norm_gt_one (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
     (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)

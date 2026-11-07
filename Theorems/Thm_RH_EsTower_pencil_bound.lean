@@ -26,7 +26,7 @@ variable (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ
 variable (hrow : ∀ i, ∑ j, B i j = μ) (hsa : ∀ i j, m i * B i j = m j * B j i)
 
 include hm hrow hsa in
-/-- For positive masses `m`, `B` with row sums `μ` and `m i * B i j = m j * B j i`, if every eigenvalue of `B` with an eigenvector `v` satisfying `m ⬝ᵥ v = 0` has `|ν| ≤ b`, then `∑ i, m i * (B *ᵥ v) i ^ 2 ≤ b ^ 2 * ∑ i, m i * v i ^ 2` for every `v` with `m ⬝ᵥ v = 0`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound -/
+/-- For positive masses `m`, `B` with row sums `μ` and `m i * B i j = m j * B j i`, if every eigenvalue of `B` with an eigenvector `v` satisfying `m ⬝ᵥ v = 0` has `|ν| ≤ b`, then `∑ i, m i * (B *ᵥ v) i ^ 2 ≤ b ^ 2 * ∑ i, m i * v i ^ 2` for every `v` with `m ⬝ᵥ v = 0`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form from the Ramanujan bound. -/
 @[blueprint "thm:rh-estower-pencil-bound"]
 theorem pencil_bound (b : ℝ)
     (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B *ᵥ v = ν • v → abs ν ≤ b)

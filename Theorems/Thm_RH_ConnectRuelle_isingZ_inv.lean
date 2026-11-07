@@ -20,7 +20,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.Ruelle.NSpinFull
 
-/-- For symmetric `J` and all `z i ≠ 0`, `isingZ n J β z = (Π z i) * isingZ n J β (fun i => (z i)⁻¹)`. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — inversion identity Z(z)=prod z * Z(1/z) -/
+/-- For symmetric `J` and all `z i ≠ 0`, `isingZ n J β z = (Π z i) * isingZ n J β (fun i => (z i)⁻¹)`. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) and rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — inversion identity Z(z) = (product of the z_i) · Z(1/z) for the Ising partition function. -/
 @[blueprint "thm:rh-connectruelle-isingz-inv"]
 theorem isingZ_inv (n : ℕ) (J : Fin n → Fin n → ℝ) (hJsymm : ∀ i j, J i j = J j i) (β : ℝ)
     (z : Fin n → ℂ) (hz : ∀ i, z i ≠ 0) :

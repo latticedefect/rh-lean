@@ -18,7 +18,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- `LambdaT`, the infimum of `{t | RealRooted t}`, is nonnegative. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — Λ_T ≥ 0 (from sealed P2M debruijn_newman_constant_nonneg) -/
+/-- `LambdaT`, the infimum of `{t | RealRooted t}`, is nonnegative. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — Λ_T ≥ 0, from the nonnegativity of the de Bruijn–Newman constant Λ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-lambdat-nonneg"]
 theorem lambdaT_nonneg : 0 ≤ LambdaT := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_lambdaT_nonneg.solution
 

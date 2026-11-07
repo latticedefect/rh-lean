@@ -20,7 +20,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis MeasureTheory
 
-/-- `cosTransform_smul` states `cosTransform (c • f) τ = c * cosTransform f τ`. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform (c.f)=c cosTransform f -/
+/-- `cosTransform_smul` states `cosTransform (c • f) τ = c * cosTransform f τ`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — the cosine transform satisfies cosTransform (c·f) = c · cosTransform f. -/
 @[blueprint "thm:rh-naturalofmeasure-costransform-smul"]
 lemma cosTransform_smul (c : ℝ) (f : ℝ → ℝ) (τ : ℝ) : cosTransform (c • f) τ = c * cosTransform f τ := by p2m_exact_reverting @P2MW.S_RH_NaturalOfMeasure_cosTransform_smul.solution
 

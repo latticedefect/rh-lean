@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 109` holds, obtained from `c109.bundle` with `good109`, `r109` and `ram109`: certificate data passing `Good 109` and an LDLᵀ certificate, `n = ssCount 109`, and a `CascadeLevel` of level `109`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 109: a CascadeLevel at q=109 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 109` holds, obtained from `c109.bundle` with `good109`, `r109` and `ram109`: certificate data passing `Good 109` and an LDLᵀ certificate, `n = ssCount 109`, and a `CascadeLevel` of level `109`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the level-109 cascade level, with its Hodge hypothesis and dimension equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-b109"]
 theorem b109 : LevelBundle 109 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b109.solution
 

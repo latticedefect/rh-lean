@@ -20,7 +20,7 @@ open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 open RH.Thesis MeasureTheory
 
-/-- `wt_nonneg` states `0 ≤ wt u` for every zero `u`. Proof path: RH.NaturalHodge.rh_of_natural — weights of boundary measure >=0 -/
+/-- `wt_nonneg` states `0 ≤ wt u` for every zero `u`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — the weights of the boundary measure are nonnegative. -/
 @[blueprint "thm:rh-wire-wt-nonneg"]
 lemma wt_nonneg (u : XiZeros) : 0 ≤ wt u := by p2m_exact_reverting @P2MW.S_RH_Wire_wt_nonneg.solution
 

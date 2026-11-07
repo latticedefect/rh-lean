@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- Under fibre-Hecke and mass-self-adjointness hypotheses, the pullback commutes with the transposed Hecke matrices. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — T=B^T commutes with pullback -/
+/-- Under fibre-Hecke and mass-self-adjointness hypotheses, the pullback commutes with the transposed Hecke matrices. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the Hecke operator T = B^T commutes with pullback. -/
 @[blueprint "thm:rh-fillm8-deg501-pull-hecke"]
 theorem pull_hecke {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {B1 : Matrix ι ι ℝ} {B3 : Matrix κ κ ℝ}
     (hm1 : ∀ j, m1 j ≠ 0) (hm3 : ∀ c, m3 c ≠ 0)

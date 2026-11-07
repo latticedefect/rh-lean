@@ -17,7 +17,7 @@ import Mathlib.Topology.Defs.Filter
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- `CollapseRung 2` (all zeros have real part at most 1/2) implies the Riemann Hypothesis. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [collapse ladder] CollapseRung 2 (all zeros Re<=1/2) => RH; restates RH via Lagarias -/
+/-- `CollapseRung 2` (all zeros have real part at most 1/2) implies the Riemann Hypothesis. Proof path: riemann_hypothesis_of_zeta_ne_zero (no zero of ζ with real part above 1/2 implies RH) — CollapseRung 2 (all zeros have Re ≤ 1/2) implies RH, via the criterion on Re ξ'/ξ. -/
 @[blueprint "thm:riemannhypothesis-of-collapserung-two"]
 theorem riemannHypothesis_of_collapseRung_two (h : CollapseRung 2) : _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_riemannHypothesis_of_collapseRung_two.solution
 

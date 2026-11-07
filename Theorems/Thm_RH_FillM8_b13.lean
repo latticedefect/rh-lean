@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 13` holds, obtained from `c13.bundle` with `good13`, `r13` and `ram13`: certificate data passing `Good 13` and an LDLᵀ certificate, `n = ssCount 13`, and a `CascadeLevel` of level `13`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 13: a CascadeLevel at q=13 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 13` holds, obtained from `c13.bundle` with `good13`, `r13` and `ram13`: certificate data passing `Good 13` and an LDLᵀ certificate, `n = ssCount 13`, and a `CascadeLevel` of level `13`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — LevelBundle 13: a cascade level at q = 13 with the Hodge hypothesis and dimension ssCount. -/
 @[blueprint "thm:rh-fillm8-b13"]
 theorem b13 : LevelBundle 13 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b13.solution
 

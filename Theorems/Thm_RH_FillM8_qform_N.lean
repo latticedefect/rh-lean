@@ -24,7 +24,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- On an eigenvector orthogonal to the mass vector, the form s·M(8 − B²) + m mᵀ evaluates to s(8 − λ²)Σ mᵢvᵢ². Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — on a photon-free eigenvector N-form = s(8-lam^2) sum m v^2 -/
+/-- On an eigenvector orthogonal to the mass vector, the form s·M(8 − B²) + m mᵀ evaluates to s(8 − λ²)Σ mᵢvᵢ². Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — on a photon-free eigenvector the N-form equals s(8 − λ²)·Σ m v². -/
 @[blueprint "thm:rh-fillm8-qform-n"]
 theorem qform_N (s : ℝ) (m : n → ℝ) (B : Matrix n n ℝ) (lam : ℝ) (v : n → ℝ) (hv : B *ᵥ v = lam • v)
     (hperp : m ⬝ᵥ v = 0) :

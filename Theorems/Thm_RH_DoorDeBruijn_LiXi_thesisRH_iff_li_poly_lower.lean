@@ -20,7 +20,7 @@ section
 open Complex Finset Filter Topology
 open RH.Thesis RH.Thesis.Xi
 
-/-- `RH.Thesis.RiemannHypothesis` holds iff there are `C` and `K` with `-C * (n+1)^K <= liCoeff n` for all `n`. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — EQUIVALENCE: RH.Thesis.RiemannHypothesis ↔ ∃C K, ∀n, -C(n+1)^K ≤ λ_n -/
+/-- `RH.Thesis.RiemannHypothesis` holds iff there are `C` and `K` with `-C * (n+1)^K <= liCoeff n` for all `n`. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the equivalence of RH.Thesis.RiemannHypothesis with ∃ C K, ∀ n, -C(n+1)^K ≤ λ_n. -/
 @[blueprint "thm:rh-doordebruijn-lixi-thesisrh-iff-li-poly-lower"]
 theorem thesisRH_iff_li_poly_lower :
     RH.Thesis.RiemannHypothesis ↔ ∃ (C : ℝ) (K : ℕ), ∀ n : ℕ, -C * ((n : ℝ) + 1) ^ K ≤ liCoeff n := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_LiXi_thesisRH_iff_li_poly_lower.solution

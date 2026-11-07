@@ -17,7 +17,7 @@ import Mathlib.Topology.Defs.Filter
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- If `RungDefinite D'` holds for every D' in (2, 4], then the Riemann Hypothesis holds. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [fold rungs] every rung D in (2,4] definite (RungDefinite D: zeta(w)zeta(w-D/2+1)!=0 on Re w=D/4) => RH via Lagarias -/
+/-- If `RungDefinite D'` holds for every D' in (2, 4], then the Riemann Hypothesis holds. Proof path: riemann_hypothesis_of_zeta_ne_zero (no zero of ζ with real part above 1/2 implies RH) — if every rung D in (2,4] is definite (ζ(w)ζ(w-D/2+1) ≠ 0 on Re w = D/4) then RH, via the criterion on Re ξ'/ξ. -/
 @[blueprint "thm:riemannhypothesis-of-all-rungs"]
 theorem riemannHypothesis_of_all_rungs (hD : ∀ D' : ℝ, 2 < D' → D' ≤ 4 → RungDefinite D') :
     _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_riemannHypothesis_of_all_rungs.solution

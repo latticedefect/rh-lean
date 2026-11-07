@@ -24,7 +24,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- If `c i ^ 2 ≤ 4` for all `i ∈ F` and `‖z‖ < 1`, then `siteProd F c z ≠ 0`. Proof path: siteProd route (uses sealed RH.LeeYangPrimes.prod_sites) — siteProd is Lee-Yang on the open disc -/
+/-- If `c i ^ 2 ≤ 4` for all `i ∈ F` and `‖z‖ < 1`, then `siteProd F c z ≠ 0`. Proof path: rh_of_siteProd_approximants (locally uniform convergence of squeezed site products to xiLine implies RH) — siteProd is Lee-Yang, nonvanishing on the unit disc |z| < 1. -/
 @[blueprint "thm:rh-connectleeyang-siteprod-ly"]
 theorem siteProd_LY {ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ) (hc : ∀ i ∈ F, c i ^ 2 ≤ 4)
     (z : ℂ) (hz : ‖z‖ < 1) : siteProd F c z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_siteProd_LY.solution

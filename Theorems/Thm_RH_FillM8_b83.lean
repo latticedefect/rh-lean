@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 83` holds, obtained from `c83.bundle` with `good83`, `r83` and `ram83`: certificate data passing `Good 83` and an LDLᵀ certificate, `n = ssCount 83`, and a `CascadeLevel` of level `83`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 83: a CascadeLevel at q=83 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 83` holds, obtained from `c83.bundle` with `good83`, `r83` and `ram83`: certificate data passing `Good 83` and an LDLᵀ certificate, `n = ssCount 83`, and a `CascadeLevel` of level `83`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the level-83 cascade level, with its Hodge hypothesis and dimension equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-b83"]
 theorem b83 : LevelBundle 83 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b83.solution
 

@@ -31,7 +31,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- For $F$ with a `StripApprox` of width $\delta$ and positive on the imaginary axis, $N$ cosine steps leave no zero in a connected open region where $\max(\delta^2-Na^2,0)<(\mathrm{Im}\,w)^2$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 7 general t₀ reduced to HadamardStripApprox -/
+/-- For $F$ with a `StripApprox` of width $\delta$ and positive on the imaginary axis, $N$ cosine steps leave no zero in a connected open region where $\max(\delta^2-Na^2,0)<(\mathrm{Im}\,w)^2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — general t₀ reduced to the Hadamard strip approximation. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-stage1-gen"]
 theorem stage1_gen {F : ℂ → ℂ} {δ : ℝ} (hδ : 0 ≤ δ) (hA : StripApprox F δ) (hpos : PosOnImagAxis F)
     {a : ℝ} (ha : 0 < a) (N : ℕ) {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)

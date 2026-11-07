@@ -22,7 +22,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $t\ge4/25$, given $\Phi>0$ and $\Phi'<0$ there, `Dfun t <= 0`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- For $t\ge4/25$, given $\Phi>0$ and $\Phi'<0$ there, `Dfun t <= 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-d-nonpos-large"]
 theorem D_nonpos_large {t : ℝ} (ht : 4 / 25 ≤ t) (h0 : 0 < S 0 t) (h1 : S 1 t < 0) : Dfun t ≤ 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_D_nonpos_large.solution
 

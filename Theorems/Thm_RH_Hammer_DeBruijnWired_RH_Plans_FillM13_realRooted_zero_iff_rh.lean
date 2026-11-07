@@ -18,7 +18,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 
-/-- `RealRooted 0` (every zero of `H 0` is real) holds iff Mathlib's `RiemannHypothesis` holds. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent); also an RH-concluding/↔ statement not in ROUTES — RealRooted 0 ↔ RiemannHypothesis (⇒ is sealed door at t=0; ⇐ new) -/
+/-- `RealRooted 0` (every zero of `H 0` is real) holds iff Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the equivalence of RealRooted 0 with RH, the case t = 0 of the flow. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-realrooted-zero-iff-rh"]
 theorem realRooted_zero_iff_rh : RealRooted 0 ↔ _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_realRooted_zero_iff_rh.solution
 

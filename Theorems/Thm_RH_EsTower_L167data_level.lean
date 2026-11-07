@@ -19,7 +19,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.Thesis.Ramanujan167
 
-/-- `L167data.toCascadeLevel.level = 167` and `Module.finrank ℝ L167data.toCascadeLevel.V = 15`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — generic level data -> CascadeLevel of dimension #classes; this is the "level builder" row of the tower table -/
+/-- `L167data.toCascadeLevel.level = 167` and `Module.finrank ℝ L167data.toCascadeLevel.V = 15`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — builds a cascade level of dimension equal to the number of classes from generic level data (the level builder). -/
 @[blueprint "thm:rh-estower-l167data-level"]
 theorem L167data_level : L167data.toCascadeLevel.level = 167 ∧ Module.finrank ℝ L167data.toCascadeLevel.V = 15 := by p2m_exact_reverting @P2MW.S_RH_EsTower_L167data_level.solution
 

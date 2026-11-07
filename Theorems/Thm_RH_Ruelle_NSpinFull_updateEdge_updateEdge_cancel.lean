@@ -14,7 +14,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For symmetric $J$, subtracting $J_{ij}$ on edge $(i,j)$ and then adding it back returns $J$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: edge update -/
+/-- For symmetric $J$, subtracting $J_{ij}$ on edge $(i,j)$ and then adding it back returns $J$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — edge-update lemma supporting the Lee-Yang induction on edges. -/
 @[blueprint "thm:rh-ruelle-nspinfull-updateedge-updateedge-cancel"]
 lemma updateEdge_updateEdge_cancel (n : ℕ) (J : Fin n → Fin n → ℝ)
     (hJ_symm : ∀ p q, J p q = J q p) (i j : Fin n) :

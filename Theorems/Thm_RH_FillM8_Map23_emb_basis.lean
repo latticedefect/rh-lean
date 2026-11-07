@@ -26,7 +26,7 @@ variable {V V' : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Modul
   (B : LinearMap.BilinForm ℝ V) (B' : LinearMap.BilinForm ℝ V') {n : ℕ}
   (x : Fin n → V) (x' : Fin n → V') (q α : Fin n → ℝ)
 
-/-- If the `x k` are `B`-orthogonal with `B (x k) (x k) = q k` and `q k ≠ 0`, then `emb (x j) = α j • x' j`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): emb_basis -/
+/-- If the `x k` are `B`-orthogonal with `B (x k) (x k) = q k` and `q k ≠ 0`, then `emb (x j) = α j • x' j`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the embedding sends each orthogonal basis vector to a scalar multiple of its counterpart. -/
 @[blueprint "thm:rh-fillm8-map23-emb-basis"]
 theorem emb_basis (horth : ∀ k l, k ≠ l → B (x k) (x l) = 0) (hqx : ∀ k, B (x k) (x k) = q k)
     (hq : ∀ k, q k ≠ 0) (j : Fin n) : emb B x x' q α (x j) = α j • x' j := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_emb_basis.solution

@@ -16,7 +16,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Thesis.Ramanujan167 Matrix
 
-/-- For `β, σ > 0` and `c ≠ 0`, every zero `t` of the centered Lee-Yang approximant `wZ 15 Jmass β σ (fun _ => 1) c` is real. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — level-167 centered approximant is real-rooted -/
+/-- For `β, σ > 0` and `c ≠ 0`, every zero `t` of the centered Lee-Yang approximant `wZ 15 Jmass β σ (fun _ => 1) c` is real. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — the level-167 centered approximant has only real zeros. -/
 @[blueprint "thm:rh-connectruelle-ising167-centered-zeros-real"]
 theorem ising167_centered_zeros_real (β σ : ℝ) (hβ : 0 < β) (hσ : 0 < σ) (c : ℂ) (hc : c ≠ 0) (t : ℂ)
     (h : wZ 15 Jmass β σ (fun _ => 1) c t = 0) : t.im = 0 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ising167_centered_zeros_real.solution

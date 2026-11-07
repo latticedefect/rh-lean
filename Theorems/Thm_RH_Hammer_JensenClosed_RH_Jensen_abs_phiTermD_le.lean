@@ -24,7 +24,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For $u\ge0$ the derivative term is bounded by a constant times $n^6e^{-\pi n}e^{13u/2-\pi e^{2u}}$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — derivative of Φ and Φ'<0 for u≥1/100 (discharges Turán hypotheses) -/
+/-- For $u\ge0$ the derivative term is bounded by a constant times $n^6e^{-\pi n}e^{13u/2-\pi e^{2u}}$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the derivative of Φ and Φ' < 0 for u ≥ 1/100, supplying the Turán hypotheses for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-abs-phitermd-le"]
 theorem abs_phiTermD_le {u : ℝ} (hu : 0 ≤ u) (n : ℕ) :
     |phiTermD u n| ≤ (15 * Real.pi ^ 2 + 8 * Real.pi + 4 * Real.pi ^ 3) * Real.exp Real.pi *

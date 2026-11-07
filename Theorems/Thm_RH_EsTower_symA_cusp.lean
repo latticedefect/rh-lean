@@ -25,7 +25,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ)
 
 include hm in
-/-- If every eigenvalue of $B$ with an eigenvector orthogonal to $m$ has absolute value at most $b$, then so does every eigenvalue of the symmetrization `symA m B` with an eigenvector orthogonal to $\sqrt m$. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- If every eigenvalue of $B$ with an eigenvector orthogonal to $m$ has absolute value at most $b$, then so does every eigenvalue of the symmetrization `symA m B` with an eigenvector orthogonal to $\sqrt m$. -/
 @[blueprint "thm:rh-estower-syma-cusp"]
 theorem symA_cusp (b : ℝ)
     (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B *ᵥ v = ν • v → abs ν ≤ b)

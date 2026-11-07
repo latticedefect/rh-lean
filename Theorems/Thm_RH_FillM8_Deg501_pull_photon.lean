@@ -24,7 +24,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- If every `m1 j ≠ 0`, then `pull a m1 m3 m1 = m3`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — pullback sends the photon to the photon -/
+/-- If every `m1 j ≠ 0`, then `pull a m1 m3 m1 = m3`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — pullback sends the photon to the photon. -/
 @[blueprint "thm:rh-fillm8-deg501-pull-photon"]
 theorem pull_photon {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} (hm1 : ∀ j, m1 j ≠ 0) : pull a m1 m3 m1 = m3 := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_pull_photon.solution
 

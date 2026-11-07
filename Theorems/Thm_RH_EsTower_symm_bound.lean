@@ -27,7 +27,7 @@ section
 open scoped RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- A symmetric operator on a finite-dimensional real inner-product space whose eigenvalues all lie in $[-b,b]$ satisfies $\|Tz\|^2\le b^2\|z\|^2$ and $|\langle z,Tz\rangle|\le b\|z\|^2$. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- A symmetric operator on a finite-dimensional real inner-product space whose eigenvalues all lie in $[-b,b]$ satisfies $\|Tz\|^2\le b^2\|z\|^2$ and $|\langle z,Tz\rangle|\le b\|z\|^2$. -/
 @[blueprint "thm:rh-estower-symm-bound"]
 theorem symm_bound (T : E →ₗ[ℝ] E) (hT : T.IsSymmetric) (b : ℝ)
     (hb : ∀ ν : ℝ, Module.End.HasEigenvalue T ν → abs ν ≤ b) (z : E) :

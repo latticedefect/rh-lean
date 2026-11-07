@@ -20,7 +20,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- An explicit algebraic identity for the difference of two products of sums of squares. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 3 where it ends: RealRooted 0 ↔ RH, Λ_T ≤ 0 ⇒ RH -/
+/-- An explicit algebraic identity for the difference of two products of sums of squares. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the endpoint of the flow chain: RealRooted 0 is equivalent to RH, and Λ_T ≤ 0 implies RH. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-pair-identity"]
 theorem pair_identity (ξ Y a y : ℝ) :
     (ξ ^ 2 + (Y + a - y) ^ 2) * (ξ ^ 2 + (Y + a + y) ^ 2)

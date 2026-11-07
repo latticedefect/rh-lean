@@ -22,7 +22,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- `cosOp a (w ↦ kappa * g w) = z ↦ kappa * cosOp a g z`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 4 assembly: polynomial case → H at t₀=0 (Hurwitz) -/
+/-- `cosOp a (w ↦ kappa * g w) = z ↦ kappa * cosOp a g z`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — assembly: the polynomial case passes to H at t₀ = 0 by Hurwitz's theorem. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-cosop-const-mul"]
 theorem cosOp_const_mul (a : ℝ) (κ : ℂ) (g : ℂ → ℂ) :
     cosOp a (fun w => κ * g w) = fun z => κ * cosOp a g z := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_cosOp_const_mul.solution

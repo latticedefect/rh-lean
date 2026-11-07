@@ -33,7 +33,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For `s > 0`, the error integrand `|psiT t u| * |cosh (aSeq s k * u)^(k+1) - exp (s*u^2)| * exp (R*u)` is integrable on `(0, infinity)`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 2b cosh(a_k u)^(k+1) → e^{s u²}; H t ↦ H (t+s) limit -/
+/-- For `s > 0`, the error integrand `|psiT t u| * |cosh (aSeq s k * u)^(k+1) - exp (s*u^2)| * exp (R*u)` is integrable on `(0, infinity)`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — cosh(a_k u)^(k+1) tends to e^{s u²}, giving the limit H t ↦ H (t+s). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-errint-integrable"]
 theorem errInt_integrable {t s : ℝ} (hs : 0 < s) (R : ℝ) (k : ℕ) :
     IntegrableOn (fun u => |psiT t u| * |Real.cosh (aSeq s k * u) ^ (k + 1) - Real.exp (s * u ^ 2)| * Real.exp (R * u))

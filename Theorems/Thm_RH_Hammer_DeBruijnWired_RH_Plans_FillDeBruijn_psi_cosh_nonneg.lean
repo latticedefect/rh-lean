@@ -23,7 +23,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- For `u > 0`, `0 <= psiT t u * cosh (y*u)`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 7 general t₀ reduced to HadamardStripApprox -/
+/-- For `u > 0`, `0 <= psiT t u * cosh (y*u)`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — general t₀ reduced to the Hadamard strip approximation. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-psi-cosh-nonneg"]
 theorem psi_cosh_nonneg (t y u : ℝ) (hu : 0 < u) : 0 ≤ psiT t u * Real.cosh (y * u) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_psi_cosh_nonneg.solution
 

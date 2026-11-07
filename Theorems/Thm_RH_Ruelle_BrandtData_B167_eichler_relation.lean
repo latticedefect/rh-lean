@@ -18,7 +18,7 @@ open Matrix
 
 /-- **Eichler relation**: `B167 · D167 = D167 · B167ᵀ`. This is the algebraic
     reason `3·D167 − B167·D167` (rather than `3·I − B167`) is the correct
-    symmetric object carrying the Ramanujan bound — see `DelignePSD167.lean`. -/
+    symmetric object carrying the Ramanujan bound. -/
 @[blueprint "thm:rh-ruelle-brandtdata-b167-eichler-relation"]
 theorem B167_eichler_relation : B167 * D167 = D167 * B167ᵀ := by p2m_exact_reverting @P2MW.S_RH_Ruelle_BrandtData_B167_eichler_relation.solution
 

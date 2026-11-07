@@ -21,7 +21,7 @@ namespace RH.Hammer.JensenClosed.RH.Jensen
 section
 open Complex Filter Topology MeasureTheory
 
-/-- For `u >= 0` and `n >= 1`, `exp (-(pi * n^2 * exp (2u))) <= exp pi * exp (-pi * n) * exp (-(pi * exp (2u)))`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — input: Φ>0 and b_m>0 for the Turán/Jensen inequalities -/
+/-- For `u >= 0` and `n >= 1`, `exp (-(pi * n^2 * exp (2u))) <= exp pi * exp (-pi * n) * exp (-(pi * exp (2u)))`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — positivity of Φ and of the moments b_m, the inputs to the Turán and Jensen inequalities. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-exp-neg-sq-le"]
 theorem exp_neg_sq_le {u : ℝ} (hu : 0 ≤ u) {n : ℕ} (hn : 1 ≤ n) :
     Real.exp (-(Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u))) ≤

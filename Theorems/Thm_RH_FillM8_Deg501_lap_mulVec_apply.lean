@@ -21,7 +21,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- The i-th coordinate of the Laplacian applied to v is μ vᵢ/mᵢ minus the sum of Bᵢⱼ vⱼ/mⱼ. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — formula for Lap v -/
+/-- The i-th coordinate of the Laplacian applied to v is μ vᵢ/mᵢ minus the sum of Bᵢⱼ vⱼ/mⱼ. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the formula for the Laplacian applied to a vector. -/
 @[blueprint "thm:rh-fillm8-deg501-lap-mulvec-apply"]
 theorem lap_mulVec_apply (m : ι → ℝ) (μ : ℝ) (B : Matrix ι ι ℝ) (v : ι → ℝ) (i : ι) :
     (lap m μ B *ᵥ v) i = μ * (v i / m i) - ∑ j, B i j * (v j / m j) := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_lap_mulVec_apply.solution

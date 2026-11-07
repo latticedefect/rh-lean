@@ -22,7 +22,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- Two-sided Taylor enclosure of $e^x$ for rational $x\in[0,1]$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- Two-sided Taylor enclosure of $e^x$ for rational $x\in[0,1]$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-exp-encl"]
 theorem exp_encl {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : ℕ) (hn : 0 < n) :
     ∑ i ∈ Finset.range n, x ^ i / (i.factorial : ℝ) ≤ Real.exp x ∧

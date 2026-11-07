@@ -34,7 +34,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For $u>0$, $\Phi$ is differentiable at $u$ with derivative the termwise sum $\sum_n\mathrm{phiTermD}\,u\,n$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — derivative of Φ and Φ'<0 for u≥1/100 (discharges Turán hypotheses) -/
+/-- For $u>0$, $\Phi$ is differentiable at $u$ with derivative the termwise sum $\sum_n\mathrm{phiTermD}\,u\,n$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the derivative of Φ and Φ' < 0 for u ≥ 1/100, supplying the Turán hypotheses for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-hasderivat-phi"]
 theorem hasDerivAt_Phi {u : ℝ} (hu : 0 < u) : HasDerivAt Phi (∑' n, phiTermD u n) u := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_hasDerivAt_Phi.solution
 

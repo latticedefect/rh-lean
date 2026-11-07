@@ -32,7 +32,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `b m = ∫ s in (0, infinity), (1/2) * s^(m - 1/2) * exp (-s) * Rpk s`, a Gamma-weighted integral of `Rpk s = Phi(sqrt s) * exp s`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — degree-3 Jensen polynomial: hyperbolic if HOT inequality (cubic discriminant) -/
+/-- `b m = ∫ s in (0, infinity), (1/2) * s^(m - 1/2) * exp (-s) * Rpk s`, a Gamma-weighted integral of `Rpk s = Phi(sqrt s) * exp s`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-3 Jensen polynomial and its cubic-discriminant criterion for hyperbolicity. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-b-eq-gamma-avg"]
 theorem b_eq_gamma_avg (m : ℕ) :
     b m = ∫ s in Set.Ioi (0 : ℝ), (1 / 2) * s ^ ((m : ℝ) - 1 / 2) * Real.exp (-s) * Rpk s := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_b_eq_gamma_avg.solution

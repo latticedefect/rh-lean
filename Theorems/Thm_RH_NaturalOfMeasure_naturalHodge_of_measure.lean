@@ -34,7 +34,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis RH.NaturalHodge MeasureTheory
 
-/-- `naturalHodge_of_measure` states that a measure `μ` on ℝ with `cosTransform g ^ 2` integrable for every window and `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 ∂μ` for every window `g` at level `x > 1` with `poleMoment g = 0` yields `Nonempty NaturalHodgeRealisation`. Proof path: RH.NaturalHodge.rh_of_natural — builds Nonempty NaturalHodgeRealisation from a measure mu with W_x(g)=(1/pi) int cosTransform^2 dmu on photon-free windows; feeds sealed door rh_of_natural -/
+/-- `naturalHodge_of_measure` states that a measure `μ` on ℝ with `cosTransform g ^ 2` integrable for every window and `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 ∂μ` for every window `g` at level `x > 1` with `poleMoment g = 0` yields `Nonempty NaturalHodgeRealisation`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — a NaturalHodgeRealisation from a measure μ with W_x(g) = (1/π) ∫ cosTransform² dμ on photon-free windows. -/
 @[blueprint "thm:rh-naturalofmeasure-naturalhodge-of-measure"]
 theorem naturalHodge_of_measure (μ : Measure ℝ)
     (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → Integrable (fun τ => cosTransform g τ ^ 2) μ)

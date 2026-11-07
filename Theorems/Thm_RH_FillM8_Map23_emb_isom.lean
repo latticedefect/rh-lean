@@ -28,7 +28,7 @@ variable {V V' : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Modul
   (B : LinearMap.BilinForm ℝ V) (B' : LinearMap.BilinForm ℝ V') {n : ℕ}
   (x : Fin n → V) (x' : Fin n → V') (q α : Fin n → ℝ)
 
-/-- If Parseval `B a b = ∑ k, B (x k) a * B (x k) b / q k` holds, the `x'` are `B'`-orthogonal, `α k ^ 2 * B' (x' k) (x' k) = q k` and all `q k ≠ 0`, then `B' (emb a) (emb b) = B a b`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): emb_isom -/
+/-- If Parseval `B a b = ∑ k, B (x k) a * B (x k) b / q k` holds, the `x'` are `B'`-orthogonal, `α k ^ 2 * B' (x' k) (x' k) = q k` and all `q k ≠ 0`, then `B' (emb a) (emb b) = B a b`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the embedding is an isometry given Parseval, orthogonality and the scaling relation. -/
 @[blueprint "thm:rh-fillm8-map23-emb-isom"]
 theorem emb_isom (hpars : ∀ a b, B a b = ∑ k, B (x k) a * B (x k) b / q k)
     (horth : ∀ k l, k ≠ l → B' (x' k) (x' l) = 0) (hα : ∀ k, α k ^ 2 * B' (x' k) (x' k) = q k)

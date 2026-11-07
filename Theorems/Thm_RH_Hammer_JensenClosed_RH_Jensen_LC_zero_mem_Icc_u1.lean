@@ -21,7 +21,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- `0 ∈ Set.Icc 0 u1`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — D≤0 from evenness + monotone chain α↑ β↓ -/
+/-- `0 ∈ Set.Icc 0 u1`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — D ≤ 0 from evenness and a monotone chain with α increasing and β decreasing, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-zero-mem-icc-u1"]
 theorem zero_mem_Icc_u1 : (0 : ℝ) ∈ Set.Icc 0 u1 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_zero_mem_Icc_u1.solution
 

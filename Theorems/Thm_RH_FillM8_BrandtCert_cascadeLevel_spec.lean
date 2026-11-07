@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- For a certificate `c` with `c.Good q`, `c.cascadeLevel` has `level = q`, `finrank V = ssCount q`, `0 < B H H`, and `HodgeHyp B H`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — a good certificate gives a CascadeLevel at q: level q, finrank = ssCount q, B H H>0, HodgeHyp -/
+/-- For a certificate `c` with `c.Good q`, `c.cascadeLevel` has `level = q`, `finrank V = ssCount q`, `0 < B H H`, and `HodgeHyp B H`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — a good certificate gives a cascade level at q: level q, dimension ssCount q, B H H > 0, and the Hodge hypothesis. -/
 @[blueprint "thm:rh-fillm8-brandtcert-cascadelevel-spec"]
 theorem cascadeLevel_spec (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q) :
     (c.cascadeLevel hq hq2 hg).level = q ∧

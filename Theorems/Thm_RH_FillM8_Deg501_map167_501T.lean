@@ -30,7 +30,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- With `T = towerLevel c501 good501 4` and `e = pull deg501 m167 (fun k => (c501.mass k : ℝ))`, `T.B (e a) (e b) = C167.B a b`, `e C167.H = T.H`, `e` commutes with the Fricke maps, and with `T 2`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — same in the tower convention (form J/psi^2-Lap/psi) -/
+/-- With `T = towerLevel c501 good501 4` and `e = pull deg501 m167 (fun k => (c501.mass k : ℝ))`, `T.B (e a) (e b) = C167.B a b`, `e C167.H = T.H`, `e` commutes with the Fricke maps, and with `T 2`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the same transition map in the tower normalisation, with form J/psi^2 and Laplacian Lap/psi. -/
 @[blueprint "thm:rh-fillm8-deg501-map167-501t"]
 theorem map167_501T :
     (∀ a b, (towerLevel c501 good501 ((4 : ℕ) : ℝ) (by norm_num)).B (pull deg501 m167 (fun k => (c501.mass k : ℝ)) a)

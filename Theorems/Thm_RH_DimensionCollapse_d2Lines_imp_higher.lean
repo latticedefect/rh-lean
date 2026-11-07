@@ -12,7 +12,7 @@ namespace RH.DimensionCollapse
 section
 open RH.DLadder
 
-/-- D2Lines implies both D4Lines and E8Lines. Proof path: doors RH.DLadder.* (e8_lines_of_rh, rh_strip_of_e8_lines, d4/d2 ladder) — the D=2 collapse implies the D=4 and D=8 lines -/
+/-- D2Lines implies both D4Lines and E8Lines. Proof path: e8_lines_of_rh and rh_strip_of_e8_lines (RH puts the E8 spectrum on the two lines, and the E8 line statement forces every zero in the critical strip onto Re = 1/2) — the merged Z^2 line statement implies the Z^4 and E8 line statements. -/
 @[blueprint "thm:rh-dimensioncollapse-d2lines-imp-higher"]
 theorem d2Lines_imp_higher (h : D2Lines) : D4Lines ∧ E8Lines := by p2m_exact_reverting @P2MW.S_RH_DimensionCollapse_d2Lines_imp_higher.solution
 

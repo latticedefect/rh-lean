@@ -27,7 +27,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- If `StripAt t0 delta` and `H t0` has a `StripApprox` of width delta, then for `t >= t0`, `StripAt t (sqrt (delta^2 - 2(t - t0)))`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — general contraction for a StripAt/StripApprox hypothesis at t₀ -/
+/-- If `StripAt t0 delta` and `H t0` has a `StripApprox` of width delta, then for `t >= t0`, `StripAt t (sqrt (delta^2 - 2(t - t0)))`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — general contraction for a StripAt or strip-approximation hypothesis at t₀. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-contraction-gen"]
 theorem contraction_gen {t₀ δ : ℝ} (hδ : 0 ≤ δ) (hS : StripAt t₀ δ)
     (hA : StripApprox (RH.Thesis.Polya.H t₀) δ) {t : ℝ} (ht : t₀ ≤ t) :

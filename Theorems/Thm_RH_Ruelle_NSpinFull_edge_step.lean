@@ -16,7 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For $\beta>0$, $i\ne j$ and $t\ge0$: if $Z_{J,\beta}$ is nonzero on the open unit polydisc, so is $Z$ for $J$ with $t$ added on edge $(i,j)$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — adding an edge of strength t>=0 preserves Lee-Yang -/
+/-- For $\beta>0$, $i\ne j$ and $t\ge0$: if $Z_{J,\beta}$ is nonzero on the open unit polydisc, so is $Z$ for $J$ with $t$ added on edge $(i,j)$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — adding an edge of strength t ≥ 0 preserves the Lee-Yang nonvanishing property. -/
 @[blueprint "thm:rh-ruelle-nspinfull-edge-step"]
 theorem edge_step (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
     (hZ : ∀ z : Fin n → ℂ, (∀ k, ‖z k‖ < 1) → isingZ n J β z ≠ 0)

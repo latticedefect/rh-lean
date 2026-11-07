@@ -17,7 +17,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- Assuming `PhiLogConcave`, `jensenPoly 2 n` is hyperbolic for every `n`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — conditional d=2 Jensen hyperbolicity from PhiLogConcave -/
+/-- Assuming `PhiLogConcave`, `jensenPoly 2 n` is hyperbolic for every `n`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — degree-2 Jensen hyperbolicity from log-concavity of Φ(√s). -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-jensen-two-hyperbolic-of-philogconcave"]
 theorem jensen_two_hyperbolic_of_phiLogConcave (hq : PhiLogConcave) (n : ℕ) :
     Hyperbolic (jensenPoly 2 n) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_jensen_two_hyperbolic_of_phiLogConcave.solution

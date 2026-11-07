@@ -25,7 +25,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `HodgeHyp (pencilForm LD227.m (2 * Real.sqrt 2) (LD227.B 2)) (fun _ => 1)`: the pencil form of `LD227`, built from the integer data `c227`, satisfies the Hodge index property with the constant photon `1`, from the kernel-checked certificates `good227`, `r227`, `ram227`. Proof path: ramanujan chain — pencil HodgeHyp at q=227 -/
+/-- `HodgeHyp (pencilForm LD227.m (2 * Real.sqrt 2) (LD227.B 2)) (fun _ => 1)`: the pencil form of `LD227`, built from the integer data `c227`, satisfies the Hodge index property with the constant photon `1`, from the kernel-checked certificates `good227`, `r227`, `ram227`. -/
 @[blueprint "thm:rh-fillm8-pencil227"]
 theorem pencil227 : HodgeHyp (pencilForm LD227.m (2 * Real.sqrt 2) (LD227.B 2)) (fun _ => 1) := by p2m_exact_reverting @P2MW.S_RH_FillM8_pencil227.solution
 

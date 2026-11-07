@@ -15,7 +15,7 @@ namespace RH.Ruelle.AsanoLemma
 noncomputable section
 open Complex
 
-/-- If $A+Bx+Cy+Dxy\neq0$ for all $\|x\|,\|y\|<1$, then $\|D\|\le\|A\|$ and $A+Dz\neq0$ for all $\|z\|<1$ (Asano contraction lemma). Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — Asano contraction: biaffine nonvanishing on disc^2 => |D|<=|A| and A+Dz<>0 (heart of ruelle_core) -/
+/-- If $A+Bx+Cy+Dxy\neq0$ for all $\|x\|,\|y\|<1$, then $\|D\|\le\|A\|$ and $A+Dz\neq0$ for all $\|z\|<1$ (Asano contraction lemma). Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — Asano contraction: nonvanishing of a biaffine form on the bidisc gives |D| ≤ |A| and A + Dz ≠ 0, the core step of the multivariate Lee-Yang theorem. -/
 @[blueprint "thm:rh-ruelle-asanolemma-asano-general"]
 theorem asano_general (A B C D : ℂ)
     (h : ∀ x y : ℂ, ‖x‖ < 1 → ‖y‖ < 1 → A + B * x + C * y + D * (x * y) ≠ 0) :

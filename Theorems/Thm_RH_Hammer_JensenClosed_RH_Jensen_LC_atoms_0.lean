@@ -24,7 +24,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Explicit rational enclosures of `Yv 0`, `exp (-Yv 0)` and `Kf 0`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — numeric certificates for Φ^(k) at grid points; Φ^(6)≤0 on [0,4/25] -/
+/-- Explicit rational enclosures of `Yv 0`, `exp (-Yv 0)` and `Kf 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — numeric bounds for Φ^(k) at grid points, giving Φ^(6) ≤ 0 on [0,4/25], in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-atoms-0"]
 theorem atoms_0 : (392699 / 125000 : ℝ) ≤ Yv 0 ∧ Yv 0 ≤ (3.141593 : ℝ) ∧ (108034758235033 / 2500000000000000 : ℝ) ≤ Real.exp (-Yv 0) ∧ Real.exp (-Yv 0) ≤ (216069732540181 / 5000000000000000 : ℝ) ∧
     (3394011321931 / 25000000000000 : ℝ) ≤ Kf 0 ∧ Kf 0 ≤ (0.13576063185203 : ℝ) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_atoms_0.solution

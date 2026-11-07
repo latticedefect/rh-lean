@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `levelPrimes.length = 58`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — 58 primes -/
+/-- `levelPrimes.length = 58`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the list of 58 prime levels, from 11 to 293, at which tower levels are built. -/
 @[blueprint "thm:rh-fillm8-levelprimes-length"]
 theorem levelPrimes_length : levelPrimes.length = 58 := by p2m_exact_reverting @P2MW.S_RH_FillM8_levelPrimes_length.solution
 

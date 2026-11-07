@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- The rational certificate `r53` satisfies `RamCert.Good c53`: `c53.Ncert = r53.L * diagonal r53.D * r53.Lᵀ` over `ℚ` and every entry of `r53.D` is nonnegative; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — exact rational LDL^T certificate of Ramanujan at l=2 for q=53 -/
+/-- The rational certificate `r53` satisfies `RamCert.Good c53`: `c53.Ncert = r53.L * diagonal r53.D * r53.Lᵀ` over `ℚ` and every entry of `r53.D` is nonnegative; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the exact rational LDL^T certificate of the Ramanujan bound at l=2 for level 53, entering the level-53 cascade level. -/
 @[blueprint "thm:rh-fillm8-ram53"]
 theorem ram53 : r53.Good c53 := by p2m_exact_reverting @P2MW.S_RH_FillM8_ram53.solution
 

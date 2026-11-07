@@ -38,7 +38,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis MeasureTheory
 
-/-- `riemannHypothesis_of_density` states that under the same hypotheses on a density `ρ` as `naturalHodge_of_density` (`hρ0`, `hρm`, `hint`, `hW`), `RiemannHypothesis` holds. Proof path: RH.NaturalHodge.rh_of_natural — RH from a single positive density with W_x(g)=(1/pi) int g^2 rho on photon-free windows -/
+/-- `riemannHypothesis_of_density` states that under the same hypotheses on a density `ρ` as `naturalHodge_of_density` (`hρ0`, `hρm`, `hint`, `hW`), `RiemannHypothesis` holds. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — RH from a single positive density with W_x(g) = (1/π) ∫ g² ρ on photon-free windows. -/
 @[blueprint "thm:rh-naturalofmeasure-riemannhypothesis-of-density"]
 theorem riemannHypothesis_of_density (ρ : ℝ → ℝ) (hρ0 : ∀ τ, 0 < τ → 0 ≤ ρ τ)
     (hρm : AEStronglyMeasurable ρ (volume.restrict (Set.Ioi 0)))

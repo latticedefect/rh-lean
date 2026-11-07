@@ -17,7 +17,7 @@ namespace RH.Hammer.GaussBoundary
 section
 open Real MeasureTheory
 
-/-- For the Gaussian moments, both degree-3 (shift 0) Jensen-type expressions vanish exactly. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic rungs d=2,3 (boundary example; not an input) — Gaussian gives equality (both sides 0) in the d=3 shift-0 HOT inequality -/
+/-- For the Gaussian moments, both degree-3 (shift 0) Jensen-type expressions vanish exactly. -/
 @[blueprint "thm:rh-hammer-gaussboundary-gauss-rung-three-exact"]
 theorem gauss_rung_three_exact :
     3 * (5 * bG 1 * bG 2 - bG 0 * bG 3) ^ 2 = 0 ∧

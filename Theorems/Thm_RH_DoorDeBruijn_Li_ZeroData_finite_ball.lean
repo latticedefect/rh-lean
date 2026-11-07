@@ -22,7 +22,7 @@ section
 open Complex Finset Filter Topology
 variable {ι : Type*} (D : ZeroData ι)
 
-/-- For any `R`, only finitely many indices `i` of the zero data `D` have `‖D.rho i‖ <= R`. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — finitely many zeros in a ball -/
+/-- For any `R`, only finitely many indices `i` of the zero data `D` have `‖D.rho i‖ <= R`. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — a ball contains finitely many zeros. -/
 @[blueprint "thm:rh-doordebruijn-li-zerodata-finite-ball"]
 theorem finite_ball (R : ℝ) : {i | ‖D.ρ i‖ ≤ R}.Finite := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_ZeroData_finite_ball.solution
 

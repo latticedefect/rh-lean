@@ -26,7 +26,7 @@ variable {V V' : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Modul
   (B : LinearMap.BilinForm ℝ V) (B' : LinearMap.BilinForm ℝ V') {n : ℕ}
   (x : Fin n → V) (x' : Fin n → V') (q α : Fin n → ℝ)
 
-/-- If `T` is self-adjoint for `B` and `T (x k) = lam k • x k`, `T' (x' k) = lam k • x' k`, then `emb (T a) = T' (emb a)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): emb_comm -/
+/-- If `T` is self-adjoint for `B` and `T (x k) = lam k • x k`, `T' (x' k) = lam k • x' k`, then `emb (T a) = T' (emb a)`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the embedding commutes with a self-adjoint operator sharing an eigenbasis on both sides. -/
 @[blueprint "thm:rh-fillm8-map23-emb-comm"]
 theorem emb_comm (T : V →ₗ[ℝ] V) (T' : V' →ₗ[ℝ] V') (lam : Fin n → ℝ) (hT : ∀ a b, B (T a) b = B a (T b))
     (hx : ∀ k, T (x k) = lam k • x k) (hx' : ∀ k, T' (x' k) = lam k • x' k) (a : V) :

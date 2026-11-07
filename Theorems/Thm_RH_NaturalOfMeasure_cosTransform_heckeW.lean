@@ -25,7 +25,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis RH.NaturalHodge MeasureTheory
 
-/-- `cosTransform_heckeW` states that for a window `g` at level `x`, `cosTransform (heckeW p g) τ = 2*√p*cos(τ log p)*cosTransform g τ`. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform of Hecke window = 2 sqrt p cos(tau log p) cosTransform g (Ramanujan gap on the natural Hodge structure) -/
+/-- `cosTransform_heckeW` states that for a window `g` at level `x`, `cosTransform (heckeW p g) τ = 2*√p*cos(τ log p)*cosTransform g τ`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — the cosine transform of the Hecke window equals 2√p cos(τ log p) times the cosine transform of g (the Ramanujan gap on the natural Hodge structure). -/
 @[blueprint "thm:rh-naturalofmeasure-costransform-heckew"]
 lemma cosTransform_heckeW {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (p : ℕ) (τ : ℝ) :
     cosTransform (heckeW p g) τ = 2 * Real.sqrt p * Real.cos (τ * Real.log p) * cosTransform g τ := by p2m_exact_reverting @P2MW.S_RH_NaturalOfMeasure_cosTransform_heckeW.solution

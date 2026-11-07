@@ -29,7 +29,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- For `v : Fin 23 → ℝ`, `v ≠ 0`, an eigenvector of `(Matrix.of c263.B).map Int.cast` with eigenvalue `lam` and `c263.mass ⬝ᵥ v = 0`, every complex root `u` of `2 * u ^ 2 - lam * u + 1 = 0` satisfies `‖u‖ ^ 2 = 1 / 2`. Proof path: ramanujan chain — Ihara RH at q=263 -/
+/-- For `v : Fin 23 → ℝ`, `v ≠ 0`, an eigenvector of `(Matrix.of c263.B).map Int.cast` with eigenvalue `lam` and `c263.mass ⬝ᵥ v = 0`, every complex root `u` of `2 * u ^ 2 - lam * u + 1 = 0` satisfies `‖u‖ ^ 2 = 1 / 2`. -/
 @[blueprint "thm:rh-fillm8-ihara263"]
 theorem ihara263 (v : Fin 23 → ℝ) (lam : ℝ)
     (hv : (Matrix.of c263.B).map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)

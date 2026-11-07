@@ -25,7 +25,7 @@ section
 open Complex Finset Filter Topology
 variable {ι : Type*} (D : ZeroData ι)
 
-/-- If some zero has $\mathrm{Re}\rho<1/2$, there is a finite nonempty set of zeros with $|w|=r>1$ and all others bounded by $q<r$. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — off-line zero ⇒ dominant |w|=r>q on finite set S -/
+/-- If some zero has $\mathrm{Re}\rho<1/2$, there is a finite nonempty set of zeros with $|w|=r>1$ and all others bounded by $q<r$. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — an off-line zero gives a dominant |w| = r > q on a finite set S. -/
 @[blueprint "thm:rh-doordebruijn-li-zerodata-exists-dominant"]
 theorem exists_dominant (h : ∃ i, (D.ρ i).re < 1 / 2) :
     ∃ (r q : ℝ) (S : Finset ι), 1 < q ∧ q < r ∧ S.Nonempty ∧

@@ -33,7 +33,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- For $H_{t_0}$ with a `StripApprox` of width $\delta$, $H_{t_0+s}$ has no zeros in a connected open region where $\max(\delta^2-2s,0)<(\mathrm{Im}\,w)^2$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 7 general t₀ reduced to HadamardStripApprox -/
+/-- For $H_{t_0}$ with a `StripApprox` of width $\delta$, $H_{t_0+s}$ has no zeros in a connected open region where $\max(\delta^2-2s,0)<(\mathrm{Im}\,w)^2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — general t₀ reduced to the Hadamard strip approximation. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-stage2-gen"]
 theorem stage2_gen {t₀ δ : ℝ} (hδ : 0 ≤ δ) (hA : StripApprox (RH.Thesis.Polya.H t₀) δ)
     {s : ℝ} (hs : 0 < s) {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)

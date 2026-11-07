@@ -22,7 +22,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- Assuming `DeBruijnStrip` and that `riemannZeta s != 0` for `7/8 < s.re`, `LambdaT <= 9/128`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 2 glue: zero-free half-plane ⇒ strip ⇒ real-rooted (conditional on DeBruijnStrip) -/
+/-- Assuming `DeBruijnStrip` and that `riemannZeta s != 0` for `7/8 < s.re`, `LambdaT <= 9/128`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — gluing a zero-free half-plane to the strip condition and then to real-rootedness, given DeBruijnStrip. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-lambdat-le-of-seveneighths"]
 theorem lambdaT_le_of_sevenEighths (hDB : DeBruijnStrip) (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) :
     LambdaT ≤ 9 / 128 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_lambdaT_le_of_sevenEighths.solution

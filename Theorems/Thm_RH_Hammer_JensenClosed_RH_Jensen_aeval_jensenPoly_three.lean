@@ -33,7 +33,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `jensenPoly 3 n` evaluates at `z` to `γ n + 3γ(n+1) z + 3γ(n+2) z^2 + γ(n+3) z^3`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — degree-3 Jensen polynomial: hyperbolic if HOT inequality (cubic discriminant) -/
+/-- `jensenPoly 3 n` evaluates at `z` to `γ n + 3γ(n+1) z + 3γ(n+2) z^2 + γ(n+3) z^3`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-3 Jensen polynomial and its cubic-discriminant criterion for hyperbolicity. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-aeval-jensenpoly-three"]
 theorem aeval_jensenPoly_three (n : ℕ) (z : ℂ) :
     Polynomial.aeval z (jensenPoly 3 n) =

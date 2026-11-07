@@ -32,7 +32,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- If `g` is differentiable on `ℂ` so is `(cosOp a)^[N] g`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 4 assembly: polynomial case → H at t₀=0 (Hurwitz) -/
+/-- If `g` is differentiable on `ℂ` so is `(cosOp a)^[N] g`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — assembly: the polynomial case passes to H at t₀ = 0 by Hurwitz's theorem. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-differentiable-cosop-iterate"]
 theorem differentiable_cosOp_iterate {g : ℂ → ℂ} (h : Differentiable ℂ g) (a : ℝ) (N : ℕ) :
     Differentiable ℂ ((cosOp a)^[N] g) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_differentiable_cosOp_iterate.solution

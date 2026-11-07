@@ -19,7 +19,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- `gT p u n = Kf u * fN p (Yv u) n`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — explicit geometric tail for Φ^(k) series -/
+/-- `gT p u n = Kf u * fN p (Yv u) n`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — an explicit geometric tail bound for the Φ^(k) series, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-gt-eq"]
 theorem gT_eq (p : ℝ → ℝ) (u : ℝ) (n : ℕ) : gT p u n = Kf u * fN p (Yv u) n := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_gT_eq.solution
 

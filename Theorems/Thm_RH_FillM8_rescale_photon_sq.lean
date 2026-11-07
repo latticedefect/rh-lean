@@ -22,7 +22,7 @@ section
 open scoped RealInnerProductSpace
 open RH.WeilCS RH.CascadeBridge RH.EsTower
 
-/-- For `c > 0`, `(L.rescale c hc).B (L.rescale c hc).H (L.rescale c hc).H = c ^ 2 * L.B L.H L.H`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — rescaling the photon by c scales B H H by c^2 -/
+/-- For `c > 0`, `(L.rescale c hc).B (L.rescale c hc).H (L.rescale c hc).H = c ^ 2 * L.B L.H L.H`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — rescaling the photon by c multiplies its self-pairing by c squared. -/
 @[blueprint "thm:rh-fillm8-rescale-photon-sq"]
 theorem rescale_photon_sq (L : CascadeLevel) (c : ℝ) (hc : 0 < c) :
     (L.rescale c hc).B (L.rescale c hc).H (L.rescale c hc).H = c ^ 2 * L.B L.H L.H := by p2m_exact_reverting @P2MW.S_RH_FillM8_rescale_photon_sq.solution

@@ -12,7 +12,7 @@ namespace RH.DimensionCollapse
 section
 open RH.DLadder
 
-/-- The E8 lines statement and the Z^4 lines statement are logically equivalent (both are equivalent to RH). Proof path: doors RH.DLadder.* (e8_lines_of_rh, rh_strip_of_e8_lines, d4/d2 ladder) — D=8 and D=4 rungs are the same statement -/
+/-- The E8 lines statement and the Z^4 lines statement are logically equivalent (both are equivalent to RH). Proof path: e8_lines_of_rh and rh_strip_of_e8_lines (RH puts the E8 spectrum on the two lines, and the E8 line statement forces every zero in the critical strip onto Re = 1/2) — the E8 line statement and the Z^4 line statement are equivalent. -/
 @[blueprint "thm:rh-dimensioncollapse-e8lines-iff-d4lines"]
 theorem e8Lines_iff_d4Lines : E8Lines ↔ D4Lines := by p2m_exact_reverting @P2MW.S_RH_DimensionCollapse_e8Lines_iff_d4Lines.solution
 

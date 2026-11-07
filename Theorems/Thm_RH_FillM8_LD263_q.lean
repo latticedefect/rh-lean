@@ -17,7 +17,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LD263.q = 263` and `Fintype.card (Fin 23) = ssCount 263`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LD263.q=263 and dim 23=ssCount -/
+/-- `LD263.q = 263` and `Fintype.card (Fin 23) = ssCount 263`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the level-263 data has level 263 and dimension 23, equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-ld263-q"]
 theorem LD263_q : LD263.q = 263 ∧ Fintype.card (Fin 23) = ssCount 263 := by p2m_exact_reverting @P2MW.S_RH_FillM8_LD263_q.solution
 

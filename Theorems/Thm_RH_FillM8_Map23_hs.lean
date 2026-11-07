@@ -18,7 +18,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- `s ^ 2 = 5`, where `s = Real.sqrt 5`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): hs -/
+/-- `s ^ 2 = 5`, where `s = Real.sqrt 5`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the square root of 5 squares to 5. -/
 @[blueprint "thm:rh-fillm8-map23-hs"]
 theorem hs : s ^ 2 = 5 := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_hs.solution
 

@@ -15,7 +15,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- Every entry of `q23 = ![121, -195 - 57 * s, -195 + 57 * s]` is nonzero. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): q23_ne -/
+/-- Every entry of `q23 = ![121, -195 - 57 * s, -195 + 57 * s]` is nonzero. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the eigenbasis norms at level 23 are all nonzero. -/
 @[blueprint "thm:rh-fillm8-map23-q23-ne"]
 theorem q23_ne : ∀ k, q23 k ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_q23_ne.solution
 

@@ -22,7 +22,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For `u >= 0`, the series `phiTermD u` is summable. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — derivative of Φ and Φ'<0 for u≥1/100 (discharges Turán hypotheses) -/
+/-- For `u >= 0`, the series `phiTermD u` is summable. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the derivative of Φ and Φ' < 0 for u ≥ 1/100, supplying the Turán hypotheses for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-summable-phitermd"]
 theorem summable_phiTermD {u : ℝ} (hu : 0 ≤ u) : Summable (phiTermD u) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_summable_phiTermD.solution
 

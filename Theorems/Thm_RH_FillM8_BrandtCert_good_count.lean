@@ -15,7 +15,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- If `c.Good q` then `n = ssCount q`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — projection of the Good predicate / nonemptiness -/
+/-- If `c.Good q` then `n = ssCount q`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — projection of the Good predicate to nonemptiness. -/
 @[blueprint "thm:rh-fillm8-brandtcert-good-count"]
 theorem good_count (hg : c.Good q) : n = ssCount q := by p2m_exact_reverting @P2MW.S_RH_FillM8_BrandtCert_good_count.solution
 

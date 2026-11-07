@@ -30,7 +30,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For $s>0$, $(\cos(a_kD))^{k+1}H_t\to H_{t+s}$ locally uniformly, with $a_k=\sqrt{2s/(k+1)}$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — (cos(a_k D))^{k+1} H t → H(t+s) locally uniformly (Trotter step) -/
+/-- For $s>0$, $(\cos(a_kD))^{k+1}H_t\to H_{t+s}$ locally uniformly, with $a_k=\sqrt{2s/(k+1)}$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — (cos(a_k D))^{k+1} H t tends to H (t+s) locally uniformly (Trotter step). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-tendstolocallyuniformly-cosop-h"]
 theorem tendstoLocallyUniformly_cosOp_H (t : ℝ) {s : ℝ} (hs : 0 < s) :
     TendstoLocallyUniformly

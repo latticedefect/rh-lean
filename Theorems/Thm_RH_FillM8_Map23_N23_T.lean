@@ -23,7 +23,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For `x : Fin 3 → ℝ`, `N23.T 2 x = B23T *ᵥ x`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): N23_T -/
+/-- For `x : Fin 3 → ℝ`, `N23.T 2 x = B23T *ᵥ x`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the normalised level-23 Hecke operator at 2 is the explicit matrix. -/
 @[blueprint "thm:rh-fillm8-map23-n23-t"]
 theorem N23_T (x : Fin 3 → ℝ) : N23.T 2 x = B23T *ᵥ x := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_N23_T.solution
 

@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- The integer data `c71` satisfies `BrandtCert.Good 71`: `n = ssCount 71`, `2 * sum mass = 71 - 1`, positive masses, nonnegative entries, every row of `B` sums to 3, `mass i * B i j = mass j * B j i`, and `fr` is an involution preserving `mass` and `B`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=71 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry) -/
+/-- The integer data `c71` satisfies `BrandtCert.Good 71`: `n = ssCount 71`, `2 * sum mass = 71 - 1`, positive masses, nonnegative entries, every row of `B` sums to 3, `mass i * B i j = mass j * B j i`, and `fr` is an involution preserving `mass` and `B`; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the level-71 Brandt data (dimension equal to the supersingular count, Eichler mass formula, nonnegativity, row sums 3, mass-self-adjointness, Fricke involution and isometry) entering the level-71 cascade level. -/
 @[blueprint "thm:rh-fillm8-good71"]
 theorem good71 : c71.Good 71 := by p2m_exact_reverting @P2MW.S_RH_FillM8_good71.solution
 

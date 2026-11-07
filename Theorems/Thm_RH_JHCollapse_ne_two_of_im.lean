@@ -14,7 +14,7 @@ namespace RH.JHCollapse
 
 section
 
-/-- If `s.im != 0` then `s != 2`. Proof path: RH.DLadder e8/d4/d2 lines (rh_strip_of_e8_lines, e8_lines_of_rh ...; dimension-collapse route, batch B1) — wires Jensen hyperbolicity and Hardy into the dimension-collapse lines -/
+/-- If `s.im != 0` then `s != 2`. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — an elementary fact (a number with nonzero imaginary part is not 2) used in wiring Jensen hyperbolicity and Hardy's theorem into the dimension-collapse line statements. -/
 @[blueprint "thm:rh-jhcollapse-ne-two-of-im"]
 lemma ne_two_of_im {s : ℂ} (h : s.im ≠ 0) : s ≠ 2 := by p2m_exact_reverting @P2MW.S_RH_JHCollapse_ne_two_of_im.solution
 

@@ -27,7 +27,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For `0 < u < 1/100`, `deriv Phi u < 0`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Φ'<0 on (0,1/100) (Pólya 1926); closed in JensenClosed/JensenHardyCollapse, SORRY in Jensen.lean -/
+/-- For `0 < u < 1/100`, `deriv Phi u < 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ' < 0 on (0, 1/100), one range of the degree-2 Jensen argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-deriv-phi-neg-of-lt"]
 theorem deriv_Phi_neg_of_lt {u : ℝ} (hu0 : 0 < u) (hu : u < 1 / 100) : deriv Phi u < 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_deriv_Phi_neg_of_lt.solution
 

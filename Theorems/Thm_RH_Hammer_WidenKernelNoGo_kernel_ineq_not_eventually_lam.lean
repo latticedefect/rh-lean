@@ -18,7 +18,7 @@ namespace RH.Hammer.WidenKernelNoGo
 section
 open MeasureTheory RH.Thesis RH.Thesis.GoldenNotEventually
 
-/-- For $\lambda>1$ and $y\ge2$ there is no $\tau_1$ with $\tfrac12(k(\tau)-k(\tau/\lambda))\le P_{1,x}(\tau)-P_{\lambda,y}(\tau)$ for all $\tau\ge\tau_1$. Proof path: widen_core dilation route (refutes a PROOF STRATEGY, not widen_core) — golden no-go for ANY stretch lam>1 and y>=2: pointwise kernel domination of the stretched step fails eventually -/
+/-- For $\lambda>1$ and $y\ge2$ there is no $\tau_1$ with $\tfrac12(k(\tau)-k(\tau/\lambda))\le P_{1,x}(\tau)-P_{\lambda,y}(\tau)$ for all $\tau\ge\tau_1$. -/
 @[blueprint "thm:rh-hammer-widenkernelnogo-kernel-ineq-not-eventually-lam"]
 theorem kernel_ineq_not_eventually_lam {lam x y : ℝ} (hl : 1 < lam) (hy : 2 ≤ y) :
     ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (archKernel τ - archKernel (τ / lam)) / 2

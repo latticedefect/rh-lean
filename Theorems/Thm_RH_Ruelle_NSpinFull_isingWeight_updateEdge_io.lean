@@ -19,7 +19,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For $i\ne j$, $i\in S$, $j\notin S$, adding $t$ on edge $(i,j)$ multiplies the weight of $S$ by $e^{-2\beta t}$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma -/
+/-- For $i\ne j$, $i\in S$, $j\notin S$, adding $t$ on edge $(i,j)$ multiplies the weight of $S$ by $e^{-2\beta t}$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — weight lemma under an edge update, supporting the Lee-Yang induction on edges. -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-io"]
 lemma isingWeight_updateEdge_io (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
     (hij : i ≠ j) (t : ℝ) (S : Finset (Fin n)) (hiS : i ∈ S) (hjS : j ∉ S) :

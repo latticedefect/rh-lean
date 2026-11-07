@@ -23,7 +23,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `t >= 4/25`, `4.326 <= Yv t`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- For `t >= 4/25`, `4.326 <= Yv t`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-yv-ge"]
 theorem Yv_ge {t : ℝ} (ht : 4 / 25 ≤ t) : 4.326 ≤ Yv t := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_Yv_ge.solution
 

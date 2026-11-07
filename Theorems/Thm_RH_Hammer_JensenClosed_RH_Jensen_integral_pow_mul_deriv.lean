@@ -50,7 +50,7 @@ open RH.Thesis.Polya
 variable (f : ℝ → ℝ)
 variable {f}
 
-/-- Integration by parts on $(0,\infty)$: $\int t^{2k+1}f'(t)\,dt=-(2k+1)\int t^{2k}f(t)\,dt$ under integrability and boundary-decay hypotheses. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — log-concavity of f(√s) ⇒ moment inequality (integration by parts + symmetrisation) -/
+/-- Integration by parts on $(0,\infty)$: $\int t^{2k+1}f'(t)\,dt=-(2k+1)\int t^{2k}f(t)\,dt$ under integrability and boundary-decay hypotheses. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the moment inequality from log-concavity of f(√s), by integration by parts and symmetrisation, for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-integral-pow-mul-deriv"]
 theorem integral_pow_mul_deriv {f' : ℝ → ℝ} (hderiv : ∀ t ∈ Set.Ioi (0 : ℝ), HasDerivAt f (f' t) t)
     (hint : ∀ k : ℕ, IntegrableOn (fun t => t ^ k * f t) (Set.Ioi 0))

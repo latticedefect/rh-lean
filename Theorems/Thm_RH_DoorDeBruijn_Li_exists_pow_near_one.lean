@@ -21,7 +21,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- For finitely many unit complex numbers there are arbitrarily large $n$ with every $u_i^n$ within $\varepsilon$ of 1. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — simultaneous Dirichlet/pigeonhole: unit-modulus u_i have common n with u_i^n≈1 -/
+/-- For finitely many unit complex numbers there are arbitrarily large $n$ with every $u_i^n$ within $\varepsilon$ of 1. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — simultaneous Dirichlet approximation by pigeonhole: unit-modulus numbers u_i have a common n with u_i^n close to 1. -/
 @[blueprint "thm:rh-doordebruijn-li-exists-pow-near-one"]
 theorem exists_pow_near_one {ι : Type*} (S : Finset ι) (u : ι → ℂ) (hu : ∀ i ∈ S, ‖u i‖ = 1)
     {ε : ℝ} (hε : 0 < ε) (N : ℕ) :

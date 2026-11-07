@@ -23,7 +23,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Interval enclosure of $\sigma=p(y)+4p(4y)X^3+\rho$ from enclosures of $y$, $X$ and a bound on $\rho$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- Interval enclosure of $\sigma=p(y)+4p(4y)X^3+\rho$ from enclosures of $y$, $X$ and a bound on $\rho$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-sigma-encl"]
 theorem sigma_encl (c : List ℝ) {y X ρ ylo yhi Xlo Xhi T : ℝ} (hy1 : ylo ≤ y) (hy2 : y ≤ yhi) (hylo : 0 ≤ ylo)
     (hX1 : Xlo ≤ X) (hX2 : X ≤ Xhi) (hXlo : 0 ≤ Xlo) (hρ : |ρ| ≤ T) :

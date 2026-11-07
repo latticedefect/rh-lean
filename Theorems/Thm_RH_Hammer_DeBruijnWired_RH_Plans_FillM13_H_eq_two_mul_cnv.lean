@@ -19,7 +19,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 
-/-- $H_t(z)=2\,H^{\mathrm{DBN}}_{4t}(2z)$, relating the two normalisations. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — H t z = 2·H_CNV(4t,2z) -/
+/-- $H_t(z)=2\,H^{\mathrm{DBN}}_{4t}(2z)$, relating the two normalisations. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the normalisation identity H t z = 2·H_classical(4t, 2z) between the thesis flow and the classical de Bruijn–Newman flow. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-h-eq-two-mul-cnv"]
 theorem H_eq_two_mul_cnv (t : ℝ) (z : ℂ) :
     RH.Thesis.Polya.H t z = 2 * DeBruijnNewman.H (4 * t) (2 * z) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_H_eq_two_mul_cnv.solution

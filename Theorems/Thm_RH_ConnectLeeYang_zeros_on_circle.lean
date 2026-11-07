@@ -21,7 +21,7 @@ namespace RH.ConnectLeeYang
 section
 open Complex Filter Topology
 
-/-- If `P` has no zero in the open unit disc and `P z = 0` implies `P (1 / conj z) = 0` for `z ≠ 0`, then every zero of `P` has `‖z‖ = 1`. Proof path: real-zero door (Lee-Yang class) — Lee-Yang + self-inversive => zeros on circle -/
+/-- If `P` has no zero in the open unit disc and `P z = 0` implies `P (1 / conj z) = 0` for `z ≠ 0`, then every zero of `P` has `‖z‖ = 1`. Proof path: rh_of_leeYang_approximants (Lee-Yang self-inversive approximants P_k(e^{i sigma_k t}) converging locally uniformly to xiLine imply RH) — zeros of a polynomial with no zeros in the unit disc and a self-inversive zero set lie on the unit circle. -/
 @[blueprint "thm:rh-connectleeyang-zeros-on-circle"]
 theorem zeros_on_circle {P : ℂ → ℂ}
     (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0)

@@ -23,7 +23,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- `psiT (t + s) u = psiT t u * exp (s * u^2)`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 2b cosh(a_k u)^(k+1) → e^{s u²}; H t ↦ H (t+s) limit -/
+/-- `psiT (t + s) u = psiT t u * exp (s * u^2)`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — cosh(a_k u)^(k+1) tends to e^{s u²}, giving the limit H t ↦ H (t+s). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-psit-add"]
 theorem psiT_add (t s u : ℝ) : psiT (t + s) u = psiT t u * Real.exp (s * u ^ 2) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_psiT_add.solution
 

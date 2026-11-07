@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A quadratic form of shape L D Lᵀ with nonnegative diagonal D is nonnegative. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — L D L^T form with D>=0 is nonnegative -/
+/-- A quadratic form of shape L D Lᵀ with nonnegative diagonal D is nonnegative. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — an L D Lᵀ form with D ≥ 0 is nonnegative. -/
 @[blueprint "thm:rh-fillm8-qform-ldl-nonneg"]
 theorem qform_ldl_nonneg (L : Matrix n n ℝ) (D : n → ℝ) (hD : ∀ i, 0 ≤ D i) (v : n → ℝ) :
     0 ≤ v ⬝ᵥ ((L * diagonal D * Lᵀ) *ᵥ v) := by p2m_exact_reverting @P2MW.S_RH_FillM8_qform_ldl_nonneg.solution

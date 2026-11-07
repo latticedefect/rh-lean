@@ -21,7 +21,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- The de Bruijn-Newman constant in this normalisation is a quarter of the standard one. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — Λ_T = Λ_CNV/4 -/
+/-- The de Bruijn-Newman constant in this normalisation is a quarter of the standard one. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the relation Λ_T = Λ_classical/4 between the thesis and classical de Bruijn–Newman constants. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-lambdat-eq"]
 theorem lambdaT_eq : LambdaT = DeBruijnNewman.Lambda / 4 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_lambdaT_eq.solution
 

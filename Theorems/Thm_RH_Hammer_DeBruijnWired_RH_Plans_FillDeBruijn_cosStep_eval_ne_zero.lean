@@ -22,7 +22,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- If a real polynomial of degree at least 1 has all roots in $|\mathrm{Im}|\le b$, then $\cos(aD)Q$ has no zero $z$ with $\mathrm{Im}\,z>0$ and $(\mathrm{Im}\,z)^2>b^2-a^2$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — one cosine step moves the Im-strip: no zeros with Im² > b²-a² -/
+/-- If a real polynomial of degree at least 1 has all roots in $|\mathrm{Im}|\le b$, then $\cos(aD)Q$ has no zero $z$ with $\mathrm{Im}\,z>0$ and $(\mathrm{Im}\,z)^2>b^2-a^2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — one cosine step moves the imaginary strip: no zeros with Im² > b²-a². -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-cosstep-eval-ne-zero"]
 theorem cosStep_eval_ne_zero {Q : ℂ[X]} (hQ : IsReal Q) (hdeg : 1 ≤ Q.natDegree) {a : ℝ} (ha : 0 < a)
     {b : ℝ} (hb : ∀ z, Q.eval z = 0 → |z.im| ≤ b) {z : ℂ} (hY : 0 < z.im)

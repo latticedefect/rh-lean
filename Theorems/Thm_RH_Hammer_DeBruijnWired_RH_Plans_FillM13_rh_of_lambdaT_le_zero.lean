@@ -20,7 +20,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- If some $H_s$ is real-rooted and $\Lambda\le0$, then the Riemann Hypothesis holds. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent); also an RH-concluding/↔ statement not in ROUTES — DOOR: (∃ s, RealRooted s) → Λ_T ≤ 0 → RiemannHypothesis -/
+/-- If some $H_s$ is real-rooted and $\Lambda\le0$, then the Riemann Hypothesis holds. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — RH from real-rootedness at some time together with Λ_T ≤ 0. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-rh-of-lambdat-le-zero"]
 theorem rh_of_lambdaT_le_zero (hne : ∃ s, RealRooted s) (h : LambdaT ≤ 0) : _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_rh_of_lambdaT_le_zero.solution
 

@@ -20,7 +20,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis MeasureTheory
 
-/-- `cosTransform_add_win` states that for windows `f`, `g` at level `x`, `cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform linear in windows (needed for polarisation) -/
+/-- `cosTransform_add_win` states that for windows `f`, `g` at level `x`, `cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — the cosine transform is linear in windows, needed for polarisation. -/
 @[blueprint "thm:rh-naturalofmeasure-costransform-add-win"]
 lemma cosTransform_add_win {x : ℝ} {f g : ℝ → ℝ} (hf : IsWindow x f) (hg : IsWindow x g) (τ : ℝ) :
     cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ := by p2m_exact_reverting @P2MW.S_RH_NaturalOfMeasure_cosTransform_add_win.solution

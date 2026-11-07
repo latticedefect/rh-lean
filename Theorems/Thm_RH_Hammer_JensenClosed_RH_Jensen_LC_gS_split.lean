@@ -26,7 +26,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- The generic series splits as $K(\sum_{n<m}fN_n+\rho)$ with an explicit geometric tail bound on $\rho$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — explicit geometric tail for Φ^(k) series -/
+/-- The generic series splits as $K(\sum_{n<m}fN_n+\rho)$ with an explicit geometric tail bound on $\rho$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — an explicit geometric tail bound for the Φ^(k) series, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-gs-split"]
 theorem gS_split (c : List ℝ) {m : ℕ} (hm : 1 ≤ m) (u : ℝ) {q0 : ℝ} (hq0 : q0 < 1)
     (hq : Real.exp (-((2 * m + 1) * Yv u - 2 * (c.length + 1) / m)) ≤ q0) :

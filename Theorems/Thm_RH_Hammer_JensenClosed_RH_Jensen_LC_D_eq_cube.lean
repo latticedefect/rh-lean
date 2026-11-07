@@ -20,7 +20,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `t != 0`, `Dfun t = t^3 * (S 0 t * ((t S 2 t - S 1 t)/t^3) - (S 1 t / t)^2)`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — D≤0 from evenness + monotone chain α↑ β↓ -/
+/-- For `t != 0`, `Dfun t = t^3 * (S 0 t * ((t S 2 t - S 1 t)/t^3) - (S 1 t / t)^2)`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — D ≤ 0 from evenness and a monotone chain with α increasing and β decreasing, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-d-eq-cube"]
 theorem D_eq_cube {t : ℝ} (ht : t ≠ 0) :
     Dfun t = t ^ 3 * (S 0 t * ((t * S 2 t - S 1 t) / t ^ 3) - (S 1 t / t) ^ 2) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_D_eq_cube.solution

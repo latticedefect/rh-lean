@@ -24,7 +24,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $n=j+m$, $|fN|\le m^2|p|(m^2y)e^{-(m^2-1)y}\cdot q^j$ with $q=\exp(-((2m+1)y-2(\mathrm{len}+1)/m))$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — explicit geometric tail for Φ^(k) series -/
+/-- For $n=j+m$, $|fN|\le m^2|p|(m^2y)e^{-(m^2-1)y}\cdot q^j$ with $q=\exp(-((2m+1)y-2(\mathrm{len}+1)/m))$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — an explicit geometric tail bound for the Φ^(k) series, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-abs-fn-le"]
 theorem abs_fN_le (c : List ℝ) {m : ℕ} (hm : 1 ≤ m) {y : ℝ} (hy : 0 ≤ y) (j : ℕ) :
     |fN (pl c) y (j + m)| ≤ ((m : ℝ) ^ 2 * pl (absL c) ((m : ℝ) ^ 2 * y) *

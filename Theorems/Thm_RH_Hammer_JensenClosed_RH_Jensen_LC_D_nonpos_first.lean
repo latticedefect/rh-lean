@@ -24,7 +24,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- On $(0,b]$ with $b\le u_1$, $D\le0$ follows from $\beta\le\Phi^{(4)}(0)/3$, $\Phi\le\Phi(0)$ and explicit numerical bounds. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — D≤0 from evenness + monotone chain α↑ β↓ -/
+/-- On $(0,b]$ with $b\le u_1$, $D\le0$ follows from $\beta\le\Phi^{(4)}(0)/3$, $\Phi\le\Phi(0)$ and explicit numerical bounds. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — D ≤ 0 from evenness and a monotone chain with α increasing and β decreasing, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-d-nonpos-first"]
 theorem D_nonpos_first (hpos : ∀ t, 0 < t → 0 < S 0 t) (C : Chain) {b A0 A4 al : ℝ} (hb : 0 < b) (hbu : b ≤ u1)
     (h0 : S 0 0 ≤ A0) (h4 : S 4 0 ≤ A4) (hal : S 1 b ≤ b * al) (hal0 : al < 0) (hA0 : 0 ≤ A0)

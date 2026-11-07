@@ -21,7 +21,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Given $\Phi>0$, `Dfun t <= 0` on $(0,4/25]$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — numeric certificates for Φ^(k) at grid points; Φ^(6)≤0 on [0,4/25] -/
+/-- Given $\Phi>0$, `Dfun t <= 0` on $(0,4/25]$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — numeric bounds for Φ^(k) at grid points, giving Φ^(6) ≤ 0 on [0,4/25], in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-d-nonpos-small"]
 theorem D_nonpos_small (hpos : ∀ t, 0 < t → 0 < S 0 t) : ∀ t ∈ Set.Ioc 0 u1, Dfun t ≤ 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_D_nonpos_small.solution
 

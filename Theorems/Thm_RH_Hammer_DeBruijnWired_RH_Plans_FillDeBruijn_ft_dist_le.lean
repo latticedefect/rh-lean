@@ -28,7 +28,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For `s > 0` and `‖z‖ <= R`, `dist ((cosOp (aSeq s k))^[k+1] (H t) z) (H (t+s) z) <= errInt t s R k`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 2b cosh(a_k u)^(k+1) → e^{s u²}; H t ↦ H (t+s) limit -/
+/-- For `s > 0` and `‖z‖ <= R`, `dist ((cosOp (aSeq s k))^[k+1] (H t) z) (H (t+s) z) <= errInt t s R k`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — cosh(a_k u)^(k+1) tends to e^{s u²}, giving the limit H t ↦ H (t+s). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-ft-dist-le"]
 theorem ft_dist_le {t s : ℝ} (hs : 0 < s) {R : ℝ} {z : ℂ} (hz : ‖z‖ ≤ R) (k : ℕ) :
     dist ((cosOp (aSeq s k))^[k + 1] (RH.Thesis.Polya.H t) z) (RH.Thesis.Polya.H (t + s) z)

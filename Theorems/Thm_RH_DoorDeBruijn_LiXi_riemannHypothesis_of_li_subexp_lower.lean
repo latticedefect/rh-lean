@@ -20,7 +20,7 @@ section
 open Complex Finset Filter Topology
 open RH.Thesis RH.Thesis.Xi
 
-/-- If for every `b > 1` there is `C` with `-C * b^n <= liCoeff n` for all `n`, then Mathlib's `RiemannHypothesis` holds. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — DOOR: ∀b>1 ∃C ∀n, -C b^n ≤ λ_n ⇒ Mathlib RiemannHypothesis -/
+/-- If for every `b > 1` there is `C` with `-C * b^n <= liCoeff n` for all `n`, then Mathlib's `RiemannHypothesis` holds. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the statement of the door itself: ∀ b > 1, ∃ C, ∀ n, -C b^n ≤ λ_n implies RH. -/
 @[blueprint "thm:rh-doordebruijn-lixi-riemannhypothesis-of-li-subexp-lower"]
 theorem riemannHypothesis_of_li_subexp_lower
     (hC : ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ liCoeff n) :

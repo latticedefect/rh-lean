@@ -26,7 +26,7 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 open RH.Thesis RH.ConnectWeil
 
-/-- For windows phi_i with gram x phi *ᵥ x0 = poleVec phi and poleVec phi.x0 < 0, HodgeHyp (negForm (gram x phi)) x0 holds iff every pair u, w has a nonzero combination with non-negative gram-square; symmetry of gram is not needed. Proof path: door RH.ConnectWeil.riemannHypothesis_of_matrices — Hodge hypothesis on the Weil Gram <-> index<=1 -/
+/-- For windows phi_i with gram x phi *ᵥ x0 = poleVec phi and poleVec phi.x0 < 0, HodgeHyp (negForm (gram x phi)) x0 holds iff every pair u, w has a nonzero combination with non-negative gram-square; symmetry of gram is not needed. Proof path: riemannHypothesis_of_matrices (photon-free positivity of the Weil Gram matrix on windows, for every n ≥ 2, implies RH) — the Hodge hypothesis for the Weil Gram matrix is equivalent to index at most 1. -/
 @[blueprint "thm:rh-hodge-weil-hodgehyp-iff-index-le-one"]
 theorem weil_hodgeHyp_iff_index_le_one {ι : Type*} [Fintype ι] [DecidableEq ι] {y : ℝ} {φ : ι → ℝ → ℝ}
     (hφ : ∀ i, IsWindow y (φ i)) (hA : ArchInt φ) (x : ℝ) (x₀ : ι → ℝ)

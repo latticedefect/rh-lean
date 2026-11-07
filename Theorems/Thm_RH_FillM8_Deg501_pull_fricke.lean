@@ -22,7 +22,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- If the fibre map intertwines the involutions and masses are invariant, the pullback commutes with the involutions. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — Fricke commutes with pullback -/
+/-- If the fibre map intertwines the involutions and masses are invariant, the pullback commutes with the involutions. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the Fricke involution commutes with pullback. -/
 @[blueprint "thm:rh-fillm8-deg501-pull-fricke"]
 theorem pull_fricke {ι κ : Type} {a : κ → ι} {m1 : ι → ℝ} {m3 : κ → ℝ} {f1 : ι → ι} {f3 : κ → κ}
     (hfr : ∀ c, a (f3 c) = f1 (a c)) (hm3 : ∀ c, m3 (f3 c) = m3 c) (hm1 : ∀ j, m1 (f1 j) = m1 j) (x : ι → ℝ) :

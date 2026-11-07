@@ -24,7 +24,7 @@ section
 open scoped RealInnerProductSpace
 open RH.WeilCS RH.CascadeBridge RH.EsTower
 
-/-- `N23`, `N67`, `N107` and `N167`, the normalised levels of `c23`, `c67`, `c107`, `c167`, each satisfy `B H H = 83 ^ 2`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — chain 23->67->107->167 has one photon norm 83^2 (equal to the sealed level167) -/
+/-- `N23`, `N67`, `N107` and `N167`, the normalised levels of `c23`, `c67`, `c107`, `c167`, each satisfy `B H H = 83 ^ 2`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the chain of levels 23, 67, 107, 167 has a single photon self-pairing 83^2, equal to that at level 167. -/
 @[blueprint "thm:rh-fillm8-chain-photon-sq"]
 theorem chain_photon_sq :
     N23.B N23.H N23.H = 83 ^ 2 ∧ N67.B N67.H N67.H = 83 ^ 2 ∧

@@ -31,7 +31,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- Parity transfers through a derivative: if $f(-u)=sf(u)$ on $|u|<a$ and $g=f'$ then $g(-u)=-sg(u)$ there. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Φ^(k) as series; parity ⇒ Φ'(0)=Φ'''(0)=Φ^(5)(0)=0 -/
+/-- Parity transfers through a derivative: if $f(-u)=sf(u)$ on $|u|<a$ and $g=f'$ then $g(-u)=-sg(u)$ there. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ^(k) as a series, and vanishing of Φ'(0), Φ'''(0), Φ^(5)(0) by parity, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-parity-deriv"]
 theorem parity_deriv {f g : ℝ → ℝ} {a s : ℝ} (hf : ∀ u, |u| < a → f (-u) = s * f u)
     (hg : ∀ u, |u| < a → HasDerivAt f (g u) u) : ∀ u, |u| < a → g (-u) = -s * g u := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_parity_deriv.solution

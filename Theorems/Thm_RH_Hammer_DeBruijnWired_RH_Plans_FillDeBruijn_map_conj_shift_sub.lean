@@ -22,7 +22,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- Conjugating the coefficients of `X - C (a*I)` gives `X + C (a*I)`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 1 polynomial case: cosine step shrinks the Im-strip -/
+/-- Conjugating the coefficients of `X - C (a*I)` gives `X + C (a*I)`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — polynomial case of the strip argument: a cosine step shrinks the imaginary strip. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-map-conj-shift-sub"]
 theorem map_conj_shift_sub (a : ℝ) :
     ((X - C ((a : ℂ) * I) : ℂ[X]).map (starRingEnd ℂ)) = X + C ((a : ℂ) * I) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_map_conj_shift_sub.solution

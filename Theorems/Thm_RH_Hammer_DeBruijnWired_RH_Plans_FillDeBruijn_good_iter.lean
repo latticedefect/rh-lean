@@ -21,7 +21,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 
-/-- If `Good Q b`, `0 <= b`, `a > 0`, then `(cosStep a)^[N] Q` satisfies `Good _ (sqrt (max (b^2 - N*a^2) 0))`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 1 polynomial case: cosine step shrinks the Im-strip -/
+/-- If `Good Q b`, `0 <= b`, `a > 0`, then `(cosStep a)^[N] Q` satisfies `Good _ (sqrt (max (b^2 - N*a^2) 0))`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — polynomial case of the strip argument: a cosine step shrinks the imaginary strip. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-good-iter"]
 theorem good_iter {Q : ℂ[X]} {b : ℝ} (hb0 : 0 ≤ b) (hQ : Good Q b) {a : ℝ} (ha : 0 < a) (N : ℕ) :
     Good ((cosStep a)^[N] Q) (Real.sqrt (max (b ^ 2 - N * a ^ 2) 0)) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_good_iter.solution

@@ -22,7 +22,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- For `y >= 4.326`, `exp (-(3y)) <= 2310611 / 10^12`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- For `y >= 4.326`, `exp (-(3y)) <= 2310611 / 10^12`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-exp-neg-three-le"]
 theorem exp_neg_three_le {y : ℝ} (hy : 4.326 ≤ y) : Real.exp (-(3 * y)) ≤ 2310611 / 1000000000000 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_exp_neg_three_le.solution
 

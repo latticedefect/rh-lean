@@ -24,7 +24,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- In the Hadamard factorisation $\xi(s)=e^{A+Bs}\cdot$(canonical product), the constant $B$ can be taken real. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Hadamard factor exponent B is real for ξ -/
+/-- In the Hadamard factorisation $\xi(s)=e^{A+Bs}\cdot$(canonical product), the constant $B$ can be taken real. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the Hadamard factor exponent B is real for ξ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-hadamard-b-real"]
 theorem hadamard_B_real : ∃ A : ℂ, ∃ B : ℝ, ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_hadamard_B_real.solution
 

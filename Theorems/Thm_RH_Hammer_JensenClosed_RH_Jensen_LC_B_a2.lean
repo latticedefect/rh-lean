@@ -22,7 +22,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- `(1/10) * S 2 (1/10) - S 1 (1/10)` is at most an explicit numerical bound. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — numeric certificates for Φ^(k) at grid points; Φ^(6)≤0 on [0,4/25] -/
+/-- `(1/10) * S 2 (1/10) - S 1 (1/10)` is at most an explicit numerical bound. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — numeric bounds for Φ^(k) at grid points, giving Φ^(6) ≤ 0 on [0,4/25], in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-b-a2"]
 theorem B_a2 : (1 / 10 : ℝ) * S 2 (1 / 10 : ℝ) - S 1 (1 / 10 : ℝ) ≤ (1739005043973 / 20000000000000 : ℝ) * (73044437273 / 50000000000 : ℝ) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_B_a2.solution
 

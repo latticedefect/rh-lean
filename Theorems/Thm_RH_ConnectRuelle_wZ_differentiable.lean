@@ -25,7 +25,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- `wZ n J β σ ω c` is an entire function of `t`. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — wZ entire -/
+/-- `wZ n J β σ ω c` is an entire function of `t`. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — wZ is entire. -/
 @[blueprint "thm:rh-connectruelle-wz-differentiable"]
 theorem wZ_differentiable (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ) :
     Differentiable ℂ (wZ n J β σ ω c) := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_wZ_differentiable.solution

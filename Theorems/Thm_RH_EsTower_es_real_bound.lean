@@ -21,7 +21,7 @@ namespace RH.EsTower
 section
 open scoped RealInnerProductSpace
 
-/-- If `0 < ℓ`, `‖α‖ = √ℓ` and `α^2 - a*α + ℓ = 0` in `ℂ`, then `a.im = 0` and `|a.re| ≤ 2 * √ℓ` (indeed `a = α + conj α`). Proof path: ramanujan chain (hypothesis of pencil_of_eichler) — Eichler-Shimura: Fr+Ver=T, |eig Fr|=sqrt l gives real eigenvalues |a|<=2 sqrt l -/
+/-- If `0 < ℓ`, `‖α‖ = √ℓ` and `α^2 - a*α + ℓ = 0` in `ℂ`, then `a.im = 0` and `|a.re| ≤ 2 * √ℓ` (indeed `a = α + conj α`). -/
 @[blueprint "thm:rh-estower-es-real-bound"]
 theorem es_real_bound (ℓ : ℕ) (hℓ : 0 < ℓ) (α a : ℂ) (hα : ‖α‖ = Real.sqrt ℓ)
     (hes : α ^ 2 - a * α + (ℓ : ℂ) = 0) : a.im = 0 ∧ abs a.re ≤ 2 * Real.sqrt ℓ := by p2m_exact_reverting @P2MW.S_RH_EsTower_es_real_bound.solution

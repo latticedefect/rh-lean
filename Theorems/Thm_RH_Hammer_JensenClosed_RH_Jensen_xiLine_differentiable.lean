@@ -26,7 +26,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `xiLine` is differentiable on `ℂ`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — Ξ(z)=Σγ(m)(-z²)^m/m! (hasSum), γ>0 -/
+/-- `xiLine` is differentiable on `ℂ`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the power series of Ξ with positive coefficients γ(m). -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-xiline-differentiable"]
 theorem xiLine_differentiable : Differentiable ℂ xiLine := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_xiLine_differentiable.solution
 

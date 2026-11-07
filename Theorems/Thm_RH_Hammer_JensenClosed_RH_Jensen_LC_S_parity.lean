@@ -23,7 +23,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `k <= 5` and `|u| < 1/4`, `S k (-u) = (-1)^k * S k u`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Φ^(k) as series; parity ⇒ Φ'(0)=Φ'''(0)=Φ^(5)(0)=0 -/
+/-- For `k <= 5` and `|u| < 1/4`, `S k (-u) = (-1)^k * S k u`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ^(k) as a series, and vanishing of Φ'(0), Φ'''(0), Φ^(5)(0) by parity, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-s-parity"]
 theorem S_parity : ∀ k : ℕ, k ≤ 5 → ∀ u, |u| < 1 / 4 → S k (-u) = (-1) ^ k * S k u := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_S_parity.solution
 

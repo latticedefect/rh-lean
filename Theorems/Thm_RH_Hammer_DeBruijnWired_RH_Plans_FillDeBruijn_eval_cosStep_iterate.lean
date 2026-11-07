@@ -24,7 +24,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- `((cosStep a)^[N] Q).eval z = (cosOp a)^[N] (w ↦ Q.eval w) z`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 4 assembly: polynomial case → H at t₀=0 (Hurwitz) -/
+/-- `((cosStep a)^[N] Q).eval z = (cosOp a)^[N] (w ↦ Q.eval w) z`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — assembly: the polynomial case passes to H at t₀ = 0 by Hurwitz's theorem. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-eval-cosstep-iterate"]
 theorem eval_cosStep_iterate (a : ℝ) (Q : ℂ[X]) (N : ℕ) (z : ℂ) :
     ((cosStep a)^[N] Q).eval z = (cosOp a)^[N] (fun w => Q.eval w) z := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_eval_cosStep_iterate.solution

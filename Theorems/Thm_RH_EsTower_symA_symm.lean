@@ -19,7 +19,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ)
 
 include hm in
-/-- If `m i * B i j = m j * B j i` for all `i j` and `m > 0`, then `symA m B` (the matrix `√m i * B i j / √m j`) equals its transpose. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- If `m i * B i j = m j * B j i` for all `i j` and `m > 0`, then `symA m B` (the matrix `√m i * B i j / √m j`) equals its transpose. -/
 @[blueprint "thm:rh-estower-syma-symm"]
 theorem symA_symm (hsa : ∀ i j, m i * B i j = m j * B j i) : (symA m B)ᵀ = symA m B := by p2m_exact_reverting @P2MW.S_RH_EsTower_symA_symm.solution
 

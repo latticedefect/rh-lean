@@ -19,7 +19,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Linearity: if $e=ac-d$ as polynomials then $gS(pl\,e)=a\,gS(pl\,c)-gS(pl\,d)$ on $u\ge0$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- Linearity: if $e=ac-d$ as polynomials then $gS(pl\,e)=a\,gS(pl\,c)-gS(pl\,d)$ on $u\ge0$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-gs-lin"]
 theorem gS_lin {c d e : List ℝ} {a : ℝ} (he : ∀ y, pl e y = a * pl c y - pl d y) (u : ℝ) (hu : 0 ≤ u) :
     gS (pl e) u = a * gS (pl c) u - gS (pl d) u := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_gS_lin.solution

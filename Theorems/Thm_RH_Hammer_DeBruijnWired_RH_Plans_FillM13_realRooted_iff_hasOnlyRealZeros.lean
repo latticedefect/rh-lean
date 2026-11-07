@@ -19,7 +19,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 
-/-- $H_t$ is real-rooted iff the de Bruijn-Newman function at $4t$ has only real zeros. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — RealRooted t ↔ P2M HasOnlyRealZeros (4t) -/
+/-- $H_t$ is real-rooted iff the de Bruijn-Newman function at $4t$ has only real zeros. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — RealRooted t is equivalent to the classical HasOnlyRealZeros (4t). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-realrooted-iff-hasonlyrealzeros"]
 theorem realRooted_iff_hasOnlyRealZeros (t : ℝ) :
     RealRooted t ↔ DeBruijnNewman.HasOnlyRealZeros (4 * t) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_realRooted_iff_hasOnlyRealZeros.solution

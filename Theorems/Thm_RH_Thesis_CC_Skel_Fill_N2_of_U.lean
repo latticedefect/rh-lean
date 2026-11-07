@@ -30,7 +30,7 @@ section
 open RH.Thesis MeasureTheory Real Set
 open scoped FourierTransform
 
-/-- From `SonTrUpper` and the identity `sonTr g = archPart g + epsForm ε g`, conclude `epsForm ε g ≤ 17 (∫g)²` on photon-free windows of level `x ∈ (1,2]`. Proof path: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — sealed Skel.eps_form_bound follows from SonTrUpper -/
+/-- From `SonTrUpper` and the identity `sonTr g = archPart g + epsForm ε g`, conclude `epsForm ε g ≤ 17 (∫g)²` on photon-free windows of level `x ∈ (1,2]`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — eps_form_bound follows from SonTrUpper. -/
 @[blueprint "thm:thesis-cc-skel-fill-n2-of-u"]
 theorem N2_of_U (hU : SonTrUpper) (ε : ℝ → ℝ)
     (hid : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →

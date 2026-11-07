@@ -20,7 +20,7 @@ section
 open RH.WeilCS RH.NaturalHodge RH.NaturalHodge.L167 RH.CascadeBridge
 open RH.Thesis
 
-/-- If a linear map e between two WLevels sends the photon to the photon and intertwines T p on the photon at a prime p in both prime sets, then weight - 1 agrees (natural-number subtraction) for the two levels. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — Hecke compatibility of a photon-preserving map forces equal weights (negative result: e_T cannot hold between rungs of different weights at a shared prime) -/
+/-- If a linear map e between two WLevels sends the photon to the photon and intertwines T p on the photon at a prime p in both prime sets, then weight - 1 agrees (natural-number subtraction) for the two levels. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a photon-preserving map between levels that is Hecke-compatible at a prime shared by both levels forces equal weights. -/
 @[blueprint "thm:rh-wlevel-weight-eq-of-hecke"]
 theorem weight_eq_of_hecke (L L' : WLevel) (e : L.V →ₗ[ℝ] L'.V) (he : e L.H = L'.H) {p : ℕ}
     (hp : p ∈ L.primes) (hp' : p ∈ L'.primes) (hT : e (L.T p L.H) = L'.T p (e L.H)) :

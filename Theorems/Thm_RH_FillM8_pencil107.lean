@@ -25,7 +25,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `HodgeHyp (pencilForm LD107.m (2 * Real.sqrt 2) (LD107.B 2)) (fun _ => 1)`: the pencil form of `LD107`, built from the integer data `c107`, satisfies the Hodge index property with the constant photon `1`, from the kernel-checked certificates `good107`, `r107`, `ram107`. Proof path: ramanujan chain — pencil HodgeHyp at q=107 -/
+/-- `HodgeHyp (pencilForm LD107.m (2 * Real.sqrt 2) (LD107.B 2)) (fun _ => 1)`: the pencil form of `LD107`, built from the integer data `c107`, satisfies the Hodge index property with the constant photon `1`, from the kernel-checked certificates `good107`, `r107`, `ram107`. -/
 @[blueprint "thm:rh-fillm8-pencil107"]
 theorem pencil107 : HodgeHyp (pencilForm LD107.m (2 * Real.sqrt 2) (LD107.B 2)) (fun _ => 1) := by p2m_exact_reverting @P2MW.S_RH_FillM8_pencil107.solution
 

@@ -26,7 +26,7 @@ open scoped RealInnerProductSpace
 open RH.WeilCS RH.CascadeBridge RH.EsTower
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- The photon of the cascade level built from a good certificate has squared norm ((q − 1)/2)². Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — photon square ((q-1)/2)^2 -/
+/-- The photon of the cascade level built from a good certificate has squared norm ((q − 1)/2)². Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the photon self-pairing at level q is ((q-1)/2)^2. -/
 @[blueprint "thm:rh-fillm8-brandtcert-cascadelevel-photon-sq"]
 theorem cascadeLevel_photon_sq (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q) :
     (c.cascadeLevel hq hq2 hg).B (c.cascadeLevel hq hq2 hg).H (c.cascadeLevel hq hq2 hg).H

@@ -22,7 +22,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- For $|\mathrm{Re}\rho|\le1$ and $|w_\rho|\le W$, $|\mathrm{Re}(1-w_\rho^n)|\le(n+n^2W^n)/|\rho|^2$. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — |Re(1-w^n)| ≤ (n+n²W^n)/‖ρ‖² (termwise bound) -/
+/-- For $|\mathrm{Re}\rho|\le1$ and $|w_\rho|\le W$, $|\mathrm{Re}(1-w_\rho^n)|\le(n+n^2W^n)/|\rho|^2$. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the termwise bound |Re(1-w^n)| ≤ (n+n²W^n)/‖ρ‖². -/
 @[blueprint "thm:rh-doordebruijn-li-re-one-sub-pow-le"]
 theorem re_one_sub_pow_le {ρ : ℂ} (hρ : ρ ≠ 0) (hre : |ρ.re| ≤ 1) {W : ℝ} (hW1 : 1 ≤ W)
     (hw : ‖wOf ρ‖ ≤ W) (n : ℕ) :

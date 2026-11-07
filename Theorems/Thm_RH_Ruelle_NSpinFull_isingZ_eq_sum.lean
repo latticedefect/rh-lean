@@ -20,7 +20,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- $Z(z)=\sum_{S}\mathrm{isingWeight}(S)\prod_{k\in S}z_k$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: definition unfold -/
+/-- $Z(z)=\sum_{S}\mathrm{isingWeight}(S)\prod_{k\in S}z_k$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — unfolds the definition of the Ising partition function as a sum, a supporting step of the Lee-Yang induction. -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingz-eq-sum"]
 lemma isingZ_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : Fin n → ℂ) :
     isingZ n J β z

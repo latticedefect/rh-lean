@@ -25,7 +25,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- For `Nonempty ι`, positive masses `m`, `B` with row sums `μ`, `m i * B i j = m j * B j i`, `b^2 ≤ μ^2`, and the pencil bound `∑ i, m i * (B *ᵥ v) i ^ 2 ≤ b^2 * ∑ i, m i * v i ^ 2` for all `v` with `m ⬝ᵥ v = 0`: `HodgeHyp (pencilForm m b B) (fun _ => 1)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound -/
+/-- For `Nonempty ι`, positive masses `m`, `B` with row sums `μ`, `m i * B i j = m j * B j i`, `b^2 ≤ μ^2`, and the pencil bound `∑ i, m i * (B *ᵥ v) i ^ 2 ≤ b^2 * ∑ i, m i * v i ^ 2` for all `v` with `m ⬝ᵥ v = 0`: `HodgeHyp (pencilForm m b B) (fun _ => 1)`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form from the Ramanujan bound. -/
 @[blueprint "thm:rh-estower-pencilform-hodge"]
 theorem pencilForm_hodge [Nonempty ι] (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ b : ℝ)
     (hrow : ∀ i, ∑ j, B i j = μ) (hsa : ∀ i j, m i * B i j = m j * B j i) (hbμ : b ^ 2 ≤ μ ^ 2)

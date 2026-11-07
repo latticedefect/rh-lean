@@ -16,7 +16,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- For `‖a‖ ≤ 1` and `‖z₁‖, ‖z₂‖ < 1`, the two-spin polynomial `1 + a * z₁ + conj a * z₂ + z₁ * z₂` is nonzero. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); generalises sealed RH.LeeYangPrimes.site — two-spin Lee-Yang with complex a, |a|<=1 -/
+/-- For `‖a‖ ≤ 1` and `‖z₁‖, ‖z₂‖ < 1`, the two-spin polynomial `1 + a * z₁ + conj a * z₂ + z₁ * z₂` is nonzero. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — two-spin Lee-Yang with complex parameter a, |a| ≤ 1, generalising the single-site factor. -/
 @[blueprint "thm:rh-ruelle-proof-lee-yang-two-spins"]
 theorem lee_yang_two_spins {a z₁ z₂ : ℂ}
     (ha : ‖a‖ ≤ 1) (hz₁ : ‖z₁‖ < 1) (hz₂ : ‖z₂‖ < 1) :

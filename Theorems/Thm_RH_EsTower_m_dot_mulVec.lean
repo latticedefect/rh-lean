@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- If `B` has row sums `μ` and `m i * B i j = m j * B j i`, then `m ⬝ᵥ (B *ᵥ D) = μ * (m ⬝ᵥ D)`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound -/
+/-- If `B` has row sums `μ` and `m i * B i j = m j * B j i`, then `m ⬝ᵥ (B *ᵥ D) = μ * (m ⬝ᵥ D)`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form from the Ramanujan bound. -/
 @[blueprint "thm:rh-estower-m-dot-mulvec"]
 theorem m_dot_mulVec (m : ι → ℝ) (B : Matrix ι ι ℝ) (μ : ℝ) (hrow : ∀ i, ∑ j, B i j = μ)
     (hsa : ∀ i j, m i * B i j = m j * B j i) (D : ι → ℝ) : m ⬝ᵥ (B *ᵥ D) = μ * (m ⬝ᵥ D) := by p2m_exact_reverting @P2MW.S_RH_EsTower_m_dot_mulVec.solution

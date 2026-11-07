@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 271` holds, obtained from `c271.bundle` with `good271`, `r271` and `ram271`: certificate data passing `Good 271` and an LDLᵀ certificate, `n = ssCount 271`, and a `CascadeLevel` of level `271`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 271: a CascadeLevel at q=271 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 271` holds, obtained from `c271.bundle` with `good271`, `r271` and `ram271`: certificate data passing `Good 271` and an LDLᵀ certificate, `n = ssCount 271`, and a `CascadeLevel` of level `271`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the tower level at q=271, satisfying the Hodge hypothesis, with dimension equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-b271"]
 theorem b271 : LevelBundle 271 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b271.solution
 

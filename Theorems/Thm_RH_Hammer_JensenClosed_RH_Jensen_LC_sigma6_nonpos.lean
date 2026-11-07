@@ -23,7 +23,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- The $\sigma_6\le0$ step on a $y$-subinterval, via shifted Horner upper bounds. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- The $\sigma_6\le0$ step on a $y$-subinterval, via shifted Horner upper bounds. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-sigma6-nonpos"]
 theorem sigma6_nonpos {c sh1 sh2 : List ℝ} {yl yr Xlo Xhi y X ρ : ℝ}
     (hsh1 : ∀ s, pl sh1 s = pl c (yl + s)) (hsh2 : ∀ s, pl sh2 s = pl c (4 * yl + s))

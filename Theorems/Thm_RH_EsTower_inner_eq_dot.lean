@@ -29,7 +29,7 @@ open Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
-/-- The real inner product on `EuclideanSpace ℝ ι` of `x` and `y` equals `x.ofLp ⬝ᵥ y.ofLp`. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- The real inner product on `EuclideanSpace ℝ ι` of `x` and `y` equals `x.ofLp ⬝ᵥ y.ofLp`. -/
 @[blueprint "thm:rh-estower-inner-eq-dot"]
 theorem inner_eq_dot (x y : EuclideanSpace ℝ ι) : inner ℝ x y = x.ofLp ⬝ᵥ y.ofLp := by p2m_exact_reverting @P2MW.S_RH_EsTower_inner_eq_dot.solution
 

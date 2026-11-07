@@ -15,7 +15,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For every `k`, `(fun i => x67 k (fr67 i)) = x67 k`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): fricke67 -/
+/-- For every `k`, `(fun i => x67 k (fr67 i)) = x67 k`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the eigenbasis vectors at level 67 are fixed by the Fricke involution. -/
 @[blueprint "thm:rh-fillm8-map23-fricke67"]
 theorem fricke67 : ∀ k, (fun i => x67 k (fr67 i)) = x67 k := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_fricke67.solution
 

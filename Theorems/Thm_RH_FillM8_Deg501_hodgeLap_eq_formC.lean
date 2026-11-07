@@ -23,7 +23,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- `hodgeLap m μ B = formC 1 μ m B`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — hodgeLap = formC 1 -/
+/-- `hodgeLap m μ B = formC 1 μ m B`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the Hodge Laplacian equals the form with parameter 1. -/
 @[blueprint "thm:rh-fillm8-deg501-hodgelap-eq-formc"]
 theorem hodgeLap_eq_formC (m : ι → ℝ) (μ : ℝ) (B : Matrix ι ι ℝ) : hodgeLap m μ B = formC 1 μ m B := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_hodgeLap_eq_formC.solution
 

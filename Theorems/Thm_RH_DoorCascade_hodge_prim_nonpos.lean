@@ -26,7 +26,7 @@ open Filter Topology
 open RH.Thesis RH.WeilCS
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- If B H H > 0 and HodgeHyp B H, then B(prim B H D, prim B H D) <= 0 for every D. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — Hodge index: primitive square is non-positive for every class -/
+/-- If B H H > 0 and HodgeHyp B H, then B(prim B H D, prim B H D) <= 0 for every D. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — Hodge index: the primitive part of every class has non-positive square. -/
 @[blueprint "thm:rh-doorcascade-hodge-prim-nonpos"]
 theorem hodge_prim_nonpos {B : LinearMap.BilinForm ℝ V} {H : V} (hpos : 0 < B H H) (hH : HodgeHyp B H) (D : V) :
     B (prim B H D) (prim B H D) ≤ 0 := by p2m_exact_reverting @P2MW.S_RH_DoorCascade_hodge_prim_nonpos.solution

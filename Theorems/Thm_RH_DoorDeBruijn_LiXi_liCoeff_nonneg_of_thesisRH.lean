@@ -19,7 +19,7 @@ section
 open Complex Finset Filter Topology
 open RH.Thesis RH.Thesis.Xi
 
-/-- If the Riemann Hypothesis holds then every Li coefficient is nonnegative. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — RH ⇒ λ_n ≥ 0 (Li easy direction) -/
+/-- If the Riemann Hypothesis holds then every Li coefficient is nonnegative. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — RH implies λ_n ≥ 0 for every n (the easy direction). -/
 @[blueprint "thm:rh-doordebruijn-lixi-licoeff-nonneg-of-thesisrh"]
 theorem liCoeff_nonneg_of_thesisRH (h : RH.Thesis.RiemannHypothesis) (n : ℕ) : 0 ≤ liCoeff n := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_LiXi_liCoeff_nonneg_of_thesisRH.solution
 

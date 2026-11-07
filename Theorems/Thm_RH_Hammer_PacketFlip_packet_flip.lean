@@ -16,7 +16,7 @@ namespace RH.Hammer.PacketFlip
 section
 open HurwitzZeta
 
-/-- Under $u\mapsto 1/u$ the packet $P$ transforms as $P(u)=P(1/u)/u+1/(2u)-1/2$. Proof path: none (context: photon term of PhotonFree/photon_double doors; not wired) — P(u)=P(1/u)/u+1/(2u)-1/2 (Riemann packet identity) -/
+/-- Under $u\mapsto 1/u$ the packet $P$ transforms as $P(u)=P(1/u)/u+1/(2u)-1/2$. -/
 @[blueprint "thm:rh-hammer-packetflip-packet-flip"]
 theorem packet_flip {u : ℝ} (hu : 0 < u) :
     packet u = packet (1 / u) / u + 1 / (2 * u) - 1 / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_PacketFlip_packet_flip.solution

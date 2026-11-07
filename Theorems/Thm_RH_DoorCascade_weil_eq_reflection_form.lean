@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Filter Topology
 open RH.Thesis RH.NaturalHodge
 
-/-- For a HodgeCore C with natural data n, a window g with zero pole moment satisfies weilForm x g = -(C.B x (n.F x (C.U x g)) (C.U x g)); this uses that the Fricke map fixes C.U x g (F_U_fix). Proof path: door RH.NaturalHodge.rh_of_natural (NatData.F_U_fix) — with Fricke fixing U g, the W-reflection form IS the Weil form: Fricke reflection positivity cannot supply the sign -/
+/-- For a HodgeCore C with natural data n, a window g with zero pole moment satisfies weilForm x g = -(C.B x (n.F x (C.U x g)) (C.U x g)); this uses that the Fricke map fixes C.U x g (F_U_fix). Proof path: rh_of_natural (a NaturalHodgeRealisation implies RH) — for a window with zero pole moment the Weil form equals minus the Fricke-twisted form of its image, because the Fricke map fixes that image. -/
 @[blueprint "thm:rh-doorcascade-weil-eq-reflection-form"]
 theorem weil_eq_reflection_form {C : HodgeCore} (n : NatData C) {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ}
     (hg : IsWindow x g) (hM : poleMoment g = 0) :

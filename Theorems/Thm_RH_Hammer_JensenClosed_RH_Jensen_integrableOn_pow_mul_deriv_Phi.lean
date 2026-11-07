@@ -31,7 +31,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For every `k`, `u^k * deriv Phi u` is integrable on `(0, infinity)`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — conditional d=2 Jensen hyperbolicity from PhiLogConcave -/
+/-- For every `k`, `u^k * deriv Phi u` is integrable on `(0, infinity)`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — degree-2 Jensen hyperbolicity from log-concavity of Φ(√s). -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-integrableon-pow-mul-deriv-phi"]
 theorem integrableOn_pow_mul_deriv_Phi (k : ℕ) :
     IntegrableOn (fun u : ℝ => u ^ k * deriv Phi u) (Set.Ioi 0) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_integrableOn_pow_mul_deriv_Phi.solution

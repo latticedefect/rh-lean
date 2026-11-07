@@ -34,7 +34,7 @@ open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 open RH.Thesis MeasureTheory
 
-/-- The integral of the squared cosine transform against the boundary measure equals pi times the multiplicity-weighted sum of its values at the on-line zero heights. Proof path: RH.NaturalHodge.rh_of_natural — int cosTransform^2 dmu0 = sum wt u cosTransform(gamma_u)^2 -/
+/-- The integral of the squared cosine transform against the boundary measure equals pi times the multiplicity-weighted sum of its values at the on-line zero heights. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — ∫ cosTransform² dμ0 = Σ wt u · cosTransform(γ_u)². -/
 @[blueprint "thm:rh-wire-integral-boundarymeasure"]
 theorem integral_boundaryMeasure {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
     ∫ τ, cosTransform g τ ^ 2 ∂boundaryMeasure = ∑' u : XiZeros, wt u * cosTransform g u.val.im ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Wire_integral_boundaryMeasure.solution

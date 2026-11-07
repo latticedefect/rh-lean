@@ -20,7 +20,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Under enclosures of `Yv a` and `exp (-Yv a)`, `Kf a <= Khi` and `sUp <= sigma_hi` with `0 <= sigma_hi`, we get `gS (pl c) a <= Khi * sigma_hi`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- Under enclosures of `Yv a` and `exp (-Yv a)`, `Kf a <= Khi` and `sUp <= sigma_hi` with `0 <= sigma_hi`, we get `gS (pl c) a <= Khi * sigma_hi`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-gs-upper"]
 theorem gS_upper (c : List ℝ) (hL : c.length ≤ 8) {a ylo yhi Xlo Xhi Khi σhi : ℝ} (ha : 0 ≤ a)
     (hy1 : ylo ≤ Yv a) (hy2 : Yv a ≤ yhi) (hylo : 0 ≤ ylo)

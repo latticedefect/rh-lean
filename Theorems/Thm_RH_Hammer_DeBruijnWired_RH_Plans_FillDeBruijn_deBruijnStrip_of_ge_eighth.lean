@@ -24,7 +24,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For $t_0\ge1/8$, every $t\ge t_0+\delta^2/2$ has $H_t$ real-rooted. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — real-rooted from t₀ ≥ 1/8 propagates (strip form) -/
+/-- For $t_0\ge1/8$, every $t\ge t_0+\delta^2/2$ has $H_t$ real-rooted. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — real-rootedness from t₀ ≥ 1/8 propagates (strip form). -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-debruijnstrip-of-ge-eighth"]
 theorem deBruijnStrip_of_ge_eighth {t₀ δ : ℝ} (h : 1 / 8 ≤ t₀) :
     ∀ t : ℝ, t₀ + δ ^ 2 / 2 ≤ t → RH.Thesis.Polya.RealRooted t := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_deBruijnStrip_of_ge_eighth.solution

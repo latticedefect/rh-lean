@@ -26,7 +26,7 @@ namespace RH.SquareWave
 section
 open Complex Filter Topology
 
-/-- If `sin φ > 0` then `S N φ → π/4`. Proof path: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it) — limit for sin phi>0 -/
+/-- If `sin φ > 0` then `S N φ → π/4`. -/
 @[blueprint "thm:rh-squarewave-tendsto-s-of-sin-pos"]
 lemma tendsto_S_of_sin_pos (φ : ℝ) (h : 0 < Real.sin φ) :
     Tendsto (fun N => S N φ) atTop (𝓝 (Real.pi / 4)) := by p2m_exact_reverting @P2MW.S_RH_SquareWave_tendsto_S_of_sin_pos.solution

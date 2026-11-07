@@ -16,7 +16,7 @@ namespace RH.JHCollapse
 
 section
 
-/-- For every `T` there is `t > T`, `t > 0`, with `riemannZeta (1/2 + t*I) = 0`. Proof path: RH.DLadder e8/d4/d2 lines (rh_strip_of_e8_lines, e8_lines_of_rh ...; dimension-collapse route, batch B1) — Hardy: zeros 1/2+it with t>T, t>0 -/
+/-- For every `T` there is `t > T`, `t > 0`, with `riemannZeta (1/2 + t*I) = 0`. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — Hardy's theorem: zeros 1/2+it of ζ with t > T and t > 0 for every T. -/
 @[blueprint "thm:rh-jhcollapse-hardy-pos"]
 lemma hardy_pos (T : ℝ) : ∃ t : ℝ, T < t ∧ 0 < t ∧ riemannZeta (1 / 2 + t * Complex.I) = 0 := by p2m_exact_reverting @P2MW.S_RH_JHCollapse_hardy_pos.solution
 

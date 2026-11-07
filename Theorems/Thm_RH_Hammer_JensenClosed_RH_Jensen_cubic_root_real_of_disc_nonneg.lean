@@ -20,7 +20,7 @@ namespace RH.Hammer.JensenClosed.RH.Jensen
 section
 open Complex Filter Topology MeasureTheory
 
-/-- A real cubic with nonnegative discriminant and nonzero leading coefficient has only real roots. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — real cubic with disc ≥0 has only real roots (algebra for d=3 rung) -/
+/-- A real cubic with nonnegative discriminant and nonzero leading coefficient has only real roots. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — a real cubic with nonnegative discriminant has only real roots, the algebra for the degree-3 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-cubic-root-real-of-disc-nonneg"]
 theorem cubic_root_real_of_disc_nonneg {a b c d : ℝ} (ha : a ≠ 0)
     (hdisc : 0 ≤ 18 * a * b * c * d - 4 * b ^ 3 * d + b ^ 2 * c ^ 2 - 4 * a * c ^ 3 - 27 * a ^ 2 * d ^ 2)

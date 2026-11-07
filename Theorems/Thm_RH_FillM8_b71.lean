@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 71` holds, obtained from `c71.bundle` with `good71`, `r71` and `ram71`: certificate data passing `Good 71` and an LDLᵀ certificate, `n = ssCount 71`, and a `CascadeLevel` of level `71`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 71: a CascadeLevel at q=71 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 71` holds, obtained from `c71.bundle` with `good71`, `r71` and `ram71`: certificate data passing `Good 71` and an LDLᵀ certificate, `n = ssCount 71`, and a `CascadeLevel` of level `71`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a directed system of cascade levels each with a Hodge hypothesis, implies RH) — the level-71 cascade level, with its Hodge hypothesis and dimension equal to the supersingular count. -/
 @[blueprint "thm:rh-fillm8-b71"]
 theorem b71 : LevelBundle 71 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b71.solution
 

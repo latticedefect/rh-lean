@@ -25,7 +25,7 @@ open Matrix
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 variable {q : ℕ} {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ}
 
-/-- Given `BrandtFacts` and `EichlerCorrespondence`, for `ℓ ∈ primes` and `v` with `m ⬝ᵥ v = 0`: `∑ i, m i * (B ℓ *ᵥ v) i ^ 2 ≤ 4 * ℓ * ∑ i, m i * v i ^ 2`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — pencil Hodge form from the Ramanujan bound -/
+/-- Given `BrandtFacts` and `EichlerCorrespondence`, for `ℓ ∈ primes` and `v` with `m ⬝ᵥ v = 0`: `∑ i, m i * (B ℓ *ᵥ v) i ^ 2 ≤ 4 * ℓ * ∑ i, m i * v i ^ 2`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — pencil Hodge form from the Ramanujan bound. -/
 @[blueprint "thm:rh-estower-pencil-of-eichler"]
 theorem pencil_of_eichler (hF : BrandtFacts q m B primes) (hE : EichlerCorrespondence m B primes)
     (ℓ : ℕ) (hℓ : ℓ ∈ primes) (v : ι → ℝ) (hv : m ⬝ᵥ v = 0) :

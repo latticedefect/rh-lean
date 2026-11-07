@@ -14,7 +14,7 @@ namespace RH.Hammer.WidenHammer
 section
 open RH.Thesis RH.Thesis.Fib
 
-/-- For `n ≥ 2`, nonnegativity of `weilForm n g` on every level-`(n+1)` window with zero pole moment is equivalent to `DilationStep n`. Proof path: widen_core dilation reformulation (LIVE input) — widen_core at n  <->  DilationStep n : exact, "no loss, no gain" (reformulation, not a reduction) -/
+/-- For `n ≥ 2`, nonnegativity of `weilForm n g` on every level-`(n+1)` window with zero pole moment is equivalent to `DilationStep n`. Proof path: riemannHypothesis_of_widen_core (the widening step 0 ≤ weilForm n g for every integer n ≥ 2 with photon-free positivity at level n and every pole-free level-(n+1) window g implies RH) — the dilation reformulation: the widening step at n is equivalent to DilationStep n, an exact reformulation. -/
 @[blueprint "thm:rh-hammer-widenhammer-widen-iff-dilation"]
 theorem widen_iff_dilation (n : ℕ) (hn : 2 ≤ n) :
     (∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔ DilationStep n := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenHammer_widen_iff_dilation.solution

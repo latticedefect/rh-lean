@@ -18,7 +18,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `jw d j >= 0`, where `jw d j = (d.choose j) * (1/d)^j`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — Jensen approximants converge locally uniformly to Ξ; hyperbolic ⇒ RH through Vendor real-zero door -/
+/-- `jw d j >= 0`, where `jw d j = (d.choose j) * (1/d)^j`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the Jensen approximants converge locally uniformly to Ξ, passing hyperbolicity of the approximants to the zeros of Ξ. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-jw-nonneg"]
 theorem jw_nonneg (d j : ℕ) : 0 ≤ jw d j := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_jw_nonneg.solution
 

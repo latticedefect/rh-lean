@@ -33,7 +33,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For every `k`, `toBilin' K23 (x23 k) (x23 k) = q23 k`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): norm23 -/
+/-- For every `k`, `toBilin' K23 (x23 k) (x23 k) = q23 k`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: the eigenbasis vectors at level 23 have the stated norms. -/
 @[blueprint "thm:rh-fillm8-map23-norm23"]
 theorem norm23 : ∀ k, toBilin' K23 (x23 k) (x23 k) = q23 k := by p2m_exact_reverting @P2MW.S_RH_FillM8_Map23_norm23.solution
 

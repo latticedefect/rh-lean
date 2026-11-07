@@ -19,7 +19,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- A polynomial with nonnegative coefficients is nonnegative on $s\ge0$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Horner-list polynomial calculus for the certified log-concavity proof -/
+/-- A polynomial with nonnegative coefficients is nonnegative on $s\ge0$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Horner-list polynomial calculus for the certified log-concavity of Φ, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pl-nonneg-of-coeffs"]
 theorem pl_nonneg_of_coeffs (cs : List ℝ) (hc : ∀ c ∈ cs, 0 ≤ c) {s : ℝ} (hs : 0 ≤ s) : 0 ≤ pl cs s := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_pl_nonneg_of_coeffs.solution
 

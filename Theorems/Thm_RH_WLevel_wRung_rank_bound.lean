@@ -28,7 +28,7 @@ section
 open RH.WeilCS RH.NaturalHodge RH.NaturalHodge.L167 RH.CascadeBridge
 open RH.Thesis
 
-/-- In a WCascade, if a finite-dimensional rung k has m windows visible at x whose combinations are all positive for the Weil form, then m + 1 is at most the dimension of that rung. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — a WLevel rung of dim n sees <= n-1 Weil-positive windows (E8 rung: <=9) -/
+/-- In a WCascade, if a finite-dimensional rung k has m windows visible at x whose combinations are all positive for the Weil form, then m + 1 is at most the dimension of that rung. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a weight-k level of dimension n sees at most n-1 windows whose combinations are all Weil-positive (at most 9 for the E8 level). -/
 @[blueprint "thm:rh-wlevel-wrung-rank-bound"]
 theorem wRung_rank_bound (C : WCascade) (k : ℕ) [FiniteDimensional ℝ (C.L k).V] {x : ℝ} (hx : 1 < x) {m : ℕ}
     (g : Fin m → ℝ → ℝ) (hg : ∀ i, g i ∈ C.vis k x)

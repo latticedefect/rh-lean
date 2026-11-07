@@ -18,7 +18,7 @@ namespace RH.JHCollapse
 
 section
 
-/-- For every $T$ there is $t>T$ with the Mellin transform of `P2reg` vanishing at $1+2it$. Proof path: RH.DLadder e8/d4/d2 lines (rh_strip_of_e8_lines, e8_lines_of_rh ...; dimension-collapse route, batch B1) — Hardy on D2 Mellin lines -/
+/-- For every $T$ there is $t>T$ with the Mellin transform of `P2reg` vanishing at $1+2it$. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — Hardy's theorem on the D2 Mellin lines. -/
 @[blueprint "thm:rh-jhcollapse-hardy-d2"]
 theorem hardy_d2 (T : ℝ) : ∃ t : ℝ, T < t ∧
     mellin (fun u => ((RH.DLadder.Low.P2reg u : ℝ) : ℂ)) (1 + 2 * t * Complex.I) = 0 := by p2m_exact_reverting @P2MW.S_RH_JHCollapse_hardy_d2.solution

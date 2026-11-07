@@ -16,7 +16,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- If `XiIsLeeYangLimit` holds (`xiLine` is a locally uniform limit of centered Lee-Yang Ising approximants), then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH) with hypothesis packaged as XiIsLeeYangLimit -/
+/-- If `XiIsLeeYangLimit` holds (`xiLine` is a locally uniform limit of centered Lee-Yang Ising approximants), then the Riemann Hypothesis holds. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — the same conclusion with the hypothesis packaged as the predicate XiIsLeeYangLimit. -/
 @[blueprint "thm:rh-connectruelle-rh-of-xiisleeyanglimit"]
 theorem rh_of_xiIsLeeYangLimit (h : XiIsLeeYangLimit) : _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_rh_of_xiIsLeeYangLimit.solution
 

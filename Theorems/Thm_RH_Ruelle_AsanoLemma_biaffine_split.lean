@@ -21,7 +21,7 @@ namespace RH.Ruelle.AsanoLemma
 noncomputable section
 open Complex
 
-/-- For any weight `w` on subsets of `Fin n` and distinct `i ≠ j`, the sum `Σ_S w S * Π_{k∈S} z k` equals the sum of four filtered sub-sums (S avoiding both i,j; containing only i; only j; both), with the factors `z i` and/or `z j` pulled out. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — split subset sum over (i,j) membership -/
+/-- For any weight `w` on subsets of `Fin n` and distinct `i ≠ j`, the sum `Σ_S w S * Π_{k∈S} z k` equals the sum of four filtered sub-sums (S avoiding both i,j; containing only i; only j; both), with the factors `z i` and/or `z j` pulled out. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — splitting the subset sum according to membership of i and j. -/
 @[blueprint "thm:rh-ruelle-asanolemma-biaffine-split"]
 theorem biaffine_split {n : ℕ} (w : Finset (Fin n) → ℂ) (z : Fin n → ℂ)
     (i j : Fin n) (hij : i ≠ j) :

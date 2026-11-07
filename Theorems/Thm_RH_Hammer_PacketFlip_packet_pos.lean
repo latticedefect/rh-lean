@@ -13,7 +13,7 @@ namespace RH.Hammer.PacketFlip
 section
 open HurwitzZeta
 
-/-- For `u > 0`, `packet u` is positive. Proof path: none (context: photon term of PhotonFree/photon_double doors; not wired) — P(u)>0 -/
+/-- For `u > 0`, `packet u` is positive. -/
 @[blueprint "thm:rh-hammer-packetflip-packet-pos"]
 theorem packet_pos {u : ℝ} (hu : 0 < u) : 0 < packet u := by p2m_exact_reverting @P2MW.S_RH_Hammer_PacketFlip_packet_pos.solution
 

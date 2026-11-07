@@ -22,7 +22,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- Assuming `DeBruijnContraction` and a zero-free half-plane, for `t >= 0` all zeros of $H_t$ lie in the strip of radius $\sqrt{(\theta-\tfrac12)^2-2t}$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — strip contraction along the flow from a zero-free half-plane -/
+/-- Assuming `DeBruijnContraction` and a zero-free half-plane, for `t >= 0` all zeros of $H_t$ lie in the strip of radius $\sqrt{(\theta-\tfrac12)^2-2t}$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — strip contraction along the flow from a zero-free half-plane. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-stripat-of-zero-free"]
 theorem stripAt_of_zero_free (hC : DeBruijnContraction) {θ : ℝ} (hθ : 1 / 2 ≤ θ)
     (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) {t : ℝ} (ht : 0 ≤ t) :

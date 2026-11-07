@@ -25,7 +25,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology RH.ConnectLeeYang
 
-/-- If centered Lee-Yang Ising approximants `wZ (n k) (J k) (β k) (σ k) (ω k) (c k)` with `β, σ, ω > 0`, `J` nonnegative symmetric, `c ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — DOOR (RH): Xi is locally uniform limit of centered ferromagnetic Ising partition functions => RH -/
+/-- If centered Lee-Yang Ising approximants `wZ (n k) (J k) (β k) (σ k) (ω k) (c k)` with `β, σ, ω > 0`, `J` nonnegative symmetric, `c ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — the conclusion of this route: xiLine as a locally uniform limit of centered ferromagnetic Ising partition functions gives RH. -/
 @[blueprint "thm:rh-connectruelle-rh-of-leeyang-ising-approximants"]
 theorem rh_of_leeYang_ising_approximants
     (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ)

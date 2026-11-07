@@ -22,7 +22,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For `u >= 0`, the series `phiTerm u` is summable. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — input: Φ>0 and b_m>0 for the Turán/Jensen inequalities -/
+/-- For `u >= 0`, the series `phiTerm u` is summable. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — positivity of Φ and of the moments b_m, the inputs to the Turán and Jensen inequalities. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-summable-phiterm"]
 theorem summable_phiTerm {u : ℝ} (hu : 0 ≤ u) : Summable (phiTerm u) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_summable_phiTerm.solution
 

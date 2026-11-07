@@ -17,7 +17,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- If `Re s ≥ 1/2` and `2 * s ≠ 1`, then `completedRiemannZeta (2 * s) ≠ 0`. Proof path: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door) — Lambda(2s)!=0 for Re s>=1/2, s!=1/2: the squeeze half-plane is resonance-free unconditionally -/
+/-- If `Re s ≥ 1/2` and `2 * s ≠ 1`, then `completedRiemannZeta (2 * s) ≠ 0`. -/
 @[blueprint "thm:rh-hammer-resonancestrip-denom-ne-zero-of-half-le-re"]
 theorem denom_ne_zero_of_half_le_re {s : ℂ} (hs : 1 / 2 ≤ s.re) (hs1 : 2 * s ≠ 1) :
     completedRiemannZeta (2 * s) ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_denom_ne_zero_of_half_le_re.solution

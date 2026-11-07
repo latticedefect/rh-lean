@@ -21,7 +21,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- For `L : LevelData ι` with `Nonempty ι`, `L.toCascadeLevel.level = L.q` and `Module.finrank ℝ L.toCascadeLevel.V = Fintype.card ι`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — generic level data -> CascadeLevel of dimension #classes; this is the "level builder" row of the tower table -/
+/-- For `L : LevelData ι` with `Nonempty ι`, `L.toCascadeLevel.level = L.q` and `Module.finrank ℝ L.toCascadeLevel.V = Fintype.card ι`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — builds a cascade level of dimension equal to the number of classes from generic level data (the level builder). -/
 @[blueprint "thm:rh-estower-cascadelevel-dim"]
 theorem cascadeLevel_dim [Nonempty ι] (L : LevelData ι) :
     L.toCascadeLevel.level = L.q ∧ Module.finrank ℝ L.toCascadeLevel.V = Fintype.card ι := by p2m_exact_reverting @P2MW.S_RH_EsTower_cascadeLevel_dim.solution

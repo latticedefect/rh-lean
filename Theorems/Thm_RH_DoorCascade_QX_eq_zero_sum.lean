@@ -45,7 +45,7 @@ open Filter Topology
 open RH.CMStrip RH.CMStrip.StripLevel RH.ArgumentPrinciple
 variable {Tg : StripTarget}
 
-/-- If Lam has no zero on the boundary of the rectangle [2-X, b] x [-T, T], then QX equals the sum over the zeros of Lam in the rectangle of multiplicity times conj(Phi(conj((rho-1)/i))) times Psi((rho-1)/i). Proof path: CMStrip route (no door) — Q^(X) is the zero sum, sealed Qlevel_eq_zero_sum at a=2-X -/
+/-- If Lam has no zero on the boundary of the rectangle [2-X, b] x [-T, T], then QX equals the sum over the zeros of Lam in the rectangle of multiplicity times conj(Phi(conj((rho-1)/i))) times Psi((rho-1)/i). -/
 @[blueprint "thm:rh-doorcascade-qx-eq-zero-sum"]
 theorem QX_eq_zero_sum (L : StripLevel Tg) {X b T : ℝ} (hab : 2 - X ≤ b) (hT : 0 ≤ T)
     (hbd : ∀ s ∈ bdry (llc (2 - X) T) (urc b T), L.Lam s ≠ 0) {Φ Ψ : ℂ → ℂ}

@@ -24,7 +24,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ)
 
 include hm in
-/-- If every row of `B` sums to `μ` and `m > 0`, then `symA m B *ᵥ (fun i => √(m i)) = μ • (fun i => √(m i))`. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- If every row of `B` sums to `μ` and `m > 0`, then `symA m B *ᵥ (fun i => √(m i)) = μ • (fun i => √(m i))`. -/
 @[blueprint "thm:rh-estower-syma-s"]
 theorem symA_s (hrow : ∀ i, ∑ j, B i j = μ) :
     symA m B *ᵥ (fun i => Real.sqrt (m i)) = μ • (fun i => Real.sqrt (m i)) := by p2m_exact_reverting @P2MW.S_RH_EsTower_symA_s.solution

@@ -25,7 +25,7 @@ open Filter Topology
 open RH.Thesis RH.WeilCS
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- If B H H > 0 then the primitive part prim B H D = D - (B D H / B H H) H is B-orthogonal to H. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — primitive part of a class is B-orthogonal to H -/
+/-- If B H H > 0 then the primitive part prim B H D = D - (B D H / B H H) H is B-orthogonal to H. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the primitive part of a class is B-orthogonal to the photon H. -/
 @[blueprint "thm:rh-doorcascade-prim-orth"]
 theorem prim_orth {B : LinearMap.BilinForm ℝ V} {H : V} (hpos : 0 < B H H) (D : V) :
     B (prim B H D) H = 0 := by p2m_exact_reverting @P2MW.S_RH_DoorCascade_prim_orth.solution

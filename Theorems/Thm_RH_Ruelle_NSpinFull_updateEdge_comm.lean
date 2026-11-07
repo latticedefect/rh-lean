@@ -14,7 +14,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- Adding $t$ on edge $(i,j)$ is the same as adding it on $(j,i)$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: edge update -/
+/-- Adding $t$ on edge $(i,j)$ is the same as adding it on $(j,i)$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — edge-update lemma supporting the Lee-Yang induction on edges. -/
 @[blueprint "thm:rh-ruelle-nspinfull-updateedge-comm"]
 lemma updateEdge_comm (n : ℕ) (J : Fin n → Fin n → ℝ) (i j : Fin n) (t : ℝ) :
     updateEdge n J i j t = updateEdge n J j i t := by p2m_exact_reverting @P2MW.S_RH_Ruelle_NSpinFull_updateEdge_comm.solution

@@ -15,7 +15,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- Every `m167 j`, the real cast of `c167.mass j`, is nonzero. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — masses nonzero -/
+/-- Every `m167 j`, the real cast of `c167.mass j`, is nonzero. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the fibre masses are nonzero. -/
 @[blueprint "thm:rh-fillm8-deg501-m167-ne"]
 theorem m167_ne : ∀ j, m167 j ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_m167_ne.solution
 

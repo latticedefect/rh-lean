@@ -25,7 +25,7 @@ namespace RH.Hammer.WidenEps
 section
 open RH.Thesis RH.Thesis.GoldenNotEventually
 
-/-- $\big|P_{\lambda,y}(\tau)\big|\le\sum_{n\le y}\Lambda(n)/\sqrt n$ for all real $\lambda,y,\tau$. Proof path: widen_core dilation route (obstruction analysis) — |P_{lam,y}(tau)| <= sum_{n<=y} Lambda(n)/sqrt n -/
+/-- $\big|P_{\lambda,y}(\tau)\big|\le\sum_{n\le y}\Lambda(n)/\sqrt n$ for all real $\lambda,y,\tau$. -/
 @[blueprint "thm:rh-hammer-wideneps-abs-primecos-le"]
 lemma abs_primeCos_le (lam y τ : ℝ) :
     |primeCos lam y τ| ≤ ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt n := by p2m_exact_reverting @P2MW.S_RH_Hammer_WidenEps_abs_primeCos_le.solution

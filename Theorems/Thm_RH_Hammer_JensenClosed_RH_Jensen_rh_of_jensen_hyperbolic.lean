@@ -18,7 +18,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- If `jensenPoly d 0` is hyperbolic for every `d >= 1`, then Mathlib's `RiemannHypothesis` holds. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic [(∀d≥1, Hyperbolic (jensenPoly d 0)) → RiemannHypothesis]; not in ROUTES; sibling of RH.Thesis.Polya.rh_of_realRooted_near_zero (both via Vendor.Nov01.Polya.rh_of_realRooted_approximants) — DOOR: (∀ d≥1, Hyperbolic (jensenPoly d 0)) → Mathlib RiemannHypothesis (Pólya 1927 ⇐ direction, shift 0) -/
+/-- If `jensenPoly d 0` is hyperbolic for every `d >= 1`, then Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the implication from hyperbolic Jensen polynomials of shift 0 to RH. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-rh-of-jensen-hyperbolic"]
 theorem rh_of_jensen_hyperbolic (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) :
     _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_rh_of_jensen_hyperbolic.solution

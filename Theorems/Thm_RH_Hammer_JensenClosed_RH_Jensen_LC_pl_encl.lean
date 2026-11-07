@@ -19,7 +19,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Lipschitz enclosure of a list polynomial on a short interval. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — interval enclosures of Φ^(k) at grid points (norm_num arithmetic) -/
+/-- Lipschitz enclosure of a list polynomial on a short interval. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — interval enclosures of Φ^(k) at grid points by exact arithmetic, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-pl-encl"]
 theorem pl_encl (c : List ℝ) {y ylo yhi : ℝ} (h0 : 0 ≤ ylo) (h1 : ylo ≤ y) (h2 : y ≤ yhi) :
     pl c ylo - (yhi - ylo) * plD (absL c) yhi ≤ pl c y ∧ pl c y ≤ pl c ylo + (yhi - ylo) * plD (absL c) yhi := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_pl_encl.solution

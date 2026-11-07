@@ -38,7 +38,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For any Eichler-type data with fibre masses ψ·m167, fibre-Hecke and Fricke compatibility of deg, the pullback along deg is an isometry preserving photon, Fricke and T₂ into the tower level. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — generic transition 167 -> 167*N from kernel-decidable fibre-mass/Hecke/Fricke facts -/
+/-- For any Eichler-type data with fibre masses ψ·m167, fibre-Hecke and Fricke compatibility of deg, the pullback along deg is an isometry preserving photon, Fricke and T₂ into the tower level. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a transition from level 167 to 167*N follows from decidable fibre-mass, Hecke and Fricke facts. -/
 @[blueprint "thm:rh-fillm8-deg501-towerlevel-transition"]
 theorem towerLevel_transition {n : ℕ} [NeZero n] (c : BrandtCert n) (hg : c.GoodW) (deg : Fin n → Fin 15) (ψ : ℕ)
     (hψ : 0 < ψ)

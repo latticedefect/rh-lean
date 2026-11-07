@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- From `yl <= y <= yr`, `Ulo <= exp (yl/8)` and `exp (yr/8) <= Uhi`, `1/Uhi^8 <= exp (-y) <= 1/Ulo^8`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — numeric certificates for Φ^(k) at grid points; Φ^(6)≤0 on [0,4/25] -/
+/-- From `yl <= y <= yr`, `Ulo <= exp (yl/8)` and `exp (yr/8) <= Uhi`, `1/Uhi^8 <= exp (-y) <= 1/Ulo^8`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — numeric bounds for Φ^(k) at grid points, giving Φ^(6) ≤ 0 on [0,4/25], in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-expneg-encl"]
 theorem expneg_encl {y yl yr Ulo Uhi : ℝ} (hy1 : yl ≤ y) (hy2 : y ≤ yr) (hU1 : Ulo ≤ Real.exp (yl / 8))
     (hU2 : Real.exp (yr / 8) ≤ Uhi) (hUlo : 0 < Ulo) : 1 / Uhi ^ 8 ≤ Real.exp (-y) ∧ Real.exp (-y) ≤ 1 / Ulo ^ 8 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_expneg_encl.solution

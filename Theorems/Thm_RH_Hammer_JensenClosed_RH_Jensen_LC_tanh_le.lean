@@ -20,7 +20,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For $t\ge0$, $y-\pi\le t(y+\pi)$ with $y=\pi e^{2t}$ (that is, $\tanh t\le t$). Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- For $t\ge0$, $y-\pi\le t(y+\pi)$ with $y=\pi e^{2t}$ (that is, $\tanh t\le t$). Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-tanh-le"]
 theorem tanh_le {t : ℝ} (ht : 0 ≤ t) : Yv t - Real.pi ≤ t * (Yv t + Real.pi) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_tanh_le.solution
 

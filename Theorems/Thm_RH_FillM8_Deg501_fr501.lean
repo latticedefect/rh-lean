@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For every `c`, `deg501 (c501.fr c) = c167.fr (deg501 c)`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — Fricke compatibility -/
+/-- For every `c`, `deg501 (c501.fr c) = c167.fr (deg501 c)`; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — Fricke compatibility of the degeneracy map from level 167. -/
 @[blueprint "thm:rh-fillm8-deg501-fr501"]
 theorem fr501 : ∀ c, deg501 (c501.fr c) = c167.fr (deg501 c) := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_fr501.solution
 

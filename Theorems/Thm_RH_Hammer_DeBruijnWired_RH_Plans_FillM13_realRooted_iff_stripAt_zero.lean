@@ -19,7 +19,7 @@ open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 open RH.Thesis.Xi (xi)
 
-/-- `RealRooted t` holds iff `StripAt t 0`, i.e. every zero `z` of `H t` has `|z.im| <= 0`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — M13 Part 1 StripAt, DeBruijnStrip/Contraction named Props, Newman monotonicity -/
+/-- `RealRooted t` holds iff `StripAt t 0`, i.e. every zero `z` of `H t` has `|z.im| <= 0`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the strip condition StripAt, the named statements DeBruijnStrip and DeBruijnContraction, and monotonicity of real-rootedness along the flow. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-realrooted-iff-stripat-zero"]
 theorem realRooted_iff_stripAt_zero (t : ℝ) : RealRooted t ↔ StripAt t 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_realRooted_iff_stripAt_zero.solution
 

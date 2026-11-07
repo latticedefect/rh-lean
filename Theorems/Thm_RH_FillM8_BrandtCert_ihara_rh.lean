@@ -30,7 +30,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- Under the hypotheses of `ramanujan_sq`, every complex root `u` of `2 * u ^ 2 - lam * u + 1 = 0` satisfies `‖u‖ ^ 2 = 1 / 2`. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — Ihara RH of the level graph (|u|^2=1/2) -/
+/-- Under the hypotheses of `ramanujan_sq`, every complex root `u` of `2 * u ^ 2 - lam * u + 1 = 0` satisfies `‖u‖ ^ 2 = 1 / 2`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — Ihara RH of the level graph, |u|² = 1/2. -/
 @[blueprint "thm:rh-fillm8-brandtcert-ihara-rh"]
 theorem ihara_rh (hg : c.Good q) (r : RamCert n) (hr : r.Good c) (v : Fin n → ℝ) (lam : ℝ)
     (hv : (Matrix.of c.B).map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)

@@ -44,7 +44,7 @@ open Filter Topology
 open RH.CMStrip RH.CMStrip.StripLevel RH.ArgumentPrinciple
 variable {Tg : StripTarget}
 
-/-- If Lam has no zero on the rectangle boundary and every zero in the rectangle has real part 1, then the multiplicity-weighted sum of normSq (Phi (Im rho)) over the zeros is non-negative. Proof path: CMStrip route (no door) — zeros on the line give Q^(X)>=0, sealed Qlevel_self_re_nonneg.2 at a=2-X -/
+/-- If Lam has no zero on the rectangle boundary and every zero in the rectangle has real part 1, then the multiplicity-weighted sum of normSq (Phi (Im rho)) over the zeros is non-negative. -/
 @[blueprint "thm:rh-doorcascade-qx-self-nonneg-of-line"]
 theorem QX_self_nonneg_of_line (L : StripLevel Tg) {X b T : ℝ} (hab : 2 - X ≤ b) (hT : 0 ≤ T)
     (hbd : ∀ s ∈ bdry (llc (2 - X) T) (urc b T), L.Lam s ≠ 0) {Φ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ)

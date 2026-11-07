@@ -19,7 +19,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- The fugacity `wFug σ ω t i = exp(I σ ω_i t)` has norm `exp(-(σ * ω i * t.im))`. Proof path: new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — |e^{i sigma w t}| = exp(-sigma w Im t) -/
+/-- The fugacity `wFug σ ω t i = exp(I σ ω_i t)` has norm `exp(-(σ * ω i * t.im))`. Proof path: rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — |e^{i sigma w t}| = exp(-sigma w Im t). -/
 @[blueprint "thm:rh-connectruelle-norm-wfug"]
 theorem norm_wFug {n : ℕ} (σ : ℝ) (ω : Fin n → ℝ) (t : ℂ) (i : Fin n) :
     ‖wFug σ ω t i‖ = Real.exp (-(σ * ω i * t.im)) := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_norm_wFug.solution

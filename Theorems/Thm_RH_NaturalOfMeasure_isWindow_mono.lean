@@ -19,7 +19,7 @@ open RH.Thesis Complex Filter Topology
 open Complex Real
 open RH.Thesis MeasureTheory
 
-/-- `isWindow_mono` states that if `g` is a window at level `x`, `0 < x` and `x ≤ y`, then `g` is a window at level `y`. Proof path: RH.NaturalHodge.rh_of_natural — IsWindow x g => IsWindow y g for 0<x<=y (levels nest) -/
+/-- `isWindow_mono` states that if `g` is a window at level `x`, `0 < x` and `x ≤ y`, then `g` is a window at level `y`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — IsWindow x g implies IsWindow y g for 0 < x ≤ y (the levels nest). -/
 @[blueprint "thm:rh-naturalofmeasure-iswindow-mono"]
 lemma isWindow_mono {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hx : 0 < x) (hxy : x ≤ y) : IsWindow y g := by p2m_exact_reverting @P2MW.S_RH_NaturalOfMeasure_isWindow_mono.solution
 

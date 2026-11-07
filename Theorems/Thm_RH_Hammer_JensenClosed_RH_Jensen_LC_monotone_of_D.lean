@@ -29,7 +29,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- If `S 0 t > 0` and `Dfun t <= 0` for all `t > 0`, then `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — q=-Φ'/(tΦ) monotone once D=tΦΦ''-tΦ'²-ΦΦ'≤0 -/
+/-- If `S 0 t > 0` and `Dfun t <= 0` for all `t > 0`, then `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — monotonicity of q = -Φ'/(tΦ) once D = tΦΦ''-tΦ'²-ΦΦ' ≤ 0, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-monotone-of-d"]
 theorem monotone_of_D (hpos : ∀ t, 0 < t → 0 < S 0 t) (hD : ∀ t, 0 < t → Dfun t ≤ 0) :
     MonotoneOn (fun t => -deriv RH.Thesis.Polya.Phi t / (t * RH.Thesis.Polya.Phi t)) (Set.Ioi 0) := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_monotone_of_D.solution

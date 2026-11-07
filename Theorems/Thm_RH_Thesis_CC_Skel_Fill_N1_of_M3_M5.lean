@@ -25,7 +25,7 @@ section
 open RH.Thesis MeasureTheory Real Set
 open scoped FourierTransform
 
-/-- From `SonTrFinite` and `SonTrIdentity` there is a continuous even `ε` with `sonTr g` finite and `sonTr g = archPart g + epsForm ε g` for all photon-free windows `g` of level `x ∈ (1,2]`. Proof path: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two) — N1 is exactly SonTrFinite /\ SonTrIdentity -/
+/-- From `SonTrFinite` and `SonTrIdentity` there is a continuous even `ε` with `sonTr g` finite and `sonTr g = archPart g + epsForm ε g` for all photon-free windows `g` of level `x ∈ (1,2]`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Sonin trace identity is exactly SonTrFinite together with SonTrIdentity. -/
 @[blueprint "thm:thesis-cc-skel-fill-n1-of-m3-m5"]
 theorem N1_of_M3_M5 (h3 : SonTrFinite) (h5 : SonTrIdentity) :
     ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧

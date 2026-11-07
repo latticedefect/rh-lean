@@ -26,7 +26,7 @@ open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 open RH.Thesis MeasureTheory
 
-/-- `coeff_eq` states that the coefficient used in `boundaryMeasure` equals `ENNReal.ofReal (wt u)`. Proof path: RH.NaturalHodge.rh_of_natural — coefficient identity ofReal(pi m)=ofReal(wt) for the boundary measure (Wire-only) -/
+/-- `coeff_eq` states that the coefficient used in `boundaryMeasure` equals `ENNReal.ofReal (wt u)`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — the coefficient identity ofReal(π m) = ofReal(wt) for the boundary measure. -/
 @[blueprint "thm:rh-wire-coeff-eq"]
 lemma coeff_eq (u : XiZeros) :
     (if u.val.re = 1 / 2 then ENNReal.ofReal (Real.pi * xiDivisor u.val) else 0) = ENNReal.ofReal (wt u) := by p2m_exact_reverting @P2MW.S_RH_Wire_coeff_eq.solution

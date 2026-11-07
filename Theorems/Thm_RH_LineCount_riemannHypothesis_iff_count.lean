@@ -18,7 +18,7 @@ section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 
-/-- The Riemann Hypothesis is equivalent to N0(T) = N(T) for every real T, where N0 counts zeros on the critical line and N counts all zeros in the box, both with multiplicity. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [count] RH <-> forall T, N0(T)=N(T) (multiplicities; NEW RH equivalence, not in ROUTES s3); <= via the sealed door RH.riemann_hypothesis_of_zeta_ne_zero -/
+/-- The Riemann Hypothesis is equivalent to N0(T) = N(T) for every real T, where N0 counts zeros on the critical line and N counts all zeros in the box, both with multiplicity. Proof path: riemann_hypothesis_of_zeta_ne_zero (no zero of ζ with real part above 1/2 implies RH) — the equivalence of RH with N0(T) = N(T) for all T, counted with multiplicity. -/
 @[blueprint "thm:rh-linecount-riemannhypothesis-iff-count"]
 theorem riemannHypothesis_iff_count : _root_.RiemannHypothesis ↔ ∀ T : ℝ, N₀ T = N T := by p2m_exact_reverting @P2MW.S_RH_LineCount_riemannHypothesis_iff_count.solution
 

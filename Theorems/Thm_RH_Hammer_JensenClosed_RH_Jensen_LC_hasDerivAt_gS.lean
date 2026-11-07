@@ -35,7 +35,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- Termwise differentiation of the generic series on $u>-1/4$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}} -/
+/-- Termwise differentiation of the generic series on $u>-1/4$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — termwise differentiation of π n² e^{5u/2} p(π n² e^{2u}) e^{-π n² e^{2u}}, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-hasderivat-gs"]
 theorem hasDerivAt_gS {p p' q : ℝ → ℝ} (hp : ∀ y, HasDerivAt p (p' y) y)
     (hq : ∀ y, q y = 5 / 2 * p y + 2 * y * (p' y - p y))

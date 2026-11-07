@@ -20,7 +20,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- If every zero has real part 1/2, all Li coefficients of the zero data are nonnegative. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — abstract: all Re ρ=½ ⇒ λ_n ≥ 0 (easy direction) -/
+/-- If every zero has real part 1/2, all Li coefficients of the zero data are nonnegative. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — if all Re ρ = ½ then λ_n ≥ 0 (the easy direction). -/
 @[blueprint "thm:rh-doordebruijn-li-lam-nonneg-of-half"]
 theorem lam_nonneg_of_half {ι : Type*} (D : ZeroData ι) (h : ∀ i, (D.ρ i).re = 1 / 2) (n : ℕ) :
     0 ≤ D.lam n := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_lam_nonneg_of_half.solution

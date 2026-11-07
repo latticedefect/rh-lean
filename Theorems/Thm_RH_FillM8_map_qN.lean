@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Casting the rational matrix `s • (diagonal m * (8 • 1 - B*B)) + vecMulVec m m` from `ℚ` to `ℝ` gives the same expression computed over `ℝ`. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — cast ZZ->QQ->RR of the N matrix -/
+/-- Casting the rational matrix `s • (diagonal m * (8 • 1 - B*B)) + vecMulVec m m` from `ℚ` to `ℝ` gives the same expression computed over `ℝ`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — cast of the N matrix from ℤ to ℚ to ℝ. -/
 @[blueprint "thm:rh-fillm8-map-qn"]
 theorem map_qN (s : ℚ) (m : n → ℚ) (B : Matrix n n ℤ) :
     ((s : ℚ) • (diagonal m * ((8 : ℚ) • 1 - B.map (Int.cast : ℤ → ℚ) * B.map (Int.cast : ℤ → ℚ)))

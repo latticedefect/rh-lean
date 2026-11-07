@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- An algebraic lower bound for $A(a_1^2-a_0a_2)+B\,a_0a_1$ under perturbations of $a_0,a_1,a_2$ bounded by $R_0,R_1,R_2$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — n=1 term dominates; polynomial inequality in y=πe^{2t}, all-positive coefficients -/
+/-- An algebraic lower bound for $A(a_1^2-a_0a_2)+B\,a_0a_1$ under perturbations of $a_0,a_1,a_2$ bounded by $R_0,R_1,R_2$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — domination by the n=1 term, reducing to a polynomial inequality in y = πe^{2t} with all positive coefficients, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-g-lower"]
 theorem G_lower {A B a0 a1 a2 r0 r1 r2 R0 R1 R2 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     (h0 : |r0| ≤ R0) (h1 : |r1| ≤ R1) (h2 : |r2| ≤ R2) :

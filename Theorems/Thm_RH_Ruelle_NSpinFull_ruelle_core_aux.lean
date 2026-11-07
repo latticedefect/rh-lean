@@ -21,7 +21,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For $\beta>0$, any nonnegative symmetric $J$ with exactly $k$ nonzero off-diagonal ordered pairs gives an Ising partition function that is nonzero on the open unit polydisc (strong induction on $k$). Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — strong induction on number of nonzero edges -/
+/-- For $\beta>0$, any nonnegative symmetric $J$ with exactly $k$ nonzero off-diagonal ordered pairs gives an Ising partition function that is nonzero on the open unit polydisc (strong induction on $k$). Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — strong induction on the number of nonzero edges. -/
 @[blueprint "thm:rh-ruelle-nspinfull-ruelle-core-aux"]
 theorem ruelle_core_aux (n : ℕ) (β : ℝ) (hβ : 0 < β) :
     ∀ k : ℕ, ∀ (J : Fin n → Fin n → ℝ),

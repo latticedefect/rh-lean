@@ -16,7 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- If neither $i$ nor $j$ is in $S$, adding $t$ on edge $(i,j)$ does not change the weight of $S$. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit) — support lemma: weight lemma -/
+/-- If neither $i$ nor $j$ is in $S$, adding $t$ on edge $(i,j)$ does not change the weight of $S$. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) — weight lemma under an edge update, supporting the Lee-Yang induction on edges. -/
 @[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-ne"]
 lemma isingWeight_updateEdge_ne (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
     (t : ℝ) (S : Finset (Fin n)) (hiS : i ∉ S) (hjS : j ∉ S) :

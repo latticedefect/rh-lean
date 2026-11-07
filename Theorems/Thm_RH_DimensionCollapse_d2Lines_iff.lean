@@ -13,7 +13,7 @@ namespace RH.DimensionCollapse
 section
 open RH.DLadder
 
-/-- The merged D=2 lines statement (all zeros of the Z^2 spectrum in 0<Re s<2 on Re s=1) is equivalent to RiemannHypothesis together with GRHchi4. Proof path: doors RH.DLadder.* (e8_lines_of_rh, rh_strip_of_e8_lines, d4/d2 ladder) — D=2 merge <-> RH /\ GRH(chi_-4) -/
+/-- The merged D=2 lines statement (all zeros of the Z^2 spectrum in 0<Re s<2 on Re s=1) is equivalent to RiemannHypothesis together with GRHchi4. Proof path: e8_lines_of_rh and rh_strip_of_e8_lines (RH puts the E8 spectrum on the two lines, and the E8 line statement forces every zero in the critical strip onto Re = 1/2) — the merged Z^2 line statement is equivalent to RH together with GRH for the character chi_-4. -/
 @[blueprint "thm:rh-dimensioncollapse-d2lines-iff"]
 theorem d2Lines_iff : D2Lines ↔ _root_.RiemannHypothesis ∧ GRHchi4 := by p2m_exact_reverting @P2MW.S_RH_DimensionCollapse_d2Lines_iff.solution
 

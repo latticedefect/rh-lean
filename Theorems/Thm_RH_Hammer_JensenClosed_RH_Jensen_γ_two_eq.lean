@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- `γ 2 = b 2 / 3`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — degree-3 Jensen polynomial: hyperbolic if HOT inequality (cubic discriminant) -/
+/-- `γ 2 = b 2 / 3`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-3 Jensen polynomial and its cubic-discriminant criterion for hyperbolicity. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-two-eq"]
 theorem γ_two_eq : γ 2 = b 2 / 3 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_γ_two_eq.solution
 

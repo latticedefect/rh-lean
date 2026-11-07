@@ -23,7 +23,7 @@ section
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- For symmetric A0 with A0 x0 = c and c.x0 < 0, the Hodge hypothesis for (negForm A0, x0) is equivalent to every pair u, w having a nonzero combination with non-negative A0-square. Proof path: door RH.ConnectWeil.riemannHypothesis_of_matrices — Hodge hypothesis <-> A0 has no 2-dim negative subspace -/
+/-- For symmetric A0 with A0 x0 = c and c.x0 < 0, the Hodge hypothesis for (negForm A0, x0) is equivalent to every pair u, w having a nonzero combination with non-negative A0-square. Proof path: riemannHypothesis_of_matrices (photon-free positivity of the Weil Gram matrix on windows, for every n ≥ 2, implies RH) — the Hodge hypothesis is equivalent to A0 having no 2-dimensional negative subspace. -/
 @[blueprint "thm:rh-hodge-hodgehyp-iff-index-le-one"]
 theorem hodgeHyp_iff_index_le_one (A₀ : Matrix n n ℝ) (hsym : A₀ᵀ = A₀) (c x₀ : n → ℝ)
     (hx : A₀ *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ < 0) :

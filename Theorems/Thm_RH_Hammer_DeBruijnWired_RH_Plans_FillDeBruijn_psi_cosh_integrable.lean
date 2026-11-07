@@ -31,7 +31,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- `u ↦ psiT t u * cosh (y*u)` is integrable on `(0, infinity)`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 7 general t₀ reduced to HadamardStripApprox -/
+/-- `u ↦ psiT t u * cosh (y*u)` is integrable on `(0, infinity)`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — general t₀ reduced to the Hadamard strip approximation. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-psi-cosh-integrable"]
 theorem psi_cosh_integrable (t y : ℝ) : IntegrableOn (fun u => psiT t u * Real.cosh (y * u)) (Ioi 0) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_psi_cosh_integrable.solution
 

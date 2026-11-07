@@ -19,7 +19,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For all `c : Fin 56` and `j : Fin 15`, the sum of `c501.B c c'` over `c'` with `deg501 c' = j` equals `c167.B (deg501 c) j`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — Hecke compatibility of degeneracy -/
+/-- For all `c : Fin 56` and `j : Fin 15`, the sum of `c501.B c c'` over `c'` with `deg501 c' = j` equals `c167.B (deg501 c) j`; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — Hecke compatibility of the degeneracy map from level 167. -/
 @[blueprint "thm:rh-fillm8-deg501-hecke501"]
 theorem hecke501 : ∀ (c : Fin 56) (j : Fin 15),
     ∑ c' ∈ Finset.univ.filter (fun c' => deg501 c' = j), c501.B c c' = c167.B (deg501 c) j := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_hecke501.solution

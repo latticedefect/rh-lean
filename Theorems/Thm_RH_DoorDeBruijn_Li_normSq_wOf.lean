@@ -22,7 +22,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- For `rho != 0`, `‖wOf rho‖^2 = 1 - (2 * rho.re - 1) / ‖rho‖^2`, where `wOf rho = 1 - rho⁻¹`. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — ‖w‖² = 1-(2Re ρ-1)/‖ρ‖² -/
+/-- For `rho != 0`, `‖wOf rho‖^2 = 1 - (2 * rho.re - 1) / ‖rho‖^2`, where `wOf rho = 1 - rho⁻¹`. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the identity ‖w‖² = 1-(2Re ρ-1)/‖ρ‖² for the Li variable w of a zero ρ. -/
 @[blueprint "thm:rh-doordebruijn-li-normsq-wof"]
 theorem normSq_wOf {ρ : ℂ} (hρ : ρ ≠ 0) :
     ‖wOf ρ‖ ^ 2 = 1 - (2 * ρ.re - 1) / ‖ρ‖ ^ 2 := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_normSq_wOf.solution

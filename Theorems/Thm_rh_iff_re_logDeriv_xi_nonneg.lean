@@ -22,7 +22,7 @@ import Mathlib.Topology.Defs.Filter
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- The Riemann Hypothesis is equivalent to Re xi'/xi being nonnegative at every non-zero of xi with Re s > 1/2 (Lagarias's criterion). Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [Lagarias] RH <-> forall s, 1/2<Re s -> xi s != 0 -> 0 <= Re logDeriv xi s  (NEW RH equivalence, not in ROUTES s3) -/
+/-- The Riemann Hypothesis is equivalent to Re xi'/xi being nonnegative at every non-zero of xi with Re s > 1/2 (Lagarias's criterion). Proof path: riemann_hypothesis_of_zeta_ne_zero (no zero of ζ with real part above 1/2 implies RH) — the equivalence of RH with: for all s with 1/2 < Re s and ξ s ≠ 0, 0 ≤ Re logDeriv ξ s. -/
 @[blueprint "thm:rh-iff-re-logderiv-xi-nonneg"]
 theorem rh_iff_re_logDeriv_xi_nonneg :
     _root_.RiemannHypothesis ↔ ∀ s : ℂ, 1 / 2 < s.re → xi s ≠ 0 → 0 ≤ (logDeriv xi s).re := by p2m_exact_reverting @P2MW.S_rh_iff_re_logDeriv_xi_nonneg.solution

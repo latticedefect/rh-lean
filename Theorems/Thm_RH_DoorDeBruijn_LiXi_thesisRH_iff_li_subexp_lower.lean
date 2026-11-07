@@ -20,7 +20,7 @@ section
 open Complex Finset Filter Topology
 open RH.Thesis RH.Thesis.Xi
 
-/-- RH is equivalent to the Li coefficients satisfying $\lambda_n\ge -C_bb^n$ for every $b>1$. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — EQUIVALENCE: RH.Thesis.RiemannHypothesis ↔ ∀b>1 ∃C ∀n, -C b^n ≤ λ_n -/
+/-- RH is equivalent to the Li coefficients satisfying $\lambda_n\ge -C_bb^n$ for every $b>1$. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the equivalence of RH.Thesis.RiemannHypothesis with ∀ b > 1, ∃ C, ∀ n, -C b^n ≤ λ_n. -/
 @[blueprint "thm:rh-doordebruijn-lixi-thesisrh-iff-li-subexp-lower"]
 theorem thesisRH_iff_li_subexp_lower :
     RH.Thesis.RiemannHypothesis ↔ ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ liCoeff n := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_LiXi_thesisRH_iff_li_subexp_lower.solution

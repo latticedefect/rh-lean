@@ -19,7 +19,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 
-/-- The set `{t | RealRooted t}` of real-rooted times is bounded below. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — M13 Part 0 bridge to P2M DeBruijnNewman.H (thesis vs classical normalisation) -/
+/-- The set `{t | RealRooted t}` of real-rooted times is bounded below. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the bridge from the thesis normalisation of H to the classical de Bruijn–Newman H. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-bddbelow-realrooted"]
 theorem bddBelow_realRooted : BddBelow {t : ℝ | RealRooted t} := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_bddBelow_realRooted.solution
 

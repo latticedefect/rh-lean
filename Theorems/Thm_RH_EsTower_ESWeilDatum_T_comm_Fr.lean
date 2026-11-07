@@ -16,7 +16,7 @@ section
 open scoped RealInnerProductSpace
 variable {ℓ : ℕ} (D : ESWeilDatum ℓ)
 
-/-- For an `ESWeilDatum ℓ` `D`, `D.T * D.Fr = D.Fr * D.T`. Proof path: ramanujan chain (hypothesis of pencil_of_eichler) — Eichler-Shimura: Fr+Ver=T, |eig Fr|=sqrt l gives real eigenvalues |a|<=2 sqrt l -/
+/-- For an `ESWeilDatum ℓ` `D`, `D.T * D.Fr = D.Fr * D.T`. -/
 @[blueprint "thm:rh-estower-esweildatum-t-comm-fr"]
 theorem T_comm_Fr : D.T * D.Fr = D.Fr * D.T := by p2m_exact_reverting @P2MW.S_RH_EsTower_ESWeilDatum_T_comm_Fr.solution
 

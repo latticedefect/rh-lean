@@ -34,7 +34,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- Given a Hadamard factorisation `xi s = exp (A + B s) * xiProduct s`, the partial products over `zerosBall n` converge to $\xi$ locally uniformly. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 3 Hadamard: Ξ as locally uniform limit of κ_n R_n (R_n real polys with zeros of Ξ) -/
+/-- Given a Hadamard factorisation `xi s = exp (A + B s) * xiProduct s`, the partial products over `zerosBall n` converge to $\xi$ locally uniformly. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — Hadamard approximation: Ξ as a locally uniform limit of κ_n R_n, with R_n real polynomials whose zeros are zeros of Ξ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-tendsto-partialproduct"]
 theorem tendsto_partialProduct (A : ℂ) (B : ℝ) (hAB : ∀ s : ℂ, xi s = cexp (A + (B : ℂ) * s) * xiProduct s) :
     TendstoLocallyUniformly

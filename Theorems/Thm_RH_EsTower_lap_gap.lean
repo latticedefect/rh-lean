@@ -27,7 +27,7 @@ variable (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ
 variable (hrow : ∀ i, ∑ j, B i j = μ) (hsa : ∀ i j, m i * B i j = m j * B j i)
 
 include hm hrow hsa in
-/-- For positive masses and a mass-self-adjoint matrix $B$ with row sum $\mu$ whose mass-orthogonal eigenvalues are bounded by $b$ in absolute value, every $x$ with $\sum x_i=0$ satisfies $(\mu-b)\sum x_i^2/m_i\le x\cdot \mathrm{lap}\,x$. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — weighted graph Laplacian (mu - B)diag(1/m): PSD (Perron-Frobenius) and spectral gap -/
+/-- For positive masses and a mass-self-adjoint matrix $B$ with row sum $\mu$ whose mass-orthogonal eigenvalues are bounded by $b$ in absolute value, every $x$ with $\sum x_i=0$ satisfies $(\mu-b)\sum x_i^2/m_i\le x\cdot \mathrm{lap}\,x$. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — weighted graph Laplacian (mu − B)diag(1/m) is positive semidefinite (Perron-Frobenius) and has a spectral gap. -/
 @[blueprint "thm:rh-estower-lap-gap"]
 theorem lap_gap (b : ℝ)
     (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B *ᵥ v = ν • v → abs ν ≤ b)

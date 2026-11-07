@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- The shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds in the moments $b_0,\dots,b_3$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — degree-3 Jensen polynomial: hyperbolic if HOT inequality (cubic discriminant) -/
+/-- The shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds in the moments $b_0,\dots,b_3$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-3 Jensen polynomial and its cubic-discriminant criterion for hyperbolicity. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-hyperbolic-three-zero-of-moments"]
 theorem hyperbolic_three_zero_of_moments
     (h : (2 * b 1 * b 2 / 3 - 2 * b 0 * b 3 / 15) ^ 2

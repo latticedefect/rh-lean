@@ -33,7 +33,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- On a convex set `D`, a function with derivative `f' <= 0` is antitone on `D`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — generic calculus: f'≤0 on convex D ⇒ AntitoneOn (Mathlib has it) -/
+/-- On a convex set `D`, a function with derivative `f' <= 0` is antitone on `D`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — a nonpositive derivative on a convex set gives antitonicity (generic calculus step), in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-anti-of"]
 theorem anti_of {D : Set ℝ} (hD : Convex ℝ D) {f f' : ℝ → ℝ} (hd : ∀ x ∈ D, HasDerivAt f (f' x) x)
     (hnp : ∀ x ∈ D, f' x ≤ 0) : AntitoneOn f D := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_anti_of.solution

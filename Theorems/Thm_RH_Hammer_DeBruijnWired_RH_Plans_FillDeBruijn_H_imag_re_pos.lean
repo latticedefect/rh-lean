@@ -21,7 +21,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For `s >= 0`, `0 < (H s (I*y)).re`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 4 assembly: polynomial case → H at t₀=0 (Hurwitz) -/
+/-- For `s >= 0`, `0 < (H s (I*y)).re`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — assembly: the polynomial case passes to H at t₀ = 0 by Hurwitz's theorem. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-h-imag-re-pos"]
 theorem H_imag_re_pos {s : ℝ} (hs : 0 ≤ s) (y : ℝ) : 0 < (RH.Thesis.Polya.H s (I * (y : ℂ))).re := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_H_imag_re_pos.solution
 

@@ -28,7 +28,7 @@ section
 open Complex Finset Filter Topology
 variable {ι : Type*} (D : ZeroData ι)
 
-/-- The Li terms are summable and the part off a finite set S is bounded by $(n+n^2q^n)\sum m_i/|\rho_i|^2$. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — summability + tail bound for Li sum off S -/
+/-- The Li terms are summable and the part off a finite set S is bounded by $(n+n^2q^n)\sum m_i/|\rho_i|^2$. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — summability and a tail bound for the Li sum away from S. -/
 @[blueprint "thm:rh-doordebruijn-li-zerodata-tail-estimate"]
 theorem tail_estimate (S : Finset ι) {q : ℝ} (hq : 1 ≤ q) (hS : ∀ i ∉ S, ‖wOf (D.ρ i)‖ ≤ q) (n : ℕ) :
     Summable (fun i => (D.m i : ℝ) * (1 - wOf (D.ρ i) ^ n).re) ∧

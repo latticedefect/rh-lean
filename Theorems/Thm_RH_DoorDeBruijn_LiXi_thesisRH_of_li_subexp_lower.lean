@@ -20,7 +20,7 @@ section
 open Complex Finset Filter Topology
 open RH.Thesis RH.Thesis.Xi
 
-/-- If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -C_bb^n$, then RH holds. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — DOOR: ∀b>1 ∃C ∀n, -C b^n ≤ λ_n ⇒ RH.Thesis.RiemannHypothesis -/
+/-- If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -C_bb^n$, then RH holds. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the form ∀ b > 1, ∃ C, ∀ n, -C b^n ≤ λ_n implies RH.Thesis.RiemannHypothesis. -/
 @[blueprint "thm:rh-doordebruijn-lixi-thesisrh-of-li-subexp-lower"]
 theorem thesisRH_of_li_subexp_lower
     (hC : ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ liCoeff n) :

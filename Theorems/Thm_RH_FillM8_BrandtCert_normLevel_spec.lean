@@ -21,7 +21,7 @@ open scoped RealInnerProductSpace
 open RH.WeilCS RH.CascadeBridge RH.EsTower
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- For `c.Good q`, `c.normLevel` has `level = q`, `primes = {2}`, `finrank V = ssCount q`, and satisfies `HodgeHyp B H`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — normalised level keeps level, primes={2}, dimension, hodge -/
+/-- For `c.Good q`, `c.normLevel` has `level = q`, `primes = {2}`, `finrank V = ssCount q`, and satisfies `HodgeHyp B H`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the normalised level keeps its level, its Hecke prime set {2}, its dimension and the Hodge hypothesis. -/
 @[blueprint "thm:rh-fillm8-brandtcert-normlevel-spec"]
 theorem normLevel_spec (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q) :
     (c.normLevel hq hq2 hg).level = q ∧ (c.normLevel hq hq2 hg).primes = {2} ∧

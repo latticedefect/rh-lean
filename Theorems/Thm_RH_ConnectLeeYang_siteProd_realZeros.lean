@@ -23,7 +23,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- If `c i ^ 2 ≤ 4` for all `i ∈ F`, `σ > 0` and `siteProd F c (exp (I σ t)) = 0`, then `t.im = 0`. Proof path: siteProd route — siteProd(e^{i sigma t}) has real zeros -/
+/-- If `c i ^ 2 ≤ 4` for all `i ∈ F`, `σ > 0` and `siteProd F c (exp (I σ t)) = 0`, then `t.im = 0`. Proof path: rh_of_siteProd_approximants (locally uniform convergence of squeezed site products to xiLine implies RH) — siteProd(e^{i sigma t}) has only real zeros. -/
 @[blueprint "thm:rh-connectleeyang-siteprod-realzeros"]
 theorem siteProd_realZeros {ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ)
     (hc : ∀ i ∈ F, c i ^ 2 ≤ 4) {σ : ℝ} (hσ : 0 < σ) (t : ℂ)

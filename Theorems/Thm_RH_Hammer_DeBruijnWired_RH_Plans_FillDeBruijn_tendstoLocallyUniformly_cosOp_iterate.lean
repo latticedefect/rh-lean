@@ -30,7 +30,7 @@ open Polynomial Complex
 open MeasureTheory Set Filter Topology
 open RH.Thesis.Xi
 
-/-- If `g n → f` locally uniformly then `(cosOp a)^[N] (g n) → (cosOp a)^[N] f` locally uniformly. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 4 assembly: polynomial case → H at t₀=0 (Hurwitz) -/
+/-- If `g n → f` locally uniformly then `(cosOp a)^[N] (g n) → (cosOp a)^[N] f` locally uniformly. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — assembly: the polynomial case passes to H at t₀ = 0 by Hurwitz's theorem. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-tendstolocallyuniformly-cosop-iterate"]
 theorem tendstoLocallyUniformly_cosOp_iterate {g : ℕ → ℂ → ℂ} {f : ℂ → ℂ}
     (h : TendstoLocallyUniformly g f atTop) (a : ℝ) (N : ℕ) :

@@ -25,7 +25,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- For `x : Fin 23 → ℝ` with `∑ i, x i = 0`, `(2 + 1 - 2 * Real.sqrt 2) * ∑ i, x i ^ 2 / LD263.m i ≤ x ⬝ᵥ (lap LD263.m 3 (LD263.B 2) *ᵥ x)`, where `LD263` is built from the integer data `c263`. Proof path: ramanujan chain — spectral gap at q=263 -/
+/-- For `x : Fin 23 → ℝ` with `∑ i, x i = 0`, `(2 + 1 - 2 * Real.sqrt 2) * ∑ i, x i ^ 2 / LD263.m i ≤ x ⬝ᵥ (lap LD263.m 3 (LD263.B 2) *ᵥ x)`, where `LD263` is built from the integer data `c263`. -/
 @[blueprint "thm:rh-fillm8-gap263"]
 theorem gap263 (x : Fin 23 → ℝ) (hx : ∑ i, x i = 0) :
     (((2 : ℕ) : ℝ) + 1 - 2 * Real.sqrt 2) * ∑ i, x i ^ 2 / LD263.m i

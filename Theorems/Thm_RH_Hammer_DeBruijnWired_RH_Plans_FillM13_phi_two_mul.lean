@@ -19,7 +19,7 @@ section
 open Complex MeasureTheory Set Pointwise
 open RH.Thesis.Polya
 
-/-- The Polya kernel at $2v$ equals the de Bruijn-Newman kernel at $v$. Proof path: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg (sealed Λ ≥ 0; not a door) / Polya door — Φ_thesis(2v)=Φ_CNV(v) -/
+/-- The Polya kernel at $2v$ equals the de Bruijn-Newman kernel at $v$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the normalisation identity Φ_thesis(2v) = Φ_classical(v) between the thesis kernel and the classical de Bruijn–Newman kernel. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-phi-two-mul"]
 theorem phi_two_mul (v : ℝ) : RH.Thesis.Polya.Phi (2 * v) = DeBruijnNewman.Phi v := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_phi_two_mul.solution
 

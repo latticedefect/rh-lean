@@ -25,7 +25,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- If `riemannZeta s != 0` for `7/8 < s.re`, then `RealRooted t` for every `t >= 9/128`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — ζ≠0 on Re s>7/8 ⇒ RealRooted t for t ≥ 9/128 -/
+/-- If `riemannZeta s != 0` for `7/8 < s.re`, then `RealRooted t` for every `t >= 9/128`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — ζ ≠ 0 on Re s > 7/8 gives RealRooted t for t ≥ 9/128. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-realrooted-of-seveneighths"]
 theorem realRooted_of_sevenEighths (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) :
     ∀ t : ℝ, 9 / 128 ≤ t → RH.Thesis.Polya.RealRooted t := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_realRooted_of_sevenEighths.solution

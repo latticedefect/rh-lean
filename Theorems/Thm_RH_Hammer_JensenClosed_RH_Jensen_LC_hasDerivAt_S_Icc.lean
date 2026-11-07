@@ -34,7 +34,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `k <= 5` and `x ∈ [0, u1]`, `S k` has derivative `S (k+1) x` at `x`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — D≤0 from evenness + monotone chain α↑ β↓ -/
+/-- For `k <= 5` and `x ∈ [0, u1]`, `S k` has derivative `S (k+1) x` at `x`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — D ≤ 0 from evenness and a monotone chain with α increasing and β decreasing, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-hasderivat-s-icc"]
 theorem hasDerivAt_S_Icc {k : ℕ} (hk : k ≤ 5) : ∀ x ∈ Set.Icc 0 u1, HasDerivAt (S k) (S (k + 1) x) x := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_hasDerivAt_S_Icc.solution
 

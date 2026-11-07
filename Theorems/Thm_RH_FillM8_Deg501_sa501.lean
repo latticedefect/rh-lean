@@ -15,7 +15,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For all `i j`, `m501 i * B501 i j = m501 j * B501 j i`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — mass-self-adjoint -/
+/-- For all `i j`, `m501 i * B501 i j = m501 j * B501 j i`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — mass-self-adjointness of the Hecke operator at the degenerate level. -/
 @[blueprint "thm:rh-fillm8-deg501-sa501"]
 theorem sa501 : ∀ i j, m501 i * B501 i j = m501 j * B501 j i := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_sa501.solution
 

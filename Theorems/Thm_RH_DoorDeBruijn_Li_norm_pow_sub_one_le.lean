@@ -20,7 +20,7 @@ namespace RH.DoorDeBruijn.Li
 section
 open Complex Finset Filter Topology
 
-/-- For $|w|\le W$, $W\ge1$: $|w^k-1|\le k|w-1|W^k$. Proof path: NEW-door Li: riemannHypothesis_of_li_subexp_lower [hyp: ∀ b>1, ∃ C, ∀ n, -C·b^n ≤ liCoeff n] → RiemannHypothesis; not in ROUTES — ‖w^k-1‖ ≤ k‖w-1‖W^k -/
+/-- For $|w|\le W$, $W\ge1$: $|w^k-1|\le k|w-1|W^k$. Proof path: riemannHypothesis_of_li_subexp_lower (a subexponential lower bound on the Li coefficients implies RH) — the bound ‖w^k-1‖ ≤ k‖w-1‖W^k. -/
 @[blueprint "thm:rh-doordebruijn-li-norm-pow-sub-one-le"]
 theorem norm_pow_sub_one_le (w : ℂ) {W : ℝ} (hW1 : 1 ≤ W) (hw : ‖w‖ ≤ W) (k : ℕ) :
     ‖w ^ k - 1‖ ≤ k * ‖w - 1‖ * W ^ k := by p2m_exact_reverting @P2MW.S_RH_DoorDeBruijn_Li_norm_pow_sub_one_le.solution

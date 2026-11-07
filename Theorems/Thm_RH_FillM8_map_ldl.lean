@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Casting `L * diagonal D * Lᵀ` from `ℚ` to `ℝ` equals the product of the cast matrices. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — cast of L D L^T -/
+/-- Casting `L * diagonal D * Lᵀ` from `ℚ` to `ℝ` equals the product of the cast matrices. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — cast of L D Lᵀ. -/
 @[blueprint "thm:rh-fillm8-map-ldl"]
 theorem map_ldl (L : Matrix n n ℚ) (D : n → ℚ) :
     (L * diagonal D * Lᵀ).map (Rat.cast : ℚ → ℝ)

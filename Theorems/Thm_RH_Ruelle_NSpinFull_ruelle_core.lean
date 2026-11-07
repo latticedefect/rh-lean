@@ -16,7 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For `β > 0` and a nonnegative symmetric `J`, `isingZ n J β z ≠ 0` whenever every `‖z k‖ < 1`. Proof path: new door rh_of_primon_stages (feeds sealed RH.Hurwitz.riemannHypothesis_of_zeroFree_limit); also new door rh_of_leeYang_ising_approximants (feeds vendored RH.Thesis.Polya.rh_of_realRooted_approximants) — multivariate Lee-Yang: ferromagnetic Ising Z<>0 on open polydisc (J>=0 symmetric, beta>0) -/
+/-- For `β > 0` and a nonnegative symmetric `J`, `isingZ n J β z ≠ 0` whenever every `‖z k‖ < 1`. Proof path: rh_of_primon_stages (locally uniform convergence of prime-fugacity ferromagnet stages to an analytic limit that is nonzero at 2 and vanishes at the zeta zeros on Re s > 1/2 implies RH) and rh_of_leeYang_ising_approximants (locally uniform convergence of centered ferromagnetic Ising partition functions to xiLine implies RH) — multivariate Lee-Yang: the ferromagnetic Ising partition function is nonzero on the polydisc |z_i| < 1 (J ≥ 0 symmetric, beta > 0). -/
 @[blueprint "thm:rh-ruelle-nspinfull-ruelle-core"]
 lemma ruelle_core (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
     (hβ : 0 < β) (hJ_nonneg : ∀ i j, 0 ≤ J i j)

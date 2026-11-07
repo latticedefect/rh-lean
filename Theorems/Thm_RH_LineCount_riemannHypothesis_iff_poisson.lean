@@ -41,7 +41,7 @@ section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 
-/-- The Riemann Hypothesis is equivalent to the Poisson boundary limit of the integral of Re xi'/xi over [-T, T] being pi*N(T) for every T > 0 avoiding on-line zero heights. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [tie] RH <-> forall T>0 avoiding on-line heights, lim_{sigma->1/2+} int_{-T}^T Re xi'/xi = pi N(T) (NEW RH equivalence; one identity between boundary limit and contour integral) -/
+/-- The Riemann Hypothesis is equivalent to the Poisson boundary limit of the integral of Re xi'/xi over [-T, T] being pi*N(T) for every T > 0 avoiding on-line zero heights. Proof path: riemann_hypothesis_of_zeta_ne_zero (no zero of ζ with real part above 1/2 implies RH) — the equivalence of RH with: for all T > 0 avoiding on-line zero heights, the limit as σ → 1/2⁺ of ∫_{-T}^{T} Re ξ'/ξ equals π N(T). -/
 @[blueprint "thm:rh-linecount-riemannhypothesis-iff-poisson"]
 theorem riemannHypothesis_iff_poisson :
     _root_.RiemannHypothesis ↔ ∀ T : ℝ, 0 < T → (∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) →

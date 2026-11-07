@@ -28,7 +28,7 @@ open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 open RH.Thesis MeasureTheory
 
-/-- For every window, the square of its cosine transform is integrable against the boundary measure. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform^2 integrable against boundary measure mu0=pi sum_{on-line} m delta_gamma, unconditionally (cosTransform_decay + divisor summability) -/
+/-- For every window, the square of its cosine transform is integrable against the boundary measure. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — cosTransform² is integrable against the boundary measure μ0 = π Σ_{on-line} m δ_γ. -/
 @[blueprint "thm:rh-wire-integrable-boundarymeasure"]
 theorem integrable_boundaryMeasure {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
     Integrable (fun τ => cosTransform g τ ^ 2) boundaryMeasure := by p2m_exact_reverting @P2MW.S_RH_Wire_integrable_boundaryMeasure.solution

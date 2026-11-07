@@ -22,7 +22,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- On $[0,u_1]$, $y=\pi e^{2u}$ lies in $[3.14,4.33]$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — numeric certificates for Φ^(k) at grid points; Φ^(6)≤0 on [0,4/25] -/
+/-- On $[0,u_1]$, $y=\pi e^{2u}$ lies in $[3.14,4.33]$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — numeric bounds for Φ^(k) at grid points, giving Φ^(6) ≤ 0 on [0,4/25], in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-yv-range"]
 theorem Yv_range {x : ℝ} (hx : x ∈ Set.Icc 0 u1) : (3.14 : ℝ) ≤ Yv x ∧ Yv x ≤ 4.33 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_Yv_range.solution
 

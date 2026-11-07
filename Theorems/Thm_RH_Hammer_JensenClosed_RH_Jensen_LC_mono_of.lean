@@ -33,7 +33,7 @@ section
 open Complex Filter Topology MeasureTheory
 open Filter Topology
 
-/-- On a convex set `D`, a function with derivative `f' >= 0` is monotone on `D`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — generic calculus: f'≥0 (HasDerivAt) on convex D ⇒ MonotoneOn (Mathlib has it) -/
+/-- On a convex set `D`, a function with derivative `f' >= 0` is monotone on `D`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — a nonnegative derivative on a convex set gives monotonicity (generic calculus step), in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-mono-of"]
 theorem mono_of {D : Set ℝ} (hD : Convex ℝ D) {f f' : ℝ → ℝ} (hd : ∀ x ∈ D, HasDerivAt f (f' x) x)
     (hnn : ∀ x ∈ D, 0 ≤ f' x) : MonotoneOn f D := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_mono_of.solution

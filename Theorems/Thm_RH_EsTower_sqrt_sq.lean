@@ -20,7 +20,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ)
 
 include hm in
-/-- For `m i > 0`, `Real.sqrt (m i) ^ 2 = m i`. Proof path: ramanujan chain — spectral: eigenvalues on s-perp in [-b,b] bound the form / norm -/
+/-- For `m i > 0`, `Real.sqrt (m i) ^ 2 = m i`. -/
 @[blueprint "thm:rh-estower-sqrt-sq"]
 theorem sqrt_sq (i : ι) : Real.sqrt (m i) ^ 2 = m i := by p2m_exact_reverting @P2MW.S_RH_EsTower_sqrt_sq.solution
 

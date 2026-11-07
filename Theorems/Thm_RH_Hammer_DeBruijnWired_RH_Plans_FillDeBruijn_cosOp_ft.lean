@@ -22,7 +22,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For admissible `psi`, `cosOp a (ft psi) = ft (u ↦ psi u * cosh (a*u))`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 2 cosine operator on the Fourier side -/
+/-- For admissible `psi`, `cosOp a (ft psi) = ft (u ↦ psi u * cosh (a*u))`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the cosine operator on the Fourier side. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-cosop-ft"]
 theorem cosOp_ft {ψ : ℝ → ℝ} (h : Adm ψ) (a : ℝ) :
     cosOp a (ft ψ) = ft (fun u => ψ u * Real.cosh (a * u)) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_cosOp_ft.solution

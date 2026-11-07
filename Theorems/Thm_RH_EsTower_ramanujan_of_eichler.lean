@@ -27,7 +27,7 @@ open Matrix
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 variable {q : ℕ} {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ}
 
-/-- Given `BrandtFacts` and `EichlerCorrespondence` for primes `primes`, any real eigenvalue `lam` of `B ℓ` (`ℓ ∈ primes`) with a nonzero eigenvector `v` satisfying `m ⬝ᵥ v = 0` has `|lam| ≤ 2 * √ℓ`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — Ramanujan/pencil/gap from the EichlerCorrespondence hypothesis (the one missing link, kept as a Prop) -/
+/-- Given `BrandtFacts` and `EichlerCorrespondence` for primes `primes`, any real eigenvalue `lam` of `B ℓ` (`ℓ ∈ primes`) with a nonzero eigenvector `v` satisfying `m ⬝ᵥ v = 0` has `|lam| ≤ 2 * √ℓ`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — Ramanujan bound, pencil form and spectral gap from the Eichler correspondence hypothesis. -/
 @[blueprint "thm:rh-estower-ramanujan-of-eichler"]
 theorem ramanujan_of_eichler (hF : BrandtFacts q m B primes) (hE : EichlerCorrespondence m B primes)
     (ℓ : ℕ) (hℓ : ℓ ∈ primes) (v : ι → ℝ) (lam : ℝ) (hv : v ≠ 0) (hperp : m ⬝ᵥ v = 0)

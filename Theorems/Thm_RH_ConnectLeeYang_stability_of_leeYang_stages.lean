@@ -38,7 +38,7 @@ variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
   (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
 include ha hL hL2 hLζ hconv
 
-/-- Under the Lee-Yang stage hypotheses, `weilForm x g ≥ 0` for every level-`x` window `g` with `x > 1`. Proof path: sealed RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages — DOOR (StabilityHypothesis) -/
+/-- Under the Lee-Yang stage hypotheses, `weilForm x g ≥ 0` for every level-`x` window `g` with `x > 1`. Proof path: riemannHypothesis_of_leeYang_stages (Lee-Yang stage convergence to an analytic limit L on Re s > 1/2 with L(2) nonzero and L vanishing at the zeta zeros implies RH) — the same stage hypotheses give the stability hypothesis: weilForm x g ≥ 0 for every level-x window with x > 1. -/
 @[blueprint "thm:rh-connectleeyang-stability-of-leeyang-stages"]
 theorem stability_of_leeYang_stages : StabilityHypothesis := by p2m_exact_reverting @P2MW.S_RH_ConnectLeeYang_stability_of_leeYang_stages.solution
 

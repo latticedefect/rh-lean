@@ -26,7 +26,7 @@ open scoped RealInnerProductSpace
 open RH.WeilCS RH.CascadeBridge RH.EsTower
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- For `c.Good q`, `c.normLevel` has `B H H = 83 ^ 2`, independent of `q`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — one photon norm 83^2 at every level -/
+/-- For `c.Good q`, `c.normLevel` has `B H H = 83 ^ 2`, independent of `q`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the normalised levels all have photon self-pairing 83^2. -/
 @[blueprint "thm:rh-fillm8-brandtcert-normlevel-photon-sq"]
 theorem normLevel_photon_sq (hq : q.Prime) (hq2 : q ≠ 2) (hg : c.Good q) :
     (c.normLevel hq hq2 hg).B (c.normLevel hq hq2 hg).H (c.normLevel hq hq2 hg).H = 83 ^ 2 := by p2m_exact_reverting @P2MW.S_RH_FillM8_BrandtCert_normLevel_photon_sq.solution

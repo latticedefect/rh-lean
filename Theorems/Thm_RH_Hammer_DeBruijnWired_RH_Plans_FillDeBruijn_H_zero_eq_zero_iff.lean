@@ -25,7 +25,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- $H_0(z)=0$ iff $\tfrac12+iz$ is a nontrivial zero of $\zeta$. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — zeros of H 0 are the nontrivial zeros 1/2+iz of ζ -/
+/-- $H_0(z)=0$ iff $\tfrac12+iz$ is a nontrivial zero of $\zeta$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the zeros of H 0 are the nontrivial zeros 1/2+iz of ζ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-h-zero-eq-zero-iff"]
 theorem H_zero_eq_zero_iff (z : ℂ) :
     RH.Thesis.Polya.H 0 z = 0 ↔ RH.Thesis.IsNontrivialZero (1 / 2 + I * z) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_H_zero_eq_zero_iff.solution

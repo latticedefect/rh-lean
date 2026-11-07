@@ -25,7 +25,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- There is a linear map from the 3-dimensional normalised level-23 space to the 6-dimensional level-67 space preserving the Hodge form, the photon, Fricke and T₂. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — transition map 23->67 (CascadeBridge.e between the normalised levels N23, N67): map23_67 -/
+/-- There is a linear map from the 3-dimensional normalised level-23 space to the 6-dimensional level-67 space preserving the Hodge form, the photon, Fricke and T₂. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 23 to level 67: a linear map from the 3-dimensional level-23 space to the 6-dimensional level-67 space preserving the form, the photon, the Fricke involution and the Hecke operator at 2. -/
 @[blueprint "thm:rh-fillm8-map23-map23-67"]
 theorem map23_67 : ∃ e : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 6 → ℝ),
     (∀ a b, N67.B (e a) (e b) = N23.B a b) ∧ e N23.H = N67.H ∧

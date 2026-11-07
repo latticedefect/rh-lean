@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- The integer data `c13` satisfies `BrandtCert.Good 13`: `n = ssCount 13`, `2 * sum mass = 13 - 1`, positive masses, nonnegative entries, every row of `B` sums to 3, `mass i * B i j = mass j * B j i`, and `fr` is an involution preserving `mass` and `B`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=13 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry) -/
+/-- The integer data `c13` satisfies `BrandtCert.Good 13`: `n = ssCount 13`, `2 * sum mass = 13 - 1`, positive masses, nonnegative entries, every row of `B` sums to 3, `mass i * B i j = mass j * B j i`, and `fr` is an involution preserving `mass` and `B`; checked by `decide +kernel`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — kernel-decided Brandt data at q = 13: dimension equals ssCount, Eichler mass formula, nonnegativity, row sums 3, mass self-adjointness, Fricke involution and isometry. -/
 @[blueprint "thm:rh-fillm8-good13"]
 theorem good13 : c13.Good 13 := by p2m_exact_reverting @P2MW.S_RH_FillM8_good13.solution
 

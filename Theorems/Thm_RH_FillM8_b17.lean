@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- `LevelBundle 17` holds, obtained from `c17.bundle` with `good17`, `r17` and `ram17`: certificate data passing `Good 17` and an LDLᵀ certificate, `n = ssCount 17`, and a `CascadeLevel` of level `17`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — LevelBundle 17: a CascadeLevel at q=17 with hodge, dim ssCount (via BrandtCert.bundle) -/
+/-- `LevelBundle 17` holds, obtained from `c17.bundle` with `good17`, `r17` and `ram17`: certificate data passing `Good 17` and an LDLᵀ certificate, `n = ssCount 17`, and a `CascadeLevel` of level `17`, Hecke primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — LevelBundle 17: a cascade level at q = 17 with the Hodge hypothesis and dimension ssCount. -/
 @[blueprint "thm:rh-fillm8-b17"]
 theorem b17 : LevelBundle 17 := by p2m_exact_reverting @P2MW.S_RH_FillM8_b17.solution
 

@@ -23,7 +23,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- With $y=\pi n^2e^{2u}$, the derivative term equals $\pi n^2e^{5u/2}(15y-15/2-4y^2)e^{-y}$. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — derivative of Φ and Φ'<0 for u≥1/100 (discharges Turán hypotheses) -/
+/-- With $y=\pi n^2e^{2u}$, the derivative term equals $\pi n^2e^{5u/2}(15y-15/2-4y^2)e^{-y}$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the derivative of Φ and Φ' < 0 for u ≥ 1/100, supplying the Turán hypotheses for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-phitermd-eq"]
 theorem phiTermD_eq (u : ℝ) (n : ℕ) :
     phiTermD u n = Real.pi * (n : ℝ) ^ 2 * Real.exp (5 * u / 2) *

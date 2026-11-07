@@ -24,7 +24,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.Thesis.Ramanujan167
 
-/-- For `v : Fin 15 → ℝ` nonzero with `L167data.m ⬝ᵥ v = 0` and `L167data.B 2 *ᵥ v = lam • v`, `|lam| ≤ 2 * √2` (from `brandt167_ramanujan`, `lam^2 ≤ 8`). Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — specialisation of the builder to the sealed level-167 data (sanity: BrandtFacts non-vacuous) -/
+/-- For `v : Fin 15 → ℝ` nonzero with `L167data.m ⬝ᵥ v = 0` and `L167data.B 2 *ᵥ v = lam • v`, `|lam| ≤ 2 * √2` (from `brandt167_ramanujan`, `lam^2 ≤ 8`). Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — the level builder specialised to the level-167 data. -/
 @[blueprint "thm:rh-estower-l167-ramanujan-abs"]
 theorem L167_ramanujan_abs (v : Fin 15 → ℝ) (lam : ℝ) (hv : v ≠ 0) (hperp : L167data.m ⬝ᵥ v = 0)
     (hev : L167data.B 2 *ᵥ v = lam • v) : abs lam ≤ 2 * Real.sqrt 2 := by p2m_exact_reverting @P2MW.S_RH_EsTower_L167_ramanujan_abs.solution

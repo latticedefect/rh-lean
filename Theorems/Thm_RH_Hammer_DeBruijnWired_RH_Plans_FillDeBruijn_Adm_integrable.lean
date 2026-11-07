@@ -31,7 +31,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For an admissible weight `psi` (`Adm psi`) and any `z`, `psi u * cos (z*u)` is integrable on `(0, infinity)`. Proof path: RH.Thesis.Polya.rh_of_realRooted_near_zero [hyp: ∀ ε>0, ∃ t, 0≤t<ε ∧ RealRooted t] (sealed door; this file builds the de Bruijn flow side: RealRooted for t ≥ (θ-½)²/2, never for t→0 which is RH-equivalent) — Part 2 cosine operator on the Fourier side -/
+/-- For an admissible weight `psi` (`Adm psi`) and any `z`, `psi u * cos (z*u)` is integrable on `(0, infinity)`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — the cosine operator on the Fourier side. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-adm-integrable"]
 theorem Adm.integrable {ψ : ℝ → ℝ} (h : Adm ψ) (z : ℂ) :
     IntegrableOn (fun u : ℝ => ((ψ u : ℝ) : ℂ) * Complex.cos (z * (u : ℂ))) (Ioi 0) := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_Adm_integrable.solution

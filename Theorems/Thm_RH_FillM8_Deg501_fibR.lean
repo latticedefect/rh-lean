@@ -21,7 +21,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- For every `j`, the sum of `m501 c` over `c` with `deg501 c = j` equals `4 * m167 j` in `ℝ`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: tower levels + transition maps] — real fibre masses -/
+/-- For every `j`, the sum of `m501 c` over `c` with `deg501 c = j` equals `4 * m167 j` in `ℝ`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the fibre masses over level 167, as real numbers. -/
 @[blueprint "thm:rh-fillm8-deg501-fibr"]
 theorem fibR : ∀ j, ∑ c ∈ Finset.univ.filter (fun c => deg501 c = j), m501 c = 4 * m167 j := by p2m_exact_reverting @P2MW.S_RH_FillM8_Deg501_fibR.solution
 

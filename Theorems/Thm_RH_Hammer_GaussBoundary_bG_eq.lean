@@ -18,7 +18,7 @@ namespace RH.Hammer.GaussBoundary
 section
 open Real MeasureTheory
 
-/-- `bG m`, the integral over `u > 0` of `u^(2m) exp(-u^2)`, equals `Gamma(m + 1/2) / 2`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic rungs d=2,3 (boundary example; not an input) — bG m = Γ(m+½)/2 -/
+/-- `bG m`, the integral over `u > 0` of `u^(2m) exp(-u^2)`, equals `Gamma(m + 1/2) / 2`. -/
 @[blueprint "thm:rh-hammer-gaussboundary-bg-eq"]
 theorem bG_eq (m : ℕ) : bG m = Gamma ((m : ℝ) + 1 / 2) / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_GaussBoundary_bG_eq.solution
 

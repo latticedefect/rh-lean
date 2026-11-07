@@ -18,7 +18,7 @@ namespace RH.JHCollapse
 
 section
 
-/-- For every $T$ there is $t>T$ with the Mellin transform of `P4reg` vanishing at $1+2it$ and at $3+2it$. Proof path: RH.DLadder e8/d4/d2 lines (rh_strip_of_e8_lines, e8_lines_of_rh ...; dimension-collapse route, batch B1) — Hardy on D4 Mellin lines -/
+/-- For every $T$ there is $t>T$ with the Mellin transform of `P4reg` vanishing at $1+2it$ and at $3+2it$. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — Hardy's theorem on the D4 Mellin lines. -/
 @[blueprint "thm:rh-jhcollapse-hardy-d4"]
 theorem hardy_d4 (T : ℝ) : ∃ t : ℝ, T < t ∧
     mellin (fun u => ((RH.DLadder.Four.P4reg u : ℝ) : ℂ)) (1 + 2 * t * Complex.I) = 0 ∧

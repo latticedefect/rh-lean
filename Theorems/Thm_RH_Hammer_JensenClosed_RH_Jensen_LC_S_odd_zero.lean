@@ -21,7 +21,7 @@ open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 open Filter Topology
 
-/-- For `k <= 5` odd, `S k 0 = 0`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=2 (jensen_two_hyperbolic proved; d≥3 open) — Φ^(k) as series; parity ⇒ Φ'(0)=Φ'''(0)=Φ^(5)(0)=0 -/
+/-- For `k <= 5` odd, `S k 0 = 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ^(k) as a series, and vanishing of Φ'(0), Φ'''(0), Φ^(5)(0) by parity, in the degree-2 log-concavity argument. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-lc-s-odd-zero"]
 theorem S_odd_zero {k : ℕ} (hk : k ≤ 5) (hodd : Odd k) : S k 0 = 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_LC_S_odd_zero.solution
 

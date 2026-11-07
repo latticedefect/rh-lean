@@ -17,7 +17,7 @@ namespace RH.Hammer.GaussBoundary
 section
 open Real MeasureTheory
 
-/-- `bG (m + 1) = (m + 1/2) * bG m` for the Gaussian moments `bG`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic rungs d=2,3 (boundary example; not an input) — bG(m+1)=(m+½) bG m -/
+/-- `bG (m + 1) = (m + 1/2) * bG m` for the Gaussian moments `bG`. -/
 @[blueprint "thm:rh-hammer-gaussboundary-bg-succ"]
 theorem bG_succ (m : ℕ) : bG (m + 1) = ((m : ℝ) + 1 / 2) * bG m := by p2m_exact_reverting @P2MW.S_RH_Hammer_GaussBoundary_bG_succ.solution
 

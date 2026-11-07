@@ -29,7 +29,7 @@ namespace RH.Hammer.WidenHammer
 section
 open RH.Thesis RH.Thesis.Fib
 
-/-- For $n\ge2$ and a level-$(n+1)$ window $g$ with zero pole moment, with $\lambda=\log(n+1)/\log n$ and $h=g(\lambda\,\cdot)$, $W_n(g)=\lambda\big(\frac1\pi\int_0^\infty\hat h(u)^2k(u/\lambda)\,du-2\,\mathrm{combAt}_\lambda(n+1,h)\big)$. Proof path: widen_core dilation reformulation (LIVE input) — W_n(g)=lambda*(stretched form of h=g(lambda.)), lambda=log(n+1)/log n, n>=2, g pole-free level n+1 -/
+/-- For $n\ge2$ and a level-$(n+1)$ window $g$ with zero pole moment, with $\lambda=\log(n+1)/\log n$ and $h=g(\lambda\,\cdot)$, $W_n(g)=\lambda\big(\frac1\pi\int_0^\infty\hat h(u)^2k(u/\lambda)\,du-2\,\mathrm{combAt}_\lambda(n+1,h)\big)$. Proof path: riemannHypothesis_of_widen_core (the widening step 0 ≤ weilForm n g for every integer n ≥ 2 with photon-free positivity at level n and every pole-free level-(n+1) window g implies RH) — the dilation reformulation: W_n(g) = λ × (stretched form of h = g(λ·)), with λ = log(n+1)/log n, n ≥ 2, g a pole-free level-(n+1) window. -/
 @[blueprint "thm:rh-hammer-widenhammer-weilform-step-eq"]
 theorem weilForm_step_eq (n : ℕ) (hn : 2 ≤ n) (g : ℝ → ℝ) (hg : IsWindow ((n : ℝ) + 1) g) (hM : poleMoment g = 0) :
     let lam := Real.log ((n : ℝ) + 1) / Real.log n

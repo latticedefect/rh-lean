@@ -19,7 +19,7 @@ section
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- If A0 x0 = c and A0 is non-negative on the hyperplane c-perp (photon-free positivity), then for any u, w some nonzero combination a u + b w has non-negative A0-square; no symmetry or sign of R is needed. Proof path: door RH.ConnectWeil.riemannHypothesis_of_matrices — photon-free positivity gives index<=1 with NO symmetry/sign hypothesis (the vendored pf_iff_index_le_one needs hsym and R<0) -/
+/-- If A0 x0 = c and A0 is non-negative on the hyperplane c-perp (photon-free positivity), then for any u, w some nonzero combination a u + b w has non-negative A0-square; no symmetry or sign of R is needed. Proof path: riemannHypothesis_of_matrices (photon-free positivity of the Weil Gram matrix on windows, for every n ≥ 2, implies RH) — photon-free positivity gives index at most 1, with no symmetry or sign hypothesis. -/
 @[blueprint "thm:rh-hodge-index-le-one-of-photonfree"]
 theorem index_le_one_of_photonFree (A₀ : Matrix n n ℝ) (c x₀ : n → ℝ) (hx : A₀ *ᵥ x₀ = c)
     (hpf : ∀ w : n → ℝ, c ⬝ᵥ w = 0 → 0 ≤ w ⬝ᵥ (A₀ *ᵥ w)) (u w : n → ℝ) :

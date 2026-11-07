@@ -20,7 +20,7 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 omit [DecidableEq n] in
-/-- For symmetric A0 with A0 x0 = c and c.x0 < 0, if every pair u, w has a nonzero combination with non-negative A0-square, then A0 is non-negative on the hyperplane c-perp. Proof path: door RH.ConnectWeil.riemannHypothesis_of_matrices — index<=1 gives photon-free positivity (reverse direction) -/
+/-- For symmetric A0 with A0 x0 = c and c.x0 < 0, if every pair u, w has a nonzero combination with non-negative A0-square, then A0 is non-negative on the hyperplane c-perp. Proof path: riemannHypothesis_of_matrices (photon-free positivity of the Weil Gram matrix on windows, for every n ≥ 2, implies RH) — index at most 1 gives photon-free positivity. -/
 @[blueprint "thm:rh-hodge-photonfree-of-index-le-one"]
 theorem photonFree_of_index_le_one (A₀ : Matrix n n ℝ) (hsym : A₀ᵀ = A₀) (c x₀ : n → ℝ)
     (hx : A₀ *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ < 0)

@@ -16,7 +16,7 @@ namespace RH.ConnectLeeYang
 section
 open Filter RH.Thesis
 
-/-- The statement that `0 ≤ weilForm n g` for all `n ≥ 2` with photon-free positivity at level `n` and every level-`(n+1)` window `g` with zero pole moment is equivalent to the Riemann Hypothesis. Proof path: equivalence of open widen_core with RH — widen_core hypothesis (all n) <-> RH -/
+/-- The statement that `0 ≤ weilForm n g` for all `n ≥ 2` with photon-free positivity at level `n` and every level-`(n+1)` window `g` with zero pole moment is equivalent to the Riemann Hypothesis. Proof path: riemannHypothesis_of_widen_core (the widening step 0 ≤ weilForm n g for every integer n ≥ 2 with photon-free positivity at level n and every pole-free level-(n+1) window g implies RH) — the converse direction: the widening step for all n is equivalent to RH. -/
 @[blueprint "thm:rh-connectleeyang-widen-core-iff-riemannhypothesis"]
 theorem widen_core_iff_riemannHypothesis :
     (∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
