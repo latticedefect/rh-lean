@@ -2,6 +2,8 @@ import Definitions.Def_RH_ConnectWeil
 import Theorems.Thm_RH_ConnectWeil_weilForm_combo_all
 import Theorems.Thm_RH_ConnectWeil_widenCore_iff_allSpans_all
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
+import Theorems.Thm_RH_Hub_hub
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.FieldSimp
@@ -31,6 +33,11 @@ energy `≤ 0`, and `A₀ ⪰ 0` otherwise; so `widen_core` is that classificati
 (`widenCore_iff_energy`). Energy `≤ 0` is what allows the one negative square; it does not by itself give positivity. Positivity of
 the whole Weil form on a span with negative photon energy is photon-free positivity together with `R ≤ -1/2` (`posSpan_iff_energy`,
 extending the sealed `R = -1/2` case).
+
+With the sealed `stability_iff_rh` and `RH.Hub.hub` this gives RH itself by photon energy (`rh_iff_energy`, `mathlibRH_iff_energy`):
+RH holds exactly when every finite span of windows is photon-free positive and its photon energy is positive or `≤ -1/2`, never in
+`(-1/2, 0]`. So the true invariant has a margin of 1/2 that `widen_core` does not ask for, and with the margin the window-by-window
+step needs no photon at all: one Schur complement of the whole Gram matrix `A₀ + 2ccᵀ` per window (`posSpan_step_iff`).
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -659,5 +666,165 @@ theorem widenCore_iff_energy (n : ℕ) :
       (¬ NonposPhoton (RH.ConnectWeil.gram (n : ℝ) φ) (RH.ConnectWeil.poleVec φ) → PSD (RH.ConnectWeil.gram (n : ℝ) φ)) := by
   rw [RH.ConnectWeil.widenCore_iff_allSpans_all]
   exact forall_congr' fun N => forall_congr' fun φ => forall_congr' fun hφ => pfMat_iff_energy hφ _
+
+
+/-- **Whole-form positivity by photon energy.** For symmetric `A`, `A + 2ccᵀ ⪰ 0` exactly when `A` is photon-free positive on `c^⊥` and every photon of energy `≤ 0` of a nonzero `c` has energy `≤ -1/2`. A null photon (energy 0) with `c ≠ 0` is excluded: it makes the whole form unbounded below. -/
+theorem posM_iff_pfm_energy [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) :
+    PosM A c ↔ PFM A c ∧ ∀ x₀, A *ᵥ x₀ = c → c ⬝ᵥ x₀ ≤ 0 → c = 0 ∨ c ⬝ᵥ x₀ ≤ -1 / 2 := by
+  constructor
+  · intro h
+    have hPF : PFM A c := fun u hu => by simpa [hu] using h u
+    refine ⟨hPF, fun x₀ hx hle => ?_⟩
+    by_cases hc : c = 0
+    · exact Or.inl hc
+    · right
+      rcases hle.lt_or_eq with hlt | heq
+      · exact ((posM_iff_energy hA c x₀ hx hlt).1 h).2
+      · exfalso
+        have hcc : c ⬝ᵥ c ≠ 0 := fun h0 => hc (dotProduct_self_eq_zero.mp h0)
+        set u : ι → ℝ := (1 / (c ⬝ᵥ c)) • c
+        have hu : c ⬝ᵥ u = 1 := by simp only [u, dotProduct_smul, smul_eq_mul]; field_simp
+        have hux : u ⬝ᵥ (A *ᵥ x₀) = 1 := by rw [hx, dotProduct_comm, hu]
+        have hxx : x₀ ⬝ᵥ (A *ᵥ x₀) = 0 := by rw [hx, dotProduct_comm, heq]
+        set a := -(u ⬝ᵥ (A *ᵥ u) + 3) / 2
+        have := h ((1:ℝ) • u + a • x₀)
+        rw [quad_two hA] at this
+        have hc1 : c ⬝ᵥ ((1:ℝ) • u + a • x₀) = 1 := by
+          simp only [one_smul, dotProduct_add, dotProduct_smul, smul_eq_mul, hu, heq]; ring
+        rw [hc1, hux, hxx] at this
+        simp only [a] at this; nlinarith
+  · rintro ⟨hPF, hE⟩ u
+    by_cases hc : c = 0
+    · have := hPF u (by simp [hc]); simp [hc]; linarith
+    · by_cases hph : ∃ x, A *ᵥ x = c
+      · obtain ⟨x₀, hx⟩ := hph
+        rcases le_or_gt (c ⬝ᵥ x₀) 0 with hle | hpos
+        · rcases hE x₀ hx hle with h0 | hR
+          · exact absurd h0 hc
+          · have hlt : c ⬝ᵥ x₀ < 0 := by linarith
+            exact (posM_iff_energy hA c x₀ hx hlt).2 ⟨hPF, hR⟩ u
+        · have := (deep_iff hA c x₀ hx hpos.ne' 2).2 ⟨hPF, by
+            have : -1 / (c ⬝ᵥ x₀) < 0 := div_neg_of_neg_of_pos (by norm_num) hpos
+            linarith⟩
+          exact this u
+      · push Not at hph
+        have := psd_of_pfm_no_photon hA c hph hPF u
+        nlinarith [sq_nonneg (c ⬝ᵥ u)]
+
+/-- A finite linear combination of level-`x` windows is a level-`x` window. -/
+theorem isWindow_combo {κ : Type*} [Fintype κ] {x : ℝ} {φ : κ → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow x (φ i))
+    (v : κ → ℝ) : RH.Thesis.IsWindow x (RH.ConnectWeil.combo φ v) where
+  smooth := by
+    unfold RH.ConnectWeil.combo
+    exact ContDiff.sum fun i _ => contDiff_const.mul (hφ i).smooth
+  even := by
+    intro w; unfold RH.ConnectWeil.combo
+    exact Finset.sum_congr rfl fun i _ => by rw [(hφ i).even]
+  support := by
+    intro w hw; unfold RH.ConnectWeil.combo
+    exact Finset.sum_eq_zero fun i _ => by rw [(hφ i).support w hw, mul_zero]
+
+/-- `StabilityHypothesis` (`weilForm x` is `≥ 0` on every level-`x` window) is positivity on every finite span of level-`x` windows. -/
+theorem stability_iff_posSpan :
+    RH.Thesis.StabilityHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),
+      (∀ i, RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PosSpan x φ := by
+  constructor
+  · intro h x hx N φ hφ v
+    exact h x hx _ (isWindow_combo hφ v)
+  · intro h x hx g hg
+    have := h x hx 1 (fun _ => g) (fun _ => hg) (fun _ => 1)
+    have e : RH.ConnectWeil.combo (fun _ : Fin 1 => g) (fun _ => 1) = g := by
+      funext w; simp [RH.ConnectWeil.combo]
+    rwa [e] at this
+
+/-- The energy margin: every photon of energy `≤ 0` of a nonzero pole vector has energy `≤ -1/2`. -/
+def EnergyMargin {κ : Type*} [Fintype κ] (A : Matrix κ κ ℝ) (c : κ → ℝ) : Prop :=
+  ∀ x₀, A *ᵥ x₀ = c → c ⬝ᵥ x₀ ≤ 0 → c = 0 ∨ c ⬝ᵥ x₀ ≤ -1 / 2
+
+/-- `StabilityHypothesis` is: on every finite span of level-`x` windows, `x > 1`, photon-free positivity holds and the photon energy has the margin `≤ -1/2` whenever it is `≤ 0`. -/
+theorem stability_iff_energy :
+    RH.Thesis.StabilityHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),
+      (∀ i, RH.Thesis.IsWindow x (φ i)) →
+        RH.ConnectWeil.PFMat x φ ∧ EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+  rw [stability_iff_posSpan]
+  refine forall_congr' fun x => forall_congr' fun _ => forall_congr' fun N => forall_congr' fun φ =>
+    forall_congr' fun hφ => ?_
+  have e : RH.ConnectWeil.PosSpan x φ ↔ PosM (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+    unfold RH.ConnectWeil.PosSpan PosM
+    simp only [RH.ConnectWeil.weilForm_combo_all hφ x]
+  rw [e]; exact posM_iff_pfm_energy (gram_symm hφ x) _
+
+/-- **RH by photon energy.** Through the sealed `stability_iff_rh`: `RH.Thesis.RiemannHypothesis` holds exactly when every finite span of level-`x` windows (`x > 1`) is photon-free positive with a photon energy that is positive or `≤ -1/2`, never in `(-1/2, 0]`. -/
+theorem rh_iff_energy :
+    RH.Thesis.RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),
+      (∀ i, RH.Thesis.IsWindow x (φ i)) →
+        RH.ConnectWeil.PFMat x φ ∧ EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+  rw [← RH.Thesis.TheSwing.stability_iff_rh, stability_iff_energy]
+
+/-- Mathlib's `RiemannHypothesis`, through the sealed `RH.Hub.hub`: the same photon-energy statement. -/
+theorem mathlibRH_iff_energy :
+    RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),
+      (∀ i, RH.Thesis.IsWindow x (φ i)) →
+        RH.ConnectWeil.PFMat x φ ∧ EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) := by
+  have e : RiemannHypothesis ↔ RH.Thesis.RiemannHypothesis := RH.Hub.hub.out 1 2
+  rw [e, rh_iff_energy]
+
+/-- The whole Weil form as one matrix: `fᵀ(G + 2ccᵀ)f = fᵀGf + 2(c·f)²`. -/
+theorem quad_rankOne {κ : Type*} [Fintype κ] (G : Matrix κ κ ℝ) (c f : κ → ℝ) :
+    f ⬝ᵥ ((G + (2 : ℝ) • vecMulVec c c) *ᵥ f) = f ⬝ᵥ (G *ᵥ f) + 2 * (c ⬝ᵥ f) ^ 2 := by
+  rw [add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
+  have : vecMulVec c c *ᵥ f = (c ⬝ᵥ f) • c := by
+    ext i; simp [vecMulVec, mulVec, dotProduct, Finset.mul_sum, mul_comm, mul_left_comm]
+  rw [this, dotProduct_smul, smul_eq_mul, dotProduct_comm f c]; ring
+
+/-- Whole-form positivity is positive semidefiniteness of `W = G + 2ccᵀ`. -/
+theorem posM_iff_psd {κ : Type*} [Fintype κ] (G : Matrix κ κ ℝ) (c : κ → ℝ) :
+    PosM G c ↔ PFM (G + (2 : ℝ) • vecMulVec c c) 0 := by
+  unfold PosM PFM
+  simp only [zero_dotProduct, forall_const, quad_rankOne]
+
+/-- **The margin chain, one window.** With `w` the Galerkin representer of the new window for `W = G + 2ccᵀ`, whole-form positivity after adding the window is whole-form positivity of the old span together with `s_W ≥ 0`, the Schur complement of the new window in `W`. No photon is needed. -/
+theorem posM_step_iff (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ)
+    (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ)
+    (hw : ((G + (2 : ℝ) • vecMulVec c c).submatrix some some) *ᵥ w =
+      fun i => (G + (2 : ℝ) • vecMulVec c c) (some i) none) :
+    PosM G c ↔ PosM (G.submatrix some some) (fun i => c (some i)) ∧
+      0 ≤ (G + (2 : ℝ) • vecMulVec c c) none none -
+        w ⬝ᵥ (((G + (2 : ℝ) • vecMulVec c c).submatrix some some) *ᵥ w) := by
+  set W := G + (2 : ℝ) • vecMulVec c c
+  have hWG : ∀ i, W none (some i) = W (some i) none := by
+    intro i; simp only [W, Matrix.add_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul, hG]; ring
+  have hWA : (W.submatrix some some).IsSymm := by
+    ext i j
+    have := congrFun (congrFun hA.eq i) j
+    simp only [transpose_apply, submatrix_apply] at this
+    simp only [W, transpose_apply, submatrix_apply, Matrix.add_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul, this]
+    ring
+  have hsub : W.submatrix some some = G.submatrix some some + (2 : ℝ) • vecMulVec (fun i => c (some i)) (fun i => c (some i)) := by
+    ext i j; simp [W, vecMulVec_apply]
+  rw [posM_iff_psd, posM_iff_psd, ← hsub]
+  have := pfm_option_iff_of_delta_zero W 0 hWG hWA w hw (by simp)
+  have e0 : (fun i : ι => (0 : Option ι → ℝ) (some i)) = 0 := rfl
+  rw [e0] at this
+  exact this
+
+/-- The margin chain for `weilForm x`: positivity on the enlarged span is positivity on the old span together with the Schur complement of the new window in the whole Gram matrix `A₀ + 2ccᵀ` being `≥ 0`. -/
+theorem posSpan_step_iff {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ) (w : ι → ℝ)
+    (hw : ((RH.ConnectWeil.gram x ψ + (2 : ℝ) • vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)).submatrix
+      some some) *ᵥ w = fun i => (RH.ConnectWeil.gram x ψ + (2 : ℝ) •
+        vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)) (some i) none) :
+    RH.ConnectWeil.PosSpan x ψ ↔ RH.ConnectWeil.PosSpan x (fun i => ψ (some i)) ∧
+      0 ≤ (RH.ConnectWeil.gram x ψ + (2 : ℝ) • vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)) none none -
+        w ⬝ᵥ (((RH.ConnectWeil.gram x ψ + (2 : ℝ) •
+          vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)).submatrix some some) *ᵥ w) := by
+  have e : ∀ {κ : Type _} [Fintype κ] {φ : κ → ℝ → ℝ}, (∀ i, RH.Thesis.IsWindow y (φ i)) →
+      (RH.ConnectWeil.PosSpan x φ ↔ PosM (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ)) := by
+    intro κ _ φ hφ
+    unfold RH.ConnectWeil.PosSpan PosM
+    simp only [RH.ConnectWeil.weilForm_combo_all hφ x]
+  have hS := gram_symm hψ x
+  rw [e hψ, e (fun i => hψ (some i))]
+  exact posM_step_iff (RH.ConnectWeil.gram x ψ) (RH.ConnectWeil.poleVec ψ) (fun i => by rw [← hS.apply])
+    (gram_symm (fun i => hψ (some i)) x) w hw
 
 end RH.ZQSwitch.OneWindow
