@@ -1388,6 +1388,7 @@ import Vendor.Nov07.HyperbolicKappa
 import Vendor.Nov07.NaturalHodgeWiring
 import Vendor.Nov07.OneWindow
 import Vendor.Nov07.RungMagic
+import Vendor.Nov07.RungMap
 import Vendor.Nov07.SectorSplit
 import Vendor.Nov07.SoninFourier
 import Vendor.Nov07.SwitchAlgebra

@@ -1,0 +1,37 @@
+{
+ "unit": "unit48",
+ "why": "Tom 2026-11-07 ('Yes, RungMap'; earlier 'its going to be over the rungs that will show the map', 'Yes, state it', 'Yes, prove it', 'try it'): unit 48 files intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean: the rung kernel K_D(s,t) = (xi'/xi(s) + conj xi'/xi(t))/(s + conj t - D/2) and the map at rung D (a Hilbert-space map whose Gram kernel is K_D on Re > D/4); a map at rung D gives Re xi'/xi >= 0 right of D/4, the zero-free region Re s > D/4 and the rungs above D; a map at every rung in (2, 4] gives RH (riemannHypothesis_of_rungMaps); conversely the zero-free region Re s > D/4 gives the map at rung D (rungMap_of_zeroFree, through the Hadamard series and Cayley coordinates), so the top rung D = 4 holds; the operator doors give the map at rung D from an isometry, or a contraction with its defect operator, whose resolvent realises xi'/xi through the Cayley variable. rungMap_all (the map at every rung in (2, 4]) is the one open input. The composition riemannHypothesis_of_rungMap_all (lines 485-489) is cut: it applies the door to the open input, which the door already states; the trailing print lines (748-785) are cut. sub_xiZero_ne_zero is the frozen statement ne_of_xi_ne (same fingerprint; rfl-equal) and stays in the vendored module as a helper, not a node.",
+ "tom": "Tom 2026-11-07: 'Yes, RungMap'; 'its going to be over the rungs that will show the map'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov07.RungMap",
+   "file": "plans_2026-11-07/fold_rungs/RungMap.lean",
+   "why": "the map over the rungs: the rung kernel, the map at rung D and its door to RH, its equivalence with the zero-free region Re s > D/4, the top rung, the isometry and contraction doors (riemannHypothesis_of_rungMap_all and the print lines are cut)",
+   "spans": [
+    [
+     1,
+     484
+    ],
+    [
+     490,
+     747
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_Rung_",
+ "triage": [
+  "dag/triage/u48_rung_map.tsv"
+ ],
+ "open": [
+  "RH.RungRoute.rungMap_all"
+ ],
+ "review": [
+  "dag/triage/docstrings_u48.tsv"
+ ],
+ "chapter": "c50_unit48_rung_map",
+ "title": "Unit 48: the map over the rungs (2026-11-07)",
+ "intro": "From intake/raw plans\\_2026-11-07 fold\\_rungs (Tom: ``its going to be over the rungs that will show the map''). The rung kernel $K_D(s,t) = (\\xi'/\\xi(s) + \\overline{\\xi'/\\xi(t)})/(s + \\bar t - D/2)$; a Hilbert-space map with Gram kernel $K_D$ on $\\operatorname{Re} > D/4$ is equivalent to the zero-free region $\\operatorname{Re} s > D/4$; a map at every rung $D \\in (2, 4]$ gives RH; the top rung holds; an isometry, or a contraction with its defect operator, whose resolvent realises $\\xi'/\\xi$ through the Cayley variable gives the map at rung $D$. The open input is \\texttt{rungMap\\_all}."
+}

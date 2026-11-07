@@ -1,0 +1,337 @@
+{
+ "unit": "unit48",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-07 ('Yes, RungMap'; earlier 'its going to be over the rungs that will show the map', 'Yes, state it', 'Yes, prove it', 'try it'): unit 48 files intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean: the rung kernel K_D(s,t) = (xi'/xi(s) + conj xi'/xi(t))/(s + conj t - D/2) and the map at rung D (a Hilbert-space map whose Gram kernel is K_D on Re > D/4); a map at rung D gives Re xi'/xi >= 0 right of D/4, the zero-free region Re s > D/4 and the rungs above D; a map at every rung in (2, 4] gives RH (riemannHypothesis_of_rungMaps); conversely the zero-free region Re s > D/4 gives the map at rung D (rungMap_of_zeroFree, through the Hadamard series and Cayley coordinates), so the top rung D = 4 holds; the operator doors give the map at rung D from an isometry, or a contraction with its defect operator, whose resolvent realises xi'/xi through the Cayley variable. rungMap_all (the map at every rung in (2, 4]) is the one open input. The composition riemannHypothesis_of_rungMap_all (lines 485-489) is cut: it applies the door to the open input, which the door already states; the trailing print lines (748-785) are cut. sub_xiZero_ne_zero is the frozen statement ne_of_xi_ne (same fingerprint; rfl-equal) and stays in the vendored module as a helper, not a node.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov07.RungMap",
+   "file": "plans_2026-11-07/fold_rungs/RungMap.lean",
+   "plan": "intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean",
+   "plan_commit": "d80cbd6b",
+   "section": "(lines 1-484, 490-747; commit d80cbd6b, the map over the rungs: the rung kernel, the map at rung D and its door to RH, its equivalence with the zero-free region Re s > D/4, the top rung, the isometry and contraction doors (riemannHypothesis_of_rungMap_all and the print lines are cut))",
+   "preamble": "",
+   "spans": [
+    [
+     1,
+     484
+    ],
+    [
+     490,
+     747
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Rung_RungMap": {
+   "decls": [
+    [
+     "Plans.Nov07.RungMap",
+     "RH.RungRoute.rungKernel"
+    ],
+    [
+     "Plans.Nov07.RungMap",
+     "RH.RungRoute.RungMap"
+    ],
+    [
+     "Plans.Nov07.RungMap",
+     "RH.RungRoute.cay"
+    ],
+    [
+     "Plans.Nov07.RungMap",
+     "RH.RungRoute.rungVec"
+    ],
+    [
+     "Plans.Nov07.RungMap",
+     "RH.RungRoute.cayD"
+    ],
+    [
+     "Plans.Nov07.RungMap",
+     "RH.RungRoute.doorVec"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit48 node statements of RungMap.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungKernel_self",
+   "rh": "RH.RungRoute.rungKernel_self",
+   "id": "RH_RungRoute_rungKernel_self"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.re_logDeriv_xi_nonneg_of_rungMap",
+   "rh": "RH.RungRoute.re_logDeriv_xi_nonneg_of_rungMap",
+   "id": "RH_RungRoute_re_logDeriv_xi_nonneg_of_rungMap"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.zeroFree_of_rungMap",
+   "rh": "RH.RungRoute.zeroFree_of_rungMap",
+   "id": "RH_RungRoute_zeroFree_of_rungMap"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungDefinite_of_rungMap",
+   "rh": "RH.RungRoute.rungDefinite_of_rungMap",
+   "id": "RH_RungRoute_rungDefinite_of_rungMap"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.riemannHypothesis_of_rungMaps",
+   "rh": "RH.RungRoute.riemannHypothesis_of_rungMaps",
+   "id": "RH_RungRoute_riemannHypothesis_of_rungMaps"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungMap_all",
+   "rh": "RH.RungRoute.rungMap_all",
+   "id": "RH_RungRoute_rungMap_all",
+   "open": true
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.xi_zero_ne_zero",
+   "rh": "RH.RungRoute.xi_zero_ne_zero",
+   "id": "RH_RungRoute_xi_zero_ne_zero"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.summable_divisor_two_re_div",
+   "rh": "RH.RungRoute.summable_divisor_two_re_div",
+   "id": "RH_RungRoute_summable_divisor_two_re_div"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.one_div_add_conj",
+   "rh": "RH.RungRoute.one_div_add_conj",
+   "id": "RH_RungRoute_one_div_add_conj"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.logDeriv_xi_zero_eq_const",
+   "rh": "RH.RungRoute.logDeriv_xi_zero_eq_const",
+   "id": "RH_RungRoute_logDeriv_xi_zero_eq_const"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.re_logDeriv_xi_zero",
+   "rh": "RH.RungRoute.re_logDeriv_xi_zero",
+   "id": "RH_RungRoute_re_logDeriv_xi_zero"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.summable_conj_hadamard",
+   "rh": "RH.RungRoute.summable_conj_hadamard",
+   "id": "RH_RungRoute_summable_conj_hadamard"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.summable_divisor_inv_add_conj",
+   "rh": "RH.RungRoute.summable_divisor_inv_add_conj",
+   "id": "RH_RungRoute_summable_divisor_inv_add_conj"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.tsum_divisor_inv_add_conj",
+   "rh": "RH.RungRoute.tsum_divisor_inv_add_conj",
+   "id": "RH_RungRoute_tsum_divisor_inv_add_conj"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.logDeriv_xi_add_conj",
+   "rh": "RH.RungRoute.logDeriv_xi_add_conj",
+   "id": "RH_RungRoute_logDeriv_xi_add_conj"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.add_one_ne_zero_of_re_pos",
+   "rh": "RH.RungRoute.add_one_ne_zero_of_re_pos",
+   "id": "RH_RungRoute_add_one_ne_zero_of_re_pos"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.norm_cayley_lt_one",
+   "rh": "RH.RungRoute.norm_cayley_lt_one",
+   "id": "RH_RungRoute_norm_cayley_lt_one"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.norm_cay_sq",
+   "rh": "RH.RungRoute.norm_cay_sq",
+   "id": "RH_RungRoute_norm_cay_sq"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.summable_norm_cay_sq",
+   "rh": "RH.RungRoute.summable_norm_cay_sq",
+   "id": "RH_RungRoute_summable_norm_cay_sq"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.tsum_cay_mul_conj",
+   "rh": "RH.RungRoute.tsum_cay_mul_conj",
+   "id": "RH_RungRoute_tsum_cay_mul_conj"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.xiDivisor_nonneg",
+   "rh": "RH.RungRoute.xiDivisor_nonneg",
+   "id": "RH_RungRoute_xiDivisor_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungVec_memℓp",
+   "rh": "RH.RungRoute.rungVec_memℓp",
+   "id": "RH_RungRoute_rungVec_memℓp"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungVec_term",
+   "rh": "RH.RungRoute.rungVec_term",
+   "id": "RH_RungRoute_rungVec_term"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.tsum_rungVec",
+   "rh": "RH.RungRoute.tsum_rungVec",
+   "id": "RH_RungRoute_tsum_rungVec"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungMap_of_zeroFree",
+   "rh": "RH.RungRoute.rungMap_of_zeroFree",
+   "id": "RH_RungRoute_rungMap_of_zeroFree"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungMap_four",
+   "rh": "RH.RungRoute.rungMap_four",
+   "id": "RH_RungRoute_rungMap_four"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.cay_add_ne",
+   "rh": "RH.RungRoute.cay_add_ne",
+   "id": "RH_RungRoute_cay_add_ne"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.norm_cay_lt_one",
+   "rh": "RH.RungRoute.norm_cay_lt_one",
+   "id": "RH_RungRoute_norm_cay_lt_one"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.one_sub_cay",
+   "rh": "RH.RungRoute.one_sub_cay",
+   "id": "RH_RungRoute_one_sub_cay"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.add_conj_eq",
+   "rh": "RH.RungRoute.add_conj_eq",
+   "id": "RH_RungRoute_add_conj_eq"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.key_identity",
+   "rh": "RH.RungRoute.key_identity",
+   "id": "RH_RungRoute_key_identity"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.exists_resolvent",
+   "rh": "RH.RungRoute.exists_resolvent",
+   "id": "RH_RungRoute_exists_resolvent"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungMap_of_isometry",
+   "rh": "RH.RungRoute.rungMap_of_isometry",
+   "id": "RH_RungRoute_rungMap_of_isometry"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.key_identity_contr",
+   "rh": "RH.RungRoute.key_identity_contr",
+   "id": "RH_RungRoute_key_identity_contr"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.norm_le_of_defect",
+   "rh": "RH.RungRoute.norm_le_of_defect",
+   "id": "RH_RungRoute_norm_le_of_defect"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.exists_resolvent_contr",
+   "rh": "RH.RungRoute.exists_resolvent_contr",
+   "id": "RH_RungRoute_exists_resolvent_contr"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.doorVec_memℓp",
+   "rh": "RH.RungRoute.doorVec_memℓp",
+   "id": "RH_RungRoute_doorVec_memℓp"
+  },
+  {
+   "module": "Plans.Nov07.RungMap",
+   "src": "RH.RungRoute.rungMap_of_contraction",
+   "rh": "RH.RungRoute.rungMap_of_contraction",
+   "id": "RH_RungRoute_rungMap_of_contraction"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.RungRoute.rungKernel_self": "On the diagonal the rung kernel is the real number `2 Re ξ'/ξ(s) / (2 Re s − D/2)`. Proof path: the rung route through Lagarias's criterion; the diagonal of the rung kernel, which carries `Re ξ'/ξ`.",
+  "RH.RungRoute.re_logDeriv_xi_nonneg_of_rungMap": "A map at rung `D` makes `Re ξ'/ξ(s) ≥ 0` at every `s` with `Re s > D/4` and `ξ s ≠ 0`. Proof path: the rung route through Lagarias's criterion; the positivity the realisation gives on `Re s > D/4`.",
+  "RH.RungRoute.zeroFree_of_rungMap": "A map at rung `D` puts every zero of `ξ` at real part at most `D/4`. Proof path: the rung route through Lagarias's criterion; the zero-free region `Re s > D/4` from the map at rung `D`.",
+  "RH.RungRoute.rungDefinite_of_rungMap": "For `2 ≤ D ≤ 4`, a map at rung `D` makes every rung in `(D, 4]` definite. Proof path: the rung route through Lagarias's criterion; the map at one rung certifies every rung above it.",
+  "RH.RungRoute.riemannHypothesis_of_rungMaps": "A map at every rung `D ∈ (2, 4]` gives the Riemann hypothesis. Proof path: the rung route through Lagarias's criterion; the door of the rung route.",
+  "RH.RungRoute.rungMap_all": "A map at every rung `D ∈ (2, 4]`. Proof path: the rung route through Lagarias's criterion; the single input, from which `riemannHypothesis_of_rungMaps` concludes `RiemannHypothesis`.",
+  "RH.RungRoute.xi_zero_ne_zero": "`ξ 0 ≠ 0`. Proof path: the rung route through Lagarias's criterion; the base point at which the constant of the Hadamard log-derivative is read off.",
+  "RH.RungRoute.summable_divisor_two_re_div": "`Σ_ρ m_ρ · 2 Re ρ / ‖ρ‖²` is summable. Proof path: the rung route through Lagarias's criterion; the summability that splits `Re(1/ρ)` off the Hadamard series in the rung kernel.",
+  "RH.RungRoute.one_div_add_conj": "`1/z + conj (1/z) = 2 Re z / ‖z‖²`. Proof path: the rung route through Lagarias's criterion; the real part of `1/ρ` in the rung kernel.",
+  "RH.RungRoute.logDeriv_xi_zero_eq_const": "Any constant `B` of the Hadamard form of `ξ'/ξ` equals `ξ'/ξ(0)`. Proof path: the rung route through Lagarias's criterion; reading off the constant of the Hadamard log-derivative.",
+  "RH.RungRoute.re_logDeriv_xi_zero": "`Re ξ'/ξ(0) = −Σ_ρ m_ρ Re ρ / ‖ρ‖²`. Proof path: the rung route through Lagarias's criterion; the Poisson formula at `0`, which cancels the constant in the rung kernel.",
+  "RH.RungRoute.summable_conj_hadamard": "The conjugate Hadamard series `Σ_ρ conj (m_ρ (1/(t−ρ) + 1/ρ))` is summable when `ξ t ≠ 0`. Proof path: the rung route through Lagarias's criterion; the conjugate half of the rung kernel numerator.",
+  "RH.RungRoute.summable_divisor_inv_add_conj": "`Σ_ρ m_ρ (1/ρ + conj (1/ρ))` is summable. Proof path: the rung route through Lagarias's criterion; the constant term split off the rung kernel numerator.",
+  "RH.RungRoute.tsum_divisor_inv_add_conj": "`Σ_ρ m_ρ (1/ρ + conj (1/ρ)) = 2 Σ_ρ m_ρ Re ρ / ‖ρ‖²`. Proof path: the rung route through Lagarias's criterion; the constant term split off the rung kernel numerator.",
+  "RH.RungRoute.logDeriv_xi_add_conj": "For `ξ s, ξ t ≠ 0`, `ξ'/ξ(s) + conj (ξ'/ξ(t)) = Σ_ρ m_ρ (1/(s−ρ) + conj (1/(t−ρ)))`. Proof path: the rung route through Lagarias's criterion; the numerator of the rung kernel as a sum over the zeros.",
+  "RH.RungRoute.add_one_ne_zero_of_re_pos": "`Re a > 0` gives `a + 1 ≠ 0`. Proof path: the rung route through Lagarias's criterion; the denominators of the Cayley coordinates.",
+  "RH.RungRoute.norm_cayley_lt_one": "`Re a > 0` gives `‖(a−1)/(a+1)‖ < 1`. Proof path: the rung route through Lagarias's criterion; convergence of the Cayley coordinates.",
+  "RH.RungRoute.norm_cay_sq": "`‖cay a n‖² = 2/‖a+1‖² · (‖(a−1)/(a+1)‖²)ⁿ`. Proof path: the rung route through Lagarias's criterion; the square-summability of the Cayley coordinates.",
+  "RH.RungRoute.summable_norm_cay_sq": "For `Re a > 0`, `Σ_n ‖cay a n‖²` is summable. Proof path: the rung route through Lagarias's criterion; the Cayley coordinates lie in `ℓ²`.",
+  "RH.RungRoute.tsum_cay_mul_conj": "For `Re a, Re b > 0`, `Σ_n cay a n · conj (cay b n) = 1/(a + conj b)`. Proof path: the rung route through Lagarias's criterion; the Gram kernel of the Cayley coordinates, the denominator of the rung kernel.",
+  "RH.RungRoute.xiDivisor_nonneg": "`0 ≤ m_ρ` for a zero `ρ` of `ξ`. Proof path: the rung route through Lagarias's criterion; the square roots of the multiplicities in the map at rung `D`.",
+  "RH.RungRoute.rungVec_memℓp": "If every zero has real part at most `θ` and `Re s > θ`, the coordinates `rungVec θ s` are in `ℓ²`. Proof path: the rung route through Lagarias's criterion; the map at rung `D` lands in a Hilbert space.",
+  "RH.RungRoute.rungVec_term": "For `ξ s, ξ t ≠ 0`, `s + conj t − 2θ ≠ 0` and a zero `ρ` with `Re ρ ≤ θ`: the `ρ`-term of the Gram kernel of `rungVec θ`, its Cayley sum taken as `1/((s − θ) + conj (t − θ))`, is `m_ρ (1/(s−ρ) + conj (1/(t−ρ))) / (s + conj t − 2θ)`. Proof path: the rung route through Lagarias's criterion; the termwise identity behind the map at rung `D`.",
+  "RH.RungRoute.tsum_rungVec": "If every zero has real part at most `θ`, `Re s, Re t > θ`, `ξ s, ξ t ≠ 0` and `Σ_i rungVec θ s i · conj (rungVec θ t i)` is summable, then its sum is `(ξ'/ξ(s) + conj (ξ'/ξ(t))) / (s + conj t − 2θ)`. Proof path: the rung route through Lagarias's criterion; the Gram kernel of the map at rung `D` is the rung kernel.",
+  "RH.RungRoute.rungMap_of_zeroFree": "If every zero of `ξ` has real part at most `D/4`, there is a map at rung `D`. Proof path: the rung route through Lagarias's criterion; the converse of `zeroFree_of_rungMap`, so the map at rung `D` is equivalent to the zero-free region `Re s > D/4`.",
+  "RH.RungRoute.rungMap_four": "There is a map at rung `4`. Proof path: the rung route through Lagarias's criterion; the top rung, from every zero of `ξ` having real part below `1`.",
+  "RH.RungRoute.cay_add_ne": "For `Re s > θ`, `s − θ + 1 ≠ 0`. Proof path: the rung route through Lagarias's criterion; the Cayley image of the half-plane is defined.",
+  "RH.RungRoute.norm_cay_lt_one": "For `Re s > θ`, the Cayley image `cayD θ s` lies in the open unit disc. Proof path: the rung route through Lagarias's criterion; the resolvents of the operator doors exist at every `s` with `Re s > θ`.",
+  "RH.RungRoute.one_sub_cay": "For `Re s > θ`, `1 − cayD θ s = 2/(s − θ + 1)`. Proof path: the rung route through Lagarias's criterion; the factor `1 − z` of the operator doors.",
+  "RH.RungRoute.add_conj_eq": "For `Re s, Re t > θ`, with `z = cayD θ s`, `w = cayD θ t`: `s + conj t − 2θ = 2(1 − z w̄)/((1 − z)(1 − w̄))`. Proof path: the rung route through Lagarias's criterion; turns the denominator of the rung kernel into the Szegő form on the disc.",
+  "RH.RungRoute.key_identity": "For an isometry `W` and resolvent solutions `x − zWx = v`, `y − wWy = v`: `2⟪v, x⟫ + 2⟪y, v⟫ − 2⟪v, v⟫ = 2(1 − z w̄)⟪y, x⟫`. Proof path: the rung route through Lagarias's criterion; the resolvent identity of the isometry door.",
+  "RH.RungRoute.exists_resolvent": "For an isometry `W` of a complex Hilbert space and `‖z‖ < 1`, `x − zWx = v` has a solution (Neumann series). Proof path: the rung route through Lagarias's criterion; the resolvent of the isometry door.",
+  "RH.RungRoute.rungMap_of_isometry": "The isometry door: for an isometry `W` of a complex Hilbert space, `v` and real `c`, if `ξ'/ξ(s) = 2⟪v, x⟫ − ⟪v, v⟫ + c·i` (that is, `⟪v, (1 + zW)(1 − zW)⁻¹ v⟫ + c·i`) for every `s` with `Re s > D/4`, `ξ s ≠ 0`, and every `x` with `x − zWx = v`, `z = cayD (D/4) s`, then there is a map at rung `D`. Proof path: the rung route through Lagarias's criterion; an isometry realising `ξ'/ξ` gives the map at rung `D`.",
+  "RH.RungRoute.key_identity_contr": "For a contraction `W` with defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`) and resolvent solutions `x − zWx = v`, `y − wWy = v`: `2⟪v, x⟫ + 2⟪y, v⟫ − 2⟪v, v⟫ = 2(1 − z w̄)⟪y, x⟫ + 2 z w̄ ⟪Dw y, Dw x⟫`. Proof path: the rung route through Lagarias's criterion; the resolvent identity of the contraction door.",
+  "RH.RungRoute.norm_le_of_defect": "An operator `W` with a defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`) is a contraction, `‖W‖ ≤ 1`. Proof path: the rung route through Lagarias's criterion; the defect identity makes `W` a contraction, so the resolvents of the contraction door exist.",
+  "RH.RungRoute.exists_resolvent_contr": "For a contraction `W` of a complex Hilbert space and `‖z‖ < 1`, `x − zWx = v` has a solution (Neumann series). Proof path: the rung route through Lagarias's criterion; the resolvent of the contraction door.",
+  "RH.RungRoute.doorVec_memℓp": "For `‖z‖ < 1`, `doorVec z x dx` is square-summable. Proof path: the rung route through Lagarias's criterion; the vector of the contraction door lies in `ℓ²`.",
+  "RH.RungRoute.rungMap_of_contraction": "The contraction door: for `W` with defect operator `Dw` (`⟪Dw x, Dw y⟫ = ⟪x, y⟫ − ⟪W x, W y⟫`) on a complex Hilbert space, `v` and real `c`, if `ξ'/ξ(s) = 2⟪v, x⟫ − ⟪v, v⟫ + c·i` for every `s` with `Re s > D/4`, `ξ s ≠ 0`, and every `x` with `x − zWx = v`, `z = cayD (D/4) s`, then there is a map at rung `D`. Proof path: the rung route through Lagarias's criterion; a contraction realising `ξ'/ξ` gives the map at rung `D`."
+ },
+ "imported_nodes": {}
+}
