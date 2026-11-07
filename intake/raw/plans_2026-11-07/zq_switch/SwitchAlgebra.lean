@@ -285,4 +285,45 @@ theorem cocycle_coboundary {G R A : Type*} [Group G] [Field R] [AddCommGroup A] 
     _ = (c - 1)⁻¹ • (g • b z - b z) := by rw [h]
     _ = g • ((c - 1)⁻¹ • b z) - (c - 1)⁻¹ • b z := by rw [smul_sub, smul_comm]
 
+/-- Any chain of steps from a positive total keeps the total positive. -/
+theorem rtg_pos {a b : ℕ × ℕ} (h : Relation.ReflTransGen Step a b) (ha : 1 ≤ a.1 + a.2) :
+    1 ≤ b.1 + b.2 := by
+  induction h with
+  | refl => exact ha
+  | tail _ hs ih => exact (step_total_pos hs ih).1
+
+/-- From any `(p, m)` of even positive total, a chain of steps reaches total 2. -/
+theorem even_reaches_two (p m : ℕ) (h : (p + m) % 2 = 0) (h1 : 1 ≤ p + m) :
+    ∃ q r, Relation.ReflTransGen Step (p, m) (q, r) ∧ q + r = 2 := by
+  obtain ⟨q, r, hr, hq, hpar⟩ := reach_small (p + m) p m rfl h1
+  exact ⟨q, r, hr, by omega⟩
+
+/-- A step from total 2 keeps total 2: the even class has no way down. -/
+theorem small_step_keeps_total {a b : ℕ × ℕ} (h : Step a b) (h2 : a.1 + a.2 = 2) :
+    b.1 + b.2 = 2 := by
+  cases h <;> simp_all
+
+/-- Any chain of steps from total 2 stays at total 2. -/
+theorem small_rtg_keeps_total {a b : ℕ × ℕ} (h : Relation.ReflTransGen Step a b) (h2 : a.1 + a.2 = 2) :
+    b.1 + b.2 = 2 := by
+  induction h with
+  | refl => exact h2
+  | tail _ hs ih => exact small_step_keeps_total hs ih
+
+/-- The balanced state `(1, 1)` admits no step: the even class ends at one + sign and one − sign. -/
+theorem one_one_stuck (s t : ℕ) : ¬ Step (1, 1) (s, t) := by
+  intro hs; cases hs; omega
+
+/-- The cocycle identity behind `cocycle_coboundary`: if a central `z` acts as the scalar `c`, then
+`(c - 1) • b g = g • b z - b z` for every `g`. -/
+theorem cocycle_identity {G R A : Type*} [Group G] [Field R] [AddCommGroup A] [Module R A]
+    [DistribMulAction G A]
+    (b : G → A) (hb : ∀ g h, b (g * h) = b g + g • b h)
+    (z : G) (hz : ∀ g, z * g = g * z) (c : R) (hc : ∀ a : A, z • a = c • a) (g : G) :
+    (c - 1) • b g = g • b z - b z := by
+  have e := hb z g
+  rw [hz g, hb g z, hc] at e
+  rw [sub_smul, one_smul, sub_eq_sub_iff_add_eq_add]
+  rw [add_comm, ← e, add_comm]
+
 end RH.ZQSwitch
