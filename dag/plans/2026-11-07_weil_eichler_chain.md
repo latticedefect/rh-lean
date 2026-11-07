@@ -104,6 +104,15 @@ correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J
   inside `modularFunctionFieldFullC K (N ℓ)`, and the two full fields compared (`FullC K N` vs `FullC K (N ℓ)`).
   Both COMPILED (`G1Fields.lean`: `roof_le_full`, `full_le_full`). Next: `moduliPlace κ (N ℓ) E (C ⊕ D)` restricted to
   `FullC K N` equals `moduliPlace κ N E C` (FLT's `moduliPlaceOfPoint` on `Gamma0Pair`, `Def_ModularCurve_ModuliPlace.lean`).
+  Chased (2026-11-07): FLT has the level restriction, `ModuliTestDatum.restrictLevel`, `restrictAlong_inclusion_place`,
+  `isModuliPlaceOf_restrictAlong_inclusion` (`M ∣ N`: the restriction of a datum's place is a moduli place of the point with
+  generator `(N/M) • gen`; here `ℓ • gen`, which generates `C` since `ℓ ∤ N`). So (G1) = (A) a `ModuliTestDatum` for the
+  level-`Nℓ` point `(E, C ⊕ D)` + that restriction + (C) uniqueness of moduli places at level `N`
+  (`∀ v v', IsModuliPlaceOf x v → IsModuliPlaceOf x v' → v = v'`). (A) and (C) are OPEN in FLT: `moduliPlaceOfPoint` is a
+  `Classical.choose`, `IsModuliPlaceOf` is existence of some datum, and every equality theorem
+  (`moduliPlaceOfPoint_eq_of_forall_eq`, `ModuliTestDatum.moduliPlaceOfPoint_eq_place`) takes the uniqueness as a hypothesis;
+  `isModuliPlaceOf_iff_eq_place` is uniqueness relative to one fixed datum only. (C) is where the moduli reading of places
+  lives (and why FLT's sealed `q′` theorem takes the Deuring bijection `e`, `he` as hypotheses); it is the next target.
 
 ## Where it sits on the routes
 
