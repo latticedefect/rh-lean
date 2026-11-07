@@ -56,6 +56,11 @@ is singular or the photon energy vanishes (`nondegOn_iff_energy`). So along the 
 photon-free positivity survives while the photon energy stays off 0 (`pfMat_of_energy_dilation`); for the `n = 2` rung that is the
 stretch `t ∈ [2, 3]` where the prime 2 enters (`rung_two_of_energy`). Nothing here shows the energy stays off 0.
 
+The photon energy is a minimum: `1/R` is the minimum of the photon-free form over the pole hyperplane `{M₀ = 1}`
+(`inv_energy_le`, `inv_energy_attained`); boundedness there gives photon-free positivity (`pfm_of_bddBelow`) and the bound `-2` there is
+whole-form positivity (`posM_iff_ge_neg_two`). Switching on the prime 2 moves the energy by exactly `2 (log 2/√2) x₁ᵀ C₂ x₀`, `C₂` the
+cross-autocorrelation at `log 2` (`energy_prime_two`), which sees only the outer collars of the windows (`crossAutocorr_eq_zero_of_sep`).
+
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
 `[propext, Classical.choice, Quot.sound]`.
@@ -1035,5 +1040,135 @@ theorem rung_two_of_energy {ι : Type*} [Fintype ι] {φ : ι → ℝ → ℝ} (
   have := @pfMat_of_energy_dilation ι _ 2 (by norm_num) φ (by norm_num; exact hφ) (by norm_num; exact hcont)
     (by norm_num; exact hE)
   simpa using this
+
+
+/-- A nonzero pole vector has a vector with `c·u = 1`. -/
+theorem exists_pole_one (c : ι → ℝ) (hc : c ≠ 0) : ∃ u₁ : ι → ℝ, c ⬝ᵥ u₁ = 1 := by
+  have hcc : c ⬝ᵥ c ≠ 0 := fun h0 => hc (dotProduct_self_eq_zero.mp h0)
+  exact ⟨(1 / (c ⬝ᵥ c)) • c, by rw [dotProduct_smul, smul_eq_mul]; field_simp⟩
+
+/-- **Photon-free positivity from boundedness on the pole hyperplane.** If the form is bounded below on `{c·u = 1}` (`M₀ = 1`), it is photon-free positive: a negative photon-free direction drives the form to `-∞` along the hyperplane. -/
+theorem pfm_of_bddBelow {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) (hc : c ≠ 0)
+    (h : ∃ m : ℝ, ∀ u, c ⬝ᵥ u = 1 → m ≤ u ⬝ᵥ (A *ᵥ u)) : PFM A c := by
+  obtain ⟨m, hm⟩ := h
+  obtain ⟨u₁, hu₁⟩ := exists_pole_one c hc
+  intro k hk
+  by_contra hneg; push Not at hneg
+  have hval : ∀ s : ℝ, (u₁ + s • k) ⬝ᵥ (A *ᵥ (u₁ + s • k)) =
+      u₁ ⬝ᵥ (A *ᵥ u₁) + 2 * s * (u₁ ⬝ᵥ (A *ᵥ k)) + s ^ 2 * (k ⬝ᵥ (A *ᵥ k)) := by
+    intro s
+    have := quad_two hA u₁ k 1 s
+    simp only [one_smul, one_pow, one_mul] at this
+    rw [this]; ring
+  have hcs : ∀ s : ℝ, c ⬝ᵥ (u₁ + s • k) = 1 := by
+    intro s; rw [dotProduct_add, dotProduct_smul, hk, smul_zero, add_zero, hu₁]
+  set q := k ⬝ᵥ (A *ᵥ k)
+  set β := u₁ ⬝ᵥ (A *ᵥ k)
+  set d := u₁ ⬝ᵥ (A *ᵥ u₁)
+  set M := |d - m| + 2 * |β| + 1
+  have hq : 0 < -q := by linarith
+  have hM : 0 < M := by positivity
+  obtain ⟨s, hsdef⟩ : ∃ s : ℝ, s = M / (-q) + 1 := ⟨_, rfl⟩
+  have hs1 : 1 ≤ s := by have := div_nonneg hM.le hq.le; rw [hsdef]; linarith
+  have hsq : M ≤ s * (-q) := by
+    have e : s * (-q) = M + (-q) := by rw [hsdef, add_mul, div_mul_cancel₀ _ hq.ne', one_mul]
+    rw [e]; linarith
+  have h1 := hm _ (hcs s)
+  rw [hval s] at h1
+  have e1 : s ^ 2 * q = -(s * (s * (-q))) := by ring
+  have h2 : s * M ≤ s * (s * (-q)) := mul_le_mul_of_nonneg_left hsq (by linarith)
+  have hb : 2 * s * β ≤ 2 * s * |β| := by nlinarith [le_abs_self β]
+  have hd : d - m ≤ |d - m| := le_abs_self _
+  have hMd : M = |d - m| + 2 * |β| + 1 := rfl
+  have h3 : |d - m| ≤ s * |d - m| := by nlinarith [abs_nonneg (d - m)]
+  have h5 : s * M = s * |d - m| + 2 * s * |β| + s := by rw [hMd]; ring
+  linarith
+
+/-- **Whole-form positivity is a bound on the pole hyperplane.** For `c ≠ 0`, `A + 2ccᵀ ⪰ 0` exactly when `A ≥ -2` on `{c·u = 1}`. For the Weil form: `weilForm ≥ 0` on a span exactly when the photon-free form `weilForm - 2M₀²` is `≥ -2` on the windows of the span with `M₀ = 1`. -/
+theorem posM_iff_ge_neg_two {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) (hc : c ≠ 0) :
+    PosM A c ↔ ∀ u, c ⬝ᵥ u = 1 → -2 ≤ u ⬝ᵥ (A *ᵥ u) := by
+  constructor
+  · intro h u hu; have := h u; rw [hu] at this; linarith
+  · intro h u
+    have hPF := pfm_of_bddBelow hA c hc ⟨-2, h⟩
+    by_cases ht : c ⬝ᵥ u = 0
+    · rw [ht]; have := hPF u ht; linarith
+    · have := h ((1 / (c ⬝ᵥ u)) • u) (by rw [dotProduct_smul, smul_eq_mul]; field_simp)
+      rw [mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul] at this
+      have hpos : 0 < (c ⬝ᵥ u) ^ 2 := by positivity
+      have e : 1 / (c ⬝ᵥ u) * (1 / (c ⬝ᵥ u) * (u ⬝ᵥ (A *ᵥ u))) = (u ⬝ᵥ (A *ᵥ u)) / (c ⬝ᵥ u) ^ 2 := by
+        field_simp
+      rw [e, le_div_iff₀ hpos] at this
+      linarith
+
+/-- **The photon energy is a minimum.** With photon-free positivity and a photon of nonzero energy `R`, the form is `≥ 1/R` on `{c·u = 1}`. -/
+theorem inv_energy_le {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c)
+    (hR : c ⬝ᵥ x₀ ≠ 0) (hPF : PFM A c) (u : ι → ℝ) (hu : c ⬝ᵥ u = 1) :
+    1 / (c ⬝ᵥ x₀) ≤ u ⬝ᵥ (A *ᵥ u) := by
+  rw [quad_photon hA c x₀ hx hR u, hu]
+  have hk : c ⬝ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀) = 0 := by
+    rw [dotProduct_sub, dotProduct_smul, smul_eq_mul, div_mul_cancel₀ _ hR, sub_self]
+  rw [hu] at hk
+  have := hPF _ hk
+  simp only [one_pow]; linarith
+
+/-- The minimum `1/R` on `{c·u = 1}` is attained at `x₀ / R`. So `1/R` is the minimum of the photon-free form over the pole hyperplane, and the margin `R ≤ -1/2` is that minimum being `≥ -2`. -/
+theorem inv_energy_attained {A : Matrix ι ι ℝ} (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) :
+    c ⬝ᵥ ((1 / (c ⬝ᵥ x₀)) • x₀) = 1 ∧
+      ((1 / (c ⬝ᵥ x₀)) • x₀) ⬝ᵥ (A *ᵥ ((1 / (c ⬝ᵥ x₀)) • x₀)) = 1 / (c ⬝ᵥ x₀) := by
+  refine ⟨by rw [dotProduct_smul, smul_eq_mul]; field_simp, ?_⟩
+  rw [mulVec_smul, hx, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, dotProduct_comm]
+  field_simp
+
+/-- **Exact change of the photon energy.** For two forms `A₀`, `A₁` (`A₁` symmetric) with photons `x₀`, `x₁` of the same pole vector, `R₁ - R₀ = -x₁ᵀ(A₁ - A₀)x₀`. -/
+theorem energy_change {A₀ A₁ : Matrix ι ι ℝ} (hA₁ : A₁.IsSymm) (c x₀ x₁ : ι → ℝ)
+    (h₀ : A₀ *ᵥ x₀ = c) (h₁ : A₁ *ᵥ x₁ = c) :
+    c ⬝ᵥ x₁ - c ⬝ᵥ x₀ = -(x₁ ⬝ᵥ ((A₁ - A₀) *ᵥ x₀)) := by
+  rw [sub_mulVec, dotProduct_sub, h₀, dot_mulVec_symm hA₁, h₁]
+  rw [dotProduct_comm x₁ c, dotProduct_comm x₀ c]; ring
+
+
+noncomputable def prime2Mat {κ : Type*} (φ : κ → ℝ → ℝ) : Matrix κ κ ℝ :=
+  Matrix.of fun i j => RH.ConnectWeil.crossAutocorr (φ i) (φ j) (Real.log 2)
+
+omit [Fintype ι] in
+/-- Passing from `weilForm (3/2)` (no prime) to `weilForm 2` adds exactly the prime-2 term: `gram 2 φ - gram (3/2) φ = -2 (log 2/√2) · prime2Mat φ`. -/
+theorem gram_two_sub (φ : ι → ℝ → ℝ) :
+    RH.ConnectWeil.gram 2 φ - RH.ConnectWeil.gram (3 / 2) φ =
+      (-2 * (Real.log 2 / Real.sqrt 2)) • prime2Mat φ := by
+  have f2 : ⌊(2 : ℝ)⌋₊ = 2 := by norm_num
+  have f32 : ⌊(3 / 2 : ℝ)⌋₊ = 1 := by rw [Nat.floor_eq_iff (by norm_num)]; norm_num
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.smul_apply, RH.ConnectWeil.gram, RH.ConnectWeil.primeBilin, prime2Mat,
+    Matrix.of_apply, smul_eq_mul, f2, f32]
+  rw [show Finset.Icc 1 2 = {1, 2} by decide, show Finset.Icc 1 1 = {1} by decide]
+  simp [ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+  ring
+
+/-- **How far the prime 2 moves the photon energy.** On the same windows, switching on the prime 2 changes the photon energy by `2 (log 2/√2) · x₁ᵀ (prime2Mat φ) x₀`, the cross-autocorrelation at `log 2` of the photons before and after. This is the exact local change at the prime 2. -/
+theorem energy_prime_two {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i))
+    (x₀ x₁ : ι → ℝ) (h₀ : RH.ConnectWeil.gram (3 / 2) φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ)
+    (h₁ : RH.ConnectWeil.gram 2 φ *ᵥ x₁ = RH.ConnectWeil.poleVec φ) :
+    RH.ConnectWeil.poleVec φ ⬝ᵥ x₁ - RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ =
+      2 * (Real.log 2 / Real.sqrt 2) * (x₁ ⬝ᵥ (prime2Mat φ *ᵥ x₀)) := by
+  rw [energy_change (gram_symm hφ 2) _ x₀ x₁ h₀ h₁, gram_two_sub, smul_mulVec, dotProduct_smul, smul_eq_mul]
+  ring
+
+
+/-- If `g` vanishes outside `|w| ≤ a`, `h` outside `|w| ≤ b`, and `a + b < t`, then `crossAutocorr g h t = 0`. For level-3 windows the prime-2 term only sees the collars `|w| ≥ log 2 - log 3 / 2`. -/
+theorem crossAutocorr_eq_zero_of_sep {g h : ℝ → ℝ} {a b t : ℝ} (hg : ∀ w, a < |w| → g w = 0)
+    (hh : ∀ w, b < |w| → h w = 0) (hab : a + b < t) : RH.ConnectWeil.crossAutocorr g h t = 0 := by
+  unfold RH.ConnectWeil.crossAutocorr
+  have : (fun w => g w * h (w + t)) = fun _ => (0 : ℝ) := by
+    funext w
+    by_cases hw : a < |w|
+    · rw [hg w hw, zero_mul]
+    · push Not at hw
+      have h1 : -a ≤ w := by linarith [neg_abs_le w]
+      have h2 : b < |w + t| := by
+        have : b < w + t := by linarith
+        exact lt_of_lt_of_le this (le_abs_self _)
+      rw [hh _ h2, mul_zero]
+  rw [this, MeasureTheory.integral_zero]
 
 end RH.ZQSwitch.OneWindow
