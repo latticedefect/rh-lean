@@ -60,6 +60,20 @@ The correct statement: the margin is a separate, open quantitative fact; photon-
 ## Order, if Tom says go
 Step 3 first (Lean logic, no numerics, in intake), then `hM` (i)–(iii) only with Tom's yes to a kernel-checked certificate.
 
+## What the repo already has that this scope missed (Tom: "no you're not looking at what we have")
+* **Magic certificates** (`RH.Hammer.WeilCohnElkies`, sealed): `pfLevel_of_magic` — a pointwise inequality
+  `(τ² + 1/4)² K_x(τ) + Σ cᵢ cos(τ tᵢ) ≥ 0` (`τ > 0`) with every `tᵢ > log x` gives `PFLevel x`: far cosines are invisible to level-`x`
+  windows (`autocorr_eq_zero_of_far`). Variants `pfLevel_of_magic2/D/E/P`, `riemannHypothesis_of_magic2/E/P`. **Route C:**
+  `WeilMagic 3` gives `PFLevel 3`, hence the rung (`widen_core_iff`), with no band base and no limit. Pointwise, so it is checked
+  cell by cell like the band's `cell64`/`tail64`, with no eigenvalue pencil.
+* **The domination step** (sealed): `fullLevel_succ_of_domination`, `fullLevel_of_domination` — full positivity at one level plus a
+  pointwise domination of the stretched kernel up to far cosines gives full positivity at the next. With `weilForm_dilate`,
+  `cosTransform_dilate`, `arch_drop`. `WidenEps` records that the cosine-free comparison is dead at `τ = 0`; the far cosines are what
+  can lift `τ = 0`. **Route D:** full positivity at 2.99 (route B) plus one domination step to 3.
+* **The photon double** (`zeta_ne_zero_of_photon_double`: `W = ‖Ag‖² − ⟪u, Ag⟫²`, `‖u‖ ≤ 1`) is the energy margin of
+  `OneWindow.lean` (`R ≤ −1/2`) in Hilbert-space form; **`parity_gap`** (receipt 2026-11-01) measured it as `1 + 2R₊ ≤ 0`,
+  saturating `1.2·10⁻³` at `x = 2` and `5.3·10⁻²³` at `x = 6` (about `e^{−11x}`, log-concave).
+
 ## Correction to step 3 (same day, before any Lean was written)
 Step 3 does not connect to step 1. The band base gives levels `≤ 2.99` only; a limit `y → 3⁻` needs photon-free positivity at every
 level `y < 3`, and perturbing from 2.99 to 3 is ruled out by the margin (`band_hM`: `δa/a = 10⁻³` costs 88 % of it; 2.99 → 3 is
