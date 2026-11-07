@@ -114,6 +114,20 @@ correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J
   `isModuliPlaceOf_iff_eq_place` is uniqueness relative to one fixed datum only. (C) is where the moduli reading of places
   lives (and why FLT's sealed `q′` theorem takes the Deuring bijection `e`, `he` as hypotheses); it is the next target.
 
+### Uniqueness of moduli places, chased (2026-11-07)
+
+(C) is the coarse-moduli property of `X₀(N)` for places. FLT supplies the degree
+`finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi` (`[FullC K N : K(j)] = ψ(N)`), so with the fundamental
+identity and `f = 1` a counting proof works over any `j(E)` whose cyclic quotients have pairwise distinct `j` (non-CM `E`:
+equal quotients would give a non-integral endomorphism). It fails at supersingular `E`, which always has extra endomorphisms;
+there the `j`-residues that a `ModuliTestDatum` fixes do not separate the places, and uniqueness needs the moduli theory with
+level structure (the curves over the valuation rings, not their `j`-values). That is the point FLT's sealed `q′` theorem leaves
+as the hypotheses `e`, `he`.
+
+Way around it: state (G), `he` and the Deuring bijection relationally, with `IsModuliPlaceOf K N x v` (a datum exists)
+instead of equalities with the `Classical.choose` place `moduliPlace`. Then (G1) is FLT's `isModuliPlaceOf_restrictAlong_inclusion`
+as it stands, and uniqueness is not needed for the count, only existence (A) of a datum at level `Nℓ` for each `(E, C ⊕ D)`.
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
