@@ -23973,3 +23973,111 @@ transfers:
     node: def:Def_RH_NaturalHodgeWiring
     stage: verified
     note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.llc_re"
+    node: RH_Bridge_CMStrip_StripLevel_llc_re
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.CMStrip.StripLevel.llc_re_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.llc_im"
+    node: RH_Bridge_CMStrip_StripLevel_llc_im
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.CMStrip.StripLevel.llc_im_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.urc_re"
+    node: RH_Bridge_CMStrip_StripLevel_urc_re
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.CMStrip.StripLevel.urc_re_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.urc_im"
+    node: RH_Bridge_CMStrip_StripLevel_urc_im
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.CMStrip.StripLevel.urc_im_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable"
+    node: RH_Bridge_CMStrip_StripLevel_reflectFn_differentiable
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.hPairHalf_differentiable"
+    node: RH_Bridge_SymmetricLevels_hPairHalf_differentiable
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.hPairHalf_differentiable_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.hPairHalf_line"
+    node: RH_Bridge_SymmetricLevels_hPairHalf_line
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.hPairHalf_line_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half"
+    node: RH_Bridge_SymmetricLevels_hPairHalf_of_re_eq_half
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.conj_gamma"
+    node: RH_Bridge_SymmetricLevels_conj_gamma
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.conj_gamma_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.hPairHalf_partner"
+    node: RH_Bridge_SymmetricLevels_hPairHalf_partner
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.hPairHalf_partner_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.comb_differentiable"
+    node: RH_Bridge_SymmetricLevels_comb_differentiable
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.comb_differentiable_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.evLin_apply"
+    node: RH_Bridge_SymmetricLevels_evLin_apply
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.SymmetricLevels.evLin_apply_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.mem_zerosΞf"
+    node: RH_Bridge_KappaRH_mem_zerosΞf
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.KappaRH.mem_zerosΞf_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.mem_zerosΞf_iff"
+    node: RH_Bridge_KappaRH_mem_zerosΞf_iff
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.KappaRH.mem_zerosΞf_iff_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner"
+    node: RH_Bridge_KappaRH_QΞf_eq_zero_sum_partner
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.QΞVf_eq_zero_sum"
+    node: RH_Bridge_KappaRH_QΞVf_eq_zero_sum
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.KappaRH.QΞVf_eq_zero_sum_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.visible_on_line_of_κf"
+    node: RH_Bridge_KappaRH_visible_on_line_of_κf
+    stage: verified
+    note: "unit45 node (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit45): `theorem solution : type_of% @RH.Bridge.KappaRH.visible_on_line_of_κf_vendored`, compiled once in module Vendor.Nov01.BridgeKappaRH; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.llc"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.urc"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.CMStrip.StripLevel.reflectFn"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.evAt"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.hPairHalf"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.comb"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.SymmetricLevels.evLin"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.QΞf"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.zerosΞf"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean@0e630d32 (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean) :: RH.Bridge.KappaRH.QΞVf"
+    node: def:Def_RH_Kappa_BridgeKappaRH
+    stage: verified
+    note: "unit45 Def bundle (Tom 2026-11-07: 'Yes, KappaRH'; 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit45; removed from Vendor.Nov01.BridgeKappaRH by vendor.py, which imports the bundle"

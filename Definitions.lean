@@ -80,6 +80,7 @@ import Definitions.Def_RH_Jensen_DoorDeBruijn
 import Definitions.Def_RH_Jensen_GaussBoundary
 import Definitions.Def_RH_Jensen_JensenHardyCollapse
 import Definitions.Def_RH_Jensen_PacketFlip
+import Definitions.Def_RH_Kappa_BridgeKappaRH
 import Definitions.Def_RH_KreinLanger_Ham
 import Definitions.Def_RH_KreinLanger_Kernel
 import Definitions.Def_RH_KreinLanger_OpM

@@ -1,0 +1,221 @@
+{
+ "unit": "unit45",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-07 ('Yes, KappaRH'; earlier 2026-11-06: 'split kappa off into its own thing I feel like there is issues with kappa'): unit 45 files intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean alone (deferred out of unit 42). Its two imports are re-pointed at sealed statements: bridge_port.ArgumentPrinciple by the sealed RH.ArgumentPrinciple bundle and the three statements the file uses (each rfl-equal to the bridge_port statement, work_kappa/TypeEq.lean), bridge_port.VisibleZeros by unit 42's sealed bundle and visible_on_line_of_noNegPlane; its three open lines name RH.ArgumentPrinciple instead of RH.Bridge.ArgumentPrinciple. What the file proves: the argument-principle identity QXif = zero sum, and visible_on_line_of_kappaf, a conditional statement whose hypotheses (simple zeros, boundary zero-free, no negative plane of the ghosted form) are, for xi, the zeros below the height on the line and simple restated (dag/plans/2026-10-25_kappa_to_rh_assessment.md section 1). It supplies the per-level visible-on-line input of the open door riemannHypothesis_of_symmetricLevels; the tower form (PreTower, KappaOne) is not in the source and not in this unit.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "file": "plans_2026-11-01/bridge_port/KappaRH.lean",
+   "plan": "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean",
+   "plan_commit": "0e630d32",
+   "section": "(whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "imports_sealed",
+     "why": "unit 45: bridge_port.ArgumentPrinciple is sealed as RH.ArgumentPrinciple (the three statements used are rfl-equal); bridge_port.VisibleZeros is sealed by unit 42",
+     "old": "import bridge_port.ArgumentPrinciple\nimport bridge_port.VisibleZeros\n",
+     "new": "import Mathlib\nimport Definitions.Def_RH_ArgumentPrinciple_Rect\nimport Theorems.Thm_RH_ArgumentPrinciple_finite_zeros_rect\nimport Theorems.Thm_RH_ArgumentPrinciple_openRect_eq\nimport Theorems.Thm_RH_ArgumentPrinciple_two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire\nimport Definitions.Def_RH_DoorsMisc_BridgeVisibleZeros\nimport Theorems.Thm_RH_Bridge_VisibleZeros_visible_on_line_of_noNegPlane\n"
+    },
+    {
+     "name": "open_strip",
+     "why": "unit 45: the argument-principle names are opened from the sealed namespace",
+     "old": "namespace RH.Bridge.CMStrip.StripLevel\nopen RH.Bridge.ArgumentPrinciple\n",
+     "new": "namespace RH.Bridge.CMStrip.StripLevel\nopen RH.ArgumentPrinciple\n"
+    },
+    {
+     "name": "open_symmetric",
+     "why": "unit 45: the argument-principle names are opened from the sealed namespace",
+     "old": "open RH.Bridge.ArgumentPrinciple RH.Bridge.CMStrip.StripLevel RH.Bridge.VisibleZeros RH.Bridge.BrandtTower\n",
+     "new": "open RH.ArgumentPrinciple RH.Bridge.CMStrip.StripLevel RH.Bridge.VisibleZeros RH.Bridge.BrandtTower\n"
+    },
+    {
+     "name": "open_kappa",
+     "why": "unit 45: the argument-principle names are opened from the sealed namespace",
+     "old": "open RH.Bridge.ArgumentPrinciple RH.Bridge.CMStrip.StripLevel RH.Bridge.VisibleZeros\n  RH.Bridge.BrandtTower RH.Bridge.SymmetricLevels\n",
+     "new": "open RH.ArgumentPrinciple RH.Bridge.CMStrip.StripLevel RH.Bridge.VisibleZeros\n  RH.Bridge.BrandtTower RH.Bridge.SymmetricLevels\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Kappa_BridgeKappaRH": {
+   "decls": [
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.CMStrip.StripLevel.llc"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.CMStrip.StripLevel.urc"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.CMStrip.StripLevel.reflectFn"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.SymmetricLevels.evAt"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.SymmetricLevels.hPairHalf"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.SymmetricLevels.comb"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.SymmetricLevels.evLin"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.KappaRH.QΞf"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.KappaRH.zerosΞf"
+    ],
+    [
+     "Plans.Nov01.BridgeKappaRH",
+     "RH.Bridge.KappaRH.QΞVf"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit45 node statements of BridgeKappaRH.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.CMStrip.StripLevel.llc_re",
+   "rh": "RH.Bridge.CMStrip.StripLevel.llc_re",
+   "id": "RH_Bridge_CMStrip_StripLevel_llc_re"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.CMStrip.StripLevel.llc_im",
+   "rh": "RH.Bridge.CMStrip.StripLevel.llc_im",
+   "id": "RH_Bridge_CMStrip_StripLevel_llc_im"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.CMStrip.StripLevel.urc_re",
+   "rh": "RH.Bridge.CMStrip.StripLevel.urc_re",
+   "id": "RH_Bridge_CMStrip_StripLevel_urc_re"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.CMStrip.StripLevel.urc_im",
+   "rh": "RH.Bridge.CMStrip.StripLevel.urc_im",
+   "id": "RH_Bridge_CMStrip_StripLevel_urc_im"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable",
+   "rh": "RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable",
+   "id": "RH_Bridge_CMStrip_StripLevel_reflectFn_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.hPairHalf_differentiable",
+   "rh": "RH.Bridge.SymmetricLevels.hPairHalf_differentiable",
+   "id": "RH_Bridge_SymmetricLevels_hPairHalf_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.hPairHalf_line",
+   "rh": "RH.Bridge.SymmetricLevels.hPairHalf_line",
+   "id": "RH_Bridge_SymmetricLevels_hPairHalf_line"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half",
+   "rh": "RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half",
+   "id": "RH_Bridge_SymmetricLevels_hPairHalf_of_re_eq_half"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.conj_gamma",
+   "rh": "RH.Bridge.SymmetricLevels.conj_gamma",
+   "id": "RH_Bridge_SymmetricLevels_conj_gamma"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.hPairHalf_partner",
+   "rh": "RH.Bridge.SymmetricLevels.hPairHalf_partner",
+   "id": "RH_Bridge_SymmetricLevels_hPairHalf_partner"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.comb_differentiable",
+   "rh": "RH.Bridge.SymmetricLevels.comb_differentiable",
+   "id": "RH_Bridge_SymmetricLevels_comb_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.SymmetricLevels.evLin_apply",
+   "rh": "RH.Bridge.SymmetricLevels.evLin_apply",
+   "id": "RH_Bridge_SymmetricLevels_evLin_apply"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.KappaRH.mem_zerosΞf",
+   "rh": "RH.Bridge.KappaRH.mem_zerosΞf",
+   "id": "RH_Bridge_KappaRH_mem_zerosΞf"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.KappaRH.mem_zerosΞf_iff",
+   "rh": "RH.Bridge.KappaRH.mem_zerosΞf_iff",
+   "id": "RH_Bridge_KappaRH_mem_zerosΞf_iff"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner",
+   "rh": "RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner",
+   "id": "RH_Bridge_KappaRH_QΞf_eq_zero_sum_partner"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.KappaRH.QΞVf_eq_zero_sum",
+   "rh": "RH.Bridge.KappaRH.QΞVf_eq_zero_sum",
+   "id": "RH_Bridge_KappaRH_QΞVf_eq_zero_sum"
+  },
+  {
+   "module": "Plans.Nov01.BridgeKappaRH",
+   "src": "RH.Bridge.KappaRH.visible_on_line_of_κf",
+   "rh": "RH.Bridge.KappaRH.visible_on_line_of_κf",
+   "id": "RH_Bridge_KappaRH_visible_on_line_of_κf"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.Bridge.CMStrip.StripLevel.llc_re": "The real part of the lower-left corner `llc a T` is `a`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.",
+  "RH.Bridge.CMStrip.StripLevel.llc_im": "The imaginary part of the lower-left corner `llc a T` is `−T`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.",
+  "RH.Bridge.CMStrip.StripLevel.urc_re": "The real part of the upper-right corner `urc b T` is `b`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.",
+  "RH.Bridge.CMStrip.StripLevel.urc_im": "The imaginary part of the upper-right corner `urc b T` is `T`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.",
+  "RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable": "If `Φ` is entire, so is its reflection `reflectFn Φ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — makes the pairing of two entire transforms entire, so the argument principle applies to the window form.",
+  "RH.Bridge.SymmetricLevels.hPairHalf_differentiable": "If `Φ` and `Ψ` are entire, so is the pairing `hPairHalf Φ Ψ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the argument principle applies to the window form of a level.",
+  "RH.Bridge.SymmetricLevels.hPairHalf_line": "For real `γ`, the pairing at `½ + γ·I` is `conj (Φ γ) · Ψ γ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the pairing on the critical line.",
+  "RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half": "If `Re ρ = ½`, the pairing at `ρ` is `conj (Φ (Im ρ)) · Ψ (Im ρ)`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the pairing at a zero on the critical line.",
+  "RH.Bridge.SymmetricLevels.conj_gamma": "The conjugate of `(s − ½)/I` is `((1 − conj s) − ½)/I`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — relates the pairing at a zero `s` to evaluation at its partner `1 − conj s`.",
+  "RH.Bridge.SymmetricLevels.hPairHalf_partner": "The pairing at `s` is `conj (evAt Φ (1 − conj s)) · evAt Ψ s`, the shape of the term of a zero `s` in the explicit sum of a `LevelZeroSum`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the term of each visible zero in the window form of a level.",
+  "RH.Bridge.SymmetricLevels.comb_differentiable": "If every `Φ i` is entire, so is the combination `comb Φ u = Σ uᵢ Φᵢ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the argument principle applies to the window form on the coefficient space.",
+  "RH.Bridge.SymmetricLevels.evLin_apply": "The functional `evLin Φ s` sends `u` to `evAt (comb Φ u) s`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — unfolding lemma for the evaluation functionals of the visible zeros.",
+  "RH.Bridge.KappaRH.mem_zerosΞf": "`ρ` is in `zerosΞf f` exactly when `ρ` is in the closed rectangle with corners `llc a T₀`, `urc b T₀` and `f ρ = 0`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the visible zeros of a level.",
+  "RH.Bridge.KappaRH.mem_zerosΞf_iff": "For `a ≤ b` and `0 ≤ T₀`, `ρ` is in `zerosΞf f` exactly when `a ≤ Re ρ ≤ b`, `|Im ρ| ≤ T₀` and `f ρ = 0`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the visible zeros of a level.",
+  "RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner": "For `f` entire and not identically zero, `a ≤ b`, `0 ≤ T₀`, `f` zero-free on the boundary of the rectangle and `Φ`, `Ψ` entire, the window form `QΞf f a b T₀ Φ Ψ` is the sum over the zeros `ρ` in the rectangle of the order of `f` at `ρ` times `conj (evAt Φ (1 − conj ρ)) · evAt Ψ ρ` (the argument principle). Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the window form of a level is the sum over its visible zeros.",
+  "RH.Bridge.KappaRH.QΞVf_eq_zero_sum": "Under the hypotheses of `QΞf_eq_zero_sum_partner`, with every `Φ i` entire and every zero of `f` in the rectangle simple, `QΞVf f Φ a b T₀ u v` is the sum over those zeros `ρ` of `conj (evLin Φ (1 − conj ρ) u) · evLin Φ ρ v`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the explicit field of the `LevelZeroSum` of a level.",
+  "RH.Bridge.KappaRH.visible_on_line_of_κf": "Let `f` be entire and not identically zero with `f s = 0 → f (1 − conj s) = 0`; let `a ≤ b`, `0 ≤ T₀`, `f` zero-free on the boundary of the rectangle, every `Φ i` entire, every zero in the rectangle simple, every zero with `|Im s| < T₀` in `a ≤ Re s ≤ b`, and the functionals `evLin Φ ρ` of those zeros together with `P` linearly independent. If the form `QΞf f a b T₀ (comb Φ u) (comb Φ v) − conj (P u) · P v` has no negative-definite plane, then every zero `s` of `f` with `|Im s| < T₀` has `Re s = ½`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — for a bare level, no negative plane of the ghosted window form puts its visible zeros on the critical line."
+ },
+ "imported_nodes": {}
+}

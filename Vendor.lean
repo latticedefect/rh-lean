@@ -1226,6 +1226,7 @@ import Vendor.Nov01.Bridge167
 import Vendor.Nov01.BridgeConnect
 import Vendor.Nov01.BridgeGramPhotonSplit
 import Vendor.Nov01.BridgeHalfChain
+import Vendor.Nov01.BridgeKappaRH
 import Vendor.Nov01.BridgeVisibleZeros
 import Vendor.Nov01.CCFill
 import Vendor.Nov01.CMFrobFixed

@@ -30714,3 +30714,139 @@ nodes:
     source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
     receipts: []
     blueprint: thm:rh-naturalhodgewiring-riemannhypothesis-of-windowrealisation-tower
+  - id: RH_Bridge_CMStrip_StripLevel_llc_re
+    name: RH.Bridge.CMStrip.StripLevel.llc_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `(a T : ℝ) : (llc a T).re = a`. The real part of the lower-left corner `llc a T` is `a`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.CMStrip.StripLevel.llc_re @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-cmstrip-striplevel-llc-re
+  - id: RH_Bridge_CMStrip_StripLevel_llc_im
+    name: RH.Bridge.CMStrip.StripLevel.llc_im
+    tier: Theorem
+    statement: >-
+      Lean statement: `(a T : ℝ) : (llc a T).im = -T`. The imaginary part of the lower-left corner `llc a T` is `−T`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.CMStrip.StripLevel.llc_im @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-cmstrip-striplevel-llc-im
+  - id: RH_Bridge_CMStrip_StripLevel_urc_re
+    name: RH.Bridge.CMStrip.StripLevel.urc_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `(b T : ℝ) : (urc b T).re = b`. The real part of the upper-right corner `urc b T` is `b`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.CMStrip.StripLevel.urc_re @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-cmstrip-striplevel-urc-re
+  - id: RH_Bridge_CMStrip_StripLevel_urc_im
+    name: RH.Bridge.CMStrip.StripLevel.urc_im
+    tier: Theorem
+    statement: >-
+      Lean statement: `(b T : ℝ) : (urc b T).im = T`. The imaginary part of the upper-right corner `urc b T` is `T`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — simp lemma for the corners of the window rectangle of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.CMStrip.StripLevel.urc_im @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-cmstrip-striplevel-urc-im
+  - id: RH_Bridge_CMStrip_StripLevel_reflectFn_differentiable
+    name: RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable
+    tier: Theorem
+    statement: >-
+      Lean statement: `{Φ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) : Differentiable ℂ (reflectFn Φ)`. If `Φ` is entire, so is its reflection `reflectFn Φ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — makes the pairing of two entire transforms entire, so the argument principle applies to the window form.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-cmstrip-striplevel-reflectfn-differentiable
+  - id: RH_Bridge_SymmetricLevels_hPairHalf_differentiable
+    name: RH.Bridge.SymmetricLevels.hPairHalf_differentiable
+    tier: Theorem
+    statement: >-
+      Lean statement: `{Φ Ψ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) (hΨ : Differentiable ℂ Ψ) : Differentiable ℂ (hPairHalf Φ Ψ)`. If `Φ` and `Ψ` are entire, so is the pairing `hPairHalf Φ Ψ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the argument principle applies to the window form of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.hPairHalf_differentiable @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-hpairhalf-differentiable
+  - id: RH_Bridge_SymmetricLevels_hPairHalf_line
+    name: RH.Bridge.SymmetricLevels.hPairHalf_line
+    tier: Theorem
+    statement: >-
+      Lean statement: `(Φ Ψ : ℂ → ℂ) (γ : ℝ) : hPairHalf Φ Ψ (1 / 2 + (γ : ℂ) * I) = starRingEnd ℂ (Φ γ) * Ψ γ`. For real `γ`, the pairing at `½ + γ·I` is `conj (Φ γ) · Ψ γ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the pairing on the critical line.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.hPairHalf_line @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-hpairhalf-line
+  - id: RH_Bridge_SymmetricLevels_hPairHalf_of_re_eq_half
+    name: RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `(Φ Ψ : ℂ → ℂ) {ρ : ℂ} (hρ : ρ.re = 1 / 2) : hPairHalf Φ Ψ ρ = starRingEnd ℂ (Φ ρ.im) * Ψ ρ.im`. If `Re ρ = ½`, the pairing at `ρ` is `conj (Φ (Im ρ)) · Ψ (Im ρ)`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the pairing at a zero on the critical line.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-hpairhalf-of-re-eq-half
+  - id: RH_Bridge_SymmetricLevels_conj_gamma
+    name: RH.Bridge.SymmetricLevels.conj_gamma
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) : starRingEnd ℂ ((s - 1 / 2) / I) = ((1 - starRingEnd ℂ s) - 1 / 2) / I`. The conjugate of `(s − ½)/I` is `((1 − conj s) − ½)/I`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — relates the pairing at a zero `s` to evaluation at its partner `1 − conj s`.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.conj_gamma @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-conj-gamma
+  - id: RH_Bridge_SymmetricLevels_hPairHalf_partner
+    name: RH.Bridge.SymmetricLevels.hPairHalf_partner
+    tier: Theorem
+    statement: >-
+      Lean statement: `(Φ Ψ : ℂ → ℂ) (s : ℂ) : hPairHalf Φ Ψ s = starRingEnd ℂ (evAt Φ (1 - starRingEnd ℂ s)) * evAt Ψ s`. The pairing at `s` is `conj (evAt Φ (1 − conj s)) · evAt Ψ s`, the shape of the term of a zero `s` in the explicit sum of a `LevelZeroSum`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the term of each visible zero in the window form of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.hPairHalf_partner @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-hpairhalf-partner
+  - id: RH_Bridge_SymmetricLevels_comb_differentiable
+    name: RH.Bridge.SymmetricLevels.comb_differentiable
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hΦ : ∀ i, Differentiable ℂ (Φ i)) (u : Fin m → ℂ) : Differentiable ℂ (comb Φ u)`. If every `Φ i` is entire, so is the combination `comb Φ u = Σ uᵢ Φᵢ`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the argument principle applies to the window form on the coefficient space.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.comb_differentiable @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-comb-differentiable
+  - id: RH_Bridge_SymmetricLevels_evLin_apply
+    name: RH.Bridge.SymmetricLevels.evLin_apply
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) (u : Fin m → ℂ) : evLin Φ s u = evAt (comb Φ u) s`. The functional `evLin Φ s` sends `u` to `evAt (comb Φ u) s`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — unfolding lemma for the evaluation functionals of the visible zeros.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.SymmetricLevels.evLin_apply @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-symmetriclevels-evlin-apply
+  - id: RH_Bridge_KappaRH_mem_zerosΞf
+    name: RH.Bridge.KappaRH.mem_zerosΞf
+    tier: Theorem
+    statement: >-
+      Lean statement: `{hent : Differentiable ℂ f} {hne : ∃ s, f s ≠ 0} {a b T₀ : ℝ} {ρ : ℂ} : ρ ∈ zerosΞf f hent hne a b T₀ ↔ ρ ∈ rect (llc a T₀) (urc b T₀) ∧ f ρ = 0`. `ρ` is in `zerosΞf f` exactly when `ρ` is in the closed rectangle with corners `llc a T₀`, `urc b T₀` and `f ρ = 0`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the visible zeros of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.KappaRH.mem_zerosΞf @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-kapparh-mem-zeros-f
+  - id: RH_Bridge_KappaRH_mem_zerosΞf_iff
+    name: RH.Bridge.KappaRH.mem_zerosΞf_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `{hent : Differentiable ℂ f} {hne : ∃ s, f s ≠ 0} {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) {ρ : ℂ} : ρ ∈ zerosΞf f hent hne a b T₀ ↔ (a ≤ ρ.re ∧ ρ.re ≤ b ∧ |ρ.im| ≤ T₀) ∧ f ρ = 0`. For `a ≤ b` and `0 ≤ T₀`, `ρ` is in `zerosΞf f` exactly when `a ≤ Re ρ ≤ b`, `|Im ρ| ≤ T₀` and `f ρ = 0`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the visible zeros of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.KappaRH.mem_zerosΞf_iff @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-kapparh-mem-zeros-f-iff
+  - id: RH_Bridge_KappaRH_QΞf_eq_zero_sum_partner
+    name: RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0) {Φ Ψ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) (hΨ : Differentiable ℂ Ψ) : QΞf f a b T₀ Φ Ψ = ∑ ρ ∈ zerosΞf f hent hne a b T₀, (analyticOrderNatAt f ρ : ℂ) * (starRingEnd ℂ (evAt Φ (1 - starRingEnd ℂ ρ)) * evAt Ψ ρ)`. For `f` entire and not identically zero, `a ≤ b`, `0 ≤ T₀`, `f` zero-free on the boundary of the rectangle and `Φ`, `Ψ` entire, the window form `QΞf f a b T₀ Φ Ψ` is the sum over the zeros `ρ` in the rectangle of the order of `f` at `ρ` times `conj (evAt Φ (1 − conj ρ)) · evAt Ψ ρ` (the argument principle). Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the window form of a level is the sum over its visible zeros.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-kapparh-q-f-eq-zero-sum-partner
+  - id: RH_Bridge_KappaRH_QΞVf_eq_zero_sum
+    name: RH.Bridge.KappaRH.QΞVf_eq_zero_sum
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0) (hΦ : ∀ i, Differentiable ℂ (Φ i)) (hsimple : ∀ ρ ∈ zerosΞf f hent hne a b T₀, analyticOrderNatAt f ρ = 1) (u v : Fin m → ℂ) : QΞVf f Φ a b T₀ u v = ∑ ρ ∈ zerosΞf f hent hne a b T₀, starRingEnd ℂ (evLin Φ (1 - starRingEnd ℂ ρ) u) * evLin Φ ρ v`. Under the hypotheses of `QΞf_eq_zero_sum_partner`, with every `Φ i` entire and every zero of `f` in the rectangle simple, `QΞVf f Φ a b T₀ u v` is the sum over those zeros `ρ` of `conj (evLin Φ (1 − conj ρ) u) · evLin Φ ρ v`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — the explicit field of the `LevelZeroSum` of a level.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.KappaRH.QΞVf_eq_zero_sum @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-kapparh-q-vf-eq-zero-sum
+  - id: RH_Bridge_KappaRH_visible_on_line_of_κf
+    name: RH.Bridge.KappaRH.visible_on_line_of_κf
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hpartner : ∀ s, f s = 0 → f (1 - starRingEnd ℂ s) = 0) (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0) (hΦ : ∀ i, Differentiable ℂ (Φ i)) (hsimple : ∀ ρ ∈ zerosΞf f hent hne a b T₀, analyticOrderNatAt f ρ = 1) (hstrip : ∀ s : ℂ, |s.im| < T₀ → f s = 0 → a ≤ s.re ∧ s.re ≤ b) (P : (Fin m → ℂ) →ₗ[ℂ] ℂ) (hres : LinearIndependent ℂ (Sum.elim (fun s : {x // x ∈ zerosΞf f hent hne a b T₀} => evLin Φ s.1) (fun _ : Unit => P))) (hκ : ∀ u v : Fin m → ℂ, ¬ NegPlaneG (fun u v => QΞf f a b T₀ (comb Φ u) (comb Φ v) - starRingEnd ℂ (P u) * P v) u v) : ∀ s : ℂ, |s.im| < T₀ → f s = 0 → s.re = 1 / 2`. Let `f` be entire and not identically zero with `f s = 0 → f (1 − conj s) = 0`; let `a ≤ b`, `0 ≤ T₀`, `f` zero-free on the boundary of the rectangle, every `Φ i` entire, every zero in the rectangle simple, every zero with `|Im s| < T₀` in `a ≤ Re s ≤ b`, and the functionals `evLin Φ ρ` of those zeros together with `P` linearly independent. If the form `QΞf f a b T₀ (comb Φ u) (comb Φ v) − conj (P u) · P v` has no negative-definite plane, then every zero `s` of `f` with `|Im s| < T₀` has `Re s = ½`. Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — for a bare level, no negative plane of the ghosted window form puts its visible zeros on the critical line.
+    source: "intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean (whole file; commit 0e630d32, argument principle gives the zero sum of a level's window form; a level whose ghosted form has no negative plane has its visible zeros on the line) :: RH.Bridge.KappaRH.visible_on_line_of_κf @ 0e630d32 (intake copy intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean; unit45)"
+    receipts: []
+    blueprint: thm:rh-bridge-kapparh-visible-on-line-of-f
