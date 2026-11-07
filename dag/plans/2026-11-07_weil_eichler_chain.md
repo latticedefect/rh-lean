@@ -37,7 +37,8 @@ every Brandt level's Hodge hypothesis, at every Hecke prime, without certificate
 | Weil pairing: eigenvalues of Fr stable under `λ ↦ ℓ/λ` | CITED | `hdual` | — |
 | `weil` field of `ESWeilDatum` from the three above | COMPILED | `test_ramanujan_of_weil_kummer` | — |
 | Ver ∘ Fr = ℓ, T = Fr + Ver on `Pic⁰` in characteristic ℓ | COMPILED (FLT, vendored) | `frobeniusPullbackPushforwardGeomLevelPic0OfIsCurveOver`, `heckeFibreGeomLevelPic0OfIsCurveOver_eq_add` | anthropics/fermats-last-theorem @ 6e837e753555 |
-| Fr ∘ Ver = ℓ on `Pic⁰` | COMPILED from Fr surjective (CITED) | `fr_mul_ver` | not in FLT |
+| Fr ∘ Ver = ℓ on `Pic⁰` | COMPILED from Fr surjective | `fr_mul_ver` | not in FLT |
+| Fr surjective on `Pic⁰` | COMPILED (2026-11-07, `FrSurjectiveFromFLT.lean`) | `frE_surjective` | FLT `frobOnPlacesGeomLevel_bijective`, `degree_frobeniusPushforwardGeomLevel` |
 | Tate realization ρ : End(Pic⁰) →+* End_ℂ V, V finite-dimensional | CITED | `ρ` | — |
 | `ESWeilDatum` from FLT's maps; Ramanujan for ρ T | COMPILED | `test_ramanujan_of_flt` | — |
 | Brandt half from φ | COMPILED | `brandtHalf_of_embedding` | — |
@@ -62,7 +63,7 @@ supplies that bound; the chain above does not need it.
 
 1. φ, the one OPEN link: Deuring's bijection at every level (FLT's `e`, `he` as a theorem), the character group of the
    toric reduction of J₀(q) and its Hecke-equivariant embedding into the Tate module.
-2. The CITED links, each a port or a proof: ρ (Tate module of `Pic⁰`, finite-dimensional), Fr surjective on `Pic⁰`, the
+2. The CITED links, each a port or a proof: ρ (Tate module of `Pic⁰`, finite-dimensional), the
    Weil pairing on V, the Lefschetz count (AxiomMath's Kummer and trace formula; the Stacks closure first measured in full).
 3. Filing: the COMPILED tests as statement nodes and the chain's door to `pencil_hodge_of_eichler` (Gate A), once 1 and 2
    are decided; the tower route's (B) is separate.
