@@ -44,7 +44,8 @@ step needs no photon at all: one Schur complement of the whole Gram matrix `A₀
 Whole-form positivity on a span with a photon of nonzero energy is photon-free positivity plus the value `R(1 + 2R)` of the form at
 the single photon window (`posSpan_iff_photon_window`). At levels `1 < x ≤ 2` the photon-free part is the sealed
 `photonFree_le_two`, so the base case of the margin chain is exactly the energy margin `R ≤ -1/2` of every level-2 span with
-negative energy (`base_level_two_iff_energy`). Nothing here proves that margin.
+negative energy (`base_level_two_iff_energy`). Nothing here proves that margin, and no statement about photon-free windows alone
+can (`photonFree_data_blind`): adding `t M₀(g) M₀(h)` to the form leaves all photon-free data unchanged and breaks the margin.
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`.
 Checked with the lean-lsp `lean_run_code` and `lake env lean` at the pin: every theorem below depends on at most
@@ -909,5 +910,47 @@ theorem base_level_two_iff_energy [DecidableEq ι] {x : ℝ} (hx1 : 1 < x) (hx2 
     rcases lt_or_gt_of_ne hR with hlt | hpos
     · have := h hlt; nlinarith
     · positivity
+
+
+/-- Adding `t ccᵀ` (in Weil terms, `t M₀(g) M₀(h)`) does not change the form on photon-free vectors. -/
+theorem rankOne_agrees_on_photonFree (A : Matrix ι ι ℝ) (c : ι → ℝ) (t : ℝ) (u v : ι → ℝ)
+    (_hu : c ⬝ᵥ u = 0) (hv : c ⬝ᵥ v = 0) :
+    u ⬝ᵥ ((A + t • vecMulVec c c) *ᵥ v) = u ⬝ᵥ (A *ᵥ v) := by
+  have : vecMulVec c c *ᵥ v = (c ⬝ᵥ v) • c := by
+    ext i; simp [vecMulVec, mulVec, dotProduct, Finset.mul_sum, mul_comm, mul_left_comm]
+  rw [add_mulVec, smul_mulVec, this, hv, zero_smul, smul_zero, add_zero]
+
+/-- Adding `t ccᵀ` does not change photon-free positivity. -/
+theorem pfm_add_rankOne (A : Matrix ι ι ℝ) (c : ι → ℝ) (t : ℝ) :
+    PFM (A + t • vecMulVec c c) c ↔ PFM A c := by
+  unfold PFM
+  exact forall_congr' fun f => forall_congr' fun hf => by rw [rankOne_agrees_on_photonFree A c t f f hf hf]
+
+/-- For `c ≠ 0`, some `t` makes the whole form of `A + t ccᵀ` negative at `c`. -/
+theorem not_posM_add_rankOne (A : Matrix ι ι ℝ) (c : ι → ℝ) (hc : c ≠ 0) :
+    ∃ t : ℝ, ¬ PosM (A + t • vecMulVec c c) c := by
+  have hcc : 0 < c ⬝ᵥ c := by
+    rcases (dotProduct_self_star_nonneg c).lt_or_eq with h | h
+    · simpa using h
+    · exact absurd (dotProduct_self_eq_zero.mp (by simpa using h.symm)) hc
+  refine ⟨-2 - (|c ⬝ᵥ (A *ᵥ c)| + 1) / (c ⬝ᵥ c) ^ 2, fun h => ?_⟩
+  have := h c
+  have e : vecMulVec c c *ᵥ c = (c ⬝ᵥ c) • c := by
+    ext i; simp [vecMulVec, mulVec, dotProduct, Finset.mul_sum, mul_comm, mul_left_comm]
+  rw [add_mulVec, smul_mulVec, e, dotProduct_add, dotProduct_smul, dotProduct_smul, smul_eq_mul,
+    smul_eq_mul] at this
+  have hpos : 0 < (c ⬝ᵥ c) ^ 2 := by positivity
+  have key : (-2 - (|c ⬝ᵥ (A *ᵥ c)| + 1) / (c ⬝ᵥ c) ^ 2) * ((c ⬝ᵥ c) * (c ⬝ᵥ c)) + 2 * (c ⬝ᵥ c) ^ 2
+      = -(|c ⬝ᵥ (A *ᵥ c)| + 1) := by field_simp; ring
+  have habs := le_abs_self (c ⬝ᵥ (A *ᵥ c))
+  linarith
+
+/-- **Photon-free data cannot decide the margin.** For any `A` and `c ≠ 0` there is `A'` equal to `A` on every pair of photon-free vectors, photon-free positive exactly when `A` is, with the whole form of `A'` not `⪰ 0`. A statement that constrains the Weil form only on windows with `M₀ = 0` (such as the Connes–Consani statements `sonin_trace_identity` and `eps_form_bound`, or `photonFree_le_two`) cannot by itself give the energy margin: the margin needs information on a window with `M₀ ≠ 0`, the photon window. -/
+theorem photonFree_data_blind (A : Matrix ι ι ℝ) (c : ι → ℝ) (hc : c ≠ 0) :
+    ∃ A' : Matrix ι ι ℝ, (∀ u v, c ⬝ᵥ u = 0 → c ⬝ᵥ v = 0 → u ⬝ᵥ (A' *ᵥ v) = u ⬝ᵥ (A *ᵥ v)) ∧
+      (PFM A' c ↔ PFM A c) ∧ ¬ PosM A' c := by
+  obtain ⟨t, ht⟩ := not_posM_add_rankOne A c hc
+  exact ⟨A + t • vecMulVec c c, fun u v hu hv => rankOne_agrees_on_photonFree A c t u v hu hv,
+    pfm_add_rankOne A c t, ht⟩
 
 end RH.ZQSwitch.OneWindow
