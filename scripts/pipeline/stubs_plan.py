@@ -238,7 +238,7 @@ def wrap_scoped(ns,ctx,body,avail):   # unit 17: one declaration in its own `sec
 def repo_ns(mods):   # unit 12: the namespaces the imported rh-lean modules declare (nesting-aware; with their prefixes)
     out=set()
     for mo in mods:
-        if not mo.startswith(('Definitions.','Theorems.')): continue
+        if not mo.startswith(('Definitions.','Theorems.','Vendor.')): continue   # unit 42: an imported vendored module's namespaces too (`open RH.Thesis.Polya.HZero in`)
         st=[]
         for ln in open(os.path.join(REPO,mo.replace('.','/')+'.lean'),encoding='utf-8').read().split('\n'):
             mm=re.match(r'^namespace (\S+)\s*$',ln)
@@ -278,7 +278,7 @@ for b,v in (C['external_bundles'].items() if SCOPED else []):   # unit 17: each 
         sd={parent(ROWS[m],d) for n in nm for d in ROWS[m][n]['typeDeps']+ROWS[m][n]['valueDeps']}   # unit 17: instances are cited by no source text: Stage 1 deps too
         deps|={D2B[c] for c in sd if c in D2B and D2B[c]!=b}
         ml=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in nm)],True)); imps|=ml
-        BREPO.setdefault(b,set()).update(x for x in ml if x.startswith(('Definitions.','Theorems.')))
+        BREPO.setdefault(b,set()).update(x for x in ml if x.startswith(('Definitions.','Theorems.','Vendor.')))
     BNS[b]={ns for ns,_,_ in blocks if ns}
     av=set(BNS[b]).union(*[BNS[d] for d in deps]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}
     av|=repo_ns(BREPO[b].union(*[BREPO.get(d,set()) for d in deps]))
@@ -301,7 +301,7 @@ for b,v in ([] if SCOPED else C['external_bundles'].items()):
             assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
         ns,ctx=context(m,fs[0]['declStart']['offset'])
         ml=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in ns_)],True)); imps|=ml
-        BREPO.setdefault(b,set()).update(x for x in ml if x.startswith(('Definitions.','Theorems.')))
+        BREPO.setdefault(b,set()).update(x for x in ml if x.startswith(('Definitions.','Theorems.','Vendor.')))
         av={ns}|BNS.get(b,set()); av=av.union(*[BNS[d] for d in deps]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}   # unit 11: a bundle's open tokens filtered like a stub's (the body's namespaces so far + imported bundles')
         av|=repo_ns(BREPO[b].union(*[BREPO.get(d,set()) for d in deps]))   # unit 12: + the namespaces of the imported rh-lean modules
         bodies.append(wrap(ns,ctx,'\n\n'.join(parts),av)); BNS.setdefault(b,set()).add(ns)

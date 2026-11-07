@@ -55,14 +55,36 @@ def review():   # spec `review`: the docstring review (Tom: "making sure the doc
 def docstrings():   # Tom: docstrings rot the next session's context; "if anything it should be pointing the why on the proof path".
     # Every node with a review row gets: what its Lean statement says (the review's corrected text, or its plain sentence when the
     # source docstring was accurate), then why it is on the proof path (the triage's route and role). No status, history, dates.
-    T = triage(); out = {}
+    # unit 42: the triage's route/role columns are working notes ("NEW-door", "proved; d≥3 open", "sealed", file names): the
+    # proof-path sentence comes only from the reviewed table (spec `proofpath`: raw_route, raw_role, clean); a raw pair with no
+    # row stops the freeze; an empty clean means no proof-path sentence. Without a table there is no proof-path sentence.
+    PP = {}
+    for p in SPEC.get('proofpath', []):
+        for l in open(os.path.join(REPO, p), encoding='utf-8'):
+            c = l.rstrip('\n').split('\t')
+            if len(c) >= 3 and c[0] != 'raw_route': PP[(c[0], c[1])] = c[2].strip()
+    T = triage(); out = {}; missing = set()
     for n, r in review().items():
         base = r['corrected'] if r['verdict'] in ('STALE', 'FALSE', 'MISSING') and r['corrected'] else r['words']
         if not base: continue
-        tr = T.get(n, [])
-        why = f" Proof path: {tr[4]} — {tr[5]}" if len(tr) > 5 and tr[4] and tr[4].lower() not in ('none', '-') else ''
+        tr = T.get(n, []); why = ''
+        if SPEC.get('proofpath') and len(tr) > 5 and tr[4] and tr[4].lower() not in ('none', '-'):
+            if (tr[4], tr[5]) not in PP: missing.add((tr[4], tr[5]))
+            elif PP[(tr[4], tr[5])]: why = ' Proof path: ' + PP[(tr[4], tr[5])].rstrip('.') + '.'
         out[n] = (base.rstrip() + ('' if base.rstrip().endswith('.') else '.') + why).replace('-/', '- /')
+    assert not missing, ('proof-path pairs with no reviewed row', sorted(missing)[:5], len(missing))
     return out
+JARGON = re.compile(r'NEW-door|NEW DOOR|not in ROUTES|\bLIVE\b|\bproved\b|\bproven\b|\bsealed\b|closed in [A-Z]|\bsorry\b|IN_DAG|\bCOPY\b|'
+                    r'\.lean\b|\bunit \d+|20\d\d-\d\d-\d\d|auto field|no door consumes|\bOpenAI\b|\bOAI\b|\bTom\b|rh-lean')
+def lint_docstrings(cfg):   # unit 42: every generated statement docstring of this unit is free of triage jargon and status
+    bad = []
+    for n in cfg['nodes']:
+        t = open(f"{REPO}/Theorems/Thm_{n.get('id', n['rh'].replace('.', '_'))}.lean", encoding='utf-8').read()
+        for d in re.findall(r'/--(.*?)-/', t, re.S):
+            m = JARGON.search(d)
+            if m: bad.append((n['rh'], m.group(0), d.strip()[:160]))
+    for b in bad[:25]: print('   jargon', *b, sep=' | ')
+    assert not bad, f'{len(bad)} docstrings carry triage jargon or status'
 def imported_bundles():   # spec `import_bundles`: sealed Def bundles of earlier units whose definitions this unit's statements use
     out = {}
     for b in SPEC.get('import_bundles', []):
@@ -81,12 +103,19 @@ def run_rows():
 def config(bundle):
     global RUN
     RUN = run_rows()
-    T = triage(); absorbed = {n for _, n in bundle}; mods = []; nodes = []; dropped = []
+    T = triage(); absorbed = {n for _, n in bundle}; mods = []; nodes = []; dropped = []; unseen = []; helper = []
+    TMODS = {}
+    for f in SPEC['files']:
+        p = f"{W}/run/{f['module']}/used_mods.jsonl"
+        if os.path.exists(p):
+            for l in open(p, encoding='utf-8'):
+                if l.strip(): u = json.loads(l); TMODS[u['name']] = u['typeMods']
     for f in SPEC['files']:
         src = open(os.path.join(REPO, SR, f['file']), encoding='utf-8').read(); c = commit(f['file'])
         mods.append({'module': f['module'], 'file': f['file'], 'plan': f"{SR}/{f['file']}", 'plan_commit': c,
                      'section': (f"(lines {', '.join(f'{a}-{z}' for a, z in f['spans'])}; commit {c}, {f['why']})" if f.get('spans') else f"(whole file; commit {c}, {f['why']})"),
-                     'preamble': f.get('preamble', ''), **({'spans': f['spans']} if f.get('spans') else {})})
+                     'preamble': f.get('preamble', ''), **({'spans': f['spans']} if f.get('spans') else {}),
+                     **({'source_patches': f['source_patches']} if f.get('source_patches') else {})})   # unit 42: as stubs_plan.py / vendor.py apply them
         if f.get('spans'):   # a span-cut file: only its kept lines count (a pasted copy is left out and imported instead)
             L = src.split('\n'); src = '\n'.join('\n'.join(L[a - 1:z]) for a, z in f['spans'])
         # theorem names with their enclosing namespace (nesting-aware, `end` closes)
@@ -102,11 +131,18 @@ def config(bundle):
                 v = T.get(full, [None, None, ''], file=f['file'])[2]
                 if full in absorbed: continue
                 if v.startswith(DROP): dropped.append((full, v)); continue
-                if RUN and full not in RUN: continue   # a `theorem` line inside a comment: Lean's declaration graph decides
+                if RUN and full not in RUN: unseen.append(full); continue   # a `theorem` line inside a comment: Lean's declaration graph decides
+                vm = [x for x in TMODS.get(full, []) if x.startswith('Vendor.') and not x.startswith('Vendor.FLT.Definitions.')]
+                if vm: helper.append((full, vm)); continue   # unit 42: its statement names a definition frozen nowhere (only in a vendored module): a helper, not a node
                 ren = full
                 for o, n in SPEC.get('namespace_renames', {}).items():
                     if ren == o or ren.startswith(o + '.'): ren = n + ren[len(o):]
                 nodes.append({'module': f['module'], 'src': full, 'rh': ren})
+    if RUN is not None:   # unit 42: the bridge_port.* modules gave Lean's graph no rows (it records `Plans.*` only); 54 theorems vanished
+        for f in SPEC['files']:
+            assert sum(1 for l in open(f"{W}/run/{f['module']}/decl_graph.jsonl") if l.strip()), ('no declaration-graph rows: module must be Plans.*', f['module'])
+        for h, vm in helper: print('   helper (statement uses a definition only in', vm, '):', h)
+        if unseen: print(f'{len(unseen)} theorem lines Lean does not declare (commented out?):', *unseen[:20], sep='\n   ')
     seen_ids = {}   # unit 38: a file id unique up to case (macOS's disk folds case: LC.G_nonneg and LC.g_nonneg were one file)
     for nd in nodes:
         i = nd['rh'].replace('.', '_'); k = i.lower(); j = 2
@@ -129,6 +165,8 @@ def layout(cfg):
     for c in cfg['modules']:
         t = open(os.path.join(REPO, SR, c['file']), 'rb').read()
         if 'spans' in c: L = t.splitlines(keepends=True); t = b''.join(b''.join(L[a - 1:z]) for a, z in c['spans'])
+        for k in c.get('source_patches', []):   # unit 42: e.g. an import renamed with its module
+            assert t.count(k['old'].encode()) == 1, k['name']; t = t.replace(k['old'].encode(), k['new'].encode())
         p = os.path.join(W, 'src', c['module'].replace('.', '/') + '.lean'); os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, 'wb').write(c['preamble'].encode() + t)
 LEAN = lambda: sh('lake', 'env', 'which', 'lean').strip()
@@ -197,6 +235,7 @@ elif STEP == 'freeze':
     b = json.load(open(f'{W}/bundle.json')); cfg, _ = config(b); layout(cfg)
     print(sh('/usr/bin/python3', 'scripts/pipeline/stubs_plan.py', f'{W}/run', '.', '--units', U).count('+'), 'files written by stubs_plan')
     print(sh('/usr/bin/python3', 'scripts/pipeline/vendor.py', U, W).strip().split('\n')[-1])
+    lint_docstrings(cfg)
     sh('sh', 'scripts/mk_roots.sh'); print(sh('sh', 'scripts/lock-update.sh').strip())
 elif STEP == 'record':
     cfg = json.load(open(CFGP)); T = triage(); MOD = {m['module']: m for m in cfg['modules']}; tom = SPEC['tom']

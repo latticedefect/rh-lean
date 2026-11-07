@@ -1,0 +1,10 @@
+-- GENERATED from intake/raw/plans_2026-11-01/counting/Counting.lean@6957994d :: RH.Counting.B.gamma_eq_polar
+-- (vendored: the proof is the theorem RH.Counting.B.gamma_eq_polar_vendored, compiled once in module Vendor.Nov01.Counting).
+-- Generator: scripts/pipeline/vendor.py unit42. Do not edit; regenerate.
+import Vendor.Nov01.Counting
+
+namespace P2MW.S_RH_Counting_B_gamma_eq_polar
+
+theorem solution : type_of% @RH.Counting.B.gamma_eq_polar_vendored := @RH.Counting.B.gamma_eq_polar_vendored
+
+end P2MW.S_RH_Counting_B_gamma_eq_polar

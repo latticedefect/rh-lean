@@ -209,8 +209,27 @@ for c in MODS:
             r = rows.get(n); assert r is None or not any(off[a - 1] <= sum(len(x) for x in L[:r['startLine'] - 1]) < off[z] for a, z in vd['spans']), ('node in a dropped span', n)
         cut |= set(drops)
     orig = t
-    for s, e in sorted(cut, reverse=True):
-        t = t[:s] + b'\n' + t[e:]
+    # unit 42: a node is renamed `_vendored` exactly where Lean resolved a reference to it (Stage 2's `ref` facts, which include
+    # each declaration's own name), not by matching its short name as a word: `SpecialQ.symm` made every `h.symm`, `Eq.symm`
+    # and the `symm` tactic `symm_vendored`. The insertions are applied with the cuts, in one descending pass over the bytes.
+    NSRC = {x['src'] for x in CFG['nodes']}
+    ins = []
+    for f in jsonl(os.path.join(STAGE, 'run', M, 'sketch_info.jsonl')):
+        if f['kind'] != 'ref' or f['const'] not in NSRC: continue
+        a, z = f['start']['offset'], f['end']['offset']
+        assert t[a:z].decode('utf-8').endswith(f['const'].rsplit('.', 1)[-1]), ('reference text does not end with the name', M, f['const'], t[a:z])
+        if not any(cs <= a and z <= ce for cs, ce in cut): ins.append(z)
+    for n in (x['src'] for x in CFG['nodes'] if x.get('module') == M):   # each node's own declaration name (not always a `ref` fact)
+        r = rows.get(n); g = [f for f in facts if r and f['declStart']['line'] <= r['startLine'] <= f['declEnd']['line']]
+        assert len(g) == 1, ('node declaration not found', M, n); f = g[0]
+        hd = t[f['declStart']['offset']:f['valStart']['offset']].decode('utf-8')
+        mm = re.search(r"(?:^|\s)(?:theorem|lemma)\s+(\S*?" + re.escape(f['nameText']) + r")(?![\w'])", hd)
+        assert mm, ('node declaration name not found', M, n)
+        z = f['declStart']['offset'] + len(hd[:mm.end(1)].encode('utf-8'))
+        if not any(cs <= z <= ce for cs, ce in cut): ins.append(z)
+    ops = [(s_, e_, b'\n') for s_, e_ in cut] + [(z, z, b'_vendored') for z in set(ins)]
+    for s_, e_, r_ in sorted(ops, key=lambda o: (o[0], o[1]), reverse=True):
+        t = t[:s_] + r_ + t[e_:]
     txt = t.decode('utf-8')
     lines = txt.split('\n'); imps = []; i = 0; lead = []
     while i < len(lines):   # unit 34: a leading `/- ... -/` block (a copyright header) before the imports is kept, in the body
@@ -221,7 +240,7 @@ for c in MODS:
             while '-/' not in lines[j]: j += 1
             lead += lines[i:j + 1]; i = j + 1
         else: break
-    body = scrub_comments(vendor_names(nsren_text('\n'.join(lead + lines[i:])), M))
+    body = scrub_comments(nsren_text('\n'.join(lead + lines[i:])))   # unit 42: names already renamed at Lean's references
     imps = [re.sub(r'^import Plans\.', 'import Vendor.', x).split(' --')[0].rstrip() for x in imps]
     imps += [f'import Definitions.{b}' for b in sorted(used_bundles)]
     # unit 35: theorems of an EARLIER unit (config `imported_nodes`, {name: Theorems module}) are used here under their frozen

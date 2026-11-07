@@ -159,7 +159,13 @@ time, from these verdicts. Inputs: `dag/DUPSCAN.md`, `dag/dupscan.tsv` (statemen
 - [ ] `intake/raw/plans_2026-11-01/bridge_port/Connect.lean`
 - [ ] `intake/raw/plans_2026-11-01/bridge_port/GramPhotonSplit.lean`
 - [ ] `intake/raw/plans_2026-11-01/bridge_port/HalfChain.lean`
-- [ ] `intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean`
+- [ ] `intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean` — split into its own unit (Tom 2026-11-06: "split kappa off
+  into its own thing I feel like there is issues with kappa"). Compiles at the pin with ArgumentPrinciple and VisibleZeros,
+  17 theorems, all `[propext, Classical.choice, Quot.sound]` (work_unit42/kappa_check). Open questions before filing: only
+  the bare-level `visible_on_line_of_κf` is ported; the tower form, `KappaOne` (open in OpenAI's tree) and
+  `riemannHypothesis_of_kappaOne` are not (Hecke-theta cone, 310 modules, unchecked); wiring to rh-lean needs a
+  `LevelZeroSum` for ξ, which neither tree has (bridge_port/NOTES.md); its import of bridge_port.ArgumentPrinciple must be
+  re-pointed at the sealed RH.ArgumentPrinciple.
 - [ ] `intake/raw/plans_2026-11-01/bridge_port/VisibleZeros.lean`
 - [ ] `intake/raw/plans_2026-11-01/collab/OriginalMellinRH.lean`
 - [ ] `intake/raw/plans_2026-11-01/counting/Counting.lean`

@@ -1,0 +1,375 @@
+unit	node	verdict	problem	corrected	words
+unit42	RH.ConnesVS.comm_identity	ACCURATE			For a symmetric matrix Q with (x_i - x_j)Q_ij = b_i - b_j, the pairing u·Q(x∘w) - w·Q(x∘u) equals (Σu)(Σ b_j w_j) - (Σ b_i u_i)(Σw).
+unit42	RH.ConnesVS.mulVec_x_mul_ker	ACCURATE			If Q ξ = 0 and (x_i - x_j)Q_ij = b_i - b_j, then the i-th entry of Q(x∘ξ) is Σ_j b_j ξ_j - (Σ_j ξ_j) b_i.
+unit42	RH.ConnesVS.Dp_selfadjoint	ACCURATE			For symmetric Q with (x_i-x_j)Q_ij = b_i-b_j, Qξ=0 and Σξ=1, the operator Dp x ξ is self-adjoint for the pairing u·Q(·).
+unit42	RH.ConnesVS.Ppoly_eq	MISSING	no docstring	If x_j - s ≠ 0 for every j, then `Ppoly x ξ s` equals (∏_j (x_j - s)) · Σ_k ξ_k / (x_k - s).	Away from the points x_j, the polynomial Ppoly x ξ s is the product of (x_j - s) times the sum of ξ_k/(x_k - s).
+unit42	RH.ConnesVS.dot_mulVec_comm	MISSING	no docstring	For a symmetric real matrix `Q`, `u ⬝ᵥ Q *ᵥ w = w ⬝ᵥ Q *ᵥ u`.	A symmetric matrix gives a symmetric bilinear pairing: u·Qw = w·Qu.
+unit42	RH.ConnesVS.real_roots_of_ker	ACCURATE			If Q is positive semidefinite with (x_i-x_j)Q_ij = b_i-b_j and one-dimensional kernel spanned by ξ with Σξ=1, then every complex root of Ppoly x ξ is real.
+unit42	RH.ConnesVS.sum_ne_zero_of_even	ACCURATE			With injective x, kernel of Q equal to the line through a nonzero ξ, and an involution σ making x and b odd and ξ even, the sum of ξ is nonzero.
+unit42	RH.ConnesVS.real_roots_even	ACCURATE			Under the same kernel and parity hypotheses plus Q positive semidefinite, every complex root of Ppoly x ξ is real.
+unit42	RH.ConnesVS.trigFT_eq	MISSING	no docstring	For `z` with nonzero imaginary part, `trigFT k ξ z` equals Σ_i ξ_i (exp(-I z) - 1) / (I (2π k_i - z)).	Off the real axis, the Fourier transform of a trigonometric polynomial on [0,1] has an explicit closed form as a finite sum of rational-exponential terms.
+unit42	RH.ConnesVS.trigFT_ne_zero	ACCURATE			If all roots of Ppoly (k_i) ξ are real, then trigFT k ξ has no zero off the real axis.
+unit42	RH.ConnesVS.Idx.neg_neg	MISSING	no docstring	Negation on the index type `Idx N` is an involution: `i.neg.neg = i`.	Negating an index in {-N,...,N} twice returns the original index.
+unit42	RH.ConnesVS.IsTrigForm.comm	MISSING	no docstring	If `IsTrigForm N Q a b` then (i - j) * Q i j = b i - b j for all indices i, j of `Idx N`.	A matrix of trigonometric-form satisfies the commutation relation (i-j)Q_ij = b_i - b_j.
+unit42	RH.ConnesVS.theorem_5_6	ACCURATE			For a positive semidefinite trigonometric-form matrix on {-N..N} whose kernel is the line through an even nonzero ξ, all roots of Ppoly are real and trigFT has only real zeros.
+unit42	RH.ConnesVS.psd_sub_of_eigenvalues	ACCURATE			If lam is at most every eigenvalue of a real Hermitian matrix Q, then Q - lam·1 is positive semidefinite.
+unit42	RH.ConnesVS.theorem_5_6_eig	ACCURATE			For a Hermitian trigonometric-form matrix with a simple minimal eigenvalue lam and even eigenvector ξ, Ppoly has only real roots and trigFT has only real zeros.
+unit42	RH.ConnesVS.trigFT_differentiableOn	MISSING	no docstring	`trigFT k ξ` is complex-differentiable on the set `{z ∣ z.im ≠ 0}`.	The Fourier transform of a trigonometric polynomial is complex-differentiable off the real axis.
+unit42	RH.ConnesVS.upper_halfplane_zeroFree_limit	FALSE	claims the zero-free property survives locally uniform limits, but the statement also needs f nonzero at one point z₁ of the half-plane (Hurwitz); a zero limit function is not excluded without it	If holomorphic functions F n are zero-free on the open upper half-plane and converge locally uniformly there to f, and f z₁ ≠ 0 at some point z₁ of that half-plane, then f has no zero on the open upper half-plane.	A locally uniform limit of zero-free holomorphic functions on the upper half-plane is zero-free, provided it is nonzero at one point.
+unit42	RH.ConnesVS.lower_halfplane_zeroFree_limit	STALE	reads "Same for ..." and depends on the neighbouring docstring	If holomorphic functions F n are zero-free on the open lower half-plane and converge locally uniformly there to f, and f z₁ ≠ 0 at some point z₁ of that half-plane, then f has no zero on the open lower half-plane.	The Hurwitz zero-free limit statement for the lower half-plane.
+unit42	RH.ConnesVS.limit_real_zeros	ACCURATE			If each trigFT of ξ_n has only real zeros, the transforms converge locally uniformly on both open half-planes to f, and f is nonzero somewhere in each half-plane, then every zero of f is real.
+unit42	RH.ConnesVS.trigFT_eq_ftOn01	MISSING	no docstring	`trigFT k ξ z = ftOn01 (trigPoly k ξ) z`.	The trigonometric-polynomial Fourier transform is the general Fourier transform on [0,1] applied to the trigonometric polynomial.
+unit42	RH.ConnesVS.trigPoly_continuous	MISSING	no docstring	`trigPoly k ξ` is continuous.	A trigonometric polynomial is a continuous function of t.
+unit42	RH.ConnesVS.norm_kernel_le	MISSING	no docstring	For `t` in `[0,1]`, `‖exp(-(I z t))‖ ≤ exp ‖z‖`.	On [0,1] the Fourier kernel is bounded in norm by exp of the norm of z.
+unit42	RH.ConnesVS.ft_diff_le	MISSING	no docstring	For continuous `p` and interval-integrable `g` on `[0,1]`, `‖ftOn01 p z - ftOn01 g z‖ ≤ exp ‖z‖ * ∫₀¹ ‖p t - g t‖ dt`.	The Fourier transforms of two functions on [0,1] differ by at most exp(‖z‖) times their L1 distance.
+unit42	RH.ConnesVS.tendstoLocallyUniformly_of_L1	ACCURATE			If continuous functions p_n on [0,1] converge in L1 to g, then their Fourier transforms converge locally uniformly on all of the complex plane to the transform of g.
+unit42	RH.ConnesVS.theorem_6_1_of_approx	STALE	says "below" and "kept here" (position in file) and points at `approx_step` as a sibling; asserts provenance of the hypothesis from the paper's argument	If g is integrable on [0,1] and is the L1 limit of trigonometric polynomials ξ_n, each the even simple kernel generator of a positive semidefinite trigonometric-form matrix Q_n, and `ftOn01 g` is nonzero somewhere in each open half-plane, then every zero of `ftOn01 g` is real.	An L1 limit of even kernel generators of trigonometric-form positive semidefinite matrices has a Fourier transform with only real zeros, unless it vanishes on a whole half-plane.
+unit42	RH.ConnesVS.limit_critical_line	STALE	describes the coordinate change s ↦ I(s-1/2) rather than the theorem actually stated	If each trigFT of ξ_n has only real zeros and the transforms, composed with s ↦ I(s - 1/2), converge locally uniformly on `Re s > 1/2` to f composed with it, and f(I(2 - 1/2)) ≠ 0, then f(I(s-1/2)) ≠ 0 for all s with `Re s > 1/2`.	A locally uniform limit of such transforms, read in the coordinate s with critical line Re s = 1/2, has no zeros to the right of the line once it is nonzero at s = 2.
+unit42	RH.ConnesVS.spec_coords	ACCURATE			A real Hermitian matrix has an orthonormal family of eigenvectors e_i with eigenvalues μ_i that spans, so every vector equals the sum of its coordinates times the e_i.
+unit42	RH.ConnesVS.dot_expand	MISSING	no docstring	Given a family `e` satisfying the completeness relation `v = ∑ i, (e i ⬝ᵥ v) • e i` for all `v`, `v ⬝ᵥ w = ∑ i, (e i ⬝ᵥ v) * (e i ⬝ᵥ w)`.	A complete family of vectors turns a dot product into the sum of products of coordinates.
+unit42	RH.ConnesVS.coord_Av	MISSING	no docstring	If `e` is orthonormal, complete, and `A *ᵥ e i = μ i • e i`, then `e j ⬝ᵥ A *ᵥ v = μ j * (e j ⬝ᵥ v)`.	In an eigenbasis, the j-th coordinate of Av is the j-th eigenvalue times the j-th coordinate of v.
+unit42	RH.ConnesVS.quad_expand	MISSING	no docstring	If `e` is an orthonormal complete eigenbasis of `A` with eigenvalues `μ`, then `v ⬝ᵥ A *ᵥ v = ∑ i, μ i * (e i ⬝ᵥ v) ^ 2`.	The quadratic form of A is the sum of eigenvalues times squared coordinates.
+unit42	RH.ConnesVS.rayleigh_ritz	ACCURATE			For a Hermitian A bounded below by lam, with gap lam+δ off a hyperplane, and a unit trial vector of energy below lam+ε, A has a simple lowest eigenvalue in [lam, lam+ε) whose unit eigenvector f satisfies δ(1-(u·f)²) < ε.
+unit42	RH.ConnesVS.summable_inv_one_add_sq	MISSING	no docstring	`k ↦ 1 / (1 + k^2)` is summable over `k : ℤ`.	The sum over the integers of 1/(1+k²) converges.
+unit42	RH.ConnesVS.hk_sq_bound	MISSING	no docstring	For `0 < y₀ ≤ abs z.im` and `‖z‖ ≤ R`, `‖hk z k‖^2` is at most an explicit constant (depending on y₀, R) times `1/(1+k^2)`.	The kernel hk z k decays like 1/k in norm, uniformly for z away from the real axis and bounded.
+unit42	RH.ConnesVS.summable_mul_bound	MISSING	no docstring	If `‖h k‖^2 ≤ B/(1+k^2)` and `d` is square-summable, then `∑ d k * h k` converges absolutely and its norm is at most `t/2 * ∑ d k^2 + B * ∑ 1/(1+k^2) / (2t)` for every `t > 0`.	A square-summable sequence paired with a 1/k-decaying one gives an absolutely convergent sum with an explicit Cauchy-Schwarz-type bound.
+unit42	RH.ConnesVS.tendstoLocallyUniformlyOn_ftl2	ACCURATE			If coefficient sequences x_n converge to ξ in ℓ², then the transforms Σ x_n(k) hk(z,k) converge locally uniformly to `ftl2 ξ` on `{Im z ≠ 0}`.
+unit42	RH.ConnesVS.hk_neg	MISSING	no docstring	For `z.im ≠ 0`, `hk (-z) k = exp(I z) * hk z (-k)`.	The kernel hk satisfies a reflection relation under z ↦ -z, k ↦ -k.
+unit42	RH.ConnesVS.ftl2_neg	MISSING	no docstring	If `ξ(-k) = ξ(k)` and `z.im ≠ 0`, then `ftl2 ξ (-z) = exp(I z) * ftl2 ξ z`.	For an even coefficient sequence, the transform satisfies a reflection relation under z ↦ -z.
+unit42	RH.ConnesVS.psd_sub_of_lower	MISSING	no docstring	If `A` is Hermitian and `lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v` for all `v`, then `A - lam • 1` is positive semidefinite.	A Hermitian matrix whose quadratic form is bounded below by lam times the norm square minus lam times the identity is positive semidefinite.
+unit42	RH.ConnesVS.mulVec_comp_involutive	MISSING	no docstring	If `σ` is an involution and `A (σ i) (σ j) = A i j`, then `A *ᵥ (v ∘ σ) = (A *ᵥ v) ∘ σ`.	A matrix invariant under an index involution commutes with composing vectors with that involution.
+unit42	RH.ConnesVS.sum_comp_invol	MISSING	no docstring	For an involution `σ`, `∑ i, g (σ i) = ∑ i, g i`.	Reindexing a finite sum by an involution does not change it.
+unit42	RH.ConnesVS.even_of_simple	MISSING	no docstring	If `A` is invariant under an involution `σ`, `f` is a unit eigenvector of `A` with simple eigenvalue `lam'`, `u` is σ-invariant with `u ⬝ᵥ f = c0` and `δ (1 - c0^2) < ε ≤ δ`, then `f (σ i) = f i` for all `i`.	A simple eigenvector close enough to a symmetric trial vector is itself symmetric.
+unit42	RH.ConnesVS.SpecialQ.symm	MISSING	no docstring	If `SpecialQ q a b` then `q m n = q n m` for all integers `m, n`.	A kernel of special form is symmetric.
+unit42	RH.ConnesVS.SpecialQ.neg	MISSING	no docstring	If `SpecialQ q a b` then `q (-m) (-n) = q m n`.	A kernel of special form is invariant under negating both indices.
+unit42	RH.ConnesVS.trunc_herm	MISSING	no docstring	If `SpecialQ q a b` then `trunc q N` is Hermitian.	Truncating a special-form kernel to indices {-N..N} gives a Hermitian matrix.
+unit42	RH.ConnesVS.trunc_neg	MISSING	no docstring	If `SpecialQ q a b` then `trunc q N i.neg j.neg = trunc q N i j`.	The truncated matrix is invariant under negating both indices.
+unit42	RH.ConnesVS.trunc_sub_isTrigForm	MISSING	no docstring	If `SpecialQ q a b` then `IsTrigForm N (trunc q N - lam • 1) (fun i => a i.1 - lam) (fun i => b i.1)`.	Subtracting a multiple of the identity from a truncated special-form kernel keeps it trigonometric form with a shifted diagonal parameter.
+unit42	RH.ConnesVS.extZ_apply	MISSING	no docstring	`extZ v i.1 = v i` for `i : Idx N`.	Extending a vector on {-N..N} by zero to all integers agrees with it on the original indices.
+unit42	RH.ConnesVS.extZ_zero	MISSING	no docstring	If `k` lies outside `Icc (-N) N`, then `extZ v k = 0`.	The zero extension vanishes outside {-N..N}.
+unit42	RH.ConnesVS.tsum_extZ	MISSING	no docstring	If `φ k = 0` for `k` outside `Icc (-N) N`, then `∑' k, φ k = ∑ i : Idx N, φ i.1`.	A sum over the integers supported on {-N..N} equals the finite sum over that range.
+unit42	RH.ConnesVS.summable_extZ_sq	MISSING	no docstring	`k ↦ (extZ v k)^2` is summable.	The squares of a finitely supported extension are summable.
+unit42	RH.ConnesVS.summable_extZ_sub_sq	MISSING	no docstring	`k ↦ (extZ v k - extZ w k)^2` is summable.	The squared differences of two zero-extended vectors are summable.
+unit42	RH.ConnesVS.tsum_extZ_sub_sq	MISSING	no docstring	`∑' k, (extZ f k - extZ g k)^2 = (f - g) ⬝ᵥ (f - g)`.	The ℓ² distance between zero extensions equals the Euclidean distance of the finite vectors.
+unit42	RH.ConnesVS.trigFT_extZ	MISSING	no docstring	For `z.im ≠ 0`, `trigFT (fun i => i.1) f z = ∑' k, (extZ f k : ℂ) * hk z k`.	The transform of a trigonometric polynomial on {-N..N} equals the ℓ²-style series built from its zero extension.
+unit42	RH.ConnesVS.ground_state_step	ACCURATE			Given a special-form kernel with lower bounds H1, H2 and a symmetric unit trial vector u of energy below lam+ε, the truncation at N has a simple even ground state f with ‖f-u‖² < 2ε/δ.
+unit42	RH.ConnesVS.approx_step	ACCURATE			Under the lower bounds H1, H2 and approximability H3, there are truncation sizes N_n, shifts and simple even kernel generators whose transforms converge locally uniformly on {Im z ≠ 0} to `ftl2 ξ`.
+unit42	RH.ConnesVS.theorem_6_1	STALE	says "not formalized" and "automatic for ξ ≠ 0" (status and an unproved remark); omits that hypotheses H1-H3 are what is assumed	Under the special-form kernel `q` and the bounds H1, H2, H3 on its truncations, for an even square-summable ξ with `ftl2 ξ` nonzero at some point of the upper half-plane, every zero of `ftl2 ξ` is real.	Under the stated lower bounds and approximability by even trial vectors, the Fourier transform of the limiting even ground state has only real zeros, provided it is not identically zero on the upper half-plane.
+unit42	RH.Doubling.finrank_weight_sixteen	STALE	"Item 1b." is a numbering label from a plan, not a description	The space of level-one modular forms of weight 16 has complex dimension 2.	The space of level-one modular forms of weight 16 is 2-dimensional.
+unit42	RH.Doubling.coe_F16	MISSING	no docstring	`F16`, viewed as a function on the upper half-plane, is the fourth power of `E₄`.	F16 is E₄ to the fourth power as a function.
+unit42	RH.Doubling.qExpansion_F16	MISSING	no docstring	`qExpansion 1 F16 = (qExpansion 1 E₄) ^ 4`.	The q-expansion of F16 is the fourth power of the q-expansion of E₄.
+unit42	RH.Doubling.bp5	STALE	comment about the whole group of Bernoulli lemmas, not about this statement	`bernoulli' 5 = 0`.	The fifth Bernoulli number is 0.
+unit42	RH.Doubling.bp6	MISSING	no docstring	`bernoulli' 6 = 1/42`.	The sixth Bernoulli number is 1/42.
+unit42	RH.Doubling.bp7	MISSING	no docstring	`bernoulli' 7 = 0`.	The seventh Bernoulli number is 0.
+unit42	RH.Doubling.bp8	MISSING	no docstring	`bernoulli' 8 = -1/30`.	The eighth Bernoulli number is -1/30.
+unit42	RH.Doubling.bp9	MISSING	no docstring	`bernoulli' 9 = 0`.	The ninth Bernoulli number is 0.
+unit42	RH.Doubling.bp10	MISSING	no docstring	`bernoulli' 10 = 5/66`.	The tenth Bernoulli number is 5/66.
+unit42	RH.Doubling.bp11	MISSING	no docstring	`bernoulli' 11 = 0`.	The eleventh Bernoulli number is 0.
+unit42	RH.Doubling.bp12	MISSING	no docstring	`bernoulli' 12 = -691/2730`.	The twelfth Bernoulli number is -691/2730.
+unit42	RH.Doubling.bp13	MISSING	no docstring	`bernoulli' 13 = 0`.	The thirteenth Bernoulli number is 0.
+unit42	RH.Doubling.bp14	MISSING	no docstring	`bernoulli' 14 = 7/6`.	The fourteenth Bernoulli number is 7/6.
+unit42	RH.Doubling.bp15	MISSING	no docstring	`bernoulli' 15 = 0`.	The fifteenth Bernoulli number is 0.
+unit42	RH.Doubling.bp16	MISSING	no docstring	`bernoulli' 16 = -3617/510`.	The sixteenth Bernoulli number is -3617/510.
+unit42	RH.Doubling.bernoulli_16	MISSING	no docstring	`bernoulli 16 = -3617 / 510`.	The sixteenth Bernoulli number (Mathlib's signed convention) is -3617/510.
+unit42	RH.Doubling.E16_coeff_zero	MISSING	no docstring	The constant coefficient of `qExpansion 1 E16` is `1`.	The Eisenstein series of weight 16 has constant term 1.
+unit42	RH.Doubling.E16_coeff_one	MISSING	no docstring	The coefficient of `q` in `qExpansion 1 E16` is `16320 / 3617`.	The first non-constant coefficient of the weight-16 Eisenstein series is 16320/3617.
+unit42	RH.Doubling.E4_cc	MISSING	no docstring	The constant coefficient of `qExpansion 1 E₄` is `1`.	The weight-4 Eisenstein series has constant term 1.
+unit42	RH.Doubling.F16_coeff_zero	MISSING	no docstring	The constant coefficient of `qExpansion 1 F16` is `1`.	F16 has constant term 1.
+unit42	RH.Doubling.F16_coeff_one	MISSING	no docstring	The coefficient of `q` in `qExpansion 1 F16` is `960`.	The first non-constant coefficient of F16 is 960.
+unit42	RH.Doubling.Delta_coeff_zero	MISSING	no docstring	The constant coefficient of `qExpansion 1 ModularForm.discriminant` is `0`.	The discriminant form vanishes at the cusp: its constant term is 0.
+unit42	RH.Doubling.E4_pow_four_decomp	STALE	labelled "Item 3 (pointwise form)"; the rest is accurate	For every `z` in the upper half-plane, `E₄ z ^ 4 = E16 z + (3456000/3617) * (Δ z * E₄ z)`.	The fourth power of E₄ equals the weight-16 Eisenstein series plus the explicit multiple (3456000/3617)·Δ·E₄ of a cusp form.
+unit42	RH.Doubling.bernoulli_4	MISSING	no docstring	`bernoulli 4 = -1 / 30`.	The fourth Bernoulli number is -1/30.
+unit42	RH.Doubling.bernoulli_8	MISSING	no docstring	`bernoulli 8 = -1 / 30`.	The eighth Bernoulli number is -1/30.
+unit42	RH.Doubling.coeff_B3	MISSING	no docstring	The `n`-th coefficient of the power series `B3` is `σ₃(n)`.	B3 is the power series whose n-th coefficient is the sum of cubes of divisors of n.
+unit42	RH.Doubling.coeff_B7	MISSING	no docstring	The `n`-th coefficient of the power series `B7` is `σ₇(n)`.	B7 is the power series whose n-th coefficient is the sum of seventh powers of divisors of n.
+unit42	RH.Doubling.qExpansion_E4_eq	MISSING	no docstring	`qExpansion 1 E₄ = 1 + C 240 * B3`.	The q-expansion of E₄ is 1 plus 240 times the σ₃ series.
+unit42	RH.Doubling.qExpansion_E8_eq	MISSING	no docstring	`qExpansion 1 E8 = 1 + C 480 * B7`.	The q-expansion of E8 is 1 plus 480 times the σ₇ series.
+unit42	RH.Doubling.coeff_B3_mul	MISSING	no docstring	For `n ≥ 1`, the `n`-th coefficient of `B3 * B3` is `∑_{0<m<n} σ₃(m) σ₃(n-m)`.	The square of the σ₃ series has the convolution sum of σ₃ values as its coefficients.
+unit42	RH.Doubling.sigma7_convolution	STALE	labelled "Item 4." (plan numbering)	For `n ≥ 1`, `σ₇(n) = σ₃(n) + 120 ∑_{0<m<n} σ₃(m) σ₃(n-m)`.	The seventh-power divisor sum equals the cube divisor sum plus 120 times a convolution of cube divisor sums.
+unit42	RH.Doubling.E4_sq_eq_E8	STALE	labelled "Item 2, pointwise"; wording otherwise accurate	For every `z` in the upper half-plane, `E₄ z ^ 2 = E8 z`.	The square of E₄ equals the weight-8 Eisenstein series.
+unit42	RH.Doubling.E4_pow_four_cusp_component	STALE	labelled "Item 3, existential form"; "in particular" clauses restate consequences	There is a nonzero `c : ℂ` such that `E₄ z ^ 4 = E16 z + c * (Δ z * E₄ z)` for all `z` in the upper half-plane.	The fourth power of E₄ differs from E16 by a nonzero multiple of the cusp form Δ·E₄.
+unit42	RH.Bet.integrableOn_sq_primeSym	MISSING	no docstring	For a window `g`, `ĝ(τ)^2 * primeSym x τ` is integrable on `(0, ∞)`.	The squared cosine transform of a window times the prime-sum cosine factor is integrable on the positive half-line.
+unit42	RH.Bet.integrableOn_sq_arch	MISSING	no docstring	For a window `g`, `ĝ(τ)^2 * archKernel τ` is integrable on `(0, ∞)`.	The squared cosine transform of a window times the archimedean kernel is integrable on the positive half-line.
+unit42	RH.Bet.integrableOn_sq_weilKernel	MISSING	no docstring	For a window `g`, `ĝ(τ)^2 * weilKernel x τ` is integrable on `(0, ∞)`.	The squared cosine transform of a window times the Weil kernel is integrable on the positive half-line.
+unit42	RH.Bet.weilForm_split	ACCURATE			For a window g of level x with zero pole moment and any T ≥ 0, the Weil form W_x(g) equals the sum of the low-frequency part IR_T and the high-frequency part UV_T.
+unit42	RH.Bet.Sx_nonneg	MISSING	no docstring	`0 ≤ Sx x` for all `x`.	The prime sum S(x) is nonnegative.
+unit42	RH.Bet.abs_primeSym_le	MISSING	no docstring	`primeSym x τ` has absolute value at most `Sx x`.	The prime-sum cosine factor is bounded in absolute value by the prime sum S(x).
+unit42	RH.Bet.lorentz_ge	MISSING	no docstring	For `0 < a ≤ s`, `1/(2a) ≤ 1/a - a/(a^2 + s^2)`.	An elementary lower bound for a Lorentzian expression.
+unit42	RH.Bet.termK_ge_half	MISSING	no docstring	If `n + 1/4 ≤ τ/2` then `1/(2(n+1)) ≤ RH.Thesis.CC.termK n τ`.	Each term of the archimedean kernel series is at least 1/(2(n+1)) once τ/2 is past n + 1/4.
+unit42	RH.Bet.archKernel_ge_log	ACCURATE			For τ > 0, the archimedean kernel is at least -5.39 + (1/2) log(τ/2).
+unit42	RH.Bet.archKernel_ge_zero_val	MISSING	no docstring	For `τ ≥ 0`, `-5.39 < archKernel τ`.	The archimedean kernel is bounded below by -5.39 on the nonnegative half-line.
+unit42	RH.Bet.weilKernel_ge_floor	ACCURATE			For τ ≥ 0, the Weil kernel at level x is at least -(5.39 + 2 S(x)).
+unit42	RH.Bet.weilKernel_ge_mLow	MISSING	no docstring	For `T > 0` and `τ ≥ T`, `mLow x T ≤ weilKernel x τ`.	Above the cut T, the Weil kernel is at least the explicit lower bound mLow x T.
+unit42	RH.Bet.Tcut_pos	MISSING	no docstring	`0 < Tcut x`.	The ultraviolet threshold T(x) is positive.
+unit42	RH.Bet.mLow_Tcut	MISSING	no docstring	`mLow x (Tcut x) = 0`.	The lower bound mLow vanishes exactly at the threshold T(x).
+unit42	RH.Bet.S1_uv_dominance	FALSE	the "in fact k(τ) − 2P_x(τ) ≥ ½ log(τ/T(x))" clause is not in the Lean statement, which only gives 2 P_x(τ) ≤ k(τ)	For `τ ≥ Tcut x`, `2 * primeSym x τ ≤ archKernel τ`.	Above the threshold T(x), the archimedean kernel dominates twice the prime sum pointwise.
+unit42	RH.Bet.S1_weilKernel_nonneg	MISSING	no docstring	For `τ ≥ Tcut x`, `0 ≤ weilKernel x τ`.	The Weil kernel is nonnegative above the threshold T(x).
+unit42	RH.Bet.sum_inv_sqrt_le	FALSE	docstring describes `S(x) ≤ 2 √x log x` (the statement of `Sx_le`), but the Lean statement is a bound on a sum of 1/√(n+1)	For every `N`, `∑_{n<N} 1/√(n+1) ≤ 2 √N`.	The sum of 1/√n for n from 1 to N is at most 2√N.
+unit42	RH.Bet.Kneg_eq	MISSING	no docstring	`Kneg x τ = max (-(weilKernel x τ)) 0`.	The negative part of the Weil kernel equals the positive part of its negative.
+unit42	RH.Bet.Kpos_nonneg	MISSING	no docstring	`0 ≤ Kpos x τ`.	The positive part of the Weil kernel is nonnegative.
+unit42	RH.Bet.Kneg_nonneg	MISSING	no docstring	`0 ≤ Kneg x τ`.	The negative part of the Weil kernel is nonnegative.
+unit42	RH.Bet.Kneg_eq_zero_of_ge	MISSING	no docstring	For `τ ≥ Tcut x`, `Kneg x τ = 0`.	The negative part of the Weil kernel vanishes above the threshold T(x).
+unit42	RH.Bet.sq_mul_posneg	MISSING	no docstring	`a * K = a * max K 0 - a * max (-K) 0` for reals `a, K`.	A real number times K splits as the positive-part contribution minus the negative-part contribution.
+unit42	RH.Bet.integrableOn_sqKpos	MISSING	no docstring	For a window `g` and a measurable `s ⊆ (0,∞)`, `ĝ^2 * Kpos x` is integrable on `s`.	The squared cosine transform times the positive part of the Weil kernel is integrable on any measurable subset of the positive half-line.
+unit42	RH.Bet.integrableOn_sqKneg	MISSING	no docstring	For a window `g` and a measurable `s ⊆ (0,∞)`, `ĝ^2 * Kneg x` is integrable on `s`.	The squared cosine transform times the negative part of the Weil kernel is integrable on any measurable subset of the positive half-line.
+unit42	RH.Bet.setIntegral_posneg	MISSING	no docstring	For a window `g` and measurable `s ⊆ (0,∞)`, `∫_s ĝ^2 * weilKernel = ∫_s ĝ^2 * Kpos - ∫_s ĝ^2 * Kneg`.	On any measurable subset of the positive half-line, the Weil integral splits as positive-part integral minus negative-part integral.
+unit42	RH.Bet.weilForm_posneg	ACCURATE			For a window g of level x with zero pole moment, W_x(g) = (1/π)(∫_{(0,∞)} ĝ² K₊ − ∫_{(0,∞)} ĝ² K₋).
+unit42	RH.Bet.pfAt_iff_full	ACCURATE			Photon-free positivity at level x is equivalent to ∫ ĝ² K₋ ≤ ∫ ĝ² K₊ over (0,∞) for every window of level x with zero pole moment.
+unit42	RH.Bet.S3_of_pfAt	ACCURATE			Photon-free positivity at level x implies S3 x T for every T ≥ 0.
+unit42	RH.Bet.pfAt_of_S3	ACCURATE			If T ≥ Tcut x and S3 x T holds, then photon-free positivity holds at level x.
+unit42	RH.Bet.S3_iff_pfAt	ACCURATE			For T ≥ Tcut x, S3 x T holds if and only if photon-free positivity holds at level x.
+unit42	RH.Bet.photonFree_iff_S3	ACCURATE			Photon-free positivity holds globally if and only if S3 x (Tcut x) holds for every x > 1.
+unit42	RH.Bet.IR_nonneg_iff_local	ACCURATE			For a window g, IR_T(g) ≥ 0 iff the negative-part integral over (0,T] is at most the positive-part integral over (0,T].
+unit42	RH.Bet.UV_nonneg	MISSING	no docstring	If `Tcut x ≤ T` then `0 ≤ UV x T g` for every `g`.	Above the threshold, the ultraviolet part of the Weil form is nonnegative.
+unit42	RH.Bet.pfAt_of_IR_nonneg	MISSING	no docstring	If `Tcut x ≤ T` and `0 ≤ IR x T g` for every window `g` of level `x` with zero pole moment, then `PFAt x`.	Nonnegativity of the infrared part on all photon-free windows, at a cut above the threshold, implies photon-free positivity at level x.
+unit42	RH.Bet.kappa_pos	MISSING	no docstring	`0 < kappa x`.	The infrared floor constant κ(x) is positive.
+unit42	RH.Bet.Uen_nonneg	MISSING	no docstring	`0 ≤ Uen T g`.	High-frequency energy is nonnegative.
+unit42	RH.Bet.Len_nonneg	MISSING	no docstring	`0 ≤ Len T g`.	Low-frequency energy is nonnegative.
+unit42	RH.Bet.weilForm_ge_energy	ACCURATE			For a window g of level x with zero pole moment and T > 0, (1/π)(m_x(T)·U_T(g) − κ(x)·L_T(g)) ≤ W_x(g).
+unit42	RH.Bet.pfAt_of_S1_S2	STALE	refers to "the bet" and says S1 + S2, but the statement assumes only `LeakAt x T` (S2) and `0 < T`	If `0 < T` and `LeakAt x T` holds, then photon-free positivity holds at level x.	If every photon-free window of level x has κ(x) times its low-frequency energy at most m_x(T) times its high-frequency energy, then photon-free positivity holds at level x.
+unit42	RH.Bet.sum_Icc_inv_sqrt_le	ACCURATE			The sum of 1/√n for n from 1 to N is at most 2√N.
+unit42	RH.Bet.Sx_le	FALSE	adds the prime-number-theorem asymptotics and a claim about the true size of log T; only `Sx x ≤ 2 √x log x` for x ≥ 1 is stated	For `x ≥ 1`, `Sx x ≤ 2 * √x * log x`.	The prime sum S(x) is at most 2√x log x.
+unit42	RH.Bet.tendsto_Ioc_integral	ACCURATE			For φ integrable on (0,∞), the integral over (0,T] tends to the integral over (0,∞) as T → ∞.
+unit42	RH.Bet.tendsto_Ioi_tail	ACCURATE			For φ integrable on (0,∞), the tail integral over (T,∞) tends to 0 as T → ∞.
+unit42	RH.Bet.UV_tendsto_zero	FALSE	docstring also claims IR_T(g) → W_x(g), which is `IR_tendsto_weilForm`, not this statement	For a window `g` of level `x`, `UV x T g → 0` as `T → ∞`.	The ultraviolet part of the Weil form tends to zero as the cut goes to infinity.
+unit42	RH.Bet.IR_tendsto_weilForm	MISSING	no docstring	For a window `g` of level `x` with zero pole moment, `IR x T g → weilForm x g` as `T → ∞`.	The infrared part of the Weil form converges to the whole Weil form as the cut goes to infinity.
+unit42	RH.Bet.no_uniform_leakage	ACCURATE			For a window G of level x0 with positive L² norm and any c > 0, there is T0 such that for all T ≥ T0 the high-frequency energy of G above T is below c times its low-frequency energy.
+unit42	RH.Bet.energy_violation	STALE	describes a photon-free window and levels x ≥ x0, but the statement has no photon-free hypothesis and quantifies over all x; also labelled by S1/S2 history	For a window `G` of level `x0` with positive L² norm there is `T0 > 0` such that for all `x` and `T ≥ T0`, `mLow x T * Uen T G < kappa x * Len T G`.	For a fixed nonzero window, beyond a fixed cut the weighted high-frequency energy is strictly below κ(x) times the low-frequency energy, for every level x.
+unit42	RH.Bet.not_leakAt_of_window	ACCURATE			For a nonzero photon-free window G at level x0 > 1, there is T0 > 0 such that LeakAt x T fails for all x ≥ x0 and T ≥ T0.
+unit42	RH.Bet.B1_smooth	MISSING	no docstring	`B1` is `C^∞`.	The bump B1 is infinitely differentiable.
+unit42	RH.Bet.B2_smooth	MISSING	no docstring	`B2` is `C^∞`.	The bump B2 is infinitely differentiable.
+unit42	RH.Bet.B1_even	MISSING	no docstring	`B1 (-w) = B1 w`.	B1 is even.
+unit42	RH.Bet.B2_even	MISSING	no docstring	`B2 (-w) = B2 w`.	B2 is even.
+unit42	RH.Bet.bumpF_zero_of	MISSING	no docstring	If `2 ≤ abs w` then `bumpF w = 0`.	The base bump vanishes outside the interval (-2,2).
+unit42	RH.Bet.B1_zero_of	MISSING	no docstring	If `2 ≤ abs w` then `B1 w = 0`.	B1 vanishes outside (-2,2).
+unit42	RH.Bet.B2_zero_of	MISSING	no docstring	If `4 ≤ abs w` then `B2 w = 0`.	B2 vanishes outside (-4,4).
+unit42	RH.Bet.B1_nonneg	MISSING	no docstring	`0 ≤ B1 w`.	B1 is nonnegative.
+unit42	RH.Bet.B2_nonneg	MISSING	no docstring	`0 ≤ B2 w`.	B2 is nonnegative.
+unit42	RH.Bet.B1_zero_val	MISSING	no docstring	`B1 0 = 2`.	B1 equals 2 at the origin.
+unit42	RH.Bet.B2_zero_val	MISSING	no docstring	`B2 0 = 2`.	B2 equals 2 at the origin.
+unit42	RH.Bet.B1_three	MISSING	no docstring	`B1 3 = 0`.	B1 vanishes at 3.
+unit42	RH.Bet.B2_three_pos	MISSING	no docstring	`0 < B2 3`.	B2 is positive at 3.
+unit42	RH.Bet.B1_cont	MISSING	no docstring	`B1` is continuous.	B1 is continuous.
+unit42	RH.Bet.B2_cont	MISSING	no docstring	`B2` is continuous.	B2 is continuous.
+unit42	RH.Bet.B1_cs	MISSING	no docstring	`B1` has compact support.	B1 has compact support.
+unit42	RH.Bet.B2_cs	MISSING	no docstring	`B2` has compact support.	B2 has compact support.
+unit42	RH.Bet.poleInt_B1	MISSING	no docstring	`w ↦ B1 w * exp(-w/2)` is integrable.	B1 times the pole density exp(-w/2) is integrable.
+unit42	RH.Bet.poleInt_B2	MISSING	no docstring	`w ↦ B2 w * exp(-w/2)` is integrable.	B2 times the pole density exp(-w/2) is integrable.
+unit42	RH.Bet.M1_pos	MISSING	no docstring	`0 < poleMoment B1`.	B1 has positive pole moment.
+unit42	RH.Bet.M2_pos	MISSING	no docstring	`0 < poleMoment B2`.	B2 has positive pole moment.
+unit42	RH.Bet.G0_pole	MISSING	no docstring	`poleMoment G0 = 0`.	The combination G0 has zero pole moment.
+unit42	RH.Bet.G0_cont	MISSING	no docstring	`G0` is continuous.	G0 is continuous.
+unit42	RH.Bet.G0_zero_of	MISSING	no docstring	If `4 ≤ abs w` then `G0 w = 0`.	G0 vanishes outside (-4,4).
+unit42	RH.Bet.G0_cs	MISSING	no docstring	`G0` has compact support.	G0 has compact support.
+unit42	RH.Bet.G0_window	MISSING	no docstring	If `exp 8 ≤ x` then `IsWindow x G0`.	G0 is a window at every level x ≥ e^8.
+unit42	RH.Bet.G0_int_pos	MISSING	no docstring	`0 < ∫ w, G0 w ^ 2`.	G0 is not identically zero: its L² norm squared is positive.
+unit42	RH.Bet.exists_photonFree_window	ACCURATE			There is one function G with zero pole moment and positive L² norm that is a window at every level x ≥ e^8.
+unit42	RH.Bet.bet_S2_fails	STALE	frames the result as "the bet fails" (narrative); the Lean statement is that `LeakAt x T` fails for all x ≥ e^8 and T ≥ T₀	There is `T0 > 0` such that for all `x ≥ exp 8` and `T ≥ T0`, `LeakAt x T` is false.	The leakage requirement LeakAt fails at every level x ≥ e^8 for all cuts beyond one absolute T0.
+unit42	RH.Collab.Mellin.zetaReg_of_ne	MISSING	no docstring	For `s ≠ 1`, `zetaReg s = (s - 1) * riemannZeta s`.	Away from s = 1, the regularised zeta is (s-1)ζ(s).
+unit42	RH.Collab.Mellin.zetaReg_one	MISSING	no docstring	`zetaReg 1 = 1`.	The regularised zeta equals 1 at s = 1.
+unit42	RH.Collab.Mellin.differentiable_zetaReg	MISSING	no docstring	`zetaReg` is complex-differentiable everywhere.	The regularised zeta (s-1)ζ(s) is entire.
+unit42	RH.Collab.Mellin.zetaReg_ne_zero_of_one_le_re	MISSING	no docstring	If `1 ≤ s.re` then `zetaReg s ≠ 0`.	The regularised zeta has no zeros on Re s ≥ 1.
+unit42	RH.Collab.Mellin.differentiable_zetaSing	MISSING	no docstring	`zetaSing` is complex-differentiable everywhere.	The singular-part remainder of ζ is entire.
+unit42	RH.Collab.Mellin.zetaSing_of_ne	MISSING	no docstring	For `s ≠ 1`, `zetaSing s = riemannZeta s - 1 / (s - 1)`.	Away from s = 1, zetaSing is ζ(s) minus its pole part 1/(s-1).
+unit42	RH.Collab.Mellin.deriv_zetaReg	ACCURATE			For Re u > 1, the derivative of zetaReg at u equals -zetaReg u times (zetaSing u + (L(Λ,u) - L(1,u))), with Λ the von Mangoldt function.
+unit42	RH.Collab.Mellin.eventually_eq_zero_of_deriv_eq_mul	ACCURATE			If f is analytic at z₀, f' = q f near z₀ with q continuous at z₀, and f z₀ = 0, then f vanishes in a neighbourhood of z₀.
+unit42	RH.Collab.Mellin.psum_natCast	MISSING	no docstring	For a natural number `n`, `psum g n = ∑_{k=1}^{n} g k`.	The partial-sum function agrees with the ordinary partial sum at integers.
+unit42	RH.Collab.Mellin.measurable_psum	MISSING	no docstring	`psum g` is measurable.	The partial-sum function is measurable.
+unit42	RH.Collab.Mellin.norm_psum_le	MISSING	no docstring	If `x ≤ R` then `‖psum g x‖ ≤ ∑_{k=1}^{⌊R⌋} ‖g k‖`.	Partial sums are bounded by the sum of absolute values up to R.
+unit42	RH.Collab.Mellin.locallyIntegrable_psum	MISSING	no docstring	`psum g` is locally integrable.	The partial-sum function is locally integrable.
+unit42	RH.Collab.Mellin.mellinCont_eq	MISSING	no docstring	`mellinCont g w = w * mellin ((Ioi 1).indicator (psum g)) (-w)`.	The Mellin continuation is w times the Mellin transform of the partial-sum function cut off to (1,∞), evaluated at -w.
+unit42	RH.Collab.Mellin.differentiableOn_mellinCont	ACCURATE			If the partial sums of g are O(x^ε), then the Mellin continuation of g is holomorphic on Re w > ε.
+unit42	RH.Collab.Mellin.LSeries_eq_mellinCont	ACCURATE			If ε ≥ 0, the partial sums of g are O(x^ε), Re w > ε and the L-series of g converges at w, then the L-series equals the Mellin continuation at w.
+unit42	RH.Collab.Mellin.term_twist	MISSING	no docstring	`LSeries.term (twist a s) w = LSeries.term a (s + w)`.	Twisting a coefficient sequence by n^(-s) shifts the Dirichlet-series argument by s, termwise.
+unit42	RH.Collab.Mellin.LSeries_twist	MISSING	no docstring	`LSeries (twist a s) w = LSeries a (s + w)`.	The L-series of a twisted sequence is the original L-series at the shifted argument.
+unit42	RH.Collab.Mellin.LSeriesSummable_twist	MISSING	no docstring	`LSeriesSummable (twist a s) w ↔ LSeriesSummable a (s + w)`.	A twisted sequence has a summable L-series at w exactly when the original does at s+w.
+unit42	RH.Collab.Mellin.LSeries_symTwist	MISSING	no docstring	If `a` is L-summable at `1/2 + t I + w` and at `1/2 - t I + w`, then `LSeries (symTwist a t) w` is the sum of `LSeries a` at those two points.	The L-series of the symmetric twist is the sum of the L-series at the two shifted points 1/2 ± it + w.
+unit42	RH.Collab.Mellin.LSeriesSummable_symTwist	MISSING	no docstring	If `a` is L-summable at `1/2 + t I + w` and at `1/2 - t I + w`, then `symTwist a t` is L-summable at `w`.	The symmetric twist is L-summable whenever both shifted sequences are.
+unit42	RH.Collab.Mellin.re_shift_gt	MISSING	no docstring	If `1/2 < w.re` then both `1/2 + t I + w` and `1/2 - t I + w` have real part greater than `1`.	Shifting by 1/2 ± it moves any point with Re w > 1/2 into the half-plane Re > 1.
+unit42	RH.Collab.Mellin.hasDerivAt_zetaReg_shift	MISSING	no docstring	The map `w ↦ zetaReg (c + w)` has derivative `deriv zetaReg (c + w)` at `w`.	The shifted regularised zeta has the expected derivative.
+unit42	RH.Collab.Mellin.differentiable_Ppair	MISSING	no docstring	For real `t`, `Ppair t` is complex-differentiable everywhere.	The paired product of shifted regularised zetas is entire.
+unit42	RH.Collab.Mellin.deriv_Ppair	ACCURATE			For Re w > 1/2, the derivative of Ppair t at w equals -Ppair t w times the stated sum of zetaSing and Dirichlet-series terms at 1/2 ± it + w.
+unit42	RH.Collab.Mellin.LSeriesSummable_vonM	MISSING	no docstring	If `1 < u.re` then `LSeriesSummable vonM u`.	The von Mangoldt L-series converges for Re u > 1.
+unit42	RH.Collab.Mellin.LSeriesSummable_one'	MISSING	no docstring	If `1 < u.re` then `LSeriesSummable 1 u`.	The constant-one L-series converges for Re u > 1.
+unit42	RH.Collab.Mellin.exists_zero_re_gt	MISSING	no docstring	If `ζ(ρ) = 0`, `ρ` is not a trivial zero, `ρ ≠ 1` and `ρ.re ≠ 1/2`, then there is a zero `ρ' ≠ 1` of `ζ` with `1/2 < ρ'.re`.	Any nontrivial zero off the critical line yields a zero strictly to the right of the line.
+unit42	RH.Collab.Mellin.riemannHypothesis_of_twisted_bound	ACCURATE			Fixing a real t, if the partial sums of (Λ-1)(n^{-(1/2+it)} + n^{-(1/2-it)}) are O(x^ε) for every ε > 0, then the Riemann hypothesis holds.
+unit42	RH.Collab.Mellin.false_of_twisted_bound_vonMangoldt	ACCURATE			For t ≠ 0 and 0 < ε < 1/2, the partial sums of Λ(n)(n^{-(1/2+it)} + n^{-(1/2-it)}) are not O(x^ε).
+unit42	RH.Counting.A.throat_eq_thermal	ACCURATE			1/√(cosh x) equals the thermal two-point function thermal (1/4) x.
+unit42	RH.Counting.A.throat_is_thermal	STALE	calls the throat identity "sealed" (status wording)	The throat correlator `∫ u, xi u * dilate x xi u` equals `thermal (1/4) x`.	The throat correlator equals the thermal two-point function with weight 1/4.
+unit42	RH.Counting.A.thermal_even	ACCURATE			The thermal correlator thermal h is an even function of x.
+unit42	RH.Counting.A.thermal_pos	FALSE	says it also "equals 1 at x = 0", but the Lean statement is only positivity (`thermal_zero` is a separate statement)	`0 < thermal h x` for all `h, x`.	The thermal correlator is strictly positive.
+unit42	RH.Counting.A.thermal_zero	MISSING	no docstring	`thermal h 0 = 1`.	The thermal correlator equals 1 at x = 0.
+unit42	RH.Counting.A.cosh_eq_neg_I_mul_sinh_add	ACCURATE			For complex z, cosh z = -i · sinh(z + iπ/2).
+unit42	RH.Counting.A.sinh_add_half	ACCURATE			For complex z, sinh(z + iπ/2) = i · cosh z.
+unit42	RH.Counting.A.cosh_add_half	ACCURATE			For complex z, cosh(z + iπ/2) = i · sinh z.
+unit42	RH.Counting.A.two_half_flips	ACCURATE			Shifting z by iπ/2 twice turns cosh z into -cosh z.
+unit42	RH.Counting.B.continuous_phaseIntegrand	MISSING	no docstring	The map `s ↦ (1/2) * Re (digamma (1/4 + s/2 * I))` is continuous.	The integrand defining the continuous Riemann-Siegel phase is continuous.
+unit42	RH.Counting.B.phase_hasDerivAt	MISSING	no docstring	`phase` has derivative `(1/2) * Re (digamma (1/4 + t/2 * I))` at `t`.	The phase function has the half real part of the digamma line as its derivative.
+unit42	RH.Counting.B.theta_hasDerivAt	MISSING	no docstring	`theta` has derivative `archKernel t / 2` at `t`.	The Riemann-Siegel theta function has derivative half the archimedean kernel.
+unit42	RH.Counting.B.archKernel_eq_two_thetaDeriv	ACCURATE			The archimedean kernel k(τ) equals twice the derivative of the continuous Riemann-Siegel phase θ at τ.
+unit42	RH.Counting.B.theta_zero	MISSING	no docstring	`theta 0 = 0`.	The theta function vanishes at 0.
+unit42	RH.Counting.B.differentiable_theta	MISSING	no docstring	`theta` is differentiable on the reals.	The theta function is differentiable.
+unit42	RH.Counting.B.modExp_hasDerivAt	MISSING	no docstring	`modExp` has derivative `(1/2) * Im (digamma (1/4 + t/2 * I))` at `t`.	The modulus-exponent function has the half imaginary part of the digamma line as its derivative.
+unit42	RH.Counting.B.gamma_hasDerivAt	MISSING	no docstring	The map `t ↦ Γ(1/4 + t/2 * I)` has derivative `digamma(·) * Γ(·) * (I/2)` at `t`.	The Gamma function along the line Re = 1/4 has the expected derivative in t.
+unit42	RH.Counting.B.polarProduct_hasDerivAt	ACCURATE			The product Γ(1/4 + it/2) · exp(-iΦ(t)) · exp(C(t)), with Φ = phase and C = modExp, has derivative 0 at every t.
+unit42	RH.Counting.B.phase_zero	MISSING	no docstring	`phase 0 = 0`.	The phase vanishes at 0.
+unit42	RH.Counting.B.modExp_zero	MISSING	no docstring	`modExp 0 = 0`.	The modulus exponent vanishes at 0.
+unit42	RH.Counting.B.gamma_eq_polar	ACCURATE			Γ(1/4 + it/2) equals its norm times exp(i(θ(t) + (t/2) log π)), with θ the continuous phase.
+unit42	RH.Counting.B.phaseIntegrand_even	MISSING	no docstring	The phase integrand `(1/2) * Re (digamma (1/4 + s/2 * I))` is even in `s`.	The phase integrand is an even function.
+unit42	RH.Counting.B.phase_odd	MISSING	no docstring	`phase (-t) = - phase t`.	The phase function is odd.
+unit42	RH.Counting.B.theta_odd	MISSING	no docstring	`theta (-t) = - theta t`.	The theta function is odd.
+unit42	RH.Counting.B.theta_eq_rsTheta_add_int	STALE	refers to "the Kerr unit" and to `Complex.arg Γ`, and describes jump behaviour not in the statement	For every `t`, there is an integer `k` with `theta t = RH.Thesis.Kerr.rsTheta t + 2π k`.	The continuous phase theta differs from the principal-branch Riemann-Siegel theta by an integer multiple of 2π.
+unit42	RH.Counting.B.weilKernel_eq_two_thetaDeriv	STALE	"Door 2's Weil kernel" refers to a plan label	`weilKernel x τ = 2 * (deriv theta τ - primeSym x τ)`.	The Weil kernel equals twice the difference between the derivative of theta and the prime sum.
+unit42	RH.Counting.B.weilForm_thermal	STALE	"Door 2's `weilForm_fourier`, restated" cites a plan label and a copy that is not a node; "thermal floor" is project jargon	For a window g of level x with zero pole moment, `weilForm x g = (2/π) ∫_{(0,∞)} ĝ(τ)^2 (deriv theta τ - primeSym x τ) dτ`.	The Weil form equals (2/π) times the integral of the squared cosine transform against θ'(τ) minus the prime sum.
+unit42	RH.Counting.B.integrableOn_sq_thetaDeriv	MISSING	no docstring	For a window `g`, `ĝ(τ)^2 * deriv theta τ` is integrable on `(0, ∞)`.	The squared cosine transform times θ' is integrable on the positive half-line.
+unit42	RH.Counting.B.weilForm_floor_sub_flips	ACCURATE			For a window g of level x with zero pole moment, W_x(g) = floorTerm g - flipTerm x g.
+unit42	RH.Counting.B.rh_iff_floor_ge_flips	ACCURATE			The Riemann hypothesis holds iff flipTerm x g ≤ floorTerm g for every x > 1 and every window g of level x with zero pole moment.
+unit42	RH.Counting.C.completedRiemannZeta_critical_conj	ACCURATE			For real t, the completed zeta value at 1/2 + it equals its own complex conjugate, hence is real.
+unit42	RH.Counting.C.completedRiemannZeta_critical_im	MISSING	no docstring	For real `t`, `(completedRiemannZeta (1/2 + t I)).im = 0`.	The completed zeta function is real on the critical line.
+unit42	RH.Counting.C.Zr_eq	MISSING	no docstring	`completedRiemannZeta (1/2 + t I) = (Zr t : ℂ)`.	On the critical line the completed zeta equals its real value Zr t.
+unit42	RH.Counting.C.Zr_even	ACCURATE			Zr(-t) = Zr(t).
+unit42	RH.Counting.C.zeta_critical_zero_iff	ACCURATE			For real t, ζ(1/2 + it) = 0 iff Zr t = 0.
+unit42	RH.Counting.C.gammaAmp_pos	MISSING	no docstring	`0 < gammaAmp t`.	The Gamma amplitude is positive.
+unit42	RH.Counting.C.gammaℝ_critical	ACCURATE			Γℝ(1/2 + it) equals the amplitude A(t) times exp(iθ(t)).
+unit42	RH.Counting.C.Zr_eq_amp_mul	ACCURATE			The real value Zr t, as a complex number, equals A(t) · exp(iθ(t)) · ζ(1/2 + it).
+unit42	RH.Counting.C.hardy_real	ACCURATE			exp(iθ(t)) · ζ(1/2 + it) equals the real number hardyZ t.
+unit42	RH.Counting.C.zeta_critical_polar	ACCURATE			ζ(1/2 + it) = exp(-iθ(t)) · hardyZ t.
+unit42	RH.Counting.C.Zr_eq_amp_mul_hardyZ	ACCURATE			Zr t = gammaAmp t · hardyZ t.
+unit42	RH.Counting.C.zeta_critical_zero_iff_hardyZ	ACCURATE			For real t, ζ(1/2 + it) = 0 iff hardyZ t = 0.
+unit42	RH.Counting.D.zerosUpTo_finite	MISSING	no docstring	`zerosUpTo T` is finite.	There are finitely many nontrivial zeros with imaginary part in (0, T].
+unit42	RH.Counting.D.onLineUpTo_subset	MISSING	no docstring	`onLineUpTo T ⊆ zerosUpTo T`.	The zeros on the critical line up to height T are among all zeros up to height T.
+unit42	RH.Counting.D.N₀_le_N	MISSING	no docstring	`N₀ T ≤ N T`.	The number of on-line zeros up to T is at most the total number of zeros up to T.
+unit42	RH.Counting.D.rh_iff_strip	ACCURATE			The Riemann hypothesis holds iff every nontrivial zero ρ has real part 1/2.
+unit42	RH.Counting.D.rh_iff_count	ACCURATE			The Riemann hypothesis holds iff N₀ T = N T for every T > 0.
+unit42	RH.Counting.D.reflect_mem_zerosUpTo	MISSING	no docstring	If `ρ ∈ zerosUpTo T` then `reflect ρ ∈ zerosUpTo T`.	The reflection of a zero in the upper half-plane up to height T is again such a zero.
+unit42	RH.Counting.D.even_off_line	ACCURATE			For every T, N T - N₀ T is even.
+unit42	RH.Flips.bilin_symm	MISSING	no docstring	If `Aᵀ = A` then `w ⬝ᵥ (A *ᵥ u) = u ⬝ᵥ (A *ᵥ w)`.	A symmetric matrix gives a symmetric bilinear form.
+unit42	RH.Flips.quad_expand	MISSING	no docstring	`(w + s•u) ⬝ᵥ A(w + s•u) = w⬝Aw + s(w⬝Au) + s(u⬝Aw) + s²(u⬝Au)`.	The quadratic form of w + s u expands into the four expected terms.
+unit42	RH.Flips.radical_of_psdOn	ACCURATE			If A is symmetric and positive semidefinite on c^⊥, and w ⊥ c has w·Aw = 0, then u·Aw = 0 for every u ⊥ c.
+unit42	RH.Flips.pdOn_of_psdOn_nondegOn	ACCURATE			A symmetric matrix that is positive semidefinite and non-degenerate on c^⊥ is positive definite on c^⊥.
+unit42	RH.Flips.nondegOn_of_pdOn	ACCURATE			A matrix that is positive definite on c^⊥ is non-degenerate on c^⊥.
+unit42	RH.Flips.psdOn_of_pdOn	MISSING	no docstring	`PDOn A c` implies `PSDOn A c`.	Positive definite on c^⊥ implies positive semidefinite on c^⊥.
+unit42	RH.Flips.dot_self_pos	MISSING	no docstring	If `c ≠ 0` then `0 < c ⬝ᵥ c`.	The dot product of a nonzero vector with itself is positive.
+unit42	RH.Flips.c_dot_proj	MISSING	no docstring	If `c ≠ 0` then `c ⬝ᵥ proj c v = 0`.	The projection of v off c is orthogonal to c.
+unit42	RH.Flips.proj_of_perp	MISSING	no docstring	If `c ⬝ᵥ v = 0` then `proj c v = v`.	Projecting off c fixes vectors already orthogonal to c.
+unit42	RH.Flips.comp_of_perp	MISSING	no docstring	If `c ⬝ᵥ v = 0` then `comp A c v = v ⬝ᵥ (A *ᵥ v)`.	The compressed form agrees with the ordinary quadratic form on c^⊥.
+unit42	RH.Flips.proj_smul	MISSING	no docstring	`proj c (r • v) = r • proj c v`.	The projection off c is homogeneous.
+unit42	RH.Flips.comp_smul	MISSING	no docstring	`comp A c (r • v) = r^2 * comp A c v`.	The compressed form is homogeneous of degree 2.
+unit42	RH.Flips.comp_nonneg	MISSING	no docstring	If `c ≠ 0` and `PSDOn A c` then `0 ≤ comp A c v` for all `v`.	A positive semidefinite form on c^⊥ gives a nonnegative compressed form on the whole space.
+unit42	RH.Flips.comp_pos	MISSING	no docstring	If `c ≠ 0`, `PDOn A c` and `v ≠ 0` then `0 < comp A c v`.	A positive definite form on c^⊥ gives a strictly positive compressed form on nonzero vectors.
+unit42	RH.Flips.comp_eq_zero	MISSING	no docstring	If `c ≠ 0`, `PSDOn A c` and `comp A c v = 0`, then `c ⬝ᵥ v = 0` and `v ⬝ᵥ (A *ᵥ v) = 0`.	The compressed form of a positive semidefinite form vanishes only on isotropic vectors in c^⊥.
+unit42	RH.Flips.sInf_image_eq_of_isMinOn	MISSING	no docstring	If `x ∈ S` is a minimiser of `f` on `S`, then `sInf (f '' S) = f x`.	The infimum of the image equals the value at a minimiser.
+unit42	RH.Flips.comp_continuous	MISSING	no docstring	If `A` and `c` are continuous in a parameter and `c t ≠ 0` throughout, then `(t, v) ↦ comp (A t) (c t) v` is continuous.	The compressed form depends continuously on the parameter and the vector.
+unit42	RH.Flips.exists_threshold	ACCURATE			Along a continuous path of symmetric matrices with nonzero c, if A a is positive definite on (c a)^⊥ and A b is not positive semidefinite on (c b)^⊥, then at some t* in [a,b] the form is positive semidefinite and degenerate on (c t*)^⊥.
+unit42	RH.Flips.pdOn_of_path	ACCURATE			Along a continuous path of symmetric matrices with nonzero c, if the form is positive semidefinite on c^⊥ at the start and non-degenerate all along, it is positive definite on c^⊥ all along.
+unit42	RH.Flips.pdOn_path_iff	ACCURATE			Along such a path, positive definiteness on c^⊥ everywhere is equivalent to positive semidefiniteness at the start plus non-degeneracy everywhere.
+unit42	RH.Flips.psdOn_of_anisotropic	ACCURATE			If no nonzero vector of c^⊥ is isotropic for A and some vector of c^⊥ has positive square, then A is positive semidefinite on c^⊥.
+unit42	RH.Flips.nondegOn_of_det_ne_zero	ACCURATE			If det A ≠ 0, A x₀ = c, and c·x₀ ≠ 0, then A is non-degenerate on c^⊥.
+unit42	RH.Flips.pos_of_ne_zero_path	ACCURATE			A continuous real function on [a,b] that never vanishes and is positive at a is positive throughout [a,b].
+unit42	RH.Flips.realRooted_of_no_collision	ACCURATE			For continuous monic quadratics X² + p t X + q t with nonzero discriminant on [a,b] and nonnegative discriminant at a, a real root exists for every t in [a,b].
+unit42	RH.Flips.dilate_one	MISSING	no docstring	`dilate 1 g = g`.	Dilating by 1 changes nothing.
+unit42	RH.Flips.dilate_dilate_inv	MISSING	no docstring	If `s ≠ 0` then `dilate s (dilate s⁻¹ g) = g`.	Dilating by s undoes dilating by 1/s.
+unit42	RH.Flips.σ_two	MISSING	no docstring	`σ 2 = 1`.	The dilation exponent σ equals 1 at level 2.
+unit42	RH.Flips.σ_pos	MISSING	no docstring	If `1 < t` then `0 < σ t`.	The dilation exponent is positive for t > 1.
+unit42	RH.Flips.log_eq_σ_mul	MISSING	no docstring	`Real.log t = σ t * Real.log 2`.	log t equals σ(t) times log 2.
+unit42	RH.Flips.isWindow_dilate	ACCURATE			Dilating a level-y window by s > 0 gives a level-y' window whenever log y' = s log y.
+unit42	RH.Flips.isWindow_dilFam	MISSING	no docstring	If each `ψ i` is a level-2 window and `1 < t`, then `dilFam ψ t i` is a level-`t` window.	The dilated family consists of level-t windows.
+unit42	RH.Flips.dilFam_two	MISSING	no docstring	`dilFam ψ 2 = ψ`.	The dilated family at level 2 is the original family.
+unit42	RH.Flips.pfMat_iff_psdOn	ACCURATE			PFMat x φ holds iff the Gram matrix of φ at level x is positive semidefinite on the orthogonal complement of the pole vector.
+unit42	RH.Flips.pfMat_two	STALE	"the base of the path" and "sealed `photonFree_le_two`" are narrative and status wording	For a family of level-2 windows, `PFMat 2 ψ` holds.	Every finite family of level-2 windows satisfies photon-free positivity at level 2.
+unit42	RH.Flips.pdOn_of_dilation	STALE	"starting from the sealed base case" is status wording	For a family of level-2 windows with `DilationContinuous ψ b` and `NondegAlong ψ b`, the path Gram matrix is positive definite on the orthogonal complement of the path pole vector for every `t ∈ [2, b]`.	If the dilation path is continuous and non-degenerate, photon-free positive definiteness holds at every support between 2 and b.
+unit42	RH.Flips.pfSpan_of_dilation	STALE	"The same, in the sealed vocabulary" depends on a neighbouring docstring and status wording	For a family of level-2 windows with `2 ≤ b`, `DilationContinuous ψ b` and `NondegAlong ψ b`, `PFSpan b (dilFam ψ b)` holds.	Under continuity and non-degeneracy along the dilation path, the dilated family at level b satisfies photon-free positivity on every span.
+unit42	RH.Flips.index_le_one_of_dilation	STALE	cites "sealed `pfSpan_iff_index_le_one`" (status wording)	Under `DilationContinuous` and `NondegAlong`, if `gram b (dilFam ψ b) *ᵥ x₀ = poleVec (dilFam ψ b)` and `poleVec ⬝ᵥ x₀ < 0`, then for all `u w` some nonzero combination `a•u + c•w` has nonnegative Gram square.	With the photon vector of negative self-pairing, every plane contains a nonzero vector of nonnegative Gram square.
+unit42	RH.Flips.dilFam_undilate	MISSING	no docstring	If `1 < b` then `dilFam (undilate b φ) b = φ`.	Undilating and then dilating by b recovers the family.
+unit42	RH.Flips.isWindow_undilate	MISSING	no docstring	If each `φ i` is a level-`b` window and `1 < b`, then each `undilate b φ i` is a level-2 window.	Undilating a family of level-b windows gives level-2 windows.
+unit42	RH.Flips.pfMat_of_nondeg_dilation	STALE	labelled "widen_core for one family" and cites sealed `gram_succ`	For `n ≥ 1` and a family `φ` of level-`(n+1)` windows whose undilated dilation path is continuous and non-degenerate up to `n+1`, `PFMat n φ` holds.	If the dilation path from level 2 to a level-(n+1) family is continuous and non-degenerate, the family is photon-free positive at level n.
+unit42	RH.Flips.widenCore_of_dilation_galerkin	STALE	says "sealed Galerkin closure" (status wording)	For `n ≥ 1` and level-2 windows `ψ k`, if every finite truncation has continuous non-degenerate dilation path up to `n+1` and the dilated combinations are dense in the stated sense, then `WidenCore n` holds.	Non-degeneracy along dilation paths of every truncation of a level-2 family, plus density of the dilated combinations in the Weil form, gives the widening statement at level n.
+unit42	RH.Flips.exists_degenerate_of_not_pfMat	STALE	points at `paths/FirstFailure.lean` (a file reference)	For `n ≥ 1`, a family `φ` of level-`(n+1)` windows with continuous undilated path and nonzero pole vector along it, and `¬ PFMat n φ`, there is `t ∈ [2, n+1]` where the path Gram form is positive semidefinite and degenerate on the orthogonal complement of the pole vector.	If photon-free positivity fails at the end of a continuous dilation path, somewhere earlier the form is positive semidefinite but degenerate.
+unit42	RH.Flips.nondegAlong_of_det	FALSE	states a numerical receipt claim "R = -1/2 to 7 digits" that is not part of the Lean statement	If for each `t ∈ [2,b]` the path Gram matrix has nonzero determinant and some `x₀` solves `pathGram ψ t *ᵥ x₀ = pathPole ψ t` with `pathPole ψ t ⬝ᵥ x₀ ≠ 0`, then `NondegAlong ψ b`.	Invertible Gram matrices and a non-isotropic photon vector along the path give non-degeneracy along the path.
+unit42	RH.Paths.Casimir.rh_iff_casimir_floor	MISSING	no docstring	`RiemannHypothesis` holds iff every nontrivial zero `s ≠ 1` of `riemannZeta` has `(casimir s).im = 0` and `1/4 ≤ (casimir s).re`.	The Riemann hypothesis is equivalent to every nontrivial zero having a real Casimir value s(1-s) at least 1/4.
+unit42	RH.Paths.Casimir.casimir_floor_41	ACCURATE			If v is a nonzero mass-orthogonal eigenvector of the level-41 Brandt matrix with eigenvalue lam, and s satisfies 2(2^{-s})² - lam·2^{-s} + 1 = 0, then casimir s is real and at least 1/4.
+unit42	RH.Paths.FirstFailure.rh_of_allLevels	STALE	cites "the sealed widening theorem" (status wording)	If `PFLevel n` holds for every integer `n ≥ 2`, then `RiemannHypothesis` holds.	Photon-free positivity at every integer level n ≥ 2 implies the Riemann hypothesis.
+unit42	RH.Paths.FirstFailure.first_failure	STALE	cites "the sealed base case" (status wording)	If `RiemannHypothesis` fails, there is `n ≥ 2` with `PFLevel m` for all integers `2 ≤ m ≤ n` and a level-`(n+1)` window `g` with zero pole moment and `weilForm n g < 0`.	If RH fails, there is a first integer level n at which positivity holds up to n but some level-(n+1) pole-free window has negative Weil form at level n.
+unit42	RH.Paths.Shedding.casimir_mul_completed	ACCURATE			For s ≠ 0, 1, casimir s · Λ(s) = casimir s · Λ₀(s) - 1.
+unit42	RH.Paths.Shedding.xi_eq_neg_half_casimir	ACCURATE			For Re s > 0, s(s-1)/2 · Λ(s) = -(1/2) · casimir s · Γℝ(s) · ζ(s).
+unit42	RH.Paths.Shedding.zeta_eq_zero_iff_shed	ACCURATE			For Re s > 0 and s ≠ 1, ζ(s) = 0 if and only if casimir s · Λ₀(s) = 1.
+unit42	RH.Paths.Shedding.leaf_iff_shed	ACCURATE			ζ has no zero with Re s > 1/2 and s ≠ 1 if and only if casimir s · Λ₀(s) ≠ 1 for all such s.
+unit42	RH.Paths.WeightDynamic.LSeries_pow_eq_riemannZeta_sub	ACCURATE			For Re s > j + 1, the L-series of n ↦ n^j at s equals ζ(s - j).
+unit42	RH.Paths.WeightDynamic.eisenstein_L	STALE	mentions "the sealed `sigma_localization`" (status wording)	For `j ≥ 1` and `Re s > j + 1`, `LSeries (σ_j) s = ζ(s) * ζ(s - j)`.	For Re s > j+1, the L-series of the divisor-power sum σ_j equals ζ(s) times ζ(s-j).
+unit42	RH.Paths.WeightDynamic.eisenstein_zero_pair	ACCURATE			If ζ(ρ) = 0, then ζ(ρ)ζ(ρ-j) = 0 and ζ(ρ+j)ζ(ρ+j-j) = 0.
+unit42	RH.Paths.WeightDynamic.eisenstein_offset	ACCURATE			If Re ρ = 1/2, then ρ and ρ + j lie at real distance -j/2 and +j/2 from (j+1)/2.
+unit42	RH.Paths.WeightDynamic.eisenstein_offset_zero_iff	ACCURATE			j/2 = 0 if and only if j = 0.
+unit42	RH.RiemannRochAttack.isWindow_neg	MISSING	no docstring	If `g` is a level-`x` window then so is `fun w => -g w`.	The negative of a window is a window.
+unit42	RH.RiemannRochAttack.poleMoment_neg	MISSING	no docstring	`poleMoment (fun w => -g w) = -poleMoment g`.	Negating a function negates its pole moment.
+unit42	RH.RiemannRochAttack.physical_of_weilRR	MISSING	no docstring	A `WeilRR x` structure implies `0 ≤ weilForm x g` for every level-`x` window `g` with zero pole moment.	A Riemann-Roch effectivity at level x forces photon-free positivity at level x.
+unit42	RH.RiemannRochAttack.rh_of_weilRR	MISSING	no docstring	If `WeilRR x` is available for every `x > 1`, then `RiemannHypothesis` holds.	Riemann-Roch effectivities at all levels x > 1 imply the Riemann hypothesis.
+unit42	RH.RiemannRochAttack.weilForm_nonneg_of_rh	STALE	cites "sealed" theorem names (status wording)	If `RiemannHypothesis` holds, `x > 1` and `g` is a level-`x` window, then `0 ≤ weilForm x g`.	Under the Riemann hypothesis the Weil form is nonnegative on every window of level x > 1.
+unit42	RH.RiemannRochAttack.rr_vacuous_of_rh	ACCURATE			Under RH, for x > 1 and a window g of level x, the condition 0 < -(weilForm x g) never holds.
+unit42	RH.RiemannRochAttack.rr_bot_iff	ACCURATE			With the empty effective class, the Riemann-Roch condition at x is equivalent to nonnegativity of the Weil form on all level-x windows.
+unit42	RH.RiemannRochAttack.rr_any_eff_iff_rh	ACCURATE			For any family of classes E x with E x g implying positive pole moment, the Riemann-Roch condition at all x > 1 is equivalent to the Riemann hypothesis.
+unit42	RH.RiemannRochAttack.exists_weilRR_iff_rh	ACCURATE			A WeilRR structure exists at every x > 1 if and only if the Riemann hypothesis holds.
+unit42	RH.RiemannRochAttack.photonFreePart_eq	MISSING	no docstring	`photonFreePart x g = (1/π) ∫_{(0,∞)} ĝ^2 * archKernel - 2 * primeComb x g`.	The photon-free part of the Weil form is the arch integral minus twice the prime comb.
+unit42	RH.RiemannRochAttack.physical_of_weilRRQ	MISSING	no docstring	A `WeilRRQ x` structure implies `0 ≤ weilForm x g` for every level-`x` window `g` with zero pole moment.	The repaired Riemann-Roch effectivity at level x forces photon-free positivity at level x.
+unit42	RH.RiemannRochAttack.rh_of_weilRRQ	MISSING	no docstring	If `WeilRRQ x` is available for every `x > 1`, then `RiemannHypothesis` holds.	Repaired Riemann-Roch effectivities at all levels x > 1 imply the Riemann hypothesis.
+unit42	RH.RiemannRochAttack.posCone_subset_eff	ACCURATE			For any WeilRRQ structure at level x, every level-x window g with photon-free part negative and positive pole moment is effective.
+unit42	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	ACCURATE			A WeilRRQ structure exists at level x if and only if photon-free positivity holds at level x.
+unit42	RH.RiemannRochAttack.weilRRQ_iff_rh	MISSING	no docstring	`(∀ x > 1, Nonempty (WeilRRQ x)) ↔ RiemannHypothesis`.	WeilRRQ structures exist at every level x > 1 exactly when the Riemann hypothesis holds.
+unit42	RH.RiemannRochAttack.euler_effectivity	STALE	names OpenAI's argument (another project's label)	If `χ = h0 - h1 + h2`, `0 ≤ h1` and `0 < χ`, then `0 < h0 + h2`.	If the Euler characteristic is positive and h¹ is nonnegative, then h⁰ + h² is positive.
+unit42	RH.RiemannRochAttack.eventually_h0_pos	STALE	names OpenAI's `positive_square_eventually_effective` and a file path of another project	Integer sequences with `2(h0 n - h1 n + h2 n) = n(n-1)q + 2nl + 2c`, `q > 0`, `h1 n ≥ 0` and `h2 n ≤ B + C n` satisfy `h0 n > 0` for all large `n`.	A quadratically growing Euler characteristic with nonnegative h¹ and linearly bounded h² forces h⁰ to be positive eventually.
+unit42	RH.RiemannRochAttack.serre_duality_window	ACCURATE			For an even function g, ∫ g(w) e^{w/2} dw equals the pole moment poleMoment g.
+unit42	RH.RiemannRochAttack.h2W_eq_h0W	MISSING	no docstring	If `g` is even then `h2W g = h0W g`.	For even windows the two squared pole pairings agree.
+unit42	RH.RiemannRochAttack.chiW_eq	ACCURATE			For a window g of level x, chiW x g = h0W g - h1W x g + h2W g.
+unit42	RH.RiemannRochAttack.cosTransform_smul	MISSING	no docstring	`cosTransform (c * g ·) τ = c * cosTransform g τ`.	The cosine transform is homogeneous.
+unit42	RH.RiemannRochAttack.autocorr_smul	MISSING	no docstring	`autocorr (c * g ·) t = c^2 * autocorr g t`.	The autocorrelation is quadratic under scaling.
+unit42	RH.RiemannRochAttack.weilForm_smul	MISSING	no docstring	`weilForm x (c * g ·) = c^2 * weilForm x g`.	The Weil form is quadratic under scaling.
+unit42	RH.RiemannRochAttack.chiW_smul	ACCURATE			chiW x (c·g) = c² · chiW x g.
+unit42	RH.RiemannRochAttack.h1_nonneg_iff_rh	STALE	cites "sealed" theorem names (status wording) and calls h¹ ≥ 0 "the non-formal input"	`h1W x g ≥ 0` for all `x > 1` and all level-`x` windows `g` holds if and only if the Riemann hypothesis holds.	Nonnegativity of h¹ on all windows at all levels x > 1 is equivalent to the Riemann hypothesis.
+unit42	RH.RiemannRochAttack.window_hasCompactSupport_mul	MISSING	no docstring	If `g` is a level-`x` window and `f` is any function, `fun w => g w * f w` has compact support.	A window times any function has compact support.
+unit42	RH.RiemannRochAttack.eff_pole_nonneg	ACCURATE			A level-x window that is nonnegative and not identically zero has positive pole moment.
+unit42	RH.RiemannRochAttack.poleMoment_autocorr	ACCURATE			For continuous h vanishing outside a bounded set, the pole moment of its autocorrelation is (∫ h e^{t/2})(∫ h e^{-t/2}).
+unit42	RH.RiemannRochAttack.poleMoment_autocorr_even	ACCURATE			For even continuous compactly supported h, the pole moment of its autocorrelation is (∫ h e^{-t/2})².
+unit42	RH.RiemannRochAttack.eff_pole_auto	ACCURATE			An even autocorrelation with nonzero pole pairing has positive pole moment.
+unit42	RH.RiemannRochAttack.not_rr_of_witness	FALSE	claims witnesses exist whenever the positive cone is nonempty and says the openness argument is "not formalised here", and cites `RR_NOTES.md`; the Lean statement only takes the witness as a hypothesis	If a level-`x` window `g` has `photonFreePart x g < 0`, `0 < poleMoment g` and `¬ E g`, then no `WeilRRQ x` has `Eff = E`.	A window in the positive cone that is not in the class E shows E cannot be the effective class of any WeilRRQ at level x.
+unit42	RH.RiemannRochAttack.not_rr_nonneg_of_witness	MISSING	no docstring	If a level-`x` window `g` has `photonFreePart x g < 0`, `0 < poleMoment g` and takes a negative value somewhere, then no `WeilRRQ x` has `Eff = EffNonneg`.	A positive-cone window that takes a negative value rules out nonnegative windows as the effective class.
+unit42	RH.RiemannRochAttack.photon_mem_posCone	FALSE	states exact values `Q = R` and `M₀ = -R` and cites "receipted span", "sealed" and "vendored" names; the Lean statement gives only the signs	For a Gram solution `x₀` with `gram x φ *ᵥ x₀ = poleVec φ` and `poleVec φ ⬝ᵥ x₀ < 0`, the window `-combo φ x₀` is a level-`x` window with negative photon-free part and positive pole moment.	The negated combination along the photon vector is a window in the positive cone.
+unit42	RH.RiemannRochAttack.photon_eff	ACCURATE			With a Gram solution x₀ of negative photon self-pairing, the negated combination is effective for every WeilRRQ structure at level x.
+unit42	RH.RiemannRochAttack.not_rr_nonneg_of_photon_signChange	STALE	"receipted photon window" is status wording and "So" depends on the neighbouring docstring	With a Gram solution `x₀` of negative photon self-pairing such that `combo φ x₀` is positive somewhere, no `WeilRRQ x` has `Eff = EffNonneg`.	If the photon combination takes a positive value somewhere, nonnegative windows cannot be the effective class at level x.
+unit42	RH.RiemannRochAttack.psi_nonneg	MISSING	no docstring	`0 ≤ psi t`.	The theta-series tail psi is nonnegative.
+unit42	RH.RiemannRochAttack.one_le_thetaR	MISSING	no docstring	`1 ≤ thetaR t`.	The theta function is at least 1.
+unit42	RH.RiemannRochAttack.thetaR_pos	MISSING	no docstring	`0 < thetaR t`.	The theta function is positive.
+unit42	RH.RiemannRochAttack.thetaR_S	STALE	cites "sealed `psi_S_transform`" (status wording)	For `t > 0`, `thetaR (1/t) = √t * thetaR t`.	The Jacobi theta function satisfies its inversion formula.
+unit42	RH.RiemannRochAttack.arakelov_rr	ACCURATE			h0Ar d - h0Ar (-d) = d for every real d.
+unit42	RH.RiemannRochAttack.h0Ar_nonneg	ACCURATE			h0Ar d is nonnegative.
+unit42	RH.RiemannRochAttack.deg_le_h0Ar	ACCURATE			d ≤ h0Ar d for every real d.
+unit42	RH.Span.sqrtW167_pos	MISSING	no docstring	`0 < sqrtW167 i` for every `i : Fin 15`.	The square roots of the Eichler weights at level 167 are positive.
+unit42	RH.Span.sqrtW167_sq	MISSING	no docstring	`sqrtW167 i * sqrtW167 i = (eichlerWeights i : ℝ)`.	sqrtW167 i is a square root of the i-th Eichler weight.
+unit42	RH.Span.S2_167_apply	MISSING	no docstring	`S2_167 i j = (sqrtW167 i)⁻¹ * B167R i j * sqrtW167 j`.	S2_167 is the Brandt matrix B167R conjugated by the diagonal matrix of square-root weights.
+unit42	RH.Span.B167R_eichler_entry	ACCURATE			Entrywise, B_ij · w_j = w_i · B_ji for the real Brandt matrix B167R and the Eichler weights w.
+unit42	RH.Span.S2_167_isHermitian	STALE	cites "thesis `S2_167_isHermitian`" (another file's label)	`S2_167` is Hermitian.	The symmetrised Brandt matrix S2_167 is Hermitian.
+unit42	RH.Span.scaffold_Tm167	STALE	calls it a "thesis axiom ... proved" with history; the statement is only an existence claim	There is a family `Tm` of Hermitian `15 × 15` real matrices with `Tm 2 = S2_167`.	A family of Hermitian 15 by 15 real matrices exists whose member at index 2 is S2_167.
+unit42	RH.Span.free_scale_match_iff	FALSE	lists "instances" by names that are not in this repository (`GoldenPrimeWaveDirichletMatch`, `primePowerWaveEnergy`, `SharpGap`, `TowerLimitIdentity`, ...) and concludes they are equivalent to RH and "Hecke data play no role", which the Lean statement does not say	For quadratic forms `Q k` on real vector spaces that are nonnegative, homogeneous of degree 2 and not identically zero, and real numbers `r k → R`, there is a choice of vectors with `Q k (v k) - r k → 0` if and only if `0 ≤ R`.	With free scaling, matching a nonnegative quadratic form to a convergent target sequence is possible exactly when the limit is nonnegative.
+unit42	RH.Span.free_representation_iff	FALSE	lists instances by theorem names and concludes the "doors are Weil positivity (RH) rewritten" and "the golden constant adds nothing", which the Lean statement does not say	For `0 ≤ c ≤ 1` and `W : X → ℝ`, there exist `A : X → ℝ` and `K : ℝ → ℝ` with `‖K v‖ ≤ c‖v‖` and `W x = ‖A x‖^2 - ‖K (A x)‖^2` for all `x` if and only if `W x ≥ 0` for all `x`.	A real function is a difference of a square and a smaller contracted square exactly when it is nonnegative.
+unit42	RH.Span.three_sub_two_sqrt_two_gt	ACCURATE			1/6 < 3 - 2√2.
+unit42	RH.Span.tolerant_gap	FALSE	asserts consequences about `TolerantBrandtWindowTransfer`, a Pólya gap above 1/8, a measured ratio 0.125 and "receipt 369", none of which is in the Lean statement; cites thesis `sharp_eichlerNormSq_le_two_laplacian` (not in this repository)	For reals with `(3 - 2√2) N ≤ L`, `(3/4) V ≤ N` and `L ≤ E`, we have `(3/4)(3 - 2√2) V ≤ E`, and also `1/8 < (3/4)(3 - 2√2)`.	Three elementary inequalities chain to a lower bound on E in terms of V with constant (3/4)(3 - 2√2), which exceeds 1/8.
+unit42	RH.Span.not_tolerant_of_window	STALE	"in the form used by the audit" and "tolerant fields" are project wording not defined by the statement	If `E < (3/4)(3 - 2√2) V`, then `(3 - 2√2) N ≤ L`, `(3/4) V ≤ N` and `L ≤ E` cannot all hold.	If E is below (3/4)(3 - 2√2) times V, the three inequalities relating N, L, V, E are inconsistent.
+unit42	RH.Paths.SpecZ.Examples.SpecGraph.nonneg	ACCURATE			A SpecGraph object for (Q, c) makes the form v·Qv nonnegative for all v orthogonal to c.
+unit42	RH.Paths.SpecZ.Examples.SpecGraph.isEmpty_of_neg	ACCURATE			If some v orthogonal to c has v·Qv < 0, then there is no SpecGraph object for (Q, c).
+unit42	RH.Paths.SpecZ.Examples.N167R_eq	MISSING	no docstring	`N167R = N167.map (Rat.cast : ℚ → ℝ)`.	The real matrix N167R is the rational matrix N167 cast to the reals.
+unit42	RH.Paths.SpecZ.Examples.norm_sq_U167	MISSING	no docstring	`‖U167 v‖^2 = ∑ i, (S167 *ᵥ v) i ^ 2`.	The squared norm of U167 v is the sum of squares of the entries of S167 v.
+unit42	RH.Paths.SpecZ.Examples.N167R_form	STALE	calls the certificate "the sealed `L D Lᵀ` certificate"	`v ⬝ᵥ (N167R *ᵥ v) = ‖U167 v‖^2` for every `v`.	The quadratic form of N167R is the squared norm of U167 v for every vector v.
+unit42	RH.Paths.SpecZ.Examples.Q167_form_eq	ACCURATE			For v orthogonal to the mass vector m167, v·Q167 v = v·N167R v.
+unit42	RH.Paths.SpecZ.Examples.ramanujan167_form_nonneg	ACCURATE			For v orthogonal to the mass vector, v·Q167 v ≥ 0.
+unit42	RH.Paths.SpecZ.Examples.ramanujan167_via_spec	STALE	calls the bound "sealed"	For a nonzero `v` orthogonal to `m167` with `B167 *ᵥ v = lam • v`, `lam^2 ≤ 8`.	Every eigenvalue of B167 on a nonzero mass-orthogonal eigenvector satisfies λ² ≤ 8.
+unit42	RH.Paths.SpecZ.Examples.SpecGraph.isEmpty_of_int_neg	ACCURATE			If an integer vector v orthogonal to an integer vector cz has v·Av < 0 for an integer matrix A, there is no SpecGraph object for the real casts of (A, cz).
+unit42	RH.Paths.SpecZ.Examples.twoK4_photonFree	MISSING	no docstring	`(fun _ => 1) ⬝ᵥ v_twoK4 = 0`.	The test vector v_twoK4 is orthogonal to the all-ones vector.
+unit42	RH.Paths.SpecZ.Examples.twoK4_eigen	MISSING	no docstring	`twoK4 *ᵥ v_twoK4 = 3 • v_twoK4`.	v_twoK4 is an eigenvector of the two-K4 adjacency matrix with eigenvalue 3.
+unit42	RH.Paths.SpecZ.Examples.twoK4_neg	ACCURATE			v_twoK4 · Q_twoK4 v_twoK4 = -8.
+unit42	RH.Paths.SpecZ.Examples.no_specGraph_twoK4	STALE	labelled "Example 3a (FAIL)" (plan numbering)	No `SpecGraph` object exists for `(Q_twoK4, all-ones)` over the reals.	The two-copies-of-K4 form is negative on a vector orthogonal to the all-ones vector, so no SpecGraph object exists.
+unit42	RH.Paths.SpecZ.Examples.gold2_photonFree	MISSING	no docstring	`mass167 ⬝ᵥ gold2 = 0`.	The golden test vector gold2 is orthogonal to the mass vector.
+unit42	RH.Paths.SpecZ.Examples.gold2_neg	ACCURATE			gold2 · Q_167_bad gold2 = -12.
+unit42	RH.Paths.SpecZ.Examples.no_specGraph_167_bound1	STALE	labelled "Example 3b (FAIL)" and refers to `specGraph167`, which is not a node	No `SpecGraph` object exists for `(Q_167_bad, mass167)`, the level-167 form with the bound 8 replaced by 1.	With the bound 8 replaced by 1, the level-167 form is negative on gold2, so no SpecGraph object exists.
+unit42	RH.Paths.SpecZ.Examples.gns_basic	MISSING	no docstring	For a symmetric positive semidefinite bilinear form `B` on a real vector space `W`, there are an inner product space `H` and a linear map `U : W → H` with `‖U w‖^2 = B w w`.	A positive semidefinite symmetric bilinear form is a squared norm after a linear map into some inner product space.
+unit42	RH.Paths.SpecZ.Examples.gns_extend	MISSING	no docstring	For a submodule `P` of `V` and a symmetric positive semidefinite bilinear form `B` on `P`, there are an inner product space `H` and a linear map `U : V → H` on all of `V` with `‖U v‖^2 = B v v` for `v ∈ P`.	The squared-norm representation of a positive semidefinite form on a subspace extends to a linear map defined on the whole space.
+unit42	RH.Paths.SpecZ.Examples.specGraph_iff	ACCURATE			A SpecGraph object for (Q, c) exists if and only if v·Qv ≥ 0 for every v orthogonal to c.
+unit42	RH.Paths.SpecZ.Examples.Q_oneK4_eq	MISSING	no docstring	`Q_oneK4` is the integer matrix with 5 on the diagonal and -2 elsewhere.	The one-copy-of-K4 form is the explicit 4 by 4 matrix with diagonal 5 and off-diagonal -2.
+unit42	RH.Paths.SpecZ.Examples.specGraph_oneK4	STALE	labelled "Example 3c (PASS, control)" (plan numbering)	A `SpecGraph` object exists for `(Q_oneK4, all-ones)` over the reals.	The one-copy-of-K4 form is nonnegative on vectors orthogonal to the all-ones vector, so a SpecGraph object exists.

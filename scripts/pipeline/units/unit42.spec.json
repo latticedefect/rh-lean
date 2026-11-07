@@ -1,0 +1,119 @@
+{
+ "unit": "unit42",
+ "why": "Tom 2026-11-06 ('okay this will take forever though to do are you going to deploy agents to work in parralel'): unit 42 files the proved part of batch B8 (triage dag/triage/B8_doors_misc.md): connes_vansuijlekom/Full, doubling, bet, collab/OriginalMellinRH, counting, flips, paths (Casimir, FirstFailure, Shedding, WeightDynamic), riemannroch, span, specz_examples, and the bridge_port modules (VisibleZeros, KappaRH, Connect, GramPhotonSplit, HalfChain) under their module names bridge_port.<Name>. Cut: only KappaRH's two import lines (lines 17-18); bridge_port.ArgumentPrinciple is skipped (sealed RH.ArgumentPrinciple), so KappaRH imports the sealed Def bundle and Theorems and aliases the names into RH.Bridge.ArgumentPrinciple by export, plus bridge_port.VisibleZeros. Theorems the triage found sealed, in Mathlib or copies get no node. Skipped by the triage: connes_vansuijlekom/Finite, bridge_port/ArgumentPrinciple, door3/B_scratch, Gas_scratch, hzero/HZero, KreinGuptaBleuler, SpecZCohomology, WeilHodge, WeilRiemannRoch, window_doors/PhotonFree. Deferred to the unit for open statements (each has a real code-level sorry): doors/door1/Door1, door2/Door2, door3/Door3, door3/Door3Gas (also needs the Ruelle unit 35 closure), doors/door4/Door4, doors/ghost/Ghost. Namespaces RH.Plans.* none; ConnesVS -> RH.ConnesVS, Doubling -> RH.Doubling. Deferred at staging: bridge_port/KappaRH (its export aliases onto the sealed RH.ArgumentPrinciple names do not elaborate: the sealed statements differ in shape; it needs its argument-principle import rebased by hand).",
+ "tom": "Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Oct31.ConnesVSFull",
+   "file": "plans_2026-10-31/connes_vansuijlekom/Full.lean",
+   "why": "Connes-van Suijlekom: the full file (Finite.lean is a strict subset, skipped)"
+  },
+  {
+   "module": "Plans.Oct31.Doubling",
+   "file": "plans_2026-10-31/doubling/Doubling.lean",
+   "why": "E8 theta and level-one modular forms (the three statements sealed in CascadeBridge stay as helpers)"
+  },
+  {
+   "module": "Plans.Nov01.Bet",
+   "file": "plans_2026-11-01/bet/Bet.lean",
+   "why": "the frequency split, the UV threshold, S1+S2 => PFAt and the refutation of S2 (Door-2 Fourier copies stay as helpers)"
+  },
+  {
+   "module": "Plans.Nov01.BridgeVisibleZeros",
+   "file": "plans_2026-11-01/bridge_port/VisibleZeros.lean",
+   "why": "a level with no negative plane has no visible off-line zero"
+  },
+  {
+   "module": "Plans.Nov01.BridgeConnect",
+   "file": "plans_2026-11-01/bridge_port/Connect.lean",
+   "why": "kappa<=1 => real index<=1 => photon-free span positivity",
+   "source_patches": [
+    {
+     "name": "import_renamed",
+     "why": "unit 42: the bridge_port modules are laid out as Plans.Nov01.Bridge* (Lean's declaration graph records Plans.* only)",
+     "old": "import bridge_port.VisibleZeros\n",
+     "new": "import Plans.Nov01.BridgeVisibleZeros\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov01.BridgeGramPhotonSplit",
+   "file": "plans_2026-11-01/bridge_port/GramPhotonSplit.lean",
+   "why": "exact photon/cusp split of a Gram form"
+  },
+  {
+   "module": "Plans.Nov01.BridgeHalfChain",
+   "file": "plans_2026-11-01/bridge_port/HalfChain.lean",
+   "why": "continuation margin arithmetic and the zero-free-region tool"
+  },
+  {
+   "module": "Plans.Nov01.OriginalMellinRH",
+   "file": "plans_2026-11-01/collab/OriginalMellinRH.lean",
+   "why": "the twisted-bound door (Seth Schultz) and its no-go"
+  },
+  {
+   "module": "Plans.Nov01.Counting",
+   "file": "plans_2026-11-01/counting/Counting.lean",
+   "why": "zero counting, throat correlator, floor-versus-flips (Door-2 verbatim copies stay as helpers)"
+  },
+  {
+   "module": "Plans.Nov01.Flips",
+   "file": "plans_2026-11-01/flips/Flips.lean",
+   "why": "dilation-Galerkin reduction of widen_core"
+  },
+  {
+   "module": "Plans.Nov01.PathsCasimir",
+   "file": "plans_2026-11-01/paths/Casimir.lean",
+   "why": "Casimir floor, rh_iff_casimir_floor"
+  },
+  {
+   "module": "Plans.Nov01.FirstFailure",
+   "file": "plans_2026-11-01/paths/FirstFailure.lean",
+   "why": "rh_of_allLevels and the first-failure form of widen_core"
+  },
+  {
+   "module": "Plans.Nov01.Shedding",
+   "file": "plans_2026-11-01/paths/Shedding.lean",
+   "why": "the shed form of the completed zeta"
+  },
+  {
+   "module": "Plans.Nov01.WeightDynamic",
+   "file": "plans_2026-11-01/paths/WeightDynamic.lean",
+   "why": "L(n^j,s), L(sigma_j,s) and the shifted zero copies"
+  },
+  {
+   "module": "Plans.Nov01.RiemannRoch",
+   "file": "plans_2026-11-01/riemannroch/RiemannRoch.lean",
+   "why": "the Weil Riemann-Roch family and its equivalences with RH"
+  },
+  {
+   "module": "Plans.Nov01.Span",
+   "file": "plans_2026-11-01/span/Span.lean",
+   "why": "scaffold_Tm167 and free_representation_iff"
+  },
+  {
+   "module": "Plans.Nov01.SpecGraphExamples",
+   "file": "plans_2026-11-01/specz_examples/SpecGraphExamples.lean",
+   "why": "SpecGraph sanity examples"
+  }
+ ],
+ "namespace_renames": {
+  "ConnesVS": "RH.ConnesVS",
+  "Doubling": "RH.Doubling"
+ },
+ "bundle_prefix": "Def_RH_DoorsMisc_",
+ "triage": [
+  "dag/triage/B8_doors_misc.tsv"
+ ],
+ "chapter": "c45_unit42_doors",
+ "title": "Unit 42: bridge ports, Casimir, Riemann-Roch and the rest (2026-11-06)",
+ "intro": "From intake/raw plans\\_2026-11-01 bridge\\_port, bet, counting, flips, paths, riemannroch, span, specz\\_examples, collab and plans\\_2026-10-31 connes\\_vansuijlekom, doubling (Tom: ``are you going to deploy agents to work in parallel''). The sorry-free part of batch B8; the doors with open statements follow in a later unit. Triage: dag/triage/B8\\_doors\\_misc.md.",
+ "review": [
+  "dag/triage/docstrings_u42.tsv",
+  "dag/triage/docstrings_u42_bridge.tsv"
+ ],
+ "proofpath": [
+  "dag/triage/proofpath_u42.tsv"
+ ]
+}
