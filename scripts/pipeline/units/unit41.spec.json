@@ -1,0 +1,129 @@
+{
+ "unit": "unit41",
+ "why": "Tom 2026-11-06 (\"okay this will take forever though to do are you going to deploy agents to work in parralel\"): unit 41 files batch B6, triangle groups / Horn / scattering / sheet swap (triage dag/triage/B6_triangle_horn.md; proved as filed, pure trio). Filed: triangle_trace/EllipticLimit (canonical), triangle_family/TriangleFamily, triangle_geometric/Scattering (canonical Part S), horn/Horn, horn_v2/HornWick, the 11-01 scattering/Scattering, companion/Companion (needed by FillM3M7 and WidenPrime), fold_orbits/FoldOrbits, sheet_swap/SheetSwap, ladder_ring/LadderRing, attack_curves/Rankin and Rung, screw/Screw, stepanov_chase/StepanovChase, rh_curves/PointCounts and TriangleGroups. Cut: from the 11-01 Scattering only the two open declarations hypLap_eisensteinE and laxPhillips_modular_exists (lines 1041-1049 and 1213-1223; nothing uses them). The copies inside TriangleFamily (Parts 0 and S), Horn (Part S, used by its Parts 1-7), HornWick (Part A) and SheetSwap (GD) are kept whole: they sit in different namespaces from their originals, so no name clashes, and the triage marks them COPY so they get no node and stay as helpers. Deferred: triangle_geometric/TriangleGeometric (superseded by EllipticLimit and TriangleFamily), scan/check_exact (no theorems), scan/check_feeds (scan harness; only rh_of_eichlerGram_even and hpf_of_hGe are worth a small later unit). Namespaces RH.Plans.X -> RH.X. Theorems the triage found sealed, in Mathlib or copies get no node.",
+ "tom": "Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov02.EllipticLimit",
+   "file": "plans_2026-11-02/triangle_trace/EllipticLimit.lean",
+   "why": "the order-n elliptic term of a triangle group: ellipticKernel_limit (Parts A-C, canonical), its Fourier pair and image-sum forms (Parts D-E)"
+  },
+  {
+   "module": "Plans.Nov03.TriangleFamily",
+   "file": "plans_2026-11-03/triangle_family/TriangleFamily.lean",
+   "why": "the non-hyperbolic kernel of every (p,q,r) triangle group: nh_geometric_limit, Bring/Klein/Bolza closed forms, Part 8 named structures (Parts 0 and S are verbatim copies that stay as unnoded helpers under RH.TriangleFamily)"
+  },
+  {
+   "module": "Plans.Nov03.TriangleGeometricScattering",
+   "file": "plans_2026-11-03/triangle_geometric/Scattering.lean",
+   "why": "canonical Part S: cont_density_split, the Gamma-part and zeta-part of the continuous-spectrum density"
+  },
+  {
+   "module": "Plans.Nov03.Horn",
+   "file": "plans_2026-11-03/horn/Horn.lean",
+   "why": "the Horn route: spectral triple, trace data, pile-up, rh_of_hornLimit (Part S is a copy kept because Parts 1-7 use it)"
+  },
+  {
+   "module": "Plans.Nov03.HornWick",
+   "file": "plans_2026-11-03/horn_v2/HornWick.lean",
+   "why": "the jitterbug / photon-shedding / Brandt-level route: rh_of_shedIsWeil, rh_of_door (kept whole; Part A, a copy of ArchSplit, stays as unnoded helpers)"
+  },
+  {
+   "module": "Plans.Nov01.Scattering",
+   "file": "plans_2026-11-01/scattering/Scattering.lean",
+   "why": "zeta zeros as resonances of the modular surface: phi, rh_iff_resonances_quarter, eisensteinE_constantTerm, Lax-Phillips equivalences (hypLap_eisensteinE and laxPhillips_modular_exists, the two open declarations, are cut)",
+   "spans": [
+    [
+     1,
+     1040
+    ],
+    [
+     1050,
+     1212
+    ],
+    [
+     1224,
+     1226
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Nov03.Companion",
+   "file": "plans_2026-11-03/companion/Companion.lean",
+   "why": "the global companion Frobenius on doubled windows; canonical for the copies in FillM3M7 and WidenPrime"
+  },
+  {
+   "module": "Plans.Nov03.FoldOrbits",
+   "file": "plans_2026-11-03/fold_orbits/FoldOrbits.lean",
+   "why": "the E8 fold on the lines Re = D/4: rh_of_foldStep, rh_of_rungDefinite, foldStep_iff_rh"
+  },
+  {
+   "module": "Plans.Nov03.SheetSwap",
+   "file": "plans_2026-11-03/sheet_swap/SheetSwap.lean",
+   "why": "the golden sheet swap (the GD namespace is a copy of golden_digamma/GoldenDigamma, kept as unnoded helpers)"
+  },
+  {
+   "module": "Plans.Nov03.LadderRing",
+   "file": "plans_2026-11-03/ladder_ring/LadderRing.lean",
+   "why": "the E8 ladder ring: Delta from Theta_E8 and E6"
+  },
+  {
+   "module": "Plans.Nov03.Rankin",
+   "file": "plans_2026-11-03/attack_curves/Rankin.lean",
+   "why": "Rankin closure and weil_rh_of_hodge (RH for curves from a Hodge hypothesis)"
+  },
+  {
+   "module": "Plans.Nov03.Rung",
+   "file": "plans_2026-11-03/attack_curves/Rung.lean",
+   "why": "E8 rung D=8m multiplier sign"
+  },
+  {
+   "module": "Plans.Nov03.Screw",
+   "file": "plans_2026-11-03/screw/Screw.lean",
+   "why": "Suzuki: RH iff Psi >= 0"
+  },
+  {
+   "module": "Plans.Nov03.StepanovChase",
+   "file": "plans_2026-11-03/stepanov_chase/StepanovChase.lean",
+   "why": "the curves-versus-zeta obstruction pieces"
+  },
+  {
+   "module": "Plans.Nov02.PointCounts",
+   "file": "plans_2026-11-02/rh_curves/PointCounts.lean",
+   "why": "finite-field RH for the Klein quartic and Bolza curve (decide +kernel data)"
+  },
+  {
+   "module": "Plans.Nov02.TriangleGroups",
+   "file": "plans_2026-11-02/rh_curves/TriangleGroups.lean",
+   "why": "orders of the finite (2,3,n) quotient groups (kernel data)"
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.RHCurves": "RH.RHCurves",
+  "RH.Plans.Horn": "RH.Horn",
+  "RH.Plans.HornWick": "RH.HornWick",
+  "RH.Plans.SheetSwap": "RH.SheetSwap",
+  "RH.Plans.StepanovChase": "RH.StepanovChase",
+  "RH.Plans.Screw": "RH.Screw",
+  "RH.Plans.Companion": "RH.Companion",
+  "RH.Plans.TriangleFamily": "RH.TriangleFamily",
+  "RH.Plans.TriangleGeometric": "RH.TriangleGeometric"
+ },
+ "bundle_prefix": "Def_RH_Triangle_",
+ "triage": [
+  "dag/triage/B6_triangle_horn.tsv"
+ ],
+ "chapter": "c44_unit41_triangle",
+ "title": "Unit 41: triangle groups, Horn, scattering, sheet swap (2026-11-06)",
+ "intro": "From intake/raw triangle\\_trace, triangle\\_family, triangle\\_geometric, horn, horn\\_v2, scattering, companion, fold\\_orbits, sheet\\_swap, ladder\\_ring, attack\\_curves, screw, stepanov\\_chase and rh\\_curves (Tom: ``okay this will take forever though to do are you going to deploy agents to work in parralel''). Triage: dag/triage/B6\\_triangle\\_horn.md. The Horn and shed routes are named hypotheses on the live leaf, not proofs; the scattering file proves equivalences with RH.",
+ "review": [
+  "dag/triage/docstrings_u41_b1.tsv",
+  "dag/triage/docstrings_u41_b2.tsv",
+  "dag/triage/docstrings_u41_b3.tsv",
+  "dag/triage/docstrings_u41_b4.tsv"
+ ],
+ "proofpath": [
+  "dag/triage/proofpath_u41.tsv"
+ ]
+}

@@ -40,6 +40,8 @@ def triage():
             if len(c) >= 3 and c[0] != 'file': T.setdefault(c[1], []).append(c)
     return T
 DROP = tuple(SPEC.get('drop', ['IN_DAG', 'IN_MATHLIB', 'COPY']))
+# units 38, 41: the spec's text goes into generated headers; a word the forbidden scan reads must not be in it
+assert not re.search(r'\bsorry\b|\baxiom\b|native_decide|\bunsafe\b|#eval', json.dumps(SPEC, ensure_ascii=False)), 'spec text spells a forbidden word: reword it'
 def review():   # spec `review`: the docstring review (Tom: "making sure the docstrings aren't poisoned"), keyed by SOURCE name
     out = {}
     for p in SPEC.get('review', []):
@@ -216,6 +218,9 @@ def closure(cfg):
             if x in R and R[x]['startLine'] <= 0 and x not in vis:
                 vis.add(x); out += [par(y) for y in R[x]['typeDeps'] + R[x]['valueDeps']] + aux(R[x]['typeDeps'] + R[x]['valueDeps'], vis)
         return out
+    KIDS = {}
+    for x in R:
+        if R[x]['startLine'] <= 0 and '.' in x: KIDS.setdefault(x.rsplit('.', 1)[0], []).append(x)
     seen = set()
     for n in cfg['nodes']:
         todo = [par(d) for d in R[n['src']]['typeDeps']]
@@ -223,6 +228,8 @@ def closure(cfg):
             d = todo.pop()
             if not d or d in seen: continue
             seen.add(d); todo += [par(x) for x in R[d]['typeDeps']] + [par(x) for x in R[d]['valueDeps']] + aux(R[d]['typeDeps'] + R[d]['valueDeps'])
+            kids = [x for x in KIDS.get(d, [])]   # unit 41: a structure's constructor and field projections carry its field types (HyperbolicData.term_spec names hypSummand)
+            todo += [par(y) for x in kids for y in R[x]['typeDeps'] + R[x]['valueDeps']] + aux([y for x in kids for y in R[x]['typeDeps'] + R[x]['valueDeps']])
     return [[R[d]['module'], d] for d in sorted(seen, key=lambda d: ([c['module'] for c in cfg['modules']].index(R[d]['module']), R[d]['startLine']))]
 if STEP in ('stage', 'rebundle'):   # unit 38: `rebundle` recomputes the closure from the existing Stage 1/2 runs (no recompile)
     if STEP == 'stage': cfg, dropped = config([]); layout(cfg); compile_all(cfg); stage_all(cfg)

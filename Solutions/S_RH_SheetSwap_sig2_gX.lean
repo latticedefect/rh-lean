@@ -1,0 +1,10 @@
+-- GENERATED from intake/raw/plans_2026-11-03/sheet_swap/SheetSwap.lean@150e2787 :: RH.SheetSwap.sig2_gX
+-- (vendored: the proof is the theorem RH.SheetSwap.sig2_gX_vendored, compiled once in module Vendor.Nov03.SheetSwap).
+-- Generator: scripts/pipeline/vendor.py unit41. Do not edit; regenerate.
+import Vendor.Nov03.SheetSwap
+
+namespace P2MW.S_RH_SheetSwap_sig2_gX
+
+theorem solution : type_of% @RH.SheetSwap.sig2_gX_vendored := @RH.SheetSwap.sig2_gX_vendored
+
+end P2MW.S_RH_SheetSwap_sig2_gX

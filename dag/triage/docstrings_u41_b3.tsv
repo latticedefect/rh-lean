@@ -1,0 +1,168 @@
+unit	node	verdict	problem	corrected	words
+unit41	RH.FoldOrbits.spinAxis_shift	MISSING	no docstring	For every real D, spinAxis D − 1/2 = D/2 − 1.	With spinAxis D = (D−1)/2, subtracting 1/2 from it gives D/2 − 1.
+unit41	RH.FoldOrbits.spinAxis_midpoint	MISSING	no docstring	For every real D, the midpoint of 1/2 and spinAxis D is D/4.	With spinAxis D = (D−1)/2, the average of 1/2 and spinAxis D equals D/4.
+unit41	RH.FoldOrbits.spinAxis_eight	MISSING	no docstring	spinAxis 8 = 7/2.	With spinAxis D = (D−1)/2, spinAxis 8 equals 7/2.
+unit41	RH.FoldOrbits.spinAxis_four	MISSING	no docstring	spinAxis 4 = 3/2.	With spinAxis D = (D−1)/2, spinAxis 4 equals 3/2.
+unit41	RH.FoldOrbits.spinAxis_two	MISSING	no docstring	spinAxis 2 = 1/2.	With spinAxis D = (D−1)/2, spinAxis 2 equals 1/2.
+unit41	RH.FoldOrbits.spinAxis_sixteen	MISSING	no docstring	spinAxis 16 = 15/2.	With spinAxis D = (D−1)/2, spinAxis 16 equals 15/2.
+unit41	RH.FoldOrbits.spinAxis_twentyfour	MISSING	no docstring	spinAxis 24 = 23/2.	With spinAxis D = (D−1)/2, spinAxis 24 equals 23/2.
+unit41	RH.FoldOrbits.rungM_eq_spin	MISSING	no docstring	rungM D w = ζ(w) · ζ(w − (spinAxis D − 1/2)) for every real D and complex w.	The rung function ζ(w)ζ(w − D/2 + 1) can be written as ζ(w) times ζ(w) shifted by spinAxis D − 1/2.
+unit41	RH.FoldOrbits.rungM_copy_zero	STALE	adds a claim about Re = S not in the Lean	If ζ(ρ) = 0 then rungM D ρ = 0 and rungM D (ρ + (spinAxis D − 1/2)) = 0.	If ρ is a zero of ζ, then both ρ and ρ + (spinAxis D − 1/2) are zeros of the rung function rungM D.
+unit41	RH.FoldOrbits.copy_re	MISSING	no docstring	The real part of ρ + (spinAxis D − 1/2) is Re ρ + (spinAxis D − 1/2).	Shifting a complex number by the real amount spinAxis D − 1/2 adds that amount to its real part.
+unit41	RH.FoldOrbits.rungDefinite_iff	MISSING	no docstring	RungDefinite D holds iff for every real t, ζ(D/4 + it) ≠ 0 and ζ(1 − D/4 + it) ≠ 0.	The rung function has no zero on the line Re w = D/4 exactly when ζ has no zero on the lines Re = D/4 and Re = 1 − D/4.
+unit41	RH.FoldOrbits.rungDefinite_iff_completed	ACCURATE			For D > 0, the rung function has no zero on Re w = D/4 iff the completed multiplier (2π)^(−w) Γ(w) M_D(w) has none there.
+unit41	RH.FoldOrbits.zeta_ne_zero_of_re_nonpos	ACCURATE			If Re s ≤ 0 and s is not of the form −2(n+1) for a natural n, then ζ(s) ≠ 0.
+unit41	RH.FoldOrbits.zeta_ne_zero_of_rh	ACCURATE			Assuming the Riemann Hypothesis, ζ(s) ≠ 0 whenever Re s ≥ 0 and Re s ≠ 1/2.
+unit41	RH.FoldOrbits.rungDefinite_gt_four_iff	MISSING	no docstring	For D > 4, RungDefinite D holds iff D ≠ 8n + 12 for every natural n.	For D greater than 4, the rung function has no zero on Re w = D/4 exactly when D is not of the form 8n+12.
+unit41	RH.FoldOrbits.rungDefinite_of_gt_four	STALE	label "Base." and a claim about trivial zeros not in the Lean	If D > 4 and D ≠ 8n + 12 for every natural n, then RungDefinite D.	For D greater than 4 and not of the form 8n+12, the rung function has no zero on the line Re w = D/4.
+unit41	RH.FoldOrbits.rungDefinite_of_mem_Ioc_four_five	MISSING	no docstring	If 4 < D ≤ 5 then RungDefinite D.	For D in (4, 5], the rung function has no zero on the line Re w = D/4.
+unit41	RH.FoldOrbits.not_rungDefinite_twelve_add	MISSING	no docstring	For every natural n, RungDefinite (8n + 12) fails.	At D = 8n+12 the rung function has a zero on the line Re w = D/4.
+unit41	RH.FoldOrbits.rungDefinite_of_rh	MISSING	no docstring	If the Riemann Hypothesis holds and 2 < D ≤ 4, then RungDefinite D.	Assuming the Riemann Hypothesis, for D in (2, 4] the rung function has no zero on the line Re w = D/4.
+unit41	RH.FoldOrbits.rh_of_rungDefinite	MISSING	no docstring	If RungDefinite D holds for every D with 2 < D ≤ 4, then the Riemann Hypothesis holds.	If the rung function has no zero on Re w = D/4 for every D in (2, 4], then every nontrivial zero of ζ has real part 1/2.
+unit41	RH.FoldOrbits.rh_of_foldStep	STALE	label "The door is RH-strength" is not what the Lean says	If FoldStep holds then the Riemann Hypothesis holds.	The fold-step property (definiteness propagating downward in D on (2, 4]) implies the Riemann Hypothesis.
+unit41	RH.FoldOrbits.foldStep_of_rh	MISSING	no docstring	If the Riemann Hypothesis holds then FoldStep holds.	The Riemann Hypothesis implies the fold-step property (definiteness propagating downward in D on (2, 4]).
+unit41	RH.FoldOrbits.foldStep_iff_rh	MISSING	no docstring	FoldStep holds iff the Riemann Hypothesis holds.	The fold-step property is equivalent to the Riemann Hypothesis.
+unit41	RH.FoldOrbits.foldStepPointwise_of_foldStep	MISSING	no docstring	FoldStep implies FoldStepPointwise.	The interval form of the fold step implies its pointwise form.
+unit41	RH.FoldOrbits.spinAxis_sub_half	ACCURATE			For every real D, spinAxis D − 1/2 = D/2 − 1.
+unit41	RH.FoldOrbits.StripZero.one_sub	ACCURATE			If ρ is a zero of ζ in the open strip 0 < Re < 1, then 1 − ρ is also such a zero.
+unit41	RH.FoldOrbits.StripZero.conj	ACCURATE			If ρ is a zero of ζ in the open strip 0 < Re < 1, then its complex conjugate is also such a zero.
+unit41	RH.FoldOrbits.mem_rungOrbit	MISSING	no docstring	w ∈ rungOrbit D ρ iff w ∈ zetaOrbit ρ or w − (spinAxis D − 1/2) ∈ zetaOrbit ρ.	A point lies in the rung orbit of ρ exactly when it, or its translate by −(spinAxis D − 1/2), lies in the zeta orbit of ρ.
+unit41	RH.FoldOrbits.zetaOrbit_zero	STALE	says zero of M_D but the Lean concludes zero of ζ	If ρ is a strip zero of ζ and w ∈ zetaOrbit ρ, then ζ(w) = 0.	Every point of the orbit {ρ, 1−ρ, ρ̄, 1−ρ̄} of a strip zero ρ is a zero of ζ.
+unit41	RH.FoldOrbits.rungM_zero_of_mem_rungOrbit	MISSING	no docstring	If ρ is a strip zero of ζ and w ∈ rungOrbit D ρ, then rungM D w = 0.	Every point of the rung orbit of a strip zero is a zero of the rung function.
+unit41	RH.FoldOrbits.re_image_rungOrbit	ACCURATE			The set of real parts of points of rungOrbit D ρ equals orbitLines D (Re ρ).
+unit41	RH.FoldOrbits.orbitLines_onAxis	ACCURATE			orbitLines D (1/2) = {1/2, spinAxis D}.
+unit41	RH.FoldOrbits.orbitLines_reflect	ACCURATE			If x lies in orbitLines D β then D/2 − x also lies in orbitLines D β.
+unit41	RH.FoldOrbits.midpoint_mem_orbitLines_iff	ACCURATE			D/4 lies in orbitLines D β iff D = 4β or D = 4(1 − β).
+unit41	RH.FoldOrbits.rungOrbit_meets_midpoint_iff	ACCURATE			Some point of rungOrbit D ρ has real part D/4 iff D = 4 Re ρ or D = 4(1 − Re ρ).
+unit41	RH.FoldOrbits.onAxis_not_meets_midpoint	ACCURATE			If D ≠ 2 then D/4 is not in orbitLines D (1/2).
+unit41	RH.FoldOrbits.orbitLines_nodup_iff	ACCURATE			The list [β, 1−β, β + (spinAxis D − 1/2), spinAxis D + 1/2 − β] has no repeated entries iff β ≠ 1/2, D ≠ 2, D ≠ 4β and D ≠ 4(1−β).
+unit41	RH.FoldOrbits.orbitLines_not_subset_of_offAxis	ACCURATE			If β ≠ 1/2 then orbitLines D β is not contained in {1/2, spinAxis D}.
+unit41	RH.FoldOrbits.rungRefl_invol	MISSING	no docstring	rungRefl D (rungRefl D w) = w.	The reflection w ↦ D/2 − w is an involution.
+unit41	RH.FoldOrbits.rungRefl_conj	MISSING	no docstring	rungRefl D (conj w) = conj (rungRefl D w).	The reflection w ↦ D/2 − w commutes with complex conjugation.
+unit41	RH.FoldOrbits.re_rungRefl	MISSING	no docstring	(rungRefl D w).re = D/2 − w.re.	The reflection w ↦ D/2 − w sends real part x to D/2 − x.
+unit41	RH.FoldOrbits.rungRefl_axes	ACCURATE			D/2 − D/4 = D/4, D/2 − 1/2 = spinAxis D, and D/2 − spinAxis D = 1/2.
+unit41	RH.FoldOrbits.rungM_rungRefl	STALE	"and vice versa" is not stated by the Lean	rungM D (rungRefl D w) = ζ(D/2 − w) · ζ(1 − w).	The rung function at D/2 − w equals ζ(D/2 − w) times ζ(1 − w).
+unit41	RH.FoldOrbits.rungM_rungRefl_zero	ACCURATE			If w, or w − D/2 + 1, is a strip zero of ζ, then rungM D (D/2 − w) = 0.
+unit41	RH.FoldOrbits.rungRefl_mem_rungOrbit	ACCURATE			If w is in rungOrbit D ρ then rungRefl D w is in rungOrbit D ρ.
+unit41	RH.FoldOrbits.conj_mem_rungOrbit	ACCURATE			If w is in rungOrbit D ρ then its complex conjugate is in rungOrbit D ρ.
+unit41	RH.FoldOrbits.rungOrbit_eq_grp_union	STALE	parenthetical about the functional equation is not in the Lean	rungOrbit D ρ = grpOrbit D ρ ∪ grpOrbit D (1 − ρ).	The rung orbit of ρ is the union of the orbits of ρ and of 1 − ρ under reflection w ↦ D/2 − w and complex conjugation.
+unit41	RH.FoldOrbits.onAxes_iff	ACCURATE			All points of rungOrbit D ρ have real part 1/2 or spinAxis D iff Re ρ = 1/2.
+unit41	RH.FoldOrbits.rh_iff_strip	ACCURATE			The Riemann Hypothesis holds iff every zero of ζ in the open strip 0 < Re < 1 has real part 1/2.
+unit41	RH.FoldOrbits.noSplit_iff_rh	ACCURATE			NoSplit D (every strip zero has its whole rung orbit on the real parts {1/2, spinAxis D}) holds iff the Riemann Hypothesis holds.
+unit41	RH.FoldOrbits.meets_midpoint_offAxis	ACCURATE			If D ≠ 2 and some point of rungOrbit D ρ has real part D/4, then OnAxes D ρ fails.
+unit41	RH.FoldOrbits.orbitDefinite_iff_not_mem_badRungs	MISSING	no docstring	OrbitDefinite D holds iff D ∉ badRungs.	No orbit of a strip zero meets the line Re = D/4 exactly when D is not 4β or 4(1−β) for a strip-zero real part β.
+unit41	RH.FoldOrbits.orbitDefinite_of_four_le	MISSING	no docstring	If 4 ≤ D then OrbitDefinite D.	For D ≥ 4, no orbit of a strip zero has a point with real part D/4.
+unit41	RH.FoldOrbits.rungDefinite_four	MISSING	no docstring	RungDefinite 4.	The rung function at D = 4 has no zero on the line Re w = 1.
+unit41	RH.FoldOrbits.rungDefinite_iff_orbitDefinite	ACCURATE			For 0 < D ≤ 5, RungDefinite D holds iff OrbitDefinite D holds.
+unit41	RH.FoldOrbits.orbitFoldStep_iff_foldStep	MISSING	no docstring	OrbitFoldStep holds iff FoldStep holds.	The orbitwise form of the fold step is equivalent to the fold step.
+unit41	RH.FoldOrbits.foldStep_iff_noSplit	STALE	lists an equivalence chain and an "every D" clause the Lean does not state	FoldStep holds iff NoSplit D holds for every D with 2 < D ≤ 4.	The fold step is equivalent to: for every D in (2, 4], every strip zero has its whole rung orbit on the real parts {1/2, spinAxis D}.
+unit41	RH.FoldOrbits.rh_iff_no_badRung	STALE	begins "The same", depending on a neighbouring docstring	The Riemann Hypothesis holds iff no D with 2 < D ≤ 4 lies in badRungs.	The Riemann Hypothesis is equivalent to: for every D in (2, 4], D is not of the form 4β or 4(1−β) for the real part β of a strip zero.
+unit41	RH.FoldOrbits.badRung_offAxis	STALE	states D in (2,4) but the Lean assumes only D ∈ badRungs and D ≠ 2	If D ∈ badRungs and D ≠ 2, there is a strip zero ρ with Re ρ ≠ 1/2 and D/4 ∈ orbitLines D (Re ρ).	A bad rung other than 2 is witnessed by a zero of ζ in the strip off the critical line whose orbit has a line at D/4.
+unit41	RH.FoldOrbits.cuspLine_eq_midpoint	ACCURATE			rungWeight D / 2 = D/4, where rungWeight D = D/2.
+unit41	RH.FoldOrbits.threeAxes_order	STALE	claims D/4 is the midpoint, which this Lean does not state	For D > 2, 1/2 < D/4 and D/4 < spinAxis D.	For D greater than 2, the three real numbers 1/2, D/4 and spinAxis D are in strictly increasing order.
+unit41	RH.FoldOrbits.threeAxes_equidistant	MISSING	no docstring	spinAxis D − D/4 = D/4 − 1/2 for every real D.	D/4 is equally far from 1/2 and from spinAxis D.
+unit41	RH.FoldOrbits.threeAxes_merge_iff	STALE	adds "all three are 1/2", which the Lean does not state	1/2 = D/4 iff D = 2, D/4 = spinAxis D iff D = 2, and 1/2 = spinAxis D iff D = 2.	Any two of the numbers 1/2, D/4, spinAxis D coincide exactly when D = 2.
+unit41	RH.FoldOrbits.threeAxes_distinct	MISSING	no docstring	If D ≠ 2 then 1/2, D/4 and spinAxis D are pairwise distinct.	For D different from 2, the three numbers 1/2, D/4 and spinAxis D are pairwise different.
+unit41	RH.FoldOrbits.cuspReflection_eq_rungRefl	ACCURATE			For an integer k and complex s, k − s = rungRefl (2k) s.
+unit41	RH.FoldOrbits.rungRefl_fixed_iff	STALE	second clause (swap of 1/2 and S) is not in the Lean	(rungRefl D s).re = s.re iff s.re = D/4.	The reflection s ↦ D/2 − s preserves the real part of s exactly when Re s = D/4.
+unit41	RH.FoldOrbits.onAxis_moved	STALE	adds a claim about Eisenstein zero lines not in the Lean	If D ≠ 2 and Re ρ = 1/2, then (rungRefl D ρ).re = spinAxis D and (rungRefl D ρ).re ≠ Re ρ.	For D ≠ 2, the reflection w ↦ D/2 − w sends a point of real part 1/2 to a point of real part spinAxis D, a different real part.
+unit41	RH.FoldOrbits.term_pow_eq	MISSING	no docstring	For natural m and complex w, the L-series term of n ↦ σ_m(n) at w equals the L-series term of the all-ones function at w − m.	The n-th term n^(−w)·n^m of the divisor-power series equals the n-th term of the all-ones series at w − m.
+unit41	RH.FoldOrbits.eis_dirichlet	ACCURATE			For natural m and Re w > m + 1, the L-series of n ↦ σ_m(n) at w equals ζ(w) · ζ(w − m).
+unit41	RH.FoldOrbits.rungM_eq_LSeries_sigma	STALE	cites a Mathlib lemma and a q-expansion claim not in the Lean	For natural k ≥ 1 and Re w > k, rungM (2k) w equals the L-series of n ↦ σ_(k−1)(n) at w.	For k ≥ 1 and Re w > k, the rung function at D = 2k equals the Dirichlet series Σ σ_(k−1)(n) n^(−w).
+unit41	RH.FoldOrbits.levelOne_funcEq	STALE	refers to what Mathlib has; extra commentary	For an integer k > 0 and a level-one cusp form f of weight k, Λ(f, k − s) = i^k · Λ(f, s) for every complex s.	The completed L-function of a level-one cusp form of weight k > 0 satisfies the functional equation Λ(k − s) = i^k Λ(s).
+unit41	RH.FoldOrbits.levelOne_Λ_zero_iff	ACCURATE			Λ(f, rungRefl (2k) s) = 0 iff Λ(f, s) = 0, for a level-one cusp form f of weight k > 0.
+unit41	RH.FoldOrbits.levelOne_L_zero_iff	ACCURATE			For Re s > 0, L(f, s) = 0 iff Λ(f, s) = 0, for a level-one cusp form f of weight k > 0.
+unit41	RH.FoldOrbits.levelOne_L_zero_symm	STALE	adds a fixed-line claim not in the Lean	For a level-one cusp form f of weight k > 0 and 0 < Re s < k, L(f, s) = 0 iff L(f, rungRefl (2k) s) = 0.	Inside the strip 0 < Re s < k, the zeros of L(f, ·) are symmetric under s ↦ k − s.
+unit41	RH.FoldOrbits.lambdaGRH_fixed	STALE	refers to another theorem by name and to Eisenstein zeros	If every zero of Λ(f, ·) has real part k/2 (LambdaGRH) and Λ(f, s) = 0, then (rungRefl (2k) s).re = Re s.	Assuming all zeros of the completed L-function of f lie on Re s = k/2, each zero is mapped by s ↦ k − s to a point with the same real part.
+unit41	RH.FoldOrbits.discriminant_funcEq	STALE	adds claims about the critical line, the Eisenstein lines and D = 24 that this Lean does not state	Λ(Δ, 12 − s) = Λ(Δ, s) for every complex s, where Λ is the completed L-function of the weight-12 Ramanujan discriminant cusp form Δ.	The completed L-function of the weight-12 discriminant cusp form Δ is invariant under s ↦ 12 − s.
+unit41	RH.FoldOrbits.discriminant_axes	MISSING	no docstring	rungRefl 24 is the map s ↦ 12 − s, 24/4 = 6, and spinAxis 24 = 23/2.	At D = 24 the reflection is s ↦ 12 − s, the midpoint D/4 equals 6, and spinAxis 24 equals 23/2.
+unit41	RH.Plans.Companion.tau_apply	MISSING	no docstring	tau t g w = g (w + t).	The translation operator τ_t sends g to the function w ↦ g(w + t).
+unit41	RH.Plans.Companion.tau_mul	MISSING	no docstring	tau s * tau t = tau (s + t).	Composing translations by s and t gives translation by s + t.
+unit41	RH.Plans.Companion.tau_zero	MISSING	no docstring	tau 0 = 1.	Translation by 0 is the identity.
+unit41	RH.Plans.Companion.Hn_apply	MISSING	no docstring	Hn n g = heckeW n g.	The linear map Hn n acts as the Hecke operator heckeW n: g ↦ √n (g(· + log n) + g(· − log n)).
+unit41	RH.Plans.Companion.Hn_eq_Vop_add_Wop	MISSING	no docstring	Hn n = Vop n + Wop n.	The Hecke operator is the sum of the two translation halves √n τ_(log n) and √n τ_(−log n).
+unit41	RH.Plans.Companion.Vop_mul_Wop	MISSING	no docstring	Vop n * Wop n = n • 1.	Composing the two translation halves of the Hecke operator gives multiplication by n.
+unit41	RH.Plans.Companion.Vop_comm	ACCURATE			Vop m * Vop n = Vop n * Vop m for all natural m, n.
+unit41	RH.Plans.Companion.Vop_mul	STALE	adds a dilation-flow interpretation not in the Lean	For positive naturals m and n, Vop (m * n) = Vop m * Vop n.	For positive m and n, the translation half √n τ_(log n) is multiplicative: V_(mn) = V_m V_n.
+unit41	RH.Plans.Companion.Hn_comm	STALE	refers to another theorem by name	Hn m * Hn n = Hn n * Hn m for all natural m, n.	The Hecke operators Hn m and Hn n commute.
+unit41	RH.Plans.Companion.Fp_apply	MISSING	no docstring	Fp p (u, v) = (Hn p u − p • v, u).	The companion map F_p sends the pair (u, v) to (T_p u − p v, u).
+unit41	RH.Plans.Companion.Tdiag_apply	MISSING	no docstring	Tdiag p (u, v) = (Hn p u, Hn p v).	Tdiag p applies the Hecke operator T_p to both components of a pair.
+unit41	RH.Plans.Companion.Tdiag_fst	MISSING	no docstring	(Tdiag p x).1 = Hn p x.1.	The first component of Tdiag p x is T_p applied to the first component of x.
+unit41	RH.Plans.Companion.Tdiag_snd	MISSING	no docstring	(Tdiag p x).2 = Hn p x.2.	The second component of Tdiag p x is T_p applied to the second component of x.
+unit41	RH.Plans.Companion.Fp_sq	STALE	refers to other theorem names	Fp p * Fp p = Tdiag p * Fp p − p • 1 on pairs of real functions.	The companion map satisfies its characteristic relation F_p² = T_p F_p − p.
+unit41	RH.Plans.Companion.Fp_pow_two	MISSING	no docstring	Fp p ^ 2 = Tdiag p * Fp p − p • 1.	The square of the companion map equals T_p F_p − p.
+unit41	RH.Plans.Companion.Tdiag_comm_Fp	ACCURATE			Tdiag p * Fp q = Fp q * Tdiag p for all natural p, q.
+unit41	RH.Plans.Companion.Fp_noncomm	STALE	refers to "the brief" which is not in the Lean	For positive naturals p ≠ q, Fp p * Fp q ≠ Fp q * Fp p.	The companion maps for two distinct positive indices do not commute.
+unit41	RH.Plans.Companion.Wop_mul_Vop	MISSING	no docstring	Wop n * Vop n = n • 1.	Composing the two translation halves in the other order also gives multiplication by n.
+unit41	RH.Plans.Companion.Pint_apply	MISSING	no docstring	Pint p (a, b) = (Vop p a + Wop p b, a + b).	The intertwiner Pint p sends (a, b) to (V_p a + W_p b, a + b).
+unit41	RH.Plans.Companion.Fp_intertwine	MISSING	no docstring	Fp p * Pint p = Pint p * prodMap (Vop p) (Wop p).	The companion map F_p is intertwined by Pint p with the diagonal map (V_p, W_p).
+unit41	RH.Plans.Companion.trC_apply	MISSING	no docstring	trC Φ g = (Φ (g, 0)).1 + (Φ (0, g)).2.	The block trace of Φ applied to g is the first component of Φ(g, 0) plus the second component of Φ(0, g).
+unit41	RH.Plans.Companion.trC_one	MISSING	no docstring	trC 1 = 2 • 1.	The block trace of the identity on pairs is twice the identity.
+unit41	RH.Plans.Companion.trC_sub	MISSING	no docstring	trC (A − B) = trC A − trC B.	The block trace is additive under subtraction.
+unit41	RH.Plans.Companion.trC_smul	MISSING	no docstring	trC (c • A) = c • trC A.	The block trace commutes with real scalar multiplication.
+unit41	RH.Plans.Companion.trC_Tdiag_mul	MISSING	no docstring	trC (Tdiag p * A) = Hn p * trC A.	Left multiplication by T_p on both factors multiplies the block trace by T_p.
+unit41	RH.Plans.Companion.trC_Fp	MISSING	no docstring	trC (Fp p) = Hn p.	The block trace of the companion map F_p is the Hecke operator T_p.
+unit41	RH.Plans.Companion.Fp_pow_add_two	MISSING	no docstring	Fp p ^ (k + 2) = Tdiag p * Fp p ^ (k + 1) − p • Fp p ^ k.	Powers of the companion map satisfy the recursion F^(k+2) = T_p F^(k+1) − p F^k.
+unit41	RH.Plans.Companion.sqrt_pow_eq	MISSING	no docstring	For x ≥ 0 and natural k, √(x^k) = (√x)^k.	The square root of a power of a nonnegative real is the same power of its square root.
+unit41	RH.Plans.Companion.Hn_mul_Hn_pow	ACCURATE			Hn p * Hn (p^(k+1)) = Hn (p^(k+2)) + p • Hn (p^k).
+unit41	RH.Plans.Companion.trC_Fp_pow	STALE	adds the α^k + ᾱ^k remark and cites another theorem by name	trC (Fp p ^ k) = Hn (p ^ k).	The block trace of the k-th power of the companion map F_p is the Hecke translation operator of index p^k.
+unit41	RH.Plans.Companion.isWindow_continuous	MISSING	no docstring	If IsWindow x g then g is continuous.	A window function is continuous.
+unit41	RH.Plans.Companion.integrable_mul_shift	MISSING	no docstring	If g is continuous with compact support, then w ↦ g w * g (w + t) is integrable for every real t.	A continuous compactly supported function times its translate is integrable.
+unit41	RH.Plans.Companion.integral_mul_shift_neg	MISSING	no docstring	∫ g w * g (w − t) dw = autocorr g t.	The integral of g against its translate by −t equals the autocorrelation of g at t.
+unit41	RH.Plans.Companion.ip_Hn	ACCURATE			For a window g, the pairing ∫ g · Hn n g equals 2 √n times autocorr g (log n).
+unit41	RH.Plans.Companion.ip_trC_Fp_pow	STALE	cites another theorem by name	For a window g, ip g (trC (Fp p ^ k) g) = 2 √(p^k) · autocorr g (k log p).	For a window g, the pairing of g with the block trace of F_p^k applied to g equals 2 √(p^k) times the autocorrelation of g at k log p.
+unit41	RH.Plans.Companion.comb_aux	MISSING	no docstring	For n > 0, c/√n · A = c/(2n) · (2√n · A).	An algebraic identity rewriting c A/√n as c/(2n) times 2√n A.
+unit41	RH.Plans.Companion.comb_term_trace	ACCURATE			For a window g, prime p and k ≠ 0, Λ(p^k)/√(p^k) · autocorr g (k log p) = (log p)/(2 p^k) · ip g (trC (Fp p ^ k) g).
+unit41	RH.Plans.Companion.primeComb_eq_ip	ACCURATE			For a window g, primeComb x g = Σ_{n=1}^{⌊x⌋} Λ(n)/(2n) · ip g (Hn n g).
+unit41	RH.Plans.Companion.integrable_g_Hn	MISSING	no docstring	If g is a window then w ↦ g w * Hn n g w is integrable.	A window times its Hecke translate is integrable.
+unit41	RH.Plans.Companion.weilForm_eq_arch_sub_lefschetz	STALE	heading "W is its Lefschetz trace" is interpretation not in the Lean	For a window g, weilForm x g = archPart g − ip g (lefschetz x g).	For a window g, the truncated Weil form equals the archimedean part minus the pairing of g with the Lefschetz operator Σ_{n ≤ x} (Λ(n)/n) T_n applied to g.
+unit41	RH.Plans.Companion.Hn_mode	STALE	introduces s with no meaning in the Lean	Hn n (mode c) = (√n (exp(c log n) + exp(−c log n))) • mode c.	The exponential mode w ↦ exp(c w) is an eigenfunction of the Hecke operator with eigenvalue √n (n^c + n^(−c)).
+unit41	RH.Plans.Companion.Hn_mode_photon	STALE	claims both e_{+1/2} and e_{−1/2}, the Lean states only +1/2	For p > 0, Hn p (mode (1/2)) = (p + 1) • mode (1/2).	For p > 0, the mode w ↦ exp(w/2) is an eigenfunction of the Hecke operator T_p with eigenvalue p + 1.
+unit41	RH.Plans.Companion.Fp_eigen	STALE	long commentary beyond the Lean statement	With λ = √p · exp(c log p), Fp p (λ • mode c, mode c) = λ • (λ • mode c, mode c).	For each real c, the pair (λ e_c, e_c) is an eigenvector of the companion map F_p with eigenvalue λ = √p exp(c log p).
+unit41	RH.Plans.Companion.isWindow_smul	MISSING	no docstring	If g is a window then c • g is a window.	Windows are closed under real scalar multiples.
+unit41	RH.Plans.Companion.isWindow_sub	MISSING	no docstring	If a and b are windows then a − b is a window.	Windows are closed under subtraction.
+unit41	RH.Plans.Companion.poleMoment_sub	MISSING	no docstring	For windows a and b, poleMoment (a − b) = poleMoment a − poleMoment b.	The pole moment is additive on windows.
+unit41	RH.Plans.Companion.cosTransform_smul	MISSING	no docstring	cosTransform (c • g) τ = c * cosTransform g τ.	The cosine transform is homogeneous of degree one in g.
+unit41	RH.Plans.Companion.autocorr_smul	MISSING	no docstring	autocorr (c • g) t = c^2 * autocorr g t.	The autocorrelation is homogeneous of degree two in g.
+unit41	RH.Plans.Companion.primeComb_smul	MISSING	no docstring	primeComb x (c • g) = c^2 * primeComb x g.	The prime comb is homogeneous of degree two in g.
+unit41	RH.Plans.Companion.weilForm_smul	ACCURATE			weilForm x (c • g) = c^2 * weilForm x g.
+unit41	RH.Plans.Companion.companionUnitary_imp_photonFree	STALE	uses label "(3)" and a proof hint	CompanionUnitary implies PhotonFreePositivity.	If the doubled form Q_p is nonnegative for every prime p, then the Weil form W_x is nonnegative on every window with zero pole moment.
+unit41	RH.Plans.Companion.companionUnitary_imp_ramanujan	STALE	uses label "(3)" and a proof hint	CompanionUnitary implies: for prime p, y > 1 and a window v with window Hecke translate and zero pole moment, weilForm y (heckeW p v) ≤ 4 p · weilForm y v.	Nonnegativity of the doubled form implies the Ramanujan-type bound W(T_p v) ≤ 4p W(v) on windows with zero pole moment.
+unit41	RH.Plans.Companion.companionUnitary_imp_thesisRH	STALE	uses label "(3)" and refers to another theorem by name	CompanionUnitary implies RH.Thesis.RiemannHypothesis.	Nonnegativity of the doubled form Q_p for all primes p implies the thesis statement of the Riemann Hypothesis.
+unit41	RH.Plans.Companion.companionUnitary_imp_leaf	STALE	uses label "(3)" and refers to another theorem by name	CompanionUnitary implies Leaf: ζ(s) ≠ 0 for every s with Re s > 1/2.	Nonnegativity of the doubled form Q_p for all primes p implies that ζ has no zero with real part greater than 1/2.
+unit41	RH.Plans.Companion.companionUnitary_imp_mathlibRH	STALE	uses label "(3)" and refers to another theorem by name	CompanionUnitary implies the Riemann Hypothesis.	Nonnegativity of the doubled form Q_p for all primes p implies the Riemann Hypothesis.
+unit41	RH.Plans.Companion.companionUnitary_of	STALE	uses label "(3)"	PhotonFreePositivity, RamanujanBound and WeilTriangle together imply CompanionUnitary.	Photon-free positivity of the Weil form, the Ramanujan-type bound for Hecke translates and the triangle inequality for √W together imply nonnegativity of the doubled form Q_p for every prime p.
+unit41	RH.Plans.Companion.companionQ_invariant	ACCURATE			If HeckeSelfAdjointW y p u v holds, then CompanionQ y p (heckeW p u − p • v) u = p · CompanionQ y p u v.
+unit41	RH.Plans.RHCurves.card_SL2_5	MISSING	no docstring	Nat.card (SL₂(ZMod 5)) = 120.	The special linear group of 2×2 matrices over ℤ/5 has 120 elements.
+unit41	RH.Plans.RHCurves.card_SL2_7	MISSING	no docstring	Nat.card (SL₂(ZMod 7)) = 336.	The special linear group of 2×2 matrices over ℤ/7 has 336 elements.
+unit41	RH.Plans.RHCurves.card_SL2_8	MISSING	no docstring	Nat.card (SL₂(ZMod 8)) = 384.	The special linear group of 2×2 matrices over ℤ/8 has 384 elements.
+unit41	RH.Plans.RHCurves.card_center_5	STALE	does not say what was counted	The centre of SL₂(ZMod 5) has 2 elements.	The centre of SL₂(ℤ/5) has exactly 2 elements.
+unit41	RH.Plans.RHCurves.card_center_7	MISSING	no docstring	The centre of SL₂(ZMod 7) has 2 elements.	The centre of SL₂(ℤ/7) has exactly 2 elements.
+unit41	RH.Plans.RHCurves.card_PSL2_5	MISSING	no docstring	Nat.card (PSL₂(ZMod 5)) = 60.	The projective special linear group over ℤ/5 has 60 elements.
+unit41	RH.Plans.RHCurves.card_PSL2_7	MISSING	no docstring	Nat.card (PSL₂(ZMod 7)) = 168.	The projective special linear group over ℤ/7 has 168 elements.
+unit41	RH.Plans.RHCurves.triRel_5	MISSING	no docstring	TriRel 5: S² = −1, (ST)³ = −1, T⁵ = 1 and T^m ≠ ±1 for 0 < m < 5 in SL₂(ZMod 5).	In SL₂(ℤ/5), S² = (ST)³ = −1, T⁵ = 1, and no smaller positive power of T is ±1.
+unit41	RH.Plans.RHCurves.triRel_7	MISSING	no docstring	TriRel 7: S² = −1, (ST)³ = −1, T⁷ = 1 and T^m ≠ ±1 for 0 < m < 7 in SL₂(ZMod 7).	In SL₂(ℤ/7), S² = (ST)³ = −1, T⁷ = 1, and no smaller positive power of T is ±1.
+unit41	RH.Plans.RHCurves.triRel_8	MISSING	no docstring	TriRel 8: S² = −1, (ST)³ = −1, T⁸ = 1 and T^m ≠ ±1 for 0 < m < 8 in SL₂(ZMod 8).	In SL₂(ℤ/8), S² = (ST)³ = −1, T⁸ = 1, and no smaller positive power of T is ±1.
+unit41	RH.Plans.RHCurves.psl_mk_eq_one	MISSING	no docstring	The image of x in PSL₂(ZMod n) is trivial iff x commutes with every element of SL₂(ZMod n).	An element of SL₂(ℤ/n) maps to the identity of the projective group exactly when it is central.
+unit41	RH.Plans.RHCurves.psl_tri	MISSING	no docstring	If S², (ST)³ and Tⁿ are central in SL₂(ZMod n) and no T^m with 0 < m < n is central, then in PSL₂(ZMod n) the image of S squares to 1, the image of ST cubes to 1, and the image of T has order n.	Centrality of S², (ST)³, Tⁿ and non-centrality of smaller positive powers of T give the (2, 3, n) triangle relations with T of order exactly n in PSL₂(ℤ/n).
+unit41	RH.Plans.RHCurves.psl5_tri	STALE	adds the group order 60 which this Lean does not state	In PSL₂(ZMod 5), the image of S squares to 1, the image of S·T cubes to 1, and the image of T has order 5.	In PSL₂(ℤ/5), the images of S and T satisfy the (2, 3, 5) triangle relations with T of order exactly 5.
+unit41	RH.Plans.RHCurves.psl7_tri	STALE	adds the group order 168 which this Lean does not state	In PSL₂(ZMod 7), the image of S squares to 1, the image of S·T cubes to 1, and the image of T has order 7.	In PSL₂(ℤ/7), the images of S and T satisfy the (2, 3, 7) triangle relations with T of order exactly 7.
+unit41	RH.Plans.RHCurves.iter_subset_closure	MISSING	no docstring	Every element in either component of the k-th breadth-first iterate from ({1},{1}) lies in the subgroup generated by a and b.	The breadth-first search from the identity only reaches elements of the subgroup generated by a and b.
+unit41	RH.Plans.RHCurves.closure_eq_top_of_iter	ACCURATE			In a finite group, if the seen-set after k breadth-first steps from 1 is the whole group, then a and b generate it.
+unit41	RH.Plans.RHCurves.gen_SL2_5	MISSING	no docstring	The subgroup of SL₂(ZMod 5) generated by S and T is the whole group.	S and T generate SL₂(ℤ/5).
+unit41	RH.Plans.RHCurves.gen_SL2_7	MISSING	no docstring	The subgroup of SL₂(ZMod 7) generated by S and T is the whole group.	S and T generate SL₂(ℤ/7).
+unit41	RH.Plans.RHCurves.gen_SL2_8	MISSING	no docstring	The subgroup of SL₂(ZMod 8) generated by S and T is the whole group.	S and T generate SL₂(ℤ/8).
+unit41	RH.Plans.RHCurves.gen_PSL2	ACCURATE			If S and T generate SL₂(ZMod n), then their images generate PSL₂(ZMod n).
+unit41	RH.Plans.RHCurves.gen_PSL2_5	MISSING	no docstring	The images of S and T generate PSL₂(ZMod 5).	The images of S and T generate the projective special linear group over ℤ/5.
+unit41	RH.Plans.RHCurves.gen_PSL2_7	MISSING	no docstring	The images of S and T generate PSL₂(ZMod 7).	The images of S and T generate the projective special linear group over ℤ/7.
+unit41	RH.Plans.RHCurves.card_GL23	MISSING	no docstring	Nat.card (GL₂(ZMod 3)) = 48.	The general linear group of 2×2 matrices over 𝔽₃ has 48 elements.
+unit41	RH.Plans.RHCurves.bolza_tri	MISSING	no docstring	In GL₂(ZMod 3), sB² = 1, (sB·tB)³ = 1, tB⁸ = 1, and tB^m ≠ 1 for 0 < m < 8.	In GL₂(𝔽₃), sB and tB satisfy the (2, 3, 8) relations with tB of order exactly 8.
+unit41	RH.Plans.RHCurves.bolza_gen	MISSING	no docstring	The subgroup of GL₂(ZMod 3) generated by sB and tB is the whole group.	sB and tB generate GL₂(𝔽₃).
+unit41	RH.Plans.RHCurves.riemann_hurwitz	STALE	asserts curve identifications (sphere, Klein quartic, Bolza) that the Lean does not state	Riemann–Hurwitz arithmetic: 60(1 − 1/2 − 1/3 − 1/5) = 2·0 − 2, 168(1 − 1/2 − 1/3 − 1/7) = 2·3 − 2 and 48(1 − 1/2 − 1/3 − 1/8) = 2·2 − 2 in ℚ.	Three rational identities |G|(1 − 1/2 − 1/3 − 1/n) = 2g − 2 for (|G|, n, g) = (60, 5, 0), (168, 7, 3), (48, 8, 2).
+unit41	RH.Plans.StepanovChase.hasseDeriv_X_pow_ne_zero_charZero	ACCURATE			In a field of characteristic zero, for b ≤ q the b-th Hasse derivative of X^q is nonzero.
+unit41	RH.Plans.StepanovChase.adams_collapse_mod_p	STALE	does not state the identity	For prime p and 0 < b < p^n, the b-th Hasse derivative of X^(p^n) in ℤ[X], reduced mod p, is 0.	Over ℤ, the b-th Hasse derivative of X^(p^n) vanishes modulo p for 0 < b < p^n.
+unit41	RH.Plans.StepanovChase.adams_lifts_frobenius	ACCURATE			For prime p and f ∈ ℤ[X], expand p f reduced mod p equals (f reduced mod p)^p.
+unit41	RH.Plans.StepanovChase.adams_comm	MISSING	no docstring	expand ℤ m (expand ℤ n f) = expand ℤ n (expand ℤ m f).	The substitution operators X ↦ X^m and X ↦ X^n on integer polynomials commute.
+unit41	RH.Plans.Screw.Psi_zero	MISSING	no docstring	Psi 0 = 0.	The function Ψ vanishes at t = 0.
+unit41	RH.Plans.Screw.lerch_summable	MISSING	no docstring	For 0 ≤ z ≤ 1, the series Σ_k z^k/(k + 1/4)² is summable.	The Hurwitz–Lerch type series Σ z^k/(k+1/4)² converges for z in [0, 1].
+unit41	RH.Plans.Screw.arch_series	STALE	does not state the identity	For t ≥ 0, (1/4)(C − exp(−t/2) · lerch(exp(−2t))) = (1/4) Σ_k (1 − exp(−2(k + 1/4)t))/(k + 1/4)², where C = lerch 1.	For t ≥ 0, the constant part of Ψ equals one quarter of the series Σ (1 − e^(−2(k+1/4)t))/(k+1/4)².

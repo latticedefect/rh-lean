@@ -1,0 +1,10 @@
+-- GENERATED from intake/raw/plans_2026-11-03/sheet_swap/SheetSwap.lean@150e2787 :: RH.SheetSwap.lam_r5
+-- (vendored: the proof is the theorem RH.SheetSwap.lam_r5_vendored, compiled once in module Vendor.Nov03.SheetSwap).
+-- Generator: scripts/pipeline/vendor.py unit41. Do not edit; regenerate.
+import Vendor.Nov03.SheetSwap
+
+namespace P2MW.S_RH_SheetSwap_lam_r5
+
+theorem solution : type_of% @RH.SheetSwap.lam_r5_vendored := @RH.SheetSwap.lam_r5_vendored
+
+end P2MW.S_RH_SheetSwap_lam_r5

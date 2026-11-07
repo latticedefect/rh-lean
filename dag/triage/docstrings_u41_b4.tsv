@@ -1,0 +1,165 @@
+unit	node	verdict	problem	corrected	words
+unit41	RH.Paths.Scattering.zeta_zero_strip	ACCURATE			Every zero ρ of ζ that is not of the form -2(n+1) and is not 1 has 0 < Re ρ < 1.
+unit41	RH.Paths.Scattering.phi_one_sub	ACCURATE			For every complex s, φ(1 - s) = (φ s)⁻¹, where φ(s) = Λ(2s-1)/Λ(2s) for the completed zeta function Λ.
+unit41	RH.Paths.Scattering.phi_mul_one_sub_iff	ACCURATE			φ(s)·φ(1 - s) = 1 holds exactly when both Λ(2s-1) and Λ(2s) are nonzero.
+unit41	RH.Paths.Scattering.phi_mul_one_sub	MISSING	no docstring	If Λ(2s-1) ≠ 0 and Λ(2s) ≠ 0 then φ(s)·φ(1 - s) = 1.	If Λ(2s-1) ≠ 0 and Λ(2s) ≠ 0 then φ(s)·φ(1 - s) = 1.
+unit41	RH.Paths.Scattering.phi_conj	STALE	names another unit and calls it sealed	`φ(s̄) = conj φ(s)` for every complex `s`, where `φ(s) = Λ(2s-1)/Λ(2s)`.	For every complex s, φ evaluated at the complex conjugate of s equals the complex conjugate of φ(s).
+unit41	RH.Paths.Scattering.phi_ne_zero_of_re_eq_half	MISSING	no docstring	If `Re s = 1/2` then `φ(s) ≠ 0`.	If Re s = 1/2 then φ(s) ≠ 0.
+unit41	RH.Paths.Scattering.norm_phi_critical	ACCURATE			For every real t, the norm of φ(1/2 + it) is 1.
+unit41	RH.Paths.Scattering.norm_phi_of_re_eq_half	MISSING	no docstring	If `Re s = 1/2` then `‖φ(s)‖ = 1`.	If Re s = 1/2 then ‖φ(s)‖ = 1.
+unit41	RH.Paths.Scattering.tendsto_phi_half	STALE	claims about the raw value and residues that the Lean does not state	`φ(s) → -1` as `s → 1/2` along punctured neighbourhoods of `1/2`.	φ tends to -1 as s approaches 1/2 through points different from 1/2.
+unit41	RH.Paths.Scattering.phi_differentiableAt_of_half_lt_re	STALE	mentions a pole interpretation and physical names not in the Lean	`φ` is complex-differentiable at every `s` with `Re s > 1/2` and `s ≠ 1`.	φ is complex-differentiable at every s with Re s > 1/2 and s ≠ 1.
+unit41	RH.Paths.Scattering.Λ_two_mul_eventually_ne	ACCURATE			If 2s ≠ 0 and 2s ≠ 1, then Λ(2z) ≠ 0 for all z in some punctured neighbourhood of s.
+unit41	RH.Paths.Scattering.isPole_phi_iff	ACCURATE			For 0 < Re s < 1/2, φ has a pole at s (|φ| tends to infinity at s) if and only if ζ(2s) = 0.
+unit41	RH.Paths.Scattering.rh_iff_zeta_two_mul	ACCURATE			Mathlib RiemannHypothesis is equivalent to: for every s with 0 < Re s < 1/2 and ζ(2s) = 0, Re s = 1/4.
+unit41	RH.Paths.Scattering.rh_iff_resonances_quarter	STALE	project label "THE DOOR"; speaks of a scattering matrix of a surface that the Lean does not mention	`RiemannHypothesis` holds iff every `s` with `0 < Re s < 1/2` at which `φ` has a pole satisfies `Re s = 1/4`.	Mathlib RiemannHypothesis is equivalent to: every s with 0 < Re s < 1/2 at which φ has a pole has Re s = 1/4.
+unit41	RH.Paths.Scattering.isPole_phi_reflect	ACCURATE			If 0 < Re s < 1/2 and φ has a pole at s, then φ has a pole at 1/2 - conj(s).
+unit41	RH.Paths.Scattering.rh_iff_resonances_re_le_quarter	STALE	refers to a section and to decay of wave-group eigenmodes, which the Lean does not state	`RiemannHypothesis` holds iff every `s` with `0 < Re s < 1/2` at which `φ` has a pole satisfies `Re s ≤ 1/4`.	Mathlib RiemannHypothesis is equivalent to: every s with 0 < Re s < 1/2 at which φ has a pole has Re s ≤ 1/4.
+unit41	RH.Paths.Scattering.resonance_im_ne_zero	STALE	names a sealed file	If `0 < Re s < 1/2` and `φ` has a pole at `s`, then `Im s ≠ 0`.	If 0 < Re s < 1/2 and φ has a pole at s, then Im s ≠ 0.
+unit41	RH.Paths.Scattering.casimir_one_sub	MISSING	no docstring	`casimir (1 - s) = casimir s` for every complex `s`.	casimir(1 - s) = casimir(s) for every complex s, where casimir(s) = s(1 - s).
+unit41	RH.Paths.Scattering.casimir_half	ACCURATE			For every complex ρ, casimir(ρ/2) = (casimir(ρ) + ρ)/4, where casimir(s) = s(1 - s).
+unit41	RH.Paths.Scattering.modular_floor	ACCURATE			For every real t, casimir(1/2 + it) = 1/4 + t² (as a complex number) and ‖φ(1/2 + it)‖ = 1.
+unit41	RH.Paths.Scattering.archimedean_floor	ACCURATE			For every real τ, τ² + 1/4 (as a complex number) equals casimir(1/2 + iτ).
+unit41	RH.Paths.Scattering.three_floors	STALE	docstring is a title and states no content	A conjunction of three facts: (i) for every real `t`, `casimir (1/2 + it)` is real with real part `≥ 1/4` and `‖φ(1/2 + it)‖ = 1`; (ii) `τ² + 1/4 = casimir (1/2 + iτ)` for every real `τ`; (iii) for every nonzero `v : Fin 15 → ℝ` orthogonal to `mass167` with `brandt167 v = lam • v`, every `s` with `2·(2^(-s))² - lam·2^(-s) + 1 = 0` has `casimir s` real with real part `≥ 1/4`.	Three facts together: casimir(1/2 + it) is real with real part at least 1/4 and ‖φ(1/2 + it)‖ = 1; τ² + 1/4 = casimir(1/2 + iτ); and for every nonzero eigenvector v of the 15 by 15 level-167 Brandt matrix with eigenvalue lam and orthogonal to the mass vector, each s solving 2x² - lam·x + 1 = 0 with x = 2^(-s) has casimir(s) real with real part at least 1/4.
+unit41	RH.Paths.Scattering.casimir_resonance_parabola	ACCURATE			If Re s ≠ 1/2 then Re casimir(s) = Re s·(1 - Re s) + (Im casimir(s))²/(1 - 2 Re s)².
+unit41	RH.Paths.Scattering.casimir_parabola_iff	STALE	title calls it the "RH parabola", but the statement does not mention RH	If `Re s < 1/2`, then `Re casimir(s) = 3/16 + 4 (Im casimir(s))²` holds iff `Re s = 1/4`.	For Re s < 1/2, the point casimir(s) satisfies Re = 3/16 + 4(Im)² if and only if Re s = 1/4.
+unit41	RH.Paths.Scattering.rh_iff_casimir_parabola	STALE	project label "the door in the Casimir plane"	`RiemannHypothesis` holds iff for every `s` with `0 < Re s < 1/2` at which `φ` has a pole, `Re casimir(s) = 3/16 + 4 (Im casimir(s))²`.	Mathlib RiemannHypothesis is equivalent to: for every s with 0 < Re s < 1/2 at which φ has a pole, Re casimir(s) = 3/16 + 4(Im casimir(s))².
+unit41	RH.Paths.Scattering.casimir_resonance_on_line	STALE	says "under RH" but the Lean has no RH hypothesis	For every real `γ`, `casimir ((1/2 + iγ)/2) = (3/16 + γ²/4) + (γ/4) i`.	For every real γ, casimir((1/2 + iγ)/2) = (3/16 + γ²/4) + i·γ/4.
+unit41	RH.Paths.Scattering.deriv_ofReal_cpow_eventually	MISSING	no docstring	For s complex and y > 0, near y the derivative of t ↦ (t:ℂ)^s equals t ↦ s·(t:ℂ)^(s-1) (eventually equal in a neighbourhood of y).	For s complex and y > 0, near y the derivative of t ↦ (t:ℂ)^s equals t ↦ s·(t:ℂ)^(s-1) (eventually equal in a neighbourhood of y).
+unit41	RH.Paths.Scattering.hypLap_constantTerm	ACCURATE			For z with Im z > 0, the hyperbolic Laplacian of w ↦ a·(Im w)^s + b·(Im w)^(1-s) at z equals casimir(s) times the same function at z.
+unit41	RH.Paths.Scattering.norm_eisSummandS_le	MISSING	no docstring	For Re s > 1, a point z of the upper half plane and v in ℤ², ‖eisSummandS s z v‖ ≤ (Im z)^(Re s) · (r(z)^(-2 Re s) · ‖v‖^(-2 Re s)).	For Re s > 1, a point z of the upper half plane and v in ℤ², ‖eisSummandS s z v‖ ≤ (Im z)^(Re s) · (r(z)^(-2 Re s) · ‖v‖^(-2 Re s)).
+unit41	RH.Paths.Scattering.summable_eisSummandS	ACCURATE			For Re s > 1 and z in the upper half plane, v ↦ eisSummandS s z v is summable over v in ℤ².
+unit41	RH.Paths.Scattering.summable_eisensteinE	MISSING	no docstring	For Re s > 1 and z in the upper half plane, v ↦ eisSummandS s z v is summable over the coprime pairs gammaSet 1 1 0.	For Re s > 1 and z in the upper half plane, v ↦ eisSummandS s z v is summable over the coprime pairs gammaSet 1 1 0.
+unit41	RH.Paths.Scattering.phi_eq_classical	STALE	adds a claim about what an unfolding produces, not in the Lean	For `Re s > 1`, `φ(s) = π^(1/2) · Γ(s - 1/2) · ζ(2s - 1) / (Γ(s) · ζ(2s))`.	For Re s > 1, φ(s) equals √π·Γ(s - 1/2)·ζ(2s - 1) divided by Γ(s)·ζ(2s).
+unit41	RH.Paths.Scattering.eisSummandS_gammaSet	ACCURATE			For s ≠ 0, Im z ≥ 0 and v with gcd n, eisSummandS s z v = n^(-2s) · eisSummandS s z (v/n).
+unit41	RH.Paths.Scattering.eisensteinStar_eq_zeta_mul	STALE	says "proved" and labels a sub-lemma	For `Re s > 1` and `z` in the upper half plane, `eisensteinStar s z = ζ(2s) · eisensteinE s z`.	For Re s > 1 and z in the upper half plane, the sum over all of ℤ² (halved) equals ζ(2s) times the sum over coprime pairs (halved).
+unit41	RH.Paths.Scattering.archKernel_eq	MISSING	no docstring	archKernel s y t x = t^(s-1) · exp(-y² t) · exp(-t x²), as a complex number.	archKernel s y t x = t^(s-1) · exp(-y² t) · exp(-t x²), as a complex number.
+unit41	RH.Paths.Scattering.norm_archKernel	MISSING	no docstring	For t > 0, ‖archKernel s y t x‖ = t^(Re s - 1) · exp(-y² t) · exp(-t x²).	For t > 0, ‖archKernel s y t x‖ = t^(Re s - 1) · exp(-y² t) · exp(-t x²).
+unit41	RH.Paths.Scattering.integral_archKernel_x	MISSING	no docstring	For t > 0, ∫ over x in ℝ of archKernel s y t x equals t^(s-1) · exp(-y² t) · √(π/t).	For t > 0, ∫ over x in ℝ of archKernel s y t x equals t^(s-1) · exp(-y² t) · √(π/t).
+unit41	RH.Paths.Scattering.integral_archKernel_t	MISSING	no docstring	For Re s > 0 and y > 0, ∫ over t in (0,∞) of archKernel s y t x equals (1/(x²+y²))^s · Γ(s).	For Re s > 0 and y > 0, ∫ over t in (0,∞) of archKernel s y t x equals (1/(x²+y²))^s · Γ(s).
+unit41	RH.Paths.Scattering.integral_norm_archKernel_x	ACCURATE			For t > 0, ∫ over x in ℝ of ‖archKernel s y t x‖ equals √π · t^(Re s - 3/2) · exp(-y² t).
+unit41	RH.Paths.Scattering.integrable_archKernel	MISSING	no docstring	For Re s > 1/2 and y > 0, (t,x) ↦ archKernel s y t x is integrable on (0,∞) × ℝ.	For Re s > 1/2 and y > 0, (t,x) ↦ archKernel s y t x is integrable on (0,∞) × ℝ.
+unit41	RH.Paths.Scattering.integral_inv_sq_add_sq_cpow	STALE	says "proved" and labels a sub-lemma	For `Re s > 1/2` and `y > 0`, `∫ x, (x² + y²)^(-s) = π^(1/2) · Γ(s - 1/2) / Γ(s) · y^(1 - 2s)`.	For Re s > 1/2 and y > 0, the integral over ℝ of (x² + y²)^(-s) equals √π·Γ(s - 1/2)/Γ(s)·y^(1-2s).
+unit41	RH.Paths.Scattering.integrable_inv_sq_add_sq_cpow	MISSING	no docstring	For Re s > 1/2 and c > 0, x ↦ (x² + c²)^(-s) is integrable on ℝ.	For Re s > 1/2 and c > 0, x ↦ (x² + c²)^(-s) is integrable on ℝ.
+unit41	RH.Paths.Scattering.eisSummandS_eq_rowFun	MISSING	no docstring	eisSummandS s (x + iy) ![m,n] = rowFun s y m (m x + n), for real x, y and integers m, n.	eisSummandS s (x + iy) ![m,n] = rowFun s y m (m x + n), for real x, y and integers m, n.
+unit41	RH.Paths.Scattering.rowFun_eq	MISSING	no docstring	For y > 0, rowFun s y m u = y^s · (u² + (m y)²)^(-s).	For y > 0, rowFun s y m u = y^s · (u² + (m y)²)^(-s).
+unit41	RH.Paths.Scattering.integrable_rowFun	MISSING	no docstring	For Re s > 1/2, y > 0 and m ≠ 0, rowFun s y m is integrable on ℝ.	For Re s > 1/2, y > 0 and m ≠ 0, rowFun s y m is integrable on ℝ.
+unit41	RH.Paths.Scattering.integral_rowFun	MISSING	no docstring	For Re s > 1/2, y > 0 and m ≠ 0, ∫ rowFun s y m = y^s · (√π·Γ(s-1/2)/Γ(s) · (|m| y)^(1-2s)).	For Re s > 1/2, y > 0 and m ≠ 0, ∫ rowFun s y m = y^s · (√π·Γ(s-1/2)/Γ(s) · (|m| y)^(1-2s)).
+unit41	RH.Paths.Scattering.hasSum_row_unfold	ACCURATE			For integrable F : ℝ → ℂ and m ≥ 1, the family n ↦ ∫₀¹ F(m x + n) dx over n in ℤ sums to ∫ over ℝ of F.
+unit41	RH.Paths.Scattering.rowFun_neg	MISSING	no docstring	rowFun s y (-m) (-u) = rowFun s y m u.	rowFun s y (-m) (-u) = rowFun s y m u.
+unit41	RH.Paths.Scattering.hasSum_row	ACCURATE			For Re s > 1, y > 0 and m ≠ 0, the sum over n in ℤ of ∫₀¹ eisSummandS s (x+iy) ![m,n] dx equals y^s · (archConst s · (|m| y)^(1-2s)).
+unit41	RH.Paths.Scattering.hasSum_zeta_succ	MISSING	no docstring	For Re w > 1, the series k ↦ 1/(k+1)^w sums to ζ(w).	For Re w > 1, the series k ↦ 1/(k+1)^w sums to ζ(w).
+unit41	RH.Paths.Scattering.cpow_succ_sq_neg	MISSING	no docstring	((k+1)²:ℝ) as a complex number raised to the power -s equals 1/(k+1)^(2s).	((k+1)²:ℝ) as a complex number raised to the power -s equals 1/(k+1)^(2s).
+unit41	RH.Paths.Scattering.hasSum_row_zero	ACCURATE			For Re s > 1 and y > 0, the sum over n in ℤ of ∫₀¹ eisSummandS s (x+iy) ![0,n] dx equals 2 ζ(2s) y^s.
+unit41	RH.Paths.Scattering.hasSum_colTerm	MISSING	no docstring	For Re s > 1 and y > 0, colTerm s y sums over m in ℤ to 2ζ(2s)y^s + 2(y^s · archConst s · y^(1-2s) · ζ(2s-1)).	For Re s > 1 and y > 0, colTerm s y sums over m in ℤ to 2ζ(2s)y^s + 2(y^s · archConst s · y^(1-2s) · ζ(2s-1)).
+unit41	RH.Paths.Scattering.norm_eisSummandS_le_of	MISSING	no docstring	For Re s > 1, if ‖v₀ z + v₁‖^(-2 Re s) ≤ B then ‖eisSummandS s z v‖ ≤ (Im z)^(Re s) · B.	For Re s > 1, if ‖v₀ z + v₁‖^(-2 Re s) ≤ B then ‖eisSummandS s z v‖ ≤ (Im z)^(Re s) · B.
+unit41	RH.Paths.Scattering.hasSum_integral_eisSummandS	ACCURATE			For Re s > 1 and y > 0, v ↦ ∫₀¹ eisSummandS s (x+iy) v dx over v in ℤ² sums to ∫₀¹ of the pointwise sum over v.
+unit41	RH.Paths.Scattering.eisensteinE_constantTerm	STALE	says "proved"	For `Re s > 1` and `y > 0`, `∫₀¹ eisensteinE s (x + iy) dx = y^s + φ(s) · y^(1-s)`.	For Re s > 1 and y > 0, the integral over x in [0,1] of the Eisenstein series at x + iy equals y^s + φ(s)·y^(1-s).
+unit41	RH.Paths.Scattering.LaxPhillips.U_neg	MISSING	no docstring	In a Lax-Phillips system, U(s) applied after U(-s) is the identity on every vector.	In a Lax-Phillips system, U(s) applied after U(-s) is the identity on every vector.
+unit41	RH.Paths.Scattering.LaxPhillips.U_mem_Dm_orth	ACCURATE			In a Lax-Phillips system, for s ≥ 0, U(s) maps the interaction space K into the orthogonal complement of the incoming subspace.
+unit41	RH.Paths.Scattering.LaxPhillips.mem_Dp_of	ACCURATE			In a Lax-Phillips system, a vector orthogonal to K and to the incoming subspace lies in the outgoing subspace.
+unit41	RH.Paths.Scattering.LaxPhillips.Z_add	ACCURATE			In a Lax-Phillips system, for s, t ≥ 0 and x in K, Z(t+s) x = Z(t)(Z(s) x).
+unit41	RH.Paths.Scattering.LaxPhillips.norm_Z_le	ACCURATE			In a Lax-Phillips system, ‖Z(t) x‖ ≤ ‖x‖ for every real t and vector x.
+unit41	RH.Paths.Scattering.LaxPhillips.norm_eigenmode	MISSING	no docstring	In a Lax-Phillips system, if Z(t) x = exp(μ t)·x for all t ≥ 0, then for t ≥ 0, ‖Z(t) x‖ = exp(Re μ · t)·‖x‖.	In a Lax-Phillips system, if Z(t) x = exp(μ t)·x for all t ≥ 0, then for t ≥ 0, ‖Z(t) x‖ = exp(Re μ · t)·‖x‖.
+unit41	RH.Paths.Scattering.LaxPhillips.eigen_re_nonpos	ACCURATE			In a Lax-Phillips system, every eigenvalue μ of Z satisfies Re μ ≤ 0.
+unit41	RH.Paths.Scattering.LaxPhillips.resonance_re_le_half_of_LP	STALE	comments on what is reproved and on zero-free information, which the Lean does not state	Given `L.ModularSpectrum`, if `0 < Re s < 1/2` and `φ` has a pole at `s`, then `Re s ≤ 1/2`.	Assuming the Lax-Phillips spectrum matches the poles of φ in the strip, any s with 0 < Re s < 1/2 at which φ has a pole satisfies Re s ≤ 1/2.
+unit41	RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical	STALE	omits the hypothesis ModularSpectrum	Given `L.ModularSpectrum`, `RiemannHypothesis` holds iff every eigenvalue `μ` of the Lax-Phillips generator has `Re μ = -1/4`.	Assuming the Lax-Phillips eigenvalues are exactly the numbers s - 1/2 for poles s of φ in the strip 0 < Re s < 1/2, Mathlib RiemannHypothesis is equivalent to every eigenvalue having real part -1/4.
+unit41	RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay	STALE	omits the hypothesis ModularSpectrum	Given `L.ModularSpectrum`, `RiemannHypothesis` holds iff every nonzero eigenmode `x` in `K` with `Z t x = exp(μ t) x` for `t ≥ 0` satisfies `‖Z t x‖ ≤ exp(-t/4) ‖x‖` for `t ≥ 0`.	Assuming the Lax-Phillips eigenvalues are exactly the numbers s - 1/2 for poles s of φ in the strip, Mathlib RiemannHypothesis is equivalent to every nonzero eigenmode x in K satisfying ‖Z(t) x‖ ≤ exp(-t/4)‖x‖ for t ≥ 0.
+unit41	RH.Plans.HornWick.Arch.archKernel_eq_thesis	STALE	calls the thesis kernel sealed	The archimedean kernel defined here equals `RH.Thesis.archKernel` pointwise, by `rfl`.	For every real τ, the local archKernel τ equals RH.Thesis.archKernel τ by definitional unfolding.
+unit41	RH.Plans.HornWick.Wick.flipKernel_eq_ell2	MISSING	no docstring	flipKernel τ = 2π · ellipticKernel 2 τ for every real τ.	flipKernel τ = 2π · ellipticKernel 2 τ for every real τ.
+unit41	RH.Plans.HornWick.Wick.flipKernel_pos	MISSING	no docstring	flipKernel τ > 0 for every real τ.	flipKernel τ > 0 for every real τ.
+unit41	RH.Plans.HornWick.Wick.cosh_pole	STALE	explains the value as the photon place, which the Lean does not say	`cosh (π · (i/2)) = 0`.	The complex hyperbolic cosine of π times i/2 equals 0.
+unit41	RH.Plans.HornWick.Wick.sector_even	MISSING	no docstring	sectorKernel 1 τ = archKernel τ for every real τ.	sectorKernel 1 τ = archKernel τ for every real τ.
+unit41	RH.Plans.HornWick.Wick.sector_odd	MISSING	no docstring	sectorKernel (-1) τ = archKernelOdd τ for every real τ.	sectorKernel (-1) τ = archKernelOdd τ for every real τ.
+unit41	RH.Plans.HornWick.Wick.sector_cancel	STALE	refers to ζ·L(χ₋₃) and the Dedekind kernel, which the Lean does not mention	`sectorKernel 1 τ + sectorKernel (-1) τ = 2 · contKernel τ` for every real `τ`.	For every real τ, the sum of the sector kernels for signs +1 and -1 equals twice contKernel τ.
+unit41	RH.Plans.HornWick.Wick.sector_diff	ACCURATE			For every real τ, sectorKernel (-1) τ - sectorKernel 1 τ = 2 · flipKernel τ.
+unit41	RH.Plans.HornWick.Wick.weilForm_wick	ACCURATE			If the two integrals of ĝ²·contKernel and ĝ²·flipKernel over (0,∞) exist, weilForm x g equals (2·poleMoment² + (1/π)∫ ĝ² contKernel - 2 primeComb) minus (1/π)∫ ĝ² flipKernel.
+unit41	RH.Plans.HornWick.Wick.flipForm_nonneg	ACCURATE			For every real g, (1/π)·∫ over (0,∞) of ĝ(τ)²·flipKernel τ is nonnegative.
+unit41	RH.Plans.HornWick.Wick.weilForm_le_cont	STALE	claims strict strength of positivity statements, which the Lean does not state	If `ĝ²·contKernel` and `ĝ²·flipKernel` are integrable on `(0,∞)`, then `weilForm x g ≤ 2·poleMoment g² + (1/π)·∫ ĝ² contKernel - 2·primeComb x g`.	Under integrability of the two pieces, weilForm x g is at most 2·poleMoment² + (1/π)∫ ĝ² contKernel - 2 primeComb.
+unit41	RH.Plans.HornWick.Ladder.pow_succ_eq	ACCURATE			If x·x = t·x - d·1 in a K-algebra, then x^(n+1) = a_{n+1}·x - (d·a_n)·1 where a = chebA t d.
+unit41	RH.Plans.HornWick.Ladder.chebA_zero_of_pow_scalar	ACCURATE			If x·x = t·x - d·1, x is not a scalar and x^(n+1) = c·1, then chebA t d (n+1) = 0.
+unit41	RH.Plans.HornWick.Ladder.chebA_two	MISSING	no docstring	chebA t d 2 = t.	chebA t d 2 = t.
+unit41	RH.Plans.HornWick.Ladder.chebA_three	MISSING	no docstring	chebA t d 3 = t² - d.	chebA t d 3 = t² - d.
+unit41	RH.Plans.HornWick.Ladder.chebA_four	MISSING	no docstring	chebA t d 4 = t(t² - 2d).	chebA t d 4 = t(t² - 2d).
+unit41	RH.Plans.HornWick.Ladder.chebA_five	MISSING	no docstring	chebA t d 5 = t⁴ - 3d t² + d².	chebA t d 5 = t⁴ - 3d t² + d².
+unit41	RH.Plans.HornWick.Ladder.chebA_six	MISSING	no docstring	chebA t d 6 = t(t² - d)(t² - 3d).	chebA t d 6 = t(t² - d)(t² - 3d).
+unit41	RH.Plans.HornWick.Ladder.rung_two	STALE	block comment about orders 2 to 6 attached to a statement about order 2 only	`chebA t d 2 = 0` iff `t²/d = 0` (for `d ≠ 0`).	For d ≠ 0, chebA t d 2 vanishes if and only if t²/d = 0.
+unit41	RH.Plans.HornWick.Ladder.rung_three	MISSING	no docstring	For d ≠ 0, chebA t d 3 = d·(t²/d - 1).	For d ≠ 0, chebA t d 3 = d·(t²/d - 1).
+unit41	RH.Plans.HornWick.Ladder.rung_four	MISSING	no docstring	For d ≠ 0, chebA t d 4 = t·d·(t²/d - 2).	For d ≠ 0, chebA t d 4 = t·d·(t²/d - 2).
+unit41	RH.Plans.HornWick.Ladder.rung_five	MISSING	no docstring	For d ≠ 0, chebA t d 5 = d²·((t²/d)² - 3(t²/d) + 1).	For d ≠ 0, chebA t d 5 = d²·((t²/d)² - 3(t²/d) + 1).
+unit41	RH.Plans.HornWick.Ladder.rung_six	MISSING	no docstring	For d ≠ 0, chebA t d 6 = t·d²·((t²/d - 1)(t²/d - 3)).	For d ≠ 0, chebA t d 6 = t·d²·((t²/d - 1)(t²/d - 3)).
+unit41	RH.Plans.HornWick.Ladder.golden_factor	ACCURATE			For real s, s² - 3s + 1 = (s - φ²)(s - ψ²) where φ is the golden ratio and ψ its conjugate.
+unit41	RH.Plans.HornWick.Ladder.chebA_closed	ACCURATE			If d = r² and t = 2r cos θ, then sin θ · chebA t d n · r = r^n · sin(nθ).
+unit41	RH.Plans.HornWick.Ladder.chebA_eq_zero_iff	ACCURATE			For r > 0, d = r², t = 2r cos θ and 0 < θ < π, chebA t d n = 0 iff there is an integer k with kπ = nθ.
+unit41	RH.Plans.HornWick.Ladder.order_ladder	ACCURATE			For d > 0, t² < 4d, n ≥ 1 and chebA t d n = 0, there is an integer 0 < k < n with t²/d = 4 cos²(kπ/n).
+unit41	RH.Plans.HornWick.Ladder.chebA_zero_of_angle	STALE	adds an interpretation as projective order, not in the Lean	For `d > 0`, `n ≥ 1` and an integer `0 < k < n`, `chebA (2√d cos(kπ/n)) d n = 0`.	For d > 0, n ≥ 1 and an integer k with 0 < k < n, chebA at t = 2√d·cos(kπ/n) and d vanishes at index n.
+unit41	RH.Plans.HornWick.Ladder.hyperbolic_not_torsion	STALE	second half about powers of an element is not in the Lean	For `d > 0` and `2√d ≤ t`, `chebA t d (n+1) ≠ 0` for every `n`.	For d > 0 and t ≥ 2√d, chebA t d (n+1) is nonzero for every natural n.
+unit41	RH.Plans.HornWick.Ladder.quad_of_inverse	STALE	cites lemma names from other files	If `z·y = 1` and `y + z = t` (an integer) in a ring, then `y·y = t•y - 1•1`.	In a ring, if z·y = 1 and y + z equals the integer t, then y² = t·y - 1.
+unit41	RH.Plans.HornWick.Ladder.golden_s	STALE	cites a lemma name from another file	In a commutative ring, if `G² + G - 1 = 0` then `(G²)² - 3G² + 1 = 0`.	In a commutative ring, if G² + G - 1 = 0 then (G²)² - 3·G² + 1 = 0.
+unit41	RH.Plans.HornWick.Cusp.ladderS_two	MISSING	no docstring	ladderS 2 = 0, where ladderS n = 4 cos²(π/n).	ladderS 2 = 0, where ladderS n = 4 cos²(π/n).
+unit41	RH.Plans.HornWick.Cusp.ladderS_three	MISSING	no docstring	ladderS 3 = 1.	ladderS 3 = 1.
+unit41	RH.Plans.HornWick.Cusp.ladderS_four	MISSING	no docstring	ladderS 4 = 2.	ladderS 4 = 2.
+unit41	RH.Plans.HornWick.Cusp.ladderS_five	MISSING	no docstring	ladderS 5 = (golden ratio)².	ladderS 5 = (golden ratio)².
+unit41	RH.Plans.HornWick.Cusp.ladderS_six	MISSING	no docstring	ladderS 6 = 3.	ladderS 6 = 3.
+unit41	RH.Plans.HornWick.Cusp.ladderS_lt_four	ACCURATE			For n ≥ 2, ladderS n < 4.
+unit41	RH.Plans.HornWick.Cusp.ladderS_tendsto	ACCURATE			ladderS n tends to 4 as n tends to infinity.
+unit41	RH.Plans.HornWick.Cusp.edge_iff	STALE	claims two further equivalences that the Lean does not state	For `d > 0`, `t²/d = 4` iff `|t| = 2√d`.	For d > 0, t²/d = 4 if and only if |t| = 2√d.
+unit41	RH.Plans.HornWick.Cusp.lt_edge_iff	MISSING	no docstring	For d > 0, t²/d < 4 iff |t| < 2√d.	For d > 0, t²/d < 4 iff |t| < 2√d.
+unit41	RH.Plans.HornWick.Cusp.photon_hyperbolic	ACCURATE			For ℓ > 0 and ℓ ≠ 1, 4 < (ℓ+1)²/ℓ.
+unit41	RH.Plans.HornWick.Cusp.photon_outside_ladder	STALE	the clause about Frob is not part of the Lean	For `ℓ > 0` and every `n`, `chebA (ℓ+1) ℓ (n+1) ≠ 0`.	For ℓ > 0 and every natural n, chebA with parameters ℓ+1 and ℓ is nonzero at index n+1.
+unit41	RH.Plans.HornWick.Shed.Level.photon_eigen	ACCURATE			For a level with matrix B and μ = ℓ+1, B applied to the all-ones vector equals μ times the all-ones vector.
+unit41	RH.Plans.HornWick.Shed.Level.m_dot_B	ACCURATE			For a level, m·(B v) = μ·(m·v) for every v.
+unit41	RH.Plans.HornWick.Shed.Level.perp_of_eigen	ACCURATE			If B v = lam·v and lam ≠ μ, then m·v = 0.
+unit41	RH.Plans.HornWick.Shed.Level.only_photon_hyperbolic	STALE	adds a clause about s > 4 that the Lean does not state	Given `L.PhotonShedLadder`, every nonzero eigenvector `v` of `B` with eigenvalue `lam` has `lam = μ` or `lam²/ℓ ≤ 4`.	Assuming every eigenvector orthogonal to m has λ² ≤ 4ℓ, any nonzero eigenvector of B has eigenvalue μ = ℓ+1 or satisfies λ²/ℓ ≤ 4.
+unit41	RH.Plans.HornWick.Shed.Level.photon_s_gt_four	ACCURATE			For a level, 4 < μ²/ℓ.
+unit41	RH.Plans.HornWick.Shed.Level.photon_fr_even	ACCURATE			For every index i, m(fr i) = m(i).
+unit41	RH.Plans.HornWick.Shed.Level.odd_vanishes_at_shed	ACCURATE			If u(fr i) = -u(i) for all i and fr i = i, then u i = 0.
+unit41	RH.Plans.HornWick.Shed.Level.odd_perp_photon	ACCURATE			If u(fr i) = -u(i) for all i, then m·u = 0.
+unit41	RH.Plans.HornWick.Shed.Level.lapQuad_pairs	STALE	cites a lemma name from another file	`2·lapQuad D = Σᵢ Σⱼ Bᵢⱼ (Dᵢ mⱼ - Dⱼ mᵢ)² / (mᵢ mⱼ²)` for every `D`.	For every D, twice the Laplacian form equals the double sum of B_ij·(D_i m_j - D_j m_i)²/(m_i m_j²).
+unit41	RH.Plans.HornWick.Shed.Level.lapQuad_nonneg	MISSING	no docstring	lapQuad D ≥ 0 for every D.	lapQuad D ≥ 0 for every D.
+unit41	RH.Plans.HornWick.Shed.Level.lapQuad_photon	ACCURATE			lapQuad m = 0.
+unit41	RH.Plans.HornWick.Shed.Level.hodgeQ_photon	STALE	"the one positive direction" is not in the Lean	For a nonempty index type, `0 < hodgeQ m`.	For a level with nonempty index type, the Hodge form is strictly positive at the mass vector m.
+unit41	RH.Plans.HornWick.Shed.Level.hodgeQ_shed_eq	STALE	claims negative semidefiniteness and a spectral gap that the Lean does not state	If `Σ D = 0` then `hodgeQ D = -lapQuad D`.	If the entries of D sum to 0, then hodgeQ D = -lapQuad D.
+unit41	RH.Plans.HornWick.Shed.Level.hodgeQ_shed_nonpos	MISSING	no docstring	If Σ D = 0 then hodgeQ D ≤ 0.	If Σ D = 0 then hodgeQ D ≤ 0.
+unit41	RH.Plans.HornWick.Shed.Level.odd_sum_zero	ACCURATE			If D(fr i) = -D(i) for all i, then Σ D = 0.
+unit41	RH.Plans.HornWick.Shed.Level.hodgeQ_odd_nonpos	ACCURATE			If D(fr i) = -D(i) for all i, then hodgeQ D ≤ 0.
+unit41	RH.Plans.HornWick.ladderStatement_holds	MISSING	no docstring	`LadderStatement` holds.	LadderStatement holds: the three clauses relating zeros of chebA to angles kπ/n, the converse, and nonvanishing for t ≥ 2√d.
+unit41	RH.Plans.HornWick.cuspStatement_holds	MISSING	no docstring	`CuspStatement` holds.	CuspStatement holds: ladderS tends to 4, the edge equivalence, 4 < (ℓ+1)²/ℓ, ladderS 2 = 0, and archKernel τ = contKernel τ - 2π·ellipticKernel 2 τ.
+unit41	RH.Plans.HornWick.photonFree_of_shedIsWeil	STALE	describes the hypothesis as the open step and adds remarks about what is not used	From `ShedIsWeil L` one obtains `RH.Thesis.PhotonFree.PhotonFreePositivity`.	If for every window g with zero pole moment the Weil form equals minus the Hodge form of some degree-zero vector at some level, then photon-free Weil positivity holds.
+unit41	RH.Plans.HornWick.rh_of_shedIsWeil	STALE	status wording "the open step" and calls the hub sealed	From `ShedIsWeil L` one obtains Mathlib `RiemannHypothesis`.	If for every window g with zero pole moment the Weil form equals minus the Hodge form of some degree-zero vector at some level, then Mathlib RiemannHypothesis holds.
+unit41	RH.Plans.HornWick.rh_of_door	MISSING	no docstring	From a `Door` structure one obtains Mathlib `RiemannHypothesis`.	From a Door structure D, Mathlib RiemannHypothesis holds.
+unit41	RH.Plans.HornWick.Door.spectrum	ACCURATE			For each level k of a Door and nonzero eigenvector v of B with eigenvalue lam, either lam = μ and 4 < lam²/ℓ, or lam²/ℓ ≤ 4.
+unit41	RH.Plans.Horn.SpectralTriple.dEig_sq	MISSING	no docstring	For a spectral triple, (dEig j)² = lam j.	For a spectral triple, (dEig j)² = lam j.
+unit41	RH.Plans.Horn.SpectralTriple.dEig_nonneg	MISSING	no docstring	dEig j ≥ 0.	dEig j ≥ 0.
+unit41	RH.Plans.Horn.SpectralTriple.spar_ge	MISSING	no docstring	spar j ≥ -1/4.	spar j ≥ -1/4.
+unit41	RH.Plans.Horn.SpectralTriple.selberg_param	ACCURATE			For every j there is a complex r with r² = spar j and either Im r = 0 or (Re r = 0 and |Im r| ≤ 1/2).
+unit41	RH.Plans.Horn.SpectralTriple.trace_nonneg	ACCURATE			If H ≥ 0 on s ≥ -1/4, then T.trace H ≥ 0.
+unit41	RH.Plans.Horn.pd_nonneg	MISSING	no docstring	pd g s ≥ 0 for all g and s.	pd g s ≥ 0 for all g and s.
+unit41	RH.Plans.Horn.cosS_sq	MISSING	no docstring	cosS (r²) w = cos(r w).	cosS (r²) w = cos(r w).
+unit41	RH.Plans.Horn.hOf_pd	ACCURATE			hOf (pd g) r = (∫ g(w)·cos(r w) dw)² for real r.
+unit41	RH.Plans.Horn.SpectralTriple.trace_pd_nonneg	ACCURATE			For every real g, T.trace (pd g) ≥ 0.
+unit41	RH.Plans.Horn.muN_eq	ACCURATE			If every Dn n is compact, all trace formulas hold for adm, and the geometric terms are integrable, then for admissible h, muN n h = disc h + cont h + (hyp_n h - hyp_∞ h).
+unit41	RH.Plans.Horn.hornLimit_iff_hypConverges	STALE	adds a geometric reading (closed-geodesic length spectra) that the Lean does not state	Given compactness of each `Dn n`, the trace formulas for all `Dn n` and `Dc`, and integrability, `HornLimit adm Dn Dc ↔ HypConverges adm Dn Dc`.	Under compactness, trace formulas and integrability, HornLimit is equivalent to the hyperbolic terms Hyp_n(h) - Hyp_∞(h) tending to 0 for every admissible h.
+unit41	RH.Plans.Horn.reg_limit	ACCURATE			Under HornLimit and GeomLimit, for admissible h, disc_n h - log n · g0 h tends to Dc.disc h + Dc.cont h - Dc.par h + ∫ h·ellDensity.
+unit41	RH.Plans.Horn.gamma_cancel	ACCURATE			For integrable h with h·reDigammaHalf and h·contDensityZeta integrable, ∫ h·ellDensity + ∫ h·(contDensityGamma + contDensityZeta) = -g0 h · log(2π²) + zetaPart h.
+unit41	RH.Plans.Horn.limitPairing_eq_zeta	ACCURATE			If cont is the scattering term and adm is OK, then limitPairing Dc h = disc h - g0 h · log(2π²) - par h + zetaPart h for admissible h.
+unit41	RH.Plans.Horn.horn_regularised_zeta	ACCURATE			Under HornLimit, GeomLimit, ContIsScattering and AdmOK, for admissible h, disc_n h - log n · g0 h tends to Dc.disc h - g0 h · log(2π²) - Dc.par h + zetaPart h.
+unit41	RH.Plans.Horn.posTest_pd	ACCURATE			If hOf (pd g) is admissible then pd g is a positive test function.
+unit41	RH.Plans.Horn.disc_nonneg	ACCURATE			If D.disc is the trace pairing of the spectral triple T and H is a positive test function, then D.disc (hOf H) ≥ 0.
+unit41	RH.Plans.Horn.pileup_lower_bound	ACCURATE			Under positive triples at every level, HornLimit, GeomLimit, a positive test function H and ε > 0, eventually -(log n · g0 (hOf H)) < limitPairing Dc (hOf H) + ε.
+unit41	RH.Plans.Horn.pileup_vacuous	ACCURATE			If g0 h > 0 then for every real c, eventually -(log n · g0 h) < c.
+unit41	RH.Plans.Horn.g0_pos	ACCURATE			If h is continuous, nonnegative, integrable and positive at some point, then g0 h > 0.
+unit41	RH.Plans.Horn.hornPositivity_iff_zeta_form	ACCURATE			Given ContIsScattering and AdmOK, HornPositivity holds iff for every positive test function H, g0(hOf H)·log(2π²) + par(hOf H) ≤ disc(hOf H) + zetaPart(hOf H).
+unit41	RH.Plans.Horn.limitPairing_eq_arch_sub_lefschetz	STALE	compares with a named trace formula and omits the named hypotheses	Given `ContIsScattering`, `AdmOK` and `ZetaPartIsPrimeSum`, `limitPairing Dc h = archOne Dc h - lefschetzOne h` for admissible `h`.	Under the scattering, admissibility and prime-sum hypotheses, the limit pairing equals the archimedean part minus twice a von Mangoldt sum, for admissible h.
+unit41	RH.Plans.Horn.vonMangoldt_sq_weight	ACCURATE			Λ(n²)/√(n²) = Λ(n)/n for every natural n.
+unit41	RH.Plans.Horn.prime_sum_squares	ACCURATE			The sum over n of Λ(n)/n · G(2 log n) equals the sum over m of the indicator of perfect squares times Λ(m)/√m · G(log m).
+unit41	RH.Plans.Horn.digamma_line_shift	STALE	states the equality for real parts and adds a claim about a density, neither in the Lean	For real `r`, `digamma (1/2 + r i) = digamma (1/4 + ((2r - i/2)/2) i)`.	For real r, the complex digamma at 1/2 + ir equals the digamma at 1/4 + i(2r - i/2)/2.
+unit41	RH.Plans.Horn.contDensityGamma_eq_arch	MISSING	no docstring	contDensityGamma r = (1/(2π)) · archKernelC (2r - i/2) for real r.	contDensityGamma r = (1/(2π)) · archKernelC (2r - i/2) for real r.
+unit41	RH.Plans.Horn.rh_of_hornLimit	STALE	calls the hub sealed and uses status wording "named gaps"	From `HornLimit`, `PositivityDescends` and `HornBridge` one obtains Mathlib `RiemannHypothesis`.	If HornLimit holds, HornLimit implies HornPositivity, and HornPositivity implies photon-free Weil positivity, then Mathlib RiemannHypothesis holds.
+unit41	RH.AttackCurves.re_div_one_sub_gt	MISSING	no docstring	If ‖w‖ < 1 then -1/2 < Re(w/(1-w)).	If ‖w‖ < 1 then -1/2 < Re(w/(1-w)).
+unit41	RH.AttackCurves.ihara_closure_of_trace_bound	ACCURATE			If the complex numbers α_i satisfy α(σ i)·α(i) = q with q > 0 and every power sum has norm at most C·q^(n/2) for n ≥ 1, then ‖α i‖ = √q for every i.
+unit41	RH.AttackCurves.weil_rh_of_hodge	STALE	labels the conclusion as the Riemann hypothesis for a curve and names a trick	Given a symmetric bilinear form `B` with the stated intersection numbers for `f₁, f₂, Δ, Γ n`, the trace identity `B (Γ n) Δ = q^n + 1 - Σ α_i^n` for `n ≥ 1`, and `HodgeHyp B (f₁ + f₂)`, every `α i` has norm `√q`.	Given the listed intersection numbers, the trace identity for every n ≥ 1, closure of α under α ↦ q/α, and the Hodge hypothesis on f₁ + f₂, every α_i has absolute value √q.
+unit41	RH.AttackCurves.trace_bound_of_closed	ACCURATE			If every ‖α i‖ = √q then ‖Σ α_i^n‖ ≤ card(ι)·(√q)^n.
+unit41	RH.AttackCurves.closed_iff_trace_bound	ACCURATE			For α closed under α ↦ q/α with q > 0, all ‖α i‖ = √q iff there is C with ‖Σ α_i^n‖ ≤ C·(√q)^n for all n ≥ 1.
+unit41	RH.AttackCurves.autocorr_vanishes	STALE	adds a claim about trace pairings and zeros that the Lean does not state	If `g w = 0` whenever `|w| > a` and `|t| > 2a`, then `∫ g(w)·g(w+t) dw = 0`.	If g vanishes outside [-a, a] and |t| > 2a, then the integral of g(w)·g(w+t) over ℝ is 0.
+unit41	RH.AttackCurves.power_sum_vanishes_roots_of_unity	STALE	adds claims about a closure theorem and windows that the Lean does not state	For `K ≥ 2` and `0 < n < K`, `Σ_{j<K} (R·exp(2πi/K)^j)^n = 0`.	For K ≥ 2 and 0 < n < K, the sum over j < K of (R·ω^j)^n is 0 where ω = exp(2πi/K) and R is any complex number.
