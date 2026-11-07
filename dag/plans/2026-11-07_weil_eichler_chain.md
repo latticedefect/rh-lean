@@ -102,6 +102,8 @@ correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J
   level-dependent full field. (G1) as a statement: the `α`-restriction of the roof place of `(E, C ⊕ D)` (the comap of
   `moduliPlace κ (N ℓ) E (C ⊕ D)` to the roof) is the comap of `moduliPlace κ N E C` to level `N`. Needs, first: the roof
   inside `modularFunctionFieldFullC K (N ℓ)`, and the two full fields compared (`FullC K N` vs `FullC K (N ℓ)`).
+  Both COMPILED (`G1Fields.lean`: `roof_le_full`, `full_le_full`). Next: `moduliPlace κ (N ℓ) E (C ⊕ D)` restricted to
+  `FullC K N` equals `moduliPlace κ N E C` (FLT's `moduliPlaceOfPoint` on `Gamma0Pair`, `Def_ModularCurve_ModuliPlace.lean`).
 
 ## Where it sits on the routes
 
