@@ -1,0 +1,17 @@
+{
+ "unit": "unit44",
+ "why": "Tom 2026-11-07 (\"Natural Hodge first\"): unit 44 files the natural Hodge wiring (dag/plans/2026-11-06_natural_hodge_route.md): the Hodge hypothesis on every Brandt level, a window realisation on a tower of Brandt levels gives a NaturalHodgeRealisation, fibre maps between levels, and the one open input windowRealisation_tower, which implies RH through rh_of_natural. Source intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (committed b2965102).",
+ "tom": "Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'",
+ "source_root": "intake/raw",
+ "files": [
+  {"module": "Plans.Nov07.NaturalHodgeWiring", "file": "plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean",
+   "why": "the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural"}
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_",
+ "open": ["RH.NaturalHodgeWiring.windowRealisation_tower"],
+ "review": ["dag/triage/docstrings_u44.tsv"],
+ "chapter": "c46_unit44_natural_hodge",
+ "title": "Unit 44: the natural Hodge route wired (2026-11-07)",
+ "intro": "From intake/raw natural\\_hodge (Tom: ``Natural Hodge first''). The Hodge hypothesis on every Brandt level; a window realisation on a tower of Brandt levels gives a natural Hodge realisation; fibre maps between levels; the open input \\texttt{windowRealisation\\_tower} and its composition with \\texttt{rh\\_of\\_natural}."
+}

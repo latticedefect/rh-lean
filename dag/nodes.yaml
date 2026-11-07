@@ -30354,3 +30354,363 @@ nodes:
     source: "intake/raw/plans_2026-11-02/rh_curves/TriangleGroups.lean (whole file; commit a2aecd06, orders of the finite (2,3,n) quotient groups (kernel data)) :: RH.Plans.RHCurves.riemann_hurwitz @ a2aecd06 (intake copy intake/raw/plans_2026-11-02/rh_curves/TriangleGroups.lean; unit41)"
     receipts: []
     blueprint: thm:rh-rhcurves-riemann-hurwitz
+  - id: RH_NaturalHodgeWiring_brandtForm_apply
+    name: RH.NaturalHodgeWiring.brandtForm_apply
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u v : Fin B.H → ℂ) : brandtForm B u v = -(B.ip u v).re + 2 * pc B u * pc B v / B.mass`. The value of `brandtForm` on two vectors. Proof path: the natural Hodge route; unfolding lemma for the form of a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_apply @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-apply
+  - id: RH_NaturalHodgeWiring_brandtForm_symm
+    name: RH.NaturalHodgeWiring.brandtForm_symm
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u v : Fin B.H → ℂ) : brandtForm B u v = brandtForm B v u`. `brandtForm` is symmetric. Proof path: the natural Hodge route; the `symm` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_symm @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-symm
+  - id: RH_NaturalHodgeWiring_pc_photon
+    name: RH.NaturalHodgeWiring.pc_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `: pc B (photon B.H) = B.mass`. The photon coefficient of the all-ones vector is the mass. Proof path: the natural Hodge route; evaluates `brandtForm` on the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.pc_photon @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-pc-photon
+  - id: RH_NaturalHodgeWiring_ip_photon_right_re
+    name: RH.NaturalHodgeWiring.ip_photon_right_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : Fin B.H → ℂ) : (B.ip u (photon B.H)).re = pc B u`. The real part of `⟪u, 𝟙⟫` is the photon coefficient of `u`. Proof path: the natural Hodge route; evaluates `brandtForm` against the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.ip_photon_right_re @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-ip-photon-right-re
+  - id: RH_NaturalHodgeWiring_brandtForm_photon_right
+    name: RH.NaturalHodgeWiring.brandtForm_photon_right
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (u : Fin B.H → ℂ) : brandtForm B u (photon B.H) = pc B u`. For a nonempty level, `B(u, 𝟙)` is the photon coefficient of `u`. Proof path: the natural Hodge route; identifies `B`-orthogonality to the photon with vanishing photon coefficient, for the Hodge hypothesis of a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_photon_right @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-photon-right
+  - id: RH_NaturalHodgeWiring_brandtForm_photon_left
+    name: RH.NaturalHodgeWiring.brandtForm_photon_left
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (u : Fin B.H → ℂ) : brandtForm B (photon B.H) u = pc B u`. For a nonempty level, `B(𝟙, u)` is the photon coefficient of `u`. Proof path: the natural Hodge route; evaluates `brandtForm` with the photon on the left, for the Hodge hypothesis of a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_photon_left @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-photon-left
+  - id: RH_NaturalHodgeWiring_brandtForm_unit_pos
+    name: RH.NaturalHodgeWiring.brandtForm_unit_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) : 0 < brandtForm B (unitPhoton B) (unitPhoton B)`. The unit photon has `B(H, H) > 0` at a nonempty Brandt level. Proof path: the natural Hodge route; the `pos` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_unit_pos @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-unit-pos
+  - id: RH_NaturalHodgeWiring_brandtForm_orth
+    name: RH.NaturalHodgeWiring.brandtForm_orth
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (u : Fin B.H → ℂ) (hu : B.ip (photon B.H) u = 0) : brandtForm B u (unitPhoton B) = 0`. A vector with `⟪𝟙, u⟫ = 0` is `B`-orthogonal to the unit photon. Proof path: the natural Hodge route; the `orth` field of the natural Hodge level, applied to the cusp vectors `v g`.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_orth @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-orth
+  - id: RH_NaturalHodgeWiring_brandtLevel_hodgeHyp
+    name: RH.NaturalHodgeWiring.brandtLevel_hodgeHyp
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) : RH.WeilCS.HodgeHyp (brandtForm B) (unitPhoton B)`. At a nonempty Brandt level, `B(D, H) = 0` implies `B(D, D) ≤ 0` for the form `brandtForm` and the unit photon `H`. Proof path: the natural Hodge route; the Hodge hypothesis of a Brandt level, the `hodge` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtLevel_hodgeHyp @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtlevel-hodgehyp
+  - id: RH_NaturalHodgeWiring_opR_apply
+    name: RH.NaturalHodgeWiring.opR_apply
+    tier: Theorem
+    statement: >-
+      Lean statement: `(M : Matrix (Fin B.H) (Fin B.H) ℂ) (u : Fin B.H → ℂ) : opR B M u = M *ᵥ u`. `opR M u` is `M *ᵥ u`. Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.opR_apply @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-opr-apply
+  - id: RH_NaturalHodgeWiring_pc_mulVec
+    name: RH.NaturalHodgeWiring.pc_mulVec
+    tier: Theorem
+    statement: >-
+      Lean statement: `(M : Matrix (Fin B.H) (Fin B.H) ℂ) (lam : ℝ) (hsa : ∀ u v, B.ip (M *ᵥ u) v = B.ip u (M *ᵥ v)) (hph : M *ᵥ photon B.H = (lam : ℂ) • photon B.H) (u : Fin B.H → ℂ) : pc B (M *ᵥ u) = lam * pc B u`. A matrix that is self-adjoint for the Eichler inner product and has photon eigenvalue `λ` multiplies the photon coefficient by `λ`. Proof path: the natural Hodge route; transports the photon structure through the Brandt matrices.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.pc_mulVec @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-pc-mulvec
+  - id: RH_NaturalHodgeWiring_brandtForm_mulVec_left
+    name: RH.NaturalHodgeWiring.brandtForm_mulVec_left
+    tier: Theorem
+    statement: >-
+      Lean statement: `(M : Matrix (Fin B.H) (Fin B.H) ℂ) (lam : ℝ) (hsa : ∀ u v, B.ip (M *ᵥ u) v = B.ip u (M *ᵥ v)) (hph : M *ᵥ photon B.H = (lam : ℂ) • photon B.H) (u v : Fin B.H → ℂ) : brandtForm B (M *ᵥ u) v = brandtForm B u (M *ᵥ v)`. A matrix that is self-adjoint for the Eichler inner product and has real photon eigenvalue is self-adjoint for `brandtForm`. Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_mulVec_left @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-mulvec-left
+  - id: RH_NaturalHodgeWiring_brandtForm_invol
+    name: RH.NaturalHodgeWiring.brandtForm_invol
+    tier: Theorem
+    statement: >-
+      Lean statement: `(M : Matrix (Fin B.H) (Fin B.H) ℂ) (hsa : ∀ u v, B.ip (M *ᵥ u) v = B.ip u (M *ᵥ v)) (hsq : M * M = 1) (hph : M *ᵥ photon B.H = photon B.H) (u v : Fin B.H → ℂ) : brandtForm B (M *ᵥ u) (M *ᵥ v) = brandtForm B u v`. An involutive matrix, self-adjoint for the Eichler inner product and fixing the photon, is a `brandtForm`-isometry. Proof path: the natural Hodge route; the `F_isom` field of the natural Hodge level, with the Atkin–Lehner involution as Fricke.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_invol @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-invol
+  - id: RH_NaturalHodgeWiring_photonProj_apply
+    name: RH.NaturalHodgeWiring.photonProj_apply
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : Fin B.H → ℂ) : photonProj B u = (pc B u / B.mass) • photon B.H`. The value of the photon projection. Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.photonProj_apply @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-photonproj-apply
+  - id: RH_NaturalHodgeWiring_brandtForm_photonProj_left
+    name: RH.NaturalHodgeWiring.brandtForm_photonProj_left
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (u v : Fin B.H → ℂ) : brandtForm B (photonProj B u) v = pc B u * pc B v / B.mass`. `B(Π u, v) = (Re ⟪𝟙, u⟫)(Re ⟪𝟙, v⟫) / mass` for the photon projection `Π`. Proof path: the natural Hodge route; shows the photon projection is `B`-self-adjoint, for the Hecke operator at the level prime.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_photonProj_left @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-photonproj-left
+  - id: RH_NaturalHodgeWiring_brandtForm_photonProj_selfAdj
+    name: RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (u v : Fin B.H → ℂ) : brandtForm B (photonProj B u) v = brandtForm B u (photonProj B v)`. The photon projection is self-adjoint for `brandtForm`. Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level at the level prime.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-brandtform-photonproj-selfadj
+  - id: RH_NaturalHodgeWiring_photonProj_photon
+    name: RH.NaturalHodgeWiring.photonProj_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) : photonProj B (photon B.H) = photon B.H`. The photon projection fixes the all-ones vector. Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level at the level prime.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.photonProj_photon @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-photonproj-photon
+  - id: RH_NaturalHodgeWiring_photonProj_eq
+    name: RH.NaturalHodgeWiring.photonProj_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (u : Fin B.H → ℂ) : photonProj B u = brandtForm B u (unitPhoton B) • unitPhoton B`. The photon projection is `u ↦ B(u, H) • H` for the unit photon `H`. Proof path: the natural Hodge route; shows the scaling maps between levels commute with the photon projection.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.photonProj_eq @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-photonproj-eq
+  - id: RH_NaturalHodgeWiring_coprime_of_prime_ne
+    name: RH.NaturalHodgeWiring.coprime_of_prime_ne
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ℓ : ℕ} (hℓ : ℓ.Prime) (h : ℓ ≠ p) : Nat.Coprime ℓ p`. A prime different from the level prime is coprime to it. Proof path: the natural Hodge route; lets the Brandt photon law apply at every prime other than the level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.coprime_of_prime_ne @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-coprime-of-prime-ne
+  - id: RH_NaturalHodgeWiring_T_selfAdj
+    name: RH.NaturalHodgeWiring.T_selfAdj
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (u v : Fin B.H → ℂ) : B.ip (B.T n *ᵥ u) v = B.ip u (B.T n *ᵥ v)`. Every Brandt matrix is self-adjoint for the Eichler inner product. Proof path: the natural Hodge route; the self-adjointness input of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.T_selfAdj @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-t-selfadj
+  - id: RH_NaturalHodgeWiring_T_photon_real
+    name: RH.NaturalHodgeWiring.T_photon_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ℓ : ℕ} (hℓ : ℓ.Prime) (h : ℓ ≠ p) : B.T ℓ *ᵥ photon B.H = (((ℓ : ℝ) + 1 : ℝ) : ℂ) • photon B.H`. At a prime `ℓ` different from the level, `T ℓ` multiplies the photon by `ℓ + 1`. Proof path: the natural Hodge route; the photon eigenvalue input of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.T_photon_real @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-t-photon-real
+  - id: RH_NaturalHodgeWiring_T_level_photon_real
+    name: RH.NaturalHodgeWiring.T_level_photon_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `: B.T p *ᵥ photon B.H = ((1 : ℝ) : ℂ) • photon B.H`. The Atkin–Lehner involution fixes the photon. Proof path: the natural Hodge route; the Fricke photon input of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.T_level_photon_real @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-t-level-photon-real
+  - id: RH_NaturalHodgeWiring_heckeHat_selfAdj
+    name: RH.NaturalHodgeWiring.heckeHat_selfAdj
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) (a b : Fin B.H → ℂ) : brandtForm B (heckeHat B ℓ a) b = brandtForm B a (heckeHat B ℓ b)`. `heckeHat B ℓ` is self-adjoint for `brandtForm` at every prime `ℓ`. Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.heckeHat_selfAdj @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-heckehat-selfadj
+  - id: RH_NaturalHodgeWiring_heckeHat_F
+    name: RH.NaturalHodgeWiring.heckeHat_F
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ℓ : ℕ) (a : Fin B.H → ℂ) : heckeHat B ℓ (opR B (B.T p) a) = opR B (B.T p) (heckeHat B ℓ a)`. `heckeHat B ℓ` commutes with the Atkin–Lehner involution. Proof path: the natural Hodge route; the `T_F` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.heckeHat_F @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-heckehat-f
+  - id: RH_NaturalHodgeWiring_heckeHat_photon
+    name: RH.NaturalHodgeWiring.heckeHat_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) : heckeHat B ℓ (photon B.H) = ((ℓ : ℝ) + 1) • photon B.H`. `heckeHat B ℓ` multiplies the all-ones photon by `ℓ + 1` at every prime `ℓ`. Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.heckeHat_photon @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-heckehat-photon
+  - id: RH_NaturalHodgeWiring_heckeHat_H
+    name: RH.NaturalHodgeWiring.heckeHat_H
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) : heckeHat B ℓ (unitPhoton B) = ((ℓ : ℝ) + 1) • unitPhoton B`. `heckeHat B ℓ` multiplies the unit photon by `ℓ + 1` at every prime `ℓ`. Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.heckeHat_H @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-heckehat-h
+  - id: RH_NaturalHodgeWiring_penForm_apply
+    name: RH.NaturalHodgeWiring.penForm_apply
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ℓ : ℕ) (u v : Fin B.H → ℝ) : penForm B ℓ u v = -(B.pen ℓ (toC B u) (toC B v)).re`. The value of `penForm`. Proof path: the natural Hodge route; unfolding lemma for the pencil form of a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.penForm_apply @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-penform-apply
+  - id: RH_NaturalHodgeWiring_pen_photon_right
+    name: RH.NaturalHodgeWiring.pen_photon_right
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (u : Fin B.H → ℂ) : B.pen ℓ u (photon B.H) = -(((ℓ : ℂ) - 1) ^ 2) * B.ip u (photon B.H)`. At a prime `ℓ` prime to the level, `pen ℓ u 𝟙 = -(ℓ - 1)² ⟪u, 𝟙⟫`. Proof path: the natural Hodge route; identifies orthogonality to the photon for the pencil form of a Brandt level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.pen_photon_right @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-pen-photon-right
+  - id: RH_NaturalHodgeWiring_pencilLevel_hodgeHyp
+    name: RH.NaturalHodgeWiring.pencilLevel_hodgeHyp
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) : RH.WeilCS.HodgeHyp (penForm B ℓ) (fun _ => (1 : ℝ))`. On the real vectors of the Brandt module at a prime `ℓ` prime to the level, `penForm B ℓ D 𝟙 = 0` implies `penForm B ℓ D D ≤ 0`. Proof path: the natural Hodge route; the Hodge hypothesis of the pencil form of a Brandt level, from the cusp positivity of the pencil.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.pencilLevel_hodgeHyp @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-pencillevel-hodgehyp
+  - id: RH_NaturalHodgeWiring_FibreMap_ι_apply
+    name: RH.NaturalHodgeWiring.FibreMap.ι_apply
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : Fin B.H → ℂ) (j : Fin B'.H) : F.ι u j = ((F.d ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * u (F.pr j)`. The coordinates of `F.ι u`. Proof path: the natural Hodge route; unfolding lemma for the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.ι_apply @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-apply
+  - id: RH_NaturalHodgeWiring_FibreMap_sum_fibre
+    name: RH.NaturalHodgeWiring.FibreMap.sum_fibre
+    tier: Theorem
+    statement: >-
+      Lean statement: `(f : Fin B.H → ℂ) : ∑ j, f (F.pr j) * (((B'.weight j)⁻¹ : ℝ) : ℂ) = ((F.d : ℝ) : ℂ) * ∑ i, f i * (((B.weight i)⁻¹ : ℝ) : ℂ)`. A sum over the finer class set of a function pulled back along `pr`, weighted by `1/w'`, is `d` times the corresponding sum over the coarser class set weighted by `1/w`. Proof path: the natural Hodge route; the fibre-mass computation behind the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.sum_fibre @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-sum-fibre
+  - id: RH_NaturalHodgeWiring_FibreMap_ip_ι
+    name: RH.NaturalHodgeWiring.FibreMap.ip_ι
+    tier: Theorem
+    statement: >-
+      Lean statement: `(a b : Fin B.H → ℂ) : B'.ip (F.ι a) (F.ι b) = B.ip a b`. The scaling map `ι` is an isometry for the Eichler inner products. Proof path: the natural Hodge route; the `ι_B` input of the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.ip_ι @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-ip
+  - id: RH_NaturalHodgeWiring_FibreMap_mass_eq
+    name: RH.NaturalHodgeWiring.FibreMap.mass_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `: B'.mass = F.d * B.mass`. The mass of the finer level is `d` times the mass of the coarser one. Proof path: the natural Hodge route; normalises the photon under the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.mass_eq @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-mass-eq
+  - id: RH_NaturalHodgeWiring_FibreMap_ι_photon
+    name: RH.NaturalHodgeWiring.FibreMap.ι_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `: F.ι (photon B.H) = (F.d ^ (-(1 / 2 : ℝ))) • photon B'.H`. `ι` sends the all-ones vector to `d^{-1/2}` times the all-ones vector. Proof path: the natural Hodge route; the photon input of the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.ι_photon @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-photon
+  - id: RH_NaturalHodgeWiring_FibreMap_pc_ι
+    name: RH.NaturalHodgeWiring.FibreMap.pc_ι
+    tier: Theorem
+    statement: >-
+      Lean statement: `(a : Fin B.H → ℂ) : pc B' (F.ι a) = F.d ^ (1 / 2 : ℝ) * pc B a`. The photon coefficient of `ι a` is `d^{1/2}` times that of `a`. Proof path: the natural Hodge route; the photon input of the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.pc_ι @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-pc
+  - id: RH_NaturalHodgeWiring_FibreMap_brandtForm_ι
+    name: RH.NaturalHodgeWiring.FibreMap.brandtForm_ι
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) (a b : Fin B.H → ℂ) : brandtForm B' (F.ι a) (F.ι b) = brandtForm B a b`. `ι` is an isometry for `brandtForm`. Proof path: the natural Hodge route; the `ι_B` field of the natural Hodge level, from the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.brandtForm_ι @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-brandtform
+  - id: RH_NaturalHodgeWiring_FibreMap_ι_unitPhoton
+    name: RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hH : 0 < B.H) : F.ι (unitPhoton B) = unitPhoton B'`. `ι` sends the unit photon of the coarser level to the unit photon of the finer one. Proof path: the natural Hodge route; the `ι_H` field of the natural Hodge level, from the scaling maps between levels.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-unitphoton
+  - id: RH_NaturalHodgeWiring_FibreMap_ι_mulVec
+    name: RH.NaturalHodgeWiring.FibreMap.ι_mulVec
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ℓ : ℕ) (hℓ : ℓ.Prime) (u : Fin B.H → ℂ) : F.ι (B.T ℓ *ᵥ u) = B'.T ℓ *ᵥ F.ι u`. `ι` commutes with the Brandt matrix `T ℓ` at every prime `ℓ`. Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level, from the Hecke law of the forgetful map of class sets.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.FibreMap.ι_mulVec @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-fibremap-mulvec
+  - id: RH_NaturalHodgeWiring_windowRealisation_tower
+    name: RH.NaturalHodgeWiring.windowRealisation_tower
+    tier: Conjecture
+    statement: >-
+      Lean statement: `: windowRealisation_tower_statement`. A window realisation on a tower of Brandt levels exists. Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.windowRealisation_tower @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-windowrealisation-tower
+  - id: RH_NaturalHodgeWiring_frickeW_eq_of_window
+    name: RH.NaturalHodgeWiring.frickeW_eq_of_window
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) (g : ℝ → ℝ) (hg : IsWindow x g) : frickeW g = g`. A window is fixed by the Fricke reflection of the log chart. Proof path: the natural Hodge route; turns the Fricke-fixedness of `v x g` into the `F_U` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.frickeW_eq_of_window @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-frickew-eq-of-window
+  - id: RH_NaturalHodgeWiring_WindowRealisationTower_pc_v
+    name: RH.NaturalHodgeWiring.WindowRealisationTower.pc_v
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) (hx : 1 < x) (g : ℝ → ℝ) (hg : IsWindow x g) (hM : poleMoment g = 0) : pc (R.B x) (R.v x g) = 0`. The photon coefficient of `v x g` vanishes on photon-free windows. Proof path: the natural Hodge route; the cusp input of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.WindowRealisationTower.pc_v @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-windowrealisationtower-pc-v
+  - id: RH_NaturalHodgeWiring_WindowRealisationTower_photonProj_v
+    name: RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) (hx : 1 < x) (g : ℝ → ℝ) (hg : IsWindow x g) (hM : poleMoment g = 0) : photonProj (R.B x) (R.v x g) = 0`. The photon projection of `v x g` vanishes on photon-free windows. Proof path: the natural Hodge route; identifies `heckeHat` with `T ℓ` on the window vectors, for the Hecke field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-windowrealisationtower-photonproj-v
+  - id: RH_NaturalHodgeWiring_WindowRealisationTower_heckeHat_v
+    name: RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) (hx : 1 < x) (ℓ : ℕ) (g : ℝ → ℝ) (hg : IsWindow x g) (hM : poleMoment g = 0) : heckeHat (R.B x) ℓ (R.v x g) = (R.B x).T ℓ *ᵥ R.v x g`. On the vector `v x g` of a photon-free window, `heckeHat` is the Brandt matrix. Proof path: the natural Hodge route; the `T_U` field of the natural Hodge level.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-windowrealisationtower-heckehat-v
+  - id: RH_NaturalHodgeWiring_WindowRealisationTower_ι_photonProj
+    name: RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x y : ℝ) (hx : 1 < x) (hxy : x ≤ y) (u : Fin (R.B x).H → ℂ) : R.ι x y (photonProj (R.B x) u) = photonProj (R.B y) (R.ι x y u)`. The scaling maps of a window realisation commute with the photon projection. Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level at the level prime.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-windowrealisationtower-photonproj
+  - id: RH_NaturalHodgeWiring_riemannHypothesis_of_windowRealisation_tower
+    name: RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : windowRealisation_tower_statement) : _root_.RiemannHypothesis`. If a window realisation on a tower of Brandt levels exists, then `RiemannHypothesis` holds. Proof path: the natural Hodge route; the Hodge hypothesis of each Brandt level, the natural Hodge level built from it and the door `rh_of_natural`, applied to the single open input.
+    source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
+    receipts: []
+    blueprint: thm:rh-naturalhodgewiring-riemannhypothesis-of-windowrealisation-tower

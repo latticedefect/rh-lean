@@ -150,6 +150,13 @@ def config(bundle):
         i = nd['rh'].replace('.', '_'); k = i.lower(); j = 2
         while k in seen_ids: i = nd['rh'].replace('.', '_') + f'_{j}'; k = i.lower(); j += 1
         seen_ids[k] = 1; nd['id'] = i
+    # unit 44: spec `open` (source names): statements with no proof in the source. The node is marked `open`: its frozen
+    # statement keeps `by sorry` and gets no solution (vendor.py skips it and cuts its declaration from the vendored module);
+    # `record` registers it as a Conjecture with no ledger row, as widen_core. Nothing else in the module may use it.
+    OPEN = set(SPEC.get('open', []))
+    for nd in nodes:
+        if nd['src'] in OPEN: nd['open'] = True
+    if RUN is not None: assert OPEN <= {nd['src'] for nd in nodes}, ('open statement is not a node', OPEN - {nd['src'] for nd in nodes})
     bundles = {}
     for m, n in bundle: bundles.setdefault('Def_' + m.split('.')[-1] if not SPEC.get('bundle_prefix') else SPEC['bundle_prefix'] + m.split('.')[-1], []).append([m, n])
     cfg = {'unit': U, 'source_kind': 'plan', 'source_root': SR, 'why': SPEC['why'],
@@ -251,12 +258,13 @@ elif STEP == 'record':
     for n in cfg['nodes']:
         m = MOD[n['module']]; nid = n.get('id', n['rh'].replace('.', '_')); th = open(f'{REPO}/Theorems/Thm_{nid}.lean', encoding='utf-8').read()
         lab = re.search(r'@\[blueprint "([^"]+)"', th).group(1); labs[n['rh']] = lab
-        sig = re.search(r'^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma) \S+(.*?):= by p2m_exact_reverting', th, re.S | re.M).group(1)
+        sig = re.search(r'^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma) \S+(.*?):= by ' + ('sorry' if n.get('open') else 'p2m_exact_reverting'), th, re.S | re.M).group(1)
         sig = ' '.join(sig.split()).replace('`', "'")
         role = T.get(n['src'], [''] * 6, file=MOD[n['module']]['file']); rv = review().get(n['src'], {})
         words = ((' ' + rv['words']) if rv.get('words') else '') + (f" Route: {role[4]}; {role[5]}." if len(role) > 5 and role[4] else '')
-        nodes.append(f"  - id: {nid}\n    name: {n['rh']}\n    tier: Theorem\n    statement: >-\n      Lean statement: `{sig}`.{q(words) if False else words}\n"
+        nodes.append(f"  - id: {nid}\n    name: {n['rh']}\n    tier: {'Conjecture' if n.get('open') else 'Theorem'}\n    statement: >-\n      Lean statement: `{sig}`.{q(words) if False else words}\n"
                      f"    source: \"{q(m['plan'])} {q(m['section'])} :: {q(n['src'])} @ {m['plan_commit']} (intake copy {q(m['plan'])}; {U})\"\n    receipts: []\n    blueprint: {lab}\n")
+        if n.get('open'): continue   # unit 44: an open statement has no solution, so no ledger row (widen_core)
         trans.append(f"  - source: \"{q(m['plan'])}@{m['plan_commit']} {q(m['section'])} (intake copy {q(m['plan'])}) :: {q(n['src'])}\"\n    node: {nid}\n    stage: verified\n"
                      f"    note: \"{U} node ({q(tom)}); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py {U}): `theorem solution : type_of% @{q(n['rh'])}_vendored`, compiled once in module {'Vendor.' + '.'.join(n['module'].split('.')[1:])}; lake build ok\"\n")
     for b, v in cfg['external_bundles'].items():

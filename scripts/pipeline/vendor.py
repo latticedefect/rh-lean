@@ -174,6 +174,15 @@ for c in MODS:
             f = g[0]; s = min((f['docstring'] or {}).get('start', f['declStart'])['offset'], f['declStart']['offset'])   # unit 29: a leading `open X in` / `set_option .. in` belongs to the cut declaration
             cut.add((s, f['declEnd']['offset']))
             if BWAVE.get(b, 1) == 1: used_bundles.add(b)
+    # unit 44: an open node (config `open`: no proof in the source) is cut from the vendored module, docstring included; its
+    # frozen statement keeps `by sorry` and gets no solution. A reference to it elsewhere in the module is refused below.
+    OPENS = {x['src'] for x in CFG['nodes'] if x.get('module') == M and x.get('open')}
+    open_cut = []
+    for n in OPENS:
+        r = rows[n]; g = [f for f in facts if f['declStart']['line'] <= r['startLine'] <= f['declEnd']['line']]
+        assert len(g) == 1, ('open node declaration not found', M, n); f = g[0]
+        s = min((f['docstring'] or {}).get('start', f['declStart'])['offset'], f['declStart']['offset'])
+        cut.add((s, f['declEnd']['offset'])); open_cut.append((s, f['declEnd']['offset']))
     # bundles of modules this one imports (their removed names are referenced here too)
     for d in re.findall(rb'^import (Plans\.[\w.]+)', t, flags=re.M):
         used_bundles.update(x for x in bundles.get(d.decode(), {}).keys() if BWAVE.get(x, 1) == 1)
@@ -218,6 +227,7 @@ for c in MODS:
         if f['kind'] != 'ref' or f['const'] not in NSRC: continue
         a, z = f['start']['offset'], f['end']['offset']
         assert t[a:z].decode('utf-8').endswith(f['const'].rsplit('.', 1)[-1]), ('reference text does not end with the name', M, f['const'], t[a:z])
+        if f['const'] in OPENS: assert any(cs <= a and z <= ce for cs, ce in open_cut), ('the module uses an open statement', M, f['const']); continue
         if not any(cs <= a and z <= ce for cs, ce in cut): ins.append(z)
     for n in (x['src'] for x in CFG['nodes'] if x.get('module') == M):   # each node's own declaration name (not always a `ref` fact)
         r = rows.get(n); g = [f for f in facts if r and f['declStart']['line'] <= r['startLine'] <= f['declEnd']['line']]

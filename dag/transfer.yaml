@@ -23649,3 +23649,327 @@ transfers:
     node: def:Def_RH_Triangle_TriangleGroups
     stage: verified
     note: "unit41 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit41; removed from Vendor.Nov02.TriangleGroups by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_apply"
+    node: RH_NaturalHodgeWiring_brandtForm_apply
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_apply_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_symm"
+    node: RH_NaturalHodgeWiring_brandtForm_symm
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_symm_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pc_photon"
+    node: RH_NaturalHodgeWiring_pc_photon
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.pc_photon_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.ip_photon_right_re"
+    node: RH_NaturalHodgeWiring_ip_photon_right_re
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.ip_photon_right_re_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_photon_right"
+    node: RH_NaturalHodgeWiring_brandtForm_photon_right
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_photon_right_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_photon_left"
+    node: RH_NaturalHodgeWiring_brandtForm_photon_left
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_photon_left_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_unit_pos"
+    node: RH_NaturalHodgeWiring_brandtForm_unit_pos
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_unit_pos_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_orth"
+    node: RH_NaturalHodgeWiring_brandtForm_orth
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_orth_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtLevel_hodgeHyp"
+    node: RH_NaturalHodgeWiring_brandtLevel_hodgeHyp
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtLevel_hodgeHyp_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.opR_apply"
+    node: RH_NaturalHodgeWiring_opR_apply
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.opR_apply_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pc_mulVec"
+    node: RH_NaturalHodgeWiring_pc_mulVec
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.pc_mulVec_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_mulVec_left"
+    node: RH_NaturalHodgeWiring_brandtForm_mulVec_left
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_mulVec_left_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_invol"
+    node: RH_NaturalHodgeWiring_brandtForm_invol
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_invol_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.photonProj_apply"
+    node: RH_NaturalHodgeWiring_photonProj_apply
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.photonProj_apply_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_photonProj_left"
+    node: RH_NaturalHodgeWiring_brandtForm_photonProj_left
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_photonProj_left_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj"
+    node: RH_NaturalHodgeWiring_brandtForm_photonProj_selfAdj
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.photonProj_photon"
+    node: RH_NaturalHodgeWiring_photonProj_photon
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.photonProj_photon_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.photonProj_eq"
+    node: RH_NaturalHodgeWiring_photonProj_eq
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.photonProj_eq_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.coprime_of_prime_ne"
+    node: RH_NaturalHodgeWiring_coprime_of_prime_ne
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.coprime_of_prime_ne_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.T_selfAdj"
+    node: RH_NaturalHodgeWiring_T_selfAdj
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.T_selfAdj_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.T_photon_real"
+    node: RH_NaturalHodgeWiring_T_photon_real
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.T_photon_real_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.T_level_photon_real"
+    node: RH_NaturalHodgeWiring_T_level_photon_real
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.T_level_photon_real_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.heckeHat_selfAdj"
+    node: RH_NaturalHodgeWiring_heckeHat_selfAdj
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.heckeHat_selfAdj_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.heckeHat_F"
+    node: RH_NaturalHodgeWiring_heckeHat_F
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.heckeHat_F_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.heckeHat_photon"
+    node: RH_NaturalHodgeWiring_heckeHat_photon
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.heckeHat_photon_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.heckeHat_H"
+    node: RH_NaturalHodgeWiring_heckeHat_H
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.heckeHat_H_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.penForm_apply"
+    node: RH_NaturalHodgeWiring_penForm_apply
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.penForm_apply_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pen_photon_right"
+    node: RH_NaturalHodgeWiring_pen_photon_right
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.pen_photon_right_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pencilLevel_hodgeHyp"
+    node: RH_NaturalHodgeWiring_pencilLevel_hodgeHyp
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.pencilLevel_hodgeHyp_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.ι_apply"
+    node: RH_NaturalHodgeWiring_FibreMap_ι_apply
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.ι_apply_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.sum_fibre"
+    node: RH_NaturalHodgeWiring_FibreMap_sum_fibre
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.sum_fibre_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.ip_ι"
+    node: RH_NaturalHodgeWiring_FibreMap_ip_ι
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.ip_ι_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.mass_eq"
+    node: RH_NaturalHodgeWiring_FibreMap_mass_eq
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.mass_eq_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.ι_photon"
+    node: RH_NaturalHodgeWiring_FibreMap_ι_photon
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.ι_photon_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.pc_ι"
+    node: RH_NaturalHodgeWiring_FibreMap_pc_ι
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.pc_ι_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.brandtForm_ι"
+    node: RH_NaturalHodgeWiring_FibreMap_brandtForm_ι
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.brandtForm_ι_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton"
+    node: RH_NaturalHodgeWiring_FibreMap_ι_unitPhoton
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.ι_mulVec"
+    node: RH_NaturalHodgeWiring_FibreMap_ι_mulVec
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.FibreMap.ι_mulVec_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.frickeW_eq_of_window"
+    node: RH_NaturalHodgeWiring_frickeW_eq_of_window
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.frickeW_eq_of_window_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.pc_v"
+    node: RH_NaturalHodgeWiring_WindowRealisationTower_pc_v
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.WindowRealisationTower.pc_v_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v"
+    node: RH_NaturalHodgeWiring_WindowRealisationTower_photonProj_v
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v"
+    node: RH_NaturalHodgeWiring_WindowRealisationTower_heckeHat_v
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj"
+    node: RH_NaturalHodgeWiring_WindowRealisationTower_ι_photonProj
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower"
+    node: RH_NaturalHodgeWiring_riemannHypothesis_of_windowRealisation_tower
+    stage: verified
+    note: "unit44 node (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit44): `theorem solution : type_of% @RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower_vendored`, compiled once in module Vendor.Nov07.NaturalHodgeWiring; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.real_smul_vec"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.ip_add_left'"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.ip_rsmul_left"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.ip_rsmul_right"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pc"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pc_add"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pc_smul"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.brandtForm"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.unitPhoton"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.opR"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.pcLin"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.photonProj"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.heckeHat"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.toC"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.toC_add"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.toC_smul"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.penForm"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.rec"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.noConfusion"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.casesOn"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.mk"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.mk.noConfusion"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.pr"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.d"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.FibreMap.ι"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.noConfusion"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.casesOn"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.rec"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.mk.noConfusion"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.mk"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.p"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.B"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.v"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.WindowRealisationTower.ι"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean@75b0533e (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean) :: RH.NaturalHodgeWiring.windowRealisation_tower_statement"
+    node: def:Def_RH_NaturalHodgeWiring
+    stage: verified
+    note: "unit44 Def bundle (Tom 2026-11-07: 'Natural Hodge first', 'Add it to the pipeline'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit44; removed from Vendor.Nov07.NaturalHodgeWiring by vendor.py, which imports the bundle"

@@ -1,0 +1,500 @@
+{
+ "unit": "unit44",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-07 (\"Natural Hodge first\"): unit 44 files the natural Hodge wiring (dag/plans/2026-11-06_natural_hodge_route.md): the Hodge hypothesis on every Brandt level, a window realisation on a tower of Brandt levels gives a NaturalHodgeRealisation, fibre maps between levels, and the one open input windowRealisation_tower, which implies RH through rh_of_natural. Source intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (committed b2965102).",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "file": "plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean",
+   "plan": "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean",
+   "plan_commit": "75b0533e",
+   "section": "(whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_NaturalHodgeWiring": {
+   "decls": [
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.real_smul_vec"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.ip_add_left'"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.ip_rsmul_left"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.ip_rsmul_right"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.pc"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.pc_add"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.pc_smul"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.brandtForm"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.unitPhoton"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.opR"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.pcLin"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.photonProj"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.heckeHat"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.toC"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.toC_add"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.toC_smul"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.penForm"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.rec"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.noConfusion"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.casesOn"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.mk"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.pr"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.d"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.FibreMap.ι"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.noConfusion"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.casesOn"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.rec"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.mk"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.p"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.B"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.v"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.WindowRealisationTower.ι"
+    ],
+    [
+     "Plans.Nov07.NaturalHodgeWiring",
+     "RH.NaturalHodgeWiring.windowRealisation_tower_statement"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit44 node statements of NaturalHodgeWiring.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_apply",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_apply",
+   "id": "RH_NaturalHodgeWiring_brandtForm_apply"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_symm",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_symm",
+   "id": "RH_NaturalHodgeWiring_brandtForm_symm"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.pc_photon",
+   "rh": "RH.NaturalHodgeWiring.pc_photon",
+   "id": "RH_NaturalHodgeWiring_pc_photon"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.ip_photon_right_re",
+   "rh": "RH.NaturalHodgeWiring.ip_photon_right_re",
+   "id": "RH_NaturalHodgeWiring_ip_photon_right_re"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_photon_right",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_photon_right",
+   "id": "RH_NaturalHodgeWiring_brandtForm_photon_right"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_photon_left",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_photon_left",
+   "id": "RH_NaturalHodgeWiring_brandtForm_photon_left"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_unit_pos",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_unit_pos",
+   "id": "RH_NaturalHodgeWiring_brandtForm_unit_pos"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_orth",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_orth",
+   "id": "RH_NaturalHodgeWiring_brandtForm_orth"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtLevel_hodgeHyp",
+   "rh": "RH.NaturalHodgeWiring.brandtLevel_hodgeHyp",
+   "id": "RH_NaturalHodgeWiring_brandtLevel_hodgeHyp"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.opR_apply",
+   "rh": "RH.NaturalHodgeWiring.opR_apply",
+   "id": "RH_NaturalHodgeWiring_opR_apply"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.pc_mulVec",
+   "rh": "RH.NaturalHodgeWiring.pc_mulVec",
+   "id": "RH_NaturalHodgeWiring_pc_mulVec"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_mulVec_left",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_mulVec_left",
+   "id": "RH_NaturalHodgeWiring_brandtForm_mulVec_left"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_invol",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_invol",
+   "id": "RH_NaturalHodgeWiring_brandtForm_invol"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.photonProj_apply",
+   "rh": "RH.NaturalHodgeWiring.photonProj_apply",
+   "id": "RH_NaturalHodgeWiring_photonProj_apply"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_photonProj_left",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_photonProj_left",
+   "id": "RH_NaturalHodgeWiring_brandtForm_photonProj_left"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj",
+   "rh": "RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj",
+   "id": "RH_NaturalHodgeWiring_brandtForm_photonProj_selfAdj"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.photonProj_photon",
+   "rh": "RH.NaturalHodgeWiring.photonProj_photon",
+   "id": "RH_NaturalHodgeWiring_photonProj_photon"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.photonProj_eq",
+   "rh": "RH.NaturalHodgeWiring.photonProj_eq",
+   "id": "RH_NaturalHodgeWiring_photonProj_eq"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.coprime_of_prime_ne",
+   "rh": "RH.NaturalHodgeWiring.coprime_of_prime_ne",
+   "id": "RH_NaturalHodgeWiring_coprime_of_prime_ne"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.T_selfAdj",
+   "rh": "RH.NaturalHodgeWiring.T_selfAdj",
+   "id": "RH_NaturalHodgeWiring_T_selfAdj"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.T_photon_real",
+   "rh": "RH.NaturalHodgeWiring.T_photon_real",
+   "id": "RH_NaturalHodgeWiring_T_photon_real"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.T_level_photon_real",
+   "rh": "RH.NaturalHodgeWiring.T_level_photon_real",
+   "id": "RH_NaturalHodgeWiring_T_level_photon_real"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.heckeHat_selfAdj",
+   "rh": "RH.NaturalHodgeWiring.heckeHat_selfAdj",
+   "id": "RH_NaturalHodgeWiring_heckeHat_selfAdj"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.heckeHat_F",
+   "rh": "RH.NaturalHodgeWiring.heckeHat_F",
+   "id": "RH_NaturalHodgeWiring_heckeHat_F"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.heckeHat_photon",
+   "rh": "RH.NaturalHodgeWiring.heckeHat_photon",
+   "id": "RH_NaturalHodgeWiring_heckeHat_photon"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.heckeHat_H",
+   "rh": "RH.NaturalHodgeWiring.heckeHat_H",
+   "id": "RH_NaturalHodgeWiring_heckeHat_H"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.penForm_apply",
+   "rh": "RH.NaturalHodgeWiring.penForm_apply",
+   "id": "RH_NaturalHodgeWiring_penForm_apply"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.pen_photon_right",
+   "rh": "RH.NaturalHodgeWiring.pen_photon_right",
+   "id": "RH_NaturalHodgeWiring_pen_photon_right"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.pencilLevel_hodgeHyp",
+   "rh": "RH.NaturalHodgeWiring.pencilLevel_hodgeHyp",
+   "id": "RH_NaturalHodgeWiring_pencilLevel_hodgeHyp"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.ι_apply",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.ι_apply",
+   "id": "RH_NaturalHodgeWiring_FibreMap_ι_apply"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.sum_fibre",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.sum_fibre",
+   "id": "RH_NaturalHodgeWiring_FibreMap_sum_fibre"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.ip_ι",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.ip_ι",
+   "id": "RH_NaturalHodgeWiring_FibreMap_ip_ι"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.mass_eq",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.mass_eq",
+   "id": "RH_NaturalHodgeWiring_FibreMap_mass_eq"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.ι_photon",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.ι_photon",
+   "id": "RH_NaturalHodgeWiring_FibreMap_ι_photon"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.pc_ι",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.pc_ι",
+   "id": "RH_NaturalHodgeWiring_FibreMap_pc_ι"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.brandtForm_ι",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.brandtForm_ι",
+   "id": "RH_NaturalHodgeWiring_FibreMap_brandtForm_ι"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton",
+   "id": "RH_NaturalHodgeWiring_FibreMap_ι_unitPhoton"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.FibreMap.ι_mulVec",
+   "rh": "RH.NaturalHodgeWiring.FibreMap.ι_mulVec",
+   "id": "RH_NaturalHodgeWiring_FibreMap_ι_mulVec"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.windowRealisation_tower",
+   "rh": "RH.NaturalHodgeWiring.windowRealisation_tower",
+   "id": "RH_NaturalHodgeWiring_windowRealisation_tower",
+   "open": true
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.frickeW_eq_of_window",
+   "rh": "RH.NaturalHodgeWiring.frickeW_eq_of_window",
+   "id": "RH_NaturalHodgeWiring_frickeW_eq_of_window"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.WindowRealisationTower.pc_v",
+   "rh": "RH.NaturalHodgeWiring.WindowRealisationTower.pc_v",
+   "id": "RH_NaturalHodgeWiring_WindowRealisationTower_pc_v"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v",
+   "rh": "RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v",
+   "id": "RH_NaturalHodgeWiring_WindowRealisationTower_photonProj_v"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v",
+   "rh": "RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v",
+   "id": "RH_NaturalHodgeWiring_WindowRealisationTower_heckeHat_v"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj",
+   "rh": "RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj",
+   "id": "RH_NaturalHodgeWiring_WindowRealisationTower_ι_photonProj"
+  },
+  {
+   "module": "Plans.Nov07.NaturalHodgeWiring",
+   "src": "RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower",
+   "rh": "RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower",
+   "id": "RH_NaturalHodgeWiring_riemannHypothesis_of_windowRealisation_tower"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.NaturalHodgeWiring.brandtForm_apply": "The value of `brandtForm` on two vectors. Proof path: the natural Hodge route; unfolding lemma for the form of a Brandt level.",
+  "RH.NaturalHodgeWiring.brandtForm_symm": "`brandtForm` is symmetric. Proof path: the natural Hodge route; the `symm` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.pc_photon": "The photon coefficient of the all-ones vector is the mass. Proof path: the natural Hodge route; evaluates `brandtForm` on the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it.",
+  "RH.NaturalHodgeWiring.ip_photon_right_re": "The real part of `⟪u, 𝟙⟫` is the photon coefficient of `u`. Proof path: the natural Hodge route; evaluates `brandtForm` against the photon, for the Hodge hypothesis of a Brandt level and the natural Hodge level built from it.",
+  "RH.NaturalHodgeWiring.brandtForm_photon_right": "For a nonempty level, `B(u, 𝟙)` is the photon coefficient of `u`. Proof path: the natural Hodge route; identifies `B`-orthogonality to the photon with vanishing photon coefficient, for the Hodge hypothesis of a Brandt level.",
+  "RH.NaturalHodgeWiring.brandtForm_photon_left": "For a nonempty level, `B(𝟙, u)` is the photon coefficient of `u`. Proof path: the natural Hodge route; evaluates `brandtForm` with the photon on the left, for the Hodge hypothesis of a Brandt level.",
+  "RH.NaturalHodgeWiring.brandtForm_unit_pos": "The unit photon has `B(H, H) > 0` at a nonempty Brandt level. Proof path: the natural Hodge route; the `pos` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.brandtForm_orth": "A vector with `⟪𝟙, u⟫ = 0` is `B`-orthogonal to the unit photon. Proof path: the natural Hodge route; the `orth` field of the natural Hodge level, applied to the cusp vectors `v g`.",
+  "RH.NaturalHodgeWiring.brandtLevel_hodgeHyp": "At a nonempty Brandt level, `B(D, H) = 0` implies `B(D, D) ≤ 0` for the form `brandtForm` and the unit photon `H`. Proof path: the natural Hodge route; the Hodge hypothesis of a Brandt level, the `hodge` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.opR_apply": "`opR M u` is `M *ᵥ u`. Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level.",
+  "RH.NaturalHodgeWiring.pc_mulVec": "A matrix that is self-adjoint for the Eichler inner product and has photon eigenvalue `λ` multiplies the photon coefficient by `λ`. Proof path: the natural Hodge route; transports the photon structure through the Brandt matrices.",
+  "RH.NaturalHodgeWiring.brandtForm_mulVec_left": "A matrix that is self-adjoint for the Eichler inner product and has real photon eigenvalue is self-adjoint for `brandtForm`. Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.brandtForm_invol": "An involutive matrix, self-adjoint for the Eichler inner product and fixing the photon, is a `brandtForm`-isometry. Proof path: the natural Hodge route; the `F_isom` field of the natural Hodge level, with the Atkin–Lehner involution as Fricke.",
+  "RH.NaturalHodgeWiring.photonProj_apply": "The value of the photon projection. Proof path: the natural Hodge route; unfolding lemma for the natural Hodge level built from a Brandt level.",
+  "RH.NaturalHodgeWiring.brandtForm_photonProj_left": "`B(Π u, v) = (Re ⟪𝟙, u⟫)(Re ⟪𝟙, v⟫) / mass` for the photon projection `Π`. Proof path: the natural Hodge route; shows the photon projection is `B`-self-adjoint, for the Hecke operator at the level prime.",
+  "RH.NaturalHodgeWiring.brandtForm_photonProj_selfAdj": "The photon projection is self-adjoint for `brandtForm`. Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level at the level prime.",
+  "RH.NaturalHodgeWiring.photonProj_photon": "The photon projection fixes the all-ones vector. Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level at the level prime.",
+  "RH.NaturalHodgeWiring.photonProj_eq": "The photon projection is `u ↦ B(u, H) • H` for the unit photon `H`. Proof path: the natural Hodge route; shows the scaling maps between levels commute with the photon projection.",
+  "RH.NaturalHodgeWiring.coprime_of_prime_ne": "A prime different from the level prime is coprime to it. Proof path: the natural Hodge route; lets the Brandt photon law apply at every prime other than the level.",
+  "RH.NaturalHodgeWiring.T_selfAdj": "Every Brandt matrix is self-adjoint for the Eichler inner product. Proof path: the natural Hodge route; the self-adjointness input of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.T_photon_real": "At a prime `ℓ` different from the level, `T ℓ` multiplies the photon by `ℓ + 1`. Proof path: the natural Hodge route; the photon eigenvalue input of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.T_level_photon_real": "The Atkin–Lehner involution fixes the photon. Proof path: the natural Hodge route; the Fricke photon input of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.heckeHat_selfAdj": "`heckeHat B ℓ` is self-adjoint for `brandtForm` at every prime `ℓ`. Proof path: the natural Hodge route; the `T_selfAdj` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.heckeHat_F": "`heckeHat B ℓ` commutes with the Atkin–Lehner involution. Proof path: the natural Hodge route; the `T_F` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.heckeHat_photon": "`heckeHat B ℓ` multiplies the all-ones photon by `ℓ + 1` at every prime `ℓ`. Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.heckeHat_H": "`heckeHat B ℓ` multiplies the unit photon by `ℓ + 1` at every prime `ℓ`. Proof path: the natural Hodge route; the `T_H` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.penForm_apply": "The value of `penForm`. Proof path: the natural Hodge route; unfolding lemma for the pencil form of a Brandt level.",
+  "RH.NaturalHodgeWiring.pen_photon_right": "At a prime `ℓ` prime to the level, `pen ℓ u 𝟙 = -(ℓ - 1)² ⟪u, 𝟙⟫`. Proof path: the natural Hodge route; identifies orthogonality to the photon for the pencil form of a Brandt level.",
+  "RH.NaturalHodgeWiring.pencilLevel_hodgeHyp": "On the real vectors of the Brandt module at a prime `ℓ` prime to the level, `penForm B ℓ D 𝟙 = 0` implies `penForm B ℓ D D ≤ 0`. Proof path: the natural Hodge route; the Hodge hypothesis of the pencil form of a Brandt level, from the cusp positivity of the pencil.",
+  "RH.NaturalHodgeWiring.FibreMap.ι_apply": "The coordinates of `F.ι u`. Proof path: the natural Hodge route; unfolding lemma for the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.sum_fibre": "A sum over the finer class set of a function pulled back along `pr`, weighted by `1/w'`, is `d` times the corresponding sum over the coarser class set weighted by `1/w`. Proof path: the natural Hodge route; the fibre-mass computation behind the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.ip_ι": "The scaling map `ι` is an isometry for the Eichler inner products. Proof path: the natural Hodge route; the `ι_B` input of the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.mass_eq": "The mass of the finer level is `d` times the mass of the coarser one. Proof path: the natural Hodge route; normalises the photon under the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.ι_photon": "`ι` sends the all-ones vector to `d^{-1/2}` times the all-ones vector. Proof path: the natural Hodge route; the photon input of the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.pc_ι": "The photon coefficient of `ι a` is `d^{1/2}` times that of `a`. Proof path: the natural Hodge route; the photon input of the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.brandtForm_ι": "`ι` is an isometry for `brandtForm`. Proof path: the natural Hodge route; the `ι_B` field of the natural Hodge level, from the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.ι_unitPhoton": "`ι` sends the unit photon of the coarser level to the unit photon of the finer one. Proof path: the natural Hodge route; the `ι_H` field of the natural Hodge level, from the scaling maps between levels.",
+  "RH.NaturalHodgeWiring.FibreMap.ι_mulVec": "`ι` commutes with the Brandt matrix `T ℓ` at every prime `ℓ`. Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level, from the Hecke law of the forgetful map of class sets.",
+  "RH.NaturalHodgeWiring.windowRealisation_tower": "A window realisation on a tower of Brandt levels exists. Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`.",
+  "RH.NaturalHodgeWiring.frickeW_eq_of_window": "A window is fixed by the Fricke reflection of the log chart. Proof path: the natural Hodge route; turns the Fricke-fixedness of `v x g` into the `F_U` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.WindowRealisationTower.pc_v": "The photon coefficient of `v x g` vanishes on photon-free windows. Proof path: the natural Hodge route; the cusp input of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.WindowRealisationTower.photonProj_v": "The photon projection of `v x g` vanishes on photon-free windows. Proof path: the natural Hodge route; identifies `heckeHat` with `T ℓ` on the window vectors, for the Hecke field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.WindowRealisationTower.heckeHat_v": "On the vector `v x g` of a photon-free window, `heckeHat` is the Brandt matrix. Proof path: the natural Hodge route; the `T_U` field of the natural Hodge level.",
+  "RH.NaturalHodgeWiring.WindowRealisationTower.ι_photonProj": "The scaling maps of a window realisation commute with the photon projection. Proof path: the natural Hodge route; the `ι_T` field of the natural Hodge level at the level prime.",
+  "RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower": "If a window realisation on a tower of Brandt levels exists, then `RiemannHypothesis` holds. Proof path: the natural Hodge route; the Hodge hypothesis of each Brandt level, the natural Hodge level built from it and the door `rh_of_natural`, applied to the single open input."
+ },
+ "imported_nodes": {}
+}
