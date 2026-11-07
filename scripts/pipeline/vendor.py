@@ -256,7 +256,7 @@ vm = {M: v for M, v, _ in written}
 sols = []
 for n in CFG['nodes']:
     if n.get('wave', 1) != WAVE or n.get('open'): continue
-    rh = n['rh']; nid = rh.replace('.', '_'); V = rh + '_vendored'
+    rh = n['rh']; nid = n.get('id', rh.replace('.', '_')); V = rh + '_vendored'
     assert nsren_text(n['src']) == rh, ('renamed source name differs from the statement name', n)
     c = next(x for x in MODS if x['module'] == n['module'])
     vmn = MOVED_TO.get((n['module'], n['src']), vm[n['module']])

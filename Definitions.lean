@@ -63,6 +63,11 @@ import Definitions.Def_RH_HilbertPolya_LemmaA
 import Definitions.Def_RH_HilbertPolya_Tower
 import Definitions.Def_RH_HodgeRealisation
 import Definitions.Def_RH_Hub
+import Definitions.Def_RH_Jensen_DeBruijnWired
+import Definitions.Def_RH_Jensen_DoorDeBruijn
+import Definitions.Def_RH_Jensen_GaussBoundary
+import Definitions.Def_RH_Jensen_JensenHardyCollapse
+import Definitions.Def_RH_Jensen_PacketFlip
 import Definitions.Def_RH_KreinLanger_Ham
 import Definitions.Def_RH_KreinLanger_Kernel
 import Definitions.Def_RH_KreinLanger_OpM

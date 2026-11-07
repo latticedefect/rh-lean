@@ -107,6 +107,11 @@ def config(bundle):
                 for o, n in SPEC.get('namespace_renames', {}).items():
                     if ren == o or ren.startswith(o + '.'): ren = n + ren[len(o):]
                 nodes.append({'module': f['module'], 'src': full, 'rh': ren})
+    seen_ids = {}   # unit 38: a file id unique up to case (macOS's disk folds case: LC.G_nonneg and LC.g_nonneg were one file)
+    for nd in nodes:
+        i = nd['rh'].replace('.', '_'); k = i.lower(); j = 2
+        while k in seen_ids: i = nd['rh'].replace('.', '_') + f'_{j}'; k = i.lower(); j += 1
+        seen_ids[k] = 1; nd['id'] = i
     bundles = {}
     for m, n in bundle: bundles.setdefault('Def_' + m.split('.')[-1] if not SPEC.get('bundle_prefix') else SPEC['bundle_prefix'] + m.split('.')[-1], []).append([m, n])
     cfg = {'unit': U, 'source_kind': 'plan', 'source_root': SR, 'why': SPEC['why'],
@@ -161,19 +166,28 @@ def closure(cfg):
         for l in open(f"{W}/run/{c['module']}/decl_graph.jsonl"):
             if l.strip(): r = json.loads(l); R[r['userName']] = r
     own = {c['module'] for c in cfg['modules']}
-    def par(x):   # a declaration of an earlier unit's module (imported Plans.*) is sealed already: the closure stops there
+    def par(x):   # unit 38: a private dependency (`_private.<Module>.0.<name>`) is the row `<name>`; a bundled one goes in unpriv'd
+        if x.startswith('_private.') and '.0.' in x: x = x.split('.0.', 1)[1]
+        # a declaration of an earlier unit's module (imported Plans.*) is sealed already: the closure stops there
         while x in R and R[x]['startLine'] <= 0 and '.' in x: x = x.rsplit('.', 1)[0]
         return x if x in R and R[x]['startLine'] > 0 and R[x]['module'] in own else None
+    def aux(ds, vis=None):   # unit 38: an auxiliary constant (`f._proof_1`, startLine 0) folds into its parent: its own deps count too
+        vis = set() if vis is None else vis; out = []
+        for x in ds:
+            if x.startswith('_private.') and '.0.' in x: x = x.split('.0.', 1)[1]
+            if x in R and R[x]['startLine'] <= 0 and x not in vis:
+                vis.add(x); out += [par(y) for y in R[x]['typeDeps'] + R[x]['valueDeps']] + aux(R[x]['typeDeps'] + R[x]['valueDeps'], vis)
+        return out
     seen = set()
     for n in cfg['nodes']:
         todo = [par(d) for d in R[n['src']]['typeDeps']]
         while todo:
             d = todo.pop()
             if not d or d in seen: continue
-            seen.add(d); todo += [par(x) for x in R[d]['typeDeps']] + [par(x) for x in R[d]['valueDeps']]
+            seen.add(d); todo += [par(x) for x in R[d]['typeDeps']] + [par(x) for x in R[d]['valueDeps']] + aux(R[d]['typeDeps'] + R[d]['valueDeps'])
     return [[R[d]['module'], d] for d in sorted(seen, key=lambda d: ([c['module'] for c in cfg['modules']].index(R[d]['module']), R[d]['startLine']))]
-if STEP == 'stage':
-    cfg, dropped = config([]); layout(cfg); compile_all(cfg); stage_all(cfg)
+if STEP in ('stage', 'rebundle'):   # unit 38: `rebundle` recomputes the closure from the existing Stage 1/2 runs (no recompile)
+    if STEP == 'stage': cfg, dropped = config([]); layout(cfg); compile_all(cfg); stage_all(cfg)
     cfg, dropped = config([])   # now with Lean's declaration graph: only real declarations are nodes
     b = closure(cfg); json.dump(b, open(f'{W}/bundle.json', 'w'), indent=0, ensure_ascii=False)
     cfg, dropped = config(b); b2 = closure(cfg); assert b2 == b or set(map(tuple, b2)) <= set(map(tuple, b)), 'closure moved'
@@ -189,9 +203,9 @@ elif STEP == 'record':
     def q(s): return s.replace('\\', '\\\\').replace('"', '\\"')
     nodes = []; trans = []; labs = {}
     for n in cfg['nodes']:
-        m = MOD[n['module']]; nid = n['rh'].replace('.', '_'); th = open(f'{REPO}/Theorems/Thm_{nid}.lean', encoding='utf-8').read()
+        m = MOD[n['module']]; nid = n.get('id', n['rh'].replace('.', '_')); th = open(f'{REPO}/Theorems/Thm_{nid}.lean', encoding='utf-8').read()
         lab = re.search(r'@\[blueprint "([^"]+)"', th).group(1); labs[n['rh']] = lab
-        sig = re.search(r'^(?:theorem|lemma) \S+(.*?):= by p2m_exact_reverting', th, re.S | re.M).group(1)
+        sig = re.search(r'^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma) \S+(.*?):= by p2m_exact_reverting', th, re.S | re.M).group(1)
         sig = ' '.join(sig.split()).replace('`', "'")
         role = T.get(n['src'], [''] * 6, file=MOD[n['module']]['file']); rv = review().get(n['src'], {})
         words = ((' ' + rv['words']) if rv.get('words') else '') + (f" Route: {role[4]}; {role[5]}." if len(role) > 5 and role[4] else '')

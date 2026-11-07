@@ -1325,10 +1325,13 @@ import Vendor.Nov02.LaxMilgram
 import Vendor.Nov02.LevyEnergy
 import Vendor.Nov02.NaturalHodge
 import Vendor.Nov03.DoorCascade
+import Vendor.Nov03.DoorDeBruijn
 import Vendor.Nov03.FillM8
 import Vendor.Nov03.GoldenDigamma
 import Vendor.Nov05.DLadderMap
+import Vendor.Nov05.DeBruijnWired
 import Vendor.Nov05.DimensionCollapse
+import Vendor.Nov05.GaussBoundary
 import Vendor.Nov05.Hammer.GalerkinStep
 import Vendor.Nov05.Hammer.ResonanceStrip
 import Vendor.Nov05.Hammer.StripCS
@@ -1339,6 +1342,8 @@ import Vendor.Nov05.Hammer.WidenTwo
 import Vendor.Nov05.Hammer.WidenTwoQ
 import Vendor.Nov05.Hammer.WidenTwoTail
 import Vendor.Nov05.Hardy
+import Vendor.Nov05.JensenHardyCollapse
+import Vendor.Nov05.PacketFlip
 import Vendor.Nov05.WLevel
 import Vendor.Nov05.WeilCohnElkies
 import Vendor.Nov05.Wire

@@ -1,0 +1,71 @@
+{
+ "unit": "unit38",
+ "why": "Tom 2026-11-06 (\"okay this will take forever though to do are you going to deploy agents to work in parralel\"): unit 38 files the Jensen / Polya / de Bruijn-Newman intake (triage dag/triage/B2_jensen_debruijn.md). Filed: dimension_collapse/JensenHardyCollapse (canonical for the whole Jensen chain LogConcave < Jensen < JensenClosed < JensenHardyCollapse) with two cuts: lines 2649-2667 (the open jensen_hyperbolic_of_rh, gorz and their dependent rh_iff_jensen_hyperbolic; the door rh_of_jensen_hyperbolic is proved and kept) and lines 2673-2729 (the RH.DimensionCollapse block, a verbatim copy of the unit 37 module, imported instead via Plans.Nov05.DimensionCollapse); hammer/DeBruijnWired whole (canonical for FillDeBruijn and FillM13; its xi_zero_conj/xi_one_sub stay helpers); door_debruijn/DoorDeBruijn whole (a Keiper-Li door, not de Bruijn); hammer/GaussBoundary and hammer/PacketFlip whole. Left out as superseded copies: Jensen, LogConcave, JensenClosed, CubicDisc, FillDeBruijn, Connect, DeBruijnLadder. Deferred: none (the three open Jensen sorries are cut, not deferred; they are named in dag/triage/B2_jensen_debruijn.md). Namespaces RH.Plans.Hammer -> RH.Hammer, RH.Plans.DoorDeBruijn -> RH.DoorDeBruijn.",
+ "tom": "Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov05.JensenHardyCollapse",
+   "file": "plans_2026-11-05/dimension_collapse/JensenHardyCollapse.lean",
+   "spans": [
+    [
+     1,
+     2648
+    ],
+    [
+     2668,
+     2672
+    ],
+    [
+     2730,
+     2788
+    ]
+   ],
+   "preamble": "import Plans.Nov05.DimensionCollapse\n",
+   "why": "the Jensen-polynomial / Turan route and Hardy wired into the dimension collapse (lines 2649-2667, the three open declarations, and 2673-2729, the copy of the DimensionCollapse module, are cut)"
+  },
+  {
+   "module": "Plans.Nov05.DeBruijnWired",
+   "file": "plans_2026-11-05/hammer/DeBruijnWired.lean",
+   "why": "the de Bruijn-Newman flow side: FillM13 and FillDeBruijn wired together"
+  },
+  {
+   "module": "Plans.Nov03.DoorDeBruijn",
+   "file": "plans_2026-11-03/door_debruijn/DoorDeBruijn.lean",
+   "why": "the Keiper-Li door: RH iff bounds on the Li coefficients"
+  },
+  {
+   "module": "Plans.Nov05.GaussBoundary",
+   "file": "plans_2026-11-05/hammer/GaussBoundary.lean",
+   "why": "the Gaussian gives equality in the d=2 Turan and d=3 inequalities"
+  },
+  {
+   "module": "Plans.Nov05.PacketFlip",
+   "file": "plans_2026-11-05/hammer/PacketFlip.lean",
+   "why": "Riemann's packet identity under the flip"
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.Hammer": "RH.Hammer",
+  "RH.Plans.DoorDeBruijn": "RH.DoorDeBruijn"
+ },
+ "import_units": [
+  "unit37"
+ ],
+ "import_bundles": [
+  "Def_RH_Tower_DimensionCollapse"
+ ],
+ "extra_build": [
+  "work_unit37/w/build"
+ ],
+ "bundle_prefix": "Def_RH_Jensen_",
+ "triage": [
+  "dag/triage/B2_jensen_debruijn.tsv"
+ ],
+ "chapter": "c41_unit38_jensen",
+ "title": "Unit 38: Jensen, Polya and de Bruijn-Newman (2026-11-06)",
+ "intro": "From intake/raw dimension\\_collapse/JensenHardyCollapse, hammer/DeBruijnWired, door\\_debruijn/DoorDeBruijn, hammer/GaussBoundary, hammer/PacketFlip (Tom: ``okay this will take forever though to do are you going to deploy agents to work in parralel''). Triage: dag/triage/B2\\_jensen\\_debruijn.md. The two open Jensen statements (RH implies hyperbolic Jensen polynomials, and Griffin-Ono-Rolen-Zagier) are not filed.",
+ "review": [
+  "dag/triage/docstrings_u38.tsv"
+ ]
+}

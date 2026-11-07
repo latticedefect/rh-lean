@@ -42,6 +42,10 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   else: no status, "PROVEN", dates, history, file references, labels from other projects, or claims beyond the Lean. Every
   unit's docstrings are reviewed against the Lean before freezing (`dag/triage/docstrings_*.tsv`, spec `review`). Docstrings
   are unverified text: read the Lean; status comes only from `lake build FinalCheck`, `#print axioms` and `dag/ROUTES.md`.
+- Units, methodically (Tom 2026-11-06: "THIS IS NOT CODING.. be very methodical and don't jam shit in and take shortcuts"):
+  stage → fast check (`lake build` of the unit's `Definitions/` bundles and statements; no two node ids equal up to case;
+  `sh scripts/forbidden-scan.sh`) → freeze → one full build → axioms → `record` → checks → commit and tag. A failure is fixed
+  at its cause in the pipeline, never by editing generated files. Never stop or kill a running build without asking Tom.
 - Ledger: every `Solutions/` and `Definitions/` file has a row in `dag/transfer.yaml`, written in the same commit.
 - Main always builds (`lake build`); never a solution with `sorry`, never an unreceipted number, never a stored status.
 

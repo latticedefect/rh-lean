@@ -41,6 +41,7 @@ def nsren(t):
 def fact(m,n):
     r=ROWS[m][n]; g=[f for f in FACTS[m] if f['declStart']['line']<=r['startLine']<=f['declEnd']['line']]; assert len(g)==1,(m,n); return g[0]
 def parent(R,x):
+    if x.startswith('_private.') and '.0.' in x: x=x.split('.0.',1)[1]   # unit 38: a private constant is its plain row
     while x in R and R[x]['startLine']==0 and '.' in x: x=x.rsplit('.',1)[0]
     return x if x in R and R[x]['startLine']>0 else None
 D2B={}
@@ -79,9 +80,9 @@ def scoped_context(m,upto):   # unit 17: the namespaces and sections still open 
         if mm: st.append(('ns',mm.group(1),[]))
         elif ms: st.append(('sec',None,['noncomputable section'] if ms.group(1) else []))
         elif re.match(r'^end\b',ln):
-            me=re.match(r'^end\s+(\S+)',ln); k=len(me.group(1).split('.')) if me else 1   # `end A.B` closes two namespaces
-            for _ in range(k):
-                if st: st.pop()
+            me=re.match(r'^end\s+(\S+)',ln); k=len(me.group(1).split('.')) if me else 1   # `end A.B` closes the components A, B
+            while k>0 and st:   # unit 38: a `namespace A.B.C` is one entry with three components (counting entries closed the outer namespace too)
+                e=st.pop(); k-=len(e[1].split('.')) if e[0]=='ns' else 1
         elif ln.rstrip().endswith(' in'): continue
         elif ln.startswith('open '): tgt.append('open '+' '.join(nsren(x) for x in ln[5:].split())); cont='open'
         elif ln.startswith('variable '): tgt.append(ln.rstrip()); cont=True
@@ -126,6 +127,8 @@ def mathlib(m,names,values):
                 out.add(mo)
             elif mo.startswith('Vendor.FLT.Theorems.') and values:   # unit 33: a bundle whose proofs use a sealed vendored FLT theorem imports its statement (sealed: it has its closing line, as rule J2)
                 p=os.path.join(REPO,mo.replace('.','/')+'.lean'); assert os.path.exists(p) and 'p2m_exact_reverting' in open(p,encoding='utf-8').read(),('J2: a bundle imports an open vendored FLT statement',mo); out.add(mo)
+            elif values and mo.startswith('Vendor.') and not mo.startswith('Vendor.FLT.'):   # unit 38: e.g. zerosBall's value uses Hadamard's xiZeros_finite_norm_le
+                assert os.path.exists(os.path.join(REPO,mo.replace('.','/')+'.lean')),('vendored module missing',mo); out.add(mo)
             elif mo.startswith('Vendor.FLT.Definitions.'):   # unit 18: a statement over Anthropic FLT's vendored definitions (library code under Vendor/FLT) imports them as they are
                 assert os.path.exists(os.path.join(REPO,mo.replace('.','/')+'.lean')),('vendored FLT module missing',mo); out.add(mo)
     return sorted(out)
@@ -255,7 +258,7 @@ TACTICS=['Mathlib.Tactic.Linarith','Mathlib.Tactic.NormNum','Mathlib.Tactic.Ring
 for b,v in (C['external_bundles'].items() if SCOPED else []):   # unit 17: each declaration with its own scoped context, in module then source order
     fs=sorted({(m,fact(m,n)['declStart']['offset']):(m,fact(m,n)) for m,n in v['decls']}.items(),key=lambda kv:(MORD[kv[0][0]],kv[0][1])); imps=set(); deps=set(); blocks=[]
     for (m,_),(m,f) in fs:
-        t,cs=text(m,f,f['declEnd']['offset'])
+        t,cs=text(m,f,f['declEnd']['offset']); t=re.sub(r'^((?:@\[[^\]]*\]\s*)?(?:/--(?:.|\n)*?-/\s*)?(?:@\[[^\]]*\]\s*)?)private ',r'\1',t,count=1)   # unit 38
         # unit 29: the `attribute [instance] S.f ...` line(s) right after a structure S (fields declared `[f : C]`) belong with it:
         # without them a statement over S cannot synthesize the field instances. Only lines whose targets all start with `S.`.
         nm0=[n for mm,n in v['decls'] if mm==m and fact(mm,n) is f and ROWS[m][n]['kind']=='inductive']
@@ -267,7 +270,7 @@ for b,v in (C['external_bundles'].items() if SCOPED else []):   # unit 17: each 
                 if al: t=t.rstrip()+'\n\n'+'\n'.join(al)
         deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
         for c in {c for c in cs if c in NODES}:   # rule J2 (unit 17 wave 2): a bundle may cite a node theorem only once it is sealed; it imports the sealed statement
-            th=f"Theorems/Thm_{NODES[c]['rh'].replace('.','_')}"; p=os.path.join(REPO,th+'.lean')
+            th=f"Theorems/Thm_{NODES[c].get('id',NODES[c]['rh'].replace('.','_'))}"; p=os.path.join(REPO,th+'.lean')
             assert NODES[c].get('wave',1)<v.get('wave',1) and os.path.exists(p) and 'p2m_exact_reverting' in open(p,encoding='utf-8').read(),('J2: bundle cites an unsealed node',b,c)
             imps.add(th.replace('/','.')); BREPO.setdefault(b,set()).add(th.replace('/','.'))
         ns,ctx=context(m,f['declStart']['offset']); blocks.append((ns,ctx,t))
@@ -307,7 +310,7 @@ for b,v in ([] if SCOPED else C['external_bundles'].items()):
 # --- stubs
 LAB=json.load(open(opt('--labels'))) if opt('--labels') else {}
 for v in C['nodes']:
-    m=v['module']; n=v['src']; f=fact(m,n); nid=v['rh'].replace('.','_')
+    m=v['module']; n=v['src']; f=fact(m,n); nid=v.get('id',v['rh'].replace('.','_'))
     t,cs=text(m,f,f['valStart']['offset'])
     assert not ({c for c in cs if c in NODES and c!=n}),('stub cites a node theorem',n)
     lab=LAB.get(v['rh'],'thm:'+re.sub(r'[^a-z0-9]+','-',v['rh'].lower().replace('rh.thesis.','thesis-')).strip('-'))

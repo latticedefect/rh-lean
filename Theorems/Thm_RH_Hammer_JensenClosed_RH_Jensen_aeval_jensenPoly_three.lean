@@ -1,0 +1,44 @@
+-- GENERATED statement from intake/raw/plans_2026-11-05/dimension_collapse/JensenHardyCollapse.lean@60ba0859 (lines 1-2648, 2668-2672, 2730-2788; commit 60ba0859, the Jensen-polynomial / Turan route and Hardy wired into the dimension collapse (lines 2649-2667, the three open declarations, and 2673-2729, the copy of the DimensionCollapse module, are cut)) :: RH.Plans.Hammer.JensenClosed.RH.Jensen.aeval_jensenPoly_three
+-- (intake copy intake/raw/plans_2026-11-05/dimension_collapse/JensenHardyCollapse.lean; laid out at the pin as module Plans.Nov05.JensenHardyCollapse = config preamble + lines 1-2648, 2668-2672, 2730-2788 of the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit38 (Stage 2 spans; namespaces `RH.Plans.Hammer` -> `RH.Hammer`, `RH.Plans.DoorDeBruijn` -> `RH.DoorDeBruijn`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_Hammer_JensenClosed_RH_Jensen_aeval_jensenPoly_three
+import Definitions.Def_RH_Jensen_JensenHardyCollapse
+import Mathlib.Algebra.Algebra.Defs
+import Mathlib.Algebra.Algebra.Hom
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.FunLike.Basic
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.Order.Filter.Basic
+import Mathlib.Topology.Defs.Filter
+
+namespace RH.Hammer.JensenClosed.RH.Jensen
+
+section
+open Complex Filter Topology MeasureTheory
+open RH.Thesis.Polya
+
+/-- `jensenPoly 3 n` evaluates at `z` to `γ n + 3γ(n+1) z + 3γ(n+2) z^2 + γ(n+3) z^3`. Proof path: NEW-door Jensen: rh_of_jensen_hyperbolic, rung d=3 (conditional on HOT inequality) — degree-3 Jensen polynomial: hyperbolic if HOT inequality (cubic discriminant) -/
+@[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-aeval-jensenpoly-three"]
+theorem aeval_jensenPoly_three (n : ℕ) (z : ℂ) :
+    Polynomial.aeval z (jensenPoly 3 n) =
+      (γ n : ℂ) + 3 * (γ (n + 1) : ℝ) * z + 3 * (γ (n + 2) : ℝ) * z ^ 2 + (γ (n + 3) : ℝ) * z ^ 3 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_aeval_jensenPoly_three.solution
+
+end
+
+end RH.Hammer.JensenClosed.RH.Jensen

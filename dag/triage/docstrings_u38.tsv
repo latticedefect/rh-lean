@@ -1,0 +1,353 @@
+unit	node	verdict	problem	corrected	words
+unit38	RH.Hammer.JensenClosed.RH.Jensen.Phi_eq_tsum	MISSING	no docstring	`Phi u = ∑' n, phiTerm u n` for every real `u`.	The Polya kernel is the sum of its theta-series terms.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.phiTerm_nonneg	MISSING	no docstring	For `u >= 0`, every term `phiTerm u n` of the kernel series is nonnegative.	Each term of the kernel series is nonnegative for $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.phiTerm_one_pos	MISSING	no docstring	For `u >= 0`, the `n = 1` term `phiTerm u 1` is positive.	The first term of the kernel series is positive for $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.exp_neg_sq_le	STALE	refers to "the frozen `Phi_bound`" (another declaration's history)	For `u >= 0` and `n >= 1`, `exp (-(pi * n^2 * exp (2u))) <= exp pi * exp (-pi * n) * exp (-(pi * exp (2u)))`.	A termwise bound on the theta-series terms by a geometric factor times the first term.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.summable_phiTerm	MISSING	no docstring	For `u >= 0`, the series `phiTerm u` is summable.	The kernel series converges for $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.Phi_pos_of_nonneg	ACCURATE			Polya's kernel $\Phi(u)$ is positive for $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.Phi_pos	STALE	"the sealed `polya_even`" is status wording	`Phi u > 0` for every real `u`, using that `Phi` is even.	Polya's kernel is positive on the whole real line.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.integrableOn_pow_mul_Phi	ACCURATE			For every $k$, $u^k\Phi(u)$ is integrable on $(0,\infty)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.b_pos	ACCURATE			Every moment $b_m$ of $\Phi$ is positive.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.xiLine_differentiable	MISSING	no docstring	`xiLine` is differentiable on `ℂ`.	$\Xi$ is entire.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hasSum_xiLine	STALE	"from the sealed moment identity" is status wording	For every complex `z`, `xiLine z` is the sum over `m` of `4 * (-1)^m * b m * z^(2m) / (2m)!`.	$\Xi(z)=4\sum_m(-1)^mb_mz^{2m}/(2m)!$ for every complex $z$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.γ_pos	MISSING	no docstring	`γ m > 0` for every `m`.	Every Taylor coefficient $\gamma_m$ is positive.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hasSum_xiLine_γ	ACCURATE			$\Xi(z)=\sum_m\gamma(m)(-z^2)^m/m!$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.aeval_jensenPoly	MISSING	no docstring	Evaluating `jensenPoly d n` at `w` gives `∑ j ≤ d, (d.choose j * γ (n + j)) * w^j`.	The Jensen polynomial has coefficients $\binom dj\gamma(n+j)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.quadratic_realRoots_iff	ACCURATE			For $a>0$ the real quadratic $c+2\beta z+az^2$ has only real zeros iff $ac\le\beta^2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.aeval_jensenPoly_two	MISSING	no docstring	`jensenPoly 2 n` evaluates at `z` to `γ n + 2 γ(n+1) z + γ(n+2) z^2`.	The degree-2 Jensen polynomial is $\gamma_n+2\gamma_{n+1}z+\gamma_{n+2}z^2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.γ_turan_iff_b	ACCURATE			$\gamma_n\gamma_{n+2}\le\gamma_{n+1}^2$ iff $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_two_iff_turan	ACCURATE			The degree-2 Jensen polynomial at shift $n$ has only real zeros iff $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jw_nonneg	MISSING	no docstring	`jw d j >= 0`, where `jw d j = (d.choose j) * (1/d)^j`.	The Jensen approximation weights are nonnegative.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jw_le	MISSING	no docstring	For `d >= 1`, `jw d j <= 1 / j!`.	The weights are bounded by $1/j!$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.tendsto_jw	MISSING	no docstring	For fixed `j`, `jw d j` tends to `1 / j!` as `d → ∞`.	The weights converge to $1/j!$ as the degree grows.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jensenApprox_eq_aeval	MISSING	no docstring	`jensenApprox d z = aeval (-z^2/d) (jensenPoly d 0)`.	The degree-$d$ approximation is the shift-0 Jensen polynomial evaluated at $-z^2/d$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jensenApprox_differentiable	MISSING	no docstring	`jensenApprox d` is differentiable on `ℂ`.	The Jensen approximation is entire.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hasSum_jensenApprox	MISSING	no docstring	`jensenApprox d z` is the sum over `j` of `jw d j * γ j * (-z^2)^j`.	The Jensen approximation is a power series in $-z^2$ with coefficients $jw_{d,j}\gamma_j$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.summable_γ_pow	ACCURATE			For every real $R$, $\sum_j\gamma_j(R^2)^j/j!$ converges.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.tendsto_jensenErr	MISSING	no docstring	For every `R`, `jensenErr d R` tends to 0 as `d → ∞`.	The approximation error bound tends to zero.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.norm_xiLine_sub_jensenApprox_le	MISSING	no docstring	For `d >= 1` and `‖z‖ <= R`, `‖xiLine z - jensenApprox d z‖ <= jensenErr d R`.	The Jensen approximation is within an explicit error of $\Xi$ on a ball.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.tendstoLocallyUniformly_jensenApprox	MISSING	no docstring	`jensenApprox (k+1)` converges to `xiLine` locally uniformly as `k → ∞`.	The Jensen approximations converge to $\Xi$ locally uniformly.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jensenApprox_realRooted	ACCURATE			If the shift-0 degree-$d$ Jensen polynomial ($d\ge1$) is hyperbolic, every zero of $J^{d,0}(-z^2/d)$ is real.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	STALE	"proved" status tag	If `jensenPoly d 0` is hyperbolic for every `d >= 1`, then Mathlib's `RiemannHypothesis` holds.	If all shift-0 Jensen polynomials of $\Xi$ have only real zeros, the Riemann Hypothesis holds.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.integral_pow_mul_deriv	ACCURATE			Integration by parts on $(0,\infty)$: $\int t^{2k+1}f'(t)\,dt=-(2k+1)\int t^{2k}f(t)\,dt$ under integrability and boundary-decay hypotheses.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.turan_of_monotone	ACCURATE			If $f>0$ has integrable moments, vanishing boundary terms and $-f'/(tf)$ is monotone, then its moments satisfy $(2n+1)B_nB_{n+2}\le(2n+3)B_{n+1}^2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hasDerivAt_phiTerm	MISSING	no docstring	The `n`-th kernel term `phiTerm · n` has derivative `phiTermD u n` at `u`.	Termwise derivative of the kernel series.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.lin_le_pi_exp	ACCURATE			For $u\ge0$, $13u/2\le\pi e^{2u}$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.abs_phiTermD_le	ACCURATE			For $u\ge0$ the derivative term is bounded by a constant times $n^6e^{-\pi n}e^{13u/2-\pi e^{2u}}$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.summable_phiTermD_bound	MISSING	no docstring	The sequence `K * exp pi * (n^6 * exp (-pi * n))` with `K = 15 pi^2 + 8 pi + 4 pi^3` is summable.	The dominating series for the derivative terms converges.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hasDerivAt_Phi	ACCURATE			For $u>0$, $\Phi$ is differentiable at $u$ with derivative the termwise sum $\sum_n\mathrm{phiTermD}\,u\,n$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.deriv_Phi_eq	MISSING	no docstring	For `u > 0`, `deriv Phi u = ∑' n, phiTermD u n`.	The derivative of $\Phi$ is the termwise derivative series.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.abs_deriv_Phi_le	ACCURATE			There is $C\ge0$ with $|\Phi'(u)|\le Ce^{13u/2-\pi e^{2u}}$ for all $u>0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.phiTermD_eq	ACCURATE			With $y=\pi n^2e^{2u}$, the derivative term equals $\pi n^2e^{5u/2}(15y-15/2-4y^2)e^{-y}$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.phiTermD_neg	MISSING	no docstring	For `u >= 1/100` and `n >= 1`, `phiTermD u n < 0`.	Every derivative term of the kernel series is negative for $u\ge1/100$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.summable_phiTermD	MISSING	no docstring	For `u >= 0`, the series `phiTermD u` is summable.	The derivative series converges for $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.deriv_Phi_neg_of_ge	ACCURATE			$\Phi'(u)<0$ for $u\ge1/100$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.abs_Phi_le	MISSING	no docstring	There is `C >= 0` with `|Phi u| <= C` for all `u >= 0`.	The kernel $\Phi$ is bounded on $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.integrableOn_pow_mul_deriv_Phi	MISSING	no docstring	For every `k`, `u^k * deriv Phi u` is integrable on `(0, infinity)`.	Polynomial moments of $\Phi'$ are integrable.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.tendsto_pow_mul_Phi_zero	MISSING	no docstring	For every `k`, `t^(k+1) * Phi t` tends to 0 as `t → 0+`.	The kernel's boundary term at zero vanishes.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.tendsto_pow_mul_Phi_atTop	MISSING	no docstring	For every `k`, `t^k * Phi t` tends to 0 as `t → ∞`.	The kernel's boundary term at infinity vanishes.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.turan_of_phiLogConcave	STALE	"(proved; the input is the hypothesis)" status tag	Assuming `PhiLogConcave` (`-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`), `(2n+1) b n * b (n+2) <= (2n+3) * b (n+1)^2` for every `n`.	Log-concavity of the kernel in $\sqrt s$ gives the Turan inequalities for its moments.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jensen_two_hyperbolic_of_phiLogConcave	STALE	begins "…and so", depending on neighbouring docstring	Assuming `PhiLogConcave`, `jensenPoly 2 n` is hyperbolic for every `n`.	Log-concavity of the kernel makes every degree-2 Jensen polynomial real-rooted.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_nil	MISSING	no docstring	`pl [] y = 0`.	The Horner evaluation of the empty coefficient list is 0.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_cons	MISSING	no docstring	`pl (c :: cs) y = c + y * pl cs y`.	Horner step for evaluating a coefficient list.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.plD_nil	MISSING	no docstring	`plD [] y = 0`.	The derivative of the empty list's polynomial is 0.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.plD_cons	MISSING	no docstring	`plD (c :: cs) y = pl cs y + y * plD cs y`.	Horner step for the derivative of a coefficient-list polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.absL_nil	MISSING	no docstring	`absL [] = []`.	Taking absolute values of the empty list gives the empty list.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.absL_cons	MISSING	no docstring	`absL (c :: cs) = |c| :: absL cs`.	Absolute values of coefficients are taken entrywise.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.hasDerivAt_pl	MISSING	no docstring	`pl cs` has derivative `plD cs y` at `y`.	`plD` is the derivative of the list polynomial `pl`.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_absL_nonneg	MISSING	no docstring	For `y >= 0`, `0 <= pl (absL cs) y`.	A polynomial with nonnegative coefficients is nonnegative on $y\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.plD_absL_nonneg	MISSING	no docstring	For `y >= 0`, `0 <= plD (absL cs) y`.	The derivative of a nonnegative-coefficient polynomial is nonnegative on $y\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.abs_pl_le	MISSING	no docstring	For `y >= 0`, `|pl cs y| <= pl (absL cs) y`.	A polynomial is bounded in modulus by the one with absolute-value coefficients.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_absL_mono	MISSING	no docstring	For `0 <= y <= z`, `pl (absL cs) y <= pl (absL cs) z`.	A nonnegative-coefficient polynomial is monotone on $y\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.plD_absL_mono	MISSING	no docstring	For `0 <= y <= z`, `plD (absL cs) y <= plD (absL cs) z`.	The derivative of a nonnegative-coefficient polynomial is monotone on $y\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_absL_scale	ACCURATE			For $\lambda\ge1$, $y\ge0$: $\mathrm{pl}|cs|(\lambda y)\le\lambda^{\mathrm{len}}\mathrm{pl}|cs|(y)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_absL_le_pow	FALSE	docstring states a bound on `|pl cs y|`; the statement bounds `pl (absL cs) y`	For `y >= 0`, `pl (absL cs) y <= pl (absL cs) 1 * (1 + y)^cs.length`.	A nonnegative-coefficient polynomial grows at most like $(1+y)^{\mathrm{len}}$ times the coefficient sum.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.abs_pl_sub_le	ACCURATE			For $0\le y,z\le R$, $|\mathrm{pl}\,cs(y)-\mathrm{pl}\,cs(z)|\le|y-z|\,\mathrm{plD}|cs|(R)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.plUp_nil	MISSING	no docstring	`plUp [] w = 0`.	The upper Horner bound of the empty list is 0.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.plUp_cons	MISSING	no docstring	`plUp (c :: cs) w = c + max 0 (w * plUp cs w)`.	Step of the upper Horner bound.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_le_plUp	MISSING	no docstring	For `0 <= s <= w`, `pl cs s <= plUp cs w`.	The upper Horner value bounds the polynomial on $[0,w]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_nonneg_of_coeffs	ACCURATE			A polynomial with nonnegative coefficients is nonnegative on $s\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.hasDerivAt_gT	MISSING	no docstring	If `p'` is the derivative of `p` and `q y = 5/2 p y + 2 y (p' y - p y)`, then `u ↦ gT p u n` has derivative `gT q u n`.	Termwise derivative of the generic series term.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.exp_two_mul_ge_half	ACCURATE			For $u>-1/4$, $e^{2u}\ge1/2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.abs_gT_le	ACCURATE			For $u>-1/4$ and a polynomially bounded $q$, $|gT\,q\,u\,n|\le M\,e^{-n/2}$ for an explicit $M$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.summable_gT	MISSING	no docstring	For polynomially bounded `q` and `u > -1/4`, the series `gT q u` is summable.	The generic series converges for $u>-1/4$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.hasDerivAt_gS	ACCURATE			Termwise differentiation of the generic series on $u>-1/4$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_growth	ACCURATE			A list polynomial satisfies the polynomial growth bound `|pl cs Y| <= pl (absL cs) 1 * (1+Y)^len` on $Y\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.hasDerivAt_gS_pl	MISSING	no docstring	If `pl ds y = 5/2 pl cs y + 2 y (plD cs y - pl cs y)`, then `gS (pl cs)` has derivative `gS (pl ds) u` at `u > -1/4`.	Termwise derivative of the series built from a list polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.cs_step	MISSING	no docstring	For `k <= 5`, `pl (cs (k+1)) y = 5/2 pl (cs k) y + 2 y (plD (cs k) y - pl (cs k) y)`.	The coefficient lists `cs k` implement the differentiation step.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.hasDerivAt_S	MISSING	no docstring	For `k <= 5` and `u > -1/4`, `S k` has derivative `S (k+1) u` at `u`.	`S (k+1)` is the derivative of `S k` (up to order 6).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Phi_eq_S0	MISSING	no docstring	`RH.Thesis.Polya.Phi = S 0`.	The Polya kernel is the zeroth series `S 0`.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S0_even	MISSING	no docstring	`S 0 (-u) = S 0 u`.	`S 0` is even.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.parity_deriv	ACCURATE			Parity transfers through a derivative: if $f(-u)=sf(u)$ on $|u|<a$ and $g=f'$ then $g(-u)=-sg(u)$ there.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S_parity	MISSING	no docstring	For `k <= 5` and `|u| < 1/4`, `S k (-u) = (-1)^k * S k u`.	The derivatives `S k` have parity $(-1)^k$ near zero.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S_odd_zero	MISSING	no docstring	For `k <= 5` odd, `S k 0 = 0`.	Odd-order derivatives vanish at zero.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S1_zero	MISSING	no docstring	`S 1 0 = 0`.	$\Phi'(0)=0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S3_zero	MISSING	no docstring	`S 3 0 = 0`.	The third derivative of $\Phi$ vanishes at 0.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S5_zero	MISSING	no docstring	`S 5 0 = 0`.	The fifth derivative of $\Phi$ vanishes at 0.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Kf_pos	MISSING	no docstring	`Kf u > 0` for every `u`.	The prefactor `Kf` is positive.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Yv_pos	MISSING	no docstring	`Yv u > 0` for every `u`.	The variable `Yv u = pi e^{2u}` is positive.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gT_eq	MISSING	no docstring	`gT p u n = Kf u * fN p (Yv u) n`.	The generic term factors as the prefactor times a function of `Yv u`.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.abs_fN_le	ACCURATE			For $n=j+m$, $|fN|\le m^2|p|(m^2y)e^{-(m^2-1)y}\cdot q^j$ with $q=\exp(-((2m+1)y-2(\mathrm{len}+1)/m))$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_split	ACCURATE			The generic series splits as $K(\sum_{n<m}fN_n+\rho)$ with an explicit geometric tail bound on $\rho$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.deriv_Phi_eq_S1	MISSING	no docstring	For `t > -1/4`, `deriv Phi t = S 1 t`.	`S 1` is $\Phi'$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.monotone_of_D	MISSING	no docstring	If `S 0 t > 0` and `Dfun t <= 0` for all `t > 0`, then `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`.	Non-positivity of the discriminant `Dfun` gives monotonicity of $-\Phi'/(t\Phi)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.tanh_le	ACCURATE			For $t\ge0$, $y-\pi\le t(y+\pi)$ with $y=\pi e^{2t}$ (that is, $\tanh t\le t$).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S_split2	ACCURATE			For $k\le2$ and $y\ge4$, $S_k(t)=K(p_k(y)+\rho)$ with $|\rho|\le(4000/999)|p_k|(4y)e^{-3y}$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.G_lower	ACCURATE			An algebraic lower bound for $A(a_1^2-a_0a_2)+B\,a_0a_1$ under perturbations of $a_0,a_1,a_2$ bounded by $R_0,R_1,R_2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Rf_nonneg	ACCURATE			The large-$t$ certificate polynomial `Rf y` is nonnegative for $y\ge4.326$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Yv_ge	MISSING	no docstring	For `t >= 4/25`, `4.326 <= Yv t`.	For $t\ge4/25$, $\pi e^{2t}\ge4.326$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.exp_neg_three_le	MISSING	no docstring	For `y >= 4.326`, `exp (-(3y)) <= 2310611 / 10^12`.	A numerical bound on $e^{-3y}$ for $y\ge4.326$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_cs0	MISSING	no docstring	`pl (cs 0) y = 2y - 3`.	Explicit form of the zeroth coefficient polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_cs1	MISSING	no docstring	`pl (cs 1) y = -(b1f y)`.	Explicit form of the first coefficient polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_cs2	MISSING	no docstring	`pl (cs 2) y = a2f y`.	Explicit form of the second coefficient polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pa_cs0	MISSING	no docstring	`4000/999 * pl (absL (cs 0)) (4y) = r0f y`.	Explicit form of the zeroth error-bound polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pa_cs1	MISSING	no docstring	`4000/999 * pl (absL (cs 1)) (4y) = r1f y`.	Explicit form of the first error-bound polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pa_cs2	MISSING	no docstring	`4000/999 * pl (absL (cs 2)) (4y) = r2f y`.	Explicit form of the second error-bound polynomial.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.abs_a2f_le	MISSING	no docstring	For `y >= 0`, `|a2f y| <= pa2f y`.	A polynomial is bounded in modulus by its absolute-coefficient version.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Pf_le_G1	MISSING	no docstring	For `y >= 4`, `Pf y <= (y - pi)((-b1f y)^2 - (2y-3) a2f y) + (y + pi)((2y-3)(-b1f y))`.	Polynomial comparison used in the large-$t$ certificate.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.bracket_le	MISSING	no docstring	For `y >= 4` and `E >= 0`, the perturbation bracket is at most `E * K1f y + E^2 * K2f y`.	Bound on the perturbation terms in the large-$t$ certificate.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.poly_final	MISSING	no docstring	For `y >= 4.326`, `exp(-3y) * K1f y + exp(-3y)^2 * K2f y <= Pf y`.	Final polynomial inequality of the large-$t$ certificate.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.G_nonneg	MISSING	no docstring	For `y >= 4.326` and perturbations `rho_i` with `|rho_i| <= r_i f y * exp(-3y)`, the perturbed expression `G` is nonnegative.	The perturbed discriminant expression is nonnegative for large $y$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.D_nonpos_large	ACCURATE			For $t\ge4/25$, given $\Phi>0$ and $\Phi'<0$ there, `Dfun t <= 0`.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.mono_of	MISSING	no docstring	On a convex set `D`, a function with derivative `f' >= 0` is monotone on `D`.	Nonnegative derivative implies monotone on a convex set.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.anti_of	MISSING	no docstring	On a convex set `D`, a function with derivative `f' <= 0` is antitone on `D`.	Nonpositive derivative implies antitone on a convex set.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.hasDerivAt_S_Icc	MISSING	no docstring	For `k <= 5` and `x ∈ [0, u1]`, `S k` has derivative `S (k+1) x` at `x`.	`S (k+1)` is the derivative of `S k` on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.zero_mem_Icc_u1	MISSING	no docstring	`0 ∈ Set.Icc 0 u1`.	Zero lies in $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.u1_mem_Icc_u1	MISSING	no docstring	`u1 ∈ Set.Icc 0 u1`.	$u_1$ lies in $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.chain_of	MISSING	no docstring	If `S 6 x <= 0` on `[0, u1]`, `0 < S 4 u1` and `S 2 u1 < 0`, then the structure `Chain` holds.	Sign conditions on the sixth, fourth and second derivatives give the derivative sign chain on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.nonneg_of_deriv	ACCURATE			If $f(0)=0$ and $f'\ge0$ on $[0,u_1]$ then $f\ge0$ there.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.nonpos_of_deriv	MISSING	no docstring	If `f 0 = 0` and `f' <= 0` on `[0, u1]` then `f <= 0` there.	Zero start and nonpositive derivative give nonpositivity on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.g_nonneg	ACCURATE			Given the sign chain, $g=t\Phi''-\Phi'\ge0$ on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.k_nonpos	ACCURATE			Given the sign chain, $t\Phi^{(4)}-\Phi^{(3)}\le0$ on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.h_nonpos	ACCURATE			Given the sign chain, $t^2\Phi^{(3)}-3t\Phi''+3\Phi'\le0$ on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.beta_le_S4zero	ACCURATE			Given the sign chain, $t\Phi''-\Phi'\le\Phi^{(4)}(0)t^3/3$ on $[0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.alpha_mono	ACCURATE			Given the sign chain, $\Phi'(x)/x$ is monotone on $(0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.beta_anti	ACCURATE			Given the sign chain, $(x\Phi''-\Phi')/x^3$ is antitone on $(0,u_1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.D_eq_cube	MISSING	no docstring	For `t != 0`, `Dfun t = t^3 * (S 0 t * ((t S 2 t - S 1 t)/t^3) - (S 1 t / t)^2)`.	Rewriting of the discriminant `Dfun` in terms of $\alpha$ and $\beta$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.D_nonpos_first	ACCURATE			On $(0,b]$ with $b\le u_1$, $D\le0$ follows from $\beta\le\Phi^{(4)}(0)/3$, $\Phi\le\Phi(0)$ and explicit numerical bounds.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.D_nonpos_mid	ACCURATE			On $[a,b]\subseteq(0,u_1]$, $D\le0$ follows from $\Phi\le A_0$, $\beta\le B$, $\alpha\le\alpha(b)<0$ and $A_0B\le\alpha^2$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_split3	ACCURATE			For $u\ge0$, $S=K(p(y)+4p(4y)e^{-3y}+\rho)$ with $|\rho|\le18|p|(9y)e^{-8y}$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_encl	ACCURATE			Lipschitz enclosure of a list polynomial on a short interval.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.sigma_encl	ACCURATE			Interval enclosure of $\sigma=p(y)+4p(4y)X^3+\rho$ from enclosures of $y$, $X$ and a bound on $\rho$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.exp_encl	ACCURATE			Two-sided Taylor enclosure of $e^x$ for rational $x\in[0,1]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_encl	ACCURATE			Enclosures of $e^{2a}$, $e^{y/8}$, $e^{5a/2}$ give enclosures of $y=\pi e^{2a}$, $X=e^{-y}$ and $K=\pi e^{5a/2}X$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_encl	ACCURATE			`gS (pl c) a = K * sigma` with `sigma` between the explicit bounds `sLo` and `sUp`.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_upper	MISSING	no docstring	Under enclosures of `Yv a` and `exp (-Yv a)`, `Kf a <= Khi` and `sUp <= sigma_hi` with `0 <= sigma_hi`, we get `gS (pl c) a <= Khi * sigma_hi`.	Explicit upper bound for the generic series from interval enclosures.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_upper_neg	MISSING	no docstring	Under the same enclosures with `Klo <= Kf a` and `sUp <= sigma_hi <= 0`, `gS (pl c) a <= Klo * sigma_hi`.	Explicit upper bound for the generic series when the bound is negative.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_lower	MISSING	no docstring	Under the same enclosures with `Klo <= Kf a` and `0 <= sigma_lo <= sLo`, `Klo * sigma_lo <= gS (pl c) a`.	Explicit lower bound for the generic series from interval enclosures.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.gS_lin	ACCURATE			Linearity: if $e=ac-d$ as polynomials then $gS(pl\,e)=a\,gS(pl\,c)-gS(pl\,d)$ on $u\ge0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.pl_cb	MISSING	no docstring	`pl (cb a) y = a * pl (cs 2) y - pl (cs 1) y`.	Explicit form of the coefficient list `cb a`.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.beta_eq	MISSING	no docstring	For `a >= 0`, `a * S 2 a - S 1 a = gS (pl (cb a)) a`.	Rewrites $a\Phi''-\Phi'$ as a generic series.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.sigma6_nonpos	ACCURATE			The $\sigma_6\le0$ step on a $y$-subinterval, via shifted Horner upper bounds.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_0	MISSING	no docstring	Explicit rational enclosures of `Yv 0`, `exp (-Yv 0)` and `Kf 0`.	Numerical enclosures at $u=0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_a1	MISSING	no docstring	Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `17/200`.	Numerical enclosures at $u=17/200$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_a2	MISSING	no docstring	Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `1/10`.	Numerical enclosures at $u=1/10$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_a3	MISSING	no docstring	Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `3/25`.	Numerical enclosures at $u=3/25$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_a4	MISSING	no docstring	Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `7/50`.	Numerical enclosures at $u=7/50$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.atoms_a5	MISSING	no docstring	Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `4/25`.	Numerical enclosures at $u=4/25$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S0_0	MISSING	no docstring	`S 0 0 <= 0.13576063185203 * (1645165217049/500000000000)`.	Numerical upper bound on $\Phi(0)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S0_a1	MISSING	no docstring	`S 0 (17/200)` is at most the explicit product of an upper bound for `Kf` and a numeric constant.	Numerical upper bound on $\Phi$ at $17/200$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S1_a1	MISSING	no docstring	`S 1 (17/200)` is at most the explicit product of a lower bound for `Kf` and a negative constant.	Numerical upper bound on $\Phi'$ at $17/200$ (negative).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.B_a1	MISSING	no docstring	`(17/200) * S 2 (17/200) - S 1 (17/200)` is at most an explicit product of `Kf` bound and constant.	Numerical upper bound on $t\Phi''-\Phi'$ at $17/200$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S0_a2	MISSING	no docstring	`S 0 (1/10)` is at most an explicit numerical bound.	Numerical upper bound on $\Phi$ at $1/10$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S1_a2	MISSING	no docstring	`S 1 (1/10)` is at most an explicit negative numerical bound.	Numerical upper bound on $\Phi'$ at $1/10$ (negative).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.B_a2	MISSING	no docstring	`(1/10) * S 2 (1/10) - S 1 (1/10)` is at most an explicit numerical bound.	Numerical upper bound on $t\Phi''-\Phi'$ at $1/10$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S0_a3	MISSING	no docstring	`S 0 (3/25)` is at most an explicit numerical bound.	Numerical upper bound on $\Phi$ at $3/25$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S1_a3	MISSING	no docstring	`S 1 (3/25)` is at most an explicit negative numerical bound.	Numerical upper bound on $\Phi'$ at $3/25$ (negative).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.B_a3	MISSING	no docstring	`(3/25) * S 2 (3/25) - S 1 (3/25)` is at most an explicit numerical bound.	Numerical upper bound on $t\Phi''-\Phi'$ at $3/25$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S0_a4	MISSING	no docstring	`S 0 (7/50)` is at most an explicit numerical bound.	Numerical upper bound on $\Phi$ at $7/50$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S1_a4	MISSING	no docstring	`S 1 (7/50)` is at most an explicit negative numerical bound.	Numerical upper bound on $\Phi'$ at $7/50$ (negative).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.B_a4	MISSING	no docstring	`(7/50) * S 2 (7/50) - S 1 (7/50)` is at most an explicit numerical bound.	Numerical upper bound on $t\Phi''-\Phi'$ at $7/50$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S1_a5	MISSING	no docstring	`S 1 (4/25)` is at most an explicit negative numerical bound.	Numerical upper bound on $\Phi'$ at $4/25$ (negative).
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S4_0	MISSING	no docstring	`S 4 0` is at most an explicit numerical bound.	Numerical upper bound on $\Phi^{(4)}(0)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S4_u1_pos	MISSING	no docstring	`0 < S 4 u1`.	The fourth derivative of $\Phi$ is positive at $u_1=4/25$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S2_u1_neg	MISSING	no docstring	`S 2 u1 < 0`.	The second derivative of $\Phi$ is negative at $u_1=4/25$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.Yv_range	ACCURATE			On $[0,u_1]$, $y=\pi e^{2u}$ lies in $[3.14,4.33]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.expneg_encl	MISSING	no docstring	From `yl <= y <= yr`, `Ulo <= exp (yl/8)` and `exp (yr/8) <= Uhi`, `1/Uhi^8 <= exp (-y) <= 1/Ulo^8`.	Enclosure of $e^{-y}$ from enclosures of $e^{y/8}$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.sigma6_0	MISSING	no docstring	For `157/50 <= y <= 18/5`, `X = exp (-y)` and `|rho| <= 18 * pl (absL (cs 6)) (9y) * X^8`: `pl (cs 6) y + 4 pl (cs 6) (4y) X^3 + rho <= 0`.	The sixth-derivative enclosure is nonpositive on the first $y$-subinterval.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.sigma6_1	MISSING	no docstring	The same inequality as `sigma6_0` for `18/5 <= y <= 4`.	The sixth-derivative enclosure is nonpositive on the second $y$-subinterval.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.sigma6_2	MISSING	no docstring	The same inequality as `sigma6_0` for `4 <= y <= 4.33`.	The sixth-derivative enclosure is nonpositive on the third $y$-subinterval.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.S6_nonpos	ACCURATE			$\Phi^{(6)}\le0$ on $[0,4/25]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.D_nonpos_small	ACCURATE			Given $\Phi>0$, `Dfun t <= 0` on $(0,4/25]$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.LC.phi_logConcave_of	STALE	cites `Jensen.lean`, "§G–§I", "§F", "proved" (file/section references and status)	If `Phi t > 0` for all `t` and `deriv Phi t < 0` for `t >= 1/100`, then `-deriv Phi t / (t * Phi t)` is monotone on `(0, infinity)`.	Given positivity and negative derivative from 1/100 on, $\log\Phi(\sqrt s)$ is concave.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.phi_logConcave	STALE	"proved" tag and references to `LC.phi_logConcave_of (§7½)`	`PhiLogConcave` holds: `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`, i.e. `log Phi(sqrt s)` is concave.	The key log-concavity input for the Turan inequalities holds.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.turan	ACCURATE			The Turan inequalities $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ hold for every $n$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.jensen_two_hyperbolic	ACCURATE			Every degree-2 Jensen polynomial of $\Xi$ is hyperbolic.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.cubic_root_real_of_disc_nonneg	ACCURATE			A real cubic with nonnegative discriminant and nonzero leading coefficient has only real roots.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.aeval_jensenPoly_three	MISSING	no docstring	`jensenPoly 3 n` evaluates at `z` to `γ n + 3γ(n+1) z + 3γ(n+2) z^2 + γ(n+3) z^3`.	The degree-3 Jensen polynomial in terms of $\gamma$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_three_of_HOT	ACCURATE			The degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality in $\gamma$ holds.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.γ_zero_eq	MISSING	no docstring	`γ 0 = 4 * b 0`.	$\gamma_0=4b_0$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.γ_one_eq	MISSING	no docstring	`γ 1 = 2 * b 1`.	$\gamma_1=2b_1$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.γ_two_eq	MISSING	no docstring	`γ 2 = b 2 / 3`.	$\gamma_2=b_2/3$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.γ_three_eq	MISSING	no docstring	`γ 3 = b 3 / 30`.	$\gamma_3=b_3/30$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_three_zero_of_moments	ACCURATE			The shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds in the moments $b_0,\dots,b_3$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_three_zero_of_mu	ACCURATE			Writing $b_m=\mu_m\cdot$ (Gaussian moment), the shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds for $\mu$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.b_eq_gamma_avg	FALSE	docstring adds "each rung is a positivity statement about R", which the statement does not say	`b m = ∫ s in (0, infinity), (1/2) * s^(m - 1/2) * exp (-s) * Rpk s`, a Gamma-weighted integral of `Rpk s = Phi(sqrt s) * exp s`.	The moment $b_m$ is a Gamma-weighted average of the function $R(s)=\Phi(\sqrt s)e^s$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.deriv_Phi_neg_of_lt	FALSE	docstring says "SKELETON"; the declaration is a full proof, not a stub	For `0 < u < 1/100`, `deriv Phi u < 0`.	The derivative of $\Phi$ is negative on $(0,1/100)$.
+unit38	RH.Hammer.JensenClosed.RH.Jensen.deriv_Phi_neg	FALSE	docstring says the range below 1/100 is only a "skeleton"; the statement is fully proved on all of `(0, infinity)`	For every `u > 0`, `deriv Phi u < 0`.	Polya's kernel is strictly decreasing on $(0,\infty)$.
+unit38	RH.JHCollapse.e8Lines_of_jensen	ACCURATE			If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $E_8$ line statement `E8Lines` holds.
+unit38	RH.JHCollapse.d4Lines_of_jensen	ACCURATE			If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $\mathbb Z^4$ line statement `D4Lines` holds.
+unit38	RH.JHCollapse.hardy_pos	MISSING	no docstring	For every `T` there is `t > T`, `t > 0`, with `riemannZeta (1/2 + t*I) = 0`.	Hardy: zeta has zeros on the critical line at arbitrarily large height.
+unit38	RH.JHCollapse.ne_two_of_im	MISSING	no docstring	If `s.im != 0` then `s != 2`.	A non-real number is not equal to 2.
+unit38	RH.JHCollapse.hardy_e8	ACCURATE			For every $T$ there is $t>T$ with the Mellin transform of `P8reg` vanishing at $1+2it$ and at $7+2it$.
+unit38	RH.JHCollapse.hardy_d4	ACCURATE			For every $T$ there is $t>T$ with the Mellin transform of `P4reg` vanishing at $1+2it$ and at $3+2it$.
+unit38	RH.JHCollapse.hardy_d2	ACCURATE			For every $T$ there is $t>T$ with the Mellin transform of `P2reg` vanishing at $1+2it$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.phi_two_mul	ACCURATE			The Polya kernel at $2v$ equals the de Bruijn-Newman kernel at $v$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.H_eq_two_mul_cnv	ACCURATE			$H_t(z)=2\,H^{\mathrm{DBN}}_{4t}(2z)$, relating the two normalisations.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_iff_hasOnlyRealZeros	ACCURATE			$H_t$ is real-rooted iff the de Bruijn-Newman function at $4t$ has only real zeros.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.nonneg_of_realRooted	STALE	provenance clause ("from the P2M theorem ... and the dilation") is not part of the statement	If `RealRooted t` (every zero of `H t` is real) then `0 <= t`.	If $H_t$ has only real zeros then $t\ge0$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_eq	ACCURATE			The de Bruijn-Newman constant in this normalisation is a quarter of the standard one.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_nonneg	MISSING	no docstring	`LambdaT`, the infimum of `{t | RealRooted t}`, is nonnegative.	The de Bruijn-Newman constant (this normalisation) is nonnegative.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.bddBelow_realRooted	MISSING	no docstring	The set `{t | RealRooted t}` of real-rooted times is bounded below.	The set of times at which $H_t$ is real-rooted is bounded below.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_iff_stripAt_zero	MISSING	no docstring	`RealRooted t` holds iff `StripAt t 0`, i.e. every zero `z` of `H t` has `|z.im| <= 0`.	Real-rootedness is the strip of width zero.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.StripAt.mono	MISSING	no docstring	If every zero of `H t` has `|Im z| <= delta` and `delta <= delta'`, then every zero has `|Im z| <= delta'`.	The zero-strip condition is monotone in the width.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.deBruijnStrip_of_contraction	ACCURATE			The strong contraction hypothesis `DeBruijnContraction` implies the strip hypothesis `DeBruijnStrip`.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_mono	ACCURATE			Assuming `DeBruijnStrip`, if $H_{t_0}$ is real-rooted then so is $H_t$ for $t\ge t_0$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.deBruijnTransfer_of_strip	STALE	refers to `Connect.lean` / `STITCHES.md` M13 (file references)	Assuming `DeBruijnStrip` and `0 <= delta`: if every zero of `H 0` has `|Im z| <= delta` (`StripAt 0 delta`), then `RealRooted t` for every `t >= delta^2/2`.	A strip of half-width $\delta$ at time 0 gives real-rootedness from $t=\delta^2/2$ on, given the strip hypothesis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_ray	FALSE	docstring says the real-rooted times form the closed ray `[Lambda, infinity)`; the statement only gives `RealRooted t` for `t > LambdaT`	Assuming `DeBruijnStrip` and that some `s` has `RealRooted s`, every `t > LambdaT` has `RealRooted t`.	Given the strip hypothesis, every time above the constant is real-rooted.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.H_zero_eq_zero_iff	ACCURATE			$H_0(z)=0$ iff $\tfrac12+iz$ is a nontrivial zero of $\zeta$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.near_line_of_zero_free	ACCURATE			If $\zeta$ has no zeros with $\mathrm{Re}\,s>\theta$, every nontrivial zero lies within $\theta-\tfrac12$ of the critical line.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.stripAt_zero_of_zero_free	ACCURATE			A zero-free half-plane $\mathrm{Re}\,s>\theta$ puts all zeros of $H_0$ in the strip $|\mathrm{Im}\,z|\le\theta-\tfrac12$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_of_zero_free	ACCURATE			Assuming `DeBruijnStrip` and a zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$), $H_t$ is real-rooted for $t\ge(\theta-\tfrac12)^2/2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_zero_free	ACCURATE			Assuming `DeBruijnStrip` and a zero-free half-plane, $0\le\Lambda\le(\theta-\tfrac12)^2/2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambda_cnv_le_of_zero_free	ACCURATE			Assuming `DeBruijnStrip` and a zero-free half-plane, the standard de Bruijn-Newman constant is at most $2(\theta-\tfrac12)^2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_eighth	ACCURATE			Assuming `DeBruijnStrip`, the constant (this normalisation) is at most 1/8.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_sevenEighths	STALE	"OpenAI's `7/8`" is another project's label	Assuming `DeBruijnStrip` and that `riemannZeta s != 0` for `7/8 < s.re`, `LambdaT <= 9/128`.	A zero-free region beyond 7/8 gives the constant at most 9/128, given the strip hypothesis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.stripAt_of_zero_free	ACCURATE			Assuming `DeBruijnContraction` and a zero-free half-plane, for `t >= 0` all zeros of $H_t$ lie in the strip of radius $\sqrt{(\theta-\tfrac12)^2-2t}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_zero	ACCURATE			At $t=0$ the strip radius equals the initial half-width $\delta$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_pos_iff	ACCURATE			The strip radius `stripRadius delta t` is positive iff `t < delta^2/2`.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_eq_zero	MISSING	no docstring	If `delta^2/2 <= t` then `stripRadius delta t = 0`.	The strip radius vanishes from time $\delta^2/2$ on.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.stripRadius_add	FALSE	"gives nothing new ... cannot improve the time" is a claim about iterating the bootstrap that the statement does not make	For `s <= delta^2/2`, `stripRadius (stripRadius delta s) s' = stripRadius delta (s + s')`.	Shrinking the strip for time $s$ and then $s'$ equals shrinking it for time $s+s'$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_of_zero_free_of_contraction	ACCURATE			Assuming `DeBruijnContraction` and a zero-free half-plane, $H_t$ is real-rooted for $t\ge(\theta-\tfrac12)^2/2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.realRooted_zero_iff_rh	STALE	"the sealed `rh_of_realRooted_near_zero`" is status/proof-history wording	`RealRooted 0` (every zero of `H 0` is real) holds iff Mathlib's `RiemannHypothesis` holds.	$H_0$ is real-rooted exactly when the Riemann Hypothesis holds.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero	ACCURATE			If some $H_s$ is real-rooted and $\Lambda\le0$, then the Riemann Hypothesis holds.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_eq_zero_of_rh	ACCURATE			The Riemann Hypothesis implies $\Lambda=0$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	ACCURATE			Assuming `DeBruijnStrip` and a zero-free half-plane: $0\le\Lambda\le(\theta-\tfrac12)^2/2$, the bound is 0 iff $\theta=\tfrac12$, and $\Lambda\le0$ implies RH.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.pair_identity	ACCURATE			An explicit algebraic identity for the difference of two products of sums of squares.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.multiset_prod_lt	MISSING	no docstring	For a nonzero multiset `S` with `0 <= u i < v i` on `S`, the product of `u` over `S` is strictly less than the product of `v`.	A product of strictly smaller nonnegative factors is strictly smaller.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.sq_norm_shift	ACCURATE			The squared norm of $z+\mathrm{sgn}\cdot a\,i-r$ in real and imaginary coordinates.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.pair_lt	MISSING	no docstring	For `a > 0`, `Im z > 0`, `(Im r)^2 < (Im z)^2 + a^2`: `‖z - a*I - r‖ * ‖z - a*I - conj r‖ < ‖z + a*I - r‖ * ‖z + a*I - conj r‖`.	Shifting a point up makes the product of distances to a conjugate pair of roots strictly larger than shifting it down.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.norm_prod_lt	ACCURATE			For a conjugation-closed nonempty multiset of roots with $(\mathrm{Im}\,r)^2<Y^2+a^2$, the product of distances from $z-ia$ is strictly less than from $z+ia$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_cosStep	MISSING	no docstring	`(cosStep a Q).eval z = (Q.eval (z + a*I) + Q.eval (z - a*I)) / 2`.	The cosine step averages the polynomial over vertical shifts by $\pm ia$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_eq_prod	MISSING	no docstring	`Q.eval z = Q.leadingCoeff * ∏ (z - r)` over the roots `r` of `Q` (with multiplicity).	A complex polynomial equals its leading coefficient times the product over its roots.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.norm_eval_eq_prod	MISSING	no docstring	`‖Q.eval z‖ = ‖Q.leadingCoeff‖ * ∏ ‖z - r‖` over the roots `r` of `Q`.	The modulus of a polynomial value is the leading coefficient's modulus times the product of distances to the roots.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.roots_conj_of_isReal	MISSING	no docstring	If `Q` is a real polynomial (`IsReal Q`), its root multiset is closed under complex conjugation.	Roots of a real polynomial come in conjugate pairs.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.map_conj_shift_add	MISSING	no docstring	Conjugating the coefficients of `X + C (a*I)` gives `X - C (a*I)`.	Coefficient-wise conjugation turns the upward shift polynomial into the downward one.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.map_conj_shift_sub	MISSING	no docstring	Conjugating the coefficients of `X - C (a*I)` gives `X + C (a*I)`.	Coefficient-wise conjugation turns the downward shift polynomial into the upward one.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.isReal_cosStep	MISSING	no docstring	If `Q` is a real polynomial then so is `cosStep a Q`.	The cosine step preserves real polynomials.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_conj_of_isReal	MISSING	no docstring	For a real polynomial `Q`, `Q.eval (conj z) = conj (Q.eval z)`.	Real polynomials commute with complex conjugation.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosStep_eval_ne_zero	ACCURATE			If a real polynomial of degree at least 1 has all roots in $|\mathrm{Im}|\le b$, then $\cos(aD)Q$ has no zero $z$ with $\mathrm{Im}\,z>0$ and $(\mathrm{Im}\,z)^2>b^2-a^2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.natDegree_comp_shift	MISSING	no docstring	Composing `Q` with `X + C c` preserves its degree.	Shifting the variable does not change the degree.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.natDegree_comp_shift'	MISSING	no docstring	Composing `Q` with `X - C c` preserves its degree.	Shifting the variable does not change the degree.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.leadingCoeff_comp_shift	MISSING	no docstring	Composing `Q` with `X + C c` preserves its leading coefficient.	Shifting the variable does not change the leading coefficient.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.leadingCoeff_comp_shift'	MISSING	no docstring	Composing `Q` with `X - C c` preserves its leading coefficient.	Shifting the variable does not change the leading coefficient.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.natDegree_cosStep	MISSING	no docstring	For nonzero `Q`, `(cosStep a Q).natDegree = Q.natDegree`.	The cosine step preserves degree.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosStep_C	MISSING	no docstring	`cosStep a (C c) = C c`.	The cosine step fixes constants.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.good_cosStep	MISSING	no docstring	If `Q` satisfies `Good Q b` and `a > 0`, then `cosStep a Q` satisfies `Good _ (sqrt (max (b^2 - a^2) 0))`.	One cosine step shrinks the root strip of a good polynomial from $b$ to $\sqrt{\max(b^2-a^2,0)}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.good_iter	MISSING	no docstring	If `Good Q b`, `0 <= b`, `a > 0`, then `(cosStep a)^[N] Q` satisfies `Good _ (sqrt (max (b^2 - N*a^2) 0))`.	N cosine steps shrink the root strip from $b$ to $\sqrt{\max(b^2-Na^2,0)}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.poly_strip	ACCURATE			A nonzero real polynomial with all roots in $|\mathrm{Im}|\le b$ is carried by $N$ cosine steps to a nonzero real polynomial whose roots satisfy $\mathrm{Im}^2\le\max(b^2-Na^2,0)$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.norm_integrand_le	MISSING	no docstring	For `u > 0`, `‖psi u * cos (z*u)‖ <= |psi u| * exp (‖z‖ * u)`.	Pointwise bound on the cosine-transform integrand.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm.integrable	MISSING	no docstring	For an admissible weight `psi` (`Adm psi`) and any `z`, `psi u * cos (z*u)` is integrable on `(0, infinity)`.	The cosine transform of an admissible weight converges.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosh_le_exp_abs	MISSING	no docstring	`cosh x <= exp |x|` for real `x`.	Hyperbolic cosine is bounded by $e^{|x|}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm.mul_cosh	MISSING	no docstring	If `psi` is admissible then so is `u ↦ psi u * cosh (a*u)`.	Admissibility is preserved by multiplying by a hyperbolic cosine.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_ft	MISSING	no docstring	For admissible `psi`, `cosOp a (ft psi) = ft (u ↦ psi u * cosh (a*u))`.	The cosine shift operator acts on a cosine transform by multiplying the weight by $\cosh(au)$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Adm.mul_cosh_pow	MISSING	no docstring	If `psi` is admissible then so is `u ↦ psi u * cosh (a*u)^N`.	Admissibility is preserved by multiplying by powers of hyperbolic cosine.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_iterate_ft	MISSING	no docstring	For admissible `psi`, `(cosOp a)^[N] (ft psi) = ft (u ↦ psi u * cosh (a*u)^N)`.	N applications of the cosine shift operator multiply the weight by $\cosh(au)^N$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_eq_ft	MISSING	no docstring	`H t = ft (psiT t)`.	$H_t$ is the cosine transform of the weight `psiT t`.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.adm_psiT	MISSING	no docstring	The weight `psiT t` is admissible for every `t`.	The heat-flow weight is admissible.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.aSeq_sq	MISSING	no docstring	For `0 <= s`, `aSeq s k ^ 2 = 2*s/(k+1)`.	The Trotter step size satisfies $a_k^2=2s/(k+1)$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.aSeq_pos	MISSING	no docstring	For `s > 0`, `aSeq s k > 0`.	The Trotter step size is positive.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.one_add_sq_div_two_le_cosh	MISSING	no docstring	`1 + x^2/2 <= cosh x`.	A lower bound for hyperbolic cosine.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosh_pow_le	MISSING	no docstring	For `0 <= s`, `cosh (aSeq s k * u) ^ (k+1) <= exp (s * u^2)`.	The Trotter powers of $\cosh$ are dominated by the Gaussian $e^{su^2}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendsto_cosh_pow	MISSING	no docstring	For `s > 0`, `cosh (aSeq s k * u) ^ (k+1)` tends to `exp (s * u^2)` as `k → ∞`.	Trotter limit: $\cosh(a_ku)^{k+1}\to e^{su^2}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psiT_add	MISSING	no docstring	`psiT (t + s) u = psiT t u * exp (s * u^2)`.	The heat-flow weight at time $t+s$ is the weight at time $t$ times $e^{su^2}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.errInt_integrable	MISSING	no docstring	For `s > 0`, the error integrand `|psiT t u| * |cosh (aSeq s k * u)^(k+1) - exp (s*u^2)| * exp (R*u)` is integrable on `(0, infinity)`.	The Trotter error integrand is integrable.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendsto_errInt	MISSING	no docstring	For `s > 0`, `errInt t s R k` tends to 0 as `k → ∞`.	The Trotter error integral tends to zero.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.ft_dist_le	MISSING	no docstring	For `s > 0` and `‖z‖ <= R`, `dist ((cosOp (aSeq s k))^[k+1] (H t) z) (H (t+s) z) <= errInt t s R k`.	The distance between the Trotter approximation and $H_{t+s}$ is bounded by the error integral.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_cosOp_H	ACCURATE			For $s>0$, $(\cos(a_kD))^{k+1}H_t\to H_{t+s}$ locally uniformly, with $a_k=\sqrt{2s/(k+1)}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.half_add_zOf_mul_I	MISSING	no docstring	`1/2 + zOf u * I = u`.	The map `zOf` is inverse to $z\mapsto\tfrac12+iz$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_zOf	MISSING	no docstring	If `xi u = 0` then `xiLine (zOf u) = 0`.	Zeros of $\xi$ correspond to zeros of the line-parametrised $\Xi$ under `zOf`.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zOf_im_abs_le	ACCURATE			For a zero $u$ of $\xi$, $|\mathrm{Im}(\mathrm{zOf}\,u)|\le\tfrac12$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_zero_one_sub	FALSE	docstring also claims closure of zeros under conjugation (`xi_conj`); the statement only gives `u ↦ 1 - u`	If `xi u = 0` then `xi (1 - u) = 0`.	Zeros of $\xi$ are symmetric under $u\mapsto1-u$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.hadamard_B_real	ACCURATE			In the Hadamard factorisation $\xi(s)=e^{A+Bs}\cdot$(canonical product), the constant $B$ can be taken real.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_mono	MISSING	no docstring	`zerosBall m ⊆ zerosBall n` for `m <= n`.	The finite sets of zeros are nested.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.zerosBall_exhaust	MISSING	no docstring	Every finite set `F` of zeros of `xi` is contained in some `zerosBall n`.	The nested finite sets of zeros exhaust the zero set.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendsto_partialProduct	ACCURATE			Given a Hadamard factorisation `xi s = exp (A + B s) * xiProduct s`, the partial products over `zerosBall n` converge to $\xi$ locally uniformly.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_at_I_div_two	MISSING	no docstring	`xiLine (I/2) = 1/2`.	The line-parametrised $\Xi$ takes the value 1/2 at $i/2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xiLine_differentiable	MISSING	no docstring	`xiLine` is differentiable on `ℂ`.	$\Xi$ is entire.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.exists_real_zeroPoly	ACCURATE			The polynomial $\prod_{u\in S_n}(X-\mathrm{zOf}\,u)^{\mathrm{mult}}$ is the image of a real polynomial.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_cosStep_iterate	MISSING	no docstring	`((cosStep a)^[N] Q).eval z = (cosOp a)^[N] (w ↦ Q.eval w) z`.	Iterating the polynomial cosine step agrees with iterating the function-level cosine operator.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_const_mul	MISSING	no docstring	`cosOp a (w ↦ kappa * g w) = z ↦ kappa * cosOp a g z`.	The cosine operator commutes with constant multiples.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.cosOp_iterate_const_mul	MISSING	no docstring	The `N`-fold `cosOp a` commutes with multiplication by a constant `kappa`.	Iterated cosine operators commute with constant multiples.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_cosOp	MISSING	no docstring	If `g n → f` locally uniformly then `cosOp a (g n) → cosOp a f` locally uniformly.	The cosine operator preserves locally uniform convergence.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.tendstoLocallyUniformly_cosOp_iterate	MISSING	no docstring	If `g n → f` locally uniformly then `(cosOp a)^[N] (g n) → (cosOp a)^[N] f` locally uniformly.	Iterated cosine operators preserve locally uniform convergence.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.xi_real_pos	ACCURATE			On the real line $\xi$ is real and positive.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.posOnImagAxis_cosOp	MISSING	no docstring	If `g` is real and positive on the imaginary axis (`PosOnImagAxis g`), so is `cosOp a g`.	The cosine operator preserves positivity on the imaginary axis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.posOnImagAxis_cosOp_iterate	MISSING	no docstring	If `PosOnImagAxis g` then `PosOnImagAxis ((cosOp a)^[N] g)`.	Iterated cosine operators preserve positivity on the imaginary axis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.posOnImagAxis_xiLine	MISSING	no docstring	`xiLine` is real and positive on the imaginary axis (`PosOnImagAxis xiLine`).	$\Xi$ is real and positive on the imaginary axis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_isReal	MISSING	no docstring	`Qn n` is a real polynomial.	The n-th approximating polynomial is real.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.eval_Qn	MISSING	no docstring	`(Qn n).eval z = aeval z (zStripP n)`.	The complex polynomial `Qn n` evaluates as the real polynomial `zStripP n`.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_ne_zero	MISSING	no docstring	`Qn n != 0`.	The n-th approximating polynomial is nonzero.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_root	MISSING	no docstring	Every root `z` of `Qn n` has the form `zOf u` for a zero `u` of `xi`.	The roots of the approximating polynomials come from zeros of $\xi$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_zero_zOf	ACCURATE			$H_0$ vanishes at `zOf u` for each zero $u$ of $\xi$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Qn_roots_strip	MISSING	no docstring	If every zero of `H 0` has `|Im z| <= delta`, then every root of `Qn n` has `|Im z| <= delta`.	The approximating polynomials inherit the strip bound on their roots.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.differentiable_cosOp	MISSING	no docstring	If `g` is differentiable on `ℂ` so is `cosOp a g`.	The cosine operator preserves entire functions.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.differentiable_cosOp_iterate	MISSING	no docstring	If `g` is differentiable on `ℂ` so is `(cosOp a)^[N] g`.	Iterated cosine operators preserve entire functions.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.Phi_nonneg	MISSING	no docstring	The Polya kernel `Phi u` is nonnegative for `u >= 0`.	The Polya kernel is nonnegative on $u\ge0$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_imag_eq	MISSING	no docstring	`H t (I*y)` equals (as a complex number) the real integral over `u > 0` of `psiT t u * cosh (y*u)`.	$H_t$ on the imaginary axis is a real integral with a $\cosh$ kernel.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_imag_re_pos	MISSING	no docstring	For `s >= 0`, `0 < (H s (I*y)).re`.	For $s\ge0$, $H_s$ has positive real part on the imaginary axis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psi_cosh_nonneg	MISSING	no docstring	For `u > 0`, `0 <= psiT t u * cosh (y*u)`.	The integrand `psiT t u * cosh (y u)` is nonnegative.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.psi_cosh_integrable	MISSING	no docstring	`u ↦ psiT t u * cosh (y*u)` is integrable on `(0, infinity)`.	The integrand `psiT t u * cosh (y u)` is integrable.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.integral_psi_cosh_pos	MISSING	no docstring	The integral over `u > 0` of `psiT t u * cosh (y*u)` is positive.	The integral of `psiT t u * cosh (y u)` over $(0,\infty)$ is positive.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_posImag	MISSING	no docstring	`PosOnImagAxis (H t)` for every `t`.	$H_t$ is real and positive on the imaginary axis for every $t$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stage1_gen	ACCURATE			For $F$ with a `StripApprox` of width $\delta$ and positive on the imaginary axis, $N$ cosine steps leave no zero in a connected open region where $\max(\delta^2-Na^2,0)<(\mathrm{Im}\,w)^2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stage2_gen	ACCURATE			For $H_{t_0}$ with a `StripApprox` of width $\delta$, $H_{t_0+s}$ has no zeros in a connected open region where $\max(\delta^2-2s,0)<(\mathrm{Im}\,w)^2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.contraction_gen	ACCURATE			If `StripAt t0 delta` and `H t0` has a `StripApprox` of width delta, then for `t >= t0`, `StripAt t (sqrt (delta^2 - 2(t - t0)))`.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_iff_stripAt_zero	ACCURATE			$H_t$ is real-rooted iff all its zeros lie in the strip of width zero.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_of_contraction	STALE	refers to `FillM13.deBruijnStrip_of_contraction` (another section's name)	`DeBruijnContraction` implies `DeBruijnStrip`.	The strong contraction hypothesis implies the real-rooted strip hypothesis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnContraction_of_hadamard	FALSE	docstring says it gives both `DeBruijnContraction` and `DeBruijnStrip`; the statement gives only `DeBruijnContraction`	`HadamardStripApprox` implies `DeBruijnContraction`.	The Hadamard strip-approximation hypothesis implies the de Bruijn contraction hypothesis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_of_hadamard	MISSING	no docstring	`HadamardStripApprox` implies `DeBruijnStrip`.	The Hadamard strip-approximation hypothesis implies the strip hypothesis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stripApprox_zero	STALE	"proved" status tag	If every zero of `H 0` has `|Im z| <= delta` (`StripAt 0 delta`), then `H 0` has a `StripApprox` of width `delta`: a locally uniform limit of nonzero multiples of real polynomials whose roots lie in `|Im| <= delta`.	At time zero the heat-flow function is a limit of real polynomials with roots in the strip.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnContraction_at_zero	ACCURATE			From a strip of width $\delta$ at $t=0$, for every $t\ge0$ the zeros of $H_t$ lie in the strip of radius $\sqrt{\delta^2-2t}$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_at_zero	ACCURATE			If every zero of $H_0$ has $|\mathrm{Im}\,z|\le\delta$ then $H_t$ is real-rooted for every $t\ge\delta^2/2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.H_zero_eq_zero_iff	ACCURATE			$H_0(z)=0$ iff $\tfrac12+iz$ is a nontrivial zero of $\zeta$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.near_line_of_zero_free	ACCURATE			If $\zeta$ has no zeros with $\mathrm{Re}\,s>\theta$, every nontrivial zero lies within $\theta-\tfrac12$ of the critical line.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stripAt_zero_of_zero_free	ACCURATE			A zero-free half-plane $\mathrm{Re}\,s>\theta$ puts all zeros of $H_0$ in the strip $|\mathrm{Im}\,z|\le\theta-\tfrac12$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_zero_free	ACCURATE			A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) makes $H_t$ real-rooted for all $t\ge(\theta-\tfrac12)^2/2$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_eighth	STALE	"de Bruijn's 1950 bound" is history/attribution	For every `t >= 1/8`, `RealRooted t` (all zeros of `H t` are real), using only Mathlib's `riemannZeta s != 0` for `Re s > 1`.	$H_t$ is real-rooted for every $t\ge1/8$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_sevenEighths	STALE	"OpenAI's `7/8`" is another project's label	If `riemannZeta s != 0` for `7/8 < s.re`, then `RealRooted t` for every `t >= 9/128`.	A zero-free region beyond 7/8 gives real-rootedness from $t=9/128$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.stripAt_of_zero_free	STALE	refers to `FillM13.stripAt_of_zero_free` (another section's name)	A zero-free half-plane `Re s > theta` (`theta >= 1/2`) gives, for every `t >= 0`, `StripAt t (sqrt ((theta - 1/2)^2 - 2t))`.	The zero strip of $H_t$ shrinks from radius $\theta-\tfrac12$ along the flow.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.deBruijnStrip_of_ge_eighth	ACCURATE			For $t_0\ge1/8$, every $t\ge t_0+\delta^2/2$ has $H_t$ real-rooted.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.deBruijnTransfer_filled	STALE	"`DeBruijnTransfer`, filled" is status wording	If `0 <= delta` and every zero of `H 0` has `|Im z| <= delta` (`StripAt 0 delta`), then `RealRooted t` for every `t >= delta^2/2`.	A strip at time 0 gives real-rootedness from $t=\delta^2/2$ on.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_zero_free_filled	ACCURATE			A zero-free half-plane $\mathrm{Re}\,s>\theta$ gives $\Lambda\le(\theta-\tfrac12)^2/2$ with no further hypothesis.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_eighth_filled	STALE	"de Bruijn 1950, in Lean" is history/attribution	`LambdaT <= 1/8`, using only Mathlib's `riemannZeta s != 0` for `Re s > 1`.	The de Bruijn-Newman constant (this normalisation) is at most 1/8.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_sevenEighths_filled	ACCURATE			If $\zeta$ has no zeros with $\mathrm{Re}\,s>7/8$ then $\Lambda\le9/128$.
+unit38	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_squeeze	ACCURATE			A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) gives $0\le\Lambda\le(\theta-\tfrac12)^2/2$.
+unit38	RH.DoorDeBruijn.Li.normSq_wOf	MISSING	no docstring	For `rho != 0`, `‖wOf rho‖^2 = 1 - (2 * rho.re - 1) / ‖rho‖^2`, where `wOf rho = 1 - rho⁻¹`.	The squared modulus of the Li variable $w=1-1/\rho$ is $1-(2\mathrm{Re}\rho-1)/|\rho|^2$.
+unit38	RH.DoorDeBruijn.Li.one_lt_norm_wOf_iff	MISSING	no docstring	For `rho != 0`, `1 < ‖wOf rho‖` holds iff `rho.re < 1/2`.	$|1-1/\rho|>1$ exactly when $\mathrm{Re}\rho<1/2$.
+unit38	RH.DoorDeBruijn.Li.norm_pow_sub_one_le	ACCURATE			For $|w|\le W$, $W\ge1$: $|w^k-1|\le k|w-1|W^k$.
+unit38	RH.DoorDeBruijn.Li.re_one_sub_pow_le	ACCURATE			For $|\mathrm{Re}\rho|\le1$ and $|w_\rho|\le W$, $|\mathrm{Re}(1-w_\rho^n)|\le(n+n^2W^n)/|\rho|^2$.
+unit38	RH.DoorDeBruijn.Li.exists_pow_near_one	ACCURATE			For finitely many unit complex numbers there are arbitrarily large $n$ with every $u_i^n$ within $\varepsilon$ of 1.
+unit38	RH.DoorDeBruijn.Li.ZeroData.finite_ball	MISSING	no docstring	For any `R`, only finitely many indices `i` of the zero data `D` have `‖D.rho i‖ <= R`.	A zero-data family has only finitely many zeros in any ball.
+unit38	RH.DoorDeBruijn.Li.ZeroData.finite_norm_w_ge	MISSING	no docstring	For `1 < s`, only finitely many indices `i` of the zero data `D` have `s <= ‖wOf (D.rho i)‖`.	Only finitely many zeros have Li variable of modulus at least $s>1$.
+unit38	RH.DoorDeBruijn.Li.ZeroData.exists_dominant	ACCURATE			If some zero has $\mathrm{Re}\rho<1/2$, there is a finite nonempty set of zeros with $|w|=r>1$ and all others bounded by $q<r$.
+unit38	RH.DoorDeBruijn.Li.ZeroData.tail_estimate	ACCURATE			The Li terms are summable and the part off a finite set S is bounded by $(n+n^2q^n)\sum m_i/|\rho_i|^2$.
+unit38	RH.DoorDeBruijn.Li.eventually_lt_geom	ACCURATE			Eventually in $n$, $B(n+1)^Kq^n<r^n/2$ when $1\le q<r$.
+unit38	RH.DoorDeBruijn.Li.re_ge_half_of_poly_lower	ACCURATE			If the Li coefficients of zero data satisfy a polynomial lower bound $\lambda_n\ge -C(n+1)^K$, then every zero has real part at least 1/2.
+unit38	RH.DoorDeBruijn.Li.lam_upper_of_near	STALE	"shared by both versions" refers to other declarations	For zero data with a dominant finite set `S` of zeros with `‖w‖ = r` and all others `<= q`, if `(w_i/r)^n` is within 1/2 of 1 for all i in `S`, then `D.lam n <= (∑ m_i over S) - r^n/2 + (n + n^2 q^n) * ∑' m_i/‖rho_i‖^2`.	Upper bound on the n-th Li coefficient at times when the dominant zeros' phases nearly align.
+unit38	RH.DoorDeBruijn.Li.re_ge_half_of_subexp_lower	ACCURATE			If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -Cb^n$, then every zero has real part at least 1/2.
+unit38	RH.DoorDeBruijn.Li.lam_nonneg_of_half	ACCURATE			If every zero has real part 1/2, all Li coefficients of the zero data are nonnegative.
+unit38	RH.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower	ACCURATE			A polynomial lower bound on the Li coefficients `liCoeff` implies the thesis-form Riemann Hypothesis.
+unit38	RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower	ACCURATE			A polynomial lower bound on the Li coefficients implies Mathlib's Riemann Hypothesis.
+unit38	RH.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH	ACCURATE			If the Riemann Hypothesis holds then every Li coefficient is nonnegative.
+unit38	RH.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower	FALSE	docstring adds a third equivalent, `all lambda_n >= 0`; the statement is only RH <-> polynomial lower bound	`RH.Thesis.RiemannHypothesis` holds iff there are `C` and `K` with `-C * (n+1)^K <= liCoeff n` for all `n`.	RH is equivalent to a polynomial lower bound on the Li coefficients.
+unit38	RH.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower	ACCURATE			If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -C_bb^n$, then RH holds.
+unit38	RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower	MISSING	no docstring	If for every `b > 1` there is `C` with `-C * b^n <= liCoeff n` for all `n`, then Mathlib's `RiemannHypothesis` holds.	A sub-exponential lower bound on the Li coefficients implies Mathlib's RH.
+unit38	RH.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower	ACCURATE			RH is equivalent to the Li coefficients satisfying $\lambda_n\ge -C_bb^n$ for every $b>1$.
+unit38	RH.Hammer.GaussBoundary.bG_eq	MISSING	no docstring	`bG m`, the integral over `u > 0` of `u^(2m) exp(-u^2)`, equals `Gamma(m + 1/2) / 2`.	The m-th Gaussian half-line moment is $\Gamma(m+\tfrac12)/2$.
+unit38	RH.Hammer.GaussBoundary.bG_succ	MISSING	no docstring	`bG (m + 1) = (m + 1/2) * bG m` for the Gaussian moments `bG`.	The Gaussian moments satisfy the recursion $b_{m+1}=(m+\tfrac12)b_m$.
+unit38	RH.Hammer.GaussBoundary.gauss_rung_three_exact	ACCURATE			For the Gaussian moments, both degree-3 (shift 0) Jensen-type expressions vanish exactly.
+unit38	RH.Hammer.GaussBoundary.gauss_turan_exact	ACCURATE			The Gaussian moments satisfy the Turan inequality $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ with equality.
+unit38	RH.Hammer.PacketFlip.theta_flip	ACCURATE			The theta function satisfies $\theta(x)=x^{-1/2}\theta(1/x)$.
+unit38	RH.Hammer.PacketFlip.packet_flip	ACCURATE			Under $u\mapsto 1/u$ the packet $P$ transforms as $P(u)=P(1/u)/u+1/(2u)-1/2$.
+unit38	RH.Hammer.PacketFlip.packet_pos	FALSE	docstring claims the lower bound `P(u) >= e^{-pi u^2}`; the statement only gives `0 < packet u`	For `u > 0`, `packet u` is positive.	The packet is positive for $u>0$.
