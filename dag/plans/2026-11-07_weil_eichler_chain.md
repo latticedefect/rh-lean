@@ -54,7 +54,8 @@ What exists level by level instead: the FillM8 `LevelBundle` certificates (about
 `X = X₀(q) mod ℓ` and one CITED point count, `#X(𝔽_{ℓ^m}) = 1 + ℓ^m − ∑_λ (α_λ^m + β_λ^m)` over the cusp eigenvalues
 `λ = α_λ + β_λ` (`α_λ β_λ = ℓ`) of `B_ℓ(q)`, Deligne's Lemme 1.5.2 gives `|λ| ≤ 2√ℓ` for every cusp eigenvalue, every
 `q`, every `ℓ ≠ q`. `EichlerCorrespondence` is equivalent to that bound (a two-dimensional `ESWeilDatum` with
-`Fr = diag(α, ᾱ)` realizes any `λ` with `λ² ≤ 4ℓ`; not yet written in Lean). So the whole of the Brandt side is one CITED
+`Fr = diag(α, ᾱ)` realizes any `λ` with `λ² ≤ 4ℓ`: COMPILED, `EichlerFromRamanujan.lean`, `exists_datum`,
+`eichlerCorrespondence_of_ramanujan`, `test_hodge_of_ramanujan` into the sealed `pencil_hodge_of_eichler`). So the whole of the Brandt side is one CITED
 input, the point count, plus the CITED scheme `X₀(q)` over `𝔽_ℓ` (smooth, proper, geometrically irreducible) for `hW`.
 
 ## Where it sits on the routes
