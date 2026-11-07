@@ -23,7 +23,7 @@ section
 open Matrix
 open Module LinearMap
 
-/-- The projector is self-adjoint for the E8 form. -/
+/-- The projector is self-adjoint for the E₈ form. -/
 @[blueprint "thm:rh-connect-e8fold-bf-proj-left"]
 theorem Bf_proj_left (t : ℝ) (x y : Fin 8 → ℝ) : Bf (proj t x) y = Bf x (proj t y) := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Fold_Bf_proj_left.solution
 

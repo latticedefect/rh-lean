@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 open Matrix
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- For `0 < ℓ` and real `lam` with `lam^2 ≤ 4 * ℓ`, any complex `u` with `ℓ * u^2 - lam * u + 1 = 0` has `‖u‖^2 = 1 / ℓ`. -/
+/-- For `0 < ℓ` and real `lam` satisfying the Ramanujan bound `lam^2 ≤ 4 * ℓ`, any complex root `u` of the Ihara factor `ℓ * u^2 - lam * u + 1` has `‖u‖^2 = 1 / ℓ`. -/
 @[blueprint "thm:rh-estower-ihara-root-on-circle"]
 theorem ihara_root_on_circle (ℓ : ℕ) (hℓ : 0 < ℓ) (lam : ℝ) (hlam : lam ^ 2 ≤ 4 * ℓ) (u : ℂ)
     (hu : (ℓ : ℂ) * u ^ 2 - lam * u + 1 = 0) : ‖u‖ ^ 2 = 1 / ℓ := by p2m_exact_reverting @P2MW.S_RH_EsTower_ihara_root_on_circle.solution

@@ -13,7 +13,7 @@ namespace RH.Doubling
 section
 open UpperHalfPlane ModularForm ModularFormClass MatrixGroups EisensteinSeries
 
-/-- `bernoulli' 5 = 0`. -/
+/-- The Bernoulli number `bernoulli' 5 = 0`. -/
 @[blueprint "thm:rh-doubling-bp5"]
 lemma bp5 : bernoulli' 5 = 0 := by p2m_exact_reverting @P2MW.S_RH_Doubling_bp5.solution
 

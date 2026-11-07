@@ -29,7 +29,7 @@ section
 open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- For symmetric A0 with A0 x0 = c, c.x0 < 0 and photon-free positivity, every subspace on which negForm A0 is positive definite has dimension at most 1, and a one-dimensional such subspace exists. -/
+/-- Hodge index signature: for symmetric A0 with A0 x0 = c, c.x0 < 0 and photon-free positivity, every subspace on which negForm A0 is positive definite has dimension at most 1, and a one-dimensional such subspace exists. -/
 @[blueprint "thm:rh-hodge-photonfree-signature"]
 theorem photonFree_signature (A₀ : Matrix n n ℝ) (hsym : A₀ᵀ = A₀) (c x₀ : n → ℝ)
     (hx : A₀ *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ < 0)

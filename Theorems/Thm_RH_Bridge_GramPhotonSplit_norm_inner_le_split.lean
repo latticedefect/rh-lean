@@ -25,7 +25,7 @@ open scoped InnerProductSpace ComplexConjugate
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 variable {ι : Type*} [Fintype ι]
 
-/-- For an orthonormal family v, ‖⟪A, B⟫‖ ≤ √(Σ_c ‖⟪v_c, A⟫‖²)·√(Σ_c ‖⟪v_c, B⟫‖²) + ‖A − photon v A‖·‖B − photon v B‖. -/
+/-- Cauchy–Schwarz after the photon split: for an orthonormal family v, ‖⟪A, B⟫‖ ≤ √(Σ_c ‖⟪v_c, A⟫‖²)·√(Σ_c ‖⟪v_c, B⟫‖²) + ‖A − photon v A‖·‖B − photon v B‖. -/
 @[blueprint "thm:rh-bridge-gramphotonsplit-norm-inner-le-split"]
 theorem norm_inner_le_split {v : ι → E} (hv : Orthonormal ℂ v) (A B : E) :
     ‖⟪A, B⟫_ℂ‖ ≤ Real.sqrt (∑ c, ‖⟪v c, A⟫_ℂ‖ ^ 2) * Real.sqrt (∑ c, ‖⟪v c, B⟫_ℂ‖ ^ 2) +

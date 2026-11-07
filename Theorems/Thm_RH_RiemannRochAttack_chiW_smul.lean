@@ -15,7 +15,7 @@ namespace RH.RiemannRochAttack
 section
 open RH.Thesis MeasureTheory
 
-/-- chiW x (c·g) = c² · chiW x g. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — the Euler characteristic χ = h0 − h1 + h2 for windows, with h1 ≥ 0 corresponding exactly to RH. -/
+/-- For the Weil Euler characteristic, chiW x (c·g) = c² · chiW x g. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — the Euler characteristic χ = h0 − h1 + h2 for windows, with h1 ≥ 0 corresponding exactly to RH. -/
 @[blueprint "thm:rh-riemannrochattack-chiw-smul"]
 theorem chiW_smul (x c : ℝ) (g : ℝ → ℝ) : chiW x (fun w => c * g w) = c ^ 2 * chiW x g := by p2m_exact_reverting @P2MW.S_RH_RiemannRochAttack_chiW_smul.solution
 

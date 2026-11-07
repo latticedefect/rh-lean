@@ -16,7 +16,7 @@ section
 open Complex
 open RH.Thesis.GraphCasimir (casimir)
 
-/-- For Re s > 0 and s ≠ 1, ζ(s) = 0 if and only if casimir s · Λ₀(s) = 1. -/
+/-- For Re s > 0 and s ≠ 1, ζ(s) = 0 if and only if the Casimir `casimir s` satisfies casimir s · Λ₀(s) = 1. -/
 @[blueprint "thm:rh-paths-shedding-zeta-eq-zero-iff-shed"]
 theorem zeta_eq_zero_iff_shed (s : ℂ) (hre : 0 < s.re) (h1 : s ≠ 1) :
     riemannZeta s = 0 ↔ casimir s * completedRiemannZeta₀ s = 1 := by p2m_exact_reverting @P2MW.S_RH_Paths_Shedding_zeta_eq_zero_iff_shed.solution

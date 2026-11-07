@@ -32,7 +32,7 @@ section
 open Finset Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- For a positive semidefinite trigonometric-form matrix on {-N..N} whose kernel is the line through an even nonzero ξ, all roots of Ppoly are real and trigFT has only real zeros. -/
+/-- For a positive semidefinite trigonometric-form matrix on {-N..N} whose kernel is the line through an even nonzero ξ, all roots of Ppoly are real and the Fourier transform `trigFT` has only real zeros. -/
 @[blueprint "thm:rh-connesvs-theorem-5-6"]
 theorem theorem_5_6 (N : ℕ) (Q : Matrix (Idx N) (Idx N) ℝ) (a b : Idx N → ℝ)
     (hform : IsTrigForm N Q a b) (hQ : Q.PosSemidef) (ξ : Idx N → ℝ) (hξ : Q *ᵥ ξ = 0)

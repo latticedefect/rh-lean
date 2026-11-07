@@ -19,7 +19,7 @@ namespace RH.Connect.E8Arithmetic
 section
 open Matrix Polynomial
 
-/-- The sum of squares of the E8 marks equals the sum of the E8 exponents, both 120. -/
+/-- The sum of squares of the E₈ marks equals the sum of the E₈ exponents, both 120. -/
 @[blueprint "thm:rh-connect-e8arithmetic-mckay-120-is-exponent-sum"]
 theorem mckay_120_is_exponent_sum : ∑ i, e8Marks i ^ 2 = ∑ m ∈ e8Exponents, (m : ℤ) := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Arithmetic_mckay_120_is_exponent_sum.solution
 

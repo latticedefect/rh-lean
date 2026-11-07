@@ -15,7 +15,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.BrandtData RH.Thesis.Ramanujan167 Matrix
 
-/-- For every `i : Fin 15`, `eichlerWeights i * mass167 i = 6`. -/
+/-- For every `i : Fin 15`, the Eichler weight times the mass satisfies `eichlerWeights i * mass167 i = 6`. -/
 @[blueprint "thm:rh-connectruelle-eichler-mass"]
 theorem eichler_mass : ∀ i : Fin 15, eichlerWeights i * mass167 i = 6 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_eichler_mass.solution
 

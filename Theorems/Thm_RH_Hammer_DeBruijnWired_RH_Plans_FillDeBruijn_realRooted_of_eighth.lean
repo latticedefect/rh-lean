@@ -24,7 +24,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- For every `t >= 1/8`, `RealRooted t` (all zeros of `H t` are real), using only Mathlib's `riemannZeta s != 0` for `Re s > 1`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — H t is real-rooted for all t ≥ 1/8, i.e. Λ_T ≤ 1/8. -/
+/-- For every `t >= 1/8`, `RealRooted t` (all zeros of the de Bruijn flow `H t` are real), using only Mathlib's `riemannZeta s != 0` for `Re s > 1`. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — H t is real-rooted for all t ≥ 1/8, i.e. Λ_T ≤ 1/8. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-realrooted-of-eighth"]
 theorem realRooted_of_eighth : ∀ t : ℝ, 1 / 8 ≤ t → RH.Thesis.Polya.RealRooted t := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_realRooted_of_eighth.solution
 

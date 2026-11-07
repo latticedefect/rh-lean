@@ -22,7 +22,7 @@ namespace Thermo47
 section
 open Polynomial Matrix
 
-/-- For w orthogonal to the photon, the form of T(ℓ) on w is at most $(\ell+1)-(\sqrt\ell-1)^2$ times the norm of w; this uses the Ramanujan bound packaged in `RH.BrandtTower`. -/
+/-- Rayleigh gap: for w orthogonal to the photon, the form of T(ℓ) on w is at most $(\ell+1)-(\sqrt\ell-1)^2$ times the norm of w; this uses the Ramanujan bound packaged in `RH.BrandtTower`. -/
 @[blueprint "thm:thermo47-cusp-gap"]
 theorem cusp_gap {p : ℕ} (B : RH.BrandtTower p) {ℓ : ℕ} (hℓ : ℓ.Prime) (hp : Nat.Coprime ℓ p)
     (w : Fin B.H → ℂ) (hw : RH.BrandtTower.eip B.weight (RH.BrandtTower.photon B.H) w = 0) :

@@ -30,7 +30,7 @@ section
 open RH.Thesis MeasureTheory
 open scoped ArithmeticFunction
 
-/-- For x>1, $K_x(0)+2\Pi_{\log x}(0)=k(0)-2(\sum_{n\le x}\Lambda(n)/\sqrt n-2(\sqrt x-1/\sqrt x))$. -/
+/-- Chebyshev slice at τ = 0: for x>1, $K_x(0)+2\Pi_{\log x}(0)=k(0)-2(\sum_{n\le x}\Lambda(n)/\sqrt n-2(\sqrt x-1/\sqrt x))$. -/
 @[blueprint "thm:rh-hammer-weilcohnelkies-chebyshev-slice"]
 theorem chebyshev_slice {x : ℝ} (hx : 1 < x) :
     Kx x 0 + 2 * photonK (Real.log x) 0

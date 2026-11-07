@@ -11,7 +11,7 @@ namespace Thermo47
 
 section
 
-/-- `65520 * (sig 11 n - τ(n)) = 691 * r_n` for n = 1, 2, 3, 4, with `r_n = 0, 196560, 16773120, 398034000` and `τ(n) = 1, -24, 252, -1472`. -/
+/-- `65520 * (sig 11 n - τ(n)) = 691 * r_n` for n = 1, 2, 3, 4, with the Leech lattice shell counts `r_n = 0, 196560, 16773120, 398034000` and `τ(n) = 1, -24, 252, -1472`. -/
 @[blueprint "thm:thermo47-leech-shells"]
 theorem leech_shells :
     65520 * ((sig 11 1 : ℤ) - 1) = 0 * 691 ∧ 65520 * ((sig 11 2 : ℤ) + 24) = 196560 * 691 ∧

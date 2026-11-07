@@ -17,7 +17,7 @@ namespace RH.Connect.E8Arithmetic
 section
 open Matrix Polynomial
 
-/-- `(cartanE8 * goldE8)ᵀ = cartanE8 * goldE8`. -/
+/-- `goldE8` is self-adjoint for the E₈ form: `(cartanE8 * goldE8)ᵀ = cartanE8 * goldE8`. -/
 @[blueprint "thm:rh-connect-e8arithmetic-golde8-selfadjoint"]
 theorem goldE8_selfAdjoint : (cartanE8 * goldE8)ᵀ = cartanE8 * goldE8 := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Arithmetic_goldE8_selfAdjoint.solution
 

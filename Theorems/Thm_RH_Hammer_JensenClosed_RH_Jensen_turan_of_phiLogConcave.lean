@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- Assuming `PhiLogConcave` (`-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`), `(2n+1) b n * b (n+2) <= (2n+3) * b (n+1)^2` for every `n`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — degree-2 Jensen hyperbolicity from log-concavity of Φ(√s). -/
+/-- Assuming `PhiLogConcave` (`-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`)the Turán inequality `(2n+1) b n * b (n+2) <= (2n+3) * b (n+1)^2` for every `n`, for the moments `b n` of Pólya's kernel. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — degree-2 Jensen hyperbolicity from log-concavity of Φ(√s). -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-turan-of-philogconcave"]
 theorem turan_of_phiLogConcave (hq : PhiLogConcave) (n : ℕ) :
     (2 * n + 1) * b n * b (n + 2) ≤ (2 * n + 3) * b (n + 1) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_turan_of_phiLogConcave.solution

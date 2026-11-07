@@ -16,7 +16,7 @@ namespace RH.Ruelle.Full
 noncomputable section
 open Complex
 
-/-- For real `a` with `|a| ≤ 1` and `‖zᵢ‖, ‖zⱼ‖ < 1`, the one-edge Ising polynomial `1 + a * zᵢ + a * zⱼ + zᵢ * zⱼ` is nonzero. -/
+/-- For real `a` with `|a| ≤ 1` and `‖zᵢ‖, ‖zⱼ‖ < 1`, the one-edge Ising polynomial (the two-spin Lee–Yang kernel) `1 + a * zᵢ + a * zⱼ + zᵢ * zⱼ` is nonzero. -/
 @[blueprint "thm:rh-ruelle-full-single-edge-nonvanishing"]
 theorem single_edge_nonvanishing {a : ℝ} {zᵢ zⱼ : ℂ}
     (ha : |a| ≤ 1) (hzi : ‖zᵢ‖ < 1) (hzj : ‖zⱼ‖ < 1) :

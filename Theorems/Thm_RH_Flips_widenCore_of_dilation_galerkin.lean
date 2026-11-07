@@ -27,7 +27,7 @@ open Matrix
 open RH.Thesis RH.ConnectWeil
 variable {ι : Type*} [Fintype ι]
 
-/-- For `n ≥ 1` and level-2 windows `ψ k`, if every finite truncation has continuous non-degenerate dilation path up to `n+1` and the dilated combinations are dense in the stated sense, then `WidenCore n` holds. Proof path: widen_core (positivity of the Weil form at level n ≥ 2 on windows of level n+1 with vanishing pole moment, given photon-free positivity at level n) — nondegeneracy along the dilation path from level 2 to n+1 gives photon-free matrix positivity, span positivity and the widening step. -/
+/-- For `n ≥ 1` and level-2 windows `ψ k`, if every finite Galerkin truncation has continuous non-degenerate dilation path up to `n+1` and the dilated combinations are dense in the stated sense, then `WidenCore n` holds. Proof path: widen_core (positivity of the Weil form at level n ≥ 2 on windows of level n+1 with vanishing pole moment, given photon-free positivity at level n) — nondegeneracy along the dilation path from level 2 to n+1 gives photon-free matrix positivity, span positivity and the widening step. -/
 @[blueprint "thm:rh-flips-widencore-of-dilation-galerkin"]
 theorem widenCore_of_dilation_galerkin {n : ℕ} (hn : 1 ≤ n) (ψ : ℕ → ℝ → ℝ) (hψ : ∀ k, IsWindow 2 (ψ k))
     (hcont : ∀ N : ℕ, DilationContinuous (fun i : Fin N => ψ i) ((n : ℝ) + 1))

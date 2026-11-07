@@ -20,7 +20,7 @@ section
 open scoped RealInnerProductSpace
 variable {ℓ : ℕ} (D : ESWeilDatum ℓ)
 
-/-- For an `ESWeilDatum ℓ` `D` with `0 < ℓ`, every complex eigenvalue `a` of `D.T` has `a.im = 0` and `|a.re| ≤ 2 * √ℓ`. -/
+/-- For an `ESWeilDatum ℓ` `D` with `0 < ℓ`, every complex eigenvalue `a` of the Hecke operator `D.T` has `a.im = 0` and `|a.re| ≤ 2 * √ℓ`. -/
 @[blueprint "thm:rh-estower-esweildatum-hecke-eigenvalue-bound"]
 theorem hecke_eigenvalue_bound (hℓ : 0 < ℓ) (a : ℂ) (ha : Module.End.HasEigenvalue D.T a) :
     a.im = 0 ∧ abs a.re ≤ 2 * Real.sqrt ℓ := by p2m_exact_reverting @P2MW.S_RH_EsTower_ESWeilDatum_hecke_eigenvalue_bound.solution

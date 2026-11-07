@@ -21,7 +21,7 @@ section
 open Real
 open scoped goldenRatio
 
-/-- `gaussLogSum 5 1` equals $-\log\sin(\pi/5)-\varphi\log\varphi$. -/
+/-- the log-sine sum `gaussLogSum 5 1` of Gauss's digamma theorem equals $-\log\sin(\pi/5)-\varphi\log\varphi$. -/
 @[blueprint "thm:rh-goldendigamma-gauss-five-logsum-one"]
 theorem gauss_five_logsum_one :
     gaussLogSum 5 1 = -Real.log (Real.sin (π / 5)) - φ * Real.log φ := by p2m_exact_reverting @P2MW.S_RH_GoldenDigamma_gauss_five_logsum_one.solution

@@ -38,7 +38,7 @@ import Mathlib.Topology.UniformSpace.Defs
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- As sigma decreases to 1/2, the integral of Re xi'/xi over the segment tends to pi times the multiplicity-counted number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T. -/
+/-- As sigma decreases to 1/2 (Poisson boundary limit), the integral of Re xi'/xi over the segment tends to pi times the multiplicity-counted number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T. -/
 @[blueprint "thm:tendsto-integral-re-logderiv-xi"]
 theorem tendsto_integral_re_logDeriv_xi {T : ℝ} (hT : 0 < T)
     (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) :

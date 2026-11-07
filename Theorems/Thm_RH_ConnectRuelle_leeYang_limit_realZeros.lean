@@ -23,7 +23,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Filter Topology
 
-/-- A locally uniform limit $F\not\equiv0$ of centered ferromagnetic Ising partition functions has only real zeros. -/
+/-- Lee–Yang limit: a locally uniform limit $F\not\equiv0$ of centered ferromagnetic Ising partition functions has only real zeros. -/
 @[blueprint "thm:rh-connectruelle-leeyang-limit-realzeros"]
 theorem leeYang_limit_realZeros
     (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ)

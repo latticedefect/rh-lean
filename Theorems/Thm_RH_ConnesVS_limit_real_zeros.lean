@@ -37,7 +37,7 @@ open Finset Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 open Filter Topology
 
-/-- If each trigFT of ξ_n has only real zeros, the transforms converge locally uniformly on both open half-planes to f, and f is nonzero somewhere in each half-plane, then every zero of f is real. -/
+/-- If each Fourier transform `trigFT` of ξ_n has only real zeros, the transforms converge locally uniformly on both open half-planes to f, and f is nonzero somewhere in each half-plane, then every zero of f is real. -/
 @[blueprint "thm:rh-connesvs-limit-real-zeros"]
 theorem limit_real_zeros (N : ℕ → ℕ) (ξ : ∀ n, Idx (N n) → ℝ)
     (hreal : ∀ n z, trigFT (fun i : Idx (N n) => i.1) (ξ n) z = 0 → z.im = 0)

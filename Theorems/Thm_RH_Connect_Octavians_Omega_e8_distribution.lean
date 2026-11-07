@@ -13,7 +13,7 @@ namespace RH.Connect.Octavians
 section
 open Matrix
 
-/-- Each root pairs with all 240 roots at values 2, 1, 0, -1, -2 exactly 1, 56, 126, 56, 1 times. -/
+/-- Each root of the E₈ root system pairs with all 240 roots at values 2, 1, 0, -1, -2 exactly 1, 56, 126, 56, 1 times. -/
 @[blueprint "thm:rh-connect-octavians-omega-e8-distribution"]
 theorem Omega_e8_distribution : ∀ u ∈ Omega,
     [(pairings u).count 2, (pairings u).count 1, (pairings u).count 0, (pairings u).count (-1), (pairings u).count (-2)] =

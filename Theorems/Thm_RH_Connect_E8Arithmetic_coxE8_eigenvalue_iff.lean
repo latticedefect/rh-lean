@@ -26,7 +26,7 @@ namespace RH.Connect.E8Arithmetic
 section
 open Matrix Polynomial
 
-/-- $\zeta^m$ is an eigenvalue of the E8 Coxeter element exactly when m is coprime to 30. -/
+/-- $\zeta^m$ is an eigenvalue of the E₈ Coxeter element exactly when m is coprime to 30. -/
 @[blueprint "thm:rh-connect-e8arithmetic-coxe8-eigenvalue-iff"]
 theorem coxE8_eigenvalue_iff (m : ℕ) :
     (coxE8.charpoly.map (Int.castRingHom ℂ)).IsRoot (Complex.exp (2 * Real.pi * Complex.I / 30) ^ m) ↔ m.Coprime 30 := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Arithmetic_coxE8_eigenvalue_iff.solution

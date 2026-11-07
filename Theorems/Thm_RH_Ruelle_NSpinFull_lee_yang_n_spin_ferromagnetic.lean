@@ -16,7 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For `β > 0` and a nonnegative symmetric `J` (entries also `≤ 1`, an unused hypothesis), `isingZ n J β z ≠ 0` whenever every `‖z k‖ < 1`. -/
+/-- n-spin Lee–Yang theorem for the ferromagnetic Ising model: for `β > 0` and a nonnegative symmetric `J` (entries also `≤ 1`, an unused hypothesis), the Ising partition function `isingZ n J β z` is nonzero whenever every `‖z k‖ < 1`. -/
 @[blueprint "thm:rh-ruelle-nspinfull-lee-yang-n-spin-ferromagnetic"]
 theorem lee_yang_n_spin_ferromagnetic
     (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)

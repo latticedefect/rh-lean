@@ -20,7 +20,7 @@ section
 open Complex
 open RH.Thesis.GraphCasimir (casimir)
 
-/-- For Re s > 0, s(s-1)/2 · Λ(s) = -(1/2) · casimir s · Γℝ(s) · ζ(s). -/
+/-- For Re s > 0, s(s-1)/2 · Λ(s) = -(1/2) · casimir s · Γℝ(s) · ζ(s), where `casimir s` is the Casimir `s(1-s)`. -/
 @[blueprint "thm:rh-paths-shedding-xi-eq-neg-half-casimir"]
 theorem xi_eq_neg_half_casimir (s : ℂ) (hre : 0 < s.re) :
     s * (s - 1) / 2 * completedRiemannZeta s = -(1 / 2) * casimir s * Gammaℝ s * riemannZeta s := by p2m_exact_reverting @P2MW.S_RH_Paths_Shedding_xi_eq_neg_half_casimir.solution

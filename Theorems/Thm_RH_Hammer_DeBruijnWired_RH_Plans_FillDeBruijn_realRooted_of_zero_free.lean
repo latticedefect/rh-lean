@@ -25,7 +25,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open MeasureTheory Set Filter Topology
 
-/-- A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) makes $H_t$ real-rooted for all $t\ge(\theta-\tfrac12)^2/2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — a zero-free region Re s > θ gives RealRooted t for t ≥ (θ-½)²/2. -/
+/-- A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) makes the de Bruijn flow $H_t$ real-rooted for all $t\ge(\theta-\tfrac12)^2/2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — a zero-free region Re s > θ gives RealRooted t for t ≥ (θ-½)²/2. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-filldebruijn-realrooted-of-zero-free"]
 theorem realRooted_of_zero_free {θ : ℝ} (hθ : 1 / 2 ≤ θ)
     (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) :

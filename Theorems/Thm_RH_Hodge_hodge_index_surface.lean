@@ -15,7 +15,7 @@ open Matrix
 variable {LB : Type*}
 variable {S : SeshadriSurface LB}
 
-/-- For an abstract SeshadriSurface S satisfying SeshadriFacts S and HasDuals S, if H is ample and mixedEuler H M = 0 then selfIntersection M <= 0. -/
+/-- Hodge index theorem for surfaces: for an abstract SeshadriSurface S satisfying SeshadriFacts S and HasDuals S, if H is ample and mixedEuler H M = 0 then selfIntersection M <= 0. -/
 @[blueprint "thm:rh-hodge-hodge-index-surface"]
 theorem hodge_index_surface (hS : SeshadriFacts S) (hD : HasDuals S) (H : LB) (hH : S.IsAmple H)
     (M : LB) (hM : S.mixedEuler H M = 0) : S.selfIntersection M ≤ 0 := by p2m_exact_reverting @P2MW.S_RH_Hodge_hodge_index_surface.solution

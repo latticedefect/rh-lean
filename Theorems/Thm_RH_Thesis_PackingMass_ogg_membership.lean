@@ -15,7 +15,7 @@ namespace RH.Thesis.PackingMass
 section
 open Matrix
 
-/-- `41 ∈ monsterPrimes`, `83 ∉ monsterPrimes` and `167 ∉ monsterPrimes`. -/
+/-- 41 is a Monster prime while 83 and 167 are not: `41 ∈ monsterPrimes`, `83 ∉ monsterPrimes` and `167 ∉ monsterPrimes`. -/
 @[blueprint "thm:thesis-packingmass-ogg-membership"]
 theorem ogg_membership : 41 ∈ monsterPrimes ∧ 83 ∉ monsterPrimes ∧ 167 ∉ monsterPrimes := by p2m_exact_reverting @P2MW.S_RH_Thesis_PackingMass_ogg_membership.solution
 

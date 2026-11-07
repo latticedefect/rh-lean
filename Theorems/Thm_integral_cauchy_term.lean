@@ -23,7 +23,7 @@ import Mathlib.Topology.Defs.Filter
 section
 open Complex Filter Topology
 
-/-- The integral over [-T, T] of the Cauchy density w/(w^2 + (tau - gamma)^2) equals arctan((T-gamma)/w) - arctan((-T-gamma)/w). -/
+/-- The integral over [-T, T] of the Cauchy (Poisson) density w/(w^2 + (tau - gamma)^2) equals arctan((T-gamma)/w) - arctan((-T-gamma)/w). -/
 @[blueprint "thm:integral-cauchy-term"]
 lemma integral_cauchy_term (w γ T : ℝ) :
     ∫ τ in (-T)..T, w / (w ^ 2 + (τ - γ) ^ 2) = Real.arctan ((T - γ) / w) - Real.arctan ((-T - γ) / w) := by p2m_exact_reverting @P2MW.S_integral_cauchy_term.solution

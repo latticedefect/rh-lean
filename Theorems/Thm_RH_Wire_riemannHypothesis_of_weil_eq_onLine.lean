@@ -29,7 +29,7 @@ open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.Thesis.Xi
 open RH.Thesis MeasureTheory
 
-/-- `riemannHypothesis_of_weil_eq_onLine` states that if for every window `g` at level `x > 1` with `poleMoment g = 0`, `weilForm x g` equals `Σ_ρ (if Re ρ = 1/2 then xiDivisor ρ else 0) * cosTransform g (Im ρ)^2`, then `RiemannHypothesis` holds. It is obtained by feeding `boundaryMeasure` to `naturalHodge_of_measure` and applying `rh_of_natural`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — RH from W_x(g) = Σ over on-line zeros of m · cosTransform(γ)² on photon-free windows. -/
+/-- `riemannHypothesis_of_weil_eq_onLine` states that if for every window `g` at level `x > 1` with `poleMoment g = 0`, the Weil form `weilForm x g` equals `Σ_ρ (if Re ρ = 1/2 then xiDivisor ρ else 0) * cosTransform g (Im ρ)^2`, then `RiemannHypothesis` holds. It is obtained by feeding the Poisson boundary measure `boundaryMeasure` to `naturalHodge_of_measure` and applying `rh_of_natural`. Proof path: rh_of_natural (a natural Hodge realisation implies RH) — RH from W_x(g) = Σ over on-line zeros of m · cosTransform(γ)² on photon-free windows. -/
 @[blueprint "thm:rh-wire-riemannhypothesis-of-weil-eq-online"]
 theorem riemannHypothesis_of_weil_eq_onLine
     (hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 →

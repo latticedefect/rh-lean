@@ -17,7 +17,7 @@ namespace RH.Connect.E8Arithmetic
 section
 open Matrix Polynomial
 
-/-- The Coxeter matrix preserves the E8 form. -/
+/-- The Coxeter matrix preserves the E₈ form. -/
 @[blueprint "thm:rh-connect-e8arithmetic-coxe8-isometry"]
 theorem coxE8_isometry : coxE8ᵀ * cartanE8 * coxE8 = cartanE8 := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Arithmetic_coxE8_isometry.solution
 

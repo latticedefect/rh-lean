@@ -38,7 +38,7 @@ open Finset Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 open Filter Topology
 
-/-- Under the special-form kernel `q` and the bounds H1, H2, H3 on its truncations, for an even square-summable ξ with `ftl2 ξ` nonzero at some point of the upper half-plane, every zero of `ftl2 ξ` is real. -/
+/-- Under the special-form kernel `q` and the bounds H1, H2, H3 on its truncations, for an even square-summable ξ with `ftl2 ξ` nonzero at some point of the upper half-plane, every zero of the Fourier transform `ftl2 ξ` is real. -/
 @[blueprint "thm:rh-connesvs-theorem-6-1"]
 theorem theorem_6_1 {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ) (hδ : 0 < δ)
     (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)

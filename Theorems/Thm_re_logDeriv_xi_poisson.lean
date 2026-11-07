@@ -26,7 +26,7 @@ import Mathlib.Topology.UniformSpace.Defs
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- At any non-zero s of xi, Re xi'/xi(s) equals the multiplicity-weighted sum of (Re s - beta)/|s - rho|^2 over the zeros. -/
+/-- Poisson formula: at any non-zero s of xi, Re xi'/xi(s) equals the multiplicity-weighted sum of (Re s - beta)/|s - rho|^2 over the zeros. -/
 @[blueprint "thm:re-logderiv-xi-poisson"]
 theorem re_logDeriv_xi_poisson {s : ℂ} (hs : xi s ≠ 0) :
     (logDeriv xi s).re = ∑' u : XiZeros, (xiDivisor u.val : ℝ) * ((s.re - u.val.re) / ‖s - u.val‖ ^ 2) := by p2m_exact_reverting @P2MW.S_re_logDeriv_xi_poisson.solution

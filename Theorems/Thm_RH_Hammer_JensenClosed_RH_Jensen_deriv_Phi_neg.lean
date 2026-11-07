@@ -24,7 +24,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- For every `u > 0`, `deriv Phi u < 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ' < 0 on (0, ∞), gluing the two ranges, for the degree-2 Jensen polynomials. -/
+/-- For every `u > 0`, Pólya's kernel is decreasing: `deriv Phi u < 0`. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — Φ' < 0 on (0, ∞), gluing the two ranges, for the degree-2 Jensen polynomials. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-deriv-phi-neg"]
 theorem deriv_Phi_neg {u : ℝ} (hu : 0 < u) : deriv Phi u < 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_deriv_Phi_neg.solution
 

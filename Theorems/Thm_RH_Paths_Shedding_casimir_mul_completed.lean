@@ -15,7 +15,7 @@ section
 open Complex
 open RH.Thesis.GraphCasimir (casimir)
 
-/-- For s ≠ 0, 1, casimir s · Λ(s) = casimir s · Λ₀(s) - 1. -/
+/-- For s ≠ 0, 1, the Casimir casimir s · Λ(s) = casimir s · Λ₀(s) - 1. -/
 @[blueprint "thm:rh-paths-shedding-casimir-mul-completed"]
 theorem casimir_mul_completed (s : ℂ) (h0 : s ≠ 0) (h1 : s ≠ 1) :
     casimir s * completedRiemannZeta s = casimir s * completedRiemannZeta₀ s - 1 := by p2m_exact_reverting @P2MW.S_RH_Paths_Shedding_casimir_mul_completed.solution

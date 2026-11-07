@@ -21,7 +21,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- Writing $b_m=\mu_m\cdot$ (Gaussian moment), the shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds for $\mu$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-3 Jensen polynomial and its cubic-discriminant criterion for hyperbolicity. -/
+/-- Writing $b_m=\mu_m\cdot$ (Gaussian moment), the shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turán inequality holds for $\mu$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — the degree-3 Jensen polynomial and its cubic-discriminant criterion for hyperbolicity. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-hyperbolic-three-zero-of-mu"]
 theorem hyperbolic_three_zero_of_mu (c : ℝ) (hc : 0 < c) (μ : ℕ → ℝ)
     (hb0 : b 0 = μ 0 * c) (hb1 : b 1 = μ 1 * (c / 2)) (hb2 : b 2 = μ 2 * (3 * c / 4))

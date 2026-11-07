@@ -20,7 +20,7 @@ section
 open Complex
 open RH.Counting.B
 
-/-- exp(iθ(t)) · ζ(1/2 + it) equals the real number hardyZ t. -/
+/-- exp(iθ(t)) · ζ(1/2 + it) equals the real number hardyZ t (Hardy's Z function). -/
 @[blueprint "thm:rh-counting-c-hardy-real"]
 theorem hardy_real (t : ℝ) :
     Complex.exp ((theta t : ℂ) * I) * riemannZeta (1 / 2 + (t : ℂ) * I) = (hardyZ t : ℂ) := by p2m_exact_reverting @P2MW.S_RH_Counting_C_hardy_real.solution

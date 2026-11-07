@@ -13,7 +13,7 @@ namespace RH.Connect.Octavians
 section
 open Matrix
 
-/-- The Coxeter action maps the set of 240 unit octavians into itself. -/
+/-- The E₈ Coxeter action maps the set of 240 unit octavians into itself. -/
 @[blueprint "thm:rh-connect-octavians-coxact-mem"]
 theorem coxAct_mem : ∀ u ∈ Omega, coxAct u ∈ Omega := by p2m_exact_reverting @P2MW.S_RH_Connect_Octavians_coxAct_mem.solution
 

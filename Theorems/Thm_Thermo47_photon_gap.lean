@@ -16,7 +16,7 @@ namespace Thermo47
 section
 open Real
 
-/-- For real `q ≥ 0`, `(q + 1) - 2 * √q = (√q - 1) ^ 2`. -/
+/-- For real `q ≥ 0`, `(q + 1) - 2 * √q = (√q - 1) ^ 2`, the gap between `q + 1` and the Ramanujan edge `2 * √q`. -/
 @[blueprint "thm:thermo47-photon-gap"]
 theorem photon_gap {q : ℝ} (hq : 0 ≤ q) : (q + 1) - 2 * Real.sqrt q = (Real.sqrt q - 1) ^ 2 := by p2m_exact_reverting @P2MW.S_Thermo47_photon_gap.solution
 

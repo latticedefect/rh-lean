@@ -27,7 +27,7 @@ namespace RH.Bridge.VisibleZeros
 section
 open Complex RH.Bridge.BrandtTower
 
-/-- If ℓ₀, a, b, pos_1..pos_r are linearly independent ℂ-linear functionals on a ℂ-module V and Q u v = Σ_i conj(pos_i u)·pos_i v − conj(ℓ₀ u)·ℓ₀ v + conj(a u)·b v + conj(b u)·a v, then there are u, v in V that are linearly independent with Re Q(p·u + q·v, p·u + q·v) < 0 for every (p, q) ≠ 0 (NegPlaneG Q u v). Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — a level with no negative plane has no visible off-line zero pair, so its visible zeros lie on the critical line. -/
+/-- Finite Sylvester lemma: if ℓ₀, a, b, pos_1..pos_r are linearly independent ℂ-linear functionals on a ℂ-module V and Q u v = Σ_i conj(pos_i u)·pos_i v − conj(ℓ₀ u)·ℓ₀ v + conj(a u)·b v + conj(b u)·a v, then there are u, v in V that are linearly independent with Re Q(p·u + q·v, p·u + q·v) < 0 for every (p, q) ≠ 0 (NegPlaneG Q u v). Proof path: riemannHypothesis_of_symmetricLevels (a symmetric tower of levels implies RH) — a level with no negative plane has no visible off-line zero pair, so its visible zeros lie on the critical line. -/
 @[blueprint "thm:rh-bridge-visiblezeros-offline-pair-negplane"]
 theorem offline_pair_negPlane {V : Type*} [AddCommGroup V] [Module ℂ V] (ℓ₀ a b : V →ₗ[ℂ] ℂ) {r : ℕ}
     (pos : Fin r → V →ₗ[ℂ] ℂ)

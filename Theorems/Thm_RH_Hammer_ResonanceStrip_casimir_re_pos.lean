@@ -14,7 +14,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- For every nontrivial zero $\rho$ of $\zeta$, $\mathrm{Re}\big(\rho(1-\rho)\big)>0$. -/
+/-- For every nontrivial zero $\rho$ of $\zeta$, the Casimir $\rho(1-\rho)$ has positive real part: $\mathrm{Re}\big(\rho(1-\rho)\big)>0$. -/
 @[blueprint "thm:rh-hammer-resonancestrip-casimir-re-pos"]
 theorem casimir_re_pos {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : 0 < (ρ * (1 - ρ)).re := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_casimir_re_pos.solution
 

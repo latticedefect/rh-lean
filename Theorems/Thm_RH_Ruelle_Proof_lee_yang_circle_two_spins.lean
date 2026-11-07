@@ -16,7 +16,7 @@ namespace RH.Ruelle.Proof
 noncomputable section
 open Complex
 
-/-- For `‖a‖ ≤ 1`, every root `z` of `1 + a * z + conj a * z + z * z` has `‖z‖ = 1`. -/
+/-- Lee–Yang circle theorem for two spins: for `‖a‖ ≤ 1`, every root `z` of `1 + a * z + conj a * z + z * z` has `‖z‖ = 1`. -/
 @[blueprint "thm:rh-ruelle-proof-lee-yang-circle-two-spins"]
 theorem lee_yang_circle_two_spins {a : ℂ} (ha : ‖a‖ ≤ 1) :
     ∀ z : ℂ, 1 + a * z + conj a * z + z * z = 0 → ‖z‖ = 1 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Proof_lee_yang_circle_two_spins.solution

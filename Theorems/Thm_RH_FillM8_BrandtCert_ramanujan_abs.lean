@@ -28,7 +28,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 variable {n : ℕ} (c : BrandtCert n) {q : ℕ}
 
-/-- Under the hypotheses of `ramanujan_sq`, `abs lam ≤ 2 * Real.sqrt 2`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — |λ| ≤ 2√2. -/
+/-- Under the hypotheses of `ramanujan_sq`, the Ramanujan bound `abs lam ≤ 2 * Real.sqrt 2`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — |λ| ≤ 2√2. -/
 @[blueprint "thm:rh-fillm8-brandtcert-ramanujan-abs"]
 theorem ramanujan_abs (hg : c.Good q) (r : RamCert n) (hr : r.Good c) (v : Fin n → ℝ) (lam : ℝ)
     (hv : (Matrix.of c.B).map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)

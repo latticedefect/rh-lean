@@ -15,7 +15,7 @@ namespace RH.Ruelle.Full
 noncomputable section
 open Complex
 
-/-- For a real matrix `A` with entries in `[0, 1]` and every `‖z k‖ < 1`, each pair `i < j` has `1 + A i j * z i + A i j * z j + z i * z j ≠ 0`. -/
+/-- Two-spin Lee–Yang nonvanishing on every edge: for a real matrix `A` with entries in `[0, 1]` and every `‖z k‖ < 1`, each pair `i < j` has `1 + A i j * z i + A i j * z j + z i * z j ≠ 0`. -/
 @[blueprint "thm:rh-ruelle-full-brandt-ising-nonvanishing-real"]
 theorem brandt_ising_nonvanishing_real
     (n : ℕ) (A : Fin n → Fin n → ℝ)

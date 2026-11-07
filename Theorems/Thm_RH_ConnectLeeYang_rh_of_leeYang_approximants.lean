@@ -37,7 +37,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- If entire functions `P k` have no zero in the open unit disc and zero sets closed under `z ↦ 1/conj z`, and `c k * P k (exp (I σ_k t))` converges locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: rh_of_leeYang_approximants (Lee-Yang self-inversive approximants P_k(e^{i sigma_k t}) converging locally uniformly to xiLine imply RH) — the conclusion of this route: Lee-Yang approximants of xiLine imply RH. -/
+/-- If entire functions `P k` satisfy the Lee–Yang condition (no zero in the open unit disc, zero set closed under `z ↦ 1/conj z`), and `c k * P k (exp (I σ_k t))` converges locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: rh_of_leeYang_approximants (Lee-Yang self-inversive approximants P_k(e^{i sigma_k t}) converging locally uniformly to xiLine imply RH) — the conclusion of this route: Lee-Yang approximants of xiLine imply RH. -/
 @[blueprint "thm:rh-connectleeyang-rh-of-leeyang-approximants"]
 theorem rh_of_leeYang_approximants (P : ℕ → ℂ → ℂ) (hPd : ∀ k, Differentiable ℂ (P k))
     (c : ℕ → ℂ) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0)

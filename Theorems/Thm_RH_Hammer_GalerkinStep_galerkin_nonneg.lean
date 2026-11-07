@@ -20,7 +20,7 @@ namespace RH.Hammer.GalerkinStep
 
 section
 
-/-- If $B$ is a symmetric bilinear form with $mn_v^2\le B(v,v)$, $cn_r^2\le B(r,r)$, $|B(v,r)|\le\beta n_vn_r$, $m,c,n_v,n_r\ge0$ and $\beta^2\le mc$, then $B(v+r,v+r)\ge0$. -/
+/-- Galerkin positivity: if $B$ is a symmetric bilinear form with $mn_v^2\le B(v,v)$, $cn_r^2\le B(r,r)$, $|B(v,r)|\le\beta n_vn_r$, $m,c,n_v,n_r\ge0$ and $\beta^2\le mc$, then $B(v+r,v+r)\ge0$. -/
 @[blueprint "thm:rh-hammer-galerkinstep-galerkin-nonneg"]
 theorem galerkin_nonneg {E : Type*} [AddCommGroup E] [Module ℝ E] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
     (hsym : ∀ a b, B a b = B b a) (nv nr : ℝ) (v r : E) {m c β : ℝ}

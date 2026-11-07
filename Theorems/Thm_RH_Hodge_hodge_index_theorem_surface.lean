@@ -17,7 +17,7 @@ open Matrix
 variable {LB : Type*}
 variable {S : SeshadriSurface LB}
 
-/-- For an abstract SeshadriSurface S satisfying SeshadriFacts S and HasDuals S, for ample H: selfIntersection H > 0; D.H = 0 implies D^2 <= 0; D^2 H^2 <= (D.H)^2; and D.H = 0 with D^2 = 0 implies D.E = 0 for all E. -/
+/-- Hodge index theorem for surfaces (numerical form): for an abstract SeshadriSurface S satisfying SeshadriFacts S and HasDuals S, for ample H: selfIntersection H > 0; D.H = 0 implies D^2 <= 0; D^2 H^2 <= (D.H)^2; and D.H = 0 with D^2 = 0 implies D.E = 0 for all E. -/
 @[blueprint "thm:rh-hodge-hodge-index-theorem-surface"]
 theorem hodge_index_theorem_surface (hS : SeshadriFacts S) (hD : HasDuals S) (H : LB) (hH : S.IsAmple H) :
     0 < S.selfIntersection H ∧

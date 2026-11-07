@@ -18,7 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
 
-/-- For $\beta>0$, every zero $z$ of the one-variable Ising partition function with coupling $m_iB_{ij}$ on 15 sites has $\|z\|=1$. -/
+/-- Lee–Yang circle theorem: for $\beta>0$, every zero $z$ of the one-variable Ising partition function with coupling $m_iB_{ij}$ on 15 sites has $\|z\|=1$. -/
 @[blueprint "thm:rh-connectruelle-ising167-zeros-on-circle"]
 theorem ising167_zeros_on_circle (β : ℝ) (hβ : 0 < β) :
     ∀ z : ℂ, isingZ_diag 15 Jmass β z = 0 → ‖z‖ = 1 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ising167_zeros_on_circle.solution

@@ -17,7 +17,7 @@ section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 open Complex Real RH.ArgumentPrinciple RH.Thesis.Xi
 
-/-- `N₀_unbounded` states `M ≤ N₀ (hardySeq M)` for every natural `M`. -/
+/-- Hardy's theorem on the critical line, `N₀_unbounded`, states `M ≤ N₀ (hardySeq M)` for every natural `M`. -/
 @[blueprint "thm:rh-linecount-n-unbounded"]
 theorem N₀_unbounded (M : ℕ) : M ≤ N₀ (hardySeq M) := by p2m_exact_reverting @P2MW.S_RH_LineCount_N₀_unbounded.solution
 

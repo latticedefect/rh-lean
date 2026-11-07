@@ -15,7 +15,7 @@ namespace Thermo47
 section
 open Real
 
-/-- F_12 = 144 = 12², while F_2, F_6, F_24 are not the squares of 2, 6, 24. -/
+/-- The Fibonacci number F_12 = 144 = 12², while the Fibonacci numbers F_2, F_6, F_24 are not the squares of 2, 6, 24. -/
 @[blueprint "thm:thermo47-fib-twelve"]
 theorem fib_twelve : Nat.fib 12 = 144 ∧ 144 = 12 ^ 2 ∧ Nat.fib 2 ≠ 2 ^ 2 ∧ Nat.fib 6 ≠ 6 ^ 2 ∧ Nat.fib 24 ≠ 24 ^ 2 := by p2m_exact_reverting @P2MW.S_Thermo47_fib_twelve.solution
 

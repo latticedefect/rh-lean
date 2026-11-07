@@ -18,7 +18,7 @@ section
 open Matrix
 open Module LinearMap
 
-/-- G is self-adjoint for the E8 bilinear form. -/
+/-- G is self-adjoint for the E₈ bilinear form. -/
 @[blueprint "thm:rh-connect-e8fold-bf-gr-left"]
 theorem Bf_gR_left (x y : Fin 8 → ℝ) : Bf (gR *ᵥ x) y = Bf x (gR *ᵥ y) := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Fold_Bf_gR_left.solution
 

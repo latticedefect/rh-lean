@@ -29,7 +29,7 @@ namespace RH.Doubling
 section
 open UpperHalfPlane ModularForm ModularFormClass MatrixGroups EisensteinSeries
 
-/-- For every `z` in the upper half-plane, `E₄ z ^ 2 = E8 z`. -/
+/-- For every `z` in the upper half-plane, the Eisenstein series `E₄`, `E8` satisfy `E₄ z ^ 2 = E8 z`. -/
 @[blueprint "thm:rh-doubling-e4-sq-eq-e8"]
 theorem E4_sq_eq_E8 (z : ℍ) : E₄ z ^ 2 = E8 z := by p2m_exact_reverting @P2MW.S_RH_Doubling_E4_sq_eq_E8.solution
 

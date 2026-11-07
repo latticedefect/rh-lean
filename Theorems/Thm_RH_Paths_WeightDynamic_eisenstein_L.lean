@@ -20,7 +20,7 @@ namespace RH.Paths.WeightDynamic
 section
 open Complex
 
-/-- For `j ≥ 1` and `Re s > j + 1`, `LSeries (σ_j) s = ζ(s) * ζ(s - j)`. -/
+/-- For `j ≥ 1` and `Re s > j + 1`, the Eisenstein L-function `LSeries (σ_j) s = ζ(s) * ζ(s - j)`. -/
 @[blueprint "thm:rh-paths-weightdynamic-eisenstein-l"]
 theorem eisenstein_L (j : ℕ) (hj : 1 ≤ j) {s : ℂ} (hs : (j : ℝ) + 1 < s.re) :
     LSeries (fun n => (ArithmeticFunction.sigma j n : ℂ)) s = riemannZeta s * riemannZeta (s - j) := by p2m_exact_reverting @P2MW.S_RH_Paths_WeightDynamic_eisenstein_L.solution

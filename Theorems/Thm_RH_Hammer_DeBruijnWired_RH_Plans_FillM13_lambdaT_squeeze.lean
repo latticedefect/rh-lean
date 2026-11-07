@@ -23,7 +23,7 @@ open Complex MeasureTheory Set Pointwise
 open Polynomial Complex
 open RH.Thesis.Polya
 
-/-- A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) gives $0\le\Lambda\le(\theta-\tfrac12)^2/2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — 0 ≤ Λ_T ≤ (θ-½)²/2, given ζ ≠ 0 on Re s > θ. -/
+/-- A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) bounds the de Bruijn–Newman constant: $0\le\Lambda\le(\theta-\tfrac12)^2/2$. Proof path: rh_of_realRooted_near_zero (real-rootedness of H t at times t ≥ 0 arbitrarily close to 0 implies RH) — 0 ≤ Λ_T ≤ (θ-½)²/2, given ζ ≠ 0 on Re s > θ. -/
 @[blueprint "thm:rh-hammer-debruijnwired-rh-plans-fillm13-lambdat-squeeze"]
 theorem lambdaT_squeeze {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) :
     0 ≤ LambdaT ∧ LambdaT ≤ (θ - 1 / 2) ^ 2 / 2 := by p2m_exact_reverting @P2MW.S_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_lambdaT_squeeze.solution

@@ -16,7 +16,7 @@ namespace RH.Connect.E8Arithmetic
 section
 open Matrix Polynomial
 
-/-- `∑ m ∈ e8Exponents, m = 120` and `8 * 30 / 2 = 120`. -/
+/-- the sum of the E₈ exponents `∑ m ∈ e8Exponents, m = 120` and `8 * 30 / 2 = 120`. -/
 @[blueprint "thm:rh-connect-e8arithmetic-e8exponents-sum"]
 theorem e8Exponents_sum : ∑ m ∈ e8Exponents, m = 120 ∧ 8 * 30 / 2 = 120 := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Arithmetic_e8Exponents_sum.solution
 

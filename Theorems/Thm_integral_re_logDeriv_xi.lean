@@ -38,7 +38,7 @@ import Mathlib.Topology.UniformSpace.Defs
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- On a zero-free vertical segment with sigma in (1/2, 1), the integral of Re xi'/xi over [-T, T] equals the multiplicity-weighted sum of the zeros' Cauchy masses. -/
+/-- Integrated Poisson formula: on a zero-free vertical segment with sigma in (1/2, 1), the integral of Re xi'/xi over [-T, T] equals the multiplicity-weighted sum of the zeros' Cauchy masses. -/
 @[blueprint "thm:integral-re-logderiv-xi"]
 theorem integral_re_logDeriv_xi {σ T : ℝ} (hT : 0 < T) (hσ : σ ∈ Set.Ioo (1 / 2 : ℝ) 1)
     (hseg : ∀ τ : ℝ, τ ∈ Set.uIcc (-T) T → xi (σ + τ * I) ≠ 0) :

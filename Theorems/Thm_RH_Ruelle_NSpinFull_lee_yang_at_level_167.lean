@@ -16,7 +16,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For any real `15 × 15` matrix `J` that is symmetric with entries in `[0, 1]`, any `β > 0` and any `z` with every `‖z k‖ < 1`, `isingZ 15 J β z ≠ 0`. -/
+/-- Lee–Yang theorem for 15 spins: for any real `15 × 15` matrix `J` that is symmetric with entries in `[0, 1]`, any `β > 0` and any `z` with every `‖z k‖ < 1`, `isingZ 15 J β z ≠ 0`. -/
 @[blueprint "thm:rh-ruelle-nspinfull-lee-yang-at-level-167"]
 theorem lee_yang_at_level_167
     (J : Fin 15 → Fin 15 → ℝ) (β : ℝ) (hβ : 0 < β)

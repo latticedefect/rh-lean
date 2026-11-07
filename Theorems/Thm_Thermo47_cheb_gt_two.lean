@@ -13,7 +13,7 @@ namespace Thermo47
 section
 open Real
 
-/-- For an integer c above 2, the Chebyshev-type orbit stays above 2 and is strictly increasing. -/
+/-- For an integer c above 2, the Chebyshev-type orbit stays above 2, outside the Ramanujan interval `[-2, 2]`, and is strictly increasing. -/
 @[blueprint "thm:thermo47-cheb-gt-two"]
 theorem cheb_gt_two {c : ℤ} (hc : 2 < c) (k : ℕ) : 2 < cheb c k ∧ cheb c k < cheb c (k + 1) := by p2m_exact_reverting @P2MW.S_Thermo47_cheb_gt_two.solution
 

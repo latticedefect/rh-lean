@@ -19,7 +19,7 @@ section
 open RH.WeilCS RH.NaturalHodge RH.NaturalHodge.L167 RH.CascadeBridge
 open RH.Thesis
 
-/-- No linear map from the E8 model to the D16 model that sends photon to photon intertwines T 2 on the photon, because the eigenvalues 1+2^3=9 and 1+2^7=129 differ. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a photon-preserving transition map between levels of different weights (E8 to D16+, E8 to level 167) is not Hecke-compatible at p=2. -/
+/-- No linear map from the E₈ model to the D16⁺ model that sends photon to photon intertwines T 2 on the photon, because the eigenvalues 1+2^3=9 and 1+2^7=129 differ. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a photon-preserving transition map between levels of different weights (E8 to D16+, E8 to level 167) is not Hecke-compatible at p=2. -/
 @[blueprint "thm:rh-wlevel-e8-d16-not-hecke"]
 theorem e8_d16_not_hecke (e : e8Rung.V →ₗ[ℝ] d16Rung.V) (he : e e8Rung.H = d16Rung.H) :
     e (e8Rung.T 2 e8Rung.H) ≠ d16Rung.T 2 (e e8Rung.H) := by p2m_exact_reverting @P2MW.S_RH_WLevel_e8_d16_not_hecke.solution

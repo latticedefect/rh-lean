@@ -20,7 +20,7 @@ namespace RH.Ruelle.NSpinFull
 noncomputable section
 open Complex
 
-/-- For `β > 0` and a nonnegative symmetric `J`, if `Π (1 + z i) ≠ 0` then `isingZ n J β z ≠ 0`, for any `z` with every `‖z k‖ < 1`. -/
+/-- Ruelle–Asano factorization: for `β > 0` and a nonnegative symmetric `J`, if `Π (1 + z i) ≠ 0` then the Ising partition function `isingZ n J β z` is nonzero, for any `z` with every `‖z k‖ < 1`. -/
 @[blueprint "thm:rh-ruelle-nspinfull-ruelle-asano-factorization"]
 theorem ruelle_asano_factorization
     (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)

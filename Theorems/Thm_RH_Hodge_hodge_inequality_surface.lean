@@ -17,7 +17,7 @@ open Matrix
 variable {LB : Type*}
 variable {S : SeshadriSurface LB}
 
-/-- For an abstract SeshadriSurface S satisfying SeshadriFacts S and HasDuals S, for ample H and any M, selfIntersection M * selfIntersection H <= (mixedEuler H M)^2. -/
+/-- Hodge inequality: for an abstract SeshadriSurface S satisfying SeshadriFacts S and HasDuals S, for ample H and any M, selfIntersection M * selfIntersection H <= (mixedEuler H M)^2. -/
 @[blueprint "thm:rh-hodge-hodge-inequality-surface"]
 theorem hodge_inequality_surface (hS : SeshadriFacts S) (hD : HasDuals S) (H : LB) (hH : S.IsAmple H)
     (M : LB) : S.selfIntersection M * S.selfIntersection H ≤ S.mixedEuler H M ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Hodge_hodge_inequality_surface.solution

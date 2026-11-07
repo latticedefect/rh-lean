@@ -29,7 +29,7 @@ open RH.Thesis MeasureTheory
 open scoped ArithmeticFunction
 open Finset
 
-/-- For a level-x window with $x>1$, the integral of $\hat g^2E_x$ equals the integral of $\hat g^2K_x$. -/
+/-- For a level-x window with $x>1$, the integral of $\hat g^2E_x$ for the Euler-completed kernel $E_x$ equals the integral of $\hat g^2K_x$. -/
 @[blueprint "thm:rh-hammer-weilcohnelkies-integral-sq-ex"]
 theorem integral_sq_Ex {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
     ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * Ex x τ = ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * Kx x τ := by p2m_exact_reverting @P2MW.S_RH_Hammer_WeilCohnElkies_integral_sq_Ex.solution

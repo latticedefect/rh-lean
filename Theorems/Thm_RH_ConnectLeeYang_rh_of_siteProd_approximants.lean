@@ -31,7 +31,7 @@ section
 open Complex Filter Topology
 open RH.Thesis.Xi (xi)
 
-/-- If finite uncoupled products `C k * siteProd (F k) (c k) (exp (I σ_k t))` with `c k i ^ 2 ≤ 4`, `σ k > 0`, `C k ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: rh_of_siteProd_approximants (locally uniform convergence of squeezed site products to xiLine implies RH) — the conclusion of this route: products of squeezed sites converging locally uniformly to xiLine give RH. -/
+/-- If finite uncoupled Lee–Yang products `C k * siteProd (F k) (c k) (exp (I σ_k t))` with `c k i ^ 2 ≤ 4`, `σ k > 0`, `C k ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds. Proof path: rh_of_siteProd_approximants (locally uniform convergence of squeezed site products to xiLine implies RH) — the conclusion of this route: products of squeezed sites converging locally uniformly to xiLine give RH. -/
 @[blueprint "thm:rh-connectleeyang-rh-of-siteprod-approximants"]
 theorem rh_of_siteProd_approximants (F : ℕ → Finset ℕ) (c : ℕ → ℕ → ℝ)
     (hc : ∀ k, ∀ i ∈ F k, c k i ^ 2 ≤ 4) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (C : ℕ → ℂ)

@@ -27,7 +27,7 @@ import Mathlib.Topology.UniformSpace.Defs
 section
 open RH.Thesis RH.Thesis.Xi Complex Filter Topology
 
-/-- As sigma decreases to 1/2, the multiplicity-weighted Cauchy masses of the zeros tend to pi times the number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T. -/
+/-- As sigma decreases to 1/2, the multiplicity-weighted Poisson (Cauchy) masses of the zeros tend to pi times the number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T. -/
 @[blueprint "thm:tendsto-poisson-count"]
 theorem tendsto_poisson_count {T : ℝ} (hT : 0 < T)
     (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) :

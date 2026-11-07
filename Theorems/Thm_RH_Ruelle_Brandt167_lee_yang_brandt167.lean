@@ -17,7 +17,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex RH.Ruelle.NSpinFull
 
-/-- For `β > 0` and every `z : Fin 15 → ℂ` with `‖z k‖ < 1`, the Ising partition function `isingZ 15 J167 β z` is nonzero, where `J167 = (B167 + B167ᵀ)/6`. -/
+/-- For `β > 0` and every `z : Fin 15 → ℂ` with `‖z k‖ < 1`, the Ising partition function `isingZ 15 J167 β z` is nonzero (Lee–Yang), where `J167 = (B167 + B167ᵀ)/6` for the Brandt matrix `B167`. -/
 @[blueprint "thm:rh-ruelle-brandt167-lee-yang-brandt167"]
 theorem lee_yang_brandt167 (β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
     isingZ 15 J167 β z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Brandt167_lee_yang_brandt167.solution

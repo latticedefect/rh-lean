@@ -13,7 +13,7 @@ namespace RH.Hammer.ResonanceStrip
 section
 open Complex
 
-/-- For every nontrivial zero $\rho$ of $\zeta$, $\rho(1-\rho)\ne0$. -/
+/-- For every nontrivial zero $\rho$ of $\zeta$, the Casimir $\rho(1-\rho)$ is nonzero, $\rho(1-\rho)\ne0$. -/
 @[blueprint "thm:rh-hammer-resonancestrip-casimir-ne-photon"]
 theorem casimir_ne_photon {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : ρ * (1 - ρ) ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Hammer_ResonanceStrip_casimir_ne_photon.solution
 

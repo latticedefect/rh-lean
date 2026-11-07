@@ -21,7 +21,7 @@ open RH.Thesis MeasureTheory
 open scoped ArithmeticFunction
 open Finset
 
-/-- `Filter.Tendsto (fun N : ℕ => Ex N 0) Filter.atTop Filter.atBot`. -/
+/-- The Euler-completed kernel at 0 diverges to −∞ with the level: `Filter.Tendsto (fun N : ℕ => Ex N 0) Filter.atTop Filter.atBot`. -/
 @[blueprint "thm:rh-hammer-weilcohnelkies-ex-zero-tendsto-atbot"]
 theorem Ex_zero_tendsto_atBot : Filter.Tendsto (fun N : ℕ => Ex N 0) Filter.atTop Filter.atBot := by p2m_exact_reverting @P2MW.S_RH_Hammer_WeilCohnElkies_Ex_zero_tendsto_atBot.solution
 

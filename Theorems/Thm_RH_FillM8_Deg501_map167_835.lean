@@ -30,7 +30,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.WeilCS RH.CascadeBridge RH.EsTower RH.FillM8
 
-/-- With `T = towerLevel c835 good835 6` and `e = pull deg835 m167 (fun k => (c835.mass k : ℝ))`, `T.B (e a) (e b) = C167.B a b`, `e C167.H = T.H`, `e` commutes with the Fricke maps, and with `T 2`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 167 to 167*5. -/
+/-- With `T = towerLevel c835 good835 6` and `e = pull deg835 m167 (fun k => (c835.mass k : ℝ))`, the Hodge forms agree, `T.B (e a) (e b) = C167.B a b`, `e C167.H = T.H`, `e` commutes with the Fricke maps, and with `T 2`. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from level 167 to 167*5. -/
 @[blueprint "thm:rh-fillm8-deg501-map167-835"]
 theorem map167_835 :
     (∀ a b, (towerLevel c835 good835 ((6 : ℕ) : ℝ) (by norm_num)).B (pull deg835 m167 (fun k => (c835.mass k : ℝ)) a)

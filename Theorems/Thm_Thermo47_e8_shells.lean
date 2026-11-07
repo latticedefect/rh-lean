@@ -11,7 +11,7 @@ namespace Thermo47
 
 section
 
-/-- The E8 theta coefficients are 240σ3(n): 240, 2160, 6720 for n = 1, 2, 3. -/
+/-- The E₈ theta series coefficients are 240σ3(n): 240, 2160, 6720 for n = 1, 2, 3. -/
 @[blueprint "thm:thermo47-e8-shells"]
 theorem e8_shells : 240 * sig 3 1 = 240 ∧ 240 * sig 3 2 = 2160 ∧ 240 * sig 3 3 = 6720 := by p2m_exact_reverting @P2MW.S_Thermo47_e8_shells.solution
 

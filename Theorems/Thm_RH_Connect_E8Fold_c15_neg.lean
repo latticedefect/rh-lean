@@ -22,7 +22,7 @@ namespace RH.Connect.E8Fold
 section
 open Matrix
 
-/-- The Coxeter element to the 15th power is -1. -/
+/-- The E₈ Coxeter element to the 15th power is -1. -/
 @[blueprint "thm:rh-connect-e8fold-c15-neg"]
 theorem c15_neg : coxE8 ^ 15 = -1 := by p2m_exact_reverting @P2MW.S_RH_Connect_E8Fold_c15_neg.solution
 

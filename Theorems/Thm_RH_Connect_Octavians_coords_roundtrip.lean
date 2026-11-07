@@ -13,7 +13,7 @@ namespace RH.Connect.Octavians
 section
 open Matrix
 
-/-- Every unit octavian is recovered from its integer coordinates in the simple-root basis. -/
+/-- Every unit octavian is recovered from its integer coordinates in the simple-root basis of the E₈ lattice. -/
 @[blueprint "thm:rh-connect-octavians-coords-roundtrip"]
 theorem coords_roundtrip : ∀ u ∈ Omega, fromCoords (coords u) = u := by p2m_exact_reverting @P2MW.S_RH_Connect_Octavians_coords_roundtrip.solution
 

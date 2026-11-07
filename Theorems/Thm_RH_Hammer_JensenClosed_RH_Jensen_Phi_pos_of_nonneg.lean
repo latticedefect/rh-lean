@@ -18,7 +18,7 @@ section
 open Complex Filter Topology MeasureTheory
 open RH.Thesis.Polya
 
-/-- Polya's kernel $\Phi(u)$ is positive for $u\ge0$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — positivity of Φ and of the moments b_m, the inputs to the Turán and Jensen inequalities. -/
+/-- Pólya's kernel $\Phi(u)$ is positive for $u\ge0$. Proof path: rh_of_jensen_hyperbolic (hyperbolicity of jensenPoly d 0 for every d ≥ 1 implies RH) — positivity of Φ and of the moments b_m, the inputs to the Turán and Jensen inequalities. -/
 @[blueprint "thm:rh-hammer-jensenclosed-rh-jensen-phi-pos-of-nonneg"]
 theorem Phi_pos_of_nonneg {u : ℝ} (hu : 0 ≤ u) : 0 < Phi u := by p2m_exact_reverting @P2MW.S_RH_Hammer_JensenClosed_RH_Jensen_Phi_pos_of_nonneg.solution
 

@@ -19,7 +19,7 @@ section
 open Complex
 open RH.Counting.B
 
-/-- For real t, ζ(1/2 + it) = 0 iff hardyZ t = 0. -/
+/-- For real t, ζ(1/2 + it) = 0 iff Hardy's Z function hardyZ t is 0. -/
 @[blueprint "thm:rh-counting-c-zeta-critical-zero-iff-hardyz"]
 theorem zeta_critical_zero_iff_hardyZ (t : ℝ) : riemannZeta (1 / 2 + (t : ℂ) * I) = 0 ↔ hardyZ t = 0 := by p2m_exact_reverting @P2MW.S_RH_Counting_C_zeta_critical_zero_iff_hardyZ.solution
 

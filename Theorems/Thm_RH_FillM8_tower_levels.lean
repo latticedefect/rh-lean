@@ -14,7 +14,7 @@ section
 open scoped RealInnerProductSpace
 open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
 
-/-- For every `q` in `levelPrimes`, `LevelBundle q` holds: certificate data passing `Good q`, an LDLᵀ certificate passing its check, `n = ssCount q`, and a `CascadeLevel` of level `q`, primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a tower level at every prime level q among the 58 primes from 11 to 293. -/
+/-- For every `q` in `levelPrimes`, `LevelBundle q` holds: Brandt certificate data passing `Good q`, an LDLᵀ certificate passing its check, `n = ssCount q`, and a `CascadeLevel` of level `q`, primes `{2}` and dimension `n` with `HodgeHyp` and positive photon norm. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — a tower level at every prime level q among the 58 primes from 11 to 293. -/
 @[blueprint "thm:rh-fillm8-tower-levels"]
 theorem tower_levels : ∀ q ∈ levelPrimes, LevelBundle q := by p2m_exact_reverting @P2MW.S_RH_FillM8_tower_levels.solution
 

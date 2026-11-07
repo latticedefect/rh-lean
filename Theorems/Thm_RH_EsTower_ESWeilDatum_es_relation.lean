@@ -21,7 +21,7 @@ section
 open scoped RealInnerProductSpace
 variable {ℓ : ℕ} (D : ESWeilDatum ℓ)
 
-/-- For an `ESWeilDatum ℓ` `D`, `D.Fr * D.Fr - D.T * D.Fr + (ℓ : Module.End ℂ D.V) = 0`, derived from `T = Fr + Ver` and `Ver * Fr = ℓ`. -/
+/-- Eichler–Shimura relation: for an `ESWeilDatum ℓ` `D`, `D.Fr * D.Fr - D.T * D.Fr + (ℓ : Module.End ℂ D.V) = 0`, derived from `T = Fr + Ver` and `Ver * Fr = ℓ`. -/
 @[blueprint "thm:rh-estower-esweildatum-es-relation"]
 theorem es_relation : D.Fr * D.Fr - D.T * D.Fr + (ℓ : Module.End ℂ D.V) = 0 := by p2m_exact_reverting @P2MW.S_RH_EsTower_ESWeilDatum_es_relation.solution
 

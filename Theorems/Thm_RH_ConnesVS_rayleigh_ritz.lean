@@ -26,7 +26,7 @@ open Finset Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 open Filter Topology
 
-/-- For a Hermitian A bounded below by lam, with gap lam+δ off a hyperplane, and a unit trial vector of energy below lam+ε, A has a simple lowest eigenvalue in [lam, lam+ε) whose unit eigenvector f satisfies δ(1-(u·f)²) < ε. -/
+/-- Rayleigh–Ritz step: for a Hermitian A bounded below by lam, with gap lam+δ off a hyperplane, and a unit trial vector of energy below lam+ε, A has a simple lowest eigenvalue in [lam, lam+ε) whose unit eigenvector f satisfies δ(1-(u·f)²) < ε. -/
 @[blueprint "thm:rh-connesvs-rayleigh-ritz"]
 theorem rayleigh_ritz (A : Matrix ι ι ℝ) (hH : A.IsHermitian) (lam δ ε : ℝ) (hε : 0 < ε)
     (hεδ : ε ≤ δ) (w : ι → ℝ)

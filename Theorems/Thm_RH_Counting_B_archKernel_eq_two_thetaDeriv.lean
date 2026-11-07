@@ -24,7 +24,7 @@ section
 open Complex
 open RH.Thesis
 
-/-- The archimedean kernel k(τ) equals twice the derivative of the continuous Riemann-Siegel phase θ at τ. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — the Riemann-Siegel phase: the archimedean kernel equals 2θ′ for the continuous phase branch θ, with the polar form of Gamma. -/
+/-- The archimedean kernel k(τ) of the Weil form equals twice the derivative of the continuous Riemann-Siegel phase θ at τ. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — the Riemann-Siegel phase: the archimedean kernel equals 2θ′ for the continuous phase branch θ, with the polar form of Gamma. -/
 @[blueprint "thm:rh-counting-b-archkernel-eq-two-thetaderiv"]
 theorem archKernel_eq_two_thetaDeriv (τ : ℝ) : archKernel τ = 2 * deriv theta τ := by p2m_exact_reverting @P2MW.S_RH_Counting_B_archKernel_eq_two_thetaDeriv.solution
 

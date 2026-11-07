@@ -18,7 +18,7 @@ namespace RH.ConnectRuelle
 noncomputable section
 open Complex Matrix
 
-/-- For real `lam`, `lam ^ 2 ≤ 8` iff `(lam / √2) ^ 2 ≤ 4`. -/
+/-- For real `lam`, the Ramanujan bound `lam ^ 2 ≤ 8` holds iff the Lee–Yang site condition `(lam / √2) ^ 2 ≤ 4` holds. -/
 @[blueprint "thm:rh-connectruelle-ramanujan-iff-site"]
 theorem ramanujan_iff_site (lam : ℝ) : lam ^ 2 ≤ 8 ↔ (lam / Real.sqrt 2) ^ 2 ≤ 4 := by p2m_exact_reverting @P2MW.S_RH_ConnectRuelle_ramanujan_iff_site.solution
 

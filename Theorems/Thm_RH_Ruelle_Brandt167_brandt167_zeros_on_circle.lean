@@ -16,7 +16,7 @@ namespace RH.Ruelle.Brandt167
 noncomputable section
 open Complex
 
-/-- For `β > 0`, every zero `z` of the one-variable Ising partition function `isingZ_diag 15 J167 β` has `‖z‖ = 1`. -/
+/-- For `β > 0`, every zero `z` of the one-variable Ising partition function `isingZ_diag 15 J167 β` with Brandt coupling `J167` has `‖z‖ = 1`. -/
 @[blueprint "thm:rh-ruelle-brandt167-brandt167-zeros-on-circle"]
 theorem brandt167_zeros_on_circle (β : ℝ) (hβ : 0 < β) :
     ∀ z : ℂ, isingZ_diag 15 J167 β z = 0 → ‖z‖ = 1 := by p2m_exact_reverting @P2MW.S_RH_Ruelle_Brandt167_brandt167_zeros_on_circle.solution

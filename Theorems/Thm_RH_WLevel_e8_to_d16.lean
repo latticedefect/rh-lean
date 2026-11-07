@@ -27,7 +27,7 @@ section
 open RH.WeilCS RH.NaturalHodge RH.NaturalHodge.L167 RH.CascadeBridge
 open RH.Thesis
 
-/-- The map x -> (x, 0) from e8Rung.V into d16Rung.V preserves the bilinear form B, sends the photon H of e8Rung to the photon of d16Rung, and commutes with the Fricke maps F. It says nothing about Hecke operators. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from the E8 level to the D16+ level, x to (x,0), is an isometry preserving the photon and commuting with the Fricke involution. -/
+/-- The inclusion x -> (x, 0) of the E₈ rung e8Rung.V into the D16⁺ rung d16Rung.V preserves the bilinear form B, sends the photon H of e8Rung to the photon of d16Rung, and commutes with the Fricke maps F. It says nothing about Hecke operators. Proof path: rh_of_cascadeBridge (a CascadeBridge, a directed system of levels with compatible transition maps, implies RH) — the transition map from the E8 level to the D16+ level, x to (x,0), is an isometry preserving the photon and commuting with the Fricke involution. -/
 @[blueprint "thm:rh-wlevel-e8-to-d16"]
 theorem e8_to_d16 :
     (∀ a b : e8Rung.V, d16Rung.B (LinearMap.inl ℝ _ _ a) (LinearMap.inl ℝ _ _ b) = e8Rung.B a b) ∧

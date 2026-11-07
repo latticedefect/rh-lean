@@ -13,7 +13,7 @@ namespace RH.DimensionCollapse
 section
 open RH.DLadder
 
-/-- RiemannHypothesis is equivalent to E8Lines, the statement that every zero in 0<Re s<8 (s not 2) of the regularised Mellin transform of the E8 spectrum lies on Re s = 1 or Re s = 7. Proof path: e8_lines_of_rh and rh_strip_of_e8_lines (RH puts the E8 spectrum on the two lines, and the E8 line statement forces every zero in the critical strip onto Re = 1/2) — RH is equivalent to every zero of the regularised E8 Mellin spectrum lying on Re s = 1 or Re s = 7. -/
+/-- RiemannHypothesis is equivalent to E8Lines, the statement that every zero in 0<Re s<8 (s not 2) of the regularised Mellin transform of the E₈ spectrum lies on Re s = 1 or Re s = 7. Proof path: e8_lines_of_rh and rh_strip_of_e8_lines (RH puts the E8 spectrum on the two lines, and the E8 line statement forces every zero in the critical strip onto Re = 1/2) — RH is equivalent to every zero of the regularised E8 Mellin spectrum lying on Re s = 1 or Re s = 7. -/
 @[blueprint "thm:rh-dimensioncollapse-rh-iff-e8lines"]
 theorem rh_iff_e8Lines : _root_.RiemannHypothesis ↔ E8Lines := by p2m_exact_reverting @P2MW.S_RH_DimensionCollapse_rh_iff_e8Lines.solution
 

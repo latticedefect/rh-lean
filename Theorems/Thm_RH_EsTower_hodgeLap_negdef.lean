@@ -31,7 +31,7 @@ open scoped RealInnerProductSpace
 open Matrix RH.WeilCS
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- For positive masses, a mass-self-adjoint $B$ with row sum $\mu$ and mass-orthogonal eigenvalues bounded by $b$, every $D$ with $\sum D_i=0$ satisfies `hodgeLap m μ B D D ≤ -((μ - b) * ∑ i, D i ^ 2 / m i)`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — level-generic Hodge form J − Lap, whose Hodge hypothesis follows from Perron-Frobenius alone (the hodge field of a cascade level). -/
+/-- For positive masses, a mass-self-adjoint $B$ with row sum $\mu$ and mass-orthogonal eigenvalues bounded by $b$, every $D$ with $\sum D_i=0$ satisfies the quantitative Hodge index inequality `hodgeLap m μ B D D ≤ -((μ - b) * ∑ i, D i ^ 2 / m i)`. Proof path: rh_of_cascadeBridge (a cascade bridge, a family of finite levels satisfying the Hodge hypothesis with exhausting linear maps, implies RH) — level-generic Hodge form J − Lap, whose Hodge hypothesis follows from Perron-Frobenius alone (the hodge field of a cascade level). -/
 @[blueprint "thm:rh-estower-hodgelap-negdef"]
 theorem hodgeLap_negdef (m : ι → ℝ) (hm : ∀ i, 0 < m i) (B : Matrix ι ι ℝ) (μ : ℝ)
     (hrow : ∀ i, ∑ j, B i j = μ) (hsa : ∀ i j, m i * B i j = m j * B j i) (b : ℝ)

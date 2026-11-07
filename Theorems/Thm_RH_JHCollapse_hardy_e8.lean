@@ -18,7 +18,7 @@ namespace RH.JHCollapse
 
 section
 
-/-- For every $T$ there is $t>T$ with the Mellin transform of `P8reg` vanishing at $1+2it$ and at $7+2it$. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — Hardy's theorem on the E8 Mellin lines: the Mellin transform of P8reg vanishes at 1+2it and 7+2it for arbitrarily large t. -/
+/-- For every $T$ there is $t>T$ with the Mellin transform of the E₈ spectrum `P8reg` vanishing at $1+2it$ and at $7+2it$. Proof path: rh_iff_e8Lines (RH is equivalent to E8Lines) — Hardy's theorem on the E8 Mellin lines: the Mellin transform of P8reg vanishes at 1+2it and 7+2it for arbitrarily large t. -/
 @[blueprint "thm:rh-jhcollapse-hardy-e8"]
 theorem hardy_e8 (T : ℝ) : ∃ t : ℝ, T < t ∧
     mellin (fun u => ((RH.E8Absorption.P8reg u : ℝ) : ℂ)) (1 + 2 * t * Complex.I) = 0 ∧
