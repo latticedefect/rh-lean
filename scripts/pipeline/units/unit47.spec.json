@@ -1,0 +1,20 @@
+{
+ "unit": "unit47",
+ "why": "Tom 2026-11-07 ('actually sonnin please', 'lets put in sonnin'): unit 47 files intake/raw/plans_2026-11-07/sonin_fourier: SoninFourier (the Fourier transform is an involution on even Schwartz functions and maps Sonin space into itself, so every Sonin function splits into Fourier +1 and -1 parts that are again Sonin), ThetaFourier (the Fourier transform of a dilation; even windows commute with the Fourier transform), SectorSplit (a self-adjoint idempotent commuting with a self-adjoint involution splits into the two sector projections, whose forms are nonnegative and add up). Each file imports only Mathlib and the sealed Def_RH_Thesis_CC_Skel bundle.",
+ "tom": "Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'",
+ "source_root": "intake/raw",
+ "files": [
+  {"module": "Plans.Nov07.SoninFourier", "file": "plans_2026-11-07/sonin_fourier/SoninFourier.lean",
+   "why": "the Fourier transform splits Sonin space into its +1 and -1 parts"},
+  {"module": "Plans.Nov07.ThetaFourier", "file": "plans_2026-11-07/sonin_fourier/ThetaFourier.lean",
+   "why": "the Fourier transform of a dilation; even windows commute with the Fourier transform"},
+  {"module": "Plans.Nov07.SectorSplit", "file": "plans_2026-11-07/sonin_fourier/SectorSplit.lean",
+   "why": "the Fourier-sector split of a projection commuting with a self-adjoint involution"}
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_Sonin_",
+ "review": ["dag/triage/docstrings_u47.tsv"],
+ "chapter": "c49_unit47_sonin_fourier",
+ "title": "Unit 47: the Fourier split of Sonin space (2026-11-07)",
+ "intro": "From intake/raw plans\\_2026-11-07 sonin\\_fourier (Tom: ``lets put in sonnin''). The Fourier transform is an involution on even Schwartz functions and preserves Sonin space, which splits into its Fourier $\\pm 1$ parts; even windows commute with the Fourier transform; a projection commuting with a self-adjoint involution splits into the two sector projections."
+}

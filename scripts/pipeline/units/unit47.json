@@ -1,0 +1,186 @@
+{
+ "unit": "unit47",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-07 ('actually sonnin please', 'lets put in sonnin'): unit 47 files intake/raw/plans_2026-11-07/sonin_fourier: SoninFourier (the Fourier transform is an involution on even Schwartz functions and maps Sonin space into itself, so every Sonin function splits into Fourier +1 and -1 parts that are again Sonin), ThetaFourier (the Fourier transform of a dilation; even windows commute with the Fourier transform), SectorSplit (a self-adjoint idempotent commuting with a self-adjoint involution splits into the two sector projections, whose forms are nonnegative and add up). Each file imports only Mathlib and the sealed Def_RH_Thesis_CC_Skel bundle.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "file": "plans_2026-11-07/sonin_fourier/SoninFourier.lean",
+   "plan": "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean",
+   "plan_commit": "fd8c500b",
+   "section": "(whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.ThetaFourier",
+   "file": "plans_2026-11-07/sonin_fourier/ThetaFourier.lean",
+   "plan": "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean",
+   "plan_commit": "b34eb824",
+   "section": "(whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "file": "plans_2026-11-07/sonin_fourier/SectorSplit.lean",
+   "plan": "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean",
+   "plan_commit": "38600b3c",
+   "section": "(whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Sonin_SectorSplit": {
+   "decls": [
+    [
+     "Plans.Nov07.SectorSplit",
+     "RH.Thesis.CC.Skel.FourierSector.sectorPlus"
+    ],
+    [
+     "Plans.Nov07.SectorSplit",
+     "RH.Thesis.CC.Skel.FourierSector.sectorMinus"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit47 node statements of SectorSplit.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even",
+   "rh": "RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even",
+   "id": "RH_Thesis_CC_Skel_Fourier_fourier_neg_of_even"
+  },
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even",
+   "rh": "RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even",
+   "id": "RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_even"
+  },
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.isSonin_fourier",
+   "rh": "RH.Thesis.CC.Skel.Fourier.isSonin_fourier",
+   "id": "RH_Thesis_CC_Skel_Fourier_isSonin_fourier"
+  },
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin",
+   "rh": "RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin",
+   "id": "RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_isSonin"
+  },
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.isSonin_add",
+   "rh": "RH.Thesis.CC.Skel.Fourier.isSonin_add",
+   "id": "RH_Thesis_CC_Skel_Fourier_isSonin_add"
+  },
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.isSonin_smul",
+   "rh": "RH.Thesis.CC.Skel.Fourier.isSonin_smul",
+   "id": "RH_Thesis_CC_Skel_Fourier_isSonin_smul"
+  },
+  {
+   "module": "Plans.Nov07.SoninFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.isSonin_pm_split",
+   "rh": "RH.Thesis.CC.Skel.Fourier.isSonin_pm_split",
+   "id": "RH_Thesis_CC_Skel_Fourier_isSonin_pm_split"
+  },
+  {
+   "module": "Plans.Nov07.ThetaFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.fourier_comp_div",
+   "rh": "RH.Thesis.CC.Skel.Fourier.fourier_comp_div",
+   "id": "RH_Thesis_CC_Skel_Fourier_fourier_comp_div"
+  },
+  {
+   "module": "Plans.Nov07.ThetaFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel",
+   "rh": "RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel",
+   "id": "RH_Thesis_CC_Skel_Fourier_integrable_theta_kernel"
+  },
+  {
+   "module": "Plans.Nov07.ThetaFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.fourier_theta",
+   "rh": "RH.Thesis.CC.Skel.Fourier.fourier_theta",
+   "id": "RH_Thesis_CC_Skel_Fourier_fourier_theta"
+  },
+  {
+   "module": "Plans.Nov07.ThetaFourier",
+   "src": "RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen",
+   "rh": "RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen",
+   "id": "RH_Thesis_CC_Skel_Fourier_fourier_theta_of_eigen"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sector_add",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sector_add",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sector_add"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sector_isStarProjection_aux"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sectorPlus_isStarProjection"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sectorMinus_isStarProjection"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sector_mul",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sector_mul",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sector_mul"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sector_form_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.SectorSplit",
+   "src": "RH.Thesis.CC.Skel.FourierSector.sector_form_add",
+   "rh": "RH.Thesis.CC.Skel.FourierSector.sector_form_add",
+   "id": "RH_Thesis_CC_Skel_FourierSector_sector_form_add"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even": "The Fourier transform of an even Schwartz function is even: `𝓕 f (-w) = 𝓕 f w`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform preserves evenness, the first condition of Sonin's space.",
+  "RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even": "On an even Schwartz function the Fourier transform is an involution: `𝓕 (𝓕 f) = f`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform is an involution on the even functions that make up Sonin's space.",
+  "RH.Thesis.CC.Skel.Fourier.isSonin_fourier": "The Fourier transform maps Sonin's space at cutoff `l` into itself. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform preserves Sonin's space, so it commutes with the Sonin projection.",
+  "RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin": "On Sonin's space the Fourier transform is an involution: `𝓕 (𝓕 ξ) = ξ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform is an involution of Sonin's space, so the space splits by Fourier sign.",
+  "RH.Thesis.CC.Skel.Fourier.isSonin_add": "Sonin's space at cutoff `l` is closed under addition. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — Sonin's space is a linear subspace.",
+  "RH.Thesis.CC.Skel.Fourier.isSonin_smul": "Sonin's space at cutoff `l` is closed under complex scalar multiplication. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — Sonin's space is a linear subspace.",
+  "RH.Thesis.CC.Skel.Fourier.isSonin_pm_split": "Every Sonin function is the sum of a Sonin function fixed by the Fourier transform and a Sonin function the Fourier transform negates: `ξ = ξ₊ + ξ₋` with `𝓕 ξ₊ = ξ₊`, `𝓕 ξ₋ = -ξ₋`, both in Sonin's space at cutoff `l`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier ±1 split of Sonin's space, behind the split of the Sonin trace by Fourier sign.",
+  "RH.Thesis.CC.Skel.Fourier.fourier_comp_div": "The Fourier transform of a dilation: for `ρ > 0`, `𝓕 (x ↦ f (x / ρ)) y = ρ • 𝓕 f (ρ y)`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the dilation identity behind the commutation of windows with the Fourier transform.",
+  "RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel": "For a continuous compactly supported `g` and a Schwartz `ξ`, the function `(w, v) ↦ 𝐞(-v y) • (g(w) e^{-w/2} ξ(v e^{-w}))` is integrable on `ℝ × ℝ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the integrability for the exchange of integrals in the commutation of windows with the Fourier transform.",
+  "RH.Thesis.CC.Skel.Fourier.fourier_theta": "An even, continuous, compactly supported window commutes with the Fourier transform: `𝓕 (theta g ξ) y = theta g (𝓕 ξ) y` for every Schwartz `ξ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the windows `theta g` commute with the Fourier transform, so the Sonin trace splits by Fourier sign.",
+  "RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen": "An even, continuous, compactly supported window keeps each Fourier sign: if `𝓕 ξ = ε • ξ` then `𝓕 (theta g ξ) = ε • theta g ξ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the windows keep each Fourier sector of Sonin's space.",
+  "RH.Thesis.CC.Skel.FourierSector.sector_add": "The two sectors sum to `S`: `sectorPlus S F + sectorMinus S F = S`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — for the Sonin projection `S` and the Fourier transform `F`, the semilocal Sonin double is the sum of its two Fourier sectors.",
+  "RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux": "For `ε = ±1`, a self-adjoint idempotent `S` and a self-adjoint involution `F` commuting with it, `(1/2) • (S * (1 + ε • F))` is a self-adjoint idempotent. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — applied to the Sonin projection and the Fourier transform, both Fourier sectors are projections.",
+  "RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection": "The `+1` sector of a self-adjoint idempotent commuting with a self-adjoint involution is a self-adjoint idempotent. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the +1 Fourier sector of the Sonin projection is a projection.",
+  "RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection": "The `-1` sector of a self-adjoint idempotent commuting with a self-adjoint involution is a self-adjoint idempotent. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the −1 Fourier sector of the Sonin projection is a projection.",
+  "RH.Thesis.CC.Skel.FourierSector.sector_mul": "For a self-adjoint idempotent `S` and `F` with `F * F = 1` commuting with `S`, the two sectors are orthogonal: `sectorPlus S F * sectorMinus S F = 0`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the two Fourier sectors of the Sonin projection are orthogonal.",
+  "RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg": "In a star-ordered ring, for a self-adjoint idempotent `P`, `U * P * star U` is nonnegative. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — applied to the two Fourier sectors, both sector forms of the semilocal Sonin double are nonnegative.",
+  "RH.Thesis.CC.Skel.FourierSector.sector_form_add": "The sector forms add up: `U * sectorPlus S F * V + U * sectorMinus S F * V = U * S * V`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the window form of the semilocal Sonin double is the sum of its two Fourier-sector forms."
+ },
+ "imported_nodes": {}
+}

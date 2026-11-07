@@ -31722,3 +31722,147 @@ nodes:
     source: "intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean (whole file; commit 1241520b, each rung of widen_core as one pointwise certificate for the kernel) :: RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic @ 1241520b (intake copy intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean; unit46)"
     receipts: []
     blueprint: thm:rh-zqswitch-rung-riemannhypothesis-of-rungmagic
+  - id: RH_Thesis_CC_Skel_Fourier_fourier_neg_of_even
+    name: RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even
+    tier: Theorem
+    statement: >-
+      Lean statement: `(f : SchwartzMap ℝ ℂ) (hf : ∀ x, f (-x) = f x) (w : ℝ) : 𝓕 (f : ℝ → ℂ) (-w) = 𝓕 (f : ℝ → ℂ) w`. The Fourier transform of an even Schwartz function is even: `𝓕 f (-w) = 𝓕 f w`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform preserves evenness, the first condition of Sonin's space.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-fourier-neg-of-even
+  - id: RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_even
+    name: RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even
+    tier: Theorem
+    statement: >-
+      Lean statement: `(f : SchwartzMap ℝ ℂ) (hf : ∀ x, f (-x) = f x) : 𝓕 (𝓕 (f : ℝ → ℂ)) = (f : ℝ → ℂ)`. On an even Schwartz function the Fourier transform is an involution: `𝓕 (𝓕 f) = f`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform is an involution on the even functions that make up Sonin's space.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-fourier-fourier-of-even
+  - id: RH_Thesis_CC_Skel_Fourier_isSonin_fourier
+    name: RH.Thesis.CC.Skel.Fourier.isSonin_fourier
+    tier: Theorem
+    statement: >-
+      Lean statement: `{l : ℝ} {ξ : SchwartzMap ℝ ℂ} (h : IsSonin l ξ) : IsSonin l (𝓕 ξ)`. The Fourier transform maps Sonin's space at cutoff `l` into itself. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform preserves Sonin's space, so it commutes with the Sonin projection.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.isSonin_fourier @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-issonin-fourier
+  - id: RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_isSonin
+    name: RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin
+    tier: Theorem
+    statement: >-
+      Lean statement: `{l : ℝ} {ξ : SchwartzMap ℝ ℂ} (h : IsSonin l ξ) : 𝓕 (𝓕 ξ) = ξ`. On Sonin's space the Fourier transform is an involution: `𝓕 (𝓕 ξ) = ξ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier transform is an involution of Sonin's space, so the space splits by Fourier sign.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-fourier-fourier-of-issonin
+  - id: RH_Thesis_CC_Skel_Fourier_isSonin_add
+    name: RH.Thesis.CC.Skel.Fourier.isSonin_add
+    tier: Theorem
+    statement: >-
+      Lean statement: `{l : ℝ} {ξ η : SchwartzMap ℝ ℂ} (hξ : IsSonin l ξ) (hη : IsSonin l η) : IsSonin l (ξ + η)`. Sonin's space at cutoff `l` is closed under addition. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — Sonin's space is a linear subspace.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.isSonin_add @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-issonin-add
+  - id: RH_Thesis_CC_Skel_Fourier_isSonin_smul
+    name: RH.Thesis.CC.Skel.Fourier.isSonin_smul
+    tier: Theorem
+    statement: >-
+      Lean statement: `{l : ℝ} (c : ℂ) {ξ : SchwartzMap ℝ ℂ} (hξ : IsSonin l ξ) : IsSonin l (c • ξ)`. Sonin's space at cutoff `l` is closed under complex scalar multiplication. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — Sonin's space is a linear subspace.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.isSonin_smul @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-issonin-smul
+  - id: RH_Thesis_CC_Skel_Fourier_isSonin_pm_split
+    name: RH.Thesis.CC.Skel.Fourier.isSonin_pm_split
+    tier: Theorem
+    statement: >-
+      Lean statement: `{l : ℝ} {ξ : SchwartzMap ℝ ℂ} (h : IsSonin l ξ) : ∃ ξp ξm : SchwartzMap ℝ ℂ, IsSonin l ξp ∧ IsSonin l ξm ∧ 𝓕 ξp = ξp ∧ 𝓕 ξm = -ξm ∧ ξ = ξp + ξm`. Every Sonin function is the sum of a Sonin function fixed by the Fourier transform and a Sonin function the Fourier transform negates: `ξ = ξ₊ + ξ₋` with `𝓕 ξ₊ = ξ₊`, `𝓕 ξ₋ = -ξ₋`, both in Sonin's space at cutoff `l`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the Fourier ±1 split of Sonin's space, behind the split of the Sonin trace by Fourier sign.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) :: RH.Thesis.CC.Skel.Fourier.isSonin_pm_split @ fd8c500b (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-issonin-pm-split
+  - id: RH_Thesis_CC_Skel_Fourier_fourier_comp_div
+    name: RH.Thesis.CC.Skel.Fourier.fourier_comp_div
+    tier: Theorem
+    statement: >-
+      Lean statement: `(f : ℝ → ℂ) {ρ : ℝ} (hρ : 0 < ρ) (y : ℝ) : 𝓕 (fun x => f (x / ρ)) y = (ρ : ℂ) • 𝓕 f (ρ * y)`. The Fourier transform of a dilation: for `ρ > 0`, `𝓕 (x ↦ f (x / ρ)) y = ρ • 𝓕 f (ρ y)`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the dilation identity behind the commutation of windows with the Fourier transform.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) :: RH.Thesis.CC.Skel.Fourier.fourier_comp_div @ b34eb824 (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-fourier-comp-div
+  - id: RH_Thesis_CC_Skel_Fourier_integrable_theta_kernel
+    name: RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel
+    tier: Theorem
+    statement: >-
+      Lean statement: `(g : ℝ → ℝ) (hg : Continuous g) (hgc : HasCompactSupport g) (ξ : SchwartzMap ℝ ℂ) (y : ℝ) : Integrable (fun p : ℝ × ℝ => 𝐞 (-(p.2 * y)) • (((g p.1 * Real.exp (-p.1 / 2) : ℝ) : ℂ) * ξ (p.2 * Real.exp (-p.1)))) (volume.prod volume)`. For a continuous compactly supported `g` and a Schwartz `ξ`, the function `(w, v) ↦ 𝐞(-v y) • (g(w) e^{-w/2} ξ(v e^{-w}))` is integrable on `ℝ × ℝ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the integrability for the exchange of integrals in the commutation of windows with the Fourier transform.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) :: RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel @ b34eb824 (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-integrable-theta-kernel
+  - id: RH_Thesis_CC_Skel_Fourier_fourier_theta
+    name: RH.Thesis.CC.Skel.Fourier.fourier_theta
+    tier: Theorem
+    statement: >-
+      Lean statement: `(g : ℝ → ℝ) (hg : Continuous g) (hgc : HasCompactSupport g) (heven : ∀ w, g (-w) = g w) (ξ : SchwartzMap ℝ ℂ) (y : ℝ) : 𝓕 (theta g (ξ : ℝ → ℂ)) y = theta g (𝓕 (ξ : ℝ → ℂ)) y`. An even, continuous, compactly supported window commutes with the Fourier transform: `𝓕 (theta g ξ) y = theta g (𝓕 ξ) y` for every Schwartz `ξ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the windows `theta g` commute with the Fourier transform, so the Sonin trace splits by Fourier sign.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) :: RH.Thesis.CC.Skel.Fourier.fourier_theta @ b34eb824 (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-fourier-theta
+  - id: RH_Thesis_CC_Skel_Fourier_fourier_theta_of_eigen
+    name: RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen
+    tier: Theorem
+    statement: >-
+      Lean statement: `(g : ℝ → ℝ) (hg : Continuous g) (hgc : HasCompactSupport g) (heven : ∀ w, g (-w) = g w) (ξ : SchwartzMap ℝ ℂ) (ε : ℂ) (hξ : 𝓕 (ξ : ℝ → ℂ) = ε • (ξ : ℝ → ℂ)) : 𝓕 (theta g (ξ : ℝ → ℂ)) = ε • theta g (ξ : ℝ → ℂ)`. An even, continuous, compactly supported window keeps each Fourier sign: if `𝓕 ξ = ε • ξ` then `𝓕 (theta g ξ) = ε • theta g ξ`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the windows keep each Fourier sector of Sonin's space.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) :: RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen @ b34eb824 (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fourier-fourier-theta-of-eigen
+  - id: RH_Thesis_CC_Skel_FourierSector_sector_add
+    name: RH.Thesis.CC.Skel.FourierSector.sector_add
+    tier: Theorem
+    statement: >-
+      Lean statement: `(S F : A) : sectorPlus S F + sectorMinus S F = S`. The two sectors sum to `S`: `sectorPlus S F + sectorMinus S F = S`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — for the Sonin projection `S` and the Fourier transform `F`, the semilocal Sonin double is the sum of its two Fourier sectors.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sector_add @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sector-add
+  - id: RH_Thesis_CC_Skel_FourierSector_sector_isStarProjection_aux
+    name: RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux
+    tier: Theorem
+    statement: >-
+      Lean statement: `(S F : A) (ε : ℂ) (hε : ε = 1 ∨ ε = -1) (hS : IsStarProjection S) (hF : IsSelfAdjoint F) (hFF : F * F = 1) (hc : F * S = S * F) : IsStarProjection ((1 / 2 : ℂ) • (S * (1 + ε • F)))`. For `ε = ±1`, a self-adjoint idempotent `S` and a self-adjoint involution `F` commuting with it, `(1/2) • (S * (1 + ε • F))` is a self-adjoint idempotent. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — applied to the Sonin projection and the Fourier transform, both Fourier sectors are projections.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sector-isstarprojection-aux
+  - id: RH_Thesis_CC_Skel_FourierSector_sectorPlus_isStarProjection
+    name: RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection
+    tier: Theorem
+    statement: >-
+      Lean statement: `(S F : A) (hS : IsStarProjection S) (hF : IsSelfAdjoint F) (hFF : F * F = 1) (hc : F * S = S * F) : IsStarProjection (sectorPlus S F)`. The `+1` sector of a self-adjoint idempotent commuting with a self-adjoint involution is a self-adjoint idempotent. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the +1 Fourier sector of the Sonin projection is a projection.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sectorplus-isstarprojection
+  - id: RH_Thesis_CC_Skel_FourierSector_sectorMinus_isStarProjection
+    name: RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection
+    tier: Theorem
+    statement: >-
+      Lean statement: `(S F : A) (hS : IsStarProjection S) (hF : IsSelfAdjoint F) (hFF : F * F = 1) (hc : F * S = S * F) : IsStarProjection (sectorMinus S F)`. The `-1` sector of a self-adjoint idempotent commuting with a self-adjoint involution is a self-adjoint idempotent. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the −1 Fourier sector of the Sonin projection is a projection.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sectorminus-isstarprojection
+  - id: RH_Thesis_CC_Skel_FourierSector_sector_mul
+    name: RH.Thesis.CC.Skel.FourierSector.sector_mul
+    tier: Theorem
+    statement: >-
+      Lean statement: `(S F : A) (hS : IsStarProjection S) (hFF : F * F = 1) (hc : F * S = S * F) : sectorPlus S F * sectorMinus S F = 0`. For a self-adjoint idempotent `S` and `F` with `F * F = 1` commuting with `S`, the two sectors are orthogonal: `sectorPlus S F * sectorMinus S F = 0`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the two Fourier sectors of the Sonin projection are orthogonal.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sector_mul @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sector-mul
+  - id: RH_Thesis_CC_Skel_FourierSector_sector_form_nonneg
+    name: RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `[PartialOrder A] [StarOrderedRing A] (P U : A) (hP : IsStarProjection P) : 0 ≤ U * P * star U`. In a star-ordered ring, for a self-adjoint idempotent `P`, `U * P * star U` is nonnegative. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — applied to the two Fourier sectors, both sector forms of the semilocal Sonin double are nonnegative.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sector-form-nonneg
+  - id: RH_Thesis_CC_Skel_FourierSector_sector_form_add
+    name: RH.Thesis.CC.Skel.FourierSector.sector_form_add
+    tier: Theorem
+    statement: >-
+      Lean statement: `(S F U V : A) : U * sectorPlus S F * V + U * sectorMinus S F * V = U * S * V`. The sector forms add up: `U * sectorPlus S F * V + U * sectorMinus S F * V = U * S * V`. Proof path: photonFree_le_two_of_dominates (SoninDominatesEval implies photon-free positivity for 1 < x ≤ 2) — the window form of the semilocal Sonin double is the sum of its two Fourier-sector forms.
+    source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) :: RH.Thesis.CC.Skel.FourierSector.sector_form_add @ 38600b3c (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean; unit47)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fouriersector-sector-form-add

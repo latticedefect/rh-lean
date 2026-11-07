@@ -24601,3 +24601,83 @@ transfers:
     node: def:Def_RH_ZQSwitch_RungMagic
     stage: verified
     note: "unit46 Def bundle (Tom 2026-11-07: 'okay everything new should be intake should we take a look and start bringin it in?', 'asll other session are quiet'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit46; removed from Vendor.Nov07.RungMagic by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even"
+    node: RH_Thesis_CC_Skel_Fourier_fourier_neg_of_even
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even"
+    node: RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_even
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.isSonin_fourier"
+    node: RH_Thesis_CC_Skel_Fourier_isSonin_fourier
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.isSonin_fourier_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin"
+    node: RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_isSonin
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.isSonin_add"
+    node: RH_Thesis_CC_Skel_Fourier_isSonin_add
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.isSonin_add_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.isSonin_smul"
+    node: RH_Thesis_CC_Skel_Fourier_isSonin_smul
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.isSonin_smul_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean@fd8c500b (whole file; commit fd8c500b, the Fourier transform splits Sonin space into its +1 and -1 parts) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean) :: RH.Thesis.CC.Skel.Fourier.isSonin_pm_split"
+    node: RH_Thesis_CC_Skel_Fourier_isSonin_pm_split
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.isSonin_pm_split_vendored`, compiled once in module Vendor.Nov07.SoninFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean@b34eb824 (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean) :: RH.Thesis.CC.Skel.Fourier.fourier_comp_div"
+    node: RH_Thesis_CC_Skel_Fourier_fourier_comp_div
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.fourier_comp_div_vendored`, compiled once in module Vendor.Nov07.ThetaFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean@b34eb824 (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean) :: RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel"
+    node: RH_Thesis_CC_Skel_Fourier_integrable_theta_kernel
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel_vendored`, compiled once in module Vendor.Nov07.ThetaFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean@b34eb824 (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean) :: RH.Thesis.CC.Skel.Fourier.fourier_theta"
+    node: RH_Thesis_CC_Skel_Fourier_fourier_theta
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.fourier_theta_vendored`, compiled once in module Vendor.Nov07.ThetaFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean@b34eb824 (whole file; commit b34eb824, the Fourier transform of a dilation; even windows commute with the Fourier transform) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean) :: RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen"
+    node: RH_Thesis_CC_Skel_Fourier_fourier_theta_of_eigen
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen_vendored`, compiled once in module Vendor.Nov07.ThetaFourier; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sector_add"
+    node: RH_Thesis_CC_Skel_FourierSector_sector_add
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sector_add_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux"
+    node: RH_Thesis_CC_Skel_FourierSector_sector_isStarProjection_aux
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection"
+    node: RH_Thesis_CC_Skel_FourierSector_sectorPlus_isStarProjection
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection"
+    node: RH_Thesis_CC_Skel_FourierSector_sectorMinus_isStarProjection
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sector_mul"
+    node: RH_Thesis_CC_Skel_FourierSector_sector_mul
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sector_mul_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg"
+    node: RH_Thesis_CC_Skel_FourierSector_sector_form_nonneg
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sector_form_add"
+    node: RH_Thesis_CC_Skel_FourierSector_sector_form_add
+    stage: verified
+    note: "unit47 node (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit47): `theorem solution : type_of% @RH.Thesis.CC.Skel.FourierSector.sector_form_add_vendored`, compiled once in module Vendor.Nov07.SectorSplit; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sectorPlus"
+    node: def:Def_RH_Sonin_SectorSplit
+    stage: verified
+    note: "unit47 Def bundle (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit47; removed from Vendor.Nov07.SectorSplit by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean@38600b3c (whole file; commit 38600b3c, the Fourier-sector split of a projection commuting with a self-adjoint involution) (intake copy intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean) :: RH.Thesis.CC.Skel.FourierSector.sectorMinus"
+    node: def:Def_RH_Sonin_SectorSplit
+    stage: verified
+    note: "unit47 Def bundle (Tom 2026-11-07: 'actually sonnin please', 'lets put in sonnin'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit47; removed from Vendor.Nov07.SectorSplit by vendor.py, which imports the bundle"
