@@ -1,0 +1,396 @@
+intake/raw/axiommath_weil/Weil/CategoryTheory/Abelian/EffaceableComparison.lean:125:12: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  𝒜 : Type u
+  inst✝⁸ : Category.{v, u} 𝒜
+  inst✝⁷ : Abelian 𝒜
+  ℬ : Type u'
+  inst✝⁶ : Category.{v', u'} ℬ
+  inst✝⁵ : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst✝⁴ : ε.Additive
+  inst✝³ : PreservesFiniteLimits ε
+  inst✝² : PreservesFiniteColimits ε
+  inst✝¹ : HasExt 𝒜
+  inst✝ : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F 0)
+  hemb : ∀ (F : 𝒜), P F → ∃ G i, Mono i ∧ P G ∧ ∀ (n : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A G n)
+  n : ℕ
+  ih : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F n)
+  F : 𝒜
+  hF✝ : P F
+  key :
+    ∀ (F : 𝒜),
+      P F →
+        ∃ S, ∃ (_ : S.ShortExact), S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hQ : P S.X₃
+  hGb : ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  ⊢ ((Ext.mk₀ (S.map ε).g).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₂ n) =
+      (ε.mapExtAddHom A S.X₃ n).comp ((Ext.mk₀ S.g).postcomp A ⋯)
+Remaining goals after safe rules:
+  𝒜 : Type u
+  inst : Category.{v, u} 𝒜
+  inst_1 : Abelian 𝒜
+  ℬ : Type u'
+  inst_2 : Category.{v', u'} ℬ
+  inst_3 : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst_4 : ε.Additive
+  inst_5 : PreservesFiniteLimits ε
+  inst_6 : PreservesFiniteColimits ε
+  inst_7 : HasExt 𝒜
+  inst_8 : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  n : ℕ
+  F : 𝒜
+  S : ShortComplex 𝒜
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hemb : ∀ (F : 𝒜), P F → ∃ G, (∃ x, Mono x) ∧ P G ∧ ∀ (n : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ih : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hF_1 : P F
+  key :
+    ∀ (F : 𝒜),
+      P F → ∃ S, S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ S.ShortExact ∧ ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hGb : ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ⊢ ((Ext.mk₀ (ε.map S.g)).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₂ n) =
+      (ε.mapExtAddHom A S.X₃ n).comp ((Ext.mk₀ S.g).postcomp A ⋯)
+intake/raw/axiommath_weil/Weil/CategoryTheory/Abelian/EffaceableComparison.lean:125:27: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  𝒜 : Type u
+  inst✝⁸ : Category.{v, u} 𝒜
+  inst✝⁷ : Abelian 𝒜
+  ℬ : Type u'
+  inst✝⁶ : Category.{v', u'} ℬ
+  inst✝⁵ : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst✝⁴ : ε.Additive
+  inst✝³ : PreservesFiniteLimits ε
+  inst✝² : PreservesFiniteColimits ε
+  inst✝¹ : HasExt 𝒜
+  inst✝ : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F 0)
+  hemb : ∀ (F : 𝒜), P F → ∃ G i, Mono i ∧ P G ∧ ∀ (n : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A G n)
+  n : ℕ
+  ih : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F n)
+  F : 𝒜
+  hF✝ : P F
+  key :
+    ∀ (F : 𝒜),
+      P F →
+        ∃ S, ∃ (_ : S.ShortExact), S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hQ : P S.X₃
+  hGb : ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  ⊢ (⋯.extClass.postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₃ n) =
+      (ε.mapExtAddHom A S.X₁ (n + 1)).comp (hS.extClass.postcomp A ⋯)
+Remaining goals after safe rules:
+  𝒜 : Type u
+  inst : Category.{v, u} 𝒜
+  inst_1 : Abelian 𝒜
+  ℬ : Type u'
+  inst_2 : Category.{v', u'} ℬ
+  inst_3 : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst_4 : ε.Additive
+  inst_5 : PreservesFiniteLimits ε
+  inst_6 : PreservesFiniteColimits ε
+  inst_7 : HasExt 𝒜
+  inst_8 : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  n : ℕ
+  F : 𝒜
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hemb : ∀ (F : 𝒜), P F → ∃ G, (∃ x, Mono x) ∧ P G ∧ ∀ (n : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ih : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hF_1 : P F
+  key :
+    ∀ (F : 𝒜),
+      P F → ∃ S, S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ S.ShortExact ∧ ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  hF : P S.X₁
+  hG : P S.X₂
+  hGb : ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ⊢ (⋯.extClass.postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₃ n) =
+      (ε.mapExtAddHom A S.X₁ (n + 1)).comp (hS.extClass.postcomp A ⋯)
+intake/raw/axiommath_weil/Weil/CategoryTheory/Abelian/EffaceableComparison.lean:125:42: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  𝒜 : Type u
+  inst✝⁸ : Category.{v, u} 𝒜
+  inst✝⁷ : Abelian 𝒜
+  ℬ : Type u'
+  inst✝⁶ : Category.{v', u'} ℬ
+  inst✝⁵ : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst✝⁴ : ε.Additive
+  inst✝³ : PreservesFiniteLimits ε
+  inst✝² : PreservesFiniteColimits ε
+  inst✝¹ : HasExt 𝒜
+  inst✝ : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F 0)
+  hemb : ∀ (F : 𝒜), P F → ∃ G i, Mono i ∧ P G ∧ ∀ (n : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A G n)
+  n : ℕ
+  ih : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F n)
+  F : 𝒜
+  hF✝ : P F
+  key :
+    ∀ (F : 𝒜),
+      P F →
+        ∃ S, ∃ (_ : S.ShortExact), S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hQ : P S.X₃
+  hGb : ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  ⊢ ((Ext.mk₀ (S.map ε).f).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₁ (n + 1)) =
+      (ε.mapExtAddHom A S.X₂ (n + 1)).comp ((Ext.mk₀ S.f).postcomp A ⋯)
+Remaining goals after safe rules:
+  𝒜 : Type u
+  inst : Category.{v, u} 𝒜
+  inst_1 : Abelian 𝒜
+  ℬ : Type u'
+  inst_2 : Category.{v', u'} ℬ
+  inst_3 : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst_4 : ε.Additive
+  inst_5 : PreservesFiniteLimits ε
+  inst_6 : PreservesFiniteColimits ε
+  inst_7 : HasExt 𝒜
+  inst_8 : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  n : ℕ
+  F : 𝒜
+  S : ShortComplex 𝒜
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hemb : ∀ (F : 𝒜), P F → ∃ G, (∃ x, Mono x) ∧ P G ∧ ∀ (n : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ih : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hF_1 : P F
+  key :
+    ∀ (F : 𝒜),
+      P F → ∃ S, S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ S.ShortExact ∧ ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hGb : ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ⊢ ((Ext.mk₀ (ε.map S.f)).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₁ (n + 1)) =
+      (ε.mapExtAddHom A S.X₂ (n + 1)).comp ((Ext.mk₀ S.f).postcomp A ⋯)
+intake/raw/axiommath_weil/Weil/CategoryTheory/Abelian/EffaceableComparison.lean:143:10: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  𝒜 : Type u
+  inst✝⁸ : Category.{v, u} 𝒜
+  inst✝⁷ : Abelian 𝒜
+  ℬ : Type u'
+  inst✝⁶ : Category.{v', u'} ℬ
+  inst✝⁵ : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst✝⁴ : ε.Additive
+  inst✝³ : PreservesFiniteLimits ε
+  inst✝² : PreservesFiniteColimits ε
+  inst✝¹ : HasExt 𝒜
+  inst✝ : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F 0)
+  hemb : ∀ (F : 𝒜), P F → ∃ G i, Mono i ∧ P G ∧ ∀ (n : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A G n)
+  n : ℕ
+  ih : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F n)
+  key :
+    ∀ (F : 𝒜),
+      P F →
+        ∃ S, ∃ (_ : S.ShortExact), S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  hinj : ∀ (F : 𝒜), P F → Function.Injective ⇑(ε.mapExtAddHom A F (n + 1))
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hQ : P S.X₃
+  hGb : ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  ⊢ (⋯.extClass.postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₃ n) =
+      (ε.mapExtAddHom A S.X₁ (n + 1)).comp (hS.extClass.postcomp A ⋯)
+Remaining goals after safe rules:
+  𝒜 : Type u
+  inst : Category.{v, u} 𝒜
+  inst_1 : Abelian 𝒜
+  ℬ : Type u'
+  inst_2 : Category.{v', u'} ℬ
+  inst_3 : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst_4 : ε.Additive
+  inst_5 : PreservesFiniteLimits ε
+  inst_6 : PreservesFiniteColimits ε
+  inst_7 : HasExt 𝒜
+  inst_8 : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  n : ℕ
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hemb : ∀ (F : 𝒜), P F → ∃ G, (∃ x, Mono x) ∧ P G ∧ ∀ (n : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ih : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  key :
+    ∀ (F : 𝒜),
+      P F → ∃ S, S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ S.ShortExact ∧ ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  hinj : ∀ (F : 𝒜), P F → Function.Injective (Ext.mapExactFunctor ε)
+  hF : P S.X₁
+  hG : P S.X₂
+  hGb : ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ⊢ (⋯.extClass.postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₃ n) =
+      (ε.mapExtAddHom A S.X₁ (n + 1)).comp (hS.extClass.postcomp A ⋯)
+intake/raw/axiommath_weil/Weil/CategoryTheory/Abelian/EffaceableComparison.lean:143:25: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  𝒜 : Type u
+  inst✝⁸ : Category.{v, u} 𝒜
+  inst✝⁷ : Abelian 𝒜
+  ℬ : Type u'
+  inst✝⁶ : Category.{v', u'} ℬ
+  inst✝⁵ : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst✝⁴ : ε.Additive
+  inst✝³ : PreservesFiniteLimits ε
+  inst✝² : PreservesFiniteColimits ε
+  inst✝¹ : HasExt 𝒜
+  inst✝ : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F 0)
+  hemb : ∀ (F : 𝒜), P F → ∃ G i, Mono i ∧ P G ∧ ∀ (n : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A G n)
+  n : ℕ
+  ih : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F n)
+  key :
+    ∀ (F : 𝒜),
+      P F →
+        ∃ S, ∃ (_ : S.ShortExact), S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  hinj : ∀ (F : 𝒜), P F → Function.Injective ⇑(ε.mapExtAddHom A F (n + 1))
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hQ : P S.X₃
+  hGb : ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  ⊢ ((Ext.mk₀ (S.map ε).f).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₁ (n + 1)) =
+      (ε.mapExtAddHom A S.X₂ (n + 1)).comp ((Ext.mk₀ S.f).postcomp A ⋯)
+Remaining goals after safe rules:
+  𝒜 : Type u
+  inst : Category.{v, u} 𝒜
+  inst_1 : Abelian 𝒜
+  ℬ : Type u'
+  inst_2 : Category.{v', u'} ℬ
+  inst_3 : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst_4 : ε.Additive
+  inst_5 : PreservesFiniteLimits ε
+  inst_6 : PreservesFiniteColimits ε
+  inst_7 : HasExt 𝒜
+  inst_8 : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  n : ℕ
+  S : ShortComplex 𝒜
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hemb : ∀ (F : 𝒜), P F → ∃ G, (∃ x, Mono x) ∧ P G ∧ ∀ (n : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ih : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  key :
+    ∀ (F : 𝒜),
+      P F → ∃ S, S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ S.ShortExact ∧ ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  hinj : ∀ (F : 𝒜), P F → Function.Injective (Ext.mapExactFunctor ε)
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hGb : ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ⊢ ((Ext.mk₀ (ε.map S.f)).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₁ (n + 1)) =
+      (ε.mapExtAddHom A S.X₂ (n + 1)).comp ((Ext.mk₀ S.f).postcomp A ⋯)
+intake/raw/axiommath_weil/Weil/CategoryTheory/Abelian/EffaceableComparison.lean:143:40: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+Initial goal:
+  𝒜 : Type u
+  inst✝⁸ : Category.{v, u} 𝒜
+  inst✝⁷ : Abelian 𝒜
+  ℬ : Type u'
+  inst✝⁶ : Category.{v', u'} ℬ
+  inst✝⁵ : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst✝⁴ : ε.Additive
+  inst✝³ : PreservesFiniteLimits ε
+  inst✝² : PreservesFiniteColimits ε
+  inst✝¹ : HasExt 𝒜
+  inst✝ : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F 0)
+  hemb : ∀ (F : 𝒜), P F → ∃ G i, Mono i ∧ P G ∧ ∀ (n : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A G n)
+  n : ℕ
+  ih : ∀ (F : 𝒜), P F → Function.Bijective ⇑(ε.mapExtAddHom A F n)
+  key :
+    ∀ (F : 𝒜),
+      P F →
+        ∃ S, ∃ (_ : S.ShortExact), S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  hinj : ∀ (F : 𝒜), P F → Function.Injective ⇑(ε.mapExtAddHom A F (n + 1))
+  S : ShortComplex 𝒜
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hQ : P S.X₃
+  hGb : ∀ (m : ℕ), Function.Bijective ⇑(ε.mapExtAddHom A S.X₂ m)
+  ⊢ ((Ext.mk₀ (S.map ε).g).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₂ (n + 1)) =
+      (ε.mapExtAddHom A S.X₃ (n + 1)).comp ((Ext.mk₀ S.g).postcomp A ⋯)
+Remaining goals after safe rules:
+  𝒜 : Type u
+  inst : Category.{v, u} 𝒜
+  inst_1 : Abelian 𝒜
+  ℬ : Type u'
+  inst_2 : Category.{v', u'} ℬ
+  inst_3 : Abelian ℬ
+  ε : 𝒜 ⥤ ℬ
+  inst_4 : ε.Additive
+  inst_5 : PreservesFiniteLimits ε
+  inst_6 : PreservesFiniteColimits ε
+  inst_7 : HasExt 𝒜
+  inst_8 : HasExt ℬ
+  A : 𝒜
+  P : ObjectProperty 𝒜
+  hP : ∀ (S : ShortComplex 𝒜), S.ShortExact → P S.X₁ → P S.X₂ → P S.X₃
+  n : ℕ
+  S : ShortComplex 𝒜
+  h₀ : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  hemb : ∀ (F : 𝒜), P F → ∃ G, (∃ x, Mono x) ∧ P G ∧ ∀ (n : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ih : ∀ (F : 𝒜), P F → Function.Bijective (Ext.mapExactFunctor ε)
+  key :
+    ∀ (F : 𝒜),
+      P F → ∃ S, S.X₁ = F ∧ P S.X₂ ∧ P S.X₃ ∧ S.ShortExact ∧ ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  hinj : ∀ (F : 𝒜), P F → Function.Injective (Ext.mapExactFunctor ε)
+  hS : S.ShortExact
+  hF : P S.X₁
+  hG : P S.X₂
+  hGb : ∀ (m : ℕ), Function.Bijective (Ext.mapExactFunctor ε)
+  ⊢ ((Ext.mk₀ (ε.map S.g)).postcomp (ε.obj A) ⋯).comp (ε.mapExtAddHom A S.X₂ (n + 1)) =
+      (ε.mapExtAddHom A S.X₃ (n + 1)).comp ((Ext.mk₀ S.g).postcomp A ⋯)

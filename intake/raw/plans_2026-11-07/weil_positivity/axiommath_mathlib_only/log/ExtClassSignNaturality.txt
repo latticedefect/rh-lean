@@ -1,0 +1,319 @@
+intake/raw/axiommath_weil/Weil/Algebra/Homology/DerivedCategory/Ext/ExtClassSignNaturality.lean:294:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Ext.comp ?m.652 ?m.653 ⋯).comp ?m.654 ⋯
+in the target expression
+  ((Ext.mapExactFunctor F₃ b').comp ⋯.extClass ⋯).comp ⋯.extClass ⋯ =
+    (-1) ^ (q + 1) • ⋯.extClass.comp ((Ext.mapExactFunctor F₁ b').comp ⋯.extClass ⋯) ⋯
+
+case succ
+C : Type u
+inst✝¹⁵ : Category.{v, u} C
+inst✝¹⁴ : Abelian C
+D : Type u'
+inst✝¹³ : Category.{v', u'} D
+inst✝¹² : Abelian D
+inst✝¹¹ : HasExt C
+inst✝¹⁰ : HasExt D
+F₁ F₂ F₃ : C ⥤ D
+inst✝⁹ : F₁.Additive
+inst✝⁸ : F₂.Additive
+inst✝⁷ : F₃.Additive
+inst✝⁶ : PreservesFiniteLimits F₁
+inst✝⁵ : PreservesFiniteLimits F₂
+inst✝⁴ : PreservesFiniteLimits F₃
+inst✝³ : PreservesFiniteColimits F₁
+inst✝² : PreservesFiniteColimits F₂
+inst✝¹ : PreservesFiniteColimits F₃
+α : F₁ ⟶ F₂
+β : F₂ ⟶ F₃
+hw : ∀ (X : C), α.app X ≫ β.app X = 0
+hS : ∀ (X : C), { X₁ := F₁.obj X, X₂ := F₂.obj X, X₃ := F₃.obj X, f := α.app X, g := β.app X, zero := ⋯ }.ShortExact
+inst✝ : EnoughInjectives C
+q : ℕ
+ih :
+  ∀ {X Y : C} (b : Ext X Y q),
+    (Ext.mapExactFunctor F₃ b).comp ⋯.extClass ⋯ = (-1) ^ q • ⋯.extClass.comp (Ext.mapExactFunctor F₁ b) ⋯
+X Y : C
+T : ShortComplex C :=
+  { X₁ := Y, X₂ := Injective.under Y, X₃ := cokernel (Injective.ι Y), f := Injective.ι Y,
+    g := cokernel.π (Injective.ι Y), zero := ⋯ }
+hT : T.ShortExact
+b' : Ext X T.X₃ q
+hb : (b'.comp hT.extClass ⋯).comp (Ext.mk₀ T.f) ⋯ = 0
+L : ⋯.extClass.comp ⋯.extClass ⋯ = -⋯.extClass.comp ⋯.extClass ⋯
+⊢ ((Ext.mapExactFunctor F₃ b').comp ⋯.extClass ⋯).comp ⋯.extClass ⋯ =
+    (-1) ^ (q + 1) • ⋯.extClass.comp ((Ext.mapExactFunctor F₁ b').comp ⋯.extClass ⋯) ⋯
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⋯.extClass
+  has type
+    @Ext D inst✝¹³ inst✝¹² inst✝¹⁰ (T.map F₃).X₃ (T.map F₃).X₁ 1
+  but is expected to have type
+    @Ext D inst✝¹³ inst✝¹² inst✝¹⁰ (F₃.obj T.X₃) (F₃.obj Y) 1
+  in the application
+    @Ext.comp D inst✝¹³ inst✝¹² inst✝¹⁰ (F₃.obj X) (F₃.obj T.X₃) (F₃.obj Y) q 1 (Ext.mapExactFunctor F₃ b') ⋯.extClass
+intake/raw/axiommath_weil/Weil/Algebra/Homology/DerivedCategory/Ext/ExtClassSignNaturality.lean:294:53: error: `grind` failed
+case grind
+C : Type u
+inst : Category.{v, u} C
+inst_1 : Abelian C
+D : Type u'
+inst_2 : Category.{v', u'} D
+inst_3 : Abelian D
+inst_4 : HasExt C
+inst_5 : HasExt D
+F₁ F₂ F₃ : C ⥤ D
+inst_6 : F₁.Additive
+inst_7 : F₂.Additive
+inst_8 : F₃.Additive
+inst_9 : PreservesFiniteLimits F₁
+inst_10 : PreservesFiniteLimits F₂
+inst_11 : PreservesFiniteLimits F₃
+inst_12 : PreservesFiniteColimits F₁
+inst_13 : PreservesFiniteColimits F₂
+inst_14 : PreservesFiniteColimits F₃
+α : F₁ ⟶ F₂
+β : F₂ ⟶ F₃
+hw : ∀ (X : C), α.app X ≫ β.app X = 0
+hS : ∀ (X : C), { X₁ := F₁.obj X, X₂ := F₂.obj X, X₃ := F₃.obj X, f := α.app X, g := β.app X, zero := ⋯ }.ShortExact
+inst_15 : EnoughInjectives C
+q : ℕ
+ih :
+  ∀ {X Y : C} (b : Ext X Y q),
+    (Ext.mapExactFunctor F₃ b).comp ⋯.extClass ⋯ = (-1) ^ q • ⋯.extClass.comp (Ext.mapExactFunctor F₁ b) ⋯
+X Y : C
+T : ShortComplex C :=
+  { X₁ := Y, X₂ := Injective.under Y, X₃ := cokernel (Injective.ι Y), f := Injective.ι Y,
+    g := cokernel.π (Injective.ι Y), zero := ⋯ }
+hT : T.ShortExact
+b' : Ext X T.X₃ q
+hb : (b'.comp hT.extClass ⋯).comp (Ext.mk₀ T.f) ⋯ = 0
+L : ⋯.extClass.comp ⋯.extClass ⋯ = -⋯.extClass.comp ⋯.extClass ⋯
+h : ¬?m.646 + 2 = ?m.651
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (X Y : C) (a b : ℤ),
+          Localization.HasSmallLocalizedHom (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
+            ((shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) a).obj
+              (((CochainComplex.singleFunctors C).functor 0).obj X))
+            ((shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) b).obj
+              (((CochainComplex.singleFunctors C).functor 0).obj Y))
+    [prop] ∀ (X Y : D) (a b : ℤ),
+          Localization.HasSmallLocalizedHom (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
+            ((shiftFunctor (HomologicalComplex D (ComplexShape.up ℤ)) a).obj
+              (((CochainComplex.singleFunctors D).functor 0).obj X))
+            ((shiftFunctor (HomologicalComplex D (ComplexShape.up ℤ)) b).obj
+              (((CochainComplex.singleFunctors D).functor 0).obj Y))
+    [prop] F₁.Additive
+    [prop] F₂.Additive
+    [prop] F₃.Additive
+    [prop] PreservesFiniteLimits F₁
+    [prop] PreservesFiniteLimits F₂
+    [prop] PreservesFiniteLimits F₃
+    [prop] PreservesFiniteColimits F₁
+    [prop] PreservesFiniteColimits F₂
+    [prop] PreservesFiniteColimits F₃
+    [prop] ∀ (X : C), α.app X ≫ β.app X = 0
+    [prop] ∀ (X : C),
+          { X₁ := F₁.obj X, X₂ := F₂.obj X, X₃ := F₃.obj X, f := α.app X, g := β.app X, zero := ⋯ }.ShortExact
+    [prop] EnoughInjectives C
+    [prop] ∀ {X Y : C} (b : Ext X Y q),
+          (Ext.mapExactFunctor F₃ b).comp ⋯.extClass ⋯ = (-1) ^ q • ⋯.extClass.comp (Ext.mapExactFunctor F₁ b) ⋯
+    [prop] { X₁ := Y, X₂ := Injective.under Y, X₃ := colimit (parallelPair (Injective.ι Y) 0), f := Injective.ι Y,
+            g := colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one, zero := ⋯ }.ShortExact
+    [prop] (b'.comp ⋯.extClass ⋯).comp (Ext.mk₀ (Injective.ι Y)) ⋯ = 0
+    [prop] ⋯.extClass.comp ⋯.extClass ⋯ = -⋯.extClass.comp ⋯.extClass ⋯
+    [prop] ¬?m.646 + 2 = ?m.651
+  [eqc] True propositions
+    [prop] EnoughInjectives C
+    [prop] HasZeroObject C
+    [prop] HasZeroObject D
+    [prop] IsRightCancelAdd ℤ
+    [prop] CategoryWithHomology C
+    [prop] CategoryWithHomology D
+    [prop] 2 = 2
+    [prop] q + 1 = q + 1
+    [prop] Injective.ι Y ≫ colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one = 0
+    [prop] Injective.ι Y ≫ colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one = 0
+    [prop] α.app Y ≫ β.app Y = 0
+    [prop] α.app (colimit (parallelPair (Injective.ι Y) 0)) ≫ β.app (colimit (parallelPair (Injective.ι Y) 0)) = 0
+    [prop] T.ShortExact
+    [prop] { X₁ := Y, X₂ := Injective.under Y, X₃ := colimit (parallelPair (Injective.ι Y) 0), f := Injective.ι Y,
+            g := colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one, zero := ⋯ }.ShortExact
+    [prop] ({ X₁ := Y, X₂ := Injective.under Y, X₃ := colimit (parallelPair (Injective.ι Y) 0), f := Injective.ι Y,
+                g := colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one, zero := ⋯ }.map
+            F₁).ShortExact
+    [prop] ({ X₁ := Y, X₂ := Injective.under Y, X₃ := colimit (parallelPair (Injective.ι Y) 0), f := Injective.ι Y,
+                g := colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one, zero := ⋯ }.map
+            F₃).ShortExact
+    [prop] { X₁ := F₁.obj Y, X₂ := F₂.obj Y, X₃ := F₃.obj Y, f := α.app Y, g := β.app Y, zero := ⋯ }.ShortExact
+    [prop] { X₁ := F₁.obj (colimit (parallelPair (Injective.ι Y) 0)),
+            X₂ := F₂.obj (colimit (parallelPair (Injective.ι Y) 0)),
+            X₃ := F₃.obj (colimit (parallelPair (Injective.ι Y) 0)),
+            f := α.app (colimit (parallelPair (Injective.ι Y) 0)),
+            g := β.app (colimit (parallelPair (Injective.ι Y) 0)), zero := ⋯ }.ShortExact
+    [prop] HasColimit (parallelPair (Injective.ι Y) 0)
+    [prop] PreservesFiniteColimits F₁
+    [prop] PreservesFiniteColimits F₂
+    [prop] PreservesFiniteColimits F₃
+    [prop] PreservesFiniteLimits F₁
+    [prop] PreservesFiniteLimits F₂
+    [prop] PreservesFiniteLimits F₃
+    [prop] F₁.Additive
+    [prop] F₂.Additive
+    [prop] F₃.Additive
+    [prop] F₁.PreservesZeroMorphisms
+    [prop] F₃.PreservesZeroMorphisms
+    [prop] ∀ (X : C), α.app X ≫ β.app X = 0
+    [prop] ∀ (X : C),
+          { X₁ := F₁.obj X, X₂ := F₂.obj X, X₃ := F₃.obj X, f := α.app X, g := β.app X, zero := ⋯ }.ShortExact
+    [prop] ∀ (X Y : C) (a b : ℤ),
+          Localization.HasSmallLocalizedHom (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
+            ((shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) a).obj
+              (((CochainComplex.singleFunctors C).functor 0).obj X))
+            ((shiftFunctor (HomologicalComplex C (ComplexShape.up ℤ)) b).obj
+              (((CochainComplex.singleFunctors C).functor 0).obj Y))
+    [prop] ∀ {X Y : C} (b : Ext X Y q),
+          (Ext.mapExactFunctor F₃ b).comp ⋯.extClass ⋯ = (-1) ^ q • ⋯.extClass.comp (Ext.mapExactFunctor F₁ b) ⋯
+    [prop] ∀ (X Y : D) (a b : ℤ),
+          Localization.HasSmallLocalizedHom (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
+            ((shiftFunctor (HomologicalComplex D (ComplexShape.up ℤ)) a).obj
+              (((CochainComplex.singleFunctors D).functor 0).obj X))
+            ((shiftFunctor (HomologicalComplex D (ComplexShape.up ℤ)) b).obj
+              (((CochainComplex.singleFunctors D).functor 0).obj Y))
+  [eqc] False propositions
+    [prop] ?m.646 + 2 = ?m.651
+  [eqc] Equivalence classes
+    [eqc] {-⋯.extClass.comp ⋯.extClass ⋯, ⋯.extClass.comp ⋯.extClass ⋯}
+    [eqc] {0,
+        Injective.ι Y ≫ colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one,
+        Injective.ι Y ≫ colimit.ι (parallelPair (Injective.ι Y) 0) WalkingParallelPair.one}
+    [eqc] {0, α.app Y ≫ β.app Y}
+    [eqc] {0, α.app (colimit (parallelPair (Injective.ι Y) 0)) ≫ β.app (colimit (parallelPair (Injective.ι Y) 0))}
+    [eqc] {0, (b'.comp ⋯.extClass ⋯).comp (Ext.mk₀ (Injective.ι Y)) ⋯}
+    [eqc] {HAdd.hAdd, fun x1 x2 => x1 + x2}
+  [ematch] E-matching patterns
+    [thm] inst_4: [@Localization.HasSmallLocalizedHom `[HomologicalComplex C
+           (ComplexShape.up
+             ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex.quasiIso C
+           (ComplexShape.up
+             ℤ)] (@Functor.obj `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             C] #1) (@Functor.obj `[C] `[inst] `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors C).functor
+             0] #3)) (@Functor.obj `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             C] #0) (@Functor.obj `[C] `[inst] `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors C).functor 0] #2))]
+    [thm] inst_4: [@Localization.HasSmallLocalizedHom `[HomologicalComplex C
+           (ComplexShape.up
+             ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex.quasiIso C
+           (ComplexShape.up
+             ℤ)] (@Functor.obj `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             C] #1) (@Functor.obj `[C] `[inst] `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors C).functor
+             0] #3)) (@Functor.obj `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex C
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             C] #0) (@Functor.obj `[C] `[inst] `[HomologicalComplex C
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors C).functor 0] #2))]
+    [thm] inst_5: [@Localization.HasSmallLocalizedHom `[HomologicalComplex D
+           (ComplexShape.up
+             ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex.quasiIso D
+           (ComplexShape.up
+             ℤ)] (@Functor.obj `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             D] #1) (@Functor.obj `[D] `[inst_2] `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors D).functor
+             0] #3)) (@Functor.obj `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             D] #0) (@Functor.obj `[D] `[inst_2] `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors D).functor 0] #2))]
+    [thm] inst_5: [@Localization.HasSmallLocalizedHom `[HomologicalComplex D
+           (ComplexShape.up
+             ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex.quasiIso D
+           (ComplexShape.up
+             ℤ)] (@Functor.obj `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             D] #1) (@Functor.obj `[D] `[inst_2] `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors D).functor
+             0] #3)) (@Functor.obj `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] `[HomologicalComplex D
+            (ComplexShape.up
+              ℤ)] `[HomologicalComplex.instCategory] (shiftFunctor `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[ℤ] `[HomologicalComplex.instCategory] `[Int.instAddMonoid] `[CochainComplex.instHasShiftInt
+             D] #0) (@Functor.obj `[D] `[inst_2] `[HomologicalComplex D
+             (ComplexShape.up
+               ℤ)] `[HomologicalComplex.instCategory] `[(CochainComplex.singleFunctors D).functor 0] #2))]
+    [thm] hw: [@CategoryStruct.comp `[D] `[inst_2.toCategoryStruct] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #0) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #0) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #0) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #0) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #0)]
+    [thm] hw: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #0]
+    [thm] hw: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #0]
+    [thm] hw: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #0]
+    [thm] hw: [@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #0]
+    [thm] hw: [@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #0]
+    [thm] hS: [@ShortComplex.ShortExact `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #0) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #0) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #0) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #0) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #0) _)]
+    [thm] hS: [@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #0) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #0) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #0) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #0) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #0) _]
+    [thm] hS: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #0]
+    [thm] hS: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #0]
+    [thm] hS: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #0]
+    [thm] hS: [@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #0]
+    [thm] hS: [@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #0]
+    [thm] ih: [@Ext.comp `[D] `[inst_2] `[inst_3] _ (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #1) (@ShortComplex.X₁ `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #1) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #1) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #1) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #1) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #1) _)) `[q] `[1] (@Ext.mapExactFunctor `[C] `[inst] `[inst_1] `[D] `[inst_2] `[inst_3] `[F₃] _ _ _ _ _ #2 #1 `[q] #0) (@ShortComplex.ShortExact.extClass `[D] `[inst_2] `[inst_3] _ (@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #1) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #1) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #1) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #1) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #1) _) _) `[q +
+           1] _]
+    [thm] ih: [@Ext.mapExactFunctor `[C] `[inst] `[inst_1] `[D] `[inst_2] `[inst_3] `[F₃] _ _ _ _ _ #2 #1 `[q] #0]
+    [thm] ih: [@Ext.comp `[D] `[inst_2] `[inst_3] _ (@ShortComplex.X₃ `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #2) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #2) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #2) _)) (@ShortComplex.X₁ `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #2) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #2) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #2) _)) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #1) `[1] `[q] (@ShortComplex.ShortExact.extClass `[D] `[inst_2] `[inst_3] _ (@ShortComplex.mk `[D] `[inst_2] `[Preadditive.preadditiveHasZeroMorphisms] (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₁] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₂] #2) (@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #2) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₁] `[F₂] `[α] #2) (@NatTrans.app `[C] `[inst] `[D] `[inst_2] `[F₂] `[F₃] `[β] #2) _) _) (@Ext.mapExactFunctor `[C] `[inst] `[inst_1] `[D] `[inst_2] `[inst_3] `[F₁] _ _ _ _ _ #2 #1 `[q] #0) `[q +
+           1] _]
+    [thm] ih: [@Ext.mapExactFunctor `[C] `[inst] `[inst_1] `[D] `[inst_2] `[inst_3] `[F₁] _ _ _ _ _ #2 #1 `[q] #0]
+    [thm] ih: [@Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #2,
+         @Functor.obj `[C] `[inst] `[D] `[inst_2] `[F₃] #1,
+         @Ext.mapExactFunctor `[C] `[inst] `[inst_1] `[D] `[inst_2] `[inst_3] `[F₃] _ _ _ _ _ #2 #1 `[q] #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] q := 0
+    [assign] ?m.646 := 0
+    [assign] ?m.651 := 3
