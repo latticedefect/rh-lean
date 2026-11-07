@@ -58,6 +58,18 @@ What exists level by level instead: the FillM8 `LevelBundle` certificates (about
 `eichlerCorrespondence_of_ramanujan`, `test_hodge_of_ramanujan` into the sealed `pencil_hodge_of_eichler`). So the whole of the Brandt side is one CITED
 input, the point count, plus the CITED scheme `X₀(q)` over `𝔽_ℓ` (smooth, proper, geometrically irreducible) for `hW`.
 
+## The point count, chased (2026-11-07)
+
+AxiomMath's `weil_conjectures` already contains the trace formula (its point-count clause, `#X(E) = ∑ (−1)^i ∑_{A i} α^m`),
+so the CITED `hLef` of `RamanujanFromPointCount.lean` says exactly: `A 1` (Frobenius on `H¹` of `X₀(q) mod ℓ`) is the
+multiset of Satake pairs `{α_λ, β_λ}` of the cusp spectrum of `B_ℓ(q)`, with multiplicity. That is Eichler–Shimura on
+`H¹` (FLT has it on `Pic⁰`: `eichlerShimura_special_fibre_pic0_level_of_isCurveOver`; `Pic⁰[n] ↔ H¹(μ_n)` is AxiomMath's
+Kummer sequence) plus the identification of the Brandt cusp spectrum with the `T_ℓ` spectrum on `J₀(q)` (Eichler,
+Jacquet–Langlands at weight 2). FLT has no trace formula, no Lefschetz count and no count of Frobenius-fixed places of a
+modular curve (searched 2026-11-07). So every route to the point count ends at the same input as `φ`: the Brandt cusp
+spectrum equals the `T_ℓ` spectrum on `J₀(q)`. A consistency check needing no new theory: `dim` of the Brandt cusp module
+`= H(q) − 1 = g(X₀(q))`, and `card (A 1) = 2g`.
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
