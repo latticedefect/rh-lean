@@ -90,6 +90,19 @@ correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J
   (FLT sealed `AlgebraicCurve.Place.sum_ramificationIndex_mul_inertiaDeg`); `[roof : β base] = ℓ + 1` and `e_β(W)` = the number
   of `D` with that place: OPEN.
 
+### (G1) started (2026-11-07): the definitions
+
+* The roof `charLDegeneracyRoof K N ℓ = K(j, j_N, j_ℓ, j_{Nℓ})` (as `LaurentSeries K`), the function field of `X₀(Nℓ)`
+  (`Def_ModularCurve_CharLDegeneracyHecke.lean:216`).
+* `heckeAlphaC` is the inclusion of `modularFunctionFieldC K N = K(j, j_N)`: the forgetful map `(E, C, D) ↦ (E, C)`.
+* `heckeBetaC` is `qExpand ℓ`, `f(τ) ↦ f(ℓτ)`: the quotient map `(E, C, D) ↦ (E/D, φ C)`.
+* Column `x` of `ssHeckeMatrixC` sums over the `β`-fibre of `x`; through the dual isogeny its places are the order-`ℓ`
+  `D ⊂ E_x` with quotient `y`, matching the orientation of `GeomFibreCount`.
+* `moduliPlace κ N E C : Place K (modularFunctionFieldFullC K N)` (`Def_ModularCurve_ModuliPlace.lean:333`), on a
+  level-dependent full field. (G1) as a statement: the `α`-restriction of the roof place of `(E, C ⊕ D)` (the comap of
+  `moduliPlace κ (N ℓ) E (C ⊕ D)` to the roof) is the comap of `moduliPlace κ N E C` to level `N`. Needs, first: the roof
+  inside `modularFunctionFieldFullC K (N ℓ)`, and the two full fields compared (`FullC K N` vs `FullC K (N ℓ)`).
+
 ## Where it sits on the routes
 
 The chain supplies part (A) of the tower route (`dag/plans/2026-11-06_tower_route.md`): the per-level Hodge input of
