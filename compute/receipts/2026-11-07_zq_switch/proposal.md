@@ -58,3 +58,60 @@ in the semilocal double and would be written as Lean statements (not proofs) for
 
 Cap 90 min wall clock. Verdict in `RESULTS.md` (first line `VERDICT: ...`); `LIVE_PROOF.md` section 8 the same day if NEG or
 MIXED; hints register H98 gains a status line; `scripts/receipts-index.py` regenerates `compute/INDEX.md`.
+
+## Amendment 1 (2026-11-07, before any computation; the arms above are unchanged)
+Tom: "anything pentagonal in it", "we have 23,4 in our thesis you should look at both", "yeah or phi scaling/splitting",
+"Yes, write both", "what about the sqr 3". Four arms are added. Each uses the same window spans, cutoff, basis and trust gates as above. Nothing is run
+until Tom says go.
+
+**Sector split (used by arms B and C).** On the even functions the windows act on, the Fourier transform is an involution
+(`intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean`, `isSonin_pm_split`), and even windows commute with it
+(`ThetaFourier.lean`, `fourier_theta`, `fourier_theta_of_eigen`). In the `cand_connes` model `C = P F_S^{-1} P` is real
+symmetric, and the sign of each eigenvalue `mu_n` is the Fourier sign of its prolate state. So `sigma_S = sigma_S^+ + sigma_S^-`,
+with the prolate sum restricted to `mu_n > 0` and `mu_n < 0` (the Theta_S' and `-2 log Lambda` terms are split by the
+same projection), and `G_cand = G^+ + G^-`, `Delta_p = Delta_p^+ + Delta_p^-`. Check before any scored number: `G^+ + G^- = G_cand`
+to 1e-10 relative, and `G^+, G^- >= -1e-8`.
+
+### Arm A: the octahedral rung, K = Q(sqrt 2) (the paper's own field; the (2,3,4) kernels `ellipticKernel_four`,
+`nhKernel_two_four_sub_two_three_closed` carry sqrt 2)
+zeta_K = zeta * L(chi_8), chi_8 the even character of conductor 8. Replace the semilocal factor of each finite p in S by zeta_K's:
+`L_p(z) L_p(z, chi_8)`, so `Theta_{S,K}' = Theta_S' + Theta_{S,chi_8}'` (archimedean factor of L(chi_8) is Gamma_R(z), plus the
+conductor term `log 8`). Split p = 7, 17, 23 (chi_8(p) = 1), inert p = 3, 5, 11 (chi_8(p) = -1), ramified p = 2.
+Quantity: `Delta_p^{chi}` = the change of the chi_8 half when p is added (S built from the listed primes, at most three at once).
+* **Locality across the split:** at a split p the chi_8 half's local factor is zeta's; at an inert p it is zeta's with
+  `p^{-z}` replaced by `-p^{-z}`. POS if `Delta_p^{chi}` equals the plain-zeta `Delta_p` (split) or its sign-flipped counterpart
+  (inert, computed with the factor `(1 + p^{-z})^{-1}`) to `eps_loc < 1e-2`, for every trusted pair. NEG if `> 0.2` for one.
+  MIXED otherwise.
+* Reported: the inertia of the K-bracket `B_K(S)` against S.
+
+### Arm B: the icosahedral rung, K = Q(sqrt 5) (the (2,3,5) kernel `ellipticKernel_five` carries phi^{-1}; open target `RH.Golden.goldenRH`)
+The same as arm A with chi_5 (even, conductor 5, `log 5`): split p = 11, 19, 29, inert p = 2, 3, 7, ramified p = 5. The same
+criteria. Additionally, sector-resolved: is `Delta_p^{chi,+}` / `Delta_p^{chi,-}` the same split as for plain zeta (both
+Fourier sectors behave alike), reported.
+
+### Arm C: phi scaling / splitting
+By `fourier_comp_div` the Fourier transform turns scaling by phi into scaling by phi^{-1} = phi - 1, so the pair
+`theta(phi) + theta(phi^{-1})` keeps the Fourier sign and `theta(phi) - theta(phi^{-1})` flips it (by hand; the Lean covers
+continuous compactly supported windows, so smoothed versions of the two-point window at `+- log phi` are used).
+* **Sector ratio:** for each trusted (S, p) of the main arm, `rho_p = ||Delta_p^+||_F / ||Delta_p^-||_F`.
+  POS for phi if `|rho_p - phi| / phi < 1e-2` for every trusted p; NEG if the `rho_p` spread by more than 20% across p, or none is
+  within 5% of phi. MIXED otherwise. Controls, with the same statistic: the ratios sqrt 2, sqrt 3 and five random ratios in (1.2, 2.0)
+  (the test is whether phi is singled out, not whether some constant fits).
+* **phi-dilated windows:** the windows `g(w / phi)` against `g(w)`. Reported: the best fit `G(phi-dilated) ~ a G^+ + b G^-` and its
+  residual, next to the same fit for sqrt 2 and random dilations. `golden_two_sided` gives only inequalities here, so no POS is defined.
+
+### Arm D: the hexagonal rung, K = Q(sqrt 3) and its imaginary twin Q(sqrt -3) (Tom: "what about the sqr 3")
+sqrt 3 = 2cos(pi/6) is the (2,3,6) rung; it is the `cosh(pi r/3)/(3 sqrt 3)` term of `nhKernel_two_four_sub_two_three_closed`.
+* D1, K = Q(sqrt 3): zeta_K = zeta * L(chi_12), chi_12 even of conductor 12 (`log 12`, archimedean Gamma_R(z)). Split
+  p = 11, 13, 23 (chi_12(p) = 1), inert p = 5, 7, 17 (chi_12(p) = -1), ramified p = 2, 3. The criteria of arm A.
+* D2, K = Q(sqrt -3) (Eisenstein, Z[omega]; L(chi_{-3}) is the photon-sector L-function of the eta route, `PhotonSector`):
+  chi_{-3} is odd, so its archimedean factor is Gamma_R(z + 1) and its phase derivative is
+  `Re psi(3/4 + i t/2) - log(pi/3)` in place of `k(t)`. Split p = 7, 13, 19 (p = 1 mod 3), inert p = 2, 5, 11 (p = 2 mod 3),
+  ramified p = 3. The criteria of arm A; reported separately because the archimedean factor differs (an odd character).
+* Reported with arm C: the sector ratio rho_p for D1 and D2 next to sqrt 3 (the control value of arm C), so that the
+  sqrt 2, sqrt 3 and phi rungs are read off the same table.
+
+Expectation stated before running: arms A, B and D NEG for the same reason as the main arm (the clipping of the negative part of
+the phase derivative is not local); if the main arm is POS, A, B and D are POS (they are the main arm per character). Arm C NEG: the
+record has phi as a weight NEG (`kernel_ineq_not_eventually`, `golden_cx`, `pentagonal_rows`) and nothing selects phi in a Sonin
+sector ratio. Cap: 90 min for A, B and D together, 30 min for C, on top of the main arm's 90.
