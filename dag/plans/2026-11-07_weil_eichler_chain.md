@@ -114,23 +114,18 @@ correspondence on supersingular places; the spectrum identity with `T_ℓ` on `J
   `isModuliPlaceOf_iff_eq_place` is uniqueness relative to one fixed datum only. (C) is where the moduli reading of places
   lives (and why FLT's sealed `q′` theorem takes the Deuring bijection `e`, `he` as hypotheses); it is the next target.
 
-### Uniqueness of moduli places, chased (2026-11-07)
+### Uniqueness and existence of moduli places: SEALED in FLT (corrected 2026-11-07)
 
-(C) is the coarse-moduli property of `X₀(N)` for places. FLT supplies the degree
-`finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi` (`[FullC K N : K(j)] = ψ(N)`), so with the fundamental
-identity and `f = 1` a counting proof works over any `j(E)` whose cyclic quotients have pairwise distinct `j` (non-CM `E`:
-equal quotients would give a non-integral endomorphism). It fails at supersingular `E`, which always has extra endomorphisms;
-there the `j`-residues that a `ModuliTestDatum` fixes do not separate the places, and uniqueness needs the moduli theory with
-level structure (the curves over the valuation rings, not their `j`-values). That is the point FLT's sealed `q′` theorem leaves
-as the hypotheses `e`, `he`.
-
-Way around it: state (G), `he` and the Deuring bijection relationally, with `IsModuliPlaceOf K N x v` (a datum exists)
-instead of equalities with the `Classical.choose` place `moduliPlace`. Then (G1) is FLT's `isModuliPlaceOf_restrictAlong_inclusion`
-as it stands, and uniqueness is not needed for the count, only existence (A) of a datum at level `Nℓ` for each `(E, C ⊕ D)`.
-(G1) relational: COMPILED (`G1Rel.lean`, `g1_rel`). Remaining for (G), relationally: (A) a `ModuliTestDatum` at level `Nℓ`
-for each `(E, C ⊕ D)`; (G2) the `heckeBetaC` (`qExpand ℓ`) restriction of the roof place is a moduli place of `(E/D, φ C)`
-(the `ℓ`-analogue of FLT's `frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius`); (G3), (G4) as above;
-and `GeomFibreCount`, `he`, `e` restated with `IsModuliPlaceOf` in place of equalities with `moduliPlace`.
+An earlier version of this section said uniqueness was open and failed at supersingular points; that was wrong (a search that
+missed the theorem names). FLT has, sealed, for `K` algebraically closed and `(N : K) ≠ 0`:
+* `ModularCurve.eq_of_isModuliPlaceOf`: two moduli places of the same point are equal (uniqueness, every point);
+* `ModularCurve.isModuliPlaceOf_nonempty`: every `ModuliPoint N K` has a moduli place (existence, (A));
+* `ModularCurve.isModuliPlaceOf_map_frobenius_smul`: Frobenius carries moduli places to moduli places.
+FLT's sealed `q′` theorem is proved from exactly these three (its solution, lines 151–160). In (G), `q′ ∤ N` and `ℓ ≠ q′`,
+so `(Nℓ : κ) ≠ 0`: (A) and (C) hold, and (G1) holds in equality form with `moduliPlace`: obtain a datum from
+`isModuliPlaceOf_nonempty` at level `Nℓ`, restrict it (`isModuliPlaceOf_restrictAlong_inclusion`, as in `G1Rel.lean`), and
+conclude with `eq_of_isModuliPlaceOf` at level `N`. What remains for (G1) in Lean: the datum's level-`N` reduction point is
+`(E, ℓ • gen)` (the `hx'` of `g1_rel`). The relational restatement is not needed.
 
 ### (G2) chased (2026-11-07)
 
@@ -142,8 +137,8 @@ level-`N` datum for `(E/D_ℓ, φ C)` on the same place `D.W` with `emb' = D.emb
 * `emb_jqNFull`: `D.emb (j(dℓ τ)) = j(E/⟨(N/d) • gen⟩)` (a subgroup of order `dℓ`) must equal `j((E/D_ℓ)/⟨(N/d) • φ gen⟩)`: the
   composite-quotient identity for `cyclicQuotientJ`. FLT has `cyclicQuotientJ_map`, `_congr`, `_congr_sigma`,
   `_baseChange_map_eq_of_isAlgClosed`, `_variableChange_eq`; the composite identity was not found (OPEN).
-FLT's sealed `q′` analogue `frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius` is stated with
-`moduliPlace` equalities; how its proof avoids uniqueness is the first thing to read for (G2).
+FLT's sealed `q′` analogue is proved by existence, a transport lemma and uniqueness (above); (G2) follows the same pattern:
+a transport lemma for `heckeBetaC` (the datum for `(E/D_ℓ, φ C)` above), then `eq_of_isModuliPlaceOf`.
 
 ## Where it sits on the routes
 
