@@ -147,3 +147,11 @@ Implementation details the text above leaves open, fixed here. No criterion, thr
    `G_dil ~ alpha G^+ + beta G^-` entrywise by least squares, residual relative Frobenius, and the sector ratio of `G_dil` itself.
 6. `log det` on {M0 = 0} is reported as `sum log |nu|` over the generalised eigenvalues with the count of `nu <= 0` beside it.
 7. Run: `compute/sage/zq_switch/zq_switch.py` (`densities <group>`, then `analyze`); groups computed in at most two processes.
+
+## Closed 2026-11-07: abandoned before any analysis (Tom: "no certifiates use logic and lean to prove")
+No verdict. The density runs were stopped and their script and data deleted; no number from them was read or kept. The exact
+Fourier-sector split of amendment 2 is proved instead: `intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean` (a projection
+commuting with a self-adjoint involution splits into two sector projections, both forms >= 0). The locality question is reframed
+by Connes-Consani-Moscovici 2024 Thm 4.6 / Prop 4.7 (`intake/raw/thesis_lean_framework/rh_proof/refs/ccm2024prolate.md`): the
+semilocal Sonin space is the archimedean one via `f -> sigma_S (x) f` for every S, commuting with Fourier, so adding p changes only
+the inner product, by p's local factor.
