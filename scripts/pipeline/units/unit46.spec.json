@@ -1,0 +1,22 @@
+{
+ "unit": "unit46",
+ "why": "Tom 2026-11-07 ('okay everything new should be intake should we take a look and start bringin it in?', 'asll other session are quiet'): unit 46 files intake/raw/plans_2026-11-07/zq_switch: SwitchAlgebra (the finite linear algebra of the Z-in-Q switch), HyperbolicKappa (the hyperbolic Witt plane and negative planes), OneWindow (widening by one window is one exact Schur-complement test; photon-free positivity and RH classified by the photon energy, widen_core_of_bddBelow and rh_iff_bddBelow), RungMagic (each rung of widen_core as one pointwise certificate for the kernel). Each file imports only Mathlib, frozen statements and Definitions bundles; OneWindow also imports the vendored module Vendor.Nov01.ConnectWeil.",
+ "tom": "Tom 2026-11-07: 'okay everything new should be intake should we take a look and start bringin it in?', 'asll other session are quiet'",
+ "source_root": "intake/raw",
+ "files": [
+  {"module": "Plans.Nov07.SwitchAlgebra", "file": "plans_2026-11-07/zq_switch/SwitchAlgebra.lean",
+   "why": "the finite linear algebra of the Z-in-Q switch: self-annihilating subspaces of hyperbolic planes, polarisation, sign-count bookkeeping, cocycles"},
+  {"module": "Plans.Nov07.HyperbolicKappa", "file": "plans_2026-11-07/zq_switch/HyperbolicKappa.lean",
+   "why": "the hyperbolic Witt plane and its negative planes"},
+  {"module": "Plans.Nov07.OneWindow", "file": "plans_2026-11-07/zq_switch/OneWindow.lean",
+   "why": "widening by one window as one Schur-complement test; photon-free positivity, widen_core and RH by photon energy; widen_core from a lower bound on the pole hyperplane"},
+  {"module": "Plans.Nov07.RungMagic", "file": "plans_2026-11-07/zq_switch/RungMagic.lean",
+   "why": "each rung of widen_core as one pointwise certificate for the kernel"}
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_ZQSwitch_",
+ "review": ["dag/triage/docstrings_u46.tsv"],
+ "chapter": "c48_unit46_zq_switch",
+ "title": "Unit 46: the one-window step and the photon energy (2026-11-07)",
+ "intro": "From intake/raw plans\\_2026-11-07 zq\\_switch (Tom: ``start bringin it in''). The finite algebra of the Z-in-Q switch; widening by one window as one Schur-complement test; photon-free positivity, \\texttt{widen\\_core} and RH classified by the photon energy; \\texttt{widen\\_core} from a lower bound of the Weil form on the pole hyperplane; each rung of \\texttt{widen\\_core} as one pointwise certificate."
+}
