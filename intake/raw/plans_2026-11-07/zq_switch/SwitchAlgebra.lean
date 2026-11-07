@@ -1,5 +1,7 @@
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.LinearAlgebra.Prod
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Algebra.Module.Submodule.Map
 import Mathlib.Logic.Relation
 import Mathlib.Tactic.LinearCombination
@@ -325,5 +327,31 @@ theorem cocycle_identity {G R A : Type*} [Group G] [Field R] [AddCommGroup A] [M
   rw [hz g, hb g z, hc] at e
   rw [sub_smul, one_smul, sub_eq_sub_iff_add_eq_add]
   rw [add_comm, ← e, add_comm]
+
+/-- A product of submodules is linearly equivalent to the product of the two submodules. -/
+def prodEquiv' {K M M' : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup M'] [Module K M']
+    (p : Submodule K M) (q : Submodule K M') : (p.prod q) ≃ₗ[K] p × q where
+  toFun x := (⟨x.1.1, (Submodule.mem_prod.1 x.2).1⟩, ⟨x.1.2, (Submodule.mem_prod.1 x.2).2⟩)
+  invFun y := ⟨(y.1.1, y.2.1), Submodule.mem_prod.2 ⟨y.1.2, y.2.2⟩⟩
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- Over a field with `2 ≠ 0`, the sign-stable self-annihilating subspace of `H₊ ⊕ H₋` in `two_plane_lagrangian` has
+dimension exactly 2, one axis per sign: the paper's exact count at a new prime. -/
+theorem two_plane_lagrangian_finrank {K : Type*} [Field K] [NeZero (2:K)]
+    (U : Submodule K ((K × K) × (K × K)))
+    (hσ : ∀ x ∈ U, (x.1, -x.2) ∈ U)
+    (hU : ∀ v, v ∈ U ↔ ∀ u ∈ U, twoB u v = 0) :
+    Module.finrank K U = 2 := by
+  obtain ⟨hP, hM, hprod⟩ := two_plane_lagrangian U hσ hU
+  have one : ∀ A : Submodule K (K × K), (A = Submodule.span K {((1:K), (0:K))} ∨
+      A = Submodule.span K {((0:K), (1:K))}) → Module.finrank K A = 1 := by
+    rintro A (rfl | rfl) <;> exact finrank_span_singleton (by simp)
+  have : Module.finrank K U = Module.finrank K ((U.comap (LinearMap.inl K (K × K) (K × K))).prod
+      (U.comap (LinearMap.inr K (K × K) (K × K)))) := by
+    conv_lhs => rw [hprod]
+  rw [this, (prodEquiv' _ _).finrank_eq, Module.finrank_prod, one _ hP, one _ hM]
 
 end RH.ZQSwitch
