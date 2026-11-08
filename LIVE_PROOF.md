@@ -4486,3 +4486,22 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `3.2–3.4×` per level from 10 to 21 (`m(21) = 1.1e−8`, still positive); the split primes 11 and 19 do not stand out: the drop
   `r(11) = 2.91` is below its neighbours' `3.42`, `r(19) = 3.33` equals its neighbours' `3.35` (registered threshold `1.5×`). The
   gap's fall is not driven by single primes at these levels.
+
+### 2026-11-07 — the Brandt joins, recomputed (Tom: "Brandt tower joins", "Also Lean intake")
+- CORRECTION (to the join list in the NEG of 2026-11-06 on `67 → 107`; exact, from the FillM8 integer data; computed by
+  `scripts/brandtview.py`, shown in `dag/viewer/brandt.html`): under the same criterion (each `(T₂-factor, Fricke-sign)` block
+  of `q` occurs in `q′`, decided by exact division of the Fricke-sector characteristic polynomials of `T₂`), the joins among
+  the 58 levels besides level 13 are `17 → 113`, `19 → 37`, `23 → 67`, `23 → 199`, `31 → 211`, not only the two recorded.
+  The three added move `λ = −1`, `λ = 0` and `x² − x − 1`, all Fricke-even. Kernel-checked in intake
+  `intake/raw/plans_2026-11-07/brandt_joins/Joins.lean` (9 theorems, `decide +kernel`, at most `[propext, Classical.choice,
+  Quot.sound]`): at 17, 19, 31 the data's Fricke involution is the identity and `B₂` satisfies `(B − 3)(B + 1) = 0`,
+  `(B − 3)B = 0`, `(B − 3)(B² − B − 1) = 0`; at 113, 37, 211 explicit nonzero, Fricke-even, photon-orthogonal integer vectors
+  are sent to their negative by `B₂`, killed by `B₂`, and killed by `B₂² − B₂ − 1`. Unchanged and recomputed the same: nothing
+  leaves 67, 107, 167 or 199; the golden pair `x² + x − 1` is Fricke-even at {23, 67, 199} and Fricke-odd at
+  {107, 167, 191, 251}.
+- Reading (not proved here): every join starts at a level whose Fricke involution fixes every class, and in the data these
+  levels are exactly 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71, Ogg's supersingular primes (every supersingular `j` in
+  `𝔽_p`, genus `X₀(p)⁺ = 0`; classical). The sources have 2–3 classes and nothing Fricke-odd to match, so this is likely a
+  small-level effect. The joins use `T₂` alone: with every Hecke operator, maps between the new parts of distinct prime levels
+  cannot exist (strong multiplicity one), so `map23_67` and these are `T₂`-only coincidences; a bridge that needs primes
+  beyond 2 cannot run through prime-level joins, which the 167·N degeneracy maps (`map167_501`, `map167_835`) avoid.
