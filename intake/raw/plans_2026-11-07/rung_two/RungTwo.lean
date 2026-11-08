@@ -8,13 +8,18 @@ import Theorems.Thm_RH_ArchEnclosure_continuous_archKernel
 import Mathlib
 
 /-!
-# Rung two of the widening step: the flattening reduction
+# Rung two of the widening step: the flattening reduction and the assembly
 
 `RH.Stitch.TransferStep.widen_core` at `n = 2` asks `0 ≤ weilForm 2 g` for every pole-free window `g` of level 3.
-On such a window the form is `(1/π) ∫_{τ>0} ĝ(τ)² K₂(τ) dτ` with `K₂ = k − √2 log 2 · cos(τ log 2)`
-(`weilForm_two_eq`). Above `τ = 45` the kernel is at least `m₁ = log(45/2π) − 17/45 − √2 log 2` (`K2_ge_m1`, from
-the sealed `|k(τ) − log(τ/2π)| ≤ 17/τ`), so replacing it there by `m₁` lowers the form (`weilForm_two_ge`): rung two
-follows from the low-band inequality `LowBand` (`rung_two_of_lowBand`).
+* `weilForm_two_eq`: on such a window the form is `(1/π) ∫_{τ>0} ĝ(τ)² K₂(τ) dτ`, `K₂ = k − √2 log 2 · cos(τ log 2)`.
+* `K2_ge_m1`, `weilForm_two_ge`: above `τ = 45` the kernel is at least `m₁ = log(45/2π) − 17/45 − √2 log 2` (from the
+  sealed `|k(τ) − log(τ/2π)| ≤ 17/τ`), so replacing it there by `m₁` lowers the form.
+* `rung_two_of_lowBand`: rung two follows from the low-band inequality `LowBand`.
+* `abs_integral_cos_le_of_moments`: a function on `[-a, a]` with vanishing moments below `n` has
+  `|∫ r cos(τ w)| ≤ (∫ |r|) · expTail n (|τ| a)`.
+* `lowBand_of_cert`: `LowBand` follows from a finite even orthogonal basis on `[-a, a]` (`BandBasis`) and a matrix
+  certificate with small tails.
+Open: an instance of `BandBasis` and the certificate's numbers (`NOTES.md`). Intake: not built, not in the DAG.
 -/
 
 namespace RH.RungTwo
@@ -319,7 +324,7 @@ theorem quad_nonneg {μ c X S R : ℝ} (hμ : 0 < μ) (h : X ^ 2 ≤ 4 * μ * c)
   nlinarith [sq_nonneg (2 * μ * S - X * R), sq_nonneg R]
 
 /-- **The low-band inequality** (the remaining input of rung two): on every pole-free window of level 3,
-`0 ≤ m₁ ∫ g² + (1/π) ∫_{(0,45]} ĝ² (K₂ − m₁)`. Numerically its minimum ratio to `∫ g²` is about `6.2 · 10⁻⁴`. -/
+`0 ≤ m₁ ∫ g² + (1/π) ∫_{(0,45]} ĝ² (K₂ − m₁)`. -/
 def LowBand : Prop :=
   ∀ g : ℝ → ℝ, IsWindow 3 g → poleMoment g = 0 →
     0 ≤ m1 * (∫ w, g w ^ 2) + 1 / Real.pi * ∫ τ in Ioc (0 : ℝ) 45, cosTransform g τ ^ 2 * (K2 τ - m1)
@@ -595,7 +600,6 @@ theorem lowBand_of_cert {N n : ℕ} (b : BandBasis N n) (M E μ ρ : ℝ)
       refine mul_le_mul (hC w) ?_ (Real.cosh_pos _).le (le_trans (abs_nonneg _) (hC w))
       rw [Real.cosh_le_cosh, abs_div, abs_div, abs_two, abs_of_pos ha]
       linarith
-  obtain ⟨cc, hcc⟩ : ∃ c : Fin N → ℝ, c = b.coshC := ⟨_, rfl⟩
   have hv : ∑ i, α i * ∫ w, b.p i w * Real.cosh (w / 2) = - ∫ w, r w * (Real.cosh (w / 2) - ∑ i, b.coshC i * b.p i w) := by
     have hpc' : ∀ i, Integrable (fun w => b.p i w * Real.cosh (w / 2)) :=
       fun i => hcoshI _ (hpm i) ⟨_, b.bound i⟩ (b.supp i)

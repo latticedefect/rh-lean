@@ -1,0 +1,15 @@
+import time
+C = ComplexBallField(128); R = RealBallField(128)
+z = C(1.3, 0.2)
+print("psi:", z.psi())
+n = 4
+f = z.hypergeometric([], [C(n) + C(3)/2])
+print("0F1:", f)
+# spherical bessel check: j_n(x) = x^n/(2n+1)!! 0F1(;n+3/2;-x^2/4)
+x = C(2.5)
+dfact = prod(range(1, 2*n + 2, 2))
+jn = x**n/dfact * (-(x**2)/4).hypergeometric([], [C(n) + C(3)/2])
+print("j_4(2.5) arb:", jn, " scipy-ish:", spherical_bessel_J(4, RR(2.5)))
+t0 = time.time()
+I = C.integral(lambda t, _: (C(1)/4 + C.gen(0)*t/2).psi(), 0, 45)
+print("int psi(1/4+it/2) over [0,45]:", I, " time %.2fs" % (time.time() - t0))
