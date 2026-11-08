@@ -1,0 +1,12 @@
+polys 0/1830 16s
+polys 200/1830 115s
+polys 400/1830 165s
+polys 600/1830 193s
+polys 800/1830 212s
+polys 1000/1830 223s
+polys 1200/1830 230s
+polys 1400/1830 233s
+polys 1600/1830 235s
+polys 1800/1830 235s
+polys done: 1830 pairs, 235s
+sage -python compute/sage/widen_budget/widen_budget.py polys 60   2567.26s user 19.80s system 1098% cpu 3:55.59 total

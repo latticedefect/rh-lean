@@ -201,3 +201,7 @@ Intake only. 6 theorems, no `sorry`, standard axioms (`decide` for the three `χ
   there, against `ζ`'s `9.45·10⁻⁴` at level 3. Verdict by the registered rule: inconclusive, because I wrote the validation
   against widen_budget's `J = 80` value while running `J = 60` (the `J = 60` row matches widen_budget's own `J = 60` row in all 20
   digits). Numerical only; levels above 4, where the golden comb enters, are not covered.
+* **Measured through the first golden primes** (`compute/receipts/2026-11-07_golden_comb`, registered 8f60145f, verdict positive): the
+  golden form's even photon-free minimum is `1.30, 0.756, 0.308, 0.111, 0.0360, 0.0119, 0.00322, 0.000875` at levels 4–11, positive and
+  `10⁷`–`10³⁶` times ζ's at the same levels. It still decays, about `3.7×` per level at 10–11 against ζ's `10⁴`–`10⁵`: the golden field
+  slows the decay, it does not give a fixed gap.
