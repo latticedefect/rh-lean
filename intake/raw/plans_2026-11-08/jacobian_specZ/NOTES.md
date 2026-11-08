@@ -105,3 +105,38 @@ statement.
   `(Z, 0)` is the zero norm, the point `∞`.
 - The class field functor is cited as "Theorem 2.12 in [6]" (p. 4) and as "[6, Theorem 3.12]" (p. 31). In the published [6]
   (`literature/papers/connes2026knotsprimes.md`) it is Thm 2.12.
+
+## Test: does h⁰ extend from the generic fibre to the prime circles? (registered 2026-11-08, before any Lean)
+Tom: "Yes, test it" (after "does it connect new math or open anything up").
+
+**The question.** The sealed `RH.RiemannRochAttack.arakelov_rr` is `h0Ar d − h0Ar (−d) = d`, with
+`h0Ar d = log thetaR (e^{−2d})` and `thetaR t = Σ_{n∈ℤ} e^{−πn²t}`. This is van der Geer–Schoof `h⁰(L, ‖·‖) = log Σ_{x∈L} e^{−π‖x‖²}`
+on the lattices `cℤ` (`c = e^{−d}`), the points of the paper's generic fibre `C_η`. The prime circle `C_p` consists of the
+points `cℤ[1/p]` (§6.3).
+- Does `h⁰` extend to them?
+- If it does, does the extension carry anything the generic fibre does not? In particular, does its Riemann–Roch identity bring
+  in the explicit formula's prime weights `Λ(p^m) p^{−m/2}` at `m log p`?
+
+Scope: `h⁰` of the paper's arithmetic divisors `(L, ‖·‖)`. Adelic theta sums with `p`-adic coset data (Schwartz functions on
+`ℚ_p` other than indicators of `p^jℤ_p`) belong to `Y_ℚ` and the characters, and are out of scope.
+
+**What the Lean will check.**
+- (a) Is the theta sum over `cℤ[1/p]` summable?
+- (b) The chain of cyclic subgroups `J_k = (c/p^k)ℤ` exhausts `cℤ[1/p]`. Is `h⁰(J_k)` exactly the sealed `h0Ar` at degree
+  `−log c + k log p`?
+- (c) Riemann–Roch along the chain: what does the dual side do, given that the dual of `cℤ[1/p]` in `ℝ` is `{0}`?
+- (d) Does the renormalised limit `lim_k (h⁰(J_k) − k log p)` exist, and is it a function on `C_p`, i.e. unchanged under
+  `c ↦ pc`, which gives the same point?
+
+**Verdict rule.**
+- **NEGATIVE** if all of the following hold. Then `h⁰` on `C_p` reduces to the generic-fibre `h0Ar` plus the period `log p`,
+  with no new input.
+  - (a) the sum is not summable;
+  - (b) every `h⁰(J_k)` is a sealed `h0Ar` value;
+  - (c) Riemann–Roch along the chain is the sealed `arakelov_rr`, with the dual side tending to `h⁰({0}) = 0`;
+  - (d) the renormalised limit moves by `log p` under `c ↦ pc`.
+- **POSITIVE** if the extension produces a finite quantity or a Riemann–Roch term on `C_p` that is not a sealed `h0Ar` value.
+  For example, a convergent theta sum over `cℤ[1/p]`, or a dual side that does not reduce to `h0Ar`.
+- **MIXED** otherwise.
+
+Expected (stated before the run): NEGATIVE.
