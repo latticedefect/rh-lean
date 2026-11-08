@@ -178,3 +178,20 @@ Intake only. 3 theorems, no `sorry`, standard axioms.
   `φ ∑ ĝ(φγ)²` with `∑ ĝ(γ)²`. For every window that needs the zeros to be self-similar under `γ ↦ φγ`; ζ's zeros are not (their
   density grows like `log γ`). The `φ` scaling is real on the Brandt/Hecke side: `2026-10-29_golden_cone` (POS) has `T₂|_V`
   eigenvalues `1/φ` and `−φ` at the golden levels, with the golden Weil element totally positive in `ℚ(√5)`.
+
+## GoldenRH.lean: the golden field below level 4 (2026-11-07, Tom: "Yes, GoldenRH", "23 is the leech")
+Intake only. 6 theorems, no `sorry`, standard axioms (`decide` for the three `χ₅` values).
+* The sealed door `zeta_ne_zero_of_goldenRH` takes `GoldenRH` (`ζ · L(χ₅) ≠ 0` on `Re s > ½`, the Dedekind zeta of `ℚ(√5)`). It is
+  stronger than RH: it also asks RH for `L(χ₅)`.
+* `goldenWeight_two`, `goldenWeight_three`: `2` and `3` are inert, weight `0`; `goldenWeight_four`: the first weight is `2 log 2` at
+  the norm `4`. `goldenComb_eq_zero`: on level-`x` windows with `x ≤ 4` the golden comb reads nothing. `goldenWeilForm_le_four`: there
+  the golden Weil form is `2M₀² + (1/π)∫ ĝ²(2k + log 5)`, purely archimedean.
+* So, on photon-free windows at levels `≤ 4`, positivity of the golden form is (by hand) `arch(g) ≥ −(log 5/2)‖g‖² ≈ −0.805‖g‖²`,
+  with `arch(g) = (1/π)∫ ĝ² k`: one archimedean spectral question, with the conductor's slack `0.805` in place of `ζ`'s rung-2
+  margin `9.45·10⁻⁴`. My lossy bounds give only `arch ≥ −2.07‖g‖²` at level 4 (`k(0) + farMass(log 4) + 2 tanh(log 2) jumpDensity(log 4)`
+  `= −5.372 + 2.026 + 1.28`); the true archimedean ground energy at level 4 is not measured. Not in Lean: the Weil criterion for
+  `ζ · L(χ₅)` (only `ζ`'s is in the repo).
+* "23 is the leech": `S₂(Γ₀(23))` is the golden newform's space (the repo's `T₂` spectrum at Brandt level 23 is `{3, φ⁻¹, −φ}`); 23 is
+  also the Golay prime (the extended quadratic-residue code mod 23 is the binary Golay code, which builds the Leech lattice;
+  standard, not in the repo). The repo's ladder (`LIVE_PROOF.md`: `d = 8, 16, 24, 32` with spins `3, 7, 11, 15`, `15 = H(167)`) would put
+  `H(23) = 3` at the `E8` rung, not Leech: the two readings of 23 do not yet agree.
