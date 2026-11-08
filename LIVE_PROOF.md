@@ -4480,3 +4480,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   is active at every size, so a finite, non-decaying cosine sum is capped by k(T)'s log growth (Σ|dⱼ| = 1.11 → 1.73); the
   negative is about this formulation, not the rung (duality ceiling λ(3) = 9.451e−4). Next: a decaying cosine density
   (`WeilMagicD`, `pfLevel_of_magicD`), or constraints carried to much larger T, each registered first.
+- NEG (`golden_split`, receipt `compute/receipts/2026-11-07_golden_split/`, proposal registered before computing (commit
+  a63b4880); Tom: "if the prime has golden frequency its like alpha the hum of the the lattice where when you're off.. mass"): on
+  even photon-free windows the golden Weil form of `ζ · L(χ₅)` (intake `zq_switch/GoldenRH.lean`) has minimum `m(x)` falling
+  `3.2–3.4×` per level from 10 to 21 (`m(21) = 1.1e−8`, still positive); the split primes 11 and 19 do not stand out: the drop
+  `r(11) = 2.91` is below its neighbours' `3.42`, `r(19) = 3.33` equals its neighbours' `3.35` (registered threshold `1.5×`). The
+  gap's fall is not driven by single primes at these levels.

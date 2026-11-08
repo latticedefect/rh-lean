@@ -205,3 +205,6 @@ Intake only. 6 theorems, no `sorry`, standard axioms (`decide` for the three `χ
   golden form's even photon-free minimum is `1.30, 0.756, 0.308, 0.111, 0.0360, 0.0119, 0.00322, 0.000875` at levels 4–11, positive and
   `10⁷`–`10³⁶` times ζ's at the same levels. It still decays, about `3.7×` per level at 10–11 against ζ's `10⁴`–`10⁵`: the golden field
   slows the decay, it does not give a fixed gap.
+* **Split primes do not stand out** (`compute/receipts/2026-11-07_golden_split`, registered a63b4880, verdict negative): through level 21
+  the golden minimum falls `3.2–3.4×` per level (`m(21) = 1.1·10⁻⁸`, still positive); where the split prime 11 enters the drop is
+  smaller (`2.91`) than its neighbours', where 19 enters it is the same. LIVE_PROOF §8 entry the same day.
