@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holes in the proof</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --pos:#2a78d6; --neg:#e34948;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --pos:#3987e5; --neg:#e66767;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --pos:#3987e5; --neg:#e66767;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header h1{font-size:16px;margin:0;font-weight:650}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header nav a:hover{background:var(--soft);text-decoration:none}
+.spacer{flex:1}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 44px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:15px;margin:18px 0 8px;font-weight:650}
+.lede{color:var(--muted);margin:0 0 14px;max-width:880px}
+.mono,code{font-family:var(--mono);font-size:12.5px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)}
+.b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-rests{color:var(--open);border-color:var(--open)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)}
+.b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.b-missing{color:var(--muted);border-color:var(--muted)}
+.b-neg{color:var(--neg);border-color:var(--neg)}
+.b-pos{color:var(--pos);border-color:var(--pos)}
+.b-other{color:var(--muted);border-color:var(--line)}
+.rh{background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:10px 16px;text-align:center;font-weight:650;max-width:560px;margin:0 auto}
+.rh small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:0}
+@media (max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col h4{margin:0 0 4px;font-size:14px;font-weight:650}
+.col .ch{color:var(--muted);font-size:12.5px;margin:0 0 8px;min-height:2.6em}
+.stem{display:flex;justify-content:center;height:26px}
+.stem i{width:2px;background:var(--line)}
+.stem.hot i{background:var(--open)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.card.live{border:2px solid var(--open)}
+.card .nm{font-family:var(--mono);font-size:12.5px;font-weight:600;word-break:break-all;margin:6px 0 4px}
+.card .gl{font-size:14px;margin:0 0 6px}
+.card .st{font-size:13px;margin:6px 0;padding:4px 8px;border-radius:6px;background:var(--soft)}
+.card .row{font-size:12.5px;color:var(--muted);margin:3px 0}
+.card .row a.mono{font-size:11.5px}
+.card .lean{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:pre-wrap;word-break:break-word;max-height:5.6em;overflow:hidden;margin-top:6px}
+.card .note{font-size:12.5px;border-left:3px solid var(--live);padding:2px 0 2px 8px;margin:6px 0 0;color:var(--muted)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax line{stroke:var(--grid);stroke-width:1}
+.lbl{fill:var(--ink);font-size:11.5px;font-family:var(--sans)}
+.lbl.muted{fill:var(--muted)}
+.note2{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:8px 0 0;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:340px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Holes in the proof</h1>
+  <nav><a href="#map-s">The holes</a><a href="#margin-s">The live hole's margin</a><a href="#ways-s">Ways in</a></nav>
+  <span class="spacer"></span>
+  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="index.html#/live">Statement graph →</a></nav>
+</header>
+<main>
+
+<section id="map-s">
+  <h2>The holes, and where each one sits</h2>
+  <p class="lede" id="lede"></p>
+  <div class="rh">RiemannHypothesis<small id="rh-sub"></small></div>
+  <div class="cols" id="cols"></div>
+</section>
+
+<section id="margin-s">
+  <h2>The live hole's margin</h2>
+  <p class="lede">The core at rung n is PFLevel (n + 1): the Weil form stays ≥ 0 on photon-free windows of level n + 1. The
+  receipt <span class="mono" id="bpath"></span> measured the smallest value λ(n) of W on normalised photon-free level-n windows
+  (a high-precision Rayleigh quotient), and split the step 2 → 3 into its pieces. Its verdict: <b id="bverdict"></b>.</p>
+  <div class="grid2">
+    <div class="chart"><h4>λ(n), the margin at each level</h4><div class="cap">log scale; filled: converged under the receipt's rule; hollow: the basis cannot resolve it</div><div id="c-lam"></div>
+      <div class="legend"><span><i class="dot" style="background:var(--ink)"></i>converged (J = 60 vs 80 and dps 100 vs 150 agree to 5e−4)</span><span><i class="dot" style="border:1.5px solid var(--muted)"></i>not converged</span></div></div>
+    <div class="chart"><h4>The step 2 → 3, term by term</h4><div class="cap">left: ζ; right: the control with the prime-2 weight × 1.01</div><div id="c-step"></div>
+      <div class="note2" id="step-note"></div></div>
+  </div>
+</section>
+
+<section id="ways-s">
+  <h2>Every sealed way into the live hole</h2>
+  <p class="lede">Read off the Lean: each sealed statement that concludes the core (or PFLevel at a level, or WidenCore n) from
+  something else, each sealed reformulation of it, and each sealed statement that consumes it. A way in closes the hole the moment
+  its hypothesis is supplied; the receipts listed are the runs that named it.</p>
+  <div class="grid3">
+    <div><h3>Ways in: supply this, the hole closes</h3><div id="w-in"></div></div>
+    <div><h3>The same hole in another shape</h3><div id="w-same"></div></div>
+    <div><h3>What it unlocks</h3><div id="w-out"></div></div>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"root":"RH.riemann_hypothesis","core":"RH.Stitch.TransferStep.widen_core","holes":[{"n":"RH.Golden.goldenRH","kind":"route","gloss":"ζ(s)·L(χ₅, s), the Dedekind zeta of ℚ(√5), has no zero with Re s > ½: RH plus GRH for χ₅.","strength":"stronger than RH: RH plus GRH for χ₅","doors":["RH.Golden.zeta_ne_zero_of_goldenRH"],"rel":[{"n":"RH.Golden.goldenRH_iff","t":"GoldenRH ⟺ no zero of ζ and none of L(χ₅, s) with Re s > ½"}],"dep":[],"rec":[],"note":null},{"n":"RH.NaturalHodgeWiring.windowRealisation_tower","kind":"route","gloss":"A window realisation on a tower of Brandt levels exists (the input of the natural Hodge route).","strength":"implies RH","doors":["RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower"],"rel":[],"dep":[],"rec":[],"note":["intake/raw/plans_2026-11-07/zq_switch/NOTES.md","a rank argument says the structure is empty as frozen: a finite-rank v x would give a nonzero photon-free window with W = 0 at a level where the band base gives W > 0. Not proved in Lean."]},{"n":"RH.PhotonRenorm.riemannHypothesis_of_renormalized","kind":"door","gloss":"A renormalized tower of photon levels that is locally zero-free gives RH.","strength":"an open door: its own step to RH is the missing proof","doors":[],"rel":[],"dep":[],"rec":[],"note":null},{"n":"RH.RungRoute.rungMap_all","kind":"route","gloss":"The rung kernel is a Gram kernel (RungMap D) at every D ∈ (2, 4]; riemannHypothesis_of_rungMaps turns that into RH.","strength":"equivalent to RH: zero-free to Re s ≤ D/4 for every D > 2","doors":["RH.RungRoute.riemannHypothesis_of_rungMaps"],"rel":[{"n":"RH.RungRoute.rungMap_of_zeroFree","t":"every zero has Re ρ ≤ D/4 ⇒ RungMap D"},{"n":"RH.RungRoute.zeroFree_of_rungMap","t":"RungMap D ⇒ every zero has Re ρ ≤ D/4"},{"n":"RH.RungRoute.rungMap_four","t":"RungMap 4, i.e. Re ρ ≤ 1"}],"dep":[],"rec":[],"note":null},{"n":"RH.Stitch.TransferStep.widen_core","kind":"live","gloss":"The core at rung n: photon-free positivity at level n gives W_n(g) ≥ 0 on the wider photon-free level-(n+1) windows.","strength":"equivalent to RH","doors":[],"rel":[{"n":"RH.ConnectLeeYang.widen_core_iff_riemannHypothesis","t":"the core at every n ⟺ RiemannHypothesis"},{"n":"RH.Stitch.TransferStep.widen_core_iff","t":"the core at n ⟺ PFLevel (n + 1)"}],"dep":["RH.riemann_hypothesis","RH.zeta_ne_zero_of_half_lt_re"],"rec":[{"date":"2026-11-01","run":"widen_budget","verdict":"NEG","path":"compute/receipts/2026-11-01_widen_budget"},{"date":"2026-11-07","run":"rung_two_magic","verdict":"negative","path":"compute/receipts/2026-11-07_rung_two_magic"}],"note":null},{"n":"RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels","kind":"door","gloss":"A tower of symmetric photon levels gives RH.","strength":"an open door: its own step to RH is the missing proof","doors":[],"rel":[],"dep":[],"rec":[],"note":null},{"n":"RH.Thesis.CC.Skel.eps_form_bound","kind":"input","gloss":"Connes–Consani's Theorem 11: given that ε, ∫A_g ε ≤ 17(∫g)² on photon-free windows of level 1 < x ≤ 2.","strength":"below RH: a published base-case theorem (Connes–Consani, Theorem 11)","doors":[],"rel":[{"n":"RH.Thesis.CC.Skel.cc_theorem1_translated","t":"with N1: W ≥ 0 on photon-free windows of level ≤ 2 with ∫g = 0"},{"n":"RH.Stitch.B2.photonFree_le_two","t":"the base 1 < x ≤ 2, by another method"}],"dep":["RH.Thesis.CC.Skel.cc_inequality5","RH.Thesis.CC.Skel.cc_theorem1_translated","RH.Thesis.CC.Skel.photonFree_le_two_of_dominates"],"rec":[],"note":null},{"n":"RH.Thesis.CC.Skel.sonin_trace_identity","kind":"input","gloss":"Connes–Consani's Theorem 7: a continuous even ε with sonTr(g) = archPart(g) + ∫A_g ε on photon-free windows of level 1 < x ≤ 2.","strength":"below RH: a published base-case theorem (Connes–Consani, Theorem 7)","doors":[],"rel":[{"n":"RH.Thesis.CC.Skel.cc_theorem1_translated","t":"with N2: W ≥ 0 on photon-free windows of level ≤ 2 with ∫g = 0"},{"n":"RH.Stitch.B2.photonFree_le_two","t":"the base 1 < x ≤ 2, by another method"}],"dep":["RH.Thesis.CC.Skel.cc_inequality5","RH.Thesis.CC.Skel.cc_theorem1_translated","RH.Thesis.CC.Skel.photonFree_le_two_of_dominates"],"rec":[],"note":null}],"ways":[{"n":"RH.ConnectLeeYang.widenCore_of_leeYang_stages","kind":"in","gloss":"Lee–Yang stages with a_p² ≤ 4p converging to an L that vanishes at the zeros of ζ","need":["(a : ℕ → ℝ)","(ha : ∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p)","(L : ℂ → ℂ)","(hL : AnalyticOnNhd ℂ L {s | 1 / 2 < s.re})","(hL2 : L 2 ≠ 0)","(hLζ : ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)","(hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re})"],"rec":[]},{"n":"RH.ConnectLeeYang.widen_core_iff_riemannHypothesis","kind":"same","gloss":"the core at every n ⟺ RiemannHypothesis","need":[],"rec":[]},{"n":"RH.ConnectWeil.widenCore_iff_allSpans_all","kind":"same","gloss":"the core at n ⟺ the Gram matrix is photon-free positive on every finite span of level-(n+1) windows","need":[],"rec":[]},{"n":"RH.Flips.widenCore_of_dilation_galerkin","kind":"in","gloss":"a dilated Galerkin basis, continuous and nondegenerate, whose spans approximate every level-(n+1) window","need":["(ψ : ℕ → ℝ → ℝ)","(hψ : ∀ (k : ℕ), RH.Thesis.IsWindow 2 (ψ k))","(hcont : ∀ (N : ℕ), RH.Flips.DilationContinuous (fun i => ψ ↑i) (↑n + 1))","(hnd : ∀ (N : ℕ), RH.Flips.NondegAlong (fun i => ψ ↑i) (↑n + 1))","(hdense : ∀ (g : ℝ → ℝ),   RH.Thesis.IsWindow (↑n + 1) g →     RH.Thesis.poleMoment g = 0 →       ∃ N v,         (∀ (k : ℕ),             RH.Thesis.poleMoment (RH.ConnectWeil.combo (fun i => RH.Flips.dilate (RH.Flips.σ (↑n + 1)) (ψ ↑i)) (v k)) =               0) ∧           Filter.Tendsto             (fun k =>               RH.Thesis.weilForm (↑n)                 (RH.ConnectWeil.combo (fun i => RH.Flips.dilate (RH.Flips.σ (↑n + 1)) (ψ ↑i)) (v k)))             Filter.atTop (nhds (RH.Thesis.weilForm (↑n) g)))"],"rec":[]},{"n":"RH.Hammer.WeilCohnElkies.pfLevel_of_magic","kind":"in","gloss":"a magic function at level x (WeilMagic x) gives PFLevel x","need":["(hx : 1 < x)","(M : RH.Hammer.WeilCohnElkies.WeilMagic x)"],"rec":[]},{"n":"RH.Hammer.WeilCohnElkies.pfLevel_of_magic2","kind":"in","gloss":"a magic certificate WeilMagic2 x gives PFLevel x","need":["(hx : 1 < x)","(C : RH.Hammer.WeilCohnElkies.WeilMagic2 x)"],"rec":[]},{"n":"RH.Hammer.WeilCohnElkies.pfLevel_of_magicD","kind":"in","gloss":"a decaying cosine density WeilMagicD x gives PFLevel x","need":["(hx : 1 < x)","(M : RH.Hammer.WeilCohnElkies.WeilMagicD x)"],"rec":[]},{"n":"RH.Hammer.WeilCohnElkies.pfLevel_of_magicE","kind":"in","gloss":"a magic certificate WeilMagicE x gives PFLevel x","need":["(hx : 1 < x)","(C : RH.Hammer.WeilCohnElkies.WeilMagicE x)"],"rec":[]},{"n":"RH.Hammer.WeilCohnElkies.pfLevel_of_magicP","kind":"in","gloss":"a magic certificate with a photon multiple, WeilMagicP x, gives PFLevel x","need":["(hx : 1 < x)","(C : RH.Hammer.WeilCohnElkies.WeilMagicP x)"],"rec":[]},{"n":"RH.Hammer.WidenTwo.widenCore_two_iff","kind":"same","gloss":"the core at n = 2 ⟺ ∫ ĝ² K₂ ≥ 0 on photon-free level-3 windows","need":[],"rec":[]},{"n":"RH.Stitch.TransferStep.step_succ_of_widen_core","kind":"out","gloss":"the core ⇒ (PFLevel n ⇒ PFLevel (n + 1))","need":["(hcore : ∀ (n : ℕ),   2 ≤ n →     RH.Thesis.Transfer.PFLevel ↑n →       ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g)"],"rec":[]},{"n":"RH.Stitch.TransferStep.transfer_step_of_widen_core","kind":"out","gloss":"the core ⇒ the transfer step x → y ≤ x + 1","need":["(hcore : ∀ (n : ℕ),   2 ≤ n →     RH.Thesis.Transfer.PFLevel ↑n →       ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g)","(_ : 2 ≤ x)","(_ : RH.Thesis.Transfer.PFLevel x)","(_ : x ≤ y)","(_ : y ≤ x + 1)"],"rec":[]},{"n":"RH.Stitch.TransferStep.widen_core_iff","kind":"same","gloss":"the core at n ⟺ PFLevel (n + 1)","need":[],"rec":[]},{"n":"RH.Stitch.TransferStep.widen_core_of_step","kind":"in","gloss":"the transfer step itself (the core restated)","need":["(hstep : ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y)"],"rec":[]},{"n":"RH.Stitch.riemannHypothesis_of_widen_core","kind":"out","gloss":"the core at every n ⇒ RiemannHypothesis (the stitch)","need":["(hcore : ∀ (n : ℕ),   2 ≤ n →     RH.Thesis.Transfer.PFLevel ↑n →       ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g)"],"rec":[]},{"n":"RH.Thesis.BanachWiden.widen_core_of_banach_approx","kind":"in","gloss":"nonnegative approximations Q n k of W_n that contract to it","need":["(Q : ℕ → ℕ → (ℝ → ℝ) → ℝ)","(hpos : ∀ (n : ℕ),   2 ≤ n →     RH.Thesis.Transfer.PFLevel ↑n →       ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∀ (k : ℕ), 0 ≤ Q n k g)","(hbanach : ∀ (n : ℕ),   2 ≤ n →     ∀ (g : ℝ → ℝ),       RH.Thesis.IsWindow (↑n + 1) g →         RH.Thesis.poleMoment g = 0 →           ∃ κ,             0 ≤ κ ∧               κ < 1 ∧ ∀ (k : ℕ), |Q n (k + 1) g - RH.Thesis.weilForm (↑n) g| ≤ κ * |Q n k g - RH.Thesis.weilForm (↑n) g|)"],"rec":[]},{"n":"RH.Thesis.Transfer.pfLevel_mono","kind":"tool","gloss":"PFLevel x ⇒ PFLevel y for 1 < y ≤ x","need":["(hy : 1 < y)","(hyx : y ≤ x)","(h : RH.Thesis.Transfer.PFLevel x)"],"rec":[]},{"n":"RH.ZQSwitch.OneWindow.widenCore_iff_energy","kind":"same","gloss":"the core at n ⟺ on every finite span, the photon energy decides between “one negative square at most” and “positive semidefinite”","need":[],"rec":[]},{"n":"RH.ZQSwitch.OneWindow.widen_core_of_bddBelow","kind":"in","gloss":"any lower bound for W_n on level-(n+1) windows with M₀ = 1","need":["(hbdd : ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (↑n) g)"],"rec":[]},{"n":"RH.ZQSwitch.Rung.widen_core_of_rungMagic","kind":"in","gloss":"a RungMagic n certificate: the level-n kernel plus cosines at frequencies ≥ log(n+1) plus c × the photon kernel, ≥ 0 pointwise","need":["(C : RH.ZQSwitch.Rung.RungMagic n)"],"rec":[{"date":"2026-11-07","run":"rung_two_magic","verdict":"negative","path":"compute/receipts/2026-11-07_rung_two_magic"}]}],"nodes":{"RH.Golden.goldenRH":{"o":true,"d":false,"e":false,"l":false,"ro":[],"h":[],"c":"RH.Golden.GoldenRH"},"RH.Golden.zeta_ne_zero_of_goldenRH":{"o":false,"d":true,"e":false,"l":false,"ro":[],"h":["(h : RH.Golden.GoldenRH)","(s : ℂ)","(hs : 1 / 2 < s.re)"],"c":"riemannZeta s ≠ 0"},"RH.Golden.goldenRH_iff":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":[],"c":"RH.Golden.GoldenRH ↔\n  (∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0) ∧\n    ∀ (s : ℂ), 1 / 2 < s.re → DirichletCharacter.LFunction RH.Golden.chi5 s ≠ 0"},"RH.NaturalHodgeWiring.windowRealisation_tower":{"o":true,"d":false,"e":false,"l":false,"ro":[],"h":[],"c":"RH.NaturalHodgeWiring.windowRealisation_tower_statement"},"RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower":{"o":false,"d":true,"e":false,"l":false,"ro":[],"h":["(h : RH.NaturalHodgeWiring.windowRealisation_tower_statement)"],"c":"RiemannHypothesis"},"RH.PhotonRenorm.riemannHypothesis_of_renormalized":{"o":true,"d":true,"e":false,"l":false,"ro":["RH.PhotonRenorm.riemannHypothesis_of_renormalized"],"h":["(T : RH.PhotonRenorm.RenormalizedTower)","(hzf : T.LocallyZeroFree)"],"c":"RiemannHypothesis"},"RH.RungRoute.rungMap_all":{"o":true,"d":false,"e":false,"l":false,"ro":[],"h":["(D : ℝ)","(_ : 2 < D)","(_ : D ≤ 4)"],"c":"RH.RungRoute.RungMap D"},"RH.RungRoute.riemannHypothesis_of_rungMaps":{"o":false,"d":true,"e":false,"l":false,"ro":[],"h":["(h : ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D)"],"c":"RiemannHypothesis"},"RH.RungRoute.rungMap_of_zeroFree":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(h : ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≤ D / 4)"],"c":"RH.RungRoute.RungMap D"},"RH.RungRoute.zeroFree_of_rungMap":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(h : RH.RungRoute.RungMap D)","(u : RH.Thesis.Xi.XiZeros)"],"c":"(↑u).re ≤ D / 4"},"RH.RungRoute.rungMap_four":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":[],"c":"RH.RungRoute.RungMap 4"},"RH.Stitch.TransferStep.widen_core":{"o":true,"d":false,"e":false,"l":true,"ro":[],"h":["(n : ℕ)","(hn : 2 ≤ n)","(h : RH.Thesis.Transfer.PFLevel ↑n)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow (↑n + 1) g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm (↑n) g"},"RH.zeta_ne_zero_of_half_lt_re":{"o":false,"d":true,"e":false,"l":true,"ro":["RH.Stitch.TransferStep.widen_core"],"h":["(s : ℂ)","(hs : 1 / 2 < s.re)"],"c":"riemannZeta s ≠ 0"},"RH.riemann_hypothesis":{"o":false,"d":true,"e":false,"l":true,"ro":["RH.Stitch.TransferStep.widen_core"],"h":[],"c":"RiemannHypothesis"},"RH.ConnectLeeYang.widen_core_iff_riemannHypothesis":{"o":false,"d":false,"e":true,"l":false,"ro":[],"h":[],"c":"(∀ (n : ℕ),\n    2 ≤ n →\n      RH.Thesis.Transfer.PFLevel ↑n →\n        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g) ↔\n  RiemannHypothesis"},"RH.Stitch.TransferStep.widen_core_iff":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hn : 2 ≤ n)"],"c":"(∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g) ↔\n  RH.Thesis.Transfer.PFLevel (↑n + 1)"},"RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels":{"o":true,"d":true,"e":false,"l":false,"ro":["RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels"],"h":["(T : RH.SymmetricLevels.SymmetricLevelTower)"],"c":"RiemannHypothesis"},"RH.Thesis.CC.Skel.eps_form_bound":{"o":true,"d":false,"e":false,"l":false,"ro":[],"h":["(ε : ℝ → ℝ)","(hε : Continuous ε)","(hε' : ∀ (t : ℝ), ε (-t) = ε t)","(hid : ∀ (x : ℝ),\n  1 < x →\n    x ≤ 2 →\n      ∀ (g : ℝ → ℝ),\n        RH.Thesis.IsWindow x g →\n          RH.Thesis.poleMoment g = 0 →\n            RH.Thesis.CC.Skel.sonTr g ≠ ⊤ ∧\n              (RH.Thesis.CC.Skel.sonTr g).toReal = RH.Thesis.CC.Skel.archPart g + RH.Thesis.CC.Skel.epsForm ε g)","(x : ℝ)","(_ : 1 < x)","(_ : x ≤ 2)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow x g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"RH.Thesis.CC.Skel.epsForm ε g ≤ 17 * (∫ (w : ℝ), g w) ^ 2"},"RH.Thesis.CC.Skel.cc_theorem1_translated":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(x : ℝ)","(_ : 1 < x)","(_ : x ≤ 2)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow x g)","(_ : RH.Thesis.poleMoment g = 0)","(_ : ∫ (w : ℝ), g w = 0)"],"c":"0 ≤ RH.Thesis.weilForm x g"},"RH.Thesis.CC.Skel.cc_inequality5":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(x : ℝ)","(_ : 1 < x)","(_ : x ≤ 2)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow x g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"(RH.Thesis.CC.Skel.sonTr g).toReal - 17 * (∫ (w : ℝ), g w) ^ 2 ≤ RH.Thesis.weilForm x g"},"RH.Thesis.CC.Skel.photonFree_le_two_of_dominates":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(h : RH.Thesis.CC.Skel.SoninDominatesEval)","(x : ℝ)","(_ : 1 < x)","(_ : x ≤ 2)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow x g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm x g"},"RH.Stitch.B2.photonFree_le_two":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(x : ℝ)","(_ : 1 < x)","(_ : x ≤ 2)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow x g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm x g"},"RH.Thesis.CC.Skel.sonin_trace_identity":{"o":true,"d":false,"e":false,"l":false,"ro":[],"h":[],"c":"∃ ε,\n  Continuous ε ∧\n    (∀ (t : ℝ), ε (-t) = ε t) ∧\n      ∀ (x : ℝ),\n        1 < x →\n          x ≤ 2 →\n            ∀ (g : ℝ → ℝ),\n              RH.Thesis.IsWindow x g →\n                RH.Thesis.poleMoment g = 0 →\n                  RH.Thesis.CC.Skel.sonTr g ≠ ⊤ ∧\n                    (RH.Thesis.CC.Skel.sonTr g).toReal = RH.Thesis.CC.Skel.archPart g + RH.Thesis.CC.Skel.epsForm ε g"},"RH.ConnectLeeYang.widenCore_of_leeYang_stages":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(a : ℕ → ℝ)","(ha : ∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p)","(L : ℂ → ℂ)","(hL : AnalyticOnNhd ℂ L {s | 1 / 2 < s.re})","(hL2 : L 2 ≠ 0)","(hLζ : ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)","(hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re})","(n : ℕ)","(_ : 2 ≤ n)","(_ : RH.Thesis.Transfer.PFLevel ↑n)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow (↑n + 1) g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm (↑n) g"},"RH.ConnectWeil.widenCore_iff_allSpans_all":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(n : ℕ)"],"c":"RH.ConnectWeil.WidenCore n ↔\n  ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ (i : Fin N), RH.Thesis.IsWindow (↑n + 1) (φ i)) → RH.ConnectWeil.PFMat (↑n) φ"},"RH.Flips.widenCore_of_dilation_galerkin":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hn : 1 ≤ n)","(ψ : ℕ → ℝ → ℝ)","(hψ : ∀ (k : ℕ), RH.Thesis.IsWindow 2 (ψ k))","(hcont : ∀ (N : ℕ), RH.Flips.DilationContinuous (fun i => ψ ↑i) (↑n + 1))","(hnd : ∀ (N : ℕ), RH.Flips.NondegAlong (fun i => ψ ↑i) (↑n + 1))","(hdense : ∀ (g : ℝ → ℝ),\n  RH.Thesis.IsWindow (↑n + 1) g →\n    RH.Thesis.poleMoment g = 0 →\n      ∃ N v,\n        (∀ (k : ℕ),\n            RH.Thesis.poleMoment (RH.ConnectWeil.combo (fun i => RH.Flips.dilate (RH.Flips.σ (↑n + 1)) (ψ ↑i)) (v k)) =\n              0) ∧\n          Filter.Tendsto\n            (fun k =>\n              RH.Thesis.weilForm (↑n)\n                (RH.ConnectWeil.combo (fun i => RH.Flips.dilate (RH.Flips.σ (↑n + 1)) (ψ ↑i)) (v k)))\n            Filter.atTop (nhds (RH.Thesis.weilForm (↑n) g)))"],"c":"RH.ConnectWeil.WidenCore n"},"RH.Hammer.WeilCohnElkies.pfLevel_of_magic":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hx : 1 < x)","(M : RH.Hammer.WeilCohnElkies.WeilMagic x)"],"c":"RH.Thesis.Transfer.PFLevel x"},"RH.Hammer.WeilCohnElkies.pfLevel_of_magic2":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hx : 1 < x)","(C : RH.Hammer.WeilCohnElkies.WeilMagic2 x)"],"c":"RH.Thesis.Transfer.PFLevel x"},"RH.Hammer.WeilCohnElkies.pfLevel_of_magicD":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hx : 1 < x)","(M : RH.Hammer.WeilCohnElkies.WeilMagicD x)"],"c":"RH.Thesis.Transfer.PFLevel x"},"RH.Hammer.WeilCohnElkies.pfLevel_of_magicE":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hx : 1 < x)","(C : RH.Hammer.WeilCohnElkies.WeilMagicE x)"],"c":"RH.Thesis.Transfer.PFLevel x"},"RH.Hammer.WeilCohnElkies.pfLevel_of_magicP":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hx : 1 < x)","(C : RH.Hammer.WeilCohnElkies.WeilMagicP x)"],"c":"RH.Thesis.Transfer.PFLevel x"},"RH.Hammer.WidenTwo.widenCore_two_iff":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":[],"c":"RH.ConnectWeil.WidenCore 2 ↔\n  ∀ (g : ℝ → ℝ),\n    RH.Thesis.IsWindow 3 g →\n      RH.Thesis.poleMoment g = 0 → 0 ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WidenTwo.K2 τ"},"RH.Stitch.TransferStep.step_succ_of_widen_core":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hcore : ∀ (n : ℕ),\n  2 ≤ n →\n    RH.Thesis.Transfer.PFLevel ↑n →\n      ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g)","(n : ℕ)","(hn : 2 ≤ n)","(h : RH.Thesis.Transfer.PFLevel ↑n)"],"c":"RH.Thesis.Transfer.PFLevel (↑n + 1)"},"RH.Stitch.TransferStep.transfer_step_of_widen_core":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hcore : ∀ (n : ℕ),\n  2 ≤ n →\n    RH.Thesis.Transfer.PFLevel ↑n →\n      ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g)","(x : ℝ)","(_ : 2 ≤ x)","(_ : RH.Thesis.Transfer.PFLevel x)","(y : ℝ)","(_ : x ≤ y)","(_ : y ≤ x + 1)"],"c":"RH.Thesis.Transfer.PFLevel y"},"RH.Stitch.TransferStep.widen_core_of_step":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hstep : ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y)","(n : ℕ)","(_ : 2 ≤ n)","(_ : RH.Thesis.Transfer.PFLevel ↑n)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow (↑n + 1) g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm (↑n) g"},"RH.Stitch.riemannHypothesis_of_widen_core":{"o":false,"d":true,"e":false,"l":true,"ro":[],"h":["(hcore : ∀ (n : ℕ),\n  2 ≤ n →\n    RH.Thesis.Transfer.PFLevel ↑n →\n      ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g)"],"c":"RiemannHypothesis"},"RH.Thesis.BanachWiden.widen_core_of_banach_approx":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(Q : ℕ → ℕ → (ℝ → ℝ) → ℝ)","(hpos : ∀ (n : ℕ),\n  2 ≤ n →\n    RH.Thesis.Transfer.PFLevel ↑n →\n      ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∀ (k : ℕ), 0 ≤ Q n k g)","(hbanach : ∀ (n : ℕ),\n  2 ≤ n →\n    ∀ (g : ℝ → ℝ),\n      RH.Thesis.IsWindow (↑n + 1) g →\n        RH.Thesis.poleMoment g = 0 →\n          ∃ κ,\n            0 ≤ κ ∧\n              κ < 1 ∧ ∀ (k : ℕ), |Q n (k + 1) g - RH.Thesis.weilForm (↑n) g| ≤ κ * |Q n k g - RH.Thesis.weilForm (↑n) g|)","(n : ℕ)","(_ : 2 ≤ n)","(_ : RH.Thesis.Transfer.PFLevel ↑n)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow (↑n + 1) g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm (↑n) g"},"RH.Thesis.Transfer.pfLevel_mono":{"o":false,"d":false,"e":false,"l":true,"ro":[],"h":["(hy : 1 < y)","(hyx : y ≤ x)","(h : RH.Thesis.Transfer.PFLevel x)"],"c":"RH.Thesis.Transfer.PFLevel y"},"RH.ZQSwitch.OneWindow.widenCore_iff_energy":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(n : ℕ)"],"c":"RH.ConnectWeil.WidenCore n ↔\n  ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),\n    (∀ (i : Fin N), RH.Thesis.IsWindow (↑n + 1) (φ i)) →\n      (RH.ZQSwitch.OneWindow.NonposPhoton (RH.ConnectWeil.gram (↑n) φ) (RH.ConnectWeil.poleVec φ) →\n          RH.ZQSwitch.OneWindow.NNP (RH.ConnectWeil.gram (↑n) φ)) ∧\n        (¬RH.ZQSwitch.OneWindow.NonposPhoton (RH.ConnectWeil.gram (↑n) φ) (RH.ConnectWeil.poleVec φ) →\n          RH.ZQSwitch.OneWindow.PSD (RH.ConnectWeil.gram (↑n) φ))"},"RH.ZQSwitch.OneWindow.widen_core_of_bddBelow":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hbdd : ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (↑n) g)","(hn : 1 ≤ n)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow (↑n + 1) g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm (↑n) g"},"RH.ZQSwitch.Rung.widen_core_of_rungMagic":{"o":false,"d":false,"e":false,"l":false,"ro":[],"h":["(hn : 2 ≤ n)","(C : RH.ZQSwitch.Rung.RungMagic n)","(g : ℝ → ℝ)","(_ : RH.Thesis.IsWindow (↑n + 1) g)","(_ : RH.Thesis.poleMoment g = 0)"],"c":"0 ≤ RH.Thesis.weilForm (↑n) g"}},"budget":{"path":"compute/receipts/2026-11-01_widen_budget","verdict":"NEG","lam":[{"n":2,"lam":0.5470347241556313,"conv":true,"pp":true},{"n":3,"lam":0.0009451034252279944,"conv":true,"pp":true},{"n":4,"lam":9.854893341904967e-08,"conv":false,"pp":true},{"n":5,"lam":3.1262629019909095e-12,"conv":false,"pp":true},{"n":6,"lam":8.182126357719845e-17,"conv":false,"pp":false},{"n":7,"lam":1.0527636561560982e-21,"conv":false,"pp":true},{"n":8,"lam":1.3681858159713816e-26,"conv":false,"pp":true},{"n":9,"lam":1.276456693125709e-31,"conv":false,"pp":true},{"n":10,"lam":1.4143956531218504e-36,"conv":false,"pp":false},{"n":11,"lam":1.2185961143657487e-41,"conv":false,"pp":true},{"n":12,"lam":1.2090358717110362e-46,"conv":false,"pp":false},{"n":13,"lam":1.3511556473367955e-50,"conv":false,"pp":true},{"n":14,"lam":8.775401088956254e-54,"conv":false,"pp":false},{"n":15,"lam":1.336104199977057e-57,"conv":false,"pp":false},{"n":16,"lam":1.079852685152924e-59,"conv":false,"pp":true},{"n":17,"lam":3.0245557732172064e-62,"conv":false,"pp":true},{"n":18,"lam":1.5734794830803607e-63,"conv":false,"pp":false},{"n":19,"lam":2.2730094536857972e-66,"conv":false,"pp":true},{"n":20,"lam":3.865072375247228e-68,"conv":false,"pp":false},{"n":21,"lam":4.3502104540770317e-69,"conv":false,"pp":false},{"n":22,"lam":4.101949318879953e-71,"conv":false,"pp":false},{"n":23,"lam":4.7714406368988556e-73,"conv":false,"pp":true},{"n":24,"lam":7.877881886295434e-73,"conv":false,"pp":false},{"n":25,"lam":2.5460932398904818e-74,"conv":false,"pp":true},{"n":26,"lam":1.408661006078911e-76,"conv":false,"pp":false},{"n":27,"lam":2.7884718324629796e-77,"conv":false,"pp":true},{"n":28,"lam":5.860457236873046e-79,"conv":false,"pp":false},{"n":29,"lam":3.6067132824143896e-79,"conv":false,"pp":true},{"n":30,"lam":1.7002068891727437e-80,"conv":false,"pp":false},{"n":31,"lam":6.256109352407875e-81,"conv":false,"pp":true},{"n":32,"lam":9.313123527390282e-83,"conv":false,"pp":true},{"n":33,"lam":1.2033074791974263e-82,"conv":false,"pp":false},{"n":34,"lam":3.306057904381121e-83,"conv":false,"pp":false},{"n":35,"lam":5.866817143887112e-84,"conv":false,"pp":false},{"n":36,"lam":2.053800942449285e-85,"conv":false,"pp":false},{"n":37,"lam":2.8586884979446246e-86,"conv":false,"pp":true},{"n":38,"lam":1.7439079561763077e-85,"conv":false,"pp":false},{"n":39,"lam":1.3475590113518841e-86,"conv":false,"pp":false},{"n":40,"lam":1.133324004998402e-87,"conv":false,"pp":false}],"zeta":{"Wn_h":0.3991093491221159,"d_arch":-0.24980779790174568,"d_old":0.0,"E_new":-0.14835644779514218,"lam3":0.0009451034252279944,"lam2":0.5470347241556313},"control":{"Wn_h":0.4000163129422105,"d_arch":-0.24958444070993577,"d_old":0.0,"E_new":-0.1509759571475667,"lam3":-0.0005440849152919874,"lam2":0.5470347241556313}},"counts":{"statements":4039,"open":8}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short = n => n.split('.').slice(-1)[0];
+const NODE = n => D.nodes[n] || null;
+const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
+  let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
+  if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
+  if (x.l) s += '<span class="badge b-live">live</span>';
+  if (x.e) s += '<span class="badge b-equiv">⟺ RH</span>'; else if (x.d) s += '<span class="badge b-door">door</span>'; return s; }
+const ref = n => `<a class="mono" href="${vlink(n)}">${esc(short(n))}</a> ${badges(n)}`;
+const vbadge = v => { const w = v.toLowerCase(); const c = /^neg/.test(w) ? 'b-neg' : /^pos/.test(w) ? 'b-pos' : 'b-other'; return `<span class="badge ${c}">${esc(v)}</span>`; };
+const recs = list => list.length ? `<div class="row">receipts naming it: ${list.map(r => `${esc(r.date)} <span class="mono">${esc(r.run)}</span> ${vbadge(r.verdict)}`).join(' · ')}</div>` : '';
+const tip = $('tip');
+function showTip(html, ev){ tip.innerHTML = html; tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; }
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) showTip(el.getAttribute('data-tip'), ev); else tip.style.display = 'none'; });
+
+// ---------- the map of holes ----------
+const KINDS = [
+  ['live', 'On the live path', 'the root rests on it: every sorryAx in FinalCheck comes from here'],
+  ['route', 'Routes of their own', 'a sealed door turns the hole\'s statement into RH; the root does not use it'],
+  ['door', 'Open doors', 'the hole is a door itself: the step from its hypothesis to RH is what is missing'],
+  ['input', 'Inputs below RH', 'statements that feed a sealed result short of RH'],
+];
+function renderMap(){
+  const rootN = NODE(D.root), ro = rootN ? rootN.ro : [];
+  $('lede').innerHTML = `${D.counts.open} frozen statements are open out of ${D.counts.statements}. Grouped by how they reach
+    <span class="mono">RiemannHypothesis</span>, all read off <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/graph.jsonl</span>:
+    which one the root rests on, which ones a sealed door turns into RH, which are doors themselves, and which feed something below RH.`;
+  $('rh-sub').innerHTML = `reached from <span class="mono">${esc(D.root)}</span> ${badges(D.root)}`;
+  $('cols').innerHTML = KINDS.map(([k, title, sub]) => {
+    const hs = D.holes.filter(h => h.kind === k);
+    return `<div class="col"><div class="stem${k === 'live' ? ' hot' : ''}"><i></i></div><h4>${title} (${hs.length})</h4><div class="ch">${sub}</div>${hs.map(card).join('') || '<div class="note2">none</div>'}</div>`;
+  }).join('');
+}
+function card(h){
+  const x = NODE(h.n);
+  return `<div class="card${h.kind === 'live' ? ' live' : ''}"><div>${badges(h.n)}</div>
+    <div class="nm"><a href="${vlink(h.n)}">${esc(h.n)}</a></div>
+    ${h.gloss ? `<div class="gl">${esc(h.gloss)}</div>` : ''}
+    ${h.strength ? `<div class="st">${esc(h.strength)}</div>` : ''}
+    ${h.doors.length ? `<div class="row">reaches RH through: ${h.doors.map(ref).join(' ')}</div>` : ''}
+    ${h.rel.map(r => `<div class="row">${esc(r.t)}: ${ref(r.n)}</div>`).join('')}
+    <div class="row">statements resting on it: ${h.dep.length ? h.dep.map(d => `<a class="mono" href="${vlink(d)}">${esc(short(d))}</a>`).join(', ') : 'none'}</div>
+    ${recs(h.rec)}
+    ${h.note ? `<div class="note"><b>Intake note</b> (<span class="mono">${esc(h.note[0])}</span>): ${esc(h.note[1])}</div>` : ''}
+    <div class="lean">${esc((x.h.length ? x.h.join(' ') + '\n' : '') + '⊢ ' + x.c)}</div></div>`;
+}
+
+// ---------- the margin ----------
+function niceTicks(lo, hi, n){ const span = hi - lo || 1, s0 = span / n, p = Math.pow(10, Math.floor(Math.log10(s0))), e = s0 / p;
+  const st = (e >= 5 ? 10 : e >= 2 ? 5 : e >= 1 ? 2 : 1) * p, out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-12; v += st) out.push(+v.toPrecision(12)); return out; }
+function renderMargin(){
+  const B = D.budget; if (!B){ $('margin-s').style.display = 'none'; return; }
+  $('bpath').textContent = B.path; $('bverdict').textContent = B.verdict;
+  // λ(n) on a log axis
+  const box = $('c-lam'), W = Math.max(280, box.clientWidth), H = 260, m = {l: 54, r: 12, t: 12, b: 30};
+  const NMAX = 10, pts = B.lam.filter(p => p.lam > 0 && p.n <= NMAX), ns = pts.map(p => p.n), ly = pts.map(p => Math.log10(p.lam));
+  const hidden = B.lam.filter(p => p.n > NMAX).length;
+  const x0 = Math.min(...ns) - 0.5, x1 = Math.max(...ns) + 0.5, y0 = Math.floor(Math.min(...ly) / 5) * 5, y1 = 1;
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}"><g class="ax">`;
+  for (let v = y0; v <= 0; v += 5){ s += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${m.l - 6}" y="${sy(v) + 3.5}" text-anchor="end">1e${v}</text>`; }
+  for (const v of niceTicks(x0 + 1, x1 - 1, 6)) s += `<text x="${sx(v)}" y="${H - m.b + 16}" text-anchor="middle">${v}</text>`;
+  s += `</g><text x="${W - m.r}" y="${H - 2}" text-anchor="end" class="lbl muted" style="font-size:10.5px">level n</text>`;
+  let d = ''; pts.forEach((p, i) => { d += (i ? 'L' : 'M') + sx(p.n).toFixed(1) + ',' + sy(Math.log10(p.lam)).toFixed(1); });
+  s += `<path d="${d}" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>`;
+  for (const p of pts){ const X = sx(p.n), Y = sy(Math.log10(p.lam)), t = `<b>λ(${p.n}) = ${p.lam.toExponential(4)}</b><br>${p.conv ? 'converged under the receipt\'s rule' : 'not converged: the basis sizes disagree'}${p.pp ? '' : '<br>Λ(' + (p.n - 1) + ') = 0: no new prime entered on the way here'}`;
+    s += p.conv ? `<circle data-tip="${esc(t)}" cx="${X}" cy="${Y}" r="5" style="fill:var(--ink);stroke:var(--panel);stroke-width:2"/>`
+      : `<circle data-tip="${esc(t)}" cx="${X}" cy="${Y}" r="3.5" style="fill:var(--panel);stroke:var(--muted);stroke-width:1.3"/>`; }
+  const c = pts.filter(p => p.conv);
+  c.forEach((p, i) => { s += `<text x="${sx(p.n) + 10}" y="${sy(Math.log10(p.lam)) + 4 + i * 12}" class="lbl">λ(${p.n}) = ${p.lam < 0.01 ? p.lam.toExponential(3) : p.lam.toFixed(4)}</text>`; });
+  if (hidden) s += `<text x="${W - m.r - 4}" y="${m.t + 12}" text-anchor="end" class="lbl muted" style="font-size:10.5px">n = ${NMAX + 1} … ${NMAX + hidden + 1} not shown: basis sizes disagree by orders of magnitude</text>`;
+  box.innerHTML = s + '</svg>';
+  // the step 2 → 3: two waterfalls on one axis
+  const sb = $('c-step'), W2 = Math.max(280, sb.clientWidth), H2 = 280, m2 = {l: 46, r: 10, t: 14, b: 54};
+  const cases = [['ζ', B.zeta], ['control', B.control]].filter(c => c[1]);
+  const steps = c => [['W₂(Πg₀)', c.Wn_h, 'start'], ['Δ arch', c.d_arch], ['Δ old primes', c.d_old], ['E new: prime 2', c.E_new], ['λ(3)', c.lam3, 'end']];
+  const ymax = Math.max(...cases.map(c => c[1].Wn_h)) * 1.12, ymin = -0.03;
+  const sy2 = v => m2.t + (1 - (v - ymin) / (ymax - ymin)) * (H2 - m2.t - m2.b);
+  const groupW = (W2 - m2.l - m2.r) / cases.length, bw = Math.min(34, groupW / 6.5);
+  let t2 = `<svg viewBox="0 0 ${W2} ${H2}"><g class="ax">`;
+  for (const v of niceTicks(ymin, ymax, 4)) t2 += `<line x1="${m2.l}" x2="${W2 - m2.r}" y1="${sy2(v)}" y2="${sy2(v)}"/><text x="${m2.l - 6}" y="${sy2(v) + 3.5}" text-anchor="end">${+v.toPrecision(3)}</text>`;
+  t2 += `</g><line x1="${m2.l}" x2="${W2 - m2.r}" y1="${sy2(0)}" y2="${sy2(0)}" style="stroke:var(--muted)"/>`;
+  cases.forEach(([lab, c], gi) => {
+    const gx = m2.l + gi * groupW; let run = 0;
+    steps(c).forEach(([name, v, role], k) => {
+      const X = gx + groupW * (k + 0.75) / 5.5;
+      let a, b; if (role === 'start'){ a = 0; b = v; run = v; } else if (role === 'end'){ a = 0; b = v; } else { a = run; b = run + v; run = b; }
+      const top = sy2(Math.max(a, b)), bot = sy2(Math.min(a, b)), col = role === 'end' ? (v >= 0 ? 'var(--pos)' : 'var(--neg)') : role === 'start' ? 'var(--ink)' : v < 0 ? 'var(--neg)' : 'var(--pos)';
+      const t = `<b>${lab}: ${name}</b><br>${v >= 0 ? '+' : ''}${Math.abs(v) < 0.01 && v !== 0 ? v.toExponential(4) : v.toFixed(4)}`;
+      t2 += `<rect data-tip="${esc(t)}" x="${X - bw / 2}" y="${top}" width="${bw}" height="${Math.max(1.5, bot - top)}" rx="3" style="fill:${col};opacity:${role ? 1 : .8}"/>`;
+      if (role === 'end') t2 += `<text x="${X}" y="${Math.min(top, sy2(0)) - 6}" text-anchor="middle" class="lbl" style="font-weight:650">${v >= 0 ? '+' : '−'}${Math.abs(v).toExponential(2)}</text>`;
+      t2 += `<text x="${X}" y="${H2 - m2.b + 14}" text-anchor="end" transform="rotate(-35 ${X} ${H2 - m2.b + 14})" class="lbl muted" style="font-size:10px">${name}</text>`;
+    });
+    t2 += `<text x="${gx + groupW / 2}" y="${m2.t + 2}" text-anchor="middle" class="lbl" style="font-weight:650">${lab}</text>`;
+  });
+  sb.innerHTML = t2 + '</svg>';
+  if (B.zeta && B.control) $('step-note').innerHTML = `ζ: ${B.zeta.Wn_h.toFixed(4)} ${B.zeta.d_arch.toFixed(4)} ${B.zeta.d_old >= 0 ? '+ ' + B.zeta.d_old.toFixed(4) : B.zeta.d_old.toFixed(4)} ${B.zeta.E_new.toFixed(4)} = λ(3) = <b>${B.zeta.lam3.toExponential(3)}</b>.
+    The margin is what is left of terms of size 0.4. The control raises the prime-2 weight by 1 %: its new-prime term moves by ${(B.control.E_new - B.zeta.E_new).toFixed(4)}
+    and its λ(3) = <b>${B.control.lam3.toExponential(3)}</b>, negative. The rung at n = 2 holds for ζ, by a margin smaller than a 1 % change in one prime's weight.`;
+}
+
+// ---------- ways around the core ----------
+function wayCard(w){
+  return `<div class="card"><div>${badges(w.n)}</div><div class="nm"><a href="${vlink(w.n)}">${esc(short(w.n))}</a></div>
+    ${w.gloss ? `<div class="gl">${esc(w.gloss)}</div>` : ''}
+    ${w.need.length && w.kind === 'in' ? `<div class="lean">needs: ${esc(w.need.join(' '))}</div>` : ''}
+    ${recs(w.rec)}</div>`;
+}
+function renderWays(){
+  const by = k => D.ways.filter(w => w.kind === k);
+  $('w-in').innerHTML = by('in').map(wayCard).join('') || '<div class="note2">none</div>';
+  $('w-same').innerHTML = by('same').map(wayCard).join('') || '<div class="note2">none</div>';
+  $('w-out').innerHTML = by('out').concat(by('tool')).map(wayCard).join('') || '<div class="note2">none</div>';
+  $('foot').innerHTML = `Generated by <span class="mono">scripts/holesview.py</span> from <span class="mono">dag/routes.jsonl</span>, <span class="mono">dag/graph.jsonl</span>,
+    <span class="mono">compute/INDEX.md</span> and the receipt <span class="mono">${esc(D.budget ? D.budget.path : '')}</span>. Statuses, hypotheses and what rests on what are Lean's;
+    glosses, strength labels and the intake note are fixed text keyed to frozen names. λ(n) and the step budget are the receipt's numbers, J = 80, dps 150.`;
+}
+
+renderMap(); renderMargin(); renderWays();
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderMargin, 120); });
+</script>
+</body>
+</html>

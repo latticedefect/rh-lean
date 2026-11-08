@@ -180,7 +180,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h1>Photon and cusp</h1>
   <nav><a href="#all-s">Every level</a><a href="#one-s">One level</a><a href="#law-s">The law</a><a href="#win-s">Window side</a><a href="#dict-s">Dictionary</a></nav>
   <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="holes.html">Holes</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
