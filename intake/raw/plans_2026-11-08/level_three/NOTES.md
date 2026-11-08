@@ -14,6 +14,8 @@ or the lock; `FinalCheck` and `dag/ROUTES.md` are unchanged. The live route's en
     gitignored `.lake/band_port_scratch`), `Bridge.lean` (`PFLevel 3` from the six hypotheses), `Scalars.lean` (five of them
     kernel-checked; level 3 from the block).
   * `closure/` — the exact declaration closure of the band theorems (`band_decl_graph.jsonl`, `band_closure.txt`, the extractor).
+  * `kernel_block/` — the block in the kernel, not built: the last step (a `70 × 70` LDLᵀ identity under `decide +kernel`) measured
+    at 41 s; what the entries need, and what exists, in its `NOTES.md`.
   * The full-line exact route, same day, not used by the band port: `Cutoff.lean` (48), `Complement.lean` (12), `Arch.lean` (8),
     `MatrixForm.lean` (10), `Cross.lean` (6), `ZeroSquares.lean` (2); all standard axioms. It stopped at the coupling bound
     (the window edge; see "Coupling" below).
