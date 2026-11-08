@@ -4558,3 +4558,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   steps 2, 3, 4** (margins 1.13, 0.65, 0.35; refuted for `ζ` at every step) and is refuted from step 5, the first split prime (`5` enters with
   weight 2, `E_new = −0.71`), through 11. Controls: `ζ` reproduction of `widen_budget` exact, residuals 8.7e−100. This is about these two
   inequalities on the even Legendre basis only, not about other transfer arguments or the `ℚ(i)` route.
+
+### 2026-11-08 — the magic function's transport without the taper (Tom: "run it")
+- NEG (as registered, for the selection-rule reading only; `magic_transport_untapered`, receipt
+  `compute/receipts/2026-11-08_magic_transport_untapered/`, registered in `6a4366fc`): thesis script 160's transport of the dim-8 magic
+  function g into level-x windows, rerun with g on 0 < u < 2 from the port's proved continuation (`aRadial_eq_another_integral_main`,
+  `bRadial_eq_another_integral_main`) in place of the u < 2 taper. Gates pass: continuation = Laplace route to 2.3e−29 on u > 2,
+  g(10⁻⁴) = 0.99973, zeros at u = 4, 6, continuous across u = 2; the control reproduces 160 (W 0.639 / 0.185, overlap 7.4e−5 / 2.7e−3).
+  Untapered, the image's overlap with the certified minimiser is **0.995 (x = 5) and 0.988 (x = 13)**, not ≈ 0: the selection rule S is
+  refuted and 160's near-orthogonality was the taper. Reported alongside: W = 0.0076 / 0.0031 (> 0) against λ_min = 4.8e−13 / 1.3e−18 in
+  this six-mode basis; capture 0.999 / 0.997; overlap with m0 0.71 / 0.53; 160's P-160b criterion (overlap with v above every single
+  mode, 0.909 / 0.760) now holds at both levels. Caveat: v is mostly the k = 1 mode, so part of the overlap is any k = 1-led even profile;
+  six modes only. Nothing frozen.
