@@ -91,6 +91,8 @@ table.data th,table.data td{border:1px solid var(--line);padding:2px 6px;text-al
 table.data th{color:var(--muted);font-weight:600}
 details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .tw{overflow-x:auto}
+.btn{font:inherit;font-size:13px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--soft)}
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
   border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
@@ -99,7 +101,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav><a href="#spiral-s">Spiral</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -120,14 +122,38 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div id="c-spiral"></div>
       <div class="legend"><span><span class="sw" style="background:var(--div-neg)"></span>backward (retrograde): k &lt; 0, θ falls</span>
         <span><span class="sw" style="background:var(--arch)"></span>forward (prograde): k &gt; 0, θ rises</span>
-        <span><span class="dot" style="background:var(--zero)"></span>zeros of ζ on the line, at their heights</span>
-        <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>θ a multiple of π, on the dotted axis (right: 0, ±2π, …; left: ±π, ±3π, …)</span></div>
+        <span><span class="dot" style="background:var(--zero)"></span>zeros of ζ on the line, at their heights, labelled θ(γ)/π (up to 16 zeros; hover for more)</span>
+        <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>θ a multiple of π (Gram points), on the horizontal dotted axis (right: 0, ±2π, …; left: ±π, ±3π, …)</span>
+        <span>vertical dotted axis: θ = π/2 + nπ, half way between Gram points</span></div>
     </div>
     <div>
       <div class="stats" id="sp-stats"></div>
       <p class="note" id="sp-note"></p>
     </div>
   </div>
+</section>
+
+<section id="zeta-s">
+  <h2>Turning the Kerr factor into ζ</h2>
+  <p class="lede">On the critical line ζ(½ + it) is a curve in the complex plane, and it passes through 0 at every zero. Multiply it
+  by the Kerr phase e<sup>iθ(t)</sup>, the angle of the spiral above, and every point of the curve lands on the real axis: the result
+  is Hardy's real function Z(t). Slide the turn from u = 0 (ζ itself) to u = 1 (Z). The colour is the sign of Z(t), so each loop of ζ
+  between two zeros folds onto one half of the real axis.</p>
+  <div class="card facts" id="zfacts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="us">multiply ζ(½ + it) by e<sup>iuθ(t)</sup>: u = <b id="uv"></b></label><input id="us" type="range" min="0" max="1" step="0.01" value="0"></div>
+    <button class="btn" id="play" type="button">Turn ζ into Z</button>
+  </div><p class="note" style="margin:6px 0 0">t runs from 0 to T, the T set in the spiral section.</p></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>e<sup>iuθ(t)</sup> · ζ(½ + it) in the complex plane</h4><div class="cap" id="turn-cap"></div><div id="c-turn"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--div-pos)"></span>Z(t) &gt; 0</span><span><span class="sw" style="background:var(--div-neg)"></span>Z(t) &lt; 0</span>
+        <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>0: the curve passes here at every zero</span></div></div>
+    <div><div class="stats" id="zt-stats"></div><p class="note" id="zt-note"></p></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><h4>Z(t) against θ(t)/π: where the zeros show up in the Kerr phase</h4><div class="cap" id="zp-cap"></div><div id="c-zp"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--div-pos)"></span>Z(t) &gt; 0</span><span><span class="sw" style="background:var(--div-neg)"></span>Z(t) &lt; 0</span>
+      <span><span class="dot" style="background:var(--zero)"></span>a zero, labelled with θ(γ)/π</span><span>vertical lines at whole numbers: Gram points gₙ, θ = nπ</span></div></div>
+  <p class="note" id="zp-note"></p>
 </section>
 
 <section id="phase-s">
@@ -170,7 +196,7 @@ browser: pictures of the definitions, not receipts and not statuses.</footer>
 </main>
 <div id="tip"></div>
 <script>
-const D = {"nodes":{"RH.Thesis.Kerr.gammaFactor_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Kerr.rsTheta_hasDerivAt":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.B.theta_eq_rsTheta_add_int":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":true,"d":false,"e":false,"l":true,"ro":[]}},"A":[{"x":2.9899999999922406,"l":1.1153866608229457e-12},{"x":4.4816890703380645,"l":9.996518273996176e-11},{"x":7.38905609893065,"l":-0.00882290793265834},{"x":12.182493960703473,"l":-0.534047325155818},{"x":20.085536923187668,"l":-0.8438364724331324},{"x":33.11545195869231,"l":-1.0994882155263233},{"x":54.598150033144236,"l":-1.3364045492593701}],"B":[{"x":7.38905609893065,"P":5,"l":-0.00882290793265834},{"x":7.38905609893065,"P":7,"l":-3.8403665326667945e-16},{"x":12.182493960703473,"P":5,"l":-0.534047325155818},{"x":12.182493960703473,"P":7,"l":-0.15754077517642562},{"x":12.182493960703473,"P":11,"l":-4.6854052737828766e-15},{"x":20.085536923187668,"P":5,"l":-0.8438364724331324},{"x":20.085536923187668,"P":7,"l":-0.6152358211204771},{"x":20.085536923187668,"P":11,"l":-0.4777873527726385},{"x":20.085536923187668,"P":13,"l":-0.25866016185730434},{"x":20.085536923187668,"P":17,"l":-0.12687269032977058},{"x":20.085536923187668,"P":19,"l":-4.475388081716714e-15},{"x":33.11545195869231,"P":5,"l":-1.0994882155263233},{"x":33.11545195869231,"P":7,"l":-0.8880781100175295},{"x":33.11545195869231,"P":11,"l":-0.7280323749076538},{"x":33.11545195869231,"P":13,"l":-0.8276228101107836},{"x":33.11545195869231,"P":17,"l":-0.709518206504594},{"x":33.11545195869231,"P":19,"l":-0.48044785540902185},{"x":33.11545195869231,"P":23,"l":-0.2719000787188616},{"x":33.11545195869231,"P":29,"l":-0.20445889230789588},{"x":33.11545195869231,"P":31,"l":-1.0383362601460686e-14},{"x":54.598150033144236,"P":5,"l":-1.3364045492593701},{"x":54.598150033144236,"P":7,"l":-1.0330864370048154},{"x":54.598150033144236,"P":11,"l":-1.0509485331389725},{"x":54.598150033144236,"P":13,"l":-0.8875409954326748},{"x":54.598150033144236,"P":17,"l":-1.1480620315146761},{"x":54.598150033144236,"P":19,"l":-0.8779414855977631},{"x":54.598150033144236,"P":23,"l":-0.8450198841619508},{"x":54.598150033144236,"P":29,"l":-0.6782074228050202},{"x":54.598150033144236,"P":31,"l":-0.6810501073426405},{"x":54.598150033144236,"P":37,"l":-0.5992158778695915},{"x":54.598150033144236,"P":41,"l":-0.47959024124745714},{"x":54.598150033144236,"P":43,"l":-0.318029294249124},{"x":54.598150033144236,"P":47,"l":-0.02361894291140387},{"x":54.598150033144236,"P":53,"l":-2.2297341011193548e-14}],"verdict":"NEG","rec":"compute/receipts/2026-10-31_kerr_235"};
+const D = {"nodes":{"RH.Thesis.Kerr.gammaFactor_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Kerr.rsTheta_hasDerivAt":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.B.theta_eq_rsTheta_add_int":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":true,"d":false,"e":false,"l":true,"ro":[]},"RH.Counting.C.hardy_real":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.zeta_critical_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.zeta_critical_zero_iff_hardyZ":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.Zr_eq_amp_mul_hardyZ":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Hardy.hardy_zeta":{"o":false,"d":false,"e":false,"l":false,"ro":[]}},"A":[{"x":2.9899999999922406,"l":1.1153866608229457e-12},{"x":4.4816890703380645,"l":9.996518273996176e-11},{"x":7.38905609893065,"l":-0.00882290793265834},{"x":12.182493960703473,"l":-0.534047325155818},{"x":20.085536923187668,"l":-0.8438364724331324},{"x":33.11545195869231,"l":-1.0994882155263233},{"x":54.598150033144236,"l":-1.3364045492593701}],"B":[{"x":7.38905609893065,"P":5,"l":-0.00882290793265834},{"x":7.38905609893065,"P":7,"l":-3.8403665326667945e-16},{"x":12.182493960703473,"P":5,"l":-0.534047325155818},{"x":12.182493960703473,"P":7,"l":-0.15754077517642562},{"x":12.182493960703473,"P":11,"l":-4.6854052737828766e-15},{"x":20.085536923187668,"P":5,"l":-0.8438364724331324},{"x":20.085536923187668,"P":7,"l":-0.6152358211204771},{"x":20.085536923187668,"P":11,"l":-0.4777873527726385},{"x":20.085536923187668,"P":13,"l":-0.25866016185730434},{"x":20.085536923187668,"P":17,"l":-0.12687269032977058},{"x":20.085536923187668,"P":19,"l":-4.475388081716714e-15},{"x":33.11545195869231,"P":5,"l":-1.0994882155263233},{"x":33.11545195869231,"P":7,"l":-0.8880781100175295},{"x":33.11545195869231,"P":11,"l":-0.7280323749076538},{"x":33.11545195869231,"P":13,"l":-0.8276228101107836},{"x":33.11545195869231,"P":17,"l":-0.709518206504594},{"x":33.11545195869231,"P":19,"l":-0.48044785540902185},{"x":33.11545195869231,"P":23,"l":-0.2719000787188616},{"x":33.11545195869231,"P":29,"l":-0.20445889230789588},{"x":33.11545195869231,"P":31,"l":-1.0383362601460686e-14},{"x":54.598150033144236,"P":5,"l":-1.3364045492593701},{"x":54.598150033144236,"P":7,"l":-1.0330864370048154},{"x":54.598150033144236,"P":11,"l":-1.0509485331389725},{"x":54.598150033144236,"P":13,"l":-0.8875409954326748},{"x":54.598150033144236,"P":17,"l":-1.1480620315146761},{"x":54.598150033144236,"P":19,"l":-0.8779414855977631},{"x":54.598150033144236,"P":23,"l":-0.8450198841619508},{"x":54.598150033144236,"P":29,"l":-0.6782074228050202},{"x":54.598150033144236,"P":31,"l":-0.6810501073426405},{"x":54.598150033144236,"P":37,"l":-0.5992158778695915},{"x":54.598150033144236,"P":41,"l":-0.47959024124745714},{"x":54.598150033144236,"P":43,"l":-0.318029294249124},{"x":54.598150033144236,"P":47,"l":-0.02361894291140387},{"x":54.598150033144236,"P":53,"l":-2.2297341011193548e-14}],"verdict":"NEG","rec":"compute/receipts/2026-10-31_kerr_235"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
@@ -291,6 +317,7 @@ function renderSpiral(){
   for (const tv of niceTicks(0, TT, 4)){ if (tv <= 0 || tv > TT) continue; const rr = sc * rad(tv);
     s += `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" style="fill:none;stroke:var(--grid)"/><text x="${cx + 4}" y="${(cy - rr - 3).toFixed(1)}" class="lbl muted" style="font-size:10.5px">t = ${tv}</text>`; }
   s += `<line x1="${pad - 18}" x2="${W - pad + 18}" y1="${cy}" y2="${cy}" style="stroke:var(--muted);stroke-dasharray:2 4;opacity:.7"/>`;
+  s += `<line x1="${cx}" x2="${cx}" y1="${pad - 18}" y2="${H - pad + 18}" style="stroke:var(--muted);stroke-dasharray:1 5;opacity:.6"/>`;
   const n = idx(TT), ks = idx(TSTAR), seg = (a, b) => { const out = []; for (let i = a; i <= b; i++){ const [X, Y] = XY(SR[i], STH[i]); out.push((i > a ? 'L' : 'M') + X.toFixed(1) + ',' + Y.toFixed(1)); } return out.join(''); };
   s += `<path d="${seg(0, Math.min(ks, n))}" style="fill:none;stroke:var(--div-neg);stroke-width:2;stroke-linecap:round"/>`;
   if (n > ks) s += `<path d="${seg(ks, n)}" style="fill:none;stroke:var(--arch);stroke-width:1.6;stroke-linejoin:round"/>`;
@@ -300,9 +327,12 @@ function renderSpiral(){
   for (const g of GRAM){ if (g.t > TT) break; const [X, Y] = XY(rad(g.t), g.n * Math.PI);
     const lab = g.back ? `θ = ${sup(g.n)}π at t = ${g.t.toFixed(4)}, on the backward stretch` : `Gram point g<sub>${sup(g.n)}</sub> = ${g.t.toFixed(4)}: θ = ${sup(g.n)}π`;
     s += `<g data-tip="${esc(lab)}"><circle cx="${X}" cy="${Y}" r="8" fill="transparent"/><circle cx="${X}" cy="${Y}" r="3.2" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5"/></g>`; }
+  const nzs = ZEROS.filter(z => z <= TT).length;
   ZEROS.forEach((z, k) => { if (z > TT) return; const th = thetaC(z), [X, Y] = XY(rad(z), th);
-    s += `<g data-tip="${esc(`zero ${k + 1}: ρ = ½ + ${z.toFixed(6)}i<br>θ(γ) = ${(th / Math.PI).toFixed(3)}π, so θ/π + 1 = ${(th / Math.PI + 1).toFixed(3)}`)}"><circle cx="${X}" cy="${Y}" r="9" fill="transparent"/>
-      <circle cx="${X}" cy="${Y}" r="4.5" style="fill:var(--zero);stroke:var(--panel);stroke-width:1.5"/></g>`; });
+    s += `<g data-tip="${esc(zeroTip(k))}"><circle cx="${X}" cy="${Y}" r="9" fill="transparent"/>
+      <circle cx="${X}" cy="${Y}" r="4.5" style="fill:var(--zero);stroke:var(--panel);stroke-width:1.5"/></g>`;
+    if (nzs <= 16){ const ux = Math.cos(th), uy = -Math.sin(th), lx = X + 17 * ux, ly = Y + 17 * uy + 4;
+      s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="lbl" style="font-size:10.5px;font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px">${sup((th / Math.PI).toFixed(2))}</text>`; } });
   s += `<circle cx="${cx}" cy="${cy}" r="2.5" style="fill:var(--ink)"/><text x="${cx + 6}" y="${cy + 14}" class="lbl muted" style="font-size:10.5px">t = 0</text>`;
   s += `<circle id="sp-mark" r="6" style="fill:none;stroke:var(--ink);stroke-width:2;display:none"/></svg>`;
   box.innerHTML = s;
@@ -318,6 +348,84 @@ function renderSpiral(){
   $('sp-note').innerHTML = `From t = 0 to ${TSTAR.toFixed(2)} the spiral turns backward through ${(-THMIN / Math.PI * 180).toFixed(0)}° (θ falls to ${THMIN.toFixed(3)}), because
     k(0) = ${SK[0].toFixed(4)} &lt; 0 and θ′ = k/2. After that k &gt; 0 and it turns forward faster and faster, about ½ log(t/2π) radians per unit of t.
     Up to T = ${TT.toFixed(1)}: ${nz} zeros found on the line, ${ng} Gram points on the forward branch, and θ(T)/π + 1 = ${(thetaC(TT) / Math.PI + 1).toFixed(2)}.`; }
+
+function zeroTip(k){ const z = ZEROS[k], q = thetaC(z) / Math.PI;
+  return `zero ${k + 1}: ρ = ½ + ${z.toFixed(6)}i<br>θ(γ)/π = ${sup(q.toFixed(4))}<br>θ(γ)/π + 1 − (${k + 1} − ½) = ${sup((q + 1 - (k + 0.5)).toFixed(4))}`; }
+
+// ---------- turning ζ by the Kerr phase ----------
+const DZ = 2 * DT, NZ = Math.round(TMAX / DZ), ZR = new Float64Array(NZ + 1), ZI = new Float64Array(NZ + 1), ZTH = new Float64Array(NZ + 1), ZZ = new Float64Array(NZ + 1);
+for (let i = 0; i <= NZ; i++){ const [r, im] = zetaHalf(i * DZ), th = STH[2 * i]; ZR[i] = r; ZI[i] = im; ZTH[i] = th; ZZ[i] = Math.cos(th) * r - Math.sin(th) * im; }
+let U = 0, PLAY = 0;
+function signRuns(n, xy, i0){ // paths of constant sign of Z, as [d, sign]
+  const out = []; let cur = null, d = '';
+  for (let i = i0 || 0; i <= n; i++){ const sg = ZZ[i] >= 0 ? 1 : -1, [X, Y] = xy(i), pt = X.toFixed(1) + ',' + Y.toFixed(1);
+    if (sg !== cur){ if (cur !== null){ d += 'L' + pt; out.push([d, cur]); } d = 'M' + pt; cur = sg; } else d += 'L' + pt; }
+  if (cur !== null) out.push([d, cur]); return out; }
+const runPaths = (runs, w) => runs.map(([d, sg]) => `<path d="${d}" style="fill:none;stroke:${sg > 0 ? 'var(--div-pos)' : 'var(--div-neg)'};stroke-width:${w};stroke-linejoin:round"/>`).join('');
+function renderZFacts(){
+  $('zfacts').innerHTML = `<div>${ref('RH.Counting.C.hardy_real')}: e<sup>iθ(t)</sup> · ζ(½ + it) = Z(t), a real number, for every real t. This is the turn at u = 1.</div>
+    <div>${ref('RH.Counting.C.zeta_critical_polar')}: read the other way, ζ(½ + it) = e<sup>−iθ(t)</sup> · Z(t): on the line ζ is Hardy's Z turned back by the Kerr phase.</div>
+    <div>${ref('RH.Counting.C.zeta_critical_zero_iff_hardyZ')}: ζ(½ + it) = 0 exactly when Z(t) = 0, so the zeros on the line are the sign changes of Z.</div>
+    <div>${ref('RH.Counting.C.Zr_eq_amp_mul_hardyZ')}: with the Kerr size as well, the completed Λ(½ + it) = π<sup>−s/2</sup>Γ(s/2)ζ(s) at s = ½ + it has real part
+      π<sup>−1/4</sup>|Γ(¼ + it/2)| · Z(t). The whole Kerr factor times ζ is the completed ζ, and its size never vanishes, so it has the same zeros.</div>
+    <div>${ref('RH.Hardy.hardy_zeta')}: above every height there is a zero on the line (Hardy).</div>`; }
+function renderTurn(){
+  $('uv').textContent = U.toFixed(2);
+  const box = $('c-turn'), W = Math.max(300, Math.min(box.clientWidth, 560)), H = W, cx = W / 2, cy = H / 2, pad = 26, n = Math.min(NZ, Math.round(TT / DZ));
+  let R = 0; for (let i = 0; i <= n; i++) R = Math.max(R, Math.hypot(ZR[i], ZI[i])); R *= 1.08;
+  const sc = (W / 2 - pad) / R, WR = new Float64Array(n + 1), WI = new Float64Array(n + 1); let imax = 0;
+  for (let i = 0; i <= n; i++){ const a = U * ZTH[i], c = Math.cos(a), si = Math.sin(a); WR[i] = c * ZR[i] - si * ZI[i]; WI[i] = si * ZR[i] + c * ZI[i]; imax = Math.max(imax, Math.abs(WI[i])); }
+  const xy = i => [cx + sc * WR[i], cy - sc * WI[i]];
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><g class="ax">`;
+  for (const v of niceTicks(-R, R, 4)){ if (Math.abs(v) < 1e-12) continue; const X = cx + sc * v, Y = cy - sc * v;
+    s += `<line x1="${X}" x2="${X}" y1="${pad - 10}" y2="${H - pad + 10}"/><line x1="${pad - 10}" x2="${W - pad + 10}" y1="${Y}" y2="${Y}"/>
+      <text x="${X}" y="${cy + 14}" text-anchor="middle">${sup(v)}</text><text x="${cx - 5}" y="${Y + 3.5}" text-anchor="end">${sup(v)}i</text>`; }
+  s += `</g><line x1="${pad - 14}" x2="${W - pad + 14}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="${pad - 14}" y2="${H - pad + 14}" style="stroke:var(--muted)"/>`;
+  s += `<text x="${W - pad + 12}" y="${cy - 6}" text-anchor="end" class="lbl muted" style="font-size:10.5px">Re</text><text x="${cx + 6}" y="${pad - 4}" class="lbl muted" style="font-size:10.5px">Im</text>`;
+  s += runPaths(signRuns(n, xy), U > 0.995 ? 2.4 : 1.6);
+  const [Xs, Ys] = xy(0); s += `<circle cx="${Xs}" cy="${Ys}" r="3" style="fill:var(--ink)"/><text x="${Xs}" y="${Ys - 8}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">t = 0</text>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="5" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.8"/><circle id="tu-mark" r="6" style="fill:none;stroke:var(--ink);stroke-width:2;display:none"/></svg>`;
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), mk = $('tu-mark');
+  svg.addEventListener('pointermove', ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+    let best = -1, bd = 1e9; for (let i = 0; i <= n; i++){ const [X, Y] = xy(i), d = (X - px) ** 2 + (Y - py) ** 2; if (d < bd){ bd = d; best = i; } }
+    if (bd > 300){ mk.style.display = 'none'; hideTip(); return; } const [X, Y] = xy(best); mk.setAttribute('cx', X); mk.setAttribute('cy', Y); mk.style.display = '';
+    const cpx = (a, b) => `${sup(a.toFixed(4))} ${b < 0 ? '−' : '+'} ${Math.abs(b).toFixed(4)}i`;
+    showTip(`t = ${(best * DZ).toFixed(2)}<br>ζ(½ + it) = ${cpx(ZR[best], ZI[best])}<br>θ(t) = ${ZTH[best].toFixed(4)}<br>turned: ${cpx(WR[best], WI[best])}<br>Z(t) = ${sup(ZZ[best].toFixed(4))}`, ev); ev.stopPropagation(); });
+  svg.addEventListener('pointerleave', () => { mk.style.display = 'none'; hideTip(); });
+  const nz = N0(TT);
+  $('turn-cap').textContent = `t from 0 to ${TT.toFixed(1)}; each point turned by the angle u·θ(t)` + (U > 0.995 ? ': the whole curve now lies on the real axis' : '');
+  $('zt-stats').innerHTML = [[`u = ${U.toFixed(2)}`, U < 0.005 ? 'ζ(½ + it) itself' : U > 0.995 ? 'turned all the way: Hardy\'s Z(t)' : 'part of the way from ζ to Z', true],
+    [U > 0.995 ? sup(fmtE(imax || 1e-300, 1)) : imax.toFixed(3), 'largest |imaginary part| on the curve'],
+    [`${nz}`, 'passes through 0: the zeros found on the line'],
+    [sup(fmtE(Math.exp(lgam(0.25, TT / 2)[0]) * Math.pow(Math.PI, -0.25), 3)), `π<sup>−1/4</sup>|Γ(¼ + iT/2)|, the Kerr size at T`],
+    [sup(ZR[0].toFixed(5)), 'ζ(½), where the curve starts (t = 0)']]
+    .map(([v, l, w]) => `<div class="stat${w ? ' wide' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('zt-note').innerHTML = `Turning keeps every point's distance from 0, so the curve passes through 0 at the same t for every u: the zeros do not move. What the
+    Kerr phase does is fold the loops of ζ onto the real line, so that each zero becomes a plain sign change of a real function. At u = 1 the imaginary part left is
+    float error in this browser's ζ, not part of the mathematics (${ref('RH.Counting.C.hardy_real')}).`; }
+function renderZP(){
+  const box = $('c-zp'), W = Math.max(300, box.clientWidth), H = 250, m = {l: 44, r: 14, t: 24, b: 34};
+  const i0 = Math.ceil(TSTAR / DZ), n = Math.min(NZ, Math.round(TT / DZ));
+  let ym = 0; for (let i = i0; i <= n; i++) ym = Math.max(ym, Math.abs(ZZ[i])); ym *= 1.18;
+  const x0 = ZTH[i0] / Math.PI, x1 = ZTH[n] / Math.PI, ints = []; for (let k = Math.ceil(x0); k <= x1; k++) ints.push(k);
+  const step = Math.max(1, Math.ceil(ints.length / Math.max(4, Math.floor(W / 46))));
+  const f = frame(W, H, m, [x0, x1], [-ym, ym], {xt: ints.filter(k => k % step === 0), xfmt: v => sup(v), xlab: 'θ(t)/π'});
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (const k of ints) s += `<line x1="${f.sx(k)}" x2="${f.sx(k)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--grid)"/>`;
+  s += f.s + runPaths(signRuns(n, i => [f.sx(ZTH[i] / Math.PI), f.sy(ZZ[i])], i0), 1.8);
+  const zs = []; ZEROS.forEach((z, k) => { if (z >= TSTAR && z <= TT) zs.push(k); });
+  zs.forEach((k, j) => { const q = thetaC(ZEROS[k]) / Math.PI, X = f.sx(q), Y = f.sy(0);
+    s += `<g data-tip="${esc(zeroTip(k))}"><circle cx="${X}" cy="${Y}" r="9" fill="transparent"/><circle cx="${X}" cy="${Y}" r="4.5" style="fill:var(--zero);stroke:var(--panel);stroke-width:1.5"/></g>`;
+    if (zs.length <= 20) s += `<text x="${X}" y="${j % 2 ? Y + 19 : Y - 10}" text-anchor="middle" class="lbl" style="font-size:10.5px;font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px">${sup(q.toFixed(2))}</text>`; });
+  box.innerHTML = s + '</svg>';
+  crosshair(box, W, m, [x0, x1], x => { let a = i0, b = n; while (b - a > 1){ const c = (a + b) >> 1; if (ZTH[c] / Math.PI < x) a = c; else b = c; }
+    return `θ/π = ${sup(x.toFixed(3))}<br>t = ${(a * DZ).toFixed(2)}<br>Z(t) = ${sup(ZZ[a].toFixed(4))}`; });
+  let one = 0, tot = 0; for (let k = Math.ceil(x0); k + 1 <= x1; k++){ tot++; const c = zs.filter(j => { const q = thetaC(ZEROS[j]) / Math.PI; return q >= k && q < k + 1; }).length; if (c === 1) one++; }
+  $('zp-cap').textContent = `the forward branch, t from ${TSTAR.toFixed(2)} to ${TT.toFixed(1)}; ${zs.length} zeros` + (zs.length > 20 ? ' (hover them for θ(γ)/π)' : ', each labelled with θ(γ)/π') + `; ${one} of ${tot} whole Gram intervals hold exactly one zero`;
+  $('zp-note').innerHTML = `Measured in the Kerr phase, the n-th zero shows up near θ/π = n − 3/2, half way between two Gram points: just below it the count is n − 1, just
+    above it n, and θ/π + 1 is the smooth count. Its distance from n − 3/2 is the small correction S in N(T) = θ(T)/π + 1 + S(T) (in each zero's tooltip). Between
+    consecutive Gram points Z usually changes sign once, so the colours mostly alternate from one whole number to the next.`; }
 
 // ---------- section 2: phase and zeros ----------
 function renderPhase(){
@@ -435,9 +543,13 @@ function renderAllText(){
 
 // ---------- wiring ----------
 let raf = 0;
-$('ts').addEventListener('input', e => { TT = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderSpiral(); renderPhase(); }); });
-renderFacts(); renderSpiral(); renderPhase(); renderAllText(); renderHeat(); renderLine();
-let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderSpiral(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+$('ts').addEventListener('input', e => { TT = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderSpiral(); renderTurn(); renderZP(); renderPhase(); }); });
+$('us').addEventListener('input', e => { cancelAnimationFrame(PLAY); U = +e.target.value; renderTurn(); });
+$('play').addEventListener('click', () => { cancelAnimationFrame(PLAY); const u0 = U > 0.995 ? 0 : U, t0 = performance.now(), dur = 2600 * (1 - u0);
+  const step = now => { const a = Math.min(1, (now - t0) / dur); U = u0 + (1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); $('us').value = U; renderTurn(); if (a < 1) PLAY = requestAnimationFrame(step); else { U = 1; $('us').value = 1; renderTurn(); } };
+  PLAY = requestAnimationFrame(step); });
+renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderPhase(); renderAllText(); renderHeat(); renderLine();
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderSpiral(); renderTurn(); renderZP(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>
