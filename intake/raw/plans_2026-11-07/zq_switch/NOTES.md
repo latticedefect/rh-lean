@@ -208,3 +208,10 @@ Intake only. 6 theorems, no `sorry`, standard axioms (`decide` for the three `χ
 * **Split primes do not stand out** (`compute/receipts/2026-11-07_golden_split`, registered a63b4880, verdict negative): through level 21
   the golden minimum falls `3.2–3.4×` per level (`m(21) = 1.1·10⁻⁸`, still positive); where the split prime 11 enters the drop is
   smaller (`2.91`) than its neighbours', where 19 enters it is the same. LIVE_PROOF §8 entry the same day.
+
+## Session close (2026-11-07, Tom: "lets move everything we have into the intake ... close it up")
+Files from this session, all intake: `MagicMap.lean` (45), `GoldenStep.lean` (3), `GoldenRH.lean` (6), this `NOTES.md`; receipts
+`compute/receipts/2026-11-07_golden_arch_ground` (inconclusive by its rule; λ_arch(4) = −0.1543), `…_golden_comb` (positive),
+`…_golden_split` (negative, LIVE_PROOF §8); generator `compute/sage/golden_comb/golden_comb.py`. Open where this stopped: rung 2
+(`widen_core` at `n = 2`) is open; the golden form is positive numerically through level 21 but decays (about `3.3×` per level), so
+`GoldenRH` gives no fixed gap; the Weil criterion for `ζ · L(χ₅)` and its explicit formula are not in Lean.

@@ -1,0 +1,37 @@
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_fourier_neg_of_even
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_even
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_isSonin_fourier
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_fourier_fourier_of_isSonin
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_isSonin_add
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_isSonin_smul
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_isSonin_pm_split
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_fourier_comp_div
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_integrable_theta_kernel
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_fourier_theta
+import Theorems.Thm_RH_Thesis_CC_Skel_Fourier_fourier_theta_of_eigen
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sector_add
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sector_isStarProjection_aux
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sectorPlus_isStarProjection
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sectorMinus_isStarProjection
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sector_mul
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sector_form_nonneg
+import Theorems.Thm_RH_Thesis_CC_Skel_FourierSector_sector_form_add
+
+#print axioms RH.Thesis.CC.Skel.Fourier.fourier_neg_of_even
+#print axioms RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_even
+#print axioms RH.Thesis.CC.Skel.Fourier.isSonin_fourier
+#print axioms RH.Thesis.CC.Skel.Fourier.fourier_fourier_of_isSonin
+#print axioms RH.Thesis.CC.Skel.Fourier.isSonin_add
+#print axioms RH.Thesis.CC.Skel.Fourier.isSonin_smul
+#print axioms RH.Thesis.CC.Skel.Fourier.isSonin_pm_split
+#print axioms RH.Thesis.CC.Skel.Fourier.fourier_comp_div
+#print axioms RH.Thesis.CC.Skel.Fourier.integrable_theta_kernel
+#print axioms RH.Thesis.CC.Skel.Fourier.fourier_theta
+#print axioms RH.Thesis.CC.Skel.Fourier.fourier_theta_of_eigen
+#print axioms RH.Thesis.CC.Skel.FourierSector.sector_add
+#print axioms RH.Thesis.CC.Skel.FourierSector.sector_isStarProjection_aux
+#print axioms RH.Thesis.CC.Skel.FourierSector.sectorPlus_isStarProjection
+#print axioms RH.Thesis.CC.Skel.FourierSector.sectorMinus_isStarProjection
+#print axioms RH.Thesis.CC.Skel.FourierSector.sector_mul
+#print axioms RH.Thesis.CC.Skel.FourierSector.sector_form_nonneg
+#print axioms RH.Thesis.CC.Skel.FourierSector.sector_form_add

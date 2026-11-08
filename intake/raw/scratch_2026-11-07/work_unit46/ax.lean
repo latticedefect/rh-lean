@@ -1,0 +1,219 @@
+import Theorems.Thm_RH_ZQSwitch_hyp_isotropic_axis
+import Theorems.Thm_RH_ZQSwitch_hyp_lagrangian
+import Theorems.Thm_RH_ZQSwitch_two_plane_lagrangian
+import Theorems.Thm_RH_ZQSwitch_polar_vanish
+import Theorems.Thm_RH_ZQSwitch_polar_detect
+import Theorems.Thm_RH_ZQSwitch_step_total_pos
+import Theorems.Thm_RH_ZQSwitch_step_parity
+import Theorems.Thm_RH_ZQSwitch_rtg_parity
+import Theorems.Thm_RH_ZQSwitch_reach_small
+import Theorems.Thm_RH_ZQSwitch_odd_reaches_one
+import Theorems.Thm_RH_ZQSwitch_even_never_one
+import Theorems.Thm_RH_ZQSwitch_one_stuck
+import Theorems.Thm_RH_ZQSwitch_cocycle_coboundary
+import Theorems.Thm_RH_ZQSwitch_rtg_pos
+import Theorems.Thm_RH_ZQSwitch_even_reaches_two
+import Theorems.Thm_RH_ZQSwitch_small_step_keeps_total
+import Theorems.Thm_RH_ZQSwitch_small_rtg_keeps_total
+import Theorems.Thm_RH_ZQSwitch_one_one_stuck
+import Theorems.Thm_RH_ZQSwitch_cocycle_identity
+import Theorems.Thm_RH_ZQSwitch_two_plane_lagrangian_finrank
+import Theorems.Thm_RH_ZQSwitch_Witt_no_negPlane_of_nonneg
+import Theorems.Thm_RH_ZQSwitch_Witt_hyp_neg_vector
+import Theorems.Thm_RH_ZQSwitch_Witt_negPlane_of_neg
+import Theorems.Thm_RH_ZQSwitch_Witt_no_negPlane_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_quad_option
+import Theorems.Thm_RH_ZQSwitch_OneWindow_dot_mulVec_symm
+import Theorems.Thm_RH_ZQSwitch_OneWindow_quad_shift
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pole_shift
+import Theorems.Thm_RH_ZQSwitch_OneWindow_shiftVec_surj
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_option_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_option_iff_of_delta_ne
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_option_iff_of_delta_zero
+import Theorems.Thm_RH_ZQSwitch_OneWindow_schur_pos_of_photon
+import Theorems.Thm_RH_ZQSwitch_OneWindow_crossAutocorr_comm_of_even
+import Theorems.Thm_RH_ZQSwitch_OneWindow_gram_symm
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_option_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_quad_photon
+import Theorems.Thm_RH_ZQSwitch_OneWindow_deep_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_step_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_photon_step
+import Theorems.Thm_RH_ZQSwitch_OneWindow_energy_unique
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_restrict
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_step_iff_of_neg
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_step_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_energy_mono
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_step_iff_of_neg
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_step_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_photon_step
+import Theorems.Thm_RH_ZQSwitch_OneWindow_chain_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_chain_crossing
+import Theorems.Thm_RH_ZQSwitch_OneWindow_quad_two
+import Theorems.Thm_RH_ZQSwitch_OneWindow_nnp_of_pfm
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_of_nnp_neg
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_of_nnp_zero
+import Theorems.Thm_RH_ZQSwitch_OneWindow_psd_of_pfm_pos
+import Theorems.Thm_RH_ZQSwitch_OneWindow_exists_null_of_no_photon
+import Theorems.Thm_RH_ZQSwitch_OneWindow_psd_of_pfm_no_photon
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posSpan_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_widenCore_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_pfm_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_isWindow_combo
+import Theorems.Thm_RH_ZQSwitch_OneWindow_stability_iff_posSpan
+import Theorems.Thm_RH_ZQSwitch_OneWindow_stability_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_rh_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_mathlibRH_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_quad_rankOne
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_psd
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_step_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posSpan_step_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_photon_whole_value
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_pfm_photon
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posSpan_iff_photon_window
+import Theorems.Thm_RH_ZQSwitch_OneWindow_weilForm_photon_window
+import Theorems.Thm_RH_ZQSwitch_OneWindow_base_level_two_iff
+import Theorems.Thm_RH_ZQSwitch_OneWindow_base_level_two_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_rankOne_agrees_on_photonFree
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_add_rankOne
+import Theorems.Thm_RH_ZQSwitch_OneWindow_not_posM_add_rankOne
+import Theorems.Thm_RH_ZQSwitch_OneWindow_photonFree_data_blind
+import Theorems.Thm_RH_ZQSwitch_OneWindow_nondegOn_iff_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_nondegAlong_of_energyAlong
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_of_energy_dilation
+import Theorems.Thm_RH_ZQSwitch_OneWindow_rung_two_of_energy
+import Theorems.Thm_RH_ZQSwitch_OneWindow_exists_pole_one
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfm_of_bddBelow
+import Theorems.Thm_RH_ZQSwitch_OneWindow_posM_iff_ge_neg_two
+import Theorems.Thm_RH_ZQSwitch_OneWindow_inv_energy_le
+import Theorems.Thm_RH_ZQSwitch_OneWindow_inv_energy_attained
+import Theorems.Thm_RH_ZQSwitch_OneWindow_energy_change
+import Theorems.Thm_RH_ZQSwitch_OneWindow_gram_two_sub
+import Theorems.Thm_RH_ZQSwitch_OneWindow_energy_prime_two
+import Theorems.Thm_RH_ZQSwitch_OneWindow_crossAutocorr_eq_zero_of_sep
+import Theorems.Thm_RH_ZQSwitch_OneWindow_exists_window_pole_pos
+import Theorems.Thm_RH_ZQSwitch_OneWindow_pfMat_of_bddBelow_span
+import Theorems.Thm_RH_ZQSwitch_OneWindow_photonFree_of_bddBelow
+import Theorems.Thm_RH_ZQSwitch_OneWindow_widen_core_of_bddBelow
+import Theorems.Thm_RH_ZQSwitch_OneWindow_rh_iff_bddBelow
+import Theorems.Thm_RH_ZQSwitch_OneWindow_weilForm_ge_of_magicP
+import Theorems.Thm_RH_ZQSwitch_OneWindow_energy_le_of_magicP
+import Theorems.Thm_RH_ZQSwitch_OneWindow_fullLevel_of_magicP
+import Theorems.Thm_RH_ZQSwitch_Rung_spectral_cos_ge
+import Theorems.Thm_RH_ZQSwitch_Rung_spectral_cossum_ge
+import Theorems.Thm_RH_ZQSwitch_Rung_Kx_succ
+import Theorems.Thm_RH_ZQSwitch_Rung_weilForm_ge_of_rungMagic
+import Theorems.Thm_RH_ZQSwitch_Rung_widen_core_of_rungMagic
+import Theorems.Thm_RH_ZQSwitch_Rung_riemannHypothesis_of_rungMagic
+
+#print axioms RH.ZQSwitch.hyp_isotropic_axis
+#print axioms RH.ZQSwitch.hyp_lagrangian
+#print axioms RH.ZQSwitch.two_plane_lagrangian
+#print axioms RH.ZQSwitch.polar_vanish
+#print axioms RH.ZQSwitch.polar_detect
+#print axioms RH.ZQSwitch.step_total_pos
+#print axioms RH.ZQSwitch.step_parity
+#print axioms RH.ZQSwitch.rtg_parity
+#print axioms RH.ZQSwitch.reach_small
+#print axioms RH.ZQSwitch.odd_reaches_one
+#print axioms RH.ZQSwitch.even_never_one
+#print axioms RH.ZQSwitch.one_stuck
+#print axioms RH.ZQSwitch.cocycle_coboundary
+#print axioms RH.ZQSwitch.rtg_pos
+#print axioms RH.ZQSwitch.even_reaches_two
+#print axioms RH.ZQSwitch.small_step_keeps_total
+#print axioms RH.ZQSwitch.small_rtg_keeps_total
+#print axioms RH.ZQSwitch.one_one_stuck
+#print axioms RH.ZQSwitch.cocycle_identity
+#print axioms RH.ZQSwitch.two_plane_lagrangian_finrank
+#print axioms RH.ZQSwitch.Witt.no_negPlane_of_nonneg
+#print axioms RH.ZQSwitch.Witt.hyp_neg_vector
+#print axioms RH.ZQSwitch.Witt.negPlane_of_neg
+#print axioms RH.ZQSwitch.Witt.no_negPlane_iff
+#print axioms RH.ZQSwitch.OneWindow.quad_option
+#print axioms RH.ZQSwitch.OneWindow.dot_mulVec_symm
+#print axioms RH.ZQSwitch.OneWindow.quad_shift
+#print axioms RH.ZQSwitch.OneWindow.pole_shift
+#print axioms RH.ZQSwitch.OneWindow.shiftVec_surj
+#print axioms RH.ZQSwitch.OneWindow.pfm_option_iff
+#print axioms RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_ne
+#print axioms RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_zero
+#print axioms RH.ZQSwitch.OneWindow.schur_pos_of_photon
+#print axioms RH.ZQSwitch.OneWindow.crossAutocorr_comm_of_even
+#print axioms RH.ZQSwitch.OneWindow.gram_symm
+#print axioms RH.ZQSwitch.OneWindow.pfMat_option_iff
+#print axioms RH.ZQSwitch.OneWindow.quad_photon
+#print axioms RH.ZQSwitch.OneWindow.deep_iff
+#print axioms RH.ZQSwitch.OneWindow.pfm_step_iff
+#print axioms RH.ZQSwitch.OneWindow.photon_step
+#print axioms RH.ZQSwitch.OneWindow.energy_unique
+#print axioms RH.ZQSwitch.OneWindow.pfm_restrict
+#print axioms RH.ZQSwitch.OneWindow.pfm_step_iff_of_neg
+#print axioms RH.ZQSwitch.OneWindow.pfm_step_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.energy_mono
+#print axioms RH.ZQSwitch.OneWindow.pfMat_step_iff_of_neg
+#print axioms RH.ZQSwitch.OneWindow.pfMat_step_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.pfMat_photon_step
+#print axioms RH.ZQSwitch.OneWindow.chain_iff
+#print axioms RH.ZQSwitch.OneWindow.chain_crossing
+#print axioms RH.ZQSwitch.OneWindow.quad_two
+#print axioms RH.ZQSwitch.OneWindow.nnp_of_pfm
+#print axioms RH.ZQSwitch.OneWindow.pfm_of_nnp_neg
+#print axioms RH.ZQSwitch.OneWindow.pfm_of_nnp_zero
+#print axioms RH.ZQSwitch.OneWindow.psd_of_pfm_pos
+#print axioms RH.ZQSwitch.OneWindow.exists_null_of_no_photon
+#print axioms RH.ZQSwitch.OneWindow.psd_of_pfm_no_photon
+#print axioms RH.ZQSwitch.OneWindow.pfm_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.posM_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.posSpan_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.pfMat_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.widenCore_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.posM_iff_pfm_energy
+#print axioms RH.ZQSwitch.OneWindow.isWindow_combo
+#print axioms RH.ZQSwitch.OneWindow.stability_iff_posSpan
+#print axioms RH.ZQSwitch.OneWindow.stability_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.rh_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.mathlibRH_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.quad_rankOne
+#print axioms RH.ZQSwitch.OneWindow.posM_iff_psd
+#print axioms RH.ZQSwitch.OneWindow.posM_step_iff
+#print axioms RH.ZQSwitch.OneWindow.posSpan_step_iff
+#print axioms RH.ZQSwitch.OneWindow.photon_whole_value
+#print axioms RH.ZQSwitch.OneWindow.posM_iff_pfm_photon
+#print axioms RH.ZQSwitch.OneWindow.posSpan_iff_photon_window
+#print axioms RH.ZQSwitch.OneWindow.weilForm_photon_window
+#print axioms RH.ZQSwitch.OneWindow.base_level_two_iff
+#print axioms RH.ZQSwitch.OneWindow.base_level_two_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.rankOne_agrees_on_photonFree
+#print axioms RH.ZQSwitch.OneWindow.pfm_add_rankOne
+#print axioms RH.ZQSwitch.OneWindow.not_posM_add_rankOne
+#print axioms RH.ZQSwitch.OneWindow.photonFree_data_blind
+#print axioms RH.ZQSwitch.OneWindow.nondegOn_iff_energy
+#print axioms RH.ZQSwitch.OneWindow.nondegAlong_of_energyAlong
+#print axioms RH.ZQSwitch.OneWindow.pfMat_of_energy_dilation
+#print axioms RH.ZQSwitch.OneWindow.rung_two_of_energy
+#print axioms RH.ZQSwitch.OneWindow.exists_pole_one
+#print axioms RH.ZQSwitch.OneWindow.pfm_of_bddBelow
+#print axioms RH.ZQSwitch.OneWindow.posM_iff_ge_neg_two
+#print axioms RH.ZQSwitch.OneWindow.inv_energy_le
+#print axioms RH.ZQSwitch.OneWindow.inv_energy_attained
+#print axioms RH.ZQSwitch.OneWindow.energy_change
+#print axioms RH.ZQSwitch.OneWindow.gram_two_sub
+#print axioms RH.ZQSwitch.OneWindow.energy_prime_two
+#print axioms RH.ZQSwitch.OneWindow.crossAutocorr_eq_zero_of_sep
+#print axioms RH.ZQSwitch.OneWindow.exists_window_pole_pos
+#print axioms RH.ZQSwitch.OneWindow.pfMat_of_bddBelow_span
+#print axioms RH.ZQSwitch.OneWindow.photonFree_of_bddBelow
+#print axioms RH.ZQSwitch.OneWindow.widen_core_of_bddBelow
+#print axioms RH.ZQSwitch.OneWindow.rh_iff_bddBelow
+#print axioms RH.ZQSwitch.OneWindow.weilForm_ge_of_magicP
+#print axioms RH.ZQSwitch.OneWindow.energy_le_of_magicP
+#print axioms RH.ZQSwitch.OneWindow.fullLevel_of_magicP
+#print axioms RH.ZQSwitch.Rung.spectral_cos_ge
+#print axioms RH.ZQSwitch.Rung.spectral_cossum_ge
+#print axioms RH.ZQSwitch.Rung.Kx_succ
+#print axioms RH.ZQSwitch.Rung.weilForm_ge_of_rungMagic
+#print axioms RH.ZQSwitch.Rung.widen_core_of_rungMagic
+#print axioms RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic
