@@ -109,7 +109,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h1>Groups and geometry</h1>
   <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
@@ -148,6 +148,20 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="legend"><span><span class="sw" style="background:var(--div-pos)"></span>on Re s = 1</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--div-neg) 0 5px,transparent 5px 8px)"></span>on Re s = 7, its mirror</span>
         <span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--ink)"></span>0: both pass here at every zero of ζ</span></div></div>
     <div><div class="stats" id="e8-stats"></div><p class="note" id="e8-note"></p></div>
+  </div>
+  <h3 style="font-size:17px;margin:26px 0 4px">The trace, broken out by shell</h3>
+  <p class="lede">On the line the shell sum Σ 240σ₃(n)(2n)<sup>−w</sup> diverges, so the spectrum cannot be split shell by shell there directly. Cutting E8's theta integral at the
+  self-dual point y = 1 does split it exactly: Λ<sub>E8</sub>(w) = −1/w − 1/(4 − w) + Σ<sub>n</sub> 240σ₃(n)·T<sub>n</sub>(w), with T<sub>n</sub>(w) = ∫₁^∞ e<sup>−2πny</sup>(y<sup>w−1</sup> + y<sup>3−w</sup>)dy.
+  The first term comes from the origin, the photon; each shell adds its own term, falling off like e<sup>−2πn</sup>. On the line w = ½ + it they cancel: the photon and the shells agree to
+  about e<sup>−πt/2</sup>, and what survives the cancellation is ζ's trace.</p>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="bst">w = ½ + it, t = <b id="bstv"></b> (s = 1 + 2it)</label><input id="bst" type="range" min="0.5" max="20" step="0.01" value="10"></div>
+    <button class="btn" id="bszero" type="button">ζ's first zero</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>Adding the shells one at a time</h4><div class="cap" id="bs-cap"></div><div id="c-bshell"></div>
+      <div class="legend"><span><span class="dot" style="background:var(--ink)"></span>the photon term alone</span><span><span class="dot" style="background:var(--c1)"></span>after shell 1, 2, …</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--c2) 0 5px,transparent 5px 8px)"></span>|Λ<sub>E8</sub>| from 240·2<sup>−w</sup>ζ(w)ζ(w − 3)</span></div></div>
+    <div><div class="stats" id="bs-stats"></div><p class="note" id="bs-note"></p></div>
   </div>
   <h3 style="font-size:17px;margin:26px 0 4px">The shells</h3>
   <p class="lede">E8's theta function counts lattice vectors by length: shell n holds the v with vᵀE₈v = 2n. Read coefficient by coefficient, the sealed
@@ -508,6 +522,43 @@ $('eu').addEventListener('input', e => { cancelAnimationFrame(EPLAY); EU = +e.ta
 $('eplay').addEventListener('click', () => { cancelAnimationFrame(EPLAY); const u0 = EU > 0.995 ? 0 : EU, t0 = performance.now(), dur = 2600 * (1 - u0);
   const step = now => { const a = Math.min(1, (now - t0) / dur); EU = u0 + (1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); $('eu').value = EU; renderE8Trace(); if (a < 1) EPLAY = requestAnimationFrame(step); };
   EPLAY = requestAnimationFrame(step); });
+
+// ---------- ζ on E8: the trace by shell ----------
+let BST = 10;
+function shellTerm(n, t){ // T_n(½ + it) = ∫₁^∞ e^{−2πny}(y^{w−1} + y^{3−w}) dy, Simpson on y = 1 + x
+  const X = 34 / (TAU * n), h = 0.0005, M = 2 * Math.ceil(X / h / 2), hh = X / M; let re = 0, im = 0;
+  for (let j = 0; j <= M; j++){ const y = 1 + j * hh, ly = Math.log(y), e = Math.exp(-TAU * n * y), wgt = (j === 0 || j === M ? 1 : j % 2 ? 4 : 2) * hh / 3;
+    const a = Math.exp(-0.5 * ly), b = Math.exp(2.5 * ly), c = Math.cos(t * ly), s2 = Math.sin(t * ly);
+    re += wgt * e * (a * c + b * c); im += wgt * e * (a * s2 - b * s2); }
+  return [re, im]; }
+function lamDirect(t){ // π^{−w}Γ(w)·240·2^{−w}·ζ(w)ζ(w − 3), w = ½ + it
+  const [z1r, z1i] = zetaS(0.5, t), [z3r, z3i] = zetaS(-2.5, t), [gr, gi] = lgam(0.5, t), lm = -0.5 * LNPI + gr + Math.log(240) - 0.5 * Math.log(2), la = -t * LNPI + gi - t * Math.log(2);
+  const pr = z1r * z3r - z1i * z3i, pi = z1r * z3i + z1i * z3r, m = Math.exp(lm); return [m * (Math.cos(la) * pr - Math.sin(la) * pi), m * (Math.sin(la) * pr + Math.cos(la) * pi)]; }
+function renderBShell(){
+  $('bstv').textContent = BST.toFixed(4);
+  const t = BST, wr = 0.5, wi = t, inv = (a, b) => { const d = a * a + b * b; return [a / d, -b / d]; }, [p1r, p1i] = inv(wr, wi), [p2r, p2i] = inv(4 - wr, -wi);
+  let Sr = -(p1r + p2r), Si = -(p1i + p2i); const steps = [[0, Sr, Si]], terms = [];
+  for (let n = 1; n <= 8; n++){ const [tr, ti] = shellTerm(n, t), c = 240 * S3[n]; terms.push(Math.hypot(c * tr, c * ti)); Sr += c * tr; Si += c * ti; steps.push([n, Sr, Si]); }
+  const [Lr, Li] = lamDirect(t), Lm = Math.hypot(Lr, Li);
+  const box = $('c-bshell'), W = Math.max(280, Math.min(box.clientWidth, 560)), H = 260, m = {l: 50, r: 14, t: 12, b: 32}, lg = v => Math.log10(Math.max(v, 1e-19));
+  const ys = steps.map(st => lg(Math.hypot(st[1], st[2]))), ylo = Math.min(-18.5, Math.floor(Math.min(...ys, lg(Lm)) - 0.5)), yhi = Math.ceil(Math.max(...ys) + 0.5);
+  const f = frame(W, H, m, [-0.5, 8.5], [ylo, yhi], {xt: [0, 1, 2, 3, 4, 5, 6, 7, 8], xfmt: v => v ? 'shell ' + v : 'photon', yt: niceTicks(ylo, yhi, 5).filter(v => Number.isInteger(v))});
+  let g = `<svg viewBox="0 0 ${W} ${H}">` + f.s.replace(/text-anchor="end">(−?\d+)<\/text>/g, (mm, v) => 'text-anchor="end">10<tspan baseline-shift="super" font-size="8">' + v + '</tspan></text>');
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${f.sy(lg(Lm))}" y2="${f.sy(lg(Lm))}" style="stroke:var(--c2);stroke-width:1.6;stroke-dasharray:5 4"/>`;
+  g += `<path d="${steps.map((st, i) => (i ? 'L' : 'M') + f.sx(st[0]).toFixed(1) + ',' + f.sy(ys[i]).toFixed(1)).join('')}" style="fill:none;stroke:var(--c1);stroke-width:1.8"/>`;
+  steps.forEach((st, i) => g += `<circle cx="${f.sx(st[0])}" cy="${f.sy(ys[i])}" r="5" style="fill:${i ? 'var(--c1)' : 'var(--ink)'};stroke:var(--panel);stroke-width:1.5" data-tip="${esc(i ? `after shell ${i} (${240 * S3[i]} vectors): |sum| = ${Math.hypot(st[1], st[2]).toExponential(3)}<br>this shell's term: ${terms[i - 1].toExponential(3)}` : `the photon term −1/w − 1/(4 − w): ${Math.hypot(st[1], st[2]).toExponential(3)}`)}"/>`);
+  box.innerHTML = g + '</svg>';
+  const last = steps[8], diff = Math.hypot(last[1] - Lr, last[2] - Li);
+  $('bs-cap').textContent = `t = ${t.toFixed(4)}: log scale; the dashed line is the exact value, computed from ζ`;
+  $('bs-stats').innerHTML = [[Math.hypot(steps[0][1], steps[0][2]).toExponential(2), 'the photon term −1/w − 1/(4 − w)'], [terms[0].toExponential(2), 'shell 1\'s term (240 roots)'],
+    [Math.hypot(last[1], last[2]).toExponential(2), 'photon + shells 1–8'], [Lm.toExponential(2), '|Λ_E8(½ + it)| from 240·2^(−w)ζ(w)ζ(w − 3)'], [diff.toExponential(1), 'gap between the two (float and quadrature error)']]
+    .map(([v, l]) => `<div class="stat"><b>${sup(v)}</b><span>${l}</span></div>`).join('');
+  const ratio = Math.hypot(steps[0][1], steps[0][2]) / Math.max(Lm, 1e-300);
+  $('bs-note').innerHTML = `The photon term and shell 1 are each about ${Math.hypot(steps[0][1], steps[0][2]).toExponential(0)}; shells 2, 3, … shrink by e<sup>−2π</sup> ≈ 1/535 each. Added up they cancel the photon to
+    ${Lm < 1e-15 ? 'about 10⁻¹², the accuracy of this quadrature: here Λ is 0, a zero of ζ, and the cancellation is complete' : `one part in ${ratio.toExponential(0)}`}, and the remainder is the exact E8 spectrum, ζ(½ + it) times a factor that never vanishes. So on the line the shells are not
+    separate pieces of ζ: they are what cancels the photon, and ζ is what the cancellation leaves. The shell terms here are computed by quadrature to about 10⁻¹²; past t ≈ 20 the remainder falls toward that and the split stops resolving it.`; }
+$('bst').addEventListener('input', e => { BST = +e.target.value; renderBShell(); });
+$('bszero').addEventListener('click', () => { BST = ZZ[0]; $('bst').value = BST; renderBShell(); });
 
 // ---------- ζ on E8: the shells ----------
 let SH = 0;
@@ -987,7 +1038,7 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
 renderChain(); renderE8Facts(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
