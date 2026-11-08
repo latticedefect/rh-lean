@@ -56,3 +56,18 @@ A measurement, receipt folder under `compute/receipts/`, proposal and verdict ru
 `β₀(J)`, `β₁(J)` for `J = 20 … 120`. Verdict: feasible if some `J` has `β₀² < λ₀ μ` and `β₁² < λ₁ μ` with room for the enclosure
 errors; negative otherwise (then §8). Only on a positive: the Lean side, the matrix entries as rational enclosures, the `LDLᵀ`
 identity by `ring`/`norm_num`, the complement bound from the sealed kernel bounds.
+
+## Status of the Lean certificate (2026-11-08, later)
+Measured first: `compute/receipts/2026-11-08_level_three_block` (VERDICT positive: the two-block shape works from N = 10 modes).
+The Nov 7 `intake/raw/plans_2026-11-07/rung_two/RungTwo.lean` had already reduced rung two to a band inequality and a matrix
+certificate, and stopped at band integrals with no validated quadrature; the route here keeps the full line instead.
+Kernel-checked here (`[propext, Classical.choice, Quot.sound]`, no `sorry`; `RungTwo.lean`, `Cutoff.lean`, `Complement.lean` are
+compiled as scratch modules under `.lake/level3_scratch`, commands in each file's header):
+* `Cutoff.lean` (48): smooth cutoff windows, the uniform `1/τ` majorant, the cutoff limit; Plancherel for polynomial pieces,
+  bilinear Plancherel for windows, a window against a piece, and for `h = g − piece`.
+* `Complement.lean` (12): `μ(n, T) ‖h‖² ≤ (1/π) ∫₀^∞ ĥ² K₂` for `h` with vanishing moments below `n`.
+* `Arch.lean` (8): the window-space identities re-run under five spectral facts, which pieces have; the level-3 form of a piece
+  is `k(0) ∫ q² + E(q) − √2 log 2 · A_q(log 2)`.
+Open, in order: the form on `Σ cᵢ qᵢ` as `cᵀ M c` (bilinearity of `E` and `A`); the entries of `M` as rational enclosures
+(series in `3^{−n}`, `log 2`, `log 3`); the coupling `γ` over the infinite complement; enclosures of `μ(n, T)` (sealed
+`ArchEnclosure` tables, a bound on `expTail`); the exact `LDLᵀ`; the assembly into `PFLevel 3`.
