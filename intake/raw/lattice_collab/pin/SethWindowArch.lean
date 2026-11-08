@@ -1,9 +1,8 @@
 -- rh-lean's own test (2026-11-08; Tom: "Yes, prove it", "Smooth windows"). The archimedean half of Seth Schultz's gate, on our
 -- smooth windows: for a window `φ` of level `x` and Seth's wave `cos(t w)`, the archimedean term of `weilForm` on
 -- `φ(w) cos(t w)` is `½ log(t/2π) ∫ φ²` up to `o(1)` as `t → ∞`, and with the prime half the whole Weil form
--- (`weilForm_wave_tendsto`). His exact box is not smooth and is not covered here; the tools it needs are at the pin
--- (`VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip`, `fourier_mul_convolution_eq`,
--- `Continuous.fourierInv_fourier_eq`), not yet applied to it. Uses the sealed
+-- (`weilForm_wave_tendsto`). His exact box is not smooth and is not covered here; it is done in `SethWindow.lean`
+-- (`arch_box_tendsto`, `weilForm_box_tendsto`) with Mathlib's convolution theorem and Fourier inversion. Uses the sealed
 -- `RH.Thesis.LevyEnergy.arch_eq_levy`, `termK_eq_integral`, `RH.BerryKeating.Density.archKernel_sub_log_tendsto` and the
 -- vendored helpers `archKernel_series`, `summable_termK`; Mathlib's Riemann–Lebesgue lemma and dominated convergence.
 -- Intake only: not built, not in the DAG.

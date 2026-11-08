@@ -119,3 +119,31 @@ autocorrelation, which is continuous and integrable with integrable transform `�
 `#print axioms` for `arch_wave_tendsto`, `two_primeComb_wave`, `weilForm_wave_tendsto`: `[propext, Classical.choice, Quot.sound]`.
 So on our windows, Seth's desert bound `G ≤ ½ log(t/2π) + O(1)` is the statement that our Weil form on his wave is bounded below
 at large height.
+
+## His exact window, both halves (Tom: "YOU NEED TO DO THINGS PROPERLY and NOT TAKE SHORTCUTS")
+
+`pin/SethWindow.lean` (52 theorems; `lake env lean`, no errors; output in `pin/SethWindow.out`; every `#print axioms`
+`[propext, Classical.choice, Quot.sound]`). The box is not smooth, so the sealed window machinery does not apply to it; the
+proof rebuilds each input for the box from Mathlib at the pin:
+
+- `autocorr_boxWave_closed`: `A(u) = Φ(min(|u|, L))` for every `u`, `Φ(v) = (1 − v/L) cos(tv)/2 + sin(t(L − v))/(2tL)`,
+  `L = log X`; so `A` is continuous (`continuous_autocorr_boxWave`).
+- `autocorr_eq_spectral_even` (any even integrable `g` with continuous `A_g` and integrable `ĝ²`):
+  `A_g(u) = (1/π) ∫₀^∞ ĝ(τ)² cos(τu) dτ`, from `Real.fourier_mul_convolution_eq` (`𝓕(g ⋆ g) = (𝓕 g)²`, `conv_eq_autocorr`),
+  `fourier_even` (`𝓕 g(ξ) = ĝ(2πξ)`) and `MeasureTheory.Integrable.fourierInv_fourier_eq`.
+- `cosTransform_boxWave`: `ĝ(τ) = (log X)^{-1/2}/2 · (I(τ − t) + I(τ + t))`, `I(ν) = ∫_{−L/2}^{L/2} cos(νw) dw`, with
+  `|I| ≤ L`, `|ν I(ν)| ≤ 2`; hence `ĝ² ≤ M((1 + (τ − t)²)⁻¹ + (1 + (τ + t)²)⁻¹)` and `ĝ²` integrable.
+- `abs_archKernel_le`: `|k(τ)| ≤ |k(0)| + |k(3)| + 6 + 2√τ` (sealed `archKernel_mono`, `archKernel_le_log_sharp`);
+  `integrableOn_cosTransform_boxWave_sq_arch`: `ĝ² k` integrable on `(0, ∞)` (Peetre's inequality, `τ^{−3/2}` tail).
+- `arch_eq_levy_of`: the Lévy form `(1/π)∫ĝ²k = k(0)∫g² + E(g)` from integrability, continuity, Plancherel and
+  Wiener–Khinchin (the vendored `pairing_term`/`arch_eq_levy` proofs, window lemmas replaced by hypotheses);
+  `arch_eq_levy_box` for the box.
+- `remB_eq`, `abs_remB_le`: the remainder `A(0) − A(u) − ½(1 − cos tu) = ½ cos(tu) min(u, L)/L + (sin tL − sin t(L − min(u, L)))/(2tL)`,
+  `|·| ≤ u/L` for `t > 0`; `rnB_bound` (`8/(L(2n+½)²)`), `rnB_tendsto` (Riemann–Lebesgue and a `1/(tL)` squeeze).
+- **`arch_box_tendsto`**: `(1/π)∫₀^∞ ĝ_t(τ)² k(τ) dτ − ½ log(t/2π) → 0` on `boxWave X t`, `X > 1`.
+- `poleMoment_boxWave_tendsto`, `edge_tendsto`, and with `two_primeComb_boxWave`:
+  **`weilForm_box_tendsto`**: `weilForm X (boxWave X t) − (½ log(t/2π) − originalMangoldtGate X t) → 0` as `t → ∞`.
+
+So Seth's gate, with his taper, his window and his constant `½ log(t/2π)`, is our truncated Weil form on his box wave up to
+`o(1)` at large height; his desert bound `G(X, t) ≤ ½ log(t/2π) + O(1)` is the statement that `weilForm X (boxWave X t)` is
+bounded below at large height.

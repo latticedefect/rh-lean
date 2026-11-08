@@ -1,2 +1,12 @@
 'RH.Connections.SethWindow.autocorr_boxWave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.SethWindow.two_primeComb_boxWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindow.autocorr_boxWave_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindow.autocorr_eq_spectral_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindow.integrableOn_cosTransform_boxWave_sq_arch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Connections.SethWindow.arch_eq_levy_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindow.arch_eq_levy_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindow.arch_box_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindow.weilForm_box_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean $D  16.07s user 6.84s system 339% cpu 6.753 total
