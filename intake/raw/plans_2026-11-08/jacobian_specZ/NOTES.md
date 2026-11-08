@@ -1,0 +1,107 @@
+# jacobian_specZ — Connes–Consani, "On the Jacobian of Spec Z̄", against the live path (2026-11-08)
+
+Tom: "https://alainconnes.org/wp-content/uploads/JNcG2026-1.pdf read the paper, save it to the ref, then extrac thte math into
+lean and compare it to what we are working on".
+Paper: `literature/papers/connes2026jacobianspecz.pdf` (53 pp., J. Noncommut. Geom., submitted; PDF dated 2026-07-12), read in
+full. Lean: `Divisors.lean` (16 theorems) and `Orbits.lean` (9 theorems), no `sorry`, standard axioms (`axioms.out` is the
+`#print axioms` output for every theorem). Compile: `lake env lean intake/raw/plans_2026-11-08/jacobian_specZ/<File>.lean`.
+
+## The target
+`dag/ROUTES.md` §1: the one open statement on the live path is `RH.Stitch.TransferStep.widen_core`. For `n ≥ 2`, `PFLevel n`
+and a photon-free window `g` at level `n + 1` give `0 ≤ weilForm n g` (`widen_core_iff`: the same as `PFLevel (n + 1)`).
+
+## What the paper is
+A geometric reading of the adele class space. The Riemann sector `X_ℚ = ℚ^× \ 𝔸 / Ẑ^×` is the Picard monoid of `Spec Z̄`: rank-1
+torsion-free groups `L` with a semi-norm on `L ⊗ ℝ` (Thm 1.1 = Thm 3.4, p. 20). Its quotient by `ℝ₊^×` is the arithmetic
+Jacobian (Def 4.1, p. 24). The Abel–Jacobi map sends `p` to `ℤ[1/p]` and has the idempotents as image (Thm 2.16, p. 17). The
+fibres over `p`, `∞` and `η` are the circle `C_p ≅ ℝ/(log p)ℤ`, a point, and `ℝ₊^×` (§6). In the universal cover they are
+`C_ℚ/ℚ_p^×`, `Ẑ^× ≅ Gal(ℚ^ab/ℚ)` and `C_ℚ` (Thms 7.4, 7.7, 7.9). The full `Y_ℚ = ℚ^× \ 𝔸` classifies framed, equivalently
+rooted, divisors (Thm 8.15, p. 42). §9 rereads Weil's explicit formula (9.2) as a Lefschetz trace formula for `C_ℚ` acting on
+that space, and recalls the semilocal trace formula (9.5) of Connes 1999. Bombieri's 1996 remark is quoted on p. 8: positivity
+needs "something like the Jacobian". The paper builds that space. It proves no inequality, no estimate and no positivity
+statement.
+
+## What it shares with our proof
+1. **Our Weil form is (9.2) on the paper's Riemann sector** (reading). The sealed `RH.P2M.ConnesRZ.explicit_formula` states
+   `ĝ(0) + ĝ(1) − primeSum g + archTerm g = Σ_ρ m(ρ) ĝ(ρ)` (`weilDistribution` in `Vendor/P2M/Definitions/Def_ConnesRZ_weil_defs`).
+   This is (9.2) for the trivial character of `C_{ℚ,1} = Ẑ^×`. The trivial-character part lives on `X_ℚ`, the space of Thm 1.1.
+   So `Pic(Spec Z̄)` is the space on which our Weil form is a trace formula.
+2. **The local terms (§9.2).** The paper gets the weight `1/|1 − u|` as the trace of the scaling kernel `δ(ux − y)`. That is the
+   same computation as p. 106 of the companion paper "Knots, primes and class field theory" (its ref. [6]). It is already
+   tested against our sealed Weil form in `intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean`:
+   - `trace_real`, `padic_halfTrace` and `orbit_weight` compute the weight;
+   - `levy_density_hasSum` gives the Lévy density `Σ 2e^{−(2n+½)u}`, from the real place summed over `{±1}`;
+   - `primeComb_eq_orbits` writes the prime comb as a sum of orbit weights;
+   - `weilForm_eq_places` is the sealed ground-state identity written place by place.
+
+   It is not repeated here.
+3. **The periodic orbits (§6.3, Lean here).** That unit takes the length `log p` of `C_p` as given. `Orbits.lean` derives it
+   from the fibre:
+   - the stabiliser of `ℤ[1/p] ⊂ ℝ` in `ℝ^×` is `±p^ℤ` (`stab_zInv_iff`), so `e^t ℤ[1/p] = ℤ[1/p]` iff `t ∈ (log p)ℤ`
+     (`stab_zInv_exp_iff`);
+   - the generic orbit of `ℤ` is free (`stab_zLat_exp_iff`);
+   - for the prime comb: for `n ≥ 2`, `Λ(n) ≠ 0` iff `log n` is a period of some `C_p` (`vonMangoldt_ne_zero_iff_stab`), and
+     then `Λ(n) = log p` is the primitive period, with `log n = k log p` (`vonMangoldt_eq_period`).
+4. **The levels as idempotents (§2.6, Lean here).** `θ(S) = ℤ[S⁻¹] = L(Σ_{p∈S} ∞·{p})`, with `θ(S ∪ T) = θ(S)·θ(T)`
+   (`theta_union`, both inclusions) and `θ(S)·θ(S) = θ(S)` (`theta_idempotent`). The reading: our level `x` corresponds to
+   `S_x = {p ≤ x}`, the semilocal `S` of (9.5). The level-`x` comb reaches exactly the orbits of `p ∈ S_x`, and `Λ(n) ≠ 0` with
+   `n ≤ x` forces `n`'s prime to be `≤ x`.
+   - The widening `n → n + 1` changes `S` only when `n + 1` is prime, and then `θ(S_{n+1}) = θ(S_n)·ℤ[1/(n+1)]`.
+   - When `n + 1 = p^k` with `k ≥ 2`, `S` is unchanged and the step adds the `k`-th winding of `C_p`.
+   - Otherwise nothing changes, by the sealed `weilForm_succ_eq_of_vonMangoldt_zero`.
+
+   The paper says nothing about how positivity behaves under `θ(S) ↦ θ(S)·ℤ[1/p]`.
+5. **The pole terms (reading).** The `ĥ(0) + ĥ(1)` of (9.2) is our `2M₀(g)²` (the photon). Photon-free windows (`poleMoment g = 0`,
+   `photonFree_iff_rh`) are the test functions on which those two terms vanish.
+6. **The divergent term (reading).** The `2h(1) log λ` of (9.5), which the paper assigns to the image of the generic point,
+   is the `2 log Λ` that the 2026-10-30 `cand_connes` run found: there the Sonin compression clips `Θ_S′ − 2 log Λ`
+   (`LIVE_PROOF.md` §8, MIXED).
+7. **Bombieri's remark and our Hodge door.** In the DAG, "positivity from a Jacobian" is the sealed equivalence
+   `RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation`. Its `HodgeCore` asks for:
+   - a symmetric form `B` with a positive class `H`;
+   - photon-free windows orthogonal to `H`;
+   - `weilForm = −B(Ug, Ug)`;
+   - a Hodge-index hypothesis.
+
+   The paper builds the space (the Picard monoid, its Jacobian, the `C_ℚ` action) but no bilinear form on it, so it supplies none
+   of these fields.
+
+**Verdict: nothing in the paper closes or discharges `widen_core`, or any hypothesis of a route in `dag/ROUTES.md`.**
+- A grep of `Definitions/` and the open statements for the paper's objects (Picard, Jacobian, supernatural, rank-one, Abel–Jacobi,
+  adele, idele, scaling flow, periodic orbit) finds no match.
+- The hits are unrelated: the quaternion `finiteAdeleBox`, the rank-10 lattice of `E8Hodge`, and `HodgeRealisation` (item 7).
+- What the paper adds over the knots unit is the home of the levels (idempotents `θ(S)`) and of the orbit lengths (fibre
+  stabilisers), both checked here. Neither is a mechanism for the sign that `widen_core` needs.
+
+## Extracted (Lean)
+- `Divisors.lean` covers §2, §3.5 and §8.4:
+  - `sections D = L(D)` as a subgroup of `ℚ`;
+  - Prop 2.9 (⊆): `mul_mem_sections_add` and `prodSet_le_sections_add`;
+  - linear equivalence as scaling, `L(D + div q) = q⁻¹ L(D)`: `mem_sections_add_div`;
+  - the coefficient computation of Thm 2.16: `idempotent_coeff_iff` and `idempotent_iff`;
+  - Thm 2.15: `theta_union`, with `split_nat` and `not_dvd_den`;
+  - Thm 2.16 (image ⊆ idempotents): `theta_idempotent`;
+  - Lemma 3.8 and the reconstruction step of Thm 3.11 for subgroups of `ℝ`: `valueSpectrum_eq`, `eq_iff_valueSpectrum_eq`;
+  - Prop 8.11 and Lemma 8.14: `root_product_modEq`, `root_product_consistent`;
+  - §8.4.3: `hom_zmod_eq_zero_of_divisible`.
+- `Orbits.lean` covers §6.3–6.5: `stab_zInv_iff`, `stab_zInv_exp_iff`, `stab_zLat_iff`, `stab_zLat_exp_iff` and
+  `stab_zInv_nat_iff`, with the two links to `Λ` above.
+
+## Not extracted
+- Thm 1.1/3.4, §7 and Thm 8.15: they need adele and idele class quotients with valuations. At the pin Mathlib has
+  `FiniteAdeleRing` but no idele class group of `ℚ`.
+- Prop 2.2 and 2.4 in full. The converse step is a CRT argument. Here it is done only for the `θ(S)` case, inside
+  `theta_union`.
+- Prop 2.9 (⊇) for general divisors.
+- §5: sheaves over the `F₁` structure sheaf, `Γ`-sets.
+- Appendix A: `𝔸_f ≅ Hom(ℚ, ℚ/ℤ)` and the torsion of `L^∨`.
+- Appendix B: the points of the topos `N̂^×`.
+- (9.5): the semilocal trace formula is recalled from Connes 1999, not proved in the paper.
+- Remarks 2.8 and 2.17 (effective cardinality).
+
+## Slips in the paper (as read; none affects a statement used here)
+- The proof of Prop 2.4 (p. 11) cites "Proposition 2.4" for the case `ℤ ⊂ H`. It means Prop 2.2.
+- §7.4 (p. 33) writes the image of the generic point as "(Z, 0) (representing the group Z and a non-zero metric)". In (4.1),
+  `(Z, 0)` is the zero norm, the point `∞`.
+- The class field functor is cited as "Theorem 2.12 in [6]" (p. 4) and as "[6, Theorem 3.12]" (p. 31). In the published [6]
+  (`literature/papers/connes2026knotsprimes.md`) it is Thm 2.12.
