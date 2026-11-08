@@ -146,3 +146,19 @@ Input: `fold_rungs/EisensteinRung.lean`, `ms_line_nonneg` (hypothesis `MaassSelb
 * **Not in Lean, and why.** The far-prime reading needs dominated convergence for `ζ′/ζ(1 + δ + 2ir)` as `δ → 0⁺`, i.e. a growth bound
   for `ζ′/ζ` on `Re s = 1` (classically `≪ log |r|`). The pin has `ζ ≠ 0` on `Re s ≥ 1` and the bound near `s = 1`
   (`log_deriv_riemannZeta_add_inv_sub_bounded`), not the growth bound. The `sin Θ/r` term has no Lean control either.
+
+### Correction (2026-11-07, Tom: "see if you made an error")
+* **The scale I missed.** `compute/receipts/2026-11-07_rung_two_magic/RESULTS.md` records the duality bound: the best possible
+  rung-2 margin is at most `λ(3) = 9.451·10⁻⁴ ‖g‖²` on photon-free level-3 windows. I never compared my bounds with it. Each
+  split-and-bound step above gives away far more than the whole margin: the flip (`≤ 0.088`, about 93 × `λ(3)`), the prime 2 at
+  half strength (up to `0.49`), and the pointwise relaxations of `A_g` (surface, photon bulk: deficits `2.57`, `2.20`). None of these
+  routes can close rung 2, whatever the bulk gives, because each fixed loss already exceeds `λ(3)`. A proof has to treat the rung
+  form as one quadratic form, to about `10⁻³` relative accuracy; no piece may be bounded on its own.
+* "The flip is nearly invisible" (my words, and the `flip_decouple_three` docstring, now corrected) was wrong at the scale that
+  matters: `0.088 ‖g‖²` is small next to the mass `3.99`, but large next to the margin.
+* **Maass–Selberg sin term.** `|sin Θ/r| ≤ 1/r` is not even a finite bound against `ĝ²` unless `ĝ(0) = 0` (`∫ ĝ²/r` diverges at
+  `r → 0`). The term is bounded near `0` only because `Θ(0⁺) = −π` (the pole of `Λ` at `1`), so `sin Θ(r)/r → −Θ′(0⁺)`. The
+  "about `0.1 ‖g‖²`" was an estimate for `ĝ` sitting near `r ≈ 5`, not a bound; it stays an estimate.
+* Unchanged after re-checking: `Lam = completedRiemannZeta` (so the Γ-factor split `4 Re Λ′/Λ(1 + 2ir) = 2 contKernel + 2 log 2 +
+  4 Re ζ′/ζ(1 + 2ir)` holds); the `σ → ½⁺` limit of the Maass–Selberg diagonal; the phase form `Θ′ + sin Θ/r ≥ 0`; the far-prime
+  reading `(π/4) ĝ(0)²`; every Lean statement and the numbers `3.988`, `2.572`, `2.199`, `1.27`.

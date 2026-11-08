@@ -735,7 +735,7 @@ theorem cosh_half_log_three_sq : Real.cosh (Real.log 3 / 2) ^ 2 = 4 / 3 := by
   have hs := Real.cosh_sq (Real.log 3 / 2)
   nlinarith
 
-/-- **The flip at level 3 is nearly invisible to photon-free windows**: `|flip pairing| ≤ (2 log 3/25) ‖g‖²` (about `0.088 ‖g‖²`),
+/-- **The flip at level 3 on photon-free windows**: `|flip pairing| ≤ (2 log 3/25) ‖g‖²` (about `0.088 ‖g‖²`),
 with `c = 7/32`: on `[−log 3, log 3]`, `(1/4)/cosh(t/2)` is within `1/25` of `(7/32) cosh(t/2)`. -/
 theorem flip_decouple_three {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
     |(1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)|
