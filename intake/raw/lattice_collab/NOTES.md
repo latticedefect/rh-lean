@@ -62,3 +62,22 @@ error; the first compile failed there and nowhere else. `lake env lean`: no erro
   at `t = 0`): `[propext, Classical.choice, Quot.sound]`.
 
 So Seth's `TwoWidthBound` is an input to our DAG's sealed door: a new route, its input open and RH-strength, not a closure.
+
+## His window, read by our Weil form (Tom: "stop lets bring in his window and see")
+
+`pin/SethWindow.lean` (4 theorems; `lake env lean`, no errors; `#print axioms` `[propext, Classical.choice, Quot.sound]` for both
+headline theorems). His two definitions are copied verbatim: `DesertTransfer.gateWeight X n = Λ(n) n^{-1/2} (1 − log n/log X)`
+(`formal/modern/OriginalDeterministicTransfer.lean:60-62`) and `DesertOctavian.originalMangoldtGate X t = Σ_{2≤n≤X}
+gateWeight X n · cos(t log n)` (`formal/modern/ActualGate.lean:28-30`). His window is the taper of `DesertRoot.taperedClock`
+(`RectangularReadout.lean:78-80`). On our log line the taper `1 − u/log X` is the autocorrelation of a box of width `log X`, so
+his window is `boxWave X t w = (log X)^{-1/2} cos(t w)` on `|w| ≤ (log X)/2`, 0 outside.
+
+- `autocorr_boxWave`: for `X > 1`, `t ≠ 0`, `0 ≤ u ≤ log X`,
+  `A(u) = (1 − u/log X) cos(t u)/2 + sin(t(log X − u))/(2 t log X)`.
+- `two_primeComb_boxWave`: `2 · primeComb X (boxWave X t) = originalMangoldtGate X t + Σ_{n≤X} Λ(n) n^{-1/2} sin(t log(X/n))/(t log X)`.
+
+So his gate is exactly the prime side of our Weil form `weilForm X` on his window, up to an edge sum of size at most
+`Σ_{n≤X} Λ(n) n^{-1/2}/(|t| log X)`, which is small at large height. `boxWave` is not smooth, so it is not an `IsWindow` and
+`PFLevel` says nothing about it directly. Reading (not proved here): `∫ boxWave² → 1/2` and its archimedean term tends to
+`k(t)/2 ≈ ½ log(t/2π)`, his constant, so his desert bound `G ≤ ½ log(t/2π) + O(1)` reads as `weilForm X (boxWave X t) ≥ −O(1)`
+at high frequency.
