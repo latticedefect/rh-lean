@@ -1,0 +1,46 @@
+import PrimeCore
+
+#print axioms PrimeLang.latticeQ
+#print axioms PrimeLang.Expr
+#print axioms PrimeLang.Expr.literal
+#print axioms PrimeLang.Expr.lattice
+#print axioms PrimeLang.Expr.add
+#print axioms PrimeLang.Expr.scale
+#print axioms PrimeLang.Expr.oct
+#print axioms PrimeLang.Expr.field
+#print axioms PrimeLang.Expr.octConj
+#print axioms PrimeLang.Expr.fieldConj
+#print axioms PrimeLang.Expr.rec
+#print axioms PrimeLang.Expr.evalQ
+#print axioms PrimeLang.Expr.evalR
+#print axioms PrimeLang.latticeQ_cast
+#print axioms PrimeLang.castQ_add
+#print axioms PrimeLang.castQ_scale
+#print axioms PrimeLang.octConj_ratCast
+#print axioms PrimeLang.fieldConj_ratCast
+#print axioms PrimeLang.Expr.evalR_eq_castQ
+#print axioms PrimeLang.normSq_evalQ_oct
+#print axioms PrimeLang.normSq_evalR
+#print axioms PrimeLang.profile9
+#print axioms PrimeLang.profile9_cast
+#print axioms PrimeLang.SignedPath
+#print axioms PrimeLang.SignedPath.mk
+#print axioms PrimeLang.SignedPath.name
+#print axioms PrimeLang.SignedPath.positive
+#print axioms PrimeLang.SignedPath.weight
+#print axioms PrimeLang.SignedPath.expr
+#print axioms PrimeLang.SignedPath.rec
+#print axioms PrimeLang.Context
+#print axioms PrimeLang.Context.mk
+#print axioms PrimeLang.Context.height
+#print axioms PrimeLang.Context.cutoff
+#print axioms PrimeLang.Context.rec
+
+#print axioms DesertOctavian.latticeVec
+#print axioms DesertOctavian.physicalVec
+#print axioms DesertOctavian.star_ratCast
+#print axioms DesertOctavian.fieldMul_ratCast
+#print axioms DesertOctavian.normSq_ratCast
+#print axioms DesertOctavian.fieldNormPoly_ratCast
+#print axioms DesertOctavian.normSq_star
+#print axioms DesertOctavian.fieldNormPoly_two_rotations

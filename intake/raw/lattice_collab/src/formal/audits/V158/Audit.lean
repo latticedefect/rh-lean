@@ -1,0 +1,56 @@
+import SignedCoefficient
+
+-- Every authored public definition/theorem and actual-object supplier.
+#print axioms DesertOctavian.V158.JointHistory
+#print axioms DesertOctavian.V158.historySign
+#print axioms DesertOctavian.V158.shellMap
+#print axioms DesertOctavian.V158.shellMap_physical
+#print axioms DesertOctavian.V158.shellMap_inverse
+#print axioms DesertOctavian.V158.outerMap
+#print axioms DesertOctavian.V158.originalMap
+#print axioms DesertOctavian.V158.insertedMap
+#print axioms DesertOctavian.V158.returnMap
+#print axioms DesertOctavian.V158.historySign_pos
+#print axioms DesertOctavian.V158.historySign_neg
+#print axioms DesertOctavian.V158.originalMap_pos_apply
+#print axioms DesertOctavian.V158.originalMap_neg_apply
+#print axioms DesertOctavian.V158.insertedMap_pos_apply
+#print axioms DesertOctavian.V158.insertedMap_neg_apply
+#print axioms DesertOctavian.V158.outerMap_apply
+#print axioms DesertOctavian.V158.returnMap_apply
+#print axioms DesertOctavian.V158.fullProfileMatch
+#print axioms DesertOctavian.V158.outerProfileMatch
+#print axioms DesertOctavian.V158.insertedMap_pos_factor
+#print axioms DesertOctavian.V158.insertedMap_neg_factor
+#print axioms DesertOctavian.V158.fullProfileMatch_pos
+#print axioms DesertOctavian.V158.fullProfileMatch_neg
+#print axioms DesertOctavian.V158.outerProfileMatch_lookup
+#print axioms DesertOctavian.V158.shellCard
+#print axioms DesertOctavian.V158.shellCard_pos
+#print axioms DesertOctavian.V158.fullHistoryCount
+#print axioms DesertOctavian.V158.outerCount
+#print axioms DesertOctavian.V158.signedHistoryNumerator
+#print axioms DesertOctavian.V158.signedHistoryCoefficient
+#print axioms DesertOctavian.V158.signedHistoryCoefficient_source
+#print axioms DesertOctavian.V158.jointHistory_sum
+#print axioms DesertOctavian.V158.fullHistoryCount_pos
+#print axioms DesertOctavian.V158.fullHistoryCount_neg
+#print axioms DesertOctavian.V158.signedHistoryNumerator_eq
+#print axioms DesertOctavian.V158.signedHistoryCoefficient_eq
+
+#print axioms DesertOctavian.ShellIndex
+#print axioms DesertOctavian.sphereFieldNorm
+#print axioms DesertOctavian.fieldNormPoly
+#print axioms DesertOctavian.physicalVec
+#print axioms DesertOctavian.shellRotation
+#print axioms DesertOctavian.unweigh_shellRotation
+#print axioms DesertOctavian.shellConjEquiv
+#print axioms DesertOctavian.conjZ_mem_shell
+#print axioms DesertOctavian.shellRotation_inverse
+#print axioms DesertOctavian.sphereRotation
+#print axioms DesertOctavian.unitISphere
+#print axioms DesertOctavian.unweigh_unitISphere
+#print axioms DesertOctavian.collisionNormalization
+#print axioms DesertOctavian.collisionNormalization_pos
+#print axioms DesertOctavian.shell_card_pos
+#print axioms DesertOctavian.shellIndex_nonempty

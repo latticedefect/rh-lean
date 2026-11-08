@@ -1,0 +1,11 @@
+# V303 final author package — source preparation only
+
+This package copies all eight passing development modules. SOURCE_PROVENANCE.json records exact source hashes, successful development attempts and the six approved unused-binder-only diffs. No mathematical statement, definition or proof was changed. The development originals remain untouched.
+
+The proposed author run builds the exact 25-module accepted upstream source closure, then all eight V303 modules and UnequalSplitAudit, into a new run/objects directory. It does not use cached project objects. Lean 4.28.0 and mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365 use the frozen accepted native preparation; no fresh Mathlib rebuild is claimed. This full 34-module choice reuses the established V298 harness and avoids a new mixed cached/fresh object protocol.
+
+UnequalSplitAudit checks every public source declaration, prints intended definitions and upstream actual-kernel/Mobius definitions, and type-checks both complete endpoint types copied from reviewed TARGETS. Its defining-module inventory includes private/generated constants and emits exactly one transitive axiom list per owned constant. The allowed axioms are propext, Classical.choice and Quot.sound. Direct external dependency identities and source/object hashes are retained. All 33 mathematical compile logs must be empty. Audit stdout is retained raw; compatibility output is explicitly derived.
+
+Source review and a new runtime admission must precede execution: 16,000,000,000-byte memory, one thread, 90,000,000,000-byte shared cap, 1,800-second author budget. The prior development admission does not authorize this build. No compiler, runtime admission, release freeze, independent mathematical acceptance or repository-verifier change is performed by source preparation.
+
+After admission, the lead runs author_build.py once within the approved rh_collab compute wrapper. On failure, retain logs and review the specific delta; never rerun the same package. Metadata-only repairs use finalize_evidence.py without recompilation. Following success, freeze evidence and obtain independent fresh reproduction and intended-object review before coordinator promotion. Scope is the stronger 24 L TV construction and both published unequal-split endpoints; signed H and RH remain open.

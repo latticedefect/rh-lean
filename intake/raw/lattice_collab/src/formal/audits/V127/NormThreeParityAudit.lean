@@ -1,0 +1,20 @@
+import NormThreeParity
+
+#print axioms DesertOctavian.seven_residues_frame_count
+#print axioms DesertOctavian.norm_three_even_of_basis_congruences
+#print axioms DesertOctavian.norm_three_all_integral_even
+#print axioms DesertOctavian.mixed_two_three_integral_outer_even
+#print axioms DesertOctavian.mixed_shell_two_three_outer_even
+#print axioms DesertOctavian.coprime_return_norm_three_outer_even
+#print axioms DesertOctavian.integerFrame
+#print axioms DesertOctavian.integerFrame_sum_sq
+#print axioms DesertOctavian.integerFrame_mod_two
+#print axioms DesertOctavian.norm_three_even_of_five_frame_dvd_three
+#print axioms DesertOctavian.sevenResidues
+#print axioms DesertOctavian.coefficientBasis
+#print axioms DesertOctavian.standalone_normThree_residues
+#print axioms DesertOctavian.norm_three_all_lattice_integral_iff
+#print axioms DesertOctavian.mixed_integral_norm_three_outer
+#print axioms DesertOctavian.latticeVec_mem_shell_iff
+#print axioms DesertOctavian.ordered_profile_collision_integral
+#print axioms DesertOctavian.mem_shell

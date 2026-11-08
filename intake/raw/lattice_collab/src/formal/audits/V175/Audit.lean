@@ -1,0 +1,32 @@
+import Inventory
+
+#print axioms DesertOctavian.V175.mangoldtMajorant
+#print axioms DesertOctavian.V175.mangoldtMajorant_nonneg
+#print axioms DesertOctavian.V175.norm_vonMangoldt_term_eq_mangoldtMajorant
+#print axioms DesertOctavian.V175.summable_mangoldtMajorant
+#print axioms DesertOctavian.V175.sum_mangoldtMajorant_le
+#print axioms DesertOctavian.V175.coefficient
+#print axioms DesertOctavian.V175.residual
+#print axioms DesertOctavian.V175.coefficient_eq
+#print axioms DesertOctavian.V175.residual_eq
+#print axioms DesertOctavian.V175.coefficientGate
+#print axioms DesertOctavian.V175.residualGate
+#print axioms DesertOctavian.V175.coefficientGate_eq
+#print axioms DesertOctavian.V175.gateWeight_div_le
+#print axioms DesertOctavian.V175.residual_term_le
+#print axioms DesertOctavian.V175.residualGate_uniform_bound
+#print axioms DesertOctavian.V175.coefficientGate_uniform_comparison
+#print axioms LSeries.norm_term_eq
+#print axioms ArithmeticFunction.vonMangoldt_nonneg
+#print axioms ArithmeticFunction.LSeriesSummable_vonMangoldt
+#print axioms DesertOctavian.V174.abs_e_n_le_inv
+#print axioms DesertOctavian.V158.signedHistoryCoefficient
+#print axioms DesertOctavian.V159.e_n
+#print axioms DesertOctavian.V159.c_id
+#print axioms DesertOctavian.V159.signedHistoryCoefficient_eq_baseline_add_residual
+#print axioms DesertTransfer.gateWeight
+#print axioms DesertTransfer.gateWeight_nonneg
+#print axioms DesertOctavian.originalMangoldtGate
+#print axioms Real.abs_cos_le_one
+#print axioms Real.rpow_sub
+#print axioms Summable.sum_le_tsum

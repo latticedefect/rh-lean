@@ -1,0 +1,89 @@
+import CompositeEscapeOscillation
+
+-- Independent inspection of all defining-module constants and exact suppliers.
+#check DesertOctavian.V189.compositeEscapeOscillation
+#print axioms DesertOctavian.V189.compositeEscapeOscillation
+#check DesertOctavian.V189.compositeEscapeOscillation_contDiff
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_contDiff
+#check DesertOctavian.V189.compositeEscapeOscillation_eq_outerIntegrand
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_eq_outerIntegrand
+#check DesertOctavian.V189.compositeEscapeOscillation_eventually_zero
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_eventually_zero
+#check DesertOctavian.V189.compositeEscapeOscillation_eventually_zero_of_profile_zero
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_eventually_zero_of_profile_zero
+#check DesertOctavian.V189.compositeEscapeOscillation_eventually_zero_sphere
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_eventually_zero_sphere
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv_sphere
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv_sphere
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero_of_profile_zero
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero_of_profile_zero
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero_sphere
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero_sphere
+#check DesertOctavian.V189.compositeEscapeOscillation_restrict_sphere
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_restrict_sphere
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_contDiff
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_contDiff
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_eventually_zero
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_eventually_zero
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_eventually_zero_of_profile_zero
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_eventually_zero_of_profile_zero
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_eventually_zero_sphere
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_eventually_zero_sphere
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero_of_profile_zero
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero_of_profile_zero
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero_sphere
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero_sphere
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_restrict_sphere
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_restrict_sphere
+#check DesertOctavian.V189.compositeEscapeOscillation.eq_1
+#print axioms DesertOctavian.V189.compositeEscapeOscillation.eq_1
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient._proof_1
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient._proof_1
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient.eq_1
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient.eq_1
+#check DesertOctavian.V188.compositePhaseEscape_contDiff
+#print axioms DesertOctavian.V188.compositePhaseEscape_contDiff
+#check DesertOctavian.V188.compositePhaseEscape_eventually_zero
+#print axioms DesertOctavian.V188.compositePhaseEscape_eventually_zero
+#check DesertOctavian.V188.compositePhaseEscape_restrict_sphere
+#print axioms DesertOctavian.V188.compositePhaseEscape_restrict_sphere
+#check DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#print axioms DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#check DesertOctavian.V187.physicalCompositePhase_contDiffAt
+#print axioms DesertOctavian.V187.physicalCompositePhase_contDiffAt
+#check DesertOctavian.V181.physicalCompositePhase_hasFDerivAt_inner
+#print axioms DesertOctavian.V181.physicalCompositePhase_hasFDerivAt_inner
+#check DesertOctavian.V181.physicalCompositePhase_eq_polynomial
+#print axioms DesertOctavian.V181.physicalCompositePhase_eq_polynomial
+#check DesertOctavian.V179.compositePhase_eq_physical
+#print axioms DesertOctavian.V179.compositePhase_eq_physical
+#check DesertOctavian.V179.outerIntegrand_eq_phase
+#print axioms DesertOctavian.V179.outerIntegrand_eq_phase
+#check DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#check DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#check DesertOctavian.V180.compositePolynomial_eval_order
+#print axioms DesertOctavian.V180.compositePolynomial_eval_order
+#check DesertOctavian.V162.collisionMap_physical
+#print axioms DesertOctavian.V162.collisionMap_physical
+#check DesertOctavian.V151.collisionLinear_apply
+#print axioms DesertOctavian.V151.collisionLinear_apply
+#check DesertOctavian.V151.normalizedOuterLinear_apply
+#print axioms DesertOctavian.V151.normalizedOuterLinear_apply
+
+-- Defining-module selection includes generated/private names in any namespace.
+run_cmd do
+  let env ← Lean.getEnv
+  for (name, _) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? name then
+      if env.header.moduleNames[idx.toNat]! == `CompositeEscapeOscillation then
+        Lean.logInfo m!"V189_REVIEW_MODULE {name}"

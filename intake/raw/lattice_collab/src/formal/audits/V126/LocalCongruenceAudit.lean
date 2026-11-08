@@ -1,0 +1,16 @@
+import LocalCongruence
+
+#print axioms DesertOctavian.fieldIntegerForm
+#print axioms DesertOctavian.fieldIntegerForm_dvd_sixteen
+#print axioms DesertOctavian.fieldIntegerForm_dvd_eightyone
+#print axioms DesertOctavian.fieldIntegerForm_dvd_1296
+#print axioms DesertOctavian.latticeFieldInteger_dvd_sixteen
+#print axioms DesertOctavian.latticeFieldInteger_dvd_eightyone
+#print axioms DesertOctavian.latticeFieldInteger_dvd_1296
+#print axioms DesertOctavian.latticeN_eval
+#print axioms DesertOctavian.latticeQ_eval
+#print axioms DesertOctavian.latticeC_eval
+#print axioms DesertOctavian.latticeE_eval
+#print axioms DesertOctavian.fieldNormPoly_integral_form
+#print axioms DesertOctavian.latticeFieldInteger_eval
+#print axioms DesertOctavian.physical_fieldNorm_integral

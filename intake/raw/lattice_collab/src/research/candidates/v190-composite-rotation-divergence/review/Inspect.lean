@@ -1,0 +1,70 @@
+import CompositeRotationDivergence
+
+-- Fresh compiled endpoint types, complete defining-module inventory, and bounded suppliers.
+#check DesertOctavian.V190.compositeEscapeDivergence
+#print axioms DesertOctavian.V190.compositeEscapeDivergence
+#check DesertOctavian.V190.compositeEscapeDivergence_continuous
+#print axioms DesertOctavian.V190.compositeEscapeDivergence_continuous
+#check DesertOctavian.V190.compositeEscapeRotationCoefficient_fderiv_phase
+#print axioms DesertOctavian.V190.compositeEscapeRotationCoefficient_fderiv_phase
+#check DesertOctavian.V190.compositeEscapeRotationCoefficient_fderiv_phase_sphere
+#print axioms DesertOctavian.V190.compositeEscapeRotationCoefficient_fderiv_phase_sphere
+#check DesertOctavian.V190.compositeEscapeRotationCoefficient_frame
+#print axioms DesertOctavian.V190.compositeEscapeRotationCoefficient_frame
+#check DesertOctavian.V190.compositeEscapeRotationCoefficient_frame_sphere
+#print axioms DesertOctavian.V190.compositeEscapeRotationCoefficient_frame_sphere
+#check DesertOctavian.V190.compositeEscapeRotationCoefficient_phase
+#print axioms DesertOctavian.V190.compositeEscapeRotationCoefficient_phase
+#check DesertOctavian.V190.compositeEscapeRotationCoefficient_phase_sphere
+#print axioms DesertOctavian.V190.compositeEscapeRotationCoefficient_phase_sphere
+#check DesertOctavian.V190.compositeEscape_divergence_identity
+#print axioms DesertOctavian.V190.compositeEscape_divergence_identity
+#check DesertOctavian.V190.compositeEscape_divergence_identity_outerIntegrand
+#print axioms DesertOctavian.V190.compositeEscape_divergence_identity_outerIntegrand
+#check DesertOctavian.V190.compositeEscape_divergence_identity_sphere
+#print axioms DesertOctavian.V190.compositeEscape_divergence_identity_sphere
+#check DesertOctavian.V190.compositeEscapeDivergence.eq_1
+#print axioms DesertOctavian.V190.compositeEscapeDivergence.eq_1
+#check DesertOctavian.V190.compositeEscape_divergence_identity._simp_1_2
+#print axioms DesertOctavian.V190.compositeEscape_divergence_identity._simp_1_2
+#check DesertOctavian.coordinateTangent_frame_sphere
+#print axioms DesertOctavian.coordinateTangent_frame_sphere
+#check DesertOctavian.contDiff_coordinateTangent
+#print axioms DesertOctavian.contDiff_coordinateTangent
+#check DesertOctavian.V188.compositePhaseEscape_inner_radial
+#print axioms DesertOctavian.V188.compositePhaseEscape_inner_radial
+#check DesertOctavian.V188.compositePhaseDifferential_escape
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape
+#check DesertOctavian.V188.compositePhaseEscape_restrict_sphere
+#print axioms DesertOctavian.V188.compositePhaseEscape_restrict_sphere
+#check DesertOctavian.V181.physicalCompositePhase_hasFDerivAt_inner
+#print axioms DesertOctavian.V181.physicalCompositePhase_hasFDerivAt_inner
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_contDiff
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_contDiff
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv
+#check DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero_of_profile_zero
+#print axioms DesertOctavian.V189.compositeEscapeRotationCoefficient_fderiv_zero_of_profile_zero
+#check DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero_of_profile_zero
+#print axioms DesertOctavian.V189.compositeEscapeOscillation_fderiv_zero_of_profile_zero
+#check DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#print axioms DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#check DesertOctavian.V187.compositePhaseCutoff_zero
+#print axioms DesertOctavian.V187.compositePhaseCutoff_zero
+#check DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#check DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#check DesertOctavian.V179.compositePhase_eq_physical
+#print axioms DesertOctavian.V179.compositePhase_eq_physical
+#check DesertOctavian.V179.outerIntegrand_eq_phase
+#print axioms DesertOctavian.V179.outerIntegrand_eq_phase
+#check DesertOctavian.V180.compositePolynomial_eval_order
+#print axioms DesertOctavian.V180.compositePolynomial_eval_order
+
+run_cmd do
+  let env ← Lean.getEnv
+  for (name, _) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? name then
+      if env.header.moduleNames[idx.toNat]! == `CompositeRotationDivergence then
+        Lean.logInfo m!"V190_REVIEW_MODULE {name}"

@@ -1,0 +1,37 @@
+import Inventory
+
+#print axioms DesertOctavian.V163.scalar_pair_sq_one
+#print axioms DesertOctavian.V163.collision_pair_not_scalar
+#print axioms DesertOctavian.V163.unit_collision_pair_not_scalar
+#print axioms DesertOctavian.V163.unit_pair_gram_pos
+#print axioms DesertOctavian.V163.represented_unit_pair_iff
+#print axioms DesertOctavian.V163.represented_forced_output_norm
+#print axioms DesertOctavian.V163.unit_collision_gram_pos
+#print axioms DesertOctavian.V163.unit_collision_fiber_iff
+#print axioms DesertOctavian.V163.shell_collision_pair_not_scalar
+#print axioms DesertOctavian.V163.shell_collision_unit_pair_not_scalar
+#print axioms DesertOctavian.V163.shell_collision_gram_pos
+#print axioms DesertOctavian.V163.shell_collision_fiber_iff
+#print axioms DesertOctavian.V163.shell_collision_competing_shell_iff
+#print axioms DesertOctavian.normSq_smul
+#print axioms DesertOctavian.fieldNormPoly_smul
+#print axioms DesertOctavian.normSq_star
+#print axioms DesertOctavian.normSq_octConj
+#print axioms DesertOctavian.normSq_eq_zero_iff
+#print axioms DesertOctavian.star_octConj_right
+#print axioms DesertOctavian.V133.two_vector_residual_norm
+#print axioms DesertOctavian.V133.gram2_nonneg
+#print axioms DesertOctavian.V133.factorization_iff_plane
+#print axioms DesertOctavian.V144.scaled_product_pair_iff
+#print axioms DesertOctavian.V151.normalizedPairLinear_norm
+#print axioms DesertOctavian.V151.normalizedPairLinear_apply
+#print axioms DesertOctavian.V151.normalizedOuterLinear
+#print axioms DesertOctavian.V151.collisionLinear
+#print axioms DesertOctavian.V158.outerProfileMatch
+#print axioms DesertOctavian.V159.preservingProfile
+#print axioms DesertOctavian.V162.outerProfileMatch_iff_pb
+#print axioms DesertOctavian.V162.preservingProfile_iff_pb
+#print axioms DesertOctavian.V162.shellUnitVec
+#print axioms DesertOctavian.V162.shellUnitVec_norm
+#print axioms DesertOctavian.V162.normalizedPair_eq_shellUnitVec
+#print axioms DesertOctavian.physicalVec_norm_shell

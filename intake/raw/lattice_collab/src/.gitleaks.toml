@@ -1,0 +1,29 @@
+title = "Motu credential checks"
+
+[extend]
+useDefault = true
+
+# No blanket exclusions for research, tests, or historical commits.
+[[rules]]
+id = "motu-runpod-api-key"
+description = "RunPod API key"
+regex = '''\brpa_[A-Za-z0-9_-]{20,}\b'''
+keywords = ["rpa_"]
+
+[[rules]]
+id = "motu-s3-presigned-url"
+description = "S3 signed URL grants temporary access to an object"
+regex = '''(?i)https://[^\s"'<>]+[?&]X-Amz-Signature=[0-9a-f]{64}(?:&[^\s"'<>]*)?'''
+keywords = ["x-amz-signature"]
+
+# Research build/review records store SHA-256 digests keyed by file name, which
+# the default generic-api-key rule misreads as credentials. Allow only that rule,
+# only when the matched value is exactly a lowercase 64-hex digest, and only in
+# JSON records under research/. All other rules and paths are unaffected.
+[[allowlists]]
+description = "SHA-256 digests in research JSON records are not credentials"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{64}$''']
+paths = ['''(^|/)research/.+\.json$''']

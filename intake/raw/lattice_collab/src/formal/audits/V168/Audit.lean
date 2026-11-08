@@ -1,0 +1,25 @@
+import Inventory
+
+#print axioms DesertOctavian.V168.originalProjection
+#print axioms DesertOctavian.V168.originalProjection_apply
+#print axioms DesertOctavian.V168.exists_original_projection
+#print axioms DesertOctavian.V168.exists_isOpen_injOn_of_strict_derivative
+#print axioms DesertOctavian.V168.branch_local_original_projection
+#print axioms DesertOctavian.V168.compact_finite_original_projection_cover
+#print axioms DesertOctavian.V168.original_projection_injOn_dilation
+#print axioms DesertOctavian.V168.branch_finite_original_projection_cover
+#print axioms DesertOctavian.V168.collisionEnvelope_finite_original_projection_cover
+#print axioms DesertOctavian.V167.actualIncidenceResidual
+#print axioms DesertOctavian.V167.actualIncidenceDerivative
+#print axioms DesertOctavian.V167.actual_incidence_hasStrictFDerivAt
+#print axioms DesertOctavian.V167.actual_incidence_zero_on_branch
+#print axioms DesertOctavian.V167.actual_incidence_kernel_finrank_le_four
+#print axioms DesertOctavian.V164.PairR
+#print axioms DesertOctavian.V164.PairCoord
+#print axioms DesertOctavian.V164.pairCoordinates
+#print axioms DesertOctavian.V164.branchEnvelope
+#print axioms DesertOctavian.V164.collisionEnvelope
+#print axioms DesertOctavian.V164.mem_collisionEnvelope_iff
+#print axioms DesertOctavian.V164.isCompact_branchEnvelope
+#print axioms DesertOctavian.V151.normalizedOuterLinear
+#print axioms DesertOctavian.fieldNormPoly

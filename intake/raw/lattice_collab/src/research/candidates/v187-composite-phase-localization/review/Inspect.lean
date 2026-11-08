@@ -1,0 +1,90 @@
+import CompositePhaseLocalization
+
+-- Independent inspection of every defining-module constant and substantive supplier.
+#check DesertOctavian.V187.compositeCrossGradientVector_contDiff
+#print axioms DesertOctavian.V187.compositeCrossGradientVector_contDiff
+#check DesertOctavian.V187.compositeGradientRatio
+#print axioms DesertOctavian.V187.compositeGradientRatio
+#check DesertOctavian.V187.compositeGradientRatio_contDiff
+#print axioms DesertOctavian.V187.compositeGradientRatio_contDiff
+#check DesertOctavian.V187.compositePhaseCutoff
+#print axioms DesertOctavian.V187.compositePhaseCutoff
+#check DesertOctavian.V187.compositePhaseCutoff_contDiff
+#print axioms DesertOctavian.V187.compositePhaseCutoff_contDiff
+#check DesertOctavian.V187.compositePhaseCutoff_eventually_zero
+#print axioms DesertOctavian.V187.compositePhaseCutoff_eventually_zero
+#check DesertOctavian.V187.compositePhaseCutoff_mem_Icc
+#print axioms DesertOctavian.V187.compositePhaseCutoff_mem_Icc
+#check DesertOctavian.V187.compositePhaseCutoff_one
+#print axioms DesertOctavian.V187.compositePhaseCutoff_one
+#check DesertOctavian.V187.compositePhaseCutoff_zero
+#print axioms DesertOctavian.V187.compositePhaseCutoff_zero
+#check DesertOctavian.V187.localizedCompositeCorrelation
+#print axioms DesertOctavian.V187.localizedCompositeCorrelation
+#check DesertOctavian.V187.localizedCompositeCorrelation_eq_ambient_integral
+#print axioms DesertOctavian.V187.localizedCompositeCorrelation_eq_ambient_integral
+#check DesertOctavian.V187.localizedCompositeCorrelation_integrable
+#print axioms DesertOctavian.V187.localizedCompositeCorrelation_integrable
+#check DesertOctavian.V187.localizedCompositeOscillation
+#print axioms DesertOctavian.V187.localizedCompositeOscillation
+#check DesertOctavian.V187.localizedCompositeOscillation_contDiff
+#print axioms DesertOctavian.V187.localizedCompositeOscillation_contDiff
+#check DesertOctavian.V187.localizedCompositeOscillation_restrict_sphere
+#print axioms DesertOctavian.V187.localizedCompositeOscillation_restrict_sphere
+#check DesertOctavian.V187.outerCorrelation_localization_error
+#print axioms DesertOctavian.V187.outerCorrelation_localization_error
+#check DesertOctavian.V187.outerCorrelation_localization_error_uniform
+#print axioms DesertOctavian.V187.outerCorrelation_localization_error_uniform
+#check DesertOctavian.V187.physicalCompositePhase_contDiffAt
+#print axioms DesertOctavian.V187.physicalCompositePhase_contDiffAt
+#check DesertOctavian.V179.compositePhase.congr_simp
+#print axioms DesertOctavian.V179.compositePhase.congr_simp
+#check DesertOctavian.V187.localizedCompositeCorrelation.eq_1
+#print axioms DesertOctavian.V187.localizedCompositeCorrelation.eq_1
+#check DesertOctavian.V187.localizedCompositeOscillation.eq_1
+#print axioms DesertOctavian.V187.localizedCompositeOscillation.eq_1
+
+#check DesertOctavian.phaseScalarCutoff_contDiff
+#print axioms DesertOctavian.phaseScalarCutoff_contDiff
+
+#check DesertOctavian.phaseScalarCutoff_zero
+#print axioms DesertOctavian.phaseScalarCutoff_zero
+
+#check DesertOctavian.phaseScalarCutoff_one
+#print axioms DesertOctavian.phaseScalarCutoff_one
+
+#check DesertOctavian.phaseScalarCutoff_mem_Icc
+#print axioms DesertOctavian.phaseScalarCutoff_mem_Icc
+
+#check DesertOctavian.sphere_continuous_integrable
+#print axioms DesertOctavian.sphere_continuous_integrable
+
+#check DesertOctavian.V179.compositePhase_eq_physical
+#print axioms DesertOctavian.V179.compositePhase_eq_physical
+
+#check DesertOctavian.V179.phaseExp_integrable
+#print axioms DesertOctavian.V179.phaseExp_integrable
+
+#check DesertOctavian.V179.outerCorrelation_eq_phase_integral
+#print axioms DesertOctavian.V179.outerCorrelation_eq_phase_integral
+
+#check DesertOctavian.V180.compositePolynomial_eval_order
+#print axioms DesertOctavian.V180.compositePolynomial_eval_order
+
+#check DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+
+#check DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+
+#check DesertOctavian.V181.physicalCompositePhase_eq_polynomial
+#print axioms DesertOctavian.V181.physicalCompositePhase_eq_polynomial
+
+#check DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#print axioms DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+
+#check DesertOctavian.V184.measurableSet_compositeSphereGradientSublevel
+#print axioms DesertOctavian.V184.measurableSet_compositeSphereGradientSublevel
+
+#check DesertOctavian.V184.actual_composite_sphere_small_gradient
+#print axioms DesertOctavian.V184.actual_composite_sphere_small_gradient

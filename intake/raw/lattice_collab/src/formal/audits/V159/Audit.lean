@@ -1,0 +1,35 @@
+import ProfileBaseline
+
+#print axioms DesertOctavian.V159.preservingProfile
+#print axioms DesertOctavian.V159.preservingProfile_inverse
+#print axioms DesertOctavian.V159.outerProfileMatch_iff_collision
+#print axioms DesertOctavian.V159.collision_sum_eq_normalization
+#print axioms DesertOctavian.V159.outerCount_of_preservingProfile
+#print axioms DesertOctavian.V159.c_id
+#print axioms DesertOctavian.V159.e_n
+#print axioms DesertOctavian.V159.outerCount_split
+#print axioms DesertOctavian.V159.outerCount_sum_split
+#print axioms DesertOctavian.V159.signedHistoryCoefficient_eq_baseline_add_residual
+#print axioms DesertOctavian.V158.signedHistoryCoefficient
+#print axioms DesertOctavian.V158.signedHistoryCoefficient_source
+#print axioms DesertOctavian.V158.signedHistoryCoefficient_eq
+#print axioms DesertOctavian.V158.outerCount
+#print axioms DesertOctavian.V158.outerProfileMatch
+#print axioms DesertOctavian.V158.outerProfileMatch_lookup
+#print axioms DesertOctavian.V158.outerMap
+#print axioms DesertOctavian.V158.shellMap
+#print axioms DesertOctavian.V158.shellMap_physical
+#print axioms DesertOctavian.V158.shellMap_inverse
+#print axioms DesertOctavian.V158.shellCard
+#print axioms DesertOctavian.V158.shellCard_pos
+#print axioms DesertOctavian.clockCollision
+#print axioms DesertOctavian.clockCollision_iff_sphereProfiles
+#print axioms DesertOctavian.collision_indicator_count
+#print axioms DesertOctavian.collisionNormalization
+#print axioms DesertOctavian.collisionNormalization_pos
+#print axioms DesertOctavian.shellConjEquiv
+#print axioms DesertOctavian.sphereFieldNorm
+#print axioms DesertOctavian.physicalVec
+#print axioms DesertOctavian.unitISphere
+#print axioms DesertOctavian.homogeneous_eight_eq_of_sphere_eq
+#print axioms DesertCollisionCounting.matchingPairs

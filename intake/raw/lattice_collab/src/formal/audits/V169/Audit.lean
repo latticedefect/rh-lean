@@ -1,0 +1,30 @@
+import Inventory
+
+#print axioms DesertOctavian.V169.card_le_box_four
+#print axioms DesertOctavian.V169.ShellPair
+#print axioms DesertOctavian.V169.rawShellPair
+#print axioms DesertOctavian.V169.integerShellCoordinates
+#print axioms DesertOctavian.V169.rawShellPair_coordinates
+#print axioms DesertOctavian.V169.rawShellPair_injective
+#print axioms DesertOctavian.V169.integerShellCoordinates_bound
+#print axioms DesertOctavian.V169.MatchingPairs
+#print axioms DesertOctavian.V169.outerCount_eq_card
+#print axioms DesertOctavian.V169.finite_cover_card_le
+#print axioms DesertOctavian.V169.outerCount_le_quadratic
+#print axioms DesertOctavian.V168.collisionEnvelope_finite_original_projection_cover
+#print axioms DesertOctavian.V168.originalProjection
+#print axioms DesertOctavian.V168.originalProjection_apply
+#print axioms DesertOctavian.V164.PairR
+#print axioms DesertOctavian.V164.PairCoord
+#print axioms DesertOctavian.V164.pairCoordinates
+#print axioms DesertOctavian.V164.raw_pair_mem_dilated_envelope
+#print axioms DesertOctavian.V164.dilate_shellUnitVec
+#print axioms DesertOctavian.V164.unit_coordinate_bounds
+#print axioms DesertOctavian.V162.shellUnitVec_norm
+#print axioms DesertOctavian.V162.preservingProfile_iff_pb
+#print axioms DesertOctavian.V158.outerProfileMatch
+#print axioms DesertOctavian.V158.outerCount
+#print axioms DesertOctavian.V159.preservingProfile
+#print axioms DesertOctavian.physicalVec_norm_shell
+#print axioms DesertOctavian.physicalVec
+#print axioms DesertOctavian.castZ

@@ -1,0 +1,11 @@
+# V202 actual prime-square operator noncollapse candidate
+
+Lean candidate pending independent review. An explicit nonnegative coordinate polynomial of total degree at most22 vanishes at every actual norm-four single-shell output from witnessY, while its complete ordered norm-two word sum is strictly positive. Arbitrary real weights on the norm-four shell cannot reproduce this word operator on all coordinate-polynomial observables. A separate probability-average version is proved; it is not V176's normalization.
+
+The physical input is(-5+2sqrt6)/7. The actual norm-two members sqrt2 and1+i give selector4/49. Every actual norm-four single output has the selector equal to an original integer-frame coordinate with square<=32. The product of the eleven squared differences from integers-5through5 is therefore zero at every single output and positive at the selected word output. Nonnegativity handles every other ordered pair without enumerating or dropping any.
+
+The genuine combined fresh build checks3mathematical modules plusAudit,251baseline source/object/log identities and8immutable input pins. All71defining-module constants, including generated/private/cross-namespace names, have complete standard-axiom audits at defaultlimits. All3mathematical logs are empty. Explicit MvPolynomial evaluation and continuity are included. No empirical premise, shell-cache hypothesis or finite-statistical estimate is used.
+
+Material failed iterations and the warning-bearing iteration05 are retained under evidence/diagnostics; clean iteration06 and the final combined build supersede them. Local opacity of the unchanged shell definition avoids unwanted unfolding, without raising proof limits or changing any mathematical object. Prior validated sources remain unchanged.
+
+This rejects a complete-operator fusion shortcut for arbitrary polynomial observables. It does not show failure on the natural clock alone, after sphere integration, or for the signed mixed reader. The separate discovery scans/adjoint derivations remain exact-external/paper evidence. Independent signed-source/height control and the exact RH implication are open; V201 baseline negativity and V200 transfer remain proved. No author/build job remains.

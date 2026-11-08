@@ -1,0 +1,36 @@
+import ProfileCongruence
+
+#print axioms DesertOctavian.latticeVec_mem_shell_iff
+#print axioms DesertOctavian.latticeN_product
+#print axioms DesertOctavian.single_profile_coefficient_formula
+#print axioms DesertOctavian.single_profile_integral_iff
+#print axioms DesertOctavian.ordered_profile_coefficient_formula
+#print axioms DesertOctavian.ordered_profile_integral_iff
+#print axioms DesertOctavian.norm_two_single_integral_iff
+#print axioms DesertOctavian.norm_three_single_integral_iff
+#print axioms DesertOctavian.mixed_profile_integral_iff
+#print axioms DesertOctavian.mixed_all_lattice_integral_iff
+#print axioms DesertOctavian.norm_three_all_lattice_integral_iff
+#print axioms DesertOctavian.norm_two_all_lattice_integral_iff
+#print axioms DesertOctavian.mixed_integral_norm_three_outer
+#print axioms DesertOctavian.mixed_integral_norm_two_outer
+#print axioms DesertOctavian.normSq_star
+#print axioms DesertOctavian.physical_latticeProduct
+#print axioms DesertOctavian.latticeN_eval
+#print axioms DesertOctavian.latticeFieldInteger_eval
+#print axioms DesertOctavian.fieldNormPoly_leftRotate
+#print axioms DesertOctavian.fieldNormPoly_two_rotations
+#print axioms DesertOctavian.orderedVectorProfile
+#print axioms DesertOctavian.mem_shell
+#print axioms DesertOctavian.physicalVec_norm
+#print axioms DesertOctavian.physicalVec_norm_shell
+#print axioms DesertOctavian.ordered_integral_outer_integral
+#print axioms DesertOctavian.latticeFieldInteger_dvd_sixteen
+#print axioms DesertOctavian.latticeFieldInteger_dvd_eightyone
+#print axioms DesertOctavian.latticeFieldInteger_dvd_1296
+#print axioms DesertOctavian.latticeProduct
+#print axioms DesertOctavian.latticeN
+#print axioms DesertOctavian.latticeQ
+#print axioms DesertOctavian.latticeC
+#print axioms DesertOctavian.latticeE
+#print axioms DesertOctavian.latticeFieldInteger

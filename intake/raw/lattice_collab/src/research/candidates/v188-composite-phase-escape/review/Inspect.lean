@@ -1,0 +1,87 @@
+import CompositePhaseEscape
+
+-- Independent compiled type and transitive axiom inspection.
+#check DesertOctavian.V188.compositePhaseDifferential_escape
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape
+#check DesertOctavian.V188.compositePhaseDifferential_escape_sphere
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape_sphere
+#check DesertOctavian.V188.compositePhaseEscape
+#print axioms DesertOctavian.V188.compositePhaseEscape
+#check DesertOctavian.V188.compositePhaseEscape_contDiff
+#print axioms DesertOctavian.V188.compositePhaseEscape_contDiff
+#check DesertOctavian.V188.compositePhaseEscape_eventually_zero
+#print axioms DesertOctavian.V188.compositePhaseEscape_eventually_zero
+#check DesertOctavian.V188.compositePhaseEscape_eventually_zero_of_profile_zero
+#print axioms DesertOctavian.V188.compositePhaseEscape_eventually_zero_of_profile_zero
+#check DesertOctavian.V188.compositePhaseEscape_inner_radial
+#print axioms DesertOctavian.V188.compositePhaseEscape_inner_radial
+#check DesertOctavian.V188.compositePhaseEscape_inner_radial_sphere
+#print axioms DesertOctavian.V188.compositePhaseEscape_inner_radial_sphere
+#check DesertOctavian.V188.compositePhaseEscape_restrict_sphere
+#print axioms DesertOctavian.V188.compositePhaseEscape_restrict_sphere
+#check DesertOctavian.V188.compositePhaseEscape_zero_of_cutoff_zero
+#print axioms DesertOctavian.V188.compositePhaseEscape_zero_of_cutoff_zero
+#check DesertOctavian.V188.physicalCompositePhase_fderiv_escape
+#print axioms DesertOctavian.V188.physicalCompositePhase_fderiv_escape
+#check DesertOctavian.V188.physicalCompositePhase_fderiv_escape_sphere
+#print axioms DesertOctavian.V188.physicalCompositePhase_fderiv_escape_sphere
+#check DesertOctavian.V187.compositePhaseCutoff.eq_1
+#print axioms DesertOctavian.V187.compositePhaseCutoff.eq_1
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_2
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_2
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_3
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_3
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_4
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_4
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_5
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_5
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_6
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_6
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_7
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_7
+#check DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_8
+#print axioms DesertOctavian.V188.compositePhaseDifferential_escape._simp_1_8
+#check DesertOctavian.V188.compositePhaseEscape._proof_1
+#print axioms DesertOctavian.V188.compositePhaseEscape._proof_1
+#check DesertOctavian.V188.compositePhaseEscape.eq_1
+#print axioms DesertOctavian.V188.compositePhaseEscape.eq_1
+#check DesertOctavian.phaseScalarQuotient_contDiff
+#print axioms DesertOctavian.phaseScalarQuotient_contDiff
+#check DesertOctavian.phaseScalarQuotient_mul
+#print axioms DesertOctavian.phaseScalarQuotient_mul
+#check DesertOctavian.euclideanPolynomial_contDiff
+#print axioms DesertOctavian.euclideanPolynomial_contDiff
+#check DesertOctavian.V179.compositePhase_eq_physical
+#print axioms DesertOctavian.V179.compositePhase_eq_physical
+#check DesertOctavian.V179.outerIntegrand_eq_phase
+#print axioms DesertOctavian.V179.outerIntegrand_eq_phase
+#check DesertOctavian.V180.compositePolynomial_eval_order
+#print axioms DesertOctavian.V180.compositePolynomial_eval_order
+#check DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalInputPolynomial_eval_sphere
+#check DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#print axioms DesertOctavian.V180.orthonormalCompositePolynomial_eval_sphere
+#check DesertOctavian.V181.physicalCompositePhase_eq_polynomial
+#print axioms DesertOctavian.V181.physicalCompositePhase_eq_polynomial
+#check DesertOctavian.V181.physicalCompositePhase_hasFDerivAt_inner
+#print axioms DesertOctavian.V181.physicalCompositePhase_hasFDerivAt_inner
+#check DesertOctavian.V181.physicalCompositePhase_restrict_sphere
+#print axioms DesertOctavian.V181.physicalCompositePhase_restrict_sphere
+#check DesertOctavian.V185.compositeCrossGradient_inner_radial
+#print axioms DesertOctavian.V185.compositeCrossGradient_inner_radial
+#check DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#print axioms DesertOctavian.V185.compositeCrossGradientVector_zero_of_profile_zero
+#check DesertOctavian.V187.compositeCrossGradientVector_contDiff
+#print axioms DesertOctavian.V187.compositeCrossGradientVector_contDiff
+#check DesertOctavian.V187.compositeGradientRatio_contDiff
+#print axioms DesertOctavian.V187.compositeGradientRatio_contDiff
+#check DesertOctavian.V187.compositePhaseCutoff_eventually_zero
+#print axioms DesertOctavian.V187.compositePhaseCutoff_eventually_zero
+
+-- Coverage is by defining module, not source namespace.
+run_cmd do
+  let env ← Lean.getEnv
+  for (name, _) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? name then
+      if env.header.moduleNames[idx.toNat]! == `CompositePhaseEscape then
+        Lean.logInfo m!"V188_REVIEW_MODULE {name}"

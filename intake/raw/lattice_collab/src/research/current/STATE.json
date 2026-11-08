@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-08",
+  "objective": "Prove the full universal Mathlib RiemannHypothesis in Lean through the project's actual desert/subdimension objects, with intended-object semantics, reproducible standard-axiom audits and independent review.",
+  "frontier": "V304 accepted: every complete unequal-split representation of the actual width-two integer-start kernel has rho-weighted absolute cost >= c*x^(1/6), for fixed c>0 and all sufficiently large natural x. Absolute dictionary cost only. V298 H=>actual RH remains proved; H and independent signed control remain open.",
+  "mathematics_changed_by_publication": false,
+  "rh_proved": false,
+  "source_claims": "evidence/source/lattice-graph/research/rh-coordination/STATE.json",
+  "proof_map": "docs/proof-map.md",
+  "handoff": "research/current/HANDOFF.md",
+  "next_task": {
+    "id": "projected_reader_independent_signed_law",
+    "status": "discovery_pending_after_release_verification",
+    "packet": "research/current/NEXT_TASK.md",
+    "source_lookup": "research/candidates/v304-optimized-split-lower-bound/V304Final.lean"
+  },
+  "open_rh_obligations": [
+    "Discover and prove the independent full original JointHistory signed-source/height lower bound: For every a>0, there are D_a>=0 and T_a>1 before every t>=T_a and 2<=X<=(log t)^a such that mixedGate X t >= c_id*(1/2*log(t/(2*pi)))-D_a.",
+    "Prove the signed moving-height upper bound for original G/H with original Mangoldt weights, every prime power, taper and floor; negative c_id, identity and error control convert the preceding independent lower bound but do not supply it.",
+    "Prove the actual-zeta RH implication for the exact growing-height gate, or prove the distinct hypotheses of an existing actual-RH interface. The signed estimate and its actual RH implication must both be proved.",
+    "TwoWidthBound: for every epsilon>0, there exist C,X0 such that every real x>=X0 has |detBlk x 2|+|detBlk x 4|<=C*x^epsilon. V265 proves this implies RH; the estimate itself is open.",
+    "ProjectedTwoWidthBound: for every epsilon>0 choose C,X0 before all real x>=X0; abs(Dtilde x 2 f)+abs(Dtilde x 4 f)<=C*x^epsilon, actual f=Lambda-1. V298 proves H implies RH; H and the separate signed lower-column estimate remain open."
+  ],
+  "coordinator": {
+    "status": "restore_on_resume",
+    "role": "Non-author: map, scope, duplication, priorities, handoff",
+    "live_handle": null
+  },
+  "live_jobs": [],
+  "last_checkpoint": "V304 final author44 and independent44-module builds match source/object/log identities;322 constants have exactly one standard-axiom record. Author warning and single changed-source continuation preserved; independent review zero retries. Mathematical and metadata reviews pass. No unresolved V304 supplier; no RH node closed.",
+  "next_action": "Verify focused V304 normal commit/push and CI, then gate a nonduplicate independent signed arithmetic constraint on the actual projected reader. No successor experiment or proof unit is admitted.",
+  "publication_validation": {
+    "source_date": "2026-10-31",
+    "repository": "seth-schultz/lattice-collab",
+    "branch": "seth-gh-2026-10-31",
+    "lean_source_files": 462,
+    "fresh_build_targets_passed": 372,
+    "warnings": 0,
+    "complete_module_roots": 8993,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_result": "evidence/portable-build/main/BUILD_RESULT.json",
+    "prime_result": "evidence/portable-build/prime/BUILD_RESULT.json",
+    "independent_review": "docs/PACKAGE_REVIEW.md",
+    "record": "docs/publication.md",
+    "scope": "Portable source/build publication, no new mathematical claims or RH closure."
+  },
+  "proof_commit_policy": {
+    "required": true,
+    "trigger": "each completed independently reviewed Lean proof unit",
+    "boundary": "before starting the next proof target: focused commit and verified remote push",
+    "contents": [
+      "proof source",
+      "essential validation and independent review",
+      "dependency map",
+      "current state and handoff"
+    ],
+    "success_record": "actual commit SHA and remote SHA after success; record CI result separately",
+    "push_policy": "Standing user authorization: normal push after every completed proof commit to origin, seth-schultz/lattice-collab, branch seth-gh-2026-10-31, using seth-schultz; no force/main push or protection bypass.",
+    "workflow": "docs/research-workflow.md",
+    "applies_from": "after the V176 publication snapshot",
+    "push_required": true,
+    "remote": "origin",
+    "repository": "seth-schultz/lattice-collab",
+    "branch": "seth-gh-2026-10-31",
+    "github_account": "seth-schultz"
+  },
+  "verified_proof_units": [
+    {
+      "id": "actual_outer_correlation_transport",
+      "release": "research/candidates/v177-outer-correlation/RELEASE.json",
+      "sha256": "a8ac7a585c9bac206c89fb0644d011ae1754407fed5457405429329f86cd45de"
+    },
+    {
+      "id": "actual_outer_full_complementary_averages",
+      "release": "research/candidates/v178-outer-averages/RELEASE.json",
+      "sha256": "653db05c2586d4f3719d56440732c60b68d7596dab87641846666a57c8e6eee1"
+    },
+    {
+      "id": "actual_composite_total_log_phase",
+      "release": "research/candidates/v179-composite-phase/RELEASE.json",
+      "sha256": "a9e264119cd4d34379f17283404d36ce38422e74ee02072b8f34b112b6a9e43f"
+    },
+    {
+      "id": "actual_composite_polynomial_profile",
+      "release": "research/candidates/v180-composite-polynomial/RELEASE.json",
+      "sha256": "40a0dc68176b65ca2addd91ae60425e0e8d7df4623ac5b48e331b077e3166321"
+    },
+    {
+      "id": "actual_composite_cross_gradient_differential",
+      "release": "research/candidates/v181-composite-differential/RELEASE.json",
+      "sha256": "91db8c665c0e8e1b0ccda81ba10fdd87d3bd8f584497c2bba2772b74fc96208e"
+    },
+    {
+      "id": "actual_composite_cross_gradient_rigidity",
+      "release": "research/candidates/v182-composite-rigidity/RELEASE.json",
+      "sha256": "b8bc170be5d05bbacdfc471aafbef654acfe74c410ccd174f886e49f667e3141"
+    },
+    {
+      "id": "actual_composite_arithmetic_coefficient_separation",
+      "release": "research/candidates/v183-composite-separation/RELEASE.json",
+      "sha256": "256f57207522123c54b23769749028aaff34d2aeaa3dd3291abbaf2a89f15051"
+    },
+    {
+      "id": "actual_composite_sphere_cross_gradient_sublevel",
+      "release": "research/candidates/v184-composite-sphere-sublevel/RELEASE.json",
+      "sha256": "0fcfde275b87b681a22b245b5835272bad0662170c5c67b85d70b5ce971a5a48"
+    },
+    {
+      "id": "actual_composite_phase_regularity_off_cross_gradient_zero",
+      "release": "research/candidates/v185-composite-phase-regularity/RELEASE.json",
+      "sha256": "9ab3fffd2a46c3b0da09446e8a6b83fd1c68dda5fe55f4674bfe7aa7a830f6b8"
+    },
+    {
+      "id": "actual_composite_cross_gradient_zero_null_ae_nonstationarity",
+      "release": "research/candidates/v186-composite-ae-nonstationarity/RELEASE.json",
+      "sha256": "8197d4f1078ab5190ce7f730ac2d7352d3464a3afaa2491e7ea728b97abe32d4"
+    },
+    {
+      "id": "actual_composite_smooth_localization_error",
+      "release": "research/candidates/v187-composite-phase-localization/RELEASE.json",
+      "sha256": "368b52a9b1810600f04770e40cace8d1ac6eca5446aff54b501c05f19787612b"
+    },
+    {
+      "id": "actual_composite_smooth_escape_directional_derivative",
+      "release": "research/candidates/v188-composite-phase-escape/RELEASE.json",
+      "sha256": "647d5f3ea0c232b33a6e5987d4d4b8296ad1dc52b2dee43c9a5ed51611a9228c"
+    },
+    {
+      "id": "actual_composite_escape_rotation_amplitude_derivative",
+      "release": "research/candidates/v189-composite-escape-oscillation/RELEASE.json",
+      "sha256": "5d203cb2fbde2b9013f3f275ef69e2d3bd1a48164ba67c48fcb3c61e1826f391"
+    },
+    {
+      "id": "actual_composite_rotation_frame_divergence_identity",
+      "release": "research/candidates/v190-composite-rotation-divergence/RELEASE.json",
+      "sha256": "df2ce468ffd5d55691e0e5f1e13a952e2079bd23588f5e10f74ad29d2d14eacd"
+    },
+    {
+      "id": "actual_composite_sphere_integration_finite_cost",
+      "release": "research/candidates/v191-composite-integration/RELEASE.json",
+      "sha256": "e0a6eecf30514608c3211ddc5de66dee0fcb6b002d84065adc44c1581b0ab490"
+    },
+    {
+      "id": "actual_phase_scalar_quotient_uniform_derivative_control",
+      "release": "research/candidates/v192-scalar-quotient-bounds/RELEASE.json",
+      "sha256": "a259903ee8aba8bc795f02dd20d03f70e85f1e728b7475c630f4d385c4c120ac"
+    },
+    {
+      "id": "actual_phase_radial_regularizer_uniform_derivative_bound",
+      "release": "research/candidates/v193-radial-regularizer/RELEASE.json",
+      "sha256": "81cb992793178a714b763afa4644682a7d0896498c9c7466ac286c9f14883ee9"
+    },
+    {
+      "id": "actual_composite_uniform_profile_second_derivative_bounds",
+      "release": "research/candidates/v194-actual-profile-jets/RELEASE.json",
+      "sha256": "6fe8db86596e46f664ec0b65720c4dfe10cc89dbb8af3e28ba3b057b3a028a25"
+    },
+    {
+      "id": "actual_composite_cross_gradient_uniform_derivative_bounds",
+      "release": "research/candidates/v195-cross-gradient-bounds/RELEASE.json",
+      "sha256": "13165b833367d6220e4a017956564e8d411f6c5be82406c2150108b03791be8c"
+    },
+    {
+      "id": "actual_composite_escape_uniform_derivative_bounds",
+      "release": "research/candidates/v196-escape-field-bounds/RELEASE.json",
+      "sha256": "8de72686eaf30ec83be75b375604e924a1680b090d8288aea3bd0d580645710a"
+    },
+    {
+      "id": "actual_composite_uniform_escape_cost",
+      "release": "research/candidates/v197-uniform-escape-cost/RELEASE.json",
+      "sha256": "6de9a8d2c84ec6dfe9a22b02c63b2dbe7916386c9b40baee00a015890bd41981"
+    },
+    {
+      "id": "actual_outerCorrelation_uniform_decay",
+      "release": "research/candidates/v198-correlation-decay/RELEASE.json",
+      "sha256": "a5c867f6c0ddd25d2056ddd7f16d358c1f96638063aa83d165740738006ea86f"
+    },
+    {
+      "id": "actual_offProfileGate_uniform_polylog_decay",
+      "release": "research/candidates/v199-off-profile-gate/RELEASE.json",
+      "sha256": "e7feb07df3e033ff4e00dc3c5c789c60e804ccf7897ba63eb69c27cd0ec72547"
+    },
+    {
+      "id": "actualReturnGate_uniform_polylog_transfer",
+      "release": "research/candidates/v200-original-transfer/RELEASE.json",
+      "sha256": "21cb79c2f4241b0e08b290672b196c3bb8373042f67d22b57db03cfc1d1ec75b"
+    },
+    {
+      "id": "actual_preserving_baseline_orientation",
+      "release": "research/candidates/v201-baseline-orientation/RELEASE.json",
+      "sha256": "552dfef91b3c0ee126f37ae20c2663775b08cdbc57ebc2c904ef24c0ffae70a6"
+    },
+    {
+      "id": "actual_prime_square_operator_noncollapse",
+      "release": "research/candidates/v202-signed-source-discovery/RELEASE.json",
+      "sha256": "7bf19feff0ccd2cb9664ceda73cb8dd17a491d1e26a5067761dd3b1f9c7e7e70"
+    },
+    {
+      "id": "actual_uncarried_shell_uniform_ratio_phase_lock",
+      "release": "research/candidates/v203-universal-signed-laws/RELEASE.json",
+      "sha256": "b258cd06f026f82dde0dce219fd4dbc27fbf155ab8a952cccdcc807ec50de6ec"
+    },
+    {
+      "id": "actual_ratio_five_cross_shell_profile_family",
+      "release": "research/candidates/v204-cross-shell-laws/RELEASE.json",
+      "sha256": "e75219636ef88753084eff2779e0994cefd8d51908a036c1a17116dc53aceb5a"
+    },
+    {
+      "id": "actual_cross_norm_linked_sign_support",
+      "release": "research/candidates/v205-supported-couplings/RELEASE.json",
+      "sha256": "5b63db6a398fa6692fc2a81a53b5b2814e1018472022de6dc843fc6aa03c40b3"
+    },
+    {
+      "id": "actual_mpm_primitive_coprime_obstruction",
+      "release": "research/candidates/v206-profile-realization/RELEASE.json",
+      "sha256": "3d12e2420c7b8640a778056f34b5cbe3b7a0e3dc4e2a94a3ba8b671ca2e10d82"
+    },
+    {
+      "id": "actual_pmm_primitive_coprime_obstruction",
+      "release": "research/candidates/v207-remaining-signs/RELEASE.json",
+      "sha256": "59de2aef81996d5582848f7d481f0d3e3d6782f50fc12e7e94c43b3943eba6b6"
+    },
+    {
+      "id": "actual_mmp_primitive_coprime_obstruction",
+      "release": "research/candidates/v208-mmp-coprime/RELEASE.json",
+      "sha256": "5793a4d0f573d6f88bc2fc7e3e50aef2e35b40bc5c5b86f5af061f852b3806f2"
+    },
+    {
+      "id": "actual_all_positive_fiber_classification",
+      "release": "research/candidates/v209-positive-fibers/RELEASE.json",
+      "sha256": "df2c7701a922fc9155e202060404d59c5fd6c206a87594de56ca142baf65eef8"
+    },
+    {
+      "id": "actual_coprime_proportional_exclusion",
+      "release": "research/candidates/v210-coprime-scalars/RELEASE.json",
+      "sha256": "69c65a0b687a321f9e0669e9e19a46449c4ea6e6dd59c0e267e5c6eee5cf3dd5"
+    },
+    {
+      "id": "actual_prime_power_content_shell_equiv",
+      "release": "research/candidates/v211-content-shells/RELEASE.json",
+      "sha256": "1450f38bcae4c0a2571774db50be6cc74e168a9e46437394c64e9926d59ef5bc"
+    },
+    {
+      "id": "actual_content_coprime_profile_obstruction",
+      "release": "research/candidates/v212-content-coprime/RELEASE.json",
+      "sha256": "1e9354d50307eaad426a3222b22526edbd189b0fe60441ccb4f35e4b75faf382"
+    },
+    {
+      "id": "actual_mixedGate_polylog_window_equivalence",
+      "release": "research/candidates/v213-window-wall/RELEASE.json",
+      "sha256": "444f521e0258de27cf0c4922e9286848bcd8330f79bab1962f588cc43390fac6"
+    },
+    {
+      "id": "actual_octavian_page_quadratic",
+      "release": "research/candidates/v224-page-quadratic/RELEASE.json",
+      "sha256": "fc3de840cbb5ef26a02def24fd21bf212566cd6189c95d3c33f1c394d623453e"
+    },
+    {
+      "id": "actual_octavian_product_blindness",
+      "release": "research/candidates/v228-product-blindness/RELEASE.json",
+      "sha256": "0aea1f67182be248cc033cadeed3c008b4a15e6edee5fe6ce6441fee29575997"
+    },
+    {
+      "id": "actual_octavian_tau_three_digits",
+      "release": "research/candidates/v231-tau-three-digits/RELEASE.json",
+      "sha256": "b0df4b2081072e3ed47c0da4e841857f4bd6630405d1bdec780013ec8751192a"
+    },
+    {
+      "id": "actual_octavian_carry_sharp_bound",
+      "release": "research/candidates/v232-carry-bound/RELEASE.json",
+      "sha256": "17eae7c391fe6d966568cf32d005ae175b75d0ec69a32a053d1044ab53464328"
+    },
+    {
+      "id": "actual_octavian_carry_eigenvector",
+      "release": "research/candidates/v229-carry-eigenvector/RELEASE.json",
+      "sha256": "5f39cc822d7f3e00625b56608d35030471b0c43d404dc6356054b8dc8950c0d1"
+    },
+    {
+      "id": "actual_octavian_cusp_admissibility",
+      "release": "research/candidates/v235-cusp-admissibility/RELEASE.json",
+      "sha256": "19267b79931d74a663a57ff09379ee754056dfb4f32f3a25e7a8c8f27da045e3"
+    },
+    {
+      "id": "pair_excess_kernel_bound",
+      "release": "research/candidates/v247-pair-excess/RELEASE.json",
+      "sha256": "c93371dbe598f61f06f458b5ef72675a459cd73fc4bbe02dfc027fa0093ab437"
+    },
+    {
+      "id": "mixed_cell_finite_identities",
+      "release": "research/candidates/v251-mixed-cell-identities/RELEASE.json",
+      "sha256": "c91e1a9ee15291166dc2f3c32624b8e6ab4dff51e6437188a97b39abbce553d2"
+    },
+    {
+      "id": "mixed_cell_boundary_bound",
+      "release": "research/candidates/v252-mixed-cell-boundary-bound/RELEASE.json",
+      "sha256": "93dbbd99f326f8d054e22a7689bd2822f3f4e7041c5e9dd9a78268bb24e2d078"
+    },
+    {
+      "id": "determinant_rh_bridge",
+      "release": "research/candidates/v265-determinant-rh-bridge/RELEASE.json",
+      "sha256": "6222975384a38d58f18c01503dacf21a100eebad97bf9735d4959e0467aa2f14"
+    },
+    {
+      "id": "v288_endpoint_mass",
+      "release": "research/candidates/v288-endpoint-mass-r4/publication/RELEASE.json",
+      "sha256": "ec00afaba391d23da6d38b2f9b84fa28fe2f47c9cc41d7cf8ff0e0117a29993f"
+    },
+    {
+      "id": "v291_endpoint_cover",
+      "release": "research/candidates/v291-endpoint-cover/RELEASE.json",
+      "sha256": "44fb1278879b3c2da5621da2d223acf1319f411f2ae775f85c8a232d635e7f61"
+    },
+    {
+      "id": "v291_determinant_transfer_r1",
+      "release": "research/candidates/v291-determinant-transfer-r1/RELEASE.json",
+      "sha256": "85b69b99889d4bf21490b71d546e676d76b9f7cfe22ce94ab297f9ef35fa108e"
+    },
+    {
+      "id": "v294_semiprime_deficit_pricing",
+      "release": "research/candidates/v294-semiprime-deficit-pricing/RELEASE.json",
+      "sha256": "f137ef1163b7449f60fa851b56292bc0c7d81b269158781da4c215e2a7169803"
+    },
+    {
+      "id": "v295_full_convolution_bound",
+      "release": "research/candidates/v295-full-convolution-bound/RELEASE.json",
+      "sha256": "f5f737e599f20e065d4ffaadb36b5e935abec9e0c8e1fbd79f5585a60a0ac130"
+    },
+    {
+      "id": "v298_projected_reader_r1",
+      "release": "research/candidates/v298-projected-reader-r1/publication/release-r2/RELEASE.json",
+      "sha256": "47d5e9a43fb1b97b15fe3887640e2250b2deec0e770ccf47f69931ab1e193192"
+    },
+    {
+      "id": "v303_unequal_split_variation",
+      "release": "research/candidates/v303-unequal-split-variation/publication/RELEASE.json",
+      "sha256": "4d2f5cc35535cb9dcc6bfa6cb5b402cb0f92032fe8a1855eb6d05f8dc386689c"
+    },
+    {
+      "id": "v304_optimized_split_lower_bound",
+      "release": "research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json",
+      "sha256": "3f82da4a3fb09339e4712839f7f45179ece658c6b65c461635eb8bcb01dbd6ce"
+    }
+  ],
+  "workflow_commit": "f1647cca975255f0fceced254d0a43d6ce498279",
+  "previous_proof_commit": "9c7fa3d2a719e4aaa859b9c863fa2857cc393564",
+  "evidence_rule": "Empirical statistics, sampled averages and numerical observations guide discovery only. Exact normalized full-domain sums and defined sphere integrals are mathematical objects; completed claims require intended-object Lean proofs with all required quantifiers.",
+  "latest_proof_commit_lookup": "git log -1 --format=%H -- research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json",
+  "pre_unit_verified_remote_sha": "9c7fa3d2a719e4aaa859b9c863fa2857cc393564"
+}

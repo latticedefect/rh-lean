@@ -1,0 +1,40 @@
+import ShiftedCharacters
+import ShiftedCorrelation
+import PairRegrouping
+import FullCorrelation
+import UpperPrimeBand
+
+#print axioms DesertRoot.rootAdmissibleIntegers
+#print axioms DesertRoot.rootAdmissiblePairs
+#print axioms DesertRoot.mem_rootAdmissibleIntegers
+#print axioms DesertRoot.mem_rootAdmissiblePairs
+#print axioms DesertRoot.shiftColors
+#print axioms DesertRoot.lamN_mul
+#print axioms DesertRoot.lamN_shiftColors
+#print axioms DesertRoot.shifted_character_pair_sum
+#print axioms DesertRoot.admissible_product_condition_iff
+#print axioms DesertRoot.shifted_admissible_weighted_pair_sum
+#print axioms DesertRoot.rootAdmissiblePairs_swap
+#print axioms DesertRoot.admissible_color_swap
+#print axioms DesertRoot.partial_root_shifted_pair_sum
+#print axioms DesertRoot.rootCutPairs_eq_product_fiber
+#print axioms DesertRoot.admissible_pair_has_root
+#print axioms DesertRoot.sum_admissible_pairs_by_root
+#print axioms DesertRoot.admissible_pair_clock_sum
+#print axioms DesertRoot.rootCutPairs_eq_empty_of_lt
+#print axioms DesertRoot.rootCutCoefficient_eq_zero_of_lt
+#print axioms DesertRoot.rootCutCoefficient_pow_cutoff
+#print axioms DesertRoot.root_coefficient_sum_pow_cutoff
+#print axioms DesertRoot.full_shifted_root_correlation
+#print axioms DesertRoot.shiftedRootCorrelation
+#print axioms DesertRoot.shiftedRootCorrelation_eq
+#print axioms DesertRoot.shiftedRootCorrelation_pow_cutoff
+#print axioms DesertRoot.critical_cpow_re
+#print axioms DesertRoot.shiftedRootCorrelation_real_readout
+#print axioms DesertRoot.upperPrimeBand_pairs
+#print axioms DesertRoot.rootColor_prime_power
+#print axioms DesertRoot.rootOf_even_half
+#print axioms DesertRoot.upperPrimeBand_coefficient
+#print axioms DesertRoot.upperPrimeBand_combination
+#print axioms DesertRoot.upperPrimeBand_escape
+#print axioms DesertRoot.upperPrimeBand_depth_constraint

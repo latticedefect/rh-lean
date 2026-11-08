@@ -1,0 +1,15 @@
+# V304 optimized unequal-split absolute-price lower bound
+
+Source-only preparation; no compiler, runtime admission, release freeze or acceptance.
+
+The intended public endpoint is `DesertTargetAudit.V304.actual_unequal_split_representation_cost_lower_bound`: there exist fixed real c₁>0 and natural X₀ so every natural x≥X₀ and every coefficient family c satisfying `ColumnRep (2*x) c (ktildeZeroExt x 2)` has full price `∑ p ∈ splitPairs (2*x), rho p.1 p.2 * |c p| ≥ c₁*x^(1/6)`. The construction uses `c₁ = eta / 13824 * Real.sqrt (smallScale / 2)`. This is universal over all complete-column representations at width 2, with the actual zero-extended kernel.
+
+The corollary `DesertTargetAudit.V304.actual_unequal_split_repBounded_cost_lower_bound` gives the same asymptotic lower bound for B when `RepBounded (2*x) B (mobiusLift (2*x) (ktildeZeroExt x 2))`. H, signed control S, exact implication I, V265 and RH remain open. This is an absolute-price obstruction, not a signed-reader obstruction.
+
+Four unused binder names change in three prepared copies: Profile smoothKernel_difference hu1/hv1→_hu1/_hv1; Jump interior_dilate_le hx→_hx; Aggregate aggregate_envelope ht→_ht. Every hypothesis and proof is retained. SOURCE_CHANGES.diff and SOURCE_PROVENANCE.json record exact bytes and the successful development evidence, including original warnings. Eleven mathematical modules are byte-identical to development. Development sources and all failed attempts remain untouched.
+
+The accepted V303 runner/schema/finalizer and compiled inventory algorithm are reused with V304 module, path and count substitutions. HARNESS_CHANGES.diff records the exact delta. V304Audit checks every named public source declaration, prints intended definitions, checks both literal endpoint types and inventories every constant whose defining module is one of the fourteen owned modules, including private and generated constants. Each owned constant receives exactly one transitive axiom record; no duplicate endpoint axiom commands are added. Only propext, Classical.choice and Quot.sound are permitted.
+
+Root must independently review these sources and separately admit runtime before invoking author_build.py. The planned single fresh run compiles 29 accepted dependency sources, 14 prepared mathematical modules and V304Audit (44 total) to fresh local objects. Mathematical logs must be empty. Lean 4.28.0 and Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365 are pinned; only native Mathlib/dependency caches are reused, never cached project objects on LEAN_PATH. No Mathlib rebuild, cache fetch or historical audit is proposed.
+
+The eventual root runtime must use rh_collab.py run with --memory-gb 16 --threads 1 under the shared 90GB cap; the runner enforces an 1800-second wall limit. It must run once only, preserving logs and failure evidence. Metadata-only finalization repairs consume the retained records rather than recompiling. A fresh independent intended-object acceptance review and root/coordinator acceptance remain mandatory after successful author validation. No jobs are live from this preparation.

@@ -1,0 +1,37 @@
+import SandwichPairing
+
+#print axioms DesertOctavian.star_left_moufang
+#print axioms DesertOctavian.star_sandwich_coordinates
+#print axioms DesertOctavian.sandwichMate
+#print axioms DesertOctavian.sandwichMate_eq_half_sandwich
+#print axioms DesertOctavian.sandwichMate_norm
+#print axioms DesertOctavian.sandwichMate_realpart
+#print axioms DesertOctavian.sandwichMate_involutive
+#print axioms DesertOctavian.sandwichMate_intertwines
+#print axioms DesertOctavian.sandwichMate_rotations
+#print axioms DesertOctavian.latticeVec_integer_sub
+#print axioms DesertOctavian.isOctavian_integer_sub
+#print axioms DesertOctavian.sandwichMateZ
+#print axioms DesertOctavian.physicalVec_conjZ
+#print axioms DesertOctavian.physicalVec_sandwichMateZ
+#print axioms DesertOctavian.sandwichMateZ_isOctavian
+#print axioms DesertOctavian.sandwichMateZ_involutive
+#print axioms DesertOctavian.sandwichMateZ_mem_shell
+#print axioms DesertOctavian.sandwichMateZ_realpart
+#print axioms DesertOctavian.sandwichMateZ_rotations
+#print axioms DesertOctavian.IntegralSandwichDomain
+#print axioms DesertOctavian.sandwichShellMap
+#print axioms DesertOctavian.sandwichShellMap_involutive
+#print axioms DesertOctavian.sandwichShellEquiv
+#print axioms DesertOctavian.sandwichShellMap_rotations
+#print axioms DesertOctavian.sandwichShellMap_profile
+#print axioms DesertOctavian.SignedSandwichHistory
+#print axioms DesertOctavian.signedSandwichMap
+#print axioms DesertOctavian.signedSandwichSign
+#print axioms DesertOctavian.signedSandwichRotation
+#print axioms DesertOctavian.signedSandwichMap_involutive
+#print axioms DesertOctavian.signedSandwichEquiv
+#print axioms DesertOctavian.signedSandwichMap_sign
+#print axioms DesertOctavian.signedSandwichMap_no_fixed_point
+#print axioms DesertOctavian.signedSandwichMap_rotation
+#print axioms DesertOctavian.signedSandwichMap_test_cancel

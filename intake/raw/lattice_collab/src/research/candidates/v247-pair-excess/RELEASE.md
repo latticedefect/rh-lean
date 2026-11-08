@@ -1,0 +1,7 @@
+# V247 — pair-excess kernel bound (kernel lemma, no RH node)
+
+**Status:** independently Lean verified at its stated scope. V247 is a kernel lemma only; it moves no RH node. With pairKernel δ u L = (exp((δ+iu)L) − 1)/((δ+iu)² L) (δ, u, L real, cast to ℂ), pairExcess_re_le proves, for every real δ, u, L with 0 < L, |δ|L ≤ 1 and u ≠ 0, |Re[pairKernel δ u L + pairKernel (−δ) u L − 2·pairKernel 0 u L]| ≤ 36·δ²·L·min(L², 1/u²) (the pair-excess Lemma L1 of the V246 discovery report). PairExcess imports Mathlib only. The bridge module identifies the unchanged DesertTargetAudit.fixedZeroKernel δ γ X t with pairKernel δ (γ − t) (log X) (fixedZeroKernel_eq_pairKernel) and restates the bound for X > 1, |δ| log X ≤ 1, γ ≠ t (fixedZeroKernel_pairExcess_re_le). Not proved: any explicit formula for zeta, zero counting, the functional-equation pairing, the V246 near-line blindness Theorem N (conditional paper work) or its corollary node I ⇒ U_φ; no signed G/H bound, growing-height statement or RH implication follows. The audit covers all 56 PairExcess/PairExcessBridge constants with standard axioms only (propext, Classical.choice, Quot.sound) at default limits; the reviewer's fresh build is bit-identical to the author's.
+
+[Source](PairExcess.lean) · [bridge](PairExcessBridge.lean) · [freeze](FREEZE.json) · [review](review/REVIEW.md)
+
+Build: `python3 research/candidates/v247-pair-excess/check.py --output .build/v247-author-native` (author 3 targets, exit 0; reviewer fresh rebuild bit-identical).

@@ -1,0 +1,11 @@
+# Independent V142 review
+
+**PASS at the stated Lean scope.** Reviewer `/root/v142_review` is a fresh nonauthor. No frozen source was changed. [Semantic review](SEMANTICS.md) checks the actual objects, all quantifiers, physical lattice, literal order, inverse, imbalance and scope boundaries.
+
+The new all-balanced arbitrary-multiplier transport identifies the literal tau_H c_K operator with c_K at rotated outer and field multiplier, with explicit inverse, exact outer norm/lattice and full field-unit preservation. Every represented real ordered pair is unchanged. The generic rational actual scalar-adjoint/full-unit endpoint derives the complete original-octB/12 square mesh, dual positive integer norm and attained intrinsic minimum using preserved V141. No primitive mesh or rational-return hypothesis is smuggled into that endpoint.
+
+A fresh pinned offline Lean 4.28.0 default-limit build succeeded cleanly. All four fresh objects equal the author's objects. Source declarations and the actual environment agree: 20 public, 9 private, 3 generated and 23 upstream declarations give **55 distinct named transitive audits, 84 raw outputs**, using only `propext`, `Classical.choice` and `Quot.sound`. All 43 preserved source/object imports match validated releases and the exact import search order. No admissions, custom axioms, native shortcuts or raised limits occur in the mathematical closure.
+
+Independent incremental reconstruction preserves all 7,325 prior research Lean paths and 53 Prime paths; exactly four new V142 Lean sources are accounted for. The exact symbolic certificate replay passes; direct kernel/plane and multiplier-lattice calculations remain external/paper evidence. Boundary transport is general, but the new arithmetic endpoint is generic only. Full component/profile/weighted coverage and all three RH obligations remain open.
+
+[Validation](REVIEW_VALIDATION.json) hashes reviewed inputs and review artifacts. Run `python3 -B review/verify_review.py` from the V142 directory for a read-only replay of the evidence checks. REPORT and NEXT_TARGET are frozen exactly; no later prose delta is approved. The initial sandbox Docker-socket denial was saved separately; the approved retry completed the build. No review work or live jobs remain.

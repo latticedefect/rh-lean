@@ -1,0 +1,11 @@
+# Independent V171 review
+
+**PASS at the stated exact image, whole-shell equivalence and eight-square lower-count interface scope.** Reviewer `/root/v171_review` authored no mathematical source.
+
+`frameAdmissible_iff_exists` characterizes the actual V127 frame image by all eight reconstruction divisibilities; both integer inverse identities hold. `shellFrameEquiv` covers every original `ShellIndex n`, with its raw norm `144*n` and physical `k/12` unchanged. Both named finite instances are transported from the actual finite shell. The eight-square norm equation itself supplies even total parity; `D=2v` then satisfies exact admission and frame norm `8n`. `eightSquareEmbedding` preserves all signs, orderings and zero coordinates, yielding `eightSquareCount n ≤ V158.shellCard n` for every natural n, including zero. No primitive, generic, coprimality, growth or parity premise is hidden.
+
+The fresh empty-output, offline pinned Lean 4.28.0 build passed at default limits. All four objects and the entire build log match the frozen author output. The 55 mathematical environment constants comprise 27 public declarations (including two named instances), one source-private theorem and 27 generated declarations. All 64 distinct / 91 raw transitive audits use only `propext`, `Classical.choice`, `Quot.sound`; nine substantive suppliers are included. All 27 public types, the private theorem/proof and substantive definitions were queried. `Lean.findOLean` confirms the 25 preserved import objects and two fresh mathematical modules.
+
+**Bookkeeping correction:** six new Lean paths exist: four final modules plus the preserved author `ImageAudit.lean` and `FrameImage.frozen.lean`. All 7,492 prior research and 53 Prime paths are unchanged; totals are 7,498 research / 7,551 overall. This changes no theorem or object.
+
+REPORT, NEXT_TARGET and the 19-hash counting screen preserve the universal arithmetic lower law as OPEN. The odd-four-square and odd-split cubic proposals remain unproved; no denominator growth, decay, weighted summation, reader/height or RH result follows here. No jobs or successor remain. Detailed source, provenance and query evidence is in REVIEW_VALIDATION.json and its captured artifacts.
