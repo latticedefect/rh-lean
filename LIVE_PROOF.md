@@ -4516,3 +4516,21 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   positive there. Not touched: a tower that realises the form on finite-dimensional visible subspaces of windows exhausting
   each level (the shape of `CascadeBridge.vis`), or one whose Brandt size depends on more than `x`; the Hecke, Fricke and `ι`
   fields are not used. The natural-Hodge idea is open; its Lean input needs that parameter changed.
+
+### 2026-11-08 — h⁰ on the prime circles (Tom: "does it connect new math or open anything up", "Yes, test it")
+- NEG (narrow, as registered; question and verdict rule committed before the Lean in `2f4929ad`, `intake/raw/plans_2026-11-08/jacobian_specZ/NOTES.md`;
+  intake `ThetaOrbits.lean`, 16 theorems, `[propext, Classical.choice, Quot.sound]`): van der Geer–Schoof `h⁰` (sealed
+  `h0Ar`, `arakelov_rr`) does not extend from the generic fibre `cℤ` of Connes–Consani's Picard monoid
+  (`literature/papers/connes2026jacobianspecz.md`) to the prime circles `cℤ[1/p]` with anything new.
+  - The theta sum over `cℤ[1/p]` is not summable.
+  - Its exhausting chain `(c/p^k)ℤ` has `h⁰ = h0Ar(−log c + k log p)`, and Riemann–Roch along the chain is `arakelov_rr`; the dual
+    side tends to `h⁰({0}) = 0`.
+  - The renormalised limit moves by `log p` under `c ↦ pc`.
+
+  So on `C_p`, `h⁰` is `h0Ar` plus the period `log p`, and the Riemann–Roch door does not reach the prime comb this way. Not
+  touched:
+  - adelic theta sums with `p`-adic coset data (the character side);
+  - shift-invariant functionals of the chain, such as `Σ_j h0Ar(−|d + j log p|)`, a function on `C_p` whose Fourier modes sit on
+    the Euler factor's poles `2πn/log p`;
+  - `𝕊`-algebra Riemann–Roch;
+  - any other `h¹`.

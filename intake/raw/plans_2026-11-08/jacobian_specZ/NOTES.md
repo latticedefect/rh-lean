@@ -140,3 +140,28 @@ Scope: `h⁰` of the paper's arithmetic divisors `(L, ‖·‖)`. Adelic theta s
 - **MIXED** otherwise.
 
 Expected (stated before the run): NEGATIVE.
+
+**Result (`ThetaOrbits.lean`, 16 theorems, no `sorry`, standard axioms; `axioms.out`). VERDICT NEGATIVE, by the registered rule.**
+- (a) Not summable: `not_summable_zInvScaled`. The points `c/p^k` of `cℤ[1/p]` each carry a term `≥ e^{−πc²}`.
+- (b) On the generic fibre the theta sum over `cℤ` is `thetaR (c²)` (`hasSum_lattice`, through Mathlib's `jacobiTheta` and the
+  vendored `jacobiTheta_I_mul_eq`), and `log thetaR (c²) = h0Ar (−log c)` (`h0_scale`). The chain `J_k = (c/p^k)ℤ` increases
+  and exhausts `cℤ[1/p]` (`chain_mono`, `mem_zInvScaled_iff_chain`), and `h⁰(J_k) = h0Ar (−log c + k log p)` (`h0_chain`).
+- (c) The dual of `J_k` is `(p^k/c)ℤ` (`dual_lattice`), with `h⁰ = h0Ar (log c − k log p)`. Riemann–Roch at level `k` is the
+  sealed `arakelov_rr` at degree `−log c + k log p` (`rr_chain`). The dual of `cℤ[1/p]` is `{0}` (`dual_zInvScaled`), and the
+  dual side tends to `0 = h⁰({0})` (`tendsto_dual_side`, from `ψ(t) ≤ e^{−πt}/(1 − e^{−πt})`, `psi_le`).
+- (d) `h⁰(J_k) − k log p → −log c` (`renormalized_limit`). `c` and `pc` give the same point (`zInvScaled_mul_p`) with limits
+  `−log c` and `−log c − log p` (`renormalized_moves`). The step `h⁰(J_{k+1}) − h⁰(J_k) → log p` (`increment_tendsto`): the
+  only trace of `p` in the limit is the period of `C_p`, never a weight `p^{−m/2}`.
+
+**Reading.** On the prime circles `h⁰` is the generic-fibre `h0Ar` read along the chain of cyclic subgroups, plus the period
+`log p`. The Riemann–Roch door gains nothing on the primes this way. The prime terms of the explicit formula come from the
+local traces (`knots_primes/`), not from `h⁰` of a divisor.
+
+**Not touched** (outside the registered scope; none tested):
+- Adelic theta sums with `p`-adic coset data. These are theta functions with characteristic, the Dirichlet-character side on
+  `Y_ℚ`.
+- Shift-invariant functionals of the chain, e.g. the periodisation `Σ_{j∈ℤ} h0Ar(−|d + j log p|)`. This is a genuine function on
+  `C_p` built from `h0Ar`. By Poisson its Fourier modes sit on `2πn/log p`, the poles of the Euler factor at `p`. Whether any
+  such functional carries `p^{−m/2}` was not asked.
+- Connes–Consani's own Riemann–Roch for `Spec Z̄` over `𝕊`-algebras (not in this paper).
+- Any definition of `h¹` other than through the dual lattice.
