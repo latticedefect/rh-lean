@@ -101,7 +101,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   together; the spiral below is the first two drawn.</p>
   <div class="card facts" id="kfacts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
-    <div class="ctl"><label for="ts">draw t from 0 to T = <b id="tv"></b></label><input id="ts" type="range" min="8" max="120" step="0.5" value="50"></div>
+    <div class="ctl"><label for="ts">draw t from 0 to T = <b id="tv"></b></label><input id="ts" type="range" min="8" max="170" step="0.5" value="50"></div>
   </div></div>
   <div class="grid-sp">
     <div class="chart"><h4>√throat · e<sup>iθ(t)</sup>, the factor turned by e<sup>−i(t/2) log π</sup></h4>
@@ -124,7 +124,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
         <span><span class="sw" style="background:var(--arch)"></span>forward (prograde): k &gt; 0, θ rises</span>
         <span><span class="dot" style="background:var(--zero)"></span>zeros of ζ on the line, at their heights, labelled θ(γ)/π (up to 16 zeros; hover for more)</span>
         <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>θ a multiple of π (Gram points), on the horizontal dotted axis (right: 0, ±2π, …; left: ±π, ±3π, …)</span>
-        <span>vertical dotted axis: θ = π/2 + nπ, half way between Gram points</span></div>
+        <span>vertical dotted axis: θ = π/2 + nπ, half way between Gram points</span>
+        <span><span class="chip" style="width:10px;height:10px;background:var(--ink);border-radius:2px"></span>p: here θ′ = log p, the spiral turns as fast as the arrow of the prime p</span></div>
     </div>
     <div>
       <div class="stats" id="sp-stats"></div>
@@ -154,6 +155,27 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="legend"><span><span class="sw" style="background:var(--div-pos)"></span>Z(t) &gt; 0</span><span><span class="sw" style="background:var(--div-neg)"></span>Z(t) &lt; 0</span>
       <span><span class="dot" style="background:var(--zero)"></span>a zero, labelled with θ(γ)/π</span><span>vertical lines at whole numbers: Gram points gₙ, θ = nπ</span></div></div>
   <p class="note" id="zp-note"></p>
+</section>
+
+<section id="arrows-s">
+  <h2>The integers as arrows, the Kerr phase as the turn</h2>
+  <p class="lede">Euler–Maclaurin writes ζ(½ + it) as the sum of the terms n<sup>−½−it</sup> for n &lt; N plus one correction. Turned by the
+  Kerr phase, term n is an arrow of length n<sup>−½</sup> pointing at the angle θ(t) − t log n; the first arrow, n = 1, is the Kerr
+  phase itself. Laid head to tail the arrows end on the real axis, at Z(t), and the chain closes at 0 exactly when t is a zero. The
+  primes are labelled. Arrow n turns at the rate θ′(t) − log n, so it stands still where θ′ = log n, at t ≈ 2πn²: the arrows of
+  n &gt; √(t/2π) turn backward, the ones below turn forward, and the slow ones between make the big loops.</p>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="as">t = <b id="av"></b></label><input id="as" type="range" min="0" max="170" step="0.01" value="14.1347"></div>
+    <button class="btn" id="aplay" type="button">Play</button><button class="btn" id="anext" type="button">Next zero</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>e<sup>iθ(t)</sup> · n<sup>−½−it</sup>, head to tail</h4><div class="cap" id="ar-cap"></div><div id="c-arrows"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>n = 1: the Kerr phase e<sup>iθ(t)</sup></span>
+        <span><span class="sw" style="background:var(--arch)"></span>a prime p, labelled</span><span><span class="sw" style="background:var(--muted)"></span>other n</span>
+        <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></span>the Euler–Maclaurin correction</span>
+        <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>the end: Z(t), on the real axis</span></div></div>
+    <div><div class="stats" id="ar-stats"></div><p class="note" id="ar-note"></p></div>
+  </div>
 </section>
 
 <section id="phase-s">
@@ -252,7 +274,7 @@ function zetaHalf(t){ // ζ(½ + it), Euler–Maclaurin with N ≈ t/π + 12 and
     Tr /= N * N; Ti /= N * N; }
   return [re, im]; }
 const Zh = t => { const [r, i] = zetaHalf(t), th = thetaC(t); return Math.cos(th) * r - Math.sin(th) * i; };
-const TMAX = 122, ZEROS = [];
+const TMAX = 172, ZEROS = [];
 (function findZeros(){ let t = 1, prev = Zh(t);
   while (t < TMAX){ const st = Math.min(0.05, 0.08 * TAU / Math.log(Math.max(t, 7) / TAU)), t2 = Math.min(TMAX, t + st), z2 = Zh(t2);
     if (prev * z2 < 0){ let a = t, b = t2, fa = prev; for (let i = 0; i < 48; i++){ const m = (a + b) / 2, fm = Zh(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } ZEROS.push((a + b) / 2); }
@@ -333,6 +355,10 @@ function renderSpiral(){
       <circle cx="${X}" cy="${Y}" r="4.5" style="fill:var(--zero);stroke:var(--panel);stroke-width:1.5"/></g>`;
     if (nzs <= 16){ const ux = Math.cos(th), uy = -Math.sin(th), lx = X + 17 * ux, ly = Y + 17 * uy + 4;
       s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="lbl" style="font-size:10.5px;font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px">${sup((th / Math.PI).toFixed(2))}</text>`; } });
+  for (const q of STILL){ if (q.t > TT) continue; const [X, Y] = XY(rad(q.t), thetaC(q.t)), ux = Math.cos(thetaC(q.t)), uy = -Math.sin(thetaC(q.t));
+    s += `<g data-tip="${esc(`t = ${q.t.toFixed(3)} (2π·${q.p}² = ${(TAU * q.p * q.p).toFixed(3)}): θ′ = log ${q.p} = ${Math.log(q.p).toFixed(4)}<br>the spiral turns as fast as the arrow of ${q.p}, which stands still here`)}"><circle cx="${X}" cy="${Y}" r="9" fill="transparent"/>
+      <rect x="${X - 4}" y="${Y - 4}" width="8" height="8" rx="1.5" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5"/></g>
+      <text x="${(X - 15 * ux).toFixed(1)}" y="${(Y - 15 * uy + 4).toFixed(1)}" text-anchor="middle" class="lbl" style="font-size:11.5px;font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:3px">${q.p}</text>`; }
   s += `<circle cx="${cx}" cy="${cy}" r="2.5" style="fill:var(--ink)"/><text x="${cx + 6}" y="${cy + 14}" class="lbl muted" style="font-size:10.5px">t = 0</text>`;
   s += `<circle id="sp-mark" r="6" style="fill:none;stroke:var(--ink);stroke-width:2;display:none"/></svg>`;
   box.innerHTML = s;
@@ -427,6 +453,49 @@ function renderZP(){
     above it n, and θ/π + 1 is the smooth count. Its distance from n − 3/2 is the small correction S in N(T) = θ(T)/π + 1 + S(T) (in each zero's tooltip). Between
     consecutive Gram points Z usually changes sign once, so the colours mostly alternate from one whole number to the next.`; }
 
+// ---------- the integers as arrows ----------
+const isPrimeN = n => { if (n < 2) return false; for (let q = 2; q * q <= n; q++) if (n % q === 0) return false; return true; };
+function chainAt(t){ const th = thetaC(t), N = Math.floor(t / Math.PI) + 12, P = [[0, 0]]; let x = 0, y = 0;
+  for (let n = 1; n < N; n++){ const a = th - t * Math.log(n), r = 1 / Math.sqrt(n); x += r * Math.cos(a); y += r * Math.sin(a); P.push([x, y]); }
+  const [zr, zi] = zetaHalf(t), c = Math.cos(th), si = Math.sin(th); P.push([c * zr - si * zi, si * zr + c * zi]); return {P, N, th}; }
+const tStill = n => { const L = 2 * Math.log(n); let a = TSTAR, b = 4000; for (let i = 0; i < 80; i++){ const m = (a + b) / 2; if (kArch(m) < L) a = m; else b = m; } return (a + b) / 2; };
+const STILL = [2, 3, 5, 7].map(p => ({p, t: tStill(p)}));
+let TA = 14.134725, APLAY = 0;
+function renderArrows(){
+  $('av').textContent = TA.toFixed(3);
+  const box = $('c-arrows'), W = Math.max(300, Math.min(box.clientWidth, 560)), H = W, cx = W / 2, cy = H / 2, pad = 22, {P, N, th} = chainAt(TA);
+  let ext = 0; for (const [x, y] of P) ext = Math.max(ext, Math.abs(x), Math.abs(y)); const AR = Math.max(1.5, Math.ceil(ext * 1.12 * 2) / 2), sc = (W / 2 - pad) / AR;
+  const X = v => cx + sc * v, Y = v => cy - sc * v;
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:context-stroke"/></marker></defs><g class="ax">`;
+  for (const v of niceTicks(-AR, AR, 4)){ if (Math.abs(v) < 1e-12) continue;
+    s += `<line x1="${X(v)}" x2="${X(v)}" y1="${pad - 8}" y2="${H - pad + 8}"/><line x1="${pad - 8}" x2="${W - pad + 8}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${X(v)}" y="${cy + 14}" text-anchor="middle">${sup(v)}</text>`; }
+  s += `</g><line x1="${pad - 12}" x2="${W - pad + 12}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="${pad - 12}" y2="${H - pad + 12}" style="stroke:var(--muted);opacity:.5"/>`;
+  s += `<text x="${W - pad + 10}" y="${cy - 6}" text-anchor="end" class="lbl muted" style="font-size:10.5px">Re</text>`;
+  let lab = '';
+  for (let n = N - 1; n >= 1; n--){ const [x0, y0] = P[n - 1], [x1, y1] = P[n], pr = isPrimeN(n), col = n === 1 ? 'var(--ink)' : pr ? 'var(--arch)' : 'var(--muted)', w = n === 1 ? 2.4 : pr ? 2 : 1.1;
+    const a = th - TA * Math.log(n), rate = kArch(TA) / 2 - Math.log(n);
+    const tipH = `n = ${n}${n === 1 ? ': the Kerr phase' : pr ? ' (prime)' : ''}<br>length n<sup>−½</sup> = ${(1 / Math.sqrt(n)).toFixed(4)}<br>angle θ − t log n = ${(((a % TAU) + TAU) % TAU / Math.PI).toFixed(3)}π<br>turning ${rate < 0 ? 'backward' : 'forward'} at ${Math.abs(rate).toFixed(3)} rad per unit t`;
+    s += `<g data-tip="${esc(tipH)}"><line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y1)}" style="stroke:transparent;stroke-width:9"/><line x1="${X(x0).toFixed(1)}" y1="${Y(y0).toFixed(1)}" x2="${X(x1).toFixed(1)}" y2="${Y(y1).toFixed(1)}" style="stroke:${col};stroke-width:${w};stroke-linecap:round"${n <= 12 ? ' marker-end="url(#ah)"' : ''}/></g>`;
+    if (pr && n <= 47 && sc / Math.sqrt(n) >= 13){ const mx = (X(x0) + X(x1)) / 2, my = (Y(y0) + Y(y1)) / 2, dx = X(x1) - X(x0), dy = Y(y1) - Y(y0), L = Math.hypot(dx, dy) || 1, off = n < 12 ? 11 : 8;
+      lab += `<text x="${(mx - dy / L * off).toFixed(1)}" y="${(my + dx / L * off + 3.5).toFixed(1)}" text-anchor="middle" class="lbl" style="font-size:${n < 12 ? 11.5 : 9.5}px;font-weight:650;paint-order:stroke;stroke:var(--panel);stroke-width:3px">${n}</text>`; } }
+  const [xa, ya] = P[N - 1], [xe, ye] = P[N];
+  s += `<g data-tip="${esc(`the Euler–Maclaurin correction for n ≥ ${N}, turned by the Kerr phase`)}"><line x1="${X(xa)}" y1="${Y(ya)}" x2="${X(xe)}" y2="${Y(ye)}" style="stroke:transparent;stroke-width:9"/><line x1="${X(xa)}" y1="${Y(ya)}" x2="${X(xe)}" y2="${Y(ye)}" style="stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 3"/></g>`;
+  s += lab + `<circle cx="${cx}" cy="${cy}" r="2.5" style="fill:var(--ink)"/><circle cx="${X(xe)}" cy="${Y(ye)}" r="5.5" style="fill:var(--panel);stroke:var(--ink);stroke-width:2"/>`;
+  s += `<text x="${X(xe)}" y="${Y(ye) + 20}" text-anchor="middle" class="lbl" style="font-weight:650;paint-order:stroke;stroke:var(--panel);stroke-width:3px">Z = ${sup(xe.toFixed(3))}</text></svg>`;
+  box.innerHTML = s;
+  let near = ZEROS[0]; for (const z of ZEROS) if (Math.abs(z - TA) < Math.abs(near - TA)) near = z;
+  const kz = ZEROS.indexOf(near), cut = Math.sqrt(TA / TAU);
+  $('ar-cap').textContent = `t = ${TA.toFixed(3)}: ${N - 1} arrows and the correction; primes up to 47 labelled where the arrow is long enough; the scale follows the chain`;
+  $('ar-stats').innerHTML = [[`Z(t) = ${sup(xe.toFixed(4))}`, Math.abs(xe) < 5e-4 ? 'the chain closes at 0: a zero of ζ' : 'where the chain ends, on the real axis', true],
+    [sup(fmtE(Math.abs(ye) || 1e-300, 1)), 'imaginary part at the end (float error)'], [`${N - 1}`, 'arrows n = 1 … N − 1'],
+    [`${cut.toFixed(2)}`, '√(t/2π): arrows below it turn forward, above it backward'],
+    [`${near.toFixed(4)}`, `nearest zero (zero ${kz + 1}), θ/π = ${sup((thetaC(near) / Math.PI).toFixed(2))}`]]
+    .map(([v, l, w]) => `<div class="stat${w ? ' wide' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('ar-note').innerHTML = `The arrow of n stands still at the t where θ′(t) = log n: ${STILL.filter(q => q.t <= 170).map(q => `${q.p} at t = ${q.t.toFixed(2)}`).join(', ')}
+    (2πp² = ${STILL.filter(q => q.t <= 170).map(q => (TAU * q.p * q.p).toFixed(2)).join(', ')}); those points are marked on the spiral and on the velocity chart.
+    The correction is needed because the series does not converge on the line; with it the chain ends at e<sup>iθ</sup>ζ(½ + it) = Z(t)
+    (${ref('RH.Counting.C.hardy_real')}). Play it, or jump from zero to zero.`; }
+
 // ---------- section 2: phase and zeros ----------
 function renderPhase(){
   const n = idx(TT), ks = idx(TSTAR), m = {l: 44, r: 12, t: 12, b: 30};
@@ -440,6 +509,9 @@ function renderPhase(){
   s += `<path d="${path(pts(0, ks, SK, 0.5), f.sx, f.sy)}" style="fill:none;stroke:var(--div-neg);stroke-width:2"/><path d="${path(pts(ks, n, SK, 0.5), f.sx, f.sy)}" style="fill:none;stroke:var(--arch);stroke-width:2"/>`;
   s += `<g data-tip="${esc(`k(${TSTAR.toFixed(4)}) = 0: the turning point`)}"><circle cx="${f.sx(TSTAR)}" cy="${f.sy(0)}" r="8" fill="transparent"/><circle cx="${f.sx(TSTAR)}" cy="${f.sy(0)}" r="4" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5"/></g>`;
   s += `<text x="${f.sx(TSTAR) + 8}" y="${f.sy(0) + 16}" class="lbl">k = 0 at t ≈ ${TSTAR.toFixed(2)}</text>`;
+  for (const q of STILL){ const L = Math.log(q.p); if (L > hi * 1.15 + 0.1) continue;
+    s += `<line x1="${m.l}" x2="${W1 - m.r}" y1="${f.sy(L)}" y2="${f.sy(L)}" style="stroke:var(--muted);stroke-dasharray:3 4"/><text x="${m.l + 4}" y="${f.sy(L) - 4}" class="lbl muted" style="font-size:10.5px">log ${q.p}</text>`;
+    if (q.t <= TT) s += `<g data-tip="${esc(`θ′ = log ${q.p} at t = ${q.t.toFixed(3)} (2π·${q.p}² = ${(TAU * q.p * q.p).toFixed(3)}): the arrow of ${q.p} stands still`)}"><circle cx="${f.sx(q.t)}" cy="${f.sy(L)}" r="9" fill="transparent"/><rect x="${f.sx(q.t) - 4}" y="${f.sy(L) - 4}" width="8" height="8" rx="1.5" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5"/></g>`; }
   s += `<text x="${f.sx(0) + 6}" y="${f.sy(SK[0] / 2) + 14}" class="lbl muted">k(0)/2 = ${(SK[0] / 2).toFixed(3)}</text>`;
   b1.innerHTML = s + '</svg>';
   crosshair(b1, W1, m, [0, TT], t => { const k = kArch(t); return `t = ${t.toFixed(2)}<br>k(t) = ${k.toFixed(4)}<br>θ′ = k/2 = ${(k / 2).toFixed(4)}: ${k < 0 ? 'backward' : 'forward'}`; });
@@ -548,8 +620,14 @@ $('us').addEventListener('input', e => { cancelAnimationFrame(PLAY); U = +e.targ
 $('play').addEventListener('click', () => { cancelAnimationFrame(PLAY); const u0 = U > 0.995 ? 0 : U, t0 = performance.now(), dur = 2600 * (1 - u0);
   const step = now => { const a = Math.min(1, (now - t0) / dur); U = u0 + (1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); $('us').value = U; renderTurn(); if (a < 1) PLAY = requestAnimationFrame(step); else { U = 1; $('us').value = 1; renderTurn(); } };
   PLAY = requestAnimationFrame(step); });
-renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderPhase(); renderAllText(); renderHeat(); renderLine();
-let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderSpiral(); renderTurn(); renderZP(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+$('as').addEventListener('input', e => { cancelAnimationFrame(APLAY); $('aplay').textContent = 'Play'; TA = +e.target.value; renderArrows(); });
+$('anext').addEventListener('click', () => { cancelAnimationFrame(APLAY); $('aplay').textContent = 'Play'; const z = ZEROS.find(g => g > TA + 1e-4); if (z && z <= 170){ TA = z; $('as').value = z; renderArrows(); } });
+$('aplay').addEventListener('click', () => { if ($('aplay').textContent === 'Pause'){ cancelAnimationFrame(APLAY); $('aplay').textContent = 'Play'; return; }
+  $('aplay').textContent = 'Pause'; if (TA >= 169.9) TA = 0; let last = performance.now();
+  const step = now => { TA = Math.min(170, TA + (now - last) / 1000 * 1.2); last = now; $('as').value = TA; renderArrows(); if (TA < 170) APLAY = requestAnimationFrame(step); else $('aplay').textContent = 'Play'; };
+  APLAY = requestAnimationFrame(step); });
+renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderAllText(); renderHeat(); renderLine();
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderSpiral(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>
