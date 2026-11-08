@@ -1,0 +1,26 @@
+intake/raw/lattice_collab/pin/V265AtPin.lean:586:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+intake/raw/lattice_collab/pin/V265AtPin.lean:602:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+intake/raw/lattice_collab/pin/V265AtPin.lean:754:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'DesertTargetAudit.V265.abs_sum_vonMangoldt_sub_one_div_le_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DesertTargetAudit.V265.riemannHypothesis_of_twoWidthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean $D  10.16s user 3.87s system 250% cpu 5.597 total

@@ -46,6 +46,19 @@ algebra.
 | `localization_bound` (V275), `mixedCell_boundary_bound` (V252), `pairExcess_re_le` (V247) | `research/candidates/…` | explicit prime-sum and kernel estimates |
 | octavian carry results V224–V235 (`carry_eigenvector`, `tau_three_digits`, `carry_blindness`, …) | `research/candidates/v2xx-*` | E8 octavian algebra; our `Vendor/Nov01/Octavians.lean` predates them |
 
-Not tested at our pin. The smallest test that would mean something: lay out `MertensNormalization.lean` and
-`DeterminantRHBridge.lean` with `Generations` mapped to `RH.Collab.Mellin`, against our sealed twisted-bound door, and check that
-`TwoWidthBound → RiemannHypothesis` elaborates (it would add an arithmetic route, not close one).
+## Tested at our pin (Tom: "Yes, test it")
+
+`pin/V265AtPin.lean`: `MertensNormalization.lean` (lines 2-174) then `DeterminantRHBridge.lean` (lines 4-644), both read end to
+end, with the two local imports replaced by our frozen `Theorems.Thm_RH_Collab_Mellin_riemannHypothesis_of_twisted_bound` and
+`Generations.` → `RH.Collab.Mellin.` (our port's namespace; `vonM`, `psum`, `twist`, `symTwist` are character-for-character the
+same). One drift fix, the only other change: `simp only at h` in `abs_sum_Ico_le` (source `DeterminantRHBridge.lean:341`)
+removed. At v4.33.1 `Finset.sum_Ico_consecutive` is already beta-reduced, so the step is a no-op and a no-progress `simp` is an
+error; the first compile failed there and nowhere else. `lake env lean`: no errors (51 theorems/lemmas; output in
+`pin/V265AtPin.out`); `#print axioms`:
+
+- `DesertTargetAudit.V265.abs_sum_vonMangoldt_sub_one_div_le_explicit` (`|Σ_{n≤N}(Λ(n) − 1)/n| ≤ log 4 + 4`):
+  `[propext, Classical.choice, Quot.sound]`;
+- `DesertTargetAudit.V265.riemannHypothesis_of_twoWidthBound` (`TwoWidthBound → RiemannHypothesis`, through our sealed door
+  at `t = 0`): `[propext, Classical.choice, Quot.sound]`.
+
+So Seth's `TwoWidthBound` is an input to our DAG's sealed door: a new route, its input open and RH-strength, not a closure.
