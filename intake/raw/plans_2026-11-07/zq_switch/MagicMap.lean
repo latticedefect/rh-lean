@@ -31,6 +31,13 @@ inequality, near and prime jump energy `≥ −rungMass n · ‖g‖²` on photo
 inequality per rung gives RH (`riemannHypothesis_of_poincare`). A `RungMagic n` certificate is one way to supply it
 (`poincare_of_rungMagic`).
 
+**The surface** (Tom: "surface area as well entropy", "the angles and the rotations complex time", "Yes, chase it"). A jump `u` and
+its reflection `log x − u` about the window's midpoint together move the whole window off itself (`autocorr_reflect`), and a jump
+past the half-window moves at least half of it (`autocorr_le_half`). So the near jumps cost at least the Lévy weight of
+`[(log x)/2, log x]` (`nearEnergy_ge_surface`), and at rung 2 the prime `2` (`log 2 > (log 3)/2`) counts at half strength:
+`weilForm 2 g ≥ 2M₀² + surfaceMass2 · ‖g‖²` (`weilForm_two_ge_surface`), with `surfaceMass2 = k(0) − (log 2)/√2 + farMass((log 3)/2)`.
+It is still negative (`surfaceMass2_neg`); the jumps that stay inside the window must supply the rest.
+
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean`.
 Checked with the lean-lsp MCP and `lake env lean` at the pin: every theorem below depends on at most
 `[propext, Classical.choice, Quot.sound]`.
@@ -297,6 +304,204 @@ theorem riemannHypothesis_of_poincare
   RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ g hg hM =>
     (widen_core_iff_poincare hn).mpr (H n hn) g hg hM
 
+/-! ## The surface: a jump and its reflection about the window's midpoint -/
+
+/-- The window's `L²` mass on `[−a, a − u]`, `a = (log x)/2`: what the shift by `u` leaves overlapping. -/
+noncomputable def overlapMass (x : ℝ) (g : ℝ → ℝ) (u : ℝ) : ℝ :=
+  ∫ w in (-(Real.log x / 2))..(Real.log x / 2 - u), g w ^ 2
+
+/-- On a level-`x` window, `‖g‖² = ∫_{−a}^{a} g²`, `a = (log x)/2`. -/
+theorem sq_integral_eq_interval {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    (∫ w, g w ^ 2) = ∫ w in (-(Real.log x / 2))..(Real.log x / 2), g w ^ 2 := by
+  have ha : 0 ≤ Real.log x / 2 := by have := Real.log_pos hx; linarith
+  rw [intervalIntegral.integral_of_le (by linarith), ← integral_Icc_eq_integral_Ioc]
+  refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun w hw => ?_).symm
+  have : Real.log x / 2 < |w| := by
+    simp only [Set.mem_Icc, not_and_or, not_le] at hw
+    rcases hw with h | h
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_of_pos (by linarith)]; exact h
+  rw [hg.support w this]; ring
+
+/-- The overlap mass and its reflection add up to the whole mass: `overlapMass u + overlapMass (log x − u) = ‖g‖²` for
+every `u` (oriented integrals over `[−a, a − u]` and `[a − u, a]` tile `[−a, a]`, the second by `w ↦ −w`). -/
+theorem overlapMass_reflect {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (u : ℝ) :
+    overlapMass x g u + overlapMass x g (Real.log x - u) = ∫ w, g w ^ 2 := by
+  have hc : Continuous fun w => g w ^ 2 := hg.smooth.continuous.pow 2
+  set a := Real.log x / 2
+  have hneg : overlapMass x g (Real.log x - u) = ∫ w in (a - u)..a, g w ^ 2 := by
+    unfold overlapMass
+    have e := intervalIntegral.integral_comp_neg (a := -a) (b := u - a) (fun w => g w ^ 2)
+    simp only [hg.even] at e
+    rw [show a - (Real.log x - u) = u - a by simp only [a]; ring, e]
+    congr 1 <;> ring
+  rw [hneg, sq_integral_eq_interval hx hg]
+  unfold overlapMass
+  exact intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable _ _) (hc.intervalIntegrable _ _)
+
+/-- **A shift reads at most its overlap**: `A_g(u) ≤ overlapMass u` for `0 ≤ u ≤ log x` on a level-`x` window
+(`g(w) g(w+u) ≤ (g(w)² + g(w+u)²)/2` on the overlap `[−a, a − u]`, and the two halves agree by evenness). -/
+theorem autocorr_le_overlapMass {x : ℝ} (_hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ}
+    (hu0 : 0 ≤ u) (huL : u ≤ Real.log x) : autocorr g u ≤ overlapMass x g u := by
+  have hgc : Continuous g := hg.smooth.continuous
+  set a := Real.log x / 2 with hadef
+  have hle : -a ≤ a - u := by linarith
+  have h1 : autocorr g u = ∫ w in (-a)..(a - u), g w * g (w + u) := by
+    unfold autocorr
+    rw [intervalIntegral.integral_of_le hle, ← integral_Icc_eq_integral_Ioc]
+    refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun w hw => ?_).symm
+    simp only [Set.mem_Icc, not_and_or, not_le] at hw
+    rcases hw with h | h
+    · rw [hg.support w (by rw [abs_of_neg (by linarith)]; linarith [hadef]), zero_mul]
+    · rw [hg.support (w + u) (by rw [abs_of_pos (by linarith)]; linarith [hadef]), mul_zero]
+  have hint1 : IntervalIntegrable (fun w => g w * g (w + u)) volume (-a) (a - u) :=
+    (hgc.mul (hgc.comp (continuous_id.add continuous_const))).intervalIntegrable _ _
+  have hint2 : IntervalIntegrable (fun w => (g w ^ 2 + g (w + u) ^ 2) / 2) volume (-a) (a - u) :=
+    (((hgc.pow 2).add ((hgc.comp (continuous_id.add continuous_const)).pow 2)).div_const 2).intervalIntegrable _ _
+  rw [h1]
+  refine (intervalIntegral.integral_mono_on hle hint1 hint2 fun w _ => by
+    nlinarith [sq_nonneg (g w - g (w + u))]).trans_eq ?_
+  have hsplit : ∫ w in (-a)..(a - u), (g w ^ 2 + g (w + u) ^ 2) / 2
+      = (∫ w in (-a)..(a - u), g w ^ 2) / 2 + (∫ w in (-a)..(a - u), g (w + u) ^ 2) / 2 := by
+    rw [intervalIntegral.integral_div,
+      intervalIntegral.integral_add (f := fun w => g w ^ 2) (g := fun w => g (w + u) ^ 2)
+        ((hgc.pow 2).intervalIntegrable _ _)
+        (((hgc.comp (continuous_id.add continuous_const)).pow 2).intervalIntegrable _ _), add_div]
+  have hshift : ∫ w in (-a)..(a - u), g (w + u) ^ 2 = ∫ w in (-a)..(a - u), g w ^ 2 := by
+    have e := intervalIntegral.integral_comp_neg (a := -a) (b := a - u) (fun w => g w ^ 2)
+    simp only [hg.even] at e
+    rw [intervalIntegral.integral_comp_add_right (fun w => g w ^ 2) u, show a - u + u = a by ring,
+      show -a + u = -(a - u) by ring, e, neg_neg]
+  rw [hsplit, hshift]; unfold overlapMass; ring
+
+/-- **A jump and its reflection about the midpoint read at most the whole window**: `A_g(u) + A_g(log x − u) ≤ ‖g‖²` for
+`0 ≤ u ≤ log x`. A jump `u` and its reflection `log x − u` together move at least all of the window's mass off itself. -/
+theorem autocorr_reflect {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ}
+    (hu0 : 0 ≤ u) (huL : u ≤ Real.log x) :
+    autocorr g u + autocorr g (Real.log x - u) ≤ ∫ w, g w ^ 2 := by
+  have h1 := autocorr_le_overlapMass hx hg hu0 huL
+  have h2 := autocorr_le_overlapMass hx hg (u := Real.log x - u) (by linarith) (by linarith)
+  have h3 := overlapMass_reflect hx hg u
+  linarith
+
+/-- **A jump past the half-window reads at most half the window**: `A_g(u) ≤ ‖g‖²/2` for `u ≥ (log x)/2`. -/
+theorem autocorr_le_half {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ}
+    (hu : Real.log x / 2 ≤ u) : autocorr g u ≤ (∫ w, g w ^ 2) / 2 := by
+  have hL := Real.log_pos hx
+  rcases le_or_gt u (Real.log x) with huL | huL
+  · have hc : Continuous fun w => g w ^ 2 := hg.smooth.continuous.pow 2
+    have h1 := autocorr_le_overlapMass hx hg (by linarith) huL
+    have hhalf := overlapMass_reflect hx hg (Real.log x / 2)
+    rw [show Real.log x - Real.log x / 2 = Real.log x / 2 by ring] at hhalf
+    have hmono : overlapMass x g u ≤ overlapMass x g (Real.log x / 2) := by
+      unfold overlapMass
+      exact intervalIntegral.integral_mono_interval le_rfl (by linarith) (by linarith)
+        (Filter.Eventually.of_forall fun w => sq_nonneg _) (hc.intervalIntegrable _ _)
+    linarith
+  · rw [RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far hg huL]
+    exact div_nonneg (integral_nonneg fun w => sq_nonneg _) (by norm_num)
+
+/-- **The surface of each near Lévy term**: `nearTerm (log x) g k ≥ (farTerm ((log x)/2) k − farTerm (log x) k) · ‖g‖²` on a
+level-`x` window. Pairing each jump `u ≤ (log x)/2` with its reflection `log x − u` (`autocorr_reflect`), and using that the
+weight `2e^{−(2k+½)u}` is larger at the shorter jump, the near jumps cost at least the weight of `[(log x)/2, log x]`. -/
+theorem nearTerm_ge_surface {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (k : ℕ) :
+    (farTerm (Real.log x / 2) k - farTerm (Real.log x) k) * (∫ w, g w ^ 2) ≤ nearTerm (Real.log x) g k := by
+  obtain ⟨hc, -⟩ := autocorr_cont_bdd hg
+  set L := Real.log x with hLdef
+  have hL : 0 < L := Real.log_pos hx
+  set b : ℝ := 2 * (k : ℝ) + 1 / 2 with hbdef
+  have hbp : 0 < b := by positivity
+  set G := ∫ w, g w ^ 2 with hGdef
+  set f : ℝ → ℝ := fun u => 2 * Real.exp (-b * u) * (G - autocorr g u) with hfdef
+  have hfc : Continuous f := by
+    simp only [hfdef]; exact (by fun_prop : Continuous fun u : ℝ => 2 * Real.exp (-b * u)).mul (continuous_const.sub hc)
+  have hnear : nearTerm L g k = ∫ u in (0:ℝ)..L, f u := by
+    rw [intervalIntegral.integral_of_le hL.le]; rfl
+  have hfr : Continuous fun v => f (L - v) := hfc.comp (continuous_const.sub continuous_id)
+  have hA1 : ∫ v in (L / 2)..L, f (L - v) = ∫ u in (0:ℝ)..(L / 2), f u := by
+    rw [intervalIntegral.integral_comp_sub_left f L]; congr 1 <;> ring
+  have hhalf : (∫ u in (0:ℝ)..L, f u) = ∫ v in (L / 2)..L, (f (L - v) + f v) := by
+    rw [intervalIntegral.integral_add (f := fun v => f (L - v)) (g := f) (hfr.intervalIntegrable _ _)
+      (hfc.intervalIntegrable _ _), hA1]
+    exact (intervalIntegral.integral_add_adjacent_intervals (hfc.intervalIntegrable _ _)
+      (hfc.intervalIntegrable _ _)).symm
+  have hpt : ∀ v ∈ Set.Icc (L / 2) L, G * (2 * Real.exp (-b * v)) ≤ f (L - v) + f v := by
+    rintro v ⟨hv1, hv2⟩
+    have hr := autocorr_reflect hx hg (u := L - v) (by linarith) (by linarith)
+    rw [show L - (L - v) = v by ring] at hr
+    have hn1 := sq_sub_autocorr_nonneg_vendored hg (L - v)
+    have hexp : Real.exp (-b * v) ≤ Real.exp (-b * (L - v)) := Real.exp_le_exp.mpr (by nlinarith)
+    have hpos : 0 < Real.exp (-b * v) := Real.exp_pos _
+    simp only [hfdef]
+    nlinarith [mul_le_mul_of_nonneg_right hexp hn1]
+  have hi1 : IntervalIntegrable (fun v : ℝ => G * (2 * Real.exp (-b * v))) volume (L / 2) L :=
+    (by fun_prop : Continuous fun v : ℝ => G * (2 * Real.exp (-b * v))).intervalIntegrable _ _
+  have hi2 : IntervalIntegrable (fun v => f (L - v) + f v) volume (L / 2) L :=
+    (hfr.add hfc).intervalIntegrable _ _
+  have hlow := intervalIntegral.integral_mono_on (by linarith) hi1 hi2 hpt
+  rw [hnear, hhalf]
+  refine le_trans (le_of_eq ?_) hlow
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+  have hexpI : ∫ v in (L / 2)..L, Real.exp (-b * v) = (Real.exp (-b * (L / 2)) - Real.exp (-b * L)) / b := by
+    rw [intervalIntegral.integral_comp_mul_left (fun v => Real.exp v) (by linarith : (-b) ≠ 0), integral_exp,
+      smul_eq_mul]
+    field_simp
+    ring_nf
+  have hf1 : farTerm (L / 2) k = 2 * Real.exp (-b * (L / 2)) / b := rfl
+  have hf2 : farTerm L k = 2 * Real.exp (-b * L) / b := rfl
+  rw [hexpI, hf1, hf2]; field_simp
+
+/-- The near Lévy terms of a level-`x` window are summable. -/
+theorem summable_nearTerm {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    Summable (nearTerm (Real.log x) g) := by
+  have hF := (summable_farTerm (Real.log_pos hx)).mul_right (∫ w, g w ^ 2)
+  refine ((summable_levyTerm hg).sub hF).congr fun k => ?_
+  rw [levyTerm_split hx hg k]; ring
+
+/-- **The surface of the near energy**: `nearEnergy (log x) g ≥ (farMass ((log x)/2) − farMass (log x)) · ‖g‖²`. -/
+theorem nearEnergy_ge_surface {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    (farMass (Real.log x / 2) - farMass (Real.log x)) * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log x) g := by
+  have hL := Real.log_pos hx
+  have h1 := summable_farTerm (L := Real.log x / 2) (by linarith)
+  have h2 := summable_farTerm hL
+  unfold farMass nearEnergy
+  rw [← h1.tsum_sub h2, ← tsum_mul_right]
+  exact ((h1.sub h2).mul_right _).tsum_le_tsum (fun k => nearTerm_ge_surface hx hg k) (summable_nearTerm hx hg)
+
+/-- **The surface mass at rung 2**: `k(0) − (log 2)/√2 + farMass ((log 3)/2)`. The prime `2` enters at half strength: its jump
+`log 2` exceeds the half-window `(log 3)/2`, so it moves at least half the window off itself. -/
+noncomputable def surfaceMass2 : ℝ := archKernel 0 - Real.log 2 / Real.sqrt 2 + farMass (Real.log 3 / 2)
+
+/-- **Rung 2 with its surface**: on every level-`3` window, `weilForm 2 g ≥ 2M₀² + surfaceMass2 · ‖g‖²`. -/
+theorem weilForm_two_ge_surface {g : ℝ → ℝ} (hg : IsWindow (((2 : ℕ) : ℝ) + 1) g) :
+    2 * poleMoment g ^ 2 + surfaceMass2 * (∫ w, g w ^ 2) ≤ weilForm ((2 : ℕ) : ℝ) g := by
+  have h3 : ((2 : ℕ) : ℝ) + 1 = 3 := by norm_num
+  have hx : (1 : ℝ) < ((2 : ℕ) : ℝ) + 1 := by norm_num
+  rw [weilForm_rung_mass le_rfl hg]
+  have hS := nearEnergy_ge_surface hx hg
+  rw [h3] at hS
+  -- the prime 2 at half strength
+  have hlog : Real.log 3 / 2 ≤ Real.log 2 := by
+    have : Real.log 3 ≤ Real.log 4 := Real.log_le_log (by norm_num) (by norm_num)
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at this; push_cast at this; linarith
+  have hA := autocorr_le_half (x := 3) (by norm_num) (by rw [← h3]; exact hg) hlog
+  have hC : combEnergy ((2 : ℕ) : ℝ) g
+      = 2 * (Real.log 2 / Real.sqrt 2) * ((∫ w, g w ^ 2) - autocorr g (Real.log 2)) := by
+    unfold combEnergy
+    rw [Nat.floor_natCast, Finset.sum_Icc_succ_top (by norm_num), Finset.Icc_self, Finset.sum_singleton,
+      ArithmeticFunction.vonMangoldt_apply_one, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+    push_cast; ring
+  have hM : combMass ((2 : ℕ) : ℝ) = Real.log 2 / Real.sqrt 2 := by
+    unfold combMass
+    rw [Nat.floor_natCast, Finset.sum_Icc_succ_top (by norm_num), Finset.Icc_self, Finset.sum_singleton,
+      ArithmeticFunction.vonMangoldt_apply_one, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+    push_cast; ring
+  have hc0 : 0 ≤ Real.log 2 / Real.sqrt 2 := div_nonneg (Real.log_nonneg (by norm_num)) (Real.sqrt_nonneg _)
+  have hG : 0 ≤ ∫ w, g w ^ 2 := integral_nonneg fun w => sq_nonneg _
+  unfold rungMass surfaceMass2
+  rw [hC, hM, h3]
+  nlinarith [mul_le_mul_of_nonneg_left hA (by positivity : (0:ℝ) ≤ 2 * (Real.log 2 / Real.sqrt 2))]
+
 /-- `k(0) = Re ψ(¼) − log π < −24/5`. -/
 theorem archKernel_zero_lt : archKernel 0 < -24 / 5 := by
   have hs := RH.Thesis.CC.hasSum_t0
@@ -365,6 +570,49 @@ theorem rungMass_two_neg : rungMass 2 < 0 := by
   have h2 : 97 / 100 < 2 * combMass ((2 : ℕ) : ℝ) := two_combMass_two_gt
   have h4 := farMass_log_three_lt
   simp only [Nat.cast_ofNat] at h2 ⊢
+  linarith
+
+/-- `farMass ((log 3)/2) ≤ 6 · 3^{−1/4} < 4616/1000`. -/
+theorem farMass_half_log_three_lt : farMass (Real.log 3 / 2) < 4616 / 1000 := by
+  set L := Real.log 3 / 2 with hLdef
+  have hl3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
+  have hL : 0 < L := by linarith
+  have hr : Real.exp (-2 * L) = 1 / 3 := by
+    rw [show -2 * L = -Real.log 3 by rw [hLdef]; ring, Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
+  set y := Real.exp (L / 2) with hydef
+  have hy0 : 0 < y := Real.exp_pos _
+  have hy4 : y ^ 4 = 3 := by
+    rw [show y ^ 4 = Real.exp (L / 2 + L / 2 + (L / 2 + L / 2)) by
+      simp only [Real.exp_add]; rw [hydef]; ring]
+    rw [show L / 2 + L / 2 + (L / 2 + L / 2) = Real.log 3 by rw [hLdef]; ring, Real.exp_log (by norm_num)]
+  have hy : 13 / 10 < y := by
+    by_contra h; push Not at h
+    have := pow_le_pow_left₀ hy0.le h 4
+    norm_num at this; linarith
+  have hh : Real.exp (-L / 2) = 1 / y := by rw [show -L / 2 = -(L / 2) by ring, Real.exp_neg, one_div]
+  have hgeo : Summable (fun k : ℕ => 4 * Real.exp (-L / 2) * Real.exp (-2 * L) ^ k) :=
+    (summable_geometric_of_lt_one (Real.exp_pos _).le (by rw [hr]; norm_num)).mul_left _
+  have hle : farMass L ≤ ∑' k : ℕ, 4 * Real.exp (-L / 2) * Real.exp (-2 * L) ^ k :=
+    (summable_farTerm hL).tsum_le_tsum (farTerm_le_geom L) hgeo
+  rw [tsum_mul_left, tsum_geometric_of_lt_one (Real.exp_pos _).le (by rw [hr]; norm_num), hr, hh] at hle
+  have : 4 * (1 / y) * (1 - 1 / 3)⁻¹ < 4616 / 1000 := by
+    rw [show 4 * (1 / y) * (1 - 1 / 3 : ℝ)⁻¹ = 6 / y by field_simp; norm_num, div_lt_iff₀ hy0]
+    linarith
+  linarith
+
+/-- **The surface does not close rung 2 by itself**: `surfaceMass2 < −24/5 − 97/200 + 4616/1000 < 0`. The rest of the gap must
+come from the jumps that stay inside the window. -/
+theorem surfaceMass2_neg : surfaceMass2 < 0 := by
+  unfold surfaceMass2
+  have h1 := archKernel_zero_lt
+  have h2 : 97 / 100 < 2 * combMass ((2 : ℕ) : ℝ) := two_combMass_two_gt
+  have hM : combMass ((2 : ℕ) : ℝ) = Real.log 2 / Real.sqrt 2 := by
+    unfold combMass
+    rw [Nat.floor_natCast, Finset.sum_Icc_succ_top (by norm_num), Finset.Icc_self, Finset.sum_singleton,
+      ArithmeticFunction.vonMangoldt_apply_one, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+    push_cast; ring
+  rw [hM] at h2
+  have h4 := farMass_half_log_three_lt
   linarith
 
 end RH.ZQSwitch.MagicMap

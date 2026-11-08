@@ -85,3 +85,22 @@ Intake only. 18 theorems, no `sorry`, every one `[propext, Classical.choice, Quo
   constant `−rungMass 2 > 3.168`. This fits the `rung_two_magic` receipt (59d1b587): no finite-cosine `RungMagic 2` was found.
 * Open: the Poincaré inequality at `n = 2`. Nothing here gives a positive lower bound for the near and prime jump energy on
   photon-free windows; the 8D proof has no counterpart for that step.
+
+### MagicMap, the surface (2026-11-07, Tom: "Yes, chase it", "surface area as well entropy", "the angles and the rotations complex time")
+Now 29 theorems in `MagicMap.lean`, no `sorry`, every one `[propext, Classical.choice, Quot.sound]`.
+* `autocorr_reflect`: `A_g(u) + A_g(log x − u) ≤ ‖g‖²` on a level-`x` window (a jump and its reflection about the midpoint move the
+  whole window); `autocorr_le_half`: `A_g(u) ≤ ‖g‖²/2` for `u ≥ (log x)/2`.
+* `nearEnergy_ge_surface`: near jump energy `≥ (farMass((log x)/2) − farMass(log x)) · ‖g‖²`.
+* `weilForm_two_ge_surface`: `weilForm 2 g ≥ 2M₀² + surfaceMass2 · ‖g‖²` on level-3 windows, `surfaceMass2 = k(0) − (log 2)/√2 + farMass((log 3)/2)`;
+  `surfaceMass2_neg`: `< 0` (Lean bound `< −0.67`). By hand from `farMass((log 3)/2) = 2(artanh 3^{−1/4} + arctan 3^{−1/4}) ≈ 3.291`:
+  `surfaceMass2 ≈ −5.372 − 0.490 + 3.291 = −2.572`. The surface takes the rung-2 deficit from `3.988` to `2.572`.
+* Doors compared (Tom: "check ... any structural door (Sonin, prolate, Q-map)"): `sonin_trace_identity` is sealed only for
+  `1 < x ≤ 2` (archimedean; the prime 2 enters at `log 2`, where rung 2 starts); `rung_two_Q` is a reformulation; `CC.Prolate` is
+  operator tooling. None carries a level-3 constant.
+* The flip, in complex time (sealed `weilForm_wick`: Weil = cusp kernel − flip; `sech_fourier`: `∫ e^{ωr}/cosh(πr) dr = 1/cos(ω/2)`):
+  at the complex angle `ω = iu` the photon reads `cos(ω/2) = cosh(u/2)` and the flip `1/cos(ω/2) = sech(u/2)`. On photon-free
+  level-3 windows the flip pairing equals the pairing with `sech(u/2) − (√3/2) cosh(u/2)`, which is within `0.134` of `0` on
+  `[0, log 3]`. By hand, not in Lean.
+* Open: the bulk. The jumps that stay inside the window must give `≥ 2.572 ‖g‖²` on photon-free level-3 windows. Bounding the
+  Lévy weight below by its value at `log 3` gives about `0.71` (by hand). The rest sits in the `1/u` singularity of the weight
+  at short jumps, and it needs a quantitative spectral bound; nothing here supplies one.
