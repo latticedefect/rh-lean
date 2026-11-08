@@ -1,6 +1,8 @@
 import Mathlib
 import Definitions.Def_RH_DoorsMisc_ConnesVSFull
 import Definitions.Def_RH_Thesis_WeilForm
+import Definitions.Def_RH_Thesis_LevyEnergy
+import Theorems.Thm_RH_ConnesVS_theorem_6_1
 
 /-!
 # Connes–van Suijlekom, Proposition 4.1: the matrix of the form of a distribution on `[0, L]`
@@ -766,5 +768,462 @@ theorem specialQ_weilKernel {x : ℝ} (hx : 1 < x) :
           psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k))
             (fun k => Real.log k) n)) :=
   specialQ_add (specialQ_arch (Real.log_pos hx)) (specialQ_pole_primeComb hx)
+
+/-! ## H1: the Weil matrix is bounded below
+
+For real `v` on `{-N, …, N}`, `f = Σ_k v_k U_k` and `Φ(y) = Σ_{m,n} v_m v_n k_{mn}(y)`, where
+`k_{mn}(y) = (U_m* ∗ U_n)(y) + (U_m* ∗ U_n)(−y)`: `Φ(y) = Re((f* ∗ f)(y) + (f* ∗ f)(−y))`, `Φ(0) = 2 v·v` and
+`|Φ(y)| ≤ Φ(0)` for `y ≥ 0`. The quadratic form of the Weil matrix on `v` is the Weil pairing of `Φ`, which gives the
+explicit lower bound `lamWeil x`, then H1 of `theorem_6_1` at `λ* = inf` of the Rayleigh quotients. The hypothesis `hU`
+of `theorem_6_1` is kept here: its derivation from `ξ ≠ 0` is in `Gaps.lean`, which this file does not import. -/
+
+open Matrix
+open scoped ArithmeticFunction
+
+/-- The quadratic form `Σ_{i,j} v_i v_j q_{ij}` of a kernel `q` on a vector `v` on `{-N, …, N}`. -/
+noncomputable def qForm {N : ℕ} (q : ℤ → ℤ → ℝ) (v : RH.ConnesVS.Idx N → ℝ) : ℝ :=
+  ∑ i, ∑ j, v i * v j * q i.1 j.1
+
+lemma dotProduct_trunc {N : ℕ} (q : ℤ → ℤ → ℝ) (v : RH.ConnesVS.Idx N → ℝ) :
+    v ⬝ᵥ RH.ConnesVS.trunc q N *ᵥ v = qForm q v := by
+  simp only [dotProduct, mulVec, RH.ConnesVS.trunc, qForm, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  ring
+
+lemma qForm_add {N : ℕ} (q q' : ℤ → ℤ → ℝ) (v : RH.ConnesVS.Idx N → ℝ) :
+    qForm (fun m n => q m n + q' m n) v = qForm q v + qForm q' v := by
+  simp only [qForm, mul_add, Finset.sum_add_distrib]
+
+/-- `Φ(y) = Σ_{m,n} v_m v_n k_{mn}(y)`: the point kernel paired with `v ⊗ v`. -/
+noncomputable def phiV (L : ℝ) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) (y : ℝ) : ℝ :=
+  ∑ i, ∑ j, v i * v j * (qPt L y i.1 j.1).re
+
+/-- `f = Σ_k v_k U_k`. -/
+noncomputable def fV (L : ℝ) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) (x : ℝ) : ℂ :=
+  ∑ i, (v i : ℂ) * Ub L i.1 x
+
+/-- `Φ(0) = 2 v·v`, from `qPt_zero`. -/
+theorem phiV_zero {L : ℝ} (hL : 0 < L) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    phiV L v 0 = 2 * (v ⬝ᵥ v) := by
+  rw [dotProduct, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_eq_single i]
+  · rw [qPt_zero hL, if_pos rfl]; simp; ring
+  · intro j _ hji
+    rw [qPt_zero hL, if_neg (fun h => hji (Subtype.ext h).symm)]
+    simp
+  · simp
+
+lemma integrable_Ub_pos {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) (m n : ℤ) :
+    Integrable (fun x => star (Ub L m (x - y)) * Ub L n x) := by
+  rw [show (fun x => star (Ub L m (x - y)) * Ub L n x) = Set.indicator (Set.Icc y L)
+      (fun x => ((1 / L : ℝ) : ℂ) *
+        Complex.exp (2 * π * Complex.I * m * (y - x) / L + 2 * π * Complex.I * n * x / L)) from
+    funext (integrand_pos hL hy0 m n)]
+  exact (Continuous.integrableOn_Icc (by fun_prop)).integrable_indicator measurableSet_Icc
+
+lemma integrable_Ub_neg {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) (m n : ℤ) :
+    Integrable (fun x => star (Ub L m (x - -y)) * Ub L n x) := by
+  rw [show (fun x => star (Ub L m (x - -y)) * Ub L n x) = Set.indicator (Set.Icc 0 (L - y))
+      (fun x => ((1 / L : ℝ) : ℂ) *
+        Complex.exp (2 * π * Complex.I * m * (-y - x) / L + 2 * π * Complex.I * n * x / L)) from
+    funext (integrand_neg hL hy0 m n)]
+  exact (Continuous.integrableOn_Icc (by fun_prop)).integrable_indicator measurableSet_Icc
+
+lemma star_fV_mul (L : ℝ) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) (x y : ℝ) :
+    star (fV L v (x - y)) * fV L v x =
+      ∑ i, ∑ j, ((v i * v j : ℝ) : ℂ) * (star (Ub L i.1 (x - y)) * Ub L j.1 x) := by
+  rw [fV, fV, star_sum, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [star_mul', Complex.star_def, Complex.conj_ofReal]
+  push_cast
+  ring
+
+lemma convStar_fV (L : ℝ) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) (y : ℝ)
+    (hint : ∀ m n : ℤ, Integrable (fun x => star (Ub L m (x - y)) * Ub L n x)) :
+    convStar (fV L v) (fV L v) y =
+      ∑ i, ∑ j, ((v i * v j : ℝ) : ℂ) * convStar (Ub L i.1) (Ub L j.1) y := by
+  unfold convStar
+  simp_rw [star_fV_mul L v _ y]
+  rw [integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (hint i.1 j.1).const_mul _]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [integral_finsetSum _ fun j _ => (hint i.1 j.1).const_mul _]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [integral_const_mul]
+
+/-- `Φ(y) = Re((f* ∗ f)(y) + (f* ∗ f)(−y))` for `y ≥ 0`, with `f = Σ_k v_k U_k`. -/
+theorem phiV_eq {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    phiV L v y = (convStar (fV L v) (fV L v) y + convStar (fV L v) (fV L v) (-y)).re := by
+  rw [convStar_fV L v y (integrable_Ub_pos hL hy0), convStar_fV L v (-y) (integrable_Ub_neg hL hy0),
+    ← Finset.sum_add_distrib, Complex.re_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← Finset.sum_add_distrib, Complex.re_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← mul_add, Complex.re_ofReal_mul]
+  rfl
+
+lemma norm_convStar_le (f : ℝ → ℂ) (hf : Integrable fun x => ‖f x‖ ^ 2) (y : ℝ) :
+    ‖convStar f f y‖ ≤ ∫ x, ‖f x‖ ^ 2 := by
+  unfold convStar
+  calc ‖∫ x, star (f (x - y)) * f x‖ ≤ ∫ x, ‖star (f (x - y)) * f x‖ :=
+        norm_integral_le_integral_norm _
+    _ ≤ ∫ x, (‖f (x - y)‖ ^ 2 + ‖f x‖ ^ 2) / 2 := by
+        refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => norm_nonneg _)
+          (((hf.comp_sub_right y).add hf).div_const 2) (Filter.Eventually.of_forall fun x => ?_)
+        dsimp only
+        rw [norm_mul, norm_star]
+        nlinarith [sq_nonneg (‖f (x - y)‖ - ‖f x‖)]
+    _ = ∫ x, ‖f x‖ ^ 2 := by
+        rw [integral_div, integral_add (hf.comp_sub_right y) hf,
+          integral_sub_right_eq_self (fun x => ‖f x‖ ^ 2) y]
+        ring
+
+lemma convStar_self_zero (f : ℝ → ℂ) : convStar f f 0 = ((∫ x, ‖f x‖ ^ 2 : ℝ) : ℂ) := by
+  unfold convStar
+  simp_rw [sub_zero, Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow]
+  exact integral_ofReal
+
+lemma integrable_normSq_fV {L : ℝ} (hL : 0 < L) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    Integrable fun x => ‖fV L v x‖ ^ 2 := by
+  have h : Integrable fun x => star (fV L v (x - 0)) * fV L v x := by
+    simp_rw [star_fV_mul L v _ 0]
+    exact integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ =>
+      (integrable_Ub_pos hL le_rfl i.1 j.1).const_mul _
+  refine h.norm.congr (Filter.Eventually.of_forall fun x => ?_)
+  simp only [sub_zero, norm_mul, norm_star, sq]
+
+/-- `|Φ(y)| ≤ Φ(0)` for `y ≥ 0`: `|(f* ∗ f)(±y)| ≤ ∫ |f|² = (f* ∗ f)(0)` by `|ab| ≤ (|a|² + |b|²)/2` and translation
+invariance. This is the positivity that bounds each part of the Weil pairing of `Φ` by a multiple of `v·v`. -/
+theorem abs_phiV_le {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    |phiV L v y| ≤ phiV L v 0 := by
+  have hf := integrable_normSq_fV hL v
+  have h0 : phiV L v 0 = 2 * ∫ x, ‖fV L v x‖ ^ 2 := by
+    rw [phiV_eq hL le_rfl, neg_zero, convStar_self_zero, ← Complex.ofReal_add, Complex.ofReal_re]
+    ring
+  rw [phiV_eq hL hy0, h0]
+  calc |(convStar (fV L v) (fV L v) y + convStar (fV L v) (fV L v) (-y)).re|
+      ≤ ‖convStar (fV L v) (fV L v) y + convStar (fV L v) (fV L v) (-y)‖ := Complex.abs_re_le_norm _
+    _ ≤ ‖convStar (fV L v) (fV L v) y‖ + ‖convStar (fV L v) (fV L v) (-y)‖ := norm_add_le _ _
+    _ ≤ (∫ x, ‖fV L v x‖ ^ 2) + ∫ x, ‖fV L v x‖ ^ 2 :=
+        add_le_add (norm_convStar_le _ hf y) (norm_convStar_le _ hf (-y))
+    _ = 2 * ∫ x, ‖fV L v x‖ ^ 2 := by ring
+
+/-- The point kernel on `[0, L]` in closed form, continuous in `y`. -/
+noncomputable def kC (L y : ℝ) (m n : ℤ) : ℝ :=
+  if m = n then 2 * (1 - y / L) * Real.cos (2 * π * n * (1 - y / L))
+  else (psiDirac L y m - psiDirac L y n) / ((m : ℝ) - n)
+
+lemma qPt_re_kC {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) (hyL : y ≤ L) (m n : ℤ) :
+    (qPt L y m n).re = kC L y m n := by
+  by_cases h : m = n
+  · subst h
+    rw [kC, if_pos rfl, qPt_diag_psi hL hy0 hyL, Complex.ofReal_re, (hasDerivAt_psiDirac L y m).deriv]
+  · rw [kC, if_neg h, qPt_off_psi hL hy0 hyL h, Complex.ofReal_re]
+
+lemma continuous_kC (L : ℝ) (m n : ℤ) : Continuous fun y => kC L y m n := by
+  by_cases h : m = n
+  · simp only [kC, if_pos h]; fun_prop
+  · simp only [kC, if_neg h, psiDirac]; fun_prop
+
+lemma intervalIntegrable_fun_sum {a b : ℝ} {ι : Type*} (s : Finset ι) {f : ι → ℝ → ℝ}
+    (h : ∀ i ∈ s, IntervalIntegrable (f i) volume a b) :
+    IntervalIntegrable (fun y => ∑ i ∈ s, f i y) volume a b := by
+  have := IntervalIntegrable.sum s h
+  rwa [Finset.sum_fn] at this
+
+lemma integral_sum_sum {a b : ℝ} {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ)
+    (g : RH.ConnesVS.Idx N → RH.ConnesVS.Idx N → ℝ → ℝ)
+    (hg : ∀ i j, IntervalIntegrable (g i j) volume a b) :
+    ∫ y in a..b, ∑ i, ∑ j, v i * v j * g i j y = ∑ i, ∑ j, v i * v j * ∫ y in a..b, g i j y := by
+  rw [intervalIntegral.integral_finsetSum fun i _ => intervalIntegrable_fun_sum _ fun j _ =>
+    (hg i j).const_mul _]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [intervalIntegral.integral_finsetSum fun j _ => (hg i j).const_mul _]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [intervalIntegral.integral_const_mul]
+
+lemma intervalIntegrable_density_qPt {L : ℝ} (hL : 0 < L) {D : ℝ → ℝ}
+    (hD : IntervalIntegrable D volume 0 L) (m n : ℤ) :
+    IntervalIntegrable (fun y => D y * (qPt L y m n).re) volume 0 L := by
+  refine (hD.mul_continuousOn (continuous_kC L m n).continuousOn).congr fun y hy => ?_
+  rw [Set.uIoc_of_le hL.le] at hy
+  rw [qPt_re_kC hL hy.1.le hy.2]
+
+lemma intervalIntegrable_FPd {L : ℝ} (hL : 0 < L) {w : ℝ → ℝ}
+    (hw : IntervalIntegrable (fun y => y * w y) volume 0 L) (x : ℝ) :
+    IntervalIntegrable (fun y => w y * (2 * Real.cos (2 * π * x) -
+      2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L)))) volume 0 L := by
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hL.le]
+  have hwi := hw.def'
+  rw [Set.uIoc_of_le hL.le] at hwi
+  refine Integrable.mono' (hwi.norm.const_mul (2 * (2 * π * |x| + 1) / L))
+    ((aestronglyMeasurable_of_mul hL hw).mul
+      (by fun_prop : Continuous fun y : ℝ => 2 * Real.cos (2 * π * x) -
+        2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L))).aestronglyMeasurable) ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with y hy
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos hy.1]
+  calc |w y| * |2 * Real.cos (2 * π * x) - 2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L))|
+      ≤ |w y| * (2 * (2 * π * |x| + 1) / L * y) := by
+        gcongr; exact abs_derivPsi_sub_le hL hy.1.le x
+    _ = 2 * (2 * π * |x| + 1) / L * (y * |w y|) := by ring
+
+lemma intervalIntegrable_FP_qPt {L : ℝ} (hL : 0 < L) {w : ℝ → ℝ}
+    (hw : IntervalIntegrable (fun y => y * w y) volume 0 L) (m n : ℤ) :
+    IntervalIntegrable (fun y => w y * ((qPt L 0 m n).re - (qPt L y m n).re)) volume 0 L := by
+  have hG : IntervalIntegrable (fun y => w y * (kC L 0 m n - kC L y m n)) volume 0 L := by
+    by_cases h : m = n
+    · subst h
+      refine (intervalIntegrable_FPd hL hw m).congr fun y _ => ?_
+      simp [kC]
+    · refine (((intervalIntegrable_FP hL hw m).sub (intervalIntegrable_FP hL hw n)).div_const
+        ((m : ℝ) - n)).congr fun y _ => ?_
+      simp only [kC, if_neg h]
+      ring
+  refine hG.congr fun y hy => ?_
+  rw [Set.uIoc_of_le hL.le] at hy
+  rw [qPt_re_kC hL le_rfl hL.le, qPt_re_kC hL hy.1.le hy.2]
+
+/-- The quadratic form of a Dirac combination: `Σ_{i,j} v_i v_j q_{ij} = Σ_k w_k Φ(y_k)`. -/
+theorem qForm_qDirac {ι : Type*} (L : ℝ) (s : Finset ι) (w y : ι → ℝ) {N : ℕ}
+    (v : RH.ConnesVS.Idx N → ℝ) :
+    qForm (qDirac L s w y) v = ∑ k ∈ s, w k * phiV L v (y k) := by
+  simp only [qForm, qDirac, phiV, Finset.mul_sum]
+  conv_rhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  conv_rhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+  ring
+
+/-- The quadratic form of a density: `Σ_{i,j} v_i v_j q_{ij} = ∫₀ᴸ D(y) Φ(y) dy`. -/
+theorem qForm_qDensity {L : ℝ} (hL : 0 < L) {D : ℝ → ℝ} (hD : IntervalIntegrable D volume 0 L) {N : ℕ}
+    (v : RH.ConnesVS.Idx N → ℝ) :
+    qForm (qDensity L D) v = ∫ y in (0:ℝ)..L, D y * phiV L v y := by
+  have h : ∀ y, D y * phiV L v y = ∑ i, ∑ j, v i * v j * (D y * (qPt L y i.1 j.1).re) := by
+    intro y
+    simp only [phiV, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
+  simp_rw [h]
+  rw [integral_sum_sum v (fun i j y => D y * (qPt L y i.1 j.1).re)
+    fun i j => intervalIntegrable_density_qPt hL hD i.1 j.1]
+  rfl
+
+/-- The quadratic form of the archimedean pairing: `Σ_{i,j} v_i v_j q_{ij} = archPair L Φ`. -/
+theorem qForm_qArch {L : ℝ} (hL : 0 < L) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    qForm (qArch L) v = archPair L (phiV L v) := by
+  have hw := intervalIntegrable_mul_levyW hL
+  have h : ∀ y, levyW y * (phiV L v 0 - phiV L v y) =
+      ∑ i, ∑ j, v i * v j * (levyW y * ((qPt L 0 i.1 j.1).re - (qPt L y i.1 j.1).re)) := by
+    intro y
+    simp only [phiV, ← Finset.sum_sub_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [archPair]
+  simp_rw [h]
+  rw [integral_sum_sum v (fun i j y => levyW y * ((qPt L 0 i.1 j.1).re - (qPt L y i.1 j.1).re))
+    fun i j => intervalIntegrable_FP_qPt hL hw i.1 j.1]
+  simp only [qForm, qArch, archPair, phiV, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  ring
+
+lemma levyW_nonneg' {u : ℝ} (hu : 0 ≤ u) : 0 ≤ levyW u := by
+  rcases hu.lt_or_eq with hu | rfl
+  · exact levyW_nonneg hu
+  · simp [levyW]
+
+/-- The archimedean pairing of `Φ` is at least `c_L Φ(0)`: the weight is nonnegative and `Φ(0) − Φ(y) ≥ 0`. -/
+theorem archPair_phiV_ge {L : ℝ} (hL : 0 < L) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    (RH.Thesis.archKernel 0 + ∫ u in Set.Ioi L, levyW u) / 2 * phiV L v 0 ≤ archPair L (phiV L v) := by
+  have : 0 ≤ ∫ y in (0:ℝ)..L, levyW y * (phiV L v 0 - phiV L v y) :=
+    intervalIntegral.integral_nonneg hL.le fun y hy =>
+      mul_nonneg (levyW_nonneg' hy.1) (sub_nonneg.mpr ((le_abs_self _).trans (abs_phiV_le hL hy.1 v)))
+  unfold archPair
+  linarith
+
+lemma integral_pole {L : ℝ} : ∫ y in (0:ℝ)..L, 2 * Real.cosh (y / 2) = 4 * Real.sinh (L / 2) := by
+  have hd : ∀ y ∈ Set.uIcc 0 L, HasDerivAt (fun y => 4 * Real.sinh (y / 2)) (2 * Real.cosh (y / 2)) y := by
+    intro y _
+    have := ((Real.hasDerivAt_sinh (y / 2)).comp y ((hasDerivAt_id y).div_const 2)).const_mul 4
+    exact this.congr_deriv (by ring)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((by fun_prop : Continuous fun y : ℝ => 2 * Real.cosh (y / 2)).intervalIntegrable 0 L)]
+  simp
+
+/-- The pole pairing of `Φ` is at least `−4 sinh(L/2) Φ(0)`: `2 cosh(y/2) ≥ 0`, `Φ ≥ −Φ(0)` and
+`∫₀ᴸ 2 cosh(y/2) dy = 4 sinh(L/2)`. -/
+theorem pole_phiV_ge {L : ℝ} (hL : 0 < L) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    -(4 * Real.sinh (L / 2)) * phiV L v 0 ≤ ∫ y in (0:ℝ)..L, 2 * Real.cosh (y / 2) * phiV L v y := by
+  have hD : IntervalIntegrable (fun y : ℝ => 2 * Real.cosh (y / 2)) volume 0 L :=
+    (by fun_prop : Continuous fun y : ℝ => 2 * Real.cosh (y / 2)).intervalIntegrable 0 L
+  have hint : IntervalIntegrable (fun y => 2 * Real.cosh (y / 2) * phiV L v y) volume 0 L := by
+    have h : (fun y => 2 * Real.cosh (y / 2) * phiV L v y) =
+        fun y => ∑ i, ∑ j, v i * v j * (2 * Real.cosh (y / 2) * (qPt L y i.1 j.1).re) := by
+      funext y
+      simp only [phiV, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      ring
+    rw [h]
+    exact intervalIntegrable_fun_sum _ fun i _ => intervalIntegrable_fun_sum _ fun j _ =>
+      (intervalIntegrable_density_qPt hL hD i.1 j.1).const_mul _
+  have hmono := intervalIntegral.integral_mono_on hL.le (hD.mul_const (-phiV L v 0)) hint
+    fun y hy => mul_le_mul_of_nonneg_left
+      (neg_le_of_abs_le (abs_phiV_le hL hy.1 v)) (by positivity)
+  rw [intervalIntegral.integral_mul_const, integral_pole] at hmono
+  linarith
+
+/-- The prime pairing of `Φ` is at least `−S_x Φ(0)` with `S_x = Σ_{n ≤ x} Λ(n) n^{−1/2}`: the weights are
+`−Λ(k) k^{−1/2} ≤ 0` and `Φ(log k) ≤ Φ(0)`. -/
+theorem primes_phiV_ge {x : ℝ} (hx : 1 < x) {N : ℕ} (v : RH.ConnesVS.Idx N → ℝ) :
+    -RH.Thesis.LevyEnergy.combMass x * phiV (Real.log x) v 0 ≤
+      ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, -(Λ k / Real.sqrt k) * phiV (Real.log x) v (Real.log k) := by
+  have hL := Real.log_pos hx
+  rw [RH.Thesis.LevyEnergy.combMass, neg_mul, Finset.sum_mul, ← Finset.sum_neg_distrib]
+  refine Finset.sum_le_sum fun k hk => ?_
+  rw [Finset.mem_Icc] at hk
+  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk.1
+  have hw : 0 ≤ Λ k / Real.sqrt k := div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)
+  rw [← neg_mul]
+  exact mul_le_mul_of_nonpos_left
+    ((le_abs_self _).trans (abs_phiV_le hL (Real.log_nonneg hk1) v)) (neg_nonpos.mpr hw)
+
+/-- The Weil matrix at level `x`: the archimedean pairing plus the pole density plus the prime comb, `L = log x`. -/
+noncomputable def qWeil (x : ℝ) (m n : ℤ) : ℝ :=
+  qArch (Real.log x) m n +
+    (qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) m n +
+      qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k)) (fun k => Real.log k) m n)
+
+/-- `ψ` of Proposition 4.1 for the Weil kernel at level `x`. -/
+noncomputable def psiWeil (x t : ℝ) : ℝ :=
+  psiArch (Real.log x) t +
+    (psiDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) t +
+      psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k)) (fun k => Real.log k) t)
+
+lemma differentiableAt_psiArch {L : ℝ} (hL : 0 < L) (t : ℝ) : DifferentiableAt ℝ (psiArch L) t := by
+  have hd : HasDerivAt (psiArch L)
+      ((RH.Thesis.archKernel 0 + ∫ u in Set.Ioi L, levyW u) / 2 * deriv (psiDirac L 0) t +
+        1 / 2 * deriv (psiFP L levyW) t) t :=
+    ((hasDerivAt_psiDirac L 0 t).differentiableAt.hasDerivAt.const_mul _).add
+      ((hasDerivAt_psiFP hL (intervalIntegrable_mul_levyW hL) t).differentiableAt.hasDerivAt.const_mul
+        (1 / 2))
+  exact hd.differentiableAt
+
+lemma differentiableAt_psiDiracComb {ι : Type*} (L : ℝ) (s : Finset ι) (w y : ι → ℝ) (t : ℝ) :
+    DifferentiableAt ℝ (psiDiracComb L s w y) t :=
+  (HasDerivAt.fun_sum (u := s) (A := fun k x => w k * psiDirac L (y k) x)
+    (fun k _ => (hasDerivAt_psiDirac L (y k) t).const_mul (w k))).differentiableAt
+
+/-- **Proposition 4.1 for the Weil kernel.** For `x > 1`, `qWeil x` satisfies `SpecialQ` with `b n = ψ(n)` and
+`a n = ψ'(n)` for `ψ = psiWeil x`. This is the hypothesis `hq` of `theorem_6_1` for the Weil matrix. -/
+theorem specialQ_qWeil {x : ℝ} (hx : 1 < x) :
+    RH.ConnesVS.SpecialQ (qWeil x) (fun n => deriv (psiWeil x) n) (fun n => psiWeil x n) := by
+  have hL := Real.log_pos hx
+  refine specialQ_congr (specialQ_weilKernel hx) (fun _ _ => rfl) (fun n => ?_) (fun _ => rfl)
+  have h2 := (hasDerivAt_psiDensity hL
+    ((by fun_prop : Continuous fun y : ℝ => 2 * Real.cosh (y / 2)).intervalIntegrable 0 (Real.log x))
+    (n : ℝ)).differentiableAt
+  have h3 := differentiableAt_psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊)
+    (fun k => -(Λ k / Real.sqrt k)) (fun k => Real.log k) (n : ℝ)
+  rw [show psiWeil x = psiArch (Real.log x) + (psiDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) +
+      psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k)) (fun k => Real.log k))
+      from rfl, deriv_add (differentiableAt_psiArch hL _) (h2.add h3), deriv_add h2 h3]
+
+/-- The explicit lower bound `λ₀(x) = 2c_L − 8 sinh(L/2) − 2 S_x` with `L = log x`,
+`c_L = (k(0) + ∫_L^∞ w)/2` and `S_x = Σ_{n ≤ x} Λ(n) n^{−1/2}`. -/
+noncomputable def lamWeil (x : ℝ) : ℝ :=
+  (RH.Thesis.archKernel 0 + ∫ u in Set.Ioi (Real.log x), levyW u) - 8 * Real.sinh (Real.log x / 2)
+    - 2 * RH.Thesis.LevyEnergy.combMass x
+
+/-- **The Weil matrix is bounded below.** For `x > 1`, every truncation of `qWeil x` satisfies
+`λ₀(x) v·v ≤ v·Q_N v`. This is H1 of `theorem_6_1` for the Weil matrix at `λ = λ₀(x)`. -/
+theorem qWeil_lower {x : ℝ} (hx : 1 < x) (N : ℕ) (v : RH.ConnesVS.Idx N → ℝ) :
+    lamWeil x * (v ⬝ᵥ v) ≤ v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v := by
+  have hL := Real.log_pos hx
+  have hD : IntervalIntegrable (fun y : ℝ => 2 * Real.cosh (y / 2)) volume 0 (Real.log x) :=
+    (by fun_prop : Continuous fun y : ℝ => 2 * Real.cosh (y / 2)).intervalIntegrable 0 _
+  have hq : v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v =
+      archPair (Real.log x) (phiV (Real.log x) v) +
+        ((∫ y in (0:ℝ)..Real.log x, 2 * Real.cosh (y / 2) * phiV (Real.log x) v y) +
+          ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, -(Λ k / Real.sqrt k) * phiV (Real.log x) v (Real.log k)) := by
+    have hsplit : qForm (qWeil x) v = qForm (qArch (Real.log x)) v +
+        (qForm (qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2))) v +
+          qForm (qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k))
+            (fun k => Real.log k)) v) := by
+      rw [← qForm_add, ← qForm_add]
+      rfl
+    rw [dotProduct_trunc, hsplit, qForm_qArch hL, qForm_qDensity hL hD, qForm_qDirac]
+  have key : lamWeil x * (v ⬝ᵥ v) =
+      (RH.Thesis.archKernel 0 + ∫ u in Set.Ioi (Real.log x), levyW u) / 2 * phiV (Real.log x) v 0 +
+        (-(4 * Real.sinh (Real.log x / 2)) * phiV (Real.log x) v 0 +
+          -RH.Thesis.LevyEnergy.combMass x * phiV (Real.log x) v 0) := by
+    rw [phiV_zero hL, lamWeil]
+    ring
+  rw [hq, key]
+  have h1 := archPair_phiV_ge hL v
+  have h2 := pole_phiV_ge hL v
+  have h3 := primes_phiV_ge hx v
+  linarith
+
+/-- `λ*(x) = inf { v·Q_N v : N, v·v = 1 }`, the bottom of the Rayleigh quotients of the truncations of `qWeil x`. -/
+noncomputable def lamStar (x : ℝ) : ℝ :=
+  sInf {r : ℝ | ∃ (N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), v ⬝ᵥ v = 1 ∧
+    r = v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v}
+
+lemma rayleigh_nonempty (x : ℝ) :
+    {r : ℝ | ∃ (N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), v ⬝ᵥ v = 1 ∧
+      r = v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v}.Nonempty :=
+  ⟨_, 0, fun _ => 1, by simp [dotProduct], rfl⟩
+
+lemma rayleigh_lower {x : ℝ} (hx : 1 < x) :
+    ∀ r ∈ {r : ℝ | ∃ (N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), v ⬝ᵥ v = 1 ∧
+      r = v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v}, lamWeil x ≤ r := by
+  rintro r ⟨N, v, hv, rfl⟩
+  simpa [hv] using qWeil_lower hx N v
+
+/-- `λ₀(x) ≤ λ*(x)`: the set of Rayleigh quotients is nonempty and bounded below by `λ₀(x)`. -/
+theorem lamWeil_le_lamStar {x : ℝ} (hx : 1 < x) : lamWeil x ≤ lamStar x :=
+  le_csInf (rayleigh_nonempty x) (rayleigh_lower hx)
+
+/-- **H1 for the Weil matrix at the bottom of the spectrum.** For `x > 1`, every truncation of `qWeil x` satisfies
+`λ*(x) v·v ≤ v·Q_N v` with `λ*(x)` the infimum of the Rayleigh quotients. This is H1 of `theorem_6_1` at the
+`λ` to which H2 and H3 refer. -/
+theorem H1_weil {x : ℝ} (hx : 1 < x) :
+    ∀ (N : ℕ) (v : RH.ConnesVS.Idx N → ℝ),
+      lamStar x * (v ⬝ᵥ v) ≤ v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v := by
+  intro N v
+  by_cases hv : v ⬝ᵥ v = 0
+  · rw [dotProduct_self_eq_zero.mp hv]
+    simp
+  have hpos : 0 < v ⬝ᵥ v :=
+    lt_of_le_of_ne (Finset.sum_nonneg fun i _ => mul_self_nonneg (v i)) (Ne.symm hv)
+  set t := v ⬝ᵥ v with ht
+  set c := (Real.sqrt t)⁻¹ with hc
+  have hc2 : c * c = t⁻¹ := by
+    rw [hc, ← mul_inv, Real.mul_self_sqrt hpos.le]
+  have hu : (c • v) ⬝ᵥ (c • v) = 1 := by
+    rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, hc2, ← ht,
+      inv_mul_cancel₀ hpos.ne']
+  have hq : (c • v) ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ (c • v) =
+      (v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v) / t := by
+    rw [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, hc2,
+      inv_mul_eq_div]
+  have hle : lamStar x ≤ (v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v) / t :=
+    csInf_le ⟨lamWeil x, rayleigh_lower hx⟩ ⟨N, c • v, hu, hq.symm⟩
+  exact (le_div_iff₀ hpos).mp hle
+
+/-- **Theorem 6.1 for the Weil matrix.** For `x > 1`, with `q = qWeil x` and `λ = λ*(x)`, the hypotheses `hq`
+(`specialQ_qWeil`) and H1 (`H1_weil`) of `theorem_6_1` are discharged: under H2 (a gap `δ` above `λ*(x)` on
+`ξ^⊥`), H3 (even unit trial vectors close to `ξ` with energy near `λ*(x)`), `ξ` even and square-summable, and `ftl2 ξ`
+nonzero somewhere in the upper half-plane, every zero of `ftl2 ξ` is real. On the path: H2, H3 and `hU` for the Weil
+matrix are what remains of `theorem_6_1` on this route. -/
+theorem theorem_6_1_weil {x : ℝ} (hx : 1 < x) (δ : ℝ) (hδ : 0 < δ) (ξ : ℤ → ℝ)
+    (hξ : Summable fun k => ξ k ^ 2)
+    (H2 : ∀ (N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lamStar x + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ v)
+    (H3 : ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : RH.ConnesVS.Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
+      ∑' k, (RH.ConnesVS.extZ u k - ξ k) ^ 2 < ε ^ 2 ∧
+        u ⬝ᵥ RH.ConnesVS.trunc (qWeil x) N *ᵥ u < lamStar x + ε)
+    (hev : ∀ k, ξ (-k) = ξ k) (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ RH.ConnesVS.ftl2 ξ z₁ ≠ 0) :
+    ∀ z : ℂ, RH.ConnesVS.ftl2 ξ z = 0 → z.im = 0 :=
+  RH.ConnesVS.theorem_6_1 (specialQ_qWeil hx) (lamStar x) δ hδ ξ hξ (H1_weil hx) H2 H3 hev hU
 
 end RH.ConnesVSQuad

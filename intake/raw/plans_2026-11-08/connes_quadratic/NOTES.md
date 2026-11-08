@@ -1,7 +1,8 @@
 # connes_quadratic — Connes–van Suijlekom 2025, the pieces not yet in Lean, against the sealed `RH.ConnesVS` and the intake
 
 Tom: "download pdf into refs, read and see if any math we can lift and formalize to help us", then "okkay formalize and see how
-they compare to the sealed and intake", "I've definely done topelienz before", "we have the lean mcp", then "Yes, archimedean part".
+they compare to the sealed and intake", "I've definely done topelienz before", "we have the lean mcp", then "Yes, archimedean part",
+"Yes, prove H1".
 
 Source: `literature/papers/connes2025quadraticforms.pdf` (arXiv:2511.23257v1, read in full from the PDF; note
 `literature/papers/connes2025quadraticforms.md`). The paper's §§5–6 were formalized on 2026-10-31 from the HTML rendering
@@ -17,7 +18,7 @@ not in the DAG, not in the lock.
 | file | decls | what | proved by |
 |---|---|---|---|
 | `Toeplitz.lean` | 13 | Cor. 1.1 / Prop. 2.2 + Lee–Yang hookup | orchestrator |
-| `Prop41.lean` | 48 | Prop. 4.1, eqs. (8)–(9), `SpecialQ` for Diracs, densities, pole, prime comb; finite parts, the archimedean pairing, the whole Weil kernel (§4) | Opus subagent, re-checked here |
+| `Prop41.lean` | 84 | Prop. 4.1, eqs. (8)–(9), `SpecialQ` for Diracs, densities, pole, prime comb; finite parts, the archimedean pairing, the whole Weil kernel (§4); H1 and `theorem_6_1_weil` (§5) | Opus subagent, re-checked here |
 | `Gaps.lean` | 16 | `hU` removed; `ftl2` = transform of an L² function; Thm 6.1 in function form | Opus subagent, re-checked here |
 | `ArchLevy.lean` | 26 | the sealed archimedean term (and the whole `weilForm`) on windows as the same pairing on `[0, log x]` (§4) | Opus subagent, re-checked here |
 
@@ -115,10 +116,34 @@ and the sealed `weilForm x` on windows is the same `Pair_x` applied to `y ↦ Re
 `x` is, in Lean, the form of one real distribution on `[0, log x]` in the sense of the paper's §4, the class of its Theorem 6.1.
 The link is that the same pairing is written in both files (not a single Lean statement across them; intake files do not
 import each other). Windows live on `[−L/2, L/2]`, `U_n` on `[0, L]`; the pairing only sees lags in `[0, L]`.
-**What it leaves.** `theorem_6_1` for the Weil form now needs only H1–H3 for `trunc` of this matrix. Reading, not proved: H1
-(a lower bound) looks within reach (`FP_w(φ_{f,f}) ≥ 0` by Cauchy–Schwarz since `w ≥ 0`; pole and prime parts are bounded on
-`L²[0, L]`); H2 (isolated simple minimum) and H3 (its eigenvector even and approximable by even truncations) are Connes's open
-list; and the conclusion is real zeros of the ground state's transform, not positivity, so `widen_core` is untouched.
+**What it leaves.** `theorem_6_1` for the Weil form needs H1–H3 for `trunc` of this matrix; H1 is §5.
+
+## 5. H1 for the Weil matrix, and `theorem_6_1_weil`
+
+Tom: "Yes, prove H1". In `Prop41.lean`, last section. For real `v` on `{−N..N}`, `f = Σ v_k U_k` and
+`Φ(y) = Σ_{m,n} v_m v_n Re k_{mn}(y)`: `phiV_eq` (`Φ(y) = Re((f*∗f)(y) + (f*∗f)(−y))`), `phiV_zero` (`Φ(0) = 2 v·v`, from
+`qPt_zero`), `abs_phiV_le` (`|Φ(y)| ≤ Φ(0)` for `y ≥ 0`, pointwise AM–GM and translation invariance). The quadratic form of
+each part is its pairing of `Φ` (`qForm_qArch`, `qForm_qDensity`, `qForm_qDirac`), and the parts are bounded below
+(`archPair_phiV_ge`: `≥ c_L Φ(0)` since `w ≥ 0`; `pole_phiV_ge`: `≥ −4 sinh(L/2) Φ(0)`; `primes_phiV_ge`: `≥ −S_x Φ(0)`, the
+sealed `combMass`). Hence:
+- `qWeil_lower`: `lamWeil x · v·v ≤ v·(trunc (qWeil x) N) v` with `lamWeil x = k(0) + ∫_{log x}^∞ w − 8 sinh(log x / 2) − 2 S_x`
+  (explicit and crude: both negative terms grow like `4√x`);
+- `lamStar x` = the infimum of the Rayleigh quotients over all `N` and unit `v`; `lamWeil_le_lamStar`; `H1_weil`: H1 of
+  `theorem_6_1` at `λ = lamStar x`, the `λ` that H2 and H3 must use;
+- `specialQ_qWeil` (with `a = ψ_Weil′` literally) and `theorem_6_1_weil`: the sealed `theorem_6_1` for `q = qWeil x` with
+  `hq` and H1 discharged; left: `δ > 0`, `ξ ∈ ℓ²`, H2, H3 (at `lamStar x`), `ξ` even, `hU` (removable by `Gaps.lean`'s
+  `hU_of_ne_zero` / `ne_zero_of_H3`; not imported here).
+`lamStar x` is only an infimum: that it is attained, simple and isolated with an even eigenvector is exactly H2 + H3.
+
+**Against route 1 (`null_window/NOTES.md`, "Not proved" 1, bridges (a)–(d)).** (a) *the form as a `SpecialQ` matrix*: built here
+(`specialQ_qWeil`, with `weilForm_eq_pairing_convStar` for the identification on windows; `SpecialQ` is scale free, the basis
+`U_n` on `[0, L]` gives the same integer-indexed shape as `[0, 1]`, and `ftl2`'s zeros are real or not independently of the
+rescaling `z ↦ Lz`). (b) *the photon constraint against H1*: H1 is now proved, but at `λ* = lamStar x`, the infimum over all of
+`ℓ²` (all trigonometric polynomials on `[0, L]`: no photon constraint, no evenness, odd functions included, where the
+translation-invariant pole term is not `2M₀²`). So `theorem_6_1` speaks about the global ground state of the unconstrained
+form; route 1's `g*`, a minimiser over photon-free even windows, qualifies only if it is that global ground state (the constraints
+inactive, `λ* = 0` at the critical level). Compressing the form to the photon-free hyperplane would break the `SpecialQ` shape.
+That is what bridge (b) now amounts to. (c) the gap H2 and (d) H3 and the transform matching: untouched.
 
 ## What none of this does
 Nothing here touches `RH.Stitch.TransferStep.widen_core`: the paper assumes the form is bounded below and never uses or yields
