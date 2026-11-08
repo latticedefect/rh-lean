@@ -299,7 +299,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <a href="#ladder-s">Ladder</a><a href="#chain-s">Chain</a><a href="#explore-s">One window</a><a href="#frontier-s">Frontier</a>
   </nav>
   <span class="spacer"></span>
-  <nav><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="cusp.html">Photon and cusp</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
