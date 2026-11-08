@@ -32,7 +32,7 @@ NAMED = [
     'RH.FoldOrbits.midpoint_mem_orbitLines_iff', 'RH.FoldOrbits.rh_iff_no_badRung', 'RH.FoldOrbits.foldStep_iff_rh', 'RH.FoldOrbits.discriminant_axes',
     'RH.FoldOrbits.discriminant_funcEq', 'RH.CascadeBridge.D16Rung.ZPair_eq_zeta', 'RH.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta',
     'RH.LadderRing.leechForm_apply', 'RH.LadderRing.leech_values', 'Thermo47.leech_shells', 'RH.Doubling.E4_pow_four_decomp',
-    'RH.Doubling.E4_pow_four_cusp_component', 'RH.Doubling.finrank_weight_sixteen',
+    'RH.Doubling.E4_pow_four_cusp_component', 'RH.Doubling.finrank_weight_sixteen', 'RH.E8Absorption.hasMellin_P8reg',
 ]
 
 
@@ -79,8 +79,8 @@ def roots_of(C):
     return sorted(seen)
 
 
-def coxeter_plane(C, h):
-    """Real and imaginary parts of the eigenvector of the Coxeter element s₁⋯sₙ for e^{2πi/h}."""
+def coxeter_plane(C, h, mexp=1):
+    """Real and imaginary parts of the eigenvector of the Coxeter element s₁⋯sₙ for e^{2πi·mexp/h}."""
     n = len(C)
     I = [[float(i == j) for j in range(n)] for i in range(n)]
     W = [r[:] for r in I]
@@ -91,7 +91,7 @@ def coxeter_plane(C, h):
     Wh = I
     for _ in range(h): Wh = [[sum(Wh[a][k] * W[k][b] for k in range(n)) for b in range(n)] for a in range(n)]
     assert max(abs(Wh[a][b] - I[a][b]) for a in range(n) for b in range(n)) < 1e-9, 'Coxeter element order'
-    lam = cmath.exp(2j * math.pi / h)
+    lam = cmath.exp(2j * math.pi * mexp / h)
     M = [[complex(W[a][b]) - (lam if a == b else 0) for b in range(n)] for a in range(n)]
     piv, r = [], 0
     for c in range(n):
@@ -187,6 +187,10 @@ def main():
     assert all(counts[n] == 240 * sigma3(n) for n in counts), counts
     assert sorted(shells[1]) == e8r
     shxy = {n: [c for p in project(E8, shells[n], *plane8, scale=s8)[0] for c in (round(p[0], 3), round(p[1], 3))] for n in (1, 2, 3)}
+    # a third axis from the Coxeter plane of exponent 11 (with exponents 1, 11, 19, 29 this is the H4 part of E8)
+    a11, b11 = coxeter_plane(E8, 30, 11)
+    Ca11 = mv(E8, a11); zr = [sum(Ca11[i] * r[i] for i in range(8)) for r in e8r]; z8 = max(abs(z) for z in zr)
+    shz = {n: [round(sum(Ca11[i] * v[i] for i in range(8)) / z8, 3) for v in shells[n]] for n in (1, 2, 3)}
     rings = sorted({round(math.hypot(x, y), 4) for x, y in e8xy})
     assert len(rings) == 8 and all(sum(1 for x, y in e8xy if abs(math.hypot(x, y) - r) < 1e-3) == 30 for r in rings)
     A0 = [[0, -1] + [0] * 8, [-1, 0] + [0] * 8] + [[0, 0] + [float(x) for x in row] for row in E8]   # (−U) ⊕ E₈
@@ -198,7 +202,7 @@ def main():
     leech = [int(x) for x in re.search(r'=\s*\[([0-9,\s]+)\]', lv).group(1).split(',')]
     assert leech[:3] == [1, 0, 196560], leech
     data = {'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
-            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'counts': counts}
+            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts}
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -318,7 +322,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#fan-s">Fan</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -375,6 +379,30 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     </div>
   </div>
   <p class="note" id="sh-note"></p>
+</section>
+
+<section id="walk8-s">
+  <h2>The photon walks on E8</h2>
+  <p class="lede">Let a walker diffuse in 8-dimensional space with the points of E8 identified, so it lives on the torus ℝ⁸/E8. After time τ, its paths
+  that wind around by a lattice vector v carry weight e<sup>−π|v|²/τ</sup>. The path that never winds is the photon: alone, it gives the free-space density
+  τ<sup>−4</sup>, blind to the lattice. As τ grows the walker feels the shells one by one, 240 roots, then 2160, then 6720, and in the end spreads evenly
+  over the torus, density 1. Take the photon and the even spread out of the return density and what is left is the lattice's own part: it is −1 early,
+  before the spread has formed, and fades to 0 late, and its spectrum vanishes exactly at ζ's zeros.</p>
+  <div class="card facts" id="w8-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="w8t">time τ = <b id="w8tv"></b></label><input id="w8t" type="range" min="-1" max="1" step="0.005" value="-0.45"></div>
+    <div><span style="font-size:13px;color:var(--muted);margin-right:8px">light up</span><span class="seg" id="w8mode"><button type="button" data-m="paths" class="on">paths, e<sup>−π|v|²/τ</sup></button><button type="button" data-m="modes">modes, e<sup>−πτ|v|²</sup></button></span></div>
+    <button class="btn" id="w8play" type="button">Let it walk</button><button class="btn" id="w8spin" type="button">Pause rotation</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>E8 in 3D: the origin and shells 1–3</h4><div class="cap" id="w8-cap"></div>
+      <div class="cvwrap" id="w-w8" style="cursor:grab"><canvas class="pc" id="c-w8"></canvas></div>
+      <div class="legend"><span><span class="dot" style="background:var(--ink)"></span>the origin: the path that never winds, the photon</span><span><span class="dot" style="background:var(--c1)"></span>a lattice vector, brightness on a log scale of its weight (10⁻⁶ dark, 1 full)</span><span>the origin's size is its share</span><span>drag to turn it</span></div></div>
+    <div><div class="stats" id="w8-stats"></div>
+      <div class="chart" style="margin-top:14px"><h4>Where the walker is: shares of the return density</h4><div class="cap">the photon, shells 1, 2, 3, and every farther shell, against τ</div><div id="c-w8share"></div><div class="legend" id="w8-legend"></div></div></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><h4>Return density K(τ) against the photon τ<sup>−4</sup> and the even spread 1</h4><div class="cap">log scales; the two pictures, paths and modes, give the same K(τ), and they are each other's mirror under τ ↔ 1/τ, meeting at τ = 1</div><div id="c-w8K"></div></div>
+  <p class="note" id="w8-note"></p>
 </section>
 
 <section id="fan-s">
@@ -692,6 +720,85 @@ function renderShells(){
     spins p<sup>±3/2</sup> never balanced, far outside the band [−2, 2] where the Hecke numbers of a weight-4 cusp form would have to lie: a photon at every prime, like q + 1 on the cusp page.
     For SL₂(ℤ) there is no cusp form of weight 4 at all (classical), so E8's theta function is pure photon, and its spectrum carries ζ and nothing else: ζ(w)ζ(w − 3).`; }
 
+// ---------- the photon walks on E8 ----------
+const S3 = [0]; for (let n = 1; n <= 240; n++) S3.push(sig3(n));
+const thetaP = t => { let s = 0; for (let n = 1; n <= 240; n++){ const e = Math.exp(-TAU * n * t); if (e < 1e-30) break; s += 240 * S3[n] * e; } return s; };   // Σ_{v≠0} e^{−πt vᵀE₈v}
+const Kret = tau => tau >= 0.5 ? 1 + thetaP(tau) : Math.pow(tau, -4) * (1 + thetaP(1 / tau));                                        // return density at time τ
+const shareW = (tau, n) => Math.pow(tau, -4) * 240 * S3[n] * Math.exp(-TAU * n / tau) / Kret(tau);                                     // paths winding by shell n
+let W8T = Math.pow(10, -0.45), W8M = 'paths', W8YAW = 0.6, W8PITCH = 1.22, W8SPIN = true, W8PLAY = 0, W8RAF = 0;
+const W8P = (() => { const P = [{x: 0, y: 0, z: 0, n: 0}]; for (const n of [1, 2, 3]){ const a = D.shxy[n], z = D.shz[n]; for (let i = 0; i < z.length; i++) P.push({x: a[2 * i], y: a[2 * i + 1], z: z[i], n}); } return P; })();
+function renderW8Facts(){
+  $('w8-facts').innerHTML = `<div>In the Lean, P₈(u) = Σ<sub>v≠0</sub> e<sup>−πu² vᵀE₈v</sup> and P₈reg(u) = P₈(u) − u<sup>−8</sup>. The lemma <span class="mono">theta_E8_inversion</span>
+      (proved in the frozen E8Absorption definitions) is 1 + P₈(1/u) = u⁸(1 + P₈(u)): E8 is its own dual, and ${ref('RH.E8Hodge.e8_unimodular')} makes the torus volume 1.</div>
+    <div>So with u = 1/√τ the return density splits exactly: K(τ) = τ<sup>−4</sup> (the photon) + 1 (the even spread) + τ<sup>−4</sup>P₈reg(1/√τ) (what is left, the lattice's own part).</div>
+    <div>${ref('RH.E8Absorption.hasMellin_P8reg')}: the Mellin transform of P₈reg is Λ₈ on 0 &lt; Re s &lt; 8; ${ref('RH.E8Absorption.mellin_P8reg_eq_zero_iff')}: it vanishes exactly where Λ<sub>E8</sub>(s/2) does,
+      which on Re s = 1 and 7 is at ζ's zeros (the trace above).</div>`; }
+function drawW8(){
+  const wrap = $('w-w8'), Wc = Math.max(280, Math.min(wrap.clientWidth, 560)), Hc = Wc, c = Wc / 2, dpr = window.devicePixelRatio || 1, cv = $('c-w8');
+  if (cv.width !== Math.round(Wc * dpr)){ cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); cv.style.width = Wc + 'px'; cv.style.height = Hc + 'px'; wrap.style.width = Wc + 'px'; wrap.style.margin = '0 auto'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wc, Hc);
+  const cy = Math.cos(W8YAW), sy = Math.sin(W8YAW), cp = Math.cos(W8PITCH), sp = Math.sin(W8PITCH), S = Wc / 2 / 2.05;
+  const wt = n => W8M === 'paths' ? Math.exp(-TAU * n / W8T) : Math.exp(-TAU * n * W8T);
+  const ws = [1, wt(1), wt(2), wt(3)], lb = w => Math.max(0, Math.min(1, (Math.log10(Math.max(w, 1e-300)) + 6) / 6));   // brightness: log weight, 10⁻⁶ → 0, 1 → 1
+  const pts = W8P.map(p => { const x1 = cy * p.x - sy * p.y, y1 = sy * p.x + cy * p.y, z1 = p.z * 0.9; const y2 = cp * y1 - sp * z1, z2 = sp * y1 + cp * z1; return {X: c + S * x1, Y: c - S * z2, d: y2, n: p.n}; });
+  pts.sort((a, b) => b.d - a.d);
+  const blue = hexRGB(css('--c1')), mute = hexRGB(css('--muted')), ink = css('--ink');
+  for (const q of pts){ if (q.n === 0) continue; const b = lb(ws[q.n]), col = mute.map((m0, i) => Math.round(m0 + (blue[i] - m0) * Math.min(1, b * 1.2)));
+    g.fillStyle = `rgba(${col.join(',')},${(0.12 + 0.88 * b).toFixed(3)})`; const r = 0.8 + 2.2 * b * (q.n === 1 ? 1.15 : q.n === 2 ? 0.9 : 0.7);
+    g.beginPath(); g.arc(q.X, q.Y, r, 0, TAU); g.fill(); }
+  const o = pts.find(q => q.n === 0), phs = W8M === 'paths' ? Math.pow(W8T, -4) / Kret(W8T) : 1 / Kret(W8T); g.fillStyle = ink; g.beginPath(); g.arc(o.X, o.Y, 3 + 9 * phs, 0, TAU); g.fill();
+  g.strokeStyle = css('--panel'); g.lineWidth = 1.5; g.stroke();
+  return ws; }
+function renderW8(){
+  $('w8tv').textContent = W8T < 1 ? W8T.toFixed(3) : W8T.toFixed(2);
+  const ws = drawW8(), K = Kret(W8T), ph = Math.pow(W8T, -4), wind = K - ph - 1;
+  $('w8-cap').textContent = `${W8P.length - 1} lattice vectors (shells 1–3) and the origin; ` + (W8M === 'paths' ? `shell n lit by e^(−2πn/τ): ${ws.slice(1).map((w, i) => `shell ${i + 1} ${w.toExponential(1)}`).join(', ')}` : `shell n lit by e^(−2πnτ): ${ws.slice(1).map((w, i) => `shell ${i + 1} ${w.toExponential(1)}`).join(', ')}`);
+  $('w8-stats').innerHTML = [[`τ = ${W8T < 1 ? W8T.toFixed(3) : W8T.toFixed(2)}`, W8T < 0.6 ? 'early: the walker has not felt the lattice' : W8T < 1.6 ? 'the shells are switching on' : 'late: spread over the whole torus', true],
+    [K.toPrecision(5), 'K(τ), the return density'], [ph.toPrecision(5), 'τ⁻⁴, the photon (never winds)'], ['1', 'the even spread over the torus'], [wind.toPrecision(4), 'τ⁻⁴P₈reg(1/√τ): what is left, from −1 early to 0 late']]
+    .map(([v, l, w]) => `<div class="stat${w ? ' wide' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  renderW8Charts(); }
+function hexRGB(v){ return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); }
+function renderW8Charts(){
+  const L = [-1, 1], xs = []; for (let i = 0; i <= 240; i++) xs.push(L[0] + (L[1] - L[0]) * i / 240);
+  // shares
+  const b = $('c-w8share'), W = Math.max(260, b.clientWidth), H = 190, m = {l: 38, r: 24, t: 10, b: 28};
+  const f = frame(W, H, m, L, [0, 1], {xt: [-1, -0.5, 0, 0.5, 1], xfmt: v => 'τ = ' + (+(10 ** v).toPrecision(2)), yt: [0, 0.5, 1]});
+  const layers = xs.map(lx => { const tau = 10 ** lx, ph = Math.pow(tau, -4) / Kret(tau), s1 = shareW(tau, 1), s2 = shareW(tau, 2), s3 = shareW(tau, 3); return [ph, s1, s2, s3, Math.max(0, 1 - ph - s1 - s2 - s3)]; });
+  const cols = ['var(--ink)', 'var(--c1)', 'var(--c1)', 'var(--c1)', 'var(--muted)'], ops = [0.85, 0.85, 0.55, 0.3, 0.25], names = ['photon (v = 0)', 'shell 1', 'shell 2', 'shell 3', 'shells ≥ 4'];
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + f.s, acc = xs.map(() => 0);
+  for (let k = 0; k < 5; k++){ const lo = acc.slice(), hi = acc.map((a, i) => a + layers[i][k]); acc = hi;
+    s += `<path d="${xs.map((x, i) => (i ? 'L' : 'M') + f.sx(x).toFixed(1) + ',' + f.sy(hi[i]).toFixed(1)).join('')}${xs.slice().reverse().map((x, j) => 'L' + f.sx(x).toFixed(1) + ',' + f.sy(lo[xs.length - 1 - j]).toFixed(1)).join('')}Z" style="fill:${cols[k]};fill-opacity:${ops[k]};stroke:var(--panel);stroke-width:1"/>`; }
+  const X = f.sx(Math.log10(W8T)); s += `<line x1="${X}" x2="${X}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3"/>`;
+  b.innerHTML = s + '</svg>';
+  crosshair(b, W, m, L, lx => { const tau = 10 ** lx, ph = Math.pow(tau, -4) / Kret(tau), sh = [1, 2, 3].map(n => shareW(tau, n)); return `τ = ${tau.toPrecision(3)}<br>photon ${(100 * ph).toFixed(1)}%<br>shell 1 ${(100 * sh[0]).toFixed(1)}%, shell 2 ${(100 * sh[1]).toFixed(1)}%, shell 3 ${(100 * sh[2]).toFixed(1)}%<br>farther ${(100 * Math.max(0, 1 - ph - sh[0] - sh[1] - sh[2])).toFixed(1)}%`; });
+  $('w8-legend').innerHTML = names.map((n, k) => `<span><span class="chip" style="background:${cols[k]};opacity:${ops[k]}"></span>${n}</span>`).join('');
+  // K(τ)
+  const b2 = $('c-w8K'), W2 = Math.max(280, b2.clientWidth), H2 = 230, m2 = {l: 44, r: 12, t: 10, b: 30};
+  const f2 = frame(W2, H2, m2, L, [-0.3, 4.3], {xt: [-1, -0.5, 0, 0.5, 1], xfmt: v => +(10 ** v).toPrecision(2), xlab: 'τ', yt: [0, 1, 2, 3, 4]});
+  let t = `<svg viewBox="0 0 ${W2} ${H2}">` + f2.s.replace(/text-anchor="end">([0-4])<\/text>/g, (mm, v) => 'text-anchor="end">' + (10 ** +v).toLocaleString('en-US') + '</text>');
+  const pK = xs.map(x => [x, Math.log10(Kret(10 ** x))]), pP = xs.map(x => [x, -4 * x]).filter(p => p[1] <= 4.3);
+  t += `<path d="${path(pP, f2.sx, f2.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4"/><line x1="${m2.l}" x2="${W2 - m2.r}" y1="${f2.sy(0)}" y2="${f2.sy(0)}" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:2 4"/>`;
+  t += `<path d="${path(pK, f2.sx, f2.sy)}" style="fill:none;stroke:var(--c1);stroke-width:2.4"/>`;
+  t += `<line x1="${f2.sx(0)}" x2="${f2.sx(0)}" y1="${m2.t}" y2="${H2 - m2.b}" style="stroke:var(--line)"/><text x="${f2.sx(0) + 5}" y="${m2.t + 12}" class="lbl muted halo" style="font-size:10.5px">τ = 1: self-dual</text>`;
+  t += `<text x="${f2.sx(-0.92)}" y="${f2.sy(3.68) + 16}" class="lbl halo" style="font-size:11px">τ⁻⁴: photon</text><text x="${f2.sx(0.62)}" y="${f2.sy(0) - 7}" class="lbl muted halo" style="font-size:11px">1: even spread</text><text x="${f2.sx(0.15)}" y="${f2.sy(Math.log10(Kret(10 ** 0.15))) - 9}" class="lbl halo" style="font-size:11px;fill:var(--c1)">K(τ)</text>`;
+  const lt = Math.log10(W8T); t += `<circle cx="${f2.sx(lt)}" cy="${f2.sy(Math.log10(Kret(W8T)))}" r="5" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5"/>`;
+  b2.innerHTML = t + '</svg>';
+  crosshair(b2, W2, m2, L, lx => { const tau = 10 ** lx, K = Kret(tau); return `τ = ${tau.toPrecision(3)}<br>K = ${K.toPrecision(6)}<br>photon τ⁻⁴ = ${Math.pow(tau, -4).toPrecision(4)}<br>left = τ⁻⁴P₈reg(1/√τ) = ${(K - Math.pow(tau, -4) - 1).toPrecision(4)}`; });
+  $('w8-note').innerHTML = `The two lightings are the two sides of the same identity: paths winding by v weigh e<sup>−π|v|²/τ</sup>, modes of the torus decay as e<sup>−πτ|v|²</sup>, and
+    τ<sup>−4</sup>Σe<sup>−π|v|²/τ</sup> = Σe<sup>−πτ|v|²</sup> because E8 is its own dual (the inversion lemma). Switch the lighting at a time τ and you see the picture at time 1/τ: the walk
+    and the spectrum are mirror images, equal at τ = 1. The 3D axes are E8's Coxeter plane (the 30-fold turn, seen from above) and one direction of the plane of exponent 11.`; }
+let W8DIRTY = true;
+function w8Loop(){ if (W8SPIN && !document.hidden){ W8YAW += 0.0035; W8DIRTY = true; } if (W8DIRTY){ drawW8(); W8DIRTY = false; } W8RAF = requestAnimationFrame(w8Loop); }
+$('w8t').addEventListener('input', e => { W8T = 10 ** +e.target.value; renderW8(); });
+$('w8mode').querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { W8M = bt.dataset.m; $('w8mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === bt)); renderW8(); }));
+$('w8spin').addEventListener('click', () => { W8SPIN = !W8SPIN; $('w8spin').textContent = W8SPIN ? 'Pause rotation' : 'Rotate'; });
+$('w8play').addEventListener('click', () => { cancelAnimationFrame(W8PLAY); let lx = -1; const t0 = performance.now();
+  const step = now => { lx = -1 + 2 * Math.min(1, (now - t0) / 9000); W8T = 10 ** lx; $('w8t').value = lx; renderW8(); if (lx < 1) W8PLAY = requestAnimationFrame(step); }; W8PLAY = requestAnimationFrame(step); });
+{ const wrap = $('w-w8'); let drag = null;
+  wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: W8YAW, pitch: W8PITCH}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; W8YAW = drag.yaw + (e.clientX - drag.x) * 0.01; W8PITCH = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); W8DIRTY = true; });
+  wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
+
 // ---------- the dimension fan ----------
 // τ(n) exactly, from q dΔ/dq = E₂Δ: (n − 1)τ(n) = −24 Σ_{m<n} σ₁(m) τ(n − m)
 const NTAU = 320, TAUB = [0n, 1n]; { const s1 = [0n]; for (let m = 1; m <= NTAU; m++){ let v = 0n; for (let k = 1; k <= m; k++) if (m % k === 0) v += BigInt(k); s1.push(v); }
@@ -919,8 +1026,8 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderShells(); renderFan(); renderFanStrip(); renderHodge(); renderWick(); renderWalk(); }
-renderChain(); renderE8Facts(); renderFanFacts(); renderAll();
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderHodge(); renderWick(); renderWalk(); }
+renderChain(); renderE8Facts(); renderW8Facts(); renderFanFacts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
