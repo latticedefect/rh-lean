@@ -303,7 +303,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h1>Brandt tower joins</h1>
   <nav><a href="#arcs-s">The joins</a><a href="#grid-s">Every pair</a><a href="#shared-s">Shared blocks</a><a href="#n-s">The 167·N tower</a></nav>
   <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="kerr.html">Kerr</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 

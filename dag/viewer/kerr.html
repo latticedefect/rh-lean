@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kerr factor</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --zero:#e87ba4; --zero-ink:#b0406b; --arch:#2a78d6; --band:rgba(98,102,110,.10);
+  --div-neg:#e34948; --div-mid:#f0efec; --div-pos:#2a78d6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --zero:#d55181; --zero-ink:#ee8db0; --arch:#3987e5; --band:rgba(154,160,168,.12);
+    --div-neg:#e66767; --div-mid:#383835; --div-pos:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --zero:#d55181; --zero-ink:#ee8db0; --arch:#3987e5; --band:rgba(154,160,168,.12);
+  --div-neg:#e66767; --div-mid:#383835; --div-pos:#3987e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header h1{font-size:16px;margin:0;font-weight:650}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header nav a:hover{background:var(--soft);text-decoration:none}
+.spacer{flex:1}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 44px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 14px;max-width:860px}
+.mono,code{font-family:var(--mono);font-size:12.5px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)}
+.b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-rests{color:var(--open);border-color:var(--open)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)}
+.b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.b-missing{color:var(--muted);border-color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-sp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid2,.grid-sp{grid-template-columns:1fr}}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax line{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1}
+.lbl{fill:var(--ink);font-size:11.5px;font-family:var(--sans)}
+.lbl.muted{fill:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:240px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:0}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.stat.wide{grid-column:1 / -1}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:8px 0 0;align-items:center}
+.sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:3px;margin-right:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin-right:6px;box-shadow:0 0 0 1.5px var(--panel)}
+.chip{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.ramp{display:inline-block;width:110px;height:10px;border-radius:3px;vertical-align:-1px;margin:0 6px}
+.facts div{margin:5px 0;font-size:14px}
+.facts ul{margin:4px 0 0;padding-left:20px} .facts li{margin:4px 0}
+table.data{border-collapse:collapse;font-size:12px;font-family:var(--mono);margin-top:8px}
+table.data th,table.data td{border:1px solid var(--line);padding:2px 6px;text-align:right;white-space:nowrap}
+table.data th{color:var(--muted);font-weight:600}
+details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
+.tw{overflow-x:auto}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Kerr factor</h1>
+  <nav><a href="#spiral-s">Spiral</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <span class="spacer"></span>
+  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="index.html#/live">Statement graph →</a></nav>
+</header>
+<main>
+
+<section id="spiral-s">
+  <h2>The Kerr factor turns backward, then forward</h2>
+  <p class="lede">The repository's Kerr object is Γ(¼ + it/2), the archimedean factor of ζ on the critical line (s/2 = ¼ + it/2
+  at s = ½ + it). Its size is the throat |Γ(¼ + it/2)|² and its phase is the Riemann–Siegel θ(t). Three sealed statements hold it
+  together; the spiral below is the first two drawn.</p>
+  <div class="card facts" id="kfacts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="ts">draw t from 0 to T = <b id="tv"></b></label><input id="ts" type="range" min="8" max="120" step="0.5" value="50"></div>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>√throat · e<sup>iθ(t)</sup>, the factor turned by e<sup>−i(t/2) log π</sup></h4>
+      <div class="cap">log-polar: the angle is θ(t); the distance from the centre is ln|Γ(¼)| − ln|Γ(¼ + it/2)|, how far the factor has shrunk (about πt/4). Rings mark t.</div>
+      <div id="c-spiral"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--div-neg)"></span>backward (retrograde): k &lt; 0, θ falls</span>
+        <span><span class="sw" style="background:var(--arch)"></span>forward (prograde): k &gt; 0, θ rises</span>
+        <span><span class="dot" style="background:var(--zero)"></span>zeros of ζ on the line, at their heights</span>
+        <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>θ a multiple of π, on the dotted axis (right: 0, ±2π, …; left: ±π, ±3π, …)</span></div>
+    </div>
+    <div>
+      <div class="stats" id="sp-stats"></div>
+      <p class="note" id="sp-note"></p>
+    </div>
+  </div>
+</section>
+
+<section id="phase-s">
+  <h2>The phase counts the zeros</h2>
+  <p class="lede">The phase velocity θ′ is half the archimedean kernel k, the same k that weighs ĝ² in the Weil form; it is
+  negative below t ≈ 6.29, which is the backward stretch of the spiral. The phase divided by π, plus one, is the smooth count of
+  the zeros up to height T: N(T) = θ(T)/π + 1 + S(T) with S small. Each half turn of the spiral is one Gram interval, and the
+  zeros fall one to an interval most of the time.</p>
+  <div class="grid2">
+    <div class="chart"><h4>Phase velocity θ′(t) = k(t)/2</h4><div class="cap">k(τ) = Re ψ(¼ + iτ/2) − log π, the archimedean kernel of the Weil form</div><div id="c-vel"></div></div>
+    <div class="chart"><h4>Principal and continuous phase</h4><div class="cap">rsTheta uses the principal arg Γ and jumps by 2π; the counting θ is continuous</div><div id="c-ph"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>θ, continuous (RH.Counting.B.theta)</span><span><span class="sw" style="background:var(--arch)"></span>rsTheta, principal arg</span></div></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><h4>θ(T)/π + 1 against the zeros found on the line</h4><div class="cap" id="cnt-cap"></div><div id="c-cnt"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--zero)"></span>N₀(T), zeros found on the line</span><span><span class="sw" style="background:var(--arch)"></span>θ(T)/π + 1 (dashed)</span><span>| Gram points g<sub>n</sub>, θ(g<sub>n</sub>) = nπ</span></div></div>
+  <p class="note" id="ph-note"></p>
+</section>
+
+<section id="all-s">
+  <h2>All or nothing: the cell {2, 3, 5}</h2>
+  <p class="lede" id="all-lede"></p>
+  <div class="chart">
+    <h4>λ<sub>free</sub> by level and prime set</h4><div class="cap">each row a level x; each column adds the next prime P, S = primes ≤ P; click a row to plot it below</div>
+    <div id="c-heat"></div>
+    <div class="legend"><span><span class="chip" style="background:var(--div-pos)"></span>holds: λ<sub>free</sub> ≥ −10⁻⁹ (the float floor)</span>
+      <span>negative<span class="ramp" id="ramp"></span>from −10⁻⁶ to −1.3 (log scale)</span>
+      <span>ζ the complete set, every prime below x</span><span>▼ adding P lowered λ<sub>free</sub></span></div>
+    <details><summary>Table</summary><div class="tw" id="heat-table"></div></details>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4 id="line-h"></h4><div class="cap">λ<sub>free</sub> as the primes go in one at a time</div><div id="c-line"></div></div>
+    <div class="card facts" id="all-facts"></div>
+  </div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/kerrview.py</span>; statuses from <span class="mono">dag/routes.jsonl</span>; the table from
+<span class="mono" id="recpath"></span><span class="mono">/data/kerr_235.json</span>. Γ by Stirling's series after shifting, ψ by its
+asymptotic series, ζ(½ + it) by Euler–Maclaurin, zeros by sign changes of Hardy's Z(t) and bisection, all float64 in this
+browser: pictures of the definitions, not receipts and not statuses.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"nodes":{"RH.Thesis.Kerr.gammaFactor_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Kerr.rsTheta_hasDerivAt":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.B.theta_eq_rsTheta_add_int":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":true,"d":false,"e":false,"l":true,"ro":[]}},"A":[{"x":2.9899999999922406,"l":1.1153866608229457e-12},{"x":4.4816890703380645,"l":9.996518273996176e-11},{"x":7.38905609893065,"l":-0.00882290793265834},{"x":12.182493960703473,"l":-0.534047325155818},{"x":20.085536923187668,"l":-0.8438364724331324},{"x":33.11545195869231,"l":-1.0994882155263233},{"x":54.598150033144236,"l":-1.3364045492593701}],"B":[{"x":7.38905609893065,"P":5,"l":-0.00882290793265834},{"x":7.38905609893065,"P":7,"l":-3.8403665326667945e-16},{"x":12.182493960703473,"P":5,"l":-0.534047325155818},{"x":12.182493960703473,"P":7,"l":-0.15754077517642562},{"x":12.182493960703473,"P":11,"l":-4.6854052737828766e-15},{"x":20.085536923187668,"P":5,"l":-0.8438364724331324},{"x":20.085536923187668,"P":7,"l":-0.6152358211204771},{"x":20.085536923187668,"P":11,"l":-0.4777873527726385},{"x":20.085536923187668,"P":13,"l":-0.25866016185730434},{"x":20.085536923187668,"P":17,"l":-0.12687269032977058},{"x":20.085536923187668,"P":19,"l":-4.475388081716714e-15},{"x":33.11545195869231,"P":5,"l":-1.0994882155263233},{"x":33.11545195869231,"P":7,"l":-0.8880781100175295},{"x":33.11545195869231,"P":11,"l":-0.7280323749076538},{"x":33.11545195869231,"P":13,"l":-0.8276228101107836},{"x":33.11545195869231,"P":17,"l":-0.709518206504594},{"x":33.11545195869231,"P":19,"l":-0.48044785540902185},{"x":33.11545195869231,"P":23,"l":-0.2719000787188616},{"x":33.11545195869231,"P":29,"l":-0.20445889230789588},{"x":33.11545195869231,"P":31,"l":-1.0383362601460686e-14},{"x":54.598150033144236,"P":5,"l":-1.3364045492593701},{"x":54.598150033144236,"P":7,"l":-1.0330864370048154},{"x":54.598150033144236,"P":11,"l":-1.0509485331389725},{"x":54.598150033144236,"P":13,"l":-0.8875409954326748},{"x":54.598150033144236,"P":17,"l":-1.1480620315146761},{"x":54.598150033144236,"P":19,"l":-0.8779414855977631},{"x":54.598150033144236,"P":23,"l":-0.8450198841619508},{"x":54.598150033144236,"P":29,"l":-0.6782074228050202},{"x":54.598150033144236,"P":31,"l":-0.6810501073426405},{"x":54.598150033144236,"P":37,"l":-0.5992158778695915},{"x":54.598150033144236,"P":41,"l":-0.47959024124745714},{"x":54.598150033144236,"P":43,"l":-0.318029294249124},{"x":54.598150033144236,"P":47,"l":-0.02361894291140387},{"x":54.598150033144236,"P":53,"l":-2.2297341011193548e-14}],"verdict":"NEG","rec":"compute/receipts/2026-10-31_kerr_235"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short = n => n.split('.').slice(-1)[0];
+const NODE = n => D.nodes[n] || null;
+const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
+  let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
+  if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
+  if (x.l) s += '<span class="badge b-live">live</span>';
+  if (x.e) s += '<span class="badge b-equiv">⟺ RH</span>'; else if (x.d) s += '<span class="badge b-door">door</span>'; return s; }
+const ref = n => `<a class="mono" style="font-size:11.5px" href="${vlink(n)}">${esc(short(n))}</a> ${badges(n)}`;
+const tip = $('tip');
+function showTip(html, ev){ tip.innerHTML = html; tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; }
+function hideTip(){ tip.style.display = 'none'; }
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) showTip(el.getAttribute('data-tip'), ev); else hideTip(); });
+
+// ---------- Γ, ψ, θ ----------
+const LNPI = Math.log(Math.PI), TAU = 2 * Math.PI;
+function lgam(x, y){ // log Γ(x + iy) for x > 0: shift to x ≥ 10, then Stirling; the branch is continuous in y with value real at y = 0
+  let sr = 0, si = 0; while (x < 10){ sr += 0.5 * Math.log(x * x + y * y); si += Math.atan2(y, x); x += 1; }
+  const lr = 0.5 * Math.log(x * x + y * y), li = Math.atan2(y, x);
+  let re = (x - 0.5) * lr - y * li - x + 0.5 * Math.log(TAU), im = (x - 0.5) * li + y * lr - y;
+  const d = x * x + y * y, ir = x / d, ii = -y / d, z2r = ir * ir - ii * ii, z2i = 2 * ir * ii;
+  let pr = ir, pi = ii; for (const c of [1/12, -1/360, 1/1260, -1/1680, 1/1188, -691/360360, 1/156]){ re += c * pr; im += c * pi; const nr = pr * z2r - pi * z2i; pi = pr * z2i + pi * z2r; pr = nr; }
+  return [re - sr, im - si]; }
+const L0 = lgam(0.25, 0)[0];
+const thetaC = t => lgam(0.25, t / 2)[1] - t / 2 * LNPI;                 // the continuous phase (RH.Counting.B.theta)
+const argP = a => a - TAU * Math.ceil((a - Math.PI) / TAU);              // principal value in (−π, π], as Complex.arg
+const rsTheta = t => argP(lgam(0.25, t / 2)[1]) - t / 2 * LNPI;          // RH.Thesis.Kerr.rsTheta
+const lnThroat = t => 2 * lgam(0.25, t / 2)[0];
+const rad = t => L0 - lgam(0.25, t / 2)[0];
+function digammaRe(x, y){ let acc = 0; while (x < 12){ acc -= x / (x * x + y * y); x += 1; }
+  const r2 = x * x + y * y, ix = x / r2, iy = -y / r2; let re = 0.5 * Math.log(r2) - 0.5 * ix;
+  const w2r = ix * ix - iy * iy, w2i = 2 * ix * iy, C = [1/12, -1/120, 1/252, -1/240, 1/132, -691/32760, 1/12];
+  let pr = w2r, pi = w2i; for (const c of C){ re -= c * pr; const nr = pr * w2r - pi * w2i; pi = pr * w2i + pi * w2r; pr = nr; } return re + acc; }
+const kArch = t => digammaRe(0.25, t / 2) - LNPI;
+
+// ---------- ζ on the line, Hardy's Z, the zeros ----------
+const BERN = [1/6, -1/30, 1/42, -1/30, 5/66, -691/2730, 7/6, -3617/510, 43867/798, -174611/330, 854513/138, -236364091/2730];
+const FACT = [1]; for (let i = 1; i <= 30; i++) FACT[i] = FACT[i - 1] * i;
+const BF = BERN.map((b, k) => b / FACT[2 * k + 2]);
+function zetaHalf(t){ // ζ(½ + it), Euler–Maclaurin with N ≈ t/π + 12 and twelve Bernoulli terms
+  const sr = 0.5, si = t, N = Math.floor(t / Math.PI) + 12; let re = 0, im = 0;
+  for (let n = 1; n < N; n++){ const l = Math.log(n), m = 1 / Math.sqrt(n); re += m * Math.cos(t * l); im -= m * Math.sin(t * l); }
+  const lN = Math.log(N), mN = 1 / Math.sqrt(N), Nsr = mN * Math.cos(t * lN), Nsi = -mN * Math.sin(t * lN);
+  const ar = N * Nsr, ai = N * Nsi, dr = -0.5, di = t, dd = dr * dr + di * di;
+  re += (ar * dr + ai * di) / dd; im += (ai * dr - ar * di) / dd; re += Nsr / 2; im += Nsi / 2;
+  let pr = sr, pi = si, Tr = Nsr / N, Ti = Nsi / N;
+  for (let k = 0; k < 12; k++){ re += BF[k] * (pr * Tr - pi * Ti); im += BF[k] * (pr * Ti + pi * Tr);
+    for (const j of [2 * k + 1, 2 * k + 2]){ const qr = sr + j, nr = pr * qr - pi * si, ni = pr * si + pi * qr; pr = nr; pi = ni; }
+    Tr /= N * N; Ti /= N * N; }
+  return [re, im]; }
+const Zh = t => { const [r, i] = zetaHalf(t), th = thetaC(t); return Math.cos(th) * r - Math.sin(th) * i; };
+const TMAX = 122, ZEROS = [];
+(function findZeros(){ let t = 1, prev = Zh(t);
+  while (t < TMAX){ const st = Math.min(0.05, 0.08 * TAU / Math.log(Math.max(t, 7) / TAU)), t2 = Math.min(TMAX, t + st), z2 = Zh(t2);
+    if (prev * z2 < 0){ let a = t, b = t2, fa = prev; for (let i = 0; i < 48; i++){ const m = (a + b) / 2, fm = Zh(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } ZEROS.push((a + b) / 2); }
+    t = t2; prev = z2; } })();
+// samples on a fine grid, the turning point k = 0, the crossings θ = nπ, the jumps of the principal arg
+const DT = 0.01, NS = Math.round(TMAX / DT), ST = new Float64Array(NS + 1), STH = new Float64Array(NS + 1), SR = new Float64Array(NS + 1), SK = new Float64Array(NS + 1), SRS = new Float64Array(NS + 1);
+for (let i = 0; i <= NS; i++){ const t = i * DT, [lr, li] = lgam(0.25, t / 2); ST[i] = t; STH[i] = li - t / 2 * LNPI; SR[i] = L0 - lr; SK[i] = kArch(t); SRS[i] = argP(li) - t / 2 * LNPI; }
+const TSTAR = (() => { let a = 4, b = 9; for (let i = 0; i < 60; i++){ const m = (a + b) / 2; if (kArch(m) < 0) a = m; else b = m; } return (a + b) / 2; })();
+const THMIN = thetaC(TSTAR);
+const GRAM = [], JUMPS = [];
+for (let i = 1; i < NS; i++){ const f1 = Math.floor(STH[i] / Math.PI), f2 = Math.floor(STH[i + 1] / Math.PI);
+  if (f1 !== f2){ const n = Math.max(f1, f2); let a = ST[i], b = ST[i + 1]; const g = t => thetaC(t) - n * Math.PI, ga = g(a);
+    for (let k = 0; k < 50; k++){ const m = (a + b) / 2; if (g(m) * ga > 0) a = m; else b = m; } GRAM.push({t: (a + b) / 2, n, back: (a + b) / 2 < TSTAR}); }
+  if (Math.abs(SRS[i + 1] - SRS[i]) > Math.PI) JUMPS.push(ST[i + 1]); }
+const N0 = t => { let n = 0; for (const g of ZEROS) if (g < t) n++; else break; return n; };
+const idx = t => Math.min(NS, Math.max(0, Math.round(t / DT)));
+const fmtE = (v, d) => { const e = Math.floor(Math.log10(Math.abs(v))); return (v / 10 ** e).toFixed(d) + 'e' + e; };
+const sup = s => String(s).replace(/-/g, '−');
+
+// ---------- chart kit ----------
+function niceTicks(lo, hi, n){ const span = hi - lo || 1, s0 = span / n, p = Math.pow(10, Math.floor(Math.log10(s0))), e = s0 / p;
+  const st = (e >= 5 ? 10 : e >= 2 ? 5 : e >= 1 ? 2 : 1) * p, out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-12; v += st) out.push(+v.toPrecision(12)); return out; }
+const fmtT = v => Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-2 && v !== 0) ? v.toExponential(0) : +v.toPrecision(3) + '';
+function frame(W, H, m, x, y, opt){ opt = opt || {};
+  const sx = v => m.l + (v - x[0]) / (x[1] - x[0]) * (W - m.l - m.r), sy = v => m.t + (1 - (v - y[0]) / (y[1] - y[0])) * (H - m.t - m.b);
+  let s = '<g class="ax">';
+  for (const v of (opt.yt || niceTicks(y[0], y[1], opt.ny || 4))){ const Y = sy(v); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y}" y2="${Y}"/><text x="${m.l - 6}" y="${Y + 3.5}" text-anchor="end">${opt.yfmt ? opt.yfmt(v) : sup(fmtT(v))}</text>`; }
+  for (const v of (opt.xt || niceTicks(x[0], x[1], Math.max(3, Math.floor(W / 80))))){ const X = sx(v); s += `<text x="${X}" y="${H - m.b + 16}" text-anchor="middle">${opt.xfmt ? opt.xfmt(v) : fmtT(v)}</text>`; }
+  s += '</g>'; if (y[0] < 0 && y[1] > 0) s += `<line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${sy(0)}" y2="${sy(0)}"/>`;
+  if (opt.xlab) s += `<text x="${W - m.r}" y="${H - 2}" text-anchor="end" class="lbl muted" style="font-size:10.5px">${opt.xlab}</text>`;
+  return {sx, sy, s}; }
+const path = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+function crosshair(box, W, m, x, read){ const svg = box.querySelector('svg'); const xh = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  xh.setAttribute('y1', m.t); xh.setAttribute('y2', svg.viewBox.baseVal.height - m.b); xh.setAttribute('style', 'stroke:var(--muted);display:none'); svg.appendChild(xh);
+  svg.addEventListener('pointermove', ev => { if (ev.target.closest('[data-tip]')) return; const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    if (px < m.l || px > W - m.r){ xh.style.display = 'none'; return; } const xv = x[0] + (px - m.l) / (W - m.l - m.r) * (x[1] - x[0]);
+    xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.style.display = ''; showTip(read(xv), ev); ev.stopPropagation(); });
+  svg.addEventListener('pointerleave', () => { xh.style.display = 'none'; hideTip(); }); }
+function hex(v){ v = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); }
+const mix = (a, b, u) => 'rgb(' + a.map((c, i) => Math.round(c + (b[i] - c) * u)).join(',') + ')';
+
+// ---------- section 1: the spiral ----------
+let TT = 50, HOV = null;
+function renderFacts(){
+  $('kfacts').innerHTML = `<div>${ref('RH.Thesis.Kerr.gammaFactor_polar')}: Γ(¼ + it/2) = √throat(t) · e<sup>i(θ(t) + (t/2) log π)</sup>. Turning by
+      e<sup>−i(t/2) log π</sup> leaves √throat · e<sup>iθ(t)</sup>: a point whose angle is the phase θ and whose size is the throat.</div>
+    <div>${ref('RH.Thesis.Kerr.rsTheta_hasDerivAt')}: θ′(t) = k(t)/2 wherever Γ(¼ + it/2) is off the negative real axis, where k is the Weil form's
+      archimedean kernel. So the spiral turns at half the speed of k, and backward where k is negative.</div>
+    <div>${ref('RH.Counting.B.theta_eq_rsTheta_add_int')}: the continuous phase used to count zeros equals this θ up to a whole number of turns,
+      θ<sub>count</sub>(t) = rsTheta(t) + 2πk.</div>`; }
+function stats(t){ const i = idx(t), th = STH[i], k = SK[i], lt = lnThroat(t), n0 = N0(t);
+  $('sp-stats').innerHTML = [[`t = ${t.toFixed(2)}`, HOV === null ? 'the end of the drawn spiral (hover the curve to move)' : 'the point under the pointer', true],
+    [th.toFixed(4), `θ(t), the phase (${(th / Math.PI).toFixed(3)}π)`], [(k / 2).toFixed(4), `θ′(t) = k(t)/2: ${k < 0 ? 'turning backward' : 'turning forward'}`],
+    [fmtE(Math.exp(lt), 3), 'throat |Γ(¼ + it/2)|²'], [`${(rad(t)).toFixed(3)}`, 'ln|Γ(¼)| − ln|Γ(¼ + it/2)|, the radius drawn'],
+    [`${n0}`, `zeros found on the line with γ < t`], [(th / Math.PI + 1).toFixed(3), 'θ(t)/π + 1, the smooth count']]
+    .map(([v, l, w]) => `<div class="stat${w ? ' wide' : ''}"><b>${v}</b><span>${l}</span></div>`).join(''); }
+function renderSpiral(){
+  $('tv').textContent = TT.toFixed(1);
+  const box = $('c-spiral'), W = Math.max(300, Math.min(box.clientWidth, 620)), H = W, cx = W / 2, cy = H / 2, pad = 30, rmax = rad(TT), sc = (W / 2 - pad) / rmax;
+  const XY = (r, th) => [cx + sc * r * Math.cos(th), cy - sc * r * Math.sin(th)];
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto">`;
+  for (const tv of niceTicks(0, TT, 4)){ if (tv <= 0 || tv > TT) continue; const rr = sc * rad(tv);
+    s += `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" style="fill:none;stroke:var(--grid)"/><text x="${cx + 4}" y="${(cy - rr - 3).toFixed(1)}" class="lbl muted" style="font-size:10.5px">t = ${tv}</text>`; }
+  s += `<line x1="${pad - 18}" x2="${W - pad + 18}" y1="${cy}" y2="${cy}" style="stroke:var(--muted);stroke-dasharray:2 4;opacity:.7"/>`;
+  const n = idx(TT), ks = idx(TSTAR), seg = (a, b) => { const out = []; for (let i = a; i <= b; i++){ const [X, Y] = XY(SR[i], STH[i]); out.push((i > a ? 'L' : 'M') + X.toFixed(1) + ',' + Y.toFixed(1)); } return out.join(''); };
+  s += `<path d="${seg(0, Math.min(ks, n))}" style="fill:none;stroke:var(--div-neg);stroke-width:2;stroke-linecap:round"/>`;
+  if (n > ks) s += `<path d="${seg(ks, n)}" style="fill:none;stroke:var(--arch);stroke-width:1.6;stroke-linejoin:round"/>`;
+  const [Xs, Ys] = XY(rad(TSTAR), THMIN);
+  s += `<g data-tip="${esc(`t ≈ ${TSTAR.toFixed(4)}: k = 0, so θ′ = 0<br>θ turns from falling to rising at its minimum θ = ${THMIN.toFixed(4)}`)}"><circle cx="${Xs}" cy="${Ys}" r="10" fill="transparent"/>
+    <rect x="${Xs - 4.5}" y="${Ys - 4.5}" width="9" height="9" transform="rotate(45 ${Xs} ${Ys})" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5"/></g>`;
+  for (const g of GRAM){ if (g.t > TT) break; const [X, Y] = XY(rad(g.t), g.n * Math.PI);
+    const lab = g.back ? `θ = ${sup(g.n)}π at t = ${g.t.toFixed(4)}, on the backward stretch` : `Gram point g<sub>${sup(g.n)}</sub> = ${g.t.toFixed(4)}: θ = ${sup(g.n)}π`;
+    s += `<g data-tip="${esc(lab)}"><circle cx="${X}" cy="${Y}" r="8" fill="transparent"/><circle cx="${X}" cy="${Y}" r="3.2" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.5"/></g>`; }
+  ZEROS.forEach((z, k) => { if (z > TT) return; const th = thetaC(z), [X, Y] = XY(rad(z), th);
+    s += `<g data-tip="${esc(`zero ${k + 1}: ρ = ½ + ${z.toFixed(6)}i<br>θ(γ) = ${(th / Math.PI).toFixed(3)}π, so θ/π + 1 = ${(th / Math.PI + 1).toFixed(3)}`)}"><circle cx="${X}" cy="${Y}" r="9" fill="transparent"/>
+      <circle cx="${X}" cy="${Y}" r="4.5" style="fill:var(--zero);stroke:var(--panel);stroke-width:1.5"/></g>`; });
+  s += `<circle cx="${cx}" cy="${cy}" r="2.5" style="fill:var(--ink)"/><text x="${cx + 6}" y="${cy + 14}" class="lbl muted" style="font-size:10.5px">t = 0</text>`;
+  s += `<circle id="sp-mark" r="6" style="fill:none;stroke:var(--ink);stroke-width:2;display:none"/></svg>`;
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), mk = $('sp-mark');
+  svg.addEventListener('pointermove', ev => { if (ev.target.closest('[data-tip]')) return; const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+    let best = -1, bd = 1e9; for (let i = 0; i <= n; i += 2){ const [X, Y] = XY(SR[i], STH[i]), d = (X - px) ** 2 + (Y - py) ** 2; if (d < bd){ bd = d; best = i; } }
+    if (bd > 400){ mk.style.display = 'none'; hideTip(); return; }
+    const t = ST[best], [X, Y] = XY(SR[best], STH[best]); mk.setAttribute('cx', X); mk.setAttribute('cy', Y); mk.style.display = ''; HOV = t; stats(t);
+    showTip(`t = ${t.toFixed(2)}<br>θ = ${STH[best].toFixed(4)} (${(STH[best] / Math.PI).toFixed(3)}π)<br>θ′ = k/2 = ${(SK[best] / 2).toFixed(4)}`, ev); ev.stopPropagation(); });
+  svg.addEventListener('pointerleave', () => { mk.style.display = 'none'; HOV = null; stats(TT); hideTip(); });
+  stats(TT);
+  const nz = ZEROS.filter(z => z <= TT).length, ng = GRAM.filter(g => g.t <= TT && !g.back).length;
+  $('sp-note').innerHTML = `From t = 0 to ${TSTAR.toFixed(2)} the spiral turns backward through ${(-THMIN / Math.PI * 180).toFixed(0)}° (θ falls to ${THMIN.toFixed(3)}), because
+    k(0) = ${SK[0].toFixed(4)} &lt; 0 and θ′ = k/2. After that k &gt; 0 and it turns forward faster and faster, about ½ log(t/2π) radians per unit of t.
+    Up to T = ${TT.toFixed(1)}: ${nz} zeros found on the line, ${ng} Gram points on the forward branch, and θ(T)/π + 1 = ${(thetaC(TT) / Math.PI + 1).toFixed(2)}.`; }
+
+// ---------- section 2: phase and zeros ----------
+function renderPhase(){
+  const n = idx(TT), ks = idx(TSTAR), m = {l: 44, r: 12, t: 12, b: 30};
+  // velocity
+  const b1 = $('c-vel'), W1 = Math.max(280, b1.clientWidth), H1 = 230;
+  let lo = 0, hi = 0; for (let i = 0; i <= n; i += 5){ lo = Math.min(lo, SK[i] / 2); hi = Math.max(hi, SK[i] / 2); }
+  const f = frame(W1, H1, m, [0, TT], [lo * 1.12, hi * 1.15 + 0.1], {xlab: 't'});
+  const pts = (a, b, arr, sc) => { const o = []; for (let i = a; i <= b; i += 2) o.push([ST[i], arr[i] * sc]); return o; };
+  let s = `<svg viewBox="0 0 ${W1} ${H1}">` + f.s;
+  s += `<rect x="${f.sx(0)}" y="${m.t}" width="${f.sx(TSTAR) - f.sx(0)}" height="${H1 - m.t - m.b}" style="fill:var(--band)"/>`;
+  s += `<path d="${path(pts(0, ks, SK, 0.5), f.sx, f.sy)}" style="fill:none;stroke:var(--div-neg);stroke-width:2"/><path d="${path(pts(ks, n, SK, 0.5), f.sx, f.sy)}" style="fill:none;stroke:var(--arch);stroke-width:2"/>`;
+  s += `<g data-tip="${esc(`k(${TSTAR.toFixed(4)}) = 0: the turning point`)}"><circle cx="${f.sx(TSTAR)}" cy="${f.sy(0)}" r="8" fill="transparent"/><circle cx="${f.sx(TSTAR)}" cy="${f.sy(0)}" r="4" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5"/></g>`;
+  s += `<text x="${f.sx(TSTAR) + 8}" y="${f.sy(0) + 16}" class="lbl">k = 0 at t ≈ ${TSTAR.toFixed(2)}</text>`;
+  s += `<text x="${f.sx(0) + 6}" y="${f.sy(SK[0] / 2) + 14}" class="lbl muted">k(0)/2 = ${(SK[0] / 2).toFixed(3)}</text>`;
+  b1.innerHTML = s + '</svg>';
+  crosshair(b1, W1, m, [0, TT], t => { const k = kArch(t); return `t = ${t.toFixed(2)}<br>k(t) = ${k.toFixed(4)}<br>θ′ = k/2 = ${(k / 2).toFixed(4)}: ${k < 0 ? 'backward' : 'forward'}`; });
+  // principal and continuous
+  const b2 = $('c-ph'); let l2 = 0, h2 = 0; for (let i = 0; i <= n; i += 5){ l2 = Math.min(l2, STH[i], SRS[i]); h2 = Math.max(h2, STH[i], SRS[i]); }
+  const g2 = frame(W1, H1, m, [0, TT], [l2 - 1, h2 + 1], {xlab: 't'});
+  let t2 = `<svg viewBox="0 0 ${W1} ${H1}">` + g2.s, d = '', pen = false;
+  for (let i = 0; i <= n; i++){ const X = g2.sx(ST[i]).toFixed(1), Y = g2.sy(SRS[i]).toFixed(1); d += (pen && Math.abs(SRS[i] - SRS[i - 1]) < Math.PI ? 'L' : 'M') + X + ',' + Y; pen = true; }
+  t2 += `<path d="${d}" style="fill:none;stroke:var(--arch);stroke-width:1.5"/>`;
+  t2 += `<path d="${path(pts(0, n, STH, 1), g2.sx, g2.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+  for (const j of JUMPS){ if (j > TT) break; const X = g2.sx(j);
+    t2 += `<g data-tip="${esc(`t = ${j.toFixed(3)}: Γ(¼ + it/2) on the negative real axis, outside the slit plane; the principal arg jumps by 2π and rsTheta_hasDerivAt does not apply`)}"><rect x="${X - 4}" y="${H1 - m.b - 12}" width="8" height="12" fill="transparent"/><line x1="${X}" x2="${X}" y1="${H1 - m.b - 7}" y2="${H1 - m.b}" style="stroke:var(--arch);stroke-width:1.5"/></g>`; }
+  b2.innerHTML = t2 + '</svg>';
+  crosshair(b2, W1, m, [0, TT], t => { const a = thetaC(t), b = rsTheta(t); return `t = ${t.toFixed(2)}<br>θ = ${a.toFixed(4)}<br>rsTheta = ${b.toFixed(4)}<br>difference = ${Math.round((a - b) / TAU)} · 2π`; });
+  // the count
+  const b3 = $('c-cnt'), W3 = Math.max(280, b3.clientWidth), H3 = 220, m3 = {l: 40, r: 12, t: 10, b: 30};
+  const nz = N0(TT), f3 = frame(W3, H3, m3, [0, TT], [Math.min(-0.5, THMIN / Math.PI + 0.8), Math.max(nz, thetaC(TT) / Math.PI + 1) * 1.08 + 0.5], {xlab: 'T'});
+  const st = [[0, 0]]; ZEROS.forEach((g, k) => { if (g > TT) return; st.push([g, k]); st.push([g, k + 1]); }); st.push([TT, nz]);
+  let t3 = `<svg viewBox="0 0 ${W3} ${H3}">` + f3.s;
+  for (const g of GRAM){ if (g.t > TT) break; if (g.back) continue; const X = f3.sx(g.t);
+    t3 += `<g data-tip="${esc(`Gram point g<sub>${sup(g.n)}</sub> = ${g.t.toFixed(4)}: θ/π + 1 = ${g.n + 1}`)}"><rect x="${X - 4}" y="${H3 - m3.b - 12}" width="8" height="12" fill="transparent"/><line x1="${X}" x2="${X}" y1="${H3 - m3.b - 8}" y2="${H3 - m3.b}" style="stroke:var(--ink);stroke-width:1.5"/></g>`; }
+  t3 += `<path d="${path(pts(0, n, STH, 1 / Math.PI).map(p => [p[0], p[1] + 1]), f3.sx, f3.sy)}" style="fill:none;stroke:var(--arch);stroke-width:2;stroke-dasharray:5 4"/>`;
+  t3 += `<path d="${path(st, f3.sx, f3.sy)}" style="fill:none;stroke:var(--zero);stroke-width:2"/>`;
+  b3.innerHTML = t3 + '</svg>';
+  crosshair(b3, W3, m3, [0, TT], T => { const gs = GRAM.filter(g => !g.back && g.t <= T); const last = gs.length ? gs[gs.length - 1] : null;
+    return `T = ${T.toFixed(2)}<br>N₀(T) = ${N0(T)}<br>θ(T)/π + 1 = ${(thetaC(T) / Math.PI + 1).toFixed(3)}` + (last ? `<br>last Gram point g<sub>${sup(last.n)}</sub> = ${last.t.toFixed(3)}` : ''); });
+  // Gram intervals with exactly one zero
+  const G = GRAM.filter(g => !g.back && g.t <= TT); let one = 0; for (let i = 0; i + 1 < G.length; i++){ const c = ZEROS.filter(z => z >= G[i].t && z < G[i + 1].t).length; if (c === 1) one++; }
+  $('cnt-cap').textContent = `T from 0 to ${TT.toFixed(1)}; ${Math.max(0, G.length - 1)} whole Gram intervals [gₙ, gₙ₊₁), ${one} of them with exactly one zero`;
+  $('ph-note').innerHTML = `The ticks on the right-hand chart are the points where Γ(¼ + it/2) lies on the negative real axis: the principal arg jumps there, and
+    that is the only place the hypothesis of ${ref('RH.Thesis.Kerr.rsTheta_hasDerivAt')} fails. Between two ticks rsTheta and the counting θ differ by the same
+    whole number of turns, as ${ref('RH.Counting.B.theta_eq_rsTheta_add_int')} says. The count chart uses the exact phase from Γ, so it starts at t = 0: θ/π + 1 begins at 1
+    and dips to ${(THMIN / Math.PI + 1).toFixed(3)} on the backward stretch before the first zero at ${ZEROS[0].toFixed(4)}.`; }
+
+// ---------- section 3: all or nothing ----------
+const PR = [...new Set(D.B.map(r => r.P))].sort((a, b) => a - b);
+const isPrime = n => { if (n < 2) return false; for (let q = 2; q * q <= n; q++) if (n % q === 0) return false; return true; };
+const primesBelow = x => { const o = []; for (let p = 2; p < x; p++) if (isPrime(p)) o.push(p); return o; };
+const ROWS = D.A.map(a => { const cells = D.B.filter(r => Math.abs(r.x - a.x) < 1e-9).sort((p, q) => p.P - q.P).map(r => ({P: r.P, l: r.l}));
+  const cellOnly = !cells.length; if (cellOnly) cells.push({P: 5, l: a.l});
+  cells.forEach((c, i) => { c.complete = i === cells.length - 1; c.prev = i ? cells[i - 1] : null; c.worse = !!c.prev && c.l < c.prev.l; c.holds = c.l >= -1e-9; });
+  return {x: a.x, cells, cellOnly, below: primesBelow(a.x)}; });
+let SEL = ROWS.length - 1;
+const fmtL = v => Math.abs(v) < 1e-3 ? sup(fmtE(v, 1)) : sup(v.toFixed(3));
+function cellTip(r, c){ const S = r.cellOnly ? '{2, 3, 5}' : `primes ≤ ${c.P}`, miss = r.below.filter(p => p > c.P);
+  let h = `x = ${r.x.toFixed(2)}, S = ${S}<br>λ<sub>free</sub> = ${fmtL(c.l)}`;
+  h += r.cellOnly ? '<br>every prime below x is in {2, 3, 5}: this is ζ\'s own comb' : c.complete ? '<br>the complete set: ζ\'s own comb' : `<br>missing: ${miss.join(', ')}`;
+  if (c.prev) h += `<br>adding ${c.P}: ${fmtL(c.prev.l)} → ${fmtL(c.l)}${c.worse ? ', lower' : ''}`;
+  return h; }
+function renderHeat(){
+  const box = $('c-heat'), W = Math.max(320, box.clientWidth), lw = 84, top = 26, ch = 30, gap = 2, cw = (W - lw - 4) / PR.length, H = top + ROWS.length * (ch + gap) + 4;
+  const neg = hex('--div-neg'), mid = hex('--div-mid'), pos = hex('--div-pos'), lmax = Math.log10(1.4);
+  const fill = c => c.holds ? mix(mid, pos, 0.85) : mix(mid, neg, Math.max(0.16, Math.min(1, (Math.log10(-c.l) + 6) / (lmax + 6))));
+  $('ramp').style.background = `linear-gradient(90deg, ${mix(mid, neg, 0.16)}, ${mix(mid, neg, 1)})`;
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  PR.forEach((p, j) => s += `<text x="${(lw + (j + 0.5) * cw).toFixed(1)}" y="${top - 9}" text-anchor="middle" class="lbl muted" style="font-size:11px">${j ? '+' : 'P = '}${p}</text>`);
+  ROWS.forEach((r, i) => { const y = top + i * (ch + gap), sel = i === SEL;
+    s += `<g style="cursor:pointer" data-row="${i}"><rect x="0" y="${y}" width="${lw - 4}" height="${ch}" rx="6" style="fill:${sel ? 'var(--soft)' : 'transparent'}"/>
+      <text x="8" y="${y + ch / 2 + 4}" class="lbl" style="font-weight:${sel ? 700 : 500}">x = ${r.x.toFixed(2)}</text></g>`;
+    PR.forEach((p, j) => { const c = r.cells.find(c => c.P === p), X = lw + j * cw;
+      if (!c){ if (p < r.x) return; s += `<rect x="${X + 1}" y="${y + 1}" width="${cw - gap - 2}" height="${ch - 2}" rx="4" style="fill:none;stroke:var(--line);stroke-dasharray:2 3"/>`; return; }
+      s += `<g data-row="${i}" data-tip="${esc(cellTip(r, c))}" style="cursor:pointer"><rect x="${X}" y="${y}" width="${cw - gap}" height="${ch}" rx="4" style="fill:${fill(c)}"/>`;
+      if (c.complete || c.worse){ const gx = X + (cw - gap) / 2, gy = y + ch / 2; s += `<circle cx="${gx}" cy="${gy}" r="8.5" style="fill:var(--panel)"/><text x="${gx}" y="${gy + (c.complete ? 4.5 : 3.5)}" text-anchor="middle" class="lbl" style="font-size:${c.complete ? 12.5 : 10}px;font-weight:650">${c.complete ? 'ζ' : '▼'}</text>`; }
+      s += '</g>'; }); });
+  box.innerHTML = s + '</svg>';
+  box.querySelectorAll('[data-row]').forEach(el => el.addEventListener('click', () => { SEL = +el.getAttribute('data-row'); renderHeat(); renderLine(); }));
+  // the table view
+  let t = '<table class="data"><tr><th>x</th>' + PR.map(p => `<th>P = ${p}</th>`).join('') + '</tr>';
+  for (const r of ROWS) t += `<tr><th>${r.x.toFixed(2)}</th>` + PR.map(p => { const c = r.cells.find(c => c.P === p); return `<td${c && c.complete ? ' style="font-weight:700"' : ''}>${c ? fmtL(c.l) : ''}</td>`; }).join('') + '</tr>';
+  $('heat-table').innerHTML = t + '</table><p class="note">P = 5 on the rows x = 2.99 and 4.48 is the cell {2, 3, 5}, which there already contains every prime below x. Bold: the complete set.</p>'; }
+function renderLine(){
+  const r = ROWS[SEL], box = $('c-line'), W = Math.max(280, box.clientWidth), H = 240, m = {l: 48, r: 14, t: 18, b: 32}, n = r.cells.length;
+  $('line-h').innerHTML = `x = ${r.x.toFixed(2)}: ${r.cellOnly ? 'the cell is already complete' : `from {2, 3, 5} to every prime below x`}`;
+  const lo = Math.min(-0.05, ...r.cells.map(c => c.l)) * 1.15, f = frame(W, H, m, [-0.5, Math.max(0.5, n - 0.5)], [lo, Math.max(0.12, -lo * 0.12)], {xt: r.cells.map((c, i) => i), xfmt: i => (i ? '+' : '') + r.cells[i].P, xlab: 'prime added'});
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + f.s;
+  s += `<path d="${path(r.cells.map((c, i) => [i, c.l]), f.sx, f.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+  r.cells.forEach((c, i) => { const X = f.sx(i), Y = f.sy(c.l);
+    s += `<g data-tip="${esc(cellTip(r, c))}"><circle cx="${X}" cy="${Y}" r="10" fill="transparent"/><circle cx="${X}" cy="${Y}" r="4.5" style="fill:${c.holds ? 'var(--div-pos)' : 'var(--div-neg)'};stroke:var(--panel);stroke-width:2"/></g>`;
+    if (c.worse) s += `<text x="${X}" y="${Y + 18}" text-anchor="middle" class="lbl" style="font-size:10.5px">▼ +${c.P}</text>`;
+    if (c.complete) s += `<text x="${X - 6}" y="${Y - 10}" text-anchor="end" class="lbl" style="font-size:11px">ζ: ${fmtL(c.l)}</text>`; });
+  const pen = r.cells.length > 1 ? r.cells[r.cells.length - 2] : null;
+  if (pen && !pen.holds){ const i = r.cells.length - 2; s += `<text x="${f.sx(i) - 8}" y="${f.sy(pen.l) + 20}" text-anchor="end" class="lbl" style="font-size:11px">one prime short: ${fmtL(pen.l)}</text>`; }
+  box.innerHTML = s + '</svg>'; }
+function renderAllText(){
+  $('recpath').textContent = D.rec;
+  $('all-lede').innerHTML = `The receipt <span class="mono">kerr_235</span> (2026-10-31) asked whether a Kerr cell made of the places ∞, 2, 3, 5 is photon-free positive at every
+    level, with the other primes then added one at a time. For a set S of primes the prime comb keeps Λ(n) only at powers of primes in S, and λ<sub>free</sub> is the least
+    eigenvalue of the photon-free form at level x (receipt photon_norm's harness). Verdict: <span class="mono">${esc(D.verdict || '—')}</span>.`;
+  const worse = []; ROWS.forEach(r => r.cells.forEach(c => { if (c.worse) worse.push(`+${c.P} at x = ${r.x.toFixed(2)} (${fmtL(c.prev.l)} → ${fmtL(c.l)})`); }));
+  const last = ROWS[ROWS.length - 1], pen = last.cells[last.cells.length - 2];
+  $('all-facts').innerHTML = `<div><b>What the table says</b></div><ul>
+    <li><b>All or nothing.</b> At each level positivity holds for the complete set of primes below x and for no smaller initial set. One prime short still costs a definite
+      amount: at x = ${last.x.toFixed(2)}, S = primes ≤ ${pen.P} (only ${last.below.filter(p => p > pen.P).join(', ')} missing) gives ${fmtL(pen.l)}.</li>
+    <li><b>Not monotone.</b> Adding a prime can lower λ<sub>free</sub>: ${worse.join('; ')}.</li>
+    <li>So positivity at a level is not built prime by prime. The live open step ${ref('RH.Stitch.TransferStep.widen_core')} climbs by levels instead, from PFLevel n,
+      whose comb has every prime up to n.</li></ul>
+    <div><b>What it did not test.</b> The receipt's scope note (added after Tom: "one kerr holds all the primes together") says this run tests the prime-by-prime
+      reading, which the thesis itself excludes. It does not test the Kerr packing wave: one coherent wave over every tooth n &lt; P, summed before squaring, in two
+      orientations with shares P/(P + n) and n/(P + n). The all-or-nothing finding is consistent with that picture; the verdict stands for the reading tested.</div>
+    <p class="note">RESULTS.md's reading calls the x = 54.60, P = 47 entry "47 missing"; that set is the primes ≤ 47, so the one prime missing is 53.</p>`; }
+
+// ---------- wiring ----------
+let raf = 0;
+$('ts').addEventListener('input', e => { TT = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderSpiral(); renderPhase(); }); });
+renderFacts(); renderSpiral(); renderPhase(); renderAllText(); renderHeat(); renderLine();
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderSpiral(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+</script>
+</body>
+</html>
