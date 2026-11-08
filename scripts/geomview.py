@@ -230,6 +230,24 @@ def main():
         chain_sys.append({'name': name, 'nodes': nodes, 'h': h, 'tri': tri, 'idx': idx, 'xy': xy, 'exps': ex, 'W': worder})
         prev_xy = {k: xy[t] for t, k in enumerate(idx)}
     assert [c['W'] for c in chain_sys] == [696729600, 2903040, 51840, 1920, 120], [c['W'] for c in chain_sys]
+    # below A4 the systems are reducible (no Coxeter plane of their own): keep A4's picture for the roots that remain
+    for name, nodes, wo, tri, comp in [('E3', [0, 1, 2], 12, '(2,3,0)', 'A2 × A1'), ('E2', [0], 2, '', 'A1'), ('E1', [], 1, '', 'no roots'), ('E0', [], 1, '', 'no roots: P²')]:
+        idx = [k for k, r in enumerate(e8r) if any(r) and all(r[j] == 0 for j in range(8) if j not in nodes)]
+        Cs = [[E8[i][j] for j in nodes] for i in nodes]
+        assert len(idx) == (len(roots_of(Cs)) if nodes else 0), name
+        chain_sys.append({'name': name, 'nodes': nodes, 'h': None, 'tri': tri, 'comp': comp, 'idx': idx, 'xy': [prev_xy[k] for k in idx], 'exps': [], 'W': wo})
+    assert [len(c['idx']) for c in chain_sys] == [240, 126, 72, 40, 20, 8, 2, 0, 0]
+    # lines on the del Pezzo surface P² blown up at n points: classes aH − Σbᵢeᵢ with a² − Σbᵢ² = −1 and 3a − Σbᵢ = 1 (classical)
+    import itertools
+    lines = {}
+    for n in range(0, 9):
+        cnt = 0
+        for a in range(0, 7):
+            for b in itertools.product(range(-1, 4), repeat=n):
+                if a * a - sum(x * x for x in b) == -1 and 3 * a - sum(b) == 1: cnt += 1
+        lines[n] = cnt
+    assert [lines[n] for n in range(9)] == [0, 1, 3, 6, 10, 16, 27, 56, 240], lines
+    for c in chain_sys: c['lines'] = lines[int(c['name'][1])]
     def refl(i, v):
         Cv = mv(E8, v); w = list(v); w[i] -= Cv[i]; return w
     ang = []
@@ -771,12 +789,19 @@ function renderChainSide(){
   for (let i = 0; i < nn; i++){ const [x, y] = P(i), on = act.has(i); d += `<circle cx="${x}" cy="${y}" r="7" style="fill:${on ? 'var(--c1)' : 'var(--panel)'};stroke:var(--ink);stroke-width:1.5;opacity:${on ? 1 : 0.3}"/>`; }
   d += `<text x="${Wd - 4}" y="${Hd - 4}" text-anchor="end" class="lbl muted" style="font-size:10.5px">${S.name} = T<tspan baseline-shift="sub" font-size="8">${S.tri.replace(/[()]/g, '')}</tspan>: nodes ${S.nodes.length} of 8</text></svg>`;
   b.innerHTML = d;
-  const k = +S.tri.split(',')[2].replace(')', ''), sum = 1 / 2 + 1 / 3 + 1 / k;
-  $('ch-stats').innerHTML = [[S.name, `rank ${S.nodes.length}`], [`${S.idx.length}`, `roots = n·h = ${S.nodes.length}·${S.h}`], [`${S.h}`, 'Coxeter number: the turn is 2π/h'],
-    [S.exps.join(', '), 'exponents m (Coxeter-element eigenvalues e^(2πim/h))'], [S.W.toLocaleString('en-US'), '|W| = Π(m + 1), the Weyl group'], [S.tri, `T-arms 2, 3, ${k}: 1/2 + 1/3 + 1/${k} = ${sum.toFixed(3)} > 1`]]
-    .map(([v, l]) => `<div class="stat"><b style="font-size:16px">${v}</b><span>${l}</span></div>`).join('');
-  $('ch-cap').textContent = `${S.name}: its ${S.idx.length} roots, all of them roots of E8, drawn in ${S.name}'s own Coxeter plane (a ${S.h}-fold turn), turned to sit as close as possible to the group above`;
-  $('ch-note').innerHTML = `Each group is what is left of E8 when you cut nodes off the end of the long arm: its roots are exactly E8's roots in the span of the remaining simple roots (checked in the generator,
+  const nE = +S.name[1], prevW = CHI > 0 ? CH[CHI - 1].W : null, dp = `P² blown up at ${nE} point${nE === 1 ? '' : 's'}, degree ${9 - nE}`;
+  const rows = S.h ? [[S.name, `rank ${S.nodes.length}`], [`${S.idx.length}`, `roots = n·h = ${S.nodes.length}·${S.h}`], [`${S.h}`, 'Coxeter number: the turn is 2π/h'],
+      [S.exps.join(', '), 'exponents m (Coxeter-element eigenvalues e^(2πim/h))'], [S.W.toLocaleString('en-US'), '|W| = Π(m + 1), the Weyl group']]
+    : [[S.name, S.comp + (S.nodes.length ? `, rank ${S.nodes.length}` : '')], [`${S.idx.length}`, 'roots'], [S.W.toLocaleString('en-US'), '|W|, the Weyl group']];
+  rows.push([`${S.lines}`, nE ? `lines on the del Pezzo surface ${dp}` : 'lines on P² itself: none'] );
+  if (prevW && nE >= 2 && CH[CHI - 1].lines) rows.push([`${(prevW / S.W).toLocaleString('en-US')}`, `|W(${CH[CHI - 1].name})| / |W(${S.name})|: the lines one step up (${CH[CHI - 1].lines})`]);
+  $('ch-stats').innerHTML = rows.map(([v, l]) => `<div class="stat"><b style="font-size:16px">${v}</b><span>${l}</span></div>`).join('');
+  $('ch-cap').textContent = S.h ? `${S.name}: its ${S.idx.length} roots, all of them roots of E8, drawn in ${S.name}'s own Coxeter plane (a ${S.h}-fold turn), turned to sit as close as possible to the group above`
+    : S.idx.length ? `${S.name} = ${S.comp}: ${S.idx.length} roots, reducible, so no Coxeter plane of its own; drawn where they sat in A4's picture` : `${S.name}: no roots left${S.name === 'E0' ? ': the projective plane P², the simplest Fano surface' : ''}`;
+  $('ch-note').innerHTML = `Below A4 the series keeps going: E3 = A2 × A1, E2 = A1, E1 with no roots, and E0. In algebraic geometry (classical, not in the repo) E<sub>n</sub> is the lattice of the del Pezzo surface,
+    the Fano surface you get by blowing the projective plane P² up at n points: its lines, the curves of self-intersection −1, number 1, 3, 6, 10, 16, 27, 56, 240 for n = 1 … 8 (counted here), the 27 lines on a cubic surface
+    at E6 and the 240 at E8; from n = 3 up each count is |W(E<sub>n</sub>)| / |W(E<sub>n−1</sub>)|, the Weyl group acting on the lines. E0 is P² itself, with none. E7 can also be built from the Fano plane, the 7-point plane
+    over 𝔽₂. Each group from E8 to A4 is what is left of E8 when you cut nodes off the end of the long arm: its roots are exactly E8's roots in the span of the remaining simple roots (checked in the generator,
     with |Φ| = n·h and |W| = Π(m + 1) from the exponents). The diagram stays a T with arms 2, 3, k: k = 5, 4, 3, 2, 1 for E8, E7, E6, D5, A4. A T<sub>2,3,k</sub> root system is finite exactly when
     1/2 + 1/3 + 1/k &gt; 1, the condition for the triangle (2,3,k) to tile the sphere: (2,3,5) icosahedral for E8, (2,3,4) octahedral for E7, (2,3,3) tetrahedral for E6. At k = 6 the triangle is flat
     and T<sub>2,3,6</sub> is the affine Ẽ8; at k = 7 it is hyperbolic, Klein's (2,3,7), and T<sub>2,3,7</sub> is E10 (classical; the triangles are on the <a href="flow.html#tri-s">flow page</a>).
