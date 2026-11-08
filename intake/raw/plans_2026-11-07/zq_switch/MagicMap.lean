@@ -7,6 +7,10 @@ import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
 import Theorems.Thm_RH_Thesis_CC_hasSum_t0
 import Theorems.Thm_RH_ConnectWeil_archWin_all
 import Theorems.Thm_RH_ZQSwitch_Rung_widen_core_of_rungMagic
+import Theorems.Thm_sech_fourier
+import Theorems.Thm_RH_HornWick_Wick_weilForm_wick
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_spectral_density_set
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_photon_reads_pole
 
 /-!
 # MagicMap: Viazovska's 8D sign mechanism, read on a rung of `widen_core`
@@ -37,6 +41,15 @@ past the half-window moves at least half of it (`autocorr_le_half`). So the near
 `[(log x)/2, log x]` (`nearEnergy_ge_surface`), and at rung 2 the prime `2` (`log 2 > (log 3)/2`) counts at half strength:
 `weilForm 2 g ≥ 2M₀² + surfaceMass2 · ‖g‖²` (`weilForm_two_ge_surface`), with `surfaceMass2 = k(0) − (log 2)/√2 + farMass((log 3)/2)`.
 It is still negative (`surfaceMass2_neg`); the jumps that stay inside the window must supply the rest.
+
+**The flip, then the bulk** (Tom: "Flip, then bulk", "the gluon fliping 2D blackhole", "the angles and the rotations complex time").
+In position space the pole term reads `cosh(t/2)` (`photon_pairing`) and the flip reads `(1/4)/cosh(t/2)` (`flip_pairing`, from
+`sech_fourier` at the complex angle `ω = 2πiτ`). On photon-free windows the flip is seen only through its distance from the nearest
+photon multiple (`flip_decouple`); at level 3 that is at most `(2 log 3/25)·‖g‖²` (`flip_decouple_three`). The same photon
+identity pins the cosh-average of the jump costs on photon-free windows (`photonFree_jump_identity`), which bounds the near
+energy below by `2 tanh((log x)/2) · jumpDensity (log x) · ‖g‖²` (`nearEnergy_ge_photon`). At rung 2 this gives
+`weilForm 2 g ≥ photonFreeMass2 · ‖g‖²` on photon-free windows (`weilForm_two_ge_photonFree`); `photonFreeMass2 < 0`
+(`photonFreeMass2_neg`).
 
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean`.
 Checked with the lean-lsp MCP and `lake env lean` at the pin: every theorem below depends on at most
@@ -572,6 +585,313 @@ theorem rungMass_two_neg : rungMass 2 < 0 := by
   simp only [Nat.cast_ofNat] at h2 ⊢
   linarith
 
+/-! ## The flip and the photon in complex time -/
+
+/-- **The flip's cosine density**: `∫ cos(τu)/cosh(u/2) du = 2π/cosh(πτ)`, from `sech_fourier` at the complex angle
+`ω = 2πiτ` (`1/cos(ω/2) = 1/cosh(πτ)`) and `u = 2πr`. -/
+theorem integral_sech_half_cos (τ : ℝ) :
+    ∫ u : ℝ, (1 / Real.cosh (u / 2)) * Real.cos (τ * u) = 2 * Real.pi / Real.cosh (Real.pi * τ) := by
+  set ω : ℂ := ((2 * Real.pi * τ : ℝ) : ℂ) * Complex.I with hω
+  have hre : |ω.re| < Real.pi := by simp [hω, Real.pi_pos]
+  obtain ⟨hint, hval⟩ := sech_fourier ω hre
+  have hpt : ∀ r : ℝ, (Complex.exp (ω * r) / (Real.cosh (Real.pi * r) : ℂ)).re
+      = Real.cos (2 * Real.pi * τ * r) / Real.cosh (Real.pi * r) := by
+    intro r
+    rw [show ω * r = ((2 * Real.pi * τ * r : ℝ) : ℂ) * Complex.I by rw [hω]; push_cast; ring]
+    rw [Complex.div_ofReal_re, Complex.exp_ofReal_mul_I_re]
+  have hcos : Complex.cos (ω / 2) = (Real.cosh (Real.pi * τ) : ℂ) := by
+    rw [show ω / 2 = ((Real.pi * τ : ℝ) : ℂ) * Complex.I by rw [hω]; push_cast; ring, Complex.cos_mul_I]
+    push_cast; ring_nf
+  have h1 : ∫ r : ℝ, Real.cos (2 * Real.pi * τ * r) / Real.cosh (Real.pi * r) = 1 / Real.cosh (Real.pi * τ) := by
+    have e := integral_re hint
+    simp only [RCLike.re_to_complex] at e
+    simp_rw [hpt] at e
+    rw [e, hval, hcos, ← Complex.ofReal_one, ← Complex.ofReal_div, Complex.ofReal_re]
+  have h2 : ∫ r : ℝ, Real.cos (2 * Real.pi * τ * r) / Real.cosh (Real.pi * r)
+      = ∫ r : ℝ, (fun u : ℝ => (1 / Real.cosh (u / 2)) * Real.cos (τ * u)) (2 * Real.pi * r) := by
+    congr 1; funext r; simp only; rw [show 2 * Real.pi * r / 2 = Real.pi * r by ring]; ring_nf
+  have hcv := Measure.integral_comp_mul_left (fun u : ℝ => (1 / Real.cosh (u / 2)) * Real.cos (τ * u)) (2 * Real.pi)
+  rw [h2, hcv] at h1
+  have hpi : 0 < 2 * Real.pi := by positivity
+  rw [abs_of_pos (inv_pos.mpr hpi), smul_eq_mul] at h1
+  have hc : 0 < Real.cosh (Real.pi * τ) := Real.cosh_pos _
+  rw [eq_div_iff hc.ne']
+  rw [inv_mul_eq_iff_eq_mul₀ hpi.ne', mul_one_div, eq_div_iff hc.ne'] at h1
+  linarith
+
+/-- `u ↦ 1/cosh(u/2)` is integrable on `ℝ`. -/
+theorem integrable_sech_half : Integrable (fun u : ℝ => 1 / Real.cosh (u / 2)) := by
+  obtain ⟨hint, -⟩ := sech_fourier 0 (by simp [Real.pi_pos])
+  have h1 := hint.re
+  have h2 : (fun r : ℝ => RCLike.re (Complex.exp (0 * r) / (Real.cosh (Real.pi * r) : ℂ)))
+      = fun r : ℝ => 1 / Real.cosh (Real.pi * r) := by
+    funext r; simp only [zero_mul, Complex.exp_zero, RCLike.re_to_complex]
+    rw [← Complex.ofReal_one, ← Complex.ofReal_div, Complex.ofReal_re]
+  rw [h2] at h1
+  have h3 := h1.comp_mul_left' (R := 1 / (2 * Real.pi)) (by positivity)
+  refine h3.congr (Filter.Eventually.of_forall fun u => ?_)
+  simp only; congr 2; field_simp
+
+/-- **The flip as a cosine density**: `flipKernel τ = ∫ (1/4)(1/cosh(u/2)) cos(τu) du`. -/
+theorem flipKernel_eq_density (τ : ℝ) :
+    RH.HornWick.Wick.flipKernel τ = ∫ u in Set.univ, (1 / 4 * (1 / Real.cosh (u / 2))) * Real.cos (τ * u) := by
+  rw [setIntegral_univ]
+  simp_rw [mul_assoc]
+  rw [integral_const_mul, integral_sech_half_cos]
+  unfold RH.HornWick.Wick.flipKernel; ring
+
+/-- On a window, `A_g` is even. -/
+theorem autocorr_neg {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (u : ℝ) : autocorr g (-u) = autocorr g u := by
+  rw [autocorr_eq_spectral_real_vendored hg, autocorr_eq_spectral_real_vendored hg]
+  simp_rw [mul_neg, Real.cos_neg]
+
+/-- On a level-`x` window, `A_g(u) = 0` for `|u| > log x`. -/
+theorem autocorr_eq_zero_of_abs {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ} (hu : Real.log x < |u|) :
+    autocorr g u = 0 := by
+  rcases le_or_gt 0 u with h | h
+  · rw [abs_of_nonneg h] at hu; exact RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far hg hu
+  · rw [abs_of_neg h] at hu
+    rw [← autocorr_neg hg, RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far hg hu]
+
+/-- **The photon in position space**: `∫_{−log x}^{log x} cosh(t/2) A_g(t) dt = M₀²` on a level-`x` window. -/
+theorem photon_pairing {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    ∫ t in (-Real.log x)..(Real.log x), Real.cosh (t / 2) * autocorr g t = poleMoment g ^ 2 := by
+  have hL := Real.log_pos hx
+  have hc : Continuous fun t : ℝ => Real.cosh (t / 2) := by fun_prop
+  have hρ : IntegrableOn (fun t : ℝ => Real.cosh (t / 2)) (Set.Icc (-Real.log x) (Real.log x)) :=
+    hc.integrableOn_Icc
+  have hS := (RH.Hammer.WeilCohnElkies.spectral_density_set hg hρ).2
+  have hP := (RH.Hammer.WeilCohnElkies.photon_reads_pole hg (le_refl (Real.log x))).2
+  unfold RH.Hammer.WeilCohnElkies.photonK at hP
+  rw [hP] at hS
+  rw [intervalIntegral.integral_of_le (by linarith), ← integral_Icc_eq_integral_Ioc]
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  exact (mul_left_cancel₀ hpi hS).symm
+
+/-- **The flip in position space**: `(1/π)∫ ĝ² flipKernel = ∫_{−log x}^{log x} (1/4)(1/cosh(t/2)) A_g(t) dt` on a level-`x` window. -/
+theorem flip_pairing {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    (1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)
+      = ∫ t in (-Real.log x)..(Real.log x), (1 / 4 * (1 / Real.cosh (t / 2))) * autocorr g t := by
+  have hL := Real.log_pos hx
+  have hρ : IntegrableOn (fun u : ℝ => 1 / 4 * (1 / Real.cosh (u / 2))) Set.univ :=
+    (integrable_sech_half.const_mul (1 / 4)).integrableOn
+  have hS := (RH.Hammer.WeilCohnElkies.spectral_density_set hg hρ).2
+  simp_rw [← flipKernel_eq_density] at hS
+  rw [hS, setIntegral_univ]
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  rw [← mul_assoc, one_div_mul_cancel hpi, one_mul,
+    intervalIntegral.integral_of_le (by linarith), ← integral_Icc_eq_integral_Ioc]
+  refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun t ht => ?_).symm
+  have : Real.log x < |t| := by
+    simp only [Set.mem_Icc, not_and_or, not_le] at ht
+    rcases ht with h | h
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_of_pos (by linarith)]; exact h
+  rw [autocorr_eq_zero_of_abs hg this, mul_zero]
+
+/-- **The flip decouples on photon-free windows.** On a photon-free level-`x` window, for any `c` and `B` with
+`|(1/4)/cosh(t/2) − c cosh(t/2)| ≤ B` on `[−log x, log x]`, the flip pairing is at most `2 log x · B · ‖g‖²` in size: the pole term
+reads `cosh(t/2)` (`photon_pairing`), so a photon-free window sees only the flip minus its best photon multiple. -/
+theorem flip_decouple {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) (c B : ℝ)
+    (hB : ∀ t ∈ Set.Icc (-Real.log x) (Real.log x), |1 / 4 * (1 / Real.cosh (t / 2)) - c * Real.cosh (t / 2)| ≤ B) :
+    |(1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)|
+      ≤ 2 * Real.log x * B * ∫ w, g w ^ 2 := by
+  obtain ⟨hAc, hAb⟩ := autocorr_cont_bdd hg
+  have hL := Real.log_pos hx
+  have hP := photon_pairing hx hg
+  rw [hM] at hP
+  have hc1 : Continuous fun t : ℝ => (1 / 4 * (1 / Real.cosh (t / 2))) * autocorr g t := by
+    refine Continuous.mul ?_ hAc
+    exact continuous_const.mul (continuous_const.div (by fun_prop) fun t => (Real.cosh_pos _).ne')
+  have hc2 : Continuous fun t : ℝ => Real.cosh (t / 2) * autocorr g t := (by fun_prop : Continuous fun t : ℝ =>
+    Real.cosh (t / 2)).mul hAc
+  have hdiff : (1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)
+      = ∫ t in (-Real.log x)..(Real.log x),
+          (1 / 4 * (1 / Real.cosh (t / 2)) - c * Real.cosh (t / 2)) * autocorr g t := by
+    rw [flip_pairing hx hg]
+    have : (fun t : ℝ => (1 / 4 * (1 / Real.cosh (t / 2)) - c * Real.cosh (t / 2)) * autocorr g t)
+        = fun t => (1 / 4 * (1 / Real.cosh (t / 2))) * autocorr g t - c * (Real.cosh (t / 2) * autocorr g t) := by
+      funext t; ring
+    rw [this, intervalIntegral.integral_sub (hc1.intervalIntegrable _ _)
+      ((hc2.const_mul c).intervalIntegrable _ _), intervalIntegral.integral_const_mul, hP]
+    ring
+  rw [hdiff]
+  have hbd := intervalIntegral.norm_integral_le_of_norm_le_const (a := -Real.log x) (b := Real.log x)
+    (C := B * ∫ w, g w ^ 2)
+    (f := fun t => (1 / 4 * (1 / Real.cosh (t / 2)) - c * Real.cosh (t / 2)) * autocorr g t) (fun t ht => by
+      rw [Set.uIoc_of_le (by linarith)] at ht
+      rw [Real.norm_eq_abs, abs_mul]
+      exact mul_le_mul (hB t ⟨ht.1.le, ht.2⟩) (hAb t) (abs_nonneg _)
+        ((abs_nonneg _).trans (hB t ⟨ht.1.le, ht.2⟩)))
+  rw [Real.norm_eq_abs, abs_of_pos (by linarith : (0:ℝ) < Real.log x - -Real.log x)] at hbd
+  calc _ ≤ B * (∫ w, g w ^ 2) * (Real.log x - -Real.log x) := hbd
+    _ = 2 * Real.log x * B * ∫ w, g w ^ 2 := by ring
+
+/-- `cosh((log 3)/2)² = 4/3`. -/
+theorem cosh_half_log_three_sq : Real.cosh (Real.log 3 / 2) ^ 2 = 4 / 3 := by
+  have h2 := Real.cosh_two_mul (Real.log 3 / 2)
+  rw [show 2 * (Real.log 3 / 2) = Real.log 3 by ring, Real.cosh_eq, Real.exp_log (by norm_num),
+    Real.exp_neg, Real.exp_log (by norm_num)] at h2
+  have hs := Real.cosh_sq (Real.log 3 / 2)
+  nlinarith
+
+/-- **The flip at level 3 is nearly invisible to photon-free windows**: `|flip pairing| ≤ (2 log 3/25) ‖g‖²` (about `0.088 ‖g‖²`),
+with `c = 7/32`: on `[−log 3, log 3]`, `(1/4)/cosh(t/2)` is within `1/25` of `(7/32) cosh(t/2)`. -/
+theorem flip_decouple_three {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
+    |(1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)|
+      ≤ 2 * Real.log 3 * (1 / 25) * ∫ w, g w ^ 2 := by
+  refine flip_decouple (by norm_num) hg hM (7 / 32) (1 / 25) fun t ht => ?_
+  set C := Real.cosh (t / 2) with hCdef
+  have hC1 : 1 ≤ C := Real.one_le_cosh _
+  have hCle : C ≤ Real.cosh (Real.log 3 / 2) := by
+    rw [hCdef, Real.cosh_le_cosh]
+    have hl := Real.log_pos (by norm_num : (1:ℝ) < 3)
+    rw [abs_le] at *; rw [abs_of_pos (by linarith)]
+    constructor <;> linarith [ht.1, ht.2]
+  have hC2 : C ^ 2 ≤ 4 / 3 := by
+    rw [← cosh_half_log_three_sq]; exact pow_le_pow_left₀ (by linarith) hCle 2
+  have hCu : C ≤ 1155 / 1000 := by nlinarith
+  have hCp : 0 < C := by linarith
+  rw [abs_le]
+  constructor
+  · rw [show 1 / 4 * (1 / C) - 7 / 32 * C = (8 - 7 * C ^ 2) / (32 * C) by field_simp; ring,
+      le_div_iff₀ (by positivity)]
+    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ C - 1) (by linarith : (0:ℝ) ≤ 1155 / 1000 - C)]
+  · rw [show 1 / 4 * (1 / C) - 7 / 32 * C = (8 - 7 * C ^ 2) / (32 * C) by field_simp; ring,
+      div_le_iff₀ (by positivity)]
+    nlinarith
+
+/-! ## The bulk from the photon: a photon-free window pins the cosh-average of its jump costs -/
+
+/-- **The photon-free jump identity**: on a photon-free level-`x` window,
+`∫₀^{log x} cosh(u/2) (‖g‖² − A_g(u)) du = 2 sinh((log x)/2) ‖g‖²`. -/
+theorem photonFree_jump_identity {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) :
+    ∫ u in (0:ℝ)..(Real.log x), Real.cosh (u / 2) * ((∫ w, g w ^ 2) - autocorr g u)
+      = 2 * Real.sinh (Real.log x / 2) * ∫ w, g w ^ 2 := by
+  obtain ⟨hAc, -⟩ := autocorr_cont_bdd hg
+  set L := Real.log x
+  set G := ∫ w, g w ^ 2
+  have hP := photon_pairing hx hg
+  rw [hM] at hP
+  have hF : Continuous fun t : ℝ => Real.cosh (t / 2) * autocorr g t := (by fun_prop : Continuous fun t : ℝ =>
+    Real.cosh (t / 2)).mul hAc
+  have hneg : ∫ t in (-L)..0, Real.cosh (t / 2) * autocorr g t = ∫ t in (0:ℝ)..L, Real.cosh (t / 2) * autocorr g t := by
+    have e := intervalIntegral.integral_comp_neg (a := 0) (b := L) (fun t => Real.cosh (t / 2) * autocorr g t)
+    simp only [neg_zero, autocorr_neg hg, neg_div, Real.cosh_neg] at e
+    exact e.symm
+  have hhalf : ∫ t in (0:ℝ)..L, Real.cosh (t / 2) * autocorr g t = 0 := by
+    rw [← intervalIntegral.integral_add_adjacent_intervals (b := 0) (hF.intervalIntegrable _ _)
+      (hF.intervalIntegrable _ _), hneg] at hP
+    norm_num at hP; linarith
+  have hcosh : ∫ u in (0:ℝ)..L, Real.cosh (u / 2) = 2 * Real.sinh (L / 2) := by
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun u => 2 * Real.sinh (u / 2)) (fun u _ => by
+      have h := ((Real.hasDerivAt_sinh (u / 2)).comp u ((hasDerivAt_id u).div_const 2)).const_mul 2
+      exact h.congr_deriv (by ring))
+      ((by fun_prop : Continuous fun u : ℝ => Real.cosh (u / 2)).intervalIntegrable _ _)]
+    simp
+  have hsplit : (fun u : ℝ => Real.cosh (u / 2) * (G - autocorr g u))
+      = fun u => G * Real.cosh (u / 2) - Real.cosh (u / 2) * autocorr g u := by funext u; ring
+  rw [hsplit, intervalIntegral.integral_sub (((by fun_prop : Continuous fun u : ℝ => Real.cosh (u / 2)).const_mul G
+    ).intervalIntegrable _ _) (hF.intervalIntegrable _ _), intervalIntegral.integral_const_mul, hcosh, hhalf]
+  ring
+
+/-- **The photon bound on each near Lévy term**: on a photon-free level-`x` window,
+`nearTerm (log x) g k ≥ (2e^{−(2k+½) log x}/cosh((log x)/2)) · 2 sinh((log x)/2) · ‖g‖²`. The weight `2e^{−(2k+½)u}` is at least
+`(2e^{−(2k+½)L}/cosh(L/2)) cosh(u/2)` on `[0, L]`, and the cosh-average of the jump costs is fixed (`photonFree_jump_identity`). -/
+theorem nearTerm_ge_photon {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) (k : ℕ) :
+    2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * Real.log x) / Real.cosh (Real.log x / 2)
+        * (2 * Real.sinh (Real.log x / 2) * ∫ w, g w ^ 2) ≤ nearTerm (Real.log x) g k := by
+  obtain ⟨hAc, -⟩ := autocorr_cont_bdd hg
+  set L := Real.log x with hLdef
+  have hL : 0 < L := Real.log_pos hx
+  set b : ℝ := 2 * (k : ℝ) + 1 / 2
+  have hbp : 0 < b := by positivity
+  set G := ∫ w, g w ^ 2
+  set lam := 2 * Real.exp (-b * L) / Real.cosh (L / 2)
+  have hnear : nearTerm L g k = ∫ u in (0:ℝ)..L, 2 * Real.exp (-b * u) * (G - autocorr g u) := by
+    rw [intervalIntegral.integral_of_le hL.le]; rfl
+  rw [hnear, ← photonFree_jump_identity hx hg hM, ← intervalIntegral.integral_const_mul]
+  refine intervalIntegral.integral_mono_on hL.le
+    ((((by fun_prop : Continuous fun u : ℝ => Real.cosh (u / 2)).mul (continuous_const.sub hAc)).const_mul lam
+      ).intervalIntegrable _ _)
+    (((by fun_prop : Continuous fun u : ℝ => 2 * Real.exp (-b * u)).mul (continuous_const.sub hAc)).intervalIntegrable _ _)
+    fun u hu => ?_
+  have hp := sq_sub_autocorr_nonneg_vendored hg u
+  have hch : Real.cosh (u / 2) ≤ Real.cosh (L / 2) := by
+    rw [Real.cosh_le_cosh, abs_of_nonneg (by linarith [hu.1]), abs_of_nonneg (by linarith)]; linarith [hu.2]
+  have hcp : 0 < Real.cosh (L / 2) := Real.cosh_pos _
+  have hex : Real.exp (-b * L) ≤ Real.exp (-b * u) := Real.exp_le_exp.mpr (by nlinarith [hu.2])
+  have hw : lam * Real.cosh (u / 2) ≤ 2 * Real.exp (-b * u) := by
+    simp only [lam]
+    rw [div_mul_eq_mul_div, div_le_iff₀ hcp]
+    have := Real.exp_pos (-b * L)
+    nlinarith [mul_le_mul hex hch (Real.cosh_pos _).le (Real.exp_pos _).le]
+  calc lam * (Real.cosh (u / 2) * (G - autocorr g u)) = (lam * Real.cosh (u / 2)) * (G - autocorr g u) := by ring
+    _ ≤ 2 * Real.exp (-b * u) * (G - autocorr g u) := mul_le_mul_of_nonneg_right hw hp
+
+/-- The archimedean Lévy density at `L`: `∑ₖ 2e^{−(2k+½)L} = 2e^{−L/2}/(1 − e^{−2L})`. -/
+noncomputable def jumpDensity (L : ℝ) : ℝ := ∑' k : ℕ, 2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * L)
+
+/-- `jumpDensity L = 2e^{−L/2}/(1 − e^{−2L})` for `L > 0`, as a convergent sum. -/
+theorem hasSum_jumpDensity {L : ℝ} (hL : 0 < L) :
+    HasSum (fun k : ℕ => 2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * L)) (2 * Real.exp (-L / 2) * (1 - Real.exp (-2 * L))⁻¹) := by
+  have hr : Real.exp (-2 * L) < 1 := by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith)
+  have hg := (hasSum_geometric_of_lt_one (Real.exp_pos _).le hr).mul_left (2 * Real.exp (-L / 2))
+  refine hg.congr_fun fun k => ?_
+  rw [mul_assoc, ← Real.exp_nat_mul, ← Real.exp_add]; congr 2; ring
+
+/-- **The photon bound on the near energy**: on a photon-free level-`x` window,
+`nearEnergy (log x) g ≥ 2 tanh((log x)/2) · jumpDensity (log x) · ‖g‖²`. -/
+theorem nearEnergy_ge_photon {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) :
+    2 * Real.sinh (Real.log x / 2) / Real.cosh (Real.log x / 2) * jumpDensity (Real.log x) * (∫ w, g w ^ 2)
+      ≤ nearEnergy (Real.log x) g := by
+  have hL := Real.log_pos hx
+  have hJ := hasSum_jumpDensity hL
+  set c := 2 * Real.sinh (Real.log x / 2) * (∫ w, g w ^ 2) / Real.cosh (Real.log x / 2)
+  have hlow : HasSum (fun k : ℕ => 2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * Real.log x) / Real.cosh (Real.log x / 2)
+      * (2 * Real.sinh (Real.log x / 2) * ∫ w, g w ^ 2)) (c * (2 * Real.exp (-Real.log x / 2) * (1 - Real.exp (-2 * Real.log x))⁻¹)) := by
+    refine (hJ.mul_left c).congr_fun fun k => ?_
+    simp only [c]; ring
+  unfold nearEnergy jumpDensity
+  rw [hJ.tsum_eq]
+  calc _ = c * (2 * Real.exp (-Real.log x / 2) * (1 - Real.exp (-2 * Real.log x))⁻¹) := by simp only [c]; ring
+    _ = ∑' k : ℕ, 2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * Real.log x) / Real.cosh (Real.log x / 2)
+          * (2 * Real.sinh (Real.log x / 2) * ∫ w, g w ^ 2) := hlow.tsum_eq.symm
+    _ ≤ _ := hlow.summable.tsum_le_tsum (fun k => nearTerm_ge_photon hx hg hM k) (summable_nearTerm hx hg)
+
+/-- **The photon-free mass at rung 2**: `k(0) − (log 2)/√2 + farMass (log 3) + 2 tanh((log 3)/2) · jumpDensity (log 3)`. -/
+noncomputable def photonFreeMass2 : ℝ :=
+  archKernel 0 - Real.log 2 / Real.sqrt 2 + farMass (Real.log 3)
+    + 2 * Real.sinh (Real.log 3 / 2) / Real.cosh (Real.log 3 / 2) * jumpDensity (Real.log 3)
+
+/-- **Rung 2 on photon-free windows, bulk from the photon**: `weilForm 2 g ≥ photonFreeMass2 · ‖g‖²` on every photon-free
+level-`3` window. -/
+theorem weilForm_two_ge_photonFree {g : ℝ → ℝ} (hg : IsWindow (((2 : ℕ) : ℝ) + 1) g) (hM : poleMoment g = 0) :
+    photonFreeMass2 * (∫ w, g w ^ 2) ≤ weilForm ((2 : ℕ) : ℝ) g := by
+  have h3 : ((2 : ℕ) : ℝ) + 1 = 3 := by norm_num
+  have hg3 : IsWindow 3 g := by rw [← h3]; exact hg
+  rw [weilForm_rung_mass le_rfl hg]
+  have hN := nearEnergy_ge_photon (x := 3) (by norm_num) hg3 hM
+  have hlog : Real.log 3 / 2 ≤ Real.log 2 := by
+    have : Real.log 3 ≤ Real.log 4 := Real.log_le_log (by norm_num) (by norm_num)
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at this; push_cast at this; linarith
+  have hA := autocorr_le_half (x := 3) (by norm_num) hg3 hlog
+  have hC : combEnergy ((2 : ℕ) : ℝ) g
+      = 2 * (Real.log 2 / Real.sqrt 2) * ((∫ w, g w ^ 2) - autocorr g (Real.log 2)) := by
+    unfold combEnergy
+    rw [Nat.floor_natCast, Finset.sum_Icc_succ_top (by norm_num), Finset.Icc_self, Finset.sum_singleton,
+      ArithmeticFunction.vonMangoldt_apply_one, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+    push_cast; ring
+  have hMm : combMass ((2 : ℕ) : ℝ) = Real.log 2 / Real.sqrt 2 := by
+    unfold combMass
+    rw [Nat.floor_natCast, Finset.sum_Icc_succ_top (by norm_num), Finset.Icc_self, Finset.sum_singleton,
+      ArithmeticFunction.vonMangoldt_apply_one, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+    push_cast; ring
+  have hc0 : 0 ≤ Real.log 2 / Real.sqrt 2 := div_nonneg (Real.log_nonneg (by norm_num)) (Real.sqrt_nonneg _)
+  unfold rungMass photonFreeMass2
+  rw [hC, hMm, hM, h3]
+  nlinarith [mul_le_mul_of_nonneg_left hA (by positivity : (0:ℝ) ≤ 2 * (Real.log 2 / Real.sqrt 2))]
+
 /-- `farMass ((log 3)/2) ≤ 6 · 3^{−1/4} < 4616/1000`. -/
 theorem farMass_half_log_three_lt : farMass (Real.log 3 / 2) < 4616 / 1000 := by
   set L := Real.log 3 / 2 with hLdef
@@ -613,6 +933,48 @@ theorem surfaceMass2_neg : surfaceMass2 < 0 := by
     push_cast; ring
   rw [hM] at h2
   have h4 := farMass_half_log_three_lt
+  linarith
+
+/-- **The photon bound does not close rung 2 by itself**: `photonFreeMass2 < −24/5 − 97/200 + 2602/1000 + 9/(4 · 173/100) < 0`
+(here `2 tanh((log 3)/2) = 1` and `jumpDensity (log 3) = 9/(4√3)`). The rest of the gap must come from finer structure of
+`A_g` than its cosh-average and its pointwise bounds. -/
+theorem photonFreeMass2_neg : photonFreeMass2 < 0 := by
+  have hl3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
+  set y := Real.exp (Real.log 3 / 2) with hydef
+  have hy0 : 0 < y := Real.exp_pos _
+  have hy2 : y ^ 2 = 3 := by
+    rw [sq, hydef, ← Real.exp_add, add_halves, Real.exp_log (by norm_num)]
+  have hy : 173 / 100 < y := by nlinarith
+  have hsinh : Real.sinh (Real.log 3 / 2) = (y - 1 / y) / 2 := by
+    rw [Real.sinh_eq, Real.exp_neg, hydef, one_div]
+  have hcosh : Real.cosh (Real.log 3 / 2) = (y + 1 / y) / 2 := by
+    rw [Real.cosh_eq, Real.exp_neg, hydef, one_div]
+  have htanh : 2 * Real.sinh (Real.log 3 / 2) / Real.cosh (Real.log 3 / 2) = 1 := by
+    rw [hsinh, hcosh, div_eq_one_iff_eq (by positivity)]
+    field_simp; nlinarith
+  have hJ : jumpDensity (Real.log 3) = 9 / (4 * y) := by
+    unfold jumpDensity
+    rw [(hasSum_jumpDensity hl3).tsum_eq]
+    have h1 : Real.exp (-Real.log 3 / 2) = 1 / y := by
+      rw [show -Real.log 3 / 2 = -(Real.log 3 / 2) by ring, Real.exp_neg, hydef, one_div]
+    have h2 : Real.exp (-2 * Real.log 3) = 1 / 9 := by
+      rw [show -2 * Real.log 3 = -(Real.log 3 + Real.log 3) by ring, Real.exp_neg, Real.exp_add,
+        Real.exp_log (by norm_num)]; norm_num
+    rw [h1, h2]; field_simp; norm_num
+  have hJlt : jumpDensity (Real.log 3) < 9 / (4 * (173 / 100)) := by
+    rw [hJ]; exact div_lt_div_of_pos_left (by norm_num) (by norm_num) (by linarith)
+  have h1 := archKernel_zero_lt
+  have h2 : 97 / 100 < 2 * combMass ((2 : ℕ) : ℝ) := two_combMass_two_gt
+  have hM : combMass ((2 : ℕ) : ℝ) = Real.log 2 / Real.sqrt 2 := by
+    unfold combMass
+    rw [Nat.floor_natCast, Finset.sum_Icc_succ_top (by norm_num), Finset.Icc_self, Finset.sum_singleton,
+      ArithmeticFunction.vonMangoldt_apply_one, ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+    push_cast; ring
+  rw [hM] at h2
+  have h4 := farMass_log_three_lt
+  unfold photonFreeMass2
+  rw [htanh, one_mul]
+  norm_num at hJlt
   linarith
 
 end RH.ZQSwitch.MagicMap

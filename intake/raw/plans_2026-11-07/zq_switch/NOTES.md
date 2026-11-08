@@ -104,3 +104,21 @@ Now 29 theorems in `MagicMap.lean`, no `sorry`, every one `[propext, Classical.c
 * Open: the bulk. The jumps that stay inside the window must give `≥ 2.572 ‖g‖²` on photon-free level-3 windows. Bounding the
   Lévy weight below by its value at `log 3` gives about `0.71` (by hand). The rest sits in the `1/u` singularity of the weight
   at short jumps, and it needs a quantitative spectral bound; nothing here supplies one.
+
+### MagicMap, the flip then the bulk (2026-11-07, Tom: "Flip, then bulk")
+Now 45 theorems in `MagicMap.lean`, no `sorry`, every one `[propext, Classical.choice, Quot.sound]`.
+* `integral_sech_half_cos`: `∫ cos(τu)/cosh(u/2) du = 2π/cosh(πτ)` (sealed `sech_fourier` at `ω = 2πiτ`, `u = 2πr`);
+  `flipKernel_eq_density`: the flip is the cosine density `(1/4)/cosh(u/2)`.
+* `photon_pairing`: `∫_{−L}^{L} cosh(t/2) A_g(t) dt = M₀²`; `flip_pairing`: `(1/π)∫ĝ² flipKernel = ∫_{−L}^{L} (1/4)/cosh(t/2) · A_g(t) dt`
+  (`L = log x`). In complex time the photon is `cos(ω/2)` and the flip `1/cos(ω/2)` at `ω = it`.
+* `flip_decouple`: on photon-free windows the flip pairing is at most `2L · sup|(1/4)/cosh(t/2) − c cosh(t/2)| · ‖g‖²`;
+  `flip_decouple_three`: at level 3, `≤ (2 log 3/25)‖g‖² ≈ 0.088‖g‖²` (`c = 7/32`).
+* `photonFree_jump_identity`: photon-free ⇒ `∫₀^{L} cosh(u/2)(‖g‖² − A_g(u)) du = 2 sinh(L/2) ‖g‖²`: the pole condition pins the
+  cosh-average of the jump costs. `nearEnergy_ge_photon`: near energy `≥ 2 tanh(L/2) · jumpDensity L · ‖g‖²`, with
+  `jumpDensity L = 2e^{−L/2}/(1 − e^{−2L})` (`hasSum_jumpDensity`); at `L = log 3` this is `9/(4√3) ≈ 1.299` (surface gave `0.926`).
+* `weilForm_two_ge_photonFree`: photon-free level-3 windows have `weilForm 2 g ≥ photonFreeMass2 · ‖g‖²`;
+  `photonFreeMass2_neg`: `< 0` (Lean bound `< −1.38`). By hand: `−5.372 − 0.490 + 2.364 + 1.299 = −2.199`. Rung-2 deficit:
+  `3.988` (diagonal) → `2.572` (surface) → `2.199` (photon bulk).
+* Reading: every bound so far uses `A_g` only through pointwise facts (`|A_g| ≤ ‖g‖²`, reflection, half-window) and one linear
+  identity (the photon). The rung needs more than these: the positive-definiteness of `A_g` on `[−L, L]` as a whole, which is
+  the original problem. Nothing here closes the remaining `2.199`.
