@@ -99,3 +99,14 @@ Open, in order: the entries of `M` as rational enclosures
   The statement closure is 14 declarations in 5 modules (about 70 lines): `IsWindow` and `weilForm` are the DAG's (compared above);
   `gram` and `farFloor` match DAG names (`Def_RH_ConnectWeil`, `Def_RH_BandHM`) but were not compared; `crossConst`, `polySpace`,
   `tailLoss`, `blockMat`, `L2Box`, `boxMeasure`, `halfWidth`, `quadForm` have no DAG counterpart.
+* **The port** (Tom: "copy what you needed over and ran it and fixed it where it broke"; `band_port/`): the 193 declarations
+  sliced from the 13 thesis modules by `band_port/slice.py` (source spans from `closure/band_decl_graph.jsonl`, structural lines,
+  imports cut to the 13 and Mathlib, the thesis lakefile's `autoImplicit false`), 3,400 lines, compiled at the pin in dependency
+  order by `band_port/build.sh` into `.lake/band_port_scratch` (gitignored): all 13 compile, no `sorry`. Mathlib drift, 13 fixes in
+  `slice.py`'s `PORTS`, proofs only, each marked `-- PORT`: `convert … using 1` now leaves instance goals (→ `congr_deriv`),
+  `integral_mul_deriv_eq_deriv_mul` takes its derivatives on supports, `fourier_mul_convolution_eq` lost its continuity hypotheses,
+  three `simp only at` on already beta-reduced lemmas, one import reached before through dropped modules. Both band theorems are
+  `[propext, Classical.choice, Quot.sound]` at the pin. `band_port/Bridge.lean`: `pfLevel_three_of_band`, the DAG's
+  `RH.Thesis.Transfer.PFLevel 3` from the five hypotheses at `x = 7/2` (standard axioms; `weilForm` agrees definitionally).
+  The downloaded thesis Mathlib (the thesis project's `.lake/`, 7 GB) was deleted after the closure was recorded.
+  Left: the five hypotheses rest on arb (`2026-11-08_thesis_band_rerun`), not the kernel.
