@@ -2,8 +2,8 @@
 -- the critical level and the weak Euler–Lagrange equation of a null window; with Tom's "Yes, existence" the existence of
 -- a null vector at the critical level, in the `L²` closure of the windows (Part A: no spectral gap; Part B: attainment).
 -- Built on the frozen `RH.Paths.FirstFailure.first_failure` and the sealed lemmas named at each use.
--- Not proved here (named, the next steps): the Euler–Lagrange equation for the null vector in the closure, the pinning
--- budget, and the step from a simple even null window to real zeros.
+-- With Tom's "Yes, prove it" the weak Euler–Lagrange equation of that null vector. Not proved here (named, the next
+-- steps): the pinning budget, and the step from a simple even null vector to real zeros.
 -- Intake only: not built, not in the DAG.
 import Mathlib
 import Definitions.Def_RH_Thesis_WeilForm
@@ -2199,6 +2199,110 @@ lemma tendsto_arch_of_spectral {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y
   rw [e] at hmain
   linarith
 
+
+/-- `|b c k| ≤ C_k (t b² + c²/t) w / 2` on `τ ≥ 0`, `C_k = |k(0)| + 1`. -/
+lemma abs_mul_arch_le_wt {b c t τ : ℝ} (hτ : 0 ≤ τ) (ht : 0 < t) :
+    |b * c * archKernel τ| ≤ (|archKernel 0| + 1) * (t * (b ^ 2 * wt τ) + 1 / t * (c ^ 2 * wt τ)) / 2 := by
+  have hw := wt_ge_one hτ
+  have hkτ := abs_archKernel_le_wt hτ
+  rw [abs_mul, abs_mul]
+  have hamgm := amgm_abs (x := b) (z := c) ht
+  have hR0 : 0 ≤ (t * b ^ 2 + 1 / t * c ^ 2) / 2 := by positivity
+  have := mul_le_mul hamgm hkτ (abs_nonneg _) hR0
+  calc |b| * |c| * |archKernel τ| ≤ (t * b ^ 2 + 1 / t * c ^ 2) / 2 * ((|archKernel 0| + 1) * wt τ) := this
+    _ = _ := by ring
+
+lemma integrableOn_mul_arch_of_wt {b c : ℝ → ℝ} (hb : Measurable b) (hc : Measurable c)
+    (hbw : IntegrableOn (fun τ => b τ ^ 2 * wt τ) (Ioi 0)) (hcw : IntegrableOn (fun τ => c τ ^ 2 * wt τ) (Ioi 0)) :
+    IntegrableOn (fun τ => b τ * c τ * archKernel τ) (Ioi 0) := by
+  refine Integrable.mono' ((((hbw.const_mul 1).add (hcw.const_mul (1 / 1))).const_mul (|archKernel 0| + 1)).div_const 2)
+    ((hb.mul hc).mul RH.ArchEnclosure.continuous_archKernel.measurable).aestronglyMeasurable ?_
+  rw [ae_restrict_iff' measurableSet_Ioi]
+  refine Filter.Eventually.of_forall fun τ hτ => ?_
+  rw [Real.norm_eq_abs]
+  exact abs_mul_arch_le_wt (b := b τ) (c := c τ) (le_of_lt hτ) one_pos
+
+lemma abs_integral_mul_arch_le {b c : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
+    (hbw : IntegrableOn (fun τ => b τ ^ 2 * wt τ) (Ioi 0)) (hcw : IntegrableOn (fun τ => c τ ^ 2 * wt τ) (Ioi 0)) :
+    |∫ τ in Ioi (0 : ℝ), b τ * c τ * archKernel τ|
+      ≤ (|archKernel 0| + 1) * (t * (∫ τ in Ioi (0 : ℝ), b τ ^ 2 * wt τ)
+        + 1 / t * ∫ τ in Ioi (0 : ℝ), c τ ^ 2 * wt τ) / 2 := by
+  have hR : Integrable (fun τ => (|archKernel 0| + 1) * (t * (b τ ^ 2 * wt τ) + 1 / t * (c τ ^ 2 * wt τ)) / 2)
+      (volume.restrict (Ioi (0 : ℝ))) :=
+    (((hbw.const_mul t).add (hcw.const_mul (1 / t))).const_mul _).div_const 2
+  have hbnd : ∀ᵐ τ ∂(volume.restrict (Ioi (0 : ℝ))), ‖b τ * c τ * archKernel τ‖
+      ≤ (|archKernel 0| + 1) * (t * (b τ ^ 2 * wt τ) + 1 / t * (c τ ^ 2 * wt τ)) / 2 := by
+    rw [ae_restrict_iff' measurableSet_Ioi]
+    exact Filter.Eventually.of_forall fun τ hτ => by
+      rw [Real.norm_eq_abs]; exact abs_mul_arch_le_wt (le_of_lt hτ) ht
+  have hmain := norm_integral_le_of_norm_le hR hbnd
+  have e3 : (∫ τ in Ioi (0 : ℝ), t * (b τ ^ 2 * wt τ) + 1 / t * (c τ ^ 2 * wt τ))
+      = (∫ τ in Ioi (0 : ℝ), t * (b τ ^ 2 * wt τ)) + ∫ τ in Ioi (0 : ℝ), 1 / t * (c τ ^ 2 * wt τ) :=
+    integral_add (hbw.const_mul t) (hcw.const_mul (1 / t))
+  rw [integral_div, integral_const_mul, e3, integral_const_mul, integral_const_mul, Real.norm_eq_abs] at hmain
+  exact hmain
+
+/-- **The archimedean cross term passes to the limit**: under the hypotheses of `tendsto_arch_of_spectral`, for a window
+`h` of the same level, `a ĥ k` is integrable on `(0, ∞)` and `∫₀^∞ â_j ĥ k → ∫₀^∞ a ĥ k`. -/
+lemma tendsto_arch_cross {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i)) (hh : IsWindow y h) {a : ℝ → ℝ}
+    (hpt : ∀ τ, Tendsto (fun i => cosTransform (f i) τ) atTop (𝓝 (a τ)))
+    (hspec : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J,
+      ∫ τ in Ioi (0 : ℝ), (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ ≤ ε) :
+    IntegrableOn (fun τ => a τ * cosTransform h τ * archKernel τ) (Ioi 0) ∧
+      Tendsto (fun i => ∫ τ in Ioi (0 : ℝ), cosTransform (f i) τ * cosTransform h τ * archKernel τ) atTop
+        (𝓝 (∫ τ in Ioi (0 : ℝ), a τ * cosTransform h τ * archKernel τ)) := by
+  have ham := measurable_of_pt hf hpt
+  have hhm : Measurable (cosTransform h) := (cosTransform_decay' hh).1.measurable
+  have hhw := integrableOn_sq_wt hh
+  obtain ⟨J₁, hJ₁⟩ := spectral_fatou hf hpt hspec one_pos
+  have hdiff : ∀ j, IntegrableOn (fun τ => (cosTransform (f j) τ - a τ) ^ 2 * wt τ) (Ioi 0) →
+      IntegrableOn (fun τ => (cosTransform (f j) τ - a τ) * cosTransform h τ * archKernel τ) (Ioi 0) :=
+    fun j hj => integrableOn_mul_arch_of_wt ((cosTransform_decay' (hf j)).1.measurable.sub ham) hhm hj hhw
+  have hint : IntegrableOn (fun τ => a τ * cosTransform h τ * archKernel τ) (Ioi 0) := by
+    refine ((integrableOn_cross_arch (hf J₁) hh).sub (hdiff J₁ (hJ₁ J₁ le_rfl).1)).congr_fun
+      (fun τ _ => ?_) measurableSet_Ioi
+    simp only [Pi.sub_apply]; ring
+  refine ⟨hint, ?_⟩
+  obtain ⟨H, hHdef⟩ : ∃ H, H = ∫ τ in Ioi (0 : ℝ), cosTransform h τ ^ 2 * wt τ := ⟨_, rfl⟩
+  have hH0 : 0 ≤ H := by
+    rw [hHdef]; exact setIntegral_nonneg_of_ae_restrict (ae_wt_nonneg.mono fun τ hτ => mul_nonneg (sq_nonneg _) hτ)
+  obtain ⟨Ck, hCkdef⟩ : ∃ C, C = |archKernel 0| + 1 := ⟨_, rfl⟩
+  have hCk : 0 < Ck := by rw [hCkdef]; positivity
+  rw [Metric.tendsto_atTop]
+  intro δ hδ
+  obtain ⟨t, htdef⟩ : ∃ t, t = 2 * Ck * H / δ + 1 := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [htdef]; positivity
+  obtain ⟨J₂, hJ₂⟩ := spectral_fatou hf hpt hspec (ε := δ / (2 * (Ck * t + 1))) (by positivity)
+  refine ⟨J₂, fun j hj => ?_⟩
+  obtain ⟨hdI, hdle⟩ := hJ₂ j hj
+  have hmain := abs_integral_mul_arch_le (b := fun τ => cosTransform (f j) τ - a τ) ht0 hdI hhw
+  rw [← hCkdef, ← hHdef] at hmain
+  have e1 : (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) * cosTransform h τ * archKernel τ)
+      = (∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ * cosTransform h τ * archKernel τ)
+        - ∫ τ in Ioi (0 : ℝ), a τ * cosTransform h τ * archKernel τ := by
+    rw [← integral_sub (integrableOn_cross_arch (hf j) hh) hint]; congr 1; funext τ; ring
+  rw [e1] at hmain
+  rw [Real.dist_eq]
+  have hA : Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ)) ≤ δ / 2 := by
+    have h1 := mul_le_mul_of_nonneg_left hdle (mul_nonneg hCk.le ht0.le)
+    have h2 : Ck * t * (δ / (2 * (Ck * t + 1))) ≤ δ / 2 := by
+      rw [show Ck * t * (δ / (2 * (Ck * t + 1))) = δ / 2 * (Ck * t / (Ck * t + 1)) by field_simp]
+      have : Ck * t / (Ck * t + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
+      nlinarith
+    calc Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ))
+        = Ck * t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ) := by ring
+      _ ≤ _ := h1
+      _ ≤ _ := h2
+  have hB : Ck * (1 / t * H) < δ := by
+    rw [show Ck * (1 / t * H) = Ck * H / t by ring, div_lt_iff₀ ht0, htdef]
+    have hδ' : 2 * Ck * H / δ * δ = 2 * Ck * H := div_mul_cancel₀ _ hδ.ne'
+    have : 0 ≤ Ck * H := by positivity
+    nlinarith
+  have e : Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ) + 1 / t * H) / 2
+      = (Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ)) + Ck * (1 / t * H)) / 2 := by ring
+  rw [e] at hmain
+  linarith
+
 end NullAssembly
 
 
@@ -2322,6 +2426,53 @@ lemma subseq_unif (hy : 1 < y) {g : ℕ → ℝ → ℝ} (hg : ∀ k, IsWindow y
   refine ⟨ψ, hψ, fun T hT ε hε => ?_⟩
   exact uniform_cauchy_of_rat (F := fun j τ => cosTransform (g (ψ j)) τ) (mul_nonneg hlog (by linarith)) hLip hq hT hε
 
+lemma cross_swap (f h : ℝ → ℝ) (u : ℝ) : cross h f u = ∫ v, f v * h (v - u) := by
+  unfold cross
+  have := integral_add_right_eq_self (μ := volume) (fun v => f v * h (v - u)) u
+  simp only [add_sub_cancel_right] at this
+  rw [← this]; congr 1; funext w; ring
+
+/-- **The polarised form passes to the limit**: `B_x(f_j, h) → B_x(g*, h)` for a window `h` of the same level. -/
+lemma tendsto_weilB_of_l2 {x : ℝ} {f : ℕ → ℝ → ℝ} (hf : ∀ j, IsWindow y (f j)) {gs : ℝ → ℝ}
+    (hgs : MemLp gs 2 volume) (hsupp : ∀ w, Real.log y / 2 < |w| → gs w = 0)
+    (hlim : Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0)) (hh : IsWindow y h)
+    (hspec : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J,
+      ∫ τ in Ioi (0 : ℝ), (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ ≤ ε) :
+    Tendsto (fun j => weilB x (f j) h) atTop (𝓝 (weilB x gs h)) := by
+  have hfmem : ∀ j, MemLp (f j) 2 volume := fun j => memLp_window (hf j)
+  have hhmem := memLp_window hh
+  have hP := tendsto_poleMoment_of_l2 hf hgs hsupp hlim
+  have hcos := tendsto_cosTransform_of_l2 hf hgs hsupp hlim
+  have harch := (tendsto_arch_cross hf hh hcos hspec).2
+  have hl : ∀ u, Tendsto (fun j => cross (f j) h u) atTop (𝓝 (cross gs h u)) := fun u => by
+    unfold cross
+    exact tendsto_integral_mul_of_l2 hfmem hgs (φ := fun w => h (w + u))
+      (hhmem.comp_measurePreserving (measurePreserving_add_right volume u)) hlim
+  have hr : ∀ u, Tendsto (fun j => cross h (f j) u) atTop (𝓝 (cross h gs u)) := fun u => by
+    simp only [cross_swap]
+    exact tendsto_integral_mul_of_l2 hfmem hgs (φ := fun w => h (w - u))
+      (hhmem.comp_measurePreserving (measurePreserving_sub_right volume u)) hlim
+  unfold weilB
+  exact (((hP.const_mul 2).mul_const (poleMoment h)).add (harch.const_mul (1 / Real.pi))).sub
+    (tendsto_finsetSum _ fun m _ => ((hl _).add (hr _)).const_mul _)
+
+/-- A quadratic `2cB + c²Q ≥ 0` for every `c` has `B = 0`. -/
+lemma eq_zero_of_quad_nonneg {B Q : ℝ} (h : ∀ c : ℝ, 0 ≤ 2 * c * B + c ^ 2 * Q) : B = 0 := by
+  have hQ : 0 ≤ Q := by have h1 := h 1; have h2 := h (-1); nlinarith
+  have h1 := h (-B / (Q + 1))
+  have hQ1 : 0 < Q + 1 := by linarith
+  have key : 0 ≤ B ^ 2 * (-(Q + 2)) / (Q + 1) ^ 2 := by
+    have e : 2 * (-B / (Q + 1)) * B + (-B / (Q + 1)) ^ 2 * Q = B ^ 2 * (-(Q + 2)) / (Q + 1) ^ 2 := by
+      field_simp; ring
+    linarith
+  have hB2 : B ^ 2 * (-(Q + 2)) ≥ 0 := by
+    rcases div_nonneg_iff.mp key with ⟨h1, _⟩ | ⟨_, h2⟩
+    · exact h1
+    · have : (0 : ℝ) < (Q + 1) ^ 2 := by positivity
+      linarith
+  have : B ^ 2 ≤ 0 := by nlinarith
+  nlinarith [sq_nonneg B]
+
 /-- **A null vector from a minimising sequence.** Normalised photon-free windows `f_j` of a level `y > 1` where `W_x ≥ 0`,
 with `0 ≤ W_x(f_j) < 1/(j + 1)` and transforms uniformly Cauchy on compacts, converge in `L²` to an even `g*` vanishing
 outside `[−log y/2, log y/2]`, with `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable on `(0, ∞)` and `W_x(g*) = 0`. -/
@@ -2334,7 +2485,10 @@ lemma null_vector_of_minimising {x : ℝ} (hpos : PosAt x y) {f : ℕ → ℝ �
       ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧
       IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Ioi 0) ∧ weilForm x gs = 0 ∧
       Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧
-      Tendsto (fun j => weilForm x (f j)) atTop (𝓝 0) := by
+      Tendsto (fun j => weilForm x (f j)) atTop (𝓝 0) ∧
+      (∀ h : ℝ → ℝ, IsWindow y h → poleMoment h = 0 →
+        IntegrableOn (fun τ => cosTransform gs τ * cosTransform h τ * archKernel τ) (Ioi 0) ∧
+          weilB x gs h = 0) := by
   have hE : ∀ j, excessEnergy (f j) ≤ 1 + (2 * RH.Thesis.Fib.combWeight x - archKernel 0) := fun j => by
     have h := excessEnergy_le (hf j) (hfM j) x
     rw [hf1 j, mul_one] at h
@@ -2374,7 +2528,23 @@ lemma null_vector_of_minimising {x : ℝ} (hpos : PosAt x y) {f : ℕ → ℝ �
   have hW0lim : Tendsto (fun j => weilForm x (f j)) atTop (𝓝 0) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds tendsto_one_div_add_atTop_nhds_zero_nat
       hW0 fun j => (hW j).le
-  exact ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, tendsto_nhds_unique hWlim hW0lim, hlim, hW0lim⟩
+  -- the Euler–Lagrange equation: `0 ≤ W(f_j + c h) = W(f_j) + 2c B(f_j, h) + c² W(h)`, and `j → ∞`
+  have hEL : ∀ h : ℝ → ℝ, IsWindow y h → poleMoment h = 0 →
+      IntegrableOn (fun τ => cosTransform gs τ * cosTransform h τ * archKernel τ) (Ioi 0) ∧
+        weilB x gs h = 0 := by
+    intro h hh hhM
+    refine ⟨(tendsto_arch_cross hf hh hcos hspec).1, ?_⟩
+    have hB := tendsto_weilB_of_l2 (x := x) hf hgs hsupp hlim hh hspec
+    refine eq_zero_of_quad_nonneg (Q := weilForm x h) fun c => ?_
+    have hseq : ∀ j, 0 ≤ weilForm x (f j) + 2 * c * weilB x (f j) h + c ^ 2 * weilForm x h := fun j => by
+      have := hpos _ (isWindow_add (hf j) hh c) (by rw [poleMoment_add (hf j) hh, hfM j, hhM]; ring)
+      rwa [weilForm_add x (hf j) hh c] at this
+    have hlimq : Tendsto (fun j => weilForm x (f j) + 2 * c * weilB x (f j) h + c ^ 2 * weilForm x h) atTop
+        (𝓝 (0 + 2 * c * weilB x gs h + c ^ 2 * weilForm x h)) :=
+      (hW0lim.add (hB.const_mul (2 * c))).add tendsto_const_nhds
+    have := ge_of_tendsto' hlimq hseq
+    linarith
+  exact ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, tendsto_nhds_unique hWlim hW0lim, hlim, hW0lim, hEL⟩
 
 /-- **A null vector at the critical level.** If RH fails there are `n ≥ 2` and a critical level `y* ∈ [n, n + 1]` (with
 `W_n ≥ 0` on photon-free windows of every level in `[n, y*]` and failing above), and an even `g* ∈ L²`, vanishing outside
@@ -2402,17 +2572,57 @@ theorem null_vector_critical (hRH : ¬ _root_.RiemannHypothesis) :
     have : 1 / ((ψ j : ℝ) + 1) ≤ 1 / ((j : ℝ) + 1) :=
       one_div_le_one_div_of_le (by positivity) (by linarith)
     linarith
-  obtain ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, hW, hlim, hWl⟩ :=
+  obtain ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, hW, hlim, hWl, -⟩ :=
     null_vector_of_minimising hpos (f := fun j => g (ψ j))
       (fun j => (hg (ψ j)).1) (fun j => (hg (ψ j)).2.1) (fun j => (hg (ψ j)).2.2.1)
       (fun j => (hg (ψ j)).2.2.2.1) hWlt hunif
   exact ⟨n, hn, ystar, h1, h2, h3, h4, gs, hgs, heven, hsupp, hs1, hPs, hint, hW, fun j => g (ψ j),
     fun j => ⟨(hg (ψ j)).1, (hg (ψ j)).2.1⟩, hlim, hWl⟩
 
+
+/-- **The null vector at the critical level satisfies the Euler–Lagrange equation.** If RH fails there are `n ≥ 2`, the
+critical level `y* ∈ [n, n + 1]` (with `W_n ≥ 0` on photon-free windows of every level in `[n, y*]` and failing above), and
+an even `g* ∈ L²`, vanishing outside `[−log y*/2, log y*/2]`, with `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable on
+`(0, ∞)`, `W_n(g*) = 0`, and, for every photon-free window `h` of level `y*`, `ĝ* ĥ k` integrable on `(0, ∞)` and
+`B_n(g*, h) = 0`; `g*` is the `L²` limit of
+photon-free windows `f_j` of level `y*` with `W_n(f_j) → 0`. On route 1 this is the weak Euler–Lagrange equation of the null
+window at the critical level, the input to the pinning step. -/
+theorem null_vector_euler_lagrange (hRH : ¬ _root_.RiemannHypothesis) :
+    ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
+      (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
+      ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧
+        (∀ w, Real.log ystar / 2 < |w| → gs w = 0) ∧ ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧
+        IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Ioi 0) ∧ weilForm n gs = 0 ∧
+        (∀ h : ℝ → ℝ, IsWindow ystar h → poleMoment h = 0 →
+          IntegrableOn (fun τ => cosTransform gs τ * cosTransform h τ * archKernel τ) (Ioi 0) ∧
+            weilB n gs h = 0) ∧
+        ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧
+          Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧
+          Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0) := by
+  obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed hRH
+  have hpos : PosAt n ystar := h3 ystar h1 le_rfl
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hy1 : 1 < ystar := by linarith
+  obtain ⟨g, hg⟩ := exists_minimising hn h1 hpos h4
+  obtain ⟨ψ, hψ, hunif⟩ := subseq_unif hy1 (fun k => (hg k).1) (fun k => (hg k).2.2.1)
+  have hWlt : ∀ j, weilForm n (g (ψ j)) < 1 / ((j : ℝ) + 1) := fun j => by
+    have h := (hg (ψ j)).2.2.2.2
+    have hle : (j : ℝ) ≤ ψ j := by exact_mod_cast hψ.id_le j
+    have : 1 / ((ψ j : ℝ) + 1) ≤ 1 / ((j : ℝ) + 1) :=
+      one_div_le_one_div_of_le (by positivity) (by linarith)
+    linarith
+  obtain ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, hW, hlim, hWl, hEL⟩ :=
+    null_vector_of_minimising hpos (f := fun j => g (ψ j))
+      (fun j => (hg (ψ j)).1) (fun j => (hg (ψ j)).2.1) (fun j => (hg (ψ j)).2.2.1)
+      (fun j => (hg (ψ j)).2.2.2.1) hWlt hunif
+  exact ⟨n, hn, ystar, h1, h2, h3, h4, gs, hgs, heven, hsupp, hs1, hPs, hint, hW, hEL, fun j => g (ψ j),
+    fun j => ⟨(hg (ψ j)).1, (hg (ψ j)).2.1⟩, hlim, hWl⟩
+
 end NullVectorFinal
 
 end RH.Connections.NullWindow
 
+#print axioms RH.Connections.NullWindow.null_vector_euler_lagrange
 #print axioms RH.Connections.NullWindow.null_vector_critical
 #print axioms RH.Connections.NullWindow.null_vector_of_minimising
 #print axioms RH.Connections.NullWindow.inf_zero_critical

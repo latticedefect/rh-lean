@@ -84,15 +84,23 @@ failure needs an off-line zero. This file proves the first three structural piec
     `lintegral_liminf_le`) then puts the limit transform in the weighted space, and `∫₀^∞ ĝ_j² k → ∫₀^∞ ĝ*² k`
     (`tendsto_arch_of_spectral`); so `W_n(f_j) → W_n(g*)` exactly, and `W_n(g*) = 0`.
 
-105 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
+
+## The Euler–Lagrange equation for the null vector (Tom: "Yes, prove it")
+
+- **`null_vector_euler_lagrange`**: the statement of `null_vector_critical`, plus: for every photon-free window `h` of
+  level `y*`, `ĝ* ĥ k` is integrable on `(0, ∞)` and `B_n(g*, h) = 0`.
+- Proof: `B_n(f_j, h) → B_n(g*, h)` term by term (`tendsto_weilB_of_l2`): the pole moments; the archimedean cross term by
+  `|b c k| ≤ C_k (t b² + c²/t)(1 + k − k(0))/2` and the weighted convergence of the transforms (`tendsto_arch_cross`); the
+  cross-correlations `C_{f_j,h}(u)`, `C_{h,f_j}(u)` as `L²` pairings against `h(· + u)`, `h(· − u)` (`cross_swap`). Then
+  `0 ≤ W_n(f_j + c h) = W_n(f_j) + 2c B_n(f_j, h) + c² W_n(h)` (positivity at `y*`, `weilForm_add`) passes to
+  `0 ≤ 2c B_n(g*, h) + c² W_n(h)` for every `c`, so `B_n(g*, h) = 0` (`eq_zero_of_quad_nonneg`).
+
+113 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
 
 ## Not proved (the next steps, in order)
 
-1. **The Euler–Lagrange equation for the null vector.** `euler_lagrange` is proved for a null *window*; for `g*` in the
-   closure it needs `B_n(f_j, h) → B_n(g*, h)` (the same pairings, already convergent) and positivity of `W_n` along
-   `f_j + c h`, both available from the proofs above but not assembled. `g*` is not known to be smooth: the archimedean
-   symbol grows like `log τ`, so no regularity is expected from the equation.
-2. **The minimiser is simple and even**: `g*` is even by construction; simplicity is the thesis's pinning lemma
+1. **The minimiser is simple and even**: `g*` is even by construction; simplicity is the thesis's pinning lemma
    (`thesis_gaps/PinningLemma.lean`, compiled at the pin) under its budget `(1 + ρ)^4 < K`.
-3. **A simple even null vector has a transform with only real zeros, and the failure forces an off-line zero into it.**
-   This is the content; nothing in the DAG or the thesis supplies it.
+2. **A simple even null vector has a transform with only real zeros, and the failure forces an off-line zero into it.**
+   This is the content; nothing in the DAG or the thesis supplies it. `g*` is not known to be smooth (the archimedean
+   symbol grows like `log τ`, so no regularity is expected from the Euler–Lagrange equation).
