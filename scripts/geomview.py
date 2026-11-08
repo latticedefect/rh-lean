@@ -26,6 +26,7 @@ NAMED = [
     'RH.WalkAngle.tree_on_line', 'RH.WalkAngle.tree_im', 'RH.WalkAngle.tree_real_iff', 'RH.WalkAngle.two_sqrt_le_tree',
     'RH.WalkAngle.tree_eq_two_sqrt_iff', 'RH.WalkAngle.re_eq_half_of_real_of_lt', 'RH.WalkAngle.gap_eq_angle',
     'RH.WalkAngle.magic_angle', 'RH.WalkAngle.gap_three', 'RH.Stitch.TransferStep.widen_core',
+    'RH.DLadder.ZE8_eq_zeta', 'RH.E8Absorption.hasMellin_P8_epstein', 'RH.Counting.C.hardy_real',
 ]
 
 
@@ -106,11 +107,37 @@ def coxeter_plane(C, h):
     return a, b
 
 
-def project(C, rts, a, b):
+def project(C, rts, a, b, scale=None):
     Ca, Cb = mv(C, a), mv(C, b)
     xy = [(sum(Ca[i] * r[i] for i in range(len(r))), sum(Cb[i] * r[i] for i in range(len(r)))) for r in rts]
-    s = max(math.hypot(x, y) for x, y in xy)
-    return [[round(x / s, 6), round(y / s, 6)] for x, y in xy]
+    s = scale or max(math.hypot(x, y) for x, y in xy)
+    return [[round(x / s, 6), round(y / s, 6)] for x, y in xy], s
+
+
+def lattice_points(C, B):
+    """All integer v with vᵀCv ≤ B (C positive definite), by completing squares: vᵀCv = Σ dᵢ (vᵢ + Σ_{j>i} Uᵢⱼ vⱼ)²."""
+    n = len(C); d = [0.0] * n; U = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        d[i] = C[i][i] - sum(d[k] * U[k][i] ** 2 for k in range(i))
+        for j in range(i + 1, n):
+            U[i][j] = (C[i][j] - sum(d[k] * U[k][i] * U[k][j] for k in range(i))) / d[i]
+    out, x = [], [0] * n
+
+    def rec(i, budget):
+        c = -sum(U[i][j] * x[j] for j in range(i + 1, n)); r = math.sqrt(max(budget, 0) / d[i])
+        for xi in range(math.ceil(c - r - 1e-9), math.floor(c + r + 1e-9) + 1):
+            rem = budget - d[i] * (xi - c) ** 2
+            if rem < -1e-9: continue
+            x[i] = xi
+            if i == 0: out.append(tuple(x))
+            else: rec(i - 1, rem)
+        x[i] = 0
+    rec(n - 1, B + 1e-9)
+    return out
+
+
+def sigma3(n):
+    return sum(k ** 3 for k in range(1, n + 1) if n % k == 0)
 
 
 def jacobi_eigs(A):
@@ -141,8 +168,19 @@ def main():
     e8r, d4r = roots_of(E8), roots_of(D4)
     assert len(e8r) == 240 and all(sum(x * y for x, y in zip(r, mv(E8, r))) == 2 for r in e8r)   # e8_roots_card
     assert len(d4r) == 24 and all(sum(x * y for x, y in zip(r, mv(D4, r))) == 2 for r in d4r)
-    e8xy = project(E8, e8r, *coxeter_plane(E8, 30))
-    d4xy = project(D4, d4r, *coxeter_plane(D4, 6))
+    plane8 = coxeter_plane(E8, 30)
+    e8xy, s8 = project(E8, e8r, *plane8)
+    d4xy, _ = project(D4, d4r, *coxeter_plane(D4, 6))
+    # the shells vᵀE₈v = 2n, counted directly; ZE8_eq_zeta read coefficientwise says 240·σ₃(n)
+    pts = lattice_points([[float(x) for x in r] for r in E8], 8)
+    shells = {}
+    for v in pts:
+        q = sum(x * y for x, y in zip(v, mv(E8, v)))
+        if q: shells.setdefault(q // 2, []).append(v)
+    counts = {n: len(shells.get(n, [])) for n in range(1, 5)}
+    assert all(counts[n] == 240 * sigma3(n) for n in counts), counts
+    assert sorted(shells[1]) == e8r
+    shxy = {n: [c for p in project(E8, shells[n], *plane8, scale=s8)[0] for c in (round(p[0], 3), round(p[1], 3))] for n in (1, 2, 3)}
     rings = sorted({round(math.hypot(x, y), 4) for x, y in e8xy})
     assert len(rings) == 8 and all(sum(1 for x, y in e8xy if abs(math.hypot(x, y) - r) < 1e-3) == 30 for r in rings)
     A0 = [[0, -1] + [0] * 8, [-1, 0] + [0] * 8] + [[0, 0] + [float(x) for x in row] for row in E8]   # (−U) ⊕ E₈
@@ -151,14 +189,14 @@ def main():
     expect = sorted([-1.0, 1.0] + [2 - 2 * math.cos(m * math.pi / 30) for m in exps])
     assert max(abs(x - y) for x, y in zip(eig, expect)) < 1e-9, (eig, expect)
     data = {'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
-            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce}
+            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'counts': counts}
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(TEMPLATE.replace('/*__DATA__*/', blob))
     print(f'geomview: {len(NAMED) - len(missing)} named statements found, missing: {missing or "none"}; E8 roots {len(e8r)} '
           f'(8 rings of 30 in the Coxeter plane), D4 roots {len(d4r)}; A0 spectrum {sum(x < 0 for x in eig)} negative, '
-          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; WeilCohnElkies statements {wce}; '
+          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; E8 shells n = 1..4 {list(counts.values())} = 240·σ₃(n); WeilCohnElkies statements {wce}; '
           f'wrote dag/viewer/geometry.html ({os.path.getsize(out) // 1024} KB)')
 
 
@@ -241,6 +279,17 @@ h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
 .seg button{font:inherit;font-size:13px;padding:5px 12px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--ink);color:var(--panel)}
+.btn{font:inherit;font-size:13px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--soft)}
+.grid-sp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid-sp{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:0}
+.stat b{display:block;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px} .stat.wide{grid-column:1 / -1}
+table.data{border-collapse:collapse;font-size:12.5px;font-family:var(--mono);margin-top:6px}
+table.data th,table.data td{border:1px solid var(--line);padding:3px 8px;text-align:right}
+table.data th{color:var(--muted);font-weight:600}
 .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:8px 0 0;align-items:center}
 .sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:3px;margin-right:6px}
@@ -260,7 +309,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -282,6 +331,41 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>from a zero ½ + iγ of ζ</span><span><span class="dot" style="background:var(--c2)"></span>from a zero ½ + iγ of L(s, χ₄)</span>
       <span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--muted)"></span>Z⁴ only: zeros of 1 − 4<sup>1−s/2</sup> on Re s = 2, excluded in the Lean statement</span><span>dashed: the lines the statements allow</span></div></div>
   <p class="note" id="col-note"></p>
+</section>
+
+<section id="e8-s">
+  <h2>Tracing ζ on E8</h2>
+  <p class="lede">On its first line, s = 1 + 2it, the E8 spectrum is ζ(½ + it) times a factor that never vanishes there. Divide out that factor's size
+  and what is left is ζ's own curve, turned by the factor's angle ψ(t); it passes through 0 at exactly ζ's zeros. On the second line, s = 7 + 2it, the
+  spectrum is the mirror image of the first, the same zeros traced the other way round. Turn the two by the angle between the Kerr phase and ψ, in opposite
+  senses, and both land on the real line as Hardy's Z(t).</p>
+  <div class="card facts" id="e8-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="et">t from 0 to <b id="etv"></b></label><input id="et" type="range" min="10" max="80" step="0.5" value="40"></div>
+    <div class="ctl"><label for="eu">turn by e<sup>±iu(θ − ψ)</sup>: u = <b id="euv"></b></label><input id="eu" type="range" min="0" max="1" step="0.01" value="0"></div>
+    <button class="btn" id="eplay" type="button">Fold onto the real line</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>The E8 spectrum on its two lines, divided by the size of its non-vanishing factor</h4><div class="cap" id="e8-cap"></div><div id="c-e8tr"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--div-pos)"></span>on Re s = 1</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--div-neg) 0 5px,transparent 5px 8px)"></span>on Re s = 7, its mirror</span>
+        <span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--ink)"></span>0: both pass here at every zero of ζ</span></div></div>
+    <div><div class="stats" id="e8-stats"></div><p class="note" id="e8-note"></p></div>
+  </div>
+  <h3 style="font-size:17px;margin:26px 0 4px">The shells</h3>
+  <p class="lede">E8's theta function counts lattice vectors by length: shell n holds the v with vᵀE₈v = 2n. Read coefficient by coefficient, the sealed
+  identity Z<sub>E8</sub>(w) = 240·2<sup>−w</sup>ζ(w)ζ(w − 3) says shell n holds 240·σ₃(n) vectors, σ₃(n) the sum of the cubes of n's divisors. Here the shells are
+  counted directly from Mathlib's E₈ matrix and drawn in the same Coxeter plane as the roots.</p>
+  <div class="grid-sp">
+    <div class="chart"><h4>Shells 1, 2, 3 in the Coxeter plane</h4><div class="cap" id="sh-cap"></div>
+      <div class="controls" style="margin:4px 0 6px"><span class="seg" id="shseg"></span></div>
+      <div class="cvwrap" id="w-sh"><canvas class="pc" id="c-sh"></canvas></div>
+      <div class="legend" id="sh-legend"></div></div>
+    <div>
+      <div class="chart"><h4>Shell sizes</h4><div class="cap">counted from Mathlib's E₈ (n ≤ 4) against 240·σ₃(n)</div><div id="sh-table"></div></div>
+      <div class="chart" style="margin-top:14px"><h4>Every prime is a photon for E8</h4><div class="cap">σ₃(p)/p<sup>3/2</sup> = p<sup>3/2</sup> + p<sup>−3/2</sup> against the cusp band [−2, 2]</div><div id="c-hecke"></div></div>
+    </div>
+  </div>
+  <p class="note" id="sh-note"></p>
 </section>
 
 <section id="hod-s">
@@ -363,6 +447,7 @@ function showTip(html, ev){ tip.innerHTML = html; tip.style.display = 'block'; c
 function hideTip(){ tip.style.display = 'none'; }
 document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) showTip(el.getAttribute('data-tip'), ev); else hideTip(); });
 const sup = s => String(s).replace(/-/g, '−');
+const fmtE = (v, d) => { const e = Math.floor(Math.log10(Math.abs(v))); return (v / 10 ** e).toFixed(d) + 'e' + e; };
 function niceTicks(lo, hi, n){ const span = hi - lo || 1, s0 = span / n, p = Math.pow(10, Math.floor(Math.log10(s0))), e = s0 / p;
   const st = (e >= 5 ? 10 : e >= 2 ? 5 : e >= 1 ? 2 : 1) * p, out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-12; v += st) out.push(+v.toPrecision(12)); return out; }
 const fmtT = v => Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-2 && v !== 0) ? v.toExponential(0) : +v.toPrecision(3) + '';
@@ -474,6 +559,106 @@ function renderStrips(){
   $('strip-cap').textContent = `0 < Im s < ${HT}; ${ZZ.length} zeros of ζ and ${ZC.length} of L(s, χ₄) with 0 < γ < ${HT / 2}, placed through the classical factorizations (w = s/2): Z²: 4ζ(w)L(w, χ₄); Z⁴: 8(1 − 4^(1−w))ζ(w)ζ(w − 1); E8: 240·2^(−w)ζ(w)ζ(w − 3)`;
   $('col-note').innerHTML = `Read across: E8 and Z⁴ carry nothing but copies of ζ's zeros, ½ + iγ moved to 1 + 2iγ and to 7 + 2iγ or 3 + 2iγ, so their line statements say no more and no less
     than RH. Z² carries ζ's zeros and the zeros of L(s, χ₄) (first at ½ + ${ZC[0].toFixed(4)}i) on the same line, which is why it needs GRH for χ₄ as well.`; }
+
+// ---------- ζ on E8: the trace ----------
+function zetaS(sr, t){ // ζ(sr + it) by Euler–Maclaurin, N ≈ t/π + 12, twelve Bernoulli terms
+  const si = t, N = Math.floor(t / Math.PI) + 12; let re = 0, im = 0;
+  for (let n = 1; n < N; n++){ const l = Math.log(n), m = Math.exp(-sr * l); re += m * Math.cos(t * l); im -= m * Math.sin(t * l); }
+  const lN = Math.log(N), mN = Math.exp(-sr * lN), Nr = mN * Math.cos(t * lN), Ni = -mN * Math.sin(t * lN);
+  const ar = N * Nr, ai = N * Ni, dr = sr - 1, di = t, dd = dr * dr + di * di;
+  re += (ar * dr + ai * di) / dd; im += (ai * dr - ar * di) / dd; re += Nr / 2; im += Ni / 2;
+  let pr = sr, pi = si, Tr = Nr / N, Ti = Ni / N;
+  for (let k = 0; k < 12; k++){ re += BF[k] * (pr * Tr - pi * Ti); im += BF[k] * (pr * Ti + pi * Tr);
+    for (const j of [2 * k + 1, 2 * k + 2]){ const qr = sr + j, nr = pr * qr - pi * si, ni = pr * si + pi * qr; pr = nr; pi = ni; }
+    Tr /= N * N; Ti /= N * N; }
+  return [re, im]; }
+const EDT = 0.02, ENS = Math.round(80 / EDT), G1 = new Float64Array(2 * (ENS + 1)), G7 = new Float64Array(2 * (ENS + 1)), EAL = new Float64Array(ENS + 1), EZ = new Float64Array(ENS + 1);
+let EMIRROR = 0;
+(function traceE8(){ const L2P = Math.log(TAU); let prevArg = 0, wind = 0;
+  for (let i = 0; i <= ENS; i++){ const t = i * EDT, [z1r, z1i] = zetaS(0.5, t), [zmr, zmi] = zetaS(-2.5, t), [z7r, z7i] = zetaS(3.5, t);
+    let a3 = Math.atan2(zmi, zmr); if (i){ const d = a3 - prevArg; if (d > Math.PI) wind -= TAU; else if (d < -Math.PI) wind += TAU; } prevArg = a3;
+    const [g05r, g05i] = lgam(0.5, t), [g35r, g35i] = lgam(3.5, t), psi = -t * L2P + g05i + a3 + wind;
+    const E = Math.exp(-0.5 * LNPI + g05r) * 240 * Math.SQRT1_2 * Math.hypot(zmr, zmi);                 // |π^{−w}Γ(w)·240·2^{−w}·ζ(w − 3)|, w = ½ + it
+    G1[2 * i] = Math.cos(psi) * z1r - Math.sin(psi) * z1i; G1[2 * i + 1] = Math.sin(psi) * z1r + Math.cos(psi) * z1i;   // Λ_E8(½ + it)/E = e^{iψ} ζ(½ + it)
+    // Λ_E8(3.5 + it) from its own factors: π^{−w}Γ(w)·240·2^{−w}·ζ(w)ζ(w − 3) at w = 3.5 + it
+    const mag = Math.exp(-3.5 * LNPI + g35r) * 240 * Math.pow(2, -3.5) / E, ph = -t * L2P + g35i;
+    const pr = z7r * z1r - z7i * z1i, pim = z7r * z1i + z7i * z1r;
+    G7[2 * i] = mag * (Math.cos(ph) * pr - Math.sin(ph) * pim); G7[2 * i + 1] = mag * (Math.sin(ph) * pr + Math.cos(ph) * pim);
+    const th = lgam(0.25, t / 2)[1] - t / 2 * LNPI; EAL[i] = th - psi; EZ[i] = Math.cos(th) * z1r - Math.sin(th) * z1i;
+    EMIRROR = Math.max(EMIRROR, Math.hypot(G7[2 * i] - G1[2 * i], G7[2 * i + 1] + G1[2 * i + 1])); } })();
+let ET = 40, EU = 0, EPLAY = 0;
+function renderE8Facts(){
+  $('e8-facts').innerHTML = `<div>${ref('RH.DLadder.ZE8_eq_zeta')}: Z<sub>E8</sub>(w) = Σ<sub>v≠0</sub>(vᵀE₈v)<sup>−w</sup> = 240·2<sup>−w</sup>·ζ(w)·ζ(w − 3) for Re w &gt; 4.
+      ${ref('RH.E8Absorption.hasMellin_P8_epstein')}: the spectrum is ½π<sup>−s/2</sup>Γ(s/2)Z<sub>E8</sub>(s/2); ${ref('RH.E8Absorption.mellin_P8reg_eq_zero_iff')}: in the strip it vanishes
+      exactly where the continued Λ<sub>E8</sub>(s/2) does.</div>
+    <div>So at s = 1 + 2it, w = ½ + it, the spectrum is ζ(½ + it) times π<sup>−w</sup>Γ(w)·240·2<sup>−w</sup>·ζ(w − 3); that factor has no zero there (ζ(−5/2 + it) ≠ 0,
+      as ζ's only zeros left of the strip are −2, −4, …). ${ref('RH.DimensionCollapse.rh_iff_e8Lines')} and ${ref('RH.JHCollapse.hardy_e8')} are about exactly these zeros.</div>
+    <div>${ref('RH.Counting.C.hardy_real')}: e<sup>iθ(t)</sup>ζ(½ + it) = Z(t), real; that is where both curves end at u = 1.</div>`; }
+function renderE8Trace(){
+  $('etv').textContent = ET.toFixed(1); $('euv').textContent = EU.toFixed(2);
+  const box = $('c-e8tr'), W = Math.max(280, Math.min(box.clientWidth, 560)), H = W, cx = W / 2, cy = H / 2, pad = 24, n = Math.round(ET / EDT);
+  let R = 0; for (let i = 0; i <= n; i++) R = Math.max(R, Math.hypot(G1[2 * i], G1[2 * i + 1])); R *= 1.1;
+  const sc = (W / 2 - pad) / R, X = v => cx + sc * v, Y = v => cy - sc * v;
+  const turn = (G, i, sgn) => { const a = sgn * EU * EAL[i], c = Math.cos(a), s2 = Math.sin(a); return [c * G[2 * i] - s2 * G[2 * i + 1], s2 * G[2 * i] + c * G[2 * i + 1]]; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><g class="ax">`;
+  for (const v of niceTicks(-R, R, 4)){ if (Math.abs(v) < 1e-12) continue; s += `<line x1="${X(v)}" x2="${X(v)}" y1="${pad - 8}" y2="${H - pad + 8}"/><line x1="${pad - 8}" x2="${W - pad + 8}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${X(v)}" y="${cy + 14}" text-anchor="middle">${sup(v)}</text>`; }
+  s += `</g><line x1="${pad - 12}" x2="${W - pad + 12}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="${pad - 12}" y2="${H - pad + 12}" style="stroke:var(--muted);opacity:.5"/>`;
+  let imax = 0; const p1 = [], p7 = [];
+  for (let i = 0; i <= n; i++){ const a = turn(G1, i, 1), b = turn(G7, i, -1); imax = Math.max(imax, Math.abs(a[1]), Math.abs(b[1])); p1.push((i ? 'L' : 'M') + X(a[0]).toFixed(1) + ',' + Y(a[1]).toFixed(1)); p7.push((i ? 'L' : 'M') + X(b[0]).toFixed(1) + ',' + Y(b[1]).toFixed(1)); }
+  s += `<path d="${p1.join('')}" style="fill:none;stroke:var(--div-pos);stroke-width:${EU > 0.995 ? 3 : 1.7};stroke-linejoin:round"/><path d="${p7.join('')}" style="fill:none;stroke:var(--div-neg);stroke-width:1.5;stroke-dasharray:5 3;stroke-linejoin:round"/>`;
+  const [a0] = [turn(G1, 0, 1)]; s += `<circle cx="${X(a0[0])}" cy="${Y(a0[1])}" r="3" style="fill:var(--ink)"/><text x="${X(a0[0])}" y="${Y(a0[1]) - 8}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">t = 0</text>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="5" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.8"/><circle id="e8-mark1" r="5.5" style="fill:none;stroke:var(--div-pos);stroke-width:2;display:none"/><circle id="e8-mark7" r="5.5" style="fill:none;stroke:var(--div-neg);stroke-width:2;display:none"/></svg>`;
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), m1 = $('e8-mark1'), m7 = $('e8-mark7');
+  svg.addEventListener('pointermove', ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+    let best = -1, bd = 1e9; for (let i = 0; i <= n; i += 2){ const a = turn(G1, i, 1), d = (X(a[0]) - px) ** 2 + (Y(a[1]) - py) ** 2; if (d < bd){ bd = d; best = i; } }
+    if (bd > 300){ m1.style.display = m7.style.display = 'none'; hideTip(); return; }
+    const a = turn(G1, best, 1), b = turn(G7, best, -1); m1.setAttribute('cx', X(a[0])); m1.setAttribute('cy', Y(a[1])); m7.setAttribute('cx', X(b[0])); m7.setAttribute('cy', Y(b[1])); m1.style.display = m7.style.display = '';
+    showTip(`t = ${(best * EDT).toFixed(2)}<br>Re s = 1: ${sup(a[0].toFixed(4))} ${a[1] < 0 ? '−' : '+'} ${Math.abs(a[1]).toFixed(4)}i<br>Re s = 7: ${sup(b[0].toFixed(4))} ${b[1] < 0 ? '−' : '+'} ${Math.abs(b[1]).toFixed(4)}i<br>Z(t) = ${sup(EZ[best].toFixed(4))}`, ev); ev.stopPropagation(); });
+  svg.addEventListener('pointerleave', () => { m1.style.display = m7.style.display = 'none'; hideTip(); });
+  const nz = ZZ.filter(g => g <= ET).length;
+  $('e8-cap').textContent = `t from 0 to ${ET.toFixed(1)}: s = 1 + 2it and s = 7 + 2it` + (EU > 0.995 ? '; folded: both curves now lie on the real axis' : '');
+  $('e8-stats').innerHTML = [[`u = ${EU.toFixed(2)}`, EU < 0.005 ? 'the E8 trace and its mirror' : EU > 0.995 ? 'folded onto the real line: Hardy\'s Z(t)' : 'part of the way to the real line', true],
+    [`${nz}`, 'zeros of ζ with γ ≤ t: both curves pass through 0 there'], [sup(fmtE(EMIRROR, 1)), 'largest gap between the Re s = 7 curve and the mirror of the Re s = 1 curve (t ≤ 80)'],
+    [EU > 0.995 ? sup(fmtE(imax || 1e-300, 1)) : imax.toFixed(3), 'largest |imaginary part| on the curves']]
+    .map(([v, l, w]) => `<div class="stat${w ? ' wide' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('e8-note').innerHTML = `The Re s = 7 curve is computed from its own factors, π<sup>−w</sup>Γ(w)·240·2<sup>−w</sup>·ζ(w)ζ(w − 3) at w = 7/2 + it, and still comes out as the mirror image
+    of the Re s = 1 curve: Λ<sub>E8</sub>(w) = Λ<sub>E8</sub>(4 − w), the functional equation of a weight-4 theta series, which the Lean's E8FE carries. The two lines hold the same zeros with
+    opposite handedness; folding by the angle θ − ψ in opposite senses merges them into one real function, Z(t).`; }
+$('et').addEventListener('input', e => { ET = +e.target.value; renderE8Trace(); });
+$('eu').addEventListener('input', e => { cancelAnimationFrame(EPLAY); EU = +e.target.value; renderE8Trace(); });
+$('eplay').addEventListener('click', () => { cancelAnimationFrame(EPLAY); const u0 = EU > 0.995 ? 0 : EU, t0 = performance.now(), dur = 2600 * (1 - u0);
+  const step = now => { const a = Math.min(1, (now - t0) / dur); EU = u0 + (1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); $('eu').value = EU; renderE8Trace(); if (a < 1) EPLAY = requestAnimationFrame(step); };
+  EPLAY = requestAnimationFrame(step); });
+
+// ---------- ζ on E8: the shells ----------
+let SH = 0;
+const sig3 = n => { let s = 0; for (let k = 1; k <= n; k++) if (n % k === 0) s += k ** 3; return s; };
+function renderShells(){
+  $('shseg').innerHTML = [['all', 0], ['1', 1], ['2', 2], ['3', 3]].map(([l, v]) => `<button type="button" class="${SH === v ? 'on' : ''}" data-v="${v}">${v ? 'shell ' + l : 'all three'}</button>`).join('');
+  $('shseg').querySelectorAll('button').forEach(b => b.onclick = () => { SH = +b.dataset.v; renderShells(); });
+  const wrap = $('w-sh'), W = Math.max(260, Math.min(wrap.clientWidth, 520)), H = W, c = W / 2, dpr = window.devicePixelRatio || 1, cv = $('c-sh');
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; wrap.style.width = W + 'px'; wrap.style.margin = '0 auto';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const show = SH ? [SH] : [3, 2, 1]; let rmax = 0; for (const n of show){ const a = D.shxy[n]; for (let i = 0; i < a.length; i += 2) rmax = Math.max(rmax, Math.hypot(a[i], a[i + 1])); }
+  const R = (W / 2 - 10) / rmax, ink = css('--ink'), blue = css('--c1'), mid = css('--muted'), col = {1: ink, 2: blue, 3: mid}, rad = {1: 2.4, 2: 1.5, 3: 1};
+  for (const n of show){ const a = D.shxy[n]; g.fillStyle = col[n]; g.globalAlpha = n === 3 ? 0.7 : 0.9;
+    for (let i = 0; i < a.length; i += 2){ g.beginPath(); g.arc(c + R * a[i], c - R * a[i + 1], rad[n], 0, TAU); g.fill(); } }
+  g.globalAlpha = 1;
+  $('sh-cap').textContent = SH ? `shell ${SH}: the ${D.counts[SH]} vectors with vᵀE₈v = ${2 * SH}, projected with the plane of the roots` : `the ${D.counts[1] + D.counts[2] + D.counts[3]} vectors of shells 1–3, projected with the plane of the roots`;
+  $('sh-legend').innerHTML = [1, 2, 3].map(n => `<span><span class="dot" style="background:${n === 1 ? 'var(--ink)' : n === 2 ? 'var(--c1)' : 'var(--muted)'}"></span>shell ${n}: ${D.counts[n]} = 240·${sig3(n)}</span>`).join('');
+  let t = '<table class="data"><tr><th>n</th><th>vᵀE₈v = 2n, counted</th><th>240·σ₃(n)</th></tr>';
+  for (let n = 1; n <= 8; n++) t += `<tr><td>${n}</td><td>${D.counts[n] !== undefined ? D.counts[n] : '—'}</td><td>${240 * sig3(n)}</td></tr>`;
+  $('sh-table').innerHTML = t + '</table><p class="note">counted for n ≤ 4 by enumerating every integer v with vᵀE₈v ≤ 8 (26 641 points with the origin). σ₃ is multiplicative: 240·σ₃(6) = 240·9·28.</p>';
+  const b = $('c-hecke'), Wb = Math.max(260, Math.min(b.clientWidth, 520)), Hb = 200, m = {l: 40, r: 12, t: 12, b: 28}, P = [2, 3, 5, 7, 11, 13];
+  const ly = v => Math.log10(v), f = frame(Wb, Hb, m, [-0.5, P.length - 0.5], [ly(0.5), ly(60)], {xt: P.map((p, i) => i), xfmt: i => 'p = ' + P[i], yt: [ly(0.5), ly(1), ly(2), ly(5), ly(10), ly(20), ly(50)]});
+  let h = `<svg viewBox="0 0 ${Wb} ${Hb}">` + f.s.replace(/>(−?[0-9.]+)<\/text>/g, (mm, v) => '>' + (+(10 ** parseFloat(v.replace('−', '-'))).toPrecision(2)) + '</text>');
+  h += `<rect x="${m.l}" y="${f.sy(ly(2))}" width="${Wb - m.l - m.r}" height="${f.sy(ly(0.5)) - f.sy(ly(2))}" style="fill:var(--band)"/><text x="${Wb - m.r - 4}" y="${f.sy(ly(2)) + 14}" text-anchor="end" class="lbl muted halo" style="font-size:10.5px">cusp band: |a<tspan baseline-shift="sub" font-size="8">p</tspan>| ≤ 2p<tspan baseline-shift="super" font-size="8">3/2</tspan></text>`;
+  P.forEach((p, i) => { const v = p ** 1.5 + p ** -1.5; h += `<g data-tip="${esc(`p = ${p}: σ₃(p) = 1 + p³ = ${1 + p ** 3}<br>divided by p<sup>3/2</sup>: ${v.toFixed(3)}, outside [−2, 2]`)}"><circle cx="${f.sx(i)}" cy="${f.sy(ly(v))}" r="10" fill="transparent"/><rect x="${f.sx(i) - 5}" y="${f.sy(ly(v)) - 5}" width="10" height="10" transform="rotate(45 ${f.sx(i)} ${f.sy(ly(v))})" style="fill:var(--ink)"/></g>`; });
+  b.innerHTML = h + '</svg>';
+  $('sh-note').innerHTML = `The shell sizes are the Hecke numbers of E8's theta function: for a prime p, σ₃(p) = 1 + p³. Divided by p<sup>3/2</sup> that is p<sup>3/2</sup> + p<sup>−3/2</sup>, the two
+    spins p<sup>±3/2</sup> never balanced, far outside the band [−2, 2] where the Hecke numbers of a weight-4 cusp form would have to lie: a photon at every prime, like q + 1 on the cusp page.
+    For SL₂(ℤ) there is no cusp form of weight 4 at all (classical), so E8's theta function is pure photon, and its spectrum carries ζ and nothing else: ζ(w)ζ(w − 3).`; }
 
 // ---------- section 2: Hodge index ----------
 function renderHodge(){
@@ -619,8 +804,8 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderHodge(); renderWick(); renderWalk(); }
-renderChain(); renderAll();
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderShells(); renderHodge(); renderWick(); renderWalk(); }
+renderChain(); renderE8Facts(); renderAll();
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
