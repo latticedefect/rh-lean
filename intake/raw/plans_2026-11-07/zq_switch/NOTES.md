@@ -195,3 +195,9 @@ Intake only. 6 theorems, no `sorry`, standard axioms (`decide` for the three `χ
   also the Golay prime (the extended quadratic-residue code mod 23 is the binary Golay code, which builds the Leech lattice;
   standard, not in the repo). The repo's ladder (`LIVE_PROOF.md`: `d = 8, 16, 24, 32` with spins `3, 7, 11, 15`, `15 = H(167)`) would put
   `H(23) = 3` at the `E8` rung, not Leech: the two readings of 23 do not yet agree.
+* **Measured** (`compute/receipts/2026-11-07_golden_arch_ground`, registered a4598515 before the run): the archimedean-only even
+  photon-free minimum is `λ_arch(2) = 0.5470`, `λ_arch(3) = 0.0825`, `λ_arch(4) = −0.1543` (converged, J = 40 vs 60). Above
+  `−(log 5)/2 = −0.8047` by `0.650`: the golden form is positive on even photon-free windows through level 4, minimum `≈ 1.30‖g‖²`
+  there, against `ζ`'s `9.45·10⁻⁴` at level 3. Verdict by the registered rule: inconclusive, because I wrote the validation
+  against widen_budget's `J = 80` value while running `J = 60` (the `J = 60` row matches widen_budget's own `J = 60` row in all 20
+  digits). Numerical only; levels above 4, where the golden comb enters, are not covered.

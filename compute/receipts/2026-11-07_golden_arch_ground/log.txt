@@ -1,0 +1,7 @@
+[     8s] n= 2 J=40 dps=100 comb=0 lam_n +5.4704e-01 lam_n+1 +8.2504e-02 E_new +0.000e+00 d_arch -1.888e-01 rho 0.0 K2 -3.996e-01 K3 -7.050e-02 1+2R +1.841e-01 lit 0.0e+00 (7.4s)
+[     8s] n= 3 J=40 dps=100 comb=0 lam_n +8.2504e-02 lam_n+1 -1.5433e-01 E_new +0.000e+00 d_arch -2.710e-01 rho 0.0 K2 -4.429e-01 K3 -3.847e-01 1+2R -7.539e-01 lit 0.0e+00 (7.5s)
+[    16s] n= 2 J=60 dps=100 comb=0 lam_n +5.4703e-01 lam_n+1 +8.2504e-02 E_new +0.000e+00 d_arch -1.888e-01 rho 0.0 K2 -4.155e-01 K3 -8.147e-02 1+2R +1.841e-01 lit 0.0e+00 (15.6s)
+[    16s] n= 3 J=60 dps=100 comb=0 lam_n +8.2504e-02 lam_n+1 -1.5433e-01 E_new +0.000e+00 d_arch -2.710e-01 rho 0.0 K2 -4.575e-01 K3 -3.988e-01 1+2R -7.539e-01 lit 0.0e+00 (15.6s)
+sage -python compute/sage/widen_budget/widen_budget.py run $S/ga_cache60.json  49.39s user 0.71s system 299% cpu 16.723 total
+[    15s] n= 2 J=60 dps=100 comb=1 lam_n +5.4703e-01 lam_n+1 +9.4533e-04 E_new -1.484e-01 d_arch -2.498e-01 rho -0.593893035651873 K2 -6.101e-01 K3 -2.223e-01 1+2R -4.245e-08 lit 8.4e-102 (14.2s)
+sage -python compute/sage/widen_budget/widen_budget.py run $S/ga_cache60.json  17.68s user 0.41s system 118% cpu 15.257 total
