@@ -1,5 +1,6 @@
 import Mathlib
 import Definitions.Def_RH_DoorsMisc_ConnesVSFull
+import Definitions.Def_RH_Thesis_WeilForm
 
 /-!
 # Connes–van Suijlekom, Proposition 4.1: the matrix of the form of a distribution on `[0, L]`
@@ -18,8 +19,11 @@ Here: the reduction of the full-line convolution to an interval, equations (8) a
 Dirac mass `δ_y` with `y ∈ [0, L]`, and the sealed `RH.ConnesVS.SpecialQ` (the hypothesis `hq` of
 `RH.ConnesVS.theorem_6_1`) for a finite real combination of Dirac masses in `[0, L]` and for an integrable real
 density on `[0, L]`; then, with `L = log x`, for the pole density `2 cosh(y/2)`, the prime comb
-`−Σ_{1 ≤ k ≤ ⌊x⌋} Λ(k) k^{−1/2} δ_{log k}` and their sum. The archimedean part of the Weil kernel, a distribution
-with a logarithmic singularity at `0`, is neither of the two types and is not covered.
+`−Σ_{1 ≤ k ≤ ⌊x⌋} Λ(k) k^{−1/2} δ_{log k}` and their sum. The archimedean part of the Weil kernel is neither a Dirac
+combination nor an integrable density: it is the finite-part distribution `c_L δ₀ + ½ FP_w`,
+`FP_w(φ) = ∫₀ᴸ w(y)(φ(0) − φ(y)) dy` with the Lévy weight `w(u) = 2e^{−u/2}/(1 − e^{−2u}) ~ 1/u` (`archPair`); the last
+section proves `SpecialQ` for any finite part with `y·w(y)` integrable (`specialQ_FP`), for the archimedean pairing
+(`specialQ_arch`), and for the whole Weil kernel at level `x` (`specialQ_weilKernel`).
 
 Intake (not built). Compile from the repository root: `lake env lean intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean`.
 -/
@@ -482,5 +486,285 @@ theorem specialQ_pole_primeComb {x : ℝ} (hx : 1 < x) :
         psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k))
           (fun k => Real.log k) n) :=
   specialQ_add (specialQ_pole (Real.log_pos hx)) (specialQ_primeComb hx)
+
+/-! ## The archimedean part: a finite-part distribution -/
+
+/-- `SpecialQ` is stable under multiplying the kernel by a real constant. -/
+theorem specialQ_smul (c : ℝ) {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (h : RH.ConnesVS.SpecialQ q a b) :
+    RH.ConnesVS.SpecialQ (fun m n => c * q m n) (fun n => c * a n) (fun n => c * b n) := by
+  refine ⟨fun n => by rw [h.diag], fun m n hmn => ?_, fun n => by rw [h.a_even],
+    fun n => by rw [h.b_odd]; ring⟩
+  rw [h.off m n hmn]
+  ring
+
+/-- `SpecialQ` transported along pointwise equalities of `q`, `a` and `b`. -/
+theorem specialQ_congr {q q' : ℤ → ℤ → ℝ} {a a' b b' : ℤ → ℝ} (h : RH.ConnesVS.SpecialQ q a b)
+    (hq : ∀ m n, q m n = q' m n) (ha : ∀ n, a n = a' n) (hb : ∀ n, b n = b' n) :
+    RH.ConnesVS.SpecialQ q' a' b' := by
+  obtain rfl : q = q' := funext fun m => funext fun n => hq m n
+  obtain rfl : a = a' := funext ha
+  obtain rfl : b = b' := funext hb
+  exact h
+
+/-- **Proposition 4.1 for one Dirac mass.** For `y ∈ [0, L]` the matrix `q_{mn} = (U_m* ∗ U_n)(y) + (U_m* ∗ U_n)(−y)`
+of `D = δ_y` satisfies `SpecialQ` with `a n = ψ_y'(n)` and `b n = ψ_y(n)`. At `y = 0` this is the `δ₀` part of the
+archimedean kernel. -/
+theorem specialQ_delta {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) (hyL : y ≤ L) :
+    RH.ConnesVS.SpecialQ (fun m n => (qPt L y m n).re) (fun n => deriv (psiDirac L y) n)
+      (fun n => psiDirac L y n) := by
+  refine ⟨fun n => ?_, fun m n hmn => ?_, fun n => ?_, fun n => ?_⟩
+  · rw [qPt_diag_psi hL hy0 hyL, Complex.ofReal_re]
+  · rw [qPt_off_psi hL hy0 hyL hmn, Complex.ofReal_re]
+  · rw [Int.cast_neg, deriv_psiDirac_neg]
+  · rw [Int.cast_neg, psiDirac_neg]
+
+/-- The matrix of the finite-part distribution `FP_w(φ) = ∫₀ᴸ w(y)(φ(0) − φ(y)) dy` in the basis `U_n`:
+`q_{mn} = ∫₀ᴸ w(y) (k_{mn}(0) − k_{mn}(y)) dy` with `k_{mn}(y) = (U_m* ∗ U_n)(y) + (U_m* ∗ U_n)(−y)`. -/
+noncomputable def qFP (L : ℝ) (w : ℝ → ℝ) (m n : ℤ) : ℝ :=
+  ∫ y in (0:ℝ)..L, w y * ((qPt L 0 m n).re - (qPt L y m n).re)
+
+/-- `ψ(x) = FP_w(y ↦ ψ_y(x)) = ∫₀ᴸ w(y)(ψ_0(x) − ψ_y(x)) dy`, the function `ψ` of Proposition 4.1 for `FP_w`. -/
+noncomputable def psiFP (L : ℝ) (w : ℝ → ℝ) (x : ℝ) : ℝ :=
+  ∫ y in (0:ℝ)..L, w y * (psiDirac L 0 x - psiDirac L y x)
+
+lemma aestronglyMeasurable_of_mul {L : ℝ} (hL : 0 < L) {w : ℝ → ℝ}
+    (hw : IntervalIntegrable (fun y => y * w y) volume 0 L) :
+    AEStronglyMeasurable w (volume.restrict (Set.Ioc 0 L)) := by
+  have h1 := hw.def'.aestronglyMeasurable
+  rw [Set.uIoc_of_le hL.le] at h1
+  have h2 : AEStronglyMeasurable (fun y : ℝ => y⁻¹ * (y * w y)) (volume.restrict (Set.Ioc 0 L)) :=
+    measurable_inv.aestronglyMeasurable.mul h1
+  refine h2.congr ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with y hy
+  rw [← mul_assoc, inv_mul_cancel₀ hy.1.ne', one_mul]
+
+lemma abs_psiDirac_sub_le {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) (x : ℝ) :
+    |psiDirac L 0 x - psiDirac L y x| ≤ 2 * |x| / L * y := by
+  unfold psiDirac
+  rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0:ℝ) < 1 / π)]
+  calc 1 / π * |Real.sin (2 * π * x * (1 - 0 / L)) - Real.sin (2 * π * x * (1 - y / L))|
+      ≤ 1 / π * |2 * π * x * (1 - 0 / L) - 2 * π * x * (1 - y / L)| :=
+        mul_le_mul_of_nonneg_left (Real.abs_sin_sub_sin_le _ _) (by positivity)
+    _ = 2 * |x| / L * y := by
+        rw [show 2 * π * x * (1 - 0 / L) - 2 * π * x * (1 - y / L) = (2 * π * y / L) * x by
+          field_simp; ring, abs_mul, abs_of_nonneg (by positivity : 0 ≤ 2 * π * y / L)]
+        field_simp
+
+lemma abs_derivPsi_sub_le {L y : ℝ} (hL : 0 < L) (hy0 : 0 ≤ y) (x : ℝ) :
+    |2 * Real.cos (2 * π * x) - 2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L))|
+      ≤ 2 * (2 * π * |x| + 1) / L * y := by
+  have h1 := Real.abs_cos_sub_cos_le (2 * π * x) (2 * π * x * (1 - y / L))
+  have h2 := Real.abs_cos_le_one (2 * π * x * (1 - y / L))
+  have hd : 2 * π * x - 2 * π * x * (1 - y / L) = (2 * π * y / L) * x := by field_simp; ring
+  rw [hd, abs_mul, abs_of_nonneg (by positivity : 0 ≤ 2 * π * y / L)] at h1
+  have hyL : 0 ≤ y / L := by positivity
+  rw [show 2 * Real.cos (2 * π * x) - 2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L)) =
+      2 * (Real.cos (2 * π * x) - Real.cos (2 * π * x * (1 - y / L))) +
+        2 * (y / L) * Real.cos (2 * π * x * (1 - y / L)) by ring]
+  calc |2 * (Real.cos (2 * π * x) - Real.cos (2 * π * x * (1 - y / L))) +
+        2 * (y / L) * Real.cos (2 * π * x * (1 - y / L))|
+      ≤ |2 * (Real.cos (2 * π * x) - Real.cos (2 * π * x * (1 - y / L)))| +
+        |2 * (y / L) * Real.cos (2 * π * x * (1 - y / L))| := abs_add_le _ _
+    _ = 2 * |Real.cos (2 * π * x) - Real.cos (2 * π * x * (1 - y / L))| +
+        2 * (y / L) * |Real.cos (2 * π * x * (1 - y / L))| := by
+        rw [abs_mul, abs_mul, abs_mul, abs_two, abs_of_nonneg hyL]
+    _ ≤ 2 * (2 * π * y / L * |x|) + 2 * (y / L) * 1 := by gcongr
+    _ = 2 * (2 * π * |x| + 1) / L * y := by ring
+
+lemma intervalIntegrable_FP {L : ℝ} (hL : 0 < L) {w : ℝ → ℝ}
+    (hw : IntervalIntegrable (fun y => y * w y) volume 0 L) (x : ℝ) :
+    IntervalIntegrable (fun y => w y * (psiDirac L 0 x - psiDirac L y x)) volume 0 L := by
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hL.le]
+  have hwi := hw.def'
+  rw [Set.uIoc_of_le hL.le] at hwi
+  refine Integrable.mono' (hwi.norm.const_mul (2 * |x| / L))
+    ((aestronglyMeasurable_of_mul hL hw).mul
+      (by unfold psiDirac; fun_prop : Continuous fun y => psiDirac L 0 x - psiDirac L y x).aestronglyMeasurable)
+    ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with y hy
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos hy.1]
+  calc |w y| * |psiDirac L 0 x - psiDirac L y x| ≤ |w y| * (2 * |x| / L * y) := by
+        gcongr; exact abs_psiDirac_sub_le hL hy.1.le x
+    _ = 2 * |x| / L * (y * |w y|) := by ring
+
+/-- Differentiation under the integral sign for the finite part:
+`ψ'(x) = ∫₀ᴸ w(y)(2 cos(2πx) − 2(1 − y/L) cos(2πx(1 − y/L))) dy` when `y ↦ y w(y)` is integrable on `[0, L]`.
+This identifies the diagonal `a n = ψ'(n)` of `SpecialQ` for `FP_w` with the integral of `(9)`. -/
+theorem hasDerivAt_psiFP {L : ℝ} (hL : 0 < L) {w : ℝ → ℝ}
+    (hw : IntervalIntegrable (fun y => y * w y) volume 0 L) (x₀ : ℝ) :
+    HasDerivAt (psiFP L w)
+      (∫ y in (0:ℝ)..L, w y * (2 * Real.cos (2 * π * x₀) -
+        2 * (1 - y / L) * Real.cos (2 * π * x₀ * (1 - y / L)))) x₀ := by
+  have hwm := aestronglyMeasurable_of_mul hL hw
+  rw [← Set.uIoc_of_le hL.le] at hwm
+  set C : ℝ := 2 * (2 * π * (|x₀| + 1) + 1) / L with hC
+  have hbound : ∀ᵐ t ∂(volume : Measure ℝ), t ∈ Set.uIoc 0 L → ∀ x ∈ Metric.ball x₀ 1,
+      ‖w t * (2 * Real.cos (2 * π * x) - 2 * (1 - t / L) * Real.cos (2 * π * x * (1 - t / L)))‖
+        ≤ C * ‖t * w t‖ := by
+    refine Filter.Eventually.of_forall fun t ht x hx => ?_
+    rw [Set.uIoc_of_le hL.le] at ht
+    have hxx : |x| ≤ |x₀| + 1 := by
+      have := abs_sub_abs_le_abs_sub x x₀
+      rw [Metric.mem_ball, Real.dist_eq] at hx
+      linarith
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos ht.1]
+    calc |w t| * |2 * Real.cos (2 * π * x) - 2 * (1 - t / L) * Real.cos (2 * π * x * (1 - t / L))|
+        ≤ |w t| * (2 * (2 * π * |x| + 1) / L * t) := by
+          gcongr; exact abs_derivPsi_sub_le hL ht.1.le x
+      _ ≤ |w t| * (2 * (2 * π * (|x₀| + 1) + 1) / L * t) := by
+          have := ht.1.le
+          gcongr
+      _ = C * (t * |w t|) := by rw [hC]; ring
+  have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (𝕜 := ℝ)
+    (μ := volume) (a := 0) (b := L) (F := fun x y => w y * (psiDirac L 0 x - psiDirac L y x))
+    (F' := fun x y => w y * (2 * Real.cos (2 * π * x) -
+      2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L))))
+    (x₀ := x₀) (s := Metric.ball x₀ 1) (bound := fun t => C * ‖t * w t‖)
+    (Metric.ball_mem_nhds x₀ one_pos)
+    (Filter.Eventually.of_forall fun x => (intervalIntegrable_FP hL hw x).def'.aestronglyMeasurable)
+    (intervalIntegrable_FP hL hw x₀)
+    (hwm.mul (by fun_prop : Continuous fun y : ℝ => 2 * Real.cos (2 * π * x₀) -
+      2 * (1 - y / L) * Real.cos (2 * π * x₀ * (1 - y / L))).aestronglyMeasurable)
+    hbound (hw.norm.const_mul C)
+    (Filter.Eventually.of_forall fun t _ x _ =>
+      (((hasDerivAt_psiDirac L 0 x).sub (hasDerivAt_psiDirac L t x)).const_mul (w t)).congr_deriv
+        (by simp))
+  exact key.2
+
+/-- **Proposition 4.1 for a finite part.** If `y ↦ y w(y)` is integrable on `[0, L]`, the matrix of
+`FP_w(φ) = ∫₀ᴸ w(y)(φ(0) − φ(y)) dy` satisfies `SpecialQ` with `b n = ψ(n)` and `a n = ψ'(n)` for
+`ψ(x) = FP_w(y ↦ ψ_y(x))`. This covers weights `w` that are not integrable at `0`, as the Lévy weight of the
+archimedean kernel. -/
+theorem specialQ_FP {L : ℝ} (hL : 0 < L) {w : ℝ → ℝ}
+    (hw : IntervalIntegrable (fun y => y * w y) volume 0 L) :
+    RH.ConnesVS.SpecialQ (qFP L w) (fun n => deriv (psiFP L w) n) (fun n => psiFP L w n) := by
+  have hderiv : ∀ x : ℝ, deriv (psiFP L w) x = ∫ y in (0:ℝ)..L, w y * (2 * Real.cos (2 * π * x) -
+      2 * (1 - y / L) * Real.cos (2 * π * x * (1 - y / L))) :=
+    fun x => (hasDerivAt_psiFP hL hw x).deriv
+  have hIcc : Set.uIcc 0 L = Set.Icc 0 L := Set.uIcc_of_le hL.le
+  refine ⟨fun n => ?_, fun m n hmn => ?_, fun n => ?_, fun n => ?_⟩
+  · rw [qFP, hderiv]
+    refine intervalIntegral.integral_congr fun y hy => ?_
+    rw [hIcc] at hy
+    rw [qPt_diag_psi hL le_rfl hL.le, qPt_diag_psi hL hy.1 hy.2, Complex.ofReal_re, Complex.ofReal_re,
+      (hasDerivAt_psiDirac L 0 n).deriv, (hasDerivAt_psiDirac L y n).deriv]
+    simp
+  · rw [qFP, psiFP, psiFP,
+      ← intervalIntegral.integral_sub (intervalIntegrable_FP hL hw _) (intervalIntegrable_FP hL hw _),
+      ← intervalIntegral.integral_div]
+    refine intervalIntegral.integral_congr fun y hy => ?_
+    rw [hIcc] at hy
+    rw [qPt_off_psi hL le_rfl hL.le hmn, qPt_off_psi hL hy.1 hy.2 hmn, Complex.ofReal_re,
+      Complex.ofReal_re]
+    ring
+  · rw [hderiv, hderiv]
+    refine intervalIntegral.integral_congr fun y _ => ?_
+    simp only [Int.cast_neg, mul_neg, neg_mul, Real.cos_neg]
+  · rw [psiFP, psiFP, ← intervalIntegral.integral_neg]
+    refine intervalIntegral.integral_congr fun y _ => ?_
+    simp only [Int.cast_neg, psiDirac_neg]
+    ring
+
+/-- The Lévy weight `w(u) = 2e^{−u/2}/(1 − e^{−2u})`, equal to `Σ_n 2e^{−(2n+½)u}` for `u > 0`. -/
+noncomputable def levyW (u : ℝ) : ℝ := 2 * Real.exp (-u / 2) / (1 - Real.exp (-2 * u))
+
+/-- The archimedean pairing on `[0, L]`: `c_L φ(0) + ½ ∫₀ᴸ w(y)(φ(0) − φ(y)) dy`, `c_L = (k(0) + ∫_L^∞ w)/2`. -/
+noncomputable def archPair (L : ℝ) (φ : ℝ → ℝ) : ℝ :=
+  (RH.Thesis.archKernel 0 + ∫ u in Set.Ioi L, levyW u) / 2 * φ 0
+    + (1 / 2) * ∫ y in (0:ℝ)..L, levyW y * (φ 0 - φ y)
+
+lemma measurable_levyW : Measurable levyW := by
+  unfold levyW; fun_prop
+
+lemma levyW_nonneg {u : ℝ} (hu : 0 < u) : 0 ≤ levyW u := by
+  unfold levyW
+  have : Real.exp (-2 * u) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have : 0 < Real.exp (-u / 2) := Real.exp_pos _
+  positivity
+
+lemma abs_mul_levyW_le {y : ℝ} (hy : 0 < y) : |y * levyW y| ≤ 1 + 2 * y := by
+  have he2 : Real.exp (-2 * y) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hd : 0 < 1 - Real.exp (-2 * y) := by linarith
+  have he1 : Real.exp (-y / 2) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have he1' : 0 < Real.exp (-y / 2) := Real.exp_pos _
+  have h3 : (1 + 2 * y) * Real.exp (-2 * y) ≤ 1 := by
+    have h := Real.add_one_le_exp (2 * y)
+    have hm := mul_le_mul_of_nonneg_right h (Real.exp_pos (-2 * y)).le
+    rw [← Real.exp_add, show 2 * y + -2 * y = 0 by ring, Real.exp_zero] at hm
+    linarith
+  rw [abs_of_nonneg (mul_nonneg hy.le (levyW_nonneg hy)), levyW, mul_div_assoc', div_le_iff₀ hd]
+  nlinarith
+
+/-- `y ↦ y w(y)` is integrable on `[0, L]` for the Lévy weight: the hypothesis of `specialQ_FP`. -/
+theorem intervalIntegrable_mul_levyW {L : ℝ} (hL : 0 < L) :
+    IntervalIntegrable (fun y => y * levyW y) volume 0 L := by
+  rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hL.le]
+  refine Measure.integrableOn_of_bounded (M := 1 + 2 * L) measure_Ioc_lt_top.ne
+    (measurable_id.mul measurable_levyW).aestronglyMeasurable ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with y hy
+  rw [Real.norm_eq_abs]
+  exact (abs_mul_levyW_le hy.1).trans (by linarith [hy.2])
+
+/-- The Lévy weight is integrable on `(L, ∞)` for `L > 0`, so the constant `c_L` of `archPair` is a genuine
+integral. -/
+theorem integrableOn_levyW_Ioi {L : ℝ} (hL : 0 < L) : IntegrableOn levyW (Set.Ioi L) := by
+  have he : Real.exp (-2 * L) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hd : 0 < 1 - Real.exp (-2 * L) := by linarith
+  refine Integrable.mono' ((exp_neg_integrableOn_Ioi L (b := 1 / 2) (by norm_num)).const_mul
+    (2 / (1 - Real.exp (-2 * L)))) measurable_levyW.aestronglyMeasurable ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
+  have hu0 : 0 < u := hL.trans hu
+  have hdu : 1 - Real.exp (-2 * L) ≤ 1 - Real.exp (-2 * u) := by
+    have hu' : L < u := hu
+    have : Real.exp (-2 * u) ≤ Real.exp (-2 * L) := Real.exp_le_exp.mpr (by linarith)
+    linarith
+  rw [Real.norm_eq_abs, abs_of_nonneg (levyW_nonneg hu0), levyW,
+    show -(1 / 2) * u = -u / 2 by ring, div_mul_eq_mul_div, mul_comm (2 : ℝ)]
+  exact div_le_div_of_nonneg_left (by positivity) hd hdu
+
+/-- The matrix of the archimedean pairing in the basis `U_n`: `q_{mn} = archPair L k_{mn}` with
+`k_{mn}(y) = (U_m* ∗ U_n)(y) + (U_m* ∗ U_n)(−y)`. -/
+noncomputable def qArch (L : ℝ) (m n : ℤ) : ℝ := archPair L (fun y => (qPt L y m n).re)
+
+/-- `ψ(x) = archPair L (y ↦ ψ_y(x))`, the function `ψ` of Proposition 4.1 for the archimedean pairing. -/
+noncomputable def psiArch (L : ℝ) (x : ℝ) : ℝ := archPair L (fun y => psiDirac L y x)
+
+/-- **Proposition 4.1 for the archimedean pairing.** For `L > 0`, the matrix of
+`φ ↦ c_L φ(0) + ½ ∫₀ᴸ w(y)(φ(0) − φ(y)) dy` (Lévy weight `w`) satisfies `SpecialQ` with `b n = ψ(n)` and
+`a n = ψ'(n)` for `ψ(x) = archPair L (y ↦ ψ_y(x))`.
+On the path: the `SpecialQ` hypothesis of `theorem_6_1` for the kernel of the archimedean term of the Weil form,
+read through the Lévy form of that term (the identification is not part of the statement). -/
+theorem specialQ_arch {L : ℝ} (hL : 0 < L) :
+    RH.ConnesVS.SpecialQ (qArch L) (fun n => deriv (psiArch L) n) (fun n => psiArch L n) := by
+  set c : ℝ := (RH.Thesis.archKernel 0 + ∫ u in Set.Ioi L, levyW u) / 2 with hc
+  have hw := intervalIntegrable_mul_levyW hL
+  have h := specialQ_add (specialQ_smul c (specialQ_delta hL le_rfl hL.le))
+    (specialQ_smul (1 / 2) (specialQ_FP hL hw))
+  refine specialQ_congr h (fun m n => rfl) (fun n => ?_) (fun n => rfl)
+  have hd : HasDerivAt (psiArch L)
+      (c * deriv (psiDirac L 0) n + 1 / 2 * deriv (psiFP L levyW) n) n :=
+    ((hasDerivAt_psiDirac L 0 n).differentiableAt.hasDerivAt.const_mul c).add
+      ((hasDerivAt_psiFP hL hw n).differentiableAt.hasDerivAt.const_mul (1 / 2))
+  rw [hd.deriv]
+
+open scoped ArithmeticFunction in
+/-- **The Weil kernel at level `x`.** For `x > 1` and `L = log x`, the sum of the archimedean pairing, the pole
+density `2 cosh(y/2)` and the prime comb `−Σ_{1 ≤ k ≤ ⌊x⌋} Λ(k) k^{−1/2} δ_{log k}` gives a matrix satisfying
+`SpecialQ`. On the path: the `SpecialQ` hypothesis of `theorem_6_1` for the kernel shape of the whole Weil form at
+level `x` (that identification is not part of the statement). -/
+theorem specialQ_weilKernel {x : ℝ} (hx : 1 < x) :
+    RH.ConnesVS.SpecialQ
+      (fun m n => qArch (Real.log x) m n +
+        (qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) m n +
+          qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k)) (fun k => Real.log k) m n))
+      (fun n => deriv (psiArch (Real.log x)) n +
+        (deriv (psiDensity (Real.log x) fun y => 2 * Real.cosh (y / 2)) n +
+          deriv (psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k))
+            (fun k => Real.log k)) n))
+      (fun n => psiArch (Real.log x) n +
+        (psiDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) n +
+          psiDiracComb (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(Λ k / Real.sqrt k))
+            (fun k => Real.log k) n)) :=
+  specialQ_add (specialQ_arch (Real.log_pos hx)) (specialQ_pole_primeComb hx)
 
 end RH.ConnesVSQuad

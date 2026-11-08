@@ -1,7 +1,7 @@
 # connes_quadratic — Connes–van Suijlekom 2025, the pieces not yet in Lean, against the sealed `RH.ConnesVS` and the intake
 
 Tom: "download pdf into refs, read and see if any math we can lift and formalize to help us", then "okkay formalize and see how
-they compare to the sealed and intake", "I've definely done topelienz before", "we have the lean mcp".
+they compare to the sealed and intake", "I've definely done topelienz before", "we have the lean mcp", then "Yes, archimedean part".
 
 Source: `literature/papers/connes2025quadraticforms.pdf` (arXiv:2511.23257v1, read in full from the PDF; note
 `literature/papers/connes2025quadraticforms.md`). The paper's §§5–6 were formalized on 2026-10-31 from the HTML rendering
@@ -17,8 +17,9 @@ not in the DAG, not in the lock.
 | file | decls | what | proved by |
 |---|---|---|---|
 | `Toeplitz.lean` | 13 | Cor. 1.1 / Prop. 2.2 + Lee–Yang hookup | orchestrator |
-| `Prop41.lean` | 32 | Prop. 4.1, eqs. (8)–(9), `SpecialQ` for Diracs, densities, pole, prime comb | Opus subagent, re-checked here |
+| `Prop41.lean` | 48 | Prop. 4.1, eqs. (8)–(9), `SpecialQ` for Diracs, densities, pole, prime comb; finite parts, the archimedean pairing, the whole Weil kernel (§4) | Opus subagent, re-checked here |
 | `Gaps.lean` | 16 | `hU` removed; `ftl2` = transform of an L² function; Thm 6.1 in function form | Opus subagent, re-checked here |
+| `ArchLevy.lean` | 26 | the sealed archimedean term (and the whole `weilForm`) on windows as the same pairing on `[0, log x]` (§4) | Opus subagent, re-checked here |
 
 ## 1. `Toeplitz.lean` — kernel polynomials of PSD Toeplitz matrices have their zeros on the unit circle
 
@@ -63,13 +64,11 @@ remark `qPt_zero`, and then the sealed `RH.ConnesVS.SpecialQ` (used verbatim) fo
 (`specialQ_pole_primeComb`). No error found in (8), (9) or Prop. 4.1 (one unbalanced parenthesis in its proof, p. 7).
 
 **Against the sealed.** `RH.ConnesVS.theorem_6_1` takes `SpecialQ q a b` as a hypothesis and nothing in the DAG proved it for
-any kernel; it now holds, in intake, for the Weil kernel's prime and pole shapes at every level `x > 1`. What `theorem_6_1`
-still needs is unchanged: H1 (lower bound), H2 (spectral gap on `ξ^⊥`), H3 (even trial vectors), and the archimedean part,
-a log-singular distribution that is neither a Dirac combination nor an L¹ density (not covered).
-**Against the intake.** Confirms the reading of the 2026-10-31 NOTES §4 for the prime and pole parts (kernel `D̃(w − w′)`), but
-only as kernel shapes: that these kernels give `weilForm` on even windows (shift `[0, L] → [−L/2, L/2]`, `2M₋M₊ = 2M₀²` on even
-`g`) is not proved; NOTES §4's caveat stands (on odd `g` the translation-invariant pole term is `−2M₋²`, not what `weilForm`
-computes). Contact, reading only: `level_three` Route 2 (exact `LDLᵀ` on a finite basis) could use these closed-form Fourier-basis
+any kernel; it now holds, in intake, for the whole Weil kernel at every level `x > 1` (§4 below). What `theorem_6_1` still
+needs is unchanged: H1 (lower bound), H2 (spectral gap on `ξ^⊥`), H3 (even trial vectors).
+**Against the intake.** Confirms the reading of the 2026-10-31 NOTES §4 (kernel `D̃(w − w′)`), now with the function-level
+identity proved (§4 below). NOTES §4's caveat stands: on odd `g` the translation-invariant pole term is `−2M₋²`, not what
+`weilForm` computes, so the identity is for even windows only. Contact, reading only: `level_three` Route 2 (exact `LDLᵀ` on a finite basis) could use these closed-form Fourier-basis
 entries `(ψ(m) − ψ(n))/(m − n)` for the prime and pole blocks; the archimedean block is the part that needs the Lévy-energy closed
 forms there.
 
@@ -90,8 +89,38 @@ zeros are real, so no sealed conclusion is wrong, but the docstring of `ftl2` in
 **Also against the intake.** The 2026-10-31 NOTES §2 step 6 records a typo "ε/δ for √(ε/δ)" in the proof of Thm 6.1; the PDF (p. 13)
 has `‖β‖² ≤ ε/δ` and then `√(ε/δ)`, correctly; the "typo" came from the HTML rendering.
 
+## 4. The archimedean part, and the whole Weil form as one distribution on `[0, log x]`
+
+Tom: "Yes, archimedean part". The archimedean term is neither a Dirac combination nor an L¹ density: with the Lévy weight
+`w(u) = 2e^{−u/2}/(1 − e^{−2u}) = Σ_n 2e^{−(2n+½)u}` (`~ 1/u` at `0`) it is the finite-part distribution
+`D_arch = c_L δ₀ + ½ FP_w`, `FP_w(φ) = ∫₀ᴸ w(y)(φ(0) − φ(y)) dy`, `c_L = (k(0) + ∫_L^∞ w)/2`; `archPair L` is that pairing
+(same text in both files, as are `levyW` and `convStar`).
+
+**Matrix side (`Prop41.lean`, last section).** `specialQ_FP`: any finite part with `y·w(y)` integrable on `[0, L]` gives
+`SpecialQ` with `a = ψ′`, `b = ψ` (differentiation under the integral, `hasDerivAt_psiFP`); `intervalIntegrable_mul_levyW`
+(`|y·w(y)| ≤ 1 + 2y`); `specialQ_arch` for `qArch L m n = archPair L (y ↦ Re k_{mn}(y))`; `specialQ_weilKernel`: arch + pole
+density + prime comb at `L = log x`. Note: `SpecialQ` holds for every value of the `δ₀` coefficient `c_L` (the paper's
+`λ`-shift), so the constant `k(0)` plays no role in it.
+
+**Function side (`ArchLevy.lean`).** `levyEnergy_eq_integral`: the sealed `levyEnergy g = ∫_0^∞ w(u)(‖g‖² − A_g(u)) du` (tsum/integral
+swap; summability of `levyTerm` from `pairing_term`, `hasSum_termK`, `archWin_all`); `levyEnergy_eq_split` at `L = log x`;
+`arch_eq_archPair`: the sealed archimedean term `(1/π)∫₀^∞ ĝ²k` of a window equals `archPair (log x) (y ↦ 2A_g(y))`
+(through the sealed `arch_eq_levy`); `convStar_add_neg_ofReal`: `(G* ∗ G)(y) + (G* ∗ G)(−y) = 2A_g(y)` for real `g`;
+`two_poleMoment_sq`: `2M₀² = ∫₀ᴸ 2cosh(y/2)·2A_g(y) dy` (Fubini, evenness); `neg_two_primeComb`; and
+`weilForm_eq_pairing_convStar`: for every window of level `x > 1`,
+`weilForm x g = Pair_x(y ↦ Re((G* ∗ G)(y) + (G* ∗ G)(−y)))` with `Pair_x` = pole density + `archPair` + prime Diracs.
+
+**So.** The matrix that gets `SpecialQ` (`specialQ_weilKernel`) is `Pair_x` applied to `y ↦ Re((U_m* ∗ U_n)(y) + (U_m* ∗ U_n)(−y))`,
+and the sealed `weilForm x` on windows is the same `Pair_x` applied to `y ↦ Re((G* ∗ G)(y) + (G* ∗ G)(−y))`: the Weil form at level
+`x` is, in Lean, the form of one real distribution on `[0, log x]` in the sense of the paper's §4, the class of its Theorem 6.1.
+The link is that the same pairing is written in both files (not a single Lean statement across them; intake files do not
+import each other). Windows live on `[−L/2, L/2]`, `U_n` on `[0, L]`; the pairing only sees lags in `[0, L]`.
+**What it leaves.** `theorem_6_1` for the Weil form now needs only H1–H3 for `trunc` of this matrix. Reading, not proved: H1
+(a lower bound) looks within reach (`FP_w(φ_{f,f}) ≥ 0` by Cauchy–Schwarz since `w ≥ 0`; pole and prime parts are bounded on
+`L²[0, L]`); H2 (isolated simple minimum) and H3 (its eigenvector even and approximable by even truncations) are Connes's open
+list; and the conclusion is real zeros of the ground state's transform, not positivity, so `widen_core` is untouched.
+
 ## What none of this does
 Nothing here touches `RH.Stitch.TransferStep.widen_core`: the paper assumes the form is bounded below and never uses or yields
 positivity. The open inputs on the Connes–van Suijlekom route remain H1–H3 for the actual Weil form (simplicity and evenness of
-its ground state; Connes's list), the archimedean `SpecialQ`, and the convergence of the ground-state transforms to Ξ
-(Connes–Consani–Moscovici). On the Toeplitz route the open input is `hconv` of `rh_of_toeplitz_kernels`.
+its ground state; Connes's list) and the convergence of the ground-state transforms to Ξ (Connes–Consani–Moscovici). On the Toeplitz route the open input is `hconv` of `rh_of_toeplitz_kernels`.
