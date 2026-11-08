@@ -132,7 +132,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h1>Zeros and the Weil form</h1>
   <nav><a href="#bal-s">Two ways</a><a href="#off-s">Off the line</a><a href="#cnt-s">Counting</a></nav>
   <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
@@ -418,7 +418,7 @@ $('xs').addEventListener('input', e => { X = +e.target.value; cancelAnimationFra
 $('ws').addEventListener('input', e => { OM = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(renderBalance); });
 $('mode').addEventListener('change', renderMap);
 renderFacts(); renderBalance(); renderCount(); renderZ();
-let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { renderBalance(); renderCount(); renderZ(); }, 120); });
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderBalance(); renderCount(); renderZ(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>

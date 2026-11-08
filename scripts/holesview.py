@@ -288,7 +288,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h1>Holes in the proof</h1>
   <nav><a href="#map-s">The holes</a><a href="#margin-s">The live hole's margin</a><a href="#ways-s">Ways in</a></nav>
   <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="brandt.html">Brandt joins</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
@@ -452,7 +452,7 @@ function renderWays(){
 }
 
 renderMap(); renderMargin(); renderWays();
-let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(renderMargin, 120); });
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderMargin, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>

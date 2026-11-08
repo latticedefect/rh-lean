@@ -141,7 +141,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <a href="#ladder-s">Ladder</a><a href="#chain-s">Chain</a><a href="#explore-s">One window</a><a href="#frontier-s">Frontier</a>
   </nav>
   <span class="spacer"></span>
-  <nav><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros and the Weil form</a><a href="holes.html">Holes</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros and the Weil form</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
@@ -632,7 +632,7 @@ function renderFrontier(){
 }
 
 renderTop(); renderLadder(); renderSpine(); renderFrontier(); setX(3);
-let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { renderLadder(); renderExplorer(); renderFrontier(); }, 120); });
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderLadder(); renderExplorer(); renderFrontier(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>
