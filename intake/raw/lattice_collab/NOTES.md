@@ -147,3 +147,17 @@ proof rebuilds each input for the box from Mathlib at the pin:
 So Seth's gate, with his taper, his window and his constant `½ log(t/2π)`, is our truncated Weil form on his box wave up to
 `o(1)` at large height; his desert bound `G(X, t) ≤ ½ log(t/2π) + O(1)` is the statement that `weilForm X (boxWave X t)` is
 bounded below at large height.
+
+## His desert bound where our sealed UV dominance reaches (Tom: "can we use that to solve RH", "don't we have that peice in our stuff")
+
+`pin/SethWindow.lean` (54 theorems; `lake env lean`, no errors; standard axioms):
+
+- `abs_gate_le`: `|G(X, t)| ≤ S_X = Σ_{n≤X} Λ(n)/√n` (his taper lies in `[0, 1]`).
+- **`desert_bound_of_uv`**: for `X > 1` and `t ≥ 2π e^{1 + 2 S_X}`, `G(X, t) ≤ ½ log(t/2π) + 17/(2t)`, from the sealed
+  `RH.Plans.DigammaFix.ArchLogSharp.uv_dominance_sharp` (`|P| ≤ S`, `τ ≥ 2π e^{1+2S}` ⇒ `2P ≤ k(τ)`) and `archKernel_le_log_sharp`.
+
+`S_X ≈ 2√X`, so this is his desert bound for `X` up to about `(log t)²/16`, i.e. his exponent `a < 2`, unconditionally and
+without the box identity. The rest is the low-frequency part, and the DAG already has it exactly: `RH.Bet.photonFree_iff_S3`
+(photon-free positivity, hence RH, iff the infrared compensation `S3 x (Tcut x)` at every level), `RH.Bet.S3_iff_pfAt`, and the
+sealed negative `RH.Bet.bet_S2_fails` (the uncertainty-principle form `LeakAt` of that compensation fails for every
+`x ≥ e^8` at large cuts). So the piece that would close RH is not in the DAG; it is `S3` itself, and its simplest form is refuted.

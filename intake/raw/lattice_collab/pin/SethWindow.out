@@ -9,4 +9,4 @@
 'RH.Connections.SethWindow.arch_eq_levy_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.SethWindow.arch_box_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.SethWindow.weilForm_box_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
-lake env lean $D  16.07s user 6.84s system 339% cpu 6.753 total
+'RH.Connections.SethWindow.desert_bound_of_uv' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,6 +19,7 @@ import Theorems.Thm_RH_BerryKeating_Density_archKernel_sub_log_tendsto
 import Theorems.Thm_RH_Plans_DigammaFix_ArchLogSharp_archKernel_le_log_sharp
 import Theorems.Thm_RH_Thesis_Golden_archKernel_mono
 import Theorems.Thm_RH_ArchEnclosure_continuous_archKernel
+import Theorems.Thm_RH_Plans_DigammaFix_ArchLogSharp_uv_dominance_sharp
 
 open MeasureTheory Set Real
 open scoped ArithmeticFunction
@@ -1166,6 +1167,65 @@ theorem weilForm_box_tendsto (hX : 1 < X) :
 
 end boxArch
 
+/-! ## His desert bound where the sealed UV dominance reaches -/
+
+section desert
+
+open RH.Thesis
+
+/-- `|G(X, t)| ≤ S_X = Σ_{n ≤ X} Λ(n)/√n`: his taper lies in `[0, 1]`. -/
+lemma abs_gate_le {X : ℝ} (hX : 1 < X) (t : ℝ) :
+    |DesertOctavian.originalMangoldtGate X t| ≤
+      ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) := by
+  have hL : 0 < Real.log X := Real.log_pos hX
+  unfold DesertOctavian.originalMangoldtGate
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have hsub : Finset.Icc 2 ⌊X⌋₊ ⊆ Finset.Icc 1 ⌊X⌋₊ := by
+    intro n hn
+    have h := Finset.mem_Icc.mp hn
+    exact Finset.mem_Icc.mpr ⟨by omega, h.2⟩
+  refine (Finset.sum_le_sum fun n hn => ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg hsub
+    (fun n _ _ => div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)))
+  have h := Finset.mem_Icc.mp hn
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
+  have hnX : (n : ℝ) ≤ X := le_trans (by exact_mod_cast h.2) (Nat.floor_le (by linarith))
+  have hlog0 : 0 ≤ Real.log n := Real.log_nonneg hn1
+  have hlogX : Real.log n ≤ Real.log X := Real.log_le_log (by linarith) hnX
+  have hr0 : 0 ≤ 1 - Real.log n / Real.log X := by
+    rw [sub_nonneg, div_le_one hL]; exact hlogX
+  have hr1 : 1 - Real.log n / Real.log X ≤ 1 := by
+    have : 0 ≤ Real.log n / Real.log X := div_nonneg hlog0 hL.le
+    linarith
+  have hrp : (n : ℝ) ^ (-(1 : ℝ) / 2) = (Real.sqrt n)⁻¹ := by
+    rw [neg_div, Real.rpow_neg (Nat.cast_nonneg n), ← Real.sqrt_eq_rpow]
+  unfold DesertTransfer.gateWeight
+  rw [hrp, abs_mul, abs_mul, abs_mul, abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg,
+    abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)), abs_of_nonneg hr0]
+  have hc := Real.abs_cos_le_one (t * Real.log n)
+  have hΛ : 0 ≤ ArithmeticFunction.vonMangoldt n * (Real.sqrt n)⁻¹ :=
+    mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))
+  calc ArithmeticFunction.vonMangoldt n * (Real.sqrt n)⁻¹ * (1 - Real.log n / Real.log X) * |Real.cos (t * Real.log n)|
+      ≤ ArithmeticFunction.vonMangoldt n * (Real.sqrt n)⁻¹ * 1 * 1 := by gcongr
+    _ = ArithmeticFunction.vonMangoldt n / Real.sqrt n := by rw [div_eq_mul_inv]; ring
+
+/-- **His desert bound, wherever the sealed UV dominance reaches.** For `X > 1` and `t ≥ 2π e^{1 + 2 S_X}`,
+`G(X, t) ≤ ½ log(t/2π) + 17/(2t)` (`RH.Plans.DigammaFix.ArchLogSharp.uv_dominance_sharp`, `archKernel_le_log_sharp`). -/
+theorem desert_bound_of_uv {X t : ℝ} (hX : 1 < X)
+    (ht : 2 * Real.pi * Real.exp (1 + 2 * ∑ n ∈ Finset.Icc 1 ⌊X⌋₊,
+      ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ)) ≤ t) :
+    DesertOctavian.originalMangoldtGate X t ≤ 1 / 2 * Real.log (t / (2 * Real.pi)) + 17 / (2 * t) := by
+  set S := ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) with hS
+  have hS0 : 0 ≤ S := Finset.sum_nonneg fun n _ =>
+    div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)
+  have h1 := RH.Plans.DigammaFix.ArchLogSharp.uv_dominance_sharp hS0 (abs_gate_le hX t) ht
+  have he : 1 ≤ Real.exp (1 + 2 * S) := Real.one_le_exp (by linarith)
+  have h3 : 3 ≤ t := by nlinarith [Real.pi_gt_three]
+  have h2 := RH.Plans.DigammaFix.ArchLogSharp.archKernel_le_log_sharp h3
+  have : 17 / t = 2 * (17 / (2 * t)) := by field_simp
+  linarith
+
+end desert
+
 end RH.Connections.SethWindow
 
 #print axioms RH.Connections.SethWindow.autocorr_boxWave
@@ -1177,3 +1237,4 @@ end RH.Connections.SethWindow
 #print axioms RH.Connections.SethWindow.arch_eq_levy_box
 #print axioms RH.Connections.SethWindow.arch_box_tendsto
 #print axioms RH.Connections.SethWindow.weilForm_box_tendsto
+#print axioms RH.Connections.SethWindow.desert_bound_of_uv
