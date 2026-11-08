@@ -79,6 +79,7 @@ h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
 .seg button.on{background:var(--ink);color:var(--panel)}
 .btn{font:inherit;font-size:13px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--soft)}
+.btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .grid-sp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:860px){.grid-sp{grid-template-columns:1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -238,7 +239,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
     <div class="ctl"><label for="k3d">rung D = <b id="k3dv"></b></label><input id="k3d" type="range" min="2" max="32" step="0.01" value="8"></div>
     <div><span class="seg" id="k3seg"></span></div>
-    <button class="btn" id="k3play" type="button">Move the horizon</button>
+    <button class="btn" id="k3play" type="button">Move the horizon</button><button class="btn" id="k3flip" type="button">Flip r ↦ 2M − r</button><button class="btn" id="k3floop" type="button">Keep flipping</button>
     <div><span style="font-size:13px;color:var(--muted);margin-right:8px">scale</span><span class="seg" id="k3scale"><button type="button" data-s="fixed">fixed: see it move</button><button type="button" data-s="fit" class="on">fit: see the shape</button></span></div>
     <div class="ctl" style="min-width:200px"><label for="k3b">an off-line zero at β + 18i, β = <b id="k3bv"></b></label><input id="k3b" type="range" min="0.5" max="0.95" step="0.005" value="0.5"></div>
   </div></div>
@@ -764,6 +765,7 @@ function renderFanStrip(){
 $('fb').addEventListener('input', e => { FB = +e.target.value; renderFan(); });
 
 // ---------- the rungs as Kerr holes, in 3D ----------
+let K3U = 0, K3FL = 0, K3FLON = false;
 let K3D = 8, K3B = 0.5, K3SCALE = 'fit', K3PLAY = 0, K3T0 = performance.now(), K3A = {yaw: 0.5, pitch: 0.32}, K3F = {yaw: -0.72, pitch: 0.38};
 const kerrOf = D => { const M = D / 4, a = Math.sqrt(D - 1) / 2, sq = Math.sqrt(Math.max(0, M * M - a * a)); const rp = M + sq, rm = M - sq;
   return {M, a, rp, rm, kp: (rp - rm) / (2 * (rp * rp + a * a)), km: (rp - rm) / (2 * (rm * rm + a * a)), op: a / (rp * rp + a * a), om: a / (rm * rm + a * a)}; };
@@ -784,13 +786,16 @@ function drawK3A(time){
   const sp = 0.9 * time / 1000, blue = css('--c1'), mag = css('--c2'), mut = css('--muted'), ink = css('--ink');
   // spin axis
   { const [x1, y1] = to(0, 0, -1.25 * k.rp - 1), [x2, y2] = to(0, 0, 1.25 * k.rp + 1); g.strokeStyle = mut; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
-  surf(th => k.M + Math.sqrt(Math.max(0, k.M * k.M - k.a * k.a * Math.cos(th) ** 2)), 12, 3, sp * k.op, mut, 0.32, 1);
-  surf(() => k.rp, 14, 5, sp * k.op, blue, 0.85, 1.3);
+  const u = K3U, fl = r => (1 - u) * r + u * (2 * k.M - r), ergo = th => Math.sqrt(Math.max(0, k.M * k.M - k.a * k.a * Math.cos(th) ** 2));   // the flip r ↦ 2M − r, u of the way
+  surf(th => fl(k.M + ergo(th)), 12, 3, sp * k.op, mut, 0.32, 1);
+  surf(th => fl(k.M - ergo(th)), 8, 2, sp * k.om, mut, 0.3, 1, [2, 3]);
+  surf(() => fl(k.rp), 14, 5, sp * k.op, blue, 0.85, 1.3);
   surf(() => k.M, 2, 1, 0, mag, 0.75, 1.3, [5, 4]);
-  surf(() => k.rm, 10, 3, sp * k.om, blue, 0.45, 1);
-  g.strokeStyle = ink; g.lineWidth = 2.2; g.beginPath(); for (let j = 0; j <= 80; j++){ const ph = TAU * j / 80, [X, Y] = to(k.a * Math.cos(ph), k.a * Math.sin(ph), 0); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke();
+  surf(() => fl(k.rm), 10, 3, sp * k.om, blue, 0.45, 1);
+  { const rr = Math.sqrt(fl(0) ** 2 + k.a * k.a); g.strokeStyle = ink; g.lineWidth = 2.2; g.beginPath(); for (let j = 0; j <= 80; j++){ const ph = TAU * j / 80, [X, Y] = to(rr * Math.cos(ph), rr * Math.sin(ph), 0); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke(); }
+  if (u > 0.001){ g.font = '600 12px ' + css('--sans'); g.fillStyle = css('--ink'); g.fillText(`r ↦ 2M − r: ${(100 * u).toFixed(0)}% of the way`, 10, 18); }
   const lab = (t, x, y, z, col) => { const [X, Y] = to(x, y, z); g.font = '600 11.5px ' + css('--sans'); g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(t, X + 6, Y); g.fillStyle = col; g.fillText(t, X + 6, Y); };
-  const rq = Math.sqrt(k.M * k.M + k.a * k.a); lab('r₊ = ' + k.rp.toFixed(2), 0, 0, k.rp, blue); lab('r₋ = ½', Math.sqrt(k.rm * k.rm + k.a * k.a), 0, -0.45 * k.rp - 0.3, blue);
+  const rq = Math.sqrt(k.M * k.M + k.a * k.a); lab((u > 0.5 ? 'was r₊, now r = ' : 'r₊ = ') + fl(k.rp).toFixed(2), 0, 0, fl(k.rp), blue); lab((u > 0.5 ? 'was r₋, now r = ' : 'r₋ = ') + fl(k.rm).toFixed(2), Math.sqrt(fl(k.rm) ** 2 + k.a * k.a), 0, -0.45 * k.rp - 0.3, blue);
   if (K3D > 2.3) lab('M = ' + k.M.toFixed(2), -rq * 0.75, 0, rq * 0.62, mag); }
 function drawK3B(){
   const {g, W} = setupCanvas('w-k3b', 'c-k3b', 520), c = W / 2, P = proj3(K3F), S = W / 2 / 2.0;
@@ -798,31 +803,33 @@ function drawK3B(){
   const to = (D, re, im) => { const q = P(X(D), Y(re), Z(im)); return [c + S * q[0], c - S * q[1]]; };
   const line = (a, b, col, alpha, lw, dash) => { const [x1, y1] = to(...a), [x2, y2] = to(...b); g.strokeStyle = col; g.globalAlpha = alpha; g.lineWidth = lw; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.globalAlpha = 1; g.setLineDash([]); };
   const quad = (pts, col, alpha) => { g.fillStyle = col; g.globalAlpha = alpha; g.beginPath(); pts.forEach((p0, i) => { const [x, y] = to(...p0); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.globalAlpha = 1; };
+  const fx = (D, re) => (1 - K3U) * re + K3U * (D / 2 - re), F = q => [q[0], fx(q[0], q[1]), q[2]];   // the rung's mirror w ↦ D/2 − w, K3U of the way
+  const lineF = (a, b, ...r) => line(F(a), F(b), ...r), quadF = (pts, col, alpha) => quad(pts.map(F), col, alpha);
   const blue = css('--c1'), mag = css('--c2'), mut = css('--muted'), red = css('--div-neg'), ink = css('--ink'), band = css('--band');
   // floor: the band and the lattice lines
   quad([[2, 0, 0], [4, 0, 0], [4, 1.5, 0], [2, 0.5, 0]], mut, 0.18);
   for (const D of [8, 16, 24, 32]) line([D, 0, 0], [D, (D - 1) / 2, 0], mut, 0.5, 1);
-  line([2, 1, 0], [32, 1, 0], mut, 0.6, 1); for (let j = 1; j <= 7; j++) line([4 + 4 * j, 1, 0], [32, 15 - 2 * j, 0], ink, 0.55, 1.1, [2, 3]);
+  lineF([2, 1, 0], [32, 1, 0], mut, 0.6, 1); for (let j = 1; j <= 7; j++) lineF([4 + 4 * j, 1, 0], [32, 15 - 2 * j, 0], ink, 0.55, 1.1, [2, 3]);
   line([2, 0, 0], [32, 0, 0], mut, 0.7, 1); line([2, 0, 0], [2, 0, 50], mut, 0.5, 1); line([32, 0, 0], [32, 16, 0], mut, 0.5, 1);
   // the three sheets
-  const sheet = (F, col, alpha) => { quad([[2, 0.5, 0], [32, F(32), 0], [32, F(32), 50], [2, 0.5, 50]], col, alpha); line([2, 0.5, 50], [32, F(32), 50], col, 0.5, 1); line([2, 0.5, 0], [32, F(32), 0], col, 0.5, 1); line([32, F(32), 0], [32, F(32), 50], col, 0.5, 1); };
+  const sheet = (S, col, alpha) => { quadF([[2, 0.5, 0], [32, S(32), 0], [32, S(32), 50], [2, 0.5, 50]], col, alpha); lineF([2, 0.5, 50], [32, S(32), 50], col, 0.5, 1); lineF([2, 0.5, 0], [32, S(32), 0], col, 0.5, 1); lineF([32, S(32), 0], [32, S(32), 50], col, 0.5, 1); };
   sheet(() => 0.5, blue, 0.07); sheet(D => D / 4, mag, 0.06); sheet(D => (D - 1) / 2, blue, 0.07);
   line([2, 0.5, 0], [2, 0.5, 50], ink, 0.8, 2);
   // ζ's threads: each zero on the inner sheet, and its copy riding the outer sheet
-  for (const gm of ZZ){ if (gm > 50) continue; line([2, 0.5, gm], [32, 0.5, gm], blue, 0.55, 1.2); line([2, 0.5, gm], [32, 15.5, gm], blue, 0.55, 1.2); }
+  for (const gm of ZZ){ if (gm > 50) continue; lineF([2, 0.5, gm], [32, 0.5, gm], blue, 0.55, 1.2); lineF([2, 0.5, gm], [32, 15.5, gm], blue, 0.55, 1.2); }
   // the cusp forms' zeros on the corner sheet
-  const dot = (D, re, im, col, r) => { const [x, y] = to(D, re, im); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.strokeStyle = css('--panel'); g.lineWidth = 1; g.stroke(); };
+  const dot = (D, re, im, col, r) => { const [x, y] = to(D, fx(D, re), im); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.strokeStyle = css('--panel'); g.lineWidth = 1; g.stroke(); };
   for (const gm of ZDELz) dot(24, 6, gm, mag, 3.2); for (const gm of ZDE4z) dot(32, 8, gm, mag, 3.2);
   // the slice at rung D: its three lines and the zeros on it
-  const D = K3D; for (const re of [0.5, D / 4, (D - 1) / 2]) line([D, re, 0], [D, re, 50], re === D / 4 ? mag : blue, 0.95, 2.2);
-  line([D, 0.5, 0], [D, (D - 1) / 2, 0], ink, 0.6, 1.4, [3, 3]); line([D, 0.5, 50], [D, (D - 1) / 2, 50], ink, 0.6, 1.4, [3, 3]);
+  const D = K3D; for (const re of [0.5, D / 4, (D - 1) / 2]) lineF([D, re, 0], [D, re, 50], re === D / 4 ? mag : blue, 0.95, 2.2);
+  lineF([D, 0.5, 0], [D, (D - 1) / 2, 0], ink, 0.6, 1.4, [3, 3]); lineF([D, 0.5, 50], [D, (D - 1) / 2, 50], ink, 0.6, 1.4, [3, 3]);
   for (const gm of ZZ){ if (gm > 50) continue; dot(D, 0.5, gm, blue, 3.6); dot(D, (D - 1) / 2, gm, blue, 3.6); }
   // a zero off the line
   if (K3B > 0.5025){ const b = K3B, rd = [4, 3];
-    line([2, b, 18], [32, b, 18], red, 0.9, 1.4, rd); line([2, 1 - b, 18], [32, 1 - b, 18], red, 0.9, 1.4, rd); line([2, b, 18], [32, b + 15, 18], red, 0.9, 1.4, rd); line([2, 1 - b, 18], [32, 16 - b, 18], red, 0.9, 1.4, rd);
-    const [x, y] = to(4 * b, b, 18); g.strokeStyle = red; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y, 7, 0, TAU); g.stroke(); }
+    lineF([2, b, 18], [32, b, 18], red, 0.9, 1.4, rd); lineF([2, 1 - b, 18], [32, 1 - b, 18], red, 0.9, 1.4, rd); lineF([2, b, 18], [32, b + 15, 18], red, 0.9, 1.4, rd); lineF([2, 1 - b, 18], [32, 16 - b, 18], red, 0.9, 1.4, rd);
+    const [x, y] = to(4 * b, fx(4 * b, b), 18); g.strokeStyle = red; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y, 7, 0, TAU); g.stroke(); }
   const lab = (t, p0, col) => { const [x, y] = to(...p0); g.font = '600 11px ' + css('--sans'); g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(t, x + 5, y - 4); g.fillStyle = col; g.fillText(t, x + 5, y - 4); };
-  lab('outer horizon (D − 1)/2', [32, 15.5, 52], blue); lab('corner D/4', [32, 8, 52], mag); lab('inner horizon ½', [32, 0.5, 52], blue);
+  lab('outer horizon (D − 1)/2', F([32, 15.5, 52]), blue); lab('corner D/4', [32, 8, 52], mag); lab('inner horizon ½', F([32, 0.5, 52]), blue);
   lab('D = 2: one line', [2, 0.5, 54], ink); for (const Dl of [8, 16, 24, 32]) lab(latName(Dl).split(',')[0], [Dl, 0, -4], mut);
   lab('Im w', [2, 0, 50], mut); lab('Re w', [32, 16, 0], mut); }
 function renderK3(){
@@ -851,8 +858,9 @@ function renderK3U(){
   s += `<line x1="${sx(k.rp)}" y1="${sy(k.rm)}" x2="${sx(k.rm)}" y2="${sy(k.rp)}" style="stroke:var(--c2);stroke-width:1.6"/>`;
   for (const D of [4, 8, 16, 24, 32]){ const rp = (D - 1) / 2; s += `<circle cx="${sx(rp)}" cy="${sy(0.5)}" r="3.5" style="fill:var(--c1);opacity:.55" data-tip="${esc(`${latName(D)}: x = (${rp}, ½), a² = ${(D - 1) / 4}, M = ${D / 4}`)}"/><text x="${sx(rp)}" y="${sy(0.5) + 15}" text-anchor="middle" class="lbl muted" style="font-size:10px">${latName(D).split(',')[0]}</text>`; }
   s += `<circle cx="${sx(k.M)}" cy="${sy(k.M)}" r="5" style="fill:var(--c2);stroke:var(--panel);stroke-width:1.5" data-tip="${esc(`(M, M) = (${k.M.toFixed(3)}, ${k.M.toFixed(3)}): the midpoint of the flip, on the photon line; the mass line e + f = 2M is tangent there to the hyperbola ef = M²`)}"/>`;
-  s += `<circle cx="${sx(k.rm)}" cy="${sy(k.rp)}" r="5.5" style="fill:var(--panel);stroke:var(--c1);stroke-width:2" data-tip="${esc(`the flip of the rung: (r₋, r₊) = (½, ${k.rp.toFixed(3)}), the reflection of U in the photon line`)}"/>`;
-  s += `<circle cx="${sx(k.rp)}" cy="${sy(k.rm)}" r="6" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5" data-tip="${esc(`rung D = ${K3D.toFixed(2)}: x = (r₊, r₋) = (${k.rp.toFixed(3)}, ½)<br>U(x, x) = 2a² = ${(2 * k.a * k.a).toFixed(3)}, U(H, x) = 2M = ${(2 * k.M).toFixed(3)}<br>Hodge: U(x,x)·U(H,H) = ${(4 * k.a * k.a).toFixed(3)} ≤ U(H,x)² = ${(4 * k.M * k.M).toFixed(3)}`)}"/>`;
+  const ue = (1 - K3U) * k.rp + K3U * k.rm, uf = (1 - K3U) * k.rm + K3U * k.rp;   // the rung, K3U of the way along its flip
+  s += `<circle cx="${sx(uf)}" cy="${sy(ue)}" r="5.5" style="fill:var(--panel);stroke:var(--c1);stroke-width:2" data-tip="${esc(`the flip of the rung: (r₋, r₊) = (½, ${k.rp.toFixed(3)}), the reflection of U in the photon line`)}"/>`;
+  s += `<circle cx="${sx(ue)}" cy="${sy(uf)}" r="6" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5" data-tip="${esc(`rung D = ${K3D.toFixed(2)}: x = (r₊, r₋) = (${k.rp.toFixed(3)}, ½)<br>U(x, x) = 2a² = ${(2 * k.a * k.a).toFixed(3)}, U(H, x) = 2M = ${(2 * k.M).toFixed(3)}<br>Hodge: U(x,x)·U(H,H) = ${(4 * k.a * k.a).toFixed(3)} ≤ U(H,x)² = ${(4 * k.M * k.M).toFixed(3)}`)}"/>`;
   box.innerHTML = s + '</svg>';
   // the hyperbolic line
   const b2 = $('c-k3y'), W2 = Math.max(280, b2.clientWidth), H2 = 120, m2 = {l: 18, r: 18, t: 30, b: 34}, Y = 2.3, X = y => m2.l + (y + Y) / (2 * Y) * (W2 - m2.l - m2.r), y0 = H2 - m2.b;
@@ -862,7 +870,7 @@ function renderK3U(){
   t += `<circle cx="${X(0)}" cy="${y0}" r="5" style="fill:var(--ink)"/><text x="${X(0)}" y="${y0 + 22}" text-anchor="middle" class="lbl halo" style="font-size:11px">photon H, D = 2</text>`;
   [4, 8, 16, 24, 32].forEach((D, i) => { const y = Math.log(D - 1) / 2; t += `<circle cx="${X(y)}" cy="${y0}" r="3.6" style="fill:var(--c1);opacity:.6" data-tip="${esc(`${latName(D)}: y = ½ log ${D - 1} = ${y.toFixed(4)}`)}"/><circle cx="${X(-y)}" cy="${y0}" r="3.2" style="fill:var(--panel);stroke:var(--c1);opacity:.6"/>`;
     t += `<text x="${X(y)}" y="${y0 - 10 - (i % 2) * 12}" text-anchor="middle" class="lbl muted" style="font-size:10px">${latName(D).split(',')[0]}</text>`; });
-  const yD = Math.log(k.rp / k.rm) / 2; t += `<circle cx="${X(yD)}" cy="${y0}" r="6" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5"/><circle cx="${X(-yD)}" cy="${y0}" r="5.5" style="fill:var(--panel);stroke:var(--c1);stroke-width:2"/>`;
+  const yD = Math.log(k.rp / k.rm) / 2, yU = Math.log(ue / uf) / 2; t += `<circle cx="${X(yU)}" cy="${y0}" r="6" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5"/><circle cx="${X(-yU)}" cy="${y0}" r="5.5" style="fill:var(--panel);stroke:var(--c1);stroke-width:2"/>`;
   t += `<text x="${m2.l}" y="${14}" class="lbl halo" style="font-size:11.5px;font-weight:650">D = ${K3D.toFixed(2)}: y = ½ log(D − 1) = ${yD.toFixed(4)}, cosh y = M/a = ${(k.M / k.a).toFixed(4)}</text>`;
   b2.innerHTML = t + '</svg>'; }
 function renderK3Facts(){
@@ -881,9 +889,21 @@ function renderK3Facts(){
     zeros move out with it (${ref('RH.FoldOrbits.rungM_copy_zero')}): that is the copy ζ(w − (D/2 − 1)) the lattice spectra carry. In between, at r = M = D/4, is the corner, empty for E8 and D16⁺, holding
     Δ's zeros for Leech and ΔE₄'s for dimension 32. Run D down to 2 and the outer horizon falls back onto the inner one, κ₋ = (D − 2)/D → 0: the extremal hole, the collapse. An off-line zero
     would show up as threads crossing the corner sheet just above that collapse, at D = 4β; RH is that they never do. The 3D pictures embed Kerr in Kerr–Schild form and draw the fan with γ < 50;
-    the spin rates Ω± = a/(r±² + a²) set how fast each horizon's lines turn.`; }
+    the spin rates Ω± = a/(r±² + a²) set how fast each horizon's lines turn.
+    <b>Flip r ↦ 2M − r</b> runs the involution on all three pictures at once: on the hole the two horizons trade places through the corner sphere r = M, which never moves; the outer and inner ergosurfaces
+    trade places (the intake's <span class="mono">ergo_mirror</span>); and the ring singularity at r = 0 goes out to r = 2M, the outer ergosurface's equator. In the fan the inner and outer sheets trade places through the corner
+    sheet, carrying ζ's threads, and the floor's trivial-zero lines swing to their mirrors. In the U plane the rung slides along its mass line, crosses the photon line at (M, M) halfway, and lands on its
+    reflection; on the hyperbolic line it passes through the photon at the halfway point.`; }
 function k3Loop(now){ if (!document.hidden){ drawK3A(now); } requestAnimationFrame(k3Loop); }
 $('k3d').addEventListener('input', e => { cancelAnimationFrame(K3PLAY); K3D = +e.target.value; renderK3(); drawK3B(); });
+const k3StopLoop = () => { if (K3FLON){ K3FLON = false; $('k3floop').textContent = 'Keep flipping'; $('k3floop').classList.remove('on'); } cancelAnimationFrame(K3FL); };
+$('k3flip').addEventListener('click', () => { k3StopLoop(); const from = K3U > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now(); let last = 0;
+  const step = now => { const a = Math.min(1, (now - t0) / 2200); if (now - last > 30 || a === 1){ last = now; K3U = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * a)); drawK3B(); renderK3U(); } if (a < 1) K3FL = requestAnimationFrame(step); };
+  K3FL = requestAnimationFrame(step); });
+$('k3floop').addEventListener('click', () => { const on = !K3FLON; k3StopLoop(); if (!on) return; K3FLON = true; $('k3floop').textContent = 'Stop flipping'; $('k3floop').classList.add('on');
+  const t0 = performance.now() - Math.acos(1 - 2 * K3U) / Math.PI * 2200; let last = 0;
+  const step = now => { if (now - last > 30){ last = now; K3U = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 2200); drawK3B(); renderK3U(); } if (K3FLON) K3FL = requestAnimationFrame(step); };
+  K3FL = requestAnimationFrame(step); });
 $('k3b').addEventListener('input', e => { K3B = +e.target.value; renderK3(); drawK3B(); });
 $('k3scale').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { K3SCALE = b.dataset.s; $('k3scale').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }));
 $('k3play').addEventListener('click', () => { cancelAnimationFrame(K3PLAY); const t0 = performance.now(), D0 = 2; K3SCALE = 'fixed'; $('k3scale').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.s === 'fixed'));
