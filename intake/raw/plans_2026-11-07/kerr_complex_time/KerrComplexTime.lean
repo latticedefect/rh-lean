@@ -2,6 +2,7 @@ import Mathlib
 import Theorems.Thm_RH_SheetSwap_sigma_apply
 import Theorems.Thm_RH_SheetSwap_sigma_r5
 import Theorems.Thm_RH_SheetSwap_r5_mul_self
+import Definitions.Def_RH_Triangle_FoldOrbits
 
 /-!
 # KerrComplexTime: the two horizons as two fixed points, in complex time, and golden Kerr
@@ -282,5 +283,93 @@ theorem btz_two_horizons {ℓ M J rp rm r : ℝ} (hℓ : 0 < ℓ) (hr : r ≠ 0)
   · field_simp
 
 end Dimension
+
+section FoldKerr
+
+/-- **Every fold rung is a Kerr black hole.** The rung `D` has zero lines `Re w = ½` and `Re w = spinAxis D = (D − 1)/2`
+(`rungM D w = ζ(w) ζ(w − D/2 + 1)`), and `rungRefl D w = D/2 − w` exchanges them: the reflection about `D/4`, as `r ↦ 2M − r` exchanges
+the horizons. With `M = D/4`, `a = √(D − 1)/2` and `D > 2`, the Kerr horizons are `r₋ = ½` and `r₊ = spinAxis D`. -/
+theorem foldKerr_horizons {D : ℝ} (hD : 2 < D) :
+    rp (D / 4) (Real.sqrt (D - 1) / 2) = RH.FoldOrbits.spinAxis D ∧ rm (D / 4) (Real.sqrt (D - 1) / 2) = 1 / 2 := by
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  have hD' : RH.KerrComplexTime.D (D / 4) (Real.sqrt (D - 1) / 2) = (D - 2) / 4 := by
+    unfold RH.KerrComplexTime.D
+    rw [show (D / 4) ^ 2 - (Real.sqrt (D - 1) / 2) ^ 2 = ((D - 2) / 4) ^ 2 by simp only [div_pow, hs]; ring]
+    exact Real.sqrt_sq (by linarith)
+  unfold rp rm RH.FoldOrbits.spinAxis
+  rw [hD']; constructor <;> ring
+
+/-- The rung reflection exchanges the two lines: `rungRefl D ½ = spinAxis D` and `rungRefl D (spinAxis D) = ½`. -/
+theorem foldKerr_reflect (D : ℝ) :
+    RH.FoldOrbits.rungRefl D (1 / 2) = (RH.FoldOrbits.spinAxis D : ℂ) ∧
+      RH.FoldOrbits.rungRefl D (RH.FoldOrbits.spinAxis D) = 1 / 2 := by
+  unfold RH.FoldOrbits.rungRefl RH.FoldOrbits.spinAxis
+  constructor <;> push_cast <;> ring
+
+/-- **The rung's surface-gravity ratio is `D − 1`**: `κ₋/κ₊ = r₊/r₋ = D − 1` for the Kerr black hole of rung `D > 2`. -/
+theorem foldKerr_ratio {D : ℝ} (hD : 2 < D) :
+    km (D / 4) (Real.sqrt (D - 1) / 2) / kp (D / 4) (Real.sqrt (D - 1) / 2) = D - 1 := by
+  have ha : 0 < Real.sqrt (D - 1) / 2 := by have := Real.sqrt_pos.mpr (show (0:ℝ) < D - 1 by linarith); linarith
+  have hlt : Real.sqrt (D - 1) / 2 < D / 4 := by
+    have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+    nlinarith [sq_nonneg (Real.sqrt (D - 1) - 2), Real.sqrt_nonneg (D - 1)]
+  obtain ⟨h1, h2⟩ := foldKerr_horizons hD
+  rw [kappa_ratio hlt ha, h1, h2]; unfold RH.FoldOrbits.spinAxis; ring
+
+/-- **The even-lattice rungs `D = 8, 16, 24, 32`**: surface-gravity ratios `7, 15, 23, 31` and horizon gaps `r₊ − r₋ = 3, 7, 11, 15`. -/
+theorem foldKerr_lattice_rungs :
+    ((8:ℝ) - 1 = 7 ∧ (16:ℝ) - 1 = 15 ∧ (24:ℝ) - 1 = 23 ∧ (32:ℝ) - 1 = 31) ∧
+      (RH.FoldOrbits.spinAxis 8 - 1 / 2 = 3 ∧ RH.FoldOrbits.spinAxis 16 - 1 / 2 = 7 ∧
+        RH.FoldOrbits.spinAxis 24 - 1 / 2 = 11 ∧ RH.FoldOrbits.spinAxis 32 - 1 / 2 = 15) := by
+  unfold RH.FoldOrbits.spinAxis; norm_num
+
+/-- **The golden rungs**: the rung's ratio is `φ²` iff `D² − 5D + 5 = 0` (for `D > 2`, `D = (5 + √5)/2`; its Galois conjugate
+`(5 − √5)/2` is the same equation's other root). -/
+theorem foldKerr_golden {D : ℝ} (hD : 2 < D) :
+    km (D / 4) (Real.sqrt (D - 1) / 2) / kp (D / 4) (Real.sqrt (D - 1) / 2) = Real.goldenRatio ^ 2 ↔ D ^ 2 - 5 * D + 5 = 0 := by
+  rw [foldKerr_ratio hD, Real.goldenRatio]
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 < Real.sqrt 5 := by positivity
+  constructor
+  · intro h
+    have hD1 : D = 1 + ((1 + Real.sqrt 5) / 2) ^ 2 := by linarith
+    rw [hD1]; nlinarith [h5]
+  · intro h
+    have hq : (D - (5 + Real.sqrt 5) / 2) * (D - (5 - Real.sqrt 5) / 2) = 0 := by nlinarith [h5]
+    rcases mul_eq_zero.mp hq with h1 | h1
+    · have : D = (5 + Real.sqrt 5) / 2 := by linarith
+      rw [this]; nlinarith [h5]
+    · have hs3 : Real.sqrt 5 > 1 := by nlinarith
+      have : D = (5 - Real.sqrt 5) / 2 := by linarith
+      exfalso; have : D < 2 := by rw [this]; linarith
+      linarith
+
+/-- **The rung's surface gravities**: `κ₋ = (D − 2)/D` and `κ₊ = (D − 2)/(D(D − 1))` for the Kerr black hole of rung `D > 2`. At the photon
+rung `D = 4`, `κ₋ = ½`: the rate of the pole weight `cosh(t/2)`. Compressing to `D → 2` (extremal, `r₊ → r₋`) sends both to `0`. -/
+theorem foldKerr_kappa {D : ℝ} (hD : 2 < D) :
+    km (D / 4) (Real.sqrt (D - 1) / 2) = (D - 2) / D ∧ kp (D / 4) (Real.sqrt (D - 1) / 2) = (D - 2) / (D * (D - 1)) := by
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  obtain ⟨h1, h2⟩ := foldKerr_horizons hD
+  unfold km kp
+  rw [h1, h2]
+  simp only [div_pow, hs]
+  unfold RH.FoldOrbits.spinAxis
+  have hD0 : D ≠ 0 := by linarith
+  have hD1 : D - 1 ≠ 0 := by linarith
+  have e1 : (2:ℝ) * (1 ^ 2 / 2 ^ 2 + (D - 1) / 2 ^ 2) = D / 2 := by ring
+  have e2 : (2:ℝ) * (((D - 1) / 2) ^ 2 + (D - 1) / 2 ^ 2) = D * (D - 1) / 2 := by ring
+  constructor
+  · rw [e1, div_div_eq_mul_div]; field_simp; ring
+  · rw [e2, div_div_eq_mul_div]; field_simp; ring
+
+/-- At the photon rung `D = 4`: `κ₋ = ½`, `κ₊ = 1/6`. -/
+theorem foldKerr_photon_rung :
+    km (4 / 4) (Real.sqrt (4 - 1) / 2) = 1 / 2 ∧ kp (4 / 4) (Real.sqrt (4 - 1) / 2) = 1 / 6 := by
+  obtain ⟨h1, h2⟩ := foldKerr_kappa (D := 4) (by norm_num)
+  refine ⟨?_, ?_⟩
+  · rw [h1]; norm_num
+  · rw [h2]; norm_num
+
+end FoldKerr
 
 end RH.KerrComplexTime

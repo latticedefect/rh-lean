@@ -25,3 +25,15 @@ involutes". Source of the Kerr formulas: `intake/raw/openai_near_kerr/paper.pdf`
   one horizon (`myersPerry_at_most_one_horizon`): no inner horizon, no second fixed point, nothing to swap. Down: BTZ in `2 + 1`
   (`Λ < 0`) keeps two horizons and the law (`btz_two_horizons`). So the two-fixed-point structure, and with it a flip/sheet pair, lives
   in `D = 3, 4` with one rotation (and `D = 5` with two spins, not formalised).
+* **Every fold rung is a Kerr black hole** (Tom: "D8 D16 D24 D32", "those are the prime numbers"; 7 more theorems, 30 in all). The rung
+  `D` of `RH.FoldOrbits` has zero lines `Re w = ½` and `spinAxis D = (D − 1)/2`, exchanged by `rungRefl D w = D/2 − w`
+  (`foldKerr_reflect`). With `M = D/4`, `a = √(D − 1)/2`, `D > 2`: `r₋ = ½`, `r₊ = spinAxis D` (`foldKerr_horizons`),
+  `κ₋/κ₊ = D − 1` (`foldKerr_ratio`), `κ₋ = (D − 2)/D`, `κ₊ = (D − 2)/(D(D − 1))` (`foldKerr_kappa`). Photon rung `D = 4`: `κ₋ = ½`
+  (the rate of the pole weight `cosh(t/2)`), `κ₊ = 1/6` (`foldKerr_photon_rung`). Even-lattice rungs `D = 8, 16, 24, 32`: ratios
+  `7, 15, 23, 31`, horizon gaps `3, 7, 11, 15` (the repo's ladder spins) (`foldKerr_lattice_rungs`); the Leech rung `D = 24` has ratio 23.
+  Golden: ratio `φ²` iff `D² − 5D + 5 = 0`, `D = (5 + √5)/2` (`foldKerr_golden`). Observation, not a theorem: `D − 1 ≡ 7 mod 8` for
+  `D ≡ 0 mod 8`; 7, 23, 31 are prime and Monster primes, 15 is not prime; the Murty draft's first class-number branch is `p ≡ 7 mod 8`.
+* **Compress / expand** (from the papers' §1.4 and Theorem 1.2): the theorem is invariant under `g ↦ M⁻²g`, so only `a/M` (equivalently
+  `κ₋/κ₊ = r₊/r₋`) matters; constants are not uniform as `a → M` (horizons compressed together: extremal, `κ± → 0`, no blueshift;
+  rung `D → 2`, `κ₋ = (D − 2)/D → 0`) or `a → 0` (horizons pulled apart: Schwarzschild, `r₋ → 0`). In rung units `r₋ = ½` stays fixed and
+  `D → ∞` gives `κ₋ → 1`, `a/M = 2√(D − 1)/D → 0`.
