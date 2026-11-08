@@ -81,3 +81,25 @@ So his gate is exactly the prime side of our Weil form `weilForm X` on his windo
 `PFLevel` says nothing about it directly. Reading (not proved here): `∫ boxWave² → 1/2` and its archimedean term tends to
 `k(t)/2 ≈ ½ log(t/2π)`, his constant, so his desert bound `G ≤ ½ log(t/2π) + O(1)` reads as `weilForm X (boxWave X t) ≥ −O(1)`
 at high frequency.
+
+## The archimedean half, on our smooth windows (Tom: "Yes, prove it", "Smooth windows")
+
+`pin/SethWindowArch.lean` (32 theorems; `lake env lean`, no errors; output in `pin/SethWindowArch.out`). Headline,
+`#print axioms` `[propext, Classical.choice, Quot.sound]`:
+
+- `arch_wave_tendsto`: for every window `φ` of level `x` (`IsWindow x φ`) and `g_t(w) = φ(w) cos(t w)` (Seth's wave on our
+  window; again a window, `wave_window`),
+  `(1/π) ∫₀^∞ ĝ_t(τ)² k(τ) dτ − ½ log(t/2π) ∫ φ² → 0` as `t → ∞`.
+
+So `½ log(t/2π)` is our archimedean kernel on his wave, with weight `∫ φ²`. Route: the sealed Lévy form
+`RH.Thesis.LevyEnergy.arch_eq_levy`; `A_{g_t}(u) = cos(tu) A_φ(u)/2 + osc_t(u)/2` (`autocorr_wave`); the sealed series
+`k(t) = k(0) + Σ termK n t` with `termK n t = ∫ 2e^{−(2n+½)u}(1 − cos tu)` (vendored `archKernel_series`, sealed
+`termK_eq_integral`), so `arch(g_t) − (S/2) k(t) = k(0) osc_t(0)/2 + Σ_n r_n(t)` exactly; `|r_n(t)| ≤ 8 K ∫|φ| /(2n+½)²`
+uniformly in `t` (`rn_bound`, from Lipschitz bounds `autocorr_lip`, `osc_lip`); each `r_n(t) → 0` (`rn_tendsto`: Mathlib's
+Riemann–Lebesgue lemma in cosine form, `rl_cos`, and dominated convergence); Tannery's theorem
+(`tendsto_tsum_of_dominated_convergence`); then the sealed `RH.BerryKeating.Density.archKernel_sub_log_tendsto`.
+
+His exact box is the sharp-edged limit of these windows and is not covered: at the pin Mathlib has no statement that the L¹
+and L² Fourier transforms agree on `L¹ ∩ L²`, which the box would need. With `two_primeComb_boxWave` (the prime half, for the
+box), the dictionary now reads: his gate is our prime comb on his window (exact), and his `½ log(t/2π)` is our archimedean term
+on his wave (on smooth windows, as `t → ∞`).
