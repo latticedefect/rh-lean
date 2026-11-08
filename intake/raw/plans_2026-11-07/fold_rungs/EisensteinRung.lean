@@ -22,7 +22,7 @@ open Complex RH.Thesis RH.NaturalHodge
 
 namespace RH.EisensteinRung
 
-/-- **The window Hecke symbol is the Eisenstein eigenvalue on the unitary line.** For a window `g` and a prime `p`,
+/-- **The window Hecke symbol is the Eisenstein eigenvalue on the unitary line.** For a window `g` and `p > 0`,
 `ĥ(τ) = (p^s + p^{1-s}) ĝ(τ)` at `s = ½ + iτ`, where `h = heckeW p g`. -/
 theorem cosTransform_heckeW_eisenstein {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (p : ℕ) (hp : 0 < p) (τ : ℝ) :
     ((cosTransform (heckeW p g) τ : ℝ) : ℂ) =
