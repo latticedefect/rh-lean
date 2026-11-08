@@ -3,6 +3,9 @@ import Theorems.Thm_RH_SheetSwap_sigma_apply
 import Theorems.Thm_RH_SheetSwap_sigma_r5
 import Theorems.Thm_RH_SheetSwap_r5_mul_self
 import Definitions.Def_RH_Triangle_FoldOrbits
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_isWindow_comp_mul
+import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
+import Theorems.Thm_RH_Stitch_B2_primeComb_eq_zero_of_le_two
 
 /-!
 # KerrComplexTime: the two horizons as two fixed points, in complex time, and golden Kerr
@@ -508,5 +511,125 @@ theorem positive_form_golden {s : ℝ} (hs : 0 ≤ s) :
   · rw [h5, hq, Real.inv_goldenRatio, Real.goldenConj]; ring
 
 end PositiveForm
+
+section Ergospheres
+
+/-- **The two ergosurfaces are mirror images about `M`**: `r_E± (θ) = M ± √(M² − a² cos²θ)` add to `2M` (the flip `r ↦ 2M − r` swaps them,
+as it swaps the horizons), and at the poles they are the horizons: `r_E± (0) = r±`. -/
+theorem ergo_mirror (M a θ : ℝ) :
+    (M + Real.sqrt (M ^ 2 - a ^ 2 * Real.cos θ ^ 2)) + (M - Real.sqrt (M ^ 2 - a ^ 2 * Real.cos θ ^ 2)) = 2 * M ∧
+      M + Real.sqrt (M ^ 2 - a ^ 2 * Real.cos 0 ^ 2) = rp M a ∧ M - Real.sqrt (M ^ 2 - a ^ 2 * Real.cos 0 ^ 2) = rm M a := by
+  refine ⟨by ring, ?_, ?_⟩ <;> simp [rp, rm, D]
+
+/-- **The ergospheres touch at an imaginary angle**: with `y = ½ log(r₊/r₋)`, `a cosh y = M`, so at `θ = i y` the two ergosurfaces coincide:
+`M² − a² cos²(iy) = 0`. -/
+theorem ergo_touch {M a : ℝ} (h : a < M) (ha : 0 < a) :
+    a * Real.cosh (Real.log (rp M a / rm M a) / 2) = M ∧
+      ((M : ℂ) ^ 2 - (a : ℂ) ^ 2 * Complex.cos (Complex.I * (Real.log (rp M a / rm M a) / 2 : ℝ)) ^ 2 = 0) := by
+  have hrm := rm_pos h ha
+  have hrp : 0 < rp M a := lt_trans hrm (rp_gt_rm h ha)
+  have hprod := rp_mul_rm h.le ha.le
+  have hsum := rp_add_rm (M := M) (a := a)
+  have ht : 0 < rp M a / rm M a := div_pos hrp hrm
+  set y := Real.log (rp M a / rm M a) / 2 with hydef
+  have hE2 : Real.exp y ^ 2 = (a / rm M a) ^ 2 := by
+    rw [← Real.exp_nat_mul, show ((2:ℕ):ℝ) * y = Real.log (rp M a / rm M a) by rw [hydef]; push_cast; ring,
+      Real.exp_log ht, div_pow, ← hprod]
+    field_simp
+  have hE : Real.exp y = a / rm M a :=
+    (pow_left_inj₀ (Real.exp_pos y).le (div_pos ha hrm).le two_ne_zero).mp hE2
+  have key : a * Real.cosh y = M := by
+    rw [Real.cosh_eq, Real.exp_neg, hE]
+    field_simp
+    nlinarith [hprod, hsum]
+  refine ⟨key, ?_⟩
+  rw [mul_comm Complex.I, Complex.cos_mul_I, ← Complex.ofReal_cosh]
+  have : (a : ℂ) * (Real.cosh y : ℂ) = M := by exact_mod_cast key
+  rw [show (a : ℂ) ^ 2 * (Real.cosh y : ℂ) ^ 2 = ((a : ℂ) * (Real.cosh y : ℂ)) ^ 2 by ring, this]
+  ring
+
+/-- **For fold rung `D` the touching angle is the half-width of a level-`(D − 1)` window**: `½ log(r₊/r₋) = ½ log(D − 1)`. -/
+theorem foldKerr_touch {D : ℝ} (hD : 2 < D) :
+    Real.log (rp (D / 4) (Real.sqrt (D - 1) / 2) / rm (D / 4) (Real.sqrt (D - 1) / 2)) / 2 = Real.log (D - 1) / 2 := by
+  obtain ⟨h1, h2⟩ := foldKerr_horizons hD
+  rw [h1, h2]; unfold RH.FoldOrbits.spinAxis
+  congr 2; field_simp
+
+/-- **For golden Kerr the ergospheres touch at `θ = i log φ`**: `½ log(r₊/r₋) = log φ`. -/
+theorem golden_touch {M : ℝ} (hM : 0 < M) :
+    Real.log (rp M (2 * M / Real.sqrt 5) / rm M (2 * M / Real.sqrt 5)) / 2 = Real.log Real.goldenRatio := by
+  obtain ⟨-, -, hlt, hk⟩ := golden_kerr hM
+  have ha : 0 < 2 * M / Real.sqrt 5 := by positivity
+  rw [← kappa_ratio hlt ha, hk, Real.log_pow]; push_cast; ring
+
+end Ergospheres
+
+section Compression
+
+open RH.Thesis
+
+/-- **Blueshift compresses the signal**: a level-`x` window run through the boost for a time `T` at rate `κ`, `w ↦ g(e^{κT} w)`, is a
+level-`x^{e^{−κT}}` window: its support half-width `½ log x` shrinks by `e^{−κT}`. -/
+theorem compress_window {x : ℝ} (hx : 0 < x) (κ T : ℝ) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    IsWindow (x ^ Real.exp (-(κ * T))) (fun w => g (Real.exp (κ * T) * w)) := by
+  refine RH.Hammer.WeilCohnElkies.isWindow_comp_mul hg (Real.exp_pos _) ?_
+  rw [Real.log_rpow hx, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+
+/-- **Compressed long enough, the level is at the base**: for `1 < x` and `0 < κ`, once `T ≥ log(log x / log 2)/κ` the compressed level
+`x^{e^{−κT}}` lies in `(1, 2]`. -/
+theorem compress_level {x κ : ℝ} (hx : 1 < x) (hκ : 0 < κ) {T : ℝ}
+    (hT : Real.log (Real.log x / Real.log 2) / κ ≤ T) :
+    1 < x ^ Real.exp (-(κ * T)) ∧ x ^ Real.exp (-(κ * T)) ≤ 2 := by
+  have hlx : 0 < Real.log x := Real.log_pos hx
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine ⟨Real.one_lt_rpow hx (Real.exp_pos _), ?_⟩
+  have h1 : Real.log (Real.log x / Real.log 2) ≤ κ * T := by
+    rw [div_le_iff₀ hκ] at hT; linarith
+  have h2 : Real.log x / Real.log 2 ≤ Real.exp (κ * T) := by
+    rw [← Real.exp_log (div_pos hlx hl2)]; exact Real.exp_le_exp.mpr h1
+  rw [div_le_iff₀ hl2] at h2
+  have h3 : Real.exp (-(κ * T)) * Real.log x ≤ Real.log 2 := by
+    rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]; linarith
+  rw [Real.rpow_def_of_pos (by linarith), ← Real.exp_log (show (0:ℝ) < 2 by norm_num)]
+  exact Real.exp_le_exp.mpr (by linarith [mul_comm (Real.log x) (Real.exp (-(κ * T)))])
+
+/-- **The compressed signal reads no primes**: for a level-`x` window `g`, `1 < x`, `0 < κ` and `T ≥ log(log x / log 2)/κ`, the compressed
+signal `g_T(w) = g(e^{κT} w)` at its level `x_T = x^{e^{−κT}}` has `primeComb x_T g_T = 0`, and `poleMoment g_T = 0` gives
+`0 ≤ weilForm x_T g_T`. -/
+theorem compress_to_base {x κ : ℝ} (hx : 1 < x) (hκ : 0 < κ) {T : ℝ}
+    (hT : Real.log (Real.log x / Real.log 2) / κ ≤ T) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    primeComb (x ^ Real.exp (-(κ * T))) (fun w => g (Real.exp (κ * T) * w)) = 0 ∧
+      (poleMoment (fun w => g (Real.exp (κ * T) * w)) = 0 →
+        0 ≤ weilForm (x ^ Real.exp (-(κ * T))) (fun w => g (Real.exp (κ * T) * w))) := by
+  obtain ⟨h1, h2⟩ := compress_level hx hκ hT
+  have hw := compress_window (by linarith) κ T hg
+  exact ⟨RH.Stitch.B2.primeComb_eq_zero_of_le_two h1 h2 _ hw, RH.Stitch.B2.photonFree_le_two _ h1 h2 _ hw⟩
+
+/-- **The signal compresses faster going down**: the inner horizon's rate is `e^{2y}` times the outer horizon's, `y = ½ log(r₊/r₋)` the
+touching angle of the ergospheres, so a time `T` at `r₋` compresses as much as a time `e^{2y} T` at `r₊`. -/
+theorem inner_rate {M a : ℝ} (h : a < M) (ha : 0 < a) (T : ℝ) :
+    km M a = Real.exp (2 * (Real.log (rp M a / rm M a) / 2)) * kp M a ∧
+      Real.exp (km M a * T) = Real.exp (kp M a * (Real.exp (2 * (Real.log (rp M a / rm M a) / 2)) * T)) := by
+  have hrm := rm_pos h ha
+  have hrp : 0 < rp M a := lt_trans hrm (rp_gt_rm h ha)
+  have hkp : 0 < kp M a := by
+    unfold kp; exact div_pos (sub_pos.mpr (rp_gt_rm h ha)) (by positivity)
+  have e : Real.exp (2 * (Real.log (rp M a / rm M a) / 2)) = rp M a / rm M a := by
+    rw [show 2 * (Real.log (rp M a / rm M a) / 2) = Real.log (rp M a / rm M a) by ring, Real.exp_log (div_pos hrp hrm)]
+  have hkm : km M a = rp M a / rm M a * kp M a := by
+    rw [← kappa_ratio h ha, div_mul_cancel₀ _ hkp.ne']
+  rw [e]
+  refine ⟨hkm, ?_⟩
+  rw [hkm]; congr 1; ring
+
+/-- For fold rung `D > 2`: a time `T` of compression at the inner horizon is a time `(D − 1) T` at the outer one. -/
+theorem foldKerr_inner_rate {D : ℝ} (hD : 2 < D) (T : ℝ) :
+    Real.exp (km (D / 4) (Real.sqrt (D - 1) / 2) * T) = Real.exp (kp (D / 4) (Real.sqrt (D - 1) / 2) * ((D - 1) * T)) := by
+  obtain ⟨h1, h2⟩ := foldKerr_kappa hD
+  have hD0 : D ≠ 0 := by linarith
+  have hD1 : D - 1 ≠ 0 := by linarith
+  rw [h1, h2]; congr 1; field_simp
+
+end Compression
 
 end RH.KerrComplexTime

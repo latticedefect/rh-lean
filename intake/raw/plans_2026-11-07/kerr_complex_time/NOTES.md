@@ -2,7 +2,7 @@
 
 Tom: "−k should be put in complex time, u and v the two fixed points", "formalize and try it", "we have the sheet swap for that it
 involutes". Source of the Kerr formulas: `intake/raw/openai_near_kerr/paper.pdf` §7.1 (OpenAI, near-Kerr C² inextendibility).
-`KerrComplexTime.lean`: 19 theorems, no `sorry`, standard axioms; intake, not built.
+`KerrComplexTime.lean`: 45 theorems, no `sorry`, standard axioms; intake, not built.
 
 * **Two fixed points.** `Δ = r² − 2Mr + a² = (r − r₋)(r − r₊)` (`delta_eq`); `r₊ + r₋ = 2M`, `r₊ r₋ = a²`, `r±² + a² = 2M r±`.
 * **Surface gravities.** `κ₊ r₊ = κ₋ r₋` (`kappa_mul`), `κ₋/κ₊ = r₊/r₋` (`kappa_ratio`): the inner horizon's blueshift beats the outer
@@ -51,3 +51,21 @@ involutes". Source of the Kerr formulas: `intake/raw/openai_near_kerr/paper.pdf`
   is the fixed point of the boost on Kruskal coordinates `Yᵢ = e^{−κyᵢ}` and almost every observer misses it. Dimension: built on
   `ℝ × S²`, 2D screens, 3D Sobolev; BTZ has two horizons but no local degrees of freedom in 2 + 1, so no packet: the mechanism needs 3 + 1.
   Reusable tools: triangular Grönwall (nilpotent), odd (±) cancellation, an 18-node difference formula (`Σ c_j j^k = δ_{k2}`, `k ≤ 17`).
+* **Where the two ergospheres touch** (Tom: "the corner is where the two ergosphere touch propagate the flip"; 4 more theorems, 40 in
+  all). The ergosurfaces `r_E±(θ) = M ± √(M² − a²cos²θ)` add to `2M`, so the flip `r ↦ 2M − r` swaps them as it swaps the horizons, and at
+  the poles they are the horizons (`ergo_mirror`). For real `θ` they never meet (`a < M`); they meet at the imaginary angle `θ = iy`,
+  `y = ½ log(r₊/r₋)`: `a cosh y = M`, so `M² − a²cos²(iy) = 0` and both surfaces sit at `r = M`, the fixed point of the flip
+  (`ergo_touch`). For fold rung `D`, `y = ½ log(D − 1)`: the half-width of a level-`(D − 1)` window (`foldKerr_touch`); for golden Kerr
+  `y = log φ`, a level-`φ²` window (`golden_touch`). The flip sends `iy ↦ −iy`; on the window side that is `w ↦ −w`, which fixes every
+  (even) window.
+* **The signal compresses going down** (Tom: "the signal compresses doing down"; 5 more theorems, 45 in all). The boost for a time `T` at
+  rate `κ` compresses a level-`x` window `g` to `w ↦ g(e^{κT}w)`, a level-`x^{e^{−κT}}` window (`compress_window`, from the sealed
+  `isWindow_comp_mul`). Once `T ≥ log(log x / log 2)/κ` the compressed level is in `(1, 2]` (`compress_level`), where the sealed level-2
+  base applies: the compressed signal reads no primes, and with zero pole moment its Weil form is `≥ 0` (`compress_to_base`, from
+  `RH.Stitch.B2.primeComb_eq_zero_of_le_two` and `photonFree_le_two`). Going down, the inner horizon compresses `e^{2y}` times faster
+  than the outer one, `y` the touching angle: `κ₋ = e^{2y}κ₊` (`inner_rate`); for rung `D` a time `T` at `r₋` is a time `(D − 1)T` at `r₊`
+  (`foldKerr_inner_rate`). What this does not give: the form of the original window. Compression changes the form (`weilForm_dilate`:
+  the moment at `λ` and the comb at `λ` enter), so getting back up from the base to level `x` is exactly the widen/golden step that is
+  open; `compress_to_base` also needs the pole moment of the compressed signal, not of `g`. By hand, not in Lean: rung `D ≤ 3` has corner
+  level `D − 1 ≤ 2`, inside the sealed base (`D = 3` is level 2, the first prime); the lattice rungs `D = 8, …, 32` have corner levels
+  `7, 15, 23, 31`, above it.
