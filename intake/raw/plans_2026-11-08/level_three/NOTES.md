@@ -73,3 +73,19 @@ compiled as scratch modules under `.lake/level3_scratch`, commands in each file'
 Open, in order: the entries of `M` as rational enclosures
 (series in `3^{−n}`, `log 2`, `log 3`); the coupling `γ` over the infinite complement; enclosures of `μ(n, T)` (sealed
 `ArchEnclosure` tables, a bound on `expTail`); the exact `LDLᵀ`; the assembly into `PFLevel 3`.
+
+## The thesis band reduction against the DAG (2026-11-08; Tom: "run it", "Yes, compare them")
+* Rerun: `compute/receipts/2026-11-08_thesis_band_rerun` (VERDICT positive): the thesis's arb certificate (scripts 259 + 265) at
+  `x₁ = 7/2, T = 70, J = 70` discharges the five hypotheses of the thesis Lean's `FiniteCertificate.stability_band_of_finite`,
+  `λ_cert = 8.649281669301568e−11` (equal to the thesis's receipt), 14.8 s; the N = 64 falsifier fails.
+* Definitions: the thesis Lean's `RiemannHypothesis.{IsWindow, poleMoment, cosTransform, autocorr, archKernel, primeComb, weilForm}`
+  (`intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean`) are token for token the DAG's `RH.Thesis.*`
+  (`Definitions/Def_RH_Thesis_WeilForm.lean`), docstrings included. Underneath: Lean v4.28 and its Mathlib against v4.33.1 / 0df444a.
+* The conclusion of `stability_band_of_finite` at `x = 7/2`: `∀ y ∈ (1, 7/2], ∀ g, IsWindow y g → 0 ≤ weilForm y g`, no pole
+  condition. At `y = 3` this contains the DAG's `PFLevel 3`, i.e. `widen_core` at `n = 2` (sealed `widen_core_iff`).
+* The two margins measure different forms: the thesis certifies the whole form (pole term kept), on the scale of `widen_budget`'s
+  `1 + 2R(3) = −4.24e−8`; `λ(3) = 9.451e−4` is the photon-free minimum.
+* What stands between this and the DAG: (1) the reduction compiled at the pin: its import closure is 179 thesis modules, 57,759 lines,
+  most of it the vendored Sphere-Packing corpus pulled in transitively; a trimmed closure is not measured; (2) the five numeric
+  hypotheses, which rest on arb, not the kernel (as a frozen statement they would be one named hypothesis; kernel-checked they need
+  the J = 70 block as rational enclosures).
