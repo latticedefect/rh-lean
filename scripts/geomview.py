@@ -1,0 +1,621 @@
+#!/usr/bin/env python3
+"""scripts/geomview.py — write dag/viewer/geometry.html, groups and geometry around RH as the Lean states them.
+
+Four sections: the dimension collapse (Z², Z⁴, E8 spectra and their zero lines), Weil positivity as a Hodge index (the
+rank-10 lattice U ⊕ E8 of RH.E8Hodge), the Wick split of the archimedean kernel (RH.HornWick.Wick), and the walk angle and
+magic angle (RH.WalkAngle). The E8 and D4 root systems are generated here from Mathlib's Cartan matrices (the E₈ matrix is
+parsed from Mathlib's source; D n is Mathlib's formula), projected to their Coxeter planes; the spectrum of A₀ = (−U) ⊕ E₈
+is computed by Jacobi rotations and checked against the E8 exponents. ζ and L(s, χ₄) zeros are found in the browser
+(float64). Pictures of the definitions, not receipts and not statuses. Every status shown comes from dag/routes.jsonl.
+No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3 (standard library only)."""
+import cmath, json, math, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+CARTAN = P('.lake', 'packages', 'mathlib', 'Mathlib', 'LinearAlgebra', 'Matrix', 'Cartan.lean')
+
+NAMED = [
+    'RH.DimensionCollapse.rh_iff_e8Lines', 'RH.DimensionCollapse.rh_iff_d4Lines', 'RH.DimensionCollapse.e8Lines_iff_d4Lines',
+    'RH.DimensionCollapse.d2Lines_iff', 'RH.DimensionCollapse.d2Lines_imp_higher', 'RH.JHCollapse.hardy_d2', 'RH.JHCollapse.hardy_d4',
+    'RH.JHCollapse.hardy_e8', 'RH.E8Absorption.mellin_P8reg_eq_zero_iff', 'RH.E8Hodge.e8_roots_card',
+    'RH.E8Hodge.lattice_photonFree', 'RH.E8Hodge.photonFree_iff_hodgeHyp', 'RH.E8Hodge.lattice_hodge_index',
+    'RH.E8Hodge.lattice_signature_1_9', 'RH.E8Hodge.shioda_e8', 'RH.E8Hodge.e8_height_two_card', 'RH.E8Hodge.e8_unimodular',
+    'RH.HornWick.Wick.weilForm_wick', 'RH.HornWick.Wick.flipForm_nonneg', 'RH.HornWick.Wick.weilForm_le_cont',
+    'RH.HornWick.Wick.sector_even', 'RH.HornWick.Wick.sector_odd', 'RH.HornWick.Wick.sector_cancel', 'RH.HornWick.Wick.sector_diff',
+    'RH.HornWick.Wick.cosh_pole', 'RH.HornWick.Wick.flipKernel_eq_ell2',
+    'RH.WalkAngle.tree_on_line', 'RH.WalkAngle.tree_im', 'RH.WalkAngle.tree_real_iff', 'RH.WalkAngle.two_sqrt_le_tree',
+    'RH.WalkAngle.tree_eq_two_sqrt_iff', 'RH.WalkAngle.re_eq_half_of_real_of_lt', 'RH.WalkAngle.gap_eq_angle',
+    'RH.WalkAngle.magic_angle', 'RH.WalkAngle.gap_three', 'RH.Stitch.TransferStep.widen_core',
+]
+
+
+def mathlib_E8():
+    src = open(CARTAN, encoding='utf-8').read()
+    m = re.search(r'def E₈ : Matrix \(Fin 8\) \(Fin 8\) ℤ :=\s*!!\[(.*?)\]', src, re.S)
+    rows = [[int(x) for x in r.split(',')] for r in m.group(1).split(';')]
+    assert len(rows) == 8 and all(len(r) == 8 for r in rows)
+    return rows
+
+
+def mathlib_D(n):
+    src = open(CARTAN, encoding='utf-8').read()
+    for line in ('else if i.val + 1 = j.val ∧ j.val + 2 < n then -1', 'else if i.val + 3 = n ∧ (j.val + 2 = n ∨ j.val + 1 = n) then -1'):
+        assert line in src, line  # the formula below is Mathlib's `CartanMatrix.D`, read from that file
+
+    def e(i, j):
+        if i == j: return 2
+        if n <= 2: return 0
+        if i + 1 == j and j + 2 < n: return -1
+        if j + 1 == i and i + 2 < n: return -1
+        if i + 3 == n and (j + 2 == n or j + 1 == n): return -1
+        if j + 3 == n and (i + 2 == n or i + 1 == n): return -1
+        return 0
+    return [[e(i, j) for j in range(n)] for i in range(n)]
+
+
+def mv(C, v):
+    return [sum(C[i][j] * v[j] for j in range(len(v))) for i in range(len(C))]
+
+
+def roots_of(C):
+    """All roots, in simple-root coordinates: the orbit of the simple roots under the simple reflections."""
+    n = len(C)
+    simple = [tuple(int(k == i) for k in range(n)) for i in range(n)]
+    seen, todo = set(simple), list(simple)
+    while todo:
+        v = todo.pop()
+        Cv = mv(C, v)
+        for i in range(n):
+            w = list(v); w[i] -= Cv[i]; w = tuple(w)
+            if w not in seen:
+                seen.add(w); todo.append(w)
+    return sorted(seen)
+
+
+def coxeter_plane(C, h):
+    """Real and imaginary parts of the eigenvector of the Coxeter element s₁⋯sₙ for e^{2πi/h}."""
+    n = len(C)
+    I = [[float(i == j) for j in range(n)] for i in range(n)]
+    W = [r[:] for r in I]
+    for i in reversed(range(n)):  # W = s_0 s_1 ... s_{n-1}
+        S = [r[:] for r in I]
+        for j in range(n): S[i][j] -= C[i][j]
+        W = [[sum(S[a][k] * W[k][b] for k in range(n)) for b in range(n)] for a in range(n)]
+    Wh = I
+    for _ in range(h): Wh = [[sum(Wh[a][k] * W[k][b] for k in range(n)) for b in range(n)] for a in range(n)]
+    assert max(abs(Wh[a][b] - I[a][b]) for a in range(n) for b in range(n)) < 1e-9, 'Coxeter element order'
+    lam = cmath.exp(2j * math.pi / h)
+    M = [[complex(W[a][b]) - (lam if a == b else 0) for b in range(n)] for a in range(n)]
+    piv, r = [], 0
+    for c in range(n):
+        p = max(range(r, n), key=lambda k: abs(M[k][c])) if r < n else None
+        if p is None or abs(M[p][c]) < 1e-9: continue
+        M[r], M[p] = M[p], M[r]
+        M[r] = [x / M[r][c] for x in M[r]]
+        for k in range(n):
+            if k != r and abs(M[k][c]) > 0:
+                f = M[k][c]; M[k] = [x - f * y for x, y in zip(M[k], M[r])]
+        piv.append(c); r += 1
+    free = [c for c in range(n) if c not in piv]
+    assert len(free) == 1, free
+    v = [0j] * n; v[free[0]] = 1
+    for row, c in enumerate(piv): v[c] = -M[row][free[0]]
+    a, b = [x.real for x in v], [x.imag for x in v]
+    B = lambda x, y: sum(x[i] * mv(C, y)[i] for i in range(n))
+    assert abs(B(a, b)) < 1e-9 * B(a, a) and abs(B(a, a) - B(b, b)) < 1e-9 * B(a, a), 'Coxeter plane not orthonormal'
+    return a, b
+
+
+def project(C, rts, a, b):
+    Ca, Cb = mv(C, a), mv(C, b)
+    xy = [(sum(Ca[i] * r[i] for i in range(len(r))), sum(Cb[i] * r[i] for i in range(len(r)))) for r in rts]
+    s = max(math.hypot(x, y) for x, y in xy)
+    return [[round(x / s, 6), round(y / s, 6)] for x, y in xy]
+
+
+def jacobi_eigs(A):
+    A = [r[:] for r in A]; n = len(A)
+    for _ in range(200):
+        off = max((abs(A[i][j]), i, j) for i in range(n) for j in range(n) if i < j)
+        if off[0] < 1e-13: break
+        _, p, q = off
+        th = 0.5 * math.atan2(2 * A[p][q], A[q][q] - A[p][p])
+        c, s = math.cos(th), math.sin(th)
+        for k in range(n):
+            akp, akq = A[k][p], A[k][q]
+            A[k][p], A[k][q] = c * akp - s * akq, s * akp + c * akq
+        for k in range(n):
+            apk, aqk = A[p][k], A[q][k]
+            A[p][k], A[q][k] = c * apk - s * aqk, s * apk + c * aqk
+    return sorted(A[i][i] for i in range(n))
+
+
+def main():
+    with open(P('dag', 'routes.jsonl'), encoding='utf-8') as f:
+        R = {r['name']: r for r in (json.loads(l) for l in f if l.strip())}
+    nodes = {n: (None if n not in R else {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'],
+                                          'ro': R[n]['reaches_open']}) for n in NAMED}
+    missing = [n for n in NAMED if nodes[n] is None]
+    wce = sum(1 for n in R if n.startswith('RH.Hammer.WeilCohnElkies.'))
+    E8, D4 = mathlib_E8(), mathlib_D(4)
+    e8r, d4r = roots_of(E8), roots_of(D4)
+    assert len(e8r) == 240 and all(sum(x * y for x, y in zip(r, mv(E8, r))) == 2 for r in e8r)   # e8_roots_card
+    assert len(d4r) == 24 and all(sum(x * y for x, y in zip(r, mv(D4, r))) == 2 for r in d4r)
+    e8xy = project(E8, e8r, *coxeter_plane(E8, 30))
+    d4xy = project(D4, d4r, *coxeter_plane(D4, 6))
+    rings = sorted({round(math.hypot(x, y), 4) for x, y in e8xy})
+    assert len(rings) == 8 and all(sum(1 for x, y in e8xy if abs(math.hypot(x, y) - r) < 1e-3) == 30 for r in rings)
+    A0 = [[0, -1] + [0] * 8, [-1, 0] + [0] * 8] + [[0, 0] + [float(x) for x in row] for row in E8]   # (−U) ⊕ E₈
+    eig = jacobi_eigs([[float(x) for x in r] for r in A0])
+    exps = [1, 7, 11, 13, 17, 19, 23, 29]
+    expect = sorted([-1.0, 1.0] + [2 - 2 * math.cos(m * math.pi / 30) for m in exps])
+    assert max(abs(x - y) for x, y in zip(eig, expect)) < 1e-9, (eig, expect)
+    data = {'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
+            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce}
+    blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    out = P('dag', 'viewer', 'geometry.html')
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(TEMPLATE.replace('/*__DATA__*/', blob))
+    print(f'geomview: {len(NAMED) - len(missing)} named statements found, missing: {missing or "none"}; E8 roots {len(e8r)} '
+          f'(8 rings of 30 in the Coxeter plane), D4 roots {len(d4r)}; A0 spectrum {sum(x < 0 for x in eig)} negative, '
+          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; WeilCohnElkies statements {wce}; '
+          f'wrote dag/viewer/geometry.html ({os.path.getsize(out) // 1024} KB)')
+
+
+TEMPLATE = r'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groups and geometry</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --c1:#2a78d6; --c2:#e87ba4; --band:rgba(98,102,110,.12);
+  --div-neg:#e34948; --div-mid:#f0efec; --div-pos:#2a78d6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --c1:#3987e5; --c2:#d55181; --band:rgba(154,160,168,.14);
+    --div-neg:#e66767; --div-mid:#383835; --div-pos:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --c1:#3987e5; --c2:#d55181; --band:rgba(154,160,168,.14);
+  --div-neg:#e66767; --div-mid:#383835; --div-pos:#3987e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header h1{font-size:16px;margin:0;font-weight:650}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header nav a:hover{background:var(--soft);text-decoration:none}
+.spacer{flex:1}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 14px;max-width:880px}
+.mono,code{font-family:var(--mono);font-size:12.5px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)}
+.b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-rests{color:var(--open);border-color:var(--open)}
+.b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)}
+.b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.b-missing{color:var(--muted);border-color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:14px}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax line{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1}
+.lbl{fill:var(--ink);font-size:11.5px;font-family:var(--sans)}
+.lbl.muted{fill:var(--muted)}
+.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:0 0 10px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:200px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;padding:5px 12px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--panel)}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:8px 0 0;align-items:center}
+.sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:3px;margin-right:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin-right:6px}
+.chip{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.facts div{margin:5px 0;font-size:14px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 10px}
+.node{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--soft);font-size:14px;font-weight:600}
+.arr{color:var(--muted);font-size:18px}
+canvas.pc{display:block;width:100%;border-radius:8px}
+.cvwrap{position:relative} .cvwrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Groups and geometry</h1>
+  <nav><a href="#col-s">Collapse</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <span class="spacer"></span>
+  <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="index.html#/live">Statement graph →</a></nav>
+</header>
+<main>
+
+<section id="col-s">
+  <h2>The dimensions collapse: Z², Z⁴, E8</h2>
+  <p class="lede">Each lattice has a spectrum: the Mellin transform of its theta function, the sum of e<sup>−πu²Q(v)</sup> over the nonzero
+  lattice points v. Lean asks where its zeros in the strip may lie: on Re s = 1 for Z², on Re s = 1 or 3 for Z⁴, on Re s = 1 or 7 for E8.
+  For E8 and Z⁴ that question is exactly RH; for Z² it is RH together with GRH for the character χ₄. Dimensions 8 and 4 collapse onto
+  ζ's own line.</p>
+  <div class="card" style="margin-bottom:14px"><div class="chain" id="col-chain"></div><div class="facts" id="col-facts"></div></div>
+  <div class="grid3">
+    <div class="chart"><h4>Z²</h4><div class="cap">its 8 nearest points (norm 1 and 2)</div><div id="c-z2"></div></div>
+    <div class="chart"><h4>Z⁴: the 24 vectors of norm 2</h4><div class="cap">the D4 root system (Mathlib's <span class="mono">CartanMatrix.D 4</span>) in its Coxeter plane, h = 6</div><div id="c-d4"></div></div>
+    <div class="chart"><h4>E8: the 240 roots</h4><div class="cap">vᵀE₈v = 2 for Mathlib's <span class="mono">CartanMatrix.E₈</span>, in the Coxeter plane, h = 30; lines join roots at 60°</div><div class="cvwrap" id="w-e8"><canvas class="pc" id="c-e8"></canvas><svg id="s-e8"></svg></div></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><h4>Where each spectrum vanishes</h4><div class="cap" id="strip-cap"></div><div id="c-strips"></div>
+    <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>from a zero ½ + iγ of ζ</span><span><span class="dot" style="background:var(--c2)"></span>from a zero ½ + iγ of L(s, χ₄)</span>
+      <span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--muted)"></span>Z⁴ only: zeros of 1 − 4<sup>1−s/2</sup> on Re s = 2, excluded in the Lean statement</span><span>dashed: the lines the statements allow</span></div></div>
+  <p class="note" id="col-note"></p>
+</section>
+
+<section id="hod-s">
+  <h2>Weil positivity is a Hodge index</h2>
+  <p class="lede">RH.E8Hodge builds a rank-10 lattice U ⊕ E8. On the Weil side its matrix is A₀ = (−U) ⊕ E₈. The class H = e + f has
+  A₀(H, H) = −2 &lt; 0, a photon, and A₀ is non-negative on every class w with ⟨A₀H, w⟩ = 0. That is photon-free positivity, the shape of
+  the hypothesis the live step needs, and Lean shows it is the same thing as the Hodge-index hypothesis for −A₀, the positivity behind the
+  Riemann hypothesis for curves over finite fields.</p>
+  <div class="card facts" id="hod-facts" style="margin-bottom:14px"></div>
+  <div class="grid3">
+    <div class="chart"><h4>A₀ = (−U) ⊕ E₈</h4><div class="cap">rows and columns e, f, α₁ … α₈; E₈ is Mathlib's Cartan matrix</div><div id="c-a0"></div></div>
+    <div class="chart"><h4>The E8 Dynkin diagram</h4><div class="cap">a line wherever the Cartan matrix has −1</div><div id="c-dyn"></div>
+      <h4 style="margin-top:10px">One photon, nine positive directions</h4><div class="cap">the ten eigenvalues of A₀</div><div id="c-eig"></div></div>
+    <div class="chart"><h4>The U plane: photon and photon-free line</h4><div class="cap">A₀ on the (e, f) plane is −2ef; shaded by its sign</div><div id="c-u"></div>
+      <div class="legend"><span><span class="chip" style="background:var(--div-neg);opacity:.35"></span>A₀ &lt; 0</span><span><span class="chip" style="background:var(--div-pos);opacity:.35"></span>A₀ &gt; 0</span></div></div>
+  </div>
+  <p class="note" id="hod-note"></p>
+</section>
+
+<section id="wick-s">
+  <h2>The Wick split of the archimedean kernel</h2>
+  <p class="lede">The archimedean kernel of the Weil form, k(τ) = Re ψ(¼ + iτ/2) − log π, and its odd partner Re ψ(¾ + iτ/2) − log π
+  (the kernel of L(s, χ) for an odd χ) sit on either side of contKernel(τ) = Re ψ(½ + iτ) − log 2π, each a flip kernel (π/2)/cosh(πτ) away.
+  The flip term is never negative, so the Weil form is at most the form with contKernel. Turn τ into iτ and the decaying 1/cosh becomes 1/cos,
+  which blows up at τ = i/2, that is at s = ½ + iτ = 0: the photon point.</p>
+  <div class="card facts" id="wick-facts" style="margin-bottom:14px"></div>
+  <div class="grid2">
+    <div class="chart"><h4>Even, odd and the middle kernel</h4><div class="cap">the shaded band is 2 · flip(τ) wide; past τ ≈ 3 the three kernels agree</div><div id="c-kern"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>k = sectorKernel 1 (even, ζ)</span><span><span class="sw" style="background:var(--c2)"></span>sectorKernel −1 (odd, L(s, χ₄))</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></span>contKernel</span></div></div>
+    <div class="chart"><h4>Wick rotation of the flip kernel</h4><div class="cap">(π/2)/cosh(πτ) along real τ = u, and along imaginary τ = iu, where it is (π/2)/cos(πu)</div><div id="c-flip"></div></div>
+  </div>
+  <p class="note" id="wick-note"></p>
+</section>
+
+<section id="walk-s">
+  <h2>The walk angle and the magic angle</h2>
+  <p class="lede">On the (q + 1)-regular tree a spectral parameter s gives the eigenvalue λ = q<sup>s</sup> + q<sup>1−s</sup>. On the line it is
+  2√q cos(t log q), inside the Ramanujan band [−2√q, 2√q]. Off the line it runs round an ellipse whose foci are the ends of the band, so a real
+  eigenvalue inside the band forces Re s = ½. The walk angle θ, with cos²θ = 1/(q + 1) the chance of a backward step, measures the Ramanujan gap
+  from the balance angle π/4. For q = 2, the 3-regular Brandt graphs of the cusp page, it is the magic angle arccos(1/√3).</p>
+  <div class="card facts" id="walk-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div><span style="font-size:13px;color:var(--muted);margin-right:8px">q</span><span class="seg" id="qseg"></span></div>
+    <div class="ctl"><label for="sg">σ = Re s: <b id="sgv"></b></label><input id="sg" type="range" min="0" max="1" step="0.005" value="0.3"></div>
+    <div class="ctl"><label for="tq">t log q (the angle round the ellipse): <b id="tqv"></b></label><input id="tq" type="range" min="0" max="6.2832" step="0.01" value="0.9"></div>
+  </div></div>
+  <div class="grid2">
+    <div class="chart"><h4>λ = q<sup>s</sup> + q<sup>1−s</sup> in the complex plane</h4><div class="cap" id="ell-cap"></div><div id="c-ell"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>the Ramanujan band, σ = ½</span><span><span class="sw" style="background:var(--c1)"></span>the ellipse for the chosen σ (and 1 − σ)</span><span>◆ the photon q + 1, at s = 0 or 1</span></div></div>
+    <div class="chart"><h4>The walk angle, cos²θ = 1/(q + 1)</h4><div class="cap">the gap (√q − 1)² = 2(q + 1) sin²(θ − π/4) is how far θ sits from π/4</div><div id="c-ang"></div></div>
+  </div>
+  <p class="note" id="walk-note"></p>
+</section>
+
+<footer>Generated by <span class="mono">scripts/geomview.py</span>; statuses from <span class="mono">dag/routes.jsonl</span>. The E8 and D4 roots come from Mathlib's
+Cartan matrices (E₈ parsed from <span class="mono">Mathlib/LinearAlgebra/Matrix/Cartan.lean</span>), projected to the plane of the Coxeter element's
+e<sup>2πi/h</sup> eigenvector; the spectrum of A₀ by Jacobi rotations, checked against 2 − 2cos(mπ/30) for the E8 exponents m. Zeros of ζ and L(s, χ₄)
+by sign changes of their Hardy functions (Euler–Maclaurin, float64, in this browser): pictures of the definitions, not receipts and not statuses.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*__DATA__*/;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short = n => n.split('.').slice(-1)[0];
+const NODE = n => D.nodes[n] || null;
+const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
+  let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
+  if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
+  if (x.l) s += '<span class="badge b-live">live</span>';
+  if (x.e) s += '<span class="badge b-equiv">⟺ RH</span>'; else if (x.d) s += '<span class="badge b-door">door</span>'; return s; }
+const ref = n => `<a class="mono" style="font-size:11.5px" href="${vlink(n)}">${esc(short(n))}</a> ${badges(n)}`;
+const tip = $('tip');
+function showTip(html, ev){ tip.innerHTML = html; tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; }
+function hideTip(){ tip.style.display = 'none'; }
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) showTip(el.getAttribute('data-tip'), ev); else hideTip(); });
+const sup = s => String(s).replace(/-/g, '−');
+function niceTicks(lo, hi, n){ const span = hi - lo || 1, s0 = span / n, p = Math.pow(10, Math.floor(Math.log10(s0))), e = s0 / p;
+  const st = (e >= 5 ? 10 : e >= 2 ? 5 : e >= 1 ? 2 : 1) * p, out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-12; v += st) out.push(+v.toPrecision(12)); return out; }
+const fmtT = v => Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-2 && v !== 0) ? v.toExponential(0) : +v.toPrecision(3) + '';
+function frame(W, H, m, x, y, opt){ opt = opt || {};
+  const sx = v => m.l + (v - x[0]) / (x[1] - x[0]) * (W - m.l - m.r), sy = v => m.t + (1 - (v - y[0]) / (y[1] - y[0])) * (H - m.t - m.b);
+  let s = '<g class="ax">';
+  for (const v of (opt.yt || niceTicks(y[0], y[1], opt.ny || 4))){ const Y = sy(v); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y}" y2="${Y}"/><text x="${m.l - 6}" y="${Y + 3.5}" text-anchor="end">${sup(fmtT(v))}</text>`; }
+  for (const v of (opt.xt || niceTicks(x[0], x[1], Math.max(3, Math.floor(W / 80))))){ const X = sx(v); s += `<text x="${X}" y="${H - m.b + 16}" text-anchor="middle">${opt.xfmt ? opt.xfmt(v) : sup(fmtT(v))}</text>`; }
+  s += '</g>'; if (y[0] < 0 && y[1] > 0) s += `<line class="zero" x1="${m.l}" x2="${W - m.r}" y1="${sy(0)}" y2="${sy(0)}"/>`;
+  if (opt.xlab) s += `<text x="${W - m.r}" y="${H - 2}" text-anchor="end" class="lbl muted" style="font-size:10.5px">${opt.xlab}</text>`;
+  return {sx, sy, s}; }
+const path = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+function crosshair(box, W, m, x, read){ const svg = box.querySelector('svg'); const xh = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  xh.setAttribute('y1', m.t); xh.setAttribute('y2', svg.viewBox.baseVal.height - m.b); xh.setAttribute('style', 'stroke:var(--muted);display:none'); svg.appendChild(xh);
+  svg.addEventListener('pointermove', ev => { if (ev.target.closest('[data-tip]')) return; const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    if (px < m.l || px > W - m.r){ xh.style.display = 'none'; return; } const xv = x[0] + (px - m.l) / (W - m.l - m.r) * (x[1] - x[0]);
+    xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.style.display = ''; showTip(read(xv), ev); ev.stopPropagation(); });
+  svg.addEventListener('pointerleave', () => { xh.style.display = 'none'; hideTip(); }); }
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ---------- Γ, ψ, ζ, L(s, χ₄) on the line ----------
+const LNPI = Math.log(Math.PI), TAU = 2 * Math.PI;
+function lgam(x, y){ let sr = 0, si = 0; while (x < 10){ sr += 0.5 * Math.log(x * x + y * y); si += Math.atan2(y, x); x += 1; }
+  const lr = 0.5 * Math.log(x * x + y * y), li = Math.atan2(y, x); let re = (x - 0.5) * lr - y * li - x + 0.5 * Math.log(TAU), im = (x - 0.5) * li + y * lr - y;
+  const d = x * x + y * y, ir = x / d, ii = -y / d, z2r = ir * ir - ii * ii, z2i = 2 * ir * ii;
+  let pr = ir, pi = ii; for (const c of [1/12, -1/360, 1/1260, -1/1680, 1/1188, -691/360360, 1/156]){ re += c * pr; im += c * pi; const nr = pr * z2r - pi * z2i; pi = pr * z2i + pi * z2r; pr = nr; }
+  return [re - sr, im - si]; }
+function digammaRe(x, y){ let acc = 0; while (x < 12){ acc -= x / (x * x + y * y); x += 1; }
+  const r2 = x * x + y * y, ix = x / r2, iy = -y / r2; let re = 0.5 * Math.log(r2) - 0.5 * ix;
+  const w2r = ix * ix - iy * iy, w2i = 2 * ix * iy, C = [1/12, -1/120, 1/252, -1/240, 1/132, -691/32760, 1/12];
+  let pr = w2r, pi = w2i; for (const c of C){ re -= c * pr; const nr = pr * w2r - pi * w2i; pi = pr * w2i + pi * w2r; pr = nr; } return re + acc; }
+const BERN = [1/6, -1/30, 1/42, -1/30, 5/66, -691/2730, 7/6, -3617/510, 43867/798, -174611/330, 854513/138, -236364091/2730];
+const FACT = [1]; for (let i = 1; i <= 30; i++) FACT[i] = FACT[i - 1] * i;
+const BF = BERN.map((b, k) => b / FACT[2 * k + 2]);
+function hurwitzHalf(t, a){ // ζ(½ + it, a) by Euler–Maclaurin: Σ_{n<N} (n + a)^{−s} + tail
+  const sr = 0.5, si = t, N = Math.floor(t / Math.PI) + 12; let re = 0, im = 0;
+  for (let n = 0; n < N; n++){ const l = Math.log(n + a), m = 1 / Math.sqrt(n + a); re += m * Math.cos(t * l); im -= m * Math.sin(t * l); }
+  const X = N + a, lX = Math.log(X), mX = 1 / Math.sqrt(X), Xr = mX * Math.cos(t * lX), Xi = -mX * Math.sin(t * lX);
+  const ar = X * Xr, ai = X * Xi, dr = -0.5, di = t, dd = dr * dr + di * di;
+  re += (ar * dr + ai * di) / dd; im += (ai * dr - ar * di) / dd; re += Xr / 2; im += Xi / 2;
+  let pr = sr, pi = si, Tr = Xr / X, Ti = Xi / X;
+  for (let k = 0; k < 12; k++){ re += BF[k] * (pr * Tr - pi * Ti); im += BF[k] * (pr * Ti + pi * Tr);
+    for (const j of [2 * k + 1, 2 * k + 2]){ const qr = sr + j, nr = pr * qr - pi * si, ni = pr * si + pi * qr; pr = nr; pi = ni; }
+    Tr /= X * X; Ti /= X * X; }
+  return [re, im]; }
+const Zz = t => { const [r, i] = hurwitzHalf(t, 1), th = lgam(0.25, t / 2)[1] - t / 2 * LNPI; return Math.cos(th) * r - Math.sin(th) * i; };
+const Zchi = t => { const [r1, i1] = hurwitzHalf(t, 0.25), [r3, i3] = hurwitzHalf(t, 0.75), dr = r1 - r3, di = i1 - i3;
+  const l4 = Math.log(4), m = 0.5, cr = m * Math.cos(t * l4), ci = -m * Math.sin(t * l4), Lr = cr * dr - ci * di, Li = cr * di + ci * dr; // L = 4^{−s}(ζ(s,¼) − ζ(s,¾))
+  const th = lgam(0.75, t / 2)[1] + t / 2 * Math.log(4 / Math.PI); return Math.cos(th) * Lr - Math.sin(th) * Li; };
+function zerosOf(F, T){ const out = []; let t = 0.5, prev = F(t);
+  while (t < T){ const st = Math.min(0.05, 0.08 * TAU / Math.log(Math.max(t, 7) / TAU)), t2 = Math.min(T, t + st), z2 = F(t2);
+    if (prev * z2 < 0){ let a = t, b = t2, fa = prev; for (let i = 0; i < 46; i++){ const mm = (a + b) / 2, fm = F(mm); if (fa * fm <= 0) b = mm; else { a = mm; fa = fm; } } out.push((a + b) / 2); }
+    t = t2; prev = z2; } return out; }
+const HT = 100, ZZ = zerosOf(Zz, HT / 2 + 0.01), ZC = zerosOf(Zchi, HT / 2 + 0.01);
+
+// ---------- section 1: collapse ----------
+function renderChain(){
+  $('col-chain').innerHTML = `<span class="node">RH</span><span class="arr">⟺</span><span class="node">E8 lines {1, 7}</span><span class="arr">⟺</span><span class="node">Z⁴ lines {1, 3}</span>
+    <span class="arr">⟸</span><span class="node">Z² line {1}</span><span class="arr">⟺</span><span class="node">RH and GRH(χ₄)</span>`;
+  $('col-facts').innerHTML = `<div>${ref('RH.DimensionCollapse.rh_iff_e8Lines')}: RH holds exactly when every zero of the E8 spectrum with 0 &lt; Re s &lt; 8, s ≠ 2, has Re s = 1 or 7.</div>
+    <div>${ref('RH.DimensionCollapse.rh_iff_d4Lines')} and ${ref('RH.DimensionCollapse.e8Lines_iff_d4Lines')}: the same for Z⁴ with the lines 1 and 3.</div>
+    <div>${ref('RH.DimensionCollapse.d2Lines_iff')}: the Z² line statement is RH together with GRH for χ₄; ${ref('RH.DimensionCollapse.d2Lines_imp_higher')}: it implies the Z⁴ and E8 statements.</div>
+    <div>${ref('RH.E8Absorption.mellin_P8reg_eq_zero_iff')}: in the strip the E8 spectrum vanishes exactly where Λ<sub>E8</sub>(s/2) does. Hardy in each dimension:
+      ${ref('RH.JHCollapse.hardy_d2')} ${ref('RH.JHCollapse.hardy_d4')} ${ref('RH.JHCollapse.hardy_e8')} (zeros on the lines above every height).</div>
+    <div>${ref('RH.E8Hodge.e8_roots_card')}: exactly 240 integer vectors have vᵀE₈v = 2, the roots drawn below.</div>`; }
+function rootPlot(box, xy, r, C, edges, h){
+  const W = Math.max(220, Math.min(box.clientWidth, 420)), H = W, c = W / 2, R = W / 2 - 14;
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto">`;
+  if (edges){ const dot = (a, b) => { let v = 0; for (let i = 0; i < a.length; i++){ let w = 0; for (let j = 0; j < a.length; j++) w += C[i][j] * b[j]; v += a[i] * w; } return v; };
+    for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (dot(r[i], r[j]) === 1) s += `<line x1="${(c + R * xy[i][0]).toFixed(1)}" y1="${(c - R * xy[i][1]).toFixed(1)}" x2="${(c + R * xy[j][0]).toFixed(1)}" y2="${(c - R * xy[j][1]).toFixed(1)}" style="stroke:var(--muted);stroke-width:.8;opacity:.55"/>`; }
+  xy.forEach((p, i) => s += `<circle cx="${(c + R * p[0]).toFixed(1)}" cy="${(c - R * p[1]).toFixed(1)}" r="4" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.2" data-tip="${esc('root (' + r[i].join(', ') + ') in simple-root coordinates')}"/>`);
+  box.innerHTML = s + '</svg>'; }
+function renderZ2(){ const box = $('c-z2'), W = Math.max(220, Math.min(box.clientWidth, 420)), H = W, c = W / 2, u = W / 2 / 2.4;
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto">`;
+  for (let i = -2; i <= 2; i++){ s += `<line x1="${c + i * u}" x2="${c + i * u}" y1="${c - 2.2 * u}" y2="${c + 2.2 * u}" style="stroke:var(--grid)"/><line y1="${c + i * u}" y2="${c + i * u}" x1="${c - 2.2 * u}" x2="${c + 2.2 * u}" style="stroke:var(--grid)"/>`; }
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++){ const n = i * i + j * j; if (!n) continue; const near = n <= 2;
+    s += `<circle cx="${c + i * u}" cy="${c - j * u}" r="${near ? 4.5 : 2.5}" style="fill:${near ? 'var(--ink)' : 'var(--muted)'};stroke:var(--panel);stroke-width:1.2" data-tip="(${i}, ${j}): norm ${n}"/>`; }
+  s += `<circle cx="${c}" cy="${c}" r="2.5" style="fill:none;stroke:var(--muted)"/></svg>`; box.innerHTML = s; }
+function renderE8(){
+  const wrap = $('w-e8'), W = Math.max(220, Math.min(wrap.clientWidth, 460)), H = W, c = W / 2, R = W / 2 - 14, dpr = window.devicePixelRatio || 1, cv = $('c-e8');
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; wrap.style.width = W + 'px'; wrap.style.margin = '0 auto';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const r = D.e8r, xy = D.e8xy, C = D.E8, CR = r.map(v => C.map(row => row.reduce((a, x, j) => a + x * v[j], 0)));
+  g.strokeStyle = css('--muted'); g.globalAlpha = 0.16; g.lineWidth = 0.6; g.beginPath(); let ne = 0;
+  for (let i = 0; i < 240; i++) for (let j = i + 1; j < 240; j++){ let d = 0; for (let k = 0; k < 8; k++) d += r[i][k] * CR[j][k]; if (d === 1){ ne++; g.moveTo(c + R * xy[i][0], c - R * xy[i][1]); g.lineTo(c + R * xy[j][0], c - R * xy[j][1]); } }
+  g.stroke(); g.globalAlpha = 1;
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  xy.forEach((p, i) => s += `<circle cx="${(c + R * p[0]).toFixed(1)}" cy="${(c - R * p[1]).toFixed(1)}" r="2.6" style="fill:var(--ink);stroke:var(--panel);stroke-width:.8"/>`);
+  $('s-e8').innerHTML = s + '</svg>'; $('s-e8').setAttribute('viewBox', `0 0 ${W} ${H}`); return ne; }
+function renderStrips(){
+  const box = $('c-strips'), W = Math.max(320, box.clientWidth), H = 330, m = {l: 40, r: 10, t: 26, b: 30}, gap = 26, units = 2 + 4 + 8, uw = (W - m.l - m.r - 2 * gap) / units;
+  const sy = v => m.t + (1 - v / HT) * (H - m.t - m.b);
+  const strips = [{name: 'Z²', d: 2, lines: [1], x0: m.l}, {name: 'Z⁴', d: 4, lines: [1, 3], x0: m.l + 2 * uw + gap}, {name: 'E8', d: 8, lines: [1, 7], x0: m.l + 6 * uw + 2 * gap}];
+  let s = `<svg viewBox="0 0 ${W} ${H}"><g class="ax">`;
+  for (const v of niceTicks(0, HT, 5)) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${m.l - 6}" y="${sy(v) + 3.5}" text-anchor="end">${v}</text>`;
+  s += `</g><text x="4" y="${m.t - 10}" class="lbl muted" style="font-size:10.5px">Im s</text>`;
+  for (const st of strips){ const sx = v => st.x0 + v * uw;
+    s += `<rect x="${sx(0)}" y="${m.t}" width="${st.d * uw}" height="${H - m.t - m.b}" style="fill:var(--band)"/>`;
+    s += `<text x="${sx(st.d / 2)}" y="${m.t - 9}" text-anchor="middle" class="lbl" style="font-weight:650">${st.name}</text>`;
+    for (let v = 0; v <= st.d; v++) s += `<text x="${sx(v)}" y="${H - m.b + 15}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">${v}</text>`;
+    for (const L of st.lines) s += `<line x1="${sx(L)}" x2="${sx(L)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--ink);stroke-dasharray:4 4;opacity:.6"/>`;
+    const dots = [];
+    for (const L of st.lines) ZZ.forEach((g, k) => { const L0 = L === 1 ? 'ζ(s/2)' : L === 3 ? 'ζ(s/2 − 1)' : 'ζ(s/2 − 3)'; dots.push([L, 2 * g, 'var(--c1)', `s = ${L} + ${(2 * g).toFixed(3)}i<br>from ζ's zero ${k + 1}, ½ + ${g.toFixed(4)}i, through ${L0}`]); });
+    if (st.d === 2) ZC.forEach((g, k) => dots.push([1, 2 * g, 'var(--c2)', `s = 1 + ${(2 * g).toFixed(3)}i<br>from L(s, χ₄)'s zero ${k + 1}, ½ + ${g.toFixed(4)}i`]));
+    for (const [L, y, col, tp] of dots){ if (y > HT) continue; s += `<g data-tip="${esc(tp)}"><circle cx="${sx(L)}" cy="${sy(y)}" r="7" fill="transparent"/><circle cx="${sx(L) + (col === 'var(--c2)' ? 0 : 0)}" cy="${sy(y)}" r="3.8" style="fill:${col};stroke:var(--panel);stroke-width:1.3"/></g>`; }
+    if (st.d === 4){ const step = TAU / Math.log(2); for (let k = 1; k * step <= HT; k++) s += `<g data-tip="${esc(`s = 2 + ${(k * step).toFixed(3)}i: 4<sup>1−s/2</sup> = 1, a zero of the factor 1 − 4<sup>1−s/2</sup>; the Lean statement excludes these points`)}"><circle cx="${sx(2)}" cy="${sy(k * step)}" r="7" fill="transparent"/><circle cx="${sx(2)}" cy="${sy(k * step)}" r="3.5" style="fill:var(--panel);stroke:var(--muted);stroke-width:1.5"/></g>`; } }
+  s += `<text x="${W - m.r}" y="${H - 2}" text-anchor="end" class="lbl muted" style="font-size:10.5px">Re s</text>`;
+  box.innerHTML = s + '</svg>';
+  $('strip-cap').textContent = `0 < Im s < ${HT}; ${ZZ.length} zeros of ζ and ${ZC.length} of L(s, χ₄) with 0 < γ < ${HT / 2}, placed through the classical factorizations (w = s/2): Z²: 4ζ(w)L(w, χ₄); Z⁴: 8(1 − 4^(1−w))ζ(w)ζ(w − 1); E8: 240·2^(−w)ζ(w)ζ(w − 3)`;
+  $('col-note').innerHTML = `Read across: E8 and Z⁴ carry nothing but copies of ζ's zeros, ½ + iγ moved to 1 + 2iγ and to 7 + 2iγ or 3 + 2iγ, so their line statements say no more and no less
+    than RH. Z² carries ζ's zeros and the zeros of L(s, χ₄) (first at ½ + ${ZC[0].toFixed(4)}i) on the same line, which is why it needs GRH for χ₄ as well.`; }
+
+// ---------- section 2: Hodge index ----------
+function renderHodge(){
+  $('hod-facts').innerHTML = `<div>${ref('RH.E8Hodge.lattice_photonFree')}: for A₀ = (−U) ⊕ E₈ and H = e + f, ⟨A₀H, H⟩ = −2, and ⟨A₀H, w⟩ = 0 ⟹ wᵀA₀w ≥ 0: photon-free positive.</div>
+    <div>${ref('RH.E8Hodge.photonFree_iff_hodgeHyp')}: for any A₀, photon-free positivity is the Hodge hypothesis for (−A₀, x₀).</div>
+    <div>${ref('RH.E8Hodge.lattice_hodge_index')} and ${ref('RH.E8Hodge.lattice_signature_1_9')}: B = −A₀ = U ⊕ E8(−1) has signature (1, 9): negative on H<sup>⊥</sup>, at most one positive direction.</div>
+    <div>${ref('RH.E8Hodge.shioda_e8')}: orthogonal to U is exactly the E8 summand, where the height −B is the Cartan form wᵀE₈w, positive definite;
+      ${ref('RH.E8Hodge.e8_height_two_card')}: 240 classes of height 2; ${ref('RH.E8Hodge.e8_unimodular')}: det E₈ = 1.</div>
+    <div>The same Weil form read as a sphere-packing bound (the Cohn–Elkies linear program, E8's packing in dimension 8) is in <span class="mono">RH.Hammer.WeilCohnElkies</span>, ${D.wce} statements.</div>`;
+  // the matrix
+  const b1 = $('c-a0'), W = Math.max(220, Math.min(b1.clientWidth, 380)), lab = ['e', 'f', 'α₁', 'α₂', 'α₃', 'α₄', 'α₅', 'α₆', 'α₇', 'α₈'], o = 26, cs = (W - o - 4) / 10;
+  const neg = css('--div-neg'), pos = css('--div-pos');
+  let s = `<svg viewBox="0 0 ${W} ${W}" style="max-width:${W}px;margin:0 auto">`;
+  lab.forEach((l, i) => { s += `<text x="${o + (i + 0.5) * cs}" y="${o - 8}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">${l}</text><text x="${o - 5}" y="${o + (i + 0.5) * cs + 4}" text-anchor="end" class="lbl muted" style="font-size:10.5px">${l}</text>`; });
+  D.A0.forEach((row, i) => row.forEach((v, j) => { const fill = v > 0 ? pos : v < 0 ? neg : 'transparent', op = v > 0 ? 0.25 + 0.3 * v / 2 : v < 0 ? 0.45 : 0;
+    s += `<rect x="${o + j * cs + 1}" y="${o + i * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="3" style="fill:${fill};fill-opacity:${op};stroke:var(--line)" data-tip="A₀(${lab[i]}, ${lab[j]}) = ${sup(v)}"/>`;
+    if (v) s += `<text x="${o + (j + 0.5) * cs}" y="${o + (i + 0.5) * cs + 4}" text-anchor="middle" class="lbl" style="font-size:${Math.min(12, cs * 0.45)}px;font-weight:600">${sup(v)}</text>`; }));
+  s += `<rect x="${o}" y="${o}" width="${2 * cs}" height="${2 * cs}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/><rect x="${o + 2 * cs}" y="${o + 2 * cs}" width="${8 * cs}" height="${8 * cs}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+  b1.innerHTML = s + '</svg>';
+  // Dynkin diagram from the Cartan matrix: the longest path on a line, the rest above
+  const C = D.E8, n = 8, adj = [...Array(n)].map((_, i) => [...Array(n).keys()].filter(j => j !== i && C[i][j] === -1));
+  const far = (a) => { const dist = Array(n).fill(-1), par = Array(n).fill(-1); dist[a] = 0; const q = [a]; while (q.length){ const u = q.shift(); for (const v of adj[u]) if (dist[v] < 0){ dist[v] = dist[u] + 1; par[v] = u; q.push(v); } } let b = 0; for (let i = 0; i < n; i++) if (dist[i] > dist[b]) b = i; return {b, par}; };
+  const A = far(0).b, {b: Bn, par} = far(A), chain = []; for (let v = Bn; v >= 0; v = par[v]) chain.push(v);
+  const pos2 = {}; chain.forEach((v, i) => pos2[v] = [i, 0]); for (let i = 0; i < n; i++) if (!(i in pos2)){ const nb = adj[i].find(j => j in pos2); pos2[i] = [pos2[nb][0], 1]; }
+  const b2 = $('c-dyn'), W2 = Math.max(220, Math.min(b2.clientWidth, 380)), H2 = 88, gx = (W2 - 40) / (chain.length - 1);
+  const P2 = i => [20 + pos2[i][0] * gx, 62 - pos2[i][1] * 34];
+  let d = `<svg viewBox="0 0 ${W2} ${H2}" style="max-width:${W2}px;margin:0 auto">`;
+  for (let i = 0; i < n; i++) for (const j of adj[i]) if (j > i){ const [x1, y1] = P2(i), [x2, y2] = P2(j); d += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--ink);stroke-width:1.6"/>`; }
+  for (let i = 0; i < n; i++){ const [x, y] = P2(i); d += `<circle cx="${x}" cy="${y}" r="6" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.8"/><text x="${x}" y="${pos2[i][1] ? y - 10 : y + 19}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">α${'₀₁₂₃₄₅₆₇₈₉'[i + 1]}</text>`; }
+  b2.innerHTML = d + '</svg>';
+  // the spectrum
+  const b3 = $('c-eig'), W3 = Math.max(220, Math.min(b3.clientWidth, 380)), H3 = 150, m = {l: 30, r: 6, t: 8, b: 24};
+  const f = frame(W3, H3, m, [-0.5, 9.5], [-1.4, 4.2], {xt: [], yt: [-1, 0, 1, 2, 3, 4]});
+  let e = `<svg viewBox="0 0 ${W3} ${H3}">` + f.s; const bw = (W3 - m.l - m.r) / 10 - 4;
+  const e8e = D.exps.map(mm => [mm, 2 - 2 * Math.cos(mm * Math.PI / 30)]);
+  D.eig.forEach((v, i) => { const X = f.sx(i) - bw / 2, y0 = f.sy(0), y1 = f.sy(v), from = e8e.find(([mm, x]) => Math.abs(x - v) < 1e-8);
+    const lbl = v < 0 ? 'the photon direction of −U: eigenvalue −1' : Math.abs(v - 1) < 1e-8 && !from ? 'the other eigenvalue of −U: +1' : `E₈: 2 − 2cos(${from[0]}π/30), exponent ${from[0]}`;
+    e += `<rect x="${X}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.abs(y1 - y0)}" rx="2" style="fill:${v < 0 ? 'var(--div-neg)' : 'var(--div-pos)'}" data-tip="${esc(`${v.toFixed(6)}<br>${lbl}`)}"/>`; });
+  e += `<text x="${f.sx(0) + bw / 2 + 4}" y="${f.sy(-1) + 4}" class="lbl" style="font-size:10.5px">photon</text>`;
+  b3.innerHTML = e + '</svg>';
+  // the U plane
+  const b4 = $('c-u'), W4 = Math.max(220, Math.min(b4.clientWidth, 380)), c = W4 / 2, R = W4 / 2 - 22, sc = R / 1.6;
+  const X = v => c + sc * v, Y = v => c - sc * v;
+  let u = `<svg viewBox="0 0 ${W4} ${W4}" style="max-width:${W4}px;margin:0 auto">`;
+  u += `<rect x="${X(0)}" y="${Y(1.6)}" width="${sc * 1.6}" height="${sc * 1.6}" style="fill:var(--div-neg);fill-opacity:.16"/><rect x="${X(-1.6)}" y="${Y(0)}" width="${sc * 1.6}" height="${sc * 1.6}" style="fill:var(--div-neg);fill-opacity:.16"/>`;
+  u += `<rect x="${X(-1.6)}" y="${Y(1.6)}" width="${sc * 1.6}" height="${sc * 1.6}" style="fill:var(--div-pos);fill-opacity:.16"/><rect x="${X(0)}" y="${Y(0)}" width="${sc * 1.6}" height="${sc * 1.6}" style="fill:var(--div-pos);fill-opacity:.16"/>`;
+  for (const k of [-1, 1]){ const pts = []; for (let i = 1; i <= 60; i++){ const e1 = 0.32 + i * (1.6 - 0.32) / 60; pts.push([e1, k / e1 * 0.5]); }
+    for (const sgn of [1, -1]) u += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(sgn * p[0]).toFixed(1) + ',' + Y(sgn * p[1]).toFixed(1)).join('')}" style="fill:none;stroke:var(--muted);stroke-width:.9;opacity:.6"/>`; }
+  u += `<line x1="${X(-1.6)}" x2="${X(1.6)}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--muted)"/><line x1="${X(0)}" x2="${X(0)}" y1="${Y(-1.6)}" y2="${Y(1.6)}" style="stroke:var(--muted)"/>`;
+  u += `<text x="${X(1.6)}" y="${Y(0) - 5}" text-anchor="end" class="lbl muted" style="font-size:10.5px">e</text><text x="${X(0) + 5}" y="${Y(1.6) + 10}" class="lbl muted" style="font-size:10.5px">f</text>`;
+  u += `<line x1="${X(-1.45)}" y1="${Y(1.45)}" x2="${X(1.45)}" y2="${Y(-1.45)}" style="stroke:var(--div-pos);stroke-width:2.4"/><text x="${X(-1.6)}" y="${Y(-1.6) + 14}" class="lbl halo" style="font-size:11px;font-weight:650">blue line e + f = 0: photon-free, A₀ = 2a² ≥ 0</text>`;
+  u += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" style="stroke:var(--ink);stroke-width:2.2" marker-end="url(#uah)"/><defs><marker id="uah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--ink)"/></marker></defs>`;
+  u += `<text x="${X(1) - 2}" y="${Y(1) - 12}" text-anchor="end" class="lbl halo" style="font-weight:650">H = e + f, A₀(H, H) = −2</text>`;
+  u += `<text x="${X(0.8)}" y="${Y(-1.2)}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">A₀ = −2ef &gt; 0</text><text x="${X(0.8)}" y="${Y(0.35)}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">−2ef &lt; 0</text>`;
+  b4.innerHTML = u + '</svg>';
+  $('hod-note').innerHTML = `The ten eigenvalues: −1 and +1 from −U, and the eight eigenvalues of the E8 Cartan matrix, 2 − 2cos(mπ/30) for the exponents
+    m = ${D.exps.join(', ')}, the numbers below 30 prime to it. The 30 is the Coxeter number, the same 30-fold turn as the root picture above. Only the photon is
+    negative: everything orthogonal to it, the photon-free line in U and all of E8, is non-negative. On the Weil side the live step ${ref('RH.Stitch.TransferStep.widen_core')}
+    asks for that same shape for the real Weil form; this lattice has it.`; }
+
+// ---------- section 3: Wick ----------
+const contK = t => digammaRe(0.5, t) - Math.log(TAU), flipK = t => (Math.PI / 2) / Math.cosh(Math.PI * t);
+const kEven = t => digammaRe(0.25, t / 2) - LNPI, kOdd = t => digammaRe(0.75, t / 2) - LNPI;
+function renderWick(){
+  $('wick-facts').innerHTML = `<div>${ref('RH.HornWick.Wick.sector_even')}: sectorKernel 1 = contKernel − flip is the archimedean kernel k; ${ref('RH.HornWick.Wick.sector_odd')}: sectorKernel −1 = contKernel + flip is the odd kernel.
+      ${ref('RH.HornWick.Wick.sector_cancel')}: their sum is 2 · contKernel; ${ref('RH.HornWick.Wick.sector_diff')}: their difference is 2 · flip.</div>
+    <div>${ref('RH.HornWick.Wick.weilForm_wick')}: W = (2M₀² + (1/π)∫ĝ² contKernel − 2 · primes) − (1/π)∫ĝ² flip; ${ref('RH.HornWick.Wick.flipForm_nonneg')}: the flip term is ≥ 0;
+      ${ref('RH.HornWick.Wick.weilForm_le_cont')}: so W is at most the contKernel form.</div>
+    <div>${ref('RH.HornWick.Wick.cosh_pole')}: cosh(π · i/2) = 0, the pole of the flip kernel at τ = i/2; ${ref('RH.HornWick.Wick.flipKernel_eq_ell2')}: flip = 2π · ellipticKernel 2.</div>`;
+  const b1 = $('c-kern'), W = Math.max(280, b1.clientWidth), H = 250, m = {l: 40, r: 12, t: 12, b: 30}, T = 10;
+  const pts = F => { const o = []; for (let i = 0; i <= 400; i++){ const t = T * i / 400; o.push([t, F(t)]); } return o; };
+  const f = frame(W, H, m, [0, T], [-6.4, 1.4], {xlab: 'τ'});
+  const up = pts(kOdd), lo = pts(kEven);
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + f.s + `<path d="${path(up, f.sx, f.sy)}L${lo.slice().reverse().map(p => f.sx(p[0]).toFixed(1) + ',' + f.sy(p[1]).toFixed(1)).join('L')}Z" style="fill:var(--band)"/>`;
+  s += `<path d="${path(pts(contK), f.sx, f.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4"/>`;
+  s += `<path d="${path(lo, f.sx, f.sy)}" style="fill:none;stroke:var(--c1);stroke-width:2"/><path d="${path(up, f.sx, f.sy)}" style="fill:none;stroke:var(--c2);stroke-width:2"/>`;
+  s += `<text x="${f.sx(0) + 6}" y="${f.sy(kEven(0)) + 14}" class="lbl halo">k(0) = ${kEven(0).toFixed(3)}</text><text x="${f.sx(0) + 6}" y="${f.sy(kOdd(0)) - 6}" class="lbl halo">odd: ${kOdd(0).toFixed(3)}</text>`;
+  b1.innerHTML = s + '</svg>';
+  crosshair(b1, W, m, [0, T], t => `τ = ${t.toFixed(2)}<br>k (even) = ${kEven(t).toFixed(4)}<br>odd = ${kOdd(t).toFixed(4)}<br>contKernel = ${contK(t).toFixed(4)}<br>flip = ${flipK(t).toExponential(3)}`);
+  const b2 = $('c-flip'), m2 = {l: 40, r: 12, t: 12, b: 30}, YM = 12, f2 = frame(W, H, m2, [0, 0.5], [0, YM], {xlab: 'u'});
+  const re = [], im = []; for (let i = 0; i <= 300; i++){ const u = 0.5 * i / 300; re.push([u, flipK(u)]); const v = (Math.PI / 2) / Math.cos(Math.PI * u); if (v <= YM) im.push([u, v]); }
+  let t2 = `<svg viewBox="0 0 ${W} ${H}">` + f2.s + `<line x1="${f2.sx(0.5)}" x2="${f2.sx(0.5)}" y1="${m2.t}" y2="${H - m2.b}" style="stroke:var(--div-neg);stroke-dasharray:3 3"/>`;
+  t2 += `<path d="${path(re, f2.sx, f2.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2"/><path d="${path(im, f2.sx, f2.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4"/>`;
+  t2 += `<text x="${f2.sx(0.01)}" y="${f2.sy(flipK(0)) - 8}" class="lbl halo">real τ = u: (π/2)/cosh(πu)</text>`;
+  const iu = im[im.length - 1]; t2 += `<text x="${f2.sx(iu[0]) - 8}" y="${f2.sy(iu[1]) + 4}" text-anchor="end" class="lbl halo">imaginary τ = iu: (π/2)/cos(πu)</text>`;
+  t2 += `<text x="${f2.sx(0.5) - 4}" y="${H - m2.b - 8}" text-anchor="end" class="lbl halo" style="font-size:11px">u = ½: τ = i/2, s = 0</text>`;
+  b2.innerHTML = t2 + '</svg>';
+  crosshair(b2, W, m2, [0, 0.5], u => `u = ${u.toFixed(3)}<br>flip(u) = ${flipK(u).toFixed(4)}<br>flip(iu) = ${((Math.PI / 2) / Math.cos(Math.PI * u)).toFixed(4)}`);
+  $('wick-note').innerHTML = `The flip kernel is the only thing that separates the even kernel from the odd one, and it dies like e<sup>−πτ</sup>: by τ = 3 it is below 10<sup>−3</sup>.
+    So the low frequencies, where k is negative (k(0) = ${kEven(0).toFixed(3)}, zero near τ = 6.29), are where the even and odd worlds differ. Its pole at τ = i/2 is
+    s = ½ + iτ = 0, the point where the Weil form's photon M₀ = ĝ(i/2) lives.`; }
+
+// ---------- section 4: walk angle ----------
+let Q = 2, SG = 0.3, TQ = 0.9;
+function renderWalk(){
+  $('walk-facts').innerHTML = `<div>${ref('RH.WalkAngle.tree_on_line')}: on s = ½ + it, q<sup>s</sup> + q<sup>1−s</sup> = 2√q cos(t log q); ${ref('RH.WalkAngle.tree_im')}: off it the imaginary part is (q<sup>σ</sup> − q<sup>1−σ</sup>) sin(t log q).</div>
+    <div>${ref('RH.WalkAngle.tree_real_iff')}: λ is real only on the line or where sin(t log q) = 0; ${ref('RH.WalkAngle.two_sqrt_le_tree')} and ${ref('RH.WalkAngle.tree_eq_two_sqrt_iff')}: for real s, λ ≥ 2√q with equality only at σ = ½.</div>
+    <div>${ref('RH.WalkAngle.re_eq_half_of_real_of_lt')}: a real λ strictly inside the band forces Re s = ½; the only way off the line is a real eigenvalue outside the band.</div>
+    <div>${ref('RH.WalkAngle.gap_eq_angle')}: if cos²θ = 1/(q + 1) then (√q − 1)² = 2(q + 1) sin²(θ − π/4); ${ref('RH.WalkAngle.magic_angle')}: for q = 2, tan(arccos(1/√3) − π/4) = (√2 − 1)²;
+      ${ref('RH.WalkAngle.gap_three')}: for q = 3 the angle is π/3.</div>`;
+  $('qseg').innerHTML = [2, 3, 5, 7].map(q => `<button type="button" class="${q === Q ? 'on' : ''}" data-q="${q}">${q}</button>`).join('');
+  $('qseg').querySelectorAll('button').forEach(b => b.onclick = () => { Q = +b.dataset.q; renderWalk(); });
+  $('sgv').textContent = SG.toFixed(3); $('tqv').textContent = TQ.toFixed(2);
+  const box = $('c-ell'), W = Math.max(280, Math.min(box.clientWidth, 560)), H = Math.round(W * 0.8), cx = W / 2, cy = H / 2, A = Q + 1, sc = (W / 2 - 20) / (A * 1.05);
+  const X = v => cx + sc * v, Y = v => cy - sc * v, ell = s => { const a = Math.pow(Q, s) + Math.pow(Q, 1 - s), b = Math.pow(Q, s) - Math.pow(Q, 1 - s); return [a, b]; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><line x1="10" x2="${W - 10}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="8" y2="${H - 8}" style="stroke:var(--muted);opacity:.5"/>`;
+  for (const sg of [0, 0.1, 0.2, 0.3, 0.4]){ const [a, b] = ell(sg); s += `<ellipse cx="${cx}" cy="${cy}" rx="${sc * a}" ry="${sc * Math.abs(b)}" style="fill:none;stroke:var(--grid);stroke-width:1.2"/>`; }
+  const [a, b] = ell(SG); s += `<ellipse cx="${cx}" cy="${cy}" rx="${sc * a}" ry="${Math.max(0.5, sc * Math.abs(b))}" style="fill:none;stroke:var(--c1);stroke-width:2"/>`;
+  const f2 = 2 * Math.sqrt(Q); s += `<line x1="${X(-f2)}" x2="${X(f2)}" y1="${cy}" y2="${cy}" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/>`;
+  for (const sgn of [-1, 1]) s += `<circle cx="${X(sgn * f2)}" cy="${cy}" r="4" style="fill:var(--panel);stroke:var(--ink);stroke-width:2" data-tip="${esc(`${sgn < 0 ? '−' : ''}2√${Q} = ${(sgn * f2).toFixed(4)}: an end of the Ramanujan band and a focus of every ellipse`)}"/>`;
+  s += `<rect x="${X(A) - 5}" y="${cy - 5}" width="10" height="10" transform="rotate(45 ${X(A)} ${cy})" style="fill:var(--ink)" data-tip="${esc(`q + 1 = ${A}: s = 0 or 1, the photon (the trivial eigenvalue, σ = 0 ellipse at t = 0)`)}"/>`;
+  s += `<text x="${X(A)}" y="${cy + 20}" text-anchor="middle" class="lbl halo" style="font-weight:650">${A}</text><text x="${X(f2)}" y="${cy - 9}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">2√${Q}</text><text x="${X(-f2)}" y="${cy - 9}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">−2√${Q}</text>`;
+  const lr = a * Math.cos(TQ), li = b * Math.sin(TQ);
+  s += `<line x1="${cx}" y1="${cy}" x2="${X(lr)}" y2="${Y(li)}" style="stroke:var(--c1);stroke-width:1;opacity:.5"/><circle cx="${X(lr)}" cy="${Y(li)}" r="5.5" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5"/>`;
+  s += `<text x="12" y="20" class="lbl halo" style="font-weight:650">λ = ${sup(lr.toFixed(3))} ${li < 0 ? '−' : '+'} ${Math.abs(li).toFixed(3)}i</text>`;
+  box.innerHTML = s + '</svg>';
+  $('ell-cap').textContent = `q = ${Q}: λ = q^σ e^(it log q) + q^(1−σ) e^(−it log q); semi-axes ${a.toFixed(3)} and ${Math.abs(b).toFixed(3)}, foci ±2√q = ±${f2.toFixed(3)}; faint: σ = 0, 0.1, 0.2, 0.3, 0.4`;
+  // the angle chart
+  const b2 = $('c-ang'), W2 = Math.max(280, Math.min(b2.clientWidth, 520)), H2 = Math.round(W2 * 0.78), ox = 34, oy = H2 - 30, R = Math.min(W2 - ox - 30, oy - 20);
+  const ang = q => Math.acos(1 / Math.sqrt(q + 1)), P2 = (th, r) => [ox + r * Math.cos(th), oy - r * Math.sin(th)];
+  let g = `<svg viewBox="0 0 ${W2} ${H2}" style="max-width:${W2}px;margin:0 auto"><path d="M${ox},${oy} L${ox + R},${oy} A${R},${R} 0 0 0 ${ox},${oy - R} Z" style="fill:var(--soft);stroke:var(--line)"/>`;
+  const thQ = ang(Q), [ax, ay] = P2(Math.PI / 4, R * 0.42), [bx, by] = P2(thQ, R * 0.42);
+  g += `<path d="M${ox},${oy} L${ax},${ay} A${R * 0.42},${R * 0.42} 0 0 0 ${bx},${by} Z" style="fill:var(--c1);fill-opacity:.22"/>`;
+  for (const q of [1, 2, 3, 4, 5, 7, 11]){ const th = ang(q), [x, y] = P2(th, R), on = q === Q, lab = q === 1 ? 'q = 1: π/4, balance' : q === 2 ? 'q = 2: the magic angle' : q === 3 ? 'q = 3: π/3' : `q = ${q}`;
+    g += `<g data-tip="${esc(`q = ${q}: θ = arccos(1/√${q + 1}) = ${(th * 180 / Math.PI).toFixed(4)}°<br>gap (√q − 1)² = ${((Math.sqrt(q) - 1) ** 2).toFixed(5)} = 2(q + 1) sin²(θ − π/4)`)}"><line x1="${ox}" y1="${oy}" x2="${x}" y2="${y}" style="stroke:${on ? 'var(--c1)' : q === 1 ? 'var(--ink)' : 'var(--muted)'};stroke-width:${on || q === 1 ? 2.4 : 1.2};${q === 1 ? 'stroke-dasharray:5 4' : ''}"/>
+      <circle cx="${x}" cy="${y}" r="8" fill="transparent"/></g>`;
+    if (q <= 3 || on){ const [tx, ty] = P2(th, R + 8); g += `<text x="${tx}" y="${ty}" class="lbl halo" style="font-size:11px;font-weight:${on ? 700 : 500}">${lab}</text>`; } }
+  g += `<text x="${ox + R}" y="${oy + 16}" text-anchor="end" class="lbl muted" style="font-size:10.5px">θ = 0</text><text x="${ox - 4}" y="${oy - R}" text-anchor="end" class="lbl muted" style="font-size:10.5px">π/2</text></svg>`;
+  b2.innerHTML = g;
+  const gap = (Math.sqrt(Q) - 1) ** 2;
+  $('walk-note').innerHTML = `q = ${Q}: walk angle θ = ${(thQ * 180 / Math.PI).toFixed(4)}°, ${((thQ - Math.PI / 4) * 180 / Math.PI).toFixed(4)}° past the balance angle; gap (√q − 1)² = ${gap.toFixed(5)}${Q === 2 ? '; θ is the magic angle arccos(1/√3), the angle between a cube\'s diagonal and its edge, and tan(θ − π/4) = (√2 − 1)²' : Q === 3 ? '; θ = π/3 exactly' : ''}.
+    For q = 2 these are the 3-regular Brandt graphs of the cusp page: their cusp eigenvalues lie on the band [−2√2, 2√2] (σ = ½) and the photon 3 = q + 1 is the σ = 0 ellipse at t = 0.`; }
+$('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
+$('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
+
+// ---------- wiring ----------
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderHodge(); renderWick(); renderWalk(); }
+renderChain(); renderAll();
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+</script>
+</body>
+</html>
+'''
+
+if __name__ == '__main__':
+    main()
