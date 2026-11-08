@@ -13,13 +13,14 @@ regular exit a small vacuum perturbation violates one, by the blueshift of a lat
 Exterior control: stationary estimates on a horizon-crossing slicing (ellipticity on a cone in the cotangent bundle, even in the
 ergoregion) plus weighted energy currents on the far ends; interior: a two-ended double-null comparison region.
 
-## Read against the DAG
-- No open statement, structure field or door in `Definitions/`, `Theorems/`, `dag/nodes.yaml` is about Kerr spacetime, Cauchy
-  horizons or inextendibility. The repo's `RH.Thesis.Kerr` (`gammaFactor`, `rsTheta`; intake `kerr_throat`) names the Γ-factor
-  phase (`θ′ = archKernel/2`), not the Kerr metric. So the paper discharges nothing here.
-- Nearest repo material: `openai_knp/` (Kerr–Newman Penrose counterexample, its radial dictionary `Dictionary.lean`: `w = log r`,
-  the Schwarzschild profile `e^{w/2}(1 + e^{−w}) = 2 cosh(w/2)`, the pole weight of the window forms) and hints H100, H101 (Tom's
-  lattice of tiny Kerr cells). Those are readings, UNTESTED.
-- Possible echoes, not tested: the blueshift rate at the Cauchy horizon is the inner surface gravity, and the bifurcation sphere of
-  the two-ended bridge is where the Euclidean (Wick-rotated) geometry has period `2π/κ`, the repo's `β = 2π` thermal circle
-  (`ellipticKernel_imageSum`). The paper uses no Euclidean methods.
+## Read against the DAG (corrected 2026-11-07, Tom: "would fucking look a bit harder.. the whole RH is based off kerr spacetime")
+My first reading here ("the paper discharges nothing", "`RH.Thesis.Kerr` names the Γ-factor phase, not the Kerr metric") was too
+quick. The project's picture is built on Kerr spacetime (the photon, the flip / sheet swap, the thermal circle `β = 2π`, vacuum
+stability). What the paper gives, in that picture:
+- **No flip by evolution.** Theorem 1.2: continuation through the inner (Cauchy) horizon is generically not even C²; the mechanism is
+  the blueshift `e^{κ₋T}` (Lemma 9.2), `κ₋ = (r₊ − r₋)/(2(r₋² + a²))` (§7.1). Tom: "the collapse of spacetime and no flipping, e.g. no
+  photon no em anymore". The repo reaches the other sheet by an involution, the sealed sheet swap `σ` (`RH.SheetSwap`), not by evolution.
+- **Formalised from it** (`plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean`, 19 theorems): the horizons as the two fixed points
+  of `Δ`, `κ₊r₊ = κ₋r₋`, `κ₋/κ₊ = r₊/r₋`, the exact tortoise split over the two fixed points, the boost as a rotation of period `2π/κ`
+  in complex time, and golden Kerr (`a = 2M/√5`, `κ₋/κ₊ = φ²`) whose two horizons `σ` exchanges.
+- Still open: which open node or door takes an input of the paper's form; nothing here is tested against an RH statement.
