@@ -4505,3 +4505,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   small-level effect. The joins use `T₂` alone: with every Hecke operator, maps between the new parts of distinct prime levels
   cannot exist (strong multiplicity one), so `map23_67` and these are `T₂`-only coincidences; a bridge that needs primes
   beyond 2 cannot run through prime-level joins, which the 167·N degeneracy maps (`map167_501`, `map167_835`) avoid.
+
+### 2026-11-08 — the natural-Hodge input refuted (Tom: "what else I mean something not obvious")
+- NEG (proved, intake `intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean`, 13 theorems, `[propext,
+  Classical.choice, Quot.sound]`): the open frozen statement `RH.NaturalHodgeWiring.windowRealisation_tower` is false
+  (`not_windowRealisation_tower : ¬ windowRealisation_tower_statement`). Its `weil_eq` writes the Weil form on photon-free
+  windows of level `x` as `Re ⟪v x g, v x g⟫` with `v x` real-linear into `Fin H → ℂ`; at `x = 2` a rank count on `2H + 2`
+  mirrored bumps gives a nonzero photon-free window with `v 2 g = 0`, while `weilForm_pos_le_two` (the sealed base certificate
+  of `RH.Stitch.B2.photonFree_le_two` read with its constant `2617545074263/256000000000 ≈ 10.22`: `weilForm x g ≥ 10.22 ∫ h²`,
+  `g = h/4 − h''`) makes the form positive there. The door `riemannHypothesis_of_windowRealisation_tower` stays sealed with a
+  refuted input; no other Weil-form realisation in `Definitions/` maps every window linearly into a fixed finite-dimensional
+  space (`NOTES.md` §2c).
