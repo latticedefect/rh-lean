@@ -42,8 +42,10 @@ verified except what `intake/raw/plans_2026-11-08/jacobian_specZ/` proves.
 ## Bearing on this repository
 Read against `dag/ROUTES.md`. The Lean tests and the comparison are in `intake/raw/plans_2026-11-08/jacobian_specZ/` (see
 `NOTES.md` there).
-- Our Weil form is (9.2) on the trivial character, the part that lives on the paper's `X_ℚ`; this is the sealed
-  `RH.P2M.ConnesRZ.explicit_formula`.
+- (9.2) on the trivial character, the part that lives on the paper's `X_ℚ`, is the sealed
+  `RH.P2M.ConnesRZ.explicit_formula` for Prove2me's `weilDistribution` (the normalisations matched by reading, not checked).
+  Our `weilForm x g` equals `weilDistribution (g ⋆ g*)` only through `weilDistribution_conv_window`, an intake proof in
+  `intake/raw/plans_2026-11-03/fill/FillM3M7.lean`, not a frozen statement.
 - The §9.2 local terms match the sealed Weil form place by place. This is already tested in
   `intake/raw/plans_2026-11-08/knots_primes/` for the companion paper, `connes2026knotsprimes`.
 - New here, in Lean:

@@ -25,7 +25,11 @@ statement.
 1. **Our Weil form is (9.2) on the paper's Riemann sector** (reading). The sealed `RH.P2M.ConnesRZ.explicit_formula` states
    `ĝ(0) + ĝ(1) − primeSum g + archTerm g = Σ_ρ m(ρ) ĝ(ρ)` (`weilDistribution` in `Vendor/P2M/Definitions/Def_ConnesRZ_weil_defs`).
    This is (9.2) for the trivial character of `C_{ℚ,1} = Ẑ^×`. The trivial-character part lives on `X_ℚ`, the space of Thm 1.1.
-   So `Pic(Spec Z̄)` is the space on which our Weil form is a trace formula.
+   So `Pic(Spec Z̄)` is the space on which Prove2me's Weil distribution is a trace formula. Two links in this are not
+   kernel-checked as one statement:
+   - (9.2)'s normalisation is matched to `weilDistribution` by reading only;
+   - our `weilForm x g = weilDistribution (g ⋆ g*)` is `weilDistribution_conv_window`, an intake proof in
+     `intake/raw/plans_2026-11-03/fill/FillM3M7.lean`, not a frozen statement.
 2. **The local terms (§9.2).** The paper gets the weight `1/|1 − u|` as the trace of the scaling kernel `δ(ux − y)`. That is the
    same computation as p. 106 of the companion paper "Knots, primes and class field theory" (its ref. [6]). It is already
    tested against our sealed Weil form in `intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean`:
@@ -165,3 +169,42 @@ local traces (`knots_primes/`), not from `h⁰` of a divisor.
   such functional carries `p^{−m/2}` was not asked.
 - Connes–Consani's own Riemann–Roch for `Spec Z̄` over `𝕊`-algebras (not in this paper).
 - Any definition of `h¹` other than through the dual lattice.
+
+## Review (2026-11-08; Tom: "did you do it properly", "Lets get all of this into intake please")
+**Checked and sound.**
+- The paper was read in full: text of all 53 pages, with pp. 44–46 also read as images for the formulas.
+- Every Lean file compiles with `lake env lean`, with no `sorry`. Every theorem's axioms are standard (`axioms.out`).
+- The test was registered before any Lean (`2f4929ad`), and its verdict follows that rule.
+- `lake build` passes, the forbidden scan is clean, and the lock check is ok. `FinalCheck` prints the expected `sorryAx` line.
+
+**Slips, and what was done.**
+1. **Stray record lines.** Commit `3913228a` also carried two lines from the `connes_quadratic` session: its `backlog.tsv` count
+   for `Prop41.lean` (48 → 84) and its MANIFEST line. The shared files were checked before editing but not again before
+   staging. That session committed `Prop41.lean` (84 theorems) in `41102eea`, so the record now matches a committed file; the
+   commit was not amended. From here on, shared record files are staged hunk by hunk against a fresh diff.
+2. **Duplicate file.** Parallel work was not checked before starting. A `LocalTerms.lean` duplicating
+   `knots_primes/KnotsPrimes.lean` §A (the §9.2 local traces) was written and then deleted before any commit; item 2 above cites
+   `knots_primes/` instead.
+3. **Overclaims, corrected with this review.**
+   - The literature note and the MANIFEST line said our Weil form "is" (9.2) through the sealed `ConnesRZ.explicit_formula`. That
+     statement is about Prove2me's `weilDistribution`; the link to our `weilForm` is the intake `weilDistribution_conv_window`.
+     Item 1 now says so.
+   - The docstring of `increment_tendsto` said "the only trace of `p` left", which goes beyond its Lean. It now states the limit.
+   - Two `Orbits.lean` docstrings were tightened to their Lean: the "`k`-th iterate" gloss on `vonMangoldt_eq_period` is gone,
+     and "nonzero term" became "nonzero coefficient `Λ(n)n^{−½}`".
+4. **The test was weak.** Checks (a)–(d) were facts expected before the run, so the registered rule left little room for a
+   positive. The NEG closes only the plain extension: theta sums over `cℤ[1/p]` and their `p`-adic truncations. Untested:
+   - shift-invariant functionals of the chain `J_k` on `C_p`, e.g. the periodisation `Σ_j h0Ar(−|d + j log p|)`, which are
+     genuine functions on `C_p`;
+   - coset thetas (the character side);
+   - `𝕊`-algebra Riemann–Roch;
+   - any other definition of `h¹`.
+5. **Partial or thin extraction** (recorded, not changed).
+   - Prop 2.9 is formalised only in the direction `⊆` for general divisors. `⊇` is done only for `θ(S)`, inside `theta_union`.
+   - Thm 2.16's converse (every idempotent class is some `θ(S)`) is done only on divisor coefficients (`idempotent_iff`), not
+     for isomorphism classes of groups.
+   - `IsArithDiv` (Def 2.3's finiteness) is defined but used by no theorem. Prop 2.9 (`⊇`) and Prop 2.4 would need it.
+   - `root_product_consistent` and `root_product_modEq` are `map_mul` and `Int.ModEq.mul`. They are faithful to the paper's
+     one-line proofs and add nothing further.
+   - Declaration docstrings carry the paper's section labels. That is fine in intake; they would be rewritten under the
+     docstring rule before any freeze.

@@ -17,8 +17,8 @@ of `ℤ` is `{±1}` (§6.5): the generic orbit is a free flow line. Here:
 * `stab_zLat_iff`, `stab_zLat_exp_iff`: `c ℤ = ℤ ↔ c = ±1`; `e^t ℤ = ℤ ↔ t = 0` (the generic orbit is not periodic).
 * `stab_zInv_nat_iff`: a natural `n ≥ 2` stabilizes `ℤ[1/p]` iff `n = p^k`, `k ≥ 1`.
 
-Why it is on the proof path: the prime comb of the Weil form, `Σ_{n ≤ x} Λ(n) n^{−½} A_g(log n)`, has a nonzero term exactly at
-the `n` for which `log n` is a period of one of these orbits, and then `Λ(n)` is that orbit's primitive period `log p`:
+Why it is on the proof path: the prime comb of the Weil form, `Σ_{n ≤ x} Λ(n) n^{−½} A_g(log n)`, has a nonzero coefficient
+`Λ(n) n^{−½}` exactly at the `n` for which `log n` is a period of one of these orbits, and then `Λ(n)` is that orbit's primitive period `log p`:
 * `vonMangoldt_ne_zero_iff_stab`: for `n ≥ 2`, `Λ(n) ≠ 0 ↔ ∃ p prime, n ℤ[1/p] = ℤ[1/p]`.
 * `vonMangoldt_eq_period`: then `Λ(n) = log p` and `log n = k log p` with `k ≥ 1`.
 The orbit weights themselves (`Λ(n)/√n` as the local trace on `C_p`, and `primeComb` as their sum) are tested in
@@ -215,7 +215,7 @@ theorem vonMangoldt_ne_zero_iff_stab {n : ℕ} (hn : 2 ≤ n) :
     exact ⟨p, k, hp, hk, hpk⟩
 
 /-- **`Λ(n)` is the primitive period.** If `n ≥ 2` stabilizes `ℤ[1/p]`, then `Λ(n) = log p` (the period of `C_p`) and
-`log n = k log p` with `k ≥ 1` (the closed orbit of length `log n` is the `k`-th iterate of `C_p`). -/
+`log n = k log p` with `k ≥ 1`. -/
 theorem vonMangoldt_eq_period {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n) (hs : Stab (zInv p) (n : ℝ)) :
     Λ n = Real.log p ∧ ∃ k : ℕ, 0 < k ∧ Real.log n = k * Real.log p := by
   obtain ⟨k, hk, rfl⟩ := (stab_zInv_nat_iff hp hn).1 hs

@@ -4534,3 +4534,5 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
     the Euler factor's poles `2πn/log p`;
   - `𝕊`-algebra Riemann–Roch;
   - any other `h¹`.
+  Caveat (same-day review, `jacobian_specZ/NOTES.md` § Review): checks (a)–(d) were expected before the run, so this closes
+  only the plain extension. It is not evidence against the untested variants listed above.

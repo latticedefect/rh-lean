@@ -290,7 +290,7 @@ theorem renormalized_moves {c : ℝ} (hc : 0 < c) {p : ℕ} (hp : p.Prime) :
     rw [(h0_chain hpc hp k).2, Real.log_mul hp0.ne' hc.ne']
     ring_nf
 
-/-- `h⁰(J_{k+1}) − h⁰(J_k) → log p`: the only trace of `p` left in the limit is the period `log p` of `C_p`. -/
+/-- `h⁰(J_{k+1}) − h⁰(J_k) → log p`, the period of `C_p`. -/
 theorem increment_tendsto (d : ℝ) {p : ℕ} (hp : p.Prime) :
     Tendsto (fun k : ℕ => h0Ar (d + (k + 1 : ℕ) * Real.log p) - h0Ar (d + k * Real.log p)) atTop
       (𝓝 (Real.log p)) := by
