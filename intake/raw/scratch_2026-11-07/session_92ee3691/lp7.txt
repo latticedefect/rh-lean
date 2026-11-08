@@ -1,0 +1,7 @@
+- PROVED (2026-11-06, `fill/FillM8.lean` Part 6, pure trio; Tom: "Yes, 167·5"): **the rung `167·5` and the tower
+  convention.** Every rung `167·N` (index `ψ` over 167) carries `ψ⁻² J − ψ⁻¹ Lap` with photon `m_N` (norm `83²` at every
+  rung) and every map is the plain pullback (rational; composes because the indices multiply). `CascadeLevel.scaleForm`,
+  `towerLevel`, `towerLevel_transition` (generic, from kernel-decided integer facts). `gen_167N.sage` + `l167x5.json`:
+  84 classes `(E, C₅)`, charpoly = Sage `BrandtModule(167, 5)` (level 167's spectrum twice as old forms, photon once).
+  `good835`, `fib835` (`6·m`), `hecke835`, `fr835`; **`map167_835`**, and `map167_501T`. Open: the maps `167·N → 167·NM`
+  (needs level `167·15`, both degeneracy maps) and `e_comp`, the directed `CascadeBridge` family, `first_eq`, and `U`.

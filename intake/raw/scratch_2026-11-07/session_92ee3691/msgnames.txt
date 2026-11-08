@@ -1,0 +1,10 @@
+docstrings: standard mathematical names restored in 112 statements of units 34-42, docstrings only (Tom: "don't we want the mathematical name", "Yes, restore them")
+
+An earlier review rule ("no person or project names") also stripped mathematical names: Lee–Yang, E₈, Pólya's kernel,
+de Bruijn–Newman, Hodge index, Poisson kernel, Turán, Ramanujan bound, Ising, Asano and others. Each of 140 affected
+docstrings was compared with its source docstring; a name is back only where the Lean object is that object (112);
+history and attribution ("Pólya 1926"), proof-method names and readings the Lean does not state stay out (28).
+Table: dag/triage/names_restore.tsv. Every file with its docstrings removed is byte-identical before and after.
+statements.lock regenerated; lake build ok; FinalCheck unchanged; the docstring lint finds nothing in units 33-42.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

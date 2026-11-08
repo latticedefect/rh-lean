@@ -1,0 +1,102 @@
+FILE intake/raw/plans_2026-11-01/doors/door3/Door3.lean 514
+L37 [def] RH.Door3.xiLine 
+L40 [def] RH.Door3.toT 
+L42 [theorem] RH.Door3.toT_continuous  || IN_DAG RH.Thesis.Polya.toT_continuous [Vendor.Nov01.Polya]; RH.ConnectLeeYang.toT_continuous [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor
+   theorem toT_continuous : Continuous toT 
+   DOC:
+L44 [theorem] RH.Door3.affine_inverse  || IN_DAG RH.Thesis.Polya.affine_inverse [Vendor.Nov01.Polya]; RH.ConnectLeeYang.affine_inverse [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor
+   theorem affine_inverse (ρ : ℂ) : (1 : ℂ) / 2 + toT ρ * I = ρ 
+   DOC:
+L49 [theorem] RH.Door3.toT_im  || IN_DAG RH.Thesis.Polya.toT_im [Vendor.Nov01.Polya]; RH.ConnectLeeYang.toT_im [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean]
+   theorem toT_im (ρ : ℂ) : (toT ρ).im = 1 / 2 - ρ.re 
+   DOC:
+L52 [theorem] RH.Door3.xiLine_toT  || IN_DAG RH.Thesis.Polya.xiLine_toT [Vendor.Nov01.Polya]; RH.ConnectLeeYang.xiLine_toT [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean]
+   theorem xiLine_toT (s : ℂ) : xiLine (toT s) = xi s 
+   DOC:
+L55 [theorem] RH.Door3.xi_two_ne_zero  || IN_DAG RH.Thesis.Polya.xi_two_ne_zero [Vendor.Nov01.Polya]; RH.Thesis.Xi.xi_two_ne_zero [Vendor.Nov01.Hadamard]; RH.ConnectLeeYang.xi_two_ne_zero [int
+   theorem xi_two_ne_zero : xi 2 ≠ 0 
+   DOC:
+L60 [theorem] RH.Door3.xi_eq_zero_of_zeta_zero  || IN_DAG RH.Thesis.Polya.xi_eq_zero_of_zeta_zero [Vendor.Nov01.Polya]; RH.ConnectLeeYang.xi_eq_zero_of_zeta_zero [intake/raw/plans_2026-11-01/connect_le
+   theorem xi_eq_zero_of_zeta_zero {s : ℂ} (hs : 1 / 2 < s.re) (hz : riemannZeta s = 0) : xi s = 0 
+   DOC:
+L68 [theorem] RH.Door3.rh_of_realRooted_approximants  || IN_DAG RH.Thesis.Polya.rh_of_realRooted_approximants [Vendor.Nov01.Polya]; RH.ConnectLeeYang.rh_of_realRooted_approximants [intake/raw/plans_2026-11-0
+   theorem rh_of_realRooted_approximants (F : ℕ → ℂ → ℂ) (hF : ∀ k, Differentiable ℂ (F k)) (hreal : ∀ k z, F k z = 0 → z.im = 0) (hconv : TendstoLocallyUniformly F xiLine atTop) : _root_.RiemannHypothesis 
+   DOC:/-- **The real-zero door** (copied from `RealZeroDoor.rh_of_realRooted_approximants`). -/
+L87 [theorem] RH.Door3.rh_of_realRooted_approximants_smul  || IN_DAG RH.Thesis.Polya.rh_of_realRooted_approximants_smul [Vendor.Nov01.Polya]
+   theorem rh_of_realRooted_approximants_smul (c : ℂ) (hc : c ≠ 0) (F : ℕ → ℂ → ℂ) (hF : ∀ k, Differentiable ℂ (F k)) (hreal : ∀ k z, F k z = 0 → z.im = 0) (hconv : TendstoLocallyUniformly F (fun z => c * xiLine z) atTop) : _root_.RiemannHypothesis 
+   DOC:/-- Scaling the target by a nonzero constant is harmless. -/
+L110 [def] RH.Door3.Phi 
+L115 [def] RH.Door3.H 
+L119 [def] RH.Door3.RealRooted 
+L128 [theorem] RH.Door3.poly_le_exp_two_mul  || IN_DAG RH.Thesis.Polya.poly_le_exp_two_mul [Vendor.Nov01.Polya]; poly_le_exp_two_mul [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door
+   theorem poly_le_exp_two_mul (t L : ℝ) : ∀ᶠ u : ℝ in Filter.atTop, t * u ^ 2 + L * u ≤ Real.pi * Real.exp (2 * u) 
+   DOC:
+L154 [theorem] RH.Door3.integrableOn_gauss_dexp  || IN_DAG RH.Thesis.Polya.integrableOn_gauss_dexp [Vendor.Nov01.Polya]; integrableOn_gauss_dexp [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean];
+   theorem integrableOn_gauss_dexp (A L : ℝ) : IntegrableOn (fun u : ℝ => Real.exp (A * u ^ 2 + L * u - Real.pi * Real.exp (2 * u))) (Set.Ioi 0) 
+   DOC:/-- `exp (A u² + L u - π e^{2u})` is integrable on `(0, ∞)`. -/
+L164 [theorem] RH.Door3.Phi_bound  || IN_DAG RH.Thesis.Polya.Phi_bound [Vendor.Nov01.Polya]; Phi_bound [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Phi_bound [intake/
+   theorem Phi_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u)) 
+   DOC:/-- the bound on `Φ` for `u ≥ 0`. -/
+L218 [theorem] RH.Door3.norm_cos_le_exp  || IN_DAG RH.Thesis.Polya.norm_cos_le_exp [Vendor.Nov01.Polya]; norm_cos_le_exp [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.norm_c
+   theorem norm_cos_le_exp (w : ℂ) : ‖Complex.cos w‖ ≤ Real.exp ‖w‖ 
+   DOC:
+L236 [theorem] RH.Door3.norm_sin_le_exp  || IN_DAG RH.Thesis.Polya.norm_sin_le_exp [Vendor.Nov01.Polya]; norm_sin_le_exp [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.norm_s
+   theorem norm_sin_le_exp (w : ℂ) : ‖Complex.sin w‖ ≤ Real.exp ‖w‖ 
+   DOC:
+L256 [def] RH.Door3.Fi 
+L259 [theorem] RH.Door3.Phi_measurable  || IN_DAG RH.Thesis.Polya.Phi_measurable [Vendor.Nov01.Polya]; Phi_measurable [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Phi_meas
+   theorem Phi_measurable : Measurable Phi 
+   DOC:
+L263 [theorem] RH.Door3.Fi_meas  || IN_DAG RH.Thesis.Polya.Fi_meas [Vendor.Nov01.Polya]; Fi_meas [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Fi_meas [intake/raw/pl
+   theorem Fi_meas (p : ℝ × ℂ) : AEStronglyMeasurable (Fi p) (volume.restrict (Set.Ioi (0:ℝ))) 
+   DOC:
+L269 [theorem] RH.Door3.Fi_bound  || IN_DAG RH.Thesis.Polya.Fi_bound [Vendor.Nov01.Polya]; Fi_bound [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Fi_bound [intake/raw
+   theorem Fi_bound {C : ℝ} (hC : ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u))) {T R : ℝ} {p : ℝ × ℂ} (hT : p.1 ≤ T) (hR : ‖p.2‖ ≤ R) {u : ℝ} (hu : 0 < u) : ‖Fi p u‖ ≤ C * Real.exp (T * u ^ 2 + (9 / 2 + R) * u - Real.pi * Real.exp (2 * u)) 
+   DOC:/-- the majorant. -/
+L289 [theorem] RH.Door3.H_jointContinuous'  || IN_DAG RH.Thesis.Polya.H_jointContinuous' [Vendor.Nov01.Polya]; H_jointContinuous' [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]
+   theorem H_jointContinuous' : Continuous (fun p : ℝ × ℂ => ∫ u in Set.Ioi (0:ℝ), Fi p u) 
+   DOC:
+L314 [def] RH.Door3.Fi' 
+L317 [theorem] RH.Door3.Fi'_bound  || IN_DAG RH.Thesis.Polya.Fi'_bound [Vendor.Nov01.Polya]; Fi'_bound [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Fi'_bound [intake/
+   theorem Fi'_bound {C : ℝ} (hC : ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u))) {t R : ℝ} {z : ℂ} (hR : ‖z‖ ≤ R) {u : ℝ} (hu : 0 < u) : ‖Fi' t z u‖ ≤ C * Real.exp (t * u ^ 2 + (9 / 2 + (R + 1)) * u - Real.pi * Real.exp (2 * u)) 
+   DOC:
+L339 [theorem] RH.Door3.H_differentiable'  || IN_DAG RH.Thesis.Polya.H_differentiable' [Vendor.Nov01.Polya]; H_differentiable' [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.H_
+   theorem H_differentiable' (t : ℝ) : Differentiable ℂ (fun z : ℂ => ∫ u in Set.Ioi (0:ℝ), Fi (t, z) u) 
+   DOC:
+L376 [theorem] RH.Door3.H_differentiable  || IN_DAG RH.Thesis.Polya.H_differentiable [Theorems.Thm_RH_Thesis_Polya_H_differentiable]; RH.Thesis.Polya.H_differentiable_vendored [Vendor.Nov01.Polya
+   theorem H_differentiable (t : ℝ) : Differentiable ℂ (H t) 
+   DOC:/-- **B1 (analytic, standard; PROVED).** `H t` is entire for every real `t`. -/
+L379 [theorem] RH.Door3.H_jointContinuous  || IN_DAG RH.Thesis.Polya.H_jointContinuous [Theorems.Thm_RH_Thesis_Polya_H_jointContinuous]; RH.Thesis.Polya.H_jointContinuous_vendored [Vendor.Nov01.Po
+   theorem H_jointContinuous : Continuous (fun p : ℝ × ℂ => H p.1 p.2) 
+   DOC:/-- **B2 (analytic, standard; PROVED).** `(t, z) ↦ H t z` is jointly continuous. -/
+L385 [theorem] RH.Door3.H_zero SORRY || IN_DAG RH.Thesis.Polya.H_zero [Theorems.Thm_RH_Thesis_Polya_H_zero]; P2MW.S_RH_Thesis_Polya_H_zero.solution [Solutions.S_RH_Thesis_Polya_H_zero]; RH.T
+   theorem H_zero (z : ℂ) : H 0 z = (1 / 4 : ℂ) * xiLine z 
+   DOC:/-- **B3 (analytic, standard; Pólya 1926 / Jacobi theta).** `H 0 = Ξ / 4` (thesis `H_zero_eq_XiLine` ∘ `polyaTransform_holds`: `mellinWindow Φ ρ = ½ ξ ρ`). -/
+L389 [theorem] RH.Door3.tendstoLocallyUniformly_H  || IN_DAG RH.Thesis.Polya.tendstoLocallyUniformly_H_vendored [Vendor.Nov01.Polya]; RH.Thesis.Polya.tendstoLocallyUniformly_H [Theorems.Thm_RH_Thesis_Poly
+   theorem tendstoLocallyUniformly_H {t : ℕ → ℝ} (ht : Tendsto t atTop (𝓝 0)) : TendstoLocallyUniformly (fun k z => H (t k) z) (H 0) atTop 
+   DOC:/-- Joint continuity gives locally uniform convergence of the flow along any `t_k → 0`. -/
+L402 [theorem] RH.Door3.rh_of_realRooted_times  || IN_DAG RH.Thesis.Polya.rh_of_realRooted_times [Vendor.Nov01.Polya]
+   theorem rh_of_realRooted_times {t : ℕ → ℝ} (ht : Tendsto t atTop (𝓝 0)) (hrr : ∀ k, RealRooted (t k)) : _root_.RiemannHypothesis 
+   DOC:/-- **From a real-rooted sequence of times tending to 0 to RH** (proved from B1–B3 + the door). -/
+L413 [theorem] RH.Door3.realRooted_near_zero SORRY || NEW 
+   theorem realRooted_near_zero : ∀ ε : ℝ, 0 < ε → ∃ t : ℝ, 0 ≤ t ∧ t < ε ∧ RealRooted t 
+   DOC:/-- **B4 (RH-STRENGTH; this is `Λ ≤ 0` in the de Bruijn–Newman sense).** Real-rooted times accumulate at `0`. Equivalent to RH given Newman's monotonicity (and then `Λ = 0` by Rodgers–Tao). True iff RH. -/
+L417 [theorem] RH.Door3.door3_deBruijnNewman  || IN_DAG RH.riemann_hypothesis [Theorems.Thm_RH_riemann_hypothesis]; P2MW.S_RH_riemann_hypothesis.solution [Solutions.S_RH_riemann_hypothesis]; RH.Door1
+   theorem door3_deBruijnNewman : _root_.RiemannHypothesis 
+   DOC:/-- **Door 3, the de Bruijn–Newman chain**: RH from `Λ ≤ 0`. -/
+L431 [theorem] RH.Door3.zeros_on_circle  || COPY_IN_OTHER_INTAKE RH.ConnectLeeYang.zeros_on_circle [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean]
+   theorem zeros_on_circle {P : ℂ → ℂ} (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0) (hSI : ∀ z : ℂ, z ≠ 0 → P z = 0 → P ((starRingEnd ℂ z)⁻¹) = 0) {z : ℂ} (hz : P z = 0) : ‖z‖ = 1 
+   DOC:/-- **Circle exclusion** (`RealZeroDoor.zeros_on_circle`): no zero in the open unit disc plus the reflection `z ↦ 1/conj z` of zeros forces every zero onto `|z| = 1`. -/
+L448 [theorem] RH.Door3.realZeros_of_leeYang  || COPY_IN_OTHER_INTAKE RH.ConnectLeeYang.realZeros_of_leeYang [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean]
+   theorem realZeros_of_leeYang {P : ℂ → ℂ} {c : ℂ} {σ : ℝ} (hσ : 0 < σ) (hc : c ≠ 0) (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0) (hSI : ∀ z : ℂ, z ≠ 0 → P z = 0 → P ((starRingEnd ℂ z)⁻¹) = 0) (t : ℂ) (ht : c * P (Complex.exp (I * (σ : ℂ) * t)) = 0) : t.im = 0 
+   DOC:/-- `z = e^{iσt}`, `σ > 0`: zeros of `c · P(e^{iσt})` are real. -/
+L466 [theorem] RH.Door3.rh_of_leeYang_approximants  || COPY_IN_OTHER_INTAKE RH.ConnectLeeYang.rh_of_leeYang_approximants [intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean]
+   theorem rh_of_leeYang_approximants (P : ℕ → ℂ → ℂ) (hPd : ∀ k, Differentiable ℂ (P k)) (c : ℕ → ℂ) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0) (hLY : ∀ k z, ‖z‖ < 1 → P k z ≠ 0) (hSI : ∀ k z, z ≠ 0 → P k z = 0 → P k ((starRingEnd ℂ z)⁻¹) = 0) (hconv : TendstoLocallyUniformly (fun k t => c k * P k (Complex.exp (I * (σ k : ℂ) * t))) xiLine atTop) : _root_.RiemannHypothesis 
+   DOC:/-- **Lee–Yang approximants into the door** (`RealZeroDoor.rh_of_leeYang_approximants`). -/
+L480 [def] RH.Door3.LeeYangFamilyConverges 
+L487 [theorem] RH.Door3.rh_of_leeYangFamilyConverges  || NEW 
+   theorem rh_of_leeYangFamilyConverges (h : LeeYangFamilyConverges) : _root_.RiemannHypothesis 
+   DOC:
+L501 [theorem] RH.Door3.rh_of_gram_banach_approx  || NEW 
+   theorem rh_of_gram_banach_approx {ι : ℕ → ℕ → Type} [∀ n k, Fintype (ι n k)] (L : ∀ n k, ι n k → (ℝ → ℝ) → ℝ) (hbanach : ∀ n : ℕ, 2 ≤ n → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → ∃ κ : ℝ, 0 ≤ κ ∧ κ < 1 ∧ ∀ k, |(∑ i, L n (k + 1) i g ^ 2) - weilForm (n : ℝ) g| ≤ κ * |(∑ i, L n k i g ^ 2) - weilForm (n : ℝ) g|) : _root_.RiemannHypothesis 
+   DOC:/-- **Gram approximants: positivity is free.** If `Q n k g` is a finite sum of squares of linear-or-not real functionals of `g`, the hypothesis `hpos` of the sealed Banach route holds, and only the contraction remains. -/

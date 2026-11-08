@@ -1,0 +1,18 @@
+node: unit 36 — the widening step's reformulations and no-gos, 44 nodes, docstrings reviewed before freezing (Tom: "Yes, keep filing", "making sure the docstrings aren't poisoned")
+
+Eleven intake files vendored (hammer WidenTwo, WidenTwoQ, WidenTwoTail, WidenHammer, WidenEps, WidenKernelNoGo, StripCS,
+GalerkinStep, ResonanceStrip; ccfill/CCFill; sonnet_grind/SquareWave); namespaces RH.Plans.Hammer -> RH.Hammer,
+SonnetGrind.SquareWave -> RH.SquareWave. None proves or refutes widen_core (triage dag/triage/B4_widen_stitch.md).
+
+Docstrings: a Sonnet review of every docstring of units 34-36 against its Lean statement (dag/triage/docstrings_u34_36.{tsv,md}:
+55 accurate, 37 stale, 8 false, 49 missing). Unit 36's statements are frozen with the reviewed text (stale/false replaced,
+missing written); the registry carries the review's plain-English statement. Units 34 and 35 (committed earlier today) still
+carry their source docstrings: their 2 false and 30 stale ones are listed in the review and await Tom's word.
+Pipeline: stubs_plan.py config `docstrings` (a reviewed docstring replaces the source's); file_unit.py spec `review`, `spans`,
+`preamble`.
+
+- axioms: 44 nodes [propext, Classical.choice, Quot.sound]
+- lake build ok (13604); forbidden-scan clean; lock-check ok (1392); receipts-index ok; blueprint ok (c39)
+- FinalCheck as expected: [propext, sorryAx, Classical.choice, Quot.sound]; the one open input is still widen_core
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

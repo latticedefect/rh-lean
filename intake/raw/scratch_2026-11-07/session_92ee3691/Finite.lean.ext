@@ -1,0 +1,53 @@
+FILE intake/raw/plans_2026-10-31/connes_vansuijlekom/Finite.lean 464
+L10 [theorem] ConnesVS.comm_identity  || COPY_IN_OTHER_INTAKE ConnesVS.comm_identity [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem comm_identity (x b : ι → ℝ) (Q : Matrix ι ι ℝ) (hsymm : ∀ i j, Q i j = Q j i) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (u w : ι → ℝ) : u ⬝ᵥ Q *ᵥ (x * w) - w ⬝ᵥ Q *ᵥ (x * u) = (∑ i, u i) * (∑ j, b j * w j) - (∑ i, b i * u i) * (∑ j, w j) 
+   DOC:/-- Commutator identity: `⟨u, Q (x∘w)⟩ - ⟨w, Q (x∘u)⟩ = (η·u)(β·w) - (β·u)(η·w)`. -/
+L34 [theorem] ConnesVS.mulVec_x_mul_ker  || COPY_IN_OTHER_INTAKE ConnesVS.mulVec_x_mul_ker [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem mulVec_x_mul_ker (x b : ι → ℝ) (Q : Matrix ι ι ℝ) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0) (i : ι) : (Q *ᵥ (x * ξ)) i = (∑ j, b j * ξ j) - (∑ j, ξ j) * b i 
+   DOC:/-- `Q (x∘ξ) = c·η - m·β` when `Q ξ = 0`, with `m = ∑ ξ`, `c = ∑ b ξ`. -/
+L49 [def] ConnesVS.Dp 
+L52 [theorem] ConnesVS.Dp_selfadjoint  || COPY_IN_OTHER_INTAKE ConnesVS.Dp_selfadjoint [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem Dp_selfadjoint (x b : ι → ℝ) (Q : Matrix ι ι ℝ) (hsymm : ∀ i j, Q i j = Q j i) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0) (hsum : ∑ i, ξ i = 1) (u w : ι → ℝ) : u ⬝ᵥ Q *ᵥ Dp x ξ w = w ⬝ᵥ Q *ᵥ Dp x ξ u 
+   DOC:/-- `D'` is selfadjoint for the form `Q` (Lemma 5.2 (ii)). -/
+L75 [def] ConnesVS.Ppoly 
+L78 [theorem] ConnesVS.Ppoly_eq  || COPY_IN_OTHER_INTAKE ConnesVS.Ppoly_eq [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem Ppoly_eq (x ξ : ι → ℝ) (s : ℂ) (hs : ∀ j, (x j : ℂ) - s ≠ 0) : Ppoly x ξ s = (∏ j, ((x j : ℂ) - s)) * ∑ k, (ξ k : ℂ) / ((x k : ℂ) - s) 
+   DOC:
+L87 [theorem] ConnesVS.dot_mulVec_comm  || COPY_IN_OTHER_INTAKE ConnesVS.dot_mulVec_comm [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem dot_mulVec_comm (Q : Matrix ι ι ℝ) (hsymm : ∀ i j, Q i j = Q j i) (u w : ι → ℝ) : u ⬝ᵥ Q *ᵥ w = w ⬝ᵥ Q *ᵥ u 
+   DOC:
+L97 [theorem] ConnesVS.real_roots_of_ker  || COPY_IN_OTHER_INTAKE ConnesVS.real_roots_of_ker [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem real_roots_of_ker (x b : ι → ℝ) (Q : Matrix ι ι ℝ) (hQ : Q.PosSemidef) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0) (hker : ∀ v : ι → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hsum : ∑ i, ξ i = 1) : ∀ s : ℂ, Ppoly x ξ s = 0 → s.im = 0 
+   DOC:/-- **Theorem 5.6 (i), core form.** `Q` real symmetric positive semidefinite of the special form `(x_i - x_j) Q_{ij} = b_i - b_j`, with `ker Q = ℝ ξ` and `∑ ξ = 1`. Then every root of `P(s) = ∑_k ξ_k ∏_{j≠k} (x_j - s)` is real. -/
+L188 [theorem] ConnesVS.sum_ne_zero_of_even  || COPY_IN_OTHER_INTAKE ConnesVS.sum_ne_zero_of_even [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem sum_ne_zero_of_even (x b : ι → ℝ) (hx : Function.Injective x) (Q : Matrix ι ι ℝ) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0) (hker : ∀ v : ι → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hξ0 : ξ ≠ 0) (σ : ι → ι) (hσ : Function.Involutive σ) (hxσ : ∀ i, x (σ i) = - x i) (hbσ : ∀ i, b (σ i) = - b i) (hξσ : ∀ i, ξ (σ i) = ξ i) : ∑ i, ξ i ≠ 0 
+   DOC:/-- **Evenness forces `η·ξ ≠ 0`.** If `Q ξ = 0`, `ker Q = ℝ ξ`, `ξ ≠ 0`, and there is an involution `σ` (`i ↦ -i`) with `x (σ i) = - x i`, `b (σ i) = - b i`, `ξ (σ i) = ξ i`, then `∑ ξ ≠ 0`. -/
+L233 [theorem] ConnesVS.real_roots_even  || COPY_IN_OTHER_INTAKE ConnesVS.real_roots_even [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem real_roots_even (x b : ι → ℝ) (hx : Function.Injective x) (Q : Matrix ι ι ℝ) (hQ : Q.PosSemidef) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0) (hker : ∀ v : ι → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hξ0 : ξ ≠ 0) (σ : ι → ι) (hσ : Function.Involutive σ) (hxσ : ∀ i, x (σ i) = - x i) (hbσ : ∀ i, b (σ i) = - b i) (hξσ : ∀ i, ξ (σ i) = ξ i) : ∀ s : ℂ, Ppoly x ξ s = 0 → s.im = 0 
+   DOC:/-- **Theorem 5.6 (i), general finite form.** Real symmetric `Q ⪰ 0` with `(x_i - x_j) Q_{ij} = b_i - b_j`, one-dimensional kernel `ℝ ξ`, and the parity symmetry `σ` (`i ↦ -i`) making `x, b` odd and `ξ` even. Then all roots of `P(s) = ∑_k ξ_k ∏_{j≠k} (x_j - s)
+L261 [def] ConnesVS.trigPoly 
+L266 [def] ConnesVS.trigFT 
+L270 [theorem] ConnesVS.trigFT_eq  || COPY_IN_OTHER_INTAKE ConnesVS.trigFT_eq [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem trigFT_eq (k : ι → ℤ) (ξ : ι → ℝ) (z : ℂ) (hz : z.im ≠ 0) : trigFT k ξ z = ∑ i, (ξ i : ℂ) * ((Complex.exp (-(Complex.I * z)) - 1) / (Complex.I * (2 * Real.pi * (k i : ℂ) - z))) 
+   DOC:
+L309 [theorem] ConnesVS.trigFT_ne_zero  || COPY_IN_OTHER_INTAKE ConnesVS.trigFT_ne_zero [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem trigFT_ne_zero (k : ι → ℤ) (ξ : ι → ℝ) (hroots : ∀ s : ℂ, Ppoly (fun i => (k i : ℝ)) ξ s = 0 → s.im = 0) (z : ℂ) (hz : z.im ≠ 0) : trigFT k ξ z ≠ 0 
+   DOC:/-- **Theorem 5.6 (ii) from (i).** If all roots of `P` are real, `ξ̂` has no non-real zero. -/
+L361 [abbrev] ConnesVS.Idx 
+L364 [def] ConnesVS.Idx.neg 
+L367 [theorem] ConnesVS.Idx.neg_neg  || COPY_IN_OTHER_INTAKE ConnesVS.Idx.neg_neg [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem Idx.neg_neg {N : ℕ} (i : Idx N) : i.neg.neg = i 
+   DOC:
+L371 [structure] ConnesVS.IsTrigForm 
+L377 [theorem] ConnesVS.IsTrigForm.comm  || COPY_IN_OTHER_INTAKE ConnesVS.IsTrigForm.comm [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem IsTrigForm.comm {N : ℕ} {Q : Matrix (Idx N) (Idx N) ℝ} {a b : Idx N → ℝ} (h : IsTrigForm N Q a b) (i j : Idx N) : (((i.1 : ℝ)) - (j.1 : ℝ)) * Q i j = b i - b j 
+   DOC:
+L392 [theorem] ConnesVS.theorem_5_6  || COPY_IN_OTHER_INTAKE ConnesVS.theorem_5_6 [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem theorem_5_6 (N : ℕ) (Q : Matrix (Idx N) (Idx N) ℝ) (a b : Idx N → ℝ) (hform : IsTrigForm N Q a b) (hQ : Q.PosSemidef) (ξ : Idx N → ℝ) (hξ : Q *ᵥ ξ = 0) (hker : ∀ v : Idx N → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hξ0 : ξ ≠ 0) (hev : ∀ i, ξ i.neg = ξ i) : (∀ s : ℂ, Ppoly (fun i : Idx N => ((i.1 : ℤ) : ℝ)) ξ s = 0 → s.im = 0) ∧ (∀ z : ℂ, trigFT (fun i : Idx N => i.1) ξ z = 0 → z.im = 0) 
+   DOC:/-- **Theorem 5.6 of Connes--van Suijlekom (finite-dimensional case).** `Q` real symmetric positive semidefinite of the form of Prop. 4.2 on `{-N,…,N}`, with one-dimensional kernel `ℝ ξ` spanned by an even vector `ξ`. Then (i) all roots of `P(s) = ∑_k ξ_k ∏_{j
+L409 [theorem] ConnesVS.psd_sub_of_eigenvalues  || COPY_IN_OTHER_INTAKE ConnesVS.psd_sub_of_eigenvalues [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem psd_sub_of_eigenvalues {n : Type*} [Fintype n] [DecidableEq n] (Q : Matrix n n ℝ) (hH : Q.IsHermitian) (lam : ℝ) (h : ∀ i, lam ≤ hH.eigenvalues i) : (Q - lam • (1 : Matrix n n ℝ)).PosSemidef 
+   DOC:/-- If `lam ≤` every eigenvalue of the Hermitian matrix `Q`, then `Q - lam·1 ⪰ 0` (spectral theorem). -/
+L442 [theorem] ConnesVS.theorem_5_6_eig  || COPY_IN_OTHER_INTAKE ConnesVS.theorem_5_6_eig [intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean]
+   theorem theorem_5_6_eig (N : ℕ) (Q : Matrix (Idx N) (Idx N) ℝ) (a b : Idx N → ℝ) (hform : IsTrigForm N Q a b) (hH : Q.IsHermitian) (lam : ℝ) (hlam : ∀ i, lam ≤ hH.eigenvalues i) (ξ : Idx N → ℝ) (hξ : Q *ᵥ ξ = lam • ξ) (hξ0 : ξ ≠ 0) (hsimple : ∀ v : Idx N → ℝ, Q *ᵥ v = lam • v → ∃ c : ℝ, v = c • ξ) (hev : ∀ i, ξ i.neg = ξ i) : (∀ s : ℂ, Ppoly (fun i : Idx N => ((i.1 : ℤ) : ℝ)) ξ s = 0 → s.im = 0) ∧ (∀ z : ℂ, trigFT (fun i : Idx N => i.1) ξ z = 0 → z.im = 0) 
+   DOC:/-- **Theorem 5.6, eigenvalue form.** `Q` is Hermitian of the form of Prop. 4.2 on `{-N,…,N}`; `lam` is a lower bound for all eigenvalues of `Q` (`hlam`) and is an eigenvalue with eigenvector `ξ ≠ 0` (so `lam` is the minimum eigenvalue); it is simple (`hsimple

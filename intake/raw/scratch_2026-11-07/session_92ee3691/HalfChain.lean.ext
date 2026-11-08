@@ -1,0 +1,93 @@
+FILE intake/raw/plans_2026-11-01/bridge_port/HalfChain.lean 411
+L33 [def] RH.Bridge.Supremum.continuationMargin 
+L35 [theorem] RH.Bridge.Supremum.continuationMargin_pos  || NEW 
+   theorem continuationMargin_pos {β ω σ : ℝ} (hω : ω < β - 1749914039/2000000000) (hσ : 0 < σ) : 0 < continuationMargin β ω σ 
+   DOC:
+L40 [theorem] RH.Bridge.Supremum.continuationMargin_le_gap  || NEW 
+   theorem continuationMargin_le_gap (β ω σ : ℝ) : continuationMargin β ω σ ≤ β - 1749914039/2000000000 - ω 
+   DOC:
+L44 [theorem] RH.Bridge.Supremum.continuationMargin_le_sigma  || NEW 
+   theorem continuationMargin_le_sigma (β ω σ : ℝ) : continuationMargin β ω σ ≤ σ 
+   DOC:
+L48 [theorem] RH.Bridge.Supremum.continuation_boundary_gt  || NEW 
+   theorem continuation_boundary_gt {β ω σ : ℝ} (hω : 0 < ω) : 1749914039/2000000000 < β - continuationMargin β ω σ 
+   DOC:
+L53 [theorem] RH.Bridge.Supremum.max_signal_exponents  || NEW 
+   theorem max_signal_exponents (β ω σ c : ℝ) : max (1749914039/2000000000 + c + ω) (β + c - σ) = β + c - continuationMargin β ω σ 
+   DOC:
+L62 [theorem] RH.Bridge.Supremum.max_normalized_signal_exponents  || NEW 
+   theorem max_normalized_signal_exponents (β ω σ : ℝ) : max (10137320947/54000000000 + ω) (β - 18555179053/27000000000 - σ) = β - 18555179053/27000000000 - continuationMargin β ω σ 
+   DOC:
+L68 [theorem] RH.Bridge.Supremum.exists_gt_supremum_sub  || NEW 
+   theorem exists_gt_supremum_sub {S : Set ℝ} (hne : S.Nonempty) (hbounded : BddAbove S) {ε : ℝ} (hε : 0 < ε) : ∃ x ∈ S, sSup S - ε < x 
+   DOC:
+L74 [theorem] RH.Bridge.Supremum.uniform_bound_below_supremum_false  || NEW 
+   theorem uniform_bound_below_supremum_false {S : Set ℝ} (hne : S.Nonempty) (hbounded : BddAbove S) {ε : ℝ} (hε : 0 < ε) (hbound : ∀ x ∈ S, x ≤ sSup S - ε) : False 
+   DOC:
+L80 [theorem] RH.Bridge.Supremum.exists_gt_supremum_sub_of_insert  || NEW 
+   theorem exists_gt_supremum_sub_of_insert {S : Set ℝ} {a ε : ℝ} (hbounded : BddAbove (insert a S)) (hε : 0 < ε) (ha : a ≤ sSup (insert a S) - ε) : ∃ x ∈ S, sSup (insert a S) - ε < x 
+   DOC:
+L91 [theorem] RH.Bridge.Supremum.seven_eighths_of_uniform_margin  || NEW 
+   theorem seven_eighths_of_uniform_margin {S : Set ℝ} (hne : S.Nonempty) (hbounded : BddAbove S) (hbound : 1749914039/2000000000 < sSup S → ∃ ω σ : ℝ, ω < sSup S - 1749914039/2000000000 ∧ 0 < σ ∧ ∀ x ∈ S, x ≤ sSup S - continuationMargin (sSup S) ω σ) : sSup S ≤ 1749914039/2000000000 
+   DOC:
+L102 [theorem] RH.Bridge.Supremum.seven_eighths_of_uniform_margin_with_sentinel  || NEW 
+   theorem seven_eighths_of_uniform_margin_with_sentinel {S : Set ℝ} (hbounded : BddAbove (insert (1 / 2 : ℝ) S)) (hbound : 1749914039/2000000000 < sSup (insert (1 / 2 : ℝ) S) → ∃ ω σ : ℝ, 0 < ω ∧ ω < sSup (insert (1 / 2 : ℝ) S) - 1749914039/2000000000 ∧ 0 < σ ∧ ∀ x ∈ S, x ≤ sSup (insert (1 / 2 : ℝ) S) - continuationMargin (sSup (insert (1 / 2 : ℝ) S)) ω σ) : sSup (insert (1 / 2 : ℝ) S) ≤ 1749914039/2000000000 
+   DOC:
+L131 [def] RH.Bridge.Continuation.signalMellin 
+L134 [def] RH.Bridge.Continuation.RapidDecayAtZero 
+L137 [theorem] RH.Bridge.Continuation.rpow_isBigO_atTop_of_le  || NEW 
+   theorem rpow_isBigO_atTop_of_le {a b : ℝ} (h : a ≤ b) : (fun x : ℝ => x ^ a) =O[atTop] (fun x : ℝ => x ^ b) 
+   DOC:
+L145 [theorem] RH.Bridge.Continuation.common_signal_bound  || NEW 
+   theorem common_signal_bound (J f : ℝ → ℂ) (a b : ℝ) (hJ : J =O[atTop] (fun x : ℝ => x ^ a)) (herror : (fun x => J x - f x) =O[atTop] (fun x : ℝ => x ^ b)) : f =O[atTop] (fun x : ℝ => x ^ max a b) 
+   DOC:
+L153 [theorem] RH.Bridge.Continuation.common_signal_bound_with_margin  || NEW 
+   theorem common_signal_bound_with_margin (J f : ℝ → ℂ) (β ω σ c : ℝ) (hJ : J =O[atTop] (fun x : ℝ => x ^ (1749914039/2000000000 + c + ω))) (herror : (fun x => J x - f x) =O[atTop] (fun x : ℝ => x ^ (β + c - σ))) : f =O[atTop] (fun x : ℝ => x ^ (β + c - Supremum.continuationMargin β ω σ)) 
+   DOC:
+L162 [theorem] RH.Bridge.Continuation.signalMellin_convergent  || NEW 
+   theorem signalMellin_convergent (f : ℝ → ℂ) (a c : ℝ) (hlocal : LocallyIntegrableOn f (Set.Ioi 0)) (htop : f =O[atTop] (fun x : ℝ => x ^ (a + c))) (hzero : RapidDecayAtZero f) {s : ℂ} (hs : a < s.re) : MellinConvergent f (-(s + (c : ℂ))) 
+   DOC:
+L175 [theorem] RH.Bridge.Continuation.signalMellin_analytic  || NEW 
+   theorem signalMellin_analytic (f : ℝ → ℂ) (a c : ℝ) (hlocal : LocallyIntegrableOn f (Set.Ioi 0)) (htop : f =O[atTop] (fun x : ℝ => x ^ (a + c))) (hzero : RapidDecayAtZero f) : AnalyticOnNhd ℂ (signalMellin f c) {s : ℂ | a < s.re} 
+   DOC:
+L193 [theorem] RH.Bridge.Continuation.product_identity_on_halfPlane  || NEW 
+   theorem product_identity_on_halfPlane (a b : ℝ) (L M W : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | a < s.re}) (hM : AnalyticOnNhd ℂ M {s : ℂ | a < s.re}) (hW : AnalyticOnNhd ℂ W {s : ℂ | a < s.re}) (heq : ∀ s : ℂ, max a b < s.re → L s * M s = W s) : Set.EqOn (fun s => L s * M s) W {s : ℂ | a < s.re} 
+   DOC:
+L208 [theorem] RH.Bridge.Continuation.nonzero_of_regularized_signal  || NEW 
+   theorem nonzero_of_regularized_signal (a b c : ℝ) (L Lregular R W : ℂ → ℂ) (f : ℝ → ℂ) (hL : AnalyticOnNhd ℂ Lregular {s : ℂ | a < s.re}) (hR : AnalyticOnNhd ℂ R {s : ℂ | a < s.re}) (hW : AnalyticOnNhd ℂ W {s : ℂ | a < s.re}) (hlocal : LocallyIntegrableOn f (Set.Ioi 0)) (htop : f =O[atTop] (fun x : ℝ => x ^ (a + c))) (hzero : RapidDecayAtZero f) (heq : ∀ s : ℂ, max a b < s.re → Lregular s * signalMellin f c s = R s * W s) {ρ : ℂ} (hρ : a < ρ.re) (hregular : Lregular ρ = R ρ * L ρ) (hRρ : R ρ ≠ 0) (hWρ : W ρ ≠ 0) : L ρ ≠ 0 
+   DOC:
+L229 [theorem] RH.Bridge.Continuation.multiplier_ne_zero  || NEW 
+   theorem multiplier_ne_zero {H : ℂ → ℂ} {s : ℂ} (h : ‖H s - 1‖ ≤ (1 / 2 : ℝ)) : H s ≠ 0 
+   DOC:
+L235 [def] RH.Bridge.Continuation.gaussianMultiplier 
+L238 [theorem] RH.Bridge.Continuation.gaussianMultiplier_analytic  || NEW 
+   theorem gaussianMultiplier_analytic {H : ℂ → ℂ} {U : Set ℂ} (hH : AnalyticOnNhd ℂ H U) : AnalyticOnNhd ℂ (gaussianMultiplier H) U 
+   DOC:
+L242 [theorem] RH.Bridge.Continuation.gaussianMultiplier_ne_zero  || NEW 
+   theorem gaussianMultiplier_ne_zero {H : ℂ → ℂ} {s : ℂ} (hH : ‖H s - 1‖ ≤ (1 / 2 : ℝ)) : gaussianMultiplier H s ≠ 0 
+   DOC:
+L246 [theorem] RH.Bridge.Continuation.nonzero_of_common_signal  || NEW 
+   theorem nonzero_of_common_signal (β ω σ c : ℝ) (hω : 0 < ω) (L Lregular R H : ℂ → ℂ) (J f : ℝ → ℂ) (hL : AnalyticOnNhd ℂ Lregular {s : ℂ | β - Supremum.continuationMargin β ω σ < s.re}) (hR : AnalyticOnNhd ℂ R {s : ℂ | β - Supremum.continuationMargin β ω σ < s.re}) (hH : AnalyticOnNhd ℂ H {s : ℂ | 1749914039/2000000000 < s.re}) (hcontract : ∀ s : ℂ, 1749914039/2000000000 < s.re → ‖H s - 1‖ ≤ (1 / 2 : ℝ)) (hlocal : LocallyIntegrableOn f (Set.Ioi 0)) (hzero : RapidDecayAtZero f) (hJ : J =O[atTop] (fun x : ℝ => x ^ (1749914039/2000000000 + c + ω))) (herror : (fun x => J x - f x) =O[atTop] (fun x 
+   DOC:
+L284 [def] RH.Bridge.HalfChain.Supremum.continuationMargin_half 
+L286 [theorem] RH.Bridge.HalfChain.Supremum.continuationMargin_pos_half  || NEW 
+   theorem continuationMargin_pos_half {β ω σ : ℝ} (hω : ω < β - 1/2) (hσ : 0 < σ) : 0 < continuationMargin_half β ω σ 
+   DOC:
+L291 [theorem] RH.Bridge.HalfChain.Supremum.continuationMargin_le_gap_half  || NEW 
+   theorem continuationMargin_le_gap_half (β ω σ : ℝ) : continuationMargin_half β ω σ ≤ β - 1/2 - ω 
+   DOC:
+L295 [theorem] RH.Bridge.HalfChain.Supremum.continuation_boundary_gt_half  || NEW 
+   theorem continuation_boundary_gt_half {β ω σ : ℝ} (hω : 0 < ω) : 1/2 < β - continuationMargin_half β ω σ 
+   DOC:
+L300 [theorem] RH.Bridge.HalfChain.Supremum.max_signal_exponents_half  || NEW 
+   theorem max_signal_exponents_half (β ω σ c : ℝ) : max (1/2 + c + ω) (β + c - σ) = β + c - continuationMargin_half β ω σ 
+   DOC:
+L321 [theorem] RH.Bridge.HalfChain.Continuation.common_signal_bound_with_margin_half  || NEW 
+   theorem common_signal_bound_with_margin_half (J f : ℝ → ℂ) (β ω σ c : ℝ) (hJ : J =O[atTop] (fun x : ℝ => x ^ (1/2 + c + ω))) (herror : (fun x => J x - f x) =O[atTop] (fun x : ℝ => x ^ (β + c - σ))) : f =O[atTop] (fun x : ℝ => x ^ (β + c - Supremum.continuationMargin_half β ω σ)) 
+   DOC:
+L330 [theorem] RH.Bridge.HalfChain.Continuation.nonzero_of_common_signal_half  || NEW 
+   theorem nonzero_of_common_signal_half (β ω σ c : ℝ) (hω : 0 < ω) (L Lregular R H : ℂ → ℂ) (J f : ℝ → ℂ) (hL : AnalyticOnNhd ℂ Lregular {s : ℂ | β - Supremum.continuationMargin_half β ω σ < s.re}) (hR : AnalyticOnNhd ℂ R {s : ℂ | β - Supremum.continuationMargin_half β ω σ < s.re}) (hH : AnalyticOnNhd ℂ H {s : ℂ | 1/2 < s.re}) (hcontract : ∀ s : ℂ, 1/2 < s.re → ‖H s - 1‖ ≤ (1 / 2 : ℝ)) (hlocal : LocallyIntegrableOn f (Set.Ioi 0)) (hzero : RapidDecayAtZero f) (hJ : J =O[atTop] (fun x : ℝ => x ^ (1/2 + c + ω))) (herror : (fun x => J x - f x) =O[atTop] (fun x : ℝ => x ^ (β + c - σ))) (heq : ∀ s : ℂ
+   DOC:
+L368 [theorem] RH.Bridge.HalfChain.Parameters.exists_central_budget_half  || NEW 
+   theorem exists_central_budget_half (Δ : ℝ) (hΔ : 0<Δ) : ∃ t : ℝ,0< t ∧ t<Δ/4 ∧ t≤1/1000000000000 ∧ (0:ℝ)<1/200 ∧ (1/200:ℝ)<1/100 ∧ (2923/3600:ℝ)+t+2*t≤1749914039/2000000000 ∧ (1749914039/2000000000:ℝ)≤37/42 ∧ t≤677/3600 ∧ 0<Δ-t/4 ∧ Δ-t/4<Δ ∧ (-5055179053/27000000000+Δ-t+t/8+t/8 : ℝ)≤10137320947/54000000000+(Δ-t/4) ∧ ∀N : ℕ,∃allowance : ℝ,0< allowance ∧ ∀ε e eps : ℝ,0≤ε → ε≤ allowance → 0≤ e → e≤ allowance → 0≤ eps → eps≤ allowance → 159*ε+t+t+7*t≤1/32 ∧ (2923/3600)*(159*ε+t+t+7*t)+2*t+(3/2)*(2*t)+ (26*e+(N+8)*eps+t+(250257883/1500000000)*t)+(t+t+t)+t≤1/10000000000 
+   DOC:

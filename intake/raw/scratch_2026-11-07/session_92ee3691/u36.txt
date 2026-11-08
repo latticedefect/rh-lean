@@ -1,0 +1,436 @@
+##### 36 RH.Hammer.WidenTwo.primeComb_two  [ns RH.Hammer.WidenTwo]
+section
+open RH.Thesis MeasureTheory
+open scoped ArithmeticFunction
+@[blueprint "thm:rh-hammer-widentwo-primecomb-two"]
+lemma primeComb_two (g : ℝ → ℝ) : primeComb 2 g = Real.log 2 / Real.sqrt 2 * autocorr g (Real.log 2) 
+ RH.Hammer.WidenTwo
+
+##### 36 RH.Hammer.WidenTwo.weilForm_two_fourier  [ns RH.Hammer.WidenTwo]
+section
+open RH.Thesis MeasureTheory
+open scoped ArithmeticFunction
+/-- **The n = 2 rung, exactly, in Fourier form**: on a photon-free level-3 window,
+`weilForm 2 g = (1/π) ∫₀^∞ ĝ(τ)² (k(τ) − √2 log 2 cos(τ log 2)) dτ`. -/
+@[blueprint "thm:rh-hammer-widentwo-weilform-two-fourier"]
+theorem weilForm_two_fourier {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
+    weilForm 2 g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ 
+ RH.Hammer.WidenTwo
+
+##### 36 RH.Hammer.WidenTwo.widenCore_two_iff  [ns RH.Hammer.WidenTwo]
+section
+open RH.Thesis MeasureTheory
+open scoped ArithmeticFunction
+/-- `widen_core` at `n = 2` is exactly the sign of that integral on photon-free level-3 windows. -/
+@[blueprint "thm:rh-hammer-widentwo-widencore-two-iff"]
+theorem widenCore_two_iff :
+    RH.ConnectWeil.WidenCore 2 ↔ ∀ g : ℝ → ℝ, IsWindow 3 g → poleMoment g = 0 →
+      0 ≤ ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ 
+ RH.Hammer.WidenTwo
+
+##### 36 RH.Hammer.WidenTwoQ.rung_two_Q  [ns RH.Hammer.WidenTwoQ]
+section
+open RH.Thesis MeasureTheory
+/-- **Complex time compressed out**: on a photon-free level-3 window, `ĝ = (τ² + ¼) ĥ` for a level-3 window `h`, so the
+n = 2 rung is the sign of `∫₀^∞ ĥ(τ)² (τ² + ¼)² K₂(τ) dτ` over *all* level-3 windows `h`. -/
+@[blueprint "thm:rh-hammer-widentwoq-rung-two-q"]
+theorem rung_two_Q {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) :
+    ∃ h : ℝ → ℝ, IsWindow 3 h ∧
+      ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ
+        = ∫ τ in Set.Ioi (0:ℝ), cosTransform h τ ^ 2 * ((τ ^ 2 + 1 / 4) ^ 2 * K2 τ) 
+ RH.Hammer.WidenTwoQ
+
+##### 36 RH.Hammer.WidenTwoTail.partial_24  [ns RH.Hammer.WidenTwoTail]
+section
+open RH.Thesis RH.Thesis.CC
+@[blueprint "thm:rh-hammer-widentwotail-partial-24"]
+lemma partial_24 : (6.4 : ℝ) ≤ ∑ n ∈ Finset.range 20, termK n 24 
+ RH.Hammer.WidenTwoTail
+
+##### 36 RH.Hammer.WidenTwoTail.k_24  [ns RH.Hammer.WidenTwoTail]
+section
+open RH.Thesis
+@[blueprint "thm:rh-hammer-widentwotail-k-24"]
+lemma k_24 : (1.01 : ℝ) ≤ archKernel 24 
+ RH.Hammer.WidenTwoTail
+
+##### 36 RH.Hammer.WidenTwoTail.sqrt2_log2_lt  [ns RH.Hammer.WidenTwoTail]
+section
+@[blueprint "thm:rh-hammer-widentwotail-sqrt2-log2-lt"]
+lemma sqrt2_log2_lt : Real.sqrt 2 * Real.log 2 < 0.99 
+ RH.Hammer.WidenTwoTail
+
+##### 36 RH.Hammer.WidenTwoTail.K2_tail  [ns RH.Hammer.WidenTwoTail]
+section
+open RH.Thesis
+/-- **The n = 2 kernel is nonnegative above τ = 24**, with margin. -/
+@[blueprint "thm:rh-hammer-widentwotail-k2-tail"]
+theorem K2_tail {τ : ℝ} (hτ : 24 ≤ τ) : 0.02 ≤ K2 τ 
+ RH.Hammer.WidenTwoTail
+
+##### 36 RH.Hammer.WidenHammer.weilForm_dilate  [ns RH.Hammer.WidenHammer]
+section
+open RH.Thesis RH.Thesis.Fib
+/-- The Weil form of a stretched window, exactly, from the sealed dilation lemmas. -/
+@[blueprint "thm:rh-hammer-widenhammer-weilform-dilate"]
+theorem weilForm_dilate (y : ℝ) (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) :
+    weilForm y (fun w => h (w / lam)) =
+      2 * (lam * moment lam h) ^ 2
+      + (1 / Real.pi) * (lam * ∫ u in Set.Ioi (0:ℝ), cosTransform h u ^ 2 * archKernel (u / lam))
+      - 2 * (lam * combAt lam y h) 
+ RH.Hammer.WidenHammer
+
+##### 36 RH.Hammer.WidenHammer.weilForm_step_eq  [ns RH.Hammer.WidenHammer]
+section
+open RH.Thesis RH.Thesis.Fib
+/-- `widen_core` through dilation by `λ = log(n+1)/log n`: a level-`(n+1)` photon-free window `g` is `h(·/λ)` with
+`h = g(λ·)` a level-`n` window, and `weilForm n g` is `λ` times the stretched form of `h`. -/
+@[blueprint "thm:rh-hammer-widenhammer-weilform-step-eq"]
+theorem weilForm_step_eq (n : ℕ) (hn : 2 ≤ n) (g : ℝ → ℝ) (hg : IsWindow ((n : ℝ) + 1) g) (hM : poleMoment g = 0) :
+    let lam := Real.log ((n : ℝ) + 1) / Real.log n
+    weilForm (n : ℝ) g =
+      lam * ((1 / Real.pi) * (∫ u in Set.Ioi (0:ℝ), cosTransform (fun w => g (lam * w)) u ^ 2 * archKernel (u / lam))
+             - 2 * combAt lam ((n : ℝ) + 1) (fun w => g (lam * w))) 
+ RH.Hammer.WidenHammer
+
+##### 36 RH.Hammer.WidenHammer.arch_drop  [ns RH.Hammer.WidenHammer]
+section
+open RH.Thesis
+/-- **The obstruction, kernel side:** the stretched window sees the archimedean kernel at `u/λ`, which is *smaller*
+(`archKernel_mono`), so dilation lowers the archimedean energy of every window. -/
+@[blueprint "thm:rh-hammer-widenhammer-arch-drop"]
+theorem arch_drop (lam u : ℝ) (hl : 1 ≤ lam) (hu : 0 ≤ u) : archKernel (u / lam) ≤ archKernel u 
+ RH.Hammer.WidenHammer
+
+##### 36 RH.Hammer.WidenHammer.widen_iff_dilation  [ns RH.Hammer.WidenHammer]
+section
+open RH.Thesis RH.Thesis.Fib
+/-- The residual is exactly the hole: no loss, no gain. -/
+@[blueprint "thm:rh-hammer-widenhammer-widen-iff-dilation"]
+theorem widen_iff_dilation (n : ℕ) (hn : 2 ≤ n) :
+    (∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔ DilationStep n 
+ RH.Hammer.WidenHammer
+
+##### 36 RH.Hammer.WidenEps.abs_primeCos_le  [ns RH.Hammer.WidenEps]
+section
+open RH.Thesis RH.Thesis.GoldenNotEventually
+/-- `|P_{λ,y}(τ)| ≤ Σ_{n ≤ y} Λ(n)/√n`. -/
+@[blueprint "thm:rh-hammer-wideneps-abs-primecos-le"]
+lemma abs_primeCos_le (lam y τ : ℝ) :
+    |primeCos lam y τ| ≤ ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt n 
+ RH.Hammer.WidenEps
+
+##### 36 RH.Hammer.WidenEps.kernel_ineq_eventually_eps  [ns RH.Hammer.WidenEps]
+section
+open RH.Thesis RH.Thesis.GoldenNotEventually
+/-- **The dilation no-go is an ε = 0 knife edge.** For every `ε > 0` and every stretch `λ ≥ 1`, the stretched kernel
+eventually dominates `(1 − ε)` times the original one: the obstruction `kernel_ineq_not_eventually_lam` (a constant
+`−log λ/2` against a mean-zero cosine sum) disappears as soon as a fraction `ε` of the level-`x` kernel, which grows like
+`log τ`, is spent. -/
+@[blueprint "thm:rh-hammer-wideneps-kernel-ineq-eventually-eps"]
+theorem kernel_ineq_eventually_eps {lam x y ε : ℝ} (hl : 1 ≤ lam) (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ →
+      (1 - ε) * (archKernel τ - 2 * primeCos 1 x τ) ≤ archKernel (τ / lam) - 2 * primeCos lam y τ 
+ RH.Hammer.WidenEps
+
+##### 36 RH.Hammer.WidenEps.kernel_ineq_fails_at_zero  [ns RH.Hammer.WidenEps]
+section
+open RH.Thesis RH.Thesis.GoldenNotEventually
+/-- **The other end: at `τ = 0` no constant works.** If the level-`(n+1)` comb has a new prime power (`Λ(n+1) > 0`), the
+pointwise comparison `(1 − ε) K_n(0) ≤ K^λ_{n+1}(0)` fails for every `ε ≥ 0`, at every stretch `λ`: `K_n(0) < 0`, so
+shrinking it only raises it, and the new orbit lowers the stretched kernel by `2Λ(n+1)/√(n+1)`. With
+`kernel_ineq_not_eventually_lam` (ε = 0 at τ → ∞) and `kernel_ineq_eventually_eps` (ε > 0 is fine at τ → ∞) this pins the
+pointwise dilation comparison dead at τ = 0 for every constant; only window-invisible frequencies (a level-`n` magic term)
+can repair it there. -/
+@[blueprint "thm:rh-hammer-wideneps-kernel-ineq-fails-at-zero"]
+theorem kernel_ineq_fails_at_zero {lam ε : ℝ} (n : ℕ) (hε : 0 ≤ ε)
+    (hΛ : 0 < ArithmeticFunction.vonMangoldt (n + 1)) :
+    archKernel (0 / lam) - 2 * primeCos lam ((n : ℝ) + 1) 0 < (1 - ε) * (archKernel 0 - 2 * primeCos 1 (n : ℝ) 0) 
+ RH.Hammer.WidenEps
+
+##### 36 RH.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam  [ns RH.Hammer.WidenKernelNoGo]
+section
+open MeasureTheory RH.Thesis RH.Thesis.GoldenNotEventually
+/-- **Any stretch `λ > 1` fails, in kernel form.** The golden no-go with `φ` replaced by an arbitrary `λ > 1` and `x^φ` by
+any `y ≥ 2`; in particular the integer step `λ = log(n+1)/log n`, `y = n + 1` of `widen_core`. -/
+@[blueprint "thm:rh-hammer-widenkernelnogo-kernel-ineq-not-eventually-lam"]
+theorem kernel_ineq_not_eventually_lam {lam x y : ℝ} (hl : 1 < lam) (hy : 2 ≤ y) :
+    ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (archKernel τ - archKernel (τ / lam)) / 2
+      ≤ primeCos 1 x τ - primeCos lam y τ 
+ RH.Hammer.WidenKernelNoGo
+
+##### 36 RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails  [ns RH.Hammer.WidenKernelNoGo]
+section
+open MeasureTheory RH.Thesis RH.Thesis.GoldenNotEventually
+/-- The integer step of `widen_core` specifically. -/
+@[blueprint "thm:rh-hammer-widenkernelnogo-widen-step-kernel-fails"]
+theorem widen_step_kernel_fails (n : ℕ) (hn : 2 ≤ n) (x : ℝ) :
+    ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ →
+      (archKernel τ - archKernel (τ / (Real.log ((n : ℝ) + 1) / Real.log n))) / 2
+        ≤ primeCos 1 x τ - primeCos (Real.log ((n : ℝ) + 1) / Real.log n) ((n : ℝ) + 1) τ 
+ RH.Hammer.WidenKernelNoGo
+
+##### 36 RH.Hammer.StripCS.autocorr_le_edge  [ns RH.Hammer.StripCS]
+section
+open RH.Thesis MeasureTheory
+/-- **Strip Cauchy–Schwarz.** For an even window supported in `[-a, a]` and a shift `t`, the autocorrelation at `t` is at
+most the window's mass in the edge strip `E = [t - a, a]`: the only overlap of `g` and `g(· + t)`. -/
+@[blueprint "thm:rh-hammer-stripcs-autocorr-le-edge"]
+theorem autocorr_le_edge {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) :
+    |autocorr g t| ≤ ∫ v, Set.indicator (Set.Icc (t - Real.log x / 2) (Real.log x / 2)) (fun v => g v ^ 2) v 
+ RH.Hammer.StripCS
+
+##### 36 RH.Hammer.GalerkinStep.schur_two  [ns RH.Hammer.GalerkinStep]
+section
+/-- **2×2 Schur step.** `m x² − 2β x y + c y² ≥ 0` when `m, c ≥ 0` and `β² ≤ m c`. -/
+@[blueprint "thm:rh-hammer-galerkinstep-schur-two"]
+theorem schur_two {m c β x y : ℝ} (hm : 0 ≤ m) (hc : 0 ≤ c) (hβ : β ^ 2 ≤ m * c) :
+    0 ≤ m * x ^ 2 - 2 * β * x * y + c * y ^ 2 
+ RH.Hammer.GalerkinStep
+
+##### 36 RH.Hammer.GalerkinStep.galerkin_nonneg  [ns RH.Hammer.GalerkinStep]
+section
+/-- **Galerkin positivity.** For a quadratic form `Q = B(·,·)` on a real vector space split as `u = v + r`, if
+`Q v ≥ m‖v‖²`, `Q r ≥ c‖r‖²` and `|B v r| ≤ β ‖v‖ ‖r‖` with `β² ≤ m c`, then `Q u ≥ 0`. -/
+@[blueprint "thm:rh-hammer-galerkinstep-galerkin-nonneg"]
+theorem galerkin_nonneg {E : Type*} [AddCommGroup E] [Module ℝ E] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hsym : ∀ a b, B a b = B b a) (nv nr : ℝ) (v r : E) {m c β : ℝ}
+    (hm : 0 ≤ m) (hc : 0 ≤ c) (hβ : β ^ 2 ≤ m * c) (hnv : 0 ≤ nv) (hnr : 0 ≤ nr)
+    (hQv : m * nv ^ 2 ≤ B v v) (hQr : c * nr ^ 2 ≤ B r r) (hX : |B v r| ≤ β * nv * nr) :
+    0 ≤ B (v + r) (v + r) 
+ RH.Hammer.GalerkinStep
+
+##### 36 RH.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero  [ns RH.Hammer.ResonanceStrip]
+section
+open Complex
+/-- Λ vanishes at every nontrivial zero of ζ. -/
+@[blueprint "thm:rh-hammer-resonancestrip-completedriemannzeta-eq-zero"]
+lemma completedRiemannZeta_eq_zero {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : completedRiemannZeta ρ = 0 
+ RH.Hammer.ResonanceStrip
+
+##### 36 RH.Hammer.ResonanceStrip.zeta_resonance_strip  [ns RH.Hammer.ResonanceStrip]
+section
+open Complex
+/-- **Every ζ-resonance of the modular surface lies strictly inside `0 < Re s < ½`.**  At `s = ρ/2` the denominator
+`Λ(2s)` of the scattering matrix vanishes, and `0 < Re s < ½`, for every nontrivial zero `ρ`, on the line or off it. -/
+@[blueprint "thm:rh-hammer-resonancestrip-zeta-resonance-strip"]
+theorem zeta_resonance_strip {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) :
+    completedRiemannZeta (2 * (ρ / 2)) = 0 ∧ 0 < (ρ / 2).re ∧ (ρ / 2).re < 1 / 2 
+ RH.Hammer.ResonanceStrip
+
+##### 36 RH.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re  [ns RH.Hammer.ResonanceStrip]
+section
+open Complex
+/-- **The squeeze half-plane is resonance-free, unconditionally.** For `Re s ≥ ½` and `s ≠ ½`, the denominator `Λ(2s)` of
+`φ` does not vanish: no zero of ζ, on or off the critical line, is ever a resonance in the region the compact spectra are
+squeezed into. -/
+@[blueprint "thm:rh-hammer-resonancestrip-denom-ne-zero-of-half-le-re"]
+theorem denom_ne_zero_of_half_le_re {s : ℂ} (hs : 1 / 2 ≤ s.re) (hs1 : 2 * s ≠ 1) :
+    completedRiemannZeta (2 * s) ≠ 0 
+ RH.Hammer.ResonanceStrip
+
+##### 36 RH.Hammer.ResonanceStrip.resonance_left_of_half  [ns RH.Hammer.ResonanceStrip]
+section
+open Complex
+/-- **The obstruction, in one line**: a resonance of `φ` coming from ζ (a zero of its denominator) at a point `s ≠ ½`
+has `Re s < ½`.  So no limit of spectra confined to `Re s ≥ ½` can locate, move, or rule out an off-line zero. -/
+@[blueprint "thm:rh-hammer-resonancestrip-resonance-left-of-half"]
+theorem resonance_left_of_half {s : ℂ} (hs1 : 2 * s ≠ 1) (h : completedRiemannZeta (2 * s) = 0) : s.re < 1 / 2 
+ RH.Hammer.ResonanceStrip
+
+##### 36 RH.Hammer.ResonanceStrip.casimir_re_pos  [ns RH.Hammer.ResonanceStrip]
+section
+open Complex
+/-- **Every ζ-zero Casimir has positive real part**: `Re(ρ(1−ρ)) = β(1−β) + γ² > 0` in the strip, so it can never be the
+photon's Casimir `0` (`GraphCasimir.photon_casimir_zero`), on or off the line. -/
+@[blueprint "thm:rh-hammer-resonancestrip-casimir-re-pos"]
+theorem casimir_re_pos {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : 0 < (ρ * (1 - ρ)).re 
+ RH.Hammer.ResonanceStrip
+
+##### 36 RH.Hammer.ResonanceStrip.casimir_ne_photon  [ns RH.Hammer.ResonanceStrip]
+section
+open Complex
+/-- **The photon is never a ζ-zero**: a zero's Casimir is nonzero. -/
+@[blueprint "thm:rh-hammer-resonancestrip-casimir-ne-photon"]
+theorem casimir_ne_photon {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : ρ * (1 - ρ) ≠ 0 
+ RH.Hammer.ResonanceStrip
+
+##### 36 RH.Thesis.CC.Skel.Fill.sonTr_family_le  [ns RH.Thesis.CC.Skel.Fill]
+section
+open RH.Thesis MeasureTheory Real Set
+open scoped FourierTransform
+/-- Every finite orthonormal Schwartz Sonin family is a lower bound for `sonTr`. -/
+@[blueprint "thm:thesis-cc-skel-fill-sontr-family-le"]
+theorem sonTr_family_le (g : ℝ → ℝ) {n : ℕ} (ξ : Fin n → SchwartzMap ℝ ℂ)
+    (h1 : ∀ i, IsSonin 1 (ξ i))
+    (h2 : ∀ i j, ∫ x, ξ i x * (starRingEnd ℂ) (ξ j x) = if i = j then 1 else 0) :
+    ∑ i, ENNReal.ofReal (∫ x, ‖theta g (ξ i) x‖ ^ 2) ≤ sonTr g 
+ RH.Thesis.CC.Skel.Fill
+
+##### 36 RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin  [ns RH.Thesis.CC.Skel.Fill]
+section
+open RH.Thesis MeasureTheory Real Set
+open scoped FourierTransform
+/-- If the Schwartz Sonin space is `{0}`, then `sonTr` is identically `0` (no unit vector exists). -/
+@[blueprint "thm:thesis-cc-skel-fill-sontr-eq-zero-of-no-sonin"]
+theorem sonTr_eq_zero_of_no_sonin (h : ∀ ξ : SchwartzMap ℝ ℂ, IsSonin 1 ξ → ξ = 0) (g : ℝ → ℝ) :
+    sonTr g = 0 
+ RH.Thesis.CC.Skel.Fill
+
+##### 36 RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper  [ns RH.Thesis.CC.Skel.Fill]
+section
+open RH.Thesis MeasureTheory Real Set
+open scoped FourierTransform
+/-- **N2 follows from `hid` and the upper bound `sonTr ≤ archPart + 17 ĝ(0)²`** (pure algebra).  The
+upper bound is the whole content of CC Theorem 11 and is missing (`MISSING.md`, lemma U). -/
+@[blueprint "thm:thesis-cc-skel-fill-eps-form-bound-of-upper"]
+theorem eps_form_bound_of_upper (ε : ℝ → ℝ)
+    (hid : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+        sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g)
+    (hup : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+        (sonTr g).toReal ≤ archPart g + 17 * (∫ w, g w) ^ 2) :
+    ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+      epsForm ε g ≤ 17 * (∫ w, g w) ^ 2 
+ RH.Thesis.CC.Skel.Fill
+
+##### 36 RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts  [ns RH.Thesis.CC.Skel.Fill]
+section
+open RH.Thesis MeasureTheory Real Set
+open scoped FourierTransform
+/-- **N1 follows from its two clauses taken separately** (finiteness, and the identity with some `ε`). -/
+@[blueprint "thm:thesis-cc-skel-fill-sonin-trace-identity-of-parts"]
+theorem sonin_trace_identity_of_parts
+    (hfin : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤)
+    (hrep : ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧
+      ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+        (sonTr g).toReal = archPart g + epsForm ε g) :
+    ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧
+      ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+        sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g 
+ RH.Thesis.CC.Skel.Fill
+
+##### 36 RH.Thesis.CC.Skel.Fill.N1_of_M3_M5  [ns RH.Thesis.CC.Skel.Fill]
+section
+open RH.Thesis MeasureTheory Real Set
+open scoped FourierTransform
+/-- N1 is exactly M3 and M5. -/
+@[blueprint "thm:thesis-cc-skel-fill-n1-of-m3-m5"]
+theorem N1_of_M3_M5 (h3 : SonTrFinite) (h5 : SonTrIdentity) :
+    ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧
+      ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+        sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g 
+ RH.Thesis.CC.Skel.Fill
+
+##### 36 RH.Thesis.CC.Skel.Fill.N2_of_U  [ns RH.Thesis.CC.Skel.Fill]
+section
+open RH.Thesis MeasureTheory Real Set
+open scoped FourierTransform
+/-- N2 is exactly U (given `hid`). -/
+@[blueprint "thm:thesis-cc-skel-fill-n2-of-u"]
+theorem N2_of_U (hU : SonTrUpper) (ε : ℝ → ℝ)
+    (hid : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+        sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g) :
+    ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+      epsForm ε g ≤ 17 * (∫ w, g w) ^ 2 
+ RH.Thesis.CC.Skel.Fill
+
+##### 36 RH.SquareWave.hasSum_odd_log  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-hassum-odd-log"]
+lemma hasSum_odd_log {w : ℂ} (hw : ‖w‖ < 1) :
+    HasSum (fun k : ℕ => w ^ (2 * k + 1) / ((2 * k + 1 : ℕ) : ℂ))
+      ((log (1 + w) - log (1 - w)) / 2) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.cauchy_odd  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-cauchy-odd"]
+lemma cauchy_odd (φ : ℝ) (hs : Real.sin φ ≠ 0) :
+    CauchySeq (fun M : ℕ => ∑ k ∈ Finset.range M,
+      (1 / (2 * (k : ℝ) + 1)) • Complex.exp (((2 * (k : ℝ) + 1) * φ : ℝ) * I)) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.arg_one_add  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-arg-one-add"]
+lemma arg_one_add (φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) :
+    arg (1 + Complex.exp (φ * I)) = φ / 2 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.arg_one_sub  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-arg-one-sub"]
+lemma arg_one_sub (φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) :
+    arg (1 - Complex.exp (φ * I)) = (φ - Real.pi) / 2 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.tendsto_S_pos  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-tendsto-s-pos"]
+lemma tendsto_S_pos (φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) :
+    Tendsto (fun M : ℕ => ∑ k ∈ Finset.range M,
+      Real.sin ((2 * (k : ℝ) + 1) * φ) / (2 * (k : ℝ) + 1)) atTop (𝓝 (Real.pi / 4)) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.S_neg  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-s-neg"]
+lemma S_neg (N : ℕ) (φ : ℝ) : S N (-φ) = - S N φ 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.S_periodic  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-s-periodic"]
+lemma S_periodic (N : ℕ) (φ : ℝ) (m : ℤ) : S N (φ - m * (2 * Real.pi)) = S N φ 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.tendsto_S_of_sin_pos  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-tendsto-s-of-sin-pos"]
+lemma tendsto_S_of_sin_pos (φ : ℝ) (h : 0 < Real.sin φ) :
+    Tendsto (fun N => S N φ) atTop (𝓝 (Real.pi / 4)) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.tendsto_S_of_sin_neg  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-tendsto-s-of-sin-neg"]
+lemma tendsto_S_of_sin_neg (φ : ℝ) (h : Real.sin φ < 0) :
+    Tendsto (fun N => S N φ) atTop (𝓝 (-(Real.pi / 4))) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.cos_odd_eq  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-cos-odd-eq"]
+lemma cos_odd_eq (k : ℕ) (θ : ℝ) :
+    Real.cos ((2 * (k : ℝ) + 1) * θ)
+      = (-1 : ℝ) ^ k * Real.sin ((2 * (k : ℝ) + 1) * (Real.pi / 2 - θ)) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.sWP_eq  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+@[blueprint "thm:rh-squarewave-swp-eq"]
+lemma sWP_eq (N : ℕ) (θ : ℝ) :
+    squareWavePartialSum N θ = (4 / Real.pi) * S N (Real.pi / 2 - θ) 
+ RH.SquareWave
+
+##### 36 RH.SquareWave.squareWaveConverges  [ns RH.SquareWave]
+section
+open Complex Filter Topology
+/-- **`scaffold_squareWaveConverges`, proved.** -/
+@[blueprint "thm:rh-squarewave-squarewaveconverges"]
+theorem squareWaveConverges :
+    ∀ θ : ℝ, Real.cos θ ≠ 0 →
+      Filter.Tendsto (fun N => squareWavePartialSum N θ) Filter.atTop
+        (nhds (if 0 < Real.cos θ then (1 : ℝ) else -1)) 
+ RH.SquareWave

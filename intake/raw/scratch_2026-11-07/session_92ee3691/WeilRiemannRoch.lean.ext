@@ -1,0 +1,16 @@
+FILE intake/raw/plans_2026-11-01/paths/WeilRiemannRoch.lean 71
+L10 [class] `H`. 
+L26 [structure] RH.Paths.RiemannRoch.WeilRR 
+L31 [theorem] RH.Paths.RiemannRoch.isWindow_neg  || COPY_IN_OTHER_INTAKE RH.RiemannRochAttack.isWindow_neg [intake/raw/plans_2026-11-01/riemannroch/RiemannRoch.lean]
+   theorem isWindow_neg {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : IsWindow x (fun w => -g w) where smooth 
+   DOC:
+L36 [theorem] RH.Paths.RiemannRoch.poleMoment_neg  || COPY_IN_OTHER_INTAKE RH.RiemannRochAttack.poleMoment_neg [intake/raw/plans_2026-11-01/riemannroch/RiemannRoch.lean]
+   theorem poleMoment_neg (g : ℝ → ℝ) : poleMoment (fun w => -g w) = -poleMoment g 
+   DOC:
+L42 [theorem] RH.Paths.RiemannRoch.physical_of_weilRR  || COPY_IN_OTHER_INTAKE RH.RiemannRochAttack.physical_of_weilRR [intake/raw/plans_2026-11-01/riemannroch/RiemannRoch.lean]
+   theorem physical_of_weilRR {x : ℝ} (R : WeilRR x) : ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g 
+   DOC:/-- **Hodge index for the Weil form, from Riemann–Roch effectivity:** the same proof as for surfaces. -/
+L53 [theorem] RH.Paths.RiemannRoch.rh_of_weilRR  || COPY_IN_OTHER_INTAKE RH.RiemannRochAttack.rh_of_weilRR [intake/raw/plans_2026-11-01/riemannroch/RiemannRoch.lean]
+   theorem rh_of_weilRR (R : ∀ x : ℝ, 1 < x → WeilRR x) : _root_.RiemannHypothesis 
+   DOC:/-- **RH from a Riemann–Roch effectivity for windows at every support.** -/
+L60 [def] RH.Paths.RiemannRoch.weilRR_of_rh 

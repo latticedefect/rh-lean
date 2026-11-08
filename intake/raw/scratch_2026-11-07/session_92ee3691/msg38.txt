@@ -1,0 +1,18 @@
+node: unit 38 — Jensen / Turan, de Bruijn-Newman, Li doors, 350 nodes, docstrings reviewed (Tom: "fix in and bring it in", "get it in")
+
+The Jensen-polynomial route (door rh_of_jensen_hyperbolic; rung d = 2 proved via phi_logConcave and the Turan
+inequality, 122 interval lemmas in Jensen.LC), the de Bruijn-Newman strip and Lambda-bound chain (FillDeBruijn,
+FillM13), Li's criterion doors (DoorDeBruijn.Li, LiXi), and the small links JHCollapse, GaussBoundary, PacketFlip.
+All 350 nodes: [propext, Classical.choice, Quot.sound]. FinalCheck unchanged: sorryAx from widen_core only.
+
+Pipeline fixes found by this unit (each commented "unit 38"):
+- a bundled definition whose proof uses an earlier unit's vendored module imports it (zerosBall, Hadamard)
+- private helpers a bundled definition needs move into the bundle unprivated (Qn, zStripP)
+- the closure follows auxiliary constants (f._proof_1) into their own dependencies
+- node file ids unique up to case (LC.G_nonneg / LC.g_nonneg_2: macOS folds case)
+- `end A.B.C` closes one `namespace A.B.C` entry, not three scopes
+- record reads `@[blueprint "...", simp] theorem` signatures
+- file_unit.py `rebundle` step: recompute the closure without recompiling
+CLAUDE.md: the methodical per-unit order (Tom: "THIS IS NOT CODING.. be very methodical").
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

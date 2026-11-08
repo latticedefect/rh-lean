@@ -1,0 +1,114 @@
+FILE intake/raw/plans_2026-10-31/doubling/Doubling.lean 293
+L24 [def] Doubling.E8 
+L25 [def] Doubling.E16 
+L28 [theorem] Doubling.finrank_weight_eight  || IN_DAG RH.CascadeBridge.D16Rung.finrank_weight_eight [Vendor.Nov02.CascadeBridge]
+   theorem finrank_weight_eight : Module.finrank ℂ (ModularForm 𝒮ℒ 8) = 1 
+   DOC:/-- Item 1a. -/
+L35 [theorem] Doubling.finrank_weight_sixteen  || NEW 
+   theorem finrank_weight_sixteen : Module.finrank ℂ (ModularForm 𝒮ℒ 16) = 2 
+   DOC:/-- Item 1b. -/
+L44 [theorem] Doubling.eq_of_finrank_one  || IN_DAG RH.CascadeBridge.D16Rung.eq_of_finrank_one [Vendor.Nov02.CascadeBridge]
+   theorem eq_of_finrank_one {k : ℤ} (hk : Module.finrank ℂ (ModularForm 𝒮ℒ k) = 1) (f g : ModularForm 𝒮ℒ k) (hf0 : (qExpansion 1 f).coeff 0 ≠ 0) (h0 : (qExpansion 1 f).coeff 0 = (qExpansion 1 g).coeff 0) : f = g 
+   DOC:/-- In a one-dimensional space, two forms with the same nonzero constant term coincide. -/
+L60 [theorem] Doubling.E4_mul_E4  || NEW 
+   theorem E4_mul_E4 : ModularForm.mcast (by norm_num) (E₄.mul E₄) = E8 
+   DOC:/-- Item 2. `E₄ * E₄ = E₈` as level-one modular forms of weight 8. -/
+L68 [def] Doubling.F16 
+L70 [lemma] Doubling.coe_F16  || NEW 
+   lemma coe_F16 : (F16 : ℍ → ℂ) = (E₄ : ℍ → ℂ) ^ 4 
+   DOC:
+L73 [lemma] Doubling.qExpansion_F16  || NEW 
+   lemma qExpansion_F16 : qExpansion 1 F16 = (qExpansion 1 E₄) ^ 4 
+   DOC:
+L78 [lemma] Doubling.bp5  || NEW 
+   lemma bp5 : bernoulli' 5 = 0 
+   DOC:/-- Bernoulli numbers up to 16 from the recursion `sum_bernoulli'` (the kernel `decide` on `bernoulli 16` is exponential). -/
+L80 [lemma] Doubling.bp6  || NEW 
+   lemma bp6 : bernoulli' 6 = 1/42 
+   DOC:
+L85 [lemma] Doubling.bp7  || NEW 
+   lemma bp7 : bernoulli' 7 = 0 
+   DOC:
+L87 [lemma] Doubling.bp8  || NEW 
+   lemma bp8 : bernoulli' 8 = -1/30 
+   DOC:
+L92 [lemma] Doubling.bp9  || NEW 
+   lemma bp9 : bernoulli' 9 = 0 
+   DOC:
+L94 [lemma] Doubling.bp10  || NEW 
+   lemma bp10 : bernoulli' 10 = 5/66 
+   DOC:
+L99 [lemma] Doubling.bp11  || NEW 
+   lemma bp11 : bernoulli' 11 = 0 
+   DOC:
+L101 [lemma] Doubling.bp12  || NEW 
+   lemma bp12 : bernoulli' 12 = -691/2730 
+   DOC:
+L106 [lemma] Doubling.bp13  || NEW 
+   lemma bp13 : bernoulli' 13 = 0 
+   DOC:
+L108 [lemma] Doubling.bp14  || NEW 
+   lemma bp14 : bernoulli' 14 = 7/6 
+   DOC:
+L113 [lemma] Doubling.bp15  || NEW 
+   lemma bp15 : bernoulli' 15 = 0 
+   DOC:
+L115 [lemma] Doubling.bp16  || NEW 
+   lemma bp16 : bernoulli' 16 = -3617/510 
+   DOC:
+L120 [lemma] Doubling.bernoulli_16  || NEW 
+   lemma bernoulli_16 : bernoulli 16 = -3617 / 510 
+   DOC:
+L126 [lemma] Doubling.E16_coeff_zero  || NEW 
+   lemma E16_coeff_zero : (qExpansion 1 E16).coeff 0 = 1 
+   DOC:
+L129 [lemma] Doubling.E16_coeff_one  || NEW 
+   lemma E16_coeff_one : (qExpansion 1 E16).coeff 1 = 16320 / 3617 
+   DOC:
+L133 [lemma] Doubling.E4_cc  || NEW 
+   lemma E4_cc : PowerSeries.constantCoeff (qExpansion 1 E₄) = 1 
+   DOC:
+L137 [lemma] Doubling.F16_coeff_zero  || NEW 
+   lemma F16_coeff_zero : (qExpansion 1 F16).coeff 0 = 1 
+   DOC:
+L141 [lemma] Doubling.F16_coeff_one  || NEW 
+   lemma F16_coeff_one : (qExpansion 1 F16).coeff 1 = 960 
+   DOC:
+L146 [lemma] Doubling.Delta_coeff_zero  || NEW 
+   lemma Delta_coeff_zero : (qExpansion 1 ModularForm.discriminant).coeff 0 = 0 
+   DOC:
+L153 [theorem] Doubling.E4_pow_four_decomp  || NEW 
+   theorem E4_pow_four_decomp (z : ℍ) : E₄ z ^ 4 = E16 z + (3456000 / 3617 : ℂ) * (ModularForm.discriminant z * E₄ z) 
+   DOC:/-- Item 3 (pointwise form). With `c = 3456000 / 3617 ≠ 0`: `E₄⁴ = E₁₆ + c · Δ · E₄`. Here `E₄⁴ − E₁₆` has zero constant term (a cusp form), and the cusp component is `c · Δ E₄`. -/
+L201 [lemma] Doubling.bernoulli_4  || NEW 
+   lemma bernoulli_4 : bernoulli 4 = -1 / 30 
+   DOC:/-! ### Item 4: the divisor-sum convolution identity -/
+L204 [lemma] Doubling.bernoulli_8  || NEW 
+   lemma bernoulli_8 : bernoulli 8 = -1 / 30 
+   DOC:
+L208 [def] Doubling.B3 
+L210 [def] Doubling.B7 
+L212 [lemma] Doubling.coeff_B3  || NEW 
+   lemma coeff_B3 (n : ℕ) : PowerSeries.coeff n B3 = (ArithmeticFunction.sigma 3 n : ℂ) 
+   DOC:
+L215 [lemma] Doubling.coeff_B7  || NEW 
+   lemma coeff_B7 (n : ℕ) : PowerSeries.coeff n B7 = (ArithmeticFunction.sigma 7 n : ℂ) 
+   DOC:
+L218 [lemma] Doubling.qExpansion_E4_eq  || NEW 
+   lemma qExpansion_E4_eq : qExpansion 1 E₄ = 1 + PowerSeries.C 240 * B3 
+   DOC:
+L226 [lemma] Doubling.qExpansion_E8_eq  || NEW 
+   lemma qExpansion_E8_eq : qExpansion 1 E8 = 1 + PowerSeries.C 480 * B7 
+   DOC:
+L234 [lemma] Doubling.coeff_B3_mul  || NEW 
+   lemma coeff_B3_mul (n : ℕ) (hn : 1 ≤ n) : PowerSeries.coeff n (B3 * B3) = ∑ m ∈ Finset.Ioo 0 n, (ArithmeticFunction.sigma 3 m : ℂ) * ArithmeticFunction.sigma 3 (n - m) 
+   DOC:
+L248 [theorem] Doubling.sigma7_convolution  || NEW 
+   theorem sigma7_convolution (n : ℕ) (hn : 1 ≤ n) : ArithmeticFunction.sigma 7 n = ArithmeticFunction.sigma 3 n + 120 * ∑ m ∈ Finset.Ioo 0 n, ArithmeticFunction.sigma 3 m * ArithmeticFunction.sigma 3 (n - m) 
+   DOC:/-- Item 4. For `n ≥ 1`: `σ₇(n) = σ₃(n) + 120 ∑_{m=1}^{n-1} σ₃(m) σ₃(n-m)`. -/
+L280 [theorem] Doubling.E4_sq_eq_E8  || NEW 
+   theorem E4_sq_eq_E8 (z : ℍ) : E₄ z ^ 2 = E8 z 
+   DOC:/-- Item 2, pointwise: `E₄² = E₈` (pure Eisenstein, no cusp component). -/
+L287 [theorem] Doubling.E4_pow_four_cusp_component  || NEW 
+   theorem E4_pow_four_cusp_component : ∃ c : ℂ, c ≠ 0 ∧ ∀ z : ℍ, E₄ z ^ 4 = E16 z + c * (ModularForm.discriminant z * E₄ z) 
+   DOC:/-- Item 3, existential form: `E₄⁴ = E₁₆ + c·Δ·E₄` with `c ≠ 0`; in particular `E₄⁴ ≠ E₁₆` and the cusp component is nonzero. The value is `c = 3456000/3617 = 960 - 16320/3617`. -/

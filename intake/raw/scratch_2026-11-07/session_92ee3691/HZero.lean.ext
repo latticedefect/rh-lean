@@ -1,0 +1,180 @@
+FILE intake/raw/plans_2026-11-01/doors/hzero/HZero.lean 1291
+L55 [def] RH.Door3.xiLine 
+L58 [def] RH.Door3.Phi 
+L63 [def] RH.Door3.H 
+L70 [theorem] RH.Door3.poly_le_exp_two_mul  || IN_DAG RH.Thesis.Polya.poly_le_exp_two_mul [Vendor.Nov01.Polya]; poly_le_exp_two_mul [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door
+   theorem poly_le_exp_two_mul (t L : ℝ) : ∀ᶠ u : ℝ in Filter.atTop, t * u ^ 2 + L * u ≤ Real.pi * Real.exp (2 * u) 
+   DOC:/-! ### Door3's analytic estimates (copied verbatim from `Door3.lean` §B; they make `H t` entire) -/
+L96 [theorem] RH.Door3.integrableOn_gauss_dexp  || IN_DAG RH.Thesis.Polya.integrableOn_gauss_dexp [Vendor.Nov01.Polya]; integrableOn_gauss_dexp [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean];
+   theorem integrableOn_gauss_dexp (A L : ℝ) : IntegrableOn (fun u : ℝ => Real.exp (A * u ^ 2 + L * u - Real.pi * Real.exp (2 * u))) (Set.Ioi 0) 
+   DOC:/-- `exp (A u² + L u - π e^{2u})` is integrable on `(0, ∞)`. -/
+L106 [theorem] RH.Door3.Phi_bound  || IN_DAG RH.Thesis.Polya.Phi_bound [Vendor.Nov01.Polya]; Phi_bound [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Phi_bound [intake/
+   theorem Phi_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u)) 
+   DOC:/-- the bound on `Φ` for `u ≥ 0`. -/
+L160 [theorem] RH.Door3.norm_cos_le_exp  || IN_DAG RH.Thesis.Polya.norm_cos_le_exp [Vendor.Nov01.Polya]; norm_cos_le_exp [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.norm_c
+   theorem norm_cos_le_exp (w : ℂ) : ‖Complex.cos w‖ ≤ Real.exp ‖w‖ 
+   DOC:
+L178 [theorem] RH.Door3.norm_sin_le_exp  || IN_DAG RH.Thesis.Polya.norm_sin_le_exp [Vendor.Nov01.Polya]; norm_sin_le_exp [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.norm_s
+   theorem norm_sin_le_exp (w : ℂ) : ‖Complex.sin w‖ ≤ Real.exp ‖w‖ 
+   DOC:
+L198 [def] RH.Door3.Fi 
+L201 [theorem] RH.Door3.Phi_measurable  || IN_DAG RH.Thesis.Polya.Phi_measurable [Vendor.Nov01.Polya]; Phi_measurable [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Phi_meas
+   theorem Phi_measurable : Measurable Phi 
+   DOC:
+L205 [theorem] RH.Door3.Fi_meas  || IN_DAG RH.Thesis.Polya.Fi_meas [Vendor.Nov01.Polya]; Fi_meas [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Fi_meas [intake/raw/pl
+   theorem Fi_meas (p : ℝ × ℂ) : AEStronglyMeasurable (Fi p) (volume.restrict (Set.Ioi (0:ℝ))) 
+   DOC:
+L211 [theorem] RH.Door3.Fi_bound  || IN_DAG RH.Thesis.Polya.Fi_bound [Vendor.Nov01.Polya]; Fi_bound [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Fi_bound [intake/raw
+   theorem Fi_bound {C : ℝ} (hC : ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u))) {T R : ℝ} {p : ℝ × ℂ} (hT : p.1 ≤ T) (hR : ‖p.2‖ ≤ R) {u : ℝ} (hu : 0 < u) : ‖Fi p u‖ ≤ C * Real.exp (T * u ^ 2 + (9 / 2 + R) * u - Real.pi * Real.exp (2 * u)) 
+   DOC:/-- the majorant. -/
+L233 [def] RH.Door3.Fi' 
+L236 [theorem] RH.Door3.Fi'_bound  || IN_DAG RH.Thesis.Polya.Fi'_bound [Vendor.Nov01.Polya]; Fi'_bound [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.Fi'_bound [intake/
+   theorem Fi'_bound {C : ℝ} (hC : ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u))) {t R : ℝ} {z : ℂ} (hR : ‖z‖ ≤ R) {u : ℝ} (hu : 0 < u) : ‖Fi' t z u‖ ≤ C * Real.exp (t * u ^ 2 + (9 / 2 + (R + 1)) * u - Real.pi * Real.exp (2 * u)) 
+   DOC:
+L258 [theorem] RH.Door3.H_differentiable'  || IN_DAG RH.Thesis.Polya.H_differentiable' [Vendor.Nov01.Polya]; H_differentiable' [intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean]; RH.Door3.H_
+   theorem H_differentiable' (t : ℝ) : Differentiable ℂ (fun z : ℂ => ∫ u in Set.Ioi (0:ℝ), Fi (t, z) u) 
+   DOC:
+L295 [theorem] RH.Door3.H_differentiable  || IN_DAG RH.Thesis.Polya.H_differentiable [Theorems.Thm_RH_Thesis_Polya_H_differentiable]; RH.Thesis.Polya.H_differentiable_vendored [Vendor.Nov01.Polya
+   theorem H_differentiable (t : ℝ) : Differentiable ℂ (H t) 
+   DOC:/-- **B1 (analytic, standard; PROVED).** `H t` is entire for every real `t`. -/
+L308 [theorem] RH.Door3.HZero.summable_poly4_2_mul_exp_neg_sq  || -
+   private theorem summable_poly4_2_mul_exp_neg_sq {A B δ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hδ : 0 < δ) : Summable (fun n : ℕ => (A * (n : ℝ) ^ 4 + B * (n : ℝ) ^ 2) * Real.exp (-Real.pi * (n : ℝ) ^ 2 * δ)) 
+   DOC:/-- A general summability fact: `(A n⁴ + B n²)·exp(-πδn²)` is summable for `A, B ≥ 0`, `δ > 0` — via `n² ≥ n` and `Real.summable_pow_mul_exp_neg_nat_mul`. -/
+L341 [def] RH.Door3.HZero.psi 
+L345 [theorem] RH.Door3.HZero.jacobiTheta_I_mul_eq  || IN_DAG RH.Thesis.Polya.HZero.jacobiTheta_I_mul_eq [Vendor.Nov01.Polya]
+   theorem jacobiTheta_I_mul_eq (t : ℝ) (ht : 0 < t) : jacobiTheta (Complex.I * (t : ℂ)) = 1 + 2 * (psi t : ℂ) 
+   DOC:/-- **`jacobiTheta (I·t) = 1 + 2ψ(t)`** for `t > 0` — `jacobiTheta_eq_tsum_nat` specialized to the imaginary axis. -/
+L369 [theorem] RH.Door3.HZero.psi_S_transform  || IN_DAG RH.Thesis.Polya.HZero.psi_S_transform [Vendor.Nov01.Polya]
+   theorem psi_S_transform (t : ℝ) (ht : 0 < t) : psi (1 / t) = Real.sqrt t * psi t + (Real.sqrt t - 1) / 2 
+   DOC:/-- **The un-differentiated transformation law**: `ψ(1/t) = √t·ψ(t) + (√t-1)/2` for `t > 0` — `jacobiTheta_S_smul` at `τ = I·t` (`UpperHalfPlane.modular_S_smul` gives `↑(S•τ) = -1/τ = I/t`), combined with `jacobiTheta_I_mul_eq` at both `t` and `1/t`. -/
+L405 [def] RH.Door3.HZero.psiD1 
+L409 [def] RH.Door3.HZero.psiD2 
+L412 [theorem] RH.Door3.HZero.hasDerivAt_psi_term  || -
+   private theorem hasDerivAt_psi_term (n : ℕ) (t : ℝ) : HasDerivAt (fun s : ℝ => Real.exp (-Real.pi * ((n : ℝ) + 1) ^ 2 * s)) (-Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (-Real.pi * ((n : ℝ) + 1) ^ 2 * t)) t 
+   DOC:
+L418 [theorem] RH.Door3.HZero.hasDerivAt_psiD1_term  || -
+   private theorem hasDerivAt_psiD1_term (n : ℕ) (t : ℝ) : HasDerivAt (fun s : ℝ => (-Real.pi * ((n : ℝ) + 1) ^ 2) * Real.exp (-Real.pi * ((n : ℝ) + 1) ^ 2 * s)) ((Real.pi * ((n : ℝ) + 1) ^ 2) ^ 2 * Real.exp (-Real.pi * ((n : ℝ) + 1) ^ 2 * t)) t 
+   DOC:
+L429 [theorem] RH.Door3.HZero.summable_pow_mul_exp_neg_sq  || -
+   private theorem summable_pow_mul_exp_neg_sq (k : ℕ) {c : ℝ} (hc : 0 < c) : Summable (fun n : ℕ => (n : ℝ) ^ k * Real.exp (-Real.pi * (n : ℝ) ^ 2 * c)) 
+   DOC:/-- A single-power analogue of `polyaMajorant`/`summable_poly4_2_mul_exp_neg_sq`: `n^k·exp(-πcn²)` is summable for `c > 0`. -/
+L442 [theorem] RH.Door3.HZero.summable_psi_deriv_family  || -
+   private theorem summable_psi_deriv_family (k : ℕ) {c : ℝ} (hc : 0 < c) : Summable (fun n : ℕ => ((n : ℝ) + 1) ^ k * Real.exp (-Real.pi * ((n : ℝ) + 1) ^ 2 * c)) 
+   DOC:/-- The `(n+1)`-shifted family, summable for `c > 0` (`summable_nat_add_iff` shifts the index). -/
+L454 [theorem] RH.Door3.HZero.hasDerivAt_psi  || IN_DAG RH.Thesis.Polya.HZero.hasDerivAt_psi [Vendor.Nov01.Polya]
+   theorem hasDerivAt_psi (t : ℝ) (ht : 0 < t) : HasDerivAt psi (psiD1 t) t 
+   DOC:/-- **`ψ` has derivative `psiD1 t`** at every `t > 0` — term-by-term differentiation via `hasDerivAt_tsum_of_isPreconnected` on `Set.Ioo (t/2) (2t)`. -/
+L485 [theorem] RH.Door3.HZero.hasDerivAt_psiD1  || IN_DAG RH.Thesis.Polya.HZero.hasDerivAt_psiD1 [Vendor.Nov01.Polya]
+   theorem hasDerivAt_psiD1 (t : ℝ) (ht : 0 < t) : HasDerivAt psiD1 (psiD2 t) t 
+   DOC:/-- **`ψ`'s derivative `psiD1` has derivative `psiD2 t`** at every `t > 0` — the same term-by-term technique, one order up. -/
+L513 [theorem] RH.Door3.HZero.summable_phi_term  || -
+   private theorem summable_phi_term (u : ℝ) : Summable (fun n : ℕ => (2 * Real.pi ^ 2 * (n : ℝ) ^ 4 * Real.exp (9 * u / 2) - 3 * Real.pi * (n : ℝ) ^ 2 * Real.exp (5 * u / 2)) * Real.exp (-(Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u)))) 
+   DOC:/-- Φ's series is summable at every `u : ℝ` (no `u ≥ 0` restriction needed — `exp(2u) > 0` always). -/
+L546 [theorem] RH.Door3.HZero.phi_eq_psiD  || IN_DAG RH.Thesis.Polya.HZero.phi_eq_psiD [Vendor.Nov01.Polya]
+   theorem phi_eq_psiD (u : ℝ) : Phi u = 3 * Real.exp (2 * u) ^ (5 / 4 : ℝ) * psiD1 (Real.exp (2 * u)) + 2 * Real.exp (2 * u) ^ (9 / 4 : ℝ) * psiD2 (Real.exp (2 * u)) 
+   DOC:/-- **The algebraic bridge**: `Φ(u) = 3·t^{5/4}·ψ'(t) + 2·t^{9/4}·ψ''(t)` where `t = e^{2u}` — a reindexing (`Summable.tsum_eq_zero_add`, Φ's `n=0` term is `0`) plus a termwise match against `psiD1`/`psiD2`'s own series (`Real.exp_mul` for `t^{5/4} = e^{5u/2}`
+L584 [def] RH.Door3.HZero.psiInv1 
+L587 [def] RH.Door3.HZero.psiRHS1 
+L590 [theorem] RH.Door3.HZero.hasDerivAt_psi_inv  || IN_DAG RH.Thesis.Polya.HZero.hasDerivAt_psi_inv [Vendor.Nov01.Polya]
+   theorem hasDerivAt_psi_inv (t : ℝ) (ht : 0 < t) : HasDerivAt (fun s : ℝ => psi (1 / s)) (psiInv1 t) t 
+   DOC:
+L606 [theorem] RH.Door3.HZero.hasDerivAt_psiRHS  || IN_DAG RH.Thesis.Polya.HZero.hasDerivAt_psiRHS [Vendor.Nov01.Polya]
+   theorem hasDerivAt_psiRHS (t : ℝ) (ht : 0 < t) : HasDerivAt (fun s : ℝ => Real.sqrt s * psi s + (Real.sqrt s - 1) / 2) (psiRHS1 t) t 
+   DOC:
+L617 [theorem] RH.Door3.HZero.psiInv1_eq  || IN_DAG RH.Thesis.Polya.HZero.psiInv1_eq [Vendor.Nov01.Polya]
+   theorem psiInv1_eq (t : ℝ) (ht : 0 < t) : psiInv1 t = psiRHS1 t 
+   DOC:/-- **EQ1**: `ψ(1/t)`'s two derivative computations agree — the differentiated transformation law, first order. -/
+L627 [theorem] RH.Door3.HZero.hasDerivAt_one_div  || -
+   private theorem hasDerivAt_one_div (t : ℝ) (ht : t ≠ 0) : HasDerivAt (fun s : ℝ => 1 / s) (-1 / t ^ 2) t 
+   DOC:/-! ### Differentiating a second time -/
+L638 [theorem] RH.Door3.HZero.hasDerivAt_psiInv1  || IN_DAG RH.Thesis.Polya.HZero.hasDerivAt_psiInv1 [Vendor.Nov01.Polya]
+   theorem hasDerivAt_psiInv1 (t : ℝ) (ht : 0 < t) : HasDerivAt psiInv1 (psiD2 (1 / t) * (-1 / t ^ 2) * (-(t ^ 2)⁻¹) + psiD1 (1 / t) * (2 * t / (t ^ 2) ^ 2)) t 
+   DOC:/-- The chain-rule value of `d/dt[psiInv1 t]` (`d²/dt²[ψ(1/t)]`). -/
+L662 [theorem] RH.Door3.HZero.hasDerivAt_psiRHS1  || IN_DAG RH.Thesis.Polya.HZero.hasDerivAt_psiRHS1 [Vendor.Nov01.Polya]
+   theorem hasDerivAt_psiRHS1 (t : ℝ) (ht : 0 < t) : HasDerivAt psiRHS1 ((-(1 / (4 * t * Real.sqrt t)) * psi t + (1 / (2 * Real.sqrt t)) * psiD1 t) + ((1 / (2 * Real.sqrt t)) * psiD1 t + Real.sqrt t * psiD2 t) + (-(1 / (4 * t * Real.sqrt t))) / 2) t 
+   DOC:/-- The product/chain-rule value of `d/dt[psiRHS1 t]` (`d/dt[(1/(2√t))ψ(t) + √t·ψ'(t) + (1/(2√t))/2]`). -/
+L697 [theorem] RH.Door3.HZero.psiInv1_deriv_eq  || IN_DAG RH.Thesis.Polya.HZero.psiInv1_deriv_eq [Vendor.Nov01.Polya]
+   theorem psiInv1_deriv_eq (t : ℝ) (ht : 0 < t) : psiD2 (1 / t) * (-1 / t ^ 2) * (-(t ^ 2)⁻¹) + psiD1 (1 / t) * (2 * t / (t ^ 2) ^ 2) = (-(1 / (4 * t * Real.sqrt t)) * psi t + (1 / (2 * Real.sqrt t)) * psiD1 t) + ((1 / (2 * Real.sqrt t)) * psiD1 t + Real.sqrt t * psiD2 t) + (-(1 / (4 * t * Real.sqrt t))) / 2 
+   DOC:/-- **EQ2**: `d²/dt²[ψ(1/t)]`'s two computations agree — the differentiated transformation law, second order. -/
+L712 [theorem] RH.Door3.HZero.rpow_pow4  || -
+   private theorem rpow_pow4 (w : ℝ) (hw : 0 < w) (q : ℝ) : ((w : ℝ) ^ (4 : ℕ)) ^ q = w ^ (4 * q) 
+   DOC:/-- `w^4 = w^(4·q)`-shaped rpow bridge, `w > 0`: converts an rpow at a positive-integer-power base back to an integer power of `w`. -/
+L720 [theorem] RH.Door3.HZero.polya_even  || IN_DAG P2MW.S_RH_Thesis_Polya_HZero_polya_even.solution [Solutions.S_RH_Thesis_Polya_HZero_polya_even]; RH.Thesis.Polya.HZero.polya_even [Theorems.Thm
+   theorem polya_even (u : ℝ) : Phi (-u) = Phi u 
+   DOC:/-- **Item 2**: Φ is even, `Φ(-u) = Φ(u)` — the Jacobi theta transformation, differentiated twice (`psiInv1_eq`, `psiInv1_deriv_eq`) and combined with the algebraic bridge (`phi_eq_psiD`). -/
+L769 [def] RH.Door3.HZero.mellinWindow 
+L772 [theorem] RH.Door3.HZero.polyaT_exp2_image  || -
+   private theorem polyaT_exp2_image : (fun w : ℝ => Real.exp (2 * w)) '' Set.univ = Set.Ioi (0 : ℝ) 
+   DOC:
+L782 [theorem] RH.Door3.HZero.polyaT_exp2_injOn  || -
+   private theorem polyaT_exp2_injOn : Set.InjOn (fun w : ℝ => Real.exp (2 * w)) Set.univ 
+   DOC:
+L788 [theorem] RH.Door3.HZero.polyaT_hderiv  || -
+   private theorem polyaT_hderiv : ∀ w ∈ (Set.univ : Set ℝ), HasDerivWithinAt (fun w : ℝ => Real.exp (2 * w)) (Real.exp (2 * w) * 2) Set.univ w 
+   DOC:
+L801 [theorem] RH.Door3.HZero.polyaT_cpow_real_pos  || -
+   private theorem polyaT_cpow_real_pos (x : ℝ) (hx : 0 < x) (z : ℂ) : (x : ℂ) ^ z = Complex.exp (z * (Real.log x : ℂ)) 
+   DOC:/-- A general cpow-of-positive-real-base identity: `(x:ℂ)^z = exp(z·log x)` for `x > 0`, `z : ℂ` — the complex-exponent generalization of `Real.rpow_def_of_pos`. -/
+L808 [def] RH.Door3.HZero.PhiLog 
+L812 [theorem] RH.Door3.HZero.mellinWindow_eq_mellin  || IN_DAG RH.Thesis.Polya.HZero.mellinWindow_eq_mellin [Vendor.Nov01.Polya]
+   theorem mellinWindow_eq_mellin (ρ : ℂ) : mellinWindow Phi ρ = (1 / 2 : ℂ) * mellin PhiLog ((ρ - 1 / 2) / 2) 
+   DOC:/-- **The substitution identity**, unconditional (for EVERY `ρ : ℂ`): `mellinWindow Φ ρ = (1/2)·mellin PhiLog ((ρ-1/2)/2)`. -/
+L871 [theorem] RH.Door3.HZero.polyaT_summable_pow  || -
+   private theorem polyaT_summable_pow (k : ℕ) {t : ℝ} (ht : 0 < t) : Summable (fun n : ℕ => (n : ℝ) ^ k * Real.exp (-Real.pi * (n : ℝ) ^ 2 * t)) 
+   DOC:/-! ## §4. The Dirichlet-series value of `mellin PhiLog s`, `Re ρ > 1` Standing on `Mathlib.NumberTheory.LSeries.MellinEqDirichlet.hasSum_mellin_pi_mul` — Mathlib's own "Mellin transform of a power series in `exp(-πqt)` is a Dirichlet series" engine — applied 
+L884 [def] RH.Door3.HZero.polyaA 
+L887 [def] RH.Door3.HZero.polyaB 
+L889 [theorem] RH.Door3.HZero.hasSum_polyaA  || -
+   private theorem hasSum_polyaA {t : ℝ} (ht : 0 < t) : HasSum (fun n : ℕ => (n : ℂ) ^ 4 * ((Real.exp (-Real.pi * (n : ℝ) ^ 2 * t) : ℝ) : ℂ)) ((polyaA t : ℝ) : ℂ) 
+   DOC:
+L900 [theorem] RH.Door3.HZero.hasSum_polyaB  || -
+   private theorem hasSum_polyaB {t : ℝ} (ht : 0 < t) : HasSum (fun n : ℕ => (n : ℂ) ^ 2 * ((Real.exp (-Real.pi * (n : ℝ) ^ 2 * t) : ℝ) : ℂ)) ((polyaB t : ℝ) : ℂ) 
+   DOC:
+L915 [theorem] RH.Door3.HZero.polyaT_zeta_term_eq  || -
+   private theorem polyaT_zeta_term_eq (n : ℕ) (hn : 0 < n) (k : ℕ) (ρ : ℂ) : (n : ℂ) ^ k / (((n : ℝ) ^ 2 : ℝ) : ℂ) ^ ((ρ + k) / 2) = 1 / (n : ℂ) ^ ρ 
+   DOC:/-- The termwise match between the Gamma-integral series and the Dirichlet series `n^{-ρ}`: `(n:ℂ)^k / ((n:ℝ)^2 : ℝ)^((ρ+k)/2) = 1/(n:ℂ)^ρ` (the `r_i^2` in the theta exponent is ALWAYS the square; only the front weight `k` varies between `A`, `B`, so only the 
+L933 [theorem] RH.Door3.HZero.mellin_polyaA_eq  || IN_DAG RH.Thesis.Polya.HZero.mellin_polyaA_eq [Vendor.Nov01.Polya]
+   theorem mellin_polyaA_eq (ρ : ℂ) (hρ : 1 < ρ.re) : mellin (fun t => (polyaA t : ℂ)) ((ρ + 4) / 2) = (Real.pi : ℂ) ^ (-((ρ + 4) / 2)) * Complex.Gamma ((ρ + 4) / 2) * riemannZeta ρ 
+   DOC:/-- **`A`'s Mellin transform**: `mellin (A:ℝ→ℂ) ((ρ+4)/2) = π^{-(ρ+4)/2}·Γ((ρ+4)/2)·ζ(ρ)`, for `1 < ρ.re`. -/
+L978 [theorem] RH.Door3.HZero.mellin_polyaB_eq  || IN_DAG RH.Thesis.Polya.HZero.mellin_polyaB_eq [Vendor.Nov01.Polya]
+   theorem mellin_polyaB_eq (ρ : ℂ) (hρ : 1 < ρ.re) : mellin (fun t => (polyaB t : ℂ)) ((ρ + 2) / 2) = (Real.pi : ℂ) ^ (-((ρ + 2) / 2)) * Complex.Gamma ((ρ + 2) / 2) * riemannZeta ρ 
+   DOC:/-- **`B`'s Mellin transform**: `mellin (B:ℝ→ℂ) ((ρ+2)/2) = π^{-(ρ+2)/2}·Γ((ρ+2)/2)·ζ(ρ)`, for `1 < ρ.re`. -/
+L1028 [theorem] RH.Door3.HZero.phiLog_eq_combination  || IN_DAG RH.Thesis.Polya.HZero.phiLog_eq_combination [Vendor.Nov01.Polya]
+   theorem phiLog_eq_combination {t : ℝ} (ht : 0 < t) : PhiLog t = 2 * (Real.pi:ℂ)^2 * (t:ℂ) ^ (9/4:ℂ) * (polyaA t : ℂ) - 3 * (Real.pi:ℂ) * (t:ℂ) ^ (5/4:ℂ) * (polyaB t : ℂ) 
+   DOC:/-- **`PhiLog`'s decomposition**, for `t > 0`: `PhiLog t = 2π²t^{9/4}A(t) - 3πt^{5/4}B(t)` — Φ's own series (§1) rewritten at `w = log t / 2` and regrouped by weight (`n⁴` vs `n²`). -/
+L1073 [theorem] RH.Door3.HZero.polyaT_mellinConvergent_of_ne_zero  || -
+   private theorem polyaT_mellinConvergent_of_ne_zero {f : ℝ → ℂ} {s : ℂ} (hval : mellin f s ≠ 0) : MellinConvergent f s 
+   DOC:/-- Integrability-from-nonzero-value: if a Mellin transform's VALUE is known and nonzero, the transform is convergent — `MeasureTheory.integral_undef`'s contrapositive, no separate majorant argument needed. -/
+L1078 [theorem] RH.Door3.HZero.polyaT_Gamma_ne_zero  || -
+   private theorem polyaT_Gamma_ne_zero {w : ℂ} (hw : 0 < w.re) : Complex.Gamma w ≠ 0 
+   DOC:
+L1083 [theorem] RH.Door3.HZero.polyaT_cpow_ne_zero  || -
+   private theorem polyaT_cpow_ne_zero {w : ℂ} : (Real.pi:ℂ) ^ w ≠ 0 
+   DOC:
+L1087 [theorem] RH.Door3.HZero.mellinConvergent_polyaA  || IN_DAG RH.Thesis.Polya.HZero.mellinConvergent_polyaA [Vendor.Nov01.Polya]
+   theorem mellinConvergent_polyaA (ρ : ℂ) (hρ : 1 < ρ.re) : MellinConvergent (fun t => (polyaA t : ℂ)) ((ρ + 4) / 2) 
+   DOC:/-- **`polyaA`'s Mellin transform is convergent** at `(ρ+4)/2`, `Re ρ > 1`. -/
+L1098 [theorem] RH.Door3.HZero.mellinConvergent_polyaB  || IN_DAG RH.Thesis.Polya.HZero.mellinConvergent_polyaB [Vendor.Nov01.Polya]
+   theorem mellinConvergent_polyaB (ρ : ℂ) (hρ : 1 < ρ.re) : MellinConvergent (fun t => (polyaB t : ℂ)) ((ρ + 2) / 2) 
+   DOC:/-- **`polyaB`'s Mellin transform is convergent** at `(ρ+2)/2`, `Re ρ > 1`. -/
+L1111 [theorem] RH.Door3.HZero.mellin_phiLog_eq_combination  || IN_DAG RH.Thesis.Polya.HZero.mellin_phiLog_eq_combination [Vendor.Nov01.Polya]
+   theorem mellin_phiLog_eq_combination (ρ : ℂ) (hρ : 1 < ρ.re) : mellin PhiLog ((ρ - 1/2) / 2) = 2 * (Real.pi:ℂ)^2 * mellin (fun t => (polyaA t : ℂ)) ((ρ + 4) / 2) - 3 * (Real.pi:ℂ) * mellin (fun t => (polyaB t : ℂ)) ((ρ + 2) / 2) 
+   DOC:/-- **`mellin PhiLog s` splits** into the `polyaA`/`polyaB` combination — the pointwise decomposition (`phiLog_eq_combination`) integrated, split via `MeasureTheory.integral_sub` (licensed by `mellinConvergent_polyaA`/`_polyaB` — the nonzero-value trick above)
+L1148 [theorem] RH.Door3.HZero.mellinWindow_phi_eq_half_xi_ge1  || IN_DAG RH.Thesis.Polya.HZero.mellinWindow_phi_eq_half_xi_ge1 [Vendor.Nov01.Polya]
+   theorem mellinWindow_phi_eq_half_xi_ge1 (ρ : ℂ) (hρ : 1 < ρ.re) : mellinWindow Phi ρ = (1/2 : ℂ) * xi ρ 
+   DOC:/-- **Steps 1–4, closed**: `mellinWindow Φ ρ = (1/2)·xi ρ`, unconditionally on `Re ρ > 1`. -/
+L1185 [theorem] RH.Door3.HZero.integrableOn_Phi_exp  || IN_DAG RH.Thesis.Polya.HZero.integrableOn_Phi_exp [Vendor.Nov01.Polya]
+   theorem integrableOn_Phi_exp (a : ℂ) : IntegrableOn (fun x : ℝ => (Phi x : ℂ) * Complex.exp (a * (x : ℂ))) (Set.Ioi 0) 
+   DOC:/-- `Φ(x) e^{a x}` is integrable on `(0, ∞)` for every complex `a` (the bound `Phi_bound` of `Door3`). -/
+L1209 [theorem] RH.Door3.HZero.integral_Phi_exp_split  || IN_DAG RH.Thesis.Polya.HZero.integral_Phi_exp_split [Vendor.Nov01.Polya]
+   theorem integral_Phi_exp_split (a : ℂ) : ∫ w : ℝ, (Phi w : ℂ) * Complex.exp (a * (w : ℂ)) = ∫ x in Set.Ioi (0 : ℝ), (Phi x : ℂ) * (Complex.exp (a * (x : ℂ)) + Complex.exp (-a * (x : ℂ))) 
+   DOC:/-- Folding the two half-lines together (evenness of `Φ`). -/
+L1238 [theorem] RH.Door3.HZero.H_zero_eq_half_integral  || IN_DAG RH.Thesis.Polya.HZero.H_zero_eq_half_integral [Vendor.Nov01.Polya]
+   theorem H_zero_eq_half_integral (z : ℂ) : H 0 z = (1 / 2 : ℂ) * ∫ w : ℝ, (Phi w : ℂ) * Complex.exp ((z * I) * (w : ℂ)) 
+   DOC:/-- `H 0 z = ½ ∫_ℝ Φ(w) e^{i z w} dw`. -/
+L1251 [theorem] RH.Door3.HZero.H_zero_of_im_lt  || IN_DAG RH.Thesis.Polya.HZero.H_zero_of_im_lt [Vendor.Nov01.Polya]
+   theorem H_zero_of_im_lt (z : ℂ) (hz : z.im < -(1 / 2)) : H 0 z = (1 / 4 : ℂ) * (xi (1 / 2 + z * I)) 
+   DOC:/-- **Pólya's identity on `Im z < -1/2`**, from `mellinWindow Φ ρ = ½ ξ(ρ)` for `Re ρ > 1`. -/
+L1273 [theorem] RH.Door3.H_zero  || IN_DAG RH.Thesis.Polya.H_zero [Theorems.Thm_RH_Thesis_Polya_H_zero]; P2MW.S_RH_Thesis_Polya_H_zero.solution [Solutions.S_RH_Thesis_Polya_H_zero]; RH.T
+   theorem H_zero (z : ℂ) : H 0 z = (1 / 4 : ℂ) * xiLine z 
+   DOC:/-- **B3 (Pólya 1926): `H 0 = Ξ / 4`.** Both sides are entire and agree on `Im z < -1/2`. -/

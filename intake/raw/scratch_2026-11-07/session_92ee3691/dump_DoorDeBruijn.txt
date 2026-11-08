@@ -1,0 +1,121 @@
+### RH.Plans.DoorDeBruijn.Li.normSq_wOf  (L19)
+DOC: 
+STMT: theorem normSq_wOf {ρ : ℂ} (hρ : ρ ≠ 0) :
+    ‖wOf ρ‖ ^ 2 = 1 - (2 * ρ.re - 1) / ‖ρ‖ ^ 2 
+
+### RH.Plans.DoorDeBruijn.Li.one_lt_norm_wOf_iff  (L28)
+DOC: 
+STMT: theorem one_lt_norm_wOf_iff {ρ : ℂ} (hρ : ρ ≠ 0) : 1 < ‖wOf ρ‖ ↔ ρ.re < 1 / 2 
+
+### RH.Plans.DoorDeBruijn.Li.norm_pow_sub_one_le  (L49)
+DOC: /-- `‖w^k - 1‖ ≤ k ‖w-1‖ W^k` for `‖w‖ ≤ W`, `1 ≤ W`. -/
+STMT: theorem norm_pow_sub_one_le (w : ℂ) {W : ℝ} (hW1 : 1 ≤ W) (hw : ‖w‖ ≤ W) (k : ℕ) :
+    ‖w ^ k - 1‖ ≤ k * ‖w - 1‖ * W ^ k 
+
+### RH.Plans.DoorDeBruijn.Li.re_one_sub_pow_le  (L71)
+DOC: /-- The key bound making the Li terms summable: `|Re (1 - w^n)| ≤ (n + n² W^n) / ‖ρ‖²`
+(uses `|Re ρ| ≤ 1`, so that `Re (n/ρ)` is `O(1/‖ρ‖²)`). -/
+STMT: theorem re_one_sub_pow_le {ρ : ℂ} (hρ : ρ ≠ 0) (hre : |ρ.re| ≤ 1) {W : ℝ} (hW1 : 1 ≤ W)
+    (hw : ‖wOf ρ‖ ≤ W) (n : ℕ) :
+    |(1 - wOf ρ ^ n).re| ≤ ((n : ℝ) + (n : ℝ) ^ 2 * W ^ n) / ‖ρ‖ ^ 2 
+
+### RH.Plans.DoorDeBruijn.Li.exists_pow_near_one  (L117)
+DOC: /-- **Simultaneous recurrence (Dirichlet / pigeonhole).**  For finitely many unit complex numbers there are
+arbitrarily large `n` with every `u i ^ n` within `ε` of `1`. -/
+STMT: theorem exists_pow_near_one {ι : Type*} (S : Finset ι) (u : ι → ℂ) (hu : ∀ i ∈ S, ‖u i‖ = 1)
+    {ε : ℝ} (hε : 0 < ε) (N : ℕ) :
+    ∃ n : ℕ, N < n ∧ ∀ i ∈ S, ‖u i ^ n - 1‖ < ε 
+
+### RH.Plans.DoorDeBruijn.Li.ZeroData.finite_ball  (L177)
+DOC: 
+STMT: theorem finite_ball (R : ℝ) : {i | ‖D.ρ i‖ ≤ R}.Finite 
+
+### RH.Plans.DoorDeBruijn.Li.ZeroData.finite_norm_w_ge  (L195)
+DOC: 
+STMT: theorem finite_norm_w_ge {s : ℝ} (hs : 1 < s) : {i | s ≤ ‖wOf (D.ρ i)‖}.Finite 
+
+### RH.Plans.DoorDeBruijn.Li.ZeroData.exists_dominant  (L216)
+DOC: /-- **The dominant set.**  If some zero has `Re ρ < 1/2` there is `r > 1`, a nonempty finite set `S` of zeros with
+`‖w‖ = r`, and `q < r` bounding `‖w‖` off `S`. -/
+STMT: theorem exists_dominant (h : ∃ i, (D.ρ i).re < 1 / 2) :
+    ∃ (r q : ℝ) (S : Finset ι), 1 < q ∧ q < r ∧ S.Nonempty ∧
+      (∀ i ∈ S, ‖wOf (D.ρ i)‖ = r) ∧ (∀ i ∉ S, ‖wOf (D.ρ i)‖ ≤ q) 
+
+### RH.Plans.DoorDeBruijn.Li.ZeroData.tail_estimate  (L264)
+DOC: /-- The Li terms are summable, and the part off the dominant set `S` is `O((n+1)² q^n)`. -/
+STMT: theorem tail_estimate (S : Finset ι) {q : ℝ} (hq : 1 ≤ q) (hS : ∀ i ∉ S, ‖wOf (D.ρ i)‖ ≤ q) (n : ℕ) :
+    Summable (fun i => (D.m i : ℝ) * (1 - wOf (D.ρ i) ^ n).re) ∧
+    |∑' i : {x // x ∉ S}, (D.m i : ℝ) * (1 - wOf (D.ρ i) ^ n).re|
+      ≤ ((n : ℝ) + (n : ℝ) ^ 2 * q ^ n) * ∑' i, (D.m i : ℝ) / ‖D.ρ i‖ ^ 2 
+
+### RH.Plans.DoorDeBruijn.Li.eventually_lt_geom  (L299)
+DOC: /-- Polynomial times `q^n` is eventually below `r^n / 2` when `q < r`. -/
+STMT: theorem eventually_lt_geom {q r : ℝ} (hq : 1 ≤ q) (hqr : q < r) (K : ℕ) (B : ℝ) :
+    ∀ᶠ n : ℕ in atTop, B * (((n : ℝ) + 1) ^ K * q ^ n) < r ^ n / 2 
+
+### RH.Plans.DoorDeBruijn.Li.re_ge_half_of_poly_lower  (L330)
+DOC: /-- **The amplification lemma (Weil–Deligne's trick for ζ).**  If the Li coefficients are bounded below by a
+polynomial, `λ_n ≥ -C (n+1)^K`, then every zero has `Re ρ ≥ 1/2`.  (An off-line zero gives a dominant `|w| = r > 1`;
+by simultaneous recurrence `Re w^n ≥ r^n / 2` for infinitely many `n`; the rest is `O(n² q^n)`, `q < r`.) -/
+STMT: theorem re_ge_half_of_poly_lower {ι : Type*} (D : ZeroData ι)
+    (hC : ∃ (C : ℝ) (K : ℕ), ∀ n : ℕ, -C * ((n : ℝ) + 1) ^ K ≤ D.lam n) :
+    ∀ i, 1 / 2 ≤ (D.ρ i).re 
+
+### RH.Plans.DoorDeBruijn.Li.lam_upper_of_near  (L423)
+DOC: /-- Upper bound on `λ_n` at the recurrence times (the core of the amplification, shared by both versions). -/
+STMT: theorem lam_upper_of_near {ι : Type*} (D : ZeroData ι) (S : Finset ι) {r q : ℝ} (hr0 : 0 < r) (hq1 : 1 ≤ q)
+    (hSne : S.Nonempty) (hSr : ∀ i ∈ S, ‖wOf (D.ρ i)‖ = r) (hSq : ∀ i ∉ S, ‖wOf (D.ρ i)‖ ≤ q) (n : ℕ)
+    (hn : ∀ i ∈ S, ‖(wOf (D.ρ i) / (r : ℂ)) ^ n - 1‖ < 1 / 2) :
+    D.lam n ≤ (∑ i ∈ S, (D.m i : ℝ)) - r ^ n / 2
+      + ((n : ℝ) + (n : ℝ) ^ 2 * q ^ n) * ∑' i, (D.m i : ℝ) / ‖D.ρ i‖ ^ 2 
+
+### RH.Plans.DoorDeBruijn.Li.re_ge_half_of_subexp_lower  (L467)
+DOC: /-- **Amplification, sub-exponential version.**  If for every `b > 1` there is `C` with `λ_n ≥ -C b^n` for all `n`
+(i.e. `λ_n ≥ -e^{o(n)}`), then every zero has `Re ρ ≥ 1/2`. -/
+STMT: theorem re_ge_half_of_subexp_lower {ι : Type*} (D : ZeroData ι)
+    (hC : ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ D.lam n) :
+    ∀ i, 1 / 2 ≤ (D.ρ i).re 
+
+### RH.Plans.DoorDeBruijn.Li.lam_nonneg_of_half  (L533)
+DOC: /-- **Li's criterion, easy direction, for abstract data:** if every `Re ρ = 1/2` then every `λ_n ≥ 0`. -/
+STMT: theorem lam_nonneg_of_half {ι : Type*} (D : ZeroData ι) (h : ∀ i, (D.ρ i).re = 1 / 2) (n : ℕ) :
+    0 ≤ D.lam n 
+
+### RH.Plans.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower  (L582)
+DOC: /-- **Amplification, for the thesis RH:** a polynomial lower bound on the Li coefficients is RH. -/
+STMT: theorem thesisRH_of_li_poly_lower
+    (hC : ∃ (C : ℝ) (K : ℕ), ∀ n : ℕ, -C * ((n : ℝ) + 1) ^ K ≤ liCoeff n) :
+    RH.Thesis.RiemannHypothesis 
+
+### RH.Plans.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower  (L595)
+DOC: /-- **Amplification, Mathlib's `RiemannHypothesis`.** -/
+STMT: theorem riemannHypothesis_of_li_poly_lower
+    (hC : ∃ (C : ℝ) (K : ℕ), ∀ n : ℕ, -C * ((n : ℝ) + 1) ^ K ≤ liCoeff n) :
+    _root_.RiemannHypothesis 
+
+### RH.Plans.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH  (L601)
+DOC: /-- **Li's criterion, easy direction:** RH ⇒ every `λ_n ≥ 0`. -/
+STMT: theorem liCoeff_nonneg_of_thesisRH (h : RH.Thesis.RiemannHypothesis) (n : ℕ) : 0 ≤ liCoeff n 
+
+### RH.Plans.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower  (L605)
+DOC: /-- **RH ⟺ polynomial lower bound on `λ_n` ⟺ (all `λ_n ≥ 0`).** -/
+STMT: theorem thesisRH_iff_li_poly_lower :
+    RH.Thesis.RiemannHypothesis ↔ ∃ (C : ℝ) (K : ℕ), ∀ n : ℕ, -C * ((n : ℝ) + 1) ^ K ≤ liCoeff n 
+
+### RH.Plans.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower  (L610)
+DOC: /-- **Sub-exponential amplification:** `λ_n ≥ -C_b b^n` for every `b > 1` (i.e. `λ_n ≥ -e^{o(n)}`) is RH. -/
+STMT: theorem thesisRH_of_li_subexp_lower
+    (hC : ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ liCoeff n) :
+    RH.Thesis.RiemannHypothesis 
+
+### RH.Plans.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower  (L622)
+DOC: 
+STMT: theorem riemannHypothesis_of_li_subexp_lower
+    (hC : ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ liCoeff n) :
+    _root_.RiemannHypothesis 
+
+### RH.Plans.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower  (L628)
+DOC: /-- **RH ⇔ `λ_n ≥ -e^{o(n)}`.**  (⇒: RH gives `λ_n ≥ 0`.) -/
+STMT: theorem thesisRH_iff_li_subexp_lower :
+    RH.Thesis.RiemannHypothesis ↔ ∀ b : ℝ, 1 < b → ∃ C : ℝ, ∀ n : ℕ, -C * b ^ n ≤ liCoeff n 
+

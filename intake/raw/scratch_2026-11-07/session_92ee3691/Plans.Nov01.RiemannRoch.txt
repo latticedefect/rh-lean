@@ -1,0 +1,219 @@
+=== RH.RiemannRochAttack.isWindow_neg (src RH.RiemannRochAttack.isWindow_neg, line 54)
+DOC: <none>
+STMT: theorem isWindow_neg {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : IsWindow x (fun w => -g w) where
+  smooth := hg.smooth.neg
+
+=== RH.RiemannRochAttack.poleMoment_neg (src RH.RiemannRochAttack.poleMoment_neg, line 59)
+DOC: <none>
+STMT: theorem poleMoment_neg (g : ℝ → ℝ) : poleMoment (fun w => -g w) = -poleMoment g := by
+
+=== RH.RiemannRochAttack.physical_of_weilRR (src RH.RiemannRochAttack.physical_of_weilRR, line 64)
+DOC: <none>
+STMT: theorem physical_of_weilRR {x : ℝ} (R : WeilRR x) :
+    ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g := by
+
+=== RH.RiemannRochAttack.rh_of_weilRR (src RH.RiemannRochAttack.rh_of_weilRR, line 74)
+DOC: <none>
+STMT: theorem rh_of_weilRR (R : ∀ x : ℝ, 1 < x → WeilRR x) : _root_.RiemannHypothesis := by
+
+=== RH.RiemannRochAttack.weilForm_nonneg_of_rh (src RH.RiemannRochAttack.weilForm_nonneg_of_rh, line 82)
+DOC: /-- RH ⟹ `W_x ≥ 0` on every window (sealed `leaf_iff_stability`, `leaf_iff_mathlibRH`; i.e. `stability_iff_rh`). -/
+STMT: theorem weilForm_nonneg_of_rh (hRH : _root_.RiemannHypothesis) {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ}
+    (hg : IsWindow x g) : 0 ≤ weilForm x g :=
+
+=== RH.RiemannRochAttack.rr_vacuous_of_rh (src RH.RiemannRochAttack.rr_vacuous_of_rh, line 87)
+DOC: /-- **Under RH the hypothesis of `rr` never holds.** -/
+STMT: theorem rr_vacuous_of_rh (hRH : _root_.RiemannHypothesis) {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ}
+    (hg : IsWindow x g) : ¬ 0 < -(weilForm x g) := by
+
+=== RH.RiemannRochAttack.rr_bot_iff (src RH.RiemannRochAttack.rr_bot_iff, line 100)
+DOC: /-- With `Eff = ⊥`, `rr` is literally stability at `x`. -/
+STMT: theorem rr_bot_iff (x : ℝ) :
+    (∀ g, IsWindow x g → 0 < -(weilForm x g) → False ∨ False) ↔ ∀ g, IsWindow x g → 0 ≤ weilForm x g := by
+
+=== RH.RiemannRochAttack.rr_any_eff_iff_rh (src RH.RiemannRochAttack.rr_any_eff_iff_rh, line 113)
+DOC: /-- **`rr` is RH, whatever `Eff` is.** For every family of classes satisfying `eff_pole`, `rr` at all supports is
+equivalent to RH. -/
+STMT: theorem rr_any_eff_iff_rh (E : ℝ → (ℝ → ℝ) → Prop)
+    (hE : ∀ x, 1 < x → ∀ g, IsWindow x g → E x g → 0 < poleMoment g) :
+    (∀ x, 1 < x → ∀ g, IsWindow x g → 0 < -(weilForm x g) → E x g ∨ E x (fun w => -g w)) ↔
+      _root_.RiemannHypothesis := by
+
+=== RH.RiemannRochAttack.exists_weilRR_iff_rh (src RH.RiemannRochAttack.exists_weilRR_iff_rh, line 124)
+DOC: /-- `WeilRR` at every support is RH (both directions). -/
+STMT: theorem exists_weilRR_iff_rh : (∀ x : ℝ, 1 < x → Nonempty (WeilRR x)) ↔ _root_.RiemannHypothesis := by
+
+=== RH.RiemannRochAttack.photonFreePart_eq (src RH.RiemannRochAttack.photonFreePart_eq, line 137)
+DOC: <none>
+STMT: theorem photonFreePart_eq (x : ℝ) (g : ℝ → ℝ) :
+    photonFreePart x g =
+      (1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ) - 2 * primeComb x g := by
+
+=== RH.RiemannRochAttack.physical_of_weilRRQ (src RH.RiemannRochAttack.physical_of_weilRRQ, line 154)
+DOC: <none>
+STMT: theorem physical_of_weilRRQ {x : ℝ} (R : WeilRRQ x) :
+    ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g :=
+
+=== RH.RiemannRochAttack.rh_of_weilRRQ (src RH.RiemannRochAttack.rh_of_weilRRQ, line 158)
+DOC: <none>
+STMT: theorem rh_of_weilRRQ (R : ∀ x : ℝ, 1 < x → WeilRRQ x) : _root_.RiemannHypothesis :=
+
+=== RH.RiemannRochAttack.posCone_subset_eff (src RH.RiemannRochAttack.posCone_subset_eff, line 163)
+DOC: /-- **Every valid `Eff` contains the positive cone.** If `Q(g) < 0` and `M₀(g) > 0` then `g` is effective. So the
+minimal effective class is `{Q < 0, M₀ > 0}` (plus anything with positive pole moment one likes to add). -/
+STMT: theorem posCone_subset_eff {x : ℝ} (R : WeilRRQ x) {g : ℝ → ℝ} (hg : IsWindow x g)
+    (hQ : photonFreePart x g < 0) (hM : 0 < poleMoment g) : R.Eff g := by
+
+=== RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt (src RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt, line 189)
+DOC: /-- **Per support, the repaired effectivity is exactly photon-free positivity.** -/
+STMT: theorem nonempty_weilRRQ_iff_pfAt (x : ℝ) : Nonempty (WeilRRQ x) ↔ PFAt x :=
+
+=== RH.RiemannRochAttack.weilRRQ_iff_rh (src RH.RiemannRochAttack.weilRRQ_iff_rh, line 196)
+DOC: <none>
+STMT: theorem weilRRQ_iff_rh : (∀ x : ℝ, 1 < x → Nonempty (WeilRRQ x)) ↔ _root_.RiemannHypothesis := by
+
+=== RH.RiemannRochAttack.euler_effectivity (src RH.RiemannRochAttack.euler_effectivity, line 206)
+DOC: /-- The one-step core of OpenAI's argument: `χ = h⁰ − h¹ + h²`, `h¹ ≥ 0`, `χ > 0` ⟹ `h⁰ + h² > 0`. -/
+STMT: theorem euler_effectivity {h0 h1 h2 χ : ℝ} (hχ : χ = h0 - h1 + h2) (h1nn : 0 ≤ h1) (hpos : 0 < χ) :
+    0 < h0 + h2 := by linarith
+
+=== RH.RiemannRochAttack.eventually_h0_pos (src RH.RiemannRochAttack.eventually_h0_pos, line 212)
+DOC: /-- **OpenAI's `positive_square_eventually_effective`, abstracted** (`Intersection/PositiveSquareEffectivity.lean`):
+`2χ(n) = n(n−1)q + 2nl + 2c` with `q = M² > 0` (`arbitrary_power_euler_quadratic`), `h¹ ≥ 0` (a dimension),
+`h²(n) ≤ B + Cn` (`power_H2_linear_bound`, from `L·M ≥ 0`) ⟹ `h⁰(n) > 0` for `n ≫ 0`. -/
+STMT: theorem eventually_h0_pos (h0 h1 h2 : ℕ → ℤ) (q l c : ℤ) (B C : ℕ) (hq : 0 < q)
+    (hχ : ∀ n : ℕ, 2 * (h0 n - h1 n + h2 n) = (n : ℤ) * ((n : ℤ) - 1) * q + 2 * (n : ℤ) * l + 2 * c)
+    (h1nn : ∀ n, 0 ≤ h1 n) (h2b : ∀ n : ℕ, h2 n ≤ B + C * (n : ℤ)) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 0 < h0 n := by
+
+=== RH.RiemannRochAttack.serre_duality_window (src RH.RiemannRochAttack.serre_duality_window, line 251)
+DOC: /-- **Serre duality for windows = the functional-equation flip `w ↦ −w`:** the two pole pairings agree on even `g`. -/
+STMT: theorem serre_duality_window {g : ℝ → ℝ} (heven : ∀ w, g (-w) = g w) :
+    ∫ w, g w * Real.exp (w / 2) = poleMoment g := by
+
+=== RH.RiemannRochAttack.h2W_eq_h0W (src RH.RiemannRochAttack.h2W_eq_h0W, line 259)
+DOC: <none>
+STMT: theorem h2W_eq_h0W {g : ℝ → ℝ} (heven : ∀ w, g (-w) = g w) : h2W g = h0W g := by
+
+=== RH.RiemannRochAttack.chiW_eq (src RH.RiemannRochAttack.chiW_eq, line 264)
+DOC: /-- **The Euler-characteristic identity** `χ = h⁰ − h¹ + h²` for windows (Serre duality is used for the pole split). -/
+STMT: theorem chiW_eq {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : chiW x g = h0W g - h1W x g + h2W g := by
+
+=== RH.RiemannRochAttack.cosTransform_smul (src RH.RiemannRochAttack.cosTransform_smul, line 274)
+DOC: <none>
+STMT: theorem cosTransform_smul (c : ℝ) (g : ℝ → ℝ) (τ : ℝ) :
+    cosTransform (fun w => c * g w) τ = c * cosTransform g τ := by
+
+=== RH.RiemannRochAttack.autocorr_smul (src RH.RiemannRochAttack.autocorr_smul, line 280)
+DOC: <none>
+STMT: theorem autocorr_smul (c : ℝ) (g : ℝ → ℝ) (t : ℝ) :
+    autocorr (fun w => c * g w) t = c ^ 2 * autocorr g t := by
+
+=== RH.RiemannRochAttack.weilForm_smul (src RH.RiemannRochAttack.weilForm_smul, line 286)
+DOC: <none>
+STMT: theorem weilForm_smul (x c : ℝ) (g : ℝ → ℝ) : weilForm x (fun w => c * g w) = c ^ 2 * weilForm x g := by
+
+=== RH.RiemannRochAttack.chiW_smul (src RH.RiemannRochAttack.chiW_smul, line 302)
+DOC: /-- **`χ(c·g) = c² χ(g)`**: the Weil Euler characteristic is a pure quadratic (no `K·D`, no `χ(O)` term). -/
+STMT: theorem chiW_smul (x c : ℝ) (g : ℝ → ℝ) : chiW x (fun w => c * g w) = c ^ 2 * chiW x g := by
+
+=== RH.RiemannRochAttack.h1_nonneg_iff_rh (src RH.RiemannRochAttack.h1_nonneg_iff_rh, line 324)
+DOC: /-- **The non-formal input `h¹ ≥ 0` is exactly RH** (sealed `leaf_iff_stability`, `leaf_iff_mathlibRH`; i.e. `stability_iff_rh`). -/
+STMT: theorem h1_nonneg_iff_rh :
+    (∀ x : ℝ, 1 < x → ∀ g, IsWindow x g → 0 ≤ h1W x g) ↔ _root_.RiemannHypothesis :=
+
+=== RH.RiemannRochAttack.window_hasCompactSupport_mul (src RH.RiemannRochAttack.window_hasCompactSupport_mul, line 330)
+DOC: <none>
+STMT: theorem window_hasCompactSupport_mul {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (f : ℝ → ℝ) :
+    HasCompactSupport (fun w => g w * f w) := by
+
+=== RH.RiemannRochAttack.eff_pole_nonneg (src RH.RiemannRochAttack.eff_pole_nonneg, line 345)
+DOC: /-- **Nonnegative windows pair positively with the photon** (the photon density `e^{−w/2}` is strictly positive: it is
+"ample"). -/
+STMT: theorem eff_pole_nonneg {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (h : EffNonneg g) : 0 < poleMoment g := by
+
+=== RH.RiemannRochAttack.poleMoment_autocorr (src RH.RiemannRochAttack.poleMoment_autocorr, line 356)
+DOC: /-- **Pole moment of an autocorrelation:** `M₀(A_h) = (∫ h e^{t/2}) (∫ h e^{−t/2})` for continuous compactly supported `h`.
+(It is a product of the two pole pairings, not a square: positive-definiteness alone does not make it `≥ 0`.) -/
+STMT: theorem poleMoment_autocorr {h : ℝ → ℝ} (hc : Continuous h) (a : ℝ) (hs : ∀ t, a < |t| → h t = 0) :
+    poleMoment (autocorr h) = (∫ t, h t * Real.exp (t / 2)) * (∫ t, h t * Real.exp (-t / 2)) := by
+
+=== RH.RiemannRochAttack.poleMoment_autocorr_even (src RH.RiemannRochAttack.poleMoment_autocorr_even, line 403)
+DOC: /-- For even `h` the two pole pairings agree, so `M₀(A_h)` is a square. -/
+STMT: theorem poleMoment_autocorr_even {h : ℝ → ℝ} (hc : Continuous h) (a : ℝ) (hs : ∀ t, a < |t| → h t = 0)
+    (heven : ∀ t, h (-t) = h t) :
+    poleMoment (autocorr h) = (∫ t, h t * Real.exp (-t / 2)) ^ 2 := by
+
+=== RH.RiemannRochAttack.eff_pole_auto (src RH.RiemannRochAttack.eff_pole_auto, line 415)
+DOC: /-- **Even autocorrelations pair positively with the photon.** -/
+STMT: theorem eff_pole_auto {g : ℝ → ℝ} (h : EffAuto g) : 0 < poleMoment g := by
+
+=== RH.RiemannRochAttack.not_rr_of_witness (src RH.RiemannRochAttack.not_rr_of_witness, line 425)
+DOC: /-- **The obstruction for every non-open effective class.** If some window in the positive cone `{Q < 0, M₀ > 0}`
+is not in `E`, no `WeilRRQ x` has `Eff = E`. For `EffNonneg` a witness is any positive-cone window taking a negative
+value; for `EffAuto` any positive-cone window that is not an even autocorrelation. Because the positive cone is open
+(it is cut out by two strict inequalities of continuous forms) and both classes have empty interior, such witnesses exist
+as soon as the positive cone at `x` is nonempty (see `RR_NOTES.md` §4; the openness argument is not formalised here). -/
+STMT: theorem not_rr_of_witness {x : ℝ} (E : (ℝ → ℝ) → Prop) {g : ℝ → ℝ} (hg : IsWindow x g)
+    (hQ : photonFreePart x g < 0) (hM : 0 < poleMoment g) (hE : ¬ E g) :
+    ¬ ∃ R : WeilRRQ x, R.Eff = E := by
+
+=== RH.RiemannRochAttack.not_rr_nonneg_of_witness (src RH.RiemannRochAttack.not_rr_nonneg_of_witness, line 431)
+DOC: <none>
+STMT: theorem not_rr_nonneg_of_witness {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g)
+    (hQ : photonFreePart x g < 0) (hM : 0 < poleMoment g) (hneg : ∃ w, g w < 0) :
+    ¬ ∃ R : WeilRRQ x, R.Eff = EffNonneg := by
+
+=== RH.RiemannRochAttack.photon_mem_posCone (src RH.RiemannRochAttack.photon_mem_posCone, line 442)
+DOC: /-- **The photon window lies in the positive cone** on every receipted span: if `A₀ x₀ = c` and `R = ⟨c, x₀⟩ < 0`, the
+window `−Σ x₀ᵢ φᵢ` has `Q = R < 0` and `M₀ = −R > 0` (sealed `weilForm_combo_all`, vendored `poleMoment_combo'`). -/
+STMT: theorem photon_mem_posCone {ι : Type*} [Fintype ι] {x : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, IsWindow x (φ i))
+    (x₀ : ι → ℝ) (hx : Matrix.mulVec (RH.ConnectWeil.gram x φ) x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) :
+    IsWindow x (fun w => -RH.ConnectWeil.combo φ x₀ w) ∧
+      photonFreePart x (fun w => -RH.ConnectWeil.combo φ x₀ w) < 0 ∧
+      0 < poleMoment (fun w => -RH.ConnectWeil.combo φ x₀ w) := by
+
+=== RH.RiemannRochAttack.photon_eff (src RH.RiemannRochAttack.photon_eff, line 461)
+DOC: /-- **The photon window is effective for every valid `Eff`** (the analogue of "an ample class is effective"). -/
+STMT: theorem photon_eff {ι : Type*} [Fintype ι] {x : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, IsWindow x (φ i))
+    (x₀ : ι → ℝ) (hx : Matrix.mulVec (RH.ConnectWeil.gram x φ) x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) (R : WeilRRQ x) :
+    R.Eff (fun w => -RH.ConnectWeil.combo φ x₀ w) := by
+
+=== RH.RiemannRochAttack.not_rr_nonneg_of_photon_signChange (src RH.RiemannRochAttack.not_rr_nonneg_of_photon_signChange, line 469)
+DOC: /-- So nonnegative windows fail `rr` at `x` as soon as a receipted photon window changes sign. -/
+STMT: theorem not_rr_nonneg_of_photon_signChange {ι : Type*} [Fintype ι] {x : ℝ} {φ : ι → ℝ → ℝ}
+    (hφ : ∀ i, IsWindow x (φ i)) (x₀ : ι → ℝ)
+    (hx : Matrix.mulVec (RH.ConnectWeil.gram x φ) x₀ = RH.ConnectWeil.poleVec φ)
+    (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) (hsign : ∃ w, 0 < RH.ConnectWeil.combo φ x₀ w) :
+    ¬ ∃ R : WeilRRQ x, R.Eff = EffNonneg := by
+
+=== RH.RiemannRochAttack.psi_nonneg (src RH.RiemannRochAttack.psi_nonneg, line 489)
+DOC: <none>
+STMT: theorem psi_nonneg (t : ℝ) : 0 ≤ psi t := tsum_nonneg fun _ => (Real.exp_pos _).le
+
+=== RH.RiemannRochAttack.one_le_thetaR (src RH.RiemannRochAttack.one_le_thetaR, line 491)
+DOC: <none>
+STMT: theorem one_le_thetaR (t : ℝ) : 1 ≤ thetaR t := by
+
+=== RH.RiemannRochAttack.thetaR_pos (src RH.RiemannRochAttack.thetaR_pos, line 494)
+DOC: <none>
+STMT: theorem thetaR_pos (t : ℝ) : 0 < thetaR t := by linarith [one_le_thetaR t]
+
+=== RH.RiemannRochAttack.thetaR_S (src RH.RiemannRochAttack.thetaR_S, line 498)
+DOC: /-- `θ(1/t) = √t θ(t)` (sealed `psi_S_transform`). -/
+STMT: theorem thetaR_S (t : ℝ) (ht : 0 < t) : thetaR (1 / t) = Real.sqrt t * thetaR t := by
+
+=== RH.RiemannRochAttack.arakelov_rr (src RH.RiemannRochAttack.arakelov_rr, line 506)
+DOC: /-- **Riemann–Roch on `Spec ℤ`:** `h⁰(D) − h⁰(−D) = deg D`. -/
+STMT: theorem arakelov_rr (d : ℝ) : h0Ar d - h0Ar (-d) = d := by
+
+=== RH.RiemannRochAttack.h0Ar_nonneg (src RH.RiemannRochAttack.h0Ar_nonneg, line 518)
+DOC: /-- `h⁰ ≥ 0` (every Arakelov divisor on `Spec ℤ` has `θ ≥ 1`). -/
+STMT: theorem h0Ar_nonneg (d : ℝ) : 0 ≤ h0Ar d := Real.log_nonneg (one_le_thetaR _)
+
+=== RH.RiemannRochAttack.deg_le_h0Ar (src RH.RiemannRochAttack.deg_le_h0Ar, line 521)
+DOC: /-- **Effectivity from degree (Riemann's inequality):** `h⁰(D) ≥ deg D`. -/
+STMT: theorem deg_le_h0Ar (d : ℝ) : d ≤ h0Ar d := by
+

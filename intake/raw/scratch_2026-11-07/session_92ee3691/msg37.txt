@@ -1,0 +1,21 @@
+node: unit 37 — the tower route's intake, 335 nodes, docstrings reviewed (Tom: "Yes, keep filing", "okay can we just continue please")
+
+Seven intake files vendored: es_tower/EsTower (canonical; FillM8's Part 0 is a verbatim copy of it), fill/FillM8 lines 1-21 and
+967-2762 with an import of EsTower instead of Part 0 (the 58 Brandt levels, the pullback lemmas, the 23 -> 67 and 167 -> 167N
+maps: kernel-checked certificates of Sage data, and the general pullback/Hecke/Fricke lemmas), dimension_collapse/
+DimensionCollapse and WLevel, connect_groups/BrandtCharpoly, hodge/Hodge, door_cascade/DoorCascade. Namespace RH.Plans.FillM8
+-> RH.FillM8. Triage dag/triage/B1_tower.md: 9 theorems already sealed get no node. Docstrings reviewed before freezing
+(dag/triage/docstrings_u37_{fillm8,rest,estower}.tsv: 25 false ones replaced, among them FillM8 docstrings that called
+certificate data Brandt modules / degeneracy maps, WLevel's Hecke-compatible rungs, Hodge's real-surface claims).
+
+Pipeline: an `include h in` / `omit .. in` / `open .. in` written above a declaration's docstring is carried into its frozen
+statement (Stage 2 starts the declaration at the docstring, so these lines were lost: the statement then lacked an included
+hypothesis; any such loss fails the build, so earlier units are unaffected); a reviewed docstring keeps the text between the
+declaration start and its docstring.
+
+- axioms: 329 [propext, Classical.choice, Quot.sound], 3 [propext], 3 none
+- lake build ok (13967); forbidden-scan clean; lock-check ok (1727); receipts-index ok; blueprint ok (c40)
+- FinalCheck as expected: [propext, sorryAx, Classical.choice, Quot.sound]; the one open input is still widen_core
+- ROUTES: 64 doors; 1506 sealed statements used by no route (the wiring to do)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

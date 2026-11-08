@@ -1,0 +1,812 @@
+{
+ "unit": "unit46",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-07 ('okay everything new should be intake should we take a look and start bringin it in?', 'asll other session are quiet'): unit 46 files intake/raw/plans_2026-11-07/zq_switch: SwitchAlgebra (the finite linear algebra of the Z-in-Q switch), HyperbolicKappa (the hyperbolic Witt plane and negative planes), OneWindow (widening by one window is one exact Schur-complement test; photon-free positivity and RH classified by the photon energy, widen_core_of_bddBelow and rh_iff_bddBelow), RungMagic (each rung of widen_core as one pointwise certificate for the kernel). Each file imports only Mathlib, frozen statements and Definitions bundles; OneWindow also imports the vendored module Vendor.Nov01.ConnectWeil.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "file": "plans_2026-11-07/zq_switch/SwitchAlgebra.lean",
+   "plan": "intake/raw/plans_2026-11-07/zq_switch/SwitchAlgebra.lean",
+   "plan_commit": "9413496b",
+   "section": "(whole file; commit 9413496b, the finite linear algebra of the Z-in-Q switch: self-annihilating subspaces of hyperbolic planes, polarisation, sign-count bookkeeping, cocycles)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.HyperbolicKappa",
+   "file": "plans_2026-11-07/zq_switch/HyperbolicKappa.lean",
+   "plan": "intake/raw/plans_2026-11-07/zq_switch/HyperbolicKappa.lean",
+   "plan_commit": "9413496b",
+   "section": "(whole file; commit 9413496b, the hyperbolic Witt plane and its negative planes)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "file": "plans_2026-11-07/zq_switch/OneWindow.lean",
+   "plan": "intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean",
+   "plan_commit": "90fc8f95",
+   "section": "(whole file; commit 90fc8f95, widening by one window as one Schur-complement test; photon-free positivity, widen_core and RH by photon energy; widen_core from a lower bound on the pole hyperplane)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "file": "plans_2026-11-07/zq_switch/RungMagic.lean",
+   "plan": "intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean",
+   "plan_commit": "1241520b",
+   "section": "(whole file; commit 1241520b, each rung of widen_core as one pointwise certificate for the kernel)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_ZQSwitch_SwitchAlgebra": {
+   "decls": [
+    [
+     "Plans.Nov07.SwitchAlgebra",
+     "RH.ZQSwitch.hypB"
+    ],
+    [
+     "Plans.Nov07.SwitchAlgebra",
+     "RH.ZQSwitch.twoB"
+    ],
+    [
+     "Plans.Nov07.SwitchAlgebra",
+     "RH.ZQSwitch.Step"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit46 node statements of SwitchAlgebra.lean need; frozen with this unit"
+  },
+  "Def_RH_ZQSwitch_HyperbolicKappa": {
+   "decls": [
+    [
+     "Plans.Nov07.HyperbolicKappa",
+     "RH.ZQSwitch.Witt.hypH"
+    ],
+    [
+     "Plans.Nov07.HyperbolicKappa",
+     "RH.ZQSwitch.Witt.plusHyp"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit46 node statements of HyperbolicKappa.lean need; frozen with this unit"
+  },
+  "Def_RH_ZQSwitch_OneWindow": {
+   "decls": [
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.PFM"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.shiftVec"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.NNP"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.PSD"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.NonposPhoton"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.PosM"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.EnergyMargin"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.EnergyAlong"
+    ],
+    [
+     "Plans.Nov07.OneWindow",
+     "RH.ZQSwitch.OneWindow.prime2Mat"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit46 node statements of OneWindow.lean need; frozen with this unit"
+  },
+  "Def_RH_ZQSwitch_RungMagic": {
+   "decls": [
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic.rec"
+    ],
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic.noConfusion"
+    ],
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic.casesOn"
+    ],
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic"
+    ],
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic.mk"
+    ],
+    [
+     "Plans.Nov07.RungMagic",
+     "RH.ZQSwitch.Rung.RungMagic.c"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit46 node statements of RungMagic.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.hyp_isotropic_axis",
+   "rh": "RH.ZQSwitch.hyp_isotropic_axis",
+   "id": "RH_ZQSwitch_hyp_isotropic_axis"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.hyp_lagrangian",
+   "rh": "RH.ZQSwitch.hyp_lagrangian",
+   "id": "RH_ZQSwitch_hyp_lagrangian"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.two_plane_lagrangian",
+   "rh": "RH.ZQSwitch.two_plane_lagrangian",
+   "id": "RH_ZQSwitch_two_plane_lagrangian"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.polar_vanish",
+   "rh": "RH.ZQSwitch.polar_vanish",
+   "id": "RH_ZQSwitch_polar_vanish"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.polar_detect",
+   "rh": "RH.ZQSwitch.polar_detect",
+   "id": "RH_ZQSwitch_polar_detect"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.step_total_pos",
+   "rh": "RH.ZQSwitch.step_total_pos",
+   "id": "RH_ZQSwitch_step_total_pos"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.step_parity",
+   "rh": "RH.ZQSwitch.step_parity",
+   "id": "RH_ZQSwitch_step_parity"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.rtg_parity",
+   "rh": "RH.ZQSwitch.rtg_parity",
+   "id": "RH_ZQSwitch_rtg_parity"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.reach_small",
+   "rh": "RH.ZQSwitch.reach_small",
+   "id": "RH_ZQSwitch_reach_small"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.odd_reaches_one",
+   "rh": "RH.ZQSwitch.odd_reaches_one",
+   "id": "RH_ZQSwitch_odd_reaches_one"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.even_never_one",
+   "rh": "RH.ZQSwitch.even_never_one",
+   "id": "RH_ZQSwitch_even_never_one"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.one_stuck",
+   "rh": "RH.ZQSwitch.one_stuck",
+   "id": "RH_ZQSwitch_one_stuck"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.cocycle_coboundary",
+   "rh": "RH.ZQSwitch.cocycle_coboundary",
+   "id": "RH_ZQSwitch_cocycle_coboundary"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.rtg_pos",
+   "rh": "RH.ZQSwitch.rtg_pos",
+   "id": "RH_ZQSwitch_rtg_pos"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.even_reaches_two",
+   "rh": "RH.ZQSwitch.even_reaches_two",
+   "id": "RH_ZQSwitch_even_reaches_two"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.small_step_keeps_total",
+   "rh": "RH.ZQSwitch.small_step_keeps_total",
+   "id": "RH_ZQSwitch_small_step_keeps_total"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.small_rtg_keeps_total",
+   "rh": "RH.ZQSwitch.small_rtg_keeps_total",
+   "id": "RH_ZQSwitch_small_rtg_keeps_total"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.one_one_stuck",
+   "rh": "RH.ZQSwitch.one_one_stuck",
+   "id": "RH_ZQSwitch_one_one_stuck"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.cocycle_identity",
+   "rh": "RH.ZQSwitch.cocycle_identity",
+   "id": "RH_ZQSwitch_cocycle_identity"
+  },
+  {
+   "module": "Plans.Nov07.SwitchAlgebra",
+   "src": "RH.ZQSwitch.two_plane_lagrangian_finrank",
+   "rh": "RH.ZQSwitch.two_plane_lagrangian_finrank",
+   "id": "RH_ZQSwitch_two_plane_lagrangian_finrank"
+  },
+  {
+   "module": "Plans.Nov07.HyperbolicKappa",
+   "src": "RH.ZQSwitch.Witt.no_negPlane_of_nonneg",
+   "rh": "RH.ZQSwitch.Witt.no_negPlane_of_nonneg",
+   "id": "RH_ZQSwitch_Witt_no_negPlane_of_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.HyperbolicKappa",
+   "src": "RH.ZQSwitch.Witt.hyp_neg_vector",
+   "rh": "RH.ZQSwitch.Witt.hyp_neg_vector",
+   "id": "RH_ZQSwitch_Witt_hyp_neg_vector"
+  },
+  {
+   "module": "Plans.Nov07.HyperbolicKappa",
+   "src": "RH.ZQSwitch.Witt.negPlane_of_neg",
+   "rh": "RH.ZQSwitch.Witt.negPlane_of_neg",
+   "id": "RH_ZQSwitch_Witt_negPlane_of_neg"
+  },
+  {
+   "module": "Plans.Nov07.HyperbolicKappa",
+   "src": "RH.ZQSwitch.Witt.no_negPlane_iff",
+   "rh": "RH.ZQSwitch.Witt.no_negPlane_iff",
+   "id": "RH_ZQSwitch_Witt_no_negPlane_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.quad_option",
+   "rh": "RH.ZQSwitch.OneWindow.quad_option",
+   "id": "RH_ZQSwitch_OneWindow_quad_option"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.dot_mulVec_symm",
+   "rh": "RH.ZQSwitch.OneWindow.dot_mulVec_symm",
+   "id": "RH_ZQSwitch_OneWindow_dot_mulVec_symm"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.quad_shift",
+   "rh": "RH.ZQSwitch.OneWindow.quad_shift",
+   "id": "RH_ZQSwitch_OneWindow_quad_shift"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pole_shift",
+   "rh": "RH.ZQSwitch.OneWindow.pole_shift",
+   "id": "RH_ZQSwitch_OneWindow_pole_shift"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.shiftVec_surj",
+   "rh": "RH.ZQSwitch.OneWindow.shiftVec_surj",
+   "id": "RH_ZQSwitch_OneWindow_shiftVec_surj"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_option_iff",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_option_iff",
+   "id": "RH_ZQSwitch_OneWindow_pfm_option_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_ne",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_ne",
+   "id": "RH_ZQSwitch_OneWindow_pfm_option_iff_of_delta_ne"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_zero",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_zero",
+   "id": "RH_ZQSwitch_OneWindow_pfm_option_iff_of_delta_zero"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.schur_pos_of_photon",
+   "rh": "RH.ZQSwitch.OneWindow.schur_pos_of_photon",
+   "id": "RH_ZQSwitch_OneWindow_schur_pos_of_photon"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.crossAutocorr_comm_of_even",
+   "rh": "RH.ZQSwitch.OneWindow.crossAutocorr_comm_of_even",
+   "id": "RH_ZQSwitch_OneWindow_crossAutocorr_comm_of_even"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.gram_symm",
+   "rh": "RH.ZQSwitch.OneWindow.gram_symm",
+   "id": "RH_ZQSwitch_OneWindow_gram_symm"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_option_iff",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_option_iff",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_option_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.quad_photon",
+   "rh": "RH.ZQSwitch.OneWindow.quad_photon",
+   "id": "RH_ZQSwitch_OneWindow_quad_photon"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.deep_iff",
+   "rh": "RH.ZQSwitch.OneWindow.deep_iff",
+   "id": "RH_ZQSwitch_OneWindow_deep_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_step_iff",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_step_iff",
+   "id": "RH_ZQSwitch_OneWindow_pfm_step_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.photon_step",
+   "rh": "RH.ZQSwitch.OneWindow.photon_step",
+   "id": "RH_ZQSwitch_OneWindow_photon_step"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.energy_unique",
+   "rh": "RH.ZQSwitch.OneWindow.energy_unique",
+   "id": "RH_ZQSwitch_OneWindow_energy_unique"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_restrict",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_restrict",
+   "id": "RH_ZQSwitch_OneWindow_pfm_restrict"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_step_iff_of_neg",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_step_iff_of_neg",
+   "id": "RH_ZQSwitch_OneWindow_pfm_step_iff_of_neg"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_step_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_step_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_pfm_step_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.energy_mono",
+   "rh": "RH.ZQSwitch.OneWindow.energy_mono",
+   "id": "RH_ZQSwitch_OneWindow_energy_mono"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_step_iff_of_neg",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_step_iff_of_neg",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_step_iff_of_neg"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_step_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_step_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_step_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_photon_step",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_photon_step",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_photon_step"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.chain_iff",
+   "rh": "RH.ZQSwitch.OneWindow.chain_iff",
+   "id": "RH_ZQSwitch_OneWindow_chain_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.chain_crossing",
+   "rh": "RH.ZQSwitch.OneWindow.chain_crossing",
+   "id": "RH_ZQSwitch_OneWindow_chain_crossing"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.quad_two",
+   "rh": "RH.ZQSwitch.OneWindow.quad_two",
+   "id": "RH_ZQSwitch_OneWindow_quad_two"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.nnp_of_pfm",
+   "rh": "RH.ZQSwitch.OneWindow.nnp_of_pfm",
+   "id": "RH_ZQSwitch_OneWindow_nnp_of_pfm"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_of_nnp_neg",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_of_nnp_neg",
+   "id": "RH_ZQSwitch_OneWindow_pfm_of_nnp_neg"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_of_nnp_zero",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_of_nnp_zero",
+   "id": "RH_ZQSwitch_OneWindow_pfm_of_nnp_zero"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.psd_of_pfm_pos",
+   "rh": "RH.ZQSwitch.OneWindow.psd_of_pfm_pos",
+   "id": "RH_ZQSwitch_OneWindow_psd_of_pfm_pos"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.exists_null_of_no_photon",
+   "rh": "RH.ZQSwitch.OneWindow.exists_null_of_no_photon",
+   "id": "RH_ZQSwitch_OneWindow_exists_null_of_no_photon"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.psd_of_pfm_no_photon",
+   "rh": "RH.ZQSwitch.OneWindow.psd_of_pfm_no_photon",
+   "id": "RH_ZQSwitch_OneWindow_psd_of_pfm_no_photon"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_pfm_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posM_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.posM_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_posM_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posSpan_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.posSpan_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_posSpan_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.widenCore_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.widenCore_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_widenCore_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posM_iff_pfm_energy",
+   "rh": "RH.ZQSwitch.OneWindow.posM_iff_pfm_energy",
+   "id": "RH_ZQSwitch_OneWindow_posM_iff_pfm_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.isWindow_combo",
+   "rh": "RH.ZQSwitch.OneWindow.isWindow_combo",
+   "id": "RH_ZQSwitch_OneWindow_isWindow_combo"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.stability_iff_posSpan",
+   "rh": "RH.ZQSwitch.OneWindow.stability_iff_posSpan",
+   "id": "RH_ZQSwitch_OneWindow_stability_iff_posSpan"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.stability_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.stability_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_stability_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.rh_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.rh_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_rh_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.mathlibRH_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.mathlibRH_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_mathlibRH_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.quad_rankOne",
+   "rh": "RH.ZQSwitch.OneWindow.quad_rankOne",
+   "id": "RH_ZQSwitch_OneWindow_quad_rankOne"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posM_iff_psd",
+   "rh": "RH.ZQSwitch.OneWindow.posM_iff_psd",
+   "id": "RH_ZQSwitch_OneWindow_posM_iff_psd"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posM_step_iff",
+   "rh": "RH.ZQSwitch.OneWindow.posM_step_iff",
+   "id": "RH_ZQSwitch_OneWindow_posM_step_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posSpan_step_iff",
+   "rh": "RH.ZQSwitch.OneWindow.posSpan_step_iff",
+   "id": "RH_ZQSwitch_OneWindow_posSpan_step_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.photon_whole_value",
+   "rh": "RH.ZQSwitch.OneWindow.photon_whole_value",
+   "id": "RH_ZQSwitch_OneWindow_photon_whole_value"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posM_iff_pfm_photon",
+   "rh": "RH.ZQSwitch.OneWindow.posM_iff_pfm_photon",
+   "id": "RH_ZQSwitch_OneWindow_posM_iff_pfm_photon"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posSpan_iff_photon_window",
+   "rh": "RH.ZQSwitch.OneWindow.posSpan_iff_photon_window",
+   "id": "RH_ZQSwitch_OneWindow_posSpan_iff_photon_window"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.weilForm_photon_window",
+   "rh": "RH.ZQSwitch.OneWindow.weilForm_photon_window",
+   "id": "RH_ZQSwitch_OneWindow_weilForm_photon_window"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.base_level_two_iff",
+   "rh": "RH.ZQSwitch.OneWindow.base_level_two_iff",
+   "id": "RH_ZQSwitch_OneWindow_base_level_two_iff"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.base_level_two_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.base_level_two_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_base_level_two_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.rankOne_agrees_on_photonFree",
+   "rh": "RH.ZQSwitch.OneWindow.rankOne_agrees_on_photonFree",
+   "id": "RH_ZQSwitch_OneWindow_rankOne_agrees_on_photonFree"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_add_rankOne",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_add_rankOne",
+   "id": "RH_ZQSwitch_OneWindow_pfm_add_rankOne"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.not_posM_add_rankOne",
+   "rh": "RH.ZQSwitch.OneWindow.not_posM_add_rankOne",
+   "id": "RH_ZQSwitch_OneWindow_not_posM_add_rankOne"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.photonFree_data_blind",
+   "rh": "RH.ZQSwitch.OneWindow.photonFree_data_blind",
+   "id": "RH_ZQSwitch_OneWindow_photonFree_data_blind"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.nondegOn_iff_energy",
+   "rh": "RH.ZQSwitch.OneWindow.nondegOn_iff_energy",
+   "id": "RH_ZQSwitch_OneWindow_nondegOn_iff_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.nondegAlong_of_energyAlong",
+   "rh": "RH.ZQSwitch.OneWindow.nondegAlong_of_energyAlong",
+   "id": "RH_ZQSwitch_OneWindow_nondegAlong_of_energyAlong"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_of_energy_dilation",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_of_energy_dilation",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_of_energy_dilation"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.rung_two_of_energy",
+   "rh": "RH.ZQSwitch.OneWindow.rung_two_of_energy",
+   "id": "RH_ZQSwitch_OneWindow_rung_two_of_energy"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.exists_pole_one",
+   "rh": "RH.ZQSwitch.OneWindow.exists_pole_one",
+   "id": "RH_ZQSwitch_OneWindow_exists_pole_one"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfm_of_bddBelow",
+   "rh": "RH.ZQSwitch.OneWindow.pfm_of_bddBelow",
+   "id": "RH_ZQSwitch_OneWindow_pfm_of_bddBelow"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.posM_iff_ge_neg_two",
+   "rh": "RH.ZQSwitch.OneWindow.posM_iff_ge_neg_two",
+   "id": "RH_ZQSwitch_OneWindow_posM_iff_ge_neg_two"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.inv_energy_le",
+   "rh": "RH.ZQSwitch.OneWindow.inv_energy_le",
+   "id": "RH_ZQSwitch_OneWindow_inv_energy_le"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.inv_energy_attained",
+   "rh": "RH.ZQSwitch.OneWindow.inv_energy_attained",
+   "id": "RH_ZQSwitch_OneWindow_inv_energy_attained"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.energy_change",
+   "rh": "RH.ZQSwitch.OneWindow.energy_change",
+   "id": "RH_ZQSwitch_OneWindow_energy_change"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.gram_two_sub",
+   "rh": "RH.ZQSwitch.OneWindow.gram_two_sub",
+   "id": "RH_ZQSwitch_OneWindow_gram_two_sub"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.energy_prime_two",
+   "rh": "RH.ZQSwitch.OneWindow.energy_prime_two",
+   "id": "RH_ZQSwitch_OneWindow_energy_prime_two"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.crossAutocorr_eq_zero_of_sep",
+   "rh": "RH.ZQSwitch.OneWindow.crossAutocorr_eq_zero_of_sep",
+   "id": "RH_ZQSwitch_OneWindow_crossAutocorr_eq_zero_of_sep"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.exists_window_pole_pos",
+   "rh": "RH.ZQSwitch.OneWindow.exists_window_pole_pos",
+   "id": "RH_ZQSwitch_OneWindow_exists_window_pole_pos"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.pfMat_of_bddBelow_span",
+   "rh": "RH.ZQSwitch.OneWindow.pfMat_of_bddBelow_span",
+   "id": "RH_ZQSwitch_OneWindow_pfMat_of_bddBelow_span"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.photonFree_of_bddBelow",
+   "rh": "RH.ZQSwitch.OneWindow.photonFree_of_bddBelow",
+   "id": "RH_ZQSwitch_OneWindow_photonFree_of_bddBelow"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.widen_core_of_bddBelow",
+   "rh": "RH.ZQSwitch.OneWindow.widen_core_of_bddBelow",
+   "id": "RH_ZQSwitch_OneWindow_widen_core_of_bddBelow"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.rh_iff_bddBelow",
+   "rh": "RH.ZQSwitch.OneWindow.rh_iff_bddBelow",
+   "id": "RH_ZQSwitch_OneWindow_rh_iff_bddBelow"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.weilForm_ge_of_magicP",
+   "rh": "RH.ZQSwitch.OneWindow.weilForm_ge_of_magicP",
+   "id": "RH_ZQSwitch_OneWindow_weilForm_ge_of_magicP"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.energy_le_of_magicP",
+   "rh": "RH.ZQSwitch.OneWindow.energy_le_of_magicP",
+   "id": "RH_ZQSwitch_OneWindow_energy_le_of_magicP"
+  },
+  {
+   "module": "Plans.Nov07.OneWindow",
+   "src": "RH.ZQSwitch.OneWindow.fullLevel_of_magicP",
+   "rh": "RH.ZQSwitch.OneWindow.fullLevel_of_magicP",
+   "id": "RH_ZQSwitch_OneWindow_fullLevel_of_magicP"
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "src": "RH.ZQSwitch.Rung.spectral_cos_ge",
+   "rh": "RH.ZQSwitch.Rung.spectral_cos_ge",
+   "id": "RH_ZQSwitch_Rung_spectral_cos_ge"
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "src": "RH.ZQSwitch.Rung.spectral_cossum_ge",
+   "rh": "RH.ZQSwitch.Rung.spectral_cossum_ge",
+   "id": "RH_ZQSwitch_Rung_spectral_cossum_ge"
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "src": "RH.ZQSwitch.Rung.Kx_succ",
+   "rh": "RH.ZQSwitch.Rung.Kx_succ",
+   "id": "RH_ZQSwitch_Rung_Kx_succ"
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "src": "RH.ZQSwitch.Rung.weilForm_ge_of_rungMagic",
+   "rh": "RH.ZQSwitch.Rung.weilForm_ge_of_rungMagic",
+   "id": "RH_ZQSwitch_Rung_weilForm_ge_of_rungMagic"
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "src": "RH.ZQSwitch.Rung.widen_core_of_rungMagic",
+   "rh": "RH.ZQSwitch.Rung.widen_core_of_rungMagic",
+   "id": "RH_ZQSwitch_Rung_widen_core_of_rungMagic"
+  },
+  {
+   "module": "Plans.Nov07.RungMagic",
+   "src": "RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic",
+   "rh": "RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic",
+   "id": "RH_ZQSwitch_Rung_riemannHypothesis_of_rungMagic"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}

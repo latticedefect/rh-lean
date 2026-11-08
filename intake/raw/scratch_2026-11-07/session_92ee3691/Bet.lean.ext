@@ -1,0 +1,278 @@
+FILE intake/raw/plans_2026-11-01/bet/Bet.lean 890
+L42 [def] RH.Bet.D2.primeSym 
+L46 [def] RH.Bet.D2.weilKernel 
+L50 [theorem] RH.Bet.D2.ft_conv  || COPY_IN_OTHER_INTAKE RH.Counting.Door2Verbatim.ft_conv [intake/raw/plans_2026-11-01/counting/Counting.lean]; RH.Door2.ft_conv [intake/raw/plans_2026-1
+   theorem ft_conv {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ξ : ℝ) : 𝓕 (fun u : ℝ => ((RH.WeilParity.conv g g u : ℝ) : ℂ)) ξ = (((RH.Thesis.cosTransform g (2 * Real.pi * ξ)) ^ 2 : ℝ) : ℂ) 
+   DOC:/-! Fourier inversion for the autocorrelation of a window (filled). -/
+L67 [theorem] RH.Bet.D2.cosTransform_continuous_aux  || IN_DAG RH.Thesis.LevyEnergy.cosTransform_continuous [Vendor.Nov02.LevyEnergy]; RH.ConnectWeil.cosTransform_continuous [Vendor.Nov01.ConnectWeil]; RH.C
+   theorem cosTransform_continuous_aux {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Continuous (RH.Thesis.cosTransform g) 
+   DOC:
+L70 [theorem] RH.Bet.D2.autocorr_inv  || COPY_IN_OTHER_INTAKE RH.Counting.Door2Verbatim.autocorr_inv [intake/raw/plans_2026-11-01/counting/Counting.lean]; RH.Door2.autocorr_inv [intake/raw/pl
+   theorem autocorr_inv {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : RH.WeilParity.conv g g t = (1 / (2 * Real.pi)) * ∫ r : ℝ, RH.Thesis.cosTransform g r ^ 2 * Real.cos (r * t) 
+   DOC:
+L130 [theorem] RH.Bet.D2.autocorr_fourier_proof  || IN_DAG RH.Thesis.LevyEnergy.autocorr_eq_spectral_real_vendored [Vendor.Nov02.LevyEnergy]; RH.Thesis.LevyEnergy.autocorr_eq_spectral_real [Theorems.Thm
+   theorem autocorr_fourier_proof {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t) 
+   DOC:
+L154 [theorem] RH.Bet.D2.autocorr_fourier  || IN_DAG RH.Thesis.LevyEnergy.autocorr_eq_spectral_real_vendored [Vendor.Nov02.LevyEnergy]; RH.Thesis.LevyEnergy.autocorr_eq_spectral_real [Theorems.Thm
+   theorem autocorr_fourier {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t) 
+   DOC:/-- Fourier inversion of the autocorrelation of a window: `A_g(t) = (1/π) ∫₀^∞ ĝ(τ)² cos(τt) dτ`. (Filled. The sealed golden-kernel lemmas take it as a hypothesis `hinv`.) -/
+L158 [theorem] RH.Bet.D2.integrable_sq_cos  || COPY_IN_OTHER_INTAKE RH.Counting.Door2Verbatim.integrable_sq_cos [intake/raw/plans_2026-11-01/counting/Counting.lean]; RH.Door2.integrable_sq_cos [int
+   theorem integrable_sq_cos {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : Integrable (fun r : ℝ => RH.Thesis.cosTransform g r ^ 2 * Real.cos (r * t)) 
+   DOC:
+L170 [theorem] RH.Bet.D2.primeComb_fourier  || COPY_IN_OTHER_INTAKE RH.Counting.Door2Verbatim.primeComb_fourier [intake/raw/plans_2026-11-01/counting/Counting.lean]; RH.Door2.primeComb_fourier [int
+   theorem primeComb_fourier {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) : primeComb x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * primeSym x τ 
+   DOC:/-- The prime comb in Fourier form. -/
+L189 [theorem] RH.Bet.D2.weilForm_fourier  || COPY_IN_OTHER_INTAKE RH.Counting.Door2Verbatim.weilForm_fourier [intake/raw/plans_2026-11-01/counting/Counting.lean]; RH.Door2.weilForm_fourier [intak
+   theorem weilForm_fourier {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * weilKernel x τ 
+   DOC:/-- **Photon-free form as one Fourier integral**: `W_x(g) = (1/π) ∫₀^∞ ĝ(τ)² (k(τ) − 2 P_x(τ)) dτ` for a window of level `x` with zero pole moment. -/
+L232 [theorem] RH.Bet.integrableOn_sq_primeSym  || COPY_IN_OTHER_INTAKE RH.Counting.B.integrableOn_sq_primeSym [intake/raw/plans_2026-11-01/counting/Counting.lean]
+   theorem integrableOn_sq_primeSym {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (x : ℝ) : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * primeSym x τ) (Set.Ioi 0) 
+   DOC:/-! ## Section A: the frequency split -/
+L246 [theorem] RH.Bet.integrableOn_sq_arch  || NEW 
+   theorem integrableOn_sq_arch {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * archKernel τ) (Set.Ioi 0) 
+   DOC:
+L251 [theorem] RH.Bet.integrableOn_sq_weilKernel  || NEW 
+   theorem integrableOn_sq_weilKernel {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (x : ℝ) : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * weilKernel x τ) (Set.Ioi 0) 
+   DOC:
+L258 [def] RH.Bet.IR 
+L262 [def] RH.Bet.UV 
+L266 [theorem] RH.Bet.weilForm_split  || NEW 
+   theorem weilForm_split {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) {T : ℝ} (hT : 0 ≤ T) : weilForm x g = IR x T g + UV x T g 
+   DOC:/-- **The frequency-split identity**: `W_x(g) = IR_T(g) + UV_T(g)` for every cut `T ≥ 0`. -/
+L278 [def] RH.Bet.Sx 
+L280 [theorem] RH.Bet.Sx_nonneg  || NEW 
+   theorem Sx_nonneg (x : ℝ) : 0 ≤ Sx x 
+   DOC:
+L283 [theorem] RH.Bet.abs_primeSym_le  || NEW 
+   theorem abs_primeSym_le (x τ : ℝ) : |primeSym x τ| ≤ Sx x 
+   DOC:
+L291 [theorem] RH.Bet.lorentz_ge  || NEW 
+   theorem lorentz_ge {a s : ℝ} (ha : 0 < a) (h : a ≤ s) : 1 / (2 * a) ≤ 1 / a - a / (a ^ 2 + s ^ 2) 
+   DOC:
+L298 [theorem] RH.Bet.termK_ge_half  || NEW 
+   theorem termK_ge_half {n : ℕ} {τ : ℝ} (h : (n : ℝ) + 1 / 4 ≤ τ / 2) : 1 / (2 * ((n : ℝ) + 1)) ≤ RH.Thesis.CC.termK n τ 
+   DOC:
+L309 [theorem] RH.Bet.archKernel_ge_log  || NEW 
+   theorem archKernel_ge_log {τ : ℝ} (hτ : 0 < τ) : -5.39 + (1 / 2) * Real.log (τ / 2) ≤ archKernel τ 
+   DOC:/-- **A lower bound for the archimedean kernel**: `k(τ) ≥ −5.39 + ½ log(τ/2)` for `τ > 0`. (The true growth is `log(τ/2π)`; the factor ½ is the price of a cheap Lorentzian estimate.) -/
+L340 [theorem] RH.Bet.archKernel_ge_zero_val  || NEW 
+   theorem archKernel_ge_zero_val {τ : ℝ} (hτ : 0 ≤ τ) : -5.39 < archKernel τ 
+   DOC:
+L347 [theorem] RH.Bet.weilKernel_ge_floor  || NEW 
+   theorem weilKernel_ge_floor (x : ℝ) {τ : ℝ} (hτ : 0 ≤ τ) : -(5.39 + 2 * Sx x) ≤ weilKernel x τ 
+   DOC:/-- The Weil kernel is bounded below by `-(5.39 + 2 S(x))` on all of `τ ≥ 0` (infrared floor). -/
+L353 [def] RH.Bet.mLow 
+L355 [theorem] RH.Bet.weilKernel_ge_mLow  || NEW 
+   theorem weilKernel_ge_mLow (x : ℝ) {T τ : ℝ} (hT : 0 < T) (hτ : T ≤ τ) : mLow x T ≤ weilKernel x τ 
+   DOC:
+L362 [def] RH.Bet.Tcut 
+L364 [theorem] RH.Bet.Tcut_pos  || NEW 
+   theorem Tcut_pos (x : ℝ) : 0 < Tcut x 
+   DOC:
+L366 [theorem] RH.Bet.mLow_Tcut  || NEW 
+   theorem mLow_Tcut (x : ℝ) : mLow x (Tcut x) = 0 
+   DOC:
+L373 [theorem] RH.Bet.S1_uv_dominance  || NEW 
+   theorem S1_uv_dominance (x : ℝ) {τ : ℝ} (hτ : Tcut x ≤ τ) : 2 * primeSym x τ ≤ archKernel τ 
+   DOC:/-- **S1 (UV dominance)**: for `τ ≥ T(x)`, `k(τ) ≥ 2 P_x(τ)` pointwise; in fact `k(τ) − 2P_x(τ) ≥ ½ log(τ/T(x))`. -/
+L378 [theorem] RH.Bet.S1_weilKernel_nonneg  || NEW 
+   theorem S1_weilKernel_nonneg (x : ℝ) {τ : ℝ} (hτ : Tcut x ≤ τ) : 0 ≤ weilKernel x τ 
+   DOC:
+L383 [theorem] RH.Bet.sum_inv_sqrt_le  || NEW 
+   theorem sum_inv_sqrt_le (N : ℕ) : ∑ n ∈ Finset.range N, 1 / Real.sqrt ((n : ℝ) + 1) ≤ 2 * Real.sqrt N 
+   DOC:/-- Crude size of the threshold: `S(x) ≤ 2 √x log x` (so `T(x) ≤ 2 exp(10.78 + 8 √x log x)`). -/
+L404 [def] RH.Bet.Kpos 
+L407 [def] RH.Bet.Kneg 
+L409 [theorem] RH.Bet.Kneg_eq  || NEW 
+   theorem Kneg_eq (x τ : ℝ) : Kneg x τ = max (-(weilKernel x τ)) 0 
+   DOC:
+L412 [theorem] RH.Bet.Kpos_nonneg  || NEW 
+   theorem Kpos_nonneg (x τ : ℝ) : 0 ≤ Kpos x τ 
+   DOC:
+L413 [theorem] RH.Bet.Kneg_nonneg  || NEW 
+   theorem Kneg_nonneg (x τ : ℝ) : 0 ≤ Kneg x τ 
+   DOC:
+L415 [theorem] RH.Bet.Kneg_eq_zero_of_ge  || NEW 
+   theorem Kneg_eq_zero_of_ge (x : ℝ) {τ : ℝ} (hτ : Tcut x ≤ τ) : Kneg x τ = 0 
+   DOC:
+L420 [theorem] RH.Bet.sq_mul_posneg  || NEW 
+   theorem sq_mul_posneg (a K : ℝ) : a * K = a * max K 0 - a * max (-K) 0 
+   DOC:
+L423 [theorem] RH.Bet.integrableOn_sqKpos  || NEW 
+   theorem integrableOn_sqKpos {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (x : ℝ) {s : Set ℝ} (hs : s ⊆ Set.Ioi 0) (hms : MeasurableSet s) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Kpos x τ) s 
+   DOC:
+L432 [theorem] RH.Bet.integrableOn_sqKneg  || NEW 
+   theorem integrableOn_sqKneg {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (x : ℝ) {s : Set ℝ} (hs : s ⊆ Set.Ioi 0) (hms : MeasurableSet s) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Kneg x τ) s 
+   DOC:
+L441 [theorem] RH.Bet.setIntegral_posneg  || NEW 
+   theorem setIntegral_posneg {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (x : ℝ) {s : Set ℝ} (hs : s ⊆ Set.Ioi 0) (hms : MeasurableSet s) : ∫ τ in s, cosTransform g τ ^ 2 * weilKernel x τ = (∫ τ in s, cosTransform g τ ^ 2 * Kpos x τ) - ∫ τ in s, cosTransform g τ ^ 2 * Kneg x τ 
+   DOC:
+L451 [def] RH.Bet.PFAt 
+L457 [def] RH.Bet.S3 
+L463 [theorem] RH.Bet.weilForm_posneg  || NEW 
+   theorem weilForm_posneg {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : weilForm x g = (1 / Real.pi) * ((∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Kpos x τ) - ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Kneg x τ) 
+   DOC:/-- `W_x(g) = (1/π)(∫ ĝ² K₊ − ∫ ĝ² K₋)` over the whole ray. -/
+L469 [theorem] RH.Bet.pfAt_iff_full  || NEW 
+   theorem pfAt_iff_full (x : ℝ) : PFAt x ↔ ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Kneg x τ ≤ ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Kpos x τ 
+   DOC:/-- Photon-free positivity at level `x` is equivalent to `∫_{(0,∞)} ĝ² K₋ ≤ ∫_{(0,∞)} ĝ² K₊` for all windows. -/
+L485 [theorem] RH.Bet.S3_of_pfAt  || NEW 
+   theorem S3_of_pfAt {x : ℝ} (h : PFAt x) {T : ℝ} (_hT : 0 ≤ T) : S3 x T 
+   DOC:/-- **Photon-free positivity implies S3 at every cut `T ≥ 0`.** -/
+L495 [theorem] RH.Bet.pfAt_of_S3  || NEW 
+   theorem pfAt_of_S3 {x T : ℝ} (hT : Tcut x ≤ T) (h : S3 x T) : PFAt x 
+   DOC:/-- **S3 at a cut `T ≥ T(x)` implies photon-free positivity at level `x`.** (Uses S1: the negative part of the kernel vanishes above `T(x)`, so the left-hand side of S3 is the whole negative energy.) -/
+L510 [theorem] RH.Bet.S3_iff_pfAt  || NEW 
+   theorem S3_iff_pfAt {x T : ℝ} (hT : Tcut x ≤ T) : S3 x T ↔ PFAt x 
+   DOC:/-- **S3 is exactly photon-free positivity** (at any cut `T ≥ T(x)`): the compensation inequality is the whole problem, with nothing removed by the frequency split. -/
+L514 [theorem] RH.Bet.photonFree_iff_S3  || NEW 
+   theorem photonFree_iff_S3 : RH.Thesis.PhotonFree.PhotonFreePositivity ↔ ∀ x : ℝ, 1 < x → S3 x (Tcut x) 
+   DOC:/-- Globally: `PhotonFreePositivity ↔ ∀ x > 1, S3 x (T(x))`. -/
+L520 [theorem] RH.Bet.IR_nonneg_iff_local  || NEW 
+   theorem IR_nonneg_iff_local {x T : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : 0 ≤ IR x T g ↔ ∫ τ in Set.Ioc (0 : ℝ) T, cosTransform g τ ^ 2 * Kneg x τ ≤ ∫ τ in Set.Ioc (0 : ℝ) T, cosTransform g τ ^ 2 * Kpos x τ 
+   DOC:/-- The *local* form of S3 (right-hand side also restricted to `(0,T]`) is `IR_T ≥ 0`, which is *sufficient* for photon-free positivity once `T ≥ T(x)` (UV is nonnegative by S1), and a priori strictly stronger. -/
+L531 [theorem] RH.Bet.UV_nonneg  || NEW 
+   theorem UV_nonneg {x T : ℝ} {g : ℝ → ℝ} (hT : Tcut x ≤ T) : 0 ≤ UV x T g 
+   DOC:
+L536 [theorem] RH.Bet.pfAt_of_IR_nonneg  || NEW 
+   theorem pfAt_of_IR_nonneg {x T : ℝ} (hT : Tcut x ≤ T) (h : ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ IR x T g) : PFAt x 
+   DOC:
+L545 [def] RH.Bet.Uen 
+L548 [def] RH.Bet.Len 
+L551 [def] RH.Bet.kappa 
+L553 [theorem] RH.Bet.kappa_pos  || NEW 
+   theorem kappa_pos (x : ℝ) : 0 < kappa x 
+   DOC:
+L555 [theorem] RH.Bet.Uen_nonneg  || NEW 
+   theorem Uen_nonneg (T : ℝ) (g : ℝ → ℝ) : 0 ≤ Uen T g 
+   DOC:
+L557 [theorem] RH.Bet.Len_nonneg  || NEW 
+   theorem Len_nonneg (T : ℝ) (g : ℝ → ℝ) : 0 ≤ Len T g 
+   DOC:
+L561 [theorem] RH.Bet.weilForm_ge_energy  || NEW 
+   theorem weilForm_ge_energy {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) {T : ℝ} (hT : 0 < T) : (1 / Real.pi) * (mLow x T * Uen T g - kappa x * Len T g) ≤ weilForm x g 
+   DOC:/-- **The two-sided energy estimate**: `π W_x(g) ≥ m_x(T)·U_T(g) − κ(x)·L_T(g)`. -/
+L589 [def] RH.Bet.LeakAt 
+L593 [theorem] RH.Bet.pfAt_of_S1_S2  || NEW 
+   theorem pfAt_of_S1_S2 {x T : ℝ} (hT : 0 < T) (h : LeakAt x T) : PFAt x 
+   DOC:/-- **S1 + S2 ⟹ photon-free positivity at level `x`.** (This is what the bet would deliver.) -/
+L600 [theorem] RH.Bet.sum_Icc_inv_sqrt_le  || NEW 
+   theorem sum_Icc_inv_sqrt_le (N : ℕ) : ∑ n ∈ Finset.Icc 1 N, 1 / Real.sqrt (n : ℝ) ≤ 2 * Real.sqrt N 
+   DOC:/-- `Σ_{n=1}^N 1/√n ≤ 2√N`, the `Icc` form of `sum_inv_sqrt_le`. -/
+L610 [theorem] RH.Bet.Sx_le  || NEW 
+   theorem Sx_le {x : ℝ} (hx : 1 ≤ x) : Sx x ≤ 2 * Real.sqrt x * Real.log x 
+   DOC:/-- **Size of the threshold**: `S(x) ≤ 2 √x log x` for `x ≥ 1`, so `T(x) ≤ 2 exp(10.78 + 8 √x log x)`. (The prime number theorem gives `S(x) ~ 2√x`, hence `log T(x) ~ 8 √x`; the cheap Lorentzian bound in `archKernel_ge_log` loses a factor 2 against the true `l
+L637 [theorem] RH.Bet.tendsto_Ioc_integral  || NEW 
+   theorem tendsto_Ioc_integral {φ : ℝ → ℝ} (hφ : IntegrableOn φ (Set.Ioi 0)) : Tendsto (fun T => ∫ τ in Set.Ioc (0 : ℝ) T, φ τ) atTop (𝓝 (∫ τ in Set.Ioi (0 : ℝ), φ τ)) 
+   DOC:/-- For `φ` integrable on `(0,∞)`, `∫_{(0,T]} φ → ∫_{(0,∞)} φ`. -/
+L645 [theorem] RH.Bet.tendsto_Ioi_tail  || NEW 
+   theorem tendsto_Ioi_tail {φ : ℝ → ℝ} (hφ : IntegrableOn φ (Set.Ioi 0)) : Tendsto (fun T => ∫ τ in Set.Ioi T, φ τ) atTop (𝓝 0) 
+   DOC:/-- The tail `∫_{(T,∞)} φ → 0`. -/
+L657 [theorem] RH.Bet.UV_tendsto_zero  || NEW 
+   theorem UV_tendsto_zero {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Tendsto (fun T => UV x T g) atTop (𝓝 0) 
+   DOC:/-- **High frequencies carry no information about a fixed window**: `UV_T(g) → 0` and `IR_T(g) → W_x(g)`. -/
+L662 [theorem] RH.Bet.IR_tendsto_weilForm  || NEW 
+   theorem IR_tendsto_weilForm {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : Tendsto (fun T => IR x T g) atTop (𝓝 (weilForm x g)) 
+   DOC:
+L668 [theorem] RH.Bet.isWindow_mono  || COPY_IN_OTHER_INTAKE RH.Door2.isWindow_mono [intake/raw/plans_2026-11-01/doors/door2/Door2.lean]
+   theorem isWindow_mono {x y : ℝ} (hxy : x ≤ y) (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : IsWindow y g 
+   DOC:
+L675 [theorem] RH.Bet.no_uniform_leakage  || NEW 
+   theorem no_uniform_leakage {x0 : ℝ} {G : ℝ → ℝ} (hG : IsWindow x0 G) (hpos : 0 < ∫ w, G w ^ 2) {c : ℝ} (hc : 0 < c) : ∃ T0 : ℝ, ∀ T, T0 ≤ T → Uen T G < c * Len T G 
+   DOC:/-- **No leakage constant exists.** For every window `G ≠ 0` and every `c > 0`, the high-frequency energy of `G` above `T` is eventually below `c` times its low-frequency energy. -/
+L696 [theorem] RH.Bet.energy_violation  || NEW 
+   theorem energy_violation {x0 : ℝ} {G : ℝ → ℝ} (hG : IsWindow x0 G) (hpos : 0 < ∫ w, G w ^ 2) : ∃ T0 : ℝ, 0 < T0 ∧ ∀ x, ∀ T, T0 ≤ T → mLow x T * Uen T G < kappa x * Len T G 
+   DOC:/-- **S2 fails at the strength S1 needs.** Let `G` be a photon-free window at some level `x0`, not identically zero. Then there is a single `T0` (depending on `G` only) such that for *every* level `x ≥ x0` and *every* cut `T ≥ T0` the leakage requirement `κ(x)
+L734 [theorem] RH.Bet.not_leakAt_of_window  || NEW 
+   theorem not_leakAt_of_window {x0 : ℝ} (hx0 : 1 < x0) {G : ℝ → ℝ} (hG : IsWindow x0 G) (hp : poleMoment G = 0) (hpos : 0 < ∫ w, G w ^ 2) : ∃ T0 : ℝ, 0 < T0 ∧ ∀ x, x0 ≤ x → ∀ T, T0 ≤ T → ¬ LeakAt x T 
+   DOC:/-- The `Len`/`Uen` form: for a photon-free window, `LeakAt` fails for all `x ≥ x0` and all `T ≥ T0`. -/
+L748 [def] RH.Bet.bumpF 
+L751 [def] RH.Bet.B1 
+L754 [def] RH.Bet.B2 
+L756 [theorem] RH.Bet.B1_smooth  || NEW 
+   theorem B1_smooth : ContDiff ℝ (⊤ : ℕ∞) B1 
+   DOC:
+L759 [theorem] RH.Bet.B2_smooth  || NEW 
+   theorem B2_smooth : ContDiff ℝ (⊤ : ℕ∞) B2 
+   DOC:
+L762 [theorem] RH.Bet.B1_even  || NEW 
+   theorem B1_even (w : ℝ) : B1 (-w) = B1 w 
+   DOC:
+L765 [theorem] RH.Bet.B2_even  || NEW 
+   theorem B2_even (w : ℝ) : B2 (-w) = B2 w 
+   DOC:
+L768 [theorem] RH.Bet.bumpF_zero_of  || NEW 
+   theorem bumpF_zero_of {w : ℝ} (h : 2 ≤ |w|) : bumpF w = 0 
+   DOC:
+L772 [theorem] RH.Bet.B1_zero_of  || NEW 
+   theorem B1_zero_of {w : ℝ} (h : 2 ≤ |w|) : B1 w = 0 
+   DOC:
+L776 [theorem] RH.Bet.B2_zero_of  || NEW 
+   theorem B2_zero_of {w : ℝ} (h : 4 ≤ |w|) : B2 w = 0 
+   DOC:
+L781 [theorem] RH.Bet.B1_nonneg  || NEW 
+   theorem B1_nonneg (w : ℝ) : 0 ≤ B1 w 
+   DOC:
+L783 [theorem] RH.Bet.B2_nonneg  || NEW 
+   theorem B2_nonneg (w : ℝ) : 0 ≤ B2 w 
+   DOC:
+L785 [theorem] RH.Bet.B1_zero_val  || NEW 
+   theorem B1_zero_val : B1 0 = 2 
+   DOC:
+L789 [theorem] RH.Bet.B2_zero_val  || NEW 
+   theorem B2_zero_val : B2 0 = 2 
+   DOC:
+L791 [theorem] RH.Bet.B1_three  || NEW 
+   theorem B1_three : B1 3 = 0 
+   DOC:
+L793 [theorem] RH.Bet.B2_three_pos  || NEW 
+   theorem B2_three_pos : 0 < B2 3 
+   DOC:
+L799 [theorem] RH.Bet.B1_cont  || NEW 
+   theorem B1_cont : Continuous B1 
+   DOC:
+L800 [theorem] RH.Bet.B2_cont  || NEW 
+   theorem B2_cont : Continuous B2 
+   DOC:
+L802 [theorem] RH.Bet.B1_cs  || NEW 
+   theorem B1_cs : HasCompactSupport B1 
+   DOC:
+L808 [theorem] RH.Bet.B2_cs  || NEW 
+   theorem B2_cs : HasCompactSupport B2 
+   DOC:
+L814 [theorem] RH.Bet.poleInt_B1  || NEW 
+   theorem poleInt_B1 : Integrable (fun w => B1 w * Real.exp (-w / 2)) 
+   DOC:
+L817 [theorem] RH.Bet.poleInt_B2  || NEW 
+   theorem poleInt_B2 : Integrable (fun w => B2 w * Real.exp (-w / 2)) 
+   DOC:
+L820 [theorem] RH.Bet.M1_pos  || NEW 
+   theorem M1_pos : 0 < poleMoment B1 
+   DOC:
+L826 [theorem] RH.Bet.M2_pos  || NEW 
+   theorem M2_pos : 0 < poleMoment B2 
+   DOC:
+L833 [def] RH.Bet.G0 
+L835 [theorem] RH.Bet.G0_pole  || NEW 
+   theorem G0_pole : poleMoment G0 = 0 
+   DOC:
+L844 [theorem] RH.Bet.G0_cont  || NEW 
+   theorem G0_cont : Continuous G0 
+   DOC:
+L847 [theorem] RH.Bet.G0_zero_of  || NEW 
+   theorem G0_zero_of {w : ℝ} (h : 4 ≤ |w|) : G0 w = 0 
+   DOC:
+L851 [theorem] RH.Bet.G0_cs  || NEW 
+   theorem G0_cs : HasCompactSupport G0 
+   DOC:
+L857 [theorem] RH.Bet.G0_window  || NEW 
+   theorem G0_window {x : ℝ} (hx : Real.exp 8 ≤ x) : IsWindow x G0 
+   DOC:
+L865 [theorem] RH.Bet.G0_int_pos  || NEW 
+   theorem G0_int_pos : 0 < ∫ w, G0 w ^ 2 
+   DOC:
+L875 [theorem] RH.Bet.exists_photonFree_window  || NEW 
+   theorem exists_photonFree_window : ∃ G : ℝ → ℝ, (∀ x : ℝ, Real.exp 8 ≤ x → IsWindow x G) ∧ poleMoment G = 0 ∧ 0 < ∫ w, G w ^ 2 
+   DOC:/-- **A nonzero photon-free window exists at every level `x ≥ e^8`.** -/
+L882 [theorem] RH.Bet.bet_S2_fails  || NEW 
+   theorem bet_S2_fails : ∃ T0 : ℝ, 0 < T0 ∧ ∀ x : ℝ, Real.exp 8 ≤ x → ∀ T : ℝ, T0 ≤ T → ¬ LeakAt x T 
+   DOC:/-- **The bet fails: for every level `x ≥ e^8` and every cut `T ≥ T₀` (one absolute `T₀`), the leakage requirement S2 is false.** Hence S1 + S2 can never certify photon-free positivity through `pfAt_of_S1_S2` once `T₀ ≤ T(x)`. -/

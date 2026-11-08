@@ -1,0 +1,87 @@
+FILE intake/raw/plans_2026-11-01/specz_examples/SpecGraphExamples.lean 321
+L35 [structure] RH.Paths.SpecZ.Examples.SpecGraph 
+L48 [theorem] RH.Paths.SpecZ.Examples.SpecGraph.nonneg  || NEW 
+   theorem SpecGraph.nonneg (S : SpecGraph Q c) (v : n → ℝ) (hv : c ⬝ᵥ v = 0) : 0 ≤ v ⬝ᵥ (Q *ᵥ v) 
+   DOC:/-- A `SpecGraph` object forces `Q ⪰ 0` on the photon-free vectors. -/
+L52 [theorem] RH.Paths.SpecZ.Examples.SpecGraph.isEmpty_of_neg  || NEW 
+   theorem SpecGraph.isEmpty_of_neg (v : n → ℝ) (hv : c ⬝ᵥ v = 0) (hneg : v ⬝ᵥ (Q *ᵥ v) < 0) : IsEmpty (SpecGraph Q c) 
+   DOC:/-- **Detection of failure.** A photon-free `v` with `vᵀ Q v < 0` rules out every `SpecGraph` object. -/
+L64 [def] RH.Paths.SpecZ.Examples.B167 
+L67 [def] RH.Paths.SpecZ.Examples.m167 
+L70 [def] RH.Paths.SpecZ.Examples.Q167 
+L74 [def] RH.Paths.SpecZ.Examples.N167R 
+L76 [theorem] RH.Paths.SpecZ.Examples.N167R_eq  || NEW 
+   theorem N167R_eq : N167R = N167.map (Rat.cast : ℚ → ℝ) 
+   DOC:
+L84 [def] RH.Paths.SpecZ.Examples.sqrtD 
+L87 [def] RH.Paths.SpecZ.Examples.S167 
+L91 [def] RH.Paths.SpecZ.Examples.U167 
+L94 [theorem] RH.Paths.SpecZ.Examples.norm_sq_U167  || NEW 
+   theorem norm_sq_U167 (v : Fin 15 → ℝ) : ‖U167 v‖ ^ 2 = ∑ i, (S167 *ᵥ v) i ^ 2 
+   DOC:
+L99 [theorem] RH.Paths.SpecZ.Examples.N167R_form  || NEW 
+   theorem N167R_form (v : Fin 15 → ℝ) : v ⬝ᵥ (N167R *ᵥ v) = ‖U167 v‖ ^ 2 
+   DOC:/-- `vᵀ N v = ‖U v‖²` for EVERY `v`: the sealed `L D Lᵀ` certificate, as a squared norm. -/
+L111 [theorem] RH.Paths.SpecZ.Examples.Q167_form_eq  || NEW 
+   theorem Q167_form_eq (v : Fin 15 → ℝ) (hv : m167 ⬝ᵥ v = 0) : v ⬝ᵥ (Q167 *ᵥ v) = v ⬝ᵥ (N167R *ᵥ v) 
+   DOC:/-- On photon-free (mass-orthogonal) `v`, `vᵀ Q v = vᵀ N v`. -/
+L119 [def] RH.Paths.SpecZ.Examples.specGraph167 
+L126 [theorem] RH.Paths.SpecZ.Examples.ramanujan167_form_nonneg  || NEW 
+   theorem ramanujan167_form_nonneg (v : Fin 15 → ℝ) (hv : m167 ⬝ᵥ v = 0) : 0 ≤ v ⬝ᵥ (Q167 *ᵥ v) 
+   DOC:/-- Corollary through the spec: the quadratic form `vᵀ M (8 − B²) v` is nonnegative on photon-free `v` (the Ramanujan positivity at `p = 2`, as a consequence of being a squared norm). -/
+L131 [theorem] RH.Paths.SpecZ.Examples.ramanujan167_via_spec  || NEW 
+   theorem ramanujan167_via_spec (v : Fin 15 → ℝ) (lam : ℝ) (hv : B167 *ᵥ v = lam • v) (hperp : m167 ⬝ᵥ v = 0) (hne : v ≠ 0) : lam ^ 2 ≤ 8 
+   DOC:/-- The sealed Ramanujan bound `λ² ≤ 8` for a photon-free eigenvector, recovered from the squared-norm form (`Q167` on an eigenvector is `83 (8 − λ²) Σ mᵢ vᵢ²`, `qform_N`). -/
+L157 [theorem] RH.Paths.SpecZ.Examples.SpecGraph.isEmpty_of_int_neg  || NEW 
+   theorem SpecGraph.isEmpty_of_int_neg {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ) (cz v : n → ℤ) (hc : cz ⬝ᵥ v = 0) (hneg : v ⬝ᵥ (A *ᵥ v) < 0) : IsEmpty (SpecGraph (A.map (Int.cast : ℤ → ℝ)) (fun i => (cz i : ℝ))) 
+   DOC:/-- Integer certificates push to the real statement. -/
+L167 [def] RH.Paths.SpecZ.Examples.twoK4 
+L170 [def] RH.Paths.SpecZ.Examples.Q_twoK4 
+L173 [def] RH.Paths.SpecZ.Examples.v_twoK4 
+L175 [theorem] RH.Paths.SpecZ.Examples.twoK4_photonFree  || NEW 
+   theorem twoK4_photonFree : (fun _ : Fin 8 => (1 : ℤ)) ⬝ᵥ v_twoK4 = 0 
+   DOC:
+L177 [theorem] RH.Paths.SpecZ.Examples.twoK4_eigen  || NEW 
+   theorem twoK4_eigen : twoK4 *ᵥ v_twoK4 = (3 : ℤ) • v_twoK4 
+   DOC:
+L180 [theorem] RH.Paths.SpecZ.Examples.twoK4_neg  || NEW 
+   theorem twoK4_neg : v_twoK4 ⬝ᵥ (Q_twoK4 *ᵥ v_twoK4) = -8 
+   DOC:/-- `vᵀ (8 − B²) v = 64 − 9 · 8 = −8 < 0`. -/
+L184 [theorem] RH.Paths.SpecZ.Examples.no_specGraph_twoK4  || NEW 
+   theorem no_specGraph_twoK4 : IsEmpty (SpecGraph (Q_twoK4.map (Int.cast : ℤ → ℝ)) (fun _ => ((1 : ℤ) : ℝ))) 
+   DOC:/-- **Example 3a (FAIL).** No graph-cohomology object exists for two copies of `K₄`: the form is negative on a photon-free vector. -/
+L191 [def] RH.Paths.SpecZ.Examples.Q_167_bad 
+L195 [def] RH.Paths.SpecZ.Examples.gold2 
+L198 [theorem] RH.Paths.SpecZ.Examples.gold2_photonFree  || NEW 
+   theorem gold2_photonFree : mass167 ⬝ᵥ gold2 = 0 
+   DOC:
+L202 [theorem] RH.Paths.SpecZ.Examples.gold2_neg  || NEW 
+   theorem gold2_neg : gold2 ⬝ᵥ (Q_167_bad *ᵥ gold2) = -12 
+   DOC:/-- `vᵀ M (1 − B²) v = 12 − 24 = −12`. -/
+L207 [theorem] RH.Paths.SpecZ.Examples.no_specGraph_167_bound1  || NEW 
+   theorem no_specGraph_167_bound1 : IsEmpty (SpecGraph (Q_167_bad.map (Int.cast : ℤ → ℝ)) (fun i => ((mass167 i : ℤ) : ℝ))) 
+   DOC:/-- **Example 3b (FAIL).** With the bound `8` replaced by `1`, no object exists at 167 either: the golden eigenvalue (`λ² = φ² ≈ 2.618 > 1`) violates it. The same graph PASSES with `8` (`specGraph167`). -/
+L222 [def] RH.Paths.SpecZ.Examples.Pre 
+L224 [instance] RH.Paths.SpecZ.Examples.(B 
+L225 [instance] RH.Paths.SpecZ.Examples.(B 
+L227 [def] RH.Paths.SpecZ.Examples.mkPre 
+L231 [def] RH.Paths.SpecZ.Examples.preCore 
+L240 [theorem] RH.Paths.SpecZ.Examples.gns_basic  || NEW 
+   theorem gns_basic {W : Type} [AddCommGroup W] [Module ℝ W] (B : W →ₗ[ℝ] W →ₗ[ℝ] ℝ) (hs : ∀ u v, B u v = B v u) (hp : ∀ v, 0 ≤ B v v) : ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℝ H) (U : W →ₗ[ℝ] H), ∀ w, ‖U w‖ ^ 2 = B w w 
+   DOC:
+L253 [theorem] RH.Paths.SpecZ.Examples.gns_extend  || NEW 
+   theorem gns_extend {V : Type} [AddCommGroup V] [Module ℝ V] (P : Submodule ℝ V) (B : P →ₗ[ℝ] P →ₗ[ℝ] ℝ) (hs : ∀ u v, B u v = B v u) (hp : ∀ v, 0 ≤ B v v) : ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℝ H) (U : V →ₗ[ℝ] H), ∀ v : P, ‖U (v : V)‖ ^ 2 = B v v 
+   DOC:
+L264 [def] RH.Paths.SpecZ.Examples.photonFreeSub 
+L271 [def] RH.Paths.SpecZ.Examples.formBilin 
+L280 [theorem] RH.Paths.SpecZ.Examples.specGraph_iff  || NEW 
+   theorem specGraph_iff {n : Type} [Fintype n] [DecidableEq n] (Q : Matrix n n ℝ) (c : n → ℝ) : Nonempty (SpecGraph Q c) ↔ ∀ v : n → ℝ, c ⬝ᵥ v = 0 → 0 ≤ v ⬝ᵥ (Q *ᵥ v) 
+   DOC:/-- **The graph specification is exactly photon-free positivity.** (GNS-type quotient + complement projection.) -/
+L297 [def] RH.Paths.SpecZ.Examples.oneK4 
+L300 [def] RH.Paths.SpecZ.Examples.Q_oneK4 
+L302 [theorem] RH.Paths.SpecZ.Examples.Q_oneK4_eq  || NEW 
+   theorem Q_oneK4_eq : Q_oneK4 = !![5, -2, -2, -2; -2, 5, -2, -2; -2, -2, 5, -2; -2, -2, -2, 5] 
+   DOC:
+L307 [theorem] RH.Paths.SpecZ.Examples.specGraph_oneK4  || NEW 
+   theorem specGraph_oneK4 : Nonempty (SpecGraph (Q_oneK4.map (Int.cast : ℤ → ℝ)) (fun _ => ((1 : ℤ) : ℝ))) 
+   DOC:/-- **Example 3c (PASS, control).** One component of `K₄`: `Q = 8 − B²` is nonnegative on `c^⊥` (`B v = −v` there, so `vᵀ Q v = 7 ‖v‖²`), so the object exists, in contrast to `two K₄`. -/

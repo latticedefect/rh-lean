@@ -1,0 +1,37 @@
+FILE intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean 254
+L4 [def] Phi 
+L8 [theorem] poly_le_exp_two_mul  || IN_DAG RH.Thesis.Polya.poly_le_exp_two_mul [Vendor.Nov01.Polya]; RH.Door3.poly_le_exp_two_mul [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH
+   theorem poly_le_exp_two_mul (t L : ℝ) : ∀ᶠ u : ℝ in Filter.atTop, t * u ^ 2 + L * u ≤ Real.pi * Real.exp (2 * u) 
+   DOC:
+L34 [theorem] integrableOn_gauss_dexp  || IN_DAG RH.Thesis.Polya.integrableOn_gauss_dexp [Vendor.Nov01.Polya]; RH.Door3.integrableOn_gauss_dexp [intake/raw/plans_2026-11-01/doors/door3/Door3.l
+   theorem integrableOn_gauss_dexp (A L : ℝ) : IntegrableOn (fun u : ℝ => Real.exp (A * u ^ 2 + L * u - Real.pi * Real.exp (2 * u))) (Set.Ioi 0) 
+   DOC:/-- `exp (A u² + L u - π e^{2u})` is integrable on `(0, ∞)`. -/
+L44 [theorem] Phi_bound  || IN_DAG RH.Thesis.Polya.Phi_bound [Vendor.Nov01.Polya]; RH.Door3.Phi_bound [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.Phi_bound [in
+   theorem Phi_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u)) 
+   DOC:/-- the bound on `Φ` for `u ≥ 0`. -/
+L98 [theorem] norm_cos_le_exp  || IN_DAG RH.Thesis.Polya.norm_cos_le_exp [Vendor.Nov01.Polya]; RH.Door3.norm_cos_le_exp [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.n
+   theorem norm_cos_le_exp (w : ℂ) : ‖Complex.cos w‖ ≤ Real.exp ‖w‖ 
+   DOC:
+L116 [theorem] norm_sin_le_exp  || IN_DAG RH.Thesis.Polya.norm_sin_le_exp [Vendor.Nov01.Polya]; RH.Door3.norm_sin_le_exp [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.n
+   theorem norm_sin_le_exp (w : ℂ) : ‖Complex.sin w‖ ≤ Real.exp ‖w‖ 
+   DOC:
+L136 [def] Fi 
+L139 [theorem] Phi_measurable  || IN_DAG RH.Thesis.Polya.Phi_measurable [Vendor.Nov01.Polya]; RH.Door3.Phi_measurable [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.Phi
+   theorem Phi_measurable : Measurable Phi 
+   DOC:
+L143 [theorem] Fi_meas  || IN_DAG RH.Thesis.Polya.Fi_meas [Vendor.Nov01.Polya]; RH.Door3.Fi_meas [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.Fi_meas [intake/r
+   theorem Fi_meas (p : ℝ × ℂ) : AEStronglyMeasurable (Fi p) (volume.restrict (Set.Ioi (0:ℝ))) 
+   DOC:
+L149 [theorem] Fi_bound  || IN_DAG RH.Thesis.Polya.Fi_bound [Vendor.Nov01.Polya]; RH.Door3.Fi_bound [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.Fi_bound [intak
+   theorem Fi_bound {C : ℝ} (hC : ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u))) {T R : ℝ} {p : ℝ × ℂ} (hT : p.1 ≤ T) (hR : ‖p.2‖ ≤ R) {u : ℝ} (hu : 0 < u) : ‖Fi p u‖ ≤ C * Real.exp (T * u ^ 2 + (9 / 2 + R) * u - Real.pi * Real.exp (2 * u)) 
+   DOC:/-- the majorant. -/
+L169 [theorem] H_jointContinuous'  || IN_DAG RH.Thesis.Polya.H_jointContinuous' [Vendor.Nov01.Polya]; RH.Door3.H_jointContinuous' [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]
+   theorem H_jointContinuous' : Continuous (fun p : ℝ × ℂ => ∫ u in Set.Ioi (0:ℝ), Fi p u) 
+   DOC:
+L194 [def] Fi' 
+L197 [theorem] Fi'_bound  || IN_DAG RH.Thesis.Polya.Fi'_bound [Vendor.Nov01.Polya]; RH.Door3.Fi'_bound [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Door3.Fi'_bound [in
+   theorem Fi'_bound {C : ℝ} (hC : ∀ u : ℝ, 0 ≤ u → |Phi u| ≤ C * Real.exp (9 * u / 2 - Real.pi * Real.exp (2 * u))) {t R : ℝ} {z : ℂ} (hR : ‖z‖ ≤ R) {u : ℝ} (hu : 0 < u) : ‖Fi' t z u‖ ≤ C * Real.exp (t * u ^ 2 + (9 / 2 + (R + 1)) * u - Real.pi * Real.exp (2 * u)) 
+   DOC:
+L219 [theorem] H_differentiable'  || IN_DAG RH.Thesis.Polya.H_differentiable' [Vendor.Nov01.Polya]; RH.Door3.H_differentiable' [intake/raw/plans_2026-11-01/doors/door3/Door3.lean]; RH.Doo
+   theorem H_differentiable' (t : ℝ) : Differentiable ℂ (fun z : ℂ => ∫ u in Set.Ioi (0:ℝ), Fi (t, z) u) 
+   DOC:

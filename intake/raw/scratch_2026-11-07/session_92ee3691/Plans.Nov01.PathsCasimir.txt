@@ -1,0 +1,14 @@
+=== RH.Paths.Casimir.rh_iff_casimir_floor (src RH.Paths.Casimir.rh_iff_casimir_floor, line 42)
+DOC: <none>
+STMT: theorem rh_iff_casimir_floor : RiemannHypothesis ↔
+    ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 →
+      (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re := by
+
+=== RH.Paths.Casimir.casimir_floor_41 (src RH.Paths.Casimir.casimir_floor_41, line 72)
+DOC: /-- The graph Casimir floor at 41. -/
+STMT: theorem casimir_floor_41 (v : Fin 4 → ℝ) (lam : ℝ)
+    (hv : RH.Thesis.Cert41.brandt.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)
+    (hperp : (fun i => (RH.Thesis.Cert41.mass i : ℝ)) ⬝ᵥ v = 0) (hne : v ≠ 0) (s : ℂ)
+    (hs : 2 * ((2 : ℂ) ^ (-s)) ^ 2 - lam * (2 : ℂ) ^ (-s) + 1 = 0) :
+    (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re :=
+

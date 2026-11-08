@@ -1,0 +1,70 @@
+FILE intake/raw/plans_2026-11-01/doors/door2/Door2.lean 357
+L48 [theorem] RH.Door2.isWindow_of_isTest  || NEW 
+   theorem isWindow_of_isTest {g : ℝ → ℝ} (hg : IsTest g) (he : ∀ u, g (-u) = g u) : ∃ x : ℝ, 1 < x ∧ IsWindow x g 
+   DOC:/-- An even test function is a window at a suitable level. -/
+L66 [theorem] RH.Door2.evenSectorPositive_of_rh  || NEW 
+   theorem evenSectorPositive_of_rh (h : _root_.RiemannHypothesis) : EvenSectorPositive 
+   DOC:/-- **RH implies the even sector.** (Every even test function is a window, and RH gives the stability hypothesis, which is the bridge identity.) -/
+L74 [theorem] RH.Door2.evenSectorPositive_iff_rh  || NEW 
+   theorem evenSectorPositive_iff_rh : EvenSectorPositive ↔ _root_.RiemannHypothesis 
+   DOC:/-- **The door is exactly RH.** -/
+L79 [theorem] RH.Door2.evenSector_iff_photonFree  || NEW 
+   theorem evenSector_iff_photonFree : EvenSectorPositive ↔ PhotonFree.PhotonFreePositivity 
+   DOC:/-- Sealed `PhotonFreePositivity` is the same door. -/
+L83 [theorem] RH.Door2.evenSector_of_widen_core  || NEW 
+   theorem evenSector_of_widen_core (hcore : ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) : EvenSectorPositive 
+   DOC:/-- The sealed integer widening hole, as a sufficient condition for the door. -/
+L90 [theorem] RH.Door2.evenSector_of_matrices  || NEW 
+   theorem evenSector_of_matrices (hmat : ∀ n : ℕ, 2 ≤ n → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, IsWindow ((n : ℝ) + 1) (φ i)) → RH.ConnectWeil.PFMat (n : ℝ) φ) : EvenSectorPositive 
+   DOC:/-- The sealed finite-matrix form: for every finite family of windows of level `n+1`, `A₀ ≥ 0` on `c^⊥`. -/
+L100 [def] RH.Door2.primeSym 
+L104 [def] RH.Door2.weilKernel 
+L108 [theorem] RH.Door2.ft_conv  || COPY_IN_OTHER_INTAKE RH.Bet.D2.ft_conv [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Counting.Door2Verbatim.ft_conv [intake/raw/plans_2026-11-01/coun
+   theorem ft_conv {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ξ : ℝ) : 𝓕 (fun u : ℝ => ((RH.WeilParity.conv g g u : ℝ) : ℂ)) ξ = (((RH.Thesis.cosTransform g (2 * Real.pi * ξ)) ^ 2 : ℝ) : ℂ) 
+   DOC:/-! Fourier inversion for the autocorrelation of a window (filled). -/
+L125 [theorem] RH.Door2.cosTransform_continuous_aux  || IN_DAG RH.Thesis.LevyEnergy.cosTransform_continuous [Vendor.Nov02.LevyEnergy]; RH.ConnectWeil.cosTransform_continuous [Vendor.Nov01.ConnectWeil]; RH.B
+   theorem cosTransform_continuous_aux {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Continuous (RH.Thesis.cosTransform g) 
+   DOC:
+L128 [theorem] RH.Door2.autocorr_inv  || COPY_IN_OTHER_INTAKE RH.Bet.D2.autocorr_inv [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Counting.Door2Verbatim.autocorr_inv [intake/raw/plans_2026-
+   theorem autocorr_inv {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : RH.WeilParity.conv g g t = (1 / (2 * Real.pi)) * ∫ r : ℝ, RH.Thesis.cosTransform g r ^ 2 * Real.cos (r * t) 
+   DOC:
+L188 [theorem] RH.Door2.autocorr_fourier_proof  || IN_DAG RH.Thesis.LevyEnergy.autocorr_eq_spectral_real_vendored [Vendor.Nov02.LevyEnergy]; RH.Thesis.LevyEnergy.autocorr_eq_spectral_real [Theorems.Thm
+   theorem autocorr_fourier_proof {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t) 
+   DOC:
+L212 [theorem] RH.Door2.autocorr_fourier  || IN_DAG RH.Thesis.LevyEnergy.autocorr_eq_spectral_real_vendored [Vendor.Nov02.LevyEnergy]; RH.Thesis.LevyEnergy.autocorr_eq_spectral_real [Theorems.Thm
+   theorem autocorr_fourier {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t) 
+   DOC:/-- Fourier inversion of the autocorrelation of a window: `A_g(t) = (1/π) ∫₀^∞ ĝ(τ)² cos(τt) dτ`. (Filled. The sealed golden-kernel lemmas take it as a hypothesis `hinv`.) -/
+L216 [theorem] RH.Door2.integrable_sq_cos  || COPY_IN_OTHER_INTAKE RH.Bet.D2.integrable_sq_cos [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Counting.Door2Verbatim.integrable_sq_cos [intake/raw/p
+   theorem integrable_sq_cos {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : Integrable (fun r : ℝ => RH.Thesis.cosTransform g r ^ 2 * Real.cos (r * t)) 
+   DOC:
+L228 [theorem] RH.Door2.primeComb_fourier  || COPY_IN_OTHER_INTAKE RH.Bet.D2.primeComb_fourier [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Counting.Door2Verbatim.primeComb_fourier [intake/raw/p
+   theorem primeComb_fourier {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) : primeComb x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * primeSym x τ 
+   DOC:/-- The prime comb in Fourier form. -/
+L247 [theorem] RH.Door2.weilForm_fourier  || COPY_IN_OTHER_INTAKE RH.Bet.D2.weilForm_fourier [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Counting.Door2Verbatim.weilForm_fourier [intake/raw/pla
+   theorem weilForm_fourier {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * weilKernel x τ 
+   DOC:/-- **Photon-free form as one Fourier integral**: `W_x(g) = (1/π) ∫₀^∞ ĝ(τ)² (k(τ) − 2 P_x(τ)) dτ` for a window of level `x` with zero pole moment. -/
+L284 [theorem] RH.Door2.archKernel_zero_neg  || NEW 
+   theorem archKernel_zero_neg : archKernel 0 < 0 
+   DOC:/-- `k(0) < 0`. -/
+L298 [theorem] RH.Door2.weilKernel_zero_neg  || NEW 
+   theorem weilKernel_zero_neg (x : ℝ) : weilKernel x 0 < 0 
+   DOC:/-- **Pointwise domination of the prime kernel by the archimedean one is false** at every level: `weilKernel x 0 ≤ k(0) < 0`. Positivity must come from the window constraint (exponential type), not from the sign of the kernel. -/
+L308 [theorem] RH.Door2.not_kernelNonneg  || NEW 
+   theorem not_kernelNonneg (x : ℝ) : ¬ (∀ τ : ℝ, 0 ≤ τ → 0 ≤ weilKernel x τ) 
+   DOC:
+L316 [def] RH.Door2.KreinRep 
+L321 [theorem] RH.Door2.evenSector_of_kreinRep  || NEW 
+   theorem evenSector_of_kreinRep (h : ∀ x : ℝ, 1 < x → KreinRep x) : EvenSectorPositive 
+   DOC:/-- Easy direction (filled): a positive representation at every level is the even sector. -/
+L328 [theorem] RH.Door2.isWindow_mono  || COPY_IN_OTHER_INTAKE RH.Bet.isWindow_mono [intake/raw/plans_2026-11-01/bet/Bet.lean]
+   theorem isWindow_mono {x y : ℝ} (hxy : x ≤ y) (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : IsWindow y g 
+   DOC:
+L333 [theorem] RH.Door2.kreinRep_mono  || NEW 
+   theorem kreinRep_mono {x y : ℝ} (hxy : x ≤ y) (hx : 1 < x) (h : KreinRep y) : KreinRep x 
+   DOC:/-- A representation at a higher level restricts to a lower one (same measure). -/
+L342 [theorem] RH.Door2.kreinRep_of_rh SORRY || NEW 
+   theorem kreinRep_of_rh (h : _root_.RiemannHypothesis) (x : ℝ) (hx : 1 < x) : KreinRep x 
+   DOC:/-- Converse (the explicit formula `Σ_ρ`; RH-strength: this is RH ⟹ Krein). -/
+L352 [theorem] RH.Door2.photonFree_two_three SORRY || NEW 
+   theorem photonFree_two_three : ∀ x : ℝ, 2 < x → x ≤ 3 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g 
+   DOC:/-- Photon-free positivity at levels `2 < x ≤ 3` (one prime power: `n = 2`). Sealed up to `x ≤ 2` (`RH.Stitch.B2.photonFree_le_two`). By `widen_core_iff` this is `widen_core 2`. TRUE (receipt `2026-11-01_widen_budget`: the level-3 gap is `λ(3) = 9.45e-4`, `μ₁(

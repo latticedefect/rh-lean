@@ -1,0 +1,77 @@
+FILE intake/raw/plans_2026-11-01/doors/door3/Door3Gas.lean 443
+L35 [lemma] RH.Door3Gas.zeta_nat_real  || -
+   lemma zeta_nat_real {k : ℕ} (hk : 2 ≤ k) : ∃ z : ℝ, 1 ≤ z ∧ riemannZeta (k : ℂ) = z 
+   DOC:
+L44 [lemma] RH.Door3Gas.gammaR_nat  || -
+   lemma gammaR_nat (n : ℕ) : Gammaℝ ((2 * (n + 1) : ℕ) : ℂ) = (((Real.pi) ^ (-((n + 1 : ℕ) : ℝ)) * (n.factorial : ℝ) : ℝ) : ℂ) 
+   DOC:
+L57 [lemma] RH.Door3Gas.xi_even_ge  || -
+   lemma xi_even_ge (n : ℕ) : ((n + 1).factorial : ℝ) / Real.pi ^ (n + 1) ≤ ‖xi ((2 * (n + 1) : ℕ) : ℂ)‖ 
+   DOC:
+L104 [lemma] RH.Door3Gas.factorial_div_pow_tendsto  || -
+   lemma factorial_div_pow_tendsto : Tendsto (fun n : ℕ => ((n + 1).factorial : ℝ) / Real.pi ^ (n + 1)) atTop atTop 
+   DOC:
+L122 [theorem] RH.Door3Gas.isingWeight_nonneg_le_one  || -
+   theorem isingWeight_nonneg_le_one (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (S : Finset (Fin n)) : 0 ≤ Real.exp (-2 * β * (S.sum fun i => (Finset.univ \ S).sum fun j => J i j)) ∧ Real.exp (-2 * β * (S.sum fun i => (Finset.univ \ S).sum fun j => J i j)) ≤ 1 
+   DOC:
+L132 [theorem] RH.Door3Gas.isingZ_empty_term  || -
+   theorem isingZ_empty_term (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) : ((∅ : Finset (Fin n)).prod fun i => (1:ℂ)) * ↑(Real.exp (-2 * β * ((∅ : Finset (Fin n)).sum fun i => (Finset.univ \ ∅).sum fun j => J i j))) = 1 
+   DOC:
+L138 [theorem] RH.Door3Gas.norm_isingZ_sub_one_le  || -
+   theorem norm_isingZ_sub_one_le (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (z : Fin n → ℂ) : ‖isingZ n J β z - 1‖ ≤ ∏ i, (1 + ‖z i‖) - 1 
+   DOC:/-- **Perturbative bound**: `‖Z - 1‖ ≤ ∏(1+‖z_i‖) - 1` for any ferromagnet. -/
+L159 [theorem] RH.Door3Gas.one_le_isingZ_of_nonneg  || -
+   theorem one_le_isingZ_of_nonneg (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (z : Fin n → ℝ) (hz : ∀ i, 0 ≤ z i) : isingZ n J β (fun i => (z i : ℂ)) = ((∑ S : Finset (Fin n), (∏ i ∈ S, z i) * Real.exp (-2 * β * (S.sum fun i => (Finset.univ \ S).sum fun j => J i j)) : ℝ) : ℂ) ∧ 1 ≤ ∑ S : Finset (Fin n), (∏ i ∈ S, z i) * Real.exp (-2 * β * (S.sum fun i => (Finset.univ \ S).sum fun j => J i j)) 
+   DOC:/-- For nonnegative real fugacities the ferromagnet is `≥ 1`. -/
+L174 [theorem] RH.Door3Gas.primeFugacity_real  || -
+   theorem primeFugacity_real {n : ℕ} (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) (σ : ℝ) : primeFugacity p (σ : ℂ) = fun i => (((p i) ^ (1 / 2 - σ) : ℝ) : ℂ) 
+   DOC:
+L182 [def] RH.Door3Gas.Kgas 
+L184 [theorem] RH.Door3Gas.summable_Kgas  || -
+   theorem summable_Kgas : Summable (fun m : ℕ => (m : ℝ) ^ (-(7 / 2 : ℝ))) 
+   DOC:
+L187 [theorem] RH.Door3Gas.sum_fug_le  || -
+   theorem sum_fug_le {n : ℕ} (q : Fin n → ℕ) (hq : ∀ i, 2 ≤ q i) (hinj : Function.Injective q) {σ : ℝ} (hσ : 4 ≤ σ) : ∑ i, ((q i : ℝ)) ^ (1 / 2 - σ) ≤ Kgas 
+   DOC:
+L197 [theorem] RH.Door3Gas.prod_one_add_le_exp  || -
+   theorem prod_one_add_le_exp {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 ≤ f i) : ∏ i, (1 + f i) ≤ Real.exp (∑ i, f i) 
+   DOC:
+L204 [theorem] RH.Door3Gas.primonZ_real_ray  || -
+   theorem primonZ_real_ray {n : ℕ} (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (q : Fin n → ℕ) (hq : ∀ i, 2 ≤ q i) (hinj : Function.Injective q) {σ : ℝ} (hσ : 4 ≤ σ) : 1 ≤ ‖primonZ n J β (fun i => (q i : ℝ)) (σ : ℂ)‖ ∧ ‖primonZ n J β (fun i => (q i : ℝ)) (σ : ℂ)‖ ≤ Real.exp Kgas 
+   DOC:/-- On the real ray `σ ≥ 4` every prime ferromagnet is real, `≥ 1`, and `≤ exp K`. -/
+L230 [theorem] RH.Door3Gas.xi_unbounded  || -
+   theorem xi_unbounded (B : ℝ) : ∃ m : ℕ, 4 ≤ m ∧ B < ‖RH.Thesis.Xi.xi (m : ℂ)‖ 
+   DOC:/-- ξ is unbounded on the even integers (from the vendored NoGoXi lemmas). -/
+L237 [theorem] RH.Door3Gas.strip_mem_of_ge  || -
+   theorem strip_mem_of_ge {σ : ℝ} (h : 4 ≤ σ) : (σ : ℂ) ∈ {s : ℂ | 1 / 2 < s.re} 
+   DOC:
+L243 [theorem] RH.Door3Gas.no_scalar_gauge  || -
+   theorem no_scalar_gauge (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β : ℕ → ℝ) (q : ∀ k, Fin (n k) → ℕ) (hβ : ∀ k, 0 < β k) (hJ : ∀ k i j, 0 ≤ J k i j) (hq : ∀ k i, 2 ≤ q k i) (hinj : ∀ k, Function.Injective (q k)) (c : ℕ → ℂ) : ¬ TendstoLocallyUniformlyOn (fun k s => c k * primonZ (n k) (J k) (β k) (fun i => (q k i : ℝ)) s) RH.Thesis.Xi.xi atTop {s : ℂ | 1 / 2 < s.re} 
+   DOC:/-- **NG (scalar gauge).** No sequence of ferromagnetic prime-site partition functions, with arbitrary couplings `J ≥ 0`, arbitrary `β > 0`, arbitrary (distinct, `≥ 2`) site bases and ARBITRARY constants `c_k`, converges to ξ. -/
+L271 [theorem] RH.Door3Gas.gauge_law  || -
+   theorem gauge_law (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β : ℕ → ℝ) (q : ∀ k, Fin (n k) → ℕ) (hβ : ∀ k, 0 < β k) (hJ : ∀ k i j, 0 ≤ J k i j) (hq : ∀ k i, 2 ≤ q k i) (hinj : ∀ k, Function.Injective (q k)) (c : ℂ → ℂ) (h : TendstoLocallyUniformlyOn (fun k s => c s * primonZ (n k) (J k) (β k) (fun i => (q k i : ℝ)) s) RH.Thesis.Xi.xi atTop {s : ℂ | 1 / 2 < s.re}) {σ : ℝ} (hσ : 4 ≤ σ) : ‖c σ‖ ≤ ‖RH.Thesis.Xi.xi σ‖ ∧ ‖RH.Thesis.Xi.xi σ‖ ≤ Real.exp Kgas * ‖c σ‖ 
+   DOC:/-- **NG (gauge law).** If `c · Z_k → ξ` for ANY fixed gauge `c` and any ferromagnetic prime-site `Z_k`, then on the real ray `σ ≥ 4`: `‖c σ‖ ≤ ‖ξ σ‖ ≤ e^K ‖c σ‖`. -/
+L289 [theorem] RH.Door3Gas.sum_fug_le'  || -
+   theorem sum_fug_le' {n : ℕ} (q : Fin n → ℕ) (hq : ∀ i, 2 ≤ q i) (hinj : Function.Injective q) {σ : ℝ} (hσ : 4 ≤ σ) : ∑ i, ((q i : ℝ)) ^ (1 / 2 - σ) ≤ (2 : ℝ) ^ (4 - σ) * Kgas 
+   DOC:
+L308 [theorem] RH.Door3Gas.primonZ_real_ray'  || -
+   theorem primonZ_real_ray' {n : ℕ} (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (q : Fin n → ℕ) (hq : ∀ i, 2 ≤ q i) (hinj : Function.Injective q) {σ : ℝ} (hσ : 4 ≤ σ) : 1 ≤ ‖primonZ n J β (fun i => (q i : ℝ)) (σ : ℂ)‖ ∧ ‖primonZ n J β (fun i => (q i : ℝ)) (σ : ℂ)‖ ≤ Real.exp ((2 : ℝ) ^ (4 - σ) * Kgas) 
+   DOC:/-- On the real ray `σ ≥ 4` every prime ferromagnet is real, `≥ 1`, and `≤ exp K`. -/
+L335 [theorem] RH.Door3Gas.gauge_law_sharp  || -
+   theorem gauge_law_sharp (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β : ℕ → ℝ) (q : ∀ k, Fin (n k) → ℕ) (hβ : ∀ k, 0 < β k) (hJ : ∀ k i j, 0 ≤ J k i j) (hq : ∀ k i, 2 ≤ q k i) (hinj : ∀ k, Function.Injective (q k)) (c : ℂ → ℂ) (h : TendstoLocallyUniformlyOn (fun k s => c s * primonZ (n k) (J k) (β k) (fun i => (q k i : ℝ)) s) RH.Thesis.Xi.xi atTop {s : ℂ | 1 / 2 < s.re}) {σ : ℝ} (hσ : 4 ≤ σ) : ‖c σ‖ ≤ ‖RH.Thesis.Xi.xi σ‖ ∧ ‖RH.Thesis.Xi.xi σ‖ ≤ Real.exp ((2 : ℝ) ^ (4 - σ) * Kgas) * ‖c σ‖ 
+   DOC:/-- **NG (sharp gauge law).** The gauge must equal ξ on the real ray up to a factor `exp(K 2^{4-σ}) → 1`. -/
+L358 [abbrev] RH.Door3Gas.Strip 
+L361 [def] RH.Door3Gas.IsGauge 
+L366 [def] RH.Door3Gas.CoupledPrimonLimit 
+L375 [theorem] RH.Door3Gas.rh_of_coupledPrimonLimit  || -
+   theorem rh_of_coupledPrimonLimit (h : CoupledPrimonLimit) : _root_.RiemannHypothesis 
+   DOC:/-- **Composition (PROVED).** `ruelle_core` makes each `c * Z_k` zero-free on the strip, the sealed Hurwitz door carries the limit. Everything except `CoupledPrimonLimit` is filled. -/
+L401 [theorem] RH.Door3Gas.rh_iff_coupledPrimonLimit  || -
+   theorem rh_iff_coupledPrimonLimit : _root_.RiemannHypothesis ↔ CoupledPrimonLimit 
+   DOC:/-- **Equivalence (PROVED): with an unrestricted gauge the core hypothesis IS RH.** (Take `n k = 0`, `Z_k = 1`, `c = ξ`, which is a gauge exactly when ξ is zero-free on the strip.) So all the content is in the gauge. -/
+L434 [theorem] RH.Door3Gas.coupledPrimonLimit_core SORRY || -
+   theorem coupledPrimonLimit_core : CoupledPrimonLimit 
+   DOC:/-- **CORE SORRY (RH-STRENGTH).** By `rh_iff_coupledPrimonLimit` this is equivalent to RH, so it cannot be "proved independently"; the sharp gauge law `gauge_law_sharp` pins what a witness must look like (`c σ = ξ σ (1 + O(2^-σ))` on the real ray, so no consta
+L438 [theorem] RH.Door3Gas.door3_leeYang_spine  || -
+   theorem door3_leeYang_spine : _root_.RiemannHypothesis 
+   DOC:/-- **Door 3, the Lee-Yang spine**: RH from the core sorry (ruelle_core per finite volume + sealed Hurwitz). -/

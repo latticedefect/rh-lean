@@ -1,0 +1,13 @@
+### RH.Plans.Hammer.PacketFlip.theta_flip  (L19)
+DOC: /-- **The flip**: `θ(x) = x^{-1/2} θ(1/x)`. -/
+STMT: lemma theta_flip {x : ℝ} : evenKernel 0 x = 1 / x ^ (1 / 2 : ℝ) * evenKernel 0 (1 / x) 
+
+### RH.Plans.Hammer.PacketFlip.packet_flip  (L23)
+DOC: /-- **Riemann's packet identity**: the flip preserves the packet up to the photon. -/
+STMT: theorem packet_flip {u : ℝ} (hu : 0 < u) :
+    packet u = packet (1 / u) / u + 1 / (2 * u) - 1 / 2 
+
+### RH.Plans.Hammer.PacketFlip.packet_pos  (L35)
+DOC: /-- **The packet is positive**: `P(u) ≥ e^{−π u²} > 0`. -/
+STMT: theorem packet_pos {u : ℝ} (hu : 0 < u) : 0 < packet u 
+

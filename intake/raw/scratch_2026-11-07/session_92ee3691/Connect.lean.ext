@@ -1,0 +1,10 @@
+FILE intake/raw/plans_2026-11-01/bridge_port/Connect.lean 96
+L17 [lemma] RH.Bridge.Connect.re_star_dotProduct_mulVec  || NEW 
+   lemma re_star_dotProduct_mulVec {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (z : ι → ℂ) : (star z ⬝ᵥ (M.map (↑) *ᵥ z)).re = (fun i => (z i).re) ⬝ᵥ (M *ᵥ fun i => (z i).re) + (fun i => (z i).im) ⬝ᵥ (M *ᵥ fun i => (z i).im) 
+   DOC:/-- The complexified quadratic form of a real matrix: `Re (z̄ᵀ M z) = xᵀ M x + yᵀ M y` for `z = x + i y` (no symmetry of `M` needed: the cross terms are purely imaginary). -/
+L31 [theorem] RH.Bridge.Connect.index_le_one_of_noNegPlaneG  || NEW 
+   theorem index_le_one_of_noNegPlaneG {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (h : ∀ u v : ι → ℂ, ¬ NegPlaneG (fun u v => star u ⬝ᵥ (M.map (↑) *ᵥ v)) u v) : ∀ u w : ι → ℝ, ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ 0 ≤ (a • u + b • w) ⬝ᵥ (M *ᵥ (a • u + b • w)) 
+   DOC:/-- **Bridge κ ≤ 1 ⟹ rh-lean index ≤ 1.** If the complexified form of a real matrix `M` has no negative plane in the bridge's sense (`NegPlaneG`), then every real plane carries a nontrivial vector with `vᵀ M v ≥ 0`: the right-hand side of the sealed `RH.Connec
+L83 [theorem] RH.Bridge.Connect.pfSpan_of_noNegPlaneG  || NEW 
+   theorem pfSpan_of_noNegPlaneG {ι : Type*} [Fintype ι] {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) (h : ∀ u v : ι → ℂ, ¬ NegPlaneG (fun u v => star u ⬝ᵥ ((RH.ConnectWeil.gram x φ).map (↑) *ᵥ v)) u v) : RH.ConnectWeil.PFSpan x φ 
+   DOC:/-- **Bridge κ ≤ 1 gives rh-lean's photon-free span positivity.** On a finite window span with a ghost (`A₀ x₀ = c`, `R < 0`), no negative plane of the complexified Gram form (the bridge's `NegPlaneG`) gives `PFSpan`, through the sealed `pfSpan_iff_index_le_on

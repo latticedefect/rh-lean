@@ -1,0 +1,648 @@
+===== Plans.Nov01.Scattering RH.Paths.Scattering.zeta_zero_strip
+/-- Every zero of ζ that is not trivial and not `1` lies in the open critical strip. -/
+theorem zeta_zero_strip {ρ : ℂ} (hζ : riemannZeta ρ = 0) (htriv : ¬∃ n : ℕ, ρ = -2 * (n + 1))
+    (h1 : ρ ≠ 1) : 0 < ρ.re ∧ ρ.re < 1 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_one_sub
+/-- **(a) The scattering functional equation, unconditional form:** `φ(1 − s) = φ(s)⁻¹` for every `s`
+(both sides are `Λ(2s)/Λ(2s − 1)`, by `Λ(1 − u) = Λ(u)` twice). -/
+theorem phi_one_sub (s : ℂ) : phi (1 - s) = (phi s)⁻¹ := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_mul_one_sub_iff
+/-- **(a) `φ(s)·φ(1 − s) = 1`, exactly where defined** (numerator and denominator both nonzero). -/
+theorem phi_mul_one_sub_iff (s : ℂ) :
+    phi s * phi (1 - s) = 1 ↔ completedRiemannZeta (2 * s - 1) ≠ 0 ∧ completedRiemannZeta (2 * s) ≠ 0 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_mul_one_sub
+theorem phi_mul_one_sub {s : ℂ} (h1 : completedRiemannZeta (2 * s - 1) ≠ 0)
+    (h2 : completedRiemannZeta (2 * s) ≠ 0) : phi s * phi (1 - s) = 1 :=
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_conj
+/-- `φ` is real on the real axis and, generally, `φ(s̄) = conj φ(s)` (unit 24's sealed
+`completedRiemannZeta_conj`, unconditional). -/
+theorem phi_conj (s : ℂ) : phi (starRingEnd ℂ s) = starRingEnd ℂ (phi s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_ne_zero_of_re_eq_half
+theorem phi_ne_zero_of_re_eq_half {s : ℂ} (hs : s.re = 1 / 2) : phi s ≠ 0 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.norm_phi_critical
+/-- **(b) Unitarity on the line.** `‖φ(½ + it)‖ = 1`: on `Re s = ½`, `1 − s = s̄`, so
+`conj φ(s) = φ(s̄) = φ(1 − s) = φ(s)⁻¹`. -/
+theorem norm_phi_critical (t : ℝ) : ‖phi (1 / 2 + t * I)‖ = 1 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.norm_phi_of_re_eq_half
+theorem norm_phi_of_re_eq_half {s : ℂ} (hs : s.re = 1 / 2) : ‖phi s‖ = 1 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.tendsto_phi_half
+/-- **The true value at the centre is `φ(½) = −1`** (as a limit; Lean's raw `phi (1/2)` is the junk
+quotient `Λ(0)/Λ(1) = 1`). Both `Λ(2s − 1)` and `Λ(2s)` have simple poles at `s = ½`, residues `∓`. -/
+theorem tendsto_phi_half : Tendsto phi (𝓝[≠] (1 / 2)) (𝓝 (-1)) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_differentiableAt_of_half_lt_re
+/-- `φ` is holomorphic on `Re s > ½`, `s ≠ 1`: there `Λ(2s) ≠ 0`. The only pole right of the line is
+the residual pole at `s = 1` (the constant eigenfunction, `λ = 0`, the photon's Casimir). -/
+theorem phi_differentiableAt_of_half_lt_re {s : ℂ} (hs : 1 / 2 < s.re) (hs1 : s ≠ 1) :
+    DifferentiableAt ℂ phi s := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.Λ_two_mul_eventually_ne
+/-- The zeros of `z ↦ Λ(2z)` are isolated (via the entire `ξ`, which is not identically zero). -/
+theorem Λ_two_mul_eventually_ne (s : ℂ) (hs0 : 2 * s ≠ 0) (hs1 : 2 * s ≠ 1) :
+    ∀ᶠ z in 𝓝[≠] s, completedRiemannZeta (2 * z) ≠ 0 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.isPole_phi_iff
+/-- **(c) The resonances.** In the strip `0 < Re s < ½`, `φ` has a pole at `s` exactly when
+`ζ(2s) = 0`. So the resonances there are the points `s = ρ/2`, `ρ` a nontrivial zero. -/
+theorem isPole_phi_iff {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1 / 2) :
+    IsPole phi s ↔ riemannZeta (2 * s) = 0 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.rh_iff_zeta_two_mul
+/-- RH, halved: Mathlib's `RiemannHypothesis` ⟺ `ζ(2s) = 0` in `0 < Re s < ½` forces `Re s = ¼`. -/
+theorem rh_iff_zeta_two_mul :
+    RiemannHypothesis ↔ ∀ s : ℂ, 0 < s.re → s.re < 1 / 2 → riemannZeta (2 * s) = 0 → s.re = 1 / 4 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.rh_iff_resonances_quarter
+/-- **THE DOOR.** Mathlib's `RiemannHypothesis` ⟺ every resonance of the modular surface's scattering
+matrix in the strip `0 < Re s < ½` lies on `Re s = ¼`. -/
+theorem rh_iff_resonances_quarter :
+    RiemannHypothesis ↔ ∀ s : ℂ, 0 < s.re → s.re < 1 / 2 → IsPole phi s → s.re = 1 / 4 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.isPole_phi_reflect
+/-- The resonance set is symmetric about `Re s = ¼`: `s ↦ ½ − s̄` (functional equation + conjugation). -/
+theorem isPole_phi_reflect {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1 / 2) (hs : IsPole phi s) :
+    IsPole phi (1 / 2 - starRingEnd ℂ s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.rh_iff_resonances_re_le_quarter
+/-- **One-sided door (decay-rate form).** Because the resonances come in pairs `s, ½ − s̄`, RH is
+equivalent to the half-plane bound `Re s ≤ ¼` alone. In Lax–Phillips language (§5): every eigenmode of
+the cut-off wave group decays at least like `e^{-t/4}`. -/
+theorem rh_iff_resonances_re_le_quarter :
+    RiemannHypothesis ↔ ∀ s : ℂ, 0 < s.re → s.re < 1 / 2 → IsPole phi s → s.re ≤ 1 / 4 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.resonance_im_ne_zero
+/-- Resonances are never real: `ζ` has no zeros on `(0, 1)` (the sealed `RealZeros`). -/
+theorem resonance_im_ne_zero {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1 / 2) (hs : IsPole phi s) :
+    s.im ≠ 0 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.casimir_one_sub
+theorem casimir_one_sub (s : ℂ) : casimir (1 - s) = casimir s := by simp [casimir]; ring
+===== Plans.Nov01.Scattering RH.Paths.Scattering.casimir_half
+/-- `4·C(s) = C(2s) + 2s`; at a resonance, `C(ρ/2) = (C(ρ) + ρ)/4`. -/
+theorem casimir_half (ρ : ℂ) : casimir (ρ / 2) = (casimir ρ + ρ) / 4 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.modular_floor
+/-- The modular floor: on the continuous spectrum, `λ = ¼ + t²` and `|φ| = 1`. -/
+theorem modular_floor (t : ℝ) :
+    casimir (1 / 2 + t * I) = ((1 / 4 + t ^ 2 : ℝ) : ℂ) ∧ ‖phi (1 / 2 + t * I)‖ = 1 :=
+===== Plans.Nov01.Scattering RH.Paths.Scattering.archimedean_floor
+/-- The archimedean floor: the oscillator symbol `τ² + ¼` is `casimir(½ + iτ)`. -/
+theorem archimedean_floor (τ : ℝ) : ((τ ^ 2 + 1 / 4 : ℝ) : ℂ) = casimir (1 / 2 + τ * I) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.three_floors
+/-- **Three floors, one `casimir`, one `¼`.** -/
+theorem three_floors :
+    (∀ t : ℝ, (casimir (1 / 2 + t * I)).im = 0 ∧ 1 / 4 ≤ (casimir (1 / 2 + t * I)).re ∧
+        ‖phi (1 / 2 + t * I)‖ = 1) ∧
+    (∀ τ : ℝ, ((τ ^ 2 + 1 / 4 : ℝ) : ℂ) = casimir (1 / 2 + τ * I)) ∧
+    (∀ (v : Fin 15 → ℝ) (lam : ℝ),
+      RH.Thesis.Ramanujan167.brandt167.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v →
+      (fun i => (RH.Thesis.Ramanujan167.mass167 i : ℝ)) ⬝ᵥ v = 0 → v ≠ 0 → ∀ s : ℂ,
+      2 * ((2 : ℂ) ^ (-s)) ^ 2 - lam * (2 : ℂ) ^ (-s) + 1 = 0 →
+      (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.casimir_resonance_parabola
+/-- Where a point with `Re s ≠ ½` sits in the Casimir plane: on the parabola
+`Re λ = σ(1 − σ) + (Im λ)²/(1 − 2σ)²`, vertex `σ(1 − σ) < ¼`. -/
+theorem casimir_resonance_parabola (s : ℂ) (hs : s.re ≠ 1 / 2) :
+    (casimir s).re = s.re * (1 - s.re) + (casimir s).im ^ 2 / (1 - 2 * s.re) ^ 2 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.casimir_parabola_iff
+/-- **The RH parabola.** In `Re s < ½`: `C(s)` lies on `Re λ = 3/16 + 4(Im λ)²` iff `Re s = ¼`. -/
+theorem casimir_parabola_iff {s : ℂ} (hs : s.re < 1 / 2) :
+    (casimir s).re = 3 / 16 + 4 * (casimir s).im ^ 2 ↔ s.re = 1 / 4 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.rh_iff_casimir_parabola
+/-- **The door in the Casimir plane.** RH ⟺ every resonance's Laplace eigenvalue `λ = s(1 − s)`
+lies on the parabola `Re λ = 3/16 + 4(Im λ)²`. -/
+theorem rh_iff_casimir_parabola :
+    RiemannHypothesis ↔ ∀ s : ℂ, 0 < s.re → s.re < 1 / 2 → IsPole phi s →
+      (casimir s).re = 3 / 16 + 4 * (casimir s).im ^ 2 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.casimir_resonance_on_line
+/-- Under RH the resonance `ρ/2`, `ρ = ½ + iγ`, has `λ = 3/16 + γ²/4 + iγ/4`. -/
+theorem casimir_resonance_on_line (γ : ℝ) :
+    casimir ((1 / 2 + γ * I) / 2) = (3 / 16 + γ ^ 2 / 4 : ℝ) + (γ / 4 : ℝ) * I := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.deriv_ofReal_cpow_eventually
+theorem deriv_ofReal_cpow_eventually (s : ℂ) {y : ℝ} (hy : 0 < y) :
+    deriv (fun t : ℝ => (t : ℂ) ^ s) =ᶠ[𝓝 y] fun t => s * (t : ℂ) ^ (s - 1) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hypLap_constantTerm
+/-- **The constant term is a Casimir eigenfunction.** For `y > 0`,
+`Δ(a·y^s + b·y^{1−s}) = casimir s · (a·y^s + b·y^{1−s})`. -/
+theorem hypLap_constantTerm (s a b : ℂ) {z : ℂ} (hz : 0 < z.im) :
+    hypLap (fun w => a * (w.im : ℂ) ^ s + b * (w.im : ℂ) ^ (1 - s)) z =
+      casimir s * (a * (z.im : ℂ) ^ s + b * (z.im : ℂ) ^ (1 - s)) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.norm_eisSummandS_le
+theorem norm_eisSummandS_le {s : ℂ} (hs : 1 < s.re) (z : UpperHalfPlane) (v : Fin 2 → ℤ) :
+    ‖eisSummandS s z v‖ ≤
+      z.im ^ s.re * (EisensteinSeries.r z ^ (-(2 * s.re)) * ‖v‖ ^ (-(2 * s.re))) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.summable_eisSummandS
+/-- **Convergence for `Re s > 1`** (from Mathlib's `summand_bound` and `summable_one_div_norm_rpow`). -/
+theorem summable_eisSummandS {s : ℂ} (hs : 1 < s.re) (z : UpperHalfPlane) :
+    Summable (eisSummandS s z) :=
+===== Plans.Nov01.Scattering RH.Paths.Scattering.summable_eisensteinE
+theorem summable_eisensteinE {s : ℂ} (hs : 1 < s.re) (z : UpperHalfPlane) :
+    Summable fun v : EisensteinSeries.gammaSet 1 1 0 => eisSummandS s z v :=
+===== Plans.Nov01.Scattering RH.Paths.Scattering.phi_eq_classical
+/-- **The classical form of the scattering matrix**, `Re s > 1`:
+`φ(s) = √π · Γ(s − ½) ζ(2s − 1) / (Γ(s) ζ(2s))` — exactly what the unfolding of the constant term produces. -/
+theorem phi_eq_classical {s : ℂ} (hs : 1 < s.re) :
+    phi s = (Real.pi : ℂ) ^ (1 / 2 : ℂ) * Complex.Gamma (s - 1 / 2) * riemannZeta (2 * s - 1) /
+      (Complex.Gamma s * riemannZeta (2 * s)) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.eisSummandS_gammaSet
+/-- Scaling: for `v ∈ gammaSet 1 n 0` (gcd `n`), `Im(·)^s` of `v` is `n^{-2s}` times that of `v/n`. -/
+theorem eisSummandS_gammaSet {s : ℂ} (hs : s ≠ 0) {z : ℂ} (hz : 0 ≤ z.im) {n : ℕ}
+    (v : EisensteinSeries.gammaSet 1 n 0) :
+    eisSummandS s z v = 1 / (n : ℂ) ^ (2 * s) * eisSummandS s z (EisensteinSeries.divIntMap n v.1) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.eisensteinStar_eq_zeta_mul
+/-- **Sub-lemma (i) of the constant term, proved: `E*(z, s) = ζ(2s)·E(z, s)`, `Re s > 1`** (the gcd
+decomposition, following Mathlib's holomorphic `tsum_eisSummand_eq_riemannZeta_mul_eisensteinSeries`). -/
+theorem eisensteinStar_eq_zeta_mul {s : ℂ} (hs : 1 < s.re) (z : UpperHalfPlane) :
+    eisensteinStar s z = riemannZeta (2 * s) * eisensteinE s z := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.archKernel_eq
+theorem archKernel_eq (s : ℂ) (y t x : ℝ) :
+    archKernel s y t x = (t : ℂ) ^ (s - 1) * Complex.exp (-((y ^ 2 : ℝ) * t)) *
+      ((Real.exp (-t * x ^ 2) : ℝ) : ℂ) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.norm_archKernel
+theorem norm_archKernel (s : ℂ) (y : ℝ) {t : ℝ} (ht : 0 < t) (x : ℝ) :
+    ‖archKernel s y t x‖ = t ^ (s.re - 1) * Real.exp (-(y ^ 2) * t) * Real.exp (-t * x ^ 2) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integral_archKernel_x
+theorem integral_archKernel_x (s : ℂ) (y : ℝ) {t : ℝ} (_ht : 0 < t) :
+    ∫ x : ℝ, archKernel s y t x =
+      (t : ℂ) ^ (s - 1) * Complex.exp (-((y ^ 2 : ℝ) * t)) * ((Real.sqrt (Real.pi / t) : ℝ) : ℂ) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integral_archKernel_t
+theorem integral_archKernel_t {s : ℂ} (hs : 0 < s.re) (y : ℝ) (hy : 0 < y) (x : ℝ) :
+    ∫ t in Set.Ioi 0, archKernel s y t x =
+      (1 / ((x ^ 2 + y ^ 2 : ℝ) : ℂ)) ^ s * Complex.Gamma s := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integral_norm_archKernel_x
+/-- The `x`-integral of `‖kernel‖` is `√π t^{σ − 3/2} e^{−y² t}`. -/
+theorem integral_norm_archKernel_x (s : ℂ) (y : ℝ) {t : ℝ} (ht : 0 < t) :
+    ∫ x : ℝ, ‖archKernel s y t x‖ =
+      Real.sqrt Real.pi * (t ^ (s.re - 3 / 2) * Real.exp (-(y ^ 2) * t)) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integrable_archKernel
+theorem integrable_archKernel {s : ℂ} (hs : 1 / 2 < s.re) {y : ℝ} (hy : 0 < y) :
+    MeasureTheory.Integrable (Function.uncurry (archKernel s y))
+      ((MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))).prod MeasureTheory.volume) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integral_inv_sq_add_sq_cpow
+/-- **Sub-lemma (ii) of the constant term, proved: the archimedean integral**
+`∫_ℝ (x² + y²)^{-s} dx = √π Γ(s − ½)/Γ(s) · y^{1−2s}`, `Re s > ½` (Gamma–Fubini + Gaussian). -/
+theorem integral_inv_sq_add_sq_cpow {s : ℂ} (hs : 1 / 2 < s.re) {y : ℝ} (hy : 0 < y) :
+    ∫ x : ℝ, (((x ^ 2 + y ^ 2 : ℝ)) : ℂ) ^ (-s) =
+      (Real.pi : ℂ) ^ (1 / 2 : ℂ) * Complex.Gamma (s - 1 / 2) / Complex.Gamma s * (y : ℂ) ^ (1 - 2 * s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integrable_inv_sq_add_sq_cpow
+theorem integrable_inv_sq_add_sq_cpow {s : ℂ} (hs : 1 / 2 < s.re) {c : ℝ} (hc : 0 < c) :
+    MeasureTheory.Integrable (fun x : ℝ => (((x ^ 2 + c ^ 2 : ℝ)) : ℂ) ^ (-s)) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.eisSummandS_eq_rowFun
+theorem eisSummandS_eq_rowFun (s : ℂ) (x y : ℝ) (m n : ℤ) :
+    eisSummandS s (x + y * I) ![m, n] = rowFun s y m (m * x + n) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.rowFun_eq
+theorem rowFun_eq {s : ℂ} {y : ℝ} (hy : 0 < y) (m u : ℝ) :
+    rowFun s y m u = (y : ℂ) ^ s * (((u ^ 2 + (m * y) ^ 2 : ℝ)) : ℂ) ^ (-s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integrable_rowFun
+theorem integrable_rowFun {s : ℂ} (hs : 1 / 2 < s.re) {y : ℝ} (hy : 0 < y) {m : ℝ} (hm : m ≠ 0) :
+    MeasureTheory.Integrable (rowFun s y m) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.integral_rowFun
+theorem integral_rowFun {s : ℂ} (hs : 1 / 2 < s.re) {y : ℝ} (hy : 0 < y) {m : ℝ} (hm : m ≠ 0) :
+    ∫ u, rowFun s y m u = (y : ℂ) ^ s * ((Real.pi : ℂ) ^ (1 / 2 : ℂ) * Complex.Gamma (s - 1 / 2) /
+      Complex.Gamma s * ((|m| * y : ℝ) : ℂ) ^ (1 - 2 * s)) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hasSum_row_unfold
+/-- **Unfolding a row** (`m ≥ 1`): `Σ_{n∈ℤ} ∫₀¹ F(mx + n) dx = ∫_ℝ F` for integrable `F`. -/
+theorem hasSum_row_unfold {F : ℝ → ℂ} (hF : MeasureTheory.Integrable F) {m : ℕ} (hm : 0 < m) :
+    HasSum (fun n : ℤ => ∫ x in (0 : ℝ)..1, F (m * x + n)) (∫ u, F u) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.rowFun_neg
+theorem rowFun_neg (s : ℂ) (y m u : ℝ) : rowFun s y (-m) (-u) = rowFun s y m u := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hasSum_row
+/-- **A row `m ≠ 0`**: `Σ_n ∫₀¹ Im(·)^s = y^s K(s) (|m|y)^{1−2s}`. -/
+theorem hasSum_row {s : ℂ} (hs : 1 < s.re) {y : ℝ} (hy : 0 < y) {m : ℤ} (hm : m ≠ 0) :
+    HasSum (fun n : ℤ => ∫ x in (0 : ℝ)..1, eisSummandS s (x + y * I) ![m, n])
+      ((y : ℂ) ^ s * (archConst s * ((|(m : ℝ)| * y : ℝ) : ℂ) ^ (1 - 2 * s))) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hasSum_zeta_succ
+theorem hasSum_zeta_succ {w : ℂ} (hw : 1 < w.re) :
+    HasSum (fun k : ℕ => 1 / ((k : ℂ) + 1) ^ w) (riemannZeta w) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.cpow_succ_sq_neg
+theorem cpow_succ_sq_neg (s : ℂ) (k : ℕ) :
+    (((((k : ℝ) + 1) ^ 2 : ℝ)) : ℂ) ^ (-s) = 1 / ((k : ℂ) + 1) ^ (2 * s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hasSum_row_zero
+/-- **The row `m = 0`**: `Σ_n (y/n²)^s = 2ζ(2s)y^s`. -/
+theorem hasSum_row_zero {s : ℂ} (hs : 1 < s.re) {y : ℝ} (hy : 0 < y) :
+    HasSum (fun n : ℤ => ∫ x in (0 : ℝ)..1, eisSummandS s (x + y * I) ![0, n])
+      (2 * riemannZeta (2 * s) * (y : ℂ) ^ s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hasSum_colTerm
+theorem hasSum_colTerm {s : ℂ} (hs : 1 < s.re) {y : ℝ} (hy : 0 < y) :
+    HasSum (colTerm s y) (2 * riemannZeta (2 * s) * (y : ℂ) ^ s +
+      2 * ((y : ℂ) ^ s * (archConst s * (y : ℂ) ^ (1 - 2 * s)) * riemannZeta (2 * s - 1))) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.norm_eisSummandS_le_of
+theorem norm_eisSummandS_le_of {s : ℂ} (hs : 1 < s.re) (z : UpperHalfPlane) (v : Fin 2 → ℤ) {B : ℝ}
+    (hb : ‖(v 0 : ℂ) * (z : ℂ) + v 1‖ ^ (-(2 * s.re)) ≤ B) :
+    ‖eisSummandS s z v‖ ≤ z.im ^ s.re * B := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.hasSum_integral_eisSummandS
+/-- **The `ℤ²`-Fubini swap on `[0, 1]`** (dominated convergence with Mathlib's vertical-strip bound). -/
+theorem hasSum_integral_eisSummandS {s : ℂ} (hs : 1 < s.re) {y : ℝ} (hy : 0 < y) :
+    HasSum (fun v : Fin 2 → ℤ => ∫ x in (0 : ℝ)..1, eisSummandS s (x + y * I) v)
+      (∫ x in (0 : ℝ)..1, ∑' v : Fin 2 → ℤ, eisSummandS s (x + y * I) v) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.eisensteinE_constantTerm
+/-- **The constant term, proved.** For `Re s > 1`, `y > 0`: `∫₀¹ E(x + iy, s) dx = y^s + φ(s)·y^{1−s}`.
+So `ζ` enters `E(z, s)`'s constant term only through `φ(s) = Λ(2s − 1)/Λ(2s)`. -/
+theorem eisensteinE_constantTerm {s : ℂ} (hs : 1 < s.re) {y : ℝ} (hy : 0 < y) :
+    ∫ x in (0 : ℝ)..1, eisensteinE s (x + y * I) = (y : ℂ) ^ s + phi s * (y : ℂ) ^ (1 - s) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.U_neg
+theorem U_neg (s : ℝ) (x : H) : L.U s (L.U (-s) x) = x := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.U_mem_Dm_orth
+/-- For `s ≥ 0`, `U(s)` maps `K` into `D₋^⊥`. -/
+theorem U_mem_Dm_orth {s : ℝ} (hs : 0 ≤ s) {x : H} (hx : x ∈ L.K) : L.U s x ∈ L.Dmᗮ := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.mem_Dp_of
+/-- `K^⊥ ∩ D₋^⊥ ⊆ D₊`. -/
+theorem mem_Dp_of {p : H} (hpK : p ∈ L.Kᗮ) (hpm : p ∈ L.Dmᗮ) : p ∈ L.Dp := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.Z_add
+/-- **The Lax–Phillips semigroup law** `Z(t + s) = Z(t) Z(s)` on `K`, `s, t ≥ 0`. -/
+theorem Z_add {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) {x : H} (hx : x ∈ L.K) :
+    L.Z (t + s) x = L.Z t (L.Z s x) := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.norm_Z_le
+/-- `Z(t)` is a contraction. -/
+theorem norm_Z_le (t : ℝ) (x : H) : ‖L.Z t x‖ ≤ ‖x‖ := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.norm_eigenmode
+theorem norm_eigenmode {μ : ℂ} {x : H} (hx : ∀ t : ℝ, 0 ≤ t → L.Z t x = Complex.exp (μ * t) • x)
+    {t : ℝ} (ht : 0 ≤ t) : ‖L.Z t x‖ = Real.exp (μ.re * t) * ‖x‖ := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.eigen_re_nonpos
+/-- **Contraction ⟹ `Re μ ≤ 0`.** -/
+theorem eigen_re_nonpos {μ : ℂ} (h : L.IsEigen μ) : μ.re ≤ 0 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.resonance_re_le_half_of_LP
+/-- Given the identification, the contraction reproves only `Re s ≤ ½` — no zero-free information. -/
+theorem resonance_re_le_half_of_LP (hL : L.ModularSpectrum) {s : ℂ} (h0 : 0 < s.re)
+    (h1 : s.re < 1 / 2) (hs : IsPole phi s) : s.re ≤ 1 / 2 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical
+/-- **RH ⟺ the Lax–Phillips spectrum lies on the vertical line `Re μ = −¼`.** -/
+theorem rh_iff_LP_vertical (hL : L.ModularSpectrum) :
+    RiemannHypothesis ↔ ∀ μ : ℂ, L.IsEigen μ → μ.re = -1 / 4 := by
+===== Plans.Nov01.Scattering RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay
+/-- **RH ⟺ every Lax–Phillips eigenmode decays at least like `e^{-t/4}`** (one-sided, by the
+resonance symmetry `s ↦ ½ − s̄`). -/
+theorem rh_iff_LP_decay (hL : L.ModularSpectrum) :
+    RiemannHypothesis ↔ ∀ (μ : ℂ) (x : H), x ∈ L.K → x ≠ 0 →
+      (∀ t : ℝ, 0 ≤ t → L.Z t x = Complex.exp (μ * t) • x) →
+      ∀ t : ℝ, 0 ≤ t → ‖L.Z t x‖ ≤ Real.exp (-t / 4) * ‖x‖ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Arch.archKernel_eq_thesis
+/-- It *is* the sealed archimedean kernel (definitional). -/
+theorem archKernel_eq_thesis (τ : ℝ) : archKernel τ = RH.Thesis.archKernel τ := rfl
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.flipKernel_eq_ell2
+theorem flipKernel_eq_ell2 (τ : ℝ) : flipKernel τ = 2 * π * ellipticKernel 2 τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.flipKernel_pos
+theorem flipKernel_pos (τ : ℝ) : 0 < flipKernel τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.cosh_pole
+/-- **The pole of the flip kernel is at `τ = i/2`, the photon's place**: `cosh(π · i/2) = cos(π/2) = 0`. -/
+theorem cosh_pole : Complex.cosh ((π : ℂ) * (Complex.I / 2)) = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.sector_even
+theorem sector_even (τ : ℝ) : sectorKernel 1 τ = archKernel τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.sector_odd
+theorem sector_odd (τ : ℝ) : sectorKernel (-1) τ = archKernelOdd τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.sector_cancel
+/-- **The flip cancels in `ζ · L(χ₋₃)`**: even + odd = twice the cusp-limit kernel (the Dedekind / `ℤ[ρ]` arch kernel). -/
+theorem sector_cancel (τ : ℝ) : sectorKernel 1 τ + sectorKernel (-1) τ = 2 * contKernel τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.sector_diff
+/-- **The flip is the whole difference between the two sectors**: `k_odd − k_even = 2 · flip`. -/
+theorem sector_diff (τ : ℝ) : sectorKernel (-1) τ - sectorKernel 1 τ = 2 * flipKernel τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.weilForm_wick
+/-- Weil's quadratic form splits as the cusp-limit form minus the flip form (integrability of the two pieces assumed). -/
+theorem weilForm_wick (x : ℝ) (g : ℝ → ℝ)
+    (hc : IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * contKernel τ) (Ioi 0))
+    (hf : IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * flipKernel τ) (Ioi 0)) :
+    RH.Thesis.weilForm x g
+      = (2 * RH.Thesis.poleMoment g ^ 2 + (1 / π) * (∫ τ in Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * contKernel τ)
+          - 2 * RH.Thesis.primeComb x g)
+        - (1 / π) * (∫ τ in Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * flipKernel τ) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.flipForm_nonneg
+/-- The flip form `(1/π) ∫₀^∞ ĝ² · flip` is positive semidefinite. -/
+theorem flipForm_nonneg (g : ℝ → ℝ) :
+    0 ≤ (1 / π) * ∫ τ in Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * flipKernel τ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Wick.weilForm_le_cont
+/-- **The Weil form lies below the cusp-limit form**: positivity of `W` is strictly stronger than positivity of the
+flip-free (cone-limit) form.  The flip is a positive form entering with a minus sign. -/
+theorem weilForm_le_cont (x : ℝ) (g : ℝ → ℝ)
+    (hc : IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * contKernel τ) (Ioi 0))
+    (hf : IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * flipKernel τ) (Ioi 0)) :
+    RH.Thesis.weilForm x g
+      ≤ 2 * RH.Thesis.poleMoment g ^ 2 + (1 / π) * (∫ τ in Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * contKernel τ)
+          - 2 * RH.Thesis.primeComb x g := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.pow_succ_eq
+/-- **Powers of a quadratic element**: `x^(n+1) = a_{n+1} x − d a_n`. -/
+theorem pow_succ_eq {x : A} {t d : K} (h : x * x = t • x - d • (1 : A)) (n : ℕ) :
+    x ^ (n + 1) = chebA t d (n + 1) • x - (d * chebA t d n) • (1 : A) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_zero_of_pow_scalar
+/-- **A non-scalar element whose `(n+1)`-st power is scalar has `a_{n+1} = 0`.** -/
+theorem chebA_zero_of_pow_scalar {x : A} {t d : K} (h : x * x = t • x - d • (1 : A)) (hx : NonScalar (K := K) x)
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_two
+theorem chebA_two (t d : K) : chebA t d 2 = t := by simp [chebA]
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_three
+theorem chebA_three (t d : K) : chebA t d 3 = t ^ 2 - d := by simp [chebA]; ring
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_four
+theorem chebA_four (t d : K) : chebA t d 4 = t * (t ^ 2 - 2 * d) := by simp [chebA]; ring
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_five
+theorem chebA_five (t d : K) : chebA t d 5 = t ^ 4 - 3 * d * t ^ 2 + d ^ 2 := by simp [chebA]; ring
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_six
+theorem chebA_six (t d : K) : chebA t d 6 = t * (t ^ 2 - d) * (t ^ 2 - 3 * d) := by simp [chebA]; ring
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.rung_two
+/-- The rungs in the normalised parameter `s = t²/d` (`d ≠ 0`): order 2 `s = 0`, order 3 `s = 1`, order 4 `s = 0` or `2`,
+order 5 `s² − 3s + 1 = 0`, order 6 `s ∈ {0, 1, 3}`. -/
+theorem rung_two (t d : K) (hd : d ≠ 0) : chebA t d 2 = 0 ↔ t ^ 2 / d = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.rung_three
+theorem rung_three (t d : K) (hd : d ≠ 0) : chebA t d 3 = d * (t ^ 2 / d - 1) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.rung_four
+theorem rung_four (t d : K) (hd : d ≠ 0) : chebA t d 4 = t * d * (t ^ 2 / d - 2) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.rung_five
+theorem rung_five (t d : K) (hd : d ≠ 0) :
+    chebA t d 5 = d ^ 2 * ((t ^ 2 / d) ^ 2 - 3 * (t ^ 2 / d) + 1) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.rung_six
+theorem rung_six (t d : K) (hd : d ≠ 0) :
+    chebA t d 6 = t * d ^ 2 * ((t ^ 2 / d - 1) * (t ^ 2 / d - 3)) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.golden_factor
+/-- **Order 5 is the golden rung**: `s² − 3s + 1 = (s − φ²)(s − φ⁻²)`, `φ⁻² = ψ²` (`ψ` the Galois conjugate). -/
+theorem golden_factor (s : ℝ) : s ^ 2 - 3 * s + 1 = (s - Real.goldenRatio ^ 2) * (s - Real.goldenConj ^ 2) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_closed
+/-- **Closed form**: with `d = r²`, `t = 2 r cos θ`: `sin θ · a_n · r = r^n sin(nθ)`. -/
+theorem chebA_closed {t d r θ : ℝ} (hd : d = r ^ 2) (ht : t = 2 * r * Real.cos θ) (n : ℕ) :
+    Real.sin θ * chebA t d n * r = r ^ n * Real.sin (n * θ) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_eq_zero_iff
+/-- For `0 < θ < π` and `r > 0`: `a_n = 0 ⟺ sin(nθ) = 0 ⟺ θ = kπ/n` (`k` an integer). -/
+theorem chebA_eq_zero_iff {t d r θ : ℝ} (hr : 0 < r) (hd : d = r ^ 2) (ht : t = 2 * r * Real.cos θ)
+    (h0 : 0 < θ) (h1 : θ < π) (n : ℕ) :
+    chebA t d n = 0 ↔ ∃ k : ℤ, (k : ℝ) * π = n * θ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.order_ladder
+/-- **The ladder (projective order `n` ⇒ `s = 4 cos²(kπ/n)`).** For `d > 0`, `t² < 4d` and `a_n = 0` (`n ≥ 1`): there is an integer
+`0 < k < n` with `t²/d = 4 cos²(kπ/n)`. -/
+theorem order_ladder {t d : ℝ} (hd : 0 < d) (ht : t ^ 2 < 4 * d) {n : ℕ} (hn : 1 ≤ n) (h : chebA t d n = 0) :
+    ∃ k : ℤ, 0 < k ∧ k < n ∧ t ^ 2 / d = 4 * Real.cos ((k : ℝ) * π / n) ^ 2 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.chebA_zero_of_angle
+/-- **Converse**: `t = 2√d cos(kπ/n)`, `0 < k < n`, gives `a_n = 0`, i.e. an element of projective order dividing `n`. -/
+theorem chebA_zero_of_angle {d : ℝ} (hd : 0 < d) {n : ℕ} (hn : 1 ≤ n) {k : ℤ} (hk0 : 0 < k) (hkn : k < n) :
+    chebA (2 * Real.sqrt d * Real.cos ((k : ℝ) * π / n)) d n = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.hyperbolic_not_torsion
+/-- **Hyperbolic and parabolic elements are outside the ladder**: for `d > 0` and `t ≥ 2√d` (`s ≥ 4`, `t > 0`), no `a_{n+1}` vanishes,
+so a non-scalar `x` with `x² = tx − d` has no scalar power (infinite projective order). -/
+theorem hyperbolic_not_torsion {t d : ℝ} (hd : 0 < d) (ht : 2 * Real.sqrt d ≤ t) (n : ℕ) :
+    chebA t d (n + 1) ≠ 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.quad_of_inverse
+/-- **An element and its inverse with sum `t`** satisfy `x² = t x − 1`: the quadratic relation the E8 Coxeter powers feed
+(`E8Fold.c5_sum`: `C⁵ + C²⁵ = 1`, `c10_sum`: `C¹⁰ + C²⁰ = −1`, `c15_neg`: `C¹⁵ = −1`; `d = 1`). -/
+theorem quad_of_inverse {A : Type*} [Ring A] {y z : A} (hzy : z * y = 1) {t : ℤ}
+    (hs : y + z = (t : A)) : y * y = (t : ℤ) • y - (1 : ℤ) • (1 : A) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Ladder.golden_s
+/-- Golden relation: `G² + G − 1 = 0` (`E8Fold.goldE8_golden`) forces `s = G²` to satisfy `s² − 3s + 1 = 0`, the order-5 rung. -/
+theorem golden_s {R : Type*} [CommRing R] {G : R} (h : G ^ 2 + G - 1 = 0) : (G ^ 2) ^ 2 - 3 * G ^ 2 + 1 = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_two
+theorem ladderS_two : ladderS 2 = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_three
+theorem ladderS_three : ladderS 3 = 1 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_four
+theorem ladderS_four : ladderS 4 = 2 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_five
+theorem ladderS_five : ladderS 5 = Real.goldenRatio ^ 2 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_six
+theorem ladderS_six : ladderS 6 = 3 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_lt_four
+/-- Every rung of order `n ≥ 2` is strictly elliptic: `s < 4`. -/
+theorem ladderS_lt_four {n : ℕ} (hn : 2 ≤ n) : ladderS n < 4 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.ladderS_tendsto
+/-- **The cusp**: `s → 4` as `n → ∞`. -/
+theorem ladderS_tendsto : Tendsto ladderS atTop (𝓝 4) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.edge_iff
+/-- **The edge**: `s = 4 ⟺ |t| = 2√d`; strictly below ⟺ `|t| < 2√d`; strictly above ⟺ `|t| > 2√d`. -/
+theorem edge_iff {t d : ℝ} (hd : 0 < d) : t ^ 2 / d = 4 ↔ |t| = 2 * Real.sqrt d := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.lt_edge_iff
+theorem lt_edge_iff {t d : ℝ} (hd : 0 < d) : t ^ 2 / d < 4 ↔ |t| < 2 * Real.sqrt d := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.photon_hyperbolic
+/-- **The photon is hyperbolic**: `λ = ℓ + 1` has `s = (ℓ+1)²/ℓ > 4` (`ℓ > 0`, `ℓ ≠ 1`). -/
+theorem photon_hyperbolic {ℓ : ℝ} (hℓ : 0 < ℓ) (h1 : ℓ ≠ 1) : 4 < (ℓ + 1) ^ 2 / ℓ := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Cusp.photon_outside_ladder
+/-- **The photon is outside the ladder**: for `ℓ > 0`, `Frob² = (ℓ+1) Frob − ℓ` has no scalar power (`a_{n+1}(ℓ+1, ℓ) ≠ 0`). -/
+theorem photon_outside_ladder {ℓ : ℝ} (hℓ : 0 < ℓ) (n : ℕ) : Ladder.chebA (ℓ + 1) ℓ (n + 1) ≠ 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.photon_eigen
+/-- The all-ones vector is the photon: `B · 1 = (ℓ+1) · 1`. -/
+theorem photon_eigen : L.B *ᵥ (fun _ => (1 : ℝ)) = L.μ • (fun _ => (1 : ℝ)) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.m_dot_B
+/-- Mass-weighted sums are carried by the photon eigenvalue: `Σ m_i (B v)_i = (ℓ+1) Σ m_j v_j`. -/
+theorem m_dot_B (v : L.ι → ℝ) : L.m ⬝ᵥ (L.B *ᵥ v) = L.μ * (L.m ⬝ᵥ v) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.perp_of_eigen
+/-- An eigenvector of `B` whose eigenvalue is not the photon's is photon-free (`m ⬝ v = 0`). -/
+theorem perp_of_eigen {v : L.ι → ℝ} {lam : ℝ} (hv : L.B *ᵥ v = lam • v) (hne : lam ≠ L.μ) : L.m ⬝ᵥ v = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.only_photon_hyperbolic
+/-- **Only the photon is hyperbolic**: given the shed ladder, every eigenvalue is the photon `ℓ + 1` (with `s > 4`) or lies on the
+closed ladder `s ≤ 4`. -/
+theorem only_photon_hyperbolic (hR : L.PhotonShedLadder) {v : L.ι → ℝ} {lam : ℝ} (hv0 : v ≠ 0)
+    (hv : L.B *ᵥ v = lam • v) : lam = L.μ ∨ lam ^ 2 / (L.ℓ : ℝ) ≤ 4 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.photon_s_gt_four
+/-- The photon has `s > 4`. -/
+theorem photon_s_gt_four : 4 < L.μ ^ 2 / (L.ℓ : ℝ) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.photon_fr_even
+/-- The flip fixes the photon (masses are `fr`-invariant). -/
+theorem photon_fr_even (i : L.ι) : L.m (L.fr i) = L.m i := L.m_fr i
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.odd_vanishes_at_shed
+/-- **No odd vector at a shed (flip-fixed) vertex.** -/
+theorem odd_vanishes_at_shed {u : L.ι → ℝ} (hu : ∀ i, u (L.fr i) = -u i) {i : L.ι} (hi : L.fr i = i) : u i = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.odd_perp_photon
+/-- **Odd vectors are photon-free**: `m ⬝ u = 0` for `u ∘ fr = −u` (the photon is `fr`-even). -/
+theorem odd_perp_photon {u : L.ι → ℝ} (hu : ∀ i, u (L.fr i) = -u i) : L.m ⬝ᵥ u = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.lapQuad_pairs
+/-- **Perron–Frobenius, no Ramanujan** (`FillM8.lap_quad`): `2 D·Lap D = Σ B_ij (D_i m_j − D_j m_i)² / (m_i m_j²)`. -/
+theorem lapQuad_pairs (D : L.ι → ℝ) :
+    2 * L.lapQuad D = ∑ i, ∑ j, L.B i j * (D i * L.m j - D j * L.m i) ^ 2 / (L.m i * L.m j ^ 2) := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.lapQuad_nonneg
+theorem lapQuad_nonneg (D : L.ι → ℝ) : 0 ≤ L.lapQuad D := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.lapQuad_photon
+/-- The photon `m` is in the kernel of the Laplacian form. -/
+theorem lapQuad_photon : L.lapQuad L.m = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.hodgeQ_photon
+/-- The photon is the one positive direction: `Q(m) = (Σ m)² > 0`. -/
+theorem hodgeQ_photon [Nonempty L.ι] : 0 < L.hodgeQ L.m := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.hodgeQ_shed_eq
+/-- **Shedding the photon (`Σ D = 0`) leaves `−D·Lap D ≤ 0`**: the Hodge form is negative semidefinite on the shed complement; its
+negative is the Laplacian form, positive semidefinite (Perron–Frobenius; Ramanujan only sharpens it to the gap `(μ − 2√ℓ)Σ D²/m`). -/
+theorem hodgeQ_shed_eq {D : L.ι → ℝ} (hD : ∑ i, D i = 0) : L.hodgeQ D = -L.lapQuad D := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.hodgeQ_shed_nonpos
+theorem hodgeQ_shed_nonpos {D : L.ι → ℝ} (hD : ∑ i, D i = 0) : L.hodgeQ D ≤ 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.odd_sum_zero
+/-- Odd divisors (`D ∘ fr = −D`; a function `u` with `u ∘ fr = −u` gives the divisor `D = m·u`, and `m ⬝ u = ΣD`) have degree zero. -/
+theorem odd_sum_zero {D : L.ι → ℝ} (hD : ∀ i, D (L.fr i) = -D i) : ∑ i, D i = 0 := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Shed.Level.hodgeQ_odd_nonpos
+/-- On odd divisors the photon is already absent: no shedding is needed, the Hodge form there is `−Lap ≤ 0`. -/
+theorem hodgeQ_odd_nonpos {D : L.ι → ℝ} (hD : ∀ i, D (L.fr i) = -D i) : L.hodgeQ D ≤ 0 :=
+===== Plans.Nov03.HornWick RH.Plans.HornWick.ladderStatement_holds
+theorem ladderStatement_holds : LadderStatement :=
+===== Plans.Nov03.HornWick RH.Plans.HornWick.cuspStatement_holds
+theorem cuspStatement_holds : CuspStatement :=
+===== Plans.Nov03.HornWick RH.Plans.HornWick.photonFree_of_shedIsWeil
+/-- **The open step gives the leaf**: photon-free Weil positivity.  (The shed Hodge form is `−Lap ≤ 0` by Perron–Frobenius alone, so
+`W = −Q = Lap ≥ 0`; neither Ramanujan nor `s ≤ 4` is used.) -/
+theorem photonFree_of_shedIsWeil {κ : Type} {L : κ → Shed.Level} (h : ShedIsWeil L) :
+    RH.Thesis.PhotonFree.PhotonFreePositivity := by
+===== Plans.Nov03.HornWick RH.Plans.HornWick.rh_of_shedIsWeil
+/-- **Mathlib's `RiemannHypothesis`** from the open step, through the sealed hub. -/
+theorem rh_of_shedIsWeil {κ : Type} {L : κ → Shed.Level} (h : ShedIsWeil L) : _root_.RiemannHypothesis :=
+===== Plans.Nov03.HornWick RH.Plans.HornWick.rh_of_door
+theorem rh_of_door (D : Door) : _root_.RiemannHypothesis := rh_of_shedIsWeil D.openStep
+===== Plans.Nov03.HornWick RH.Plans.HornWick.Door.spectrum
+NOTFOUND
+===== Plans.Nov03.Horn RH.Plans.Horn.SpectralTriple.dEig_sq
+lemma dEig_sq (j : ℕ) : T.dEig j ^ 2 = T.lam j := Real.sq_sqrt (T.lam_nonneg j)
+===== Plans.Nov03.Horn RH.Plans.Horn.SpectralTriple.dEig_nonneg
+lemma dEig_nonneg (j : ℕ) : 0 ≤ T.dEig j := Real.sqrt_nonneg _
+===== Plans.Nov03.Horn RH.Plans.Horn.SpectralTriple.spar_ge
+lemma spar_ge (j : ℕ) : -(1 / 4 : ℝ) ≤ T.spar j := by
+===== Plans.Nov03.Horn RH.Plans.Horn.SpectralTriple.selberg_param
+/-- **Selberg's constraint**: `r_j` is real, or purely imaginary with `|Im r_j| ≤ ½`. -/
+theorem selberg_param (j : ℕ) :
+    ∃ r : ℂ, r ^ 2 = ((T.spar j : ℝ) : ℂ) ∧ (r.im = 0 ∨ (r.re = 0 ∧ |r.im| ≤ 1 / 2)) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.SpectralTriple.trace_nonneg
+NOTFOUND
+===== Plans.Nov03.Horn RH.Plans.Horn.pd_nonneg
+lemma pd_nonneg (g : ℝ → ℝ) (s : ℝ) : 0 ≤ pd g s := sq_nonneg _
+===== Plans.Nov03.Horn RH.Plans.Horn.cosS_sq
+lemma cosS_sq (r w : ℝ) : cosS (r ^ 2) w = Real.cos (r * w) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.hOf_pd
+/-- On the real axis `h_{pd g}(r) = (∫ g(w) cos(rw) dw)²`: the Weil form's `cosTransform g τ ^ 2`. -/
+lemma hOf_pd (g : ℝ → ℝ) (r : ℝ) : hOf (pd g) r = (∫ w, g w * Real.cos (r * w)) ^ 2 := by
+===== Plans.Nov03.Horn RH.Plans.Horn.SpectralTriple.trace_pd_nonneg
+NOTFOUND
+===== Plans.Nov03.Horn RH.Plans.Horn.muN_eq
+/-- **Exact ladder identity** (two trace formulas subtracted): for compact `X_n`,
+`μ_n(h) = Σ_j h(r_j^∞) + Cont_∞(h) + (Hyp_n(h) − Hyp_∞(h))`. -/
+theorem muN_eq {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → TraceData} {Dc : TraceData}
+    (hc : ∀ n, (Dn n).IsCompact) (htn : ∀ n, (Dn n).Trace adm) (htc : Dc.Trace adm)
+    (hI : GeomIntegrable adm Dn Dc) {h : ℝ → ℝ} (hadm : adm h) (n : ℕ) :
+    muN Dn Dc n h = Dc.disc h + Dc.cont h + ((Dn n).hyp h - Dc.hyp h) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.hornLimit_iff_hypConverges
+/-- **What `HornLimit` is, in geometric terms** (given the trace formulas): exactly the convergence of the hyperbolic terms,
+i.e. of the closed-geodesic length spectra of `X_n` to that of `PSL₂(ℤ)` in the weak sense. -/
+theorem hornLimit_iff_hypConverges {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → TraceData} {Dc : TraceData}
+    (hc : ∀ n, (Dn n).IsCompact) (htn : ∀ n, (Dn n).Trace adm) (htc : Dc.Trace adm)
+    (hI : GeomIntegrable adm Dn Dc) :
+    HornLimit adm Dn Dc ↔ HypConverges adm Dn Dc := by
+===== Plans.Nov03.Horn RH.Plans.Horn.reg_limit
+/-- **The regularised limit of the trace pairings.**  The eigenvalue counts of the triples `X_n` pile up like `g₀(h) log n`;
+after removing the pile-up they converge to the limit's discrete + continuous measure, minus the cusp's parabolic term, plus
+the corner density: `Σ_j h(r_j^{(n)}) − g₀(h) log n → Σ_j h(r_j^∞) + Cont_∞(h) − Par_∞(h) + ∫ h · ellDensity`. -/
+theorem reg_limit {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → TraceData} {Dc : TraceData}
+    (hH : HornLimit adm Dn Dc) (hG : GeomLimit adm Dn Dc) {h : ℝ → ℝ} (hadm : adm h) :
+    Tendsto (fun n : ℕ => (Dn n).disc h - Real.log n * g0 h) atTop
+      (𝓝 (Dc.disc h + Dc.cont h - Dc.par h + ∫ r, h r * ellDensity r)) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.gamma_cancel
+/-- **The Γ-part of the continuous density cancels the corner density up to a constant**:
+`∫ h·ellDensity + ∫ h (Γ-part + ζ-part) = −g₀(h) log(2π²) + ζ-part(h)`. -/
+theorem gamma_cancel (h : ℝ → ℝ) (hi : Integrable h)
+    (hψ : Integrable (fun r => h r * reDigammaHalf r)) (hz : Integrable (fun r => h r * contDensityZeta r)) :
+    (∫ r, h r * ellDensity r) + (∫ r, h r * (contDensityGamma r + contDensityZeta r))
+      = -(g0 h) * Real.log (2 * π ^ 2) + zetaPart h := by
+===== Plans.Nov03.Horn RH.Plans.Horn.limitPairing_eq_zeta
+/-- **The limit pairing in `ζ` terms.**  With `Cont_∞` the scattering term:
+`limitPairing = Σ_j h(r_j^∞) − g₀(h) log(2π²) − Par_∞(h) + ζ-part(h)`. -/
+theorem limitPairing_eq_zeta {adm : (ℝ → ℝ) → Prop} {Dc : TraceData}
+    (hCont : ContIsScattering adm Dc) (hOK : AdmOK adm) {h : ℝ → ℝ} (hadm : adm h) :
+    limitPairing Dc h = Dc.disc h - g0 h * Real.log (2 * π ^ 2) - Dc.par h + zetaPart h := by
+===== Plans.Nov03.Horn RH.Plans.Horn.horn_regularised_zeta
+/-- **The regularised eigenvalue pile-up, in `ζ` terms.**  Under `HornLimit` and `GeomLimit`:
+`Σ_j h(r_j^{(n)}) − g₀(h) log n → Σ_j h(r_j^∞) − g₀(h) log(2π²) − Par_∞(h) + ζ-part(h)`. -/
+theorem horn_regularised_zeta {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → TraceData} {Dc : TraceData}
+    (hH : HornLimit adm Dn Dc) (hG : GeomLimit adm Dn Dc)
+    (hCont : ContIsScattering adm Dc) (hOK : AdmOK adm) {h : ℝ → ℝ} (hadm : adm h) :
+    Tendsto (fun n : ℕ => (Dn n).disc h - Real.log n * g0 h) atTop
+      (𝓝 (Dc.disc h - g0 h * Real.log (2 * π ^ 2) - Dc.par h + zetaPart h)) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.posTest_pd
+/-- Positive-definite test functions are positive tests as soon as they are admissible. -/
+lemma posTest_pd {adm : (ℝ → ℝ) → Prop} {g : ℝ → ℝ} (hg : adm (hOf (pd g))) : PosTest adm (pd g) :=
+===== Plans.Nov03.Horn RH.Plans.Horn.disc_nonneg
+/-- Positivity of the `n`-th triple, transported to the discrete-spectrum functional of the trace data. -/
+theorem disc_nonneg {adm : (ℝ → ℝ) → Prop} {D : TraceData} {T : SpectralTriple}
+    (hS : D.IsSpectrum adm T) {H : ℝ → ℝ} (hH : PosTest adm H) : 0 ≤ D.disc (hOf H) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.pileup_lower_bound
+/-- **What survives of positivity in the limit.**  If every `X_n` is a positive spectral triple and `HornLimit`, `GeomLimit` hold,
+then for a positive test function `H` with limit pairing `P = limitPairing Dc (hOf H)`:
+for every `ε > 0`, eventually `−g₀(h) log n < P + ε` (a lower bound for `P` that tends to `−∞` for `g₀ > 0`). -/
+theorem pileup_lower_bound {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → TraceData} {Dc : TraceData}
+    {Tn : ℕ → SpectralTriple} (hS : ∀ n, (Dn n).IsSpectrum adm (Tn n))
+    (hH : HornLimit adm Dn Dc) (hG : GeomLimit adm Dn Dc) {H : ℝ → ℝ} (hP : PosTest adm H)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, -(Real.log n * g0 (hOf H)) < limitPairing Dc (hOf H) + ε := by
+===== Plans.Nov03.Horn RH.Plans.Horn.pileup_vacuous
+/-- **The pile-up swallows the constraint.**  If `g₀(h) > 0` then for *every* real number `c` (whatever the limit pairing is),
+eventually `−g₀(h) log n < c`: the inequalities of `pileup_lower_bound` are satisfied by every value of the limit. -/
+theorem pileup_vacuous {h : ℝ → ℝ} (hg : 0 < g0 h) (c : ℝ) :
+    ∀ᶠ n : ℕ in atTop, -(Real.log n * g0 h) < c := by
+===== Plans.Nov03.Horn RH.Plans.Horn.g0_pos
+/-- A non-zero continuous non-negative integrable test function has `g₀ > 0`: no positive test function escapes the pile-up. -/
+theorem g0_pos {h : ℝ → ℝ} (hcont : Continuous h) (hnn : ∀ r, 0 ≤ h r) (hi : Integrable h)
+    {r0 : ℝ} (hr0 : 0 < h r0) : 0 < g0 h := by
+===== Plans.Nov03.Horn RH.Plans.Horn.hornPositivity_iff_zeta_form
+/-- **What `HornPositivity` says about `ζ`** (through `cont_density_split`): for every positive test function,
+`g₀(h) log(2π²) + Par_∞(h) ≤ Σ_j h(r_j^∞) + ζ-part(h)`, `ζ-part(h) = (1/π) ∫ h(r) Re ζ'/ζ(1+2ir) dr`:
+a one-sided inequality for a form on the line `Re = 1` of `ζ`. -/
+theorem hornPositivity_iff_zeta_form {adm : (ℝ → ℝ) → Prop} {Dc : TraceData}
+    (hCont : ContIsScattering adm Dc) (hOK : AdmOK adm) :
+    HornPositivity adm Dc ↔ ∀ H, PosTest adm H →
+      g0 (hOf H) * Real.log (2 * π ^ 2) + Dc.par (hOf H) ≤ Dc.disc (hOf H) + zetaPart (hOf H) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.limitPairing_eq_arch_sub_lefschetz
+/-- **The limit pairing is `arch − Lefschetz`**, in the shape of Connes' trace formula: archimedean/discrete part minus a
+prime sum, the prime sum running over `Λ(m)/m · g(2 log m)`. -/
+theorem limitPairing_eq_arch_sub_lefschetz {adm : (ℝ → ℝ) → Prop} {Dc : TraceData}
+    (hCont : ContIsScattering adm Dc) (hOK : AdmOK adm) (hprime : ZetaPartIsPrimeSum adm)
+    {h : ℝ → ℝ} (hadm : adm h) :
+    limitPairing Dc h = archOne Dc h - lefschetzOne h := by
+===== Plans.Nov03.Horn RH.Plans.Horn.vonMangoldt_sq_weight
+/-- `Λ(n²) / √(n²) = Λ(n) / n`. -/
+lemma vonMangoldt_sq_weight (n : ℕ) :
+    (ArithmeticFunction.vonMangoldt (n ^ 2) : ℝ) / Real.sqrt ((n ^ 2 : ℕ) : ℝ)
+      = (ArithmeticFunction.vonMangoldt n : ℝ) / n := by
+===== Plans.Nov03.Horn RH.Plans.Horn.prime_sum_squares
+/-- **The limit's prime sum is Weil's prime comb restricted to perfect squares**:
+`Σ_n Λ(n)/n · G(2 log n) = Σ_{m = n²} Λ(m) m^{−1/2} G(log m)`. -/
+theorem prime_sum_squares (G : ℝ → ℝ) :
+    ∑' n : ℕ, (ArithmeticFunction.vonMangoldt n : ℝ) / n * G (2 * Real.log n)
+      = ∑' m : ℕ, (Set.range fun n : ℕ => n ^ 2).indicator
+          (fun m : ℕ => (ArithmeticFunction.vonMangoldt m : ℝ) / Real.sqrt (m : ℝ) * G (Real.log m)) m := by
+===== Plans.Nov03.Horn RH.Plans.Horn.digamma_line_shift
+/-- **Weil's kernel at a complex point**: with `τ = 2r − i/2`, `Re ψ(¼ + iτ/2) = Re ψ(½ + ir)`.  The continuous density of
+`PSL₂(ℤ)` has Weil's archimedean kernel evaluated on the line `Im τ = −½` (`Re s = 1`), not on the critical line. -/
+theorem digamma_line_shift (r : ℝ) :
+    Complex.digamma ((1 / 2 : ℂ) + r * Complex.I)
+      = Complex.digamma ((1 / 4 : ℂ) + (((2 * r : ℝ) : ℂ) - Complex.I / 2) / 2 * Complex.I) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.contDensityGamma_eq_arch
+theorem contDensityGamma_eq_arch (r : ℝ) :
+    contDensityGamma r = (1 / (2 * π)) * archKernelC (((2 * r : ℝ) : ℂ) - Complex.I / 2) := by
+===== Plans.Nov03.Horn RH.Plans.Horn.rh_of_hornLimit
+/-- **`rh_of_hornLimit`, conditional on the two named gaps**: through the sealed hub (`leaf_iff_photonFree`, `leaf_iff_mathlibRH`). -/
+theorem rh_of_hornLimit {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → TraceData} {Dc : TraceData}
+    (hL : HornLimit adm Dn Dc) (hd : PositivityDescends adm Dn Dc) (hb : HornBridge adm Dc) :
+    RiemannHypothesis :=
+===== Plans.Nov03.Rankin RH.AttackCurves.re_div_one_sub_gt
+lemma re_div_one_sub_gt {w : ℂ} (hw : ‖w‖ < 1) : -(1/2:ℝ) < (w / (1 - w)).re := by
+===== Plans.Nov03.Rankin RH.AttackCurves.ihara_closure_of_trace_bound
+/-- Ihara closure from trace growth: Frobenius eigenvalues `α i` closed under `α ↦ q/α`
+(the functional equation) with all power sums `≤ C q^{n/2}` all lie on the circle `|α| = √q`. -/
+theorem ihara_closure_of_trace_bound {ι : Type*} [Fintype ι] (α : ι → ℂ) (σ : ι → ι) (q C : ℝ)
+    (hq : 0 < q) (hσ : ∀ i, α (σ i) * α i = q)
+    (h : ∀ n : ℕ, 1 ≤ n → ‖∑ i, α i ^ n‖ ≤ C * (Real.sqrt q) ^ n) :
+    ∀ i, ‖α i‖ = Real.sqrt q := by
+===== Plans.Nov03.Rankin RH.AttackCurves.weil_rh_of_hodge
+/-- **Weil's theorem for a curve from the Hodge index on `X × X`, the Lefschetz trace formula and
+Rankin's trick.**  `B` is the intersection form (symmetric bilinear), `f₁ f₂` the fibre classes, `Δ` the diagonal,
+`Γ n` the graph of `Frob^n`; `α` the `2g` eigenvalues of Frobenius on `H¹`, closed under `α ↦ q/α`.
+Hypotheses: the intersection numbers of `X × X`, the Lefschetz formula `Γ_n · Δ = q^n + 1 - Σ α_i^n` for every
+`n ≥ 1`, and the Hodge index theorem. Conclusion: `|α_i| = √q` (the Riemann hypothesis for the curve). -/
+theorem weil_rh_of_hodge {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {B : LinearMap.BilinForm ℝ V} (hsym : ∀ x y, B x y = B y x)
+    {f₁ f₂ Δ : V} (Γ : ℕ → V) {g : ℝ} (hg : 0 < g) {q : ℝ} (hq : 0 < q)
+    {ι : Type*} [Fintype ι] (α : ι → ℂ) (σ : ι → ι) (hσ : ∀ i, α (σ i) * α i = q)
+    (h11 : B f₁ f₁ = 0) (h22 : B f₂ f₂ = 0) (h12 : B f₁ f₂ = 1)
+    (hΔ1 : B Δ f₁ = 1) (hΔ2 : B Δ f₂ = 1) (hΔΔ : B Δ Δ = 2 - 2 * g)
+    (hΓ1 : ∀ n, B (Γ n) f₁ = 1) (hΓ2 : ∀ n, B (Γ n) f₂ = q ^ n)
+    (hΓΓ : ∀ n, B (Γ n) (Γ n) = q ^ n * (2 - 2 * g))
+    (hLef : ∀ n : ℕ, 1 ≤ n → ((B (Γ n) Δ : ℝ) : ℂ) = (q : ℂ) ^ n + 1 - ∑ i, α i ^ n)
+    (hH : RH.WeilCS.HodgeHyp B (f₁ + f₂)) :
+    ∀ i, ‖α i‖ = Real.sqrt q := by
+===== Plans.Nov03.Rankin RH.AttackCurves.trace_bound_of_closed
+/-- Converse (finite rank): if all `|α i| = √q`, every power sum is `≤ (#modes) q^{n/2}`.  So for finite rank
+"all Weil bounds `|Σ α_i^n| ≤ C q^{n/2}`" and "RH for the curve" are the same statement. -/
+theorem trace_bound_of_closed {ι : Type*} [Fintype ι] (α : ι → ℂ) (q : ℝ)
+    (hα : ∀ i, ‖α i‖ = Real.sqrt q) (n : ℕ) :
+    ‖∑ i, α i ^ n‖ ≤ (Fintype.card ι : ℝ) * (Real.sqrt q) ^ n := by
+===== Plans.Nov03.Rankin RH.AttackCurves.closed_iff_trace_bound
+/-- The finite-rank equivalence: closure of the whole Frobenius spectrum iff the trace bound for all powers. -/
+theorem closed_iff_trace_bound {ι : Type*} [Fintype ι] (α : ι → ℂ) (σ : ι → ι) (q : ℝ)
+    (hq : 0 < q) (hσ : ∀ i, α (σ i) * α i = q) :
+    (∀ i, ‖α i‖ = Real.sqrt q) ↔
+      ∃ C : ℝ, ∀ n : ℕ, 1 ≤ n → ‖∑ i, α i ^ n‖ ≤ C * (Real.sqrt q) ^ n :=
+===== Plans.Nov03.Rankin RH.AttackCurves.autocorr_vanishes
+/-- Why trace bounds on compactly supported windows are blind to `Re ρ`: the autocorrelation
+`A_g(t) = ∫ g(w) g(w+t) dw` vanishes for `|t| > 2a`, so the pairing `⟨g, Tr F_p^k g⟩ = 2 p^{k/2} A_g(k log p)` is
+identically `0` for large `k`, whatever the zeros are. -/
+theorem autocorr_vanishes {g : ℝ → ℝ} {a : ℝ} (hg : ∀ w, a < |w| → g w = 0) {t : ℝ}
+    (ht : 2 * a < |t|) : ∫ w, g w * g (w + t) = 0 := by
+===== Plans.Nov03.Rankin RH.AttackCurves.power_sum_vanishes_roots_of_unity
+/-- Bounded power sums do not force closure once the rank exceeds the range of `n`: the `K` points `R ω^j`
+(`ω` a primitive `K`-th root of unity) have `Σ_j (R ω^j)^n = 0` for `0 < n < K`, while `|R ω^j| = R` is arbitrary.
+(The finite theorem `rankin_closure` needs the bound for ALL `n`; windows only see `n ≲ a / log p`.) -/
+theorem power_sum_vanishes_roots_of_unity {K : ℕ} (hK : 2 ≤ K) {n : ℕ} (hn0 : 0 < n) (hnK : n < K) (R : ℂ) :
+    ∑ j ∈ Finset.range K, (R * Complex.exp (2 * Real.pi * Complex.I / K) ^ j) ^ n = 0 := by

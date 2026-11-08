@@ -1,0 +1,5 @@
+- PROVED (2026-11-06, `flt_laws/CosetConditions.lean`, pure trio; Tom: "Yes, coset conditions"): **hsub**,
+  `primeHeckeSet_subset`: for an Eichler order `Λ' ≤ R` with `N R ⊆ Λ'` and no place above both `ℓ` and `N`, FLT's
+  `primeHeckeSet Λ' ℓ ⊆ primeHeckeSet R ℓ`. Through the sealed (vendored FLT) box splitting
+  `Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox` (pure trio; the box splitting was already
+  proved). Open: `hsep` (local stabiliser from global) and `hsurj` (an idele with prescribed local components).

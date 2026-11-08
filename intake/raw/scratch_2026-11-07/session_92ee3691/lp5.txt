@@ -1,0 +1,7 @@
+- PROVED (2026-11-06, `fill/FillM8.lean` Part 4, pure trio; Tom: "Yes, 23 → 67 map"): **`map23_67`, the first transition
+  map of the Brandt tower.** A linear `e : ℝ³ → ℝ⁶` from `N23` to `N67` with `e_B` (isometry of the Hodge forms), `e_H`
+  (photon to photon), `e_F` (Fricke), `e_T` (`T₂`). Mechanism: `T₂`-spectrum at 23 = `{3, φ⁻¹, −φ}` (photon + golden pair
+  `x² + x − 1`), both golden eigenvalues at 67 with Fricke-even eigenvectors; `e` maps eigenlines to eigenlines scaled by
+  `α = (1, √(5/2 + √5), √(5/2 − √5))` (not in `ℚ(√5)`). Generic lemmas `emb`, `emb_isom`, `emb_comm`, `emb_basis`. Corrects
+  NOTES_M8 §4 item 3 ("e_T fails between prime levels"): false at 23 → 67. Proof hints: `fill/map23_67_certs.sage`.
+  Open: 67 → 107 (is 67's spectrum {3, 2, φ⁻¹, −φ, (−3 ± √5)/2} inside 107's?), 107 → 167, and `U`.

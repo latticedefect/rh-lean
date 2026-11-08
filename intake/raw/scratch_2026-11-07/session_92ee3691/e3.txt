@@ -1,0 +1,193 @@
+Jensen.Phi_eq_tsum@@M@@no docstring@@`Phi u = ∑' n, phiTerm u n` for every real `u`.@@The Polya kernel is the sum of its theta-series terms.
+Jensen.phiTerm_nonneg@@M@@no docstring@@For `u >= 0`, every term `phiTerm u n` of the kernel series is nonnegative.@@Each term of the kernel series is nonnegative for $u\ge0$.
+Jensen.phiTerm_one_pos@@M@@no docstring@@For `u >= 0`, the `n = 1` term `phiTerm u 1` is positive.@@The first term of the kernel series is positive for $u\ge0$.
+Jensen.exp_neg_sq_le@@S@@refers to "the frozen `Phi_bound`" (another declaration's history)@@For `u >= 0` and `n >= 1`, `exp (-(pi * n^2 * exp (2u))) <= exp pi * exp (-pi * n) * exp (-(pi * exp (2u)))`.@@A termwise bound on the theta-series terms by a geometric factor times the first term.
+Jensen.summable_phiTerm@@M@@no docstring@@For `u >= 0`, the series `phiTerm u` is summable.@@The kernel series converges for $u\ge0$.
+Jensen.Phi_pos_of_nonneg@@A@@@@@@Polya's kernel $\Phi(u)$ is positive for $u\ge0$.
+Jensen.Phi_pos@@S@@"the sealed `polya_even`" is status wording@@`Phi u > 0` for every real `u`, using that `Phi` is even.@@Polya's kernel is positive on the whole real line.
+Jensen.integrableOn_pow_mul_Phi@@A@@@@@@For every $k$, $u^k\Phi(u)$ is integrable on $(0,\infty)$.
+Jensen.b_pos@@A@@@@@@Every moment $b_m$ of $\Phi$ is positive.
+Jensen.xiLine_differentiable@@M@@no docstring@@`xiLine` is differentiable on `ℂ`.@@$\Xi$ is entire.
+Jensen.hasSum_xiLine@@S@@"from the sealed moment identity" is status wording@@For every complex `z`, `xiLine z` is the sum over `m` of `4 * (-1)^m * b m * z^(2m) / (2m)!`.@@$\Xi(z)=4\sum_m(-1)^mb_mz^{2m}/(2m)!$ for every complex $z$.
+Jensen.γ_pos@@M@@no docstring@@`γ m > 0` for every `m`.@@Every Taylor coefficient $\gamma_m$ is positive.
+Jensen.hasSum_xiLine_γ@@A@@@@@@$\Xi(z)=\sum_m\gamma(m)(-z^2)^m/m!$.
+Jensen.aeval_jensenPoly@@M@@no docstring@@Evaluating `jensenPoly d n` at `w` gives `∑ j ≤ d, (d.choose j * γ (n + j)) * w^j`.@@The Jensen polynomial has coefficients $\binom dj\gamma(n+j)$.
+Jensen.quadratic_realRoots_iff@@A@@@@@@For $a>0$ the real quadratic $c+2\beta z+az^2$ has only real zeros iff $ac\le\beta^2$.
+Jensen.aeval_jensenPoly_two@@M@@no docstring@@`jensenPoly 2 n` evaluates at `z` to `γ n + 2 γ(n+1) z + γ(n+2) z^2`.@@The degree-2 Jensen polynomial is $\gamma_n+2\gamma_{n+1}z+\gamma_{n+2}z^2$.
+Jensen.γ_turan_iff_b@@A@@@@@@$\gamma_n\gamma_{n+2}\le\gamma_{n+1}^2$ iff $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$.
+Jensen.hyperbolic_two_iff_turan@@A@@@@@@The degree-2 Jensen polynomial at shift $n$ has only real zeros iff $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$.
+Jensen.jw_nonneg@@M@@no docstring@@`jw d j >= 0`, where `jw d j = (d.choose j) * (1/d)^j`.@@The Jensen approximation weights are nonnegative.
+Jensen.jw_le@@M@@no docstring@@For `d >= 1`, `jw d j <= 1 / j!`.@@The weights are bounded by $1/j!$.
+Jensen.tendsto_jw@@M@@no docstring@@For fixed `j`, `jw d j` tends to `1 / j!` as `d → ∞`.@@The weights converge to $1/j!$ as the degree grows.
+Jensen.jensenApprox_eq_aeval@@M@@no docstring@@`jensenApprox d z = aeval (-z^2/d) (jensenPoly d 0)`.@@The degree-$d$ approximation is the shift-0 Jensen polynomial evaluated at $-z^2/d$.
+Jensen.jensenApprox_differentiable@@M@@no docstring@@`jensenApprox d` is differentiable on `ℂ`.@@The Jensen approximation is entire.
+Jensen.hasSum_jensenApprox@@M@@no docstring@@`jensenApprox d z` is the sum over `j` of `jw d j * γ j * (-z^2)^j`.@@The Jensen approximation is a power series in $-z^2$ with coefficients $jw_{d,j}\gamma_j$.
+Jensen.summable_γ_pow@@A@@@@@@For every real $R$, $\sum_j\gamma_j(R^2)^j/j!$ converges.
+Jensen.tendsto_jensenErr@@M@@no docstring@@For every `R`, `jensenErr d R` tends to 0 as `d → ∞`.@@The approximation error bound tends to zero.
+Jensen.norm_xiLine_sub_jensenApprox_le@@M@@no docstring@@For `d >= 1` and `‖z‖ <= R`, `‖xiLine z - jensenApprox d z‖ <= jensenErr d R`.@@The Jensen approximation is within an explicit error of $\Xi$ on a ball.
+Jensen.tendstoLocallyUniformly_jensenApprox@@M@@no docstring@@`jensenApprox (k+1)` converges to `xiLine` locally uniformly as `k → ∞`.@@The Jensen approximations converge to $\Xi$ locally uniformly.
+Jensen.jensenApprox_realRooted@@A@@@@@@If the shift-0 degree-$d$ Jensen polynomial ($d\ge1$) is hyperbolic, every zero of $J^{d,0}(-z^2/d)$ is real.
+Jensen.rh_of_jensen_hyperbolic@@S@@"proved" status tag@@If `jensenPoly d 0` is hyperbolic for every `d >= 1`, then Mathlib's `RiemannHypothesis` holds.@@If all shift-0 Jensen polynomials of $\Xi$ have only real zeros, the Riemann Hypothesis holds.
+Jensen.integral_pow_mul_deriv@@A@@@@@@Integration by parts on $(0,\infty)$: $\int t^{2k+1}f'(t)\,dt=-(2k+1)\int t^{2k}f(t)\,dt$ under integrability and boundary-decay hypotheses.
+Jensen.turan_of_monotone@@A@@@@@@If $f>0$ has integrable moments, vanishing boundary terms and $-f'/(tf)$ is monotone, then its moments satisfy $(2n+1)B_nB_{n+2}\le(2n+3)B_{n+1}^2$.
+Jensen.hasDerivAt_phiTerm@@M@@no docstring@@The `n`-th kernel term `phiTerm · n` has derivative `phiTermD u n` at `u`.@@Termwise derivative of the kernel series.
+Jensen.lin_le_pi_exp@@A@@@@@@For $u\ge0$, $13u/2\le\pi e^{2u}$.
+Jensen.abs_phiTermD_le@@A@@@@@@For $u\ge0$ the derivative term is bounded by a constant times $n^6e^{-\pi n}e^{13u/2-\pi e^{2u}}$.
+Jensen.summable_phiTermD_bound@@M@@no docstring@@The sequence `K * exp pi * (n^6 * exp (-pi * n))` with `K = 15 pi^2 + 8 pi + 4 pi^3` is summable.@@The dominating series for the derivative terms converges.
+Jensen.hasDerivAt_Phi@@A@@@@@@For $u>0$, $\Phi$ is differentiable at $u$ with derivative the termwise sum $\sum_n\mathrm{phiTermD}\,u\,n$.
+Jensen.deriv_Phi_eq@@M@@no docstring@@For `u > 0`, `deriv Phi u = ∑' n, phiTermD u n`.@@The derivative of $\Phi$ is the termwise derivative series.
+Jensen.abs_deriv_Phi_le@@A@@@@@@There is $C\ge0$ with $|\Phi'(u)|\le Ce^{13u/2-\pi e^{2u}}$ for all $u>0$.
+Jensen.phiTermD_eq@@A@@@@@@With $y=\pi n^2e^{2u}$, the derivative term equals $\pi n^2e^{5u/2}(15y-15/2-4y^2)e^{-y}$.
+Jensen.phiTermD_neg@@M@@no docstring@@For `u >= 1/100` and `n >= 1`, `phiTermD u n < 0`.@@Every derivative term of the kernel series is negative for $u\ge1/100$.
+Jensen.summable_phiTermD@@M@@no docstring@@For `u >= 0`, the series `phiTermD u` is summable.@@The derivative series converges for $u\ge0$.
+Jensen.deriv_Phi_neg_of_ge@@A@@@@@@$\Phi'(u)<0$ for $u\ge1/100$.
+Jensen.abs_Phi_le@@M@@no docstring@@There is `C >= 0` with `|Phi u| <= C` for all `u >= 0`.@@The kernel $\Phi$ is bounded on $u\ge0$.
+Jensen.integrableOn_pow_mul_deriv_Phi@@M@@no docstring@@For every `k`, `u^k * deriv Phi u` is integrable on `(0, infinity)`.@@Polynomial moments of $\Phi'$ are integrable.
+Jensen.tendsto_pow_mul_Phi_zero@@M@@no docstring@@For every `k`, `t^(k+1) * Phi t` tends to 0 as `t → 0+`.@@The kernel's boundary term at zero vanishes.
+Jensen.tendsto_pow_mul_Phi_atTop@@M@@no docstring@@For every `k`, `t^k * Phi t` tends to 0 as `t → ∞`.@@The kernel's boundary term at infinity vanishes.
+Jensen.turan_of_phiLogConcave@@S@@"(proved; the input is the hypothesis)" status tag@@Assuming `PhiLogConcave` (`-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`), `(2n+1) b n * b (n+2) <= (2n+3) * b (n+1)^2` for every `n`.@@Log-concavity of the kernel in $\sqrt s$ gives the Turan inequalities for its moments.
+Jensen.jensen_two_hyperbolic_of_phiLogConcave@@S@@begins "…and so", depending on neighbouring docstring@@Assuming `PhiLogConcave`, `jensenPoly 2 n` is hyperbolic for every `n`.@@Log-concavity of the kernel makes every degree-2 Jensen polynomial real-rooted.
+LC.pl_nil@@M@@no docstring@@`pl [] y = 0`.@@The Horner evaluation of the empty coefficient list is 0.
+LC.pl_cons@@M@@no docstring@@`pl (c :: cs) y = c + y * pl cs y`.@@Horner step for evaluating a coefficient list.
+LC.plD_nil@@M@@no docstring@@`plD [] y = 0`.@@The derivative of the empty list's polynomial is 0.
+LC.plD_cons@@M@@no docstring@@`plD (c :: cs) y = pl cs y + y * plD cs y`.@@Horner step for the derivative of a coefficient-list polynomial.
+LC.absL_nil@@M@@no docstring@@`absL [] = []`.@@Taking absolute values of the empty list gives the empty list.
+LC.absL_cons@@M@@no docstring@@`absL (c :: cs) = |c| :: absL cs`.@@Absolute values of coefficients are taken entrywise.
+LC.hasDerivAt_pl@@M@@no docstring@@`pl cs` has derivative `plD cs y` at `y`.@@`plD` is the derivative of the list polynomial `pl`.
+LC.pl_absL_nonneg@@M@@no docstring@@For `y >= 0`, `0 <= pl (absL cs) y`.@@A polynomial with nonnegative coefficients is nonnegative on $y\ge0$.
+LC.plD_absL_nonneg@@M@@no docstring@@For `y >= 0`, `0 <= plD (absL cs) y`.@@The derivative of a nonnegative-coefficient polynomial is nonnegative on $y\ge0$.
+LC.abs_pl_le@@M@@no docstring@@For `y >= 0`, `|pl cs y| <= pl (absL cs) y`.@@A polynomial is bounded in modulus by the one with absolute-value coefficients.
+LC.pl_absL_mono@@M@@no docstring@@For `0 <= y <= z`, `pl (absL cs) y <= pl (absL cs) z`.@@A nonnegative-coefficient polynomial is monotone on $y\ge0$.
+LC.plD_absL_mono@@M@@no docstring@@For `0 <= y <= z`, `plD (absL cs) y <= plD (absL cs) z`.@@The derivative of a nonnegative-coefficient polynomial is monotone on $y\ge0$.
+LC.pl_absL_scale@@A@@@@@@For $\lambda\ge1$, $y\ge0$: $\mathrm{pl}|cs|(\lambda y)\le\lambda^{\mathrm{len}}\mathrm{pl}|cs|(y)$.
+LC.pl_absL_le_pow@@F@@docstring states a bound on `|pl cs y|`; the statement bounds `pl (absL cs) y`@@For `y >= 0`, `pl (absL cs) y <= pl (absL cs) 1 * (1 + y)^cs.length`.@@A nonnegative-coefficient polynomial grows at most like $(1+y)^{\mathrm{len}}$ times the coefficient sum.
+LC.abs_pl_sub_le@@A@@@@@@For $0\le y,z\le R$, $|\mathrm{pl}\,cs(y)-\mathrm{pl}\,cs(z)|\le|y-z|\,\mathrm{plD}|cs|(R)$.
+LC.plUp_nil@@M@@no docstring@@`plUp [] w = 0`.@@The upper Horner bound of the empty list is 0.
+LC.plUp_cons@@M@@no docstring@@`plUp (c :: cs) w = c + max 0 (w * plUp cs w)`.@@Step of the upper Horner bound.
+LC.pl_le_plUp@@M@@no docstring@@For `0 <= s <= w`, `pl cs s <= plUp cs w`.@@The upper Horner value bounds the polynomial on $[0,w]$.
+LC.pl_nonneg_of_coeffs@@A@@@@@@A polynomial with nonnegative coefficients is nonnegative on $s\ge0$.
+LC.hasDerivAt_gT@@M@@no docstring@@If `p'` is the derivative of `p` and `q y = 5/2 p y + 2 y (p' y - p y)`, then `u ↦ gT p u n` has derivative `gT q u n`.@@Termwise derivative of the generic series term.
+LC.exp_two_mul_ge_half@@A@@@@@@For $u>-1/4$, $e^{2u}\ge1/2$.
+LC.abs_gT_le@@A@@@@@@For $u>-1/4$ and a polynomially bounded $q$, $|gT\,q\,u\,n|\le M\,e^{-n/2}$ for an explicit $M$.
+LC.summable_gT@@M@@no docstring@@For polynomially bounded `q` and `u > -1/4`, the series `gT q u` is summable.@@The generic series converges for $u>-1/4$.
+LC.hasDerivAt_gS@@A@@@@@@Termwise differentiation of the generic series on $u>-1/4$.
+LC.pl_growth@@A@@@@@@A list polynomial satisfies the polynomial growth bound `|pl cs Y| <= pl (absL cs) 1 * (1+Y)^len` on $Y\ge0$.
+LC.hasDerivAt_gS_pl@@M@@no docstring@@If `pl ds y = 5/2 pl cs y + 2 y (plD cs y - pl cs y)`, then `gS (pl cs)` has derivative `gS (pl ds) u` at `u > -1/4`.@@Termwise derivative of the series built from a list polynomial.
+LC.cs_step@@M@@no docstring@@For `k <= 5`, `pl (cs (k+1)) y = 5/2 pl (cs k) y + 2 y (plD (cs k) y - pl (cs k) y)`.@@The coefficient lists `cs k` implement the differentiation step.
+LC.hasDerivAt_S@@M@@no docstring@@For `k <= 5` and `u > -1/4`, `S k` has derivative `S (k+1) u` at `u`.@@`S (k+1)` is the derivative of `S k` (up to order 6).
+LC.Phi_eq_S0@@M@@no docstring@@`RH.Thesis.Polya.Phi = S 0`.@@The Polya kernel is the zeroth series `S 0`.
+LC.S0_even@@M@@no docstring@@`S 0 (-u) = S 0 u`.@@`S 0` is even.
+LC.parity_deriv@@A@@@@@@Parity transfers through a derivative: if $f(-u)=sf(u)$ on $|u|<a$ and $g=f'$ then $g(-u)=-sg(u)$ there.
+LC.S_parity@@M@@no docstring@@For `k <= 5` and `|u| < 1/4`, `S k (-u) = (-1)^k * S k u`.@@The derivatives `S k` have parity $(-1)^k$ near zero.
+LC.S_odd_zero@@M@@no docstring@@For `k <= 5` odd, `S k 0 = 0`.@@Odd-order derivatives vanish at zero.
+LC.S1_zero@@M@@no docstring@@`S 1 0 = 0`.@@$\Phi'(0)=0$.
+LC.S3_zero@@M@@no docstring@@`S 3 0 = 0`.@@The third derivative of $\Phi$ vanishes at 0.
+LC.S5_zero@@M@@no docstring@@`S 5 0 = 0`.@@The fifth derivative of $\Phi$ vanishes at 0.
+LC.Kf_pos@@M@@no docstring@@`Kf u > 0` for every `u`.@@The prefactor `Kf` is positive.
+LC.Yv_pos@@M@@no docstring@@`Yv u > 0` for every `u`.@@The variable `Yv u = pi e^{2u}` is positive.
+LC.gT_eq@@M@@no docstring@@`gT p u n = Kf u * fN p (Yv u) n`.@@The generic term factors as the prefactor times a function of `Yv u`.
+LC.abs_fN_le@@A@@@@@@For $n=j+m$, $|fN|\le m^2|p|(m^2y)e^{-(m^2-1)y}\cdot q^j$ with $q=\exp(-((2m+1)y-2(\mathrm{len}+1)/m))$.
+LC.gS_split@@A@@@@@@The generic series splits as $K(\sum_{n<m}fN_n+\rho)$ with an explicit geometric tail bound on $\rho$.
+LC.deriv_Phi_eq_S1@@M@@no docstring@@For `t > -1/4`, `deriv Phi t = S 1 t`.@@`S 1` is $\Phi'$.
+LC.monotone_of_D@@M@@no docstring@@If `S 0 t > 0` and `Dfun t <= 0` for all `t > 0`, then `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`.@@Non-positivity of the discriminant `Dfun` gives monotonicity of $-\Phi'/(t\Phi)$.
+LC.tanh_le@@A@@@@@@For $t\ge0$, $y-\pi\le t(y+\pi)$ with $y=\pi e^{2t}$ (that is, $\tanh t\le t$).
+LC.S_split2@@A@@@@@@For $k\le2$ and $y\ge4$, $S_k(t)=K(p_k(y)+\rho)$ with $|\rho|\le(4000/999)|p_k|(4y)e^{-3y}$.
+LC.G_lower@@A@@@@@@An algebraic lower bound for $A(a_1^2-a_0a_2)+B\,a_0a_1$ under perturbations of $a_0,a_1,a_2$ bounded by $R_0,R_1,R_2$.
+LC.Rf_nonneg@@A@@@@@@The large-$t$ certificate polynomial `Rf y` is nonnegative for $y\ge4.326$.
+LC.Yv_ge@@M@@no docstring@@For `t >= 4/25`, `4.326 <= Yv t`.@@For $t\ge4/25$, $\pi e^{2t}\ge4.326$.
+LC.exp_neg_three_le@@M@@no docstring@@For `y >= 4.326`, `exp (-(3y)) <= 2310611 / 10^12`.@@A numerical bound on $e^{-3y}$ for $y\ge4.326$.
+LC.pl_cs0@@M@@no docstring@@`pl (cs 0) y = 2y - 3`.@@Explicit form of the zeroth coefficient polynomial.
+LC.pl_cs1@@M@@no docstring@@`pl (cs 1) y = -(b1f y)`.@@Explicit form of the first coefficient polynomial.
+LC.pl_cs2@@M@@no docstring@@`pl (cs 2) y = a2f y`.@@Explicit form of the second coefficient polynomial.
+LC.pa_cs0@@M@@no docstring@@`4000/999 * pl (absL (cs 0)) (4y) = r0f y`.@@Explicit form of the zeroth error-bound polynomial.
+LC.pa_cs1@@M@@no docstring@@`4000/999 * pl (absL (cs 1)) (4y) = r1f y`.@@Explicit form of the first error-bound polynomial.
+LC.pa_cs2@@M@@no docstring@@`4000/999 * pl (absL (cs 2)) (4y) = r2f y`.@@Explicit form of the second error-bound polynomial.
+LC.abs_a2f_le@@M@@no docstring@@For `y >= 0`, `|a2f y| <= pa2f y`.@@A polynomial is bounded in modulus by its absolute-coefficient version.
+LC.Pf_le_G1@@M@@no docstring@@For `y >= 4`, `Pf y <= (y - pi)((-b1f y)^2 - (2y-3) a2f y) + (y + pi)((2y-3)(-b1f y))`.@@Polynomial comparison used in the large-$t$ certificate.
+LC.bracket_le@@M@@no docstring@@For `y >= 4` and `E >= 0`, the perturbation bracket is at most `E * K1f y + E^2 * K2f y`.@@Bound on the perturbation terms in the large-$t$ certificate.
+LC.poly_final@@M@@no docstring@@For `y >= 4.326`, `exp(-3y) * K1f y + exp(-3y)^2 * K2f y <= Pf y`.@@Final polynomial inequality of the large-$t$ certificate.
+LC.G_nonneg@@M@@no docstring@@For `y >= 4.326` and perturbations `rho_i` with `|rho_i| <= r_i f y * exp(-3y)`, the perturbed expression `G` is nonnegative.@@The perturbed discriminant expression is nonnegative for large $y$.
+LC.D_nonpos_large@@A@@@@@@For $t\ge4/25$, given $\Phi>0$ and $\Phi'<0$ there, `Dfun t <= 0`.
+LC.mono_of@@M@@no docstring@@On a convex set `D`, a function with derivative `f' >= 0` is monotone on `D`.@@Nonnegative derivative implies monotone on a convex set.
+LC.anti_of@@M@@no docstring@@On a convex set `D`, a function with derivative `f' <= 0` is antitone on `D`.@@Nonpositive derivative implies antitone on a convex set.
+LC.hasDerivAt_S_Icc@@M@@no docstring@@For `k <= 5` and `x ∈ [0, u1]`, `S k` has derivative `S (k+1) x` at `x`.@@`S (k+1)` is the derivative of `S k` on $[0,u_1]$.
+LC.zero_mem_Icc_u1@@M@@no docstring@@`0 ∈ Set.Icc 0 u1`.@@Zero lies in $[0,u_1]$.
+LC.u1_mem_Icc_u1@@M@@no docstring@@`u1 ∈ Set.Icc 0 u1`.@@$u_1$ lies in $[0,u_1]$.
+LC.chain_of@@M@@no docstring@@If `S 6 x <= 0` on `[0, u1]`, `0 < S 4 u1` and `S 2 u1 < 0`, then the structure `Chain` holds.@@Sign conditions on the sixth, fourth and second derivatives give the derivative sign chain on $[0,u_1]$.
+LC.nonneg_of_deriv@@A@@@@@@If $f(0)=0$ and $f'\ge0$ on $[0,u_1]$ then $f\ge0$ there.
+LC.nonpos_of_deriv@@M@@no docstring@@If `f 0 = 0` and `f' <= 0` on `[0, u1]` then `f <= 0` there.@@Zero start and nonpositive derivative give nonpositivity on $[0,u_1]$.
+LC.g_nonneg@@A@@@@@@Given the sign chain, $g=t\Phi''-\Phi'\ge0$ on $[0,u_1]$.
+LC.k_nonpos@@A@@@@@@Given the sign chain, $t\Phi^{(4)}-\Phi^{(3)}\le0$ on $[0,u_1]$.
+LC.h_nonpos@@A@@@@@@Given the sign chain, $t^2\Phi^{(3)}-3t\Phi''+3\Phi'\le0$ on $[0,u_1]$.
+LC.beta_le_S4zero@@A@@@@@@Given the sign chain, $t\Phi''-\Phi'\le\Phi^{(4)}(0)t^3/3$ on $[0,u_1]$.
+LC.alpha_mono@@A@@@@@@Given the sign chain, $\Phi'(x)/x$ is monotone on $(0,u_1]$.
+LC.beta_anti@@A@@@@@@Given the sign chain, $(x\Phi''-\Phi')/x^3$ is antitone on $(0,u_1]$.
+LC.D_eq_cube@@M@@no docstring@@For `t != 0`, `Dfun t = t^3 * (S 0 t * ((t S 2 t - S 1 t)/t^3) - (S 1 t / t)^2)`.@@Rewriting of the discriminant `Dfun` in terms of $\alpha$ and $\beta$.
+LC.D_nonpos_first@@A@@@@@@On $(0,b]$ with $b\le u_1$, $D\le0$ follows from $\beta\le\Phi^{(4)}(0)/3$, $\Phi\le\Phi(0)$ and explicit numerical bounds.
+LC.D_nonpos_mid@@A@@@@@@On $[a,b]\subseteq(0,u_1]$, $D\le0$ follows from $\Phi\le A_0$, $\beta\le B$, $\alpha\le\alpha(b)<0$ and $A_0B\le\alpha^2$.
+LC.gS_split3@@A@@@@@@For $u\ge0$, $S=K(p(y)+4p(4y)e^{-3y}+\rho)$ with $|\rho|\le18|p|(9y)e^{-8y}$.
+LC.pl_encl@@A@@@@@@Lipschitz enclosure of a list polynomial on a short interval.
+LC.sigma_encl@@A@@@@@@Interval enclosure of $\sigma=p(y)+4p(4y)X^3+\rho$ from enclosures of $y$, $X$ and a bound on $\rho$.
+LC.exp_encl@@A@@@@@@Two-sided Taylor enclosure of $e^x$ for rational $x\in[0,1]$.
+LC.atoms_encl@@A@@@@@@Enclosures of $e^{2a}$, $e^{y/8}$, $e^{5a/2}$ give enclosures of $y=\pi e^{2a}$, $X=e^{-y}$ and $K=\pi e^{5a/2}X$.
+LC.gS_encl@@A@@@@@@`gS (pl c) a = K * sigma` with `sigma` between the explicit bounds `sLo` and `sUp`.
+LC.gS_upper@@M@@no docstring@@Under enclosures of `Yv a` and `exp (-Yv a)`, `Kf a <= Khi` and `sUp <= sigma_hi` with `0 <= sigma_hi`, we get `gS (pl c) a <= Khi * sigma_hi`.@@Explicit upper bound for the generic series from interval enclosures.
+LC.gS_upper_neg@@M@@no docstring@@Under the same enclosures with `Klo <= Kf a` and `sUp <= sigma_hi <= 0`, `gS (pl c) a <= Klo * sigma_hi`.@@Explicit upper bound for the generic series when the bound is negative.
+LC.gS_lower@@M@@no docstring@@Under the same enclosures with `Klo <= Kf a` and `0 <= sigma_lo <= sLo`, `Klo * sigma_lo <= gS (pl c) a`.@@Explicit lower bound for the generic series from interval enclosures.
+LC.gS_lin@@A@@@@@@Linearity: if $e=ac-d$ as polynomials then $gS(pl\,e)=a\,gS(pl\,c)-gS(pl\,d)$ on $u\ge0$.
+LC.pl_cb@@M@@no docstring@@`pl (cb a) y = a * pl (cs 2) y - pl (cs 1) y`.@@Explicit form of the coefficient list `cb a`.
+LC.beta_eq@@M@@no docstring@@For `a >= 0`, `a * S 2 a - S 1 a = gS (pl (cb a)) a`.@@Rewrites $a\Phi''-\Phi'$ as a generic series.
+LC.sigma6_nonpos@@A@@@@@@The $\sigma_6\le0$ step on a $y$-subinterval, via shifted Horner upper bounds.
+LC.atoms_0@@M@@no docstring@@Explicit rational enclosures of `Yv 0`, `exp (-Yv 0)` and `Kf 0`.@@Numerical enclosures at $u=0$.
+LC.atoms_a1@@M@@no docstring@@Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `17/200`.@@Numerical enclosures at $u=17/200$.
+LC.atoms_a2@@M@@no docstring@@Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `1/10`.@@Numerical enclosures at $u=1/10$.
+LC.atoms_a3@@M@@no docstring@@Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `3/25`.@@Numerical enclosures at $u=3/25$.
+LC.atoms_a4@@M@@no docstring@@Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `7/50`.@@Numerical enclosures at $u=7/50$.
+LC.atoms_a5@@M@@no docstring@@Explicit rational enclosures of `Yv`, `exp (-Yv)` and `Kf` at `4/25`.@@Numerical enclosures at $u=4/25$.
+LC.S0_0@@M@@no docstring@@`S 0 0 <= 0.13576063185203 * (1645165217049/500000000000)`.@@Numerical upper bound on $\Phi(0)$.
+LC.S0_a1@@M@@no docstring@@`S 0 (17/200)` is at most the explicit product of an upper bound for `Kf` and a numeric constant.@@Numerical upper bound on $\Phi$ at $17/200$.
+LC.S1_a1@@M@@no docstring@@`S 1 (17/200)` is at most the explicit product of a lower bound for `Kf` and a negative constant.@@Numerical upper bound on $\Phi'$ at $17/200$ (negative).
+LC.B_a1@@M@@no docstring@@`(17/200) * S 2 (17/200) - S 1 (17/200)` is at most an explicit product of `Kf` bound and constant.@@Numerical upper bound on $t\Phi''-\Phi'$ at $17/200$.
+LC.S0_a2@@M@@no docstring@@`S 0 (1/10)` is at most an explicit numerical bound.@@Numerical upper bound on $\Phi$ at $1/10$.
+LC.S1_a2@@M@@no docstring@@`S 1 (1/10)` is at most an explicit negative numerical bound.@@Numerical upper bound on $\Phi'$ at $1/10$ (negative).
+LC.B_a2@@M@@no docstring@@`(1/10) * S 2 (1/10) - S 1 (1/10)` is at most an explicit numerical bound.@@Numerical upper bound on $t\Phi''-\Phi'$ at $1/10$.
+LC.S0_a3@@M@@no docstring@@`S 0 (3/25)` is at most an explicit numerical bound.@@Numerical upper bound on $\Phi$ at $3/25$.
+LC.S1_a3@@M@@no docstring@@`S 1 (3/25)` is at most an explicit negative numerical bound.@@Numerical upper bound on $\Phi'$ at $3/25$ (negative).
+LC.B_a3@@M@@no docstring@@`(3/25) * S 2 (3/25) - S 1 (3/25)` is at most an explicit numerical bound.@@Numerical upper bound on $t\Phi''-\Phi'$ at $3/25$.
+LC.S0_a4@@M@@no docstring@@`S 0 (7/50)` is at most an explicit numerical bound.@@Numerical upper bound on $\Phi$ at $7/50$.
+LC.S1_a4@@M@@no docstring@@`S 1 (7/50)` is at most an explicit negative numerical bound.@@Numerical upper bound on $\Phi'$ at $7/50$ (negative).
+LC.B_a4@@M@@no docstring@@`(7/50) * S 2 (7/50) - S 1 (7/50)` is at most an explicit numerical bound.@@Numerical upper bound on $t\Phi''-\Phi'$ at $7/50$.
+LC.S1_a5@@M@@no docstring@@`S 1 (4/25)` is at most an explicit negative numerical bound.@@Numerical upper bound on $\Phi'$ at $4/25$ (negative).
+LC.S4_0@@M@@no docstring@@`S 4 0` is at most an explicit numerical bound.@@Numerical upper bound on $\Phi^{(4)}(0)$.
+LC.S4_u1_pos@@M@@no docstring@@`0 < S 4 u1`.@@The fourth derivative of $\Phi$ is positive at $u_1=4/25$.
+LC.S2_u1_neg@@M@@no docstring@@`S 2 u1 < 0`.@@The second derivative of $\Phi$ is negative at $u_1=4/25$.
+LC.Yv_range@@A@@@@@@On $[0,u_1]$, $y=\pi e^{2u}$ lies in $[3.14,4.33]$.
+LC.expneg_encl@@M@@no docstring@@From `yl <= y <= yr`, `Ulo <= exp (yl/8)` and `exp (yr/8) <= Uhi`, `1/Uhi^8 <= exp (-y) <= 1/Ulo^8`.@@Enclosure of $e^{-y}$ from enclosures of $e^{y/8}$.
+LC.sigma6_0@@M@@no docstring@@For `157/50 <= y <= 18/5`, `X = exp (-y)` and `|rho| <= 18 * pl (absL (cs 6)) (9y) * X^8`: `pl (cs 6) y + 4 pl (cs 6) (4y) X^3 + rho <= 0`.@@The sixth-derivative enclosure is nonpositive on the first $y$-subinterval.
+LC.sigma6_1@@M@@no docstring@@The same inequality as `sigma6_0` for `18/5 <= y <= 4`.@@The sixth-derivative enclosure is nonpositive on the second $y$-subinterval.
+LC.sigma6_2@@M@@no docstring@@The same inequality as `sigma6_0` for `4 <= y <= 4.33`.@@The sixth-derivative enclosure is nonpositive on the third $y$-subinterval.
+LC.S6_nonpos@@A@@@@@@$\Phi^{(6)}\le0$ on $[0,4/25]$.
+LC.D_nonpos_small@@A@@@@@@Given $\Phi>0$, `Dfun t <= 0` on $(0,4/25]$.
+LC.phi_logConcave_of@@S@@cites `Jensen.lean`, "§G–§I", "§F", "proved" (file/section references and status)@@If `Phi t > 0` for all `t` and `deriv Phi t < 0` for `t >= 1/100`, then `-deriv Phi t / (t * Phi t)` is monotone on `(0, infinity)`.@@Given positivity and negative derivative from 1/100 on, $\log\Phi(\sqrt s)$ is concave.
+Jensen.phi_logConcave@@S@@"proved" tag and references to `LC.phi_logConcave_of (§7½)`@@`PhiLogConcave` holds: `-Phi'(t)/(t Phi(t))` is monotone on `(0, infinity)`, i.e. `log Phi(sqrt s)` is concave.@@The key log-concavity input for the Turan inequalities holds.
+Jensen.turan@@A@@@@@@The Turan inequalities $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ hold for every $n$.
+Jensen.jensen_two_hyperbolic@@A@@@@@@Every degree-2 Jensen polynomial of $\Xi$ is hyperbolic.
+Jensen.cubic_root_real_of_disc_nonneg@@A@@@@@@A real cubic with nonnegative discriminant and nonzero leading coefficient has only real roots.
+Jensen.aeval_jensenPoly_three@@M@@no docstring@@`jensenPoly 3 n` evaluates at `z` to `γ n + 3γ(n+1) z + 3γ(n+2) z^2 + γ(n+3) z^3`.@@The degree-3 Jensen polynomial in terms of $\gamma$.
+Jensen.hyperbolic_three_of_HOT@@A@@@@@@The degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality in $\gamma$ holds.
+Jensen.γ_zero_eq@@M@@no docstring@@`γ 0 = 4 * b 0`.@@$\gamma_0=4b_0$.
+Jensen.γ_one_eq@@M@@no docstring@@`γ 1 = 2 * b 1`.@@$\gamma_1=2b_1$.
+Jensen.γ_two_eq@@M@@no docstring@@`γ 2 = b 2 / 3`.@@$\gamma_2=b_2/3$.
+Jensen.γ_three_eq@@M@@no docstring@@`γ 3 = b 3 / 30`.@@$\gamma_3=b_3/30$.
+Jensen.hyperbolic_three_zero_of_moments@@A@@@@@@The shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds in the moments $b_0,\dots,b_3$.
+Jensen.hyperbolic_three_zero_of_mu@@A@@@@@@Writing $b_m=\mu_m\cdot$ (Gaussian moment), the shift-0 degree-3 Jensen polynomial is hyperbolic if the higher-order Turan inequality holds for $\mu$.
+Jensen.b_eq_gamma_avg@@F@@docstring adds "each rung is a positivity statement about R", which the statement does not say@@`b m = ∫ s in (0, infinity), (1/2) * s^(m - 1/2) * exp (-s) * Rpk s`, a Gamma-weighted integral of `Rpk s = Phi(sqrt s) * exp s`.@@The moment $b_m$ is a Gamma-weighted average of the function $R(s)=\Phi(\sqrt s)e^s$.
+Jensen.deriv_Phi_neg_of_lt@@F@@docstring says "SKELETON"; the declaration is a full proof, not a stub@@For `0 < u < 1/100`, `deriv Phi u < 0`.@@The derivative of $\Phi$ is negative on $(0,1/100)$.
+Jensen.deriv_Phi_neg@@F@@docstring says the range below 1/100 is only a "skeleton"; the statement is fully proved on all of `(0, infinity)`@@For every `u > 0`, `deriv Phi u < 0`.@@Polya's kernel is strictly decreasing on $(0,\infty)$.
+JHCollapse.e8Lines_of_jensen@@A@@@@@@If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $E_8$ line statement `E8Lines` holds.
+JHCollapse.d4Lines_of_jensen@@A@@@@@@If all shift-0 Jensen polynomials of $\Xi$ are hyperbolic, the $\mathbb Z^4$ line statement `D4Lines` holds.
+JHCollapse.hardy_pos@@M@@no docstring@@For every `T` there is `t > T`, `t > 0`, with `riemannZeta (1/2 + t*I) = 0`.@@Hardy: zeta has zeros on the critical line at arbitrarily large height.
+JHCollapse.ne_two_of_im@@M@@no docstring@@If `s.im != 0` then `s != 2`.@@A non-real number is not equal to 2.
+JHCollapse.hardy_e8@@A@@@@@@For every $T$ there is $t>T$ with the Mellin transform of `P8reg` vanishing at $1+2it$ and at $7+2it$.
+JHCollapse.hardy_d4@@A@@@@@@For every $T$ there is $t>T$ with the Mellin transform of `P4reg` vanishing at $1+2it$ and at $3+2it$.
+JHCollapse.hardy_d2@@A@@@@@@For every $T$ there is $t>T$ with the Mellin transform of `P2reg` vanishing at $1+2it$.

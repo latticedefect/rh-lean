@@ -1,0 +1,13 @@
+=== RH.Paths.FirstFailure.rh_of_allLevels (src RH.Paths.FirstFailure.rh_of_allLevels, line 19)
+DOC: /-- Positivity at every integer level gives RH (through the sealed widening theorem). -/
+STMT: theorem rh_of_allLevels (h : ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ)) : _root_.RiemannHypothesis := by
+
+=== RH.Paths.FirstFailure.first_failure (src RH.Paths.FirstFailure.first_failure, line 30)
+DOC: /-- **The minimal counterexample.** If RH fails, there is a FIRST integer level `n ≥ 2` where photon-free positivity
+still holds at `n` but fails at `n + 1`, witnessed by a pole-free level-`(n+1)` window on which the level-`n` form is
+negative. (Level 2 holds by the sealed base case, so the first failure is a genuine widening step.) -/
+STMT: theorem first_failure (hRH : ¬ _root_.RiemannHypothesis) :
+    ∃ n : ℕ, 2 ≤ n ∧ RH.Thesis.Transfer.PFLevel (n : ℝ) ∧
+      (∀ m : ℕ, 2 ≤ m → m ≤ n → RH.Thesis.Transfer.PFLevel (m : ℝ)) ∧
+      ∃ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g ∧ poleMoment g = 0 ∧ weilForm (n : ℝ) g < 0 := by
+

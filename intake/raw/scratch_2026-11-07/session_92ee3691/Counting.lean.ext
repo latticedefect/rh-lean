@@ -1,0 +1,214 @@
+FILE intake/raw/plans_2026-11-01/counting/Counting.lean 924
+L78 [def] RH.Counting.A.thermal 
+L82 [theorem] RH.Counting.A.throat_eq_thermal  || NEW 
+   theorem throat_eq_thermal (x : ℝ) : 1 / Real.sqrt (Real.cosh x) = thermal (1 / 4) x 
+   DOC:/-- **The throat correlator is a thermal two-point function with `h = ¼`.** Pure algebra: `1/√(cosh x) = (cosh x)^(-1/2)`. -/
+L88 [theorem] RH.Counting.A.throat_is_thermal  || NEW 
+   theorem throat_is_thermal (x : ℝ) : ∫ u, RH.Thesis.Throat.xi u * RH.Thesis.Throat.dilate x RH.Thesis.Throat.xi u = thermal (1 / 4) x 
+   DOC:/-- The sealed throat identity restated: `⟨ξ, U_x ξ⟩ = G_{1/4}(x)`. -/
+L93 [theorem] RH.Counting.A.thermal_even  || NEW 
+   theorem thermal_even (h x : ℝ) : thermal h (-x) = thermal h x 
+   DOC:/-- The thermal correlator is even in `x` (time reversal / modular reflection at the level of the correlator). -/
+L97 [theorem] RH.Counting.A.thermal_pos  || NEW 
+   theorem thermal_pos (h x : ℝ) : 0 < thermal h x 
+   DOC:/-- It is positive and equals `1` at `x = 0`. -/
+L100 [theorem] RH.Counting.A.thermal_zero  || NEW 
+   theorem thermal_zero (h : ℝ) : thermal h 0 = 1 
+   DOC:
+L104 [theorem] RH.Counting.A.cosh_eq_neg_I_mul_sinh_add  || NEW 
+   theorem cosh_eq_neg_I_mul_sinh_add (z : ℂ) : Complex.cosh z = -I * Complex.sinh (z + (Real.pi : ℂ) / 2 * I) 
+   DOC:/-- **Half-period shift.** `cosh z = -i · sinh (z + iπ/2)`. -/
+L114 [theorem] RH.Counting.A.sinh_add_half  || NEW 
+   theorem sinh_add_half (z : ℂ) : Complex.sinh (z + (Real.pi : ℂ) / 2 * I) = I * Complex.cosh z 
+   DOC:/-- `sinh` half-shift: `sinh (z + iπ/2) = i cosh z`. -/
+L121 [theorem] RH.Counting.A.cosh_add_half  || NEW 
+   theorem cosh_add_half (z : ℂ) : Complex.cosh (z + (Real.pi : ℂ) / 2 * I) = I * Complex.sinh z 
+   DOC:/-- `cosh` half-shift: `cosh (z + iπ/2) = i sinh z`. -/
+L129 [theorem] RH.Counting.A.cosh_add_pi_I  || IN_MATHLIB Complex.cosh_add_pi_mul_I [Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic]
+   theorem cosh_add_pi_I (z : ℂ) : Complex.cosh (z + (Real.pi : ℂ) * I) = - Complex.cosh z 
+   DOC:/-- **Full-period shift is the flip.** `cosh (z + iπ) = -cosh z`. -/
+L134 [theorem] RH.Counting.A.sinh_add_pi_I  || IN_MATHLIB Complex.sinh_add_pi_mul_I [Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic]
+   theorem sinh_add_pi_I (z : ℂ) : Complex.sinh (z + (Real.pi : ℂ) * I) = - Complex.sinh z 
+   DOC:
+L141 [theorem] RH.Counting.A.two_half_flips  || NEW 
+   theorem two_half_flips (z : ℂ) : Complex.cosh ((z + (Real.pi : ℂ) / 2 * I) + (Real.pi : ℂ) / 2 * I) = - Complex.cosh z 
+   DOC:/-- **Two half flips make one flip** (the half shift applied twice is the full shift, and the factor `i` squares to `-1`): `cosh (z + iπ/2 + iπ/2) = -cosh z`, derived from the half-shift identities only. -/
+L155 [theorem] RH.Counting.B.continuousOn_digamma_re_pos  || IN_DAG RH.ArchEnclosure.continuousOn_digamma_re_pos [Vendor.Nov02.ArchEnclosure]
+   theorem continuousOn_digamma_re_pos : ContinuousOn Complex.digamma {z : ℂ | 0 < z.re} 
+   DOC:
+L172 [theorem] RH.Counting.B.continuous_digamma_line  || IN_DAG RH.ArchEnclosure.continuous_digamma_line [Vendor.Nov02.ArchEnclosure]
+   theorem continuous_digamma_line : Continuous fun τ : ℝ => Complex.digamma (1 / 4 + (τ : ℂ) / 2 * I) 
+   DOC:
+L177 [theorem] RH.Counting.B.continuous_archKernel  || IN_DAG RH.ArchEnclosure.continuous_archKernel [Theorems.Thm_RH_ArchEnclosure_continuous_archKernel]; RH.ArchEnclosure.continuous_archKernel_vendored [
+   theorem continuous_archKernel : Continuous archKernel 
+   DOC:
+L183 [def] RH.Counting.B.phase 
+L186 [def] RH.Counting.B.theta 
+L188 [theorem] RH.Counting.B.continuous_phaseIntegrand  || NEW 
+   theorem continuous_phaseIntegrand : Continuous fun s : ℝ => (1 / 2) * (Complex.digamma (1 / 4 + (s : ℂ) / 2 * I)).re 
+   DOC:
+L192 [theorem] RH.Counting.B.phase_hasDerivAt  || NEW 
+   theorem phase_hasDerivAt (t : ℝ) : HasDerivAt phase ((1 / 2) * (Complex.digamma (1 / 4 + (t : ℂ) / 2 * I)).re) t 
+   DOC:
+L196 [theorem] RH.Counting.B.theta_hasDerivAt  || NEW 
+   theorem theta_hasDerivAt (t : ℝ) : HasDerivAt theta (archKernel t / 2) t 
+   DOC:
+L206 [theorem] RH.Counting.B.archKernel_eq_two_thetaDeriv  || NEW 
+   theorem archKernel_eq_two_thetaDeriv (τ : ℝ) : archKernel τ = 2 * deriv theta τ 
+   DOC:/-- **`k(τ) = 2 θ'(τ)`**: the archimedean kernel of the Weil form is twice the phase velocity of the Riemann-Siegel phase. -/
+L209 [theorem] RH.Counting.B.theta_zero  || NEW 
+   theorem theta_zero : theta 0 = 0 
+   DOC:
+L211 [theorem] RH.Counting.B.differentiable_theta  || NEW 
+   theorem differentiable_theta : Differentiable ℝ theta 
+   DOC:
+L215 [def] RH.Counting.B.modExp 
+L217 [theorem] RH.Counting.B.modExp_hasDerivAt  || NEW 
+   theorem modExp_hasDerivAt (t : ℝ) : HasDerivAt modExp ((1 / 2) * (Complex.digamma (1 / 4 + (t : ℂ) / 2 * I)).im) t 
+   DOC:
+L221 [theorem] RH.Counting.B.gamma_hasDerivAt  || NEW 
+   theorem gamma_hasDerivAt (t : ℝ) : HasDerivAt (fun t : ℝ => Complex.Gamma (1 / 4 + (t : ℂ) / 2 * I)) (Complex.digamma (1 / 4 + (t : ℂ) / 2 * I) * Complex.Gamma (1 / 4 + (t : ℂ) / 2 * I) * (I / 2)) t 
+   DOC:
+L245 [theorem] RH.Counting.B.polarProduct_hasDerivAt  || NEW 
+   theorem polarProduct_hasDerivAt (t : ℝ) : HasDerivAt (fun t : ℝ => Complex.Gamma (1 / 4 + (t : ℂ) / 2 * I) * Complex.exp (-((phase t : ℂ) * I)) * Complex.exp (modExp t : ℂ)) 0 t 
+   DOC:/-- The ODE for the polar decomposition: `w(t) = Γ(¼+it/2) e^{-iΦ(t)} e^{C(t)}` has derivative `0`. -/
+L270 [theorem] RH.Counting.B.phase_zero  || NEW 
+   theorem phase_zero : phase 0 = 0 
+   DOC:
+L271 [theorem] RH.Counting.B.modExp_zero  || NEW 
+   theorem modExp_zero : modExp 0 = 0 
+   DOC:
+L275 [theorem] RH.Counting.B.gamma_eq_polar  || NEW 
+   theorem gamma_eq_polar (t : ℝ) : Complex.Gamma (1 / 4 + (t : ℂ) / 2 * I) = (‖Complex.Gamma (1 / 4 + (t : ℂ) / 2 * I)‖ : ℂ) * Complex.exp (((theta t + t / 2 * Real.log Real.pi : ℝ) : ℂ) * I) 
+   DOC:/-- **Polar form of the throat's Gamma factor along the continuous branch.** `Γ(¼ + it/2) = |Γ(¼ + it/2)| · e^{i(θ(t) + (t/2) log π)}` with `θ` the *continuous* phase. -/
+L317 [theorem] RH.Counting.B.digamma_conj  || IN_DAG P2MW.S_Zeta23_digamma_conj.solution [Vendor.P2M.Sol.S_Zeta23_digamma_conj]; Zeta23.digamma_conj [Vendor.P2M.Theorems.Thm_Zeta23_digamma_conj]; 
+   theorem digamma_conj (z : ℂ) : Complex.digamma (starRingEnd ℂ z) = starRingEnd ℂ (Complex.digamma z) 
+   DOC:
+L326 [theorem] RH.Counting.B.phaseIntegrand_even  || NEW 
+   theorem phaseIntegrand_even (s : ℝ) : (1 / 2) * (Complex.digamma (1 / 4 + ((-s : ℝ) : ℂ) / 2 * I)).re = (1 / 2) * (Complex.digamma (1 / 4 + (s : ℂ) / 2 * I)).re 
+   DOC:
+L334 [theorem] RH.Counting.B.phase_odd  || NEW 
+   theorem phase_odd (t : ℝ) : phase (-t) = - phase t 
+   DOC:
+L343 [theorem] RH.Counting.B.theta_odd  || NEW 
+   theorem theta_odd (t : ℝ) : theta (-t) = - theta t 
+   DOC:
+L349 [theorem] RH.Counting.B.theta_eq_rsTheta_add_int  || NEW 
+   theorem theta_eq_rsTheta_add_int (t : ℝ) : ∃ k : ℤ, theta t = RH.Thesis.Kerr.rsTheta t + 2 * Real.pi * k 
+   DOC:/-- **`θ` is a continuous branch of the sealed Riemann-Siegel phase**: it differs from `Complex.arg Γ - (t/2) log π` (the `rsTheta` of the Kerr unit, which jumps by `2π` whenever `Γ(¼+it/2)` crosses the negative axis) by `2π k(t)`, `k(t) ∈ ℤ`. -/
+L386 [def] RH.Counting.Door2Verbatim.primeSym 
+L390 [def] RH.Counting.Door2Verbatim.weilKernel 
+L394 [theorem] RH.Counting.Door2Verbatim.ft_conv  || COPY_IN_OTHER_INTAKE RH.Bet.D2.ft_conv [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Door2.ft_conv [intake/raw/plans_2026-11-01/doors/door2/Door2.lea
+   theorem ft_conv {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ξ : ℝ) : 𝓕 (fun u : ℝ => ((RH.WeilParity.conv g g u : ℝ) : ℂ)) ξ = (((RH.Thesis.cosTransform g (2 * Real.pi * ξ)) ^ 2 : ℝ) : ℂ) 
+   DOC:/-! Fourier inversion for the autocorrelation of a window (filled). -/
+L411 [theorem] RH.Counting.Door2Verbatim.cosTransform_continuous_aux  || IN_DAG RH.Thesis.LevyEnergy.cosTransform_continuous [Vendor.Nov02.LevyEnergy]; RH.ConnectWeil.cosTransform_continuous [Vendor.Nov01.ConnectWeil]; RH.B
+   theorem cosTransform_continuous_aux {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Continuous (RH.Thesis.cosTransform g) 
+   DOC:
+L414 [theorem] RH.Counting.Door2Verbatim.autocorr_inv  || COPY_IN_OTHER_INTAKE RH.Bet.D2.autocorr_inv [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Door2.autocorr_inv [intake/raw/plans_2026-11-01/doors/door2
+   theorem autocorr_inv {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : RH.WeilParity.conv g g t = (1 / (2 * Real.pi)) * ∫ r : ℝ, RH.Thesis.cosTransform g r ^ 2 * Real.cos (r * t) 
+   DOC:
+L474 [theorem] RH.Counting.Door2Verbatim.autocorr_fourier_proof  || IN_DAG RH.Thesis.LevyEnergy.autocorr_eq_spectral_real_vendored [Vendor.Nov02.LevyEnergy]; RH.Thesis.LevyEnergy.autocorr_eq_spectral_real [Theorems.Thm
+   theorem autocorr_fourier_proof {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t) 
+   DOC:
+L498 [theorem] RH.Counting.Door2Verbatim.autocorr_fourier  || IN_DAG RH.Thesis.LevyEnergy.autocorr_eq_spectral_real_vendored [Vendor.Nov02.LevyEnergy]; RH.Thesis.LevyEnergy.autocorr_eq_spectral_real [Theorems.Thm
+   theorem autocorr_fourier {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t) 
+   DOC:/-- Fourier inversion of the autocorrelation of a window: `A_g(t) = (1/π) ∫₀^∞ ĝ(τ)² cos(τt) dτ`. (Filled. The sealed golden-kernel lemmas take it as a hypothesis `hinv`.) -/
+L502 [theorem] RH.Counting.Door2Verbatim.integrable_sq_cos  || COPY_IN_OTHER_INTAKE RH.Bet.D2.integrable_sq_cos [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Door2.integrable_sq_cos [intake/raw/plans_2026-11-01/d
+   theorem integrable_sq_cos {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : Integrable (fun r : ℝ => RH.Thesis.cosTransform g r ^ 2 * Real.cos (r * t)) 
+   DOC:
+L514 [theorem] RH.Counting.Door2Verbatim.primeComb_fourier  || COPY_IN_OTHER_INTAKE RH.Bet.D2.primeComb_fourier [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Door2.primeComb_fourier [intake/raw/plans_2026-11-01/d
+   theorem primeComb_fourier {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) : primeComb x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * primeSym x τ 
+   DOC:/-- The prime comb in Fourier form. -/
+L533 [theorem] RH.Counting.Door2Verbatim.weilForm_fourier  || COPY_IN_OTHER_INTAKE RH.Bet.D2.weilForm_fourier [intake/raw/plans_2026-11-01/bet/Bet.lean]; RH.Door2.weilForm_fourier [intake/raw/plans_2026-11-01/doo
+   theorem weilForm_fourier {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), RH.Thesis.cosTransform g τ ^ 2 * weilKernel x τ 
+   DOC:/-- **Photon-free form as one Fourier integral**: `W_x(g) = (1/π) ∫₀^∞ ĝ(τ)² (k(τ) − 2 P_x(τ)) dτ` for a window of level `x` with zero pole moment. -/
+L577 [theorem] RH.Counting.B.weilKernel_eq_two_thetaDeriv  || NEW 
+   theorem weilKernel_eq_two_thetaDeriv (x τ : ℝ) : weilKernel x τ = 2 * (deriv theta τ - primeSym x τ) 
+   DOC:/-- Pointwise: Door 2's Weil kernel is `2 (θ' - P_x)`. -/
+L585 [theorem] RH.Counting.B.weilForm_thermal  || NEW 
+   theorem weilForm_thermal {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : weilForm x g = (2 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * (deriv theta τ - primeSym x τ) 
+   DOC:/-- **Door 2's `weilForm_fourier`, restated**: for a window of level `x` with zero pole moment, `W_x(g) = (2/π) ∫₀^∞ ĝ(τ)² (θ'(τ) - P_x(τ)) dτ`. `θ'` is the smooth zero density ("thermal floor"), `P_x(τ) = Σ_{n≤x} Λ(n) n^{-1/2} cos(τ log n)` the prime sum. -/
+L596 [theorem] RH.Counting.B.integrableOn_sq_primeSym  || COPY_IN_OTHER_INTAKE RH.Bet.integrableOn_sq_primeSym [intake/raw/plans_2026-11-01/bet/Bet.lean]
+   theorem integrableOn_sq_primeSym {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (x : ℝ) : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * primeSym x τ) (Set.Ioi 0) 
+   DOC:
+L609 [theorem] RH.Counting.B.integrableOn_sq_thetaDeriv  || NEW 
+   theorem integrableOn_sq_thetaDeriv {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * deriv theta τ) (Set.Ioi 0) 
+   DOC:
+L618 [def] RH.Counting.B.floorTerm 
+L622 [def] RH.Counting.B.flipTerm 
+L626 [theorem] RH.Counting.B.weilForm_floor_sub_flips  || NEW 
+   theorem weilForm_floor_sub_flips {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpole : poleMoment g = 0) : weilForm x g = floorTerm g - flipTerm x g 
+   DOC:/-- **Weil form = thermal floor minus prime half-flips**, on pole-free windows. -/
+L635 [theorem] RH.Counting.B.rh_iff_floor_ge_flips  || NEW 
+   theorem rh_iff_floor_ge_flips : _root_.RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → flipTerm x g ≤ floorTerm g 
+   DOC:/-- **RH iff the thermal floor dominates the prime half-flip sum** on every pole-free window of every level. -/
+L653 [theorem] RH.Counting.C.completedRiemannZeta_critical_conj  || NEW 
+   theorem completedRiemannZeta_critical_conj (t : ℝ) : starRingEnd ℂ (completedRiemannZeta (1 / 2 + (t : ℂ) * I)) = completedRiemannZeta (1 / 2 + (t : ℂ) * I) 
+   DOC:/-- `Λ(½ + it)` is real for real `t`. `Λ(s̄) = conj Λ(s)` and `Λ(1-s) = Λ(s)`, and on the line `1 - s = s̄`. -/
+L661 [theorem] RH.Counting.C.completedRiemannZeta_critical_im  || NEW 
+   theorem completedRiemannZeta_critical_im (t : ℝ) : (completedRiemannZeta (1 / 2 + (t : ℂ) * I)).im = 0 
+   DOC:
+L666 [def] RH.Counting.C.Zr 
+L668 [theorem] RH.Counting.C.Zr_eq  || NEW 
+   theorem Zr_eq (t : ℝ) : completedRiemannZeta (1 / 2 + (t : ℂ) * I) = (Zr t : ℂ) 
+   DOC:
+L673 [theorem] RH.Counting.C.Zr_even  || NEW 
+   theorem Zr_even (t : ℝ) : Zr (-t) = Zr t 
+   DOC:/-- **Flip symmetry.** `Zr(-t) = Zr(t)`. -/
+L680 [theorem] RH.Counting.C.zeta_critical_zero_iff  || NEW 
+   theorem zeta_critical_zero_iff (t : ℝ) : riemannZeta (1 / 2 + (t : ℂ) * I) = 0 ↔ Zr t = 0 
+   DOC:/-- **Zeros on the line are exactly the zeros of the real flip function.** -/
+L700 [def] RH.Counting.C.gammaAmp 
+L702 [theorem] RH.Counting.C.gammaAmp_pos  || NEW 
+   theorem gammaAmp_pos (t : ℝ) : 0 < gammaAmp t 
+   DOC:
+L708 [theorem] RH.Counting.C.gammaℝ_critical  || NEW 
+   theorem gammaℝ_critical (t : ℝ) : Complex.Gammaℝ (1 / 2 + (t : ℂ) * I) = (gammaAmp t : ℂ) * Complex.exp ((theta t : ℂ) * I) 
+   DOC:/-- The archimedean factor on the line is amplitude times pure phase: `Γℝ(½ + it) = A(t) e^{iθ(t)}`. -/
+L734 [def] RH.Counting.C.hardyZ 
+L737 [theorem] RH.Counting.C.Zr_eq_amp_mul  || NEW 
+   theorem Zr_eq_amp_mul (t : ℝ) : (Zr t : ℂ) = (gammaAmp t : ℂ) * (Complex.exp ((theta t : ℂ) * I) * riemannZeta (1 / 2 + (t : ℂ) * I)) 
+   DOC:/-- `Λ(½+it) = A(t) · e^{iθ} ζ(½+it)`. -/
+L747 [theorem] RH.Counting.C.hardy_real  || NEW 
+   theorem hardy_real (t : ℝ) : Complex.exp ((theta t : ℂ) * I) * riemannZeta (1 / 2 + (t : ℂ) * I) = (hardyZ t : ℂ) 
+   DOC:/-- **The critical-line values of `ζ` are a pure phase times a real number**: `e^{iθ(t)} ζ(½ + it)` is real (it is Hardy's `Z`), equal to `Zr(t)/A(t)`. -/
+L759 [theorem] RH.Counting.C.zeta_critical_polar  || NEW 
+   theorem zeta_critical_polar (t : ℝ) : riemannZeta (1 / 2 + (t : ℂ) * I) = Complex.exp (-(theta t : ℂ) * I) * (hardyZ t : ℂ) 
+   DOC:/-- `ζ(½ + it) = e^{-iθ(t)} Z(t)`. -/
+L766 [theorem] RH.Counting.C.Zr_eq_amp_mul_hardyZ  || NEW 
+   theorem Zr_eq_amp_mul_hardyZ (t : ℝ) : Zr t = gammaAmp t * hardyZ t 
+   DOC:/-- **`Zr = A · Z`**: the completed flip function is Hardy's `Z` rescaled by the positive amplitude. -/
+L772 [theorem] RH.Counting.C.zeta_critical_zero_iff_hardyZ  || NEW 
+   theorem zeta_critical_zero_iff_hardyZ (t : ℝ) : riemannZeta (1 / 2 + (t : ℂ) * I) = 0 ↔ hardyZ t = 0 
+   DOC:/-- Zeros of `ζ` on the line are exactly zeros of Hardy's `Z`. -/
+L799 [def] RH.Counting.D.zerosUpTo 
+L802 [def] RH.Counting.D.onLineUpTo 
+L805 [def] RH.Counting.D.N 
+L808 [def] RH.Counting.D.N₀ 
+L810 [theorem] RH.Counting.D.zerosUpTo_finite  || NEW 
+   theorem zerosUpTo_finite (T : ℝ) : (zerosUpTo T).Finite 
+   DOC:
+L825 [theorem] RH.Counting.D.onLineUpTo_subset  || NEW 
+   theorem onLineUpTo_subset (T : ℝ) : onLineUpTo T ⊆ zerosUpTo T 
+   DOC:
+L827 [theorem] RH.Counting.D.N₀_le_N  || COPY_IN_OTHER_INTAKE RH.LineCount.N₀_le_N [intake/raw/plans_2026-11-05/line_count/LineCount.lean]; RH.LineCount.N₀_le_N [intake/raw/plans_2026-11-05/l
+   theorem N₀_le_N (T : ℝ) : N₀ T ≤ N T 
+   DOC:
+L831 [theorem] RH.Counting.D.rh_iff_strip  || NEW 
+   theorem rh_iff_strip : _root_.RiemannHypothesis ↔ ∀ ρ : ℂ, IsNontrivialZero ρ → ρ.re = 1 / 2 
+   DOC:/-- Mathlib's `RiemannHypothesis` is equivalent to the statement about zeros in the open strip. -/
+L851 [theorem] RH.Counting.D.rh_iff_count  || NEW 
+   theorem rh_iff_count : _root_.RiemannHypothesis ↔ ∀ T : ℝ, 0 < T → N₀ T = N T 
+   DOC:/-- **RH as counting aligned zeros.** Every nontrivial zero in the upper half plane up to height `T` is on the line iff `N₀(T) = N(T)` for all `T`. -/
+L879 [theorem] RH.Counting.D.reflect_im  || NEW 
+   theorem reflect_im (ρ : ℂ) : (RH.Thesis.Reflection.reflect ρ).im = ρ.im 
+   DOC:/-- The mirror `ρ ↦ 1 - conj ρ` fixes the height and fixes the point exactly on the critical line. -/
+L882 [theorem] RH.Counting.D.reflect_re  || NEW 
+   theorem reflect_re (ρ : ℂ) : (RH.Thesis.Reflection.reflect ρ).re = 1 - ρ.re 
+   DOC:
+L885 [theorem] RH.Counting.D.reflect_mem_zerosUpTo  || NEW 
+   theorem reflect_mem_zerosUpTo {T : ℝ} {ρ : ℂ} (h : ρ ∈ zerosUpTo T) : RH.Thesis.Reflection.reflect ρ ∈ zerosUpTo T 
+   DOC:
+L891 [theorem] RH.Counting.D.even_off_line  || NEW 
+   theorem even_off_line (T : ℝ) : Even (N T - N₀ T) 
+   DOC:/-- **A misaligned zero is never alone.** The off-line zeros up to height `T` come in mirror pairs `{ρ, 1 - conj ρ}` (the functional equation and `ξ(s̄) = conj ξ(s)`), so `N(T) - N₀(T)` is even. -/

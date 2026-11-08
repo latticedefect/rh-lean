@@ -1,0 +1,99 @@
+FILE intake/raw/plans_2026-11-01/collab/OriginalMellinRH.lean 487
+L39 [def] RH.Collab.Mellin.zetaReg 
+L41 [lemma] RH.Collab.Mellin.zetaReg_of_ne  || NEW 
+   lemma zetaReg_of_ne {s : ℂ} (hs : s ≠ 1) : zetaReg s = (s - 1) * riemannZeta s 
+   DOC:
+L44 [lemma] RH.Collab.Mellin.zetaReg_one  || NEW 
+   @[simp] lemma zetaReg_one : zetaReg 1 = 1 
+   DOC:
+L46 [theorem] RH.Collab.Mellin.differentiable_zetaReg  || NEW 
+   theorem differentiable_zetaReg : Differentiable ℂ zetaReg 
+   DOC:
+L59 [lemma] RH.Collab.Mellin.zetaReg_ne_zero_of_one_le_re  || NEW 
+   lemma zetaReg_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) : zetaReg s ≠ 0 
+   DOC:
+L66 [def] RH.Collab.Mellin.zetaSing 
+L68 [theorem] RH.Collab.Mellin.differentiable_zetaSing  || NEW 
+   theorem differentiable_zetaSing : Differentiable ℂ zetaSing 
+   DOC:
+L72 [lemma] RH.Collab.Mellin.zetaSing_of_ne  || NEW 
+   lemma zetaSing_of_ne {s : ℂ} (hs : s ≠ 1) : zetaSing s = riemannZeta s - 1 / (s - 1) 
+   DOC:
+L78 [def] RH.Collab.Mellin.vonM 
+L81 [theorem] RH.Collab.Mellin.deriv_zetaReg  || NEW 
+   theorem deriv_zetaReg {u : ℂ} (hu : 1 < u.re) : deriv zetaReg u = -zetaReg u * (zetaSing u + (LSeries vonM u - LSeries 1 u)) 
+   DOC:/-- **The log-derivative of `(s-1)ζ(s)` on `Re s > 1`**, through the Dirichlet series of `Λ - 1`. -/
+L104 [theorem] RH.Collab.Mellin.eventually_eq_zero_of_deriv_eq_mul  || NEW 
+   theorem eventually_eq_zero_of_deriv_eq_mul {f q : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) (hq : ContinuousAt q z₀) (hode : ∀ᶠ z in 𝓝 z₀, deriv f z = q z * f z) (h0 : f z₀ = 0) : ∀ᶠ z in 𝓝 z₀, f z = 0 
+   DOC:/-- If `f` is analytic at `z₀`, satisfies `f' = q f` near `z₀` with `q` continuous at `z₀`, and `f z₀ = 0`, then `f` vanishes near `z₀`. -/
+L155 [def] RH.Collab.Mellin.psum 
+L158 [def] RH.Collab.Mellin.mellinCont 
+L161 [lemma] RH.Collab.Mellin.psum_natCast  || NEW 
+   lemma psum_natCast (g : ℕ → ℂ) (n : ℕ) : psum g n = ∑ k ∈ Finset.Icc 1 n, g k 
+   DOC:
+L164 [lemma] RH.Collab.Mellin.measurable_psum  || NEW 
+   lemma measurable_psum (g : ℕ → ℂ) : Measurable (psum g) 
+   DOC:
+L167 [lemma] RH.Collab.Mellin.norm_psum_le  || NEW 
+   lemma norm_psum_le (g : ℕ → ℂ) {x R : ℝ} (hx : x ≤ R) : ‖psum g x‖ ≤ ∑ k ∈ Finset.Icc 1 ⌊R⌋₊, ‖g k‖ 
+   DOC:
+L174 [lemma] RH.Collab.Mellin.locallyIntegrable_psum  || NEW 
+   lemma locallyIntegrable_psum (g : ℕ → ℂ) : LocallyIntegrable (psum g) 
+   DOC:
+L185 [lemma] RH.Collab.Mellin.mellinCont_eq  || NEW 
+   lemma mellinCont_eq (g : ℕ → ℂ) (w : ℂ) : mellinCont g w = w * mellin ((Ioi (1 : ℝ)).indicator (psum g)) (-w) 
+   DOC:
+L201 [theorem] RH.Collab.Mellin.differentiableOn_mellinCont  || NEW 
+   theorem differentiableOn_mellinCont (g : ℕ → ℂ) {ε : ℝ} (hO : psum g =O[atTop] fun x => x ^ ε) : DifferentiableOn ℂ (mellinCont g) {w | ε < w.re} 
+   DOC:/-- **Holomorphy of the Mellin continuation** on `Re w > ε` when the partial sums are `O(x^ε)`. -/
+L228 [theorem] RH.Collab.Mellin.LSeries_eq_mellinCont  || NEW 
+   theorem LSeries_eq_mellinCont (g : ℕ → ℂ) {ε : ℝ} (hε : 0 ≤ ε) (hO : psum g =O[atTop] fun x => x ^ ε) {w : ℂ} (hw : ε < w.re) (hS : LSeriesSummable g w) : LSeries g w = mellinCont g w 
+   DOC:/-- Where the L-series converges and the partial sums are `O(x^ε)`, it equals the continuation. -/
+L240 [def] RH.Collab.Mellin.twist 
+L242 [lemma] RH.Collab.Mellin.term_twist  || NEW 
+   lemma term_twist (a : ℕ → ℂ) (s w : ℂ) : LSeries.term (twist a s) w = LSeries.term a (s + w) 
+   DOC:
+L251 [lemma] RH.Collab.Mellin.LSeries_twist  || NEW 
+   lemma LSeries_twist (a : ℕ → ℂ) (s w : ℂ) : LSeries (twist a s) w = LSeries a (s + w) 
+   DOC:
+L254 [lemma] RH.Collab.Mellin.LSeriesSummable_twist  || NEW 
+   lemma LSeriesSummable_twist (a : ℕ → ℂ) (s w : ℂ) : LSeriesSummable (twist a s) w ↔ LSeriesSummable a (s + w) 
+   DOC:
+L260 [def] RH.Collab.Mellin.symTwist 
+L263 [lemma] RH.Collab.Mellin.LSeries_symTwist  || NEW 
+   lemma LSeries_symTwist {a : ℕ → ℂ} {t : ℝ} {w : ℂ} (h1 : LSeriesSummable a (1 / 2 + t * I + w)) (h2 : LSeriesSummable a (1 / 2 - t * I + w)) : LSeries (symTwist a t) w = LSeries a (1 / 2 + t * I + w) + LSeries a (1 / 2 - t * I + w) 
+   DOC:
+L270 [lemma] RH.Collab.Mellin.LSeriesSummable_symTwist  || NEW 
+   lemma LSeriesSummable_symTwist {a : ℕ → ℂ} {t : ℝ} {w : ℂ} (h1 : LSeriesSummable a (1 / 2 + t * I + w)) (h2 : LSeriesSummable a (1 / 2 - t * I + w)) : LSeriesSummable (symTwist a t) w 
+   DOC:
+L275 [lemma] RH.Collab.Mellin.re_shift_gt  || NEW 
+   lemma re_shift_gt {t : ℝ} {w : ℂ} (hw : 1 / 2 < w.re) : 1 < (1 / 2 + t * I + w).re ∧ 1 < (1 / 2 - t * I + w).re 
+   DOC:
+L282 [def] RH.Collab.Mellin.Ppair 
+L285 [lemma] RH.Collab.Mellin.hasDerivAt_zetaReg_shift  || NEW 
+   lemma hasDerivAt_zetaReg_shift (c w : ℂ) : HasDerivAt (fun w => zetaReg (c + w)) (deriv zetaReg (c + w)) w 
+   DOC:
+L291 [theorem] RH.Collab.Mellin.differentiable_Ppair  || NEW 
+   theorem differentiable_Ppair (t : ℝ) : Differentiable ℂ (Ppair t) 
+   DOC:
+L295 [theorem] RH.Collab.Mellin.deriv_Ppair  || NEW 
+   theorem deriv_Ppair {t : ℝ} {w : ℂ} (hw : 1 / 2 < w.re) : deriv (Ppair t) w = -Ppair t w * (zetaSing (1 / 2 + t * I + w) + zetaSing (1 / 2 - t * I + w) + ((LSeries vonM (1 / 2 + t * I + w) - LSeries 1 (1 / 2 + t * I + w)) + (LSeries vonM (1 / 2 - t * I + w) - LSeries 1 (1 / 2 - t * I + w)))) 
+   DOC:/-- **The pair ODE on `Re w > 1/2`.** -/
+L307 [lemma] RH.Collab.Mellin.LSeriesSummable_vonM  || NEW 
+   lemma LSeriesSummable_vonM {u : ℂ} (hu : 1 < u.re) : LSeriesSummable vonM u 
+   DOC:
+L310 [lemma] RH.Collab.Mellin.LSeriesSummable_one'  || NEW 
+   lemma LSeriesSummable_one' {u : ℂ} (hu : 1 < u.re) : LSeriesSummable 1 u 
+   DOC:
+L315 [lemma] RH.Collab.Mellin.exists_zero_re_gt  || NEW 
+   lemma exists_zero_re_gt {ρ : ℂ} (hρ : riemannZeta ρ = 0) (htriv : ¬∃ n : ℕ, ρ = -2 * (n + 1)) (h1 : ρ ≠ 1) (hre : ρ.re ≠ 1 / 2) : ∃ ρ', riemannZeta ρ' = 0 ∧ ρ' ≠ 1 ∧ 1 / 2 < ρ'.re 
+   DOC:/-! ### Reflection of off-line zeros -/
+L334 [lemma] RH.Collab.Mellin.re_lt_one_of_zero  || NEW 
+   lemma re_lt_one_of_zero {ρ : ℂ} (hρ : riemannZeta ρ = 0) : ρ.re < 1 
+   DOC:
+L343 [theorem] RH.Collab.Mellin.riemannHypothesis_of_twisted_bound  || NEW 
+   theorem riemannHypothesis_of_twisted_bound (t : ℝ) (h : ∀ ε : ℝ, 0 < ε → psum (symTwist (vonM - 1) t) =O[atTop] fun x => x ^ ε) : RiemannHypothesis 
+   DOC:/-- **Twisted compensated bound ⇒ RH.** Fix a height `t`. If for every `ε > 0` the partial sums `Σ_{n ≤ x} (Λ(n) - 1) (n^{-(1/2+it)} + n^{-(1/2-it)})` are `O(x^ε)`, then the Riemann hypothesis holds. -/
+L416 [theorem] RH.Collab.Mellin.false_of_twisted_bound_vonMangoldt  || NEW 
+   theorem false_of_twisted_bound_vonMangoldt {t : ℝ} (ht : t ≠ 0) {ε : ℝ} (hε : 0 < ε) (hε2 : ε < 1 / 2) (h : psum (symTwist vonM t) =O[atTop] fun x => x ^ ε) : False 
+   DOC:/-- **The pole forbids the uncompensated bound.** For `t ≠ 0` and `ε < 1/2`, the partial sums `Σ_{n ≤ x} Λ(n) (n^{-(1/2+it)} + n^{-(1/2-it)})` are not `O(x^ε)`. -/

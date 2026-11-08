@@ -1,0 +1,545 @@
+#1 RH.ZQSwitch.hyp_isotropic_axis  [ACCURATE]
+LEAN: theorem hyp_isotropic_axis {K : Type*} [Field K] [NeZero (2:K)] (v : K × K) (hiso : hypB v v = 0) : v.1 = 0 ∨ v.2 = 0
+SRC:  Over a field with `2 ≠ 0`, an isotropic vector of the hyperbolic form lies on an axis: `v.1 = 0 ∨ v.2 = 0`.
+NEW:  Over a field with `2 ≠ 0`, an isotropic vector of the hyperbolic form lies on an axis: `v.1 = 0 ∨ v.2 = 0`.
+
+#2 RH.ZQSwitch.hyp_lagrangian  [STALE]
+LEAN: theorem hyp_lagrangian {K : Type*} [Field K] [NeZero (2:K)] (U : Submodule K (K × K)) (hU : ∀ v, v ∈ U ↔ ∀ u ∈ U, hypB u v = 0) : U = Submodule.span K {((1:K), (0:K))} ∨ U = Submodule.span K {((0:K), (1:K))}
+SRC:  Over a field with `2 ≠ 0`, a subspace of the hyperbolic plane equal to its own orthogonal is one of the two axes. This is the paper's step `U = U⊥` ⇒ `U±` is an axis, for one sign plane.
+NEW:  Over a field with `2 ≠ 0`, a subspace `U` of the hyperbolic plane equal to its own orthogonal (`U = U⊥` for `hypB`) is one of the two axes, `span {(1, 0)}` or `span {(0, 1)}`.
+
+#3 RH.ZQSwitch.two_plane_lagrangian  [STALE]
+LEAN: theorem two_plane_lagrangian {K : Type*} [Field K] [NeZero (2:K)] (U : Submodule K ((K × K) × (K × K))) (hσ : ∀ x ∈ U, (x.1, -x.2) ∈ U) (hU : ∀ v, v ∈ U ↔ ∀ u ∈ U, twoB u v = 0) : (U.comap (LinearMap.inl K (K × K) (K × K)) = Submodule.span K {((1:K), (0:K))} ∨ U.comap (LinearMap.inl K (K × K) (K × K)) = Submodule.span K {((0:K), (1:K))}) ∧ (U.comap (LinearMap.inr K (K × K) (K × K)) = Submodule.span K {((1:K), (0:K))} ∨ U.comap (LinearMap.inr K (K × K) (K × K)) = Submodule.span K {((0:K), (1:K))}) ∧ U = (U.comap (LinearMap.inl K (K × K) (K × K))).prod (U.comap (LinearMap.inr K (K × K) (K × K)))
+SRC:  Over a field with `2 ≠ 0`, a subspace `U` of `H₊ ⊕ H₋` that is stable under `(x₊, x₋) ↦ (x₊, -x₋)` and equals its own orthogonal is the product of its two slices, and each slice is an axis of its plane. This is the paper's switch at a new prime: a self-annihilating, sign-stable localisation image splits into one axis per sign.
+NEW:  Over a field with `2 ≠ 0`, a subspace `U` of `H₊ ⊕ H₋` (the form `twoB`) that is stable under `(x₊, x₋) ↦ (x₊, -x₋)` and equals its own orthogonal is the product of its two slices (its preimages under `inl` and `inr`), and each slice is an axis of its plane: a self-annihilating, sign-stable subspace splits into one axis per sign.
+
+#4 RH.ZQSwitch.polar_vanish  [ACCURATE]
+LEAN: theorem polar_vanish {K V : Type*} [Field K] [AddCommGroup V] [Module K V] (f₁ f₂ : V →ₗ[K] K) (M : Set V) (hadd : ∀ x ∈ M, ∀ y ∈ M, x + y ∈ M) (h : ∀ x ∈ M, f₁ x * f₂ x = 0) : ∀ x ∈ Submodule.span K M, ∀ y ∈ Submodule.span K M, f₁ x * f₂ y + f₁ y * f₂ x = 0
+SRC:  If `M` is closed under addition and `f₁ x * f₂ x = 0` on `M`, then the polarisation `f₁ x * f₂ y + f₁ y * f₂ x` vanishes on the span of `M`.
+NEW:  If `M` is closed under addition and `f₁ x * f₂ x = 0` on `M`, then the polarisation `f₁ x * f₂ y + f₁ y * f₂ x` vanishes on the span of `M`.
+
+#5 RH.ZQSwitch.polar_detect  [STALE]
+LEAN: theorem polar_detect {K V : Type*} [Field K] [NeZero (2:K)] [AddCommGroup V] [Module K V] (f₁ f₂ : V →ₗ[K] K) (M : Set V) (hadd : ∀ x ∈ M, ∀ y ∈ M, x + y ∈ M) (h1 : ∃ x ∈ Submodule.span K M, f₁ x ≠ 0) (h2 : ∃ y ∈ Submodule.span K M, f₂ y ≠ 0) : ∃ x ∈ M, f₁ x * f₂ x ≠ 0
+SRC:  Over a field with `2 ≠ 0`, if `M` is closed under addition and each of `f₁, f₂` is nonzero somewhere on the span of `M`, then `f₁ x * f₂ x ≠ 0` for some `x ∈ M`. Two independent signals on a span are seen together at one generator.
+NEW:  Over a field with `2 ≠ 0`, if `M` is closed under addition and each of `f₁, f₂` is nonzero somewhere on the span of `M`, then `f₁ x * f₂ x ≠ 0` for some `x ∈ M`. Two signals, each present somewhere on a span, are seen together at one generator.
+
+#6 RH.ZQSwitch.step_total_pos  [ACCURATE]
+LEAN: theorem step_total_pos {a b : ℕ × ℕ} (h : Step a b) (ha : 1 ≤ a.1 + a.2) : 1 ≤ b.1 + b.2 ∧ b.1 + b.2 ≤ a.1 + a.2
+SRC:  A step keeps the total positive and does not increase it.
+NEW:  A step keeps the total positive and does not increase it.
+
+#7 RH.ZQSwitch.step_parity  [ACCURATE]
+LEAN: theorem step_parity {a b : ℕ × ℕ} (h : Step a b) : (b.1 + b.2) % 2 = (a.1 + a.2) % 2
+SRC:  A step keeps the parity of the total `p + m`.
+NEW:  A step keeps the parity of the total `p + m`.
+
+#8 RH.ZQSwitch.rtg_parity  [ACCURATE]
+LEAN: theorem rtg_parity {a b : ℕ × ℕ} (h : Relation.ReflTransGen Step a b) : (b.1 + b.2) % 2 = (a.1 + a.2) % 2
+SRC:  Any chain of steps keeps the parity of the total.
+NEW:  Any chain of steps keeps the parity of the total.
+
+#9 RH.ZQSwitch.reach_small  [ACCURATE]
+LEAN: theorem reach_small : ∀ n p m : ℕ, p + m = n → 1 ≤ n → ∃ q r, Relation.ReflTransGen Step (p, m) (q, r) ∧ (q + r = 1 ∨ q + r = 2) ∧ (q + r) % 2 = n % 2
+SRC:  From any `(p, m)` with total `n ≥ 1`, a chain of steps reaches total 1 or 2 with the parity of `n`.
+NEW:  From any `(p, m)` with total `n ≥ 1`, a chain of steps reaches total 1 or 2 with the parity of `n`.
+
+#10 RH.ZQSwitch.odd_reaches_one  [STALE]
+LEAN: theorem odd_reaches_one (p m : ℕ) (h : (p + m) % 2 = 1) : ∃ q r, Relation.ReflTransGen Step (p, m) (q, r) ∧ q + r = 1
+SRC:  From any `(p, m)` of odd total, a chain of steps reaches total 1: the paper's terminal dimension one, our `κ = 1` class.
+NEW:  From any `(p, m)` of odd total, a chain of steps reaches total 1, the terminal dimension one.
+
+#11 RH.ZQSwitch.even_never_one  [ACCURATE]
+LEAN: theorem even_never_one (p m q r : ℕ) (h : (p + m) % 2 = 0) (hr : Relation.ReflTransGen Step (p, m) (q, r)) : q + r ≠ 1
+SRC:  From an even total no chain of steps reaches total 1: the parity obstruction of the switch.
+NEW:  From an even total no chain of steps reaches total 1: the parity obstruction of the switch.
+
+#12 RH.ZQSwitch.one_stuck  [ACCURATE]
+LEAN: theorem one_stuck (q r s t : ℕ) (h : q + r = 1) : ¬ Step (q, r) (s, t)
+SRC:  No step leaves a total of 1: the terminal class is final.
+NEW:  No step leaves a total of 1: the terminal class is final.
+
+#13 RH.ZQSwitch.cocycle_coboundary  [STALE]
+LEAN: theorem cocycle_coboundary {G R A : Type*} [Group G] [Field R] [AddCommGroup A] [Module R A] [DistribMulAction G A] [SMulCommClass R G A] (b : G → A) (hb : ∀ g h, b (g * h) = b g + g • b h) (z : G) (hz : ∀ g, z * g = g * z) (c : R) (hc : ∀ a : A, z • a = c • a) (hc1 : c ≠ 1) (g : G) : b g = g • ((c - 1)⁻¹ • b z) - (c - 1)⁻¹ • b z
+SRC:  If `b` is a 1-cocycle of `G` in an `R`-module and a central `z` acts as the scalar `c ≠ 1`, then `b` is the coboundary of `(c - 1)⁻¹ • b z`. A central element acting by a scalar other than 1 kills first cohomology, as in the paper's local vanishing.
+NEW:  If `b` is a 1-cocycle of `G` in an `R`-module `A` (`b (g * h) = b g + g • b h`, the `G`-action commuting with `R`) and a central `z` acts as the scalar `c ≠ 1`, then `b` is the coboundary of `(c - 1)⁻¹ • b z`: `b g = g • v - v` with `v = (c - 1)⁻¹ • b z`. A central element acting by a scalar other than 1 kills first cohomology.
+
+#14 RH.ZQSwitch.rtg_pos  [ACCURATE]
+LEAN: theorem rtg_pos {a b : ℕ × ℕ} (h : Relation.ReflTransGen Step a b) (ha : 1 ≤ a.1 + a.2) : 1 ≤ b.1 + b.2
+SRC:  Any chain of steps from a positive total keeps the total positive.
+NEW:  Any chain of steps from a positive total keeps the total positive.
+
+#15 RH.ZQSwitch.even_reaches_two  [ACCURATE]
+LEAN: theorem even_reaches_two (p m : ℕ) (h : (p + m) % 2 = 0) (h1 : 1 ≤ p + m) : ∃ q r, Relation.ReflTransGen Step (p, m) (q, r) ∧ q + r = 2
+SRC:  From any `(p, m)` of even positive total, a chain of steps reaches total 2.
+NEW:  From any `(p, m)` of even positive total, a chain of steps reaches total 2.
+
+#16 RH.ZQSwitch.small_step_keeps_total  [ACCURATE]
+LEAN: theorem small_step_keeps_total {a b : ℕ × ℕ} (h : Step a b) (h2 : a.1 + a.2 = 2) : b.1 + b.2 = 2
+SRC:  A step from total 2 keeps total 2: the even class has no way down.
+NEW:  A step from total 2 keeps total 2: the even class has no way down.
+
+#17 RH.ZQSwitch.small_rtg_keeps_total  [ACCURATE]
+LEAN: theorem small_rtg_keeps_total {a b : ℕ × ℕ} (h : Relation.ReflTransGen Step a b) (h2 : a.1 + a.2 = 2) : b.1 + b.2 = 2
+SRC:  Any chain of steps from total 2 stays at total 2.
+NEW:  Any chain of steps from total 2 stays at total 2.
+
+#18 RH.ZQSwitch.one_one_stuck  [ACCURATE]
+LEAN: theorem one_one_stuck (s t : ℕ) : ¬ Step (1, 1) (s, t)
+SRC:  The balanced state `(1, 1)` admits no step: the even class ends at one + sign and one − sign.
+NEW:  The balanced state `(1, 1)` admits no step: the even class ends at one + sign and one − sign.
+
+#19 RH.ZQSwitch.cocycle_identity  [STALE]
+LEAN: theorem cocycle_identity {G R A : Type*} [Group G] [Field R] [AddCommGroup A] [Module R A] [DistribMulAction G A] (b : G → A) (hb : ∀ g h, b (g * h) = b g + g • b h) (z : G) (hz : ∀ g, z * g = g * z) (c : R) (hc : ∀ a : A, z • a = c • a) (g : G) : (c - 1) • b g = g • b z - b z
+SRC:  The cocycle identity behind `cocycle_coboundary`: if a central `z` acts as the scalar `c`, then `(c - 1) • b g = g • b z - b z` for every `g`.
+NEW:  The cocycle identity: if `b` is a 1-cocycle (`b (g * h) = b g + g • b h`) and a central `z` acts as the scalar `c`, then `(c - 1) • b g = g • b z - b z` for every `g`.
+
+#20 RH.ZQSwitch.two_plane_lagrangian_finrank  [STALE]
+LEAN: theorem two_plane_lagrangian_finrank {K : Type*} [Field K] [NeZero (2:K)] (U : Submodule K ((K × K) × (K × K))) (hσ : ∀ x ∈ U, (x.1, -x.2) ∈ U) (hU : ∀ v, v ∈ U ↔ ∀ u ∈ U, twoB u v = 0) : Module.finrank K U = 2
+SRC:  Over a field with `2 ≠ 0`, the sign-stable self-annihilating subspace of `H₊ ⊕ H₋` in `two_plane_lagrangian` has dimension exactly 2, one axis per sign: the paper's exact count at a new prime.
+NEW:  Over a field with `2 ≠ 0`, a sign-stable self-annihilating subspace `U` of `H₊ ⊕ H₋` (stable under `(x₊, x₋) ↦ (x₊, -x₋)` and equal to its own orthogonal for `twoB`) has dimension exactly 2, one axis per sign.
+
+#21 RH.ZQSwitch.Witt.no_negPlane_of_nonneg  [STALE]
+LEAN: theorem no_negPlane_of_nonneg (fW : W → W → ℂ) (hW : ∀ w, 0 ≤ (fW w w).re) (u v : (ℂ × ℂ) × W) : ¬ NegPlaneG (plusHyp fW) u v
+SRC:  If `fW` has nonnegative real part on the diagonal, the hyperbolic plane added to `fW` has no negative plane. One hyperbolic plane over a positive part satisfies the `KappaOne` condition "no negative plane".
+NEW:  If `fW` has nonnegative real part on the diagonal, the hyperbolic plane added to `fW` has no negative plane (`NegPlaneG`). One hyperbolic plane over a positive part satisfies the condition "no negative plane".
+
+#22 RH.ZQSwitch.Witt.hyp_neg_vector  [STALE]
+LEAN: omit [Module ℂ W] in theorem hyp_neg_vector (fW : W → W → ℂ) (hW0 : fW 0 0 = 0) : (plusHyp fW ((1, -1), 0) ((1, -1), 0)).re < 0
+SRC:  The hyperbolic plane carries a negative vector: `((1, -1), 0)` has value `-2`. The one negative square is in the switch plane.
+NEW:  When `fW 0 0 = 0`, the hyperbolic plane carries a negative vector: `((1, -1), 0)` has negative real value for the hyperbolic plane added to `fW`. A negative square lies in the switch plane.
+
+#23 RH.ZQSwitch.Witt.negPlane_of_neg  [ACCURATE]
+LEAN: theorem negPlane_of_neg (fW : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ) (w : W) (hw : (fW w w).re < 0) : NegPlaneG (plusHyp (fun x y => fW x y)) ((1, -1), 0) ((0, 0), w)
+SRC:  For a sesquilinear `fW` with a vector `w` of negative real value, `((1, -1), 0)` and `((0, 0), w)` span a negative plane of the hyperbolic plane added to `fW`. A second negative square anywhere breaks "no negative plane".
+NEW:  For a sesquilinear `fW` with a vector `w` of negative real value, `((1, -1), 0)` and `((0, 0), w)` span a negative plane of the hyperbolic plane added to `fW`. A second negative square anywhere breaks "no negative plane".
+
+#24 RH.ZQSwitch.Witt.no_negPlane_iff  [ACCURATE]
+LEAN: theorem no_negPlane_iff (fW : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ) : (∀ u v, ¬ NegPlaneG (plusHyp (fun x y => fW x y)) u v) ↔ ∀ w, 0 ≤ (fW w w).re
+SRC:  For sesquilinear `fW`, the hyperbolic plane added to `fW` has no negative plane exactly when `fW` has nonnegative real part on the diagonal: κ = 1 for `H ⊕ W` is positivity of `W`.
+NEW:  For sesquilinear `fW`, the hyperbolic plane added to `fW` has no negative plane exactly when `fW` has nonnegative real part on the diagonal: κ = 1 for `H ⊕ W` is positivity of `W`.
+
+#25 RH.ZQSwitch.OneWindow.quad_option  [ACCURATE]
+LEAN: theorem quad_option (G : Matrix (Option ι) (Option ι) ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (f : Option ι → ℝ) : f ⬝ᵥ (G *ᵥ f) = (fun i => f (some i)) ⬝ᵥ ((G.submatrix some some) *ᵥ (fun i => f (some i))) + 2 * f none * (∑ i, f (some i) * G (some i) none) + f none ^ 2 * G none none
+SRC:  For a matrix on `Option ι` (old windows `some i`, one new window `none`) with `G none (some i) = G (some i) none`, the quadratic form splits as the old block, twice the cross term, and the new diagonal entry.
+NEW:  For a matrix on `Option ι` (old windows `some i`, one new window `none`) with `G none (some i) = G (some i) none`, the quadratic form splits as the old block, twice the cross term, and the new diagonal entry. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the block split behind the Schur-complement test of an added window.
+
+#26 RH.ZQSwitch.OneWindow.dot_mulVec_symm  [ACCURATE]
+LEAN: theorem dot_mulVec_symm {A : Matrix ι ι ℝ} (hA : A.IsSymm) (u w : ι → ℝ) : u ⬝ᵥ (A *ᵥ w) = w ⬝ᵥ (A *ᵥ u)
+SRC:  For a symmetric matrix, `u ⬝ᵥ A w = w ⬝ᵥ A u`.
+NEW:  For a symmetric matrix, `u ⬝ᵥ A w = w ⬝ᵥ A u`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: symmetry of the Gram form, used in the Schur-complement and photon computations.
+
+#27 RH.ZQSwitch.OneWindow.quad_shift  [ACCURATE]
+LEAN: theorem quad_shift (G : Matrix (Option ι) (Option ι) ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (u : ι → ℝ) (t : ℝ) : shiftVec u w t ⬝ᵥ (G *ᵥ shiftVec u w t) = u ⬝ᵥ ((G.submatrix some some) *ᵥ u) + t ^ 2 * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))
+SRC:  With `w` the Galerkin representer of the new window (`A w = b`, `A` the old block, `b` the cross column), the form in shifted coordinates is `uᵀAu + t² s`, `s = d - wᵀAw` the Schur complement of the new window.
+NEW:  With `w` the Galerkin representer of the new window (`A w = b`, `A` the old block, `b` the cross column), the form in shifted coordinates is `uᵀAu + t² s`, `s = d - wᵀAw` the Schur complement of the new window. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the Schur complement of the added window in Galerkin-shifted coordinates.
+
+#28 RH.ZQSwitch.OneWindow.pole_shift  [ACCURATE]
+LEAN: theorem pole_shift (c : Option ι → ℝ) (u w : ι → ℝ) (t : ℝ) : c ⬝ᵥ shiftVec u w t = (fun i => c (some i)) ⬝ᵥ u + t * (c none - (fun i => c (some i)) ⬝ᵥ w)
+SRC:  In shifted coordinates the pole functional is `c'·u + t δ`, `δ = c_new - c'·w` the pole defect of the new window.
+NEW:  In shifted coordinates the pole functional is `c'·u + t δ`, `δ = c_new - c'·w` the pole defect of the new window. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the pole constraint in Galerkin-shifted coordinates.
+
+#29 RH.ZQSwitch.OneWindow.shiftVec_surj  [ACCURATE]
+LEAN: omit [Fintype ι] in theorem shiftVec_surj (f : Option ι → ℝ) (w : ι → ℝ) : shiftVec (fun i => f (some i) + f none * w i) w (f none) = f
+SRC:  Every vector on `Option ι` is a shifted vector.
+NEW:  Every vector on `Option ι` is a shifted vector. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the shifted coordinates reach every vector, so the shifted test is the whole test.
+
+#30 RH.ZQSwitch.OneWindow.pfm_option_iff  [STALE]
+LEAN: theorem pfm_option_iff (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) : PFM G c ↔ ∀ (u : ι → ℝ) (t : ℝ), (fun i => c (some i)) ⬝ᵥ u + t * (c none - (fun i => c (some i)) ⬝ᵥ w) = 0 → 0 ≤ u ⬝ᵥ ((G.submatrix some some) *ᵥ u) + t ^ 2 * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))
+SRC:  **Exact one-window criterion.** Adding one window to a span: photon-free positivity of the enlarged Gram form is equivalent to `0 ≤ uᵀAu + t² s` on the hyperplane `c'·u + t δ = 0`, with `s` the Schur complement and `δ` the pole defect. This is the window analogue of the switch's exact local change: the whole effect of one new window is the pair `(s, δ)`.
+NEW:  **Exact one-window criterion.** Adding one window to a span (Galerkin representer `w`, `A w = b`): photon-free positivity of the enlarged Gram form is equivalent to `0 ≤ uᵀAu + t² s` on the hyperplane `c'·u + t δ = 0`, with `s` the Schur complement and `δ` the pole defect. The whole effect of one new window is the pair `(s, δ)`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the exact test for one added window.
+
+#31 RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_ne  [ACCURATE]
+LEAN: theorem pfm_option_iff_of_delta_ne (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (hδ : c none - (fun i => c (some i)) ⬝ᵥ w ≠ 0) : PFM G c ↔ ∀ u : ι → ℝ, 0 ≤ u ⬝ᵥ ((G.submatrix some some) *ᵥ u) + (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) / (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 * ((fun i => c (some i)) ⬝ᵥ u) ^ 2
+SRC:  For pole defect `δ ≠ 0`, photon-free positivity after adding the window is exactly `uᵀAu + (s/δ²)(c'·u)² ≥ 0` for every old `u`: one scalar `s/δ²` against the photon depth of the old span.
+NEW:  For pole defect `δ ≠ 0`, photon-free positivity after adding the window is exactly `uᵀAu + (s/δ²)(c'·u)² ≥ 0` for every old `u`: one scalar `s/δ²` against the photon depth of the old span. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the test for an added window with nonzero pole defect.
+
+#32 RH.ZQSwitch.OneWindow.pfm_option_iff_of_delta_zero  [ACCURATE]
+LEAN: theorem pfm_option_iff_of_delta_zero (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (hδ : c none - (fun i => c (some i)) ⬝ᵥ w = 0) : PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧ 0 ≤ G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)
+SRC:  For pole defect `δ = 0`, photon-free positivity after adding the window is photon-free positivity of the old span together with `s ≥ 0`.
+NEW:  For pole defect `δ = 0`, photon-free positivity after adding the window is photon-free positivity of the old span together with `s ≥ 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the test for an added window with zero pole defect.
+
+#33 RH.ZQSwitch.OneWindow.schur_pos_of_photon  [STALE]
+LEAN: theorem schur_pos_of_photon (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (hδ : c none - (fun i => c (some i)) ⬝ᵥ w ≠ 0) (hPF : PFM G c) (u₀ : ι → ℝ) (hu₀ : u₀ ⬝ᵥ ((G.submatrix some some) *ᵥ u₀) < 0) : 0 < G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)
+SRC:  If the old span carries a photon (`u₀ᵀAu₀ < 0`) and `δ ≠ 0`, photon-free positivity after adding the window forces a strictly positive Schur complement `s > 0`.
+NEW:  If the old block `A` has a negative direction `u₀` (`u₀ᵀAu₀ < 0`; a photon of negative energy is one) and `δ ≠ 0`, photon-free positivity after adding the window forces a strictly positive Schur complement `s > 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the sign of the Schur complement when the old span has a negative direction.
+
+#34 RH.ZQSwitch.OneWindow.crossAutocorr_comm_of_even  [ACCURATE]
+LEAN: theorem crossAutocorr_comm_of_even (g h : ℝ → ℝ) (hg : ∀ w, g (-w) = g w) (hh : ∀ w, h (-w) = h w) (t : ℝ) : RH.ConnectWeil.crossAutocorr g h t = RH.ConnectWeil.crossAutocorr h g t
+SRC:  For even `g, h`, `crossAutocorr g h t = crossAutocorr h g t`.
+NEW:  For even `g, h`, `crossAutocorr g h t = crossAutocorr h g t`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: symmetry of the cross-autocorrelation of windows, hence of the Weil Gram matrix.
+
+#35 RH.ZQSwitch.OneWindow.gram_symm  [ACCURATE]
+LEAN: omit [Fintype ι] in theorem gram_symm {κ : Type*} [Fintype κ] {y : ℝ} {φ : κ → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) : (RH.ConnectWeil.gram x φ).IsSymm
+SRC:  The Weil Gram matrix `A₀` of a family of windows is symmetric.
+NEW:  The Weil Gram matrix `A₀` of a family of windows is symmetric. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the Weil Gram matrix is symmetric, so the matrix tests apply to PFMat.
+
+#36 RH.ZQSwitch.OneWindow.pfMat_option_iff  [STALE]
+LEAN: theorem pfMat_option_iff {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ) (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none) : RH.ConnectWeil.PFMat x ψ ↔ ∀ (u : ι → ℝ) (t : ℝ), RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ u + t * (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) = 0 → 0 ≤ u ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ u) + t ^ 2 * (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w))
+SRC:  **One window at a time, for the Weil form.** For windows `ψ` indexed by `Option ι` (a span `ψ ∘ some` and one new window `ψ none`) and `w` the Galerkin representer of the new window in the old Gram matrix, `PFMat x ψ` (photon-free positivity of `weilForm x` on the enlarged span) is exactly the scalar test of `pfm_option_iff`: `0 ≤ uᵀA₀u + t² s` whenever `c·u + t δ = 0`. `widen_core` at `n` is `PFMat n` for every finite family of level-`(n+1)` windows (`widenCore_iff_allSpans_all`), so this turns it into one Schur-complement test per added window.
+NEW:  **One window at a time, for the Weil form.** For windows `ψ` indexed by `Option ι` (a span `ψ ∘ some` and one new window `ψ none`) and `w` the Galerkin representer of the new window in the old Gram matrix `A₀`, `PFMat x ψ` (photon-free positivity of `weilForm x` on the enlarged span) is exactly the scalar test `0 ≤ uᵀA₀u + t² s` whenever `c·u + t δ = 0`, with `c` the old pole vector, `s` the Schur complement and `δ = M₀(ψ none) - c·w` the pole defect. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: widen_core at n becomes one Schur-complement test per added window.
+
+#37 RH.ZQSwitch.OneWindow.quad_photon  [ACCURATE]
+LEAN: theorem quad_photon {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) (u : ι → ℝ) : u ⬝ᵥ (A *ᵥ u) = (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀) ⬝ᵥ (A *ᵥ (u - ((c ⬝ᵥ u) / (c ⬝ᵥ x₀)) • x₀)) + (c ⬝ᵥ u) ^ 2 / (c ⬝ᵥ x₀)
+SRC:  With a photon `x₀` of the span (`A x₀ = c`, `R = c·x₀ ≠ 0`), every `u` splits `A`-orthogonally into a photon-free part and a multiple of `x₀`: `uᵀAu = kᵀAk + (c·u)²/R`, `k = u - ((c·u)/R) x₀`.
+NEW:  With a photon `x₀` of the span (`A x₀ = c`, `R = c·x₀ ≠ 0`), every `u` splits `A`-orthogonally into a photon-free part and a multiple of `x₀`: `uᵀAu = kᵀAk + (c·u)²/R`, `k = u - ((c·u)/R) x₀`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the photon splitting behind the threshold of the one-window test.
+
+#38 RH.ZQSwitch.OneWindow.deep_iff  [ACCURATE]
+LEAN: theorem deep_iff {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) (σ : ℝ) : (∀ u, 0 ≤ u ⬝ᵥ (A *ᵥ u) + σ * (c ⬝ᵥ u) ^ 2) ↔ PFM A c ∧ -1 / (c ⬝ᵥ x₀) ≤ σ
+SRC:  **Photon depth.** With a photon `x₀` (`A x₀ = c`, `R = c·x₀ ≠ 0`), `uᵀAu + σ (c·u)² ≥ 0` for all `u` exactly when the span is photon-free positive and `σ ≥ -1/R`. The threshold of the one-window test is `-1/R`; for `R < 0` it is `1/|R|`.
+NEW:  **Photon depth.** With a photon `x₀` (`A x₀ = c`, `R = c·x₀ ≠ 0`), `uᵀAu + σ (c·u)² ≥ 0` for all `u` exactly when the span is photon-free positive and `σ ≥ -1/R`. The threshold of the one-window test is `-1/R`; for `R < 0` it is `1/|R|`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the threshold -1/R of the one-window test.
+
+#39 RH.ZQSwitch.OneWindow.pfm_step_iff  [ACCURATE]
+LEAN: theorem pfm_step_iff (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i)) (hR : (fun i => c (some i)) ⬝ᵥ x₀ ≠ 0) : PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧ 0 ≤ ((fun i => c (some i)) ⬝ᵥ x₀) * (((fun i => c (some i)) ⬝ᵥ x₀) * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2)
+SRC:  **The step criterion.** With Galerkin representer `w` and old photon `x₀` (`R ≠ 0`), photon-free positivity after adding one window is old photon-free positivity together with `0 ≤ R (R s + δ²)`, `s` the Schur complement and `δ` the pole defect. One sign condition per window.
+NEW:  **The step criterion.** With Galerkin representer `w` and old photon `x₀` (`R ≠ 0`), photon-free positivity after adding one window is old photon-free positivity together with `0 ≤ R (R s + δ²)`, `s` the Schur complement and `δ` the pole defect. One sign condition per window. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: one sign condition per added window.
+
+#40 RH.ZQSwitch.OneWindow.photon_step  [ACCURATE]
+LEAN: theorem photon_step (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i)) (hs : G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w) ≠ 0) : G *ᵥ shiftVec x₀ w ((c none - (fun i => c (some i)) ⬝ᵥ w) / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))) = c ∧ c ⬝ᵥ shiftVec x₀ w ((c none - (fun i => c (some i)) ⬝ᵥ w) / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))) = (fun i => c (some i)) ⬝ᵥ x₀ + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))
+SRC:  **Photon update.** For `s ≠ 0`, the shifted vector `(x₀ - (δ/s) w, δ/s)` is the photon of the enlarged span, and its energy is `R' = R + δ²/s`.
+NEW:  **Photon update.** For `s ≠ 0`, the shifted vector `(x₀ - (δ/s) w, δ/s)` is the photon of the enlarged span, and its energy is `R' = R + δ²/s`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the photon of the enlarged span and its energy, for the next step.
+
+#41 RH.ZQSwitch.OneWindow.energy_unique  [ACCURATE]
+LEAN: theorem energy_unique {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x y : ι → ℝ) (hx : A *ᵥ x = c) (hy : A *ᵥ y = c) : c ⬝ᵥ x = c ⬝ᵥ y
+SRC:  The photon energy `c·x₀` does not depend on the choice of `x₀` with `A x₀ = c` (`A` symmetric).
+NEW:  The photon energy `c·x₀` does not depend on the choice of `x₀` with `A x₀ = c` (`A` symmetric). Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the photon energy does not depend on the chosen photon.
+
+#42 RH.ZQSwitch.OneWindow.pfm_restrict  [ACCURATE]
+LEAN: theorem pfm_restrict (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (h : PFM G c) : PFM (G.submatrix some some) (fun i => c (some i))
+SRC:  Photon-free positivity on the enlarged span implies it on the old span.
+NEW:  Photon-free positivity on the enlarged span implies it on the old span. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: photon-free positivity of an enlarged span restricts to the old span.
+
+#43 RH.ZQSwitch.OneWindow.pfm_step_iff_of_neg  [STALE]
+LEAN: theorem pfm_step_iff_of_neg (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i)) (hR : (fun i => c (some i)) ⬝ᵥ x₀ < 0) : PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧ (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 ≤ -((fun i => c (some i)) ⬝ᵥ x₀) * (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))
+SRC:  For a negative photon energy `R < 0` (the case of `pfSpan_iff_index_le_one`), the step criterion is `δ² ≤ |R| s`.
+NEW:  For a negative photon energy `R < 0`, the step criterion is `δ² ≤ |R| s`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the step criterion at negative photon energy.
+
+#44 RH.ZQSwitch.OneWindow.pfm_step_iff_energy  [ACCURATE]
+LEAN: theorem pfm_step_iff_energy (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : (G.submatrix some some) *ᵥ w = fun i => G (some i) none) (x₀ : ι → ℝ) (hx : (G.submatrix some some) *ᵥ x₀ = fun i => c (some i)) (hR : (fun i => c (some i)) ⬝ᵥ x₀ < 0) (hs : 0 < G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) : PFM G c ↔ PFM (G.submatrix some some) (fun i => c (some i)) ∧ (fun i => c (some i)) ⬝ᵥ x₀ + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) ≤ 0
+SRC:  For `R < 0` and `s > 0`, the step criterion is that the new photon energy `R + δ²/s` stays `≤ 0`.
+NEW:  For `R < 0` and `s > 0`, the step criterion is that the new photon energy `R + δ²/s` stays `≤ 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the step criterion as the new photon energy staying ≤ 0.
+
+#45 RH.ZQSwitch.OneWindow.energy_mono  [ACCURATE]
+LEAN: theorem energy_mono (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (w : ι → ℝ) (hs : 0 < G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w)) (x₀ : ι → ℝ) : (fun i => c (some i)) ⬝ᵥ x₀ ≤ (fun i => c (some i)) ⬝ᵥ x₀ + (c none - (fun i => c (some i)) ⬝ᵥ w) ^ 2 / (G none none - w ⬝ᵥ ((G.submatrix some some) *ᵥ w))
+SRC:  For `s > 0` the photon energy can only grow when a window is added: `R ≤ R + δ²/s`.
+NEW:  For `s > 0` the photon energy can only grow when a window is added: `R ≤ R + δ²/s`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the photon energy does not decrease along added windows with s > 0.
+
+#46 RH.ZQSwitch.OneWindow.pfMat_step_iff_of_neg  [ACCURATE]
+LEAN: theorem pfMat_step_iff_of_neg {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ) (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ x₀ = RH.ConnectWeil.poleVec (fun i => ψ (some i))) (hR : RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ < 0) : RH.ConnectWeil.PFMat x ψ ↔ RH.ConnectWeil.PFMat x (fun i => ψ (some i)) ∧ (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) ^ 2 ≤ -(RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀) * (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w))
+SRC:  The step criterion for the Weil form: for windows `ψ` on `Option ι`, Galerkin representer `w` and old photon `x₀` with `R < 0`, `PFMat x ψ` is `PFMat` of the old windows together with `δ² ≤ |R| s`.
+NEW:  The step criterion for the Weil form: for windows `ψ` on `Option ι`, Galerkin representer `w` and old photon `x₀` with `R < 0`, `PFMat x ψ` is `PFMat` of the old windows together with `δ² ≤ |R| s`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the step criterion for PFMat at negative photon energy.
+
+#47 RH.ZQSwitch.OneWindow.pfMat_step_iff_energy  [ACCURATE]
+LEAN: theorem pfMat_step_iff_energy {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ) (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ x₀ = RH.ConnectWeil.poleVec (fun i => ψ (some i))) (hR : RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ < 0) (hs : 0 < RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w)) : RH.ConnectWeil.PFMat x ψ ↔ RH.ConnectWeil.PFMat x (fun i => ψ (some i)) ∧ RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ + (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) ^ 2 / (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w)) ≤ 0
+SRC:  The step criterion for the Weil form in energy form: for `R < 0` and `s > 0`, `PFMat x ψ` is `PFMat` of the old windows together with `R + δ²/s ≤ 0`.
+NEW:  The step criterion for the Weil form in energy form: for `R < 0` and `s > 0`, `PFMat x ψ` is `PFMat` of the old windows together with `R + δ²/s ≤ 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the step criterion for PFMat in energy form.
+
+#48 RH.ZQSwitch.OneWindow.pfMat_photon_step  [STALE]
+LEAN: theorem pfMat_photon_step {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ) (w : ι → ℝ) (hw : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w = fun i => RH.ConnectWeil.gram x ψ (some i) none) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ x₀ = RH.ConnectWeil.poleVec (fun i => ψ (some i))) (hs : RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w) ≠ 0) : ∃ x₁ : Option ι → ℝ, RH.ConnectWeil.gram x ψ *ᵥ x₁ = RH.ConnectWeil.poleVec ψ ∧ RH.ConnectWeil.poleVec ψ ⬝ᵥ x₁ = RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ x₀ + (RH.Thesis.poleMoment (ψ none) - RH.ConnectWeil.poleVec (fun i => ψ (some i)) ⬝ᵥ w) ^ 2 / (RH.ConnectWeil.gram x ψ none none - w ⬝ᵥ (RH.ConnectWeil.gram x (fun i => ψ (some i)) *ᵥ w))
+SRC:  The photon of the enlarged Weil span exists and has energy `R + δ²/s`.
+NEW:  For Schur complement `s ≠ 0`, with Galerkin representer `w` and old photon `x₀` of energy `R`, the photon of the enlarged Weil span exists and has energy `R + δ²/s`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: the photon of the enlarged span and its energy, for the next step.
+
+#49 RH.ZQSwitch.OneWindow.chain_iff  [STALE]
+LEAN: theorem chain_iff (P : ℕ → Prop) (R : ℕ → ℝ) (hstep : ∀ N, R N < 0 → (P (N + 1) ↔ P N ∧ R (N + 1) ≤ 0)) (hmono : ∀ N, R N ≤ R (N + 1)) : ∀ N, R N < 0 → (P N ↔ P 0)
+SRC:  **Window by window.** If each step satisfies the energy criterion while the energy is negative, and the energy never decreases, then photon-free positivity at stage `N` is photon-free positivity at stage 0 as long as the energy at stage `N` is negative: positivity propagates for free while the photon energy stays below 0.
+NEW:  **Window by window.** For any predicate `P` and reals `R` on stages (read: photon-free positivity and the photon energy after `N` added windows): if each step satisfies the energy criterion while the energy is negative (`R N < 0 → (P (N + 1) ↔ P N ∧ R (N + 1) ≤ 0)`) and the energy never decreases, then `P N ↔ P 0` as long as `R N < 0`: positivity propagates for free while the photon energy stays below 0. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: photon-free positivity propagates window by window while the photon energy stays negative.
+
+#50 RH.ZQSwitch.OneWindow.chain_crossing  [STALE]
+LEAN: theorem chain_crossing (P : ℕ → Prop) (R : ℕ → ℝ) (hstep : ∀ N, R N < 0 → (P (N + 1) ↔ P N ∧ R (N + 1) ≤ 0)) (hrestrict : ∀ N, P (N + 1) → P N) (N : ℕ) (hN : R N < 0) (hN1 : 0 < R (N + 1)) : ∀ M, N + 1 ≤ M → ¬ P M
+SRC:  If the energy crosses from negative to positive at step `N → N + 1`, photon-free positivity fails at every later stage. Along any ordering of windows, `widen_core` can break only where the photon energy crosses 0.
+NEW:  For any predicate `P` and reals `R` on stages (read: photon-free positivity and the photon energy along an ordering of windows), with the energy criterion at each step where `R N < 0` and `P (N + 1) → P N`: if the energy crosses from negative to positive at step `N → N + 1`, `P` (photon-free positivity) fails at every later stage `M ≥ N + 1`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the one-window step: photon-free positivity is lost from the step where the photon energy crosses from negative to positive.
+
+#51 RH.ZQSwitch.OneWindow.quad_two  [ACCURATE]
+LEAN: theorem quad_two {A : Matrix ι ι ℝ} (hA : A.IsSymm) (u v : ι → ℝ) (a b : ℝ) : (a • u + b • v) ⬝ᵥ (A *ᵥ (a • u + b • v)) = a ^ 2 * (u ⬝ᵥ (A *ᵥ u)) + 2 * a * b * (u ⬝ᵥ (A *ᵥ v)) + b ^ 2 * (v ⬝ᵥ (A *ᵥ v))
+SRC:  The quadratic form on a plane: `(au + bv)ᵀA(au + bv) = a² uᵀAu + 2ab uᵀAv + b² vᵀAv` for symmetric `A`.
+NEW:  The quadratic form on a plane: `(au + bv)ᵀA(au + bv) = a² uᵀAu + 2ab uᵀAv + b² vᵀAv` for symmetric `A`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: the form on a plane.
+
+#52 RH.ZQSwitch.OneWindow.nnp_of_pfm  [STALE]
+LEAN: theorem nnp_of_pfm {A : Matrix ι ι ℝ} {c : ι → ℝ} (h : PFM A c) : NNP A
+SRC:  Photon-free positivity gives at most one negative square: every plane meets the pole hyperplane.
+NEW:  Photon-free positivity gives at most one negative square (`NNP`): every plane meets the pole hyperplane `c·u = 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: photon-free positivity gives at most one negative square.
+
+#53 RH.ZQSwitch.OneWindow.pfm_of_nnp_neg  [STALE]
+LEAN: theorem pfm_of_nnp_neg {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ < 0) (h : NNP A) : PFM A c
+SRC:  With a photon of negative energy, at most one negative square gives photon-free positivity: the photon itself is the one negative direction, `A`-orthogonal to the pole hyperplane.
+NEW:  With a photon of negative energy (symmetric `A`), at most one negative square gives photon-free positivity: the photon itself is the one negative direction, `A`-orthogonal to the pole hyperplane `c·u = 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: the converse at negative photon energy.
+
+#54 RH.ZQSwitch.OneWindow.pfm_of_nnp_zero  [ACCURATE]
+LEAN: theorem pfm_of_nnp_zero {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ = 0) (hc : c ≠ 0) (h : NNP A) : PFM A c
+SRC:  With a null photon (`c·x₀ = 0`, `c ≠ 0`), at most one negative square still gives photon-free positivity: the photon and any `u` with `c·u = 1` span a hyperbolic plane, and a negative photon-free vector would complete a negative plane.
+NEW:  With a null photon (`c·x₀ = 0`, `c ≠ 0`), at most one negative square still gives photon-free positivity: the photon and any `u` with `c·u = 1` span a hyperbolic plane, and a negative photon-free vector would complete a negative plane. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: the converse at zero photon energy.
+
+#55 RH.ZQSwitch.OneWindow.psd_of_pfm_pos  [ACCURATE]
+LEAN: theorem psd_of_pfm_pos {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : 0 < c ⬝ᵥ x₀) (h : PFM A c) : PSD A
+SRC:  With a photon of positive energy, photon-free positivity forces `A ⪰ 0`: no negative square is allowed.
+NEW:  With a photon of positive energy, photon-free positivity forces `A ⪰ 0`: no negative square is allowed. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: positive photon energy allows no negative square.
+
+#56 RH.ZQSwitch.OneWindow.exists_null_of_no_photon  [ACCURATE]
+LEAN: theorem exists_null_of_no_photon [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) (h : ∀ x, A *ᵥ x ≠ c) : ∃ z, A *ᵥ z = 0 ∧ c ⬝ᵥ z ≠ 0
+SRC:  Fredholm alternative for symmetric `A`: if no `x` has `A x = c`, some null vector `z` (`A z = 0`) has `c·z ≠ 0`.
+NEW:  Fredholm alternative for symmetric `A`: if no `x` has `A x = c`, some null vector `z` (`A z = 0`) has `c·z ≠ 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: the case with no photon.
+
+#57 RH.ZQSwitch.OneWindow.psd_of_pfm_no_photon  [ACCURATE]
+LEAN: theorem psd_of_pfm_no_photon [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) (hno : ∀ x, A *ᵥ x ≠ c) (h : PFM A c) : PSD A
+SRC:  Without a photon, photon-free positivity forces `A ⪰ 0`.
+NEW:  Without a photon, photon-free positivity forces `A ⪰ 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: no photon allows no negative square.
+
+#58 RH.ZQSwitch.OneWindow.pfm_iff_energy  [ACCURATE]
+LEAN: theorem pfm_iff_energy [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) : PFM A c ↔ (NonposPhoton A c → NNP A) ∧ (¬ NonposPhoton A c → PSD A)
+SRC:  **The photon-energy classification.** For symmetric `A`: photon-free positivity on `c^⊥` is exactly "at most one negative square" when `c ≠ 0` has a photon of energy `≤ 0`, and exactly `A ⪰ 0` otherwise (positive energy, no photon, or `c = 0`). The photon energy decides whether the one negative square is allowed.
+NEW:  **The photon-energy classification.** For symmetric `A`: photon-free positivity on `c^⊥` is exactly "at most one negative square" when `c ≠ 0` has a photon of energy `≤ 0`, and exactly `A ⪰ 0` otherwise (positive energy, no photon, or `c = 0`). The photon energy decides whether the one negative square is allowed. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: the classification for a symmetric matrix.
+
+#59 RH.ZQSwitch.OneWindow.posM_iff_energy  [ACCURATE]
+LEAN: theorem posM_iff_energy {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ < 0) : PosM A c ↔ PFM A c ∧ c ⬝ᵥ x₀ ≤ -1 / 2
+SRC:  With a photon of negative energy `R`, positivity of the whole form `A + 2ccᵀ` is photon-free positivity together with `R ≤ -1/2`.
+NEW:  With a photon of negative energy `R`, positivity of the whole form `A + 2ccᵀ` is photon-free positivity together with `R ≤ -1/2`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — whole-form positivity of a span with negative photon energy is photon-free positivity plus the energy margin R ≤ -1/2.
+
+#60 RH.ZQSwitch.OneWindow.posSpan_iff_energy  [STALE]
+LEAN: theorem posSpan_iff_energy {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) : RH.ConnectWeil.PosSpan x φ ↔ RH.ConnectWeil.PFMat x φ ∧ RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≤ -1 / 2
+SRC:  Positivity of `weilForm x` on the span of windows `φ` with a photon of negative energy `R` is `PFMat x φ` together with `R ≤ -1/2`. This extends the sealed `posSpan_iff_pfMat_of_R_eq_all` (`R = -1/2`) to every negative energy: the pole term `2M₀²` pays for the photon exactly when `R ≤ -1/2`.
+NEW:  Positivity of `weilForm x` on the span of windows `φ` with a photon of negative energy `R` is `PFMat x φ` together with `R ≤ -1/2`, for every negative energy: the pole term `2M₀²` pays for the photon exactly when `R ≤ -1/2`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — positivity of weilForm on a span with negative photon energy as photon-free positivity plus the energy margin.
+
+#61 RH.ZQSwitch.OneWindow.pfMat_iff_energy  [STALE]
+LEAN: theorem pfMat_iff_energy [DecidableEq ι] {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) : RH.ConnectWeil.PFMat x φ ↔ (NonposPhoton (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) → NNP (RH.ConnectWeil.gram x φ)) ∧ (¬ NonposPhoton (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ) → PSD (RH.ConnectWeil.gram x φ))
+SRC:  The photon-energy classification for `PFMat` on the Weil Gram matrix.
+NEW:  The photon-energy classification for `PFMat` on the Weil Gram matrix: for windows `φ`, `PFMat x φ` holds exactly when `A₀ = gram x φ` has at most one negative square if the pole vector is nonzero with a photon of energy `≤ 0`, and `A₀ ⪰ 0` otherwise. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: the classification for the Weil Gram matrix of a span.
+
+#62 RH.ZQSwitch.OneWindow.widenCore_iff_energy  [ACCURATE]
+LEAN: theorem widenCore_iff_energy (n : ℕ) : RH.ConnectWeil.WidenCore n ↔ ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, RH.Thesis.IsWindow ((n : ℝ) + 1) (φ i)) → (NonposPhoton (RH.ConnectWeil.gram (n : ℝ) φ) (RH.ConnectWeil.poleVec φ) → NNP (RH.ConnectWeil.gram (n : ℝ) φ)) ∧ (¬ NonposPhoton (RH.ConnectWeil.gram (n : ℝ) φ) (RH.ConnectWeil.poleVec φ) → PSD (RH.ConnectWeil.gram (n : ℝ) φ))
+SRC:  **`widen_core` by photon energy.** `widen_core` at `n` holds exactly when, for every finite family of level-`(n+1)` windows, the Gram matrix `A₀` of `weilForm n` has at most one negative square if the pole vector is nonzero with a photon of energy `≤ 0`, and `A₀ ⪰ 0` otherwise.
+NEW:  **`widen_core` by photon energy.** `widen_core` at `n` holds exactly when, for every finite family of level-`(n+1)` windows, the Gram matrix `A₀` of `weilForm n` has at most one negative square if the pole vector is nonzero with a photon of energy `≤ 0`, and `A₀ ⪰ 0` otherwise. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core as PFMat of every finite family of level-(n+1) windows, by widenCore_iff_allSpans_all) — the photon-energy classification of photon-free positivity: widen_core at n as the classification on every finite family of level-(n+1) windows.
+
+#63 RH.ZQSwitch.OneWindow.posM_iff_pfm_energy  [STALE]
+LEAN: theorem posM_iff_pfm_energy [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) : PosM A c ↔ PFM A c ∧ ∀ x₀, A *ᵥ x₀ = c → c ⬝ᵥ x₀ ≤ 0 → c = 0 ∨ c ⬝ᵥ x₀ ≤ -1 / 2
+SRC:  **Whole-form positivity by photon energy.** For symmetric `A`, `A + 2ccᵀ ⪰ 0` exactly when `A` is photon-free positive on `c^⊥` and every photon of energy `≤ 0` of a nonzero `c` has energy `≤ -1/2`. A null photon (energy 0) with `c ≠ 0` is excluded: it makes the whole form unbounded below.
+NEW:  **Whole-form positivity by photon energy.** For symmetric `A`, `A + 2ccᵀ ⪰ 0` exactly when `A` is photon-free positive on `c^⊥` and every photon of energy `≤ 0` of a nonzero `c` has energy `≤ -1/2`. A null photon (energy 0) with `c ≠ 0` is excluded. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — whole-form positivity of a span as photon-free positivity plus the energy margin.
+
+#64 RH.ZQSwitch.OneWindow.isWindow_combo  [ACCURATE]
+LEAN: theorem isWindow_combo {κ : Type*} [Fintype κ] {x : ℝ} {φ : κ → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (v : κ → ℝ) : RH.Thesis.IsWindow x (RH.ConnectWeil.combo φ v)
+SRC:  A finite linear combination of level-`x` windows is a level-`x` window.
+NEW:  A finite linear combination of level-`x` windows is a level-`x` window. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) and stability_iff_rh with RH.Hub.hub — combinations of a span's windows are windows, so window statements apply to spans.
+
+#65 RH.ZQSwitch.OneWindow.stability_iff_posSpan  [ACCURATE]
+LEAN: theorem stability_iff_posSpan : RH.Thesis.StabilityHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PosSpan x φ
+SRC:  `StabilityHypothesis` (`weilForm x` is `≥ 0` on every level-`x` window) is positivity on every finite span of level-`x` windows.
+NEW:  `StabilityHypothesis` (`weilForm x` is `≥ 0` on every level-`x` window) is positivity on every finite span of level-`x` windows. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — StabilityHypothesis as positivity on every finite span of windows.
+
+#66 RH.ZQSwitch.OneWindow.stability_iff_energy  [STALE]
+LEAN: theorem stability_iff_energy : RH.Thesis.StabilityHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PFMat x φ ∧ EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ)
+SRC:  `StabilityHypothesis` is: on every finite span of level-`x` windows, `x > 1`, photon-free positivity holds and the photon energy has the margin `≤ -1/2` whenever it is `≤ 0`.
+NEW:  `StabilityHypothesis` is: on every finite span of level-`x` windows, `x > 1`, photon-free positivity holds and, for a nonzero pole vector, the photon energy has the margin `≤ -1/2` whenever it is `≤ 0`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — StabilityHypothesis as photon-free positivity plus the energy margin on every finite span.
+
+#67 RH.ZQSwitch.OneWindow.rh_iff_energy  [STALE]
+LEAN: theorem rh_iff_energy : RH.Thesis.RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PFMat x φ ∧ EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ)
+SRC:  **RH by photon energy.** Through the sealed `stability_iff_rh`: `RH.Thesis.RiemannHypothesis` holds exactly when every finite span of level-`x` windows (`x > 1`) is photon-free positive with a photon energy that is positive or `≤ -1/2`, never in `(-1/2, 0]`.
+NEW:  **RH by photon energy.** `RH.Thesis.RiemannHypothesis` holds exactly when every finite span of level-`x` windows (`x > 1`) is photon-free positive (`PFMat x φ`) and has the energy margin (`EnergyMargin`): for a nonzero pole vector, every photon energy is positive or `≤ -1/2`, never in `(-1/2, 0]`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the thesis RH as photon-free positivity plus the energy margin on every finite span.
+
+#68 RH.ZQSwitch.OneWindow.mathlibRH_iff_energy  [STALE]
+LEAN: theorem mathlibRH_iff_energy : RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ i, RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PFMat x φ ∧ EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ)
+SRC:  Mathlib's `RiemannHypothesis`, through the sealed `RH.Hub.hub`: the same photon-energy statement.
+NEW:  Mathlib's `RiemannHypothesis` by photon energy: it holds exactly when every finite span of level-`x` windows (`x > 1`) is photon-free positive (`PFMat x φ`) and has the energy margin (`EnergyMargin`): for a nonzero pole vector, every photon energy is positive or `≤ -1/2`, never in `(-1/2, 0]`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — Mathlib's RH as photon-free positivity plus the energy margin on every finite span.
+
+#69 RH.ZQSwitch.OneWindow.quad_rankOne  [ACCURATE]
+LEAN: theorem quad_rankOne {κ : Type*} [Fintype κ] (G : Matrix κ κ ℝ) (c f : κ → ℝ) : f ⬝ᵥ ((G + (2 : ℝ) • vecMulVec c c) *ᵥ f) = f ⬝ᵥ (G *ᵥ f) + 2 * (c ⬝ᵥ f) ^ 2
+SRC:  The whole Weil form as one matrix: `fᵀ(G + 2ccᵀ)f = fᵀGf + 2(c·f)²`.
+NEW:  The whole Weil form as one matrix: `fᵀ(G + 2ccᵀ)f = fᵀGf + 2(c·f)²`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the whole Weil form of a span as the single matrix A₀ + 2ccᵀ, for the margin chain.
+
+#70 RH.ZQSwitch.OneWindow.posM_iff_psd  [ACCURATE]
+LEAN: theorem posM_iff_psd {κ : Type*} [Fintype κ] (G : Matrix κ κ ℝ) (c : κ → ℝ) : PosM G c ↔ PFM (G + (2 : ℝ) • vecMulVec c c) 0
+SRC:  Whole-form positivity is positive semidefiniteness of `W = G + 2ccᵀ`.
+NEW:  Whole-form positivity is positive semidefiniteness of `W = G + 2ccᵀ`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the margin chain: whole-form positivity as positive semidefiniteness of A₀ + 2ccᵀ.
+
+#71 RH.ZQSwitch.OneWindow.posM_step_iff  [ACCURATE]
+LEAN: theorem posM_step_iff (G : Matrix (Option ι) (Option ι) ℝ) (c : Option ι → ℝ) (hG : ∀ i, G none (some i) = G (some i) none) (hA : (G.submatrix some some).IsSymm) (w : ι → ℝ) (hw : ((G + (2 : ℝ) • vecMulVec c c).submatrix some some) *ᵥ w = fun i => (G + (2 : ℝ) • vecMulVec c c) (some i) none) : PosM G c ↔ PosM (G.submatrix some some) (fun i => c (some i)) ∧ 0 ≤ (G + (2 : ℝ) • vecMulVec c c) none none - w ⬝ᵥ (((G + (2 : ℝ) • vecMulVec c c).submatrix some some) *ᵥ w)
+SRC:  **The margin chain, one window.** With `w` the Galerkin representer of the new window for `W = G + 2ccᵀ`, whole-form positivity after adding the window is whole-form positivity of the old span together with `s_W ≥ 0`, the Schur complement of the new window in `W`. No photon is needed.
+NEW:  **The margin chain, one window.** With `w` the Galerkin representer of the new window for `W = G + 2ccᵀ`, whole-form positivity after adding the window is whole-form positivity of the old span together with `s_W ≥ 0`, the Schur complement of the new window in `W`. No photon is needed. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the margin chain: one Schur complement of A₀ + 2ccᵀ per added window, with no photon.
+
+#72 RH.ZQSwitch.OneWindow.posSpan_step_iff  [ACCURATE]
+LEAN: theorem posSpan_step_iff {y : ℝ} {ψ : Option ι → ℝ → ℝ} (hψ : ∀ o, RH.Thesis.IsWindow y (ψ o)) (x : ℝ) (w : ι → ℝ) (hw : ((RH.ConnectWeil.gram x ψ + (2 : ℝ) • vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)).submatrix some some) *ᵥ w = fun i => (RH.ConnectWeil.gram x ψ + (2 : ℝ) • vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)) (some i) none) : RH.ConnectWeil.PosSpan x ψ ↔ RH.ConnectWeil.PosSpan x (fun i => ψ (some i)) ∧ 0 ≤ (RH.ConnectWeil.gram x ψ + (2 : ℝ) • vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)) none none - w ⬝ᵥ (((RH.ConnectWeil.gram x ψ + (2 : ℝ) • vecMulVec (RH.ConnectWeil.poleVec ψ) (RH.ConnectWeil.poleVec ψ)).submatrix some some) *ᵥ w)
+SRC:  The margin chain for `weilForm x`: positivity on the enlarged span is positivity on the old span together with the Schur complement of the new window in the whole Gram matrix `A₀ + 2ccᵀ` being `≥ 0`.
+NEW:  The margin chain for `weilForm x`: positivity on the enlarged span is positivity on the old span together with the Schur complement of the new window in the whole Gram matrix `A₀ + 2ccᵀ` being `≥ 0`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the margin chain for weilForm: one Schur complement of the whole Gram matrix per added window.
+
+#73 RH.ZQSwitch.OneWindow.photon_whole_value  [ACCURATE]
+LEAN: theorem photon_whole_value {A : Matrix ι ι ℝ} (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) : x₀ ⬝ᵥ (A *ᵥ x₀) + 2 * (c ⬝ᵥ x₀) ^ 2 = (c ⬝ᵥ x₀) * (1 + 2 * (c ⬝ᵥ x₀))
+SRC:  On the photon `x₀` (`A x₀ = c`, energy `R = c·x₀`) the whole form `x₀ᵀAx₀ + 2(c·x₀)²` equals `R(1 + 2R)`.
+NEW:  On the photon `x₀` (`A x₀ = c`, energy `R = c·x₀`) the whole form `x₀ᵀAx₀ + 2(c·x₀)²` equals `R(1 + 2R)`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the value R(1 + 2R) of the whole form at the photon, which decides the energy margin.
+
+#74 RH.ZQSwitch.OneWindow.posM_iff_pfm_photon  [ACCURATE]
+LEAN: theorem posM_iff_pfm_photon [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) : PosM A c ↔ PFM A c ∧ 0 ≤ x₀ ⬝ᵥ (A *ᵥ x₀) + 2 * (c ⬝ᵥ x₀) ^ 2
+SRC:  **Positivity is photon-free positivity plus one vector.** With a photon of nonzero energy, the whole form `A + 2ccᵀ` is `⪰ 0` exactly when `A` is photon-free positive and the whole form is `≥ 0` at the photon itself.
+NEW:  **Positivity is photon-free positivity plus one vector.** With a photon of nonzero energy, the whole form `A + 2ccᵀ` is `⪰ 0` exactly when `A` is photon-free positive and the whole form is `≥ 0` at the photon itself. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — whole-form positivity of a span as photon-free positivity plus one vector, the photon.
+
+#75 RH.ZQSwitch.OneWindow.posSpan_iff_photon_window  [ACCURATE]
+LEAN: theorem posSpan_iff_photon_window {y : ℝ} {φ : ι → ℝ → ℝ} [DecidableEq ι] (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≠ 0) : RH.ConnectWeil.PosSpan x φ ↔ RH.ConnectWeil.PFMat x φ ∧ 0 ≤ RH.Thesis.weilForm x (RH.ConnectWeil.combo φ x₀)
+SRC:  For windows `φ` with a photon of nonzero energy, `weilForm x ≥ 0` on the whole span exactly when `PFMat x φ` holds and `weilForm x` is `≥ 0` at the single photon window `Σ x₀ᵢ φᵢ`.
+NEW:  For windows `φ` with a photon of nonzero energy, `weilForm x ≥ 0` on the whole span exactly when `PFMat x φ` holds and `weilForm x` is `≥ 0` at the single photon window `Σ x₀ᵢ φᵢ`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — positivity of weilForm on a span as photon-free positivity plus its value at the photon window.
+
+#76 RH.ZQSwitch.OneWindow.weilForm_photon_window  [ACCURATE]
+LEAN: theorem weilForm_photon_window {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) : RH.Thesis.weilForm x (RH.ConnectWeil.combo φ x₀) = (RH.ConnectWeil.poleVec φ ⬝ᵥ x₀) * (1 + 2 * (RH.ConnectWeil.poleVec φ ⬝ᵥ x₀))
+SRC:  The Weil form at the photon window is `R(1 + 2R)`, `R` the photon energy.
+NEW:  The Weil form at the photon window is `R(1 + 2R)`, `R` the photon energy. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the value R(1 + 2R) of weilForm at the photon window.
+
+#77 RH.ZQSwitch.OneWindow.base_level_two_iff  [STALE]
+LEAN: theorem base_level_two_iff [DecidableEq ι] {x : ℝ} (hx1 : 1 < x) (hx2 : x ≤ 2) {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≠ 0) : RH.ConnectWeil.PosSpan x φ ↔ 0 ≤ RH.Thesis.weilForm x (RH.ConnectWeil.combo φ x₀)
+SRC:  **The base case of the margin chain, reduced to one window.** At levels `1 < x ≤ 2`, with the sealed photon-free base (`photonFree_le_two`), `weilForm x ≥ 0` on a span of level-`x` windows with a photon of nonzero energy is `weilForm x ≥ 0` at the photon window alone.
+NEW:  **The base case of the margin chain, reduced to one window.** At levels `1 < x ≤ 2`, `weilForm x ≥ 0` on a span of level-`x` windows with a photon of nonzero energy is `weilForm x ≥ 0` at the photon window alone. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the base case of the margin chain at levels 1 < x ≤ 2, where the photon-free base photonFree_le_two supplies the photon-free part.
+
+#78 RH.ZQSwitch.OneWindow.base_level_two_iff_energy  [ACCURATE]
+LEAN: theorem base_level_two_iff_energy [DecidableEq ι] {x : ℝ} (hx1 : 1 < x) (hx2 : x ≤ 2) {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≠ 0) : RH.ConnectWeil.PosSpan x φ ↔ (RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0 → RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≤ -1 / 2)
+SRC:  At levels `1 < x ≤ 2`, whole-form positivity on a span with photon energy `R ≠ 0` is exactly `R < 0 → R ≤ -1/2`: the base case of the margin chain is the energy margin of the level-2 spans, nothing else.
+NEW:  At levels `1 < x ≤ 2`, whole-form positivity on a span with photon energy `R ≠ 0` is exactly `R < 0 → R ≤ -1/2`: the base case of the margin chain is the energy margin of the level-2 spans, nothing else. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the base case of the margin chain at levels 1 < x ≤ 2 as the energy margin of each span.
+
+#79 RH.ZQSwitch.OneWindow.rankOne_agrees_on_photonFree  [ACCURATE]
+LEAN: theorem rankOne_agrees_on_photonFree (A : Matrix ι ι ℝ) (c : ι → ℝ) (t : ℝ) (u v : ι → ℝ) (_hu : c ⬝ᵥ u = 0) (hv : c ⬝ᵥ v = 0) : u ⬝ᵥ ((A + t • vecMulVec c c) *ᵥ v) = u ⬝ᵥ (A *ᵥ v)
+SRC:  Adding `t ccᵀ` (in Weil terms, `t M₀(g) M₀(h)`) does not change the form on photon-free vectors.
+NEW:  Adding `t ccᵀ` (in Weil terms, `t M₀(g) M₀(h)`) does not change the form on photon-free vectors. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — a rank-one change of the pole term is invisible to photon-free data.
+
+#80 RH.ZQSwitch.OneWindow.pfm_add_rankOne  [ACCURATE]
+LEAN: theorem pfm_add_rankOne (A : Matrix ι ι ℝ) (c : ι → ℝ) (t : ℝ) : PFM (A + t • vecMulVec c c) c ↔ PFM A c
+SRC:  Adding `t ccᵀ` does not change photon-free positivity.
+NEW:  Adding `t ccᵀ` does not change photon-free positivity. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — a rank-one change of the pole term leaves photon-free positivity unchanged.
+
+#81 RH.ZQSwitch.OneWindow.not_posM_add_rankOne  [STALE]
+LEAN: theorem not_posM_add_rankOne (A : Matrix ι ι ℝ) (c : ι → ℝ) (hc : c ≠ 0) : ∃ t : ℝ, ¬ PosM (A + t • vecMulVec c c) c
+SRC:  For `c ≠ 0`, some `t` makes the whole form of `A + t ccᵀ` negative at `c`.
+NEW:  For `c ≠ 0`, some `t` makes the whole form of `A + t ccᵀ` fail to be `⪰ 0` (`¬ PosM`). Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — a rank-one change of the pole term can destroy whole-form positivity.
+
+#82 RH.ZQSwitch.OneWindow.photonFree_data_blind  [STALE]
+LEAN: theorem photonFree_data_blind (A : Matrix ι ι ℝ) (c : ι → ℝ) (hc : c ≠ 0) : ∃ A' : Matrix ι ι ℝ, (∀ u v, c ⬝ᵥ u = 0 → c ⬝ᵥ v = 0 → u ⬝ᵥ (A' *ᵥ v) = u ⬝ᵥ (A *ᵥ v)) ∧ (PFM A' c ↔ PFM A c) ∧ ¬ PosM A' c
+SRC:  **Photon-free data cannot decide the margin.** For any `A` and `c ≠ 0` there is `A'` equal to `A` on every pair of photon-free vectors, photon-free positive exactly when `A` is, with the whole form of `A'` not `⪰ 0`. A statement that constrains the Weil form only on windows with `M₀ = 0` (such as the Connes–Consani statements `sonin_trace_identity` and `eps_form_bound`, or `photonFree_le_two`) cannot by itself give the energy margin: the margin needs information on a window with `M₀ ≠ 0`, the photon window.
+NEW:  **Photon-free data cannot decide the margin.** For any `A` and `c ≠ 0` there is `A'` equal to `A` on every pair of photon-free vectors, photon-free positive exactly when `A` is, with the whole form of `A'` not `⪰ 0`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — whole-form positivity, and with it the energy margin, is not decided by photon-free data.
+
+#83 RH.ZQSwitch.OneWindow.nondegOn_iff_energy  [STALE]
+LEAN: theorem nondegOn_iff_energy {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hc : c ≠ 0) : RH.Flips.NondegOn A c ↔ (∀ z, A *ᵥ z = 0 → z = 0) ∧ c ⬝ᵥ x₀ ≠ 0
+SRC:  **A flip is a zero of the photon energy.** For symmetric `A` with a photon `x₀` of a nonzero pole vector `c`, the form is nondegenerate on `c^⊥` exactly when `A` is nonsingular and the photon energy `c·x₀` is nonzero. The degeneracies of the dilation-path argument (`RH.Flips`) are the points where `A` becomes singular or the photon energy vanishes.
+NEW:  **A flip is a zero of the photon energy or a singular `A`.** For symmetric `A` with a photon `x₀` of a nonzero pole vector `c`, the form is nondegenerate on `c^⊥` exactly when `A` is nonsingular and the photon energy `c·x₀` is nonzero. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core), along the dilation path of RH.Flips from the level-2 base photonFree_le_two — the degeneracies (flips) of the dilation-path argument are the points where the path Gram matrix becomes singular or the photon energy vanishes.
+
+#84 RH.ZQSwitch.OneWindow.nondegAlong_of_energyAlong  [STALE]
+LEAN: theorem nondegAlong_of_energyAlong {ψ : ι → ℝ → ℝ} (hψ : ∀ i, RH.Thesis.IsWindow 2 (ψ i)) {b : ℝ} (h : EnergyAlong ψ b) : RH.Flips.NondegAlong ψ b
+SRC:  Nonvanishing photon energy and a nonsingular path Gram matrix along the dilation path give the sealed `NondegAlong`.
+NEW:  For level-2 windows `ψ`, nonvanishing photon energy and a nonsingular path Gram matrix along the dilation path, with a nonzero path pole vector at every support `t ∈ [2, b]` (`EnergyAlong ψ b`), give `RH.Flips.NondegAlong ψ b`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core), along the dilation path of RH.Flips from the level-2 base photonFree_le_two — the photon-energy condition supplies the nondegeneracy hypothesis of the dilation path.
+
+#85 RH.ZQSwitch.OneWindow.pfMat_of_energy_dilation  [STALE]
+LEAN: theorem pfMat_of_energy_dilation {n : ℕ} (hn : 1 ≤ n) {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow ((n : ℝ) + 1) (φ i)) (hcont : RH.Flips.DilationContinuous (RH.Flips.undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1)) (hE : EnergyAlong (RH.Flips.undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1)) : RH.ConnectWeil.PFMat (n : ℝ) φ
+SRC:  **`widen_core` along the flip path, by photon energy.** For a family of level-`(n+1)` windows whose undilated path from level 2 is continuous, photon-free positivity of `weilForm n` on the family follows when, at every support `t ∈ [2, n+1]`, the path Gram matrix is nonsingular and the path photon has nonzero energy. From the sealed `pfMat_of_nondeg_dilation`: positivity starts at level 2 and can only be lost at a zero of the photon energy.
+NEW:  **`widen_core` along the flip path, by photon energy.** For `n ≥ 1` and a family of level-`(n+1)` windows whose undilated path from level 2 is continuous, photon-free positivity of `weilForm n` on the family (`PFMat n φ`) follows when, at every support `t ∈ [2, n+1]`, the path pole vector is nonzero, the path Gram matrix is nonsingular and the path photon has nonzero energy. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core), along the dilation path of RH.Flips from the level-2 base photonFree_le_two — photon-free positivity of the widen_core spans at the end of the path, with nondegeneracy read as nonvanishing photon energy.
+
+#86 RH.ZQSwitch.OneWindow.rung_two_of_energy  [STALE]
+LEAN: theorem rung_two_of_energy {ι : Type*} [Fintype ι] {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow 3 (φ i)) (hcont : RH.Flips.DilationContinuous (RH.Flips.undilate 3 φ) 3) (hE : EnergyAlong (RH.Flips.undilate 3 φ) 3) : RH.ConnectWeil.PFMat 2 φ
+SRC:  **The `n = 2` rung.** For level-3 windows with a continuous undilated path, photon-free positivity of `weilForm 2` follows when the path photon energy and the path Gram determinant do not vanish for `t ∈ [2, 3]`, the stretch over which the prime 2 enters.
+NEW:  **The `n = 2` rung.** For level-3 windows with a continuous undilated path, photon-free positivity of `weilForm 2` on the family (`PFMat 2 φ`) follows when the path pole vector, the path photon energy and the path Gram determinant do not vanish for `t ∈ [2, 3]`, the stretch over which the prime 2 enters. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core), along the dilation path of RH.Flips from the level-2 base photonFree_le_two — the n = 2 rung of widen_core, on the stretch t ∈ [2, 3].
+
+#87 RH.ZQSwitch.OneWindow.exists_pole_one  [ACCURATE]
+LEAN: theorem exists_pole_one (c : ι → ℝ) (hc : c ≠ 0) : ∃ u₁ : ι → ℝ, c ⬝ᵥ u₁ = 1
+SRC:  A nonzero pole vector has a vector with `c·u = 1`.
+NEW:  A nonzero pole vector has a vector with `c·u = 1`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — a point of the pole hyperplane {c·u = 1}, for the lower-bound criterion of widen_core.
+
+#88 RH.ZQSwitch.OneWindow.pfm_of_bddBelow  [STALE]
+LEAN: theorem pfm_of_bddBelow {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) (hc : c ≠ 0) (h : ∃ m : ℝ, ∀ u, c ⬝ᵥ u = 1 → m ≤ u ⬝ᵥ (A *ᵥ u)) : PFM A c
+SRC:  **Photon-free positivity from boundedness on the pole hyperplane.** If the form is bounded below on `{c·u = 1}` (`M₀ = 1`), it is photon-free positive: a negative photon-free direction drives the form to `-∞` along the hyperplane.
+NEW:  **Photon-free positivity from boundedness on the pole hyperplane.** For symmetric `A` and `c ≠ 0`: if the form is bounded below on `{c·u = 1}` (`M₀ = 1`), it is photon-free positive: a negative photon-free direction drives the form to `-∞` along the hyperplane. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — the matrix step of the lower-bound criterion for widen_core.
+
+#89 RH.ZQSwitch.OneWindow.posM_iff_ge_neg_two  [STALE]
+LEAN: theorem posM_iff_ge_neg_two {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c : ι → ℝ) (hc : c ≠ 0) : PosM A c ↔ ∀ u, c ⬝ᵥ u = 1 → -2 ≤ u ⬝ᵥ (A *ᵥ u)
+SRC:  **Whole-form positivity is a bound on the pole hyperplane.** For `c ≠ 0`, `A + 2ccᵀ ⪰ 0` exactly when `A ≥ -2` on `{c·u = 1}`. For the Weil form: `weilForm ≥ 0` on a span exactly when the photon-free form `weilForm - 2M₀²` is `≥ -2` on the windows of the span with `M₀ = 1`.
+NEW:  **Whole-form positivity is a bound on the pole hyperplane.** For symmetric `A` and `c ≠ 0`, `A + 2ccᵀ ⪰ 0` exactly when `A ≥ -2` on `{c·u = 1}`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — read for the Weil Gram matrix, positivity of weilForm on a span is the bound -2 for the photon-free form weilForm - 2M₀² on the windows of the span with M₀ = 1.
+
+#90 RH.ZQSwitch.OneWindow.inv_energy_le  [ACCURATE]
+LEAN: theorem inv_energy_le {A : Matrix ι ι ℝ} (hA : A.IsSymm) (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) (hPF : PFM A c) (u : ι → ℝ) (hu : c ⬝ᵥ u = 1) : 1 / (c ⬝ᵥ x₀) ≤ u ⬝ᵥ (A *ᵥ u)
+SRC:  **The photon energy is a minimum.** With photon-free positivity and a photon of nonzero energy `R`, the form is `≥ 1/R` on `{c·u = 1}`.
+NEW:  **The photon energy is a minimum.** With photon-free positivity and a photon of nonzero energy `R`, the form is `≥ 1/R` on `{c·u = 1}`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — 1/R bounds the photon-free form below on the pole hyperplane {c·u = 1}, so for R < 0 the energy margin R ≤ -1/2 is that bound being ≥ -2.
+
+#91 RH.ZQSwitch.OneWindow.inv_energy_attained  [STALE]
+LEAN: theorem inv_energy_attained {A : Matrix ι ι ℝ} (c x₀ : ι → ℝ) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) : c ⬝ᵥ ((1 / (c ⬝ᵥ x₀)) • x₀) = 1 ∧ ((1 / (c ⬝ᵥ x₀)) • x₀) ⬝ᵥ (A *ᵥ ((1 / (c ⬝ᵥ x₀)) • x₀)) = 1 / (c ⬝ᵥ x₀)
+SRC:  The minimum `1/R` on `{c·u = 1}` is attained at `x₀ / R`. So `1/R` is the minimum of the photon-free form over the pole hyperplane, and the margin `R ≤ -1/2` is that minimum being `≥ -2`.
+NEW:  For a photon `x₀` (`A x₀ = c`) of nonzero energy `R`, the value `1/R` on `{c·u = 1}` is attained at `x₀ / R`: `c·(x₀/R) = 1` and `(x₀/R)ᵀA(x₀/R) = 1/R`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — with photon-free positivity, 1/R is the minimum of the photon-free form over the pole hyperplane, and for R < 0 the energy margin R ≤ -1/2 is that minimum being ≥ -2.
+
+#92 RH.ZQSwitch.OneWindow.energy_change  [ACCURATE]
+LEAN: theorem energy_change {A₀ A₁ : Matrix ι ι ℝ} (hA₁ : A₁.IsSymm) (c x₀ x₁ : ι → ℝ) (h₀ : A₀ *ᵥ x₀ = c) (h₁ : A₁ *ᵥ x₁ = c) : c ⬝ᵥ x₁ - c ⬝ᵥ x₀ = -(x₁ ⬝ᵥ ((A₁ - A₀) *ᵥ x₀))
+SRC:  **Exact change of the photon energy.** For two forms `A₀`, `A₁` (`A₁` symmetric) with photons `x₀`, `x₁` of the same pole vector, `R₁ - R₀ = -x₁ᵀ(A₁ - A₀)x₀`.
+NEW:  **Exact change of the photon energy.** For two forms `A₀`, `A₁` (`A₁` symmetric) with photons `x₀`, `x₁` of the same pole vector, `R₁ - R₀ = -x₁ᵀ(A₁ - A₀)x₀`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the exact change of the photon energy of a span between two Gram matrices, for the energy margin in the base case of the margin chain.
+
+#93 RH.ZQSwitch.OneWindow.gram_two_sub  [ACCURATE]
+LEAN: omit [Fintype ι] in theorem gram_two_sub (φ : ι → ℝ → ℝ) : RH.ConnectWeil.gram 2 φ - RH.ConnectWeil.gram (3 / 2) φ = (-2 * (Real.log 2 / Real.sqrt 2)) • prime2Mat φ
+SRC:  Passing from `weilForm (3/2)` (no prime) to `weilForm 2` adds exactly the prime-2 term: `gram 2 φ - gram (3/2) φ = -2 (log 2/√2) · prime2Mat φ`.
+NEW:  Passing from `weilForm (3/2)` (no prime) to `weilForm 2` adds exactly the prime-2 term: `gram 2 φ - gram (3/2) φ = -2 (log 2/√2) · prime2Mat φ`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the prime-2 term of the Weil Gram matrix at level 2, for the photon energy in the base case of the margin chain.
+
+#94 RH.ZQSwitch.OneWindow.energy_prime_two  [ACCURATE]
+LEAN: theorem energy_prime_two {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x₀ x₁ : ι → ℝ) (h₀ : RH.ConnectWeil.gram (3 / 2) φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (h₁ : RH.ConnectWeil.gram 2 φ *ᵥ x₁ = RH.ConnectWeil.poleVec φ) : RH.ConnectWeil.poleVec φ ⬝ᵥ x₁ - RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ = 2 * (Real.log 2 / Real.sqrt 2) * (x₁ ⬝ᵥ (prime2Mat φ *ᵥ x₀))
+SRC:  **How far the prime 2 moves the photon energy.** On the same windows, switching on the prime 2 changes the photon energy by `2 (log 2/√2) · x₁ᵀ (prime2Mat φ) x₀`, the cross-autocorrelation at `log 2` of the photons before and after. This is the exact local change at the prime 2.
+NEW:  **How far the prime 2 moves the photon energy.** On the same windows, switching on the prime 2 changes the photon energy by `2 (log 2/√2) · x₁ᵀ (prime2Mat φ) x₀`, the cross-autocorrelation at `log 2` of the photons before and after. This is the exact local change at the prime 2. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the change of the photon energy of a span when the prime 2 is switched on, for the energy margin of level-2 spans in the base case of the margin chain.
+
+#95 RH.ZQSwitch.OneWindow.crossAutocorr_eq_zero_of_sep  [STALE]
+LEAN: theorem crossAutocorr_eq_zero_of_sep {g h : ℝ → ℝ} {a b t : ℝ} (hg : ∀ w, a < |w| → g w = 0) (hh : ∀ w, b < |w| → h w = 0) (hab : a + b < t) : RH.ConnectWeil.crossAutocorr g h t = 0
+SRC:  If `g` vanishes outside `|w| ≤ a`, `h` outside `|w| ≤ b`, and `a + b < t`, then `crossAutocorr g h t = 0`. For level-3 windows the prime-2 term only sees the collars `|w| ≥ log 2 - log 3 / 2`.
+NEW:  If `g` vanishes outside `|w| ≤ a`, `h` outside `|w| ≤ b`, and `a + b < t`, then `crossAutocorr g h t = 0`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — for level-3 windows, the windows of the n = 2 rung, the prime-2 term only sees the collars |w| ≥ log 2 - log 3 / 2.
+
+#96 RH.ZQSwitch.OneWindow.exists_window_pole_pos  [ACCURATE]
+LEAN: theorem exists_window_pole_pos {x : ℝ} (hx : 1 < x) : ∃ g : ℝ → ℝ, RH.Thesis.IsWindow x g ∧ 0 < RH.Thesis.poleMoment g
+SRC:  For `x > 1` there is a level-`x` window with positive pole moment (a smooth bump).
+NEW:  For `x > 1` there is a level-`x` window with positive pole moment (a smooth bump). Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — a window with nonzero pole moment, which gives a span with nonzero pole vector in the lower-bound criterion for widen_core.
+
+#97 RH.ZQSwitch.OneWindow.pfMat_of_bddBelow_span  [ACCURATE]
+LEAN: theorem pfMat_of_bddBelow_span {κ : Type*} [Fintype κ] {y : ℝ} {φ : κ → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow y (φ i)) (x : ℝ) (hc : RH.ConnectWeil.poleVec φ ≠ 0) (m : ℝ) (hm : ∀ v, RH.Thesis.poleMoment (RH.ConnectWeil.combo φ v) = 1 → m ≤ RH.Thesis.weilForm x (RH.ConnectWeil.combo φ v)) : RH.ConnectWeil.PFMat x φ
+SRC:  On a span of windows with nonzero pole vector, a lower bound for `weilForm x` on the combinations with `M₀ = 1` gives `PFMat x`.
+NEW:  On a span of windows with nonzero pole vector, a lower bound for `weilForm x` on the combinations with `M₀ = 1` gives `PFMat x`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — the span step of the lower-bound criterion for widen_core.
+
+#98 RH.ZQSwitch.OneWindow.photonFree_of_bddBelow  [ACCURATE]
+LEAN: theorem photonFree_of_bddBelow {x y : ℝ} (hy : 1 < y) (hbdd : ∃ m : ℝ, ∀ g, RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm x g) : ∀ g, RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g
+SRC:  If `weilForm x` is bounded below by some constant on the level-`y` windows with pole moment 1, it is `≥ 0` on every photon-free level-`y` window: a photon-free window with negative value would drive the form to `-∞` along the pole hyperplane.
+NEW:  If `weilForm x` is bounded below by some constant on the level-`y` windows with pole moment 1, it is `≥ 0` on every photon-free level-`y` window: a photon-free window with negative value would drive the form to `-∞` along the pole hyperplane. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — the window step of the lower-bound criterion for widen_core.
+
+#99 RH.ZQSwitch.OneWindow.widen_core_of_bddBelow  [ACCURATE]
+LEAN: theorem widen_core_of_bddBelow {n : ℕ} (hbdd : ∃ m : ℝ, ∀ g, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (n : ℝ) g) (hn : 1 ≤ n) : ∀ g, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (n : ℝ) g
+SRC:  **The rung from a lower bound.** If `weilForm n` is bounded below, by any constant, on the level-`(n+1)` windows with pole moment 1, then `widen_core` holds at `n` (without using photon-free positivity at level `n`).
+NEW:  **The rung from a lower bound.** If `weilForm n` is bounded below, by any constant, on the level-`(n+1)` windows with pole moment 1, then `widen_core` holds at `n` (without using photon-free positivity at level `n`). Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — a lower bound of weilForm n on the level-(n+1) windows with pole moment 1 supplies widen_core at n.
+
+#100 RH.ZQSwitch.OneWindow.rh_iff_bddBelow  [STALE]
+LEAN: theorem rh_iff_bddBelow : RiemannHypothesis ↔ ∀ n : ℕ, 2 ≤ n → ∃ m : ℝ, ∀ g, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (n : ℝ) g
+SRC:  **RH as a lower bound on the pole hyperplane.** `RiemannHypothesis` holds exactly when, for every `n ≥ 2`, `weilForm n` is bounded below by some constant on the level-`(n+1)` windows with pole moment 1. Through the sealed `riemannHypothesis_of_widen_core` one way, and `stability_iff_rh`, `RH.Hub.hub`, `weilForm_succ_eq` (bound 0) the other.
+NEW:  **RH as a lower bound on the pole hyperplane.** `RiemannHypothesis` holds exactly when, for every `n ≥ 2`, `weilForm n` is bounded below by some constant on the level-`(n+1)` windows with pole moment 1. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) and stability_iff_rh with RH.Hub.hub — the bounds give widen_core at every n ≥ 2, hence RH; conversely RH gives the bound 0 through StabilityHypothesis and weilForm_succ_eq.
+
+#101 RH.ZQSwitch.OneWindow.weilForm_ge_of_magicP  [STALE]
+LEAN: theorem weilForm_ge_of_magicP {x : ℝ} (hx : 1 < x) (C : RH.Hammer.WeilCohnElkies.WeilMagicP x) {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) : (2 - C.c) * RH.Thesis.poleMoment g ^ 2 ≤ RH.Thesis.weilForm x g
+SRC:  **The magic constant is the photon depth.** A magic certificate `WeilMagicP x` (the Euler-completed kernel plus far cosines plus `c` times the photon kernel, pointwise `≥ 0`) gives `weilForm x g ≥ (2 − c) M₀(g)²` for every level-`x` window, photon-free or not: the photon kernel reads the pole (`photon_reads_pole`), the far cosines read nothing.
+NEW:  **The magic constant bounds the pole term.** A magic certificate `WeilMagicP x` (`x > 1`; the Euler-completed kernel plus far cosines plus `c` times the photon kernel, pointwise `≥ 0`) gives `weilForm x g ≥ (2 − c) M₀(g)²` for every level-`x` window, photon-free or not: the photon kernel reads the pole, the far cosines read nothing. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the magic constant c of a certificate at level x bounds the photon depth of every span at that level, and c ≤ 2 gives whole-form positivity there.
+
+#102 RH.ZQSwitch.OneWindow.energy_le_of_magicP  [ACCURATE]
+LEAN: theorem energy_le_of_magicP [DecidableEq ι] {x : ℝ} (hx : 1 < x) (C : RH.Hammer.WeilCohnElkies.WeilMagicP x) {φ : ι → ℝ → ℝ} (hφ : ∀ i, RH.Thesis.IsWindow x (φ i)) (x₀ : ι → ℝ) (hx₀ : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) (hc : 0 < C.c) : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ ≤ -1 / C.c
+SRC:  With a magic certificate of photon constant `c > 0` at level `x`, every span of level-`x` windows with a photon of negative energy has energy `R ≤ −1/c`. The certificate's `c` bounds the photon depth `1/|R|` of every span.
+NEW:  With a magic certificate of photon constant `c > 0` at level `x`, every span of level-`x` windows with a photon of negative energy has energy `R ≤ −1/c`. The certificate's `c` bounds the photon depth `1/|R|` of every span. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — the magic constant bounds the photon depth, and c ≤ 2 gives the energy margin R ≤ -1/2.
+
+#103 RH.ZQSwitch.OneWindow.fullLevel_of_magicP  [STALE]
+LEAN: theorem fullLevel_of_magicP {x : ℝ} (hx : 1 < x) (C : RH.Hammer.WeilCohnElkies.WeilMagicP x) (hc : C.c ≤ 2) {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) : 0 ≤ RH.Thesis.weilForm x g
+SRC:  A magic certificate with photon constant `c ≤ 2` gives whole-form positivity at level `x` (the energy margin `R ≤ −1/2`); any `c` gives photon-free positivity.
+NEW:  A magic certificate with photon constant `c ≤ 2` gives whole-form positivity at level `x` (`x > 1`): `weilForm x g ≥ 0` for every level-`x` window `g`. Proof path: stability_iff_rh with RH.Hub.hub (StabilityHypothesis, positivity of weilForm x on every level-x window, is the thesis RH, which is Mathlib's RH) — c ≤ 2 gives positivity of weilForm x on every level-x window, which on spans with negative photon energy is photon-free positivity with the energy margin R ≤ -1/2.
+
+#104 RH.ZQSwitch.Rung.spectral_cos_ge  [STALE]
+LEAN: theorem spectral_cos_ge {x t : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (ht : Real.log x ≤ t) : ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * Real.cos (τ * t) = 0
+SRC:  A cosine at frequency `t ≥ log x` reads nothing on level-`x` windows: `∫ ĝ² cos(τ t) = 0`, the endpoint `t = log x` included (`autocorr_endpoint_zero`).
+NEW:  A cosine at frequency `t ≥ log x` reads nothing on level-`x` windows (`x > 1`): `∫ ĝ² cos(τ t) = 0` over `τ > 0`, the endpoint `t = log x` included. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — the new prime's cosine at log(n+1) sits at the endpoint of level-(n+1) windows and reads nothing.
+
+#105 RH.ZQSwitch.Rung.spectral_cossum_ge  [ACCURATE]
+LEAN: theorem spectral_cossum_ge {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {N : ℕ} (d s : Fin N → ℝ) (hs : ∀ j, Real.log x ≤ s j) : ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * ∑ j, d j * Real.cos (τ * s j) = 0
+SRC:  A finite sum of cosines at frequencies `≥ log x` reads nothing on level-`x` windows.
+NEW:  A finite sum of cosines at frequencies `≥ log x` reads nothing on level-`x` windows. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — the cosines of a rung certificate read nothing on level-(n+1) windows.
+
+#106 RH.ZQSwitch.Rung.Kx_succ  [ACCURATE]
+LEAN: theorem Kx_succ (n : ℕ) (τ : ℝ) : Kx ((n : ℝ) + 1) τ = Kx (n : ℝ) τ - 2 * (ArithmeticFunction.vonMangoldt (n + 1) / Real.sqrt ((n + 1 : ℕ) : ℝ) * Real.cos (τ * Real.log ((n + 1 : ℕ) : ℝ)))
+SRC:  Passing from level `n` to `n + 1`, the kernel loses exactly the new prime's term: `K_{n+1}(τ) = K_n(τ) − 2Λ(n+1)/√(n+1) · cos(τ log(n+1))`.
+NEW:  Passing from level `n` to `n + 1`, the kernel loses exactly the new prime's term: `K_{n+1}(τ) = K_n(τ) − 2Λ(n+1)/√(n+1) · cos(τ log(n+1))`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — the level-(n+1) kernel is the level-n kernel minus the new prime's cosine, so a rung needs a certificate for the old kernel only.
+
+#107 RH.ZQSwitch.Rung.weilForm_ge_of_rungMagic  [ACCURATE]
+LEAN: theorem weilForm_ge_of_rungMagic {n : ℕ} (hn : 2 ≤ n) (C : RungMagic n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) : (2 - C.c) * poleMoment g ^ 2 ≤ weilForm (n : ℝ) g
+SRC:  A rung certificate at `n ≥ 2` gives `weilForm n g ≥ (2 − c) M₀(g)²` on every level-`(n+1)` window: the new prime's cosine sits at the endpoint and reads nothing, the certificate's cosines read nothing, the photon kernel reads the pole.
+NEW:  A rung certificate at `n ≥ 2` gives `weilForm n g ≥ (2 − c) M₀(g)²` on every level-`(n+1)` window: the new prime's cosine sits at the endpoint and reads nothing, the certificate's cosines read nothing, the photon kernel reads the pole. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — a rung certificate bounds weilForm n below by (2 − c)M₀² on level-(n+1) windows.
+
+#108 RH.ZQSwitch.Rung.widen_core_of_rungMagic  [ACCURATE]
+LEAN: theorem widen_core_of_rungMagic {n : ℕ} (hn : 2 ≤ n) (C : RungMagic n) : ∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g
+SRC:  A rung certificate at `n ≥ 2` gives `widen_core` at `n`.
+NEW:  A rung certificate at `n ≥ 2` gives `widen_core` at `n`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — a rung certificate supplies widen_core at n.
+
+#109 RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic  [STALE]
+LEAN: theorem riemannHypothesis_of_rungMagic (H : ∀ n : ℕ, 2 ≤ n → Nonempty (RungMagic n)) : _root_.RiemannHypothesis
+SRC:  **RH from one pointwise certificate per rung.** If every `n ≥ 2` has a rung certificate, Mathlib's `RiemannHypothesis` holds (through the sealed `riemannHypothesis_of_widen_core`). Each certificate is a pointwise inequality for the old kernel `K_n` with cosines at frequencies `≥ log(n+1)` and the photon kernel at `log(n+1)`.
+NEW:  **RH from one pointwise certificate per rung.** If every `n ≥ 2` has a rung certificate, Mathlib's `RiemannHypothesis` holds. Each certificate is a pointwise inequality for the old kernel `K_n` with cosines at frequencies `≥ log(n+1)` and the photon kernel at `log(n+1)`. Proof path: riemannHypothesis_of_widen_core (the live route, through widen_core) — one rung certificate per n ≥ 2 supplies widen_core at every rung.
+

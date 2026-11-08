@@ -1,0 +1,12 @@
+- CORRECTION (2026-11-06; Tom: "putting a certificate in lean is not proving it in lean"): FillM8 Parts 5–6 (levels
+  `167·3`, `167·5`, `map167_501`, `map167_501T`, `map167_835`) and the 58 levels are kernel-checked CERTIFICATES of Sage
+  data, not proofs that the integers are the Brandt modules nor that degeneracy maps are Hecke-compatible in general.
+  Proved in general (no data): `formC_pull`, `pull_hecke`, `pull_fricke`, `toCascadeLevelC`, `scaleForm`, `map23_67`'s
+  eigenline construction. The level-15 run (`gen_167x15.sage`, uncommitted) failed: level 5 recomputed in that run does
+  not reproduce `l167x5.json`'s T₂; cause not found (not the field modulus, checked).
+- PROVED (2026-11-06, `intake/raw/plans_2026-11-06/flt_laws/HeckeForget.lean`, pure trio; Tom: "Yes, prove them", "are
+  you using the FLT"): **`heckeIncidence_forget`**, on FLT's own `ClassSet` / `HeckeIncidence` (what `heckeKernel`
+  counts): for the forgetful map `ClassSet U' → ClassSet U` and Hecke sets `S' ⊆ S`, under the coset hypotheses `hsep`,
+  `hsurj`, the level-`U` Hecke count is the fibre sum of the level-`U'` counts. Pure double-coset counting, no data.
+  Open: `hsub`, `hsep`, `hsurj` for `primeHeckeSet` of the Eichler and maximal orders at `ℓ ∤ N` (local adelic, the
+  content of FLT's hypothesis `ClassSetHeckeLaws`), and the fibre-mass formula with `classWeight`.

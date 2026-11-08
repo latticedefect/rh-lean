@@ -1,0 +1,131 @@
+FillM13.phi_two_mul@@A@@@@@@The Polya kernel at $2v$ equals the de Bruijn-Newman kernel at $v$.
+FillM13.H_eq_two_mul_cnv@@A@@@@@@$H_t(z)=2\,H^{\mathrm{DBN}}_{4t}(2z)$, relating the two normalisations.
+FillM13.realRooted_iff_hasOnlyRealZeros@@A@@@@@@$H_t$ is real-rooted iff the de Bruijn-Newman function at $4t$ has only real zeros.
+FillM13.nonneg_of_realRooted@@S@@provenance clause ("from the P2M theorem ... and the dilation") is not part of the statement@@If `RealRooted t` (every zero of `H t` is real) then `0 <= t`.@@If $H_t$ has only real zeros then $t\ge0$.
+FillM13.lambdaT_eq@@A@@@@@@The de Bruijn-Newman constant in this normalisation is a quarter of the standard one.
+FillM13.lambdaT_nonneg@@M@@no docstring@@`LambdaT`, the infimum of `{t | RealRooted t}`, is nonnegative.@@The de Bruijn-Newman constant (this normalisation) is nonnegative.
+FillM13.bddBelow_realRooted@@M@@no docstring@@The set `{t | RealRooted t}` of real-rooted times is bounded below.@@The set of times at which $H_t$ is real-rooted is bounded below.
+FillM13.realRooted_iff_stripAt_zero@@M@@no docstring@@`RealRooted t` holds iff `StripAt t 0`, i.e. every zero `z` of `H t` has `|z.im| <= 0`.@@Real-rootedness is the strip of width zero.
+FillM13.StripAt.mono@@M@@no docstring@@If every zero of `H t` has `|Im z| <= delta` and `delta <= delta'`, then every zero has `|Im z| <= delta'`.@@The zero-strip condition is monotone in the width.
+FillM13.deBruijnStrip_of_contraction@@A@@@@@@The strong contraction hypothesis `DeBruijnContraction` implies the strip hypothesis `DeBruijnStrip`.
+FillM13.realRooted_mono@@A@@@@@@Assuming `DeBruijnStrip`, if $H_{t_0}$ is real-rooted then so is $H_t$ for $t\ge t_0$.
+FillM13.deBruijnTransfer_of_strip@@S@@refers to `Connect.lean` / `STITCHES.md` M13 (file references)@@Assuming `DeBruijnStrip` and `0 <= delta`: if every zero of `H 0` has `|Im z| <= delta` (`StripAt 0 delta`), then `RealRooted t` for every `t >= delta^2/2`.@@A strip of half-width $\delta$ at time 0 gives real-rootedness from $t=\delta^2/2$ on, given the strip hypothesis.
+FillM13.realRooted_ray@@F@@docstring says the real-rooted times form the closed ray `[Lambda, infinity)`; the statement only gives `RealRooted t` for `t > LambdaT`@@Assuming `DeBruijnStrip` and that some `s` has `RealRooted s`, every `t > LambdaT` has `RealRooted t`.@@Given the strip hypothesis, every time above the constant is real-rooted.
+FillM13.H_zero_eq_zero_iff@@A@@@@@@$H_0(z)=0$ iff $\tfrac12+iz$ is a nontrivial zero of $\zeta$.
+FillM13.near_line_of_zero_free@@A@@@@@@If $\zeta$ has no zeros with $\mathrm{Re}\,s>\theta$, every nontrivial zero lies within $\theta-\tfrac12$ of the critical line.
+FillM13.stripAt_zero_of_zero_free@@A@@@@@@A zero-free half-plane $\mathrm{Re}\,s>\theta$ puts all zeros of $H_0$ in the strip $|\mathrm{Im}\,z|\le\theta-\tfrac12$.
+FillM13.realRooted_of_zero_free@@A@@@@@@Assuming `DeBruijnStrip` and a zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$), $H_t$ is real-rooted for $t\ge(\theta-\tfrac12)^2/2$.
+FillM13.lambdaT_le_of_zero_free@@A@@@@@@Assuming `DeBruijnStrip` and a zero-free half-plane, $0\le\Lambda\le(\theta-\tfrac12)^2/2$.
+FillM13.lambda_cnv_le_of_zero_free@@A@@@@@@Assuming `DeBruijnStrip` and a zero-free half-plane, the standard de Bruijn-Newman constant is at most $2(\theta-\tfrac12)^2$.
+FillM13.lambdaT_le_eighth@@A@@@@@@Assuming `DeBruijnStrip`, the constant (this normalisation) is at most 1/8.
+FillM13.lambdaT_le_of_sevenEighths@@S@@"OpenAI's `7/8`" is another project's label@@Assuming `DeBruijnStrip` and that `riemannZeta s != 0` for `7/8 < s.re`, `LambdaT <= 9/128`.@@A zero-free region beyond 7/8 gives the constant at most 9/128, given the strip hypothesis.
+FillM13.stripAt_of_zero_free@@A@@@@@@Assuming `DeBruijnContraction` and a zero-free half-plane, for `t >= 0` all zeros of $H_t$ lie in the strip of radius $\sqrt{(\theta-\tfrac12)^2-2t}$.
+FillM13.stripRadius_zero@@A@@@@@@At $t=0$ the strip radius equals the initial half-width $\delta$.
+FillM13.stripRadius_pos_iff@@A@@@@@@The strip radius `stripRadius delta t` is positive iff `t < delta^2/2`.
+FillM13.stripRadius_eq_zero@@M@@no docstring@@If `delta^2/2 <= t` then `stripRadius delta t = 0`.@@The strip radius vanishes from time $\delta^2/2$ on.
+FillM13.stripRadius_add@@F@@"gives nothing new ... cannot improve the time" is a claim about iterating the bootstrap that the statement does not make@@For `s <= delta^2/2`, `stripRadius (stripRadius delta s) s' = stripRadius delta (s + s')`.@@Shrinking the strip for time $s$ and then $s'$ equals shrinking it for time $s+s'$.
+FillM13.realRooted_of_zero_free_of_contraction@@A@@@@@@Assuming `DeBruijnContraction` and a zero-free half-plane, $H_t$ is real-rooted for $t\ge(\theta-\tfrac12)^2/2$.
+FillM13.realRooted_zero_iff_rh@@S@@"the sealed `rh_of_realRooted_near_zero`" is status/proof-history wording@@`RealRooted 0` (every zero of `H 0` is real) holds iff Mathlib's `RiemannHypothesis` holds.@@$H_0$ is real-rooted exactly when the Riemann Hypothesis holds.
+FillM13.rh_of_lambdaT_le_zero@@A@@@@@@If some $H_s$ is real-rooted and $\Lambda\le0$, then the Riemann Hypothesis holds.
+FillM13.lambdaT_eq_zero_of_rh@@A@@@@@@The Riemann Hypothesis implies $\Lambda=0$.
+FillM13.chain_ends_at_rh@@A@@@@@@Assuming `DeBruijnStrip` and a zero-free half-plane: $0\le\Lambda\le(\theta-\tfrac12)^2/2$, the bound is 0 iff $\theta=\tfrac12$, and $\Lambda\le0$ implies RH.
+FillDeBruijn.pair_identity@@A@@@@@@An explicit algebraic identity for the difference of two products of sums of squares.
+FillDeBruijn.multiset_prod_lt@@M@@no docstring@@For a nonzero multiset `S` with `0 <= u i < v i` on `S`, the product of `u` over `S` is strictly less than the product of `v`.@@A product of strictly smaller nonnegative factors is strictly smaller.
+FillDeBruijn.sq_norm_shift@@A@@@@@@The squared norm of $z+\mathrm{sgn}\cdot a\,i-r$ in real and imaginary coordinates.
+FillDeBruijn.pair_lt@@M@@no docstring@@For `a > 0`, `Im z > 0`, `(Im r)^2 < (Im z)^2 + a^2`: `‖z - a*I - r‖ * ‖z - a*I - conj r‖ < ‖z + a*I - r‖ * ‖z + a*I - conj r‖`.@@Shifting a point up makes the product of distances to a conjugate pair of roots strictly larger than shifting it down.
+FillDeBruijn.norm_prod_lt@@A@@@@@@For a conjugation-closed nonempty multiset of roots with $(\mathrm{Im}\,r)^2<Y^2+a^2$, the product of distances from $z-ia$ is strictly less than from $z+ia$.
+FillDeBruijn.eval_cosStep@@M@@no docstring@@`(cosStep a Q).eval z = (Q.eval (z + a*I) + Q.eval (z - a*I)) / 2`.@@The cosine step averages the polynomial over vertical shifts by $\pm ia$.
+FillDeBruijn.eval_eq_prod@@M@@no docstring@@`Q.eval z = Q.leadingCoeff * ∏ (z - r)` over the roots `r` of `Q` (with multiplicity).@@A complex polynomial equals its leading coefficient times the product over its roots.
+FillDeBruijn.norm_eval_eq_prod@@M@@no docstring@@`‖Q.eval z‖ = ‖Q.leadingCoeff‖ * ∏ ‖z - r‖` over the roots `r` of `Q`.@@The modulus of a polynomial value is the leading coefficient's modulus times the product of distances to the roots.
+FillDeBruijn.roots_conj_of_isReal@@M@@no docstring@@If `Q` is a real polynomial (`IsReal Q`), its root multiset is closed under complex conjugation.@@Roots of a real polynomial come in conjugate pairs.
+FillDeBruijn.map_conj_shift_add@@M@@no docstring@@Conjugating the coefficients of `X + C (a*I)` gives `X - C (a*I)`.@@Coefficient-wise conjugation turns the upward shift polynomial into the downward one.
+FillDeBruijn.map_conj_shift_sub@@M@@no docstring@@Conjugating the coefficients of `X - C (a*I)` gives `X + C (a*I)`.@@Coefficient-wise conjugation turns the downward shift polynomial into the upward one.
+FillDeBruijn.isReal_cosStep@@M@@no docstring@@If `Q` is a real polynomial then so is `cosStep a Q`.@@The cosine step preserves real polynomials.
+FillDeBruijn.eval_conj_of_isReal@@M@@no docstring@@For a real polynomial `Q`, `Q.eval (conj z) = conj (Q.eval z)`.@@Real polynomials commute with complex conjugation.
+FillDeBruijn.cosStep_eval_ne_zero@@A@@@@@@If a real polynomial of degree at least 1 has all roots in $|\mathrm{Im}|\le b$, then $\cos(aD)Q$ has no zero $z$ with $\mathrm{Im}\,z>0$ and $(\mathrm{Im}\,z)^2>b^2-a^2$.
+FillDeBruijn.natDegree_comp_shift@@M@@no docstring@@Composing `Q` with `X + C c` preserves its degree.@@Shifting the variable does not change the degree.
+FillDeBruijn.natDegree_comp_shift'@@M@@no docstring@@Composing `Q` with `X - C c` preserves its degree.@@Shifting the variable does not change the degree.
+FillDeBruijn.leadingCoeff_comp_shift@@M@@no docstring@@Composing `Q` with `X + C c` preserves its leading coefficient.@@Shifting the variable does not change the leading coefficient.
+FillDeBruijn.leadingCoeff_comp_shift'@@M@@no docstring@@Composing `Q` with `X - C c` preserves its leading coefficient.@@Shifting the variable does not change the leading coefficient.
+FillDeBruijn.natDegree_cosStep@@M@@no docstring@@For nonzero `Q`, `(cosStep a Q).natDegree = Q.natDegree`.@@The cosine step preserves degree.
+FillDeBruijn.cosStep_C@@M@@no docstring@@`cosStep a (C c) = C c`.@@The cosine step fixes constants.
+FillDeBruijn.good_cosStep@@M@@no docstring@@If `Q` satisfies `Good Q b` and `a > 0`, then `cosStep a Q` satisfies `Good _ (sqrt (max (b^2 - a^2) 0))`.@@One cosine step shrinks the root strip of a good polynomial from $b$ to $\sqrt{\max(b^2-a^2,0)}$.
+FillDeBruijn.good_iter@@M@@no docstring@@If `Good Q b`, `0 <= b`, `a > 0`, then `(cosStep a)^[N] Q` satisfies `Good _ (sqrt (max (b^2 - N*a^2) 0))`.@@N cosine steps shrink the root strip from $b$ to $\sqrt{\max(b^2-Na^2,0)}$.
+FillDeBruijn.poly_strip@@A@@@@@@A nonzero real polynomial with all roots in $|\mathrm{Im}|\le b$ is carried by $N$ cosine steps to a nonzero real polynomial whose roots satisfy $\mathrm{Im}^2\le\max(b^2-Na^2,0)$.
+FillDeBruijn.norm_integrand_le@@M@@no docstring@@For `u > 0`, `‖psi u * cos (z*u)‖ <= |psi u| * exp (‖z‖ * u)`.@@Pointwise bound on the cosine-transform integrand.
+FillDeBruijn.Adm.integrable@@M@@no docstring@@For an admissible weight `psi` (`Adm psi`) and any `z`, `psi u * cos (z*u)` is integrable on `(0, infinity)`.@@The cosine transform of an admissible weight converges.
+FillDeBruijn.cosh_le_exp_abs@@M@@no docstring@@`cosh x <= exp |x|` for real `x`.@@Hyperbolic cosine is bounded by $e^{|x|}$.
+FillDeBruijn.Adm.mul_cosh@@M@@no docstring@@If `psi` is admissible then so is `u ↦ psi u * cosh (a*u)`.@@Admissibility is preserved by multiplying by a hyperbolic cosine.
+FillDeBruijn.cosOp_ft@@M@@no docstring@@For admissible `psi`, `cosOp a (ft psi) = ft (u ↦ psi u * cosh (a*u))`.@@The cosine shift operator acts on a cosine transform by multiplying the weight by $\cosh(au)$.
+FillDeBruijn.Adm.mul_cosh_pow@@M@@no docstring@@If `psi` is admissible then so is `u ↦ psi u * cosh (a*u)^N`.@@Admissibility is preserved by multiplying by powers of hyperbolic cosine.
+FillDeBruijn.cosOp_iterate_ft@@M@@no docstring@@For admissible `psi`, `(cosOp a)^[N] (ft psi) = ft (u ↦ psi u * cosh (a*u)^N)`.@@N applications of the cosine shift operator multiply the weight by $\cosh(au)^N$.
+FillDeBruijn.H_eq_ft@@M@@no docstring@@`H t = ft (psiT t)`.@@$H_t$ is the cosine transform of the weight `psiT t`.
+FillDeBruijn.adm_psiT@@M@@no docstring@@The weight `psiT t` is admissible for every `t`.@@The heat-flow weight is admissible.
+FillDeBruijn.aSeq_sq@@M@@no docstring@@For `0 <= s`, `aSeq s k ^ 2 = 2*s/(k+1)`.@@The Trotter step size satisfies $a_k^2=2s/(k+1)$.
+FillDeBruijn.aSeq_pos@@M@@no docstring@@For `s > 0`, `aSeq s k > 0`.@@The Trotter step size is positive.
+FillDeBruijn.one_add_sq_div_two_le_cosh@@M@@no docstring@@`1 + x^2/2 <= cosh x`.@@A lower bound for hyperbolic cosine.
+FillDeBruijn.cosh_pow_le@@M@@no docstring@@For `0 <= s`, `cosh (aSeq s k * u) ^ (k+1) <= exp (s * u^2)`.@@The Trotter powers of $\cosh$ are dominated by the Gaussian $e^{su^2}$.
+FillDeBruijn.tendsto_cosh_pow@@M@@no docstring@@For `s > 0`, `cosh (aSeq s k * u) ^ (k+1)` tends to `exp (s * u^2)` as `k → ∞`.@@Trotter limit: $\cosh(a_ku)^{k+1}\to e^{su^2}$.
+FillDeBruijn.psiT_add@@M@@no docstring@@`psiT (t + s) u = psiT t u * exp (s * u^2)`.@@The heat-flow weight at time $t+s$ is the weight at time $t$ times $e^{su^2}$.
+FillDeBruijn.errInt_integrable@@M@@no docstring@@For `s > 0`, the error integrand `|psiT t u| * |cosh (aSeq s k * u)^(k+1) - exp (s*u^2)| * exp (R*u)` is integrable on `(0, infinity)`.@@The Trotter error integrand is integrable.
+FillDeBruijn.tendsto_errInt@@M@@no docstring@@For `s > 0`, `errInt t s R k` tends to 0 as `k → ∞`.@@The Trotter error integral tends to zero.
+FillDeBruijn.ft_dist_le@@M@@no docstring@@For `s > 0` and `‖z‖ <= R`, `dist ((cosOp (aSeq s k))^[k+1] (H t) z) (H (t+s) z) <= errInt t s R k`.@@The distance between the Trotter approximation and $H_{t+s}$ is bounded by the error integral.
+FillDeBruijn.tendstoLocallyUniformly_cosOp_H@@A@@@@@@For $s>0$, $(\cos(a_kD))^{k+1}H_t\to H_{t+s}$ locally uniformly, with $a_k=\sqrt{2s/(k+1)}$.
+FillDeBruijn.half_add_zOf_mul_I@@M@@no docstring@@`1/2 + zOf u * I = u`.@@The map `zOf` is inverse to $z\mapsto\tfrac12+iz$.
+FillDeBruijn.xiLine_zOf@@M@@no docstring@@If `xi u = 0` then `xiLine (zOf u) = 0`.@@Zeros of $\xi$ correspond to zeros of the line-parametrised $\Xi$ under `zOf`.
+FillDeBruijn.zOf_im_abs_le@@A@@@@@@For a zero $u$ of $\xi$, $|\mathrm{Im}(\mathrm{zOf}\,u)|\le\tfrac12$.
+FillDeBruijn.xi_zero_one_sub@@F@@docstring also claims closure of zeros under conjugation (`xi_conj`); the statement only gives `u ↦ 1 - u`@@If `xi u = 0` then `xi (1 - u) = 0`.@@Zeros of $\xi$ are symmetric under $u\mapsto1-u$.
+FillDeBruijn.hadamard_B_real@@A@@@@@@In the Hadamard factorisation $\xi(s)=e^{A+Bs}\cdot$(canonical product), the constant $B$ can be taken real.
+FillDeBruijn.zerosBall_mono@@M@@no docstring@@`zerosBall m ⊆ zerosBall n` for `m <= n`.@@The finite sets of zeros are nested.
+FillDeBruijn.zerosBall_exhaust@@M@@no docstring@@Every finite set `F` of zeros of `xi` is contained in some `zerosBall n`.@@The nested finite sets of zeros exhaust the zero set.
+FillDeBruijn.tendsto_partialProduct@@A@@@@@@Given a Hadamard factorisation `xi s = exp (A + B s) * xiProduct s`, the partial products over `zerosBall n` converge to $\xi$ locally uniformly.
+FillDeBruijn.xiLine_at_I_div_two@@M@@no docstring@@`xiLine (I/2) = 1/2`.@@The line-parametrised $\Xi$ takes the value 1/2 at $i/2$.
+FillDeBruijn.xiLine_differentiable@@M@@no docstring@@`xiLine` is differentiable on `ℂ`.@@$\Xi$ is entire.
+FillDeBruijn.exists_real_zeroPoly@@A@@@@@@The polynomial $\prod_{u\in S_n}(X-\mathrm{zOf}\,u)^{\mathrm{mult}}$ is the image of a real polynomial.
+FillDeBruijn.eval_cosStep_iterate@@M@@no docstring@@`((cosStep a)^[N] Q).eval z = (cosOp a)^[N] (w ↦ Q.eval w) z`.@@Iterating the polynomial cosine step agrees with iterating the function-level cosine operator.
+FillDeBruijn.cosOp_const_mul@@M@@no docstring@@`cosOp a (w ↦ kappa * g w) = z ↦ kappa * cosOp a g z`.@@The cosine operator commutes with constant multiples.
+FillDeBruijn.cosOp_iterate_const_mul@@M@@no docstring@@The `N`-fold `cosOp a` commutes with multiplication by a constant `kappa`.@@Iterated cosine operators commute with constant multiples.
+FillDeBruijn.tendstoLocallyUniformly_cosOp@@M@@no docstring@@If `g n → f` locally uniformly then `cosOp a (g n) → cosOp a f` locally uniformly.@@The cosine operator preserves locally uniform convergence.
+FillDeBruijn.tendstoLocallyUniformly_cosOp_iterate@@M@@no docstring@@If `g n → f` locally uniformly then `(cosOp a)^[N] (g n) → (cosOp a)^[N] f` locally uniformly.@@Iterated cosine operators preserve locally uniform convergence.
+FillDeBruijn.xi_real_pos@@A@@@@@@On the real line $\xi$ is real and positive.
+FillDeBruijn.posOnImagAxis_cosOp@@M@@no docstring@@If `g` is real and positive on the imaginary axis (`PosOnImagAxis g`), so is `cosOp a g`.@@The cosine operator preserves positivity on the imaginary axis.
+FillDeBruijn.posOnImagAxis_cosOp_iterate@@M@@no docstring@@If `PosOnImagAxis g` then `PosOnImagAxis ((cosOp a)^[N] g)`.@@Iterated cosine operators preserve positivity on the imaginary axis.
+FillDeBruijn.posOnImagAxis_xiLine@@M@@no docstring@@`xiLine` is real and positive on the imaginary axis (`PosOnImagAxis xiLine`).@@$\Xi$ is real and positive on the imaginary axis.
+FillDeBruijn.Qn_isReal@@M@@no docstring@@`Qn n` is a real polynomial.@@The n-th approximating polynomial is real.
+FillDeBruijn.eval_Qn@@M@@no docstring@@`(Qn n).eval z = aeval z (zStripP n)`.@@The complex polynomial `Qn n` evaluates as the real polynomial `zStripP n`.
+FillDeBruijn.Qn_ne_zero@@M@@no docstring@@`Qn n != 0`.@@The n-th approximating polynomial is nonzero.
+FillDeBruijn.Qn_root@@M@@no docstring@@Every root `z` of `Qn n` has the form `zOf u` for a zero `u` of `xi`.@@The roots of the approximating polynomials come from zeros of $\xi$.
+FillDeBruijn.H_zero_zOf@@A@@@@@@$H_0$ vanishes at `zOf u` for each zero $u$ of $\xi$.
+FillDeBruijn.Qn_roots_strip@@M@@no docstring@@If every zero of `H 0` has `|Im z| <= delta`, then every root of `Qn n` has `|Im z| <= delta`.@@The approximating polynomials inherit the strip bound on their roots.
+FillDeBruijn.differentiable_cosOp@@M@@no docstring@@If `g` is differentiable on `ℂ` so is `cosOp a g`.@@The cosine operator preserves entire functions.
+FillDeBruijn.differentiable_cosOp_iterate@@M@@no docstring@@If `g` is differentiable on `ℂ` so is `(cosOp a)^[N] g`.@@Iterated cosine operators preserve entire functions.
+FillDeBruijn.Phi_nonneg@@M@@no docstring@@The Polya kernel `Phi u` is nonnegative for `u >= 0`.@@The Polya kernel is nonnegative on $u\ge0$.
+FillDeBruijn.H_imag_eq@@M@@no docstring@@`H t (I*y)` equals (as a complex number) the real integral over `u > 0` of `psiT t u * cosh (y*u)`.@@$H_t$ on the imaginary axis is a real integral with a $\cosh$ kernel.
+FillDeBruijn.H_imag_re_pos@@M@@no docstring@@For `s >= 0`, `0 < (H s (I*y)).re`.@@For $s\ge0$, $H_s$ has positive real part on the imaginary axis.
+FillDeBruijn.psi_cosh_nonneg@@M@@no docstring@@For `u > 0`, `0 <= psiT t u * cosh (y*u)`.@@The integrand `psiT t u * cosh (y u)` is nonnegative.
+FillDeBruijn.psi_cosh_integrable@@M@@no docstring@@`u ↦ psiT t u * cosh (y*u)` is integrable on `(0, infinity)`.@@The integrand `psiT t u * cosh (y u)` is integrable.
+FillDeBruijn.integral_psi_cosh_pos@@M@@no docstring@@The integral over `u > 0` of `psiT t u * cosh (y*u)` is positive.@@The integral of `psiT t u * cosh (y u)` over $(0,\infty)$ is positive.
+FillDeBruijn.H_posImag@@M@@no docstring@@`PosOnImagAxis (H t)` for every `t`.@@$H_t$ is real and positive on the imaginary axis for every $t$.
+FillDeBruijn.stage1_gen@@A@@@@@@For $F$ with a `StripApprox` of width $\delta$ and positive on the imaginary axis, $N$ cosine steps leave no zero in a connected open region where $\max(\delta^2-Na^2,0)<(\mathrm{Im}\,w)^2$.
+FillDeBruijn.stage2_gen@@A@@@@@@For $H_{t_0}$ with a `StripApprox` of width $\delta$, $H_{t_0+s}$ has no zeros in a connected open region where $\max(\delta^2-2s,0)<(\mathrm{Im}\,w)^2$.
+FillDeBruijn.contraction_gen@@A@@@@@@If `StripAt t0 delta` and `H t0` has a `StripApprox` of width delta, then for `t >= t0`, `StripAt t (sqrt (delta^2 - 2(t - t0)))`.
+FillDeBruijn.realRooted_iff_stripAt_zero@@A@@@@@@$H_t$ is real-rooted iff all its zeros lie in the strip of width zero.
+FillDeBruijn.deBruijnStrip_of_contraction@@S@@refers to `FillM13.deBruijnStrip_of_contraction` (another section's name)@@`DeBruijnContraction` implies `DeBruijnStrip`.@@The strong contraction hypothesis implies the real-rooted strip hypothesis.
+FillDeBruijn.deBruijnContraction_of_hadamard@@F@@docstring says it gives both `DeBruijnContraction` and `DeBruijnStrip`; the statement gives only `DeBruijnContraction`@@`HadamardStripApprox` implies `DeBruijnContraction`.@@The Hadamard strip-approximation hypothesis implies the de Bruijn contraction hypothesis.
+FillDeBruijn.deBruijnStrip_of_hadamard@@M@@no docstring@@`HadamardStripApprox` implies `DeBruijnStrip`.@@The Hadamard strip-approximation hypothesis implies the strip hypothesis.
+FillDeBruijn.stripApprox_zero@@S@@"proved" status tag@@If every zero of `H 0` has `|Im z| <= delta` (`StripAt 0 delta`), then `H 0` has a `StripApprox` of width `delta`: a locally uniform limit of nonzero multiples of real polynomials whose roots lie in `|Im| <= delta`.@@At time zero the heat-flow function is a limit of real polynomials with roots in the strip.
+FillDeBruijn.deBruijnContraction_at_zero@@A@@@@@@From a strip of width $\delta$ at $t=0$, for every $t\ge0$ the zeros of $H_t$ lie in the strip of radius $\sqrt{\delta^2-2t}$.
+FillDeBruijn.deBruijnStrip_at_zero@@A@@@@@@If every zero of $H_0$ has $|\mathrm{Im}\,z|\le\delta$ then $H_t$ is real-rooted for every $t\ge\delta^2/2$.
+FillDeBruijn.H_zero_eq_zero_iff@@A@@@@@@$H_0(z)=0$ iff $\tfrac12+iz$ is a nontrivial zero of $\zeta$.
+FillDeBruijn.near_line_of_zero_free@@A@@@@@@If $\zeta$ has no zeros with $\mathrm{Re}\,s>\theta$, every nontrivial zero lies within $\theta-\tfrac12$ of the critical line.
+FillDeBruijn.stripAt_zero_of_zero_free@@A@@@@@@A zero-free half-plane $\mathrm{Re}\,s>\theta$ puts all zeros of $H_0$ in the strip $|\mathrm{Im}\,z|\le\theta-\tfrac12$.
+FillDeBruijn.realRooted_of_zero_free@@A@@@@@@A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) makes $H_t$ real-rooted for all $t\ge(\theta-\tfrac12)^2/2$.
+FillDeBruijn.realRooted_of_eighth@@S@@"de Bruijn's 1950 bound" is history/attribution@@For every `t >= 1/8`, `RealRooted t` (all zeros of `H t` are real), using only Mathlib's `riemannZeta s != 0` for `Re s > 1`.@@$H_t$ is real-rooted for every $t\ge1/8$.
+FillDeBruijn.realRooted_of_sevenEighths@@S@@"OpenAI's `7/8`" is another project's label@@If `riemannZeta s != 0` for `7/8 < s.re`, then `RealRooted t` for every `t >= 9/128`.@@A zero-free region beyond 7/8 gives real-rootedness from $t=9/128$.
+FillDeBruijn.stripAt_of_zero_free@@S@@refers to `FillM13.stripAt_of_zero_free` (another section's name)@@A zero-free half-plane `Re s > theta` (`theta >= 1/2`) gives, for every `t >= 0`, `StripAt t (sqrt ((theta - 1/2)^2 - 2t))`.@@The zero strip of $H_t$ shrinks from radius $\theta-\tfrac12$ along the flow.
+FillDeBruijn.deBruijnStrip_of_ge_eighth@@A@@@@@@For $t_0\ge1/8$, every $t\ge t_0+\delta^2/2$ has $H_t$ real-rooted.
+FillM13.deBruijnTransfer_filled@@S@@"`DeBruijnTransfer`, filled" is status wording@@If `0 <= delta` and every zero of `H 0` has `|Im z| <= delta` (`StripAt 0 delta`), then `RealRooted t` for every `t >= delta^2/2`.@@A strip at time 0 gives real-rootedness from $t=\delta^2/2$ on.
+FillM13.lambdaT_le_of_zero_free_filled@@A@@@@@@A zero-free half-plane $\mathrm{Re}\,s>\theta$ gives $\Lambda\le(\theta-\tfrac12)^2/2$ with no further hypothesis.
+FillM13.lambdaT_le_eighth_filled@@S@@"de Bruijn 1950, in Lean" is history/attribution@@`LambdaT <= 1/8`, using only Mathlib's `riemannZeta s != 0` for `Re s > 1`.@@The de Bruijn-Newman constant (this normalisation) is at most 1/8.
+FillM13.lambdaT_le_of_sevenEighths_filled@@A@@@@@@If $\zeta$ has no zeros with $\mathrm{Re}\,s>7/8$ then $\Lambda\le9/128$.
+FillM13.lambdaT_squeeze@@A@@@@@@A zero-free half-plane $\mathrm{Re}\,s>\theta$ ($\theta\ge\tfrac12$) gives $0\le\Lambda\le(\theta-\tfrac12)^2/2$.

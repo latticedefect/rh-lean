@@ -1,0 +1,6 @@
+- PROVED (same day, `flt_laws/Order167.lean`, pure trio; Tom: "go for it"): **`isOrder_O`**: `O = ℤ⟨1, i, (1 + j)/2,
+  (i + k)/2⟩` is an order (FLT's `IsOrder`) in the definite `ℍ[ℚ, −1, −167]`; the 16 basis products kernel-checked
+  (coefficients from Sage). Sage only: disc `O` = 167 (maximal). First step to a `Bridge167` instance
+  (`Def_RH_Thesis_Bridge167`, the sealed "unproved bridge"); `Order167FromHurwitz.lean` (intake) is a placeholder
+  (`inMaximalOrder := True`, `by sage`), not used. Open: `IsMaximalOrder O`, `IsDefiniteRamifiedExactlyAt (−1) (−167) 167`,
+  class set `≃ Fin 15`, `T₂ = brandt167`.

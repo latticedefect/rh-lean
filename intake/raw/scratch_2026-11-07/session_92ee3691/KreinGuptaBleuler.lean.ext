@@ -1,0 +1,8 @@
+FILE intake/raw/plans_2026-11-01/paths/KreinGuptaBleuler.lean 51
+L32 [def] RH.Paths.Krein.PhysicalPositive 
+L37 [theorem] RH.Paths.Krein.physical_span_iff_index_one  || IN_DAG RH.ConnectWeil.pfSpan_iff_index_le_one_vendored [Vendor.Nov01.ConnectWeil]; RH.ConnectWeil.pfSpan_iff_index_le_one [Theorems.Thm_RH_ConnectWeil
+   theorem physical_span_iff_index_one {ι : Type*} [Fintype ι] {y : ℝ} {φ : ι → ℝ → ℝ} (hφ : ∀ i, IsWindow y (φ i)) (x : ℝ) (x₀ : ι → ℝ) (hx : RH.ConnectWeil.gram x φ *ᵥ x₀ = RH.ConnectWeil.poleVec φ) (hR : RH.ConnectWeil.poleVec φ ⬝ᵥ x₀ < 0) : RH.ConnectWeil.PFSpan x φ ↔ ∀ u w : ι → ℝ, ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ 0 ≤ (a • u + b • w) ⬝ᵥ (RH.ConnectWeil.gram x φ *ᵥ (a • u + b • w)) 
+   DOC:/-- **Index one on a finite span.** With a scalar-photon ghost (`A₀ x₀ = c`, `R < 0`), the physical states are positive exactly when the Krein form has no second negative direction. -/
+L46 [theorem] RH.Paths.Krein.rh_iff_physical_positive  || NEW 
+   theorem rh_iff_physical_positive : _root_.RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → PhysicalPositive x 
+   DOC:/-- **RH in Gupta–Bleuler form:** Mathlib's RH ⟺ the physical states have nonnegative norm at every scale. -/

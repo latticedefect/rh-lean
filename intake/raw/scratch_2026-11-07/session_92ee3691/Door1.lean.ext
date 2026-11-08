@@ -1,0 +1,47 @@
+FILE intake/raw/plans_2026-11-01/doors/door1/Door1.lean 232
+L30 [def] RH.Door1.Bq 
+L34 [def] RH.Door1.Aq 
+L38 [def] RH.Door1.NoNegPlane 
+L44 [def] RH.Door1.GhostApprox 
+L50 [theorem] RH.Door1.weilForm_eq_Aq_add  || COPY_IN_OTHER_INTAKE RH.Ghost.weilForm_eq_Aq_add [intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean]
+   theorem weilForm_eq_Aq_add (x : ℝ) (g : ℝ → ℝ) : weilForm x g = Aq x g + 2 * poleMoment g ^ 2 
+   DOC:
+L56 [theorem] RH.Door1.isWindow_lin2  || COPY_IN_OTHER_INTAKE RH.Ghost.isWindow_lin2 [intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean]
+   theorem isWindow_lin2 {y : ℝ} {g h : ℝ → ℝ} (hg : IsWindow y g) (hh : IsWindow y h) (a b : ℝ) : IsWindow y (fun w => a * g w + b * h w) 
+   DOC:
+L65 [theorem] RH.Door1.Aq_lin2  || COPY_IN_OTHER_INTAKE RH.Ghost.Aq_lin2 [intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean]
+   theorem Aq_lin2 {y : ℝ} (x : ℝ) {g h : ℝ → ℝ} (hg : IsWindow y g) (hh : IsWindow y h) (a b : ℝ) : Aq x (fun w => a * g w + b * h w) = a ^ 2 * Aq x g + 2 * a * b * Bq x g h + b ^ 2 * Aq x h 
+   DOC:/-- Expansion of `Aq` on a two-term combination. -/
+L94 [theorem] RH.Door1.widenCore_of_noNegPlane_ghost  || NEW 
+   theorem widenCore_of_noNegPlane_ghost {n : ℕ} (hN : NoNegPlane (n : ℝ) ((n : ℝ) + 1)) (hG : GhostApprox (n : ℝ) ((n : ℝ) + 1)) : WidenCore n 
+   DOC:/-- **Index ≤ 1 plus a weak ghost gives photon-free positivity.** No `x₀` and no `R` appear. -/
+L136 [theorem] RH.Door1.noNegPlane_of_pf  || COPY_IN_OTHER_INTAKE RH.Ghost.noNegPlane_of_pf_weil [intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean]
+   theorem noNegPlane_of_pf {x y : ℝ} (hc : ∀ g : ℝ → ℝ, IsWindow y g → poleMoment g = 0 → 0 ≤ weilForm x g) : NoNegPlane x y 
+   DOC:/-- Photon-free positivity at cut `x` on level-`y` windows gives no negative plane. -/
+L165 [theorem] RH.Door1.noNegPlane_of_widenCore  || NEW 
+   theorem noNegPlane_of_widenCore {n : ℕ} (hc : WidenCore n) : NoNegPlane (n : ℝ) ((n : ℝ) + 1) 
+   DOC:/-- The index half is necessary: `WidenCore n` gives `NoNegPlane`. (So `NoNegPlane` at all levels is RH-strength.) -/
+L169 [theorem] RH.Door1.Aq_succ  || NEW 
+   theorem Aq_succ {n : ℕ} (hn : 1 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) : Aq ((n : ℝ) + 1) g = Aq (n : ℝ) g 
+   DOC:/-- Level independence: the pole-free form at cut `n + 1` equals the one at cut `n` on level-`n+1` windows. -/
+L174 [theorem] RH.Door1.noNegPlane_succ_iff  || NEW 
+   theorem noNegPlane_succ_iff {n : ℕ} (hn : 1 ≤ n) : NoNegPlane ((n : ℝ) + 1) ((n : ℝ) + 1) ↔ NoNegPlane (n : ℝ) ((n : ℝ) + 1) 
+   DOC:
+L184 [theorem] RH.Door1.noNegPlane_two  || NEW 
+   theorem noNegPlane_two : NoNegPlane 2 2 
+   DOC:/-- Base: photon-free positivity at level 2 (sealed `photonFree_le_two_vendored`) gives no negative plane. -/
+L194 [theorem] RH.Door1.noNegPlane_step SORRY || NEW 
+   theorem noNegPlane_step {n : ℕ} (hn : 2 ≤ n) (h : NoNegPlane (n : ℝ) (n : ℝ)) : NoNegPlane (n : ℝ) ((n : ℝ) + 1) 
+   DOC:/-- **(S1, open)** No new negative plane when the support widens from level `n` to level `n + 1`, the prime cut staying at `n`. By `noNegPlane_of_widenCore` and `widenCore_of_noNegPlane_ghost` this is RH-strength given `ghost_approx`: equivalent to photon-free
+L201 [theorem] RH.Door1.ghost_approx SORRY || NEW 
+   theorem ghost_approx {n : ℕ} (hn : 2 ≤ n) : GhostApprox (n : ℝ) ((n : ℝ) + 1) 
+   DOC:/-- **(S2, open)** The weak ghost. Believed true (numerically `R = -1/2` at every level tested, `Aq e ≈ -1/2` for the approximate Euler-Lagrange window `Bq e · ≈ M₀`); no zero-location information enters, so not RH-strength by its appearance; unproved. -/
+L205 [theorem] RH.Door1.negExists_of_ghost  || NEW 
+   theorem negExists_of_ghost {x y : ℝ} (hG : GhostApprox x y) : ∃ g, IsWindow y g ∧ Aq x g < 0 
+   DOC:/-- A negative vector exists (necessary for the ghost). Filled direction: ghost gives it. -/
+L214 [theorem] RH.Door1.noNegPlane_all  || NEW 
+   theorem noNegPlane_all : ∀ n : ℕ, 2 ≤ n → NoNegPlane (n : ℝ) ((n : ℝ) + 1) 
+   DOC:
+L225 [theorem] RH.Door1.riemannHypothesis_door1  || IN_DAG RH.riemann_hypothesis [Theorems.Thm_RH_riemann_hypothesis]; P2MW.S_RH_riemann_hypothesis.solution [Solutions.S_RH_riemann_hypothesis]; RH.Door3
+   theorem riemannHypothesis_door1 : _root_.RiemannHypothesis 
+   DOC:/-- **RH from the two open statements `noNegPlane_step` and `ghost_approx`.** -/

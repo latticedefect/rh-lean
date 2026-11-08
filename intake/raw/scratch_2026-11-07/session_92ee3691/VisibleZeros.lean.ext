@@ -1,0 +1,42 @@
+FILE intake/raw/plans_2026-11-01/bridge_port/VisibleZeros.lean 353
+L19 [def] RH.Bridge.BrandtTower.NegPlaneG 
+L26 [theorem] RH.Bridge.VisibleZeros.exists_dual_vectors  || NEW 
+   theorem exists_dual_vectors {V : Type*} [AddCommGroup V] [Module ℂ V] {ι : Type*} [Fintype ι] [DecidableEq ι] (f : ι → V →ₗ[ℂ] ℂ) (hf : LinearIndependent ℂ f) : ∃ e : ι → V, ∀ i j, f i (e j) = if i = j then 1 else 0 
+   DOC:
+L65 [lemma] RH.Bridge.VisibleZeros.sylv_eval  || NEW 
+   lemma sylv_eval (x y : ℂ) (j : ι) : f j (x • e i₀ + y • (e ia - e ib)) = (if j = i₀ then x else 0) + y * ((if j = ia then 1 else 0) - (if j = ib then 1 else 0)) 
+   DOC:/-- The plane `x • e_{i₀} + y • (e_a - e_b)`: the functional `f j` takes the values `x` at `i₀`, `y` at `a`, `-y` at `b`, and `0` elsewhere. -/
+L72 [lemma] RH.Bridge.VisibleZeros.sylv_linearIndependent  || NEW 
+   lemma sylv_linearIndependent : LinearIndependent ℂ ![e i₀, e ia - e ib] 
+   DOC:
+L82 [lemma] RH.Bridge.VisibleZeros.sylv_i0  || NEW 
+   lemma sylv_i0 (x y : ℂ) : f i₀ (x • e i₀ + y • (e ia - e ib)) = x 
+   DOC:
+L86 [lemma] RH.Bridge.VisibleZeros.sylv_ia  || NEW 
+   lemma sylv_ia (x y : ℂ) : f ia (x • e i₀ + y • (e ia - e ib)) = y 
+   DOC:
+L90 [lemma] RH.Bridge.VisibleZeros.sylv_ib  || NEW 
+   lemma sylv_ib (x y : ℂ) : f ib (x • e i₀ + y • (e ia - e ib)) = -y 
+   DOC:
+L94 [lemma] RH.Bridge.VisibleZeros.sylv_other  || NEW 
+   lemma sylv_other {j : ι} (hj0 : j ≠ i₀) (hja : j ≠ ia) (hjb : j ≠ ib) (x y : ℂ) : f j (x • e i₀ + y • (e ia - e ib)) = 0 
+   DOC:
+L105 [theorem] RH.Bridge.VisibleZeros.offline_pair_negPlane  || NEW 
+   theorem offline_pair_negPlane {V : Type*} [AddCommGroup V] [Module ℂ V] (ℓ₀ a b : V →ₗ[ℂ] ℂ) {r : ℕ} (pos : Fin r → V →ₗ[ℂ] ℂ) (hind : LinearIndependent ℂ (Fin.cons ℓ₀ (Fin.cons a (Fin.cons b pos)) : Fin (r + 3) → V →ₗ[ℂ] ℂ)) (Q : V → V → ℂ) (hQ : ∀ u v, Q u v = ∑ i, (starRingEnd ℂ) (pos i u) * pos i v - (starRingEnd ℂ) (ℓ₀ u) * ℓ₀ v + ((starRingEnd ℂ) (a u) * b v + (starRingEnd ℂ) (b u) * a v)) : ∃ u v, NegPlaneG Q u v 
+   DOC:/-- **A1 (finite Sylvester lemma).** A form `Σ pos_i² − ℓ₀² + (conj a · b + conj b · a)` built from linearly independent functionals `ℓ₀, a, b, pos_i` has a negative-definite plane: on the plane spanned by the dual vectors `e₀` and `e_a − e_b` it equals `−|x|²
+L156 [theorem] RH.Bridge.VisibleZeros.no_offline_of_noNegPlane  || NEW 
+   theorem no_offline_of_noNegPlane {V : Type*} [AddCommGroup V] [Module ℂ V] (Q : V → V → ℂ) (hκ : ∀ u v, ¬ NegPlaneG Q u v) (ℓ₀ a b : V →ₗ[ℂ] ℂ) {r : ℕ} (pos : Fin r → V →ₗ[ℂ] ℂ) (hind : LinearIndependent ℂ (Fin.cons ℓ₀ (Fin.cons a (Fin.cons b pos)) : Fin (r + 3) → V →ₗ[ℂ] ℂ)) : ¬ ∀ u v, Q u v = ∑ i, (starRingEnd ℂ) (pos i u) * pos i v - (starRingEnd ℂ) (ℓ₀ u) * ℓ₀ v + ((starRingEnd ℂ) (a u) * b v + (starRingEnd ℂ) (b u) * a v) 
+   DOC:/-- **No off-line pair if there is no negative plane.** -/
+L191 [structure] RH.Bridge.VisibleZeros.LevelZeroSum 
+L215 [lemma] RH.Bridge.VisibleZeros.reflect_of_re_half  || NEW 
+   lemma reflect_of_re_half {s : ℂ} (h : s.re = 1 / 2) : 1 - (starRingEnd ℂ) s = s 
+   DOC:/-- For an on-line `s` the reflected zero `1 - s̄` is `s` itself. -/
+L221 [lemma] RH.Bridge.VisibleZeros.reflect_reflect  || NEW 
+   lemma reflect_reflect (s : ℂ) : 1 - (starRingEnd ℂ) (1 - (starRingEnd ℂ) s) = s 
+   DOC:/-- The reflection `s ↦ 1 - s̄` is an involution. -/
+L225 [lemma] RH.Bridge.VisibleZeros.sum_two_support  || NEW 
+   lemma sum_two_support {S : Finset ℂ} {s₀ s₁ : ℂ} (h0 : s₀ ∈ S) (h1 : s₁ ∈ S) (hne : s₀ ≠ s₁) (F : ℂ → ℂ) (hF : ∀ s ∈ S, s ≠ s₀ → s ≠ s₁ → F s = 0) : ∑ s ∈ S, F s = F s₀ + F s₁ 
+   DOC:/-- A sum over a finset supported on two points. -/
+L246 [theorem] RH.Bridge.VisibleZeros.visible_on_line_of_noNegPlane  || NEW 
+   theorem visible_on_line_of_noNegPlane {Ξ : ℂ → ℂ} {H : ℝ} {V : Type*} [AddCommGroup V] [Module ℂ V] (hpartner : ∀ s, Ξ s = 0 → Ξ (1 - (starRingEnd ℂ) s) = 0) (Z : LevelZeroSum Ξ H V) (hκ : ∀ u v, ¬ NegPlaneG Z.Q u v) : ∀ s, |s.im| < H → Ξ s = 0 → s.re = 1 / 2 
+   DOC:/-- **A level with no negative plane has no visible off-line zero** (A1 applied to the explicit formula). `hpartner` is `Ξ s = 0 → Ξ (1 - s̄) = 0` (from `sym` and `real_coeffs`, `zero_quadruple`). If `s₀` is a visible off-line zero, then `s₀' = 1 - s̄₀` is ano

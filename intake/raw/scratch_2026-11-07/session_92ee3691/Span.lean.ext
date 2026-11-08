@@ -1,0 +1,36 @@
+FILE intake/raw/plans_2026-11-01/span/Span.lean 177
+L37 [def] RH.Span.sqrtW167 
+L40 [theorem] RH.Span.sqrtW167_pos  || NEW 
+   theorem sqrtW167_pos (i : Fin 15) : 0 < sqrtW167 i 
+   DOC:
+L43 [theorem] RH.Span.sqrtW167_sq  || NEW 
+   theorem sqrtW167_sq (i : Fin 15) : sqrtW167 i * sqrtW167 i = (BrandtData.eichlerWeights i : ℝ) 
+   DOC:
+L48 [def] RH.Span.S2_167 
+L51 [theorem] RH.Span.S2_167_apply  || NEW 
+   theorem S2_167_apply (i j : Fin 15) : S2_167 i j = (sqrtW167 i)⁻¹ * DelignePSD167.B167R i j * sqrtW167 j 
+   DOC:
+L56 [theorem] RH.Span.B167R_eichler_entry  || NEW 
+   theorem B167R_eichler_entry (i j : Fin 15) : DelignePSD167.B167R i j * (BrandtData.eichlerWeights j : ℝ) = (BrandtData.eichlerWeights i : ℝ) * DelignePSD167.B167R j i 
+   DOC:/-- The `ℝ`-cast Eichler relation, entrywise: `B i j · w j = w i · B j i`. -/
+L72 [theorem] RH.Span.S2_167_isHermitian  || NEW 
+   theorem S2_167_isHermitian : S2_167.IsHermitian 
+   DOC:/-- `S₂` is Hermitian (thesis `S2_167_isHermitian`). -/
+L91 [theorem] RH.Span.scaffold_Tm167  || NEW 
+   theorem scaffold_Tm167 : ∃ Tm : ℕ → Matrix (Fin 15) (Fin 15) ℝ, (∀ m, (Tm m).IsHermitian) ∧ Tm 2 = S2_167 
+   DOC:/-- **The thesis axiom `scaffold_Tm167`, proved.** Verbatim statement (namespaces adapted): there is a family of Hermitian `15 × 15` real matrices whose `m = 2` member is `S2_167`. The constant family is a witness; the axiom carried no numeric content beyond `
+L107 [theorem] RH.Span.free_scale_match_iff  || NEW 
+   theorem free_scale_match_iff {V : ℕ → Type*} [∀ k, AddCommGroup (V k)] [∀ k, Module ℝ (V k)] (Q : ∀ k, V k → ℝ) (hQ : ∀ k v, 0 ≤ Q k v) (hhom : ∀ k (t : ℝ) v, Q k (t • v) = t ^ 2 * Q k v) (hnz : ∀ k, ∃ w, Q k w ≠ 0) (r : ℕ → ℝ) (R : ℝ) (hr : Tendsto r atTop (𝓝 R)) : (∃ v : ∀ k, V k, Tendsto (fun k => Q k (v k) - r k) atTop (𝓝 0)) ↔ 0 ≤ R 
+   DOC:/-- **Free scale makes a "graph-to-analytic match" equivalent to the sign of the analytic limit.** At each rung `k` a form `Q k` on a real vector space is nonnegative, homogeneous of degree 2 and not identically zero. For any target sequence `r k → R`: some ch
+L133 [theorem] RH.Span.free_representation_iff  || NEW 
+   theorem free_representation_iff {X : Type*} (W : X → ℝ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : (∃ (A : X → ℝ) (K : ℝ → ℝ), (∀ v, ‖K v‖ ≤ c * ‖v‖) ∧ ∀ x, W x = ‖A x‖ ^ 2 - ‖K (A x)‖ ^ 2) ↔ ∀ x, 0 ≤ W x 
+   DOC:/-- **A free "isometry minus contraction" representation is exactly nonnegativity.** For any `W : X → ℝ` and any `0 ≤ c ≤ 1`: `W = ‖A‖² − ‖K ∘ A‖²` for some maps `A : X → ℝ`, `K : ℝ → ℝ` with `‖K v‖ ≤ c‖v‖` iff `W ≥ 0`. Instances: `zeta_ne_zero_of_golden_fold`
+L148 [theorem] RH.Span.three_sub_two_sqrt_two_gt  || NEW 
+   theorem three_sub_two_sqrt_two_gt : (1 / 6 : ℝ) < 3 - 2 * Real.sqrt 2 
+   DOC:/-- `3 − 2√2 > 1/6`. -/
+L158 [theorem] RH.Span.tolerant_gap  || NEW 
+   theorem tolerant_gap {L N V E : ℝ} (hram : (3 - 2 * Real.sqrt 2) * N ≤ L) (hret : (3 / 4 : ℝ) * V ≤ N) (hbud : L ≤ E) : (3 / 4 : ℝ) * (3 - 2 * Real.sqrt 2) * V ≤ E ∧ (1 / 8 : ℝ) < (3 / 4) * (3 - 2 * Real.sqrt 2) 
+   DOC:/-- **The tolerant Brandt window transfer overshoots the sharp gap.** With the sharp Ramanujan consequence `(3 − 2√2)·N ≤ L` (thesis `sharp_eichlerNormSq_le_two_laplacian`, from the structure's own `ramanujan` field), the retention `(3/4)·Var ≤ N` and the budg
+L168 [theorem] RH.Span.not_tolerant_of_window  || NEW 
+   theorem not_tolerant_of_window {L N V E : ℝ} (hsmall : E < (3 / 4 : ℝ) * (3 - 2 * Real.sqrt 2) * V) : ¬ ((3 - 2 * Real.sqrt 2) * N ≤ L ∧ (3 / 4 : ℝ) * V ≤ N ∧ L ≤ E) 
+   DOC:/-- Corollary in the form used by the audit: if some window has `E < (3/4)(3 − 2√2)·V`, the three tolerant fields cannot hold for it. -/

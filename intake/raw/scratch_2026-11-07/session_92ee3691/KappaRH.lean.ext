@@ -1,0 +1,63 @@
+FILE intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean 267
+L28 [def] RH.Bridge.CMStrip.StripLevel.llc 
+L31 [def] RH.Bridge.CMStrip.StripLevel.urc 
+L33 [lemma] RH.Bridge.CMStrip.StripLevel.llc_re  || IN_DAG RH.CMStrip.StripLevel.llc_re [Definitions.Def_RH_CMStrip_Window]
+   @[simp] lemma llc_re (a T : ℝ) : (llc a T).re = a 
+   DOC:
+L34 [lemma] RH.Bridge.CMStrip.StripLevel.llc_im  || IN_DAG RH.CMStrip.StripLevel.llc_im [Definitions.Def_RH_CMStrip_Window]
+   @[simp] lemma llc_im (a T : ℝ) : (llc a T).im = -T 
+   DOC:
+L35 [lemma] RH.Bridge.CMStrip.StripLevel.urc_re  || IN_DAG RH.CMStrip.StripLevel.urc_re [Definitions.Def_RH_CMStrip_Window]
+   @[simp] lemma urc_re (b T : ℝ) : (urc b T).re = b 
+   DOC:
+L36 [lemma] RH.Bridge.CMStrip.StripLevel.urc_im  || IN_DAG RH.CMStrip.StripLevel.urc_im [Definitions.Def_RH_CMStrip_Window]
+   @[simp] lemma urc_im (b T : ℝ) : (urc b T).im = T 
+   DOC:
+L39 [def] RH.Bridge.CMStrip.StripLevel.reflectFn 
+L41 [lemma] RH.Bridge.CMStrip.StripLevel.reflectFn_differentiable  || NEW 
+   lemma reflectFn_differentiable {Φ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) : Differentiable ℂ (reflectFn Φ) 
+   DOC:
+L55 [def] RH.Bridge.SymmetricLevels.evAt 
+L59 [def] RH.Bridge.SymmetricLevels.hPairHalf 
+L62 [lemma] RH.Bridge.SymmetricLevels.hPairHalf_differentiable  || NEW 
+   lemma hPairHalf_differentiable {Φ Ψ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) (hΨ : Differentiable ℂ Ψ) : Differentiable ℂ (hPairHalf Φ Ψ) 
+   DOC:
+L68 [lemma] RH.Bridge.SymmetricLevels.hPairHalf_line  || NEW 
+   lemma hPairHalf_line (Φ Ψ : ℂ → ℂ) (γ : ℝ) : hPairHalf Φ Ψ (1 / 2 + (γ : ℂ) * I) = starRingEnd ℂ (Φ γ) * Ψ γ 
+   DOC:/-- On the line `s = ½ + iγ`, `γ` real, the pairing is `conj (Φ γ) · Ψ γ`. -/
+L75 [lemma] RH.Bridge.SymmetricLevels.hPairHalf_of_re_eq_half  || NEW 
+   lemma hPairHalf_of_re_eq_half (Φ Ψ : ℂ → ℂ) {ρ : ℂ} (hρ : ρ.re = 1 / 2) : hPairHalf Φ Ψ ρ = starRingEnd ℂ (Φ ρ.im) * Ψ ρ.im 
+   DOC:/-- At a point of the critical line the pairing is `conj (Φ (Im ρ)) Ψ (Im ρ)`. -/
+L83 [lemma] RH.Bridge.SymmetricLevels.conj_gamma  || NEW 
+   lemma conj_gamma (s : ℂ) : starRingEnd ℂ ((s - 1 / 2) / I) = ((1 - starRingEnd ℂ s) - 1 / 2) / I 
+   DOC:/-- The conjugate of `γ_s = (s − ½)/i` is `γ_{1 − s̄}`. -/
+L91 [lemma] RH.Bridge.SymmetricLevels.hPairHalf_partner  || NEW 
+   lemma hPairHalf_partner (Φ Ψ : ℂ → ℂ) (s : ℂ) : hPairHalf Φ Ψ s = starRingEnd ℂ (evAt Φ (1 - starRingEnd ℂ s)) * evAt Ψ s 
+   DOC:/-- **The partner identity.** `hPairHalf Φ Ψ s = conj (evAt Φ (1 − s̄)) · evAt Ψ s`: the term of the zero `s` in `VisibleZeros.LevelZeroSum.explicit` (`conj (ev (1 − s̄) u) * ev s v`). -/
+L99 [def] RH.Bridge.SymmetricLevels.comb 
+L101 [lemma] RH.Bridge.SymmetricLevels.comb_differentiable  || NEW 
+   lemma comb_differentiable (hΦ : ∀ i, Differentiable ℂ (Φ i)) (u : Fin m → ℂ) : Differentiable ℂ (comb Φ u) 
+   DOC:
+L107 [def] RH.Bridge.SymmetricLevels.evLin 
+L114 [lemma] RH.Bridge.SymmetricLevels.evLin_apply  || NEW 
+   @[simp] lemma evLin_apply (s : ℂ) (u : Fin m → ℂ) : evLin Φ s u = evAt (comb Φ u) s 
+   DOC:
+L130 [def] RH.Bridge.KappaRH.QΞf 
+L135 [def] RH.Bridge.KappaRH.zerosΞf 
+L138 [lemma] RH.Bridge.KappaRH.mem_zerosΞf  || NEW 
+   lemma mem_zerosΞf {hent : Differentiable ℂ f} {hne : ∃ s, f s ≠ 0} {a b T₀ : ℝ} {ρ : ℂ} : ρ ∈ zerosΞf f hent hne a b T₀ ↔ ρ ∈ rect (llc a T₀) (urc b T₀) ∧ f ρ = 0 
+   DOC:
+L142 [lemma] RH.Bridge.KappaRH.mem_zerosΞf_iff  || NEW 
+   lemma mem_zerosΞf_iff {hent : Differentiable ℂ f} {hne : ∃ s, f s ≠ 0} {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) {ρ : ℂ} : ρ ∈ zerosΞf f hent hne a b T₀ ↔ (a ≤ ρ.re ∧ ρ.re ≤ b ∧ |ρ.im| ≤ T₀) ∧ f ρ = 0 
+   DOC:
+L151 [theorem] RH.Bridge.KappaRH.QΞf_eq_zero_sum_partner  || NEW 
+   theorem QΞf_eq_zero_sum_partner (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0) {Φ Ψ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) (hΨ : Differentiable ℂ Ψ) : QΞf f a b T₀ Φ Ψ = ∑ ρ ∈ zerosΞf f hent hne a b T₀, (analyticOrderNatAt f ρ : ℂ) * (starRingEnd ℂ (evAt Φ (1 - starRingEnd ℂ ρ)) * evAt Ψ ρ) 
+   DOC:/-- **`QΞf` is the zero sum** (argument principle). -/
+L173 [def] RH.Bridge.KappaRH.QΞVf 
+L176 [theorem] RH.Bridge.KappaRH.QΞVf_eq_zero_sum  || NEW 
+   theorem QΞVf_eq_zero_sum (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0) (hΦ : ∀ i, Differentiable ℂ (Φ i)) (hsimple : ∀ ρ ∈ zerosΞf f hent hne a b T₀, analyticOrderNatAt f ρ = 1) (u v : Fin m → ℂ) : QΞVf f Φ a b T₀ u v = ∑ ρ ∈ zerosΞf f hent hne a b T₀, starRingEnd ℂ (evLin Φ (1 - starRingEnd ℂ ρ) u) * evLin Φ ρ v 
+   DOC:
+L193 [def] RH.Bridge.KappaRH.levelZeroSumΞf 
+L238 [theorem] RH.Bridge.KappaRH.visible_on_line_of_κf  || NEW 
+   theorem visible_on_line_of_κf (hpartner : ∀ s, f s = 0 → f (1 - starRingEnd ℂ s) = 0) (hent : Differentiable ℂ f) (hne : ∃ s, f s ≠ 0) {a b T₀ : ℝ} (hab : a ≤ b) (hT₀ : 0 ≤ T₀) (hbd : ∀ s ∈ bdry (llc a T₀) (urc b T₀), f s ≠ 0) (hΦ : ∀ i, Differentiable ℂ (Φ i)) (hsimple : ∀ ρ ∈ zerosΞf f hent hne a b T₀, analyticOrderNatAt f ρ = 1) (hstrip : ∀ s : ℂ, |s.im| < T₀ → f s = 0 → a ≤ s.re ∧ s.re ≤ b) (P : (Fin m → ℂ) →ₗ[ℂ] ℂ) (hres : LinearIndependent ℂ (Sum.elim (fun s : {x // x ∈ zerosΞf f hent hne a b T₀} => evLin Φ s.1) (fun _ : Unit => P))) (hκ : ∀ u v : Fin m → ℂ, ¬ NegPlaneG (fun u v => QΞf f
+   DOC:/-- `visible_on_line_of_κ` for a bare level `f` with the partner property `f s = 0 → f (1 − s̄) = 0` (from `sym` and `real_coeffs`). -/

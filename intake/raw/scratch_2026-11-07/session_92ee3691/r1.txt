@@ -1,0 +1,96 @@
+0¦M¦No docstring.¦`chi5 a` equals the value `quadraticChar (ZMod 5) a` cast from `ℤ` to `ℂ`, for every `a : ZMod 5`.¦The character chi5 is the quadratic character mod 5 viewed as a complex number.
+1¦M¦No docstring.¦For `a : ZMod 5`, `chi5 a = 1` holds exactly when `quadraticChar (ZMod 5) a = 1`.¦chi5 equals 1 exactly where the quadratic character mod 5 equals 1.
+2¦M¦No docstring.¦For `a : ZMod 5`, `chi5 a = -1` holds exactly when `quadraticChar (ZMod 5) a = -1`.¦chi5 equals -1 exactly where the quadratic character mod 5 equals -1.
+3¦M¦No docstring.¦For a prime `q ≠ 2`, `(2 : ZMod q) ≠ 0`.¦Two is nonzero modulo any odd prime.
+4¦A¦¦¦For an odd prime q, the equation $x^2=x+1$ has a solution mod q exactly when 5 is a square mod q.
+5¦A¦¦¦For a prime q other than 2 and 5, $\chi_5(q)=1$ exactly when $x^2=x+1$ has a root mod q.
+6¦A¦¦¦For an odd prime q, $\chi_5(q)=-1$ exactly when $x^2=x+1$ has no root mod q.
+7¦A¦¦¦Any two roots of $x^2=x+1$ mod a prime q are either equal or sum to 1.
+8¦A¦¦¦For a prime q other than 5, a root x of $x^2=x+1$ mod q differs from the other root $1-x$.
+9¦S¦Also claims chi5 2 = -1, which is the separate statement `chi5_two`.¦`X² = X + 1` has no root in `ZMod 2`.¦The golden-ratio equation has no solution mod 2.
+10¦M¦No docstring.¦`chi5 (2 : ZMod 5) = -1`.¦The character chi5 takes the value -1 at 2.
+11¦S¦Also claims the factorisation `X² - X - 1 = (X - 3)²` and `chi5 5 = 0`, which are the separate statements `five_factor` and `chi5_five`.¦For `x : ZMod 5`, `x ^ 2 = x + 1` holds exactly when `x = 3`.¦Mod 5 the golden-ratio equation has the single (double) root 3.
+12¦M¦No docstring.¦For every `x : ZMod 5`, `x ^ 2 - x - 1 = (x - 3) ^ 2`.¦Mod 5, $x^2-x-1$ is the square $(x-3)^2$.
+13¦M¦No docstring.¦`chi5 (5 : ZMod 5) = 0`.¦The character chi5 vanishes at 5 (which is 0 mod 5).
+14¦A¦¦¦The norm form $a^2+ab-b^2$ never has $\chi_5$-value -1.
+15¦A¦¦¦For real a and b, $(a+b\varphi)(a+b\psi)=a^2+ab-b^2$ where $\varphi,\psi$ are the two golden ratios.
+16¦M¦No docstring.¦For `a : Fin 5`, the integer `quadraticChar (ZMod 5) (a.val : ZMod 5)` equals the entry of `![0, 1, -1, -1, 1]` at `a`.¦The quadratic character mod 5 has values 0, 1, -1, -1, 1 on residues 0 to 4.
+17¦A¦¦¦The sum $5\sum_{a}\chi_5(a)B_2(a/5)$ equals 4/5, the generalized Bernoulli number $B_{2,\chi_5}$.
+18¦M¦No docstring.¦In `ℚ`, `(1/2) * (1/12) * ((4/5)/2) = 1 / ((120 : ℚ)/2)`.¦An arithmetic identity: the mass 1/60 equals one over half of 120.
+19¦M¦No docstring.¦Every permutation in `evenPerms` has even inversion count (`inv σ % 2 == 0`).¦The listed permutations are all even.
+20¦M¦No docstring.¦`units.length = 120`.¦The list of unit icosians has 120 entries.
+21¦M¦No docstring.¦The list `units` has no duplicates.¦The 120 listed unit icosians are distinct.
+22¦M¦No docstring.¦Every `u ∈ units` has `u.nrdRaw = (4, 0)`.¦Each listed unit icosian has raw reduced norm 4 (norm 1 after halving).
+23¦M¦No docstring.¦For `t : ℝ` and `p : Q8`, `(R t p).re = cv t p.x0`.¦The real part of the quaternion built from p is the first coordinate evaluated at t.
+24¦M¦No docstring.¦For `t : ℝ` and `p : Q8`, `(R t p).imI = cv t p.x1`.¦The i-component of the quaternion built from p is the second coordinate evaluated at t.
+25¦M¦No docstring.¦For `t : ℝ` and `p : Q8`, `(R t p).imJ = cv t p.x2`.¦The j-component of the quaternion built from p is the third coordinate evaluated at t.
+26¦M¦No docstring.¦For `t : ℝ` and `p : Q8`, `(R t p).imK = cv t p.x3`.¦The k-component of the quaternion built from p is the fourth coordinate evaluated at t.
+27¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `cv t (cm x y) = 2 * (cv t x * cv t y)` for `x y : Z2`.¦Under the golden relation, the evaluation map turns the integer-pair product into twice the real product.
+28¦M¦No docstring.¦`cv t (x + y) = cv t x + cv t y` for `x y : Z2`.¦The evaluation map is additive.
+29¦M¦No docstring.¦`cv t (x - y) = cv t x - cv t y` for `x y : Z2`.¦The evaluation map respects subtraction.
+30¦M¦No docstring.¦`cv t (-x) = - cv t x` for `x : Z2`.¦The evaluation map respects negation.
+31¦A¦¦¦For t satisfying $t^2=t+1$, the raw integer product of two icosians evaluates to twice the quaternion product.
+32¦M¦No docstring.¦`R t p.twice = (2 : ℝ) • R t p`.¦Doubling the integer data doubles the quaternion.
+33¦A¦¦¦For t satisfying $t^2=t+1$, the quaternion norm squared of `R t p` is `cv t p.nrdRaw / 2`.
+34¦M¦No docstring.¦`R t p.conj = star (R t p)`.¦Conjugating the integer data conjugates the quaternion.
+35¦A¦¦¦Each of the 120 listed icosians has quaternion norm squared 1 when t satisfies $t^2=t+1$.
+36¦M¦No docstring.¦For every `u ∈ units`, `u.conj ∈ units`.¦The list of unit icosians is closed under conjugation.
+37¦M¦No docstring.¦Every element of `gens` lies in `units`.¦The generators are among the 120 unit icosians.
+38¦A¦¦¦Left multiplication by each generator sends the listed icosians to listed icosians, with an exactly even raw product.
+39¦M¦No docstring.¦`R t one0 = 1` for every `t : ℝ`.¦The identity icosian maps to the quaternion 1.
+40¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, if `evalWord w = some r` then `R t r = wordR t w`.¦Evaluating a generator word in integers agrees with multiplying the corresponding quaternions.
+41¦M¦No docstring.¦For each pair of `units.zip words`, `evalWord` of the word returns `some` of the icosian (checked by a Boolean).¦Each of the 120 icosians is the value of its listed generator word.
+42¦M¦No docstring.¦`units.length ≤ words.length`.¦There are at least as many words as icosians.
+43¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, every `u ∈ units` has `R t u = wordR t w` for some word `w`.¦Every unit icosian is a product of the generators.
+44¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `R t g * x ∈ Uset t` for every generator `g` and `x ∈ Uset t`.¦The quaternion set is closed under left multiplication by each generator.
+45¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `wordR t w * x ∈ Uset t` for every word `w` and `x ∈ Uset t`.¦The quaternion set is closed under left multiplication by any generator word.
+46¦A¦¦¦For t satisfying $t^2=t+1$, the set of 120 icosian quaternions is closed under multiplication.
+47¦M¦No docstring.¦`star x ∈ Uset t` for every `x ∈ Uset t`.¦The icosian set is closed under quaternion conjugation.
+48¦M¦No docstring.¦`(1 : Quaternion ℝ) ∈ Uset t`.¦The icosian set contains 1.
+49¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `Quaternion.normSq x = 1` for every `x ∈ Uset t`.¦Every element of the icosian set has norm 1.
+50¦M¦No docstring.¦`cv goldenRatio : Z2 → ℝ` is injective.¦Evaluating integer pairs at the golden ratio loses no information.
+51¦M¦No docstring.¦`R goldenRatio : Q8 → Quaternion ℝ` is injective.¦Mapping the integer data to quaternions at the golden ratio loses no information.
+52¦A¦¦¦At the golden ratio the icosian set has exactly 120 elements.
+53¦S¦Opens with the dangling phrase "the whole set:", which refers to a neighbouring statement.¦`Uset goldenRatio` contains `1`, is closed under `*` and `star`, consists of quaternions of norm squared 1, and has `ncard = 120`.¦The 120 icosians form a finite subgroup of the unit quaternions.
+54¦M¦No docstring.¦`p.nrdRaw.1 = e8norm p` for `p : Q8`.¦The first component of the raw reduced norm is the E8 norm.
+55¦M¦No docstring.¦For `p : Q8`, `(e8norm p : ℝ) / 2 = 2 * (normSq (R goldenRatio p) / ((5 + √5)/2) + normSq (R goldenConj p) / ((5 - √5)/2))`.¦The E8 norm of p is a weighted sum of the quaternion norms at the two embeddings of the golden ratio.
+56¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `cv t (mulPhiZ z) = t * cv t z`.¦Multiplying by the golden ratio on integer pairs matches multiplying the evaluation by t.
+57¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `R t p.mulPhi = t • R t p`.¦Multiplying the integer data by the golden ratio scales the quaternion by t.
+58¦M¦No docstring.¦`roots.length = 240`.¦The root list has 240 entries.
+59¦M¦No docstring.¦`roots.Nodup`.¦The 240 listed roots are distinct.
+60¦A¦¦¦All 240 listed roots have E8 norm value 4, i.e. squared length 2.
+61¦M¦No docstring.¦There exist `a b ∈ units` with `a.add b = phiOne`.¦The golden ratio (as an icosian) is a sum of two unit icosians.
+62¦M¦No docstring.¦`R t (p.add q) = R t p + R t q`.¦The map to quaternions is additive.
+63¦M¦No docstring.¦For `t` with `t ^ 2 = t + 1`, `R t phiOne = t • (1 : Quaternion ℝ)`.¦The icosian phiOne maps to t times the quaternion 1.
+64¦A¦¦¦Multiplying any unit icosian by the golden ratio gives a sum of two unit icosians.
+65¦M¦No docstring.¦`cheb 3 0 = 3`, `cheb 3 1 = 7`, `cheb 3 2 = 47`, `cheb 3 3 = 2207`.¦The doubling orbit started at 3 goes 3, 7, 47, 2207.
+66¦M¦No docstring.¦`lucas 2 = 3`, `lucas 4 = 7`, `lucas 8 = 47`, `lucas 16 = 2207`.¦Lucas numbers at 2, 4, 8, 16 are 3, 7, 47, 2207.
+67¦A¦¦¦The n-th Lucas number equals $\varphi^n+\psi^n$.
+68¦A¦¦¦The k-th term of the orbit `cheb 3 k` is the Lucas number $L_{2^{k+1}}$.
+69¦A¦¦¦The k-th orbit term equals $\varphi^{2^{k+1}}+\varphi^{-2^{k+1}}$.
+70¦M¦No docstring.¦`(47 : ℝ) = goldenRatio ^ 8 + (goldenRatio ^ 8)⁻¹`.¦47 equals $\varphi^8+\varphi^{-8}$.
+71¦A¦¦¦$L_n^2-5F_n^2=4(-1)^n$.
+72¦A¦¦¦The k-th orbit term squared minus 4 equals 5 times the square of the Fibonacci number $F_{2^{k+1}}$.
+73¦M¦No docstring.¦$3^2-4=5\cdot1^2$, $7^2-4=5\cdot3^2$, $47^2-4=5\cdot21^2$, $2207^2-4=5\cdot987^2$.¦Each of 3, 7, 47, 2207 squared minus 4 is 5 times a Fibonacci square.
+74¦M¦No docstring.¦`Nat.fib 2 = 1`, `Nat.fib 4 = 3`, `Nat.fib 8 = 21`, `Nat.fib 16 = 987`.¦Fibonacci values at 2, 4, 8, 16 are 1, 3, 21, 987.
+75¦A¦¦¦For an integer c above 2, the Chebyshev-type orbit stays above 2 and is strictly increasing.
+76¦M¦No docstring.¦`(47 : ℕ) = 4 * 12 - 1`.¦47 equals 4 times 12 minus 1.
+77¦M¦No docstring.¦`Nat.Prime 47`.¦47 is prime.
+78¦M¦No docstring.¦`143 = 12 ^ 2 - 1` and `143 = 11 * 13`.¦143 is both one less than 12 squared and 11 times 13.
+79¦M¦No docstring.¦`Nat.lcm 3 143 = 429`, `Nat.gcd 3 143 = 1` and `429 = 3 * 143`.¦3 and 143 are coprime with least common multiple 429.
+80¦M¦No docstring.¦`428 = 429 - 1` and `428 = 4 * 107`.¦428 is one less than 429 and equals 4 times 107.
+81¦F¦Describes `47`, `429 = 9·47 + 6` and photon numerology, none of which is in the statement; the statement is the lcm of coprime numbers.¦For coprime natural numbers `a` and `b`, `Nat.lcm a b = a * b`.¦The least common multiple of two coprime numbers is their product.
+82¦S¦Labels "Closed (matter) regime" are not part of the statement.¦For real `q > 0` with `lam ^ 2 < 4 * q`, every complex root `u` of `q u² - lam u + 1 = 0` satisfies `q * ‖u‖ ^ 2 = 1`.¦When $\lambda^2<4q$, every root u of $qu^2-\lambda u+1$ has $q|u|^2=1$.
+83¦M¦No docstring.¦For real `q > 0` with `lam ^ 2 < 4 * q`, every complex root `u` of `q u² - lam u + 1 = 0` satisfies `‖u‖ = 1 / √q`.¦When $\lambda^2<4q$, every root of $qu^2-\lambda u+1$ has absolute value $1/\sqrt q$.
+84¦S¦The label "Photon regime" is not part of the statement.¦For real `q ≠ 0` and complex `u`, `q u² - (q+1) u + 1 = 0` holds exactly when `u = 1` or `u = 1/q`.¦With $\lambda=q+1$ the roots of $qu^2-\lambda u+1$ are exactly 1 and 1/q.
+85¦S¦The label "Open (propagating) regime" is not part of the statement.¦For real `q > 0` with `4 * q < lam ^ 2`, the equation `q r² - lam r + 1 = 0` has a real root `r`.¦When $\lambda^2>4q$, the quadratic $qr^2-\lambda r+1$ has a real root.
+86¦S¦Also claims positivity for `q ≠ 1` (that is `photon_gap_pos`) and cites a Yang-Mills mass gap of "the source".¦For real `q ≥ 0`, `(q + 1) - 2 * √q = (√q - 1) ^ 2`.¦$(q+1)-2\sqrt q=(\sqrt q-1)^2$.
+87¦M¦No docstring.¦For real `q > 0` with `q ≠ 1`, `0 < (q + 1) - 2 * √q`.¦$q+1-2\sqrt q$ is positive for $q>0$, $q\neq1$.
+88¦S¦Cites a source file `YangMills/MassGapPositivityInteger`.¦For an integer `q`, `4 * q < (q + 1) ^ 2` holds exactly when `q ≠ 1`.¦For integers, $(q+1)^2>4q$ exactly when $q\neq 1$.
+89¦M¦No docstring.¦For real `q > 0` and complex `s`, `‖(q : ℂ) ^ (-s)‖ = q ^ (-s.re)`.¦The absolute value of $q^{-s}$ is $q^{-\mathrm{Re}\,s}$.
+90¦A¦¦¦For $q>1$, $|q^{-s}|=1/\sqrt q$ exactly when $\mathrm{Re}\,s=1/2$.
+91¦S¦Also claims the `1/q` case (`Re s = 1`), which is not in this statement.¦For real `q > 1` and complex `s`, `‖(q : ℂ) ^ (-s)‖ = 1` holds exactly when `s.re = 0`.¦For $q>1$, $|q^{-s}|=1$ exactly when $\mathrm{Re}\,s=0$.
+92¦A¦¦¦The map $t\mapsto t+1/t$ is injective on $t>1$.
+93¦A¦¦¦For nonzero x, $x^{2e}+x^{-2e}=(x^e+x^{-e})^2-2$.
+94¦M¦No docstring.¦For natural `ℓ > 0` and `e`, `photonNorm ℓ e = √ℓ ^ e + (√ℓ ^ e)⁻¹`.¦The normalised eigenvalue $(\ell^e+1)/\ell^{e/2}$ equals $\sqrt\ell^e+\sqrt\ell^{-e}$.
+95:A¦¦¦

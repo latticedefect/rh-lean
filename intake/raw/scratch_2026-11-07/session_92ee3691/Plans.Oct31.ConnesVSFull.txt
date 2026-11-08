@@ -1,0 +1,419 @@
+=== RH.ConnesVS.comm_identity (src ConnesVS.comm_identity, line 12)
+DOC: /-- Commutator identity: `⟨u, Q (x∘w)⟩ - ⟨w, Q (x∘u)⟩ = (η·u)(β·w) - (β·u)(η·w)`. -/
+STMT: theorem comm_identity (x b : ι → ℝ) (Q : Matrix ι ι ℝ)
+    (hsymm : ∀ i j, Q i j = Q j i)
+    (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (u w : ι → ℝ) :
+    u ⬝ᵥ Q *ᵥ (x * w) - w ⬝ᵥ Q *ᵥ (x * u)
+      = (∑ i, u i) * (∑ j, b j * w j) - (∑ i, b i * u i) * (∑ j, w j) := by
+
+=== RH.ConnesVS.mulVec_x_mul_ker (src ConnesVS.mulVec_x_mul_ker, line 36)
+DOC: /-- `Q (x∘ξ) = c·η - m·β` when `Q ξ = 0`, with `m = ∑ ξ`, `c = ∑ b ξ`. -/
+STMT: theorem mulVec_x_mul_ker (x b : ι → ℝ) (Q : Matrix ι ι ℝ)
+    (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0) (i : ι) :
+    (Q *ᵥ (x * ξ)) i = (∑ j, b j * ξ j) - (∑ j, ξ j) * b i := by
+
+=== RH.ConnesVS.Dp_selfadjoint (src ConnesVS.Dp_selfadjoint, line 54)
+DOC: /-- `D'` is selfadjoint for the form `Q` (Lemma 5.2 (ii)). -/
+STMT: theorem Dp_selfadjoint (x b : ι → ℝ) (Q : Matrix ι ι ℝ) (hsymm : ∀ i j, Q i j = Q j i)
+    (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0)
+    (hsum : ∑ i, ξ i = 1) (u w : ι → ℝ) :
+    u ⬝ᵥ Q *ᵥ Dp x ξ w = w ⬝ᵥ Q *ᵥ Dp x ξ u := by
+
+=== RH.ConnesVS.Ppoly_eq (src ConnesVS.Ppoly_eq, line 80)
+DOC: <none>
+STMT: theorem Ppoly_eq (x ξ : ι → ℝ) (s : ℂ) (hs : ∀ j, (x j : ℂ) - s ≠ 0) :
+    Ppoly x ξ s = (∏ j, ((x j : ℂ) - s)) * ∑ k, (ξ k : ℂ) / ((x k : ℂ) - s) := by
+
+=== RH.ConnesVS.dot_mulVec_comm (src ConnesVS.dot_mulVec_comm, line 89)
+DOC: <none>
+STMT: theorem dot_mulVec_comm (Q : Matrix ι ι ℝ) (hsymm : ∀ i j, Q i j = Q j i) (u w : ι → ℝ) :
+    u ⬝ᵥ Q *ᵥ w = w ⬝ᵥ Q *ᵥ u := by
+
+=== RH.ConnesVS.real_roots_of_ker (src ConnesVS.real_roots_of_ker, line 99)
+DOC: /-- **Theorem 5.6 (i), core form.**  `Q` real symmetric positive semidefinite of the special form
+`(x_i - x_j) Q_{ij} = b_i - b_j`, with `ker Q = ℝ ξ` and `∑ ξ = 1`.  Then every root of
+`P(s) = ∑_k ξ_k ∏_{j≠k} (x_j - s)` is real. -/
+STMT: theorem real_roots_of_ker (x b : ι → ℝ) (Q : Matrix ι ι ℝ) (hQ : Q.PosSemidef)
+    (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0)
+    (hker : ∀ v : ι → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hsum : ∑ i, ξ i = 1) :
+    ∀ s : ℂ, Ppoly x ξ s = 0 → s.im = 0 := by
+
+=== RH.ConnesVS.sum_ne_zero_of_even (src ConnesVS.sum_ne_zero_of_even, line 190)
+DOC: /-- **Evenness forces `η·ξ ≠ 0`.**  If `Q ξ = 0`, `ker Q = ℝ ξ`, `ξ ≠ 0`, and there is an involution `σ`
+(`i ↦ -i`) with `x (σ i) = - x i`, `b (σ i) = - b i`, `ξ (σ i) = ξ i`, then `∑ ξ ≠ 0`. -/
+STMT: theorem sum_ne_zero_of_even (x b : ι → ℝ) (hx : Function.Injective x) (Q : Matrix ι ι ℝ)
+    (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ) (hξ : Q *ᵥ ξ = 0)
+    (hker : ∀ v : ι → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hξ0 : ξ ≠ 0)
+    (σ : ι → ι) (hσ : Function.Involutive σ) (hxσ : ∀ i, x (σ i) = - x i)
+    (hbσ : ∀ i, b (σ i) = - b i) (hξσ : ∀ i, ξ (σ i) = ξ i) : ∑ i, ξ i ≠ 0 := by
+
+=== RH.ConnesVS.real_roots_even (src ConnesVS.real_roots_even, line 235)
+DOC: /-- **Theorem 5.6 (i), general finite form.**  Real symmetric `Q ⪰ 0` with `(x_i - x_j) Q_{ij} = b_i - b_j`,
+one-dimensional kernel `ℝ ξ`, and the parity symmetry `σ` (`i ↦ -i`) making `x, b` odd and `ξ` even.
+Then all roots of `P(s) = ∑_k ξ_k ∏_{j≠k} (x_j - s)` are real. -/
+STMT: theorem real_roots_even (x b : ι → ℝ) (hx : Function.Injective x) (Q : Matrix ι ι ℝ)
+    (hQ : Q.PosSemidef) (hcomm : ∀ i j, (x i - x j) * Q i j = b i - b j) (ξ : ι → ℝ)
+    (hξ : Q *ᵥ ξ = 0) (hker : ∀ v : ι → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hξ0 : ξ ≠ 0)
+    (σ : ι → ι) (hσ : Function.Involutive σ) (hxσ : ∀ i, x (σ i) = - x i)
+    (hbσ : ∀ i, b (σ i) = - b i) (hξσ : ∀ i, ξ (σ i) = ξ i) :
+    ∀ s : ℂ, Ppoly x ξ s = 0 → s.im = 0 := by
+
+=== RH.ConnesVS.trigFT_eq (src ConnesVS.trigFT_eq, line 272)
+DOC: <none>
+STMT: theorem trigFT_eq (k : ι → ℤ) (ξ : ι → ℝ) (z : ℂ) (hz : z.im ≠ 0) :
+    trigFT k ξ z = ∑ i, (ξ i : ℂ) *
+      ((Complex.exp (-(Complex.I * z)) - 1) / (Complex.I * (2 * Real.pi * (k i : ℂ) - z))) := by
+
+=== RH.ConnesVS.trigFT_ne_zero (src ConnesVS.trigFT_ne_zero, line 311)
+DOC: /-- **Theorem 5.6 (ii) from (i).**  If all roots of `P` are real, `ξ̂` has no non-real zero. -/
+STMT: theorem trigFT_ne_zero (k : ι → ℤ) (ξ : ι → ℝ)
+    (hroots : ∀ s : ℂ, Ppoly (fun i => (k i : ℝ)) ξ s = 0 → s.im = 0)
+    (z : ℂ) (hz : z.im ≠ 0) : trigFT k ξ z ≠ 0 := by
+
+=== RH.ConnesVS.Idx.neg_neg (src ConnesVS.Idx.neg_neg, line 369)
+DOC: <none>
+STMT: theorem Idx.neg_neg {N : ℕ} (i : Idx N) : i.neg.neg = i := Subtype.ext (by simp [Idx.neg])
+
+=== RH.ConnesVS.IsTrigForm.comm (src ConnesVS.IsTrigForm.comm, line 379)
+DOC: <none>
+STMT: theorem IsTrigForm.comm {N : ℕ} {Q : Matrix (Idx N) (Idx N) ℝ} {a b : Idx N → ℝ}
+    (h : IsTrigForm N Q a b) (i j : Idx N) :
+    (((i.1 : ℝ)) - (j.1 : ℝ)) * Q i j = b i - b j := by
+
+=== RH.ConnesVS.theorem_5_6 (src ConnesVS.theorem_5_6, line 394)
+DOC: /-- **Theorem 5.6 of Connes--van Suijlekom (finite-dimensional case).**
+`Q` real symmetric positive semidefinite of the form of Prop. 4.2 on `{-N,…,N}`, with one-dimensional
+kernel `ℝ ξ` spanned by an even vector `ξ`.  Then (i) all roots of `P(s) = ∑_k ξ_k ∏_{j≠k}(j - s)` are
+real, and (ii) the Fourier transform `ξ̂(z) = ∫₀¹ (∑ ξ_k e^{2πikt}) e^{-izt} dt` has only real zeros. -/
+STMT: theorem theorem_5_6 (N : ℕ) (Q : Matrix (Idx N) (Idx N) ℝ) (a b : Idx N → ℝ)
+    (hform : IsTrigForm N Q a b) (hQ : Q.PosSemidef) (ξ : Idx N → ℝ) (hξ : Q *ᵥ ξ = 0)
+    (hker : ∀ v : Idx N → ℝ, Q *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ) (hξ0 : ξ ≠ 0)
+    (hev : ∀ i, ξ i.neg = ξ i) :
+    (∀ s : ℂ, Ppoly (fun i : Idx N => ((i.1 : ℤ) : ℝ)) ξ s = 0 → s.im = 0) ∧
+    (∀ z : ℂ, trigFT (fun i : Idx N => i.1) ξ z = 0 → z.im = 0) := by
+
+=== RH.ConnesVS.psd_sub_of_eigenvalues (src ConnesVS.psd_sub_of_eigenvalues, line 411)
+DOC: /-- If `lam ≤` every eigenvalue of the Hermitian matrix `Q`, then `Q - lam·1 ⪰ 0` (spectral theorem). -/
+STMT: theorem psd_sub_of_eigenvalues {n : Type*} [Fintype n] [DecidableEq n] (Q : Matrix n n ℝ)
+    (hH : Q.IsHermitian) (lam : ℝ) (h : ∀ i, lam ≤ hH.eigenvalues i) :
+    (Q - lam • (1 : Matrix n n ℝ)).PosSemidef := by
+
+=== RH.ConnesVS.theorem_5_6_eig (src ConnesVS.theorem_5_6_eig, line 444)
+DOC: /-- **Theorem 5.6, eigenvalue form.**  `Q` is Hermitian of the form of Prop. 4.2 on `{-N,…,N}`;
+`lam` is a lower bound for all eigenvalues of `Q` (`hlam`) and is an eigenvalue with eigenvector `ξ ≠ 0`
+(so `lam` is the minimum eigenvalue); it is simple (`hsimple`: its eigenspace is `ℝ ξ`), and `ξ` is even.
+Then `P` has only real roots and `ξ̂` has only real zeros. -/
+STMT: theorem theorem_5_6_eig (N : ℕ) (Q : Matrix (Idx N) (Idx N) ℝ) (a b : Idx N → ℝ)
+    (hform : IsTrigForm N Q a b) (hH : Q.IsHermitian) (lam : ℝ)
+    (hlam : ∀ i, lam ≤ hH.eigenvalues i) (ξ : Idx N → ℝ) (hξ : Q *ᵥ ξ = lam • ξ) (hξ0 : ξ ≠ 0)
+    (hsimple : ∀ v : Idx N → ℝ, Q *ᵥ v = lam • v → ∃ c : ℝ, v = c • ξ)
+    (hev : ∀ i, ξ i.neg = ξ i) :
+    (∀ s : ℂ, Ppoly (fun i : Idx N => ((i.1 : ℤ) : ℝ)) ξ s = 0 → s.im = 0) ∧
+    (∀ z : ℂ, trigFT (fun i : Idx N => i.1) ξ z = 0 → z.im = 0) := by
+
+=== RH.ConnesVS.trigFT_differentiableOn (src ConnesVS.trigFT_differentiableOn, line 469)
+DOC: <none>
+STMT: theorem trigFT_differentiableOn (k : ι → ℤ) (ξ : ι → ℝ) :
+    DifferentiableOn ℂ (trigFT k ξ) {z : ℂ | z.im ≠ 0} := by
+
+=== RH.ConnesVS.upper_halfplane_zeroFree_limit (src ConnesVS.upper_halfplane_zeroFree_limit, line 487)
+DOC: /-- Zero-free on the open upper half-plane survives locally uniform limits (Hurwitz). -/
+STMT: theorem upper_halfplane_zeroFree_limit (F : ℕ → ℂ → ℂ) (f : ℂ → ℂ)
+    (hF : ∀ n, DifferentiableOn ℂ (F n) {z : ℂ | 0 < z.im})
+    (hFne : ∀ n, ∀ z : ℂ, 0 < z.im → F n z ≠ 0)
+    (hconv : TendstoLocallyUniformlyOn F f atTop {z : ℂ | 0 < z.im})
+    {z₁ : ℂ} (hz₁ : 0 < z₁.im) (hf : f z₁ ≠ 0) : ∀ z : ℂ, 0 < z.im → f z ≠ 0 := by
+
+=== RH.ConnesVS.lower_halfplane_zeroFree_limit (src ConnesVS.lower_halfplane_zeroFree_limit, line 497)
+DOC: /-- Same for the open lower half-plane. -/
+STMT: theorem lower_halfplane_zeroFree_limit (F : ℕ → ℂ → ℂ) (f : ℂ → ℂ)
+    (hF : ∀ n, DifferentiableOn ℂ (F n) {z : ℂ | z.im < 0})
+    (hFne : ∀ n, ∀ z : ℂ, z.im < 0 → F n z ≠ 0)
+    (hconv : TendstoLocallyUniformlyOn F f atTop {z : ℂ | z.im < 0})
+    {z₁ : ℂ} (hz₁ : z₁.im < 0) (hf : f z₁ ≠ 0) : ∀ z : ℂ, z.im < 0 → f z ≠ 0 := by
+
+=== RH.ConnesVS.limit_real_zeros (src ConnesVS.limit_real_zeros, line 509)
+DOC: /-- **Step (iii), abstract form.**  Let `F_n = ξ̂_n` be the Fourier transforms of trigonometric
+polynomials `ξ_n` on `{-N_n,…,N_n}` having only real zeros, converging locally uniformly on both open
+half-planes to `f`, with `f` not identically zero on either half-plane.  Then `f` has only real zeros. -/
+STMT: theorem limit_real_zeros (N : ℕ → ℕ) (ξ : ∀ n, Idx (N n) → ℝ)
+    (hreal : ∀ n z, trigFT (fun i : Idx (N n) => i.1) (ξ n) z = 0 → z.im = 0)
+    (f : ℂ → ℂ)
+    (hconvU : TendstoLocallyUniformlyOn (fun n => trigFT (fun i : Idx (N n) => i.1) (ξ n)) f atTop
+      {z : ℂ | 0 < z.im})
+    (hconvL : TendstoLocallyUniformlyOn (fun n => trigFT (fun i : Idx (N n) => i.1) (ξ n)) f atTop
+      {z : ℂ | z.im < 0})
+    (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ f z₁ ≠ 0) (hL : ∃ z₁ : ℂ, z₁.im < 0 ∧ f z₁ ≠ 0) :
+    ∀ z : ℂ, f z = 0 → z.im = 0 := by
+
+=== RH.ConnesVS.trigFT_eq_ftOn01 (src ConnesVS.trigFT_eq_ftOn01, line 541)
+DOC: <none>
+STMT: theorem trigFT_eq_ftOn01 (k : ι → ℤ) (ξ : ι → ℝ) (z : ℂ) :
+    trigFT k ξ z = ftOn01 (trigPoly k ξ) z := rfl
+
+=== RH.ConnesVS.trigPoly_continuous (src ConnesVS.trigPoly_continuous, line 544)
+DOC: <none>
+STMT: theorem trigPoly_continuous (k : ι → ℤ) (ξ : ι → ℝ) : Continuous (trigPoly k ξ) := by
+
+=== RH.ConnesVS.norm_kernel_le (src ConnesVS.norm_kernel_le, line 548)
+DOC: <none>
+STMT: theorem norm_kernel_le (z : ℂ) (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) :
+    ‖Complex.exp (-(Complex.I * z * (t : ℂ)))‖ ≤ Real.exp ‖z‖ := by
+
+=== RH.ConnesVS.ft_diff_le (src ConnesVS.ft_diff_le, line 563)
+DOC: <none>
+STMT: theorem ft_diff_le (p g : ℝ → ℂ) (hp : Continuous p)
+    (hg : IntervalIntegrable g volume 0 1) (z : ℂ) :
+    ‖ftOn01 p z - ftOn01 g z‖ ≤ Real.exp ‖z‖ * ∫ t in (0:ℝ)..1, ‖p t - g t‖ := by
+
+=== RH.ConnesVS.tendstoLocallyUniformly_of_L1 (src ConnesVS.tendstoLocallyUniformly_of_L1, line 589)
+DOC: /-- **L¹ convergence of the functions on `[0,1]` ⟹ locally uniform convergence of the transforms.**
+(L² convergence implies L¹ convergence on `[0,1]`.) -/
+STMT: theorem tendstoLocallyUniformly_of_L1 (p : ℕ → ℝ → ℂ) (hp : ∀ n, Continuous (p n))
+    (g : ℝ → ℂ) (hg : IntervalIntegrable g volume 0 1)
+    (hL1 : Tendsto (fun n => ∫ t in (0:ℝ)..1, ‖p n t - g t‖) atTop (𝓝 0)) :
+    TendstoLocallyUniformlyOn (fun n => ftOn01 (p n)) (ftOn01 g) atTop Set.univ := by
+
+=== RH.ConnesVS.theorem_6_1_of_approx (src ConnesVS.theorem_6_1_of_approx, line 623)
+DOC: /-- **Theorem 6.1 (Connes--van Suijlekom), reduced to its approximation step.**
+Suppose `g ∈ L¹[0,1]` (for the paper `g = ξ`, the even ground state) is an `L¹[0,1]`-limit of
+trigonometric polynomials `ξ_n` that are, for each `n`, the even kernel generator of a positive
+semidefinite matrix `Q_n` of the form of Prop. 4.2 on `{-N_n,…,N_n}` with one-dimensional kernel
+(i.e. `ξ_n` is the simple even ground state of the finite truncation after the shift by `λ_n`).
+If `ĝ` is not identically zero on either open half-plane, then every zero of `ĝ` is real.
+The hypothesis "`∃` such `Q_n, ξ_n` with `ξ_n → g`" is exactly what the paper's min-max argument
+(§6 of the paper, Steps 1-7) produces from the simple isolated ground state; the coefficient-picture
+version of that step is `approx_step` below (L¹ version kept here for the function picture). -/
+STMT: theorem theorem_6_1_of_approx (N : ℕ → ℕ) (Q : ∀ n, Matrix (Idx (N n)) (Idx (N n)) ℝ)
+    (a b : ∀ n, Idx (N n) → ℝ) (hform : ∀ n, IsTrigForm (N n) (Q n) (a n) (b n))
+    (hQ : ∀ n, (Q n).PosSemidef) (ξ : ∀ n, Idx (N n) → ℝ) (hξ : ∀ n, Q n *ᵥ ξ n = 0)
+    (hker : ∀ n, ∀ v : Idx (N n) → ℝ, Q n *ᵥ v = 0 → ∃ c : ℝ, v = c • ξ n)
+    (hξ0 : ∀ n, ξ n ≠ 0) (hev : ∀ n i, ξ n i.neg = ξ n i)
+    (g : ℝ → ℂ) (hg : IntervalIntegrable g volume 0 1)
+    (hL1 : Tendsto (fun n => ∫ t in (0:ℝ)..1,
+      ‖trigPoly (fun i : Idx (N n) => i.1) (ξ n) t - g t‖) atTop (𝓝 0))
+    (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ ftOn01 g z₁ ≠ 0) (hL : ∃ z₁ : ℂ, z₁.im < 0 ∧ ftOn01 g z₁ ≠ 0) :
+    ∀ z : ℂ, ftOn01 g z = 0 → z.im = 0 := by
+
+=== RH.ConnesVS.limit_critical_line (src ConnesVS.limit_critical_line, line 645)
+DOC: /-- The critical-line coordinate `s ↦ z = i (s - 1/2)` sends `Re s > 1/2` to the upper half-plane
+and the critical line to `ℝ`. -/
+STMT: theorem limit_critical_line (N : ℕ → ℕ) (ξ : ∀ n, Idx (N n) → ℝ)
+    (hreal : ∀ n z, trigFT (fun i : Idx (N n) => i.1) (ξ n) z = 0 → z.im = 0)
+    (f : ℂ → ℂ)
+    (hconv : TendstoLocallyUniformlyOn
+      (fun n s => trigFT (fun i : Idx (N n) => i.1) (ξ n) (Complex.I * (s - 1 / 2)))
+      (fun s => f (Complex.I * (s - 1 / 2))) atTop {s : ℂ | 1 / 2 < s.re})
+    (h2 : f (Complex.I * (2 - 1 / 2)) ≠ 0) :
+    ∀ s : ℂ, 1 / 2 < s.re → f (Complex.I * (s - 1 / 2)) ≠ 0 := by
+
+=== RH.ConnesVS.spec_coords (src ConnesVS.spec_coords, line 679)
+DOC: /-- Spectral coordinates: a real-orthonormal eigenbasis as plain functions. -/
+STMT: theorem spec_coords (A : Matrix ι ι ℝ) (hH : A.IsHermitian) :
+    ∃ (e : ι → ι → ℝ) (μ : ι → ℝ),
+      (∀ i j, e i ⬝ᵥ e j = if i = j then 1 else 0) ∧
+      (∀ i, A *ᵥ e i = μ i • e i) ∧
+      (∀ v : ι → ℝ, v = ∑ i, (e i ⬝ᵥ v) • e i) := by
+
+=== RH.ConnesVS.dot_expand (src ConnesVS.dot_expand, line 709)
+DOC: <none>
+STMT: theorem dot_expand (v w : ι → ℝ) : v ⬝ᵥ w = ∑ i, (e i ⬝ᵥ v) * (e i ⬝ᵥ w) := by
+
+=== RH.ConnesVS.coord_Av (src ConnesVS.coord_Av, line 716)
+DOC: <none>
+STMT: theorem coord_Av (v : ι → ℝ) (j : ι) : e j ⬝ᵥ A *ᵥ v = μ j * (e j ⬝ᵥ v) := by
+
+=== RH.ConnesVS.quad_expand (src ConnesVS.quad_expand, line 727)
+DOC: <none>
+STMT: theorem quad_expand (v : ι → ℝ) : v ⬝ᵥ A *ᵥ v = ∑ i, μ i * (e i ⬝ᵥ v) ^ 2 := by
+
+=== RH.ConnesVS.rayleigh_ritz (src ConnesVS.rayleigh_ritz, line 738)
+DOC: /-- **Finite Rayleigh--Ritz / min-max step** (paper §6, Steps 4-6).  If `A ≥ lam`, `A ≥ lam + δ` on the
+hyperplane `w^⊥`, and a unit trial vector `u` has `u·Au < lam + ε ≤ lam + δ`, then the lowest eigenvalue
+`lam'` of `A` is simple, lies in `[lam, lam+ε)`, and its unit eigenvector `f` (sign chosen with `u·f ≥ 0`)
+satisfies `δ (1 - (u·f)²) < ε`. -/
+STMT: theorem rayleigh_ritz (A : Matrix ι ι ℝ) (hH : A.IsHermitian) (lam δ ε : ℝ) (hε : 0 < ε)
+    (hεδ : ε ≤ δ) (w : ι → ℝ)
+    (ha : ∀ v : ι → ℝ, lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v)
+    (hb : ∀ v : ι → ℝ, v ⬝ᵥ w = 0 → (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v)
+    (u : ι → ℝ) (hu1 : u ⬝ᵥ u = 1) (huA : u ⬝ᵥ A *ᵥ u < lam + ε) :
+    ∃ (lam' : ℝ) (f : ι → ℝ), f ⬝ᵥ f = 1 ∧ A *ᵥ f = lam' • f ∧ lam ≤ lam' ∧ lam' < lam + ε ∧
+      (∀ v : ι → ℝ, lam' * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v) ∧
+      (∀ v : ι → ℝ, A *ᵥ v = lam' • v → ∃ c : ℝ, v = c • f) ∧
+      0 ≤ u ⬝ᵥ f ∧ (u ⬝ᵥ f) ^ 2 ≤ 1 ∧ δ * (1 - (u ⬝ᵥ f) ^ 2) < ε := by
+
+=== RH.ConnesVS.summable_inv_one_add_sq (src ConnesVS.summable_inv_one_add_sq, line 862)
+DOC: <none>
+STMT: theorem summable_inv_one_add_sq : Summable (fun k : ℤ => 1 / (1 + (k : ℝ) ^ 2)) := by
+
+=== RH.ConnesVS.hk_sq_bound (src ConnesVS.hk_sq_bound, line 872)
+DOC: <none>
+STMT: theorem hk_sq_bound (y₀ R : ℝ) (hy : 0 < y₀) (z : ℂ) (hz1 : y₀ ≤ |z.im|) (hz2 : ‖z‖ ≤ R) (k : ℤ) :
+    ‖hk z k‖ ^ 2 ≤ ((Real.exp R + 1) ^ 2 * (1 / y₀ ^ 2 + 1 / (2 * Real.pi ^ 2) +
+        R ^ 2 / (2 * Real.pi ^ 2 * y₀ ^ 2))) * (1 / (1 + (k : ℝ) ^ 2)) := by
+
+=== RH.ConnesVS.summable_mul_bound (src ConnesVS.summable_mul_bound, line 930)
+DOC: <none>
+STMT: theorem summable_mul_bound (d : ℤ → ℝ) (h : ℤ → ℂ) (B : ℝ)
+    (hh : ∀ k, ‖h k‖ ^ 2 ≤ B * (1 / (1 + (k : ℝ) ^ 2))) (hd : Summable fun k => d k ^ 2)
+    (t : ℝ) (ht : 0 < t) :
+    Summable (fun k => ‖(d k : ℂ) * h k‖) ∧
+    ‖∑' k, (d k : ℂ) * h k‖ ≤
+      t / 2 * ∑' k, d k ^ 2 + B * (∑' k : ℤ, 1 / (1 + (k : ℝ) ^ 2)) / (2 * t) := by
+
+=== RH.ConnesVS.tendstoLocallyUniformlyOn_ftl2 (src ConnesVS.tendstoLocallyUniformlyOn_ftl2, line 963)
+DOC: /-- **ℓ² convergence of coefficients gives locally uniform convergence of the transforms**
+on the (open) set `{Im z ≠ 0}`. -/
+STMT: theorem tendstoLocallyUniformlyOn_ftl2 (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (x : ℕ → ℤ → ℝ) (hx : ∀ n, Summable fun k => x n k ^ 2)
+    (hlim : Tendsto (fun n => ∑' k, (x n k - ξ k) ^ 2) atTop (𝓝 0)) :
+    TendstoLocallyUniformlyOn (fun n z => ∑' k, (x n k : ℂ) * hk z k) (ftl2 ξ) atTop
+      {z : ℂ | z.im ≠ 0} := by
+
+=== RH.ConnesVS.hk_neg (src ConnesVS.hk_neg, line 1016)
+DOC: <none>
+STMT: theorem hk_neg (z : ℂ) (hz : z.im ≠ 0) (k : ℤ) :
+    hk (-z) k = Complex.exp (Complex.I * z) * hk z (-k) := by
+
+=== RH.ConnesVS.ftl2_neg (src ConnesVS.ftl2_neg, line 1035)
+DOC: <none>
+STMT: theorem ftl2_neg (ξ : ℤ → ℝ) (hev : ∀ k, ξ (-k) = ξ k) (z : ℂ) (hz : z.im ≠ 0) :
+    ftl2 ξ (-z) = Complex.exp (Complex.I * z) * ftl2 ξ z := by
+
+=== RH.ConnesVS.psd_sub_of_lower (src ConnesVS.psd_sub_of_lower, line 1050)
+DOC: <none>
+STMT: theorem psd_sub_of_lower (A : Matrix ι ι ℝ) (hH : A.IsHermitian) (lam : ℝ)
+    (h : ∀ v : ι → ℝ, lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v) :
+    (A - lam • (1 : Matrix ι ι ℝ)).PosSemidef := by
+
+=== RH.ConnesVS.mulVec_comp_involutive (src ConnesVS.mulVec_comp_involutive, line 1064)
+DOC: <none>
+STMT: theorem mulVec_comp_involutive (A : Matrix ι ι ℝ) (σ : ι → ι) (hσ : Function.Involutive σ)
+    (hA : ∀ i j, A (σ i) (σ j) = A i j) (v : ι → ℝ) :
+    A *ᵥ (v ∘ σ) = (A *ᵥ v) ∘ σ := by
+
+=== RH.ConnesVS.sum_comp_invol (src ConnesVS.sum_comp_invol, line 1075)
+DOC: <none>
+STMT: theorem sum_comp_invol (σ : ι → ι) (hσ : Function.Involutive σ) (g : ι → ℝ) :
+    ∑ i, g (σ i) = ∑ i, g i := by
+
+=== RH.ConnesVS.even_of_simple (src ConnesVS.even_of_simple, line 1080)
+DOC: <none>
+STMT: theorem even_of_simple (A : Matrix ι ι ℝ) (σ : ι → ι) (hσ : Function.Involutive σ)
+    (hA : ∀ i j, A (σ i) (σ j) = A i j) (lam' : ℝ) (f : ι → ℝ) (hf1 : f ⬝ᵥ f = 1)
+    (hfe : A *ᵥ f = lam' • f) (hsimple : ∀ v : ι → ℝ, A *ᵥ v = lam' • v → ∃ c : ℝ, v = c • f)
+    (u : ι → ℝ) (hu : ∀ i, u (σ i) = u i) (δ ε c0 : ℝ) (hδ : 0 < δ) (hεδ : ε ≤ δ)
+    (hlt : δ * (1 - c0 ^ 2) < ε) (hc0 : u ⬝ᵥ f = c0) : ∀ i, f (σ i) = f i := by
+
+=== RH.ConnesVS.SpecialQ.symm (src ConnesVS.SpecialQ.symm, line 1126)
+DOC: <none>
+STMT: theorem SpecialQ.symm {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (m n : ℤ) :
+    q m n = q n m := by
+
+=== RH.ConnesVS.SpecialQ.neg (src ConnesVS.SpecialQ.neg, line 1136)
+DOC: <none>
+STMT: theorem SpecialQ.neg {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (m n : ℤ) :
+    q (-m) (-n) = q m n := by
+
+=== RH.ConnesVS.trunc_herm (src ConnesVS.trunc_herm, line 1152)
+DOC: <none>
+STMT: theorem trunc_herm {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (N : ℕ) :
+    (trunc q N).IsHermitian := by
+
+=== RH.ConnesVS.trunc_neg (src ConnesVS.trunc_neg, line 1158)
+DOC: <none>
+STMT: theorem trunc_neg {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (N : ℕ) (i j : Idx N) :
+    trunc q N i.neg j.neg = trunc q N i j := by
+
+=== RH.ConnesVS.trunc_sub_isTrigForm (src ConnesVS.trunc_sub_isTrigForm, line 1163)
+DOC: <none>
+STMT: theorem trunc_sub_isTrigForm {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (N : ℕ) (lam : ℝ) :
+    IsTrigForm N (trunc q N - lam • (1 : Matrix (Idx N) (Idx N) ℝ))
+      (fun i => a i.1 - lam) (fun i => b i.1) :=
+
+=== RH.ConnesVS.extZ_apply (src ConnesVS.extZ_apply, line 1177)
+DOC: <none>
+STMT: theorem extZ_apply {N : ℕ} (v : Idx N → ℝ) (i : Idx N) : extZ v i.1 = v i := by
+
+=== RH.ConnesVS.extZ_zero (src ConnesVS.extZ_zero, line 1180)
+DOC: <none>
+STMT: theorem extZ_zero {N : ℕ} (v : Idx N → ℝ) (k : ℤ) (hk : k ∉ Finset.Icc (-(N : ℤ)) N) :
+    extZ v k = 0 := by
+
+=== RH.ConnesVS.tsum_extZ (src ConnesVS.tsum_extZ, line 1184)
+DOC: <none>
+STMT: theorem tsum_extZ {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [T2Space M] (N : ℕ)
+    (φ : ℤ → M) (hφ : ∀ k ∉ Finset.Icc (-(N : ℤ)) N, φ k = 0) :
+    ∑' k, φ k = ∑ i : Idx N, φ i.1 := by
+
+=== RH.ConnesVS.summable_extZ_sq (src ConnesVS.summable_extZ_sq, line 1190)
+DOC: <none>
+STMT: theorem summable_extZ_sq {N : ℕ} (v : Idx N → ℝ) : Summable fun k => (extZ v k) ^ 2 :=
+
+=== RH.ConnesVS.summable_extZ_sub_sq (src ConnesVS.summable_extZ_sub_sq, line 1194)
+DOC: <none>
+STMT: theorem summable_extZ_sub_sq {N : ℕ} (v w : Idx N → ℝ) :
+    Summable fun k => (extZ v k - extZ w k) ^ 2 :=
+
+=== RH.ConnesVS.tsum_extZ_sub_sq (src ConnesVS.tsum_extZ_sub_sq, line 1199)
+DOC: <none>
+STMT: theorem tsum_extZ_sub_sq {N : ℕ} (f g : Idx N → ℝ) :
+    ∑' k, (extZ f k - extZ g k) ^ 2 = (f - g) ⬝ᵥ (f - g) := by
+
+=== RH.ConnesVS.trigFT_extZ (src ConnesVS.trigFT_extZ, line 1204)
+DOC: <none>
+STMT: theorem trigFT_extZ {N : ℕ} (f : Idx N → ℝ) (z : ℂ) (hz : z.im ≠ 0) :
+    trigFT (fun i : Idx N => i.1) f z = ∑' k, (extZ f k : ℂ) * hk z k := by
+
+=== RH.ConnesVS.ground_state_step (src ConnesVS.ground_state_step, line 1211)
+DOC: /-- One step of the min-max argument: a trial vector produces the simple even ground state of `Q_N`. -/
+STMT: theorem ground_state_step {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ)
+    (hδ : 0 < δ) (ξ : ℤ → ℝ)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (N : ℕ) (ε : ℝ) (hε : 0 < ε) (hεδ : ε ≤ δ) (u : Idx N → ℝ) (hue : ∀ i, u i.neg = u i)
+    (hu1 : u ⬝ᵥ u = 1) (huA : u ⬝ᵥ trunc q N *ᵥ u < lam + ε) :
+    ∃ (lam' : ℝ) (f : Idx N → ℝ),
+      (trunc q N - lam' • (1 : Matrix (Idx N) (Idx N) ℝ)).PosSemidef ∧
+      (trunc q N - lam' • (1 : Matrix (Idx N) (Idx N) ℝ)) *ᵥ f = 0 ∧
+      (∀ v : Idx N → ℝ, (trunc q N - lam' • (1 : Matrix (Idx N) (Idx N) ℝ)) *ᵥ v = 0 →
+        ∃ c : ℝ, v = c • f) ∧
+      f ≠ 0 ∧ (∀ i, f i.neg = f i) ∧ (f - u) ⬝ᵥ (f - u) < 2 * ε / δ := by
+
+=== RH.ConnesVS.approx_step (src ConnesVS.approx_step, line 1249)
+DOC: /-- **The approximation step of Theorem 6.1** (paper §6, Steps 1-8), in coefficient language.
+The three hypotheses are (H1) `𝔮 ≥ lam` on every `E_N`, (H2) the gap `𝔮 ≥ lam + δ` on `E_N ∩ ξ^⊥`,
+(H3) even unit trial vectors `u` in `E_N` with `‖u - ξ‖₂ < ε` and `𝔮(u) < lam + ε`.
+Conclusion: finite even simple ground states of `Q_N - lam_N` whose transforms converge to `ftl2 ξ`. -/
+STMT: theorem approx_step {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ) (hδ : 0 < δ)
+    (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H3 : ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
+      ∑' k, (extZ u k - ξ k) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc q N *ᵥ u < lam + ε) :
+    ∃ (N : ℕ → ℕ) (lamN : ℕ → ℝ) (ξN : ∀ n, Idx (N n) → ℝ),
+      (∀ n, (trunc q (N n) - lamN n • (1 : Matrix (Idx (N n)) (Idx (N n)) ℝ)).PosSemidef) ∧
+      (∀ n, (trunc q (N n) - lamN n • (1 : Matrix (Idx (N n)) (Idx (N n)) ℝ)) *ᵥ ξN n = 0) ∧
+      (∀ n, ∀ v : Idx (N n) → ℝ,
+        (trunc q (N n) - lamN n • (1 : Matrix (Idx (N n)) (Idx (N n)) ℝ)) *ᵥ v = 0 →
+          ∃ c : ℝ, v = c • ξN n) ∧
+      (∀ n, ξN n ≠ 0) ∧ (∀ n i, ξN n i.neg = ξN n i) ∧
+      TendstoLocallyUniformlyOn (fun n => trigFT (fun i : Idx (N n) => i.1) (ξN n)) (ftl2 ξ)
+        atTop {z : ℂ | z.im ≠ 0} := by
+
+=== RH.ConnesVS.theorem_6_1 (src ConnesVS.theorem_6_1, line 1326)
+DOC: /-- **Theorem 6.1 of Connes--van Suijlekom** (Hilbert-space-free form): in the coefficient picture, with
+`ξ ∈ ℓ²(ℤ)` the Fourier coefficients of the even ground state, every zero of its Fourier transform
+`ftl2 ξ(z) = ∫₀¹ ξ(t) e^{-izt} dt` is real, provided it is not identically zero on the upper half-plane (`hU`; automatic for `ξ ≠ 0`, not formalized). -/
+STMT: theorem theorem_6_1 {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ) (hδ : 0 < δ)
+    (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H3 : ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
+      ∑' k, (extZ u k - ξ k) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc q N *ᵥ u < lam + ε)
+    (hev : ∀ k, ξ (-k) = ξ k) (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ ftl2 ξ z₁ ≠ 0) :
+    ∀ z : ℂ, ftl2 ξ z = 0 → z.im = 0 := by
+

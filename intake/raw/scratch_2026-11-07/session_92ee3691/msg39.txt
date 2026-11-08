@@ -1,0 +1,17 @@
+node: unit 39 — the line count / explicit-formula / Lagarias route, 92 nodes, docstrings reviewed (Tom: "okay this will take forever though to do are you going to deploy agents to work in parralel")
+
+line_count/Wire.lean (canonical for the Lagarias / count / Poisson / tie / NaturalOfMeasure stack: riemannHypothesis_iff_count,
+riemannHypothesis_iff_poisson, Lagarias's criterion rh_iff_re_logDeriv_xi_nonneg, riemannHypothesis_of_weil_eq_onLine,
+riemannHypothesis_of_measure / _of_density) and hammer/DLadderMap. Spec written by a Sonnet agent from
+dag/triage/B3_linecount_ef.md; superseded copies (LineCount, Tie, PoissonCount, XiReflect, XiLine, NaturalOfMeasure,
+EFBridge, ZetaPoleDoor) not filed; HodgeOfDensity filed once inside WeilCohnElkies (unit 40); CollapseBridge deferred (needs
+a private explicit-formula theorem promoted first). Wire's first part is at root namespace: 70 bare names, checked free in
+Mathlib and the DAG. Docstrings reviewed (dag/triage/docstrings_u39.tsv: 2 false, 15 stale replaced, 34 written).
+Pipeline: vendor.py handles node names without a namespace.
+
+- axioms: 92 nodes [propext, Classical.choice, Quot.sound]
+- lake build ok (14068); forbidden-scan clean; lock-check ok (1819); receipts-index ok; blueprint ok (c42)
+- FinalCheck as expected: [propext, sorryAx, Classical.choice, Quot.sound]; the one open input is still widen_core
+- ROUTES, graph and viewer regenerated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

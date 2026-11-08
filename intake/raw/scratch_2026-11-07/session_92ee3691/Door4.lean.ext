@@ -1,0 +1,114 @@
+FILE intake/raw/plans_2026-11-01/doors/door4/Door4.lean 542
+L26 [theorem] RH.Door4.rh_of_thesisRH  || IN_DAG RH.Hub.mathlibRH_imp_thesisRH [Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH]; P2MW.S_RH_Hub_mathlibRH_imp_thesisRH.solution [Solutions.S_RH_Hub_m
+   theorem rh_of_thesisRH (h : RH.Thesis.RiemannHypothesis) : _root_.RiemannHypothesis 
+   DOC:/-- The thesis's RH implies Mathlib's. -/
+L34 [theorem] RH.Door4.casimir_re  || COPY_IN_OTHER_INTAKE RH.Paths.Casimir.casimir_re [intake/raw/plans_2026-11-01/paths/Casimir.lean]; RH.Paths.Scattering.casimir_re' [intake/raw/plans_2
+   theorem casimir_re (s : ℂ) : (casimir s).re = s.re - s.re ^ 2 + s.im ^ 2 
+   DOC:
+L37 [theorem] RH.Door4.casimir_im  || IN_DAG RH.Thesis.GraphCasimir.casimir_im_eq [Vendor.Nov01.GraphCasimir]; RH.Paths.Casimir.casimir_im [intake/raw/plans_2026-11-01/paths/Casimir.lean];
+   theorem casimir_im (s : ℂ) : (casimir s).im = s.im * (1 - 2 * s.re) 
+   DOC:
+L41 [theorem] RH.Door4.casimir_floor_iff  || COPY_IN_OTHER_INTAKE RH.Paths.Casimir.casimir_floor_iff [intake/raw/plans_2026-11-01/paths/Casimir.lean]; RH.Paths.Scattering.casimir_floor_iff' [inta
+   theorem casimir_floor_iff (s : ℂ) : ((casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re) ↔ s.re = 1 / 2 
+   DOC:/-- The floor `C ∈ ℝ, C ≥ 1/4` is the critical line (copied from `paths/Casimir.lean`). -/
+L54 [def] RH.Door4.CasimirTransfer 
+L60 [theorem] RH.Door4.rh_of_casimirTransfer  || COPY_IN_OTHER_INTAKE RH.Paths.Casimir.rh_of_casimirTransfer [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+   theorem rh_of_casimirTransfer (h : CasimirTransfer) : RH.Thesis.RiemannHypothesis 
+   DOC:/-- The floor is closed, so a Casimir transfer gives RH. -/
+L74 [theorem] RH.Door4.casimirTransfer_of_rh  || NEW 
+   theorem casimirTransfer_of_rh (h : RH.Thesis.RiemannHypothesis) : CasimirTransfer 
+   DOC:/-- **The converse is trivial: the Casimir transfer is not a reason, it IS RH.** Take the constant sequence. -/
+L79 [theorem] RH.Door4.casimirTransfer_iff_rh  || NEW 
+   theorem casimirTransfer_iff_rh : CasimirTransfer ↔ RH.Thesis.RiemannHypothesis 
+   DOC:
+L82 [theorem] RH.Door4.rh_of_casimirTransfer_mathlib  || COPY_IN_OTHER_INTAKE RH.Paths.Casimir.rh_of_casimirTransfer [intake/raw/plans_2026-11-01/paths/Casimir.lean]
+   theorem rh_of_casimirTransfer_mathlib (h : CasimirTransfer) : _root_.RiemannHypothesis 
+   DOC:
+L88 [def] RH.Door4.IharaRoot 
+L92 [theorem] RH.Door4.normSq_of_ihara_quadratic  || IN_DAG RH.Thesis.Ramanujan167.ihara_root_on_circle [Theorems.Thm_RH_Thesis_Ramanujan167_ihara_root_on_circle]; P2MW.S_RH_Thesis_Ramanujan167_ihara_roo
+   theorem normSq_of_ihara_quadratic {lam : ℝ} (hl : lam ^ 2 ≤ 8) {u : ℂ} (hu : 2 * u ^ 2 - lam * u + 1 = 0) : Complex.normSq u = 1 / 2 
+   DOC:/-- Ramanujan: `lam^2 ≤ 8` forces `|u|^2 = 1/2` for every root of `2u^2 - lam u + 1`. -/
+L113 [theorem] RH.Door4.re_half_of_normSq  || COPY_IN_OTHER_INTAKE RH.Paths.Casimir.re_half_of_normSq [intake/raw/plans_2026-11-01/paths/Casimir.lean]; RH.Paths.Scattering.re_half_of_normSq [intak
+   theorem re_half_of_normSq (s : ℂ) (h : Complex.normSq ((2 : ℂ) ^ (-s)) = 1 / 2) : s.re = 1 / 2 
+   DOC:
+L126 [theorem] RH.Door4.casimir_floor_of_ramanujan  || NEW 
+   theorem casimir_floor_of_ramanujan {lam : ℝ} (hl : lam ^ 2 ≤ 8) {s : ℂ} (hs : IharaRoot lam s) : (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re 
+   DOC:/-- **Any Ramanujan eigenvalue puts its Ihara roots on the floor.** -/
+L138 [lemma] RH.Door4.summable_hadamard_term  || NEW 
+   lemma summable_hadamard_term (s : ℝ) (hs : s < 0 ∨ 1 < s) : Summable (fun u : XiZeros => (xiDivisor u.val : ℂ) * (1 / ((s : ℂ) - u.val) + 1 / u.val)) 
+   DOC:/-- For real `s` outside `[0,1]` the Hadamard terms `m_ρ (1/(s-ρ) + 1/ρ)` are summable. -/
+L182 [lemma] RH.Door4.xi_ne_zero_real  || NEW 
+   lemma xi_ne_zero_real (s : ℝ) (hs : s < 0 ∨ 1 < s) : xi (s : ℂ) ≠ 0 
+   DOC:/-- `ξ` has no zero on the real axis outside `[0,1]`. -/
+L190 [lemma] RH.Door4.logDeriv_xi_one_sub  || IN_DAG RH.Shot.logDeriv_xi_one_sub [Theorems.Thm_RH_Shot_logDeriv_xi_one_sub]; P2MW.S_RH_Shot_logDeriv_xi_one_sub.solution [Solutions.S_RH_Shot_logDer
+   lemma logDeriv_xi_one_sub (s : ℂ) : logDeriv xi (1 - s) = - logDeriv xi s 
+   DOC:/-- The reflection on the log-derivative: `ξ'/ξ (1 - s) = - ξ'/ξ (s)`. -/
+L201 [theorem] RH.Door4.moment_zero_eq_logDeriv  || NEW 
+   theorem moment_zero_eq_logDeriv (a : ℝ) (ha : 1 < a) : moment (a * (1 - a)) 0 = logDeriv xi (a : ℂ) / (2 * (a : ℂ) - 1) 
+   DOC:/-- **The zero-moment of the Casimir atoms is the log-derivative of `ξ`** (explicit formula, Hadamard form): for `C₀ = a(1-a) < 0` (`a > 1`), `m_0(C₀) = ½ ∑_ρ m_ρ/(C(ρ) - C₀) = (ξ'/ξ)(a)/(2a-1)`. -/
+L251 [def] RH.Door4.archFactor 
+L253 [lemma] RH.Door4.xi_eq_archFactor_mul  || NEW 
+   lemma xi_eq_archFactor_mul {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hre : 0 < s.re) : xi s = archFactor s * riemannZeta s 
+   DOC:
+L263 [lemma] RH.Door4.archFactor_differentiableAt  || NEW 
+   lemma archFactor_differentiableAt {s : ℂ} (hre : 0 < s.re) : DifferentiableAt ℂ archFactor s 
+   DOC:
+L275 [lemma] RH.Door4.archFactor_ne_zero  || NEW 
+   lemma archFactor_ne_zero {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hre : 0 < s.re) : archFactor s ≠ 0 
+   DOC:
+L281 [theorem] RH.Door4.logDeriv_xi_real  || NEW 
+   theorem logDeriv_xi_real (a : ℝ) (ha : 1 < a) : logDeriv xi (a : ℂ) = logDeriv archFactor (a : ℂ) + logDeriv riemannZeta (a : ℂ) 
+   DOC:/-- **The log-derivative of `ξ` splits into the archimedean part and `ζ'/ζ`** at real `a > 1`. -/
+L303 [theorem] RH.Door4.moment_zero_explicit  || NEW 
+   theorem moment_zero_explicit (a : ℝ) (ha : 1 < a) : moment (a * (1 - a)) 0 = (logDeriv archFactor (a : ℂ) - LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) (a : ℂ)) / (2 * (a : ℂ) - 1) 
+   DOC:/-- **The explicit formula for the zero Casimir moment (zero side = archimedean part + prime side).** For `C₀ = a(1-a) < 0`, `m_0(C₀) = ½ ∑_ρ m_ρ/(C(ρ) - C₀) = (A'/A(a) - ∑_n Λ(n) n^{-a}) / (2a - 1)`. The prime side is the von Mangoldt function; no Brandt datu
+L328 [theorem] RH.Door4.hankel_posSemidef_of_atoms  || NEW 
+   theorem hankel_posSemidef_of_atoms {ι : Type} [Fintype ι] (w x : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (h : ℕ) : (hankel (fun k => ∑ i, (w i : ℂ) * (x i : ℂ) ^ k) h).PosSemidef 
+   DOC:/-- **Positive atoms give a PSD Hankel matrix** (at every finite level this is what Ramanujan buys). -/
+L340 [theorem] RH.Door4.isClosed_posSemidef  || NEW 
+   theorem isClosed_posSemidef (h : ℕ) : IsClosed {M : Matrix (Fin h) (Fin h) ℂ | M.PosSemidef} 
+   DOC:/-- The set of PSD matrices is closed. -/
+L352 [theorem] RH.Door4.hankel_posSemidef_of_tendsto  || NEW 
+   theorem hankel_posSemidef_of_tendsto {J : Type*} {l : Filter J} [l.NeBot] (m : J → ℕ → ℂ) (m' : ℕ → ℂ) (hlim : ∀ k, Tendsto (fun j => m j k) l (𝓝 (m' k))) (hpsd : ∀ j h, (hankel (m j) h).PosSemidef) (h : ℕ) : (hankel m' h).PosSemidef 
+   DOC:/-- Limits of PSD Hankel matrices (moment-wise, along any nontrivial filter) are PSD. -/
+L362 [theorem] RH.Door4.hankel_moment_posSemidef_of_rh  || NEW 
+   theorem hankel_moment_posSemidef_of_rh (hRH : RH.Thesis.RiemannHypothesis) (C₀ : ℝ) (hC : C₀ < 0) (h : ℕ) : (hankel (moment C₀) h).PosSemidef 
+   DOC:/-- **RH makes the full Casimir Hankel matrices PSD** (strengthens the sealed `det_hankel_mem_cone_of_rh` from determinants to positive semidefiniteness). -/
+L392 [theorem] RH.Door4.rh_of_hankel_moment_posSemidef SORRY || NEW 
+   theorem rh_of_hankel_moment_posSemidef (C₀ : ℝ) (hC : C₀ < 0) (hpsd : ∀ h, (hankel (moment C₀) h).PosSemidef) : RH.Thesis.RiemannHypothesis 
+   DOC:/-- **The converse, the one open lemma of the Hankel route (TRUE, RH-strength).** If the Casimir moment sequence of the zeros has all Hankel matrices PSD (at a single `C₀ < 0`), then RH. Proof sketch (not formalised): test with `p(x)` vanishing at all atoms of
+L397 [theorem] RH.Door4.hankel_psd_iff_rh  || NEW 
+   theorem hankel_psd_iff_rh (C₀ : ℝ) (hC : C₀ < 0) : (∀ h, (hankel (moment C₀) h).PosSemidef) ↔ RH.Thesis.RiemannHypothesis 
+   DOC:/-- **The Hankel route is exactly RH.** -/
+L413 [structure] RH.Door4.LevelAtoms 
+L422 [def] RH.Door4.LevelAtoms.moment 
+L427 [def] RH.Door4.LevelAtoms.ofIhara 
+L437 [theorem] RH.Door4.LevelAtoms.hankel_posSemidef  || NEW 
+   theorem LevelAtoms.hankel_posSemidef (L : LevelAtoms) {C₀ : ℝ} (hC : C₀ < 0) (h : ℕ) : (hankel (L.moment C₀) h).PosSemidef 
+   DOC:/-- **At every finite level the Casimir Hankel matrices are PSD** (positive atoms): this is the whole of what Ramanujan gives. -/
+L452 [def] RH.Door4.HankelLimit 
+L456 [theorem] RH.Door4.hankel_psd_of_hankelLimit  || NEW 
+   theorem hankel_psd_of_hankelLimit {C₀ : ℝ} (hC : C₀ < 0) (hL : HankelLimit C₀) (h : ℕ) : (hankel (moment C₀) h).PosSemidef 
+   DOC:/-- PSD passes to the limit. -/
+L464 [theorem] RH.Door4.rh_of_hankelLimit  || NEW 
+   theorem rh_of_hankelLimit {C₀ : ℝ} (hC : C₀ < 0) (hL : HankelLimit C₀) : RH.Thesis.RiemannHypothesis 
+   DOC:/-- **The tower route reduces RH to the limit statement `HankelLimit`** (sorry only through `rh_of_hankel_moment_posSemidef`). -/
+L468 [theorem] RH.Door4.rh_of_hankelLimit_mathlib  || NEW 
+   theorem rh_of_hankelLimit_mathlib {C₀ : ℝ} (hC : C₀ < 0) (hL : HankelLimit C₀) : _root_.RiemannHypothesis 
+   DOC:/-- Mathlib form. -/
+L474 [theorem] RH.Door4.hankelLimit_of_rh  || NEW 
+   theorem hankelLimit_of_rh (hRH : RH.Thesis.RiemannHypothesis) {C₀ : ℝ} (hC : C₀ < 0) : HankelLimit C₀ 
+   DOC:/-- **The limit statement is no weaker than RH (and no stronger):** under RH the finite exhaustions of the zero set are towers (positive atoms `C(ρ)`, weights `½ m_ρ`). Not formalised: bookkeeping of an exhaustion `S_j ↑ XiZeros` and `S_j ≃ Fin n_j`; the conte
+L508 [def] RH.Door4.BrandtZeroTrace 
+L514 [theorem] RH.Door4.hankelLimit_of_brandtZeroTrace  || NEW 
+   theorem hankelLimit_of_brandtZeroTrace {C₀ : ℝ} (h : BrandtZeroTrace C₀) : HankelLimit C₀ 
+   DOC:
+L519 [theorem] RH.Door4.rh_of_brandtZeroTrace  || NEW 
+   theorem rh_of_brandtZeroTrace {C₀ : ℝ} (hC : C₀ < 0) (h : BrandtZeroTrace C₀) : _root_.RiemannHypothesis 
+   DOC:/-- **The Brandt tower route gives Mathlib's RH** (all content in `BrandtZeroTrace` and the Hankel converse). -/
+L530 [theorem] RH.Door4.rh_of_mertensSqrt_mathlib  || IN_DAG RH.Thesis.MoebiusDoor.rh_of_mertensSqrt_vendored [Vendor.Nov01.MoebiusDoor]; RH.Thesis.MoebiusDoor.rh_of_mertensSqrt [Theorems.Thm_RH_Thesis_Mo
+   theorem rh_of_mertensSqrt_mathlib (h : MertensSqrt) : _root_.RiemannHypothesis 
+   DOC:
+L536 [theorem] RH.Door4.mertensSqrt_of_rh SORRY || NEW 
+   theorem mertensSqrt_of_rh (h : RH.Thesis.RiemannHypothesis) : MertensSqrt 
+   DOC:/-- Classical (Littlewood 1912, Titchmarsh 14.27): RH implies `M(x) = O(x^{1/2+ε})`. TRUE, not in Mathlib, needs Perron's formula and zero-density; with the sealed converse it makes the Mertens door an equivalence, so it adds no independent content. -/

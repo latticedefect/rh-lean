@@ -1,0 +1,5 @@
+FILE intake/raw/plans_2026-11-01/paths/SpecZCohomology.lean 52
+L33 [structure] RH.Paths.SpecZ.SpecZCohomology 
+L45 [theorem] RH.Paths.SpecZ.rh_of_specZCohomology  || NEW 
+   theorem rh_of_specZCohomology (C : SpecZCohomology) : _root_.RiemannHypothesis 
+   DOC:/-- **A cohomology meeting the specification gives RH**: the Weil form is a squared norm, hence nonnegative, on every photon-orthogonal window at every support, which is the sealed photon-free positivity. -/

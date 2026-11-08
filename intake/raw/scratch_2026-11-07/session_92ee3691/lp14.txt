@@ -1,0 +1,5 @@
+- PROVED (same day, `flt_laws/Order167.lean`, pure trio; Tom: "Yes, finish it"): **`isMaximalOrder_O`**: `ℤ⟨1, i,
+  (1 + j)/2, (i + k)/2⟩` is a maximal order of `ℍ[ℚ, −1, −167]` (FLT's `IsMaximalOrder`), and `isEichlerOrder_O`
+  (`IsEichlerOrder O 1`, the `hS` field of `Bridge167`). Via `trd_nrd_int` (integral ⟹ integral trace and norm),
+  `isIntegral_of_isOrder`, `coords_of_integral`. Open for `Bridge167`: `hdef` (ramified exactly at 167), `e` (class set
+  `≃ Fin 15`), `hT2` (`T₂ = brandt167`).

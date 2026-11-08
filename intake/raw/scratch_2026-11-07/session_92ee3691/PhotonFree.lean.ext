@@ -1,0 +1,13 @@
+FILE intake/raw/plans_2026-10-30/window_doors/PhotonFree.lean 66
+L8 [theorem] leaf_of_thesisRH  || -
+   theorem leaf_of_thesisRH (h : RiemannHypothesis.RiemannHypothesis) : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 
+   DOC:/-- The thesis's RH gives our leaf exactly (`RH.zeta_ne_zero_of_half_lt_re`'s statement). -/
+L16 [theorem] quad_nonneg_of_cs  || -
+   theorem quad_nonneg_of_cs {a b c t : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hb : b ^ 2 ≤ a * c) : 0 ≤ c * t ^ 2 + 2 * b * t + a 
+   DOC:/-- Elementary: a quadratic `a + 2bt + ct²` with `a, c ≥ 0` and `b² ≤ ac` is nonnegative. -/
+L31 [theorem] stability_of_photonFree_and_payment  || -
+   theorem stability_of_photonFree_and_payment (e : ℝ → ℝ → ℝ) (he : ∀ x, 1 < x → IsWindow x (e x)) (he1 : ∀ x, 1 < x → poleMoment (e x) = 1) (hfree : ∀ x, 1 < x → ∀ h, IsWindow x h → poleMoment h = 0 → 0 ≤ weilForm x h) (hpay : ∀ x, 1 < x → ∀ h, IsWindow x h → poleMoment h = 0 → (PairGram.weilFormBilinear x h (e x)) ^ 2 ≤ weilForm x h * weilForm x (e x)) (hepos : ∀ x, 1 < x → 0 ≤ weilForm x (e x)) : StabilityHypothesis 
+   DOC:/-- **Photon-free positivity plus the Cauchy–Schwarz payment along one photon window gives Stability.** Here `weilForm x g = weilFormBilinear x g g` and the cross term in the pencil expansion is `2 · weilFormBilinear`, exactly as the thesis's `weilForm_pencil`
+L52 [theorem] zeta_ne_zero_of_photonFree_and_payment  || -
+   theorem zeta_ne_zero_of_photonFree_and_payment (e : ℝ → ℝ → ℝ) (he : ∀ x, 1 < x → IsWindow x (e x)) (he1 : ∀ x, 1 < x → poleMoment (e x) = 1) (hfree : ∀ x, 1 < x → ∀ h, IsWindow x h → poleMoment h = 0 → 0 ≤ weilForm x h) (hpay : ∀ x, 1 < x → ∀ h, IsWindow x h → poleMoment h = 0 → (PairGram.weilFormBilinear x h (e x)) ^ 2 ≤ weilForm x h * weilForm x (e x)) (hepos : ∀ x, 1 < x → 0 ≤ weilForm x (e x)) : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 
+   DOC:

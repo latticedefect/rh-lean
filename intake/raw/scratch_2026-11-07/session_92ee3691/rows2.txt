@@ -1,0 +1,110 @@
+RH.Doubling.finrank_weight_sixteen|STALE|"Item 1b." is a numbering label from a plan, not a description|The space of level-one modular forms of weight 16 has complex dimension 2.|The space of level-one modular forms of weight 16 is 2-dimensional.
+RH.Doubling.coe_F16|MISSING|no docstring|`F16`, viewed as a function on the upper half-plane, is the fourth power of `E₄`.|F16 is E₄ to the fourth power as a function.
+RH.Doubling.qExpansion_F16|MISSING|no docstring|`qExpansion 1 F16 = (qExpansion 1 E₄) ^ 4`.|The q-expansion of F16 is the fourth power of the q-expansion of E₄.
+RH.Doubling.bp5|STALE|comment about the whole group of Bernoulli lemmas, not about this statement|`bernoulli' 5 = 0`.|The fifth Bernoulli number is 0.
+RH.Doubling.bp6|MISSING|no docstring|`bernoulli' 6 = 1/42`.|The sixth Bernoulli number is 1/42.
+RH.Doubling.bp7|MISSING|no docstring|`bernoulli' 7 = 0`.|The seventh Bernoulli number is 0.
+RH.Doubling.bp8|MISSING|no docstring|`bernoulli' 8 = -1/30`.|The eighth Bernoulli number is -1/30.
+RH.Doubling.bp9|MISSING|no docstring|`bernoulli' 9 = 0`.|The ninth Bernoulli number is 0.
+RH.Doubling.bp10|MISSING|no docstring|`bernoulli' 10 = 5/66`.|The tenth Bernoulli number is 5/66.
+RH.Doubling.bp11|MISSING|no docstring|`bernoulli' 11 = 0`.|The eleventh Bernoulli number is 0.
+RH.Doubling.bp12|MISSING|no docstring|`bernoulli' 12 = -691/2730`.|The twelfth Bernoulli number is -691/2730.
+RH.Doubling.bp13|MISSING|no docstring|`bernoulli' 13 = 0`.|The thirteenth Bernoulli number is 0.
+RH.Doubling.bp14|MISSING|no docstring|`bernoulli' 14 = 7/6`.|The fourteenth Bernoulli number is 7/6.
+RH.Doubling.bp15|MISSING|no docstring|`bernoulli' 15 = 0`.|The fifteenth Bernoulli number is 0.
+RH.Doubling.bp16|MISSING|no docstring|`bernoulli' 16 = -3617/510`.|The sixteenth Bernoulli number is -3617/510.
+RH.Doubling.bernoulli_16|MISSING|no docstring|`bernoulli 16 = -3617 / 510`.|The sixteenth Bernoulli number (Mathlib's signed convention) is -3617/510.
+RH.Doubling.E16_coeff_zero|MISSING|no docstring|The constant coefficient of `qExpansion 1 E16` is `1`.|The Eisenstein series of weight 16 has constant term 1.
+RH.Doubling.E16_coeff_one|MISSING|no docstring|The coefficient of `q` in `qExpansion 1 E16` is `16320 / 3617`.|The first non-constant coefficient of the weight-16 Eisenstein series is 16320/3617.
+RH.Doubling.E4_cc|MISSING|no docstring|The constant coefficient of `qExpansion 1 E₄` is `1`.|The weight-4 Eisenstein series has constant term 1.
+RH.Doubling.F16_coeff_zero|MISSING|no docstring|The constant coefficient of `qExpansion 1 F16` is `1`.|F16 has constant term 1.
+RH.Doubling.F16_coeff_one|MISSING|no docstring|The coefficient of `q` in `qExpansion 1 F16` is `960`.|The first non-constant coefficient of F16 is 960.
+RH.Doubling.Delta_coeff_zero|MISSING|no docstring|The constant coefficient of `qExpansion 1 ModularForm.discriminant` is `0`.|The discriminant form vanishes at the cusp: its constant term is 0.
+RH.Doubling.E4_pow_four_decomp|STALE|labelled "Item 3 (pointwise form)"; the rest is accurate|For every `z` in the upper half-plane, `E₄ z ^ 4 = E16 z + (3456000/3617) * (Δ z * E₄ z)`.|The fourth power of E₄ equals the weight-16 Eisenstein series plus the explicit multiple (3456000/3617)·Δ·E₄ of a cusp form.
+RH.Doubling.bernoulli_4|MISSING|no docstring|`bernoulli 4 = -1 / 30`.|The fourth Bernoulli number is -1/30.
+RH.Doubling.bernoulli_8|MISSING|no docstring|`bernoulli 8 = -1 / 30`.|The eighth Bernoulli number is -1/30.
+RH.Doubling.coeff_B3|MISSING|no docstring|The `n`-th coefficient of the power series `B3` is `σ₃(n)`.|B3 is the power series whose n-th coefficient is the sum of cubes of divisors of n.
+RH.Doubling.coeff_B7|MISSING|no docstring|The `n`-th coefficient of the power series `B7` is `σ₇(n)`.|B7 is the power series whose n-th coefficient is the sum of seventh powers of divisors of n.
+RH.Doubling.qExpansion_E4_eq|MISSING|no docstring|`qExpansion 1 E₄ = 1 + C 240 * B3`.|The q-expansion of E₄ is 1 plus 240 times the σ₃ series.
+RH.Doubling.qExpansion_E8_eq|MISSING|no docstring|`qExpansion 1 E8 = 1 + C 480 * B7`.|The q-expansion of E8 is 1 plus 480 times the σ₇ series.
+RH.Doubling.coeff_B3_mul|MISSING|no docstring|For `n ≥ 1`, the `n`-th coefficient of `B3 * B3` is `∑_{0<m<n} σ₃(m) σ₃(n-m)`.|The square of the σ₃ series has the convolution sum of σ₃ values as its coefficients.
+RH.Doubling.sigma7_convolution|STALE|labelled "Item 4." (plan numbering)|For `n ≥ 1`, `σ₇(n) = σ₃(n) + 120 ∑_{0<m<n} σ₃(m) σ₃(n-m)`.|The seventh-power divisor sum equals the cube divisor sum plus 120 times a convolution of cube divisor sums.
+RH.Doubling.E4_sq_eq_E8|STALE|labelled "Item 2, pointwise"; wording otherwise accurate|For every `z` in the upper half-plane, `E₄ z ^ 2 = E8 z`.|The square of E₄ equals the weight-8 Eisenstein series.
+RH.Doubling.E4_pow_four_cusp_component|STALE|labelled "Item 3, existential form"; "in particular" clauses restate consequences|There is a nonzero `c : ℂ` such that `E₄ z ^ 4 = E16 z + c * (Δ z * E₄ z)` for all `z` in the upper half-plane.|The fourth power of E₄ differs from E16 by a nonzero multiple of the cusp form Δ·E₄.
+RH.Bet.integrableOn_sq_primeSym|MISSING|no docstring|For a window `g`, `ĝ(τ)^2 * primeSym x τ` is integrable on `(0, ∞)`.|The squared cosine transform of a window times the prime-sum cosine factor is integrable on the positive half-line.
+RH.Bet.integrableOn_sq_arch|MISSING|no docstring|For a window `g`, `ĝ(τ)^2 * archKernel τ` is integrable on `(0, ∞)`.|The squared cosine transform of a window times the archimedean kernel is integrable on the positive half-line.
+RH.Bet.integrableOn_sq_weilKernel|MISSING|no docstring|For a window `g`, `ĝ(τ)^2 * weilKernel x τ` is integrable on `(0, ∞)`.|The squared cosine transform of a window times the Weil kernel is integrable on the positive half-line.
+RH.Bet.weilForm_split|ACCURATE|||For a window g of level x with zero pole moment and any T ≥ 0, the Weil form W_x(g) equals the sum of the low-frequency part IR_T and the high-frequency part UV_T.
+RH.Bet.Sx_nonneg|MISSING|no docstring|`0 ≤ Sx x` for all `x`.|The prime sum S(x) is nonnegative.
+RH.Bet.abs_primeSym_le|MISSING|no docstring|`primeSym x τ` has absolute value at most `Sx x`.|The prime-sum cosine factor is bounded in absolute value by the prime sum S(x).
+RH.Bet.lorentz_ge|MISSING|no docstring|For `0 < a ≤ s`, `1/(2a) ≤ 1/a - a/(a^2 + s^2)`.|An elementary lower bound for a Lorentzian expression.
+RH.Bet.termK_ge_half|MISSING|no docstring|If `n + 1/4 ≤ τ/2` then `1/(2(n+1)) ≤ RH.Thesis.CC.termK n τ`.|Each term of the archimedean kernel series is at least 1/(2(n+1)) once τ/2 is past n + 1/4.
+RH.Bet.archKernel_ge_log|ACCURATE|||For τ > 0, the archimedean kernel is at least -5.39 + (1/2) log(τ/2).
+RH.Bet.archKernel_ge_zero_val|MISSING|no docstring|For `τ ≥ 0`, `-5.39 < archKernel τ`.|The archimedean kernel is bounded below by -5.39 on the nonnegative half-line.
+RH.Bet.weilKernel_ge_floor|ACCURATE|||For τ ≥ 0, the Weil kernel at level x is at least -(5.39 + 2 S(x)).
+RH.Bet.weilKernel_ge_mLow|MISSING|no docstring|For `T > 0` and `τ ≥ T`, `mLow x T ≤ weilKernel x τ`.|Above the cut T, the Weil kernel is at least the explicit lower bound mLow x T.
+RH.Bet.Tcut_pos|MISSING|no docstring|`0 < Tcut x`.|The ultraviolet threshold T(x) is positive.
+RH.Bet.mLow_Tcut|MISSING|no docstring|`mLow x (Tcut x) = 0`.|The lower bound mLow vanishes exactly at the threshold T(x).
+RH.Bet.S1_uv_dominance|FALSE|the "in fact k(τ) − 2P_x(τ) ≥ ½ log(τ/T(x))" clause is not in the Lean statement, which only gives 2 P_x(τ) ≤ k(τ)|For `τ ≥ Tcut x`, `2 * primeSym x τ ≤ archKernel τ`.|Above the threshold T(x), the archimedean kernel dominates twice the prime sum pointwise.
+RH.Bet.S1_weilKernel_nonneg|MISSING|no docstring|For `τ ≥ Tcut x`, `0 ≤ weilKernel x τ`.|The Weil kernel is nonnegative above the threshold T(x).
+RH.Bet.sum_inv_sqrt_le|FALSE|docstring describes `S(x) ≤ 2 √x log x` (the statement of `Sx_le`), but the Lean statement is a bound on a sum of 1/√(n+1)|For every `N`, `∑_{n<N} 1/√(n+1) ≤ 2 √N`.|The sum of 1/√n for n from 1 to N is at most 2√N.
+RH.Bet.Kneg_eq|MISSING|no docstring|`Kneg x τ = max (-(weilKernel x τ)) 0`.|The negative part of the Weil kernel equals the positive part of its negative.
+RH.Bet.Kpos_nonneg|MISSING|no docstring|`0 ≤ Kpos x τ`.|The positive part of the Weil kernel is nonnegative.
+RH.Bet.Kneg_nonneg|MISSING|no docstring|`0 ≤ Kneg x τ`.|The negative part of the Weil kernel is nonnegative.
+RH.Bet.Kneg_eq_zero_of_ge|MISSING|no docstring|For `τ ≥ Tcut x`, `Kneg x τ = 0`.|The negative part of the Weil kernel vanishes above the threshold T(x).
+RH.Bet.sq_mul_posneg|MISSING|no docstring|`a * K = a * max K 0 - a * max (-K) 0` for reals `a, K`.|A real number times K splits as the positive-part contribution minus the negative-part contribution.
+RH.Bet.integrableOn_sqKpos|MISSING|no docstring|For a window `g` and a measurable `s ⊆ (0,∞)`, `ĝ^2 * Kpos x` is integrable on `s`.|The squared cosine transform times the positive part of the Weil kernel is integrable on any measurable subset of the positive half-line.
+RH.Bet.integrableOn_sqKneg|MISSING|no docstring|For a window `g` and a measurable `s ⊆ (0,∞)`, `ĝ^2 * Kneg x` is integrable on `s`.|The squared cosine transform times the negative part of the Weil kernel is integrable on any measurable subset of the positive half-line.
+RH.Bet.setIntegral_posneg|MISSING|no docstring|For a window `g` and measurable `s ⊆ (0,∞)`, `∫_s ĝ^2 * weilKernel = ∫_s ĝ^2 * Kpos - ∫_s ĝ^2 * Kneg`.|On any measurable subset of the positive half-line, the Weil integral splits as positive-part integral minus negative-part integral.
+RH.Bet.weilForm_posneg|ACCURATE|||For a window g of level x with zero pole moment, W_x(g) = (1/π)(∫_{(0,∞)} ĝ² K₊ − ∫_{(0,∞)} ĝ² K₋).
+RH.Bet.pfAt_iff_full|ACCURATE|||Photon-free positivity at level x is equivalent to ∫ ĝ² K₋ ≤ ∫ ĝ² K₊ over (0,∞) for every window of level x with zero pole moment.
+RH.Bet.S3_of_pfAt|ACCURATE|||Photon-free positivity at level x implies S3 x T for every T ≥ 0.
+RH.Bet.pfAt_of_S3|ACCURATE|||If T ≥ Tcut x and S3 x T holds, then photon-free positivity holds at level x.
+RH.Bet.S3_iff_pfAt|ACCURATE|||For T ≥ Tcut x, S3 x T holds if and only if photon-free positivity holds at level x.
+RH.Bet.photonFree_iff_S3|ACCURATE|||Photon-free positivity holds globally if and only if S3 x (Tcut x) holds for every x > 1.
+RH.Bet.IR_nonneg_iff_local|ACCURATE|||For a window g, IR_T(g) ≥ 0 iff the negative-part integral over (0,T] is at most the positive-part integral over (0,T].
+RH.Bet.UV_nonneg|MISSING|no docstring|If `Tcut x ≤ T` then `0 ≤ UV x T g` for every `g`.|Above the threshold, the ultraviolet part of the Weil form is nonnegative.
+RH.Bet.pfAt_of_IR_nonneg|MISSING|no docstring|If `Tcut x ≤ T` and `0 ≤ IR x T g` for every window `g` of level `x` with zero pole moment, then `PFAt x`.|Nonnegativity of the infrared part on all photon-free windows, at a cut above the threshold, implies photon-free positivity at level x.
+RH.Bet.kappa_pos|MISSING|no docstring|`0 < kappa x`.|The infrared floor constant κ(x) is positive.
+RH.Bet.Uen_nonneg|MISSING|no docstring|`0 ≤ Uen T g`.|High-frequency energy is nonnegative.
+RH.Bet.Len_nonneg|MISSING|no docstring|`0 ≤ Len T g`.|Low-frequency energy is nonnegative.
+RH.Bet.weilForm_ge_energy|ACCURATE|||For a window g of level x with zero pole moment and T > 0, (1/π)(m_x(T)·U_T(g) − κ(x)·L_T(g)) ≤ W_x(g).
+RH.Bet.pfAt_of_S1_S2|STALE|refers to "the bet" and says S1 + S2, but the statement assumes only `LeakAt x T` (S2) and `0 < T`|If `0 < T` and `LeakAt x T` holds, then photon-free positivity holds at level x.|If every photon-free window of level x has κ(x) times its low-frequency energy at most m_x(T) times its high-frequency energy, then photon-free positivity holds at level x.
+RH.Bet.sum_Icc_inv_sqrt_le|ACCURATE|||The sum of 1/√n for n from 1 to N is at most 2√N.
+RH.Bet.Sx_le|FALSE|adds the prime-number-theorem asymptotics and a claim about the true size of log T; only `Sx x ≤ 2 √x log x` for x ≥ 1 is stated|For `x ≥ 1`, `Sx x ≤ 2 * √x * log x`.|The prime sum S(x) is at most 2√x log x.
+RH.Bet.tendsto_Ioc_integral|ACCURATE|||For φ integrable on (0,∞), the integral over (0,T] tends to the integral over (0,∞) as T → ∞.
+RH.Bet.tendsto_Ioi_tail|ACCURATE|||For φ integrable on (0,∞), the tail integral over (T,∞) tends to 0 as T → ∞.
+RH.Bet.UV_tendsto_zero|FALSE|docstring also claims IR_T(g) → W_x(g), which is `IR_tendsto_weilForm`, not this statement|For a window `g` of level `x`, `UV x T g → 0` as `T → ∞`.|The ultraviolet part of the Weil form tends to zero as the cut goes to infinity.
+RH.Bet.IR_tendsto_weilForm|MISSING|no docstring|For a window `g` of level `x` with zero pole moment, `IR x T g → weilForm x g` as `T → ∞`.|The infrared part of the Weil form converges to the whole Weil form as the cut goes to infinity.
+RH.Bet.no_uniform_leakage|ACCURATE|||For a window G of level x0 with positive L² norm and any c > 0, there is T0 such that for all T ≥ T0 the high-frequency energy of G above T is below c times its low-frequency energy.
+RH.Bet.energy_violation|STALE|describes a photon-free window and levels x ≥ x0, but the statement has no photon-free hypothesis and quantifies over all x; also labelled by S1/S2 history|For a window `G` of level `x0` with positive L² norm there is `T0 > 0` such that for all `x` and `T ≥ T0`, `mLow x T * Uen T G < kappa x * Len T G`.|For a fixed nonzero window, beyond a fixed cut the weighted high-frequency energy is strictly below κ(x) times the low-frequency energy, for every level x.
+RH.Bet.not_leakAt_of_window|ACCURATE|||For a nonzero photon-free window G at level x0 > 1, there is T0 > 0 such that LeakAt x T fails for all x ≥ x0 and T ≥ T0.
+RH.Bet.B1_smooth|MISSING|no docstring|`B1` is `C^∞`.|The bump B1 is infinitely differentiable.
+RH.Bet.B2_smooth|MISSING|no docstring|`B2` is `C^∞`.|The bump B2 is infinitely differentiable.
+RH.Bet.B1_even|MISSING|no docstring|`B1 (-w) = B1 w`.|B1 is even.
+RH.Bet.B2_even|MISSING|no docstring|`B2 (-w) = B2 w`.|B2 is even.
+RH.Bet.bumpF_zero_of|MISSING|no docstring|If `2 ≤ |w|` then `bumpF w = 0`.|The base bump vanishes outside the interval (-2,2).
+RH.Bet.B1_zero_of|MISSING|no docstring|If `2 ≤ |w|` then `B1 w = 0`.|B1 vanishes outside (-2,2).
+RH.Bet.B2_zero_of|MISSING|no docstring|If `4 ≤ |w|` then `B2 w = 0`.|B2 vanishes outside (-4,4).
+RH.Bet.B1_nonneg|MISSING|no docstring|`0 ≤ B1 w`.|B1 is nonnegative.
+RH.Bet.B2_nonneg|MISSING|no docstring|`0 ≤ B2 w`.|B2 is nonnegative.
+RH.Bet.B1_zero_val|MISSING|no docstring|`B1 0 = 2`.|B1 equals 2 at the origin.
+RH.Bet.B2_zero_val|MISSING|no docstring|`B2 0 = 2`.|B2 equals 2 at the origin.
+RH.Bet.B1_three|MISSING|no docstring|`B1 3 = 0`.|B1 vanishes at 3.
+RH.Bet.B2_three_pos|MISSING|no docstring|`0 < B2 3`.|B2 is positive at 3.
+RH.Bet.B1_cont|MISSING|no docstring|`B1` is continuous.|B1 is continuous.
+RH.Bet.B2_cont|MISSING|no docstring|`B2` is continuous.|B2 is continuous.
+RH.Bet.B1_cs|MISSING|no docstring|`B1` has compact support.|B1 has compact support.
+RH.Bet.B2_cs|MISSING|no docstring|`B2` has compact support.|B2 has compact support.
+RH.Bet.poleInt_B1|MISSING|no docstring|`w ↦ B1 w * exp(-w/2)` is integrable.|B1 times the pole density exp(-w/2) is integrable.
+RH.Bet.poleInt_B2|MISSING|no docstring|`w ↦ B2 w * exp(-w/2)` is integrable.|B2 times the pole density exp(-w/2) is integrable.
+RH.Bet.M1_pos|MISSING|no docstring|`0 < poleMoment B1`.|B1 has positive pole moment.
+RH.Bet.M2_pos|MISSING|no docstring|`0 < poleMoment B2`.|B2 has positive pole moment.
+RH.Bet.G0_pole|MISSING|no docstring|`poleMoment G0 = 0`.|The combination G0 has zero pole moment.
+RH.Bet.G0_cont|MISSING|no docstring|`G0` is continuous.|G0 is continuous.
+RH.Bet.G0_zero_of|MISSING|no docstring|If `4 ≤ |w|` then `G0 w = 0`.|G0 vanishes outside (-4,4).
+RH.Bet.G0_cs|MISSING|no docstring|`G0` has compact support.|G0 has compact support.
+RH.Bet.G0_window|MISSING|no docstring|If `exp 8 ≤ x` then `IsWindow x G0`.|G0 is a window at every level x ≥ e^8.
+RH.Bet.G0_int_pos|MISSING|no docstring|`0 < ∫ w, G0 w ^ 2`.|G0 is not identically zero: its L² norm squared is positive.
+RH.Bet.exists_photonFree_window|ACCURATE|||There is one function G with zero pole moment and positive L² norm that is a window at every level x ≥ e^8.
+RH.Bet.bet_S2_fails|STALE|frames the result as "the bet fails" (narrative); the Lean statement is that `LeakAt x T` fails for all x ≥ e^8 and T ≥ T₀|There is `T0 > 0` such that for all `x ≥ exp 8` and `T ≥ T0`, `LeakAt x T` is false.|The leakage requirement LeakAt fails at every level x ≥ e^8 for all cuts beyond one absolute T0.

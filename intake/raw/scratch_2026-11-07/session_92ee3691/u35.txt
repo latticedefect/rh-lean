@@ -1,0 +1,580 @@
+##### 35 RH.ConnectLeeYang.affine_inverse  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+@[blueprint "thm:rh-connectleeyang-affine-inverse"]
+theorem affine_inverse (ρ : ℂ) : (1 : ℂ) / 2 + toT ρ * I = ρ 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.rh_iff_realRooted_approximants  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- The door is exactly RH: conversely RH makes `F k = Ξ` admissible.  (A restatement, not a reduction.) -/
+@[blueprint "thm:rh-connectleeyang-rh-iff-realrooted-approximants"]
+theorem rh_iff_realRooted_approximants :
+    _root_.RiemannHypothesis ↔
+      ∃ F : ℕ → ℂ → ℂ, (∀ k, Differentiable ℂ (F k)) ∧ (∀ k z, F k z = 0 → z.im = 0) ∧
+        TendstoLocallyUniformly F xiLine atTop 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.zeros_on_circle  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+/-- Self-inversive exclusion: no zero in the open unit disc, zeros reflected under `z ↦ 1/conj z`, ⟹ every zero
+lies on `|z| = 1`.  (Same mathematics as thesis `ClassicalRH/LeeYang/Proof.lean :: zeros_on_unit_circle`.) -/
+@[blueprint "thm:rh-connectleeyang-zeros-on-circle"]
+theorem zeros_on_circle {P : ℂ → ℂ}
+    (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0)
+    (hSI : ∀ z : ℂ, z ≠ 0 → P z = 0 → P ((starRingEnd ℂ z)⁻¹) = 0)
+    {z : ℂ} (hz : P z = 0) : ‖z‖ = 1 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.realZeros_of_leeYang  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+/-- **Lee–Yang parametrisation `z = e^{i σ t}`, `σ > 0`**: zeros of `c · P(e^{iσt})` are real. -/
+@[blueprint "thm:rh-connectleeyang-realzeros-of-leeyang"]
+theorem realZeros_of_leeYang {P : ℂ → ℂ} {c : ℂ} {σ : ℝ} (hσ : 0 < σ) (hc : c ≠ 0)
+    (hLY : ∀ z : ℂ, ‖z‖ < 1 → P z ≠ 0)
+    (hSI : ∀ z : ℂ, z ≠ 0 → P z = 0 → P ((starRingEnd ℂ z)⁻¹) = 0)
+    (t : ℂ) (ht : c * P (Complex.exp (I * (σ : ℂ) * t)) = 0) : t.im = 0 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.rh_of_leeYang_approximants  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- **Lee–Yang representation of Ξ ⟹ RH** (the thesis's `rh_of_leeYangRepresentation`, with `ruelle_core` replaced by the
+hypothesis `hLY` (the thesis proves it for ferromagnetic Ising in `NSpinFull.ruelle_core`); the sealed Hurwitz door replaces the thesis's `HurwitzZeros.im_eq_zero_of_limit`). -/
+@[blueprint "thm:rh-connectleeyang-rh-of-leeyang-approximants"]
+theorem rh_of_leeYang_approximants (P : ℕ → ℂ → ℂ) (hPd : ∀ k, Differentiable ℂ (P k))
+    (c : ℕ → ℂ) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0)
+    (hLY : ∀ k z, ‖z‖ < 1 → P k z ≠ 0)
+    (hSI : ∀ k z, z ≠ 0 → P k z = 0 → P k ((starRingEnd ℂ z)⁻¹) = 0)
+    (hconv : TendstoLocallyUniformly
+      (fun k t => c k * P k (Complex.exp (I * (σ k : ℂ) * t))) xiLine atTop) :
+    _root_.RiemannHypothesis 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.siteProd_differentiable  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+@[blueprint "thm:rh-connectleeyang-siteprod-differentiable"]
+theorem siteProd_differentiable {ι : Type*} (F : Finset ι) (c : ι → ℝ) :
+    Differentiable ℂ (siteProd F c) 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.siteProd_LY  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- sealed `RH.LeeYangPrimes.prod_sites`, diagonal. -/
+@[blueprint "thm:rh-connectleeyang-siteprod-ly"]
+theorem siteProd_LY {ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ) (hc : ∀ i ∈ F, c i ^ 2 ≤ 4)
+    (z : ℂ) (hz : ‖z‖ < 1) : siteProd F c z ≠ 0 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.siteProd_SI  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- the quadratic site is self-inversive: real coefficients and palindromic. -/
+@[blueprint "thm:rh-connectleeyang-siteprod-si"]
+theorem siteProd_SI {ι : Type*} (F : Finset ι) (c : ι → ℝ) (z : ℂ) (hz0 : z ≠ 0)
+    (h : siteProd F c z = 0) : siteProd F c ((starRingEnd ℂ z)⁻¹) = 0 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.siteProd_realZeros  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- Zeros of `∏ (1 - c_i e^{iσt} + e^{2iσt})` are real (for `|c_i| ≤ 2`): the finite, uncoupled Lee–Yang
+approximants are real-rooted, (this is the sealed `prod_sites` + the circle exclusion). -/
+@[blueprint "thm:rh-connectleeyang-siteprod-realzeros"]
+theorem siteProd_realZeros {ι : Type*} [DecidableEq ι] (F : Finset ι) (c : ι → ℝ)
+    (hc : ∀ i ∈ F, c i ^ 2 ≤ 4) {σ : ℝ} (hσ : 0 < σ) (t : ℂ)
+    (ht : siteProd F c (Complex.exp (I * (σ : ℂ) * t)) = 0) : t.im = 0 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.rh_of_siteProd_approximants  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- **Sealed-instance door**: finite uncoupled Lee–Yang products converging to Ξ force RH. -/
+@[blueprint "thm:rh-connectleeyang-rh-of-siteprod-approximants"]
+theorem rh_of_siteProd_approximants (F : ℕ → Finset ℕ) (c : ℕ → ℕ → ℝ)
+    (hc : ∀ k, ∀ i ∈ F k, c k i ^ 2 ≤ 4) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (C : ℕ → ℂ)
+    (hC : ∀ k, C k ≠ 0)
+    (hconv : TendstoLocallyUniformly
+      (fun k t => C k * siteProd (F k) (c k) (Complex.exp (I * (σ k : ℂ) * t))) xiLine atTop) :
+    _root_.RiemannHypothesis 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.rh_of_realRooted_polynomials  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+open Polynomial in
+@[blueprint "thm:rh-connectleeyang-rh-of-realrooted-polynomials"]
+theorem rh_of_realRooted_polynomials (p : ℕ → ℂ[X]) (hroots : ∀ k z, (p k).eval z = 0 → z.im = 0)
+    (hconv : TendstoLocallyUniformly (fun k z => (p k).eval z) xiLine atTop) :
+    _root_.RiemannHypothesis 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.rh_of_deBruijn_sequence  [ns RH.ConnectLeeYang]
+section
+open Complex Filter Topology
+open RH.Thesis.Xi (xi)
+/-- A sequence of times `t k` with `H (t k)` entire and real-rooted and `H (t k) → c·Ξ`
+(thesis `RealRootedClosed.rh_of_zero_mem`, the `0 ∈ closure RealRootedTimes` direction). -/
+@[blueprint "thm:rh-connectleeyang-rh-of-debruijn-sequence"]
+theorem rh_of_deBruijn_sequence (H : ℝ → ℂ → ℂ) (t : ℕ → ℝ) (c : ℂ) (hc : c ≠ 0)
+    (hd : ∀ x, Differentiable ℂ (H x))
+    (hreal : ∀ k z, H (t k) z = 0 → z.im = 0)
+    (hconv : TendstoLocallyUniformly (fun k z => H (t k) z) (fun z => c * xiLine z) atTop) :
+    _root_.RiemannHypothesis 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectRuelle.isingZ_inv  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.Ruelle.NSpinFull
+@[blueprint "thm:rh-connectruelle-isingz-inv"]
+theorem isingZ_inv (n : ℕ) (J : Fin n → Fin n → ℝ) (hJsymm : ∀ i j, J i j = J j i) (β : ℝ)
+    (z : Fin n → ℂ) (hz : ∀ i, z i ≠ 0) :
+    isingZ n J β z = (∏ i, z i) * isingZ n J β (fun i => (z i)⁻¹) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.isingZ_ne_zero_of_norm_gt_one  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.Ruelle.NSpinFull
+/-- The multivariate partition function is nonvanishing when every fugacity has norm `> 1`
+(from `ruelle_core` through `isingZ_inv`). -/
+@[blueprint "thm:rh-connectruelle-isingz-ne-zero-of-norm-gt-one"]
+theorem isingZ_ne_zero_of_norm_gt_one (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)
+    (z : Fin n → ℂ) (hz : ∀ i, 1 < ‖z i‖) :
+    isingZ n J β z ≠ 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.norm_wFug  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+@[blueprint "thm:rh-connectruelle-norm-wfug"]
+theorem norm_wFug {n : ℕ} (σ : ℝ) (ω : Fin n → ℝ) (t : ℂ) (i : Fin n) :
+    ‖wFug σ ω t i‖ = Real.exp (-(σ * ω i * t.im)) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.wZ_zeros_real  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+/-- **Every zero of the centered Lee-Yang approximant is real.**  `Im t > 0`: every fugacity has norm `< 1`
+(`ruelle_core`).  `Im t < 0`: every fugacity has norm `> 1` (inversion identity + `ruelle_core`). -/
+@[blueprint "thm:rh-connectruelle-wz-zeros-real"]
+theorem wZ_zeros_real (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ)
+    (hβ : 0 < β) (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)
+    (hσ : 0 < σ) (hω : ∀ i, 0 < ω i) (hc : c ≠ 0) (t : ℂ)
+    (h : wZ n J β σ ω c t = 0) : t.im = 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.wZ_differentiable  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+@[blueprint "thm:rh-connectruelle-wz-differentiable"]
+theorem wZ_differentiable (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c : ℂ) :
+    Differentiable ℂ (wZ n J β σ ω c) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.wZ_eq_sum  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+/-- **Fourier form.**  `wZ` is a finite exponential sum with the *positive* weights `exp(-2 beta cut(S))`:
+the Fourier transform of a finite positive atomic measure on the points `sigma (w(S) - Omega/2)`. -/
+@[blueprint "thm:rh-connectruelle-wz-eq-sum"]
+theorem wZ_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β σ : ℝ) (ω : Fin n → ℝ) (c t : ℂ) :
+    wZ n J β σ ω c t =
+      c * ∑ S : Finset (Fin n),
+        (Real.exp (-2 * β * (S.sum fun i => (Finset.univ \ S).sum fun j => J i j)) : ℂ) *
+          Complex.exp (I * ((σ * (∑ i ∈ S, ω i - (∑ i, ω i) / 2) : ℝ) : ℂ) * t) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.rh_of_leeYang_ising_approximants  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.ConnectLeeYang
+/-- **Lee-Yang approximants into the real-zero door.**  Every `wZ (n k) (J k) ...` is entire with only real zeros
+(`ruelle_core`), so the sealed Hurwitz door (`rh_of_realRooted_approximants`) leaves exactly one hypothesis:
+`hconv`, the locally uniform convergence to `xiLine`. -/
+@[blueprint "thm:rh-connectruelle-rh-of-leeyang-ising-approximants"]
+theorem rh_of_leeYang_ising_approximants
+    (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ)
+    (c : ℕ → ℂ)
+    (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i)
+    (hσ : ∀ k, 0 < σ k) (hω : ∀ k i, 0 < ω k i) (hc : ∀ k, c k ≠ 0)
+    (hconv : TendstoLocallyUniformly
+      (fun k t => wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t) xiLine atTop) :
+    _root_.RiemannHypothesis 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.rh_of_xiIsLeeYangLimit  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+@[blueprint "thm:rh-connectruelle-rh-of-xiisleeyanglimit"]
+theorem rh_of_xiIsLeeYangLimit (h : XiIsLeeYangLimit) : _root_.RiemannHypothesis 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.rh_of_leeYang_ising_diagonal  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.ConnectLeeYang
+/-- The diagonal (one-variable, all `ω_i = 1`) case: `c * e^{-i sigma n t / 2} * Z(e^{i sigma t})`. -/
+@[blueprint "thm:rh-connectruelle-rh-of-leeyang-ising-diagonal"]
+theorem rh_of_leeYang_ising_diagonal
+    (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (c : ℕ → ℂ)
+    (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i)
+    (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0)
+    (hconv : TendstoLocallyUniformly
+      (fun k t => wZ (n k) (J k) (β k) (σ k) (fun _ => 1) (c k) t) xiLine atTop) :
+    _root_.RiemannHypothesis 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.exists_ne_zero_of_isOpen  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+@[blueprint "thm:rh-connectruelle-exists-ne-zero-of-isopen"]
+theorem exists_ne_zero_of_isOpen {F : ℂ → ℂ} (hF : Differentiable ℂ F) (hne : ∃ w, F w ≠ 0)
+    {U : Set ℂ} (hU : IsOpen U) (hU0 : U.Nonempty) : ∃ z ∈ U, F z ≠ 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.realRooted_limit_realZeros  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+/-- **Newman's closure (the limit half of the Lee-Yang bridge).**  A locally uniform limit `F` of entire functions
+`G k` with only real zeros has only real zeros, unless `F ≡ 0`.  (Sealed Hurwitz on each open half plane.) -/
+@[blueprint "thm:rh-connectruelle-realrooted-limit-realzeros"]
+theorem realRooted_limit_realZeros {G : ℕ → ℂ → ℂ} {F : ℂ → ℂ}
+    (hGd : ∀ k, Differentiable ℂ (G k)) (hGreal : ∀ k z, G k z = 0 → z.im = 0)
+    (hconv : TendstoLocallyUniformly G F atTop) (hne : ∃ w, F w ≠ 0) :
+    ∀ z, F z = 0 → z.im = 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.leeYang_limit_realZeros  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology
+/-- **Lee-Yang limits have real zeros** (Newman, finite-volume to limit): a nonzero locally uniform limit of centered
+ferromagnetic Ising partition functions has only real zeros. -/
+@[blueprint "thm:rh-connectruelle-leeyang-limit-realzeros"]
+theorem leeYang_limit_realZeros
+    (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β σ : ℕ → ℝ) (ω : ∀ k, Fin (n k) → ℝ)
+    (c : ℕ → ℂ)
+    (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i)
+    (hσ : ∀ k, 0 < σ k) (hω : ∀ k i, 0 < ω k i) (hc : ∀ k, c k ≠ 0) {F : ℂ → ℂ}
+    (hconv : TendstoLocallyUniformly
+      (fun k t => wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t) F atTop) (hne : ∃ w, F w ≠ 0) :
+    ∀ z, F z = 0 → z.im = 0 
+ RH.ConnectRuelle
+
+##### 35 RH.Ruelle.PrimonFerromagnet.norm_primeFugacity  [ns RH.Ruelle.PrimonFerromagnet]
+noncomputable section
+open Complex
+/-- `‖p^{½-s}‖ = p^{½ - Re s}` for `p > 0` (`Complex.norm_cpow_eq_rpow_re_of_pos`). -/
+@[blueprint "thm:rh-ruelle-primonferromagnet-norm-primefugacity"]
+theorem norm_primeFugacity {n : ℕ} (p : Fin n → ℝ) (s : ℂ) (i : Fin n) (hp : 0 < p i) :
+    ‖primeFugacity p s i‖ = (p i) ^ (1 / 2 - s.re) 
+ RH.Ruelle.PrimonFerromagnet
+
+##### 35 RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_half_lt_re  [ns RH.Ruelle.PrimonFerromagnet]
+noncomputable section
+open Complex
+/-- `Re s > ½` puts every fugacity inside the unit disc: `ruelle_core`. -/
+@[blueprint "thm:rh-ruelle-primonferromagnet-primonz-ne-zero-of-half-lt-re"]
+theorem primonZ_ne_zero_of_half_lt_re (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)
+    (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (hs : 1 / 2 < s.re) :
+    primonZ n J β p s ≠ 0 
+ RH.Ruelle.PrimonFerromagnet
+
+##### 35 RH.Ruelle.PrimonFerromagnet.primonZ_ne_zero_of_re_lt_half  [ns RH.Ruelle.PrimonFerromagnet]
+noncomputable section
+open Complex
+/-- `Re s < ½` puts every fugacity outside the unit disc: `isingZ_ne_zero_of_norm_gt_one`. -/
+@[blueprint "thm:rh-ruelle-primonferromagnet-primonz-ne-zero-of-re-lt-half"]
+theorem primonZ_ne_zero_of_re_lt_half (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)
+    (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (hs : s.re < 1 / 2) :
+    primonZ n J β p s ≠ 0 
+ RH.Ruelle.PrimonFerromagnet
+
+##### 35 RH.Ruelle.PrimonFerromagnet.primonZ_zero_re  [ns RH.Ruelle.PrimonFerromagnet]
+noncomputable section
+open Complex
+/-- **Every ferromagnet on the primes is Lee–Yang on the critical line:** a zero of `primonZ`
+has `Re s = ½`. -/
+@[blueprint "thm:rh-ruelle-primonferromagnet-primonz-zero-re"]
+theorem primonZ_zero_re (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJnn : ∀ i j, 0 ≤ J i j) (hJsymm : ∀ i j, J i j = J j i)
+    (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ) (h : primonZ n J β p s = 0) :
+    s.re = 1 / 2 
+ RH.Ruelle.PrimonFerromagnet
+
+##### 35 RH.Ruelle.PrimonFerromagnet.primonZ_zero_coupling  [ns RH.Ruelle.PrimonFerromagnet]
+noncomputable section
+open Complex
+/-- With `J = 0` the ferromagnet is the free gas `∏ (1 + p_i^{½-s})` (S19 in the normalized
+fugacity): `isingZ` with zero coupling is `Σ_S ∏_{i∈S} z_i`, i.e. `Finset.prod_one_add`. -/
+@[blueprint "thm:rh-ruelle-primonferromagnet-primonz-zero-coupling"]
+theorem primonZ_zero_coupling (n : ℕ) (β : ℝ) (p : Fin n → ℝ) (s : ℂ) :
+    primonZ n (fun _ _ => 0) β p s = ∏ i, (1 + (p i : ℂ) ^ ((1 / 2 : ℂ) - s)) 
+ RH.Ruelle.PrimonFerromagnet
+
+##### 35 RH.Ruelle.PrimonFerromagnet.free_gas_zero_re_half  [ns RH.Ruelle.PrimonFerromagnet]
+noncomputable section
+open Complex
+/-- S19's finite gas, restated: the zeros of `∏ (1 + p_i^{½-s})` lie on `Re s = ½`
+(from `primonZ_zero_re` with `J = 0`, or directly from `PrimonGasLeeYang.finite_gas_zero_re`
+shifted by `½`). -/
+@[blueprint "thm:rh-ruelle-primonferromagnet-free-gas-zero-re-half"]
+theorem free_gas_zero_re_half (n : ℕ) (p : Fin n → ℝ) (hp : ∀ i, 1 < p i) (s : ℂ)
+    (h : ∏ i, (1 + (p i : ℂ) ^ ((1 / 2 : ℂ) - s)) = 0) : s.re = 1 / 2 
+ RH.Ruelle.PrimonFerromagnet
+
+##### 35 RH.ConnectRuelle.primeFugacity_eq_wFug  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.ConnectRuelle RH.Ruelle.PrimonFerromagnet
+@[blueprint "thm:rh-connectruelle-primefugacity-eq-wfug"]
+theorem primeFugacity_eq_wFug {n : ℕ} (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) (s : ℂ) :
+    primeFugacity p s = wFug 1 (fun i => Real.log (p i)) (I * (s - 1 / 2)) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.primonZ_differentiable  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.Ruelle.PrimonFerromagnet
+@[blueprint "thm:rh-connectruelle-primonz-differentiable"]
+theorem primonZ_differentiable (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (p : Fin n → ℝ) (hp : ∀ i, 0 < p i) :
+    Differentiable ℂ (fun s => primonZ n J β p s) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.rh_of_primon_stages  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Filter Topology RH.Ruelle.PrimonFerromagnet
+/-- **The sealed s-plane Hurwitz door with coupled Lee-Yang stages.** -/
+@[blueprint "thm:rh-connectruelle-rh-of-primon-stages"]
+theorem rh_of_primon_stages (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
+    (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
+    (n : ℕ → ℕ) (J : ∀ k, Fin (n k) → Fin (n k) → ℝ) (β : ℕ → ℝ) (p : ∀ k, Fin (n k) → ℝ)
+    (hβ : ∀ k, 0 < β k) (hJnn : ∀ k i j, 0 ≤ J k i j) (hJsymm : ∀ k i j, J k i j = J k j i)
+    (hp : ∀ k i, 1 < p k i)
+    (hconv : TendstoLocallyUniformlyOn (fun k s => primonZ (n k) (J k) (β k) (p k) s) L atTop
+      {s : ℂ | 1 / 2 < s.re}) :
+    _root_.RiemannHypothesis 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.B167_eq_brandt167  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.BrandtData RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-b167-eq-brandt167"]
+theorem B167_eq_brandt167 : B167 = brandt167 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.B167_apply_eq  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.BrandtData RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-b167-apply-eq"]
+theorem B167_apply_eq : ∀ i j : Fin 15, B167 i j = brandt167 i j 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.eichler_mass  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.BrandtData RH.Thesis.Ramanujan167 Matrix
+/-- The thesis's Eichler weights `w` and the sealed masses `m` satisfy `w_i * m_i = 6`. -/
+@[blueprint "thm:rh-connectruelle-eichler-mass"]
+theorem eichler_mass : ∀ i : Fin 15, eichlerWeights i * mass167 i = 6 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.J167_eq_Jsealed  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-j167-eq-jsealed"]
+theorem J167_eq_Jsealed : J167 = Jsealed 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.Jmass_symm  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-jmass-symm"]
+theorem Jmass_symm : ∀ i j, Jmass i j = Jmass j i 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.Jmass_nonneg  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-jmass-nonneg"]
+theorem Jmass_nonneg : ∀ i j, 0 ≤ Jmass i j 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.Jsealed_symm  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-jsealed-symm"]
+theorem Jsealed_symm : ∀ i j, Jsealed i j = Jsealed j i 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.Jsealed_nonneg  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Thesis.Ramanujan167 Matrix
+@[blueprint "thm:rh-connectruelle-jsealed-nonneg"]
+theorem Jsealed_nonneg : ∀ i j, 0 ≤ Jsealed i j 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ising167_ne_zero  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.NSpinFull RH.Thesis.Ramanujan167 Matrix
+/-- **Lee-Yang on the sealed 167 graph (mass-symmetrised coupling).**  For every `beta > 0`, the Ising partition function
+of `m_i B_ij` has no zero in the open polydisc. -/
+@[blueprint "thm:rh-connectruelle-ising167-ne-zero"]
+theorem ising167_ne_zero (β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    isingZ 15 Jmass β z ≠ 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ising167_ne_zero_sealed  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.NSpinFull RH.Thesis.Ramanujan167 Matrix
+/-- Same for the thesis coupling `(B + B^T)/6`, on the sealed `brandt167`. -/
+@[blueprint "thm:rh-connectruelle-ising167-ne-zero-sealed"]
+theorem ising167_ne_zero_sealed (β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    isingZ 15 Jsealed β z ≠ 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ising167_zeros_on_circle  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
+/-- **The Lee-Yang circle theorem at level 167** (mass-symmetrised coupling): with one fugacity `z` on all 15 sites,
+every zero of the partition function lies on `|z| = 1`, at every `beta > 0`. -/
+@[blueprint "thm:rh-connectruelle-ising167-zeros-on-circle"]
+theorem ising167_zeros_on_circle (β : ℝ) (hβ : 0 < β) :
+    ∀ z : ℂ, isingZ_diag 15 Jmass β z = 0 → ‖z‖ = 1 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ising167_zeros_on_circle_sealed  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
+/-- The same for the thesis coupling, now stated on the sealed `brandt167`. -/
+@[blueprint "thm:rh-connectruelle-ising167-zeros-on-circle-sealed"]
+theorem ising167_zeros_on_circle_sealed (β : ℝ) (hβ : 0 < β) :
+    ∀ z : ℂ, isingZ_diag 15 Jsealed β z = 0 → ‖z‖ = 1 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.brandt167_two_circle_theorems  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Ruelle.Brandt167 RH.Thesis.Ramanujan167 Matrix
+/-- **Two circle theorems for the 2-isogeny graph mod 167.**  Lee-Yang: zeros of the Ising partition function on
+`|z| = 1`.  Ihara (sealed): roots of the Ihara factor of every photon-free eigenvalue on `|u|^2 = 1/2`. -/
+@[blueprint "thm:rh-connectruelle-brandt167-two-circle-theorems"]
+theorem brandt167_two_circle_theorems :
+    (∀ β : ℝ, 0 < β → ∀ z : ℂ, isingZ_diag 15 Jmass β z = 0 → ‖z‖ = 1) ∧
+    (∀ (v : Fin 15 → ℝ) (lam : ℝ), brandt167.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v →
+      (fun i => (mass167 i : ℝ)) ⬝ᵥ v = 0 → v ≠ 0 →
+      ∀ u : ℂ, 2 * u ^ 2 - lam * u + 1 = 0 → Complex.normSq u = 1 / 2) 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ihara_factor_eq_site  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Matrix
+@[blueprint "thm:rh-connectruelle-ihara-factor-eq-site"]
+theorem ihara_factor_eq_site (lam : ℝ) (u : ℂ) :
+    2 * u ^ 2 - lam * u + 1 =
+      1 - ((lam / Real.sqrt 2 : ℝ) : ℂ) * (((Real.sqrt 2 : ℝ) : ℂ) * u)
+        + (((Real.sqrt 2 : ℝ) : ℂ) * u) ^ 2 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ramanujan_iff_site  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex Matrix
+/-- The Ramanujan bound `lam^2 <= 8` is the sealed Lee-Yang site hypothesis `c^2 <= 4` for `c = lam / sqrt 2`. -/
+@[blueprint "thm:rh-connectruelle-ramanujan-iff-site"]
+theorem ramanujan_iff_site (lam : ℝ) : lam ^ 2 ≤ 8 ↔ (lam / Real.sqrt 2) ^ 2 ≤ 4 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectRuelle.ising167_centered_zeros_real  [ns RH.ConnectRuelle]
+noncomputable section
+open Complex RH.Thesis.Ramanujan167 Matrix
+/-- The centered Lee-Yang approximant of the sealed 167 graph, `c e^{-15 i sigma t / 2} Z(e^{i sigma t})`, has only real
+zeros. -/
+@[blueprint "thm:rh-connectruelle-ising167-centered-zeros-real"]
+theorem ising167_centered_zeros_real (β σ : ℝ) (hβ : 0 < β) (hσ : 0 < σ) (c : ℂ) (hc : c ≠ 0) (t : ℂ)
+    (h : wZ 15 Jmass β σ (fun _ => 1) c t = 0) : t.im = 0 
+ RH.ConnectRuelle
+
+##### 35 RH.ConnectLeeYang.leaf_of_leeYang_stages  [ns RH.ConnectLeeYang]
+section
+open Filter
+variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
+  (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
+  (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
+  (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
+include ha hL hL2 hLζ hconv
+@[blueprint "thm:rh-connectleeyang-leaf-of-leeyang-stages"]
+theorem leaf_of_leeYang_stages : RH.Hub.Leaf 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.photonFree_of_leeYang_stages  [ns RH.ConnectLeeYang]
+section
+open Filter RH.Thesis
+variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
+  (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
+  (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
+  (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
+include ha hL hL2 hLζ hconv
+@[blueprint "thm:rh-connectleeyang-photonfree-of-leeyang-stages"]
+theorem photonFree_of_leeYang_stages : RH.Thesis.PhotonFree.PhotonFreePositivity 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.stability_of_leeYang_stages  [ns RH.ConnectLeeYang]
+section
+open Filter RH.Thesis
+variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
+  (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
+  (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
+  (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
+include ha hL hL2 hLζ hconv
+@[blueprint "thm:rh-connectleeyang-stability-of-leeyang-stages"]
+theorem stability_of_leeYang_stages : StabilityHypothesis 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.widenCore_of_leeYang_stages  [ns RH.ConnectLeeYang]
+section
+open Filter RH.Thesis
+variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
+  (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
+  (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
+  (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
+include ha hL hL2 hLζ hconv
+/-- the sealed `widen_core` hypothesis, discharged by the Lee–Yang stage hypotheses. -/
+@[blueprint "thm:rh-connectleeyang-widencore-of-leeyang-stages"]
+theorem widenCore_of_leeYang_stages :
+    ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.L_ne_zero_of_stages  [ns RH.ConnectLeeYang]
+section
+open Filter
+variable (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p)
+  (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
+  (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
+  (hconv : TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L atTop {s : ℂ | 1 / 2 < s.re})
+include ha hL hL2 hLζ hconv
+/-- under the stage hypotheses `L` has no zero on `Re s > 1/2` (sealed Hurwitz). -/
+@[blueprint "thm:rh-connectleeyang-l-ne-zero-of-stages"]
+theorem L_ne_zero_of_stages : ∀ s : ℂ, 1 / 2 < s.re → L s ≠ 0 
+ RH.ConnectLeeYang
+
+##### 35 RH.ConnectLeeYang.widen_core_iff_riemannHypothesis  [ns RH.ConnectLeeYang]
+section
+open Filter RH.Thesis
+/-- **`widen_core` is exactly RH.**  (⇒ sealed `riemannHypothesis_of_widen_core_vendored`; ⇐ hub + `widen_core_iff`.) -/
+@[blueprint "thm:rh-connectleeyang-widen-core-iff-riemannhypothesis"]
+theorem widen_core_iff_riemannHypothesis :
+    (∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔
+      _root_.RiemannHypothesis 
+ RH.ConnectLeeYang

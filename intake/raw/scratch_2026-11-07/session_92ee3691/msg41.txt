@@ -1,0 +1,16 @@
+node: unit 41 — triangle groups, scattering, Horn, companion, E8 fold, sheet swap, curves, 663 nodes, docstrings reviewed (Tom: "Yes, unit 41")
+
+Files: triangle_trace/EllipticLimit, triangle_family, triangle_geometric/Scattering, horn, horn_v2/HornWick,
+scattering (11-01), companion, fold_orbits, sheet_swap, ladder_ring, attack_curves (Rankin, Rung), screw,
+stepanov_chase, rh_curves (PointCounts, TriangleGroups). 133 theorems are not separate nodes (113 verbatim copies of
+filed work, 18 already in the DAG, 2 in Mathlib); six SheetSwap theorems whose statements use Connect167 definitions
+that are frozen nowhere stay helpers (no route uses them). Docstrings reviewed in four batches against the Lean, with
+standard mathematical names kept; proof-path sentences from the reviewed table dag/triage/proofpath_u41.tsv.
+Axioms: 654 [propext, Classical.choice, Quot.sound], 8 [propext, Quot.sound], 1 [propext]. FinalCheck unchanged:
+sorryAx from widen_core only.
+
+Pipeline fixes found by this unit (commented "unit 41"):
+- the closure follows a structure's constructor and field projections (HyperbolicData's field names hypSummand)
+- a spec whose text spells a forbidden word refuses to freeze (that text goes into generated headers)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

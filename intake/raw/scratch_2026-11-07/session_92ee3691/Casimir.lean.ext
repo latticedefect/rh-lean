@@ -1,0 +1,26 @@
+FILE intake/raw/plans_2026-11-01/paths/Casimir.lean 103
+L26 [theorem] RH.Paths.Casimir.casimir_re  || COPY_IN_OTHER_INTAKE RH.Door4.casimir_re [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Scattering.casimir_re' [intake/raw/plans_2026-
+   theorem casimir_re (s : ℂ) : (casimir s).re = s.re - s.re ^ 2 + s.im ^ 2 
+   DOC:
+L29 [theorem] RH.Paths.Casimir.casimir_im  || IN_DAG RH.Thesis.GraphCasimir.casimir_im_eq [Vendor.Nov01.GraphCasimir]; RH.Door4.casimir_im [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.
+   theorem casimir_im (s : ℂ) : (casimir s).im = s.im * (1 - 2 * s.re) 
+   DOC:
+L32 [theorem] RH.Paths.Casimir.casimir_floor_iff  || COPY_IN_OTHER_INTAKE RH.Door4.casimir_floor_iff [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Scattering.casimir_floor_iff' [intake/r
+   theorem casimir_floor_iff (s : ℂ) : ((casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re) ↔ s.re = 1 / 2 
+   DOC:
+L42 [theorem] RH.Paths.Casimir.rh_iff_casimir_floor  || NEW 
+   theorem rh_iff_casimir_floor : RiemannHypothesis ↔ ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re 
+   DOC:
+L48 [theorem] RH.Paths.Casimir.re_half_of_normSq  || COPY_IN_OTHER_INTAKE RH.Door4.re_half_of_normSq [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Paths.Scattering.re_half_of_normSq [intake/ra
+   theorem re_half_of_normSq (s : ℂ) (h : Complex.normSq ((2 : ℂ) ^ (-s)) = 1 / 2) : s.re = 1 / 2 
+   DOC:
+L63 [theorem] RH.Paths.Casimir.casimir_floor_167  || COPY_IN_OTHER_INTAKE RH.Paths.Scattering.graph_floor_167 [intake/raw/plans_2026-11-01/scattering/Scattering.lean]
+   theorem casimir_floor_167 (v : Fin 15 → ℝ) (lam : ℝ) (hv : RH.Thesis.Ramanujan167.brandt167.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v) (hperp : (fun i => (RH.Thesis.Ramanujan167.mass167 i : ℝ)) ⬝ᵥ v = 0) (hne : v ≠ 0) (s : ℂ) (hs : 2 * ((2 : ℂ) ^ (-s)) ^ 2 - lam * (2 : ℂ) ^ (-s) + 1 = 0) : (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re 
+   DOC:/-- **The graph Casimir floor at 167.** Every Ihara root `u = 2^{-s}` of a photon-free eigenvalue of `B₂(167)` has `C(s)` real and `≥ ¼` (from the sealed Ramanujan certificate). -/
+L72 [theorem] RH.Paths.Casimir.casimir_floor_41  || NEW 
+   theorem casimir_floor_41 (v : Fin 4 → ℝ) (lam : ℝ) (hv : RH.Thesis.Cert41.brandt.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v) (hperp : (fun i => (RH.Thesis.Cert41.mass i : ℝ)) ⬝ᵥ v = 0) (hne : v ≠ 0) (s : ℂ) (hs : 2 * ((2 : ℂ) ^ (-s)) ^ 2 - lam * (2 : ℂ) ^ (-s) + 1 = 0) : (casimir s).im = 0 ∧ 1 / 4 ≤ (casimir s).re 
+   DOC:/-- The graph Casimir floor at 41. -/
+L82 [def] RH.Paths.Casimir.CasimirTransfer 
+L88 [theorem] RH.Paths.Casimir.rh_of_casimirTransfer  || COPY_IN_OTHER_INTAKE RH.Door4.rh_of_casimirTransfer [intake/raw/plans_2026-11-01/doors/door4/Door4.lean]; RH.Door4.rh_of_casimirTransfer_mathlib [inta
+   theorem rh_of_casimirTransfer (h : CasimirTransfer) : RiemannHypothesis 
+   DOC:/-- The floor is closed, so a Casimir transfer gives RH. -/

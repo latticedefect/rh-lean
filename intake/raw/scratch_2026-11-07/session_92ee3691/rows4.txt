@@ -1,0 +1,85 @@
+RH.Flips.bilin_symm|MISSING|no docstring|If `Aᵀ = A` then `w ⬝ᵥ (A *ᵥ u) = u ⬝ᵥ (A *ᵥ w)`.|A symmetric matrix gives a symmetric bilinear form.
+RH.Flips.quad_expand|MISSING|no docstring|`(w + s•u) ⬝ᵥ A(w + s•u) = w⬝Aw + s(w⬝Au) + s(u⬝Aw) + s²(u⬝Au)`.|The quadratic form of w + s u expands into the four expected terms.
+RH.Flips.radical_of_psdOn|ACCURATE|||If A is symmetric and positive semidefinite on c^⊥, and w ⊥ c has w·Aw = 0, then u·Aw = 0 for every u ⊥ c.
+RH.Flips.pdOn_of_psdOn_nondegOn|ACCURATE|||A symmetric matrix that is positive semidefinite and non-degenerate on c^⊥ is positive definite on c^⊥.
+RH.Flips.nondegOn_of_pdOn|ACCURATE|||A matrix that is positive definite on c^⊥ is non-degenerate on c^⊥.
+RH.Flips.psdOn_of_pdOn|MISSING|no docstring|`PDOn A c` implies `PSDOn A c`.|Positive definite on c^⊥ implies positive semidefinite on c^⊥.
+RH.Flips.dot_self_pos|MISSING|no docstring|If `c ≠ 0` then `0 < c ⬝ᵥ c`.|The dot product of a nonzero vector with itself is positive.
+RH.Flips.c_dot_proj|MISSING|no docstring|If `c ≠ 0` then `c ⬝ᵥ proj c v = 0`.|The projection of v off c is orthogonal to c.
+RH.Flips.proj_of_perp|MISSING|no docstring|If `c ⬝ᵥ v = 0` then `proj c v = v`.|Projecting off c fixes vectors already orthogonal to c.
+RH.Flips.comp_of_perp|MISSING|no docstring|If `c ⬝ᵥ v = 0` then `comp A c v = v ⬝ᵥ (A *ᵥ v)`.|The compressed form agrees with the ordinary quadratic form on c^⊥.
+RH.Flips.proj_smul|MISSING|no docstring|`proj c (r • v) = r • proj c v`.|The projection off c is homogeneous.
+RH.Flips.comp_smul|MISSING|no docstring|`comp A c (r • v) = r^2 * comp A c v`.|The compressed form is homogeneous of degree 2.
+RH.Flips.comp_nonneg|MISSING|no docstring|If `c ≠ 0` and `PSDOn A c` then `0 ≤ comp A c v` for all `v`.|A positive semidefinite form on c^⊥ gives a nonnegative compressed form on the whole space.
+RH.Flips.comp_pos|MISSING|no docstring|If `c ≠ 0`, `PDOn A c` and `v ≠ 0` then `0 < comp A c v`.|A positive definite form on c^⊥ gives a strictly positive compressed form on nonzero vectors.
+RH.Flips.comp_eq_zero|MISSING|no docstring|If `c ≠ 0`, `PSDOn A c` and `comp A c v = 0`, then `c ⬝ᵥ v = 0` and `v ⬝ᵥ (A *ᵥ v) = 0`.|The compressed form of a positive semidefinite form vanishes only on isotropic vectors in c^⊥.
+RH.Flips.sInf_image_eq_of_isMinOn|MISSING|no docstring|If `x ∈ S` is a minimiser of `f` on `S`, then `sInf (f '' S) = f x`.|The infimum of the image equals the value at a minimiser.
+RH.Flips.comp_continuous|MISSING|no docstring|If `A` and `c` are continuous in a parameter and `c t ≠ 0` throughout, then `(t, v) ↦ comp (A t) (c t) v` is continuous.|The compressed form depends continuously on the parameter and the vector.
+RH.Flips.exists_threshold|ACCURATE|||Along a continuous path of symmetric matrices with nonzero c, if A a is positive definite on (c a)^⊥ and A b is not positive semidefinite on (c b)^⊥, then at some t* in [a,b] the form is positive semidefinite and degenerate on (c t*)^⊥.
+RH.Flips.pdOn_of_path|ACCURATE|||Along a continuous path of symmetric matrices with nonzero c, if the form is positive semidefinite on c^⊥ at the start and non-degenerate all along, it is positive definite on c^⊥ all along.
+RH.Flips.pdOn_path_iff|ACCURATE|||Along such a path, positive definiteness on c^⊥ everywhere is equivalent to positive semidefiniteness at the start plus non-degeneracy everywhere.
+RH.Flips.psdOn_of_anisotropic|ACCURATE|||If no nonzero vector of c^⊥ is isotropic for A and some vector of c^⊥ has positive square, then A is positive semidefinite on c^⊥.
+RH.Flips.nondegOn_of_det_ne_zero|ACCURATE|||If det A ≠ 0, A x₀ = c, and c·x₀ ≠ 0, then A is non-degenerate on c^⊥.
+RH.Flips.pos_of_ne_zero_path|ACCURATE|||A continuous real function on [a,b] that never vanishes and is positive at a is positive throughout [a,b].
+RH.Flips.realRooted_of_no_collision|ACCURATE|||For continuous monic quadratics X² + p t X + q t with nonzero discriminant on [a,b] and nonnegative discriminant at a, a real root exists for every t in [a,b].
+RH.Flips.dilate_one|MISSING|no docstring|`dilate 1 g = g`.|Dilating by 1 changes nothing.
+RH.Flips.dilate_dilate_inv|MISSING|no docstring|If `s ≠ 0` then `dilate s (dilate s⁻¹ g) = g`.|Dilating by s undoes dilating by 1/s.
+RH.Flips.σ_two|MISSING|no docstring|`σ 2 = 1`.|The dilation exponent σ equals 1 at level 2.
+RH.Flips.σ_pos|MISSING|no docstring|If `1 < t` then `0 < σ t`.|The dilation exponent is positive for t > 1.
+RH.Flips.log_eq_σ_mul|MISSING|no docstring|`Real.log t = σ t * Real.log 2`.|log t equals σ(t) times log 2.
+RH.Flips.isWindow_dilate|ACCURATE|||Dilating a level-y window by s > 0 gives a level-y' window whenever log y' = s log y.
+RH.Flips.isWindow_dilFam|MISSING|no docstring|If each `ψ i` is a level-2 window and `1 < t`, then `dilFam ψ t i` is a level-`t` window.|The dilated family consists of level-t windows.
+RH.Flips.dilFam_two|MISSING|no docstring|`dilFam ψ 2 = ψ`.|The dilated family at level 2 is the original family.
+RH.Flips.pfMat_iff_psdOn|ACCURATE|||PFMat x φ holds iff the Gram matrix of φ at level x is positive semidefinite on the orthogonal complement of the pole vector.
+RH.Flips.pfMat_two|STALE|"the base of the path" and "sealed `photonFree_le_two`" are narrative and status wording|For a family of level-2 windows, `PFMat 2 ψ` holds.|Every finite family of level-2 windows satisfies photon-free positivity at level 2.
+RH.Flips.pdOn_of_dilation|STALE|"starting from the sealed base case" is status wording|For a family of level-2 windows with `DilationContinuous ψ b` and `NondegAlong ψ b`, the path Gram matrix is positive definite on the orthogonal complement of the path pole vector for every `t ∈ [2, b]`.|If the dilation path is continuous and non-degenerate, photon-free positive definiteness holds at every support between 2 and b.
+RH.Flips.pfSpan_of_dilation|STALE|"The same, in the sealed vocabulary" depends on a neighbouring docstring and status wording|For a family of level-2 windows with `2 ≤ b`, `DilationContinuous ψ b` and `NondegAlong ψ b`, `PFSpan b (dilFam ψ b)` holds.|Under continuity and non-degeneracy along the dilation path, the dilated family at level b satisfies photon-free positivity on every span.
+RH.Flips.index_le_one_of_dilation|STALE|cites "sealed `pfSpan_iff_index_le_one`" (status wording)|Under `DilationContinuous` and `NondegAlong`, if `gram b (dilFam ψ b) *ᵥ x₀ = poleVec (dilFam ψ b)` and `poleVec ⬝ᵥ x₀ < 0`, then for all `u w` some nonzero combination `a•u + c•w` has nonnegative Gram square.|With the photon vector of negative self-pairing, every plane contains a nonzero vector of nonnegative Gram square.
+RH.Flips.dilFam_undilate|MISSING|no docstring|If `1 < b` then `dilFam (undilate b φ) b = φ`.|Undilating and then dilating by b recovers the family.
+RH.Flips.isWindow_undilate|MISSING|no docstring|If each `φ i` is a level-`b` window and `1 < b`, then each `undilate b φ i` is a level-2 window.|Undilating a family of level-b windows gives level-2 windows.
+RH.Flips.pfMat_of_nondeg_dilation|STALE|labelled "widen_core for one family" and cites sealed `gram_succ`|For `n ≥ 1` and a family `φ` of level-`(n+1)` windows whose undilated dilation path is continuous and non-degenerate up to `n+1`, `PFMat n φ` holds.|If the dilation path from level 2 to a level-(n+1) family is continuous and non-degenerate, the family is photon-free positive at level n.
+RH.Flips.widenCore_of_dilation_galerkin|STALE|says "sealed Galerkin closure" (status wording)|For `n ≥ 1` and level-2 windows `ψ k`, if every finite truncation has continuous non-degenerate dilation path up to `n+1` and the dilated combinations are dense in the stated sense, then `WidenCore n` holds.|Non-degeneracy along dilation paths of every truncation of a level-2 family, plus density of the dilated combinations in the Weil form, gives the widening statement at level n.
+RH.Flips.exists_degenerate_of_not_pfMat|STALE|points at `paths/FirstFailure.lean` (a file reference)|For `n ≥ 1`, a family `φ` of level-`(n+1)` windows with continuous undilated path and nonzero pole vector along it, and `¬ PFMat n φ`, there is `t ∈ [2, n+1]` where the path Gram form is positive semidefinite and degenerate on the orthogonal complement of the pole vector.|If photon-free positivity fails at the end of a continuous dilation path, somewhere earlier the form is positive semidefinite but degenerate.
+RH.Flips.nondegAlong_of_det|FALSE|states a numerical receipt claim "R = -1/2 to 7 digits" that is not part of the Lean statement|If for each `t ∈ [2,b]` the path Gram matrix has nonzero determinant and some `x₀` solves `pathGram ψ t *ᵥ x₀ = pathPole ψ t` with `pathPole ψ t ⬝ᵥ x₀ ≠ 0`, then `NondegAlong ψ b`.|Invertible Gram matrices and a non-isotropic photon vector along the path give non-degeneracy along the path.
+RH.RiemannRochAttack.isWindow_neg|MISSING|no docstring|If `g` is a level-`x` window then so is `fun w => -g w`.|The negative of a window is a window.
+RH.RiemannRochAttack.poleMoment_neg|MISSING|no docstring|`poleMoment (fun w => -g w) = -poleMoment g`.|Negating a function negates its pole moment.
+RH.RiemannRochAttack.physical_of_weilRR|MISSING|no docstring|A `WeilRR x` structure implies `0 ≤ weilForm x g` for every level-`x` window `g` with zero pole moment.|A Riemann-Roch effectivity at level x forces photon-free positivity at level x.
+RH.RiemannRochAttack.rh_of_weilRR|MISSING|no docstring|If `WeilRR x` is available for every `x > 1`, then `RiemannHypothesis` holds.|Riemann-Roch effectivities at all levels x > 1 imply the Riemann hypothesis.
+RH.RiemannRochAttack.weilForm_nonneg_of_rh|STALE|cites "sealed" theorem names (status wording)|If `RiemannHypothesis` holds, `x > 1` and `g` is a level-`x` window, then `0 ≤ weilForm x g`.|Under the Riemann hypothesis the Weil form is nonnegative on every window of level x > 1.
+RH.RiemannRochAttack.rr_vacuous_of_rh|ACCURATE|||Under RH, for x > 1 and a window g of level x, the condition 0 < -(weilForm x g) never holds.
+RH.RiemannRochAttack.rr_bot_iff|ACCURATE|||With the empty effective class, the Riemann-Roch condition at x is equivalent to nonnegativity of the Weil form on all level-x windows.
+RH.RiemannRochAttack.rr_any_eff_iff_rh|ACCURATE|||For any family of classes E x with E x g implying positive pole moment, the Riemann-Roch condition at all x > 1 is equivalent to the Riemann hypothesis.
+RH.RiemannRochAttack.exists_weilRR_iff_rh|ACCURATE|||A WeilRR structure exists at every x > 1 if and only if the Riemann hypothesis holds.
+RH.RiemannRochAttack.photonFreePart_eq|MISSING|no docstring|`photonFreePart x g = (1/π) ∫_{(0,∞)} ĝ^2 * archKernel - 2 * primeComb x g`.|The photon-free part of the Weil form is the arch integral minus twice the prime comb.
+RH.RiemannRochAttack.physical_of_weilRRQ|MISSING|no docstring|A `WeilRRQ x` structure implies `0 ≤ weilForm x g` for every level-`x` window `g` with zero pole moment.|The repaired Riemann-Roch effectivity at level x forces photon-free positivity at level x.
+RH.RiemannRochAttack.rh_of_weilRRQ|MISSING|no docstring|If `WeilRRQ x` is available for every `x > 1`, then `RiemannHypothesis` holds.|Repaired Riemann-Roch effectivities at all levels x > 1 imply the Riemann hypothesis.
+RH.RiemannRochAttack.posCone_subset_eff|ACCURATE|||For any WeilRRQ structure at level x, every level-x window g with photon-free part negative and positive pole moment is effective.
+RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt|ACCURATE|||A WeilRRQ structure exists at level x if and only if photon-free positivity holds at level x.
+RH.RiemannRochAttack.weilRRQ_iff_rh|MISSING|no docstring|`(∀ x > 1, Nonempty (WeilRRQ x)) ↔ RiemannHypothesis`.|WeilRRQ structures exist at every level x > 1 exactly when the Riemann hypothesis holds.
+RH.RiemannRochAttack.euler_effectivity|STALE|names OpenAI's argument (another project's label)|If `χ = h0 - h1 + h2`, `0 ≤ h1` and `0 < χ`, then `0 < h0 + h2`.|If the Euler characteristic is positive and h¹ is nonnegative, then h⁰ + h² is positive.
+RH.RiemannRochAttack.eventually_h0_pos|STALE|names OpenAI's `positive_square_eventually_effective` and a file path of another project|Integer sequences with `2(h0 n - h1 n + h2 n) = n(n-1)q + 2nl + 2c`, `q > 0`, `h1 n ≥ 0` and `h2 n ≤ B + C n` satisfy `h0 n > 0` for all large `n`.|A quadratically growing Euler characteristic with nonnegative h¹ and linearly bounded h² forces h⁰ to be positive eventually.
+RH.RiemannRochAttack.serre_duality_window|ACCURATE|||For an even function g, ∫ g(w) e^{w/2} dw equals the pole moment poleMoment g.
+RH.RiemannRochAttack.h2W_eq_h0W|MISSING|no docstring|If `g` is even then `h2W g = h0W g`.|For even windows the two squared pole pairings agree.
+RH.RiemannRochAttack.chiW_eq|ACCURATE|||For a window g of level x, chiW x g = h0W g - h1W x g + h2W g.
+RH.RiemannRochAttack.cosTransform_smul|MISSING|no docstring|`cosTransform (c * g ·) τ = c * cosTransform g τ`.|The cosine transform is homogeneous.
+RH.RiemannRochAttack.autocorr_smul|MISSING|no docstring|`autocorr (c * g ·) t = c^2 * autocorr g t`.|The autocorrelation is quadratic under scaling.
+RH.RiemannRochAttack.weilForm_smul|MISSING|no docstring|`weilForm x (c * g ·) = c^2 * weilForm x g`.|The Weil form is quadratic under scaling.
+RH.RiemannRochAttack.chiW_smul|ACCURATE|||chiW x (c·g) = c² · chiW x g.
+RH.RiemannRochAttack.h1_nonneg_iff_rh|STALE|cites "sealed" theorem names (status wording) and calls h¹ ≥ 0 "the non-formal input"|`h1W x g ≥ 0` for all `x > 1` and all level-`x` windows `g` holds if and only if the Riemann hypothesis holds.|Nonnegativity of h¹ on all windows at all levels x > 1 is equivalent to the Riemann hypothesis.
+RH.RiemannRochAttack.window_hasCompactSupport_mul|MISSING|no docstring|If `g` is a level-`x` window and `f` is any function, `fun w => g w * f w` has compact support.|A window times any function has compact support.
+RH.RiemannRochAttack.eff_pole_nonneg|ACCURATE|||A level-x window that is nonnegative and not identically zero has positive pole moment.
+RH.RiemannRochAttack.poleMoment_autocorr|ACCURATE|||For continuous h vanishing outside a bounded set, the pole moment of its autocorrelation is (∫ h e^{t/2})(∫ h e^{-t/2}).
+RH.RiemannRochAttack.poleMoment_autocorr_even|ACCURATE|||For even continuous compactly supported h, the pole moment of its autocorrelation is (∫ h e^{-t/2})².
+RH.RiemannRochAttack.eff_pole_auto|ACCURATE|||An even autocorrelation with nonzero pole pairing has positive pole moment.
+RH.RiemannRochAttack.not_rr_of_witness|FALSE|claims witnesses exist whenever the positive cone is nonempty and says the openness argument is "not formalised here", and cites `RR_NOTES.md`; the Lean statement only takes the witness as a hypothesis|If a level-`x` window `g` has `photonFreePart x g < 0`, `0 < poleMoment g` and `¬ E g`, then no `WeilRRQ x` has `Eff = E`.|A window in the positive cone that is not in the class E shows E cannot be the effective class of any WeilRRQ at level x.
+RH.RiemannRochAttack.not_rr_nonneg_of_witness|MISSING|no docstring|If a level-`x` window `g` has `photonFreePart x g < 0`, `0 < poleMoment g` and takes a negative value somewhere, then no `WeilRRQ x` has `Eff = EffNonneg`.|A positive-cone window that takes a negative value rules out nonnegative windows as the effective class.
+RH.RiemannRochAttack.photon_mem_posCone|FALSE|states exact values `Q = R` and `M₀ = -R` and cites "receipted span", "sealed" and "vendored" names; the Lean statement gives only the signs|For a Gram solution `x₀` with `gram x φ *ᵥ x₀ = poleVec φ` and `poleVec φ ⬝ᵥ x₀ < 0`, the window `-combo φ x₀` is a level-`x` window with negative photon-free part and positive pole moment.|The negated combination along the photon vector is a window in the positive cone.
+RH.RiemannRochAttack.photon_eff|ACCURATE|||With a Gram solution x₀ of negative photon self-pairing, the negated combination is effective for every WeilRRQ structure at level x.
+RH.RiemannRochAttack.not_rr_nonneg_of_photon_signChange|STALE|"receipted photon window" is status wording and "So" depends on the neighbouring docstring|With a Gram solution `x₀` of negative photon self-pairing such that `combo φ x₀` is positive somewhere, no `WeilRRQ x` has `Eff = EffNonneg`.|If the photon combination takes a positive value somewhere, nonnegative windows cannot be the effective class at level x.
+RH.RiemannRochAttack.psi_nonneg|MISSING|no docstring|`0 ≤ psi t`.|The theta-series tail psi is nonnegative.
+RH.RiemannRochAttack.one_le_thetaR|MISSING|no docstring|`1 ≤ thetaR t`.|The theta function is at least 1.
+RH.RiemannRochAttack.thetaR_pos|MISSING|no docstring|`0 < thetaR t`.|The theta function is positive.
+RH.RiemannRochAttack.thetaR_S|STALE|cites "sealed `psi_S_transform`" (status wording)|For `t > 0`, `thetaR (1/t) = √t * thetaR t`.|The Jacobi theta function satisfies its inversion formula.
+RH.RiemannRochAttack.arakelov_rr|ACCURATE|||h0Ar d - h0Ar (-d) = d for every real d.
+RH.RiemannRochAttack.h0Ar_nonneg|ACCURATE|||h0Ar d is nonnegative.
+RH.RiemannRochAttack.deg_le_h0Ar|ACCURATE|||d ≤ h0Ar d for every real d.

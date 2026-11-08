@@ -1,0 +1,23 @@
+=== RH.Paths.Shedding.casimir_mul_completed (src RH.Paths.Shedding.casimir_mul_completed, line 26)
+DOC: /-- **Gravity sheds the photon.** Multiplying the completed zeta `Λ = Γ_ℝ·ζ` by the Casimir `C(s) = s(1−s)` leaves the
+entire function `C·Λ₀` minus exactly `1`: the two photon poles `1/s + 1/(1−s)` times `C(s)` are `(1 − s) + s = 1`. -/
+STMT: theorem casimir_mul_completed (s : ℂ) (h0 : s ≠ 0) (h1 : s ≠ 1) :
+    casimir s * completedRiemannZeta s = casimir s * completedRiemannZeta₀ s - 1 := by
+
+=== RH.Paths.Shedding.xi_eq_neg_half_casimir (src RH.Paths.Shedding.xi_eq_neg_half_casimir, line 35)
+DOC: /-- `ξ(s) = ½ s(s−1) Λ(s) = −½ · C(s) · Γ_ℝ(s) · ζ(s)`: the completion of `ζ` is gravity (`Γ_ℝ`) times the Casimir gauge. -/
+STMT: theorem xi_eq_neg_half_casimir (s : ℂ) (hre : 0 < s.re) :
+    s * (s - 1) / 2 * completedRiemannZeta s = -(1 / 2) * casimir s * Gammaℝ s * riemannZeta s := by
+
+=== RH.Paths.Shedding.zeta_eq_zero_iff_shed (src RH.Paths.Shedding.zeta_eq_zero_iff_shed, line 46)
+DOC: /-- **The lock, in shed form.** In the right half-plane, `ζ(s) = 0` exactly when the shed balance `C(s)·Λ₀(s) = 1`
+holds: the photon's `1` is balanced by the Casimir-weighted entire part. -/
+STMT: theorem zeta_eq_zero_iff_shed (s : ℂ) (hre : 0 < s.re) (h1 : s ≠ 1) :
+    riemannZeta s = 0 ↔ casimir s * completedRiemannZeta₀ s = 1 := by
+
+=== RH.Paths.Shedding.leaf_iff_shed (src RH.Paths.Shedding.leaf_iff_shed, line 57)
+DOC: /-- **RH (the leaf) in shed form.** No zero of `ζ` right of the line ⟺ the shed balance `C·Λ₀ = 1` never happens there. -/
+STMT: theorem leaf_iff_shed :
+    (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s ≠ 0) ↔
+      (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → casimir s * completedRiemannZeta₀ s ≠ 1) := by
+

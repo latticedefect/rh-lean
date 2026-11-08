@@ -1,0 +1,143 @@
+FILE intake/raw/plans_2026-11-01/flips/Flips.lean 636
+L61 [def] RH.Flips.PSDOn 
+L64 [def] RH.Flips.PDOn 
+L67 [def] RH.Flips.NondegOn 
+L70 [theorem] RH.Flips.bilin_symm  || NEW 
+   theorem bilin_symm (A : Matrix ι ι ℝ) (hsym : Aᵀ = A) (u w : ι → ℝ) : w ⬝ᵥ (A *ᵥ u) = u ⬝ᵥ (A *ᵥ w) 
+   DOC:
+L74 [theorem] RH.Flips.quad_expand  || NEW 
+   theorem quad_expand (A : Matrix ι ι ℝ) (w u : ι → ℝ) (s : ℝ) : (w + s • u) ⬝ᵥ (A *ᵥ (w + s • u)) = w ⬝ᵥ (A *ᵥ w) + s * (w ⬝ᵥ (A *ᵥ u)) + s * (u ⬝ᵥ (A *ᵥ w)) + s ^ 2 * (u ⬝ᵥ (A *ᵥ u)) 
+   DOC:
+L82 [theorem] RH.Flips.radical_of_psdOn  || NEW 
+   theorem radical_of_psdOn (A : Matrix ι ι ℝ) (hsym : Aᵀ = A) (c : ι → ℝ) (hpsd : PSDOn A c) (w : ι → ℝ) (hw : c ⬝ᵥ w = 0) (h0 : w ⬝ᵥ (A *ᵥ w) = 0) : ∀ u, c ⬝ᵥ u = 0 → u ⬝ᵥ (A *ᵥ w) = 0 
+   DOC:/-- A positive semidefinite form vanishing on `w` has `w` in its radical. -/
+L107 [theorem] RH.Flips.pdOn_of_psdOn_nondegOn  || NEW 
+   theorem pdOn_of_psdOn_nondegOn (A : Matrix ι ι ℝ) (hsym : Aᵀ = A) (c : ι → ℝ) (hpsd : PSDOn A c) (hnd : NondegOn A c) : PDOn A c 
+   DOC:/-- Semidefinite plus non-degenerate is definite. -/
+L115 [theorem] RH.Flips.nondegOn_of_pdOn  || NEW 
+   theorem nondegOn_of_pdOn (A : Matrix ι ι ℝ) (c : ι → ℝ) (hpd : PDOn A c) : NondegOn A c 
+   DOC:/-- Definite is non-degenerate. -/
+L122 [theorem] RH.Flips.psdOn_of_pdOn  || NEW 
+   theorem psdOn_of_pdOn (A : Matrix ι ι ℝ) (c : ι → ℝ) (hpd : PDOn A c) : PSDOn A c 
+   DOC:
+L131 [def] RH.Flips.proj 
+L134 [def] RH.Flips.comp 
+L137 [theorem] RH.Flips.dot_self_pos  || NEW 
+   theorem dot_self_pos {c : ι → ℝ} (hc : c ≠ 0) : 0 < c ⬝ᵥ c 
+   DOC:
+L142 [theorem] RH.Flips.c_dot_proj  || NEW 
+   theorem c_dot_proj {c : ι → ℝ} (hc : c ≠ 0) (v : ι → ℝ) : c ⬝ᵥ proj c v = 0 
+   DOC:
+L148 [theorem] RH.Flips.proj_of_perp  || NEW 
+   theorem proj_of_perp {c v : ι → ℝ} (h : c ⬝ᵥ v = 0) : proj c v = v 
+   DOC:
+L150 [theorem] RH.Flips.comp_of_perp  || NEW 
+   theorem comp_of_perp (A : Matrix ι ι ℝ) {c v : ι → ℝ} (h : c ⬝ᵥ v = 0) : comp A c v = v ⬝ᵥ (A *ᵥ v) 
+   DOC:
+L154 [theorem] RH.Flips.proj_smul  || NEW 
+   theorem proj_smul (c v : ι → ℝ) (r : ℝ) : proj c (r • v) = r • proj c v 
+   DOC:
+L159 [theorem] RH.Flips.comp_smul  || NEW 
+   theorem comp_smul (A : Matrix ι ι ℝ) (c v : ι → ℝ) (r : ℝ) : comp A c (r • v) = r ^ 2 * comp A c v 
+   DOC:
+L163 [theorem] RH.Flips.comp_nonneg  || NEW 
+   theorem comp_nonneg {A : Matrix ι ι ℝ} {c : ι → ℝ} (hc : c ≠ 0) (hpsd : PSDOn A c) (v : ι → ℝ) : 0 ≤ comp A c v 
+   DOC:
+L169 [theorem] RH.Flips.comp_pos  || NEW 
+   theorem comp_pos {A : Matrix ι ι ℝ} {c : ι → ℝ} (hc : c ≠ 0) (hpd : PDOn A c) {v : ι → ℝ} (hv : v ≠ 0) : 0 < comp A c v 
+   DOC:
+L177 [theorem] RH.Flips.comp_eq_zero  || NEW 
+   theorem comp_eq_zero {A : Matrix ι ι ℝ} {c : ι → ℝ} (hc : c ≠ 0) (hpsd : PSDOn A c) {v : ι → ℝ} (h : comp A c v = 0) : c ⬝ᵥ v = 0 ∧ v ⬝ᵥ (A *ᵥ v) = 0 
+   DOC:
+L195 [theorem] RH.Flips.sInf_image_eq_of_isMinOn  || NEW 
+   theorem sInf_image_eq_of_isMinOn {β : Type*} {f : β → ℝ} {S : Set β} {x : β} (hx : x ∈ S) (hmin : IsMinOn f S x) : sInf (f '' S) = f x 
+   DOC:/-! ### The flip principle: along a continuous path, definiteness can only be lost through degeneracy -/
+L201 [theorem] RH.Flips.comp_continuous  || NEW 
+   theorem comp_continuous {X : Type*} [TopologicalSpace X] {A : X → Matrix ι ι ℝ} {c : X → ι → ℝ} (hA : Continuous A) (hc : Continuous c) (hc0 : ∀ t, c t ≠ 0) : Continuous (fun p : X × (ι → ℝ) => comp (A p.1) (c p.1) p.2) 
+   DOC:
+L220 [theorem] RH.Flips.exists_threshold  || NEW 
+   theorem exists_threshold {a b : ℝ} (hab : a ≤ b) (A : ℝ → Matrix ι ι ℝ) (c : ℝ → ι → ℝ) (hA : ContinuousOn A (Set.Icc a b)) (hc : ContinuousOn c (Set.Icc a b)) (hsym : ∀ t ∈ Set.Icc a b, (A t)ᵀ = A t) (hc0 : ∀ t ∈ Set.Icc a b, c t ≠ 0) (h0 : PDOn (A a) (c a)) (hb : ¬ PSDOn (A b) (c b)) : ∃ t ∈ Set.Icc a b, PSDOn (A t) (c t) ∧ ¬ NondegOn (A t) (c t) 
+   DOC:/-- **The threshold (first failure) for a path.** Along a continuous path of symmetric matrices `A t` and nonzero photon vectors `c t`, `t ∈ [a, b]`, if `A a` is positive definite on `c a ^⊥` and `A b` is not positive semidefinite on `c b ^⊥`, then at some `t*
+L306 [theorem] RH.Flips.pdOn_of_path  || NEW 
+   theorem pdOn_of_path {a b : ℝ} (A : ℝ → Matrix ι ι ℝ) (c : ℝ → ι → ℝ) (hA : ContinuousOn A (Set.Icc a b)) (hc : ContinuousOn c (Set.Icc a b)) (hsym : ∀ t ∈ Set.Icc a b, (A t)ᵀ = A t) (hc0 : ∀ t ∈ Set.Icc a b, c t ≠ 0) (h0 : PSDOn (A a) (c a)) (hnd : ∀ t ∈ Set.Icc a b, NondegOn (A t) (c t)) : ∀ t ∈ Set.Icc a b, PDOn (A t) (c t) 
+   DOC:/-- **The flip principle (AHK's deformation step, photon-free form).** A continuous path of symmetric matrices with nonzero photon vectors, positive semidefinite on `c^⊥` at the start and non-degenerate on `c^⊥` all along, is positive definite on `c^⊥` all alo
+L324 [theorem] RH.Flips.pdOn_path_iff  || NEW 
+   theorem pdOn_path_iff {a b : ℝ} (hab : a ≤ b) (A : ℝ → Matrix ι ι ℝ) (c : ℝ → ι → ℝ) (hA : ContinuousOn A (Set.Icc a b)) (hc : ContinuousOn c (Set.Icc a b)) (hsym : ∀ t ∈ Set.Icc a b, (A t)ᵀ = A t) (hc0 : ∀ t ∈ Set.Icc a b, c t ≠ 0) : (∀ t ∈ Set.Icc a b, PDOn (A t) (c t)) ↔ PSDOn (A a) (c a) ∧ ∀ t ∈ Set.Icc a b, NondegOn (A t) (c t) 
+   DOC:/-- Along a path, "definite all along" is exactly "semidefinite at the start and non-degenerate all along": the non-degeneracy hypothesis is no weaker than definiteness ALONG THE SAME PATH. -/
+L340 [theorem] RH.Flips.psdOn_of_anisotropic  || NEW 
+   theorem psdOn_of_anisotropic (A : Matrix ι ι ℝ) (c : ι → ℝ) (haniso : ∀ w, c ⬝ᵥ w = 0 → w ≠ 0 → w ⬝ᵥ (A *ᵥ w) ≠ 0) (w₀ : ι → ℝ) (hw₀ : c ⬝ᵥ w₀ = 0) (hpos : 0 < w₀ ⬝ᵥ (A *ᵥ w₀)) : PSDOn A c 
+   DOC:/-- **Anisotropy forces a sign.** If the form has no nonzero isotropic vector in `c^⊥` and is positive somewhere on `c^⊥`, it is positive semidefinite on `c^⊥`. Non-degeneracy of every one-dimensional restriction is anisotropy, so "non-degenerate on every fini
+L370 [theorem] RH.Flips.nondegOn_of_det_ne_zero  || NEW 
+   theorem nondegOn_of_det_ne_zero [DecidableEq ι] (A : Matrix ι ι ℝ) (c x₀ : ι → ℝ) (hdet : A.det ≠ 0) (hx : A *ᵥ x₀ = c) (hR : c ⬝ᵥ x₀ ≠ 0) : NondegOn A c 
+   DOC:/-- If `A` is invertible and the photon `x₀ = A⁻¹c` is non-isotropic (`R = c·x₀ ≠ 0`), then `A` is non-degenerate on `c^⊥` (the `A`-orthogonal complement of `x₀`). The analogue of "hard Lefschetz in degree 1 from Poincaré duality plus `ℓ² ≠ 0`". -/
+L401 [theorem] RH.Flips.pos_of_ne_zero_path  || NEW 
+   theorem pos_of_ne_zero_path {a b : ℝ} {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc a b)) (hne : ∀ t ∈ Set.Icc a b, f t ≠ 0) (ha : 0 < f a) : ∀ t ∈ Set.Icc a b, 0 < f t 
+   DOC:/-- A continuous real function that never vanishes on `[a, b]` keeps its sign. -/
+L412 [theorem] RH.Flips.realRooted_of_no_collision  || NEW 
+   theorem realRooted_of_no_collision {a b : ℝ} (hab : a ≤ b) {p q : ℝ → ℝ} (hp : ContinuousOn p (Set.Icc a b)) (hq : ContinuousOn q (Set.Icc a b)) (hcoll : ∀ t ∈ Set.Icc a b, p t ^ 2 - 4 * q t ≠ 0) (ha : 0 ≤ p a ^ 2 - 4 * q a) : ∀ t ∈ Set.Icc a b, ∃ r : ℝ, r ^ 2 + p t * r + q t = 0 
+   DOC:/-- **No collision ⟹ real-rootedness persists (degree 2).** For a continuous family of monic quadratics `X² + p t X + q t` with no double root on `[a, b]` (`disc ≠ 0`) and real roots at `a`, the roots stay real on `[a, b]`. -/
+L439 [def] RH.Flips.dilate 
+L442 [def] RH.Flips.σ 
+L444 [theorem] RH.Flips.dilate_one  || NEW 
+   theorem dilate_one (g : ℝ → ℝ) : dilate 1 g = g 
+   DOC:
+L446 [theorem] RH.Flips.dilate_dilate_inv  || NEW 
+   theorem dilate_dilate_inv {s : ℝ} (hs : s ≠ 0) (g : ℝ → ℝ) : dilate s (dilate s⁻¹ g) = g 
+   DOC:
+L449 [theorem] RH.Flips.σ_two  || NEW 
+   theorem σ_two : σ 2 = 1 
+   DOC:
+L451 [theorem] RH.Flips.σ_pos  || NEW 
+   theorem σ_pos {t : ℝ} (ht : 1 < t) : 0 < σ t 
+   DOC:
+L453 [theorem] RH.Flips.log_eq_σ_mul  || NEW 
+   theorem log_eq_σ_mul (t : ℝ) : Real.log t = σ t * Real.log 2 
+   DOC:
+L457 [theorem] RH.Flips.isWindow_dilate  || NEW 
+   theorem isWindow_dilate {s y y' : ℝ} (hs : 0 < s) {g : ℝ → ℝ} (hg : IsWindow y g) (hy : Real.log y' = s * Real.log y) : IsWindow y' (dilate s g) where smooth 
+   DOC:/-- A dilation of a level-`y` window by `s > 0` is a level-`y'` window when `log y' = s log y`. -/
+L467 [def] RH.Flips.dilFam 
+L470 [def] RH.Flips.pathGram 
+L473 [def] RH.Flips.pathPole 
+L475 [theorem] RH.Flips.isWindow_dilFam  || NEW 
+   theorem isWindow_dilFam {ψ : ι → ℝ → ℝ} (hψ : ∀ i, IsWindow 2 (ψ i)) {t : ℝ} (ht : 1 < t) (i : ι) : IsWindow t (dilFam ψ t i) 
+   DOC:
+L479 [theorem] RH.Flips.dilFam_two  || NEW 
+   theorem dilFam_two (ψ : ι → ℝ → ℝ) : dilFam ψ 2 = ψ 
+   DOC:
+L483 [theorem] RH.Flips.pfMat_iff_psdOn  || NEW 
+   theorem pfMat_iff_psdOn (x : ℝ) (φ : ι → ℝ → ℝ) : PFMat x φ ↔ PSDOn (gram x φ) (poleVec φ) 
+   DOC:/-- `PFMat` is `PSDOn` of the Gram matrix on the photon-orthogonal space. -/
+L486 [theorem] RH.Flips.pfMat_two  || NEW 
+   theorem pfMat_two {ψ : ι → ℝ → ℝ} (hψ : ∀ i, IsWindow 2 (ψ i)) : PFMat 2 ψ 
+   DOC:/-- The base of the path: every level-2 family is photon-free positive (sealed `photonFree_le_two`). -/
+L494 [def] RH.Flips.DilationContinuous 
+L499 [def] RH.Flips.NondegAlong 
+L504 [theorem] RH.Flips.pdOn_of_dilation  || NEW 
+   theorem pdOn_of_dilation {ψ : ι → ℝ → ℝ} (hψ : ∀ i, IsWindow 2 (ψ i)) {b : ℝ} (hcont : DilationContinuous ψ b) (hnd : NondegAlong ψ b) : ∀ t ∈ Set.Icc 2 b, PDOn (pathGram ψ t) (pathPole ψ t) 
+   DOC:/-- **The windowed flip principle.** For a level-2 family, continuity plus non-degeneracy along the dilation path gives photon-free positive definiteness at every support `t ∈ [2, b]`, starting from the sealed base case. -/
+L516 [theorem] RH.Flips.pfSpan_of_dilation  || NEW 
+   theorem pfSpan_of_dilation {ψ : ι → ℝ → ℝ} (hψ : ∀ i, IsWindow 2 (ψ i)) {b : ℝ} (hb : 2 ≤ b) (hcont : DilationContinuous ψ b) (hnd : NondegAlong ψ b) : PFSpan b (dilFam ψ b) 
+   DOC:/-- The same, in the sealed vocabulary at the end of the path: `PFSpan`. -/
+L524 [theorem] RH.Flips.index_le_one_of_dilation  || NEW 
+   theorem index_le_one_of_dilation {ψ : ι → ℝ → ℝ} (hψ : ∀ i, IsWindow 2 (ψ i)) {b : ℝ} (hb : 2 ≤ b) (hcont : DilationContinuous ψ b) (hnd : NondegAlong ψ b) (x₀ : ι → ℝ) (hx : gram b (dilFam ψ b) *ᵥ x₀ = poleVec (dilFam ψ b)) (hR : poleVec (dilFam ψ b) ⬝ᵥ x₀ < 0) : ∀ u w : ι → ℝ, ∃ a c : ℝ, (a ≠ 0 ∨ c ≠ 0) ∧ 0 ≤ (a • u + c • w) ⬝ᵥ (gram b (dilFam ψ b) *ᵥ (a • u + c • w)) 
+   DOC:/-- **Index one at the end** (the Lorentzian form of the conclusion): with the photon `x₀ = A₀⁻¹c` at `b` and `R < 0`, every plane contains a nonzero vector of nonnegative `A₀`-square (sealed `pfSpan_iff_index_le_one`). -/
+L533 [def] RH.Flips.undilate 
+L535 [theorem] RH.Flips.dilFam_undilate  || NEW 
+   theorem dilFam_undilate {b : ℝ} (hb : 1 < b) (φ : ι → ℝ → ℝ) : dilFam (undilate b φ) b = φ 
+   DOC:
+L539 [theorem] RH.Flips.isWindow_undilate  || NEW 
+   theorem isWindow_undilate {b : ℝ} (hb : 1 < b) {φ : ι → ℝ → ℝ} (hφ : ∀ i, IsWindow b (φ i)) (i : ι) : IsWindow 2 (undilate b φ i) 
+   DOC:
+L547 [theorem] RH.Flips.pfMat_of_nondeg_dilation  || NEW 
+   theorem pfMat_of_nondeg_dilation {n : ℕ} (hn : 1 ≤ n) {φ : ι → ℝ → ℝ} (hφ : ∀ i, IsWindow ((n : ℝ) + 1) (φ i)) (hcont : DilationContinuous (undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1)) (hnd : NondegAlong (undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1)) : PFMat (n : ℝ) φ 
+   DOC:/-- **widen_core for one family, from non-degeneracy along its dilation path.** For any family `φ` of level-`(n+1)` windows: if the dilation path from level 2 to `φ` is continuous and non-degenerate, then `A₀` (at level `n`) is non-negative on `c^⊥` for `φ` (t
+L565 [theorem] RH.Flips.widenCore_of_dilation_galerkin  || NEW 
+   theorem widenCore_of_dilation_galerkin {n : ℕ} (hn : 1 ≤ n) (ψ : ℕ → ℝ → ℝ) (hψ : ∀ k, IsWindow 2 (ψ k)) (hcont : ∀ N : ℕ, DilationContinuous (fun i : Fin N => ψ i) ((n : ℝ) + 1)) (hnd : ∀ N : ℕ, NondegAlong (fun i : Fin N => ψ i) ((n : ℝ) + 1)) (hdense : ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → ∃ (N : ℕ → ℕ) (v : ∀ k, Fin (N k) → ℝ), (∀ k, poleMoment (combo (fun i : Fin (N k) => dilate (σ ((n : ℝ) + 1)) (ψ i)) (v k)) = 0) ∧ Filter.Tendsto (fun k => weilForm (n : ℝ) (combo (fun i : Fin (N k) => dilate (σ ((n : ℝ) + 1)) (ψ i)) (v k))) Filter.atTop (nhds (weilForm (n : ℝ) g))) 
+   DOC:/-- **widen_core from non-degeneracy on one canonical Galerkin sequence.** Fix level-2 windows `ψ k`. If every truncation `ψ 0, …, ψ (N-1)` has a continuous, non-degenerate dilation path to support `n + 1`, and the dilated windows are dense in the sense of the
+L590 [theorem] RH.Flips.exists_degenerate_of_not_pfMat  || NEW 
+   theorem exists_degenerate_of_not_pfMat {n : ℕ} (hn : 1 ≤ n) {φ : ι → ℝ → ℝ} (hφ : ∀ i, IsWindow ((n : ℝ) + 1) (φ i)) (hcont : DilationContinuous (undilate ((n : ℝ) + 1) φ) ((n : ℝ) + 1)) (hc0 : ∀ t ∈ Set.Icc 2 ((n : ℝ) + 1), pathPole (undilate ((n : ℝ) + 1) φ) t ≠ 0) (hfail : ¬ PFMat (n : ℝ) φ) : ∃ t ∈ Set.Icc 2 ((n : ℝ) + 1), PSDOn (pathGram (undilate ((n : ℝ) + 1) φ) t) (pathPole (undilate ((n : ℝ) + 1) φ) t) ∧ ¬ NondegOn (pathGram (undilate ((n : ℝ) + 1) φ) t) (pathPole (undilate ((n : ℝ) + 1) φ) t) 
+   DOC:/-- **The first failure is a degeneracy.** If the dilation path to a family `φ` is continuous with nonzero photon, but photon-free positivity fails for `φ` at level `n`, then somewhere on `[2, n + 1]` the Gram form is positive SEMIdefinite on `c^⊥` and degener
+L624 [theorem] RH.Flips.nondegAlong_of_det  || NEW 
+   theorem nondegAlong_of_det {ψ : ι → ℝ → ℝ} [DecidableEq ι] {b : ℝ} (hdet : ∀ t ∈ Set.Icc 2 b, (pathGram ψ t).det ≠ 0) (hR : ∀ t ∈ Set.Icc 2 b, ∃ x₀ : ι → ℝ, pathGram ψ t *ᵥ x₀ = pathPole ψ t ∧ pathPole ψ t ⬝ᵥ x₀ ≠ 0) : NondegAlong ψ b 
+   DOC:/-- **The hard-Lefschetz candidate for windows.** Non-degeneracy along the path follows from: the full Gram matrix `A₀(t)` is invertible (a determinant that never vanishes: Poincaré duality for windows) and the photon `x₀(t) = A₀(t)⁻¹c(t)` is non-isotropic (`R

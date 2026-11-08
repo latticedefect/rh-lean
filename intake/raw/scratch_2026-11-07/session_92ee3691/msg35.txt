@@ -1,0 +1,20 @@
+node: unit 35 — the Lee-Yang doors, 55 nodes; triage of all eight backlog batches (Tom: "why aren't you putting the routes in the dag")
+
+On unit 34's Ruelle core: connect_leeyang/RealZeroDoor (laid out as Plans.Nov01.Ruelle.RealZeroDoor, the module LeeYangFamily
+imports), ruelle/LeeYangFamily (rh_of_leeYang_ising_approximants), PrimonFerromagnet, PrimonStages (rh_of_primon_stages),
+Ising167, connect_leeyang/Composites (leaf_of_leeYang_stages, widenCore_of_leeYang_stages onto the live widen_core).
+13 theorems the triage found sealed (via RH.Thesis.Polya / Ramanujan167) get no node. Namespace RHClose.PrimonFerromagnet ->
+RH.Ruelle.PrimonFerromagnet. XiHub left for a later unit (it redefines RealZeroDoor's RH.ConnectLeeYang names).
+
+Pipeline (earlier units unaffected: the new paths only act on configs that use them): stubs_plan.py imported_bundles
+(definitions of an earlier unit's sealed bundles), multi-line open continuations, "open X (names)" kept or dropped whole;
+vendor.py imported_nodes (an earlier unit's theorems through their sealed statements); file_unit.py import_bundles,
+import_units, extra_build (copied: Lean resolves a module prefix in the first root that has it), closure stops at earlier units.
+dag/triage: verdicts of B1..B8 (all eight batches).
+
+- axioms: 54 nodes [propext, Classical.choice, Quot.sound], 1 [propext]
+- lake build ok (13537); forbidden-scan clean; lock-check ok (1348); receipts-index ok; blueprint ok (c38)
+- FinalCheck as expected: [propext, sorryAx, Classical.choice, Quot.sound]; the root's one open input is still widen_core
+- ROUTES: 61 doors (was 52), 77 doors/equivalences
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

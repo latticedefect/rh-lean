@@ -1,0 +1,8 @@
+FILE intake/raw/plans_2026-11-01/paths/WeilHodge.lean 39
+L27 [def] RH.Paths.WeilHodge.WeilHodgeIndex 
+L30 [theorem] RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree  || NEW 
+   theorem weilHodgeIndex_iff_photonFree : WeilHodgeIndex ↔ PhotonFree.PhotonFreePositivity 
+   DOC:
+L35 [theorem] RH.Paths.WeilHodge.rh_iff_weilHodgeIndex  || NEW 
+   theorem rh_iff_weilHodgeIndex : _root_.RiemannHypothesis ↔ WeilHodgeIndex 
+   DOC:/-- **The answer.** RH holds exactly when the Weil form satisfies the Hodge index theorem with the photon as ample class. -/

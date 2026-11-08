@@ -1,0 +1,1665 @@
+#0 GoldenIcosian.chi5_apply [GoldenSplit]
+D: NONE
+S: theorem chi5_apply (a : ZMod 5) : chi5 a = ((quadraticChar (ZMod 5) a : ℤ) : ℂ) 
+#1 GoldenIcosian.chi5_eq_one_iff [GoldenSplit]
+D: NONE
+S: theorem chi5_eq_one_iff (a : ZMod 5) : chi5 a = 1 ↔ quadraticChar (ZMod 5) a = 1 
+#2 GoldenIcosian.chi5_eq_neg_one_iff [GoldenSplit]
+D: NONE
+S: theorem chi5_eq_neg_one_iff (a : ZMod 5) : chi5 a = -1 ↔ quadraticChar (ZMod 5) a = -1 
+#3 GoldenIcosian.two_ne_zero_zmod [GoldenSplit]
+D: NONE
+S: theorem two_ne_zero_zmod (q : ℕ) [Fact q.Prime] (hq : q ≠ 2) : (2 : ZMod q) ≠ 0 
+#4 GoldenIcosian.root_iff_sq5 [GoldenSplit]
+D: for odd `q`: `X² = X + 1` has a root in `ZMod q` iff `5` is a square (discriminant). -
+S: theorem root_iff_sq5 (q : ℕ) [Fact q.Prime] (hq : q ≠ 2) : (∃ x : ZMod q, x ^ 2 = x + 1) ↔ IsSquare (5 : ZMod q) 
+#5 GoldenIcosian.chi5_nat_eq_one_iff [GoldenSplit]
+D: **split primes.** For a prime `q ≠ 2, 5`: `χ₅(q) = 1` iff `X² − X − 1` has a root mod `q` (i.e. `q ≡ ±1 mod 5` iff `q` splits in `ℤ[φ]`; quadratic reciprocity). -
+S: theorem chi5_nat_eq_one_iff (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (hq5 : q ≠ 5) : chi5 (q : ZMod 5) = 1 ↔ ∃ x : ZMod q, x ^ 2 = x + 1 
+#6 GoldenIcosian.chi5_nat_eq_neg_one_iff [GoldenSplit]
+D: **inert primes.** For a prime `q ≠ 2`: `χ₅(q) = −1` iff `X² − X − 1` has no root mod `q`. -
+S: theorem chi5_nat_eq_neg_one_iff (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) : chi5 (q : ZMod 5) = -1 ↔ ¬ ∃ x : ZMod q, x ^ 2 = x + 1 
+#7 GoldenIcosian.roots_of_root [GoldenSplit]
+D: a root `x` has exactly the two roots `x`, `1 − x` (sum of roots = 1). -
+S: theorem roots_of_root (q : ℕ) [Fact q.Prime] (x y : ZMod q) (hx : x ^ 2 = x + 1) (hy : y ^ 2 = y + 1) : y = x ∨ y = 1 - x 
+#8 GoldenIcosian.roots_distinct [GoldenSplit]
+D: for `q ≠ 5` the two roots are distinct (unramified). -
+S: theorem roots_distinct (q : ℕ) [Fact q.Prime] (hq5 : q ≠ 5) (x : ZMod q) (hx : x ^ 2 = x + 1) : x ≠ 1 - x 
+#9 GoldenIcosian.not_root_two [GoldenSplit]
+D: `p = 2` is inert: no root mod 2, and `χ₅(2) = −1`. -
+S: theorem not_root_two : ¬ ∃ x : ZMod 2, x ^ 2 = x + 1 
+#10 GoldenIcosian.chi5_two [GoldenSplit]
+D: NONE
+S: theorem chi5_two : chi5 (2 : ZMod 5) = -1 
+#11 GoldenIcosian.five_double_root [GoldenSplit]
+D: `p = 5` is ramified: `X² − X − 1 = (X − 3)²` mod 5 (one double root), `χ₅(5) = 0`. -
+S: theorem five_double_root : ∀ x : ZMod 5, x ^ 2 = x + 1 ↔ x = 3 
+#12 GoldenIcosian.five_factor [GoldenSplit]
+D: NONE
+S: theorem five_factor : ∀ x : ZMod 5, x ^ 2 - x - 1 = (x - 3) ^ 2 
+#13 GoldenIcosian.chi5_five [GoldenSplit]
+D: NONE
+S: theorem chi5_five : chi5 (5 : ZMod 5) = 0 
+#14 GoldenIcosian.chi5_norm_ne_neg_one [GoldenSplit]
+D: the norm form of `ℤ[φ]`, `N(a + bφ) = a² + ab − b²`, never lands on an inert-type residue: `χ₅(N) ≠ −1`. (`4N = (2a+b)² − 5b²`.) -
+S: theorem chi5_norm_ne_neg_one (a b : ℤ) : chi5 ((a ^ 2 + a * b - b ^ 2 : ℤ) : ZMod 5) ≠ -1 
+#15 GoldenIcosian.norm_form_real [GoldenSplit]
+D: `N(a + bφ)` from the real golden ratio: `(a + bφ)(a + bψ) = a² + ab − b²`, ψ = conjugate. -
+S: theorem norm_form_real (a b : ℝ) : (a + b * Real.goldenRatio) * (a + b * Real.goldenConj) = a ^ 2 + a * b - b ^ 2 
+#16 GoldenIcosian.chi5_values [GoldenSplit]
+D: NONE
+S: theorem chi5_values : ∀ a : Fin 5, (quadraticChar (ZMod 5) (a.val : ZMod 5) : ℤ) = ![0, 1, -1, -1, 1] a 
+#17 GoldenIcosian.B2chi [GoldenSplit]
+D: `B_{2,χ₅} = 5 Σ_{a=1}^{5} χ₅(a) B₂(a/5) = 4/5`, `B₂(x) = x² − x + 1/6`. -
+S: theorem B2chi : (5 : ℚ) * ∑ a : Fin 5, ((quadraticChar (ZMod 5) (a.val : ZMod 5) : ℤ) : ℚ) * (((a.val : ℚ) / 5) ^ 2 - (a.val : ℚ) / 5 + 1 / 6) = 4 / 5 
+#18 GoldenIcosian.mass_numerics [GoldenSplit]
+D: NONE
+S: theorem mass_numerics : (1 / 2 : ℚ) * (1 / 12) * ((4 / 5) / 2) = 1 / ((120 : ℚ) / 2) 
+#19 GoldenIcosian.evenPerms_even [IcosianGroup]
+D: NONE
+S: theorem evenPerms_even : evenPerms.all (fun σ => inv σ % 2 == 0) = true 
+#20 GoldenIcosian.units_length [IcosianGroup]
+D: NONE
+S: theorem units_length : units.length = 120 
+#21 GoldenIcosian.units_nodup [IcosianGroup]
+D: NONE
+S: theorem units_nodup : units.Nodup 
+#22 GoldenIcosian.units_nrd [IcosianGroup]
+D: NONE
+S: theorem units_nrd : ∀ u ∈ units, u.nrdRaw = (4, 0) 
+#23 GoldenIcosian.R_re [IcosianGroup]
+D: NONE
+S: theorem R_re (t : ℝ) (p : Q8) : (R t p).re = cv t p.x0 
+#24 GoldenIcosian.R_imI [IcosianGroup]
+D: NONE
+S: theorem R_imI (t : ℝ) (p : Q8) : (R t p).imI = cv t p.x1 
+#25 GoldenIcosian.R_imJ [IcosianGroup]
+D: NONE
+S: theorem R_imJ (t : ℝ) (p : Q8) : (R t p).imJ = cv t p.x2 
+#26 GoldenIcosian.R_imK [IcosianGroup]
+D: NONE
+S: theorem R_imK (t : ℝ) (p : Q8) : (R t p).imK = cv t p.x3 
+#27 GoldenIcosian.cv_cm [IcosianGroup]
+D: NONE
+S: theorem cv_cm (t : ℝ) (ht : t ^ 2 = t + 1) (x y : Z2) : cv t (cm x y) = 2 * (cv t x * cv t y) 
+#28 GoldenIcosian.cv_add [IcosianGroup]
+D: NONE
+S: theorem cv_add (t : ℝ) (x y : Z2) : cv t (x + y) = cv t x + cv t y 
+#29 GoldenIcosian.cv_sub [IcosianGroup]
+D: NONE
+S: theorem cv_sub (t : ℝ) (x y : Z2) : cv t (x - y) = cv t x - cv t y 
+#30 GoldenIcosian.cv_neg [IcosianGroup]
+D: NONE
+S: theorem cv_neg (t : ℝ) (x : Z2) : cv t (-x) = - cv t x 
+#31 GoldenIcosian.R_mulRaw [IcosianGroup]
+D: the raw (unhalved) product is twice the product of the real quaternions. -
+S: theorem R_mulRaw (t : ℝ) (ht : t ^ 2 = t + 1) (p q : Q8) : R t (p.mulRaw q) = (2 : ℝ) • (R t p * R t q) 
+#32 GoldenIcosian.R_twice [IcosianGroup]
+D: NONE
+S: theorem R_twice (t : ℝ) (p : Q8) : R t p.twice = (2 : ℝ) • R t p 
+#33 GoldenIcosian.R_nrd [IcosianGroup]
+D: reduced norm: `Nrd(R p) = cv(nrdRaw p)/2`, i.e. `nrdRaw/4` in `Z[phi]` (exact). -
+S: theorem R_nrd (t : ℝ) (ht : t ^ 2 = t + 1) (p : Q8) : Quaternion.normSq (R t p) = cv t p.nrdRaw / 2 
+#34 GoldenIcosian.R_conj [IcosianGroup]
+D: NONE
+S: theorem R_conj (t : ℝ) (p : Q8) : R t p.conj = star (R t p) 
+#35 GoldenIcosian.units_normSq_one [IcosianGroup]
+D: **Reduced norm 1, exactly**: `Nrd(u) = 1` for each of the 120 (value in the real model at `t`). -
+S: theorem units_normSq_one (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ u ∈ units, Quaternion.normSq (R t u) = 1 
+#36 GoldenIcosian.units_conj_mem [IcosianGroup]
+D: NONE
+S: theorem units_conj_mem : ∀ u ∈ units, u.conj ∈ units 
+#37 GoldenIcosian.gens_mem [IcosianGroup]
+D: NONE
+S: theorem gens_mem : ∀ g ∈ gens, g ∈ units 
+#38 GoldenIcosian.gens_step [IcosianGroup]
+D: left multiplication by each generator maps the 120 into themselves, with exact even raw product. -
+S: theorem gens_step : ∀ g ∈ gens, ∀ v ∈ units, (g.mulRaw v).half ∈ units ∧ g.mulRaw v = (g.mulRaw v).half.twice 
+#39 GoldenIcosian.R_one0 [IcosianGroup]
+D: NONE
+S: theorem R_one0 (t : ℝ) : R t one0 = 1 
+#40 GoldenIcosian.evalWord_sound [IcosianGroup]
+D: NONE
+S: theorem evalWord_sound (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ (w : List Nat) (r : Q8), evalWord w = some r → R t r = wordR t w 
+#41 GoldenIcosian.words_cert [IcosianGroup]
+D: NONE
+S: theorem words_cert : (units.zip words).all (fun c => evalWord c.2 == some c.1) = true 
+#42 GoldenIcosian.words_len [IcosianGroup]
+D: NONE
+S: theorem words_len : units.length ≤ words.length 
+#43 GoldenIcosian.units_word [IcosianGroup]
+D: NONE
+S: theorem units_word (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ u ∈ units, ∃ w : List Nat, R t u = wordR t w 
+#44 GoldenIcosian.gens_left [IcosianGroup]
+D: NONE
+S: theorem gens_left (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ g ∈ gens, ∀ x ∈ Uset t, R t g * x ∈ Uset t 
+#45 GoldenIcosian.wordR_left [IcosianGroup]
+D: NONE
+S: theorem wordR_left (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ (w : List Nat), ∀ x ∈ Uset t, wordR t w * x ∈ Uset t 
+#46 GoldenIcosian.Uset_mul_closed [IcosianGroup]
+D: **The 120 unit icosians are closed under multiplication** (as quaternions in `ℍ[ℝ]`, `t² = t + 1`). -
+S: theorem Uset_mul_closed (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ x ∈ Uset t, ∀ y ∈ Uset t, x * y ∈ Uset t 
+#47 GoldenIcosian.Uset_star_closed [IcosianGroup]
+D: NONE
+S: theorem Uset_star_closed (t : ℝ) : ∀ x ∈ Uset t, star x ∈ Uset t 
+#48 GoldenIcosian.Uset_one_mem [IcosianGroup]
+D: NONE
+S: theorem Uset_one_mem (t : ℝ) : (1 : Quaternion ℝ) ∈ Uset t 
+#49 GoldenIcosian.Uset_normSq [IcosianGroup]
+D: NONE
+S: theorem Uset_normSq (t : ℝ) (ht : t ^ 2 = t + 1) : ∀ x ∈ Uset t, Quaternion.normSq x = 1 
+#50 GoldenIcosian.cv_injective_phi [IcosianGroup]
+D: NONE
+S: theorem cv_injective_phi : Function.Injective (cv goldenRatio) 
+#51 GoldenIcosian.R_injective_phi [IcosianGroup]
+D: NONE
+S: theorem R_injective_phi : Function.Injective (R goldenRatio) 
+#52 GoldenIcosian.Uset_ncard [IcosianGroup]
+D: **120 distinct unit icosians**, in Mathlib's `ℍ[ℝ]` at `φ = Real.goldenRatio`. -
+S: theorem Uset_ncard : (Uset goldenRatio).ncard = 120 
+#53 GoldenIcosian.Uset_phi_group [IcosianGroup]
+D: the whole set: a finite set of unit quaternions, containing 1, closed under `*` and `star` (so a finite subgroup of the unit quaternions, of order 120). -
+S: theorem Uset_phi_group : (1 : Quaternion ℝ) ∈ Uset goldenRatio ∧ (∀ x ∈ Uset goldenRatio, ∀ y ∈ Uset goldenRatio, x * y ∈ Uset goldenRatio) ∧ (∀ x ∈ Uset goldenRatio, star x ∈ Uset goldenRatio) ∧ (∀ x ∈ Uset goldenRatio, Quaternion.normSq x = 1) ∧ (Uset goldenRatio).ncard = 120 
+#54 GoldenIcosian.nrdRaw_fst [IcosianGroup]
+D: NONE
+S: theorem nrdRaw_fst (p : Q8) : p.nrdRaw.1 = e8norm p 
+#55 GoldenIcosian.e8_twisted_trace [IcosianGroup]
+D: NONE
+S: theorem e8_twisted_trace (p : Q8) : (e8norm p : ℝ) / 2 = 2 * (Quaternion.normSq (R goldenRatio p) / ((5 + √5) / 2) + Quaternion.normSq (R goldenConj p) / ((5 - √5) / 2)) 
+#56 GoldenIcosian.cv_mulPhiZ [IcosianGroup]
+D: NONE
+S: theorem cv_mulPhiZ (t : ℝ) (ht : t ^ 2 = t + 1) (z : Z2) : cv t (mulPhiZ z) = t * cv t z 
+#57 GoldenIcosian.R_mulPhi [IcosianGroup]
+D: NONE
+S: theorem R_mulPhi (t : ℝ) (ht : t ^ 2 = t + 1) (p : Q8) : R t p.mulPhi = t • R t p 
+#58 GoldenIcosian.roots_length [IcosianGroup]
+D: NONE
+S: theorem roots_length : roots.length = 240 
+#59 GoldenIcosian.roots_nodup [IcosianGroup]
+D: NONE
+S: theorem roots_nodup : roots.Nodup 
+#60 GoldenIcosian.roots_e8norm [IcosianGroup]
+D: E8 norm squared `= e8norm/2 = 2` for all 240 (the minimal vectors of E8). -
+S: theorem roots_e8norm : ∀ r ∈ roots, e8norm r = 4 
+#61 GoldenIcosian.phi_sum_of_two_units [IcosianGroup]
+D: NONE
+S: theorem phi_sum_of_two_units : ∃ a ∈ units, ∃ b ∈ units, a.add b = phiOne 
+#62 GoldenIcosian.R_add [IcosianGroup]
+D: NONE
+S: theorem R_add (t : ℝ) (p q : Q8) : R t (p.add q) = R t p + R t q 
+#63 GoldenIcosian.R_phiOne [IcosianGroup]
+D: NONE
+S: theorem R_phiOne (t : ℝ) (ht : t ^ 2 = t + 1) : R t phiOne = t • (1 : Quaternion ℝ) 
+#64 GoldenIcosian.phi_mul_unit_in_span [IcosianGroup]
+D: `φ · x` is a sum of two unit icosians for every unit icosian `x`. -
+S: theorem phi_mul_unit_in_span : ∀ x ∈ Uset goldenRatio, ∃ y ∈ Uset goldenRatio, ∃ z ∈ Uset goldenRatio, y + z = goldenRatio • x 
+#65 Thermo47.cheb3_values [ThermoCore]
+D: NONE
+S: theorem cheb3_values : cheb 3 0 = 3 ∧ cheb 3 1 = 7 ∧ cheb 3 2 = 47 ∧ cheb 3 3 = 2207 
+#66 Thermo47.lucas_values [ThermoCore]
+D: NONE
+S: theorem lucas_values : lucas 2 = 3 ∧ lucas 4 = 7 ∧ lucas 8 = 47 ∧ lucas 16 = 2207 
+#67 Thermo47.lucas_binet [ThermoCore]
+D: Binet for Lucas numbers: `L_n = φⁿ + ψⁿ`. -
+S: theorem lucas_binet (n : ℕ) : (lucas n : ℝ) = goldenRatio ^ n + goldenConj ^ n 
+#68 Thermo47.cheb3_eq_lucas [ThermoCore]
+D: The orbit is the Lucas sequence at powers of two: `cheb 3 k = L_{2^{k+1}}`. -
+S: theorem cheb3_eq_lucas (k : ℕ) : cheb 3 k = lucas (2 ^ (k + 1)) 
+#69 Thermo47.cheb3_eq_phi_add_inv [ThermoCore]
+D: Real form: `47 = φ⁸ + φ⁻⁸`, and generally the orbit is `φ^{2^{k+1}} + φ^{-2^{k+1}}`. -
+S: theorem cheb3_eq_phi_add_inv (k : ℕ) : (cheb 3 k : ℝ) = goldenRatio ^ (2 ^ (k + 1)) + (goldenRatio ^ (2 ^ (k + 1)))⁻¹ 
+#70 Thermo47.forty_seven_golden [ThermoCore]
+D: NONE
+S: theorem forty_seven_golden : (47 : ℝ) = goldenRatio ^ 8 + (goldenRatio ^ 8)⁻¹ 
+#71 Thermo47.lucas_sq_sub [ThermoCore]
+D: `L_n² − 5 F_n² = 4 (−1)ⁿ`. -
+S: theorem lucas_sq_sub (n : ℕ) : (lucas n) ^ 2 - 5 * (Nat.fib n : ℤ) ^ 2 = 4 * (-1) ^ n 
+#72 Thermo47.cheb3_disc [ThermoCore]
+D: At even index: `L_n² − 4 = 5 F_n²`; so along the orbit `λ_k² − 4 = 5 F_{2^{k+1}}²` (discriminants `5, 45, 2205, 4870845`, conductors `F = 1, 3, 21, 987`). -
+S: theorem cheb3_disc (k : ℕ) : (cheb 3 k) ^ 2 - 4 = 5 * (Nat.fib (2 ^ (k + 1)) : ℤ) ^ 2 
+#73 Thermo47.cheb3_disc_values [ThermoCore]
+D: NONE
+S: theorem cheb3_disc_values : (3 : ℤ) ^ 2 - 4 = 5 * 1 ^ 2 ∧ (7 : ℤ) ^ 2 - 4 = 5 * 3 ^ 2 ∧ (47 : ℤ) ^ 2 - 4 = 5 * 21 ^ 2 ∧ (2207 : ℤ) ^ 2 - 4 = 5 * 987 ^ 2 
+#74 Thermo47.fib_values [ThermoCore]
+D: NONE
+S: theorem fib_values : Nat.fib 2 = 1 ∧ Nat.fib 4 = 3 ∧ Nat.fib 8 = 21 ∧ Nat.fib 16 = 987 
+#75 Thermo47.cheb_gt_two [ThermoCore]
+D: The orbit stays strictly above `2` and strictly increases (it never enters `[-2,2]`, the Ramanujan/closure interval of the normalised eigenvalue). -
+S: theorem cheb_gt_two {c : ℤ} (hc : 2 < c) (k : ℕ) : 2 < cheb c k ∧ cheb c k < cheb c (k + 1) 
+#76 Thermo47.forty_seven_cubic [ThermoCore]
+D: NONE
+S: theorem forty_seven_cubic : (47 : ℕ) = 4 * 12 - 1 
+#77 Thermo47.forty_seven_prime [ThermoCore]
+D: NONE
+S: theorem forty_seven_prime : Nat.Prime 47 
+#78 Thermo47.phase_cycle [ThermoCore]
+D: NONE
+S: theorem phase_cycle : (143 : ℕ) = 12 ^ 2 - 1 ∧ (143 : ℕ) = 11 * 13 
+#79 Thermo47.photon_closure [ThermoCore]
+D: NONE
+S: theorem photon_closure : Nat.lcm 3 143 = 429 ∧ Nat.gcd 3 143 = 1 ∧ 429 = 3 * 143 
+#80 Thermo47.electron_short [ThermoCore]
+D: NONE
+S: theorem electron_short : (428 : ℕ) = 429 - 1 ∧ (428 : ℕ) = 4 * 107 
+#81 Thermo47.lcm_general [ThermoCore]
+D: `47`'s relation to the photon number: `429 = 9·47 + 6`; recorded as arithmetic only. -
+S: theorem lcm_general (a b : ℕ) (h : Nat.Coprime a b) : Nat.lcm a b = a * b 
+#82 Thermo47.ihara_closed [ThermoCore]
+D: **Closed (matter) regime.** `λ² < 4q` ⇒ every complex root has `q‖u‖² = 1`, i.e. `‖u‖ = 1/√q`. -
+S: theorem ihara_closed {q lam : ℝ} (hq : 0 < q) (hl : lam ^ 2 < 4 * q) {u : ℂ} (hu : (q : ℂ) * u ^ 2 - (lam : ℂ) * u + 1 = 0) : q * ‖u‖ ^ 2 = 1 
+#83 Thermo47.ihara_closed_norm [ThermoCore]
+D: NONE
+S: theorem ihara_closed_norm {q lam : ℝ} (hq : 0 < q) (hl : lam ^ 2 < 4 * q) {u : ℂ} (hu : (q : ℂ) * u ^ 2 - (lam : ℂ) * u + 1 = 0) : ‖u‖ = 1 / Real.sqrt q 
+#84 Thermo47.ihara_photon [ThermoCore]
+D: **Photon regime.** `λ = q + 1` ⇒ the roots are exactly `1` and `1/q` (real). -
+S: theorem ihara_photon {q : ℝ} (hq : q ≠ 0) (u : ℂ) : (q : ℂ) * u ^ 2 - ((q + 1 : ℝ) : ℂ) * u + 1 = 0 ↔ u = 1 ∨ u = ((1 / q : ℝ) : ℂ) 
+#85 Thermo47.ihara_open [ThermoCore]
+D: **Open (propagating) regime.** `λ² > 4q` ⇒ there are real roots. -
+S: theorem ihara_open {q lam : ℝ} (hq : 0 < q) (hl : 4 * q < lam ^ 2) : ∃ r : ℝ, q * r ^ 2 - lam * r + 1 = 0 
+#86 Thermo47.photon_gap [ThermoCore]
+D: The gap between the photon eigenvalue and the Ramanujan edge: `(q+1) − 2√q = (√q − 1)²` (the Yang–Mills "mass gap" `Δ(q)` of the source), strictly positive for `q ≠ 1`. -
+S: theorem photon_gap {q : ℝ} (hq : 0 ≤ q) : (q + 1) - 2 * Real.sqrt q = (Real.sqrt q - 1) ^ 2 
+#87 Thermo47.photon_gap_pos [ThermoCore]
+D: NONE
+S: theorem photon_gap_pos {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 0 < (q + 1) - 2 * Real.sqrt q 
+#88 Thermo47.photon_gap_int [ThermoCore]
+D: Integer form of the dichotomy (source `YangMills/MassGapPositivityInteger`): `(q+1)² > 4q` iff `q ≠ 1`. -
+S: theorem photon_gap_int (q : ℤ) : 4 * q < (q + 1) ^ 2 ↔ q ≠ 1 
+#89 Thermo47.norm_q_cpow_neg [ThermoCore]
+D: NONE
+S: theorem norm_q_cpow_neg {q : ℝ} (hq : 0 < q) (s : ℂ) : ‖((q : ℂ)) ^ (-s)‖ = q ^ (-s.re) 
+#90 Thermo47.norm_eq_inv_sqrt_iff [ThermoCore]
+D: For `q > 1`: `‖q^{-s}‖ = 1/√q` iff `Re s = 1/2`. -
+S: theorem norm_eq_inv_sqrt_iff {q : ℝ} (hq : 1 < q) (s : ℂ) : ‖((q : ℂ)) ^ (-s)‖ = 1 / Real.sqrt q ↔ s.re = 1 / 2 
+#91 Thermo47.norm_eq_one_iff [ThermoCore]
+D: For `q>1`: `‖q^{-s}‖ = 1` iff `Re s = 0`; `‖q^{-s}‖ = 1/q` iff `Re s = 1` (the photon roots `1`, `1/q`). -
+S: theorem norm_eq_one_iff {q : ℝ} (hq : 1 < q) (s : ℂ) : ‖((q : ℂ)) ^ (-s)‖ = 1 ↔ s.re = 0 
+#92 Thermo47.inv_add_inj [ThermoCore]
+D: `g(t) = t + 1/t` is injective on `t > 1`. -
+S: theorem inv_add_inj {t s : ℝ} (ht : 1 < t) (hs : 1 < s) (h : t + t⁻¹ = s + s⁻¹) : t = s 
+#93 Thermo47.normalised_doubling [ThermoCore]
+D: Exact doubling for the *normalised* power sums: with `a(e) = x^e + x^{-e}`, `a(2e) = a(e)² − 2`. -
+S: theorem normalised_doubling (x : ℝ) (hx : x ≠ 0) (e : ℕ) : x ^ (2 * e) + (x ^ (2 * e))⁻¹ = (x ^ e + (x ^ e)⁻¹) ^ 2 - 2 
+#94 Thermo47.photonNorm_eq [ThermoCore]
+D: NONE
+S: theorem photonNorm_eq (ℓ e : ℕ) (hℓ : 0 < ℓ) : photonNorm ℓ e = (Real.sqrt ℓ) ^ e + ((Real.sqrt ℓ) ^ e)⁻¹ 
+#95 Thermo47.photonNorm_doubling [ThermoCore]
+D: **The `λ ↦ λ² − 2` clock is exact for the normalised photon eigenvalue at the powers `e = 2^k`.** -
+S: theorem photonNorm_doubling (ℓ e : ℕ) (hℓ : 0 < ℓ) : photonNorm ℓ (2 * e) = (photonNorm ℓ e) ^ 2 - 2 
+#96 Thermo47.photonNorm_one_ne_three [ThermoCore]
+D: ... but its starting value for an integer prime-level `ℓ` is `(ℓ+1)/√ℓ`, never the orbit's `3`. -
+S: theorem photonNorm_one_ne_three (ℓ : ℕ) : photonNorm ℓ 1 ≠ 3 
+#97 Thermo47.orbit_ne_photonNorm [ThermoCore]
+D: **Connection test, normalised form.** For no natural `ℓ` and no `k` is the normalised photon eigenvalue of `P_{2^k}(ℓ)` equal to the `k`-th term of the orbit `3 → 7 → 47 → 2207`. (They agree only for `ℓ = φ⁴`, which is irrational.) -
+S: theorem orbit_ne_photonNorm (ℓ k : ℕ) : photonNorm ℓ (2 ^ k) ≠ (cheb 3 k : ℝ) 
+#98 Thermo47.fib_twelve [ThermoCore]
+D: `F₁₂ = 144 = 12²`; and `k² = F_k` fails at the kissing numbers `k = 2, 6, 24` of dimensions `1, 2, 4` (the Ljunggren–Cohn uniqueness of `144` as a non-trivial Fibonacci square is NOT formalised). -
+S: theorem fib_twelve : Nat.fib 12 = 144 ∧ 144 = 12 ^ 2 ∧ Nat.fib 2 ≠ 2 ^ 2 ∧ Nat.fib 6 ≠ 6 ^ 2 ∧ Nat.fib 24 ≠ 24 ^ 2 
+#99 Thermo47.fib_squares_upto [ThermoCore]
+D: Fibonacci squares among `n < 31`: only `n = 0, 1, 2, 12` (a finite check, not the Cohn theorem). -
+S: theorem fib_squares_upto : ∀ n < 31, IsSquare (Nat.fib n) ↔ n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 12 
+#100 Thermo47.alpha_backbone [ThermoCore]
+D: `α⁻¹` backbone integer: `144 − 7 = 137`; and `144 = 12²`. -
+S: theorem alpha_backbone : (144 : ℕ) - 7 = 137 
+#101 Thermo47.mem_box [ThermoJitter]
+D: NONE
+S: theorem mem_box (N : ℕ) (a b c : ℤ) : (a, b, c) ∈ box N ↔ 0 ≤ a ∧ a ≤ N ∧ -(N : ℤ) ≤ b ∧ b ≤ N ∧ 0 ≤ c ∧ c ≤ N 
+#102 Thermo47.redForms_neg4 [ThermoJitter]
+D: `D = −4` (square lattice, `x² + y²`): exactly one reduced class. -
+S: theorem redForms_neg4 : (redForms (-4)).card = 1 
+#103 Thermo47.redForms_neg3 [ThermoJitter]
+D: `D = −3` (hexagonal lattice, `x² + xy + y²`): exactly one reduced class. -
+S: theorem redForms_neg3 : (redForms (-3)).card = 1 
+#104 Thermo47.redForms_neg4_eq [ThermoJitter]
+D: NONE
+S: theorem redForms_neg4_eq : redForms (-4) = {(1, 0, 1)} 
+#105 Thermo47.redForms_neg3_eq [ThermoJitter]
+D: NONE
+S: theorem redForms_neg3_eq : redForms (-3) = {(1, 1, 1)} 
+#106 Thermo47.redForms_two_of_ge_two [ThermoJitter]
+D: For `t = b/a` in lowest terms with `0 ≤ b ≤ a`, the form `a x² + b xy + a y²` is primitive and reduced of discriminant `b² − 4a² = a²(t² − 4)`; when `a ≥ 2` it is a second reduced class beside the principal form. -
+S: theorem redForms_two_of_ge_two (a b : ℤ) (ha : 2 ≤ a) (hb0 : 0 ≤ b) (hba : b ≤ a) (hg : Int.gcd a b = 1) : 2 ≤ (redForms (b ^ 2 - 4 * a ^ 2)).card 
+#107 Thermo47.redForms_neg15 [ThermoJitter]
+D: Contrast: `t = 1/2` gives `D = −15` with at least two reduced classes (`h(−15) = 2`). -
+S: theorem redForms_neg15 : 2 ≤ (redForms (-15)).card 
+#108 Thermo47.classNumberOne_iff [ThermoJitter]
+D: **Class number one on the rational points of the arc.** For `t = b/a ∈ [0,1]` in lowest terms, the Gauss count of reduced forms of `a² (t² − 4)` is `1` exactly when `a = 1`, i.e. `t ∈ {0, 1}` (`D = −4, −3`). -
+S: theorem classNumberOne_iff (a b : ℤ) (ha : 1 ≤ a) (hb0 : 0 ≤ b) (hba : b ≤ a) (hg : Int.gcd a b = 1) : (redForms (b ^ 2 - 4 * a ^ 2)).card = 1 ↔ a = 1 
+#109 Thermo47.integral_points [ThermoJitter]
+D: Integral points of the family inside `[0,1]`: exactly `t = 0, 1`; discriminants `-4, -3`. -
+S: theorem integral_points (t : ℤ) (h0 : 0 ≤ t) (h1 : t ≤ 1) : (t = 0 ∧ t ^ 2 - 4 = -4) ∨ (t = 1 ∧ t ^ 2 - 4 = -3) 
+#110 Thermo47.integral_points_open [ThermoJitter]
+D: On the open interval `(-2, 2)` the integral points are `t = -1, 0, 1`: the orbifold points `ρ², i, ρ` of the modular curve (stabilisers of order 3, 4, 3 in `PSL₂(ℤ)` for `ρ`, `i`, ...). Here only the integer fact. -
+S: theorem integral_points_open (t : ℤ) (h : |t| < 2) : t = -1 ∨ t = 0 ∨ t = 1 
+#111 Thermo47.two_cos_pi_div_five [ThermoJitter]
+D: `2 cos(π/5) = φ`, `2 cos(2π/5) = φ − 1 = φ⁻¹`. -
+S: theorem two_cos_pi_div_five : 2 * Real.cos (π / 5) = goldenRatio 
+#112 Thermo47.two_cos_two_pi_div_five [ThermoJitter]
+D: NONE
+S: theorem two_cos_two_pi_div_five : 2 * Real.cos (2 * π / 5) = goldenRatio - 1 
+#113 Thermo47.goldenAngle_t_mem [ThermoJitter]
+D: NONE
+S: theorem goldenAngle_t_mem : 0 < goldenRatio - 1 ∧ goldenRatio - 1 < 1 
+#114 Thermo47.goldenAngle_t_inv [ThermoJitter]
+D: NONE
+S: theorem goldenAngle_t_inv : goldenRatio - 1 = goldenRatio⁻¹ 
+#115 Thermo47.goldenAngle_irrational [ThermoJitter]
+D: The golden angle is not an arithmetic point: `t = φ − 1` is irrational, so `Q_t` is not proportional to any integral binary form (equivalently `e^{iθ}` is not quadratic imaginary). -
+S: theorem goldenAngle_irrational : Irrational (goldenRatio - 1) 
+#116 Thermo47.commensurable_iff_rational [ThermoJitter]
+D: `Q_t ∝ integral form` iff `t` is rational. -
+S: theorem commensurable_iff_rational (t : ℝ) : (∃ c : ℝ, c ≠ 0 ∧ ∃ a b : ℤ, c = a ∧ c * t = b) ↔ ∃ q : ℚ, (q : ℝ) = t 
+#117 Thermo47.golden_t_quadratic [ThermoJitter]
+D: The golden `t` is the other side of the same orbit story: `t = φ − 1` satisfies `t² + t − 1 = 0`. -
+S: theorem golden_t_quadratic : (goldenRatio - 1) ^ 2 + (goldenRatio - 1) - 1 = 0 
+#118 Thermo47.orbit_forms_in_Q_sqrt5 [ThermoJitter]
+D: NONE
+S: theorem orbit_forms_in_Q_sqrt5 : (3 : ℤ) ^ 2 - 4 = 5 * 1 ^ 2 ∧ (7 : ℤ) ^ 2 - 4 = 5 * 3 ^ 2 ∧ (47 : ℤ) ^ 2 - 4 = 5 * 21 ^ 2 ∧ (2207 : ℤ) ^ 2 - 4 = 5 * 987 ^ 2 
+#119 Thermo47.second_half [ThermoJitter]
+D: NONE
+S: theorem second_half (t u v : ℝ) (ht : t < 2) : u ^ 2 + t * u * (v - u) + (v - u) ^ 2 = (2 - t) * (u ^ 2 - u * v + (1 / (2 - t)) * v ^ 2) 
+#120 Thermo47.heegner_disc [ThermoJitter]
+D: `x² − xy + c y²` has discriminant `1 − 4c`. -
+S: theorem heegner_disc (c : ℤ) : (-1 : ℤ) ^ 2 - 4 * 1 * c = 1 - 4 * c 
+#121 Thermo47.mem_cube [ThermoPacking]
+D: NONE
+S: theorem mem_cube (R : ℕ) (a b c : ℤ) : (a, b, c) ∈ cube R ↔ -(R : ℤ) ≤ a ∧ a ≤ R ∧ -(R : ℤ) ≤ b ∧ b ≤ R ∧ -(R : ℤ) ≤ c ∧ c ≤ R 
+#122 Thermo47.mem_D3shell [ThermoPacking]
+D: NONE
+S: theorem mem_D3shell (n : ℤ) (hn : n ≤ 15) (v : ℤ × ℤ × ℤ) : v ∈ D3shell n ↔ nrm v = n ∧ ssum v % 2 = 0 
+#123 Thermo47.theta_D3_2 [ThermoPacking]
+D: **Theta series of `D₃ = A₃` (shell sizes of `θ = Σ q^{|v|²}`), first terms:** `1 + 12q² + 6q⁴ + 24q⁶ + 12q⁸ + 24q¹⁰ + 8q¹² + 48q¹⁴`. -
+S: theorem theta_D3_2 : (D3shell 2).card = 12 
+#124 Thermo47.theta_D3_4 [ThermoPacking]
+D: NONE
+S: theorem theta_D3_4 : (D3shell 4).card = 6 
+#125 Thermo47.theta_D3_6 [ThermoPacking]
+D: NONE
+S: theorem theta_D3_6 : (D3shell 6).card = 24 
+#126 Thermo47.theta_D3_8 [ThermoPacking]
+D: NONE
+S: theorem theta_D3_8 : (D3shell 8).card = 12 
+#127 Thermo47.theta_D3_10 [ThermoPacking]
+D: NONE
+S: theorem theta_D3_10 : (D3shell 10).card = 24 
+#128 Thermo47.theta_D3_12 [ThermoPacking]
+D: NONE
+S: theorem theta_D3_12 : (D3shell 12).card = 8 
+#129 Thermo47.theta_D3_14 [ThermoPacking]
+D: NONE
+S: theorem theta_D3_14 : (D3shell 14).card = 48 
+#130 Thermo47.theta_D3_odd [ThermoPacking]
+D: NONE
+S: theorem theta_D3_odd : (D3shell 1).card = 0 ∧ (D3shell 3).card = 0 ∧ (D3shell 5).card = 0 
+#131 Thermo47.D3_min_eq_cuboct [ThermoPacking]
+D: NONE
+S: theorem D3_min_eq_cuboct : D3shell 2 = cuboct 
+#132 Thermo47.cuboct_card [ThermoPacking]
+D: NONE
+S: theorem cuboct_card : cuboct.card = 12 
+#133 Thermo47.cuboct_kissing [ThermoPacking]
+D: **Kissing configuration.** Distinct minimal vectors have inner product `≤ 1 = |v|²/2`, i.e. angle `≥ 60°`: unit spheres at the 12 points touch the central sphere and do not overlap (`Z_A = 12`). -
+S: theorem cuboct_kissing : ∀ v ∈ cuboct, ∀ w ∈ cuboct, v ≠ w → inner v w ≤ 1 
+#134 Thermo47.cuboct_edges [ThermoPacking]
+D: Contacts between neighbours of the central sphere: each vertex of the cuboctahedron touches exactly 4 others (inner product `1`), the cuboctahedron has `12·4/2 = 24` edges. -
+S: theorem cuboct_edges : ((cuboct.product cuboct).filter (fun p => inner p.1 p.2 = 1)).card = 48 
+#135 Thermo47.layers_of_min [ThermoPacking]
+D: NONE
+S: theorem layers_of_min : (layer 2 0).card = 6 ∧ (layer 2 2).card = 3 ∧ (layer 2 (-2)).card = 3 ∧ ((D3shell 2).filter (fun v => ssum v ≠ 0 ∧ ssum v ≠ 2 ∧ ssum v ≠ -2)).card = 0 
+#136 Thermo47.in_plane_share [ThermoPacking]
+D: **(i) The in-plane share of the kissing number: `K₂/K₃ = 6/12 = 1/2`** (6 contacts in the hexagonal layer, 3 + 3 in the layers above and below). -
+S: theorem in_plane_share : (layer 2 0).card * 2 = (D3shell 2).card ∧ (layer 2 2).card + (layer 2 (-2)).card = (layer 2 0).card 
+#137 Thermo47.layer_tables_4 [ThermoPacking]
+D: Layer tables for the next shells (heights `s = Σ vᵢ`): norm 4: `3 + 3` at `s = ±2`; norm 6: `3,6,6,6,3` at `s = −4,−2,0,2,4`; norm 8: `3,6,3` at `s = −4,0,4`. -
+S: theorem layer_tables_4 : (layer 4 2).card = 3 ∧ (layer 4 (-2)).card = 3 ∧ (layer 4 0).card = 0 
+#138 Thermo47.layer_tables_6 [ThermoPacking]
+D: NONE
+S: theorem layer_tables_6 : (layer 6 4).card = 3 ∧ (layer 6 2).card = 6 ∧ (layer 6 0).card = 6 ∧ (layer 6 (-2)).card = 6 ∧ (layer 6 (-4)).card = 3 
+#139 Thermo47.layer_tables_8 [ThermoPacking]
+D: NONE
+S: theorem layer_tables_8 : (layer 8 4).card = 3 ∧ (layer 8 0).card = 6 ∧ (layer 8 (-4)).card = 3 
+#140 Thermo47.planar3 [ThermoPacking]
+D: The in-layer (planar) norm: `3|v|² − s² = (x−y)² + (y−z)² + (z−x)²`, an integer-valued quadratic form on the layer. -
+S: theorem planar3 (v : ℤ × ℤ × ℤ) : 3 * nrm v - (ssum v) ^ 2 = (v.1 - v.2.1) ^ 2 + (v.2.1 - v.2.2) ^ 2 + (v.2.2 - v.1) ^ 2 
+#141 Thermo47.shift_layer [ThermoPacking]
+D: **ABC stacking has period three layers**: translation by `(2,2,2)` (normal to the layers) maps the layer at height `s` to the layer at height `s + 6` and preserves the planar norm; so the in-plane structure repeats every 3 layers (`s ∈ 2ℤ`). -
+S: theorem shift_layer (v : ℤ × ℤ × ℤ) : ssum (v.1 + 2, v.2.1 + 2, v.2.2 + 2) = ssum v + 6 ∧ 3 * nrm (v.1 + 2, v.2.1 + 2, v.2.2 + 2) - (ssum (v.1 + 2, v.2.1 + 2, v.2.2 + 2)) ^ 2 = 3 * nrm v - (ssum v) ^ 2 
+#142 Thermo47.layer0_is_A2 [ThermoPacking]
+D: The plane `Σ vᵢ = 0` is `A₂`: `(a, b) ↦ (a, b, −a−b)` has norm `2 (a² + ab + b²)`. -
+S: theorem layer0_is_A2 (a b : ℤ) : nrm (a, b, -a - b) = 2 * (a ^ 2 + a * b + b ^ 2) ∧ ssum (a, b, -a - b) = 0 
+#143 Thermo47.mem_sqbox [ThermoPacking]
+D: NONE
+S: theorem mem_sqbox (R : ℕ) (a b : ℤ) : (a, b) ∈ sqbox R ↔ -(R : ℤ) ≤ a ∧ a ≤ R ∧ -(R : ℤ) ≤ b ∧ b ≤ R 
+#144 Thermo47.mem_A2shell [ThermoPacking]
+D: NONE
+S: theorem mem_A2shell (n : ℤ) (hn : n ≤ 13) (p : ℤ × ℤ) : p ∈ A2shell n ↔ Nhex p = n 
+#145 Thermo47.theta_A2_1 [ThermoPacking]
+D: **(ii) Theta series of `A₂`:** `1 + 6q + 6q³ + 6q⁴ + 12q⁷ + 6q⁹ + 6q¹² + 12q¹³ + …` (shells 1, 3, 4, 7, 9, 12, 13), and the first 13 coefficients agree with `6 Σ_{d | n} χ₋₃(d)` — the coefficients of `6 ζ(s) L(s, χ₋₃)`. -
+S: theorem theta_A2_1 : (A2shell 1).card = 6 
+#146 Thermo47.theta_A2_3 [ThermoPacking]
+D: NONE
+S: theorem theta_A2_3 : (A2shell 3).card = 6 
+#147 Thermo47.theta_A2_4 [ThermoPacking]
+D: NONE
+S: theorem theta_A2_4 : (A2shell 4).card = 6 
+#148 Thermo47.theta_A2_7 [ThermoPacking]
+D: NONE
+S: theorem theta_A2_7 : (A2shell 7).card = 12 
+#149 Thermo47.theta_A2_9 [ThermoPacking]
+D: NONE
+S: theorem theta_A2_9 : (A2shell 9).card = 6 
+#150 Thermo47.theta_A2_12 [ThermoPacking]
+D: NONE
+S: theorem theta_A2_12 : (A2shell 12).card = 6 
+#151 Thermo47.theta_A2_13 [ThermoPacking]
+D: NONE
+S: theorem theta_A2_13 : (A2shell 13).card = 12 
+#152 Thermo47.theta_A2_zero [ThermoPacking]
+D: NONE
+S: theorem theta_A2_zero : (A2shell 2).card = 0 ∧ (A2shell 5).card = 0 ∧ (A2shell 6).card = 0 ∧ (A2shell 8).card = 0 
+#153 Thermo47.theta_A2_dirichlet [ThermoPacking]
+D: NONE
+S: theorem theta_A2_dirichlet : ∀ n ∈ Finset.Icc 1 13, ((A2shell n).card : ℤ) = 6 * ∑ d ∈ Nat.divisors n.toNat, chi3 d 
+#154 Thermo47.enorm_mul [ThermoPacking]
+D: NONE
+S: theorem enorm_mul (z w : ℤ × ℤ) : enorm (emul z w) = enorm z * enorm w 
+#155 Thermo47.emul_conj [ThermoPacking]
+D: NONE
+S: theorem emul_conj (z : ℤ × ℤ) : emul z (econj z) = (enorm z, 0) 
+#156 Thermo47.enorm_nonneg [ThermoPacking]
+D: NONE
+S: theorem enorm_nonneg (z : ℤ × ℤ) : 0 ≤ enorm z 
+#157 Thermo47.eunit_iff [ThermoPacking]
+D: `z` is a unit of `ℤ[ω]` (has an inverse for `emul`) iff `N(z) = 1`. -
+S: theorem eunit_iff (z : ℤ × ℤ) : (∃ w, emul z w = (1, 0)) ↔ enorm z = 1 
+#158 Thermo47.eunits_mem [ThermoPacking]
+D: NONE
+S: theorem eunits_mem (z : ℤ × ℤ) : z ∈ eunits ↔ enorm z = 1 
+#159 Thermo47.eunits_card [ThermoPacking]
+D: **The unit group of `ℤ[ω]` has 6 elements** (`±1, ±ω, ±ω²`): this is the `6` in `Z_{A₂}(s) = 6 ζ(s) L(s, χ₋₃)`, and equals the kissing number of `A₂`: `|A2shell 1| = 6`. -
+S: theorem eunits_card : eunits.card = 6 
+#160 Thermo47.units_eq_min_vectors [ThermoPacking]
+D: NONE
+S: theorem units_eq_min_vectors : eunits.card = (A2shell 1).card 
+#161 Thermo47.layer0_card_eq_units [ThermoPacking]
+D: The in-plane minimal vectors of `D₃` correspond to the units: `|layer 2 0| = |ℤ[ω]^×| = 6`. -
+S: theorem layer0_card_eq_units : (layer 2 0).card = eunits.card 
+#162 Thermo47.square_kissing [ThermoPacking]
+D: NONE
+S: theorem square_kissing : ((sqbox 1).filter (fun p => Nsq p = 1)).card = 4 
+#163 Thermo47.octahedron_card [ThermoPacking]
+D: NONE
+S: theorem octahedron_card : (Z3shell 1).card = 6 ∧ (Z3shell 2).card = 12 ∧ Z3shell 2 = D3shell 2 
+#164 Thermo47.ico_norm [ThermoPacking]
+D: Vertices `(0, ±1, ±φ)` (and cyclic permutations). Squared norm `1 + φ² = φ + 2`; neighbours `(0,1,φ)`, `(0,−1,φ)` have inner product `φ² − 1 = φ`; `(0,1,φ)`, `(1,φ,0)` also have inner product `φ`. -
+S: theorem ico_norm : (1 : ℝ) ^ 2 + goldenRatio ^ 2 = goldenRatio + 2 
+#165 Thermo47.ico_inner_edge [ThermoPacking]
+D: NONE
+S: theorem ico_inner_edge : (0 : ℝ) * 0 + 1 * (-1) + goldenRatio * goldenRatio = goldenRatio 
+#166 Thermo47.ico_inner_edge' [ThermoPacking]
+D: NONE
+S: theorem ico_inner_edge' : (0 : ℝ) * 1 + 1 * goldenRatio + goldenRatio * 0 = goldenRatio 
+#167 Thermo47.ico_cos_sq [ThermoPacking]
+D: `cos² (edge angle) = φ² / (φ+2)² = 1/5`: the edge angle is `arccos (1/√5) ≈ 63.43° > 60°`: a kissing configuration with slack (`2 φ < φ + 2`). -
+S: theorem ico_cos_sq : (goldenRatio + 2) ^ 2 = 5 * goldenRatio ^ 2 
+#168 Thermo47.ico_slack [ThermoPacking]
+D: NONE
+S: theorem ico_slack : 2 * goldenRatio < goldenRatio + 2 
+#169 Thermo47.ico_inner_irrational [ThermoPacking]
+D: The Gram matrix of the icosahedron contains an irrational entry, in contrast with the cuboctahedron (all entries in `ℤ`): the `ℤ`-span of the 12 vertices is not a lattice with a rational quadratic form. -
+S: theorem ico_inner_irrational : Irrational goldenRatio 
+#170 Thermo47.E4_sq_eq_E8_upto [ThermoTheta]
+D: Finite check of `E₄² = E₈`: `480 σ₇(n) = 2·240 σ₃(n) + (240)² Σ σ₃(m)σ₃(n−m)`, i.e. `σ₇(n) = σ₃(n) + 120 Σ σ₃(m) σ₃(n−m)`. -
+S: theorem E4_sq_eq_E8_upto : ∀ n ∈ Finset.Icc 1 14, sig 7 n = sig 3 n + 120 * ∑ m ∈ Finset.Ioo 0 n, sig 3 m * sig 3 (n - m) 
+#171 Thermo47.sig_first [ThermoTheta]
+D: NONE
+S: theorem sig_first : sig 3 1 = 1 ∧ sig 3 2 = 9 ∧ sig 3 3 = 28 ∧ sig 7 2 = 129 
+#172 Thermo47.leech_shells [ThermoTheta]
+D: Leech: `θ_Λ = E₁₂ − (65520/691) Δ`, i.e. `r_Λ(2n) = (65520/691)(σ₁₁(n) − τ(n))` with `τ(1..4) = 1, −24, 252, −1472`. Checked for `n = 1..4`: `0, 196560, 16773120, 398034000` (the Leech shell counts). The inequality `σ₁₁(n) ≥ τ(n)` that the thesis (receipts 134–135) draws from `θ_Λ ≥ 0` is just `r_Λ ≥ 0`. -
+S: theorem leech_shells : 65520 * ((sig 11 1 : ℤ) - 1) = 0 * 691 ∧ 65520 * ((sig 11 2 : ℤ) + 24) = 196560 * 691 ∧ 65520 * ((sig 11 3 : ℤ) - 252) = 16773120 * 691 ∧ 65520 * ((sig 11 4 : ℤ) + 1472) = 398034000 * 691 
+#173 Thermo47.e8_shells [ThermoTheta]
+D: `E₈`: `r(2n) = 240 σ₃(n)`: `240, 2160, 6720, …` -
+S: theorem e8_shells : 240 * sig 3 1 = 240 ∧ 240 * sig 3 2 = 2160 ∧ 240 * sig 3 3 = 6720 
+#174 Thermo47.Uc_rec [ThermoTower]
+D: NONE
+S: theorem Uc_rec (a n : R) (m : ℕ) : Uc a n (m + 2) = a * Uc a n (m + 1) - n * Uc a n m 
+#175 Thermo47.Pc_rec [ThermoTower]
+D: NONE
+S: theorem Pc_rec (a n : R) (m : ℕ) : Pc a n (m + 2) = a * Pc a n (m + 1) - n * Pc a n m 
+#176 Thermo47.Pc_eq_Uc [ThermoTower]
+D: `P_{k+2} = U_{k+2} − n U_k` : the power sum is the Hecke chain minus `n` times itself two steps back. -
+S: theorem Pc_eq_Uc (a n : R) (k : ℕ) : Pc a n (k + 2) = Uc a n (k + 2) - n * Uc a n k 
+#177 Thermo47.Pc_prod [ThermoTower]
+D: Product formula `P_j P_{j+k} = P_{2j+k} + nʲ P_k`. -
+S: theorem Pc_prod (a n : R) : ∀ j k : ℕ, Pc a n j * Pc a n (j + k) = Pc a n (2 * j + k) + n ^ j * Pc a n k 
+#178 Thermo47.Pc_sq [ThermoTower]
+D: **The doubling identity** `P_e² = P_{2e} + 2 nᵉ`. -
+S: theorem Pc_sq (a n : R) (e : ℕ) : Pc a n e * Pc a n e = Pc a n (2 * e) + 2 * n ^ e 
+#179 Thermo47.map_Pc [ThermoTower]
+D: Ring homomorphisms commute with the power-sum chain. -
+S: theorem map_Pc {S : Type*} [CommRing S] (f : R →+* S) (a n : R) (e : ℕ) : f (Pc a n e) = Pc (f a) (f n) e 
+#180 Thermo47.Pc_photon [ThermoTower]
+D: In any commutative ring, with `a = n + 1` the power sums are `P_e = nᵉ + 1` (roots `n` and `1`). -
+S: theorem Pc_photon (n : R) (e : ℕ) : Pc (n + 1) n e = n ^ e + 1 
+#181 Thermo47.T_pow_eq_aeval [ThermoTower]
+D: `T(ℓ^k)` is the Hecke chain evaluated at the matrix `T ℓ`. -
+S: theorem T_pow_eq_aeval {ℓ : ℕ} (hℓ : ℓ.Prime) (hp : Nat.Coprime ℓ p) (k : ℕ) : B.T (ℓ ^ k) = aeval (B.T ℓ) (Uc (X : ℂ[X]) (C (ℓ : ℂ)) k) 
+#182 Thermo47.Pop_eq [ThermoTower]
+D: For `e ≥ 2`: `P_e = T(ℓ^e) − ℓ T(ℓ^{e−2})`. -
+S: theorem Pop_eq {ℓ : ℕ} (hℓ : ℓ.Prime) (hp : Nat.Coprime ℓ p) (k : ℕ) : Pop B ℓ (k + 2) = B.T (ℓ ^ (k + 2)) - (ℓ : ℂ) • B.T (ℓ ^ k) 
+#183 Thermo47.Pop_sq [ThermoTower]
+D: **Operator doubling.** `P_e(ℓ)² = P_{2e}(ℓ) + 2 ℓᵉ`, a matrix identity in the tower. For `e ≥ 2`: `(T(ℓ^e) − ℓ T(ℓ^{e−2}))² = T(ℓ^{2e}) − ℓ T(ℓ^{2e−2}) + 2 ℓᵉ`. -
+S: theorem Pop_sq (ℓ e : ℕ) : Pop B ℓ e * Pop B ℓ e = Pop B ℓ (2 * e) + (2 * (ℓ : ℂ) ^ e) • (1 : Matrix (Fin B.H) (Fin B.H) ℂ) 
+#184 Thermo47.T_sq [ThermoTower]
+D: `T(ℓ)² = T(ℓ²) + ℓ`, i.e. `T(ℓ²) − 1 = T(ℓ)² − (ℓ+1)`; normalised by `ℓ`: `(T(ℓ²) − 1)/ℓ = (T ℓ/√ℓ)² − (1 + 1/ℓ)`. -
+S: theorem T_sq {ℓ : ℕ} (hℓ : ℓ.Prime) (hp : Nat.Coprime ℓ p) : B.T ℓ * B.T ℓ = B.T (ℓ ^ 2) + (ℓ : ℂ) • (1 : Matrix (Fin B.H) (Fin B.H) ℂ) 
+#185 Thermo47.aeval_mulVec_eigen [ThermoTower]
+D: NONE
+S: theorem aeval_mulVec_eigen {M : Matrix (Fin B.H) (Fin B.H) ℂ} {v : Fin B.H → ℂ} {c : ℂ} (h : M.mulVec v = c • v) (f : ℂ[X]) : (aeval M f).mulVec v = (f.eval c) • v 
+#186 Thermo47.sigma_prime [ThermoTower]
+D: NONE
+S: theorem sigma_prime (ℓ : ℕ) (hℓ : ℓ.Prime) : ArithmeticFunction.sigma 1 ℓ = ℓ + 1 
+#187 Thermo47.Pop_photon [ThermoTower]
+D: **The photon is an eigenvector of every power-sum operator, with eigenvalue `ℓᵉ + 1`.** -
+S: theorem Pop_photon {ℓ : ℕ} (hℓ : ℓ.Prime) (hp : Nat.Coprime ℓ p) (e : ℕ) : (Pop B ℓ e).mulVec (RH.BrandtTower.photon B.H) = ((ℓ : ℂ) ^ e + 1) • RH.BrandtTower.photon B.H 
+#188 Thermo47.sigma_rec [ThermoTower]
+D: Consistency with `photon_eigen` for `T(ℓ^k)`: `σ₁(ℓ^{k+2}) = (ℓ+1) σ₁(ℓ^{k+1}) − ℓ σ₁(ℓ^k)`. -
+S: theorem sigma_rec (ℓ k : ℕ) (hℓ : ℓ.Prime) : ArithmeticFunction.sigma 1 (ℓ ^ (k + 2)) + ℓ * ArithmeticFunction.sigma 1 (ℓ ^ k) = (ℓ + 1) * ArithmeticFunction.sigma 1 (ℓ ^ (k + 1)) 
+#189 Thermo47.sigma_two_pow [ThermoTower]
+D: `σ₁(2^e) = 2^{e+1} − 1`, the photon eigenvalue of `T(2^e)`. -
+S: theorem sigma_two_pow (e : ℕ) : ArithmeticFunction.sigma 1 (2 ^ e) + 1 = 2 ^ (e + 1) 
+#190 Thermo47.sigTwo_values [ThermoTower]
+D: NONE
+S: theorem sigTwo_values : sigTwo 0 = 3 ∧ sigTwo 1 = 7 ∧ sigTwo 2 = 31 ∧ sigTwo 3 = 511 ∧ sigTwo 4 = 131071 
+#191 Thermo47.orb_values [ThermoTower]
+D: NONE
+S: theorem orb_values : orb 0 = 3 ∧ orb 1 = 7 ∧ orb 2 = 47 ∧ orb 3 = 2207 
+#192 Thermo47.agree_diverge [ThermoTower]
+D: **Where they agree and where they diverge.** Agree at `k = 0, 1` (`3`, `7`); diverge from `k = 2` (`σ₁(16) = 31` against `47`; `σ₁(256) = 511` against `2207`). -
+S: theorem agree_diverge : (sigTwo 0 : ℤ) = orb 0 ∧ (sigTwo 1 : ℤ) = orb 1 ∧ (sigTwo 2 : ℤ) ≠ orb 2 ∧ (sigTwo 3 : ℤ) ≠ orb 3 
+#193 Thermo47.chebyshev_step_fails [ThermoTower]
+D: The `λ ↦ λ² − 2` map applied to the photon eigenvalues does not reproduce them: `7² − 2 = 47 ≠ 31`. -
+S: theorem chebyshev_step_fails : (sigTwo 1 : ℤ) ^ 2 - 2 ≠ sigTwo 2 
+#194 Thermo47.sigTwo_step [ThermoTower]
+D: The recursion the photon eigenvalues actually obey: `2 σ₁(2^{2^{k+1}}) + 2 = (σ₁(2^{2^k}) + 1)²`. -
+S: theorem sigTwo_step (k : ℕ) : 2 * (sigTwo (k + 1) + 1) = (sigTwo k + 1) ^ 2 
+#195 Thermo47.fermat_values [ThermoTower]
+D: NONE
+S: theorem fermat_values : fermatTwo 0 = 3 ∧ fermatTwo 1 = 5 ∧ fermatTwo 2 = 17 ∧ fermatTwo 3 = 257 ∧ fermatTwo 4 = 65537 
+#196 Thermo47.fermat_step [ThermoTower]
+D: The operator-level doubling in photon eigenvalues: `F_{k+1} = F_k² − 2·2^{2^k}` (i.e. `P_e² − 2ℓᵉ`). -
+S: theorem fermat_step (k : ℕ) : (fermatTwo (k + 1) : ℤ) = (fermatTwo k) ^ 2 - 2 * 2 ^ (2 ^ k) 
+#197 Thermo47.forty_seven_not_sigma [ThermoTower]
+D: `47` is not a value of `σ₁` at all, hence not a photon eigenvalue of any `T(n)`. -
+S: theorem forty_seven_not_sigma (n : ℕ) : ArithmeticFunction.sigma 1 n ≠ 47 
+#198 Thermo47.cusp_gap [ThermoTower]
+D: Rayleigh gap in the tower. For a vector orthogonal to the photon, the form of `T ℓ` is below the photon value `ℓ+1` by at least `(√ℓ − 1)²` times the norm: the Deligne gap, restated from the `ramanujan` field. -
+S: theorem cusp_gap {p : ℕ} (B : RH.BrandtTower p) {ℓ : ℕ} (hℓ : ℓ.Prime) (hp : Nat.Coprime ℓ p) (w : Fin B.H → ℂ) (hw : RH.BrandtTower.eip B.weight (RH.BrandtTower.photon B.H) w = 0) : (RH.BrandtTower.eip B.weight w (B.T ℓ *ᵥ w)).re + (Real.sqrt ℓ - 1) ^ 2 * (RH.BrandtTower.eip B.weight w w).re ≤ ((ℓ : ℝ) + 1) * (RH.BrandtTower.eip B.weight w w).re 
+#199 RH.Connect.BrandtGolden.frob167_comm [BrandtGolden]
+D: NONE
+S: theorem frob167_comm : brandt167.submatrix frob167 frob167 = brandt167 
+#200 RH.Connect.BrandtGolden.golden_mass_orthogonal [BrandtGolden]
+D: The photon is fixed by the swap and the golden vectors are mass-orthogonal to it. -
+S: theorem golden_mass_orthogonal : mass167 ⬝ᵥ gold1 = 0 ∧ mass167 ⬝ᵥ gold2 = 0 
+#201 RH.Connect.BrandtGolden.brandt_on_golden [BrandtGolden]
+D: `B` on the golden basis. -
+S: theorem brandt_on_golden : brandt167 *ᵥ gold1 = -gold2 ∧ brandt167 *ᵥ gold2 = -gold1 - gold2 
+#202 RH.Connect.BrandtGolden.goldBlock_golden [BrandtGolden]
+D: NONE
+S: theorem goldBlock_golden : goldBlock * goldBlock + goldBlock - 1 = 0 
+#203 RH.Connect.BrandtGolden.goldBlock_det [BrandtGolden]
+D: NONE
+S: theorem goldBlock_det : goldBlock.det = -1 
+#204 RH.Connect.BrandtGolden.goldBlock_trace [BrandtGolden]
+D: NONE
+S: theorem goldBlock_trace : goldBlock.trace = -1 
+#205 RH.Connect.BrandtGolden.brandt_golden_poly_gold1 [BrandtGolden]
+D: NONE
+S: theorem brandt_golden_poly_gold1 : (brandt167 * brandt167 + brandt167 - 1) *ᵥ gold1 = 0 
+#206 RH.Connect.BrandtGolden.brandt_golden_poly_gold2 [BrandtGolden]
+D: NONE
+S: theorem brandt_golden_poly_gold2 : (brandt167 * brandt167 + brandt167 - 1) *ᵥ gold2 = 0 
+#207 RH.Connect.BrandtGolden.frob_minus_space [BrandtGolden]
+D: **The `−1` eigenspace of the Frobenius swap is exactly the golden span.** -
+S: theorem frob_minus_space (v : Fin 15 → ℚ) : (∀ i, v (frob167 i) = - v i) ↔ ∃ a b : ℚ, v = fun i => a * (gold1 i : ℚ) + b * (gold2 i : ℚ) 
+#208 RH.Connect.BrandtGolden.two_inert [BrandtGolden]
+D: NONE
+S: theorem two_inert : ¬ ∃ t : ZMod 2, t ^ 2 + t - 1 = 0 
+#209 RH.Connect.BrandtGolden.no_golden_root_167 [BrandtGolden]
+D: NONE
+S: theorem no_golden_root_167 : ¬ ∃ t : ZMod 167, t ^ 2 + t - 1 = 0 
+#210 RH.Connect.BrandtGolden.golden_massDot_zero [BrandtGolden]
+D: NONE
+S: theorem golden_massDot_zero (a b : ℚ) : massDot (fun i => a * (gold1 i : ℚ) + b * (gold2 i : ℚ)) = 0 
+#211 RH.Connect.BrandtGolden.golden_in_AL_plus [BrandtGolden]
+D: Under the hypothesis the whole golden span is the `w₁₆₇ = +1` space of the cuspidal module (so the golden sector lives on `X₀(167)⁺`, and, by the functional-equation sign `−w`, has odd sign). -
+S: theorem golden_in_AL_plus (W : (Fin 15 → ℚ) →ₗ[ℚ] (Fin 15 → ℚ)) (hW : CuspidalFrobAL W) (a b : ℚ) : W (fun i => a * (gold1 i : ℚ) + b * (gold2 i : ℚ)) = fun i => a * (gold1 i : ℚ) + b * (gold2 i : ℚ) 
+#212 RH.Connect.CoxeterFrobenius.traces_first_ten [CoxeterFrobenius]
+D: NONE
+S: theorem traces_first_ten : [aP 2, aP 3, aP 5, aP 7, aP 11, aP 13, aP 17, aP 19, aP 23, aP 29] = [-2, 0, 0, -3, 4, -2, -8, -3, -3, 7] 
+#213 RH.Connect.CoxeterFrobenius.trace_59 [CoxeterFrobenius]
+D: NONE
+S: theorem trace_59 : aP 59 = 0 ∧ numPoints 59 = 60 
+#214 RH.Connect.CoxeterFrobenius.points_167 [CoxeterFrobenius]
+D: NONE
+S: theorem points_167 : numPoints 167 = 156 
+#215 RH.Connect.CoxeterFrobenius.coxeter_pair_products [CoxeterFrobenius]
+D: Pairing the exponents `m ↔ 30 − m` (the unit exponent `1` carries the trivial trace `1`): the four pair products. -
+S: theorem coxeter_pair_products : [(1 : ℤ) * aE197[9]!, aE197[3]! * aE197[8]!, aE197[4]! * aE197[7]!, aE197[5]! * aE197[6]!] = [7, 9, -12, 16] 
+#216 RH.Connect.CoxeterFrobenius.coxeter_sym_functions [CoxeterFrobenius]
+D: NONE
+S: theorem coxeter_sym_functions : (9 + (-12) + 16 = (13 : ℤ)) ∧ (9 * (-12) + 9 * 16 + (-12) * 16 = (-156 : ℤ)) ∧ (9 * (-12) * 16 = (-1728 : ℤ)) 
+#217 RH.Connect.CoxeterFrobenius.e2_is_minus_points_167 [CoxeterFrobenius]
+D: `#E(𝔽₁₆₇) = 156` is minus the second symmetric function of the Coxeter pair products (a match of integers). -
+S: theorem e2_is_minus_points_167 : ((9 : ℤ) * (-12) + 9 * 16 + (-12) * 16) = - (numPoints 167 : ℤ) 
+#218 RH.Connect.CoxeterFrobenius.ladder_first_ten [CoxeterFrobenius]
+D: **The ladder in characteristic 0.** `a_p² ∈ {0, p, 2p, 3p}` (finite projective order 2, 3, 4, 6) happens among the first ten primes only at `p = 2, 3, 5`; the order-5 equation `a⁴ − 3p a² + p² = 0` never holds. -
+S: theorem ladder_first_ten : (List.zip aE197 coxeterPrimes).map (fun ap : ℤ × ℤ => decide (ap.1 ^ 2 = 0 ∨ ap.1 ^ 2 = ap.2 ∨ ap.1 ^ 2 = 2 * ap.2 ∨ ap.1 ^ 2 = 3 * ap.2)) = [true, true, true, false, false, false, false, false, false, false] ∧ (List.zip aE197 coxeterPrimes).all (fun ap : ℤ × ℤ => decide (ap.1 ^ 4 - 3 * ap.2 * ap.1 ^ 2 + ap.2 ^ 2 ≠ 0)) = true 
+#219 RH.Connect.E8Arithmetic.cartanE8_symm [E8Arithmetic]
+D: NONE
+S: theorem cartanE8_symm : cartanE8ᵀ = cartanE8 
+#220 RH.Connect.E8Arithmetic.coxE8_isometry [E8Arithmetic]
+D: `coxE8` preserves the E₈ form. -
+S: theorem coxE8_isometry : coxE8ᵀ * cartanE8 * coxE8 = cartanE8 
+#221 RH.Connect.E8Arithmetic.cartanE8_mul_inv [E8Arithmetic]
+D: NONE
+S: theorem cartanE8_mul_inv : cartanE8 * cartanE8Inv = 1 
+#222 RH.Connect.E8Arithmetic.coxE8_pow_thirty [E8Arithmetic]
+D: NONE
+S: theorem coxE8_pow_thirty : coxE8 ^ 30 = 1 
+#223 RH.Connect.E8Arithmetic.coxE8_orderOf [E8Arithmetic]
+D: **The Coxeter number**: `C` has order exactly `30`. -
+S: theorem coxE8_orderOf : orderOf coxE8 = 30 
+#224 RH.Connect.E8Arithmetic.coxE8_phi30 [E8Arithmetic]
+D: `Φ₃₀(C) = 0` with `Φ₃₀ = x⁸ + x⁷ − x⁵ − x⁴ − x³ + x + 1`. -
+S: theorem coxE8_phi30 : coxE8 ^ 8 + coxE8 ^ 7 - coxE8 ^ 5 - coxE8 ^ 4 - coxE8 ^ 3 + coxE8 + 1 = 0 
+#225 RH.Connect.E8Arithmetic.cyclotomic_thirty [E8Arithmetic]
+D: NONE
+S: theorem cyclotomic_thirty : cyclotomic 30 ℤ = X ^ 8 + X ^ 7 - X ^ 5 - X ^ 4 - X ^ 3 + X + 1 
+#226 RH.Connect.E8Arithmetic.coxE8_charpoly [E8Arithmetic]
+D: NONE
+S: theorem coxE8_charpoly : coxE8.charpoly = cyclotomic 30 ℤ 
+#227 RH.Connect.E8Arithmetic.coxE8_eigenvalue_iff [E8Arithmetic]
+D: **The E₈ exponents are the units mod 30.** The eigenvalues of the Coxeter element are `ζ^m`, `ζ = e^{2πi/30}`, and `ζ^m` is an eigenvalue iff `m` is coprime to `30`. -
+S: theorem coxE8_eigenvalue_iff (m : ℕ) : (coxE8.charpoly.map (Int.castRingHom ℂ)).IsRoot (Complex.exp (2 * Real.pi * Complex.I / 30) ^ m) ↔ m.Coprime 30 
+#228 RH.Connect.E8Arithmetic.e8Exponents_eq_units [E8Arithmetic]
+D: NONE
+S: theorem e8Exponents_eq_units : e8Exponents = (Finset.range 30).filter (fun m => Nat.Coprime m 30) 
+#229 RH.Connect.E8Arithmetic.e8Exponents_card [E8Arithmetic]
+D: NONE
+S: theorem e8Exponents_card : e8Exponents.card = Nat.totient 30 ∧ Nat.totient 30 = 8 
+#230 RH.Connect.E8Arithmetic.e8Exponents_sum [E8Arithmetic]
+D: `Σ exponents = 120 = rank·h/2` = the number of positive roots of E₈ (`= |2I|`, McKay numerology below). -
+S: theorem e8Exponents_sum : ∑ m ∈ e8Exponents, m = 120 ∧ 8 * 30 / 2 = 120 
+#231 RH.Connect.E8Arithmetic.golden_of_cyclotomic_five [E8Arithmetic]
+D: In a ring, if `g⁵ = 1` and `1 + g + g² + g³ + g⁴ = 0` then `t = g + g⁻¹ = g + g⁴` satisfies `t² + t − 1 = 0`. -
+S: theorem golden_of_cyclotomic_five {R : Type*} [Ring R] (g : R) (h5 : g ^ 5 = 1) (hΦ : 1 + g + g ^ 2 + g ^ 3 + g ^ 4 = 0) : (g + g ^ 4) * (g + g ^ 4) + (g + g ^ 4) - 1 = 0 
+#232 RH.Connect.E8Arithmetic.coxE8_pow_six_order_five [E8Arithmetic]
+D: NONE
+S: theorem coxE8_pow_six_order_five : (coxE8 ^ 6) ^ 5 = 1 
+#233 RH.Connect.E8Arithmetic.coxE8_pow_six_cyclotomic5 [E8Arithmetic]
+D: NONE
+S: theorem coxE8_pow_six_cyclotomic5 : 1 + coxE8 ^ 6 + (coxE8 ^ 6) ^ 2 + (coxE8 ^ 6) ^ 3 + (coxE8 ^ 6) ^ 4 = 0 
+#234 RH.Connect.E8Arithmetic.coxE8_pow_six_ne_one [E8Arithmetic]
+D: NONE
+S: theorem coxE8_pow_six_ne_one : coxE8 ^ 6 ≠ 1 
+#235 RH.Connect.E8Arithmetic.goldE8_eq [E8Arithmetic]
+D: NONE
+S: theorem goldE8_eq : goldE8 = coxE8 ^ 6 + coxE8 ^ 24 
+#236 RH.Connect.E8Arithmetic.goldE8_golden_conceptual [E8Arithmetic]
+D: `goldE8` is `g + g⁻¹` for `g = C⁶` of order 5 (`g⁴ = g⁻¹ = C²⁴`). -
+S: theorem goldE8_golden_conceptual : goldE8 * goldE8 + goldE8 - 1 = 0 
+#237 RH.Connect.E8Arithmetic.goldE8_selfAdjoint [E8Arithmetic]
+D: `goldE8` is self-adjoint for the E₈ form, so `ℤ[X]/(X² + X − 1) ≅ ℤ[φ]` acts on the E₈ lattice by self-adjoint maps. -
+S: theorem goldE8_selfAdjoint : (cartanE8 * goldE8)ᵀ = cartanE8 * goldE8 
+#238 RH.Connect.E8Arithmetic.goldE8_commutes [E8Arithmetic]
+D: NONE
+S: theorem goldE8_commutes : coxE8 * goldE8 = goldE8 * coxE8 
+#239 RH.Connect.E8Arithmetic.h4_iff [E8Arithmetic]
+D: The H₄ exponents are the units `m` with `m ≡ ±1 mod 5` (the kernel of `(·/5)`); the other four are `7·H₄`. -
+S: theorem h4_iff : ∀ m ∈ e8Exponents, (m ∈ h4Exponents ↔ (m % 5 = 1 ∨ m % 5 = 4)) 
+#240 RH.Connect.E8Arithmetic.seven_mul_h4 [E8Arithmetic]
+D: NONE
+S: theorem seven_mul_h4 : h4Exponents.image (fun a => (7 * a) % 30) = e8Exponents \ h4Exponents 
+#241 RH.Connect.E8Arithmetic.coprime_mod_thirty [E8Arithmetic]
+D: NONE
+S: theorem coprime_mod_thirty (n : ℕ) : Nat.Coprime (n % 30) 30 ↔ Nat.Coprime n 30 
+#242 RH.Connect.E8Arithmetic.prime_mod_thirty_mem [E8Arithmetic]
+D: Every prime `p > 5` lies in an exponent class mod 30. -
+S: theorem prime_mod_thirty_mem {p : ℕ} (hp : p.Prime) (h5 : 5 < p) : p % 30 ∈ e8Exponents 
+#243 RH.Connect.E8Arithmetic.h4_class_iff_five_dvd [E8Arithmetic]
+D: For a prime `p > 5`: `p mod 30` is an H₄ exponent iff `p ≡ ±1 mod 5` iff `5 ∣ p² − 1`. -
+S: theorem h4_class_iff_five_dvd {p : ℕ} (hp : p.Prime) (h5 : 5 < p) : p % 30 ∈ h4Exponents ↔ 5 ∣ p ^ 2 - 1 
+#244 RH.Connect.E8Arithmetic.cunningham_residues [E8Arithmetic]
+D: NONE
+S: theorem cunningham_residues : 41 % 30 = 11 ∧ 83 % 30 = 23 ∧ 167 % 30 = 17 ∧ 11 ∈ h4Exponents ∧ 23 ∉ h4Exponents ∧ 17 ∉ h4Exponents 
+#245 RH.Connect.E8Arithmetic.cunningham_terminates [E8Arithmetic]
+D: **A chain starting at `p ≡ 11 mod 30` has length at most 3**: `8p + 7 ≡ 5 mod 30`, divisible by 5. (`41, 83, 167`, and `2·167 + 1 = 335 = 5·67`.) This is the arithmetic of `30 = 2·3·5`, i.e. of the prime 5, not of E₈. -
+S: theorem cunningham_terminates {p : ℕ} (h : p % 30 = 11) : 5 ∣ 2 * (2 * (2 * p + 1) + 1) + 1 ∧ ¬ (2 * (2 * (2 * p + 1) + 1) + 1).Prime 
+#246 RH.Connect.E8Arithmetic.chain_335 [E8Arithmetic]
+D: NONE
+S: theorem chain_335 : 2 * 167 + 1 = 335 ∧ 335 = 5 * 67 
+#247 RH.Connect.E8Arithmetic.golden_roots_along_chain [E8Arithmetic]
+D: The golden polynomial has a root mod 41 but none mod 83 or 167 (kernel). -
+S: theorem golden_roots_along_chain : (∃ t : ZMod 41, t ^ 2 + t - 1 = 0) ∧ ¬ (∃ t : ZMod 83, t ^ 2 + t - 1 = 0) ∧ ¬ (∃ t : ZMod 167, t ^ 2 + t - 1 = 0) 
+#248 RH.Connect.E8Arithmetic.fib_ranks_chain [E8Arithmetic]
+D: NONE
+S: theorem fib_ranks_chain : Nat.fib 40 % 41 = 0 ∧ Nat.fib 84 % 83 = 0 ∧ Nat.fib 168 % 167 = 0 ∧ (∀ d ∈ Nat.divisors 168, d < 168 → Nat.fib d % 167 ≠ 0) 
+#249 RH.Connect.E8Arithmetic.mckay_marks [E8Arithmetic]
+D: NONE
+S: theorem mckay_marks : d4Aff *ᵥ d4Marks = 0 ∧ ∑ i, d4Marks i ^ 2 = 8 ∧ e6Aff *ᵥ e6Marks = 0 ∧ ∑ i, e6Marks i ^ 2 = 24 ∧ e7Aff *ᵥ e7Marks = 0 ∧ ∑ i, e7Marks i ^ 2 = 48 ∧ e8Aff *ᵥ e8Marks = 0 ∧ ∑ i, e8Marks i ^ 2 = 120 
+#250 RH.Connect.E8Arithmetic.mckay_120_is_exponent_sum [E8Arithmetic]
+D: The marks are the dimensions of the irreducible representations of `Q₈, 2T, 2O, 2I` (McKay's theorem, cited); here only the numerology is checked: `|2I| = 120 = Σ exponents of E₈ = #positive roots of E₈`. -
+S: theorem mckay_120_is_exponent_sum : ∑ i, e8Marks i ^ 2 = ∑ m ∈ e8Exponents, (m : ℤ) 
+#251 RH.Connect.Octavians.Oct.normSq_mul [Octavians]
+D: **The eight-square identity**: the norm is multiplicative (the octonions are a composition algebra). -
+S: theorem normSq_mul (x y : Oct R) : normSq (mul x y) = normSq x * normSq y 
+#252 RH.Connect.Octavians.Oct.mul_conj_self [Octavians]
+D: NONE
+S: theorem mul_conj_self (x : Oct R) : mul x (conj x) = ⟨normSq x, 0, 0, 0, 0, 0, 0, 0⟩ 
+#253 RH.Connect.Octavians.Oct.alternative_left [Octavians]
+D: Alternativity (the weak associativity of 𝕆): `x (x y) = (x x) y`. -
+S: theorem alternative_left (x y : Oct R) : mul x (mul x y) = mul (mul x x) y 
+#254 RH.Connect.Octavians.Oct.not_assoc [Octavians]
+D: **Not associative**: `(e₁ e₃) e₄ ≠ e₁ (e₃ e₄)`. -
+S: theorem not_assoc : mul (mul (e 1) (e 3)) (e 4) ≠ mul (e 1) (mul (e 3) (e 4)) 
+#255 RH.Connect.Octavians.ofQuat_mul [Octavians]
+D: The thesis's octonion product restricts to Hamilton's product on that line. -
+S: theorem ofQuat_mul {R : Type*} [CommRing R] (p q : ℍ[R]) : ofQuat (p * q) = Oct.mul (ofQuat p) (ofQuat q) 
+#256 RH.Connect.Octavians.fano_pairs [Octavians]
+D: Every pair of distinct points lies on exactly one line. -
+S: theorem fano_pairs : ∀ i j : Fin 7, i ≠ j → (fanoLines.filter (fun l => i ∈ l ∧ j ∈ l)).length = 1 
+#257 RH.Connect.Octavians.product_on_lines [Octavians]
+D: **The product of two imaginary units is `±` the third point of their Fano line.** -
+S: theorem product_on_lines : ∀ i j : Fin 7, i ≠ j → ∀ k : Fin 7, thirdPoint i j = some k → (Oct.mul (eI i) (eI j) = eI k ∨ Oct.mul (eI i) (eI j) = (eI k).neg) 
+#258 RH.Connect.Octavians.eI_sq [Octavians]
+D: `eᵢ² = −1`. -
+S: theorem eI_sq : ∀ i : Fin 7, Oct.mul (eI i) (eI i) = (Oct.e 0).neg 
+#259 RH.Connect.Octavians.fano_aut_card [Octavians]
+D: **`|Aut(Fano)| = 168 = |PSL₂(𝔽₇)| = |GL₃(𝔽₂)|`** — the automorphism group of this Fano plane, counted by kernel. -
+S: theorem fano_aut_card : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ l ∈ lineSets, l.map σ.toEmbedding ∈ lineSets)).card = 168 
+#260 RH.Connect.Octavians.Omega_length [Octavians]
+D: NONE
+S: theorem Omega_length : Omega.length = 240 
+#261 RH.Connect.Octavians.Omega_nodup [Octavians]
+D: NONE
+S: theorem Omega_nodup : Omega.Nodup 
+#262 RH.Connect.Octavians.Omega_norm [Octavians]
+D: Every element has doubled norm `4` (norm 1). -
+S: theorem Omega_norm : ∀ u ∈ Omega, Oct.normSq u = 4 
+#263 RH.Connect.Octavians.Omega_integral [Octavians]
+D: All pairings are even: `2⟨u,v⟩ ∈ ℤ` (an integral lattice). -
+S: theorem Omega_integral : ∀ u ∈ Omega, ∀ v ∈ Omega, Oct.dot u v % 2 = 0 
+#264 RH.Connect.Octavians.Omega_e8_distribution [Octavians]
+D: **The E₈ root system**: for every `u`, the pairings `⟨u, v⟩` (in the E₈ normalisation `2⟨,⟩`) take the values `2, 1, 0, −1, −2` exactly `1, 56, 126, 56, 1` times. -
+S: theorem Omega_e8_distribution : ∀ u ∈ Omega, [(pairings u).count 2, (pairings u).count 1, (pairings u).count 0, (pairings u).count (-1), (pairings u).count (-2)] = [1, 56, 126, 56, 1] 
+#265 RH.Connect.Octavians.Omega_quaternion_lines [Octavians]
+D: **Three of the seven quaternion lines carry 24 unit octavians (the Hurwitz units, `2T`), the other four carry 8 (`Q₈`).** `24 = |2T|` is the automorphism group of the supersingular curve over `𝔽₂` and the Eichler mass `1/24 = (2 − 1)/24`. -
+S: theorem Omega_quaternion_lines : fanoLines.map (fun l => (Omega.filter (OnLine l)).length) = [8, 8, 24, 8, 24, 24, 8] 
+#266 RH.Connect.Octavians.simple_mem [Octavians]
+D: NONE
+S: theorem simple_mem : ∀ i, simpleRoots i ∈ Omega 
+#267 RH.Connect.Octavians.simple_gram [Octavians]
+D: NONE
+S: theorem simple_gram : ∀ i j, Oct.dot (simpleRoots i) (simpleRoots j) = 2 * cartanE8 i j 
+#268 RH.Connect.Octavians.coords_roundtrip [Octavians]
+D: **Every unit octavian is an integral combination of the simple roots** (the E₈ lattice). -
+S: theorem coords_roundtrip : ∀ u ∈ Omega, fromCoords (coords u) = u 
+#269 RH.Connect.Octavians.coxAct_mem [Octavians]
+D: **The E₈ Coxeter element permutes the 240 unit octavians.** -
+S: theorem coxAct_mem : ∀ u ∈ Omega, coxAct u ∈ Omega 
+#270 RH.Connect.Octavians.coxAct_orbits [Octavians]
+D: **Every orbit has size exactly 30 = h** (so there are `240/30 = 8 = rank` orbits). Checked on coordinate vectors with the matrix powers `C⁶, C¹⁰, C¹⁵, C³⁰`. -
+S: theorem coxAct_orbits : ∀ u ∈ Omega, (coxE8 ^ 30) *ᵥ coords u = coords u ∧ (coxE8 ^ 6) *ᵥ coords u ≠ coords u ∧ (coxE8 ^ 10) *ᵥ coords u ≠ coords u ∧ (coxE8 ^ 15) *ᵥ coords u ≠ coords u 
+#271 RH.Connect.Octavians.lattice_ring [Octavians]
+D: **`L = ℤ`-span of the simple roots is a ring** (the octavian order): every product of two simple roots, halved, is again an integral combination of the simple roots. By bilinearity `L · L ⊆ L`. -
+S: theorem lattice_ring : ∀ i j, ∃ w, halfMul (simpleRoots i) (simpleRoots j) = some w ∧ fromCoords (coords w) = w 
+#272 RH.Connect.OrderLadder.pow_three_of [OrderLadder]
+D: NONE
+S: lemma pow_three_of {x : A} {t d : K} (h : x * x = t • x - d • (1 : A)) : x ^ 3 = (t ^ 2 - d) • x - (t * d) • (1 : A) 
+#273 RH.Connect.OrderLadder.pow_four_of [OrderLadder]
+D: NONE
+S: lemma pow_four_of {x : A} {t d : K} (h : x * x = t • x - d • (1 : A)) : x ^ 4 = (t ^ 3 - 2 * d * t) • x - (d * (t ^ 2 - d)) • (1 : A) 
+#274 RH.Connect.OrderLadder.pow_five_of [OrderLadder]
+D: NONE
+S: lemma pow_five_of {x : A} {t d : K} (h : x * x = t • x - d • (1 : A)) : x ^ 5 = (t ^ 4 - 3 * d * t ^ 2 + d ^ 2) • x - (d * (t ^ 3 - 2 * d * t)) • (1 : A) 
+#275 RH.Connect.OrderLadder.pow_six_of [OrderLadder]
+D: NONE
+S: lemma pow_six_of {x : A} {t d : K} (h : x * x = t • x - d • (1 : A)) : x ^ 6 = (t ^ 5 - 4 * d * t ^ 3 + 3 * d ^ 2 * t) • x - (d * (t ^ 4 - 3 * d * t ^ 2 + d ^ 2)) • (1 : A) 
+#276 RH.Connect.OrderLadder.lin_aux [OrderLadder]
+D: NONE
+S: lemma lin_aux {x : A} {a e c : K} (hc : a • x - e • (1 : A) = c • (1 : A)) : a • x = (c + e) • (1 : A) 
+#277 RH.Connect.OrderLadder.coeff_eq_zero_of_nonScalar [OrderLadder]
+D: NONE
+S: lemma coeff_eq_zero_of_nonScalar [Nontrivial A] {x : A} (hx : NonScalar (K 
+#278 RH.Connect.OrderLadder.proj_order_three [OrderLadder]
+D: **Projective order 3**: `t² = d`, i.e. normalised trace square `t²/d = 1`. -
+S: theorem proj_order_three (h : x * x = t • x - d • (1 : A)) (hx : NonScalar (K 
+#279 RH.Connect.OrderLadder.proj_order_four [OrderLadder]
+D: **Projective order 4**: `t(t² − 2d) = 0` (`t = 0` is order 2, `t² = 2d` is order 4). -
+S: theorem proj_order_four (h : x * x = t • x - d • (1 : A)) (hx : NonScalar (K 
+#280 RH.Connect.OrderLadder.proj_order_five [OrderLadder]
+D: **Projective order 5**: the normalised trace square `s = t²/d` satisfies `s² − 3s + 1 = 0`, i.e. `s ∈ {φ², φ⁻²} = {(3 ± √5)/2}`. -
+S: theorem proj_order_five (h : x * x = t • x - d • (1 : A)) (hx : NonScalar (K 
+#281 RH.Connect.OrderLadder.proj_order_five_full [OrderLadder]
+D: Order 5 with the scalar: both coefficient equations. -
+S: theorem proj_order_five_full (h : x * x = t • x - d • (1 : A)) (hx : NonScalar (K 
+#282 RH.Connect.OrderLadder.proj_order_six [OrderLadder]
+D: **Projective order 6**: `t (t² − d)(t² − 3d) = 0`, so a projective order-6 element has `t² = 3d`. -
+S: theorem proj_order_six (h : x * x = t • x - d • (1 : A)) (hx : NonScalar (K 
+#283 RH.Connect.OrderLadder.pow_five_scalar_of_trace [OrderLadder]
+D: The converse for order 5, with no non-scalar hypothesis: `t⁴ − 3dt² + d² = 0` makes `x⁵` scalar. -
+S: theorem pow_five_scalar_of_trace (h : x * x = t • x - d • (1 : A)) (ht : t ^ 4 - 3 * d * t ^ 2 + d ^ 2 = 0) : x ^ 5 = (-(d * (t ^ 3 - 2 * d * t))) • (1 : A) 
+#284 RH.Connect.OrderLadder.matrix_mul_self [OrderLadder]
+D: Cayley–Hamilton for `2 × 2` matrices in the form used above. -
+S: theorem matrix_mul_self (M : Matrix (Fin 2) (Fin 2) K) : M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) K) 
+#285 RH.Connect.OrderLadder.matrix_nonScalar_of_offdiag [OrderLadder]
+D: NONE
+S: theorem matrix_nonScalar_of_offdiag {M : Matrix (Fin 2) (Fin 2) K} (h : M 0 1 ≠ 0 ∨ M 1 0 ≠ 0 ∨ M 0 0 ≠ M 1 1) : NonScalar (K 
+#286 RH.Connect.OrderLadder.matrix_nonScalar_iff [OrderLadder]
+D: A matrix that is not of the form `r • 1` has an off-diagonal entry or unequal diagonal. -
+S: theorem matrix_nonScalar_iff (M : Matrix (Fin 2) (Fin 2) K) : NonScalar (K 
+#287 RH.Connect.OrderLadder.sl2_pow_five_iff [OrderLadder]
+D: **The golden trace of an order-5 element of `SL₂`, and its converse.** For `det A = 1` over a field: `A⁵ = 1 ↔ (t² + t − 1 = 0 ∨ A = 1)`, `t = tr A`. -
+S: theorem sl2_pow_five_iff (A : Matrix (Fin 2) (Fin 2) K) (hdet : A.det = 1) : A ^ 5 = 1 ↔ (A.trace ^ 2 + A.trace - 1 = 0 ∨ A = 1) 
+#288 RH.Connect.OrderLadder.golden_trace_of_order_five [OrderLadder]
+D: Golden trace of an order-5 element (the statement of `GoldenFive.golden_trace_of_order_five`). -
+S: theorem golden_trace_of_order_five (A : Matrix (Fin 2) (Fin 2) K) (hdet : A.det = 1) (h5 : A ^ 5 = 1) (h1 : A ≠ 1) : A.trace ^ 2 + A.trace - 1 = 0 
+#289 RH.Connect.OrderLadder.companion_det [OrderLadder]
+D: NONE
+S: theorem companion_det (t : K) : (companion t).det = 1 
+#290 RH.Connect.OrderLadder.companion_trace [OrderLadder]
+D: NONE
+S: theorem companion_trace (t : K) : (companion t).trace = t 
+#291 RH.Connect.OrderLadder.companion_ne_one [OrderLadder]
+D: NONE
+S: theorem companion_ne_one (t : K) : companion t ≠ 1 
+#292 RH.Connect.OrderLadder.exists_order_five_iff_golden_root [OrderLadder]
+D: **`SL₂(K)` has an element of order 5 exactly when the golden polynomial has a root in `K`.** -
+S: theorem exists_order_five_iff_golden_root : (∃ A : Matrix (Fin 2) (Fin 2) K, A.det = 1 ∧ A ^ 5 = 1 ∧ A ≠ 1) ↔ ∃ t : K, t ^ 2 + t - 1 = 0 
+#293 RH.Connect.OrderLadder.gl2_projective_order_five [OrderLadder]
+D: **Projective order 5 in `GL₂`.** If `M⁵` is scalar and `M` is not, then `tr⁴ − 3·det·tr² + det² = 0`. -
+S: theorem gl2_projective_order_five (M : Matrix (Fin 2) (Fin 2) K) (hns : M 0 1 ≠ 0 ∨ M 1 0 ≠ 0 ∨ M 0 0 ≠ M 1 1) {c : K} (h5 : M ^ 5 = c • (1 : Matrix (Fin 2) (Fin 2) K)) : M.trace ^ 4 - 3 * M.det * M.trace ^ 2 + M.det ^ 2 = 0 
+#294 RH.Connect.OrderLadder.golden_hecke_projective [OrderLadder]
+D: The Hecke-golden identity: if `λ² + λ − 1 = 0` then `λ⁴ − 3pλ² + p² = (p − 1)(3λ + p − 2)`. So a Frobenius element with trace `λ` and determinant `p ≠ 1` has projective order 5 only if `3λ = 2 − p` (e.g. never for `p = 2` unless `3 = 0`). -
+S: theorem golden_hecke_projective {R : Type*} [CommRing R] (lam p : R) (h : lam ^ 2 + lam - 1 = 0) : lam ^ 4 - 3 * p * lam ^ 2 + p ^ 2 = (p - 1) * (3 * lam + p - 2) 
+#295 RH.Connect.OrderLadder.golden_of_order_five [OrderLadder]
+D: **Golden trace, abstract form.** If `x² = t x − 1`, `x⁵ = 1`, `x ≠ 1`, and a scalar `x = r·1` has `r² = 1` (the norm-one hypothesis), then `t² + t − 1 = 0`. -
+S: theorem golden_of_order_five {x : A} {t : K} (h : x * x = t • x - (1 : K) • (1 : A)) (h5 : x ^ 5 = 1) (h1 : x ≠ 1) (hsc : ∀ r : K, x = r • (1 : A) → r ^ 2 = 1) : t ^ 2 + t - 1 = 0 
+#296 RH.Connect.OrderLadder.quat_mul_self [OrderLadder]
+D: **Cayley–Hamilton for `ℍ[K, a, b]`**: `x² = trd(x)·x − nrd(x)`. -
+S: theorem quat_mul_self (x : ℍ[K, a, b]) : x * x = qtrd a b x • x - qnrd a b x • (1 : ℍ[K, a, b]) 
+#297 RH.Connect.OrderLadder.quat_golden_of_order_five [OrderLadder]
+D: The same ladder holds for quaternion algebras: a norm-one element of order 5 has golden reduced trace. -
+S: theorem quat_golden_of_order_five (x : ℍ[K, a, b]) (hn : qnrd a b x = 1) (h5 : x ^ 5 = 1) (h1 : x ≠ 1) : qtrd a b x ^ 2 + qtrd a b x - 1 = 0 
+#298 RH.Connect.OrderLadder.quat_pow_five_of_golden [OrderLadder]
+D: Conversely, golden reduced trace and norm one give order dividing 5. -
+S: theorem quat_pow_five_of_golden (x : ℍ[K, a, b]) (hn : qnrd a b x = 1) (ht : qtrd a b x ^ 2 + qtrd a b x - 1 = 0) : x ^ 5 = 1 
+#299 RH.Connect.OrderLadder.icosian5_nrd [OrderLadder]
+D: NONE
+S: theorem icosian5_nrd : qnrd (-1) (-1) icosian5 = 1 
+#300 RH.Connect.OrderLadder.icosian5_pow_five [OrderLadder]
+D: NONE
+S: theorem icosian5_pow_five : icosian5 ^ 5 = 1 
+#301 RH.Connect.OrderLadder.icosian5_ne_one [OrderLadder]
+D: NONE
+S: theorem icosian5_ne_one : icosian5 ≠ 1 
+#302 RH.Connect.OrderLadder.golden_root_iff_isSquare_five [OrderLadder]
+D: NONE
+S: theorem golden_root_iff_isSquare_five {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) : (∃ t : ZMod p, t ^ 2 + t - 1 = 0) ↔ IsSquare (5 : ZMod p) 
+#303 RH.Connect.OrderLadder.isSquare_natCast_zmod5 [OrderLadder]
+D: NONE
+S: theorem isSquare_natCast_zmod5 : ∀ m < 5, m ≠ 0 → (IsSquare ((m : ℕ) : ZMod 5) ↔ (m = 1 ∨ m = 4)) 
+#304 RH.Connect.OrderLadder.zmod5_golden [OrderLadder]
+D: NONE
+S: theorem zmod5_golden : ((2 : ZMod 5)) ^ 2 + 2 - 1 = 0 
+#305 RH.Connect.OrderLadder.isSquare_five_iff_mod_five [OrderLadder]
+D: NONE
+S: theorem isSquare_five_iff_mod_five {p : ℕ} [hp : Fact p.Prime] (h5 : 5 < p) : IsSquare (5 : ZMod p) ↔ (p % 5 = 1 ∨ p % 5 = 4) 
+#306 RH.Connect.OrderLadder.five_dvd_sq_sub_one_iff [OrderLadder]
+D: NONE
+S: theorem five_dvd_sq_sub_one_iff (ℓ : ℕ) (hℓ : 1 ≤ ℓ) : 5 ∣ ℓ ^ 2 - 1 ↔ (ℓ % 5 = 1 ∨ ℓ % 5 = 4) 
+#307 RH.Connect.OrderLadder.golden_root_zmod_iff [OrderLadder]
+D: **The golden polynomial has a root mod `ℓ` iff `ℓ = 5` or `5 ∣ ℓ² − 1`** — Dickson's `A₅` side condition. -
+S: theorem golden_root_zmod_iff (ℓ : ℕ) [hℓ : Fact ℓ.Prime] : (∃ t : ZMod ℓ, t ^ 2 + t - 1 = 0) ↔ (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1) 
+#308 RH.Connect.OrderLadder.exists_order_five_zmod_iff [OrderLadder]
+D: **`SL₂(𝔽_ℓ)` has an element of order 5 iff `ℓ = 5 ∨ 5 ∣ ℓ² − 1`.** -
+S: theorem exists_order_five_zmod_iff (ℓ : ℕ) [Fact ℓ.Prime] : (∃ A : Matrix (Fin 2) (Fin 2) (ZMod ℓ), A.det = 1 ∧ A ^ 5 = 1 ∧ A ≠ 1) ↔ (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1) 
+#309 RH.Connect.OrderLadder.golden_root_iff_mod_thirty [OrderLadder]
+D: **Golden primes, Dickson's `A₅` clause and the H₄ exponent classes are one condition.** For a prime `ℓ > 5`: the golden polynomial has a root mod `ℓ` iff `5 ∣ ℓ² − 1` iff `ℓ mod 30 ∈ {1, 11, 19, 29}` (the H₄ exponents, `E8Arithmetic.h4Exponents`). -
+S: theorem golden_root_iff_mod_thirty (ℓ : ℕ) [hℓ : Fact ℓ.Prime] (h5 : 5 < ℓ) : (∃ t : ZMod ℓ, t ^ 2 + t - 1 = 0) ↔ ℓ % 30 ∈ ({1, 11, 19, 29} : Finset ℕ) 
+#310 RH.Connect.OrderLadder.exists_order_five_alt [OrderLadder]
+D: NONE
+S: theorem exists_order_five_alt : ∃ x : alternatingGroup (Fin 5), orderOf x = 5 
+#311 RH.Connect.OrderLadder.a5_image_golden [OrderLadder]
+D: **An `A₅` special projective image carries an element with golden normalised trace.** -
+S: theorem a5_image_golden {G : Type*} [Group G] (ℓ : ℕ) [hℓ : Fact ℓ.Prime] (ρ : G →* GL (Fin 2) (ZMod ℓ)) (h : Nonempty (specialProjImage ρ ≃* alternatingGroup (Fin 5))) : ∃ σ : G, (ρ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).det = 1 ∧ (ρ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).trace ^ 4 - 3 * (ρ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).trace ^ 2 + 1 = 0 
+#312 RH.Connect.OrderLadder.golden_root_of_quartic [OrderLadder]
+D: A root of `t⁴ − 3t² + 1` yields a root of `t² + t − 1` (`t` or `−t`). -
+S: theorem golden_root_of_quartic {K : Type*} [Field K] (t : K) (h : t ^ 4 - 3 * t ^ 2 + 1 = 0) : ∃ u : K, u ^ 2 + u - 1 = 0 
+#313 RH.Connect.OrderLadder.a5_image_golden_root [OrderLadder]
+D: **Dickson's `A₅` clause, strengthened by the order ladder.** For `ρ : G →* GL₂(𝔽_ℓ)`, an `A₅` special projective image forces a golden root in `𝔽_ℓ` and an element `σ` of determinant 1 whose trace is a root of `t⁴ − 3t² + 1`. -
+S: theorem a5_image_golden_root {G : Type*} [Group G] (ℓ : ℕ) [Fact ℓ.Prime] (ρ : G →* GL (Fin 2) (ZMod ℓ)) (h : Nonempty (specialProjImage ρ ≃* alternatingGroup (Fin 5))) : (∃ t : ZMod ℓ, t ^ 2 + t - 1 = 0) ∧ (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1) 
+#314 RH.Connect.OrderLadder.galoisImage_cases_Q_golden [OrderLadder]
+D: **The composite statement for elliptic curves over `ℚ`**: the sealed Dickson trichotomy for `Gal(ℚ̄/ℚ)` on `E[ℓ]`, with the `A₅` branch carrying the golden witness. -
+S: theorem galoisImage_cases_Q_golden (E : WeierstrassCurve ℚ) [E.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) : Group.IsSolvable (specialProjImage (galoisRepQ E ℓ)) ∨ specialProjImage (galoisRepQ E ℓ) = ⊤ ∨ (Nonempty (specialProjImage (galoisRepQ E ℓ) ≃* alternatingGroup (Fin 5)) ∧ (∃ t : ZMod ℓ, t ^ 2 + t - 1 = 0) ∧ ∃ σ, (galoisRepQ E ℓ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).det = 1 ∧ (galoisRepQ E ℓ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).trace ^ 4 - 3 * (galoisRepQ E ℓ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).trace ^ 2 + 1 = 0) 
+#315 RH.Connect.OrderLadder.not_isSquare_five_rat [OrderLadder]
+D: NONE
+S: theorem not_isSquare_five_rat : ¬ IsSquare (5 : ℚ) 
+#316 RH.Connect.OrderLadder.no_golden_root_rat [OrderLadder]
+D: NONE
+S: theorem no_golden_root_rat : ¬ ∃ t : ℚ, t ^ 2 + t - 1 = 0 
+#317 RH.Connect.OrderLadder.no_order_five_quaternion_Q [OrderLadder]
+D: No quaternion algebra over `ℚ` has a norm-one element of order 5. -
+S: theorem no_order_five_quaternion_Q (a b : ℚ) (x : ℍ[ℚ, a, b]) (hn : QuaternionAlgebra.nrd x = 1) (h5 : x ^ 5 = 1) : x = 1 
+#318 RH.Connect.OrderLadder.no_projective_order_five_quaternion_Q [OrderLadder]
+D: No quaternion algebra over `ℚ` has an element of projective order 5 (non-scalar, `x⁵` scalar) and nonzero norm. -
+S: theorem no_projective_order_five_quaternion_Q (a b : ℚ) (x : ℍ[ℚ, a, b]) (hd : QuaternionAlgebra.nrd x ≠ 0) (hns : NonScalar (K 
+#319 RH.Connect.OrderLadder.omega0_rung_three [OrderLadder]
+D: `ω` of the `j = 0` order: order 3, reduced trace `−1` (the `A₄` rung). -
+S: theorem omega0_rung_three (m : ℤ) : omega0 m ^ 3 = 1 ∧ omega0 m ≠ 1 ∧ QuaternionAlgebra.trd (omega0 m) = -1 
+#320 RH.Connect.OrderLadder.iB_rung_four [OrderLadder]
+D: `i` of the `j = 1728` order: order 4, reduced trace `0` (the `S₄` rung). -
+S: theorem iB_rung_four (m : ℤ) : iB m ^ 4 = 1 ∧ iB m ^ 2 ≠ 1 ∧ QuaternionAlgebra.trd (iB m) = 0 
+#321 RH.Connect.OrderLadder.cm_orders_at_167 [OrderLadder]
+D: At `p = 167 = 3·55 + 2 = 4·41 + 3` both CM orders are present (`Λ₀(55)`, `Λ₁(41)`), with `nrd jA = p`, `nrd jB = p`. -
+S: theorem cm_orders_at_167 : QuaternionAlgebra.nrd (jA 55) = 167 ∧ QuaternionAlgebra.nrd (jB 41) = 167 
+#322 RH.Connect.OrderLadder.E197_galois_cases [OrderLadder]
+D: **Dickson for the electron curve, with the golden witness in the `A₅` branch.** -
+S: theorem E197_galois_cases (ℓ : ℕ) [Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) : Group.IsSolvable (RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ E197 ℓ)) ∨ RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ E197 ℓ) = ⊤ ∨ (Nonempty (RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ E197 ℓ) ≃* alternatingGroup (Fin 5)) ∧ (∃ t : ZMod ℓ, t ^ 2 + t - 1 = 0) ∧ ∃ σ, (RH.Wiring.galoisRepQ E197 ℓ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).det = 1 ∧ (RH.Wiring.galoisRepQ E197 ℓ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).trace ^ 4 - 3 * (RH.Wiring.galoisRepQ E197 ℓ σ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).trace ^ 2 + 1 = 0) 
+#323 RH.Connect.E8Fold.coxE8_pow_thirty [E8Fold]
+D: NONE
+S: theorem coxE8_pow_thirty : coxE8 ^ 30 = 1 
+#324 RH.Connect.E8Fold.goldE8_eq [E8Fold]
+D: NONE
+S: theorem goldE8_eq : goldE8 = coxE8 ^ 6 + coxE8 ^ 24 
+#325 RH.Connect.E8Fold.goldE8_golden [E8Fold]
+D: NONE
+S: theorem goldE8_golden : goldE8 * goldE8 + goldE8 - 1 = 0 
+#326 RH.Connect.E8Fold.cartanE8_symm [E8Fold]
+D: NONE
+S: theorem cartanE8_symm : cartanE8ᵀ = cartanE8 
+#327 RH.Connect.E8Fold.coxE8_isometry [E8Fold]
+D: NONE
+S: theorem coxE8_isometry : coxE8ᵀ * cartanE8 * coxE8 = cartanE8 
+#328 RH.Connect.E8Fold.digit_aux [E8Fold]
+D: NONE
+S: theorem digit_aux (a0 a1 a2 a3 a4 a5 a6 a7 : ℕ) (h0 : a0 < 13) (h1 : a1 < 13) (h2 : a2 < 13) (h3 : a3 < 13) (h4 : a4 < 13) (h5 : a5 < 13) (h6 : a6 < 13) (h7 : a7 < 13) (c : ℕ) (hc : c = a0 + 13 * (a1 + 13 * (a2 + 13 * (a3 + 13 * (a4 + 13 * (a5 + 13 * (a6 + 13 * a7))))))) : c % 13 = a0 ∧ c / 13 % 13 = a1 ∧ c / 13 ^ 2 % 13 = a2 ∧ c / 13 ^ 3 % 13 = a3 ∧ c / 13 ^ 4 % 13 = a4 ∧ c / 13 ^ 5 % 13 = a5 ∧ c / 13 ^ 6 % 13 = a6 ∧ c / 13 ^ 7 % 13 = a7 
+#329 RH.Connect.E8Fold.decode_enc [E8Fold]
+D: NONE
+S: theorem decode_enc (w : V) (hb : InBox w) : decode (enc w) = w 
+#330 RH.Connect.E8Fold.rootCodes_length [E8Fold]
+D: NONE
+S: theorem rootCodes_length : rootCodes.length = 240 
+#331 RH.Connect.E8Fold.rootCodes_nodup [E8Fold]
+D: NONE
+S: theorem rootCodes_nodup : rootCodes.Nodup 
+#332 RH.Connect.E8Fold.roots_length [E8Fold]
+D: NONE
+S: theorem roots_length : roots.length = 240 
+#333 RH.Connect.E8Fold.enc_decode_roots [E8Fold]
+D: NONE
+S: theorem enc_decode_roots : ∀ c ∈ rootCodes, InBox (decode c) ∧ enc (decode c) = c 
+#334 RH.Connect.E8Fold.mem_roots_iff [E8Fold]
+D: Membership in the root set is a Nat test on the packed code. -
+S: theorem mem_roots_iff (w : V) : w ∈ roots ↔ InBox w ∧ enc w ∈ rootCodes 
+#335 RH.Connect.E8Fold.roots_nodup [E8Fold]
+D: NONE
+S: theorem roots_nodup : roots.Nodup 
+#336 RH.Connect.E8Fold.rootCodes_norm [E8Fold]
+D: NONE
+S: theorem rootCodes_norm : ∀ c ∈ rootCodes, ip (decode c) (decode c) = 2 
+#337 RH.Connect.E8Fold.roots_norm_two [E8Fold]
+D: Every root has Gram norm `2`. -
+S: theorem roots_norm_two : ∀ v ∈ roots, ip v v = 2 
+#338 RH.Connect.E8Fold.roots_map_closed [E8Fold]
+D: A map that sends every packed root to a packed root preserves the root set (a cheap Nat-level test). -
+S: theorem roots_map_closed (f : V → V) (h : ∀ c ∈ rootCodes, InBox (f (decode c)) ∧ enc (f (decode c)) ∈ rootCodes) : ∀ v ∈ roots, f v ∈ roots 
+#339 RH.Connect.E8Fold.simple_mem_roots [E8Fold]
+D: The simple roots `e₀ … e₇` are roots. -
+S: theorem simple_mem_roots : ∀ i : Fin 8, (fun j => if j = i then (1 : ℤ) else 0) ∈ roots 
+#340 RH.Connect.E8Fold.roots_closed_reflections [E8Fold]
+D: Closed under every simple reflection `sᵢ v = v − (A v)ᵢ eᵢ`. Together with `simple_mem_roots` this contains the Weyl orbit of the simple roots, which is the root system; `roots_length` is then its classical size `240`. -
+S: theorem roots_closed_reflections : ∀ i : Fin 8, ∀ v ∈ roots, (v - (cartanE8 *ᵥ v) i • (fun j => if j = i then (1 : ℤ) else 0)) ∈ roots 
+#341 RH.Connect.E8Fold.roots_neg_closed [E8Fold]
+D: Roots come in `±` pairs. -
+S: theorem roots_neg_closed : ∀ v ∈ roots, -v ∈ roots 
+#342 RH.Connect.E8Fold.c15_neg [E8Fold]
+D: **Half the period is the antipode**: `C¹⁵ = −1` (all E₈ exponents are odd). -
+S: theorem c15_neg : coxE8 ^ 15 = -1 
+#343 RH.Connect.E8Fold.c5_sum [E8Fold]
+D: Hexagonal part: `C⁵ + C⁻⁵ = C⁵ + C²⁵ = 1` (`ζ + ζ⁻¹ = 1` for a primitive sixth root `ζ`). An integer, no `φ`. -
+S: theorem c5_sum : coxE8 ^ 5 + coxE8 ^ 25 = 1 
+#344 RH.Connect.E8Fold.c10_sum [E8Fold]
+D: Triangular part: `C¹⁰ + C⁻¹⁰ = C¹⁰ + C²⁰ = −1` (`ζ + ζ⁻¹ = −1` for a primitive cube root `ζ`). An integer, no `φ`. -
+S: theorem c10_sum : coxE8 ^ 10 + coxE8 ^ 20 = -1 
+#345 RH.Connect.E8Fold.c6_cyclotomic [E8Fold]
+D: Pentagonal part: the fifth cyclotomic identity `1 + C⁶ + C¹² + C¹⁸ + C²⁴ = 0`. -
+S: theorem c6_cyclotomic : 1 + coxE8 ^ 6 + coxE8 ^ 12 + coxE8 ^ 18 + coxE8 ^ 24 = 0 
+#346 RH.Connect.E8Fold.c6_pow_five [E8Fold]
+D: NONE
+S: theorem c6_pow_five : (coxE8 ^ 6) ^ 5 = 1 
+#347 RH.Connect.E8Fold.c5_pow_six [E8Fold]
+D: NONE
+S: theorem c5_pow_six : (coxE8 ^ 5) ^ 6 = 1 
+#348 RH.Connect.E8Fold.c10_pow_three [E8Fold]
+D: NONE
+S: theorem c10_pow_three : (coxE8 ^ 10) ^ 3 = 1 
+#349 RH.Connect.E8Fold.cox_split [E8Fold]
+D: **The splitting** `C = C²⁵ · C⁶` (`25 + 6 ≡ 1 mod 30`): the order-6 hexagonal part `C²⁵ = (C⁵)⁵` times the order-5 pentagonal part `C⁶`; `30 = 6 × 5`. -
+S: theorem cox_split : coxE8 = coxE8 ^ 25 * coxE8 ^ 6 
+#350 RH.Connect.E8Fold.c25_eq [E8Fold]
+D: NONE
+S: theorem c25_eq : coxE8 ^ 25 = (coxE8 ^ 5) ^ 5 
+#351 RH.Connect.E8Fold.cox_split_commute [E8Fold]
+D: NONE
+S: theorem cox_split_commute : Commute (coxE8 ^ 25) (coxE8 ^ 6) 
+#352 RH.Connect.E8Fold.roots_cox_closed [E8Fold]
+D: `C` permutes the roots (it maps the set to itself; it is invertible, so this is a permutation). -
+S: theorem roots_cox_closed : ∀ v ∈ roots, coxE8 *ᵥ v ∈ roots 
+#353 RH.Connect.E8Fold.enc_injOn_roots [E8Fold]
+D: `enc` is injective on roots. -
+S: theorem enc_injOn_roots {v w : V} (hv : v ∈ roots) (hw : w ∈ roots) (h : enc v = enc w) : v = w 
+#354 RH.Connect.E8Fold.c6_roots_orbits [E8Fold]
+D: **Pentagonal (order 5): every `C⁶`-orbit on the 240 roots has 5 distinct elements, and there are 48 orbits.** -
+S: theorem c6_roots_orbits : (∀ c ∈ rootCodes, ((orbVecs (coxE8 ^ 6) 5 (decode c)).map enc).Nodup) ∧ numOrbits (coxE8 ^ 6) 5 = 48 
+#355 RH.Connect.E8Fold.c5_roots_orbits [E8Fold]
+D: **Hexagonal (order 6): every `C⁵`-orbit has 6 distinct elements; there are 40 hexagons.** -
+S: theorem c5_roots_orbits : (∀ c ∈ rootCodes, ((orbVecs (coxE8 ^ 5) 6 (decode c)).map enc).Nodup) ∧ numOrbits (coxE8 ^ 5) 6 = 40 
+#356 RH.Connect.E8Fold.c10_roots_orbits [E8Fold]
+D: **Triangular (order 3): every `C¹⁰`-orbit has 3 distinct elements; there are 80 triangles.** -
+S: theorem c10_roots_orbits : (∀ c ∈ rootCodes, ((orbVecs (coxE8 ^ 10) 3 (decode c)).map enc).Nodup) ∧ numOrbits (coxE8 ^ 10) 3 = 80 
+#357 RH.Connect.E8Fold.c15_roots_orbits [E8Fold]
+D: The antipodal involution `C¹⁵ = −1` pairs the roots: 120 pairs `±v`. -
+S: theorem c15_roots_orbits : (∀ c ∈ rootCodes, ((orbVecs (coxE8 ^ 15) 2 (decode c)).map enc).Nodup) ∧ numOrbits (coxE8 ^ 15) 2 = 120 
+#358 RH.Connect.E8Fold.cQ_pow [E8Fold]
+D: NONE
+S: theorem cQ_pow (n : ℕ) : cQ ^ n = (Int.castRingHom ℚ).mapMatrix (coxE8 ^ n) 
+#359 RH.Connect.E8Fold.cQ_pow_thirty [E8Fold]
+D: NONE
+S: theorem cQ_pow_thirty : cQ ^ 30 = 1 
+#360 RH.Connect.E8Fold.cQ_c15 [E8Fold]
+D: NONE
+S: theorem cQ_c15 : cQ ^ 15 = -1 
+#361 RH.Connect.E8Fold.cQ_c5_sum [E8Fold]
+D: NONE
+S: theorem cQ_c5_sum : cQ ^ 5 + cQ ^ 25 = 1 
+#362 RH.Connect.E8Fold.cQ_c10_sum [E8Fold]
+D: NONE
+S: theorem cQ_c10_sum : cQ ^ 10 + cQ ^ 20 = -1 
+#363 RH.Connect.E8Fold.cQ_c6_cyc [E8Fold]
+D: NONE
+S: theorem cQ_c6_cyc : 1 + cQ ^ 6 + cQ ^ 12 + cQ ^ 18 + cQ ^ 24 = 0 
+#364 RH.Connect.E8Fold.fix_pow [E8Fold]
+D: NONE
+S: theorem fix_pow (g : Matrix (Fin 8) (Fin 8) ℚ) (v : Fin 8 → ℚ) (h : g *ᵥ v = v) (k : ℕ) : (g ^ k) *ᵥ v = v 
+#365 RH.Connect.E8Fold.c6_no_fixed [E8Fold]
+D: **No fixed vectors for `C⁶`** (from `1 + C⁶ + … + C²⁴ = 0`: `5v = 0`). -
+S: theorem c6_no_fixed (v : Fin 8 → ℚ) (h : (cQ ^ 6) *ᵥ v = v) : v = 0 
+#366 RH.Connect.E8Fold.c5_no_fixed [E8Fold]
+D: **No fixed vectors for `C⁵`** (from `C⁵ + C²⁵ = 1`: `2v = v`). -
+S: theorem c5_no_fixed (v : Fin 8 → ℚ) (h : (cQ ^ 5) *ᵥ v = v) : v = 0 
+#367 RH.Connect.E8Fold.c10_no_fixed [E8Fold]
+D: **No fixed vectors for `C¹⁰`** (from `C¹⁰ + C²⁰ = −1`: `2v = −v`). -
+S: theorem c10_no_fixed (v : Fin 8 → ℚ) (h : (cQ ^ 10) *ᵥ v = v) : v = 0 
+#368 RH.Connect.E8Fold.c15_no_fixed [E8Fold]
+D: **`C¹⁵ = −1` has no fixed vectors either.** -
+S: theorem c15_no_fixed (v : Fin 8 → ℚ) (h : (cQ ^ 15) *ᵥ v = v) : v = 0 
+#369 RH.Connect.E8Fold.fix_gcd [E8Fold]
+D: NONE
+S: theorem fix_gcd (g : Matrix (Fin 8) (Fin 8) ℚ) (v : Fin 8 → ℚ) (a b : ℕ) (ha : (g ^ a) *ᵥ v = v) (hb : (g ^ b) *ᵥ v = v) : (g ^ Nat.gcd a b) *ᵥ v = v 
+#370 RH.Connect.E8Fold.orbit_ncard [E8Fold]
+D: If `gⁿ = 1` and no proper divisor power fixes `v`, then the orbit `{gᵏ v}` has exactly `n` elements. -
+S: theorem orbit_ncard (g : Matrix (Fin 8) (Fin 8) ℚ) (n : ℕ) (hn : 0 < n) (hg : g ^ n = 1) (v : Fin 8 → ℚ) (h : ∀ d, 0 < d → d < n → d ∣ n → (g ^ d) *ᵥ v ≠ v) : (Set.range fun k : ℕ => (g ^ k) *ᵥ v).ncard = n 
+#371 RH.Connect.E8Fold.c6_orbit_card_five [E8Fold]
+D: **Pentagonal: every nonzero vector has a `C⁶`-orbit of exactly 5 points.** -
+S: theorem c6_orbit_card_five (v : Fin 8 → ℚ) (hv : v ≠ 0) : (Set.range fun k : ℕ => (cQ ^ (6 * k)) *ᵥ v).ncard = 5 
+#372 RH.Connect.E8Fold.c5_orbit_card_six [E8Fold]
+D: **Hexagonal: every nonzero vector has a `C⁵`-orbit of exactly 6 points.** -
+S: theorem c5_orbit_card_six (v : Fin 8 → ℚ) (hv : v ≠ 0) : (Set.range fun k : ℕ => (cQ ^ (5 * k)) *ᵥ v).ncard = 6 
+#373 RH.Connect.E8Fold.c10_orbit_card_three [E8Fold]
+D: **Triangular: every nonzero vector has a `C¹⁰`-orbit of exactly 3 points.** -
+S: theorem c10_orbit_card_three (v : Fin 8 → ℚ) (hv : v ≠ 0) : (Set.range fun k : ℕ => (cQ ^ (10 * k)) *ᵥ v).ncard = 3 
+#374 RH.Connect.E8Fold.goldE8_trace [E8Fold]
+D: The trace of the sealed golden operator: `trace G = −4`. -
+S: theorem goldE8_trace : goldE8.trace = -4 
+#375 RH.Connect.E8Fold.gQ_golden [E8Fold]
+D: NONE
+S: theorem gQ_golden : gQ * gQ + gQ - 1 = 0 
+#376 RH.Connect.E8Fold.gQ_trace [E8Fold]
+D: NONE
+S: theorem gQ_trace : gQ.trace = -4 
+#377 RH.Connect.E8Fold.pQ_sq [E8Fold]
+D: **`P² = (5/4)·I`**: `G² + G − 1 = 0` is `(G + ½)² = 5/4`. -
+S: theorem pQ_sq : pQ * pQ = (5 / 4 : ℚ) • 1 
+#378 RH.Connect.E8Fold.pQ_trace [E8Fold]
+D: **`trace P = 0`**, equivalently `trace G = −4`: the two golden eigenspaces have equal dimension. -
+S: theorem pQ_trace : pQ.trace = 0 
+#379 RH.Connect.E8Fold.fold_aux [E8Fold]
+D: A projector `E t = (½ + t/10)·1 + (t/5)·x`, for `x² = 1 − x` and `t² = 5`. -
+S: theorem fold_aux {A : Type*} [Ring A] [Algebra ℝ A] (x : A) (hx : x * x = 1 - x) (t : ℝ) (ht : t * t = 5) : let E 
+#380 RH.Connect.E8Fold.fG_apply [E8Fold]
+D: NONE
+S: theorem fG_apply (v : Fin 8 → ℝ) : fG v = gR *ᵥ v 
+#381 RH.Connect.E8Fold.fG_golden [E8Fold]
+D: NONE
+S: theorem fG_golden : fG * fG = 1 - fG 
+#382 RH.Connect.E8Fold.fG_trace [E8Fold]
+D: NONE
+S: theorem fG_trace : LinearMap.trace ℝ (Fin 8 → ℝ) fG = -4 
+#383 RH.Connect.E8Fold.proj_idem [E8Fold]
+D: NONE
+S: theorem proj_idem (t : ℝ) (ht : t * t = 5) : IsIdempotentElem (proj t) 
+#384 RH.Connect.E8Fold.proj_trace [E8Fold]
+D: NONE
+S: theorem proj_trace (t : ℝ) : LinearMap.trace ℝ (Fin 8 → ℝ) (proj t) = 4 
+#385 RH.Connect.E8Fold.proj_finrank [E8Fold]
+D: **The projector has rank 4** (trace of an idempotent = dimension of its range). -
+S: theorem proj_finrank (t : ℝ) (ht : t * t = 5) : Module.finrank ℝ (LinearMap.range (proj t)) = 4 
+#386 RH.Connect.E8Fold.eigenspace_eq_range [E8Fold]
+D: The eigenspace of `G` for `(t − 1)/2` is the range of the projector (for `t² = 5`). -
+S: theorem eigenspace_eq_range (t : ℝ) (ht : t * t = 5) : Module.End.eigenspace fG ((t - 1) / 2) = LinearMap.range (proj t) 
+#387 RH.Connect.E8Fold.finrank_eigenspace [E8Fold]
+D: **Each golden eigenspace of `G` has dimension 4.** -
+S: theorem finrank_eigenspace (t : ℝ) (ht : t * t = 5) : Module.finrank ℝ (Module.End.eigenspace fG ((t - 1) / 2)) = 4 
+#388 RH.Connect.E8Fold.proj_add [E8Fold]
+D: NONE
+S: theorem proj_add : proj (Real.sqrt 5) + proj (-Real.sqrt 5) = 1 
+#389 RH.Connect.E8Fold.golden_split [E8Fold]
+D: **The golden split of `ℝ⁸`.** For `1/φ = (√5 − 1)/2` and `−φ = (−√5 − 1)/2` (the two roots of `X² + X − 1`), the eigenspaces of `G = C⁶ + C²⁴` each have dimension 4 and are complementary: `ℝ⁸ = E_{1/φ} ⊕ E_{−φ}`. -
+S: theorem golden_split : Module.finrank ℝ (Module.End.eigenspace fG (Real.goldenRatio⁻¹)) = 4 ∧ Module.finrank ℝ (Module.End.eigenspace fG (-Real.goldenRatio)) = 4 ∧ IsCompl (Module.End.eigenspace fG (Real.goldenRatio⁻¹)) (Module.End.eigenspace fG (-Real.goldenRatio)) 
+#390 RH.Connect.E8Fold.goldE8_selfadj [E8Fold]
+D: NONE
+S: theorem goldE8_selfadj : goldE8ᵀ * cartanE8 = cartanE8 * goldE8 
+#391 RH.Connect.E8Fold.gR_selfadj [E8Fold]
+D: NONE
+S: theorem gR_selfadj : gRᵀ * aR = aR * gR 
+#392 RH.Connect.E8Fold.Bf_gR_left [E8Fold]
+D: `G` is self-adjoint for the E₈ form (it is `C⁶ + C⁻⁶`, a sum of an isometry and its inverse). -
+S: theorem Bf_gR_left (x y : Fin 8 → ℝ) : Bf (gR *ᵥ x) y = Bf x (gR *ᵥ y) 
+#393 RH.Connect.E8Fold.gR_golden [E8Fold]
+D: NONE
+S: theorem gR_golden : gR * gR = 1 - gR 
+#394 RH.Connect.E8Fold.gR_gR_mulVec [E8Fold]
+D: NONE
+S: theorem gR_gR_mulVec (x : Fin 8 → ℝ) : gR *ᵥ (gR *ᵥ x) = x - gR *ᵥ x 
+#395 RH.Connect.E8Fold.proj_apply [E8Fold]
+D: NONE
+S: theorem proj_apply (t : ℝ) (x : Fin 8 → ℝ) : proj t x = (1 / 2 + t / 10 : ℝ) • x + (t / 5 : ℝ) • (gR *ᵥ x) 
+#396 RH.Connect.E8Fold.Bf_proj_left [E8Fold]
+D: **The projector is B-self-adjoint**, hence the orthogonal projector for the E₈ metric. -
+S: theorem Bf_proj_left (t : ℝ) (x y : Fin 8 → ℝ) : Bf (proj t x) y = Bf x (proj t y) 
+#397 RH.Connect.E8Fold.Bf_proj_self [E8Fold]
+D: **Squared length of the projected vector**: `‖E x‖² = a‖x‖² + b⟨x, G x⟩` with `a = ½ + t/10`, `b = t/5`. -
+S: theorem Bf_proj_self (t : ℝ) (ht : t * t = 5) (x : Fin 8 → ℝ) : Bf (proj t x) (proj t x) = (1 / 2 + t / 10 : ℝ) * Bf x x + (t / 5 : ℝ) * Bf x (gR *ᵥ x) 
+#398 RH.Connect.E8Fold.vR_mulVec [E8Fold]
+D: NONE
+S: theorem vR_mulVec (M : Matrix (Fin 8) (Fin 8) ℤ) (v : V) : vR (M *ᵥ v) = ((Int.castRingHom ℝ).mapMatrix M) *ᵥ vR v 
+#399 RH.Connect.E8Fold.Bf_vR [E8Fold]
+D: NONE
+S: theorem Bf_vR (v w : V) : Bf (vR v) (vR w) = (ip v w : ℝ) 
+#400 RH.Connect.E8Fold.gR_vR [E8Fold]
+D: NONE
+S: theorem gR_vR (v : V) : gR *ᵥ vR v = vR (goldE8 *ᵥ v) 
+#401 RH.Connect.E8Fold.shell_formula [E8Fold]
+D: The shell formula for a root `v`: `‖E v‖² = 1 + ((1 + ⟨v, G v⟩)/5)·√5`. -
+S: theorem shell_formula (v : V) (hv : ip v v = 2) : Bf (proj (Real.sqrt 5) (vR v)) (proj (Real.sqrt 5) (vR v)) = 1 + (1 + (ip v (goldE8 *ᵥ v) : ℝ)) / 5 * Real.sqrt 5 
+#402 RH.Connect.E8Fold.roots_G_values [E8Fold]
+D: The possible values of `⟨v, G v⟩` on the roots, each taken 120 times. -
+S: theorem roots_G_values : ∀ v ∈ roots, ip v (goldE8 *ᵥ v) = 0 ∨ ip v (goldE8 *ᵥ v) = -2 
+#403 RH.Connect.E8Fold.roots_G_count_zero [E8Fold]
+D: NONE
+S: theorem roots_G_count_zero : roots.countP (fun v => decide (ip v (goldE8 *ᵥ v) = 0)) = 120 
+#404 RH.Connect.E8Fold.roots_G_count_neg_two [E8Fold]
+D: NONE
+S: theorem roots_G_count_neg_two : roots.countP (fun v => decide (ip v (goldE8 *ᵥ v) = -2)) = 120 
+#405 RH.Connect.E8Fold.two_shells [E8Fold]
+D: **The fold onto two shells.** The orthogonal projection of the 240 roots onto the `1/φ`-eigenspace of `G` has squared length `1 + √5/5` for 120 roots and `1 − √5/5` for the other 120, and the first is `φ²` times the second: two shells of 120 points (the vertex count of a 600-cell) with radius ratio `φ`. -
+S: theorem two_shells : (∀ v ∈ roots, Bf (proj (Real.sqrt 5) (vR v)) (proj (Real.sqrt 5) (vR v)) = 1 + Real.sqrt 5 / 5 ∨ Bf (proj (Real.sqrt 5) (vR v)) (proj (Real.sqrt 5) (vR v)) = 1 - Real.sqrt 5 / 5) ∧ (1 + Real.sqrt 5 / 5 = Real.goldenRatio ^ 2 * (1 - Real.sqrt 5 / 5)) ∧ 0 < 1 - Real.sqrt 5 / 5 
+#406 RH.Thesis.PackingMass.mass_aut41 [MassFormula]
+D: NONE
+S: theorem mass_aut41 : ∀ i, mass41 i * aut41 i = 12 
+#407 RH.Thesis.PackingMass.mass_aut83 [MassFormula]
+D: NONE
+S: theorem mass_aut83 : ∀ i, mass83 i * aut83 i = 12 
+#408 RH.Thesis.PackingMass.mass_aut167 [MassFormula]
+D: NONE
+S: theorem mass_aut167 : ∀ i, RH.Thesis.Ramanujan167.mass167 i * aut167 i = 12 
+#409 RH.Thesis.PackingMass.eichler41 [MassFormula]
+D: NONE
+S: theorem eichler41 : ∑ i, (1 : ℚ) / (aut41 i : ℚ) = ((41 : ℚ) - 1) / 24 
+#410 RH.Thesis.PackingMass.eichler83 [MassFormula]
+D: NONE
+S: theorem eichler83 : ∑ i, (1 : ℚ) / (aut83 i : ℚ) = ((83 : ℚ) - 1) / 24 
+#411 RH.Thesis.PackingMass.eichler167 [MassFormula]
+D: NONE
+S: theorem eichler167 : ∑ i, (1 : ℚ) / (aut167 i : ℚ) = ((167 : ℚ) - 1) / 24 
+#412 RH.Thesis.PackingMass.massDiv41 [MassFormula]
+D: NONE
+S: theorem massDiv41 : ∑ i, (mass41 i : ℚ) / 12 = ((41 : ℚ) - 1) / 24 
+#413 RH.Thesis.PackingMass.massDiv83 [MassFormula]
+D: NONE
+S: theorem massDiv83 : ∑ i, (mass83 i : ℚ) / 12 = ((83 : ℚ) - 1) / 24 
+#414 RH.Thesis.PackingMass.massDiv167 [MassFormula]
+D: NONE
+S: theorem massDiv167 : ∑ i, (RH.Thesis.Ramanujan167.mass167 i : ℚ) / 12 = ((167 : ℚ) - 1) / 24 
+#415 RH.Thesis.PackingMass.massSum41 [MassFormula]
+D: Integer form: `Σ mass = (p − 1)/2`. -
+S: theorem massSum41 : ∑ i, mass41 i = 20 
+#416 RH.Thesis.PackingMass.massSum83 [MassFormula]
+D: NONE
+S: theorem massSum83 : ∑ i, mass83 i = 41 
+#417 RH.Thesis.PackingMass.massSum167 [MassFormula]
+D: NONE
+S: theorem massSum167 : ∑ i, RH.Thesis.Ramanujan167.mass167 i = 83 
+#418 RH.Thesis.PackingMass.selfAdjoint41 [MassFormula]
+D: NONE
+S: theorem selfAdjoint41 : diagonal mass41 * brandt41 = (diagonal mass41 * brandt41)ᵀ 
+#419 RH.Thesis.PackingMass.selfAdjoint83 [MassFormula]
+D: NONE
+S: theorem selfAdjoint83 : diagonal mass83 * brandt83 = (diagonal mass83 * brandt83)ᵀ 
+#420 RH.Thesis.PackingMass.selfAdjoint167 [MassFormula]
+D: NONE
+S: theorem selfAdjoint167 : diagonal RH.Thesis.Ramanujan167.mass167 * RH.Thesis.Ramanujan167.brandt167 = (diagonal RH.Thesis.Ramanujan167.mass167 * RH.Thesis.Ramanujan167.brandt167)ᵀ 
+#421 RH.Thesis.PackingMass.rowSum41 [MassFormula]
+D: NONE
+S: theorem rowSum41 : brandt41 *ᵥ (fun _ => 1) = fun _ => 3 
+#422 RH.Thesis.PackingMass.rowSum83 [MassFormula]
+D: NONE
+S: theorem rowSum83 : brandt83 *ᵥ (fun _ => 1) = fun _ => 3 
+#423 RH.Thesis.PackingMass.rowSum167 [MassFormula]
+D: NONE
+S: theorem rowSum167 : RH.Thesis.Ramanujan167.brandt167 *ᵥ (fun _ => 1) = fun _ => 3 
+#424 RH.Thesis.PackingMass.pairs41 [MassFormula]
+D: NONE
+S: theorem pairs41 : swappedPairs frob41 = 0 
+#425 RH.Thesis.PackingMass.pairs83 [MassFormula]
+D: NONE
+S: theorem pairs83 : swappedPairs frob83 = 1 
+#426 RH.Thesis.PackingMass.pairs167 [MassFormula]
+D: NONE
+S: theorem pairs167 : swappedPairs RH.Thesis.Ramanujan167.frob167 = 2 
+#427 RH.Thesis.PackingMass.frob83_comm [MassFormula]
+D: Frobenius is a symmetry of the graph at 41 (trivially) and 83 (the swap of `ssJ 2`, `ssJ 3`). -
+S: theorem frob83_comm : brandt83.submatrix frob83 frob83 = brandt83 
+#428 RH.Thesis.PackingMass.monsterPrimes_prime [MassFormula]
+D: NONE
+S: theorem monsterPrimes_prime : ∀ p ∈ monsterPrimes, p.Prime 
+#429 RH.Thesis.PackingMass.ogg_membership [MassFormula]
+D: 41 is a Monster prime (so `X₀(41)⁺` has genus 0, by Ogg); 83 and 167 are not (genus 1 and 2). -
+S: theorem ogg_membership : 41 ∈ monsterPrimes ∧ 83 ∉ monsterPrimes ∧ 167 ∉ monsterPrimes 
+#430 RH.Thesis.PackingMass.chain_and_pairs [MassFormula]
+D: The Cunningham chain 41 → 83 → 167 and the three pair counts 0, 1, 2 together. -
+S: theorem chain_and_pairs : Nat.Prime 41 ∧ Nat.Prime 83 ∧ Nat.Prime 167 ∧ 83 = 2 * 41 + 1 ∧ 167 = 2 * 83 + 1 ∧ swappedPairs frob41 = 0 ∧ swappedPairs frob83 = 1 ∧ swappedPairs RH.Thesis.Ramanujan167.frob167 = 2 
+#431 RH.Thesis.PackingMine.card_le_of_dualCertificate [DualCertificate]
+D: NONE
+S: theorem card_le_of_dualCertificate {α : Type*} (C : Finset α) (K : α → α → ℝ) (a0 d : ℝ) (ha : 0 < a0) (hd : 0 ≤ d) (hdiag : ∀ u ∈ C, K u u ≤ d) (hoff : ∀ u ∈ C, ∀ v ∈ C, u ≠ v → K u v ≤ 0) (hpd : a0 * (C.card : ℝ) ^ 2 ≤ ∑ u ∈ C, ∑ v ∈ C, K u v) : (C.card : ℝ) ≤ d / a0 
+#432 RH.Thesis.PackingMine.powGeomRatio_nonneg [GeomTail]
+D: Nonnegativity of `powGeomRatio` when `q ≥ 0`. -
+S: lemma powGeomRatio_nonneg (q : ℝ) (k N : ℕ) (hq : 0 ≤ q) : 0 ≤ powGeomRatio q k N 
+#433 RH.Thesis.PackingMine.powGeomRatio_mono_left [GeomTail]
+D: Monotonicity of `powGeomRatio` in the parameter `q`. -
+S: lemma powGeomRatio_mono_left {q q' : ℝ} (hq : q ≤ q') (k N : ℕ) : powGeomRatio q k N ≤ powGeomRatio q' k N 
+#434 RH.Thesis.PackingMine.powGeomTerm_nonneg [GeomTail]
+D: Nonnegativity of `powGeomTerm` when `q ≥ 0`. -
+S: lemma powGeomTerm_nonneg (q : ℝ) (k n : ℕ) (hq : 0 ≤ q) : 0 ≤ powGeomTerm q k n 
+#435 RH.Thesis.PackingMine.add_two_div_add_one_eq_one_add_one_div [GeomTail]
+D: NONE
+S: lemma add_two_div_add_one_eq_one_add_one_div (n : ℕ) : ((n + 2 : ℝ) / (n + 1 : ℝ)) = 1 + (1 / (n + 1 : ℝ)) 
+#436 RH.Thesis.PackingMine.add_two_div_add_one_le_of_le [GeomTail]
+D: NONE
+S: lemma add_two_div_add_one_le_of_le {N n : ℕ} (hn : N ≤ n) : ((n + 2 : ℝ) / (n + 1 : ℝ)) ≤ ((N + 2 : ℝ) / (N + 1 : ℝ)) 
+#437 RH.Thesis.PackingMine.powGeomTerm_succ_le_mul_ratio [GeomTail]
+D: For `n ≥ N`, successive terms of `powGeomTerm` decrease geometrically with ratio `powGeomRatio q k N`. -
+S: lemma powGeomTerm_succ_le_mul_ratio (q : ℝ) (k N n : ℕ) (hq : 0 ≤ q) (hn : N ≤ n) : powGeomTerm q k (n + 1) ≤ powGeomRatio q k N * powGeomTerm q k n 
+#438 RH.Thesis.PackingMine.powGeomTerm_add_le [GeomTail]
+D: Geometric bound for terms after an index shift: for `m` steps past `N`, the term is bounded by the initial value times `(powGeomRatio q k N)^m`. -
+S: lemma powGeomTerm_add_le (q : ℝ) (k N m : ℕ) (hq : 0 ≤ q) : powGeomTerm q k (N + m) ≤ powGeomTerm q k N * (powGeomRatio q k N) ^ m 
+#439 RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le [GeomTail]
+D: A computable tail bound for `∑_{n≥N} (n+1)^k q^n` based on a uniform ratio bound. -
+S: theorem tsum_powGeomTerm_tail_le (q : ℝ) (k N : ℕ) (hq : 0 ≤ q) (hρ : powGeomRatio q k N < 1) : (∑' m : ℕ, powGeomTerm q k (N + m)) ≤ powGeomTerm q k N / (1 - powGeomRatio q k N) 
+#440 RH.Thesis.PackingMine.tsum_powGeomTerm_tail_le_two_mul [GeomTail]
+D: Special case of `tsum_powGeomTerm_tail_le` when `powGeomRatio q k N ≤ 1/2`. -
+S: theorem tsum_powGeomTerm_tail_le_two_mul (q : ℝ) (k N : ℕ) (hq : 0 ≤ q) (hρ : powGeomRatio q k N ≤ (1 : ℝ) / 2) : (∑' m : ℕ, powGeomTerm q k (N + m)) ≤ 2 * powGeomTerm q k N 
+#441 RH.GoldenDigamma.sqrt5_sq [GoldenDigamma]
+D: NONE
+S: lemma sqrt5_sq : (√5 : ℝ) ^ 2 = 5 
+#442 RH.GoldenDigamma.cos_two_pi_div_five [GoldenDigamma]
+D: NONE
+S: lemma cos_two_pi_div_five : Real.cos (2 * π / 5) = (√5 - 1) / 4 
+#443 RH.GoldenDigamma.cos_four_pi_div_five [GoldenDigamma]
+D: NONE
+S: lemma cos_four_pi_div_five : Real.cos (4 * π / 5) = -((1 + √5) / 4) 
+#444 RH.GoldenDigamma.cos_two_pi_div_five_phi [GoldenDigamma]
+D: NONE
+S: lemma cos_two_pi_div_five_phi : Real.cos (2 * π / 5) = φ⁻¹ / 2 
+#445 RH.GoldenDigamma.cos_four_pi_div_five_phi [GoldenDigamma]
+D: NONE
+S: lemma cos_four_pi_div_five_phi : Real.cos (4 * π / 5) = -(φ / 2) 
+#446 RH.GoldenDigamma.imageSum_three [GoldenDigamma]
+D: Order 3: the harmonics are `cos (2π/3) = cos (4π/3) = -1/2`, rational. -
+S: lemma imageSum_three (x : ℝ) : imageSum 3 x = (1/3) * (Real.cosh (x/2) / (Real.cosh x - (-(1/2))) + Real.cosh (x/2) / (Real.cosh x - (-(1/2)))) 
+#447 RH.GoldenDigamma.imageSum_four [GoldenDigamma]
+D: Order 4: the harmonics are `cos (π/2) = cos (3π/2) = 0` and `cos π = -1`, rational. -
+S: lemma imageSum_four (x : ℝ) : imageSum 4 x = (1/4) * (Real.cosh (x/2) / (Real.cosh x - 0) + Real.cosh (x/2) / (Real.cosh x - (-1)) + Real.cosh (x/2) / (Real.cosh x - 0)) 
+#448 RH.GoldenDigamma.imageSum_six [GoldenDigamma]
+D: Order 6: the harmonics are `1/2, -1/2, -1, -1/2, 1/2`, rational. -
+S: lemma imageSum_six (x : ℝ) : imageSum 6 x = (1/6) * (2 * (Real.cosh (x/2) / (Real.cosh x - 1/2)) + 2 * (Real.cosh (x/2) / (Real.cosh x - (-(1/2)))) + Real.cosh (x/2) / (Real.cosh x - (-1))) 
+#449 RH.GoldenDigamma.imageSum_five [GoldenDigamma]
+D: Order 5: the harmonics are `2cos(2π/5)/2 = φ⁻¹/2` (k = 1, 4) and `-φ/2` (k = 2, 3), the golden pair. -
+S: lemma imageSum_five (x : ℝ) : imageSum 5 x = (1/5) * (2 * (Real.cosh (x/2) / (Real.cosh x - φ⁻¹ / 2)) + 2 * (Real.cosh (x/2) / (Real.cosh x - (-(φ / 2))))) 
+#450 RH.GoldenDigamma.phi_inv_eq [GoldenDigamma]
+D: NONE
+S: lemma phi_inv_eq : φ⁻¹ = φ - 1 
+#451 RH.GoldenDigamma.phi_eq_sqrt [GoldenDigamma]
+D: NONE
+S: lemma phi_eq_sqrt : φ = (1 + √5) / 2 
+#452 RH.GoldenDigamma.harmonic_denominator [GoldenDigamma]
+D: The common denominator `D(c) = c² + c/2 - 1/4 = (c - φ⁻¹/2)(c + φ/2)`. -
+S: lemma harmonic_denominator (c : ℝ) : (c - φ⁻¹ / 2) * (c - (-(φ / 2))) = c ^ 2 + c / 2 - 1 / 4 
+#453 RH.GoldenDigamma.D_pos [GoldenDigamma]
+D: NONE
+S: lemma D_pos {c : ℝ} (hc : 1 ≤ c) : 0 < c ^ 2 + c / 2 - 1 / 4 
+#454 RH.GoldenDigamma.sub_alpha_ne [GoldenDigamma]
+D: NONE
+S: lemma sub_alpha_ne {c : ℝ} (hc : 1 ≤ c) : c - φ⁻¹ / 2 ≠ 0 
+#455 RH.GoldenDigamma.sub_beta_ne [GoldenDigamma]
+D: NONE
+S: lemma sub_beta_ne {c : ℝ} (hc : 1 ≤ c) : c - (-(φ / 2)) ≠ 0 
+#456 RH.GoldenDigamma.harmonic_golden_pair [GoldenDigamma]
+D: **The golden pair of harmonics.** For `c = cosh x ≥ 1`, the two order-5 harmonic orbits are `1/(c - φ⁻¹/2) = u + v√5` and `1/(c + φ/2) = u - v√5` with `u = (c + 1/4)/D`, `v = 1/(4D)`: swapped by `√5 ↦ -√5`. -
+S: theorem harmonic_golden_pair {c : ℝ} (hc : 1 ≤ c) : 1 / (c - φ⁻¹ / 2) = (c + 1/4) / (c ^ 2 + c / 2 - 1 / 4) + (1 / (4 * (c ^ 2 + c / 2 - 1 / 4))) * √5 ∧ 1 / (c - (-(φ / 2))) = (c + 1/4) / (c ^ 2 + c / 2 - 1 / 4) - (1 / (4 * (c ^ 2 + c / 2 - 1 / 4))) * √5 
+#457 RH.GoldenDigamma.imageSum_five_rational [GoldenDigamma]
+D: The order-5 image sum in closed form: no `√5` and no `φ`; the full Galois orbit is rational. -
+S: theorem imageSum_five_rational (x : ℝ) : imageSum 5 x = (4 / 5) * Real.cosh (x/2) * (Real.cosh x + 1/4) / (Real.cosh x ^ 2 + Real.cosh x / 2 - 1 / 4) 
+#458 RH.GoldenDigamma.imageSum_five_orbits [GoldenDigamma]
+D: The two harmonic orbits of the order-5 image sum, with their Galois-conjugate coefficients. -
+S: theorem imageSum_five_orbits (x : ℝ) : ∃ U V : ℝ, U = Real.cosh (x/2) * ((Real.cosh x + 1/4) / (Real.cosh x ^ 2 + Real.cosh x / 2 - 1 / 4)) ∧ V = Real.cosh (x/2) * (1 / (4 * (Real.cosh x ^ 2 + Real.cosh x / 2 - 1 / 4))) ∧ Real.cosh (x/2) / (Real.cosh x - φ⁻¹ / 2) = U + V * √5 ∧ Real.cosh (x/2) / (Real.cosh x - (-(φ / 2))) = U - V * √5 ∧ imageSum 5 x = (2 / 5) * ((U + V * √5) + (U - V * √5)) 
+#459 RH.GoldenDigamma.trace_square_eq_two_add_harmonic [GoldenDigamma]
+D: NONE
+S: theorem trace_square_eq_two_add_harmonic (n k : ℕ) : 4 * Real.cos (π * k / n) ^ 2 = 2 + 2 * Real.cos (2 * π * k / n) 
+#460 RH.GoldenDigamma.ladder_s_three [GoldenDigamma]
+D: NONE
+S: theorem ladder_s_three : 2 + 2 * Real.cos (2 * π * ((1:ℕ):ℝ) / ((3:ℕ):ℝ)) = 1 
+#461 RH.GoldenDigamma.ladder_s_four [GoldenDigamma]
+D: NONE
+S: theorem ladder_s_four : 2 + 2 * Real.cos (2 * π * ((1:ℕ):ℝ) / ((4:ℕ):ℝ)) = 2 
+#462 RH.GoldenDigamma.ladder_s_six [GoldenDigamma]
+D: NONE
+S: theorem ladder_s_six : 2 + 2 * Real.cos (2 * π * ((1:ℕ):ℝ) / ((6:ℕ):ℝ)) = 3 
+#463 RH.GoldenDigamma.ladder_s_five_one [GoldenDigamma]
+D: Order 5, `k = 1`: `s = φ²`. -
+S: theorem ladder_s_five_one : 2 + 2 * Real.cos (2 * π * ((1:ℕ):ℝ) / ((5:ℕ):ℝ)) = φ ^ 2 
+#464 RH.GoldenDigamma.ladder_s_five_two [GoldenDigamma]
+D: Order 5, `k = 2`: `s = φ⁻²`. -
+S: theorem ladder_s_five_two : 2 + 2 * Real.cos (2 * π * ((2:ℕ):ℝ) / ((5:ℕ):ℝ)) = (φ⁻¹) ^ 2 
+#465 RH.GoldenDigamma.s_five_roots [GoldenDigamma]
+D: The two order-5 values `φ^{±2}` are the roots of the `OrderLadder` quartic factor `s² - 3s + 1`. -
+S: theorem s_five_roots : (φ ^ 2) ^ 2 - 3 * φ ^ 2 + 1 = 0 ∧ ((φ⁻¹) ^ 2) ^ 2 - 3 * (φ⁻¹) ^ 2 + 1 = 0 
+#466 RH.GoldenDigamma.golden_iff_ladder_five [GoldenDigamma]
+D: On any ring, `G² + G - 1 = 0` is exactly `s² - 3s + 1 = 0` for `s = G + 2`. -
+S: theorem golden_iff_ladder_five {A : Type*} [CommRing A] (G : A) : G ^ 2 + G - 1 = (G + 2) ^ 2 - 3 * (G + 2) + 1 
+#467 RH.GoldenDigamma.goldE8_golden [GoldenDigamma]
+D: NONE
+S: theorem goldE8_golden : goldE8 * goldE8 + goldE8 - 1 = 0 
+#468 RH.GoldenDigamma.goldE8_trace [GoldenDigamma]
+D: NONE
+S: theorem goldE8_trace : goldE8.trace = -4 
+#469 RH.GoldenDigamma.gR_golden [GoldenDigamma]
+D: NONE
+S: theorem gR_golden : gR * gR + gR - 1 = 0 
+#470 RH.GoldenDigamma.gR_sq [GoldenDigamma]
+D: NONE
+S: theorem gR_sq : gR * gR = 1 - gR 
+#471 RH.GoldenDigamma.gR_trace [GoldenDigamma]
+D: NONE
+S: theorem gR_trace : gR.trace = -4 
+#472 RH.GoldenDigamma.resAB1 [GoldenDigamma]
+D: NONE
+S: lemma resAB1 {c : ℝ} (hD : c ^ 2 + c / 2 - 1 / 4 ≠ 0) : c * resA c - resB c / 2 = 1 
+#473 RH.GoldenDigamma.resAB2 [GoldenDigamma]
+D: NONE
+S: lemma resAB2 {c : ℝ} (hD : c ^ 2 + c / 2 - 1 / 4 ≠ 0) : c * resB c - resA c / 2 + resB c / 2 = 0 
+#474 RH.GoldenDigamma.resolvent_left [GoldenDigamma]
+D: NONE
+S: theorem resolvent_left {c : ℝ} (hD : c ^ 2 + c / 2 - 1 / 4 ≠ 0) : (c • (1 : Matrix (Fin 8) (Fin 8) ℝ) - (1 / 2 : ℝ) • gR) * resolvent c = 1 
+#475 RH.GoldenDigamma.resolvent_trace [GoldenDigamma]
+D: NONE
+S: theorem resolvent_trace (c : ℝ) : (resolvent c).trace = 8 * resA c - 4 * resB c 
+#476 RH.GoldenDigamma.resolvent_right [GoldenDigamma]
+D: NONE
+S: theorem resolvent_right {c : ℝ} (hD : c ^ 2 + c / 2 - 1 / 4 ≠ 0) : resolvent c * (c • (1 : Matrix (Fin 8) (Fin 8) ℝ) - (1 / 2 : ℝ) • gR) = 1 
+#477 RH.GoldenDigamma.imageSum_five_eq_resolvent_trace [GoldenDigamma]
+D: **The order-5 image sum is the trace of the resolvent of `G = C⁶ + C⁻⁶` on `E₈ ⊗ ℝ`.** Only `G² + G - 1 = 0` and `tr G = -4` (the two `decide +kernel` facts above) are used; the harmonics `2cos(2πk/5)` of the image sum are the eigenvalues `φ⁻¹, -φ` of `G`, each taken twice (`4 + 4 = 8`). -
+S: theorem imageSum_five_eq_resolvent_trace (x : ℝ) : imageSum 5 x = Real.cosh (x/2) / 10 * (resolvent (Real.cosh x)).trace 
+#478 RH.GoldenDigamma.gR_harmonic_factor [GoldenDigamma]
+D: `G` is a root of `(X - 2cos(2π/5))(X - 2cos(4π/5))`: the minimal polynomial of the `E₈` golden operator is the product over the two harmonic orbits of the image sum. -
+S: theorem gR_harmonic_factor : (gR - (2 * Real.cos (2 * π / 5)) • (1 : Matrix (Fin 8) (Fin 8) ℝ)) * (gR - (2 * Real.cos (4 * π / 5)) • (1 : Matrix (Fin 8) (Fin 8) ℝ)) = 0 
+#479 RH.GoldenDigamma.zeta5_primitive [GoldenDigamma]
+D: NONE
+S: theorem zeta5_primitive : IsPrimitiveRoot zeta5 5 
+#480 RH.GoldenDigamma.zeta5_pow_five [GoldenDigamma]
+D: NONE
+S: theorem zeta5_pow_five : zeta5 ^ 5 = 1 
+#481 RH.GoldenDigamma.zeta5_geom [GoldenDigamma]
+D: NONE
+S: theorem zeta5_geom : 1 + zeta5 + zeta5 ^ 2 + zeta5 ^ 3 + zeta5 ^ 4 = 0 
+#482 RH.GoldenDigamma.periods_sum [GoldenDigamma]
+D: NONE
+S: theorem periods_sum : period1 + period2 = -1 
+#483 RH.GoldenDigamma.periods_prod [GoldenDigamma]
+D: NONE
+S: theorem periods_prod : period1 * period2 = -1 
+#484 RH.GoldenDigamma.frobenius_two_swaps [GoldenDigamma]
+D: **Frobenius at 2** (`ζ ↦ ζ²`, which sends `√5 ↦ -√5`) swaps the two periods: `σ(ζ + ζ⁴) = ζ² + ζ⁸ = ζ² + ζ³` and `σ(ζ² + ζ³) = ζ⁴ + ζ⁶ = ζ⁴ + ζ`. -
+S: theorem frobenius_two_swaps : zeta5 ^ 2 + (zeta5 ^ 4) ^ 2 = period2 ∧ (zeta5 ^ 2) ^ 2 + (zeta5 ^ 3) ^ 2 = period1 
+#485 RH.GoldenDigamma.periods_eq_cos [GoldenDigamma]
+D: `ζ + ζ⁴ = 2 cos (2π/5)` and `ζ² + ζ³ = 2 cos (4π/5)`: the periods are the image-sum harmonics. -
+S: theorem periods_eq_cos : period1 = ((2 * Real.cos (2 * π / 5) : ℝ) : ℂ) ∧ period2 = ((2 * Real.cos (4 * π / 5) : ℝ) : ℂ) 
+#486 RH.GoldenDigamma.periods_golden [GoldenDigamma]
+D: The periods are `φ⁻¹` and `-φ`. -
+S: theorem periods_golden : period1 = ((φ⁻¹ : ℝ) : ℂ) ∧ period2 = ((-φ : ℝ) : ℂ) 
+#487 RH.GoldenDigamma.sin_two_pi_div_five [GoldenDigamma]
+D: NONE
+S: theorem sin_two_pi_div_five : Real.sin (2 * π / 5) = φ * Real.sin (π / 5) 
+#488 RH.GoldenDigamma.sin_sq_pi_div_five [GoldenDigamma]
+D: NONE
+S: theorem sin_sq_pi_div_five : Real.sin (π / 5) ^ 2 = (5 - √5) / 8 
+#489 RH.GoldenDigamma.sin_mul_sin_five [GoldenDigamma]
+D: NONE
+S: theorem sin_mul_sin_five : Real.sin (π / 5) * Real.sin (2 * π / 5) = √5 / 4 
+#490 RH.GoldenDigamma.sin_pi_div_five_pos [GoldenDigamma]
+D: NONE
+S: theorem sin_pi_div_five_pos : 0 < Real.sin (π / 5) 
+#491 RH.GoldenDigamma.ellipticKernel_five [GoldenDigamma]
+D: **Order 5 in `r`-space: `φ⁻¹` is the relative weight of the `π/5` frequency against the `3π/5` frequency.** -
+S: theorem ellipticKernel_five (r : ℝ) : ellipticKernel 5 r = (Real.cosh (3 * π * r / 5) + φ⁻¹ * Real.cosh (π * r / 5)) / (5 * Real.sin (π / 5) * Real.cosh (π * r)) 
+#492 RH.GoldenDigamma.ellipticKernel_three [GoldenDigamma]
+D: Order 3 in `r`-space (coefficients in `ℚ(√3)`). -
+S: theorem ellipticKernel_three (r : ℝ) : ellipticKernel 3 r = 2 * Real.cosh (π * r / 3) / (3 * √3 * Real.cosh (π * r)) 
+#493 RH.GoldenDigamma.ellipticKernel_four [GoldenDigamma]
+D: Order 4 in `r`-space (coefficients in `ℚ(√2)`). -
+S: theorem ellipticKernel_four (r : ℝ) : ellipticKernel 4 r = (Real.cosh (π * r / 2) / (2 * √2) + 1 / 8) / Real.cosh (π * r) 
+#494 RH.GoldenDigamma.ellipticKernel_six [GoldenDigamma]
+D: Order 6 in `r`-space (coefficients in `ℚ(√3)`). -
+S: theorem ellipticKernel_six (r : ℝ) : ellipticKernel 6 r = (Real.cosh (2 * π * r / 3) / 3 + Real.cosh (π * r / 3) / (3 * √3) + 1 / 12) / Real.cosh (π * r) 
+#495 RH.GoldenDigamma.gauss_five_logsum_one [GoldenDigamma]
+D: The `log sin` combination of Gauss's theorem at `q = 5`, `p = 1`, in closed form. -
+S: theorem gauss_five_logsum_one : gaussLogSum 5 1 = -Real.log (Real.sin (π / 5)) - φ * Real.log φ 
+#496 RH.GoldenDigamma.gauss_five_logsum_two [GoldenDigamma]
+D: The same at `p = 2`: `-log sin(π/5) + φ⁻¹ log φ`. -
+S: theorem gauss_five_logsum_two : gaussLogSum 5 2 = -Real.log (Real.sin (π / 5)) + φ⁻¹ * Real.log φ 
+#497 RH.GoldenDigamma.gauss_five_coefficients_conjugate [GoldenDigamma]
+D: The `log φ` coefficients are `-φ` (p = 1) and `φ⁻¹` (p = 2); Galois conjugation `φ ↦ ψ = -φ⁻¹` carries the first to the second: `σ(-φ) = -ψ = φ⁻¹`. -
+S: theorem gauss_five_coefficients_conjugate : -Real.goldenConj = φ⁻¹ 
+#498 RH.GoldenDigamma.digamma_one_fifth_of_gauss [GoldenDigamma]
+D: **Gauss at q = 5 through `log φ`** (conditional on the named `GaussDigamma`): `ψ(1/5)`. -
+S: theorem digamma_one_fifth_of_gauss (h : GaussDigamma 5 1) : Complex.digamma ((1:ℕ) / (5:ℕ) : ℂ) = ((gaussMain 5 1 + (-Real.log (Real.sin (π / 5)) - φ * Real.log φ) : ℝ) : ℂ) 
+#499 RH.GoldenDigamma.digamma_two_fifths_of_gauss [GoldenDigamma]
+D: **Gauss at q = 5 through `log φ`**: `ψ(2/5)`. -
+S: theorem digamma_two_fifths_of_gauss (h : GaussDigamma 5 2) : Complex.digamma ((2:ℕ) / (5:ℕ) : ℂ) = ((gaussMain 5 2 + (-Real.log (Real.sin (π / 5)) + φ⁻¹ * Real.log φ) : ℝ) : ℂ) 
+#500 RH.GoldenDigamma.harmonics_rational_three_four_six [GoldenDigamma]
+D: NONE
+S: theorem harmonics_rational_three_four_six : (∃ q : ℚ, Real.cos (2 * π / 3) = q) ∧ (∃ q : ℚ, Real.cos (2 * π / 4) = q) ∧ (∃ q : ℚ, Real.cos (2 * π / 6) = q) 
+#501 RH.GoldenDigamma.harmonic_irrational_five [GoldenDigamma]
+D: NONE
+S: theorem harmonic_irrational_five : Irrational (Real.cos (2 * π / 5)) ∧ Irrational (Real.cos (4 * π / 5)) 
+#502 RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far [WeilCohnElkies]
+D: NONE
+S: lemma autocorr_eq_zero_of_far {x t : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ht : Real.log x < t) : autocorr g t = 0 
+#503 RH.Hammer.WeilCohnElkies.spectral_cos_far [WeilCohnElkies]
+D: NONE
+S: lemma spectral_cos_far {x t : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (ht : Real.log x < t) : ∫ τ in Set.Ioi (0:ℝ), cosTransform h τ ^ 2 * Real.cos (τ * t) = 0 
+#504 RH.Hammer.WeilCohnElkies.integrableOn_sq_cos [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_sq_cos {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (s : ℝ) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Real.cos (τ * s)) (Set.Ioi 0) 
+#505 RH.Hammer.WeilCohnElkies.weilForm_eq_Kx [WeilCohnElkies]
+D: **Weil's form on a photon-free level-`x` window is `(1/π) ∫ ĝ² K_x`.** -
+S: theorem weilForm_eq_Kx {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) : weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * Kx x τ 
+#506 RH.Hammer.WeilCohnElkies.pfLevel_of_magic [WeilCohnElkies]
+D: **The Weil–Cohn–Elkies theorem: a magic function at level `x` gives photon-free positivity at level `x`.** -
+S: theorem pfLevel_of_magic {x : ℝ} (hx : 1 < x) (M : WeilMagic x) : RH.Thesis.Transfer.PFLevel x 
+#507 RH.Hammer.WeilCohnElkies.spectral_density_far [WeilCohnElkies]
+D: **Windows cannot see frequencies beyond their reach (Fubini form).** -
+S: lemma spectral_density_far {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) {ρ : ℝ → ℝ} (hρ : IntegrableOn ρ (Set.Ioi (Real.log x))) : ∫ τ in Set.Ioi (0:ℝ), cosTransform h τ ^ 2 * ∫ t in Set.Ioi (Real.log x), ρ t * Real.cos (τ * t) = 0 
+#508 RH.Hammer.WeilCohnElkies.pfLevel_of_magicD [WeilCohnElkies]
+D: **Weil–Cohn–Elkies, density form: a magic density at level `x` gives photon-free positivity at level `x`.** -
+S: theorem pfLevel_of_magicD {x : ℝ} (hx : 1 < x) (M : WeilMagicD x) : RH.Thesis.Transfer.PFLevel x 
+#509 RH.Hammer.WeilCohnElkies.integrableOn_sq_cossum [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_sq_cossum {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {N : ℕ} (c t : Fin N → ℝ) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * ∑ i, c i * Real.cos (τ * t i)) (Set.Ioi 0) 
+#510 RH.Hammer.WeilCohnElkies.spectral_cossum_far [WeilCohnElkies]
+D: NONE
+S: lemma spectral_cossum_far {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {N : ℕ} (c t : Fin N → ℝ) (ht : ∀ i, Real.log x < t i) : ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * ∑ i, c i * Real.cos (τ * t i) = 0 
+#511 RH.Hammer.WeilCohnElkies.integrableOn_sq_Kx [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_sq_Kx {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Kx x τ) (Set.Ioi 0) 
+#512 RH.Hammer.WeilCohnElkies.pfLevel_of_magic2 [WeilCohnElkies]
+D: **The two-sided Weil–Cohn–Elkies theorem.** -
+S: theorem pfLevel_of_magic2 {x : ℝ} (hx : 1 < x) (C : WeilMagic2 x) : RH.Thesis.Transfer.PFLevel x 
+#513 RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2 [WeilCohnElkies]
+D: **RH in the sphere-packing form**: a two-sided magic certificate at every level beyond the sealed base `x ≤ 2` proves Mathlib's `RiemannHypothesis`. -
+S: theorem riemannHypothesis_of_magic2 (H : ∀ x : ℝ, 2 < x → Nonempty (WeilMagic2 x)) : _root_.RiemannHypothesis 
+#514 RH.Hammer.WeilCohnElkies.poisson_denom_pos [WeilCohnElkies]
+D: NONE
+S: lemma poisson_denom_pos {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) : 0 < 1 - 2 * r * Real.cos θ + r ^ 2 
+#515 RH.Hammer.WeilCohnElkies.poissonK_pos [WeilCohnElkies]
+D: **The local factor is positive** (`0 ≤ r < 1`), and squeezed between `(1−r)/(1+r)` and `(1+r)/(1−r)`. -
+S: theorem poissonK_pos {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) : 0 < poissonK r θ 
+#516 RH.Hammer.WeilCohnElkies.poissonK_le [WeilCohnElkies]
+D: NONE
+S: theorem poissonK_le {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) : poissonK r θ ≤ (1 + r) / (1 - r) 
+#517 RH.Hammer.WeilCohnElkies.le_poissonK [WeilCohnElkies]
+D: NONE
+S: theorem le_poissonK {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) : (1 - r) / (1 + r) ≤ poissonK r θ 
+#518 RH.Hammer.WeilCohnElkies.hasSum_tower [WeilCohnElkies]
+D: **The tower identity**: `1 + 2 Σ_{k≥1} r^k cos(kθ) = P_r(θ)` for `0 ≤ r < 1`. -
+S: theorem hasSum_tower {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) : HasSum (fun k : ℕ => r ^ (k + 1) * Real.cos ((k + 1 : ℕ) * θ)) ((poissonK r θ - 1) / 2) 
+#519 RH.Hammer.WeilCohnElkies.vonMangoldt_eq_double_sum [WeilCohnElkies]
+D: NONE
+S: lemma vonMangoldt_eq_double_sum {M n : ℕ} (hn1 : 1 ≤ n) (hnM : n ≤ M) : Λ n = ∑ p ∈ (Icc 1 M).filter Nat.Prime, ∑ k ∈ Icc 1 M, if p ^ k = n then Real.log p else 0 
+#520 RH.Hammer.WeilCohnElkies.vonMangoldt_regroup [WeilCohnElkies]
+D: **The von Mangoldt sum regrouped by primes**: `Σ_{n ≤ M} Λ(n) F(n) = Σ_{p ≤ M} Σ_{k} [p^k ≤ M] log p · F(p^k)`. -
+S: lemma vonMangoldt_regroup (M : ℕ) (F : ℕ → ℝ) : ∑ n ∈ Icc 1 M, Λ n * F n = ∑ p ∈ (Icc 1 M).filter Nat.Prime, ∑ k ∈ Icc 1 M, if p ^ k ≤ M then Real.log p * F (p ^ k) else 0 
+#521 RH.Hammer.WeilCohnElkies.sqrt_pow_eq' [WeilCohnElkies]
+D: NONE
+S: lemma sqrt_pow_eq' (x : ℝ) (hx : 0 ≤ x) (k : ℕ) : Real.sqrt (x ^ k) = Real.sqrt x ^ k 
+#522 RH.Hammer.WeilCohnElkies.combRead_far [WeilCohnElkies]
+D: NONE
+S: lemma combRead_far {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {n : ℕ} (hn : ⌊x⌋₊ < n) : combRead g n = 0 
+#523 RH.Hammer.WeilCohnElkies.tower_integral [WeilCohnElkies]
+D: **One prime's whole tower, integrated**: only the visible powers `p^k ≤ x` survive. -
+S: lemma tower_integral {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {p : ℕ} (hp : p.Prime) : ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * (Real.log p * (1 - poissonK (1 / Real.sqrt p) (τ * Real.log p))) = -2 * ∑ k ∈ Icc 1 ⌊x⌋₊, if p ^ k ≤ ⌊x⌋₊ then Real.log p * combRead g (p ^ k) else 0 
+#524 RH.Hammer.WeilCohnElkies.integrableOn_sq_tower [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_sq_tower {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {p : ℕ} (hp : p.Prime) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (Real.log p * (1 - poissonK (1 / Real.sqrt p) (τ * Real.log p)))) (Set.Ioi 0) 
+#525 RH.Hammer.WeilCohnElkies.integral_sq_Ex [WeilCohnElkies]
+D: **On every level-`x` window the Euler-completed kernel reads the same form as `K_x`.** -
+S: theorem integral_sq_Ex {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * Ex x τ = ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * Kx x τ 
+#526 RH.Hammer.WeilCohnElkies.integrableOn_sq_Ex [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_sq_Ex {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Ex x τ) (Set.Ioi 0) 
+#527 RH.Hammer.WeilCohnElkies.pfLevel_of_magicE [WeilCohnElkies]
+D: NONE
+S: theorem pfLevel_of_magicE {x : ℝ} (hx : 1 < x) (C : WeilMagicE x) : RH.Thesis.Transfer.PFLevel x 
+#528 RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE [WeilCohnElkies]
+D: **RH from the Euler-completed certificates.** -
+S: theorem riemannHypothesis_of_magicE (H : ∀ x : ℝ, 2 < x → Nonempty (WeilMagicE x)) : _root_.RiemannHypothesis 
+#529 RH.Hammer.WeilCohnElkies.Ex_zero [WeilCohnElkies]
+D: **The coherent mode at `τ = 0`**: every phase `τ log p` vanishes at once, every local factor sits at its maximum `P_r(0) = (1 + r)/(1 − r)`, and the completed kernel is `k(0) − Σ_{p ≤ x} 2 log p/(√p − 1)`. -
+S: theorem Ex_zero (x : ℝ) : Ex x 0 = archKernel 0 - ∑ p ∈ (Icc 1 ⌊x⌋₊).filter Nat.Prime, 2 * Real.log p / (Real.sqrt p - 1) 
+#530 RH.Hammer.WeilCohnElkies.Ex_zero_tendsto_atBot [WeilCohnElkies]
+D: **The Euler explosion at `τ = 0`**: the coherent mode of the completed kernel diverges to `−∞` with the level, because `Σ 1/p` diverges. Every certificate's glue must pay `(1/16)|E_x(0) + D(0)|` there. -
+S: theorem Ex_zero_tendsto_atBot : Filter.Tendsto (fun N : ℕ => Ex N 0) Filter.atTop Filter.atBot 
+#531 RH.Hammer.WeilCohnElkies.spectral_density_set [WeilCohnElkies]
+D: **Fubini, any set of lags**: `∫ ĝ² · ∫_S ρ cos = π ∫_S ρ A_g`, with the product integrable. -
+S: lemma spectral_density_set {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {ρ : ℝ → ℝ} {S : Set ℝ} (hρ : IntegrableOn ρ S) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * ∫ t in S, ρ t * Real.cos (τ * t)) (Set.Ioi 0) ∧ ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * ∫ t in S, ρ t * Real.cos (τ * t) = Real.pi * ∫ t in S, ρ t * autocorr g t 
+#532 RH.Hammer.WeilCohnElkies.photon_reads_pole [WeilCohnElkies]
+D: **The photon kernel reads the pole**: on a level-`x` window, `∫ ĝ² Π_L = π · poleMoment²` for every `L ≥ log x`. -
+S: theorem photon_reads_pole {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {L : ℝ} (hL : Real.log x ≤ L) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * photonK L τ) (Set.Ioi 0) ∧ ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * photonK L τ = Real.pi * poleMoment g ^ 2 
+#533 RH.Hammer.WeilCohnElkies.pfLevel_of_magicP [WeilCohnElkies]
+D: NONE
+S: theorem pfLevel_of_magicP {x : ℝ} (hx : 1 < x) (C : WeilMagicP x) : RH.Thesis.Transfer.PFLevel x 
+#534 RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP [WeilCohnElkies]
+D: NONE
+S: theorem riemannHypothesis_of_magicP (H : ∀ x : ℝ, 2 < x → Nonempty (WeilMagicP x)) : _root_.RiemannHypothesis 
+#535 RH.Hammer.WeilCohnElkies.photonK_zero [WeilCohnElkies]
+D: NONE
+S: lemma photonK_zero {L : ℝ} (hL : 0 ≤ L) : photonK L 0 = 4 * Real.sinh (L / 2) 
+#536 RH.Hammer.WeilCohnElkies.chebyshev_slice [WeilCohnElkies]
+D: **The `τ = 0` slice of a photon certificate is Chebyshev's error.** With the photon at weight 2, the primes' coherent mode `−2 Σ_{n ≤ x} Λ(n)/√n ≈ −4√x` is cancelled by the pole's `+4(√x − 1/√x)`, and what is left is `k(0) − 2 (Σ_{n ≤ x} Λ(n)/√n − 2(√x − 1/√x))`: the prime number theorem's error at `x`, on the `n^{−1/2}` scale. -
+S: theorem chebyshev_slice {x : ℝ} (hx : 1 < x) : Kx x 0 + 2 * photonK (Real.log x) 0 = archKernel 0 - 2 * (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt n - 2 * (Real.sqrt x - 1 / Real.sqrt x)) 
+#537 RH.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon [WeilCohnElkies]
+D: **The whole Weil form, pole included, is one kernel**: for every level-`x` window (photon-free or not), `weilForm x g = (1/π) ∫ ĝ² (K_x + 2 Π_{log x})`. The photon is no longer a constraint on windows; it is a term. -
+S: theorem weilForm_eq_kernel_photon {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * (Kx x τ + 2 * photonK (Real.log x) τ) 
+#538 RH.Hammer.WeilCohnElkies.fullLevel_of_domination [WeilCohnElkies]
+D: **The recursive step, kernel form.** If at level `x` the full kernel `K_x + 2Π_{log x}` dominates `(1 − ε)` times a kernel `M` whose form is already known nonnegative on level-`x` windows, up to frequencies invisible to level-`x` windows (`D`), then the full form is nonnegative at level `x`. -
+S: theorem fullLevel_of_domination {x ε : ℝ} (hε : ε ≤ 1) {M : ℝ → ℝ} (hM : ∀ g, IsWindow x g → IntegrableOn (fun τ => cosTransform g τ ^ 2 * M τ) (Set.Ioi 0) ∧ 0 ≤ ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * M τ) {J : ℕ} (d s : Fin J → ℝ) (hs : ∀ j, Real.log x < s j) (hdom : ∀ τ, 0 < τ → (1 - ε) * M τ ≤ Kx x τ + 2 * photonK (Real.log x) τ + ∑ j, d j * Real.cos (τ * s j)) : FullLevel x 
+#539 RH.Hammer.WeilCohnElkies.isWindow_comp_mul [WeilCohnElkies]
+D: NONE
+S: lemma isWindow_comp_mul {x y lam : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (hl : 0 < lam) (hxy : Real.log y ≤ lam * Real.log x) : IsWindow x (fun w => g (lam * w)) where smooth 
+#540 RH.Hammer.WeilCohnElkies.integrableOn_sq_full [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_sq_full {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (Kx x τ + 2 * photonK (Real.log x) τ)) (Set.Ioi 0) 
+#541 RH.Hammer.WeilCohnElkies.fullLevel_succ_of_domination [WeilCohnElkies]
+D: **The recursive step, with the induction hypothesis used.** Full positivity at level `n` and one pointwise domination of the stretched level-`n` kernel (`λ = log(n+1)/log n`) by the level-`(n+1)` kernel, up to frequencies beyond `log(n+1)`, give full positivity at level `n + 1`. -
+S: theorem fullLevel_succ_of_domination {n : ℕ} (hn : 2 ≤ n) (hH : FullLevel (n : ℝ)) {ε : ℝ} (hε : ε ≤ 1) {J : ℕ} (d s : Fin J → ℝ) (hs : ∀ j, Real.log ((n : ℝ) + 1) < s j) (hdom : ∀ τ, 0 < τ → (1 - ε) * (Kx n (Real.log ((n : ℝ) + 1) / Real.log n * τ) + 2 * photonK (Real.log n) (Real.log ((n : ℝ) + 1) / Real.log n * τ)) ≤ Kx ((n : ℝ) + 1) τ + 2 * photonK (Real.log ((n : ℝ) + 1)) τ + ∑ j, d j * Real.cos (τ * s j)) : FullLevel ((n : ℝ) + 1) 
+#542 RH.Hammer.WeilCohnElkies.abs_photonK_le [WeilCohnElkies]
+D: NONE
+S: lemma abs_photonK_le {L : ℝ} (hL : 0 ≤ L) (τ : ℝ) : |photonK L τ| ≤ 4 * Real.sinh (L / 2) 
+#543 RH.Hammer.WeilCohnElkies.abs_primeSumK_le [WeilCohnElkies]
+D: NONE
+S: lemma abs_primeSumK_le (x τ : ℝ) : |∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt n * Real.cos (τ * Real.log n)| ≤ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt n 
+#544 RH.Hammer.WeilCohnElkies.step_domination_eventually [WeilCohnElkies]
+D: **The recursive inequality holds at high frequency, for every `n`, with `D = 0`.** -
+S: theorem step_domination_eventually {n : ℕ} (hn : 2 ≤ n) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (1 - ε) * (Kx n (Real.log ((n : ℝ) + 1) / Real.log n * τ) + 2 * photonK (Real.log n) (Real.log ((n : ℝ) + 1) / Real.log n * τ)) ≤ Kx ((n : ℝ) + 1) τ + 2 * photonK (Real.log ((n : ℝ) + 1)) τ 
+#545 RH.Hammer.WeilCohnElkies.integrable_window_cos [WeilCohnElkies]
+D: NONE
+S: lemma integrable_window_cos {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (τ : ℝ) : Integrable (fun w => g w * Real.cos (τ * w)) 
+#546 RH.Hammer.WeilCohnElkies.cosTransform_add_win [WeilCohnElkies]
+D: NONE
+S: lemma cosTransform_add_win {x : ℝ} {f g : ℝ → ℝ} (hf : IsWindow x f) (hg : IsWindow x g) (τ : ℝ) : cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ 
+#547 RH.Hammer.WeilCohnElkies.cosTransform_smul [WeilCohnElkies]
+D: NONE
+S: lemma cosTransform_smul (c : ℝ) (f : ℝ → ℝ) (τ : ℝ) : cosTransform (c • f) τ = c * cosTransform f τ 
+#548 RH.Hammer.WeilCohnElkies.integrableOn_pair [WeilCohnElkies]
+D: NONE
+S: lemma integrableOn_pair {x : ℝ} (hx : 1 < x) {f h : ℝ → ℝ} (hf : IsWindow x f) (hh : IsWindow x h) : IntegrableOn (fun τ => cosTransform f τ * cosTransform h τ * ρ x τ) (Set.Ioi 0) 
+#549 RH.Hammer.WeilCohnElkies.hodgeRealisation_of_density [WeilCohnElkies]
+D: **The compact square from a positive density.** -
+S: theorem hodgeRealisation_of_density (ρ : ℝ → ℝ → ℝ) (hpos : ∀ x, 1 < x → ∀ τ, 0 < τ → 0 ≤ ρ x τ) (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → IntegrableOn (fun τ => cosTransform g τ ^ 2 * ρ x τ) (Set.Ioi 0)) (hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * ρ x τ) : Nonempty HodgeRealisation 
+#550 RH.Hammer.WeilCohnElkies.weilForm_eq_liftP [WeilCohnElkies]
+D: On a photon-free window a `WeilMagicP` certificate's lift reads the Weil form exactly. -
+S: lemma weilForm_eq_liftP {x : ℝ} (hx : 1 < x) (C : WeilMagicP x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) : weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * (Ex x τ + ∑ j, C.d j * Real.cos (τ * C.s j) + C.c * photonK (Real.log x) τ) 
+#551 RH.Hammer.WeilCohnElkies.hodgeRealisation_of_magicP [WeilCohnElkies]
+D: **Certificates at every level build the compact square.** -
+S: theorem hodgeRealisation_of_magicP (H : ∀ x : ℝ, 1 < x → Nonempty (WeilMagicP x)) : Nonempty RH.HodgeRealisation.HodgeRealisation 
+#552 RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge [WeilCohnElkies]
+D: NONE
+S: theorem riemannHypothesis_of_magicP_hodge (H : ∀ x : ℝ, 1 < x → Nonempty (WeilMagicP x)) : _root_.RiemannHypothesis 
+#553 RH.GoldenFold.golden_fold_hyps_of_nonneg [GoldenFoldVacuous]
+D: NONE
+S: theorem golden_fold_hyps_of_nonneg (hW : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → 0 ≤ weilForm x g) : ∃ (A : ℝ → (ℝ → ℝ) → ℝ) (K : ℝ → ℝ → ℝ), (∀ x : ℝ, 1 < x → ∀ v : ℝ, ‖K x v‖ ≤ Real.goldenRatio⁻¹ * ‖v‖) ∧ (∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → weilForm x g = ‖A x g‖ ^ 2 - ‖K x (A x g)‖ ^ 2) 
+#554 RH.GoldenFold.zeta_ne_zero_of_linearGoldenFold [GoldenFoldVacuous]
+D: **A linear golden fold gives `ζ(s) ≠ 0` for `Re s > 1/2`** (the root's leaf), through the sealed golden fold. -
+S: theorem zeta_ne_zero_of_linearGoldenFold {Hp Hm : Type*} [NormedAddCommGroup Hp] [InnerProductSpace ℝ Hp] [NormedAddCommGroup Hm] [InnerProductSpace ℝ Hm] (F : LinearGoldenFold Hp Hm) : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 

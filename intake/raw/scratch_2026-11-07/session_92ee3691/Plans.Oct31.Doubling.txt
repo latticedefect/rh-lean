@@ -1,0 +1,143 @@
+=== RH.Doubling.finrank_weight_sixteen (src Doubling.finrank_weight_sixteen, line 35)
+DOC: /-- Item 1b. -/
+STMT: theorem finrank_weight_sixteen : Module.finrank ℂ (ModularForm 𝒮ℒ 16) = 2 := by
+
+=== RH.Doubling.coe_F16 (src Doubling.coe_F16, line 70)
+DOC: <none>
+STMT: lemma coe_F16 : (F16 : ℍ → ℂ) = (E₄ : ℍ → ℂ) ^ 4 := by
+
+=== RH.Doubling.qExpansion_F16 (src Doubling.qExpansion_F16, line 73)
+DOC: <none>
+STMT: lemma qExpansion_F16 : qExpansion 1 F16 = (qExpansion 1 E₄) ^ 4 := by
+
+=== RH.Doubling.bp5 (src Doubling.bp5, line 78)
+DOC: /-- Bernoulli numbers up to 16 from the recursion `sum_bernoulli'` (the kernel `decide` on
+`bernoulli 16` is exponential). -/
+STMT: lemma bp5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd ⟨2, rfl⟩ (by norm_num)
+
+=== RH.Doubling.bp6 (src Doubling.bp6, line 80)
+DOC: <none>
+STMT: lemma bp6 : bernoulli' 6 = 1/42 := by
+
+=== RH.Doubling.bp7 (src Doubling.bp7, line 85)
+DOC: <none>
+STMT: lemma bp7 : bernoulli' 7 = 0 := bernoulli'_eq_zero_of_odd ⟨3, rfl⟩ (by norm_num)
+
+=== RH.Doubling.bp8 (src Doubling.bp8, line 87)
+DOC: <none>
+STMT: lemma bp8 : bernoulli' 8 = -1/30 := by
+
+=== RH.Doubling.bp9 (src Doubling.bp9, line 92)
+DOC: <none>
+STMT: lemma bp9 : bernoulli' 9 = 0 := bernoulli'_eq_zero_of_odd ⟨4, rfl⟩ (by norm_num)
+
+=== RH.Doubling.bp10 (src Doubling.bp10, line 94)
+DOC: <none>
+STMT: lemma bp10 : bernoulli' 10 = 5/66 := by
+
+=== RH.Doubling.bp11 (src Doubling.bp11, line 99)
+DOC: <none>
+STMT: lemma bp11 : bernoulli' 11 = 0 := bernoulli'_eq_zero_of_odd ⟨5, rfl⟩ (by norm_num)
+
+=== RH.Doubling.bp12 (src Doubling.bp12, line 101)
+DOC: <none>
+STMT: lemma bp12 : bernoulli' 12 = -691/2730 := by
+
+=== RH.Doubling.bp13 (src Doubling.bp13, line 106)
+DOC: <none>
+STMT: lemma bp13 : bernoulli' 13 = 0 := bernoulli'_eq_zero_of_odd ⟨6, rfl⟩ (by norm_num)
+
+=== RH.Doubling.bp14 (src Doubling.bp14, line 108)
+DOC: <none>
+STMT: lemma bp14 : bernoulli' 14 = 7/6 := by
+
+=== RH.Doubling.bp15 (src Doubling.bp15, line 113)
+DOC: <none>
+STMT: lemma bp15 : bernoulli' 15 = 0 := bernoulli'_eq_zero_of_odd ⟨7, rfl⟩ (by norm_num)
+
+=== RH.Doubling.bp16 (src Doubling.bp16, line 115)
+DOC: <none>
+STMT: lemma bp16 : bernoulli' 16 = -3617/510 := by
+
+=== RH.Doubling.bernoulli_16 (src Doubling.bernoulli_16, line 120)
+DOC: <none>
+STMT: lemma bernoulli_16 : bernoulli 16 = -3617 / 510 := by
+
+=== RH.Doubling.E16_coeff_zero (src Doubling.E16_coeff_zero, line 126)
+DOC: <none>
+STMT: lemma E16_coeff_zero : (qExpansion 1 E16).coeff 0 = 1 :=
+
+=== RH.Doubling.E16_coeff_one (src Doubling.E16_coeff_one, line 129)
+DOC: <none>
+STMT: lemma E16_coeff_one : (qExpansion 1 E16).coeff 1 = 16320 / 3617 := by
+
+=== RH.Doubling.E4_cc (src Doubling.E4_cc, line 133)
+DOC: <none>
+STMT: lemma E4_cc : PowerSeries.constantCoeff (qExpansion 1 E₄) = 1 := by
+
+=== RH.Doubling.F16_coeff_zero (src Doubling.F16_coeff_zero, line 137)
+DOC: <none>
+STMT: lemma F16_coeff_zero : (qExpansion 1 F16).coeff 0 = 1 := by
+
+=== RH.Doubling.F16_coeff_one (src Doubling.F16_coeff_one, line 141)
+DOC: <none>
+STMT: lemma F16_coeff_one : (qExpansion 1 F16).coeff 1 = 960 := by
+
+=== RH.Doubling.Delta_coeff_zero (src Doubling.Delta_coeff_zero, line 146)
+DOC: <none>
+STMT: lemma Delta_coeff_zero : (qExpansion 1 ModularForm.discriminant).coeff 0 = 0 := by
+
+=== RH.Doubling.E4_pow_four_decomp (src Doubling.E4_pow_four_decomp, line 153)
+DOC: /-- Item 3 (pointwise form). With `c = 3456000 / 3617 ≠ 0`:
+`E₄⁴ = E₁₆ + c · Δ · E₄`. Here `E₄⁴ − E₁₆` has zero constant term (a cusp form), and the cusp
+component is `c · Δ E₄`. -/
+STMT: theorem E4_pow_four_decomp (z : ℍ) :
+    E₄ z ^ 4 = E16 z + (3456000 / 3617 : ℂ) * (ModularForm.discriminant z * E₄ z) := by
+
+=== RH.Doubling.bernoulli_4 (src Doubling.bernoulli_4, line 201)
+DOC: <none>
+STMT: lemma bernoulli_4 : bernoulli 4 = -1 / 30 := by
+
+=== RH.Doubling.bernoulli_8 (src Doubling.bernoulli_8, line 204)
+DOC: <none>
+STMT: lemma bernoulli_8 : bernoulli 8 = -1 / 30 := by
+
+=== RH.Doubling.coeff_B3 (src Doubling.coeff_B3, line 212)
+DOC: <none>
+STMT: lemma coeff_B3 (n : ℕ) : PowerSeries.coeff n B3 = (ArithmeticFunction.sigma 3 n : ℂ) := by
+
+=== RH.Doubling.coeff_B7 (src Doubling.coeff_B7, line 215)
+DOC: <none>
+STMT: lemma coeff_B7 (n : ℕ) : PowerSeries.coeff n B7 = (ArithmeticFunction.sigma 7 n : ℂ) := by
+
+=== RH.Doubling.qExpansion_E4_eq (src Doubling.qExpansion_E4_eq, line 218)
+DOC: <none>
+STMT: lemma qExpansion_E4_eq : qExpansion 1 E₄ = 1 + PowerSeries.C 240 * B3 := by
+
+=== RH.Doubling.qExpansion_E8_eq (src Doubling.qExpansion_E8_eq, line 226)
+DOC: <none>
+STMT: lemma qExpansion_E8_eq : qExpansion 1 E8 = 1 + PowerSeries.C 480 * B7 := by
+
+=== RH.Doubling.coeff_B3_mul (src Doubling.coeff_B3_mul, line 234)
+DOC: <none>
+STMT: lemma coeff_B3_mul (n : ℕ) (hn : 1 ≤ n) :
+    PowerSeries.coeff n (B3 * B3) =
+      ∑ m ∈ Finset.Ioo 0 n, (ArithmeticFunction.sigma 3 m : ℂ) * ArithmeticFunction.sigma 3 (n - m) := by
+
+=== RH.Doubling.sigma7_convolution (src Doubling.sigma7_convolution, line 248)
+DOC: /-- Item 4. For `n ≥ 1`: `σ₇(n) = σ₃(n) + 120 ∑_{m=1}^{n-1} σ₃(m) σ₃(n-m)`. -/
+STMT: theorem sigma7_convolution (n : ℕ) (hn : 1 ≤ n) :
+    ArithmeticFunction.sigma 7 n = ArithmeticFunction.sigma 3 n +
+      120 * ∑ m ∈ Finset.Ioo 0 n, ArithmeticFunction.sigma 3 m * ArithmeticFunction.sigma 3 (n - m) := by
+
+=== RH.Doubling.E4_sq_eq_E8 (src Doubling.E4_sq_eq_E8, line 280)
+DOC: /-- Item 2, pointwise: `E₄² = E₈` (pure Eisenstein, no cusp component). -/
+STMT: theorem E4_sq_eq_E8 (z : ℍ) : E₄ z ^ 2 = E8 z := by
+
+=== RH.Doubling.E4_pow_four_cusp_component (src Doubling.E4_pow_four_cusp_component, line 287)
+DOC: /-- Item 3, existential form: `E₄⁴ = E₁₆ + c·Δ·E₄` with `c ≠ 0`; in particular `E₄⁴ ≠ E₁₆`
+and the cusp component is nonzero. The value is `c = 3456000/3617 = 960 - 16320/3617`. -/
+STMT: theorem E4_pow_four_cusp_component :
+    ∃ c : ℂ, c ≠ 0 ∧ ∀ z : ℍ,
+      E₄ z ^ 4 = E16 z + c * (ModularForm.discriminant z * E₄ z) :=
+

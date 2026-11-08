@@ -1,0 +1,19 @@
+node: unit 42 — Connes-van Suijlekom, Bet, Counting, Flips, Riemann-Roch, Doubling, bridge ports, 425 nodes, docstrings reviewed (Tom: "Yes, unit 42", "fix and change it please clean this up")
+
+Files: connes_vansuijlekom/Full, doubling, bet, collab/OriginalMellinRH, counting, flips, paths (Casimir, FirstFailure,
+Shedding, WeightDynamic), riemannroch, span, specz_examples, and the bridge ports VisibleZeros, Connect, GramPhotonSplit,
+HalfChain (53 nodes the earlier stage had dropped silently). KappaRH is split off into its own task (dag/triage/TASKS.md).
+All 425 nodes: [propext, Classical.choice, Quot.sound]. FinalCheck unchanged: sorryAx from widen_core only.
+
+Pipeline fixes found by this unit (each commented "unit 42"):
+- staging stops when a module gives Lean's declaration graph no rows (the bridge_port.* modules are laid out as
+  Plans.Nov01.Bridge*), and lists theorem lines Lean does not declare
+- the driver passes per-file source_patches (Connect's import renamed with its module)
+- a node is renamed `_vendored` exactly at Lean's resolved references and its own declaration, not by word match
+  (SpecialQ.symm had turned h.symm, Ne.symm and the symm tactic into symm_vendored)
+- the namespaces of imported vendored modules count for `open X in` (psi from Vendor.Nov01.Polya)
+- a theorem whose statement uses a definition frozen nowhere (only in a vendored module) stays a helper, listed
+- docstrings: the proof-path sentence comes only from a reviewed table (spec `proofpath`), never the raw triage
+  route/role columns; freeze lints every generated docstring for status and triage jargon and stops on a hit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

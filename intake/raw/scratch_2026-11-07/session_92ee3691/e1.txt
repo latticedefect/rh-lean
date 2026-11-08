@@ -1,0 +1,28 @@
+GaussBoundary.bG_eq@@M@@no docstring@@`bG m`, the integral over `u > 0` of `u^(2m) exp(-u^2)`, equals `Gamma(m + 1/2) / 2`.@@The m-th Gaussian half-line moment is $\Gamma(m+\tfrac12)/2$.
+GaussBoundary.bG_succ@@M@@no docstring@@`bG (m + 1) = (m + 1/2) * bG m` for the Gaussian moments `bG`.@@The Gaussian moments satisfy the recursion $b_{m+1}=(m+\tfrac12)b_m$.
+GaussBoundary.gauss_rung_three_exact@@A@@@@@@For the Gaussian moments, both degree-3 (shift 0) Jensen-type expressions vanish exactly.
+GaussBoundary.gauss_turan_exact@@A@@@@@@The Gaussian moments satisfy the Turan inequality $(2n+1)b_nb_{n+2}\le(2n+3)b_{n+1}^2$ with equality.
+PacketFlip.theta_flip@@A@@@@@@The theta function satisfies $\theta(x)=x^{-1/2}\theta(1/x)$.
+PacketFlip.packet_flip@@A@@@@@@Under $u\mapsto 1/u$ the packet $P$ transforms as $P(u)=P(1/u)/u+1/(2u)-1/2$.
+PacketFlip.packet_pos@@F@@docstring claims the lower bound `P(u) >= e^{-pi u^2}`; the statement only gives `0 < packet u`@@For `u > 0`, `packet u` is positive.@@The packet is positive for $u>0$.
+Li.normSq_wOf@@M@@no docstring@@For `rho != 0`, `‖wOf rho‖^2 = 1 - (2 * rho.re - 1) / ‖rho‖^2`, where `wOf rho = 1 - rho⁻¹`.@@The squared modulus of the Li variable $w=1-1/\rho$ is $1-(2\mathrm{Re}\rho-1)/|\rho|^2$.
+Li.one_lt_norm_wOf_iff@@M@@no docstring@@For `rho != 0`, `1 < ‖wOf rho‖` holds iff `rho.re < 1/2`.@@$|1-1/\rho|>1$ exactly when $\mathrm{Re}\rho<1/2$.
+Li.norm_pow_sub_one_le@@A@@@@@@For $|w|\le W$, $W\ge1$: $|w^k-1|\le k|w-1|W^k$.
+Li.re_one_sub_pow_le@@A@@@@@@For $|\mathrm{Re}\rho|\le1$ and $|w_\rho|\le W$, $|\mathrm{Re}(1-w_\rho^n)|\le(n+n^2W^n)/|\rho|^2$.
+Li.exists_pow_near_one@@A@@@@@@For finitely many unit complex numbers there are arbitrarily large $n$ with every $u_i^n$ within $\varepsilon$ of 1.
+ZeroData.finite_ball@@M@@no docstring@@For any `R`, only finitely many indices `i` of the zero data `D` have `‖D.rho i‖ <= R`.@@A zero-data family has only finitely many zeros in any ball.
+ZeroData.finite_norm_w_ge@@M@@no docstring@@For `1 < s`, only finitely many indices `i` of the zero data `D` have `s <= ‖wOf (D.rho i)‖`.@@Only finitely many zeros have Li variable of modulus at least $s>1$.
+ZeroData.exists_dominant@@A@@@@@@If some zero has $\mathrm{Re}\rho<1/2$, there is a finite nonempty set of zeros with $|w|=r>1$ and all others bounded by $q<r$.
+ZeroData.tail_estimate@@A@@@@@@The Li terms are summable and the part off a finite set S is bounded by $(n+n^2q^n)\sum m_i/|\rho_i|^2$.
+Li.eventually_lt_geom@@A@@@@@@Eventually in $n$, $B(n+1)^Kq^n<r^n/2$ when $1\le q<r$.
+Li.re_ge_half_of_poly_lower@@A@@@@@@If the Li coefficients of zero data satisfy a polynomial lower bound $\lambda_n\ge -C(n+1)^K$, then every zero has real part at least 1/2.
+Li.lam_upper_of_near@@S@@"shared by both versions" refers to other declarations@@For zero data with a dominant finite set `S` of zeros with `‖w‖ = r` and all others `<= q`, if `(w_i/r)^n` is within 1/2 of 1 for all i in `S`, then `D.lam n <= (∑ m_i over S) - r^n/2 + (n + n^2 q^n) * ∑' m_i/‖rho_i‖^2`.@@Upper bound on the n-th Li coefficient at times when the dominant zeros' phases nearly align.
+Li.re_ge_half_of_subexp_lower@@A@@@@@@If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -Cb^n$, then every zero has real part at least 1/2.
+Li.lam_nonneg_of_half@@A@@@@@@If every zero has real part 1/2, all Li coefficients of the zero data are nonnegative.
+LiXi.thesisRH_of_li_poly_lower@@A@@@@@@A polynomial lower bound on the Li coefficients `liCoeff` implies the thesis-form Riemann Hypothesis.
+LiXi.riemannHypothesis_of_li_poly_lower@@A@@@@@@A polynomial lower bound on the Li coefficients implies Mathlib's Riemann Hypothesis.
+LiXi.liCoeff_nonneg_of_thesisRH@@A@@@@@@If the Riemann Hypothesis holds then every Li coefficient is nonnegative.
+LiXi.thesisRH_iff_li_poly_lower@@F@@docstring adds a third equivalent, `all lambda_n >= 0`; the statement is only RH <-> polynomial lower bound@@`RH.Thesis.RiemannHypothesis` holds iff there are `C` and `K` with `-C * (n+1)^K <= liCoeff n` for all `n`.@@RH is equivalent to a polynomial lower bound on the Li coefficients.
+LiXi.thesisRH_of_li_subexp_lower@@A@@@@@@If for every $b>1$ the Li coefficients satisfy $\lambda_n\ge -C_bb^n$, then RH holds.
+LiXi.riemannHypothesis_of_li_subexp_lower@@M@@no docstring@@If for every `b > 1` there is `C` with `-C * b^n <= liCoeff n` for all `n`, then Mathlib's `RiemannHypothesis` holds.@@A sub-exponential lower bound on the Li coefficients implies Mathlib's RH.
+LiXi.thesisRH_iff_li_subexp_lower@@A@@@@@@RH is equivalent to the Li coefficients satisfying $\lambda_n\ge -C_bb^n$ for every $b>1$.

@@ -1,0 +1,78 @@
+RH.Collab.Mellin.zetaReg_of_ne|MISSING|no docstring|For `s ≠ 1`, `zetaReg s = (s - 1) * riemannZeta s`.|Away from s = 1, the regularised zeta is (s-1)ζ(s).
+RH.Collab.Mellin.zetaReg_one|MISSING|no docstring|`zetaReg 1 = 1`.|The regularised zeta equals 1 at s = 1.
+RH.Collab.Mellin.differentiable_zetaReg|MISSING|no docstring|`zetaReg` is complex-differentiable everywhere.|The regularised zeta (s-1)ζ(s) is entire.
+RH.Collab.Mellin.zetaReg_ne_zero_of_one_le_re|MISSING|no docstring|If `1 ≤ s.re` then `zetaReg s ≠ 0`.|The regularised zeta has no zeros on Re s ≥ 1.
+RH.Collab.Mellin.differentiable_zetaSing|MISSING|no docstring|`zetaSing` is complex-differentiable everywhere.|The singular-part remainder of ζ is entire.
+RH.Collab.Mellin.zetaSing_of_ne|MISSING|no docstring|For `s ≠ 1`, `zetaSing s = riemannZeta s - 1 / (s - 1)`.|Away from s = 1, zetaSing is ζ(s) minus its pole part 1/(s-1).
+RH.Collab.Mellin.deriv_zetaReg|ACCURATE|||For Re u > 1, the derivative of zetaReg at u equals -zetaReg u times (zetaSing u + (L(Λ,u) - L(1,u))), with Λ the von Mangoldt function.
+RH.Collab.Mellin.eventually_eq_zero_of_deriv_eq_mul|ACCURATE|||If f is analytic at z₀, f' = q f near z₀ with q continuous at z₀, and f z₀ = 0, then f vanishes in a neighbourhood of z₀.
+RH.Collab.Mellin.psum_natCast|MISSING|no docstring|For a natural number `n`, `psum g n = ∑_{k=1}^{n} g k`.|The partial-sum function agrees with the ordinary partial sum at integers.
+RH.Collab.Mellin.measurable_psum|MISSING|no docstring|`psum g` is measurable.|The partial-sum function is measurable.
+RH.Collab.Mellin.norm_psum_le|MISSING|no docstring|If `x ≤ R` then `‖psum g x‖ ≤ ∑_{k=1}^{⌊R⌋} ‖g k‖`.|Partial sums are bounded by the sum of absolute values up to R.
+RH.Collab.Mellin.locallyIntegrable_psum|MISSING|no docstring|`psum g` is locally integrable.|The partial-sum function is locally integrable.
+RH.Collab.Mellin.mellinCont_eq|MISSING|no docstring|`mellinCont g w = w * mellin ((Ioi 1).indicator (psum g)) (-w)`.|The Mellin continuation is w times the Mellin transform of the partial-sum function cut off to (1,∞), evaluated at -w.
+RH.Collab.Mellin.differentiableOn_mellinCont|ACCURATE|||If the partial sums of g are O(x^ε), then the Mellin continuation of g is holomorphic on Re w > ε.
+RH.Collab.Mellin.LSeries_eq_mellinCont|ACCURATE|||If ε ≥ 0, the partial sums of g are O(x^ε), Re w > ε and the L-series of g converges at w, then the L-series equals the Mellin continuation at w.
+RH.Collab.Mellin.term_twist|MISSING|no docstring|`LSeries.term (twist a s) w = LSeries.term a (s + w)`.|Twisting a coefficient sequence by n^(-s) shifts the Dirichlet-series argument by s, termwise.
+RH.Collab.Mellin.LSeries_twist|MISSING|no docstring|`LSeries (twist a s) w = LSeries a (s + w)`.|The L-series of a twisted sequence is the original L-series at the shifted argument.
+RH.Collab.Mellin.LSeriesSummable_twist|MISSING|no docstring|`LSeriesSummable (twist a s) w ↔ LSeriesSummable a (s + w)`.|A twisted sequence has a summable L-series at w exactly when the original does at s+w.
+RH.Collab.Mellin.LSeries_symTwist|MISSING|no docstring|If `a` is L-summable at `1/2 + t I + w` and at `1/2 - t I + w`, then `LSeries (symTwist a t) w` is the sum of `LSeries a` at those two points.|The L-series of the symmetric twist is the sum of the L-series at the two shifted points 1/2 ± it + w.
+RH.Collab.Mellin.LSeriesSummable_symTwist|MISSING|no docstring|If `a` is L-summable at `1/2 + t I + w` and at `1/2 - t I + w`, then `symTwist a t` is L-summable at `w`.|The symmetric twist is L-summable whenever both shifted sequences are.
+RH.Collab.Mellin.re_shift_gt|MISSING|no docstring|If `1/2 < w.re` then both `1/2 + t I + w` and `1/2 - t I + w` have real part greater than `1`.|Shifting by 1/2 ± it moves any point with Re w > 1/2 into the half-plane Re > 1.
+RH.Collab.Mellin.hasDerivAt_zetaReg_shift|MISSING|no docstring|The map `w ↦ zetaReg (c + w)` has derivative `deriv zetaReg (c + w)` at `w`.|The shifted regularised zeta has the expected derivative.
+RH.Collab.Mellin.differentiable_Ppair|MISSING|no docstring|For real `t`, `Ppair t` is complex-differentiable everywhere.|The paired product of shifted regularised zetas is entire.
+RH.Collab.Mellin.deriv_Ppair|ACCURATE|||For Re w > 1/2, the derivative of Ppair t at w equals -Ppair t w times the stated sum of zetaSing and Dirichlet-series terms at 1/2 ± it + w.
+RH.Collab.Mellin.LSeriesSummable_vonM|MISSING|no docstring|If `1 < u.re` then `LSeriesSummable vonM u`.|The von Mangoldt L-series converges for Re u > 1.
+RH.Collab.Mellin.LSeriesSummable_one'|MISSING|no docstring|If `1 < u.re` then `LSeriesSummable 1 u`.|The constant-one L-series converges for Re u > 1.
+RH.Collab.Mellin.exists_zero_re_gt|MISSING|no docstring|If `ζ(ρ) = 0`, `ρ` is not a trivial zero, `ρ ≠ 1` and `ρ.re ≠ 1/2`, then there is a zero `ρ' ≠ 1` of `ζ` with `1/2 < ρ'.re`.|Any nontrivial zero off the critical line yields a zero strictly to the right of the line.
+RH.Collab.Mellin.riemannHypothesis_of_twisted_bound|ACCURATE|||Fixing a real t, if the partial sums of (Λ-1)(n^{-(1/2+it)} + n^{-(1/2-it)}) are O(x^ε) for every ε > 0, then the Riemann hypothesis holds.
+RH.Collab.Mellin.false_of_twisted_bound_vonMangoldt|ACCURATE|||For t ≠ 0 and 0 < ε < 1/2, the partial sums of Λ(n)(n^{-(1/2+it)} + n^{-(1/2-it)}) are not O(x^ε).
+RH.Counting.A.throat_eq_thermal|ACCURATE|||1/√(cosh x) equals the thermal two-point function thermal (1/4) x.
+RH.Counting.A.throat_is_thermal|STALE|calls the throat identity "sealed" (status wording)|The throat correlator `∫ u, xi u * dilate x xi u` equals `thermal (1/4) x`.|The throat correlator of the Gaussian-type profile equals the thermal two-point function with weight 1/4.
+RH.Counting.A.thermal_even|ACCURATE|||The thermal correlator thermal h is an even function of x.
+RH.Counting.A.thermal_pos|FALSE|says it also "equals 1 at x = 0", but the Lean statement is only positivity (`thermal_zero` is a separate statement)|`0 < thermal h x` for all `h, x`.|The thermal correlator is strictly positive.
+RH.Counting.A.thermal_zero|MISSING|no docstring|`thermal h 0 = 1`.|The thermal correlator equals 1 at x = 0.
+RH.Counting.A.cosh_eq_neg_I_mul_sinh_add|ACCURATE|||For complex z, cosh z = -i · sinh(z + iπ/2).
+RH.Counting.A.sinh_add_half|ACCURATE|||For complex z, sinh(z + iπ/2) = i · cosh z.
+RH.Counting.A.cosh_add_half|ACCURATE|||For complex z, cosh(z + iπ/2) = i · sinh z.
+RH.Counting.A.two_half_flips|ACCURATE|||Shifting z by iπ/2 twice turns cosh z into -cosh z.
+RH.Counting.B.continuous_phaseIntegrand|MISSING|no docstring|The map `s ↦ (1/2) * Re (digamma (1/4 + s/2 * I))` is continuous.|The integrand defining the continuous Riemann-Siegel phase is continuous.
+RH.Counting.B.phase_hasDerivAt|MISSING|no docstring|`phase` has derivative `(1/2) * Re (digamma (1/4 + t/2 * I))` at `t`.|The phase function has the half real part of the digamma line as its derivative.
+RH.Counting.B.theta_hasDerivAt|MISSING|no docstring|`theta` has derivative `archKernel t / 2` at `t`.|The Riemann-Siegel theta function has derivative half the archimedean kernel.
+RH.Counting.B.archKernel_eq_two_thetaDeriv|ACCURATE|||The archimedean kernel k(τ) equals twice the derivative of the continuous Riemann-Siegel phase θ at τ.
+RH.Counting.B.theta_zero|MISSING|no docstring|`theta 0 = 0`.|The theta function vanishes at 0.
+RH.Counting.B.differentiable_theta|MISSING|no docstring|`theta` is differentiable on the reals.|The theta function is differentiable.
+RH.Counting.B.modExp_hasDerivAt|MISSING|no docstring|`modExp` has derivative `(1/2) * Im (digamma (1/4 + t/2 * I))` at `t`.|The modulus-exponent function has the half imaginary part of the digamma line as its derivative.
+RH.Counting.B.gamma_hasDerivAt|MISSING|no docstring|The map `t ↦ Γ(1/4 + t/2 * I)` has derivative `digamma(·) * Γ(·) * (I/2)` at `t`.|The Gamma function along the line Re = 1/4 has the expected derivative in t.
+RH.Counting.B.polarProduct_hasDerivAt|ACCURATE|||The product Γ(1/4 + it/2) · exp(-iΦ(t)) · exp(C(t)), with Φ = phase and C = modExp, has derivative 0 at every t.
+RH.Counting.B.phase_zero|MISSING|no docstring|`phase 0 = 0`.|The phase vanishes at 0.
+RH.Counting.B.modExp_zero|MISSING|no docstring|`modExp 0 = 0`.|The modulus exponent vanishes at 0.
+RH.Counting.B.gamma_eq_polar|ACCURATE|||Γ(1/4 + it/2) equals its norm times exp(i(θ(t) + (t/2) log π)), with θ the continuous phase.
+RH.Counting.B.phaseIntegrand_even|MISSING|no docstring|The phase integrand `(1/2) * Re (digamma (1/4 + s/2 * I))` is even in `s`.|The phase integrand is an even function.
+RH.Counting.B.phase_odd|MISSING|no docstring|`phase (-t) = - phase t`.|The phase function is odd.
+RH.Counting.B.theta_odd|MISSING|no docstring|`theta (-t) = - theta t`.|The theta function is odd.
+RH.Counting.B.theta_eq_rsTheta_add_int|STALE|refers to "the Kerr unit" and to `Complex.arg Γ`, and describes jump behaviour not in the statement|For every `t`, there is an integer `k` with `theta t = RH.Thesis.Kerr.rsTheta t + 2π k`.|The continuous phase theta differs from the principal-branch Riemann-Siegel theta by an integer multiple of 2π.
+RH.Counting.B.weilKernel_eq_two_thetaDeriv|STALE|"Door 2's Weil kernel" refers to a plan label|`weilKernel x τ = 2 * (deriv theta τ - primeSym x τ)`.|The Weil kernel equals twice the difference between the derivative of theta and the prime sum.
+RH.Counting.B.weilForm_thermal|STALE|"Door 2's `weilForm_fourier`, restated" cites a plan label and a copy that is not a node; "thermal floor" is project jargon|For a window g of level x with zero pole moment, `weilForm x g = (2/π) ∫_{(0,∞)} ĝ(τ)^2 (deriv theta τ - primeSym x τ) dτ`.|The Weil form equals (2/π) times the integral of the squared cosine transform against θ'(τ) minus the prime sum.
+RH.Counting.B.integrableOn_sq_thetaDeriv|MISSING|no docstring|For a window `g`, `ĝ(τ)^2 * deriv theta τ` is integrable on `(0, ∞)`.|The squared cosine transform times θ' is integrable on the positive half-line.
+RH.Counting.B.weilForm_floor_sub_flips|ACCURATE|||For a window g of level x with zero pole moment, W_x(g) = floorTerm g - flipTerm x g.
+RH.Counting.B.rh_iff_floor_ge_flips|ACCURATE|||The Riemann hypothesis holds iff flipTerm x g ≤ floorTerm g for every x > 1 and every window g of level x with zero pole moment.
+RH.Counting.C.completedRiemannZeta_critical_conj|ACCURATE|||For real t, the completed zeta value at 1/2 + it equals its own complex conjugate, hence is real.
+RH.Counting.C.completedRiemannZeta_critical_im|MISSING|no docstring|For real `t`, `(completedRiemannZeta (1/2 + t I)).im = 0`.|The completed zeta function is real on the critical line.
+RH.Counting.C.Zr_eq|MISSING|no docstring|`completedRiemannZeta (1/2 + t I) = (Zr t : ℂ)`.|On the critical line the completed zeta equals its real value Zr t.
+RH.Counting.C.Zr_even|ACCURATE|||Zr(-t) = Zr(t).
+RH.Counting.C.zeta_critical_zero_iff|ACCURATE|||For real t, ζ(1/2 + it) = 0 iff Zr t = 0.
+RH.Counting.C.gammaAmp_pos|MISSING|no docstring|`0 < gammaAmp t`.|The Gamma amplitude is positive.
+RH.Counting.C.gammaℝ_critical|ACCURATE|||Γℝ(1/2 + it) equals the amplitude A(t) times exp(iθ(t)).
+RH.Counting.C.Zr_eq_amp_mul|ACCURATE|||The real value Zr t, as a complex number, equals A(t) · exp(iθ(t)) · ζ(1/2 + it).
+RH.Counting.C.hardy_real|ACCURATE|||exp(iθ(t)) · ζ(1/2 + it) equals the real number hardyZ t.
+RH.Counting.C.zeta_critical_polar|ACCURATE|||ζ(1/2 + it) = exp(-iθ(t)) · hardyZ t.
+RH.Counting.C.Zr_eq_amp_mul_hardyZ|ACCURATE|||Zr t = gammaAmp t · hardyZ t.
+RH.Counting.C.zeta_critical_zero_iff_hardyZ|ACCURATE|||For real t, ζ(1/2 + it) = 0 iff hardyZ t = 0.
+RH.Counting.D.zerosUpTo_finite|MISSING|no docstring|`zerosUpTo T` is finite.|There are finitely many nontrivial zeros with imaginary part in (0, T].
+RH.Counting.D.onLineUpTo_subset|MISSING|no docstring|`onLineUpTo T ⊆ zerosUpTo T`.|The zeros on the critical line up to height T are among all zeros up to height T.
+RH.Counting.D.N₀_le_N|MISSING|no docstring|`N₀ T ≤ N T`.|The number of on-line zeros up to T is at most the total number of zeros up to T.
+RH.Counting.D.rh_iff_strip|ACCURATE|||The Riemann hypothesis holds iff every nontrivial zero ρ has real part 1/2.
+RH.Counting.D.rh_iff_count|ACCURATE|||The Riemann hypothesis holds iff N₀ T = N T for every T > 0.
+RH.Counting.D.reflect_mem_zerosUpTo|MISSING|no docstring|If `ρ ∈ zerosUpTo T` then `reflect ρ ∈ zerosUpTo T`.|The reflection of a zero in the upper half-plane up to height T is again such a zero.
+RH.Counting.D.even_off_line|ACCURATE|||For every T, N T - N₀ T is even.

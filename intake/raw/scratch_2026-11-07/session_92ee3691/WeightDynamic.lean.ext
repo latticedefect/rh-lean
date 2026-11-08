@@ -1,0 +1,16 @@
+FILE intake/raw/plans_2026-11-01/paths/WeightDynamic.lean 89
+L28 [theorem] RH.Paths.WeightDynamic.LSeries_pow_eq_riemannZeta_sub  || NEW 
+   theorem LSeries_pow_eq_riemannZeta_sub (j : ℕ) {s : ℂ} (hs : (j : ℝ) + 1 < s.re) : LSeries (fun n => (n : ℂ) ^ j) s = riemannZeta (s - j) 
+   DOC:/-- `L(nʲ, s) = ζ(s − j)` for `Re s > j + 1`. -/
+L43 [theorem] RH.Paths.WeightDynamic.eisenstein_L  || NEW 
+   theorem eisenstein_L (j : ℕ) (hj : 1 ≤ j) {s : ℂ} (hs : (j : ℝ) + 1 < s.re) : LSeries (fun n => (ArithmeticFunction.sigma j n : ℂ)) s = riemannZeta s * riemannZeta (s - j) 
+   DOC:/-- **The weight-`k` Eisenstein L-function** (`j = k − 1 ≥ 1`): `L(σⱼ, s) = ζ(s) · ζ(s − j)` for `Re s > j + 1`. The sealed `sigma_localization` is `j = 1`. -/
+L71 [theorem] RH.Paths.WeightDynamic.eisenstein_zero_pair  || NEW 
+   theorem eisenstein_zero_pair (j : ℕ) {ρ : ℂ} (hρ : riemannZeta ρ = 0) : riemannZeta ρ * riemannZeta (ρ - j) = 0 ∧ riemannZeta (ρ + j) * riemannZeta (ρ + j - j) = 0 
+   DOC:/-- **Two copies of every zero.** A zero `ρ` of `ζ` is a zero of `ζ(s)·ζ(s − j)` at `ρ` and at `ρ + j`. -/
+L77 [theorem] RH.Paths.WeightDynamic.eisenstein_offset  || NEW 
+   theorem eisenstein_offset (j : ℕ) {ρ : ℂ} (h : ρ.re = 1 / 2) : ρ.re - ((j : ℝ) + 1) / 2 = -((j : ℝ) / 2) ∧ (ρ + j).re - ((j : ℝ) + 1) / 2 = (j : ℝ) / 2 
+   DOC:/-- **The offset.** For a zero on the line, the two copies sit at distance `j/2 = (k − 1)/2` either side of the weight-`k` centre `k/2 = (j + 1)/2`. -/
+L82 [theorem] RH.Paths.WeightDynamic.eisenstein_offset_zero_iff  || NEW 
+   theorem eisenstein_offset_zero_iff (j : ℕ) : (j : ℝ) / 2 = 0 ↔ j = 0 
+   DOC:/-- The offset closes exactly at weight one (`j = 0`), where both copies sit on the centre. -/

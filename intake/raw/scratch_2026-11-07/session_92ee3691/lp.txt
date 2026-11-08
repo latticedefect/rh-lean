@@ -1,0 +1,6 @@
+- PROVED (same day, `dimension_collapse/DimCascade.lean`, pure trio; Tom: "its not the first level", "Yes, write it"): the
+  cascade bridge re-indexed in Tom's order. Rungs `k : ℕ` at `d = 8(k + 1)` (E₈, D16⁺, Leech, BW32, …), level 167 at rung 3
+  (`d = 32`, `eq167`), not at `first` as in the frozen `CascadeBridge`. `rh_of_dimCascade` (a `DimCascade` gives Mathlib RH
+  through the hub), `rung_rank_bound`, `cascade_continues` (with infinite Weil rank at one support the rung dimensions are
+  unbounded, so the cascade cannot stop at d = 32, dim 15). Open: constructing the rungs k ≠ 3 as `CascadeLevel`s (the sealed
+  E₈ / D16 rungs are Mellin spectra, not photon-Hodge forms) and the linear window maps `U`.

@@ -1,0 +1,19 @@
+### RH.Plans.Hammer.GaussBoundary.bG_eq  (L17)
+DOC: 
+STMT: theorem bG_eq (m : ℕ) : bG m = Gamma ((m : ℝ) + 1 / 2) / 2 
+
+### RH.Plans.Hammer.GaussBoundary.bG_succ  (L25)
+DOC: 
+STMT: theorem bG_succ (m : ℕ) : bG (m + 1) = ((m : ℝ) + 1 / 2) * bG m 
+
+### RH.Plans.Hammer.GaussBoundary.gauss_rung_three_exact  (L31)
+DOC: /-- **Exact equality at the Gaussian, d = 3, shift 0.** -/
+STMT: theorem gauss_rung_three_exact :
+    3 * (5 * bG 1 * bG 2 - bG 0 * bG 3) ^ 2 = 0 ∧
+    20 * (3 * bG 1 ^ 2 - bG 0 * bG 2) * (5 * bG 2 ^ 2 - 3 * bG 1 * bG 3) = 0 
+
+### RH.Plans.Hammer.GaussBoundary.gauss_turan_exact  (L43)
+DOC: /-- **And the d = 2 rung (Turán) is exact there too**: `(2n+1) b_n b_{n+2} = (2n+3) b_{n+1}²`. -/
+STMT: theorem gauss_turan_exact (n : ℕ) :
+    (2 * (n : ℝ) + 1) * bG n * bG (n + 2) = (2 * n + 3) * bG (n + 1) ^ 2 
+

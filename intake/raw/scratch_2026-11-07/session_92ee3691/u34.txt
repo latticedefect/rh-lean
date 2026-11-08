@@ -1,0 +1,580 @@
+##### 34 RH.Ruelle.Proof.base_case_nonvanishing  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+/-- 1 + z ≠ 0 for |z| < 1. -/
+@[blueprint "thm:rh-ruelle-proof-base-case-nonvanishing"]
+theorem base_case_nonvanishing (z : ℂ) (hz : ‖z‖ < 1) : 1 + z ≠ 0 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.no_zeros_outside_of_no_zeros_inside  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+/-- No zeros outside: if f vanishes nowhere inside the disk and satisfies the self-inversive
+    identity f(z) = z^n · conj(f(1/conj(z))), then f vanishes nowhere outside the disk. -/
+@[blueprint "thm:rh-ruelle-proof-no-zeros-outside-of-no-zeros-inside"]
+theorem no_zeros_outside_of_no_zeros_inside
+    {f : ℂ → ℂ} {n : ℕ}
+    (hsi : ∀ z : ℂ, z ≠ 0 → f z = z ^ n * conj (f (1 / conj z)))
+    (hnv : ∀ z : ℂ, ‖z‖ < 1 → f z ≠ 0) :
+    ∀ z : ℂ, 1 < ‖z‖ → f z ≠ 0 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.zeros_on_unit_circle  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+/-- All zeros on |z| = 1: no zeros inside + self-inversive → zeros only on the circle. -/
+@[blueprint "thm:rh-ruelle-proof-zeros-on-unit-circle"]
+theorem zeros_on_unit_circle
+    {f : ℂ → ℂ} {n : ℕ}
+    (hsi : ∀ z : ℂ, z ≠ 0 → f z = z ^ n * conj (f (1 / conj z)))
+    (hnv : ∀ z : ℂ, ‖z‖ < 1 → f z ≠ 0) :
+    ∀ z : ℂ, f z = 0 → ‖z‖ = 1 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.blaschke_norm_eq_on_circle  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+/-- On the unit circle, equality: |conj(a) + z| = |1 + az|. -/
+@[blueprint "thm:rh-ruelle-proof-blaschke-norm-eq-on-circle"]
+theorem blaschke_norm_eq_on_circle {a z : ℂ} (hz : Complex.normSq z = 1) :
+    ‖conj a + z‖ = ‖1 + a * z‖ 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.normSq_le_one_of_norm_le_one  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-proof-normsq-le-one-of-norm-le-one"]
+theorem normSq_le_one_of_norm_le_one {a : ℂ} (ha : ‖a‖ ≤ 1) : Complex.normSq a ≤ 1 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.lee_yang_two_spins  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-proof-lee-yang-two-spins"]
+theorem lee_yang_two_spins {a z₁ z₂ : ℂ}
+    (ha : ‖a‖ ≤ 1) (hz₁ : ‖z₁‖ < 1) (hz₂ : ‖z₂‖ < 1) :
+    1 + a * z₁ + conj a * z₂ + z₁ * z₂ ≠ 0 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.lee_yang_circle_two_spins  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+/-- **Lee-Yang circle theorem for 2 spins.** PROVEN end-to-end. -/
+@[blueprint "thm:rh-ruelle-proof-lee-yang-circle-two-spins"]
+theorem lee_yang_circle_two_spins {a : ℂ} (ha : ‖a‖ ≤ 1) :
+    ∀ z : ℂ, 1 + a * z + conj a * z + z * z = 0 → ‖z‖ = 1 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.norm_mul_lt_one  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-proof-norm-mul-lt-one"]
+theorem norm_mul_lt_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ < 1) : ‖a * z‖ < 1 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.blaschke_real  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-proof-blaschke-real"]
+theorem blaschke_real {a z₁ : ℂ} (ha : Complex.normSq a ≤ 1)
+    (hz₁ : Complex.normSq z₁ ≤ 1) (hreal : conj a = a) :
+    ‖a + z₁‖ ≤ ‖1 + a * z₁‖ 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.lee_yang_three_spins_real  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+/-- **Lee-Yang for 3 spins, real coupling.** PROVEN. -/
+@[blueprint "thm:rh-ruelle-proof-lee-yang-three-spins-real"]
+theorem lee_yang_three_spins_real {a z₁ z₂ z₃ : ℂ}
+    (ha : ‖a‖ ≤ 1) (hreal : conj a = a)
+    (hz₁ : ‖z₁‖ < 1) (hz₂ : ‖z₂‖ < 1) (hz₃ : ‖z₃‖ < 1) :
+    (1 + a * z₂) * ((1 + a * z₁) + z₃ * (a + z₁)) ≠ 0 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Proof.uncoupled_nonvanishing  [ns RH.Ruelle.Proof]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-proof-uncoupled-nonvanishing"]
+theorem uncoupled_nonvanishing (n : ℕ) (z : Fin n → ℂ)
+    (hz : ∀ i, ‖z i‖ < 1) : uncoupled_partition n z ≠ 0 
+ RH.Ruelle.Proof
+
+##### 34 RH.Ruelle.Full.single_edge_nonvanishing  [ns RH.Ruelle.Full]
+noncomputable section
+open Complex
+/-- The partition function for a SINGLE coupling between sites i and j:
+    1 + a·zᵢ + a·zⱼ + zᵢ·zⱼ (for real a = conj a).
+    For the Lee-Yang proof: this is nonvanishing by `lee_yang_two_spins`
+    when |a| ≤ 1, |zᵢ| < 1, |zⱼ| < 1. PROVEN. -/
+@[blueprint "thm:rh-ruelle-full-single-edge-nonvanishing"]
+theorem single_edge_nonvanishing {a : ℝ} {zᵢ zⱼ : ℂ}
+    (ha : |a| ≤ 1) (hzi : ‖zᵢ‖ < 1) (hzj : ‖zⱼ‖ < 1) :
+    1 + (a : ℂ) * zᵢ + (a : ℂ) * zⱼ + zᵢ * zⱼ ≠ 0 
+ RH.Ruelle.Full
+
+##### 34 RH.Ruelle.Full.uncoupled_base  [ns RH.Ruelle.Full]
+noncomputable section
+open Complex
+/-- **The uncoupled base case**: ∏(1+zᵢ) is nonvanishing for all n. -/
+@[blueprint "thm:rh-ruelle-full-uncoupled-base"]
+theorem uncoupled_base (n : ℕ) (z : Fin n → ℂ)
+    (hz : ∀ i, ‖z i‖ < 1) :
+    Finset.univ.prod (fun i => 1 + z i) ≠ 0 
+ RH.Ruelle.Full
+
+##### 34 RH.Ruelle.Full.brandt_ising_nonvanishing_real  [ns RH.Ruelle.Full]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-full-brandt-ising-nonvanishing-real"]
+theorem brandt_ising_nonvanishing_real
+    (n : ℕ) (A : Fin n → Fin n → ℝ)
+    (hA_nonneg : ∀ i j, 0 ≤ A i j)
+    (hA_le_one : ∀ i j, A i j ≤ 1)
+    (_hA_symm : ∀ i j, A i j = A j i)
+    (z : Fin n → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    ∀ (i j : Fin n), i < j →
+      1 + (A i j : ℂ) * z i + (A i j : ℂ) * z j + z i * z j ≠ 0 
+ RH.Ruelle.Full
+
+##### 34 RH.Ruelle.AsanoLemma.exists_unit_aligning  [ns RH.Ruelle.AsanoLemma]
+noncomputable section
+open Complex
+/-- **Helper**: given nonzero `u v : ℂ`, there is a unit-norm `w` with
+    `u * w` equal to the nonnegative real multiple `(‖u‖/‖v‖) • v` of `v`. -/
+@[blueprint "thm:rh-ruelle-asanolemma-exists-unit-aligning"]
+theorem exists_unit_aligning {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) :
+    ∃ w : ℂ, ‖w‖ = 1 ∧ u * w = ((‖u‖ / ‖v‖ : ℝ) : ℂ) * v 
+ RH.Ruelle.AsanoLemma
+
+##### 34 RH.Ruelle.AsanoLemma.asano_general  [ns RH.Ruelle.AsanoLemma]
+noncomputable section
+open Complex
+/-- **The general Asano contraction lemma** (Asano 1970 / Ruelle 2010,
+    Proposition 2.2). If `A + Bx + Cy + Dxy` never vanishes on the open
+    unit bidisc, then `‖D‖ ≤ ‖A‖`, and consequently `A + Dz` never
+    vanishes on the open unit disc. Proved by an elementary
+    triangle-inequality argument: the hypothesis is used to derive, for
+    each fixed `y` (resp. `x`) in the closed disc, a norm inequality
+    `‖B + Dy‖ ≤ ‖A + Cy‖` (resp. `‖C + Dx‖ ≤ ‖A + Bx‖`); specializing to
+    two well-chosen unit vectors and combining the two resulting
+    inequalities gives `‖D‖ ≤ ‖A‖`. -/
+@[blueprint "thm:rh-ruelle-asanolemma-asano-general"]
+theorem asano_general (A B C D : ℂ)
+    (h : ∀ x y : ℂ, ‖x‖ < 1 → ‖y‖ < 1 → A + B * x + C * y + D * (x * y) ≠ 0) :
+    ‖D‖ ≤ ‖A‖ ∧ ∀ z : ℂ, ‖z‖ < 1 → A + D * z ≠ 0 
+ RH.Ruelle.AsanoLemma
+
+##### 34 RH.Ruelle.AsanoLemma.biaffine_split  [ns RH.Ruelle.AsanoLemma]
+noncomputable section
+open Complex
+/-- **The bi-affine split.** For ANY complex-valued weight `w` on
+    `Finset (Fin n)` (not depending on `z`), the multi-affine sum
+    `Σ_S w(S) · ∏_{k∈S} z(k)` splits, for two fixed distinct indices `i ≠ j`,
+    into the bi-affine form `A + z(i)·B + z(j)·C + z(i)·z(j)·D`, where
+    `A, B, C, D` are the four filtered sub-sums (over `i∉S∧j∉S`, `i∈S∧j∉S`,
+    `i∉S∧j∈S`, `i∈S∧j∈S` respectively, with the `z(i)` and/or `z(j)` factor
+    pulled out of the product via `Finset.erase`). This is the generic
+    combinatorial engine behind `isingZ`'s bi-affine structure in any two
+    spin coordinates: `isingZ`'s weight `exp(-2β·cut(S))` does not depend on
+    `z` at all, so `isingZ n J β z` is exactly an instance of this shape —
+    but `isingZ` itself lives in `NSpinFull.lean`, imported *after* this
+    file, so this lemma is proved here for a fully general weight `w`. -/
+@[blueprint "thm:rh-ruelle-asanolemma-biaffine-split"]
+theorem biaffine_split {n : ℕ} (w : Finset (Fin n) → ℂ) (z : Fin n → ℂ)
+    (i j : Fin n) (hij : i ≠ j) :
+    (Finset.univ : Finset (Finset (Fin n))).sum (fun S => w S * S.prod (fun k => z k)) =
+      (Finset.univ.filter (fun S => i ∉ S ∧ j ∉ S)).sum
+          (fun S => w S * S.prod (fun k => z k))
+      + z i * (Finset.univ.filter (fun S => i ∈ S ∧ j ∉ S)).sum
+          (fun S => w S * (S.erase i).prod (fun k => z k))
+      + z j * (Finset.univ.filter (fun S => i ∉ S ∧ j ∈ S)).sum
+          (fun S => w S * (S.erase j).prod (fun k => z k))
+      + z i * z j * (Finset.univ.filter (fun S => i ∈ S ∧ j ∈ S)).sum
+          (fun S => w S * ((S.erase i).erase j).prod (fun k => z k)) 
+ RH.Ruelle.AsanoLemma
+
+##### 34 RH.Ruelle.NSpinFull.ising_weight_pos  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- Every weight in the Ising partition function is a positive real. -/
+@[blueprint "thm:rh-ruelle-nspinfull-ising-weight-pos"]
+lemma ising_weight_pos (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
+    (S : Finset (Fin n)) :
+    (0 : ℝ) < Real.exp (-2 * β * (S.sum fun i =>
+      (Finset.univ \ S).sum fun j => J i j)) 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.ising_weight_le_one  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- For ferromagnetic coupling and positive temperature, all weights are at most 1.
+    This is because the exponent -2β * (nonneg sum) is nonpositive
+    (corrected sign — see module docstring; the ported `ising_weight_ge_one`
+    was for the antiferromagnetic `+β` exponent and is false for this
+    definition). -/
+@[blueprint "thm:rh-ruelle-nspinfull-ising-weight-le-one"]
+lemma ising_weight_le_one (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
+    (hβ : 0 < β) (hJ : ∀ i j, 0 ≤ J i j) (S : Finset (Fin n)) :
+    Real.exp (-2 * β * (S.sum fun i =>
+      (Finset.univ \ S).sum fun j => J i j)) ≤ 1 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.ising_weight_empty  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- The empty-set term contributes weight 1 (exp of zero). -/
+@[blueprint "thm:rh-ruelle-nspinfull-ising-weight-empty"]
+lemma ising_weight_empty (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) :
+    Real.exp (-2 * β * ((∅ : Finset (Fin n)).sum fun i =>
+      (Finset.univ \ ∅).sum fun j => J i j)) = 1 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.isingZ_zero  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- For n = 0, the Ising partition function equals 1. -/
+@[blueprint "thm:rh-ruelle-nspinfull-isingz-zero"]
+lemma isingZ_zero (J : Fin 0 → Fin 0 → ℝ) (β : ℝ) (z : Fin 0 → ℂ) :
+    isingZ 0 J β z = 1 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.isingZ_eq_sum  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- `isingZ` unfolds to the `biaffine_split`-compatible weighted-sum shape. -/
+@[blueprint "thm:rh-ruelle-nspinfull-isingz-eq-sum"]
+lemma isingZ_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : Fin n → ℂ) :
+    isingZ n J β z
+      = Finset.univ.sum (fun S => isingWeight n J β S * S.prod (fun k => z k)) 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.updateEdge_symm  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- `updateEdge` preserves symmetry. -/
+@[blueprint "thm:rh-ruelle-nspinfull-updateedge-symm"]
+lemma updateEdge_symm (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ : ∀ p q, J p q = J q p)
+    (i j : Fin n) (t : ℝ) : ∀ p q, updateEdge n J i j t p q = updateEdge n J i j t q p 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.updateEdge_nonneg  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- `updateEdge` preserves nonnegativity when `t ≥ 0`. -/
+@[blueprint "thm:rh-ruelle-nspinfull-updateedge-nonneg"]
+lemma updateEdge_nonneg (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ : ∀ p q, 0 ≤ J p q)
+    (i j : Fin n) (t : ℝ) (ht : 0 ≤ t) : ∀ p q, 0 ≤ updateEdge n J i j t p q 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.updateEdge_comm  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- `updateEdge` is symmetric in the edge endpoints `i, j` (as a function). -/
+@[blueprint "thm:rh-ruelle-nspinfull-updateedge-comm"]
+lemma updateEdge_comm (n : ℕ) (J : Fin n → Fin n → ℝ) (i j : Fin n) (t : ℝ) :
+    updateEdge n J i j t = updateEdge n J j i t 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.updateEdge_updateEdge_cancel  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- Composing two edge updates at the same edge: subtracting `J i j` then
+    adding it back recovers `J` (using symmetry of `J` for the `(j,i)` entry). -/
+@[blueprint "thm:rh-ruelle-nspinfull-updateedge-updateedge-cancel"]
+lemma updateEdge_updateEdge_cancel (n : ℕ) (J : Fin n → Fin n → ℝ)
+    (hJ_symm : ∀ p q, J p q = J q p) (i j : Fin n) :
+    updateEdge n (updateEdge n J i j (-(J i j))) i j (J i j) = J 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.isingWeight_updateEdge_ne  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- Weight ratio, "neither" class: `i ∉ S, j ∉ S` — the weight is unchanged
+    by adding the edge `(i,j)`, since the cut sum for `S` never sees the
+    `(i,j)`/`(j,i)` entries when neither endpoint is in `S`. -/
+@[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-ne"]
+lemma isingWeight_updateEdge_ne (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
+    (t : ℝ) (S : Finset (Fin n)) (hiS : i ∉ S) (hjS : j ∉ S) :
+    isingWeight n (updateEdge n J i j t) β S = isingWeight n J β S 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.isingWeight_updateEdge_ij  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- Weight ratio, "both" class: `i ∈ S, j ∈ S` — the weight is unchanged,
+    since the cut sum only involves pairs `(p,q)` with `p ∈ S, q ∉ S`, and
+    `q = i` or `q = j` is then impossible. -/
+@[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-ij"]
+lemma isingWeight_updateEdge_ij (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
+    (t : ℝ) (S : Finset (Fin n)) (hiS : i ∈ S) (hjS : j ∈ S) :
+    isingWeight n (updateEdge n J i j t) β S = isingWeight n J β S 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.isingWeight_updateEdge_io  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- Weight ratio, "i-only" class: `i ∈ S, j ∉ S` — adding the edge `(i,j)`
+    adds exactly `t` to the cut sum (the single term `(p,q) = (i,j)`), so the
+    weight is multiplied by `exp(-2βt)`. -/
+@[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-io"]
+lemma isingWeight_updateEdge_io (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
+    (hij : i ≠ j) (t : ℝ) (S : Finset (Fin n)) (hiS : i ∈ S) (hjS : j ∉ S) :
+    isingWeight n (updateEdge n J i j t) β S
+      = (Real.exp (-2 * β * t) : ℂ) * isingWeight n J β S 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.isingWeight_updateEdge_oj  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- Weight ratio, "j-only" class: symmetric to `isingWeight_updateEdge_io`
+    via `updateEdge_comm`. -/
+@[blueprint "thm:rh-ruelle-nspinfull-isingweight-updateedge-oj"]
+lemma isingWeight_updateEdge_oj (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (i j : Fin n)
+    (hij : i ≠ j) (t : ℝ) (S : Finset (Fin n)) (hiS : i ∉ S) (hjS : j ∈ S) :
+    isingWeight n (updateEdge n J i j t) β S
+      = (Real.exp (-2 * β * t) : ℂ) * isingWeight n J β S 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.edge_step  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- **The contraction step.** If `isingZ n J β` is nonvanishing on the whole
+    polydisc, so is `isingZ n (updateEdge n J i j t) β`, for `i ≠ j` and
+    `t ≥ 0`. Proof: write `isingZ n J β z = A + B·zᵢ + C·zⱼ + D·zᵢzⱼ` via
+    `biaffine_split` (`A,B,C,D` are the four filtered sums of `isingWeight`,
+    depending only on the spectator coordinates); form
+    `Q(x,x',y,y') := (A+Bx+Cy+Dxy)·(1+ax'+ay'+x'y')` (a product of two
+    independently nonvanishing multi-affine forms, the second being the
+    already-proven 2-spin kernel `Full.single_edge_nonvanishing` with real
+    `a = exp(-2βt) ∈ (0,1]`); contract `(x,x') → u` via `asano_general`
+    (applied for each fixed `y,y'`), then contract `(y,y') → v` via
+    `asano_general` again; the result is exactly
+    `A + aB·u + aC·v + D·uv ≠ 0` on the bidisc, which — by the four
+    weight-ratio facts above, re-assembled through `biaffine_split` applied
+    to `updateEdge n J i j t` — is exactly `isingZ n (updateEdge n J i j t) β`
+    evaluated at `u = zᵢ, v = zⱼ`. -/
+@[blueprint "thm:rh-ruelle-nspinfull-edge-step"]
+theorem edge_step (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hZ : ∀ z : Fin n → ℂ, (∀ k, ‖z k‖ < 1) → isingZ n J β z ≠ 0)
+    (i j : Fin n) (hij : i ≠ j) (t : ℝ) (ht : 0 ≤ t) :
+    ∀ z : Fin n → ℂ, (∀ k, ‖z k‖ < 1) → isingZ n (updateEdge n J i j t) β z ≠ 0 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.ruelle_core_aux  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- **The induction engine.** Strong induction on the number `k` of nonzero
+    off-diagonal (ordered) pairs `(p,q)` of `J`: the base case `k = 0` means
+    `J` vanishes off the diagonal, so every cut sum is `0` and `isingZ`
+    collapses to the uncoupled product `∏(1+zᵢ)` (`uncoupled_nonvanishing`);
+    the step picks a nonzero pair `(i,j)`, zeroes it out via `updateEdge n J
+    i j (-(J i j))` (a symmetric, nonnegative matrix with strictly fewer
+    nonzero off-diagonal pairs), applies the induction hypothesis, and
+    restores the edge via `edge_step`. -/
+@[blueprint "thm:rh-ruelle-nspinfull-ruelle-core-aux"]
+theorem ruelle_core_aux (n : ℕ) (β : ℝ) (hβ : 0 < β) :
+    ∀ k : ℕ, ∀ (J : Fin n → Fin n → ℝ),
+      (Finset.univ.filter (fun r : Fin n × Fin n => r.1 ≠ r.2 ∧ J r.1 r.2 ≠ 0)).card = k →
+      (∀ p q, 0 ≤ J p q) → (∀ p q, J p q = J q p) →
+      ∀ z : Fin n → ℂ, (∀ m, ‖z m‖ < 1) → isingZ n J β z ≠ 0 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.ruelle_core  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-nspinfull-ruelle-core"]
+lemma ruelle_core (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ)
+    (hβ : 0 < β) (hJ_nonneg : ∀ i j, 0 ≤ J i j)
+    (hJ_symm : ∀ i j, J i j = J j i)
+    (z : Fin n → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    isingZ n J β z ≠ 0 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.ruelle_asano_factorization  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- **Ruelle-Asano factorization**: if the uncoupled product ∏(1+zᵢ) is
+    nonvanishing, then the Ising partition function is nonvanishing.
+    Proven from `ruelle_core` — the uncoupled-product hypothesis is not
+    needed by `ruelle_core` (which proves nonvanishing unconditionally
+    from the ferromagnetic structure), but is kept in the statement for
+    compatibility with `lee_yang_n_spin_ferromagnetic` below. -/
+@[blueprint "thm:rh-ruelle-nspinfull-ruelle-asano-factorization"]
+theorem ruelle_asano_factorization
+    (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJ_nonneg : ∀ i j, 0 ≤ J i j)
+    (hJ_symm : ∀ i j, J i j = J j i)
+    (z : Fin n → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    (Finset.univ.prod fun i => 1 + z i) ≠ 0 → isingZ n J β z ≠ 0 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-nspinfull-lee-yang-n-spin-ferromagnetic"]
+theorem lee_yang_n_spin_ferromagnetic
+    (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJ_nonneg : ∀ i j, 0 ≤ J i j)
+    (_hJ_le_one : ∀ i j, J i j ≤ 1)
+    (hJ_symm : ∀ i j, J i j = J j i)
+    (z : Fin n → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    isingZ n J β z ≠ 0 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.NSpinFull.lee_yang_at_level_167  [ns RH.Ruelle.NSpinFull]
+noncomputable section
+open Complex
+/-- **The framework's Lee-Yang at level 167 for n spins.**
+    Specialization to the Brandt matrix B_q(167):
+    - n = 15 (or H(p) for general p)
+    - J = normalized Brandt matrix (Eichler: nonneg, symm after normalization)
+    - β = inverse temperature
+    The partition function of the Ising model on B_q(167) is nonvanishing
+    inside the polydisc at every temperature. -/
+@[blueprint "thm:rh-ruelle-nspinfull-lee-yang-at-level-167"]
+theorem lee_yang_at_level_167
+    (J : Fin 15 → Fin 15 → ℝ) (β : ℝ) (hβ : 0 < β)
+    (hJ_nonneg : ∀ i j, 0 ≤ J i j)
+    (hJ_le_one : ∀ i j, J i j ≤ 1)
+    (hJ_symm : ∀ i j, J i j = J j i)
+    (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    isingZ 15 J β z ≠ 0 
+ RH.Ruelle.NSpinFull
+
+##### 34 RH.Ruelle.BrandtData.B167_threeRegular  [ns RH.Ruelle.BrandtData]
+section
+open Matrix
+/-- Every row of B₂(167) sums to 3.
+    This reflects the fact that the Eisenstein series at level 167 is an
+    eigenvector of T₂ with eigenvalue 2 + 1 = 3: summing row i gives the
+    total degree-2 ideal count from class i, which equals q + 1 = 3. -/
+@[blueprint "thm:rh-ruelle-brandtdata-b167-threeregular"]
+theorem B167_threeRegular : ∀ i : Fin 15, ∑ j : Fin 15, B167 i j = 3 
+ RH.Ruelle.BrandtData
+
+##### 34 RH.Ruelle.BrandtData.orbitA_kernel_ne_zero  [ns RH.Ruelle.BrandtData]
+section
+open Matrix
+/-- The orbit-a kernel vector is nonzero (it has nonzero entries at positions
+    4, 6, 7, 8). -/
+@[blueprint "thm:rh-ruelle-brandtdata-orbita-kernel-ne-zero"]
+theorem orbitA_kernel_ne_zero : orbitA_kernel ≠ 0 
+ RH.Ruelle.BrandtData
+
+##### 34 RH.Ruelle.BrandtData.orbitA_divisibility  [ns RH.Ruelle.BrandtData]
+section
+open Matrix
+/-- `(B₂(167)² + B₂(167) − I) · w = 0`.
+    This witnesses that the orbit-a polynomial T² + T − 1 divides the minimal
+    polynomial (and hence the characteristic polynomial) of B₂(167) over ℤ.
+    The roots 1/φ = (−1+√5)/2 and −φ = (−1−√5)/2 are genuine eigenvalues of
+    the Brandt matrix, confirming the golden-ratio structure of the Hecke
+    spectrum at level 167. -/
+@[blueprint "thm:rh-ruelle-brandtdata-orbita-divisibility"]
+theorem orbitA_divisibility :
+    (B167 ^ 2 + B167 - 1) *ᵥ orbitA_kernel = 0 
+ RH.Ruelle.BrandtData
+
+##### 34 RH.Ruelle.BrandtData.B167_eichler_relation  [ns RH.Ruelle.BrandtData]
+section
+open Matrix
+/-- **Eichler relation**: `B167 · D167 = D167 · B167ᵀ`. This is the algebraic
+    reason `3·D167 − B167·D167` (rather than `3·I − B167`) is the correct
+    symmetric object carrying the Ramanujan bound — see `DelignePSD167.lean`. -/
+@[blueprint "thm:rh-ruelle-brandtdata-b167-eichler-relation"]
+theorem B167_eichler_relation : B167 * D167 = D167 * B167ᵀ 
+ RH.Ruelle.BrandtData
+
+##### 34 RH.Ruelle.BrandtData.eichlerWeights_pos  [ns RH.Ruelle.BrandtData]
+section
+open Matrix
+/-- Every weight is (strictly) positive, so `D167` is positive definite as a
+    diagonal matrix. -/
+@[blueprint "thm:rh-ruelle-brandtdata-eichlerweights-pos"]
+theorem eichlerWeights_pos : ∀ i : Fin 15, 0 < eichlerWeights i 
+ RH.Ruelle.BrandtData
+
+##### 34 RH.Ruelle.Brandt167.B167_pair_sum_range  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex RH.Ruelle.BrandtData
+/-- The integer bound underlying `J167`'s range: every entry pair sum lies in `[0, 6]`.
+    Discharged by `decide` over the 225 concrete integer entries of `B167`. -/
+@[blueprint "thm:rh-ruelle-brandt167-b167-pair-sum-range"]
+theorem B167_pair_sum_range : ∀ i j : Fin 15, 0 ≤ B167 i j + B167 j i ∧ B167 i j + B167 j i ≤ 6 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.J167_symm  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-brandt167-j167-symm"]
+theorem J167_symm : ∀ i j : Fin 15, J167 i j = J167 j i 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.J167_nonneg  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-brandt167-j167-nonneg"]
+theorem J167_nonneg : ∀ i j : Fin 15, 0 ≤ J167 i j 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.J167_le_one  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-brandt167-j167-le-one"]
+theorem J167_le_one : ∀ i j : Fin 15, J167 i j ≤ 1 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.lee_yang_brandt167  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex RH.Ruelle.NSpinFull
+/-- **Lee-Yang at Brandt167**: the Ising partition function of the symmetrized, normalized
+    Brandt coupling `J167` is nonvanishing inside the polydisc at every temperature β > 0.
+    This is `lee_yang_at_level_167` specialized to `J167`; `ruelle_core` is proved (AsanoLemma + edge induction, 2026-09-03), so this is pure trio
+    (see `NSpinFull.lean`). -/
+@[blueprint "thm:rh-ruelle-brandt167-lee-yang-brandt167"]
+theorem lee_yang_brandt167 (β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ k, ‖z k‖ < 1) :
+    isingZ 15 J167 β z ≠ 0 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.isingZ_diag_eq_sum  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-brandt167-isingz-diag-eq-sum"]
+theorem isingZ_diag_eq_sum (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : ℂ) :
+    isingZ_diag n J β z =
+      (Finset.univ : Finset (Finset (Fin n))).sum
+        fun S => z ^ S.card * (isingWeight n J β S : ℂ) 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.isingWeight_compl  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex
+/-- Complement symmetry of the weight, from `J`'s symmetry: `weight(Sᶜ) = weight(S)`. -/
+@[blueprint "thm:rh-ruelle-brandt167-isingweight-compl"]
+theorem isingWeight_compl (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ_symm : ∀ i j, J i j = J j i)
+    (β : ℝ) (S : Finset (Fin n)) :
+    isingWeight n J β (Finset.univ \ S) = isingWeight n J β S 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.isingZ_diag_self_inversive  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex RH.Ruelle.Proof
+/-- **Self-inversivity of the diagonal Ising partition function**, for real symmetric `J`.
+    Proved directly from the `Finset`-sum definition: pairing each `S` with its complement
+    `Sᶜ` uses only `J`'s symmetry (`isingWeight_compl`) and elementary power arithmetic
+    (`pow_sub₀`). This is the hypothesis `zeros_on_unit_circle` needs. -/
+@[blueprint "thm:rh-ruelle-brandt167-isingz-diag-self-inversive"]
+theorem isingZ_diag_self_inversive (n : ℕ) (J : Fin n → Fin n → ℝ)
+    (hJ_symm : ∀ i j, J i j = J j i) (β : ℝ) :
+    ∀ z : ℂ, z ≠ 0 →
+      isingZ_diag n J β z = z ^ n * conj (isingZ_diag n J β (1 / conj z)) 
+ RH.Ruelle.Brandt167
+
+##### 34 RH.Ruelle.Brandt167.brandt167_zeros_on_circle  [ns RH.Ruelle.Brandt167]
+noncomputable section
+open Complex
+@[blueprint "thm:rh-ruelle-brandt167-brandt167-zeros-on-circle"]
+theorem brandt167_zeros_on_circle (β : ℝ) (hβ : 0 < β) :
+    ∀ z : ℂ, isingZ_diag 15 J167 β z = 0 → ‖z‖ = 1 
+ RH.Ruelle.Brandt167

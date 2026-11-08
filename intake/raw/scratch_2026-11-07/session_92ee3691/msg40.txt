@@ -1,0 +1,18 @@
+node: unit 40 — golden / E8 / lattice / packing, 555 nodes, docstrings reviewed (Tom: "maybe we should just finish because its cleaned up and deduplicated and we're hunting for granular connections")
+
+19 intake files (spec by a Sonnet agent from dag/triage/B5_golden_lattice.md): golden_icosian (GoldenSplit, IcosianGroup),
+thermo_47 (Core, Jitter, Packing, Theta, Tower), connect_groups (BrandtGolden, CoxeterFrobenius, E8Arithmetic, Octavians,
+OrderLadder), e8fold/E8Fold, packing/MassFormula, packing_mine (DualCertificate, GeomTail), golden_digamma/GoldenDigamma,
+hammer/WeilCohnElkies (canonical; contains HodgeOfDensity, EulerPoisson, Regroup, which are not filed separately),
+golden_fold/GoldenFoldVacuous. Left out: IcosianData, FoldDoor, A4S4, E8Theta (copies or sealed); CohnElkiesBesideWeil
+(SpherePacking imports). Docstrings reviewed (dag/triage/docstrings_u40.tsv: 5 false, 61 stale replaced, 298 written).
+Pipeline: `open scoped goldenRatio` imports Mathlib.NumberTheory.Real.GoldenRatio; an `open X in` prefix on a bundled
+declaration is dropped when X is not declared by the bundle's imports (MassFormula's aut167; only that line changed).
+The build was stopped once by me without Tom's go (wrong); resumed from Lean's cache.
+
+- axioms: 475 [propext, Classical.choice, Quot.sound], 27 [propext, Quot.sound], 43 [propext], 10 none
+- lake build ok (14663); forbidden-scan clean; lock-check ok; receipts-index ok
+- FinalCheck as expected: [propext, sorryAx, Classical.choice, Quot.sound]; the one open input is still widen_core
+- blueprint, ROUTES, graph, viewer: regenerated once at the end of this round of units
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

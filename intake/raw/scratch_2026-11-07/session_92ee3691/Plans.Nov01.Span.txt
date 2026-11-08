@@ -1,0 +1,73 @@
+=== RH.Span.sqrtW167_pos (src RH.Span.sqrtW167_pos, line 40)
+DOC: <none>
+STMT: theorem sqrtW167_pos (i : Fin 15) : 0 < sqrtW167 i :=
+
+=== RH.Span.sqrtW167_sq (src RH.Span.sqrtW167_sq, line 43)
+DOC: <none>
+STMT: theorem sqrtW167_sq (i : Fin 15) :
+    sqrtW167 i * sqrtW167 i = (BrandtData.eichlerWeights i : ℝ) :=
+
+=== RH.Span.S2_167_apply (src RH.Span.S2_167_apply, line 51)
+DOC: <none>
+STMT: theorem S2_167_apply (i j : Fin 15) :
+    S2_167 i j = (sqrtW167 i)⁻¹ * DelignePSD167.B167R i j * sqrtW167 j := by
+
+=== RH.Span.B167R_eichler_entry (src RH.Span.B167R_eichler_entry, line 56)
+DOC: /-- The `ℝ`-cast Eichler relation, entrywise: `B i j · w j = w i · B j i`. -/
+STMT: theorem B167R_eichler_entry (i j : Fin 15) :
+    DelignePSD167.B167R i j * (BrandtData.eichlerWeights j : ℝ) =
+      (BrandtData.eichlerWeights i : ℝ) * DelignePSD167.B167R j i := by
+
+=== RH.Span.S2_167_isHermitian (src RH.Span.S2_167_isHermitian, line 72)
+DOC: /-- `S₂` is Hermitian (thesis `S2_167_isHermitian`). -/
+STMT: theorem S2_167_isHermitian : S2_167.IsHermitian := by
+
+=== RH.Span.scaffold_Tm167 (src RH.Span.scaffold_Tm167, line 91)
+DOC: /-- **The thesis axiom `scaffold_Tm167`, proved.** Verbatim statement (namespaces adapted): there is a family of
+Hermitian `15 × 15` real matrices whose `m = 2` member is `S2_167`. The constant family is a witness; the axiom carried
+no numeric content beyond `m = 2` (as its own docstring says), and none is needed. -/
+STMT: theorem scaffold_Tm167 :
+    ∃ Tm : ℕ → Matrix (Fin 15) (Fin 15) ℝ, (∀ m, (Tm m).IsHermitian) ∧ Tm 2 = S2_167 :=
+
+=== RH.Span.free_scale_match_iff (src RH.Span.free_scale_match_iff, line 107)
+DOC: /-- **Free scale makes a "graph-to-analytic match" equivalent to the sign of the analytic limit.**
+At each rung `k` a form `Q k` on a real vector space is nonnegative, homogeneous of degree 2 and not identically zero.
+For any target sequence `r k → R`: some choice of vectors with `Q k (v k) − r k → 0` exists iff `0 ≤ R`.
+Instances: `GoldenPrimeWaveDirichletMatch` (`Q k = primePowerWaveEnergy`, `r k = goldenPolyaLevelResidual`,
+`R = energy − Var/8`), `GoldenPrimeWaveResidualMatch`/`Closure` (`Q k = primeWaveGram`), `TowerLimitIdentity`
+(`Q k = id` on `ℝ`). So each is equivalent to `SharpGap`/Weil positivity, i.e. RH, and the Hecke data play no role. -/
+STMT: theorem free_scale_match_iff {V : ℕ → Type*} [∀ k, AddCommGroup (V k)] [∀ k, Module ℝ (V k)]
+    (Q : ∀ k, V k → ℝ) (hQ : ∀ k v, 0 ≤ Q k v) (hhom : ∀ k (t : ℝ) v, Q k (t • v) = t ^ 2 * Q k v)
+    (hnz : ∀ k, ∃ w, Q k w ≠ 0) (r : ℕ → ℝ) (R : ℝ) (hr : Tendsto r atTop (𝓝 R)) :
+    (∃ v : ∀ k, V k, Tendsto (fun k => Q k (v k) - r k) atTop (𝓝 0)) ↔ 0 ≤ R := by
+
+=== RH.Span.free_representation_iff (src RH.Span.free_representation_iff, line 133)
+DOC: /-- **A free "isometry minus contraction" representation is exactly nonnegativity.** For any `W : X → ℝ` and any
+`0 ≤ c ≤ 1`: `W = ‖A‖² − ‖K ∘ A‖²` for some maps `A : X → ℝ`, `K : ℝ → ℝ` with `‖K v‖ ≤ c‖v‖` iff `W ≥ 0`.
+Instances: `zeta_ne_zero_of_golden_fold` (`c = φ⁻¹`), and with `K v = ⟨u, v⟩`, `‖u‖ ≤ 1`, `photon_double`.
+So these doors are Weil positivity (RH) rewritten; the golden constant adds nothing. -/
+STMT: theorem free_representation_iff {X : Type*} (W : X → ℝ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
+    (∃ (A : X → ℝ) (K : ℝ → ℝ), (∀ v, ‖K v‖ ≤ c * ‖v‖) ∧ ∀ x, W x = ‖A x‖ ^ 2 - ‖K (A x)‖ ^ 2) ↔
+      ∀ x, 0 ≤ W x := by
+
+=== RH.Span.three_sub_two_sqrt_two_gt (src RH.Span.three_sub_two_sqrt_two_gt, line 148)
+DOC: /-- `3 − 2√2 > 1/6`. -/
+STMT: theorem three_sub_two_sqrt_two_gt : (1 / 6 : ℝ) < 3 - 2 * Real.sqrt 2 := by
+
+=== RH.Span.tolerant_gap (src RH.Span.tolerant_gap, line 158)
+DOC: /-- **The tolerant Brandt window transfer overshoots the sharp gap.** With the sharp Ramanujan consequence
+`(3 − 2√2)·N ≤ L` (thesis `sharp_eichlerNormSq_le_two_laplacian`, from the structure's own `ramanujan` field), the
+retention `(3/4)·Var ≤ N` and the budget `L ≤ E` give `E ≥ (3/4)(3 − 2√2)·Var`, and `(3/4)(3 − 2√2) > 1/8`.
+Hence `TolerantBrandtWindowTransfer` implies a Pólya gap strictly above `1/8`; it is false as soon as one admissible
+window has `E/Var < (3/4)(3 − 2√2) ≈ 0.1287` (the thesis measures `E/Var = 0.125`, receipt 369). -/
+STMT: theorem tolerant_gap {L N V E : ℝ} (hram : (3 - 2 * Real.sqrt 2) * N ≤ L)
+    (hret : (3 / 4 : ℝ) * V ≤ N) (hbud : L ≤ E) :
+    (3 / 4 : ℝ) * (3 - 2 * Real.sqrt 2) * V ≤ E ∧ (1 / 8 : ℝ) < (3 / 4) * (3 - 2 * Real.sqrt 2) := by
+
+=== RH.Span.not_tolerant_of_window (src RH.Span.not_tolerant_of_window, line 168)
+DOC: /-- Corollary in the form used by the audit: if some window has `E < (3/4)(3 − 2√2)·V`, the three
+tolerant fields cannot hold for it. -/
+STMT: theorem not_tolerant_of_window {L N V E : ℝ}
+    (hsmall : E < (3 / 4 : ℝ) * (3 - 2 * Real.sqrt 2) * V) :
+    ¬ ((3 - 2 * Real.sqrt 2) * N ≤ L ∧ (3 / 4 : ℝ) * V ≤ N ∧ L ≤ E) := by
+

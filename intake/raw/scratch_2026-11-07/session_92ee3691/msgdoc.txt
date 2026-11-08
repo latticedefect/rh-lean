@@ -1,0 +1,10 @@
+docstrings: units 34-39 proof-path text cleaned, 764 statements, docstrings only (Tom: "no poison or garbage in the doc strings", "fix and change it please clean this up", "Yes, commit them")
+
+The " Proof path: ..." sentence of these statements was the raw triage route/role text ("NEW-door", "proved; d≥3 open",
+"sealed", "not in ROUTES", file names). Each of the 500 distinct texts was rewritten by review into the door it serves
+and the statement's role, or removed where no door uses it (dag/triage/proofpath_fix_u34_39.tsv, applied by
+scripts/pipeline/docfix.py). One unit-34 docstring loses a file reference. Every file with its docstrings removed is
+byte-identical before and after: no statement changed. statements.lock regenerated; lake build ok; FinalCheck unchanged.
+All filed units (33-42) now pass the docstring lint.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

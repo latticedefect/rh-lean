@@ -1,0 +1,29 @@
+FILE intake/raw/plans_2026-11-01/bridge_port/GramPhotonSplit.lean 180
+L52 [def] RH.Bridge.GramPhotonSplit.photon 
+L54 [theorem] RH.Bridge.GramPhotonSplit.inner_photon_left  || NEW 
+   theorem inner_photon_left (v : ι → E) (A B : E) : ⟪photon v A, B⟫_ℂ = ∑ c, ⟪A, v c⟫_ℂ * ⟪v c, B⟫_ℂ 
+   DOC:
+L61 [theorem] RH.Bridge.GramPhotonSplit.inner_photon_right  || NEW 
+   theorem inner_photon_right (v : ι → E) (A B : E) : ⟪A, photon v B⟫_ℂ = ∑ c, ⟪A, v c⟫_ℂ * ⟪v c, B⟫_ℂ 
+   DOC:
+L68 [theorem] RH.Bridge.GramPhotonSplit.inner_photon_photon  || NEW 
+   theorem inner_photon_photon {v : ι → E} (hv : Orthonormal ℂ v) (A B : E) : ⟪photon v A, photon v B⟫_ℂ = ∑ c, ⟪A, v c⟫_ℂ * ⟪v c, B⟫_ℂ 
+   DOC:
+L76 [theorem] RH.Bridge.GramPhotonSplit.inner_eq_photon_add_cusp  || NEW 
+   theorem inner_eq_photon_add_cusp {v : ι → E} (hv : Orthonormal ℂ v) (A B : E) : ⟪A, B⟫_ℂ = (∑ c, ⟪A, v c⟫_ℂ * ⟪v c, B⟫_ℂ) + ⟪A - photon v A, B - photon v B⟫_ℂ 
+   DOC:/-- **The exact photon split, no cross term.** -/
+L83 [theorem] RH.Bridge.GramPhotonSplit.norm_sq_cusp  || NEW 
+   theorem norm_sq_cusp {v : ι → E} (hv : Orthonormal ℂ v) (A : E) : ‖A - photon v A‖ ^ 2 = ‖A‖ ^ 2 - ∑ c, ‖⟪v c, A⟫_ℂ‖ ^ 2 
+   DOC:/-- **Bessel:** the cusp Gram is the Gram with the photon energy removed exactly. -/
+L99 [theorem] RH.Bridge.GramPhotonSplit.photon_energy_le  || NEW 
+   theorem photon_energy_le {v : ι → E} (hv : Orthonormal ℂ v) (A : E) : ∑ c, ‖⟪v c, A⟫_ℂ‖ ^ 2 ≤ ‖A‖ ^ 2 
+   DOC:
+L105 [theorem] RH.Bridge.GramPhotonSplit.norm_inner_le_split  || NEW 
+   theorem norm_inner_le_split {v : ι → E} (hv : Orthonormal ℂ v) (A B : E) : ‖⟪A, B⟫_ℂ‖ ≤ Real.sqrt (∑ c, ‖⟪v c, A⟫_ℂ‖ ^ 2) * Real.sqrt (∑ c, ‖⟪v c, B⟫_ℂ‖ ^ 2) + ‖A - photon v A‖ * ‖B - photon v B‖ 
+   DOC:/-- **Cauchy–Schwarz after the split.** -/
+L121 [theorem] RH.Bridge.GramPhotonSplit.low_bound_of_split  || NEW 
+   theorem low_bound_of_split {v : ι → E} (hv : Orthonormal ℂ v) (A B : E) {D X R ρ : ℝ} (hD : 0 ≤ D) (hX : 0 ≤ X) (hR : 0 ≤ R) (_hρ : 0 ≤ ρ) (hcusp : ‖A - photon v A‖ ^ 2 ≤ D) (hph : ∑ c, ‖⟪v c, A⟫_ℂ‖ ^ 2 ≤ D * X) (hrow : ‖B‖ ^ 2 ≤ R) (hrowph : ∑ c, ‖⟪v c, B⟫_ℂ‖ ^ 2 ≤ ρ * R) : ‖⟪A, B⟫_ℂ‖ ≤ Real.sqrt (D * R) * (Real.sqrt (X * ρ) + 1) 
+   DOC:/-- **The low bound after the split.** Cusp Gram `≤ D`, photon Gram `≤ D·X`, rows `≤ R`, rows' photon energy `≤ ρ·R`. -/
+L147 [theorem] RH.Bridge.GramPhotonSplit.low_exponent_of_split  || NEW 
+   theorem low_exponent_of_split {v : ι → E} (hv : Orthonormal ℂ v) (A B : E) {Z d b M' κ : ℝ} (hZ : 1 ≤ Z) (hcusp : ‖A - photon v A‖ ^ 2 ≤ Z ^ d) (hph : ∑ c, ‖⟪v c, A⟫_ℂ‖ ^ 2 ≤ Z ^ d * Z ^ (b / 6)) (hrow : ‖B‖ ^ 2 ≤ Z ^ M') (hrowph : ∑ c, ‖⟪v c, B⟫_ℂ‖ ^ 2 ≤ Z ^ (-κ) * Z ^ M') : ‖⟪A, B⟫_ℂ‖ ≤ 2 * Z ^ ((d + M') / 2 + max 0 (b / 12 - κ / 2)) 
+   DOC:/-- **The low exponent after the split**, in OpenAI's exponents: cusp Gram `Z^d`, photon factor `X = Z^{b/6}` (the exceptional count `P_a^{1/6}`), rows `Z^{M'}`, rows' photon fraction `ρ = Z^{−κ}`. -/

@@ -1,0 +1,626 @@
+=== RH.FoldOrbits.spinAxis_shift
+NODOC
+theorem spinAxis_shift (D : ℝ) : spinAxis D - 1 / 2 = D / 2 - 1 := by unfold spinAxis; ring
+=== RH.FoldOrbits.spinAxis_midpoint
+NODOC
+theorem spinAxis_midpoint (D : ℝ) : (1 / 2 + spinAxis D) / 2 = D / 4 := by unfold spinAxis; ring
+=== RH.FoldOrbits.spinAxis_eight
+NODOC
+theorem spinAxis_eight : spinAxis 8 = 7 / 2 := by unfold spinAxis; norm_num
+=== RH.FoldOrbits.spinAxis_four
+NODOC
+theorem spinAxis_four : spinAxis 4 = 3 / 2 := by unfold spinAxis; norm_num
+=== RH.FoldOrbits.spinAxis_two
+NODOC
+theorem spinAxis_two : spinAxis 2 = 1 / 2 := by unfold spinAxis; norm_num
+=== RH.FoldOrbits.spinAxis_sixteen
+NODOC
+theorem spinAxis_sixteen : spinAxis 16 = 15 / 2 := by unfold spinAxis; norm_num
+=== RH.FoldOrbits.spinAxis_twentyfour
+NODOC
+theorem spinAxis_twentyfour : spinAxis 24 = 23 / 2 := by unfold spinAxis; norm_num
+=== RH.FoldOrbits.rungM_eq_spin
+NODOC
+theorem rungM_eq_spin (D : ℝ) (w : ℂ) :
+    rungM D w = riemannZeta w * riemannZeta (w - ((spinAxis D - 1 / 2 : ℝ) : ℂ)) := by
+=== RH.FoldOrbits.rungM_copy_zero
+DOC: /-- A zero `ρ` of `ζ` is copied to `ρ + (S − ½)`: a zero of `M_D` (on `Re = S` when `Re ρ = ½`). -/
+theorem rungM_copy_zero (D : ℝ) {ρ : ℂ} (hρ : riemannZeta ρ = 0) :
+    rungM D ρ = 0 ∧ rungM D (ρ + ((spinAxis D - 1 / 2 : ℝ) : ℂ)) = 0 := by
+=== RH.FoldOrbits.copy_re
+NODOC
+theorem copy_re (D : ℝ) (ρ : ℂ) :
+    (ρ + ((spinAxis D - 1 / 2 : ℝ) : ℂ)).re = ρ.re + (spinAxis D - 1 / 2) := by simp
+=== RH.FoldOrbits.rungDefinite_iff
+NODOC
+theorem rungDefinite_iff (D : ℝ) :
+    RungDefinite D ↔ ∀ t : ℝ, riemannZeta ((D : ℂ) / 4 + t * I) ≠ 0 ∧
+      riemannZeta (1 - (D : ℂ) / 4 + t * I) ≠ 0 := by
+=== RH.FoldOrbits.rungDefinite_iff_completed
+DOC: /-- On the midpoint line (`D > 0`) the completed multiplier vanishes iff `M_D` does. -/
+theorem rungDefinite_iff_completed {D : ℝ} (hD : 0 < D) :
+    RungDefinite D ↔ ∀ t : ℝ, completedRung D ((D : ℂ) / 4 + t * I) ≠ 0 := by
+=== RH.FoldOrbits.zeta_ne_zero_of_re_nonpos
+DOC: /-- `ζ` has no zero in `Re s ≤ 0` other than the trivial ones. -/
+theorem zeta_ne_zero_of_re_nonpos {s : ℂ} (h : s.re ≤ 0) (htriv : ¬∃ n : ℕ, s = -2 * (n + 1)) :
+    riemannZeta s ≠ 0 := by
+=== RH.FoldOrbits.zeta_ne_zero_of_rh
+DOC: /-- Under RH, `ζ` has no zero with `0 ≤ Re s`, `Re s ≠ ½`. -/
+theorem zeta_ne_zero_of_rh (hRH : RiemannHypothesis) {s : ℂ} (h0 : 0 ≤ s.re) (hne : s.re ≠ 1 / 2) :
+    riemannZeta s ≠ 0 := by
+=== RH.FoldOrbits.rungDefinite_gt_four_iff
+NODOC
+theorem rungDefinite_gt_four_iff {D : ℝ} (hD : 4 < D) :
+    RungDefinite D ↔ ∀ n : ℕ, D ≠ 8 * n + 12 := by
+=== RH.FoldOrbits.rungDefinite_of_gt_four
+DOC: /-- **Base.**  For `D > 4`, `RungDefinite D` unless `D = 8n + 12` (trivial zero on the axis). -/
+theorem rungDefinite_of_gt_four {D : ℝ} (hD : 4 < D) (hex : ∀ n : ℕ, D ≠ 8 * n + 12) :
+    RungDefinite D := (rungDefinite_gt_four_iff hD).2 hex
+=== RH.FoldOrbits.rungDefinite_of_mem_Ioc_four_five
+NODOC
+theorem rungDefinite_of_mem_Ioc_four_five {D : ℝ} (h1 : 4 < D) (h2 : D ≤ 4 + 1) : RungDefinite D := by
+=== RH.FoldOrbits.not_rungDefinite_twelve_add
+NODOC
+theorem not_rungDefinite_twelve_add (n : ℕ) : ¬ RungDefinite (8 * n + 12) := by
+=== RH.FoldOrbits.rungDefinite_of_rh
+NODOC
+theorem rungDefinite_of_rh (hRH : RiemannHypothesis) {D : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) :
+    RungDefinite D := by
+=== RH.FoldOrbits.rh_of_rungDefinite
+NODOC
+theorem rh_of_rungDefinite (h : ∀ D : ℝ, 2 < D → D ≤ 4 → RungDefinite D) : RiemannHypothesis := by
+=== RH.FoldOrbits.rh_of_foldStep
+DOC: /-- **The door is RH-strength, upward direction.** -/
+theorem rh_of_foldStep (hF : FoldStep) : RiemannHypothesis := by
+=== RH.FoldOrbits.foldStep_of_rh
+NODOC
+theorem foldStep_of_rh (hRH : RiemannHypothesis) : FoldStep := by
+=== RH.FoldOrbits.foldStep_iff_rh
+NODOC
+theorem foldStep_iff_rh : FoldStep ↔ RiemannHypothesis := ⟨rh_of_foldStep, foldStep_of_rh⟩
+=== RH.FoldOrbits.foldStepPointwise_of_foldStep
+NODOC
+theorem foldStepPointwise_of_foldStep (hF : FoldStep) : FoldStepPointwise := by
+=== RH.FoldOrbits.spinAxis_sub_half
+DOC: /-- The shift `S − ½ = D/2 − 1` carrying the first copy of `ζ` to the second. -/
+theorem spinAxis_sub_half (D : ℝ) : spinAxis D - 1 / 2 = D / 2 - 1 := spinAxis_shift D
+=== RH.FoldOrbits.StripZero.one_sub
+DOC: /-- A strip zero reflects: `ζ(1 − ρ) = 0`. -/
+theorem StripZero.one_sub {ρ : ℂ} (h : StripZero ρ) : StripZero (1 - ρ) := by
+=== RH.FoldOrbits.StripZero.conj
+DOC: /-- A strip zero conjugates: `ζ(ρ̄) = 0`. -/
+theorem StripZero.conj {ρ : ℂ} (h : StripZero ρ) : StripZero ((starRingEnd ℂ) ρ) := by
+=== RH.FoldOrbits.mem_rungOrbit
+NODOC
+theorem mem_rungOrbit {D : ℝ} {ρ w : ℂ} :
+    w ∈ rungOrbit D ρ ↔ w ∈ zetaOrbit ρ ∨ w - ((spinAxis D - 1 / 2 : ℝ) : ℂ) ∈ zetaOrbit ρ := by
+=== RH.FoldOrbits.zetaOrbit_zero
+DOC: /-- Every point of the orbit is a zero of `M_D`, if `ρ` is a strip zero. -/
+theorem zetaOrbit_zero {ρ w : ℂ} (hρ : StripZero ρ) (hw : w ∈ zetaOrbit ρ) : riemannZeta w = 0 := by
+=== RH.FoldOrbits.rungM_zero_of_mem_rungOrbit
+NODOC
+theorem rungM_zero_of_mem_rungOrbit (D : ℝ) {ρ w : ℂ} (hρ : StripZero ρ) (hw : w ∈ rungOrbit D ρ) :
+    rungM D w = 0 := by
+=== RH.FoldOrbits.re_image_rungOrbit
+DOC: /-- The real parts of the orbit of `ρ` are exactly the four lines of `ρ.re`. -/
+theorem re_image_rungOrbit (D : ℝ) (ρ : ℂ) :
+    (fun w : ℂ => w.re) '' rungOrbit D ρ = orbitLines D ρ.re := by
+=== RH.FoldOrbits.orbitLines_onAxis
+DOC: /-- **On-axis orbits.**  A zero on the critical line (`β = ½`) occupies exactly the two spin axes `{½, S}`. -/
+theorem orbitLines_onAxis (D : ℝ) : orbitLines D (1 / 2) = {1 / 2, spinAxis D} := by
+=== RH.FoldOrbits.orbitLines_reflect
+DOC: /-- The lines of the orbit are symmetric about the midpoint `D/4`: `x ↦ D/2 − x` permutes them. -/
+theorem orbitLines_reflect {D β x : ℝ} (hx : x ∈ orbitLines D β) : D / 2 - x ∈ orbitLines D β := by
+=== RH.FoldOrbits.midpoint_mem_orbitLines_iff
+DOC: /-- **The midpoint meets an orbit exactly at `D = 4β` or `D = 4(1 − β)`.** -/
+theorem midpoint_mem_orbitLines_iff (D β : ℝ) :
+    D / 4 ∈ orbitLines D β ↔ D = 4 * β ∨ D = 4 * (1 - β) := by
+=== RH.FoldOrbits.rungOrbit_meets_midpoint_iff
+DOC: /-- The same statement for the orbit of a complex zero `ρ`: the orbit has a point on the midpoint line
+iff `D = 4β` or `D = 4(1 − β)`, `β = Re ρ`. -/
+theorem rungOrbit_meets_midpoint_iff (D : ℝ) (ρ : ℂ) :
+    (∃ w ∈ rungOrbit D ρ, w.re = D / 4) ↔ D = 4 * ρ.re ∨ D = 4 * (1 - ρ.re) := by
+=== RH.FoldOrbits.onAxis_not_meets_midpoint
+DOC: /-- An on-axis orbit never meets the midpoint, except at `D = 2` where the three lines coincide. -/
+theorem onAxis_not_meets_midpoint {D : ℝ} (hD : D ≠ 2) :
+    D / 4 ∉ orbitLines D (1 / 2) := by
+=== RH.FoldOrbits.orbitLines_nodup_iff
+DOC: /-- The four lines are pairwise distinct exactly when the zero is off the critical line, `D ≠ 2`, and the
+midpoint `D/4` is not one of the lines (`D ≠ 4β`, `D ≠ 4(1 − β)`): the two pairs of lines cross at `D/4`. -/
+theorem orbitLines_nodup_iff (D β : ℝ) :
+    [β, 1 - β, β + (spinAxis D - 1 / 2), spinAxis D + 1 / 2 - β].Nodup ↔
+      β ≠ 1 / 2 ∧ D ≠ 2 ∧ D ≠ 4 * β ∧ D ≠ 4 * (1 - β) := by
+=== RH.FoldOrbits.orbitLines_not_subset_of_offAxis
+DOC: /-- An off-axis orbit is not contained in the spin axes `{½, S}`. -/
+theorem orbitLines_not_subset_of_offAxis {D β : ℝ} (hβ : β ≠ 1 / 2) :
+    ¬ orbitLines D β ⊆ {1 / 2, spinAxis D} := by
+=== RH.FoldOrbits.rungRefl_invol
+NODOC
+theorem rungRefl_invol (D : ℝ) (w : ℂ) : rungRefl D (rungRefl D w) = w := by
+=== RH.FoldOrbits.rungRefl_conj
+NODOC
+theorem rungRefl_conj (D : ℝ) (w : ℂ) :
+    rungRefl D ((starRingEnd ℂ) w) = (starRingEnd ℂ) (rungRefl D w) := by
+=== RH.FoldOrbits.re_rungRefl
+NODOC
+theorem re_rungRefl (D : ℝ) (w : ℂ) : (rungRefl D w).re = D / 2 - w.re := by
+=== RH.FoldOrbits.rungRefl_axes
+DOC: /-- `σ` fixes the midpoint line `Re = D/4` (as a set of real parts) and swaps `½ ↔ S`. -/
+theorem rungRefl_axes (D : ℝ) :
+    D / 2 - D / 4 = D / 4 ∧ D / 2 - 1 / 2 = spinAxis D ∧ D / 2 - spinAxis D = 1 / 2 := by
+=== RH.FoldOrbits.rungM_rungRefl
+DOC: /-- The second factor of `M_D` at `σ w` is the first factor of `M_D` at `1 − w`, and vice versa. -/
+theorem rungM_rungRefl (D : ℝ) (w : ℂ) :
+    rungM D (rungRefl D w) = riemannZeta ((D : ℂ) / 2 - w) * riemannZeta (1 - w) := by
+=== RH.FoldOrbits.rungM_rungRefl_zero
+DOC: /-- **`σ` preserves the strip zeros of `M_D`.**  If `M_D(w) = 0` through a strip zero of either factor,
+then `M_D(D/2 − w) = 0`. -/
+theorem rungM_rungRefl_zero (D : ℝ) {w : ℂ}
+    (h : StripZero w ∨ StripZero (w - (D : ℂ) / 2 + 1)) : rungM D (rungRefl D w) = 0 := by
+=== RH.FoldOrbits.rungRefl_mem_rungOrbit
+DOC: /-- The orbit of `ρ` is stable under `σ`. -/
+theorem rungRefl_mem_rungOrbit {D : ℝ} {ρ w : ℂ} (hw : w ∈ rungOrbit D ρ) :
+    rungRefl D w ∈ rungOrbit D ρ := by
+=== RH.FoldOrbits.conj_mem_rungOrbit
+DOC: /-- The orbit of `ρ` is stable under conjugation. -/
+theorem conj_mem_rungOrbit {D : ℝ} {ρ w : ℂ} (hw : w ∈ rungOrbit D ρ) :
+    (starRingEnd ℂ) w ∈ rungOrbit D ρ := by
+=== RH.FoldOrbits.rungOrbit_eq_grp_union
+DOC: /-- The orbit generated by a strip zero `ρ` is the union of the `⟨σ, c⟩`-orbits of `ρ` and of `1 − ρ`
+(`1 − ρ` is `ρ` moved by the zeta-side functional equation, which is not a symmetry of `M_D`). -/
+theorem rungOrbit_eq_grp_union (D : ℝ) (ρ : ℂ) :
+    rungOrbit D ρ = grpOrbit D ρ ∪ grpOrbit D (1 - ρ) := by
+=== RH.FoldOrbits.onAxes_iff
+DOC: /-- **An orbit is on the spin axes iff its zero is on the critical line**, for every `D`. -/
+theorem onAxes_iff (D : ℝ) (ρ : ℂ) : OnAxes D ρ ↔ ρ.re = 1 / 2 := by
+=== RH.FoldOrbits.rh_iff_strip
+DOC: /-- `RiemannHypothesis` is exactly "every strip zero is on the critical line". -/
+theorem rh_iff_strip : RiemannHypothesis ↔ ∀ ρ : ℂ, StripZero ρ → ρ.re = 1 / 2 := by
+=== RH.FoldOrbits.noSplit_iff_rh
+DOC: /-- **`NoSplit D` is RiemannHypothesis**, at every rung `D`. -/
+theorem noSplit_iff_rh (D : ℝ) : NoSplit D ↔ RiemannHypothesis := by
+=== RH.FoldOrbits.meets_midpoint_offAxis
+DOC: /-- An orbit that meets the midpoint of a rung `D ≠ 2` is off-axis. -/
+theorem meets_midpoint_offAxis {D : ℝ} (hD : D ≠ 2) {ρ : ℂ}
+    (h : ∃ w ∈ rungOrbit D ρ, w.re = D / 4) : ¬ OnAxes D ρ := by
+=== RH.FoldOrbits.orbitDefinite_iff_not_mem_badRungs
+NODOC
+theorem orbitDefinite_iff_not_mem_badRungs (D : ℝ) : OrbitDefinite D ↔ D ∉ badRungs := by
+=== RH.FoldOrbits.orbitDefinite_of_four_le
+NODOC
+theorem orbitDefinite_of_four_le {D : ℝ} (h : 4 ≤ D) : OrbitDefinite D := by
+=== RH.FoldOrbits.rungDefinite_four
+NODOC
+theorem rungDefinite_four : RungDefinite 4 := by
+=== RH.FoldOrbits.rungDefinite_iff_orbitDefinite
+DOC: /-- **Definiteness is orbit-definiteness**, for `0 < D ≤ 5`. -/
+theorem rungDefinite_iff_orbitDefinite {D : ℝ} (h0 : 0 < D) (h5 : D ≤ 5) :
+    RungDefinite D ↔ OrbitDefinite D := by
+=== RH.FoldOrbits.orbitFoldStep_iff_foldStep
+NODOC
+theorem orbitFoldStep_iff_foldStep : OrbitFoldStep ↔ FoldStep := by
+=== RH.FoldOrbits.foldStep_iff_noSplit
+DOC: /-- **`FoldStep` = "no orbit splits off the spin axes".**  Equivalent, in order: the orbitwise fold step, the
+fold step, RiemannHypothesis, `NoSplit D` at every rung of `(2, 4]` (and then at every `D`). -/
+theorem foldStep_iff_noSplit : FoldStep ↔ ∀ D : ℝ, 2 < D → D ≤ 4 → NoSplit D := by
+=== RH.FoldOrbits.rh_iff_no_badRung
+DOC: /-- The same, through the bad rungs: RH iff no rung of `(2, 4]` is bad. -/
+theorem rh_iff_no_badRung : RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → D ≤ 4 → D ∉ badRungs := by
+=== RH.FoldOrbits.badRung_offAxis
+DOC: /-- A bad rung `D ∈ (2, 4)` is carried by an off-axis orbit: some strip zero with `Re ≠ ½` has `D/4` as one
+of its four lines. -/
+theorem badRung_offAxis {D : ℝ} (hD : D ∈ badRungs) (h2 : D ≠ 2) :
+    ∃ ρ : ℂ, StripZero ρ ∧ ρ.re ≠ 1 / 2 ∧ D / 4 ∈ orbitLines D ρ.re := by
+=== RH.FoldOrbits.cuspLine_eq_midpoint
+DOC: /-- The critical line of a weight-`k` form, `k/2`, is the midpoint `D/4`. -/
+theorem cuspLine_eq_midpoint (D : ℝ) : rungWeight D / 2 = D / 4 := by unfold rungWeight; ring
+=== RH.FoldOrbits.threeAxes_order
+DOC: /-- The three axes are ordered `½ < D/4 < S` for `D > 2`, and `D/4` is their midpoint. -/
+theorem threeAxes_order {D : ℝ} (hD : 2 < D) : 1 / 2 < D / 4 ∧ D / 4 < spinAxis D := by
+=== RH.FoldOrbits.threeAxes_equidistant
+NODOC
+theorem threeAxes_equidistant (D : ℝ) : spinAxis D - D / 4 = D / 4 - 1 / 2 := by
+=== RH.FoldOrbits.threeAxes_merge_iff
+DOC: /-- The three axes coincide pairwise only at `D = 2` (and then all three are `½`). -/
+theorem threeAxes_merge_iff (D : ℝ) :
+    (1 / 2 = D / 4 ↔ D = 2) ∧ (D / 4 = spinAxis D ↔ D = 2) ∧ (1 / 2 = spinAxis D ↔ D = 2) := by
+=== RH.FoldOrbits.threeAxes_distinct
+NODOC
+theorem threeAxes_distinct {D : ℝ} (hD : D ≠ 2) : 1 / 2 ≠ D / 4 ∧ D / 4 ≠ spinAxis D ∧ 1 / 2 ≠ spinAxis D :=
+=== RH.FoldOrbits.cuspReflection_eq_rungRefl
+DOC: /-- The cusp-form functional equation `s ↦ k − s` is the rung reflection `σ_D` at `D = 2k`. -/
+theorem cuspReflection_eq_rungRefl (k : ℤ) (s : ℂ) :
+    (k : ℂ) - s = rungRefl (2 * (k : ℝ)) s := by
+=== RH.FoldOrbits.rungRefl_fixed_iff
+DOC: /-- A real part is fixed by `σ_D` iff it is the midpoint `D/4`; `σ_D` swaps `½` and `S`. -/
+theorem rungRefl_fixed_iff (D : ℝ) (s : ℂ) : (rungRefl D s).re = s.re ↔ s.re = D / 4 := by
+=== RH.FoldOrbits.onAxis_moved
+DOC: /-- An on-axis zero (`Re = ½`) is moved off its line by `σ_D` unless `D = 2`: the Eisenstein zero lines
+are swapped, not fixed. -/
+theorem onAxis_moved {D : ℝ} (hD : D ≠ 2) {ρ : ℂ} (h : ρ.re = 1 / 2) :
+    (rungRefl D ρ).re = spinAxis D ∧ (rungRefl D ρ).re ≠ ρ.re := by
+=== RH.FoldOrbits.term_pow_eq
+NODOC
+theorem term_pow_eq (m : ℕ) (w : ℂ) :
+    LSeries.term (fun n : ℕ => ((ArithmeticFunction.pow m n : ℕ) : ℂ)) w =
+      LSeries.term (fun n : ℕ => ((ArithmeticFunction.zeta n : ℕ) : ℂ)) (w - m) := by
+=== RH.FoldOrbits.eis_dirichlet
+DOC: /-- **`Σ σ_m(n) n^{-w} = ζ(w) ζ(w − m)`** for `Re w > m + 1`. -/
+theorem eis_dirichlet (m : ℕ) {w : ℂ} (hw : (m : ℝ) + 1 < w.re) :
+    LSeries (fun n : ℕ => ((ArithmeticFunction.sigma m n : ℕ) : ℂ)) w =
+      riemannZeta w * riemannZeta (w - m) := by
+=== RH.FoldOrbits.rungM_eq_LSeries_sigma
+DOC: /-- **The rung function at `D = 2k` is the Eisenstein `L`-series of weight `k`:**
+`M_{2k}(w) = Σ σ_{k−1}(n) n^{-w}` for `Re w > k`.  (The `q`-expansion coefficients of the weight-`k`
+Eisenstein series are `σ_{k−1}(n)` up to normalisation, Mathlib `tsum_eisSummand_eq_tsum_sigma_mul_cexp_pow`.) -/
+theorem rungM_eq_LSeries_sigma (k : ℕ) (hk : 1 ≤ k) {w : ℂ} (hw : (k : ℝ) < w.re) :
+    rungM (2 * (k : ℝ)) w = LSeries (fun n : ℕ => ((ArithmeticFunction.sigma (k - 1) n : ℕ) : ℂ)) w := by
+=== RH.FoldOrbits.levelOne_funcEq
+DOC: /-- **The functional equation of a level-one cusp form** (weight `k > 0`): `Λ(k − s) = i^k Λ(s)`.
+Mathlib has the completed `L`-function `ModularForm.Λ` and the abstract Mellin functional equation;
+this is the level-one specialisation (`f ∣[k] S = f`, so the dual Fricke pair is the pair itself). -/
+theorem levelOne_funcEq {k : ℤ} (hk : 0 < k) (f : CuspForm 𝒮ℒ k) (s : ℂ) :
+    ModularForm.Λ hk f ((k : ℂ) - s) = Complex.I ^ k * ModularForm.Λ hk f s := by
+=== RH.FoldOrbits.levelOne_Λ_zero_iff
+DOC: /-- The zeros of `Λ(f, ·)` are symmetric under the rung reflection `σ_{2k}`. -/
+theorem levelOne_Λ_zero_iff {k : ℤ} (hk : 0 < k) (f : CuspForm 𝒮ℒ k) (s : ℂ) :
+    ModularForm.Λ hk f (rungRefl (2 * (k : ℝ)) s) = 0 ↔ ModularForm.Λ hk f s = 0 := by
+=== RH.FoldOrbits.levelOne_L_zero_iff
+DOC: /-- For `Re s > 0` the `L`-function `L(f, s)` and the completed `Λ(f, s)` have the same zeros. -/
+theorem levelOne_L_zero_iff {k : ℤ} (hk : 0 < k) (f : CuspForm 𝒮ℒ k) {s : ℂ} (hs : 0 < s.re) :
+    ModularForm.L hk f s = 0 ↔ ModularForm.Λ hk f s = 0 := by
+=== RH.FoldOrbits.levelOne_L_zero_symm
+DOC: /-- **The zeros of `L(f, ·)` in the strip `0 < Re s < k` are symmetric under `σ_{2k}`**: the reflection
+`s ↦ k − s`, whose only fixed line is `Re s = k/2 = D/4`. -/
+theorem levelOne_L_zero_symm {k : ℤ} (hk : 0 < k) (f : CuspForm 𝒮ℒ k) {s : ℂ}
+    (h0 : 0 < s.re) (hk' : s.re < k) :
+    ModularForm.L hk f s = 0 ↔ ModularForm.L hk f (rungRefl (2 * (k : ℝ)) s) = 0 := by
+=== RH.FoldOrbits.lambdaGRH_fixed
+DOC: /-- Under `LambdaGRH` all zeros of `Λ(f,·)` are fixed (as to their line) by `σ_{2k}`, in contrast with the
+Eisenstein zeros (`onAxis_moved`). -/
+theorem lambdaGRH_fixed {k : ℤ} (hk : 0 < k) (f : CuspForm 𝒮ℒ k) (H : LambdaGRH hk f) {s : ℂ}
+    (hs : ModularForm.Λ hk f s = 0) : (rungRefl (2 * (k : ℝ)) s).re = s.re := by
+=== RH.FoldOrbits.discriminant_funcEq
+DOC: /-- **Weight 12, `D = 24`.**  Ramanujan's `Δ` (Leech lattice, `D = 24`): `Λ(Δ, 12 − s) = Λ(Δ, s)`; its
+critical line is `Re s = 6 = 24/4`; the Eisenstein lines of the same rung are `½` and `S = 23/2`. -/
+theorem discriminant_funcEq (s : ℂ) :
+    ModularForm.Λ (by norm_num : (0 : ℤ) < 12) CuspForm.discriminant (12 - s) =
+      ModularForm.Λ (by norm_num : (0 : ℤ) < 12) CuspForm.discriminant s := by
+=== RH.FoldOrbits.discriminant_axes
+NODOC
+theorem discriminant_axes :
+    rungRefl 24 = (fun s => 12 - s) ∧ (24 : ℝ) / 4 = 6 ∧ spinAxis 24 = 23 / 2 := by
+=== RH.Plans.Companion.tau_apply
+NODOC
+@[simp] theorem tau_apply (t : ℝ) (g : ℝ → ℝ) (w : ℝ) : tau t g w = g (w + t) := rfl
+=== RH.Plans.Companion.tau_mul
+NODOC
+theorem tau_mul (s t : ℝ) : tau s * tau t = tau (s + t) := by
+=== RH.Plans.Companion.tau_zero
+NODOC
+theorem tau_zero : tau 0 = 1 := by
+=== RH.Plans.Companion.Hn_apply
+NODOC
+@[simp] theorem Hn_apply (n : ℕ) (g : ℝ → ℝ) : Hn n g = heckeW n g := rfl
+=== RH.Plans.Companion.Hn_eq_Vop_add_Wop
+NODOC
+theorem Hn_eq_Vop_add_Wop (n : ℕ) : Hn n = Vop n + Wop n := by
+=== RH.Plans.Companion.Vop_mul_Wop
+NODOC
+theorem Vop_mul_Wop (n : ℕ) : Vop n * Wop n = (n : ℝ) • 1 := by
+=== RH.Plans.Companion.Vop_comm
+DOC: /-- The `V`'s of all indices commute (translations commute). -/
+theorem Vop_comm (m n : ℕ) : Vop m * Vop n = Vop n * Vop m := by
+=== RH.Plans.Companion.Vop_mul
+DOC: /-- `V` is completely multiplicative: `V_{mn} = V_m V_n` (for `m, n > 0`): the global dilation flow
+`t ↦ e^{t/2} τ_t` sampled at `t = log n`. -/
+theorem Vop_mul {m n : ℕ} (hm : 0 < m) (hn : 0 < n) : Vop (m * n) = Vop m * Vop n := by
+=== RH.Plans.Companion.Hn_comm
+DOC: /-- Distinct indices' Hecke operators commute (the sealed `HeckeTower.commute`, for windows). -/
+theorem Hn_comm (m n : ℕ) : Hn m * Hn n = Hn n * Hn m := by
+=== RH.Plans.Companion.Fp_apply
+NODOC
+@[simp] theorem Fp_apply (p : ℕ) (u v : ℝ → ℝ) : Fp p (u, v) = (Hn p u - (p : ℝ) • v, u) := rfl
+=== RH.Plans.Companion.Tdiag_apply
+NODOC
+@[simp] theorem Tdiag_apply (p : ℕ) (u v : ℝ → ℝ) : Tdiag p (u, v) = (Hn p u, Hn p v) := rfl
+=== RH.Plans.Companion.Tdiag_fst
+NODOC
+theorem Tdiag_fst (p : ℕ) (x : Pair) : (Tdiag p x).1 = Hn p x.1 := rfl
+=== RH.Plans.Companion.Tdiag_snd
+NODOC
+theorem Tdiag_snd (p : ℕ) (x : Pair) : (Tdiag p x).2 = Hn p x.2 := rfl
+=== RH.Plans.Companion.Fp_sq
+DOC: /-- **The companion relation** `F_p² = T_p F_p − p` (the window analogue of `frobenius_sq`; Cayley–Hamilton). -/
+theorem Fp_sq (p : ℕ) : Fp p * Fp p = Tdiag p * Fp p - (p : ℝ) • (1 : Module.End ℝ Pair) := by
+=== RH.Plans.Companion.Fp_pow_two
+NODOC
+theorem Fp_pow_two (p : ℕ) : Fp p ^ 2 = Tdiag p * Fp p - (p : ℝ) • (1 : Module.End ℝ Pair) := by
+=== RH.Plans.Companion.Tdiag_comm_Fp
+DOC: /-- `T_p` (on both factors) commutes with every `F_q`: the Hecke operators commute. -/
+theorem Tdiag_comm_Fp (p q : ℕ) : Tdiag p * Fp q = Fp q * Tdiag p := by
+=== RH.Plans.Companion.Fp_noncomm
+DOC: /-- **The brief's "distinct primes' blocks commute" is false for the companions**: `F_p F_q ≠ F_q F_p` for `p ≠ q`
+(the second components `T_q u − q v` and `T_p u − p v` differ). What commutes is `T_p` (with every `F_q`, and the `T`'s
+among themselves) and the pair `(V_p, W_p)`; the companion is the non-commuting `2×2` packaging of that commuting pair
+(see `Fp_intertwine`). -/
+theorem Fp_noncomm {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (hpq : p ≠ q) : Fp p * Fp q ≠ Fp q * Fp p := by
+=== RH.Plans.Companion.Wop_mul_Vop
+NODOC
+theorem Wop_mul_Vop (n : ℕ) : Wop n * Vop n = (n : ℝ) • 1 := by
+=== RH.Plans.Companion.Pint_apply
+NODOC
+@[simp] theorem Pint_apply (p : ℕ) (a b : ℝ → ℝ) : Pint p (a, b) = (Vop p a + Wop p b, a + b) := rfl
+=== RH.Plans.Companion.Fp_intertwine
+NODOC
+theorem Fp_intertwine (p : ℕ) : Fp p * Pint p = Pint p * LinearMap.prodMap (Vop p) (Wop p) := by
+=== RH.Plans.Companion.trC_apply
+NODOC
+theorem trC_apply (Φ : Module.End ℝ Pair) (g : ℝ → ℝ) : trC Φ g = (Φ (g, 0)).1 + (Φ (0, g)).2 := rfl
+=== RH.Plans.Companion.trC_one
+NODOC
+theorem trC_one : trC 1 = (2 : ℝ) • (1 : Module.End ℝ (ℝ → ℝ)) := by
+=== RH.Plans.Companion.trC_sub
+NODOC
+theorem trC_sub (A B : Module.End ℝ Pair) : trC (A - B) = trC A - trC B := by
+=== RH.Plans.Companion.trC_smul
+NODOC
+theorem trC_smul (c : ℝ) (A : Module.End ℝ Pair) : trC (c • A) = c • trC A := by
+=== RH.Plans.Companion.trC_Tdiag_mul
+NODOC
+theorem trC_Tdiag_mul (p : ℕ) (A : Module.End ℝ Pair) : trC (Tdiag p * A) = Hn p * trC A := by
+=== RH.Plans.Companion.trC_Fp
+NODOC
+theorem trC_Fp (p : ℕ) : trC (Fp p) = Hn p := by
+=== RH.Plans.Companion.Fp_pow_add_two
+NODOC
+theorem Fp_pow_add_two (p k : ℕ) :
+    Fp p ^ (k + 2) = Tdiag p * Fp p ^ (k + 1) - (p : ℝ) • Fp p ^ k := by
+=== RH.Plans.Companion.sqrt_pow_eq
+NODOC
+theorem sqrt_pow_eq (x : ℝ) (hx : 0 ≤ x) (k : ℕ) : Real.sqrt (x ^ k) = Real.sqrt x ^ k := by
+=== RH.Plans.Companion.Hn_mul_Hn_pow
+DOC: /-- The Hecke recursion for the translation sums: `T_p · H_{p^{k+1}} = H_{p^{k+2}} + p H_{p^k}`. -/
+theorem Hn_mul_Hn_pow (p k : ℕ) :
+    Hn p * Hn (p ^ (k + 1)) = Hn (p ^ (k + 2)) + (p : ℝ) • Hn (p ^ k) := by
+=== RH.Plans.Companion.trC_Fp_pow
+DOC: /-- **The trace of the `k`-th power of the window companion is the translation sum at index `p^k`**:
+`Tr F_p^k = √(p^k)(τ_{k log p} + τ_{−k log p}) = α^k + ᾱ^k` (window version of `trace_frobenius_pow`). -/
+theorem trC_Fp_pow (p k : ℕ) : trC (Fp p ^ k) = Hn (p ^ k) := by
+=== RH.Plans.Companion.isWindow_continuous
+NODOC
+theorem isWindow_continuous {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Continuous g := hg.smooth.continuous
+=== RH.Plans.Companion.integrable_mul_shift
+NODOC
+theorem integrable_mul_shift {g : ℝ → ℝ} (hc : Continuous g) (hs : HasCompactSupport g) (t : ℝ) :
+    Integrable (fun w => g w * g (w + t)) := by
+=== RH.Plans.Companion.integral_mul_shift_neg
+NODOC
+theorem integral_mul_shift_neg {g : ℝ → ℝ} (t : ℝ) :
+    ∫ w, g w * g (w - t) = autocorr g t := by
+=== RH.Plans.Companion.ip_Hn
+DOC: /-- **The pairing of a window with its Hecke translate is the autocorrelation**:
+`⟨g, heckeW n g⟩ = 2 √n A_g(log n)`. -/
+theorem ip_Hn {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (n : ℕ) :
+    ip g (Hn n g) = 2 * Real.sqrt n * autocorr g (Real.log n) := by
+=== RH.Plans.Companion.ip_trC_Fp_pow
+DOC: /-- **Window version of `trace_frobenius_pow` + the prime-comb pairing**: the pairing of `g` with the block trace of
+`F_p^k` is `2 √(p^k) A_g(k log p)`. -/
+theorem ip_trC_Fp_pow {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (p k : ℕ) :
+    ip g (trC (Fp p ^ k) g) = 2 * Real.sqrt ((p : ℝ) ^ k) * autocorr g (k * Real.log p) := by
+=== RH.Plans.Companion.comb_aux
+NODOC
+theorem comb_aux (c A : ℝ) {n : ℝ} (hn : 0 < n) :
+    c / Real.sqrt n * A = c / (2 * n) * (2 * Real.sqrt n * A) := by
+=== RH.Plans.Companion.comb_term_trace
+DOC: /-- **The exact trace identity, one term of the prime comb.** For `n = p^k` (`p` prime, `k ≥ 1`):
+`Λ(n) n^{−1/2} A_g(log n) = (log p / (2 p^k)) ⟨g, Tr F_p^k g⟩`. -/
+theorem comb_term_trace {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {p : ℕ} (hp : p.Prime) {k : ℕ} (hk : k ≠ 0) :
+    ArithmeticFunction.vonMangoldt (p ^ k) / Real.sqrt ((p : ℝ) ^ k) * autocorr g (k * Real.log p)
+      = Real.log p / (2 * (p : ℝ) ^ k) * ip g (trC (Fp p ^ k) g) := by
+=== RH.Plans.Companion.primeComb_eq_ip
+DOC: /-- **The prime comb is a pairing against Hecke translates**, for every index (`Λ n = 0` unless `n` is a prime power):
+`Σ_{n ≤ x} Λ(n) n^{−1/2} A_g(log n) = Σ_{n ≤ x} (Λ(n) / 2n) ⟨g, heckeW n g⟩`. -/
+theorem primeComb_eq_ip {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) :
+    primeComb x g = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / (2 * (n : ℝ)) * ip g (Hn n g) := by
+=== RH.Plans.Companion.integrable_g_Hn
+NODOC
+theorem integrable_g_Hn {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (n : ℕ) :
+    Integrable (fun w => g w * Hn n g w) := by
+=== RH.Plans.Companion.weilForm_eq_arch_sub_lefschetz
+DOC: /-- **`W` is its Lefschetz trace**: on a window, `W_x(g) = 2M₀² + (1/π)∫ĝ²k − ⟨g, 𝓟_x g⟩`. -/
+theorem weilForm_eq_arch_sub_lefschetz {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) :
+    weilForm x g = archPart g - ip g (lefschetz x g) := by
+=== RH.Plans.Companion.Hn_mode
+DOC: /-- `T_p e_c = √p (p^c + p^{−c}) e_c = (p^s + p^{1−s}) e_c`. -/
+theorem Hn_mode (n : ℕ) (c : ℝ) :
+    Hn n (mode c) = (Real.sqrt n * (Real.exp (c * Real.log n) + Real.exp (-(c * Real.log n)))) • mode c := by
+=== RH.Plans.Companion.Hn_mode_photon
+DOC: /-- **The photon**: `T_p e_{±1/2} = (p + 1) e_{±1/2}` (the pole-moment law `M₀(T_p g) = (p+1) M₀(g)` is its dual). -/
+theorem Hn_mode_photon {p : ℕ} (hp : 0 < p) :
+    Hn p (mode (1 / 2)) = ((p : ℝ) + 1) • mode (1 / 2) := by
+=== RH.Plans.Companion.Fp_eigen
+DOC: /-- **Eigenvectors of the companion on a mode**: with `λ = p^{1/2+c} = √p e^{c log p}` the vector `(λ e_c, e_c)` is an
+eigenvector of `F_p`, eigenvalue `λ`; the other root is `p / λ = p^{1/2−c}` (charpoly `X² − t X + p`,
+`t = λ + p/λ`). At `c = 0` (the critical line, `s = ½`) both have modulus `√p`; at the photon `c = ½` they are `p` and `1`. -/
+theorem Fp_eigen (p : ℕ) (c : ℝ) :
+    Fp p ((Real.sqrt p * Real.exp (c * Real.log p)) • mode c, mode c)
+      = (Real.sqrt p * Real.exp (c * Real.log p)) • ((Real.sqrt p * Real.exp (c * Real.log p)) • mode c, mode c) := by
+=== RH.Plans.Companion.isWindow_smul
+NODOC
+theorem isWindow_smul (c : ℝ) {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) : IsWindow y (c • g) where
+  smooth := hg.smooth.const_smul c
+=== RH.Plans.Companion.isWindow_sub
+NODOC
+theorem isWindow_sub {y : ℝ} {a b : ℝ → ℝ} (ha : IsWindow y a) (hb : IsWindow y b) : IsWindow y (a - b) where
+  smooth := ha.smooth.sub hb.smooth
+=== RH.Plans.Companion.poleMoment_sub
+NODOC
+theorem poleMoment_sub {y : ℝ} {a b : ℝ → ℝ} (ha : IsWindow y a) (hb : IsWindow y b) :
+    poleMoment (a - b) = poleMoment a - poleMoment b := by
+=== RH.Plans.Companion.cosTransform_smul
+NODOC
+theorem cosTransform_smul (c : ℝ) (g : ℝ → ℝ) (τ : ℝ) : cosTransform (c • g) τ = c * cosTransform g τ := by
+=== RH.Plans.Companion.autocorr_smul
+NODOC
+theorem autocorr_smul (c : ℝ) (g : ℝ → ℝ) (t : ℝ) : autocorr (c • g) t = c ^ 2 * autocorr g t := by
+=== RH.Plans.Companion.primeComb_smul
+NODOC
+theorem primeComb_smul (x c : ℝ) (g : ℝ → ℝ) : primeComb x (c • g) = c ^ 2 * primeComb x g := by
+=== RH.Plans.Companion.weilForm_smul
+DOC: /-- `W_x` is a quadratic form in the scaling: `W_x(c g) = c² W_x(g)`. -/
+theorem weilForm_smul (x c : ℝ) (g : ℝ → ℝ) : weilForm x (c • g) = c ^ 2 * weilForm x g := by
+=== RH.Plans.Companion.companionUnitary_imp_photonFree
+DOC: /-- **(3) ⇒ photon-free positivity.** Take `v = 0`: `Q(u, 0) = W(u)`. -/
+theorem companionUnitary_imp_photonFree (h : CompanionUnitary) : RH.Thesis.PhotonFree.PhotonFreePositivity := by
+=== RH.Plans.Companion.companionUnitary_imp_ramanujan
+DOC: /-- **(3) ⇒ the Ramanujan bound** `W(T_p v) ≤ 4 p W(v)` on photon-free windows (`‖T_p/√p‖_W ≤ 2`: the Hecke operator
+has its spectrum in `[−2√p, 2√p]`, i.e. the companion's eigenvalues have modulus `√p`). Take `u = ½ T_p v`. -/
+theorem companionUnitary_imp_ramanujan (h : CompanionUnitary) {p : ℕ} (hp : p.Prime) {y : ℝ} (hy : 1 < y)
+    {v : ℝ → ℝ} (hv : IsWindow y v) (hTv : IsWindow y (heckeW p v)) (hM : poleMoment v = 0) :
+    weilForm y (heckeW p v) ≤ 4 * p * weilForm y v := by
+=== RH.Plans.Companion.companionUnitary_imp_thesisRH
+DOC: /-- **(3) ⇒ the thesis' RH**, via the sealed `photonFree_iff_rh`. -/
+theorem companionUnitary_imp_thesisRH (h : CompanionUnitary) : RH.Thesis.RiemannHypothesis :=
+=== RH.Plans.Companion.companionUnitary_imp_leaf
+DOC: /-- **(3) ⇒ the leaf** `ζ(s) ≠ 0` for `Re s > ½`, via the sealed hub. -/
+theorem companionUnitary_imp_leaf (h : CompanionUnitary) : RH.Hub.Leaf :=
+=== RH.Plans.Companion.companionUnitary_imp_mathlibRH
+DOC: /-- **(3) ⇒ Mathlib's `RiemannHypothesis`**, via the sealed hub. -/
+theorem companionUnitary_imp_mathlibRH (h : CompanionUnitary) : _root_.RiemannHypothesis :=
+=== RH.Plans.Companion.companionUnitary_of
+DOC: /-- **The converse, conditionally**: photon-free positivity, the Ramanujan bound and Minkowski give (3). -/
+theorem companionUnitary_of (hPF : RH.Thesis.PhotonFree.PhotonFreePositivity) (hR : RamanujanBound)
+    (hT : WeilTriangle) : CompanionUnitary := by
+=== RH.Plans.Companion.companionQ_invariant
+DOC: /-- **Invariance of `Q` under the companion, given `W`-self-adjointness of `T_p`**: `Q(F_p (u,v)) = p Q(u,v)` with
+`F_p (u, v) = (T_p u − p v, u)`. -/
+theorem companionQ_invariant {y : ℝ} {p : ℕ} {u v : ℝ → ℝ} (h : HeckeSelfAdjointW y p u v) :
+    CompanionQ y p (heckeW p u - (p : ℝ) • v) u = p * CompanionQ y p u v := by
+=== RH.Plans.RHCurves.card_SL2_5
+NODOC
+theorem card_SL2_5 : Nat.card (SL2 5) = 120 := by
+=== RH.Plans.RHCurves.card_SL2_7
+NODOC
+theorem card_SL2_7 : Nat.card (SL2 7) = 336 := by
+=== RH.Plans.RHCurves.card_SL2_8
+NODOC
+theorem card_SL2_8 : Nat.card (SL2 8) = 384 := by
+=== RH.Plans.RHCurves.card_center_5
+DOC: /-- The centre of `SL₂(ℤ/n)`, counted. -/
+theorem card_center_5 : Nat.card (Subgroup.center (SL2 5)) = 2 := by
+=== RH.Plans.RHCurves.card_center_7
+NODOC
+theorem card_center_7 : Nat.card (Subgroup.center (SL2 7)) = 2 := by
+=== RH.Plans.RHCurves.card_PSL2_5
+NODOC
+theorem card_PSL2_5 : Nat.card (PSL2 5) = 60 := by
+=== RH.Plans.RHCurves.card_PSL2_7
+NODOC
+theorem card_PSL2_7 : Nat.card (PSL2 7) = 168 := by
+=== RH.Plans.RHCurves.triRel_5
+NODOC
+theorem triRel_5 : TriRel 5 := by decide +kernel
+=== RH.Plans.RHCurves.triRel_7
+NODOC
+theorem triRel_7 : TriRel 7 := by decide +kernel
+=== RH.Plans.RHCurves.triRel_8
+NODOC
+theorem triRel_8 : TriRel 8 := by decide +kernel
+=== RH.Plans.RHCurves.psl_mk_eq_one
+NODOC
+theorem psl_mk_eq_one {n : ℕ} (x : SL2 n) :
+    (QuotientGroup.mk x : PSL2 n) = 1 ↔ ∀ g : SL2 n, g * x = x * g := by
+=== RH.Plans.RHCurves.psl_tri
+NODOC
+theorem psl_tri (n : ℕ) [NeZero n]
+    (hS : ∀ g : SL2 n, g * S n ^ 2 = S n ^ 2 * g)
+    (hST : ∀ g : SL2 n, g * (S n * T n) ^ 3 = (S n * T n) ^ 3 * g)
+    (hTn : ∀ g : SL2 n, g * T n ^ n = T n ^ n * g)
+    (hTm : ∀ m < n, 0 < m → ¬ ∀ g : SL2 n, g * T n ^ m = T n ^ m * g) :
+    (QuotientGroup.mk (S n) : PSL2 n) ^ 2 = 1 ∧
+    ((QuotientGroup.mk (S n) : PSL2 n) * QuotientGroup.mk (T n)) ^ 3 = 1 ∧
+    orderOf (QuotientGroup.mk (T n) : PSL2 n) = n := by
+=== RH.Plans.RHCurves.psl5_tri
+DOC: /-- The `(2,3,5)` triangle relations in `PSL(2, ZMod 5)` (order 60), `T` of order exactly 5. -/
+theorem psl5_tri :
+    (QuotientGroup.mk (S 5) : PSL2 5) ^ 2 = 1 ∧
+    ((QuotientGroup.mk (S 5) : PSL2 5) * QuotientGroup.mk (T 5)) ^ 3 = 1 ∧
+    orderOf (QuotientGroup.mk (T 5) : PSL2 5) = 5 :=
+=== RH.Plans.RHCurves.psl7_tri
+DOC: /-- The `(2,3,7)` triangle relations in `PSL(2, ZMod 7)` (order 168), `T` of order exactly 7. -/
+theorem psl7_tri :
+    (QuotientGroup.mk (S 7) : PSL2 7) ^ 2 = 1 ∧
+    ((QuotientGroup.mk (S 7) : PSL2 7) * QuotientGroup.mk (T 7)) ^ 3 = 1 ∧
+    orderOf (QuotientGroup.mk (T 7) : PSL2 7) = 7 :=
+=== RH.Plans.RHCurves.iter_subset_closure
+NODOC
+theorem iter_subset_closure (a b : G) (k : ℕ) :
+    (∀ x ∈ ((step a b)^[k] ({1}, {1})).1, x ∈ Subgroup.closure ({a, b} : Set G)) ∧
+    (∀ x ∈ ((step a b)^[k] ({1}, {1})).2, x ∈ Subgroup.closure ({a, b} : Set G)) := by
+=== RH.Plans.RHCurves.closure_eq_top_of_iter
+DOC: /-- If `k` breadth-first steps from `1` reach all of a finite group, `a, b` generate it. -/
+theorem closure_eq_top_of_iter [Fintype G] (a b : G) (k : ℕ)
+    (h : ((step a b)^[k] ({1}, {1})).1 = Finset.univ) : Subgroup.closure ({a, b} : Set G) = ⊤ := by
+=== RH.Plans.RHCurves.gen_SL2_5
+NODOC
+theorem gen_SL2_5 : Subgroup.closure {S 5, T 5} = ⊤ :=
+=== RH.Plans.RHCurves.gen_SL2_7
+NODOC
+theorem gen_SL2_7 : Subgroup.closure {S 7, T 7} = ⊤ :=
+=== RH.Plans.RHCurves.gen_SL2_8
+NODOC
+theorem gen_SL2_8 : Subgroup.closure {S 8, T 8} = ⊤ :=
+=== RH.Plans.RHCurves.gen_PSL2
+DOC: /-- The images of `S, T` generate Mathlib's `PSL(2, ZMod n)` (image of a generating set under a surjection). -/
+theorem gen_PSL2 (n : ℕ) (h : Subgroup.closure {S n, T n} = ⊤) :
+    Subgroup.closure {(QuotientGroup.mk (S n) : PSL2 n), QuotientGroup.mk (T n)} = ⊤ := by
+=== RH.Plans.RHCurves.gen_PSL2_5
+NODOC
+theorem gen_PSL2_5 : Subgroup.closure {(QuotientGroup.mk (S 5) : PSL2 5), QuotientGroup.mk (T 5)} = ⊤ :=
+=== RH.Plans.RHCurves.gen_PSL2_7
+NODOC
+theorem gen_PSL2_7 : Subgroup.closure {(QuotientGroup.mk (S 7) : PSL2 7), QuotientGroup.mk (T 7)} = ⊤ :=
+=== RH.Plans.RHCurves.card_GL23
+NODOC
+theorem card_GL23 : Nat.card GL23 = 48 := by
+=== RH.Plans.RHCurves.bolza_tri
+NODOC
+theorem bolza_tri : sB ^ 2 = 1 ∧ (sB * tB) ^ 3 = 1 ∧ tB ^ 8 = 1 ∧
+    ∀ m < 8, 0 < m → tB ^ m ≠ 1 := by decide +kernel
+=== RH.Plans.RHCurves.bolza_gen
+NODOC
+theorem bolza_gen : Subgroup.closure {sB, tB} = ⊤ :=
+=== RH.Plans.RHCurves.riemann_hurwitz
+DOC: /-- `|G| (1 - 1/2 - 1/3 - 1/n) = 2g - 2`: sphere `X(5)`, Klein quartic, Bolza. -/
+theorem riemann_hurwitz :
+    (60 : ℚ) * (1 - 1 / 2 - 1 / 3 - 1 / 5) = 2 * 0 - 2 ∧
+    (168 : ℚ) * (1 - 1 / 2 - 1 / 3 - 1 / 7) = 2 * 3 - 2 ∧
+    (48 : ℚ) * (1 - 1 / 2 - 1 / 3 - 1 / 8) = 2 * 2 - 2 := by
+=== RH.Plans.StepanovChase.hasseDeriv_X_pow_ne_zero_charZero
+DOC: /-- Stepanov's char-`p` collapse `hasseDeriv b (X^q) = 0` fails in characteristic 0 (for every `b ≤ q`). -/
+theorem hasseDeriv_X_pow_ne_zero_charZero {F : Type*} [Field F] [CharZero F] {q b : ℕ} (hbq : b ≤ q) :
+    hasseDeriv b ((X : F[X]) ^ q) ≠ 0 := by
+=== RH.Plans.StepanovChase.adams_collapse_mod_p
+DOC: /-- The char-0 Frobenius lift (Adams operation `ψ^p = expand p`) keeps the collapse mod `p`. -/
+theorem adams_collapse_mod_p (p n b : ℕ) [hp : Fact p.Prime] (hb0 : 0 < b) (hb : b < p ^ n) :
+    (hasseDeriv b ((X : ℤ[X]) ^ (p ^ n))).map (Int.castRingHom (ZMod p)) = 0 := by
+=== RH.Plans.StepanovChase.adams_lifts_frobenius
+DOC: /-- `ψ^p` lifts Frobenius: mod `p`, `expand p f = f^p` for every integer polynomial `f`. -/
+theorem adams_lifts_frobenius (p : ℕ) [Fact p.Prime] (f : ℤ[X]) :
+    (expand ℤ p f).map (Int.castRingHom (ZMod p)) = (f.map (Int.castRingHom (ZMod p))) ^ p := by
+=== RH.Plans.StepanovChase.adams_comm
+NODOC
+theorem adams_comm (m n : ℕ) (f : ℤ[X]) : expand ℤ m (expand ℤ n f) = expand ℤ n (expand ℤ m f) := by
+=== RH.Plans.Screw.Psi_zero
+NODOC
+theorem Psi_zero : Psi 0 = 0 := by
+=== RH.Plans.Screw.lerch_summable
+NODOC
+lemma lerch_summable {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
+    Summable (fun k : ℕ => z ^ k / ((k : ℝ) + 1 / 4) ^ 2) := by
+=== RH.Plans.Screw.arch_series
+DOC: /-- **The archimedean part as a sum of saturating pieces** (`t ≥ 0`). -/
+theorem arch_series {t : ℝ} (ht : 0 ≤ t) :
+    1 / 4 * (Cconst - exp (-t / 2) * lerch (exp (-2 * t))) =
+      1 / 4 * ∑' k : ℕ, (1 - exp (-2 * ((k : ℝ) + 1 / 4) * t)) / ((k : ℝ) + 1 / 4) ^ 2 := by

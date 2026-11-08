@@ -1,0 +1,7 @@
+- PROVED (same day, `dimension_collapse/WLevel.lean`, pure trio; Tom: "Generalise the level"): `WLevel`, the weight-`k`
+  cascade level (any level `N ≥ 1`, Hecke primes `p ∤ N`, photon eigenvalue `σ_{k−1}(p) = 1 + p^{k−1}`); every frozen
+  `CascadeLevel` is a weight-2 `WLevel` (`CascadeLevel.toW`, `level167W`). **`e8Rung`: the E₈ rung built** (weight 4, level 1,
+  `B = U ⊕ E₈(−1)`, photon `e + f`, `B(H,H) = 2`, Hodge hypothesis = the sealed `lattice_hodgeHyp`, signature (1, 9)).
+  `WCascade` (E₈ at rung 0, 167 at rung 3), `rh_of_wCascade`, `wRung_rank_bound`. Straight: the E₈ Hecke datum is the scalar
+  `σ₃(p)·id` (class number one), no constraint on `B`; the window side keeps the weight-2 `heckeW`, so `U_T` at the E₈ rung
+  pairs weight 2 with σ₃, unsettled. Open: rungs 1, 2 (D16⁺, Leech) and the window maps `U`.
