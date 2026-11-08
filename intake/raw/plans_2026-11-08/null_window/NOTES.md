@@ -117,6 +117,14 @@ failure needs an off-line zero. This file proves the first three structural piec
 
 117 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
 
+## When this moves from intake (Tom 2026-11-08: "lets make a note to do that when me move from intake")
+
+Seal route 1 as a door in the DAG, so that `dag/ROUTES.md` shows it as a second route next to
+`RH.Stitch.riemannHypothesis_of_widen_core`: freeze `riemannHypothesis_of_no_null_vector` with `IsNullVector`, `PosAt` and
+the statements it uses (`widen_core_of_no_null_vector`, `null_vector_of_failure` and their lemmas), through the unit process
+(stage, fast check, freeze, full build, axioms, record, checks, commit and tag). Its one hypothesis, the non-existence of the
+critical null vector, is then the route's open statement.
+
 ## Not proved (the next steps, in order)
 
 1. **Real zeros of `ĝ*`.** Correction of the earlier note here, which said nothing in the DAG supplies this: the sealed
