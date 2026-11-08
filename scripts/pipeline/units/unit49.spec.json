@@ -1,0 +1,34 @@
+{
+ "unit": "unit49",
+ "why": "Tom 2026-11-07 ('Rung Eisenstein first'; earlier 'Yes, build it', 'chase it but we have some stuff written down and the groups', 'Yes, trace it'): unit 49 files three intake files of plans_2026-11-07/fold_rungs beside unit 48. EisensteinPoint: the rung function M_D(w) = zeta(w) zeta(w - D/2 + 1) is the Hecke L-function of the Eisenstein series E(., s) at s = D/4, shifted to its central line, so a rung is definite exactly when that L-function has no zero on its central line and RH is that statement at every s = D/4, D in (2, 4]; the Casimir s(1 - s) of the Eisenstein point; the order-n triangle corner at rung 4 cos^2(pi/n), the square of the Hecke cusp width. PrimePath: two copies of the primes in every rung (-M_D'/M_D = L(Lambda, w) + L(Lambda, w - D/2 + 1)), mirror images about 1/2 on the midline, merging at rung 2 where M_2 = zeta^2; Lambda(n) n^(-sigma) summable exactly when sigma > 1; the photon eigenvalue p^(D/4) + p^(1 - D/4), p + 1 at rung 4, at least 2 sqrt p, equal to 2 sqrt p at rung 2. EisensteinRung: the Fourier symbol of the Hecke walk on Eisenstein series and its pole moment p + 1, the Maass-Selberg kernel at rung 4 and the named input MaassSelbergRealisation with its line inequality ms_line_nonneg.",
+ "tom": "Tom 2026-11-07: 'Rung Eisenstein first'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "file": "plans_2026-11-07/fold_rungs/EisensteinPoint.lean",
+   "why": "the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "file": "plans_2026-11-07/fold_rungs/PrimePath.lean",
+   "why": "the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "file": "plans_2026-11-07/fold_rungs/EisensteinRung.lean",
+   "why": "the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality"
+  }
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_Rung_",
+ "triage": [
+  "dag/triage/u49_rung_eisenstein.tsv"
+ ],
+ "review": [
+  "dag/triage/docstrings_u49.tsv"
+ ],
+ "chapter": "c51_unit49_rung_eisenstein",
+ "title": "Unit 49: the rungs as Eisenstein points (2026-11-07)",
+ "intro": "From intake/raw plans\\_2026-11-07 fold\\_rungs (Tom: ``Rung Eisenstein first''). The rung function $M_D(w) = \\zeta(w)\\zeta(w - D/2 + 1)$ is the Hecke $L$-function of the Eisenstein series at $s = D/4$, so a rung is definite exactly when that $L$-function has no zero on its central line; the order-$n$ triangle corner sits at rung $4\\cos^2(\\pi/n)$. Every rung carries two copies of the primes, mirror images about $\\tfrac12$ on the midline, merging at rung 2. At rung 4 the Hecke walk acts on Eisenstein series by $p^s + p^{1-s}$, and the Maass--Selberg realisation is the named input."
+}

@@ -32170,3 +32170,251 @@ nodes:
     source: "intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean (lines 1-484, 490-747; commit d80cbd6b, the map over the rungs: the rung kernel, the map at rung D and its door to RH, its equivalence with the zero-free region Re s > D/4, the top rung, the isometry and contraction doors (riemannHypothesis_of_rungMap_all and the print lines are cut)) :: RH.RungRoute.rungMap_of_contraction @ d80cbd6b (intake copy intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean; unit48)"
     receipts: []
     blueprint: thm:rh-rungroute-rungmap-of-contraction
+  - id: RH_EisensteinPoint_rungM_eq_eisL
+    name: RH.EisensteinPoint.rungM_eq_eisL
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) (w : ℂ) : rungM D w = eisL ((D : ℂ) / 4) (w - (D : ℂ) / 4 + 1 / 2)`. The rung function at `w` is `eisL (D/4)` at `w − D/4 + ½`: `ζ(w) ζ(w − D/2 + 1) = eisL (D/4) (w − D/4 + ½)` with `eisL s w = ζ(w + s − ½) ζ(w − s + ½)`. Proof path: the rung route; rung `D` read as the point `s = D/4` of the Eisenstein `L`-function, the rung's midline `Re w = D/4` on its central line `Re = ½`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.rungM_eq_eisL @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-rungm-eq-eisl
+  - id: RH_EisensteinPoint_rungDefinite_iff_eisL
+    name: RH.EisensteinPoint.rungDefinite_iff_eisL
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) : RungDefinite D ↔ ∀ t : ℝ, eisL ((D : ℂ) / 4) (1 / 2 + t * I) ≠ 0`. Rung `D` is definite exactly when `eisL (D/4)` has no zero on the line `½ + it`. Proof path: the rung route; definiteness of a rung as the absence of zeros of the Eisenstein `L`-function at `s = D/4` on its central line.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.rungDefinite_iff_eisL @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-rungdefinite-iff-eisl
+  - id: RH_EisensteinPoint_rh_iff_eisenstein_points
+    name: RH.EisensteinPoint.rh_iff_eisenstein_points
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → D ≤ 4 → ∀ t : ℝ, eisL ((D : ℂ) / 4) (1 / 2 + t * I) ≠ 0`. RH holds exactly when, for every `D ∈ (2, 4]`, `eisL (D/4)` has no zero on the line `½ + it`. Proof path: the rung route; RH as a statement about the Eisenstein points `s = D/4`, through `rh_of_rungDefinite` and `rungDefinite_of_rh`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.rh_iff_eisenstein_points @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-rh-iff-eisenstein-points
+  - id: RH_EisensteinPoint_eisCasimir_four
+    name: RH.EisensteinPoint.eisCasimir_four
+    tier: Theorem
+    statement: >-
+      Lean statement: `: eisCasimir 4 = 0`. At rung 4 the Casimir `(D/4)(1 − D/4)` is `0`. Proof path: the rung route; the top rung is the photon point `s = 1`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.eisCasimir_four @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-eiscasimir-four
+  - id: RH_EisensteinPoint_eisCasimir_two
+    name: RH.EisensteinPoint.eisCasimir_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `: eisCasimir 2 = 1 / 4`. At rung 2 the Casimir `(D/4)(1 − D/4)` is `¼`. Proof path: the rung route; rung 2 is the point `s = ½`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.eisCasimir_two @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-eiscasimir-two
+  - id: RH_EisensteinPoint_eisCasimir_mem
+    name: RH.EisensteinPoint.eisCasimir_mem
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) : 0 ≤ eisCasimir D ∧ eisCasimir D < 1 / 4`. For `D ∈ (2, 4]` the Casimir `(D/4)(1 − D/4)` lies in `[0, ¼)`. Proof path: the rung route; the rungs are the complementary-series points between the photon and `s = ½`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.eisCasimir_mem @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-eiscasimir-mem
+  - id: RH_EisensteinPoint_heckeWidth_sq
+    name: RH.EisensteinPoint.heckeWidth_sq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(q : ℕ) : heckeWidth q ^ 2 = RH.HornWick.Cusp.ladderS q`. The square of `2 cos(π/q)` is `ladderS q`. Proof path: the rung route; the triangle ladder's rungs are the squared cusp widths of the Hecke triangle groups.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.heckeWidth_sq @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-heckewidth-sq
+  - id: RH_EisensteinPoint_ladder_eisPoint
+    name: RH.EisensteinPoint.ladder_eisPoint
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) : RH.HornWick.Cusp.ladderS n / 4 = Real.cos (Real.pi / n) ^ 2`. The order-`n` rung divided by 4 is `cos²(π/n)`. Proof path: the rung route; the Eisenstein point of the order-`n` triangle corner.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.ladder_eisPoint @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-ladder-eispoint
+  - id: RH_EisensteinPoint_ladder_eisCasimir
+    name: RH.EisensteinPoint.ladder_eisCasimir
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) : eisCasimir (RH.HornWick.Cusp.ladderS n) = Real.sin (2 * (Real.pi / n)) ^ 2 / 4`. The Casimir of the order-`n` rung is `sin²(2π/n)/4`. Proof path: the rung route; the Casimir at each triangle corner.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.ladder_eisCasimir @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-ladder-eiscasimir
+  - id: RH_EisensteinPoint_ladder_eight
+    name: RH.EisensteinPoint.ladder_eight
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RH.HornWick.Cusp.ladderS 8 = 2 + Real.sqrt 2`. The order-8 rung is `2 + √2`. Proof path: the rung route; the `(2, 3, 8)` corner of the ladder.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.ladder_eight @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-ladder-eight
+  - id: RH_EisensteinPoint_ladder_mem_rungs
+    name: RH.EisensteinPoint.ladder_mem_rungs
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 5 ≤ n) : 2 < RH.HornWick.Cusp.ladderS n ∧ RH.HornWick.Cusp.ladderS n < 4`. Every order `n ≥ 5` gives a rung strictly between 2 and 4. Proof path: the rung route; the triangle corners of order at least 5 lie inside the open rung interval.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.ladder_mem_rungs @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-ladder-mem-rungs
+  - id: RH_EisensteinPoint_ladder_rungDefinite_iff
+    name: RH.EisensteinPoint.ladder_rungDefinite_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) : RungDefinite (RH.HornWick.Cusp.ladderS n) ↔ ∀ t : ℝ, eisL ((Real.cos (Real.pi / n) ^ 2 : ℝ) : ℂ) (1 / 2 + t * I) ≠ 0`. The order-`n` rung is definite exactly when `eisL (cos²(π/n))` has no zero on the line `½ + it`. Proof path: the rung route; definiteness at a triangle corner as a statement about the Eisenstein `L`-function.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) :: RH.EisensteinPoint.ladder_rungDefinite_iff @ e9616767 (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinpoint-ladder-rungdefinite-iff
+  - id: RH_PrimePath_neg_logDeriv_rungM
+    name: RH.PrimePath.neg_logDeriv_rungM
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) {w : ℂ} (h1 : 1 < w.re) (h2 : 1 < (w - (D : ℂ) / 2 + 1).re) : -logDeriv (rungM D) w = LSeries (fun n => (Λ n : ℂ)) w + LSeries (fun n => (Λ n : ℂ)) (w - (D : ℂ) / 2 + 1)`. Where `Re w > 1` and `Re(w − D/2 + 1) > 1`, `−M_D'/M_D(w) = L(Λ, w) + L(Λ, w − D/2 + 1)`. Proof path: the rung route; the prime sum carried by the rung function, two copies of the primes.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.neg_logDeriv_rungM @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-neg-logderiv-rungm
+  - id: RH_PrimePath_midline_second_copy
+    name: RH.PrimePath.midline_second_copy
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D τ : ℝ) : ((D : ℂ) / 4 + τ * I) - (D : ℂ) / 2 + 1 = ((1 - D / 4 : ℝ) : ℂ) + τ * I`. On the midline `w = D/4 + iτ`, `w − D/2 + 1 = (1 − D/4) + iτ`. Proof path: the rung route; the second copy of the primes sits at real part `1 − D/4`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.midline_second_copy @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-midline-second-copy
+  - id: RH_PrimePath_copies_mirror
+    name: RH.PrimePath.copies_mirror
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) : (D / 4 + (1 - D / 4)) / 2 = 1 / 2`. `D/4` and `1 − D/4` average to `½`. Proof path: the rung route; the two copies of the primes are mirror images about the critical line.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.copies_mirror @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-copies-mirror
+  - id: RH_PrimePath_copies_merge_iff
+    name: RH.PrimePath.copies_merge_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) : D / 4 = 1 - D / 4 ↔ D = 2`. `D/4 = 1 − D/4` exactly when `D = 2`. Proof path: the rung route; the two copies of the primes meet only at rung 2.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.copies_merge_iff @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-copies-merge-iff
+  - id: RH_PrimePath_rungM_two
+    name: RH.PrimePath.rungM_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `(w : ℂ) : rungM 2 w = riemannZeta w ^ 2`. At rung 2 the rung function is `ζ(w)²`. Proof path: the rung route; rung 2 is `ζ²`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.rungM_two @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-rungm-two
+  - id: RH_PrimePath_neg_logDeriv_rungM_two
+    name: RH.PrimePath.neg_logDeriv_rungM_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `{w : ℂ} (h1 : 1 < w.re) : -logDeriv (rungM 2) w = 2 * LSeries (fun n => (Λ n : ℂ)) w`. For `Re w > 1`, `−M_2'/M_2(w) = 2 L(Λ, w)`. Proof path: the rung route; at rung 2 the prime sum is twice that of `ζ`, the factor 2 of the prime sum in the Weil form.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.neg_logDeriv_rungM_two @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-neg-logderiv-rungm-two
+  - id: RH_PrimePath_summable_vonMangoldt_rpow_iff
+    name: RH.PrimePath.summable_vonMangoldt_rpow_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `(σ : ℝ) : Summable (fun n : ℕ => Λ n * (n : ℝ) ^ (-σ)) ↔ 1 < σ`. `Σ Λ(n) n^{−σ}` converges exactly when `σ > 1`. Proof path: the rung route; the convergence edge of each copy of the primes.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.summable_vonMangoldt_rpow_iff @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-summable-vonmangoldt-rpow-iff
+  - id: RH_PrimePath_first_copy_summable_iff
+    name: RH.PrimePath.first_copy_summable_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) : Summable (fun n : ℕ => Λ n * (n : ℝ) ^ (-(D / 4))) ↔ 4 < D`. `Σ Λ(n) n^{−D/4}` converges exactly when `D > 4`. Proof path: the rung route; the first copy of the primes converges on the midline only above rung 4.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.first_copy_summable_iff @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-first-copy-summable-iff
+  - id: RH_PrimePath_second_copy_not_summable
+    name: RH.PrimePath.second_copy_not_summable
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (hD : 0 ≤ D) : ¬ Summable (fun n : ℕ => Λ n * (n : ℝ) ^ (-(1 - D / 4)))`. For `D ≥ 0`, `Σ Λ(n) n^{−(1 − D/4)}` diverges. Proof path: the rung route; the second copy of the primes never converges on the midline.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.second_copy_not_summable @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-second-copy-not-summable
+  - id: RH_PrimePath_photonEigen_four
+    name: RH.PrimePath.photonEigen_four
+    tier: Theorem
+    statement: >-
+      Lean statement: `(p : ℕ) : photonEigen 4 p = p + 1`. At rung 4, `p^{D/4} + p^{1 − D/4}` is `p + 1`. Proof path: the rung route; the photon's Hecke eigenvalue at the top rung.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.photonEigen_four @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-photoneigen-four
+  - id: RH_PrimePath_photonEigen_two
+    name: RH.PrimePath.photonEigen_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `(p : ℕ) : photonEigen 2 p = 2 * Real.sqrt p`. At rung 2, `p^{D/4} + p^{1 − D/4}` is `2√p`. Proof path: the rung route; at rung 2 the photon's eigenvalue is the Ramanujan bound `2√p`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.photonEigen_two @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-photoneigen-two
+  - id: RH_PrimePath_two_sqrt_le_photonEigen
+    name: RH.PrimePath.two_sqrt_le_photonEigen
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) {p : ℕ} (hp : 0 < p) : 2 * Real.sqrt p ≤ photonEigen D p`. For `p > 0` and every `D`, `2√p ≤ p^{D/4} + p^{1 − D/4}`. Proof path: the rung route; the photon's eigenvalue never falls below the Ramanujan bound.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) :: RH.PrimePath.two_sqrt_le_photonEigen @ a6d663e4 (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-primepath-two-sqrt-le-photoneigen
+  - id: RH_EisensteinRung_cosTransform_heckeW_eisenstein
+    name: RH.EisensteinRung.cosTransform_heckeW_eisenstein
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (p : ℕ) (hp : 0 < p) (τ : ℝ) : ((cosTransform (heckeW p g) τ : ℝ) : ℂ) = ((p : ℂ) ^ ((1 / 2 : ℂ) + τ * I) + (p : ℂ) ^ (1 - ((1 / 2 : ℂ) + τ * I))) * (cosTransform g τ : ℂ)`. For a window `g` and `p > 0`, the cosine transform of `heckeW p g` at `τ` is `p^s + p^{1−s}` times that of `g`, with `s = ½ + iτ`. Proof path: the rung route at rung 4; the Hecke walk on windows acts by the Eisenstein eigenvalue on the line `Re s = ½`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.cosTransform_heckeW_eisenstein @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-costransform-heckew-eisenstein
+  - id: RH_EisensteinRung_poleMoment_heckeW_eisenstein
+    name: RH.EisensteinRung.poleMoment_heckeW_eisenstein
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (p : ℕ) (hp : 0 < p) : poleMoment (heckeW p g) = ((p : ℝ) ^ (1 : ℝ) + (p : ℝ) ^ (0 : ℝ)) * poleMoment g`. For a window `g` and `p > 0`, `heckeW p` multiplies the pole moment by `p^1 + p^0 = p + 1`. Proof path: the rung route at rung 4; the photon is the Eisenstein eigenvalue at `s = 1`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.poleMoment_heckeW_eisenstein @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-polemoment-heckew-eisenstein
+  - id: RH_EisensteinRung_msKernel_self_re_nonneg
+    name: RH.EisensteinRung.msKernel_self_re_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (h : MaassSelbergRealisation T) {s : ℂ} (hs : 1 / 2 < s.re) (hs' : 0 < s.im) : 0 ≤ (msKernel T s s).re`. Under `MaassSelbergRealisation T`, for `Re s > ½` and `Im s > 0`, the diagonal `msKernel T s s` has nonnegative real part: it is `⟪U s, U s⟫`. Proof path: the rung route at rung 4; the positivity the Maass–Selberg realisation supplies.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.msKernel_self_re_nonneg @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-mskernel-self-re-nonneg
+  - id: RH_EisensteinRung_msKernel_diag
+    name: RH.EisensteinRung.msKernel_diag
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T σ r : ℝ) (hT : 0 < T) : msKernel T ((σ : ℂ) + r * I) ((σ : ℂ) + r * I) = (((T ^ (2 * σ - 1) - Complex.normSq (phi ((σ : ℂ) + r * I)) * T ^ (1 - 2 * σ)) / (2 * σ - 1) : ℝ) : ℂ) + (conj (phi ((σ : ℂ) + r * I)) * (T : ℂ) ^ (2 * r * I) - phi ((σ : ℂ) + r * I) * (T : ℂ) ^ (-(2 * r * I))) / (2 * r * I)`. For `T > 0`, the diagonal of the Maass–Selberg kernel at `s = σ + ir` is `(T^{2σ−1} − |φ(s)|² T^{1−2σ})/(2σ − 1) + (φ̄(s) T^{2ir} − φ(s) T^{−2ir})/(2ir)`. Proof path: the rung route at rung 4; the diagonal whose limit at `σ = ½` is read on the critical line.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.msKernel_diag @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-mskernel-diag
+  - id: RH_EisensteinRung_phi_differentiableAt_line
+    name: RH.EisensteinRung.phi_differentiableAt_line
+    tier: Theorem
+    statement: >-
+      Lean statement: `{r : ℝ} (hr : r ≠ 0) : DifferentiableAt ℂ phi ((1 / 2 : ℂ) + r * I)`. For `r ≠ 0`, `φ(s) = Λ(2s − 1)/Λ(2s)` is differentiable at `½ + ir`. Proof path: the rung route at rung 4; the derivative of the scattering function in the limit to the critical line.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.phi_differentiableAt_line @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-phi-differentiableat-line
+  - id: RH_EisensteinRung_normSq_phi_line
+    name: RH.EisensteinRung.normSq_phi_line
+    tier: Theorem
+    statement: >-
+      Lean statement: `(r : ℝ) : Complex.normSq (phi ((1 / 2 : ℂ) + r * I)) = 1`. On the critical line, `|φ(½ + ir)|² = 1`. Proof path: the rung route at rung 4; the scattering function is unitary on the critical line.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.normSq_phi_line @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-normsq-phi-line
+  - id: RH_EisensteinRung_ms_line_nonneg
+    name: RH.EisensteinRung.ms_line_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 < T) (hMS : MaassSelbergRealisation T) {r : ℝ} (hr : 0 < r) : 0 ≤ 2 * Real.log T + 4 * (logDeriv Lam (1 + 2 * r * I)).re + ((conj (phi ((1 / 2 : ℂ) + r * I)) * (T : ℂ) ^ (2 * r * I) - phi ((1 / 2 : ℂ) + r * I) * (T : ℂ) ^ (-(2 * r * I))) / (2 * r * I)).re`. If `T > 0` and `MaassSelbergRealisation T`, then for every `r > 0`, `0 ≤ 2 log T + 4 Re Λ'/Λ(1 + 2ir) + Re[(φ̄ T^{2ir} − φ T^{−2ir})/(2ir)]`, with `φ = φ(½ + ir)`. Proof path: the rung route at rung 4; the Maass–Selberg realisation read on the critical line, whose prime weight sits on `Re s = 1`.
+    source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) :: RH.EisensteinRung.ms_line_nonneg @ c526674c (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean; unit49)"
+    receipts: []
+    blueprint: thm:rh-eisensteinrung-ms-line-nonneg

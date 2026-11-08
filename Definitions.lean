@@ -131,6 +131,9 @@ import Definitions.Def_RH_Ruelle_Brandt167
 import Definitions.Def_RH_Ruelle_BrandtData
 import Definitions.Def_RH_Ruelle_NSpinFull
 import Definitions.Def_RH_Ruelle_Proof
+import Definitions.Def_RH_Rung_EisensteinPoint
+import Definitions.Def_RH_Rung_EisensteinRung
+import Definitions.Def_RH_Rung_PrimePath
 import Definitions.Def_RH_Rung_RungMap
 import Definitions.Def_RH_ScatteringChannel_Delta
 import Definitions.Def_RH_Shot_TestH

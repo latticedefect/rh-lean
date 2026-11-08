@@ -1,0 +1,303 @@
+{
+ "unit": "unit49",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-07 ('Rung Eisenstein first'; earlier 'Yes, build it', 'chase it but we have some stuff written down and the groups', 'Yes, trace it'): unit 49 files three intake files of plans_2026-11-07/fold_rungs beside unit 48. EisensteinPoint: the rung function M_D(w) = zeta(w) zeta(w - D/2 + 1) is the Hecke L-function of the Eisenstein series E(., s) at s = D/4, shifted to its central line, so a rung is definite exactly when that L-function has no zero on its central line and RH is that statement at every s = D/4, D in (2, 4]; the Casimir s(1 - s) of the Eisenstein point; the order-n triangle corner at rung 4 cos^2(pi/n), the square of the Hecke cusp width. PrimePath: two copies of the primes in every rung (-M_D'/M_D = L(Lambda, w) + L(Lambda, w - D/2 + 1)), mirror images about 1/2 on the midline, merging at rung 2 where M_2 = zeta^2; Lambda(n) n^(-sigma) summable exactly when sigma > 1; the photon eigenvalue p^(D/4) + p^(1 - D/4), p + 1 at rung 4, at least 2 sqrt p, equal to 2 sqrt p at rung 2. EisensteinRung: the Fourier symbol of the Hecke walk on Eisenstein series and its pole moment p + 1, the Maass-Selberg kernel at rung 4 and the named input MaassSelbergRealisation with its line inequality ms_line_nonneg.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "file": "plans_2026-11-07/fold_rungs/EisensteinPoint.lean",
+   "plan": "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean",
+   "plan_commit": "e9616767",
+   "section": "(whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "file": "plans_2026-11-07/fold_rungs/PrimePath.lean",
+   "plan": "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean",
+   "plan_commit": "a6d663e4",
+   "section": "(whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "file": "plans_2026-11-07/fold_rungs/EisensteinRung.lean",
+   "plan": "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean",
+   "plan_commit": "c526674c",
+   "section": "(whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Rung_EisensteinPoint": {
+   "decls": [
+    [
+     "Plans.Nov07.EisensteinPoint",
+     "RH.EisensteinPoint.eisL"
+    ],
+    [
+     "Plans.Nov07.EisensteinPoint",
+     "RH.EisensteinPoint.eisCasimir"
+    ],
+    [
+     "Plans.Nov07.EisensteinPoint",
+     "RH.EisensteinPoint.heckeWidth"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit49 node statements of EisensteinPoint.lean need; frozen with this unit"
+  },
+  "Def_RH_Rung_PrimePath": {
+   "decls": [
+    [
+     "Plans.Nov07.PrimePath",
+     "RH.PrimePath.photonEigen"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit49 node statements of PrimePath.lean need; frozen with this unit"
+  },
+  "Def_RH_Rung_EisensteinRung": {
+   "decls": [
+    [
+     "Plans.Nov07.EisensteinRung",
+     "RH.EisensteinRung.msKernel"
+    ],
+    [
+     "Plans.Nov07.EisensteinRung",
+     "RH.EisensteinRung.MaassSelbergRealisation"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit49 node statements of EisensteinRung.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.rungM_eq_eisL",
+   "rh": "RH.EisensteinPoint.rungM_eq_eisL",
+   "id": "RH_EisensteinPoint_rungM_eq_eisL"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.rungDefinite_iff_eisL",
+   "rh": "RH.EisensteinPoint.rungDefinite_iff_eisL",
+   "id": "RH_EisensteinPoint_rungDefinite_iff_eisL"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.rh_iff_eisenstein_points",
+   "rh": "RH.EisensteinPoint.rh_iff_eisenstein_points",
+   "id": "RH_EisensteinPoint_rh_iff_eisenstein_points"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.eisCasimir_four",
+   "rh": "RH.EisensteinPoint.eisCasimir_four",
+   "id": "RH_EisensteinPoint_eisCasimir_four"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.eisCasimir_two",
+   "rh": "RH.EisensteinPoint.eisCasimir_two",
+   "id": "RH_EisensteinPoint_eisCasimir_two"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.eisCasimir_mem",
+   "rh": "RH.EisensteinPoint.eisCasimir_mem",
+   "id": "RH_EisensteinPoint_eisCasimir_mem"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.heckeWidth_sq",
+   "rh": "RH.EisensteinPoint.heckeWidth_sq",
+   "id": "RH_EisensteinPoint_heckeWidth_sq"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.ladder_eisPoint",
+   "rh": "RH.EisensteinPoint.ladder_eisPoint",
+   "id": "RH_EisensteinPoint_ladder_eisPoint"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.ladder_eisCasimir",
+   "rh": "RH.EisensteinPoint.ladder_eisCasimir",
+   "id": "RH_EisensteinPoint_ladder_eisCasimir"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.ladder_eight",
+   "rh": "RH.EisensteinPoint.ladder_eight",
+   "id": "RH_EisensteinPoint_ladder_eight"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.ladder_mem_rungs",
+   "rh": "RH.EisensteinPoint.ladder_mem_rungs",
+   "id": "RH_EisensteinPoint_ladder_mem_rungs"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinPoint",
+   "src": "RH.EisensteinPoint.ladder_rungDefinite_iff",
+   "rh": "RH.EisensteinPoint.ladder_rungDefinite_iff",
+   "id": "RH_EisensteinPoint_ladder_rungDefinite_iff"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.neg_logDeriv_rungM",
+   "rh": "RH.PrimePath.neg_logDeriv_rungM",
+   "id": "RH_PrimePath_neg_logDeriv_rungM"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.midline_second_copy",
+   "rh": "RH.PrimePath.midline_second_copy",
+   "id": "RH_PrimePath_midline_second_copy"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.copies_mirror",
+   "rh": "RH.PrimePath.copies_mirror",
+   "id": "RH_PrimePath_copies_mirror"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.copies_merge_iff",
+   "rh": "RH.PrimePath.copies_merge_iff",
+   "id": "RH_PrimePath_copies_merge_iff"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.rungM_two",
+   "rh": "RH.PrimePath.rungM_two",
+   "id": "RH_PrimePath_rungM_two"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.neg_logDeriv_rungM_two",
+   "rh": "RH.PrimePath.neg_logDeriv_rungM_two",
+   "id": "RH_PrimePath_neg_logDeriv_rungM_two"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.summable_vonMangoldt_rpow_iff",
+   "rh": "RH.PrimePath.summable_vonMangoldt_rpow_iff",
+   "id": "RH_PrimePath_summable_vonMangoldt_rpow_iff"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.first_copy_summable_iff",
+   "rh": "RH.PrimePath.first_copy_summable_iff",
+   "id": "RH_PrimePath_first_copy_summable_iff"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.second_copy_not_summable",
+   "rh": "RH.PrimePath.second_copy_not_summable",
+   "id": "RH_PrimePath_second_copy_not_summable"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.photonEigen_four",
+   "rh": "RH.PrimePath.photonEigen_four",
+   "id": "RH_PrimePath_photonEigen_four"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.photonEigen_two",
+   "rh": "RH.PrimePath.photonEigen_two",
+   "id": "RH_PrimePath_photonEigen_two"
+  },
+  {
+   "module": "Plans.Nov07.PrimePath",
+   "src": "RH.PrimePath.two_sqrt_le_photonEigen",
+   "rh": "RH.PrimePath.two_sqrt_le_photonEigen",
+   "id": "RH_PrimePath_two_sqrt_le_photonEigen"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.cosTransform_heckeW_eisenstein",
+   "rh": "RH.EisensteinRung.cosTransform_heckeW_eisenstein",
+   "id": "RH_EisensteinRung_cosTransform_heckeW_eisenstein"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.poleMoment_heckeW_eisenstein",
+   "rh": "RH.EisensteinRung.poleMoment_heckeW_eisenstein",
+   "id": "RH_EisensteinRung_poleMoment_heckeW_eisenstein"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.msKernel_self_re_nonneg",
+   "rh": "RH.EisensteinRung.msKernel_self_re_nonneg",
+   "id": "RH_EisensteinRung_msKernel_self_re_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.msKernel_diag",
+   "rh": "RH.EisensteinRung.msKernel_diag",
+   "id": "RH_EisensteinRung_msKernel_diag"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.phi_differentiableAt_line",
+   "rh": "RH.EisensteinRung.phi_differentiableAt_line",
+   "id": "RH_EisensteinRung_phi_differentiableAt_line"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.normSq_phi_line",
+   "rh": "RH.EisensteinRung.normSq_phi_line",
+   "id": "RH_EisensteinRung_normSq_phi_line"
+  },
+  {
+   "module": "Plans.Nov07.EisensteinRung",
+   "src": "RH.EisensteinRung.ms_line_nonneg",
+   "rh": "RH.EisensteinRung.ms_line_nonneg",
+   "id": "RH_EisensteinRung_ms_line_nonneg"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.EisensteinPoint.rungM_eq_eisL": "The rung function at `w` is `eisL (D/4)` at `w − D/4 + ½`: `ζ(w) ζ(w − D/2 + 1) = eisL (D/4) (w − D/4 + ½)` with `eisL s w = ζ(w + s − ½) ζ(w − s + ½)`. Proof path: the rung route; rung `D` read as the point `s = D/4` of the Eisenstein `L`-function, the rung's midline `Re w = D/4` on its central line `Re = ½`.",
+  "RH.EisensteinPoint.rungDefinite_iff_eisL": "Rung `D` is definite exactly when `eisL (D/4)` has no zero on the line `½ + it`. Proof path: the rung route; definiteness of a rung as the absence of zeros of the Eisenstein `L`-function at `s = D/4` on its central line.",
+  "RH.EisensteinPoint.rh_iff_eisenstein_points": "RH holds exactly when, for every `D ∈ (2, 4]`, `eisL (D/4)` has no zero on the line `½ + it`. Proof path: the rung route; RH as a statement about the Eisenstein points `s = D/4`, through `rh_of_rungDefinite` and `rungDefinite_of_rh`.",
+  "RH.EisensteinPoint.eisCasimir_four": "At rung 4 the Casimir `(D/4)(1 − D/4)` is `0`. Proof path: the rung route; the top rung is the photon point `s = 1`.",
+  "RH.EisensteinPoint.eisCasimir_two": "At rung 2 the Casimir `(D/4)(1 − D/4)` is `¼`. Proof path: the rung route; rung 2 is the point `s = ½`.",
+  "RH.EisensteinPoint.eisCasimir_mem": "For `D ∈ (2, 4]` the Casimir `(D/4)(1 − D/4)` lies in `[0, ¼)`. Proof path: the rung route; the rungs are the complementary-series points between the photon and `s = ½`.",
+  "RH.EisensteinPoint.heckeWidth_sq": "The square of `2 cos(π/q)` is `ladderS q`. Proof path: the rung route; the triangle ladder's rungs are the squared cusp widths of the Hecke triangle groups.",
+  "RH.EisensteinPoint.ladder_eisPoint": "The order-`n` rung divided by 4 is `cos²(π/n)`. Proof path: the rung route; the Eisenstein point of the order-`n` triangle corner.",
+  "RH.EisensteinPoint.ladder_eisCasimir": "The Casimir of the order-`n` rung is `sin²(2π/n)/4`. Proof path: the rung route; the Casimir at each triangle corner.",
+  "RH.EisensteinPoint.ladder_eight": "The order-8 rung is `2 + √2`. Proof path: the rung route; the `(2, 3, 8)` corner of the ladder.",
+  "RH.EisensteinPoint.ladder_mem_rungs": "Every order `n ≥ 5` gives a rung strictly between 2 and 4. Proof path: the rung route; the triangle corners of order at least 5 lie inside the open rung interval.",
+  "RH.EisensteinPoint.ladder_rungDefinite_iff": "The order-`n` rung is definite exactly when `eisL (cos²(π/n))` has no zero on the line `½ + it`. Proof path: the rung route; definiteness at a triangle corner as a statement about the Eisenstein `L`-function.",
+  "RH.PrimePath.neg_logDeriv_rungM": "Where `Re w > 1` and `Re(w − D/2 + 1) > 1`, `−M_D'/M_D(w) = L(Λ, w) + L(Λ, w − D/2 + 1)`. Proof path: the rung route; the prime sum carried by the rung function, two copies of the primes.",
+  "RH.PrimePath.midline_second_copy": "On the midline `w = D/4 + iτ`, `w − D/2 + 1 = (1 − D/4) + iτ`. Proof path: the rung route; the second copy of the primes sits at real part `1 − D/4`.",
+  "RH.PrimePath.copies_mirror": "`D/4` and `1 − D/4` average to `½`. Proof path: the rung route; the two copies of the primes are mirror images about the critical line.",
+  "RH.PrimePath.copies_merge_iff": "`D/4 = 1 − D/4` exactly when `D = 2`. Proof path: the rung route; the two copies of the primes meet only at rung 2.",
+  "RH.PrimePath.rungM_two": "At rung 2 the rung function is `ζ(w)²`. Proof path: the rung route; rung 2 is `ζ²`.",
+  "RH.PrimePath.neg_logDeriv_rungM_two": "For `Re w > 1`, `−M_2'/M_2(w) = 2 L(Λ, w)`. Proof path: the rung route; at rung 2 the prime sum is twice that of `ζ`, the factor 2 of the prime sum in the Weil form.",
+  "RH.PrimePath.summable_vonMangoldt_rpow_iff": "`Σ Λ(n) n^{−σ}` converges exactly when `σ > 1`. Proof path: the rung route; the convergence edge of each copy of the primes.",
+  "RH.PrimePath.first_copy_summable_iff": "`Σ Λ(n) n^{−D/4}` converges exactly when `D > 4`. Proof path: the rung route; the first copy of the primes converges on the midline only above rung 4.",
+  "RH.PrimePath.second_copy_not_summable": "For `D ≥ 0`, `Σ Λ(n) n^{−(1 − D/4)}` diverges. Proof path: the rung route; the second copy of the primes never converges on the midline.",
+  "RH.PrimePath.photonEigen_four": "At rung 4, `p^{D/4} + p^{1 − D/4}` is `p + 1`. Proof path: the rung route; the photon's Hecke eigenvalue at the top rung.",
+  "RH.PrimePath.photonEigen_two": "At rung 2, `p^{D/4} + p^{1 − D/4}` is `2√p`. Proof path: the rung route; at rung 2 the photon's eigenvalue is the Ramanujan bound `2√p`.",
+  "RH.PrimePath.two_sqrt_le_photonEigen": "For `p > 0` and every `D`, `2√p ≤ p^{D/4} + p^{1 − D/4}`. Proof path: the rung route; the photon's eigenvalue never falls below the Ramanujan bound.",
+  "RH.EisensteinRung.cosTransform_heckeW_eisenstein": "For a window `g` and `p > 0`, the cosine transform of `heckeW p g` at `τ` is `p^s + p^{1−s}` times that of `g`, with `s = ½ + iτ`. Proof path: the rung route at rung 4; the Hecke walk on windows acts by the Eisenstein eigenvalue on the line `Re s = ½`.",
+  "RH.EisensteinRung.poleMoment_heckeW_eisenstein": "For a window `g` and `p > 0`, `heckeW p` multiplies the pole moment by `p^1 + p^0 = p + 1`. Proof path: the rung route at rung 4; the photon is the Eisenstein eigenvalue at `s = 1`.",
+  "RH.EisensteinRung.msKernel_self_re_nonneg": "Under `MaassSelbergRealisation T`, for `Re s > ½` and `Im s > 0`, the diagonal `msKernel T s s` has nonnegative real part: it is `⟪U s, U s⟫`. Proof path: the rung route at rung 4; the positivity the Maass–Selberg realisation supplies.",
+  "RH.EisensteinRung.msKernel_diag": "For `T > 0`, the diagonal of the Maass–Selberg kernel at `s = σ + ir` is `(T^{2σ−1} − |φ(s)|² T^{1−2σ})/(2σ − 1) + (φ̄(s) T^{2ir} − φ(s) T^{−2ir})/(2ir)`. Proof path: the rung route at rung 4; the diagonal whose limit at `σ = ½` is read on the critical line.",
+  "RH.EisensteinRung.phi_differentiableAt_line": "For `r ≠ 0`, `φ(s) = Λ(2s − 1)/Λ(2s)` is differentiable at `½ + ir`. Proof path: the rung route at rung 4; the derivative of the scattering function in the limit to the critical line.",
+  "RH.EisensteinRung.normSq_phi_line": "On the critical line, `|φ(½ + ir)|² = 1`. Proof path: the rung route at rung 4; the scattering function is unitary on the critical line.",
+  "RH.EisensteinRung.ms_line_nonneg": "If `T > 0` and `MaassSelbergRealisation T`, then for every `r > 0`, `0 ≤ 2 log T + 4 Re Λ'/Λ(1 + 2ir) + Re[(φ̄ T^{2ir} − φ T^{−2ir})/(2ir)]`, with `φ = φ(½ + ir)`. Proof path: the rung route at rung 4; the Maass–Selberg realisation read on the critical line, whose prime weight sits on `Re s = 1`."
+ },
+ "imported_nodes": {}
+}

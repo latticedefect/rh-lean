@@ -24853,3 +24853,151 @@ transfers:
     node: def:Def_RH_Rung_RungMap
     stage: verified
     note: "unit48 Def bundle (Tom 2026-11-07: 'Yes, RungMap'; 'its going to be over the rungs that will show the map'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit48; removed from Vendor.Nov07.RungMap by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.rungM_eq_eisL"
+    node: RH_EisensteinPoint_rungM_eq_eisL
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.rungM_eq_eisL_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.rungDefinite_iff_eisL"
+    node: RH_EisensteinPoint_rungDefinite_iff_eisL
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.rungDefinite_iff_eisL_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.rh_iff_eisenstein_points"
+    node: RH_EisensteinPoint_rh_iff_eisenstein_points
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.rh_iff_eisenstein_points_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.eisCasimir_four"
+    node: RH_EisensteinPoint_eisCasimir_four
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.eisCasimir_four_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.eisCasimir_two"
+    node: RH_EisensteinPoint_eisCasimir_two
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.eisCasimir_two_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.eisCasimir_mem"
+    node: RH_EisensteinPoint_eisCasimir_mem
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.eisCasimir_mem_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.heckeWidth_sq"
+    node: RH_EisensteinPoint_heckeWidth_sq
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.heckeWidth_sq_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.ladder_eisPoint"
+    node: RH_EisensteinPoint_ladder_eisPoint
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.ladder_eisPoint_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.ladder_eisCasimir"
+    node: RH_EisensteinPoint_ladder_eisCasimir
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.ladder_eisCasimir_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.ladder_eight"
+    node: RH_EisensteinPoint_ladder_eight
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.ladder_eight_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.ladder_mem_rungs"
+    node: RH_EisensteinPoint_ladder_mem_rungs
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.ladder_mem_rungs_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.ladder_rungDefinite_iff"
+    node: RH_EisensteinPoint_ladder_rungDefinite_iff
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinPoint.ladder_rungDefinite_iff_vendored`, compiled once in module Vendor.Nov07.EisensteinPoint; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.neg_logDeriv_rungM"
+    node: RH_PrimePath_neg_logDeriv_rungM
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.neg_logDeriv_rungM_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.midline_second_copy"
+    node: RH_PrimePath_midline_second_copy
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.midline_second_copy_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.copies_mirror"
+    node: RH_PrimePath_copies_mirror
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.copies_mirror_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.copies_merge_iff"
+    node: RH_PrimePath_copies_merge_iff
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.copies_merge_iff_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.rungM_two"
+    node: RH_PrimePath_rungM_two
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.rungM_two_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.neg_logDeriv_rungM_two"
+    node: RH_PrimePath_neg_logDeriv_rungM_two
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.neg_logDeriv_rungM_two_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.summable_vonMangoldt_rpow_iff"
+    node: RH_PrimePath_summable_vonMangoldt_rpow_iff
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.summable_vonMangoldt_rpow_iff_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.first_copy_summable_iff"
+    node: RH_PrimePath_first_copy_summable_iff
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.first_copy_summable_iff_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.second_copy_not_summable"
+    node: RH_PrimePath_second_copy_not_summable
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.second_copy_not_summable_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.photonEigen_four"
+    node: RH_PrimePath_photonEigen_four
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.photonEigen_four_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.photonEigen_two"
+    node: RH_PrimePath_photonEigen_two
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.photonEigen_two_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.two_sqrt_le_photonEigen"
+    node: RH_PrimePath_two_sqrt_le_photonEigen
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.PrimePath.two_sqrt_le_photonEigen_vendored`, compiled once in module Vendor.Nov07.PrimePath; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.cosTransform_heckeW_eisenstein"
+    node: RH_EisensteinRung_cosTransform_heckeW_eisenstein
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.cosTransform_heckeW_eisenstein_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.poleMoment_heckeW_eisenstein"
+    node: RH_EisensteinRung_poleMoment_heckeW_eisenstein
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.poleMoment_heckeW_eisenstein_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.msKernel_self_re_nonneg"
+    node: RH_EisensteinRung_msKernel_self_re_nonneg
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.msKernel_self_re_nonneg_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.msKernel_diag"
+    node: RH_EisensteinRung_msKernel_diag
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.msKernel_diag_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.phi_differentiableAt_line"
+    node: RH_EisensteinRung_phi_differentiableAt_line
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.phi_differentiableAt_line_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.normSq_phi_line"
+    node: RH_EisensteinRung_normSq_phi_line
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.normSq_phi_line_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.ms_line_nonneg"
+    node: RH_EisensteinRung_ms_line_nonneg
+    stage: verified
+    note: "unit49 node (Tom 2026-11-07: 'Rung Eisenstein first'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit49): `theorem solution : type_of% @RH.EisensteinRung.ms_line_nonneg_vendored`, compiled once in module Vendor.Nov07.EisensteinRung; lake build ok"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.eisL"
+    node: def:Def_RH_Rung_EisensteinPoint
+    stage: verified
+    note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.EisensteinPoint by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.eisCasimir"
+    node: def:Def_RH_Rung_EisensteinPoint
+    stage: verified
+    note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.EisensteinPoint by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean@e9616767 (whole file; commit e9616767, the rungs are Eisenstein points: the rung function as the Eisenstein L-function at s = D/4, RH at the Eisenstein points, the Casimir, the triangle ladder as squared Hecke cusp widths) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean) :: RH.EisensteinPoint.heckeWidth"
+    node: def:Def_RH_Rung_EisensteinPoint
+    stage: verified
+    note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.EisensteinPoint by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean@a6d663e4 (whole file; commit a6d663e4, the path the primes take down the rungs: two copies of the primes per rung, their mirror and merge at rung 2, the summability edge sigma > 1, the photon eigenvalue and the Ramanujan edge) (intake copy intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean) :: RH.PrimePath.photonEigen"
+    node: def:Def_RH_Rung_PrimePath
+    stage: verified
+    note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.PrimePath by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.msKernel"
+    node: def:Def_RH_Rung_EisensteinRung
+    stage: verified
+    note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.EisensteinRung by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean@c526674c (whole file; commit c526674c, the Eisenstein realisation at rung 4: the Hecke walk's Fourier symbol on Eisenstein series, the Maass-Selberg kernel and the named input MaassSelbergRealisation with its line inequality) (intake copy intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean) :: RH.EisensteinRung.MaassSelbergRealisation"
+    node: def:Def_RH_Rung_EisensteinRung
+    stage: verified
+    note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.EisensteinRung by vendor.py, which imports the bundle"

@@ -1384,9 +1384,12 @@ import Vendor.Nov06.CosetConditions
 import Vendor.Nov06.FibreMass
 import Vendor.Nov06.GoldenFoldVacuous
 import Vendor.Nov06.MaximalLam1
+import Vendor.Nov07.EisensteinPoint
+import Vendor.Nov07.EisensteinRung
 import Vendor.Nov07.HyperbolicKappa
 import Vendor.Nov07.NaturalHodgeWiring
 import Vendor.Nov07.OneWindow
+import Vendor.Nov07.PrimePath
 import Vendor.Nov07.RungMagic
 import Vendor.Nov07.RungMap
 import Vendor.Nov07.SectorSplit

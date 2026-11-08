@@ -196,6 +196,7 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
     return out
 NOTATION_IMPORT={'!![':'Mathlib.LinearAlgebra.Matrix.Notation'}
 NS_IMPORT['goldenRatio']='Mathlib.NumberTheory.Real.GoldenRatio'   # unit 40: `open scoped goldenRatio` (φ, ψ) needs the module declaring the scoped notation
+NS_IMPORT['ArithmeticFunction.vonMangoldt']='Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt'   # unit 49: `open scoped ArithmeticFunction.vonMangoldt` (Λ), the same
 if SCOPED: NS_IMPORT.update({'SchwartzMap':'Mathlib.Analysis.Distribution.SchwartzSpace.Basic','FourierTransform':'Mathlib.Analysis.Fourier.Notation'})   # unit 23 wave 2
 VENDOR_NS_IMPORT={'ModularCurve':'Vendor.FLT.Definitions.Def_ModularCurve_ClassicalModularPolynomials'}   # unit 23 wave 2: a namespace only Anthropic FLT's vendored definitions declare (library code under Vendor/FLT)
 PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
