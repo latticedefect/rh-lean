@@ -132,14 +132,26 @@ critical null vector, is then the route's open statement.
    `e^{2πikt}` of `L²[0, 1]` has the shape `SpecialQ q a b` (`q_nn = a_n`, `q_mn = (b_m − b_n)/(m − n)`, `a` even, `b`
    odd). Its hypotheses: a lower bound `λ` on every truncation (H1); a gap `λ + δ` off the ground state `ξ` (H2); even
    truncations approximating `ξ` with Rayleigh quotient `< λ + ε` (H3); `ξ` even; its transform `ftl2 ξ` nonzero somewhere
-   in the upper half-plane. Then every zero of `ftl2 ξ` is real. Bridges from `g*`, none built:
-   - (a) **the form**: `W_n` on `[−log y*/2, log y*/2]`, rescaled to `[0, 1]`, as a `SpecialQ` matrix (the paper's Prop. 4.1
-     with `D` the Weil distribution on `[0, log y*]`; the sealed nodes take Prop. 4.2's shape as a hypothesis, not `D`);
-   - (b) **the photon constraint**: `W_n ≥ 0` is known only on photon-free windows; H1 asks for the bound on all of `ℓ²`;
-   - (c) **the gap** `δ` of H2: simplicity and isolation of the null eigenvalue, the thesis's pinning lemma
-     (`thesis_gaps/PinningLemma.lean`, compiled at the pin) under its budget `(1 + ρ)^4 < K`; `g*` is already even;
-   - (d) **H3 and the transform**: `g*` (a closure limit of windows) approximated by even trigonometric polynomials with
-     `W_n → 0`, and `ftl2` of its coefficient sequence matched with `cosTransform g*` by the change of variables.
+   in the upper half-plane. Then every zero of `ftl2 ξ` is real. Bridges from `g*` (status from the "Quadratic forms
+   formalization" session's message of 2026-11-08, intake `intake/raw/plans_2026-11-08/connes_quadratic/`, commits a9cf8a5d,
+   e071fffe, 41102eea, its NOTES.md §§4–5; standard axioms, not in the DAG):
+   - (a) **the form: built.** `Prop41.lean` `specialQ_qWeil (hx : 1 < x)` gives the sealed `SpecialQ` for the matrix of the
+     whole Weil kernel at `L = log x` in the basis `U_n` on `[0, L]` (archimedean finite part with the Lévy weight, the pole
+     density `2 cosh(y/2)`, the prime comb); `ArchLevy.lean` `weilForm_eq_pairing_convStar` identifies `weilForm x g` on
+     windows with that pairing. `SpecialQ` is scale free, so no `[0, 1]` rescaling is needed.
+   - (b) **H1: proved for the unconstrained form, and this changes the bridge.** `Prop41.lean` `H1_weil` is H1 at
+     `λ* = lamStar x`, the infimum of the Rayleigh quotients over all trigonometric polynomials on `[0, L]`: no photon
+     constraint, no evenness, odd functions included. So `theorem_6_1` (`theorem_6_1_weil`, with `hq` and H1 discharged) is
+     about the global ground state of the unconstrained form. `g*`, a minimiser over photon-free even windows, qualifies only
+     if it is that global ground state (constraints inactive, `λ* = 0` at the critical level); compressing to the
+     photon-free hyperplane breaks the `SpecialQ` shape. That is what bridge (b) now has to show.
+   - (c) **the gap** `δ` of H2: untouched. Simplicity and isolation of the bottom of the spectrum, the thesis's pinning lemma
+     (`thesis_gaps/PinningLemma.lean`, compiled at the pin) under its budget `(1 + ρ)^4 < K`; `g*` is even.
+   - (d) **H3 and the transform**: untouched, except `hU`, which `Gaps.lean` `ne_zero_of_H3` / `hU_of_ne_zero` remove. Caveat:
+     the sealed `RH.ConnesVS.hk (2πm) k = 0` for every `k`, so `ftl2 ξ (2πm) = 0` for every `ξ`; these extra zeros are real,
+     so no conclusion is wrong, but `ftl2` is not the paper's `ξ̂` on `2πℤ` (`Gaps.lean` `ftOn01_eq_ftl2` holds off `2πℤ`;
+     `theorem_6_1_L2` states the theorem in function form).
+   Still open after `theorem_6_1_weil`: `δ > 0`, `ξ ∈ ℓ²`, H2 and H3 at `lamStar x`, `ξ` even.
 2. **The contradiction: the failure forces an off-line zero into `ĝ*`.** Nothing in the DAG or the thesis supplies it; this
    is the content of RH. `g*` is not known to be smooth (the archimedean symbol grows like `log τ`, so no regularity is
    expected from the Euler–Lagrange equation).
