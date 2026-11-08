@@ -97,10 +97,41 @@ failure needs an off-line zero. This file proves the first three structural piec
 
 113 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
 
+## Route 1 against the live path (Tom: "Yes, do both")
+
+- `critical_level_of`, **`null_vector_of_failure`**: the whole construction per `n`. If `W_n ≥ 0` on photon-free windows of
+  level `n` (`PFLevel n`) and fails on one of level `n + 1` (the negation of the live path's open
+  `RH.Stitch.TransferStep.widen_core` at `n`), there are a critical level `y* ∈ [n, n + 1]` and a null vector of `W_n` at `y*`
+  (`IsNullVector`: even, `L²`, vanishing outside `[−log y*/2, log y*/2]`, `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable,
+  `W_n(g*) = 0`, and the weak Euler–Lagrange equation with its cross-term integrability).
+- **`widen_core_of_no_null_vector`**: `widen_core`'s statement at `n`, from `PFLevel n` and the absence of a null vector at
+  every critical level `y* ∈ [n, n + 1]` (positive at `y*`, failing above).
+- **`riemannHypothesis_of_no_null_vector`**: RH from that absence for every `n ≥ 2`, through the sealed door
+  `RH.Stitch.riemannHypothesis_of_widen_core`; standard axioms. This is route 1's door; its one hypothesis is the
+  non-existence of the critical null vector.
+- Assessment (not in Lean): the hypothesis is a reformulation of `widen_core`, not a weakening. Under RH the explicit formula
+  writes `W` as a sum over the zeros that is strictly positive on nonzero functions of finite energy, so no null vector
+  exists; the reduction only says where a failure would have to show itself.
+- `null_vector_euler_lagrange` is now the composite of `first_failure` and `null_vector_of_failure`; `critical_level` of
+  `first_failure` and `critical_level_of`.
+
+117 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
+
 ## Not proved (the next steps, in order)
 
-1. **The minimiser is simple and even**: `g*` is even by construction; simplicity is the thesis's pinning lemma
-   (`thesis_gaps/PinningLemma.lean`, compiled at the pin) under its budget `(1 + ρ)^4 < K`.
-2. **A simple even null vector has a transform with only real zeros, and the failure forces an off-line zero into it.**
-   This is the content; nothing in the DAG or the thesis supplies it. `g*` is not known to be smooth (the archimedean
-   symbol grows like `log τ`, so no regularity is expected from the Euler–Lagrange equation).
+1. **Real zeros of `ĝ*`.** Correction of the earlier note here, which said nothing in the DAG supplies this: the sealed
+   `RH.ConnesVS.theorem_6_1` (Connes–van Suijlekom, Thm. 6.1) is the statement for forms whose matrix in the basis
+   `e^{2πikt}` of `L²[0, 1]` has the shape `SpecialQ q a b` (`q_nn = a_n`, `q_mn = (b_m − b_n)/(m − n)`, `a` even, `b`
+   odd). Its hypotheses: a lower bound `λ` on every truncation (H1); a gap `λ + δ` off the ground state `ξ` (H2); even
+   truncations approximating `ξ` with Rayleigh quotient `< λ + ε` (H3); `ξ` even; its transform `ftl2 ξ` nonzero somewhere
+   in the upper half-plane. Then every zero of `ftl2 ξ` is real. Bridges from `g*`, none built:
+   - (a) **the form**: `W_n` on `[−log y*/2, log y*/2]`, rescaled to `[0, 1]`, as a `SpecialQ` matrix (the paper's Prop. 4.1
+     with `D` the Weil distribution on `[0, log y*]`; the sealed nodes take Prop. 4.2's shape as a hypothesis, not `D`);
+   - (b) **the photon constraint**: `W_n ≥ 0` is known only on photon-free windows; H1 asks for the bound on all of `ℓ²`;
+   - (c) **the gap** `δ` of H2: simplicity and isolation of the null eigenvalue, the thesis's pinning lemma
+     (`thesis_gaps/PinningLemma.lean`, compiled at the pin) under its budget `(1 + ρ)^4 < K`; `g*` is already even;
+   - (d) **H3 and the transform**: `g*` (a closure limit of windows) approximated by even trigonometric polynomials with
+     `W_n → 0`, and `ftl2` of its coefficient sequence matched with `cosTransform g*` by the change of variables.
+2. **The contradiction: the failure forces an off-line zero into `ĝ*`.** Nothing in the DAG or the thesis supplies it; this
+   is the content of RH. `g*` is not known to be smooth (the archimedean symbol grows like `log τ`, so no regularity is
+   expected from the Euler–Lagrange equation).
