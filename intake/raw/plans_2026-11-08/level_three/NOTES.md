@@ -1,5 +1,30 @@
-# level_three — exploration notes (2026-11-08)
+# level_three — `widen_core` at `n = 2` (`PFLevel 3`), intake (2026-11-08)
 
+## Status (read first)
+Tom: "lets get the route updated and get this into intake please". Intake only: nothing here is in `Theorems/`, `dag/nodes.yaml`
+or the lock; `FinalCheck` and `dag/ROUTES.md` are unchanged. The live route's entry is `LIVE_PROOF.md` §0, under the one hole.
+* **Where level 3 stands.** The DAG's `RH.Thesis.Transfer.PFLevel 3` is proved in Lean from **one hypothesis**, the `70 × 70`
+  block `8·10⁻¹¹ ‖p‖² ≤ Q(p)` on even polynomials of degree `< 140` on `[−log(7/2)/2, log(7/2)/2]`
+  (`band_port/Scalars.lean`, `pfLevel_three_of_block`, standard axioms). The block is certified in arb ball arithmetic
+  (`compute/receipts/2026-11-08_thesis_band_rerun`, VERDICT positive), not in the kernel; what a kernel check of it needs is
+  scoped at the end of these notes.
+* **Files, in the order they matter.**
+  * `band_port/` — the thesis band reduction at the pin: `RiemannHypothesis/` (13 sliced files, 193 declarations, 3,400 lines),
+    `slice.py` (the slicer, with the 13 recorded Mathlib-drift fixes in `PORTS`), `build.sh` (compiles them in order into the
+    gitignored `.lake/band_port_scratch`), `Bridge.lean` (`PFLevel 3` from the six hypotheses), `Scalars.lean` (five of them
+    kernel-checked; level 3 from the block).
+  * `closure/` — the exact declaration closure of the band theorems (`band_decl_graph.jsonl`, `band_closure.txt`, the extractor).
+  * The full-line exact route, same day, not used by the band port: `Cutoff.lean` (48), `Complement.lean` (12), `Arch.lean` (8),
+    `MatrixForm.lean` (10), `Cross.lean` (6), `ZeroSquares.lean` (2); all standard axioms. It stopped at the coupling bound
+    (the window edge; see "Coupling" below).
+  * Receipts: `compute/receipts/2026-11-08_level_three_block` (two-block feasibility, positive),
+    `compute/receipts/2026-11-08_thesis_band_rerun` (the thesis's arb certificate reproduced, positive).
+* **Rebuild.** From the repository root: `sh intake/raw/plans_2026-11-08/level_three/band_port/build.sh`, then
+  `lake env sh -c 'LEAN_PATH=$LEAN_PATH:.lake/band_port_scratch lean -R intake/raw/plans_2026-11-08/level_three/band_port
+  intake/raw/plans_2026-11-08/level_three/band_port/Scalars.lean'`. The full-line files compile against the scratch modules
+  named in their own headers.
+
+## The design notes (written first)
 Tom: "you can take shit from it ideas and methods", "okay explore" (after the 7/8 port was scoped and dropped).
 Design notes only: no Lean, no computation, no number below that is not already in a receipt or a sealed statement.
 
@@ -73,6 +98,16 @@ compiled as scratch modules under `.lake/level3_scratch`, commands in each file'
 Open, in order: the entries of `M` as rational enclosures
 (series in `3^{−n}`, `log 2`, `log 3`); the coupling `γ` over the infinite complement; enclosures of `μ(n, T)` (sealed
 `ArchEnclosure` tables, a bound on `expTail`); the exact `LDLᵀ`; the assembly into `PFLevel 3`.
+
+## Coupling (where the full-line route stopped)
+Tom: "Coupling bound", "no margin exact indentities". A polynomial piece has a jump at the window edge, so its transform decays
+like `2 p(a) sin(aτ)/τ`, and Cauchy–Schwarz on the high band gives a coupling of order `|p(a)| log T/√T` (about `0.33 |p(a)|` at
+`T ≈ 50`, by hand), against about `0.03` that the ground direction can afford (`λ₀ ≈ 10⁻³`). The measured coupling of the ground
+direction is small (`level_three_block`: `β₀²/λ₀ = 0.07` at `N = 10`, `J′ = 80`), so the cancellation is real but only an exact
+computation sees it: the cross term as `⟨(I − P) A p, h⟩` with `A p` in window space and the norms of `(I − P) A φᵢ` computed
+exactly. `Cross.lean` gives the exact cross term between a window and a piece, `(W(g + q) − W(g − q))/4`; the operator form and
+the norms are not done. The band route (flattening above `T`) avoids the problem: its form is band-limited, so its coupling to the
+complement is the Taylor leakage, which the thesis's `FiniteCertificate` already bounds (`crossConst`, checked in `Scalars.lean`).
 
 ## The thesis band reduction against the DAG (2026-11-08; Tom: "run it", "Yes, compare them")
 * Rerun: `compute/receipts/2026-11-08_thesis_band_rerun` (VERDICT positive): the thesis's arb certificate (scripts 259 + 265) at
