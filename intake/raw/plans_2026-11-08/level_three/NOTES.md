@@ -110,3 +110,17 @@ Open, in order: the entries of `M` as rational enclosures
   `RH.Thesis.Transfer.PFLevel 3` from the five hypotheses at `x = 7/2` (standard axioms; `weilForm` agrees definitionally).
   The downloaded thesis Mathlib (the thesis project's `.lake/`, 7 GB) was deleted after the closure was recorded.
   Left: the five hypotheses rest on arb (`2026-11-08_thesis_band_rerun`), not the kernel.
+* **The scalar hypotheses, kernel-checked** (Tom: "Kernel-check them"; `band_port/Scalars.lean`, 33 theorems, standard axioms): at
+  `x = 7/2, T = 70, J = 70, λ = 8·10⁻¹¹` (below the certified `8.649·10⁻¹¹`) the five scalar hypotheses of
+  `stability_band_of_finite` hold in the kernel: `hJ`, `hJh`, `hlam`, `hδ` (`tailLoss ≤ 10⁻¹⁷ ≤ 0.0338 ≤ farFloor`), `hS`
+  (`crossConst² ≤ 10⁻¹⁴ ≤ λ(farFloor − tailLoss)`). The kernel bound `k(70) ≥ 2.283` is the sealed `archKernel_sub_log_le` with the
+  sealed `tailB_le` (the sharp `17/τ` bound gives only `2.168`, below `2 combMass(7/2) ≈ 2.249`); `log 2`, `π`, `e` from Mathlib;
+  `log 3`, `log 3.5`, `exp 0.4`, `exp 2.5` from the exponential series; the Taylor tails `(70a)^{140}/140!` by `norm_num` on exact
+  rationals. `pfLevel_three_of_block`: the DAG's `PFLevel 3` from the one remaining hypothesis, the block
+  `8·10⁻¹¹ ‖p‖² ≤ Q(p)` on the even polynomials of degree `< 140` on `[−a, a]`.
+* **The block, scoped (not started).** `hK` is one inequality on a 70-dimensional space; `MatrixBlock` states it in the monomial
+  basis (`gram`, `blockMat`), the arb run certified it in the Legendre basis (same space). A kernel check needs: the entries (the
+  pole row, `farFloor · gram`, and about 2,485 integrals over `τ ∈ (0, 70]` of products of cosine transforms of `w^{2j}` against
+  `k(τ) − 2Σ_{n≤3} Λ(n)n^{−½} cos(τ log n) − μ`) enclosed to about `10⁻²⁰`, with `k` enclosed on `[0, 70]` (the sealed `ArchEnclosure`
+  covers `[0, 45]`); a validated quadrature; the Legendre change of basis as exact polynomial algebra; and an exact positivity check
+  of the `70 × 70` matrix minus `λ·G` (Gershgorin after a rational congruence, as the arb run did) by a kernel-evaluated checker.
