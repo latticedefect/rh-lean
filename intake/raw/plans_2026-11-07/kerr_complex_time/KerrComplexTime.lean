@@ -20,6 +20,12 @@ periodic with period `2π/κ` (`rotation_periodic`), and the lapse `e^{−iκ(u+
 Golden Kerr: spin `a = 2M/√5` gives `r± = M(1 ± 1/√5)` and `κ₋/κ₊ = φ²` (`golden_kerr`). Over `ℚ(√5)` the horizons are
 `M(1 ± √5/5)`, and the sheet swap `σ : √5 ↦ −√5` of `RH.SheetSwap` exchanges them (`sheet_swap_horizons`).
 
+Dimension (Tom: "what happends if we decrease dimenions or increase"): the law `κ₊ r₊ = κ₋ r₋` holds iff `r₊ r₋ = a²`
+(`kappa_law_iff`); for Kerr–Newman `r₊ r₋ = a² + Q²`, so it holds iff `Q = 0`: the photon breaks it (`kerrNewman_kappa_law_iff`). Up in
+dimension with one spin (Myers–Perry, `D ≥ 5`) `Δ_D` has at most one positive zero: no inner horizon, no second fixed point
+(`myersPerry_at_most_one_horizon`). Down to `2 + 1` (BTZ, `Λ < 0`) the lapse factors over two horizons and the law holds as in Kerr
+(`btz_two_horizons`).
+
 Intake (not built). Compile: `lake env lean intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean`.
 Checked with `lake env lean` at the pin: every theorem below depends on at most `[propext, Classical.choice, Quot.sound]`.
 -/
@@ -198,5 +204,83 @@ theorem sheet_swap_horizons (M : ℚ) :
   ring
 
 end Golden
+
+section Dimension
+
+/-- **The surface-gravity law needs `r₊ r₋ = a²`**: for two distinct horizons, `κ₊ r₊ = κ₋ r₋` (with `κ± = (r₊ − r₋)/(2(r±² + a²))`)
+holds iff `r₊ r₋ = a²`; the difference is `(r₊ − r₋)(a² − r₊ r₋)`. -/
+theorem kappa_law_iff {rp rm a : ℝ} (hne : rp ≠ rm) (hp : 0 < rp ^ 2 + a ^ 2) (hm : 0 < rm ^ 2 + a ^ 2) :
+    (rp - rm) / (2 * (rp ^ 2 + a ^ 2)) * rp = (rp - rm) / (2 * (rm ^ 2 + a ^ 2)) * rm ↔ rp * rm = a ^ 2 := by
+  have hd : rp - rm ≠ 0 := sub_ne_zero.mpr hne
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_eq_div_iff (by positivity) (by positivity)]
+  constructor
+  · intro h
+    have : (rp - rm) * ((rp - rm) * (a ^ 2 - rp * rm)) = 0 := by nlinarith [h]
+    rcases mul_eq_zero.mp this with h0 | h0
+    · exact absurd h0 hd
+    · rcases mul_eq_zero.mp h0 with h1 | h1
+      · exact absurd h1 hd
+      · linarith
+  · intro h
+    have : a ^ 2 = rp * rm := h.symm
+    rw [this]; ring
+
+/-- **Kerr–Newman: the photon breaks the law.** With horizons `r± = M ± √(M² − a² − Q²)` (so `r₊ r₋ = a² + Q²`), and `M² > a² + Q²`,
+`κ₊ r₊ = κ₋ r₋` iff `Q = 0`. -/
+theorem kerrNewman_kappa_law_iff {M a Q : ℝ} (ha : 0 < a) (hsub : a ^ 2 + Q ^ 2 < M ^ 2) :
+    let D := Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2)
+    (((M + D) - (M - D)) / (2 * ((M + D) ^ 2 + a ^ 2)) * (M + D)
+      = ((M + D) - (M - D)) / (2 * ((M - D) ^ 2 + a ^ 2)) * (M - D)) ↔ Q = 0 := by
+  intro D
+  have hD2 : D ^ 2 = M ^ 2 - a ^ 2 - Q ^ 2 := Real.sq_sqrt (by linarith)
+  have hDp : 0 < D := Real.sqrt_pos.mpr (by linarith)
+  have hne : M + D ≠ M - D := by intro h; linarith
+  have hp : 0 < (M + D) ^ 2 + a ^ 2 := by nlinarith [sq_nonneg (M + D), mul_pos ha ha]
+  have hm : 0 < (M - D) ^ 2 + a ^ 2 := by nlinarith [sq_nonneg (M - D), mul_pos ha ha]
+  rw [kappa_law_iff hne hp hm]
+  have hprod : (M + D) * (M - D) = a ^ 2 + Q ^ 2 := by nlinarith
+  rw [hprod]
+  constructor
+  · intro h; have : Q ^ 2 = 0 := by linarith
+    exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this
+  · intro h; rw [h]; ring
+
+/-- **Higher dimensions, one spin: no second fixed point.** For Myers–Perry with a single spin in `D = n + 5 ≥ 5` dimensions,
+`Δ_D(r) = r² + a² − μ/rⁿ` has at most one positive zero (`rⁿ(r² + a²)` is strictly increasing on `r > 0`): no inner horizon. -/
+theorem myersPerry_at_most_one_horizon (n : ℕ) {μ a : ℝ} {r₁ r₂ : ℝ} (h₁ : 0 < r₁) (h₂ : 0 < r₂)
+    (e₁ : r₁ ^ 2 + a ^ 2 - μ / r₁ ^ n = 0) (e₂ : r₂ ^ 2 + a ^ 2 - μ / r₂ ^ n = 0) : r₁ = r₂ := by
+  have k₁ : r₁ ^ n * (r₁ ^ 2 + a ^ 2) = μ := by
+    have hp : r₁ ^ n ≠ 0 := pow_ne_zero _ h₁.ne'
+    field_simp at e₁; linarith
+  have k₂ : r₂ ^ n * (r₂ ^ 2 + a ^ 2) = μ := by
+    have hp : r₂ ^ n ≠ 0 := pow_ne_zero _ h₂.ne'
+    field_simp at e₂; linarith
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h | h
+  · have a1 : r₁ ^ n ≤ r₂ ^ n := pow_le_pow_left₀ h₁.le h.le n
+    have a2 : r₁ ^ 2 + a ^ 2 < r₂ ^ 2 + a ^ 2 := by nlinarith
+    have : r₁ ^ n * (r₁ ^ 2 + a ^ 2) < r₂ ^ n * (r₂ ^ 2 + a ^ 2) :=
+      mul_lt_mul' a1 a2 (by positivity) (by positivity)
+    linarith
+  · have a1 : r₂ ^ n ≤ r₁ ^ n := pow_le_pow_left₀ h₂.le h.le n
+    have a2 : r₂ ^ 2 + a ^ 2 < r₁ ^ 2 + a ^ 2 := by nlinarith
+    have : r₂ ^ n * (r₂ ^ 2 + a ^ 2) < r₁ ^ n * (r₁ ^ 2 + a ^ 2) :=
+      mul_lt_mul' a1 a2 (by positivity) (by positivity)
+    linarith
+
+/-- **Lower dimension: BTZ keeps two fixed points.** In `2 + 1` dimensions with `Λ = −1/ℓ²`, for horizons `0 < r₋ < r₊` with
+`r₊² + r₋² = Mℓ²` and `r₊ r₋ = Jℓ/2`, the lapse is `r²/ℓ² − M + J²/(4r²) = (r² − r₊²)(r² − r₋²)/(ℓ² r²)`, and with
+`κ± = (r₊² − r₋²)/(ℓ² r±)` the law `κ₊ r₊ = κ₋ r₋` holds as in Kerr. -/
+theorem btz_two_horizons {ℓ M J rp rm r : ℝ} (hℓ : 0 < ℓ) (hr : r ≠ 0) (hM : rp ^ 2 + rm ^ 2 = M * ℓ ^ 2)
+    (hJ : rp * rm = J * ℓ / 2) (hp : 0 < rp) (hm : 0 < rm) :
+    r ^ 2 / ℓ ^ 2 - M + J ^ 2 / (4 * r ^ 2) = (r ^ 2 - rp ^ 2) * (r ^ 2 - rm ^ 2) / (ℓ ^ 2 * r ^ 2) ∧
+      (rp ^ 2 - rm ^ 2) / (ℓ ^ 2 * rp) * rp = (rp ^ 2 - rm ^ 2) / (ℓ ^ 2 * rm) * rm := by
+  have hJ' : J = 2 * rp * rm / ℓ := by field_simp; linarith
+  have hM' : M = (rp ^ 2 + rm ^ 2) / ℓ ^ 2 := by field_simp; linarith
+  constructor
+  · rw [hJ', hM']; field_simp; ring
+  · field_simp
+
+end Dimension
 
 end RH.KerrComplexTime
