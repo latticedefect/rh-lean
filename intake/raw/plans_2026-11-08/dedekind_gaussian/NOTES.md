@@ -43,5 +43,10 @@ inconclusive, because the rule gated on `ζ`'s own `λ(x)` being converged and `
 The pole-free `ℚ(i)` minima, converged in `J` to ≤ 5e−4 at levels 3–8 and 10: `λ^K = 1.51, 1.44, 1.18, 0.37, 0.092, 0.022, 5.5e−3, 1.8e−3,
 6.5e−4, 1.7e−4` at `x = 3 … 12`, against `ζ`'s `9.5e−4, 9.9e−8, 3.1e−12, 8.2e−17, 1.1e−21, 1.4e−26, …`. By Rayleigh–Ritz monotonicity the
 true ratio is at least `1.6e3` at level 3 and `1.5e7` at level 4. The `ℚ(i)` ladder loses a factor 1–4 per level, `ζ`'s about 1e5.
-A certificate for `PFLevelK x` at fixed `x` therefore has orders of magnitude more room than `level_three_block`'s `PFLevel 3`; whether
-a `ℚ(i)` analogue of `widen_core` (the transfer step) holds is the open question, untested.
+A certificate for `PFLevelK x` at fixed `x` therefore has orders of magnitude more room than `level_three_block`'s `PFLevel 3`.
+
+## The transfer step
+`compute/receipts/2026-11-08_dedekind_transfer/` (registered in 0b177a27; VERDICT negative, narrow): `widen_budget`'s K2 is refuted for the
+`ℚ(i)` form at every step 2 … 11; K3 (gap absorption, `W_{n+1}(g) ≥ W_n(Π_n g) − λK(n)‖Π_n g‖²`) holds at steps 2, 3, 4 (margins 1.13,
+0.65, 0.35; refuted for `ζ` at every step) and fails from step 5, where the split prime 5 enters with weight 2. So the two `widen_budget`
+inequalities do not carry the `ℚ(i)` ladder past level 5; other transfer arguments are untested.

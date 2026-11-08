@@ -4545,3 +4545,16 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - any other `h¹`.
   Caveat (same-day review, `jacobian_specZ/NOTES.md` § Review): checks (a)–(d) were expected before the run, so this closes
   only the plain extension. It is not evidence against the untested variants listed above.
+
+### 2026-11-08 — the ℚ(i) route: ladder and transfer (Tom: "we shoul dhave multiple paths otherwise we get tunnel vission", "Dedekind ζ(ℚ(i)) route", "Yes, test transfer")
+- TEST (`dedekind_gaussian_ladder`, receipt `compute/receipts/2026-11-08_dedekind_gaussian_ladder/`, registered in `c3e455a2`; intake
+  `intake/raw/plans_2026-11-08/dedekind_gaussian/`, not in the DAG): the pole-free Weil form of `ζ_{ℚ(i)} = ζ · L(·, χ₋₄)` at levels 3 … 12.
+  Minima `λK = 1.51, 1.44, 1.18, 0.37, 0.092, 0.022, 5.5e−3, 1.8e−3, 6.5e−4, 1.7e−4` against `ζ`'s `9.5e−4, 9.9e−8, 3.1e−12, …, 1.2e−46`.
+  VERDICT inconclusive by the registered rule, which gated on `ζ`'s own `λ(x)` converging (it does only at level 3). Lean: the kernel identity
+  `k_χ − k = π sech(πτ) + log 4` (`archKernelChi_sub_archKernel`) from the repo's `archOdd`, the reflection method of the sealed
+  `digamma_one_quarter_sub_three_quarters`, and the vendored `Zeta23.digamma_conj`.
+- NEG (narrow, as registered; `dedekind_transfer`, receipt `compute/receipts/2026-11-08_dedekind_transfer/`, registered in `0b177a27`):
+  `widen_budget`'s K2 (projection monotonicity) is refuted for the `ℚ(i)` form at every step `n = 2 … 11`. K3 (gap absorption) **holds at
+  steps 2, 3, 4** (margins 1.13, 0.65, 0.35; refuted for `ζ` at every step) and is refuted from step 5, the first split prime (`5` enters with
+  weight 2, `E_new = −0.71`), through 11. Controls: `ζ` reproduction of `widen_budget` exact, residuals 8.7e−100. This is about these two
+  inequalities on the even Legendre basis only, not about other transfer arguments or the `ℚ(i)` route.
