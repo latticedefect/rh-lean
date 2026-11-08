@@ -41,17 +41,30 @@ failure needs an off-line zero. This file proves the first three structural piec
 - **`critical_level_closed`**: if RH fails, `W_n ≥ 0` on photon-free windows of every level in `[n, y*]` and fails at every
   level `> y*`.
 
-34 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
+- **`inf_zero_critical`** / **`critical_level_no_gap`**: if RH fails, at the critical level the infimum of `W_n(h)/∫ h²` over
+  photon-free windows of level `y*` is `0` (for every `c₀ > 0` some `h` has `W_n(h) < c₀ ∫ h²`). Proof by contradiction: a
+  gap `c₀` at `y*` is pushed up to level `y*^{1/λ}` by dilating a normalised failing window `g` there down to `y*` and
+  correcting its pole moment with the photon window (`gap_transfer`). The estimates are uniform over normalised
+  photon-free `g` with `W_n(g) < 0`, because then `E(g) = (1/π)∫ĝ²(k − k(0)) ≤ 2S(n) − k(0)` (`excessEnergy_le`):
+  - `kernel_modulus`: `k(σ/λ) − k(σ) ≤ ε` for all `σ ≥ 0`, uniformly as `λ → 1⁻` (sealed
+    `RH.Plans.DigammaFix.ArchLogSharp.abs_archKernel_sub_log_le`, `|k(τ) − log(τ/2π)| ≤ 17/τ` for `τ ≥ 3`; uniform
+    continuity of `k` on a compact below);
+  - `abs_autocorr_sub_le_gap`: `|A_g(v) − A_g(u)| ≤ T|v − u| ∫ g² + 2E(g)/(k(T) − k(0))` (sealed Wiener–Khinchin
+    `RH.Thesis.LevyEnergy.autocorr_eq_spectral_real` and Plancherel `RH.Thesis.CC.plancherel_window`; `k(T) − k(0)` is
+    made large by the sealed `RH.Bet.archKernel_ge_log`);
+  - `abs_poleMoment_dil_le`: `|M₀(g(·/λ))| ≤ e^{log y/4}(1 − λ)(log y/2) ∫|g|` for photon-free `g`;
+  - `dil_weilForm_le`, `arch_dil_le`, `abs_combAt_sub_le`: the dilated form against `λ W_n(g)`;
+  - `abs_weilB_le`, `integral_abs_window_le` (`∫|g| ≤ (∫g² + log y)/2`), `weilForm_smul`, `exists_normalised_bad`.
+
+69 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
 
 ## Not proved (the next steps, in order)
 
-1. **A null window exists at `y*`.** Positivity at `y*` is now proved; what remains is (a) the infimum of
-   `W_n(g)/∫ g²` over photon-free windows of level `y*` is `0` (needs the dilation continuity *uniformly* over normalised
-   windows with `W_n ≤ 0`, driven by their bounded archimedean energy), and (b) it is attained. Needs: the infimum of `W_n(g)/∫ g²` over photon-free windows of level `y*` is `0`
-   (continuity in the level, e.g. by dilating windows of level `y > y*` down to `y*` and correcting the pole moment), and
-   it is attained (a compactness argument: `k(τ) ~ log τ` gives the form a compact resolvent on an interval; the
-   minimiser lives in the closure of the windows, so either the closure is used or smoothness is recovered from the
-   Euler–Lagrange equation).
+1. **The infimum at `y*` is attained (a null window).** The infimum is now `0` (`inf_zero_critical`); a minimising
+   sequence of normalised photon-free windows of level `y*` has `W_n → 0`, hence bounded energy, hence (Arzelà–Ascoli on
+   the transforms, uniform `L²` tails from the energy, Plancherel) a Cauchy subsequence in `L²`. The limit is not smooth in
+   general: the null vector lives in the closure of the windows, where `W_n ≥ 0` must be re-proved by approximation
+   (dilate below `y*`, mollify, correct the pole moment) and `W_n(limit) ≤ liminf` by Fatou on `ĝ²(k − k(0))`.
 2. **The minimiser is simple and even**: the thesis's pinning lemma (`thesis_gaps/PinningLemma.lean`, compiled at the pin)
    under its budget `(1 + ρ)^4 < K`.
 3. **A simple even null window has a transform with only real zeros, and the failure forces an off-line zero into it.**
