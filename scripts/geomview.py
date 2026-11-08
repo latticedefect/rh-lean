@@ -34,6 +34,8 @@ NAMED = [
     'RH.LadderRing.leechForm_apply', 'RH.LadderRing.leech_values', 'Thermo47.leech_shells', 'RH.Doubling.E4_pow_four_decomp',
     'RH.Doubling.E4_pow_four_cusp_component', 'RH.Doubling.finrank_weight_sixteen', 'RH.E8Absorption.hasMellin_P8reg',
     'RH.FoldOrbits.rungM_copy_zero', 'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.re_rungRefl',
+    'RH.FoldOrbits.not_rungDefinite_twelve_add', 'RH.FoldOrbits.rungDefinite_gt_four_iff', 'RH.FoldOrbits.rungDefinite_iff',
+    'RH.FoldOrbits.zeta_ne_zero_of_re_nonpos', 'RH.FoldOrbits.orbitLines_nodup_iff', 'RH.FoldOrbits.rungM_rungRefl',
 ]
 
 
@@ -420,7 +422,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div></div>
   <div class="chart"><h4>Re w against the dimension D</h4><div class="cap" id="fan-cap"></div><div id="c-fan"></div>
     <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>ζ's lines: ½ and (D − 1)/2</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--c2) 0 5px,transparent 5px 8px)"></span>the middle line D/4: cusp forms</span>
-      <span><span class="sw" style="background:var(--div-neg)"></span>the four lines of a zero at β, when β ≠ ½</span><span><span class="chip" style="background:var(--band)"></span>2 &lt; D ≤ 4, where an off-line zero would cross</span></div></div>
+      <span><span class="sw" style="background:var(--div-neg)"></span>the four lines of a zero at β, when β ≠ ½</span><span><span class="chip" style="background:var(--band)"></span>2 &lt; D ≤ 4, where an off-line zero would cross</span>
+      <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 5px)"></span>ζ's trivial zeros −2, −4, … carried into the strip: real zeros w = D/2 − 1 − 2j</span><span>× a rung where one lands on the corner: D = 12, 20, 28</span></div></div>
   <div class="grid2" style="margin-top:14px">
     <div class="chart"><h4 id="fs-h"></h4><div class="cap" id="fs-cap"></div><div id="c-fstrip"></div>
       <div class="legend" id="fs-legend"></div></div>
@@ -448,7 +451,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>outer horizon r₊ = (D − 1)/2</span><span><span class="sw" style="background:var(--c1);opacity:.45"></span>inner horizon r₋ = ½</span>
         <span><span class="sw" style="background:var(--muted)"></span>outer ergosurface</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--c2) 0 5px,transparent 5px 8px)"></span>r = M = D/4, the corner</span><span><span class="sw" style="background:var(--ink)"></span>ring singularity, radius a</span><span>drag to turn; the horizons spin at their own rates Ω±</span></div></div>
     <div class="chart"><h4>The fan in 3D: D across, Re w deep, Im w up</h4><div class="cap" id="k3b-cap"></div><div class="cvwrap" id="w-k3b" style="cursor:grab"><canvas class="pc" id="c-k3b"></canvas></div>
-      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>ζ's zeros: one thread on the inner sheet, one riding the outer sheet</span><span><span class="dot" style="background:var(--c2)"></span>Δ's and ΔE₄'s zeros on the corner sheet</span>
+      <div class="legend"><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px)"></span>on the floor (Im w = 0): ζ's trivial zeros carried in</span><span><span class="sw" style="background:var(--c1)"></span>ζ's zeros: one thread on the inner sheet, one riding the outer sheet</span><span><span class="dot" style="background:var(--c2)"></span>Δ's and ΔE₄'s zeros on the corner sheet</span>
         <span><span class="sw" style="background:var(--div-neg)"></span>an off-line zero's threads</span><span>the bright slice is rung D</span></div></div>
   </div>
   <div class="grid2" style="margin-top:14px">
@@ -862,7 +865,11 @@ function renderFanFacts(){
       ${ref('RH.LadderRing.leechForm_apply')}: Θ<sub>Leech</sub> = Θ<sub>E8</sub>³ − 720Δ; ${ref('RH.FoldOrbits.discriminant_axes')} and ${ref('RH.FoldOrbits.discriminant_funcEq')}: Δ's reflection is s ↦ 12 − s, centre 6 = 24/4.
       ${ref('RH.Doubling.E4_pow_four_decomp')} and ${ref('RH.Doubling.E4_pow_four_cusp_component')}: E₄⁴ = E₁₆ + (3456000/3617)ΔE₄, a nonzero cusp part; ${ref('RH.Doubling.finrank_weight_sixteen')}: weight 16 has exactly these two directions.</div>
     <div>${ref('RH.FoldOrbits.orbitLines_onAxis')}: a zero on the line occupies only ½ and the spin axis; ${ref('RH.FoldOrbits.midpoint_mem_orbitLines_iff')}: a zero at β meets the middle line exactly at D = 4β or 4(1 − β);
-      ${ref('RH.FoldOrbits.rh_iff_no_badRung')} and ${ref('RH.FoldOrbits.foldStep_iff_rh')}: RH holds exactly when no such crossing falls in 2 &lt; D ≤ 4.</div>`; }
+      ${ref('RH.FoldOrbits.rh_iff_no_badRung')} and ${ref('RH.FoldOrbits.foldStep_iff_rh')}: RH holds exactly when no such crossing falls in 2 &lt; D ≤ 4.</div>
+    <div><b>Numbers off the lines.</b> ζ's trivial zeros −2, −4, … are the only zeros of ζ with Re ≤ 0 (${ref('RH.FoldOrbits.zeta_ne_zero_of_re_nonpos')}). The copy ζ(w − D/2 + 1) carries them into the strip
+      as real zeros w = D/2 − 1 − 2j, rising in parallel to the spin axis and passing between the lines in mirror pairs around D/4; the one at w = 1 is swallowed by ζ's pole. ${ref('RH.FoldOrbits.rungDefinite_iff')}:
+      a rung is definite when nothing of ζ or its copy sits on the corner line; ${ref('RH.FoldOrbits.not_rungDefinite_twelve_add')} and ${ref('RH.FoldOrbits.rungDefinite_gt_four_iff')}: above D = 4 that fails exactly at
+      D = 8n + 12, where a trivial zero's copy lands on the corner. A nontrivial zero off the line would instead split into four distinct lines (${ref('RH.FoldOrbits.orbitLines_nodup_iff')}).</div>`; }
 function renderFan(){
   $('fbv').textContent = FB.toFixed(3);
   $('fseg').innerHTML = LATS.map((L, i) => `<button type="button" class="${i === FL ? 'on' : ''}" data-i="${i}">${L.name.split(',')[0]}</button>`).join('');
@@ -873,6 +880,11 @@ function renderFan(){
   const line = (F, st) => `<path d="M${f.sx(2).toFixed(1)},${f.sy(F(2)).toFixed(1)} L${f.sx(34).toFixed(1)},${f.sy(F(34)).toFixed(1)}" style="${st}"/>`;
   s += line(() => 0.5, 'stroke:var(--c1);stroke-width:2.4') + line(D => (D - 1) / 2, 'stroke:var(--c1);stroke-width:2.4') + line(D => D / 4, 'stroke:var(--c2);stroke-width:2.2;stroke-dasharray:7 5');
   s += `<text x="${f.sx(34) + 6}" y="${f.sy(0.5) + 4}" class="lbl halo">½ photon line</text><text x="${f.sx(34) + 6}" y="${f.sy(16.5) + 4}" class="lbl halo">(D − 1)/2 spin axis</text><text x="${f.sx(34) + 6}" y="${f.sy(8.5) + 4}" class="lbl halo" style="fill:var(--c2)">D/4 middle line</text>`;
+  s += `<line x1="${f.sx(2)}" x2="${f.sx(34)}" y1="${f.sy(1)}" y2="${f.sy(1)}" style="stroke:var(--muted);stroke-width:1;opacity:.6"/><text x="${f.sx(34) + 6}" y="${f.sy(1) - 6}" class="lbl muted halo" style="font-size:10.5px">w = 1: ζ's pole</text>`;
+  for (let j = 1; j <= 7; j++){ const D0 = 4 + 4 * j; // the copy of ζ's trivial zero −2j: w = D/2 − 1 − 2j, from w = 1 (absorbed by the pole) upward
+    s += `<path d="M${f.sx(D0).toFixed(1)},${f.sy(1).toFixed(1)} L${f.sx(34).toFixed(1)},${f.sy(16 - 2 * j).toFixed(1)}" style="stroke:var(--muted);stroke-width:1.1;stroke-dasharray:2 3"/>`;
+    if (16 - 2 * j > 0.8) s += `<text x="${f.sx(34) - 2}" y="${f.sy(16 - 2 * j) - 4}" text-anchor="end" class="lbl muted" style="font-size:9.5px">from −${2 * j}</text>`;
+    const Dc = 4 + 8 * j; if (Dc <= 34) s += `<g data-tip="${esc(`D = ${Dc} = 8·${j - 1} + 12: the copy of ζ's trivial zero −${2 * j} sits on the corner line Re w = ${Dc / 4}, so rung ${Dc} is not definite (not_rungDefinite_twelve_add)`)}"><circle cx="${f.sx(Dc)}" cy="${f.sy(Dc / 4)}" r="8" fill="transparent"/><path d="M${f.sx(Dc) - 4},${f.sy(Dc / 4) - 4} l8,8 m0,-8 l-8,8" style="stroke:var(--ink);stroke-width:2"/></g>`; }
   if (FB > 0.5025){ const red = 'stroke:var(--div-neg);stroke-width:1.5;stroke-dasharray:3 3'; s += line(() => FB, red) + line(() => 1 - FB, red) + line(D => FB + D / 2 - 1, red) + line(D => D / 2 - FB, red);
     const Dc = 4 * FB; s += `<circle cx="${f.sx(Dc)}" cy="${f.sy(FB)}" r="7" style="fill:none;stroke:var(--div-neg);stroke-width:2.4"/><text x="${f.sx(Dc) + 10}" y="${f.sy(FB) - 10}" class="lbl halo" style="font-weight:650">crossing at D = 4β = ${Dc.toFixed(2)}: a bad rung</text>`; }
   s += `<circle cx="${f.sx(2)}" cy="${f.sy(0.5)}" r="5" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5" data-tip="${esc('D = 2: the photon line, the middle line and the spin axis meet (threeAxes_merge_iff)')}"/>`;
@@ -900,6 +912,9 @@ function renderFanStrip(){
   if (L.mid === 'delta'){ ZDELz.forEach((g, k) => s += dot(6, g, 'var(--c2)', 'var(--panel)', `w = 6 + ${g.toFixed(4)}i: zero ${k + 1} of L(Δ, s)`)); leg += `<span><span class="dot" style="background:var(--c2)"></span>Δ's zeros, ${ZDELz.length} up to height ${FT}</span>`; }
   if (L.mid === 'de4'){ ZDE4z.forEach((g, k) => s += dot(8, g, 'var(--c2)', 'var(--panel)', `w = 8 + ${g.toFixed(4)}i: zero ${k + 1} of L(ΔE₄, s)`)); leg += `<span><span class="dot" style="background:var(--c2)"></span>ΔE₄'s zeros, ${ZDE4z.length} up to height ${FT}</span>`; }
   if (!L.mid) leg += `<span>middle line empty: no cusp form of weight ${L.D / 2}</span>`;
+  const reals = []; for (let j = 1; L.D / 2 - 1 - 2 * j > 1; j++) reals.push([L.D / 2 - 1 - 2 * j, j]);
+  for (const [x, j] of reals) s += `<g data-tip="${esc(`w = ${x}, on the real axis: the copy of ζ's trivial zero −${2 * j}, a real zero of this rung between the lines`)}"><rect x="${f.sx(x) - 5}" y="${f.sy(0) - 10}" width="10" height="10" fill="transparent"/><path d="M${f.sx(x)},${f.sy(0) - 9} l5,9 h-10 z" style="fill:var(--ink)"/></g>`;
+  if (reals.length) leg += `<span>▲ real zeros at w = ${reals.map(r => r[0]).join(', ')}: ζ's trivial zeros −${reals.map(r => 2 * r[1]).join(', −')} carried in</span>`;
   box.innerHTML = s + '</svg>';
   $('fs-h').textContent = `${L.name}: the strip 0 < Re w < ${x1}`;
   $('fs-cap').textContent = L.mid === 'delta' || L.mid === 'de4' ? `the zeros of the two pieces: ζ on the outer lines, the cusp form on the middle line; the lattice's own spectrum is their sum, and its zeros are not drawn` : L.D === 2 ? 'the three lines are one: Re w = ½' : `Im w up to ${FT}; the spectrum vanishes exactly at these zeros`;
@@ -954,6 +969,7 @@ function drawK3B(){
   // floor: the band and the lattice lines
   quad([[2, 0, 0], [4, 0, 0], [4, 1.5, 0], [2, 0.5, 0]], mut, 0.18);
   for (const D of [8, 16, 24, 32]) line([D, 0, 0], [D, (D - 1) / 2, 0], mut, 0.5, 1);
+  line([2, 1, 0], [32, 1, 0], mut, 0.6, 1); for (let j = 1; j <= 7; j++) line([4 + 4 * j, 1, 0], [32, 15 - 2 * j, 0], ink, 0.55, 1.1, [2, 3]);
   line([2, 0, 0], [32, 0, 0], mut, 0.7, 1); line([2, 0, 0], [2, 0, 50], mut, 0.5, 1); line([32, 0, 0], [32, 16, 0], mut, 0.5, 1);
   // the three sheets
   const sheet = (F, col, alpha) => { quad([[2, 0.5, 0], [32, F(32), 0], [32, F(32), 50], [2, 0.5, 50]], col, alpha); line([2, 0.5, 50], [32, F(32), 50], col, 0.5, 1); line([2, 0.5, 0], [32, F(32), 0], col, 0.5, 1); line([32, F(32), 0], [32, F(32), 50], col, 0.5, 1); };
