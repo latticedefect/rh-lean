@@ -11,9 +11,9 @@ adds the three pieces that were not: Cor. 1.1 (Toeplitz), Prop. 4.1 (kernel → 
 2026-10-31 intake lists for `theorem_6_1`.
 
 Checked: every file clean in the lean-lsp server and compiled with `lake env lean <file>` from the repository root (exit 0);
-each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (139 declarations, all
+each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (145 declarations, all
 `[propext, Classical.choice, Quot.sound]`, no other output); `lean_verify` on the main theorems gives `propext, Classical.choice, Quot.sound`; no `sorry`/`axiom`/`native_decide`;
-no declaration name repeated across the three files (all in `RH.ConnesVSQuad`, a namespace used nowhere else). Not built by lake,
+no declaration name repeated across the files (all in `RH.ConnesVSQuad`, `PhotonRow.lean` in `RH.PhotonRow`, namespaces used nowhere else). Not built by lake,
 not in the DAG, not in the lock.
 
 | file | decls | what | proved by |
@@ -22,6 +22,7 @@ not in the DAG, not in the lock.
 | `Prop41.lean` | 84 | Prop. 4.1, eqs. (8)–(9), `SpecialQ` for Diracs, densities, pole, prime comb; finite parts, the archimedean pairing, the whole Weil kernel (§4); H1 and `theorem_6_1_weil` (§5) | Opus subagent, re-checked here |
 | `Gaps.lean` | 16 | `hU` removed; `ftl2` = transform of an L² function; Thm 6.1 in function form | Opus subagent, re-checked here |
 | `ArchLevy.lean` | 26 | the sealed archimedean term (and the whole `weilForm`) on windows as the same pairing on `[0, log x]` (§4) | Opus subagent, re-checked here |
+| `PhotonRow.lean` | 6 | no zero of ζ takes the photon's Hecke value `p + 1`; the photon rung `4 ∉ badRungs` (§7); namespace `RH.PhotonRow` | orchestrator |
 
 ## 1. `Toeplitz.lean` — kernel polynomials of PSD Toeplitz matrices have their zeros on the unit circle
 
@@ -153,6 +154,27 @@ Tom: "Yes, send it". On 2026-11-08 a message went to the session working on `nul
 (no photon constraint, no evenness), so `theorem_6_1` speaks about the unconstrained global ground state and `g*` qualifies only
 if it is that ground state; `theorem_6_1_weil` leaves `δ`, `ξ ∈ ℓ²`, H2, H3, `hev`, `hU` (`hU` removable by `Gaps.lean`); the
 sealed `ftl2 ξ (2πm) = 0`; bridges (c) and (d) untouched (§5 above).
+
+## 7. `PhotonRow.lean` — the photon band of the Toeplitz picture is empty for ζ
+
+Tom: "if I show no photon has l+1 then..", "so rule it out", "no rule out the photon can't be l+1", "and taht isn't filed".
+Compiled with `lake env lean` (exit 0); `PhotonRow.out` is its six `#print axioms` lines, all `[propext, Classical.choice, Quot.sound]`.
+
+The window Hecke operator acts by `p^s + p^{1−s}` and on the pole moment (the photon) by `p + 1` (`RH.EisensteinRung`, intake
+`plans_2026-11-07/fold_rungs/`). With `p^s + p^{1−s} = 2√p cos θ` the Toeplitz symbol is `cos kθ`; it is positive semidefinite
+exactly when `|a| ≤ 2√p` (already at size 2: the determinant of `[[1, a/2√p], [a/2√p, 1]]` is `1 − a²/4p`, checked with
+`lean_run_code`, not filed). Three bands: `|a| ≤ 2√p` (circle), `2√p < |a| < p + 1`, `a = p + 1` (the photon).
+
+- `heckeEig_eq_photon_iff`: `p^ρ + p^{1−ρ} = p + 1 ↔ p^ρ ∈ {p, 1}`; `re_of_heckeEig_eq_photon`: then `Re ρ ∈ {0, 1}` (`p > 1`).
+- `stripZero_heckeEig_ne_photon`, `zetaZero_heckeEig_ne_photon(_nat)`: no zero of ζ with `Re ρ > 0` takes the value `p + 1`
+  at any `p ≥ 2` (Mathlib's `riemannZeta_ne_zero_of_one_le_re` for `Re ρ = 1`). Zeros with `Re ρ ≤ 0` are not covered.
+- `four_not_mem_badRungs`: the photon rung `D = 4` is not a bad rung (immediate from `StripZero`'s `Re ρ < 1`).
+
+What it does not do: the middle band. At real `s = D/4` the value `p^s + p^{1−s}` runs over `(2√p, p + 1)` exactly as `s` runs
+over `(1/2, 1)`; at `p = 2` that interval is `(2.8284, 3)` and holds every off-line real part (`s = 0.75 ↦ 2.871`,
+`0.9 ↦ 2.9378`, `0.99 ↦ 2.9931`, computed in Python, not in Lean). The interval is narrow in eigenvalue units, but it is the
+whole of `1/2 < Re ρ < 1`; excluding its endpoint `p + 1` excludes `Re ρ = 1` only. Emptying the band is
+`RH.FoldOrbits.rh_iff_no_badRung`, that is, RH.
 
 ## What none of this does
 Nothing here touches `RH.Stitch.TransferStep.widen_core`: the paper assumes the form is bounded below and never uses or yields
