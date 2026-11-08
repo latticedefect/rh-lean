@@ -89,3 +89,13 @@ Open, in order: the entries of `M` as rational enclosures
   most of it the vendored Sphere-Packing corpus pulled in transitively; a trimmed closure is not measured; (2) the five numeric
   hypotheses, which rest on arb, not the kernel (as a frozen statement they would be one named hypothesis; kernel-checked they need
   the J = 70 block as rational enclosures).
+* **The exact closure** (Tom: "Download, exact closure"; `closure/`): the thesis project built at its own pin (Lean v4.28, Mathlib
+  v4.28.0; packages and Mathlib cache under its gitignored `.lake/`, nothing outside the repository; `lake build
+  RiemannHypothesis.FiniteCertificate RiemannHypothesis.MatrixBlock`, 8,304 jobs, 6.5 min, no errors). The repository's
+  `scripts/extract_decl_graph.lean`, copied to `closure/extract_band_graph.lean` with its imports, project prefixes and output path
+  edited, wrote `closure/band_decl_graph.jsonl` (5,273 declarations). From `stability_band_of_finite` and `stability_band_of_matrix`
+  (both `[propext, Classical.choice, Quot.sound]` in that build): the proof closure is **193 declarations in 13 modules, about 3,224
+  source lines** (`closure/band_closure.txt`), against 179 modules and 57,759 lines by imports; no Sphere-Packing module is used.
+  The statement closure is 14 declarations in 5 modules (about 70 lines): `IsWindow` and `weilForm` are the DAG's (compared above);
+  `gram` and `farFloor` match DAG names (`Def_RH_ConnectWeil`, `Def_RH_BandHM`) but were not compared; `crossConst`, `polySpace`,
+  `tailLoss`, `blockMat`, `L2Box`, `boxMeasure`, `halfWidth`, `quadForm` have no DAG counterpart.
