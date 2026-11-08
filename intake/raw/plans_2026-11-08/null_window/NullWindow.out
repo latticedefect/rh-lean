@@ -1,3 +1,11 @@
+intake/raw/plans_2026-11-08/null_window/NullWindow.lean:329:46: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RH.Connections.NullWindow.posAt_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.critical_level_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.NullWindow.weilForm_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.NullWindow.critical_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.NullWindow.euler_lagrange' depends on axioms: [propext, Classical.choice, Quot.sound]

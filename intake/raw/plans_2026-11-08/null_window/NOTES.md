@@ -26,9 +26,28 @@ failure needs an off-line zero. This file proves the first three structural piec
   `W_x(g*) = 0`, then `B_x(g*, h) = 0` for every photon-free window `h` of level `y` (the quadratic `2cB + c²Q ≥ 0` for all `c`).
 - `route1_skeleton`: the two together, from `¬ RiemannHypothesis`.
 
+## Part A, positivity at the critical level (Tom: "Yes, existence", "you are capable of doing both to be honest with you")
+
+- `dil_window`: dilating a level-`y` window by `0 < λ ≤ 1` gives a window of level `y^λ`.
+- `tendsto_weilForm_dil`: `W_x(g(·/λ)) → W_x(g)` as `λ → 1`, from the sealed `RH.Hammer.WidenHammer.weilForm_dilate` and
+  continuity of its three terms (`continuousAt_moment`, `continuousAt_archDil`, `continuousAt_combAt`), dominated by
+  `M (1 + u²)⁻¹` through the sealed decay `RH.FreeItems.cosTransform_decay` (`|ĝ(r)|(1 + |r|)³ ≤ C`) and
+  `|k(τ)| ≤ |k(0)| + |k(3)| + 6 + 2√τ` (`abs_archKernel_le`).
+- `tendsto_poleMoment_dil`, `tendsto_weilB_dil`: the pole moment and the cross form `B_x(g(·/λ), h)` converge too
+  (`RH.Thesis.Golden.cosTransform_dilate`).
+- `exists_photon_window`: a window of level 2 with nonzero pole moment (a symmetric bump).
+- **`posAt_critical`**: positivity on `[n, y*)` and at `n` gives positivity at `y*` (dilate to `y*^λ < y*`, correct the pole
+  moment with the photon-carrying window, let `λ → 1`).
+- **`critical_level_closed`**: if RH fails, `W_n ≥ 0` on photon-free windows of every level in `[n, y*]` and fails at every
+  level `> y*`.
+
+34 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
+
 ## Not proved (the next steps, in order)
 
-1. **A null window exists at `y*`.** Needs: the infimum of `W_n(g)/∫ g²` over photon-free windows of level `y*` is `0`
+1. **A null window exists at `y*`.** Positivity at `y*` is now proved; what remains is (a) the infimum of
+   `W_n(g)/∫ g²` over photon-free windows of level `y*` is `0` (needs the dilation continuity *uniformly* over normalised
+   windows with `W_n ≤ 0`, driven by their bounded archimedean energy), and (b) it is attained. Needs: the infimum of `W_n(g)/∫ g²` over photon-free windows of level `y*` is `0`
    (continuity in the level, e.g. by dilating windows of level `y > y*` down to `y*` and correcting the pole moment), and
    it is attained (a compactness argument: `k(τ) ~ log τ` gives the form a compact resolvent on an interval; the
    minimiser lives in the closure of the windows, so either the closure is used or smoothness is recovered from the
