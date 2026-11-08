@@ -1,7 +1,8 @@
 # zq_switch + sonin_fourier — notes (2026-11-07)
 
-Tom: "stop here and lets get this all into intake plase". Intake only: nothing here is in `Theorems/`, `dag/nodes.yaml` or the
-lock. Every `.lean` file below compiles with `lake env lean <file>` at the pin (recompiled 2026-11-07, 0 errors, no `sorry`), and
+Tom: "stop here and lets get this all into intake plase". When written, nothing here was in `Theorems/`, `dag/nodes.yaml` or the
+lock; since then `SwitchAlgebra`, `HyperbolicKappa`, `OneWindow`, `RungMagic` were sealed in unit 46 and `sonin_fourier/` in unit 47
+(`dag/backlog.tsv`). `MagicMap.lean` (below) is intake only. Every `.lean` file below compiles with `lake env lean <file>` at the pin (recompiled 2026-11-07, 0 errors, no `sorry`), and
 every theorem depends on at most `[propext, Classical.choice, Quot.sound]`. Origin: hints register H98 (the ± plane switch of
 *Z is Diophantine in Q*, elliotglazer/diophantine-z-q) and the chase toward `widen_core` that followed.
 
@@ -60,3 +61,27 @@ windows: the cumulative bathtub of `Vendor/Nov01/Stitch.lean` bounds `∫ (τ²+
 statement is false at every `x ∈ (1, 2]`. A Lean proof needs: `0 < S` by the same `decide +kernel` evaluation; `poleMoment (Qh) = 0`
 for `Qh = h/4 − h''`; `2H + 1` linearly independent photon-free windows (`Qh` for even bumps with disjoint supports); the
 finite-dimension pigeonhole. Stopped here at Tom's word, before any of it was written.
+
+## MagicMap.lean: Viazovska's 8D sign mechanism read on a rung (2026-11-07, Tom: "Yes, map it")
+Intake only. 18 theorems, no `sorry`, every one `[propext, Classical.choice, Quot.sound]` (`lake env lean`, `#print axioms`).
+
+| Dim8 port (`sphere_packing_mathinc/port/.../g/CohnElkies/`) | rung `n`, `L = log(n+1)` |
+|---|---|
+| `gRadial_eq_integral_A`, `fourier_g_eq_integral_B`: `sin²(πu/2) · ∫₀^∞ (profile) e^{−πut} dt` | sealed `termK_eq_integral`, `pairing_term`, `weilForm_eq_ground_state`: `k(τ) − k(0) = ∑ₖ ∫₀^∞ 2e^{−(2k+½)u}(1 − cos τu) du` |
+| `A_neg`, `B_pos` (`Delta_imag_axis_pos`, `FG_inequality_1`): one-signed profile | `levyTerm_nonneg`, `combEnergy_nonneg`: every jump weight `≥ 0` |
+| `g_nonpos_of_norm_sq_ge_two`: the lattice sees past the first shell, `g ≤ 0` there | `levyTerm_split`: a jump longer than `L` is exact mass `farTerm L k · ‖g‖²` |
+| `LinearProgrammingBound`: positive diagonal, off-diagonal `≤ 0` | `weilForm_rung_mass`: diagonal `rungMass n · ‖g‖²`, off-diagonal `≥ 0` |
+
+* `weilForm_rung_mass`: on level-`(n+1)` windows, `weilForm n g = 2M₀² + nearEnergy L g + combEnergy n g + rungMass n · ‖g‖²` with
+  `rungMass n = k(0) − 2∑_{m≤n} Λ(m)/√m + farMass L`; the new prime's jump sits at the endpoint, is exact mass and cancels its comb mass.
+* `widen_core_iff_poincare`: the rung holds iff near + prime jump energy `≥ −rungMass n · ‖g‖²` on photon-free windows;
+  `riemannHypothesis_of_poincare`: one per rung gives RH; `poincare_of_rungMagic`: a `RungMagic n` supplies it;
+  `weilForm_ge_of_rungMass_nonneg`: `rungMass n ≥ 0` would close the rung with the pole included.
+* `rungMass_two_neg`: `rungMass 2 < −24/5 − 97/100 + 2602/1000 < 0` (`k(0) < −24/5`, `√2 log 2 > 97/100`, `farMass(log 3) < 2602/1000`).
+  By hand from the closed form `farMass(log 3) = 2(artanh(1/√3) + arctan(1/√3)) = log(2+√3) + π/3` (not in Lean):
+  `rungMass 2 = log((2+√3)/π) − γ − π/6 − (3+√2) log 2 ≈ −3.99`.
+* Reading: the signs are reversed against Cohn–Elkies. There the termwise sign finishes the proof; here the termwise sign gives
+  only `off-diagonal ≥ 0`, and a negative diagonal is left. Rung 2 is a Poincaré inequality on photon-free level-3 windows with
+  constant `−rungMass 2 > 3.168`. This fits the `rung_two_magic` receipt (59d1b587): no finite-cosine `RungMagic 2` was found.
+* Open: the Poincaré inequality at `n = 2`. Nothing here gives a positive lower bound for the near and prime jump energy on
+  photon-free windows; the 8D proof has no counterpart for that step.
