@@ -372,4 +372,141 @@ theorem foldKerr_photon_rung :
 
 end FoldKerr
 
+section ComplexSurfaceGravity
+
+variable (M a : ℝ)
+
+/-- The outer horizon angular velocity `Ω₊ = a/(r₊² + a²)`. -/
+noncomputable def omp : ℝ := a / (rp M a ^ 2 + a ^ 2)
+/-- The inner horizon angular velocity `Ω₋ = a/(r₋² + a²)`. -/
+noncomputable def omm : ℝ := a / (rm M a ^ 2 + a ^ 2)
+
+variable {M a}
+
+/-- **`κ² + Ω² = 1/(4r²)` at each horizon**: `κ₊² + Ω₊² = 1/(4r₊²)`, `κ₋² + Ω₋² = 1/(4r₋²)`. -/
+theorem kappa_sq_add_omega_sq (h : a < M) (ha : 0 < a) :
+    kp M a ^ 2 + omp M a ^ 2 = 1 / (4 * rp M a ^ 2) ∧ km M a ^ 2 + omm M a ^ 2 = 1 / (4 * rm M a ^ 2) := by
+  have hM : 0 < M := lt_trans ha h
+  have h1 := rp_sq_add h.le ha.le
+  have h2 := rm_sq_add h.le ha.le
+  have hrm := rm_pos h ha
+  have hrp : 0 < rp M a := lt_trans hrm (rp_gt_rm h ha)
+  have hD := D_sq h.le ha.le
+  have hgap : (rp M a - rm M a) ^ 2 / 4 + a ^ 2 = M ^ 2 := by unfold rp rm; nlinarith [hD]
+  unfold kp km omp omm
+  rw [h1, h2]
+  constructor
+  · rw [div_pow, div_pow]
+    field_simp
+    nlinarith [hgap]
+  · rw [div_pow, div_pow]
+    field_simp
+    nlinarith [hgap]
+
+/-- **The same angle at both horizons**: `Ω₊/κ₊ = Ω₋/κ₋ = 2a/(r₊ − r₋)`. -/
+theorem omega_div_kappa (h : a < M) (ha : 0 < a) :
+    omp M a / kp M a = 2 * a / (rp M a - rm M a) ∧ omm M a / km M a = 2 * a / (rp M a - rm M a) := by
+  have hrm := rm_pos h ha
+  have hgt := rp_gt_rm h ha
+  have hrp : 0 < rp M a := lt_trans hrm hgt
+  have hd : rp M a - rm M a ≠ 0 := by linarith
+  have hp : rp M a ^ 2 + a ^ 2 ≠ 0 := by positivity
+  have hm : rm M a ^ 2 + a ^ 2 ≠ 0 := by positivity
+  unfold omp omm kp km
+  constructor <;> field_simp
+
+/-- **The complex surface gravity**: `(κ± + iΩ±) · 2r± = (√(M² − a²) + i a)/M` at both horizons, and that number has modulus one:
+`κ± + iΩ± = e^{iθ}/(2r±)` with `sin θ = a/M`. -/
+theorem complex_surface_gravity (h : a < M) (ha : 0 < a) :
+    ((kp M a : ℂ) + Complex.I * omp M a) * (2 * rp M a) = ((D M a : ℂ) + Complex.I * a) / M ∧
+      ((km M a : ℂ) + Complex.I * omm M a) * (2 * rm M a) = ((D M a : ℂ) + Complex.I * a) / M ∧
+        ‖((D M a : ℂ) + Complex.I * a) / M‖ = 1 := by
+  have hM : 0 < M := lt_trans ha h
+  have h1 := rp_sq_add h.le ha.le
+  have h2 := rm_sq_add h.le ha.le
+  have hrm := rm_pos h ha
+  have hrp : 0 < rp M a := lt_trans hrm (rp_gt_rm h ha)
+  have hDsq := D_sq h.le ha.le
+  have hDp := D_pos h ha.le
+  have hgap : rp M a - rm M a = 2 * D M a := by unfold rp rm; ring
+  have hMc : (M : ℂ) ≠ 0 := by exact_mod_cast hM.ne'
+  have hrpc : (rp M a : ℂ) ≠ 0 := by exact_mod_cast hrp.ne'
+  have hrmc : (rm M a : ℂ) ≠ 0 := by exact_mod_cast hrm.ne'
+  refine ⟨?_, ?_, ?_⟩
+  · unfold kp omp; rw [h1, hgap]; push_cast; field_simp
+  · unfold km omm; rw [h2, hgap]; push_cast; field_simp
+  · rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hM, div_eq_one_iff_eq hM.ne']
+    rw [show (D M a : ℂ) + Complex.I * a = ⟨D M a, a⟩ by apply Complex.ext <;> simp]
+    rw [Complex.norm_eq_sqrt_sq_add_sq]
+    simp only
+    rw [hDsq, show M ^ 2 - a ^ 2 + a ^ 2 = M ^ 2 by ring, Real.sqrt_sq hM.le]
+
+/-- **In rung units the inner horizon's complex surface gravity is a pure phase**: for the Kerr black hole of fold rung `D > 2`,
+`κ₋² + Ω₋² = 1` (`r₋ = ½`), and the phase is `((√(D − 1) + i)/√D)²`, i.e. `((D − 2) + 2i√(D − 1))/D`. -/
+theorem foldKerr_phase {D : ℝ} (hD : 2 < D) :
+    km (D / 4) (Real.sqrt (D - 1) / 2) ^ 2 + omm (D / 4) (Real.sqrt (D - 1) / 2) ^ 2 = 1 ∧
+      ((RH.KerrComplexTime.D (D / 4) (Real.sqrt (D - 1) / 2) : ℂ) + Complex.I * (Real.sqrt (D - 1) / 2 : ℝ)) / ((D / 4 : ℝ) : ℂ)
+        = ((Real.sqrt (D - 1) : ℂ) + Complex.I) ^ 2 / D := by
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  have ha : 0 < Real.sqrt (D - 1) / 2 := by have := Real.sqrt_pos.mpr (show (0:ℝ) < D - 1 by linarith); linarith
+  have hlt : Real.sqrt (D - 1) / 2 < D / 4 := by
+    nlinarith [sq_nonneg (Real.sqrt (D - 1) - 2), Real.sqrt_nonneg (D - 1)]
+  obtain ⟨-, h2⟩ := kappa_sq_add_omega_sq hlt ha
+  obtain ⟨-, hrm⟩ := foldKerr_horizons hD
+  have hDK : RH.KerrComplexTime.D (D / 4) (Real.sqrt (D - 1) / 2) = (D - 2) / 4 := by
+    unfold RH.KerrComplexTime.D
+    rw [show (D / 4) ^ 2 - (Real.sqrt (D - 1) / 2) ^ 2 = ((D - 2) / 4) ^ 2 by simp only [div_pow, hs]; ring]
+    exact Real.sqrt_sq (by linarith)
+  refine ⟨?_, ?_⟩
+  · rw [h2, hrm]; norm_num
+  · rw [hDK]
+    have hD0 : (D : ℂ) ≠ 0 := by exact_mod_cast (show D ≠ 0 by linarith)
+    have hsC : (Real.sqrt (D - 1) : ℂ) ^ 2 = (D : ℂ) - 1 := by exact_mod_cast hs
+    have e : ((Real.sqrt (D - 1) : ℂ) + Complex.I) ^ 2 = (D : ℂ) - 2 + 2 * Complex.I * (Real.sqrt (D - 1) : ℂ) := by
+      rw [add_sq, hsC, Complex.I_sq]; ring
+    rw [e]
+    push_cast
+    field_simp
+    ring
+
+/-- **Golden Kerr's phase is the Gaussian prime of norm five**: at `a = 2M/√5`, `(√(M² − a²) + i a)/M = (1 + 2i)/√5`. -/
+theorem golden_phase {M : ℝ} (hM : 0 < M) :
+    ((D M (2 * M / Real.sqrt 5) : ℂ) + Complex.I * (2 * M / Real.sqrt 5 : ℝ)) / M = (1 + 2 * Complex.I) / (Real.sqrt 5 : ℂ) := by
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have h5p : 0 < Real.sqrt 5 := by positivity
+  have hD : D M (2 * M / Real.sqrt 5) = M / Real.sqrt 5 := by
+    unfold D
+    rw [show M ^ 2 - (2 * M / Real.sqrt 5) ^ 2 = (M / Real.sqrt 5) ^ 2 by field_simp; nlinarith]
+    exact Real.sqrt_sq (by positivity)
+  rw [hD]
+  have hMc : (M : ℂ) ≠ 0 := by exact_mod_cast hM.ne'
+  have h5c : (Real.sqrt 5 : ℂ) ≠ 0 := by exact_mod_cast h5p.ne'
+  push_cast
+  field_simp
+
+end ComplexSurfaceGravity
+
+section PositiveForm
+
+/-- **The papers' positive form has reciprocal eigenvalues, golden at `s = ¼`.** For a unit timelike `U` with `s ≥ 0`, the form
+`g + 2U♭⊗U♭` has eigenvalues `(√(1+s) ± √s)²` (C¹ paper, Lemma 3.1); they multiply to one, and at `s = ¼` they are `φ²` and `φ⁻²`. -/
+theorem positive_form_golden {s : ℝ} (hs : 0 ≤ s) :
+    (Real.sqrt (1 + s) + Real.sqrt s) ^ 2 * (Real.sqrt (1 + s) - Real.sqrt s) ^ 2 = 1 ∧
+      (Real.sqrt (1 + 1 / 4) + Real.sqrt (1 / 4)) ^ 2 = Real.goldenRatio ^ 2 ∧
+      (Real.sqrt (1 + 1 / 4) - Real.sqrt (1 / 4)) ^ 2 = Real.goldenRatio⁻¹ ^ 2 := by
+  have h1 : Real.sqrt (1 + s) ^ 2 = 1 + s := Real.sq_sqrt (by linarith)
+  have h2 : Real.sqrt s ^ 2 = s := Real.sq_sqrt hs
+  have hq : Real.sqrt (1 / 4 : ℝ) = 1 / 2 := by
+    rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have h5 : Real.sqrt (1 + 1 / 4 : ℝ) = Real.sqrt 5 / 2 := by
+    rw [show (1 + 1 / 4 : ℝ) = 5 / 2 ^ 2 by norm_num, Real.sqrt_div' _ (by norm_num : (0:ℝ) ≤ 2 ^ 2),
+      Real.sqrt_sq (by norm_num)]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← mul_pow, show (Real.sqrt (1 + s) + Real.sqrt s) * (Real.sqrt (1 + s) - Real.sqrt s)
+      = Real.sqrt (1 + s) ^ 2 - Real.sqrt s ^ 2 by ring, h1, h2]; ring
+  · rw [h5, hq, Real.goldenRatio]; ring
+  · rw [h5, hq, Real.inv_goldenRatio, Real.goldenConj]; ring
+
+end PositiveForm
+
 end RH.KerrComplexTime

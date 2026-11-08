@@ -37,3 +37,17 @@ involutes". Source of the Kerr formulas: `intake/raw/openai_near_kerr/paper.pdf`
   `κ₋/κ₊ = r₊/r₋`) matters; constants are not uniform as `a → M` (horizons compressed together: extremal, `κ± → 0`, no blueshift;
   rung `D → 2`, `κ₋ = (D − 2)/D → 0`) or `a → 0` (horizons pulled apart: Schwarzschild, `r₋ → 0`). In rung units `r₋ = ½` stays fixed and
   `D → ∞` gives `κ₋ → 1`, `a/M = 2√(D − 1)/D → 0`.
+* **Propagating the papers' quantities** (Tom: "are you expanding the rest of the math as you change it"; 6 more theorems, 36 in all):
+  with the horizon angular velocities `Ω± = a/(r±² + a²)`, `κ±² + Ω±² = 1/(4r±²)` (`kappa_sq_add_omega_sq`) and `Ω±/κ± = 2a/(r₊ − r₋)`
+  at both horizons (`omega_div_kappa`): **`κ± + iΩ± = e^{iθ}/(2r±)`, one phase `e^{iθ} = (√(M² − a²) + ia)/M`, `sin θ = a/M`**
+  (`complex_surface_gravity`). In rung units (`r₋ = ½`) the inner horizon's `κ₋ + iΩ₋` is a pure phase, `((√(D−1) + i)/√D)²`
+  (`foldKerr_phase`), so `D = csc²(θ_D/2)`; photon rung `D = 4`: `θ = π/3`. Golden Kerr's phase is `(1 + 2i)/√5`, the Gaussian prime of
+  norm 5 (`golden_phase`). The C¹ paper's positive form `g + 2U♭⊗U♭` has reciprocal eigenvalues `(√(1+s) ± √s)²`, `φ^{±2}` at `s = ¼`
+  (`positive_form_golden`).
+* **The three papers, read in full by an agent** (C¹ and L² fully, C² by search): C² measures curvature, C¹ measures holonomy
+  (parallel transport around loops of size `e^{−κT/16}`, a ± pair of perturbations whose quadratic forcing cancels; `½H″(0) = ±a_p²R`),
+  L² measures averaged holonomy over a positive-measure set of observers. All three: vacuum only (no Kerr–Newman, no field), no complex
+  time or Euclidean section, nothing singles out a spin. Boost weights `c = κ(n₀ − n₁)/2`, frame exponents `±½`; the corner (both branches)
+  is the fixed point of the boost on Kruskal coordinates `Yᵢ = e^{−κyᵢ}` and almost every observer misses it. Dimension: built on
+  `ℝ × S²`, 2D screens, 3D Sobolev; BTZ has two horizons but no local degrees of freedom in 2 + 1, so no packet: the mechanism needs 3 + 1.
+  Reusable tools: triangular Grönwall (nilpotent), odd (±) cancellation, an 18-node difference formula (`Σ c_j j^k = δ_{k2}`, `k ≤ 17`).
