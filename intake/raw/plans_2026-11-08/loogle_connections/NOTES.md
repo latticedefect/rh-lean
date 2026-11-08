@@ -62,7 +62,7 @@ statements with the same conclusion, split into discharges (their premises among
 So the open inputs of the live, rung, fold, curve-tower, de Bruijn–Newman, Li and window routes are one statement, and the
 three photon routes ask for RH plus GRH for `χ₋₃`.
 
-## 2c. The natural-Hodge route's open input is false (`WindowTowerRefuted.lean`, 13 theorems, standard axioms)
+## 2c. The window tower's `weil_eq`, as formalised, cannot hold (`WindowTowerRefuted.lean`, 13 theorems, standard axioms)
 
 Tom: "what else I mean something not obvious". `RH.NaturalHodgeWiring.windowRealisation_tower` (open, frozen) asserts
 `Nonempty WindowRealisationTower`. A tower carries `v x : (ℝ → ℝ) →ₗ[ℝ] (Fin (B x).H → ℂ)` and
@@ -82,8 +82,11 @@ infinite-dimensional space of windows factors through a real-linear map into a s
   window of level 2 with `v 2 g = 0`, so `weil_eq` gives `weilForm 2 g = Re ip(0, 0) = 0`, against `weilForm_pos_le_two`.
   `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
 
-So `RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower` is a sealed door whose input is refuted. The
-Hecke, Fricke and `ι` fields are not used; only `weil_eq` at the single level `2`.
+So the frozen input `RH.NaturalHodgeWiring.windowRealisation_tower` cannot be closed as stated. What fails is one parameter
+of the formalisation: `v x` is defined on every window with a target fixed by `x`. Only `weil_eq` at the single level `2` is
+used (not the Hecke, Fricke or `ι` fields), so a tower realising the form on finite-dimensional visible subspaces that exhaust
+each level (the shape of `CascadeBridge.vis`) is not touched; the natural-Hodge idea stays open (Tom: "WHY ARE YOU SOO quick
+to put a negative in", "how do you know there isn't another parameter that is changed").
 
 The same scan over the other Weil-form realisations (`weil_eq`/`U_weil`/`split` fields in `Definitions/`) finds none
 with this defect: `HodgeRealisation` and `NaturalHodge.HodgeCore` allow any vector space `N x`; `CascadeBridge` and
