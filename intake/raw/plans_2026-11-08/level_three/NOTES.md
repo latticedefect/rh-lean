@@ -1,0 +1,58 @@
+# level_three — exploration notes (2026-11-08)
+
+Tom: "you can take shit from it ideas and methods", "okay explore" (after the 7/8 port was scoped and dropped).
+Design notes only: no Lean, no computation, no number below that is not already in a receipt or a sealed statement.
+
+## The target
+The live node `RH.Stitch.TransferStep.widen_core` at `n` is `PFLevel (n + 1)` (sealed `widen_core_iff`, `LIVE_PROOF.md` §1).
+Level 2 is sealed (`photonFree_le_two`). The first open instance is `n = 2`: **`PFLevel 3`**, Weil's form `≥ 0` on every
+even smooth window supported in `[−a, a]`, `2a = log 3`, with zero pole moment. On these windows the prime-3 term reads nothing
+(`autocorr_endpoint_zero`) and the one active prime is `2`. Measured (receipt `2026-11-01_widen_budget`, plain Legendre `J = 80`,
+dps 150, `J = 60` agreeing to rel 2.4e−4): the ground value is `λ(3) = 9.451e−4`; with the prime weight × 1.01 it is `−5.4e−4`.
+So `PFLevel 3` is a true-looking inequality with a margin of about `10⁻³` of the prime-2 term. It is one level, not RH:
+the same receipt has `λ(4)` unconverged at `J = 80` and the bases disagreeing by orders of magnitude for `n ≥ 8`.
+
+## What OpenAI's proof contributes (read: `openai/math` @ 1581d4cbd, `lean/OAI/NumberTheory/DirichletL/Endpoint.lean`)
+Not its method: its probe gives zero-free half-planes, the FoldStep side (`fold_step/NOTES.md`), capped near `13/15`
+(`new-physics/.../OPENAI_QUASI_RH_GAP_2026-10-19.md` §3). Its way of closing: the last inequality is an exact identity
+`10368·w·d·(−E) = (3 + 5y)((4wδ − 79)² + 49) + …` proved by `ring`, positivity read off the squares; the whole 7/8 closure uses
+`nlinarith` 1,436 times and `norm_num` 3,569 times. For a quadratic form the same move is an exact rational `LDLᵀ` with
+positive `D`: a sum of squares checked by the kernel. The repo already certifies this way: `RH.ArchEnclosure.Exact.table_check`
+(rational tables for `k(τ) − k(45)` on `[0, 45]`, width `≤ 2.5·10⁻¹³`, sealed).
+
+## Route 1, the dual certificate (pointwise; `RungMagic 2`, `WeilMagicD 3`)
+* Sealed doors: `widen_core_of_rungMagic` (finite cosines at frequencies `≥ log 3` plus `c·photonK (log 3)`), `pfLevel_of_magicD`
+  (a density `ρ` on `t > log 3`, kernel weighted by `(τ² + ¼)²`; its kernel `Kx 3` carries the prime-3 cosine as well).
+* Weak duality caps any certificate's margin at `λ(3)`. Reading, not checked: the cap is not attained, since equality would
+  force `K₂ + ρ̂ + cΠ ≡ ε`, and `K₂` has the frequency `log 2 < log 3` that no admissible term carries. So a certificate is
+  strictly below a `10⁻³` cap and must track the extremal closely at every `τ`.
+* The finite-cosine search (`2026-11-07_rung_two_magic`, NEG) was capped by its ℓ¹ tail bound and did not see the arithmetic:
+  the × 1.01 control came within 1.3 % of ζ at every size.
+* A decaying family removes the ℓ¹ cap: `ρ(t) = e^{−α(t − s)}` on `t > s ≥ log 3` has
+  `∫_s^∞ ρ(t) cos(τt) dt = (α cos τs − τ sin τs)/(α² + τ²)`, elementary and `O(1/τ)`. It needs a density form of `RungMagic`
+  (a new theorem; `WeilMagicD` is the density form of the other shape). Not searched.
+
+## Route 2, the primal certificate (exact `LDLᵀ`; recommended)
+* Sealed w-space form (`RH.Thesis.LevyEnergy.weilForm_eq_ground_state`, `arch_eq_levy`):
+  `W_x(g) = 2M₀² + E(g) + C_x(g) + (k(0) − 2S_x)‖g‖²`, with the Lévy energy `E(g) = Σₙ ∫₀^∞ 2e^{−(2n+½)u}(‖g‖² − A_g(u)) du`,
+  `k(0) = −γ − π/2 − 3 log 2 − log π` (sealed `archKernel_zero_closed`).
+* For a polynomial basis on `[−a, a]`, `A_g` is a polynomial on `[0, 2a]` and `0` beyond, and `e^{−(2n+½)·2a} = 3^{−(2n+½)}`, so every
+  matrix entry is a series of closed forms in `log 2`, `√3`, `3^{−n}` with explicit tails: exact rational enclosures.
+* This is the formulation that saw the arithmetic: `widen_budget` separated ζ (`+9.451e−4`) from the control (`−5.4e−4`).
+* Certificate shape (three-block Schur; the abstract lemma is `intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean`): split windows into the computed ground
+  direction `φ₀`, the rest of the degree-`≤ J` space `V'`, and the complement `V_J^⊥`. Needed:
+  1. exact `LDLᵀ` on `V_J`: `λ₀ ≈ 9.45e−4` on `φ₀`, `λ₁` (next eigenvalue) on `V'`;
+  2. coercivity `μ` on `V_J^⊥`: a function orthogonal to degree `≤ J` has Fourier mass below `T` bounded by the Legendre tail of
+     `e^{iτw}` (super-exponentially small for `aT ≪ J`), and above `T` the sealed `archKernel_ge_log_sharp`
+     (`k(τ) ≥ log(τ/2π) − 17/τ`, `τ ≥ 3`) beats the prime-2 weight `√2 log 2 ≈ 0.98` once `τ ≳ 17`;
+  3. cross terms `β₀ = ‖(I − P_J) M φ₀‖` and `β₁` (operator norm on `V'`), with `β₀² < λ₀ μ` and `β₁² < λ₁ μ` (and the
+     pole constraint `M₀ = 0` carried through).
+* The deciding unknown is `β₀`. The Lévy operator gives a polynomial a `log` singularity at `±a` in proportion to its edge value,
+  and `parity_gap` (2026-11-01) found that the ground state of the pole-free part `A₀` does not vanish at the edge. If `β₀ ~ J^{−1/2}`, the bound needs far more
+  than `J = 80`; the fast eigenvalue convergence in `widen_budget` suggests it is smaller. Not measured.
+
+## Next (needs Tom's yes; registered before any run)
+A measurement, receipt folder under `compute/receipts/`, proposal and verdict rule committed first: `λ₀(J)`, `λ₁(J)`, `μ(J, T)`,
+`β₀(J)`, `β₁(J)` for `J = 20 … 120`. Verdict: feasible if some `J` has `β₀² < λ₀ μ` and `β₁² < λ₁ μ` with room for the enclosure
+errors; negative otherwise (then §8). Only on a positive: the Lean side, the matrix entries as rational enclosures, the `LDLᵀ`
+identity by `ring`/`norm_num`, the complement bound from the sealed kernel bounds.
