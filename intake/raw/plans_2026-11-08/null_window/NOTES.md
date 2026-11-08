@@ -58,14 +58,41 @@ failure needs an off-line zero. This file proves the first three structural piec
 
 69 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
 
+## Part B, a null vector at the critical level (attainment, in the closure)
+
+- **`null_vector_critical`**: if RH fails there are `n ≥ 2`, the critical level `y* ∈ [n, n + 1]` (with `W_n ≥ 0` on
+  photon-free windows of every level in `[n, y*]` and failing above), and an even `g* ∈ L²`, vanishing outside
+  `[−log y*/2, log y*/2]`, with `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable on `(0, ∞)` and `W_n(g*) = 0`; `g*` is the
+  `L²` limit of photon-free windows `f_j` of level `y*` with `W_n(f_j) → 0`. The integrability clauses make every term of
+  `W_n(g*)` a genuine integral (`g* ∈ L²` with compact support, so `g* e^{−w/2}`, `g* cos(τ·)`, `g*(w) g*(w + u)` are
+  integrable; `ĝ*² k` is stated).
+- The route, as planned, with one simplification:
+  - `exists_minimising`: normalised photon-free `g_k` of level `y*`, `0 ≤ W_n(g_k) < 1/(k + 1)` (from `inf_zero_critical`
+    and `PosAt n y*`).
+  - Compactness: `|ĝ_k| ≤ (1 + log y*)/2` and `ĝ_k` equi-Lipschitz (`abs_cosTransform_sub_le`); Tychonoff on `ℚ → ℝ`
+    (first countable) gives a subsequence converging at every rational (`exists_subseq_rat`), hence uniformly Cauchy on
+    every `[0, T]` (`uniform_cauchy_of_rat`).
+  - `l2_cauchy`: Cauchy in `L²` by Plancherel on the differences, the tails beyond `T` controlled by the energy bound
+    `E(g_k) ≤ 1 + 2S(n) − k(0)` through `k(T) − k(0)` large.
+  - `exists_l2_limit`: completeness of `L²` (Mathlib's `Lp`); the limit symmetrised and cut to `[−log y*/2, log y*/2]`
+    without losing the convergence.
+  - Pairings converge by Cauchy–Schwarz (`abs_integral_mul_le_sqrt`, from the `L²` inner product): the pole moment, the
+    transforms at every `τ`, the autocorrelations at every shift, `∫ g*² = 1`.
+  - **The simplification**: instead of re-proving `W_n ≥ 0` on the closure by approximation, the parallelogram law at the
+    positive level `y*` (`energy_diff_le`: `W(a − b) ≤ 2W(a) + 2W(b)` because `W(a + b) ≥ 0`) makes the minimising
+    sequence Cauchy in the energy norm too (`spec_cauchy`, weight `1 + k − k(0)`). Fatou (`fatou_real`, from Mathlib's
+    `lintegral_liminf_le`) then puts the limit transform in the weighted space, and `∫₀^∞ ĝ_j² k → ∫₀^∞ ĝ*² k`
+    (`tendsto_arch_of_spectral`); so `W_n(f_j) → W_n(g*)` exactly, and `W_n(g*) = 0`.
+
+105 theorems in the file now; every headline `#print axioms` `[propext, Classical.choice, Quot.sound]`.
+
 ## Not proved (the next steps, in order)
 
-1. **The infimum at `y*` is attained (a null window).** The infimum is now `0` (`inf_zero_critical`); a minimising
-   sequence of normalised photon-free windows of level `y*` has `W_n → 0`, hence bounded energy, hence (Arzelà–Ascoli on
-   the transforms, uniform `L²` tails from the energy, Plancherel) a Cauchy subsequence in `L²`. The limit is not smooth in
-   general: the null vector lives in the closure of the windows, where `W_n ≥ 0` must be re-proved by approximation
-   (dilate below `y*`, mollify, correct the pole moment) and `W_n(limit) ≤ liminf` by Fatou on `ĝ²(k − k(0))`.
-2. **The minimiser is simple and even**: the thesis's pinning lemma (`thesis_gaps/PinningLemma.lean`, compiled at the pin)
-   under its budget `(1 + ρ)^4 < K`.
-3. **A simple even null window has a transform with only real zeros, and the failure forces an off-line zero into it.**
+1. **The Euler–Lagrange equation for the null vector.** `euler_lagrange` is proved for a null *window*; for `g*` in the
+   closure it needs `B_n(f_j, h) → B_n(g*, h)` (the same pairings, already convergent) and positivity of `W_n` along
+   `f_j + c h`, both available from the proofs above but not assembled. `g*` is not known to be smooth: the archimedean
+   symbol grows like `log τ`, so no regularity is expected from the equation.
+2. **The minimiser is simple and even**: `g*` is even by construction; simplicity is the thesis's pinning lemma
+   (`thesis_gaps/PinningLemma.lean`, compiled at the pin) under its budget `(1 + ρ)^4 < K`.
+3. **A simple even null vector has a transform with only real zeros, and the failure forces an off-line zero into it.**
    This is the content; nothing in the DAG or the thesis supplies it.

@@ -1,8 +1,9 @@
 -- rh-lean's own test (2026-11-08; Tom: "look for non obvious away to get there", "Yes, start it"). Route 1, first steps:
--- the critical level and the weak Euler–Lagrange equation of a null window. Built on the frozen
--- `RH.Paths.FirstFailure.first_failure`, `RH.Thesis.CC.integrable_mul_cont`, `RH.Bet.integrableOn_sq_arch`.
--- Not proved here (named, the next steps): that the infimum of the Weil form at the critical level is attained (a null
--- window exists), the pinning budget, and the step from a simple even null window to real zeros.
+-- the critical level and the weak Euler–Lagrange equation of a null window; with Tom's "Yes, existence" the existence of
+-- a null vector at the critical level, in the `L²` closure of the windows (Part A: no spectral gap; Part B: attainment).
+-- Built on the frozen `RH.Paths.FirstFailure.first_failure` and the sealed lemmas named at each use.
+-- Not proved here (named, the next steps): the Euler–Lagrange equation for the null vector in the closure, the pinning
+-- budget, and the step from a simple even null window to real zeros.
 -- Intake only: not built, not in the DAG.
 import Mathlib
 import Definitions.Def_RH_Thesis_WeilForm
@@ -1447,8 +1448,973 @@ theorem critical_level_no_gap (hRH : ¬ _root_.RiemannHypothesis) :
   obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed hRH
   exact ⟨n, hn, ystar, h1, h2, h3, h4, fun c₀ hc₀ => inf_zero_critical hn h1 h4 hc₀⟩
 
+
+/-! ## Part B, tools: Cauchy–Schwarz and the norm in `L²` -/
+
+section L2Tools
+
+variable {μ : Measure ℝ}
+
+lemma integral_sq_eq_norm_sq {f : ℝ → ℝ} (hf : MemLp f 2 μ) : ‖hf.toLp f‖ ^ 2 = ∫ x, f x ^ 2 ∂μ := by
+  rw [← real_inner_self_eq_norm_sq, MeasureTheory.L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [hf.coeFn_toLp] with x hx
+  simp [hx, sq]
+
+lemma integrable_mul_of_memLp {f h : ℝ → ℝ} (hf : MemLp f 2 μ) (hh : MemLp h 2 μ) :
+    Integrable (fun x => f x * h x) μ := by
+  refine (MeasureTheory.L2.integrable_inner (𝕜 := ℝ) (hf.toLp f) (hh.toLp h)).congr ?_
+  filter_upwards [hf.coeFn_toLp, hh.coeFn_toLp] with x h1 h2
+  simp [h1, h2, mul_comm]
+
+/-- Cauchy–Schwarz: `|∫ f h| ≤ √(∫ f²) √(∫ h²)` for `f, h ∈ L²(μ)`. -/
+lemma abs_integral_mul_le_sqrt {f h : ℝ → ℝ} (hf : MemLp f 2 μ) (hh : MemLp h 2 μ) :
+    |∫ x, f x * h x ∂μ| ≤ Real.sqrt (∫ x, f x ^ 2 ∂μ) * Real.sqrt (∫ x, h x ^ 2 ∂μ) := by
+  have hin : inner ℝ (hf.toLp f) (hh.toLp h) = ∫ x, f x * h x ∂μ := by
+    rw [MeasureTheory.L2.inner_def]
+    refine integral_congr_ae ?_
+    filter_upwards [hf.coeFn_toLp, hh.coeFn_toLp] with x h1 h2
+    simp [h1, h2, mul_comm]
+  have hF : ‖hf.toLp f‖ = Real.sqrt (∫ x, f x ^ 2 ∂μ) := by
+    rw [← integral_sq_eq_norm_sq hf, Real.sqrt_sq (norm_nonneg _)]
+  have hH : ‖hh.toLp h‖ = Real.sqrt (∫ x, h x ^ 2 ∂μ) := by
+    rw [← integral_sq_eq_norm_sq hh, Real.sqrt_sq (norm_nonneg _)]
+  rw [← hin, ← hF, ← hH]
+  exact abs_real_inner_le_norm _ _
+
+end L2Tools
+
+/-! ## Part B, step 1: a minimising sequence, compactness of its transforms, Cauchy in `L²` and in energy -/
+
+section NullVector
+
+/-- **A minimising sequence at the critical level**: normalised photon-free windows `g_k` of level `y*` with
+`0 ≤ W_n(g_k) < 1/(k + 1)`. -/
+lemma exists_minimising {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar) (hpos : PosAt n ystar)
+    (hfail : ∀ y, ystar < y → ¬ PosAt n y) :
+    ∃ g : ℕ → ℝ → ℝ, ∀ k, IsWindow ystar (g k) ∧ poleMoment (g k) = 0 ∧ ∫ w, g k w ^ 2 = 1 ∧
+      0 ≤ weilForm n (g k) ∧ weilForm n (g k) < 1 / ((k : ℝ) + 1) := by
+  have h : ∀ k : ℕ, ∃ g : ℝ → ℝ, IsWindow ystar g ∧ poleMoment g = 0 ∧ ∫ w, g w ^ 2 = 1 ∧
+      0 ≤ weilForm n g ∧ weilForm n g < 1 / ((k : ℝ) + 1) := by
+    intro k
+    obtain ⟨h, hh, hhM, hlt⟩ := inf_zero_critical hn hle hfail (c₀ := 1 / ((k : ℝ) + 1)) (by positivity)
+    have hs0 : 0 ≤ ∫ w, h w ^ 2 := integral_nonneg fun w => sq_nonneg _
+    have hspos : 0 < ∫ w, h w ^ 2 := by
+      rcases eq_or_lt_of_le hs0 with he | he
+      · have := hpos h hh hhM
+        rw [← he, mul_zero] at hlt
+        linarith
+      · exact he
+    obtain ⟨c₁, hc₁⟩ : ∃ c, c = 1 / Real.sqrt (∫ w, h w ^ 2) := ⟨_, rfl⟩
+    have hc₁sq : c₁ ^ 2 = 1 / ∫ w, h w ^ 2 := by rw [hc₁, div_pow, one_pow, Real.sq_sqrt hs0]
+    refine ⟨fun w => c₁ * h w, isWindow_smul hh _, by rw [poleMoment_smul, hhM, mul_zero], ?_, ?_, ?_⟩
+    · rw [integral_sq_smul, hc₁sq, one_div, inv_mul_cancel₀ hspos.ne']
+    · rw [weilForm_smul]; exact mul_nonneg (sq_nonneg _) (hpos h hh hhM)
+    · rw [weilForm_smul, hc₁sq, div_mul_eq_mul_div, one_mul, div_lt_iff₀ hspos]
+      exact hlt
+  choose g hg using h
+  exact ⟨g, hg⟩
+
+/-- The transform of a window is Lipschitz: `|ĝ(τ) − ĝ(τ')| ≤ (log y/2) ∫|g| |τ − τ'|`. -/
+lemma abs_cosTransform_sub_le (hg : IsWindow y g) (τ τ' : ℝ) :
+    |cosTransform g τ - cosTransform g τ'| ≤ (Real.log y / 2) * (∫ w, |g w|) * |τ - τ'| := by
+  unfold cosTransform
+  have h1 := RH.Thesis.CC.integrable_mul_cont hg (f := fun w => Real.cos (τ * w)) (by fun_prop)
+  have h2 := RH.Thesis.CC.integrable_mul_cont hg (f := fun w => Real.cos (τ' * w)) (by fun_prop)
+  rw [← integral_sub h1 h2, ← Real.norm_eq_abs]
+  have hb : ∀ w, ‖g w * Real.cos (τ * w) - g w * Real.cos (τ' * w)‖
+      ≤ (Real.log y / 2) * |τ - τ'| * |g w| := by
+    intro w
+    rw [Real.norm_eq_abs, ← mul_sub, abs_mul, mul_comm]
+    by_cases hw : |w| ≤ Real.log y / 2
+    · refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
+      calc |Real.cos (τ * w) - Real.cos (τ' * w)| ≤ |τ * w - τ' * w| := Real.abs_cos_sub_cos_le _ _
+        _ = |w| * |τ - τ'| := by rw [← sub_mul, abs_mul, mul_comm]
+        _ ≤ _ := mul_le_mul_of_nonneg_right hw (abs_nonneg _)
+    · rw [hg.support w (not_le.mp hw)]; simp
+  calc _ ≤ ∫ w, (Real.log y / 2) * |τ - τ'| * |g w| :=
+        norm_integral_le_of_norm_le ((integrable_abs_window hg).const_mul _) (Filter.Eventually.of_forall hb)
+    _ = _ := by rw [integral_const_mul]; ring
+
+/-- **Compactness on the rationals**: a uniformly bounded sequence of functions has a subsequence converging at every
+rational (Tychonoff on `ℚ → ℝ`, first countable). -/
+lemma exists_subseq_rat {F : ℕ → ℝ → ℝ} {B : ℝ} (hB : ∀ k τ, |F k τ| ≤ B) :
+    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ q : ℚ, ∃ a, Tendsto (fun j => F (ψ j) q) atTop (𝓝 a) := by
+  have hs : IsCompact (Set.univ.pi (fun _ : ℚ => Icc (-B) B)) := isCompact_univ_pi fun _ => isCompact_Icc
+  have hmem : ∀ k, (fun q : ℚ => F k q) ∈ Set.univ.pi (fun _ : ℚ => Icc (-B) B) :=
+    fun k => Set.mem_univ_pi.mpr fun q => abs_le.mp (hB k q)
+  obtain ⟨a, -, ψ, hψ, hlim⟩ := hs.tendsto_subseq hmem
+  exact ⟨ψ, hψ, fun q => ⟨a q, (tendsto_pi_nhds.mp hlim) q⟩⟩
+
+/-- **Equi-Lipschitz plus convergence at the rationals gives uniform Cauchy on compacts.** -/
+lemma uniform_cauchy_of_rat {F : ℕ → ℝ → ℝ} {Lc : ℝ} (hLc : 0 ≤ Lc)
+    (hLip : ∀ k τ τ', |F k τ - F k τ'| ≤ Lc * |τ - τ'|)
+    (hq : ∀ q : ℚ, ∃ a, Tendsto (fun j => F j q) atTop (𝓝 a)) {T ε : ℝ} (hT : 0 ≤ T) (hε : 0 < ε) :
+    ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∀ τ ∈ Icc 0 T, |F i τ - F j τ| ≤ ε := by
+  obtain ⟨N, hN⟩ := exists_nat_gt (3 * Lc / ε)
+  have hN1 : (0 : ℝ) < N + 1 := by positivity
+  have hcauchy : ∀ m ∈ Finset.range (⌈T⌉₊ * (N + 1) + 1), ∀ᶠ J in atTop, ∀ i ≥ J, ∀ j ≥ J,
+      |F i (((m : ℚ) / ((N : ℚ) + 1) : ℚ) : ℝ) - F j (((m : ℚ) / ((N : ℚ) + 1) : ℚ) : ℝ)| < ε / 3 := by
+    intro m _
+    obtain ⟨a, ha⟩ := hq ((m : ℚ) / ((N : ℚ) + 1))
+    have hc := ha.cauchySeq
+    rw [Metric.cauchySeq_iff] at hc
+    obtain ⟨J, hJ⟩ := hc (ε / 3) (by positivity)
+    filter_upwards [eventually_ge_atTop J] with J' hJ' i hi j hj
+    have := hJ i (le_trans hJ' hi) j (le_trans hJ' hj)
+    rwa [Real.dist_eq] at this
+  obtain ⟨J, hJ⟩ := ((Filter.eventually_all_finset _).mpr hcauchy).exists
+  refine ⟨J, fun i hi j hj τ hτ => ?_⟩
+  have hτ0 : 0 ≤ τ * (N + 1) := mul_nonneg hτ.1 hN1.le
+  have h1 : ((⌊τ * (N + 1)⌋₊ : ℕ) : ℝ) ≤ τ * (N + 1) := Nat.floor_le hτ0
+  have h2 : τ * (N + 1) < ((⌊τ * (N + 1)⌋₊ : ℕ) : ℝ) + 1 := Nat.lt_floor_add_one _
+  have hmM : ⌊τ * (N + 1)⌋₊ ∈ Finset.range (⌈T⌉₊ * (N + 1) + 1) := by
+    rw [Finset.mem_range, Nat.lt_succ_iff]
+    have h3 : τ * (N + 1) ≤ (⌈T⌉₊ : ℝ) * (N + 1) :=
+      mul_le_mul_of_nonneg_right (hτ.2.trans (Nat.le_ceil T)) hN1.le
+    have : ((⌊τ * (N + 1)⌋₊ : ℕ) : ℝ) ≤ ((⌈T⌉₊ * (N + 1) : ℕ) : ℝ) := by push_cast; linarith
+    exact_mod_cast this
+  have hq' := hJ _ hmM i hi j hj
+  have hqcast : ((((⌊τ * (N + 1)⌋₊ : ℕ) : ℚ) / ((N : ℚ) + 1) : ℚ) : ℝ)
+      = ((⌊τ * (N + 1)⌋₊ : ℕ) : ℝ) / ((N : ℝ) + 1) := by push_cast; ring
+  rw [hqcast] at hq'
+  set q : ℝ := ((⌊τ * (N + 1)⌋₊ : ℕ) : ℝ) / ((N : ℝ) + 1) with hqdef
+  have h3 : q ≤ τ := by rw [hqdef, div_le_iff₀ hN1]; linarith
+  have h4 : τ < q + 1 / (N + 1) := by
+    rw [hqdef, ← add_div, lt_div_iff₀ hN1]; linarith
+  have hdist : |τ - q| ≤ 1 / (N + 1) := by rw [abs_of_nonneg (by linarith)]; linarith
+  have hLε : Lc * (1 / (N + 1)) ≤ ε / 3 := by
+    rw [mul_one_div, div_le_iff₀ hN1]
+    have := hN
+    rw [div_lt_iff₀ hε] at this
+    linarith
+  have hi' := hLip i τ q
+  have hj' := hLip j q τ
+  rw [abs_sub_comm q τ] at hj'
+  have hd := mul_le_mul_of_nonneg_left hdist hLc
+  rw [abs_le] at hi' hj' ⊢
+  rw [abs_lt] at hq'
+  constructor <;> linarith [hi'.1, hi'.2, hj'.1, hj'.2, hq'.1, hq'.2]
+
+/-- `∫₀^∞ ĝ² (k − k(0)) = π E(g)`. -/
+lemma integral_sq_arch_sub (hg : IsWindow y g) :
+    ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * (archKernel τ - archKernel 0) = Real.pi * excessEnergy g := by
+  have e : (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * (archKernel τ - archKernel 0))
+      = (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
+        - ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel 0 := by
+    rw [← integral_sub (RH.Bet.integrableOn_sq_arch hg) ((integrableOn_sq hg).mul_const _)]
+    congr 1; funext τ; ring
+  rw [e, integral_mul_const]
+  unfold excessEnergy
+  rw [← integral_sq_spectral hg]
+  have := Real.pi_pos
+  field_simp
+
+/-- **Cauchy in `L²`.** Normalised windows of a fixed level with bounded energy whose transforms are uniformly Cauchy on
+compacts are Cauchy in `L²` (Plancherel on the differences; the tails are controlled by the energy). -/
+lemma l2_cauchy {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i)) {K₁ : ℝ}
+    (hE : ∀ i, excessEnergy (f i) ≤ K₁)
+    (hunif : ∀ T, 0 ≤ T → ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∀ τ ∈ Icc 0 T,
+      |cosTransform (f i) τ - cosTransform (f j) τ| ≤ ε) {ε : ℝ} (hε : 0 < ε) :
+    ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∫ w, (f i w - f j w) ^ 2 ≤ ε := by
+  obtain ⟨T, hT, hTk⟩ := exists_kernel_gap (8 * |K₁| / ε + 1)
+  have hX : 0 ≤ 8 * |K₁| / ε := by positivity
+  have hkT : archKernel 0 < archKernel T := by linarith
+  set D := archKernel T - archKernel 0 with hDdef
+  have hD : 8 * |K₁| / ε + 1 ≤ D := by rw [hDdef]; linarith
+  have hDpos : 0 < D := by linarith
+  have hpi := Real.pi_pos
+  obtain ⟨δ, hδdef⟩ : ∃ d, d = min 1 (ε * Real.pi / (2 * (T + 1))) := ⟨_, rfl⟩
+  have hδ0 : 0 < δ := by rw [hδdef]; exact lt_min one_pos (by positivity)
+  have hδ1 : δ ≤ 1 := by rw [hδdef]; exact min_le_left _ _
+  have hδε : δ ≤ ε * Real.pi / (2 * (T + 1)) := by rw [hδdef]; exact min_le_right _ _
+  obtain ⟨J, hJ⟩ := hunif T hT.le δ hδ0
+  refine ⟨J, fun i hi j hj => ?_⟩
+  have hh := isWindow_add (hf i) (hf j) (-1)
+  have hsq := integral_sq_spectral hh
+  have hfi := integral_sq_arch_sub (hf i)
+  have hfj := integral_sq_arch_sub (hf j)
+  have hbound : ∀ τ ∈ Ioi (0 : ℝ), cosTransform (fun w => f i w + (-1) * f j w) τ ^ 2
+      ≤ Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ
+        + 2 / D * (cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+          + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)) := by
+    intro τ hτ
+    rw [cosTransform_add (hf i) (hf j)]
+    have hk0 : 0 ≤ archKernel τ - archKernel 0 := by
+      linarith [RH.Thesis.Golden.archKernel_mono le_rfl (le_of_lt hτ)]
+    have hnn : 0 ≤ 2 / D * (cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+          + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)) := by
+      have := div_pos two_pos hDpos; positivity
+    by_cases hτT : τ ≤ T
+    · rw [Set.indicator_of_mem (show τ ∈ Icc 0 T from ⟨le_of_lt hτ, hτT⟩)]
+      have h := hJ i hi j hj τ ⟨le_of_lt hτ, hτT⟩
+      have : (cosTransform (f i) τ + -1 * cosTransform (f j) τ) ^ 2 ≤ δ ^ 2 := by
+        rw [← sq_abs]
+        have e : cosTransform (f i) τ + -1 * cosTransform (f j) τ = cosTransform (f i) τ - cosTransform (f j) τ := by
+          ring
+        rw [e]
+        exact pow_le_pow_left₀ (abs_nonneg _) h 2
+      linarith
+    · rw [Set.indicator_of_notMem (fun h => hτT h.2), zero_add]
+      have hkT' : archKernel T ≤ archKernel τ := RH.Thesis.Golden.archKernel_mono hT.le (le_of_lt (not_le.mp hτT))
+      have h1 : 1 ≤ (archKernel τ - archKernel 0) / D := by rw [le_div_iff₀ hDpos]; linarith
+      have h2 : (cosTransform (f i) τ + -1 * cosTransform (f j) τ) ^ 2
+          ≤ 2 * (cosTransform (f i) τ ^ 2 + cosTransform (f j) τ ^ 2) := by
+        nlinarith [sq_nonneg (cosTransform (f i) τ + cosTransform (f j) τ)]
+      have h3 : 2 * (cosTransform (f i) τ ^ 2 + cosTransform (f j) τ ^ 2)
+          ≤ 2 * (cosTransform (f i) τ ^ 2 + cosTransform (f j) τ ^ 2) * ((archKernel τ - archKernel 0) / D) := by
+        have : 0 ≤ 2 * (cosTransform (f i) τ ^ 2 + cosTransform (f j) τ ^ 2) := by positivity
+        nlinarith
+      calc _ ≤ _ := h2
+        _ ≤ _ := h3
+        _ = _ := by field_simp
+  have hindI : Integrable (Set.indicator (Icc 0 T) (fun _ : ℝ => δ ^ 2)) :=
+    (continuous_const.integrableOn_Icc).integrable_indicator measurableSet_Icc
+  have hAi : IntegrableOn (fun τ => cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)) (Ioi 0) :=
+    ((RH.Bet.integrableOn_sq_arch (hf i)).sub ((integrableOn_sq (hf i)).mul_const (archKernel 0))).congr_fun
+      (fun τ _ => by simp only [Pi.sub_apply]; ring) measurableSet_Ioi
+  have hAj : IntegrableOn (fun τ => cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)) (Ioi 0) :=
+    ((RH.Bet.integrableOn_sq_arch (hf j)).sub ((integrableOn_sq (hf j)).mul_const (archKernel 0))).congr_fun
+      (fun τ _ => by simp only [Pi.sub_apply]; ring) measurableSet_Ioi
+  have hmono : (∫ τ in Ioi (0 : ℝ), cosTransform (fun w => f i w + (-1) * f j w) τ ^ 2)
+      ≤ ∫ τ in Ioi (0 : ℝ), (Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ
+        + 2 / D * (cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+          + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0))) :=
+    setIntegral_mono_on (integrableOn_sq hh) (hindI.integrableOn.add ((hAi.add hAj).const_mul (2 / D)))
+      measurableSet_Ioi hbound
+  have e1 : (∫ τ in Ioi (0 : ℝ), Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ
+        + 2 / D * (cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+          + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)))
+      = (∫ τ in Ioi (0 : ℝ), Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ)
+        + 2 / D * ((∫ τ in Ioi (0 : ℝ), cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0))
+          + ∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)) := by
+    have e1a : (∫ τ in Ioi (0 : ℝ), Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ
+          + 2 / D * (cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+            + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)))
+        = (∫ τ in Ioi (0 : ℝ), Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ)
+          + ∫ τ in Ioi (0 : ℝ), 2 / D * (cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+            + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0)) :=
+      integral_add hindI.integrableOn ((hAi.add hAj).const_mul _)
+    have e1b : (∫ τ in Ioi (0 : ℝ), cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0)
+            + cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0))
+        = (∫ τ in Ioi (0 : ℝ), cosTransform (f i) τ ^ 2 * (archKernel τ - archKernel 0))
+          + ∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ ^ 2 * (archKernel τ - archKernel 0) :=
+      integral_add hAi hAj
+    rw [e1a, integral_const_mul, e1b]
+  have hind : (∫ τ in Ioi (0 : ℝ), Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ) ≤ δ ^ 2 * T := by
+    calc (∫ τ in Ioi (0 : ℝ), Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ)
+        ≤ ∫ τ, Set.indicator (Icc 0 T) (fun _ => δ ^ 2) τ :=
+          setIntegral_le_integral hindI (Filter.Eventually.of_forall fun τ =>
+            Set.indicator_nonneg (fun _ _ => sq_nonneg δ) τ)
+      _ = δ ^ 2 * T := by
+          rw [integral_indicator_const _ measurableSet_Icc, Real.volume_real_Icc_of_le hT.le, smul_eq_mul]; ring
+  rw [e1, hfi, hfj] at hmono
+  have hgoal : ∫ w, (f i w - f j w) ^ 2 = ∫ w, (f i w + (-1) * f j w) ^ 2 := by
+    congr 1; funext w; ring
+  rw [hgoal, ← hsq]
+  have hEi := hE i
+  have hEj := hE j
+  have hδ2 : δ ^ 2 * T ≤ ε * Real.pi / 2 := by
+    have h1 : δ ^ 2 ≤ δ := by nlinarith
+    have h2 : δ * (T + 1) ≤ ε * Real.pi / 2 := by
+      rw [le_div_iff₀ (by positivity : (0 : ℝ) < 2 * (T + 1))] at hδε; nlinarith
+    nlinarith
+  have htail : 2 / D * (Real.pi * excessEnergy (f i) + Real.pi * excessEnergy (f j)) ≤ ε * Real.pi / 2 := by
+    have hK : excessEnergy (f i) + excessEnergy (f j) ≤ 2 * |K₁| := by linarith [le_abs_self K₁]
+    have h8 : 8 * |K₁| / ε * ε = 8 * |K₁| := div_mul_cancel₀ _ hε.ne'
+    have hDε : 8 * |K₁| ≤ D * ε := by nlinarith
+    rw [div_mul_eq_mul_div, div_le_iff₀ hDpos]
+    nlinarith [excessEnergy_nonneg (hf i), excessEnergy_nonneg (hf j)]
+  have hfinal : (∫ τ in Ioi (0 : ℝ), cosTransform (fun w => f i w + (-1) * f j w) τ ^ 2) ≤ ε * Real.pi := by
+    linarith
+  calc 1 / Real.pi * (∫ τ in Ioi (0 : ℝ), cosTransform (fun w => f i w + (-1) * f j w) τ ^ 2)
+      ≤ 1 / Real.pi * (ε * Real.pi) := mul_le_mul_of_nonneg_left hfinal (by positivity)
+    _ = ε := by field_simp
+
+/-- **The parallelogram law at a positive level**: for photon-free windows of a level where `W_x ≥ 0`,
+`E(a − b) ≤ 2W_x(a) + 2W_x(b) + (2S(x) − k(0)) ∫ (a − b)²`. -/
+lemma energy_diff_le {x : ℝ} (hpos : PosAt x y) {a b : ℝ → ℝ} (ha : IsWindow y a) (hb : IsWindow y b)
+    (haM : poleMoment a = 0) (hbM : poleMoment b = 0) :
+    excessEnergy (fun w => a w + (-1) * b w)
+      ≤ 2 * weilForm x a + 2 * weilForm x b
+        + (2 * RH.Thesis.Fib.combWeight x - archKernel 0) * ∫ w, (a w + (-1) * b w) ^ 2 := by
+  have hp := hpos _ (isWindow_add ha hb 1) (by rw [poleMoment_add ha hb, haM, hbM]; ring)
+  have hm : poleMoment (fun w => a w + (-1) * b w) = 0 := by rw [poleMoment_add ha hb, haM, hbM]; ring
+  have e1 := weilForm_add x ha hb 1
+  have e2 := weilForm_add x ha hb (-1)
+  have hE := excessEnergy_le (isWindow_add ha hb (-1)) hm x
+  rw [e1] at hp
+  rw [e2] at hE
+  linarith
+
+end NullVector
+
+
+/-! ## Part B, step 2: the `L²` limit and the convergence of its pairings -/
+
+section NullLimit
+
+lemma memLp_window (hg : IsWindow y g) : MemLp g 2 volume :=
+  hg.smooth.continuous.memLp_of_hasCompactSupport (RH.Thesis.CC.window_hasCompactSupport hg)
+
+/-- **The `L²` limit.** A sequence of windows of level `y` that is Cauchy in `L²` converges in `L²` to an even function
+vanishing outside `[−log y/2, log y/2]`. -/
+lemma exists_l2_limit {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i))
+    (hc : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∫ w, (f i w - f j w) ^ 2 ≤ ε) :
+    ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧ (∀ w, Real.log y / 2 < |w| → gs w = 0) ∧
+      Tendsto (fun i => ∫ w, (f i w - gs w) ^ 2) atTop (𝓝 0) := by
+  have hnorm : ∀ i j, ‖(memLp_window (hf i)).toLp (f i) - (memLp_window (hf j)).toLp (f j)‖ ^ 2
+      = ∫ w, (f i w - f j w) ^ 2 := by
+    intro i j
+    rw [← MemLp.toLp_sub (memLp_window (hf i)) (memLp_window (hf j)), integral_sq_eq_norm_sq]
+    simp only [Pi.sub_apply]
+  have hcauchy : CauchySeq (fun i => (memLp_window (hf i)).toLp (f i)) := by
+    rw [Metric.cauchySeq_iff]
+    intro ε hε
+    obtain ⟨J, hJ⟩ := hc (ε ^ 2 / 2) (by positivity)
+    refine ⟨J, fun i hi j hj => ?_⟩
+    rw [dist_eq_norm]
+    have h3 : ‖(memLp_window (hf i)).toLp (f i) - (memLp_window (hf j)).toLp (f j)‖ ^ 2 < ε ^ 2 := by
+      rw [hnorm]; have := hJ i hi j hj; nlinarith
+    exact lt_of_pow_lt_pow_left₀ 2 hε.le h3
+  obtain ⟨Gs, hGs⟩ := cauchySeq_tendsto_of_complete hcauchy
+  have hG'mem : MemLp (⇑Gs) 2 volume := Lp.memLp Gs
+  have hdist : ∀ i, ‖(memLp_window (hf i)).toLp (f i) - Gs‖ ^ 2 = ∫ w, (f i w - Gs w) ^ 2 := by
+    intro i
+    rw [← real_inner_self_eq_norm_sq, MeasureTheory.L2.inner_def]
+    refine integral_congr_ae ?_
+    filter_upwards [Lp.coeFn_sub ((memLp_window (hf i)).toLp (f i)) Gs, (memLp_window (hf i)).coeFn_toLp]
+      with w h1 h2
+    simp only [h1, Pi.sub_apply, h2]
+    simp [sq]
+  have hlimG : Tendsto (fun i => ∫ w, (f i w - Gs w) ^ 2) atTop (𝓝 0) := by
+    have h2 := (tendsto_iff_norm_sub_tendsto_zero.mp hGs).pow 2
+    rw [zero_pow two_ne_zero] at h2
+    exact h2.congr hdist
+  have hneg : MemLp (fun w => Gs (-w)) 2 volume :=
+    hG'mem.comp_measurePreserving (Measure.measurePreserving_neg volume)
+  refine ⟨Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2)) (fun w => 1 / 2 * (Gs w + Gs (-w))),
+    ((hG'mem.add hneg).const_mul (1 / 2)).indicator measurableSet_Icc, ?_, ?_, ?_⟩
+  · intro w
+    by_cases hw : w ∈ Icc (-(Real.log y / 2)) (Real.log y / 2)
+    · have hw' : -w ∈ Icc (-(Real.log y / 2)) (Real.log y / 2) := ⟨by linarith [hw.2], by linarith [hw.1]⟩
+      rw [Set.indicator_of_mem hw, Set.indicator_of_mem hw', neg_neg, add_comm]
+    · have hw' : -w ∉ Icc (-(Real.log y / 2)) (Real.log y / 2) := fun h =>
+        hw ⟨by linarith [h.2], by linarith [h.1]⟩
+      rw [Set.indicator_of_notMem hw, Set.indicator_of_notMem hw']
+  · intro w hw
+    exact Set.indicator_of_notMem (show w ∉ Icc (-(Real.log y / 2)) (Real.log y / 2) from
+      fun h => (not_le.mpr hw) (abs_le.mpr h)) _
+  · have hmemi : ∀ i, MemLp (fun w => f i w - Gs w) 2 volume := fun i => (memLp_window (hf i)).sub hG'mem
+    have hmemr : ∀ i, MemLp (fun w => f i (-w) - Gs (-w)) 2 volume := fun i =>
+      (hmemi i).comp_measurePreserving (Measure.measurePreserving_neg volume)
+    have hmems : ∀ i, MemLp (fun w => f i w - Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+        (fun w => 1 / 2 * (Gs w + Gs (-w))) w) 2 volume := fun i =>
+      (memLp_window (hf i)).sub (((hG'mem.add hneg).const_mul (1 / 2)).indicator measurableSet_Icc)
+    have hpt : ∀ i w, (f i w - Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+        (fun w => 1 / 2 * (Gs w + Gs (-w))) w) ^ 2
+        ≤ ((f i w - Gs w) ^ 2 + (f i (-w) - Gs (-w)) ^ 2) / 2 := by
+      intro i w
+      by_cases hw : w ∈ Icc (-(Real.log y / 2)) (Real.log y / 2)
+      · rw [Set.indicator_of_mem hw, (hf i).even w]
+        nlinarith [sq_nonneg ((f i w - Gs w) - (f i w - Gs (-w)))]
+      · have hw' : Real.log y / 2 < |w| := by
+          rw [Set.mem_Icc, ← abs_le] at hw; exact not_le.mp hw
+        rw [Set.indicator_of_notMem hw, (hf i).support w hw', sub_zero]
+        simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+        positivity
+    have hle : ∀ i, ∫ w, (f i w - Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+        (fun w => 1 / 2 * (Gs w + Gs (-w))) w) ^ 2 ≤ ∫ w, (f i w - Gs w) ^ 2 := by
+      intro i
+      have hint := ((hmemi i).integrable_sq.add (hmemr i).integrable_sq).div_const 2
+      have := integral_mono (g := fun w => ((f i w - Gs w) ^ 2 + (f i (-w) - Gs (-w)) ^ 2) / 2)
+        (hmems i).integrable_sq hint (hpt i)
+      have e : (∫ w, ((f i w - Gs w) ^ 2 + (f i (-w) - Gs (-w)) ^ 2) / 2) = ∫ w, (f i w - Gs w) ^ 2 := by
+        rw [integral_div]
+        have e2 : (∫ w, (f i w - Gs w) ^ 2 + (f i (-w) - Gs (-w)) ^ 2)
+            = (∫ w, (f i w - Gs w) ^ 2) + ∫ w, (f i (-w) - Gs (-w)) ^ 2 :=
+          integral_add (hmemi i).integrable_sq (hmemr i).integrable_sq
+        rw [e2, integral_neg_eq_self (fun w => (f i w - Gs w) ^ 2)]
+        ring
+      linarith
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlimG
+      (fun i => integral_nonneg fun w => sq_nonneg _) hle
+
+/-- Pairings converge along `L²` convergence: `∫ f_i φ → ∫ g φ`. -/
+lemma tendsto_integral_mul_of_l2 {f : ℕ → ℝ → ℝ} {gs φ : ℝ → ℝ} (hf : ∀ i, MemLp (f i) 2 volume)
+    (hgs : MemLp gs 2 volume) (hφ : MemLp φ 2 volume)
+    (hlim : Tendsto (fun i => ∫ w, (f i w - gs w) ^ 2) atTop (𝓝 0)) :
+    Tendsto (fun i => ∫ w, f i w * φ w) atTop (𝓝 (∫ w, gs w * φ w)) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hs : Tendsto (fun i => Real.sqrt (∫ w, (f i w - gs w) ^ 2) * Real.sqrt (∫ w, φ w ^ 2)) atTop (𝓝 0) := by
+    have := (hlim.sqrt).mul_const (Real.sqrt (∫ w, φ w ^ 2))
+    rwa [Real.sqrt_zero, zero_mul] at this
+  refine squeeze_zero (fun i => norm_nonneg _) (fun i => ?_) hs
+  have e : (∫ w, f i w * φ w) - ∫ w, gs w * φ w = ∫ w, (f i w - gs w) * φ w := by
+    rw [← integral_sub (integrable_mul_of_memLp (hf i) hφ) (integrable_mul_of_memLp hgs hφ)]
+    congr 1; funext w; ring
+  rw [Real.norm_eq_abs, e]
+  exact abs_integral_mul_le_sqrt ((hf i).sub hgs) hφ
+
+/-- Autocorrelations converge along `L²` convergence with bounded norms. -/
+lemma tendsto_autocorr_of_l2 {f : ℕ → ℝ → ℝ} {gs : ℝ → ℝ} (hf : ∀ i, MemLp (f i) 2 volume)
+    (hgs : MemLp gs 2 volume) {C : ℝ} (hC : ∀ i, ∫ w, f i w ^ 2 ≤ C)
+    (hlim : Tendsto (fun i => ∫ w, (f i w - gs w) ^ 2) atTop (𝓝 0)) (u : ℝ) :
+    Tendsto (fun i => autocorr (f i) u) atTop (𝓝 (autocorr gs u)) := by
+  have htr : ∀ {h : ℝ → ℝ}, MemLp h 2 volume → MemLp (fun w => h (w + u)) 2 volume := fun hh =>
+    hh.comp_measurePreserving (measurePreserving_add_right volume u)
+  have hsh : ∀ h : ℝ → ℝ, (∫ w, h (w + u) ^ 2) = ∫ w, h w ^ 2 := fun h =>
+    integral_add_right_eq_self (fun w => h w ^ 2) u
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have hs : Tendsto (fun i => Real.sqrt (∫ w, (f i w - gs w) ^ 2) * (Real.sqrt C + Real.sqrt (∫ w, gs w ^ 2)))
+      atTop (𝓝 0) := by
+    have := (hlim.sqrt).mul_const (Real.sqrt C + Real.sqrt (∫ w, gs w ^ 2))
+    rwa [Real.sqrt_zero, zero_mul] at this
+  refine squeeze_zero (fun i => norm_nonneg _) (fun i => ?_) hs
+  have hd : MemLp (fun w => f i w - gs w) 2 volume := (hf i).sub hgs
+  have i1 : Integrable (fun w => (f i w - gs w) * f i (w + u)) := integrable_mul_of_memLp hd (htr (hf i))
+  have i2 : Integrable (fun w => gs w * (f i (w + u) - gs (w + u))) := integrable_mul_of_memLp hgs (htr hd)
+  have i3 : Integrable (fun w => f i w * f i (w + u)) := integrable_mul_of_memLp (hf i) (htr (hf i))
+  have i4 : Integrable (fun w => gs w * gs (w + u)) := integrable_mul_of_memLp hgs (htr hgs)
+  have e1 : (∫ w, (f i w - gs w) * f i (w + u) + gs w * (f i (w + u) - gs (w + u)))
+      = (∫ w, (f i w - gs w) * f i (w + u)) + ∫ w, gs w * (f i (w + u) - gs (w + u)) := integral_add i1 i2
+  have e2 : (∫ w, f i w * f i (w + u) - gs w * gs (w + u))
+      = (∫ w, f i w * f i (w + u)) - ∫ w, gs w * gs (w + u) := integral_sub i3 i4
+  have e : autocorr (f i) u - autocorr gs u
+      = (∫ w, (f i w - gs w) * f i (w + u)) + ∫ w, gs w * (f i (w + u) - gs (w + u)) := by
+    unfold autocorr
+    rw [← e1, ← e2]
+    congr 1; funext w; ring
+  rw [Real.norm_eq_abs, e]
+  have h1 : |∫ w, (f i w - gs w) * f i (w + u)|
+      ≤ Real.sqrt (∫ w, (f i w - gs w) ^ 2) * Real.sqrt (∫ w, f i (w + u) ^ 2) :=
+    abs_integral_mul_le_sqrt hd (htr (hf i))
+  have h2 : |∫ w, gs w * (f i (w + u) - gs (w + u))|
+      ≤ Real.sqrt (∫ w, gs w ^ 2) * Real.sqrt (∫ w, (f i (w + u) - gs (w + u)) ^ 2) :=
+    abs_integral_mul_le_sqrt hgs (htr hd)
+  have s1 : (∫ w, f i (w + u) ^ 2) = ∫ w, f i w ^ 2 := integral_add_right_eq_self (fun w => f i w ^ 2) u
+  have s2 : (∫ w, (f i (w + u) - gs (w + u)) ^ 2) = ∫ w, (f i w - gs w) ^ 2 :=
+    integral_add_right_eq_self (fun w => (f i w - gs w) ^ 2) u
+  rw [s1] at h1
+  rw [s2] at h2
+  have h3 : Real.sqrt (∫ w, f i w ^ 2) ≤ Real.sqrt C := Real.sqrt_le_sqrt (hC i)
+  have h4 := abs_add_le (∫ w, (f i w - gs w) * f i (w + u)) (∫ w, gs w * (f i (w + u) - gs (w + u)))
+  have h5 := mul_le_mul_of_nonneg_left h3 (Real.sqrt_nonneg (∫ w, (f i w - gs w) ^ 2))
+  nlinarith [Real.sqrt_nonneg (∫ w, gs w ^ 2), Real.sqrt_nonneg (∫ w, (f i w - gs w) ^ 2)]
+
+/-- A bounded measurable function supported on `[−L, L]` lies in `L²`. -/
+lemma memLp_indicator_bdd {L M : ℝ} {φ : ℝ → ℝ} (hφ : Continuous φ) (hM : ∀ w, |w| ≤ L → |φ w| ≤ M) :
+    MemLp (Set.indicator (Icc (-L) L) φ) 2 volume := by
+  rw [memLp_indicator_iff_restrict measurableSet_Icc]
+  refine MemLp.of_bound hφ.aestronglyMeasurable M ?_
+  rw [ae_restrict_iff' measurableSet_Icc]
+  exact Filter.Eventually.of_forall fun w hw => by rw [Real.norm_eq_abs]; exact hM w (abs_le.mpr hw)
+
+/-- For `f` vanishing outside `[−L, L]`: `∫ f φ = ∫ f · 1_{[−L,L]} φ`. -/
+lemma integral_mul_indicator_eq {L : ℝ} {f : ℝ → ℝ} (hsupp : ∀ w, L < |w| → f w = 0) (φ : ℝ → ℝ) :
+    ∫ w, f w * φ w = ∫ w, f w * Set.indicator (Icc (-L) L) φ w := by
+  refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+  by_cases hw : w ∈ Icc (-L) L
+  · simp only [Set.indicator_of_mem hw]
+  · have hw' : L < |w| := by rw [Set.mem_Icc, ← abs_le] at hw; exact not_le.mp hw
+    simp only [hsupp w hw', zero_mul]
+
+end NullLimit
+
+
+/-! ## Part B, step 3: Fatou and the archimedean term of the limit -/
+
+section NullAssembly
+
+/-- **Fatou**, real form: nonnegative integrable `F_i → G` pointwise with `∫ F_i ≤ C` eventually gives `G` integrable with
+`∫ G ≤ C`. -/
+lemma fatou_real {μ : Measure ℝ} {F : ℕ → ℝ → ℝ} {G : ℝ → ℝ} (hF0 : ∀ i, ∀ᵐ x ∂μ, 0 ≤ F i x)
+    (hFm : ∀ i, Measurable (F i)) (hFi : ∀ i, Integrable (F i) μ)
+    (hlim : ∀ x, Tendsto (fun i => F i x) atTop (𝓝 (G x))) {C : ℝ}
+    (hC : ∀ᶠ i in atTop, ∫ x, F i x ∂μ ≤ C) : Integrable G μ ∧ ∫ x, G x ∂μ ≤ C := by
+  have hGm : Measurable G := measurable_of_tendsto_metrizable hFm (tendsto_pi_nhds.mpr hlim)
+  have hG0 : ∀ᵐ x ∂μ, 0 ≤ G x := by
+    have : ∀ᵐ x ∂μ, ∀ i, 0 ≤ F i x := ae_all_iff.mpr hF0
+    filter_upwards [this] with x hx
+    exact ge_of_tendsto' (hlim x) hx
+  have hC0 : 0 ≤ C := by
+    obtain ⟨i, hi⟩ := hC.exists
+    exact le_trans (integral_nonneg_of_ae (hF0 i)) hi
+  have hlin : ∫⁻ x, ENNReal.ofReal (G x) ∂μ ≤ ENNReal.ofReal C := by
+    have h1 : ∀ x, ENNReal.ofReal (G x) = liminf (fun i => ENNReal.ofReal (F i x)) atTop := fun x =>
+      (((ENNReal.continuous_ofReal.tendsto _).comp (hlim x)).liminf_eq).symm
+    calc ∫⁻ x, ENNReal.ofReal (G x) ∂μ = ∫⁻ x, liminf (fun i => ENNReal.ofReal (F i x)) atTop ∂μ :=
+          lintegral_congr h1
+      _ ≤ liminf (fun i => ∫⁻ x, ENNReal.ofReal (F i x) ∂μ) atTop :=
+          lintegral_liminf_le (fun i => (hFm i).ennreal_ofReal)
+      _ = liminf (fun i => ENNReal.ofReal (∫ x, F i x ∂μ)) atTop := by
+          congr 1; funext i; exact (ofReal_integral_eq_lintegral_ofReal (hFi i) (hF0 i)).symm
+      _ ≤ ENNReal.ofReal C :=
+          Filter.liminf_le_of_frequently_le' (hC.mono fun i hi => ENNReal.ofReal_le_ofReal hi).frequently
+  have hint : Integrable G μ := ⟨hGm.aestronglyMeasurable, (hasFiniteIntegral_iff_ofReal hG0).mpr
+    (lt_of_le_of_lt hlin ENNReal.ofReal_lt_top)⟩
+  refine ⟨hint, ?_⟩
+  rw [integral_eq_lintegral_of_nonneg_ae hG0 hGm.aestronglyMeasurable]
+  exact ENNReal.toReal_le_of_le_ofReal hC0 hlin
+
+/-- The spectral weight `1 + (k(τ) − k(0))` of the energy norm. -/
+noncomputable def wt (τ : ℝ) : ℝ := 1 + (archKernel τ - archKernel 0)
+
+lemma continuous_wt : Continuous wt := by
+  unfold wt; have := RH.ArchEnclosure.continuous_archKernel; fun_prop
+
+lemma wt_ge_one {τ : ℝ} (hτ : 0 ≤ τ) : 1 ≤ wt τ := by
+  unfold wt; linarith [RH.Thesis.Golden.archKernel_mono le_rfl hτ]
+
+lemma integrableOn_sq_wt (hg : IsWindow y g) :
+    IntegrableOn (fun τ => cosTransform g τ ^ 2 * wt τ) (Ioi 0) := by
+  have h := (integrableOn_sq hg).add
+    ((RH.Bet.integrableOn_sq_arch hg).sub ((integrableOn_sq hg).mul_const (archKernel 0)))
+  refine h.congr_fun (fun τ _ => ?_) measurableSet_Ioi
+  simp only [Pi.add_apply, Pi.sub_apply, wt]; ring
+
+lemma integral_sq_wt (hg : IsWindow y g) :
+    ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * wt τ
+      = Real.pi * (∫ w, g w ^ 2) + Real.pi * excessEnergy g := by
+  have hA : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (archKernel τ - archKernel 0)) (Ioi 0) :=
+    ((RH.Bet.integrableOn_sq_arch hg).sub ((integrableOn_sq hg).mul_const (archKernel 0))).congr_fun
+      (fun τ _ => by simp only [Pi.sub_apply]; ring) measurableSet_Ioi
+  have e1 : (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 + cosTransform g τ ^ 2 * (archKernel τ - archKernel 0))
+      = (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2)
+        + ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * (archKernel τ - archKernel 0) :=
+    integral_add (integrableOn_sq hg) hA
+  have e : (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * wt τ)
+      = ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 + cosTransform g τ ^ 2 * (archKernel τ - archKernel 0) := by
+    congr 1; funext τ; unfold wt; ring
+  rw [e, e1, integral_sq_arch_sub hg, ← integral_sq_spectral hg]
+  have := Real.pi_pos
+  field_simp
+
+lemma amgm_abs {x z t : ℝ} (ht : 0 < t) : |x| * |z| ≤ (t * x ^ 2 + 1 / t * z ^ 2) / 2 := by
+  have h1 : 2 * t * (|x| * |z|) ≤ t ^ 2 * x ^ 2 + z ^ 2 := by
+    nlinarith [sq_nonneg (t * |x| - |z|), sq_abs x, sq_abs z]
+  have e : (t * x ^ 2 + 1 / t * z ^ 2) / 2 = (t ^ 2 * x ^ 2 + z ^ 2) / (2 * t) := by field_simp
+  rw [e, le_div_iff₀ (by positivity)]
+  linarith
+
+lemma abs_archKernel_le_wt {τ : ℝ} (hτ : 0 ≤ τ) : |archKernel τ| ≤ (|archKernel 0| + 1) * wt τ := by
+  have hd : 0 ≤ archKernel τ - archKernel 0 := by linarith [RH.Thesis.Golden.archKernel_mono le_rfl hτ]
+  have h1 : |archKernel τ| ≤ |archKernel 0| + (archKernel τ - archKernel 0) := by
+    have := abs_sub_abs_le_abs_sub (archKernel τ) (archKernel 0)
+    rw [abs_of_nonneg hd] at this; linarith
+  unfold wt
+  nlinarith [abs_nonneg (archKernel 0)]
+
+lemma ae_wt_nonneg : ∀ᵐ τ ∂(volume.restrict (Ioi (0 : ℝ))), 0 ≤ wt τ := by
+  rw [ae_restrict_iff' measurableSet_Ioi]
+  exact Filter.Eventually.of_forall fun τ hτ => le_trans zero_le_one (wt_ge_one (le_of_lt hτ))
+
+/-- **Fatou on the spectral side**: pointwise convergence plus a Cauchy bound in the weighted norm gives
+`∫₀^∞ (a_j − a)² w ≤ ε` for large `j`. -/
+lemma spectral_fatou {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i)) {a : ℝ → ℝ}
+    (hpt : ∀ τ, Tendsto (fun i => cosTransform (f i) τ) atTop (𝓝 (a τ)))
+    (hspec : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J,
+      ∫ τ in Ioi (0 : ℝ), (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ ≤ ε)
+    {ε : ℝ} (hε : 0 < ε) : ∃ J, ∀ j ≥ J,
+      IntegrableOn (fun τ => (cosTransform (f j) τ - a τ) ^ 2 * wt τ) (Ioi 0) ∧
+        ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ ≤ ε := by
+  have hcont : ∀ i, Continuous (cosTransform (f i)) := fun i => (cosTransform_decay' (hf i)).1
+  have hdiffI : ∀ i j, IntegrableOn (fun τ => (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ)
+      (Ioi 0) := by
+    intro i j
+    refine (integrableOn_sq_wt (isWindow_add (hf i) (hf j) (-1))).congr_fun (fun τ _ => ?_) measurableSet_Ioi
+    simp only [cosTransform_add (hf i) (hf j)]; ring
+  obtain ⟨J, hJ⟩ := hspec ε hε
+  refine ⟨J, fun j hj => ?_⟩
+  exact fatou_real (μ := volume.restrict (Ioi (0 : ℝ)))
+    (F := fun i τ => (cosTransform (f j) τ - cosTransform (f i) τ) ^ 2 * wt τ)
+    (G := fun τ => (cosTransform (f j) τ - a τ) ^ 2 * wt τ)
+    (fun i => ae_wt_nonneg.mono fun τ hτ => mul_nonneg (sq_nonneg _) hτ)
+    (fun i => ((((hcont j).sub (hcont i)).pow 2).mul continuous_wt).measurable)
+    (fun i => hdiffI j i)
+    (fun τ => (((tendsto_const_nhds.sub (hpt τ)).pow 2).mul_const (wt τ)))
+    (Filter.eventually_atTop.mpr ⟨J, fun i hi => hJ j hj i hi⟩)
+
+lemma measurable_of_pt {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i)) {a : ℝ → ℝ}
+    (hpt : ∀ τ, Tendsto (fun i => cosTransform (f i) τ) atTop (𝓝 (a τ))) : Measurable a :=
+  measurable_of_tendsto_metrizable (fun i => (cosTransform_decay' (hf i)).1.measurable) (tendsto_pi_nhds.mpr hpt)
+
+/-- The limit transform is in the weighted space, and `a² k` is integrable on `(0, ∞)`. -/
+lemma spectral_limit_integrable (hg : IsWindow y g) {a : ℝ → ℝ} (ham : Measurable a)
+    (hd : IntegrableOn (fun τ => (cosTransform g τ - a τ) ^ 2 * wt τ) (Ioi 0)) :
+    IntegrableOn (fun τ => a τ ^ 2 * wt τ) (Ioi 0) ∧ IntegrableOn (fun τ => a τ ^ 2 * archKernel τ) (Ioi 0) := by
+  have haw : IntegrableOn (fun τ => a τ ^ 2 * wt τ) (Ioi 0) := by
+    refine Integrable.mono' (((integrableOn_sq_wt hg).const_mul 2).add (hd.const_mul 2))
+      ((ham.pow_const 2).mul continuous_wt.measurable).aestronglyMeasurable ?_
+    filter_upwards [ae_wt_nonneg] with τ hτ
+    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (sq_nonneg _) hτ)]
+    have h : a τ ^ 2 ≤ 2 * cosTransform g τ ^ 2 + 2 * (cosTransform g τ - a τ) ^ 2 := by
+      nlinarith [sq_nonneg (2 * cosTransform g τ - a τ)]
+    have := mul_le_mul_of_nonneg_right h hτ
+    simp only [Pi.add_apply]
+    linarith
+  refine ⟨haw, ?_⟩
+  refine Integrable.mono' (haw.const_mul (|archKernel 0| + 1))
+    ((ham.pow_const 2).mul RH.ArchEnclosure.continuous_archKernel.measurable).aestronglyMeasurable ?_
+  rw [ae_restrict_iff' measurableSet_Ioi]
+  refine Filter.Eventually.of_forall fun τ hτ => ?_
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg _)]
+  have := mul_le_mul_of_nonneg_left (abs_archKernel_le_wt (le_of_lt hτ)) (sq_nonneg (a τ))
+  linarith
+
+/-- The pointwise estimate `|(b² − a²) k| ≤ C_k (t (b − a)² + (b + a)²/t) w / 2`, integrated. -/
+lemma arch_diff_le {b a : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
+    (hbk : IntegrableOn (fun τ => b τ ^ 2 * archKernel τ) (Ioi 0))
+    (hak : IntegrableOn (fun τ => a τ ^ 2 * archKernel τ) (Ioi 0))
+    (hdI : IntegrableOn (fun τ => (b τ - a τ) ^ 2 * wt τ) (Ioi 0))
+    (hsI : IntegrableOn (fun τ => (b τ + a τ) ^ 2 * wt τ) (Ioi 0)) :
+    |(∫ τ in Ioi (0 : ℝ), b τ ^ 2 * archKernel τ) - ∫ τ in Ioi (0 : ℝ), a τ ^ 2 * archKernel τ|
+      ≤ (|archKernel 0| + 1) * (t * (∫ τ in Ioi (0 : ℝ), (b τ - a τ) ^ 2 * wt τ)
+        + 1 / t * ∫ τ in Ioi (0 : ℝ), (b τ + a τ) ^ 2 * wt τ) / 2 := by
+  have hCk : 0 ≤ |archKernel 0| + 1 := by positivity
+  have hbnd : ∀ᵐ τ ∂(volume.restrict (Ioi (0 : ℝ))),
+      ‖b τ ^ 2 * archKernel τ - a τ ^ 2 * archKernel τ‖
+        ≤ (|archKernel 0| + 1) * (t * ((b τ - a τ) ^ 2 * wt τ) + 1 / t * ((b τ + a τ) ^ 2 * wt τ)) / 2 := by
+    rw [ae_restrict_iff' measurableSet_Ioi]
+    refine Filter.Eventually.of_forall fun τ hτ => ?_
+    have hw := wt_ge_one (le_of_lt hτ)
+    have hkτ := abs_archKernel_le_wt (le_of_lt hτ)
+    have hxz : b τ ^ 2 * archKernel τ - a τ ^ 2 * archKernel τ = (b τ - a τ) * (b τ + a τ) * archKernel τ := by ring
+    rw [Real.norm_eq_abs, hxz, abs_mul, abs_mul]
+    have hamgm := amgm_abs (x := b τ - a τ) (z := b τ + a τ) ht
+    have hR0 : 0 ≤ (t * (b τ - a τ) ^ 2 + 1 / t * (b τ + a τ) ^ 2) / 2 := by positivity
+    have := mul_le_mul hamgm hkτ (abs_nonneg _) hR0
+    calc |b τ - a τ| * |b τ + a τ| * |archKernel τ|
+        ≤ (t * (b τ - a τ) ^ 2 + 1 / t * (b τ + a τ) ^ 2) / 2 * ((|archKernel 0| + 1) * wt τ) := this
+      _ = _ := by ring
+  have hR : Integrable (fun τ => (|archKernel 0| + 1) * (t * ((b τ - a τ) ^ 2 * wt τ)
+      + 1 / t * ((b τ + a τ) ^ 2 * wt τ)) / 2) (volume.restrict (Ioi (0 : ℝ))) :=
+    (((hdI.const_mul t).add (hsI.const_mul (1 / t))).const_mul _).div_const 2
+  have hmain := norm_integral_le_of_norm_le hR hbnd
+  have e1 : (∫ τ in Ioi (0 : ℝ), b τ ^ 2 * archKernel τ - a τ ^ 2 * archKernel τ)
+      = (∫ τ in Ioi (0 : ℝ), b τ ^ 2 * archKernel τ) - ∫ τ in Ioi (0 : ℝ), a τ ^ 2 * archKernel τ :=
+    integral_sub hbk hak
+  have e3 : (∫ τ in Ioi (0 : ℝ), t * ((b τ - a τ) ^ 2 * wt τ) + 1 / t * ((b τ + a τ) ^ 2 * wt τ))
+      = (∫ τ in Ioi (0 : ℝ), t * ((b τ - a τ) ^ 2 * wt τ))
+        + ∫ τ in Ioi (0 : ℝ), 1 / t * ((b τ + a τ) ^ 2 * wt τ) :=
+    integral_add (hdI.const_mul t) (hsI.const_mul (1 / t))
+  rw [e1, integral_div, integral_const_mul, e3, integral_const_mul, integral_const_mul, Real.norm_eq_abs] at hmain
+  exact hmain
+
+/-- **The archimedean term passes to the limit.** If the transforms of windows converge pointwise to `a` and are Cauchy in
+the weighted norm `∫₀^∞ (·)² (1 + k − k(0))`, then `a² k` is integrable on `(0, ∞)` and `∫₀^∞ a_i² k → ∫₀^∞ a² k`. -/
+lemma tendsto_arch_of_spectral {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i)) {a : ℝ → ℝ}
+    (hpt : ∀ τ, Tendsto (fun i => cosTransform (f i) τ) atTop (𝓝 (a τ)))
+    (hspec : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J,
+      ∫ τ in Ioi (0 : ℝ), (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ ≤ ε) :
+    IntegrableOn (fun τ => a τ ^ 2 * archKernel τ) (Ioi 0) ∧
+      Tendsto (fun i => ∫ τ in Ioi (0 : ℝ), cosTransform (f i) τ ^ 2 * archKernel τ) atTop
+        (𝓝 (∫ τ in Ioi (0 : ℝ), a τ ^ 2 * archKernel τ)) := by
+  have ham := measurable_of_pt hf hpt
+  obtain ⟨J₁, hJ₁⟩ := spectral_fatou hf hpt hspec one_pos
+  obtain ⟨haw, hak⟩ := spectral_limit_integrable (hf J₁) ham (hJ₁ J₁ le_rfl).1
+  refine ⟨hak, ?_⟩
+  obtain ⟨M₀, hM₀⟩ : ∃ M, M = ∫ τ in Ioi (0 : ℝ), a τ ^ 2 * wt τ := ⟨_, rfl⟩
+  have hM₀0 : 0 ≤ M₀ := by
+    rw [hM₀]; exact setIntegral_nonneg_of_ae_restrict (ae_wt_nonneg.mono fun τ hτ => mul_nonneg (sq_nonneg _) hτ)
+  obtain ⟨Ck, hCkdef⟩ : ∃ C, C = |archKernel 0| + 1 := ⟨_, rfl⟩
+  have hCk : 0 < Ck := by rw [hCkdef]; positivity
+  rw [Metric.tendsto_atTop]
+  intro δ hδ
+  obtain ⟨t, htdef⟩ : ∃ t, t = 2 * Ck * (6 * M₀ + 4) / δ + 1 := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [htdef]; positivity
+  obtain ⟨J₂, hJ₂⟩ := spectral_fatou hf hpt hspec (ε := δ / (2 * (Ck * t + 1))) (by positivity)
+  refine ⟨max J₁ J₂, fun j hj => ?_⟩
+  obtain ⟨hdI, hdle⟩ := hJ₂ j (le_trans (le_max_right _ _) hj)
+  have hdle1 := (hJ₁ j (le_trans (le_max_left _ _) hj)).2
+  have hjw := integrableOn_sq_wt (hf j)
+  have hcj := (cosTransform_decay' (hf j)).1
+  have hsumI : IntegrableOn (fun τ => (cosTransform (f j) τ + a τ) ^ 2 * wt τ) (Ioi 0) := by
+    refine Integrable.mono' ((hjw.const_mul 2).add (haw.const_mul 2))
+      (((hcj.measurable.add ham).pow_const 2).mul continuous_wt.measurable).aestronglyMeasurable ?_
+    filter_upwards [ae_wt_nonneg] with τ hτ
+    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (sq_nonneg _) hτ)]
+    have h : (cosTransform (f j) τ + a τ) ^ 2 ≤ 2 * cosTransform (f j) τ ^ 2 + 2 * a τ ^ 2 := by
+      nlinarith [sq_nonneg (cosTransform (f j) τ - a τ)]
+    have := mul_le_mul_of_nonneg_right h hτ
+    simp only [Pi.add_apply]
+    linarith
+  have hjle : (∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ ^ 2 * wt τ) ≤ 2 * M₀ + 2 := by
+    have hb : (∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ ^ 2 * wt τ)
+        ≤ ∫ τ in Ioi (0 : ℝ), (2 * (a τ ^ 2 * wt τ) + 2 * ((cosTransform (f j) τ - a τ) ^ 2 * wt τ)) := by
+      refine integral_mono_ae hjw ((haw.const_mul 2).add (hdI.const_mul 2)) ?_
+      filter_upwards [ae_wt_nonneg] with τ hτ
+      have h : cosTransform (f j) τ ^ 2 ≤ 2 * a τ ^ 2 + 2 * (cosTransform (f j) τ - a τ) ^ 2 := by
+        nlinarith [sq_nonneg (cosTransform (f j) τ - 2 * a τ)]
+      have := mul_le_mul_of_nonneg_right h hτ
+      linarith
+    have e : (∫ τ in Ioi (0 : ℝ), (2 * (a τ ^ 2 * wt τ) + 2 * ((cosTransform (f j) τ - a τ) ^ 2 * wt τ)))
+        = 2 * (∫ τ in Ioi (0 : ℝ), a τ ^ 2 * wt τ)
+          + 2 * ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ := by
+      rw [integral_add (haw.const_mul 2) (hdI.const_mul 2), integral_const_mul, integral_const_mul]
+    rw [← hM₀] at e
+    linarith
+  have hsle : (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ) ≤ 6 * M₀ + 4 := by
+    have hb : (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ)
+        ≤ ∫ τ in Ioi (0 : ℝ), (2 * (cosTransform (f j) τ ^ 2 * wt τ) + 2 * (a τ ^ 2 * wt τ)) := by
+      refine integral_mono_ae hsumI ((hjw.const_mul 2).add (haw.const_mul 2)) ?_
+      filter_upwards [ae_wt_nonneg] with τ hτ
+      have h : (cosTransform (f j) τ + a τ) ^ 2 ≤ 2 * cosTransform (f j) τ ^ 2 + 2 * a τ ^ 2 := by
+        nlinarith [sq_nonneg (cosTransform (f j) τ - a τ)]
+      have := mul_le_mul_of_nonneg_right h hτ
+      linarith
+    have e : (∫ τ in Ioi (0 : ℝ), (2 * (cosTransform (f j) τ ^ 2 * wt τ) + 2 * (a τ ^ 2 * wt τ)))
+        = 2 * (∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ ^ 2 * wt τ) + 2 * ∫ τ in Ioi (0 : ℝ), a τ ^ 2 * wt τ := by
+      rw [integral_add (hjw.const_mul 2) (haw.const_mul 2), integral_const_mul, integral_const_mul]
+    rw [← hM₀] at e
+    linarith
+  have hmain := arch_diff_le ht0 (RH.Bet.integrableOn_sq_arch (hf j)) hak hdI hsumI
+  rw [← hCkdef] at hmain
+  rw [Real.dist_eq]
+  have hA : Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ)) ≤ δ / 2 := by
+    have h1 := mul_le_mul_of_nonneg_left hdle (mul_nonneg hCk.le ht0.le)
+    have h2 : Ck * t * (δ / (2 * (Ck * t + 1))) ≤ δ / 2 := by
+      rw [show Ck * t * (δ / (2 * (Ck * t + 1))) = δ / 2 * (Ck * t / (Ck * t + 1)) by field_simp]
+      have : Ck * t / (Ck * t + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
+      nlinarith
+    calc Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ))
+        = Ck * t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ) := by ring
+      _ ≤ _ := h1
+      _ ≤ _ := h2
+  have hB : Ck * (1 / t * ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ) < δ := by
+    have h1 := mul_le_mul_of_nonneg_left hsle (mul_nonneg hCk.le (by positivity : (0 : ℝ) ≤ 1 / t))
+    have h2 : Ck * (1 / t) * (6 * M₀ + 4) < δ := by
+      rw [show Ck * (1 / t) * (6 * M₀ + 4) = Ck * (6 * M₀ + 4) / t by ring, div_lt_iff₀ ht0, htdef]
+      have hδ' : 2 * Ck * (6 * M₀ + 4) / δ * δ = 2 * Ck * (6 * M₀ + 4) := div_mul_cancel₀ _ hδ.ne'
+      have : 0 < Ck * (6 * M₀ + 4) := by positivity
+      nlinarith
+    calc Ck * (1 / t * ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ)
+        = Ck * (1 / t) * ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ := by ring
+      _ ≤ _ := h1
+      _ < _ := h2
+  have e : Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ)
+      + 1 / t * ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ) / 2
+      = (Ck * (t * (∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ - a τ) ^ 2 * wt τ))
+        + Ck * (1 / t * ∫ τ in Ioi (0 : ℝ), (cosTransform (f j) τ + a τ) ^ 2 * wt τ)) / 2 := by ring
+  rw [e] at hmain
+  linarith
+
+end NullAssembly
+
+
+/-! ## Part B, step 4: the null vector -/
+
+section NullVectorFinal
+
+lemma tendsto_poleMoment_of_l2 {f : ℕ → ℝ → ℝ} (hf : ∀ j, IsWindow y (f j)) {gs : ℝ → ℝ}
+    (hgs : MemLp gs 2 volume) (hsupp : ∀ w, Real.log y / 2 < |w| → gs w = 0)
+    (hlim : Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0)) :
+    Tendsto (fun j => poleMoment (f j)) atTop (𝓝 (poleMoment gs)) := by
+  have hφ : MemLp (Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2)) (fun w => Real.exp (-w / 2))) 2 volume :=
+    memLp_indicator_bdd (M := Real.exp (Real.log y / 4)) (by fun_prop) fun w hw => by
+      rw [Real.abs_exp]; exact Real.exp_le_exp.mpr (by have := neg_abs_le w; linarith)
+  have h := tendsto_integral_mul_of_l2 (fun j => memLp_window (hf j)) hgs hφ hlim
+  have e1 : ∀ j, poleMoment (f j) = ∫ w, f j w * Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+      (fun w => Real.exp (-w / 2)) w := fun j => integral_mul_indicator_eq (hf j).support _
+  have e2 : poleMoment gs = ∫ w, gs w * Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+      (fun w => Real.exp (-w / 2)) w := integral_mul_indicator_eq hsupp _
+  rw [e2]
+  exact h.congr fun j => (e1 j).symm
+
+lemma tendsto_cosTransform_of_l2 {f : ℕ → ℝ → ℝ} (hf : ∀ j, IsWindow y (f j)) {gs : ℝ → ℝ}
+    (hgs : MemLp gs 2 volume) (hsupp : ∀ w, Real.log y / 2 < |w| → gs w = 0)
+    (hlim : Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0)) (τ : ℝ) :
+    Tendsto (fun j => cosTransform (f j) τ) atTop (𝓝 (cosTransform gs τ)) := by
+  have hφ : MemLp (Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2)) (fun w => Real.cos (τ * w))) 2 volume :=
+    memLp_indicator_bdd (M := 1) (by fun_prop) fun w _ => Real.abs_cos_le_one _
+  have h := tendsto_integral_mul_of_l2 (fun j => memLp_window (hf j)) hgs hφ hlim
+  have e1 : ∀ j, cosTransform (f j) τ = ∫ w, f j w * Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+      (fun w => Real.cos (τ * w)) w := fun j => integral_mul_indicator_eq (hf j).support _
+  have e2 : cosTransform gs τ = ∫ w, gs w * Set.indicator (Icc (-(Real.log y / 2)) (Real.log y / 2))
+      (fun w => Real.cos (τ * w)) w := integral_mul_indicator_eq hsupp _
+  rw [e2]
+  exact h.congr fun j => (e1 j).symm
+
+lemma autocorr_zero (f : ℝ → ℝ) : autocorr f 0 = ∫ w, f w ^ 2 := by
+  unfold autocorr; congr 1; funext w; rw [add_zero, sq]
+
+/-- **Cauchy in the energy norm, on the spectral side.** For photon-free windows of a level where `W_x ≥ 0`, Cauchy in `L²`
+and with `W_x → 0`, the transforms are Cauchy in `∫₀^∞ (·)² (1 + k − k(0))`. -/
+lemma spec_cauchy {x : ℝ} (hpos : PosAt x y) {f : ℕ → ℝ → ℝ} (hf : ∀ j, IsWindow y (f j))
+    (hfM : ∀ j, poleMoment (f j) = 0) (hW : ∀ j, weilForm x (f j) < 1 / ((j : ℝ) + 1))
+    (hL2 : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∫ w, (f i w - f j w) ^ 2 ≤ ε) {ε : ℝ} (hε : 0 < ε) :
+    ∃ J, ∀ i ≥ J, ∀ j ≥ J,
+      ∫ τ in Ioi (0 : ℝ), (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ ≤ ε := by
+  obtain ⟨c, hcdef⟩ : ∃ c, c = 2 * RH.Thesis.Fib.combWeight x - archKernel 0 := ⟨_, rfl⟩
+  have hpi := Real.pi_pos
+  obtain ⟨J₁, hJ₁⟩ := hL2 (ε / (2 * Real.pi * (1 + |c|))) (by positivity)
+  obtain ⟨J₂, hJ₂⟩ := exists_nat_gt (8 * Real.pi / ε)
+  refine ⟨max J₁ J₂, fun i hi j hj => ?_⟩
+  have hi1 : J₁ ≤ i := le_trans (le_max_left _ _) hi
+  have hj1 : J₁ ≤ j := le_trans (le_max_left _ _) hj
+  have hi2 : J₂ ≤ i := le_trans (le_max_right _ _) hi
+  have hj2 : J₂ ≤ j := le_trans (le_max_right _ _) hj
+  have hh := isWindow_add (hf i) (hf j) (-1)
+  have e : (∫ τ in Ioi (0 : ℝ), (cosTransform (f i) τ - cosTransform (f j) τ) ^ 2 * wt τ)
+      = ∫ τ in Ioi (0 : ℝ), cosTransform (fun w => f i w + (-1) * f j w) τ ^ 2 * wt τ := by
+    congr 1; funext τ; rw [cosTransform_add (hf i) (hf j)]; ring
+  rw [e, integral_sq_wt hh]
+  have hE := energy_diff_le hpos (hf i) (hf j) (hfM i) (hfM j)
+  rw [← hcdef] at hE
+  have hsq : ∫ w, (f i w + (-1) * f j w) ^ 2 = ∫ w, (f i w - f j w) ^ 2 := by congr 1; funext w; ring
+  rw [hsq] at hE ⊢
+  have hd := hJ₁ i hi1 j hj1
+  have hd0 : 0 ≤ ∫ w, (f i w - f j w) ^ 2 := integral_nonneg fun w => sq_nonneg _
+  have hWi := hW i
+  have hWj := hW j
+  have hi' : 1 / ((i : ℝ) + 1) ≤ ε / (8 * Real.pi) := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+    have := hJ₂; rw [div_lt_iff₀ hε] at this
+    have : (J₂ : ℝ) ≤ i := by exact_mod_cast hi2
+    nlinarith
+  have hj' : 1 / ((j : ℝ) + 1) ≤ ε / (8 * Real.pi) := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+    have := hJ₂; rw [div_lt_iff₀ hε] at this
+    have : (J₂ : ℝ) ≤ j := by exact_mod_cast hj2
+    nlinarith
+  have hc1 : c * ∫ w, (f i w - f j w) ^ 2 ≤ |c| * ∫ w, (f i w - f j w) ^ 2 :=
+    mul_le_mul_of_nonneg_right (le_abs_self c) hd0
+  have hd' : (1 + |c|) * ∫ w, (f i w - f j w) ^ 2 ≤ ε / (2 * Real.pi) := by
+    have := mul_le_mul_of_nonneg_left hd (by positivity : (0 : ℝ) ≤ 1 + |c|)
+    calc (1 + |c|) * ∫ w, (f i w - f j w) ^ 2 ≤ (1 + |c|) * (ε / (2 * Real.pi * (1 + |c|))) := this
+      _ = ε / (2 * Real.pi) := by field_simp
+  have key : Real.pi * (∫ w, (f i w - f j w) ^ 2)
+      + Real.pi * excessEnergy (fun w => f i w + (-1) * f j w)
+      ≤ Real.pi * ((1 + |c|) * ∫ w, (f i w - f j w) ^ 2) + Real.pi * (2 * (1 / ((i : ℝ) + 1)) + 2 * (1 / ((j : ℝ) + 1))) := by
+    have h1 : excessEnergy (fun w => f i w + (-1) * f j w)
+        ≤ 2 * (1 / ((i : ℝ) + 1)) + 2 * (1 / ((j : ℝ) + 1)) + |c| * ∫ w, (f i w - f j w) ^ 2 := by linarith
+    have := mul_le_mul_of_nonneg_left h1 hpi.le
+    nlinarith
+  have h2 := mul_le_mul_of_nonneg_left hd' hpi.le
+  have h3 : Real.pi * (2 * (1 / ((i : ℝ) + 1)) + 2 * (1 / ((j : ℝ) + 1))) ≤ ε / 2 := by
+    have : 2 * (1 / ((i : ℝ) + 1)) + 2 * (1 / ((j : ℝ) + 1)) ≤ ε / (2 * Real.pi) := by
+      have e8 : ε / (2 * Real.pi) = 2 * (ε / (8 * Real.pi)) + 2 * (ε / (8 * Real.pi)) := by field_simp; ring
+      linarith
+    have := mul_le_mul_of_nonneg_left this hpi.le
+    calc _ ≤ Real.pi * (ε / (2 * Real.pi)) := this
+      _ = ε / 2 := by field_simp
+  have h4 : Real.pi * (ε / (2 * Real.pi)) = ε / 2 := by field_simp
+  linarith
+
+/-- The transforms of a sequence of normalised windows of level `y > 1` have a subsequence that is uniformly Cauchy on
+every compact `[0, T]`. -/
+lemma subseq_unif (hy : 1 < y) {g : ℕ → ℝ → ℝ} (hg : ∀ k, IsWindow y (g k)) (hg1 : ∀ k, ∫ w, g k w ^ 2 = 1) :
+    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T, 0 ≤ T → ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∀ τ ∈ Icc 0 T,
+      |cosTransform (g (ψ i)) τ - cosTransform (g (ψ j)) τ| ≤ ε := by
+  have hJ : ∀ k, ∫ w, |g k w| ≤ (1 + Real.log y) / 2 := fun k => by
+    have := integral_abs_window_le (hg k) hy; rwa [hg1 k] at this
+  have hB : ∀ k τ, |cosTransform (g k) τ| ≤ (1 + Real.log y) / 2 := fun k τ =>
+    (abs_cosTransform_window_le (hg k) τ).trans (hJ k)
+  obtain ⟨ψ, hψ, hq⟩ := exists_subseq_rat hB
+  have hlog : 0 ≤ Real.log y / 2 := by have := Real.log_pos hy; positivity
+  have hLip : ∀ k τ τ', |cosTransform (g (ψ k)) τ - cosTransform (g (ψ k)) τ'|
+      ≤ (Real.log y / 2 * ((1 + Real.log y) / 2)) * |τ - τ'| := fun k τ τ' => by
+    have h1 := abs_cosTransform_sub_le (hg (ψ k)) τ τ'
+    have h2 : Real.log y / 2 * (∫ w, |g (ψ k) w|) ≤ Real.log y / 2 * ((1 + Real.log y) / 2) :=
+      mul_le_mul_of_nonneg_left (hJ (ψ k)) hlog
+    have := mul_le_mul_of_nonneg_right h2 (abs_nonneg (τ - τ'))
+    linarith
+  refine ⟨ψ, hψ, fun T hT ε hε => ?_⟩
+  exact uniform_cauchy_of_rat (F := fun j τ => cosTransform (g (ψ j)) τ) (mul_nonneg hlog (by linarith)) hLip hq hT hε
+
+/-- **A null vector from a minimising sequence.** Normalised photon-free windows `f_j` of a level `y > 1` where `W_x ≥ 0`,
+with `0 ≤ W_x(f_j) < 1/(j + 1)` and transforms uniformly Cauchy on compacts, converge in `L²` to an even `g*` vanishing
+outside `[−log y/2, log y/2]`, with `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable on `(0, ∞)` and `W_x(g*) = 0`. -/
+lemma null_vector_of_minimising {x : ℝ} (hpos : PosAt x y) {f : ℕ → ℝ → ℝ}
+    (hf : ∀ j, IsWindow y (f j)) (hfM : ∀ j, poleMoment (f j) = 0) (hf1 : ∀ j, ∫ w, f j w ^ 2 = 1)
+    (hW0 : ∀ j, 0 ≤ weilForm x (f j)) (hW : ∀ j, weilForm x (f j) < 1 / ((j : ℝ) + 1))
+    (hunif : ∀ T, 0 ≤ T → ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∀ τ ∈ Icc 0 T,
+      |cosTransform (f i) τ - cosTransform (f j) τ| ≤ ε) :
+    ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧ (∀ w, Real.log y / 2 < |w| → gs w = 0) ∧
+      ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧
+      IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Ioi 0) ∧ weilForm x gs = 0 ∧
+      Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧
+      Tendsto (fun j => weilForm x (f j)) atTop (𝓝 0) := by
+  have hE : ∀ j, excessEnergy (f j) ≤ 1 + (2 * RH.Thesis.Fib.combWeight x - archKernel 0) := fun j => by
+    have h := excessEnergy_le (hf j) (hfM j) x
+    rw [hf1 j, mul_one] at h
+    have : 1 / ((j : ℝ) + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
+    linarith [hW j]
+  have hL2 : ∀ ε, 0 < ε → ∃ J, ∀ i ≥ J, ∀ j ≥ J, ∫ w, (f i w - f j w) ^ 2 ≤ ε :=
+    fun ε hε => l2_cauchy hf hE hunif hε
+  obtain ⟨gs, hgs, heven, hsupp, hlim⟩ := exists_l2_limit hf hL2
+  have hfmem : ∀ j, MemLp (f j) 2 volume := fun j => memLp_window (hf j)
+  -- the pole moment
+  have hP := tendsto_poleMoment_of_l2 hf hgs hsupp hlim
+  have hPs : poleMoment gs = 0 := by
+    have h0 : Tendsto (fun j => poleMoment (f j)) atTop (𝓝 0) := by simp only [hfM]; exact tendsto_const_nhds
+    exact tendsto_nhds_unique hP h0
+  -- the transforms and the autocorrelations
+  have hcos := tendsto_cosTransform_of_l2 hf hgs hsupp hlim
+  have hA := tendsto_autocorr_of_l2 hfmem hgs (C := 1) (fun j => (hf1 j).le) hlim
+  have hs1 : ∫ w, gs w ^ 2 = 1 := by
+    have h := hA 0
+    simp only [autocorr_zero, hf1] at h
+    exact (tendsto_nhds_unique tendsto_const_nhds h).symm
+  -- the archimedean term
+  have hspec := fun ε hε => spec_cauchy hpos hf hfM hW hL2 (ε := ε) hε
+  obtain ⟨hint, harch⟩ := tendsto_arch_of_spectral hf hcos hspec
+  -- the Weil form passes to the limit
+  have hcomb : Tendsto (fun j => primeComb x (f j)) atTop (𝓝 (primeComb x gs)) := by
+    unfold primeComb
+    exact tendsto_finsetSum _ fun m _ => (hA _).const_mul _
+  have hWlim : Tendsto (fun j => weilForm x (f j)) atTop (𝓝 (weilForm x gs)) := by
+    have h := ((harch.const_mul (1 / Real.pi)).sub (hcomb.const_mul 2))
+    have e : ∀ j, weilForm x (f j) = 1 / Real.pi * (∫ τ in Ioi (0 : ℝ), cosTransform (f j) τ ^ 2 * archKernel τ)
+        - 2 * primeComb x (f j) := fun j => by unfold weilForm; rw [hfM j]; ring
+    have es : weilForm x gs = 1 / Real.pi * (∫ τ in Ioi (0 : ℝ), cosTransform gs τ ^ 2 * archKernel τ)
+        - 2 * primeComb x gs := by unfold weilForm; rw [hPs]; ring
+    rw [es]
+    exact h.congr fun j => (e j).symm
+  have hW0lim : Tendsto (fun j => weilForm x (f j)) atTop (𝓝 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds tendsto_one_div_add_atTop_nhds_zero_nat
+      hW0 fun j => (hW j).le
+  exact ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, tendsto_nhds_unique hWlim hW0lim, hlim, hW0lim⟩
+
+/-- **A null vector at the critical level.** If RH fails there are `n ≥ 2` and a critical level `y* ∈ [n, n + 1]` (with
+`W_n ≥ 0` on photon-free windows of every level in `[n, y*]` and failing above), and an even `g* ∈ L²`, vanishing outside
+`[−log y*/2, log y*/2]`, with `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable on `(0, ∞)`, and `W_n(g*) = 0`; `g*` is the `L²`
+limit of photon-free windows `f_j` of level `y*` with `W_n(f_j) → 0`. On route 1 this is the null window at the critical
+level, in the closure of the windows. -/
+theorem null_vector_critical (hRH : ¬ _root_.RiemannHypothesis) :
+    ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
+      (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
+      ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧
+        (∀ w, Real.log ystar / 2 < |w| → gs w = 0) ∧ ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧
+        IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Ioi 0) ∧ weilForm n gs = 0 ∧
+        ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧
+          Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧
+          Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0) := by
+  obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed hRH
+  have hpos : PosAt n ystar := h3 ystar h1 le_rfl
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hy1 : 1 < ystar := by linarith
+  obtain ⟨g, hg⟩ := exists_minimising hn h1 hpos h4
+  obtain ⟨ψ, hψ, hunif⟩ := subseq_unif hy1 (fun k => (hg k).1) (fun k => (hg k).2.2.1)
+  have hWlt : ∀ j, weilForm n (g (ψ j)) < 1 / ((j : ℝ) + 1) := fun j => by
+    have h := (hg (ψ j)).2.2.2.2
+    have hle : (j : ℝ) ≤ ψ j := by exact_mod_cast hψ.id_le j
+    have : 1 / ((ψ j : ℝ) + 1) ≤ 1 / ((j : ℝ) + 1) :=
+      one_div_le_one_div_of_le (by positivity) (by linarith)
+    linarith
+  obtain ⟨gs, hgs, heven, hsupp, hs1, hPs, hint, hW, hlim, hWl⟩ :=
+    null_vector_of_minimising hpos (f := fun j => g (ψ j))
+      (fun j => (hg (ψ j)).1) (fun j => (hg (ψ j)).2.1) (fun j => (hg (ψ j)).2.2.1)
+      (fun j => (hg (ψ j)).2.2.2.1) hWlt hunif
+  exact ⟨n, hn, ystar, h1, h2, h3, h4, gs, hgs, heven, hsupp, hs1, hPs, hint, hW, fun j => g (ψ j),
+    fun j => ⟨(hg (ψ j)).1, (hg (ψ j)).2.1⟩, hlim, hWl⟩
+
+end NullVectorFinal
+
 end RH.Connections.NullWindow
 
+#print axioms RH.Connections.NullWindow.null_vector_critical
+#print axioms RH.Connections.NullWindow.null_vector_of_minimising
 #print axioms RH.Connections.NullWindow.inf_zero_critical
 #print axioms RH.Connections.NullWindow.critical_level_no_gap
 #print axioms RH.Connections.NullWindow.posAt_critical
