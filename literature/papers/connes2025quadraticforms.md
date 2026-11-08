@@ -28,13 +28,22 @@ plots not viewed. Nothing here is verified by the reading; what is checked is in
   written for √(ε/δ)" typo recorded in the 2026-10-31 intake NOTES (§2, step 6) came from the HTML rendering, not the paper.
 
 ## Bearing on this repository (an assessment, not a result)
-Nothing here bears on the live path: `RH.Stitch.TransferStep.widen_core` needs `weilForm ≥ 0`, and the paper only assumes the form
-is bounded below (subtracting the lowest eigenvalue makes any such form positive semidefinite), so it neither uses nor yields
-positivity. Its output, real zeros of the ground state's transform, is input to the Hurwitz / Lee–Yang doors, where the remaining
-hypothesis is the convergence of those transforms to Ξ (Connes–Consani–Moscovici), which the paper does not touch.
+- On the live path itself it gives nothing directly: `RH.Stitch.TransferStep.widen_core` needs `weilForm ≥ 0`, and the paper only
+  assumes the form is bounded below (subtracting the lowest eigenvalue makes any such form positive semidefinite), so it neither
+  uses nor yields positivity.
+- Through route 1 (intake `intake/raw/plans_2026-11-08/null_window/`, not in the DAG; updated 2026-11-08) its output is the next
+  step after the failure analysis of `widen_core`: if `widen_core` fails at `n`, the Weil form has a null vector at a critical
+  level in `[n, n + 1]` satisfying the weak Euler–Lagrange equation (`null_vector_of_failure`, standard axioms), and the sealed
+  `RH.ConnesVS.theorem_6_1` would give real zeros of its transform once four bridges are built: the form as a `SpecialQ` matrix
+  (Prop. 4.1 with `D` the Weil distribution), the photon constraint against H1, the gap of H2 (the thesis's pinning lemma), and
+  H3 with the matching of the transforms (see that NOTES.md). Real zeros alone are no contradiction: route 1 still needs the
+  failure to force an off-line zero into the null vector's transform.
+- Its output is also input to the Hurwitz / Lee–Yang doors, where the remaining hypothesis is the convergence of those transforms
+  to Ξ (Connes–Consani–Moscovici), which the paper does not touch.
 
 Formalized: §§5–6 on 2026-10-31 from the HTML rendering (intake `intake/raw/plans_2026-10-31/connes_vansuijlekom/`, sealed as the
 56 `RH.ConnesVS.*` statements, unit 42); Cor. 1.1, Prop. 4.1 and the two gaps of `theorem_6_1` on 2026-11-08 in intake
 `intake/raw/plans_2026-11-08/connes_quadratic/` (see its NOTES.md).
 
-Cited at: the `RH.ConnesVS` nodes' sources (the 2026-10-31 intake); not cited in `LIVE_PROOF.md`.
+Cited at: the `RH.ConnesVS` nodes' sources (the 2026-10-31 intake); route 1's `intake/raw/plans_2026-11-08/null_window/NOTES.md`;
+not cited in `LIVE_PROOF.md`.
