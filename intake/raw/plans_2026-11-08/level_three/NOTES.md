@@ -68,6 +68,8 @@ compiled as scratch modules under `.lake/level3_scratch`, commands in each file'
 * `Complement.lean` (12): `μ(n, T) ‖h‖² ≤ (1/π) ∫₀^∞ ĥ² K₂` for `h` with vanishing moments below `n`.
 * `Arch.lean` (8): the window-space identities re-run under five spectral facts, which pieces have; the level-3 form of a piece
   is `k(0) ∫ q² + E(q) − √2 log 2 · A_q(log 2)`.
-Open, in order: the form on `Σ cᵢ qᵢ` as `cᵀ M c` (bilinearity of `E` and `A`); the entries of `M` as rational enclosures
+* `MatrixForm.lean` (10): `(1/π) ∫₀^∞ (Σ cᵢ qᵢ)^² K₂ = Σᵢ Σⱼ cᵢ cⱼ Mᵢⱼ` with `Mᵢⱼ = (W(pᵢ + pⱼ) − W(pᵢ − pⱼ))/4`, `W` the
+  window-space value of a piece (polarisation; no bilinear `E` needed).
+Open, in order: the entries of `M` as rational enclosures
 (series in `3^{−n}`, `log 2`, `log 3`); the coupling `γ` over the infinite complement; enclosures of `μ(n, T)` (sealed
 `ArchEnclosure` tables, a bound on `expTail`); the exact `LDLᵀ`; the assembly into `PFLevel 3`.
