@@ -6,6 +6,14 @@ import Definitions.Def_RH_Triangle_FoldOrbits
 import Theorems.Thm_RH_Hammer_WeilCohnElkies_isWindow_comp_mul
 import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
 import Theorems.Thm_RH_Stitch_B2_primeComb_eq_zero_of_le_two
+import Theorems.Thm_RH_FoldOrbits_rh_of_rungDefinite
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_of_rh
+import Theorems.Thm_RH_FoldOrbits_rungRefl_fixed_iff
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_of_gt_four
+import Theorems.Thm_RH_FoldOrbits_not_rungDefinite_twelve_add
+import Theorems.Thm_RH_FoldOrbits_zeta_ne_zero_of_re_nonpos
+import Theorems.Thm_RH_Paths_Scattering_isPole_phi_iff
+import Theorems.Thm_RH_Paths_Scattering_rh_iff_resonances_quarter
 
 /-!
 # KerrComplexTime: the two horizons as two fixed points, in complex time, and golden Kerr
@@ -631,5 +639,99 @@ theorem foldKerr_inner_rate {D : ℝ} (hD : 2 < D) (T : ℝ) :
   rw [h1, h2]; congr 1; field_simp
 
 end Compression
+
+section Corner
+
+/-- **Both ergosurfaces sit at `M` at the touching angle**: with `y = ½ log(r₊/r₋)`, `M ± √(M² − a² cosh² y) = M`. -/
+theorem corner_radius {M a : ℝ} (h : a < M) (ha : 0 < a) :
+    M + Real.sqrt (M ^ 2 - a ^ 2 * Real.cosh (Real.log (rp M a / rm M a) / 2) ^ 2) = M ∧
+      M - Real.sqrt (M ^ 2 - a ^ 2 * Real.cosh (Real.log (rp M a / rm M a) / 2) ^ 2) = M := by
+  obtain ⟨key, -⟩ := ergo_touch h ha
+  have h0 : M ^ 2 - a ^ 2 * Real.cosh (Real.log (rp M a / rm M a) / 2) ^ 2 = 0 := by
+    rw [show a ^ 2 * Real.cosh (Real.log (rp M a / rm M a) / 2) ^ 2
+      = (a * Real.cosh (Real.log (rp M a / rm M a) / 2)) ^ 2 by ring, key, sub_self]
+  rw [h0, Real.sqrt_zero]; constructor <;> ring
+
+/-- **For fold rung `D` the corner is the flip's fixed line**: the ergosurfaces of the rung's Kerr black hole (`M = D/4`,
+`a = √(D − 1)/2`) meet at `r = D/4`, and `rungRefl D` fixes `Re s` exactly when `Re s = D/4`. -/
+theorem foldKerr_corner {D : ℝ} (hD : 2 < D) :
+    D / 4 + Real.sqrt ((D / 4) ^ 2 - (Real.sqrt (D - 1) / 2) ^ 2 *
+        Real.cosh (Real.log (rp (D / 4) (Real.sqrt (D - 1) / 2) / rm (D / 4) (Real.sqrt (D - 1) / 2)) / 2) ^ 2) = D / 4 ∧
+      ∀ s : ℂ, (RH.FoldOrbits.rungRefl D s).re = s.re ↔ s.re = D / 4 := by
+  have ha : 0 < Real.sqrt (D - 1) / 2 := by
+    have := Real.sqrt_pos.mpr (show (0:ℝ) < D - 1 by linarith); linarith
+  have hlt : Real.sqrt (D - 1) / 2 < D / 4 := by
+    have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+    nlinarith [sq_nonneg (Real.sqrt (D - 1) - 2), Real.sqrt_nonneg (D - 1)]
+  exact ⟨(corner_radius hlt ha).1, RH.FoldOrbits.rungRefl_fixed_iff D⟩
+
+/-- **RH is the statement that no rung corner carries a zero**: `RiemannHypothesis` iff `RungDefinite D` (no zero of
+`rungM D w = ζ(w) ζ(w − D/2 + 1)` on `Re w = D/4`) for every `2 < D ≤ 4`, from the sealed `rh_of_rungDefinite` and
+`rungDefinite_of_rh`. -/
+theorem rh_iff_corner :
+    RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D :=
+  ⟨fun h _ h2 h4 => RH.FoldOrbits.rungDefinite_of_rh h h2 h4, RH.FoldOrbits.rh_of_rungDefinite⟩
+
+/-- For `D > 2` the rung's inner temperature `κ₋/(2π)` is at most the photon rung's iff `D ≤ 4`. -/
+theorem foldKerr_temp_le_photon_iff {D : ℝ} (hD : 2 < D) :
+    km (D / 4) (Real.sqrt (D - 1) / 2) / (2 * Real.pi) ≤ km (4 / 4) (Real.sqrt (4 - 1) / 2) / (2 * Real.pi) ↔ D ≤ 4 := by
+  rw [(foldKerr_kappa hD).1, (foldKerr_photon_rung).1, div_le_div_iff_of_pos_right (by positivity),
+    div_le_iff₀ (by linarith)]
+  constructor <;> intro h <;> linarith
+
+/-- **RH in temperature**: `RiemannHypothesis` iff every fold rung `D > 2` whose inner-horizon temperature `κ₋/(2π)` is at most the
+photon rung's (`D = 4`, `κ₋ = ½`) has no zero of `rungM D` on its corner line `Re w = D/4`. -/
+theorem rh_iff_corner_temperature :
+    RiemannHypothesis ↔ ∀ D : ℝ, 2 < D →
+      km (D / 4) (Real.sqrt (D - 1) / 2) / (2 * Real.pi) ≤ km (4 / 4) (Real.sqrt (4 - 1) / 2) / (2 * Real.pi) →
+        RH.FoldOrbits.RungDefinite D := by
+  rw [rh_iff_corner]
+  constructor
+  · intro h D hD ht; exact h D hD ((foldKerr_temp_le_photon_iff hD).mp ht)
+  · intro h D hD h4; exact h D hD ((foldKerr_temp_le_photon_iff hD).mpr h4)
+
+/-- **The lattice rungs are definite**: `RungDefinite (8k)` for every `k ≥ 1` (so `D = 8, 16, 24, 32`), while
+`RungDefinite (8n + 12)` fails for every `n` (sealed `not_rungDefinite_twelve_add`). -/
+theorem lattice_rungs :
+    (∀ k : ℕ, 1 ≤ k → RH.FoldOrbits.RungDefinite (8 * k)) ∧ (∀ n : ℕ, ¬ RH.FoldOrbits.RungDefinite (8 * n + 12)) := by
+  refine ⟨fun k hk => RH.FoldOrbits.rungDefinite_of_gt_four ?_ fun n hn => ?_, RH.FoldOrbits.not_rungDefinite_twelve_add⟩
+  · have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    linarith
+  · have : (8 * k : ℕ) = 8 * n + 12 := by exact_mod_cast hn
+    omega
+
+/-- **The modular surface's resonances are the photon rung's zeros**: for `0 < Re s < ½`, `φ` has a pole at `s` iff
+`rungM 4 (2s) = ζ(2s) ζ(2s − 1) = 0` (the factor `ζ(2s − 1)` has `−1 < Re < 0` and does not vanish). -/
+theorem photon_rung_resonances {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1 / 2) :
+    RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s ↔ RH.FoldOrbits.rungM 4 (2 * s) = 0 := by
+  rw [RH.Paths.Scattering.isPole_phi_iff h0 h1]
+  unfold RH.FoldOrbits.rungM
+  have e : 2 * s - ((4 : ℝ) : ℂ) / 2 + 1 = 2 * s - 1 := by push_cast; ring
+  have hne : riemannZeta (2 * s - 1) ≠ 0 := by
+    apply RH.FoldOrbits.zeta_ne_zero_of_re_nonpos
+    · simp; linarith
+    · rintro ⟨n, hn⟩
+      have hre := congrArg Complex.re hn
+      simp at hre
+      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      linarith
+  rw [e, mul_eq_zero, or_iff_left hne]
+
+/-- **RH iff every modular resonance sits on the photon rung's inner horizon**: `RiemannHypothesis` iff every pole `s` of `φ` with
+`0 < Re s < ½` has `Re (2s) = r₋`, the inner horizon of the photon rung's Kerr black hole (`M = 1`, `a = √3/2`, `r₋ = ½`). -/
+theorem rh_iff_resonances_inner_horizon :
+    RiemannHypothesis ↔ ∀ s : ℂ, 0 < s.re → s.re < 1 / 2 → RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s →
+      (2 * s).re = rm (4 / 4) (Real.sqrt (4 - 1) / 2) := by
+  rw [RH.Paths.Scattering.rh_iff_resonances_quarter, (foldKerr_horizons (D := 4) (by norm_num)).2]
+  refine forall_congr' fun s => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ => ?_
+  have : (2 * s).re = 2 * s.re := by simp [Complex.mul_re]
+  rw [this]; constructor <;> intro h <;> linarith
+
+/-- **The Lax–Phillips rate is half the photon rung's inner-horizon depth**: `(r₋ − M)/2 = −¼` for `M = 1`, `a = √3/2`; `Re μ = −¼` is
+the eigenvalue line of `rh_iff_LP_vertical`. -/
+theorem lp_rate_inner_depth : (rm (4 / 4) (Real.sqrt (4 - 1) / 2) - 4 / 4) / 2 = -1 / 4 := by
+  rw [(foldKerr_horizons (D := 4) (by norm_num)).2]; norm_num
+
+end Corner
 
 end RH.KerrComplexTime

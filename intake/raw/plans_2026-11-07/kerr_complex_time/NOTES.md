@@ -2,7 +2,7 @@
 
 Tom: "−k should be put in complex time, u and v the two fixed points", "formalize and try it", "we have the sheet swap for that it
 involutes". Source of the Kerr formulas: `intake/raw/openai_near_kerr/paper.pdf` §7.1 (OpenAI, near-Kerr C² inextendibility).
-`KerrComplexTime.lean`: 45 theorems, no `sorry`, standard axioms; intake, not built.
+`KerrComplexTime.lean`: 54 theorems, no `sorry`, standard axioms; intake, not built.
 
 * **Two fixed points.** `Δ = r² − 2Mr + a² = (r − r₋)(r − r₊)` (`delta_eq`); `r₊ + r₋ = 2M`, `r₊ r₋ = a²`, `r±² + a² = 2M r±`.
 * **Surface gravities.** `κ₊ r₊ = κ₋ r₋` (`kappa_mul`), `κ₋/κ₊ = r₊/r₋` (`kappa_ratio`): the inner horizon's blueshift beats the outer
@@ -69,3 +69,16 @@ involutes". Source of the Kerr formulas: `intake/raw/openai_near_kerr/paper.pdf`
   open; `compress_to_base` also needs the pole moment of the compressed signal, not of `g`. By hand, not in Lean: rung `D ≤ 3` has corner
   level `D − 1 ≤ 2`, inside the sealed base (`D = 3` is level 2, the first prime); the lattice rungs `D = 8, …, 32` have corner levels
   `7, 15, 23, 31`, above it.
+* **The corner as the object RH is about** (Tom: "chas it all the way prove its the fundmntal objct"; 9 more theorems, 54 in all). At the
+  touching angle both ergosurfaces sit at `r = M` (`corner_radius`); for fold rung `D` that is `Re w = D/4`, the one line `rungRefl D`
+  fixes (`foldKerr_corner`, from the sealed `rungRefl_fixed_iff`). `RiemannHypothesis` iff no rung with `2 < D ≤ 4` has a zero of
+  `rungM D` on its corner line (`rh_iff_corner`, from the sealed `rh_of_rungDefinite`, `rungDefinite_of_rh`), equivalently iff every rung
+  no hotter than the photon rung (inner temperature `κ₋/(2π) ≤ 1/(4π)`) has a zero-free corner (`foldKerr_temp_le_photon_iff`,
+  `rh_iff_corner_temperature`): cooling the photon black hole to extremal sweeps the corner from `Re w = 1` down to `½` (and its mirror
+  `1 − D/4` from `0` up to `½`), and RH is that the sweep meets no zero. Above the photon rung: the lattice rungs `D = 8k` are definite and
+  `D = 8n + 12` are not (`lattice_rungs`, from `rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`). The modular surface's
+  resonances are the photon rung's zeros: for `0 < Re s < ½`, `φ` has a pole at `s` iff `rungM 4 (2s) = 0` (`photon_rung_resonances`), so
+  RH iff every resonance has `Re(2s) = r₋`, the photon rung's inner horizon (`rh_iff_resonances_inner_horizon`), and the Lax–Phillips
+  line `Re μ = −¼` is `(r₋ − M)/2` (`lp_rate_inner_depth`). What this does not do: prove any corner zero-free below `D = 4`. That is RH
+  itself; its downward form is the sealed-equivalent `RH.FoldOrbits.FoldStep` (definiteness propagates down from `D` to `(D − ε, D]`,
+  `foldStep_iff_rh`), which is the same open content as `widen_core`.
