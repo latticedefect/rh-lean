@@ -116,6 +116,36 @@ def coxeter_plane(C, h, mexp=1):
     return a, b
 
 
+def coxeter_matrix(C):
+    n = len(C); I = [[float(i == j) for j in range(n)] for i in range(n)]; W = [r[:] for r in I]
+    for i in reversed(range(n)):
+        S = [r[:] for r in I]
+        for j in range(n): S[i][j] -= C[i][j]
+        W = [[sum(S[a][k] * W[k][b] for k in range(n)) for b in range(n)] for a in range(n)]
+    return W
+
+
+def nullity(M, tol=1e-8):
+    M = [r[:] for r in M]; n = len(M); rank = 0
+    for c in range(n):
+        p = max(range(rank, n), key=lambda k: abs(M[k][c])) if rank < n else None
+        if p is None or abs(M[p][c]) < tol: continue
+        M[rank], M[p] = M[p], M[rank]; piv = M[rank][c]
+        for k in range(n):
+            if k != rank:
+                f = M[k][c] / piv; M[k] = [x - f * y for x, y in zip(M[k], M[rank])]
+        rank += 1
+    return n - rank
+
+
+def exponents(C, h):
+    W = coxeter_matrix(C); n = len(C); out = []
+    for m in range(1, h):
+        lam = cmath.exp(2j * math.pi * m / h)
+        out += [m] * nullity([[complex(W[a][b]) - (lam if a == b else 0) for b in range(n)] for a in range(n)])
+    return out
+
+
 def project(C, rts, a, b, scale=None):
     Ca, Cb = mv(C, a), mv(C, b)
     xy = [(sum(Ca[i] * r[i] for i in range(len(r))), sum(Cb[i] * r[i] for i in range(len(r)))) for r in rts]
@@ -180,6 +210,26 @@ def main():
     plane8 = coxeter_plane(E8, 30)
     e8xy, s8 = project(E8, e8r, *plane8)
     e8P = [[round(x / s8, 12) for x in mv(E8, plane8[0])], [round(x / s8, 12) for x in mv(E8, plane8[1])]]   # xy(r) = (e8P[0]·r, e8P[1]·r)
+    # the E series inside E8: cut nodes off the end of the long arm (Mathlib's labels: chain 0–2–3–4–5–6–7, node 1 on 3)
+    chain_sys, prev_xy = [], None
+    for name, nodes, h, tri in [('E8', list(range(8)), 30, '(2,3,5)'), ('E7', list(range(7)), 18, '(2,3,4)'), ('E6', list(range(6)), 12, '(2,3,3)'),
+                                ('D5', list(range(5)), 8, '(2,3,2)'), ('A4', list(range(4)), 5, '(2,3,1)')]:
+        Cs = [[E8[i][j] for j in nodes] for i in nodes]
+        idx = [k for k, r in enumerate(e8r) if all(r[j] == 0 for j in range(8) if j not in nodes)]
+        sub = [[e8r[k][j] for j in nodes] for k in idx]
+        assert sorted(map(tuple, sub)) == roots_of(Cs), name          # the parabolic subsystem's roots are exactly E8's roots in that span
+        assert len(idx) == len(nodes) * h, (name, len(idx))            # |Φ| = n·h
+        a, b = coxeter_plane(Cs, h); xy, _ = project(Cs, sub, a, b)
+        if prev_xy is not None:                                        # turn the picture to sit as close as it can to the bigger group's
+            common = [(xy[t], prev_xy[k]) for t, k in enumerate(idx) if k in prev_xy]
+            th = math.atan2(sum(p[0] * q[1] - p[1] * q[0] for p, q in common), sum(p[0] * q[0] + p[1] * q[1] for p, q in common))
+            xy = [[round(x * math.cos(th) - y * math.sin(th), 6), round(x * math.sin(th) + y * math.cos(th), 6)] for x, y in xy]
+        ex = exponents(Cs, h); assert len(ex) == len(nodes), (name, ex)
+        worder = 1
+        for m in ex: worder *= m + 1
+        chain_sys.append({'name': name, 'nodes': nodes, 'h': h, 'tri': tri, 'idx': idx, 'xy': xy, 'exps': ex, 'W': worder})
+        prev_xy = {k: xy[t] for t, k in enumerate(idx)}
+    assert [c['W'] for c in chain_sys] == [696729600, 2903040, 51840, 1920, 120], [c['W'] for c in chain_sys]
     def refl(i, v):
         Cv = mv(E8, v); w = list(v); w[i] -= Cv[i]; return w
     ang = []
@@ -215,7 +265,8 @@ def main():
     lv = R['RH.LadderRing.leech_values']['concl']
     leech = [int(x) for x in re.search(r'=\s*\[([0-9,\s]+)\]', lv).group(1).split(',')]
     assert leech[:3] == [1, 0, 196560], leech
-    data = {'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
+    chain_note = ', '.join('%s %d roots |W| %d' % (c['name'], len(c['idx']), c['W']) for c in chain_sys)
+    data = {'chain': chain_sys, 'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts}
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
@@ -223,7 +274,7 @@ def main():
         f.write(TEMPLATE.replace('/*__DATA__*/', blob))
     print(f'geomview: {len(NAMED) - len(missing)} named statements found, missing: {missing or "none"}; E8 roots {len(e8r)} '
           f'(8 rings of 30 in the Coxeter plane), D4 roots {len(d4r)}; A0 spectrum {sum(x < 0 for x in eig)} negative, '
-          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; E8 shells n = 1..4 {list(counts.values())} = 240·σ₃(n); Leech coefficients from leech_values {len(leech)}; WeilCohnElkies statements {wce}; '
+          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; E series {chain_note}; E8 shells n = 1..4 {list(counts.values())} = 240·σ₃(n); Leech coefficients from leech_values {len(leech)}; WeilCohnElkies statements {wce}; '
           f'wrote dag/viewer/geometry.html ({os.path.getsize(out) // 1024} KB)')
 
 
@@ -356,6 +407,11 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="chart"><h4>E8: the 240 roots</h4><div class="cap">vᵀE₈v = 2 for Mathlib's <span class="mono">CartanMatrix.E₈</span>, in the Coxeter plane, h = 30; lines join roots at 60°</div><div class="cvwrap" id="w-e8"><canvas class="pc" id="c-e8"></canvas><svg id="s-e8"></svg></div>
       <div class="controls" style="margin:8px 0 0"><button class="btn" id="e8flip" type="button">Flip in one mirror</button><button class="btn" id="e8floop" type="button">Keep flipping</button><button class="btn" id="e8reset" type="button">Reset</button></div>
       <div class="cap" id="e8flip-cap"></div></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><h4>The E series inside E8, and the morphs between them</h4><div class="cap" id="ch-cap"></div>
+    <div class="controls" style="margin:4px 0 8px"><span class="seg" id="chseg"></span><button class="btn" id="chwalk" type="button">Walk the chain</button></div>
+    <div class="grid-sp"><div class="cvwrap" id="w-ch"><canvas class="pc" id="c-ch"></canvas></div>
+      <div><div id="c-chdyn"></div><div class="stats" id="ch-stats" style="margin-top:10px"></div><p class="note" id="ch-note"></p></div></div>
   </div>
   <div class="chart" style="margin-top:14px"><h4>Where each spectrum vanishes</h4><div class="cap" id="strip-cap"></div><div id="c-strips"></div>
     <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>from a zero ½ + iγ of ζ</span><span><span class="dot" style="background:var(--c2)"></span>from a zero ½ + iγ of L(s, χ₄)</span>
@@ -682,6 +738,53 @@ $('e8flip').addEventListener('click', () => { if (E8LOOP){ E8LOOP = false; $('e8
 $('e8floop').addEventListener('click', () => { E8LOOP = !E8LOOP; $('e8floop').textContent = E8LOOP ? 'Stop flipping' : 'Keep flipping'; $('e8floop').classList.toggle('on', E8LOOP);
   const go = () => { if (!E8LOOP) return; setTimeout(() => { if (E8LOOP) e8Flip(go); }, 120); }; if (E8LOOP && E8U >= 1) e8Flip(go); });
 $('e8reset').addEventListener('click', () => { E8LOOP = false; $('e8floop').textContent = 'Keep flipping'; $('e8floop').classList.remove('on'); cancelAnimationFrame(E8ANIM); E8CUR = D.e8r.map(v => v.slice()); E8U = 1; E8FROM = null; E8NFLIP = 0; E8MIRROR = -1; $('e8flip-cap').textContent = e8CapText(); renderE8(); });
+// ---------- the E series inside E8 ----------
+const CH = D.chain; let CHI = 0, CHFROM = null, CHU = 1, CHANIM = 0, CHWALK = false, CHWT = 0;
+const CHPOS = Array(240).fill(null).map(() => [0, 0]), CHA = Array(240).fill(0);
+CH[0].idx.forEach((k, t) => { CHPOS[k] = CH[0].xy[t].slice(); CHA[k] = 1; });
+function chState(){ if (!CHFROM || CHU >= 1) return {pos: CHPOS, a: CHA};
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * CHU); return {pos: CHPOS.map((p, i) => [CHFROM.pos[i][0] + (p[0] - CHFROM.pos[i][0]) * e, CHFROM.pos[i][1] + (p[1] - CHFROM.pos[i][1]) * e]), a: CHA.map((x, i) => CHFROM.a[i] + (x - CHFROM.a[i]) * e)}; }
+function chGo(j){ const st = chState(); CHFROM = {pos: st.pos.map(p => p.slice()), a: st.a.slice()}; const T = CH[j], inT = new Map(T.idx.map((k, t) => [k, T.xy[t]]));
+  for (let i = 0; i < 240; i++){ if (inT.has(i)){ CHPOS[i] = inT.get(i).slice(); if (CHFROM.a[i] < 0.02) CHFROM.pos[i] = CHPOS[i].slice(); CHA[i] = 1; } else { CHPOS[i] = CHFROM.pos[i].slice(); CHA[i] = 0; } }
+  CHI = j; CHU = 0; cancelAnimationFrame(CHANIM); const t0 = performance.now();
+  const step = now => { CHU = Math.min(1, (now - t0) / 1100); drawChain(); if (CHU < 1) CHANIM = requestAnimationFrame(step); else renderChainSide(); };
+  CHANIM = requestAnimationFrame(step); renderChainSide(); }
+function drawChain(){
+  const wrap = $('w-ch'), W = Math.max(240, Math.min(wrap.clientWidth, 460)), dpr = window.devicePixelRatio || 1, cv = $('c-ch'), c = W / 2, R = W / 2 - 14;
+  if (cv.width !== Math.round(W * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); cv.style.width = W + 'px'; cv.style.height = W + 'px'; wrap.style.width = W + 'px'; wrap.style.margin = '0 auto'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, W);
+  const {pos, a} = chState(), mut = css('--muted'), ink = css('--ink');
+  g.strokeStyle = mut; g.lineWidth = 0.6;
+  for (const [i, j] of E8EDGES){ const al = Math.min(a[i], a[j]); if (al < 0.02) continue; g.globalAlpha = 0.18 * al; g.beginPath(); g.moveTo(c + R * pos[i][0], c - R * pos[i][1]); g.lineTo(c + R * pos[j][0], c - R * pos[j][1]); g.stroke(); }
+  g.globalAlpha = 1; const n = CH[CHI].idx.length, rr = 2.4 + 2.6 * (1 - n / 240);
+  for (let i = 0; i < 240; i++){ if (a[i] < 0.02) continue; g.globalAlpha = a[i]; g.fillStyle = ink; g.beginPath(); g.arc(c + R * pos[i][0], c - R * pos[i][1], rr, 0, TAU); g.fill(); }
+  g.globalAlpha = 1; }
+function renderChainSide(){
+  const S = CH[CHI];
+  $('chseg').innerHTML = CH.map((x, j) => `<button type="button" class="${j === CHI ? 'on' : ''}" data-j="${j}">${x.name}</button>`).join('');
+  $('chseg').querySelectorAll('button').forEach(b => b.onclick = () => { chStopWalk(); chGo(+b.dataset.j); });
+  // the E8 diagram with the active nodes
+  const C = D.E8, nn = 8, adj = [...Array(nn)].map((_, i) => [...Array(nn).keys()].filter(j => j !== i && C[i][j] === -1)), pos = {0: [0, 0], 2: [1, 0], 3: [2, 0], 4: [3, 0], 5: [4, 0], 6: [5, 0], 7: [6, 0], 1: [2, 1]};
+  const b = $('c-chdyn'), Wd = Math.max(240, Math.min(b.clientWidth, 420)), Hd = 84, gx = (Wd - 40) / 6, P = i => [20 + pos[i][0] * gx, 58 - pos[i][1] * 34], act = new Set(S.nodes);
+  let d = `<svg viewBox="0 0 ${Wd} ${Hd}" style="max-width:${Wd}px">`;
+  for (let i = 0; i < nn; i++) for (const j of adj[i]) if (j > i){ const [x1, y1] = P(i), [x2, y2] = P(j), on = act.has(i) && act.has(j); d += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--ink);stroke-width:1.6;opacity:${on ? 1 : 0.15}"/>`; }
+  for (let i = 0; i < nn; i++){ const [x, y] = P(i), on = act.has(i); d += `<circle cx="${x}" cy="${y}" r="7" style="fill:${on ? 'var(--c1)' : 'var(--panel)'};stroke:var(--ink);stroke-width:1.5;opacity:${on ? 1 : 0.3}"/>`; }
+  d += `<text x="${Wd - 4}" y="${Hd - 4}" text-anchor="end" class="lbl muted" style="font-size:10.5px">${S.name} = T<tspan baseline-shift="sub" font-size="8">${S.tri.replace(/[()]/g, '')}</tspan>: nodes ${S.nodes.length} of 8</text></svg>`;
+  b.innerHTML = d;
+  const k = +S.tri.split(',')[2].replace(')', ''), sum = 1 / 2 + 1 / 3 + 1 / k;
+  $('ch-stats').innerHTML = [[S.name, `rank ${S.nodes.length}`], [`${S.idx.length}`, `roots = n·h = ${S.nodes.length}·${S.h}`], [`${S.h}`, 'Coxeter number: the turn is 2π/h'],
+    [S.exps.join(', '), 'exponents m (Coxeter-element eigenvalues e^(2πim/h))'], [S.W.toLocaleString('en-US'), '|W| = Π(m + 1), the Weyl group'], [S.tri, `T-arms 2, 3, ${k}: 1/2 + 1/3 + 1/${k} = ${sum.toFixed(3)} > 1`]]
+    .map(([v, l]) => `<div class="stat"><b style="font-size:16px">${v}</b><span>${l}</span></div>`).join('');
+  $('ch-cap').textContent = `${S.name}: its ${S.idx.length} roots, all of them roots of E8, drawn in ${S.name}'s own Coxeter plane (a ${S.h}-fold turn), turned to sit as close as possible to the group above`;
+  $('ch-note').innerHTML = `Each group is what is left of E8 when you cut nodes off the end of the long arm: its roots are exactly E8's roots in the span of the remaining simple roots (checked in the generator,
+    with |Φ| = n·h and |W| = Π(m + 1) from the exponents). The diagram stays a T with arms 2, 3, k: k = 5, 4, 3, 2, 1 for E8, E7, E6, D5, A4. A T<sub>2,3,k</sub> root system is finite exactly when
+    1/2 + 1/3 + 1/k &gt; 1, the condition for the triangle (2,3,k) to tile the sphere: (2,3,5) icosahedral for E8, (2,3,4) octahedral for E7, (2,3,3) tetrahedral for E6. At k = 6 the triangle is flat
+    and T<sub>2,3,6</sub> is the affine Ẽ8; at k = 7 it is hyperbolic, Klein's (2,3,7), and T<sub>2,3,7</sub> is E10 (classical; the triangles are on the <a href="flow.html#tri-s">flow page</a>).
+    The morph keeps each root's identity: roots that stay glide from the bigger group's picture into the smaller one's, and the rest fade out.`; }
+function chStopWalk(){ CHWALK = false; clearTimeout(CHWT); $('chwalk').textContent = 'Walk the chain'; $('chwalk').classList.remove('on'); }
+$('chwalk').addEventListener('click', () => { if (CHWALK){ chStopWalk(); return; } CHWALK = true; $('chwalk').textContent = 'Stop'; $('chwalk').classList.add('on'); let dir = CHI === CH.length - 1 ? -1 : 1;
+  const next = () => { if (!CHWALK) return; if (CHI + dir < 0 || CHI + dir >= CH.length) dir = -dir; chGo(CHI + dir); CHWT = setTimeout(next, 2300); }; next(); });
+
 function renderStrips(){
   const box = $('c-strips'), W = Math.max(320, box.clientWidth), H = 330, m = {l: 40, r: 10, t: 26, b: 30}, gap = 26, units = 2 + 4 + 8, uw = (W - m.l - m.r - 2 * gap) / units;
   const sy = v => m.t + (1 - v / HT) * (H - m.t - m.b);
@@ -1324,7 +1427,7 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
 renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
