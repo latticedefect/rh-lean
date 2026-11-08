@@ -163,6 +163,7 @@ h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
 .seg button.on{background:var(--ink);color:var(--panel)}
 .btn{font:inherit;font-size:13px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--soft)}
+.btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:8px 0 0;align-items:center}
 .sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:3px;margin-right:6px}
@@ -197,15 +198,17 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   conjugate: those primes sit on the corner.</p>
   <div class="card facts" id="flip-facts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
-    <div class="ctl"><label for="fd">rung D = <b id="fdv"></b></label><input id="fd" type="range" min="2.02" max="32" step="0.01" value="24"></div>
+    <div class="ctl"><label for="fd">rung D = <b id="fdv"></b></label><input id="fd" type="range" min="2" max="32" step="0.01" value="24"></div>
+    <div class="ctl"><label for="fp">primes: the first <b id="fpv"></b>, up to p = <b id="fpmax"></b></label><input id="fp" type="range" min="3" max="109" step="1" value="12"></div>
     <div><span class="seg" id="fseg"></span></div>
-    <button class="btn" id="fplay" type="button">Flip</button>
+    <button class="btn" id="fplay" type="button">Flip</button><button class="btn" id="floop" type="button">Keep flipping</button>
   </div></div>
   <div class="grid2">
     <div class="chart"><h4>The strip of rung D and its mirror</h4><div class="cap" id="strip-cap"></div><div id="c-strip"></div>
       <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>ζ's zeros on ½</span><span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--c1)"></span>their copies on (D − 1)/2</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--c2) 0 5px,transparent 5px 8px)"></span>the corner D/4, the mirror</span><span>▲ ζ's trivial zeros carried in, on the real axis</span></div></div>
     <div class="chart"><h4>Each prime's Satake pair, and the flip α ↦ 1/α</h4><div class="cap" id="sat-cap"></div><div id="c-sat"></div>
-      <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>photon part: p<sup>±(D/2 − 1)/2</sup>, at radius on a log scale</span><span><span class="dot" style="background:var(--c2)"></span>cusp form (Leech's Δ, dimension 32's ΔE₄): on the unit circle</span><span>circle: |α| = 1</span></div></div>
+      <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>photon part: p<sup>±(D/2 − 1)/2</sup>, at radius on a log scale</span><span><span class="dot" style="background:var(--c2)"></span>cusp form (Leech's Δ, dimension 32's ΔE₄): on the unit circle</span><span>circle: |α| = 1</span></div>
+      <div id="st-wrap" style="margin-top:10px"><h4 style="margin:0;font-size:13.5px">The cusp angles θ<sub>p</sub> as the primes increase</h4><div class="cap" id="st-cap"></div><div id="c-st"></div></div></div>
   </div>
   <div class="stats" id="flip-stats" style="margin-top:14px"></div>
   <p class="note" id="flip-note"></p>
@@ -329,12 +332,15 @@ const Zh = t => { const [r, i] = zetaHalf(t), th = lgam(0.25, t / 2)[1] - t / 2 
 const ZZ = []; { let t = 1, prev = Zh(t); while (t < 50){ const st = Math.min(0.05, 0.08 * TAU / Math.log(Math.max(t, 7) / TAU)), t2 = Math.min(50, t + st), z2 = Zh(t2);
   if (prev * z2 < 0){ let a = t, b = t2, fa = prev; for (let i = 0; i < 46; i++){ const m = (a + b) / 2, fm = Zh(m); if (fa * fm <= 0) b = m; else { a = m; fa = fm; } } ZZ.push((a + b) / 2); } t = t2; prev = z2; } }
 // τ(n) exactly, and ΔE₄ = Σ a(n)qⁿ
-const NT = 40, TAUB = [0n, 1n]; { const s1 = [0n]; for (let m = 1; m <= NT; m++){ let v = 0n; for (let k = 1; k <= m; k++) if (m % k === 0) v += BigInt(k); s1.push(v); }
+const NT = 600, TAUB = [0n, 1n]; { const s1 = [0n]; for (let m = 1; m <= NT; m++){ let v = 0n; for (let k = 1; k <= m; k++) if (m % k === 0) v += BigInt(k); s1.push(v); }
   for (let n = 2; n <= NT; n++){ let acc = 0n; for (let m = 1; m < n; m++) acc += s1[m] * TAUB[n - m]; TAUB.push(-24n * acc / BigInt(n - 1)); } }
 const TAUN = TAUB.map(Number), sig3 = n => { let s = 0; for (let k = 1; k <= n; k++) if (n % k === 0) s += k ** 3; return s; };
-const DE4 = [0]; for (let n = 1; n <= NT; n++){ let v = 0; for (let m = 0; m < n; m++) v += (m ? 240 * sig3(m) : 1) * TAUN[n - m]; DE4.push(v); }
-const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
-const latName = d => ({4: 'Z⁴', 8: 'E8', 16: 'D16⁺', 24: 'Leech', 32: 'E8⁴, BW32'})[Math.round(d * 100) / 100] || null;
+const E4B = [1n]; for (let m = 1; m <= NT; m++) E4B.push(240n * BigInt(sig3(m)));
+const DE4B = [0n]; for (let n = 1; n <= NT; n++){ let v = 0n; for (let m = 0; m < n; m++) v += E4B[m] * TAUB[n - m]; DE4B.push(v); }
+const DE4 = DE4B.map(Number);   // exact in BigInt; Number only for the angles
+const PRIMES = []; for (let n = 2; n <= NT; n++){ let ok = true; for (let q = 2; q * q <= n; q++) if (n % q === 0){ ok = false; break; } if (ok) PRIMES.push(n); }
+let FPN = 12; let PR = PRIMES.slice(0, FPN);
+const latName = d => ({2: 'Z²', 4: 'Z⁴', 8: 'E8', 16: 'D16⁺', 24: 'Leech', 32: 'E8⁴, BW32'})[Math.round(d * 100) / 100] || null;
 
 // ---------- the flip ----------
 let FD = 24, FPLAY = 0, FPH = 0;  // FPH ∈ [0, 1]: how far the flip has turned
@@ -344,9 +350,14 @@ function renderFlipFacts(){
     <div>${ref('RH.FoldOrbits.rungM_eq_spin')} and ${ref('RH.FoldOrbits.eis_dirichlet')}: Σσ<sub>m</sub>(n)n<sup>−w</sup> = ζ(w)ζ(w − m), the photon part of the theta function, so its prime p contributes the two factors
       (1 − p<sup>−w</sup>)<sup>−1</sup>(1 − p<sup>m−w</sup>)<sup>−1</sup>, m = D/2 − 1; normalised by p<sup>m/2</sup> the pair is p<sup>±m/2</sup>. ${ref('RH.FoldOrbits.levelOne_funcEq')}: a level-one form's Λ(k − s) = i<sup>k</sup>Λ(s);
       ${ref('RH.FoldOrbits.discriminant_funcEq')}: Δ's mirror is s ↦ 12 − s. The Kerr reading (intake <span class="mono">kerr_complex_time</span>, not in the DAG): this mirror is the swap of the inner horizon ½ and the outer horizon (D − 1)/2.</div>`; }
+function cuspStatus(Dd){ // level-one cusp forms of weight k = D/2 exist exactly for k = 12 and even k ≥ 16 (dim S_k = 0 for k < 12 and k = 14)
+  const k = Dd / 2; if (Math.abs(k - Math.round(k)) > 1e-9 || Math.round(k) % 2) return 'no level-one theta function at this D (D/2 is not an even integer)';
+  const kk = Math.round(k); if (kk < 12 || kk === 14) return `pure photon: there is no cusp form of weight ${kk} for SL₂(ℤ), so nothing sits on the circle (the first is Δ, weight 12: Leech)`;
+  return `a cusp form of weight ${kk} exists; only Δ (D = 24) and ΔE₄ (D = 32) are computed here`; }
 function renderFlip(){
   $('fdv').textContent = FD.toFixed(2) + (latName(FD) ? ' (' + latName(FD) + ')' : '');
-  $('fseg').innerHTML = [4, 8, 16, 24, 32].map(d => `<button type="button" class="${Math.abs(FD - d) < 0.005 ? 'on' : ''}" data-d="${d}">${latName(d).split(',')[0]}</button>`).join('');
+  $('fpv').textContent = FPN; $('fpmax').textContent = PR[PR.length - 1];
+  $('fseg').innerHTML = [2, 4, 8, 16, 24, 32].map(d => `<button type="button" class="${Math.abs(FD - d) < 0.005 ? 'on' : ''}" data-d="${d}">${latName(d).split(',')[0]}</button>`).join('');
   $('fseg').querySelectorAll('button').forEach(b => b.onclick = () => { FD = +b.dataset.d; $('fd').value = FD; renderFlip(); });
   const Dd = FD, half = Dd / 2, mid = Dd / 4, spin = (Dd - 1) / 2, mm = Dd / 2 - 1;
   // strip: points move under the flip by FPH: w ↦ (1 − FPH)·w + FPH·(D/2 − w̄) on the real part
@@ -363,7 +374,8 @@ function renderFlip(){
   box.innerHTML = s + '</svg>';
   $('strip-cap').textContent = `rung D = ${Dd.toFixed(2)}: inner line ½, corner ${mid.toFixed(2)}, outer line ${spin.toFixed(2)}; ${ZZ.length} zeros of ζ with γ < ${HT}` + (FPH > 0 && FPH < 1 ? '; flipping…' : FPH === 1 ? '; flipped: inner and outer have swapped' : '');
   // Satake: log-polar plane, radius R0·(1 + log|α|/L)
-  const b2 = $('c-sat'), W2 = Math.max(280, Math.min(b2.clientWidth, 520)), H2 = W2, c = W2 / 2, R0 = W2 * 0.22, Lmax = Math.max(1, mm / 2 * Math.log(37)), Rm = W2 / 2 - 16;
+  const b2 = $('c-sat'), W2 = Math.max(280, Math.min(b2.clientWidth, 520)), H2 = W2, c = W2 / 2, R0 = W2 * 0.22, pmaxShown = PR[PR.length - 1], Lmax = Math.max(1, mm / 2 * Math.log(pmaxShown)), Rm = W2 / 2 - 16;
+  const many = PR.length > 24, labEvery = Math.ceil(PR.length / 18), dr = many ? 2.6 : 4.5;
   const rad = la => la >= 0 ? R0 + (Rm - R0) * la / Lmax : R0 * Math.exp(la / Lmax * 3) ;   // outside: linear in log|α|; inside: squeezed toward 0
   let t = `<svg viewBox="0 0 ${W2} ${H2}" style="max-width:${W2}px;margin:0 auto"><circle cx="${c}" cy="${c}" r="${R0}" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>`;
   t += `<line x1="${c - Rm}" x2="${c + Rm}" y1="${c}" y2="${c}" style="stroke:var(--grid)"/><line x1="${c}" x2="${c}" y1="${c - Rm}" y2="${c + Rm}" style="stroke:var(--grid)"/>`;
@@ -372,26 +384,45 @@ function renderFlip(){
   PR.forEach((p, i) => { const ang = -Math.PI / 2 + TAU * (i + 0.5) / PR.length, la = mm / 2 * Math.log(p);   // each prime on its own ray, for legibility
     const lin = (1 - FPH) * la + FPH * (-la), lout = (1 - FPH) * (-la) + FPH * la;
     const p1 = [c + rad(lin) * Math.cos(ang), c + rad(lin) * Math.sin(ang)], p2 = [c + rad(lout) * Math.cos(ang), c + rad(lout) * Math.sin(ang)];
-    t += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke:var(--c1);stroke-width:1;opacity:.35"/>`;
-    t += `<circle cx="${p1[0]}" cy="${p1[1]}" r="4.5" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.2" data-tip="${esc(`p = ${p}: p^(+${(mm / 2).toFixed(2)}) = ${Math.exp(la).toPrecision(4)} (outer)<br>its partner p^(−${(mm / 2).toFixed(2)}) = ${Math.exp(-la).toPrecision(4)} (inner)<br>log_p ratio = ${mm.toFixed(2)} = r₊ − r₋`)}"/>`;
-    t += `<circle cx="${p2[0]}" cy="${p2[1]}" r="3.6" style="fill:var(--panel);stroke:var(--c1);stroke-width:1.6"/>`;
-    const lx = c + (rad(la) + 13) * Math.cos(ang), ly = c + (rad(la) + 13) * Math.sin(ang) + 4; t += `<text x="${lx}" y="${ly}" text-anchor="middle" class="lbl muted" style="font-size:10px">${p}</text>`;
+    t += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" style="stroke:var(--c1);stroke-width:1;opacity:${many ? 0.2 : 0.35}"/>`;
+    t += `<circle cx="${p1[0]}" cy="${p1[1]}" r="${dr}" style="fill:var(--c1);stroke:var(--panel);stroke-width:${many ? 0.6 : 1.2}" data-tip="${esc(`p = ${p}: p^(+${(mm / 2).toFixed(2)}) = ${Math.exp(la).toPrecision(4)} (outer)<br>its partner p^(−${(mm / 2).toFixed(2)}) = ${Math.exp(-la).toPrecision(4)} (inner)<br>log_p ratio = ${mm.toFixed(2)} = r₊ − r₋`)}"/>`;
+    t += `<circle cx="${p2[0]}" cy="${p2[1]}" r="${many ? 2.2 : 3.6}" style="fill:var(--panel);stroke:var(--c1);stroke-width:${many ? 1 : 1.6}"/>`;
+    if (i % labEvery === 0 || i === PR.length - 1){ const lx = c + (rad(Math.max(la, 0)) + 13) * Math.cos(ang), ly = c + (rad(Math.max(la, 0)) + 13) * Math.sin(ang) + 4; t += `<text x="${lx}" y="${ly}" text-anchor="middle" class="lbl muted" style="font-size:${many ? 9 : 10}px">${p}</text>`; }
     if (cusp && p <= NT){ const ct = cusp.a[p] / (2 * Math.pow(p, (cusp.k - 1) / 2)), th = Math.acos(Math.max(-1, Math.min(1, ct)));
       for (const sg of [1, -1]){ const a2 = ang + sg * th * 0.18 * (1 - 2 * FPH * (sg > 0 ? 1 : 0) * 0), q = [c + R0 * Math.cos(ang + sg * (1 - 2 * FPH) * th * 0.18), c + R0 * Math.sin(ang + sg * (1 - 2 * FPH) * th * 0.18)];
-        t += `<circle cx="${q[0]}" cy="${q[1]}" r="3.8" style="fill:var(--c2);stroke:var(--panel);stroke-width:1.2" data-tip="${esc(`${cusp.name} at p = ${p}: Satake e^(±iθ), cos θ = a(p)/(2p^(${(cusp.k - 1) / 2})) = ${ct.toFixed(4)}; the flip swaps the two conjugates`)}"/>`; } } });
+        t += `<circle cx="${q[0]}" cy="${q[1]}" r="${many ? 2.4 : 3.8}" style="fill:var(--c2);stroke:var(--panel);stroke-width:${many ? 0.6 : 1.2}" data-tip="${esc(`${cusp.name} at p = ${p}: Satake e^(±iθ), cos θ = a(p)/(2p^(${(cusp.k - 1) / 2})) = ${ct.toFixed(4)}; the flip swaps the two conjugates`)}"/>`; } } });
   b2.innerHTML = t + '</svg>';
-  $('sat-cap').textContent = `rung D = ${Dd.toFixed(2)}: each prime on its own ray; photon pairs p^(±${(mm / 2).toFixed(2)})` + (cusp ? `; ${cusp.name}'s pairs on the circle (angles drawn at 0.18× scale around each ray)` : '; no cusp form at this D');
+  $('sat-cap').textContent = mm === 0 ? `D = 2 exactly: m = D/2 − 1 = 0, so every photon pair is p^(±0) = (1, 1), both members on the circle; the flip fixes every prime: the two horizons have merged`
+    : `rung D = ${Dd.toFixed(2)}: the first ${PR.length} primes, each on its own ray; photon pairs p^(±${(mm / 2).toFixed(2)})` + (cusp ? `; ${cusp.name}'s pairs on the circle (angles drawn at 0.18× scale around each ray)` : '; ' + cuspStatus(Dd));
   const pmax = cusp ? Math.max(...PR.filter(p => p <= NT).map(p => Math.abs(cusp.a[p]) / (2 * Math.pow(p, (cusp.k - 1) / 2)))) : null;
+  // the cusp angles θ_p in [0, π], against the Sato–Tate density (2/π) sin²θ
+  if (cusp){ $('st-wrap').style.display = ''; const ths = PR.map(p => Math.acos(Math.max(-1, Math.min(1, cusp.a[p] / (2 * Math.pow(p, (cusp.k - 1) / 2)))))), NB = Math.max(6, Math.min(18, Math.round(Math.sqrt(PR.length) * 1.6)));
+    const cnt = Array(NB).fill(0); ths.forEach(th => cnt[Math.min(NB - 1, Math.floor(th / Math.PI * NB))]++);
+    const b3 = $('c-st'), W3 = Math.max(260, b3.clientWidth), H3 = 150, m3 = {l: 36, r: 10, t: 8, b: 26}, dens = cnt.map(k => k / PR.length / (Math.PI / NB)), ym = Math.max(0.9, ...dens) * 1.1;
+    const f3 = frame(W3, H3, m3, [0, Math.PI], [0, ym], {xt: [0, Math.PI / 2, Math.PI], xfmt: v => v === 0 ? '0' : v < 2 ? 'π/2' : 'π', ny: 3}), bw = (W3 - m3.l - m3.r) / NB;
+    let h = `<svg viewBox="0 0 ${W3} ${H3}">` + f3.s;
+    dens.forEach((d, i) => h += `<rect x="${f3.sx(i * Math.PI / NB) + 1}" y="${f3.sy(d)}" width="${bw - 2}" height="${f3.sy(0) - f3.sy(d)}" rx="2" style="fill:var(--c2);opacity:.75" data-tip="${esc(`θ in [${(i / NB).toFixed(2)}π, ${((i + 1) / NB).toFixed(2)}π): ${cnt[i]} primes`)}"/>`);
+    const st = []; for (let j = 0; j <= 100; j++){ const th = Math.PI * j / 100; st.push([th, 2 / Math.PI * Math.sin(th) ** 2]); } h += `<path d="${path(st, f3.sx, f3.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 4"/>`;
+    b3.innerHTML = h + '</svg>';
+    $('st-cap').textContent = `${cusp.name}: the angles of the first ${PR.length} primes (bars), against the Sato–Tate density (2/π)sin²θ (dashed); more primes, closer fit`; }
+  else $('st-wrap').style.display = 'none';
   $('flip-stats').innerHTML = [[Dd.toFixed(2), 'rung D' + (latName(Dd) ? ': ' + latName(Dd) : '')], [mid.toFixed(3), 'the corner D/4, the mirror'], [mm.toFixed(2), 'm = D/2 − 1: horizon gap = log_p of each photon pair'],
     ['2^(±' + (mm / 2).toFixed(2) + ')', 'the photon pair at p = 2: ' + Math.pow(2, mm / 2).toPrecision(4) + ' and ' + Math.pow(2, -mm / 2).toPrecision(4)],
-    [cusp ? pmax.toFixed(4) : '—', cusp ? `largest |cos θ_p| for ${cusp.name}, p ≤ 37: inside 1, so on the circle` : 'no cusp form at this D']]
+    [cusp ? pmax.toFixed(4) : '—', cusp ? `largest |cos θ_p| for ${cusp.name}, p ≤ ${pmaxShown}: inside 1, so on the circle` : (Math.round(Dd / 2) < 12 && Math.abs(Dd / 2 - Math.round(Dd / 2)) < 1e-9 ? 'no cusp modes: pure photon below Leech' : 'no cusp form computed at this D')]]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   $('flip-note').innerHTML = `Press <b>Flip</b> and watch both pictures turn at once: on the strip the zeros on ½ and their copies on (D − 1)/2 trade places through the corner; on the primes every
     photon pair trades its inner and outer member through the unit circle. The log-ratio of each photon pair is exactly m = D/2 − 1, the gap between the horizons: 3 for E8, 7 for D16⁺,
-    11 for Leech, 15 for dimension 32. The cusp forms' pairs never leave the circle (Deligne's bound, a classical theorem, seen here as |cos θ<sub>p</sub>| ≤ 1 for the primes drawn); the flip
-    only exchanges each with its conjugate. So the photon carries the horizon gap prime by prime, and the cusp part lives on the corner.`; }
+    11 for Leech, 15 for dimension 32; at D = 2 exactly it is 0 and every pair sits at 1, on the circle. The cusp forms' pairs never leave the circle (Deligne's bound, a classical theorem, seen here as |cos θ<sub>p</sub>| ≤ 1 for the primes drawn); the flip
+    only exchanges each with its conjugate, and as the primes increase their angles spread out with the Sato–Tate density (2/π)sin²θ (a classical theorem for Δ). So the photon carries the horizon gap prime by prime, and the cusp part lives on the corner. There is no cusp part at all below Leech: level-one cusp forms start at weight 12 (Δ, D = 24), with none at weights 4 and 8 (E8, D16⁺), so those rungs are pure photon, which is why their spectra are ζ alone.`; }
 $('fd').addEventListener('input', e => { FD = +e.target.value; renderFlip(); });
-$('fplay').addEventListener('click', () => { cancelAnimationFrame(FPLAY); const from = FPH > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now();
+$('fp').addEventListener('input', e => { FPN = +e.target.value; PR = PRIMES.slice(0, FPN); renderFlip(); });
+let FLOOP = 0, FLOOPON = false;
+$('floop').addEventListener('click', () => { FLOOPON = !FLOOPON; $('floop').textContent = FLOOPON ? 'Stop flipping' : 'Keep flipping'; $('floop').classList.toggle('on', FLOOPON);
+  cancelAnimationFrame(FPLAY); cancelAnimationFrame(FLOOP); if (!FLOOPON) return;
+  const t0 = performance.now() - Math.acos(1 - 2 * FPH) / Math.PI * 1800; let last = 0;   // start from the current position
+  const step = now => { if (now - last > 33){ last = now; FPH = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 1800); renderFlip(); } if (FLOOPON) FLOOP = requestAnimationFrame(step); };
+  FLOOP = requestAnimationFrame(step); });
+$('fplay').addEventListener('click', () => { cancelAnimationFrame(FPLAY); if (FLOOPON){ FLOOPON = false; cancelAnimationFrame(FLOOP); $('floop').textContent = 'Keep flipping'; $('floop').classList.remove('on'); } const from = FPH > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now();
   const step = now => { const u = Math.min(1, (now - t0) / 1800); FPH = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * u)); renderFlip(); if (u < 1) FPLAY = requestAnimationFrame(step); else { FPH = to; renderFlip(); } };
   FPLAY = requestAnimationFrame(step); });
 

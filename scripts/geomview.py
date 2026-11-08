@@ -454,7 +454,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   falls to 2 the outer horizon comes back down onto the inner one: the extremal hole, where everything collapses onto ζ's line. Press <b>Move the horizon</b>.</p>
   <div class="card facts" id="k3-facts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
-    <div class="ctl"><label for="k3d">rung D = <b id="k3dv"></b></label><input id="k3d" type="range" min="2.02" max="32" step="0.01" value="8"></div>
+    <div class="ctl"><label for="k3d">rung D = <b id="k3dv"></b></label><input id="k3d" type="range" min="2" max="32" step="0.01" value="8"></div>
     <div><span class="seg" id="k3seg"></span></div>
     <button class="btn" id="k3play" type="button">Move the horizon</button>
     <div><span style="font-size:13px;color:var(--muted);margin-right:8px">scale</span><span class="seg" id="k3scale"><button type="button" data-s="fixed">fixed: see it move</button><button type="button" data-s="fit" class="on">fit: see the shape</button></span></div>
@@ -1046,14 +1046,14 @@ function drawK3B(){
 function renderK3(){
   renderK3U();
   $('k3dv').textContent = K3D.toFixed(2) + (latName(K3D) ? ' (' + latName(K3D) + ')' : ''); $('k3bv').textContent = K3B.toFixed(3);
-  $('k3seg').innerHTML = [2.02, 4, 8, 16, 24, 32].map(D => `<button type="button" class="${Math.abs(K3D - D) < 0.005 ? 'on' : ''}" data-d="${D}">${D === 2.02 ? '→2' : latName(D).split(',')[0]}</button>`).join('');
+  $('k3seg').innerHTML = [2, 4, 8, 16, 24, 32].map(D => `<button type="button" class="${Math.abs(K3D - D) < 0.005 ? 'on' : ''}" data-d="${D}">${D === 2 ? 'D = 2' : latName(D).split(',')[0]}</button>`).join('');
   $('k3seg').querySelectorAll('button').forEach(b => b.onclick = () => { cancelAnimationFrame(K3PLAY); K3D = +b.dataset.d; $('k3d').value = K3D; renderK3(); });
   const k = kerrOf(K3D);
   $('k3-stats').innerHTML = [[K3D.toFixed(2), 'rung D' + (latName(K3D) ? ': ' + latName(K3D) : '')], [k.M.toFixed(3), 'mass M = D/4: the corner'], [k.a.toFixed(3), 'spin a = √(D − 1)/2'],
     ['½', 'inner horizon r₋: ζ\'s line'], [k.rp.toFixed(3), 'outer horizon r₊: ζ\'s copy'], [(k.rp - k.rm).toFixed(3), 'gap r₊ − r₋ = D/2 − 1 (the spin 3, 7, 11, 15 at 8, 16, 24, 32)'],
-    [k.km.toFixed(4), 'κ₋ = (D − 2)/D'], [k.kp.toFixed(4), 'κ₊ = (D − 2)/(D(D − 1))'], [(k.km / k.kp).toFixed(3), 'κ₋/κ₊ = D − 1'], [k.om.toFixed(3) + ' / ' + k.op.toFixed(3), 'Ω₋ / Ω₊, the horizons\' spin rates']]
+    [k.km.toFixed(4), 'κ₋ = (D − 2)/D'], [k.kp.toFixed(4), 'κ₊ = (D − 2)/(D(D − 1))'], [K3D - 2 < 1e-9 ? '0 / 0' : (k.km / k.kp).toFixed(3), K3D - 2 < 1e-9 ? 'κ₋/κ₊: both are 0 at D = 2 (D − 1 = 1 is the limit)' : 'κ₋/κ₊ = D − 1'], [k.om.toFixed(3) + ' / ' + k.op.toFixed(3), 'Ω₋ / Ω₊, the horizons\' spin rates']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
-  $('k3-cap').textContent = K3D < 2.4 ? `D = ${K3D.toFixed(2)}: the outer horizon has come down almost onto the inner one (extremal), r₊ − r₋ = ${(k.rp - k.rm).toFixed(3)}` : `D = ${K3D.toFixed(2)}: r₋ = ½, M = ${k.M.toFixed(2)}, r₊ = ${k.rp.toFixed(2)}; embedded as oblate spheroids, x² + y² = (r² + a²)sin²θ, z = r cos θ`;
+  $('k3-cap').textContent = K3D - 2 < 1e-9 ? 'D = 2 exactly: M = a = ½, the two horizons coincide at r = ½, κ± = 0: the extremal hole (the intake theorems are stated for D > 2; this is their limit)' : K3D < 2.4 ? `D = ${K3D.toFixed(2)}: the outer horizon has come down almost onto the inner one (extremal), r₊ − r₋ = ${(k.rp - k.rm).toFixed(3)}` : `D = ${K3D.toFixed(2)}: r₋ = ½, M = ${k.M.toFixed(2)}, r₊ = ${k.rp.toFixed(2)}; embedded as oblate spheroids, x² + y² = (r² + a²)sin²θ, z = r cos θ`;
   $('k3b-cap').textContent = `rung D = ${K3D.toFixed(2)}: ${ZZ.filter(gm => gm <= 50).length} zeros of ζ (γ < 50), each on ½ and on (D − 1)/2 = ${k.rp.toFixed(2)}` + (K3B > 0.5025 ? `; the off-line zero pierces the corner sheet at D = 4β = ${(4 * K3B).toFixed(2)}` : ''); }
 function renderK3U(){
   const k = kerrOf(K3D), box = $('c-k3u'), W = Math.max(280, Math.min(box.clientWidth, 520)), H = W, m = {l: 40, r: 14, t: 14, b: 34}, R = 16.5;
@@ -1104,7 +1104,7 @@ function k3Loop(now){ if (!document.hidden){ drawK3A(now); } requestAnimationFra
 $('k3d').addEventListener('input', e => { cancelAnimationFrame(K3PLAY); K3D = +e.target.value; renderK3(); drawK3B(); });
 $('k3b').addEventListener('input', e => { K3B = +e.target.value; renderK3(); drawK3B(); });
 $('k3scale').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { K3SCALE = b.dataset.s; $('k3scale').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }));
-$('k3play').addEventListener('click', () => { cancelAnimationFrame(K3PLAY); const t0 = performance.now(), D0 = 2.02; K3SCALE = 'fixed'; $('k3scale').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.s === 'fixed'));
+$('k3play').addEventListener('click', () => { cancelAnimationFrame(K3PLAY); const t0 = performance.now(), D0 = 2; K3SCALE = 'fixed'; $('k3scale').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.s === 'fixed'));
   const step = now => { const u = Math.min(1, (now - t0) / 12000), e = 0.5 - 0.5 * Math.cos(Math.PI * u); K3D = D0 + (32 - D0) * e; $('k3d').value = K3D; renderK3(); drawK3B(); if (u < 1) K3PLAY = requestAnimationFrame(step); };
   K3PLAY = requestAnimationFrame(step); });
 for (const [wid, view, redraw] of [['w-k3a', K3A, null], ['w-k3b', K3F, () => drawK3B()]]){ const wrap = $(wid); let drag = null;
