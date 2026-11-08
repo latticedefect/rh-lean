@@ -122,3 +122,27 @@ Now 45 theorems in `MagicMap.lean`, no `sorry`, every one `[propext, Classical.c
 * Reading: every bound so far uses `A_g` only through pointwise facts (`|A_g| ≤ ‖g‖²`, reflection, half-window) and one linear
   identity (the photon). The rung needs more than these: the positive-definiteness of `A_g` on `[−L, L]` as a whole, which is
   the original problem. Nothing here closes the remaining `2.199`.
+
+### Test: what the Maass–Selberg inequality gives at rung 2 (2026-11-07, Tom: "Yes, test it"). Analysis by hand; no new Lean.
+Input: `fold_rungs/EisensteinRung.lean`, `ms_line_nonneg` (hypothesis `MaassSelbergRealisation T`, a named classical input).
+* **Phase form.** With `Λ(1 + 2ir) = |Λ| e^{iθ(r)}`, `φ(½ + ir) = e^{−2iθ}` and `ms_line_nonneg` reads `Θ′(r) + sin Θ(r)/r ≥ 0`,
+  `Θ = 2θ + 2r log T` (the classical `‖Λ^T E(·, ½ + ir)‖² ≥ 0`). With `Λ = π^{−s/2}Γ(s/2)ζ(s)`:
+  `4 Re Λ′/Λ(1 + 2ir) = 2 contKernel(r) + 2 log 2 + 4 Re ζ′/ζ(1 + 2ir)` (`contKernel` the cusp kernel of `HornWick.Wick`).
+  So, pointwise for `r > 0`: `2 contKernel(r) + 2 log 2 + 2 log T + 4 Re ζ′/ζ(1 + 2ir) + sin Θ(r)/r ≥ 0`.
+* **Far primes.** `ζ′/ζ(1 + 2ir) = −∑ Λ(n) n^{−1} n^{−2ir}`: every frequency `2 log n ≥ log 4 > log 3`. On a level-3 window the
+  sum reads nothing except the pole of `ζ` at `1`: `∫₀^∞ ĝ² Re ζ′/ζ(1 + 2ir) dr = (π/4) ĝ(0)²` (limit `δ → 0⁺` of `1 + δ + 2ir`;
+  the pole leaves a point mass at `r = 0`). The coefficients `−4Λ(n)/n` have infinite `ℓ¹` mass, which is consistent with the
+  `rung_two_magic` receipt (finite far-cosine certificates were stopped by the `ℓ¹` tail bound at every size).
+* **What it gives.** Integrating against `ĝ²` on a level-3 window:
+  `(1/π)∫ ĝ² contKernel ≥ −(log 2 + log T)‖g‖² − ĝ(0)²/2 − (1/2π)∫₀^∞ ĝ² sin Θ/r`. With `weilForm_wick` (Weil = cusp − flip),
+  `flip_decouple_three` and `autocorr_le_half` (prime 2 at half strength), on photon-free level-3 windows:
+  `weilForm 2 g ≥ −(log 2 + log T + 2 log 3/25 + (log 2)/√2)‖g‖² − ĝ(0)²/2 − (1/2π)∫₀^∞ ĝ² sin Θ/r`.
+* **T.** The classical relation needs `T ≥ 1`. The `Prop` admits every `T > 0`, but for small `T` it is false (`2 log T → −∞`
+  breaks `ms_line_nonneg` at every `r`), so only `T ≥ 1` is usable; best `T = 1`, `log T = 0`.
+* **Verdict: does not close rung 2.** The constant part of the deficit is `log 2 + 0.088 + 0.490 ≈ 1.27` (against `2.199` from
+  `photonFreeMass2`). The `sin Θ/r` term has no sign, and `|sin Θ/r| ≤ 1/r` only gives about `0.1‖g‖²` when `ĝ` sits near `r ≈ 5`
+  (a rough estimate, not a bound). So the Maass–Selberg route lowers the deficit to roughly `1.2–1.4`, not to `0`. The `log 2` is the
+  duplication `log 2π − log π` between the cusp kernel `Re ψ(½ + ir) − log 2π` and `Λ` on `Re s = 1`.
+* **Not in Lean, and why.** The far-prime reading needs dominated convergence for `ζ′/ζ(1 + δ + 2ir)` as `δ → 0⁺`, i.e. a growth bound
+  for `ζ′/ζ` on `Re s = 1` (classically `≪ log |r|`). The pin has `ζ ≠ 0` on `Re s ≥ 1` and the bound near `s = 1`
+  (`log_deriv_riemannZeta_add_inv_sub_bounded`), not the growth bound. The `sin Θ/r` term has no Lean control either.
