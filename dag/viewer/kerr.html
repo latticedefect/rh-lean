@@ -93,6 +93,10 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}
 .tw{overflow-x:auto}
 .btn{font:inherit;font-size:13px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--soft)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;vertical-align:middle}
+.seg button{font:inherit;font-size:13px;padding:6px 12px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--panel)}
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
   border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
@@ -167,13 +171,11 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
     <div class="ctl"><label for="as">t = <b id="av"></b></label><input id="as" type="range" min="0" max="170" step="0.01" value="14.1347"></div>
     <button class="btn" id="aplay" type="button">Play</button><button class="btn" id="anext" type="button">Next zero</button>
+    <div><span style="font-size:13px;color:var(--muted);margin-right:8px">colour by</span><span class="seg" id="amode"><button type="button" data-m="prime" class="on">primes</button><button type="button" data-m="spin">spin</button></span></div>
   </div></div>
   <div class="grid-sp">
     <div class="chart"><h4>e<sup>iθ(t)</sup> · n<sup>−½−it</sup>, head to tail</h4><div class="cap" id="ar-cap"></div><div id="c-arrows"></div>
-      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>n = 1: the Kerr phase e<sup>iθ(t)</sup></span>
-        <span><span class="sw" style="background:var(--arch)"></span>a prime p, labelled</span><span><span class="sw" style="background:var(--muted)"></span>other n</span>
-        <span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></span>the Euler–Maclaurin correction</span>
-        <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>the end: Z(t), on the real axis</span></div></div>
+      <div class="legend" id="ar-legend"></div></div>
     <div><div class="stats" id="ar-stats"></div><p class="note" id="ar-note"></p></div>
   </div>
 </section>
@@ -460,7 +462,9 @@ function chainAt(t){ const th = thetaC(t), N = Math.floor(t / Math.PI) + 12, P =
   const [zr, zi] = zetaHalf(t), c = Math.cos(th), si = Math.sin(th); P.push([c * zr - si * zi, si * zr + c * zi]); return {P, N, th}; }
 const tStill = n => { const L = 2 * Math.log(n); let a = TSTAR, b = 4000; for (let i = 0; i < 80; i++){ const m = (a + b) / 2; if (kArch(m) < L) a = m; else b = m; } return (a + b) / 2; };
 const STILL = [2, 3, 5, 7].map(p => ({p, t: tStill(p)}));
-let TA = 14.134725, APLAY = 0;
+let TA = 14.134725, APLAY = 0, AMODE = 'prime';
+const AR_TAIL = `<span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></span>the Euler–Maclaurin correction</span>
+  <span><span class="dot" style="background:var(--panel);box-shadow:0 0 0 1.5px var(--ink)"></span>the end: Z(t), on the real axis</span>`;
 function renderArrows(){
   $('av').textContent = TA.toFixed(3);
   const box = $('c-arrows'), W = Math.max(300, Math.min(box.clientWidth, 560)), H = W, cx = W / 2, cy = H / 2, pad = 22, {P, N, th} = chainAt(TA);
@@ -472,8 +476,10 @@ function renderArrows(){
   s += `</g><line x1="${pad - 12}" x2="${W - pad + 12}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="${pad - 12}" y2="${H - pad + 12}" style="stroke:var(--muted);opacity:.5"/>`;
   s += `<text x="${W - pad + 10}" y="${cy - 6}" text-anchor="end" class="lbl muted" style="font-size:10.5px">Re</text>`;
   let lab = '';
-  for (let n = N - 1; n >= 1; n--){ const [x0, y0] = P[n - 1], [x1, y1] = P[n], pr = isPrimeN(n), col = n === 1 ? 'var(--ink)' : pr ? 'var(--arch)' : 'var(--muted)', w = n === 1 ? 2.4 : pr ? 2 : 1.1;
-    const a = th - TA * Math.log(n), rate = kArch(TA) / 2 - Math.log(n);
+  const vel = kArch(TA) / 2; let nf = 0, nb = 0;
+  for (let n = N - 1; n >= 1; n--){ const [x0, y0] = P[n - 1], [x1, y1] = P[n], pr = isPrimeN(n), a = th - TA * Math.log(n), rate = vel - Math.log(n);
+    if (rate >= 0) nf++; else nb++;
+    const col = AMODE === 'spin' ? (rate >= 0 ? 'var(--arch)' : 'var(--div-neg)') : n === 1 ? 'var(--ink)' : pr ? 'var(--arch)' : 'var(--muted)', w = n === 1 ? 2.4 : pr ? 2 : AMODE === 'spin' ? 1.4 : 1.1;
     const tipH = `n = ${n}${n === 1 ? ': the Kerr phase' : pr ? ' (prime)' : ''}<br>length n<sup>−½</sup> = ${(1 / Math.sqrt(n)).toFixed(4)}<br>angle θ − t log n = ${(((a % TAU) + TAU) % TAU / Math.PI).toFixed(3)}π<br>turning ${rate < 0 ? 'backward' : 'forward'} at ${Math.abs(rate).toFixed(3)} rad per unit t`;
     s += `<g data-tip="${esc(tipH)}"><line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x1)}" y2="${Y(y1)}" style="stroke:transparent;stroke-width:9"/><line x1="${X(x0).toFixed(1)}" y1="${Y(y0).toFixed(1)}" x2="${X(x1).toFixed(1)}" y2="${Y(y1).toFixed(1)}" style="stroke:${col};stroke-width:${w};stroke-linecap:round"${n <= 12 ? ' marker-end="url(#ah)"' : ''}/></g>`;
     if (pr && n <= 47 && sc / Math.sqrt(n) >= 13){ const mx = (X(x0) + X(x1)) / 2, my = (Y(y0) + Y(y1)) / 2, dx = X(x1) - X(x0), dy = Y(y1) - Y(y0), L = Math.hypot(dx, dy) || 1, off = n < 12 ? 11 : 8;
@@ -485,7 +491,10 @@ function renderArrows(){
   box.innerHTML = s;
   let near = ZEROS[0]; for (const z of ZEROS) if (Math.abs(z - TA) < Math.abs(near - TA)) near = z;
   const kz = ZEROS.indexOf(near), cut = Math.sqrt(TA / TAU);
-  $('ar-cap').textContent = `t = ${TA.toFixed(3)}: ${N - 1} arrows and the correction; primes up to 47 labelled where the arrow is long enough; the scale follows the chain`;
+  $('ar-cap').textContent = `t = ${TA.toFixed(3)}: ${N - 1} arrows and the correction` + (AMODE === 'spin' ? `; ${nf} turning counterclockwise, ${nb} clockwise` : '; primes up to 47 labelled where the arrow is long enough') + '; the scale follows the chain';
+  $('ar-legend').innerHTML = (AMODE === 'spin'
+    ? `<span><span class="sw" style="background:var(--arch)"></span>turns counterclockwise, θ′ − log n &gt; 0: n &lt; e<sup>θ′</sup> = ${Math.exp(vel).toFixed(2)}</span><span><span class="sw" style="background:var(--div-neg)"></span>turns clockwise, the way every bare term n<sup>−it</sup> turns: n &gt; ${Math.exp(vel).toFixed(2)}</span>`
+    : `<span><span class="sw" style="background:var(--ink)"></span>n = 1: the Kerr phase e<sup>iθ(t)</sup></span><span><span class="sw" style="background:var(--arch)"></span>a prime p, labelled</span><span><span class="sw" style="background:var(--muted)"></span>other n</span>`) + AR_TAIL;
   $('ar-stats').innerHTML = [[`Z(t) = ${sup(xe.toFixed(4))}`, Math.abs(xe) < 5e-4 ? 'the chain closes at 0: a zero of ζ' : 'where the chain ends, on the real axis', true],
     [sup(fmtE(Math.abs(ye) || 1e-300, 1)), 'imaginary part at the end (float error)'], [`${N - 1}`, 'arrows n = 1 … N − 1'],
     [`${cut.toFixed(2)}`, '√(t/2π): arrows below it turn forward, above it backward'],
@@ -494,7 +503,10 @@ function renderArrows(){
   $('ar-note').innerHTML = `The arrow of n stands still at the t where θ′(t) = log n: ${STILL.filter(q => q.t <= 170).map(q => `${q.p} at t = ${q.t.toFixed(2)}`).join(', ')}
     (2πp² = ${STILL.filter(q => q.t <= 170).map(q => (TAU * q.p * q.p).toFixed(2)).join(', ')}); those points are marked on the spiral and on the velocity chart.
     The correction is needed because the series does not converge on the line; with it the chain ends at e<sup>iθ</sup>ζ(½ + it) = Z(t)
-    (${ref('RH.Counting.C.hardy_real')}). Play it, or jump from zero to zero.`; }
+    (${ref('RH.Counting.C.hardy_real')}). Play it, or jump from zero to zero.` + (AMODE === 'spin' ? ` <b>Spin:</b> every term n<sup>−it</sup> of ζ turns clockwise at log n; the Kerr phase turns
+    counterclockwise at θ′(t) = ${vel.toFixed(4)}. Turned by it, arrow n turns at θ′ − log n: the ${nf} with log n &lt; θ′ (n below e<sup>θ′</sup> ≈ √(t/2π)) are carried round
+    counterclockwise, the ${nb} others still turn clockwise. The two senses never cancel arrow by arrow, yet the chain always ends on the real axis: Z(t) is its own
+    mirror image.` + (vel < 0 ? ' Here t is inside the backward stretch (θ′ &lt; 0): the Kerr phase itself turns clockwise, and so does every arrow.' : '') : ''); }
 
 // ---------- section 2: phase and zeros ----------
 function renderPhase(){
@@ -621,6 +633,7 @@ $('play').addEventListener('click', () => { cancelAnimationFrame(PLAY); const u0
   const step = now => { const a = Math.min(1, (now - t0) / dur); U = u0 + (1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); $('us').value = U; renderTurn(); if (a < 1) PLAY = requestAnimationFrame(step); else { U = 1; $('us').value = 1; renderTurn(); } };
   PLAY = requestAnimationFrame(step); });
 $('as').addEventListener('input', e => { cancelAnimationFrame(APLAY); $('aplay').textContent = 'Play'; TA = +e.target.value; renderArrows(); });
+$('amode').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { AMODE = b.dataset.m; $('amode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderArrows(); }));
 $('anext').addEventListener('click', () => { cancelAnimationFrame(APLAY); $('aplay').textContent = 'Play'; const z = ZEROS.find(g => g > TA + 1e-4); if (z && z <= 170){ TA = z; $('as').value = z; renderArrows(); } });
 $('aplay').addEventListener('click', () => { if ($('aplay').textContent === 'Pause'){ cancelAnimationFrame(APLAY); $('aplay').textContent = 'Play'; return; }
   $('aplay').textContent = 'Pause'; if (TA >= 169.9) TA = 0; let last = performance.now();

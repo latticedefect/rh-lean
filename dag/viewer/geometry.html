@@ -166,7 +166,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div></div>
   <div class="grid2">
     <div class="chart"><h4>λ = q<sup>s</sup> + q<sup>1−s</sup> in the complex plane</h4><div class="cap" id="ell-cap"></div><div id="c-ell"></div>
-      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>the Ramanujan band, σ = ½</span><span><span class="sw" style="background:var(--c1)"></span>the ellipse for the chosen σ (and 1 − σ)</span><span>◆ the photon q + 1, at s = 0 or 1</span></div></div>
+      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>the Ramanujan band, σ = ½</span><span><span class="sw" style="background:var(--ink)"></span>the ellipse for the chosen σ, with its turning sense as t grows</span>
+        <span><span class="sw" style="background:var(--div-pos)"></span>q<sup>σ</sup>e<sup>+it log q</sup>, counterclockwise</span><span><span class="sw" style="background:var(--div-neg)"></span>q<sup>1−σ</sup>e<sup>−it log q</sup>, clockwise</span><span>◆ the photon q + 1, at s = 0 or 1</span></div></div>
     <div class="chart"><h4>The walk angle, cos²θ = 1/(q + 1)</h4><div class="cap">the gap (√q − 1)² = 2(q + 1) sin²(θ − π/4) is how far θ sits from π/4</div><div id="c-ang"></div></div>
   </div>
   <p class="note" id="walk-note"></p>
@@ -416,13 +417,20 @@ function renderWalk(){
   const X = v => cx + sc * v, Y = v => cy - sc * v, ell = s => { const a = Math.pow(Q, s) + Math.pow(Q, 1 - s), b = Math.pow(Q, s) - Math.pow(Q, 1 - s); return [a, b]; };
   let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><line x1="10" x2="${W - 10}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="8" y2="${H - 8}" style="stroke:var(--muted);opacity:.5"/>`;
   for (const sg of [0, 0.1, 0.2, 0.3, 0.4]){ const [a, b] = ell(sg); s += `<ellipse cx="${cx}" cy="${cy}" rx="${sc * a}" ry="${sc * Math.abs(b)}" style="fill:none;stroke:var(--grid);stroke-width:1.2"/>`; }
-  const [a, b] = ell(SG); s += `<ellipse cx="${cx}" cy="${cy}" rx="${sc * a}" ry="${Math.max(0.5, sc * Math.abs(b))}" style="fill:none;stroke:var(--c1);stroke-width:2"/>`;
+  const [a, b] = ell(SG); s += `<ellipse cx="${cx}" cy="${cy}" rx="${sc * a}" ry="${Math.max(0.5, sc * Math.abs(b))}" style="fill:none;stroke:var(--ink);stroke-width:1.8"/>`;
+  if (Math.abs(b) * sc > 6) for (let k = 0; k < 8; k++){ const ph = (k + 0.5) * Math.PI / 4, px = X(a * Math.cos(ph)), py = Y(b * Math.sin(ph)), tx = -a * Math.sin(ph) * sc, ty = -b * Math.cos(ph) * sc, L = Math.hypot(tx, ty) || 1, ux = tx / L, uy = ty / L;
+    s += `<path d="M${(px + 7 * ux).toFixed(1)},${(py + 7 * uy).toFixed(1)} L${(px - 5 * ux - 4.5 * uy).toFixed(1)},${(py - 5 * uy + 4.5 * ux).toFixed(1)} L${(px - 5 * ux + 4.5 * uy).toFixed(1)},${(py - 5 * uy - 4.5 * ux).toFixed(1)} Z" style="fill:var(--ink)"/>`; }
   const f2 = 2 * Math.sqrt(Q); s += `<line x1="${X(-f2)}" x2="${X(f2)}" y1="${cy}" y2="${cy}" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/>`;
   for (const sgn of [-1, 1]) s += `<circle cx="${X(sgn * f2)}" cy="${cy}" r="4" style="fill:var(--panel);stroke:var(--ink);stroke-width:2" data-tip="${esc(`${sgn < 0 ? '−' : ''}2√${Q} = ${(sgn * f2).toFixed(4)}: an end of the Ramanujan band and a focus of every ellipse`)}"/>`;
   s += `<rect x="${X(A) - 5}" y="${cy - 5}" width="10" height="10" transform="rotate(45 ${X(A)} ${cy})" style="fill:var(--ink)" data-tip="${esc(`q + 1 = ${A}: s = 0 or 1, the photon (the trivial eigenvalue, σ = 0 ellipse at t = 0)`)}"/>`;
   s += `<text x="${X(A)}" y="${cy + 20}" text-anchor="middle" class="lbl halo" style="font-weight:650">${A}</text><text x="${X(f2)}" y="${cy - 9}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">2√${Q}</text><text x="${X(-f2)}" y="${cy - 9}" text-anchor="middle" class="lbl muted halo" style="font-size:10.5px">−2√${Q}</text>`;
-  const lr = a * Math.cos(TQ), li = b * Math.sin(TQ);
-  s += `<line x1="${cx}" y1="${cy}" x2="${X(lr)}" y2="${Y(li)}" style="stroke:var(--c1);stroke-width:1;opacity:.5"/><circle cx="${X(lr)}" cy="${Y(li)}" r="5.5" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5"/>`;
+  const lr = a * Math.cos(TQ), li = b * Math.sin(TQ), qa = Math.pow(Q, SG), qb = Math.pow(Q, 1 - SG), p1x = qa * Math.cos(TQ), p1y = qa * Math.sin(TQ);
+  s += `<defs><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--div-pos)"/></marker><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--div-neg)"/></marker></defs>`;
+  s += `<g data-tip="${esc(`q<sup>σ</sup>e<sup>+it log q</sup>: length ${qa.toFixed(3)}, turning counterclockwise as t grows`)}"><line x1="${cx}" y1="${cy}" x2="${X(p1x)}" y2="${Y(p1y)}" style="stroke:var(--div-pos);stroke-width:2.4" marker-end="url(#mp)"/></g>`;
+  s += `<g data-tip="${esc(`q<sup>1−σ</sup>e<sup>−it log q</sup>: length ${qb.toFixed(3)}, turning clockwise as t grows`)}"><line x1="${X(p1x)}" y1="${Y(p1y)}" x2="${X(lr)}" y2="${Y(li)}" style="stroke:var(--div-neg);stroke-width:2.4" marker-end="url(#mn)"/></g>`;
+  s += `<circle cx="${X(lr)}" cy="${Y(li)}" r="5" style="fill:var(--panel);stroke:var(--ink);stroke-width:2"/>`;
+  const sense = Math.abs(SG - 0.5) < 0.0026 ? 'σ = ½: the two spins are equal, λ stays on the band, a standing wave' : SG > 0.5 ? 'σ > ½: the counterclockwise spin is longer, so λ turns counterclockwise' : 'σ < ½: the clockwise spin is longer, so λ turns clockwise';
+  s += `<text x="12" y="${H - 10}" class="lbl halo" style="font-size:11.5px">${sense}</text>`;
   s += `<text x="12" y="20" class="lbl halo" style="font-weight:650">λ = ${sup(lr.toFixed(3))} ${li < 0 ? '−' : '+'} ${Math.abs(li).toFixed(3)}i</text>`;
   box.innerHTML = s + '</svg>';
   $('ell-cap').textContent = `q = ${Q}: λ = q^σ e^(it log q) + q^(1−σ) e^(−it log q); semi-axes ${a.toFixed(3)} and ${Math.abs(b).toFixed(3)}, foci ±2√q = ±${f2.toFixed(3)}; faint: σ = 0, 0.1, 0.2, 0.3, 0.4`;
@@ -440,7 +448,9 @@ function renderWalk(){
   b2.innerHTML = g;
   const gap = (Math.sqrt(Q) - 1) ** 2;
   $('walk-note').innerHTML = `q = ${Q}: walk angle θ = ${(thQ * 180 / Math.PI).toFixed(4)}°, ${((thQ - Math.PI / 4) * 180 / Math.PI).toFixed(4)}° past the balance angle; gap (√q − 1)² = ${gap.toFixed(5)}${Q === 2 ? '; θ is the magic angle arccos(1/√3), the angle between a cube\'s diagonal and its edge, and tan(θ − π/4) = (√2 − 1)²' : Q === 3 ? '; θ = π/3 exactly' : ''}.
-    For q = 2 these are the 3-regular Brandt graphs of the cusp page: their cusp eigenvalues lie on the band [−2√2, 2√2] (σ = ½) and the photon 3 = q + 1 is the σ = 0 ellipse at t = 0.`; }
+    The two arrows are the two opposite spins q<sup>σ</sup>e<sup>+it log q</sup> and q<sup>1−σ</sup>e<sup>−it log q</sup>: their sum is λ, and
+    its imaginary part is (q<sup>σ</sup> − q<sup>1−σ</sup>) sin(t log q) (${ref('RH.WalkAngle.tree_im')}). σ and 1 − σ give the same ellipse run in opposite senses; at σ = ½ the
+    spins have equal length and the ellipse closes to the band. For q = 2 these are the 3-regular Brandt graphs of the cusp page: their cusp eigenvalues lie on the band [−2√2, 2√2] (σ = ½) and the photon 3 = q + 1 is the σ = 0 ellipse at t = 0.`; }
 $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
