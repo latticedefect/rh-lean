@@ -162,3 +162,19 @@ Input: `fold_rungs/EisensteinRung.lean`, `ms_line_nonneg` (hypothesis `MaassSelb
 * Unchanged after re-checking: `Lam = completedRiemannZeta` (so the Γ-factor split `4 Re Λ′/Λ(1 + 2ir) = 2 contKernel + 2 log 2 +
   4 Re ζ′/ζ(1 + 2ir)` holds); the `σ → ½⁺` limit of the Maass–Selberg diagonal; the phase form `Θ′ + sin Θ/r ≥ 0`; the far-prime
   reading `(π/4) ĝ(0)²`; every Lean statement and the numbers `3.988`, `2.572`, `2.199`, `1.27`.
+
+## GoldenStep.lean: the golden step, read exactly (2026-11-07, Tom: "you get one gap then it grows", "why its phi^ scaling", "Yes, look for it")
+Intake only. 3 theorems, no `sorry`, standard axioms.
+* `golden_step_gap`, `hcomp_iff`: the comparison `hcomp` of the sealed `golden_step_of_comb` is exactly
+  `weilForm (x^φ) (h(·/φ)) ≥ φ · weilForm x h` (from the sealed `weilForm_dilate`): the form of the window dilated by `φ` is at least `φ`
+  times the form before.
+* `golden_quotient_mono`: if `hcomp` holds for every level-`x` window, a bound `weilForm x h ≥ μ‖h‖²` on level `x` passes to level
+  `x^φ` with the same `μ` (`‖h(·/φ)‖² = φ‖h‖²`). So "the gap grows by `φ`" (absolute) is "the gap per unit mass does not shrink".
+* Against the receipts: it shrinks. `2026-10-30_ground_state`: whole-form `λ_min = 2.487·10⁻⁸` at `x₀ = 2.99`, the ground state's
+  `ĝ` vanishing at `γ₁` to `2.2·10⁻⁵` (`3.9` at `1.5`, `0.17` at `1.99`); `2026-11-01_parity_gap`: the margin `1.2·10⁻³` at `x = 2`,
+  `5.3·10⁻²³` at `x = 6`; LIVE_PROOF: "stable but gapless". So `hcomp` cannot hold for every window at the first golden steps; the
+  golden induction (sealed, RH-strength) is not fed by `golden_step_of_comb` in its universal form. Inference from receipts, not Lean.
+* Why, by the explicit formula (`W(g) = ∑_ρ ĝ(γ_ρ)²`): the dilation sends `ĝ(γ)` to `φ ĝ(φγ)`, so `hcomp` compares
+  `φ ∑ ĝ(φγ)²` with `∑ ĝ(γ)²`. For every window that needs the zeros to be self-similar under `γ ↦ φγ`; ζ's zeros are not (their
+  density grows like `log γ`). The `φ` scaling is real on the Brandt/Hecke side: `2026-10-29_golden_cone` (POS) has `T₂|_V`
+  eigenvalues `1/φ` and `−φ` at the golden levels, with the golden Weil element totally positive in `ℚ(√5)`.
