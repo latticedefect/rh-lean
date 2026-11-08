@@ -105,7 +105,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -196,6 +196,31 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <p class="note" id="ph-note"></p>
 </section>
 
+<section id="dimk-s">
+  <h2>The Kerr factor and its throat across dimensions, and the flip</h2>
+  <p class="lede">The Kerr factor of dimension D is Γ(D/4 + it/2): D = 1 is Riemann's Γ(¼ + it/2) above, and in general it is the Γ-factor a rung-D spectrum carries on its
+  corner line Re w = D/4. Its throat is |Γ(D/4 + it/2)|², the spectrum of the D-dimensional throat sech(x)<sup>D/2</sup>. The flip t ↦ −t, the functional equation's mirror on
+  the line, sends the factor to its conjugate: same size, opposite phase. So the flip reverses the spiral's handedness and leaves the throat exactly where it is, while a change of
+  dimension reshapes both. As D grows the backward stretch shrinks, and past D ≈ 14.5 it is gone: the factor turns forward from the start.</p>
+  <div class="card facts" id="dk-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="dkd">dimension D = <b id="dkdv"></b></label><input id="dkd" type="range" min="1" max="32" step="0.05" value="1"></div>
+    <div><span class="seg" id="dkseg"></span></div>
+    <button class="btn" id="dkplay" type="button">Change dimension</button><button class="btn" id="dkflip" type="button">Flip t ↦ −t</button><button class="btn" id="dkloop" type="button">Keep flipping</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>π<sup>−it/2</sup>Γ(D/4 + it/2) in log-polar form, for −40 ≤ t ≤ 40</h4><div class="cap" id="dk-cap"></div><div id="c-dkspiral"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--arch)"></span>t ≥ 0, turning forward</span><span><span class="sw" style="background:var(--div-neg)"></span>its backward stretch, where k_D &lt; 0</span><span><span class="sw" style="background:var(--muted)"></span>t ≤ 0: the mirror image</span></div></div>
+    <div><div class="stats" id="dk-stats"></div>
+      <div class="chart" style="margin-top:14px"><h4>Where the backward stretch dies</h4><div class="cap">k_D(0) = ψ(D/4) − log π against D: negative means the factor starts by turning backward</div><div id="c-dkk0"></div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>The throat in t: |Γ(D/4 + it/2)|² / |Γ(D/4)|²</h4><div class="cap">log scale; dashed: D = 1. The flip leaves this curve fixed: it is even in t</div><div id="c-dkthroat"></div></div>
+    <div class="chart"><h4>The throat in x: sech(x)<sup>D/2</sup></h4><div class="cap">the D-dimensional throat (throatN); dashed: D = 1, Riemann's √sech; the two pictures are a Fourier pair</div><div id="c-dkx"></div></div>
+  </div>
+  <p class="note" id="dk-note"></p>
+</section>
+
 <section id="all-s">
   <h2>All or nothing: the cell {2, 3, 5}</h2>
   <p class="lede" id="all-lede"></p>
@@ -220,7 +245,7 @@ browser: pictures of the definitions, not receipts and not statuses.</footer>
 </main>
 <div id="tip"></div>
 <script>
-const D = {"nodes":{"RH.Thesis.Kerr.gammaFactor_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Kerr.rsTheta_hasDerivAt":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.B.theta_eq_rsTheta_add_int":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":true,"d":false,"e":false,"l":true,"ro":[]},"RH.Counting.C.hardy_real":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.zeta_critical_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.zeta_critical_zero_iff_hardyZ":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.Zr_eq_amp_mul_hardyZ":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Hardy.hardy_zeta":{"o":false,"d":false,"e":false,"l":false,"ro":[]}},"A":[{"x":2.9899999999922406,"l":1.1153866608229457e-12},{"x":4.4816890703380645,"l":9.996518273996176e-11},{"x":7.38905609893065,"l":-0.00882290793265834},{"x":12.182493960703473,"l":-0.534047325155818},{"x":20.085536923187668,"l":-0.8438364724331324},{"x":33.11545195869231,"l":-1.0994882155263233},{"x":54.598150033144236,"l":-1.3364045492593701}],"B":[{"x":7.38905609893065,"P":5,"l":-0.00882290793265834},{"x":7.38905609893065,"P":7,"l":-3.8403665326667945e-16},{"x":12.182493960703473,"P":5,"l":-0.534047325155818},{"x":12.182493960703473,"P":7,"l":-0.15754077517642562},{"x":12.182493960703473,"P":11,"l":-4.6854052737828766e-15},{"x":20.085536923187668,"P":5,"l":-0.8438364724331324},{"x":20.085536923187668,"P":7,"l":-0.6152358211204771},{"x":20.085536923187668,"P":11,"l":-0.4777873527726385},{"x":20.085536923187668,"P":13,"l":-0.25866016185730434},{"x":20.085536923187668,"P":17,"l":-0.12687269032977058},{"x":20.085536923187668,"P":19,"l":-4.475388081716714e-15},{"x":33.11545195869231,"P":5,"l":-1.0994882155263233},{"x":33.11545195869231,"P":7,"l":-0.8880781100175295},{"x":33.11545195869231,"P":11,"l":-0.7280323749076538},{"x":33.11545195869231,"P":13,"l":-0.8276228101107836},{"x":33.11545195869231,"P":17,"l":-0.709518206504594},{"x":33.11545195869231,"P":19,"l":-0.48044785540902185},{"x":33.11545195869231,"P":23,"l":-0.2719000787188616},{"x":33.11545195869231,"P":29,"l":-0.20445889230789588},{"x":33.11545195869231,"P":31,"l":-1.0383362601460686e-14},{"x":54.598150033144236,"P":5,"l":-1.3364045492593701},{"x":54.598150033144236,"P":7,"l":-1.0330864370048154},{"x":54.598150033144236,"P":11,"l":-1.0509485331389725},{"x":54.598150033144236,"P":13,"l":-0.8875409954326748},{"x":54.598150033144236,"P":17,"l":-1.1480620315146761},{"x":54.598150033144236,"P":19,"l":-0.8779414855977631},{"x":54.598150033144236,"P":23,"l":-0.8450198841619508},{"x":54.598150033144236,"P":29,"l":-0.6782074228050202},{"x":54.598150033144236,"P":31,"l":-0.6810501073426405},{"x":54.598150033144236,"P":37,"l":-0.5992158778695915},{"x":54.598150033144236,"P":41,"l":-0.47959024124745714},{"x":54.598150033144236,"P":43,"l":-0.318029294249124},{"x":54.598150033144236,"P":47,"l":-0.02361894291140387},{"x":54.598150033144236,"P":53,"l":-2.2297341011193548e-14}],"verdict":"NEG","rec":"compute/receipts/2026-10-31_kerr_235"};
+const D = {"nodes":{"RH.Thesis.Kerr.gammaFactor_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Kerr.rsTheta_hasDerivAt":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.B.theta_eq_rsTheta_add_int":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":true,"d":false,"e":false,"l":true,"ro":[]},"RH.Counting.C.hardy_real":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.zeta_critical_polar":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.zeta_critical_zero_iff_hardyZ":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Counting.C.Zr_eq_amp_mul_hardyZ":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Hardy.hardy_zeta":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.BerryKeating.Plancherel.throat_spectral_gamma":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Throat.throatN":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Throat.throatN_pair":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Throat.throatN_posDef":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.Throat.throat":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.FoldOrbits.rungDefinite_iff_completed":{"o":false,"d":false,"e":false,"l":false,"ro":[]}},"A":[{"x":2.9899999999922406,"l":1.1153866608229457e-12},{"x":4.4816890703380645,"l":9.996518273996176e-11},{"x":7.38905609893065,"l":-0.00882290793265834},{"x":12.182493960703473,"l":-0.534047325155818},{"x":20.085536923187668,"l":-0.8438364724331324},{"x":33.11545195869231,"l":-1.0994882155263233},{"x":54.598150033144236,"l":-1.3364045492593701}],"B":[{"x":7.38905609893065,"P":5,"l":-0.00882290793265834},{"x":7.38905609893065,"P":7,"l":-3.8403665326667945e-16},{"x":12.182493960703473,"P":5,"l":-0.534047325155818},{"x":12.182493960703473,"P":7,"l":-0.15754077517642562},{"x":12.182493960703473,"P":11,"l":-4.6854052737828766e-15},{"x":20.085536923187668,"P":5,"l":-0.8438364724331324},{"x":20.085536923187668,"P":7,"l":-0.6152358211204771},{"x":20.085536923187668,"P":11,"l":-0.4777873527726385},{"x":20.085536923187668,"P":13,"l":-0.25866016185730434},{"x":20.085536923187668,"P":17,"l":-0.12687269032977058},{"x":20.085536923187668,"P":19,"l":-4.475388081716714e-15},{"x":33.11545195869231,"P":5,"l":-1.0994882155263233},{"x":33.11545195869231,"P":7,"l":-0.8880781100175295},{"x":33.11545195869231,"P":11,"l":-0.7280323749076538},{"x":33.11545195869231,"P":13,"l":-0.8276228101107836},{"x":33.11545195869231,"P":17,"l":-0.709518206504594},{"x":33.11545195869231,"P":19,"l":-0.48044785540902185},{"x":33.11545195869231,"P":23,"l":-0.2719000787188616},{"x":33.11545195869231,"P":29,"l":-0.20445889230789588},{"x":33.11545195869231,"P":31,"l":-1.0383362601460686e-14},{"x":54.598150033144236,"P":5,"l":-1.3364045492593701},{"x":54.598150033144236,"P":7,"l":-1.0330864370048154},{"x":54.598150033144236,"P":11,"l":-1.0509485331389725},{"x":54.598150033144236,"P":13,"l":-0.8875409954326748},{"x":54.598150033144236,"P":17,"l":-1.1480620315146761},{"x":54.598150033144236,"P":19,"l":-0.8779414855977631},{"x":54.598150033144236,"P":23,"l":-0.8450198841619508},{"x":54.598150033144236,"P":29,"l":-0.6782074228050202},{"x":54.598150033144236,"P":31,"l":-0.6810501073426405},{"x":54.598150033144236,"P":37,"l":-0.5992158778695915},{"x":54.598150033144236,"P":41,"l":-0.47959024124745714},{"x":54.598150033144236,"P":43,"l":-0.318029294249124},{"x":54.598150033144236,"P":47,"l":-0.02361894291140387},{"x":54.598150033144236,"P":53,"l":-2.2297341011193548e-14}],"verdict":"NEG","rec":"compute/receipts/2026-10-31_kerr_235"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
@@ -639,8 +664,78 @@ $('aplay').addEventListener('click', () => { if ($('aplay').textContent === 'Pau
   $('aplay').textContent = 'Pause'; if (TA >= 169.9) TA = 0; let last = performance.now();
   const step = now => { TA = Math.min(170, TA + (now - last) / 1000 * 1.2); last = now; $('as').value = TA; renderArrows(); if (TA < 170) APLAY = requestAnimationFrame(step); else $('aplay').textContent = 'Play'; };
   APLAY = requestAnimationFrame(step); });
+// ---------- the Kerr factor across dimensions ----------
+let DKD = 1, DKU = 0, DKANIM = 0, DKLOOP = false, DKPLAY = 0;
+const kD = (D, t) => digammaRe(D / 4, t / 2) - LNPI;
+const DSTAR = (() => { let a = 1, b = 32; for (let i = 0; i < 60; i++){ const m = (a + b) / 2; if (kD(m, 0) < 0) a = m; else b = m; } return (a + b) / 2; })();
+function dkTstar(D){ if (kD(D, 0) >= 0) return null; let a = 0, b = 60; for (let i = 0; i < 60; i++){ const m = (a + b) / 2; if (kD(D, m) < 0) a = m; else b = m; } return (a + b) / 2; }
+function dkFourier(D, x){ // c_D ∫ |Γ(D/4 + it/2)|² cos(xt) dt, c_D = 2^{D/2−1}/(2π Γ(D/2)); should equal sech(x)^{D/2}
+  const lg0 = lgam(D / 2, 0)[0], h = 0.01, T = 160; let s = 0; for (let i = 0; i <= T / h; i++){ const t = i * h, w = (i === 0 ? 0.5 : 1); s += w * Math.exp(2 * lgam(D / 4, t / 2)[0]) * Math.cos(x * t); }
+  return 2 * s * h * Math.exp((D / 2 - 1) * Math.log(2) - Math.log(TAU) - lg0); }
+function renderDkFacts(){
+  $('dk-facts').innerHTML = `<div>${ref('RH.BerryKeating.Plancherel.throat_spectral_gamma')}: 1/√cosh x = (√2/(4π√π))∫|Γ(¼ + it/2)|² cos(xt) dt, the D = 1 throat and its spectrum, the Kerr factor's size.
+      ${ref('RH.Thesis.Throat.throatN')} and ${ref('RH.Thesis.Throat.throatN_pair')}: the throat of the D-dimensional Gaussian is ⟨ξ_D|U_x|ξ_D⟩ = (1/√cosh x)<sup>D</sup> = sech(x)<sup>D/2</sup>; ${ref('RH.Thesis.Throat.throatN_posDef')}: it is positive-definite in every dimension.</div>
+    <div>${ref('RH.Thesis.Kerr.gammaFactor_polar')} and ${ref('RH.Thesis.Kerr.rsTheta_hasDerivAt')}: at D = 1 the factor is √throat·e<sup>i(θ + (t/2) log π)</sup> and θ′ = k/2. ${ref('RH.FoldOrbits.rungDefinite_iff_completed')}: a rung's completed spectrum
+      (2π)<sup>−w</sup>Γ(w)·ζ(w)ζ(w − D/2 + 1) is read on its corner line w = D/4 + it, where its Γ-factor is the dimension-D Kerr factor. The Fourier pair for general D is the classical
+      ∫sech(x)<sup>a</sup>e<sup>ixt</sup>dx = 2<sup>a−1</sup>|Γ((a + it)/2)|²/Γ(a) with a = D/2, checked numerically below; at D = 1 it is the sealed statement.</div>`; }
+function renderDk(){
+  $('dkdv').textContent = DKD.toFixed(2);
+  $('dkseg').innerHTML = [1, 2, 4, 8, 16, 24, 32].map(d => `<button type="button" class="${Math.abs(DKD - d) < 0.01 ? 'on' : ''}" data-d="${d}">${d}</button>`).join('');
+  $('dkseg').querySelectorAll('button').forEach(b => b.onclick = () => { cancelAnimationFrame(DKPLAY); DKD = +b.dataset.d; $('dkd').value = DKD; renderDk(); });
+  const D = DKD, T = 40, N = 1600, l0 = lgam(D / 4, 0)[0], ts = TAU, tstar = dkTstar(D);
+  const pt = t => { const [lr, li] = lgam(D / 4, t / 2); return [l0 - lr, li - t / 2 * LNPI]; };   // radius, angle θ_D(t)
+  const box = $('c-dkspiral'), W = Math.max(280, Math.min(box.clientWidth, 560)), H = W, c = W / 2, rmax = l0 - lgam(D / 4, T / 2)[0], sc = (W / 2 - 16) / rmax;
+  const XY = (rho, th) => [c + sc * rho * Math.cos(th), c - sc * rho * Math.sin(th) * (1 - 2 * DKU)];
+  const seg = (t0, t1, col, w, op) => { let d = ''; for (let i = 0; i <= N / 2; i++){ const t = t0 + (t1 - t0) * i / (N / 2), [rho, th] = pt(t), [x, y] = XY(rho, th); d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } return `<path d="${d}" style="fill:none;stroke:${col};stroke-width:${w};opacity:${op}"/>`; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><line x1="8" x2="${W - 8}" y1="${c}" y2="${c}" style="stroke:var(--muted);stroke-dasharray:2 4;opacity:.6"/>`;
+  s += seg(0, -T, 'var(--muted)', 1.2, 0.55);
+  if (tstar){ s += seg(0, tstar, 'var(--div-neg)', 2, 1); s += seg(tstar, T, 'var(--arch)', 1.5, 1); } else s += seg(0, T, 'var(--arch)', 1.5, 1);
+  s += `<circle cx="${c}" cy="${c}" r="3" style="fill:var(--ink)"/>`;
+  if (DKU > 0.001) s += `<text x="10" y="18" class="lbl" style="font-weight:650">t ↦ −t: ${(100 * DKU).toFixed(0)}% of the way${Math.abs(DKU - 0.5) < 0.03 ? ': flat on the axis, the two branches meet' : ''}</text>`;
+  box.innerHTML = s + '</svg>';
+  $('dk-cap').textContent = `D = ${D.toFixed(2)}: angle θ_D(t) = arg Γ(D/4 + it/2) − (t/2) log π, distance ln|Γ(D/4)| − ln|Γ(D/4 + it/2)|` + (tstar ? `; backward until t = ${tstar.toFixed(3)}` : '; no backward stretch');
+  // k_D(0) against D
+  const b2 = $('c-dkk0'), W2 = Math.max(260, b2.clientWidth), H2 = 170, m = {l: 40, r: 12, t: 10, b: 28}, f = frame(W2, H2, m, [1, 32], [-5.6, 1.6], {xt: [1, 4, 8, 16, 24, 32], xlab: 'D'});
+  const kp = []; for (let i = 0; i <= 200; i++){ const d = 1 + 31 * i / 200; kp.push([d, kD(d, 0)]); }
+  let t2 = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + `<path d="${path(kp, f.sx, f.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.8"/>`;
+  t2 += `<circle cx="${f.sx(DSTAR)}" cy="${f.sy(0)}" r="4" style="fill:var(--ink)"/><text x="${f.sx(DSTAR) + 6}" y="${f.sy(0) - 6}" class="lbl halo" style="font-size:11px">D* = ${DSTAR.toFixed(3)}</text>`;
+  t2 += `<circle cx="${f.sx(D)}" cy="${f.sy(kD(D, 0))}" r="5.5" style="fill:var(--arch);stroke:var(--panel);stroke-width:1.5"/>`;
+  b2.innerHTML = t2 + '</svg>';
+  // throat in t
+  const b3 = $('c-dkthroat'), W3 = Math.max(260, b3.clientWidth), H3 = 210, m3 = {l: 44, r: 12, t: 10, b: 28}, f3 = frame(W3, H3, m3, [0, T], [-30, 0.5], {xlab: 't', yt: [-30, -20, -10, 0]});
+  const thr = (d, t) => 2 * (lgam(d / 4, t / 2)[0] - lgam(d / 4, 0)[0]) / Math.LN10, p1 = [], pd = [];
+  for (let i = 0; i <= 200; i++){ const t = T * i / 200; p1.push([t, Math.max(-30, thr(1, t))]); pd.push([t, Math.max(-30, thr(D, t))]); }
+  let t3 = `<svg viewBox="0 0 ${W3} ${H3}">` + f3.s.replace(/text-anchor="end">(−?\d+)<\/text>/g, (mm, v) => 'text-anchor="end">10<tspan baseline-shift="super" font-size="8">' + v + '</tspan></text>');
+  t3 += `<path d="${path(p1, f3.sx, f3.sy)}" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/><path d="${path(pd, f3.sx, f3.sy)}" style="fill:none;stroke:var(--arch);stroke-width:2"/>`;
+  b3.innerHTML = t3 + '</svg>';
+  // throat in x
+  const b4 = $('c-dkx'), W4 = Math.max(260, b4.clientWidth), f4 = frame(W4, H3, m3, [-4, 4], [0, 1.05], {xlab: 'x'}), q1 = [], qd = [];
+  for (let i = 0; i <= 200; i++){ const x = -4 + 8 * i / 200; q1.push([x, Math.pow(1 / Math.cosh(x), 0.5)]); qd.push([x, Math.pow(1 / Math.cosh(x), D / 2)]); }
+  b4.innerHTML = `<svg viewBox="0 0 ${W4} ${H3}">` + f4.s + `<path d="${path(q1, f4.sx, f4.sy)}" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/><path d="${path(qd, f4.sx, f4.sy)}" style="fill:none;stroke:var(--arch);stroke-width:2"/></svg>`;
+  const fx = dkFourier(D, 0.7), ex = Math.pow(1 / Math.cosh(0.7), D / 2), thmin = tstar ? pt(tstar)[1] : 0;
+  $('dk-stats').innerHTML = [[D.toFixed(2), 'dimension D'], [tstar ? tstar.toFixed(3) : 'none', 'end of the backward stretch t*_D'], [tstar ? thmin.toFixed(3) : '—', 'θ_D at its lowest'],
+    [kD(D, 0).toFixed(3), 'k_D(0) = ψ(D/4) − log π'], [Math.abs(fx - ex).toExponential(1), 'Fourier check at x = 0.7: |c_D∫|Γ|²cos − sech^(D/2)|']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('dk-note').innerHTML = `What changes with D: the factor's size falls more slowly (the t-throat widens) while the x-throat sech(x)<sup>D/2</sup> narrows, as a Fourier pair must; and the backward stretch, which at D = 1
+    runs to t = 6.29, shortens until it vanishes at D* = ${DSTAR.toFixed(3)}, where ψ(D/4) = log π. What the flip does: Γ(D/4 − it/2) is the conjugate of Γ(D/4 + it/2), so the t ≤ 0 branch is the mirror image of the
+    t ≥ 0 one; <b>Flip</b> folds one onto the other through the real axis, reversing the turning direction, while both throat charts stay put. The dimensions where this matters on the other pages: 8 (E8),
+    16 (D16⁺), 24 (Leech), 32; D = 1 is ζ's own factor.`; }
+$('dkd').addEventListener('input', e => { cancelAnimationFrame(DKPLAY); DKD = +e.target.value; renderDk(); });
+$('dkplay').addEventListener('click', () => { cancelAnimationFrame(DKPLAY); const t0 = performance.now(); let last = 0;
+  const step = now => { const a = Math.min(1, (now - t0) / 14000), e = 0.5 - 0.5 * Math.cos(2 * Math.PI * a); if (now - last > 40 || a === 1){ last = now; DKD = 1 + 31 * e; $('dkd').value = DKD; renderDk(); } if (a < 1) DKPLAY = requestAnimationFrame(step); };
+  DKPLAY = requestAnimationFrame(step); });
+const dkStop = () => { if (DKLOOP){ DKLOOP = false; $('dkloop').textContent = 'Keep flipping'; $('dkloop').classList.remove('on'); } cancelAnimationFrame(DKANIM); };
+$('dkflip').addEventListener('click', () => { dkStop(); const from = DKU > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now(); let last = 0;
+  const step = now => { const a = Math.min(1, (now - t0) / 2000); if (now - last > 30 || a === 1){ last = now; DKU = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * a)); renderDk(); } if (a < 1) DKANIM = requestAnimationFrame(step); };
+  DKANIM = requestAnimationFrame(step); });
+$('dkloop').addEventListener('click', () => { const on = !DKLOOP; dkStop(); if (!on) return; DKLOOP = true; $('dkloop').textContent = 'Stop flipping'; $('dkloop').classList.add('on');
+  const t0 = performance.now() - Math.acos(1 - 2 * DKU) / Math.PI * 2000; let last = 0;
+  const step = now => { if (now - last > 33){ last = now; DKU = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 2000); renderDk(); } if (DKLOOP) DKANIM = requestAnimationFrame(step); };
+  DKANIM = requestAnimationFrame(step); });
+
+renderDkFacts(); renderDk();
 renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderAllText(); renderHeat(); renderLine();
-let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderSpiral(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderDk(); renderSpiral(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderHeat(); renderLine(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>

@@ -427,7 +427,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="cap" id="e8flip-cap"></div></div>
   </div>
   <div class="chart" style="margin-top:14px"><h4>The E series inside E8, and the morphs between them</h4><div class="cap" id="ch-cap"></div>
-    <div class="controls" style="margin:4px 0 8px"><span class="seg" id="chseg"></span><button class="btn" id="chwalk" type="button">Walk the chain</button></div>
+    <div class="controls" style="margin:4px 0 8px"><span class="seg" id="chseg"></span><button class="btn" id="chwalk" type="button">Walk the chain</button><button class="btn" id="chflip" type="button">Flip in one mirror</button><button class="btn" id="chfloop" type="button">Keep flipping</button></div>
+    <div class="cap" id="chflip-cap"></div>
     <div class="grid-sp"><div class="cvwrap" id="w-ch"><canvas class="pc" id="c-ch"></canvas></div>
       <div><div id="c-chdyn"></div><div class="stats" id="ch-stats" style="margin-top:10px"></div><p class="note" id="ch-note"></p></div></div>
   </div>
@@ -762,11 +763,26 @@ const CHPOS = Array(240).fill(null).map(() => [0, 0]), CHA = Array(240).fill(0);
 CH[0].idx.forEach((k, t) => { CHPOS[k] = CH[0].xy[t].slice(); CHA[k] = 1; });
 function chState(){ if (!CHFROM || CHU >= 1) return {pos: CHPOS, a: CHA};
   const e = 0.5 - 0.5 * Math.cos(Math.PI * CHU); return {pos: CHPOS.map((p, i) => [CHFROM.pos[i][0] + (p[0] - CHFROM.pos[i][0]) * e, CHFROM.pos[i][1] + (p[1] - CHFROM.pos[i][1]) * e]), a: CHA.map((x, i) => CHFROM.a[i] + (x - CHFROM.a[i]) * e)}; }
-function chGo(j){ const st = chState(); CHFROM = {pos: st.pos.map(p => p.slice()), a: st.a.slice()}; const T = CH[j], inT = new Map(T.idx.map((k, t) => [k, T.xy[t]]));
+const E8KEY = new Map(D.e8r.map((v, k) => [v.join(','), k]));
+let CHAT = null, CHNF = 0, CHFL = false, CHFT = 0;   // CHAT[k]: which root the particle k currently sits on; CHNF: flips in the current group
+function chXY(S){ return new Map(S.idx.map((k, t) => [k, S.xy[t]])); }
+function chFlipCap(){ const S = CH[CHI], n = S.nodes.length; if (!S.idx.length) return `${S.name} has no roots: nothing to flip.`;
+  if (!S.h) return `${CHNF} flips in the mirrors of ${S.name} = ${S.comp}: the roots trade places, but a reducible system has no single Coxeter turn.`;
+  const full = Math.floor(CHNF / n); return CHNF === 0 ? `Each flip reflects ${S.name} in one of its ${n} mirrors; ${n} flips make a Coxeter element, a turn of 360°/${S.h} = ${(360 / S.h).toFixed(0)}°.`
+    : `${CHNF} flips: ${full} Coxeter element${full === 1 ? '' : 's'} of ${S.name} (${n} flips each), so the picture has turned ${full} × ${(360 / S.h).toFixed(0)}° = ${(full * 360 / S.h).toFixed(0)}°` + (CHNF % n ? `, plus ${CHNF % n} into the next` : '') + (CHNF > 0 && CHNF % (n * S.h) === 0 ? `; ${n * S.h} flips = ${S.h} Coxeter elements, a full turn: back to the start` : ''); }
+function chFlip(done){ const S = CH[CHI], n = S.nodes.length; if (!S.idx.length){ if (done) setTimeout(done, 300); return; }
+  if (!CHAT) CHAT = new Map(S.idx.map(k => [k, k]));
+  const node = S.nodes[n - 1 - (CHNF % n)], xy = chXY(S), st = chState(); CHFROM = {pos: st.pos.map(p => p.slice()), a: st.a.slice()};
+  for (const k of S.idx){ const r = CHAT.get(k), img = E8KEY.get(e8refl(node, D.e8r[r]).join(',')); CHAT.set(k, img); CHPOS[k] = xy.get(img).slice(); }
+  CHU = 0; cancelAnimationFrame(CHANIM); const t0 = performance.now();
+  const step = now => { CHU = Math.min(1, (now - t0) / 650); drawChain(); if (CHU < 1) CHANIM = requestAnimationFrame(step); else { CHNF++; $('chflip-cap').textContent = chFlipCap(); if (done) done(); } };
+  CHANIM = requestAnimationFrame(step); }
+function chStopFlip(){ CHFL = false; clearTimeout(CHFT); $('chfloop').textContent = 'Keep flipping'; $('chfloop').classList.remove('on'); }
+function chGo(j){ chStopFlip(); CHAT = null; CHNF = 0; const st = chState(); CHFROM = {pos: st.pos.map(p => p.slice()), a: st.a.slice()}; const T = CH[j], inT = new Map(T.idx.map((k, t) => [k, T.xy[t]]));
   for (let i = 0; i < 240; i++){ if (inT.has(i)){ CHPOS[i] = inT.get(i).slice(); if (CHFROM.a[i] < 0.02) CHFROM.pos[i] = CHPOS[i].slice(); CHA[i] = 1; } else { CHPOS[i] = CHFROM.pos[i].slice(); CHA[i] = 0; } }
   CHI = j; CHU = 0; cancelAnimationFrame(CHANIM); const t0 = performance.now();
   const step = now => { CHU = Math.min(1, (now - t0) / 1100); drawChain(); if (CHU < 1) CHANIM = requestAnimationFrame(step); else renderChainSide(); };
-  CHANIM = requestAnimationFrame(step); renderChainSide(); }
+  CHANIM = requestAnimationFrame(step); renderChainSide(); $('chflip-cap').textContent = chFlipCap(); }
 function drawChain(){
   const wrap = $('w-ch'), W = Math.max(240, Math.min(wrap.clientWidth, 460)), dpr = window.devicePixelRatio || 1, cv = $('c-ch'), c = W / 2, R = W / 2 - 14;
   if (cv.width !== Math.round(W * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); cv.style.width = W + 'px'; cv.style.height = W + 'px'; wrap.style.width = W + 'px'; wrap.style.margin = '0 auto'; }
@@ -807,7 +823,10 @@ function renderChainSide(){
     and T<sub>2,3,6</sub> is the affine Ẽ8; at k = 7 it is hyperbolic, Klein's (2,3,7), and T<sub>2,3,7</sub> is E10 (classical; the triangles are on the <a href="flow.html#tri-s">flow page</a>).
     The morph keeps each root's identity: roots that stay glide from the bigger group's picture into the smaller one's, and the rest fade out.`; }
 function chStopWalk(){ CHWALK = false; clearTimeout(CHWT); $('chwalk').textContent = 'Walk the chain'; $('chwalk').classList.remove('on'); }
-$('chwalk').addEventListener('click', () => { if (CHWALK){ chStopWalk(); return; } CHWALK = true; $('chwalk').textContent = 'Stop'; $('chwalk').classList.add('on'); let dir = CHI === CH.length - 1 ? -1 : 1;
+$('chflip').addEventListener('click', () => { chStopWalk(); chStopFlip(); if (CHU < 1) return; chFlip(); });
+$('chfloop').addEventListener('click', () => { if (CHFL){ chStopFlip(); return; } chStopWalk(); CHFL = true; $('chfloop').textContent = 'Stop flipping'; $('chfloop').classList.add('on');
+  const go = () => { if (!CHFL) return; CHFT = setTimeout(() => { if (CHFL) chFlip(go); }, 120); }; if (CHU >= 1) chFlip(go); else go(); });
+$('chwalk').addEventListener('click', () => { chStopFlip(); if (CHWALK){ chStopWalk(); return; } CHWALK = true; $('chwalk').textContent = 'Stop'; $('chwalk').classList.add('on'); let dir = CHI === CH.length - 1 ? -1 : 1;
   const next = () => { if (!CHWALK) return; if (CHI + dir < 0 || CHI + dir >= CH.length) dir = -dir; chGo(CHI + dir); CHWT = setTimeout(next, 2300); }; next(); });
 
 function renderStrips(){
@@ -1453,7 +1472,7 @@ $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
 function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
-renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
