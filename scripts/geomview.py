@@ -27,6 +27,12 @@ NAMED = [
     'RH.WalkAngle.tree_eq_two_sqrt_iff', 'RH.WalkAngle.re_eq_half_of_real_of_lt', 'RH.WalkAngle.gap_eq_angle',
     'RH.WalkAngle.magic_angle', 'RH.WalkAngle.gap_three', 'RH.Stitch.TransferStep.widen_core',
     'RH.DLadder.ZE8_eq_zeta', 'RH.E8Absorption.hasMellin_P8_epstein', 'RH.Counting.C.hardy_real',
+    'RH.FoldOrbits.spinAxis_eight', 'RH.FoldOrbits.spinAxis_sixteen', 'RH.FoldOrbits.spinAxis_twentyfour', 'RH.FoldOrbits.threeAxes_equidistant',
+    'RH.FoldOrbits.threeAxes_merge_iff', 'RH.FoldOrbits.rungM_eq_spin', 'RH.FoldOrbits.cuspLine_eq_midpoint', 'RH.FoldOrbits.orbitLines_onAxis',
+    'RH.FoldOrbits.midpoint_mem_orbitLines_iff', 'RH.FoldOrbits.rh_iff_no_badRung', 'RH.FoldOrbits.foldStep_iff_rh', 'RH.FoldOrbits.discriminant_axes',
+    'RH.FoldOrbits.discriminant_funcEq', 'RH.CascadeBridge.D16Rung.ZPair_eq_zeta', 'RH.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta',
+    'RH.LadderRing.leechForm_apply', 'RH.LadderRing.leech_values', 'Thermo47.leech_shells', 'RH.Doubling.E4_pow_four_decomp',
+    'RH.Doubling.E4_pow_four_cusp_component', 'RH.Doubling.finrank_weight_sixteen',
 ]
 
 
@@ -188,7 +194,10 @@ def main():
     exps = [1, 7, 11, 13, 17, 19, 23, 29]
     expect = sorted([-1.0, 1.0] + [2 - 2 * math.cos(m * math.pi / 30) for m in exps])
     assert max(abs(x - y) for x, y in zip(eig, expect)) < 1e-9, (eig, expect)
-    data = {'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
+    lv = R['RH.LadderRing.leech_values']['concl']
+    leech = [int(x) for x in re.search(r'=\s*\[([0-9,\s]+)\]', lv).group(1).split(',')]
+    assert leech[:3] == [1, 0, 196560], leech
+    data = {'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'counts': counts}
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
@@ -196,7 +205,7 @@ def main():
         f.write(TEMPLATE.replace('/*__DATA__*/', blob))
     print(f'geomview: {len(NAMED) - len(missing)} named statements found, missing: {missing or "none"}; E8 roots {len(e8r)} '
           f'(8 rings of 30 in the Coxeter plane), D4 roots {len(d4r)}; A0 spectrum {sum(x < 0 for x in eig)} negative, '
-          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; E8 shells n = 1..4 {list(counts.values())} = 240·σ₃(n); WeilCohnElkies statements {wce}; '
+          f'{sum(x > 0 for x in eig)} positive, matches the E8 exponents; E8 shells n = 1..4 {list(counts.values())} = 240·σ₃(n); Leech coefficients from leech_values {len(leech)}; WeilCohnElkies statements {wce}; '
           f'wrote dag/viewer/geometry.html ({os.path.getsize(out) // 1024} KB)')
 
 
@@ -309,7 +318,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#fan-s">Fan</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -366,6 +375,29 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     </div>
   </div>
   <p class="note" id="sh-note"></p>
+</section>
+
+<section id="fan-s">
+  <h2>The dimension fan</h2>
+  <p class="lede">Write w = s/2. For an even unimodular lattice in dimension D, and for the Z² and Z⁴ rungs, ζ's zeros walk on two lines: Re w = ½,
+  the photon line, and the spin axis Re w = (D − 1)/2, ζ's copy. The two are mirror images in the middle line Re w = D/4, where the zeros of cusp forms sit.
+  The three lines are equally spaced and meet only at D = 2. Up to D = 16 the middle line is empty and the spectrum is ζ alone; at D = 24 Ramanujan's Δ
+  arrives on it (Leech), and at D = 32 the cusp form ΔE₄. Slide β to put a zero of ζ off the line: its copies cross the middle line at D = 4β, inside the band
+  2 &lt; D ≤ 4, and RH says no such crossing happens.</p>
+  <div class="card facts" id="fan-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="fb">a zero of ζ at β + iγ, with β = <b id="fbv"></b></label><input id="fb" type="range" min="0.5" max="0.95" step="0.005" value="0.5"></div>
+    <div><span style="font-size:13px;color:var(--muted);margin-right:8px">lattice</span><span class="seg" id="fseg"></span></div>
+  </div></div>
+  <div class="chart"><h4>Re w against the dimension D</h4><div class="cap" id="fan-cap"></div><div id="c-fan"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>ζ's lines: ½ and (D − 1)/2</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--c2) 0 5px,transparent 5px 8px)"></span>the middle line D/4: cusp forms</span>
+      <span><span class="sw" style="background:var(--div-neg)"></span>the four lines of a zero at β, when β ≠ ½</span><span><span class="chip" style="background:var(--band)"></span>2 &lt; D ≤ 4, where an off-line zero would cross</span></div></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4 id="fs-h"></h4><div class="cap" id="fs-cap"></div><div id="c-fstrip"></div>
+      <div class="legend" id="fs-legend"></div></div>
+    <div class="chart"><h4>Leech's shells, from τ</h4><div class="cap">Θ<sub>Leech</sub> = Θ<sub>E8</sub>³ − 720Δ, so shell n holds (65520/691)(σ₁₁(n) − τ(n)) vectors</div><div id="leech-table"></div></div>
+  </div>
+  <p class="note" id="fan-note"></p>
 </section>
 
 <section id="hod-s">
@@ -660,6 +692,89 @@ function renderShells(){
     spins p<sup>±3/2</sup> never balanced, far outside the band [−2, 2] where the Hecke numbers of a weight-4 cusp form would have to lie: a photon at every prime, like q + 1 on the cusp page.
     For SL₂(ℤ) there is no cusp form of weight 4 at all (classical), so E8's theta function is pure photon, and its spectrum carries ζ and nothing else: ζ(w)ζ(w − 3).`; }
 
+// ---------- the dimension fan ----------
+// τ(n) exactly, from q dΔ/dq = E₂Δ: (n − 1)τ(n) = −24 Σ_{m<n} σ₁(m) τ(n − m)
+const NTAU = 320, TAUB = [0n, 1n]; { const s1 = [0n]; for (let m = 1; m <= NTAU; m++){ let v = 0n; for (let k = 1; k <= m; k++) if (m % k === 0) v += BigInt(k); s1.push(v); }
+  for (let n = 2; n <= NTAU; n++){ let acc = 0n; for (let m = 1; m < n; m++) acc += s1[m] * TAUB[n - m]; TAUB.push(-24n * acc / BigInt(n - 1)); } }
+const TAUN = TAUB.map(Number);
+const DE4 = [0]; for (let n = 1; n <= NTAU; n++){ let v = 0; for (let m = 0; m < n; m++) v += (m ? 240 * sig3(m) : 1) * TAUN[n - m]; DE4.push(v); }   // ΔE₄ = Σ a(n)qⁿ
+// a cusp form f of weight k on SL₂(ℤ): Λ(s) = (2π)^{−s}Γ(s)L(f, s) = ∫₀^∞ f(iy) y^{s−1} dy, rotated to the rays arg z = ±φ, |z| ≥ 1
+function cuspLine(a, k, T, dt){ const del = 0.3, phi = Math.PI / 2 - del, cph = Math.cos(phi), sph = Math.sin(phi), h = 0.01, R = 34, M = Math.round((R - 1) / h);
+  const zr = new Float64Array(M + 1), zi = new Float64Array(M + 1), lr = new Float64Array(M + 1);
+  for (let j = 0; j <= M; j++){ const r = 1 + j * h; let fr = 0, fi = 0;
+    for (let n = 1; n <= 60; n++){ const e = Math.exp(-TAU * n * r * cph); if (e * Math.abs(a[n]) < 1e-300) continue; const ang = -TAU * n * r * sph; fr += a[n] * e * Math.cos(ang); fi += a[n] * e * Math.sin(ang); }
+    const w = (j === 0 || j === M ? 1 : j % 2 ? 4 : 2) * h / 3, m = w * Math.pow(r, k / 2 - 1); zr[j] = fr * m; zi[j] = fi * m; lr[j] = Math.log(r); }
+  const NT = Math.round(T / dt), out = new Float64Array(NT + 1), cr = Float64Array.from(zr), ci = Float64Array.from(zi), rr = lr.map(l => Math.cos(dt * l)), ri = lr.map(l => Math.sin(dt * l));
+  for (let it = 0; it <= NT; it++){ const t = it * dt; let Sr = 0, Si = 0; for (let j = 0; j <= M; j++){ Sr += cr[j]; Si += ci[j]; const nr = cr[j] * rr[j] - ci[j] * ri[j]; ci[j] = cr[j] * ri[j] + ci[j] * rr[j]; cr[j] = nr; }
+    // Λ(k/2 + it) = 2 Re[e^{iφ(k/2 + it)} S];  Z_f(t) = Λ (2π)^{k/2} / |Γ(k/2 + it)|, real, |Z_f| = |L(f, k/2 + it)|
+    const ang = phi * k / 2, lam = 2 * (Math.cos(ang) * Sr - Math.sin(ang) * Si), lg = -phi * t + (k / 2) * Math.log(TAU) - lgam(k / 2, t)[0];
+    out[it] = lam * Math.exp(lg); }
+  return out; }
+function zerosFromGrid(Z, dt){ const z = []; for (let i = 1; i < Z.length; i++) if (Z[i - 1] * Z[i] < 0) z.push((i - 1 + Z[i - 1] / (Z[i - 1] - Z[i])) * dt); return z; }
+const FDT = 0.01, FT = 40, ZDEL = cuspLine(TAUN, 12, FT, FDT), ZDE4 = cuspLine(DE4, 16, FT, FDT), ZDELz = zerosFromGrid(ZDEL, FDT), ZDE4z = zerosFromGrid(ZDE4, FDT);
+const LATS = [{D: 2, name: 'Z²', mid: 'chi'}, {D: 4, name: 'Z⁴', mid: 'factor'}, {D: 8, name: 'E8', mid: null}, {D: 16, name: 'D16⁺', mid: null}, {D: 24, name: 'Leech', mid: 'delta'}, {D: 32, name: 'E8⁴, BW32', mid: 'de4'}];
+let FB = 0.5, FL = 4;
+function renderFanFacts(){
+  $('fan-facts').innerHTML = `<div>${ref('RH.FoldOrbits.rungM_eq_spin')}: the photon part of a weight-D/2 theta function carries ζ(w)·ζ(w − ((D − 1)/2 − ½)), so ζ's zeros sit on Re w = ½ and on the spin axis (D − 1)/2:
+      ${ref('RH.FoldOrbits.spinAxis_eight')} 7/2, ${ref('RH.FoldOrbits.spinAxis_sixteen')} 15/2, ${ref('RH.FoldOrbits.spinAxis_twentyfour')} 23/2.</div>
+    <div>${ref('RH.FoldOrbits.cuspLine_eq_midpoint')}: the cusp forms' line is the midpoint D/4; ${ref('RH.FoldOrbits.threeAxes_equidistant')}: the three lines are equally spaced; ${ref('RH.FoldOrbits.threeAxes_merge_iff')}: any two of them meet only at D = 2.</div>
+    <div>${ref('RH.CascadeBridge.D16Rung.ZPair_eq_zeta')}: E8 ⊕ E8 (the theta of D16⁺ too) has spectrum 480·2<sup>−w</sup>ζ(w)ζ(w − 7), ζ alone; ${ref('RH.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta')}.
+      ${ref('RH.LadderRing.leechForm_apply')}: Θ<sub>Leech</sub> = Θ<sub>E8</sub>³ − 720Δ; ${ref('RH.FoldOrbits.discriminant_axes')} and ${ref('RH.FoldOrbits.discriminant_funcEq')}: Δ's reflection is s ↦ 12 − s, centre 6 = 24/4.
+      ${ref('RH.Doubling.E4_pow_four_decomp')} and ${ref('RH.Doubling.E4_pow_four_cusp_component')}: E₄⁴ = E₁₆ + (3456000/3617)ΔE₄, a nonzero cusp part; ${ref('RH.Doubling.finrank_weight_sixteen')}: weight 16 has exactly these two directions.</div>
+    <div>${ref('RH.FoldOrbits.orbitLines_onAxis')}: a zero on the line occupies only ½ and the spin axis; ${ref('RH.FoldOrbits.midpoint_mem_orbitLines_iff')}: a zero at β meets the middle line exactly at D = 4β or 4(1 − β);
+      ${ref('RH.FoldOrbits.rh_iff_no_badRung')} and ${ref('RH.FoldOrbits.foldStep_iff_rh')}: RH holds exactly when no such crossing falls in 2 &lt; D ≤ 4.</div>`; }
+function renderFan(){
+  $('fbv').textContent = FB.toFixed(3);
+  $('fseg').innerHTML = LATS.map((L, i) => `<button type="button" class="${i === FL ? 'on' : ''}" data-i="${i}">${L.name.split(',')[0]}</button>`).join('');
+  $('fseg').querySelectorAll('button').forEach(b => b.onclick = () => { FL = +b.dataset.i; renderFan(); renderFanStrip(); });
+  const box = $('c-fan'), W = Math.max(320, box.clientWidth), H = 380, m = {l: 40, r: 118, t: 14, b: 42};
+  const f = frame(W, H, m, [1, 34], [0, 16.6], {xt: [2, 4, 8, 16, 24, 32], xlab: 'D', yt: [0.5, 2, 4, 6, 8, 12, 16]});
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + f.s + `<rect x="${f.sx(2)}" y="${m.t}" width="${f.sx(4) - f.sx(2)}" height="${H - m.t - m.b}" style="fill:var(--band)"/>`;
+  const line = (F, st) => `<path d="M${f.sx(2).toFixed(1)},${f.sy(F(2)).toFixed(1)} L${f.sx(34).toFixed(1)},${f.sy(F(34)).toFixed(1)}" style="${st}"/>`;
+  s += line(() => 0.5, 'stroke:var(--c1);stroke-width:2.4') + line(D => (D - 1) / 2, 'stroke:var(--c1);stroke-width:2.4') + line(D => D / 4, 'stroke:var(--c2);stroke-width:2.2;stroke-dasharray:7 5');
+  s += `<text x="${f.sx(34) + 6}" y="${f.sy(0.5) + 4}" class="lbl halo">½ photon line</text><text x="${f.sx(34) + 6}" y="${f.sy(16.5) + 4}" class="lbl halo">(D − 1)/2 spin axis</text><text x="${f.sx(34) + 6}" y="${f.sy(8.5) + 4}" class="lbl halo" style="fill:var(--c2)">D/4 middle line</text>`;
+  if (FB > 0.5025){ const red = 'stroke:var(--div-neg);stroke-width:1.5;stroke-dasharray:3 3'; s += line(() => FB, red) + line(() => 1 - FB, red) + line(D => FB + D / 2 - 1, red) + line(D => D / 2 - FB, red);
+    const Dc = 4 * FB; s += `<circle cx="${f.sx(Dc)}" cy="${f.sy(FB)}" r="7" style="fill:none;stroke:var(--div-neg);stroke-width:2.4"/><text x="${f.sx(Dc) + 10}" y="${f.sy(FB) - 10}" class="lbl halo" style="font-weight:650">crossing at D = 4β = ${Dc.toFixed(2)}: a bad rung</text>`; }
+  s += `<circle cx="${f.sx(2)}" cy="${f.sy(0.5)}" r="5" style="fill:var(--ink);stroke:var(--panel);stroke-width:1.5" data-tip="${esc('D = 2: the photon line, the middle line and the spin axis meet (threeAxes_merge_iff)')}"/>`;
+  LATS.forEach((L, i) => { const X = f.sx(L.D), sel = i === FL, ys = [0.5, L.D / 4, (L.D - 1) / 2];
+    s += `<line x1="${X}" x2="${X}" y1="${f.sy(ys[2])}" y2="${f.sy(0)}" style="stroke:var(--line);stroke-width:${sel ? 2 : 1}"/>`;
+    const midTxt = L.mid === 'delta' ? `Δ's zeros (first at 6 + ${ZDELz[0].toFixed(3)}i)` : L.mid === 'de4' ? `ΔE₄'s zeros (first at 8 + ${ZDE4z[0].toFixed(3)}i)` : L.mid === 'factor' ? 'zeros of the factor 1 − 4^(1−w), excluded' : L.mid === 'chi' ? 'all three lines meet: ζ and L(s, χ₄)' : 'empty: no cusp form of this weight';
+    if (L.D > 2){ for (const y of [ys[0], ys[2]]) s += `<circle cx="${X}" cy="${f.sy(y)}" r="5" style="fill:var(--c1);stroke:var(--panel);stroke-width:1.5" data-tip="${esc(`${L.name}: ζ's zeros on Re w = ${y}`)}"/>`;
+      const fill = L.mid === 'delta' || L.mid === 'de4' ? 'var(--c2)' : 'var(--panel)', stroke = L.mid === 'factor' ? 'var(--muted)' : 'var(--c2)';
+      s += `<circle cx="${X}" cy="${f.sy(ys[1])}" r="5" style="fill:${fill};stroke:${stroke};stroke-width:1.8" data-tip="${esc(`${L.name}: middle line Re w = ${ys[1]}: ${midTxt}`)}"/>`; }
+    s += `<g style="cursor:pointer" data-fl="${i}"><rect x="${X - 26}" y="${H - m.b + 18}" width="52" height="20" fill="transparent"/><text x="${X}" y="${H - m.b + 32}" text-anchor="middle" class="lbl" style="font-weight:${sel ? 700 : 500}">${L.name.split(',')[0]}</text></g>`; });
+  box.innerHTML = s + '</svg>';
+  box.querySelectorAll('[data-fl]').forEach(g => g.addEventListener('click', () => { FL = +g.dataset.fl; renderFan(); renderFanStrip(); }));
+  $('fan-cap').textContent = FB > 0.5025 ? `a hypothetical zero at β = ${FB.toFixed(3)}: its four lines β, 1 − β, β + D/2 − 1, D/2 − β; the middle line meets them at D = 4β = ${(4 * FB).toFixed(3)}` : 'β = ½: every zero on the line, so its two lines are exactly ½ and the spin axis, and nothing crosses the middle line after D = 2'; }
+function renderFanStrip(){
+  const L = LATS[FL], box = $('c-fstrip'), W = Math.max(280, box.clientWidth), H = 300, m = {l: 40, r: 12, t: 12, b: 32}, x1 = Math.max(1, L.D / 2);
+  const f = frame(W, H, m, [0, x1], [0, FT], {xlab: 'Re w', xt: [...new Set([0, 0.5, L.D / 4, (L.D - 1) / 2].concat(L.D <= 4 ? [x1] : []).map(v => +v.toFixed(2)))].sort((a, b) => a - b)});
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + f.s;
+  for (const [x, col, dash] of [[0.5, 'var(--c1)', ''], [(L.D - 1) / 2, 'var(--c1)', ''], [L.D / 4, 'var(--c2)', '6 4']]) s += `<line x1="${f.sx(x)}" x2="${f.sx(x)}" y1="${m.t}" y2="${H - m.b}" style="stroke:${col};stroke-width:1.2;opacity:.55;${dash ? 'stroke-dasharray:' + dash : ''}"/>`;
+  const dot = (x, y, fill, stroke, tp) => y <= FT ? `<g data-tip="${esc(tp)}"><circle cx="${f.sx(x)}" cy="${f.sy(y)}" r="7" fill="transparent"/><circle cx="${f.sx(x)}" cy="${f.sy(y)}" r="3.8" style="fill:${fill};stroke:${stroke};stroke-width:1.4"/></g>` : '';
+  const ax = [...new Set([0.5, (L.D - 1) / 2])];
+  for (const x of ax) ZZ.forEach((g, k) => s += dot(x, g, 'var(--c1)', 'var(--panel)', `w = ${x} + ${g.toFixed(4)}i: ζ's zero ${k + 1}${x !== 0.5 ? ', copied to the spin axis' : ''}`));
+  let leg = `<span><span class="dot" style="background:var(--c1)"></span>ζ's zeros</span>`;
+  if (L.mid === 'chi'){ ZC.forEach((g, k) => s += dot(0.5, g, 'var(--c2)', 'var(--panel)', `w = ½ + ${g.toFixed(4)}i: L(s, χ₄)'s zero ${k + 1}`)); leg += `<span><span class="dot" style="background:var(--c2)"></span>L(s, χ₄)'s zeros, on the same line</span>`; }
+  if (L.mid === 'factor'){ const st = TAU / Math.log(4); for (let k = 1; k * st <= FT; k++) s += dot(1, k * st, 'var(--panel)', 'var(--muted)', `w = 1 + ${(k * st).toFixed(4)}i: 4<sup>1−w</sup> = 1, excluded in the Lean statement`); leg += `<span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--muted)"></span>the factor 1 − 4<sup>1−w</sup>, on the middle line</span>`; }
+  if (L.mid === 'delta'){ ZDELz.forEach((g, k) => s += dot(6, g, 'var(--c2)', 'var(--panel)', `w = 6 + ${g.toFixed(4)}i: zero ${k + 1} of L(Δ, s)`)); leg += `<span><span class="dot" style="background:var(--c2)"></span>Δ's zeros, ${ZDELz.length} up to height ${FT}</span>`; }
+  if (L.mid === 'de4'){ ZDE4z.forEach((g, k) => s += dot(8, g, 'var(--c2)', 'var(--panel)', `w = 8 + ${g.toFixed(4)}i: zero ${k + 1} of L(ΔE₄, s)`)); leg += `<span><span class="dot" style="background:var(--c2)"></span>ΔE₄'s zeros, ${ZDE4z.length} up to height ${FT}</span>`; }
+  if (!L.mid) leg += `<span>middle line empty: no cusp form of weight ${L.D / 2}</span>`;
+  box.innerHTML = s + '</svg>';
+  $('fs-h').textContent = `${L.name}: the strip 0 < Re w < ${x1}`;
+  $('fs-cap').textContent = L.mid === 'delta' || L.mid === 'de4' ? `the zeros of the two pieces: ζ on the outer lines, the cusp form on the middle line; the lattice's own spectrum is their sum, and its zeros are not drawn` : L.D === 2 ? 'the three lines are one: Re w = ½' : `Im w up to ${FT}; the spectrum vanishes exactly at these zeros`;
+  $('fs-legend').innerHTML = leg;
+  // Leech shells
+  let t = '<table class="data"><tr><th>n</th><th>leech_values</th><th>(65520/691)(σ₁₁(n) − τ(n))</th><th></th></tr>'; let ok = 0;
+  const s11 = n => { let v = 0n; for (let k = 1; k <= n; k++) if (n % k === 0) v += BigInt(k) ** 11n; return v; };
+  for (let n = 1; n < D.leech.length; n++){ const num = 65520n * (s11(n) - TAUB[n]), q = num / 691n, exact = num % 691n === 0n, same = exact && q === BigInt(D.leech[n]); if (same) ok++;
+    t += `<tr><td>${n}</td><td>${D.leech[n]}</td><td>${q}</td><td>${same ? '✓' : '✗'}</td></tr>`; }
+  $('leech-table').innerHTML = t + `</table><p class="note">${ok} of ${D.leech.length - 1} agree; the left column is the sealed ${ref('RH.LadderRing.leech_values')}, the right is computed here from τ(n). ${ref('Thermo47.leech_shells')} states the first four. Shell 1 is empty: Leech has no vectors of norm 2.</p>`;
+  $('fan-note').innerHTML = `Δ's zeros here are computed in this browser: τ(n) by the exact recurrence (n − 1)τ(n) = −24Σσ₁(m)τ(n − m), then Λ(Δ, s) = ∫₀^∞ Δ(iy)y<sup>s−1</sup>dy taken along rays at ±(π/2 − 0.3)
+    from |z| = 1, which keeps the e<sup>−πt/2</sup> decay out of the arithmetic; the same for ΔE₄ with weight 16. First zeros: L(Δ) at 6 + ${ZDELz[0].toFixed(4)}i, L(ΔE₄) at 8 + ${ZDE4z[0].toFixed(4)}i.
+    For Leech and dimension 32 the lattice's spectrum is a sum, photon part minus cusp part, with no Euler product: ζ still walks on the outer lines inside the photon part, but the lattice's own zeros are neither ζ's nor Δ's. That is where the collapse onto ζ stops.`; }
+$('fb').addEventListener('input', e => { FB = +e.target.value; renderFan(); });
+
 // ---------- section 2: Hodge index ----------
 function renderHodge(){
   $('hod-facts').innerHTML = `<div>${ref('RH.E8Hodge.lattice_photonFree')}: for A₀ = (−U) ⊕ E₈ and H = e + f, ⟨A₀H, H⟩ = −2, and ⟨A₀H, w⟩ = 0 ⟹ wᵀA₀w ≥ 0: photon-free positive.</div>
@@ -804,8 +919,8 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderShells(); renderHodge(); renderWick(); renderWalk(); }
-renderChain(); renderE8Facts(); renderAll();
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderShells(); renderFan(); renderFanStrip(); renderHodge(); renderWick(); renderWalk(); }
+renderChain(); renderE8Facts(); renderFanFacts(); renderAll();
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
