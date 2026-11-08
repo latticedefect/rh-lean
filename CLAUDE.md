@@ -55,7 +55,9 @@ are the check, not a merge. Every step that adds work also files it: into the DA
 `sh scripts/blueprint.sh` when statements changed · `lake env lean scripts/routes.lean && /usr/bin/python3 scripts/routes.py`
 (regenerates `dag/ROUTES.md`: the live proof path, every route with its hypotheses, which routes use each statement; commit it
 with the change) · `lake env lean scripts/graph.lean && /usr/bin/python3 scripts/viewer.py` (regenerates `dag/graph.jsonl` and
-`dag/viewer/index.html`, the clickable map; after the routes line). Read `dag/ROUTES.md` before any proof work: it, not memory, is the map. CI (`.github/workflows/ci.yml`) is
+`dag/viewer/index.html`, the clickable map; after the routes line). Read `dag/ROUTES.md` before any proof work: it, not memory, is the map. Comparing any source with the proof means every
+door in `dag/ROUTES.md` §2 and every open statement, hypothesis by hypothesis, each one named in the write-up; never only
+the live path. CI (`.github/workflows/ci.yml`) is
 manual-only for now.
 
 ## Never
