@@ -99,7 +99,23 @@ uniformly in `t` (`rn_bound`, from Lipschitz bounds `autocorr_lip`, `osc_lip`); 
 Riemann–Lebesgue lemma in cosine form, `rl_cos`, and dominated convergence); Tannery's theorem
 (`tendsto_tsum_of_dominated_convergence`); then the sealed `RH.BerryKeating.Density.archKernel_sub_log_tendsto`.
 
-His exact box is the sharp-edged limit of these windows and is not covered: at the pin Mathlib has no statement that the L¹
-and L² Fourier transforms agree on `L¹ ∩ L²`, which the box would need. With `two_primeComb_boxWave` (the prime half, for the
-box), the dictionary now reads: his gate is our prime comb on his window (exact), and his `½ log(t/2π)` is our archimedean term
-on his wave (on smooth windows, as `t → ∞`).
+His exact box is the sharp-edged limit of these windows and is not covered by this file. Correction (Tom: "we have it at
+our pin.. just maybe different name", "everytime you say we lack it in mathlib we have it just look"): an earlier version of
+this note said the box needs an L¹/L² Fourier agreement Mathlib lacks. Wrong: the box needs only Fourier inversion for its
+autocorrelation, which is continuous and integrable with integrable transform `ĝ²`, and the pin has the tools:
+`Continuous.fourierInv_fourier_eq` (`Analysis/Fourier/Inversion.lean`), `fourier_mul_convolution_eq` /
+`fourier_bilin_convolution_eq` (`Analysis/Fourier/Convolution.lean`), and Parseval for integrable functions,
+`VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip` (`Analysis/Fourier/FourierTransform.lean`). Not yet applied to the box.
+
+**Both halves together** (Tom: "Yes, combine them"), same file:
+
+- `two_primeComb_wave`: `2 · primeComb x (φ·cos(t·)) = G_φ(x, t) + Σ_{n≤x} Λ(n) n^{-1/2} osc_t(log n)`, with
+  `G_φ(x, t) = Σ_{n≤x} Λ(n) n^{-1/2} A_φ(log n) cos(t log n)`, Seth's gate with our window's taper `A_φ(log n)` (his taper
+  `1 − log n/log x` is `A_φ` for the box normalised to `∫ φ² = 1`, `SethWindow.autocorr_boxWave`).
+- `poleMoment_wave_tendsto`: the pole moment of `φ·cos(t·)` tends to 0.
+- **`weilForm_wave_tendsto`**: for every window `φ` of level `x`,
+  `weilForm x (φ·cos(t·)) − (½ log(t/2π) ∫ φ² − G_φ(x, t)) → 0` as `t → ∞`.
+
+`#print axioms` for `arch_wave_tendsto`, `two_primeComb_wave`, `weilForm_wave_tendsto`: `[propext, Classical.choice, Quot.sound]`.
+So on our windows, Seth's desert bound `G ≤ ½ log(t/2π) + O(1)` is the statement that our Weil form on his wave is bounded below
+at large height.

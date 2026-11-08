@@ -1,13 +1,15 @@
-intake/raw/lattice_collab/pin/SethWindowArch.lean:303:0: warning: automatically included section variable(s) unused in theorem `RH.Connections.SethWindowArch.C_nonneg`:
+intake/raw/lattice_collab/pin/SethWindowArch.lean:305:0: warning: automatically included section variable(s) unused in theorem `RH.Connections.SethWindowArch.C_nonneg`:
   hφ
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit hφ in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-intake/raw/lattice_collab/pin/SethWindowArch.lean:304:38: warning: Variable name `w` is not explicitly referenced.
+intake/raw/lattice_collab/pin/SethWindowArch.lean:306:38: warning: Variable name `w` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _w
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 'RH.Connections.SethWindowArch.arch_wave_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindowArch.two_primeComb_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethWindowArch.weilForm_wave_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

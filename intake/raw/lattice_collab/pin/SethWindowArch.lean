@@ -1,7 +1,9 @@
 -- rh-lean's own test (2026-11-08; Tom: "Yes, prove it", "Smooth windows"). The archimedean half of Seth Schultz's gate, on our
 -- smooth windows: for a window `φ` of level `x` and Seth's wave `cos(t w)`, the archimedean term of `weilForm` on
--- `φ(w) cos(t w)` is `½ log(t/2π) ∫ φ²` up to `o(1)` as `t → ∞`. (His exact box is not smooth; at the pin Mathlib has no
--- statement that the L² and L¹ Fourier transforms agree, which the box would need.) Uses the sealed
+-- `φ(w) cos(t w)` is `½ log(t/2π) ∫ φ²` up to `o(1)` as `t → ∞`, and with the prime half the whole Weil form
+-- (`weilForm_wave_tendsto`). His exact box is not smooth and is not covered here; the tools it needs are at the pin
+-- (`VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip`, `fourier_mul_convolution_eq`,
+-- `Continuous.fourierInv_fourier_eq`), not yet applied to it. Uses the sealed
 -- `RH.Thesis.LevyEnergy.arch_eq_levy`, `termK_eq_integral`, `RH.BerryKeating.Density.archKernel_sub_log_tendsto` and the
 -- vendored helpers `archKernel_series`, `summable_termK`; Mathlib's Riemann–Lebesgue lemma and dominated convergence.
 -- Intake only: not built, not in the DAG.
@@ -501,6 +503,59 @@ theorem arch_wave_tendsto (hφ : IsWindow x φ) :
   have := hid t
   linarith
 
+/-! ### Both halves: the Weil form on his wave -/
+
+/-- Seth's gate with our window's taper: `G_φ(x, t) = Σ_{n ≤ x} Λ(n) n^{-1/2} A_φ(log n) cos(t log n)`. For the box of width
+`log x` normalised to `∫ φ² = 1` the taper `A_φ(log n)` is his `1 − log n / log x` (`SethWindow.autocorr_boxWave`). -/
+noncomputable def gate (x : ℝ) (φ : ℝ → ℝ) (t : ℝ) : ℝ :=
+  ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
+    autocorr φ (Real.log (n : ℝ)) * Real.cos (t * Real.log (n : ℝ))
+
+/-- **The prime half, on a smooth window.** Twice our prime comb on `φ(w) cos(t w)` is the gate plus oscillating terms. -/
+theorem two_primeComb_wave (hφ : IsWindow x φ) (t : ℝ) :
+    2 * primeComb x (wave φ t) = gate x φ t +
+      ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) *
+        osc φ t (Real.log (n : ℝ)) := by
+  unfold primeComb gate
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun n _ => ?_)
+  rw [autocorr_wave hφ]
+  ring
+
+/-- The pole moment of `φ(w) cos(t w)` dies at large height. -/
+theorem poleMoment_wave_tendsto (hφ : IsWindow x φ) :
+    Tendsto (fun t => poleMoment (wave φ t)) atTop (𝓝 0) := by
+  have hI : Integrable (fun w => φ w * Real.exp (-w / 2)) := integrable_phi_mul hφ (by fun_prop)
+  have h := rl_cos hI (c := 1) one_pos
+  refine h.congr (fun t => ?_)
+  unfold poleMoment wave
+  refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
+  simp only [one_mul]
+  ring
+
+/-- **Seth's gate is our Weil form on his wave.** For every window `φ` of level `x`,
+`weilForm x (φ · cos(t ·)) = ½ log(t/2π) ∫ φ² − G_φ(x, t) + o(1)` as `t → ∞`. -/
+theorem weilForm_wave_tendsto (hφ : IsWindow x φ) :
+    Tendsto (fun t => weilForm x (wave φ t)
+      - ((∫ w, φ w ^ 2) / 2 * Real.log (t / (2 * Real.pi)) - gate x φ t)) atTop (𝓝 0) := by
+  have hA := arch_wave_tendsto hφ
+  have hM := ((poleMoment_wave_tendsto hφ).pow 2).const_mul 2
+  have hO : Tendsto (fun t => ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n /
+      Real.sqrt (n : ℝ) * osc φ t (Real.log (n : ℝ))) atTop (𝓝 0) := by
+    have := tendsto_finsetSum (Finset.Icc 1 ⌊x⌋₊)
+      (fun n _ => (osc_tendsto hφ (Real.log (n : ℝ))).const_mul
+        (ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ)))
+    simpa using this
+  have htot := (hM.add hA).sub hO
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, add_zero,
+    sub_zero] at htot
+  refine htot.congr (fun t => ?_)
+  have h2 := two_primeComb_wave hφ t
+  unfold weilForm
+  linarith
+
 end RH.Connections.SethWindowArch
 
 #print axioms RH.Connections.SethWindowArch.arch_wave_tendsto
+#print axioms RH.Connections.SethWindowArch.two_primeComb_wave
+#print axioms RH.Connections.SethWindowArch.weilForm_wave_tendsto
