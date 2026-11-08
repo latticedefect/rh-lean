@@ -98,3 +98,21 @@ compact resolvent, so "isolated" is automatic). Open for it: **simplicity** of t
 state, i.e. `λ_min(even sector = weilForm) < λ_min(odd sector with the −2M₋² pole)`; Connes (§6.6) lists exactly these. Note `weilForm` itself
 only sees the even sector, so its minimum being simple does not by itself give the global hypothesis. After 6.1 the real obstacle is
 the convergence `θ_x → E(h)` (§6.6(b)), which no statement in this directory touches.
+
+## 5. Addendum 2026-11-08 (pointer; the text above is left as written)
+
+Tom: "lets get all of this into intake please". The paper was re-read from the PDF (`literature/papers/connes2025quadraticforms.pdf`,
+note `connes2025quadraticforms.md`) and the items above marked as not formalized were done in
+`intake/raw/plans_2026-11-08/connes_quadratic/` (see its NOTES.md; all standard axioms, `.out` files beside each `.lean`):
+- §3 item 1 (`hU` from `ξ ≠ 0`): `Gaps.lean` `hU_of_ne_zero`; moreover H3 alone forces `ξ ≠ 0` (`ne_zero_of_H3`), so the sealed
+  `theorem_6_1`'s `hU` is redundant (`theorem_6_1''`).
+- §3 item 2 (`ftl2` as the transform of an L² function): `Gaps.lean` `ftOn01_eq_ftl2` (for `z ∉ 2πℤ`) and `theorem_6_1_L2`. Found:
+  the sealed `hk (2πm) k = 0` for every `k`, so `ftl2 ξ (2πm) = 0` for every `ξ` (extra real zeros; no sealed conclusion is wrong,
+  but `ftl2` is not the paper's `ξ̂` on `2πℤ`).
+- §3 item 3 (the Weil form as `SpecialQ`, H1): `Prop41.lean` (`specialQ_qWeil`: the whole Weil kernel, the archimedean term as a
+  finite-part distribution with the Lévy weight; `H1_weil` at the infimum of the Rayleigh quotients; `theorem_6_1_weil`) and
+  `ArchLevy.lean` (`weilForm_eq_pairing_convStar`: on windows `weilForm x` is the same pairing). This confirms §4's reading,
+  with its odd-sector caveat: H1 is for the unconstrained form on all trigonometric polynomials.
+- §2 step 6: the PDF (p. 13) has `‖β‖² ≤ ε/δ` and then `√(ε/δ)`, correctly; the "typo" recorded there came from the HTML rendering.
+- Not in the 2026-10-31 scope, now also in Lean: Cor. 1.1 (Toeplitz kernel polynomials have their zeros on the unit circle),
+  `Toeplitz.lean`.

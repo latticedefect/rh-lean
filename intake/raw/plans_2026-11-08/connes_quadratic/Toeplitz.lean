@@ -250,3 +250,17 @@ theorem rh_of_toeplitz_kernels (n : ℕ → ℕ) (sym : ℕ → ℤ → ℂ)
     (fun k => (kernel_poly_leeYang (sym k) (hT k) (ξ k) (hξ k) (hξ0 k) (hker k)).2) hconv
 
 end RH.ConnesVSQuad
+
+#print axioms RH.ConnesVSQuad.sh_zero
+#print axioms RH.ConnesVSQuad.sh_succ
+#print axioms RH.ConnesVSQuad.form_sh
+#print axioms RH.ConnesVSQuad.star_form
+#print axioms RH.ConnesVSQuad.kpoly_coeff
+#print axioms RH.ConnesVSQuad.kpoly_natDegree_le
+#print axioms RH.ConnesVSQuad.kpoly_eval
+#print axioms RH.ConnesVSQuad.last_ne_zero
+#print axioms RH.ConnesVSQuad.kernel_roots_on_circle
+#print axioms RH.ConnesVSQuad.toep_sub_smul_one
+#print axioms RH.ConnesVSQuad.ground_state_roots_on_circle
+#print axioms RH.ConnesVSQuad.kernel_poly_leeYang
+#print axioms RH.ConnesVSQuad.rh_of_toeplitz_kernels

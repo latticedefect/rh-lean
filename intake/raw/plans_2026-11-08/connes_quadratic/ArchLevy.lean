@@ -570,3 +570,30 @@ theorem weilForm_eq_pairing_convStar {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (h
   exact weilForm_eq_pairing hx hg
 
 end RH.ConnesVSQuad
+
+#print axioms RH.ConnesVSQuad.levyW_hasSum
+#print axioms RH.ConnesVSQuad.measurable_levyW
+#print axioms RH.ConnesVSQuad.levyW_nonneg
+#print axioms RH.ConnesVSQuad.integrableOn_levyW_Ioi
+#print axioms RH.ConnesVSQuad.integrable_sq_window
+#print axioms RH.ConnesVSQuad.autocorr_zero
+#print axioms RH.ConnesVSQuad.continuous_autocorr
+#print axioms RH.ConnesVSQuad.abs_autocorr_le
+#print axioms RH.ConnesVSQuad.autocorr_eq_zero_of_lt
+#print axioms RH.ConnesVSQuad.summable_levyTerm
+#print axioms RH.ConnesVSQuad.integrableOn_levyIntegrand
+#print axioms RH.ConnesVSQuad.tsum_lintegral_levyIntegrand_ne_top
+#print axioms RH.ConnesVSQuad.integrableOn_levyW_mul
+#print axioms RH.ConnesVSQuad.levyEnergy_eq_integral
+#print axioms RH.ConnesVSQuad.levyEnergy_eq_split
+#print axioms RH.ConnesVSQuad.arch_eq_archPair
+#print axioms RH.ConnesVSQuad.convStar_add_neg_ofReal
+#print axioms RH.ConnesVSQuad.arch_eq_archPair_convStar
+#print axioms RH.ConnesVSQuad.autocorr_neg
+#print axioms RH.ConnesVSQuad.hasCompactSupport_autocorr
+#print axioms RH.ConnesVSQuad.poleMoment_eq_exp_pos
+#print axioms RH.ConnesVSQuad.poleMoment_sq
+#print axioms RH.ConnesVSQuad.two_poleMoment_sq
+#print axioms RH.ConnesVSQuad.neg_two_primeComb
+#print axioms RH.ConnesVSQuad.weilForm_eq_pairing
+#print axioms RH.ConnesVSQuad.weilForm_eq_pairing_convStar

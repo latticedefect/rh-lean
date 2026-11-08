@@ -332,3 +332,20 @@ end
 end L2
 
 end RH.ConnesVSQuad
+
+#print axioms RH.ConnesVSQuad.hk_line
+#print axioms RH.ConnesVSQuad.norm_hk_line_sq_le
+#print axioms RH.ConnesVSQuad.tendsto_hk_line
+#print axioms RH.ConnesVSQuad.tendsto_ftl2_line
+#print axioms RH.ConnesVSQuad.hU_of_ne_zero
+#print axioms RH.ConnesVSQuad.theorem_6_1'
+#print axioms RH.ConnesVSQuad.ne_zero_of_H3
+#print axioms RH.ConnesVSQuad.theorem_6_1''
+#print axioms RH.ConnesVSQuad.integral_exp_fourier
+#print axioms RH.ConnesVSQuad.memLp_conj_exp
+#print axioms RH.ConnesVSQuad.volume_eq_haarAddCircle_one
+#print axioms RH.ConnesVSQuad.memLp_liftIoc_one
+#print axioms RH.ConnesVSQuad.fourierCoeff_toLp_liftIoc
+#print axioms RH.ConnesVSQuad.summable_sq_of_fourierCoeffOn
+#print axioms RH.ConnesVSQuad.ftOn01_eq_ftl2
+#print axioms RH.ConnesVSQuad.theorem_6_1_L2

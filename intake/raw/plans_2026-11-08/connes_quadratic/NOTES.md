@@ -10,8 +10,9 @@ Source: `literature/papers/connes2025quadraticforms.pdf` (arXiv:2511.23257v1, re
 adds the three pieces that were not: Cor. 1.1 (Toeplitz), Prop. 4.1 (kernel → special form), and the two gaps that NOTES §3 of the
 2026-10-31 intake lists for `theorem_6_1`.
 
-Checked: every file clean in the lean-lsp server and compiled with `lake env lean <file>` from the repository root (exit 0, no
-output); `lean_verify` on the main theorems gives `propext, Classical.choice, Quot.sound`; no `sorry`/`axiom`/`native_decide`;
+Checked: every file clean in the lean-lsp server and compiled with `lake env lean <file>` from the repository root (exit 0);
+each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (139 declarations, all
+`[propext, Classical.choice, Quot.sound]`, no other output); `lean_verify` on the main theorems gives `propext, Classical.choice, Quot.sound`; no `sorry`/`axiom`/`native_decide`;
 no declaration name repeated across the three files (all in `RH.ConnesVSQuad`, a namespace used nowhere else). Not built by lake,
 not in the DAG, not in the lock.
 
@@ -144,6 +145,14 @@ translation-invariant pole term is not `2M₀²`). So `theorem_6_1` speaks about
 form; route 1's `g*`, a minimiser over photon-free even windows, qualifies only if it is that global ground state (the constraints
 inactive, `λ* = 0` at the critical level). Compressing the form to the photon-free hyperplane would break the `SpecialQ` shape.
 That is what bridge (b) now amounts to. (c) the gap H2 and (d) H3 and the transform matching: untouched.
+
+## 6. Sent to route 1
+
+Tom: "Yes, send it". On 2026-11-08 a message went to the session working on `null_window/` (route 1), information only: bridge
+(a) is built (`specialQ_qWeil`, `weilForm_eq_pairing_convStar`); H1 is proved (`H1_weil`) but at the infimum over all of `ℓ²`
+(no photon constraint, no evenness), so `theorem_6_1` speaks about the unconstrained global ground state and `g*` qualifies only
+if it is that ground state; `theorem_6_1_weil` leaves `δ`, `ξ ∈ ℓ²`, H2, H3, `hev`, `hU` (`hU` removable by `Gaps.lean`); the
+sealed `ftl2 ξ (2πm) = 0`; bridges (c) and (d) untouched (§5 above).
 
 ## What none of this does
 Nothing here touches `RH.Stitch.TransferStep.widen_core`: the paper assumes the form is bounded below and never uses or yields
