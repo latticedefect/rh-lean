@@ -179,6 +179,17 @@ def main():
     assert len(d4r) == 24 and all(sum(x * y for x, y in zip(r, mv(D4, r))) == 2 for r in d4r)
     plane8 = coxeter_plane(E8, 30)
     e8xy, s8 = project(E8, e8r, *plane8)
+    e8P = [[round(x / s8, 12) for x in mv(E8, plane8[0])], [round(x / s8, 12) for x in mv(E8, plane8[1])]]   # xy(r) = (e8P[0]·r, e8P[1]·r)
+    def refl(i, v):
+        Cv = mv(E8, v); w = list(v); w[i] -= Cv[i]; return w
+    ang = []
+    for r0 in e8r[:12]:
+        v = list(r0)
+        for i in reversed(range(8)): v = refl(i, v)          # the Coxeter element s_0 s_1 … s_7: s_7 acts first
+        x0, y0 = (sum(a * b for a, b in zip(e8P[0], r0)), sum(a * b for a, b in zip(e8P[1], r0)))
+        x1, y1 = (sum(a * b for a, b in zip(e8P[0], v)), sum(a * b for a, b in zip(e8P[1], v)))
+        ang.append(math.atan2(x0 * y1 - y0 * x1, x0 * x1 + y0 * y1))
+    assert all(abs(abs(a) - 2 * math.pi / 30) < 1e-9 for a in ang), ang   # eight flips turn the Coxeter plane by 2π/30
     d4xy, _ = project(D4, d4r, *coxeter_plane(D4, 6))
     # the shells vᵀE₈v = 2n, counted directly; ZE8_eq_zeta read coefficientwise says 240·σ₃(n)
     pts = lattice_points([[float(x) for x in r] for r in E8], 8)
@@ -204,7 +215,7 @@ def main():
     lv = R['RH.LadderRing.leech_values']['concl']
     leech = [int(x) for x in re.search(r'=\s*\[([0-9,\s]+)\]', lv).group(1).split(',')]
     assert leech[:3] == [1, 0, 196560], leech
-    data = {'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
+    data = {'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts}
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
@@ -342,7 +353,9 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="grid3">
     <div class="chart"><h4>Z²</h4><div class="cap">its 8 nearest points (norm 1 and 2)</div><div id="c-z2"></div></div>
     <div class="chart"><h4>Z⁴: the 24 vectors of norm 2</h4><div class="cap">the D4 root system (Mathlib's <span class="mono">CartanMatrix.D 4</span>) in its Coxeter plane, h = 6</div><div id="c-d4"></div></div>
-    <div class="chart"><h4>E8: the 240 roots</h4><div class="cap">vᵀE₈v = 2 for Mathlib's <span class="mono">CartanMatrix.E₈</span>, in the Coxeter plane, h = 30; lines join roots at 60°</div><div class="cvwrap" id="w-e8"><canvas class="pc" id="c-e8"></canvas><svg id="s-e8"></svg></div></div>
+    <div class="chart"><h4>E8: the 240 roots</h4><div class="cap">vᵀE₈v = 2 for Mathlib's <span class="mono">CartanMatrix.E₈</span>, in the Coxeter plane, h = 30; lines join roots at 60°</div><div class="cvwrap" id="w-e8"><canvas class="pc" id="c-e8"></canvas><svg id="s-e8"></svg></div>
+      <div class="controls" style="margin:8px 0 0"><button class="btn" id="e8flip" type="button">Flip in one mirror</button><button class="btn" id="e8floop" type="button">Keep flipping</button><button class="btn" id="e8reset" type="button">Reset</button></div>
+      <div class="cap" id="e8flip-cap"></div></div>
   </div>
   <div class="chart" style="margin-top:14px"><h4>Where each spectrum vanishes</h4><div class="cap" id="strip-cap"></div><div id="c-strips"></div>
     <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>from a zero ½ + iγ of ζ</span><span><span class="dot" style="background:var(--c2)"></span>from a zero ½ + iγ of L(s, χ₄)</span>
@@ -360,7 +373,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
     <div class="ctl"><label for="et">t from 0 to <b id="etv"></b></label><input id="et" type="range" min="10" max="80" step="0.5" value="40"></div>
     <div class="ctl"><label for="eu">turn by e<sup>±iu(θ − ψ)</sup>: u = <b id="euv"></b></label><input id="eu" type="range" min="0" max="1" step="0.01" value="0"></div>
-    <button class="btn" id="eplay" type="button">Fold onto the real line</button>
+    <button class="btn" id="eplay" type="button">Fold onto the real line</button><button class="btn" id="evflip" type="button">Flip s ↦ 8 − s</button><button class="btn" id="evloop" type="button">Keep flipping</button>
   </div></div>
   <div class="grid-sp">
     <div class="chart"><h4>The E8 spectrum on its two lines, divided by the size of its non-vanishing factor</h4><div class="cap" id="e8-cap"></div><div id="c-e8tr"></div>
@@ -410,7 +423,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
     <div class="ctl"><label for="w8t">time τ = <b id="w8tv"></b></label><input id="w8t" type="range" min="-1" max="1" step="0.005" value="-0.45"></div>
     <div><span style="font-size:13px;color:var(--muted);margin-right:8px">light up</span><span class="seg" id="w8mode"><button type="button" data-m="paths" class="on">paths, e<sup>−π|v|²/τ</sup></button><button type="button" data-m="modes">modes, e<sup>−πτ|v|²</sup></button></span></div>
-    <button class="btn" id="w8play" type="button">Let it walk</button><button class="btn" id="w8spin" type="button">Pause rotation</button>
+    <button class="btn" id="w8play" type="button">Let it walk</button><button class="btn" id="w8flip" type="button">Flip τ ↦ 1/τ</button><button class="btn" id="w8spin" type="button">Pause rotation</button>
   </div></div>
   <div class="grid-sp">
     <div class="chart"><h4>E8 in 3D: the origin and shells 1–3</h4><div class="cap" id="w8-cap"></div>
@@ -637,17 +650,38 @@ function renderZ2(){ const box = $('c-z2'), W = Math.max(220, Math.min(box.clien
   for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++){ const n = i * i + j * j; if (!n) continue; const near = n <= 2;
     s += `<circle cx="${c + i * u}" cy="${c - j * u}" r="${near ? 4.5 : 2.5}" style="fill:${near ? 'var(--ink)' : 'var(--muted)'};stroke:var(--panel);stroke-width:1.2" data-tip="(${i}, ${j}): norm ${n}"/>`; }
   s += `<circle cx="${c}" cy="${c}" r="2.5" style="fill:none;stroke:var(--muted)"/></svg>`; box.innerHTML = s; }
+// the 240 roots as they move under Weyl flips: E8CUR[i] is root i's current vector; edges are fixed pairs (reflections keep inner products)
+const E8C = D.E8, E8P = D.e8P, e8proj = v => [E8P[0].reduce((a, x, j) => a + x * v[j], 0), E8P[1].reduce((a, x, j) => a + x * v[j], 0)];
+const E8EDGES = (() => { const r = D.e8r, CR = r.map(v => E8C.map(row => row.reduce((a, x, j) => a + x * v[j], 0))), out = [];
+  for (let i = 0; i < 240; i++) for (let j = i + 1; j < 240; j++){ let d = 0; for (let k = 0; k < 8; k++) d += r[i][k] * CR[j][k]; if (d === 1) out.push([i, j]); } return out; })();
+let E8CUR = D.e8r.map(v => v.slice()), E8FROM = null, E8TO = null, E8U = 1, E8NFLIP = 0, E8MIRROR = -1, E8ANIM = 0, E8LOOP = false;
+const e8refl = (i, v) => { const Cv = E8C[i].reduce((a, x, j) => a + x * v[j], 0), w = v.slice(); w[i] -= Cv; return w; };
+function e8Positions(){ const P = E8CUR.map(e8proj); if (!E8FROM || E8U >= 1) return P; return P.map((_, i) => [E8FROM[i][0] + (E8TO[i][0] - E8FROM[i][0]) * E8U, E8FROM[i][1] + (E8TO[i][1] - E8FROM[i][1]) * E8U]); }
 function renderE8(){
   const wrap = $('w-e8'), W = Math.max(220, Math.min(wrap.clientWidth, 460)), H = W, c = W / 2, R = W / 2 - 14, dpr = window.devicePixelRatio || 1, cv = $('c-e8');
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; wrap.style.width = W + 'px'; wrap.style.margin = '0 auto';
+  if (cv.width !== Math.round(W * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; wrap.style.width = W + 'px'; wrap.style.margin = '0 auto'; }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const r = D.e8r, xy = D.e8xy, C = D.E8, CR = r.map(v => C.map(row => row.reduce((a, x, j) => a + x * v[j], 0)));
-  g.strokeStyle = css('--muted'); g.globalAlpha = 0.16; g.lineWidth = 0.6; g.beginPath(); let ne = 0;
-  for (let i = 0; i < 240; i++) for (let j = i + 1; j < 240; j++){ let d = 0; for (let k = 0; k < 8; k++) d += r[i][k] * CR[j][k]; if (d === 1){ ne++; g.moveTo(c + R * xy[i][0], c - R * xy[i][1]); g.lineTo(c + R * xy[j][0], c - R * xy[j][1]); } }
+  const xy = e8Positions();
+  g.strokeStyle = css('--muted'); g.globalAlpha = 0.16; g.lineWidth = 0.6; g.beginPath();
+  for (const [i, j] of E8EDGES){ g.moveTo(c + R * xy[i][0], c - R * xy[i][1]); g.lineTo(c + R * xy[j][0], c - R * xy[j][1]); }
   g.stroke(); g.globalAlpha = 1;
-  let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  xy.forEach((p, i) => s += `<circle cx="${(c + R * p[0]).toFixed(1)}" cy="${(c - R * p[1]).toFixed(1)}" r="2.6" style="fill:var(--ink);stroke:var(--panel);stroke-width:.8"/>`);
-  $('s-e8').innerHTML = s + '</svg>'; $('s-e8').setAttribute('viewBox', `0 0 ${W} ${H}`); return ne; }
+  const ink = css('--ink'), mag = css('--c2'), blue = css('--c1');
+  xy.forEach((p, i) => { g.fillStyle = i === 0 ? blue : ink; g.beginPath(); g.arc(c + R * p[0], c - R * p[1], i === 0 ? 4.2 : 2.6, 0, TAU); g.fill(); });
+  if (E8MIRROR >= 0){ // the simple root of the current mirror, and where it goes (to its negative)
+    const a = Array(8).fill(0); a[E8MIRROR] = 1; const pa = e8proj(a), pn = [-pa[0], -pa[1]];
+    for (const [q, lab] of [[pa, 'α' + '₁₂₃₄₅₆₇₈'[E8MIRROR]], [pn, '−α' + '₁₂₃₄₅₆₇₈'[E8MIRROR]]]){ g.strokeStyle = mag; g.lineWidth = 2; g.beginPath(); g.arc(c + R * q[0], c - R * q[1], 7, 0, TAU); g.stroke();
+      g.font = '600 11px ' + css('--sans'); g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(lab, c + R * q[0] + 9, c - R * q[1] - 6); g.fillStyle = mag; g.fillText(lab, c + R * q[0] + 9, c - R * q[1] - 6); } }
+  $('s-e8').innerHTML = ''; return E8EDGES.length; }
+function e8CapText(){ const k = E8NFLIP, full = Math.floor(k / 8);
+  return k === 0 ? 'Each flip is a reflection of E8 in the mirror of one simple root αᵢ: it sends αᵢ to −αᵢ and permutes the 240 roots among themselves. The blue dot follows one root.'
+    : `${k} flips: ${full} Coxeter element${full === 1 ? '' : 's'} (8 flips each, mirrors α₈, α₇, …, α₁), so the picture has turned by ${full} × 12° = ${full * 12}°` + (k % 8 ? `, plus ${k % 8} flip${k % 8 === 1 ? '' : 's'} into the next` : '') + (k >= 240 && k % 240 === 0 ? '; 240 flips: back where it started' : ''); }
+function e8Flip(done){ const i = 7 - (E8NFLIP % 8); E8MIRROR = i; E8FROM = E8CUR.map(e8proj); E8CUR = E8CUR.map(v => e8refl(i, v)); E8TO = E8CUR.map(e8proj); E8U = 0; const t0 = performance.now();
+  const step = now => { E8U = Math.min(1, (now - t0) / 650); E8U = 0.5 - 0.5 * Math.cos(Math.PI * E8U); renderE8(); if (now - t0 < 650) E8ANIM = requestAnimationFrame(step); else { E8U = 1; E8NFLIP++; $('e8flip-cap').textContent = e8CapText(); renderE8(); if (done) done(); } };
+  E8ANIM = requestAnimationFrame(step); }
+$('e8flip').addEventListener('click', () => { if (E8LOOP){ E8LOOP = false; $('e8floop').textContent = 'Keep flipping'; $('e8floop').classList.remove('on'); } cancelAnimationFrame(E8ANIM); if (E8U < 1){ E8U = 1; E8NFLIP++; } e8Flip(); });
+$('e8floop').addEventListener('click', () => { E8LOOP = !E8LOOP; $('e8floop').textContent = E8LOOP ? 'Stop flipping' : 'Keep flipping'; $('e8floop').classList.toggle('on', E8LOOP);
+  const go = () => { if (!E8LOOP) return; setTimeout(() => { if (E8LOOP) e8Flip(go); }, 120); }; if (E8LOOP && E8U >= 1) e8Flip(go); });
+$('e8reset').addEventListener('click', () => { E8LOOP = false; $('e8floop').textContent = 'Keep flipping'; $('e8floop').classList.remove('on'); cancelAnimationFrame(E8ANIM); E8CUR = D.e8r.map(v => v.slice()); E8U = 1; E8FROM = null; E8NFLIP = 0; E8MIRROR = -1; $('e8flip-cap').textContent = e8CapText(); renderE8(); });
 function renderStrips(){
   const box = $('c-strips'), W = Math.max(320, box.clientWidth), H = 330, m = {l: 40, r: 10, t: 26, b: 30}, gap = 26, units = 2 + 4 + 8, uw = (W - m.l - m.r - 2 * gap) / units;
   const sy = v => m.t + (1 - v / HT) * (H - m.t - m.b);
@@ -697,7 +731,7 @@ let EMIRROR = 0;
     G7[2 * i] = mag * (Math.cos(ph) * pr - Math.sin(ph) * pim); G7[2 * i + 1] = mag * (Math.sin(ph) * pr + Math.cos(ph) * pim);
     const th = lgam(0.25, t / 2)[1] - t / 2 * LNPI; EAL[i] = th - psi; EZ[i] = Math.cos(th) * z1r - Math.sin(th) * z1i;
     EMIRROR = Math.max(EMIRROR, Math.hypot(G7[2 * i] - G1[2 * i], G7[2 * i + 1] + G1[2 * i + 1])); } })();
-let ET = 40, EU = 0, EPLAY = 0;
+let ET = 40, EU = 0, EPLAY = 0, EV = 0, EVANIM = 0, EVLOOP = false;   // EV: how far the mirror s ↦ 8 − s has turned the two curves
 function renderE8Facts(){
   $('e8-facts').innerHTML = `<div>${ref('RH.DLadder.ZE8_eq_zeta')}: Z<sub>E8</sub>(w) = Σ<sub>v≠0</sub>(vᵀE₈v)<sup>−w</sup> = 240·2<sup>−w</sup>·ζ(w)·ζ(w − 3) for Re w &gt; 4.
       ${ref('RH.E8Absorption.hasMellin_P8_epstein')}: the spectrum is ½π<sup>−s/2</sup>Γ(s/2)Z<sub>E8</sub>(s/2); ${ref('RH.E8Absorption.mellin_P8reg_eq_zero_iff')}: in the strip it vanishes
@@ -710,7 +744,7 @@ function renderE8Trace(){
   const box = $('c-e8tr'), W = Math.max(280, Math.min(box.clientWidth, 560)), H = W, cx = W / 2, cy = H / 2, pad = 24, n = Math.round(ET / EDT);
   let R = 0; for (let i = 0; i <= n; i++) R = Math.max(R, Math.hypot(G1[2 * i], G1[2 * i + 1])); R *= 1.1;
   const sc = (W / 2 - pad) / R, X = v => cx + sc * v, Y = v => cy - sc * v;
-  const turn = (G, i, sgn) => { const a = sgn * EU * EAL[i], c = Math.cos(a), s2 = Math.sin(a); return [c * G[2 * i] - s2 * G[2 * i + 1], s2 * G[2 * i] + c * G[2 * i + 1]]; };
+  const turn = (G, i, sgn) => { const a = sgn * EU * EAL[i], c = Math.cos(a), s2 = Math.sin(a); return [c * G[2 * i] - s2 * G[2 * i + 1], (1 - 2 * EV) * (s2 * G[2 * i] + c * G[2 * i + 1])]; };
   let s = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:0 auto"><g class="ax">`;
   for (const v of niceTicks(-R, R, 4)){ if (Math.abs(v) < 1e-12) continue; s += `<line x1="${X(v)}" x2="${X(v)}" y1="${pad - 8}" y2="${H - pad + 8}"/><line x1="${pad - 8}" x2="${W - pad + 8}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${X(v)}" y="${cy + 14}" text-anchor="middle">${sup(v)}</text>`; }
   s += `</g><line x1="${pad - 12}" x2="${W - pad + 12}" y1="${cy}" y2="${cy}" style="stroke:var(--muted)"/><line x1="${cx}" x2="${cx}" y1="${pad - 12}" y2="${H - pad + 12}" style="stroke:var(--muted);opacity:.5"/>`;
@@ -728,7 +762,7 @@ function renderE8Trace(){
     showTip(`t = ${(best * EDT).toFixed(2)}<br>Re s = 1: ${sup(a[0].toFixed(4))} ${a[1] < 0 ? '−' : '+'} ${Math.abs(a[1]).toFixed(4)}i<br>Re s = 7: ${sup(b[0].toFixed(4))} ${b[1] < 0 ? '−' : '+'} ${Math.abs(b[1]).toFixed(4)}i<br>Z(t) = ${sup(EZ[best].toFixed(4))}`, ev); ev.stopPropagation(); });
   svg.addEventListener('pointerleave', () => { m1.style.display = m7.style.display = 'none'; hideTip(); });
   const nz = ZZ.filter(g => g <= ET).length;
-  $('e8-cap').textContent = `t from 0 to ${ET.toFixed(1)}: s = 1 + 2it and s = 7 + 2it` + (EU > 0.995 ? '; folded: both curves now lie on the real axis' : '');
+  $('e8-cap').textContent = `t from 0 to ${ET.toFixed(1)}: s = 1 + 2it and s = 7 + 2it` + (EU > 0.995 ? '; folded: both curves now lie on the real axis' : '') + (EV > 0.001 && EV < 0.999 ? `; mirror s ↦ 8 − s ${(100 * EV).toFixed(0)}% of the way${Math.abs(EV - 0.5) < 0.03 ? ': the two curves meet on the real line' : ''}` : EV >= 0.999 ? '; mirrored: the Re s = 1 curve now has the shape of the Re s = 7 one, and back' : '');
   $('e8-stats').innerHTML = [[`u = ${EU.toFixed(2)}`, EU < 0.005 ? 'the E8 trace and its mirror' : EU > 0.995 ? 'folded onto the real line: Hardy\'s Z(t)' : 'part of the way to the real line', true],
     [`${nz}`, 'zeros of ζ with γ ≤ t: both curves pass through 0 there'], [sup(fmtE(EMIRROR, 1)), 'largest gap between the Re s = 7 curve and the mirror of the Re s = 1 curve (t ≤ 80)'],
     [EU > 0.995 ? sup(fmtE(imax || 1e-300, 1)) : imax.toFixed(3), 'largest |imaginary part| on the curves']]
@@ -737,6 +771,14 @@ function renderE8Trace(){
     of the Re s = 1 curve: Λ<sub>E8</sub>(w) = Λ<sub>E8</sub>(4 − w), the functional equation of a weight-4 theta series, which the Lean's E8FE carries. The two lines hold the same zeros with
     opposite handedness; folding by the angle θ − ψ in opposite senses merges them into one real function, Z(t).`; }
 $('et').addEventListener('input', e => { ET = +e.target.value; renderE8Trace(); });
+const evStop = () => { if (EVLOOP){ EVLOOP = false; $('evloop').textContent = 'Keep flipping'; $('evloop').classList.remove('on'); } cancelAnimationFrame(EVANIM); };
+$('evflip').addEventListener('click', () => { evStop(); const from = EV > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now(); let last = 0;
+  const step = now => { const a = Math.min(1, (now - t0) / 2000); if (now - last > 30 || a === 1){ last = now; EV = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * a)); renderE8Trace(); } if (a < 1) EVANIM = requestAnimationFrame(step); };
+  EVANIM = requestAnimationFrame(step); });
+$('evloop').addEventListener('click', () => { const on = !EVLOOP; evStop(); if (!on) return; EVLOOP = true; $('evloop').textContent = 'Stop flipping'; $('evloop').classList.add('on');
+  const t0 = performance.now() - Math.acos(1 - 2 * EV) / Math.PI * 2000; let last = 0;
+  const step = now => { if (now - last > 30){ last = now; EV = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 2000); renderE8Trace(); } if (EVLOOP) EVANIM = requestAnimationFrame(step); };
+  EVANIM = requestAnimationFrame(step); });
 $('eu').addEventListener('input', e => { cancelAnimationFrame(EPLAY); EU = +e.target.value; renderE8Trace(); });
 $('eplay').addEventListener('click', () => { cancelAnimationFrame(EPLAY); const u0 = EU > 0.995 ? 0 : EU, t0 = performance.now(), dur = 2600 * (1 - u0);
   const step = now => { const a = Math.min(1, (now - t0) / dur); EU = u0 + (1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); $('eu').value = EU; renderE8Trace(); if (a < 1) EPLAY = requestAnimationFrame(step); };
@@ -874,11 +916,17 @@ function renderW8Charts(){
   crosshair(b2, W2, m2, L, lx => { const tau = 10 ** lx, K = Kret(tau); return `τ = ${tau.toPrecision(3)}<br>K = ${K.toPrecision(6)}<br>photon τ⁻⁴ = ${Math.pow(tau, -4).toPrecision(4)}<br>left = τ⁻⁴P₈reg(1/√τ) = ${(K - Math.pow(tau, -4) - 1).toPrecision(4)}`; });
   $('w8-note').innerHTML = `The two lightings are the two sides of the same identity: paths winding by v weigh e<sup>−π|v|²/τ</sup>, modes of the torus decay as e<sup>−πτ|v|²</sup>, and
     τ<sup>−4</sup>Σe<sup>−π|v|²/τ</sup> = Σe<sup>−πτ|v|²</sup> because E8 is its own dual (the inversion lemma). Switch the lighting at a time τ and you see the picture at time 1/τ: the walk
-    and the spectrum are mirror images, equal at τ = 1. The 3D axes are E8's Coxeter plane (the 30-fold turn, seen from above) and one direction of the plane of exponent 11.`; }
+    and the spectrum are mirror images, equal at τ = 1. <b>Flip τ ↦ 1/τ</b> runs that: time goes from τ to 1/τ through the self-dual point, the lighting switches there, and the cloud ends exactly as it began. The 3D axes are E8's Coxeter plane (the 30-fold turn, seen from above) and one direction of the plane of exponent 11.`; }
 let W8DIRTY = true;
 function w8Loop(){ if (W8SPIN && !document.hidden){ W8YAW += 0.0035; W8DIRTY = true; } if (W8DIRTY){ drawW8(); W8DIRTY = false; } W8RAF = requestAnimationFrame(w8Loop); }
 $('w8t').addEventListener('input', e => { W8T = 10 ** +e.target.value; renderW8(); });
 $('w8mode').querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { W8M = bt.dataset.m; $('w8mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === bt)); renderW8(); }));
+$('w8flip').addEventListener('click', () => { cancelAnimationFrame(W8PLAY); const l0 = Math.log10(W8T), t0 = performance.now(), m0 = W8M; let swapped = false;
+  const setMode = m => { W8M = m; $('w8mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); };
+  const step = now => { const a = Math.min(1, (now - t0) / 2600), lx = l0 * Math.cos(Math.PI * a);   // log τ runs from l0 to −l0, through τ = 1
+    if (!swapped && a >= 0.5){ swapped = true; setMode(m0 === 'paths' ? 'modes' : 'paths'); }
+    W8T = 10 ** lx; $('w8t').value = lx; renderW8(); if (a < 1) W8PLAY = requestAnimationFrame(step); };
+  W8PLAY = requestAnimationFrame(step); });
 $('w8spin').addEventListener('click', () => { W8SPIN = !W8SPIN; $('w8spin').textContent = W8SPIN ? 'Pause rotation' : 'Rotate'; });
 $('w8play').addEventListener('click', () => { cancelAnimationFrame(W8PLAY); let lx = -1; const t0 = performance.now();
   const step = now => { lx = -1 + 2 * Math.min(1, (now - t0) / 9000); W8T = 10 ** lx; $('w8t').value = lx; renderW8(); if (lx < 1) W8PLAY = requestAnimationFrame(step); }; W8PLAY = requestAnimationFrame(step); });
@@ -1277,7 +1325,7 @@ $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
 function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
-renderChain(); renderE8Facts(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
