@@ -64,6 +64,5 @@
 | 2026-11-04 | weil_levinson |  | **?** |  | [2026-11-04_weil_levinson](receipts/2026-11-04_weil_levinson/) |
 | 2026-11-07 | golden_arch_ground |  | **inconclusive** |  | [2026-11-07_golden_arch_ground](receipts/2026-11-07_golden_arch_ground/) |
 | 2026-11-07 | golden_comb |  | **positive** |  | [2026-11-07_golden_comb](receipts/2026-11-07_golden_comb/) |
-| 2026-11-07 | rung2_zero_mode | is the smallest eigenvalue of weilForm 2 on pole-free level-3 windows exactly zero (Tom's "the margin is error ... everything should be exact"), or bounded away from zero? | **negative** | RH_Stitch_TransferStep_widen_core (context only; no statement edited); intake rung_two/RungTwo.lean weilForm_two_ge | [2026-11-07_rung2_zero_mode](receipts/2026-11-07_rung2_zero_mode/) |
 | 2026-11-07 | rung_two_magic | does a finite RungMagic 2 certificate (K₂ + far cosines at frequency ≥ log 3 + c·photonK(log 3) ≥ ε on τ > 0) exist, and what margin ε does an LP search find, verified on a 10× finer grid? (the n = 2 rung of widen_core) | **negative** | RH_ZQSwitch_Rung_widen_core_of_rungMagic, RH_Stitch_TransferStep_widen_core, RH_Hammer_WidenTwoTail_K2_tail (context only; no statement edited) | [2026-11-07_rung_two_magic](receipts/2026-11-07_rung_two_magic/) |
 | 2026-11-07 | zq_switch |  | **?** |  | [2026-11-07_zq_switch](receipts/2026-11-07_zq_switch/) |
