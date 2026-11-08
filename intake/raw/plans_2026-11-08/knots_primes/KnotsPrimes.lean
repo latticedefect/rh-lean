@@ -2,6 +2,8 @@ import Mathlib
 import Definitions.Def_RH_Thesis_WeilForm
 import Definitions.Def_RH_Thesis_LevyEnergy
 import Theorems.Thm_RH_Thesis_LevyEnergy_weilForm_eq_ground_state
+import Definitions.Def_RH_Golden_Chi5
+import Definitions.Def_RH_PhotonSector_Leta0
 
 /-!
 # KnotsPrimes: Connes–Consani, "Knots, primes and class field theory" (Contemp. Math. 842, 2026)
@@ -16,6 +18,11 @@ What is extracted, by the paper's numbering:
   `primeComb_eq_orbits` (the prime comb is the sum of the orbit terms), `levy_density_hasSum` (the sealed Lévy density
   `Σ_n 2e^{−(2n+½)u}` is the real-place trace summed over the sign group `{±1}`), `weilForm_eq_places` (the sealed
   ground-state identity written place by place).
+* §B, the quadratic routes (`GoldenRH` on `ζ·L(χ₅)`, the photon door on `ζ·L(χ₋₃)`, `GRHchi4` on `ζ·L(χ₋₄)`): the
+  paper's double cover for a quadratic `χ` has fibre `{±1}` and monodromy `χ(p)` at `C_p` (Thm 2.9). Its closed lifts on
+  the `k`-th winding weigh `Λ(p^k)(1 + χ(p^k))/√(p^k)` (`fix_card_units`, `quadCover_weight`), the Dirichlet coefficients
+  of `−(ζ·L(χ))′/(ζ·L(χ))` for `Re s > 1` (`LSeries_vonMangoldt_one_add_char`). The golden and photon instances are
+  `chi5_monodromy`, `golden_logDeriv`, `chiNeg3_monodromy` and `photon_logDeriv`.
 * §2: Def 2.1 and Lemma 2.2 (`coverSetoid`, `fiber_transitive`, `stabilizer_eq`, `free_iff` = (2.8)); Prop 2.4's arithmetic
   (`eq_zpow_of_unit_off`, `monodromy_unit`, `monodromy_injective`); Remark 2.13 (`eq_one_or_neg_one`); Thm 2.9 and 2.12(iv),
   the mapping torus and its components (`MappingTorus`, `connectedComponent_eq`, `card_components_mul_orderOf`), checked
@@ -181,6 +188,109 @@ theorem weilForm_eq_places {x : ℝ} {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow 
 theorem orbitWeight_nonneg (n : ℕ) : 0 ≤ orbitWeight n := by
   rw [← vonMangoldt_div_sqrt_eq_orbitWeight]
   exact div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)
+
+/-! ## §B. The quadratic routes: the double cover of a quadratic character and `ζ·L(χ)` -/
+
+/-- Fixed points of translation by `ε` on the fibre `ℤˣ = {±1}`: their number is `1 + ε`. -/
+theorem fix_card_units (ε : ℤˣ) : (Nat.card {y : ℤˣ // ε * y = y} : ℂ) = 1 + ((ε : ℤ) : ℂ) := by
+  rcases Int.units_eq_one_or ε with rfl | rfl
+  · have : Nat.card {y : ℤˣ // (1 : ℤˣ) * y = y} = 2 := by
+      rw [Nat.card_eq_fintype_card]
+      simp only [one_mul]
+      rw [Fintype.card_subtype_true]; rfl
+    rw [this]; norm_num
+  · have : Nat.card {y : ℤˣ // (-1 : ℤˣ) * y = y} = 0 := by
+      rw [Nat.card_eq_zero]; left
+      constructor; rintro ⟨y, hy⟩
+      rcases Int.units_eq_one_or y with rfl | rfl <;> simp at hy
+    rw [this]; push_cast; ring
+
+/-- `log p · p^{−k/2} = Λ(p^k)/√(p^k)` for `k ≠ 0`. -/
+theorem log_mul_rpow_eq {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
+    Real.log p * (p : ℝ) ^ (-(k : ℝ) / 2) = Λ (p ^ k) / Real.sqrt ((p ^ k : ℕ) : ℝ) := by
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  rw [ArithmeticFunction.vonMangoldt_apply_pow hk, ArithmeticFunction.vonMangoldt_apply_prime hp,
+    Real.sqrt_eq_rpow, Nat.cast_pow, ← Real.rpow_natCast, ← Real.rpow_mul hp0.le,
+    div_eq_mul_inv (Real.log p), ← Real.rpow_neg hp0.le]
+  congr 2; ring
+
+/-- The double cover with monodromy `ε = χ(p)` at `C_p`: on the `k`-th winding the closed lifts weigh
+`log p · p^{−k/2} · #Fix(ε^k) = Λ(p^k)(1 + χ(p^k))/√(p^k)`. -/
+theorem quadCover_weight {N : ℕ} (χ : DirichletCharacter ℂ N) {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0)
+    (ε : ℤˣ) (hε : ((ε : ℤ) : ℂ) = χ (p : ZMod N)) :
+    ((Real.log p * (p : ℝ) ^ (-(k : ℝ) / 2) : ℝ) : ℂ) * (Nat.card {y : ℤˣ // ε ^ k * y = y} : ℂ)
+      = ((Λ (p ^ k) / Real.sqrt ((p ^ k : ℕ) : ℝ) : ℝ) : ℂ) * (1 + χ ((p ^ k : ℕ) : ZMod N)) := by
+  rw [fix_card_units, log_mul_rpow_eq hp hk]
+  congr 2
+  push_cast
+  rw [map_pow, ← hε]
+
+/-- For `Re s > 1`: `Σ_n Λ(n)(1 + χ(n)) n^{−s} = −(ζ·L(χ))′/(ζ·L(χ))`. -/
+theorem LSeries_vonMangoldt_one_add_char {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}
+    (hs : 1 < s.re) :
+    LSeries (fun n : ℕ => (Λ n : ℂ) * (1 + χ (n : ZMod N))) s
+      = -deriv (fun z => riemannZeta z * DirichletCharacter.LFunction χ z) s
+          / (riemannZeta s * DirichletCharacter.LFunction χ s) := by
+  have hcoef : (fun n : ℕ => (Λ n : ℂ) * (1 + χ (n : ZMod N)))
+      = (fun n : ℕ => (Λ n : ℂ)) + ((fun n : ℕ => χ (n : ZMod N)) * fun n : ℕ => (Λ n : ℂ)) := by
+    funext n; simp only [Pi.add_apply, Pi.mul_apply]; ring
+  have hs1 : s ≠ 1 := by intro h; rw [h] at hs; simp at hs
+  have hopen : IsOpen {z : ℂ | 1 < z.re} := isOpen_lt continuous_const Complex.continuous_re
+  have hev : DirichletCharacter.LFunction χ =ᶠ[nhds s] LSeries (fun n : ℕ => χ (n : ZMod N)) :=
+    Filter.eventually_of_mem (hopen.mem_nhds hs) fun z hz => DirichletCharacter.LFunction_eq_LSeries χ hz
+  have hLs : DirichletCharacter.LFunction χ s = LSeries (fun n : ℕ => χ (n : ZMod N)) s :=
+    DirichletCharacter.LFunction_eq_LSeries χ hs
+  have hdL : deriv (DirichletCharacter.LFunction χ) s
+      = deriv (LSeries (fun n : ℕ => χ (n : ZMod N))) s := hev.deriv_eq
+  have hζ0 := riemannZeta_ne_zero_of_one_lt_re hs
+  have hL0 := DirichletCharacter.LSeries_ne_zero_of_one_lt_re χ hs
+  have hprod : deriv (fun z => riemannZeta z * DirichletCharacter.LFunction χ z) s
+      = deriv riemannZeta s * DirichletCharacter.LFunction χ s
+        + riemannZeta s * deriv (DirichletCharacter.LFunction χ) s :=
+    deriv_mul (differentiableAt_riemannZeta hs1)
+      (DirichletCharacter.differentiableAt_LFunction χ s (Or.inl hs1))
+  rw [hcoef, LSeries_add (ArithmeticFunction.LSeriesSummable_vonMangoldt hs)
+      (DirichletCharacter.LSeriesSummable_twist_vonMangoldt χ hs),
+    ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs,
+    DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs, hprod, hdL, hLs]
+  field_simp
+  ring
+
+/-- A quadratic character mod a prime `q` takes `±1` at a prime `p ≠ q`: the monodromy `ε` of its double cover. -/
+theorem quadraticChar_monodromy {q : ℕ} [Fact q.Prime] {p : ℕ} (hp : p.Prime) (hpq : p ≠ q) :
+    ∃ ε : ℤˣ, ((ε : ℤ) : ℂ) = ((quadraticChar (ZMod q)).ringHomComp (Int.castRingHom ℂ)) (p : ZMod q) := by
+  have h0 : (p : ZMod q) ≠ 0 := by
+    rw [Ne, ZMod.natCast_eq_zero_iff]
+    intro h
+    exact hpq ((Nat.prime_dvd_prime_iff_eq (Fact.out) hp).mp h).symm
+  rcases quadraticChar_dichotomy h0 with h | h
+  · exact ⟨1, by simp [MulChar.ringHomComp_apply, h]⟩
+  · exact ⟨-1, by simp [MulChar.ringHomComp_apply, h]⟩
+
+/-- The golden double cover (`ℚ(√5)`): at a prime `p ≠ 5` its monodromy is `χ₅(p) = ±1`. -/
+theorem chi5_monodromy {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
+    ∃ ε : ℤˣ, ((ε : ℤ) : ℂ) = RH.Golden.chi5 (p : ZMod 5) :=
+  quadraticChar_monodromy hp hp5
+
+/-- The golden cover's orbit weights are the coefficients of `−(ζ·L(χ₅))′/(ζ·L(χ₅))`, the log-derivative of the
+function `GoldenRH` asks to be zero-free on `Re s > ½` (here on `Re s > 1`). -/
+theorem golden_logDeriv {s : ℂ} (hs : 1 < s.re) :
+    LSeries (fun n : ℕ => (Λ n : ℂ) * (1 + RH.Golden.chi5 (n : ZMod 5))) s
+      = -deriv (fun z => riemannZeta z * DirichletCharacter.LFunction RH.Golden.chi5 z) s
+          / (riemannZeta s * DirichletCharacter.LFunction RH.Golden.chi5 s) :=
+  LSeries_vonMangoldt_one_add_char RH.Golden.chi5 hs
+
+/-- The photon double cover (`ℚ(√−3)`): at a prime `p ≠ 3` its monodromy is `χ₋₃(p) = ±1`. -/
+theorem chiNeg3_monodromy {p : ℕ} (hp : p.Prime) (hp3 : p ≠ 3) :
+    ∃ ε : ℤˣ, ((ε : ℤ) : ℂ) = RH.PhotonSector.chiNeg3 (p : ZMod 3) := by
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  exact quadraticChar_monodromy hp hp3
+
+/-- The photon cover's orbit weights are the coefficients of `−L(η₀)′/L(η₀)`, `L(η₀) = ζ·L(χ₋₃)` (`Re s > 1`). -/
+theorem photon_logDeriv {s : ℂ} (hs : 1 < s.re) :
+    LSeries (fun n : ℕ => (Λ n : ℂ) * (1 + RH.PhotonSector.chiNeg3 (n : ZMod 3))) s
+      = -deriv RH.PhotonSector.Leta0 s / RH.PhotonSector.Leta0 s :=
+  LSeries_vonMangoldt_one_add_char RH.PhotonSector.chiNeg3 hs
 
 /-! ## §2. Finite abelian covers of `X_ℚ`, their fibres and the periodic orbits -/
 
@@ -537,6 +647,13 @@ end RH.KnotsPrimes
 #print axioms RH.KnotsPrimes.levy_density_hasSum
 #print axioms RH.KnotsPrimes.weilForm_eq_places
 #print axioms RH.KnotsPrimes.orbitWeight_nonneg
+#print axioms RH.KnotsPrimes.fix_card_units
+#print axioms RH.KnotsPrimes.quadCover_weight
+#print axioms RH.KnotsPrimes.LSeries_vonMangoldt_one_add_char
+#print axioms RH.KnotsPrimes.chi5_monodromy
+#print axioms RH.KnotsPrimes.golden_logDeriv
+#print axioms RH.KnotsPrimes.chiNeg3_monodromy
+#print axioms RH.KnotsPrimes.photon_logDeriv
 #print axioms RH.KnotsPrimes.fiber_transitive
 #print axioms RH.KnotsPrimes.stabilizer_eq
 #print axioms RH.KnotsPrimes.free_iff

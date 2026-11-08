@@ -30,7 +30,12 @@ Read against `dag/ROUTES.md`, with the Lean tests in `intake/raw/plans_2026-11-0
 comparison). The p. 106 trace, computed at each place, is our sealed Weil form term for term. At `p` it gives the prime-comb
 coefficient `Λ(p^m)/p^{m/2}` (`orbit_weight`, `primeComb_eq_orbits`). At `∞`, summed over `{±1}`, it gives the sealed Lévy
 density (`levy_density_hasSum`). So the sealed ground-state identity is the explicit formula written as a sum over places
-(`weilForm_eq_places`). The paper bounds none of these terms. Nothing in it closes or discharges
-`RH.Stitch.TransferStep.widen_core`, or a hypothesis of any other route.
+(`weilForm_eq_places`). Its double cover for a quadratic character `χ` has fibre `{±1}` and monodromy `χ(p)` at `C_p`.
+Its orbit weights are the Dirichlet coefficients of `−(ζ·L(χ))′/(ζ·L(χ))` (`quadCover_weight`,
+`LSeries_vonMangoldt_one_add_char`). That is the explicit-formula side of the golden route (`GoldenRH`, `ζ·L(χ₅)`), of
+the photon doors (`ζ·L(χ₋₃)`) and of `GRHchi4` (`ζ·L(χ₋₄)`). The paper bounds none of these terms. Checked door by door
+against all 99 doors of `dag/ROUTES.md` §2 and the 8 open statements (`NOTES.md` there): it discharges no hypothesis of
+any of them. FLT's abelian Artin reciprocity (anthropics/fermats-last-theorem @ 6e837e75) would not either. Its closure
+is 767 unvendored files; it was measured and not ported.
 
 Cited at: not cited in `LIVE_PROOF.md` or `dag/nodes.yaml`.
