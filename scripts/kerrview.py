@@ -17,6 +17,8 @@ NAMED = [
     'RH.Counting.C.zeta_critical_zero_iff_hardyZ', 'RH.Counting.C.Zr_eq_amp_mul_hardyZ', 'RH.Hardy.hardy_zeta',
     'RH.BerryKeating.Plancherel.throat_spectral_gamma', 'RH.Thesis.Throat.throatN', 'RH.Thesis.Throat.throatN_pair', 'RH.Thesis.Throat.throatN_posDef',
     'RH.Thesis.Throat.throat', 'RH.FoldOrbits.rungDefinite_iff_completed', 'RH.Counting.A.throat_eq_thermal',
+    'Thermo47.D3_min_eq_cuboct', 'Thermo47.cuboct_kissing', 'Thermo47.theta_D3_2', 'Thermo47.theta_D3_4', 'Thermo47.theta_D3_6',
+    'Thermo47.theta_D3_8', 'RH.FoldOrbits.re_rungRefl',
 ]
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
@@ -163,7 +165,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -297,6 +299,25 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="chart"><h4>r(x) = cosh(x)<sup>D/2</sup> = 1 / throat, spun round the x-axis</h4><div class="cap">drag to turn; rings coloured by the overlap sech(x)<sup>D/2</sup> with the waist (red 1, blue small); the two marked rings are a and b, as fractions of the half-length shown</div>
       <div id="w-t3"><canvas id="c-t3" style="display:block;touch-action:none;cursor:grab"></canvas></div></div>
     <div><div class="stats" id="t3-stats"></div><p class="note" id="t3-note"></p></div>
+  </div>
+</section>
+
+<section id="fcc-s">
+  <h2>A Kerr hole in the fcc lattice: orbits and the flip</h2>
+  <p class="lede">An illustration, not a theorem. The fcc lattice is D3, the 3-dimensional rung, so put the rung-3 Kerr hole at its centre:
+  M = ¾, a = √2/2, inner horizon r₋ = ½, outer horizon r₊ = 1. Scale the lattice so its 12 nearest neighbours, the cuboctahedron, sit on the outer
+  horizon; the next shells (6, 24, 12 points) sit at √2, √3, 2. Each point orbits the spin axis at the frame-dragging rate ω(r) = 2Ma/(r³ + a²r + 2Ma²),
+  which at r₊ is the horizon's own Ω<sub>H</sub> = 2/(3√2). The flip r ↦ 2M − r swaps the horizons: it puts the 12 nearest neighbours on the inner
+  horizon and sends the shells beyond 2M = 3/2 through the centre to the far side.</p>
+  <div class="card facts" id="fcc-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="fccn">shells = <b id="fccnv"></b></label><input id="fccn" type="range" min="1" max="4" step="1" value="3"></div>
+    <button class="btn" id="fccflip" type="button">Flip r ↦ 2M − r</button><button class="btn" id="fccloop" type="button">Keep flipping</button><button class="btn" id="fccorb" type="button">Stop orbiting</button><button class="btn" id="fccspin" type="button">Stop turning</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>fcc shells round the rung-3 Kerr hole</h4><div class="cap">drag to turn; wire spheres: r₋ = ½ and r₊ = 1; vertical line: the spin axis; colours: shell 1 (12), 2 (6), 3 (24), 4 (12)</div>
+      <div id="w-fcc"><canvas id="c-fcc" style="display:block;touch-action:none;cursor:grab"></canvas></div></div>
+    <div><div class="stats" id="fcc-stats"></div><p class="note" id="fcc-note"></p></div>
   </div>
 </section>
 
@@ -867,6 +888,62 @@ $('c-t3').addEventListener('pointerdown', e => { T3.drag = {x: e.clientX, y: e.c
 $('c-t3').addEventListener('pointermove', e => { if (!T3.drag) return; T3.yaw = T3.drag.yaw + (e.clientX - T3.drag.x) * 0.01; T3.pitch = Math.max(-1.4, Math.min(1.4, T3.drag.pitch + (e.clientY - T3.drag.y) * 0.01)); T3.dirty = true; });
 $('c-t3').addEventListener('pointerup', e => { T3.drag = null; e.target.style.cursor = 'grab'; });
 renderT3Facts(); T3.raf = requestAnimationFrame(t3Loop); addEventListener('resize', () => { T3.dirty = true; });
+
+// ---------- a Kerr hole in the fcc lattice ----------
+const FM = 0.75, FA = Math.SQRT1_2, FOMEGA = r => 2 * FM * FA / (r * r * r + FA * FA * r + 2 * FM * FA * FA);   // equatorial frame dragging
+const FCC = (() => { const pts = []; for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) for (let z = -3; z <= 3; z++){
+  const n2 = x * x + y * y + z * z; if (n2 === 0 || n2 > 8 || (x + y + z) % 2) continue; pts.push({v: [x * FA, y * FA, z * FA], shell: n2 / 2, ang: 0}); } return pts; })();
+const FC = {n: 3, yaw: 0.6, pitch: 0.42, spin: true, orbit: true, u: 0, loop: false, drag: null, dirty: true, t0: 0, last: 0};
+function drawFcc(now){
+  const wrap = $('w-fcc'), W = Math.max(280, Math.min(wrap.clientWidth, 760)), H = Math.round(W * 0.66), dpr = window.devicePixelRatio || 1, cv = $('c-fcc');
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const sc = Math.min(W, H) / 5.0, cy = Math.cos(FC.yaw), sy = Math.sin(FC.yaw), cp = Math.cos(FC.pitch), sp = Math.sin(FC.pitch);
+  const P = (x, y, z) => { const x1 = x * cy + y * sy, y1 = -x * sy + y * cy, zz = z * cp - y1 * sp, d = z * sp + y1 * cp; return [W / 2 + x1 * sc, H / 2 - zz * sc, d]; };   // z is the spin axis
+  const cs = getComputedStyle(document.documentElement), col = v => cs.getPropertyValue(v).trim();
+  const sphere = (r, c) => { g.strokeStyle = c; g.lineWidth = 0.8;
+    for (let k = 1; k < 6; k++){ const th = Math.PI * k / 6, z = r * Math.cos(th), rr = r * Math.sin(th); g.beginPath();
+      for (let j = 0; j <= 48; j++){ const f = 2 * Math.PI * j / 48, p = P(rr * Math.cos(f), rr * Math.sin(f), z); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); }
+    for (let k = 0; k < 6; k++){ const f = Math.PI * k / 6; g.beginPath();
+      for (let j = 0; j <= 48; j++){ const th = 2 * Math.PI * j / 48, p = P(r * Math.sin(th) * Math.cos(f), r * Math.sin(th) * Math.sin(f), r * Math.cos(th)); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); } };
+  sphere(0.5, 'rgba(232,123,164,0.45)'); sphere(1, 'rgba(42,120,214,0.40)');
+  const a0 = P(0, 0, -2.2), a1 = P(0, 0, 2.2); g.strokeStyle = col('--muted'); g.lineWidth = 1; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.stroke(); g.setLineDash([]);
+  const dt = FC.last ? Math.min(0.05, (now - FC.last) / 1000) : 0; FC.last = now;
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * FC.u), shellCol = ['#e34948', '#f0a020', '#2a9d6f', '#7c5cd6'];
+  const drawn = [];
+  for (const q of FCC){ if (q.shell > FC.n) continue;
+    const r0 = Math.hypot(...q.v), rf = 2 * FM - r0, r = r0 + (rf - r0) * e, sgn = r / r0;   // radial flip, through the centre when 2M − r < 0
+    if (FC.orbit) q.ang += FOMEGA(Math.max(Math.abs(r), 0.2)) * dt * 2.2;
+    const ca = Math.cos(q.ang), sa = Math.sin(q.ang), x = (q.v[0] * ca - q.v[1] * sa) * sgn, y = (q.v[0] * sa + q.v[1] * ca) * sgn, z = q.v[2] * sgn;
+    drawn.push([P(x, y, z), shellCol[q.shell - 1]]); }
+  drawn.sort((a, b) => a[0][2] - b[0][2]).forEach(([p, c]) => { g.beginPath(); g.arc(p[0], p[1], 4.2, 0, 2 * Math.PI); g.fillStyle = c; g.fill(); g.strokeStyle = col('--panel'); g.lineWidth = 1; g.stroke(); });
+  $('fccnv').textContent = FC.n;
+  const counts = [12, 6, 24, 12].slice(0, FC.n), radii = [1, Math.SQRT2, Math.sqrt(3), 2].slice(0, FC.n);
+  $('fcc-stats').innerHTML = [[counts.join(' + ') + ' = ' + counts.reduce((a, b) => a + b, 0), 'points shown, shell by shell (D3 theta coefficients)'],
+    [FOMEGA(1).toFixed(4), 'ω at r₊ = 1, equal to Ω_H = 2/(3√2) = ' + (2 / (3 * Math.SQRT2)).toFixed(4)],
+    [radii.map(r => (2 * FM - r).toFixed(3)).join(', '), 'shell radii after the flip r ↦ 3/2 − r (negative: through the centre)'],
+    [(e * 100).toFixed(0) + '%', 'flip progress']].map(([v, l]) => `<div class="stat"><b style="font-size:15px">${v}</b><span>${l}</span></div>`).join('');
+  $('fcc-note').textContent = 'The flip sends the 12 nearest neighbours from r₊ = 1 to r₋ = ½ and the inner horizon to the outer: r₋ + r₊ = 2M. Orbit speeds use the equatorial frame-dragging rate at each point\'s radius; drawn in this browser as an illustration of the rung-3 numbers.';
+}
+function fccLoop(now){ if (!document.hidden){ if (FC.spin && !FC.drag) FC.yaw += 0.003; if (FC.loop){ const c = ((now - FC.t0) / 1800) % 2; FC.u = c > 1 ? 2 - c : c; } drawFcc(now); } else FC.last = 0; requestAnimationFrame(fccLoop); }
+function fccFlip(){ FC.loop = false; $('fccloop').textContent = 'Keep flipping'; const from = FC.u, to = from > 0.5 ? 0 : 1, t0 = performance.now();
+  const step = now => { const a = Math.min(1, (now - t0) / 1800); FC.u = from + (to - from) * a; if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function renderFccFacts(){
+  $('fcc-facts').innerHTML = [
+    ['The minimal vectors of D3 (fcc) are the cuboctahedron, 12 of them, at mutual inner product ≤ 1', ['Thermo47.D3_min_eq_cuboct', 'Thermo47.cuboct_kissing']],
+    ['The first four D3 shells hold 12, 6, 24, 12 points', ['Thermo47.theta_D3_2', 'Thermo47.theta_D3_4', 'Thermo47.theta_D3_6', 'Thermo47.theta_D3_8']],
+    ['The rung reflection w ↦ D/2 − w swaps the two horizons of rung D', ['RH.FoldOrbits.re_rungRefl']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(ref).join(' · ')}</div>`).join('');
+}
+$('fccn').addEventListener('input', e => { FC.n = +e.target.value; });
+$('fccflip').addEventListener('click', fccFlip);
+$('fccloop').addEventListener('click', () => { FC.loop = !FC.loop; $('fccloop').textContent = FC.loop ? 'Stop flipping' : 'Keep flipping'; FC.t0 = performance.now() - FC.u * 1800; });
+$('fccorb').addEventListener('click', () => { FC.orbit = !FC.orbit; $('fccorb').textContent = FC.orbit ? 'Stop orbiting' : 'Orbit'; });
+$('fccspin').addEventListener('click', () => { FC.spin = !FC.spin; $('fccspin').textContent = FC.spin ? 'Stop turning' : 'Turn'; });
+$('c-fcc').addEventListener('pointerdown', e => { FC.drag = {x: e.clientX, y: e.clientY, yaw: FC.yaw, pitch: FC.pitch}; e.target.setPointerCapture(e.pointerId); });
+$('c-fcc').addEventListener('pointermove', e => { if (!FC.drag) return; FC.yaw = FC.drag.yaw + (e.clientX - FC.drag.x) * 0.01; FC.pitch = Math.max(-1.4, Math.min(1.4, FC.drag.pitch + (e.clientY - FC.drag.y) * 0.01)); });
+$('c-fcc').addEventListener('pointerup', () => { FC.drag = null; });
+renderFccFacts(); requestAnimationFrame(fccLoop);
 
 renderDkFacts(); renderDk();
 renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderAllText(); renderHeat(); renderLine();
