@@ -42,8 +42,9 @@ plots not viewed. Nothing here is verified by the reading; what is checked is in
   to Ξ (Connes–Consani–Moscovici), which the paper does not touch.
 
 Formalized: §§5–6 on 2026-10-31 from the HTML rendering (intake `intake/raw/plans_2026-10-31/connes_vansuijlekom/`, sealed as the
-56 `RH.ConnesVS.*` statements, unit 42); Cor. 1.1, Prop. 4.1 and the two gaps of `theorem_6_1` on 2026-11-08 in intake
-`intake/raw/plans_2026-11-08/connes_quadratic/` (see its NOTES.md).
+56 `RH.ConnesVS.*` statements, unit 42); Cor. 1.1, Prop. 4.1 with the archimedean part (the whole Weil form on windows as one
+distribution on `[0, log x]`, its matrix a `SpecialQ`), H1 for the Weil matrix (`theorem_6_1_weil`) and the two gaps of
+`theorem_6_1` on 2026-11-08 in intake `intake/raw/plans_2026-11-08/connes_quadratic/` (see its NOTES.md).
 
 Cited at: the `RH.ConnesVS` nodes' sources (the 2026-10-31 intake); route 1's `intake/raw/plans_2026-11-08/null_window/NOTES.md`;
 not cited in `LIVE_PROOF.md`.

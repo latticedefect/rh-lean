@@ -1,0 +1,1355 @@
+One finds that for n ∈ Z, not equal to ±1, one has
+ψ′ (n) = 2 +
+
+2b
+1 − n2
+
+while for n = ±1 one has ψ′ (n) = 2b + 2.
+Lemma A.1. Let L = 1 and D be given by (29), Q be the quadratic form Q of (10). The matrix elements qn,m of
+Q are given by qn,m = 2δn,m + b µn,m , where the matrix µ is independent of b and given by µn,m = 0, ∀n, m ∈
+/
+{−1, 0, 1}, n ̸= m and
+
+ 1
+−1 −1
+2
+2
+(µn,m )n,m∈{−1,0,1} =  −1 2 −1  , µn,n =
+, ∀n ∈
+/ {−1, 0, 1},
+1
+−
+n2
+−1 −1 12
+µn,−1 = µ−1,n =
+
+1
+1
+, ∀n ∈
+/ {−1, 0, 1}, µn,1 = µ1,n =
+, ∀n ∈
+/ {−1, 0, 1}.
+−1 − n
+−1 + n
+
+Proof. This follows from Proposition 4.1 and the above determination of ψ(n) and ψ′ (n).
+
+□
+
+The matrix elements µn,m of µ, for |n| ≤ 4 and |m| ≤ 4 are the following
+2
+− 15
+ 0
+
+ 0
+
+ 1
+ 3
+
+ 0
+
+ − 15
+
+ 0
+
+ 0
+0
+
+
+
+0
+− 41
+0
+
+0
+0
+− 23
+1
+0
+− 13
+0
+0
+0
+
+1
+2
+
+0
+− 41
+0
+0
+0
+
+1
+3
+1
+2
+
+1
+1
+2
+
+−1
+−1
+− 13
+− 14
+− 51
+
+0
+0
+0
+−1
+2
+−1
+0
+0
+0
+
+− 15
+− 14
+− 13
+−1
+−1
+1
+2
+
+1
+1
+2
+1
+3
+
+0
+0
+0
+− 13
+0
+1
+− 23
+0
+0
+
+0
+0
+0
+− 14
+0
+
+0
+0
+0
+− 51
+0
+
+1
+2
+
+1
+3
+
+0
+− 14
+0
+
+0
+0
+2
+− 15
+
+
+
+
+
+
+
+
+
+.
+
+
+
+
+
+
+
+Let then ξ be the vector with coordinates ξ (n) = 1+1 n for n ̸= −1 while ξ (−1) = 0, and η with η(n) = −11+n
+for n ̸= 1, while η(1) = 0. Also let the Un form the canonical orthonormal basis. Thus one has
+ξ=
+
+1
+
+1
+
+∑ 1 + n Un , η = ∑ −1 + n Un .
+n̸=1
+
+n̸=−1
+
+The functions corresponding to these vectors are
+
+
+
+
+1
+1
+ξ ( x) = −2πi x −
+exp(−2πix), η( x) = −2πi x −
+exp(2πix).
+2
+2
+One has ξ ( x) = −η( x)
+k
+
+k2 − 3k − 2
+
+1
+
+∑ ξ (n)η(n) = 2k(k + 1) , ⟨ξ | η⟩ = 2 .
+−k
+
+We consider the rank 4 matrix given by
+R := |η⟩⟨U1 | + |U1 ⟩⟨η| − |ξ ⟩⟨U−1 | − |U−1 ⟩⟨ξ |.
+Its matrix elements Rn,m fulfill Rn,m = 0, ∀n, m ∈
+/ {−1, 1}, while
+Rn,1 = R1,n = η(n), Rn,−1 = R−1,n = −ξ (n), ∀n ∈
+/ {−1, 1}.
+The corresponding Schwartz kernel r( x, y) is given by
+r( x, y) = η( x) exp(−2πiy) − exp(2πix)ξ ( y) − ξ ( x) exp(2πiy) + exp(−2πix)η( y).
+16
+
+Lemma A.2. (i ) Let D be the diagonal matrix with diagonal elements dn = 1−2n2 for n2 ̸= 1 and dn = 12 for n2 = 1.
+One then has µ = D + R.
+(ii ) The operator D is given by the convolution among periodic functions with period 1 by the function
+1
+α ( x) := −4π ( x − )sin(2π x), ∀ x ∈ [0, 1).
+2
+Proof. (i ) This follows from Lemma A.1.
+(ii ) One has, for n ∈ Z, n ̸= ±1,
+
+Z 1
+1
+1
+sin(2π x)cos(2π nx) dx = 2
+2π
+x−
+.
+2
+n −1
+0
+while the value of this integral is − 14 for n = ±1.
+
+□
+
+Note that the function α ( x) needs to be viewed as a periodic function of period 1 and this requires reinterpreting the term x − 12 as x − E( x) − 21 where E( x) is the integer part of x ∈ R. This plays a role in the
+formula for the convolution, which is
+D ( f )( x) =
+
+Z 1
+0
+
+α ( x − y) f ( y)dy.
+
+One has
+sin(2π ( x − y)) = −cos(2π x)sin(2π y) + sin(2π x)cos(2π y)
+so that
+
+1
+α ( x − y) = −4π ( x − y − E( x − y) − ) (−cos(2π x)sin(2π y) + sin(2π x)cos(2π y))
+2
+and the only term which does not separate as a product of functions of x by a function of y is the term
+involving E( x − y) which is equal to 0 if y ≤ x and to −1 if y > x. In fact it is more symmetric to add the
+1
+1
+2 to E ( x − y ) which coincides with 2 Sign ( x − y ). The other contributions are given by the 4 terms which
+are, up to the overall factor −2π,
+
+(−i ) xe−2iπ ( y−x) + ixe2iπ ( y−x) − iye2iπ ( y−x) + iye−2iπ ( y−x)
+which, taking into account the factor −2π can be rewritten as
+
+−η( x) exp(−2iπ y) + ξ ( x) exp(2iπ y) − exp(−2iπ x)η( y) + exp(2iπ x)ξ ( y)
+We thus see that these terms cancell the rank 4 additional contribution R and thus we get the following
+simple formula for the Schwartz kernel µ ( x, y) of the operator µ,
+Proposition A.3. (i ) The operator µ is given by the formula
+µ ( f )( x) = 2π
+
+Z 1
+0
+
+Sign( x − y)sin(2π ( x − y)) f ( y)dy.
+
+(ii ) In general the Schwartz kernel of the operator associated to the distribution D is equal to the restriction to
+x, y ∈ [0, L] of D(| x − y|).
+Proof. (i ) Follows from the above computation.
+(ii ) By (7) one has for smooth f , g with support in [0, L],
+Q( f , g) =
+
+Z L
+0
+
+(( g∗ ∗ f )( y) + ( g∗ ∗ f )(− y)) D( y)dy =
+
+Z L
+−L
+
+( g∗ ∗ f )( y)D(| y|)dy
+
+where one needs to be careful in doubling the coefficient of δ0 in D(| y|). This formula does not change if one
+replaces f ( x) by f ( x + 21 ) and g( x) by g( x + 12 ), shifting their supports to the symmetric interval [− L2 , L2 ].
+Then Q( f , g) = 0 when f and g have opposite parity. One then uses the formula for three functions f , g, h,
+h even
+Z
+Z
+Z
+L
+
+−L
+
+( g∗ ∗ f )( y)h(− y)dy =
+=
+
+Z
+
+g( x)
+
+Z
+
+x+ y+ z=0
+
+g∗ ( x) f ( y)h( z)ω =
+
+k( x, y) f ( y)dydx,
+
+x= y+ z
+
+g( x) f ( y)h( z)dxdy
+
+k( x, y) = h( x − y)
+
+where ω is the measure on the plane x + y + z = 0 given by |dx ∧ dz| = |dx ∧ dy|.
+17
+
+□
+
+One can then investigate numerically the zeros of the polynomials Pn± (s) associated by (21) to the eigenvectors for the largest and smallest eigenvalues of the matrix µ (n) of size 2n + 1, which is the compression of
+the matrix µ,
+µ (n)i, j := µi, j , ∀i, j ∈ {−n, . . . , n}.
+For n = 1, this matrix is simply
+1
+2
+
+
+−1 −1
+µ (1) =  −1 2 −1  .
+−1 −1 21
+
+
+Its three eigenvalues are
+ √
+ 3 1
+√ 
+1
+57 + 3 , ,
+3 − 57
+4
+2 4
+and the corresponding eigenvectors are
+
+
+1
+
+ −1
+
+1
+
+√
+
+− 3√− 57
+57−9
+0
+√
+− −√ 57−3
+57+9
+
+The polynomials P1± (s) are given by
+√
+
+√
+P1+ (s) = 3
+57 − 7 s2 − 57 + 3,
+
+
+1
+
+1 
+.
+1
+
+P1− (s) = 3
+
+√
+
+
+√
+57 + 7 s2 − 57 − 3
+
+and their roots are real and are algebraic numbers.
+The numerical study of the eigenvalues and eigenvectors of µ (n) indicates that the largest and smallest
+eigenvalues are simple for finite n, and that in the limit when n → ∞ the following occurs:
+Fact A.4. (i ) The functions realizing the maximum of the matrix µ are
+f + ( x) = sin(π x), f − ( x) = cos(π x), ∀ x ∈ [0, 1].
+
+(ii) The functions realizing the minimum of the matrix µ are
+g+ ( x) = sin(3π x), g− ( x) = cos(3π x), ∀ x ∈ [0, 1].
+One can then deduce the relevant properties of the Fourier transforms as follows.
+Proposition A.5. (i ) The Fourier transforms h± of the functions f ± ( x + 12 ) are given by
+
+
+2π cos 2s
+2 i s cos 2s
++
+−
+h (s) =
+, h (s) =
+.
+π 2 − s2
+π 2 − s2
+
+(ii) The Fourier transforms k± of the functions g± ( x + 12 ) are given by
+y
+y
+6π cos 2
+2 i y cos 2
+−
+k+ ( y) =
+,
+k
+(
+y
+)
+=
+−
+.
+9π 2 − y2
+y2 − 9π 2
+(iii) The functions h± , k± are entire functions all of whose zeros are real, and given by all odd multiples of π except
+±π for h+ , ±3π for k+ and including 0 for h− and k− .
+(iv) The maximal and minimal eigenvalues of the matrix µ are 38 and − 85 .
+A PPENDIX B. E XPLICIT CHECKS FOR N = 1, 2
+We give concrete proofs of Theorem 5.6 in the simplest cases N = 1, 2.
+18
+
+B.1. Case N = 1. For N = 1 it is enough to treat the following matrix M(c) for c ∈ R,
+
+
+0 −1 −1
+(30)
+M (c) =  −1 c −1  .
+−1 −1 0
+The three eigenvalues are
+
+ 1 p
+
+1 p 2
+2
+− c + 2c + 9 + c − 1 ,
+c + 2c + 9 + c − 1
+1,
+2
+2
+and their dependence on c is as follows:
+4
+
+2
+
+-4
+
+2
+
+-2
+
+4
+
+-2
+
+-4
+
+-6
+
+The corresponding eigenvectors are
+
+
+√
+√
+−1
+0
+1
+2
+2
+ 1 X (c) 1  , X (c) = − −√ c + 2c + 9 + c − 3 , Y (c) = − −√ c + 2c + 9 − c + 3
+c2 + 2c + 9 + c + 3
+c2 + 2c + 9 − c − 3
+1 Y (c) 1
+and the dependence of X (c), Y (c) on c is as follows:
+4
+
+2
+
+-4
+
+2
+
+-2
+
+4
+
+-2
+
+-4
+
+-6
+
+The Fourier transform of the vector (1, x, 1) is given by the function of s equal to s2 (− x) − 2s2 + 4π 2 x, and
+thus its roots are real exactly when x( x + 2) ≥ 0. This fails when −2 < x < 0, and this is realized by Y (c)
+for c < 0. But the corresponding eigenvalue y(c) fulfills for c < 0
+
+
+1 p 2
+1 p 2
+− c + 2c + 9 + c − 1 = x(c) < y(c) =
+c + 2c + 9 + c − 1 < 1
+2
+2
+as shown by the graphs for c < 0, where x(c) appears in blue, and y(c) remains between x(c) and 1.
+1
+
+-5
+
+-4
+
+-3
+
+-2
+
+-1
+-1
+-2
+-3
+-4
+-5
+
+19
+
+We thus get
+Proposition B.1. For any distribution D the 3 × 3 matrix qn,m where n, m ∈ {−1, 0, 1} has the property that the
+zeros of the Fourier transforms of the eigenvectors corresponding to the extremal eigenvalues are real.
+Proof. Note first that it is enough to prove the result for the specific matrix M(c) of (30). Indeed in general
+the 3 × 3 matrix R = qn,m where n, m ∈ {−1, 0, 1} has all its off-diagonal entries given by Proposition 4.1,
+and they only depend upon ψ(1) =: a since ψ(0) = 0 and ψ(−1) = −ψ(1) = − a. This shows
+ψ(n) − ψ(m)
+= a, ∀n, m ∈ {−1, 0, 1}, | n ̸= m.
+n−m
+If a = 0 the eigenvectors corresponding to the extremal eigenvalues of R are elements of the basis, and their
+Fourier transform is, by (20) a multiple of
+sin(s/2)
+, n ∈ {−1, 0, 1}
+s/2 − n π
+whose zeros are all real. We can thus assume that a = −1. The diagonal values of R are an even function of
+n ∈ {−1, 0, 1} and thus by adding a scalar multiple of the identity matrix one can assume that they are of
+the form {0, c, 0} for some c ∈ R. Let us now prove the result for the specific matrix M(c) of (30). The value
+of X (c) is always positive and thus the Fourier transform of the vector (1, X (c), 1) has all its roots real for
+any value of c. The value of Y (c) belongs to the forbidden interval (−2, 0) exactly when c < 0, but in this
+case the corresponding eigenvalue y(c) fails to be extremal since it is strictly between the two others x(c)
+and 1.
+□
+B.2. Convexity proof of Proposition B.1. We consider the positive cone C+ in the linear space C of matrices
+of the form
+
+
+a c c
+µ ( a, b, c) =  c b c  .
+c c a
+We first rewrite this matrix in terms of the two orthogonal projections
+
+
+ 1 1 1 
+0 0 0
+3
+3
+3
+P =  0 1 0  , Q =  13 31 13 
+1
+1
+1
+0 0 0
+3
+3
+3
+and the identity matrix 13 . One gets
+
+(b − a) P + 3cQ + ( a − c)13 = µ ( a, b, c)
+The ranges of the projections P, Q generate the two dimensional subspace S which is the orthogonal of the
+vector v = (1, 0, −1) which belongs to the kernel of P and Q. The angle of the two projections P, Q is
+determined by its sine square,
+
+ 1
+
+ 1
+0 13
+0 12
+3
+2
+2
+E =  0 1 0 ,
+( P − Q)2 =  0 23 0  = E,
+3
+1
+1
+1
+0 12
+0
+2
+3
+3
+where we denote by E the orthogonal projection on E. By construction E commutes with µ ( a, b, c). We
+take the orthonormal basis of E given by the vectors v1 = (0, 1, 0) and v2 = ( √1 , 0, √1 ). In this basis the
+2
+2
+projections P, Q are given by the matrices
+√ !
+
+
+2
+1
+1 0
+3
+√3
+p=
+, q=
+.
+2
+2
+0 0
+3
+
+3
+
+Any real symmetric 2 × 2 matrix can be written as
+
+
+
+√
+√
+1
+3y
+x y
+=
+2x + 2y − 2z p + √ q + ( z − 2y)12 .
+y z
+2
+2
+20
+
+Lemma B.2. (i ) The map ρ : C → End( E) given by ρ( T ) := ETE is an isomorphism of C with the linear space
+S( E) of selfadjoint real matrices in E.
+(ii ) The image ρ(C+ ) is the intersection of the cone S( E)+ of positive elements of S( E), with the half space H,
+
+
+√
+x y
+H := {
+| z ≥ 2y}.
+y z
+
+(iii ) The extreme rays of C+ are transformed by the isomorphism ρ into those extreme rays of S( E)+ which are
+included in H.
+
+∂H
+
+(C+)o
+
+Proposition B.3. The elements T = µ ( a, b, c) ∈ C+ which have a non-zero kernel are of three kinds:
+(1) If a > 0, then T is on an extreme ray of C+ , its restriction to E is a positive multiple of a rank one projection
+whose kernel coincides with the kernel of T.
+(2) If a = 0 and T is not on an extreme ray of C+ , the kernel of T is one dimensional, equal to Rv, v = (1, 0, −1).
+(3) If a = 0 and T is on an extreme ray of C+ , the kernel of T is 2-dimensional,
+Using this proposition one obtains another proof of Proposition B.1.
+B.3. The case N = 2. We are considering the linear space C of real symmetric matrices of the form
+
+
+a+b
+b
+t + z b − a 2b
+3
+2
+ b−a t+y a
+a+b 
+a
+
+
+3
+ b
+
+b
+µ ( a, b, y, z, t) =  2
+a
+t
+a
+.
+2
+
+ a+b
+ 3
+a
+a t+y b−a 
+b
+a+b
+b
+b−a t+z
+2
+3
+2
+The block decomposition using the subspace E for N = 1 works in general and corresponds to the restriction to even and odd vectors, coming from the commutativity of µ ( a, b, y, z, t) with the symmetry
+
+
+0 0 0 0 1
+ 0 0 0 1 0 
+
+
+
+J=
+J 2 = Id.
+ 0 0 1 0 0 ,
+ 0 1 0 0 0 
+1 0 0 0 0
+We take the orthonormal basis of even vectors, i.e. E := {ξ | Jξ = ξ } given by
+1
+1
+1
+1
+e1 = (0, 0, 1, 0, 0), e2 = (0, √ , 0, √ , 0), e3 = ( √ , 0, 0, 0, √ )
+2
+2
+2
+2
+21
+
+and obtain the following matrix for the restriction of µ ( a, b, y, z, t) to E,
+√
+
+
+√b
+t
+2a
+2
+
+ √
+σ ( a, b, y, z, t) =  2 a
+a+y+t
+− 32 ( a − 2b)  .
+b
+√b
+− 32 ( a − 2b)
+2 +z+t
+2
+
+For the odd vectors we take the orthonormal basis given by
+1
+1
+1
+1
+n1 = ( √ , 0, 0, 0, − √ ), n2 = (0, √ , 0, − √ , 0)
+2
+2
+2
+2
+and obtain the following matrix for the restriction of µ ( a, b, y, z, t)
+ 1
+
+2
+2 ( 2z − b ) + t − 3 ( 2a − b )
+α ( a, b, y, z, t) =
+.
+− 23 (2a − b)
+−a + t + y
+We now investigate positive matrices µ ( a, b, y, z, t) whose kernel contains the vector ξ = ue1 + ve2 + we3 ∈
+E. This condition specifies a 2-dimensional subspace K (u, v, w) of C of the form
+ √
+
+ √
+√ 
+bw 3 2v − 8u
+a 3 2u2 + 3uv − 2uw − 3 2v2
+K = {η = ( a, b, y, z, t) | y →
+−
+,
+6uv
+3uv
+ √
+
+
+√
+√ 
+√
+b 3 2u2 + 8uv + 3uw − 3 2w2
+av 2u + 3 2w
+bw
+2av
+−
+,t → −
+−√ }
+z→
+3uw
+6uw
+u
+2u
+and one needs to decide if this subspace contains a positive element of C. A 2 × 2 hermitian matrix is
+positive if and only if its two real eigenvalues are positive, and this is equivalent to the positivity of its trace
+and of its determinant. One applies this to the matrix α (η) and to the restriction of σ (η) to the orthogonal
+of the vector ξ. One obtains in this manner the following 4 "positivity conditions":
+(1) Trace of α ≥ 0
+
+−
+
+√
+√
+3 2au + 6av − 2aw + 4bw −4av + 3 2bu + 8bv + 6bw
+−
+≥0
+3v
+6w
+
+.
+(2) Det of α ≥ 0.
+√
+
+
+
+√
+
+√
+−2a2 v
+2u + 2(v + w) + ab 3u2 + 2u(7v + 2w) + 8v2 + 6vw − 2w2 + 2b2 w
+2u + 2(v + w)
+3vw
+(3) Trace of σ ≥ 0
+
+
+
+
+√
+√
+
+
+2a −3u2 w + 2u v2 + w2 − 3v2 w − b 3u2 v + 4 2u v2 + w2 + 3vw2
+√
+≥0
+3 2uvw
+.
+(4) Det of σ ≥ 0.
+√
+
+
+√
+ √
+u2 + v2 + w2 2 2a2 v + ab
+2(w − 4v) − 3u − 2 2b2 w
+−
+≥0
+3uvw
+.
+On the other hand the polynomial associated to ξ = ue1 + ve2 + we3 ∈ E is
+√
+√
+√
+√
+P(s) = s4 u + 2s4 v + 2s4 w − 20π 2 s2 u − 16 2π 2 s2 v − 4 2π 2 s2 w + 64π 4 u
+which depends only on s2 and has real roots when the degree 2 polynomial
+√
+√
+√
+√
+ux2 − 20π 2 ux + 64π 4 u + 2vx2 − 16 2π 2 vx + 2wx2 − 4 2π 2 wx
+22
+
+≥0
+
+has positive roots, i.e. equivalently that the sum and product of the roots are positive, which gives the two
+conditions2
+√
+√
+√
+u + 2v + 2w
+5u + 2(4v + w)
+> 0,
+> 0.
+(31)
+u
+u
+In fact we can assume that w ̸= 0 since otherwise one is reduced to the case n = 1. Thus we take w = 1,
+and (31) is reduced to the following cases :
+√ !
+√ !
+√ !
+√
+√
+−u − 2
+−5u − 2
+−u − 2
+√
+√
+√
+(32)
+u < 0∧v <
+∨ 0 < u < 3 2∧v >
+∨ u ≥ 3 2∧v >
+.
+2
+4 2
+2
+
+4
+
+v=-1-u/
+
+2
+
+u≥0
+
+2
+
+(- 2 ,0)
+
+0
+
+1 5u
+v=- 4 4 2
+
+-2
+
+-4
+
+u≤0
+
+2 ,-4)
+
+(3
+
+v=-1-u/
+
+-6
+
+2
+
+-8
+
+-4
+
+-2
+
+0
+
+2
+
+4
+
+6
+
+8
+
+This shows the region of the (u, v) plane near the origin which ensures that the zeros of the associated
+polynomial P are real.
+We now reduce the above 4 positivity conditions, and compare them with (32).
+
+√
+u ≤ − 2. In this case the reduction of the above 4 positivity conditions gives
+
+
+√
+1 √
+v < 0∨0 < v <
+2(−u) − 2
+u = − 2∧v < 0
+2
+which implies (32).
+
+√
+− 2 < u < 0. In this case the reduction of the above 4 positivity conditions gives
+
+√
+1 √
+− 2 < u < 0∧v <
+2(−u) − 2
+2
+which implies (32).
+2We use the reciprocal polynomial
+23
+
+√
+0 < u < 3 2. In this case the reduction of the above 4 positivity conditions gives
+!!
+!
+√
+√
+ √3√u
+1 √
+2
+2
+∧
+−3 2u − 2 + √
+< v < 0∨v > 0
+∨ u=
+∧v > 0
+0<u<
+3
+8
+3
+242
+!!
+√
+ √3√u
+√
+2
+1 √
+∨
+< u ≤ 3 2∧
+−3 2u − 2 + √
+< v < 0∨v > 0
+3
+8
+242
+and the solutions form the upper graph of the function
+ √3√u
+1 √
+f (u) =
+−3 2u − 2 + √
+.
+8
+242
+
+√
+Thus to compare with (32) we need to see if the graph of f in the interval [0, 3 2] is above the graph of the
+√ − 1 . This is shown by the following
+function v = − 5u
+4
+4 2
+
+1
+
+2
+
+3
+
+4
+
+v=f(u)
+-1
+
+1 5u
+v=- 4 4 2
+
+-2
+
+-3
+
+-4
+
+√
+u > 3 2. In this case the reduction of the above 4 positivity conditions gives
+!
+
+ √3√u 1  √
+ √3√u
+1 √
+1 √
+2(−u) − 2 < v <
+−3 2u − 2 − √
+∨
+−3 2u − 2 + √
+< v < 0∨v > 0 .
+2
+8
+8
+242
+242
+√
+In the first part, the condition −1 − u/ 2 < v implies (32). The second
+√ condition means that one is above
+the graph of
+√the function f (u). Thus we need to show that for u > 3 2 the graph of f is above the graph
+of −1 − u/ 2. This follows from the inequality of the slopes
+√
+√
+−3 2/8 > −1/ 2
+and the following
+-1
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+v=f(u)
+
+-2
+-3
+-4
+-5
+
+v=-1-
+
+u
+2
+
+-6
+-7
+-8
+
+We can thus conclude that if an even vector ξ = ue1 + ve2 + we3 ∈ E is in the kernel of a positive matrix
+µ ( a, b, y, z, t) then the zeros of the associated polynomial are real. But we need to look at the possibility of
+a non trivial odd vector in the kernel of a positive matrix µ ( a, b, y, z, t).
+We now consider the case where an odd vector η = un1 + vn2 is in the kernel of a positive matrix µ ( a, b, y, z, t).
+24
+
+In this case the restriction to the odd part will be a multiple of a one dimensional projection P1 and we thus
+need to first solve the equation
+
+α ( a, b, y, z, t) =
+
+cos2 (β)
+sin(β)cos(β)
+
+sin(β)cos(β)
+sin2 (β)
+
+
+
+The solution is given by
+
+
+
+1
+3
+2
+2
+2
+−4sin (β) + 4cos (β) + 3sin(β)cos(β) + y, t → a + sin (β) − y
+b → 2a + sin(β)cos(β), z →
+2
+4
+We then consider the restriction of the solution matrix to the even part
+
+
+a + sin2 (β) − y
+
+√
+
+2a
+
+2a+ 43 sin(2β)
+√
+2
+
+√
+
+2a+ 43 sin(2β)
+√
+2
+
+2a
+
+2a + sin2 (β)
+
+2a + sin(2β)
+
+2a + sin(2β)
+
+2a + 34 sin(2β) + cos2 (β)
+
+
+
+
+
+
+and compute its characteristic polynomial. We then apply the following
+Fact B.4. Let P( x) = xn + ∑ a j xn− j be a monic polynomial whose all roots are real. Then all the roots are ≥ 0 if and
+only if (−1) j a j ≥ 0 for all j ∈ {1, . . . , n}.
+One obtains in this manner the following 3 "positivity conditions":
+(1) − a3 ≥ 0
+
+ 
+
+
+1
+4asin(β) + cos(β) 3sin2 (β) − 2a
+4sin3 (β) − 4ysin(β) + cos(β) 8y − 11sin2 (β)
+≥0
+8
+,
+(2) a2 ≥ 0
+
+−
+
+
+
+13
+1
+3
+3
+33
+3
+1
+asin(2β) − 2a +
+cos(2β) − 4ay + 5a + sin(2β) − sin(4β) + cos(4β) − ysin(2β) − y −
+≥0
+4
+2
+4
+8
+64
+4
+64
+,
+(3) − a1 ≥ 0
+3
+5a + 2sin2 (β) + cos2 (β) + sin(β)cos(β) − y ≥ 0
+2
+.
+
+The solution of the existence of ( a, y) fulfilling these inequalities for a given β is given by the following three
+cases. In each of them we plot the value of − cot(β) which gives the component v of the vector n1 + vn2 in
+the kernel of the positive matrix µ ( a, b, y, z, t). We find that all values of v arise except those in the interval
+(−2, − 12 ). The associated polynomial to the vector un1 + vn2 is
+
+√ 
+Q(s) = 2 2 −2πs2 u − π s2 v + 8π 3 u + 16π 3 v
+and its roots are real if and only if
+8π 2 (u + 2v)
+≥0
+2u + v
++1
+which for u = 1 is realized if and only if v ∈
+/ (−2, − 12 ) as shown by the graph of the function 2v
+v+2 .
+Finally the case by case discussion of the allowed values of β is given below.
+25
+
+-3.1
+
+-3.0
+
+-2.9
+
+-2.8
+
+5
+
+-2.7
+
+6
+
+-5
+
+-10
+
+-2.0
+
+-1.5
+
+-1.0
+
+0.5
+
+-0.5
+
+-15
+-5
+
+4
+
+2
+
+-20
+1.5
+
+-25
+
+−π < β < −2 ArcTan
+
+√
+
+5+2
+
+
+
+!
+√
+− 5−1
+2 ArcTan
+<β
+2
+
+√ 
+< −2 ArcTan 2 − 5
+
+2.0
+
+√
+2 ArcTan
+
+5−1
+2
+
+2.5
+
+3.0
+
+!
+
+<β≤π
+
+F IGURE 3. Three conditions on β illustrated with corresponding graphs.
+R EFERENCES
+[1] H. Araki. Expansional in banach algebras. Annales scientifiques de l’École Normale Supérieure, Serie 4, Volume 6 (1973) 67–84.
+[2] M. F. Atiyah, I. G. MacDonald - Introduction to Commutative Algebra Addison-Wesley (1969).
+[3] S. Axler, Linear Algebra Done Right. Fourth edition. Undergraduate Texts in Mathematics. Springer, Cham, 2024.
+[4] M. Bakonyi, H. Woerdeman, Matrix Completions, Moments, and Sums of Hermitian Squares. Princeton University Press, Princeton
+(2011)
+[5] C. Carathéodory und L. Fejér, über den Zusammenhang der Extreme von Harmonischen Funktionen mit ihren Koeffizienten und über den
+Picard-Landauschen Satz. Rend. Circ. Mat. Palermo 32 (1911)218-239.
+[6] A. H. Chamseddine and A. Connes. Universal formula for noncommutative geometry actions: Unifications of gravity and the
+Standard Model. Phys. Rev. Lett. 77 (1996) 4868–4871.
+[7] A. Connes, C. Consani, Weil positivity and trace formula, the archimedean place. Selecta Math. (N.S.) 27 (2021), no. 4, Paper No. 77.
+[8] A. Connes, C. Consani, Spectral triples and ζ-cycles. Enseign. Math. 69 (2023), no. 1-2, 93-148.
+[9] A. Connes, C. Consani and H. Moscovici, Zeta zeros and prolate wave operators: semilocal adelic operators, Ann. Funct. Anal.
+15 (2024), no. 4, Paper No. 87.
+[10] A. Connes and W.D. van Suijlekom, Spectral truncations in noncommutative geometry and operator systems. Comm. Math. Phys. 383
+(2021), no. 3, 2021-2067.
+[11] W. F. Donoghue, Jr. Monotone matrix functions and analytic continuation. Springer-Verlag, New York, 1974. Die Grundlehren der
+mathematischen Wissenschaften, Band 207.
+[12] E. Hallouin, M. Perret, A unified viewpoint for upper bounds for the number of points of curves over finite fields via Euclidean geometry
+and semi-definite symmetric Toeplitz matrices. Trans. Amer. Math. Soc. 372 (2019), no. 8, 5409–5451.
+[13] F. Hansen. Trace functions as Laplace transforms. J. Math. Phys. 47 (2006) 043504, 11.
+[14] C. Hermite. Sur la formule d’interpolation de lagrange. J. Reine Angew. Math. 84 (1878) 70–79.
+[15] T. D. H. van Nuland and A. Skripka. Spectral shift for relative Schatten class perturbations. J. Spectr. Theory 12 (2022) 1347–1382.
+[16] T. D. H. van Nuland and W. D. van Suijlekom. Cyclic cocycles in the spectral action. J. Noncommut. Geom. (online 22 December
+2021), (arXiv:2104.09899).
+[17] K. Schmudgen, Unbounded self-adjoint operators on Hilbert space. Grad. Texts in Math. 265, Springer, Dordrecht, 2012.
+[18] C. E. Shannon, Communication in the presence of noise, Proc. IRE 37, (1949), 10-21.
+[19] A. Skripka. Asymptotic expansions for trace functionals. J. Funct. Anal. 266 (2014) 2845–2866.
+[20] W. D. van Suijlekom. Perturbations and operator trace functions. J. Funct. Anal. 260 (2011) 2483–2496.
+C OLLEGE DE F RANCE , 3 RUE U LM , F75005, PARIS , F RANCE , I.H.E.S. F-91440 B URES - SUR -Y VETTE , F RANCE
+Email address: alain@connes.org
+I NSTITUTE FOR M ATHEMATICS , A STROPHYSICS AND PARTICLE P HYSICS , R ADBOUD U NIVERSITY N IJMEGEN , H EYENDAALSEWEG
+135, 6525 AJ N IJMEGEN , T HE N ETHERLANDS .
+Email address: waltervs@math.ru.nl
+
+26
+
+

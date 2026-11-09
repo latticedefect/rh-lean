@@ -17,7 +17,9 @@ moment, the photon, by `p + 1`, the value at `s = 1`. In the Toeplitz picture of
 * `stripZero_heckeEig_ne_photon`: no strip zero (`RH.FoldOrbits.StripZero`) takes the value `p + 1`;
 * `zetaZero_heckeEig_ne_photon`, `_nat`: no zero of ζ with `Re ρ > 0` takes it, through Mathlib's
   `riemannZeta_ne_zero_of_one_le_re`;
-* `four_not_mem_badRungs`: the photon rung `D = 4` is not a bad rung.
+* `four_not_mem_badRungs`: the photon rung `D = 4` is not a bad rung;
+* `toep2_det`, `abs_le_of_toep2_posSemidef`: the 2 × 2 Toeplitz section `[[1, a/(2√p)], [a/(2√p), 1]]` has determinant
+  `1 − a²/(4p)`, so positive semidefinite forces `|a| ≤ 2√p`; the middle band and the photon fail already at size 2.
 
 The middle band, `1/2 < Re ρ < 1`, is untouched: emptying it is `RH.FoldOrbits.rh_iff_no_badRung`.
 
@@ -107,6 +109,34 @@ Proof path: the rung `D = 4` (the photon, `s = 1`) is excluded; `rh_iff_no_badRu
 theorem four_not_mem_badRungs : (4 : ℝ) ∉ RH.FoldOrbits.badRungs := by
   rintro ⟨ρ, ⟨_, h0, h1⟩, h | h⟩ <;> linarith
 
+open Matrix in
+/-- **The 2 × 2 Toeplitz section of the normalised Hecke symbol:** for `p > 0`, the matrix
+`[[1, a/(2√p)], [a/(2√p), 1]]` has determinant `1 − a²/(4p)`.
+Proof path: the size-2 test of the Toeplitz picture, which separates the band `|a| ≤ 2√p` from the photon. -/
+theorem toep2_det {p : ℝ} (hp : 0 < p) (a : ℝ) :
+    (!![1, a / (2 * √p); a / (2 * √p), 1] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 - a ^ 2 / (4 * p) := by
+  have hs : (√p) ^ 2 = p := Real.sq_sqrt hp.le
+  have hs0 : √p ≠ 0 := (Real.sqrt_pos.2 hp).ne'
+  rw [Matrix.det_fin_two_of]
+  field_simp
+  rw [hs]; ring
+
+open Matrix in
+/-- **Positive semidefinite at size 2 forces the Ramanujan bound:** for `p > 0`, if
+`[[1, a/(2√p)], [a/(2√p), 1]]` is positive semidefinite then `|a| ≤ 2√p`.
+Proof path: an eigenvalue strictly between `2√p` and `p + 1`, or the photon `p + 1`, already fails at size 2. -/
+theorem abs_le_of_toep2_posSemidef {p : ℝ} (hp : 0 < p) (a : ℝ)
+    (h : (!![1, a / (2 * √p); a / (2 * √p), 1] : Matrix (Fin 2) (Fin 2) ℝ).PosSemidef) :
+    |a| ≤ 2 * √p := by
+  have hd := h.det_nonneg
+  rw [toep2_det hp] at hd
+  have h4 : a ^ 2 ≤ 4 * p := by
+    have : a ^ 2 / (4 * p) ≤ 1 := by linarith
+    rwa [div_le_one (by positivity)] at this
+  have : |a| ≤ √(4 * p) := Real.abs_le_sqrt h4
+  rwa [Real.sqrt_mul (by norm_num), show √(4:ℝ) = 2 by
+    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]] at this
+
 end RH.PhotonRow
 
 #print axioms RH.PhotonRow.heckeEig_eq_photon_iff
@@ -115,3 +145,5 @@ end RH.PhotonRow
 #print axioms RH.PhotonRow.zetaZero_heckeEig_ne_photon
 #print axioms RH.PhotonRow.zetaZero_heckeEig_ne_photon_nat
 #print axioms RH.PhotonRow.four_not_mem_badRungs
+#print axioms RH.PhotonRow.toep2_det
+#print axioms RH.PhotonRow.abs_le_of_toep2_posSemidef

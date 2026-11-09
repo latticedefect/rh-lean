@@ -2,16 +2,18 @@
 
 Tom: "download pdf into refs, read and see if any math we can lift and formalize to help us", then "okkay formalize and see how
 they compare to the sealed and intake", "I've definely done topelienz before", "we have the lean mcp", then "Yes, archimedean part",
-"Yes, prove H1".
+"Yes, prove H1", then "was this an impactful sessions", "and with gross matrixs", "can we restructure the toeplitz to
+be non circualar", "so rule it out", "chirality gives me positivity", "can you add this all to the intake and update the notes".
 
 Source: `literature/papers/connes2025quadraticforms.pdf` (arXiv:2511.23257v1, read in full from the PDF; note
 `literature/papers/connes2025quadraticforms.md`). The paper's §§5–6 were formalized on 2026-10-31 from the HTML rendering
 (`intake/raw/plans_2026-10-31/connes_vansuijlekom/`, sealed as the 56 `RH.ConnesVS.*` statements, unit 42, none open). This folder
 adds the three pieces that were not: Cor. 1.1 (Toeplitz), Prop. 4.1 (kernel → special form), and the two gaps that NOTES §3 of the
-2026-10-31 intake lists for `theorem_6_1`.
+2026-10-31 intake lists for `theorem_6_1`; then, from the discussion that followed, the photon band of the Toeplitz picture (§7)
+and helicity (§8). §9 records the rest of that discussion.
 
 Checked: every file clean in the lean-lsp server and compiled with `lake env lean <file>` from the repository root (exit 0);
-each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (151 declarations, all
+each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (153 declarations, all
 `[propext, Classical.choice, Quot.sound]`, no other output); `lean_verify` on the main theorems gives `propext, Classical.choice, Quot.sound`; no `sorry`/`axiom`/`native_decide`;
 no declaration name repeated across the files (all in `RH.ConnesVSQuad`, `PhotonRow.lean` in `RH.PhotonRow`, `Helicity.lean` in `RH.Helicity`, namespaces used nowhere else). Not built by lake,
 not in the DAG, not in the lock.
@@ -22,7 +24,7 @@ not in the DAG, not in the lock.
 | `Prop41.lean` | 84 | Prop. 4.1, eqs. (8)–(9), `SpecialQ` for Diracs, densities, pole, prime comb; finite parts, the archimedean pairing, the whole Weil kernel (§4); H1 and `theorem_6_1_weil` (§5) | Opus subagent, re-checked here |
 | `Gaps.lean` | 16 | `hU` removed; `ftl2` = transform of an L² function; Thm 6.1 in function form | Opus subagent, re-checked here |
 | `ArchLevy.lean` | 26 | the sealed archimedean term (and the whole `weilForm`) on windows as the same pairing on `[0, log x]` (§4) | Opus subagent, re-checked here |
-| `PhotonRow.lean` | 6 | no zero of ζ takes the photon's Hecke value `p + 1`; the photon rung `4 ∉ badRungs` (§7); namespace `RH.PhotonRow` | orchestrator |
+| `PhotonRow.lean` | 8 | no zero of ζ takes the photon's Hecke value `p + 1`; the photon rung `4 ∉ badRungs`; the 2 × 2 Toeplitz test `|a| ≤ 2√p` (§7); namespace `RH.PhotonRow` | orchestrator |
 | `Helicity.lean` | 6 | a preferred chirality of the zeros (no anti-aligned strip zero) is RH (§8); namespace `RH.Helicity` | orchestrator |
 
 ## 1. `Toeplitz.lean` — kernel polynomials of PSD Toeplitz matrices have their zeros on the unit circle
@@ -159,12 +161,12 @@ sealed `ftl2 ξ (2πm) = 0`; bridges (c) and (d) untouched (§5 above).
 ## 7. `PhotonRow.lean` — the photon band of the Toeplitz picture is empty for ζ
 
 Tom: "if I show no photon has l+1 then..", "so rule it out", "no rule out the photon can't be l+1", "and taht isn't filed".
-Compiled with `lake env lean` (exit 0); `PhotonRow.out` is its six `#print axioms` lines, all `[propext, Classical.choice, Quot.sound]`.
+Compiled with `lake env lean` (exit 0); `PhotonRow.out` is its eight `#print axioms` lines, all `[propext, Classical.choice, Quot.sound]`.
 
 The window Hecke operator acts by `p^s + p^{1−s}` and on the pole moment (the photon) by `p + 1` (`RH.EisensteinRung`, intake
 `plans_2026-11-07/fold_rungs/`). With `p^s + p^{1−s} = 2√p cos θ` the Toeplitz symbol is `cos kθ`; it is positive semidefinite
-exactly when `|a| ≤ 2√p` (already at size 2: the determinant of `[[1, a/2√p], [a/2√p, 1]]` is `1 − a²/4p`, checked with
-`lean_run_code`, not filed). Three bands: `|a| ≤ 2√p` (circle), `2√p < |a| < p + 1`, `a = p + 1` (the photon).
+exactly when `|a| ≤ 2√p` (already at size 2: `toep2_det`, the determinant of `[[1, a/2√p], [a/2√p, 1]]` is `1 − a²/4p`, and
+`abs_le_of_toep2_posSemidef`, positive semidefinite forces `|a| ≤ 2√p`). Three bands: `|a| ≤ 2√p` (circle), `2√p < |a| < p + 1`, `a = p + 1` (the photon).
 
 - `heckeEig_eq_photon_iff`: `p^ρ + p^{1−ρ} = p + 1 ↔ p^ρ ∈ {p, 1}`; `re_of_heckeEig_eq_photon`: then `Re ρ ∈ {0, 1}` (`p > 1`).
 - `stripZero_heckeEig_ne_photon`, `zetaZero_heckeEig_ne_photon(_nat)`: no zero of ζ with `Re ρ > 0` takes the value `p + 1`
@@ -195,6 +197,39 @@ exactly `rh_iff_no_antiAligned`'s right-hand side. The Weil form is real and con
 structure. Tom's candidate (2026-11-08: "its the kerr that has the spin and the crysatlization of the kerr latice into the
 e-series gives a bulk direction and prefererd chriality") is the domain-wall shape of H95 (a bulk direction whose mass sign
 confines one chirality to the boundary) on H100's lattice of Kerr cells; not tested.
+
+## 9. The rest of the discussion (reading, unless a Lean name is given)
+
+- **What the session did for the proof.** Nothing on the live path: `widen_core` needs `weilForm ≥ 0`, the paper assumes only a
+  lower bound, and `FinalCheck` and `dag/ROUTES.md` are unchanged by this folder. Of use: the H1 point for route 1 (§5, §6), the
+  false `ftl2` docstring on 2πℤ (§3), bridge (a) (§2, §4). The circle property holds for every Toeplitz section (§1), and
+  `rh_of_toeplitz_kernels` leaves `hconv`.
+- **Gross (Brandt) matrices.** `RH.BrandtTower` carries Hecke matrices self-adjoint for the Eichler weights, the photon (all ones,
+  eigenvalue σ₁(n)) and Ramanujan as its input field `ramanujan`. The door `RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors`
+  asks for the Weil form on each parity sector as an Eichler Gram, `weil (conv g g) = (B.ip (ve g) (ve g)).re`. LIVE_PROOF L6
+  (in Lean there): that diagonal form is equivalent to the sector positivity it concludes; the polarised form, with `v` linear
+  in g, is the one with content, and nothing supplies it (L7, the Krein–Langer realisation). By a rank count, not in Lean: a
+  linear `v` into one fixed level cannot exist, the Weil form having infinite rank. This folder adds L7's starting point (the
+  stationary kernel on windows, `weilForm_eq_pairing_convStar`) and the Weil matrix in the Fourier basis (`Prop41.lean`); no
+  `v` and no sign.
+- **A non-circular Toeplitz.** On the Brandt side the Toeplitz argument is circular: Ramanujan is an input field. Weil's route for
+  curves breaks the circle: the Gram matrix of the graphs of the Frobenius powers on C × C is Toeplitz (`door_cascade` #17) and
+  positive semidefinite by the Hodge index theorem (Castelnuovo–Severi), so roots on the circle, and Ramanujan, come out. Mathlib
+  has no intersection theory on surfaces, so Castelnuovo–Severi would stay an input. On ζ the matching Toeplitz is the Weil form
+  on translates (`weil_levinson`, H97); its positivity is Weil positivity on those translates, `widen_core` again.
+- **The strip shrinking below the photon.** That is `RH.FoldOrbits.FoldStep` (definiteness propagates from the rungs above `D` to
+  an interval `(D − ε, D]`), sealed as `foldStep_iff_rh : FoldStep ↔ RiemannHypothesis`. Its first step, at `D = 4`, would be a
+  zero-free strip `Re ρ ∈ (1 − ε/4, 1)` of fixed width; no known result gives one (the zero-free regions of de la Vallée Poussin
+  and Vinogradov–Korobov have widths tending to 0 with the height). The bad rungs are countable, since the zeros are, so almost
+  every rung is definite; RH needs every one.
+- **Chirality.** In the repository `openai_bridge/lean/OAI/Bridge/Chirality.lean` and the scratch `ChiralGauss.lean` are complex
+  conjugation of Gauss sums, with no positivity; H95 (Witten's chiral fermions) is UNTESTED. Not in Lean: a form odd for a
+  unitary grading Γ (Γ² = 1, ΓW = −WΓ) has ⟨Γv, WΓv⟩ = −⟨v, Wv⟩, so `W ≥ 0` forces `W = 0`; what is positive in Witten's
+  setting is the square D†D (|det D⁺|, the phase e^{−iπη} separate); a form even for Γ splits into sectors, each needing its own
+  positivity (`EvenSectorPositive`, `OddSectorPositive`). The content would be the photon-free Weil form as ‖D⁺g‖² with D⁺
+  explicit and linear in g, the polarised Gram of L6/L7. Helicity and Tom's Kerr-lattice candidate: §8.
+- **Scratch.** The session's scratch files are in `intake/raw/scratch_2026-11-08/session_f88c6cba/` (`GapsAx.lean`, the first
+  axiom check of the `Gaps.lean` material; `connes_dl/q.txt`, `connes_dl/app.txt`, the text extracted from the PDF and read).
 
 ## What none of this does
 Nothing here touches `RH.Stitch.TransferStep.widen_core`: the paper assumes the form is bounded below and never uses or yields

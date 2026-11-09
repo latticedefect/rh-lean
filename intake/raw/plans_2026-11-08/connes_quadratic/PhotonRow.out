@@ -4,3 +4,5 @@
 'RH.PhotonRow.zetaZero_heckeEig_ne_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PhotonRow.zetaZero_heckeEig_ne_photon_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PhotonRow.four_not_mem_badRungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PhotonRow.toep2_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PhotonRow.abs_le_of_toep2_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
