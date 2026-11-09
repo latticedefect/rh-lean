@@ -471,6 +471,13 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="grid-sp"><div class="cvwrap" id="w-ch"><canvas class="pc" id="c-ch"></canvas></div>
       <div><div id="c-chdyn"></div><div class="stats" id="ch-stats" style="margin-top:10px"></div><p class="note" id="ch-note"></p></div></div>
   </div>
+  <div class="chart" style="margin-top:14px"><h4>The E series as a stack, in 3D</h4>
+    <div class="cap">one layer per group, E8 at the bottom up to E0 = P² at the top, each group's roots in its own Coxeter plane (turned to sit over the
+    group below); a thread follows each root up through every layer that contains it, coloured by the layer where it drops out; drag to turn</div>
+    <div class="controls" style="margin:4px 0 8px"><button class="btn" id="es3spin" type="button">Stop turning</button><button class="btn" id="es3thr" type="button">Hide threads</button><button class="btn" id="es3climb" type="button">Climb the stack</button></div>
+    <div class="grid-sp"><div id="w-es3"><canvas id="c-es3" style="display:block;touch-action:none;cursor:grab"></canvas></div>
+      <div><div class="stats" id="es3-stats"></div><p class="note" id="es3-note"></p></div></div>
+  </div>
   <div class="chart" style="margin-top:14px"><h4>Where each spectrum vanishes</h4><div class="cap" id="strip-cap"></div><div id="c-strips"></div>
     <div class="legend"><span><span class="dot" style="background:var(--c1)"></span>from a zero ½ + iγ of ζ</span><span><span class="dot" style="background:var(--c2)"></span>from a zero ½ + iγ of L(s, χ₄)</span>
       <span><span class="dot" style="background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--muted)"></span>Z⁴ only: zeros of 1 − 4<sup>1−s/2</sup> on Re s = 2, excluded in the Lean statement</span><span>dashed: the lines the statements allow</span></div></div>
@@ -1527,6 +1534,48 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
+// ---------- the E series as a stack, in 3D ----------
+const ES3 = {yaw: 0.5, pitch: 0.5, spin: true, threads: true, drag: null, top: CH.length - 1, climb: 0, dirty: true};
+const ES3COL = ['#e34948', '#f0a020', '#d4c22a', '#2a9d6f', '#2a78d6', '#7c5cd6', '#d55181', '#888', '#888'];
+const ES3LAST = (() => { const last = new Array(240).fill(0); CH.forEach((c, k) => c.idx.forEach(i => { last[i] = Math.max(last[i], k); })); return last; })();
+function drawEs3(){
+  const wrap = $('w-es3'), W = Math.max(280, Math.min(wrap.clientWidth, 760)), H = Math.round(W * 0.85), dpr = window.devicePixelRatio || 1, cv = $('c-es3');
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const n = CH.length, gap = 0.62, sc = Math.min(W, H) / 3.4, cy = Math.cos(ES3.yaw), sy = Math.sin(ES3.yaw), cp = Math.cos(ES3.pitch), sp = Math.sin(ES3.pitch);
+  const P = (x, y, z) => { const x1 = x * cy + y * sy, y1 = -x * sy + y * cy, zz = z * cp + y1 * sp, d = -z * sp + y1 * cp; return [W / 2 + x1 * sc, H / 2 - zz * sc, d]; };
+  const Z = k => (k - (n - 1) / 2) * gap, cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue('--ink').trim(), muted = cs.getPropertyValue('--muted').trim();
+  const pos = CH.map(c => { const m = {}; c.idx.forEach((i, t) => { m[i] = c.xy[t]; }); return m; });
+  const top = Math.min(ES3.top, n - 1);
+  for (let k = 0; k <= top; k++){                                     // layer discs
+    g.beginPath(); for (let j = 0; j <= 60; j++){ const f = 2 * Math.PI * j / 60, p = P(Math.cos(f) * 1.05, Math.sin(f) * 1.05, Z(k)); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+    g.strokeStyle = 'rgba(128,128,128,0.35)'; g.lineWidth = 1; g.stroke();
+    const lp = P(-1.25, 0, Z(k)); g.fillStyle = k === top ? ink : muted; g.font = (k === top ? '600 ' : '') + '12px ' + getComputedStyle(document.body).fontFamily;
+    g.fillText(`${CH[k].name} · ${CH[k].idx.length}`, lp[0] - 64, lp[1] + 4); }
+  if (ES3.threads) for (let i = 0; i < 240; i++){                    // threads: one root through every layer that holds it
+    const last = Math.min(ES3LAST[i], top); if (last < 1) continue; g.beginPath();
+    for (let k = 0; k <= last; k++){ const xy = pos[k][i], p = P(xy[0], xy[1], Z(k)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+    g.strokeStyle = ES3COL[ES3LAST[i]] + '88'; g.lineWidth = 1; g.stroke(); }
+  const dots = [];
+  for (let k = 0; k <= top; k++) for (const i of CH[k].idx){ const xy = pos[k][i]; dots.push([P(xy[0], xy[1], Z(k)), ES3COL[ES3LAST[i]], k]); }
+  dots.sort((a, b) => a[0][2] - b[0][2]).forEach(([p, c, k]) => { g.beginPath(); g.arc(p[0], p[1], k === top ? 3.4 : 2.4, 0, 2 * Math.PI); g.fillStyle = c; g.fill(); });
+  const T = CH[top];
+  $('es3-stats').innerHTML = [[T.name, T.tri ? 'triangle ' + T.tri + (T.comp ? ' · ' + T.comp : '') : (T.comp || '')], [String(T.idx.length), 'roots in the top layer'],
+    [T.W.toLocaleString('en-US'), '|W|, the Weyl group order'], [T.h ? String(T.h) : '—', 'Coxeter number h (|Φ| = n·h)']]
+    .map(([v, l]) => `<div class="stat"><b style="font-size:16px">${v}</b><span>${l}</span></div>`).join('');
+  $('es3-note').textContent = `Roots lost at each step, from E8 up: ${CH.slice(1).map((c, k) => (CH[k].idx.length - c.idx.length) + ' leaving ' + CH[k].name).join(', ')}. `
+    + 'Each layer is exactly the roots of E8 in the span of its nodes (the generator checks this against the subsystem\'s own roots), so every thread is one root of E8.';
+}
+function es3Loop(){ if (!document.hidden){ if (ES3.spin && !ES3.drag){ ES3.yaw += 0.0035; ES3.dirty = true; } if (ES3.dirty){ drawEs3(); ES3.dirty = false; } } requestAnimationFrame(es3Loop); }
+$('es3spin').addEventListener('click', () => { ES3.spin = !ES3.spin; $('es3spin').textContent = ES3.spin ? 'Stop turning' : 'Turn'; });
+$('es3thr').addEventListener('click', () => { ES3.threads = !ES3.threads; $('es3thr').textContent = ES3.threads ? 'Hide threads' : 'Show threads'; ES3.dirty = true; });
+$('es3climb').addEventListener('click', () => { clearInterval(ES3.climb); ES3.top = 0; ES3.dirty = true;
+  ES3.climb = setInterval(() => { if (ES3.top >= CH.length - 1){ clearInterval(ES3.climb); return; } ES3.top++; ES3.dirty = true; }, 900); });
+$('c-es3').addEventListener('pointerdown', e => { ES3.drag = {x: e.clientX, y: e.clientY, yaw: ES3.yaw, pitch: ES3.pitch}; e.target.setPointerCapture(e.pointerId); });
+$('c-es3').addEventListener('pointermove', e => { if (!ES3.drag) return; ES3.yaw = ES3.drag.yaw + (e.clientX - ES3.drag.x) * 0.01; ES3.pitch = Math.max(-1.4, Math.min(1.4, ES3.drag.pitch + (e.clientY - ES3.drag.y) * 0.01)); ES3.dirty = true; });
+$('c-es3').addEventListener('pointerup', () => { ES3.drag = null; });
+addEventListener('resize', () => { ES3.dirty = true; });
+
 // ---------- the golden sheets ----------
 const GD = D.gold, GPHI = GD.phi;
 let GU = 0, GANIM = 0, GLOOP = false;
@@ -1583,7 +1632,7 @@ $('goldloop').addEventListener('click', () => { cancelAnimationFrame(GANIM); if 
   GANIM = requestAnimationFrame(step); });
 
 function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
-renderGoldFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+requestAnimationFrame(es3Loop); renderGoldFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
