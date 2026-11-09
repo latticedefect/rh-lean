@@ -119,6 +119,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <span><i class="sw odd"></i>cusp, Fricke-odd</span>
       <span><i class="sw band"></i>|λ| ≤ 2√2, the Ramanujan band</span>
     </div>
+    <div class="ctl" style="margin:10px 0 0"><button class="btn" id="swapBtn">Fricke swap W<sub>q</sub></button><button class="btn" id="swapLoop">Keep swapping</button><span class="note" id="swapNote" style="margin:0"></span></div>
   </div>
 </section>
 
@@ -131,7 +132,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="grid3">
     <div class="chart wide"><h4>The 2-isogeny graph, coloured by an eigenvector</h4><div class="cap">vertex size ∝ mass 12/|Aut E|; pick an eigenvalue</div>
       <div id="graph"></div><div class="chips" id="chips"></div>
-      <div class="ramp"><span>−</span><span class="bar"></span><span>+</span><span id="ramp-note"></span></div></div>
+      <div class="ramp"><span>−</span><span class="bar"></span><span>+</span><span id="ramp-note"></span></div>
+      <div class="ctl" style="margin:8px 0 0"><button class="btn" id="swapBtn2">Swap the curves (W<sub>q</sub>)</button><span class="note" id="swapNote2" style="margin:0"></span></div></div>
     <div class="chart"><h4>Ihara roots, u-plane</h4><div class="cap">roots of 1 − λu + 2u² for each eigenvalue λ; circle |u| = 1/√2</div><div id="uplane"></div></div>
     <div class="chart"><h4>The same roots at s = −log₂ u</h4><div class="cap">0 ≤ Re s ≤ 1, one period of Im s</div><div id="splane"></div></div>
   </div>
@@ -259,8 +261,9 @@ const path = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFix
 
 // ---------- every level ----------
 let SEL = null;
+let SWON = false, SWU = 0, SWANIM = 0, SWLOOP = false;   // the Fricke swap: on/off, progress 0..1, animation handle, looping
 function renderStrip(){
-  const box = $('strip'), W = Math.max(320, box.clientWidth), rowH = W < 600 ? 10 : 12, m = {l: 40, r: 14, t: 26, b: 30};
+  const box = $('strip'), W = Math.max(320, box.clientWidth), rowH = SWON ? (W < 600 ? 14 : 18) : (W < 600 ? 10 : 12), m = {l: 40, r: 14, t: 26, b: 30};
   const H = m.t + m.b + rowH * SPEC.length, x = [-3.15, 3.35];
   const sx = v => m.l + (v - x[0]) / (x[1] - x[0]) * (W - m.l - m.r);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="T2 eigenvalues at ${SPEC.length} levels">`;
@@ -277,11 +280,13 @@ function renderStrip(){
     if (on || (k % every === 0 && Math.abs(k - near) > 1)) s += `<text x="${m.l - 8}" y="${Y + 3.5}" text-anchor="end" class="lbl ${on ? '' : 'muted'}" style="font-size:10.5px">${L.q}</text>`;
     s += `<line x1="${sx(x[0])}" x2="${sx(x[1])}" y1="${Y}" y2="${Y}" style="stroke:var(--grid);stroke-width:1"/>`;
     for (const e of sp){
-      const X = sx(e.lam), t = `<b>q = ${L.q}</b> (${L.n} curves)<br>λ = ${e.lam.toFixed(5)}${e.photon ? ' — the photon (constant eigenvector)' : `, Fricke-${e.sign > 0 ? 'even' : 'odd'}<br>θ = ${(Math.acos(Math.max(-1, Math.min(1, e.lam / R8))) * 180 / Math.PI).toFixed(1)}°, |λ|/2√2 = ${(Math.abs(e.lam) / R8).toFixed(3)}`}`;
-      const r = Math.max(2.6, rowH * 0.3);
-      if (e.photon) s += `<rect data-tip="${esc(t)}" x="${X - r}" y="${Y - r}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${X} ${Y})" style="fill:var(--ink)"/>`;
-      else if (e.sign > 0) s += `<circle data-tip="${esc(t)}" cx="${X}" cy="${Y}" r="${r}" style="fill:var(--even);stroke:var(--panel);stroke-width:1"/>`;
-      else s += `<circle data-tip="${esc(t)}" cx="${X}" cy="${Y}" r="${r - 0.6}" style="fill:var(--panel);stroke:var(--odd);stroke-width:1.6"/>`;
+      const odd = !e.photon && e.sign < 0, Ym = SWON ? Y - rowH * 0.36 * (odd ? Math.cos(Math.PI * SWU) : 1) : Y;
+      const X = sx(e.lam), t = `<b>q = ${L.q}</b> (${L.n} curves)<br>λ = ${e.lam.toFixed(5)}${e.photon ? ' — the photon (constant eigenvector)' : `, Fricke-${e.sign > 0 ? 'even' : 'odd'}<br>θ = ${(Math.acos(Math.max(-1, Math.min(1, e.lam / R8))) * 180 / Math.PI).toFixed(1)}°, |λ|/2√2 = ${(Math.abs(e.lam) / R8).toFixed(3)}`}${SWON ? `<br>W<sub>q</sub> acts on its eigenvector by ${odd ? '−1' : '+1'}` : ''}`;
+      const r = Math.max(2.6, rowH * (SWON ? 0.2 : 0.3));
+      if (SWON) s += `<line x1="${X}" y1="${Y}" x2="${X}" y2="${Ym}" style="stroke:${e.photon ? 'var(--ink)' : odd ? 'var(--odd)' : 'var(--even)'};stroke-width:1.3"/>`;
+      if (e.photon) s += `<rect data-tip="${esc(t)}" x="${X - r}" y="${Ym - r}" width="${2 * r}" height="${2 * r}" transform="rotate(45 ${X} ${Ym})" style="fill:var(--ink)"/>`;
+      else if (e.sign > 0) s += `<circle data-tip="${esc(t)}" cx="${X}" cy="${Ym}" r="${r}" style="fill:var(--even);stroke:var(--panel);stroke-width:1"/>`;
+      else s += `<circle data-tip="${esc(t)}" cx="${X}" cy="${Ym}" r="${r - 0.6}" style="fill:var(--panel);stroke:var(--odd);stroke-width:1.6"/>`;
     }
     s += '</g>';
   });
@@ -320,17 +325,28 @@ function renderGraph(){
   const xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const sc = Math.min((W - 2 * pad) / (x1 - x0 || 1), (H - 2 * pad) / (y1 - y0 || 1));
   const X = i => W / 2 + (P[i][0] - (x0 + x1) / 2) * sc, Y = i => H / 2 + (P[i][1] - (y0 + y1) / 2) * sc;
+  // the Fricke swap moves curve i to the place of its partner fr[i]; partners pass on opposite sides of the line joining them
+  const u = SWON ? SWU : 0, bump = 0.25 * Math.sin(Math.PI * u);
+  const PX = i => { const j = L.fr[i], ax = X(i), ay = Y(i); if (j === i || u === 0) return [ax, ay];
+    const dx = X(j) - ax, dy = Y(j) - ay; return [ax + dx * u - dy * bump, ay + dy * u + dx * bump]; };
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2-isogeny graph mod ${L.q}">`;
-  for (const [i, j] of E){ const w = Math.max(L.B[i][j], L.B[j][i]);
-    s += `<line x1="${X(i)}" y1="${Y(i)}" x2="${X(j)}" y2="${Y(j)}" style="stroke:var(--muted);stroke-width:${w > 1 ? 2.6 : 1.2};opacity:.55"/>`; }
+  if (SWON) for (let i = 0; i < L.n; i++){ const j = L.fr[i]; if (j > i) s += `<line x1="${X(i)}" y1="${Y(i)}" x2="${X(j)}" y2="${Y(j)}" style="stroke:var(--odd);stroke-width:1;stroke-dasharray:2 4;opacity:.6"/>`; }
+  for (const [i, j] of E){ const w = Math.max(L.B[i][j], L.B[j][i]), a = PX(i), b = PX(j);
+    s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:var(--muted);stroke-width:${w > 1 ? 2.6 : 1.2};opacity:.55"/>`; }
   const rad = i => 4 + 1.6 * Math.sqrt(L.m[i]);
-  for (let i = 0; i < L.n; i++) if (L.B[i][i]) s += `<circle cx="${X(i)}" cy="${Y(i) - rad(i) - 5}" r="5" style="fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.55"/>`;
+  for (let i = 0; i < L.n; i++) if (L.B[i][i]){ const a = PX(i); s += `<circle cx="${a[0]}" cy="${a[1] - rad(i) - 5}" r="5" style="fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.55"/>`; }
   for (let i = 0; i < L.n; i++){
-    const aut = 12 / L.m[i], jl = L.m[i] === 3 ? ' (j = 1728)' : L.m[i] === 2 ? ' (j = 0)' : '';
-    const t = `<b>curve ${i}</b>${jl}<br>mass 12/|Aut E| = ${L.m[i]}, |Aut E| = ${aut}<br>2-isogenies to: ${L.B[i].map((b, j) => b ? (b > 1 ? b + '×' : '') + j : '').filter(Boolean).join(', ')}<br>eigenvector value ${e.v[i].toFixed(3)}<br>Fricke partner: curve ${L.fr[i]}`;
-    s += `<circle data-tip="${esc(t)}" cx="${X(i)}" cy="${Y(i)}" r="${rad(i)}" style="fill:${divColor(e.v[i])};stroke:var(--ink);stroke-width:1"/>`;
+    const aut = 12 / L.m[i], jl = L.m[i] === 3 ? ' (j = 1728)' : L.m[i] === 2 ? ' (j = 0)' : '', a = PX(i);
+    const t = `<b>curve ${i}</b>${jl}<br>mass 12/|Aut E| = ${L.m[i]}, |Aut E| = ${aut}<br>2-isogenies to: ${L.B[i].map((b, j) => b ? (b > 1 ? b + '×' : '') + j : '').filter(Boolean).join(', ')}<br>eigenvector value ${e.v[i].toFixed(3)}<br>Fricke partner: curve ${L.fr[i]}${L.fr[i] === i ? ' (fixed by W<sub>q</sub>)' : ''}`;
+    if (SWON && L.fr[i] === i) s += `<circle cx="${a[0]}" cy="${a[1]}" r="${rad(i) + 3}" style="fill:none;stroke:var(--odd);stroke-width:1;stroke-dasharray:2 2"/>`;
+    s += `<circle data-tip="${esc(t)}" cx="${a[0]}" cy="${a[1]}" r="${rad(i)}" style="fill:${divColor(e.v[i])};stroke:var(--ink);stroke-width:1"/>`;
   }
   s += '</svg>';
+  const nFix = L.fr.filter((j, i) => j === i).length;
+  $('swapNote2').textContent = !SWON ? `W_q pairs ${L.n - nFix} curves and fixes ${nFix}` :
+    `W_q pairs ${L.n - nFix} curves and fixes ${nFix} (dashed); ` + (e.photon ? 'the photon is constant, so nothing changes' :
+    e.sign > 0 ? 'this eigenvector is Fricke-even: after the swap every curve shows its old colour' :
+    'this eigenvector is Fricke-odd: after the swap every colour has turned to its opposite');
   box.innerHTML = s;
   $('ramp-note').textContent = e.photon ? 'photon: constant on every curve' : `λ = ${e.lam.toFixed(4)}, Fricke-${e.sign > 0 ? 'even' : 'odd'}; values scaled to max |v| = 1`;
   $('chips').innerHTML = sp.map((x, k) => `<button class="chip${k === PICK ? ' on' : ''}" data-k="${k}"><span class="d" style="${x.photon ? 'background:var(--ink);border-radius:2px' : x.sign > 0 ? 'background:var(--even)' : 'border:2px solid var(--odd)'}"></span>${x.photon ? 'photon 3' : x.lam.toFixed(3)}</button>`).join('');
@@ -383,6 +399,29 @@ function setLevel(q){
 $('lvl').innerHTML = SPEC.map(({L}) => `<option value="${L.q}">${L.q} (${L.n} curves)</option>`).join('');
 $('lvl').addEventListener('change', e => setLevel(+e.target.value));
 $('chips').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b){ PICK = +b.dataset.k; renderGraph(); } });
+
+// ---------- the Fricke swap ----------
+function swapNote(){
+  $('swapNote').innerHTML = SWON ? 'Each eigenvector lies in one Fricke sector, so W<sub>q</sub> leaves every eigenvalue in place and acts on its eigenvector by +1 (Fricke-even: the tick stays up) or −1 (Fricke-odd: the tick turns down). The generator checks on the integer data that W<sub>q</sub> is an involution of the curves preserving masses and 2-isogenies.' : '';
+  $('swapLoop').textContent = SWLOOP ? 'Stop swapping' : 'Keep swapping';
+}
+function renderSwap(){ renderStrip(); renderGraph(); swapNote(); }
+function swapTo(target){
+  cancelAnimationFrame(SWANIM); SWLOOP = false; SWON = true; const from = SWU, t0 = performance.now(); let last = 0;
+  const step = now => { const a = Math.min(1, (now - t0) / 1600);
+    if (now - last > 40 || a === 1){ last = now; SWU = from + (target - from) * (0.5 - 0.5 * Math.cos(Math.PI * a)); if (a === 1 && target === 0) SWON = false; renderSwap(); }
+    if (a < 1) SWANIM = requestAnimationFrame(step); };
+  SWANIM = requestAnimationFrame(step);
+}
+const swapToggle = () => swapTo(SWON && SWU > 0.5 ? 0 : 1);
+$('swapBtn').addEventListener('click', swapToggle);
+$('swapBtn2').addEventListener('click', swapToggle);
+$('swapLoop').addEventListener('click', () => {
+  cancelAnimationFrame(SWANIM); if (SWLOOP){ SWLOOP = false; renderSwap(); return; }
+  SWLOOP = true; SWON = true; const t0 = performance.now() - Math.acos(1 - 2 * SWU) / Math.PI * 1600; let last = 0;
+  const step = now => { if (now - last > 40){ last = now; SWU = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 1600); renderSwap(); } if (SWLOOP) SWANIM = requestAnimationFrame(step); };
+  SWANIM = requestAnimationFrame(step);
+});
 
 // ---------- the law ----------
 function renderLaw(){
