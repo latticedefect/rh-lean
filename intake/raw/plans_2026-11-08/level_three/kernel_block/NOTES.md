@@ -1,7 +1,17 @@
 # kernel_block — checking the 70 × 70 block in the kernel (status first)
 
-**Status (2026-11-08).** Not built. Measured: the last step (a 70 × 70 positivity certificate) fits in the kernel. The entries are the
-work; the list below says what each needs and what already exists.
+**Status.** Being built (Tom: "Start the build"). Modules in `KernelBlock/` (build: `sh kernel_block/build.sh Poly Series Defs
+Glue FarFloor Expand HalfWidth XExpand Ball ListCheck`; all standard axioms):
+- `Glue.hK_of_block`: `hK` from a minorant `ℓ ≤ m − μ` on `(0, 70]`, `μ_lo ≤ farFloor`, and `0 ≤ dᵀBd` for every `d` in the even
+  Legendre coordinates (`Defs.blockB`).
+- `FarFloor.farFloor_seventy_ge`: `0.161783327270 ≤ farFloor(7/2, 70)` (γ by Euler–Maclaurin to `n⁻⁴`, `k(70)` by the sealed series
+  and `tail_enclosure` at 2000 terms).
+- `HalfWidth.halfWidth_mem`: `a ∈ [aLo, aHi]`, width `6·10⁻⁶⁷`. `Series`, `Expand`, `XExpand`: the transforms and the block's τ-part
+  as finite sums of moments with remainders. `Ball.psd_of_cert`: positivity from a rounded `LDLᵀ` with a diagonally dominant remainder.
+- Not yet: the minorant `ℓ` (`Minorant`), its exact moments (`Moments`), the kernel checks over the data tables (`Cert`).
+Receipt `compute/receipts/2026-11-08_kernel_block_entries` (positive): the design closes numerically. The generator
+`compute/sage/kernel_block/certificate.py` mirrors every kernel check exactly (integers and Fractions); on a stand-in minorant it
+closes with entry radii `≤ 4.3·10⁻²¹` and `λ_min(Ã − ρ) = 8.6·10⁻¹¹` (N = 160 Taylor terms, 319 moments).
 
 ## What is being checked
 `hK` of `band_port/Scalars.lean` (`pfLevel_three_of_block`): `lam‖p‖² ≤ quadForm (7/2) 70 a p` on `polySpace a 70`, `a = log(7/2)/2`.
