@@ -34,3 +34,4 @@
 'RH.KnotsPrimes.golden_halfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KnotsPrimes.golden_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KnotsPrimes.golden_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KnotsPrimes.golden_selberg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]

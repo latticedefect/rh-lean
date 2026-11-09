@@ -31,7 +31,9 @@ What is extracted, by the paper's numbering:
   hexagon step of §4.4, `K₀(A) ≅ ℤ³`, `K₁(A) ≅ ℤ²` from the stated `K`-groups of the strata (`hexagon`).
 * §C, the golden orbit (Tom: "yes add it test it"): the half-density trace `√λ/|1 − λ|` of the Introduction's local trace
   equals `1` at `λ = φ⁻²`, and only there among `λ = μ⁻²`, `μ > 1` (`golden_halfTrace`, `golden_halfTrace_unique`); the same
-  identity as Selberg's denominator `2 sinh(log φ) = 1` (`golden_selberg`); the class has trace `φ² + φ⁻² = 3` (`golden_trace`).
+  identity as Selberg's denominator `2 sinh(log φ) = 1` at length `2 log φ`, the determinant `−1` matrix `[[1,1],[1,0]]`
+  (`golden_selberg`); its square `[[2,1],[1,1]]` has trace `φ² + φ⁻² = 3` (`golden_trace`), length `4 log φ` and Selberg
+  denominator `√5` (`golden_selberg_sq`).
 
 Not extracted (no Mathlib support at the pin): Prop 3.1 (Kronecker–Weber, `π₁ᵉᵗ(Spec ℤ_(p))ᵃᵇ`), Prop 4.2 and Thm 4.3 (the
 sheaf on `Spec ℤ`), the `K`-groups of the strata themselves (Lemma 4.5), Prop 5.1 (dimension of `Y_S`), and the adelic
@@ -669,18 +671,29 @@ theorem golden_halfTrace :
     Real.sqrt ((Real.goldenRatio ^ 2)⁻¹) / |1 - (Real.goldenRatio ^ 2)⁻¹| = 1 :=
   (golden_halfTrace_unique Real.one_lt_goldenRatio).mpr rfl
 
-/-- Selberg's denominator for the closed geodesic of length `2 log φ` is `1`: `2 sinh(log φ) = φ − φ⁻¹ = 1`. -/
+/-- Selberg's denominator `2 sinh(ℓ/2)` at `ℓ = 2 log φ` is `1`: `2 sinh(log φ) = φ − φ⁻¹ = 1`. `2 log φ` is the
+translation length of `[[1,1],[1,0]]` (eigenvalues `φ, −φ⁻¹`, determinant `−1 = φ · ψ`), whose eigenvalue ratio is the
+`φ⁻²` of `golden_halfTrace`. -/
 theorem golden_selberg : 2 * Real.sinh (Real.log Real.goldenRatio) = 1 := by
   have hp : 0 < Real.goldenRatio := Real.goldenRatio_pos
   rw [Real.sinh_eq, Real.exp_neg, Real.exp_log hp, Real.inv_goldenRatio]
   have := Real.goldenRatio_add_goldenConj
   linarith
 
-/-- The golden hyperbolic class has trace `3`: `φ² + φ⁻² = 3` (the class of `[[2,1],[1,1]]`, discriminant `5`). -/
+/-- The square `[[2,1],[1,1]]` (determinant `1`, discriminant `5`) has trace `3`: `φ² + φ⁻² = 3`. -/
 theorem golden_trace : Real.goldenRatio ^ 2 + (Real.goldenRatio ^ 2)⁻¹ = 3 := by
   rw [← inv_pow, Real.inv_goldenRatio, neg_sq, Real.goldenRatio_sq, Real.goldenConj_sq]
   have := Real.goldenRatio_add_goldenConj
   linarith
+
+/-- Selberg's denominator for the trace-3 class, of length `4 log φ`, is `√5`: `2 sinh(2 log φ) = φ² − φ⁻² = √5`. -/
+theorem golden_selberg_sq : 2 * Real.sinh (2 * Real.log Real.goldenRatio) = Real.sqrt 5 := by
+  have hp : 0 < Real.goldenRatio := Real.goldenRatio_pos
+  rw [Real.sinh_eq, Real.exp_neg, ← Real.log_rpow hp, Real.exp_log (Real.rpow_pos_of_pos hp _)]
+  rw [show ((2 : ℝ)) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, ← inv_pow, Real.inv_goldenRatio, neg_sq]
+  have h1 := Real.goldenRatio_sub_goldenConj
+  have h2 := Real.goldenRatio_add_goldenConj
+  nlinarith [h1, h2]
 
 end RH.KnotsPrimes
 
@@ -720,3 +733,4 @@ end RH.KnotsPrimes
 #print axioms RH.KnotsPrimes.golden_halfTrace
 #print axioms RH.KnotsPrimes.golden_selberg
 #print axioms RH.KnotsPrimes.golden_trace
+#print axioms RH.KnotsPrimes.golden_selberg_sq

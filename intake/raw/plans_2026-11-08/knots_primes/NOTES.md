@@ -130,8 +130,12 @@ the FLT port (767 files) adds nothing that any door needs.
 ## §C, the golden orbit (Tom: "yes add it test it")
 - `golden_halfTrace`: the Introduction's half-density trace `√λ/|1 − λ|` is exactly `1` at `λ = φ⁻²`, because `φ² = φ + 1`.
 - `golden_halfTrace_unique`: among `λ = μ⁻²` with `μ > 1`, it is `1` only at `μ = φ`.
-- `golden_selberg`: the same identity in Selberg's form, `2 sinh(log φ) = φ − φ⁻¹ = 1`, for the closed geodesic of length
-  `2 log φ` (the hyperbolic class of trace 3, `golden_trace`: `φ² + φ⁻² = 3`).
+- `golden_selberg`: the same identity in Selberg's form, `2 sinh(log φ) = φ − φ⁻¹ = 1`, at length `2 log φ`: the
+  translation length of `[[1,1],[1,0]]`, determinant `−1` (the norm `φ · ψ = −1` of the unit), so an orientation-reversing
+  element of `PGL₂(ℤ)`, not a closed geodesic of `PSL₂(ℤ)\ℍ`.
+- `golden_trace`, `golden_selberg_sq`: its square `[[2,1],[1,1]]` (trace 3, discriminant 5, the shortest closed geodesic of
+  `PSL₂(ℤ)\ℍ`) has length `4 log φ` and Selberg denominator `2 sinh(2 log φ) = √5`, weight `1/√5`, not 1.
+- The `1` is `φ − φ⁻¹ = φ + ψ = Tr φ`, with `φ⁻¹ = −ψ` from `N φ = −1`: the trace and norm of the unit of `ℤ[φ]`.
 - Bearing: none on any door's hypothesis. It is a property of one orbit's weight; it does not touch where zeros lie.
 
 ## One reading, not a result
