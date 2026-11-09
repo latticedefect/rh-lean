@@ -11,9 +11,9 @@ adds the three pieces that were not: Cor. 1.1 (Toeplitz), Prop. 4.1 (kernel → 
 2026-10-31 intake lists for `theorem_6_1`.
 
 Checked: every file clean in the lean-lsp server and compiled with `lake env lean <file>` from the repository root (exit 0);
-each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (145 declarations, all
+each file ends with `#print axioms` for every theorem and lemma, and its output is the `.out` beside it (151 declarations, all
 `[propext, Classical.choice, Quot.sound]`, no other output); `lean_verify` on the main theorems gives `propext, Classical.choice, Quot.sound`; no `sorry`/`axiom`/`native_decide`;
-no declaration name repeated across the files (all in `RH.ConnesVSQuad`, `PhotonRow.lean` in `RH.PhotonRow`, namespaces used nowhere else). Not built by lake,
+no declaration name repeated across the files (all in `RH.ConnesVSQuad`, `PhotonRow.lean` in `RH.PhotonRow`, `Helicity.lean` in `RH.Helicity`, namespaces used nowhere else). Not built by lake,
 not in the DAG, not in the lock.
 
 | file | decls | what | proved by |
@@ -23,6 +23,7 @@ not in the DAG, not in the lock.
 | `Gaps.lean` | 16 | `hU` removed; `ftl2` = transform of an L² function; Thm 6.1 in function form | Opus subagent, re-checked here |
 | `ArchLevy.lean` | 26 | the sealed archimedean term (and the whole `weilForm`) on windows as the same pairing on `[0, log x]` (§4) | Opus subagent, re-checked here |
 | `PhotonRow.lean` | 6 | no zero of ζ takes the photon's Hecke value `p + 1`; the photon rung `4 ∉ badRungs` (§7); namespace `RH.PhotonRow` | orchestrator |
+| `Helicity.lean` | 6 | a preferred chirality of the zeros (no anti-aligned strip zero) is RH (§8); namespace `RH.Helicity` | orchestrator |
 
 ## 1. `Toeplitz.lean` — kernel polynomials of PSD Toeplitz matrices have their zeros on the unit circle
 
@@ -175,6 +176,25 @@ over `(1/2, 1)`; at `p = 2` that interval is `(2.8284, 3)` and holds every off-l
 `0.9 ↦ 2.9378`, `0.99 ↦ 2.9931`, computed in Python, not in Lean). The interval is narrow in eigenvalue units, but it is the
 whole of `1/2 < Re ρ < 1`; excluding its endpoint `p + 1` excludes `Re ρ = 1` only. Emptying the band is
 `RH.FoldOrbits.rh_iff_no_badRung`, that is, RH.
+
+## 8. `Helicity.lean` — a preferred chirality of the zeros is RH
+
+Tom: "chirality gives me positivity", "there is a prefereed direction and prefereed spin.. you're aligned or anti-alignied",
+"Yes, file it". Compiled with `lake env lean` (exit 0); `Helicity.out` is its six `#print axioms` lines, all
+`[propext, Classical.choice, Quot.sound]`.
+
+Spin `Re ρ − ½`, direction `Im ρ`, helicity their product. Conjugation reverses the direction and keeps the spin
+(`helicity_conj`), the functional equation reverses both (`helicity_one_sub`), so the orbit `{ρ, 1 − ρ, ρ̄, 1 − ρ̄}` of an
+off-line zero is two aligned and two anti-aligned points; zeros on the line have helicity 0. `rh_iff_no_antiAligned`: RH holds
+exactly when no strip zero is anti-aligned, from the sealed `rh_iff_no_badRung`, `RH.Thesis.Xi.riemannZeta_conj` and
+`RH.Thesis.riemannZeta_ne_zero_of_mem_Ioo` (no real zeros in `(0, 1)`).
+
+Reading: the zero set is vector-like, not chiral, because `ζ(s̄) = conj ζ(s)` maps each helicity to the other. A preferred
+chirality has to come from a structure that breaks that symmetry and still sees the zeros, and what it must then prove is
+exactly `rh_iff_no_antiAligned`'s right-hand side. The Weil form is real and conjugation invariant, so it is not that
+structure. Tom's candidate (2026-11-08: "its the kerr that has the spin and the crysatlization of the kerr latice into the
+e-series gives a bulk direction and prefererd chriality") is the domain-wall shape of H95 (a bulk direction whose mass sign
+confines one chirality to the boundary) on H100's lattice of Kerr cells; not tested.
 
 ## What none of this does
 Nothing here touches `RH.Stitch.TransferStep.widen_core`: the paper assumes the form is bounded below and never uses or yields
