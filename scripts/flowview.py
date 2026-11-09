@@ -22,6 +22,8 @@ NAMED = [
     'ellipticKernel_limit', 'RH.GoldenDigamma.ellipticKernel_three', 'RH.HornWick.Wick.flipKernel_eq_ell2', 'RH.E8Hodge.e8_roots_card',
     'RH.Thesis.RicciBrandt167.ricci_flow_gap_167', 'RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167', 'RH.Thesis.RicciBrandt167.M167R_quad_lower',
     'RH.Thesis.RicciBrandt167.ricci_gap_eigen', 'RH.Thesis.RicciBrandt167.concrete_ramanujan_eigen', 'RH.Thesis.RicciBrandt167.ricci_fixed_space_167',
+    'RH.PrimePath.neg_logDeriv_rungM', 'RH.PrimePath.copies_mirror', 'RH.PrimePath.copies_merge_iff', 'RH.PrimePath.second_copy_not_summable',
+    'RH.PrimePath.photonEigen_four', 'RH.PrimePath.photonEigen_two', 'RH.PrimePath.two_sqrt_le_photonEigen',
     'RH.Thesis.RicciBrandt167.brandt167_annihilated', 'RH.Thesis.RicciBrandt167.brandt167_eq_framework', 'RH.WalkAngle.magic_angle', 'RH.WalkAngle.gap_eq_angle',
 ]
 REC = 'compute/receipts/2026-10-31_ricci_levels'
@@ -77,7 +79,13 @@ def main():
     with open(P(REC, 'RESULTS.md'), encoding='utf-8') as f:
         verdict = re.search(r'^VERDICT:\s*(\w+)', f.read(), re.M).group(1)
     ricci = {'B': B, 'w': w, 'mass': mass, 'dead': lv['dead'], 'shed': lv['shed'], 'kappa': lv['kappa_init'], 'verdict': verdict, 'rec': REC}
-    blob = json.dumps({'nodes': nodes, 'E8': E8, 'arms': arms, 'ricci': ricci}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    intake = {}                      # intake results named with the axiom line of their recorded `lake env lean` output
+    for n_ in ('RH.KnotsPrimes.orbit_weight', 'RH.KnotsPrimes.orbit_two_windings', 'RH.KnotsPrimes.primeComb_eq_orbits'):
+        stem = 'intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes'
+        with open(P(stem + '.out'), encoding='utf-8') as f:
+            m_ = re.search(r"'" + re.escape(n_) + r"' depends on axioms: (\[[^\]]*\])", f.read())
+        intake[n_] = {'f': stem + '.lean', 'ax': m_.group(1) if m_ else None}
+    blob = json.dumps({'nodes': nodes, 'E8': E8, 'arms': arms, 'ricci': ricci, 'intake': intake}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'flow.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(TEMPLATE.replace('/*__DATA__*/', blob))
@@ -183,7 +191,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Flip, flow, triangles</h1>
-  <nav><a href="#flip-s">The flip on ζ and the primes</a><a href="#ricci-s">Ricci flow</a><a href="#tri-s">(2,3,n) triangles</a></nav>
+  <nav><a href="#flip-s">The flip on ζ and the primes</a><a href="#orb-s">Prime orbits</a><a href="#ricci-s">Ricci flow</a><a href="#tri-s">(2,3,n) triangles</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -212,6 +220,24 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div>
   <div class="stats" id="flip-stats" style="margin-top:14px"></div>
   <p class="note" id="flip-note"></p>
+</section>
+
+<section id="orb-s">
+  <h2>The Kerr involution on the prime orbits</h2>
+  <p class="lede">Each prime p is a closed orbit of length log p, and its m-th winding carries the weight log p · p<sup>−m/2</sup> in the Weil form
+  (the intake's <span class="mono">orbit_weight</span>; the windings ±m weigh the same, which is the 2 in −2·primeComb). On rung D the prime sum
+  splits into two copies, −M<sub>D</sub>′/M<sub>D</sub> = L(Λ, w) + L(Λ, w − D/2 + 1), so on the corner line the m-th winding of p carries the pair
+  log p · p<sup>−mD/4</sup> and log p · p<sup>−m(1 − D/4)</sup>. Their exponents average to ½, so on a log scale the pair sits symmetrically about the
+  orbit weight, and the Kerr involution w ↦ D/2 − w reflects one onto the other through it. At D = 2 both copies sit on the orbit weight; as D
+  grows they spread, and the second copy's prime sum never converges.</p>
+  <div class="card facts" id="orb-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="orbd">rung D = <b id="orbdv"></b></label><input id="orbd" type="range" min="2" max="8" step="0.05" value="4"></div>
+    <div class="ctl"><label for="orbm">winding m = <b id="orbmv"></b></label><input id="orbm" type="range" min="1" max="3" step="1" value="1"></div>
+    <button class="btn" id="orbflip" type="button">Flip w ↦ D/2 − w</button><button class="btn" id="orbloop" type="button">Keep flipping</button>
+  </div></div>
+  <div class="chart"><h4>Each prime's two copies, and the orbit weight they mirror about</h4><div class="cap">log scale; ◆ the orbit weight log p · p<sup>−m/2</sup>; ● the copy at exponent mD/4; ○ the copy at exponent m(1 − D/4)</div><div id="c-orb"></div></div>
+  <p class="note" id="orb-note"></p>
 </section>
 
 <section id="ricci-s">
@@ -592,9 +618,51 @@ function renderTri(){
     has a Dynkin shape with an arm of 3 that would make it (3, ?, ?). The one link in the notes (prose, not Lean) reads the n → ∞ triangle limit as the D = 2 apex of the fan, where the kernel is
     Re ψ(½ + ir), the middle one. E8 itself sits at the spherical end of the ladder: T<sub>2,3,5</sub>, the icosahedral (2,3,5) triangle.`; }
 
+// ---------- the Kerr involution on the prime orbits ----------
+const ORB = {D: 4, m: 1, u: 0, loop: false, raf: 0, t0: 0}, OPR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
+const iref = n => { const i = (D.intake || {})[n]; if (!i) return ref(n);
+  return `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> <span class="badge" style="color:var(--muted);border-color:var(--muted)">intake</span><span class="mono" style="font-size:11px;color:var(--muted)">${i.ax ? esc(i.ax) : ''}</span>`; };
+function renderOrb(){
+  const box = $('c-orb'), W = Math.max(320, box.clientWidth), rowH = 26, m = {l: 44, r: 16, t: 16, b: 34}, H = m.t + m.b + rowH * OPR.length;
+  const lo = -8, hi = 5, X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), e = 0.5 - 0.5 * Math.cos(Math.PI * ORB.u), Dd = ORB.D, k = ORB.m;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="prime orbit copies under the Kerr involution" style="display:block;width:100%">`;
+  for (let v = lo; v <= hi; v++){ s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t - 4}" y2="${H - m.b}" style="stroke:var(--grid,rgba(128,128,128,.2));stroke-width:1"/><text x="${X(v)}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" fill="var(--muted)">10${v < 0 ? '⁻' : ''}${String(Math.abs(v)).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')}</text>`; }
+  s += `<text x="${W - m.r}" y="${H - 4}" text-anchor="end" font-size="11" fill="var(--muted)">weight on the corner line (log scale)</text>`;
+  OPR.forEach((p, i) => {
+    const Y = m.t + rowH * i + rowH / 2, L = Math.log(p), o = Math.log10(L) - k / 2 * Math.log10(p);
+    const a0 = Math.log10(L) - k * Dd / 4 * Math.log10(p), b0 = Math.log10(L) - k * (1 - Dd / 4) * Math.log10(p);
+    const a = a0 + (b0 - a0) * e, b = b0 + (a0 - b0) * e, cl = v => Math.max(lo, Math.min(hi, v));
+    s += `<text x="${m.l - 8}" y="${Y + 4}" text-anchor="end" font-size="11.5" fill="var(--ink)">${p}</text>`;
+    s += `<line x1="${X(cl(a))}" x2="${X(cl(b))}" y1="${Y}" y2="${Y}" style="stroke:var(--muted);stroke-width:1.2;opacity:.6"/>`;
+    s += `<rect x="${X(o) - 5}" y="${Y - 5}" width="10" height="10" transform="rotate(45 ${X(o)} ${Y})" style="fill:var(--ink)"><title>p = ${p}: orbit weight log p · p^(−${k}/2) = ${Math.pow(10, o).toPrecision(4)}</title></rect>`;
+    s += `<circle cx="${X(cl(a))}" cy="${Y}" r="5" style="fill:var(--accent,#2a5bd7)"><title>copy at exponent ${k}D/4: ${Math.pow(10, a0).toPrecision(4)}</title></circle>`;
+    s += `<circle cx="${X(cl(b))}" cy="${Y}" r="5" style="fill:var(--panel);stroke:var(--accent,#2a5bd7);stroke-width:2"><title>copy at exponent ${k}(1 − D/4): ${Math.pow(10, b0).toPrecision(4)}</title></circle>`;
+  });
+  box.innerHTML = s + '</svg>';
+  $('orbdv').textContent = Dd.toFixed(2); $('orbmv').textContent = k;
+  const p = 2, sum = Math.pow(p, Dd / 4) + Math.pow(p, 1 - Dd / 4);
+  $('orb-note').innerHTML = `At p = 2 the photon eigenvalue p<sup>D/4</sup> + p<sup>1 − D/4</sup> is ${sum.toFixed(4)} (p + 1 = 3 at D = 4, 2√2 = ${(2 * Math.SQRT2).toFixed(4)} at D = 2, never below 2√p). `
+    + (Math.abs(Dd - 2) < 0.03 ? 'D = 2: the two copies coincide with the orbit weight, the prime sum doubles. ' : '')
+    + `For every prime the two copies are mirror images about the ◆: their log-weights average to log(log p) − (m/2) log p. The weights are computed in this browser from their definitions.`;
+}
+function renderOrbFacts(){
+  $('orb-facts').innerHTML = [
+    ['Each winding m of the orbit of p weighs Λ(p<sup>m</sup>)/√(p<sup>m</sup>) = log p · p<sup>−m/2</sup>, the windings ±m the same; the prime term is the sum over orbits', ['RH.KnotsPrimes.orbit_weight', 'RH.KnotsPrimes.orbit_two_windings', 'RH.KnotsPrimes.primeComb_eq_orbits']],
+    ['On rung D the prime sum has two copies, at real parts D/4 and 1 − D/4, mirror images about ½; they merge only at D = 2', ['RH.PrimePath.neg_logDeriv_rungM', 'RH.PrimePath.copies_mirror', 'RH.PrimePath.copies_merge_iff']],
+    ['The second copy never converges; the photon eigenvalue p<sup>D/4</sup> + p<sup>1 − D/4</sup> is p + 1 at rung 4, 2√p at rung 2, never below 2√p', ['RH.PrimePath.second_copy_not_summable', 'RH.PrimePath.photonEigen_four', 'RH.PrimePath.photonEigen_two', 'RH.PrimePath.two_sqrt_le_photonEigen']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(iref).join(' · ')}</div>`).join('');
+}
+function orbFlip(){ ORB.loop = false; $('orbloop').textContent = 'Keep flipping'; const from = ORB.u, to = from > 0.5 ? 0 : 1, t0 = performance.now();
+  const step = now => { const a = Math.min(1, (now - t0) / 1500); ORB.u = from + (to - from) * a; renderOrb(); if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+$('orbd').addEventListener('input', e => { ORB.D = +e.target.value; renderOrb(); });
+$('orbm').addEventListener('input', e => { ORB.m = +e.target.value; renderOrb(); });
+$('orbflip').addEventListener('click', orbFlip);
+$('orbloop').addEventListener('click', () => { ORB.loop = !ORB.loop; $('orbloop').textContent = ORB.loop ? 'Stop flipping' : 'Keep flipping'; if (!ORB.loop) return;
+  ORB.t0 = performance.now() - ORB.u * 1500; let last = 0; const step = now => { if (!ORB.loop) return; if (now - last > 33){ last = now; const c = ((now - ORB.t0) / 1500) % 2; ORB.u = c > 1 ? 2 - c : c; renderOrb(); } requestAnimationFrame(step); }; requestAnimationFrame(step); });
+
 // ---------- wiring ----------
-function renderAll(){ renderFlip(); renderRicci(); renderTri(); }
-rInit(); renderFlipFacts(); renderRicciFacts(); renderTriFacts(); renderAll();
+function renderAll(){ renderFlip(); renderOrb(); renderRicci(); renderTri(); }
+rInit(); renderFlipFacts(); renderOrbFacts(); renderRicciFacts(); renderTriFacts(); renderAll();
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
