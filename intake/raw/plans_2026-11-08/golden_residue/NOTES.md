@@ -2,9 +2,14 @@
 
 Tom: "Yes, prove it" (after `knots_primes` §C: the golden orbit's local weight is exactly `1`).
 
-**Status.** `GoldenResidue.lean` compiles at the pin (`lake env lean`, no errors, no warnings); 49 theorems, every
+**Status.** `GoldenResidue.lean` compiles at the pin (`lake env lean`, no errors, no warnings); 107 theorems, every
 `#print axioms` line in `GoldenResidue.out` is `[propext, Classical.choice, Quot.sound]` or a subset. No `sorry`. Intake only:
 nothing frozen, nothing in `dag/nodes.yaml`.
+
+**Headline statements** (`χ₅` is the repository's `RH.Golden.chi5`, the character in `GoldenRH`):
+- `dedekindZeta_eq`: `dedekindZeta K s = riemannZeta s * DirichletCharacter.LFunction chi5 s` for `1 < Re s`.
+- `LFunction_chi5_one`: `DirichletCharacter.LFunction chi5 1 = 2 log φ / √5`.
+- `residue`: `dedekindZeta_residue K = 2 log φ / √5`.
 
 ## The field
 `K = QuadraticAlgebra ℚ 1 1` (Mathlib): `ℚ(ω)`, `ω² = 1 + ω`. A field because `x² = 1 + x` has no rational root
@@ -26,10 +31,23 @@ nothing frozen, nothing in `dag/nodes.yaml`.
 
 `2 log φ / √5 = 0.430408940964…`.
 
+## §2–§7: `ζ_{ℚ(√5)} = ζ · L(χ₅)` (Tom: "Yes, prove it")
+Mathlib at the pin has no factorisation of a Dedekind zeta function and no splitting law for quadratic fields, so both are
+proved here for `K`.
+| Theorem | Statement |
+|---|---|
+| `eZ`, `red`, `eq_red` | `𝓞 K ≅ ℤ[ω]`; every ring hom `𝓞 K → ℤ/p` is `ω ↦ r` with `r² = 1 + r` |
+| `absNorm_P`, `eq_P_of_absNorm`, `absNorm_of_mem` | the kernel of `ω ↦ r` has norm `p`; every maximal ideal of norm `p` is one; a maximal ideal over `p` has norm `p` or `p²` (then it is `(p)`) |
+| `c_split`, `c_inert`, `c_ram` | the number `c(pᵏ)` of ideals of norm `pᵏ`: `k + 1` (two roots), `1` or `0` by the parity of `k` (no root), `1` (`p = 5`) |
+| `c_mul` | `c(mn) = c(m) c(n)` for coprime `m, n` (`I ↦ (I + (m), I + (n))`, inverse `(J, J') ↦ J J'`) |
+| `chi5_of_root` | for `p ≠ 5`: a root of `x² = 1 + x` mod `p` exists iff `χ₅(p) = 1`, else `χ₅(p) = −1` (quadratic reciprocity, `p = 2` directly) |
+| `cAF_eq` | `c = 1 ⋆ χ₅` as arithmetic functions |
+| `dedekindZeta_eq` | `ζ_K(s) = ζ(s) L(s, χ₅)`, `Re s > 1` |
+| `LFunction_chi5_one` | `L(1, χ₅) = 2 log φ / √5`: `(s − 1) ζ_K(s) → 2 log φ / √5` (§1), `(s − 1) ζ(s) → 1`, `L(·, χ₅)` continuous at `1` |
+
 ## What it does not say
-- Mathlib at the pin has no factorisation `ζ_{ℚ(√5)} = ζ · L(χ₅)`. So `residue` is about `dedekindZeta K`. The value
-  `L(1, χ₅) = 2 log φ / √5` (the pole of `ζ · L(χ₅)`, the function of `GoldenRH`) follows from it classically. That step is not
-  in Lean.
+- `dedekindZeta_eq` is for `Re s > 1`, where the series converge. `GoldenRH` concerns `1/2 < Re s`; the identity there is
+  Mathlib's continuation of the right-hand side, and this file says nothing about its zeros.
 - Bearing on `dag/ROUTES.md`: none of the 99 doors' hypotheses is discharged. `GoldenRH` concerns zeros of `ζ · L(χ₅)` in
   `1/2 < Re s`. This file computes the residue at `s = 1`, which says nothing about zeros.
 - Prior work: no Lean proof of the regulator, class number or residue of `ℚ(√5)` was found in this repository (2026-11-08 search).
