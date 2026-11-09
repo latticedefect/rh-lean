@@ -1,0 +1,672 @@
+{
+ "unit": "unit50",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-08 ('Freeze it', after 'Start the build' and 'sure do the final step'): unit 50 files the level-3 work of plans_2026-11-08/level_three into the DAG by the vendored path. One node, PFLevel 3 (photon-free positivity at level 3, the first instance n = 2 of widen_core by widen_core_iff), whose source proof is the thesis band reduction (13 sliced thesis modules and its five scalar hypotheses) with its 70 x 70 block proved in Lean by a certificate whose data tables the kernel checks with decide +kernel. Every other theorem of the 32 modules stays in the vendored modules as a helper (triage verdict HELPER), with no node.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov08.Lvl3WeilForm",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/WeilForm.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/WeilForm.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module WeilForm)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.Lvl3TaylorTails",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/TaylorTails.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/TaylorTails.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module TaylorTails)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.Lvl3ArchKernel",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/ArchKernel.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/ArchKernel.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module ArchKernel)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3ArchIntegrability",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/ArchIntegrability.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/ArchIntegrability.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module ArchIntegrability)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ArchKernel renamed with its module",
+     "old": "import RiemannHypothesis.ArchKernel\n",
+     "new": "import Plans.Nov08.Lvl3ArchKernel\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Collapse",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/Collapse.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/Collapse.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module Collapse)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ArchIntegrability renamed with its module",
+     "old": "import RiemannHypothesis.ArchIntegrability\n",
+     "new": "import Plans.Nov08.Lvl3ArchIntegrability\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3ExplicitFormulaWindows",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/ExplicitFormulaWindows.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/ExplicitFormulaWindows.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module ExplicitFormulaWindows)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.Collapse renamed with its module",
+     "old": "import RiemannHypothesis.Collapse\n",
+     "new": "import Plans.Nov08.Lvl3Collapse\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Assembly",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/Assembly.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/Assembly.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module Assembly)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ExplicitFormulaWindows renamed with its module",
+     "old": "import RiemannHypothesis.ExplicitFormulaWindows\n",
+     "new": "import Plans.Nov08.Lvl3ExplicitFormulaWindows\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3TheSwing",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/TheSwing.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/TheSwing.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module TheSwing)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ArchIntegrability renamed with its module",
+     "old": "import RiemannHypothesis.ArchIntegrability\n",
+     "new": "import Plans.Nov08.Lvl3ArchIntegrability\n"
+    },
+    {
+     "name": "import RiemannHypothesis.Assembly renamed with its module",
+     "old": "import RiemannHypothesis.Assembly\n",
+     "new": "import Plans.Nov08.Lvl3Assembly\n"
+    },
+    {
+     "name": "import RiemannHypothesis.ExplicitFormulaWindows renamed with its module",
+     "old": "import RiemannHypothesis.ExplicitFormulaWindows\n",
+     "new": "import Plans.Nov08.Lvl3ExplicitFormulaWindows\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3TowerLimitClosed",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/TowerLimitClosed.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/TowerLimitClosed.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module TowerLimitClosed)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3StabilityBand",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/StabilityBand.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/StabilityBand.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module StabilityBand)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ArchIntegrability renamed with its module",
+     "old": "import RiemannHypothesis.ArchIntegrability\n",
+     "new": "import Plans.Nov08.Lvl3ArchIntegrability\n"
+    },
+    {
+     "name": "import RiemannHypothesis.ArchKernel renamed with its module",
+     "old": "import RiemannHypothesis.ArchKernel\n",
+     "new": "import Plans.Nov08.Lvl3ArchKernel\n"
+    },
+    {
+     "name": "import RiemannHypothesis.Collapse renamed with its module",
+     "old": "import RiemannHypothesis.Collapse\n",
+     "new": "import Plans.Nov08.Lvl3Collapse\n"
+    },
+    {
+     "name": "import RiemannHypothesis.TheSwing renamed with its module",
+     "old": "import RiemannHypothesis.TheSwing\n",
+     "new": "import Plans.Nov08.Lvl3TheSwing\n"
+    },
+    {
+     "name": "import RiemannHypothesis.TowerLimitClosed renamed with its module",
+     "old": "import RiemannHypothesis.TowerLimitClosed\n",
+     "new": "import Plans.Nov08.Lvl3TowerLimitClosed\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3WindowL2",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/WindowL2.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/WindowL2.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module WindowL2)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ArchKernel renamed with its module",
+     "old": "import RiemannHypothesis.ArchKernel\n",
+     "new": "import Plans.Nov08.Lvl3ArchKernel\n"
+    },
+    {
+     "name": "import RiemannHypothesis.Collapse renamed with its module",
+     "old": "import RiemannHypothesis.Collapse\n",
+     "new": "import Plans.Nov08.Lvl3Collapse\n"
+    },
+    {
+     "name": "import RiemannHypothesis.StabilityBand renamed with its module",
+     "old": "import RiemannHypothesis.StabilityBand\n",
+     "new": "import Plans.Nov08.Lvl3StabilityBand\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3FiniteCertificate",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/FiniteCertificate.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/FiniteCertificate.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module FiniteCertificate)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.ArchKernel renamed with its module",
+     "old": "import RiemannHypothesis.ArchKernel\n",
+     "new": "import Plans.Nov08.Lvl3ArchKernel\n"
+    },
+    {
+     "name": "import RiemannHypothesis.Collapse renamed with its module",
+     "old": "import RiemannHypothesis.Collapse\n",
+     "new": "import Plans.Nov08.Lvl3Collapse\n"
+    },
+    {
+     "name": "import RiemannHypothesis.StabilityBand renamed with its module",
+     "old": "import RiemannHypothesis.StabilityBand\n",
+     "new": "import Plans.Nov08.Lvl3StabilityBand\n"
+    },
+    {
+     "name": "import RiemannHypothesis.TaylorTails renamed with its module",
+     "old": "import RiemannHypothesis.TaylorTails\n",
+     "new": "import Plans.Nov08.Lvl3TaylorTails\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WindowL2 renamed with its module",
+     "old": "import RiemannHypothesis.WindowL2\n",
+     "new": "import Plans.Nov08.Lvl3WindowL2\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3MatrixBlock",
+   "file": "plans_2026-11-08/level_three/band_port/RiemannHypothesis/MatrixBlock.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/RiemannHypothesis/MatrixBlock.lean",
+   "plan_commit": "6bca1bb1",
+   "section": "(whole file; commit 6bca1bb1, the thesis band reduction (sliced port), module MatrixBlock)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.Collapse renamed with its module",
+     "old": "import RiemannHypothesis.Collapse\n",
+     "new": "import Plans.Nov08.Lvl3Collapse\n"
+    },
+    {
+     "name": "import RiemannHypothesis.FiniteCertificate renamed with its module",
+     "old": "import RiemannHypothesis.FiniteCertificate\n",
+     "new": "import Plans.Nov08.Lvl3FiniteCertificate\n"
+    },
+    {
+     "name": "import RiemannHypothesis.StabilityBand renamed with its module",
+     "old": "import RiemannHypothesis.StabilityBand\n",
+     "new": "import Plans.Nov08.Lvl3StabilityBand\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WeilForm renamed with its module",
+     "old": "import RiemannHypothesis.WeilForm\n",
+     "new": "import Plans.Nov08.Lvl3WeilForm\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WindowL2 renamed with its module",
+     "old": "import RiemannHypothesis.WindowL2\n",
+     "new": "import Plans.Nov08.Lvl3WindowL2\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Scalars",
+   "file": "plans_2026-11-08/level_three/band_port/Scalars.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/band_port/Scalars.lean",
+   "plan_commit": "33fa581e",
+   "section": "(whole file; commit 33fa581e, the five scalar hypotheses of the band reduction at x = 7/2, T = 70, J = 70)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.FiniteCertificate renamed with its module",
+     "old": "import RiemannHypothesis.FiniteCertificate\n",
+     "new": "import Plans.Nov08.Lvl3FiniteCertificate\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Poly",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Poly.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Poly.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module Poly)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Series",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Series.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Series.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module Series)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Defs",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Defs.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Defs.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module Defs)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Glue",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Glue.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Glue.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module Glue)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.MatrixBlock renamed with its module",
+     "old": "import RiemannHypothesis.MatrixBlock\n",
+     "new": "import Plans.Nov08.Lvl3MatrixBlock\n"
+    },
+    {
+     "name": "import KernelBlock.Defs renamed with its module",
+     "old": "import KernelBlock.Defs\n",
+     "new": "import Plans.Nov08.Lvl3Defs\n"
+    },
+    {
+     "name": "import KernelBlock.Series renamed with its module",
+     "old": "import KernelBlock.Series\n",
+     "new": "import Plans.Nov08.Lvl3Series\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3FarFloor",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/FarFloor.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/FarFloor.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module FarFloor)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import RiemannHypothesis.StabilityBand renamed with its module",
+     "old": "import RiemannHypothesis.StabilityBand\n",
+     "new": "import Plans.Nov08.Lvl3StabilityBand\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Expand",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Expand.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Expand.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module Expand)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.Defs renamed with its module",
+     "old": "import KernelBlock.Defs\n",
+     "new": "import Plans.Nov08.Lvl3Defs\n"
+    },
+    {
+     "name": "import KernelBlock.Series renamed with its module",
+     "old": "import KernelBlock.Series\n",
+     "new": "import Plans.Nov08.Lvl3Series\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3HalfWidth",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/HalfWidth.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/HalfWidth.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module HalfWidth)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.FarFloor renamed with its module",
+     "old": "import KernelBlock.FarFloor\n",
+     "new": "import Plans.Nov08.Lvl3FarFloor\n"
+    },
+    {
+     "name": "import RiemannHypothesis.WindowL2 renamed with its module",
+     "old": "import RiemannHypothesis.WindowL2\n",
+     "new": "import Plans.Nov08.Lvl3WindowL2\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3XExpand",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/XExpand.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/XExpand.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module XExpand)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.Expand renamed with its module",
+     "old": "import KernelBlock.Expand\n",
+     "new": "import Plans.Nov08.Lvl3Expand\n"
+    },
+    {
+     "name": "import KernelBlock.Glue renamed with its module",
+     "old": "import KernelBlock.Glue\n",
+     "new": "import Plans.Nov08.Lvl3Glue\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Ball",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Ball.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Ball.lean",
+   "plan_commit": "9fa08b72",
+   "section": "(whole file; commit 9fa08b72, the kernel check of the 70 x 70 block, module Ball)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.Lvl3LevelSmall",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelSmall.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelSmall.lean",
+   "plan_commit": "2bef2126",
+   "section": "(whole file; commit 2bef2126, the kernel check of the 70 x 70 block, module LevelSmall)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import Scalars renamed with its module",
+     "old": "import Scalars\n",
+     "new": "import Plans.Nov08.Lvl3Scalars\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3MinorantData",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/MinorantData.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/MinorantData.lean",
+   "plan_commit": "2bef2126",
+   "section": "(whole file; commit 2bef2126, the kernel check of the 70 x 70 block, module MinorantData)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.Poly renamed with its module",
+     "old": "import KernelBlock.Poly\n",
+     "new": "import Plans.Nov08.Lvl3Poly\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Minorant",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Minorant.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Minorant.lean",
+   "plan_commit": "2bef2126",
+   "section": "(whole file; commit 2bef2126, the kernel check of the 70 x 70 block, module Minorant)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.MinorantData renamed with its module",
+     "old": "import KernelBlock.MinorantData\n",
+     "new": "import Plans.Nov08.Lvl3MinorantData\n"
+    },
+    {
+     "name": "import KernelBlock.Series renamed with its module",
+     "old": "import KernelBlock.Series\n",
+     "new": "import Plans.Nov08.Lvl3Series\n"
+    },
+    {
+     "name": "import RiemannHypothesis.Collapse renamed with its module",
+     "old": "import RiemannHypothesis.Collapse\n",
+     "new": "import Plans.Nov08.Lvl3Collapse\n"
+    },
+    {
+     "name": "import RiemannHypothesis.StabilityBand renamed with its module",
+     "old": "import RiemannHypothesis.StabilityBand\n",
+     "new": "import Plans.Nov08.Lvl3StabilityBand\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Moments",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Moments.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Moments.lean",
+   "plan_commit": "68e2d3ac",
+   "section": "(whole file; commit 68e2d3ac, the kernel check of the 70 x 70 block, module Moments)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.Poly renamed with its module",
+     "old": "import KernelBlock.Poly\n",
+     "new": "import Plans.Nov08.Lvl3Poly\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3Cert",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/Cert.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Cert.lean",
+   "plan_commit": "ad79f0d8",
+   "section": "(whole file; commit ad79f0d8, the kernel check of the 70 x 70 block, module Cert)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.XExpand renamed with its module",
+     "old": "import KernelBlock.XExpand\n",
+     "new": "import Plans.Nov08.Lvl3XExpand\n"
+    },
+    {
+     "name": "import KernelBlock.HalfWidth renamed with its module",
+     "old": "import KernelBlock.HalfWidth\n",
+     "new": "import Plans.Nov08.Lvl3HalfWidth\n"
+    },
+    {
+     "name": "import KernelBlock.Ball renamed with its module",
+     "old": "import KernelBlock.Ball\n",
+     "new": "import Plans.Nov08.Lvl3Ball\n"
+    },
+    {
+     "name": "import KernelBlock.Poly renamed with its module",
+     "old": "import KernelBlock.Poly\n",
+     "new": "import Plans.Nov08.Lvl3Poly\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3CertData",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/CertData.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/CertData.lean",
+   "plan_commit": "ad79f0d8",
+   "section": "(whole file; commit ad79f0d8, the kernel check of the 70 x 70 block, module CertData)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.Cert renamed with its module",
+     "old": "import KernelBlock.Cert\n",
+     "new": "import Plans.Nov08.Lvl3Cert\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3CertTest",
+   "file": "plans_2026-11-08/level_three/kernel_block/CertTest.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/CertTest.lean",
+   "plan_commit": "ad79f0d8",
+   "section": "(whole file; commit ad79f0d8, the decide +kernel checks of the certificate tables)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import KernelBlock.CertData renamed with its module",
+     "old": "import KernelBlock.CertData\n",
+     "new": "import Plans.Nov08.Lvl3CertData\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3CertReal",
+   "file": "plans_2026-11-08/level_three/kernel_block/CertReal.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/CertReal.lean",
+   "plan_commit": "ad79f0d8",
+   "section": "(whole file; commit ad79f0d8, the block positivity for the minorant, hypotheses discharged)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import CertTest renamed with its module",
+     "old": "import CertTest\n",
+     "new": "import Plans.Nov08.Lvl3CertTest\n"
+    },
+    {
+     "name": "import KernelBlock.Moments renamed with its module",
+     "old": "import KernelBlock.Moments\n",
+     "new": "import Plans.Nov08.Lvl3Moments\n"
+    },
+    {
+     "name": "import KernelBlock.MinorantData renamed with its module",
+     "old": "import KernelBlock.MinorantData\n",
+     "new": "import Plans.Nov08.Lvl3MinorantData\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov08.Lvl3LevelThree",
+   "file": "plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean",
+   "plan": "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean",
+   "plan_commit": "ad79f0d8",
+   "section": "(whole file; commit ad79f0d8, PFLevel 3 from the band reduction and the proved block)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import CertReal renamed with its module",
+     "old": "import CertReal\n",
+     "new": "import Plans.Nov08.Lvl3CertReal\n"
+    },
+    {
+     "name": "import KernelBlock.Glue renamed with its module",
+     "old": "import KernelBlock.Glue\n",
+     "new": "import Plans.Nov08.Lvl3Glue\n"
+    },
+    {
+     "name": "import KernelBlock.Minorant renamed with its module",
+     "old": "import KernelBlock.Minorant\n",
+     "new": "import Plans.Nov08.Lvl3Minorant\n"
+    },
+    {
+     "name": "import KernelBlock.FarFloor renamed with its module",
+     "old": "import KernelBlock.FarFloor\n",
+     "new": "import Plans.Nov08.Lvl3FarFloor\n"
+    },
+    {
+     "name": "import KernelBlock.LevelSmall renamed with its module",
+     "old": "import KernelBlock.LevelSmall\n",
+     "new": "import Plans.Nov08.Lvl3LevelSmall\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov08.Lvl3LevelThree",
+   "src": "RH.LevelThree.KernelBlock.pfLevel_three_kernel",
+   "rh": "RH.LevelThree.KernelBlock.pfLevel_three_kernel",
+   "id": "RH_LevelThree_KernelBlock_pfLevel_three_kernel"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.LevelThree.KernelBlock.pfLevel_three_kernel": "Photon-free positivity at level 3: `0 ≤ weilForm 3 g` for every level-3 window `g` (`IsWindow 3 g`) with zero pole moment, which is `PFLevel 3`. Proof path: `widen_core` at `n = 2`; by `widen_core_iff`, `widen_core` at `n` is `PFLevel (n+1)`, so this is the first level of the one open statement."
+ },
+ "imported_nodes": {}
+}

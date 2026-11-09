@@ -2402,6 +2402,7 @@ import Solutions.S_RH_LeeYangPrimes_norm_fugacity_lt_one
 import Solutions.S_RH_LeeYangPrimes_prod_sites
 import Solutions.S_RH_LeeYangPrimes_site
 import Solutions.S_RH_LeeYangPrimes_site_eq_heckePoly
+import Solutions.S_RH_LevelThree_KernelBlock_pfLevel_three_kernel
 import Solutions.S_RH_LineCount_N_eq_rectIntegral
 import Solutions.S_RH_LineCount_N₀_eq_tsum
 import Solutions.S_RH_LineCount_N₀_le_N

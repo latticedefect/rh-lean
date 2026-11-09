@@ -249,6 +249,8 @@ for c in MODS:
             j = i
             while '-/' not in lines[j]: j += 1
             lead += lines[i:j + 1]; i = j + 1
+        elif lines[i].lstrip().startswith('--'):   # unit 50: line comments before the imports (a generator's header) are kept, in the body
+            lead.append(lines[i]); i += 1
         else: break
     body = scrub_comments(nsren_text('\n'.join(lead + lines[i:])))   # unit 42: names already renamed at Lean's references
     imps = [re.sub(r'^import Plans\.', 'import Vendor.', x).split(' --')[0].rstrip() for x in imps]

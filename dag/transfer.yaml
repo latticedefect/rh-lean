@@ -25001,3 +25001,7 @@ transfers:
     node: def:Def_RH_Rung_EisensteinRung
     stage: verified
     note: "unit49 Def bundle (Tom 2026-11-07: 'Rung Eisenstein first'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit49; removed from Vendor.Nov07.EisensteinRung by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean@ad79f0d8 (whole file; commit ad79f0d8, PFLevel 3 from the band reduction and the proved block) (intake copy intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean) :: RH.LevelThree.KernelBlock.pfLevel_three_kernel"
+    node: RH_LevelThree_KernelBlock_pfLevel_three_kernel
+    stage: verified
+    note: "unit50 node (Tom 2026-11-08: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit50): `theorem solution : type_of% @RH.LevelThree.KernelBlock.pfLevel_three_kernel_vendored`, compiled once in module Vendor.Nov08.Lvl3LevelThree; lake build ok"

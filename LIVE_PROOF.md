@@ -46,8 +46,11 @@ Tom: "stitch to close Riemann with sorry and let a sonnet find it". Source: `int
     (`kernel_block/`): a piecewise-polynomial minorant `ℓ ≤ m − μ` on `(0, 70]` from the sealed digamma series and
     `tail_enclosure`, `μ ≥ 0.161783327270` (γ by Euler–Maclaurin), the entries as exact moments of `ℓ` in even Legendre
     coordinates, and a rounded `LDLᵀ` with a diagonally dominant remainder, all tables checked by `decide +kernel` (no arb in the
-    proof; the receipts `2026-11-08_thesis_band_rerun`, `2026-11-08_kernel_block_entries` only sized it). Nothing is frozen;
-    `FinalCheck` and `dag/ROUTES.md` are unchanged (the live open statement is still `widen_core`, for every `n`).
+    proof; the receipts `2026-11-08_thesis_band_rerun`, `2026-11-08_kernel_block_entries` only sized it). **Frozen and sealed by
+    unit 50 (2026-11-08, Tom: "Freeze it") as `RH.LevelThree.KernelBlock.pfLevel_three_kernel : RH.Thesis.Transfer.PFLevel 3`**,
+    one node, its solution the vendored theorem (`Vendor/Nov08/Lvl3*`, 32 modules, the kernel checks compiled once in `lake build`),
+    axioms the trio. Not on the route to the root: `FinalCheck` is unchanged (`sorryAx` from `widen_core`, open for every `n`), and
+    `dag/ROUTES.md` lists the node as loose.
 
 **Counts (updated after unit 16).** 611 frozen statements; 605 sealed (605 `sealed/` tags); **6 open**: the four
 RH-strength ones below, plus Connes–Consani's published Theorems 7 and 11 (`RH.Thesis.CC.Skel.sonin_trace_identity` N1,
