@@ -16,7 +16,7 @@ NAMED = [
     'RH.Stitch.TransferStep.widen_core', 'RH.Counting.C.hardy_real', 'RH.Counting.C.zeta_critical_polar',
     'RH.Counting.C.zeta_critical_zero_iff_hardyZ', 'RH.Counting.C.Zr_eq_amp_mul_hardyZ', 'RH.Hardy.hardy_zeta',
     'RH.BerryKeating.Plancherel.throat_spectral_gamma', 'RH.Thesis.Throat.throatN', 'RH.Thesis.Throat.throatN_pair', 'RH.Thesis.Throat.throatN_posDef',
-    'RH.Thesis.Throat.throat', 'RH.FoldOrbits.rungDefinite_iff_completed',
+    'RH.Thesis.Throat.throat', 'RH.FoldOrbits.rungDefinite_iff_completed', 'RH.Counting.A.throat_eq_thermal',
 ]
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
@@ -163,7 +163,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -277,6 +277,27 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="chart"><h4>The throat in x: sech(x)<sup>D/2</sup></h4><div class="cap">the D-dimensional throat (throatN); dashed: D = 1, Riemann's √sech; the two pictures are a Fourier pair</div><div id="c-dkx"></div></div>
   </div>
   <p class="note" id="dk-note"></p>
+</section>
+
+<section id="t3-s">
+  <h2>The throat in 3D</h2>
+  <p class="lede">The throat is an overlap: the sealed <span class="mono">throatN</span> says that in D dimensions the dilation by a and the dilation by b
+  overlap by sech(a − b)<sup>D/2</sup>, the same number for every pair the same distance apart. Turn the overlap upside down and spin it round the
+  x-axis: the surface of radius r(x) = cosh(x)<sup>D/2</sup> is narrowest at x = 0, where the overlap with the undilated function is 1, and flares
+  out as the overlap dies. At D = 2 it is exactly the catenoid r = cosh x. As D grows the waist stays at radius 1 and the mouths open faster.
+  The flip x ↦ −x carries each ring through the waist to the other mouth and leaves every overlap where it was.</p>
+  <div class="card facts" id="t3-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="t3d">dimension D = <b id="t3dv"></b></label><input id="t3d" type="range" min="1" max="16" step="0.05" value="2"></div>
+    <div class="ctl"><label for="t3a">ring a = <b id="t3av"></b></label><input id="t3a" type="range" min="-1" max="1" step="0.01" value="-0.55"></div>
+    <div class="ctl"><label for="t3b">ring b = <b id="t3bv"></b></label><input id="t3b" type="range" min="-1" max="1" step="0.01" value="0.3"></div>
+    <button class="btn" id="t3flip" type="button">Flip x ↦ −x</button><button class="btn" id="t3loop" type="button">Keep flipping</button><button class="btn" id="t3spin" type="button">Stop spinning</button>
+  </div></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>r(x) = cosh(x)<sup>D/2</sup> = 1 / throat, spun round the x-axis</h4><div class="cap">drag to turn; rings coloured by the overlap sech(x)<sup>D/2</sup> with the waist (red 1, blue small); the two marked rings are a and b, as fractions of the half-length shown</div>
+      <div id="w-t3"><canvas id="c-t3" style="display:block;touch-action:none;cursor:grab"></canvas></div></div>
+    <div><div class="stats" id="t3-stats"></div><p class="note" id="t3-note"></p></div>
+  </div>
 </section>
 
 <section id="all-s">
@@ -790,6 +811,62 @@ $('dkloop').addEventListener('click', () => { const on = !DKLOOP; dkStop(); if (
   const t0 = performance.now() - Math.acos(1 - 2 * DKU) / Math.PI * 2000; let last = 0;
   const step = now => { if (now - last > 33){ last = now; DKU = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 2000); renderDk(); } if (DKLOOP) DKANIM = requestAnimationFrame(step); };
   DKANIM = requestAnimationFrame(step); });
+
+// ---------- the throat in 3D ----------
+const T3 = {D: 2, yaw: 0.7, pitch: 0.38, spin: true, a: -0.55, b: 0.3, u: 0, loop: false, drag: null, raf: 0, dirty: true, t0: 0};
+const T3R = 4;                                                       // the mouths are drawn out to radius 4
+const t3X = D => Math.acosh(Math.pow(T3R, 2 / D));                   // half-length where cosh(x)^{D/2} = 4
+function t3hex(v){ v = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); }
+function t3col(o, al){ const a = t3hex('--arch'), b = t3hex('--div-neg'); return `rgba(${a.map((c, i) => Math.round(c + (b[i] - c) * o)).join(',')},${al})`; }
+function drawT3(){
+  const wrap = $('w-t3'), W = Math.max(280, Math.min(wrap.clientWidth, 760)), H = Math.round(W * 0.6), dpr = window.devicePixelRatio || 1, cv = $('c-t3');
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const D = T3.D, X = t3X(D), sc = Math.min(W / (2 * X + 2.2) , H / (2 * T3R + 1.2)) * 0.95, cy = Math.cos(T3.yaw), sy = Math.sin(T3.yaw), cp = Math.cos(T3.pitch), sp = Math.sin(T3.pitch);
+  const P = (x, y, z) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; return [W / 2 + x1 * sc, H / 2 - y1 * sc, z2]; };
+  const NX = 44, NP = 48, ring = (x, col, lw) => { const r = Math.pow(Math.cosh(x), D / 2); g.beginPath();
+    for (let k = 0; k <= NP; k++){ const f = 2 * Math.PI * k / NP, p = P(x, r * Math.cos(f), r * Math.sin(f)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+    g.strokeStyle = col; g.lineWidth = lw; g.stroke(); };
+  g.lineWidth = 0.8;                                                 // meridians
+  for (let k = 0; k < 16; k++){ const f = 2 * Math.PI * k / 16; g.beginPath();
+    for (let i = 0; i <= NX; i++){ const x = -X + 2 * X * i / NX, r = Math.pow(Math.cosh(x), D / 2), p = P(x, r * Math.cos(f), r * Math.sin(f)); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+    g.strokeStyle = 'rgba(128,128,128,0.28)'; g.stroke(); }
+  for (let i = 0; i <= NX; i++){ const x = -X + 2 * X * i / NX; ring(x, t3col(Math.pow(1 / Math.cosh(x), D / 2), 0.75), 1); }
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * T3.u), mv = v => v * (1 - 2 * e);   // the flip x ↦ −x, animated: a ↦ −a through the waist
+  const xa = mv(T3.a) * X, xb = mv(T3.b) * X;
+  ring(xa, getComputedStyle(document.documentElement).getPropertyValue('--zero').trim(), 3); ring(xb, getComputedStyle(document.documentElement).getPropertyValue('--ink').trim(), 3);
+  const pa = P(xa, Math.pow(Math.cosh(xa), D / 2) + 0.35, 0), pb = P(xb, Math.pow(Math.cosh(xb), D / 2) + 0.35, 0);
+  g.font = '12px ' + getComputedStyle(document.body).fontFamily; g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  g.fillText('a', pa[0] - 3, pa[1]); g.fillText('b', pb[0] - 3, pb[1]);
+  const ov = Math.pow(1 / Math.cosh(xa - xb), D / 2);
+  $('t3dv').textContent = D.toFixed(2); $('t3av').textContent = (mv(T3.a)).toFixed(2); $('t3bv').textContent = (mv(T3.b)).toFixed(2);
+  $('t3-stats').innerHTML = [[ov.toFixed(5), 'overlap of the dilations by a and b: sech(a − b)^{D/2}'], ['1', 'waist radius, at x = 0'],
+    [X.toFixed(3), 'half-length shown, where the radius reaches 4'], [(xa - xb).toFixed(3), 'a − b (the flip changes its sign, not the overlap)']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('t3-note').innerHTML = (Math.abs(D - 2) < 0.03 ? 'D = 2: the surface is the catenoid r = cosh x. ' : '') + `Every overlap sech(x<sub>i</sub> − x<sub>j</sub>)<sup>D/2</sup> between rings makes a positive semidefinite matrix (throat_posDef); its Fourier transform is the t-throat |Γ(¼ + it/2)|² at D = 1 (throat_spectral_gamma). The surface is a picture of that function, drawn in this browser.`;
+}
+function t3Loop(now){ if (!document.hidden){ if (T3.spin && !T3.drag){ T3.yaw += 0.004; T3.dirty = true; }
+    if (T3.loop){ const c = ((now - T3.t0) / 1600) % 2; T3.u = c > 1 ? 2 - c : c; T3.dirty = true; }
+    if (T3.dirty){ drawT3(); T3.dirty = false; } } T3.raf = requestAnimationFrame(t3Loop); }
+function t3Flip(){ T3.loop = false; $('t3loop').textContent = 'Keep flipping'; const from = T3.u, to = from > 0.5 ? 0 : 1, t0 = performance.now();
+  const step = now => { const a = Math.min(1, (now - t0) / 1600); T3.u = from + (to - from) * a; T3.dirty = true; if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function renderT3Facts(){
+  $('t3-facts').innerHTML = [
+    ['The overlap of ξ with its dilation by x is 1/√cosh x', ['RH.Thesis.Throat.throat', 'RH.Counting.A.throat_eq_thermal']],
+    ['In D dimensions the dilations by a and b overlap by (1/√cosh(a − b))^D = sech(a − b)^{D/2}', ['RH.Thesis.Throat.throatN', 'RH.Thesis.Throat.throatN_pair']],
+    ['The overlaps make positive semidefinite matrices; 1/√cosh x is the Fourier transform of |Γ(¼ + it/2)|²', ['RH.Thesis.Throat.throatN_posDef', 'RH.BerryKeating.Plancherel.throat_spectral_gamma']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(ref).join(' · ')}</div>`).join('');
+}
+$('t3d').addEventListener('input', e => { T3.D = +e.target.value; T3.dirty = true; });
+$('t3a').addEventListener('input', e => { T3.a = +e.target.value; T3.u = 0; T3.dirty = true; });
+$('t3b').addEventListener('input', e => { T3.b = +e.target.value; T3.u = 0; T3.dirty = true; });
+$('t3flip').addEventListener('click', t3Flip);
+$('t3loop').addEventListener('click', () => { T3.loop = !T3.loop; $('t3loop').textContent = T3.loop ? 'Stop flipping' : 'Keep flipping'; T3.t0 = performance.now() - T3.u * 1600; });
+$('t3spin').addEventListener('click', () => { T3.spin = !T3.spin; $('t3spin').textContent = T3.spin ? 'Stop spinning' : 'Spin'; });
+$('c-t3').addEventListener('pointerdown', e => { T3.drag = {x: e.clientX, y: e.clientY, yaw: T3.yaw, pitch: T3.pitch}; e.target.setPointerCapture(e.pointerId); e.target.style.cursor = 'grabbing'; });
+$('c-t3').addEventListener('pointermove', e => { if (!T3.drag) return; T3.yaw = T3.drag.yaw + (e.clientX - T3.drag.x) * 0.01; T3.pitch = Math.max(-1.4, Math.min(1.4, T3.drag.pitch + (e.clientY - T3.drag.y) * 0.01)); T3.dirty = true; });
+$('c-t3').addEventListener('pointerup', e => { T3.drag = null; e.target.style.cursor = 'grab'; });
+renderT3Facts(); T3.raf = requestAnimationFrame(t3Loop); addEventListener('resize', () => { T3.dirty = true; });
 
 renderDkFacts(); renderDk();
 renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderAllText(); renderHeat(); renderLine();
