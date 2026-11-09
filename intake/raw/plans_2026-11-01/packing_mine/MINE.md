@@ -80,6 +80,13 @@ extremal problem of that type (it is a quadratic form non-negativity). Only if o
   with prescribed Fourier transform on an interval* (Krein extension). Mathlib has no Bochner/Krein positive-definite-function theory (`grep` for "Bochner's theorem|IsPositiveDefinite" finds nothing relevant),
   so the dual statement `exists mu >= 0, mu-hat = u on [-2L,2L]` cannot yet even be stated from library lemmas. Complementary slackness would read: zeros of the certificate measure's spectrum sit at the
   zeta zeros; this is the analogue of "f vanishes on lattice radii", and again hinges on the zero set being known.
+  *Correction (2026-11-08, Tom: "Yes, fix the line"):* true of Mathlib, no longer of the repo. Since unit 31 the repo has Prove2me's
+  Bochner theory: `IsPositiveDefinite` (`Vendor/P2M/Definitions/Def_PositiveDefinite.lean`), `Bochner.bochner_theorem` (sealed as
+  `RH.P2M.Bochner.bochner_theorem`), `bochner_L1_case`, `fejerDamp_isPositiveDefinite`, `fourierTransform_nonneg`, and
+  `posDef_continuous_extension` (finite-sum positivity on all of ℝ extended to integrals; not Krein's interval extension). So the
+  dual on all of ℝ can be stated; that is positivity of the full Weil distribution, i.e. RH. The interval dual (`mu-hat = u` on
+  `[-2L,2L]`, Krein extension) still has no Lean anywhere in the repo (repo-wide grep 2026-11-08, matching
+  `plans_2026-11-03/attack_thermal/LOG.md`).
 
 ## Ported (in this folder; `lake env lean` clean, scratch `#print axioms` = `[propext, Classical.choice, Quot.sound]`)
 * `GeomTail.lean`: Geometric tail bound `sum_{m>=0} (N+m+1)^k q^(N+m) <= 2 (N+1)^k q^N` when `powGeomRatio q k N <= 1/2`
