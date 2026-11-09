@@ -474,7 +474,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="chart" style="margin-top:14px"><h4>The E series as a stack, in 3D</h4>
     <div class="cap">one layer per group, E8 at the bottom up to E0 = P² at the top, each group's roots in its own Coxeter plane (turned to sit over the
     group below); a thread follows each root up through every layer that contains it, coloured by the layer where it drops out; drag to turn</div>
-    <div class="controls" style="margin:4px 0 8px"><button class="btn" id="es3spin" type="button">Stop turning</button><button class="btn" id="es3thr" type="button">Hide threads</button><button class="btn" id="es3climb" type="button">Climb the stack</button></div>
+    <div class="controls" style="margin:4px 0 8px"><button class="btn" id="es3spin" type="button">Stop turning</button><button class="btn" id="es3thr" type="button">Hide threads</button><button class="btn" id="es3climb" type="button">Climb the stack</button><button class="btn" id="es3flip" type="button">Flip in node 0's mirror</button><button class="btn" id="es3floop" type="button">Keep flipping</button><button class="btn" id="es3flow" type="button">Show the flow</button></div>
     <div class="grid-sp"><div id="w-es3"><canvas id="c-es3" style="display:block;touch-action:none;cursor:grab"></canvas></div>
       <div><div class="stats" id="es3-stats"></div><p class="note" id="es3-note"></p></div></div>
   </div>
@@ -1535,7 +1535,10 @@ $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
 // ---------- the E series as a stack, in 3D ----------
-const ES3 = {yaw: 0.5, pitch: 0.5, spin: true, threads: true, drag: null, top: CH.length - 1, climb: 0, dirty: true};
+const ES3 = {yaw: 0.5, pitch: 0.5, spin: true, threads: true, drag: null, top: CH.length - 1, climb: 0, dirty: true, flow: false, fu: 0, floop: false, ft0: 0};
+// the Weyl reflection in node 0's root: s(r) = r − ⟨α₀, r⟩α₀ (Cartan form); node 0 lies in every layer, so s permutes each layer's roots
+const ES3MIR = (() => { const key = r => r.join(','), ix = {}; D.e8r.forEach((r, i) => { ix[key(r)] = i; });
+  return D.e8r.map(r => { const c = D.E8[0].reduce((s, a, j) => s + a * r[j], 0), im = r.slice(); im[0] -= c; return ix[key(im)]; }); })();
 const ES3COL = ['#e34948', '#f0a020', '#d4c22a', '#2a9d6f', '#2a78d6', '#7c5cd6', '#d55181', '#888', '#888'];
 const ES3LAST = (() => { const last = new Array(240).fill(0); CH.forEach((c, k) => c.idx.forEach(i => { last[i] = Math.max(last[i], k); })); return last; })();
 function drawEs3(){
@@ -1546,7 +1549,8 @@ function drawEs3(){
   const P = (x, y, z) => { const x1 = x * cy + y * sy, y1 = -x * sy + y * cy, zz = z * cp + y1 * sp, d = -z * sp + y1 * cp; return [W / 2 + x1 * sc, H / 2 - zz * sc, d]; };
   const Z = k => (k - (n - 1) / 2) * gap, cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue('--ink').trim(), muted = cs.getPropertyValue('--muted').trim();
   const pos = CH.map(c => { const m = {}; c.idx.forEach((i, t) => { m[i] = c.xy[t]; }); return m; });
-  const top = Math.min(ES3.top, n - 1);
+  const top = Math.min(ES3.top, n - 1), fe = 0.5 - 0.5 * Math.cos(Math.PI * ES3.fu);
+  const at = (k, i) => { const a = pos[k][i]; if (fe === 0) return a; const b = pos[k][ES3MIR[i]]; return b ? [a[0] + (b[0] - a[0]) * fe, a[1] + (b[1] - a[1]) * fe] : a; };
   for (let k = 0; k <= top; k++){                                     // layer discs
     g.beginPath(); for (let j = 0; j <= 60; j++){ const f = 2 * Math.PI * j / 60, p = P(Math.cos(f) * 1.05, Math.sin(f) * 1.05, Z(k)); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
     g.strokeStyle = 'rgba(128,128,128,0.35)'; g.lineWidth = 1; g.stroke();
@@ -1554,19 +1558,33 @@ function drawEs3(){
     g.fillText(`${CH[k].name} · ${CH[k].idx.length}`, lp[0] - 64, lp[1] + 4); }
   if (ES3.threads) for (let i = 0; i < 240; i++){                    // threads: one root through every layer that holds it
     const last = Math.min(ES3LAST[i], top); if (last < 1) continue; g.beginPath();
-    for (let k = 0; k <= last; k++){ const xy = pos[k][i], p = P(xy[0], xy[1], Z(k)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
-    g.strokeStyle = ES3COL[ES3LAST[i]] + '88'; g.lineWidth = 1; g.stroke(); }
+    for (let k = 0; k <= last; k++){ const xy = at(k, i), p = P(xy[0], xy[1], Z(k)); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+    g.strokeStyle = ES3COL[ES3LAST[i]] + (ES3.flow ? '44' : '88'); g.lineWidth = 1; g.stroke(); }
   const dots = [];
-  for (let k = 0; k <= top; k++) for (const i of CH[k].idx){ const xy = pos[k][i]; dots.push([P(xy[0], xy[1], Z(k)), ES3COL[ES3LAST[i]], k]); }
+  for (let k = 0; k <= top; k++) for (const i of CH[k].idx){ const xy = at(k, i); dots.push([P(xy[0], xy[1], Z(k)), ES3COL[ES3LAST[i]], k]); }
   dots.sort((a, b) => a[0][2] - b[0][2]).forEach(([p, c, k]) => { g.beginPath(); g.arc(p[0], p[1], k === top ? 3.4 : 2.4, 0, 2 * Math.PI); g.fillStyle = c; g.fill(); });
+  if (ES3.flow){                                                     // the flow: a particle climbs each root's thread to the layer where it drops out
+    const tnow = performance.now() / 900;
+    for (let i = 0; i < 240; i++){ const last = Math.min(ES3LAST[i], top); if (last < 1) continue;
+      const h = (tnow + (i * 0.618034) % 1 * (last + 1)) % (last + 1), k = Math.min(Math.floor(h), last), f = h - k;
+      const a = at(k, i), b = k < last ? at(k + 1, i) : a, xy = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], p = P(xy[0], xy[1], Z(k + (k < last ? f : 0)));
+      g.beginPath(); g.arc(p[0], p[1], 3.6, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = ES3COL[ES3LAST[i]]; g.lineWidth = 2; g.stroke(); } }
   const T = CH[top];
   $('es3-stats').innerHTML = [[T.name, T.tri ? 'triangle ' + T.tri + (T.comp ? ' · ' + T.comp : '') : (T.comp || '')], [String(T.idx.length), 'roots in the top layer'],
     [T.W.toLocaleString('en-US'), '|W|, the Weyl group order'], [T.h ? String(T.h) : '—', 'Coxeter number h (|Φ| = n·h)']]
     .map(([v, l]) => `<div class="stat"><b style="font-size:16px">${v}</b><span>${l}</span></div>`).join('');
   $('es3-note').textContent = `Roots lost at each step, from E8 up: ${CH.slice(1).map((c, k) => (CH[k].idx.length - c.idx.length) + ' leaving ' + CH[k].name).join(', ')}. `
-    + 'Each layer is exactly the roots of E8 in the span of its nodes (the generator checks this against the subsystem\'s own roots), so every thread is one root of E8.';
+    + 'Each layer is exactly the roots of E8 in the span of its nodes (the generator checks this against the subsystem\'s own roots), so every thread is one root of E8. '
+    + `The flip is the reflection in node 0's root, s(r) = r − ⟨α₀, r⟩α₀: node 0 is in every layer, so it carries each layer's roots onto themselves (${ES3MIR.every(j => j !== undefined) ? 'all 240 images found among the roots' : 'some image missing'}), and ${ES3MIR.filter((j, i) => j === i).length} roots, those orthogonal to α₀, stay put.`;
 }
-function es3Loop(){ if (!document.hidden){ if (ES3.spin && !ES3.drag){ ES3.yaw += 0.0035; ES3.dirty = true; } if (ES3.dirty){ drawEs3(); ES3.dirty = false; } } requestAnimationFrame(es3Loop); }
+function es3Loop(now){ if (!document.hidden){ if (ES3.spin && !ES3.drag){ ES3.yaw += 0.0035; ES3.dirty = true; }
+    if (ES3.floop){ const c = ((now - ES3.ft0) / 1600) % 2; ES3.fu = c > 1 ? 2 - c : c; ES3.dirty = true; }
+    if (ES3.flow) ES3.dirty = true; if (ES3.dirty){ drawEs3(); ES3.dirty = false; } } requestAnimationFrame(es3Loop); }
+function es3Flip(){ ES3.floop = false; $('es3floop').textContent = 'Keep flipping'; const from = ES3.fu, to = from > 0.5 ? 0 : 1, t0 = performance.now();
+  const step = now => { const a = Math.min(1, (now - t0) / 1600); ES3.fu = from + (to - from) * a; ES3.dirty = true; if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+$('es3flip').addEventListener('click', es3Flip);
+$('es3floop').addEventListener('click', () => { ES3.floop = !ES3.floop; $('es3floop').textContent = ES3.floop ? 'Stop flipping' : 'Keep flipping'; ES3.ft0 = performance.now() - ES3.fu * 1600; });
+$('es3flow').addEventListener('click', () => { ES3.flow = !ES3.flow; $('es3flow').textContent = ES3.flow ? 'Stop the flow' : 'Show the flow'; ES3.dirty = true; });
 $('es3spin').addEventListener('click', () => { ES3.spin = !ES3.spin; $('es3spin').textContent = ES3.spin ? 'Stop turning' : 'Turn'; });
 $('es3thr').addEventListener('click', () => { ES3.threads = !ES3.threads; $('es3thr').textContent = ES3.threads ? 'Hide threads' : 'Show threads'; ES3.dirty = true; });
 $('es3climb').addEventListener('click', () => { clearInterval(ES3.climb); ES3.top = 0; ES3.dirty = true;
