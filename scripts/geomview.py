@@ -36,7 +36,17 @@ NAMED = [
     'RH.FoldOrbits.rungM_copy_zero', 'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.re_rungRefl',
     'RH.FoldOrbits.not_rungDefinite_twelve_add', 'RH.FoldOrbits.rungDefinite_gt_four_iff', 'RH.FoldOrbits.rungDefinite_iff',
     'RH.FoldOrbits.zeta_ne_zero_of_re_nonpos', 'RH.FoldOrbits.orbitLines_nodup_iff', 'RH.FoldOrbits.rungM_rungRefl',
+    'RH.Thesis.GoldenFive.coxE8_pow_thirty', 'RH.Thesis.GoldenFive.goldE8_eq', 'RH.Thesis.GoldenFive.goldE8_golden',
+    'RH.Thesis.GoldenFive.order_five_golden', 'RH.GoldenDigamma.goldE8_trace', 'RH.SheetSwap.sheets_goldE8',
 ]
+# intake results named on the page with the axiom line of their recorded `lake env lean` output (not DAG statuses)
+INTAKE = {
+    'RH.GoldenResidue.residue': 'intake/raw/plans_2026-11-08/golden_residue/GoldenResidue',
+    'RH.GoldenResidue.LFunction_chi5_one': 'intake/raw/plans_2026-11-08/golden_residue/GoldenResidue',
+    'RH.GoldenResidue.regulator_K': 'intake/raw/plans_2026-11-08/golden_residue/GoldenResidue',
+    'RH.KnotsPrimes.golden_halfTrace': 'intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes',
+    'RH.KnotsPrimes.golden_selberg': 'intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes',
+}
 
 
 def mathlib_E8():
@@ -212,30 +222,30 @@ def main():
     e8P = [[round(x / s8, 12) for x in mv(E8, plane8[0])], [round(x / s8, 12) for x in mv(E8, plane8[1])]]   # xy(r) = (e8P[0]·r, e8P[1]·r)
     # the E series inside E8: cut nodes off the end of the long arm (Mathlib's labels: chain 0–2–3–4–5–6–7, node 1 on 3)
     chain_sys, prev_xy = [], None
-    for name, nodes, h, tri in [('E8', list(range(8)), 30, '(2,3,5)'), ('E7', list(range(7)), 18, '(2,3,4)'), ('E6', list(range(6)), 12, '(2,3,3)'),
+    for name, nds, h, tri in [('E8', list(range(8)), 30, '(2,3,5)'), ('E7', list(range(7)), 18, '(2,3,4)'), ('E6', list(range(6)), 12, '(2,3,3)'),
                                 ('D5', list(range(5)), 8, '(2,3,2)'), ('A4', list(range(4)), 5, '(2,3,1)')]:
-        Cs = [[E8[i][j] for j in nodes] for i in nodes]
-        idx = [k for k, r in enumerate(e8r) if all(r[j] == 0 for j in range(8) if j not in nodes)]
-        sub = [[e8r[k][j] for j in nodes] for k in idx]
+        Cs = [[E8[i][j] for j in nds] for i in nds]
+        idx = [k for k, r in enumerate(e8r) if all(r[j] == 0 for j in range(8) if j not in nds)]
+        sub = [[e8r[k][j] for j in nds] for k in idx]
         assert sorted(map(tuple, sub)) == roots_of(Cs), name          # the parabolic subsystem's roots are exactly E8's roots in that span
-        assert len(idx) == len(nodes) * h, (name, len(idx))            # |Φ| = n·h
+        assert len(idx) == len(nds) * h, (name, len(idx))            # |Φ| = n·h
         a, b = coxeter_plane(Cs, h); xy, _ = project(Cs, sub, a, b)
         if prev_xy is not None:                                        # turn the picture to sit as close as it can to the bigger group's
             common = [(xy[t], prev_xy[k]) for t, k in enumerate(idx) if k in prev_xy]
             th = math.atan2(sum(p[0] * q[1] - p[1] * q[0] for p, q in common), sum(p[0] * q[0] + p[1] * q[1] for p, q in common))
             xy = [[round(x * math.cos(th) - y * math.sin(th), 6), round(x * math.sin(th) + y * math.cos(th), 6)] for x, y in xy]
-        ex = exponents(Cs, h); assert len(ex) == len(nodes), (name, ex)
+        ex = exponents(Cs, h); assert len(ex) == len(nds), (name, ex)
         worder = 1
         for m in ex: worder *= m + 1
-        chain_sys.append({'name': name, 'nodes': nodes, 'h': h, 'tri': tri, 'idx': idx, 'xy': xy, 'exps': ex, 'W': worder})
+        chain_sys.append({'name': name, 'nodes': nds, 'h': h, 'tri': tri, 'idx': idx, 'xy': xy, 'exps': ex, 'W': worder})
         prev_xy = {k: xy[t] for t, k in enumerate(idx)}
     assert [c['W'] for c in chain_sys] == [696729600, 2903040, 51840, 1920, 120], [c['W'] for c in chain_sys]
     # below A4 the systems are reducible (no Coxeter plane of their own): keep A4's picture for the roots that remain
-    for name, nodes, wo, tri, comp in [('E3', [0, 1, 2], 12, '(2,3,0)', 'A2 × A1'), ('E2', [0], 2, '', 'A1'), ('E1', [], 1, '', 'no roots'), ('E0', [], 1, '', 'no roots: P²')]:
-        idx = [k for k, r in enumerate(e8r) if any(r) and all(r[j] == 0 for j in range(8) if j not in nodes)]
-        Cs = [[E8[i][j] for j in nodes] for i in nodes]
-        assert len(idx) == (len(roots_of(Cs)) if nodes else 0), name
-        chain_sys.append({'name': name, 'nodes': nodes, 'h': None, 'tri': tri, 'comp': comp, 'idx': idx, 'xy': [prev_xy[k] for k in idx], 'exps': [], 'W': wo})
+    for name, nds, wo, tri, comp in [('E3', [0, 1, 2], 12, '(2,3,0)', 'A2 × A1'), ('E2', [0], 2, '', 'A1'), ('E1', [], 1, '', 'no roots'), ('E0', [], 1, '', 'no roots: P²')]:
+        idx = [k for k, r in enumerate(e8r) if any(r) and all(r[j] == 0 for j in range(8) if j not in nds)]
+        Cs = [[E8[i][j] for j in nds] for i in nds]
+        assert len(idx) == (len(roots_of(Cs)) if nds else 0), name
+        chain_sys.append({'name': name, 'nodes': nds, 'h': None, 'tri': tri, 'comp': comp, 'idx': idx, 'xy': [prev_xy[k] for k in idx], 'exps': [], 'W': wo})
     assert [len(c['idx']) for c in chain_sys] == [240, 126, 72, 40, 20, 8, 2, 0, 0]
     # lines on the del Pezzo surface P² blown up at n points: classes aH − Σbᵢeᵢ with a² − Σbᵢ² = −1 and 3a − Σbᵢ = 1 (classical)
     import itertools
@@ -275,6 +285,33 @@ def main():
     shz = {n: [round(sum(Ca11[i] * v[i] for i in range(8)) / z8, 3) for v in shells[n]] for n in (1, 2, 3)}
     rings = sorted({round(math.hypot(x, y), 4) for x, y in e8xy})
     assert len(rings) == 8 and all(sum(1 for x, y in e8xy if abs(math.hypot(x, y) - r) < 1e-3) == 30 for r in rings)
+    # the golden sheets: g = c⁶ + c²⁴ for the Coxeter element c (c³⁰ = 1) satisfies g² + g − 1 = 0 and has trace −4; on the
+    # exponent-m plane it acts by 2cos(2π·6m/30): 1/φ for m = 1, 11, 19, 29 and −φ for m = 7, 13, 17, 23
+    Wc = coxeter_matrix(E8)
+    mm8 = lambda A, B: [[sum(A[i][k] * B[k][j] for k in range(8)) for j in range(8)] for i in range(8)]
+    Wp, pw = [[float(i == j) for j in range(8)] for i in range(8)], {}
+    for k in range(1, 31): Wp = mm8(Wp, Wc); pw[k] = Wp
+    assert max(abs(pw[30][i][j] - (i == j)) for i in range(8) for j in range(8)) < 1e-9          # coxE8_pow_thirty
+    gE8 = [[pw[6][i][j] + pw[24][i][j] for j in range(8)] for i in range(8)]                    # goldE8_eq
+    g2 = mm8(gE8, gE8)
+    assert max(abs(g2[i][j] + gE8[i][j] - (i == j)) for i in range(8) for j in range(8)) < 1e-9   # goldE8_golden
+    assert abs(sum(gE8[i][i] for i in range(8)) + 4) < 1e-9                                      # goldE8_trace
+    phi = (1 + 5 ** 0.5) / 2
+    a7, b7 = coxeter_plane(E8, 30, 7)
+    for v, lam in ((plane8[0], 1 / phi), (plane8[1], 1 / phi), (a7, -phi), (b7, -phi)):
+        gv = mv(gE8, v); assert max(abs(gv[i] - lam * v[i]) for i in range(8)) < 1e-9, lam
+    e8xy7, _ = project(E8, e8r, a7, b7)
+    rings7 = sorted({round(math.hypot(x, y), 4) for x, y in e8xy7})
+    assert len(rings7) == 8 and all(sum(1 for x, y in e8xy7 if abs(math.hypot(x, y) - r) < 1e-3) == 30 for r in rings7)
+    ringOf = lambda xy, rs: [min(range(8), key=lambda k: abs(math.hypot(*p) - rs[k])) for p in xy]
+    r1, r7 = ringOf(e8xy, rings), ringOf(e8xy7, rings7)
+    ringMap = sorted({(a, b) for a, b in zip(r1, r7)})
+    assert len(ringMap) == 8 and len({a for a, _ in ringMap}) == 8, ringMap                      # the swap carries rings to rings
+    intake = {}
+    for n, stem in INTAKE.items():
+        with open(P(stem + '.out'), encoding='utf-8') as f:
+            m_ = re.search(r"'" + re.escape(n) + r"' depends on axioms: (\[[^\]]*\])", f.read())
+        intake[n] = {'f': stem + '.lean', 'ax': m_.group(1) if m_ else None}
     A0 = [[0, -1] + [0] * 8, [-1, 0] + [0] * 8] + [[0, 0] + [float(x) for x in row] for row in E8]   # (−U) ⊕ E₈
     eig = jacobi_eigs([[float(x) for x in r] for r in A0])
     exps = [1, 7, 11, 13, 17, 19, 23, 29]
@@ -285,7 +322,8 @@ def main():
     assert leech[:3] == [1, 0, 196560], leech
     chain_note = ', '.join('%s %d roots |W| %d' % (c['name'], len(c['idx']), c['W']) for c in chain_sys)
     data = {'chain': chain_sys, 'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
-            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts}
+            'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts,
+            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake}
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -352,6 +390,7 @@ h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
 .b-door{color:var(--door);border-color:var(--door)}
 .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
 .b-missing{color:var(--muted);border-color:var(--muted)}
+.b-intake{color:var(--live);border-color:var(--live)} .ax{color:var(--muted);font-family:var(--mono);font-size:11.5px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
 .chart h4{margin:0;font-size:14px;font-weight:650}
@@ -406,7 +445,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#hod-s">Hodge index</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#hod-s">Hodge index</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -582,6 +621,23 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="legend"><span><span class="chip" style="background:var(--div-neg);opacity:.35"></span>A₀ &lt; 0</span><span><span class="chip" style="background:var(--div-pos);opacity:.35"></span>A₀ &gt; 0</span></div></div>
   </div>
   <p class="note" id="hod-note"></p>
+</section>
+
+<section id="gold-s">
+  <h2>E8's golden sheets and the Galois swap</h2>
+  <p class="lede">E8 carries the golden field. Its Coxeter element c has order 30, and g = c⁶ + c²⁴ satisfies g² + g − 1 = 0, so g acts by
+  1/φ on one four-dimensional sheet of ℝ⁸ and by −φ on the other. The Galois swap √5 ↦ −√5 exchanges 1/φ and −φ, so it exchanges the sheets.
+  The picture starts in the Coxeter plane (exponent 1, inside the 1/φ sheet); the swap carries each of the 240 roots to its place in the
+  exponent-7 plane (inside the −φ sheet), ring to ring. The same field ℚ(√5) is the one whose ζ residue and golden orbit the intake of
+  2026-11-08 put in Lean.</p>
+  <div class="card facts" id="gold-facts" style="margin-bottom:14px"></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>The 240 roots, moved by the Galois swap</h4><div class="cap" id="gold-cap"></div><div id="c-gold"></div>
+      <div class="controls" style="margin:8px 0 0"><button class="btn" id="goldswap" type="button">Galois swap √5 ↦ −√5</button><button class="btn" id="goldloop" type="button">Keep swapping</button></div></div>
+    <div><div class="stats" id="gold-stats"></div>
+      <div class="chart" style="margin-top:10px"><h4>Ring radii on the two sheets</h4><div class="cap">each ring holds 30 roots; radii scaled so the outer ring is 1; a line for each ring the swap carries across</div><div id="c-goldrings"></div></div></div>
+  </div>
+  <p class="note" id="gold-note"></p>
 </section>
 
 <section id="wick-s">
@@ -1471,8 +1527,63 @@ $('sg').addEventListener('input', e => { SG = +e.target.value; renderWalk(); });
 $('tq').addEventListener('input', e => { TQ = +e.target.value; renderWalk(); });
 
 // ---------- wiring ----------
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderWick(); renderWalk(); }
-renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+// ---------- the golden sheets ----------
+const GD = D.gold, GPHI = GD.phi;
+let GU = 0, GANIM = 0, GLOOP = false;
+const iref = n => { const i = (D.intake || {})[n]; if (!i) return ref(n);
+  return `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span><span class="ax">${i.ax ? esc(i.ax) : 'no axiom line'}</span>`; };
+const goldColor = k => `hsl(${Math.round(k * 45)},62%,52%)`;
+function renderGold(){
+  const e = 0.5 - 0.5 * Math.cos(Math.PI * GU), W = 400, H = 400, R = 180, cx = 200, cy = 200;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the 240 roots of E8 moved by the Galois swap" style="display:block;width:100%;max-width:520px;margin:0 auto">`;
+  GD.rings1.forEach(r => s += `<circle cx="${cx}" cy="${cy}" r="${(R * r).toFixed(1)}" style="fill:none;stroke:var(--grid);stroke-dasharray:2 3;opacity:${(1 - e).toFixed(2)}"/>`);
+  GD.rings7.forEach(r => s += `<circle cx="${cx}" cy="${cy}" r="${(R * r).toFixed(1)}" style="fill:none;stroke:var(--grid);opacity:${e.toFixed(2)}"/>`);
+  for (let k = 0; k < 240; k++){ const p = D.e8xy[k], q = GD.xy7[k], x = cx + R * ((1 - e) * p[0] + e * q[0]), y = cy - R * ((1 - e) * p[1] + e * q[1]);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" style="fill:${goldColor(GD.r1[k])};opacity:.9"/>`; }
+  $('c-gold').innerHTML = s + '</svg>';
+  const left = e < 0.5;
+  $('gold-cap').textContent = e < 1e-6 ? 'the Coxeter plane (exponent 1), inside the sheet where g acts by 1/φ; colour = ring in this plane'
+    : e > 1 - 1e-6 ? 'the exponent-7 plane, inside the sheet where g acts by −φ; colours kept from the first plane' : `swapping: ${Math.round(100 * e)}%`;
+  $('gold-stats').innerHTML = [[(1 / GPHI).toFixed(6), 'g = c⁶ + c²⁴ on the 1/φ sheet (exponents 1, 11, 19, 29)', left], [(-GPHI).toFixed(6), 'g on the −φ sheet (exponents 7, 13, 17, 23)', !left],
+    ['−4', 'trace g = 4·(1/φ) + 4·(−φ)'], ['30', 'the order of c, E8’s Coxeter number']]
+    .map(([v, l, on]) => `<div class="stat"${on ? ' style="border-color:var(--c1);box-shadow:inset 0 0 0 1px var(--c1)"' : ''}><b>${v}</b><span>${l}</span></div>`).join('');
+  renderGoldRings();
+}
+function renderGoldRings(){
+  const W = 360, H = 236, xL = 80, xR = 280, Y = r => 214 - r * 180;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ring radii on the two golden sheets" style="display:block;width:100%">`;
+  s += `<text x="${xL}" y="14" text-anchor="middle" class="lbl muted">exponent 1 · 1/φ</text><text x="${xR}" y="14" text-anchor="middle" class="lbl muted">exponent 7 · −φ</text>`;
+  s += `<line x1="${xL}" y1="${Y(0)}" x2="${xL}" y2="${Y(1)}" style="stroke:var(--grid)"/><line x1="${xR}" y1="${Y(0)}" x2="${xR}" y2="${Y(1)}" style="stroke:var(--grid)"/>`;
+  for (const [a, b] of GD.map) s += `<line x1="${xL}" y1="${Y(GD.rings1[a])}" x2="${xR}" y2="${Y(GD.rings7[b])}" style="stroke:${goldColor(a)};stroke-width:1.6;opacity:.8"/>`;
+  GD.rings1.forEach((r, k) => s += `<circle cx="${xL}" cy="${Y(r)}" r="4" style="fill:${goldColor(k)}"/><text x="${xL - 8}" y="${Y(r) + 4}" text-anchor="end" class="lbl">${r.toFixed(4)}</text>`);
+  GD.rings7.forEach(r => s += `<circle cx="${xR}" cy="${Y(r)}" r="4" style="fill:var(--panel);stroke:var(--ink)"/><text x="${xR + 8}" y="${Y(r) + 4}" class="lbl">${r.toFixed(4)}</text>`);
+  $('c-goldrings').innerHTML = s + '</svg>';
+  const ratios = rs => rs.slice(1).map((r, k) => r / rs[k]);
+  const nearPhi = rs => ratios(rs).filter(q => Math.abs(q - GPHI) < 1e-3).length;
+  $('gold-note').innerHTML = `Computed here from Mathlib's E₈ Cartan matrix (the generator also checks c³⁰ = 1, g² + g − 1 = 0, trace g = −4, and that g acts by 1/φ and −φ on the two planes): `
+    + `consecutive ring ratios on the first plane ${ratios(GD.rings1).map(q => q.toFixed(4)).join(', ')} (${nearPhi(GD.rings1)} equal φ = ${GPHI.toFixed(4)} to 10⁻³); on the second ${ratios(GD.rings7).map(q => q.toFixed(4)).join(', ')}. `
+    + `The swap sends the rings innermost to outermost as ${GD.map.map(([a, b]) => (a + 1) + '→' + (b + 1)).join(', ')}.`;
+}
+function renderGoldFacts(){
+  $('gold-facts').innerHTML = [
+    ['E8’s Coxeter element c has order 30', ['RH.Thesis.GoldenFive.coxE8_pow_thirty']],
+    ['g = c⁶ + c²⁴ satisfies the golden equation g² + g − 1 = 0, whose roots are 1/φ and −φ; its trace is −4', ['RH.Thesis.GoldenFive.goldE8_eq', 'RH.Thesis.GoldenFive.goldE8_golden', 'RH.GoldenDigamma.goldE8_trace']],
+    ['A 2 × 2 matrix of determinant 1 and order 5 has golden trace; the sheet projections E(±√5) of the golden matrix both have trace 4, paired by the Galois matrix σ', ['RH.Thesis.GoldenFive.order_five_golden', 'RH.SheetSwap.sheets_goldE8']],
+    ['The same field ℚ(√5): ζ of ℚ(√5) has residue 2 log φ / √5 at s = 1, L(1, χ₅) = 2 log φ / √5, regulator log φ', ['RH.GoldenResidue.residue', 'RH.GoldenResidue.LFunction_chi5_one', 'RH.GoldenResidue.regulator_K']],
+    ['Its unit φ gives the closed orbit of length 2 log φ whose local half-density weight is exactly 1; 2 sinh(log φ) = 1', ['RH.KnotsPrimes.golden_halfTrace', 'RH.KnotsPrimes.golden_selberg']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(iref).join(' · ')}</div>`).join('');
+}
+function goldTo(target){ cancelAnimationFrame(GANIM); GLOOP = false; $('goldloop').textContent = 'Keep swapping'; const from = GU, t0 = performance.now(); let last = 0;
+  const step = now => { const a = Math.min(1, (now - t0) / 1800); if (now - last > 33 || a === 1){ last = now; GU = from + (target - from) * a; renderGold(); } if (a < 1) GANIM = requestAnimationFrame(step); };
+  GANIM = requestAnimationFrame(step); }
+$('goldswap').addEventListener('click', () => goldTo(GU > 0.5 ? 0 : 1));
+$('goldloop').addEventListener('click', () => { cancelAnimationFrame(GANIM); if (GLOOP){ GLOOP = false; $('goldloop').textContent = 'Keep swapping'; return; }
+  GLOOP = true; $('goldloop').textContent = 'Stop swapping'; let last = 0, t0 = performance.now() - GU * 1800, dir = 1;
+  const step = now => { if (now - last > 33){ last = now; GU = ((now - t0) / 1800) % 2; if (GU > 1) GU = 2 - GU; renderGold(); } if (GLOOP) GANIM = requestAnimationFrame(step); };
+  GANIM = requestAnimationFrame(step); });
+
+function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+renderGoldFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
