@@ -1,6 +1,8 @@
 # Desert RH — Lean proof program
 
-Latest proof: [V304 universal absolute representation-cost lower bound](research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json), with [checkout reproduction](research/candidates/v304-optimized-split-lower-bound/REPRODUCE.md). This constrains the unequal-split dictionary; RH and the required signed bound remain open.
+Latest proof: [V305 one-sided projected RH bridge](research/candidates/v305-one-sided-projected-rh-bridge/publication/RELEASE.json), with [checkout reproduction](research/candidates/v305-one-sided-projected-rh-bridge/publication/REPRODUCE.md). For one fixed sign, a subpower bound on the actual projected signed reader at every sufficiently large real start and each width2/4 implies actual Mathlib RH. All analytic suppliers are proved. The arithmetic premise remains **OPEN**, and RH is not proved. Independent44-target reproduction and108candidate/51surface standard-axiom audits passed.
+
+Previous proof: [V304 universal absolute representation-cost lower bound](research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json), with [checkout reproduction](research/candidates/v304-optimized-split-lower-bound/REPRODUCE.md). This constrains the unequal-split dictionary; RH and the required signed bound remain open.
 
 **V303 (Lean, finite representation and cost bound):** exact unequal-split
 representations retain every positive column. The universal construction has

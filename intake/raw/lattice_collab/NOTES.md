@@ -3,10 +3,11 @@
 Tom: "can you look at https://github.com/seth-schultz/lattice-collab and see if anything we need", "might be a new branch".
 Private repository (Seth Schultz; "Physics collaboration with lattice-defect"). `main`, `lattice-files`, `seth-files` carry
 only the credential-scanning setup (last commits 2026-10-18 / 2026-11-03); the work is on `seth-gh-2026-10-31`, last commit
-`bf2ab0ad7704b62da3f9610159157b12a8c3886e` (2026-11-08, "Prove V304 universal unequal-split absolute-cost lower bound").
+`441078a29e7dec237258308038412db62ea40ca9` (2026-11-09 00:12 UTC, "Prove conditional RH bridge from one fixed sign of
+projected reader", V305; first copied at `bf2ab0ad`, V304, and refreshed, Tom: "Yes, update intake").
 `src/` is a sparse copy of that commit: every `.lean` and `.md`, the root `lakefile.toml`, `lean-toolchain`,
-`lake-manifest.json` and `research/current/` (1456 files; the branch's 2481 logs, 1712 JSON receipts and binaries are not
-copied; `TREE_seth-gh-2026-10-31.tsv` lists every file of the commit with its size). Project `DesertRH`, Lean v4.28,
+`lake-manifest.json` and `research/current/` (1476 files, each checked against the commit's git blob hash; logs, JSON
+receipts and binaries are not copied; `TREE_seth-gh-2026-10-31.tsv` lists every file of the commit with its size, 6215). Project `DesertRH`, Lean v4.28,
 Mathlib `8f9d9cff` (the thesis's own pin, not ours). Intake only: nothing here is in the DAG.
 
 ## What it is
@@ -161,3 +162,36 @@ without the box identity. The rest is the low-frequency part, and the DAG alread
 (photon-free positivity, hence RH, iff the infrared compensation `S3 x (Tcut x)` at every level), `RH.Bet.S3_iff_pfAt`, and the
 sealed negative `RH.Bet.bet_S2_fails` (the uncertainty-principle form `LeakAt` of that compensation fails for every
 `x ≥ e^8` at large cuts). So the piece that would close RH is not in the DAG; it is `S3` itself, and its simplest form is refuted.
+
+## V305, the commit after V304 (`441078a2`; Tom: "can you see what seth has been up to is he getting close", "Yes, update intake")
+
+The only commit on the branch since `bf2ab0ad`. New sources, read end to end:
+`research/candidates/v305-one-sided-projected-rh-bridge/` `OneSidedProjectedMellin.lean`, `NonnegativeMellinBoundary.lean`,
+`RealZetaNonvanishing.lean`, `OneSidedProjectedRH.lean`, `V305Audit.lean`, `review/ExpectedSurface.lean`,
+`review/ExpectedAudit.lean` (the `review/preflight-initial/` copies are byte-identical), and the unit's ten `.md` files.
+
+- **Statement** (`OneSidedProjectedRH.lean:492`): `riemannHypothesis_of_oneSidedProjectedTwoWidthBound (sigma : ℝ)
+  (hsigma : sigma = 1 ∨ sigma = -1) (h : OneSidedProjectedTwoWidthBound sigma) : RiemannHypothesis`, with
+  `OneSidedProjectedTwoWidthBound sigma := ∀ ε > 0, ∃ C X0, 0 ≤ C ∧ 256 ≤ X0 ∧ ∀ x ≥ X0, ∀ w, (w = 2 ∨ w = 4) →
+  sigma * V298.Dtilde x w V282.f ≤ C * x ^ ε` (`OneSidedProjectedMellin.lean:18-21`), `f = Λ − 1`. The premise is open; it is
+  V298's `ProjectedTwoWidthBound` with one sign instead of the absolute value.
+- **Route**: Landau's argument for Mellin transforms of nonnegative functions. `oneSided_Y_bound` moves the bound from `D̃` to the
+  continuum reader `Y` (proved `|D̃ − Y| ≤ 16 C_κ`); `oneSidedTail = 1_{x ≥ A}(C x^ε − σ Y)` is nonnegative; with
+  `P(s) = (s − b) ζ_reg(s)` and an entire `Q`, `P · tailMellin h = Q` on `Re s > 2` (`oneSided_entire_relation`);
+  `nonnegative_mellin_integrable_of_entire_relation` (`NonnegativeMellinBoundary.lean:508`; `import Mathlib` only: real abscissa,
+  identity theorem, Taylor coefficients are nonnegative log-moments, Tonelli) pushes convergence down to `Re s > b` because
+  `P(r) ≠ 0` for real `r > b` (`zetaReg_ne_zero_of_pos_real`, paired eta series); `σ² = 1` recovers `Y`; holomorphy on
+  `Re s > ½` then enters V298's door `riemannHypothesis_of_multiplier_continuations`.
+- **Against the DAG**: nothing closes or discharges any of our open statements or door hypotheses (no door of ours takes a
+  prime-sum hypothesis; `RH.Stitch.TransferStep.widen_core` untouched). Its door, V298's `riemannHypothesis_of_multiplier_continuations`,
+  is not in `dag/routes.jsonl` (listed as new above). Reading, not proved here: RH implies the premise (under RH
+  `Σ_{n≤x}(Λ(n) − 1) = O(√x log² x)`, `κ` has bounded variation on `[1, w]`, so `Y = O(log² x)`), so the premise is RH-strength.
+- **New to us**: `nonnegative_mellin_integrable_of_entire_relation` and `differentiableOn_tailMellin_of_integrable` (general,
+  Mathlib-only; our `Landau` hits are the Borel–Carathéodory lemma, a different statement). **Already ours**:
+  `zetaReg_ne_zero_of_pos_real` is our sealed `RH.Shot.riemannZeta_ne_zero_of_real` (`0 < σ < 1`) plus `σ ≥ 1`.
+- **Their evidence** (not rebuilt here): 44 targets rebuilt by a separate reviewer agent, 108 + 51 constants on
+  `[propext, Classical.choice, Quot.sound]` (`review/REVIEW.md`); the only check run on GitHub for `441078a2` is the secret
+  scan. Authorship as recorded in `research/current/HANDOFF.md`: Claude (`NonnegativeMellinBoundary`, composition draft),
+  Antigravity (`RealZetaNonvanishing`), Codex (`OneSidedProjectedMellin`, integration). Not tested at our pin.
+- **Their next step** (`research/current/NEXT_TASK.md`): "propose one independent arithmetic law" for the signed reader, i.e.
+  no candidate for the premise yet.

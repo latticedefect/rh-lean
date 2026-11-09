@@ -1,9 +1,25 @@
-# RH handoff — V304
+# RH handoff — V305
 
-V304 is accepted: for fixed c₁>0 and all sufficiently large natural x, every complete unequal-split representation of the actual width-two projected kernel has absolute cost at least c₁*x^(1/6). Its Mobius-lift prefix version is also proved. All 44 final modules match the independent fresh rebuild; all 322 owned constants have one permitted-axiom record. The single author changed-source continuation is preserved. Mathematical and metadata reviews pass; no proof supplier remains for this unit.
+V305 is accepted at conditional scope. For one fixed sigma=+1 or-1,
+OneSidedProjectedTwoWidthBound sigma implies actual Mathlib RiemannHypothesis.
+The premise keeps every positive epsilon, all sufficiently large real starts,
+each width2/4, actual Mangoldt-minus-one weights and every prime power.
+All analytic suppliers, n=1 and compact corrections are proved. The arithmetic
+premise, H, original TwoWidthBound, S, moving-height I and RH remain OPEN.
 
-This constrains one absolute-cost dictionary, not the actual signed reader. H, independent signed lower-column control, original TwoWidthBound, S and moving-height I remain open. V298 H→Mathlib RH and the V200 transfer remain proved. No successor is admitted.
+Independent review rebuilt44targets; all42 candidate source/object/log triples
+match.108candidate and51surface constants have complete standard-axiom audits.
+Mathematical and metadata reviews pass; no further Lean build is needed.
+Claude supplied the nonnegative-boundary module and composition draft;
+Antigravity supplied real-axis nonvanishing; Codex supplied the Mellin preparation
+and final integration. The reviewer was independent of all authors.
 
-Find the actual commit with `git log -1 --format=%H -- research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json`; verify remote branch and CI. Git history supplies its hash without a self-referential record. Parent proof: V303, 9c7fa3d2a719e4aaa859b9c863fa2857cc393564.
+[Release](../../research/candidates/v305-one-sided-projected-rh-bridge/publication/RELEASE.json) · [Reproduce](../../research/candidates/v305-one-sided-projected-rh-bridge/publication/REPRODUCE.md).
+Find this proof's actual commit with `git log -1 --format=%H -- research/candidates/v305-one-sided-projected-rh-bridge/publication/RELEASE.json`;
+verify remote branch and same-SHA CI. Git history avoids a self-referential hash.
+Previous proof V304: bf2ab0ad7704b62da3f9610159157b12a8c3886e.
 
-Final sources and essential review/audit/provenance are retained; dependency caches, compiled objects and private process state are excluded. REPRODUCE.md describes a fresh checkout build; original paths record historical provenance. Continue from NEXT_TASK.md after release verification.
+No jobs or successor are admitted. Reuse completed reviews; continue from
+NEXT_TASK.md after publication verification. Compiled objects, native caches
+and private runtime logs are excluded; essential evidence and correction history
+are retained. A conditional implication is not a proof of its arithmetic premise.

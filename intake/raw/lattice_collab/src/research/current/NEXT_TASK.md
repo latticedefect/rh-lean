@@ -1,7 +1,20 @@
 # Next RH research step
 
-V304 proves a universal lower bound on the absolute price of every complete unequal-split representation of the actual width-two integer-start projected kernel. V303 supplies finite representations and a square-root upper bound. Neither estimates the signed reader. V298 still proves ProjectedTwoWidthBound (H) → Mathlib RH.
+V305 now proves that a one-sided subpower bound for one fixed sign of the actual
+projected reader implies RH. For every epsilon>0, choose C>=0 and X0>=256 before
+all real x>=X0 and each width2 or4. The same sign must work throughout. This
+arithmetic premise is OPEN. V298's absolute H bridge and V265 remain available.
 
-Verify V304's release commit, normal push and CI before another proof target. Then state one independent arithmetic constraint on the actual signed reader or complete signed lower-column sum. Specify its hypotheses, all-real starting points, both widths, all-epsilon quantifiers and a decisive check. Compare it against the saved ledger; do not repeat absolute dictionary pricing as a proposed subpower estimate. V304 is not a universal prohibition on signed methods or other dictionaries.
+Verify V305's focused commit, normal push and same-SHA CI first. Then propose
+one independent arithmetic law that controls the actual signed reader or its
+complete signed lower-column counterpart. Preserve negative contributions,
+all prime powers, sharp real cutoffs and both widths. State hypotheses and an
+exact falsifiable check; compare against the saved object/claim ledger before
+allocating experiments. An energy, restatement, numerical fit or new notation
+alone supplies no bound. V304 constrains only its absolute-cost dictionary.
 
-No successor packet or heavy job is admitted. Restore the nonauthor coordinator; divide source tasks among bounded fresh Codex, Claude and live Antigravity App workers with separate ownership. Reuse unchanged reviews and hashes. Discovery remains guidance; full intended-object Lean verification, transitive audit and independent review are required for completed claims.
+Restore one nonauthor coordinator and delegate concrete disjoint tasks to fresh
+bounded Codex, Claude and visible Antigravity App workers. Reuse unchanged
+source/review hashes. No successor computation or proof packet is admitted yet.
+Discovery guides conjectures; acceptance requires intended-object Lean proof,
+transitive axiom audit and independent review.

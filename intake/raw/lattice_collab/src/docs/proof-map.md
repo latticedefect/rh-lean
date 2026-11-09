@@ -2,6 +2,18 @@
 
 **Goal:** prove Mathlib’s RiemannHypothesis through the actual desert/subdimension objects. **RH remains open.**
 
+**V305 (Lean, conditional one-sided bridge):** for one fixed real sign
+sigma=1 or sigma=-1, if every epsilon>0 admits C>=0 and X0>=256 such that
+`sigma * Dtilde x w (Lambda-1) <= C*x^epsilon` for every real x>=X0 and each
+width w=2 or4, then actual Mathlib RH follows. All analytic suppliers are
+proved; the arithmetic premise `OneSidedProjectedTwoWidthBound sigma` remains
+**OPEN**. Both sharp widths, every prime power, n=1 and compact corrections
+are retained. Independent44-target reproduction,42matching author targets and
+separate108candidate/51surface standard-axiom audits pass. This supplies a
+one-sided sufficient interface, not the arithmetic estimate or a new general
+analytic principle. H, original TwoWidthBound, S and moving-height I remain open.
+[Accepted evidence](../research/candidates/v305-one-sided-projected-rh-bridge/publication/RELEASE.json).
+
 **V304 (Lean, universal absolute-cost lower bound):** there are fixed c₁>0
 and X₀ such that, for every natural x≥X₀, every complete unequal-split
 representation of the literal width-two projected kernel costs at least
@@ -97,6 +109,8 @@ V213 is a scoped WALL, not progress on the signed bound. It proves that there is
 
 ```mermaid
 flowchart TD
+  V305H["OPEN: one FIXED sign; every epsilon, real start, each width2/4"]
+  V305H -->|"LEAN V305 conditional implication; analytic suppliers proved"| R
   V298B["LEAN V298: constant/log annihilation and complete projected combination bound"]
   V295 --> V298B
   V303["LEAN V303: exact unequal-split representation; finite variation cost, actual integer-start sqrt bound"]

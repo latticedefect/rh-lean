@@ -2,24 +2,25 @@
   "schema_version": 1,
   "snapshot_date": "2026-11-08",
   "objective": "Prove the full universal Mathlib RiemannHypothesis in Lean through the project's actual desert/subdimension objects, with intended-object semantics, reproducible standard-axiom audits and independent review.",
-  "frontier": "V304 accepted: every complete unequal-split representation of the actual width-two integer-start kernel has rho-weighted absolute cost >= c*x^(1/6), for fixed c>0 and all sufficiently large natural x. Absolute dictionary cost only. V298 H=>actual RH remains proved; H and independent signed control remain open.",
+  "frontier": "V305 accepted conditional bridge: one fixed sign of the actual projected reader, bounded subpolynomially at each width2/4 for all sufficiently large real starts, implies actual Mathlib RH. All analytic suppliers are proved. The arithmetic OneSidedProjectedTwoWidthBound sigma remains OPEN; no unconditional RH claim.",
   "mathematics_changed_by_publication": false,
   "rh_proved": false,
   "source_claims": "evidence/source/lattice-graph/research/rh-coordination/STATE.json",
   "proof_map": "docs/proof-map.md",
   "handoff": "research/current/HANDOFF.md",
   "next_task": {
-    "id": "projected_reader_independent_signed_law",
+    "id": "projected_reader_independent_one_sided_law",
     "status": "discovery_pending_after_release_verification",
     "packet": "research/current/NEXT_TASK.md",
-    "source_lookup": "research/candidates/v304-optimized-split-lower-bound/V304Final.lean"
+    "source_lookup": "research/candidates/v305-one-sided-projected-rh-bridge/OneSidedProjectedMellin.lean"
   },
   "open_rh_obligations": [
     "Discover and prove the independent full original JointHistory signed-source/height lower bound: For every a>0, there are D_a>=0 and T_a>1 before every t>=T_a and 2<=X<=(log t)^a such that mixedGate X t >= c_id*(1/2*log(t/(2*pi)))-D_a.",
     "Prove the signed moving-height upper bound for original G/H with original Mangoldt weights, every prime power, taper and floor; negative c_id, identity and error control convert the preceding independent lower bound but do not supply it.",
     "Prove the actual-zeta RH implication for the exact growing-height gate, or prove the distinct hypotheses of an existing actual-RH interface. The signed estimate and its actual RH implication must both be proved.",
     "TwoWidthBound: for every epsilon>0, there exist C,X0 such that every real x>=X0 has |detBlk x 2|+|detBlk x 4|<=C*x^epsilon. V265 proves this implies RH; the estimate itself is open.",
-    "ProjectedTwoWidthBound: for every epsilon>0 choose C,X0 before all real x>=X0; abs(Dtilde x 2 f)+abs(Dtilde x 4 f)<=C*x^epsilon, actual f=Lambda-1. V298 proves H implies RH; H and the separate signed lower-column estimate remain open."
+    "ProjectedTwoWidthBound: for every epsilon>0 choose C,X0 before all real x>=X0; abs(Dtilde x 2 f)+abs(Dtilde x 4 f)<=C*x^epsilon, actual f=Lambda-1. V298 proves H implies RH; H and the separate signed lower-column estimate remain open.",
+    "OneSidedProjectedTwoWidthBound sigma: for one fixed sigma=1 or-1, every epsilon>0 admits C>=0,X0>=256 before every real x>=X0 and each w=2 or4, with sigma*Dtilde x w f<=C*x^epsilon. V305 proves this sufficient for RH; this arithmetic law remains unproved."
   ],
   "coordinator": {
     "status": "restore_on_resume",
@@ -27,8 +28,8 @@
     "live_handle": null
   },
   "live_jobs": [],
-  "last_checkpoint": "V304 final author44 and independent44-module builds match source/object/log identities;322 constants have exactly one standard-axiom record. Author warning and single changed-source continuation preserved; independent review zero retries. Mathematical and metadata reviews pass. No unresolved V304 supplier; no RH node closed.",
-  "next_action": "Verify focused V304 normal commit/push and CI, then gate a nonduplicate independent signed arithmetic constraint on the actual projected reader. No successor experiment or proof unit is admitted.",
+  "last_checkpoint": "V305 root accepted at conditional scope after independent44-target rebuild,42matching candidate source/object/log triples,108candidate+51surface transitive standard-axiom audits and independent metadata correspondence review. One preflight key-lookup error occurred before any compiler call; preserved. No heavy jobs.",
+  "next_action": "Verify this focused V305 normal commit/push and CI, then gate a nonduplicate independent arithmetic law for the actual one-sided projected reader. No successor experiment or proof unit admitted.",
   "publication_validation": {
     "source_date": "2026-10-31",
     "repository": "seth-schultz/lattice-collab",
@@ -343,11 +344,16 @@
       "id": "v304_optimized_split_lower_bound",
       "release": "research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json",
       "sha256": "3f82da4a3fb09339e4712839f7f45179ece658c6b65c461635eb8bcb01dbd6ce"
+    },
+    {
+      "id": "v305_one_sided_projected_rh_bridge",
+      "release": "research/candidates/v305-one-sided-projected-rh-bridge/publication/RELEASE.json",
+      "sha256": "d06911890a7ecc1c39d69d1d2e44cd3ad06eb03987913464287ed5126daa00c3"
     }
   ],
   "workflow_commit": "f1647cca975255f0fceced254d0a43d6ce498279",
-  "previous_proof_commit": "9c7fa3d2a719e4aaa859b9c863fa2857cc393564",
+  "previous_proof_commit": "bf2ab0ad7704b62da3f9610159157b12a8c3886e",
   "evidence_rule": "Empirical statistics, sampled averages and numerical observations guide discovery only. Exact normalized full-domain sums and defined sphere integrals are mathematical objects; completed claims require intended-object Lean proofs with all required quantifiers.",
-  "latest_proof_commit_lookup": "git log -1 --format=%H -- research/candidates/v304-optimized-split-lower-bound/publication/RELEASE.json",
-  "pre_unit_verified_remote_sha": "9c7fa3d2a719e4aaa859b9c863fa2857cc393564"
+  "latest_proof_commit_lookup": "git log -1 --format=%H -- research/candidates/v305-one-sided-projected-rh-bridge/publication/RELEASE.json",
+  "pre_unit_verified_remote_sha": "bf2ab0ad7704b62da3f9610159157b12a8c3886e"
 }
