@@ -127,6 +127,13 @@ the FLT port (767 files) adds nothing that any door needs.
 - Not extracted: Prop 3.1 (needs Kronecker–Weber, not in Mathlib), Prop 4.2 and Thm 4.3 (the sheaf on `Spec ℤ`), Prop 5.1,
   and the adelic instance of Lemma 2.2 (the stabiliser `∏_{v∈Z(x)} ℤ_v^*` inside `𝔸_ℚ`).
 
+## §C, the golden orbit (Tom: "yes add it test it")
+- `golden_halfTrace`: the Introduction's half-density trace `√λ/|1 − λ|` is exactly `1` at `λ = φ⁻²`, because `φ² = φ + 1`.
+- `golden_halfTrace_unique`: among `λ = μ⁻²` with `μ > 1`, it is `1` only at `μ = φ`.
+- `golden_selberg`: the same identity in Selberg's form, `2 sinh(log φ) = φ − φ⁻¹ = 1`, for the closed geodesic of length
+  `2 log φ` (the hyperbolic class of trace 3, `golden_trace`: `φ² + φ⁻² = 3`).
+- Bearing: none on any door's hypothesis. It is a property of one orbit's weight; it does not touch where zeros lie.
+
 ## One reading, not a result
 The covers `X_ℚ^χ` are where `L(s, χ)` sits: the monodromy `χ(p)` along `C_p` is the twist `Λ(n)χ(n)/√n` of the prime comb.
 A Dirichlet-twisted Weil form would be the χ-isotypic part of the same sum over places. No route in `dag/ROUTES.md` uses a

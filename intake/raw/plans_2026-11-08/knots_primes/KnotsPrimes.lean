@@ -29,6 +29,9 @@ What is extracted, by the paper's numbering:
   against the splitting of `p` in `ℚ(ζ_m)` (`primesOver_eq_components`); Cor 2.10 (`infinite_primes_nontrivial`).
 * §4: the `S`-units (4.1) (`sUnit_eq_prod`); Lemma 4.1 (`factor_iff`); Lemma 4.6 (`crossMat_mul`, `diag_aU`); the
   hexagon step of §4.4, `K₀(A) ≅ ℤ³`, `K₁(A) ≅ ℤ²` from the stated `K`-groups of the strata (`hexagon`).
+* §C, the golden orbit (Tom: "yes add it test it"): the half-density trace `√λ/|1 − λ|` of the Introduction's local trace
+  equals `1` at `λ = φ⁻²`, and only there among `λ = μ⁻²`, `μ > 1` (`golden_halfTrace`, `golden_halfTrace_unique`); the same
+  identity as Selberg's denominator `2 sinh(log φ) = 1` (`golden_selberg`); the class has trace `φ² + φ⁻² = 3` (`golden_trace`).
 
 Not extracted (no Mathlib support at the pin): Prop 3.1 (Kronecker–Weber, `π₁ᵉᵗ(Spec ℤ_(p))ᵃᵇ`), Prop 4.2 and Thm 4.3 (the
 sheaf on `Spec ℤ`), the `K`-groups of the strata themselves (Lemma 4.5), Prop 5.1 (dimension of `Y_S`), and the adelic
@@ -636,6 +639,49 @@ theorem hexagon {K0 K1 : Type*} [AddCommGroup K0] [AddCommGroup K1]
       rw [← LinearMap.ker_eq_bot, h3, hι, LinearMap.range_zero]
     exact ⟨LinearEquiv.ofBijective ρ1 ⟨hinj, hρ1⟩⟩
 
+/-! ## §C. The golden orbit: the local trace of `λ = φ⁻²` is exactly `1` -/
+
+/-- `φ` is the only scaling `μ > 1` whose orbit `λ = μ⁻²` has half-density trace `1`:
+`√λ / |1 − λ| = 1 ↔ μ = φ`. -/
+theorem golden_halfTrace_unique {μ : ℝ} (hμ : 1 < μ) :
+    Real.sqrt ((μ ^ 2)⁻¹) / |1 - (μ ^ 2)⁻¹| = 1 ↔ μ = Real.goldenRatio := by
+  have hp : 0 < μ := by linarith
+  have hs : Real.sqrt ((μ ^ 2)⁻¹) = μ⁻¹ := by rw [Real.sqrt_inv, Real.sqrt_sq hp.le]
+  have hlt : (μ ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by nlinarith)
+  have hden : μ ^ 2 - 1 ≠ 0 := by nlinarith
+  rw [hs, abs_of_pos (by linarith)]
+  have key : μ⁻¹ / (1 - (μ ^ 2)⁻¹) = μ / (μ ^ 2 - 1) := by
+    field_simp
+  rw [key, div_eq_one_iff_eq hden]
+  constructor
+  · intro h
+    have hq : (μ - Real.goldenRatio) * (μ - Real.goldenConj) = 0 := by
+      have := Real.goldenRatio_add_goldenConj
+      have := Real.goldenRatio_mul_goldenConj
+      nlinarith
+    rcases mul_eq_zero.mp hq with h' | h'
+    · linarith
+    · have := Real.goldenConj_neg; linarith
+  · intro h; subst h; nlinarith [Real.goldenRatio_sq]
+
+/-- The golden scaling `λ = φ⁻²` has half-density trace exactly `1`: `√λ / |1 − λ| = 1`, from `φ² = φ + 1`. -/
+theorem golden_halfTrace :
+    Real.sqrt ((Real.goldenRatio ^ 2)⁻¹) / |1 - (Real.goldenRatio ^ 2)⁻¹| = 1 :=
+  (golden_halfTrace_unique Real.one_lt_goldenRatio).mpr rfl
+
+/-- Selberg's denominator for the closed geodesic of length `2 log φ` is `1`: `2 sinh(log φ) = φ − φ⁻¹ = 1`. -/
+theorem golden_selberg : 2 * Real.sinh (Real.log Real.goldenRatio) = 1 := by
+  have hp : 0 < Real.goldenRatio := Real.goldenRatio_pos
+  rw [Real.sinh_eq, Real.exp_neg, Real.exp_log hp, Real.inv_goldenRatio]
+  have := Real.goldenRatio_add_goldenConj
+  linarith
+
+/-- The golden hyperbolic class has trace `3`: `φ² + φ⁻² = 3` (the class of `[[2,1],[1,1]]`, discriminant `5`). -/
+theorem golden_trace : Real.goldenRatio ^ 2 + (Real.goldenRatio ^ 2)⁻¹ = 3 := by
+  rw [← inv_pow, Real.inv_goldenRatio, neg_sq, Real.goldenRatio_sq, Real.goldenConj_sq]
+  have := Real.goldenRatio_add_goldenConj
+  linarith
+
 end RH.KnotsPrimes
 
 #print axioms RH.KnotsPrimes.trace_real
@@ -670,3 +716,7 @@ end RH.KnotsPrimes
 #print axioms RH.KnotsPrimes.crossMat_mul
 #print axioms RH.KnotsPrimes.diag_aU
 #print axioms RH.KnotsPrimes.hexagon
+#print axioms RH.KnotsPrimes.golden_halfTrace_unique
+#print axioms RH.KnotsPrimes.golden_halfTrace
+#print axioms RH.KnotsPrimes.golden_selberg
+#print axioms RH.KnotsPrimes.golden_trace

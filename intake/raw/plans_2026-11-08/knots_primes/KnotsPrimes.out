@@ -30,3 +30,7 @@
 'RH.KnotsPrimes.crossMat_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KnotsPrimes.diag_aU' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KnotsPrimes.hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KnotsPrimes.golden_halfTrace_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KnotsPrimes.golden_halfTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KnotsPrimes.golden_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KnotsPrimes.golden_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
