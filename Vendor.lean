@@ -1309,6 +1309,7 @@ import Vendor.Nov01.Throat
 import Vendor.Nov01.WardIdentity
 import Vendor.Nov01.WeightDynamic
 import Vendor.Nov01.WeilBridge
+import Vendor.Nov01.WeilHodge
 import Vendor.Nov01.WidenCore
 import Vendor.Nov01.Xi
 import Vendor.Nov01.XiConj

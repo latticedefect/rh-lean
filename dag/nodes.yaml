@@ -32426,3 +32426,19 @@ nodes:
     source: "intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean (whole file; commit ad79f0d8, PFLevel 3 from the band reduction and the proved block) :: RH.LevelThree.KernelBlock.pfLevel_three_kernel @ ad79f0d8 (intake copy intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean; unit50)"
     receipts: []
     blueprint: thm:rh-levelthree-kernelblock-pflevel-three-kernel
+  - id: RH_Paths_WeilHodge_weilHodgeIndex_iff_photonFree
+    name: RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `: WeilHodgeIndex ↔ PhotonFree.PhotonFreePositivity`. `WeilHodgeIndex` holds if and only if photon-free positivity holds: `WeilHodgeIndex ↔ PhotonFree.PhotonFreePositivity`. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — the hypothesis of that door in Hodge-index form: at every level `x > 1`, no window `g` with zero pole moment has `0 < -(weilForm x g)`. Route: zeta_ne_zero_of_photonFree; photon-free positivity, the door's hypothesis, in Hodge-index form.
+    source: "intake/raw/plans_2026-11-01/paths/WeilHodge.lean (whole file; commit aff427f0, RH as the Hodge-index form of photon-free positivity) :: RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree @ aff427f0 (intake copy intake/raw/plans_2026-11-01/paths/WeilHodge.lean; unit51)"
+    receipts: []
+    blueprint: thm:rh-paths-weilhodge-weilhodgeindex-iff-photonfree
+  - id: RH_Paths_WeilHodge_rh_iff_weilHodgeIndex
+    name: RH.Paths.WeilHodge.rh_iff_weilHodgeIndex
+    tier: Theorem
+    statement: >-
+      Lean statement: `: _root_.RiemannHypothesis ↔ WeilHodgeIndex`. Mathlib's `RiemannHypothesis` holds if and only if `WeilHodgeIndex` holds. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — RH stated as the Hodge-index form of that door's hypothesis. Route: zeta_ne_zero_of_photonFree; RH as the Hodge-index form of the door's hypothesis.
+    source: "intake/raw/plans_2026-11-01/paths/WeilHodge.lean (whole file; commit aff427f0, RH as the Hodge-index form of photon-free positivity) :: RH.Paths.WeilHodge.rh_iff_weilHodgeIndex @ aff427f0 (intake copy intake/raw/plans_2026-11-01/paths/WeilHodge.lean; unit51)"
+    receipts: []
+    blueprint: thm:rh-paths-weilhodge-rh-iff-weilhodgeindex

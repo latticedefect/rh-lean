@@ -1,0 +1,3 @@
+file	theorem	verdict	match	route	role	evidence
+intake/raw/plans_2026-11-01/paths/WeilHodge.lean	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	NEW	-	zeta_ne_zero_of_photonFree	photon-free positivity, the door's hypothesis, in Hodge-index form	no frozen statement mentions WeilHodgeIndex (a definition of this file); the file compiles alone at the pin, both theorems on propext, Classical.choice, Quot.sound (checked 2026-11-09)
+intake/raw/plans_2026-11-01/paths/WeilHodge.lean	RH.Paths.WeilHodge.rh_iff_weilHodgeIndex	NEW	-	zeta_ne_zero_of_photonFree	RH as the Hodge-index form of the door's hypothesis	composes RH.Hub.leaf_iff_photonFree and RH.Hub.leaf_iff_mathlibRH with the theorem above; same check

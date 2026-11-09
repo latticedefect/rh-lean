@@ -25005,3 +25005,15 @@ transfers:
     node: RH_LevelThree_KernelBlock_pfLevel_three_kernel
     stage: verified
     note: "unit50 node (Tom 2026-11-08: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit50): `theorem solution : type_of% @RH.LevelThree.KernelBlock.pfLevel_three_kernel_vendored`, compiled once in module Vendor.Nov08.Lvl3LevelThree; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/paths/WeilHodge.lean@aff427f0 (whole file; commit aff427f0, RH as the Hodge-index form of photon-free positivity) (intake copy intake/raw/plans_2026-11-01/paths/WeilHodge.lean) :: RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree"
+    node: RH_Paths_WeilHodge_weilHodgeIndex_iff_photonFree
+    stage: verified
+    note: "unit51 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit51): `theorem solution : type_of% @RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree_vendored`, compiled once in module Vendor.Nov01.WeilHodge; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/paths/WeilHodge.lean@aff427f0 (whole file; commit aff427f0, RH as the Hodge-index form of photon-free positivity) (intake copy intake/raw/plans_2026-11-01/paths/WeilHodge.lean) :: RH.Paths.WeilHodge.rh_iff_weilHodgeIndex"
+    node: RH_Paths_WeilHodge_rh_iff_weilHodgeIndex
+    stage: verified
+    note: "unit51 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit51): `theorem solution : type_of% @RH.Paths.WeilHodge.rh_iff_weilHodgeIndex_vendored`, compiled once in module Vendor.Nov01.WeilHodge; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/paths/WeilHodge.lean@aff427f0 (whole file; commit aff427f0, RH as the Hodge-index form of photon-free positivity) (intake copy intake/raw/plans_2026-11-01/paths/WeilHodge.lean) :: RH.Paths.WeilHodge.WeilHodgeIndex"
+    node: def:Def_RH_Paths_WeilHodge
+    stage: verified
+    note: "unit51 Def bundle (Tom 2026-11-09: 'Freeze it'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit51; removed from Vendor.Nov01.WeilHodge by vendor.py, which imports the bundle"

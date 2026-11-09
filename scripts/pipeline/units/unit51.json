@@ -1,0 +1,54 @@
+{
+ "unit": "unit51",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-09 ('Freeze it', after 'okay you want to stage all this and wire it in'; plan dag/plans/2026-11-09_intake_proof_path.md, item 2.4): unit 51 files intake/raw/plans_2026-11-01/paths/WeilHodge.lean. The definition WeilHodgeIndex (at every level x > 1 no window with zero pole moment has 0 < -(weilForm x g)), its equivalence with photon-free positivity, and the equivalence of Mathlib's RiemannHypothesis with it through the hub equivalences leaf_iff_photonFree and leaf_iff_mathlibRH.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.WeilHodge",
+   "file": "plans_2026-11-01/paths/WeilHodge.lean",
+   "plan": "intake/raw/plans_2026-11-01/paths/WeilHodge.lean",
+   "plan_commit": "aff427f0",
+   "section": "(whole file; commit aff427f0, RH as the Hodge-index form of photon-free positivity)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Paths_WeilHodge": {
+   "decls": [
+    [
+     "Plans.Nov01.WeilHodge",
+     "RH.Paths.WeilHodge.WeilHodgeIndex"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit51 node statements of WeilHodge.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.WeilHodge",
+   "src": "RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree",
+   "rh": "RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree",
+   "id": "RH_Paths_WeilHodge_weilHodgeIndex_iff_photonFree"
+  },
+  {
+   "module": "Plans.Nov01.WeilHodge",
+   "src": "RH.Paths.WeilHodge.rh_iff_weilHodgeIndex",
+   "rh": "RH.Paths.WeilHodge.rh_iff_weilHodgeIndex",
+   "id": "RH_Paths_WeilHodge_rh_iff_weilHodgeIndex"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree": "`WeilHodgeIndex` holds if and only if photon-free positivity holds: `WeilHodgeIndex ↔ PhotonFree.PhotonFreePositivity`. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — the hypothesis of that door in Hodge-index form: at every level `x > 1`, no window `g` with zero pole moment has `0 < -(weilForm x g)`.",
+  "RH.Paths.WeilHodge.rh_iff_weilHodgeIndex": "Mathlib's `RiemannHypothesis` holds if and only if `WeilHodgeIndex` holds. Proof path: zeta_ne_zero_of_photonFree (photon-free positivity implies ζ s ≠ 0 for Re s > 1/2) and photonFree_iff_rh (photon-free positivity is equivalent to RH) — RH stated as the Hodge-index form of that door's hypothesis."
+ },
+ "imported_nodes": {}
+}

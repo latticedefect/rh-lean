@@ -1,0 +1,24 @@
+{
+ "unit": "unit51",
+ "why": "Tom 2026-11-09 ('Freeze it', after 'okay you want to stage all this and wire it in'; plan dag/plans/2026-11-09_intake_proof_path.md, item 2.4): unit 51 files intake/raw/plans_2026-11-01/paths/WeilHodge.lean. The definition WeilHodgeIndex (at every level x > 1 no window with zero pole moment has 0 < -(weilForm x g)), its equivalence with photon-free positivity, and the equivalence of Mathlib's RiemannHypothesis with it through the hub equivalences leaf_iff_photonFree and leaf_iff_mathlibRH.",
+ "tom": "Tom 2026-11-09: 'Freeze it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov01.WeilHodge",
+   "file": "plans_2026-11-01/paths/WeilHodge.lean",
+   "why": "RH as the Hodge-index form of photon-free positivity"
+  }
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_Paths_",
+ "triage": [
+  "dag/triage/u51_weil_hodge.tsv"
+ ],
+ "review": [
+  "dag/triage/docstrings_u51.tsv"
+ ],
+ "chapter": "c53_unit51_weil_hodge",
+ "title": "Unit 51: the Hodge-index form of photon-free positivity (2026-11-09)",
+ "intro": "From intake/raw plans\\_2026-11-01 paths (Tom: ``stage all this and wire it in''). The definition \\texttt{WeilHodgeIndex}: at every level $x > 1$ no window with zero pole moment has $0 < -\\mathrm{weilForm}(x, g)$. It is photon-free positivity, and Mathlib's \\texttt{RiemannHypothesis} is equivalent to it."
+}

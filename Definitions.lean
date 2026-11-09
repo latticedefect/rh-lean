@@ -118,6 +118,7 @@ import Definitions.Def_RH_MaximalLam1
 import Definitions.Def_RH_NaturalHodge
 import Definitions.Def_RH_NaturalHodgeWiring
 import Definitions.Def_RH_Ostmann_DensityDigammaTerm
+import Definitions.Def_RH_Paths_WeilHodge
 import Definitions.Def_RH_PencilGaps_BrandtTower
 import Definitions.Def_RH_PhotonRenorm_E
 import Definitions.Def_RH_PhotonRenorm_HeckePoly
