@@ -185,7 +185,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h1>Flip, flow, triangles</h1>
   <nav><a href="#flip-s">The flip on ζ and the primes</a><a href="#ricci-s">Ricci flow</a><a href="#tri-s">(2,3,n) triangles</a></nav>
   <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
