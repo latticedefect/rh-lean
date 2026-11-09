@@ -3,19 +3,18 @@
 ## Status (read first)
 Tom: "lets get the route updated and get this into intake please". Intake only: nothing here is in `Theorems/`, `dag/nodes.yaml`
 or the lock; `FinalCheck` and `dag/ROUTES.md` are unchanged. The live route's entry is `LIVE_PROOF.md` §0, under the one hole.
-* **Where level 3 stands.** The DAG's `RH.Thesis.Transfer.PFLevel 3` is proved in Lean from **one hypothesis**, the `70 × 70`
-  block `8·10⁻¹¹ ‖p‖² ≤ Q(p)` on even polynomials of degree `< 140` on `[−log(7/2)/2, log(7/2)/2]`
-  (`band_port/Scalars.lean`, `pfLevel_three_of_block`, standard axioms). The block is certified in arb ball arithmetic
-  (`compute/receipts/2026-11-08_thesis_band_rerun`, VERDICT positive), not in the kernel; what a kernel check of it needs is
-  scoped at the end of these notes.
+* **Where level 3 stands.** The DAG's `RH.Thesis.Transfer.PFLevel 3` is proved in Lean with **no hypothesis**, standard axioms
+  (`kernel_block/KernelBlock/LevelThree.lean`, `pfLevel_three_kernel`): the thesis band reduction (`band_port/`) with its five scalar
+  hypotheses kernel-checked (`band_port/Scalars.lean`, `kernel_block/LevelSmall.lean`) and the `70 × 70` block proved by a kernel
+  certificate (`kernel_block/`, its `NOTES.md`). The arb receipts (`compute/receipts/2026-11-08_thesis_band_rerun`,
+  `2026-11-08_kernel_block_entries`) sized the certificate; the proof does not use them.
 * **Files, in the order they matter.**
   * `band_port/` — the thesis band reduction at the pin: `RiemannHypothesis/` (13 sliced files, 193 declarations, 3,400 lines),
     `slice.py` (the slicer, with the 13 recorded Mathlib-drift fixes in `PORTS`), `build.sh` (compiles them in order into the
     gitignored `.lake/band_port_scratch`), `Bridge.lean` (`PFLevel 3` from the six hypotheses), `Scalars.lean` (five of them
     kernel-checked; level 3 from the block).
   * `closure/` — the exact declaration closure of the band theorems (`band_decl_graph.jsonl`, `band_closure.txt`, the extractor).
-  * `kernel_block/` — the block in the kernel, not built: the last step (a `70 × 70` LDLᵀ identity under `decide +kernel`) measured
-    at 41 s; what the entries need, and what exists, in its `NOTES.md`.
+  * `kernel_block/` — the block in the kernel: `LevelThree.pfLevel_three_kernel`, the modules and the rebuild in its `NOTES.md`.
   * The full-line exact route, same day, not used by the band port: `Cutoff.lean` (48), `Complement.lean` (12), `Arch.lean` (8),
     `MatrixForm.lean` (10), `Cross.lean` (6), `ZeroSquares.lean` (2); all standard axioms. It stopped at the coupling bound
     (the window edge; see "Coupling" below).

@@ -38,14 +38,16 @@ Tom: "stitch to close Riemann with sorry and let a sonnet find it". Source: `int
 - **The one hole:** `RH.Stitch.TransferStep.widen_core` (intake only, not frozen). For each integer `n ≥ 2`, photon-free
   positivity at level `n` must give `weilForm n ≥ 0` on the wider level-`(n+1)` photon-free windows.
   - **`n = 2` (level 3), 2026-11-08, intake only (`intake/raw/plans_2026-11-08/level_three/`, its `NOTES.md` has the record).**
-    The thesis's band reduction (`intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/{StabilityBand, FiniteCertificate,
-    MatrixBlock}`; its `IsWindow`, `weilForm` are token for token the DAG's) is sliced to the 193 declarations its theorems use
-    and compiled at the pin (`band_port/`, 13 files, no `sorry`, standard axioms). The DAG's `RH.Thesis.Transfer.PFLevel 3`
-    follows from its six hypotheses at `x = 7/2, T = 70, J = 70` (`band_port/Bridge.lean`); five of them are kernel-checked
-    (`band_port/Scalars.lean`, standard axioms), so **`PFLevel 3` rests on one hypothesis**, the `70 × 70` block
-    `8·10⁻¹¹ ‖p‖² ≤ Q(p)` on even polynomials of degree `< 140` (`pfLevel_three_of_block`). The block is certified in arb ball
-    arithmetic (`compute/receipts/2026-11-08_thesis_band_rerun`, VERDICT positive, `λ_cert = 8.649e−11`), not in the kernel.
-    Nothing is frozen; `FinalCheck` and `dag/ROUTES.md` are unchanged (the live open statement is still `widen_core`).
+    **The DAG's `RH.Thesis.Transfer.PFLevel 3` is proved in Lean with no hypothesis, standard axioms**
+    (`kernel_block/KernelBlock/LevelThree.lean`, `pfLevel_three_kernel`; rebuild `kernel_block/build_all.sh`, 8 min). The thesis's
+    band reduction (sliced to 193 declarations and compiled at the pin, `band_port/`; its `IsWindow`, `weilForm` are token for token
+    the DAG's) gives it from five scalar hypotheses, proved in the kernel (`band_port/Scalars.lean`, `kernel_block/LevelSmall.lean`
+    at `λ = 10⁻¹²`), and the `70 × 70` block `10⁻¹² ‖p‖² ≤ Q(p)` on even polynomials of degree `< 140`, now proved too
+    (`kernel_block/`): a piecewise-polynomial minorant `ℓ ≤ m − μ` on `(0, 70]` from the sealed digamma series and
+    `tail_enclosure`, `μ ≥ 0.161783327270` (γ by Euler–Maclaurin), the entries as exact moments of `ℓ` in even Legendre
+    coordinates, and a rounded `LDLᵀ` with a diagonally dominant remainder, all tables checked by `decide +kernel` (no arb in the
+    proof; the receipts `2026-11-08_thesis_band_rerun`, `2026-11-08_kernel_block_entries` only sized it). Nothing is frozen;
+    `FinalCheck` and `dag/ROUTES.md` are unchanged (the live open statement is still `widen_core`, for every `n`).
 
 **Counts (updated after unit 16).** 611 frozen statements; 605 sealed (605 `sealed/` tags); **6 open**: the four
 RH-strength ones below, plus Connes–Consani's published Theorems 7 and 11 (`RH.Thesis.CC.Skel.sonin_trace_identity` N1,
