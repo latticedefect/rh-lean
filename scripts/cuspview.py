@@ -20,6 +20,9 @@ NAMED = [
     'RH.Thesis.SigmaLocalization.sigma_localization', 'RH.WalkAngle.tree_on_line',
     'RH.NaturalOfMeasure.cosTransform_heckeW', 'RH.NaturalHodge.poleMoment_heckeW',
     'RH.Thesis.Ramanujan167.ihara_root_on_circle',
+    'RH.Thesis.FrobeniusTrace.frobTrace_zero', 'RH.Thesis.FrobeniusTrace.frobTrace_one', 'RH.Thesis.FrobeniusTrace.frobTrace_add_two',
+    'RH.Thesis.FrobeniusTrace.frobTrace_eq_T_sub', 'RH.Thesis.FrobeniusTrace.frobTrace_photon', 'RH.Thesis.FrobeniusTrace.trace_frobenius_pow',
+    'RH.Thesis.FrobeniusTrace.T_prime_pow_eq_dickson',
 ]
 
 
@@ -178,7 +181,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Photon and cusp</h1>
-  <nav><a href="#all-s">Every level</a><a href="#one-s">One level</a><a href="#law-s">The law</a><a href="#win-s">Window side</a><a href="#dict-s">Dictionary</a></nav>
+  <nav><a href="#all-s">Every level</a><a href="#one-s">One level</a><a href="#tr-s">Trace</a><a href="#law-s">The law</a><a href="#win-s">Window side</a><a href="#dict-s">Dictionary</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -216,6 +219,22 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="chart"><h4>The same roots at s = −log₂ u</h4><div class="cap">0 ≤ Re s ≤ 1, one period of Im s</div><div id="splane"></div></div>
   </div>
   <p class="note" id="ihara-note"></p>
+</section>
+
+<section id="tr-s">
+  <h2>The trace of Frobenius: a trace formula on one level</h2>
+  <p class="lede">The Frobenius at 2 on the level-q Brandt module has a trace on its k-th power that can be read two ways. Geometrically it is an
+  integer read off the Brandt matrix: F₀ = 2, F₁ = B₂, F<sub>k+2</sub> = B₂F<sub>k+1</sub> − 2F<sub>k</sub>, the same as T(2<sup>k</sup>) − 2T(2<sup>k−2</sup>), whose
+  entries count isogenies of degree 2<sup>k</sup> between the curves. Spectrally it is Σ(α<sup>k</sup> + β<sup>k</sup>) over the eigenvalues λ of T₂, with
+  α + β = λ and αβ = 2. The photon λ = 3 gives α = 2, β = 1 and the main term 2<sup>k</sup> + 1. Every cusp eigenvalue inside the Ramanujan band
+  gives |α| = |β| = √2, so the cusp part never grows faster than 2<sup>k/2</sup>: a square-root error term, which is RH for the isogeny graph.
+  The level is the one picked above.</p>
+  <div class="card facts" id="tr-facts" style="margin-bottom:14px"></div>
+  <div class="grid3">
+    <div class="chart wide"><h4>Geometric side = spectral side</h4><div class="cap" id="tr-cap"></div><div id="tr-table" style="overflow-x:auto"></div></div>
+    <div class="chart"><h4>The cusp part, divided by 2<sup>k/2</sup></h4><div class="cap">shaded: ±2(n − 1), the bound the Ramanujan band gives</div><div id="tr-plot"></div></div>
+  </div>
+  <p class="note" id="tr-note"></p>
 </section>
 
 <section id="law-s">
@@ -472,7 +491,51 @@ function setLevel(q){
   const nEven = S.sp.filter(e => e.sign > 0 && !e.photon).length, nOdd = S.sp.filter(e => e.sign < 0).length;
   $('lvlinfo').innerHTML = `${L.n} supersingular curves · masses sum to ${L.m.reduce((a, b) => a + b, 0)} = (q − 1)/2 · cusp: ${nEven} Fricke-even, ${nOdd} Fricke-odd`;
   const firstCusp = S.sp.findIndex(e => !e.photon); PICK = firstCusp < 0 ? 0 : firstCusp;
-  renderStrip(); renderGraph(); renderIhara();
+  renderStrip(); renderGraph(); renderIhara(); renderTrace();
+}
+// ---------- the trace of Frobenius ----------
+const KMAX = 14;
+function frobTraces(L){
+  const n = L.n, B = L.B, mul = (A, C) => A.map(r => C[0].map((_, j) => r.reduce((s, a, k) => s + a * C[k][j], 0))), tr = A => A.reduce((s, r, i) => s + r[i], 0);
+  let F0 = B.map((r, i) => r.map((_, j) => i === j ? 2 : 0)), F1 = B.map(r => r.slice()), T0 = B.map((r, i) => r.map((_, j) => i === j ? 1 : 0)), T1 = B.map(r => r.slice());
+  const G = [tr(F0), tr(F1)], trT = [tr(T0), tr(T1)];
+  for (let k = 2; k <= KMAX; k++){
+    const F2 = mul(B, F1).map((r, i) => r.map((v, j) => v - 2 * F0[i][j])); G.push(tr(F2)); F0 = F1; F1 = F2;          // frobTrace_add_two
+    const T2 = mul(B, T1).map((r, i) => r.map((v, j) => v - 2 * T0[i][j])); trT.push(tr(T2)); T0 = T1; T1 = T2; }      // T(2^k), Hecke recursion
+  return {G, trT};
+}
+function renderTrace(){
+  const S = SPEC.find(s => s.L.q === SEL); if (!S) return;
+  const {L, sp} = S, {G, trT} = frobTraces(L), n = L.n;
+  const spec = k => sp.reduce((s, e) => { let c0 = 2, c1 = e.lam; if (k === 0) return s + 2; for (let i = 2; i <= k; i++){ const c2 = e.lam * c1 - 2 * c0; c0 = c1; c1 = c2; } return s + c1; }, 0);
+  let maxDiff = 0, maxHecke = 0, rows = '';
+  const cusp = [];
+  for (let k = 0; k <= KMAX; k++){
+    const sk = spec(k), ph = Math.pow(2, k) + 1, c = G[k] - ph, hk = k >= 2 ? trT[k] - 2 * trT[k - 2] : G[k];
+    maxDiff = Math.max(maxDiff, Math.abs(sk - G[k]) / Math.max(1, Math.abs(G[k]))); maxHecke = Math.max(maxHecke, Math.abs(hk - G[k]));
+    cusp.push(c / Math.pow(2, k / 2));
+    if (k >= 1 && k <= 12) rows += `<tr><td>${k}</td><td>${G[k]}</td><td>${sk.toFixed(3)}</td><td>${ph}</td><td>${c}</td><td>${(c / Math.pow(2, k / 2)).toFixed(3)}</td></tr>`;
+  }
+  $('tr-table').innerHTML = `<table style="border-collapse:collapse;font:12px var(--mono);width:100%"><tr style="color:var(--muted)"><th style="text-align:left">k</th><th>tr F<sub>k</sub> (geometric)</th><th>Σ(α<sup>k</sup> + β<sup>k</sup>)</th><th>photon 2<sup>k</sup> + 1</th><th>cusp part</th><th>cusp / 2<sup>k/2</sup></th></tr>${rows}</table>`
+    .replace(/<td>/g, '<td style="text-align:right;padding:2px 6px;border-top:1px solid var(--line)">').replace(/<th>/g, '<th style="text-align:right;padding:2px 6px;font-weight:600">');
+  $('tr-cap').textContent = `level q = ${L.q}, ${n} curves; integers on the left from the Brandt matrix, sums on the right from the ${n} eigenvalues of T₂`;
+  const box = $('tr-plot'), W = Math.max(260, box.clientWidth), H = 220, m = {l: 40, r: 10, t: 12, b: 28}, bd = 2 * (n - 1);
+  const yl = Math.max(bd, ...cusp.map(Math.abs)) * 1.1, {sx, sy, s: ax} = frame(W, H, m, [-0.5, KMAX + 0.5], [-yl, yl], {xt: [0, 2, 4, 6, 8, 10, 12, 14], xlab: 'k'});
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="cusp part of the Frobenius trace">${ax}`;
+  s += `<rect x="${sx(-0.5)}" y="${sy(bd)}" width="${sx(KMAX + 0.5) - sx(-0.5)}" height="${sy(-bd) - sy(bd)}" style="fill:var(--band)"/>`;
+  s += `<line x1="${sx(-0.5)}" x2="${sx(KMAX + 0.5)}" y1="${sy(0)}" y2="${sy(0)}" style="stroke:var(--muted);stroke-width:1"/>`;
+  s += `<path d="${cusp.map((v, k) => (k ? 'L' : 'M') + sx(k).toFixed(1) + ',' + sy(v).toFixed(1)).join('')}" style="fill:none;stroke:var(--odd);stroke-width:1.6"/>`;
+  cusp.forEach((v, k) => s += `<circle data-tip="${esc(`k = ${k}: cusp part ${(G[k] - Math.pow(2, k) - 1)}, divided by 2^{k/2}: ${v.toFixed(4)}`)}" cx="${sx(k)}" cy="${sy(v)}" r="3.4" style="fill:var(--odd)"/>`);
+  box.innerHTML = s + '</svg>';
+  $('tr-note').innerHTML = `Checks run in this browser on the integer data: the geometric and spectral sides agree to ${maxDiff.toExponential(1)} (relative), and tr F<sub>k</sub> equals tr T(2<sup>k</sup>) − 2 tr T(2<sup>k−2</sup>) exactly (largest difference ${maxHecke}). At k = 0 every cusp eigenvalue contributes exactly 2, so the cusp part is the bound ${bd} itself; for 1 ≤ k ≤ ${KMAX} the largest |cusp part| / 2<sup>k/2</sup> is ${Math.max(...cusp.slice(1).map(Math.abs)).toFixed(3)}, against the bound ${bd}.`;
+}
+function renderTrFacts(){
+  $('tr-facts').innerHTML = [
+    ['The Frobenius trace starts at 2 and T₂, and steps by F<sub>k+2</sub> = T₂F<sub>k+1</sub> − 2F<sub>k</sub>; it is the trace of the k-th power of the 2 × 2 Frobenius', ['RH.Thesis.FrobeniusTrace.frobTrace_zero', 'RH.Thesis.FrobeniusTrace.frobTrace_one', 'RH.Thesis.FrobeniusTrace.frobTrace_add_two', 'RH.Thesis.FrobeniusTrace.trace_frobenius_pow']],
+    ['It equals T(2<sup>k+2</sup>) − 2T(2<sup>k</sup>), and T(p<sup>k</sup>) is a Dickson polynomial in T(p)', ['RH.Thesis.FrobeniusTrace.frobTrace_eq_T_sub', 'RH.Thesis.FrobeniusTrace.T_prime_pow_eq_dickson']],
+    ['On the photon it acts by 1 + 2<sup>k</sup>: the main term', ['RH.Thesis.FrobeniusTrace.frobTrace_photon']],
+    ['Every cusp eigenvalue of the tower lies in the Ramanujan band, so the cusp terms are O(2<sup>k/2</sup>)', ['RH.FillM8.BrandtCert.ramanujan_abs', 'RH.FillM8.BrandtCert.ihara_rh']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(ref).join(' · ')}</div>`).join('');
 }
 $('lvl').innerHTML = SPEC.map(({L}) => `<option value="${L.q}">${L.q} (${L.n} curves)</option>`).join('');
 $('lvl').addEventListener('change', e => setLevel(+e.target.value));
@@ -584,7 +647,8 @@ function renderText(){
 renderText();
 setLevel(SPEC.some(s => s.L.q === 167) ? 167 : SPEC[SPEC.length - 1].L.q);
 renderLaw(); renderWindow();
-let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderStrip(); renderGraph(); renderIhara(); renderLaw(); renderWindow(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+renderTrFacts();
+let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderStrip(); renderGraph(); renderIhara(); renderTrace(); renderLaw(); renderWindow(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
 </html>
