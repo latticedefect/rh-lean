@@ -4582,3 +4582,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   this six-mode basis; capture 0.999 / 0.997; overlap with m0 0.71 / 0.53; 160's P-160b criterion (overlap with v above every single
   mode, 0.909 / 0.760) now holds at both levels. Caveat: v is mostly the k = 1 mode, so part of the overlap is any k = 1-led even profile;
   six modes only. Nothing frozen.
+
+### 2026-11-10 — coupled prime ferromagnets do not converge to ξ (Tom: "and ruelle", "Yes, test it")
+- NEG (proved, `intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean`, standard axioms, not in the DAG): the question the Ruelle
+  notes left open (`plans_2026-11-01/ruelle/CONNECTIONS.md` §(b′): do coupled stages escape `stages_not_tendsto_xi`?) has a negative
+  answer. For `β ≥ 0` and `J ≥ 0` every Ising weight `exp(−2β cut(S))` is at most 1, so `‖isingZ n J β z‖ ≤ ∏(1 + ‖z_i‖)`
+  (`norm_isingZ_le`); with distinct natural bases `≥ 2` the prime fugacities are at most `1/m³` on `σ ≥ 4`, so every coupled stage is
+  bounded there by `exp(∑ 1/m³)` (`norm_primonZ_le`), while ξ is unbounded on the even integers. Hence
+  `coupled_primon_stages_not_tendsto_xi`: no sequence of coupled prime ferromagnets converges to ξ locally uniformly on `Re s > 1/2`.
+  Settled by a proof, not the registered Sage run first proposed. Not touched: the normalized t-plane form
+  (`rh_of_leeYang_ising_approximants`, free constants `c_k`, real frequencies `ω`), where the free normalisation removes the bound;
+  that is the Lee–Yang route's remaining input (`XiIsLeeYangLimit`).
