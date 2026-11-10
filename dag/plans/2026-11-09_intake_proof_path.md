@@ -510,7 +510,7 @@ Tom's rule: one approval covers a unit and its connecting stage; do not ask twic
   `riemannHypothesis_of_crossBound` (hypotheses: the step at `3 ≤ n < 10^10`, `CrossBound n` at `n ≥ 10^10`). `dag/ROUTES.md`: 4087
   frozen statements, 101 doors, 54 equivalences, 7 open, 3723 loose by its count; the root reaches `widen_core_ge_three` only.
   The tree is clean.
-- Four of the five mapping runs have reported; their `bridges.lean` files were re-run here on the tree at `72138980`: no error,
+- All five mapping runs have reported (the fifth after `74967461`; 3,276 statements covered, 98 bridges); their `bridges.lean` files were re-run here on the tree at `72138980`: no error,
   no `sorryAx`, every bridge on the trio.
 
   | folder | statements covered | bridges compiled | judged reference only | its first picks |
@@ -519,7 +519,7 @@ Tom's rule: one approval covers a unit and its connecting stage; do not ask twic
   | `work_wire_hammer/` | 404 | 17 | 350 | `widen_core_ge_three_of_dilation` with `dilationStep_all_iff_rh`; `rh_of_magicP_nat`, `rh_of_magic_nat`; `rh_of_lambdaT_le_zero'`, `rh_of_jensen_ge_three` |
   | `work_wire_tower/` | 534 | 13 | 413 | the matrix-Hodge doors `rh_of_weilGram_hodge`, `_hodge_e8`, `_index`; `rh_of_exists_eichlerGram`; `rh_of_natural_integer_levels`, `rh_of_reflection_nonpos` |
   | `work_wire_connect/` | 642 | 19 | 517 | `riemannHypothesis_of_renormalized_bridge` and `riemannHypothesis_of_symmetricLevels_bridge` (they prove the two open photon doors from frozen statements and one Mathlib-only helper: 7 open to 5); `matrices_iff_rh`; `rh_of_symmetric_levels_noNegPlane` |
-  | `work_wire_rest/` | still running | | | |
+  | `work_wire_rest/` | 1152 | 35 | 950 (162 more with a possible connection not written) | `rh_iff_xiZeros_re_le_half` with `rh_of_rungMap_two` (the rung route reduced to the rung `D = 2`); `rh_of_transfer_step` (the live door from `hstep` alone); `rh_of_trigFT_limit` (a door for the Connes–van Suijlekom chain) |
 
   The "reference only" verdicts are the runs' reading of the frozen statements against the door hypotheses; not checked here.
 - Next: read the bridges before any is frozen (statement, docstring, what it applies); close the two photon doors with their
