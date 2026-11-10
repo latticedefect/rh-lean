@@ -430,3 +430,77 @@ So `dag/ROUTES.md` §4 undercounts use by 352, and 3386 statements are reached b
 The rule from here (Tom: "we go in stages and have multiple routes from the docuemnts"): a unit's nodes are the statements a
 composition on a route applies, everything else stays a helper in the vendored module, and each unit comes with the stage
 that connects it (a small source importing the frozen statements it applies), reported with the route map's lines for it.
+
+## 14. State and next steps, written so a fresh context can continue (2026-11-09; Tom: "now you are going to compasct and loose")
+
+Read this section first. It is the working state; §1–§13 are the record behind it.
+
+### Done today, on main, not pushed (each with its build and checks in the commit message)
+| commit | what |
+|---|---|
+| `ba859fcb` | unit 51, `paths/WeilHodge.lean` (an equivalence; not on any route's path) |
+| `07e20d91`, `249d4049` | unit 52 and the closing line of `widen_core`: level 3 on the path to the root; the root now reaches `RH.Stitch.TransferStep.widen_core_ge_three` only |
+| `1be24201`, `015e477c` | units 53 and 54: the null-window route, node (`widen_core_of_no_null_vector`, bundle `Def_RH_Connections_NullWindow`: `weilB`, `PosAt`, `IsNullVector`) then door (`riemannHypothesis_of_no_null_vector`) |
+| `d44a27e4` | unit 55 (seven equivalences with RH from `Connections.lean`) and the closing line of `rungMap_all` (`rungMap_all_iff_rh` applied to the root) |
+| `a054f688`, `50b52f6e` | intake: `NullWindow.lean` and `WidenShell.lean` restated over the frozen definitions |
+After `d44a27e4`, `dag/ROUTES.md`: 4085 frozen statements, 100 doors, 54 equivalences, 7 open, 3724 loose by its count.
+
+### In the tree right now, uncommitted: unit 56, the shell route's node
+Frozen by `file_unit.py … unit56.spec.json freeze` and fast-checked (builds; scan clean; lock ok, 4086 statements):
+`Definitions/Def_RH_Connections_WidenShell.lean` (`ShellWindow`, `CrossBound`), `Theorems/Thm_RH_Connections_WidenShell_widen_core_of_crossBound.lean`,
+its solution, `Vendor/Nov08/WidenShell.lean`, the roots, `statements.lock`, and the staging files `dag/triage/u56_widen_shell.tsv`,
+`dag/triage/docstrings_u56.tsv`, `scripts/pipeline/units/unit56.json`, `unit56.spec.json`. Not yet done for it: the full build,
+axioms, `record`, the checks, the commit and the tag `sealed/RH_Connections_WidenShell_widen_core_of_crossBound`.
+
+### Next, in order
+1. The shell door, unit 57. Write `intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean` (the text below compiled appended to
+   `WidenShell.lean`: the trio), add its `dag/backlog.tsv` row (`UNFILED\t1\t0\t<path>`), commit both as intake, then a spec like
+   `unit54.spec.json` (module `Plans.Nov09.ShellDoor`, `import_bundles`: `Def_RH_Connections_NullWindow`, `Def_RH_Connections_WidenShell`,
+   chapter `c59_unit57_shell_door`), `stage`, `freeze`.
+   ```lean
+   import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
+   import Theorems.Thm_RH_Stitch_TransferStep_widen_core_of_ge_three
+   import Theorems.Thm_RH_Connections_WidenShell_widen_core_of_crossBound
+
+   namespace RH.Connections.WidenShell
+   open RH.Thesis
+
+   theorem riemannHypothesis_of_crossBound
+       (hlow : ∀ n : ℕ, 3 ≤ n → n < 10 ^ 10 → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+         ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g)
+       (hC : ∀ n : ℕ, 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → CrossBound n) :
+       _root_.RiemannHypothesis :=
+     RH.Stitch.riemannHypothesis_of_widen_core fun n hn h =>
+       RH.Stitch.TransferStep.widen_core_of_ge_three
+         (fun m hm hPF g hg hM => (Nat.lt_or_ge m (10 ^ 10)).elim
+           (fun hlt => hlow m hm hlt hPF g hg hM)
+           (fun hge => widen_core_of_crossBound m hge hPF (hC m hge hPF) g hg hM)) n hn h
+
+   end RH.Connections.WidenShell
+   ```
+2. For units 56 and 57 together: `lake build`; `#print axioms` on both statements; `record` for each; the checks; read the route
+   map (expect 101 doors, the node used by the door); one commit for the pair; two `sealed/` tags.
+3. The five mapping runs (read-only Opus agents, launched after `d44a27e4`) write to the gitignored `work_wire_thesis/`,
+   `work_wire_hammer/`, `work_wire_tower/`, `work_wire_connect/`, `work_wire_rest/`: each a `wiring.tsv` (group, door, hypothesis
+   served, bridge, status) and a `bridges.lean` of compiled bridge statements, from `work_wire/loose.tsv` (3,276 statements no door
+   reaches). Re-run each `bridges.lean` with `lake env lean` before using any of it; a COMPILED bridge becomes a unit like 54.
+   The three earlier preparation runs are in `work_prep_route1/`, `work_prep_connections/`, `work_prep_connes/`.
+4. Waiting on Tom: the two photon doors (the vendored path on the missing declarations, with `record` changed so it does not
+   append a second registry entry; or unit 8's `gen.py`); the refutation of `windowRealisation_tower` (a `Refutations` library
+   in the frozen lakefile, or an ordinary sealed negation); `scripts/routes.lean` following `_vendored` copies (448 statements are
+   used only through them); `connes_quadratic/` (layout in §12 item 6; it has nothing applying it yet).
+
+### How a unit is run (as done for 51–56)
+1. Triage `dag/triage/u<N>_<name>.tsv` (`file theorem verdict match route role evidence`; `NEW` only for statements a composition on a
+   route applies, `HELPER`/`IN_DAG` for the rest), review `dag/triage/docstrings_u<N>.tsv` (`unit node verdict problem corrected words`),
+   spec `scripts/pipeline/units/unit<N>.spec.json` (with `"drop": ["IN_DAG","IN_MATHLIB","COPY","HELPER"]`, `spans` to cut `#print` lines
+   and any declaration a later stage restates, `import_bundles` for definitions frozen earlier). The source must be committed first.
+2. `/usr/bin/python3 scripts/pipeline/file_unit.py <spec> stage`; read the node and bundle list in `unit<N>.json`.
+3. On Tom's word: `… freeze`; read the generated files; fast check (`lake build` of the new bundle and statements, the scan, the lock).
+4. `lake build` in the background (never with a timeout that could stop it); `#print axioms` through `lake env lean --stdin`; `… record`.
+5. The checks: `forbidden-scan`, `lock-check`, `receipts-index.py`, `mk_roots.sh`, `lake build`, `lake build FinalCheck` (it fails by
+   design; report its axiom line), `blueprint.sh`, `routes.lean` + `routes.py`, `graph.lean` + `viewer.py`. Commit and tag `sealed/<id>`.
+6. The connecting stage: a small source importing the frozen statements it applies (a door, or the closing line of an open frozen
+   statement: write `Solutions/S_<id>.lean` as a composition, then two `Edit`s on the frozen file, the import line and `by sorry`,
+   then `lock-update.sh`, `mk_roots.sh`, a ledger row in `dag/transfer.yaml`). A frozen statement that rests on an open one gets no tag.
+Tom's rule: one approval covers a unit and its connecting stage; do not ask twice.
