@@ -1429,6 +1429,7 @@ import Vendor.Nov08.Lvl3TowerLimitClosed
 import Vendor.Nov08.Lvl3WeilForm
 import Vendor.Nov08.Lvl3WindowL2
 import Vendor.Nov08.Lvl3XExpand
+import Vendor.Nov09.LevelThreeWire
 import Vendor.Oct31.A5
 import Vendor.Oct31.BornHeight
 import Vendor.Oct31.BrandtFixedOdd

@@ -1,0 +1,26 @@
+{
+ "unit": "unit52",
+ "why": "Tom 2026-11-09 ('Freeze it', after 'okay you want to stage all this and wire it in'; plan dag/plans/2026-11-09_intake_proof_path.md, move 1.1): unit 52 files intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean, the widening step split at n = 2, so that level 3 can be put on the path to the root. widen_core_two: the step at n = 2, from photon-free positivity at level 3 (pfLevel_three_kernel) through widen_core_iff. widen_core_ge_three: the step for n ≥ 3, an open statement (no proof in the source). widen_core_of_ge_three: the step at every n ≥ 2 from the step at every n ≥ 3. The closing line of the frozen widen_core, a composition of the last two, is a separate step after this unit.",
+ "tom": "Tom 2026-11-09: 'Freeze it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov09.LevelThreeWire",
+   "file": "plans_2026-11-09/level_three_wire/LevelThreeWire.lean",
+   "why": "the widening step split at n = 2: level 3 on the path to the root"
+  }
+ ],
+ "namespace_renames": {},
+ "open": [
+  "RH.Stitch.TransferStep.widen_core_ge_three"
+ ],
+ "triage": [
+  "dag/triage/u52_level_three_wire.tsv"
+ ],
+ "review": [
+  "dag/triage/docstrings_u52.tsv"
+ ],
+ "chapter": "c54_unit52_level_three_wire",
+ "title": "Unit 52: the widening step split at $n = 2$ (2026-11-09)",
+ "intro": "From intake/raw plans\\_2026-11-09 level\\_three\\_wire (Tom: ``stage all this and wire it in''). The widening step at $n = 2$ is photon-free positivity at level 3; the step for $n \\ge 3$ is stated as the open input; the step at every $n \\ge 2$ follows from the step at every $n \\ge 3$."
+}

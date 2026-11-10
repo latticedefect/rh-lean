@@ -25017,3 +25017,11 @@ transfers:
     node: def:Def_RH_Paths_WeilHodge
     stage: verified
     note: "unit51 Def bundle (Tom 2026-11-09: 'Freeze it'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit51; removed from Vendor.Nov01.WeilHodge by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean@33742946 (whole file; commit 33742946, the widening step split at n = 2: level 3 on the path to the root) (intake copy intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean) :: RH.Stitch.TransferStep.widen_core_two"
+    node: RH_Stitch_TransferStep_widen_core_two
+    stage: verified
+    note: "unit52 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit52): `theorem solution : type_of% @RH.Stitch.TransferStep.widen_core_two_vendored`, compiled once in module Vendor.Nov09.LevelThreeWire; lake build ok"
+  - source: "intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean@33742946 (whole file; commit 33742946, the widening step split at n = 2: level 3 on the path to the root) (intake copy intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean) :: RH.Stitch.TransferStep.widen_core_of_ge_three"
+    node: RH_Stitch_TransferStep_widen_core_of_ge_three
+    stage: verified
+    note: "unit52 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit52): `theorem solution : type_of% @RH.Stitch.TransferStep.widen_core_of_ge_three_vendored`, compiled once in module Vendor.Nov09.LevelThreeWire; lake build ok"
