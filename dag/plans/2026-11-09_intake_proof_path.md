@@ -525,3 +525,116 @@ Tom's rule: one approval covers a unit and its connecting stage; do not ask twic
 - Next: read the bridges before any is frozen (statement, docstring, what it applies); close the two photon doors with their
   bridges (a composition solution for each frozen open door, as for `widen_core` and `rungMap_all`); then the first picks above,
   one family per unit, each bridge a door or an equivalence whose proof applies frozen statements.
+
+## 15. The 98 bridges, read (2026-11-10; Tom: "Read bridges first")
+
+All five `bridges.lean` files were read end to end, each bridge against the doors of `dag/ROUTES.md` §2, the equivalences of §3
+and the definitions its hypotheses use. Nothing is staged or frozen. Compiling was never the question (§14: all 98 compile on the
+trio); the question was what each one adds. Classes:
+
+- **A, closes an open statement**: the proof of a frozen open statement from frozen statements.
+- **B, sharpens**: an existing door with a hypothesis removed or weakened, or the root's open statement in another form.
+- **C, new form**: a door or equivalence whose hypothesis is none of the existing ones (several are two sealed equivalences composed).
+- **D, re-route**: the hypothesis is the same as, or stronger than, that of something already sealed. Sealing it adds no route; it
+  only makes the route map count the statements it passes through.
+- **E, do not seal**: the hypothesis cannot hold, or is RH restated, or the evidence is against it.
+
+| file | A | B | C | D | E | conditional on `OAIZeroFree` |
+|---|---:|---:|---:|---:|---:|---:|
+| `work_wire_connect/` (19) | 2 and their Mathlib-only helper | 1 | 1 | 10 | 4 | |
+| `work_wire_thesis/` (14) | | 3 | 9 | | 2 | |
+| `work_wire_hammer/` (17) | | 5 | 6 | 5 | 1 | |
+| `work_wire_tower/` (13) | | 1 | 2 | 9 | 1 | |
+| `work_wire_rest/` (35) | | 4 | 12 | 17 | | 2 |
+| all (98) | 3 | 14 | 30 | 41 | 8 | 2 |
+
+### Checked in Lean here (stdin, nothing written; every check on the trio)
+1. **A frozen statement is vacuous as frozen.** `RH.Flips.widenCore_of_dilation_galerkin` takes
+   `hnd : ∀ N : ℕ, NondegAlong (fun i : Fin N => ψ i) (n + 1)`; `NondegAlong` asks `pathPole ψ t ≠ 0` on `[2, n + 1]`, and at `N = 0`
+   the pole vector is the empty function, which is `0`. So `hnd` is false for every `n ≥ 1` and every `ψ`. It is the only frozen
+   statement with this "for every `N`" form (the other eight that mention `NondegAlong` or `EnergyAlong` take one family). It is
+   used by no route. Not recorded in `LIVE_PROOF.md` §8 yet: Tom's call.
+2. Thesis `riemannHypothesis_of_dilation_galerkin` inherits (1): its hypothesis cannot hold.
+3. Hammer `rh_of_energyAlong`: its hypothesis asks `EnergyAlong` of every finite family, the empty one included: false.
+4. Tower `rh_of_weilGram_index`: its hypothesis asks `poleVec φ ⬝ᵥ x₀ < 0` for every family; at `N = 0` this is `0 < 0`: false.
+5. Tower `rh_of_weilPositive` is its hypothesis applied (`WeilCriterion` is by definition `WeilPositive → RiemannHypothesis`).
+6. **The even sector alone.** The sealed `RH.ConnectLeeYang.riemannHypothesis_of_evenSector'` gives RH from `EvenSectorPositive`
+   with no other hypothesis, so RH follows from a polarised Eichler Gram realisation of the even sector only:
+   `riemannHypothesis_of_evenSector' (RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol B ve hGe)`. The tower run's six sector
+   bridges (and the sealed door `riemannHypothesis_of_eichlerGram_sectors`) carry the Weil criterion and the odd sector as well.
+7. Rest `rh_of_xiZeros_re_le_half` is the sealed `riemannHypothesis_of_collapseRung_two` (`CollapseRung 2` is `Re u ≤ 1 − 1/2`).
+8. Hammer `rh_of_lambdaT_le_zero'` is `RH.Connections.lambdaT_le_zero_iff_rh.mp`.
+9. Rest `rh_of_strip` is the sealed `RH.DimensionCollapse.rh_of_strip` with its arguments reordered.
+10. Rest `rh_of_shedLevels`: the sealed `RH.HornWick.rh_of_shedIsWeil` needs `ShedIsWeil L` only.
+11. Hammer `rh_of_magicP_le_two` follows from the sealed `riemannHypothesis_of_magicP_hodge` without the bound `c ≤ 2`.
+12. Hammer `rh_of_zero_free_via_lambda`: its hypothesis gives the zero-free half-plane of `riemann_hypothesis_of_zeta_ne_zero` directly.
+13. Rest `covariance_bounds_iff_rh` is the sealed `mathlib_RH_iff_all_full_covariance_bounds` with its sides exchanged.
+
+### Every bridge, by class
+**A (3).** Connect: `riemannHypothesis_of_renormalized_bridge`, `riemannHypothesis_of_symmetricLevels_bridge` (their types are the two
+frozen open photon doors exactly; 7 open to 5), helper `tendstoLocallyUniformlyOn_div_of_mul` (Mathlib only; goes inside the solution).
+
+**B (14).**
+- Connect: `rh_of_symmetric_levels_noNegPlane` (the field `visible_on_line` from a per-level certificate).
+- Thesis: `riemannHypothesis_of_strong_widen` (the live door with every lower level given: a weaker hypothesis, through
+  `first_failure`); `widen_core_ge_three_of_S3` and `riemannHypothesis_of_S3_step` (the root's open statement as `S3` one level up,
+  through `widen_core_of_ge_three`).
+- Hammer: `widen_core_ge_three_of_dilation` (the open statement as the dilation residual; a step, not yet a door);
+  `jensen_one_hyperbolic` and `rh_of_jensen_ge_three` (the Jensen door with `d = 1, 2` discharged); `rh_of_jensen_moments_ge_four`
+  (`d = 3` reduced to one inequality on `b 0 … b 3`); `rh_of_magicP_nat` (the certificate door at integer levels only).
+- Tower: `rh_of_natural_integer_levels` (the natural door with the Hodge hypothesis at integer levels only, by `hodge_descends`).
+- Rest: `rh_of_transfer_step` (RH from the transfer step alone, `hbase` discharged); `rh_of_re_logDeriv_xi_nonneg_band` (the
+  log-derivative door on `1/2 < Re s < 1` only); `rh_of_locally_zeroFree_limit` (the Hurwitz door with zero-freeness only
+  eventually on compacts); `goldenRH_of_rh_and_chi5_band` (the open `goldenRH` from RH and `L(s, χ₅) ≠ 0` on the band: names what
+  is left, does not close it).
+
+**C (30).**
+- Connect: `matrices_iff_rh`.
+- Thesis: `s3_all_iff_rh`, `s3_levels_iff_rh`, `s3_step_iff_rh`, `strong_widen_iff_rh`, `riemannHypothesis_of_shed`, `shed_iff_rh`,
+  `rh_iff_offline_lt_two`, `riemannHypothesis_of_pairGram_posSemidef`, `riemannHypothesis_of_IR_nonneg` (a sufficient condition;
+  nothing says it holds).
+- Hammer: `rh_of_magic_nat`, `rh_of_magicD_nat`, `rh_of_fullLevel_domination`, `dilationStep_all_iff_rh`, `widenCore_all_iff_rh`,
+  `energy_all_iff_rh`.
+- Tower: `rh_of_reflection_nonpos`, `rh_of_natural_split`.
+- Rest: `rh_iff_xiZeros_re_le_half`, `rh_of_rungMap_two`, `rh_of_isometry_rung_two`, `rh_of_contraction_rung_two`,
+  `orbitFoldStep_iff_rh`, `completedRung_all_iff_rh`, `rh_of_hypConverges`, `rh_of_hornLimit_zetaForm`, `rh_of_d2_mellin_lines`,
+  `rh_iff_periodizedReg_lines`, `rh_of_trigFT_limit` (its `h2`, a value of `xiLine`, is left as a hypothesis),
+  `criticalZeros_on_line_iff_rh`.
+
+**D (41).**
+- Connect: `rh_of_leeYang_stages_via_widen_core`, `_via_photonFree`, `_via_stability`, `_via_L_ne_zero`, `_via_hurwitz` (the
+  hypotheses of the sealed stage door); `rh_of_siteProd_approximants_via_iff`, `rh_of_ising167_centered_approximants`,
+  `rh_of_evenSector_photonFree`; `rh_of_companion_conditions`, `companionUnitary_iff_rh_of` (photon-free positivity is among the
+  hypotheses).
+- Hammer: `rh_of_magicP_le_two`, `exists_realRooted`, `rh_of_lambdaT_le_zero'`, `rh_of_zero_free_via_lambda`, `rr_bot_all_iff_rh`
+  (`False ∨ False`: window positivity restated).
+- Tower: `rh_of_weilPositive`, `rh_of_eichlerGram_sectors_free`, `rh_of_eichlerGram_pol`, `rh_of_exists_eichlerGram`,
+  `rh_of_oddLinear`, `rh_of_oddDiag` (check 6); `rh_of_natural_via_even` (the natural door's own hypothesis);
+  `rh_of_weilGram_hodge`, `rh_of_weilGram_hodge_e8` (the matrix door's hypothesis and, on top, a photon vector for every family).
+- Rest: `rh_of_xiZeros_re_le_half`, `rh_of_rungMap_two'`, `noSplit_all_iff_rh` (the sealed `noSplit_iff_rh` holds at each `D`),
+  `ladderStatement_of_parts`, `cuspStatement_of_parts` (the frozen `ladderStatement_holds`, `cuspStatement_holds`),
+  `rh_of_shedLevels`, `rh_of_strip`, `strip_of_rh`, `rh_of_d2Lines` (`D2Lines` is the hypothesis of `rh_of_d2_mellin_lines` by
+  definition), `rh_iff_e8Lines_via_d4`, `zeta_ne_zero_of_rh`, `rh_of_goldenRH`, `rh_of_windowPositivity_goldenFold`,
+  `windowPositivity_iff_rh_goldenFold` (the sealed `h1_nonneg_iff_rh`), `covariance_bounds_iff_rh`, `rh_of_jensen_via_e8`,
+  `rh_of_jensen_via_d4` (the Jensen door's own hypothesis).
+
+**E (8).** Checked: thesis `riemannHypothesis_of_dilation_galerkin`, hammer `rh_of_energyAlong`, tower `rh_of_weilGram_index`.
+By reading, not checked: connect `rh_of_half_uniform_margin` (the hypothesis says every real part lies a positive margin below the
+supremum, which no set satisfies, so it is "the supremum is at most 1/2" restated); connect `rh_of_strip_levels_zeroFree` (the run
+itself notes `hLζ` is not expected); connect `rh_of_leeYang_ising_diagonal_Jmass`, `_Jsealed` (convergence of one fixed 15-spin
+system to `xiLine`; nothing supports it). By the receipts (§7 row 78): thesis `zeta_ne_zero_of_golden_comb`.
+
+**Conditional (2).** Rest `rh_of_OAI_re_logDeriv_xi_nonneg_band`, `rh_of_OAI_low_rungs`: both take `OAIZeroFree` (no zero with
+`Re s > 41999/48000`), which no frozen statement proves.
+
+### What follows from the reading
+- Of the runs' own first picks (§14 table), `riemannHypothesis_of_dilation_galerkin` and `rh_of_weilGram_index` cannot hold, and
+  `rh_of_lambdaT_le_zero'`, `rh_of_exists_eichlerGram`, `rh_of_weilGram_hodge`, `_hodge_e8` are re-routes.
+- The 41 re-routes exist mostly because the route map does not follow `_vendored` copies (§13). Sealing them would raise the
+  connected count without adding a route. The open decision on `scripts/routes.lean` is the direct answer to that.
+- Order proposed, each a unit with its connecting stage: (1) the two photon doors closed by their bridges; (2) the root's open
+  statement in its other forms, one unit: `riemannHypothesis_of_strong_widen`, `riemannHypothesis_of_S3_step`, a door from
+  `widen_core_ge_three_of_dilation` (to be written: the step into `widen_core_of_ge_three` and the live door), `rh_of_transfer_step`,
+  with their equivalences; (3) the sharpened doors: Jensen, `rh_of_magicP_nat`, `rh_of_natural_integer_levels`,
+  `rh_of_locally_zeroFree_limit`, `rh_of_re_logDeriv_xi_nonneg_band`, `rh_of_symmetric_levels_noNegPlane`, and the even-sector
+  Eichler door of check 6 (to be written) in place of the six sector bridges; (4) class C by family, as wanted.
