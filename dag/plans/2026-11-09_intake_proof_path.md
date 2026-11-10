@@ -371,3 +371,36 @@ restates the hypothesis. "—": the door has no input to supply (the root, a con
 6. `Connections.lean` with `sectors_no_harch` (2.3); then `rungMap_all` (1.4).
 7. `connes_quadratic/` with link 2 as one statement (§5), then the remaining equivalences of 2.4.
 8. The rest by decision: `GoldenResidue.lean`, `MagicMap.lean`, the Kerr and fold-rung files, `TowerLimit.lean`.
+
+## 12. Progress and corrections (2026-11-09, later; Tom: "Freeze it")
+
+Done, read off the build and `dag/ROUTES.md` at `249d4049`:
+- Unit 51 (`ba859fcb`): `paths/WeilHodge.lean`, two nodes and the bundle `Def_RH_Paths_WeilHodge` (the `WeilHodge.lean` part of 2.4).
+- Unit 52 (`07e20d91`) and the closing line of `widen_core` (`249d4049`): move 1.1. Source
+  `intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean`; decision 6 taken the conservative way (the cast and the
+  split are the nodes `widen_core_two`, `widen_core_of_ge_three`; the closing composition is a plain application).
+- `dag/ROUTES.md` now: 4076 frozen statements, 99 doors, 47 equivalences, 8 open; the root reaches the one open statement
+  `RH.Stitch.TransferStep.widen_core_ge_three` (the step for `n ≥ 3`); `RH.LevelThree` is used by a route. `FinalCheck` prints
+  the same axiom line.
+
+Corrections to this page, from the three read-only preparation runs (Opus agents; output in the gitignored `work_prep_route1/`,
+`work_prep_connections/`, `work_prep_connes/`). Each was re-run in Lean here unless marked.
+1. `sectors_no_harch` (§3 item 2.3, §7 rows 58 and 85): its proof applies row 85's door only; row 58's statement is imported
+   and not used (the discharge of `harch` there typechecks when written separately). And `fun _ h _ =>
+   RH.ConnectLeeYang.riemannHypothesis_of_evenSector' h` proves its exact type, so it follows from row 18's door: it supplies
+   no door with anything new.
+2. `photonTower_iff_zeroFree` and `zeroFree_of_photonTower` (§1, §7 row 59) carry the hypothesis `regularizedL 2 ≠ 0`, which
+   this page left out (the prep reports it follows from frozen statements; not re-run here).
+3. `windowPositivity_iff_rh` is the frozen `RH.RiemannRochAttack.h1_nonneg_iff_rh` (`rfl`): no new node.
+4. §7 rows 33 and 94 are one proposition: `@RH.FoldOrbits.rh_of_rungDefinite = @riemannHypothesis_of_all_rungs := rfl`.
+5. Route 1's definitions overlap the DAG: `cross` is `RH.ConnectWeil.crossAutocorr`, `PosAt x x` is `PFLevel x`,
+   `PosAt n (n + 1)` is `RH.ConnectWeil.WidenCore n` (all `rfl`). `weilB` is not `RH.ConnectWeil.weilBilin` (the prep's
+   `rfl` check fails; not re-run here).
+6. `connes_quadratic/` (§4 link 2, §9): exactly the six named declarations repeat. With `ArchLevy.lean` first and
+   `Prop41.lean` cut to its lines 1–41, 44–669, 686–709, 726–1229 plus one import, ArchLevy, Prop41 and Gaps compile in one
+   environment with no message.
+
+The pipeline, as read end to end (`file_unit.py`, `stubs_plan.py`, `vendor.py`): `stage` writes the spec's config and the work
+folder only; `freeze` writes definitions, statements, the vendored module, the solutions with their closing lines, the
+roots and the lock; the default drop list has no `HELPER`; a node carrying the name of an existing open statement would be
+closed by `vendor.py`, but `record` would append a second registry entry for it (move 1.2 needs that changed first).
