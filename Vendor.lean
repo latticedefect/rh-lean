@@ -1435,6 +1435,7 @@ import Vendor.Nov08.WidenShell
 import Vendor.Nov09.LevelThreeWire
 import Vendor.Nov09.NullWindowDoor
 import Vendor.Nov09.ShellDoor
+import Vendor.Nov10.PhotonDoors
 import Vendor.Oct31.A5
 import Vendor.Oct31.BornHeight
 import Vendor.Oct31.BrandtFixedOdd

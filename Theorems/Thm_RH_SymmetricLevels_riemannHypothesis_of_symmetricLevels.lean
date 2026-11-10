@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -29,7 +31,7 @@ open PhotonSector PhotonRenorm
 
 /-- **RH from symmetric photon levels with their visible zeros on the line.** -/
 @[blueprint "thm:symmetriclevels-riemannhypothesis-of-symmetriclevels"]
-theorem riemannHypothesis_of_symmetricLevels (T : SymmetricLevelTower) : RiemannHypothesis := by sorry
+theorem riemannHypothesis_of_symmetricLevels (T : SymmetricLevelTower) : RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels.solution
 
 end SymmetricLevels
 

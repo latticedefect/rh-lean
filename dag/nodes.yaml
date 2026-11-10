@@ -32554,3 +32554,19 @@ nodes:
     source: "intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean (whole file; commit a475a979, the shell door: RH from the step below 10^10 and the cross-term inequality from 10^10) :: RH.Connections.WidenShell.riemannHypothesis_of_crossBound @ a475a979 (intake copy intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean; unit57)"
     receipts: []
     blueprint: thm:rh-connections-widenshell-riemannhypothesis-of-crossbound
+  - id: RH_PhotonRenorm_exists_photonTower_of_renormalized
+    name: RH.PhotonRenorm.exists_photonTower_of_renormalized
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : RH.PhotonRenorm.RenormalizedTower) (hzf : T.LocallyZeroFree) : ∃ P : RH.PhotonSector.PhotonTower, P.LocallyZeroFree`. For a renormalized tower `T` whose regularized levels are eventually zero-free on every compact part of `Re s > 1/2` (`T.LocallyZeroFree`), there is a photon tower that is eventually zero-free on every compact part of `Re s > 1/2`. Proof path: the photon-tower door riemannHypothesis_of_photonTower (an eventually zero-free photon tower implies RH) — the tower that door needs, obtained by dividing the regularized levels by `E`; riemannHypothesis_of_renormalized is that door applied to it. Route: riemannHypothesis_of_renormalized; the photon tower that door needs, from a renormalized tower with eventually zero-free regularized levels.
+    source: "intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean (whole file; commit 9e7f1790, the photon towers the two photon doors need: a renormalized tower and a symmetric level tower each give an eventually zero-free photon tower) :: RH.PhotonRenorm.exists_photonTower_of_renormalized @ 9e7f1790 (intake copy intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean; unit58)"
+    receipts: []
+    blueprint: thm:rh-photonrenorm-exists-photontower-of-renormalized
+  - id: RH_SymmetricLevels_exists_photonTower_of_symmetricLevels
+    name: RH.SymmetricLevels.exists_photonTower_of_symmetricLevels
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : RH.SymmetricLevels.SymmetricLevelTower) : ∃ P : RH.PhotonSector.PhotonTower, P.LocallyZeroFree`. For every symmetric level tower `T` there is a photon tower that is eventually zero-free on every compact part of `Re s > 1/2`. Proof path: the photon-tower door riemannHypothesis_of_photonTower (an eventually zero-free photon tower implies RH) — the tower that door needs, obtained by dividing the levels by `g · E`, zero-free by SymmetricLevelTower.locallyZeroFree; riemannHypothesis_of_symmetricLevels is that door applied to it. Route: riemannHypothesis_of_symmetricLevels; the photon tower that door needs, from a symmetric level tower.
+    source: "intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean (whole file; commit 9e7f1790, the photon towers the two photon doors need: a renormalized tower and a symmetric level tower each give an eventually zero-free photon tower) :: RH.SymmetricLevels.exists_photonTower_of_symmetricLevels @ 9e7f1790 (intake copy intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean; unit58)"
+    receipts: []
+    blueprint: thm:rh-symmetriclevels-exists-photontower-of-symmetriclevels

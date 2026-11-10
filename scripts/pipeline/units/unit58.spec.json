@@ -1,0 +1,29 @@
+{
+ "unit": "unit58",
+ "why": "Tom 2026-11-10 ('Close photon doors'; plan dag/plans/2026-11-09_intake_proof_path.md, item 1.2 and §15): unit 58 files intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean, the first stage of closing the two open photon doors. Two nodes: exists_photonTower_of_renormalized (a renormalized tower with eventually zero-free regularized levels gives an eventually zero-free photon tower) and exists_photonTower_of_symmetricLevels (a symmetric level tower gives one). The two Mathlib-only lemmas stay in the vendored module as helpers (triage verdict HELPER). The connecting stage closes RH.PhotonRenorm.riemannHypothesis_of_renormalized and RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels, each the frozen riemannHypothesis_of_photonTower applied to one of these nodes.",
+ "tom": "Tom 2026-11-10: 'Close photon doors'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov10.PhotonDoors",
+   "file": "plans_2026-11-10/photon_doors/PhotonDoors.lean",
+   "why": "the photon towers the two photon doors need: a renormalized tower and a symmetric level tower each give an eventually zero-free photon tower"
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [
+  "dag/triage/u58_photon_doors.tsv"
+ ],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY",
+  "HELPER"
+ ],
+ "review": [
+  "dag/triage/docstrings_u58.tsv"
+ ],
+ "chapter": "c60_unit58_photon_doors",
+ "title": "Unit 58: the photon towers of the two photon doors (2026-11-10)",
+ "intro": "From intake/raw plans\\_2026-11-10 photon\\_doors (Tom: ``Close photon doors''). A renormalized tower with eventually zero-free regularized levels, and a symmetric level tower, each give an eventually zero-free photon tower: divide the levels by $E$ (by $g \\cdot E$)."
+}

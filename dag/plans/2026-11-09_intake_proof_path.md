@@ -638,3 +638,19 @@ system to `xiLine`; nothing supports it). By the receipts (§7 row 78): thesis `
   with their equivalences; (3) the sharpened doors: Jensen, `rh_of_magicP_nat`, `rh_of_natural_integer_levels`,
   `rh_of_locally_zeroFree_limit`, `rh_of_re_logDeriv_xi_nonneg_band`, `rh_of_symmetric_levels_noNegPlane`, and the even-sector
   Eichler door of check 6 (to be written) in place of the six sector bridges; (4) class C by family, as wanted.
+
+### Done: the two photon doors (2026-11-10; Tom: "Close photon doors"; move 1.2)
+The bridge proofs carry a Mathlib-only lemma and a structure built in place, so they are not frozen statements applied to each
+other; as for `widen_core` (§2a), they went through a small sourced unit first and each door's closing line is a plain application.
+- Unit 58, from `intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean@9e7f1790` by the vendored path: two nodes,
+  `RH.PhotonRenorm.exists_photonTower_of_renormalized` and `RH.SymmetricLevels.exists_photonTower_of_symmetricLevels` (each
+  `∃ P : PhotonTower, P.LocallyZeroFree`); the lemmas `tendstoLocallyUniformlyOn_div_of_mul` and `isOpen_U` stay helpers in
+  `Vendor/Nov10/PhotonDoors.lean`. No `import_bundles`: the unit 8 bundles have the older header, and the statements import
+  their `Definitions` modules by the type pass.
+- The connecting stage: `RH.PhotonRenorm.riemannHypothesis_of_renormalized` and
+  `RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels` closed, each `(node …).elim riemannHypothesis_of_photonTower`.
+- `lake build`: completed successfully (16626 jobs); all four statements on the trio; `FinalCheck` unchanged. `dag/ROUTES.md`:
+  4089 frozen statements, 101 doors, 54 equivalences, 5 open (`widen_core_ge_three`, `goldenRH`, `windowRealisation_tower`,
+  `sonin_trace_identity`, `eps_form_bound`), 3720 loose by its count; each node is used by its door, and `E_ne_zero`,
+  `E_differentiable`, `SymmetricLevelTower.locallyZeroFree` are now used by a route.
+- Not touched: `LIVE_PROOF.md` (its dated count paragraph "after unit 16" still names the two doors among the open ones).
