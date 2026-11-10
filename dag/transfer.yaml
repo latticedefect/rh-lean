@@ -25113,3 +25113,35 @@ transfers:
     node: RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels
     stage: verified
     note: "the symmetric-levels photon door closed (plan dag/plans/2026-11-09_intake_proof_path.md, move 1.2 and §15; Tom 2026-11-10: 'Close photon doors'): RH.PhotonSector.riemannHypothesis_of_photonTower applied to the photon tower of RH.SymmetricLevels.exists_photonTower_of_symmetricLevels (unit58); not generated from a source; the frozen statement of unit 8 gets its closing line and two imports only; lake build ok"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_rungMap_all.solution
+    node: RH_Connections_Wire_widen_core_iff_rungMap_all
+    stage: verified
+    note: "the live path's open statement wired to the rung route's input, the rung map at every rung 2 < D ≤ 4 (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.rungMap_all_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_lambdaT_le_zero.solution
+    node: RH_Connections_Wire_widen_core_iff_lambdaT_le_zero
+    stage: verified
+    note: "the live path's open statement wired to the de Bruijn–Newman route's input, LambdaT ≤ 0 (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.lambdaT_le_zero_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_li_nonneg.solution
+    node: RH_Connections_Wire_widen_core_iff_li_nonneg
+    stage: verified
+    note: "the live path's open statement wired to Li's criterion, the Li route's input (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.li_nonneg_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_allLevels.solution
+    node: RH_Connections_Wire_widen_core_iff_allLevels
+    stage: verified
+    note: "the live path's open statement wired to photon-free positivity at every integer level n ≥ 2, the input of rh_of_allLevels (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.allLevels_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_thesisRH.solution
+    node: RH_Connections_Wire_widen_core_iff_thesisRH
+    stage: verified
+    note: "the live path's open statement wired to the thesis's own statement of RH (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.thesisRH_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_rungDefinite_all.solution
+    node: RH_Connections_Wire_widen_core_iff_rungDefinite_all
+    stage: verified
+    note: "the live path's open statement wired to the fold-rung route's input, every rung 2 < D ≤ 4 definite (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.rungDefinite_all_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_curveTowerLimit.solution
+    node: RH_Connections_Wire_widen_core_iff_curveTowerLimit
+    stage: verified
+    note: "the live path's open statement wired to the curve-tower route's input (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Connections.curveTowerLimit_iff_rh; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_Wire_widen_core_iff_weilHodgeIndex.solution
+    node: RH_Connections_Wire_widen_core_iff_weilHodgeIndex
+    stage: verified
+    note: "the live path's open statement wired to the Hodge index condition on the Weil form (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Paths.WeilHodge.rh_iff_weilHodgeIndex; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"

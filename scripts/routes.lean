@@ -4,7 +4,9 @@ live proof paths are ... the wiring and the hypothesis the individual routes"). 
   lake env lean scripts/routes.lean          (writes dag/routes.jsonl; scripts/routes.py renders dag/ROUTES.md)
 One JSON line per frozen statement (a constant declared in a `Theorems.*` module):
   name, module, open (its value uses sorryAx directly), door (its conclusion is RiemannHypothesis, the thesis RH, the leaf,
-  or ζ s ≠ 0), equiv (an Iff with RiemannHypothesis on one side), hyps (its explicit binders, pretty-printed), concl,
+  or ζ s ≠ 0), equiv (an Iff with RiemannHypothesis on one side, or with the live path's open statement — the hypothesis of
+  RH.Stitch.riemannHypothesis_of_widen_core, itself equivalent to RiemannHypothesis by the sealed
+  RH.ConnectLeeYang.widen_core_iff_riemannHypothesis — on one side; 2026-11-10), hyps (its explicit binders, pretty-printed), concl,
   reaches_open (the open frozen statements its proof reaches), used_by_doors (the doors whose proofs reach it),
   live (reached from RH.riemann_hypothesis).
 -/
@@ -37,6 +39,10 @@ def jstr (s : String) : String := (Json.str s).compress
 
 run_meta do
   let env ← getEnv
+  -- the live path's open statement: the hypothesis of the door the root goes through
+  let some doorCi := env.find? `RH.Stitch.riemannHypothesis_of_widen_core | throwError "no RH.Stitch.riemannHypothesis_of_widen_core"
+  let hole : Expr := doorCi.type.bindingDomain!
+  let isHole (e : Expr) : MetaM Bool := withReducible <| isDefEq e hole
   let mods := env.header.moduleNames
   let modOf (n : Name) : Option Name := (env.getModuleIdxFor? n).bind (fun i => mods[i.toNat]?)
   -- frozen statements: user theorems declared in Theorems.* modules
@@ -61,7 +67,9 @@ run_meta do
         if d.binderInfo.isExplicit then
           let nm := if d.userName.hasMacroScopes then "_" else d.userName.toString
           hs := hs.push s!"({nm} : {← ppExpr d.type})"
-      let eq := c.isAppOfArity ``Iff 2 && (isRHConcl (c.getArg! 0) || isRHConcl (c.getArg! 1))
+      let eq ← if c.isAppOfArity ``Iff 2 then
+          pure (isRHConcl (c.getArg! 0) || isRHConcl (c.getArg! 1)) <||> isHole (c.getArg! 0) <||> isHole (c.getArg! 1)
+        else pure false
       return (isRHConcl c, eq, hs, toString (← ppExpr c))
     info := info.insert n (isDoor, isEquiv, hyps, concl)
     if isDoor || isEquiv then doors := doors.push n
