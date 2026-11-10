@@ -404,3 +404,29 @@ The pipeline, as read end to end (`file_unit.py`, `stubs_plan.py`, `vendor.py`):
 folder only; `freeze` writes definitions, statements, the vendored module, the solutions with their closing lines, the
 roots and the lock; the default drop list has no `HELPER`; a node carrying the name of an existing open statement would be
 closed by `vendor.py`, but `record` would append a second registry entry for it (move 1.2 needs that changed first).
+
+## 13. What is connected, measured (2026-11-09, at `015e477c`; Tom: "a lot of stuff gets dropped but the its not wired to the proof path")
+
+Units 53 and 54 (`1be24201`, `015e477c`): the null-window route in two stages, one node (`widen_core_of_no_null_vector`, with
+`weilB`, `PosAt`, `IsNullVector`) and then its door (`riemannHypothesis_of_no_null_vector`), stated from the frozen statements
+it applies. `dag/ROUTES.md`: 100 doors; the door uses 59 frozen statements and the node is used by it; the root still
+reaches `widen_core_ge_three` only.
+
+Why statements land loose: a vendored solution points at its `_vendored` copy, whose proof names other `_vendored` copies, so
+frozen statements of one unit never name each other. `scripts/routes.lean` follows constants, so it counts a frozen
+statement as used only where a proof names it directly. A one-off count (the same reachability as `scripts/routes.lean`,
+from all 147 doors and equivalences at once, run through `lake env lean --stdin`, nothing written), over the 3931 frozen
+statements that are not doors or equivalences (3335 of them have a `_vendored` copy):
+
+| | named directly | only through the `_vendored` copy | neither |
+|---|---:|---:|---:|
+| used by some door or equivalence | 193 | 352 | 3386 |
+| on the path to the root | 50 | 12 | — |
+
+So `dag/ROUTES.md` §4 undercounts use by 352, and 3386 statements are reached by no door either way; the largest groups are
+`RH.Hammer` 329, `RH.Thesis` 308, `RH.FillM8` 249, `RH.Connect` 212, `Thermo47` 134, `RH.SheetSwap` 98, `RH.Paths` 85,
+`RH.TriangleFamily` 85, `RH.ZQSwitch` 81, `RH.CMStrip` 79, `RH.Bet` 73, `RH.BerryKeating` 72, `RH.Bridge` 70, `RH.RHCurves` 69.
+
+The rule from here (Tom: "we go in stages and have multiple routes from the docuemnts"): a unit's nodes are the statements a
+composition on a route applies, everything else stays a helper in the vendored module, and each unit comes with the stage
+that connects it (a small source importing the frozen statements it applies), reported with the route map's lines for it.
