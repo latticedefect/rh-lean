@@ -25029,3 +25029,19 @@ transfers:
     node: RH_Stitch_TransferStep_widen_core
     stage: verified
     note: "the widening step reduced to its part for n ≥ 3 (plan dag/plans/2026-11-09_intake_proof_path.md, move 1.1; Tom 2026-11-09: 'Freeze it'): RH.Stitch.TransferStep.widen_core_of_ge_three applied to the open statement RH.Stitch.TransferStep.widen_core_ge_three; the case n = 2 is RH.Stitch.TransferStep.widen_core_two, from RH.LevelThree.KernelBlock.pfLevel_three_kernel through widen_core_iff; not generated from a source; carries sorryAx through that open statement until it closes"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.widen_core_of_no_null_vector"
+    node: RH_Connections_NullWindow_widen_core_of_no_null_vector
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.widen_core_of_no_null_vector_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.weilB"
+    node: def:Def_RH_Connections_NullWindow
+    stage: verified
+    note: "unit53 Def bundle (Tom 2026-11-09: 'Freeze it'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit53; removed from Vendor.Nov08.NullWindow by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.PosAt"
+    node: def:Def_RH_Connections_NullWindow
+    stage: verified
+    note: "unit53 Def bundle (Tom 2026-11-09: 'Freeze it'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit53; removed from Vendor.Nov08.NullWindow by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.IsNullVector"
+    node: def:Def_RH_Connections_NullWindow
+    stage: verified
+    note: "unit53 Def bundle (Tom 2026-11-09: 'Freeze it'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit53; removed from Vendor.Nov08.NullWindow by vendor.py, which imports the bundle"

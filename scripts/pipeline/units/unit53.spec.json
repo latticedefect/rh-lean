@@ -1,0 +1,40 @@
+{
+ "unit": "unit53",
+ "why": "Tom 2026-11-09 ('Freeze it', after 'yeah you should be doing that the whole point we go in stages and have multiple routes from the docuemnts'; plan dag/plans/2026-11-09_intake_proof_path.md, item 2.1): unit 53 files the null-window route (route 1) of intake/raw/plans_2026-11-08/null_window/NullWindow.lean, first stage. One node, widen_core_of_no_null_vector: the widening step at n from the absence of a null vector of weilForm n at a critical level, with the definitions its statement names (weilB, PosAt, IsNullVector). Every other theorem of the file stays in the vendored module as a helper (triage verdict HELPER): a frozen statement goes in only where a composition on a route applies it. The file's own door is cut from the laid-out module; the next stage states it from the frozen statements it applies, so that the door uses this node.",
+ "tom": "Tom 2026-11-09: 'Freeze it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov08.NullWindow",
+   "file": "plans_2026-11-08/null_window/NullWindow.lean",
+   "why": "the null-window route: the widening step at n from the absence of a critical null vector",
+   "spans": [
+    [
+     1,
+     2651
+    ],
+    [
+     2663,
+     2688
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "bundle_prefix": "Def_RH_Connections_",
+ "triage": [
+  "dag/triage/u53_null_window.tsv"
+ ],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY",
+  "HELPER"
+ ],
+ "review": [
+  "dag/triage/docstrings_u53.tsv"
+ ],
+ "chapter": "c55_unit53_null_window",
+ "title": "Unit 53: the null-window route, first stage (2026-11-09)",
+ "intro": "From intake/raw plans\\_2026-11-08 null\\_window (Tom: ``we go in stages and have multiple routes''). If the widening step fails at $n$ there are a critical level $y^* \\in [n, n+1]$ and a null vector of the Weil form there; so the step at $n$ holds when no critical level carries a null vector."
+}

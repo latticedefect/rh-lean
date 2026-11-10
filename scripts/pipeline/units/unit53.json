@@ -1,0 +1,65 @@
+{
+ "unit": "unit53",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-09 ('Freeze it', after 'yeah you should be doing that the whole point we go in stages and have multiple routes from the docuemnts'; plan dag/plans/2026-11-09_intake_proof_path.md, item 2.1): unit 53 files the null-window route (route 1) of intake/raw/plans_2026-11-08/null_window/NullWindow.lean, first stage. One node, widen_core_of_no_null_vector: the widening step at n from the absence of a null vector of weilForm n at a critical level, with the definitions its statement names (weilB, PosAt, IsNullVector). Every other theorem of the file stays in the vendored module as a helper (triage verdict HELPER): a frozen statement goes in only where a composition on a route applies it. The file's own door is cut from the laid-out module; the next stage states it from the frozen statements it applies, so that the door uses this node.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov08.NullWindow",
+   "file": "plans_2026-11-08/null_window/NullWindow.lean",
+   "plan": "intake/raw/plans_2026-11-08/null_window/NullWindow.lean",
+   "plan_commit": "a054f688",
+   "section": "(lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector)",
+   "preamble": "",
+   "spans": [
+    [
+     1,
+     2651
+    ],
+    [
+     2663,
+     2688
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Connections_NullWindow": {
+   "decls": [
+    [
+     "Plans.Nov08.NullWindow",
+     "RH.Connections.NullWindow.weilB"
+    ],
+    [
+     "Plans.Nov08.NullWindow",
+     "RH.Connections.NullWindow.PosAt"
+    ],
+    [
+     "Plans.Nov08.NullWindow",
+     "RH.Connections.NullWindow.IsNullVector"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit53 node statements of NullWindow.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov08.NullWindow",
+   "src": "RH.Connections.NullWindow.widen_core_of_no_null_vector",
+   "rh": "RH.Connections.NullWindow.widen_core_of_no_null_vector",
+   "id": "RH_Connections_NullWindow_widen_core_of_no_null_vector"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.Connections.NullWindow.widen_core_of_no_null_vector": "The widening step at `n` from the absence of a critical null vector: for a natural number `n ≥ 2` with `PFLevel n`, if no level `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y*` and `¬ PosAt n y` for every `y > y*` has a function `g*` with `IsNullVector n y* g*`, then `0 ≤ weilForm n g` for every window `g` of level `n + 1` with zero pole moment. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — that door's hypothesis at `n`, reduced to the absence of a null vector of `weilForm n` at a critical level; the null-window door applies it."
+ },
+ "imported_nodes": {}
+}
