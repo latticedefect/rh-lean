@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # What it would take to connect κ to RH — assessment (2026-10-25)
 
 Written after reading, end to end: `intake/raw/openai_bridge/lean/OAI/Bridge/KappaRH.lean`, `.../VisibleZeros.lean`,

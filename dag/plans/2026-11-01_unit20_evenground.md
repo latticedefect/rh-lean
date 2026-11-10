@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 20 — a simple, even ground state and the photon split (2026-11-01; Tom: "attack it", "push the math further there are more hidden connections here", "lets stay focused on the integration")
 
 **One pass, statements and solutions together.** Tom's standing instructions for statements proved verbatim from compiled

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The tower route to the root: one chain, each node's status (2026-11-06)
 
 Tom: "why NOT" (one page per route, so the state is clear). Read the Lean, not this page, when they disagree.

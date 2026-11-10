@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 6 — the Prove2me Bessel cluster (FLT `LanglandsTunnell.ArchBessel`): planning document
 
 **Gate A draft; nothing frozen until Tom confirms and the blind read-back is done.**

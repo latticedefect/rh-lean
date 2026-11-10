@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The closing shot: self-adjointness is the one input (2026-10-29)
 
 Tom: "I want you to take a shot in lean what is your best guess what is going on here to close RH and just try it",

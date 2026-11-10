@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 8, the rest of brandt_bridge: Gate A plan
 
 **Gate A plan. Nothing frozen until Tom confirms and the blind read-back is done.** Date 2026-10-29. Planner: Claude Opus.

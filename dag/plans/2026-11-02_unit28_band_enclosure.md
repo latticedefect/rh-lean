@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 28 — the band base `hM` reduction and the certified archimedean-kernel enclosure (2026-11-02; Tom: "I think we should move to importing and sealing")
 
 **One pass, statements and solutions together, by the vendored path of units 18–27.** No blind read-back, no Gate A stop for proved

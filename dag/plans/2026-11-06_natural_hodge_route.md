@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The natural Hodge route: p ≡ 3 (mod 4) Brandt levels, Eichler Gram realisations, Hardy (2026-11-06)
 
 Tom: "my natural hodge", "p ≡ 3 (mod 4) and the classes", "can connect to gram matrices as well", "lets write down the

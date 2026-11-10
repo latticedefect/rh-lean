@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 4: the ζ route (photon tower, symmetric levels, κ certificate). Planning document, Gate A draft
 
 **Gate A draft. Nothing here is frozen until Tom confirms it and the blind read-back is done.**

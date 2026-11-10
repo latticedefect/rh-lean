@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 3, the deferred Krein–Langer flow block: inventory (plan addendum)
 
 **Inventory for Tom to confirm. Not statements, not generated code.** Nothing here touches `Theorems/`, `Definitions/`,

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The walk angle in Lean: the Ramanujan gap as the distance from π/4 (2026-10-29)
 
 Tom: "lean please", on the walk-angle reading brought from his Yang–Mills session (conversation 2026-10-29):

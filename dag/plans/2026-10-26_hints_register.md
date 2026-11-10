@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Hints register (2026-10-26)
 
 Built for: "you're missing the hints we already found" (Tom, 2026-10-26). Read-only extraction; nothing in rh-lean or

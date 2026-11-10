@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 23 — order five, the Banach route, Ramanujan at 167 and the Hasse bound (2026-11-01; Tom: "wire everything into Lean and the DAG, on main", "just jam it in there", "why the fucking readback", "we are wasting time and tokens", "okay we have a lot of original work and established work to connect")
 
 **One pass, statements and solutions together, by the vendored path of units 18–22.** Tom waived the blind read-back and

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 2 — the forward Brandt route: planning document (Gate A draft)
 
 Date 2026-10-25 · Source `intake/raw/brandt_bridge` (new-physics @ 677706748, Lean v4.34.1, Mathlib-only) · Target pin

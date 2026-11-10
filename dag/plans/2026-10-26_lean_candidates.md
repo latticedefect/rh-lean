@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Lean candidates from the 2026-10-26 runs (ranked; statements, not nodes; Tom picks; Gate A as usual)
 
 Written 2026-10-26 on Tom's "what should test out in lean?" and "or the pencil but write the above down in the logs". Each

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 29 — Hodge realisations, E8 and the lattice ladder, Tom's cascade bridge, the 167 hum (2026-11-02; Tom, relayed: "okay but there is so much more stuff")
 
 **One pass, statements and solutions together, by the vendored path of units 18–28.** No blind read-back, no Gate A stop for proved

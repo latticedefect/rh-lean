@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The Weil–Eichler chain: AxiomMath's Weil conjectures, FLT's Eichler–Shimura, the Brandt tower (2026-11-07)
 
 Tom: "we are evaluating if the axiom math can fill gaps and unlock", "test it in lean here in intake", "what we need to

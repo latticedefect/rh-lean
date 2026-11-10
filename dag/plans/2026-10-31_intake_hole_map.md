@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Intake hole map (2026-10-31; Tom: "have you generated the graph, looked at the solution and the sorries")
 
 Scope: the thesis's own Lean (`intake/raw/thesis_rh/lean_rh_final/{RiemannHypothesis,ClassicalRH,RHClose}`, 1316 modules;

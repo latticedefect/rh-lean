@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Audit of the negative result `dual_remainder` (2026-10-25), done 2026-10-26
 
 Scope: read-only on rh-lean and new-physics. Files in this folder: `check_D.py` (D's phase, the Lean threshold), `check_forms.py`

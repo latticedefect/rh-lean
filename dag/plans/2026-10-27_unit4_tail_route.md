@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 4, the tail route: RiemannHypothesis from `TailSubordinate`. Dependency graph and Gate A plan
 
 **Gate A plan. Nothing here is frozen.** Date 2026-10-27. Planner: Claude Opus. Branch `replan/unit4-tail` from main 044198e.

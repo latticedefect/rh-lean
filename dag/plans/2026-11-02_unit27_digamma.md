@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 27 — the digamma work: the ghost door, the Lévy tower, the sharp log, Gauss ψ(¼), the γ-margin (2026-11-02; Tom: "seems like we forgot alot of stuff", "yeah you got to add it all if it can help", "you would deploy a sonnet to do it")
 
 **One pass, statements and solutions together, by the vendored path of units 18–26.** No blind read-back, no Gate A stop for proved

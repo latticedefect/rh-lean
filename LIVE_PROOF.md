@@ -11,6 +11,9 @@ about the SOURCE trees; the status of anything in this repository is what `lake 
 
 ## 0. The clean path (this repository, from 2026-10-25)
 
+> **Current state: `dag/STATE.md` (2026-11-10).** It supersedes the dated summaries in this section (their counts are from
+> unit 16 and earlier); what follows is kept as the record.
+
 The target is Mathlib's `RiemannHypothesis` (docs/PROBLEM.md §1). The repository is a DAG of frozen statements
 (`Theorems/`) and generated solutions (`Solutions/`); status is read off Lean, never written here. This section is the
 sketch of that DAG: what stands, and what is planned below it, unit by unit. Every unit enters through Gate A

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 24 — ξ, its zeros, Hadamard, the reflection, the graph Casimir, the Casimir moments and the Möbius door (2026-11-01; Tom: "you're missing all my work with lee yang, xi and a ton of work", "we have a lot of original work and established work to connect", "copy and paste and see what needs fixing", "just jam it in there", "so not what was copied, what is in the thesis", "I don't want to bloat it all up without having proof path", "no lets bring in the unit 24 stuff then we'll take a look")
 
 **One pass, statements and solutions together, by the vendored path of units 18–23, as unit 23 wave 2 and unit 25.** There is

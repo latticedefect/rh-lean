@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # 2026-10-30 — window-form doors into the leaf, and the Lucas / golden Frobenius lemma (Tom: "try it in lean", "try the krein double in lean")
 
 All compiled at the pin (0df444a) with axioms `[propext, Classical.choice, Quot.sound]`: the doors against the thesis's

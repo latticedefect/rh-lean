@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 19 — the level involution on FLT's quaternion class set (2026-11-01; Tom, relayed by the coordinator: "lets do it up")
 
 **One pass, statements and solutions together.** Tom's standing instructions for statements proved verbatim from compiled

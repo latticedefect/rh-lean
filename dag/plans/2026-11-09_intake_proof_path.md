@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The intake of 7–8 November on the proof path: every door, every open statement (2026-11-09)
 
 Tom: "a lot of new exciting work got done needs to be rbought in to the sealed", "check them out", "can we plan the proof

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # 2026-11-07 — scope: the band method at level 3 (the `n = 2` rung)
 
 Tom: "Yes, scope it" (after `intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean`). Scope only: nothing below is run or built.

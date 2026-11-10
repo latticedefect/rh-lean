@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 3 — the finite-level theorems of the brandt_bridge tree: planning document
 
 **Gate A draft; nothing frozen until Tom confirms and the blind read-back is done.**

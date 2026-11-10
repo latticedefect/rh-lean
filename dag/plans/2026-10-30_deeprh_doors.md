@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The Deep RH doors (2026-10-30)
 
 Tom: "go deep and do both", "do the pole-free deep RH door in lean", "go for it in lean less pencils". Context:

@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # Unit 23 wave 2 — the connections that touch main's objects (2026-11-01; Tom: "wire everything into Lean and the DAG", "just jam it in there", "I don't want to bloat it all up without having proof path", "I asked if it was useful and dags")
 
 **One pass, statements and solutions together, by the vendored path of units 18–23, headline theorems only.** No blind

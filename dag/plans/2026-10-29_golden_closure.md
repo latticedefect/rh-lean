@@ -1,3 +1,5 @@
+> History (2026-11-10): the current state is `dag/STATE.md`; this plan is kept as the record.
+
 # The golden closure in Lean: ζ · L(χ₅) (2026-10-29)
 
 Tom: "can we focus on solving RH with this" and "you know what you want to try in lean so do it". Mathematics: hints
