@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit48 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_RungRoute_rungMap_all
 import Definitions.Def_RH_Rung_RungMap
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Nat.Cast.Defs
@@ -16,7 +18,7 @@ open RH.Thesis RH.Thesis.Xi Complex
 
 /-- A map at every rung `D ∈ (2, 4]`. Proof path: the rung route through Lagarias's criterion; the single input, from which `riemannHypothesis_of_rungMaps` concludes `RiemannHypothesis`. -/
 @[blueprint "thm:rh-rungroute-rungmap-all"]
-theorem rungMap_all : ∀ D : ℝ, 2 < D → D ≤ 4 → RungMap D := by sorry
+theorem rungMap_all : ∀ D : ℝ, 2 < D → D ≤ 4 → RungMap D := by p2m_exact_reverting @P2MW.S_RH_RungRoute_rungMap_all.solution
 
 end
 

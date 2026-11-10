@@ -1397,6 +1397,7 @@ import Vendor.Nov07.SectorSplit
 import Vendor.Nov07.SoninFourier
 import Vendor.Nov07.SwitchAlgebra
 import Vendor.Nov07.ThetaFourier
+import Vendor.Nov08.Connections
 import Vendor.Nov08.Lvl3ArchIntegrability
 import Vendor.Nov08.Lvl3ArchKernel
 import Vendor.Nov08.Lvl3Assembly

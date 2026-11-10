@@ -1,0 +1,35 @@
+{
+ "unit": "unit55",
+ "why": "Tom 2026-11-09 ('Do both': the equivalences of Connections and rungMap_all on the hole, under one approval; plan dag/plans/2026-11-09_intake_proof_path.md, items 2.3 and 1.4): unit 55 files intake/raw/plans_2026-11-08/loogle_connections/Connections.lean. Seven nodes, each an equivalence with RH whose proof applies a frozen door and its frozen converse directly: the thesis RH, the rung maps, the rung definiteness, the curve-tower limit, LambdaT ≤ 0, the Li coefficients, photon-free positivity at every integer level. The other theorems stay in the vendored module as helpers (triage verdict HELPER or IN_DAG): they are neither doors nor equivalences with RH. The closing line of the frozen rungMap_all, the equivalence rungMap_all_iff_rh applied to the root, is the step after this unit.",
+ "tom": "Tom 2026-11-09: 'Do both'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov08.Connections",
+   "file": "plans_2026-11-08/loogle_connections/Connections.lean",
+   "why": "the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself",
+   "spans": [
+    [
+     1,
+     153
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [
+  "dag/triage/u55_connections.tsv"
+ ],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY",
+  "HELPER"
+ ],
+ "review": [
+  "dag/triage/docstrings_u55.tsv"
+ ],
+ "chapter": "c57_unit55_connections",
+ "title": "Unit 55: the door inputs that are RH itself (2026-11-09)",
+ "intro": "From intake/raw plans\\_2026-11-08 loogle\\_connections (Tom: ``Do both''). Seven equivalences with \\texttt{RiemannHypothesis}, each a frozen door applied with its frozen converse: the thesis statement of RH, a map at every rung, definiteness of every rung, the curve-tower limit, $\\Lambda_T \\le 0$, nonnegative Li coefficients, photon-free positivity at every integer level."
+}

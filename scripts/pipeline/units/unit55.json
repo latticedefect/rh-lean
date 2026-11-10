@@ -1,0 +1,85 @@
+{
+ "unit": "unit55",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-09 ('Do both': the equivalences of Connections and rungMap_all on the hole, under one approval; plan dag/plans/2026-11-09_intake_proof_path.md, items 2.3 and 1.4): unit 55 files intake/raw/plans_2026-11-08/loogle_connections/Connections.lean. Seven nodes, each an equivalence with RH whose proof applies a frozen door and its frozen converse directly: the thesis RH, the rung maps, the rung definiteness, the curve-tower limit, LambdaT ≤ 0, the Li coefficients, photon-free positivity at every integer level. The other theorems stay in the vendored module as helpers (triage verdict HELPER or IN_DAG): they are neither doors nor equivalences with RH. The closing line of the frozen rungMap_all, the equivalence rungMap_all_iff_rh applied to the root, is the step after this unit.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov08.Connections",
+   "file": "plans_2026-11-08/loogle_connections/Connections.lean",
+   "plan": "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean",
+   "plan_commit": "8b655c1f",
+   "section": "(lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself)",
+   "preamble": "",
+   "spans": [
+    [
+     1,
+     153
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.thesisRH_iff_rh",
+   "rh": "RH.Connections.thesisRH_iff_rh",
+   "id": "RH_Connections_thesisRH_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.rungMap_all_iff_rh",
+   "rh": "RH.Connections.rungMap_all_iff_rh",
+   "id": "RH_Connections_rungMap_all_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.rungDefinite_all_iff_rh",
+   "rh": "RH.Connections.rungDefinite_all_iff_rh",
+   "id": "RH_Connections_rungDefinite_all_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.curveTowerLimit_iff_rh",
+   "rh": "RH.Connections.curveTowerLimit_iff_rh",
+   "id": "RH_Connections_curveTowerLimit_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.lambdaT_le_zero_iff_rh",
+   "rh": "RH.Connections.lambdaT_le_zero_iff_rh",
+   "id": "RH_Connections_lambdaT_le_zero_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.li_nonneg_iff_rh",
+   "rh": "RH.Connections.li_nonneg_iff_rh",
+   "id": "RH_Connections_li_nonneg_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.allLevels_iff_rh",
+   "rh": "RH.Connections.allLevels_iff_rh",
+   "id": "RH_Connections_allLevels_iff_rh"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.Connections.thesisRH_iff_rh": "The thesis statement of RH is equivalent to Mathlib's `RiemannHypothesis`: `RH.Thesis.RiemannHypothesis ↔ RiemannHypothesis`. Proof path: the hub equivalences leaf_iff_thesisRH and leaf_iff_mathlibRH, composed; it carries the doors that conclude the thesis RH over to Mathlib's statement.",
+  "RH.Connections.rungMap_all_iff_rh": "`RungMap D` holds at every rung `D` with `2 < D ≤ 4` if and only if Mathlib's `RiemannHypothesis` holds. Proof path: riemannHypothesis_of_rungMaps (a map at every rung in `(2, 4]` implies RH) — that door's hypothesis is RH itself; the converse goes through rungMap_of_zeroFree.",
+  "RH.Connections.rungDefinite_all_iff_rh": "`RungDefinite D` holds at every `D` with `2 < D ≤ 4` if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_rungDefinite (definiteness of every rung in `(2, 4]` implies RH) — that door's hypothesis is RH itself; the converse is rungDefinite_of_rh.",
+  "RH.Connections.curveTowerLimit_iff_rh": "`CurveTowerLimit` holds if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_curveTowerLimit (the curve-tower limit implies RH) — that door's hypothesis is RH itself; the converse is curveTowerLimit_of_rh.",
+  "RH.Connections.lambdaT_le_zero_iff_rh": "`LambdaT ≤ 0` holds if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_lambdaT_le_zero (`LambdaT ≤ 0`, with some real-rooted time, implies RH) — that door's hypothesis `LambdaT ≤ 0` is RH itself; its other hypothesis holds by realRooted_of_eighth; the converse is lambdaT_eq_zero_of_rh.",
+  "RH.Connections.li_nonneg_iff_rh": "Every `liCoeff n` is nonnegative if and only if Mathlib's `RiemannHypothesis` holds. Proof path: thesisRH_of_li_poly_lower (a polynomial lower bound on the Li coefficients implies the thesis RH) — the bound `0 ≤ liCoeff n` is RH itself; the converse is liCoeff_nonneg_of_thesisRH.",
+  "RH.Connections.allLevels_iff_rh": "Photon-free positivity holds at every integer level `n ≥ 2` (`PFLevel n`) if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_allLevels (photon-free positivity at every integer level `n ≥ 2` implies RH) — that door's hypothesis is RH itself; the converse goes through windowPositivity_of_rh."
+ },
+ "imported_nodes": {}
+}

@@ -25049,3 +25049,35 @@ transfers:
     node: RH_Connections_NullWindow_riemannHypothesis_of_no_null_vector
     stage: verified
     note: "unit54 node (Tom 2026-11-09: 'Freeze it' (the route's first stage, with this door announced as its second); 'again have you connected it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit54): `theorem solution : type_of% @RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector_vendored`, compiled once in module Vendor.Nov09.NullWindowDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.thesisRH_iff_rh"
+    node: RH_Connections_thesisRH_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.thesisRH_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.rungMap_all_iff_rh"
+    node: RH_Connections_rungMap_all_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.rungMap_all_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.rungDefinite_all_iff_rh"
+    node: RH_Connections_rungDefinite_all_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.rungDefinite_all_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.curveTowerLimit_iff_rh"
+    node: RH_Connections_curveTowerLimit_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.curveTowerLimit_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.lambdaT_le_zero_iff_rh"
+    node: RH_Connections_lambdaT_le_zero_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.lambdaT_le_zero_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.li_nonneg_iff_rh"
+    node: RH_Connections_li_nonneg_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.li_nonneg_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.allLevels_iff_rh"
+    node: RH_Connections_allLevels_iff_rh
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.allLevels_iff_rh_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: (none — DAG composition) :: P2MW.S_RH_RungRoute_rungMap_all.solution
+    node: RH_RungRoute_rungMap_all
+    stage: verified
+    note: "the rung route's input reduced to the root (plan dag/plans/2026-11-09_intake_proof_path.md, move 1.4; Tom 2026-11-09: 'Do both'): RH.Connections.rungMap_all_iff_rh (unit 55) applied to RH.riemann_hypothesis; not generated from a source; carries sorryAx through the open statement the root rests on until it closes"

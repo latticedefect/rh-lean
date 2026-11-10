@@ -32482,3 +32482,59 @@ nodes:
     source: "intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean (whole file; commit 5968c4bc, the null-window door: RH from the absence of critical null vectors) :: RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector @ 5968c4bc (intake copy intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean; unit54)"
     receipts: []
     blueprint: thm:rh-connections-nullwindow-riemannhypothesis-of-no-null-vector
+  - id: RH_Connections_thesisRH_iff_rh
+    name: RH.Connections.thesisRH_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RH.Thesis.RiemannHypothesis ↔ RiemannHypothesis`. The thesis statement of RH is equivalent to Mathlib's `RiemannHypothesis`: `RH.Thesis.RiemannHypothesis ↔ RiemannHypothesis`. Proof path: the hub equivalences leaf_iff_thesisRH and leaf_iff_mathlibRH, composed; it carries the doors that conclude the thesis RH over to Mathlib's statement. Route: hub; the thesis RH and Mathlib's RH are one statement.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.thesisRH_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-thesisrh-iff-rh
+  - id: RH_Connections_rungMap_all_iff_rh
+    name: RH.Connections.rungMap_all_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (∀ D : ℝ, 2 < D → D ≤ 4 → RH.RungRoute.RungMap D) ↔ RiemannHypothesis`. `RungMap D` holds at every rung `D` with `2 < D ≤ 4` if and only if Mathlib's `RiemannHypothesis` holds. Proof path: riemannHypothesis_of_rungMaps (a map at every rung in `(2, 4]` implies RH) — that door's hypothesis is RH itself; the converse goes through rungMap_of_zeroFree. Route: riemannHypothesis_of_rungMaps; the door's hypothesis is RH itself.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.rungMap_all_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-rungmap-all-iff-rh
+  - id: RH_Connections_rungDefinite_all_iff_rh
+    name: RH.Connections.rungDefinite_all_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (∀ D : ℝ, 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D) ↔ RiemannHypothesis`. `RungDefinite D` holds at every `D` with `2 < D ≤ 4` if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_rungDefinite (definiteness of every rung in `(2, 4]` implies RH) — that door's hypothesis is RH itself; the converse is rungDefinite_of_rh. Route: rh_of_rungDefinite; the door's hypothesis is RH itself.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.rungDefinite_all_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-rungdefinite-all-iff-rh
+  - id: RH_Connections_curveTowerLimit_iff_rh
+    name: RH.Connections.curveTowerLimit_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RH.DoorCascade.CurveTowerLimit ↔ RiemannHypothesis`. `CurveTowerLimit` holds if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_curveTowerLimit (the curve-tower limit implies RH) — that door's hypothesis is RH itself; the converse is curveTowerLimit_of_rh. Route: rh_of_curveTowerLimit; the door's hypothesis is RH itself.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.curveTowerLimit_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-curvetowerlimit-iff-rh
+  - id: RH_Connections_lambdaT_le_zero_iff_rh
+    name: RH.Connections.lambdaT_le_zero_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: FillM13.LambdaT ≤ 0 ↔ RiemannHypothesis`. `LambdaT ≤ 0` holds if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_lambdaT_le_zero (`LambdaT ≤ 0`, with some real-rooted time, implies RH) — that door's hypothesis `LambdaT ≤ 0` is RH itself; its other hypothesis holds by realRooted_of_eighth; the converse is lambdaT_eq_zero_of_rh. Route: rh_of_lambdaT_le_zero; the door's hypothesis LambdaT ≤ 0 is RH itself; its other hypothesis holds.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.lambdaT_le_zero_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-lambdat-le-zero-iff-rh
+  - id: RH_Connections_li_nonneg_iff_rh
+    name: RH.Connections.li_nonneg_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (∀ n : ℕ, 0 ≤ RH.DoorDeBruijn.LiXi.liCoeff n) ↔ RiemannHypothesis`. Every `liCoeff n` is nonnegative if and only if Mathlib's `RiemannHypothesis` holds. Proof path: thesisRH_of_li_poly_lower (a polynomial lower bound on the Li coefficients implies the thesis RH) — the bound `0 ≤ liCoeff n` is RH itself; the converse is liCoeff_nonneg_of_thesisRH. Route: thesisRH_of_li_poly_lower; the bound 0 ≤ liCoeff n is RH itself.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.li_nonneg_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-li-nonneg-iff-rh
+  - id: RH_Connections_allLevels_iff_rh
+    name: RH.Connections.allLevels_iff_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel n) ↔ RiemannHypothesis`. Photon-free positivity holds at every integer level `n ≥ 2` (`PFLevel n`) if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_allLevels (photon-free positivity at every integer level `n ≥ 2` implies RH) — that door's hypothesis is RH itself; the converse goes through windowPositivity_of_rh. Route: rh_of_allLevels; the door's hypothesis is RH itself.
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.allLevels_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-alllevels-iff-rh
