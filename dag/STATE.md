@@ -74,7 +74,13 @@ and 11, published, not formalised), `RH.NaturalHodgeWiring.windowRealisation_tow
 `fold_step/`, `thesis_gaps/`). Many sealed units still keep proved results as helpers inside their `Vendor/` modules; units 53, 55, 56
 were re-run on 2026-11-10 to freeze theirs (commit `fea449ae`).
 
-## 8. Where the proof could move
+## 8. Attack points and the routes being built
+
+The routes, their pieces in intake, the sealed statements they land on and their open inputs (the attack points) are in
+`dag/plans/2026-11-10_wire_routes.md`. They are built and tested in intake first and frozen one route at a time on Tom's word
+(`CLAUDE.md`, "Wiring first, freezing last").
+
+## 9. Where the proof could move
 
 - **Level 4** by a kernel certificate as for level 3: moves the hole to `n ≥ 4`; one level, not RH.
 - **Route 1's middle links:** seal `connes_quadratic/` (the Weil form as a `SpecialQ` matrix, H1), then H2 (a spectral gap). The last link

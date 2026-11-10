@@ -29,6 +29,17 @@ Work on this repository only from a Claude Code session opened in this folder, s
 **No branches (Tom 2026-11-06: "should be main and just saving it"; "YES change the rules").** Two layers only: `intake/`
 (raw work) and the DAG (sealed). All work is committed on `main` as it goes; the Lean kernel and `lake build FinalCheck`
 are the check, not a merge. Every step that adds work also files it: into the DAG (`dag/nodes.yaml`) or `dag/backlog.tsv`.
+- **Wiring first, freezing last (Tom 2026-11-10: "why do we freeze things in the first place", "update this shit").** Freezing
+  is the record (a statement cannot be bent to fit its proof; every gap has a name; the ledger says where each proof came from).
+  It is not progress and it does not connect anything. The work is wiring: Lean that composes results so a route uses them.
+  1. Build each route's chain in `intake/`: every result the folder's notes name is stated, and a door or equivalence applies
+     it; test with the Lean MCP (`lean_run_code`, `lean_verify`) or `lake env lean`; save in `intake/` with its notes.
+  2. Many routes, not one hole: a route is worth building if its pieces differ, even when its open input is RH-equivalent;
+     every route's open input is named in `dag/STATE.md` as an attack point. Do not filter work by whether it reaches
+     `widen_core_ge_three`; do not decide on Tom's behalf which routes matter.
+  3. Freeze a route only when its chain is assembled and Tom says so: one pass for the whole route (all its files, its
+     doors), never one unit per folder. No freezing of a piece whose route is not built.
+  4. When asked "is it wired", answer from Lean (the route's doors and what they apply), not from the pipeline's steps.
 - Experiments: the Sage script's proposal block is filled before the run; the run writes its receipt folder; verdict
   negative ⇒ `LIVE_PROOF.md` §8 the same day; `scripts/receipts-index.py` regenerates `compute/INDEX.md`.
 - Statements: `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]` + `scripts/lock-update.sh`; every open statement is
@@ -42,8 +53,8 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   else: no status, "PROVEN", dates, history, file references, labels from other projects, or claims beyond the Lean. Every
   unit's docstrings are reviewed against the Lean before freezing (`dag/triage/docstrings_*.tsv`, spec `review`). Docstrings
   are unverified text: read the Lean; status comes only from `lake build FinalCheck`, `#print axioms` and `dag/ROUTES.md`.
-- Units, methodically (Tom 2026-11-06: "THIS IS NOT CODING.. be very methodical and don't jam shit in and take shortcuts"):
-  stage → fast check (`lake build` of the unit's `Definitions/` bundles and statements; no two node ids equal up to case;
+- Units, methodically (Tom 2026-11-06: "THIS IS NOT CODING.. be very methodical and don't jam shit in and take shortcuts"),
+  for freezing an assembled route (above, step 3): stage → fast check (`lake build` of the unit's `Definitions/` bundles and statements; no two node ids equal up to case;
   `sh scripts/forbidden-scan.sh`) → freeze → one full build → axioms → `record` → checks → commit and tag. A failure is fixed
   at its cause in the pipeline, never by editing generated files. Never stop or kill a running build without asking Tom.
 - Ledger: every `Solutions/` and `Definitions/` file has a row in `dag/transfer.yaml`, written in the same commit.

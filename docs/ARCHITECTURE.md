@@ -45,6 +45,10 @@ disciplines are this project's own.
 | `.github/` | CODEOWNERS; workflows |
 
 ## The flow (where work stops)
+Since 2026-11-10 (Tom: "why do we freeze things in the first place"): routes are built and wired in `intake/` first (each
+chain tested in Lean, each route's open input named in `dag/STATE.md`); a route is frozen in one pass when it is assembled and
+Tom says so. Freezing is the record, not the work (`CLAUDE.md`, "Wiring first, freezing last"). Branches are no longer used
+(2026-11-06); the gates below are the freezing steps on `main`.
 ```
 exp/<name>       Sage run → receipt folder → verdict; negative ⇒ LIVE_PROOF §8 the same day → PR (data only)
 replan/<topic>   STATEMENTS ONLY: Thm_ stub + nodes.yaml entry + @[blueprint] + lock update + blind read-back
