@@ -8,6 +8,7 @@ import Theorems.Thm_RH_Bet_archKernel_ge_log
 import Theorems.Thm_RH_Bet_archKernel_ge_zero_val
 import Theorems.Thm_RH_Thesis_Base_plancherel_window
 import Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq
+import Vendor.Nov08.NullWindow
 
 /-!
 # widen_shell: the shell each level step adds is positive, and `widen_core` is one cross-term inequality
@@ -26,8 +27,8 @@ windows of level `n + 1`. The new support is the shell `log(n − ½)/2 ≤ |w| 
   (`shellMargin_pos`, `shell_pos`).
 * **The split.** Every photon-free level-`(n+1)` window is a photon-free level-`n` window plus a shell window
   (`shell_split`: a smooth cutoff, and a photon-carrying bump in the overlap to move the pole moment).
-* **The reduction.** With `W(a + te) = W(a) + 2t B(a, e) + t² W(e)` (`weilForm_add`, copied from
-  `null_window/NullWindow.lean` at `b0099cea`), positivity at level `n + 1` is exactly
+* **The reduction.** With `W(a + te) = W(a) + 2t B(a, e) + t² W(e)` (`weilForm_add`, of the null-window file, with its
+  `weilB` and `PosAt`), positivity at level `n + 1` is exactly
   `B_n(a, e)² ≤ W_n(a) W_n(e)` for photon-free level-`n` windows `a` and shell windows `e` (`posAt_succ_iff_crossBound`,
   `n ≥ 10¹⁰`, given `PFLevel n`); `widen_core_of_crossBound` is `widen_core`'s shape with that inequality as its input.
 
@@ -41,6 +42,8 @@ open MeasureTheory Set RH.Thesis
 open scoped ArithmeticFunction
 
 namespace RH.Connections.WidenShell
+
+open RH.Connections.NullWindow
 
 /-! ## Windows: integrability -/
 
@@ -341,152 +344,6 @@ theorem weilForm_shell_margin {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ �
   rw [hlogT] at hpen ⊢
   linarith
 
-/-! ## The Weil form is a quadratic form on windows
-
-Copied from `intake/raw/plans_2026-11-08/null_window/NullWindow.lean` (commit `b0099cea`, read end to end), since intake
-files are not modules. -/
-
-/-- The cross-correlation `C_{g,h}(u) = ∫ g(w) h(w + u) dw`. -/
-noncomputable def cross (g h : ℝ → ℝ) (u : ℝ) : ℝ := ∫ w, g w * h (w + u)
-
-/-- The polarised Weil form: `B_x(g, h) = 2 M₀(g) M₀(h) + (1/π) ∫₀^∞ ĝ ĥ k − Σ_{n ≤ x} Λ(n) n^{-1/2} (C_{g,h} + C_{h,g})(log n)`. -/
-noncomputable def weilB (x : ℝ) (g h : ℝ → ℝ) : ℝ :=
-  2 * poleMoment g * poleMoment h
-    + (1 / Real.pi) * (∫ τ in Ioi (0 : ℝ), cosTransform g τ * cosTransform h τ * archKernel τ)
-    - ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-        (cross g h (Real.log (n : ℝ)) + cross h g (Real.log (n : ℝ)))
-
-section Quadratic
-
-variable {y : ℝ} {g h : ℝ → ℝ}
-
-lemma isWindow_add (hg : IsWindow y g) (hh : IsWindow y h) (c : ℝ) :
-    IsWindow y (fun w => g w + c * h w) where
-  smooth := hg.smooth.add (contDiff_const.mul hh.smooth)
-  even := fun w => by simp only [hg.even w, hh.even w]
-  support := fun w hw => by simp only [hg.support w hw, hh.support w hw, mul_zero, add_zero]
-
-lemma poleMoment_add (hg : IsWindow y g) (hh : IsWindow y h) (c : ℝ) :
-    poleMoment (fun w => g w + c * h w) = poleMoment g + c * poleMoment h := by
-  unfold poleMoment
-  have h1 := RH.Thesis.CC.integrable_mul_cont hg (f := fun w => Real.exp (-w / 2)) (by fun_prop)
-  have h2 := RH.Thesis.CC.integrable_mul_cont hh (f := fun w => Real.exp (-w / 2)) (by fun_prop)
-  rw [← integral_const_mul, ← integral_add h1 (h2.const_mul c)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
-  simp only; ring
-
-lemma cosTransform_add (hg : IsWindow y g) (hh : IsWindow y h) (c τ : ℝ) :
-    cosTransform (fun w => g w + c * h w) τ = cosTransform g τ + c * cosTransform h τ := by
-  unfold cosTransform
-  have h1 := RH.Thesis.CC.integrable_mul_cont hg (f := fun w => Real.cos (τ * w)) (by fun_prop)
-  have h2 := RH.Thesis.CC.integrable_mul_cont hh (f := fun w => Real.cos (τ * w)) (by fun_prop)
-  rw [← integral_const_mul, ← integral_add h1 (h2.const_mul c)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
-  simp only; ring
-
-lemma integrable_shift_mul (hg : IsWindow y g) (hh : IsWindow y h) (u : ℝ) :
-    Integrable (fun w => g w * h (w + u)) :=
-  RH.Thesis.CC.integrable_mul_cont hg (hh.smooth.continuous.comp (continuous_id.add continuous_const))
-
-lemma autocorr_add (hg : IsWindow y g) (hh : IsWindow y h) (c u : ℝ) :
-    autocorr (fun w => g w + c * h w) u
-      = autocorr g u + c * (cross g h u + cross h g u) + c ^ 2 * autocorr h u := by
-  unfold autocorr cross
-  have hgg := integrable_shift_mul hg hg u
-  have hgh := integrable_shift_mul hg hh u
-  have hhg := integrable_shift_mul hh hg u
-  have hhh := integrable_shift_mul hh hh u
-  have hpt : (fun w => (g w + c * h w) * (g (w + u) + c * h (w + u)))
-      = fun w => g w * g (w + u) + c * (g w * h (w + u) + h w * g (w + u)) + c ^ 2 * (h w * h (w + u)) := by
-    funext w; ring
-  show ∫ w, (g w + c * h w) * (g (w + u) + c * h (w + u)) = _
-  have hA : Integrable (fun w => g w * g (w + u) + c * (g w * h (w + u) + h w * g (w + u))) :=
-    hgg.add ((hgh.add hhg).const_mul c)
-  have e1 : (∫ w, g w * g (w + u) + c * (g w * h (w + u) + h w * g (w + u)) + c ^ 2 * (h w * h (w + u)))
-      = (∫ w, g w * g (w + u) + c * (g w * h (w + u) + h w * g (w + u))) + ∫ w, c ^ 2 * (h w * h (w + u)) :=
-    integral_add hA (hhh.const_mul _)
-  have e2 : (∫ w, g w * g (w + u) + c * (g w * h (w + u) + h w * g (w + u)))
-      = (∫ w, g w * g (w + u)) + ∫ w, c * (g w * h (w + u) + h w * g (w + u)) :=
-    integral_add hgg ((hgh.add hhg).const_mul c)
-  have e3 : (∫ w, g w * h (w + u) + h w * g (w + u)) = (∫ w, g w * h (w + u)) + ∫ w, h w * g (w + u) :=
-    integral_add hgh hhg
-  rw [hpt, e1, e2, integral_const_mul, integral_const_mul, e3]
-
-lemma integrableOn_cross_arch (hg : IsWindow y g) (hh : IsWindow y h) :
-    IntegrableOn (fun τ => cosTransform g τ * cosTransform h τ * archKernel τ) (Ioi 0) := by
-  have hG := (RH.Bet.integrableOn_sq_arch hg).norm
-  have hH := (RH.Bet.integrableOn_sq_arch hh).norm
-  have hc : Continuous (cosTransform g) := by
-    unfold cosTransform
-    exact continuous_of_dominated (bound := fun w => |g w|)
-      (fun τ => (RH.Thesis.CC.integrable_mul_cont hg (f := fun v => Real.cos (τ * v)) (by fun_prop)).aestronglyMeasurable)
-      (fun τ => Filter.Eventually.of_forall fun w => by
-        rw [Real.norm_eq_abs, abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_cos_le_one _))
-      ((RH.Thesis.CC.integrable_mul_cont hg (f := fun _ => (1 : ℝ)) continuous_const).abs.congr
-        (Filter.Eventually.of_forall fun w => by simp))
-      (Filter.Eventually.of_forall fun w => by fun_prop)
-  have hc' : Continuous (cosTransform h) := by
-    unfold cosTransform
-    exact continuous_of_dominated (bound := fun w => |h w|)
-      (fun τ => (RH.Thesis.CC.integrable_mul_cont hh (f := fun v => Real.cos (τ * v)) (by fun_prop)).aestronglyMeasurable)
-      (fun τ => Filter.Eventually.of_forall fun w => by
-        rw [Real.norm_eq_abs, abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_cos_le_one _))
-      ((RH.Thesis.CC.integrable_mul_cont hh (f := fun _ => (1 : ℝ)) continuous_const).abs.congr
-        (Filter.Eventually.of_forall fun w => by simp))
-      (Filter.Eventually.of_forall fun w => by fun_prop)
-  have hk : Continuous archKernel := RH.ArchEnclosure.continuous_archKernel
-  refine ((hG.add hH).div_const 2).mono' ?_ (Filter.Eventually.of_forall fun τ => ?_)
-  · exact ((hc.mul hc').mul hk).aestronglyMeasurable.restrict
-  · simp only [Real.norm_eq_abs, Pi.add_apply]
-    rw [abs_mul, abs_mul, abs_mul, abs_mul, abs_of_nonneg (sq_nonneg (cosTransform g τ)),
-      abs_of_nonneg (sq_nonneg (cosTransform h τ))]
-    have := two_mul_le_add_sq |cosTransform g τ| |cosTransform h τ|
-    rw [sq_abs, sq_abs] at this
-    have hkn := abs_nonneg (archKernel τ)
-    nlinarith
-
-/-- **The Weil form is quadratic on windows**: `W_x(g + c h) = W_x(g) + 2c B_x(g, h) + c² W_x(h)`. -/
-theorem weilForm_add (x : ℝ) (hg : IsWindow y g) (hh : IsWindow y h) (c : ℝ) :
-    weilForm x (fun w => g w + c * h w) = weilForm x g + 2 * c * weilB x g h + c ^ 2 * weilForm x h := by
-  have hG := RH.Bet.integrableOn_sq_arch hg
-  have hH := RH.Bet.integrableOn_sq_arch hh
-  have hX := integrableOn_cross_arch hg hh
-  have harch : (∫ τ in Ioi (0 : ℝ), cosTransform (fun w => g w + c * h w) τ ^ 2 * archKernel τ)
-      = (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
-        + 2 * c * (∫ τ in Ioi (0 : ℝ), cosTransform g τ * cosTransform h τ * archKernel τ)
-        + c ^ 2 * (∫ τ in Ioi (0 : ℝ), cosTransform h τ ^ 2 * archKernel τ) := by
-    have hpt : ∀ τ, cosTransform (fun w => g w + c * h w) τ ^ 2 * archKernel τ
-        = cosTransform g τ ^ 2 * archKernel τ + 2 * c * (cosTransform g τ * cosTransform h τ * archKernel τ)
-          + c ^ 2 * (cosTransform h τ ^ 2 * archKernel τ) := by
-      intro τ; rw [cosTransform_add hg hh]; ring
-    rw [setIntegral_congr_fun measurableSet_Ioi (fun τ _ => hpt τ)]
-    have e1 : (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ
-          + 2 * c * (cosTransform g τ * cosTransform h τ * archKernel τ)
-          + c ^ 2 * (cosTransform h τ ^ 2 * archKernel τ))
-        = (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ
-            + 2 * c * (cosTransform g τ * cosTransform h τ * archKernel τ))
-          + ∫ τ in Ioi (0 : ℝ), c ^ 2 * (cosTransform h τ ^ 2 * archKernel τ) :=
-      integral_add (hG.add (hX.const_mul _)) (hH.const_mul _)
-    have e2 : (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ
-            + 2 * c * (cosTransform g τ * cosTransform h τ * archKernel τ))
-        = (∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
-          + ∫ τ in Ioi (0 : ℝ), 2 * c * (cosTransform g τ * cosTransform h τ * archKernel τ) :=
-      integral_add hG (hX.const_mul _)
-    rw [e1, e2, integral_const_mul, integral_const_mul]
-  have hprime : primeComb x (fun w => g w + c * h w)
-      = primeComb x g + c * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-          (cross g h (Real.log (n : ℝ)) + cross h g (Real.log (n : ℝ))) + c ^ 2 * primeComb x h := by
-    unfold primeComb
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun n _ => ?_)
-    rw [autocorr_add hg hh]
-    ring
-  unfold weilForm weilB
-  rw [poleMoment_add hg hh, harch, hprime]
-  ring
-
-end Quadratic
-
 /-! ## The cross-term reduction -/
 
 /-- A real quadratic `Wa + 2tB + t² We` with `Wa, We ≥ 0` is nonnegative for every `t` exactly when `B² ≤ Wa We`. -/
@@ -508,9 +365,6 @@ lemma quad_nonneg_iff {Wa We B : ℝ} (ha : 0 ≤ Wa) (he : 0 ≤ We) :
 
 lemma isWindow_mono {y y' : ℝ} (hy : 0 < y) (hyy : y ≤ y') {g : ℝ → ℝ} (hg : IsWindow y g) : IsWindow y' g :=
   ⟨hg.smooth, hg.even, fun w hw => hg.support w (lt_of_le_of_lt (by have := Real.log_le_log hy hyy; linarith) hw)⟩
-
-/-- Positivity of the fixed form `W_n` on photon-free windows of level `y`. -/
-def PosAt (n y : ℝ) : Prop := ∀ g : ℝ → ℝ, IsWindow y g → poleMoment g = 0 → 0 ≤ weilForm n g
 
 /-- A **shell window at step `n`**: a photon-free window of level `n + 1` vanishing on `|w| < log(n − ½)/2`. -/
 def ShellWindow (n : ℕ) (e : ℝ → ℝ) : Prop :=
