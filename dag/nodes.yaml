@@ -32866,3 +32866,67 @@ nodes:
     source: "intake/raw/plans_2026-11-10/band_level/BandLevel.lean (whole file; commit ae353323, the band theorem at x = 7/2 in the DAG's definitions) :: RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves @ ae353323 (intake copy intake/raw/plans_2026-11-10/band_level/BandLevel.lean; unit59)"
     receipts: []
     blueprint: thm:rh-levelthree-band-wire-pflevel-of-le-seven-halves
+  - id: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_euler_lagrange_null_vector
+    name: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ¬ ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y : ℝ, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y : ℝ, ystar < y → ¬ PosAt n y) ∧ ∃ gs : ℝ → ℝ, MeasureTheory.MemLp gs 2 MeasureTheory.volume ∧ (∀ w, gs (-w) = gs w) ∧ (∀ w, Real.log ystar / 2 < |w| → gs w = 0) ∧ ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧ MeasureTheory.IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Set.Ioi 0) MeasureTheory.volume ∧ weilForm (n : ℝ) gs = 0 ∧ (∀ h : ℝ → ℝ, IsWindow ystar h → poleMoment h = 0 → MeasureTheory.IntegrableOn (fun τ => cosTransform gs τ * cosTransform h τ * archKernel τ) (Set.Ioi 0) MeasureTheory.volume ∧ weilB (n : ℝ) gs h = 0) ∧ ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧ Filter.Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun j => weilForm (n : ℝ) (f j)) Filter.atTop (nhds 0)) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` follows if no `n ≥ 2` has a critical level `y*` in `[n, n + 1]` (`PosAt n y` for `n ≤ y ≤ y*`, `¬ PosAt n y` for `y > y*`) carrying an even square-integrable `g*` vanishing outside `[−log y*/2, log y*/2]` with `∫ g*² = 1`, `poleMoment g* = 0`, `cosTransform g* ^ 2 * archKernel` integrable on `(0, ∞)`, `weilForm n g* = 0`, the weak Euler–Lagrange equation `weilB n g* h = 0` on every pole-free window `h` of level `y*`, and pole-free windows `f_j` of level `y*` converging to it in `L²` with `weilForm n f_j → 0`. Proof path: the null-window route — the object null_vector_euler_lagrange produces from a failure of RH; showing it cannot exist is the route's open input. Route: the; a door on the.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-wire-riemannhypothesis-of-no-euler-lagrange-null-vector
+  - id: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_critical_null_vector
+    name: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ¬ ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y : ℝ, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y : ℝ, ystar < y → ¬ PosAt n y) ∧ ∃ gs : ℝ → ℝ, MeasureTheory.MemLp gs 2 MeasureTheory.volume ∧ (∀ w, gs (-w) = gs w) ∧ (∀ w, Real.log ystar / 2 < |w| → gs w = 0) ∧ ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧ MeasureTheory.IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Set.Ioi 0) MeasureTheory.volume ∧ weilForm (n : ℝ) gs = 0 ∧ ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧ Filter.Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun j => weilForm (n : ℝ) (f j)) Filter.atTop (nhds 0)) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` follows if no `n ≥ 2` has a critical level `y*` in `[n, n + 1]` carrying an even square-integrable `g*` vanishing outside `[−log y*/2, log y*/2]` with `∫ g*² = 1`, `poleMoment g* = 0`, `cosTransform g* ^ 2 * archKernel` integrable on `(0, ∞)`, `weilForm n g* = 0`, and pole-free windows `f_j` of level `y*` converging to it in `L²` with `weilForm n f_j → 0`. Proof path: the null-window route — the null vector null_vector_critical produces from a failure of RH, before its Euler–Lagrange equation. Route: the; a door on the.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-wire-riemannhypothesis-of-no-critical-null-vector
+  - id: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_route1_skeleton
+    name: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ¬ ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y : ℝ, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y : ℝ, ystar < y → ¬ PosAt n y) ∧ ∀ y : ℝ, PosAt n y → ∀ gs : ℝ → ℝ, IsWindow y gs → poleMoment gs = 0 → weilForm (n : ℝ) gs = 0 → ∀ h : ℝ → ℝ, IsWindow y h → poleMoment h = 0 → weilB (n : ℝ) gs h = 0) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` follows if no `n ≥ 2` has a critical level `y*` in `[n, n + 1]` (`PosAt n y` for `n ≤ y < y*`, `¬ PosAt n y` for `y > y*`) at which every level `y` with `PosAt n y` makes each pole-free window `g*` of level `y` with `weilForm n g* = 0` satisfy `weilB n g* h = 0` for every pole-free window `h` of level `y`. Proof path: the null-window route — route1_skeleton, the critical level with the orthogonality of null windows, from a failure of RH. Route: the; a door on the.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-wire-riemannhypothesis-of-no-route1-skeleton
+  - id: RH_Connections_Wire_riemannHypothesis_of_rungMap_two
+    name: RH.Connections.Wire.riemannHypothesis_of_rungMap_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : RH.RungRoute.RungMap 2) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` from the rung map at the bottom rung `D = 2`. Proof path: rungMap_all_iff_rh (the rung map at every rung `2 < D ≤ 4` is RH) — the maps go up the ladder (rungMap_mono), so the bottom rung gives them all. Route: rungMap_all_iff_rh; a door on rungMap_all_iff_rh.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.Wire.riemannHypothesis_of_rungMap_two @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-wire-riemannhypothesis-of-rungmap-two
+  - id: RH_Connections_Wire_riemannHypothesis_of_xiZeros_re_le
+    name: RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ u : RH.Thesis.Xi.XiZeros, u.1.re ≤ 2 / 4) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` if every zero `u` of `ξ` (`XiZeros`) has real part at most `2/4`. Proof path: rungMap_all_iff_rh — the zero-free half-plane `Re s > 2/4` is the rung map at `D = 2` (rungMap_iff_zeroFree). Route: rungMap_all_iff_rh; a door on rungMap_all_iff_rh.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-wire-riemannhypothesis-of-xizeros-re-le
+  - id: RH_Connections_Wire_riemannHypothesis_of_regularizedL_ne_zero
+    name: RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` if `regularizedL s ≠ 0` for every `s` with `Re s > 1/2`. Proof path: riemannHypothesis_of_photonTower (an eventually zero-free photon tower implies RH) — the constant tower (photonTower_of_zeroFree). Route: riemannHypothesis_of_photonTower; a door on riemannHypothesis_of_photonTower.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-wire-riemannhypothesis-of-regularizedl-ne-zero
+  - id: RH_Connections_Wire_riemannHypothesis_of_regularizedL_ne_zero_renormalized
+    name: RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` if `regularizedL s ≠ 0` for every `s` with `Re s > 1/2`, through the renormalized tower. Proof path: riemannHypothesis_of_renormalized (a renormalized tower with eventually zero-free levels implies RH) — the constant renormalized tower (renormalizedTower_of_zeroFree). Route: riemannHypothesis_of_renormalized; a door on riemannHypothesis_of_renormalized.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-connections-wire-riemannhypothesis-of-regularizedl-ne-zero-renormalized
+  - id: RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
+    name: RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ n : ℕ, 4 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ)) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` from photon-free positivity `PFLevel n` at every integer level `n ≥ 4`. Proof path: rh_of_allLevels (photon-free positivity at every integer level `n ≥ 2` implies RH) — the levels `2` and `3` lie in the band `(1, 7/2]` (pfLevel_of_le_seven_halves), so only `n ≥ 4` is left. Route: rh_of_allLevels; a door on rh_of_allLevels.
+    source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
+    receipts: []
+    blueprint: thm:rh-levelthree-band-wire-riemannhypothesis-of-pflevel-ge-four

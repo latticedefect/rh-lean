@@ -1,0 +1,29 @@
+{
+ "unit": "unit60",
+ "why": "Tom 2026-11-10 ('so fucking do it'): unit 60 files intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean, eight doors that put the newly frozen results of units 53, 55 and 59 on routes: the null-window route from the absence of each object its analysis produces, the rung route from its bottom rung, the photon routes from zero-freeness of regularizedL, and rh_of_allLevels from the levels n ≥ 4.",
+ "tom": "Tom 2026-11-10: 'so fucking do it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov10.RouteDoors",
+   "file": "plans_2026-11-10/route_doors/RouteDoors.lean",
+   "why": "the doors of the null-window, rung, photon and band results"
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [
+  "dag/triage/u60_route_doors.tsv"
+ ],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY",
+  "HELPER"
+ ],
+ "review": [
+  "dag/triage/docstrings_u60.tsv"
+ ],
+ "chapter": "c64_unit60_route_doors",
+ "title": "Unit 60: the doors of the null-window, rung, photon and band results (2026-11-10)",
+ "intro": "From intake/raw plans\\_2026-11-10 route\\_doors. Eight doors, each applying sealed statements, so that the results of the null-window analysis, the rung maps, the photon towers and the band $(1, 7/2]$ are on routes."
+}

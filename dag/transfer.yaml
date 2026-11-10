@@ -25261,3 +25261,35 @@ transfers:
     node: RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves
     stage: verified
     note: "unit59 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit59): `theorem solution : type_of% @RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves_vendored`, compiled once in module Vendor.Nov10.BandLevel; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector"
+    node: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_euler_lagrange_null_vector
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector"
+    node: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_critical_null_vector
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton"
+    node: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_route1_skeleton
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.Wire.riemannHypothesis_of_rungMap_two"
+    node: RH_Connections_Wire_riemannHypothesis_of_rungMap_two
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.Wire.riemannHypothesis_of_rungMap_two_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le"
+    node: RH_Connections_Wire_riemannHypothesis_of_xiZeros_re_le
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero"
+    node: RH_Connections_Wire_riemannHypothesis_of_regularizedL_ne_zero
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized"
+    node: RH_Connections_Wire_riemannHypothesis_of_regularizedL_ne_zero_renormalized
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean@9e6d9f73 (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean) :: RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four"
+    node: RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
+    stage: verified
+    note: "unit60 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit60): `theorem solution : type_of% @RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four_vendored`, compiled once in module Vendor.Nov10.RouteDoors; lake build ok"
