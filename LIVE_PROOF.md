@@ -51,6 +51,13 @@ Tom: "stitch to close Riemann with sorry and let a sonnet find it". Source: `int
     one node, its solution the vendored theorem (`Vendor/Nov08/Lvl3*`, 32 modules, the kernel checks compiled once in `lake build`),
     axioms the trio. Not on the route to the root: `FinalCheck` is unchanged (`sorryAx` from `widen_core`, open for every `n`), and
     `dag/ROUTES.md` lists the node as loose.
+  - **Level 3 on the route to the root, 2026-11-09 (unit 52 and the closing line of `widen_core`; Tom: "Freeze it"; plan
+    `dag/plans/2026-11-09_intake_proof_path.md`, move 1.1).** The frozen `widen_core` is now a composition:
+    `RH.Stitch.TransferStep.widen_core_of_ge_three` (the step at every `n ≥ 2` from the step at every `n ≥ 3`; its case `n = 2`
+    is `widen_core_two`, from `pfLevel_three_kernel` through `widen_core_iff`) applied to the open statement
+    `RH.Stitch.TransferStep.widen_core_ge_three`, the step for `n ≥ 3`. `lake build FinalCheck` prints the same axiom line
+    (`[propext, sorryAx, Classical.choice, Quot.sound]`); `dag/ROUTES.md` §1 names `widen_core_ge_three` as the one open
+    statement the root reaches, and `RH.LevelThree` is used by a route.
 
 **Counts (updated after unit 16).** 611 frozen statements; 605 sealed (605 `sealed/` tags); **6 open**: the four
 RH-strength ones below, plus Connes–Consani's published Theorems 7 and 11 (`RH.Thesis.CC.Skel.sonin_trace_identity` N1,
