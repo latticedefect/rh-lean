@@ -1,0 +1,64 @@
+file	theorem	verdict	match	route	role	evidence
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.integrable_sq_window	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.integrable_abs_window	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.autocorr_abs_le	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.autocorr_shell_eq_zero	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.primeComb_shell	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.sq_setIntegral_abs_le	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.sq_integral_abs_le_shell	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.abs_cosTransform_le	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.low_le	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.arch_lower	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.weilForm_shell	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.weilForm_shell_margin	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.quad_nonneg_iff	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.isWindow_mono	IN_DAG	RH.NaturalOfMeasure.isWindow_mono (Theorems.Thm_RH_NaturalOfMeasure_isWindow_mono)	-	-	the preparation run matched it to the frozen statement with the binders reordered (not re-run here); stays in the vendored module, no node
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.ShellWindow	NEW	-	riemannHypothesis_of_widen_core	definition named by the node statement	a definition: bundled with the node by the closure of its statement
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.CrossBound	NEW	-	riemannHypothesis_of_widen_core	definition named by the node statement	a definition: bundled with the node by the closure of its statement
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.crossBound_of_posAt	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.posAt_of_crossBound_split	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shellWidth	HELPER	-	-	-	a definition only helper lemmas use; stays in the vendored module
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shellLog	HELPER	-	-	-	a definition only helper lemmas use; stays in the vendored module
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shellMargin	HELPER	-	-	-	a definition only helper lemmas use; stays in the vendored module
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.margin_two_mul_shellWidth	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shellWidth_pos	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shellWidth_lt_log_two	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.margin_two_mul_shellWidth_le	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.margin_shellLog_ge	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.one_le_shellLog	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.margin_sub_log_ge	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.margin_log_le_sqrt	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.margin_vonMangoldt_term_le	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shellMargin_pos	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_poleMoment_add	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_poleMoment_sub	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_poleMoment_sub_fun	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_isWindow_mono	IN_DAG	RH.NaturalOfMeasure.isWindow_mono (Theorems.Thm_RH_NaturalOfMeasure_isWindow_mono)	-	-	the preparation run matched it to the frozen statement with the binders reordered (not re-run here); stays in the vendored module, no node
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_isWindow_add	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_isWindow_sub	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_cut	HELPER	-	-	-	a definition only helper lemmas use; stays in the vendored module
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_cut_smooth	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_cut_even	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_cut_one	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_cut_zero	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_cut_mul_window	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_sub_cut_window	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_sub_cut_inner	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell	HELPER	-	-	-	a definition only helper lemmas use; stays in the vendored module
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_smooth	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_even	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_nonneg	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_pos_center	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_zero	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shellPhi	HELPER	-	-	-	a definition only helper lemmas use; stays in the vendored module
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shellPhi_dist	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shellPhi_zero	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_window	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.split_shell_pole_pos	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shell_split	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shell_pos	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.shell_nonneg	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.posAt_succ_iff_crossBound	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.crossBound_of_relative	HELPER	-	-	-	stays in the vendored module, no node: no composition on a route applies it
+intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean	RH.Connections.WidenShell.widen_core_of_crossBound	NEW	-	riemannHypothesis_of_widen_core	the door's hypothesis at n ≥ 10^10, from the cross-term inequality; the statement the shell door applies	the file compiles at the pin with no error; propext, Classical.choice, Quot.sound (checked 2026-11-09)

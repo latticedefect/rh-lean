@@ -25081,3 +25081,19 @@ transfers:
     node: RH_RungRoute_rungMap_all
     stage: verified
     note: "the rung route's input reduced to the root (plan dag/plans/2026-11-09_intake_proof_path.md, move 1.4; Tom 2026-11-09: 'Do both'): RH.Connections.rungMap_all_iff_rh (unit 55) applied to RH.riemann_hypothesis; not generated from a source; carries sorryAx through the open statement the root rests on until it closes"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.widen_core_of_crossBound"
+    node: RH_Connections_WidenShell_widen_core_of_crossBound
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.widen_core_of_crossBound_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.ShellWindow"
+    node: def:Def_RH_Connections_WidenShell
+    stage: verified
+    note: "unit56 Def bundle (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit56; removed from Vendor.Nov08.WidenShell by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.CrossBound"
+    node: def:Def_RH_Connections_WidenShell
+    stage: verified
+    note: "unit56 Def bundle (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit56; removed from Vendor.Nov08.WidenShell by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean@a475a979 (whole file; commit a475a979, the shell door: RH from the step below 10^10 and the cross-term inequality from 10^10) (intake copy intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean) :: RH.Connections.WidenShell.riemannHypothesis_of_crossBound"
+    node: RH_Connections_WidenShell_riemannHypothesis_of_crossBound
+    stage: verified
+    note: "unit57 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit57): `theorem solution : type_of% @RH.Connections.WidenShell.riemannHypothesis_of_crossBound_vendored`, compiled once in module Vendor.Nov09.ShellDoor; lake build ok"

@@ -32538,3 +32538,19 @@ nodes:
     source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.allLevels_iff_rh @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
     receipts: []
     blueprint: thm:rh-connections-alllevels-iff-rh
+  - id: RH_Connections_WidenShell_widen_core_of_crossBound
+    name: RH.Connections.WidenShell.widen_core_of_crossBound
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (hn : 10 ^ 10 ≤ n) (h : RH.Thesis.Transfer.PFLevel (n : ℝ)) (hC : CrossBound n) (g : ℝ → ℝ) (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) : 0 ≤ weilForm (n : ℝ) g`. The widening step at `n ≥ 10¹⁰` from the cross-term inequality: for a natural number `n` with `10 ^ 10 ≤ n`, `PFLevel n` and `CrossBound n`, `0 ≤ weilForm n g` for every window `g` of level `n + 1` with zero pole moment. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — that door's hypothesis at `n ≥ 10¹⁰`, reduced to the cross-term inequality between the level-`n` windows and the shell windows; the shell door applies it. Route: riemannHypothesis_of_widen_core; the door's hypothesis at n ≥ 10^10, from the cross-term inequality; the statement the shell door applies.
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.widen_core_of_crossBound @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-widen-core-of-crossbound
+  - id: RH_Connections_WidenShell_riemannHypothesis_of_crossBound
+    name: RH.Connections.WidenShell.riemannHypothesis_of_crossBound
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hlow : ∀ n : ℕ, 3 ≤ n → n < 10 ^ 10 → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) (hC : ∀ n : ℕ, 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → CrossBound n) : _root_.RiemannHypothesis`. RH from the shell route: if the widening step holds at every natural number `n` with `3 ≤ n < 10 ^ 10` (given `PFLevel n`, `0 ≤ weilForm n g` for every window `g` of level `n + 1` with zero pole moment), and `CrossBound n` holds at every `n ≥ 10 ^ 10` with `PFLevel n`, then Mathlib's `RiemannHypothesis` holds. Proof path: the shell route, a door of its own — riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) applied to widen_core_of_ge_three and, from `10 ^ 10` on, to widen_core_of_crossBound; its two hypotheses are what the route leaves. Route: riemannHypothesis_of_crossBound; the door of the shell route: RH from the step below 10^10 and the cross-term inequality from 10^10.
+    source: "intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean (whole file; commit a475a979, the shell door: RH from the step below 10^10 and the cross-term inequality from 10^10) :: RH.Connections.WidenShell.riemannHypothesis_of_crossBound @ a475a979 (intake copy intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean; unit57)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-riemannhypothesis-of-crossbound

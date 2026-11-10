@@ -46,6 +46,7 @@ import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_CascadeBridge
 import Definitions.Def_RH_ConnectWeil
 import Definitions.Def_RH_Connections_NullWindow
+import Definitions.Def_RH_Connections_WidenShell
 import Definitions.Def_RH_CosetConditions
 import Definitions.Def_RH_DLadder
 import Definitions.Def_RH_DLadderFour
