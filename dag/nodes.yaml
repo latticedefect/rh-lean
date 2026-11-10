@@ -32634,3 +32634,11 @@ nodes:
     source: "NEW statement, no frozen source declaration: a DAG composition (Tom 2026-11-10: 'wire them in'), the live path's open statement in the form of the Hodge index condition on the Weil form: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Paths.WeilHodge.rh_iff_weilHodgeIndex"
     receipts: []
     blueprint: thm:rh-connections-wire-widen-core-iff-weilhodgeindex
+  - id: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_null_vector_ge_three
+    name: RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_null_vector_ge_three
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hno : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → PosAt n ystar → (∀ y, ystar < y → ¬ PosAt n y) → ∀ gs : ℝ → ℝ, ¬ IsNullVector n ystar gs) : _root_.RiemannHypothesis`. Mathlib's `RiemannHypothesis` follows if, for every natural number `n ≥ 3` with photon-free positivity at level `n` (`PFLevel n`), no critical level `y*` with `n ≤ y* ≤ n + 1` (`PosAt n y*`, and `¬ PosAt n y` for every `y > y*`) has a function `g*` with `IsNullVector n y* g*`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis for `n ≥ 3` only: the step at `n` from the absence of a null vector by widen_core_of_no_null_vector, the case `n = 2` by widen_core_of_ge_three from level 3.
+    source: "NEW statement, no frozen source declaration: a DAG composition (Tom 2026-11-10: 'wire them in', 'Yes, next'), the null-window door on the live path's open statement for n ≥ 3: RH.Stitch.riemannHypothesis_of_widen_core, RH.Stitch.TransferStep.widen_core_of_ge_three and RH.Connections.NullWindow.widen_core_of_no_null_vector composed"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-wire-riemannhypothesis-of-no-null-vector-ge-three

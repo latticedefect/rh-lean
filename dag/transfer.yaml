@@ -25145,3 +25145,7 @@ transfers:
     node: RH_Connections_Wire_widen_core_iff_weilHodgeIndex
     stage: verified
     note: "the live path's open statement wired to the Hodge index condition on the Weil form (Tom 2026-11-10: 'wire them in'): RH.ConnectLeeYang.widen_core_iff_riemannHypothesis composed with RH.Paths.WeilHodge.rh_iff_weilHodgeIndex; not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: (none — DAG composition) :: P2MW.S_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_null_vector_ge_three.solution
+    node: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_null_vector_ge_three
+    stage: verified
+    note: "the null-window door wired onto the live path's open statement (Tom 2026-11-10: 'wire them in', 'Yes, next'): riemannHypothesis_of_widen_core (widen_core_of_ge_three (widen_core_of_no_null_vector …)); not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
