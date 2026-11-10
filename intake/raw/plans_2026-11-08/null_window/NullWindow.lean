@@ -10,6 +10,7 @@
 import Mathlib
 import Definitions.Def_RH_Thesis_WeilForm
 import Definitions.Def_RH_Thesis_Transfer
+import Definitions.Def_RH_ConnectWeil
 import Theorems.Thm_RH_Paths_FirstFailure_first_failure
 import Theorems.Thm_RH_Thesis_CC_integrable_mul_cont
 import Theorems.Thm_RH_Bet_integrableOn_sq_arch
@@ -33,15 +34,13 @@ namespace RH.Connections.NullWindow
 
 /-! ## The Weil form is a quadratic form on windows -/
 
-/-- The cross-correlation `C_{g,h}(u) = ∫ g(w) h(w + u) dw`. -/
-noncomputable def cross (g h : ℝ → ℝ) (u : ℝ) : ℝ := ∫ w, g w * h (w + u)
-
-/-- The polarised Weil form: `B_x(g, h) = 2 M₀(g) M₀(h) + (1/π) ∫₀^∞ ĝ ĥ k − Σ_{n ≤ x} Λ(n) n^{-1/2} (C_{g,h} + C_{h,g})(log n)`. -/
+/-- The polarised Weil form: `B_x(g, h) = 2 M₀(g) M₀(h) + (1/π) ∫₀^∞ ĝ ĥ k − Σ_{n ≤ x} Λ(n) n^{-1/2} (C_{g,h} + C_{h,g})(log n)`, with
+`C_{g,h}(u) = ∫ g(w) h(w + u) dw` (`RH.ConnectWeil.crossAutocorr`). -/
 noncomputable def weilB (x : ℝ) (g h : ℝ → ℝ) : ℝ :=
   2 * poleMoment g * poleMoment h
     + (1 / Real.pi) * (∫ τ in Ioi (0 : ℝ), cosTransform g τ * cosTransform h τ * archKernel τ)
     - ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-        (cross g h (Real.log (n : ℝ)) + cross h g (Real.log (n : ℝ)))
+        (RH.ConnectWeil.crossAutocorr g h (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr h g (Real.log (n : ℝ)))
 
 variable {y : ℝ} {g h : ℝ → ℝ}
 
@@ -75,8 +74,8 @@ lemma integrable_shift_mul (hg : IsWindow y g) (hh : IsWindow y h) (u : ℝ) :
 
 lemma autocorr_add (hg : IsWindow y g) (hh : IsWindow y h) (c u : ℝ) :
     autocorr (fun w => g w + c * h w) u
-      = autocorr g u + c * (cross g h u + cross h g u) + c ^ 2 * autocorr h u := by
-  unfold autocorr cross
+      = autocorr g u + c * (RH.ConnectWeil.crossAutocorr g h u + RH.ConnectWeil.crossAutocorr h g u) + c ^ 2 * autocorr h u := by
+  unfold autocorr RH.ConnectWeil.crossAutocorr
   have hgg := integrable_shift_mul hg hg u
   have hgh := integrable_shift_mul hg hh u
   have hhg := integrable_shift_mul hh hg u
@@ -160,7 +159,7 @@ theorem weilForm_add (x : ℝ) (hg : IsWindow y g) (hh : IsWindow y h) (c : ℝ)
     rw [e1, e2, integral_const_mul, integral_const_mul]
   have hprime : primeComb x (fun w => g w + c * h w)
       = primeComb x g + c * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-          (cross g h (Real.log (n : ℝ)) + cross h g (Real.log (n : ℝ))) + c ^ 2 * primeComb x h := by
+          (RH.ConnectWeil.crossAutocorr g h (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr h g (Real.log (n : ℝ))) + c ^ 2 * primeComb x h := by
     unfold primeComb
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun n _ => ?_)
@@ -291,9 +290,9 @@ lemma continuous_autocorr (hg : IsWindow y g) : Continuous (fun u => autocorr g 
     (Filter.Eventually.of_forall fun w => by
       have := hg.smooth.continuous; fun_prop)
 
-lemma continuous_cross (hg : IsWindow y g) (hh : IsWindow y h) : Continuous (fun u => cross g h u) := by
+lemma continuous_cross (hg : IsWindow y g) (hh : IsWindow y h) : Continuous (fun u => RH.ConnectWeil.crossAutocorr g h u) := by
   obtain ⟨M, hM0, hM⟩ := window_bound hh
-  unfold cross
+  unfold RH.ConnectWeil.crossAutocorr
   refine continuous_of_dominated (bound := fun w => |g w| * M)
     (fun u => (integrable_shift_mul hg hh u).aestronglyMeasurable)
     (fun u => Filter.Eventually.of_forall fun w => by
@@ -494,9 +493,9 @@ lemma abs_decay_bound {G : ℝ → ℝ} {C a b : ℝ} (hC : 0 ≤ C) (ha : 0 ≤
   linarith
 
 lemma continuousAt_cross_dil_left (hg : IsWindow y g) (hh : IsWindow y h) (u : ℝ) :
-    ContinuousAt (fun lam => cross (dil lam g) h u) 1 := by
+    ContinuousAt (fun lam => RH.ConnectWeil.crossAutocorr (dil lam g) h u) 1 := by
   obtain ⟨M, hM0, hM⟩ := window_bound hg
-  unfold cross dil
+  unfold RH.ConnectWeil.crossAutocorr dil
   have hgc := hg.smooth.continuous
   have hhc := hh.smooth.continuous
   refine continuousAt_of_dominated (bound := fun w => M * |h (w + u)|) ?_ ?_ ?_ ?_
@@ -513,9 +512,9 @@ lemma continuousAt_cross_dil_left (hg : IsWindow y g) (hh : IsWindow y h) (u : �
       (hgc.continuousAt.comp (continuousAt_const.div continuousAt_id one_ne_zero)).mul continuousAt_const
 
 lemma continuousAt_cross_dil_right (hg : IsWindow y g) (hh : IsWindow y h) (u : ℝ) :
-    ContinuousAt (fun lam => cross h (dil lam g) u) 1 := by
+    ContinuousAt (fun lam => RH.ConnectWeil.crossAutocorr h (dil lam g) u) 1 := by
   obtain ⟨M, hM0, hM⟩ := window_bound hg
-  unfold cross dil
+  unfold RH.ConnectWeil.crossAutocorr dil
   have hgc := hg.smooth.continuous
   have hhc := hh.smooth.continuous
   refine continuousAt_of_dominated (bound := fun w => |h w| * M) ?_ ?_ ?_ ?_
@@ -586,7 +585,7 @@ theorem tendsto_weilB_dil (hg : IsWindow y g) (hh : IsWindow y h) (x : ℝ) :
   have h2 := continuousAt_archCross_dil hg hh
   have hd1 : dil 1 g = g := by funext w; simp [dil]
   have h3 : ContinuousAt (fun lam => ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-      (cross (dil lam g) h (Real.log (n : ℝ)) + cross h (dil lam g) (Real.log (n : ℝ)))) 1 :=
+      (RH.ConnectWeil.crossAutocorr (dil lam g) h (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr h (dil lam g) (Real.log (n : ℝ)))) 1 :=
     tendsto_finsetSum _ (fun n _ => continuousAt_const.mul
       ((continuousAt_cross_dil_left hg hh _).add (continuousAt_cross_dil_right hg hh _)))
   have h2' := h2.tendsto
@@ -949,8 +948,8 @@ lemma integrableOn_cos_arch (hg : IsWindow y g) :
   exact (mul_le_mul_of_nonneg_left hk2 (abs_nonneg _)).trans (abs_decay_bound hC0 hK₁0 (by norm_num) hC hu0)
 
 lemma abs_cross_le_left (hf : IsWindow y f) {M : ℝ} (hM : ∀ w, |φ w| ≤ M) (u : ℝ) :
-    |cross f φ u| ≤ M * ∫ w, |f w| := by
-  unfold cross
+    |RH.ConnectWeil.crossAutocorr f φ u| ≤ M * ∫ w, |f w| := by
+  unfold RH.ConnectWeil.crossAutocorr
   have : ‖∫ w, f w * φ (w + u)‖ ≤ ∫ w, M * |f w| :=
     norm_integral_le_of_norm_le ((integrable_abs_window hf).const_mul M)
     (Filter.Eventually.of_forall fun w => by
@@ -958,8 +957,8 @@ lemma abs_cross_le_left (hf : IsWindow y f) {M : ℝ} (hM : ∀ w, |φ w| ≤ M)
   rwa [integral_const_mul, Real.norm_eq_abs] at this
 
 lemma abs_cross_le_right (hf : IsWindow y f) {M : ℝ} (hM : ∀ w, |φ w| ≤ M) (u : ℝ) :
-    |cross φ f u| ≤ M * ∫ w, |f w| := by
-  unfold cross
+    |RH.ConnectWeil.crossAutocorr φ f u| ≤ M * ∫ w, |f w| := by
+  unfold RH.ConnectWeil.crossAutocorr
   have hshift : (∫ w, |f (w + u)|) = ∫ w, |f w| := integral_add_right_eq_self (fun w => |f w|) u
   have : ‖∫ w, φ w * f (w + u)‖ ≤ ∫ w, M * |f (w + u)| :=
     norm_integral_le_of_norm_le (((integrable_abs_window hf).comp_add_right u).const_mul M)
@@ -980,7 +979,7 @@ lemma abs_weilB_le (hf : IsWindow y f) (hφ : IsWindow y φ) (x : ℝ) {M : ℝ}
     rw [Real.norm_eq_abs, mul_assoc, abs_mul]
     exact mul_le_mul_of_nonneg_right (abs_cosTransform_window_le hf τ) (abs_nonneg _)
   have hcomb : |∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-      (cross f φ (Real.log (n : ℝ)) + cross φ f (Real.log (n : ℝ)))|
+      (RH.ConnectWeil.crossAutocorr f φ (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr φ f (Real.log (n : ℝ)))|
       ≤ RH.Thesis.Fib.combWeight x * (2 * M * ∫ w, |f w|) := by
     unfold RH.Thesis.Fib.combWeight
     rw [Finset.sum_mul]
@@ -991,7 +990,7 @@ lemma abs_weilB_le (hf : IsWindow y f) (hφ : IsWindow y φ) (x : ℝ) {M : ℝ}
     refine mul_le_mul_of_nonneg_left ?_ hΛ
     have h1 := abs_cross_le_left hf hM (Real.log m)
     have h2 := abs_cross_le_right hf hM (Real.log m)
-    have h3 := abs_add_le (cross f φ (Real.log m)) (cross φ f (Real.log m))
+    have h3 := abs_add_le (RH.ConnectWeil.crossAutocorr f φ (Real.log m)) (RH.ConnectWeil.crossAutocorr φ f (Real.log m))
     linarith
   unfold weilB
   have hpi : 0 < 1 / Real.pi := by positivity
@@ -1003,7 +1002,7 @@ lemma abs_weilB_le (hf : IsWindow y f) (hφ : IsWindow y φ) (x : ℝ) {M : ℝ}
   set A := 2 * poleMoment f * poleMoment φ
   set Bq := 1 / Real.pi * ∫ τ in Ioi (0 : ℝ), cosTransform f τ * cosTransform φ τ * archKernel τ
   set Cq := ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) *
-      (cross f φ (Real.log (n : ℝ)) + cross φ f (Real.log (n : ℝ)))
+      (RH.ConnectWeil.crossAutocorr f φ (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr φ f (Real.log (n : ℝ)))
   have key : |A + Bq - Cq| ≤ |A| + |Bq| + |Cq| :=
     abs_le.mpr ⟨by linarith [neg_abs_le A, neg_abs_le Bq, le_abs_self Cq],
       by linarith [le_abs_self A, le_abs_self Bq, neg_abs_le Cq]⟩
@@ -1240,7 +1239,7 @@ lemma gap_transfer {x c₀ : ℝ} (hc₀ : 0 < c₀)
   rw [weilForm_add x hf hφ (-c), integral_sq_add_window hf hφ (-c)] at hyp
   have hI : |∫ w, f w * φ w| ≤ M * J := by
     have := abs_cross_le_left hf hM 0
-    simp only [cross, add_zero] at this
+    simp only [RH.ConnectWeil.crossAutocorr, add_zero] at this
     exact this.trans (mul_le_mul_of_nonneg_left hJf hM0)
   have hB : |weilB x f φ| ≤ 2 * |poleMoment φ| + J * Zφ := by
     have := abs_weilB_le hf hφ x hM
@@ -2254,7 +2253,7 @@ lemma abs_integral_mul_arch_le {b c : ℝ → ℝ} {t : ℝ} (ht : 0 < t)
   rw [integral_div, integral_const_mul, e3, integral_const_mul, integral_const_mul, Real.norm_eq_abs] at hmain
   exact hmain
 
-/-- **The archimedean cross term passes to the limit**: under the hypotheses of `tendsto_arch_of_spectral`, for a window
+/-- **The archimedean RH.ConnectWeil.crossAutocorr term passes to the limit**: under the hypotheses of `tendsto_arch_of_spectral`, for a window
 `h` of the same level, `a ĥ k` is integrable on `(0, ∞)` and `∫₀^∞ â_j ĥ k → ∫₀^∞ a ĥ k`. -/
 lemma tendsto_arch_cross {f : ℕ → ℝ → ℝ} (hf : ∀ i, IsWindow y (f i)) (hh : IsWindow y h) {a : ℝ → ℝ}
     (hpt : ∀ τ, Tendsto (fun i => cosTransform (f i) τ) atTop (𝓝 (a τ)))
@@ -2438,8 +2437,8 @@ lemma subseq_unif (hy : 1 < y) {g : ℕ → ℝ → ℝ} (hg : ∀ k, IsWindow y
   refine ⟨ψ, hψ, fun T hT ε hε => ?_⟩
   exact uniform_cauchy_of_rat (F := fun j τ => cosTransform (g (ψ j)) τ) (mul_nonneg hlog (by linarith)) hLip hq hT hε
 
-lemma cross_swap (f h : ℝ → ℝ) (u : ℝ) : cross h f u = ∫ v, f v * h (v - u) := by
-  unfold cross
+lemma cross_swap (f h : ℝ → ℝ) (u : ℝ) : RH.ConnectWeil.crossAutocorr h f u = ∫ v, f v * h (v - u) := by
+  unfold RH.ConnectWeil.crossAutocorr
   have := integral_add_right_eq_self (μ := volume) (fun v => f v * h (v - u)) u
   simp only [add_sub_cancel_right] at this
   rw [← this]; congr 1; funext w; ring
@@ -2456,11 +2455,11 @@ lemma tendsto_weilB_of_l2 {x : ℝ} {f : ℕ → ℝ → ℝ} (hf : ∀ j, IsWin
   have hP := tendsto_poleMoment_of_l2 hf hgs hsupp hlim
   have hcos := tendsto_cosTransform_of_l2 hf hgs hsupp hlim
   have harch := (tendsto_arch_cross hf hh hcos hspec).2
-  have hl : ∀ u, Tendsto (fun j => cross (f j) h u) atTop (𝓝 (cross gs h u)) := fun u => by
-    unfold cross
+  have hl : ∀ u, Tendsto (fun j => RH.ConnectWeil.crossAutocorr (f j) h u) atTop (𝓝 (RH.ConnectWeil.crossAutocorr gs h u)) := fun u => by
+    unfold RH.ConnectWeil.crossAutocorr
     exact tendsto_integral_mul_of_l2 hfmem hgs (φ := fun w => h (w + u))
       (hhmem.comp_measurePreserving (measurePreserving_add_right volume u)) hlim
-  have hr : ∀ u, Tendsto (fun j => cross h (f j) u) atTop (𝓝 (cross h gs u)) := fun u => by
+  have hr : ∀ u, Tendsto (fun j => RH.ConnectWeil.crossAutocorr h (f j) u) atTop (𝓝 (RH.ConnectWeil.crossAutocorr h gs u)) := fun u => by
     simp only [cross_swap]
     exact tendsto_integral_mul_of_l2 hfmem hgs (φ := fun w => h (w - u))
       (hhmem.comp_measurePreserving (measurePreserving_sub_right volume u)) hlim
