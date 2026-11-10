@@ -1,0 +1,3 @@
+file	theorem	verdict	match	route	role	evidence
+intake/raw/plans_2026-11-10/band_level/BandLevel.lean	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	NEW	-	rh_of_allLevels	the whole Weil form nonnegative on the band (1, 7/2]	applies the vendored band reduction with the kernel-checked block; propext, Classical.choice, Quot.sound
+intake/raw/plans_2026-11-10/band_level/BandLevel.lean	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	NEW	-	riemannHypothesis_of_widen_core	photon-free positivity on the band (1, 7/2]	from weilForm_nonneg_of_le_seven_halves; propext, Classical.choice, Quot.sound

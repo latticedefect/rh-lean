@@ -255,9 +255,13 @@ elif STEP == 'record':
     cfg = json.load(open(CFGP)); T = triage(); MOD = {m['module']: m for m in cfg['modules']}; tom = SPEC['tom']
     def q(s): return s.replace('\\', '\\\\').replace('"', '\\"')
     nodes = []; trans = []; labs = {}
+    # 2026-11-10 (Tom: "wire them in"): a unit re-run with more nodes registers only the new ones; a node already in the
+    # registry keeps its entry and ledger row (the chapter is rewritten with every node)
+    REG = open(f'{REPO}/dag/nodes.yaml', encoding='utf-8').read()
     for n in cfg['nodes']:
         m = MOD[n['module']]; nid = n.get('id', n['rh'].replace('.', '_')); th = open(f'{REPO}/Theorems/Thm_{nid}.lean', encoding='utf-8').read()
         lab = re.search(r'@\[blueprint "([^"]+)"', th).group(1); labs[n['rh']] = lab
+        if f'\n  - id: {nid}\n' in REG or REG.startswith(f'  - id: {nid}\n'): continue
         sig = re.search(r'^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma) \S+(.*?):= by ' + ('sorry' if n.get('open') else 'p2m_exact_reverting'), th, re.S | re.M).group(1)
         sig = ' '.join(sig.split()).replace('`', "'")
         role = T.get(n['src'], [''] * 6, file=MOD[n['module']]['file']); rv = review().get(n['src'], {})
@@ -267,9 +271,11 @@ elif STEP == 'record':
         if n.get('open'): continue   # unit 44: an open statement has no solution, so no ledger row (widen_core)
         trans.append(f"  - source: \"{q(m['plan'])}@{m['plan_commit']} {q(m['section'])} (intake copy {q(m['plan'])}) :: {q(n['src'])}\"\n    node: {nid}\n    stage: verified\n"
                      f"    note: \"{U} node ({q(tom)}); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py {U}): `theorem solution : type_of% @{q(n['rh'])}_vendored`, compiled once in module {'Vendor.' + '.'.join(n['module'].split('.')[1:])}; lake build ok\"\n")
+    LEDGER = open(f'{REPO}/dag/transfer.yaml', encoding='utf-8').read()
     for b, v in cfg['external_bundles'].items():
         for mm, name in v['decls']:
             m = MOD[mm]
+            if f':: {q(name)}"\n    node: def:{b}\n' in LEDGER: continue   # 2026-11-10: a re-run keeps the bundle's existing rows
             trans.append(f"  - source: \"{q(m['plan'])}@{m['plan_commit']} {q(m['section'])} (intake copy {q(m['plan'])}) :: {q(name)}\"\n    node: def:{b}\n    stage: verified\n"
                          f"    note: \"{U} Def bundle ({q(tom)}); cut verbatim by scripts/pipeline/stubs_plan.py --units {U}; removed from {'Vendor.' + '.'.join(mm.split('.')[1:])} by vendor.py, which imports the bundle\"\n")
     open(f'{REPO}/dag/nodes.yaml', 'a', encoding='utf-8').write(''.join(nodes)); open(f'{REPO}/dag/transfer.yaml', 'a', encoding='utf-8').write(''.join(trans))

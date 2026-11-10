@@ -38,6 +38,66 @@
  "nodes": [
   {
    "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.autocorr_shell_eq_zero",
+   "rh": "RH.Connections.WidenShell.autocorr_shell_eq_zero",
+   "id": "RH_Connections_WidenShell_autocorr_shell_eq_zero"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.primeComb_shell",
+   "rh": "RH.Connections.WidenShell.primeComb_shell",
+   "id": "RH_Connections_WidenShell_primeComb_shell"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.weilForm_shell",
+   "rh": "RH.Connections.WidenShell.weilForm_shell",
+   "id": "RH_Connections_WidenShell_weilForm_shell"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.weilForm_shell_margin",
+   "rh": "RH.Connections.WidenShell.weilForm_shell_margin",
+   "id": "RH_Connections_WidenShell_weilForm_shell_margin"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.crossBound_of_posAt",
+   "rh": "RH.Connections.WidenShell.crossBound_of_posAt",
+   "id": "RH_Connections_WidenShell_crossBound_of_posAt"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.posAt_of_crossBound_split",
+   "rh": "RH.Connections.WidenShell.posAt_of_crossBound_split",
+   "id": "RH_Connections_WidenShell_posAt_of_crossBound_split"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.shell_split",
+   "rh": "RH.Connections.WidenShell.shell_split",
+   "id": "RH_Connections_WidenShell_shell_split"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.shell_nonneg",
+   "rh": "RH.Connections.WidenShell.shell_nonneg",
+   "id": "RH_Connections_WidenShell_shell_nonneg"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell",
+   "rh": "RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell",
+   "id": "RH_Connections_WidenShell_posAt_succ_iff_crossBound_of_shell"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
+   "src": "RH.Connections.WidenShell.posAt_succ_iff_crossBound",
+   "rh": "RH.Connections.WidenShell.posAt_succ_iff_crossBound",
+   "id": "RH_Connections_WidenShell_posAt_succ_iff_crossBound"
+  },
+  {
+   "module": "Plans.Nov08.WidenShell",
    "src": "RH.Connections.WidenShell.widen_core_of_crossBound",
    "rh": "RH.Connections.WidenShell.widen_core_of_crossBound",
    "id": "RH_Connections_WidenShell_widen_core_of_crossBound"
@@ -49,7 +109,17 @@
   "RH.Connections.NullWindow.IsNullVector": "Def_RH_Connections_NullWindow"
  },
  "docstrings": {
-  "RH.Connections.WidenShell.widen_core_of_crossBound": "The widening step at `n ≥ 10¹⁰` from the cross-term inequality: for a natural number `n` with `10 ^ 10 ≤ n`, `PFLevel n` and `CrossBound n`, `0 ≤ weilForm n g` for every window `g` of level `n + 1` with zero pole moment. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — that door's hypothesis at `n ≥ 10¹⁰`, reduced to the cross-term inequality between the level-`n` windows and the shell windows; the shell door applies it."
+  "RH.Connections.WidenShell.widen_core_of_crossBound": "The widening step at `n ≥ 10¹⁰` from the cross-term inequality: for a natural number `n` with `10 ^ 10 ≤ n`, `PFLevel n` and `CrossBound n`, `0 ≤ weilForm n g` for every window `g` of level `n + 1` with zero pole moment. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — that door's hypothesis at `n ≥ 10¹⁰`, reduced to the cross-term inequality between the level-`n` windows and the shell windows; the shell door applies it.",
+  "RH.Connections.WidenShell.primeComb_shell": "If a window `g` of some level vanishes off `r ≤ |w| ≤ R` with `R − r < log 2` and `log(n − 1) < 2r` (`n ≥ 2`), then `|primeComb n g| ≤ Λ(n)/√n · ∫ g²`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: on a shell window the prime comb meets only the term `n`.",
+  "RH.Connections.WidenShell.autocorr_shell_eq_zero": "A function vanishing off `r ≤ |w| ≤ R` has `autocorr g u = 0` for every `u` with `R − r < u < 2r`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: why the prime comb of a shell window has one term.",
+  "RH.Connections.WidenShell.weilForm_shell": "For `n ≥ 2` and a pole-free window `e` vanishing off `r ≤ |w| ≤ R` with `0 < r ≤ R`, `R − r < log 2`, `log(n − 1) < 2r`, and every cutoff `T ≥ 2`: `(−5.39 + ½ log(T/2) − ½ log(T/2) · T · 2(R − r)/π − 2Λ(n)/√n) ∫ e² ≤ weilForm n e`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the Weil form of a shell window, bounded below by the archimedean kernel above the cutoff and the one prime term.",
+  "RH.Connections.WidenShell.weilForm_shell_margin": "Under the hypotheses of weilForm_shell with `r < R` and `ℓ = log(1/(2(R − r))) ≥ 1`: `(½(ℓ − log ℓ) − 5.39 − 1/π − 2Λ(n)/√n) ∫ e² ≤ weilForm n e`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the shell bound with the cutoff chosen, an explicit margin growing like `½ log n`.",
+  "RH.Connections.WidenShell.shell_nonneg": "For `n ≥ 10^10`, `0 ≤ weilForm n e` for every shell window `e` at step `n` (`ShellWindow n e`). Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the shell's self-term is nonnegative, so only its coupling to level `n` is left.",
+  "RH.Connections.WidenShell.shell_split": "For `n ≥ 2`, every pole-free window `g` of level `n + 1` is `a + e` with `a` a pole-free window of level `n` and `e` a pole-free window of level `n + 1` vanishing on `|w| < log(n − ½)/2`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the split of a window of level `n + 1` into a level-`n` part and a shell part.",
+  "RH.Connections.WidenShell.crossBound_of_posAt": "For `n ≥ 2`, positivity at level `n + 1` (`PosAt n (n + 1)`) gives `CrossBound n`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the cross-term inequality is necessary for the step.",
+  "RH.Connections.WidenShell.posAt_of_crossBound_split": "For `n ≥ 2`: if every pole-free window of level `n + 1` splits into a pole-free level-`n` part and a shell part, `PFLevel n` holds, `0 ≤ weilForm n e` on every shell window, and `CrossBound n` holds, then `PosAt n (n + 1)`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the cross-term inequality is sufficient for the step, given the split and the two self-terms.",
+  "RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell": "For `n ≥ 2` with `PFLevel n` and `0 ≤ weilForm n e` on every shell window at step `n`: `PosAt n (n + 1) ↔ CrossBound n`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the step at `n` restated as `weilB n a e ^ 2 ≤ weilForm n a * weilForm n e`.",
+  "RH.Connections.WidenShell.posAt_succ_iff_crossBound": "For `n ≥ 10^10` with `PFLevel n`: `PosAt n (n + 1) ↔ CrossBound n`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: above `10^10` the step is the coupling inequality alone."
  },
  "imported_nodes": {}
 }

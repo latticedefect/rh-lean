@@ -25149,3 +25149,115 @@ transfers:
     node: RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_null_vector_ge_three
     stage: verified
     note: "the null-window door wired onto the live path's open statement (Tom 2026-11-10: 'wire them in', 'Yes, next'): riemannHypothesis_of_widen_core (widen_core_of_ge_three (widen_core_of_no_null_vector …)); not generated from a source; lake build ok, axioms propext, Classical.choice, Quot.sound"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.critical_level_of"
+    node: RH_Connections_NullWindow_critical_level_of
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.critical_level_of_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.critical_level"
+    node: RH_Connections_NullWindow_critical_level
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.critical_level_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.euler_lagrange"
+    node: RH_Connections_NullWindow_euler_lagrange
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.euler_lagrange_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.route1_skeleton"
+    node: RH_Connections_NullWindow_route1_skeleton
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.route1_skeleton_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.posAt_critical"
+    node: RH_Connections_NullWindow_posAt_critical
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.posAt_critical_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.critical_level_closed"
+    node: RH_Connections_NullWindow_critical_level_closed
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.critical_level_closed_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.inf_zero_critical"
+    node: RH_Connections_NullWindow_inf_zero_critical
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.inf_zero_critical_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.null_vector_critical"
+    node: RH_Connections_NullWindow_null_vector_critical
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.null_vector_critical_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.null_vector_of_failure"
+    node: RH_Connections_NullWindow_null_vector_of_failure
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.null_vector_of_failure_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean@a054f688 (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean) :: RH.Connections.NullWindow.null_vector_euler_lagrange"
+    node: RH_Connections_NullWindow_null_vector_euler_lagrange
+    stage: verified
+    note: "unit53 node (Tom 2026-11-09: 'Freeze it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit53): `theorem solution : type_of% @RH.Connections.NullWindow.null_vector_euler_lagrange_vendored`, compiled once in module Vendor.Nov08.NullWindow; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.rungMap_iff_zeroFree"
+    node: RH_Connections_rungMap_iff_zeroFree
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.rungMap_iff_zeroFree_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.rungMap_mono"
+    node: RH_Connections_rungMap_mono
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.rungMap_mono_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.photonTower_of_zeroFree"
+    node: RH_Connections_photonTower_of_zeroFree
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.photonTower_of_zeroFree_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.zeroFree_of_photonTower"
+    node: RH_Connections_zeroFree_of_photonTower
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.zeroFree_of_photonTower_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.photonTower_iff_zeroFree"
+    node: RH_Connections_photonTower_iff_zeroFree
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.photonTower_iff_zeroFree_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean@8b655c1f (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean) :: RH.Connections.renormalizedTower_of_zeroFree"
+    node: RH_Connections_renormalizedTower_of_zeroFree
+    stage: verified
+    note: "unit55 node (Tom 2026-11-09: 'Do both'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit55): `theorem solution : type_of% @RH.Connections.renormalizedTower_of_zeroFree_vendored`, compiled once in module Vendor.Nov08.Connections; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.autocorr_shell_eq_zero"
+    node: RH_Connections_WidenShell_autocorr_shell_eq_zero
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.autocorr_shell_eq_zero_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.primeComb_shell"
+    node: RH_Connections_WidenShell_primeComb_shell
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.primeComb_shell_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.weilForm_shell"
+    node: RH_Connections_WidenShell_weilForm_shell
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.weilForm_shell_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.weilForm_shell_margin"
+    node: RH_Connections_WidenShell_weilForm_shell_margin
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.weilForm_shell_margin_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.crossBound_of_posAt"
+    node: RH_Connections_WidenShell_crossBound_of_posAt
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.crossBound_of_posAt_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.posAt_of_crossBound_split"
+    node: RH_Connections_WidenShell_posAt_of_crossBound_split
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.posAt_of_crossBound_split_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.shell_split"
+    node: RH_Connections_WidenShell_shell_split
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.shell_split_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.shell_nonneg"
+    node: RH_Connections_WidenShell_shell_nonneg
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.shell_nonneg_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell"
+    node: RH_Connections_WidenShell_posAt_succ_iff_crossBound_of_shell
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean@50b52f6e (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean) :: RH.Connections.WidenShell.posAt_succ_iff_crossBound"
+    node: RH_Connections_WidenShell_posAt_succ_iff_crossBound
+    stage: verified
+    note: "unit56 node (Tom 2026-11-09: 'Yes, both' (wire the shell route next); 'so have you wried and trested this'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit56): `theorem solution : type_of% @RH.Connections.WidenShell.posAt_succ_iff_crossBound_vendored`, compiled once in module Vendor.Nov08.WidenShell; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/band_level/BandLevel.lean@ae353323 (whole file; commit ae353323, the band theorem at x = 7/2 in the DAG's definitions) (intake copy intake/raw/plans_2026-11-10/band_level/BandLevel.lean) :: RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves"
+    node: RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves
+    stage: verified
+    note: "unit59 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit59): `theorem solution : type_of% @RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves_vendored`, compiled once in module Vendor.Nov10.BandLevel; lake build ok"
+  - source: "intake/raw/plans_2026-11-10/band_level/BandLevel.lean@ae353323 (whole file; commit ae353323, the band theorem at x = 7/2 in the DAG's definitions) (intake copy intake/raw/plans_2026-11-10/band_level/BandLevel.lean) :: RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves"
+    node: RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves
+    stage: verified
+    note: "unit59 node (Tom 2026-11-10: 'so fucking do it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit59): `theorem solution : type_of% @RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves_vendored`, compiled once in module Vendor.Nov10.BandLevel; lake build ok"

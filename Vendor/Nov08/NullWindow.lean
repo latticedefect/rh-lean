@@ -185,7 +185,7 @@ lemma posAt_mono {n y y' : ℝ} (hy : 1 < y) (hyy : y ≤ y') (h : PosAt n y') :
 /-- **The critical level at a failing `n`.** If `W_n ≥ 0` on photon-free windows of level `n` and fails on one of level
 `n + 1`, there is a threshold `y* ∈ [n, n + 1]` with `W_n ≥ 0` on photon-free windows of every level `y ∈ [n, y*)` and
 failing at every level `y > y*`. -/
-theorem critical_level_of {n : ℕ} (hn : 2 ≤ n) (hPF : PosAt n n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g)
+theorem critical_level_of_vendored {n : ℕ} (hn : 2 ≤ n) (hPF : PosAt n n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g)
     (hgM : poleMoment g = 0) (hneg : weilForm n g < 0) :
     ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) := by
@@ -207,17 +207,17 @@ theorem critical_level_of {n : ℕ} (hn : 2 ≤ n) (hPF : PosAt n n) {g : ℝ �
 /-- **The critical level.** If RH fails there is an integer level `n ≥ 2` and a threshold `y* ∈ [n, n + 1]` such that the
 fixed form `W_n` is nonnegative on photon-free windows of every level `y ∈ [n, y*)` and fails at every level `y > y*`.
 (Between `n` and `n + 1` the form does not change: only the support of the windows grows.) -/
-theorem critical_level (hRH : ¬ _root_.RiemannHypothesis) :
+theorem critical_level_vendored (hRH : ¬ _root_.RiemannHypothesis) :
     ∃ n : ℕ, 2 ≤ n ∧ PosAt n n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) := by
   obtain ⟨n, hn, hPF, -, g, hg, hgM, hneg⟩ := RH.Paths.FirstFailure.first_failure hRH
-  exact ⟨n, hn, hPF, critical_level_of hn hPF hg hgM hneg⟩
+  exact ⟨n, hn, hPF, critical_level_of_vendored hn hPF hg hgM hneg⟩
 
 /-! ## A null window satisfies the weak Euler–Lagrange equation -/
 
 /-- **Weak Euler–Lagrange.** If `W_x ≥ 0` on photon-free windows of level `y` and a photon-free window `g*` of level `y` has
 `W_x(g*) = 0`, then `B_x(g*, h) = 0` for every photon-free window `h` of level `y`. -/
-theorem euler_lagrange (x : ℝ) {gs : ℝ → ℝ} (hgs : IsWindow y gs) (hgsM : poleMoment gs = 0)
+theorem euler_lagrange_vendored (x : ℝ) {gs : ℝ → ℝ} (hgs : IsWindow y gs) (hgsM : poleMoment gs = 0)
     (hpos : ∀ g, IsWindow y g → poleMoment g = 0 → 0 ≤ weilForm x g) (hnull : weilForm x gs = 0)
     {h : ℝ → ℝ} (hh : IsWindow y h) (hhM : poleMoment h = 0) : weilB x gs h = 0 := by
   set B := weilB x gs h
@@ -246,14 +246,14 @@ theorem euler_lagrange (x : ℝ) {gs : ℝ → ℝ} (hgs : IsWindow y gs) (hgsM 
 /-- **Route 1's skeleton, as far as it is proved.** If RH fails: a critical level `y*` in some `[n, n + 1]` with the
 fixed form `W_n` nonnegative below and failing above; and at any level where `W_n ≥ 0`, every null photon-free window is
 `B_n`-orthogonal to all photon-free windows there. -/
-theorem route1_skeleton (hRH : ¬ _root_.RiemannHypothesis) :
+theorem route1_skeleton_vendored (hRH : ¬ _root_.RiemannHypothesis) :
     ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
       (∀ y, PosAt n y → ∀ gs, IsWindow y gs → poleMoment gs = 0 → weilForm n gs = 0 →
         ∀ h, IsWindow y h → poleMoment h = 0 → weilB n gs h = 0) := by
-  obtain ⟨n, hn, -, ystar, h1, h2, h3, h4⟩ := critical_level hRH
+  obtain ⟨n, hn, -, ystar, h1, h2, h3, h4⟩ := critical_level_vendored hRH
   exact ⟨n, hn, ystar, h1, h2, h3, h4, fun y hpos gs hgs hgsM hnull h hh hhM =>
-    euler_lagrange (n : ℝ) hgs hgsM hpos hnull hh hhM⟩
+    euler_lagrange_vendored (n : ℝ) hgs hgsM hpos hnull hh hhM⟩
 
 /-! ## Part A, step 1: dilation, a photon-carrying window, bounds -/
 
@@ -623,7 +623,7 @@ theorem exists_photon_window : ∃ φ : ℝ → ℝ, IsWindow 2 φ ∧ poleMomen
 /-- **Positivity at the critical level itself.** If `W_n ≥ 0` on photon-free windows of every level in `[n, y*)` and at
 level `n`, then also at level `y*`: dilate a level-`y*` window to level `y*^λ < y*`, correct its pole moment with a fixed
 photon-carrying window, and let `λ → 1`. -/
-theorem posAt_critical {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar) (hPF : PosAt n n)
+theorem posAt_critical_vendored {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar) (hPF : PosAt n n)
     (hbelow : ∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) : PosAt n ystar := by
   intro g hg hgM
   rcases eq_or_lt_of_le hle with heq | hlt
@@ -676,13 +676,13 @@ theorem posAt_critical {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) �
 
 /-- **The critical level, closed.** If RH fails there are `n ≥ 2` and `y* ∈ [n, n + 1]` with `W_n ≥ 0` on photon-free windows
 of every level in `[n, y*]` (the critical level included) and failing at every level `> y*`. -/
-theorem critical_level_closed (hRH : ¬ _root_.RiemannHypothesis) :
+theorem critical_level_closed_vendored (hRH : ¬ _root_.RiemannHypothesis) :
     ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) := by
-  obtain ⟨n, hn, hPF, ystar, h1, h2, h3, h4⟩ := critical_level hRH
+  obtain ⟨n, hn, hPF, ystar, h1, h2, h3, h4⟩ := critical_level_vendored hRH
   refine ⟨n, hn, ystar, h1, h2, fun y hy hy' => ?_, h4⟩
   rcases eq_or_lt_of_le hy' with heq | hlt
-  · rw [heq]; exact posAt_critical hn h1 hPF h3
+  · rw [heq]; exact posAt_critical_vendored hn h1 hPF h3
   · exact h3 y hy hlt
 
 
@@ -1304,7 +1304,7 @@ lemma one_sub_mul_le_of {M e lam : ℝ} (hM : 0 ≤ M) (hl1 : lam < 1) (h : 1 - 
 would pass up the dilation `g ↦ g(·/λ)` from level `y*^{1/λ}` to `y*`, uniformly over normalised photon-free windows with
 `W_n < 0` (their energy is at most `2S(n) − k(0)`), after a pole-moment correction by a fixed photon-carrying window. On
 route 1 this is the first half of the existence of a null window at the critical level. -/
-theorem inf_zero_critical {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar)
+theorem inf_zero_critical_vendored {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar)
     (hfail : ∀ y, ystar < y → ¬ PosAt n y) {c₀ : ℝ} (hc₀ : 0 < c₀) :
     ∃ h : ℝ → ℝ, IsWindow ystar h ∧ poleMoment h = 0 ∧ weilForm n h < c₀ * ∫ w, h w ^ 2 := by
   by_contra hcon
@@ -1455,8 +1455,8 @@ theorem critical_level_no_gap (hRH : ¬ _root_.RiemannHypothesis) :
       (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
       ∀ c₀ : ℝ, 0 < c₀ → ∃ h : ℝ → ℝ, IsWindow ystar h ∧ poleMoment h = 0 ∧
         weilForm n h < c₀ * ∫ w, h w ^ 2 := by
-  obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed hRH
-  exact ⟨n, hn, ystar, h1, h2, h3, h4, fun c₀ hc₀ => inf_zero_critical hn h1 h4 hc₀⟩
+  obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed_vendored hRH
+  exact ⟨n, hn, ystar, h1, h2, h3, h4, fun c₀ hc₀ => inf_zero_critical_vendored hn h1 h4 hc₀⟩
 
 
 /-! ## Part B, tools: Cauchy–Schwarz and the norm in `L²` -/
@@ -1507,7 +1507,7 @@ lemma exists_minimising {n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) 
   have h : ∀ k : ℕ, ∃ g : ℝ → ℝ, IsWindow ystar g ∧ poleMoment g = 0 ∧ ∫ w, g w ^ 2 = 1 ∧
       0 ≤ weilForm n g ∧ weilForm n g < 1 / ((k : ℝ) + 1) := by
     intro k
-    obtain ⟨h, hh, hhM, hlt⟩ := inf_zero_critical hn hle hfail (c₀ := 1 / ((k : ℝ) + 1)) (by positivity)
+    obtain ⟨h, hh, hhM, hlt⟩ := inf_zero_critical_vendored hn hle hfail (c₀ := 1 / ((k : ℝ) + 1)) (by positivity)
     have hs0 : 0 ≤ ∫ w, h w ^ 2 := integral_nonneg fun w => sq_nonneg _
     have hspos : 0 < ∫ w, h w ^ 2 := by
       rcases eq_or_lt_of_le hs0 with he | he
@@ -2561,7 +2561,7 @@ lemma null_vector_of_minimising {x : ℝ} (hpos : PosAt x y) {f : ℕ → ℝ �
 `[−log y*/2, log y*/2]`, with `∫ g*² = 1`, `M₀(g*) = 0`, `ĝ*² k` integrable on `(0, ∞)`, and `W_n(g*) = 0`; `g*` is the `L²`
 limit of photon-free windows `f_j` of level `y*` with `W_n(f_j) → 0`. On route 1 this is the null window at the critical
 level, in the closure of the windows. -/
-theorem null_vector_critical (hRH : ¬ _root_.RiemannHypothesis) :
+theorem null_vector_critical_vendored (hRH : ¬ _root_.RiemannHypothesis) :
     ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
       ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧
@@ -2570,7 +2570,7 @@ theorem null_vector_critical (hRH : ¬ _root_.RiemannHypothesis) :
         ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧
           Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧
           Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0) := by
-  obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed hRH
+  obtain ⟨n, hn, ystar, h1, h2, h3, h4⟩ := critical_level_closed_vendored hRH
   have hpos : PosAt n ystar := h3 ystar h1 le_rfl
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have hy1 : 1 < ystar := by linarith
@@ -2598,7 +2598,7 @@ one of level `n + 1`, there are a critical level `y* ∈ [n, n + 1]` (with `W_n 
 `[n, y*]` and failing above) and a null vector of `W_n` at `y*`, the `L²` limit of photon-free windows `f_j` of level `y*`
 with `W_n(f_j) → 0`. On the live path this is the failure analysis of the open statement
 `RH.Stitch.TransferStep.widen_core` at `n`. -/
-theorem null_vector_of_failure {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) {g : ℝ → ℝ}
+theorem null_vector_of_failure_vendored {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) {g : ℝ → ℝ}
     (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) (hneg : weilForm n g < 0) :
     ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
@@ -2606,10 +2606,10 @@ theorem null_vector_of_failure {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfe
         ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧
           Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧
           Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0) := by
-  obtain ⟨ystar, h1, h2, h3, h4⟩ := critical_level_of hn hPF hg hgM hneg
+  obtain ⟨ystar, h1, h2, h3, h4⟩ := critical_level_of_vendored hn hPF hg hgM hneg
   have h3' : ∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y := fun y hy hy' => by
     rcases eq_or_lt_of_le hy' with heq | hlt
-    · rw [heq]; exact posAt_critical hn h1 hPF h3
+    · rw [heq]; exact posAt_critical_vendored hn h1 hPF h3
     · exact h3 y hy hlt
   have hpos : PosAt n ystar := h3' ystar h1 le_rfl
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -2638,7 +2638,7 @@ theorem widen_core_of_no_null_vector_vendored (n : ℕ) (hn : 2 ≤ n) (h : RH.T
     ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g := by
   intro g hg hgM
   by_contra hneg
-  obtain ⟨ystar, h1, h2, h3, h4, gs, hgs, -⟩ := null_vector_of_failure hn h hg hgM (not_le.mp hneg)
+  obtain ⟨ystar, h1, h2, h3, h4, gs, hgs, -⟩ := null_vector_of_failure_vendored hn h hg hgM (not_le.mp hneg)
   exact hno ystar h1 h2 (h3 ystar h1 le_rfl) h4 gs hgs
 
 /-- **The null vector at the critical level satisfies the Euler–Lagrange equation.** If RH fails there are `n ≥ 2`, the
@@ -2647,7 +2647,7 @@ an even `g* ∈ L²`, vanishing outside `[−log y*/2, log y*/2]`, with `∫ g*�
 `(0, ∞)`, `W_n(g*) = 0`, and, for every photon-free window `h` of level `y*`, `ĝ* ĥ k` integrable on `(0, ∞)` and
 `B_n(g*, h) = 0`; `g*` is the `L²` limit of photon-free windows `f_j` of level `y*` with `W_n(f_j) → 0`. On route 1 this is
 the weak Euler–Lagrange equation of the null window at the critical level, the input to the pinning step. -/
-theorem null_vector_euler_lagrange (hRH : ¬ _root_.RiemannHypothesis) :
+theorem null_vector_euler_lagrange_vendored (hRH : ¬ _root_.RiemannHypothesis) :
     ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧
       (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
       ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧
@@ -2661,7 +2661,7 @@ theorem null_vector_euler_lagrange (hRH : ¬ _root_.RiemannHypothesis) :
           Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0) := by
   obtain ⟨n, hn, hPF, -, g, hg, hgM, hneg⟩ := RH.Paths.FirstFailure.first_failure hRH
   obtain ⟨ystar, h1, h2, h3, h4, gs, ⟨hgs, heven, hsupp, hs1, hPs, hint, hW, hEL⟩, f, hf, hlim, hWl⟩ :=
-    null_vector_of_failure hn hPF hg hgM hneg
+    null_vector_of_failure_vendored hn hPF hg hgM hneg
   exact ⟨n, hn, ystar, h1, h2, h3, h4, gs, hgs, heven, hsupp, hs1, hPs, hint, hW, hEL, f, hf, hlim, hWl⟩
 
 end NullVectorFinal

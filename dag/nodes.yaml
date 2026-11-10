@@ -32642,3 +32642,227 @@ nodes:
     source: "NEW statement, no frozen source declaration: a DAG composition (Tom 2026-11-10: 'wire them in', 'Yes, next'), the null-window door on the live path's open statement for n ≥ 3: RH.Stitch.riemannHypothesis_of_widen_core, RH.Stitch.TransferStep.widen_core_of_ge_three and RH.Connections.NullWindow.widen_core_of_no_null_vector composed"
     receipts: []
     blueprint: thm:rh-connections-nullwindow-wire-riemannhypothesis-of-no-null-vector-ge-three
+  - id: RH_Connections_NullWindow_critical_level_of
+    name: RH.Connections.NullWindow.critical_level_of
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (hPF : PosAt n n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) (hneg : weilForm n g < 0) : ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y)`. If the Weil form at level `n ≥ 2` is nonnegative on pole-free windows of level `n` (`PosAt n n`) and some pole-free window `g` of level `n + 1` has `weilForm n g < 0`, there is a critical level `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y` for every `y` with `n ≤ y < y*`, and `¬ PosAt n y` for every `y > y*`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: where the step at `n` fails, the failure has a first level. Route: riemannHypothesis_of_no_null_vector; where the widening step at n fails there is a critical level y* in [n, n+1]: positive below it, failing above.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.critical_level_of @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-critical-level-of
+  - id: RH_Connections_NullWindow_critical_level
+    name: RH.Connections.NullWindow.critical_level
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hRH : ¬ _root_.RiemannHypothesis) : ∃ n : ℕ, 2 ≤ n ∧ PosAt n n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y)`. If Mathlib's `RiemannHypothesis` fails, there are `n ≥ 2` and `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y` for every `y` with `n ≤ y < y*`, and `¬ PosAt n y` for every `y > y*`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: if RH fails, some integer level carries a critical level, through first_failure. Route: riemannHypothesis_of_no_null_vector; if RH fails, some n ≥ 2 has a critical level y* in [n, n+1].
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.critical_level @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-critical-level
+  - id: RH_Connections_NullWindow_euler_lagrange
+    name: RH.Connections.NullWindow.euler_lagrange
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) {gs : ℝ → ℝ} (hgs : IsWindow y gs) (hgsM : poleMoment gs = 0) (hpos : ∀ g, IsWindow y g → poleMoment g = 0 → 0 ≤ weilForm x g) (hnull : weilForm x gs = 0) {h : ℝ → ℝ} (hh : IsWindow y h) (hhM : poleMoment h = 0) : weilB x gs h = 0`. If `weilForm x` is nonnegative on pole-free windows of level `y` and a pole-free window `g*` of level `y` has `weilForm x g* = 0`, then `weilB x g* h = 0` for every pole-free window `h` of level `y`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: a null window where the form is nonnegative is orthogonal, for the polarised form, to every pole-free window. Route: riemannHypothesis_of_no_null_vector; at a level where the form is nonnegative, a null pole-free window is B-orthogonal to every pole-free window.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.euler_lagrange @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-euler-lagrange
+  - id: RH_Connections_NullWindow_route1_skeleton
+    name: RH.Connections.NullWindow.route1_skeleton
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hRH : ¬ _root_.RiemannHypothesis) : ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧ (∀ y, PosAt n y → ∀ gs, IsWindow y gs → poleMoment gs = 0 → weilForm n gs = 0 → ∀ h, IsWindow y h → poleMoment h = 0 → weilB n gs h = 0)`. If Mathlib's `RiemannHypothesis` fails: there are `n ≥ 2` and a critical level `y*` in `[n, n + 1]` (`PosAt n y` for `n ≤ y < y*`, `¬ PosAt n y` for `y > y*`); and at any level `y` with `PosAt n y`, every pole-free window `g*` of level `y` with `weilForm n g* = 0` has `weilB n g* h = 0` for every pole-free window `h` of level `y`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: the critical level and the orthogonality together, the first two links of the route. Route: riemannHypothesis_of_no_null_vector; the critical level and the orthogonality together, from the failure of RH.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.route1_skeleton @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-route1-skeleton
+  - id: RH_Connections_NullWindow_posAt_critical
+    name: RH.Connections.NullWindow.posAt_critical
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar) (hPF : PosAt n n) (hbelow : ∀ y, (n : ℝ) ≤ y → y < ystar → PosAt n y) : PosAt n ystar`. For `n ≥ 2` and `y* ≥ n`: if `PosAt n n` and `PosAt n y` for every `y` with `n ≤ y < y*`, then `PosAt n y*`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: positivity below the critical level and at `n` gives positivity at the critical level itself, by dilating a window of level `y*` to a lower level and correcting its pole moment. Route: riemannHypothesis_of_no_null_vector; positivity on [n, y*) and at n gives positivity at y* itself.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.posAt_critical @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-posat-critical
+  - id: RH_Connections_NullWindow_critical_level_closed
+    name: RH.Connections.NullWindow.critical_level_closed
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hRH : ¬ _root_.RiemannHypothesis) : ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y)`. If Mathlib's `RiemannHypothesis` fails, there are `n ≥ 2` and `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y` for every `y` with `n ≤ y ≤ y*`, and `¬ PosAt n y` for every `y > y*`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: the critical level is attained, through posAt_critical. Route: riemannHypothesis_of_no_null_vector; if RH fails, the critical level is attained: positive on [n, y*], failing above.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.critical_level_closed @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-critical-level-closed
+  - id: RH_Connections_NullWindow_inf_zero_critical
+    name: RH.Connections.NullWindow.inf_zero_critical
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar) (hfail : ∀ y, ystar < y → ¬ PosAt n y) {c₀ : ℝ} (hc₀ : 0 < c₀) : ∃ h : ℝ → ℝ, IsWindow ystar h ∧ poleMoment h = 0 ∧ weilForm n h < c₀ * ∫ w, h w ^ 2`. For `n ≥ 2` and `y* ≥ n` with `¬ PosAt n y` for every `y > y*`: for every `c₀ > 0` there is a pole-free window `h` of level `y*` with `weilForm n h < c₀ ∫ h²`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: the infimum of the Rayleigh quotient at the critical level is `0`, since a gap would pass up to a higher level by dilation. Route: riemannHypothesis_of_no_null_vector; at the critical level the infimum of weilForm n h / ∫ h² over pole-free windows is 0.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.inf_zero_critical @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-inf-zero-critical
+  - id: RH_Connections_NullWindow_null_vector_critical
+    name: RH.Connections.NullWindow.null_vector_critical
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hRH : ¬ _root_.RiemannHypothesis) : ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧ ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧ (∀ w, Real.log ystar / 2 < |w| → gs w = 0) ∧ ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧ IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Ioi 0) ∧ weilForm n gs = 0 ∧ ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧ Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧ Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0)`. If Mathlib's `RiemannHypothesis` fails, there are `n ≥ 2`, a critical level `y*` in `[n, n + 1]` (`PosAt n y` for `n ≤ y ≤ y*`, `¬ PosAt n y` for `y > y*`), and an even square-integrable `g*` vanishing outside `[−log y*/2, log y*/2]` with `∫ g*² = 1`, `poleMoment g* = 0`, `cosTransform g* ^ 2 * archKernel` integrable on `(0, ∞)` and `weilForm n g* = 0`, the `L²` limit of pole-free windows `f_j` of level `y*` with `weilForm n f_j → 0`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: the null window at the critical level, in the closure of the windows. Route: riemannHypothesis_of_no_null_vector; if RH fails there is a null vector of weilForm n at the critical level.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.null_vector_critical @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-null-vector-critical
+  - id: RH_Connections_NullWindow_null_vector_of_failure
+    name: RH.Connections.NullWindow.null_vector_of_failure
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) (hneg : weilForm n g < 0) : ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧ ∃ gs : ℝ → ℝ, IsNullVector n ystar gs ∧ ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧ Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧ Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0)`. If `PFLevel n` holds for `n ≥ 2` and some pole-free window `g` of level `n + 1` has `weilForm n g < 0`, there are a critical level `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y*`, `¬ PosAt n y` for every `y > y*`, and a function `g*` with `IsNullVector n y* g*`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: the failure analysis of the step at `n`; widen_core_of_no_null_vector is its contrapositive. Route: riemannHypothesis_of_no_null_vector; a failure of the widening step at n gives a critical level and a null vector there; what widen_core_of_no_null_vector negates.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.null_vector_of_failure @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-null-vector-of-failure
+  - id: RH_Connections_NullWindow_null_vector_euler_lagrange
+    name: RH.Connections.NullWindow.null_vector_euler_lagrange
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hRH : ¬ _root_.RiemannHypothesis) : ∃ n : ℕ, 2 ≤ n ∧ ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar ≤ (n : ℝ) + 1 ∧ (∀ y, (n : ℝ) ≤ y → y ≤ ystar → PosAt n y) ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧ ∃ gs : ℝ → ℝ, MemLp gs 2 volume ∧ (∀ w, gs (-w) = gs w) ∧ (∀ w, Real.log ystar / 2 < |w| → gs w = 0) ∧ ∫ w, gs w ^ 2 = 1 ∧ poleMoment gs = 0 ∧ IntegrableOn (fun τ => cosTransform gs τ ^ 2 * archKernel τ) (Ioi 0) ∧ weilForm n gs = 0 ∧ (∀ h : ℝ → ℝ, IsWindow ystar h → poleMoment h = 0 → IntegrableOn (fun τ => cosTransform gs τ * cosTransform h τ * archKernel τ) (Ioi 0) ∧ weilB n gs h = 0) ∧ ∃ f : ℕ → ℝ → ℝ, (∀ j, IsWindow ystar (f j) ∧ poleMoment (f j) = 0) ∧ Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0) ∧ Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0)`. If Mathlib's `RiemannHypothesis` fails, there are `n ≥ 2`, a critical level `y*` in `[n, n + 1]`, and a null vector `g*` of `weilForm n` at `y*` as in null_vector_critical which moreover has, for every pole-free window `h` of level `y*`, `cosTransform g* * cosTransform h * archKernel` integrable on `(0, ∞)` and `weilB n g* h = 0`. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — the null-window route on that door's hypothesis: the weak Euler–Lagrange equation of the null window at the critical level, the input of the next link. Route: riemannHypothesis_of_no_null_vector; the null vector at the critical level satisfies the weak Euler–Lagrange equation.
+    source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.null_vector_euler_lagrange @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-null-vector-euler-lagrange
+  - id: RH_Connections_rungMap_iff_zeroFree
+    name: RH.Connections.rungMap_iff_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) : RH.RungRoute.RungMap D ↔ ∀ u : RH.Thesis.Xi.XiZeros, u.1.re ≤ D / 4`. For every real `D`, `RungMap D` holds if and only if every zero `u` of `ξ` (`XiZeros`) has real part at most `D/4`. Proof path: rungMap_all_iff_rh (the rung map at every rung `2 < D ≤ 4` is RH) — one rung is a zero-free half-plane. Route: rungMap_all_iff_rh; one rung is a zero-free half-plane..
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.rungMap_iff_zeroFree @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-rungmap-iff-zerofree
+  - id: RH_Connections_rungMap_mono
+    name: RH.Connections.rungMap_mono
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D D' : ℝ} (h : RH.RungRoute.RungMap D) (hDD' : D ≤ D') : RH.RungRoute.RungMap D'`. If `RungMap D` holds and `D ≤ D'`, then `RungMap D'` holds. Proof path: rungMap_all_iff_rh — the rung maps go up the ladder. Route: rungMap_all_iff_rh; the rung maps go up the ladder..
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.rungMap_mono @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-rungmap-mono
+  - id: RH_Connections_photonTower_of_zeroFree
+    name: RH.Connections.photonTower_of_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ s ∈ U, regularizedL s ≠ 0) : ∃ T : PhotonTower, T.LocallyZeroFree`. If `regularizedL s ≠ 0` for every `s` with `Re s > 1/2` (`U`), there is a photon tower that is eventually zero-free on every compact part of `U`. Proof path: riemannHypothesis_of_photonTower (an eventually zero-free photon tower implies RH) — the constant tower from zero-freeness of `regularizedL`. Route: riemannHypothesis_of_photonTower; the constant tower from zero-freeness of `regularizedL`..
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.photonTower_of_zeroFree @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-photontower-of-zerofree
+  - id: RH_Connections_zeroFree_of_photonTower
+    name: RH.Connections.zeroFree_of_photonTower
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : PhotonTower) (hT : T.LocallyZeroFree) (h2 : regularizedL 2 ≠ 0) : ∀ s ∈ U, regularizedL s ≠ 0`. If `T` is a photon tower eventually zero-free on every compact part of `U` and `regularizedL 2 ≠ 0`, then `regularizedL s ≠ 0` for every `s ∈ U`. Proof path: riemannHypothesis_of_photonTower — by Hurwitz the limit of the tower has no zero in `U`. Route: riemannHypothesis_of_photonTower; by Hurwitz the limit of the tower has no zero in `U`..
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.zeroFree_of_photonTower @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-zerofree-of-photontower
+  - id: RH_Connections_photonTower_iff_zeroFree
+    name: RH.Connections.photonTower_iff_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h2 : regularizedL 2 ≠ 0) : (∃ T : PhotonTower, T.LocallyZeroFree) ↔ ∀ s ∈ U, regularizedL s ≠ 0`. If `regularizedL 2 ≠ 0`: there is a photon tower eventually zero-free on every compact part of `U` if and only if `regularizedL s ≠ 0` for every `s ∈ U`. Proof path: riemannHypothesis_of_photonTower — that door's input is zero-freeness of `regularizedL` on `Re s > 1/2`, RH together with GRH for `χ₋₃`. Route: riemannHypothesis_of_photonTower; that door's input is zero-freeness of `regularizedL` on `Re s > 1/2`, RH together with GRH for `χ₋₃`..
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.photonTower_iff_zeroFree @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-photontower-iff-zerofree
+  - id: RH_Connections_renormalizedTower_of_zeroFree
+    name: RH.Connections.renormalizedTower_of_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ s ∈ U, regularizedL s ≠ 0) : ∃ T : RenormalizedTower, T.LocallyZeroFree`. If `regularizedL s ≠ 0` for every `s ∈ U`, there is a renormalized tower `T` with `T.LocallyZeroFree`. Proof path: riemannHypothesis_of_renormalized (a renormalized tower with eventually zero-free levels implies RH) — the constant tower `regularizedL · E`. Route: riemannHypothesis_of_renormalized; the constant tower `regularizedL · E`..
+    source: "intake/raw/plans_2026-11-08/loogle_connections/Connections.lean (lines 1-153; commit 8b655c1f, the open inputs of the rung, fold, curve-tower, de Bruijn-Newman, Li and level doors are RH itself) :: RH.Connections.renormalizedTower_of_zeroFree @ 8b655c1f (intake copy intake/raw/plans_2026-11-08/loogle_connections/Connections.lean; unit55)"
+    receipts: []
+    blueprint: thm:rh-connections-renormalizedtower-of-zerofree
+  - id: RH_Connections_WidenShell_autocorr_shell_eq_zero
+    name: RH.Connections.WidenShell.autocorr_shell_eq_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `{r R : ℝ} {g : ℝ → ℝ} (hin : ∀ w, |w| < r → g w = 0) (hout : ∀ w, R < |w| → g w = 0) {u : ℝ} (h1 : R - r < u) (h2 : u < 2 * r) : autocorr g u = 0`. A function vanishing off `r ≤ |w| ≤ R` has `autocorr g u = 0` for every `u` with `R − r < u < 2r`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: why the prime comb of a shell window has one term. Route: riemannHypothesis_of_crossBound; why the prime comb of a shell window has one term..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.autocorr_shell_eq_zero @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-autocorr-shell-eq-zero
+  - id: RH_Connections_WidenShell_primeComb_shell
+    name: RH.Connections.WidenShell.primeComb_shell
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (hin : ∀ w, |w| < r → g w = 0) (hout : ∀ w, R < |w| → g w = 0) (hw : R - r < Real.log 2) (hlow : Real.log ((n : ℝ) - 1) < 2 * r) : |primeComb (n : ℝ) g| ≤ Λ n / Real.sqrt (n : ℝ) * ∫ w, g w ^ 2`. If a window `g` of some level vanishes off `r ≤ |w| ≤ R` with `R − r < log 2` and `log(n − 1) < 2r` (`n ≥ 2`), then `|primeComb n g| ≤ Λ(n)/√n · ∫ g²`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: on a shell window the prime comb meets only the term `n`. Route: riemannHypothesis_of_crossBound; on a shell window the prime comb meets only the term `n`..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.primeComb_shell @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-primecomb-shell
+  - id: RH_Connections_WidenShell_weilForm_shell
+    name: RH.Connections.WidenShell.weilForm_shell
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} (he : IsWindow y e) (heM : poleMoment e = 0) (hr : 0 < r) (hrR : r ≤ R) (hin : ∀ w, |w| < r → e w = 0) (hout : ∀ w, R < |w| → e w = 0) (hw : R - r < Real.log 2) (hlow : Real.log ((n : ℝ) - 1) < 2 * r) {T : ℝ} (hT : 2 ≤ T) : (-5.39 + (1 / 2) * Real.log (T / 2) - (1 / 2) * Real.log (T / 2) * T * (2 * (R - r)) / Real.pi - 2 * (Λ n / Real.sqrt (n : ℝ))) * ∫ w, e w ^ 2 ≤ weilForm (n : ℝ) e`. For `n ≥ 2` and a pole-free window `e` vanishing off `r ≤ |w| ≤ R` with `0 < r ≤ R`, `R − r < log 2`, `log(n − 1) < 2r`, and every cutoff `T ≥ 2`: `(−5.39 + ½ log(T/2) − ½ log(T/2) · T · 2(R − r)/π − 2Λ(n)/√n) ∫ e² ≤ weilForm n e`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the Weil form of a shell window, bounded below by the archimedean kernel above the cutoff and the one prime term. Route: riemannHypothesis_of_crossBound; the Weil form of a shell window, bounded below by the archimedean kernel above the cutoff and the one prime term..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.weilForm_shell @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-weilform-shell
+  - id: RH_Connections_WidenShell_weilForm_shell_margin
+    name: RH.Connections.WidenShell.weilForm_shell_margin
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} (he : IsWindow y e) (heM : poleMoment e = 0) (hr : 0 < r) (hrR : r < R) (hin : ∀ w, |w| < r → e w = 0) (hout : ∀ w, R < |w| → e w = 0) (hw : R - r < Real.log 2) (hlow : Real.log ((n : ℝ) - 1) < 2 * r) (hℓ : 1 ≤ Real.log (1 / (2 * (R - r)))) : ((1 / 2) * (Real.log (1 / (2 * (R - r))) - Real.log (Real.log (1 / (2 * (R - r))))) - 5.39 - 1 / Real.pi - 2 * (Λ n / Real.sqrt (n : ℝ))) * ∫ w, e w ^ 2 ≤ weilForm (n : ℝ) e`. Under the hypotheses of weilForm_shell with `r < R` and `ℓ = log(1/(2(R − r))) ≥ 1`: `(½(ℓ − log ℓ) − 5.39 − 1/π − 2Λ(n)/√n) ∫ e² ≤ weilForm n e`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the shell bound with the cutoff chosen, an explicit margin growing like `½ log n`. Route: riemannHypothesis_of_crossBound; the shell bound with the cutoff chosen, an explicit margin growing like `½ log n`..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.weilForm_shell_margin @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-weilform-shell-margin
+  - id: RH_Connections_WidenShell_crossBound_of_posAt
+    name: RH.Connections.WidenShell.crossBound_of_posAt
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (h : PosAt (n : ℝ) ((n : ℝ) + 1)) : CrossBound n`. For `n ≥ 2`, positivity at level `n + 1` (`PosAt n (n + 1)`) gives `CrossBound n`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the cross-term inequality is necessary for the step. Route: riemannHypothesis_of_crossBound; the cross-term inequality is necessary for the step..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.crossBound_of_posAt @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-crossbound-of-posat
+  - id: RH_Connections_WidenShell_posAt_of_crossBound_split
+    name: RH.Connections.WidenShell.posAt_of_crossBound_split
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (hsplit : ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → ∃ a e : ℝ → ℝ, IsWindow (n : ℝ) a ∧ poleMoment a = 0 ∧ IsWindow ((n : ℝ) + 1) e ∧ poleMoment e = 0 ∧ (∀ w, |w| < Real.log ((n : ℝ) - 1 / 2) / 2 → e w = 0) ∧ ∀ w, g w = a w + e w) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) (hS : ∀ e, ShellWindow n e → 0 ≤ weilForm (n : ℝ) e) (hC : CrossBound n) : PosAt (n : ℝ) ((n : ℝ) + 1)`. For `n ≥ 2`: if every pole-free window of level `n + 1` splits into a pole-free level-`n` part and a shell part, `PFLevel n` holds, `0 ≤ weilForm n e` on every shell window, and `CrossBound n` holds, then `PosAt n (n + 1)`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the cross-term inequality is sufficient for the step, given the split and the two self-terms. Route: riemannHypothesis_of_crossBound; the cross-term inequality is sufficient for the step, given the split and the two self-terms..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.posAt_of_crossBound_split @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-posat-of-crossbound-split
+  - id: RH_Connections_WidenShell_shell_split
+    name: RH.Connections.WidenShell.shell_split
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) : ∃ a e : ℝ → ℝ, IsWindow (n : ℝ) a ∧ poleMoment a = 0 ∧ IsWindow ((n : ℝ) + 1) e ∧ poleMoment e = 0 ∧ (∀ w, |w| < Real.log ((n : ℝ) - 1 / 2) / 2 → e w = 0) ∧ ∀ w, g w = a w + e w`. For `n ≥ 2`, every pole-free window `g` of level `n + 1` is `a + e` with `a` a pole-free window of level `n` and `e` a pole-free window of level `n + 1` vanishing on `|w| < log(n − ½)/2`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the split of a window of level `n + 1` into a level-`n` part and a shell part. Route: riemannHypothesis_of_crossBound; the split of a window of level `n + 1` into a level-`n` part and a shell part..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.shell_split @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-shell-split
+  - id: RH_Connections_WidenShell_shell_nonneg
+    name: RH.Connections.WidenShell.shell_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 10 ^ 10 ≤ n) {e : ℝ → ℝ} (he : ShellWindow n e) : 0 ≤ weilForm (n : ℝ) e`. For `n ≥ 10^10`, `0 ≤ weilForm n e` for every shell window `e` at step `n` (`ShellWindow n e`). Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the shell's self-term is nonnegative, so only its coupling to level `n` is left. Route: riemannHypothesis_of_crossBound; the shell's self-term is nonnegative, so only its coupling to level `n` is left..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.shell_nonneg @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-shell-nonneg
+  - id: RH_Connections_WidenShell_posAt_succ_iff_crossBound_of_shell
+    name: RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) (hS : ∀ e, ShellWindow n e → 0 ≤ weilForm (n : ℝ) e) : PosAt (n : ℝ) ((n : ℝ) + 1) ↔ CrossBound n`. For `n ≥ 2` with `PFLevel n` and `0 ≤ weilForm n e` on every shell window at step `n`: `PosAt n (n + 1) ↔ CrossBound n`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: the step at `n` restated as `weilB n a e ^ 2 ≤ weilForm n a * weilForm n e`. Route: riemannHypothesis_of_crossBound; the step at `n` restated as `weilB n a e ^ 2 ≤ weilForm n a * weilForm n e`..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-posat-succ-iff-crossbound-of-shell
+  - id: RH_Connections_WidenShell_posAt_succ_iff_crossBound
+    name: RH.Connections.WidenShell.posAt_succ_iff_crossBound
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 10 ^ 10 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) : PosAt (n : ℝ) ((n : ℝ) + 1) ↔ CrossBound n`. For `n ≥ 10^10` with `PFLevel n`: `PosAt n (n + 1) ↔ CrossBound n`. Proof path: riemannHypothesis_of_crossBound (the step at 3 ≤ n < 10^10 and the cross-term inequality above give RH) — the shell route on the widening step: above `10^10` the step is the coupling inequality alone. Route: riemannHypothesis_of_crossBound; above `10^10` the step is the coupling inequality alone..
+    source: "intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean (whole file; commit 50b52f6e, the shell route: the widening step at n ≥ 10^10 from the cross-term inequality) :: RH.Connections.WidenShell.posAt_succ_iff_crossBound @ 50b52f6e (intake copy intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean; unit56)"
+    receipts: []
+    blueprint: thm:rh-connections-widenshell-posat-succ-iff-crossbound
+  - id: RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves
+    name: RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves
+    tier: Theorem
+    statement: >-
+      Lean statement: `{y : ℝ} (hy : 1 < y) (hy' : y ≤ 7 / 2) (g : ℝ → ℝ) (hg : RH.Thesis.IsWindow y g) : 0 ≤ RH.Thesis.weilForm y g`. For every level `1 < y ≤ 7/2`, `0 ≤ weilForm y g` for every window `g` of level `y`, with no pole-moment condition. Proof path: rh_of_allLevels and riemannHypothesis_of_widen_core (positivity at every level implies RH) — the levels up to `7/2` hold outright, the whole form included, which is the case `n = 2` of the widening step and more. Route: rh_of_allLevels; the whole Weil form nonnegative on the band (1, 7/2].
+    source: "intake/raw/plans_2026-11-10/band_level/BandLevel.lean (whole file; commit ae353323, the band theorem at x = 7/2 in the DAG's definitions) :: RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves @ ae353323 (intake copy intake/raw/plans_2026-11-10/band_level/BandLevel.lean; unit59)"
+    receipts: []
+    blueprint: thm:rh-levelthree-band-wire-weilform-nonneg-of-le-seven-halves
+  - id: RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves
+    name: RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves
+    tier: Theorem
+    statement: >-
+      Lean statement: `{y : ℝ} (hy : 1 < y) (hy' : y ≤ 7 / 2) : RH.Thesis.Transfer.PFLevel y`. For every level `1 < y ≤ 7/2`, photon-free positivity `PFLevel y` holds. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — photon-free positivity on the whole band `(1, 7/2]`, through weilForm_nonneg_of_le_seven_halves. Route: riemannHypothesis_of_widen_core; photon-free positivity on the band (1, 7/2].
+    source: "intake/raw/plans_2026-11-10/band_level/BandLevel.lean (whole file; commit ae353323, the band theorem at x = 7/2 in the DAG's definitions) :: RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves @ ae353323 (intake copy intake/raw/plans_2026-11-10/band_level/BandLevel.lean; unit59)"
+    receipts: []
+    blueprint: thm:rh-levelthree-band-wire-pflevel-of-le-seven-halves

@@ -52,12 +52,12 @@ theorem rungMap_all_iff_rh_vendored :
   rw [h1]; linarith
 
 /-- One rung: the map at rung `D` is the zero-free region `Re s > D/4`. -/
-theorem rungMap_iff_zeroFree (D : ℝ) :
+theorem rungMap_iff_zeroFree_vendored (D : ℝ) :
     RH.RungRoute.RungMap D ↔ ∀ u : RH.Thesis.Xi.XiZeros, u.1.re ≤ D / 4 :=
   ⟨RH.RungRoute.zeroFree_of_rungMap, RH.RungRoute.rungMap_of_zeroFree⟩
 
 /-- The maps go up the ladder: a map at rung `D` gives one at every higher rung. -/
-theorem rungMap_mono {D D' : ℝ} (h : RH.RungRoute.RungMap D) (hDD' : D ≤ D') : RH.RungRoute.RungMap D' :=
+theorem rungMap_mono_vendored {D D' : ℝ} (h : RH.RungRoute.RungMap D) (hDD' : D ≤ D') : RH.RungRoute.RungMap D' :=
   RH.RungRoute.rungMap_of_zeroFree fun u => (RH.RungRoute.zeroFree_of_rungMap h u).trans (by linarith)
 
 /-- The fold route's rung input is RH. -/
@@ -122,26 +122,26 @@ theorem tendstoLocallyUniformlyOn_const' {f : ℂ → ℂ} {s : Set ℂ} :
   fun _ hu _ _ => ⟨Set.univ, Filter.univ_mem, Filter.Eventually.of_forall fun _ _ _ => refl_mem_uniformity hu⟩
 
 /-- The constant photon tower. -/
-theorem photonTower_of_zeroFree (h : ∀ s ∈ U, regularizedL s ≠ 0) : ∃ T : PhotonTower, T.LocallyZeroFree :=
+theorem photonTower_of_zeroFree_vendored (h : ∀ s ∈ U, regularizedL s ≠ 0) : ∃ T : PhotonTower, T.LocallyZeroFree :=
   ⟨{ Φ := fun _ => regularizedL
      analytic := fun _ => regularizedL_differentiable.differentiableOn
      converges := tendstoLocallyUniformlyOn_const' },
    fun _ hKU _ => Filter.Eventually.of_forall fun _ z hz => h z (hKU hz)⟩
 
 /-- Hurwitz (sealed): a locally zero-free photon tower makes `regularizedL` zero-free on `Re s > ½`. -/
-theorem zeroFree_of_photonTower (T : PhotonTower) (hT : T.LocallyZeroFree) (h2 : regularizedL 2 ≠ 0) :
+theorem zeroFree_of_photonTower_vendored (T : PhotonTower) (hT : T.LocallyZeroFree) (h2 : regularizedL 2 ≠ 0) :
     ∀ s ∈ U, regularizedL s ≠ 0 :=
   fun s hs => RH.Hurwitz.ne_zero_of_locally_zeroFree_limit regularizedL
     (regularizedL_differentiable.differentiableOn.analyticOnNhd (isOpen_lt continuous_const Complex.continuous_re))
     h2 T.Φ T.analytic hT T.converges s hs
 
 /-- The photon route's existence input is exactly zero-freeness of `regularizedL` on `Re s > ½`. -/
-theorem photonTower_iff_zeroFree (h2 : regularizedL 2 ≠ 0) :
+theorem photonTower_iff_zeroFree_vendored (h2 : regularizedL 2 ≠ 0) :
     (∃ T : PhotonTower, T.LocallyZeroFree) ↔ ∀ s ∈ U, regularizedL s ≠ 0 :=
-  ⟨fun ⟨T, hT⟩ => zeroFree_of_photonTower T hT h2, photonTower_of_zeroFree⟩
+  ⟨fun ⟨T, hT⟩ => zeroFree_of_photonTower_vendored T hT h2, photonTower_of_zeroFree_vendored⟩
 
 /-- The constant renormalized tower `R̃_k = regularizedL · E` from the same zero-freeness (`E` has none there). -/
-theorem renormalizedTower_of_zeroFree (h : ∀ s ∈ U, regularizedL s ≠ 0) :
+theorem renormalizedTower_of_zeroFree_vendored (h : ∀ s ∈ U, regularizedL s ≠ 0) :
     ∃ T : RenormalizedTower, T.LocallyZeroFree :=
   ⟨{ R := fun _ s => regularizedL s * E s / (s - 1)
      Rreg := fun _ s => regularizedL s * E s

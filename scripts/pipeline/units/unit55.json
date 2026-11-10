@@ -42,6 +42,18 @@
   },
   {
    "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.rungMap_iff_zeroFree",
+   "rh": "RH.Connections.rungMap_iff_zeroFree",
+   "id": "RH_Connections_rungMap_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.rungMap_mono",
+   "rh": "RH.Connections.rungMap_mono",
+   "id": "RH_Connections_rungMap_mono"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
    "src": "RH.Connections.rungDefinite_all_iff_rh",
    "rh": "RH.Connections.rungDefinite_all_iff_rh",
    "id": "RH_Connections_rungDefinite_all_iff_rh"
@@ -69,6 +81,30 @@
    "src": "RH.Connections.allLevels_iff_rh",
    "rh": "RH.Connections.allLevels_iff_rh",
    "id": "RH_Connections_allLevels_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.photonTower_of_zeroFree",
+   "rh": "RH.Connections.photonTower_of_zeroFree",
+   "id": "RH_Connections_photonTower_of_zeroFree"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.zeroFree_of_photonTower",
+   "rh": "RH.Connections.zeroFree_of_photonTower",
+   "id": "RH_Connections_zeroFree_of_photonTower"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.photonTower_iff_zeroFree",
+   "rh": "RH.Connections.photonTower_iff_zeroFree",
+   "id": "RH_Connections_photonTower_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Nov08.Connections",
+   "src": "RH.Connections.renormalizedTower_of_zeroFree",
+   "rh": "RH.Connections.renormalizedTower_of_zeroFree",
+   "id": "RH_Connections_renormalizedTower_of_zeroFree"
   }
  ],
  "imported_bundles": {},
@@ -79,7 +115,13 @@
   "RH.Connections.curveTowerLimit_iff_rh": "`CurveTowerLimit` holds if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_curveTowerLimit (the curve-tower limit implies RH) — that door's hypothesis is RH itself; the converse is curveTowerLimit_of_rh.",
   "RH.Connections.lambdaT_le_zero_iff_rh": "`LambdaT ≤ 0` holds if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_lambdaT_le_zero (`LambdaT ≤ 0`, with some real-rooted time, implies RH) — that door's hypothesis `LambdaT ≤ 0` is RH itself; its other hypothesis holds by realRooted_of_eighth; the converse is lambdaT_eq_zero_of_rh.",
   "RH.Connections.li_nonneg_iff_rh": "Every `liCoeff n` is nonnegative if and only if Mathlib's `RiemannHypothesis` holds. Proof path: thesisRH_of_li_poly_lower (a polynomial lower bound on the Li coefficients implies the thesis RH) — the bound `0 ≤ liCoeff n` is RH itself; the converse is liCoeff_nonneg_of_thesisRH.",
-  "RH.Connections.allLevels_iff_rh": "Photon-free positivity holds at every integer level `n ≥ 2` (`PFLevel n`) if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_allLevels (photon-free positivity at every integer level `n ≥ 2` implies RH) — that door's hypothesis is RH itself; the converse goes through windowPositivity_of_rh."
+  "RH.Connections.allLevels_iff_rh": "Photon-free positivity holds at every integer level `n ≥ 2` (`PFLevel n`) if and only if Mathlib's `RiemannHypothesis` holds. Proof path: rh_of_allLevels (photon-free positivity at every integer level `n ≥ 2` implies RH) — that door's hypothesis is RH itself; the converse goes through windowPositivity_of_rh.",
+  "RH.Connections.rungMap_iff_zeroFree": "For every real `D`, `RungMap D` holds if and only if every zero `u` of `ξ` (`XiZeros`) has real part at most `D/4`. Proof path: rungMap_all_iff_rh (the rung map at every rung `2 < D ≤ 4` is RH) — one rung is a zero-free half-plane.",
+  "RH.Connections.rungMap_mono": "If `RungMap D` holds and `D ≤ D'`, then `RungMap D'` holds. Proof path: rungMap_all_iff_rh — the rung maps go up the ladder.",
+  "RH.Connections.photonTower_of_zeroFree": "If `regularizedL s ≠ 0` for every `s` with `Re s > 1/2` (`U`), there is a photon tower that is eventually zero-free on every compact part of `U`. Proof path: riemannHypothesis_of_photonTower (an eventually zero-free photon tower implies RH) — the constant tower from zero-freeness of `regularizedL`.",
+  "RH.Connections.zeroFree_of_photonTower": "If `T` is a photon tower eventually zero-free on every compact part of `U` and `regularizedL 2 ≠ 0`, then `regularizedL s ≠ 0` for every `s ∈ U`. Proof path: riemannHypothesis_of_photonTower — by Hurwitz the limit of the tower has no zero in `U`.",
+  "RH.Connections.photonTower_iff_zeroFree": "If `regularizedL 2 ≠ 0`: there is a photon tower eventually zero-free on every compact part of `U` if and only if `regularizedL s ≠ 0` for every `s ∈ U`. Proof path: riemannHypothesis_of_photonTower — that door's input is zero-freeness of `regularizedL` on `Re s > 1/2`, RH together with GRH for `χ₋₃`.",
+  "RH.Connections.renormalizedTower_of_zeroFree": "If `regularizedL s ≠ 0` for every `s ∈ U`, there is a renormalized tower `T` with `T.LocallyZeroFree`. Proof path: riemannHypothesis_of_renormalized (a renormalized tower with eventually zero-free levels implies RH) — the constant tower `regularizedL · E`."
  },
  "imported_nodes": {}
 }

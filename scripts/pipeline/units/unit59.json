@@ -1,0 +1,44 @@
+{
+ "unit": "unit59",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-10 ('so fucking do it'): unit 59 files intake/raw/plans_2026-11-10/band_level/BandLevel.lean, what the level-3 proof of unit 50 concludes before it reads one level: the whole Weil form nonnegative on every window of every level 1 < y ≤ 7/2, and photon-free positivity on that band.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov10.BandLevel",
+   "file": "plans_2026-11-10/band_level/BandLevel.lean",
+   "plan": "intake/raw/plans_2026-11-10/band_level/BandLevel.lean",
+   "plan_commit": "ae353323",
+   "section": "(whole file; commit ae353323, the band theorem at x = 7/2 in the DAG's definitions)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov10.BandLevel",
+   "src": "RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves",
+   "rh": "RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves",
+   "id": "RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves"
+  },
+  {
+   "module": "Plans.Nov10.BandLevel",
+   "src": "RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves",
+   "rh": "RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves",
+   "id": "RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves": "For every level `1 < y ≤ 7/2`, `0 ≤ weilForm y g` for every window `g` of level `y`, with no pole-moment condition. Proof path: rh_of_allLevels and riemannHypothesis_of_widen_core (positivity at every level implies RH) — the levels up to `7/2` hold outright, the whole form included, which is the case `n = 2` of the widening step and more.",
+  "RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves": "For every level `1 < y ≤ 7/2`, photon-free positivity `PFLevel y` holds. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) — photon-free positivity on the whole band `(1, 7/2]`, through weilForm_nonneg_of_le_seven_halves."
+ },
+ "imported_nodes": {}
+}

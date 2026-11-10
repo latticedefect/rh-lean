@@ -81,7 +81,7 @@ lemma autocorr_abs_le {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) (u : ℝ) 
         rw [integral_div, integral_add h2 h2u, integral_add_right_eq_self (fun w => g w ^ 2) u]; ring
 
 /-- A function vanishing off the shell `r ≤ |w| ≤ R` has autocorrelation `0` at every `u ∈ (R − r, 2r)`. -/
-lemma autocorr_shell_eq_zero {r R : ℝ} {g : ℝ → ℝ} (hin : ∀ w, |w| < r → g w = 0)
+lemma autocorr_shell_eq_zero_vendored {r R : ℝ} {g : ℝ → ℝ} (hin : ∀ w, |w| < r → g w = 0)
     (hout : ∀ w, R < |w| → g w = 0) {u : ℝ} (h1 : R - r < u) (h2 : u < 2 * r) : autocorr g u = 0 := by
   have hz : ∀ w, g w * g (w + u) = 0 := by
     intro w
@@ -101,7 +101,7 @@ lemma autocorr_shell_eq_zero {r R : ℝ} {g : ℝ → ℝ} (hin : ∀ w, |w| < r
 
 /-- **The prime side of a shell window is one term.** If `g` vanishes off `r ≤ |w| ≤ R` with `R − r < log 2` and
 `log(n − 1) < 2r`, then `|Σ_{m ≤ n} Λ(m) m^{-1/2} A_g(log m)| ≤ Λ(n) n^{-1/2} ∫ g²`. -/
-lemma primeComb_shell {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g)
+lemma primeComb_shell_vendored {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g)
     (hin : ∀ w, |w| < r → g w = 0) (hout : ∀ w, R < |w| → g w = 0)
     (hw : R - r < Real.log 2) (hlow : Real.log ((n : ℝ) - 1) < 2 * r) :
     |primeComb (n : ℝ) g| ≤ Λ n / Real.sqrt (n : ℝ) * ∫ w, g w ^ 2 := by
@@ -122,7 +122,7 @@ lemma primeComb_shell {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {g : ℝ → ℝ} (
       have hm2' : (2 : ℝ) ≤ m := by exact_mod_cast h
       have h1 : R - r < Real.log m := lt_of_lt_of_le hw (Real.log_le_log (by norm_num) hm2')
       have h2 : Real.log m < 2 * r := lt_of_le_of_lt (Real.log_le_log (by linarith) hmR) hlow
-      rw [autocorr_shell_eq_zero hin hout h1 h2, mul_zero]
+      rw [autocorr_shell_eq_zero_vendored hin hout h1 h2, mul_zero]
   · intro h; exact absurd (Finset.mem_Icc.mpr ⟨by omega, le_rfl⟩) h
 
 /-! ## The low-frequency energy of a shell window -/
@@ -259,7 +259,7 @@ lemma arch_lower {y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) {T : ℝ} (hT :
 /-- **The Weil form on a shell window.** Let `e` be a photon-free window vanishing off `r ≤ |w| ≤ R`, with
 `0 < r ≤ R`, `R − r < log 2` and `log(n − 1) < 2r`. Then for every cutoff `T ≥ 2`,
 `W_n(e) ≥ (−5.39 + ½ log(T/2) − ½ log(T/2) · T · 2(R − r)/π − 2Λ(n)/√n) ∫ e²`. -/
-theorem weilForm_shell {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} (he : IsWindow y e)
+theorem weilForm_shell_vendored {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} (he : IsWindow y e)
     (heM : poleMoment e = 0) (hr : 0 < r) (hrR : r ≤ R) (hin : ∀ w, |w| < r → e w = 0)
     (hout : ∀ w, R < |w| → e w = 0) (hw : R - r < Real.log 2) (hlow : Real.log ((n : ℝ) - 1) < 2 * r)
     {T : ℝ} (hT : 2 ≤ T) :
@@ -271,7 +271,7 @@ theorem weilForm_shell {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} 
   have hA := arch_lower he hT0
   have hL := low_le he hT0
   have hCS := sq_integral_abs_le_shell hr hrR he hin hout
-  have hPc := primeComb_shell hn he hin hout hw hlow
+  have hPc := primeComb_shell_vendored hn he hin hout hw hlow
   set J := ∫ w, e w ^ 2 with hJdef
   set L := ∫ τ in Ioc (0 : ℝ) T, cosTransform e τ ^ 2 with hLdef
   set K := ∫ τ in Ioi (0 : ℝ), cosTransform e τ ^ 2 * archKernel τ with hKdef
@@ -310,7 +310,7 @@ theorem weilForm_shell {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} 
 
 /-- **Shell positivity with an explicit margin.** Under the hypotheses of `weilForm_shell`, with `ω = R − r > 0`
 and `ℓ = log(1/(2ω)) ≥ 1`: `W_n(e) ≥ (½(ℓ − log ℓ) − 5.39 − 1/π − 2Λ(n)/√n) ∫ e²`. -/
-theorem weilForm_shell_margin {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} (he : IsWindow y e)
+theorem weilForm_shell_margin_vendored {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ → ℝ} (he : IsWindow y e)
     (heM : poleMoment e = 0) (hr : 0 < r) (hrR : r < R) (hin : ∀ w, |w| < r → e w = 0)
     (hout : ∀ w, R < |w| → e w = 0) (hw : R - r < Real.log 2) (hlow : Real.log ((n : ℝ) - 1) < 2 * r)
     (hℓ : 1 ≤ Real.log (1 / (2 * (R - r)))) :
@@ -340,7 +340,7 @@ theorem weilForm_shell_margin {n : ℕ} (hn : 2 ≤ n) {y r R : ℝ} {e : ℝ �
     rw [div_le_div_iff_of_pos_right hpi, mul_assoc, hTω, hlogT]
     rw [show (1 / 2 : ℝ) * (ℓ - Real.log ℓ) * (2 / ℓ) = (ℓ - Real.log ℓ) / ℓ by field_simp]
     rw [div_le_one hℓ0]; linarith
-  have hmain := weilForm_shell hn he heM hr hrR.le hin hout hw hlow hT
+  have hmain := weilForm_shell_vendored hn he heM hr hrR.le hin hout hw hlow hT
   rw [← hωdef] at hmain
   have hJ : 0 ≤ ∫ w, e w ^ 2 := integral_nonneg fun w => sq_nonneg _
   refine le_trans ?_ hmain
@@ -377,7 +377,7 @@ lemma isWindow_mono {y y' : ℝ} (hy : 0 < y) (hyy : y ≤ y') {g : ℝ → ℝ}
 
 
 /-- Positivity at level `n + 1` gives the cross-term inequality. -/
-theorem crossBound_of_posAt {n : ℕ} (hn : 2 ≤ n) (h : PosAt (n : ℝ) ((n : ℝ) + 1)) : CrossBound n := by
+theorem crossBound_of_posAt_vendored {n : ℕ} (hn : 2 ≤ n) (h : PosAt (n : ℝ) ((n : ℝ) + 1)) : CrossBound n := by
   intro a e ha haM ⟨he, heM, _⟩
   have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   have ha' : IsWindow ((n : ℝ) + 1) a := isWindow_mono hn0 (by linarith) ha
@@ -389,7 +389,7 @@ theorem crossBound_of_posAt {n : ℕ} (hn : 2 ≤ n) (h : PosAt (n : ℝ) ((n : 
 
 /-- The cross-term inequality, positivity at level `n` and positivity on shell windows give positivity at level
 `n + 1`, provided every photon-free level-`(n+1)` window splits into a level-`n` part and a shell part. -/
-theorem posAt_of_crossBound_split {n : ℕ} (hn : 2 ≤ n)
+theorem posAt_of_crossBound_split_vendored {n : ℕ} (hn : 2 ≤ n)
     (hsplit : ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
       ∃ a e : ℝ → ℝ, IsWindow (n : ℝ) a ∧ poleMoment a = 0 ∧ IsWindow ((n : ℝ) + 1) e ∧ poleMoment e = 0 ∧
         (∀ w, |w| < Real.log ((n : ℝ) - 1 / 2) / 2 → e w = 0) ∧ ∀ w, g w = a w + e w)
@@ -685,7 +685,7 @@ theorem split_shell_pole_pos {x s : ℝ} (hs : 0 < s) (hsx : s < Real.log x / 2)
 
 /-! ## The split -/
 
-theorem shell_split {n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) :
+theorem shell_split_vendored {n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) :
     ∃ a e : ℝ → ℝ, IsWindow (n : ℝ) a ∧ poleMoment a = 0 ∧ IsWindow ((n : ℝ) + 1) e ∧ poleMoment e = 0 ∧
       (∀ w, |w| < Real.log ((n : ℝ) - 1 / 2) / 2 → e w = 0) ∧ ∀ w, g w = a w + e w := by
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -746,30 +746,30 @@ theorem shell_pos {n : ℕ} (hn : 10 ^ 10 ≤ n) {e : ℝ → ℝ} (he : ShellWi
     linarith
   have hℓ : 1 ≤ Real.log (1 / (2 * (Real.log ((n : ℝ) + 1) / 2 - Real.log ((n : ℝ) - 1 / 2) / 2))) := by
     rw [hRr]; exact one_le_shellLog hn
-  have h := weilForm_shell_margin hn2 heW heM hr hrR hin hout hw hlow hℓ
+  have h := weilForm_shell_margin_vendored hn2 heW heM hr hrR hin hout hw hlow hℓ
   rw [hRr] at h
   unfold shellMargin shellLog
   exact h
 
 /-- For `n ≥ 10¹⁰`, `W_n ≥ 0` on every shell window at step `n`.
 Proof path: `widen_core`; the shell's self-term. -/
-theorem shell_nonneg {n : ℕ} (hn : 10 ^ 10 ≤ n) {e : ℝ → ℝ} (he : ShellWindow n e) : 0 ≤ weilForm (n : ℝ) e :=
+theorem shell_nonneg_vendored {n : ℕ} (hn : 10 ^ 10 ≤ n) {e : ℝ → ℝ} (he : ShellWindow n e) : 0 ≤ weilForm (n : ℝ) e :=
   le_trans (mul_nonneg (shellMargin_pos hn).le (integral_nonneg fun _ => sq_nonneg _)) (shell_pos hn he)
 
 /-- **Positivity at level `n + 1` is the cross-term inequality**, for `2 ≤ n`, given positivity at level `n` and on
 the shell windows at step `n`.
 Proof path: `widen_core`; it restates the step as `B_n(a, e)² ≤ W_n(a) W_n(e)` for level-`n` windows `a` and shell
 windows `e`. -/
-theorem posAt_succ_iff_crossBound_of_shell {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ))
+theorem posAt_succ_iff_crossBound_of_shell_vendored {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ))
     (hS : ∀ e, ShellWindow n e → 0 ≤ weilForm (n : ℝ) e) : PosAt (n : ℝ) ((n : ℝ) + 1) ↔ CrossBound n :=
-  ⟨crossBound_of_posAt hn, posAt_of_crossBound_split hn (fun _ hg hgM => shell_split hn hg hgM) hPF hS⟩
+  ⟨crossBound_of_posAt_vendored hn, posAt_of_crossBound_split_vendored hn (fun _ hg hgM => shell_split_vendored hn hg hgM) hPF hS⟩
 
 /-- **`widen_core` at step `n ≥ 10¹⁰` is exactly the cross-term inequality**: given `PFLevel n`, `W_n ≥ 0` on every
 photon-free window of level `n + 1` if and only if `CrossBound n`.
 Proof path: `widen_core`; the shell's self-term is proved, so the step is the coupling alone. -/
-theorem posAt_succ_iff_crossBound {n : ℕ} (hn : 10 ^ 10 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
+theorem posAt_succ_iff_crossBound_vendored {n : ℕ} (hn : 10 ^ 10 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
     PosAt (n : ℝ) ((n : ℝ) + 1) ↔ CrossBound n :=
-  posAt_succ_iff_crossBound_of_shell (le_trans (by norm_num) hn) hPF fun _ he => shell_nonneg hn he
+  posAt_succ_iff_crossBound_of_shell_vendored (le_trans (by norm_num) hn) hPF fun _ he => shell_nonneg_vendored hn he
 
 /-- **The relative cross bound suffices.** For `n ≥ 10¹⁰` and `PFLevel n`, if
 `B_n(a, e)² ≤ c_n W_n(a) ∫ e²` for every photon-free level-`n` window `a` and shell window `e`, then `CrossBound n`.
@@ -789,6 +789,6 @@ Proof path: `widen_core`; it is the open statement with its one remaining input 
 theorem widen_core_of_crossBound_vendored (n : ℕ) (hn : 10 ^ 10 ≤ n) (h : RH.Thesis.Transfer.PFLevel (n : ℝ))
     (hC : CrossBound n) (g : ℝ → ℝ) (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) :
     0 ≤ weilForm (n : ℝ) g :=
-  (posAt_succ_iff_crossBound hn h).mpr hC g hg hgM
+  (posAt_succ_iff_crossBound_vendored hn h).mpr hC g hg hgM
 
 end RH.Connections.WidenShell

@@ -29,6 +29,10 @@ partial def reach (env : Environment) (n : Name) : NameSet := Id.run do
     if seen.contains x then continue
     seen := seen.insert x
     if let some ci := env.find? x then todo := todo ++ usedConsts ci
+    -- 2026-11-10: a vendored copy `X_vendored` is the proof of the frozen statement `X` (its solution is
+    -- `type_of% @X_vendored := @X_vendored`), so a proof that uses the copy uses `X`
+    if let .str p s := x then
+      if s.endsWith "_vendored" then todo := todo.push (.str p (s.dropRight "_vendored".length))
   return seen
 
 def isRHConcl (e : Expr) : Bool :=

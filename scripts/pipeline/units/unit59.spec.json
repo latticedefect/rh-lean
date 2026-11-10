@@ -1,0 +1,29 @@
+{
+ "unit": "unit59",
+ "why": "Tom 2026-11-10 ('so fucking do it'): unit 59 files intake/raw/plans_2026-11-10/band_level/BandLevel.lean, what the level-3 proof of unit 50 concludes before it reads one level: the whole Weil form nonnegative on every window of every level 1 < y ≤ 7/2, and photon-free positivity on that band.",
+ "tom": "Tom 2026-11-10: 'so fucking do it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov10.BandLevel",
+   "file": "plans_2026-11-10/band_level/BandLevel.lean",
+   "why": "the band theorem at x = 7/2 in the DAG's definitions"
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [
+  "dag/triage/u59_band_level.tsv"
+ ],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY",
+  "HELPER"
+ ],
+ "review": [
+  "dag/triage/docstrings_u59.tsv"
+ ],
+ "chapter": "c63_unit59_band_level",
+ "title": "Unit 59: the band theorem at $x = 7/2$ (2026-11-10)",
+ "intro": "From intake/raw plans\\_2026-11-10 band\\_level. The band reduction of the level-3 proof, with its kernel-checked block, gives the whole Weil form nonnegative on every window of every level $1 < y \\le 7/2$."
+}
