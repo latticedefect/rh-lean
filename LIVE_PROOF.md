@@ -4596,3 +4596,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Settled by a proof, not the registered Sage run first proposed. Not touched: the normalized t-plane form
   (`rh_of_leeYang_ising_approximants`, free constants `c_k`, real frequencies `ω`), where the free normalisation removes the bound;
   that is the Lee–Yang route's remaining input (`XiIsLeeYangLimit`).
+
+### 2026-11-10 — the inverse Lee–Yang problem at scales tied to the zeros (Tom: "Yes, test it"; receipt `compute/receipts/2026-11-10_leeyang_tied_scale`)
+- INCONCLUSIVE by the registered rule (stopped during `M = 7`). For `M = 1 … 6` every `∏_{j ≤ M} (z² − 2cos(σγ_j) z + 1)`, with all zeta
+  zeros `γ_j ≤ π/σ` placed on the circle, is the diagonal partition function of a ferromagnet on `2M` sites to round-off (`J ≥ 0`,
+  residual ≤ 9e−16); the error to `Ξ/Ξ(0)` on `|t| ≤ 10` falls 0.725 → 0.502. So the normalised Lee–Yang input `XiIsLeeYangLimit`
+  looks RH-equivalent along this construction, not stronger; the construction uses the zeros and is not a route to proving RH. The
+  smallest coupling falls to ~1e−14 by `M = 5`.
