@@ -32474,3 +32474,11 @@ nodes:
     source: "intake/raw/plans_2026-11-08/null_window/NullWindow.lean (lines 1-2651, 2663-2688; commit a054f688, the null-window route: the widening step at n from the absence of a critical null vector) :: RH.Connections.NullWindow.widen_core_of_no_null_vector @ a054f688 (intake copy intake/raw/plans_2026-11-08/null_window/NullWindow.lean; unit53)"
     receipts: []
     blueprint: thm:rh-connections-nullwindow-widen-core-of-no-null-vector
+  - id: RH_Connections_NullWindow_riemannHypothesis_of_no_null_vector
+    name: RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hno : ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → PosAt n ystar → (∀ y, ystar < y → ¬ PosAt n y) → ∀ gs : ℝ → ℝ, ¬ IsNullVector n ystar gs) : _root_.RiemannHypothesis`. RH from the absence of critical null vectors: if for every natural number `n ≥ 2` with `PFLevel n`, no level `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y*` and `¬ PosAt n y` for every `y > y*` has a function `g*` with `IsNullVector n y* g*`, then Mathlib's `RiemannHypothesis` holds. Proof path: the null-window route, a door of its own — riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) applied to widen_core_of_no_null_vector at every `n`; the door's hypothesis is what the route leaves. Route: riemannHypothesis_of_no_null_vector; the door of the null-window route: RH from the absence of critical null vectors.
+    source: "intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean (whole file; commit 5968c4bc, the null-window door: RH from the absence of critical null vectors) :: RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector @ 5968c4bc (intake copy intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean; unit54)"
+    receipts: []
+    blueprint: thm:rh-connections-nullwindow-riemannhypothesis-of-no-null-vector

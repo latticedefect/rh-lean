@@ -25045,3 +25045,7 @@ transfers:
     node: def:Def_RH_Connections_NullWindow
     stage: verified
     note: "unit53 Def bundle (Tom 2026-11-09: 'Freeze it'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit53; removed from Vendor.Nov08.NullWindow by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean@5968c4bc (whole file; commit 5968c4bc, the null-window door: RH from the absence of critical null vectors) (intake copy intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean) :: RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector"
+    node: RH_Connections_NullWindow_riemannHypothesis_of_no_null_vector
+    stage: verified
+    note: "unit54 node (Tom 2026-11-09: 'Freeze it' (the route's first stage, with this door announced as its second); 'again have you connected it'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit54): `theorem solution : type_of% @RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector_vendored`, compiled once in module Vendor.Nov09.NullWindowDoor; lake build ok"

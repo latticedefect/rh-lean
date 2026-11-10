@@ -1,0 +1,26 @@
+{
+ "unit": "unit54",
+ "why": "Tom 2026-11-09 ('Freeze it' for the route's first stage with this door announced as its second; 'again have you connected it'; earlier 'we go in stages and have multiple routes'; plan dag/plans/2026-11-09_intake_proof_path.md, item 2.1): unit 54 files intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean, the second stage of the null-window route. One node, the door riemannHypothesis_of_no_null_vector: RH from the absence of critical null vectors, the frozen riemannHypothesis_of_widen_core applied to the frozen widen_core_of_no_null_vector of unit 53, so that the door's route uses that node.",
+ "tom": "Tom 2026-11-09: 'Freeze it' (the route's first stage, with this door announced as its second); 'again have you connected it'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov09.NullWindowDoor",
+   "file": "plans_2026-11-09/null_window_door/NullWindowDoor.lean",
+   "why": "the null-window door: RH from the absence of critical null vectors"
+  }
+ ],
+ "namespace_renames": {},
+ "import_bundles": [
+  "Def_RH_Connections_NullWindow"
+ ],
+ "triage": [
+  "dag/triage/u54_null_window_door.tsv"
+ ],
+ "review": [
+  "dag/triage/docstrings_u54.tsv"
+ ],
+ "chapter": "c56_unit54_null_window_door",
+ "title": "Unit 54: the null-window door (2026-11-09)",
+ "intro": "From intake/raw plans\\_2026-11-09 null\\_window\\_door (Tom: ``we go in stages and have multiple routes''). RH from the absence of critical null vectors: \\texttt{riemannHypothesis\\_of\\_widen\\_core} applied to \\texttt{widen\\_core\\_of\\_no\\_null\\_vector} at every $n$."
+}
