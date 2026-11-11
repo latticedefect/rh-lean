@@ -8,6 +8,8 @@ import Theorems.Thm_RH_Window_leaf_of_thesisRH
 import Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH
 import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
 import Theorems.Thm_RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves
+import Theorems.Thm_RH_BrandtTower_ip_eq_inner
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
 /-!
 # The Weil kernel as a positive kernel, in the Yang–Mills submission's language
@@ -188,6 +190,56 @@ theorem rh_iff_weilKernel_gt_seven_halves :
     · exact weilKernel_nnKernel_le_seven_halves hx hx'
     · exact h x (lt_of_not_ge hx')
 
+/-! ### The bridge -/
+
+/-- The Gram kernel `(x, y) ↦ ⟨v x, v y⟩` of any family of vectors in a complex inner product space is a positive
+kernel. Proof path: the positivity of every Hilbert-space realisation (Brandt modules, gauge-field Hilbert spaces) is
+automatic. -/
+theorem gram_nnKernel {X E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (v : X → E) :
+    YM.Analysis.NNKernel fun x y => inner ℂ (v x) (v y) := fun _ f =>
+  Matrix.posSemidef_gram (𝕜 := ℂ) (v ∘ f)
+
+/-- **The bridge door.** If at every level `x > 7/2` the Gram kernels of a sequence of Hilbert-space realisations
+`V x n` of the windows converge pointwise to the Weil kernel, RH holds. Proof path: the positive side (any
+realisation, positive by `gram_nnKernel`) joined to the Weil side by the one remaining input, the convergence. -/
+theorem rh_of_realisations (E : ℝ → ℕ → Type) [∀ x n, NormedAddCommGroup (E x n)]
+    [∀ x n, InnerProductSpace ℂ (E x n)] (V : ∀ (x : ℝ) (n : ℕ), Win x → E x n)
+    (hlim : ∀ x : ℝ, 7 / 2 < x → ∀ g h : Win x,
+      Filter.Tendsto (fun n => inner ℂ (V x n g) (V x n h)) Filter.atTop (nhds (weilKernel x g h))) :
+    _root_.RiemannHypothesis :=
+  rh_iff_weilKernel_gt_seven_halves.mpr fun x hx =>
+    YM.Analysis.NNKernel.closed (fun n g h => inner ℂ (V x n g) (V x n h)) (fun n => gram_nnKernel (V x n))
+      (hlim x hx)
+
+/-- **The Brandt bridge door.** Brandt levels `B n` and maps `V x n` of the windows into their modules whose Eichler
+Gram kernels `(B n).ip (V x n g) (V x n h)` converge to the Weil kernel at every level `x > 7/2` give RH. Proof path:
+the Brandt side's automatic positivity (the Eichler inner product) on the bridge door. -/
+theorem rh_of_brandt_realisations (p : ℕ → ℕ) (B : ∀ n, RH.BrandtTower (p n))
+    (V : ∀ (x : ℝ) (n : ℕ), Win x → Fin (B n).H → ℂ)
+    (hlim : ∀ x : ℝ, 7 / 2 < x → ∀ g h : Win x,
+      Filter.Tendsto (fun n => (B n).ip (V x n g) (V x n h)) Filter.atTop (nhds (weilKernel x g h))) :
+    _root_.RiemannHypothesis := by
+  refine rh_of_realisations (fun _ n => EuclideanSpace ℂ (Fin (B n).H)) (fun x n g => (B n).toE (V x n g))
+    fun x hx g h => ?_
+  simpa only [RH.BrandtTower.ip_eq_inner] using hlim x hx g h
+
+/-- **The bridge hypothesis is RH.** RH holds iff at every level `x > 7/2` there is a Hilbert space of windows
+realising the Weil kernel (`YM.Kernel.Gram`). Proof path: the convergence the bridge door asks for is exactly as strong
+as RH (under RH a constant sequence of realisations satisfies it). -/
+theorem rh_iff_gram_gt_seven_halves :
+    _root_.RiemannHypothesis ↔ ∀ x : ℝ, 7 / 2 < x → Nonempty (YM.Kernel.Gram (weilKernel x)) := by
+  constructor
+  · intro hRH x hx
+    exact weilGram_of_rh hRH (by linarith)
+  · intro h
+    refine rh_iff_weilKernel_gt_seven_halves.mpr fun x hx => ?_
+    obtain ⟨S⟩ := h x hx
+    have hK : weilKernel x = fun g h => inner ℂ (S.plant g) (S.plant h) := by
+      funext g h
+      exact (S.measure g h).symm
+    rw [hK]
+    exact gram_nnKernel S.plant
+
 end RH.YMPositivity
 
 #print axioms RH.YMPositivity.weilBilin_comm
@@ -202,3 +254,7 @@ end RH.YMPositivity
 #print axioms RH.YMPositivity.weilKernel_nnKernel_le_seven_halves
 #print axioms RH.YMPositivity.weilGram_le_seven_halves
 #print axioms RH.YMPositivity.rh_iff_weilKernel_gt_seven_halves
+#print axioms RH.YMPositivity.gram_nnKernel
+#print axioms RH.YMPositivity.rh_of_realisations
+#print axioms RH.YMPositivity.rh_of_brandt_realisations
+#print axioms RH.YMPositivity.rh_iff_gram_gt_seven_halves

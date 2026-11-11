@@ -22,7 +22,7 @@ imports Mathlib's and each other's. `build_ym_cluster.sh` compiles them unmodifi
 
 ## The wiring
 
-`WeilKernel.lean`, compiled by `test.sh` against the cluster (`WeilKernel.out`: no errors, no warnings, 12 axiom lines
+`WeilKernel.lean`, compiled by `test.sh` against the cluster (`WeilKernel.out`: no errors, no warnings, 16 axiom lines
 `[propext, Classical.choice, Quot.sound]`). Namespace `RH.YMPositivity`; the Weil kernel at level `x` is
 `weilKernel x g h = weilBilin x g h` on the windows `Win x`.
 
@@ -44,6 +44,24 @@ imports Mathlib's and each other's. `build_ym_cluster.sh` compiles them unmodifi
   Weil kernel is a positive kernel at every level `1 < x ≤ 7/2`, unconditionally), `weilGram_le_seven_halves`
   (Kolmogorov's Hilbert space of windows at those levels, unconditionally), and **`rh_iff_weilKernel_gt_seven_halves`**
   (RH iff the Weil kernel is a positive kernel at every level above `7/2`).
+
+## The bridge
+
+Tom 2026-11-11: "we have both sides now", "so use them to prove it's obvious the connections bridge", "wire it".
+
+- `gram_nnKernel`: the Gram kernel `⟨v x, v y⟩` of any family of vectors in a complex inner product space is an
+  `NNKernel` (Mathlib's `Matrix.posSemidef_gram`): every Hilbert-space realisation is positive automatically.
+- **`rh_of_realisations`**: if at every level `x > 7/2` the Gram kernels of a sequence of realisations `V x n` of the
+  windows converge pointwise to the Weil kernel, RH holds (`NNKernel.closed`, then `rh_iff_weilKernel_gt_seven_halves`).
+- **`rh_of_brandt_realisations`**: the same with Brandt levels `B n` and their Eichler inner product
+  `(B n).ip` (through the sealed `RH.BrandtTower.ip_eq_inner`): the Brandt side's positivity on the bridge.
+- **`rh_iff_gram_gt_seven_halves`**: RH iff at every level above `7/2` there is a Hilbert space of windows realising
+  the Weil kernel. So the bridge's one input, the convergence, is exactly as strong as RH; the positivity half is free.
+
+What has been tested of this bridge: `LIVE_PROOF.md` §0.4 items 12–13 (receipt `compute/receipts/2026-10-27_link5/`):
+the Brandt pencil Gram is positive by construction and its limit is 0.60–0.96 from `Q_η`; no pencil Gram equals the
+level's own Weil form (2–4 negative squares against at most one). A realisation through the Kazakov–Migdal model
+(`plans_2026-11-11/ihara_km/`) is a different candidate: its Hilbert space and the map of windows into it are not built.
 
 ## Against the doors
 
