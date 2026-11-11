@@ -7,6 +7,7 @@ import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Window_leaf_of_thesisRH
 import Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH
 import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
+import Theorems.Thm_RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves
 
 /-!
 # The Weil kernel as a positive kernel, in the Yang–Mills submission's language
@@ -80,9 +81,9 @@ theorem stability_of_nnKernel (h : ∀ x : ℝ, 1 < x → YM.Analysis.NNKernel (
   rw [weilForm_eq_weilBilin]
   exact hp
 
-/-- Under the stability hypothesis the Weil kernel at every level is an `NNKernel`. Proof path: RH implies the
-`NNKernel` side. -/
-theorem nnKernel_of_stability (h : StabilityHypothesis) {x : ℝ} (hx : 1 < x) :
+/-- If the Weil form is nonnegative on every window of level `x`, the Weil kernel at level `x` is an `NNKernel`.
+Proof path: positivity at one level is positivity of the kernel at that level. -/
+theorem nnKernel_of_level {x : ℝ} (h : ∀ g : ℝ → ℝ, IsWindow x g → 0 ≤ weilForm x g) :
     YM.Analysis.NNKernel (weilKernel x) := by
   apply YM.Analysis.NNKernel.criterion
   · intro g g'
@@ -105,7 +106,7 @@ theorem nnKernel_of_stability (h : StabilityHypothesis) {x : ℝ} (hx : 1 < x) :
       simp only [mul_sub, Finset.sum_sub_distrib, hs, sub_self]
     have hQ : ∀ v : Fin m → ℝ, 0 ≤ ∑ i, ∑ j, v i * v j * k i j := fun v => by
       rw [← weilForm_combo_eq_sum φ v]
-      exact h x hx _ (RH.ZQSwitch.OneWindow.isWindow_combo (fun i => (φ i).2) v)
+      exact h _ (RH.ZQSwitch.OneWindow.isWindow_combo (fun i => (φ i).2) v)
     have hsum : ∑ i, ∑ j, star (c i) * weilKernel x (φ i) (φ j) * c j =
         ((∑ i, ∑ j, (c i).re * (c j).re * k i j + ∑ i, ∑ j, (c i).im * (c j).im * k i j : ℝ) : ℂ) := by
       simp_rw [hterm]
@@ -119,6 +120,12 @@ theorem nnKernel_of_stability (h : StabilityHypothesis) {x : ℝ} (hx : 1 < x) :
       ring
     rw [hsum, Complex.zero_le_real]
     exact add_nonneg (hQ fun i => (c i).re) (hQ fun i => (c i).im)
+
+/-- Under the stability hypothesis the Weil kernel at every level is an `NNKernel`. Proof path: RH implies the
+`NNKernel` side. -/
+theorem nnKernel_of_stability (h : StabilityHypothesis) {x : ℝ} (hx : 1 < x) :
+    YM.Analysis.NNKernel (weilKernel x) :=
+  nnKernel_of_level (h x hx)
 
 /-- **RH ⇔ the Weil kernel is a positive kernel at every level.** Proof path: Weil's criterion in the language of
 the Yang–Mills submission's positivity calculus. -/
@@ -153,13 +160,45 @@ theorem weilGram_norm {x : ℝ} (S : YM.Kernel.Gram (weilKernel x)) (g : Win x) 
   rw [weilForm_eq_weilBilin, @norm_sq_eq_re_inner ℂ, S.measure g g]
   simp [weilKernel]
 
+/-! ### The proved levels -/
+
+/-- **The Weil kernel is a positive kernel at every level `1 < x ≤ 7/2`**, unconditionally, from the sealed level-three
+theorem `RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`. Proof path: the finite stages that are proved,
+in the positivity calculus of the Yang–Mills submission. -/
+theorem weilKernel_nnKernel_le_seven_halves {x : ℝ} (hx : 1 < x) (hx' : x ≤ 7 / 2) :
+    YM.Analysis.NNKernel (weilKernel x) :=
+  nnKernel_of_level fun g hg => RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves hx hx' g hg
+
+/-- At every level `1 < x ≤ 7/2` there is a Hilbert space of windows realising the Weil kernel (Kolmogorov),
+unconditionally. Proof path: the Hilbert space of the proved levels. -/
+theorem weilGram_le_seven_halves {x : ℝ} (hx : 1 < x) (hx' : x ≤ 7 / 2) :
+    Nonempty (YM.Kernel.Gram (weilKernel x)) :=
+  YM.Kernel.host (weilKernel_nnKernel_le_seven_halves hx hx')
+
+/-- **RH ⇔ the Weil kernel is a positive kernel at every level above `7/2`.** Proof path: the open input in the
+positivity calculus, with the proved levels removed. -/
+theorem rh_iff_weilKernel_gt_seven_halves :
+    _root_.RiemannHypothesis ↔ ∀ x : ℝ, 7 / 2 < x → YM.Analysis.NNKernel (weilKernel x) := by
+  constructor
+  · intro hRH x hx
+    exact rh_iff_weilKernel.mp hRH x (by linarith)
+  · intro h
+    refine rh_iff_weilKernel.mpr fun x hx => ?_
+    by_cases hx' : x ≤ 7 / 2
+    · exact weilKernel_nnKernel_le_seven_halves hx hx'
+    · exact h x (lt_of_not_ge hx')
+
 end RH.YMPositivity
 
 #print axioms RH.YMPositivity.weilBilin_comm
 #print axioms RH.YMPositivity.weilForm_combo_eq_sum
 #print axioms RH.YMPositivity.stability_of_nnKernel
+#print axioms RH.YMPositivity.nnKernel_of_level
 #print axioms RH.YMPositivity.nnKernel_of_stability
 #print axioms RH.YMPositivity.rh_iff_weilKernel
 #print axioms RH.YMPositivity.riemannHypothesis_of_weilKernel_limit
 #print axioms RH.YMPositivity.weilGram_of_rh
 #print axioms RH.YMPositivity.weilGram_norm
+#print axioms RH.YMPositivity.weilKernel_nnKernel_le_seven_halves
+#print axioms RH.YMPositivity.weilGram_le_seven_halves
+#print axioms RH.YMPositivity.rh_iff_weilKernel_gt_seven_halves

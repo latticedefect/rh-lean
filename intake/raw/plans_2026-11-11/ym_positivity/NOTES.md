@@ -22,7 +22,7 @@ imports Mathlib's and each other's. `build_ym_cluster.sh` compiles them unmodifi
 
 ## The wiring
 
-`WeilKernel.lean`, compiled by `test.sh` against the cluster (`WeilKernel.out`: no errors, no warnings, 8 axiom lines
+`WeilKernel.lean`, compiled by `test.sh` against the cluster (`WeilKernel.out`: no errors, no warnings, 12 axiom lines
 `[propext, Classical.choice, Quot.sound]`). Namespace `RH.YMPositivity`; the Weil kernel at level `x` is
 `weilKernel x g h = weilBilin x g h` on the windows `Win x`.
 
@@ -38,6 +38,12 @@ imports Mathlib's and each other's. `build_ym_cluster.sh` compiles them unmodifi
   "Wilson action" for the Weil form.
 - `weilGram_of_rh`, `weilGram_norm`: under RH, Kolmogorov's Hilbert space of windows at each level, with
   `‖v_g‖² = weilForm x g`.
+- **The proved levels** (added 2026-11-11, Tom: "can you look at current state we have level 3"). `nnKernel_of_level`
+  (positivity of the Weil form on the windows of one level makes the kernel at that level an `NNKernel`); from the
+  sealed `RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`: **`weilKernel_nnKernel_le_seven_halves`** (the
+  Weil kernel is a positive kernel at every level `1 < x ≤ 7/2`, unconditionally), `weilGram_le_seven_halves`
+  (Kolmogorov's Hilbert space of windows at those levels, unconditionally), and **`rh_iff_weilKernel_gt_seven_halves`**
+  (RH iff the Weil kernel is a positive kernel at every level above `7/2`).
 
 ## Against the doors
 
@@ -49,6 +55,6 @@ imports Mathlib's and each other's. `build_ym_cluster.sh` compiles them unmodifi
 
 ## Not done
 
-No open input is discharged: `rh_iff_weilKernel` is Weil's criterion restated, and the limit door's family of positive
-kernels is not built. Not frozen; filed in `dag/backlog.tsv`. The E8 / four-dimensional reading of the Brandt side
+No open input is discharged: `rh_iff_weilKernel` is Weil's criterion restated, the proved levels are the sealed
+level-three theorem in this language, and the limit door's family of positive kernels is not built. Not frozen; filed in `dag/backlog.tsv`. The E8 / four-dimensional reading of the Brandt side
 (Tom: "we take that to 4d with e8") is not examined here.
