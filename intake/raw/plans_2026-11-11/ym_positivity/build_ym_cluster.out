@@ -1,0 +1,32 @@
+== YM/Analysis/Nonnegative
+== YM/EveryPhase/Vitali
+== YM/Distribution/Tests
+== YM/Hilbert/Kolmogorov
+intake/raw/yangmills_ym/submissions/openai-20261028/submission/YM/Hilbert/Kolmogorov.lean:69:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/yangmills_ym/submissions/openai-20261028/submission/YM/Hilbert/Kolmogorov.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/yangmills_ym/submissions/openai-20261028/submission/YM/Hilbert/Kolmogorov.lean:71:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+== YM/Compact/State
+== YM/Paley/Line
+== YM/Paley/Icon
+== YM/Paley/Half

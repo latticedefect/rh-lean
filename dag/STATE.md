@@ -80,6 +80,15 @@ The routes, their pieces in intake, the sealed statements they land on and their
 `dag/plans/2026-11-10_wire_routes.md`. They are built and tested in intake first and frozen one route at a time on Tom's word
 (`CLAUDE.md`, "Wiring first, freezing last").
 
+Added in intake on 2026-11-11, from OpenAI's Yang–Mills submission (`intake/raw/yangmills_ym/`); none frozen:
+
+| intake | what it proves (Lean, standard axioms) | attack point (open input) |
+|---|---|---|
+| `plans_2026-11-11/vitali_leeyang/` | the eleven Lee–Yang doors and `XiIsLeeYangLimit` with locally uniform convergence replaced by Vitali's two inputs | `hbd`: uniform local bounds of the approximants on the region; `hseg`: convergence on one real segment |
+| `plans_2026-11-11/ym_positivity/` | `RH.YMPositivity.rh_iff_weilKernel` (RH iff the Weil kernel on windows is a positive kernel at every level); `riemannHypothesis_of_weilKernel_limit` | a family of positive kernels converging pointwise to the Weil kernel at every level |
+| `plans_2026-11-11/ym_dictionary/` | `RH.YMDictionary.finite_massGap` (on every `RH.BrandtTower`: `H_ℓ ≥ 0`, unique photon vacuum, gap `(√ℓ − 1)²`) | the input is the structure field `ramanujan` (Deligne); no `BrandtTower` instance in the DAG |
+| `plans_2026-11-11/ihara_km/` | `RH.IharaKM.extended_ihara`, `gKM_det_eq_ihara`, `gKM_unitary` (Matsuura–Ohta (2.11), (3.8)–(3.12)) | not a door; the Gaussian and Haar integrals and the Brandt graph as a `Graph` are not built |
+
 ## 9. Where the proof could move
 
 - **Level 4** by a kernel certificate as for level 3: moves the hole to `n ≥ 4`; one level, not RH.
