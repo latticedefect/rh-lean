@@ -89,6 +89,9 @@ Added in intake on 2026-11-11, from OpenAI's Yang–Mills submission (`intake/ra
 | `plans_2026-11-11/ym_dictionary/` | `RH.YMDictionary.finite_massGap` (on every `RH.BrandtTower`: `H_ℓ ≥ 0`, unique photon vacuum, gap `(√ℓ − 1)²`) | the input is the structure field `ramanujan` (Deligne); no `BrandtTower` instance in the DAG |
 | `plans_2026-11-11/ihara_km/` | `RH.IharaKM.extended_ihara`, `gKM_det_eq_ihara`, `gKM_unitary` (Matsuura–Ohta (2.11), (3.8)–(3.12)) | not a door; the Gaussian and Haar integrals and the Brandt graph as a `Graph` are not built |
 
+The Yang–Mills comparison as a whole (every file on both sides and in the thesis, ingredient by ingredient, what is joined
+in Lean and what is not, the negatives) is `dag/YM_MAP.md`.
+
 ## 9. Where the proof could move
 
 - **Level 4** by a kernel certificate as for level 3: moves the hole to `n ≥ 4`; one level, not RH.
