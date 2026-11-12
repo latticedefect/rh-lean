@@ -464,5 +464,5 @@ What changes from level to level:
   (`[12, 13]`) comes before 13 enters.
 - On `ζ` the per-quarter fall steepens almost steadily (0.70 to 0.087 per quarter level), with one reversal right after 3 enters (0.103
   at `x = 3`, 0.131 at 3.25); `C` drifts from 0.13 to 0.040.
-- `λ₂/λ₁` grows at every level from 6 on (`ℚ(i)`) and from 2 on (`ζ`), apart from one dip between `ℚ(i)` levels 15 and 16: the
-  ground state separates from the rest.
+- `λ₂/λ₁` grows at every level from 6 on (`ℚ(i)`) and from 2 on (`ζ`), apart from dips at `ℚ(i)` levels 16 and 20: the ground
+  state separates from the rest.
