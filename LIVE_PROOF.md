@@ -4618,7 +4618,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   converging (`x = 2`: `B_exact/W = 1.06` at 2003, `1.57` at 3001; `x = 11`: 115 … 230 at the top three levels). Post hoc (not
   registered): no single normalisation fits all windows, since `W/(B_exact/dim)` runs from about 160 (`x = 2`) to 1.1 (`x = 11`).
   So a Born witness built from Hecke-2 eigenvalues at one prime measures their Sato–Tate average, not the Weil form; the photon
-  fix removes the floor but not this.
+  fix removes the floor but not this. Corrected 2026-11-12: the level-independent law at `p = 2` is Serre's `μ₂`, not
+  Sato–Tate (`breathing_ladder_2` Part B: `D_PL(2) = 0.007`, `D_ST(2) = 0.096`); the growth and the verdict stand.
 
 ### 2026-11-12 — the breathing ladder (Tom: "its folding and unfolding.. but the primes never fold", "it jumps to the next after 12", "the first few primes are tough", "write it down in detail chase it"; receipts `compute/receipts/2026-11-12_breathing_ladder`, `…_breathing_ladder_2`)
 - First run INCONCLUSIVE by the registered rule (one control: transform zeros at `J = 48` against `J = 64` off by 0.013 against

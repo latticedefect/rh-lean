@@ -213,3 +213,138 @@ off the zeros of `ζ_K` one at a time, which is the known ground-state behaviour
 The angles follow Serre's measure at every `p`, and Sato–Tate's distance falls with `p` as the density factor's `O(1/p)` departure
 predicts. This is §5.4 measured: the small primes have not smoothed out, exactly as Serre's theorem says. Nothing new, and nothing
 on RH.
+
+## How the margin closes (post hoc on `breathing_ladder_2`'s data; Tom: "its how that margin closed")
+
+Not registered: read off the stored eigenvectors and transform zeros (`data/ladder.jsonl`, `conv.jsonl`). A registered test is
+needed before any of it is used.
+
+**Rung 2 (`ℚ(i)`).**
+1. On `[2, 4.5]` the ground state is a bulk state: its transform has no zero near any zero of `ζ_{ℚ(i)}` (its lowest zero is at
+   19.8, 14.7, 13.6, 12.5 at `x = 2, 2.5, 3, 4`) and `λ₁` stays at 1.4–1.5 (the plateau).
+2. At `x ≈ 4.575` ranks 1 and 2 nearly cross (`λ₂/λ₁ = 1.084`, the closest approach on the ladder). The bulk state goes on as
+   rank 2 (overlap 0.98 between rank 1 at `x = 3` or 4 and rank 2 at `x = 5.25`, 0.98 with rank 2 at `x = 6`), flat at
+   `λ₂ ≈ 1.45` up to `x ≈ 7`. The new ground state is the branch that came down from above.
+3. The new ground state's lowest transform zero slides down onto `L(·, χ₋₄)`'s first zero `γ₁ = 6.02095`: 9.43 (`x = 4.5`),
+   7.00 (5), 6.22 (6), 6.08 (7), 6.037 (8), 6.023 (10), `γ₁ + 9.2·10⁻⁹` (20). It decreases at every grid step from 4.6 to 20 and
+   never goes below `γ₁`. Its next zeros slide down the same way onto 10.24, 12.99, 14.13 (ζ's), 16.34 and 18.29, each from above.
+4. **The margin is the slide's remaining distance.** `λ₁ ≈ C(x) (z₁ − γ₁)` with `C` between 0.6 and 1.8 on `[5, 20]`, while `λ₁`
+   falls by `2·10⁸`:
+
+   | level | `λ₁` | `z₁` | `z₁ − γ₁` | `C = λ₁/(z₁ − γ₁)` | `λ₂/λ₁` |
+   |---|---|---|---|---|---|
+   | 5 | 1.18 | 6.9957 | 0.975 | 1.21 | 1.23 |
+   | 6 | 0.367 | 6.2235 | 0.203 | 1.81 | 3.96 |
+   | 7 | 0.0924 | 6.0783 | 0.0573 | 1.61 | 15.5 |
+   | 8 | 0.0216 | 6.0368 | 0.0158 | 1.36 | 60.3 |
+   | 10 | 1.78·10⁻³ | 6.0227 | 1.74·10⁻³ | 1.03 | 337 |
+   | 12 | 1.73·10⁻⁴ | 6.0212 | 2.04·10⁻⁴ | 0.85 | 824 |
+   | 15 | 1.41·10⁻⁶ | | 1.95·10⁻⁶ | 0.72 | 1.3·10⁴ |
+   | 20 | 5.49·10⁻⁹ | | 9.20·10⁻⁹ | 0.60 | 1.7·10⁴ |
+
+   The distance converges in the basis: `J = 64` against `J = 80` gives `1.7369·10⁻³ / 1.7364·10⁻³` at 10, `1.954·10⁻⁶ /
+   1.950·10⁻⁶` at 15, `9.204·10⁻⁹ / 9.175·10⁻⁹` at 20.
+
+**Rung 1 (`ζ`)** does the same with no plateau: the lowest zero slides from 24.5 (`x = 1.75`) onto 14.1347, and
+`C = λ₁/(z₁ − 14.1347)` runs 0.150, 0.130, 0.099, 0.076, 0.062, 0.052, 0.045, 0.040 at `x = 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4`
+while `λ₁` falls from 0.2 to `9.9·10⁻⁸` (`J = 80` agrees: `z₁ − γ₁ = 1.2369·10⁻² / 1.2371·10⁻²` at 3, `2.465·10⁻⁶ / 2.469·10⁻⁶`
+at 4). At equal distance `ℚ(i)`'s `C` is about 18 times `ζ`'s (1.36 at distance 0.016 against 0.076 at 0.012); that is the room
+the `ℚ(i)` certificates used.
+
+So the margin does not close by a prime entering. It closes because the window, widening, lets the ground state's transform
+zeros come down, and each stops on a zero of `ζ_K`; the margin at a level is how far the lowest one still has to go.
+
+## Levels 1–5 in this light (Tom: "we have level 1,2,3,4,5... why can't we see a pattern between them what is the proof")
+
+What each proof is (from `dag/STATE.md` §2 and the folders' notes):
+
+| level | `ζ` (the live path) | `ℚ(i)` |
+|---|---|---|
+| `≤ 2` | `RH.Stitch.B2.photonFree_le_two`: no prime power below 2, so the form is the archimedean term alone; a tabulated step bound of the kernel (`phiQ`, `thtab`) | from level 3 by `pfLevelK_mono` |
+| 3 (`≤ 7/2`) | `RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`: a `70 × 70` polynomial block checked by the kernel | `RH.QiChain.pfLevelK_three`: algebra, `weilFormK 3 ≥ 2 weilForm 3 + (2 − √2) log 2 ‖g‖²`, then `ζ`'s level 3 |
+| 4 | open (`λ₁ ≈ 10⁻⁷`) | `RH.QiCheck.pfLevelK_four`: a weighted dual certificate, 7 far cosines, `c = −2.775`, 496 kernel-checked pieces |
+| 5 | open (`λ₁ ≈ 3·10⁻¹²`) | `RH.QiCheck5.pfLevelK_five`: the same shape, 14 far cosines, `c′ = −0.136`, 664 pieces |
+
+Why the certificates show no pattern: each is a sparse LP solution found independently (`qi_four_magicW`, `qi_five_magicW`);
+the cosines just above `log x` carry large alternating coefficients (108, −148, 50 at level 4; 222, −307, 96 at level 5) that
+together act like a polynomial factor, not like primes. What they share: both are tight at `τ ≈ 0` (`F(0) = 0.044`, 0.027), the
+bottom of the gap below `γ₁ = 6.02`, which is where the ground state lives; and the LP's best margin is the ground state's
+eigenvalue (1.415 against `λ₁(4) = 1.44`), as duality says.
+
+The pattern is in the ground state, not the certificates. `ℚ(i)` levels 3 and 4 are on the bulk state (no zero near `γ₁`); level
+5 is just after the near-crossing, with the sliding zero still 0.97 above `γ₁`. That is why their margins are of order 1 and the
+certificates were feasible. From level 6 on, a certificate has to beat `C (z₁ − γ₁)`: 0.37 at 6, 0.092 at 7, 0.022 at 8,
+`1.8·10⁻³` at 10, `9·10⁻⁹` at 20 for `ℚ(i)`; for `ζ`, `9.9·10⁻⁸` at level 4, where the sliding zero is `2.5·10⁻⁶` above 14.1347.
+In words: the certificate at level `x` has to see the first zero to about the distance the sliding zero still has to go, and
+that distance goes to 0. Every level together needs every zero exactly, which is RH.
+
+## Against the routes (every door of `dag/ROUTES.md` §2 and every open statement; what the data bears on)
+
+Grouped by the kind of input; every door named.
+
+- **Positivity at levels** (the data is floating-point evidence of photon-free positivity at every grid level, `ζ` to 4 and
+  `ℚ(i)` to 20, and the margin law sizes what each level's proof must beat; it proves no level):
+  `RH.Stitch.riemannHypothesis_of_widen_core`, `RH.riemann_hypothesis`, `RH.zeta_ne_zero_of_half_lt_re`,
+  `RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer`, `RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree`,
+  `RH.Paths.FirstFailure.rh_of_allLevels`, `RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four`,
+  `RH.ConnectWeil.riemannHypothesis_of_matrices`, `RH.Connections.WidenShell.riemannHypothesis_of_crossBound`,
+  `RH.Thesis.Fib.zeta_ne_zero_of_golden_induction` (the step `x → x^φ` crosses several slides: `ℚ(i)` 4 → 9.4 takes `λ₁` from
+  1.44 to `4·10⁻³`), `RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx`, `RH.Thesis.BanachWiden.riemannHypothesis_of_fixedPoint_approx`,
+  `RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx`, `RH.RiemannRochAttack.rh_of_weilRR`, `rh_of_weilRRQ`, `RH.ConnectLeeYang.riemannHypothesis_of_evenSector'`,
+  `RH.WeilParity.riemannHypothesis_of_sectors` (the run computed the even sector only), and the open
+  **`RH.Stitch.TransferStep.widen_core_ge_three`** (`ζ`'s level 4: margin `9.9·10⁻⁸ = 0.040 × 2.5·10⁻⁶`).
+- **Dual certificates** (the margin law is the ceiling on their margin): `RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic`,
+  `RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2`, `RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE`, `RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP`, `RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge`; intake
+  `RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four`, `RH.QiCheck.riemannHypothesis_of_pfLevelK_ge_five`,
+  `RH.QiCheck5.riemannHypothesis_of_pfLevelK_ge_six` (with `WeilCriterionK`).
+- **Null vectors at a first failure** (no failure level up to 20; the ground state stays simple, closest approach
+  `λ₂/λ₁ = 1.084` at 4.575): `RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector`, `RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector`,
+  `RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector`, `RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_null_vector_ge_three`, `RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton`.
+- **The form as a sum over on-line zeros or as squares** (the slide is what `hW` of `RH.Wire.riemannHypothesis_of_weil_eq_onLine`
+  predicts: the cheapest window cancels the on-line zeros one by one; nothing here tests a realisation):
+  `RH.Wire.riemannHypothesis_of_weil_eq_onLine`, `RH.NaturalOfMeasure.riemannHypothesis_of_measure`, `RH.NaturalOfMeasure.riemannHypothesis_of_density`,
+  `RH.Window.zeta_ne_zero_of_definite_double`, `RH.Window.zeta_ne_zero_of_square_plus_nonneg`, `RH.Window.zeta_ne_zero_of_krein_double`, `RH.Window.zeta_ne_zero_of_golden_fold`,
+  `RH.Window.zeta_ne_zero_of_photon_double`, `RH.Thesis.Throat.zeta_ne_zero_of_throat_gram`, `RH.HodgeRealisation.rh_of_hodgeRealisation`,
+  `RH.NaturalHodge.rh_of_natural`, `rh_of_natural_even`, `RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower`
+  (its open input, the open `RH.NaturalHodgeWiring.windowRealisation_tower`, is false as frozen), `RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors`, `RH.Thesis.BornHeight.riemannHypothesis_of_construction`.
+- **Ground states and real-rooted approximants** (the closest fit): intake `RH.ConnesVSQuad.Wire.riemannHypothesis_of_weil_ground_states`
+  asks, at a sequence of levels, H2 (a gap above the ground state), H3 (the ground state even) and `hconv` (the ground states'
+  transforms, rescaled, converge to `Ξ`); its Theorem 6.1 already gives real zeros for each ground state under H2 and H3. The data:
+  H2's gap holds at every grid level (photon-free; the door's matrix `qWeil` keeps the pole term, and by interlacing the
+  photon-free `λ₁` lies between the full matrix's first two eigenvalues, so this is not H2 itself); H3 not tested (even basis
+  only); `hconv`'s picture at the level of zeros (each transform zero slides down onto a zero and stays), on rung 1 toward `ζ`'s
+  zeros, on rung 2 toward `ζ_{ℚ(i)}`'s, for which no door exists (it would conclude GRH for `ζ_{ℚ(i)}`, hence RH). Also
+  `RH.ConnesVSQuad.Wire.riemannHypothesis_of_specialQ_ground_states`, `RH.ConnesVSQuad.Wire.rh_of_toeplitz_ground_states`, `RH.ConnesVSQuad.rh_of_toeplitz_kernels`, and the sealed
+  `RH.ConnectLeeYang.rh_of_leeYang_approximants`, `rh_of_realRooted_polynomials`, `rh_of_siteProd_approximants`,
+  `leaf_of_leeYang_stages`, `rh_of_deBruijn_sequence`, `RH.ConnectRuelle.rh_of_leeYang_ising_approximants`,
+  `rh_of_leeYang_ising_diagonal`, `rh_of_primon_stages`, `rh_of_xiIsLeeYangLimit`, `RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages`,
+  `RH.Hurwitz.riemannHypothesis_of_zeroFree_limit`, `RH.Thesis.Polya.rh_of_realRooted_near_zero`,
+  `RH.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero`, `RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic`.
+  The open `RH.Thesis.CC.Skel.sonin_trace_identity` and `eps_form_bound` (Connes–Consani Theorems 7 and 11) are the prolate side
+  of the same picture; not tested.
+- **The dimension ladder** (not measured: the run moved the level `x` at `D = 1` and `D = 2` only; the doors ask about
+  `M_D(w) = ζ(w) ζ(w − D/2 + 1)` on `Re w = D/4` for `D ∈ (2, 4]`): `RH.FoldOrbits.rh_of_rungDefinite`,
+  `riemannHypothesis_of_all_rungs`, `RH.FoldOrbits.rh_of_foldStep`, `RH.RungRoute.riemannHypothesis_of_rungMaps`,
+  `RH.Connections.Wire.riemannHypothesis_of_rungMap_two`, `riemannHypothesis_of_collapseRung_two`, `RH.CascadeBridge.rh_of_cascadeBridge`,
+  `RH.WLevel.rh_of_wCascade`, `RH.DoorCascade.rh_of_curveTowerLimit`, `RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels`,
+  `RH.Horn.rh_of_hornLimit`, `RH.HornWick.rh_of_door`, `rh_of_shedIsWeil`, `RH.PhotonSector.riemannHypothesis_of_photonTower`,
+  `RH.PhotonRenorm.riemannHypothesis_of_renormalized`, `RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero`,
+  `RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized`, `RH.GoldenFold.zeta_ne_zero_of_linearGoldenFold`, and the open `RH.Flips.widenCore_of_dilation_galerkin`
+  (vacuous as frozen).
+- **Operators, zero location, primes, arithmetic** (nothing here bears on them): `RH.BerryKeating.Operator.riemannHypothesis_of_berryKeating`,
+  `RH.Shot.rh_of_selfAdjoint`, `RH.Shot.zeta_ne_zero_of_HSP`, `RH.Shot.zeta_ne_zero_of_hilbertPolya`, `RH.Shot.zeta_ne_zero_of_selfAdjoint`,
+  `RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero`, `RH.Shot.zeta_ne_zero_of_tower`, `RH.Shot.zeta_ne_zero_of_transport`,
+  `RH.Shot.zeta_ne_zero_of_weil_positivity`, `RH.Shot.zeta_ne_zero_of_eulerProduct_converges`, `RH.Shot.zeta_ne_zero_of_goldenEulerProduct`,
+  `RH.DeepRH.zeta_ne_zero_of_primeSum`, `zeta_pole_corrected_door`, `RH.Collab.Mellin.riemannHypothesis_of_twisted_bound`,
+  `RH.Thesis.MoebiusDoor.rh_of_mertensSqrt`, `riemannZeta_ne_zero_of_half_lt_re`, `RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower`,
+  `RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower`, `thesisRH_of_li_poly_lower`, `thesisRH_of_li_subexp_lower`, `RH.Companion.companionUnitary_imp_leaf`,
+  `RH.Companion.companionUnitary_imp_mathlibRH`, `RH.Companion.companionUnitary_imp_thesisRH`, `RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le`, `RH.DimensionCollapse.rh_of_strip`,
+  `riemannHypothesis_of_re_logDeriv_xi_nonneg`, `RH.Golden.zeta_ne_zero_of_goldenRH` with the open `RH.Golden.goldenRH` (a `ℚ(√5)`
+  rung would be this run's analogue; not run).
+- **Conversions and known non-vanishing** (no input): `RH.riemann_hypothesis_of_zeta_ne_zero`, `RH.Hub.mathlibRH_imp_thesisRH`,
+  `RH.Window.leaf_of_thesisRH`, `RH.FoldOrbits.zeta_ne_zero_of_rh`, `zeta_ne_zero_of_re_nonpos`, `RH.P2M.riemannZeta_neg_odd_ne_zero`,
+  `RH.Shot.riemannZeta_ne_zero_of_real`, `RH.Thesis.riemannZeta_ne_zero_of_mem_Ioo`, `riemannZeta_ne_zero_re_zero`.
+
+**Correction found on the way.** `born_exact` (LIVE_PROOF §8, `born_floor/NOTES.md`, `born_photon/NOTES.md`, STATE §5) called the
+level-independent law of `B/dim` "Sato–Tate". At `p = 2` the Hecke angles follow Serre's `μ₂`, not Sato–Tate (`D_PL = 0.007`
+against `D_ST = 0.096`, Part B here). The growth with the dimension and the verdict stand; the label is `μ₂`.

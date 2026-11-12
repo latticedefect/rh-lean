@@ -44,7 +44,7 @@ Not frozen; filed in `dag/backlog.tsv`.
 
 Registered before the run; every control passes (307b reproduced). The photon term is `≈ 1e−26` on the pole-free windows, so the
 floor is gone; but the fixed witness and its periodised form grow in proportion to the Brandt dimension (`B/dim`
-level-independent over levels 101 … 3001: Sato–Tate) and pass through the Weil form without converging. Post hoc, no single
+level-independent over levels 101 … 3001: equidistribution, to Serre's `μ₂`, not Sato–Tate: `breathing_ladder_2` Part B) and pass through the Weil form without converging. Post hoc, no single
 normalisation fits all windows (`W/(B_exact/dim)` from about 160 at `x = 2` to 1.1 at `x = 11`). A witness from the Hecke-2
-eigenvalues of one prime measures their Sato–Tate average; matching the Weil form needs the eigenvalues at every prime (the
+eigenvalues of one prime measures their average under `μ₂`; matching the Weil form needs the eigenvalues at every prime (the
 prime comb) and the archimedean term, which this witness does not carry.

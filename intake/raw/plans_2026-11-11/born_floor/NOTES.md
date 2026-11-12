@@ -14,7 +14,7 @@ rh-lean receipts), on the bump window `g(w) = exp(1 − 1/(1 − (w/L)²))`, `L 
 - `307b_transfer_negative_verification.sage` (2026-09-11), part (b), the photon floor against the Weil form:
   `weilForm = 0.003322`, `2 ĝ(0)² = 0.3499` at `x = 2` (ratio 105); `weilForm = 0.00020988`, `2 ĝ(0)² = 4.188` at `x = 11`
   (ratio 19,953); `weilForm` stable to the 8th digit as the `τ`-cutoff goes from 60 to 3000 (part (a)). Part (c):
-  `bornWitness / dim` is level-independent (Sato–Tate), so `bornWitness` grows with the level.
+  `bornWitness / dim` is level-independent (equidistribution, to Serre's `μ₂`, not Sato–Tate: `breathing_ladder_2` Part B), so `bornWitness` grows with the level.
 - `307_born_witness_vs_weilform_transfer.sage`: `x = 2, 3, 5, 11` against Brandt levels `167 … 701`: `bornWitness / weilForm`
   from 1.5·10³ to 6.6·10⁵.
 - `376_born_witness_vs_weilform.sage`, `377_born_periodized.sage` (2026-09-21): `x = 3, 10, 50` at level 167, with the
