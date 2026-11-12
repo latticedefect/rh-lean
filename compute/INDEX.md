@@ -77,4 +77,5 @@
 | 2026-11-11 | qi_four_magic |  | **inconclusive** |  | [2026-11-11_qi_four_magic](receipts/2026-11-11_qi_four_magic/) |
 | 2026-11-11 | qi_four_magicW |  | **positive** |  | [2026-11-11_qi_four_magicW](receipts/2026-11-11_qi_four_magicW/) |
 | 2026-11-12 | born_exact |  | **negative** |  | [2026-11-12_born_exact](receipts/2026-11-12_born_exact/) |
+| 2026-11-12 | breathing_ladder |  | **inconclusive** |  | [2026-11-12_breathing_ladder](receipts/2026-11-12_breathing_ladder/) |
 | 2026-11-12 | qi_five_magicW |  | **positive** |  | [2026-11-12_qi_five_magicW](receipts/2026-11-12_qi_five_magicW/) |

@@ -70,3 +70,20 @@ The open input of the Connes route is the convergence of the ground states to `�
 margin" as a Lean hypothesis. The test above measures how the ground states and the low spectrum behave along the ladder; it
 proves nothing, and a positive result would make the case for proving the convergence (or the gap H2) rather than certifying
 levels one at a time.
+
+## Measured (2026-11-12): `compute/receipts/2026-11-12_breathing_ladder` — inconclusive
+
+By the registered rule the verdict is inconclusive: one control missed, the eigenvectors' transform zeros at `J = 48` against
+`J = 64` (worst shift 0.013 against 0.01, at the top of the ladder, rung 2 `x = 12`, rank 3, near `τ = 31.4`; everywhere else
+`≤ 0.006`, eigenvalues within `4·10⁻³`). A precision limit at the largest windows, not a failure of the form: the other controls
+pass (the ladder's `λ^K` to `≤ 5·10⁻⁴`, `Ar_χ` two ways to `10⁻⁵⁹`, `L(χ₋₄)`'s first zero, reproducibility exact).
+
+Under that verdict:
+- **The primes never fold (H2): holds.** On rung 2 every `ζ` zero below 40 (14.13, 21.02, 25.01, 30.42, 32.94, 37.59) is locked
+  by one of the four lowest eigenvectors at some level, beside all 14 `L(s, χ₋₄)` zeros below 40.
+- **Swapping (H1): not seen as registered.** Two rank swaps (at `x ≈ 2.53` and `2.93`, partial mixing, overlaps 0.71–0.75) and ten
+  near-crossings, none with an exchange of locked zeros by the registered criterion.
+- **Reading, not registered.** The ground state locks the lowest `L` zeros late: `6.02` first at `x = 7.125`, `10.24` at
+  `8.575` (near the steep falls of `log λ₁` at 7.4 and 8.3). The criterion "a transform zero within 0.05 of a target" also
+  catches chance coincidences at high `τ` on short windows, so "first lock" at small `x` is weak evidence; a persistent-lock
+  criterion (the distance shrinking over consecutive levels) is the better test.
