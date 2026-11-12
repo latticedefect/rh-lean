@@ -52,3 +52,35 @@ No convergence is shown or tested. `certJ c167` is not compared with the sealed 
 formula, possibly a different ordering of the vertices). The level-23 Ramanujan bounds at the primes `q ≤ 100`
 (`plans_2026-11-07/fold_rungs/Euler23.lean`, sites across Hecke primes rather than across eigenvalues) are not used.
 Not frozen; filed in `dag/backlog.tsv`.
+
+## The Satake-angle reading (2026-11-12)
+
+Tom: "think about this we have the satake angle", "yes record it". A reading built from the sealed statements named and one
+measurement. The density point is an argument from a theorem (Serre's equidistribution of Hecke eigenvalues), not a Lean
+proof.
+
+- **What the door's zeros are.** `siteProd F c z = ∏ (1 − c_i z + z²)` with `c_i = λ_i/√2 = 2 cos θ_i`, `θ_i` the Satake angle
+  of the eigenvalue `λ_i` at the Hecke prime 2 (real by the sealed Ramanujan bound). With `z = e^{iσt}` each factor vanishes
+  at `t = (±θ_i + 2πk)/σ`.
+- **A whole module at one prime cannot converge to `Ξ`.** Over all forms of a Brandt module the angles at one prime
+  equidistribute as the level grows (Plancherel / Sato–Tate). `compute/receipts/2026-11-12_born_exact` measured it at
+  levels 101 … 3001: its periodised frequencies are exactly these zeros with `σ = log 2`, and their weight grows with the
+  dimension and is flat per dimension. So the product over every form has zeros spread evenly in `t`, with density growing
+  with the dimension, while `Ξ`'s zeros have density `(1/2π) log(t/2π)`. The door's open input is therefore a choice of
+  `F_k` (and `σ_k`) made without the zeros; a choice that uses them is the tied-scale construction
+  (`compute/receipts/2026-11-10_leeyang_tied_scale`).
+- **A cusp form has no frequency; the photon does.** `θ_f(p)/log p` changes with `p`. The photon's angle is `i·½ log p` at
+  every prime (`θ/log p = i/2`), which is why it carries `ζ` exactly: `RH.CascadeBridge.photon_carries_zeta`,
+  `RH.BornPhoton.bornWitnessExact_photon`. A definite (Brandt) module has no other Eisenstein data, so it sees `ζ` only at
+  its pole.
+- **Across primes.** Sites across the primes `p ≤ x` for one form give the zeros of that form's `L(f, s)` (GRH for `f`),
+  not `ζ`'s. The across-primes data is in intake but not used by any door: `plans_2026-11-07/fold_rungs/Euler23.lean`,
+  Ramanujan at the primes `q ≤ 100` for level 23. `ζ` enters the cusp side only through `L`-functions over all primes: the
+  Rankin–Selberg factor `Σ |λ_f(n)|² n^{−s} = ζ(s) L(Sym² f, s)/ζ(2s)`, and the trace formula's photon and class-number
+  (`L(1, χ_D)`) terms. These give `ζ` as a factor, or equidistribution with explicit errors, not `ζ`'s zeros at cusp angles.
+- **Where `ζ`'s zeros are Satake data.** In the continuous spectrum of the modular surface. `E(·, s)` has angle
+  `−i(s − ½) log p` (the photon is `s = 1`); `ζ`'s zeros are the scattering resonances `s = ρ/2` (sealed
+  `RH.Paths.Scattering.isPole_phi_iff`: a pole of `φ` in `0 < Re s < ½` exactly where `ζ(2s) = 0`;
+  `rh_iff_resonances_quarter`). Formally the angle there is `(γ/2 + i/4) log p` for `ρ = ½ + iγ`, so RH says every
+  resonance has imaginary Satake part `¼ log p`, half the photon's `½ log p`. This is a restatement of the sealed door, not
+  progress; it is on the Kerr route (`KerrComplexTime` uses `rh_iff_resonances_quarter`).
