@@ -4607,3 +4607,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   residual ≤ 9e−16); the error to `Ξ/Ξ(0)` on `|t| ≤ 10` falls 0.725 → 0.502. So the normalised Lee–Yang input `XiIsLeeYangLimit`
   looks RH-equivalent along this construction, not stronger; the construction uses the zeros and is not a route to proving RH. The
   smallest coupling falls to ~1e−14 by `M = 5`.
+
+### 2026-11-12 — the fixed Born witness against the Weil form (Tom: "you should fix it", "Register the run"; receipt `compute/receipts/2026-11-12_born_exact`)
+- NEG by the registered rule (every control passes; 307b reproduced to 1e−4). The thesis's Born witness counted the photon at
+  Satake angle 0 (`arccos` clamps `cosh(½ log q) > 1`), the whole `2ĝ(0)²` floor of `born_floor`; `RH.BornPhoton`
+  (`plans_2026-11-12/born_photon/`, standard axioms) puts it at its exact angle, where its term is `2M₀²`, the Weil form's pole
+  term (`≈ 1e−26` on the pole-free windows `g = h/4 − h''`). With the photon fixed, the witness still does not approach the Weil
+  form: over Brandt levels 101 … 3001 (dimension 9 … 250) both the fixed witness `B_exact` (angles `arccos(t/(2√2))/log 2`) and
+  the periodised one grow in proportion to the dimension (`B/dim` level-independent: Sato–Tate), passing through `W` without
+  converging (`x = 2`: `B_exact/W = 1.06` at 2003, `1.57` at 3001; `x = 11`: 115 … 230 at the top three levels). Post hoc (not
+  registered): no single normalisation fits all windows, since `W/(B_exact/dim)` runs from about 160 (`x = 2`) to 1.1 (`x = 11`).
+  So a Born witness built from Hecke-2 eigenvalues at one prime measures their Sato–Tate average, not the Weil form; the photon
+  fix removes the floor but not this.
