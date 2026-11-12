@@ -1,5 +1,8 @@
 # breathing_ladder — run
 
+- QUESTION: as the level moves along the ladder (rung 1 ζ to x = 4, rung 2 ℚ(i) to x = 12), do the low eigenvectors of the photon-free Weil form exchange character at near crossings, and are ζ's zeros locked on rung 2 as on rung 1?
+- NODES: none (context: intake `RH.ConnesVSQuad.rh_of_toeplitz_kernels`, `riemannHypothesis_of_weil_ground_states`; sealed `RH.Plans.DLadder.Low.d2_lines_of_grh`)
+
 ## Proposal
 Registered in `proposal.md` (commit 6398b15f) before any computation; script `compute/sage/breathing_ladder/breathing_ladder.py`
 committed in 52e85420 before its run.

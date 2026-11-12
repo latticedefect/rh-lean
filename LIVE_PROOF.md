@@ -4619,3 +4619,24 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   registered): no single normalisation fits all windows, since `W/(B_exact/dim)` runs from about 160 (`x = 2`) to 1.1 (`x = 11`).
   So a Born witness built from Hecke-2 eigenvalues at one prime measures their Sato–Tate average, not the Weil form; the photon
   fix removes the floor but not this.
+
+### 2026-11-12 — the breathing ladder (Tom: "its folding and unfolding.. but the primes never fold", "it jumps to the next after 12", "the first few primes are tough", "write it down in detail chase it"; receipts `compute/receipts/2026-11-12_breathing_ladder`, `…_breathing_ladder_2`)
+- First run INCONCLUSIVE by the registered rule (one control: transform zeros at `J = 48` against `J = 64` off by 0.013 against
+  0.01 at rung 2, `x = 12`, rank 3, `τ ≈ 31.4`: precision at the top of the basis).
+- Second run, Part A NEG by the registered rule (every control passes; `J = 64` against `J = 80` to 3.2e−3 in `λ`, 4.9e−3 in the
+  zeros). On rung 2 (`ℚ(i)`, photon-free Weil form, `x = 2 … 20`): R3 holds, the margin does not fall faster across the split prime
+  13 (`S(12,13) = −1.94`, `S(13,14) = −1.61`); H1 fails, 1 of 14 avoided crossings hands a locked zero between ranks (`x = 2.55`,
+  ζ's 32.94, rank 3 → 4), and the only two swaps are the first run's (`x ≈ 2.53, 2.93`). H2 holds: every ζ zero below 40 has a
+  persistent lock (≥ 9 consecutive levels within 0.05). Post hoc (not registered): the ground state's locks that last to `x = 20`
+  are, in order of onset, the zeros of `ζ_{ℚ(i)} = ζ · L(·, χ₋₄)` below 19 in increasing order (6.02, 10.24, 12.99, 14.13, 16.34,
+  18.29 from `x = 7.13, 8.58, 12.68, 13.53, 13.73, 13.95`), none released; rung 1 does the same with ζ's 14.13, 21.02, 25.01, 30.42
+  from `x = 2.84, 3.19, 3.44, 3.90`. The steepest fall of `log λ₁` (`−2.07` at `x = 12.55`) comes just before the lock of 12.99, not
+  after a prime enters (11 is inert and carries weight 0, so nothing enters on `(9, 13)`). The breathing reading's two specific
+  claims, exchange at crossings and a jump at 13, are not seen; what is seen is the ground state taking the Dedekind zeros one by
+  one, the ground-state behaviour already known on rung 1 (Connes–Consani–Moscovici; `2026-10-30_ground_state`), now seen on
+  `ℚ(i)`; it is a reading of the zeros, not a constraint on them.
+- Part B POS by the registered rule (C6, C7 pass), and known: on Brandt modules of levels 2003, 3001, 4001, 5003 the Hecke angles
+  at `p = 2 … 13` (1,166 each) are nearer Serre's `p`-adic Plancherel measure than Sato–Tate at every `p` (`D_PL` 0.007 … 0.012
+  against `D_ST` 0.096, 0.069, 0.042, 0.034, 0.027, 0.022). That is Serre's equidistribution theorem (1997) at finite level: the
+  small primes' measure differs from Sato–Tate by `O(1/p)`. It confirms the "not smoothed out" reading as known mathematics and
+  adds nothing on RH.

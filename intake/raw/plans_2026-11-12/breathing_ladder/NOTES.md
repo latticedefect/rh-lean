@@ -160,3 +160,56 @@ whose statistics have not settled ("it hasn't smoothed out yet"). The follow-up 
 `compute/receipts/2026-11-12_breathing_ladder_2` (proposal there): the ladder again at a larger basis (`J = 64`, checked at
 `J = 80`), rung 2 to `x = 20`, a persistent-lock criterion in place of the single-level one, the slope of `log λ₁` across the
 split prime 13, and the Brandt angle distributions at the small primes against Sato–Tate and Plancherel.
+
+## Measured (2026-11-12): `compute/receipts/2026-11-12_breathing_ladder_2` — Part A negative, Part B positive
+
+Every control passed (C1 to 2·10⁻⁴; `J = 64` against `J = 80`: 3.2·10⁻³ in `λ₁ … λ₄`, 4.9·10⁻³ in the transforms' zeros; C3 to
+10⁻⁶⁹; C4, C5 exact; C6, C7). So the first run's failed control was precision at the top of a `J = 48` basis, as Tom said.
+
+**Part A (rung 2 to `x = 20`).**
+- H3 refuted by R3: the margin does not fall faster across the split prime 13. Mean slope of `log λ₁` per unit of `x`:
+
+  | `[a, a+1]` | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | `S` | −0.49 | −0.04 | −0.20 | −1.22 | −1.38 | −1.46 | −1.41 | −1.13 | −1.01 | −1.31 | **−1.94** | −1.61 | −1.36 | −1.07 | −1.35 | −1.20 | −1.05 | −0.93 |
+
+  The steepest unit is `[12, 13]`, where no prime power enters (11 is inert, weight `1 + χ₋₄(11) = 0`; 12 is not a prime power).
+  After the plateau on `[2, 5]` (`λ₁` between 1.18 and 2.48) the slope stays between −0.93 and −1.94 per unit (mean −1.29);
+  `λ₁` runs from 2.48 at `x = 2` to `5.5·10⁻⁹` at `x = 20`, above zero throughout (the ladder, not a proof).
+- H1 not seen: 14 avoided crossings among ranks 1–4, one hands a locked zero across (`x = 2.55`, ζ's 32.94 from rank 3 to 4).
+  The swaps are the first run's two (`x ≈ 2.53, 2.93`), nothing after 3. The low eigenvectors do not exchange their zeros at
+  near-crossings; the "swapping" is confined to the bottom of the ladder.
+- H2 holds: every ζ zero below 40 (14.13, 21.02, 25.01, 30.42, 32.94, 37.59) holds a lock for at least 9 consecutive levels.
+
+Post hoc (not registered; reported because it is the clearest thing in the data):
+- **The ground state takes the Dedekind zeros one by one, in order, and keeps them.** Its locks that last to `x = 20` are exactly
+  the zeros of `ζ_{ℚ(i)} = ζ · L(·, χ₋₄)` below 19, with onsets in increasing order of the zero:
+
+  | zero | 6.02 (L) | 10.24 (L) | 12.99 (L) | 14.13 (ζ) | 16.34 (L) | 18.29 (L) |
+  |---|---|---|---|---|---|---|
+  | lock from `x =` | 7.13 | 8.58 | 12.68 | 13.53 | 13.73 | 13.95 |
+
+  None is released. Rung 1 does the same with ζ alone: 14.13, 21.02, 25.01, 30.42 from `x = 2.84, 3.19, 3.44, 3.90`. Rank 2 follows
+  with the same zeros later (6.02 from 12.33, 10.24 from 13.75, 12.99 from 16.63, 16.34 and 18.29 from 17.4, 14.13 from 17.65).
+  Other locks of the ground state (21.45, 25.73, 30.42, 32.94, 28.36, 23.28, …) are transient (9–61 levels).
+- The steep falls of `log λ₁` (local slope below −1.3 over ±2 steps) are at `x = 5.83, 7.43, 8.30, 12.55, 13.50, 16.65`. Four sit
+  0.03–0.28 before an onset (8.30 → 10.24 at 8.58; 12.55 → 12.99 at 12.68; 13.50 → 14.13 at 13.53; 16.65 → a transient 32.94 at
+  16.73). So the margin drops as the ground state is about to take the next zero: the "disappearing" of §3 is a lock, not a prime.
+
+What this says about the idea. "The primes never fold" holds in the form measured: once the ground state takes a zero it keeps it,
+on both rungs. "Swapping" and "the jump after 12" are not seen on the level ladder. The margin's fall is the ground state reading
+off the zeros of `ζ_K` one at a time, which is the known ground-state behaviour (Connes–Consani–Moscovici on rung 1;
+`2026-10-30_ground_state`), now seen on `ℚ(i)`. It reads the zeros; it does not constrain where they are, so it does not move
+`widen_core` or any route's open input.
+
+**Part B (small primes, positive, and known).** Brandt modules of levels 2003, 3001, 4001, 5003 (dimensions 168, 250, 334, 418);
+1,166 cusp angles at each `p`; Kolmogorov–Smirnov distances:
+
+| `p` | 2 | 3 | 5 | 7 | 11 | 13 |
+|---|---|---|---|---|---|---|
+| `D_ST` (Sato–Tate) | 0.096 | 0.069 | 0.042 | 0.034 | 0.027 | 0.022 |
+| `D_PL` (`p`-adic Plancherel) | 0.007 | 0.011 | 0.012 | 0.011 | 0.011 | 0.010 |
+
+The angles follow Serre's measure at every `p`, and Sato–Tate's distance falls with `p` as the density factor's `O(1/p)` departure
+predicts. This is §5.4 measured: the small primes have not smoothed out, exactly as Serre's theorem says. Nothing new, and nothing
+on RH.

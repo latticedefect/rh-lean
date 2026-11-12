@@ -95,6 +95,7 @@ theorem "hypothesis ⇒ RH" (or `ζ ≠ 0`); its open input is its hypothesis, a
 |---|---|
 | `plans_2026-11-11/ihara_km/` | `RH.IharaKM.extended_ihara`, `gKM_det_eq_ihara`, `gKM_unitary`: the Ihara determinant as the Kazakov–Migdal integrand; the Gaussian and Haar integrals not built |
 | `plans_2026-11-11/born_floor/`, `plans_2026-11-12/born_photon/` | the thesis's Born witness has a floor `2ĝ(0)²` (10²–10⁶ above the Weil form in its runs 307b, 376, 377); the floor is the photon clamped by `arccos` to angle 0. At its exact angle the photon's term is `2M₀²`, the Weil form's pole term, `0` on pole-free windows (`RH.BornPhoton.bornWitnessExact_photon`); measured with the photon fixed (`2026-11-12_born_exact`, negative): the witness grows with the Brandt dimension (Sato–Tate) and does not converge to the Weil form |
+| `plans_2026-11-12/breathing_ladder/` | the low spectrum of the photon-free Weil form moved continuously along the level ladder (rung 1 `ζ` to `x = 4`, rung 2 `ℚ(i)` to `x = 20`): the ground state takes the zeros of `ζ_{ℚ(i)}` one by one in increasing order and keeps them; no exchange at crossings, no jump at the split prime 13 (`2026-11-12_breathing_ladder_2`, Part A negative); the Brandt angles at `p ≤ 13` follow Serre's `p`-adic Plancherel measure (Part B positive, known) |
 | `plans_2026-11-11/e8_4d/`, `hurwitz_wilson/` | E8 → 4D against the YM lattice; a Wilson action on the Hurwitz lattice |
 | `plans_2026-11-08/golden_residue/` | the residue of `ζ_{ℚ(√5)}` at `s = 1` is `2 log φ/√5` |
 | `plans_2026-11-08/jacobian_specZ/`, `knots_primes/` | Connes–Consani's two 2026 papers set against the live path |
@@ -119,6 +120,8 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
 - `ℚ(i)`: gap absorption (K3) holds at steps 2–4 and fails from step 5, where the split prime 5 enters (`2026-11-08_dedekind_transfer`).
 - The Born witness of Brandt levels, with the photon at its exact angle, grows with the dimension and does not converge to the Weil
   form (`2026-11-12_born_exact`); its old floor was the photon clamped by `arccos` (`RH.BornPhoton`).
+- The breathing ladder's exchange of zeros at avoided crossings and its jump at the split prime 13 are not seen; its ground state
+  reads the zeros of `ζ_{ℚ(i)}` in order and does not constrain them (`2026-11-12_breathing_ladder_2`, Part A).
 - The golden split fails for 11 and 19 (`2026-11-07_golden_split`); no rung-two magic certificate (`2026-11-07_rung_two_magic`); the
   untapered magic transport has no selection rule (`2026-11-08_magic_transport_untapered`).
 
