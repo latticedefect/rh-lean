@@ -31,6 +31,13 @@ def jstrI (s : String) : String := (Json.str s).compress
 def namesOfEnvList (s : String) : NameSet :=
   (s.splitOn ",").foldl (fun acc x => if x.isEmpty then acc else acc.insert x.toName) {}
 
+/-- An equation lemma Lean generates for a definition (`f.eq_1`, `f.eq_def`), not a theorem of the file. -/
+def isEqnName (n : Name) : Bool := match n with
+  | .str _ s => s == "eq_def" || s == "eq_unfold" || (s.startsWith "eq_" && (s.drop 3).all Char.isDigit && s.length > 3)
+  | _ => false
+
+-- the reading (types, axioms, the hole test) of a large module can exceed the default heartbeats; it changes no proof
+set_option maxHeartbeats 4000000 in
 run_meta do
   let env ← getEnv
   let target := ((← IO.getEnv "INTAKE_MODULE").getD "").toName
@@ -46,7 +53,7 @@ run_meta do
   let isFrozen (n : Name) : Bool := match modOf n with
     | some m => (`Theorems).isPrefixOf m && isThm n | none => false
   let isNode (n : Name) : Bool := match modOf n with
-    | some m => nodeMods.contains m && isThm n && !n.isInternal | none => false
+    | some m => nodeMods.contains m && isThm n && !n.isInternal && !isEqnName n | none => false
   let isOpen (n : Name) : Bool := match env.find? n with
     | some ci => (usedConstsI ci).contains ``sorryAx | none => false
   let twinOf (n : Name) : Option Name := match n with
@@ -60,7 +67,7 @@ run_meta do
   -- the theorems of the target module
   let mut targets : Array Name := #[]
   for (n, ci) in env.constants.toList do
-    if n.isInternal then continue
+    if n.isInternal || isEqnName n then continue
     unless modOf n == some target do continue
     if let .thmInfo _ := ci then targets := targets.push n
   targets := targets.qsort (fun a b => a.toString < b.toString)

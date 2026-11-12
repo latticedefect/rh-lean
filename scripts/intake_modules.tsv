@@ -1,9 +1,15 @@
 # scripts/intake_modules.tsv — the intake files that scripts/intake_graph.py compiles as modules into .lake/intake_build/
 # (gitignored) and reads into dag/intake_graph.jsonl. One row per file, in build order (a file after the files it imports).
-# Columns: module (the file's stem; `import <module>` in intake files), source, search (extra search path: `ym` adds
-# .lake/intake_ym/, built by plans_2026-11-11/ym_positivity/build_ym_cluster.sh). The 124 `QiChunk_*` modules that
-# `Cover` imports are built by plans_2026-11-11/qi_level_four/build_chunks.sh and are not rows here.
-module	source	search
+# Columns (tab-separated; empty = none):
+#   module   the module name (the file's stem; dotted under `root` for a library file)
+#   source   the intake file
+#   search   `ym` adds .lake/intake_ym/ (built by plans_2026-11-11/ym_positivity/build_ym_cluster.sh) to the search path
+#   root     the folder the dotted module name is relative to (default: the file's folder)
+#   aliases  other names intake files import this module by, as `Plans.<date>.<alias>` (the 2026-11-10 layout's names)
+#   imports  modules the file's folder supplied by laying files one after another (its layout_*.sh), added as imports
+#   spans    the line ranges kept (1-based, inclusive) when the file's other lines are another listed file's declarations
+# The 124 `QiChunk_*` modules that `Cover` imports are built by plans_2026-11-11/qi_level_four/build_chunks.sh.
+module	source	search	root	aliases	imports	spans
 DedekindGaussian	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
 QiChain	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
 LevelFour	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
@@ -20,15 +26,72 @@ IharaKM	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
 FiniteMassGap	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
 WeilKernel	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean	ym
 HurwitzWilson	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean	ym
-Prop41	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
-ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
-Gaps	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
-Toeplitz	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
-PhotonRow	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
-Helicity	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
+Prop41	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean			ConnesQuadProp41
+ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean			ConnesQuadArchLevy	Prop41	1-39,50-71,107-599
+Gaps	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean			ConnesQuadGaps
+Toeplitz	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean			ConnesQuadToeplitz
+PhotonRow	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean			ConnesQuadPhotonRow
+Helicity	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean			ConnesQuadHelicity
 GoldenResidue	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
-ModeMap	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
-WardSpectral	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
-Superradiance	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean
+ModeMap	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean			KerrModeMap
+WardSpectral	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean			KerrWardSpectral
+Superradiance	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean			KerrSuperradiance
 KnotsPrimes	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
 NullWindow	intake/raw/plans_2026-11-08/null_window/NullWindow.lean
+FoldStep	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
+HarchDischarge	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
+WindowTowerRefuted	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
+Joins	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
+EisensteinPoint	intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean
+EisensteinRung	intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean
+Euler23	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
+Gross23	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
+GrossLattice	intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean
+MaximalLam0	intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean
+MonsterFlip	intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean
+PrimePath	intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean
+RungMap	intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean
+KerrComplexTime	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
+NaturalHodgeWiring	intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean
+RealisationNoGo	intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean
+TowerLimit	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
+RungTwo	intake/raw/plans_2026-11-07/rung_two/RungTwo.lean
+SectorSplit	intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean
+SoninFourier	intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean
+ThetaFourier	intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean
+BrandtGap	intake/raw/plans_2026-11-07/weil_positivity/BrandtGap.lean
+G1Fields	intake/raw/plans_2026-11-07/weil_positivity/G1Fields.lean
+G1Rel	intake/raw/plans_2026-11-07/weil_positivity/G1Rel.lean
+HasseElliptic	intake/raw/plans_2026-11-07/weil_positivity/HasseElliptic.lean
+HeckeMatch	intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean
+L1	intake/raw/plans_2026-11-07/weil_positivity/L1.lean
+L2	intake/raw/plans_2026-11-07/weil_positivity/L2.lean
+WeilStatement	intake/raw/plans_2026-11-07/weil_positivity/WeilStatement.lean
+WeilStepEnd	intake/raw/plans_2026-11-07/weil_positivity/WeilStepEnd.lean
+GoldenRH	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
+GoldenStep	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
+HyperbolicKappa	intake/raw/plans_2026-11-07/zq_switch/HyperbolicKappa.lean
+MagicMap	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
+OneWindow	intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean
+RungMagic	intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean
+SwitchAlgebra	intake/raw/plans_2026-11-07/zq_switch/SwitchAlgebra.lean
+StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums	intake/raw/axiommath_stacks/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/PositiveExponentialSums.lean		intake/raw/axiommath_stacks
+RamanujanFromDeligne	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromDeligne.lean
+RankinFromDeligne	intake/raw/plans_2026-11-07/weil_deligne/RankinFromDeligne.lean
+RamanujanFromPointCount	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromPointCount.lean
+ESWeilFromWeil	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeil.lean
+ESWeilFromWeilKummer	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeilKummer.lean
+ESWeilFromFLT	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromFLT.lean
+EichlerFromFLTWeil	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromFLTWeil.lean				ESWeilFromFLT
+BrandtHalfFromEmbedding	intake/raw/plans_2026-11-07/weil_deligne/BrandtHalfFromEmbedding.lean				EichlerFromFLTWeil
+FrSurjectiveFromFLT	intake/raw/plans_2026-11-07/weil_deligne/FrSurjectiveFromFLT.lean				ESWeilFromFLT
+EichlerFromRamanujan	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromRamanujan.lean
+BandLevel	intake/raw/plans_2026-11-10/band_level/BandLevel.lean
+CoupledNoGo	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
+PhotonDoors	intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean
+RouteDoors	intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean
+WireConnes	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
+WireGolden	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
+WireKerr	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
+WireRungs	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
+WireWeil	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
