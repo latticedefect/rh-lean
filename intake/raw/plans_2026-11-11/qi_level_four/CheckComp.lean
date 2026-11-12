@@ -89,22 +89,29 @@ def cS : List ℚ := [705647 / 500000, 893147 / 500000, 1305647 / 500000, 179314
 def cD : List ℚ := [13524229 / 125000, -148232003 / 1000000, 49606041 / 1000000, -386433 / 40000, -1638867 / 1000000,
   1792009 / 500000, -837849 / 1000000]
 
+/-- One cosine term `d cos(τ s)` on a piece with centre `t`, radius `r`: its centre value (rounded the safe way). -/
+def s0f (t : ℚ) (ds : ℚ × ℚ) : ℚ :=
+  let c := (cosSin (t * ds.2)).1
+  if 0 ≤ ds.1 then ds.1 * c.1 else ds.1 * c.2
+
+/-- An enclosure of `d s sin(t s)`. -/
+def s1f (t : ℚ) (ds : ℚ × ℚ) : ℚ × ℚ := imul (ds.1 * ds.2, ds.1 * ds.2) (cosSin (t * ds.2)).2
+
+/-- The second- and third-order remainder of the term. -/
+def corrf (t r : ℚ) (ds : ℚ × ℚ) : ℚ :=
+  let cs := cosSin (t * ds.2)
+  let rs := r * ds.2
+  |ds.1| * max |cs.1.1| |cs.1.2| * rs ^ 2 / 2 + |ds.1| * max |cs.2.1| |cs.2.2| * (rs ^ 3 / 6 + rs ^ 5 / 100)
+
+/-- The terms `(d_j, s_j)`. -/
+def cDS : List (ℚ × ℚ) := cD.zip cS
+
 /-- The cosine-sum part on a piece with centre `t` and radius `r`: second-order centred form. -/
 def cosPart (t r : ℚ) : ℚ :=
-  let terms := (cD.zip cS).map fun ds =>
-    let d := ds.1; let s := ds.2
-    let cs := cosSin (t * s)
-    let c := cs.1; let sn := cs.2
-    let s0 := if 0 ≤ d then d * c.1 else d * c.2
-    let s1 := imul (d * s, d * s) sn
-    let rs := r * s
-    let cmax := max |c.1| |c.2|; let smax := max |sn.1| |sn.2|
-    let corr := |d| * cmax * rs ^ 2 / 2 + |d| * smax * (rs ^ 3 / 6 + rs ^ 5 / 100)
-    (s0, s1.1, s1.2, corr)
-  let S0 := (terms.map fun x => x.1).sum
-  let S1l := (terms.map fun x => x.2.1).sum
-  let S1h := (terms.map fun x => x.2.2.1).sum
-  let corr := (terms.map fun x => x.2.2.2).sum
+  let S0 := (cDS.map (s0f t)).sum
+  let S1l := (cDS.map fun ds => (s1f t ds).1).sum
+  let S1h := (cDS.map fun ds => (s1f t ds).2).sum
+  let corr := (cDS.map (corrf t r)).sum
   dn S0 - r * max |S1l| |S1h| - up corr
 
 /-- The rational lower bound of the certificate function `F` on `[a, b]`. -/

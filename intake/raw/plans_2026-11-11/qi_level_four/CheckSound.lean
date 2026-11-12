@@ -187,9 +187,122 @@ theorem exp_le_expUp {x : ℚ} (hg : expGuard x = true) : Real.exp x ≤ ((expUp
         pow_le_pow_left₀ (Real.exp_pos _).le hey _
     _ ≤ ((sqIter m (up (1 + y + y ^ 2 / 2 + y ^ 3 * (4 / 18))) : ℚ) : ℝ) := by exact_mod_cast hsq
 
+/-! ## The cosine sum, second-order centred form -/
+
+theorem abs_le_max_of_mem {x : ℝ} {I : ℚ × ℚ} (h : mem x I) : |x| ≤ ((max |I.1| |I.2| : ℚ) : ℝ) := by
+  push_cast
+  rcases le_total 0 x with hx | hx
+  · rw [abs_of_nonneg hx]; exact le_trans h.2 ((le_abs_self _).trans (le_max_right _ _))
+  · rw [abs_of_nonpos hx]; exact le_trans (by linarith [h.1]) ((neg_le_abs _).trans (le_max_left _ _))
+
+/-- **One term.** For `τ = t + u`, `|u| ≤ r`, `0 ≤ s`, `r s ≤ 1`:
+`d cos(τ s) ≥ s0f − u · (d s sin(t s)) − corrf`, and `d s sin(t s) ∈ s1f`. -/
+theorem term_bound (t r : ℚ) (ds : ℚ × ℚ) (u : ℝ) (hu : |u| ≤ r) (hs : 0 ≤ ds.2) (hrs : r * ds.2 ≤ 1) :
+    ((s0f t ds : ℚ) : ℝ) - u * ((ds.1 : ℝ) * ds.2 * Real.sin ((t * ds.2 : ℚ) : ℝ)) - ((corrf t r ds : ℚ) : ℝ)
+      ≤ (ds.1 : ℝ) * Real.cos (((t : ℝ) + u) * ds.2) ∧
+    mem ((ds.1 : ℝ) * ds.2 * Real.sin ((t * ds.2 : ℚ) : ℝ)) (s1f t ds) := by
+  obtain ⟨hc, hsn⟩ := cosSin_mem (t * ds.2)
+  have hs' : (0 : ℝ) ≤ (ds.2 : ℝ) := by exact_mod_cast hs
+  have hrs' : (r : ℝ) * (ds.2 : ℝ) ≤ 1 := by exact_mod_cast hrs
+  set c := Real.cos ((t * ds.2 : ℚ) : ℝ) with hcdef
+  set sn := Real.sin ((t * ds.2 : ℚ) : ℝ) with hsdef
+  set d : ℝ := (ds.1 : ℝ) with hddef
+  set s : ℝ := (ds.2 : ℝ) with hsdef'
+  have hr0 : (0 : ℝ) ≤ r := le_trans (abs_nonneg _) hu
+  have hus : |u * s| ≤ r * s := by rw [abs_mul, abs_of_nonneg hs']; exact mul_le_mul_of_nonneg_right hu hs'
+  have hus1 : |u * s| ≤ 1 := hus.trans hrs'
+  -- the expansion
+  have hexp : d * Real.cos (((t : ℝ) + u) * s)
+      = d * c - d * c * (1 - Real.cos (u * s)) - u * (d * s * sn) + d * sn * (u * s - Real.sin (u * s)) := by
+    have : ((t : ℝ) + u) * s = ((t * ds.2 : ℚ) : ℝ) + u * s := by push_cast; ring
+    rw [this, Real.cos_add]; ring
+  -- the four pieces
+  have hcm := abs_le_max_of_mem hc
+  have hsm := abs_le_max_of_mem hsn
+  have h1 : ((s0f t ds : ℚ) : ℝ) ≤ d * c := by
+    unfold s0f
+    split_ifs with hd
+    · push_cast; exact mul_le_mul_of_nonneg_left hc.1 (by exact_mod_cast hd)
+    · push_cast; exact mul_le_mul_of_nonpos_left hc.2 (by exact_mod_cast (not_le.mp hd).le)
+  have hcos1 : 0 ≤ 1 - Real.cos (u * s) := by linarith [Real.cos_le_one (u * s)]
+  have hcos2 : 1 - Real.cos (u * s) ≤ (u * s) ^ 2 / 2 := by linarith [Real.one_sub_sq_div_two_le_cos (x := u * s)]
+  have hsq : (u * s) ^ 2 ≤ ((r : ℝ) * s) ^ 2 := by
+    rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hus 2
+  have h2 : -(|d| * ((max |(cosSin (t * ds.2)).1.1| |(cosSin (t * ds.2)).1.2| : ℚ) : ℝ) * ((r : ℝ) * s) ^ 2 / 2)
+      ≤ -(d * c * (1 - Real.cos (u * s))) := by
+    have hdc : |d * c| ≤ |d| * ((max |(cosSin (t * ds.2)).1.1| |(cosSin (t * ds.2)).1.2| : ℚ) : ℝ) := by
+      rw [abs_mul]; exact mul_le_mul_of_nonneg_left hcm (abs_nonneg _)
+    have : d * c * (1 - Real.cos (u * s)) ≤ |d * c| * ((u * s) ^ 2 / 2) := by
+      calc d * c * (1 - Real.cos (u * s)) ≤ |d * c| * (1 - Real.cos (u * s)) :=
+            mul_le_mul_of_nonneg_right (le_abs_self _) hcos1
+        _ ≤ |d * c| * ((u * s) ^ 2 / 2) := mul_le_mul_of_nonneg_left hcos2 (abs_nonneg _)
+    have hM : 0 ≤ ((max |(cosSin (t * ds.2)).1.1| |(cosSin (t * ds.2)).1.2| : ℚ) : ℝ) :=
+      le_trans (abs_nonneg _) hcm
+    nlinarith [abs_nonneg d, abs_nonneg (d * c), sq_nonneg (u * s)]
+  have hsinb := abs_le.mp (Real.sin_bound hus1)
+  have hrem : |u * s - Real.sin (u * s)| ≤ |u * s| ^ 3 / 6 + |u * s| ^ 5 / 100 := by
+    rw [abs_le]
+    have h3 : (u * s) ^ 3 ≤ |u * s| ^ 3 := by
+      calc (u * s) ^ 3 ≤ |(u * s) ^ 3| := le_abs_self _
+        _ = |u * s| ^ 3 := abs_pow _ _
+    have h3' : -(|u * s| ^ 3) ≤ (u * s) ^ 3 := by
+      have : |(u * s) ^ 3| = |u * s| ^ 3 := abs_pow _ _
+      linarith [neg_abs_le ((u * s) ^ 3)]
+    constructor <;> nlinarith [hsinb.1, hsinb.2]
+  have hrem' : |u * s| ^ 3 / 6 + |u * s| ^ 5 / 100 ≤ ((r : ℝ) * s) ^ 3 / 6 + ((r : ℝ) * s) ^ 5 / 100 := by
+    have := abs_nonneg (u * s)
+    have h3 := pow_le_pow_left₀ this hus 3
+    have h5 := pow_le_pow_left₀ this hus 5
+    linarith
+  have h4 : -(|d| * ((max |(cosSin (t * ds.2)).2.1| |(cosSin (t * ds.2)).2.2| : ℚ) : ℝ)
+        * (((r : ℝ) * s) ^ 3 / 6 + ((r : ℝ) * s) ^ 5 / 100))
+      ≤ d * sn * (u * s - Real.sin (u * s)) := by
+    have hds : |d * sn| ≤ |d| * ((max |(cosSin (t * ds.2)).2.1| |(cosSin (t * ds.2)).2.2| : ℚ) : ℝ) := by
+      rw [abs_mul]; exact mul_le_mul_of_nonneg_left hsm (abs_nonneg _)
+    have : |d * sn * (u * s - Real.sin (u * s))|
+        ≤ |d| * ((max |(cosSin (t * ds.2)).2.1| |(cosSin (t * ds.2)).2.2| : ℚ) : ℝ)
+          * (((r : ℝ) * s) ^ 3 / 6 + ((r : ℝ) * s) ^ 5 / 100) := by
+      rw [abs_mul]
+      exact mul_le_mul hds (hrem.trans hrem') (abs_nonneg _) (le_trans (abs_nonneg _) hds)
+    linarith [neg_abs_le (d * sn * (u * s - Real.sin (u * s)))]
+  refine ⟨?_, ?_⟩
+  · rw [hexp]
+    have hcorr : ((corrf t r ds : ℚ) : ℝ)
+        = |d| * ((max |(cosSin (t * ds.2)).1.1| |(cosSin (t * ds.2)).1.2| : ℚ) : ℝ) * ((r : ℝ) * s) ^ 2 / 2
+          + |d| * ((max |(cosSin (t * ds.2)).2.1| |(cosSin (t * ds.2)).2.2| : ℚ) : ℝ)
+            * (((r : ℝ) * s) ^ 3 / 6 + ((r : ℝ) * s) ^ 5 / 100) := by
+      unfold corrf; push_cast; ring
+    rw [hcorr]
+    linarith
+  · have hpt : mem (d * s) ((ds.1 * ds.2 : ℚ), (ds.1 * ds.2 : ℚ)) := by
+      unfold mem; push_cast; exact ⟨le_refl _, le_refl _⟩
+    exact imul_mem hpt hsn
+
+/-- **The cosine part over a list of terms**, by induction. -/
+theorem list_bound (t r : ℚ) (u : ℝ) (hu : |u| ≤ r) :
+    ∀ l : List (ℚ × ℚ), (∀ ds ∈ l, 0 ≤ ds.2 ∧ r * ds.2 ≤ 1) →
+      (((l.map (s0f t)).sum : ℚ) : ℝ)
+          - u * (l.map fun ds => (ds.1 : ℝ) * ds.2 * Real.sin ((t * ds.2 : ℚ) : ℝ)).sum
+          - (((l.map (corrf t r)).sum : ℚ) : ℝ)
+        ≤ (l.map fun ds => (ds.1 : ℝ) * Real.cos (((t : ℝ) + u) * ds.2)).sum ∧
+      mem (l.map fun ds => (ds.1 : ℝ) * ds.2 * Real.sin ((t * ds.2 : ℚ) : ℝ)).sum
+        ((l.map fun ds => (s1f t ds).1).sum, (l.map fun ds => (s1f t ds).2).sum)
+  | [], _ => by simp [mem]
+  | ds :: l, h => by
+    obtain ⟨hb1, hb2⟩ := term_bound t r ds u hu (h ds (by simp)).1 (h ds (by simp)).2
+    obtain ⟨ih1, ih2⟩ := list_bound t r u hu l (fun x hx => h x (by simp [hx]))
+    simp only [List.map_cons, List.sum_cons]
+    unfold mem at hb2 ih2 ⊢
+    push_cast at hb1 hb2 ih1 ih2 ⊢
+    constructor
+    · rw [mul_add]; linarith
+    · constructor <;> linarith [hb2.1, hb2.2, ih2.1, ih2.2]
+
 end RH.QiCheck
 
 #print axioms RH.QiCheck.imul_mem
 #print axioms RH.QiCheck.cosSin_mem
 #print axioms RH.QiCheck.kLow_le
 #print axioms RH.QiCheck.exp_le_expUp
+#print axioms RH.QiCheck.term_bound
+#print axioms RH.QiCheck.list_bound
