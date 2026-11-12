@@ -46694,6 +46694,12 @@ INTAKE	lemma	YM.Pert.Align.dist_half	submissions/openai-20261028/submission/YM/P
 INTAKE	lemma	YM.Pert.Align.finale_home	submissions/openai-20261028/submission/YM/Pert/Align/Schedule.lean	90	0	-
 INTAKE	abbrev	YM.Pert.Align.Pad	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	12	0	-
 INTAKE	structure	YM.Pert.Align.Spot	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	13	0	-
+INTAKE	def	YM.Pert.Align.Spot.atom	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	20	0	-
+INTAKE	def	YM.Pert.Align.Spot.meter	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	21	0	-
+INTAKE	def	YM.Pert.Align.Spot.impulse	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	22	0	-
+INTAKE	def	YM.Pert.Align.Spot.freeze	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	23	0	-
+INTAKE	lemma	YM.Pert.Align.Spot.meter_atom	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	24	0	-
+INTAKE	lemma	YM.Pert.Align.Spot.impulse_read	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	25	0	-
 INTAKE	lemma	YM.Pert.Align.meter_full	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	29	0	-
 INTAKE	lemma	YM.Pert.Align.pad_full	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	38	0	-
 INTAKE	abbrev	YM.Pert.Align.Biform	submissions/openai-20261028/submission/YM/Pert/Align/Span.lean	43	0	-
@@ -47595,6 +47601,7 @@ INTAKE	lemma	YM.Pert.Parity.reverse_jet	submissions/openai-20261028/submission/Y
 INTAKE	lemma	YM.Pert.Parity.position_sign	submissions/openai-20261028/submission/YM/Pert/Parity/Branch.lean	51	0	-
 INTAKE	theorem	YM.Pert.Parity.multivariate_neg	submissions/openai-20261028/submission/YM/Pert/Parity/Cloud.lean	11	0	-
 INTAKE	theorem	YM.Pert.Parity.cloud_neg	submissions/openai-20261028/submission/YM/Pert/Parity/Cloud.lean	20	0	-
+INTAKE	theorem	YM.Pert.Parity.integral_cloud	submissions/openai-20261028/submission/YM/Pert/Parity/Cloud.lean	26	0	-
 INTAKE	lemma	YM.Pert.Parity.parity_four	submissions/openai-20261028/submission/YM/Pert/Parity/End.lean	10	0	-
 INTAKE	structure	YM.Pert.Parity.ParityFields	submissions/openai-20261028/submission/YM/Pert/Parity/End.lean	15	0	-
 INTAKE	lemma	YM.Pert.Parity.fields_generator	submissions/openai-20261028/submission/YM/Pert/Parity/End.lean	18	0	-
@@ -70822,6 +70829,7 @@ INTAKE	def	YM.RG08.Cloud.current	submissions/openai-20261028/submission/YM/RG08/
 INTAKE	lemma	YM.RG08.Cloud.amps	submissions/openai-20261028/submission/YM/RG08/Cloud/Levels.lean	34	0	-
 INTAKE	def	YM.RG08.Cloud.pendulum	submissions/openai-20261028/submission/YM/RG08/Cloud/Levels.lean	36	0	-
 INTAKE	lemma	YM.RG08.Cloud.beat	submissions/openai-20261028/submission/YM/RG08/Cloud/Levels.lean	37	0	-
+INTAKE	abbrev	YM.RG08.Cloud.dg	submissions/openai-20261028/submission/YM/RG08/Cloud/Oil.lean	15	0	-
 INTAKE	lemma	YM.RG08.Cloud.greys	submissions/openai-20261028/submission/YM/RG08/Cloud/Oil.lean	16	0	-
 INTAKE	lemma	YM.RG08.Cloud.dg_leib	submissions/openai-20261028/submission/YM/RG08/Cloud/Oil.lean	20	0	-
 INTAKE	lemma	YM.RG08.Cloud.dg_cut	submissions/openai-20261028/submission/YM/RG08/Cloud/Oil.lean	26	0	-
@@ -72370,6 +72378,7 @@ INTAKE	theorem	YM.RG08.Forms.Ground.nn	submissions/openai-20261028/submission/YM
 INTAKE	def	YM.RG08.Forms.Ground.paper	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	33	0	-
 INTAKE	def	YM.RG08.Forms.Ground.radius	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	35	0	-
 INTAKE	theorem	YM.RG08.Forms.Ground.radius_nn	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	37	0	-
+INTAKE	theorem	YM.RG08.Forms.Ground.le_radius	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	38	0	-
 INTAKE	theorem	YM.RG08.Forms.Ground.radius_le	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	39	0	-
 INTAKE	theorem	YM.RG08.Forms.Ground.radius_comp	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	45	0	-
 INTAKE	theorem	YM.RG08.Forms.Ground.radius_perm	submissions/openai-20261028/submission/YM/RG08/Forms/Ground.lean	46	0	-
@@ -73535,6 +73544,7 @@ INTAKE	def	YM.RG08.Line.hessian	submissions/openai-20261028/submission/YM/RG08/L
 INTAKE	lemma	YM.RG08.Line.hessian_pass	submissions/openai-20261028/submission/YM/RG08/Line/Complex.lean	72	0	-
 INTAKE	lemma	YM.RG08.Line.image_back	submissions/openai-20261028/submission/YM/RG08/Line/Complex.lean	82	0	-
 INTAKE	lemma	YM.RG08.Line.jaunt_unique	submissions/openai-20261028/submission/YM/RG08/Line/Complex.lean	86	0	-
+INTAKE	lemma	YM.RG08.Line.jaunt_cash	submissions/openai-20261028/submission/YM/RG08/Line/Complex.lean	95	0	-
 INTAKE	theorem	YM.RG08.Line.transcribe	submissions/openai-20261028/submission/YM/RG08/Line/Complex.lean	108	0	-
 INTAKE	lemma	YM.RG08.Line.fixPrice	submissions/openai-20261028/submission/YM/RG08/Line/Financing.lean	13	0	-
 INTAKE	lemma	YM.RG08.Line.back_fund	submissions/openai-20261028/submission/YM/RG08/Line/Financing.lean	48	0	-
@@ -75593,6 +75603,7 @@ INTAKE	theorem	YM.RG08.Room.belt_rose	submissions/openai-20261028/submission/YM/
 INTAKE	abbrev	YM.RG08.Room.pin	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	22	0	-
 INTAKE	theorem	YM.RG08.Room.pin_g	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	24	0	-
 INTAKE	theorem	YM.RG08.Room.pin_c	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	26	0	-
+INTAKE	theorem	YM.RG08.Room.pins	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	28	0	-
 INTAKE	lemma	YM.RG08.Room.pin_comm	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	30	0	-
 INTAKE	lemma	YM.RG08.Room.lug_chain	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	41	0	-
 INTAKE	theorem	YM.RG08.Room.belt_chain	submissions/openai-20261028/submission/YM/RG08/Room/Inks.lean	51	0	-
@@ -75613,6 +75624,7 @@ INTAKE	lemma	YM.RG08.Room.Haze.stove_one	submissions/openai-20261028/submission/
 INTAKE	lemma	YM.RG08.Room.Haze.stove_out	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	32	0	-
 INTAKE	lemma	YM.RG08.Room.Haze.stove_safe	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	53	0	-
 INTAKE	def	YM.RG08.Room.Haze.brew	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	65	0	-
+INTAKE	theorem	YM.RG08.Room.Haze.brew_view	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	71	0	-
 INTAKE	lemma	YM.RG08.Room.Haze.brew_c	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	72	0	-
 INTAKE	lemma	YM.RG08.Room.Haze.brew_one	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	74	0	-
 INTAKE	lemma	YM.RG08.Room.Haze.brew_steady	submissions/openai-20261028/submission/YM/RG08/Room/Kettle.lean	75	0	-
@@ -76840,6 +76852,7 @@ INTAKE	lemma	YM.RG08.Tack.intake_won	submissions/openai-20261028/submission/YM/R
 INTAKE	lemma	YM.RG08.Tack.enrolled	submissions/openai-20261028/submission/YM/RG08/Tack/Plain.lean	39	0	-
 INTAKE	def	YM.RG08.Tack.trace	submissions/openai-20261028/submission/YM/RG08/Tack/Plain.lean	45	0	-
 INTAKE	theorem	YM.RG08.Tack.trace_bill	submissions/openai-20261028/submission/YM/RG08/Tack/Plain.lean	46	0	-
+INTAKE	theorem	YM.RG08.Tack.bleaching	submissions/openai-20261028/submission/YM/RG08/Tack/Plain.lean	48	0	-
 INTAKE	lemma	YM.RG08.Tack.picture	submissions/openai-20261028/submission/YM/RG08/Tack/Plain.lean	57	0	-
 INTAKE	lemma	YM.RG08.Tack.perfume	submissions/openai-20261028/submission/YM/RG08/Tack/Stamp.lean	19	0	-
 INTAKE	lemma	YM.RG08.Tack.redress	submissions/openai-20261028/submission/YM/RG08/Tack/Stamp.lean	34	0	-
@@ -78320,6 +78333,7 @@ INTAKE	lemma	YM.RG08.Yamen.key_nn	submissions/openai-20261028/submission/YM/RG08
 INTAKE	lemma	YM.RG08.Yamen.delta_ice	submissions/openai-20261028/submission/YM/RG08/Yamen/Room.lean	14	0	-
 INTAKE	lemma	YM.RG08.Yamen.delta_rain	submissions/openai-20261028/submission/YM/RG08/Yamen/Room.lean	16	0	-
 INTAKE	lemma	YM.RG08.Yamen.ribbons	submissions/openai-20261028/submission/YM/RG08/Yamen/Room.lean	21	0	-
+INTAKE	lemma	YM.RG08.Yamen.viable	submissions/openai-20261028/submission/YM/RG08/Yamen/Room.lean	36	0	-
 INTAKE	lemma	YM.RG08.Yamen.arms	submissions/openai-20261028/submission/YM/RG08/Yamen/Room.lean	43	0	-
 INTAKE	theorem	YM.RG08.Yamen.branches	submissions/openai-20261028/submission/YM/RG08/Yamen/Run.lean	13	0	-
 INTAKE	def	YM.RG08.Yamen.mint	submissions/openai-20261028/submission/YM/RG08/Yamen/Run.lean	15	0	-
@@ -85272,6 +85286,7 @@ INTAKE	abbrev	YM.Trace.Cask.Piece	submissions/openai-20261028/submission/YM/Trac
 INTAKE	def	YM.Trace.Cask.Glut	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	60	0	-
 INTAKE	structure	YM.Trace.Cask.Basic	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	61	0	-
 INTAKE	structure	YM.Trace.Cask.Haven	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	66	0	-
+INTAKE	lemma	YM.Trace.Cask.Ice.rises	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	72	0	-
 INTAKE	lemma	YM.Trace.Cask.Ice.moving	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	77	0	-
 INTAKE	lemma	YM.Trace.Cask.Woven.parts	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	81	0	-
 INTAKE	lemma	YM.Trace.Cask.live_le	submissions/openai-20261028/submission/YM/TraceExtension/Cask/Incidence.lean	89	0	-

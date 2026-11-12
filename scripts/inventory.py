@@ -21,7 +21,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INTAKE = os.path.join(REPO, 'intake')
 COUNTS_ONLY = ('raw/axiommath_stacks', 'raw/axiommath_weil', 'raw/prove2me_fetch')
 KINDS = ('theorem', 'lemma', 'def', 'abbrev', 'structure', 'class', 'inductive', 'axiom', 'opaque')
-DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|nonrec)\s+)*'
+DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|meta|noncomputable|partial|unsafe|nonrec)\s+)*'
                   r'(theorem|lemma|def|abbrev|structure|class|inductive|axiom|opaque)\s+([^\s:({\[]+)')
 OWN = re.compile(r'^raw/(plans_\d{4}-\d\d-\d\d|scratch_\d{4}-\d\d-\d\d)$|^processed$')
 
@@ -60,14 +60,14 @@ def decls(text):
         m = re.match(r'^namespace\s+(\S+)', t)
         if m:
             stack.append(('ns', m.group(1))); continue
-        if re.match(r'^(noncomputable\s+)?section\b', t) or t == 'mutual':
+        if re.match(r'^(?:@\[[^\]]*\]\s*)?((public|private)\s+)?(noncomputable\s+)?section\b', t) or t == 'mutual':
             stack.append(('sec', '')); continue
         if re.match(r'^end\b', t):
             if stack:
                 stack.pop()
             continue
         m = DECL.match(t)
-        if m and l[:1] not in (' ', '\t'):
+        if m:
             name = m.group(2)
             ns = '.'.join(x for k, x in stack if k == 'ns')
             full = name[len('_root_.'):] if name.startswith('_root_.') else (f'{ns}.{name}' if ns else name)

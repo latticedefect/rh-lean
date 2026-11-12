@@ -2288,6 +2288,7 @@ INTAKE	theorem	PeriodicSpherePacking.exists_bound_on_fundamental_domain	Framewor
 INTAKE	theorem	PeriodicSpherePacking.fundamental_domain_unique_covers	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/DensityFormula.lean	117	0	-
 INTAKE	def	PeriodicSpherePacking.basis_index_equiv	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/DensityFormula.lean	142	0	-
 INTAKE	def	PeriodicSpherePacking.defaultBasis	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/DensityFormula.lean	146	0	-
+INTAKE	theorem	PeriodicSpherePacking.density_eq'	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/DensityFormula.lean	155	0	-
 INTAKE	theorem	PeriodicSpherePacking.density_of_centers_empty	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/DensityFormula.lean	180	0	-
 INTAKE	lemma	abs_coord_le_norm	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/PeriodicConstant.lean	27	0	-
 INTAKE	lemma	abs_coord_sub_lt_of_mem_ball	Framework/Vendored/SpherePacking/Basic/PeriodicPacking/PeriodicConstant.lean	31	0	-
@@ -2337,6 +2338,7 @@ INTAKE	structure	SpherePacking	Framework/Vendored/SpherePacking/Basic/SpherePack
 INTAKE	structure	PeriodicSpherePacking	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	43	0	-
 INTAKE	theorem	SpherePacking.centers_dist'	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	55	0	-
 INTAKE	theorem	PeriodicSpherePacking.addAction_vadd	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	88	0	-
+INTAKE	def	SpherePacking.balls	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	94	0	-
 INTAKE	def	SpherePacking.finiteDensity	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	102	0	-
 INTAKE	def	SpherePacking.density	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	107	0	-
 INTAKE	theorem	PeriodicSpherePacking.basis_Z_span	Framework/Vendored/SpherePacking/Basic/SpherePacking.lean	122	0	-
@@ -2399,6 +2401,7 @@ INTAKE	lemma	SpherePacking.Dim24.LeechLattice.linearIndependent_leechMatrixReal_
 INTAKE	lemma	SpherePacking.Dim24.LeechLattice.linearIndependent_leechGeneratorRowsUnscaled	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Instances.lean	139	0	-
 INTAKE	lemma	SpherePacking.Dim24.LeechLattice.linearIndependent_leechGeneratorRows	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Instances.lean	146	0	-
 INTAKE	def	SpherePacking.Dim24.LeechLattice.leechRBasis	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Instances.lean	155	0	-
+INTAKE	lemma	SpherePacking.Dim24.LeechLattice.leechRBasis_apply	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Instances.lean	159	0	-
 INTAKE	lemma	SpherePacking.Dim24.LeechLattice.range_leechRBasis	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Instances.lean	163	0	-
 INTAKE	def	SpherePacking.Dim24.LeechNorm.rowInt	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Norm.lean	45	0	-
 INTAKE	def	SpherePacking.Dim24.LeechNorm.leechDot	Framework/Vendored/SpherePacking/Dim24/LeechLattice/Norm.lean	48	0	-
@@ -2543,6 +2546,7 @@ INTAKE	theorem	ENat.tsum_set_const	Framework/Vendored/SpherePacking/ForMathlib/E
 INTAKE	theorem	ENat.tsum_one	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	44	0	-
 INTAKE	theorem	ENat.tsum_set_one	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	48	0	-
 INTAKE	theorem	ENat.hasSum	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	60	0	-
+INTAKE	theorem	ENat.summable	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	64	0	-
 INTAKE	theorem	ENat.tsum_eq_iSup_sum	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	68	0	-
 INTAKE	theorem	ENat.tsum_comp_le_tsum_of_injective	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	71	0	-
 INTAKE	theorem	ENat.tsum_le_tsum_comp_of_surjective	Framework/Vendored/SpherePacking/ForMathlib/Encard.lean	76	0	-
@@ -2556,8 +2560,13 @@ INTAKE	theorem	EuclideanSpace.volume_ball_lt_top	Framework/Vendored/SpherePackin
 INTAKE	theorem	ZSpan.ceil_sub_mem_fundamentalDomain	Framework/Vendored/SpherePacking/ForMathlib/ZLattice.lean	17	0	-
 INTAKE	theorem	ZSpan.floor_eq_zero	Framework/Vendored/SpherePacking/ForMathlib/ZLattice.lean	29	0	-
 INTAKE	def	ZLattice.basis_index_equiv	Framework/Vendored/SpherePacking/ForMathlib/ZLattice.lean	50	0	-
+INTAKE	theorem	Framework.MagicSubstrate.e8_optimal	Framework/Vendored/SpherePackingWire.lean	78	0	-
+INTAKE	theorem	Framework.MagicSubstrate.leech_optimal	Framework/Vendored/SpherePackingWire.lean	87	0	-
+INTAKE	theorem	Framework.MagicSubstrate.leech_uniqueness	Framework/Vendored/SpherePackingWire.lean	96	0	-
+INTAKE	theorem	Framework.MagicSubstrate.leech_main	Framework/Vendored/SpherePackingWire.lean	102	0	-
 INTAKE	abbrev	Framework.MagicSubstrate.p_tau	Framework/Vendored/SpherePackingWire.lean	122	0	-
 INTAKE	abbrev	Framework.MagicSubstrate.H_tau	Framework/Vendored/SpherePackingWire.lean	125	0	-
+INTAKE	theorem	Framework.MagicSubstrate.leech_tau_bridge	Framework/Vendored/SpherePackingWire.lean	143	0	-
 INTAKE	theorem	Framework.MagicSubstrate.leech_tau_arithmetic_closes	Framework/Vendored/SpherePackingWire.lean	156	0	-
 INTAKE	def	spinAt	Framework/Vendored/SpinCountsByDecide.lean	24	0	-
 INTAKE	def	vertexAt	Framework/Vendored/SpinCountsByDecide.lean	33	0	-
