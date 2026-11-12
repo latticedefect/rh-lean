@@ -122,6 +122,8 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
   form (`2026-11-12_born_exact`); its old floor was the photon clamped by `arccos` (`RH.BornPhoton`).
 - The breathing ladder's exchange of zeros at avoided crossings and its jump at the split prime 13 are not seen; its ground state
   reads the zeros of `ζ_{ℚ(i)}` in order and does not constrain them (`2026-11-12_breathing_ladder_2`, Part A).
+- The door's states are prolate harmonics inside the gap, but their band is not the gap below `γ₁`: it rises with the level
+  toward `(γ₁ + γ₂)/2` (`2026-11-12_prolate_harmonics`).
 - The golden split fails for 11 and 19 (`2026-11-07_golden_split`); no rung-two magic certificate (`2026-11-07_rung_two_magic`); the
   untapered magic transport has no selection rule (`2026-11-08_magic_transport_untapered`).
 

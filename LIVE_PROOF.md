@@ -4641,3 +4641,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   against `D_ST` 0.096, 0.069, 0.042, 0.034, 0.027, 0.022). That is Serre's equidistribution theorem (1997) at finite level: the
   small primes' measure differs from Sato–Tate by `O(1/p)`. It confirms the "not smoothed out" reading as known mathematics and
   adds nothing on RH.
+
+### 2026-11-12 — the band of the prolate harmonics (Tom: "you are seeing shells and harmonics", "Register the Sage test"; receipt `compute/receipts/2026-11-12_prolate_harmonics`)
+- NEG by the registered rule (every control passes): the band is not the gap below the first zero. On `door_ground_states`'s stored
+  states (the door's form, `ζ` on `[1.5, 4]`, `ℚ(i)` on `[2, 20]`), the prolate band that fits the ground state best, scanned over
+  `[0.80, 1.50] γ₁` on one fixed range, is within 5% of `γ₁` at only 23% (`ζ`) and 12% (`ℚ(i)`) of the levels with `aγ₁ ≥ 4`, and off
+  by more than 20% at 16% and 48% (RP2). It drifts upward with the level: `ζ` from `0.85 γ₁` (`x = 1.76`) to `1.25 γ₁` (`x = 3.96`),
+  `ℚ(i)` from `0.80 γ₁` (`x = 3.8`) to `1.35 γ₁` (`x = 19.8`). Post hoc: both ends approach the midpoint of the first two zeros,
+  `(γ₁ + γ₂)/2` = `1.244 γ₁` (`ζ`), `1.351 γ₁` (`ℚ(i)`). What holds: the prolate shape. At the band `γ₁` the first two states correlate
+  `≥ 0.98` with `S₀`, `S₁` at every level (minimum 0.9941, 0.9887), the third at every `ζ` level and 74% of `ℚ(i)`'s (the misses at
+  `x < 8`, some where the parity order is `eooe`). The correlation surface is flat (median 0.99938 at `γ₁` against 0.99999 at the best
+  band on `ζ`), so the band is set by small differences. Beside the prolate leakage `1 − λ₀(aγ₁)` the margin is far smaller and falls
+  faster (`ℚ(i)`: `7.6·10⁻⁸` against `1.7·10⁻⁵` at level 10, `2.9·10⁻¹⁴` against `3.0·10⁻⁷` at 20).

@@ -562,3 +562,21 @@ This is the Connes–Consani–Moscovici prolate picture (Weil form, prolate wav
 the width `c = ½ log x · γ₁` grows with the level, which is the "difference between levels". Quantities to test next, registered
 first: the prolate concentration eigenvalues `λ_n(c)` against the margins, and whether the band edge moves to `γ₂` once the
 first zero is held.
+
+
+## Measured (2026-11-12): `compute/receipts/2026-11-12_prolate_harmonics` — negative (the band is not `γ₁`)
+
+Registered before the run (`proposal.md`, 8ea9009d); every control passed. The harmonics hold, the fixed band does not:
+- **Prolate shape, at the band `γ₁`:** `ρ₀`, `ρ₁ ≥ 0.98` at every level with `aγ₁ ≥ 4` on both rungs (minima 0.9941, 0.9887); `ρ₂ ≥ 0.98`
+  at every `ζ` level and 74% of `ℚ(i)`'s (misses at `x < 8`).
+- **The band moves (RP2, negative):** the best-fitting band rises with the level, `ζ` 0.85 → 1.25 `γ₁` over `x = 1.76 … 3.96`, `ℚ(i)`
+  0.80 → 1.35 `γ₁` over `x = 3.8 … 19.8`; within 5% of `γ₁` at only 23% and 12% of the levels. Post hoc: the top of each ladder is
+  near the midpoint of the first two zeros (`1.244 γ₁`, `1.351 γ₁`). The node band (from state 3's node) has median 1.015 (`ζ`),
+  1.131 (`ℚ(i)`).
+- **Margin against the prolate leakage:** the margin is far below `1 − λ₀(aγ₁)` and falls faster: the ground state does better than
+  the prolate by cancelling at the zeros.
+
+So the section "Shells and harmonics" above is corrected: the states are prolate harmonics, but their band is not pinned to the gap
+below `γ₁`; it widens with the level, from below `γ₁` toward the midpoint between `γ₁` and `γ₂`. The flat correlation surface means the
+band is weakly determined; a sharper estimator (fitting `c` and the band jointly, or the zeros of states 3 and 4 against `η_k(c)`) is
+the next measurement if the band matters.
