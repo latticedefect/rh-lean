@@ -58,6 +58,30 @@ floor, coupling).
    0.0005), tail bound 3.08 on `τ ≥ 40`. Its data: `certificate.json`. These are floating-point checks, not a proof: the
    Lean `lift` field for this certificate (rationalised; `s₁ − log 4 = 0.025`) is the remaining step.
 
+## The Lean proof of the certificate (started; Tom: "Start the Lean proof")
+
+`gen_cert.py` rounds `certificate.json` to 6-decimal rationals (`certificate_rational.json`) and prechecks it numerically
+(parallel, 14 workers): normalised minimum `0.7077` on `[0, 20]`, absolute minimum `F(0) = 0.0442` at `τ = 0`.
+`Lift.lean` (compiled by `test_lift.sh` against the module `build.sh` makes of `LevelFour.lean`; `Lift.out`: no errors,
+no warnings, 8 axiom lines `[propext, Classical.choice, Quot.sound]`), namespace `RH.QiLift`:
+
+| statement | what it says |
+|---|---|
+| `photonK_closed` | `Π_L(τ) = 2((1/2) sinh(L/2) cos(τL) + τ cosh(L/2) sin(τL))/(τ² + ¼)` (fundamental theorem of calculus) |
+| `photonK_four` | `Π_{log 4}(τ) = ((3/4) cos(τ log 4) + (5/2) τ sin(τ log 4))/(τ² + ¼)` |
+| `KQ_eq` | `K(τ) = 2k(τ) + π/cosh(πτ) + log 4 − √2 log 2 cos(τ log 2)` |
+| `certC`, `certS`, `certD`, `certS_far`, `certD_sum_abs`, `certC_abs` | the rational certificate: frequencies `> log 4`, `Σ|d| ≤ 322`, `|c| ≤ 2.776` |
+| **`lift_tail`**, **`cert_lift_tail`** | the certificate's inequality at every `τ ≥ 20` (`K ≥ 0.7` from `archKernel_ge_log_sharp`, `|cΠ| ≤ 0.361`, `(τ² + ¼)² ≥ 160000`) |
+
+**Remaining: `0 < τ < 20`.** A checked rational computation (`decide +kernel`, no `native_decide`) over a partition of
+`[0, 20]`, with a soundness lemma: on each piece a lower bound of
+`F = (τ² + ¼)²(2k + π sech(πτ) + log 4 − √2 log 2 cos(τ log 2) + cΠ) + Σ d_j cos(τ s_j)` from
+`k(τ) ≥ k(a) ≥ k(0) + Σ_{n<N} termK n a` (sealed `archKernel_mono`, `archKernel_ge_partial`, `archKernel_zero_gt_sharp`,
+rational `termKq`), rational bounds for `cos`, `sin` (Mathlib's `Real.cos_bound`, `Real.sin_bound` with argument reduction
+by `π` bounds) and for `sech`. Near `τ = 0` the cosine terms (`|d_j|` up to 148) cancel to `F(0) = 0.044`, so the pieces
+there need Taylor polynomials in `τ` with exact moment sums `Σ d_j s_j^{2m}` rather than per-term interval bounds; on
+`[1, 20]` the margin grows with `(τ² + ¼)²` and coarse pieces suffice.
+
 So `PFLevelK 4` is now a pointwise inequality in one real variable for a certificate still to be found. Checking a
 certificate in Lean uses the sealed `archKernel_mono`, the `ArchEnclosure` tables (`k(τ) − k(45)` on `[0, 45]` to
 `2.5·10⁻¹³`), `archKernel_ge_log_sharp` (`τ ≥ 3`) and `archKernel_zero_gt_sharp`, and the kernel identity
