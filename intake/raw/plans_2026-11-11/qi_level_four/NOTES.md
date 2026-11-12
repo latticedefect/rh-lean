@@ -38,4 +38,25 @@ for `QK` itself is needed.
 Neither is started for `QK`. Either first needs a sizing run registered under `compute/receipts/` (block size, complement
 floor, coupling).
 
+## Shots (Tom: "try a few more shots … with lean")
+
+1. **`arch ≥ 0` from the sealed `RH.Thesis.Base.arch_nonneg_of_small`.** `QK ≥ 2 arch(g) + (2 − √2) log 2 ‖g‖²` on pole-free
+   windows, so `arch ≥ −0.203 ‖g‖²` would do. The lemma's side condition at `x = 4` fails by a factor about `10⁴` (it is for
+   tiny windows). Not usable.
+2. **Level 3's algebra.** Needs `ζ`'s `PFLevel 4` (open). Not usable.
+3. **A dual certificate, photon form** (in Lean): `MagicK`, **`pfLevelK_four_of_magic`**: far cosines `s_j > log 4` and
+   `c Π_{log 4}` with `K + Σ d_j cos(τ s_j) + c Π ≥ 0` on `τ > 0` give `PFLevelK 4` (`QK_eq_spectral`: `QK g = (1/π)∫ĝ² K`;
+   the sealed `spectral_cossum_far`, `photon_reads_pole`). The search `compute/receipts/2026-11-11_qi_four_magic`
+   (inconclusive): LP certificates reach margin 0.21 on `τ ≤ 60` with 80 frequencies, but every coefficient sits at its bound
+   (`Σ|d| = 200`) and the tail `τ ≥ 60` is not covered, since `K` grows only like `log τ`.
+4. **A weighted dual certificate** (in Lean): `MagicKW`, **`pfLevelK_four_of_magicW`**: with the pole-free preimage
+   (sealed `exists_Qpre`, `cosTransform_Q`: `ĝ = (τ² + ¼) ĥ`), `(τ² + ¼)²(K + c Π) + Σ d_j cos(τ s_j) ≥ 0` on `τ > 0` gives
+   `PFLevelK 4`. The weighted shape grows like `τ⁴ log τ`, so a bounded cosine sum cannot break it at large `τ`; `c = 0` is
+   the sealed `WeilMagic` shape. Not searched yet.
+
+So `PFLevelK 4` is now a pointwise inequality in one real variable for a certificate still to be found. Checking a
+certificate in Lean uses the sealed `archKernel_mono`, the `ArchEnclosure` tables (`k(τ) − k(45)` on `[0, 45]` to
+`2.5·10⁻¹³`), `archKernel_ge_log_sharp` (`τ ≥ 3`) and `archKernel_zero_gt_sharp`, and the kernel identity
+`k_χ = k + π sech(πτ) + log 4`.
+
 Not frozen; filed in `dag/backlog.tsv`.
