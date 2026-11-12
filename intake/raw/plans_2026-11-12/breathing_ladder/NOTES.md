@@ -466,3 +466,99 @@ What changes from level to level:
   at `x = 3`, 0.131 at 3.25); `C` drifts from 0.13 to 0.040.
 - `λ₂/λ₁` grows at every level from 6 on (`ℚ(i)`) and from 2 on (`ζ`), apart from dips at `ℚ(i)` levels 16 and 20: the ground
   state separates from the rest.
+
+
+## Measured (2026-11-12): `compute/receipts/2026-11-12_door_ground_states` — ML inconclusive, D positive
+
+Registered before the run (`proposal.md`, 4d5e9ed4). The form is the Connes–van Suijlekom door's: the Weil form with its pole term,
+`+2(cᵀv)²` on even functions, `−2(sᵀv)²` on odd ones. Every control passed (C1 exactly, 562 levels; `J = 64` against `J = 80`:
+`6.0·10⁻³` in the eigenvalues, `3.4·10⁻³` in `d`; C3 `1.5·10⁻⁶⁹`; C4, C5 no failure; C6 `2.8·10⁻¹⁴`; C7 asserted; C8 0).
+
+**Part ML (the margin law): inconclusive by the rule.** In all four series (both rungs, both sectors) the sliding zero stays above
+`γ₁` at every level (ML-a) and never moves up (ML-b). `C = μ₁/d` stays within a factor 10 in three series (rung 1 odd 7.2, rung 2
+even 7.4, rung 2 odd 3.7) and not in the fourth (rung 1 even, 17.5; the refutation threshold was 100). `C` falls steadily in every
+series rather than wandering. Post hoc (endpoint fits, not registered): `μ₁ ∝ d^p` with `p` = 1.14 (rung 1 even), 1.12 (rung 1 odd),
+1.09 (rung 2 even), 1.06 (rung 2 odd). So the margin follows the remaining slide as a power a little above 1, not in strict
+proportion.
+
+**Part D (the door's H2, H3 on `ζ`): positive.** At every one of the 201 levels on `[1.5, 4]` the ground state is even and the gap
+is large (`μ₂/μ₁ ≥ 6.9`); `μ₂` is always the odd sector's ground state, `μ₁^odd/μ₁^even` growing from 6.9 to 658. Rung 2 (reported,
+no verdict) the same at all 361 levels on `[2, 20]` (ratio 3.3 to 945).
+
+The door's form against the photon-free one: no plateau. With the pole term the ground state may carry a pole moment, and it is far
+cheaper: `μ₁^even = 6.4·10⁻⁴` at `ℚ(i)` level 5 against the photon-free `λ₁ = 1.18`; `5.5·10⁻⁸` at `ζ`'s level 3 against `9.5·10⁻⁴`.
+Its slide onto 6.02 is under way by level 3 (`d = 0.86`) and at `1.2·10⁻²` by level 5.
+
+Level by level (ratios to the previous row):
+
+`ℚ(i)`:
+
+| n | μ₁ even | ratio | d even | C even | μ₁ odd | ratio | d odd | C odd | odd/even |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 0.4729 |  | 5.38 | — | 1.547 |  | 9.35 | — | 3.27 |
+| 3 | 0.0881 | 0.186 | 0.855 | 0.103 | 1.039 | 0.671 | 4.03 | — | 11.8 |
+| 4 | 0.009789 | 0.111 | 0.129 | 0.0759 | 0.4422 | 0.426 | 0.871 | 0.508 | 45.2 |
+| 5 | 0.0006372 | 0.0651 | 0.0117 | 0.0544 | 0.08446 | 0.191 | 0.163 | 0.518 | 133 |
+| 6 | 7.36e-05 | 0.116 | 0.00175 | 0.0421 | 0.01226 | 0.145 | 0.0282 | 0.435 | 167 |
+| 7 | 1.066e-05 | 0.145 | 0.000315 | 0.0339 | 0.001967 | 0.16 | 0.00545 | 0.361 | 185 |
+| 8 | 2.215e-06 | 0.208 | 7.82e-05 | 0.0283 | 0.0003843 | 0.195 | 0.00125 | 0.307 | 173 |
+| 9 | 4.759e-07 | 0.215 | 1.95e-05 | 0.0244 | 0.0001037 | 0.27 | 0.000387 | 0.268 | 218 |
+| 10 | 7.641e-08 | 0.161 | 3.5e-06 | 0.0218 | 2.926e-05 | 0.282 | 0.000122 | 0.24 | 383 |
+| 11 | 8.366e-09 | 0.109 | 4.17e-07 | 0.0201 | 5.949e-06 | 0.203 | 2.72e-05 | 0.219 | 711 |
+| 12 | 1.139e-09 | 0.136 | 6.09e-08 | 0.0187 | 7.391e-07 | 0.124 | 3.62e-06 | 0.204 | 649 |
+| 13 | 2.429e-10 | 0.213 | 1.39e-08 | 0.0175 | 1.337e-07 | 0.181 | 6.92e-07 | 0.193 | 551 |
+| 14 | 6.643e-11 | 0.274 | 4.04e-09 | 0.0164 | 3.073e-08 | 0.23 | 1.68e-07 | 0.183 | 463 |
+| 15 | 1.531e-11 | 0.23 | 9.88e-10 | 0.0155 | 9.374e-09 | 0.305 | 5.37e-08 | 0.175 | 612 |
+| 16 | 3.693e-12 | 0.241 | 2.52e-10 | 0.0147 | 2.367e-09 | 0.252 | 1.42e-08 | 0.167 | 641 |
+| 17 | 1.173e-12 | 0.318 | 8.4e-11 | 0.014 | 6.584e-10 | 0.278 | 4.13e-09 | 0.16 | 561 |
+| 18 | 3.859e-13 | 0.329 | 2.89e-11 | 0.0134 | 2.18e-10 | 0.331 | 1.42e-09 | 0.153 | 565 |
+| 19 | 1.121e-13 | 0.291 | 8.75e-12 | 0.0128 | 7.925e-11 | 0.364 | 5.36e-10 | 0.148 | 707 |
+| 20 | 2.87e-14 | 0.256 | 2.32e-12 | 0.0124 | 2.713e-11 | 0.342 | 1.9e-10 | 0.143 | 945 |
+
+`ζ`:
+
+| x | μ₁ even | ratio | d even | C even | μ₁ odd | ratio | d odd | C odd | odd/even |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.5 | 0.09028 |  | 5.36 | — | 0.6212 |  | 12.2 | — | 6.88 |
+| 1.75 | 0.01483 | 0.164 | 1.32 | — | 0.294 | 0.473 | 4.9 | — | 19.8 |
+| 2.0 | 0.001329 | 0.0896 | 0.213 | 0.00624 | 0.0731 | 0.249 | 1.21 | — | 55 |
+| 2.25 | 0.0001433 | 0.108 | 0.0402 | 0.00356 | 0.01234 | 0.169 | 0.285 | 0.0433 | 86.1 |
+| 2.5 | 1.026e-05 | 0.0716 | 0.00452 | 0.00227 | 0.00169 | 0.137 | 0.058 | 0.0291 | 165 |
+| 2.75 | 6.929e-07 | 0.0675 | 0.000434 | 0.0016 | 0.0001383 | 0.0818 | 0.00665 | 0.0208 | 200 |
+| 3.0 | 5.537e-08 | 0.0799 | 4.62e-05 | 0.0012 | 1.493e-05 | 0.108 | 0.000932 | 0.016 | 270 |
+| 3.25 | 3.468e-09 | 0.0626 | 3.64e-06 | 0.000952 | 1.239e-06 | 0.083 | 9.67e-05 | 0.0128 | 357 |
+| 3.5 | 2.469e-10 | 0.0712 | 3.15e-07 | 0.000784 | 9.247e-08 | 0.0746 | 8.63e-06 | 0.0107 | 375 |
+| 3.75 | 1.428e-11 | 0.0579 | 2.15e-08 | 0.000665 | 8.344e-09 | 0.0902 | 9.05e-07 | 0.00922 | 584 |
+| 4.0 | 7.566e-13 | 0.053 | 1.31e-09 | 0.000579 | 4.769e-10 | 0.0572 | 5.88e-08 | 0.00811 | 630 |
+
+What it means for the door `riemannHypothesis_of_weil_ground_states`: its H2 and H3 look true at every level computed (numerically,
+on truncations; the door needs them proved, for the infinite matrices, at a sequence of levels). Its third input `hconv` asks the
+transforms to converge to `Ξ`; the slide is what that looks like on the zeros, and the envelope reading above says the limit shape
+is `Ξ` times a smooth factor, so the sealed Hurwitz door with a general limit is the better fit.
+
+## Shells and harmonics (post hoc on `door_ground_states`'s data; Tom: "you are seeing shells and harmonics")
+
+Not registered.
+- **Harmonics.** Merging both sectors, the six lowest states alternate even, odd, even, odd, even, odd at 187 of 201 `ζ` levels and
+  330 of 361 `ℚ(i)` levels. In the zero-free gap `|τ| < γ₁` the first four have 0, 1, 2, 3 nodes (counting `±τ`, and `τ = 0` for
+  odd states) at most levels: the ordering of an oscillator's levels.
+- **They are prolate (Slepian) harmonics.** Inside the gap, the `n`-th state's transform is the `n`-th prolate spheroidal function
+  `S_{0n}(c, τ/γ₁)` with `c = a γ₁ = ½ log x · γ₁` (time window `[−a, a]`, band `[−γ₁, γ₁]`), correlation on `|τ| ≤ 0.98 γ₁`:
+
+  | rung, `x` | `c` | state 1 / `n = 0` | 2 / 1 | 3 / 2 | 4 / 3 |
+  |---|---|---|---|---|---|
+  | `ζ`, 2 | 4.90 | 0.9990 | 0.9954 | 0.9969 | 0.9425 |
+  | `ζ`, 3 | 7.76 | 0.9994 | 0.9998 | 0.9960 | 0.9765 |
+  | `ζ`, 4 | 9.80 | 0.9965 | 0.9943 | 0.9926 | 0.9926 |
+  | `ℚ(i)`, 5 | 4.85 | 0.9990 | 0.9884 | 0.8253 | 0.7544 |
+  | `ℚ(i)`, 10 | 6.93 | 0.9991 | 0.9996 | 0.9911 | 0.9366 |
+  | `ℚ(i)`, 20 | 9.02 | 0.9941 | 0.9902 | 0.9867 | 0.9792 |
+
+- **Shells.** Above `γ₁` every state's transform zeros sit on the zeros of `ζ_K`, taken in order (the slide), in runs such as
+  `ℚ(i)`'s four captures at levels 12.7–14.
+
+So the envelope asked about above has a name inside the gap: it is the prolate function whose band is the gap below the first zero.
+This is the Connes–Consani–Moscovici prolate picture (Weil form, prolate wave operators), here with the band read off as `[−γ₁, γ₁]`;
+the width `c = ½ log x · γ₁` grows with the level, which is the "difference between levels". Quantities to test next, registered
+first: the prolate concentration eigenvalues `λ_n(c)` against the margins, and whether the band edge moves to `γ₂` once the
+first zero is held.
