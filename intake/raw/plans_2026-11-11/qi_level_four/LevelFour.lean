@@ -1,5 +1,12 @@
 -- rh-lean's own. Builds on the intake `RH.Plans.DedekindGaussian` (compiled as a module by `../qi_chain/build.sh`).
 import Theorems.Thm_RH_Stitch_B2_autocorr_endpoint_zero
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_photon_reads_pole
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_spectral_cossum_far
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integrableOn_sq_cossum
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integrableOn_sq_cos
+import Theorems.Thm_RH_Thesis_LevyEnergy_autocorr_eq_spectral_real
+import Theorems.Thm_RH_Bet_integrableOn_sq_arch
+import Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq
 import DedekindGaussian
 
 /-!
@@ -88,8 +95,140 @@ theorem pfLevelK_four_iff :
     rw [weilFormK_four hg]
     exact h g hg hM
 
+/-! ## A dual certificate for level 4 -/
+
+/-- The level-4 `ℚ(i)` kernel: `K(τ) = k(τ) + k_χ(τ) − √2 log 2 · cos(τ log 2)`. -/
+def KQ (τ : ℝ) : ℝ := archKernel τ + archKernelChi τ - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2)
+
+/-- On a pole-free level-4 window, `QK g = (1/π) ∫₀^∞ ĝ² K`. Proof path: the spectral form a certificate reads. -/
+theorem QK_eq_spectral {g : ℝ → ℝ} (hg : IsWindow 4 g) (hM : poleMoment g = 0) :
+    QK g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KQ τ := by
+  have hint1 : IntegrableOn (fun τ => cosTransform g τ ^ 2 * archKernel τ) (Set.Ioi 0) :=
+    RH.Bet.integrableOn_sq_arch hg
+  have hint0 : Integrable (fun τ => cosTransform g τ ^ 2) := RH.Thesis.CC.integrable_cosTransform_sq hg
+  have hcont : Continuous (fun τ : ℝ => Real.pi / Real.cosh (Real.pi * τ)) :=
+    continuous_const.div (Real.continuous_cosh.comp (continuous_const.mul continuous_id))
+      (fun τ => (Real.cosh_pos _).ne')
+  have hbdd : ∀ τ : ℝ, ‖Real.pi / Real.cosh (Real.pi * τ)‖ ≤ Real.pi := by
+    intro τ
+    rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg Real.pi_pos.le (Real.cosh_pos _).le)]
+    exact div_le_self Real.pi_pos.le (Real.one_le_cosh _)
+  have hint2 : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (Real.pi / Real.cosh (Real.pi * τ))) (Set.Ioi 0) :=
+    (hint0.mul_bdd hcont.aestronglyMeasurable (Filter.Eventually.of_forall hbdd)).integrableOn
+  have hintχ : IntegrableOn (fun τ => cosTransform g τ ^ 2 * archKernelChi τ) (Set.Ioi 0) := by
+    have hpt : (fun τ => cosTransform g τ ^ 2 * archKernelChi τ)
+        = fun τ => cosTransform g τ ^ 2 * archKernel τ + cosTransform g τ ^ 2 * (Real.pi / Real.cosh (Real.pi * τ))
+          + Real.log 4 * cosTransform g τ ^ 2 := by
+      funext τ
+      have := archKernelChi_sub_archKernel τ
+      rw [show archKernelChi τ = archKernel τ + (Real.pi / Real.cosh (Real.pi * τ) + Real.log 4) by linarith]
+      ring
+    rw [hpt]
+    exact (hint1.add hint2).add (hint0.integrableOn.const_mul _)
+  have hintc : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2)) (Set.Ioi 0) :=
+    RH.Hammer.WeilCohnElkies.integrableOn_sq_cos hg (Real.log 2)
+  have hA := RH.Thesis.LevyEnergy.autocorr_eq_spectral_real hg (Real.log 2)
+  have hsplit : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KQ τ
+      = (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
+        + (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernelChi τ)
+        - Real.sqrt 2 * Real.log 2 * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2) := by
+    have hpt : (fun τ => cosTransform g τ ^ 2 * KQ τ)
+        = fun τ => (cosTransform g τ ^ 2 * archKernel τ + cosTransform g τ ^ 2 * archKernelChi τ)
+          - Real.sqrt 2 * Real.log 2 * (cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2)) := by
+      funext τ; unfold KQ; ring
+    have h12 : IntegrableOn (fun τ => cosTransform g τ ^ 2 * archKernel τ + cosTransform g τ ^ 2 * archKernelChi τ)
+        (Set.Ioi 0) := hint1.add hintχ
+    have h3 : IntegrableOn (fun τ => Real.sqrt 2 * Real.log 2 * (cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2)))
+        (Set.Ioi 0) := hintc.const_mul _
+    rw [hpt, integral_sub h12 h3, integral_add hint1 hintχ, integral_const_mul]
+  have hs2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have h2 : 2 / Real.sqrt 2 = Real.sqrt 2 := by
+    rw [div_eq_iff hs0.ne']; linarith [hs2]
+  unfold QK
+  rw [hM, hsplit, hA]
+  have : 2 * (Real.log 2 / Real.sqrt 2) = Real.sqrt 2 * Real.log 2 := by
+    calc 2 * (Real.log 2 / Real.sqrt 2) = (2 / Real.sqrt 2) * Real.log 2 := by ring
+      _ = Real.sqrt 2 * Real.log 2 := by rw [h2]
+  linear_combination (-(1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2))) * this
+
+/-- **A dual certificate at level 4**: far cosines (frequencies beyond `log 4`) and a multiple of the photon kernel
+`Π_{log 4}` that lift `K` to a nonnegative function on `τ > 0`. -/
+structure MagicK where
+  M : ℕ
+  d : Fin M → ℝ
+  s : Fin M → ℝ
+  far : ∀ j, Real.log 4 < s j
+  c : ℝ
+  lift : ∀ τ, 0 < τ →
+    0 ≤ KQ τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ
+
+/-- **A certificate gives `PFLevelK 4`.** On pole-free level-4 windows the far cosines integrate to `0`
+(`spectral_cossum_far`) and the photon kernel reads `π M₀² = 0` (`photon_reads_pole`), so
+`QK g = (1/π) ∫ ĝ² (K + far cosines + c Π) ≥ 0`. Proof path: level 4 of the `ℚ(i)` ladder from a pointwise inequality in
+one variable. -/
+theorem pfLevelK_four_of_magic (C : MagicK) : PFLevelK 4 := by
+  rw [pfLevelK_four_iff]
+  intro g hg hM
+  rw [QK_eq_spectral hg hM]
+  have hlog : Real.log (4 : ℝ) ≤ Real.log 4 := le_refl _
+  obtain ⟨hphI, hph⟩ := RH.Hammer.WeilCohnElkies.photon_reads_pole hg hlog
+  have hfar := RH.Hammer.WeilCohnElkies.spectral_cossum_far hg C.d C.s C.far
+  have hintS := RH.Hammer.WeilCohnElkies.integrableOn_sq_cossum hg C.d C.s
+  -- integrability of `ĝ² K`, read off `QK_eq_spectral`'s pieces
+  have hintK : IntegrableOn (fun τ => cosTransform g τ ^ 2 * KQ τ) (Set.Ioi 0) := by
+    by_contra hni
+    have h0 : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KQ τ = 0 := integral_undef hni
+    have hint1 : IntegrableOn (fun τ => cosTransform g τ ^ 2 * archKernel τ) (Set.Ioi 0) :=
+      RH.Bet.integrableOn_sq_arch hg
+    have hint0 : Integrable (fun τ => cosTransform g τ ^ 2) := RH.Thesis.CC.integrable_cosTransform_sq hg
+    have hcont : Continuous (fun τ : ℝ => Real.pi / Real.cosh (Real.pi * τ)) :=
+      continuous_const.div (Real.continuous_cosh.comp (continuous_const.mul continuous_id))
+        (fun τ => (Real.cosh_pos _).ne')
+    have hbdd : ∀ τ : ℝ, ‖Real.pi / Real.cosh (Real.pi * τ)‖ ≤ Real.pi := by
+      intro τ
+      rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg Real.pi_pos.le (Real.cosh_pos _).le)]
+      exact div_le_self Real.pi_pos.le (Real.one_le_cosh _)
+    have hint2 : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (Real.pi / Real.cosh (Real.pi * τ))) (Set.Ioi 0) :=
+      (hint0.mul_bdd hcont.aestronglyMeasurable (Filter.Eventually.of_forall hbdd)).integrableOn
+    have hintc : IntegrableOn (fun τ => cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2)) (Set.Ioi 0) :=
+      RH.Hammer.WeilCohnElkies.integrableOn_sq_cos hg (Real.log 2)
+    apply hni
+    have hpt : (fun τ => cosTransform g τ ^ 2 * KQ τ)
+        = fun τ => ((cosTransform g τ ^ 2 * archKernel τ + cosTransform g τ ^ 2 * archKernel τ)
+          + cosTransform g τ ^ 2 * (Real.pi / Real.cosh (Real.pi * τ)) + Real.log 4 * cosTransform g τ ^ 2)
+          - Real.sqrt 2 * Real.log 2 * (cosTransform g τ ^ 2 * Real.cos (τ * Real.log 2)) := by
+      funext τ
+      have := archKernelChi_sub_archKernel τ
+      unfold KQ
+      rw [show archKernelChi τ = archKernel τ + (Real.pi / Real.cosh (Real.pi * τ) + Real.log 4) by linarith]
+      ring
+    rw [hpt]
+    exact ((((hint1.add hint1).add hint2).add (hint0.integrableOn.const_mul _))).sub (hintc.const_mul _)
+  have hsum : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 *
+        (KQ τ + ∑ j, C.d j * Real.cos (τ * C.s j) + C.c * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ)
+      = ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KQ τ := by
+    have hpt : (fun τ => cosTransform g τ ^ 2 *
+          (KQ τ + ∑ j, C.d j * Real.cos (τ * C.s j) + C.c * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ))
+        = fun τ => (cosTransform g τ ^ 2 * KQ τ + cosTransform g τ ^ 2 * ∑ j, C.d j * Real.cos (τ * C.s j))
+          + C.c * (cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ) := by
+      funext τ; ring
+    have hKS : IntegrableOn (fun τ => cosTransform g τ ^ 2 * KQ τ
+        + cosTransform g τ ^ 2 * ∑ j, C.d j * Real.cos (τ * C.s j)) (Set.Ioi 0) := hintK.add hintS
+    have hP : IntegrableOn (fun τ => C.c * (cosTransform g τ ^ 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ))
+        (Set.Ioi 0) := hphI.const_mul _
+    rw [hpt, integral_add hKS hP, integral_add hintK hintS, integral_const_mul, hfar, hph, hM]
+    ring
+  have hnn : 0 ≤ ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 *
+      (KQ τ + ∑ j, C.d j * Real.cos (τ * C.s j) + C.c * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ) :=
+    setIntegral_nonneg measurableSet_Ioi fun τ hτ => mul_nonneg (sq_nonneg _) (C.lift τ hτ)
+  rw [hsum] at hnn
+  exact mul_nonneg (by positivity) hnn
+
 end RH.QiLevelFour
 
+#print axioms RH.QiLevelFour.QK_eq_spectral
+#print axioms RH.QiLevelFour.pfLevelK_four_of_magic
 #print axioms RH.QiLevelFour.chi4_four
 #print axioms RH.QiLevelFour.primeCombK_four
 #print axioms RH.QiLevelFour.primeCombK_three
