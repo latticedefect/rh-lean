@@ -1,0 +1,9 @@
+#!/bin/sh
+# One chunk: compile intake/raw/plans_2026-11-11/qi_level_four/chunks/$1.lean into .lake/intake_build/$1.olean.
+cd "$(dirname "$0")/../../../.."
+D=intake/raw/plans_2026-11-11/qi_level_four
+SRC=$D/chunks
+OUT=.lake/intake_build
+s=$(date +%s)
+if lake env sh -c "LEAN_PATH=\$LEAN_PATH:$PWD/$OUT lean --root=$SRC -o $OUT/$1.olean -i $OUT/$1.ilean $SRC/$1.lean" > $OUT/$1.out 2>&1; then r=ok; else r=FAIL; fi
+echo "$1 $r $(( $(date +%s) - s )) s" >> $D/build_chunks.log
