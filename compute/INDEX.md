@@ -75,3 +75,4 @@
 | 2026-11-08 | thesis_band_rerun | does the thesis's arb band certificate (scripts 259 + 265, read end to end) reproduce at x₁ = 7/2, T = 70, J = 70, prec 200, N = 160, discharging all five hypotheses of the thesis Lean's headCertificate_of_finite on (1, 7/2] (level 3 included), with the thesis's N = 64 falsifier failing at x₁ = 2.99? | **positive** | RH_Stitch_TransferStep_widen_core, RH_Stitch_TransferStep_widen_core_iff (context only; no statement edited) | [2026-11-08_thesis_band_rerun](receipts/2026-11-08_thesis_band_rerun/) |
 | 2026-11-10 | leeyang_tied_scale |  | **inconclusive** |  | [2026-11-10_leeyang_tied_scale](receipts/2026-11-10_leeyang_tied_scale/) |
 | 2026-11-11 | qi_four_magic |  | **inconclusive** |  | [2026-11-11_qi_four_magic](receipts/2026-11-11_qi_four_magic/) |
+| 2026-11-11 | qi_four_magicW |  | **positive** |  | [2026-11-11_qi_four_magicW](receipts/2026-11-11_qi_four_magicW/) |

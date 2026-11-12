@@ -52,7 +52,11 @@ floor, coupling).
 4. **A weighted dual certificate** (in Lean): `MagicKW`, **`pfLevelK_four_of_magicW`**: with the pole-free preimage
    (sealed `exists_Qpre`, `cosTransform_Q`: `ĝ = (τ² + ¼) ĥ`), `(τ² + ¼)²(K + c Π) + Σ d_j cos(τ s_j) ≥ 0` on `τ > 0` gives
    `PFLevelK 4`. The weighted shape grows like `τ⁴ log τ`, so a bounded cosine sum cannot break it at large `τ`; `c = 0` is
-   the sealed `WeilMagic` shape. Not searched yet.
+   the sealed `WeilMagic` shape. The search `compute/receipts/2026-11-11_qi_four_magicW` (**positive**, 72 LPs over 14
+   workers, 30 s): normalised margins `min F/(τ² + ¼)²` up to 1.415 (against the measured minimum `λK(4) = 1.44`), and a sparse
+   certificate with 7 frequencies, `Σ|d| = 322`, `c = −2.775`, fine-grid normalised minimum 0.708 on `[0, 40]` (step
+   0.0005), tail bound 3.08 on `τ ≥ 40`. Its data: `certificate.json`. These are floating-point checks, not a proof: the
+   Lean `lift` field for this certificate (rationalised; `s₁ − log 4 = 0.025`) is the remaining step.
 
 So `PFLevelK 4` is now a pointwise inequality in one real variable for a certificate still to be found. Checking a
 certificate in Lean uses the sealed `archKernel_mono`, the `ArchEnclosure` tables (`k(τ) − k(45)` on `[0, 45]` to
