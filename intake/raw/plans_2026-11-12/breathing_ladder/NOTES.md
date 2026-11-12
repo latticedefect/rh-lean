@@ -348,3 +348,34 @@ Grouped by the kind of input; every door named.
 **Correction found on the way.** `born_exact` (LIVE_PROOF §8, `born_floor/NOTES.md`, `born_photon/NOTES.md`, STATE §5) called the
 level-independent law of `B/dim` "Sato–Tate". At `p = 2` the Hecke angles follow Serre's `μ₂`, not Sato–Tate (`D_PL = 0.007`
 against `D_ST = 0.096`, Part B here). The growth with the dimension and the verdict stand; the label is `μ₂`.
+
+## What the ground states turn into (post hoc on `breathing_ladder_2`'s data; Tom: "can't we read it from the results what the it is")
+
+Not registered. `E_x(t) = [ĝ_x(t)/ĝ_x(0)] / [Ξ(t)/Ξ(0)]` for the photon-free ground state (rung 2: against `Ξ(t) Ξ_χ(t)`,
+`Ξ_χ = (4/π)^{(s+1)/2} Γ((s+1)/2) L(s, χ₋₄)` at `s = ½ + it`):
+
+| rung 1, `x` | `t = 2` | 4 | 6 | 8 | 10 | 12 | 15 | 19 | 22 | 26 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2.5 | 17.75 | 77.2 | 214 | 520 | 1238 | 3165 | 5821 | 1.2·10⁵ | **−2.8·10⁵** | **−1.0·10⁷** |
+| 3.0 | 17.56 | 74.1 | 195 | 435 | 918 | 1923 | 5941 | 3.4·10⁴ | 1.2·10⁵ | 7.0·10⁵ |
+| 4.0 | 17.39 | 71.2 | 178 | 370 | 710 | 1315 | 3286 | 1.2·10⁴ | 3.3·10⁴ | 1.5·10⁵ |
+
+| rung 2, `x` | `t = 2` | 4 | 7 | 9 | 12 | 14.5 | 17 |
+|---|---|---|---|---|---|---|---|
+| 6 | 20.33 | 137 | 1375 | 15536 | 5.4·10⁵ | **−1.4·10⁷** | 2.9·10⁸ |
+| 12 | 18.96 | 101 | 769 | 3216 | 43421 | **−36351** | 2.1·10⁶ |
+| 14 | 18.78 | 97.0 | 678 | 2563 | 24822 | 2.1·10⁵ | 3.3·10⁶ |
+| 20 | 18.45 | 90.3 | 543 | 1757 | 12135 | 78092 | 7.0·10⁵ |
+
+Read: the ground state's transform is `Ξ` (rung 2: `Ξ Ξ_χ`) times a smooth envelope `E_x` that is positive, with no zeros, up to the
+height the window has resolved; past it `E_x` changes sign where a zero of `Ξ` has not been taken yet (rung 2 at 14.5 until the slide
+reaches 14.13 at `x ≈ 13.5`). As `x` grows, the resolved range grows and `E_x` settles on it (rung 1 at `t = 10`: 1238, 918, 786, 710
+at `x = 2.5, 3, 3.5, 4`). So the zeros come from `Ξ` and the envelope from the window; `E_x` is not constant, so the transforms do not
+converge to `Ξ` itself with a fixed scale.
+
+For the routes: the door `RH.ConnesVSQuad.Wire.riemannHypothesis_of_weil_ground_states` asks the limit to be `xiLine`. The sealed
+`RH.Hurwitz.riemannHypothesis_of_zeroFree_limit` takes any limit `L`, analytic on `Re s > 1/2`, with `L 2 ≠ 0` and `L = 0` at every
+zero of `ζ` there; approximants with only real zeros in `t` are zero-free on `Re s > 1/2`. So a door "ground states (real zeros by
+Theorem 6.1 under H2, H3) converging to some `L` that vanishes at `ζ`'s zeros" fits the data's shape `E · Ξ`; not built. Its open
+input would still be the convergence and that the limit carries every zero of `Ξ` (an off-line one included), which the data at
+finite levels cannot show.
