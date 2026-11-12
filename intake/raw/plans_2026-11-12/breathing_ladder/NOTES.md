@@ -407,3 +407,62 @@ zero at `s = 1`, which is why Theorem 6.1 there can give all zeros real.
 **Checked for an error (none found).** `2026-10-30_ground_state`'s band pencil (`ground_state.py`, read end to end) includes the pole
 term `2 M₀ M₀ᵀ` and replaces the multiplier beyond `T = 45` by its lower bound `k(T) − 2 · comb`, so its `λ_min = 2.487·10⁻⁸` at
 `x = 2.99` is a lower bound of the door's even `μ₁`, consistent with `5.54·10⁻⁸` at `x = 3` in `door_ground_states`.
+
+
+## Level by level (Tom: "like we can compare level by level and now the change and everything else")
+
+Post hoc on `breathing_ladder_2`'s photon-free ground states (`J = 64`). `z₁`: the ground state's transform zero nearest the first
+zero of `ζ_K`; `d = z₁ − γ₁`; `C = λ₁/d`; the last column lists every target zero within 0.05 of a transform zero at that level (the
+single-level criterion, so transient ones appear too).
+
+**`ℚ(i)`**, the prime powers entering on `(n − 1, n)` with weight `(1 + χ₋₄(m)) Λ(m)/√m`:
+
+| n | enters | λ₁ | λ₁(n)/λ₁(n−1) | z₁ | d = z₁−6.0209 | d(n)/d(n−1) | C = λ₁/d | λ₂/λ₁ | zeros of ζ_K held (±0.05) |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | — | 2.48 |  | 19.75948 | 13.7 |  | — | 1.5 | — |
+| 3 | 2(0.490) | 1.507 | 0.608 | 13.56607 | 7.55 |  | — | 2.04 | — |
+| 4 | 3(0.000) | 1.441 | 0.956 | 12.53579 | 6.51 |  | — | 1.37 | — |
+| 5 | 4(0.347) | 1.182 | 0.82 | 6.99569 | 0.975 |  | 1.21 | 1.23 | — |
+| 6 | 5(1.440) | 0.3665 | 0.31 | 6.22350 | 0.203 | 0.208 | 1.81 | 3.96 | 14.13, 25.01 |
+| 7 | — | 0.09241 | 0.252 | 6.07829 | 0.0573 | 0.283 | 1.61 | 15.5 | 29.66 |
+| 8 | 7(0.000) | 0.0216 | 0.234 | 6.03678 | 0.0158 | 0.276 | 1.36 | 60.3 | 6.02, 16.34, 25.01 |
+| 9 | 8(0.245) | 0.005463 | 0.253 | 6.02563 | 0.00468 | 0.296 | 1.17 | 184 | 6.02, 10.24, 32.59 |
+| 10 | 9(0.732) | 0.001783 | 0.326 | 6.02269 | 0.00174 | 0.371 | 1.03 | 337 | 6.02, 10.24 |
+| 11 | — | 0.0006475 | 0.363 | 6.02165 | 0.000699 | 0.402 | 0.926 | 450 | 6.02, 10.24, 29.66, 32.59 |
+| 12 | 11(0.000) | 0.0001727 | 0.267 | 6.02115 | 0.000204 | 0.291 | 0.848 | 824 | 6.02, 10.24, 21.45 |
+| 13 | — | 2.701e-05 | 0.156 | 6.02098 | 3.41e-05 | 0.167 | 0.793 | 3.25e+03 | 6.02, 10.24, 12.99, 30.42 |
+| 14 | 13(1.423) | 5.466e-06 | 0.202 | 6.02096 | 7.25e-06 | 0.213 | 0.754 | 8.83e+03 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29, 28.36 |
+| 15 | — | 1.407e-06 | 0.257 | 6.02095 | 1.95e-06 | 0.27 | 0.72 | 1.34e+04 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29, 23.28 |
+| 16 | — | 4.795e-07 | 0.341 | 6.02095 | 6.94e-07 | 0.355 | 0.691 | 1.13e+04 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29 |
+| 17 | 16(0.173) | 1.313e-07 | 0.274 | 6.02095 | 1.98e-07 | 0.286 | 0.662 | 1.28e+04 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29, 25.01, 32.94 |
+| 18 | 17(1.374) | 3.987e-08 | 0.304 | 6.02095 | 6.25e-08 | 0.315 | 0.638 | 1.66e+04 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29 |
+| 19 | — | 1.394e-08 | 0.35 | 6.02095 | 2.26e-08 | 0.362 | 0.616 | 1.82e+04 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29, 28.36, 32.59 |
+| 20 | 19(0.000) | 5.492e-09 | 0.394 | 6.02095 | 9.2e-09 | 0.407 | 0.597 | 1.68e+04 | 6.02, 10.24, 12.99, 14.13, 16.34, 18.29, 37.59 |
+
+**`ζ`**, every quarter level (2 enters for `x > 2`, 3 for `x > 3`, 4 for `x > 4`):
+
+| x | enters | λ₁ | ratio to previous | z₁ | d | d ratio | C | λ₂/λ₁ | zeros of ζ held |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.5 | — | 1.085 |  | 33.79420 | 19.7 |  | — | 1.57 | — |
+| 1.75 | — | 0.7619 | 0.702 | 24.48012 | 10.3 |  | — | 1.81 | — |
+| 2.0 | — | 0.547 | 0.718 | 19.75936 | 5.62 |  | — | 2.13 | — |
+| 2.25 | 2 | 0.1995 | 0.365 | 15.46291 | 1.33 |  | — | 4.52 | — |
+| 2.5 | — | 0.05236 | 0.262 | 14.53887 | 0.404 | 0.304 | 0.13 | 17 | — |
+| 2.75 | — | 0.009136 | 0.174 | 14.22691 | 0.0922 | 0.228 | 0.0991 | 88.8 | — |
+| 3.0 | — | 0.0009453 | 0.103 | 14.14710 | 0.0124 | 0.134 | 0.0764 | 702 | 14.13 |
+| 3.25 | 3 | 0.0001243 | 0.131 | 14.13673 | 0.002 | 0.162 | 0.062 | 2.13e+03 | 14.13, 21.02 |
+| 3.5 | — | 1.185e-05 | 0.0954 | 14.13495 | 0.000228 | 0.114 | 0.0521 | 6.26e+03 | 14.13, 21.02, 25.01 |
+| 3.75 | — | 1.13e-06 | 0.0954 | 14.13475 | 2.5e-05 | 0.11 | 0.0451 | 1.31e+04 | 14.13, 21.02, 25.01 |
+| 4.0 | — | 9.87e-08 | 0.0873 | 14.13473 | 2.47e-06 | 0.0986 | 0.04 | 2.09e+04 | 14.13, 21.02, 25.01, 30.42 |
+
+What changes from level to level:
+- From `ℚ(i)` level 6 on, the margin's ratio per level is the sliding distance's ratio per level times a slow drift of `C` (0.85–1.0
+  per level): the margin falls by exactly as much as the zero still has to slide.
+- The per-level fall is not steady: largest at levels 6 (0.31, after the near-crossing and the split prime 5), 13 and 14 (0.156,
+  0.202), smallest near 10–11 and again by 20 (0.39). The dip at 13–14 is where the ground state takes 12.99, 14.13, 16.34 and 18.29
+  in quick succession (onsets 12.68, 13.53, 13.73, 13.95), with the split prime 13 entering between them; the largest single fall
+  (`[12, 13]`) comes before 13 enters.
+- On `ζ` the per-quarter fall steepens almost steadily (0.70 to 0.087 per quarter level), with one reversal right after 3 enters (0.103
+  at `x = 3`, 0.131 at 3.25); `C` drifts from 0.13 to 0.040.
+- `λ₂/λ₁` grows at every level from 6 on (`ℚ(i)`) and from 2 on (`ζ`), apart from one dip between `ℚ(i)` levels 15 and 16: the
+  ground state separates from the rest.
