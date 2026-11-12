@@ -3,6 +3,7 @@
 import Mathlib
 import Theorems.Thm_RH_Thesis_CC_archKernel_ge_partial
 import Theorems.Thm_RH_Plans_DigammaFix_DigammaQuarter_archKernel_zero_gt_sharp
+import Theorems.Thm_RH_ArchEnclosure_archKernel_mono
 import CheckComp
 
 set_option autoImplicit false
@@ -298,6 +299,280 @@ theorem list_bound (t r : ℚ) (u : ℝ) (hu : |u| ≤ r) :
     · rw [mul_add]; linarith
     · constructor <;> linarith [hb2.1, hb2.2, ih2.1, ih2.2]
 
+/-! ## The parts of a piece -/
+
+/-- The certificate function with the kernel and the photon kernel written out
+(`KQ_eq`, `photonK_four` of `Lift.lean`). -/
+noncomputable def Fexp (τ : ℝ) : ℝ :=
+  (τ ^ 2 + 1 / 4) ^ 2 * (2 * RH.Thesis.archKernel τ + Real.pi / Real.cosh (Real.pi * τ) + Real.log 4
+      - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2))
+    + (cC : ℝ) * (τ ^ 2 + 1 / 4) * ((3 / 4) * Real.cos (τ * Real.log 4) + (5 / 2) * τ * Real.sin (τ * Real.log 4))
+    + (cDS.map fun ds => (ds.1 : ℝ) * Real.cos (τ * ds.2)).sum
+
+section parts
+variable {a b : ℚ} {τ : ℝ} (ha0 : 0 ≤ a) (haτ : (a : ℝ) ≤ τ) (hτb : τ ≤ (b : ℝ))
+include ha0 haτ hτb
+
+theorem W_mem : mem ((τ ^ 2 + 1 / 4) ^ 2) (Wq a, Wq b) := by
+  have ha : (0 : ℝ) ≤ a := by exact_mod_cast ha0
+  unfold mem Wq; push_cast
+  constructor
+  · have : (a : ℝ) ^ 2 ≤ τ ^ 2 := pow_le_pow_left₀ ha haτ 2
+    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
+  · have : τ ^ 2 ≤ (b : ℝ) ^ 2 := pow_le_pow_left₀ (by linarith) hτb 2
+    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
+
+theorem Q_mem : mem (τ ^ 2 + 1 / 4) (Qq a, Qq b) := by
+  have ha : (0 : ℝ) ≤ a := by exact_mod_cast ha0
+  unfold mem Qq; push_cast
+  constructor
+  · nlinarith
+  · nlinarith
+
+theorem partK_le : ((partK a b : ℚ) : ℝ) ≤ (τ ^ 2 + 1 / 4) ^ 2 * (2 * RH.Thesis.archKernel τ) := by
+  have hW := W_mem ha0 haτ hτb
+  unfold mem at hW
+  have hk1 := kLow_le a
+  have hk2 := RH.ArchEnclosure.archKernel_mono (by exact_mod_cast ha0) haτ
+  have hWa : (0 : ℝ) ≤ (Wq a : ℚ) := by unfold Wq; push_cast; positivity
+  unfold partK
+  split_ifs with hk
+  · have hk' : (0 : ℝ) ≤ (kLow a : ℚ) := by exact_mod_cast hk
+    push_cast
+    nlinarith
+  · have hk' : ((kLow a : ℚ) : ℝ) < 0 := by exact_mod_cast not_le.mp hk
+    push_cast
+    nlinarith
+
+theorem partL4_le : ((partL4 a : ℚ) : ℝ) ≤ (τ ^ 2 + 1 / 4) ^ 2 * Real.log 4 := by
+  have hW := W_mem ha0 haτ hτb
+  unfold mem at hW
+  have hl := Real.log_two_gt_d9
+  have hl4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; ring
+  have hWa : (0 : ℝ) ≤ (Wq a : ℚ) := by unfold Wq; push_cast; positivity
+  unfold partL4 LOG2L
+  push_cast
+  rw [hl4]
+  norm_num at hl ⊢
+  nlinarith
+
+theorem partSech_le : ((partSech a b : ℚ) : ℝ) ≤ (τ ^ 2 + 1 / 4) ^ 2 * (Real.pi / Real.cosh (Real.pi * τ)) := by
+  have hW := W_mem ha0 haτ hτb
+  unfold mem at hW
+  have hτ0 : (0 : ℝ) ≤ τ := le_trans (by exact_mod_cast ha0) haτ
+  have hpos : 0 ≤ (τ ^ 2 + 1 / 4) ^ 2 * (Real.pi / Real.cosh (Real.pi * τ)) :=
+    mul_nonneg (by positivity) (div_nonneg Real.pi_pos.le (Real.cosh_pos _).le)
+  unfold partSech
+  split_ifs with hc
+  · obtain ⟨hb2, hg⟩ := hc
+    have hE := exp_le_expUp hg
+    have hpiL : ((PIL : ℚ) : ℝ) ≤ Real.pi := by
+      unfold PIL; have := Real.pi_gt_d6; push_cast; norm_num at this ⊢; linarith
+    have hpiH : Real.pi ≤ ((PIH : ℚ) : ℝ) := by
+      unfold PIH; have := Real.pi_lt_d6; push_cast; norm_num at this ⊢; linarith
+    have hx0 : (0 : ℝ) ≤ ((PIH * b : ℚ) : ℝ) := by
+      push_cast; exact mul_nonneg (le_trans Real.pi_pos.le hpiH) (le_trans hτ0 hτb)
+    have hcosh1 : Real.cosh (Real.pi * τ) ≤ Real.cosh ((PIH * b : ℚ) : ℝ) := by
+      rw [Real.cosh_le_cosh, abs_of_nonneg (mul_nonneg Real.pi_pos.le hτ0), abs_of_nonneg hx0]
+      push_cast
+      exact mul_le_mul hpiH hτb hτ0 (le_trans Real.pi_pos.le hpiH)
+    have hcosh2 : Real.cosh ((PIH * b : ℚ) : ℝ) ≤ (Real.exp ((PIH * b : ℚ) : ℝ) + 1) / 2 := by
+      rw [Real.cosh_eq]
+      have : Real.exp (-((PIH * b : ℚ) : ℝ)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+      linarith
+    have hden : 0 < ((expUp (PIH * b) : ℚ) : ℝ) + 1 := by linarith [Real.exp_pos ((PIH * b : ℚ) : ℝ)]
+    have hval : ((PIL / ((expUp (PIH * b) + 1) / 2) : ℚ) : ℝ) ≤ Real.pi / Real.cosh (Real.pi * τ) := by
+      push_cast
+      apply div_le_div₀ Real.pi_pos.le hpiL (Real.cosh_pos _)
+      linarith
+    have hdn := dn_le_real hval
+    have hWa : (0 : ℝ) ≤ (Wq a : ℚ) := by unfold Wq; push_cast; positivity
+    have hsech0 : 0 ≤ Real.pi / Real.cosh (Real.pi * τ) := div_nonneg Real.pi_pos.le (Real.cosh_pos _).le
+    push_cast
+    rcases le_total 0 ((dn (PIL / ((expUp (PIH * b) + 1) / 2)) : ℚ) : ℝ) with h | h
+    · calc ((Wq a : ℚ) : ℝ) * ((dn (PIL / ((expUp (PIH * b) + 1) / 2)) : ℚ) : ℝ)
+          ≤ (τ ^ 2 + 1 / 4) ^ 2 * ((dn (PIL / ((expUp (PIH * b) + 1) / 2)) : ℚ) : ℝ) :=
+            mul_le_mul_of_nonneg_right hW.1 h
+        _ ≤ (τ ^ 2 + 1 / 4) ^ 2 * (Real.pi / Real.cosh (Real.pi * τ)) :=
+            mul_le_mul_of_nonneg_left hdn (by positivity)
+    · nlinarith
+  · push_cast; exact hpos
+
+end parts
+
+theorem log2_mem : mem (Real.log 2) (LOG2L, LOG2H) := by
+  unfold mem LOG2L LOG2H
+  have h1 := Real.log_two_gt_d9; have h2 := Real.log_two_lt_d9
+  push_cast; norm_num at h1 h2 ⊢; exact ⟨h1.le, h2.le⟩
+
+theorem log2_close : |Real.log 2 - ((LOG2M : ℚ) : ℝ)| ≤ 5 / 10 ^ 10 := by
+  unfold LOG2M
+  have h1 := Real.log_two_gt_d9; have h2 := Real.log_two_lt_d9
+  push_cast; norm_num at h1 h2 ⊢
+  rw [abs_le]; constructor <;> linarith
+
+theorem sqrt2_mem : mem (Real.sqrt 2) (SQ2L, SQ2H) := by
+  unfold mem SQ2L SQ2H
+  push_cast
+  have h := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have h0 := Real.sqrt_nonneg 2
+  constructor <;> nlinarith
+
+theorem cDS_s : ∀ ds ∈ cDS, 0 ≤ ds.2 ∧ ds.2 ≤ 2680647 / 500000 := by
+  intro ds hds
+  simp only [cDS, cD, cS, List.zip_cons_cons, List.zip_nil_right, List.mem_cons, List.not_mem_nil, or_false] at hds
+  rcases hds with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
+
+section parts2
+variable {a b : ℚ} {τ : ℝ} (ha0 : 0 ≤ a) (haτ : (a : ℝ) ≤ τ) (hτb : τ ≤ (b : ℝ))
+include ha0 haτ hτb
+
+theorem centre_radius : |τ - (((a + b) / 2 : ℚ) : ℝ)| ≤ (((b - a) / 2 : ℚ) : ℝ) ∧ (0 : ℝ) ≤ (((a + b) / 2 : ℚ) : ℝ) := by
+  have ha : (0 : ℝ) ≤ a := by exact_mod_cast ha0
+  push_cast
+  refine ⟨abs_le.mpr ⟨by linarith, by linarith⟩, by linarith⟩
+
+theorem encC1_mem : mem (Real.cos (τ * Real.log 2)) (encC1 a b) := by
+  unfold encC1
+  obtain ⟨hu, ht0⟩ := centre_radius ha0 haτ hτb
+  have hc := (cosSin_mem ((a + b) / 2 * LOG2M)).1
+  have hl : ((LOG2L : ℚ) : ℝ) ≤ Real.log 2 ∧ Real.log 2 ≤ ((LOG2H : ℚ) : ℝ) := log2_mem
+  have hlc := log2_close
+  set tq : ℚ := (a + b) / 2 with htq
+  set rq : ℚ := (b - a) / 2 with hrq
+  have hlip := Real.abs_cos_sub_cos_le (τ * Real.log 2) (((tq * LOG2M : ℚ)) : ℝ)
+  have hd : |τ * Real.log 2 - ((tq * LOG2M : ℚ) : ℝ)| ≤ ((rq * LOG2H + tq * (5 / 10 ^ 10) : ℚ) : ℝ) := by
+    push_cast
+    have e : τ * Real.log 2 - (tq : ℝ) * (LOG2M : ℝ) = (τ - tq) * Real.log 2 + tq * (Real.log 2 - LOG2M) := by ring
+    rw [e]
+    calc |(τ - tq) * Real.log 2 + tq * (Real.log 2 - LOG2M)|
+        ≤ |(τ - tq) * Real.log 2| + |(tq : ℝ) * (Real.log 2 - LOG2M)| := abs_add_le _ _
+      _ = |τ - tq| * Real.log 2 + tq * |Real.log 2 - LOG2M| := by
+          rw [abs_mul, abs_mul, abs_of_pos (Real.log_pos (by norm_num)), abs_of_nonneg ht0]
+      _ ≤ (rq : ℝ) * (LOG2H : ℝ) + tq * (5 / 10 ^ 10) := by
+          have hr0 : (0 : ℝ) ≤ rq := le_trans (abs_nonneg _) hu
+          gcongr
+          · exact hl.2
+  apply clamp_mem _ (Real.neg_one_le_cos _) (Real.cos_le_one _)
+  unfold mem at hc ⊢
+  have habs := abs_le.mp (hlip.trans hd)
+  push_cast at hc habs ⊢
+  constructor <;> linarith [hc.1, hc.2, habs.1, habs.2]
+
+theorem partC1_le : ((partC1 a b : ℚ) : ℝ)
+    ≤ -((τ ^ 2 + 1 / 4) ^ 2 * (Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2))) := by
+  have h := imul_mem (imul_mem (imul_mem sqrt2_mem log2_mem) (W_mem ha0 haτ hτb)) (encC1_mem ha0 haτ hτb)
+  unfold mem at h
+  unfold partC1
+  push_cast
+  have e : Real.sqrt 2 * Real.log 2 * (τ ^ 2 + 1 / 4) ^ 2 * Real.cos (τ * Real.log 2)
+      = (τ ^ 2 + 1 / 4) ^ 2 * (Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2)) := by ring
+  rw [e] at h
+  linarith [h.2]
+
+theorem encCS4_mem : mem (Real.cos (τ * Real.log 4)) (encCS4 a b).1 ∧ mem (Real.sin (τ * Real.log 4)) (encCS4 a b).2 := by
+  unfold encCS4
+  obtain ⟨hu, ht0⟩ := centre_radius ha0 haτ hτb
+  obtain ⟨hc, hs⟩ := cosSin_mem ((a + b) / 2 * (2 * LOG2M))
+  have hl : ((LOG2L : ℚ) : ℝ) ≤ Real.log 2 ∧ Real.log 2 ≤ ((LOG2H : ℚ) : ℝ) := log2_mem
+  have hlc := log2_close
+  have hl4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; ring
+  set tq : ℚ := (a + b) / 2 with htq
+  set rq : ℚ := (b - a) / 2 with hrq
+  have hd : |τ * Real.log 4 - ((tq * (2 * LOG2M) : ℚ) : ℝ)| ≤ ((rq * (2 * LOG2H) + tq * (1 / 10 ^ 9) : ℚ) : ℝ) := by
+    push_cast
+    rw [hl4]
+    have e : τ * (2 * Real.log 2) - (tq : ℝ) * (2 * (LOG2M : ℝ))
+        = (τ - tq) * (2 * Real.log 2) + 2 * tq * (Real.log 2 - LOG2M) := by ring
+    rw [e]
+    calc |(τ - tq) * (2 * Real.log 2) + 2 * tq * (Real.log 2 - LOG2M)|
+        ≤ |(τ - tq) * (2 * Real.log 2)| + |2 * (tq : ℝ) * (Real.log 2 - LOG2M)| := abs_add_le _ _
+      _ = |τ - tq| * (2 * Real.log 2) + 2 * tq * |Real.log 2 - LOG2M| := by
+          have h2l : 0 < 2 * Real.log 2 := by have := Real.log_pos (show (1 : ℝ) < 2 by norm_num); linarith
+          rw [abs_mul (τ - tq), abs_of_pos h2l, abs_mul (2 * (tq : ℝ)), abs_of_nonneg (by linarith : (0 : ℝ) ≤ 2 * tq)]
+      _ ≤ (rq : ℝ) * (2 * (LOG2H : ℝ)) + tq * (1 / 10 ^ 9) := by
+          have hr0 : (0 : ℝ) ≤ rq := le_trans (abs_nonneg _) hu
+          have h1 : |τ - tq| * (2 * Real.log 2) ≤ (rq : ℝ) * (2 * (LOG2H : ℝ)) := by
+            apply mul_le_mul hu (by linarith [hl.2]) (by have := Real.log_pos (show (1 : ℝ) < 2 by norm_num); linarith) hr0
+          have h2 : 2 * (tq : ℝ) * |Real.log 2 - LOG2M| ≤ tq * (1 / 10 ^ 9) := by
+            have := mul_le_mul_of_nonneg_left hlc ht0
+            nlinarith [this]
+          linarith
+  have hlc' := Real.abs_cos_sub_cos_le (τ * Real.log 4) ((tq * (2 * LOG2M) : ℚ) : ℝ)
+  have hls' := Real.abs_sin_sub_sin_le (τ * Real.log 4) ((tq * (2 * LOG2M) : ℚ) : ℝ)
+  have hca := abs_le.mp (hlc'.trans hd)
+  have hsa := abs_le.mp (hls'.trans hd)
+  refine ⟨clamp_mem ?_ (Real.neg_one_le_cos _) (Real.cos_le_one _), clamp_mem ?_ (Real.neg_one_le_sin _) (Real.sin_le_one _)⟩
+  · unfold mem at hc ⊢; push_cast at hc hca ⊢; constructor <;> linarith [hc.1, hc.2, hca.1, hca.2]
+  · unfold mem at hs ⊢; push_cast at hs hsa ⊢; constructor <;> linarith [hs.1, hs.2, hsa.1, hsa.2]
+
+theorem partPh_le : ((partPh a b : ℚ) : ℝ)
+    ≤ (cC : ℝ) * (τ ^ 2 + 1 / 4) * ((3 / 4) * Real.cos (τ * Real.log 4) + (5 / 2) * τ * Real.sin (τ * Real.log 4)) := by
+  obtain ⟨hc4, hs4⟩ := encCS4_mem ha0 haτ hτb
+  have hτm : mem τ (a, b) := ⟨haτ, hτb⟩
+  have hts := imul_mem hτm hs4
+  have hP : mem ((3 / 4) * Real.cos (τ * Real.log 4) + (5 / 2) * τ * Real.sin (τ * Real.log 4)) (encP a b) := by
+    unfold encP mem
+    unfold mem at hc4 hts
+    constructor
+    · apply dn_le_real; push_cast; linarith [hc4.1, hts.1]
+    · apply le_up_real; push_cast; linarith [hc4.2, hts.2]
+  have hcm : mem (cC : ℝ) (cC, cC) := ⟨le_refl _, le_refl _⟩
+  have h := imul_mem (imul_mem hcm (Q_mem ha0 haτ hτb)) hP
+  unfold mem at h
+  unfold partPh
+  exact h.1
+
+theorem cosPart_le (hr : (b - a) / 2 * (2680647 / 500000) ≤ 1) :
+    ((cosPart ((a + b) / 2) ((b - a) / 2) : ℚ) : ℝ) ≤ (cDS.map fun ds => (ds.1 : ℝ) * Real.cos (τ * ds.2)).sum := by
+  obtain ⟨hu, ht0⟩ := centre_radius ha0 haτ hτb
+  set tq : ℚ := (a + b) / 2 with htq
+  set rq : ℚ := (b - a) / 2 with hrq
+  have hrq0 : (0 : ℚ) ≤ rq := by have := le_trans (abs_nonneg _) hu; exact_mod_cast this
+  have hcond : ∀ ds ∈ cDS, 0 ≤ ds.2 ∧ rq * ds.2 ≤ 1 := by
+    intro ds hds
+    obtain ⟨h0, h1⟩ := cDS_s ds hds
+    exact ⟨h0, le_trans (mul_le_mul_of_nonneg_left h1 hrq0) hr⟩
+  obtain ⟨hL, hX⟩ := list_bound tq rq (τ - tq) hu cDS hcond
+  have hτ : ∀ ds : ℚ × ℚ, ((tq : ℝ) + (τ - tq)) * ds.2 = τ * ds.2 := fun ds => by ring
+  simp only [hτ] at hL
+  have hXa := abs_le_max_of_mem hX
+  set X := (cDS.map fun ds => (ds.1 : ℝ) * ds.2 * Real.sin ((tq * ds.2 : ℚ) : ℝ)).sum with hXdef
+  have huX : (τ - tq) * X ≤ (rq : ℝ) * |X| := by
+    calc (τ - tq) * X ≤ |τ - tq| * |X| := by rw [← abs_mul]; exact le_abs_self _
+      _ ≤ rq * |X| := mul_le_mul_of_nonneg_right hu (abs_nonneg _)
+  have hrX : (rq : ℝ) * |X| ≤ (rq : ℝ) * ((max |(cDS.map fun ds => (s1f tq ds).1).sum| |(cDS.map fun ds => (s1f tq ds).2).sum| : ℚ) : ℝ) :=
+    mul_le_mul_of_nonneg_left hXa (by exact_mod_cast hrq0)
+  unfold cosPart
+  dsimp only
+  have h1 := dn_le_real (le_refl (((cDS.map (s0f tq)).sum : ℚ) : ℝ))
+  have h2 := le_up_real (le_refl (((cDS.map (corrf tq rq)).sum : ℚ) : ℝ))
+  push_cast at h1 h2 hrX hL ⊢
+  linarith
+
+end parts2
+
+/-- **One piece.** If a piece passes its check, the certificate function is positive on it. -/
+theorem piece_sound (a b : ℚ) (h : checkPiece (a, b) = true) (τ : ℝ) (haτ : (a : ℝ) ≤ τ) (hτb : τ ≤ b) :
+    0 < Fexp τ := by
+  unfold checkPiece at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨ha0, hab⟩, hb20⟩, hr⟩, hpos⟩ := h
+  have hK := partK_le ha0 haτ hτb
+  have hS := partSech_le ha0 haτ hτb
+  have hL := partL4_le ha0 haτ hτb
+  have hC := partC1_le ha0 haτ hτb
+  have hP := partPh_le ha0 haτ hτb
+  have hcs := cosPart_le ha0 haτ hτb hr
+  have hpos' : (0 : ℝ) < ((pieceLB a b : ℚ) : ℝ) := by exact_mod_cast hpos
+  have hsum : ((pieceLB a b : ℚ) : ℝ) ≤ Fexp τ := by
+    unfold pieceLB Fexp
+    push_cast at hK hS hL hC hP hcs ⊢
+    nlinarith [hK, hS, hL, hC, hP, hcs]
+  linarith
+
 end RH.QiCheck
 
 #print axioms RH.QiCheck.imul_mem
@@ -306,3 +581,10 @@ end RH.QiCheck
 #print axioms RH.QiCheck.exp_le_expUp
 #print axioms RH.QiCheck.term_bound
 #print axioms RH.QiCheck.list_bound
+#print axioms RH.QiCheck.partK_le
+#print axioms RH.QiCheck.partL4_le
+#print axioms RH.QiCheck.partSech_le
+#print axioms RH.QiCheck.partC1_le
+#print axioms RH.QiCheck.partPh_le
+#print axioms RH.QiCheck.cosPart_le
+#print axioms RH.QiCheck.piece_sound

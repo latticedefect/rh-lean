@@ -114,28 +114,46 @@ def cosPart (t r : ℚ) : ℚ :=
   let corr := (cDS.map (corrf t r)).sum
   dn S0 - r * max |S1l| |S1h| - up corr
 
+def Wq (x : ℚ) : ℚ := (x ^ 2 + 1 / 4) ^ 2
+def Qq (x : ℚ) : ℚ := x ^ 2 + 1 / 4
+
+/-- The `2kW` part: `k(τ) ≥ kLow a`, `W` between `W(a)` and `W(b)`. -/
+def partK (a b : ℚ) : ℚ := 2 * kLow a * (if 0 ≤ kLow a then Wq a else Wq b)
+
+/-- The `W π sech(πτ)` part (`0` for `b > 2`). -/
+def partSech (a b : ℚ) : ℚ :=
+  if b ≤ 2 ∧ expGuard (PIH * b) = true then Wq a * dn (PIL / ((expUp (PIH * b) + 1) / 2)) else 0
+
+/-- The `W log 4` part. -/
+def partL4 (a : ℚ) : ℚ := 2 * LOG2L * Wq a
+
+/-- An enclosure of `cos(τ log 2)` on `[a, b]`. -/
+def encC1 (a b : ℚ) : ℚ × ℚ :=
+  let c1 := (cosSin ((a + b) / 2 * LOG2M)).1
+  let rad1 := (b - a) / 2 * LOG2H + (a + b) / 2 * (5 / 10 ^ 10)
+  clamp (c1.1 - rad1, c1.2 + rad1)
+
+/-- The `−W √2 log 2 cos(τ log 2)` part. -/
+def partC1 (a b : ℚ) : ℚ := -(imul (imul (imul (SQ2L, SQ2H) (LOG2L, LOG2H)) (Wq a, Wq b)) (encC1 a b)).2
+
+/-- Enclosures of `cos(τ log 4)`, `sin(τ log 4)` on `[a, b]`. -/
+def encCS4 (a b : ℚ) : (ℚ × ℚ) × (ℚ × ℚ) :=
+  let cs4 := cosSin ((a + b) / 2 * (2 * LOG2M))
+  let rad4 := (b - a) / 2 * (2 * LOG2H) + (a + b) / 2 * (1 / 10 ^ 9)
+  (clamp (cs4.1.1 - rad4, cs4.1.2 + rad4), clamp (cs4.2.1 - rad4, cs4.2.2 + rad4))
+
+/-- An enclosure of `(3/4) cos(τ log 4) + (5/2) τ sin(τ log 4)` on `[a, b]`. -/
+def encP (a b : ℚ) : ℚ × ℚ :=
+  let C4 := (encCS4 a b).1
+  let tS := imul (a, b) (encCS4 a b).2
+  (dn (3 / 4 * C4.1 + 5 / 2 * tS.1), up (3 / 4 * C4.2 + 5 / 2 * tS.2))
+
+/-- The photon part `c (τ² + ¼)((3/4) cos(τ log 4) + (5/2) τ sin(τ log 4))`. -/
+def partPh (a b : ℚ) : ℚ := (imul (imul (cC, cC) (Qq a, Qq b)) (encP a b)).1
+
 /-- The rational lower bound of the certificate function `F` on `[a, b]`. -/
 def pieceLB (a b : ℚ) : ℚ :=
-  let t := (a + b) / 2; let r := (b - a) / 2
-  let Wa := (a ^ 2 + 1 / 4) ^ 2; let Wb := (b ^ 2 + 1 / 4) ^ 2
-  let Qa := a ^ 2 + 1 / 4; let Qb := b ^ 2 + 1 / 4
-  let kl := kLow a
-  let partK := 2 * kl * (if 0 ≤ kl then Wa else Wb)
-  let partSech := if b ≤ 2 ∧ expGuard (PIH * b) = true then Wa * dn (PIL / ((expUp (PIH * b) + 1) / 2)) else 0
-  let partL4 := 2 * LOG2L * Wa
-  let c1 := (cosSin (t * LOG2M)).1
-  let rad1 := r * LOG2H + t * (5 / 10 ^ 10)
-  let C1 := clamp (c1.1 - rad1, c1.2 + rad1)
-  let R2W := imul (imul (SQ2L, SQ2H) (LOG2L, LOG2H)) (Wa, Wb)
-  let partC1 := -(imul R2W C1).2
-  let cs4 := cosSin (t * (2 * LOG2M))
-  let rad4 := r * (2 * LOG2H) + t * (1 / 10 ^ 9)
-  let C4 := clamp (cs4.1.1 - rad4, cs4.1.2 + rad4)
-  let S4 := clamp (cs4.2.1 - rad4, cs4.2.2 + rad4)
-  let tS := imul (a, b) S4
-  let Pn := (dn (3 / 4 * C4.1 + 5 / 2 * tS.1), up (3 / 4 * C4.2 + 5 / 2 * tS.2))
-  let partPh := (imul (imul (cC, cC) (Qa, Qb)) Pn).1
-  partK + partSech + partL4 + partC1 + partPh + cosPart t r
+  partK a b + partSech a b + partL4 a + partC1 a b + partPh a b + cosPart ((a + b) / 2) ((b - a) / 2)
 
 /-- The checks on one piece. -/
 def checkPiece (p : ℚ × ℚ) : Bool :=
