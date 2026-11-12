@@ -379,3 +379,31 @@ zero of `ζ` there; approximants with only real zeros in `t` are zero-free on `R
 Theorem 6.1 under H2, H3) converging to some `L` that vanishes at `ζ`'s zeros" fits the data's shape `E · Ξ`; not built. Its open
 input would still be the convergence and that the limit carries every zero of `Ξ` (an off-line one included), which the data at
 finite levels cannot show.
+
+## The spin axis `d − 1/2` (Tom: "the reason is spin axis = d−1/2", "or an error has been made or new connections are available")
+
+**What it is, exactly (standard).** A weight-`k` Eisenstein series (the photon of a `D`-dimensional lattice theta, `k = D/2`) has
+Hecke eigenvalue `1 + p^{k−1}`; normalised by `p^{(k−1)/2}` it is `2 cosh((k−1)/2 · log p)`, so the photon's Satake angle is
+imaginary, `i (d − 1/2) log p` with `d = k/2 = D/4`. Here `d` is the centre of `L(E_k, s) = ζ(s) ζ(s − k + 1)` (the midpoint line
+`Re w = D/4` of the sealed `RH.FoldOrbits.RungDefinite D`), and `d − 1/2` is the distance from `ζ`'s line to that centre.
+- `d = 1/2` (`D = 2`, `ℚ(i)`): weight 1, `a_p = 1 + χ₋₄(p) = 2 cos θ` with `θ` real (0 split, `π/2` inert); offset 0, the photon
+  on the axis and the two lines merged: the sealed `RH.Plans.DLadder.Low.d2_lines_of_grh`.
+- `d = 1` (weight 2: Brandt modules, `ζ`'s own pole at `s = 1`): offset `1/2`, the angle `i/2` that `RH.BornPhoton.satakeU_photon`
+  puts the Born witness's photon at (`(q + 1)/(2√q) = cosh(½ log q)`).
+- `d = 2` (`E8`, weight 4, `a_p = 1 + p³`): offset `3/2`.
+
+**Where it sits in the level ladder.** In the window variable `τ` (`s = ½ + iτ`) the pole `s = 1` is `τ = −i/2`, the spin axis at
+`d = 1`. The photon-free ground state's transform vanishes there by construction (`ĝ(±i/2) = ∫ g e^{∓w/2} = 0`), and `Ξ` carries
+the matching factor `τ² + ¼` (from `s(s − 1)` in `ξ`). So `ĝ = (τ² + ¼) ĥ` (the sealed `RH.Thesis.CC.cosTransform_Q`: `ĝ` of
+`g = h/4 − h''`), and the two factors `(τ − i/2)(τ + i/2)` cancel in `ĝ/Ξ`. Measured (post hoc, `breathing_ladder_2` data):
+`W_x(t) = [ĝ_x(t)/ĝ_x(0)] / [Z(t)/Z(0)]`, `Z` Hardy's function, is a smooth bump that settles as `x` grows (rung 1 at `t = 6`: 146.8,
+133.4, 126.4, 121.9 at `x = 2.5, 3, 3.5, 4`; rung 2 against `Z Z_χ` at `t = 3`: 24.1, 22.2, 21.5, 20.9 at `x = 8, 12, 16, 20`).
+
+**A consequence for the routes (new).** The sealed `RH.Hurwitz.riemannHypothesis_of_zeroFree_limit` needs approximants with no zero
+on `Re s > 1/2`, and `s = 1` (the spin axis) is in that region. The photon-free ground states vanish at `s = 1`, so they cannot be
+its approximants as they are; `ĥ = ĝ/(τ² + ¼)` can. The door's own form (pole term included, `door_ground_states`) has no forced
+zero at `s = 1`, which is why Theorem 6.1 there can give all zeros real.
+
+**Checked for an error (none found).** `2026-10-30_ground_state`'s band pencil (`ground_state.py`, read end to end) includes the pole
+term `2 M₀ M₀ᵀ` and replaces the multiplier beyond `T = 45` by its lower bound `k(T) − 2 · comb`, so its `λ_min = 2.487·10⁻⁸` at
+`x = 2.99` is a lower bound of the door's even `μ₁`, consistent with `5.54·10⁻⁸` at `x = 3` in `door_ground_states`.
