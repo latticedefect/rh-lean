@@ -87,3 +87,76 @@ Under that verdict:
   `8.575` (near the steep falls of `log λ₁` at 7.4 and 8.3). The criterion "a transform zero within 0.05 of a target" also
   catches chance coincidences at high `τ` on short windows, so "first lock" at small `x` is weak evidence; a persistent-lock
   criterion (the distance shrinking over consecutive levels) is the better test.
+
+## 5. Why 12 and 240 are everywhere, the jump after 12, and the primes that have not smoothed out (2026-11-12)
+
+Tom: "the first few primes are tough because it hasn't smoothed out yet its the kerr geometry", "it jumps to the next after 12",
+"why mod 12 is everwhere and 240 roots of e8 etc", "write it down in detail chase it". Each item is marked Lean, measured
+(a receipt), standard (a published theorem, not checked here) or reading.
+
+### 5.1 12, 24, 240, 480, 65520/691 are the photon's constants
+
+On every rung the photon is the Eisenstein series, and its constant is a value of `ζ` at a negative odd integer.
+`E_k = 1 − (2k/B_k) Σ σ_{k−1}(n) qⁿ`, and `−2k/B_k = 2/ζ(1 − k)` (standard: `ζ(1 − k) = −B_k/k`):
+
+| weight `k` | rung `D = 2k` | `ζ(1 − k)` | coefficient `2/ζ(1 − k)` | where it appears here |
+|---|---|---|---|---|
+| 2 | — | `−1/12` | `−24` | `E₂`; `Δ = η²⁴`; Eichler's mass `(p − 1)/12` (below) |
+| 4 | 8 (`E₈`) | `1/120` | `240` | `Θ_{E₈} = E₄`, `r(n) = 240 σ₃(n)`: sealed `RH.Plans.DLadder.thetaE8MF_eq_E4`, `ZE8_eq_zeta` (`240 · 2^{−s} ζ(s) ζ(s − 3)`) |
+| 8 | 16 | `1/240` | `480` | `Θ = E₈`, `480 σ₇`: sealed `RH.Plans.CascadeBridge` |
+| 12 | 24 (Leech) | `691/32760` | `65520/691` | `Θ_Λ = E₁₂ − (65520/691) Δ` (standard) |
+
+So "240 roots of E8" is `2/ζ(−3)` and "12" is `−1/ζ(−1)`: the same photon constant, read at different weights. This is
+the functional-equation mirror of the photon's `ζ(s) ζ(s − 1)` (`RH.CascadeBridge.photon_carries_zeta`).
+
+### 5.2 Mod 12 in the Brandt dimensions
+
+Standard (Eichler's mass formula and class number for the definite quaternion algebra ramified at `p`):
+`Σ 1/wᵢ = (p − 1)/12` with `wᵢ = |𝒪ᵢ^×/{±1}|`, so the Brandt dimension (class number) is
+`h(p) = (p − 1)/12 + ¼(1 − (−4/p)) + ⅓(1 − (−3/p))`. The two corrections are the elliptic points of orders 2 and 3, `i` and
+`ρ`: the CM points of discriminant `−4` and `−3`, i.e. `ℚ(i)` (our rung 2) and `ℚ(√−3)`, the two class-number-one points on
+the unit arc of the jitterbug (`compute/receipts/2026-10-30_jitterbug`). So `p mod 12` (= `p mod 4` and `p mod 3`) fixes
+the correction.
+
+**Measured** (the Brandt modules of `compute/receipts/2026-11-12_born_exact`, `data/eigs.json`; the formula reproduces every
+dimension exactly):
+
+| `p` | `p mod 12` | `(p − 1)/12` + corrections | dimension |
+|---|---|---|---|
+| 101 | 5 | 8.33 + 2/3 | 9 |
+| 167 | 11 | 13.83 + 1/2 + 2/3 | 15 |
+| 263 | 11 | 21.83 + 7/6 | 23 |
+| 389 | 5 | 32.33 + 2/3 | 33 |
+| 503 | 11 | 41.83 + 7/6 | 43 |
+| 701 | 5 | 58.33 + 2/3 | 59 |
+| 1009 | 1 | 84 | 84 |
+| 1511 | 11 | 125.83 + 7/6 | 127 |
+| 2003 | 11 | 166.83 + 7/6 | 168 |
+| 3001 | 1 | 250 | 250 |
+
+`167 ≡ 11 mod 12` gives the full correction `7/6` (`h = 15`): the thesis's `Prime167Forced`.
+
+### 5.3 The jump after 12
+
+Two different "12"s, both real:
+- **Lattice ladder** (standard): weight 12 (`D = 24`) is the first weight with a cusp form, `Δ`. Below it every even unimodular
+  theta is pure Eisenstein (photon); at `D = 24` a third zero family, `L(Δ, s)`, joins `ζ`'s and the partner's.
+- **Level ladder** (rung 2): `breathing_ladder` stopped at `x = 12`. The next prime power is the split prime 13
+  (`χ₋₄(13) = +1`, weight `2 log 13/√13`), entering for `x > 13`; then 16, the split 17, the inert 19. So the form changes
+  character past 12, and the follow-up run extends rung 2 to `x = 20`.
+
+### 5.4 The small primes have not smoothed out
+
+Standard (Serre 1997, "Répartition asymptotique des valeurs propres de l'opérateur de Hecke `T_p`"): for a fixed prime `p`, the
+Satake angles of `T_p` over the cusp forms of level `N` equidistribute, as `N → ∞`, toward the `p`-adic Plancherel measure
+`μ_p = (p + 1) / ((√p + 1/√p)² − 4 cos² θ) · μ_ST`, not toward Sato–Tate `μ_ST = (2/π) sin² θ dθ`; `μ_p → μ_ST` as `p → ∞`.
+For `p = 2` the density factor runs from `3/4.5 = 0.67` at `θ = π/2` to `3/0.5 = 6` at `θ = 0, π`: far from smooth. The small
+primes are also the heaviest terms of the prime comb (weight `log p/√p`). So the start of the ladder is ruled by the primes
+whose statistics have not settled ("it hasn't smoothed out yet"). The follow-up run measures this on the Brandt modules at
+`p = 2, 3, 5, 7, 11, 13`. Tom's identification with the Kerr geometry is his reading; nothing here tests it.
+
+### 5.5 What the follow-up tests
+
+`compute/receipts/2026-11-12_breathing_ladder_2` (proposal there): the ladder again at a larger basis (`J = 64`, checked at
+`J = 80`), rung 2 to `x = 20`, a persistent-lock criterion in place of the single-level one, the slope of `log λ₁` across the
+split prime 13, and the Brandt angle distributions at the small primes against Sato–Tate and Plancherel.
