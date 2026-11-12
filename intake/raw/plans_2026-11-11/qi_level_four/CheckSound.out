@@ -1,2 +1,4 @@
 'RH.QiCheck.imul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QiCheck.cosSin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QiCheck.kLow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QiCheck.exp_le_expUp' depends on axioms: [propext, Classical.choice, Quot.sound]

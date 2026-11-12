@@ -123,7 +123,73 @@ theorem cosSin_mem (x : ℚ) : mem (Real.cos x) (cosSin x).1 ∧ mem (Real.sin x
   · exact ⟨⟨by push_cast; exact Real.neg_one_le_cos _, by push_cast; exact Real.cos_le_one _⟩,
       ⟨by push_cast; exact Real.neg_one_le_sin _, by push_cast; exact Real.sin_le_one _⟩⟩
 
+/-! ## The lower bound of `k` -/
+
+theorem tq_eq (n : ℕ) (a : ℚ) : ((tq n a : ℚ) : ℝ) = RH.Thesis.CC.termK n (a : ℝ) := by
+  unfold tq RH.Thesis.CC.termK; push_cast; ring
+
+theorem list_sum_range (g : ℕ → ℝ) (N : ℕ) : ((List.range N).map g).sum = ∑ n ∈ Finset.range N, g n := by
+  simp [Finset.sum_eq_multiset_sum, Finset.range_val, Multiset.range]
+
+/-- **`kLow a ≤ k(a)`**: `k(0) > −5.381` (sealed) plus 60 rounded-down terms of the sealed series lower bound. -/
+theorem kLow_le (a : ℚ) : ((kLow a : ℚ) : ℝ) ≤ RH.Thesis.archKernel (a : ℝ) := by
+  have h0 := RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_gt_sharp
+  have hp := RH.Thesis.CC.archKernel_ge_partial (a : ℝ) 60
+  have hcast : ((kLow a : ℚ) : ℝ) = -5381 / 1000 + ∑ n ∈ Finset.range 60, ((dn (tq n a) : ℚ) : ℝ) := by
+    unfold kLow
+    push_cast
+    rw [List.map_map, list_sum_range]
+    rfl
+  have hle : ∑ n ∈ Finset.range 60, ((dn (tq n a) : ℚ) : ℝ) ≤ ∑ n ∈ Finset.range 60, RH.Thesis.CC.termK n (a : ℝ) :=
+    Finset.sum_le_sum fun n _ => by rw [← tq_eq]; exact_mod_cast dn_le _
+  rw [hcast]
+  norm_num at h0 ⊢
+  linarith
+
+/-! ## The upper bound of `exp` -/
+
+theorem sqIter_ge : ∀ (n : ℕ) (e : ℚ), 0 ≤ e → e ^ (2 ^ n) ≤ sqIter n e
+  | 0, e, _ => by simp [sqIter]
+  | n + 1, e, he => by
+    have h1 : e * e ≤ up (e * e) := le_up _
+    have h2 : 0 ≤ up (e * e) := le_trans (mul_nonneg he he) h1
+    have ih := sqIter_ge n (up (e * e)) h2
+    calc e ^ (2 ^ (n + 1)) = (e * e) ^ (2 ^ n) := by rw [pow_succ, pow_mul, sq, mul_pow]
+      _ ≤ (up (e * e)) ^ (2 ^ n) := pow_le_pow_left₀ (mul_nonneg he he) h1 _
+      _ ≤ sqIter n (up (e * e)) := ih
+      _ = sqIter (n + 1) e := rfl
+
+/-- **`eˣ ≤ expUp x`** when the reduction is checked (`expGuard`). -/
+theorem exp_le_expUp {x : ℚ} (hg : expGuard x = true) : Real.exp x ≤ ((expUp x : ℚ) : ℝ) := by
+  unfold expGuard at hg
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hg
+  obtain ⟨⟨hy0, hy1⟩, hyx⟩ := hg
+  set y := (expUpAux 64 x 0).1 with hydef
+  set m := (expUpAux 64 x 0).2 with hmdef
+  have hy1' : |(y : ℝ)| ≤ 1 := by
+    rw [abs_of_nonneg (by exact_mod_cast hy0)]; exact_mod_cast hy1
+  have hb := abs_le.mp (Real.exp_bound hy1' (n := 3) (by norm_num))
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at hb
+  norm_num at hb
+  have hey : Real.exp y ≤ ((up (1 + y + y ^ 2 / 2 + y ^ 3 * (4 / 18)) : ℚ) : ℝ) := by
+    apply le_up_real
+    push_cast
+    rw [abs_of_nonneg (by exact_mod_cast hy0)] at hb
+    nlinarith [hb.2]
+  have hx : (x : ℝ) = ((2 ^ m : ℕ) : ℝ) * y := by
+    rw [← hyx]; push_cast; ring
+  rw [hx, Real.exp_nat_mul]
+  have he0 : (0 : ℚ) ≤ up (1 + y + y ^ 2 / 2 + y ^ 3 * (4 / 18)) :=
+    le_trans (by positivity) (le_up _)
+  have hsq := sqIter_ge m _ he0
+  unfold expUp
+  calc Real.exp y ^ (2 ^ m) ≤ (((up (1 + y + y ^ 2 / 2 + y ^ 3 * (4 / 18))) : ℚ) : ℝ) ^ (2 ^ m) :=
+        pow_le_pow_left₀ (Real.exp_pos _).le hey _
+    _ ≤ ((sqIter m (up (1 + y + y ^ 2 / 2 + y ^ 3 * (4 / 18))) : ℚ) : ℝ) := by exact_mod_cast hsq
+
 end RH.QiCheck
 
 #print axioms RH.QiCheck.imul_mem
 #print axioms RH.QiCheck.cosSin_mem
+#print axioms RH.QiCheck.kLow_le
+#print axioms RH.QiCheck.exp_le_expUp
