@@ -580,3 +580,26 @@ So the section "Shells and harmonics" above is corrected: the states are prolate
 below `γ₁`; it widens with the level, from below `γ₁` toward the midpoint between `γ₁` and `γ₂`. The flat correlation surface means the
 band is weakly determined; a sharper estimator (fitting `c` and the band jointly, or the zeros of states 3 and 4 against `η_k(c)`) is
 the next measurement if the band matters.
+
+## Measured (2026-11-12): `compute/receipts/2026-11-12_rung_minus3` — `ℚ(√−3)` on the ladder, positive
+
+Registered before the run (94b5c664); every control passed (the conductor-4 path reproduces `door_ground_states`' `ℚ(i)` rows exactly;
+`J = 64` against `J = 80` to `7.8·10⁻³`). `ζ_{ℚ(√−3)} = ζ · L(χ₋₃)` is the field of the modular group's order-3 cycle, and also
+`L(η₀)`, the October work's photon target (the hexagonal lattice); `ℚ(i)` is the order-2 cycle, the square lattice.
+
+- **T1:** the photon-free ground state takes the first eight zeros of `ζ_{ℚ(√−3)}` in order and keeps them all to `x = 20`: 8.04 (from
+  `x = 6.40`), 11.25 (7.90), 14.13 (9.80), 15.70 (10.55), 18.26 (11.45), 20.46 (17.30), 21.02 (17.95), 24.06 (19.35).
+- **T2:** the door form's ground state slides onto `γ₁ = 8.0397` from above, never moving up, in both sectors (244 and 277 levels).
+- **T3:** the door form's ground state is even at every level, `μ₂/μ₁ ≥ 6.8`.
+
+Against `ℚ(i)` (reported; the differences are the archimedean constant `log 3` against `log 4` and the primes, not shown to be the cycle):
+- No plateau and no near-crossing: `λ₁^{pf}` falls from the start (within 20% of its `x = 2` value only to 2.35, against 4.5 on
+  `ℚ(i)`), and `λ₂/λ₁` has no small minimum (`ℚ(i)`'s 1.08 at 4.575 has no counterpart). The first capture comes earlier (`x = 6.40` on
+  8.04, against 7.13 on 6.02) although the first zero is higher, and by `x = 20` eight zeros are held, against six.
+- Margins far smaller: photon-free `λ₁ = 0.52, 0.023, 1.3·10⁻⁵, 3.8·10⁻¹²` at levels 4, 6, 10, 20 (`ℚ(i)`: 1.44, 0.37, `1.8·10⁻³`,
+  `5.5·10⁻⁹`). So the `ℚ(i)` certificates' room (levels 3–5 on the plateau) is particular to `ℚ(i)`; on `ℚ(√−3)` level 4 already has
+  margin 0.52 and level 5 has 0.14.
+- `C = μ₁/d` drifts more than on `ℚ(i)`: 0.00076–0.032 (even), 0.010–0.16 (odd).
+- Prime powers entering on `(n − 1, n]`, weight `1 + χ₋₃(m)`: 2 (0) at 3, 3 (1) at 4, 4 (2) at 5, 5 (0) at 6, 7 (2) at 8, 8 (0) at 9,
+  9 (1) at 10, 11 (0) at 12, 13 (2) at 14, 16 (2) at 17, 17 (0) at 18, 19 (2) at 20 (the receipt's table leaves this column empty, a display
+  error recorded in its `RUN.md`).

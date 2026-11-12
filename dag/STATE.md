@@ -138,7 +138,8 @@ route (`dag/ROUTES.md`). Intake: 23,800 Lean files, 254,845 declarations, of whi
 - **`ℚ(i)` level 6:** a certificate search as for levels 4 and 5 (`2026-11-11_qi_four_magicW`, `2026-11-12_qi_five_magicW`); the split
   prime 5 enters there with weight `2 log 5/√5` and the measured minimum drops to 0.37.
 - **`WeilCriterionK`:** the explicit formula of `L(·, χ₋₄)`; after it the `ℚ(i)` route's one open input is the level ladder.
-- **Other class-number-one fields:** the same route over `ℚ(√D)`, `D = −3, −7, −8, −11, −19, −43, −67, −163`; for `D = −163` every
+- **Other class-number-one fields:** `ℚ(√−3)` measured on the ladder (`2026-11-12_rung_minus3`, positive: locks in order, the slide, an even
+  ground state; but no plateau, margins far below `ℚ(i)`'s: 0.52 at level 4, 0.14 at 5). the same route over `ℚ(√D)`, `D = −3, −7, −8, −11, −19, −43, −67, −163`; for `D = −163` every
   prime below 41 is inert (untested; no receipt).
 - **Route 1's middle:** H2 for `connes_quadratic/`; the last link has no known mechanism.
 - **Lee–Yang:** finish the tied-scale test at `M = 7`; a ferromagnet sequence built from the primes without the zeros.
