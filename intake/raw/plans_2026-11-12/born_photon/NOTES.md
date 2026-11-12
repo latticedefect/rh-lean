@@ -36,8 +36,7 @@ reads `π M₀²`), `RH.Hammer.WeilCohnElkies.weilForm_eq_kernel_photon`.
 
 The photon matches `ζ`'s pole exactly; the open input of the Born–Brandt route is the cusp part: whether
 `2 Σ_{cusp} ĝ(θ_f / log q)²` over the Brandt levels converges to the photon-free Weil form (the same convergence as the
-Brandt-sites and YM-realisation doors). The thesis's runs measured the old witness, so they say nothing about the fixed
-one; a run of `bornWitnessExact` against `weilForm` on pole-free windows has not been done.
+Brandt-sites and YM-realisation doors). The thesis's runs measured the old witness; the fixed one is measured below.
 
 Not frozen; filed in `dag/backlog.tsv`.
 
