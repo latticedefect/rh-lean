@@ -46,7 +46,7 @@ RiemannHypothesis (Mathlib)
 |---|---|---|
 | `RH.Stitch.B2.photonFree_le_two` | photon-free positivity of `ζ`'s Weil form at every level `1 < x ≤ 2` | sealed |
 | `RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`, `pfLevel_of_le_seven_halves` | the whole Weil form (pole term included) at every level `≤ 7/2`; the `70 × 70` block by a kernel certificate | sealed |
-| `RH.QiChain.pfLevelK_three`, **`RH.QiCheck.pfLevelK_four`** | photon-free positivity of the `ℚ(i)` form `weilFormK = weilForm + weilFormChi` at levels 3 and 4, so at every level `1 < x ≤ 4` (`pfLevelK_mono`); level 4 by a dual certificate the kernel checks on 496 pieces | intake, not frozen: `plans_2026-11-11/qi_chain/`, `qi_level_four/` (compile records `ok`) |
+| `RH.QiChain.pfLevelK_three`, **`RH.QiCheck.pfLevelK_four`**, **`RH.QiCheck5.pfLevelK_five`** | photon-free positivity of the `ℚ(i)` form `weilFormK = weilForm + weilFormChi` at levels 3, 4 and 5, so at every level `1 < x ≤ 5` (`pfLevelK_mono`); levels 4 and 5 by dual certificates the kernel checks on 496 and 664 pieces | intake, not frozen: `plans_2026-11-11/qi_chain/`, `qi_level_four/`, `plans_2026-11-12/qi_level_five/` (compile records `ok`) |
 | `RH.YMPositivity.weilKernel_nnKernel_le_seven_halves` | the Weil kernel is a positive kernel at every level `≤ 7/2` (from the sealed level-3 theorem) | intake: `plans_2026-11-11/ym_positivity/` |
 
 ## 3. What the open statement is
@@ -72,7 +72,7 @@ theorem "hypothesis ⇒ RH" (or `ζ ≠ 0`); its open input is its hypothesis, a
 |---|---|---|---|---|
 | Widening step (live) | `RH.Stitch.riemannHypothesis_of_widen_core` (sealed, live) | `n = 2` (`widen_core_two`) | `widen_core_ge_three`: `PFLevel (n + 1)` for every `n ≥ 3` | sealed (units 50–60) |
 | Level certificates (`ζ`) | `RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four` (sealed) | every level `≤ 7/2` | `PFLevel n` for `n ≥ 4` | sealed; receipt `2026-11-01_widen_budget` |
-| `ℚ(i)`, the Dedekind `ζ` | `RH.QiChain.riemannHypothesis_of_pfLevelK`, `RH.QiCheck.riemannHypothesis_of_pfLevelK_ge_five` (intake), onto the sealed `RH.riemann_hypothesis_of_zeta_ne_zero` | every level `≤ 4`; a level-5 certificate found numerically (Lean check not started) | `WeilCriterionK` (classical: the explicit formula of `L(·, χ₋₄)`); `PFLevelK n` for every `n ≥ 5` | `plans_2026-11-08/dedekind_gaussian/`, `plans_2026-11-11/qi_chain/`, `qi_level_four/`; receipts `dedekind_gaussian_ladder`, `dedekind_transfer`, `qi_four_magic`, `qi_four_magicW`, `2026-11-12_qi_five_magicW` |
+| `ℚ(i)`, the Dedekind `ζ` | `RH.QiChain.riemannHypothesis_of_pfLevelK`, `RH.QiCheck5.riemannHypothesis_of_pfLevelK_ge_six` (intake), onto the sealed `RH.riemann_hypothesis_of_zeta_ne_zero` | every level `≤ 5` | `WeilCriterionK` (classical: the explicit formula of `L(·, χ₋₄)`); `PFLevelK n` for every `n ≥ 6` | `plans_2026-11-08/dedekind_gaussian/`, `plans_2026-11-11/qi_chain/`, `qi_level_four/`, `plans_2026-11-12/qi_level_five/`; receipts `dedekind_gaussian_ladder`, `dedekind_transfer`, `qi_four_magic`, `qi_four_magicW`, `2026-11-12_qi_five_magicW` |
 | Null window (route 1) | `RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_*` (sealed) | if RH fails: a critical level, a null vector, its Euler–Lagrange equation | that no null vector exists; the last link (a failure forcing an off-line zero into the null vector's transform) has no source | `plans_2026-11-08/null_window/` |
 | Connes–van Suijlekom (route 1's middle) | `RH.ConnesVS.theorem_6_1`, `rh_iff_realRooted_approximants`, `allLevels_iff_rh` (sealed); 8 doors in `wire_connes` incl. `qForm_eq_pairing` (intake) | the Weil form as a `SpecialQ` matrix, H1 (intake) | H2 (a spectral gap above `lamStar x`), H3 (even trial vectors) | `plans_2026-11-08/connes_quadratic/`, `plans_2026-11-10/wire_connes/` |
 | Shell | `riemannHypothesis_of_crossBound` (sealed) | above `n = 10¹⁰` the step is one cross-term inequality | `CrossBound n` for `n ≥ 10¹⁰`, and the step for `3 ≤ n < 10¹⁰` | `plans_2026-11-08/widen_shell/` |
@@ -128,8 +128,8 @@ route (`dag/ROUTES.md`). Intake: 23,800 Lean files, 254,845 declarations, of whi
 
 ## 9. Where the proof could move (each is one step, none is RH)
 
-- **`ℚ(i)` level 5 in Lean:** the certificate of `2026-11-12_qi_five_magicW` through the level-4 checker (with `log 5`, `√5`, the new
-  cosine `cos(τ log 4)`).
+- **`ℚ(i)` level 6:** a certificate search as for levels 4 and 5 (`2026-11-11_qi_four_magicW`, `2026-11-12_qi_five_magicW`); the split
+  prime 5 enters there with weight `2 log 5/√5` and the measured minimum drops to 0.37.
 - **`WeilCriterionK`:** the explicit formula of `L(·, χ₋₄)`; after it the `ℚ(i)` route's one open input is the level ladder.
 - **Other class-number-one fields:** the same route over `ℚ(√D)`, `D = −3, −7, −8, −11, −19, −43, −67, −163`; for `D = −163` every
   prime below 41 is inert (untested; no receipt).

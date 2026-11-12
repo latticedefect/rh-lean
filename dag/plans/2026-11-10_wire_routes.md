@@ -33,8 +33,8 @@ committed in `d5336cf4`.
 1. The ℚ(i) route's chain: monotonicity of `PFLevelK`; `PFLevel 3 ⇒ PFLevelK 3` (the level-3 identity of the notes); the K3 step
    as a transfer lemma; the door with the explicit formula of `L(·, χ₋₄)` as its one stated hypothesis. Then a `PFLevelK`
    certificate at levels 4 and 5 (margin ≈ 1.4 against `ζ`'s 1e−7). *Built 2026-11-11 in `plans_2026-11-11/qi_chain/`
-   (the hypothesis stated as `WeilCriterionK`, the explicit formula's consequence). Level 4 proved 2026-11-11 in `plans_2026-11-11/qi_level_four/`; level 5: a certificate found numerically 2026-11-12
-   (`compute/receipts/2026-11-12_qi_five_magicW`), its Lean check not started.*
+   (the hypothesis stated as `WeilCriterionK`, the explicit formula's consequence). Level 4 proved 2026-11-11 in `plans_2026-11-11/qi_level_four/`; level 5 proved 2026-11-12 in `plans_2026-11-12/qi_level_five/`
+   (`RH.QiCheck5.pfLevelK_five`, 664 kernel-checked pieces); level 6 remains.*
 2. The Brandt sites/couplings door file onto the Lee–Yang doors.
 3. The P2 files: compiled at the pin, their gaps stated as open inputs, doors onto the Lee–Yang route.
 4. The sampled-Pólya-kernel test for the Lee–Yang route (registered Sage run: roots of `Σ_k Φ(σ(k − N/2)) z^k` on the circle, then
