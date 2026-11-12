@@ -88,3 +88,25 @@ certificate in Lean uses the sealed `archKernel_mono`, the `ArchEnclosure` table
 `k_χ = k + π sech(πτ) + log 4`.
 
 Not frozen; filed in `dag/backlog.tsv`.
+
+## `PFLevelK 4` proved (Tom: "continue", "Restart smaller")
+
+**`RH.QiCheck.pfLevelK_four : PFLevelK 4`**, unconditional, axioms `[propext, Classical.choice, Quot.sound]`
+(`Cover.out`), and **`riemannHypothesis_of_pfLevelK_ge_five`**: `WeilCriterionK` and `PFLevelK n` for every `n ≥ 5` give
+Mathlib's RH. The chain, file by file (all compiled at the pin; modules in `.lake/intake_build/`, gitignored):
+
+| file | role |
+|---|---|
+| `CheckComp.lean` (`build_check.sh`) | the rational checker: outward-rounded dyadic intervals; cos/sin by halving to `2⁻¹⁷`, `Real.cos_bound`/`sin_bound`, doubling; `kLow` (`k(0) > −5.381` plus 60 series terms); `expUp`; the six parts of a piece's lower bound `pieceLB`; `checkPiece` |
+| `CheckSound.lean` (`test_sound.sh`) | soundness: `imul_mem`, `cosSin_mem`, `kLow_le`, `exp_le_expUp`, `term_bound`/`list_bound` (the cancelling cosine sum, second-order centred form), the part lemmas, **`piece_sound`** (a piece passing `checkPiece` has `F > 0` on it) |
+| `chunks/` (124 files, `build_chunks.sh`, `build_one_chunk.sh`; log `build_chunks.log`) | the 496 pieces of `[0, 20]` (step `1/128` on `[0, 1]`, `1/64` on `[1, 4]`, `1/16` on `[4, 10]`, `1/8` on `[10, 20]`), four per chunk, each by `decide +kernel`: 124 ok, 0 failed, at most 29 s per chunk, 5 processes |
+| `CoverCore.lean` | `cover`, `region_pos`, `Fexp_eq` (the certificate function in `MagicKW`'s form), **`pfLevelK_four_of_regions`** (the certificate `MagicKW` built from the four regions and `cert_lift_tail`) |
+| `Cover.lean` | `region0` … `region3` from the chunks, **`pfLevelK_four`**, **`riemannHypothesis_of_pfLevelK_ge_five`** |
+
+The pieces were chosen by `checker_proto.py` (exact `Fraction` arithmetic; tightest lower bound 0.0019 near `τ = 0.12`); the
+kernel decides every one. A first run with 14 processes and 16-piece chunks thrashed (memory full) and was stopped on
+Tom's word; four-piece chunks with 5 processes took about 10 minutes.
+
+**What is left on the route:** `WeilCriterionK` (classical, the explicit formula of `L(·, χ₋₄)`), and `PFLevelK n` for
+every `n ≥ 5`. At level 5 the split prime 5 enters with weight 2 (the K3 step fails there, `dedekind_transfer`); a level-5
+certificate would need its own search and check.
