@@ -76,3 +76,4 @@
 | 2026-11-10 | leeyang_tied_scale |  | **inconclusive** |  | [2026-11-10_leeyang_tied_scale](receipts/2026-11-10_leeyang_tied_scale/) |
 | 2026-11-11 | qi_four_magic |  | **inconclusive** |  | [2026-11-11_qi_four_magic](receipts/2026-11-11_qi_four_magic/) |
 | 2026-11-11 | qi_four_magicW |  | **positive** |  | [2026-11-11_qi_four_magicW](receipts/2026-11-11_qi_four_magicW/) |
+| 2026-11-12 | qi_five_magicW |  | **positive** |  | [2026-11-12_qi_five_magicW](receipts/2026-11-12_qi_five_magicW/) |
