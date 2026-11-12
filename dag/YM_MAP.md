@@ -1,5 +1,8 @@
 # YM_MAP — Yang–Mills, the thesis and rh-lean on one page (2026-11-11)
 
+> **Status (2026-11-12).** Not re-checked against Lean after Tom's review of 2026-11-11 (claims taken from docstrings and
+> stale notes). For what is in Lean use `dag/STATE.md` §4 and `dag/INVENTORY.md`.
+
 Tom 2026-11-11: "write the one map", after "the notes are … not well kept or updated … and scattered". This page indexes
 every file in the repository that bears on the Yang–Mills comparison and says, ingredient by ingredient, what each side
 has and whether the two are joined in Lean. Lean status is what the files compile to; Sage numbers are the thesis's own

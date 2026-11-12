@@ -9,6 +9,10 @@ about the SOURCE trees; the status of anything in this repository is what `lake 
 
 # LIVE PROOF — the map
 
+> **Status (2026-11-12).** The current state is `dag/STATE.md`. §8 below is the live register of negatives (a negative
+> verdict is entered there the same day). §0–§7 are history: snapshots of 2026-10-24 to 10-31 and the map inherited from
+> `new-physics/brandt_bridge` (2026-10-22); their status claims are not current.
+
 ## 0. The clean path (this repository, from 2026-10-25)
 
 > **Current state: `dag/STATE.md` (2026-11-10).** It supersedes the dated summaries in this section (their counts are from
