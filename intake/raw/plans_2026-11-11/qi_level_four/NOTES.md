@@ -108,5 +108,9 @@ kernel decides every one. A first run with 14 processes and 16-piece chunks thra
 Tom's word; four-piece chunks with 5 processes took about 10 minutes.
 
 **What is left on the route:** `WeilCriterionK` (classical, the explicit formula of `L(·, χ₋₄)`), and `PFLevelK n` for
-every `n ≥ 5`. At level 5 the split prime 5 enters with weight 2 (the K3 step fails there, `dedekind_transfer`); a level-5
-certificate would need its own search and check.
+every `n ≥ 5`. At level 5 the split prime 5 sits at the window edge (`A_g(log 5) = 0`); the new term is the prime power 4,
+weight `log 2/2`, so the level-5 kernel is `KQ − log 2 cos(τ log 4)`. The K3 step fails from step 5 (`dedekind_transfer`:
+the prime 5 entering at levels above 5). A level-5 certificate of this file's shape (frequencies `> log 5`, photon
+`Π_{log 5}`) was found numerically on 2026-11-12: `compute/receipts/2026-11-12_qi_five_magicW` (positive; sparse: 14
+frequencies, `Σ|d| = 677`, `c = −0.152`, normalised minimum 0.422 on `[0, 40]`, tail bound 2.55). Its Lean check (this
+folder's checker with `log 5`, `√5` and the new cosine) is not started.
