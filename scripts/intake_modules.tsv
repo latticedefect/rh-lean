@@ -1,0 +1,34 @@
+# scripts/intake_modules.tsv — the intake files that scripts/intake_graph.py compiles as modules into .lake/intake_build/
+# (gitignored) and reads into dag/intake_graph.jsonl. One row per file, in build order (a file after the files it imports).
+# Columns: module (the file's stem; `import <module>` in intake files), source, search (extra search path: `ym` adds
+# .lake/intake_ym/, built by plans_2026-11-11/ym_positivity/build_ym_cluster.sh). The 124 `QiChunk_*` modules that
+# `Cover` imports are built by plans_2026-11-11/qi_level_four/build_chunks.sh and are not rows here.
+module	source	search
+DedekindGaussian	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
+QiChain	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
+LevelFour	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
+Lift	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
+CheckComp	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
+CheckSound	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
+CoverCore	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
+Cover	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
+VitaliLeeYang	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
+BrandtSites	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
+BornFloor	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
+FourD	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
+IharaKM	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
+FiniteMassGap	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
+WeilKernel	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean	ym
+HurwitzWilson	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean	ym
+Prop41	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
+ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
+Gaps	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
+Toeplitz	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
+PhotonRow	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
+Helicity	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
+GoldenResidue	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
+ModeMap	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
+WardSpectral	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
+Superradiance	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean
+KnotsPrimes	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
+NullWindow	intake/raw/plans_2026-11-08/null_window/NullWindow.lean

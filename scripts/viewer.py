@@ -214,13 +214,16 @@ def main():
     except OSError:
         pass
 
-    names = sorted(r['name'] for r in R)
-    idx = {n: i for i, n in enumerate(names)}
     by = {r['name']: r for r in R}
+    # intake theorems (dag/intake_graph.jsonl, written by scripts/intake_graph.py): proved in Lean from intake/, not frozen
+    ipath = P('dag', 'intake_graph.jsonl')
+    IG = sorted((x for x in read_jsonl(ipath) if x['name'] not in by), key=lambda x: x['name']) if os.path.exists(ipath) else []
+    names = sorted(by) + [x['name'] for x in IG]
+    idx = {n: i for i, n in enumerate(names)}
     ix = lambda xs: sorted(idx[x] for x in xs if x in idx)
     nodes = []
     missing_graph = 0
-    for n in names:
+    for n in names[:len(by)]:
         r = by[n]
         g = G.get(n)
         if g is None:
@@ -240,10 +243,34 @@ def main():
             'dp': ix(g['deps']), 'tw': ix(g['twins']), 'df': g['defs'],
             'ar': area_of(g['namespace']), 'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
         })
+    # an intake theorem is used by the intake doors that reach it through intake edges
+    IB = {x['name']: x for x in IG}
+    ub_of = {}
+    for d in (x for x in IG if x['door'] or x['equiv']):
+        seen, st = set(), list(d['intake_deps'])
+        while st:
+            v = st.pop()
+            if v in seen or v not in IB:
+                continue
+            seen.add(v)
+            st += IB[v]['intake_deps']
+        for v in seen:
+            ub_of.setdefault(v, []).append(d['name'])
+    for x in IG:
+        nodes.append({
+            'n': x['name'], 'ns': x['namespace'], 'm': x['module'], 'f': x['source'], 's': '',
+            'o': x['open'], 'd': x['door'], 'e': x['equiv'], 'l': False, 'h': x['hyps'], 'c': x['concl'],
+            'ro': ix(x['reaches_open']), 'ub': ix(ub_of.get(x['name'], [])),
+            'dp': ix(x['deps'] + x['intake_deps']), 'tw': ix(x['twins']), 'df': [],
+            'ar': area_of(x['namespace']), 'en': '', 'rt': '', 'ti': 'intake', 'bp': '', 'src': '',
+            'it': 1, 'ax': x['axioms'],
+        })
     area_report(nodes)
+    sealed_nodes = nodes[:len(by)]
     data = {'areas': AREAS + [OTHER], 'nodes': nodes, 'root': 'RH.riemann_hypothesis',
-            'counts': {'statements': len(nodes), 'edges': sum(len(x['dp']) for x in nodes),
-                       'doors': sum(1 for x in nodes if x['d']), 'open': sum(1 for x in nodes if x['o'])}}
+            'counts': {'statements': len(by), 'intake': len(IG), 'edges': sum(len(x['dp']) for x in nodes),
+                       'doors': sum(1 for x in sealed_nodes if x['d']), 'open': sum(1 for x in sealed_nodes if x['o']),
+                       'intake_doors': sum(1 for x in IG if x['door'])}}
     for x in nodes:   # the page carries the area as an index into data.areas
         x['ar'] = data['areas'].index(x['ar'])
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -252,7 +279,8 @@ def main():
     out = P('dag', 'viewer', 'index.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
-    print(f'viewer: {len(nodes)} statements, {data["counts"]["edges"]} direct edges, {data["counts"]["doors"]} doors, '
+    print(f'viewer: {len(by)} statements + {len(IG)} intake theorems ({data["counts"]["intake_doors"]} intake doors), '
+          f'{data["counts"]["edges"]} direct edges, {data["counts"]["doors"]} doors, '
           f'{data["counts"]["open"]} open; {len(Y)} registry entries; '
           f'{missing_graph} statements missing from graph.jsonl (rerun scripts/graph.lean if > 0); '
           f'wrote dag/viewer/index.html ({os.path.getsize(out) // 1024} KB)')
@@ -269,6 +297,7 @@ TEMPLATE = r'''<!doctype html>
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea;
   --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
   --door:#2a5bd7; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3; --loose:#8a8f98;
+  --intake:#0f766e; --intake-bg:#e6f6f4;
   --edge:#b9bbc0; --edge-hi:#2a5bd7; --shadow:0 1px 2px rgba(0,0,0,.06);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
@@ -278,6 +307,7 @@ TEMPLATE = r'''<!doctype html>
     --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d;
     --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
     --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f; --loose:#80868f;
+    --intake:#5eead4; --intake-bg:#12302c;
     --edge:#4a4f57; --edge-hi:#7aa2ff; --shadow:none;
   }
 }
@@ -318,6 +348,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0;line-height:1.45}
 .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
 .b-loose{color:var(--loose);border-color:var(--loose)}
 .b-rests{color:var(--open);border-color:var(--open)}
+.b-intake{color:var(--intake);background:var(--intake-bg);border-color:var(--intake);border-style:dashed}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;box-shadow:var(--shadow)}
 .card .title{font-family:var(--mono);font-size:13.5px;font-weight:600;word-break:break-all}
 .card .meta{color:var(--muted);font-size:13px;margin:2px 0 6px}
@@ -332,6 +363,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0;line-height:1.45}
 .chip:hover{border-color:var(--accent);text-decoration:none}
 .chip.open{border-color:var(--open);color:var(--open)}
 .chip.door{border-color:var(--door)}
+.chip.intake{border-style:dashed;border-color:var(--intake)}
 .chip.sel{outline:2px solid var(--accent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:700px){.grid2{grid-template-columns:1fr}}
@@ -353,6 +385,7 @@ details{margin:4px 0} summary{cursor:pointer;color:var(--ink)} summary::marker{c
 svg .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
 svg .nd.sealed rect{fill:var(--sealed-bg);stroke:var(--sealed)}
 svg .nd.open rect{fill:var(--open-bg);stroke:var(--open);stroke-width:2}
+svg .nd.intake rect{fill:var(--intake-bg);stroke:var(--intake);stroke-dasharray:5 3}
 svg .nd.door rect{stroke:var(--door);stroke-width:2}
 svg .nd.equiv rect{fill:var(--equiv-bg);stroke:var(--equiv)}
 svg .nd.live rect{stroke-dasharray:0}
@@ -371,6 +404,7 @@ svg .more text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .sw.open{background:var(--open-bg);border-color:var(--open)} .sw.sealed{background:var(--sealed-bg);border-color:var(--sealed)}
 .sw.door{border-color:var(--door);border-width:2px} .sw.equiv{background:var(--equiv-bg);border-color:var(--equiv)}
 .sw.live{border-left:5px solid var(--live)}
+.sw.intake{background:var(--intake-bg);border-color:var(--intake);border-style:dashed}
 #side h2{font-size:15px;font-family:var(--mono);word-break:break-all;margin-top:0}
 #side .sec{margin:14px 0 4px;font-size:12px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 #side .empty{color:var(--muted);font-size:13.5px}
@@ -505,14 +539,14 @@ qEl.addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { 
 qEl.addEventListener('keydown', e => { if (e.key === 'Enter' && qEl.value.trim()) go('search', qEl.value.trim()); });
 
 function chip(i, opts){
-  const x = N[i]; const cls = ['chip']; if (x.o) cls.push('open'); if (x.d || x.e) cls.push('door'); if (SEL === i) cls.push('sel');
+  const x = N[i]; const cls = ['chip']; if (x.o) cls.push('open'); if (x.it) cls.push('intake'); if (x.d || x.e) cls.push('door'); if (SEL === i) cls.push('sel');
   const label = opts && opts.full ? x.n : (opts && opts.label) || x.n;
   cls.push('ar'); if (!inArea(i)) cls.push('dim');
   return `<a href="${viewHash(x.d||x.e?'door':'node', x.n)}" class="${cls.join(' ')}" style="--ac:${acol(x.ar)}" data-i="${i}" title="${esc(x.n)} — ${esc(AREAS[x.ar])}">${esc(label)}</a>`;
 }
 function badges(x){
   let b = '';
-  b += x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
+  b += x.o ? '<span class="badge b-open">open</span>' : x.it ? '<span class="badge b-intake">intake</span>' : '<span class="badge b-sealed">sealed</span>';
   if (x.d) b += '<span class="badge b-door">door</span>';
   if (x.e) b += '<span class="badge b-equiv">≡ RH</span>';
   if (x.l) b += '<span class="badge b-live">live</span>';
@@ -533,8 +567,10 @@ function renderSide(){
   const S = document.getElementById('side');
   if (SEL === null){
     S.innerHTML = `<div class="sec">Details</div><p class="empty">Click any statement to see it here. Double-click (or ⌘/Ctrl-click) opens its own view.</p>
-      <div class="sec">This build</div><p class="note">${D.counts.statements} frozen statements, ${D.counts.edges} direct edges,
-      ${D.counts.doors} doors, ${D.counts.open} open. Status is read from Lean (<code>dag/routes.jsonl</code>, <code>dag/graph.jsonl</code>);
+      <div class="sec">This build</div><p class="note">${D.counts.statements} frozen statements and ${D.counts.intake} intake theorems
+      (${D.counts.intake_doors} intake doors), ${D.counts.edges} direct edges,
+      ${D.counts.doors} doors, ${D.counts.open} open. Status is read from Lean (<code>dag/routes.jsonl</code>, <code>dag/graph.jsonl</code>,
+      <code>dag/intake_graph.jsonl</code>);
       the plain-English lines come from <code>dag/nodes.yaml</code> and carry no status.</p>` + legendHTML();
     return;
   }
@@ -556,7 +592,7 @@ function renderSide(){
     if (x.en) h += `<div class="prose">${prose(x.en)}</div>`;
     if (x.rt) h += `<div class="note" style="margin-top:4px">Route note: ${prose(x.rt)}</div>`;
   }
-  h += `<div class="sec">Status (from Lean)</div><div class="prose">${x.o ? 'Open: its proof uses <code>sorry</code>.' : 'Sealed: its proof is closed.'}
+  h += `<div class="sec">Status (from Lean)</div><div class="prose">${x.o ? 'Open: its proof uses <code>sorry</code>.' : x.it ? `Intake: proved in Lean from <code>${esc(x.f)}</code>, compiled as a module, not frozen. Axioms: <code>${esc(x.ax.join(', '))}</code>.` : 'Sealed: its proof is closed.'}
     ${x.l ? ' On the live path from <code>RH.riemann_hypothesis</code>.' : ''}
     ${orc.length ? `<br>Its proof reaches ${orc.length} open statement${orc.length>1?'s':''}: ` + orc.map(j => chip(j)).join('') : ''}</div>`;
   h += `<div class="sec">Used by routes (${x.ub.length})</div>` + (x.ub.length ? x.ub.map(j => chip(j)).join('') : `<div class="empty">${x.d||x.e ? '—' : 'No route uses it (loose).'}</div>`);
@@ -623,7 +659,7 @@ function drawGraph(el, ids, opts){
   }
   for (const v of ids){
     const x = N[v], [px, py] = xy.get(v);
-    const cls = ['nd', x.o ? 'open' : 'sealed']; if (x.d) cls.push('door'); if (x.e && !x.d) cls.push('equiv'); if (opts.focus === v) cls.push('focus'); if (SEL === v) cls.push('sel'); if (!inArea(v)) cls.push('dim');
+    const cls = ['nd', x.o ? 'open' : x.it ? 'intake' : 'sealed']; if (x.d) cls.push('door'); if (x.e && !x.d) cls.push('equiv'); if (opts.focus === v) cls.push('focus'); if (SEL === v) cls.push('sel'); if (!inArea(v)) cls.push('dim');
     const ns = x.ns.replace(/^RH\./, '');
     s += `<g class="${cls.join(' ')}" data-i="${v}" transform="translate(${px},${py})"><title>${esc(x.n)}${x.o ? ' (open)' : ''} — ${esc(AREAS[x.ar])}</title>
       <rect width="${BW}" height="${BH}" rx="7"/>${x.l ? `<rect class="livebar" x="0" y="0" width="5" height="${BH}" rx="2" style="stroke:none"/>` : ''}<rect class="arbar" x="${BW - 6}" y="0" width="6" height="${BH}" rx="2" fill="${acol(x.ar)}"/>
@@ -642,13 +678,15 @@ const M = () => document.getElementById('main');
 function legendHTML(){
   return `<div class="sec">Legend</div><div class="legend">
     <span><span class="sw open"></span>open (<code>sorry</code>)</span><span><span class="sw sealed"></span>sealed</span>
+    <span><span class="sw intake"></span>intake (proved in Lean from <code>intake/</code>, not frozen)</span>
     <span><span class="sw door"></span>door (concludes RH / leaf / ζ ≠ 0)</span><span><span class="sw equiv"></span>≡ RH (an Iff)</span>
     <span><span class="sw live"></span>live (root reaches it)</span><span><span class="badge b-loose">loose</span> no route uses it</span>
     <span>— edge: “uses”, top uses bottom; dashed = via a vendored copy</span></div>`;
 }
 function vLegend(){
   M().innerHTML = `<h2>Legend and how to read this</h2>
-  <p class="sub">Every box is a frozen statement (one <code>Theorems/Thm_*.lean</code>). An edge A → B means A's statement or proof
+  <p class="sub">Every box is a frozen statement (one <code>Theorems/Thm_*.lean</code>) or, dashed and marked intake, a theorem of an
+  intake file compiled as a module (<code>scripts/intake_graph.py</code>). An edge A → B means A's statement or proof
   uses B, following through solutions, vendored theorems and definitions to the next frozen statement.</p>${legendHTML()}
   <h3>Levels</h3><div class="prose"><p><b>0 · Live path</b>: the root <code>RH.riemann_hypothesis</code> and the chain down to the open inputs it still needs.</p>
   <p><b>1 · Routes</b>: every door (a statement concluding RH, the thesis RH, the leaf, or ζ s ≠ 0), grouped live / rests on open / sealed reduction, with its hypotheses; equivalences with RH listed apart.</p>
