@@ -57,3 +57,11 @@ Two points the thesis's runs do not settle (derivations, not in Lean):
   recorded in the thesis's outputs.
 
 Not frozen; filed in `dag/backlog.tsv`.
+
+## Correction (2026-11-12): the floor is the photon at the wrong angle
+
+The floor above is a fact about the thesis's witness as written, not about Brandt data. The photon's Satake parameter is
+`(q + 1)/(2√q) = cosh(½ log q) > 1`; `arccos` clamps it to `0`, so the thesis counts the photon at frequency `0`. At its
+exact (imaginary) angle the photon contributes `2 M₀(g)²`, the Weil form's own pole term, and `0` on pole-free windows:
+`../../plans_2026-11-12/born_photon/` (`RH.BornPhoton.bornWitnessExact_photon`, standard axioms). So the 10²–10⁶ ratios
+of the thesis's runs do not bear on the Born–Brandt route; the fixed witness has not been measured.

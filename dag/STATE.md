@@ -94,7 +94,7 @@ theorem "hypothesis ⇒ RH" (or `ζ ≠ 0`); its open input is its hypothesis, a
 | folder | what it holds |
 |---|---|
 | `plans_2026-11-11/ihara_km/` | `RH.IharaKM.extended_ihara`, `gKM_det_eq_ihara`, `gKM_unitary`: the Ihara determinant as the Kazakov–Migdal integrand; the Gaussian and Haar integrals not built |
-| `plans_2026-11-11/born_floor/` | the photon floor of the thesis's Born witness (the thesis's runs 307b, 376, 377 put the witness 10²–10⁶ above the Weil form) |
+| `plans_2026-11-11/born_floor/`, `plans_2026-11-12/born_photon/` | the thesis's Born witness has a floor `2ĝ(0)²` (10²–10⁶ above the Weil form in its runs 307b, 376, 377); the floor is the photon clamped by `arccos` to angle 0. At its exact angle the photon's term is `2M₀²`, the Weil form's pole term, `0` on pole-free windows (`RH.BornPhoton.bornWitnessExact_photon`); the fixed witness's cusp part is the open input, not yet measured |
 | `plans_2026-11-11/e8_4d/`, `hurwitz_wilson/` | E8 → 4D against the YM lattice; a Wilson action on the Hurwitz lattice |
 | `plans_2026-11-08/golden_residue/` | the residue of `ζ_{ℚ(√5)}` at `s = 1` is `2 log φ/√5` |
 | `plans_2026-11-08/jacobian_specZ/`, `knots_primes/` | Connes–Consani's two 2026 papers set against the live path |
