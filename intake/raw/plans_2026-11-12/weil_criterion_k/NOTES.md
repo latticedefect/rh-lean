@@ -57,8 +57,8 @@ representation, the same Hadamard/zero-counting chain, the line shift with `Î“â„
   `zeroTransform_re_eq_of_reflect`, `zeroTransform_orbit_partner_re_eq`.
 - These helpers are `private` in the sealed `Solutions/S_RH_Thesis_PhotonFree_exists_photonFree_window_neg.lean`, so
   `WeilCriterionK.lean` imports the thesis modules `RiemannHypothesis.*`, `RHWindow.PhotonFree` from the unit-11 Gate-A layout
-  compiled at the pin in `.lake/unit11/w2/build` (sources `.lake/unit11/w2/src`, the committed thesis copies plus their
-  recorded patches), where they are public. The equalities between the two namings are `rfl`
+  committed as `intake/raw/plans_2026-11-12/thesis_unit11_layout/` (the committed thesis copies plus their recorded patches, checked byte for byte there) and compiled at
+  the pin by its `build.sh` into `.lake/intake_thesis/` (gitignored), where they are public. The equalities between the two namings are `rfl`
   (`zeroTransformK_eq`, `weilFormK_eq`; windows by their three fields).
 - Mathlib (pin): `DirichletCharacter.completedLFunction`, `IsPrimitive.completedLFunction_one_sub`,
   `LFunction_eq_completed_div_gammaFactor`, `LFunction_ne_zero_of_one_le_re`, the conductor API.
@@ -67,7 +67,8 @@ representation, the same Hadamard/zero-counting chain, the line shift with `Î“â„
 
 - `build.sh` compiles `ChiZeroFamily.lean` into `.lake/intake_build_wck/ChiZeroFamily.olean` (gitignored).
 - `test.sh <File>` compiles a file of this folder at the pin with `LEAN_PATH` `+ .lake/intake_build` (the intake modules) `+
-  .lake/intake_build_wck` `+ .lake/unit11/w2/build` (the thesis modules), writing `<File>.out`.
+  .lake/intake_build_wck` `+ .lake/intake_thesis` (the thesis modules, `intake/raw/plans_2026-11-12/thesis_unit11_layout/build.sh`), writing `<File>.out`. On the map: rows `ChiZeroFamily`,
+  `WeilCriterionKBody`, `WeilCriterionK` (search `thesis`) of `scripts/intake_modules.tsv`.
 - **Import clash.** `QiChain`'s imports carry `Vendor/Nov08/Lvl3WeilForm`, which declares the thesis names
   `RiemannHypothesis.primeComb`, â€¦ of `RiemannHypothesis.WeilForm`; the two cannot be imported together (`import
   Vendor.Nov08.Lvl3WeilForm failed, environment already contains 'RiemannHypothesis.primeComb'`). So `WeilCriterionK.lean`

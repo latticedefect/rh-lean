@@ -1,6 +1,6 @@
 -- rh-lean's own. Builds on the thesis modules `RiemannHypothesis.*`, `RHWindow.PhotonFree` (the unit-11 Gate-A layout of
--- intake/raw/thesis_rh/lean_rh_final and intake/raw/plans_2026-10-30/window_doors at the pin, compiled in
--- .lake/unit11/w2/build, where their declarations are public), on `ChiZeroFamily` (this folder, built by `build.sh`) and on
+-- intake/raw/thesis_rh/lean_rh_final and intake/raw/plans_2026-10-30/window_doors, committed as intake/raw/plans_2026-11-12/thesis_unit11_layout/ and compiled
+-- at the pin by its build.sh into .lake/intake_thesis, where their declarations are public), on `ChiZeroFamily` (this folder, built by `build.sh`) and on
 -- the intake `RH.Plans.DedekindGaussian`. `annihilatorPolyBound_sq_le_of_strip` and `far_key_bound_of_strip` are the
 -- thesis's `AnnihilatorTail.annihilatorPolyBound_sq_le` and `ZoneTwoTaper.far_key_bound` with the zero of `ξ` replaced by a
 -- point of the open strip (the proofs read only `0 < Re ρ < 1`); the window argument is the thesis's

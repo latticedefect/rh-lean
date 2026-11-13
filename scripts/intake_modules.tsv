@@ -4,6 +4,7 @@
 #   module   the module name (the file's stem; dotted under `root` for a library file)
 #   source   the intake file
 #   search   `ym` adds .lake/intake_ym/ (built by plans_2026-11-11/ym_positivity/build_ym_cluster.sh) to the search path
+#            `thesis` adds .lake/intake_thesis/ (the thesis modules, built by plans_2026-11-12/thesis_unit11_layout/build.sh)
 #   root     the folder the dotted module name is relative to (default: the file's folder)
 #   aliases  other names intake files import this module by, as `Plans.<date>.<alias>` (the 2026-11-10 layout's names)
 #   imports  modules the file's folder supplied by laying files one after another (its layout_*.sh), added as imports
@@ -110,3 +111,8 @@ TowerLimitRealisation	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisat
 TowerLimitResidue	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
 CertTower	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
 CertTowerGap	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean	
+ChiZeroFamily	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
+WeilCriterionKBody	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
+WeilCriterionK	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean	thesis
+ZetaCounts	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
+WireStacks	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean

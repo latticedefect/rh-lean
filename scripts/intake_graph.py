@@ -7,7 +7,8 @@ compiles the intake files listed in scripts/intake_modules.tsv as modules and re
 edit to intake.
   build  compile each listed file whose module is missing from .lake/intake_build/ (gitignored) or older than its source,
          one at a time: `lake env lean --root=<folder> -o <module>.olean -i <module>.ilean <file>` with .lake/intake_build/
-         (and .lake/intake_ym/ for the rows marked `ym`) on the search path, as each folder's build.sh does.
+         (and .lake/intake_ym/ for the rows marked `ym`, .lake/intake_thesis/ for the rows marked `thesis`) on the search path,
+         as each folder's build.sh does.
          A file whose imports name other intake files the old way (`Plans.<date>.<name>`), name statements that were never
          frozen (`Theorems.Thm_RH_<namespace>_...` with no such file: the intake file declaring that namespace), or that
          needs an import its folder supplied by concatenation (column `imports`), or whose other lines another listed file
@@ -24,6 +25,7 @@ import json, os, re, shlex, subprocess, sys, time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, '.lake', 'intake_build')
 YM = os.path.join(REPO, '.lake', 'intake_ym')
+THESIS = os.path.join(REPO, '.lake', 'intake_thesis')
 WORK = os.path.join(REPO, '.lake', 'intake_graph')
 LAYOUT = os.path.join(REPO, '.lake', 'intake_layout')
 TSV = os.path.join(REPO, 'scripts', 'intake_modules.tsv')
@@ -44,7 +46,7 @@ def rows():
 
 
 def dirs_of(r):
-    return [OUT] + ([YM] if r['search'] == 'ym' else [])
+    return [OUT] + ([YM] if r['search'] == 'ym' else []) + ([THESIS] if r['search'] == 'thesis' else [])
 
 
 def lean(dirs, args, extra_env=None):
@@ -144,6 +146,10 @@ def build():
             continue
         if r['search'] == 'ym' and not os.path.isdir(YM):
             print(f'skipped     {m}: .lake/intake_ym missing (run ym_positivity/build_ym_cluster.sh)', flush=True)
+            failed.append(m)
+            continue
+        if r['search'] == 'thesis' and not os.path.isdir(THESIS):
+            print(f'skipped     {m}: .lake/intake_thesis missing (run plans_2026-11-12/thesis_unit11_layout/build.sh)', flush=True)
             failed.append(m)
             continue
         if lay is None:

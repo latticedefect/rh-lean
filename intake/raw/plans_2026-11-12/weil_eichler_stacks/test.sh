@@ -2,8 +2,8 @@
 # Compiles a file of this folder at the pin as a module into .lake/intake_build_stacks/ (gitignored), with that folder and
 # the prebuilt intake modules of .lake/intake_build/ (built by `/usr/bin/python3 scripts/intake_graph.py build`) on the
 # search path, saving Lean's output beside it as <file>.out.
-# Usage (repository root), in this order: sh intake/raw/plans_2026-11-12/weil_eichler_stacks/test.sh PositiveExponentialSums
-#   then ZetaCounts, then WireStacks.
+# Usage (repository root), in this order: sh intake/raw/plans_2026-11-12/weil_eichler_stacks/test.sh ZetaCounts, then
+#   WireStacks (which imports the intake module StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums).
 set -e
 cd "$(dirname "$0")/../../../.."
 D=intake/raw/plans_2026-11-12/weil_eichler_stacks

@@ -4,6 +4,7 @@ Item 5 of `dag/plans/2026-11-10_wire_routes.md` ("The Stacks module for Weil–E
 row "Weil–Eichler" (doors `pencil_hodge_of_eichler`, `RH.P2M.WeilConjectures.weil_conjectures_curves`, `WireWeil`).
 Every file compiled at the pin (Lean v4.33.1, Mathlib `0df444a`) by `test.sh` into `.lake/intake_build_stacks/`
 (gitignored), with the prebuilt intake modules of `.lake/intake_build/` on the search path; each `.out` is Lean's output.
+`ZetaCounts` and `WireStacks` are rows of `scripts/intake_modules.tsv` (on the map).
 
 ## What the Stacks module provides to the route
 
@@ -22,23 +23,24 @@ matrix), the embedding `φ`, or the doors `eichlerCorrespondence_of_zeta_numerat
 
 ## The port
 
-The Stacks file compiles verbatim at the pin (the `module` system is supported at v4.33.1): `PositiveExponentialSums.lean`
-is a byte copy, no adaptation was needed. One deprecation warning (`tendsto_finset_sum`, line 115), no error.
+The Stacks file compiles verbatim at the pin (the `module` system is supported at v4.33.1), with one deprecation warning
+(`tendsto_finset_sum`, line 115) and no error. It is the intake module `StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums`
+(`intake/raw/axiommath_stacks/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/PositiveExponentialSums.lean`, intake commit
+`19b19453`, itself AxiomMath/Stacks @ `012108f61d7f`, https://github.com/AxiomMath/Stacks, Apache-2.0; sha256
+`1f7a6976613c2a3c3e1fd78263aac6e28b29d5ee96dde4584f0ef0cfeef15107`), a row of `scripts/intake_modules.tsv`; `WireStacks.lean`
+imports it by that name. (This folder first held a byte copy compiled as the module `PositiveExponentialSums`, declaring the
+same names; removed 2026-11-12 so the names are declared once.)
 
 ## Files
 
 | file | what it is |
 |---|---|
-| `PositiveExponentialSums.lean` | byte copy of `intake/raw/axiommath_stacks/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/PositiveExponentialSums.lean` (intake commit `19b19453`), itself AxiomMath/Stacks @ `012108f61d7f` (https://github.com/AxiomMath/Stacks, Apache-2.0); sha256 `1f7a6976613c2a3c3e1fd78263aac6e28b29d5ee96dde4584f0ef0cfeef15107` (both). Module `PositiveExponentialSums` |
 | `ZetaCounts.lean` | lines 33–231 (`Bridge/Zeta.lean`) and 275–395 (`Bridge/ZetaField.lean`) of `Vendor/P2M/Sol/S_WeilConjectures_weil_conjectures_curves.lean` @ `063da8fd` (the vendored solution of `weil_conjectures_curves`), verbatim, `private` kept; imports cut to `Mathlib` and `Vendor.P2M.Definitions.Def_WeilConjectures_zetaFunction`. Appended, rh-lean's own: `RHIntake.ZetaCount.count_eq_of_map_zetaOfCounts_mul`, the copied `cast_count_eq_of_map_zetaOfCounts_mul` at `β = {1, q}` with public names |
-| `WireStacks.lean` | rh-lean's own (`RH.EsTower.WireStacks`): the doors. Imports the two files above, the intake module `EichlerFromRamanujan` (`plans_2026-11-07/weil_deligne/`, commit `589da6b5`) and `Theorems.Thm_RH_P2M_WeilConjectures_weil_conjectures_curves` |
-| `test.sh` | `sh intake/raw/plans_2026-11-12/weil_eichler_stacks/test.sh <File>`, in the order `PositiveExponentialSums`, `ZetaCounts`, `WireStacks` |
-| `*.out` | `PositiveExponentialSums.out` (the deprecation warning), `ZetaCounts.out` (empty: no message), `WireStacks.out` (the axiom lines) |
+| `WireStacks.lean` | rh-lean's own (`RH.EsTower.WireStacks`): the doors. Imports the intake module `StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums`, `ZetaCounts`, the intake module `EichlerFromRamanujan` (`plans_2026-11-07/weil_deligne/`, commit `589da6b5`) and `Theorems.Thm_RH_P2M_WeilConjectures_weil_conjectures_curves` |
+| `test.sh` | `sh intake/raw/plans_2026-11-12/weil_eichler_stacks/test.sh <File>`, in the order `ZetaCounts`, `WireStacks` |
+| `*.out` | `ZetaCounts.out` (empty: no message), `WireStacks.out` (the axiom lines) |
 
-The module `PositiveExponentialSums` declares the same names as the intake module
-`StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums` of `.lake/intake_build/`; the two must not
-be imported into one file. `WireStacks.lean` imports no intake module that imports the Stacks copy (`EichlerFromRamanujan`
-imports only `Theorems.Thm_RH_EsTower_pencil_hodge_of_eichler`).
+`EichlerFromRamanujan` imports only `Theorems.Thm_RH_EsTower_pencil_hodge_of_eichler`.
 
 ## Statements
 

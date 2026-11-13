@@ -1,4 +1,4 @@
-import PositiveExponentialSums
+import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums
 import ZetaCounts
 import EichlerFromRamanujan
 import Theorems.Thm_RH_P2M_WeilConjectures_weil_conjectures_curves
@@ -10,7 +10,7 @@ The doors here conclude `RH.EsTower.EichlerCorrespondence m B primes`, the hypot
 `RH.EsTower.pencil_hodge_of_eichler`, from Eichler–Shimura in point-count form at each Hecke prime `ℓ`, needed only as an
 eventual inequality. The Weil conjectures for curves are applied from `RH.P2M.WeilConjectures.weil_conjectures_curves`
 (no `WeilConjecturesStatement` hypothesis), and the bound from AxiomMath/Stacks' Deligne sign lemma
-`Stacks.EtaleCohomology.norm_le_of_eventually_re_sum_pow_sub_sum_pow_nonneg` (module `PositiveExponentialSums`).
+`Stacks.EtaleCohomology.norm_le_of_eventually_re_sum_pow_sub_sum_pow_nonneg` (module `StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums`).
 
 * `pointCount_eq_frobenius`: `weil_conjectures_curves` in point-count form.
 * `ramanujan_of_pointCount_le`: Ramanujan at one prime from the inequality.
