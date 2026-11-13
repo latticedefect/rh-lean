@@ -399,7 +399,10 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
   cusp form stays inside them. The photon, a = p + 1, lies outside: its pair is √p and 1/√p, and its angle is imaginary. Press
   <b>Flip</b> for the Flow page's flip at the prime p, α ↦ 1/α: each cusp pair trades places with its conjugate without leaving the
   circle, and the photon's √p and 1/√p trade places through it.</p>
-  <div class="seg" id="sseg"></div>
+  <p class="lede">At every prime the cusp pairs lie on |α| = 1, so drawn at true scale every prime's pairs fall on the same circle.
+  <b>Stack the primes</b> gives each prime its own row of the histogram and its own ring on the circle (rings spaced for legibility;
+  on every ring |α| = 1). Stacked, the angles at p = 2 crowd toward the cusp limits and pull in toward Sato–Tate as p grows.</p>
+  <div class="btns" style="margin:0 0 10px"><div class="seg" id="smode" style="margin:0"></div><div class="seg" id="sseg" style="margin:0"></div></div>
   <div class="grid-sat">
     <div class="chart"><svg id="sz" viewBox="0 0 460 296"></svg></div>
     <div class="chart"><svg id="sc" viewBox="0 0 300 296"></svg>
@@ -409,6 +412,17 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
   </div>
   <div class="stats" id="sstats" style="margin-top:12px"></div>
   <div class="card facts" id="sfacts"></div>
+  <h3>Plancherel → Sato–Tate as p grows</h3>
+  <p class="lede">Serre's measure at one prime is Sato–Tate times a factor, μ<sub>p</sub> = (p + 1)/((√p + 1/√p)² − 4cos²θ) ·
+  (2/π) sin²θ. The factor is above 1 near the cusp limits and below 1 in the middle, and it tends to 1 as p grows, so the two laws
+  come together. On the left, the distance of the data to each law at p ≤ 13, and the distance between the two laws themselves out to
+  p = 1009. On the right, the two densities at any prime up to 1009.</p>
+  <div class="grid-sat">
+    <div class="chart"><svg id="cv" viewBox="0 0 460 280"></svg></div>
+    <div class="chart"><svg id="cvd" viewBox="0 0 300 280"></svg>
+      <div class="ctl" style="margin-top:6px"><label>prime p <b id="cvO"></b></label><input type="range" id="cvS" min="0" max="1" step="1" value="0"></div></div>
+  </div>
+  <div class="card facts" id="cvfacts" style="margin-top:12px"></div>
 </section>
 
 <section id="lattice-s">
@@ -740,13 +754,45 @@ function renderFlow(reset){
   $('ffacts').innerHTML = `<div>${note[FF]}</div>`;
 }
 
-let SP = 2;
-function satSeg(){ $('sseg').innerHTML = N.sat.map(r => `<button data-p="${r.p}" class="${r.p === SP ? 'on' : ''}">p = ${r.p}</button>`).join(''); }
+const SPR = N.sat.map(r => r.p), SAT = p => N.sat.find(r => r.p === p);
+let SP = 2, SMODE = 'one', SSEL = new Set(SPR);
+const STd = t => 2 / Math.PI * Math.sin(t) ** 2;
+const PLd = p => t => (p + 1) / ((Math.sqrt(p) + 1 / Math.sqrt(p)) ** 2 - 4 * Math.cos(t) ** 2) * STd(t);
+const selPrimes = () => SMODE === 'one' ? [SP] : SPR.filter(p => SSEL.has(p));
+const crv = (F, px, py, c, dash, w = 2) => `<polyline fill="none" stroke="${c}" stroke-width="${w}"${dash ? ' stroke-dasharray="5 4"' : ''} points="${Array.from({length: 161}, (_, i) => { const t = i / 160 * Math.PI; return px(t).toFixed(1) + ',' + py(F(t)).toFixed(1); }).join(' ')}"/>`;
+function satSeg(){
+  $('smode').innerHTML = [['one', 'One prime'], ['stack', 'Stack the primes']].map(([m, l]) => `<button data-m="${m}" class="${SMODE === m ? 'on' : ''}">${l}</button>`).join('');
+  $('sseg').innerHTML = SPR.map(p => `<button data-p="${p}" class="${(SMODE === 'one' ? p === SP : SSEL.has(p)) ? 'on' : ''}">p = ${p}</button>`).join('');
+}
+function renderRidge(){
+  const ps = selPrimes(), RH = 54, top = 70, H = top + ps.length * RH + 48, px = t => 78 + t / Math.PI * 300;
+  let ym = 2 / Math.PI;
+  ps.forEach(p => { const d = SAT(p), dt = Math.PI / d.h.length; d.h.forEach(c => ym = Math.max(ym, c / (d.n * dt))); for (let i = 0; i <= 100; i++) ym = Math.max(ym, PLd(p)(i / 100 * Math.PI)); });
+  let s = st(456, 12, 'Plancherel μₚ, each row its own p', 'end', 'var(--c-z)') + st(456, 26, 'Sato–Tate (2/π) sin²θ, the same in every row', 'end', 'var(--muted)') +
+    st(456, 40, 'cusp-form angles', 'end', 'var(--c-i)') + st(456, 54, 'cusp limits |a| = 2√p', 'end', 'var(--hz)');
+  ps.forEach((p, k) => { const d = SAT(p), dt = Math.PI / d.h.length, base = top + (k + 1) * RH, py = v => base - v / ym * (RH - 8);
+    s += `<line x1="${px(0)}" y1="${base}" x2="${px(Math.PI)}" y2="${base}" stroke="var(--grid)"/>`;
+    d.h.forEach((c, i) => { const v = c / (d.n * dt); s += `<rect x="${(px(i * dt) + 0.4).toFixed(1)}" y="${py(v).toFixed(1)}" width="${(px(dt) - px(0) - 0.8).toFixed(1)}" height="${(base - py(v)).toFixed(1)}" fill="var(--c-i)" opacity="0.35"/>`; });
+    s += crv(STd, px, py, 'var(--muted)', true, 1.5) + crv(PLd(p), px, py, 'var(--c-z)', false, 2);
+    s += st(70, base - (RH - 8) / 2, 'p = ' + p, 'end', 'var(--ink)');
+    s += `<text x="388" y="${base - RH + 22}" font-size="10.5" fill="var(--muted)" font-family="var(--sans)">to ST ${fx(d.dst)}</text><text x="388" y="${base - RH + 36}" font-size="10.5" fill="var(--c-z)" font-family="var(--sans)">to μₚ ${fx(d.dpl)}</text>`; });
+  const yb = top + ps.length * RH;
+  [0, Math.PI].forEach(t => s += `<line x1="${px(t)}" y1="${top}" x2="${px(t)}" y2="${yb}" stroke="var(--hz)" stroke-width="2"/>`);
+  [[0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']].forEach(([t, l]) => s += st(px(t), yb + 12, l));
+  s += st(px(Math.PI / 2), yb + 36, 'Satake angle θ, where a = 2√p cos θ', 'middle');
+  $('sz').setAttribute('viewBox', `0 0 460 ${H}`);
+  $('sz').innerHTML = s;
+}
 function renderSatake(){
-  const d = N.sat.find(r => r.p === SP), p = SP, nb = d.h.length, dt = Math.PI / nb;
-  const ST = t => 2 / Math.PI * Math.sin(t) ** 2;
-  const PL = t => (p + 1) / ((Math.sqrt(p) + 1 / Math.sqrt(p)) ** 2 - 4 * Math.cos(t) ** 2) * ST(t);
+  if (SMODE === 'stack') renderRidge(); else renderHistOne();
+  renderCircle();
+  renderSatStats();
+  renderSatFacts();
+}
+function renderHistOne(){
+  const d = SAT(SP), p = SP, nb = d.h.length, dt = Math.PI / nb, ST = STd, PL = PLd(p);
   const dens = d.h.map(c => c / (d.n * dt));
+  $('sz').setAttribute('viewBox', '0 0 460 296');
   let ym = Math.max(...dens, 2 / Math.PI); for (let i = 0; i <= 200; i++) ym = Math.max(ym, PL(i / 200 * Math.PI)); ym *= 1.25;
   const px = t => 120 + t / Math.PI * 326, py = v => 244 - v / ym * 200;
   let s = `<line x1="${px(0)}" y1="244" x2="${px(Math.PI)}" y2="244" stroke="var(--muted)"/>`;
@@ -763,14 +809,22 @@ function renderSatake(){
     st(50, 156, 'a = p + 1 = ' + (p + 1), 'middle') + st(50, 174, 'θ = i · ½ log p', 'middle') +
     st(50, 192, '= ' + (0.5 * Math.log(p)).toFixed(4) + ' i', 'middle') + st(50, 214, 'outside the limit', 'middle', 'var(--muted)');
   $('sz').innerHTML = s;
-  renderCircle();
-  $('sstats').innerHTML = [
-    [String(d.n), `cusp-form angles at p = ${p}, over the levels ${N.levels.map(l => l[0]).join(', ')} (dimensions ${N.levels.map(l => l[1]).join(', ')})`],
-    [fx(d.dst), 'Kolmogorov distance to Sato–Tate'],
-    [fx(d.dpl), 'Kolmogorov distance to Plancherel μₚ'],
-    [f2(d.dst / d.dpl, 1) + '×', `closer to μₚ (${esc(N.satrec)}, Part B)`],
-    [d.mx.toFixed(4), `the largest |a|/2√p over the ${d.n} cusp forms: inside the cusp limit 1`],
-  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function renderSatStats(){
+  const lv = `over the levels ${N.levels.map(l => l[0]).join(', ')} (dimensions ${N.levels.map(l => l[1]).join(', ')})`;
+  let rows;
+  if (SMODE === 'one'){ const d = SAT(SP), p = SP;
+    rows = [[String(d.n), `cusp-form angles at p = ${p}, ${lv}`], [fx(d.dst), 'Kolmogorov distance to Sato–Tate'], [fx(d.dpl), 'Kolmogorov distance to Plancherel μₚ'],
+      [f2(d.dst / d.dpl, 1) + '×', `closer to μₚ (${esc(N.satrec)}, Part B)`], [d.mx.toFixed(4), `the largest |a|/2√p over the ${d.n} cusp forms: inside the cusp limit 1`]];
+  } else { const ds = selPrimes().map(SAT), a = ds[0], b = ds[ds.length - 1], dpl = ds.map(d => d.dpl);
+    rows = [[`${a.n} each`, `cusp-form angles at each of ${ds.length} primes, ${lv}`],
+      [`${fx(a.dst)} → ${fx(b.dst)}`, `distance to Sato–Tate from p = ${a.p} to p = ${b.p}: it falls as p grows`],
+      [`${fx(Math.min(...dpl))} – ${fx(Math.max(...dpl))}`, 'distance to Plancherel μₚ at every p: it stays flat'],
+      [Math.max(...ds.map(d => d.mx)).toFixed(4), 'the largest |a|/2√p over all of them: inside the cusp limit 1']];
+  }
+  $('sstats').innerHTML = rows.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function renderSatFacts(){
   const be = recOf('2026-11-12_born_exact');
   $('sfacts').innerHTML = facts([
     ['The flip of the Flow page is the mirror w ↦ D/2 − w of rung D, which fixes exactly the corner line Re w = D/4; at the prime p it is α ↦ 1/α. The photon part of a theta function of rank D is ζ(w)ζ(w − m), m = D/2 − 1, so its prime p has eigenvalue σ<sub>m</sub>(p) and normalised pair p<sup>±m/2</sup>. The Brandt modules’ theta series come from rank-4 lattices (the norm forms of quaternion ideals): D = 4, m = 1, the photon σ₁(p) = p + 1 and its pair √p, 1/√p', ['RH.FoldOrbits.re_rungRefl', 'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.eis_dirichlet']],
@@ -783,8 +837,26 @@ function renderSatake(){
 }
 
 let SFP = 0, SPLAY = 0, SLOOP = 0, SLOOPON = false;  // SFP ∈ [0, 1]: how far the flip α ↦ 1/α has turned
-function renderCircle(){
-  const d = N.sat.find(r => r.p === SP), p = SP, e = 1 - 2 * SFP, cx = 150, cy = 136, U = 72;
+function renderCircle(){ if (SMODE === 'stack') renderRings(); else renderCircleOne(); }
+function renderRings(){
+  const ps = selPrimes(), n = ps.length, e = 1 - 2 * SFP, cx = 150, cy = 130, R0 = 36, R1 = 96;
+  let c = `<line x1="14" y1="${cy}" x2="286" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="14" x2="${cx}" y2="246" stroke="var(--grid)"/>`;
+  ps.forEach((p, k) => { const R = n === 1 ? 72 : R0 + (R1 - R0) * k / (n - 1), d = SAT(p);
+    c += `<circle cx="${cx}" cy="${cy}" r="${R.toFixed(1)}" fill="none" stroke="var(--hz)" stroke-width="1.3"/>`;
+    let path = '';
+    d.a.forEach(t => [t, -t].forEach(th => { const x = cx + R * Math.cos(th * e), y = cy - R * Math.sin(th * e); path += `M${(x - 1.6).toFixed(1)} ${y.toFixed(1)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0`; }));
+    c += `<path d="${path}" fill="var(--c-i)" opacity="0.28"/>`;
+    const phi = n === 1 ? 0 : ((n - 1) / 2 - k) * 0.14, g = 7 * 0.5 * Math.log(p) * e, ro = R + g, ri = R - g;
+    c += `<circle cx="${(cx + ro * Math.cos(phi)).toFixed(1)}" cy="${(cy - ro * Math.sin(phi)).toFixed(1)}" r="3.6" fill="var(--test)"/>`;
+    c += `<circle cx="${(cx + ri * Math.cos(phi)).toFixed(1)}" cy="${(cy - ri * Math.sin(phi)).toFixed(1)}" r="3.2" fill="var(--panel)" stroke="var(--test)" stroke-width="1.5"/>`;
+    c += `<text x="${cx + 3}" y="${(cy - R - 3).toFixed(1)}" font-size="9.5" fill="var(--ink)" font-family="var(--sans)">${p}</text>`; });
+  c += st(cx, 250, `one ring per prime, p = ${ps[0]} innermost`, 'middle', 'var(--hz)') + st(cx, 266, 'on every ring |α| = 1', 'middle', 'var(--hz)') +
+    st(cx, 282, 'photons on their own rays: √p ●, 1/√p ○', 'middle', 'var(--test)');
+  $('sc').innerHTML = c;
+  $('sflipcap').textContent = SFP === 0 ? '' : SFP === 1 ? 'flipped at every prime: √p and 1/√p have traded places, and each cusp pair with its conjugate' : 'flipping…';
+}
+function renderCircleOne(){
+  const d = SAT(SP), p = SP, e = 1 - 2 * SFP, cx = 150, cy = 136, U = 72;
   const at = (la, th) => { const r = U * (1 + 0.5 * la * e); return [cx + r * Math.cos(th * e), cy - r * Math.sin(th * e)]; };  // α^(1−2t), α = e^(la + iθ)
   let c = `<line x1="14" y1="${cy}" x2="286" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="18" x2="${cx}" y2="254" stroke="var(--grid)"/>`;
   c += `<circle cx="${cx}" cy="${cy}" r="${U}" fill="none" stroke="var(--hz)" stroke-width="2"/>`;
@@ -813,6 +885,48 @@ $('sloop').addEventListener('click', () => { if (SLOOPON){ stopLoop(); return; }
   const t0 = performance.now() - Math.acos(1 - 2 * SFP) / Math.PI * 1800; let last = 0;
   const step = now => { if (now - last > 33){ last = now; SFP = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 1800); renderCircle(); } if (SLOOPON) SLOOP = requestAnimationFrame(step); };
   SLOOP = requestAnimationFrame(step); });
+
+// Plancherel → Sato–Tate: the two laws from their definitions; the data's distances from the receipt
+const PR1009 = (() => { const a = []; for (let n = 2; n <= 1009; n++) if (isPrime(n)) a.push(n); return a; })();
+function lawDist(p){ const M = 800, h = Math.PI / M, F = PLd(p); let a = 0, b = 0, vP = F(0), vS = 0; const fp = [], fs = [];
+  for (let i = 1; i <= M; i++){ const t = i * h, nP = F(t), nS = STd(t); a += (vP + nP) / 2 * h; b += (vS + nS) / 2 * h; fp.push(a); fs.push(b); vP = nP; vS = nS; }
+  let m = 0; for (let i = 0; i < M; i++) m = Math.max(m, Math.abs(fp[i] / a - fs[i] / b)); return m; }
+let LAWD = null;
+function renderConv(){
+  if (!LAWD) LAWD = PR1009.map(p => [p, lawDist(p)]);
+  const lx0 = Math.log10(2), lx1 = Math.log10(1009), px = v => 64 + (Math.log10(v) - lx0) / (lx1 - lx0) * 376;
+  const ymax = Math.max(...N.sat.map(r => r.dst), LAWD[0][1]) * 1.15, py = y => 232 - y / ymax * 190;
+  let s = `<rect x="${px(2)}" y="42" width="${(px(13) - px(2)).toFixed(1)}" height="190" fill="var(--soft)"/>` + st((px(2) + px(13)) / 2, 52, 'the data, p ≤ 13', 'middle');
+  for (let y = 0; y <= ymax + 1e-9; y += 0.02) s += `<line x1="64" y1="${py(y).toFixed(1)}" x2="440" y2="${py(y).toFixed(1)}" stroke="var(--grid)"/>` + st(58, py(y), y.toFixed(2), 'end');
+  [2, 3, 5, 10, 30, 100, 300, 1000].forEach(v => s += st(px(v), 246, v));
+  s += st(252, 268, 'prime p, log scale', 'middle');
+  s += `<polyline fill="none" stroke="var(--ink)" stroke-width="1.6" points="${LAWD.map(([p, v]) => px(p).toFixed(1) + ',' + py(v).toFixed(1)).join(' ')}"/>`;
+  N.sat.forEach(r => { s += `<circle cx="${px(r.p).toFixed(1)}" cy="${py(r.dst).toFixed(1)}" r="4.5" fill="var(--c-i)"/><circle cx="${px(r.p).toFixed(1)}" cy="${py(r.dpl).toFixed(1)}" r="4.5" fill="var(--c-z)"/>`; });
+  s += st(440, 12, 'between the two laws, from their definitions', 'end', 'var(--ink)') + st(440, 26, 'data to Sato–Tate', 'end', 'var(--c-i)') + st(440, 40, 'data to Plancherel μₚ', 'end', 'var(--c-z)');
+  $('cv').innerHTML = s;
+  $('cvS').max = PR1009.length - 1;
+  renderConvD();
+  const a = SAT(SPR[0]), b = SAT(SPR[SPR.length - 1]), dpl = N.sat.map(r => r.dpl), last = LAWD[LAWD.length - 1];
+  $('cvfacts').innerHTML = facts([
+    [`At one fixed prime the angles of the Hecke eigenforms of growing level follow μₚ (Serre, 1997). The data does: its distance to μₚ stays between ${fx(Math.min(...dpl))} and ${fx(Math.max(...dpl))}, while its distance to Sato–Tate falls from ${fx(a.dst)} at p = ${a.p} to ${fx(b.dst)} at p = ${b.p}, close to the distance between the two laws (the line), which is ${fx(LAWD[0][1])} at p = 2 and ${fx(LAWD[PR1009.indexOf(13)][1])} at p = 13`, []],
+    [`The factor is (p + 1)/(p − 2 + 1/p) at the cusp limits and (p + 1)/(p + 2 + 1/p) at θ = π/2: at small p the angles crowd toward the limits, and both values tend to 1. At p = ${last[0]} the two laws are ${fx(last[1])} apart; p times the distance goes from ${f2(2 * LAWD[0][1], 3)} at p = 2 to ${f2(last[0] * last[1], 3)} at p = ${last[0]}, so the laws come together like 1/p`, []],
+    ['Sato–Tate the other way round, one form with p varying, is the theorem of Barnet-Lamb, Geraghty, Harris and Taylor (2011); the Flow page draws it for Δ. Neither law is in Lean here; the curves are their definitions', []],
+  ]);
+}
+function renderConvD(){
+  const p = PR1009[+$('cvS').value], F = PLd(p), px = t => 40 + t / Math.PI * 246;
+  let ym = 2 / Math.PI; for (let i = 0; i <= 160; i++) ym = Math.max(ym, F(i / 160 * Math.PI)); ym *= 1.12;
+  const py = v => 232 - v / ym * 180;
+  let s = `<line x1="${px(0)}" y1="232" x2="${px(Math.PI)}" y2="232" stroke="var(--muted)"/>`;
+  [[0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']].forEach(([t, l]) => s += st(px(t), 246, l));
+  [0, Math.PI].forEach(t => s += `<line x1="${px(t)}" y1="52" x2="${px(t)}" y2="232" stroke="var(--hz)" stroke-width="2"/>`);
+  s += crv(STd, px, py, 'var(--muted)', true) + crv(F, px, py, 'var(--c-z)', false);
+  const lo = (p + 1) / (p + 2 + 1 / p), hi = (p + 1) / (p - 2 + 1 / p), dist = LAWD[PR1009.indexOf(p)][1];
+  s += st(163, 14, `factor ${lo.toFixed(4)} at π/2 … ${hi.toFixed(4)} at the limits`, 'middle') + st(163, 32, `the two laws are ${fx(dist)} apart`, 'middle');
+  s += st(163, 268, 'μₚ (solid) against Sato–Tate (dashed)', 'middle');
+  $('cvd').innerHTML = s;
+  $('cvO').textContent = p + (SPR.includes(p) ? ', with data above' : ', definition only');
+}
 
 const LK = {u: 'var(--ink)', s: 'var(--hz)', n: 'var(--test)', r: 'var(--orb)', c: 'var(--muted)'};
 const sqr = n => { const r = Math.round(Math.sqrt(n)); return r * r === n ? r : 0; };
@@ -871,9 +985,13 @@ function renderRoutes(){
 
 flowSeg(); satSeg();
 $('fseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; FF = b.dataset.f; flowSeg(); renderFlow(true); });
-$('sseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SP = +b.dataset.p; satSeg(); renderSatake(); });
+$('sseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = +b.dataset.p;
+  if (SMODE === 'one') SP = p; else if (SSEL.has(p) && SSEL.size > 1) SSEL.delete(p); else SSEL.add(p);
+  satSeg(); renderSatake(); });
+$('smode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SMODE = b.dataset.m; satSeg(); renderSatake(); });
+$('cvS').addEventListener('input', renderConvD);
 $('fS').addEventListener('input', () => renderFlow(false));
-renderLevels(); renderFlow(true); renderSatake(); renderLattices(); renderRoutes();
+renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderLattices(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
