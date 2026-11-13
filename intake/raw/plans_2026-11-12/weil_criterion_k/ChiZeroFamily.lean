@@ -14,12 +14,12 @@ states the same shape for `weilFormChi`:
 * `ChiZeroFamily`: a family of points of the open strip `0 < Re < 1` with multiplicities, summable against `‖ρ‖⁻²`, whose
   zero transforms sum to `weilFormChi x g` on every window. This is all the window argument uses about `L(·, χ₋₄)`.
 * `ExplicitFormulaChi`: the Weil explicit formula of the completed `Λ(s, χ₋₄)` in this normalisation, over its zeros
-  counted by `analyticOrderNatAt`, with the summability of `m_ρ/‖ρ‖²` (the open input of the route).
+  counted by `analyticOrderNatAt`, with the summability of `m_ρ/‖ρ‖²`.
 * `lZero_re_pos`, `lZero_re_lt_one`: every zero of `Λ(·, χ₋₄)` lies in `0 < Re < 1` (Mathlib's nonvanishing on
   `Re ≥ 1` and the functional equation of the primitive character); with them `chiZeroFamily_of_explicitFormulaChi`
   turns `ExplicitFormulaChi` into a `ChiZeroFamily`.
 
-No hypothesis on where the zeros of `L(·, χ₋₄)` lie inside the strip is made anywhere.
+None of these statements places the zeros of `L(·, χ₋₄)` inside the strip.
 -/
 
 set_option autoImplicit false
@@ -60,9 +60,8 @@ def lDivisor (u : ℂ) : ℕ := analyticOrderNatAt (DirichletCharacter.completed
 
 /-- **The explicit formula of `L(·, χ₋₄)` in the thesis normalisation**: `Σ_ρ m_ρ/‖ρ‖² < ∞` over the zeros of
 `Λ(·, χ₋₄)`, and on every window `g` at every level `x > 1`, `weilFormChi x g = Σ_ρ m_ρ Re Z_g(ρ)` with the sum absolutely
-convergent. Proof path: the one input `WeilCriterionK` needs beyond the thesis; it is the classical Weil explicit formula of
-an odd primitive character (archimedean kernel `Re ψ(¾ + iτ/2) + log 4 − log π`, no pole term) and says nothing about where
-the zeros lie in the strip. -/
+convergent. Proof path: the hypothesis of `weilCriterionK_of_explicitFormulaChi`, the zero side of `weilFormChi` (no pole
+term; archimedean kernel `archKernelChi`); it does not constrain where the zeros lie in the strip. -/
 def ExplicitFormulaChi : Prop :=
   Summable (fun u : LZeros => (lDivisor u.val : ℝ) / ‖u.val‖ ^ 2) ∧
   ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g →

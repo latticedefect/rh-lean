@@ -756,7 +756,7 @@ theorem weilCriterionK_of_explicitFormulaChi (h : ExplicitFormulaChi) :
 
 /-- **The `ℚ(i)` door with `WeilCriterionK` discharged.** `ExplicitFormulaChi` and `PFLevelK` at every level `x > 1` give
 Mathlib's RH: a zero of `ζ` with `½ < Re < 1` is an off-line zero of `ξ`, whose window is negative for `weilFormK`.
-Proof path: the route's door; its open inputs are `ExplicitFormulaChi` and the levels. -/
+Proof path: the `ℚ(i)` route's door; its hypotheses are `ExplicitFormulaChi` and the levels. -/
 theorem riemannHypothesis_of_pfLevelK_of_explicitFormulaChi (hEF : ExplicitFormulaChi)
     (hPF : ∀ x : ℝ, 1 < x → PFLevelK x) : _root_.RiemannHypothesis := by
   have hW := weilCriterionK_of_explicitFormulaChi hEF
