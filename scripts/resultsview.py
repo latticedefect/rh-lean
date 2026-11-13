@@ -34,6 +34,8 @@ NAMED = [
     'RH.Stitch.TransferStep.widen_core_ge_three', 'RH.Stitch.TransferStep.widen_core_two',
     'RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves', 'RH.FillM8.BrandtCert.ramanujan_sq',
     'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.eis_dirichlet',
+    'RH.Thesis.PackingMass.eichler41', 'RH.Thesis.PackingMass.eichler83', 'RH.Thesis.PackingMass.eichler167',
+    'RH.DLadder.thetaE8MF_eq_E4', 'RH.DLadder.ZE8_eq_zeta',
 ]
 INTAKE = {
     'RH.KerrModeMap.omega_real_iff': f'{I}/kerr_superradiance/ModeMap',
@@ -83,7 +85,17 @@ NODOOR = {
     'HurwitzWilson': "a Wilson action on the Hurwitz lattice",
 }
 BORN = ['RH.BornPhoton.satakeU_photon', 'RH.BornPhoton.imFreq_photon', 'RH.BornPhoton.old_photon_angle',
-        'RH.BornPhoton.termExact_photon', 'RH.BornPhoton.weilForm_pole_split', 'RH.BornPhoton.bornWitnessExact_photon_poleFree']
+        'RH.BornPhoton.termExact_photon', 'RH.BornPhoton.weilForm_pole_split', 'RH.BornPhoton.bornWitnessExact_photon_poleFree',
+        'RHIntake.EichlerRam.satake_add_conj', 'RHIntake.EichlerRam.satake_mul_conj', 'RHIntake.EichlerRam.norm_satake',
+        'RH.Plans.DedekindGaussian.chi4_two', 'RH.Plans.DedekindGaussian.chi4_three']
+BE = 'compute/receipts/2026-11-12_born_exact'
+
+
+def brandt_dim(p):
+    """Eichler's class number of the definite quaternion algebra ramified at the prime p > 3 (standard)."""
+    c4 = 1 if p % 4 == 1 else -1
+    c3 = 1 if p % 3 == 1 else -1
+    return Fraction(p - 1, 12) + Fraction(1, 4) * (1 - c4) + Fraction(1, 3) * (1 - c3)
 RECEIPTS12 = [
     ('2026-11-11_qi_four_magic', 'ℚ(i) level 4', "LP certificates (far cosines and the photon kernel): not enough for a proof"),
     ('2026-11-11_qi_four_magicW', 'ℚ(i) level 4', "a weighted certificate; the Lean proof pfLevelK_four is built on it"),
@@ -189,10 +201,17 @@ def nov12(R):
             h[min(nb - 1, int(a / math.pi * nb))] += 1
         sat.append({'p': p, 'n': len(ang), 'h': h, 'dst': row['D_ST'], 'dpl': row['D_PL'], 'mx': mx,
                     'a': [round(a, 3) for a in sorted(ang)]})
+    with open(P(BE, 'data', 'eigs.json'), encoding='utf-8') as f:
+        dims = {int(r['p']): int(r['dim']) for r in json.load(f)['eigs']}
+    for r in B:
+        dims.setdefault(int(r['N']), int(r['dim']))
+    bad = [p for p, d in dims.items() if brandt_dim(p) != d]
+    assert not bad, f'measured Brandt dimensions off the formula: {bad}'
     rec = [{'r': d, 'v': vline(f'{RC}/{d}'), 'b': b, 'w': w} for d, b, w in RECEIPTS12]
     return ({'mods': mods, 'live': live, 'ix': ix, 'cards': cards, 'nodoor': nodoor, 'rec': rec, 'flow': flow,
              'zt': zt, 'qi': qi, 'w3': w3, 'ylo': math.floor(math.log10(min(lams))), 'yhi': math.ceil(math.log10(max(lams))),
-             'sat': sat, 'levels': [[int(r['N']), int(r['dim'])] for r in B], 'satrec': name(BL2)}, sealed)
+             'sat': sat, 'levels': [[int(r['N']), int(r['dim'])] for r in B], 'satrec': name(BL2),
+             'dims': sorted([p, d] for p, d in dims.items()), 'dimrec': [name(BE), name(BL2)]}, sealed)
 
 
 def verdict(rec):
@@ -344,6 +363,7 @@ h3{font-size:16px;margin:22px 0 8px;font-weight:650}
 .btn.on{background:var(--ink);color:var(--bg)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
 canvas.t3{display:block;width:100%;aspect-ratio:1/0.9;touch-action:none;cursor:grab}
+canvas.clock{display:block;width:100%;aspect-ratio:1/1}
 .card b.t{display:block;font-size:15px;margin:0 0 4px}
 .card .row{font-size:13.5px;margin:8px 0 0}
 .card .row>i{font-style:normal;color:var(--muted);font-size:12.5px}
@@ -358,7 +378,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>New results</h1>
-  <nav><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
+  <nav><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#mod12-s">Mod 12</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -454,6 +474,29 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
   </div>
   <p class="cap" id="llegend"></p>
   <div class="tw" style="margin-top:12px"><table class="dict sm" id="ftab"></table></div>
+</section>
+
+<section id="mod12-s">
+  <h2>Mod 12: the two cycles together</h2>
+  <p class="lede">The order-2 cycle's field ℚ(i) reads a prime through p mod 4 (split if 1, inert if 3); the order-3 cycle's field
+  ℚ(√−3) through p mod 3 (split if 1, inert if 2). Together that is p mod 12 = (p mod 4, p mod 3), the lattice ℤ/4 × ℤ/3 on the
+  right, one cell per class. Every prime above 3 lands in one of four cells, 1, 5, 7, 11: split in both fields, in ℚ(i) only,
+  in ℚ(√−3) only, in neither. The clock puts each prime at its hour, at radius √p, along the spiral of 12 numbers per turn.
+  Slide the count up to a million.</p>
+  <div class="controls"><div class="ctl"><label>primes up to <b id="mO"></b></label><input type="range" id="mS" min="0" max="8" step="1" value="4"></div></div>
+  <div class="grid-sat">
+    <div class="chart"><canvas class="clock" id="mclock" aria-label="the primes on a 12-hour clock, coloured by their splitting in ℚ(i) and ℚ(√−3)"></canvas></div>
+    <div class="chart"><svg id="mgrid" viewBox="0 0 322 330"></svg><p class="cap">ℤ/12 = ℤ/4 × ℤ/3: rows p mod 4, columns p mod 3;
+    each cell holds the residue, its splitting and its prime count</p></div>
+  </div>
+  <div class="tw" style="margin-top:12px"><table class="dict sm" id="mtab"></table></div>
+  <h3>The Brandt dimension sees both cycles</h3>
+  <p class="lede">The dimension of the Brandt module at the prime p is Eichler's class number h(p) = (p − 1)/12 + ¼(1 − χ₋₄(p)) +
+  ⅓(1 − χ₋₃(p)). The ¼ term is the order-2 point i, the ⅓ term the order-3 point ρ, and p mod 12 picks them: 0, ⅔, ½ or 7/6 on
+  top of (p − 1)/12. The dots are every prime to 5100 on its lane; the rings are the dimensions measured in the receipts' Brandt
+  modules.</p>
+  <div class="chart"><svg id="mdim" viewBox="0 0 680 260"></svg></div>
+  <div class="card facts" id="mfacts" style="margin-top:12px"></div>
 </section>
 
 <section id="routes-s">
@@ -843,6 +886,7 @@ function renderSatStats(){
 function renderSatFacts(){
   const be = recOf('2026-11-12_born_exact');
   $('sfacts').innerHTML = facts([
+    ['How + and − are modelled: each cusp form gives a pair, α = e<sup>+iθ</sup> (amber) and its conjugate ᾱ = e<sup>−iθ</sup> (blue). Its eigenvalue λ is real, so the pair satisfies α + ᾱ = λ and αᾱ = ℓ, |α| = √ℓ (divided by √ℓ, the unit circle). Every +θ has its −θ: the picture is a mirror image across the real axis, with no handedness, and the flip α ↦ 1/α swaps the colours. The histogram folds ±θ into [0, π]', ['RHIntake.EichlerRam.satake_add_conj', 'RHIntake.EichlerRam.satake_mul_conj', 'RHIntake.EichlerRam.norm_satake']],
     ['The flip of the Flow page is the mirror w ↦ D/2 − w of rung D, which fixes exactly the corner line Re w = D/4; at the prime p it is α ↦ 1/α. The photon part of a theta function of rank D is ζ(w)ζ(w − m), m = D/2 − 1, so its prime p has eigenvalue σ<sub>m</sub>(p) and normalised pair p<sup>±m/2</sup>. The Brandt modules’ theta series come from rank-4 lattices (the norm forms of quaternion ideals): D = 4, m = 1, the photon σ₁(p) = p + 1 and its pair √p, 1/√p', ['RH.FoldOrbits.re_rungRefl', 'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.eis_dirichlet']],
     ['The cusp limit at p = 2, in Lean on the certified Brandt levels: an eigenvalue λ of B₂ orthogonal to the photon (the mass vector) has (λ/√2)² ≤ 4, that is |λ| ≤ 2√2, from the level’s Ramanujan certificate; λ/√2 is then a Lee–Yang site', ['RH.BrandtSites.brandtCert_site_sq_le_four', 'RH.FillM8.BrandtCert.ramanujan_sq']],
     ['The photon is the eigenvalue p + 1 = 2√p cosh(½ log p): its Satake parameter is cosh(½ log p) > 1, an imaginary angle, frequency i/2', ['RH.BornPhoton.satakeU_photon', 'RH.BornPhoton.imFreq_photon']],
@@ -859,9 +903,8 @@ function renderRings(){
   let c = `<line x1="14" y1="${cy}" x2="286" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="14" x2="${cx}" y2="246" stroke="var(--grid)"/>`;
   ps.forEach((p, k) => { const R = n === 1 ? 72 : R0 + (R1 - R0) * k / (n - 1), d = SAT(p);
     c += `<circle cx="${cx}" cy="${cy}" r="${R.toFixed(1)}" fill="none" stroke="var(--hz)" stroke-width="1.3"/>`;
-    let path = '';
-    d.a.forEach(t => [t, -t].forEach(th => { const x = cx + R * Math.cos(th * e), y = cy - R * Math.sin(th * e); path += `M${(x - 1.6).toFixed(1)} ${y.toFixed(1)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0`; }));
-    c += `<path d="${path}" fill="var(--c-i)" opacity="0.28"/>`;
+    const pth = sg => d.a.map(t => { const th = sg * t, x = cx + R * Math.cos(th * e), y = cy - R * Math.sin(th * e); return `M${(x - 1.6).toFixed(1)} ${y.toFixed(1)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0`; }).join('');
+    c += `<path d="${pth(1)}" fill="var(--c-i)" opacity="0.28"/><path d="${pth(-1)}" fill="var(--c-z)" opacity="0.28"/>`;
     const phi = n === 1 ? 0 : ((n - 1) / 2 - k) * 0.14, g = 7 * 0.5 * Math.log(p) * e, ro = R + g, ri = R - g;
     c += `<circle cx="${(cx + ro * Math.cos(phi)).toFixed(1)}" cy="${(cy - ro * Math.sin(phi)).toFixed(1)}" r="3.6" fill="var(--test)"/>`;
     c += `<circle cx="${(cx + ri * Math.cos(phi)).toFixed(1)}" cy="${(cy - ri * Math.sin(phi)).toFixed(1)}" r="3.2" fill="var(--panel)" stroke="var(--test)" stroke-width="1.5"/>`;
@@ -876,9 +919,8 @@ function renderCircleOne(){
   const at = (la, th) => { const r = U * (1 + 0.5 * la * e); return [cx + r * Math.cos(th * e), cy - r * Math.sin(th * e)]; };  // α^(1−2t), α = e^(la + iθ)
   let c = `<line x1="14" y1="${cy}" x2="286" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="18" x2="${cx}" y2="254" stroke="var(--grid)"/>`;
   c += `<circle cx="${cx}" cy="${cy}" r="${U}" fill="none" stroke="var(--hz)" stroke-width="2"/>`;
-  let path = '';
-  d.a.forEach(t => [t, -t].forEach(th => { const [x, y] = at(0, th); path += `M${(x - 2.2).toFixed(1)} ${y.toFixed(1)}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0`; }));
-  c += `<path d="${path}" fill="var(--c-i)" opacity="0.32"/>`;
+  const pth = sg => d.a.map(t => { const [x, y] = at(0, sg * t); return `M${(x - 2.2).toFixed(1)} ${y.toFixed(1)}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0`; }).join('');
+  c += `<path d="${pth(1)}" fill="var(--c-i)" opacity="0.32"/><path d="${pth(-1)}" fill="var(--c-z)" opacity="0.32"/>`;
   c += `<circle cx="${cx + U}" cy="${cy}" r="7" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/>`;
   const L = 0.5 * Math.log(p), po = at(L, 0), pi = at(-L, 0);
   c += `<circle cx="${po[0].toFixed(1)}" cy="${cy}" r="5" fill="var(--test)"/><circle cx="${pi[0].toFixed(1)}" cy="${cy}" r="5" fill="none" stroke="var(--test)" stroke-width="2"/>`;
@@ -886,7 +928,7 @@ function renderCircleOne(){
   c += st(po[0] + (outer ? 3 : -3), cy - 14, '√p', outer ? 'start' : 'end', 'var(--test)') + st(pi[0] + (outer ? -3 : 3), cy - 14, '1/√p', outer ? 'end' : 'start', 'var(--test)');
   c += st(cx + U - 8, cy + 22, 'angle 0: the old clamp', 'middle', 'var(--muted)');
   c += st(cx, cy - U - 14, 'cusp limit |α| = 1', 'middle', 'var(--hz)') +
-    st(cx, cy + U + 22, `${d.n} cusp pairs e<tspan baseline-shift="super" font-size="9">±iθ</tspan> on it`, 'middle', 'var(--c-i)') +
+    st(cx, cy + U + 22, `${d.n} pairs: e<tspan baseline-shift="super" font-size="9">+iθ</tspan> amber, e<tspan baseline-shift="super" font-size="9">−iθ</tspan> blue`, 'middle', 'var(--c-i)') +
     st(cx, cy + U + 40, 'photon pair √p (filled), 1/√p (ring)', 'middle', 'var(--test)');
   $('sc').innerHTML = c;
   $('sflipcap').textContent = SFP === 0 ? '' : SFP === 1 ? 'flipped: √p and 1/√p have traded places, and each cusp pair with its conjugate' : 'flipping…';
@@ -985,8 +1027,8 @@ function draw3dS(){
   N.sat.forEach(d => { const y = H(d.p), L = 0.5 * Math.log(d.p), ro = 1 + 0.5 * L * e, ri = 1 - 0.5 * L * e;
     g.setLineDash([3, 4]); g.globalAlpha = 0.35; g.strokeStyle = test; g.lineWidth = 1; poly(g, circ(ro, y)); poly(g, circ(ri, y));
     g.setLineDash([]); g.globalAlpha = 1; g.strokeStyle = hz; g.lineWidth = 1.5; poly(g, circ(1, y));
-    g.fillStyle = ci; g.globalAlpha = 0.3;
-    d.a.forEach(t => [t, -t].forEach(th => { const [u, v] = pt(1, th * e, y); g.fillRect(u - 1.1, v - 1.1, 2.2, 2.2); }));
+    g.globalAlpha = 0.3;
+    [[1, ci], [-1, cssv('--c-z')]].forEach(([sg, fc]) => { g.fillStyle = fc; d.a.forEach(t => { const [u, v] = pt(1, sg * t * e, y); g.fillRect(u - 1.1, v - 1.1, 2.2, 2.2); }); });
     g.globalAlpha = 1; g.fillStyle = ink; const [lu, lv] = pt(1.3, Math.PI, y); g.fillText('p = ' + d.p, lu - 44, lv + 4);
     outer.push(pt(ro, 0, y)); inner.push(pt(ri, 0, y)); });
   g.strokeStyle = test; g.lineWidth = 2; poly(g, outer); poly(g, inner);
@@ -1015,6 +1057,70 @@ function render3d(){
     [`Right: the cusp angles at p ≤ 13 from <span class="mono">${esc(N.satrec)}</span>, each ring at height ln p on |α| = 1; the photon pairs from their definition, |α| = p<sup>±1/2</sup>. With the radius drawn as 1 + ½ ln |α| the photon tracks are straight in ln p: √p traces a cone opening outward, 1/√p one closing inward (dashed circles). The flip α ↦ α<sup>1−2t</sup> turns every ring and passes the cones through the cylinder.`, []],
   ]);
   redraw();
+}
+
+// ---------- mod 12: the two cycles together (residues, splitting and Eichler's dimension from their definitions) ----------
+const MN = [100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000];
+let PRIMES1M = null;
+function primesTo(n){ const s = new Uint8Array(n + 1), out = []; for (let i = 2; i <= n; i++){ if (s[i]) continue; out.push(i); for (let j = i * i; j <= n; j += i) s[j] = 1; } return out; }
+const sideI = r => r % 4 === 1 ? 'split' : r % 4 === 3 ? 'inert' : r === 2 ? 'ramified' : '—';
+const sideW = r => r % 3 === 1 ? 'split' : r % 3 === 2 ? 'inert' : r === 3 ? 'ramified' : '—';
+const MCORR = {1: '0', 5: '⅔', 7: '½', 11: '7/6'};
+const mcol = () => ({1: cssv('--hz'), 5: cssv('--c-i'), 7: cssv('--c-w'), 11: cssv('--test'), 2: cssv('--orb'), 3: cssv('--orb')});
+function renderMod(){
+  if (!PRIMES1M) PRIMES1M = primesTo(1000000);
+  const NN = MN[+$('mS').value], ps = PRIMES1M.filter(p => p <= NN), cnt = new Array(12).fill(0);
+  ps.forEach(p => cnt[p % 12]++);
+  $('mO').textContent = `${NN.toLocaleString('en-US')} (${ps.length.toLocaleString('en-US')} primes)`;
+  const col = mcol(), cv = $('mclock');
+  if (cv.clientWidth){ const [g, w, h] = canvas2d(cv), cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 28, ang = r => -Math.PI / 2 + 2 * Math.PI * r / 12;
+    g.strokeStyle = cssv('--grid'); g.lineWidth = 1;
+    for (let r = 0; r < 12; r++){ g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + R * Math.cos(ang(r)), cy + R * Math.sin(ang(r))); g.stroke(); }
+    g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+    if (NN <= 1000){ g.globalAlpha = 0.6; g.beginPath(); for (let n = 1; n <= NN; n++){ const rr = R * Math.sqrt(n / NN), a = ang(n % 12); n === 1 ? g.moveTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)) : g.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } g.stroke(); g.globalAlpha = 1; }
+    const sz = NN <= 1000 ? 4 : NN <= 30000 ? 2 : 1.2;
+    g.globalAlpha = NN <= 30000 ? 0.95 : 0.4;
+    ps.forEach(p => { const r = p % 12, rr = R * Math.sqrt(p / NN), a = ang(r); g.fillStyle = col[r]; g.fillRect(cx + rr * Math.cos(a) - sz / 2, cy + rr * Math.sin(a) - sz / 2, sz, sz); });
+    g.globalAlpha = 1; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let r = 0; r < 12; r++){ const a = ang(r); g.fillStyle = col[r] || cssv('--muted'); g.fillText(String(r), cx + (R + 15) * Math.cos(a), cy + (R + 15) * Math.sin(a)); }
+    g.textAlign = 'start'; g.textBaseline = 'alphabetic'; }
+  const mx = Math.max(cnt[1], cnt[5], cnt[7], cnt[11]);
+  let s = st(196, 12, 'ℚ(√−3) (order 3) reads p mod 3', 'middle', 'var(--c-w)');
+  [0, 1, 2].forEach(b => s += st(76 + 80 * b + 40, 32, '≡ ' + b, 'middle'));
+  s += `<text transform="translate(14 182) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--c-i)" font-family="var(--sans)">ℚ(i) (order 2) reads p mod 4</text>`;
+  [0, 1, 2, 3].forEach(a => { s += st(68, 46 + 68 * a + 34, '≡ ' + a, 'end');
+    [0, 1, 2].forEach(b => { let r = 0; while (!(r % 4 === a && r % 3 === b)) r++;
+      const x = 76 + 80 * b, y = 46 + 68 * a, has = cnt[r] > 0, fill = has ? (MCORR[r] ? col[r] : col[2]) : cssv('--soft');
+      const op = has ? (MCORR[r] ? 0.18 + 0.5 * cnt[r] / mx : 0.3) : 1;
+      s += `<rect x="${x + 2}" y="${y + 2}" width="76" height="64" rx="6" fill="${fill}" opacity="${op.toFixed(2)}"/>`;
+      s += `<text x="${x + 40}" y="${y + 22}" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)" font-family="var(--sans)">${r}</text>`;
+      s += `<text x="${x + 40}" y="${y + 40}" text-anchor="middle" font-size="9.5" fill="var(--ink)" font-family="var(--sans)">${has ? sideI(r) + ' · ' + sideW(r) : 'no primes'}</text>`;
+      if (has) s += `<text x="${x + 40}" y="${y + 56}" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="var(--mono)">${cnt[r].toLocaleString('en-US')}</text>`; }); });
+  $('mgrid').innerHTML = s;
+  const big = cnt[1] + cnt[5] + cnt[7] + cnt[11];
+  $('mtab').innerHTML = '<tr><th>p mod 12</th><th>in ℚ(i), the order-2 cycle</th><th>in ℚ(√−3), the order-3 cycle</th><th>Brandt correction</th><th>primes up to the count</th><th>share of primes above 3</th></tr>' +
+    [1, 5, 7, 11, 2, 3].map(r => `<tr><td style="color:${col[r]};font-weight:650">${r}</td><td>${sideI(r)}</td><td>${sideW(r)}</td><td class="mono">${MCORR[r] ? '+' + MCORR[r] : '—'}</td><td class="mono">${cnt[r].toLocaleString('en-US')}</td><td class="mono">${MCORR[r] ? (100 * cnt[r] / big).toFixed(2) + '%' : '—'}</td></tr>`).join('');
+}
+function renderDims(){
+  const col = mcol(), X0 = 0, X1 = 5100, px = p => 96 + (p - X0) / (X1 - X0) * 564, py = c => 214 - c / (7 / 6) * 164;
+  let s = '';
+  [[1, 0, '≡ 1: +0'], [7, 0.5, '≡ 7: +½'], [5, 2 / 3, '≡ 5: +⅔'], [11, 7 / 6, '≡ 11: +7/6']].forEach(([r, c, l]) => {
+    s += `<line x1="96" y1="${py(c)}" x2="660" y2="${py(c)}" stroke="var(--grid)"/>` + st(90, py(c), l, 'end', col[r]); });
+  for (let x = 0; x <= 5000; x += 1000) s += st(px(x), 236, x);
+  s += st(660, 248, 'the prime p', 'end');
+  (PRIMES1M || primesTo(5100)).filter(p => p > 3 && p <= X1).forEach(p => { const r = p % 12, c = {1: 0, 5: 2 / 3, 7: 0.5, 11: 7 / 6}[r];
+    s += `<circle cx="${px(p).toFixed(1)}" cy="${py(c).toFixed(1)}" r="1.8" fill="${col[r]}" opacity="0.7"/>`; });
+  N.dims.forEach(([p, d]) => { const c = d - (p - 1) / 12;
+    s += `<circle cx="${px(p).toFixed(1)}" cy="${py(c).toFixed(1)}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.6"><title>p = ${p} (≡ ${p % 12} mod 12): measured dimension ${d} = (p − 1)/12 + ${MCORR[p % 12]}</title></circle>`;
+    s += `<text x="${px(p).toFixed(1)}" y="${(py(c) - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="var(--sans)">${p}</text>`; });
+  $('mdim').innerHTML = s;
+  $('mfacts').innerHTML = facts([
+    ['Eichler’s mass formula, in Lean at three primes: Σᵢ 1/aut(i) = (p − 1)/24 over the ideal classes', ['RH.Thesis.PackingMass.eichler41', 'RH.Thesis.PackingMass.eichler83', 'RH.Thesis.PackingMass.eichler167']],
+    [`The dimension formula is Eichler’s (standard, not in Lean here). All ${N.dims.length} dimensions measured in <span class="mono">${N.dimrec.join('</span> and <span class="mono">')}</span> sit on their lanes; the generator checks each one against the formula`, []],
+    ['The splitting is the character: χ₋₄(2) = 0, so 2 ramifies in ℚ(i); χ₋₄(3) = −1, so 3 stays prime there', ['RH.Plans.DedekindGaussian.chi4_two', 'RH.Plans.DedekindGaussian.chi4_three']],
+    ['12 is the photon’s constant at weight 2, −1/ζ(−1); at weight 4 the same constant is 240 = 2/ζ(−3), the root count of E8, whose theta series is E₄ and whose spectrum is 240 · 2<sup>−s</sup> ζ(s) ζ(s − 3)', ['RH.DLadder.thetaE8MF_eq_E4', 'RH.DLadder.ZE8_eq_zeta']],
+    ['In the limit each of the four classes 1, 5, 7, 11 holds a quarter of the primes (Dirichlet, classical). At a finite count the square class 1 tends to trail the other three (Chebyshev’s bias, classical); the table shows the counts at the chosen size', []],
+  ]);
 }
 
 const LK = {u: 'var(--ink)', s: 'var(--hz)', n: 'var(--test)', r: 'var(--orb)', c: 'var(--muted)'};
@@ -1080,7 +1186,9 @@ $('sseg').addEventListener('click', e => { const b = e.target.closest('button');
 $('smode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SMODE = b.dataset.m; satSeg(); renderSatake(); });
 $('cvS').addEventListener('input', renderConvD);
 $('fS').addEventListener('input', () => renderFlow(false));
-renderLevels(); renderFlow(true); renderSatake(); renderConv(); render3d(); renderLattices(); renderRoutes();
+$('mS').addEventListener('input', renderMod);
+window.addEventListener('resize', renderMod);
+renderLevels(); renderFlow(true); renderSatake(); renderConv(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
