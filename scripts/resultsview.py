@@ -343,6 +343,7 @@ h3{font-size:16px;margin:22px 0 8px;font-weight:650}
 .btn{font:13px var(--sans);padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
 .btn.on{background:var(--ink);color:var(--bg)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+canvas.t3{display:block;width:100%;aspect-ratio:1/0.9;touch-action:none;cursor:grab}
 .card b.t{display:block;font-size:15px;margin:0 0 4px}
 .card .row{font-size:13.5px;margin:8px 0 0}
 .card .row>i{font-style:normal;color:var(--muted);font-size:12.5px}
@@ -357,7 +358,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>New results</h1>
-  <nav><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#lattice-s">Lattices</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
+  <nav><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -423,6 +424,21 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
       <div class="ctl" style="margin-top:6px"><label>prime p <b id="cvO"></b></label><input type="range" id="cvS" min="0" max="1" step="1" value="0"></div></div>
   </div>
   <div class="card facts" id="cvfacts" style="margin-top:12px"></div>
+</section>
+
+<section id="tracks-s">
+  <h2>The tracks in 3D</h2>
+  <p class="lede">Drag either model to turn it. Left: the ground-state zero tracks of the three fields, each field in its own layer,
+  level x across and height up, with the dashed zeros of the field's ζ in each layer. Right: the Satake rings stacked by prime at
+  height ln p: the cusp pairs on a cylinder |α| = 1, and the photon pairs on two cones, √p opening outward and 1/√p closing inward.
+  <b>Flip</b> turns every ring and swaps the cones through the cylinder.</p>
+  <div class="grid2">
+    <div class="chart"><canvas class="t3" id="t3z" aria-label="3D model of the ground-state zero tracks of ζ, ℚ(i) and ℚ(√−3)"></canvas>
+      <div class="btns"><button class="btn" id="t3zspin" type="button">Spin</button><span class="cap" style="margin:0">drag to turn</span></div></div>
+    <div class="chart"><canvas class="t3" id="t3s" aria-label="3D model of the Satake rings stacked by prime, with the photon cones"></canvas>
+      <div class="btns"><button class="btn" id="t3sspin" type="button">Spin</button><button class="btn" id="t3sflip" type="button">Flip α ↦ 1/α</button><span class="cap" id="t3scap" style="margin:0">drag to turn</span></div></div>
+  </div>
+  <div class="card facts" id="t3facts" style="margin-top:12px"></div>
 </section>
 
 <section id="lattice-s">
@@ -928,6 +944,79 @@ function renderConvD(){
   $('cvO').textContent = p + (SPR.includes(p) ? ', with data above' : ', definition only');
 }
 
+// ---------- the tracks in 3D: a perspective projection drawn on canvas, no library ----------
+const T3 = {z: {yaw: -0.65, pitch: 0.3, spin: false}, s: {yaw: -0.5, pitch: 0.45, spin: false, f: 0}};
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function canvas2d(cv){ const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){ cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.font = '12px ' + cssv('--sans'); return [g, w, h]; }
+function projector(v, w, h, sc){ const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch), D = 4.2;
+  return (x, y, z) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, s = D / (D - z2);
+    return [w / 2 + x1 * s * sc, h / 2 - y2 * s * sc]; }; }
+const poly = (g, pts) => { g.beginPath(); pts.forEach(([u, v], i) => i ? g.lineTo(u, v) : g.moveTo(u, v)); g.stroke(); };
+function draw3dZ(){
+  const cv = $('t3z'); if (!cv.clientWidth) return;
+  const [g, w, h] = canvas2d(cv), P = projector(T3.z, w, h, Math.min(w, h) * 0.29);
+  const X = x => (x - 10.75) / 9.25, Y = t => (t - 20) / 20 * 0.8 + 0.15, LZ = {z: -0.75, i: 0, w: 0.75};
+  const col = {z: cssv('--c-z'), i: cssv('--c-i'), w: cssv('--c-w')}, grid = cssv('--grid'), muted = cssv('--muted');
+  ['z', 'i', 'w'].forEach(f => { const F = N.flow[f], z = LZ[f], rows = F.rows, x0 = rows[0][0], x1 = rows[rows.length - 1][0];
+    g.setLineDash([]); g.globalAlpha = 1; g.strokeStyle = grid; g.lineWidth = 1;
+    poly(g, [[x0, 0], [x1, 0], [x1, 40], [x0, 40], [x0, 0]].map(([x, t]) => P(X(x), Y(t), z)));
+    g.setLineDash([4, 4]); g.globalAlpha = 0.5;
+    F.tz.concat(F.tl).forEach((gm, i) => { g.strokeStyle = i < F.tz.length ? col.z : col[f]; poly(g, [P(X(x0), Y(gm), z), P(X(x1), Y(gm), z)]); });
+    g.setLineDash([]); g.globalAlpha = 0.85; g.fillStyle = col[f];
+    rows.forEach(r => r[3].forEach(t => { const [u, v] = P(X(r[0]), Y(t), z); g.fillRect(u - 1.1, v - 1.1, 2.2, 2.2); }));
+    g.globalAlpha = 1; const [lu, lv] = P(X(x0), Y(44), z); g.fillText(FLD[f].name, lu, lv); });
+  g.fillStyle = muted;
+  [2, 6, 10, 14, 18].forEach(x => { const [u, v] = P(X(x), Y(-4), 0.75); g.fillText(String(x), u - 4, v + 4); });
+  const [au, av] = P(X(10), Y(-9), 0.75); g.fillText('level x', au, av + 6);
+  [0, 20, 40].forEach(t => { const [u, v] = P(X(20.4), Y(t), 0.75); g.fillText(String(t), u + 2, v + 4); });
+  const [hu, hv] = P(X(20.4), Y(47), 0.75); g.fillText('height', hu, hv);
+}
+function draw3dS(){
+  const cv = $('t3s'); if (!cv.clientWidth) return;
+  const [g, w, h] = canvas2d(cv), P = projector(T3.s, w, h, Math.min(w, h) * 0.38), e = 1 - 2 * T3.s.f, Rw = 0.55;
+  const lp0 = Math.log(2), lp1 = Math.log(13), H = p => -0.8 + 1.6 * (Math.log(p) - lp0) / (lp1 - lp0);
+  const hz = cssv('--hz'), ci = cssv('--c-i'), test = cssv('--test'), muted = cssv('--muted'), grid = cssv('--grid'), ink = cssv('--ink'), panel = cssv('--panel');
+  const pt = (r, th, y) => P(Rw * r * Math.cos(th), y, Rw * r * Math.sin(th));
+  const circ = (r, y) => Array.from({length: 97}, (_, i) => pt(r, i / 96 * 2 * Math.PI, y));
+  g.strokeStyle = grid; g.lineWidth = 1; poly(g, [P(0, -0.95, 0), P(0, 1.0, 0)]);
+  const outer = [], inner = [];
+  N.sat.forEach(d => { const y = H(d.p), L = 0.5 * Math.log(d.p), ro = 1 + 0.5 * L * e, ri = 1 - 0.5 * L * e;
+    g.setLineDash([3, 4]); g.globalAlpha = 0.35; g.strokeStyle = test; g.lineWidth = 1; poly(g, circ(ro, y)); poly(g, circ(ri, y));
+    g.setLineDash([]); g.globalAlpha = 1; g.strokeStyle = hz; g.lineWidth = 1.5; poly(g, circ(1, y));
+    g.fillStyle = ci; g.globalAlpha = 0.3;
+    d.a.forEach(t => [t, -t].forEach(th => { const [u, v] = pt(1, th * e, y); g.fillRect(u - 1.1, v - 1.1, 2.2, 2.2); }));
+    g.globalAlpha = 1; g.fillStyle = ink; const [lu, lv] = pt(1.3, Math.PI, y); g.fillText('p = ' + d.p, lu - 44, lv + 4);
+    outer.push(pt(ro, 0, y)); inner.push(pt(ri, 0, y)); });
+  g.strokeStyle = test; g.lineWidth = 2; poly(g, outer); poly(g, inner);
+  outer.forEach(([u, v]) => { g.fillStyle = test; g.beginPath(); g.arc(u, v, 4, 0, 2 * Math.PI); g.fill(); });
+  inner.forEach(([u, v]) => { g.fillStyle = panel; g.strokeStyle = test; g.lineWidth = 1.5; g.beginPath(); g.arc(u, v, 3.5, 0, 2 * Math.PI); g.fill(); g.stroke(); });
+  g.fillStyle = muted; const [au, av] = P(0, 1.08, 0); g.fillText('ln p', au + 4, av);
+  $('t3scap').textContent = T3.s.f === 0 ? 'drag to turn' : T3.s.f === 1 ? 'flipped: the cones have traded places, every ring has turned' : 'flipping…';
+}
+function drag3d(id, key, draw){ const cv = $(id); let on = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e => { on = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => { if (!on) return; const v = T3[key]; v.yaw += (e.clientX - lx) * 0.01; v.pitch = Math.max(-1.4, Math.min(1.4, v.pitch + (e.clientY - ly) * 0.01)); lx = e.clientX; ly = e.clientY; draw(); });
+  const up = () => { on = false; cv.style.cursor = 'grab'; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
+let T3RAF = 0, T3F = 0;
+function t3spin(){ cancelAnimationFrame(T3RAF); const step = () => { if (T3.z.spin){ T3.z.yaw += 0.006; draw3dZ(); } if (T3.s.spin){ T3.s.yaw += 0.006; draw3dS(); }
+  if (T3.z.spin || T3.s.spin) T3RAF = requestAnimationFrame(step); }; if (T3.z.spin || T3.s.spin) T3RAF = requestAnimationFrame(step); }
+function render3d(){
+  drag3d('t3z', 'z', draw3dZ); drag3d('t3s', 's', draw3dS);
+  [['t3zspin', 'z'], ['t3sspin', 's']].forEach(([id, k]) => $(id).addEventListener('click', () => { T3[k].spin = !T3[k].spin; $(id).classList.toggle('on', T3[k].spin); t3spin(); }));
+  $('t3sflip').addEventListener('click', () => { cancelAnimationFrame(T3F); const from = T3.s.f > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now();
+    const step = now => { const u = Math.min(1, (now - t0) / 1800); T3.s.f = u >= 1 ? to : from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * u)); draw3dS(); if (u < 1) T3F = requestAnimationFrame(step); };
+    T3F = requestAnimationFrame(step); });
+  const redraw = () => { draw3dZ(); draw3dS(); };
+  window.addEventListener('resize', redraw); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+  $('t3facts').innerHTML = facts([
+    [`Left: the photon-free ground state's transform zeros at every level, the data of the flow picture (<span class="mono">${esc(N.flow.i.rec)}</span> for ζ and ℚ(i), <span class="mono">${esc(N.flow.w.rec)}</span> for ℚ(√−3)); the layers are spaced for legibility. Turned side on, each field's dots come down onto its dashed zeros and stay; the ζ layer stops at level 4, where that receipt stops.`, []],
+    [`Right: the cusp angles at p ≤ 13 from <span class="mono">${esc(N.satrec)}</span>, each ring at height ln p on |α| = 1; the photon pairs from their definition, |α| = p<sup>±1/2</sup>. With the radius drawn as 1 + ½ ln |α| the photon tracks are straight in ln p: √p traces a cone opening outward, 1/√p one closing inward (dashed circles). The flip α ↦ α<sup>1−2t</sup> turns every ring and passes the cones through the cylinder.`, []],
+  ]);
+  redraw();
+}
+
 const LK = {u: 'var(--ink)', s: 'var(--hz)', n: 'var(--test)', r: 'var(--orb)', c: 'var(--muted)'};
 const sqr = n => { const r = Math.round(Math.sqrt(n)); return r * r === n ? r : 0; };
 const kindI = (a, b, n) => n === 1 ? 'u' : n === 2 ? 'r' : isPrime(n) ? 's' : (isPrime(sqr(n)) && sqr(n) % 4 === 3) ? 'n' : 'c';
@@ -991,7 +1080,7 @@ $('sseg').addEventListener('click', e => { const b = e.target.closest('button');
 $('smode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SMODE = b.dataset.m; satSeg(); renderSatake(); });
 $('cvS').addEventListener('input', renderConvD);
 $('fS').addEventListener('input', () => renderFlow(false));
-renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderLattices(); renderRoutes();
+renderLevels(); renderFlow(true); renderSatake(); renderConv(); render3d(); renderLattices(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
