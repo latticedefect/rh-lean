@@ -125,6 +125,8 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
   reads the zeros of `ζ_{ℚ(i)}` in order and does not constrain them (`2026-11-12_breathing_ladder_2`, Part A).
 - The door's states are prolate harmonics inside the gap, but their band is not the gap below `γ₁`: it rises with the level
   toward `(γ₁ + γ₂)/2` (`2026-11-12_prolate_harmonics`).
+- The door's form does not commute with a prolate operator (`2026-11-12_sturm_commutator`: no better than with scrambled primes);
+  the hard-window sampled Pólya kernel has off-circle roots at the window edge (`2026-11-12_sampled_polya`).
 - The golden split fails for 11 and 19 (`2026-11-07_golden_split`); no rung-two magic certificate (`2026-11-07_rung_two_magic`); the
   untapered magic transport has no selection rule (`2026-11-08_magic_transport_untapered`).
 
@@ -144,4 +146,5 @@ route (`dag/ROUTES.md`). Intake: 23,800 Lean files, 254,845 declarations, of whi
   ground state; but no plateau, margins far below `ℚ(i)`'s: 0.52 at level 4, 0.14 at 5). Not built in Lean: the route over `ℚ(√D)`, `D = −3, −7, −8, −11, −19, −43, −67, −163`; for
   `D = −163` every prime below 41 is inert (no receipt).
 - **Route 1's middle:** H2 for `connes_quadratic/`; the last link has no known mechanism.
-- **Lee–Yang:** finish the tied-scale test at `M = 7`; a ferromagnet sequence built from the primes without the zeros.
+- **Lee–Yang:** the tied-scale construction now solved to `M = 8` (`2026-11-12_leeyang_tied_scale_m7`, positive by the old rule; it uses
+  the zeros, so it is no route); still open: a ferromagnet sequence built from the primes without the zeros (a tapered sampled kernel untested).

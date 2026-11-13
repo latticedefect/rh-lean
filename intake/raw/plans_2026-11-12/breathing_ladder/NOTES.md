@@ -683,3 +683,10 @@ supply like `x/log x`, and the content is that the cancellation is exact in sign
 **A Lean target this gives.** The odd sector at levels `2 < x < 3` is rescued by the prime 2 alone: `Ar_odd(g) − 2(log 2/√2)A_g(log 2) ≥ 0`
 on odd windows, a single explicit inequality (the full odd minimum is 0.0326 at `x = 2.2`, 0.0198 at 2.6) of the same kind as the
 sealed level-3 certificate.
+
+## Measured (2026-11-12): `compute/receipts/2026-11-12_sturm_commutator` — the Sturm–Liouville lead does not hold
+
+The harmonic ordering (even/odd alternating, `n` nodes) suggested the door's form might commute, or nearly, with a prolate second-order
+operator, which would give H2 and H3 at every level. Registered and measured: it does not. The form commutes with the best `P_c` no
+better than the same form with its primes scrambled, the prolate term removes only about a third of the commutator, and no single `c`
+carries the four lowest states. So the ordering is not inherited from a commuting operator; H2/H3 at every level need another argument.

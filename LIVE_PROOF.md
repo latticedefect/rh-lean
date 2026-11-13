@@ -4661,3 +4661,20 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   so even `Σ|d| ≈ 1.4·10⁵` lifts the dip only to −0.144 (level-5 shape) or −0.082 (with unweighted far cosines, `Σ|e| ≤ 0.25`, at the
   cap). The form itself is positive (measured `λK(6) = 0.366`); the obstruction is the certificate shape. Leads, not run: a larger
   unweighted budget, several photons `Π_L`, `L ≥ log 6` (each reads zero on pole-free windows).
+
+### 2026-11-12 — no Sturm–Liouville (prolate) commutation for the door's form (Tom: "Commutator test"; receipt `compute/receipts/2026-11-12_sturm_commutator`)
+- NEG on three registered parts, C inconclusive (every control passes; one registered amendment before any computation, adding
+  the gain criterion G because the original 0.1 threshold could not separate commuting from non-commuting operators). S: the door's
+  form commutes with the best prolate operator `P_c` no better than the same form with its primes scrambled (ratio median 0.96–1.01;
+  on `ℚ(i)`'s even sector no better than scrambled at 55% of levels). G: the prolate term removes only about a third of the commutator
+  (`η = 0.54–0.81`, against 0 for band-limiting). O: no single `c` carries the four lowest states (the ground state overlaps `≥ 0.99`
+  at 94–97% of levels, the second odd state is below 0.9 at 33% of `ζ` levels and all of `ℚ(i)`'s). The fitted `c` is `2.8–9.5 aγ₁`, at
+  the scan edge at nine `ζ` levels. So the harmonic ordering of the states does not come from a commuting second-order operator, and the
+  route to H2/H3 at every level through Sturm–Liouville theory is not supported.
+
+### 2026-11-12 — the sampled Pólya kernel with a hard window is not Lee–Yang (receipt `compute/receipts/2026-11-12_sampled_polya`)
+- R NEG, F positive (every control passes; `Φ = RH.Thesis.Polya.Phi`, its samples reproduce `Ξ` to `10⁻¹¹⁷`). At `L = 1.5, 1.75`,
+  `N = 192, 256` the approximant `Σ_k Φ(σ(k − N/2)) z^k` equals `Ξ/Ξ(0)` on `|t| ≤ 10` to working precision, yet has roots off the unit
+  circle (36 and 60 of them, independent of `N`): they come from the hard truncation at the window edge. The polynomials on the circle
+  (`N ≤ 14`, `L = 0.25`) are exact ferromagnets but far from `Ξ` (`E ≈ 0.7`). A negative about this family, not about `XiIsLeeYangLimit`;
+  a tapered window is untested.
