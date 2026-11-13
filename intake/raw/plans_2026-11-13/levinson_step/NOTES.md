@@ -30,6 +30,29 @@ theorem printed has `[propext, Classical.choice, Quot.sound]`); a row of `script
 | `riemannHypothesis_of_cross` | `StatPos (log m)` (`m ≥ 2`) and `Cross (log n) (log (n + 1))` for every `n ≥ m` give RH |
 | **`riemannHypothesis_of_oddPos_three_of_cross`** | `OddPos 3` and `Cross (log n) (log (n + 1))` for every `n ≥ 3` give RH (the even sector at level 3 is the sealed `weilForm_nonneg_of_le_seven_halves`) |
 
+`OddSectorTwo.lean`, namespace `RH.OddSectorTwo`, compiled by `test_h3.sh` against `.lake/intake_build/` and
+`.lake/intake_build_h3/` (`OddSectorTwo.out`: no errors, no warnings, standard axioms); a row of `scripts/intake_modules.tsv`
+together with the six `door_h3_level_two` modules it imports:
+
+| theorem | statement |
+|---|---|
+| **`oddSector_two_ge`** | `(15267/312500) ∫ g² ≤ weilS g` for every odd window `g` of level 2: the odd sector at level 2, pole term included |
+| `oddPos_two`, `statPos_log_two` | `OddPos 2`; `StatPos (log 2)` (with the sealed even positivity at level 2) |
+| **`riemannHypothesis_of_cross_two`** | `Cross (log n) (log (n + 1))` for every `n ≥ 2` gives RH, nothing else assumed |
+| `weilS_odd_two_eq` | for an odd window of level 2, `weilS g = archPair (log 2) (2A_g) + ∫₀^{log 2} 2cosh(y/2) · 2A_g`: the door's pairing of `2A_g`; no prime is read |
+| `form_ge'` | for a cosine series `Φ(y) = Σ_k 4L c_k cos(πky/L)` on `[0, L]` with `c_k ≥ 0` summable: `4L Σ c_k (c₀ + ω_k/2 + π_k) ≤ archPair L Φ + ∫₀ᴸ 2cosh(y/2) Φ` for `c₀ ≤ c_L`, `ω_k ≤ W_k`, `π_k ≤ p_k` |
+| `odd_diag_ge` | for continuous `G` supported in `[0, log 2]` and odd about the midpoint: `(15267/312500) ∫ G² ≤ 4L Σ_k ‖f̂_k‖² (c₀ + ω_k/2 + π_k)` with `RH.DoorH3`'s certified `c₀`, `ω`, `π` |
+
+How it is proved: `plans_2026-11-12/door_h3_level_two/`'s proof of `RH.DoorH3.oddBound_two`, which reads its coefficient vector
+only through the vector's function, restated for a function `G` (`coefG`, `hasSum_Phi`, `hasSum_coefG`, `coefG_odd`,
+`int_cos_even`, `int_sin_odd`, `coefG_psi`, `coefG_zero`; `levy_ge'`, `hasSum_pole'`, `form_ge'`; `low_modes'`, `odd_diag_ge`: that
+folder's proofs with the substitution, on its general lemmas `hasSum_convStar_self`, `cs_bound`, `gram` and its certificate
+`cert_quad`, `omF_le`, `pF_le`, `c0_le`). The join to the stationary form is new: an odd window `g` of level 2 is `h′` for the
+even window `h = anti 2 g`, `2A_g = A_h + A_{h″} − A_{h+h″}` (`autocorr_polar`), so the archimedean pairing and the pole density of
+`2A_g` come from `ArchLevy`'s `arch_eq_archPair` and `two_poleMoment_sq` on the three even windows (`archPair_polar`,
+`pole_polar`), with the pole moments of `h′`, `h″` by parts (`poleMoment_deriv_window`, `poleP_deriv_window`,
+`poleMoment_deriv2_window`) and the comb zero at the boundary lag `log 2` (`bump_autocorr_far_le`).
+
 `StatPos L`: `0 ≤ weilS u` for every `IsBump 0 L u` (by `weilS_shift`, on every interval of length `L`).
 `OddPos x`: `0 ≤ weilS g` for every odd window `g` of level `x`; there `weilS g = −2 M₊(g)² + (1/π)∫ S_g² k − 2 Σ Λ(n) n^{−1/2} A_g(log n)`,
 the odd-sector form with its pole term, which is negative there (not stated in Lean as an identity with `oddFormM`).
@@ -52,27 +75,15 @@ path (`widen_core_ge_three`) is the even sector alone; the odd sector appears in
 
 ## Open inputs (the attack points)
 
-1. `Cross (log n) (log (n + 1))` for every `n ≥ 3`. Given the step below it, it is equivalent to stationary positivity at
-   `log (n + 1)` (`statPos_iff_cross`), so it is the widening step for both sectors: RH-strength, the same as the leaf.
-2. `OddPos 3` (or `OddPos 2` with `riemannHypothesis_of_cross` at `m = 2`): the odd sector at one level with its negative pole
-   term. Not in Lean. Checked 2026-11-13 (Tom: "Yes, prove it"), no proof written:
-   * `RH.DoorH3.oddBound_two` (`plans_2026-11-12/door_h3_level_two/`) is the statement wanted at level 2, pole included, margin
-     `0.0489`, but for coefficient vectors of the door's trigonometric modes on `[0, log 2]` (`OddBound`, `qWeil 2`), not for
-     smooth windows. Its proof reads the vector only through its function (`fV`, `hOdd`) and that function's period-`2L` Fourier
-     coefficients (`coef`); `hasSum_convStar_self`, `hasSum_conj_mul_fourierCoeffOn`, `cs_bound`, `gram` and the numeric bounds
-     (`Bounds.lean`, the certificate) are already stated for general functions; `coef`, `phiV`, `hasSum_phiV`, `hasSum_coef`,
-     `levy_ge`, `hasSum_pole`, `form_two_ge`, the odd lemmas of `OddSector.lean` and the final assembly are stated for vectors.
-     So `OddPos 2` needs those restated for a bounded function supported in `[0, L]` and odd about `L/2` (about 500 lines), and
-     the Lévy form of the archimedean term for odd windows (from the sealed even one through the even antiderivative, as
-     `autocorr_polar` does for the autocorrelation). No corollary.
-   * `plans_2026-11-12/odd_prime_two/` (the odd sector without its pole term, margin `7/1000` at `11/5`, hence at level 2, where
-     the prime-2 term vanishes; that restriction is not stated in Lean): the pole term is at most `2(sinh a − a)∫g²` by
-     Cauchy–Schwarz, sharp, `= 0.01396 ∫g²` at level 2 (`a = ½ log 2`) and `0.0206 ∫g²` at `11/5`. The margin does not cover it;
-     a certificate with margin above `0.014` at level 2, or one with the pole term inside it, would be a new registered search
-     and a changed checker.
-   * From the sealed even sector alone, by hand: for odd `g`, `g − g(· − r)` is even about `r/2`, so even positivity at the larger
-     level gives `W(g) ≥ B(g, g(· − r))`, not `W(g) ≥ 0`. The two sectors are separate constraints at each level (as the run
-     shows).
+1. `Cross (log n) (log (n + 1))` for every `n ≥ 2` (`riemannHypothesis_of_cross_two`). Given the step below it, it is equivalent
+   to stationary positivity at `log (n + 1)` (`statPos_iff_cross`), so it is the widening step for both sectors: RH-strength,
+   the same as the leaf. It is the only open input of the door.
+2. The base is proved: `statPos_log_two` (2026-11-13, Tom: "Do the port"). It is a base, below the wall by the 10-30 rule: it
+   removes a hypothesis and does not touch the cross inequalities. What was checked before the port (the routes that do not
+   work): `plans_2026-11-12/odd_prime_two/`'s margin `7/1000` (the odd sector without its pole term at `11/5`) does not cover
+   the pole term, whose sharp Cauchy–Schwarz bound is `2(sinh a − a)∫g² = 0.01396 ∫g²` at level 2 (`a = ½ log 2`); and from
+   the sealed even sector alone, for odd `g`, `g − g(· − r)` is even about `r/2`, so even positivity at the larger level gives
+   `W(g) ≥ B(g, g(· − r))`, not `W(g) ≥ 0` (by hand): the two sectors are separate constraints at each level.
 
 Not proved here: that RH implies `StatPos` (Weil's criterion on functions that are not even; the sealed criterion is on even
 windows), so the door's hypotheses are not shown equivalent to RH in Lean.
@@ -98,5 +109,5 @@ kernel statement (`StatPos L ↔ NNKernel` on `IsBump 0 L`) is not written (it n
 
 ## Not done
 
-The discrete (Toeplitz) recursion itself (prediction errors `E_k`, reflection coefficients) is not in Lean: the step is stated
+`door_h3_level_two/EvenTrial.lean` is not a row of the module list (nothing here imports it). The discrete (Toeplitz) recursion itself (prediction errors `E_k`, reflection coefficients) is not in Lean: the step is stated
 for whole intervals. No density statement joins B-spline spans (the run) to `StatPos`. Not frozen.

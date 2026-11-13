@@ -4704,3 +4704,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `riemannHypothesis_of_oddPos_three_of_cross`: the odd sector at level 3 (pole term included) and the cross inequalities for
   `n ≥ 3` give RH. Same strength as the leaf; what is new is that the level hypothesis is used twice and that the odd sector is
   named.
+- The door's base, proved the same day (Tom: "Do the port"; intake `levinson_step/OddSectorTwo.lean`, standard axioms):
+  `RH.OddSectorTwo.oddSector_two_ge`, `(15267/312500) ∫g² ≤ weilS g` on every odd window of level 2, pole term included
+  (`door_h3_level_two`'s proof of `oddBound_two` restated for a function, joined to the stationary form through the even
+  antiderivative); with the sealed even sector, `statPos_log_two`; so `riemannHypothesis_of_cross_two`: the cross inequalities for
+  every `n ≥ 2` give RH with nothing else assumed. A base: below the wall, the open content is unchanged.
