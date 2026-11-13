@@ -1,0 +1,7 @@
+gamma: [14.134725141734695, 21.022039638771556, 25.01085758014569, 30.424876125859512, 32.93506158773919, 37.586178158825675, 40.9187190121475, 43.327073280915, 48.00515088116716]
+solver control: residual 0.00e+00 -> PASS
+C-J: exact Jacobian against central differences, relative 1.81e-10
+{"M": 8, "f": 0.25, "sigma": 0.07060299371940001, "min_a": 1.0, "max_a_over_binom": 1.0, "necessary": true, "E_zeros": 0.4457042962073027, "residual": 1.5376917517073707e-09, "solved": true, "failed": false, "angle_err": 0.00020671561860918786, "J_min_pos": 3.0770478731830215e-12, "J_zero": 0, "J_max": 0.6567202079764553, "E_J": 0.44570429620726065, "scale_wall_s": 464.5}
+{"M": 8, "f": 0.5, "sigma": 0.06879483517262397, "min_a": 1.0, "max_a_over_binom": 1.0, "necessary": true, "E_zeros": 0.46173434506439553, "residual": 1.7763568394002505e-15, "solved": true, "failed": false, "angle_err": 1.6493917343041176e-11, "J_min_pos": 2.089509629592618e-07, "J_zero": 0, "J_max": 0.26895150920160243, "E_J": 0.4617343450643953, "scale_wall_s": 630.3}
+{"M": 8, "f": 0.75, "sigma": 0.06707697866435881, "min_a": 1.0, "max_a_over_binom": 1.0, "necessary": true, "E_zeros": 0.47572574712521815, "residual": 1.7763568394002505e-15, "solved": true, "failed": false, "angle_err": 5.733191699164308e-12, "J_min_pos": 2.2039422448240222e-11, "J_zero": 0, "J_max": 0.35166993763353116, "E_J": 0.4757257471252185, "scale_wall_s": 428.4}
+run _m8: 3 rows, wall 1525.1 s
