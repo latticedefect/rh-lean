@@ -66,9 +66,9 @@ def RHO : ℚ := SQ2M * LOG2M
 def ERHO : ℚ := 1 / 10 ^ 9
 /-- `|log 2 − LOG2M| ≤ EL2`. -/
 def EL2 : ℚ := 5 / 10 ^ 10
-/-- A lower bound of `k(0)` (`OddCheckSound.k0_ge`). -/
+/-- A lower bound of `k(0)` (`k0_ge`). -/
 def K0L : ℚ := -53721934738 / 10 ^ 10
-/-- The margin `λ` (equal to `OddCertDefs.lam`). -/
+/-- The margin `λ` (equal to `lam`). -/
 def LAMq : ℚ := 7 / 1000
 /-- The largest frequency. -/
 def SMAX : ℚ := 3988457 / 1000000

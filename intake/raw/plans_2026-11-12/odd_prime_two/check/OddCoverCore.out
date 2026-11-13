@@ -1,0 +1,5 @@
+'RH.OddPrimeTwo.Check.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.Check.region_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.Check.oddCert_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.Check.oddCert_nonneg_of_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.Check.certS_far' depends on axioms: [propext, Classical.choice, Quot.sound]
