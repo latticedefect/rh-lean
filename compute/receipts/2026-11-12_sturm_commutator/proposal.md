@@ -88,3 +88,16 @@ states live (prolate functions with `c ≤ 10` need degree `≲ 30`).
 None in the DAG. Context: intake `RH.ConnesVSQuad.Wire.riemannHypothesis_of_weil_ground_states` (its H2, H3); sealed
 `RH.Thesis.CC.Prolate.prolateOp`, `prolateOp_sym_interval`, `fourier_prolateOp`; open `RH.Thesis.CC.Skel.sonin_trace_identity`.
 No statement edited.
+
+## Amendment (2026-11-12, committed before any computation of `F`, `R`, `S` or `A`; after a smoke test of control C3 alone)
+The smoke test of the `checks` stage (C3, C4 only; the band-limiting operator, not the door's form) passed: `ρ₁₆(B_γ₁, aγ₁) ≤ 3.2·10⁻¹⁰`,
+`ρ₆₃ ≤ 8·10⁻¹²`, the fit `c* = aγ₁` to `8·10⁻¹⁰`, C4 `4·10⁻¹⁵`. It also gave `ρ₁₆(B_γ₁, c = 0) = 0.0093` (rung 1, `x = 3`) and `0.0072`
+(rung 2, `x = 10`): with this normalisation an operator that does not commute with the Legendre operator scores below `0.01`, so
+the absolute threshold `0.1` of HC does not by itself separate commuting from non-commuting. Added here (HC, HS, HO and their
+refutations unchanged):
+* The gain `η(X) = ρ₁₆(X, c*)/ρ₁₆(X, 0)`: the share of `[X, L]` (`L` the Legendre operator, `c = 0`) left after the prolate term;
+  `η(B_Ω) = 0`.
+* **HG**: on each rung, at no fewer than 90% of the levels of `L`, in both sectors, `η(F) ≤ 0.1`.
+* **RG**: on some rung, in some sector, at 50% or more of the levels of `L`, `η(F) ≥ 0.5`.
+* Part G: positive if HG; negative if RG; inconclusive otherwise; any failed control makes it inconclusive. Reported beside it:
+  `η` for `R`, `S`, `A`.
