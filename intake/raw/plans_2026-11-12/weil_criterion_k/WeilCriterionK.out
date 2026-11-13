@@ -1,0 +1,35 @@
+intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean:223:35: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean:661:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean:667:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'RH.WCK.annihilatorPolyBound_sq_le_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.far_key_bound_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.far_term_le_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.zeroTransform_re_eq_of_mem_orbit4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.shift_sq_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.shift_sq_sub_conj_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.finite_nearZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.annPoly_rootListChi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.weilFormK_neg_of_annihilated_near_of_dominated_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.exists_window_weilFormK_neg_taper_dressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.exists_photonFree_windowK_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.weilCriterionK_of_chiZeroFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.weilCriterionK_of_explicitFormulaChi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WCK.riemannHypothesis_of_pfLevelK_of_explicitFormulaChi' depends on axioms: [propext, Classical.choice, Quot.sound]
