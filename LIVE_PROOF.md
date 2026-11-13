@@ -4678,3 +4678,18 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   circle (36 and 60 of them, independent of `N`): they come from the hard truncation at the window edge. The polynomials on the circle
   (`N ≤ 14`, `L = 0.25`) are exact ferromagnets but far from `Ξ` (`E ≈ 0.7`). A negative about this family, not about `XiIsLeeYangLimit`;
   a tapered window is untested.
+
+### 2026-11-13 — the entropy canary, written up (run 2026-11-04/05; Tom: "I feel like the entropy will be the caanary in here that shows it", "Yes, do that"; receipt `compute/receipts/2026-11-04_weil_levinson`)
+- K NEG as registered, P positive (H97; V1 and V3 pass; V2 was not evaluated by the script and was evaluated at the write-up from
+  the stored data: signs agree wherever defined, log det within the registered `10⁻⁸` only up to `x = 8.58` at `δ = 0.05` and
+  `x = 33.1` at `δ = 0.1`). On the span of lag-`δ` translates of a cubic B-spline Weil's form (pole included) is a Toeplitz matrix
+  and positivity is "every prediction error `E_k > 0`". ζ's keeps `E_k > 0` up to `x = 54.6` at both `δ` (`E_k/T(0) ≥ 1.2·10⁻⁵`,
+  `2.1·10⁻⁶`; `λ_min/T(0)` down to `5·10⁻¹⁴`, `1.5·10⁻¹¹`). The comb × 1.01 loses positivity at `x = 2.59 / 2.72`, × 0.99 at
+  `2.86 / 3.00`, primes {2, 3} only at `5.47`. Before each crossing the control's entropy rate is never `e²` below ζ's (largest fall
+  0.31, one lag before), so the canary as registered gives no warning. Post hoc: each control equals ζ until its changed prime's
+  term enters the lags (prime 5 at lag 29, crossing at lag 30, `δ = 0.05`; entry and crossing both at lag 13, `δ = 0.1`), so the
+  primes-{2, 3} control left no room for a lead; what the run measured is that positivity is lost zero to seven lags after a
+  prime's term is changed, in either direction. In Levinson's recursion `|γ_k| < 1 ⟺ |T(k) − T̂(k)| < E_{k−1}` (`T̂(k)` the value
+  predicted from the lags below): removing prime 5 moves `T(30)` by 76 half-widths, ζ's own value sits at 0.65 of one. Not
+  established: the late slope of ζ's entropy rate (the two `δ` disagree: −0.79, −2.01 per unit `log x` on `7.39 ≤ x ≤ 55`); a canary
+  with another threshold, or controls that differ from ζ over many lags.
