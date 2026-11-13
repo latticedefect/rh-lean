@@ -4693,3 +4693,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   predicted from the lags below): removing prime 5 moves `T(30)` by 76 half-widths, ζ's own value sits at 0.65 of one. Not
   established: the late slope of ζ's entropy rate (the two `δ` disagree: −0.79, −2.01 per unit `log x` on `7.39 ≤ x ≤ 55`); a canary
   with another threshold, or controls that differ from ζ over many lags.
+- The parity of the failure (post hoc, from the stored columns): the comb × 1.01 is lost in the even sector (`γ = +1.50, +1.11` at the
+  crossing; the odd sector still positive), the comb × 0.99 and the missing prime 5 in the odd sector (`γ = −3.64, −1.55` and
+  `−76, −3.6`; the even sector still positive). In the recursion `γ_k < 1` is the even sector and `γ_k > −1` the odd one: the even
+  sector caps the prime weights from above, the odd sector holds them from below. ζ's even minimum is the smaller at every level.
+- In Lean (intake `plans_2026-11-13/levinson_step/`, standard axioms): the Weil form on functions that need not be even (`weilS`),
+  translation invariant (`weilS_shift`), equal to the sealed `weilForm` on even windows, the sum of its even and odd sectors
+  (`weilS_sector`); **Levinson's step** `statPos_iff_cross`: with positivity at length `L` (used on the left copy `[0, L]` and the
+  right copy `[L' − L, L']`), positivity at length `L'` is the Cauchy–Schwarz inequality between the two copies; the door
+  `riemannHypothesis_of_oddPos_three_of_cross`: the odd sector at level 3 (pole term included) and the cross inequalities for
+  `n ≥ 3` give RH. Same strength as the leaf; what is new is that the level hypothesis is used twice and that the odd sector is
+  named.

@@ -57,6 +57,24 @@ x = 3.00 (δ = 0.1); no `|γ_k| > 0.9` at δ = 0.05, one at δ = 0.1.
    `E_29/T(0) = 2.8·10⁻⁴` and removing prime 5's term moves `T(30)` by 76 times that half-width (`γ = −76.2`); ζ's own value sits
    at 0.65 of it. The term of each new prime is fixed by the lags below it to within `E_{k−1}`, and `E_{k−1}/T(0)` is between `7·10⁻⁵` and
    `2·10⁻⁶` from x = 9 on.
+3. **Which parity sector fails.** A Toeplitz block commutes with the reflection of its translates, so its eigenvectors are even or
+   odd about the centre of the interval; with `f`, `b` the forward and backward residuals, `‖f ± b‖² = 2E_{k−1}(1 ∓ γ_k)`, so
+   `γ_k > 1` is a negative even direction and `γ_k < −1` a negative odd one. Computed at the write-up from the stored `t` (the
+   eigenvector of the first negative eigenvalue, and the smallest eigenvalue of each sector, over `T(0)`):
+
+   | δ | control | γ at the crossing | negative direction | even-sector minimum | odd-sector minimum |
+   |---|---|---|---|---|---|
+   | 0.05 | C1 (comb × 1.01) | 1.495 | even | −6.6·10⁻⁵ | +1.3·10⁻² |
+   | 0.05 | C2 (prime 5 removed) | −76.2 | odd | +1.3·10⁻¹⁰ | −3.6·10⁻⁴ |
+   | 0.05 | C3 (comb × 0.99) | −3.64 | odd | +2.1·10⁻⁴ | −2.3·10⁻³ |
+   | 0.1 | C1 | 1.106 | even | −1.3·10⁻⁴ | +3.8·10⁻² |
+   | 0.1 | C2 | −3.58 | odd | +5.8·10⁻⁸ | −6.6·10⁻⁶ |
+   | 0.1 | C3 | −1.55 | odd | +6.4·10⁻⁴ | −2.6·10⁻³ |
+
+   Too much prime weight is lost in the even sector; too little, or a missing prime, in the odd sector, each time with the other
+   sector still positive. For ζ both sectors are positive at every level computed and the even minimum is the smaller: over `T(0)`,
+   even `8·10⁻⁵`, odd `1·10⁻²` at x = 2.59; `2·10⁻¹¹`, `3·10⁻¹⁰` at 7.03; `5·10⁻¹⁴`, `7·10⁻¹³` at 54.6 (δ = 0.05; the last two
+   are at the float floor).
 
 ## Not established
 Positivity beyond this span, δ and x ≤ 55; ζ's prediction errors to the registered tolerance above x = 8.58 (δ = 0.05) and 33.1
