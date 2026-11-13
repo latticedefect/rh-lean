@@ -603,3 +603,42 @@ Against `ℚ(i)` (reported; the differences are the archimedean constant `log 3`
 - Prime powers entering on `(n − 1, n]`, weight `1 + χ₋₃(m)`: 2 (0) at 3, 3 (1) at 4, 4 (2) at 5, 5 (0) at 6, 7 (2) at 8, 8 (0) at 9,
   9 (1) at 10, 11 (0) at 12, 13 (2) at 14, 16 (2) at 17, 17 (0) at 18, 19 (2) at 20 (the receipt's table leaves this column empty, a display
   error recorded in its `RUN.md`).
+
+## The photon is the Perron–Frobenius ground state of the form without its pole term (2026-11-12; Tom: "you should be looking at the math the routes and the lean")
+
+**The argument (standard Beurling–Deny / Perron–Frobenius, applied here; not checked against the literature).** Write the Weil form
+on a window `[−a, a]` without its pole term, `M = Ar + Σ Pr_m` (widen_budget's w-space formula), through the autocorrelation
+`f(y) = ∫ g(w) g(w + y) dw`, using `f(0) − f(y) = ½ ∫ (g(w) − g(w + y))² dw`:
+
+`M(g) = C(a) ‖g‖² + ∫₀^{2a} k(y) ∫ (g(w) − g(w + y))² dw dy − 2 Σ_{m<x} Λ(m) m^{−1/2} f(log m)`, `k(y) = e^{−y/2}/(1 − e^{−2y}) > 0`,
+
+with `C(a) = −(γ + log π + log(1 − e^{−4a})) + 2∫₀^{2a} (e^{−2y} − e^{−y/2})/(1 − e^{−2y}) dy`. The middle term is a jump-process
+Dirichlet form (it does not increase under `g ↦ |g|`, since `(|g(u)| − |g(v)|)² ≤ (g(u) − g(v))²`), and the prime terms reward
+positive correlation (`f_g(y) ≤ f_{|g|}(y)`). So `M(|g|) ≤ M(g)` for every `g`: the lowest state of `M` can be taken `≥ 0`, and since
+`k > 0` on `(0, 2a)` couples every pair of points of the window, it is strictly positive, simple, and (by the reflection symmetry)
+even, **at every level**. The pole term breaks this: `2A₊A₋` with `A_± = ∫ g e^{±w/2}` increases under `g ↦ |g|`.
+
+**Measured (post hoc, `J = 24`, ζ):** `M`'s lowest state is even with no sign change on `(−a, a)`, negative energy and a large pole
+overlap: the photon.
+
+| `x` | lowest of `M` (even) | next even | lowest odd | sign changes: lowest / lowest odd |
+|---|---|---|---|---|
+| 2 | −1.286 | 0.582 | 0.0849 | 0 / 1 |
+| 3 | −2.171 | `9.48·10⁻⁴` | 0.0151 | 0 / 3 |
+| 4 | −2.835 | `1.03·10⁻⁷` | `1.11·10⁻⁵` | 0 / 3 |
+
+The next even eigenvalue is the photon-free minimum (`9.45·10⁻⁴` at 3, `9.87·10⁻⁸` at 4): the zero-detecting state is `M`'s second even
+state, and the photon-free restriction removes the photon only up to the misalignment of the pole vector `c` with the photon.
+
+**For the routes.**
+- The live statement in this language: `PFLevel x` (`M ≥ 0` on `cᵀv = 0`) forces `M` to have at most one negative direction, and by
+  the argument above that direction is the positive photon. With `M` invertible and exactly one negative eigenvalue, positivity on the
+  hyperplane is `cᵀ M⁻¹ c ≤ 0` (the criterion `widen_budget.a0_spec` and the `photon_norm` receipt already use). So the step at each
+  level is: `M`'s second eigenvalue stays `≥ 0` and `cᵀ M⁻¹ c ≤ 0`. The first half is where the zeros enter; the photon half is the
+  structural part this argument controls.
+- The door's H3 is not implied: the door's form adds the pole term, which lifts the even sector (`+2(cᵀv)²`, the photon most) and lowers
+  the odd one (`−2(sᵀv)²`), so the even ground state of the door's form is a competition the Beurling–Deny argument does not decide (at
+  `x = 3` the odd sector drops from `1.5·10⁻²` without the pole term to `1.5·10⁻⁵` with it, still above the even `5.5·10⁻⁸`).
+- In Sturm–Liouville terms the photon is state 0 (no node); the harmonic ordering measured above starts from it.
+- A Lean version (the positivity, simplicity and evenness of `M`'s ground state at every level) needs Beurling–Deny for this integral
+  form on `L²(−a, a)`; not built.
