@@ -1,0 +1,32 @@
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:158:50: warning: Variable name `hτ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hτ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:340:6: warning: `DifferentiableOn.finset_prod` has been deprecated: Use `DifferentiableOn.finsetProd` instead
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:365:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:597:6: warning: `DifferentiableOn.finset_prod` has been deprecated: Use `DifferentiableOn.finsetProd` instead
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:727:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:738:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:775:5: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:815:6: warning: `Differentiable.finset_prod` has been deprecated: Use `Differentiable.finsetProd` instead
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:828:6: warning: `Differentiable.finset_prod` has been deprecated: Use `Differentiable.finsetProd` instead
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:1005:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:1015:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean:1025:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
