@@ -69,8 +69,8 @@ def control_c2():
     a = A
     g = lambda w: w * (a * a - w * w) ** 3 if abs(w) <= a else 0.0
     h = lambda w: -((a * a - w * w) ** 4) / 8 if abs(w) <= a else 0.0      # h' = g, h(+-a) = 0
-    Ch = lambda t: 2 * quad(lambda w: h(w) * math.cos(t * w), 0, a, limit=200)[0]
-    norm_g = 2 * quad(lambda w: g(w) ** 2, 0, a)[0]
+    Ch = lambda t: 2 * quad(lambda w: h(w) * math.cos(t * w), 0, a, limit=400, epsabs=0, epsrel=1e-13)[0]
+    norm_g = 2 * quad(lambda w: g(w) ** 2, 0, a, epsabs=0, epsrel=1e-13)[0]
     TT = np.linspace(0.0, 400, 40001)
     ch = np.array([Ch(t) for t in TT])
     trap = lambda y: float(np.trapezoid(y, TT))
@@ -81,12 +81,12 @@ def control_c2():
     kt = np.array([float(k_mp(t)) for t in TT])
     spec = trap(ch ** 2 * TT ** 2 * (kt - SQ2L2 * np.cos(TT * math.log(2)))) / math.pi
     plan = trap(TT ** 2 * ch ** 2) / math.pi
-    f = lambda y: quad(lambda w: g(w) * g(w + y), -a, a - y, limit=200)[0] if y < 2 * a else 0.0
+    f = lambda y: quad(lambda w: g(w) * g(w + y), -a, a - y, limit=400, epsabs=0, epsrel=1e-13)[0] if y < 2 * a else 0.0
     f0 = norm_g
     euler = float(mp.euler)
     C0 = -(euler + math.log(math.pi) + math.log(1 - math.exp(-4 * a)))
     integrand = lambda y: (f0 * math.exp(-2 * y) - math.exp(-y / 2) * f(y)) / (1 - math.exp(-2 * y))
-    arch = C0 * f0 + 2 * quad(integrand, 1e-12, 2 * a, limit=400)[0]
+    arch = C0 * f0 + 2 * quad(integrand, 1e-12, 2 * a, limit=400, epsabs=0, epsrel=1e-12)[0]
     direct = arch - 2 * (math.log(2) / math.sqrt(2)) * f(math.log(2))
     return {"invisible_C2": abs(inv0), "invisible_tau2C2": abs(inv2), "plancherel_rel": abs(plan - norm_g) / norm_g,
             "M_spectral": spec, "M_direct": direct, "reduction_rel": abs(spec - direct) / abs(direct)}
