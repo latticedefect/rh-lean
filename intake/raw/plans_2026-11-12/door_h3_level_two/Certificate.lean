@@ -303,7 +303,7 @@ lemma omF_le (k : ℤ) : omF k ≤ levyCos (Real.log 2) k := by
       simp only [h2, if_true] at ht'
       push_cast at ht'
       linarith
-  · push_neg at hn6
+  · rw [not_le] at hn6
     have hC := Cin_ge_tab (k := 7) (by norm_num) le_rfl (z := π * (k.natAbs : ℝ)) (by
       have : (7:ℝ) ≤ k.natAbs := by exact_mod_cast hn6
       have := Real.pi_pos
@@ -356,7 +356,7 @@ lemma pF_le (k : ℤ) : pF k ≤ poleCos (Real.log 2) k := by
           / (4 * (3141592 / 1000000) ^ 2 * (k.natAbs : ℚ) ^ 2) : ℚ) : ℝ) := by exact_mod_cast ht
       push_cast at ht'
       linarith
-  · push_neg at hn6
+  · rw [not_le] at hn6
     rw [pTab_ge7 hn6]
     have ht' : ((pTab 7 : ℚ) : ℝ) ≤ ((-(141421357 / 100000000) * (6931471808 / 10000000000) ^ 2
         / (4 * (3141592 / 1000000) ^ 2 * 49) : ℚ) : ℝ) := by exact_mod_cast t5

@@ -201,3 +201,7 @@ theorem hasSum_coef {L : ℝ} (hL : 0 < L) {N : ℕ} (v : Idx N → ℝ) :
   · field_simp; ring
 
 end RH.DoorH3
+
+#print axioms RH.DoorH3.hasSum_conj_mul_fourierCoeffOn
+#print axioms RH.DoorH3.hasSum_phiV
+#print axioms RH.DoorH3.hasSum_coef

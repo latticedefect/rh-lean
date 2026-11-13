@@ -537,3 +537,11 @@ lemma integral_levyW_Ioi_le :
   ring
 
 end RH.DoorH3
+
+#print axioms RH.DoorH3.levyW_ge
+#print axioms RH.DoorH3.levyW_le
+#print axioms RH.DoorH3.Cin_ge
+#print axioms RH.DoorH3.levyCos_ge
+#print axioms RH.DoorH3.poleCos_eq
+#print axioms RH.DoorH3.integral_levyW_Ioi_ge
+#print axioms RH.DoorH3.integral_levyW_Ioi_le

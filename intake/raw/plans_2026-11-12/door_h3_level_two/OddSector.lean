@@ -471,3 +471,10 @@ lemma cs_bound {n : ℕ} (h : ℝ → ℝ) (ψ : ℕ → ℝ → ℝ) (m : ℕ �
   linarith
 
 end RH.DoorH3
+
+#print axioms RH.DoorH3.coef_odd
+#print axioms RH.DoorH3.coef_odd_psi
+#print axioms RH.DoorH3.coef_odd_zero
+#print axioms RH.DoorH3.integral_hOdd_sq
+#print axioms RH.DoorH3.gram
+#print axioms RH.DoorH3.cs_bound

@@ -251,3 +251,8 @@ theorem form_two_ge {N : ℕ} (v : Idx N → ℝ) (c₀ : ℝ) (hc : c₀ ≤ cA
   linarith
 
 end RH.DoorH3
+
+#print axioms RH.DoorH3.form_two
+#print axioms RH.DoorH3.levy_ge
+#print axioms RH.DoorH3.hasSum_pole
+#print axioms RH.DoorH3.form_two_ge
