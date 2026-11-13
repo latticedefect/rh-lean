@@ -328,4 +328,172 @@ theorem autocorr_deriv_spectral (hh : IsWindow x h) (t : ℝ) :
 
 end Autocorr
 
+section Form
+
+variable {x : ℝ} {h : ℝ → ℝ}
+
+/-- `S_{h′}(τ) = −τ C_h(τ)` (integration by parts). -/
+theorem sinTransform_deriv (hh : IsWindow x h) (τ : ℝ) : sinTransform (deriv h) τ = -τ * cosTransform h τ := by
+  have hc := RH.Thesis.Base.window_hasCompactSupport hh
+  have hcd := window_compact_deriv hh
+  have hcont := hh.smooth.continuous
+  have hcd' := window_continuous_deriv hh
+  have key := integral_mul_deriv_eq_deriv_mul_of_integrable (u := fun w => Real.sin (τ * w)) (v := h)
+    (u' := fun w => τ * Real.cos (τ * w)) (v' := deriv h)
+    (fun w _ => by
+      have := ((hasDerivAt_id w).const_mul τ).sin
+      simpa [mul_comm] using this)
+    (fun w _ => window_hasDerivAt hh w)
+    (((by fun_prop : Continuous fun w => Real.sin (τ * w)).mul hcd').integrable_of_hasCompactSupport hcd.mul_left)
+    (((by fun_prop : Continuous fun w => τ * Real.cos (τ * w)).mul hcont).integrable_of_hasCompactSupport hc.mul_left)
+    (((by fun_prop : Continuous fun w => Real.sin (τ * w)).mul hcont).integrable_of_hasCompactSupport hc.mul_left)
+  unfold sinTransform cosTransform
+  have e1 : ∫ w, deriv h w * Real.sin (τ * w) = ∫ w, Real.sin (τ * w) * deriv h w := by congr 1; funext w; ring
+  have e2 : ∫ w, τ * Real.cos (τ * w) * h w = τ * ∫ w, h w * Real.cos (τ * w) := by
+    rw [← integral_const_mul]; congr 1; funext w; ring
+  rw [e1, key, e2]; ring
+
+theorem integrableOn_tau_sq (hh : IsWindow x h) {φ : ℝ → ℝ}
+    (hφ : ∀ {u : ℝ → ℝ}, IsWindow x u → IntegrableOn (fun τ => cosTransform u τ ^ 2 * φ τ) (Set.Ioi 0)) :
+    IntegrableOn (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * φ τ) (Set.Ioi 0) := by
+  have hh2 := isWindow_deriv2 hh
+  have hs := isWindow_add hh hh2
+  have e : (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * φ τ) = fun τ =>
+      (cosTransform h τ ^ 2 * φ τ + cosTransform (deriv (deriv h)) τ ^ 2 * φ τ
+        - cosTransform (fun w => h w + deriv (deriv h) w) τ ^ 2 * φ τ) / 2 := by
+    funext τ; rw [tau_sq_mul_sq hh τ]; ring
+  rw [e]
+  exact (((hφ hh).add (hφ hh2)).sub (hφ hs)).div_const 2
+
+theorem integrableOn_sq_one {u : ℝ → ℝ} (hu : IsWindow x u) :
+    IntegrableOn (fun τ => cosTransform u τ ^ 2 * (fun _ : ℝ => (1 : ℝ)) τ) (Set.Ioi 0) := by
+  simpa using (RH.Thesis.CC.integrable_cosTransform_sq hu).integrableOn
+
+/-- `∫ h′² = (1/π) ∫₀^∞ τ² C_h²` (Plancherel for the odd sector, read on the antiderivative). -/
+theorem integral_deriv_sq (hh : IsWindow x h) :
+    ∫ w, deriv h w ^ 2 = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), τ ^ 2 * cosTransform h τ ^ 2 := by
+  have := autocorr_deriv_spectral hh 0
+  simp only [mul_zero, Real.cos_zero, mul_one] at this
+  rw [← this]; unfold autocorr; congr 1; funext w; ring
+
+/-- The two combs at level `11/5`: only `n = 2` is read. -/
+theorem primeComb_eleven_fifths (g : ℝ → ℝ) :
+    primeComb (11 / 5) g = Real.log 2 / Real.sqrt 2 * autocorr g (Real.log 2) := by
+  unfold primeComb
+  have h2 : ⌊(11 / 5 : ℝ)⌋₊ = 2 := by
+    rw [Nat.floor_eq_iff (by norm_num)]; norm_num
+  rw [h2, show Finset.Icc 1 2 = {1, 2} by rfl, Finset.sum_insert (by decide), Finset.sum_singleton,
+    ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
+  simp [ArithmeticFunction.vonMangoldt_apply_one]
+
+/-- **The odd sector from a certificate.** If `τ² (k(τ) − √2 log 2 cos(τ log 2) − λ) + Σ_j (d_j + e_j τ²) cos(τ s_j) ≥ 0` for every `τ > 0`,
+with every `s_j > log(11/5)`, then the Weil form without its pole term is at least `λ ‖g‖²` on every odd window at level `11/5`. Proof
+path: the prime 2 cancels the archimedean negative direction of the odd sector (`compute/receipts/2026-11-12_odd_prime_two_cert`). -/
+theorem oddFormM_ge_of_certificate {N : ℕ} (s d e : Fin N → ℝ) (lam : ℝ) (hs : ∀ j, Real.log (11 / 5) < s j)
+    (hG : ∀ τ : ℝ, 0 < τ → 0 ≤ τ ^ 2 * (archKernel τ - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2) - lam)
+      + ∑ j, (d j + e j * τ ^ 2) * Real.cos (τ * s j))
+    {g : ℝ → ℝ} (hg : IsOddWindow (11 / 5) g) : lam * ∫ w, g w ^ 2 ≤ oddFormM (11 / 5) g := by
+  set h := anti (11 / 5) g with hdef
+  have hh : IsWindow (11 / 5) h := isWindow_anti hg
+  have hdg : deriv h = g := deriv_anti hg
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  -- the five integrals
+  set C2 := fun τ => cosTransform h τ ^ 2
+  have iK : IntegrableOn (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * archKernel τ) (Set.Ioi 0) :=
+    integrableOn_tau_sq hh (fun hu => RH.Bet.integrableOn_sq_arch hu)
+  have iC : ∀ t, IntegrableOn (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * t)) (Set.Ioi 0) :=
+    fun t => integrableOn_tau_sq hh (fun hu => integrableOn_sq_cos hu t)
+  have i1 : IntegrableOn (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * (fun _ : ℝ => (1 : ℝ)) τ) (Set.Ioi 0) :=
+    integrableOn_tau_sq hh (fun hu => integrableOn_sq_one hu)
+  have i0 : ∀ t, IntegrableOn (fun τ => cosTransform h τ ^ 2 * Real.cos (τ * t)) (Set.Ioi 0) :=
+    fun t => integrableOn_sq_cos hh t
+  -- values
+  have vK : (∫ τ in Set.Ioi (0 : ℝ), τ ^ 2 * cosTransform h τ ^ 2 * archKernel τ)
+      = ∫ τ in Set.Ioi (0 : ℝ), sinTransform g τ ^ 2 * archKernel τ := by
+    congr 1; funext τ; rw [← hdg, sinTransform_deriv hh]; ring
+  have vP : (∫ τ in Set.Ioi (0 : ℝ), τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * Real.log 2))
+      = Real.pi * autocorr g (Real.log 2) := by
+    rw [← hdg, autocorr_deriv_spectral hh, ← mul_assoc, mul_one_div_cancel hpi.ne', one_mul]
+  have v1 : (∫ τ in Set.Ioi (0 : ℝ), τ ^ 2 * cosTransform h τ ^ 2 * (fun _ : ℝ => (1 : ℝ)) τ)
+      = Real.pi * ∫ w, g w ^ 2 := by
+    rw [← hdg, integral_deriv_sq hh]; simp only [mul_one]; field_simp
+  have vd : ∀ j, (∫ τ in Set.Ioi (0 : ℝ), cosTransform h τ ^ 2 * Real.cos (τ * s j)) = 0 := by
+    intro j
+    have := RH.Thesis.LevyEnergy.autocorr_eq_spectral_real hh (s j)
+    rw [RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far hh (hs j)] at this
+    have hne : (1 / Real.pi) ≠ 0 := by positivity
+    exact (mul_eq_zero.mp this.symm).resolve_left hne
+  have ve : ∀ j, (∫ τ in Set.Ioi (0 : ℝ), τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * s j)) = 0 := by
+    intro j
+    have := autocorr_deriv_spectral hh (s j)
+    rw [autocorr_deriv_far hh (hs j)] at this
+    have hne : (1 / Real.pi) ≠ 0 := by positivity
+    exact (mul_eq_zero.mp this.symm).resolve_left hne
+  -- the certificate integrated against C_h²
+  have hpt : ∀ τ, cosTransform h τ ^ 2 * (τ ^ 2 * (archKernel τ - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2) - lam)
+      + ∑ j, (d j + e j * τ ^ 2) * Real.cos (τ * s j))
+      = τ ^ 2 * cosTransform h τ ^ 2 * archKernel τ
+        - Real.sqrt 2 * Real.log 2 * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * Real.log 2))
+        - lam * (τ ^ 2 * cosTransform h τ ^ 2 * (fun _ : ℝ => (1 : ℝ)) τ)
+        + ∑ j, (d j * (cosTransform h τ ^ 2 * Real.cos (τ * s j))
+          + e j * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * s j))) := by
+    intro τ
+    beta_reduce
+    rw [mul_add, Finset.mul_sum]
+    congr 1
+    · ring
+    · exact Finset.sum_congr rfl fun j _ => by ring
+  have hnonneg : 0 ≤ ∫ τ in Set.Ioi (0 : ℝ), cosTransform h τ ^ 2 * (τ ^ 2 * (archKernel τ
+      - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2) - lam) + ∑ j, (d j + e j * τ ^ 2) * Real.cos (τ * s j)) :=
+    setIntegral_nonneg measurableSet_Ioi fun τ hτ => mul_nonneg (sq_nonneg _) (hG τ hτ)
+  simp_rw [hpt] at hnonneg
+  have iSj : ∀ j ∈ (Finset.univ : Finset (Fin N)), IntegrableOn (fun τ => d j * (cosTransform h τ ^ 2 * Real.cos (τ * s j))
+      + e j * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * s j))) (Set.Ioi 0) :=
+    fun j _ => ((i0 (s j)).const_mul (d j)).add ((iC (s j)).const_mul (e j))
+  have iS : IntegrableOn (fun τ => ∑ j, (d j * (cosTransform h τ ^ 2 * Real.cos (τ * s j))
+      + e j * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * s j)))) (Set.Ioi 0) :=
+    integrable_finsetSum _ iSj
+  have hsum : (∫ τ in Set.Ioi (0 : ℝ), ∑ j, (d j * (cosTransform h τ ^ 2 * Real.cos (τ * s j))
+      + e j * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * s j)))) = 0 := by
+    rw [integral_finsetSum _ iSj]
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rw [integral_add ((i0 (s j)).const_mul (d j)) ((iC (s j)).const_mul (e j)), integral_const_mul,
+      integral_const_mul, vd j, ve j, mul_zero, mul_zero, add_zero]
+  have iA : IntegrableOn (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * archKernel τ
+      - Real.sqrt 2 * Real.log 2 * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * Real.log 2))) (Set.Ioi 0) :=
+    iK.sub ((iC (Real.log 2)).const_mul _)
+  have iB : IntegrableOn (fun τ => τ ^ 2 * cosTransform h τ ^ 2 * archKernel τ
+      - Real.sqrt 2 * Real.log 2 * (τ ^ 2 * cosTransform h τ ^ 2 * Real.cos (τ * Real.log 2))
+      - lam * (τ ^ 2 * cosTransform h τ ^ 2 * (fun _ : ℝ => (1 : ℝ)) τ)) (Set.Ioi 0) :=
+    iA.sub (i1.const_mul lam)
+  rw [integral_add iB iS, hsum, add_zero, integral_sub iA (i1.const_mul lam),
+    integral_sub iK ((iC (Real.log 2)).const_mul _), integral_const_mul, integral_const_mul] at hnonneg
+  rw [vK, vP, v1] at hnonneg
+  unfold oddFormM
+  rw [primeComb_eleven_fifths]
+  have hs2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have e2 : 2 * (Real.log 2 / Real.sqrt 2 * autocorr g (Real.log 2)) = Real.sqrt 2 * Real.log 2 * autocorr g (Real.log 2) := by
+    rw [div_mul_eq_mul_div, mul_div_assoc', eq_comm, eq_div_iff hs0.ne']
+    calc Real.sqrt 2 * Real.log 2 * autocorr g (Real.log 2) * Real.sqrt 2
+        = (Real.sqrt 2 * Real.sqrt 2) * (Real.log 2 * autocorr g (Real.log 2)) := by ring
+      _ = 2 * (Real.log 2 * autocorr g (Real.log 2)) := by rw [hs2]
+  rw [e2]
+  have key : 0 ≤ Real.pi * ((1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), sinTransform g τ ^ 2 * archKernel τ)
+      - Real.sqrt 2 * Real.log 2 * autocorr g (Real.log 2) - lam * ∫ w, g w ^ 2) := by
+    have : Real.pi * ((1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), sinTransform g τ ^ 2 * archKernel τ)) =
+        ∫ τ in Set.Ioi (0 : ℝ), sinTransform g τ ^ 2 * archKernel τ := by field_simp
+    nlinarith [this, hnonneg]
+  have := (mul_nonneg_iff_of_pos_left hpi).mp key
+  linarith
+
+end Form
+
 end RH.OddPrimeTwo
+
+#print axioms RH.OddPrimeTwo.isWindow_anti
+#print axioms RH.OddPrimeTwo.tau_sq_mul_sq
+#print axioms RH.OddPrimeTwo.autocorr_deriv_spectral
+#print axioms RH.OddPrimeTwo.sinTransform_deriv
+#print axioms RH.OddPrimeTwo.integral_deriv_sq
+#print axioms RH.OddPrimeTwo.oddFormM_ge_of_certificate

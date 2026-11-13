@@ -1,0 +1,27 @@
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:57:19: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:60:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:226:27: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:227:27: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:228:28: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:244:19: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:245:18: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:246:19: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean:262:13: warning: `continuous_add_right` has been deprecated: Use `continuous_add_const` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'RH.OddPrimeTwo.isWindow_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.tau_sq_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.autocorr_deriv_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.sinTransform_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.integral_deriv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddPrimeTwo.oddFormM_ge_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
