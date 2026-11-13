@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""scripts/resultsview.py — write dag/viewer/results.html, the intake results of 2026-11-08 read against the Kerr, RH and E8
-pictures of the other pages.
+"""scripts/resultsview.py — write dag/viewer/results.html: the intake of 2026-11-11 and 11-12, then the intake of 2026-11-08,
+read against the pictures of the other pages.
 
-Three pictures and a table: level 3 on the ladder of levels (with the steps of its kernel proof and its margin), the strip of
+2026-11-11 and 11-12, first: the level ladder of three fields (ζ, ℚ(i), ℚ(√−3)) with the levels proved in Lean and the prime
+powers each field switches on; the flow of the photon-free ground state's transform zeros onto the zeros of the field's ζ; the
+Satake angles of Brandt Hecke eigenvalues at p ≤ 13 against Sato–Tate and Serre's p-adic Plancherel measure, with the photon's
+imaginary angle; the modular group's two elliptic points and their lattices ℤ[i], ℤ[ω]; and where each new Lean module and receipt
+sits on the routes. Lean data from dag/routes.jsonl (sealed) and dag/intake_graph.jsonl (intake, axioms read off Lean by
+scripts/intake_graph.py); numbers from the receipts named; lattice points and prime types computed in the browser from their
+definitions.
+
+2026-11-08, below: level 3 on the ladder of levels (with the steps of its kernel proof and its margin), the strip of
 rung D drawn as a Kerr hole with a movable test zero (the mode map, the photon, helicity), and a level slider on which the prime
 orbits switch on as the window widens (the Weil form as a Hodge index). Statuses of DAG statements come from dag/routes.jsonl.
 Intake results are named with the axiom line of their recorded `lake env lean` output (the .out beside each file); the level-3
 theorem is read from routes.jsonl when it is there and from its intake file otherwise. Numbers come from the receipts named.
 ζ's zeros, the Hecke values and the orbit weights are computed in the browser (float64): pictures of the definitions, not
 receipts and not statuses. No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3."""
-import json, os, re
+import json, math, os, re
 from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +31,8 @@ NAMED = [
     'RH.Stitch.B2.photonFree_le_two', 'RH.Thesis.Transfer.pfLevel_mono', 'RH.Thesis.PhotonFree.photonFree_iff_rh',
     'RH.Hodge.weil_hodgeHyp_iff_index_le_one', 'RH.E8Hodge.lattice_hodge_index', 'RH.E8Hodge.lattice_signature_1_9',
     'RH.DLadder.ZE8_eq_zeta', 'RH.DimensionCollapse.rh_iff_e8Lines', 'RH.FoldOrbits.re_rungRefl', L3,
+    'RH.Stitch.TransferStep.widen_core_ge_three', 'RH.Stitch.TransferStep.widen_core_two',
+    'RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves',
 ]
 INTAKE = {
     'RH.KerrModeMap.omega_real_iff': f'{I}/kerr_superradiance/ModeMap',
@@ -38,6 +48,147 @@ INTAKE = {
 }
 WB = 'compute/receipts/2026-11-01_widen_budget'
 KB = 'compute/receipts/2026-11-08_kernel_block_entries'
+
+# ---- 2026-11-11 and 11-12 ----
+I11, I12 = 'intake/raw/plans_2026-11-11', 'intake/raw/plans_2026-11-12'
+RC = 'compute/receipts'
+BL2, RM3 = f'{RC}/2026-11-12_breathing_ladder_2', f'{RC}/2026-11-12_rung_minus3'
+L72 = 'RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves'
+QI_MODS = {'QiChain', 'LevelFour', 'Lift', 'CheckComp', 'CheckSound', 'CoverCore', 'Cover', 'LevelFive', 'Lift5', 'CheckComp5',
+           'CheckSound5', 'CoverCore5', 'Cover5'}
+ROUTES12 = [  # doors None: every door and equivalence of the modules
+    {'t': 'ℚ(i), the Dedekind ζ', 'm': QI_MODS,
+     'doors': ['RH.QiCheck5.riemannHypothesis_of_pfLevelK_ge_six', 'RH.QiCheck.riemannHypothesis_of_pfLevelK_ge_five',
+               'RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four', 'RH.QiChain.riemannHypothesis_of_pfLevelK'],
+     'proved': ['RH.QiChain.pfLevelK_three', 'RH.QiCheck.pfLevelK_four', 'RH.QiCheck5.pfLevelK_five', 'RH.QiChain.pfLevelK_mono'],
+     'open': 'WeilCriterionK (classical: the explicit formula of L(·, χ₋₄)) and PFLevelK n for every n ≥ 6'},
+    {'t': 'Brandt sites and couplings', 'm': {'BrandtSites'},
+     'doors': ['RH.BrandtSites.rh_of_brandtCert_sites', 'RH.BrandtSites.rh_of_brandtCert_ferromagnets'],
+     'proved': ['RH.BrandtSites.brandtCert_site_sq_le_four', 'RH.BrandtSites.certJ_nonneg', 'RH.BrandtSites.certJ_symm'],
+     'open': 'the Brandt products converge to Ξ (hconv; in the Vitali forms, local bounds hbd and convergence on a segment hseg)'},
+    {'t': 'Lee–Yang, in Vitali form', 'm': {'VitaliLeeYang'}, 'doors': None, 'proved': [],
+     'open': 'local bounds (hbd) and convergence on a segment (hseg), in place of locally uniform convergence'},
+    {'t': 'Yang–Mills positivity', 'm': {'WeilKernel'},
+     'doors': ['RH.YMPositivity.rh_iff_weilKernel', 'RH.YMPositivity.rh_of_brandt_realisations'],
+     'proved': ['RH.YMPositivity.weilKernel_nnKernel_le_seven_halves'],
+     'open': 'realisations whose Gram kernels converge to the Weil kernel above level 7/2'},
+]
+NODOOR = {
+    'BornPhoton': "the Born witness with the photon at its exact Satake parameter: frequency i/2, its term the pole moment squared, 0 on pole-free windows",
+    'BornFloor': "the thesis's Born witness with the photon clamped to angle 0, and the floor that gives it",
+    'FiniteMassGap': "a finite mass gap on any BrandtTower",
+    'IharaKM': "the Ihara determinant as the Kazakov–Migdal integrand; the Gaussian and Haar integrals not built",
+    'FourD': "E8 → 4D against the Yang–Mills lattice",
+    'HurwitzWilson': "a Wilson action on the Hurwitz lattice",
+}
+BORN = ['RH.BornPhoton.satakeU_photon', 'RH.BornPhoton.imFreq_photon', 'RH.BornPhoton.old_photon_angle',
+        'RH.BornPhoton.termExact_photon', 'RH.BornPhoton.weilForm_pole_split', 'RH.BornPhoton.bornWitnessExact_photon_poleFree']
+RECEIPTS12 = [
+    ('2026-11-11_qi_four_magic', 'ℚ(i) level 4', "LP certificates (far cosines and the photon kernel): not enough for a proof"),
+    ('2026-11-11_qi_four_magicW', 'ℚ(i) level 4', "a weighted certificate; the Lean proof pfLevelK_four is built on it"),
+    ('2026-11-12_qi_five_magicW', 'ℚ(i) level 5', "a sparse weighted certificate; the Lean proof pfLevelK_five is built on it"),
+    ('2026-11-12_breathing_ladder', 'the ζ and ℚ(i) ladders', "the low spectrum along a continuous ladder; one convergence control missed at its top"),
+    ('2026-11-12_breathing_ladder_2', 'the ℚ(i) ladder; Brandt angles', "Part A: no exchange of zeros at avoided crossings, no jump at the split prime 13; Part B: the Brandt angles follow Serre's Plancherel measure (known)"),
+    ('2026-11-12_door_ground_states', 'Connes–van Suijlekom', "the margin law is inconclusive; the door's H2 and H3 hold at every computed level (numerical, not proved)"),
+    ('2026-11-12_prolate_harmonics', 'Connes–van Suijlekom', "the door's states are prolate-shaped, but their band rises with the level instead of sitting at γ₁"),
+    ('2026-11-12_rung_minus3', 'ℚ(√−3), a route not yet in Lean', "the photon-free ground state takes the first eight zeros of ζ_ℚ(√−3) in order and keeps them; margins far below ℚ(i)'s"),
+    ('2026-11-12_born_exact', 'Born–height, Brandt', "with the photon at its exact angle the floor is gone, but the witness grows with the Brandt dimension and does not converge to the Weil form"),
+]
+
+
+def vline(rec):
+    with open(P(rec, 'RESULTS.md'), encoding='utf-8') as f:
+        m = re.search(r'VERDICT:\s*(.+)', f.read())
+    return m.group(1).strip() if m else None
+
+
+def jl(path):
+    with open(P(path), encoding='utf-8') as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def ladder(rec, sel):
+    """[x, λ₁, λ₂, ground-state transform zeros ≤ 40] at every level of the 0.05 grid; sel gives a row's (λ list, zeros)."""
+    out, seen = [], set()
+    for r in jl(f'{rec}/data/ladder.jsonl'):
+        g, x = sel(r), float(r['x'])
+        if g is None or x in seen or abs(x * 20 - round(x * 20)) > 1e-9:
+            continue
+        seen.add(x)
+        out.append([round(x, 4), float(g[0][0]), float(g[0][1]), [round(z, 3) for z in g[1] if z <= 40]])
+    assert out and all(r[1] > 0 for r in out), rec
+    return sorted(out)
+
+
+def nov12(R):
+    G = {r['name']: r for r in jl('dag/intake_graph.jsonl')}
+    mods = []
+    with open(P('scripts', 'intake_modules.tsv'), encoding='utf-8') as f:
+        for l in f:
+            c = l.rstrip('\n').split('\t')
+            if not l.startswith('#') and len(c) >= 2 and (I11 in c[1] or I12 in c[1]):
+                mods.append(c[0])
+    thm = {m: [r for r in G.values() if r['module'] == m] for m in mods}
+    live = [r['name'] for m in mods for r in thm[m] if 'Transfer.PFLevel' in r['concl'] or 'widen_core' in r['concl']]
+    ix, sealed, cards = {}, set(), []
+
+    def put(n):
+        assert n in G, n
+        r = G[n]
+        ix[n] = {'f': r['source'], 'c': r['concl'][:400], 'd': r['door'], 'e': r['equiv'], 'ax': '[' + ', '.join(r['axioms']) + ']',
+                 'h': [m.group(1) for m in (re.match(r'\((h\w*)\s*:', h) for h in r['hyps']) if m]}
+    for rc in ROUTES12:
+        doors = rc['doors'] or [r['name'] for m in sorted(rc['m']) for r in thm.get(m, []) if r['door'] or r['equiv']]
+        for n in doors + rc['proved']:
+            put(n)
+        lands = sorted({d for n in doors for d in G[n]['deps'] if d in R and (R[d]['door'] or R[d]['equiv'])})
+        sealed |= set(lands)
+        cards.append({'t': rc['t'], 'doors': doors, 'proved': rc['proved'], 'open': rc['open'], 'lands': lands})
+    onroute = set().union(*(rc['m'] for rc in ROUTES12))
+    nodoor = []
+    for m in mods:
+        if m in onroute or not thm[m]:
+            continue
+        assert not any(r['door'] or r['equiv'] for r in thm[m]), f'{m} has a door: give it a card in ROUTES12'
+        nodoor.append({'m': m, 'n': len(thm[m]), 'f': thm[m][0]['source'], 'w': NODOOR.get(m, ''),
+                       'ax': '[' + ', '.join(sorted({a for r in thm[m] for a in r['axioms']})) + ']'})
+    for n in BORN:
+        put(n)
+    assert 'y ≤ 7 / 2' in ' '.join(R[L72]['hyps']), L72
+    assert G['RH.QiCheck5.pfLevelK_five']['concl'].endswith('PFLevelK 5')
+    zt = ladder(BL2, lambda r: (r['lam'], r['zeros'][0]) if r['rung'] == 1 else None)
+    qi = ladder(BL2, lambda r: (r['lam'], r['zeros'][0]) if r['rung'] == 2 else None)
+    w3 = ladder(RM3, lambda r: (r['pf']['lam'], r['pf']['zeros'][0]))
+    with open(P(BL2, 'data', 'zeros.json'), encoding='utf-8') as f:
+        Z4 = json.load(f)
+    with open(P(RM3, 'data', 'zeros.json'), encoding='utf-8') as f:
+        Z3 = json.load(f)
+    low = lambda zs: [round(z, 4) for z in zs if z <= 40]
+    name = lambda rec: rec.split('/')[-1]
+    flow = {'z': {'rows': zt, 'tz': low(Z4['zeta']), 'tl': [], 'rec': name(BL2), 'v': vline(BL2)},
+            'i': {'rows': qi, 'tz': low(Z4['zeta']), 'tl': low(Z4['L_chi4']), 'rec': name(BL2), 'v': vline(BL2)},
+            'w': {'rows': w3, 'tz': low(Z3['zeta']), 'tl': low(Z3['L_chi3']), 'rec': name(RM3), 'v': vline(RM3)}}
+    lams = [r[1] for s in (zt, qi, w3) for r in s]
+    with open(P(BL2, 'data', 'brandt.json'), encoding='utf-8') as f:
+        B = json.load(f)
+    with open(P(BL2, 'data', 'analysis.json'), encoding='utf-8') as f:
+        PB = json.load(f)['partB']['rows']
+    sat, nb = [], 30
+    for row in PB:
+        p, ang = row['p'], []
+        for r in B:
+            t = r['p'][str(p)]['re']
+            iph = min(range(len(t)), key=lambda i: abs(t[i] - (p + 1)))
+            ang += [math.acos(max(-1.0, min(1.0, v / (2 * math.sqrt(p))))) for i, v in enumerate(t) if i != iph]
+        assert len(ang) == row['n'], (p, len(ang), row['n'])
+        h = [0] * nb
+        for a in ang:
+            h[min(nb - 1, int(a / math.pi * nb))] += 1
+        sat.append({'p': p, 'n': len(ang), 'h': h, 'dst': row['D_ST'], 'dpl': row['D_PL']})
+    rec = [{'r': d, 'v': vline(f'{RC}/{d}'), 'b': b, 'w': w} for d, b, w in RECEIPTS12]
+    return ({'mods': mods, 'live': live, 'ix': ix, 'cards': cards, 'nodoor': nodoor, 'rec': rec, 'flow': flow,
+             'zt': zt, 'qi': qi, 'w3': w3, 'ylo': math.floor(math.log10(min(lams))), 'yhi': math.ceil(math.log10(max(lams))),
+             'sat': sat, 'levels': [[int(r['N']), int(r['dim'])] for r in B], 'satrec': name(BL2)}, sealed)
 
 
 def verdict(rec):
@@ -57,8 +208,9 @@ def lam(path, n, J, comb):
 def main():
     with open(P('dag', 'routes.jsonl'), encoding='utf-8') as f:
         R = {r['name']: r for r in (json.loads(l) for l in f if l.strip())}
+    n12, sealed12 = nov12(R)
     nodes = {n: {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'], 'ro': R[n]['reaches_open'],
-                 'c': R[n]['concl']} for n in NAMED if n in R}
+                 'c': R[n]['concl']} for n in list(NAMED) + sorted(sealed12) if n in R}
     missing = [n for n in NAMED if n not in R and n != L3]
     intake = {}
     for n, stem in INTAKE.items():
@@ -74,7 +226,7 @@ def main():
           'closes': E['certificate_closes'], 'rec': KB, 'verdict': verdict(KB)}
     wb = {'l2': lam(f'{WB}/data/widen_budget.jsonl', 2, 80, '1'), 'l3': lam(f'{WB}/data/widen_budget.jsonl', 3, 80, '1'),
           'l3c': lam(f'{WB}/data/control_comb101.jsonl', 3, 80, '101/100'), 'rec': WB, 'verdict': verdict(WB)}
-    blob = json.dumps({'nodes': nodes, 'intake': intake, 'L3': L3, 'L3file': L3_FILE, 'kb': kb, 'wb': wb},
+    blob = json.dumps({'nodes': nodes, 'intake': intake, 'L3': L3, 'L3file': L3_FILE, 'kb': kb, 'wb': wb, 'n12': n12},
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'results.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -83,6 +235,9 @@ def main():
     print(f'resultsview: {len(nodes)} DAG statements found, missing: {missing or "none"}; level 3 '
           f'{"in routes.jsonl" if L3 in R else "from intake"}; {na}/{len(intake)} intake axiom lines; '
           f'receipts {KB.split("/")[-1]} {kb["verdict"]}, {WB.split("/")[-1]} {wb["verdict"]}; '
+          f'2026-11-11/12: {len(n12["mods"])} modules, {len(n12["cards"])} routes, {len(n12["nodoor"])} with no door, '
+          f'{len(n12["ix"])} intake statements named, {len(n12["live"])} concluding PFLevel or widen_core, '
+          f'{len(n12["rec"])} receipts; '
           f'wrote dag/viewer/results.html ({os.path.getsize(out) // 1024} KB)')
 
 
@@ -115,6 +270,9 @@ TEMPLATE = r'''<!doctype html>
   --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
   --hz:#5dcaa5; --orb:#ef9f27; --test:#f0997b;
 }
+:root{--c-z:#2a5bd7; --c-i:#c77700; --c-w:#7c3aed}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-z:#7aa2ff; --c-i:#f2b13a; --c-w:#b794f6} }
+:root[data-theme="dark"]{--c-z:#7aa2ff; --c-i:#f2b13a; --c-w:#b794f6}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
@@ -168,26 +326,108 @@ table.dict{border-collapse:collapse;font-size:13.5px;width:100%;min-width:760px}
 table.dict th,table.dict td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
 table.dict th{color:var(--muted);font-weight:600;background:var(--panel)}
 table.dict td{background:var(--panel)}
+h3{font-size:16px;margin:22px 0 8px;font-weight:650}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 10px;flex-wrap:wrap}
+.seg button{font:13px var(--sans);padding:5px 12px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.cap{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.card b.t{display:block;font-size:15px;margin:0 0 4px}
+.card .row{font-size:13.5px;margin:8px 0 0}
+.card .row>i{font-style:normal;color:var(--muted);font-size:12.5px}
+.card details summary{cursor:pointer;color:var(--muted);font-size:13px}
+table.dict.sm{min-width:640px}
+table.dict td.mono{white-space:nowrap}
+.divider{border-top:2px solid var(--line);padding-top:20px;margin:0 0 18px}
+.key{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
 <body>
 <header>
   <h1>New results</h1>
-  <nav><a href="#ladder-s">Level 3</a><a href="#kerr-s">Kerr rung</a><a href="#orbits-s">Prime orbits</a><a href="#dict-s">Dictionary</a></nav>
+  <nav><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#lattice-s">Lattices</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
+<p class="lede">The intake of 2026-11-11 and 11-12 first: what it says about the mathematics (the levels, the flow of the
+ground states onto the zeros, the Satake angles, the lattices of the modular group's two cycles), then where each piece sits on the
+proof. Below the line, the intake of 2026-11-08. Intake results are not in the DAG; each is named with its axiom line.</p>
+
+<section id="levels-s">
+  <h2>The level ladder of three fields</h2>
+  <p class="lede">A level x is Weil's positivity criterion on windows of support log x. RH needs every level for ζ; the ℚ(i)
+  route needs every level for ζ<sub>ℚ(i)</sub> = ζ · L(·, χ₋₄). The curves are the measured margin λ₁(x), the lowest eigenvalue of the
+  photon-free form on a finite basis: a measurement, not a bound. A level is proved only by a certificate: the bars on top are
+  the levels proved in Lean. Under the axis, the prime powers n each field switches on at x = n, with weight Λ(n)(1 + χ(n)):
+  filled 2 (a split prime), hollow 1, × 0 (an odd power of an inert prime switches nothing on).</p>
+  <div class="chart"><svg id="lz" viewBox="0 0 680 318"></svg></div>
+  <div class="tw" style="margin-top:12px"><table class="dict sm" id="ltab"></table></div>
+  <div class="card facts" id="lfacts" style="margin-top:12px"></div>
+</section>
+
+<section id="flow-s">
+  <h2>The flow: the ground state reads the zeros</h2>
+  <p class="lede">Each grey dot is a zero of the Fourier transform of the photon-free ground state at level x; the dashed lines
+  are the zeros of the field's ζ (blue: ζ's own zeros; coloured: those of its L-function). As the level rises the transform's
+  zeros come down and settle on the zeros, lowest first, and stay there. Move x to follow one level.</p>
+  <div class="seg" id="fseg"></div>
+  <div class="chart"><svg id="fz" viewBox="0 0 680 340"></svg></div>
+  <div class="controls"><div class="ctl"><label>Level x <b id="fO"></b></label><input type="range" id="fS" min="2" max="20" step="0.05" value="20"></div></div>
+  <div class="stats" id="fstats"></div>
+  <div class="card facts" id="ffacts"></div>
+</section>
+
+<section id="satake-s">
+  <h2>Satake angles at the small primes</h2>
+  <p class="lede">A Hecke eigenvalue a at the prime p on a Brandt module is 2√p cos θ, and θ is its Satake angle. The histogram
+  holds every cusp-form angle at four prime levels. The curves are Sato–Tate's law (2/π) sin²θ, the limit as p grows, and Serre's
+  p-adic Plancherel measure μ<sub>p</sub>, the law at one fixed p. The photon, a = p + 1, lies past the band edge a = 2√p (θ = 0):
+  its angle is imaginary.</p>
+  <div class="seg" id="sseg"></div>
+  <div class="chart"><svg id="sz" viewBox="0 0 680 284"></svg></div>
+  <div class="stats" id="sstats" style="margin-top:12px"></div>
+  <div class="card facts" id="sfacts"></div>
+</section>
+
+<section id="lattice-s">
+  <h2>Two cycles of the modular group, two lattices</h2>
+  <p class="lede">The modular group has two special points on its fundamental domain: i, fixed by a rotation of order 2, and
+  ρ = e<sup>2πi/3</sup>, fixed by one of order 3. Their lattices are the Gaussian integers ℤ[i] and the Eisenstein integers ℤ[ω],
+  the integers of ℚ(i) and ℚ(√−3): the two fields now on the ladder. A rational prime splits into two lattice primes
+  (χ(p) = +1), stays prime (inert, χ(p) = −1) or ramifies (χ(p) = 0); those are the weights under the ladder's axis.</p>
+  <div class="grid3">
+    <div class="chart"><svg id="fd" viewBox="0 0 300 270"></svg><p class="cap">The fundamental domain |z| ≥ 1, |Re z| ≤ ½</p></div>
+    <div class="chart"><svg id="li" viewBox="0 0 300 270"></svg><p class="cap">ℤ[i]: the points of norm a² + b² ≤ 50</p></div>
+    <div class="chart"><svg id="lw" viewBox="0 0 300 270"></svg><p class="cap">ℤ[ω]: the points of norm a² − ab + b² ≤ 50</p></div>
+  </div>
+  <p class="cap" id="llegend"></p>
+  <div class="tw" style="margin-top:12px"><table class="dict sm" id="ftab"></table></div>
+</section>
+
+<section id="routes-s">
+  <h2>Where the new work sits on the proof</h2>
+  <p class="lede" id="rlede"></p>
+  <div class="grid2" id="rcards"></div>
+  <h3>Lean with no door</h3>
+  <div class="tw"><table class="dict sm" id="nodoor"></table></div>
+  <h3>The receipts of 2026-11-11 and 11-12</h3>
+  <div class="tw"><table class="dict sm" id="rec12"></table></div>
+</section>
+
+<div class="divider" id="nov08"><h2>The intake of 2026-11-08</h2>
 <p class="lede">The intake of 2026-11-08 against the pictures of the other pages: what each result says in the Kerr, RH and E8
-languages, and where it sits on the proof. Intake results are not in the DAG; each is named with the axiom line of its recorded
-<span class="mono">lake env lean</span> output.</p>
+languages, and where it sits on the proof, with statuses as of today.</p></div>
 
 <section id="ladder-s">
   <h2>Level 3 on the ladder</h2>
   <p class="lede">RH needs the Weil form to be non-negative on photon-free windows at every level. Levels up to 2 are sealed; the
-  one open statement, <span class="mono">widen_core</span>, takes each level to the next. Level 3 is now proved with no hypothesis,
-  through the steps on the right. It is one rung: each level needs its own certificate.</p>
+  one open statement, <span class="mono">widen_core_ge_three</span>, takes each level n ≥ 3 to the next. Level 3 was proved with no
+  hypothesis through the steps on the right, and is now sealed. It is one rung: each level needs its own certificate.</p>
   <div class="grid-sp"><div id="ladder"></div><div id="chain"></div></div>
   <div class="stats" id="margin" style="margin-top:12px"></div>
 </section>
@@ -227,7 +467,10 @@ languages, and where it sits on the proof. Intake results are not in the DAG; ea
 </section>
 
 <footer>Generated by <span class="mono">scripts/resultsview.py</span>; DAG statuses from <span class="mono">dag/routes.jsonl</span>;
-intake results with the axiom line of their recorded <span class="mono">.out</span>; numbers from the receipts named. ζ's zeros by
+the 2026-11-11 and 11-12 intake statements, their doors and axioms from <span class="mono">dag/intake_graph.jsonl</span> (read off Lean
+by <span class="mono">scripts/intake_graph.py</span>), the 2026-11-08 ones with the axiom line of their recorded <span class="mono">.out</span>;
+numbers from the receipts named. Lattice points, prime types and the Sato–Tate and Plancherel densities from their definitions,
+in this browser. ζ's zeros by
 sign changes of Hardy's Z(t) (Riemann–Siegel with one correction term), Hecke values and orbit weights from their definitions,
 all float64 in this browser: pictures of the definitions, not receipts and not statuses.</footer>
 </main>
@@ -247,17 +490,22 @@ function ref(n){ const x = NODE(n);
   const i = D.intake[n];
   if (i) return `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span>` +
     (i.ax ? `<span class="ax">${esc(i.ax)}</span>` : '<span class="badge b-missing">no axiom line</span>');
+  const j = D.n12.ix[n];
+  if (j) return `<span class="mono" style="font-size:11.5px" title="${esc(j.c + '\n' + j.f)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span>` +
+    (j.e ? '<span class="badge b-equiv">⟺ RH</span>' : j.d ? '<span class="badge b-door">door</span>' : '') + `<span class="ax">${esc(j.ax)}</span>`;
   if (n === D.L3) return `<span class="mono" style="font-size:11.5px" title="${esc(D.L3file)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span><span class="ax">not yet in dag/routes.jsonl · ${esc(D.L3file)}</span>`;
   return `<span class="mono" style="font-size:11.5px">${esc(short(n))}</span> <span class="badge b-missing">not in Lean data</span>`; }
 const cls = n => { const x = NODE(n); return x ? (x.o ? 'open' : 'sealed') : (n === D.L3 ? 'intake' : ''); };
 const fx = (v, n = 3) => Math.abs(v) >= 1e-2 && Math.abs(v) < 1e4 ? (+v).toFixed(n) : (+v).toExponential(n - 1);
+const GE3 = 'RH.Stitch.TransferStep.widen_core_ge_three', W2 = 'RH.Stitch.TransferStep.widen_core_two',
+  L72 = 'RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves';
 
 // ---------- ladder ----------
 function renderLadder(){
   const rows = [
     ['RH.Stitch.riemannHypothesis_of_widen_core', 'RiemannHypothesis', 'Mathlib’s statement, through the stitched door', ['RH.Stitch.riemannHypothesis_of_widen_core']],
-    ['RH.Stitch.TransferStep.widen_core', 'Level n + 1 from level n, every n ≥ 2', 'the one open statement on the live path; at n it is PFLevel (n + 1)', ['RH.Stitch.TransferStep.widen_core', 'RH.Stitch.TransferStep.widen_core_iff']],
-    [D.L3, 'Level 3', 'PFLevel 3, the n = 2 case: windows of support log 3; below 3 by monotonicity', [D.L3, 'RH.Thesis.Transfer.pfLevel_mono']],
+    [GE3, 'Level n + 1 from level n, every n ≥ 3', 'the one open statement on the live path; at n it is PFLevel (n + 1)', [GE3, 'RH.Stitch.TransferStep.widen_core_iff']],
+    [D.L3, 'Level 3: the step at n = 2', 'PFLevel 3: windows of support log 3; below 3 by monotonicity; the whole Weil form is sealed up to 7/2', [D.L3, W2, 'RH.Thesis.Transfer.pfLevel_mono', L72]],
     ['RH.Stitch.B2.photonFree_le_two', 'Levels up to 2', 'no prime term reaches these windows', ['RH.Stitch.B2.photonFree_le_two']],
   ];
   $('ladder').innerHTML = rows.map(([k, t, s, r], i) => (i ? '<div class="arrow">↑</div>' : '') +
@@ -358,10 +606,10 @@ function renderOrbits(){
   s += `<line x1="${OU(L)}" y1="44" x2="${OU(L)}" y2="200" stroke="var(--orb)" stroke-dasharray="3 3"/>`;
   $('oz').innerHTML = s;
   $('xO').textContent = x.toFixed(2).replace(/\.?0+$/, '');
-  const key = x <= 2 ? 'RH.Stitch.B2.photonFree_le_two' : x <= 3 ? D.L3 : 'RH.Stitch.TransferStep.widen_core';
+  const key = x <= 2 ? 'RH.Stitch.B2.photonFree_le_two' : x <= 3 ? D.L3 : x <= 3.5 ? L72 : GE3;
   $('ostats').innerHTML = `<div class="stat"><b style="font-size:13px;font-family:var(--sans);font-weight:500">${ref(key)}</b><span>what covers this level</span></div>` +
     `<div class="stat"><b>${on.length ? on.join(', ') : 'none'}</b><span>prime powers n &lt; x switched on (bar height Λ(n)/√n)</span></div>` +
-    `<div class="stat"><b>${x <= 2 ? '—' : x <= 3 ? fx(D.wb.l3) : '?'}</b><span>${x <= 2 ? 'no prime term at these levels' : x <= 3 ? 'λ(3), the margin with the prime-2 orbit on' : 'not certified here; the widen_budget receipt has λ(4) unconverged'}</span></div>`;
+    `<div class="stat"><b>${x <= 2 ? '—' : x <= 3 ? fx(D.wb.l3) : x <= 3.5 ? '≥ 0' : '?'}</b><span>${x <= 2 ? 'no prime term at these levels' : x <= 3 ? 'λ(3), the margin with the prime-2 orbit on' : x <= 3.5 ? 'the whole Weil form, sealed up to 7/2' : 'not certified here; the widen_budget receipt has λ(4) unconverged'}</span></div>`;
 }
 function renderOrbitFacts(){
   $('ofacts').innerHTML = [
@@ -383,12 +631,195 @@ function renderDict(){
     ['Aligned and anti-aligned', 'ρ and 1 − ρ̄, both present for an off-line zero', '—', ['RH.Helicity.rh_iff_no_antiAligned']],
     ['Spectral positivity', 'RH', 'Hodge index: nothing negative orthogonal to H', ['RH.WardSpectral.spectral_iff_rh', 'RH.Thesis.PhotonFree.photonFree_iff_rh', 'RH.Hodge.weil_hodgeHyp_iff_index_le_one']],
     ['—', 'A prime power n', 'A closed orbit of length log n in the prime term', ['RH.KnotsPrimes.primeComb_eq_orbits']],
-    ['—', 'The level x', 'The Hodge index on windows of support log x', ['RH.Stitch.TransferStep.widen_core_iff', D.L3, 'RH.Stitch.TransferStep.widen_core']],
+    ['—', 'The level x', 'The Hodge index on windows of support log x', ['RH.Stitch.TransferStep.widen_core_iff', D.L3, GE3]],
   ];
   $('dict').innerHTML = '<tr><th>Kerr</th><th>RH</th><th>E8 / Hodge</th><th>In Lean</th></tr>' +
     rows.map(([a, b, c, r]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td><td>${r.map(ref).join('<br>')}</td></tr>`).join('');
 }
 
+// ---------- 2026-11-11 and 11-12 ----------
+const N = D.n12;
+const FLD = {z: {name: 'ζ', c: 'var(--c-z)'}, i: {name: 'ℚ(i)', c: 'var(--c-i)'}, w: {name: 'ℚ(√−3)', c: 'var(--c-w)'}};
+const CHI = {z: n => 0, i: n => n % 2 === 0 ? 0 : (n % 4 === 1 ? 1 : -1), w: n => n % 3 === 0 ? 0 : (n % 3 === 1 ? 1 : -1)};
+const weight = (f, n) => f === 'z' ? 1 : 1 + CHI[f](n);
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const primePow = n => { for (let p = 2; p <= n; p++) if (n % p === 0){ let m = n; while (m % p === 0) m /= p; return m === 1 ? p : 0; } return 0; };
+const sup = e => String(e).split('').map(c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join('');
+const near = (rows, x) => rows.reduce((b, r) => Math.abs(r[0] - x) < Math.abs(b[0] - x) ? r : b, rows[0]);
+const at = (rows, x) => { const r = near(rows, x); return Math.abs(r[0] - x) < 1e-6 ? fx(r[1]) : '—'; };
+const facts = list => list.map(([t, r]) => `<div>${t}${r.length ? '<br>' + r.map(ref).join(' · ') : ''}</div>`).join('');
+const recOf = name => N.rec.find(r => r.r === name);
+
+function renderLevels(){
+  const X0 = 1.5, X1 = 20, px = x => 80 + (x - X0) / (X1 - X0) * 556;
+  const y0 = N.ylo, y1 = N.yhi, py = v => 46 + (y1 - Math.log10(v)) / (y1 - y0) * 182;
+  let s = '';
+  for (let e = y0; e <= y1; e++){ const y = py(10 ** e); s += `<line x1="80" y1="${y}" x2="636" y2="${y}" stroke="var(--grid)"/>`;
+    if ((y1 - e) % 2 === 0) s += st(74, y, '10' + sup(e), 'end'); }
+  [[3.5, 'z', 'ζ: every level ≤ 7/2, sealed', 8], [5, 'i', 'ℚ(i): every level ≤ 5, intake', 24]].forEach(([b, f, t, y]) => {
+    s += `<rect x="${px(X0)}" y="${y}" width="${px(b) - px(X0)}" height="10" rx="2" fill="${FLD[f].c}" opacity="0.4"/>`;
+    s += st(px(b) + 6, y + 5, t, 'start', 'var(--ink)'); });
+  [['z', N.zt], ['i', N.qi], ['w', N.w3]].forEach(([f, rows]) => {
+    s += `<polyline fill="none" stroke="${FLD[f].c}" stroke-width="2" points="${rows.map(r => px(r[0]).toFixed(1) + ',' + py(r[1]).toFixed(1)).join(' ')}"/>`;
+    const r = rows[rows.length - 1];
+    s += st(px(r[0]) + (f === 'z' ? 6 : -4), py(r[1]) + (f === 'z' ? 0 : -11), FLD[f].name, f === 'z' ? 'start' : 'end', FLD[f].c); });
+  s += `<line x1="80" y1="230" x2="636" y2="230" stroke="var(--muted)"/>`;
+  for (let x = 2; x <= 20; x += 2) s += st(px(x), 240, x);
+  [['z', 262], ['i', 278], ['w', 294]].forEach(([f, y]) => { s += st(74, y, FLD[f].name, 'end', FLD[f].c);
+    for (let n = 2; n <= 20; n++){ if (!primePow(n)) continue; const w = weight(f, n), x = px(n);
+      s += w === 2 ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1.5" fill="${FLD[f].c}"/>`
+        : w === 1 ? `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.5" fill="none" stroke="${FLD[f].c}" stroke-width="1.5"/>`
+        : `<path d="M${x - 3.5} ${y - 3.5}l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.3"/>`; } });
+  for (let n = 2; n <= 20; n++) if (primePow(n)) s += st(px(n), 310, n, 'middle', 'var(--muted)');
+  $('lz').innerHTML = s;
+  const XS = [3, 4, 5, 6, 8, 10, 14, 20];
+  $('ltab').innerHTML = '<tr><th>λ₁ at level x</th>' + XS.map(x => `<th>x = ${x}</th>`).join('') + '</tr>' +
+    [['z', N.zt], ['i', N.qi], ['w', N.w3]].map(([f, rows]) => `<tr><td style="color:${FLD[f].c};font-weight:600">${FLD[f].name}</td>` +
+      XS.map(x => `<td class="mono">${at(rows, x)}</td>`).join('') + '</tr>').join('');
+  $('lfacts').innerHTML = facts([
+    ['ζ: the whole Weil form is non-negative at every level 1 < x ≤ 7/2; level 3 is the step at n = 2', [L72, D.L3, W2]],
+    ['ζ beyond: the one open statement on the live path, PFLevel (n + 1) for every n ≥ 3', [GE3]],
+    ['ℚ(i): photon-free positivity at levels 3, 4 and 5, so at every level 1 < x ≤ 5; levels 4 and 5 by dual certificates the kernel checks piece by piece', ['RH.QiChain.pfLevelK_three', 'RH.QiCheck.pfLevelK_four', 'RH.QiCheck5.pfLevelK_five', 'RH.QiChain.pfLevelK_mono']],
+    [`ℚ(√−3): no level in Lean, measured only. The curves: ζ and ℚ(i) from <span class="mono">${esc(N.flow.i.rec)}</span>, verdict ${esc(N.flow.i.v)}; ℚ(√−3) from <span class="mono">${esc(N.flow.w.rec)}</span>, verdict ${esc(N.flow.w.v)}`, []],
+  ]);
+}
+
+let FF = 'i';
+function flowSeg(){ $('fseg').innerHTML = ['i', 'w', 'z'].map(f => `<button data-f="${f}" class="${f === FF ? 'on' : ''}">${FLD[f].name}</button>`).join(''); }
+function renderFlow(reset){
+  const f = N.flow[FF], rows = f.rows, X0 = rows[0][0], X1 = rows[rows.length - 1][0], sl = $('fS');
+  if (reset){ sl.min = X0; sl.max = X1; sl.value = X1; }
+  const row = near(rows, +sl.value), px = v => 60 + (v - X0) / (X1 - X0) * 530, py = t => 316 - t / 40 * 290;
+  let s = '';
+  [0, 10, 20, 30, 40].forEach(t => { s += `<line x1="60" y1="${py(t)}" x2="590" y2="${py(t)}" stroke="var(--grid)"/>` + st(54, py(t), t, 'end'); });
+  const step = X1 - X0 > 6 ? 2 : 0.5;
+  for (let v = Math.ceil(X0 / step) * step; v <= X1 + 1e-9; v += step) s += st(px(v), 330, f2(v, 2));
+  s += st(54, 12, 'height', 'end');
+  const T = f.tz.map(g => [g, 'z']).concat(f.tl.map(g => [g, 'l'])).sort((a, b) => a[0] - b[0]);
+  let last = -1e9;
+  T.forEach(([g, k]) => { const y = py(g), c = k === 'z' ? 'var(--c-z)' : FLD[FF].c;
+    s += `<line x1="60" y1="${y}" x2="590" y2="${y}" stroke="${c}" stroke-dasharray="5 4" opacity="0.8"/>`;
+    if (Math.abs(y - last) >= 10){ s += st(596, y, f2(g, 2), 'start', c); last = y; } });
+  let d = '';
+  rows.forEach(r => r[3].forEach(z => { d += `M${(px(r[0]) - 0.9).toFixed(1)} ${(py(z) - 0.9).toFixed(1)}h1.8v1.8h-1.8z`; }));
+  s += `<path d="${d}" fill="var(--ink)" opacity="0.5"/>`;
+  s += `<line x1="${px(row[0])}" y1="22" x2="${px(row[0])}" y2="316" stroke="${FLD[FF].c}"/>`;
+  row[3].forEach(z => s += `<circle cx="${px(row[0])}" cy="${py(z)}" r="3.5" fill="${FLD[FF].c}"/>`);
+  $('fz').innerHTML = s;
+  $('fO').textContent = f2(row[0], 2);
+  const tg = T.map(t => t[0]), locked = tg.filter(g => row[3].some(z => Math.abs(z - g) < 0.05)).length;
+  const z1 = row[3].length ? Math.min(...row[3]) : null;
+  $('fstats').innerHTML = [
+    [fx(row[1]), 'λ₁, the ground state’s margin at this level'],
+    [fx(row[2] / row[1], 3), 'λ₂/λ₁, the gap to the next state'],
+    [`${locked} of ${tg.length}`, 'zeros below height 40 with a transform zero within 0.05 of them (a display threshold)'],
+    [z1 === null ? '—' : f2(z1 - tg[0], 4), `the lowest transform zero minus the first zero, ${f2(tg[0], 4)}`],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  const note = {
+    i: `Measured on <span class="mono">${esc(f.rec)}</span>, verdict ${esc(f.v)}. That the zeros settle in increasing order, each coming down from above, was read off its data afterwards, not registered before it. Its registered Part A found no exchange of zeros at avoided crossings and no jump at the split prime 13: the ground state reads the zeros of ζ<sub>ℚ(i)</sub> = ζ · L(·, χ₋₄); it does not constrain them.`,
+    w: `Registered in advance and measured on <span class="mono">${esc(f.rec)}</span>, verdict ${esc(f.v)}: the photon-free ground state takes the first eight zeros of ζ<sub>ℚ(√−3)</sub> = ζ · L(·, χ₋₃) in increasing order and keeps them, and the door form's ground state comes down onto the first, ${f2(f.tl[0], 4)}, from above. Its margins are far below ℚ(i)'s.`,
+    z: `Rung 1 of <span class="mono">${esc(f.rec)}</span>: ζ alone, at the levels 1.5 to 4 that receipt computed.`,
+  };
+  $('ffacts').innerHTML = `<div>${note[FF]}</div>`;
+}
+
+let SP = 2;
+function satSeg(){ $('sseg').innerHTML = N.sat.map(r => `<button data-p="${r.p}" class="${r.p === SP ? 'on' : ''}">p = ${r.p}</button>`).join(''); }
+function renderSatake(){
+  const d = N.sat.find(r => r.p === SP), p = SP, nb = d.h.length, dt = Math.PI / nb;
+  const ST = t => 2 / Math.PI * Math.sin(t) ** 2;
+  const PL = t => (p + 1) / ((Math.sqrt(p) + 1 / Math.sqrt(p)) ** 2 - 4 * Math.cos(t) ** 2) * ST(t);
+  const dens = d.h.map(c => c / (d.n * dt));
+  let ym = Math.max(...dens, 2 / Math.PI); for (let i = 0; i <= 200; i++) ym = Math.max(ym, PL(i / 200 * Math.PI)); ym *= 1.12;
+  const px = t => 170 + t / Math.PI * 466, py = v => 244 - v / ym * 200;
+  let s = `<line x1="170" y1="244" x2="636" y2="244" stroke="var(--muted)"/>`;
+  [[0, '0'], [Math.PI / 4, 'π/4'], [Math.PI / 2, 'π/2'], [3 * Math.PI / 4, '3π/4'], [Math.PI, 'π']].forEach(([t, l]) => s += st(px(t), 258, l));
+  s += st(636, 276, 'Satake angle θ, where a = 2√p cos θ', 'end');
+  dens.forEach((v, i) => s += `<rect x="${(px(i * dt) + 0.5).toFixed(1)}" y="${py(v).toFixed(1)}" width="${(px(dt) - px(0) - 1).toFixed(1)}" height="${(244 - py(v)).toFixed(1)}" fill="var(--c-i)" opacity="0.35"/>`);
+  const curve = (F, c, dash) => `<polyline fill="none" stroke="${c}" stroke-width="2"${dash ? ' stroke-dasharray="5 4"' : ''} points="${Array.from({length: 201}, (_, i) => { const t = i / 200 * Math.PI; return px(t).toFixed(1) + ',' + py(F(t)).toFixed(1); }).join(' ')}"/>`;
+  s += curve(ST, 'var(--muted)', true) + curve(PL, 'var(--c-z)', false);
+  s += st(636, 14, 'Plancherel μₚ, p fixed', 'end', 'var(--c-z)') + st(636, 30, 'Sato–Tate (2/π) sin²θ', 'end', 'var(--muted)') + st(636, 46, 'cusp-form angles', 'end', 'var(--c-i)');
+  s += `<line x1="${px(0)}" y1="30" x2="${px(0)}" y2="244" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+  s += st(px(0), 270, 'a = 2√p', 'middle');
+  s += `<circle cx="78" cy="132" r="6" fill="var(--test)"/>` + st(78, 110, 'photon', 'middle', 'var(--test)') +
+    st(78, 156, 'a = p + 1 = ' + (p + 1), 'middle') + st(78, 174, 'θ = i · ½ log p', 'middle') + st(78, 192, '= ' + (0.5 * Math.log(p)).toFixed(4) + ' i', 'middle');
+  $('sz').innerHTML = s;
+  $('sstats').innerHTML = [
+    [String(d.n), `cusp-form angles at p = ${p}, over the levels ${N.levels.map(l => l[0]).join(', ')} (dimensions ${N.levels.map(l => l[1]).join(', ')})`],
+    [fx(d.dst), 'Kolmogorov distance to Sato–Tate'],
+    [fx(d.dpl), 'Kolmogorov distance to Plancherel μₚ'],
+    [f2(d.dst / d.dpl, 1) + '×', `closer to μₚ (${esc(N.satrec)}, Part B)`],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  const be = recOf('2026-11-12_born_exact');
+  $('sfacts').innerHTML = facts([
+    ['The photon is the eigenvalue p + 1 = 2√p cosh(½ log p): its Satake parameter is cosh(½ log p) > 1, an imaginary angle, frequency i/2', ['RH.BornPhoton.satakeU_photon', 'RH.BornPhoton.imFreq_photon']],
+    ['The thesis’s Born witness took it at angle 0, and that clamp was its whole floor', ['RH.BornPhoton.old_photon_angle']],
+    ['At its exact angle the photon’s term is (∫ g cosh(w/2))², the Weil form’s pole moment squared, and 0 on pole-free windows', ['RH.BornPhoton.termExact_photon', 'RH.BornPhoton.weilForm_pole_split', 'RH.BornPhoton.bornWitnessExact_photon_poleFree']],
+    ['Every other eigenvalue λ of B₂ on the certified Brandt levels gives a Lee–Yang site λ/√2, with (λ/√2)² ≤ 4', ['RH.BrandtSites.brandtCert_site_sq_le_four']],
+    [`Measured with the photon fixed on <span class="mono">${esc(be.r)}</span>, verdict ${esc(be.v)}: ${esc(be.w)}`, []],
+  ]);
+}
+
+const LK = {u: 'var(--ink)', s: 'var(--hz)', n: 'var(--test)', r: 'var(--orb)', c: 'var(--muted)'};
+const sqr = n => { const r = Math.round(Math.sqrt(n)); return r * r === n ? r : 0; };
+const kindI = (a, b, n) => n === 1 ? 'u' : n === 2 ? 'r' : isPrime(n) ? 's' : (isPrime(sqr(n)) && sqr(n) % 4 === 3) ? 'n' : 'c';
+const kindW = (a, b, n) => n === 1 ? 'u' : n === 3 ? 'r' : isPrime(n) ? 's' : (isPrime(sqr(n)) && sqr(n) % 3 === 2) ? 'n' : 'c';
+function latticeSvg(id, emb, norm, kind){
+  const S = 17, cx = 150, cy = 135;
+  let s = `<line x1="8" y1="${cy}" x2="292" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="6" x2="${cx}" y2="264" stroke="var(--grid)"/>`;
+  for (let a = -10; a <= 10; a++) for (let b = -10; b <= 10; b++){
+    const n = norm(a, b); if (n > 50) continue;
+    const [u, v] = emb(a, b), X = cx + u * S, Y = cy - v * S, k = n === 0 ? 'o' : kind(a, b, n);
+    s += k === 'o' ? `<circle cx="${X}" cy="${Y}" r="3" fill="none" stroke="var(--ink)"/>`
+      : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${k === 'c' ? 2 : 4}" fill="${LK[k]}"${k === 'c' ? ' opacity="0.35"' : ''}/>`; }
+  $(id).innerHTML = s;
+}
+function renderFD(){
+  const S = 104, ox = 150, oy = 248, X = x => ox + x * S, Y = y => oy - y * S, h = Math.sqrt(3) / 2;
+  let s = `<line x1="8" y1="${oy}" x2="292" y2="${oy}" stroke="var(--muted)"/>`;
+  s += `<path d="M${X(-1)} ${oy} A${S} ${S} 0 0 1 ${X(1)} ${oy}" fill="none" stroke="var(--grid)"/>`;
+  s += `<path d="M${X(-0.5)} ${Y(2.2)} L${X(-0.5)} ${Y(h)} A${S} ${S} 0 0 1 ${X(0.5)} ${Y(h)} L${X(0.5)} ${Y(2.2)} Z" fill="var(--soft)" stroke="none"/>`;
+  s += `<path d="M${X(-0.5)} ${Y(2.2)} L${X(-0.5)} ${Y(h)} A${S} ${S} 0 0 1 ${X(0.5)} ${Y(h)} L${X(0.5)} ${Y(2.2)}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+  [[-1, '−1'], [-0.5, '−½'], [0, '0'], [0.5, '½'], [1, '1']].forEach(([x, l]) => s += st(X(x), oy + 12, l));
+  s += `<circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="var(--c-i)"/>` + st(X(0) + 10, Y(1) - 12, 'i: order 2 → ℤ[i]', 'start', 'var(--c-i)');
+  s += `<circle cx="${X(-0.5)}" cy="${Y(h)}" r="6" fill="var(--c-w)"/><circle cx="${X(0.5)}" cy="${Y(h)}" r="6" fill="var(--c-w)"/>`;
+  s += st(X(-0.5) - 8, Y(h) + 14, 'ρ', 'end', 'var(--c-w)') + st(X(0.5) + 8, Y(h) + 14, 'ρ + 1', 'start', 'var(--c-w)') + st(X(0), Y(h) + 34, 'ρ: order 3 → ℤ[ω]', 'middle', 'var(--c-w)');
+  $('fd').innerHTML = s;
+}
+function renderLattices(){
+  renderFD();
+  latticeSvg('li', (a, b) => [a, b], (a, b) => a * a + b * b, kindI);
+  latticeSvg('lw', (a, b) => [a - b / 2, b * Math.sqrt(3) / 2], (a, b) => a * a - a * b + b * b, kindW);
+  $('llegend').innerHTML = [['s', 'split: a lattice prime of norm p, χ(p) = +1'], ['n', 'inert: the rational prime itself, norm p², χ(p) = −1'],
+    ['r', 'ramified: norm 2 in ℤ[i], 3 in ℤ[ω], χ = 0'], ['u', 'unit'], ['c', 'not prime']].map(([k, t]) =>
+    `<span class="key" style="background:${LK[k]}${k === 'c' ? ';opacity:.35' : ''}"></span>${t}`).join('');
+  $('ftab').innerHTML = '<tr><th>field</th><th>fixed point</th><th>integers</th><th>first zero of its L-function</th><th>λ₁ at x = 4</th><th>λ₁ at x = 5</th><th>levels in Lean</th></tr>' + [
+    ['z', '—', 'ℤ', `ζ itself: ${f2(N.flow.i.tz[0], 4)}`, at(N.zt, 4), at(N.zt, 5), `1 < x ≤ 7/2<br>${ref(L72)}`],
+    ['i', 'i, order 2', 'ℤ[i]', `L(·, χ₋₄): ${f2(N.flow.i.tl[0], 4)}`, at(N.qi, 4), at(N.qi, 5), `1 < x ≤ 5<br>${ref('RH.QiCheck5.pfLevelK_five')}`],
+    ['w', 'ρ = e<sup>2πi/3</sup>, order 3', 'ℤ[ω]', `L(·, χ₋₃): ${f2(N.flow.w.tl[0], 4)}`, at(N.w3, 4), at(N.w3, 5), 'none'],
+  ].map(([f, ...c]) => `<tr><td style="color:${FLD[f].c};font-weight:600">${FLD[f].name}</td>${c.map((v, i) => `<td${i >= 3 && i <= 4 ? ' class="mono"' : ''}>${v}</td>`).join('')}</tr>`).join('');
+}
+
+function renderRoutes(){
+  $('rlede').innerHTML = `No theorem of the ${N.mods.length} intake modules filed on 2026-11-11 and 11-12 concludes PFLevel or widen_core (${N.live.length} found in <span class="mono">dag/intake_graph.jsonl</span>): none of this work reaches the live path, whose one open statement is still ${ref(GE3)}. Each piece adds to another route, a door “hypothesis ⇒ RH” whose hypothesis is that route’s open input. Nothing here is frozen.`;
+  const many = (list, what) => list.length > 4 ? `<details><summary>${list.length} ${what}</summary>${list.map(ref).join('<br>')}</details>` : (list.length ? list.map(ref).join('<br>') : '—');
+  $('rcards').innerHTML = N.cards.map(c => { const top = N.ix[c.doors[0]];
+    return `<div class="card"><b class="t">${esc(c.t)}</b>` +
+      `<div class="row"><i>doors</i><br>${many(c.doors, 'doors')}</div>` +
+      (c.proved.length ? `<div class="row"><i>proved on the route</i><br>${c.proved.map(ref).join('<br>')}</div>` : '') +
+      `<div class="row"><i>lands on, sealed</i><br>${many(c.lands, 'sealed doors, one under each')}</div>` +
+      `<div class="row"><i>open input</i><br>${esc(c.open)}${top.h.length ? `<br><span class="ax">hypotheses of ${esc(short(c.doors[0]))}: ${esc(top.h.join(', '))}</span>` : ''}</div></div>`; }).join('');
+  $('nodoor').innerHTML = '<tr><th>module</th><th>theorems</th><th>axioms</th><th>what it holds</th></tr>' +
+    N.nodoor.map(m => `<tr><td class="mono" title="${esc(m.f)}">${esc(m.m)}</td><td class="mono">${m.n}</td><td class="ax">${esc(m.ax)}</td><td>${esc(m.w)}</td></tr>`).join('');
+  $('rec12').innerHTML = '<tr><th>receipt</th><th>verdict</th><th>bears on</th><th>what it found</th></tr>' +
+    N.rec.map(r => `<tr><td class="mono">${esc(r.r)}</td><td>${esc(r.v)}</td><td>${esc(r.b)}</td><td>${esc(r.w)}</td></tr>`).join('');
+}
+
+flowSeg(); satSeg();
+$('fseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; FF = b.dataset.f; flowSeg(); renderFlow(true); });
+$('sseg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SP = +b.dataset.p; satSeg(); renderSatake(); });
+$('fS').addEventListener('input', () => renderFlow(false));
+renderLevels(); renderFlow(true); renderSatake(); renderLattices(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
