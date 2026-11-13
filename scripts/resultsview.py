@@ -444,6 +444,19 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
       <div class="ctl" style="margin-top:6px"><label>prime p <b id="cvO"></b></label><input type="range" id="cvS" min="0" max="1" step="1" value="0"></div></div>
   </div>
   <div class="card facts" id="cvfacts" style="margin-top:12px"></div>
+  <h3>The swap on every rung D</h3>
+  <p class="lede">The flip at a prime p is α ↦ 1/α, the local face of the rung mirror w ↦ D/2 − w. On rung D (a theta series of
+  rank D) the photon's pair is p<sup>±m/2</sup> with m = D/2 − 1, so the flip carries the photon across a gap of m powers of p,
+  and the gap grows by ½ with every dimension. A cusp form's pair stays on |α| = 1 on every rung, so there the flip only trades
+  it with its conjugate. Pick a rung and a prime; <b>Flip</b> runs the swap.</p>
+  <div class="btns" style="margin:0 0 10px"><div class="seg" id="swd" style="margin:0"></div><div class="seg" id="swp" style="margin:0"></div>
+    <button class="btn" id="swflip" type="button">Flip α ↦ 1/α</button><span class="cap" id="swcap" style="margin:0"></span></div>
+  <div class="grid-sat">
+    <div class="chart"><svg id="swz" viewBox="0 0 460 320"></svg></div>
+    <div class="chart"><svg id="swc" viewBox="0 0 300 310"></svg></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><svg id="swh" viewBox="0 0 680 240"></svg></div>
+  <div class="card facts" id="swfacts" style="margin-top:12px"></div>
 </section>
 
 <section id="tracks-s">
@@ -1059,6 +1072,86 @@ function render3d(){
   redraw();
 }
 
+// ---------- the swap on every rung D (photon pair p^(±m/2) from eis_dirichlet; Δ and ΔE₄ from their definitions) ----------
+const RUNGS = [[2, 'ℤ²'], [4, 'Brandt'], [8, 'E8'], [16, 'D16⁺'], [24, 'Leech, Δ'], [32, 'ΔE₄']];
+let SWD = 4, SWP = 2, SWF = 0, SWRAF = 0, CUSPF = null;
+function cuspForms(){ if (CUSPF) return CUSPF; const NT6 = 600, T = [0n, 1n], s1 = [0n];
+  for (let m = 1; m <= NT6; m++){ let v = 0n; for (let k = 1; k <= m; k++) if (m % k === 0) v += BigInt(k); s1.push(v); }
+  for (let n = 2; n <= NT6; n++){ let acc = 0n; for (let m = 1; m < n; m++) acc += s1[m] * T[n - m]; T.push(-24n * acc / BigInt(n - 1)); }
+  const E4 = [1n]; for (let m = 1; m <= NT6; m++){ let v = 0n; for (let k = 1; k <= m; k++) if (m % k === 0) v += BigInt(k) ** 3n; E4.push(240n * v); }
+  const DE4 = [0n]; for (let n = 1; n <= NT6; n++){ let v = 0n; for (let m = 0; m < n; m++) v += E4[m] * T[n - m]; DE4.push(v); }
+  const ps = []; for (let n = 2; n <= NT6; n++) if (isPrime(n)) ps.push(n);
+  const rows = (A, k) => ps.map(p => { const c = Number(A[p]) / (2 * Math.pow(p, (k - 1) / 2)); return [p, c, Math.acos(Math.max(-1, Math.min(1, c)))]; });
+  CUSPF = {24: {name: 'Δ', k: 12, rows: rows(T, 12)}, 32: {name: 'ΔE₄', k: 16, rows: rows(DE4, 16)},
+    ok: T[2] === -24n && T[3] === 252n && T[5] === 4830n && DE4[2] === 216n && DE4[3] === -3348n};
+  return CUSPF; }
+const supx = v => String(v).replace('-', '−');
+function swSeg(){
+  $('swd').innerHTML = RUNGS.map(([D, n]) => `<button data-d="${D}" class="${D === SWD ? 'on' : ''}">D = ${D}</button>`).join('');
+  $('swp').innerHTML = SPR.map(p => `<button data-p="${p}" class="${p === SWP ? 'on' : ''}">p = ${p}</button>`).join(''); }
+function renderSwap(){
+  const C = cuspForms(), e = 1 - 2 * SWF, D = SWD, m = D / 2 - 1, p = SWP;
+  // the wedge: log_p |α| of the photon's pair against D
+  const px = d => 64 + (d - 2) / 30 * 376, py = y => 150 - y / 8 * 118;
+  let s = '';
+  for (let y = -8; y <= 8; y += 2) s += `<line x1="64" y1="${py(y)}" x2="440" y2="${py(y)}" stroke="var(--grid)"/>` + st(58, py(y), (y > 0 ? '+' : '') + supx(y), 'end');
+  s += st(58, 14, 'logₚ |α|', 'end');
+  s += `<path d="M${px(2)} ${py(0)} L${px(32)} ${py(7.5 * e)} L${px(32)} ${py(-7.5 * e)} Z" fill="var(--test)" opacity="0.08"/>`;
+  s += `<line x1="${px(2)}" y1="${py(0)}" x2="${px(32)}" y2="${py(7.5 * e)}" stroke="var(--test)" stroke-width="2"/>`;
+  s += `<line x1="${px(2)}" y1="${py(0)}" x2="${px(32)}" y2="${py(-7.5 * e)}" stroke="var(--test)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s += `<line x1="${px(2)}" y1="${py(0)}" x2="${px(32)}" y2="${py(0)}" stroke="var(--hz)" stroke-width="2"/>`;
+  s += st(px(12), py(2.5 * e) + (e >= 0 ? -14 : 14), 'photon p^(+m/2)', 'middle', 'var(--test)') + st(px(12), py(-2.5 * e) + (e >= 0 ? 14 : -14), 'photon p^(−m/2)', 'middle', 'var(--test)');
+  s += st(px(21), py(0) - 10, 'cusp forms: |α| = 1 on every rung', 'middle', 'var(--hz)');
+  [[4, 'Brandt (data)', -12, 'start'], [24, 'Δ', 14, 'middle'], [32, 'ΔE₄', 14, 'end']].forEach(([d, l, dy, an]) => s += `<circle cx="${px(d)}" cy="${py(0)}" r="5" fill="var(--hz)"/>` + st(px(d) + (an === 'start' ? 6 : 0), py(0) + dy, l, an, 'var(--hz)'));
+  s += `<line x1="${px(D)}" y1="${py(8)}" x2="${px(D)}" y2="${py(-8)}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  s += `<circle cx="${px(D)}" cy="${py(m / 2 * e)}" r="5" fill="var(--test)"/><circle cx="${px(D)}" cy="${py(-m / 2 * e)}" r="4.5" fill="var(--panel)" stroke="var(--test)" stroke-width="2"/>`;
+  RUNGS.forEach(([d, n], i) => s += st(px(d), 280, d, 'middle') + st(px(d), i % 2 ? 310 : 296, n, d === 32 ? 'end' : 'middle', 'var(--muted)'));
+  s += st(440, 266, 'rung D', 'end');
+  $('swz').innerHTML = s;
+  // the circle at rung D and prime p
+  const cx = 150, cy = 136, U = 68, L = 0.5 * m * Math.log(p), rad = la => L > 0 ? U * Math.pow(1.75, la / L) : U;
+  let c = `<line x1="14" y1="${cy}" x2="286" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="14" x2="${cx}" y2="258" stroke="var(--grid)"/>`;
+  c += `<circle cx="${cx}" cy="${cy}" r="${U}" fill="none" stroke="var(--hz)" stroke-width="2"/>`;
+  let what;
+  const dots = (angs, rr, hi) => [[1, 'var(--c-i)'], [-1, 'var(--c-z)']].map(([sg, fc]) => `<path d="${angs.map(t => { const x = cx + U * Math.cos(sg * t * e), y = cy - U * Math.sin(sg * t * e); return `M${(x - rr).toFixed(1)} ${y.toFixed(1)}a${rr} ${rr} 0 1 0 ${2 * rr} 0a${rr} ${rr} 0 1 0 ${-2 * rr} 0`; }).join('')}" fill="${fc}" opacity="${hi ? 0.95 : 0.35}"/>`).join('');
+  if (D === 4){ const d = SAT(p); c += dots(d.a, 2.1, false); what = `${d.n} Brandt cusp pairs at p = ${p} (data)`; }
+  else if (C[D]){ const f = C[D]; c += dots(f.rows.map(r => r[2]), 2.6, false); const r = f.rows.find(r => r[0] === p); if (r) c += dots([r[2]], 5, true); what = `${f.name}: one pair per prime below 600; p = ${p} large`; }
+  else what = 'no level-one cusp form on this rung: photon only';
+  const po = rad(L * e), pi = rad(-L * e);
+  c += `<circle cx="${(cx + po).toFixed(1)}" cy="${cy}" r="5" fill="var(--test)"/><circle cx="${(cx + pi).toFixed(1)}" cy="${cy}" r="4.5" fill="var(--panel)" stroke="var(--test)" stroke-width="2"/>`;
+  const big = v => v >= 1e4 || v < 1e-3 ? v.toExponential(2) : v.toPrecision(4);
+  c += st(cx, 14, m === 0 ? `D = 2: m = 0, the pair is 1, 1, on the circle` : `p^(±${f2(m / 2, 1)}) = ${big(Math.pow(p, m / 2))}, ${big(Math.pow(p, -m / 2))}`, 'middle', 'var(--test)');
+  c += st(cx, 272, what, 'middle', D === 4 || C[D] ? 'var(--c-i)' : 'var(--muted)');
+  c += st(cx, 290, `radius drawn as 1.75^(logₚ|α| / (m/2)), for legibility`, 'middle', 'var(--muted)');
+  $('swc').innerHTML = c;
+  $('swcap').textContent = SWF === 0 ? '' : SWF === 1 ? 'flipped: the photon’s two numbers have traded places, each cusp pair with its conjugate' : 'flipping…';
+}
+function renderSwapHist(){
+  const C = cuspForms(), D = SWD, f = C[D] || C[24], nb = 12, dt = Math.PI / nb, h = new Array(nb).fill(0), angs = f.rows.map(r => r[2]).sort((a, b) => a - b), n = angs.length;
+  angs.forEach(t => h[Math.min(nb - 1, Math.floor(t / dt))]++);
+  const ST = t => 2 / Math.PI * Math.sin(t) ** 2, Fst = t => (t - Math.sin(2 * t) / 2) / Math.PI;
+  let ks = 0; angs.forEach((t, i) => ks = Math.max(ks, Math.abs(Fst(t) - (i + 1) / n), Math.abs(Fst(t) - i / n)));
+  const mx = Math.max(...f.rows.map(r => Math.abs(r[1])));
+  const dens = h.map(c => c / (n * dt)), ym = Math.max(...dens, 2 / Math.PI) * 1.2, px = t => 60 + t / Math.PI * 400, py = v => 200 - v / ym * 170;
+  let s = `<line x1="${px(0)}" y1="200" x2="${px(Math.PI)}" y2="200" stroke="var(--muted)"/>`;
+  dens.forEach((v, i) => s += `<rect x="${(px(i * dt) + 1).toFixed(1)}" y="${py(v).toFixed(1)}" width="${(px(dt) - px(0) - 2).toFixed(1)}" height="${(200 - py(v)).toFixed(1)}" fill="var(--hz)" opacity="0.4"/>`);
+  s += crv(ST, px, py, 'var(--muted)', true);
+  [[0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']].forEach(([t, l]) => s += st(px(t), 214, l));
+  s += st(px(Math.PI / 2), 232, 'Satake angle θ', 'middle');
+  const note = C[D] ? null : D === 4 ? ['rung 4: its Brandt angles', 'are the histograms above'] : [`rung ${D}: no level-one`, 'cusp form'];
+  const lines = [[`${f.name}, weight ${f.k}, ${n} primes`, 'var(--hz)'], ['below 600: one form, many primes', 'var(--muted)']]
+    .concat(note ? [[note[0], 'var(--muted)'], [note[1] + '; shown: Δ', 'var(--muted)']] : [])
+    .concat([[`to Sato–Tate: ${fx(ks)}`, 'var(--ink)'], [`max |a(p)|/2p^((k−1)/2): ${mx.toFixed(4)}`, 'var(--ink)'], ['inside the cusp limit 1', 'var(--muted)'], ['Sato–Tate dashed', 'var(--muted)']]);
+  lines.forEach(([t, c], i) => s += st(482, 30 + 20 * i, t, 'start', c));
+  $('swh').innerHTML = s;
+  $('swfacts').innerHTML = facts([
+    ['The photon part of a rank-D theta series is ζ(w)ζ(w − m), m = D/2 − 1: its prime p has eigenvalue σₘ(p) = 1 + pᵐ and normalised Satake pair p<sup>±m/2</sup>. The flip trades the two across a gap of m powers of p: the Flow page’s horizon gap r₊ − r₋ = D/2 − 1, mirrored at the corner D/4', ['RH.FoldOrbits.eis_dirichlet', 'RH.FoldOrbits.re_rungRefl', 'RH.FoldOrbits.rungRefl_fixed_iff']],
+    ['At D = 2 the gap is 0: the rung model ζ(w)ζ(w) puts both photon numbers at 1, on the circle, and the flip fixes them (the horizons merge). The ℤ² lattice itself has theta series ζ · L(·, χ₋₄), the ℚ(i) route’s zeta, whose pair (1, χ₋₄(p)) is on the circle too', []],
+    ['A cusp form’s pair stays on |α| = 1 on every rung (Deligne’s theorem, classical; at p = 2 on the certified Brandt levels it is in Lean). At level one the first cusp form is Δ at D = 24, then ΔE₄ at D = 32; below 24 a level-one theta series is photon only. The Brandt forms of the data are weight 2 at prime level: D = 4', ['RH.BrandtSites.brandtCert_site_sq_le_four']],
+    [`Δ and ΔE₄ here come from their definitions: τ(n) by the exact recursion (n − 1)τ(n) = −24 Σ σ₁(m) τ(n − m), and ΔE₄ = Δ · E₄, in integer arithmetic as on the Flow page; τ(2) = −24, τ(3) = 252, τ(5) = 4830 and ΔE₄’s 216, −3348 check ${C.ok ? 'out' : 'FAILED'}. Their angles are one form over many primes, the Sato–Tate direction; the Brandt histograms above are many forms at one prime, the Plancherel direction`, []],
+  ]);
+}
+
 // ---------- mod 12: the two cycles together (residues, splitting and Eichler's dimension from their definitions) ----------
 const MN = [100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000];
 let PRIMES1M = null;
@@ -1186,9 +1279,15 @@ $('sseg').addEventListener('click', e => { const b = e.target.closest('button');
 $('smode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SMODE = b.dataset.m; satSeg(); renderSatake(); });
 $('cvS').addEventListener('input', renderConvD);
 $('fS').addEventListener('input', () => renderFlow(false));
+swSeg();
+$('swd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SWD = +b.dataset.d; swSeg(); renderSwap(); renderSwapHist(); });
+$('swp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SWP = +b.dataset.p; swSeg(); renderSwap(); });
+$('swflip').addEventListener('click', () => { cancelAnimationFrame(SWRAF); const from = SWF > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now();
+  const step = now => { const u = Math.min(1, (now - t0) / 1800); SWF = u >= 1 ? to : from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * u)); renderSwap(); if (u < 1) SWRAF = requestAnimationFrame(step); };
+  SWRAF = requestAnimationFrame(step); });
 $('mS').addEventListener('input', renderMod);
 window.addEventListener('resize', renderMod);
-renderLevels(); renderFlow(true); renderSatake(); renderConv(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
+renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderSwap(); renderSwapHist(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
