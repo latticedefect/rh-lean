@@ -36,6 +36,9 @@ NAMED = [
     'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.eis_dirichlet',
     'RH.Thesis.PackingMass.eichler41', 'RH.Thesis.PackingMass.eichler83', 'RH.Thesis.PackingMass.eichler167',
     'RH.DLadder.thetaE8MF_eq_E4', 'RH.DLadder.ZE8_eq_zeta',
+    'RH.LadderRing.leech_values', 'RH.LadderRing.leechForm_apply', 'RH.LadderRing.tau_values', 'Thermo47.leech_shells',
+    'Thermo47.e8_shells', 'RH.CascadeBridge.D16Rung.rPair_eq', 'RH.CascadeBridge.D16Rung.ZPair_eq_zeta',
+    'RH.Doubling.sigma7_convolution', 'RH.Doubling.E4_pow_four_decomp', 'RH.Doubling.E16_coeff_one',
 ]
 INTAKE = {
     'RH.KerrModeMap.omega_real_iff': f'{I}/kerr_superradiance/ModeMap',
@@ -71,6 +74,10 @@ ROUTES12 = [  # doors None: every door and equivalence of the modules
      'open': 'the Brandt products converge to Ξ (hconv; in the Vitali forms, local bounds hbd and convergence on a segment hseg)'},
     {'t': 'Lee–Yang, in Vitali form', 'm': {'VitaliLeeYang'}, 'doors': None, 'proved': [],
      'open': 'local bounds (hbd) and convergence on a segment (hseg), in place of locally uniform convergence'},
+    {'t': 'Connes–van Suijlekom ground states', 'm': {'GroundStateDoor'}, 'doors': None, 'proved': [],
+     'open': 'at every level H2 (a gap δ above lamStar on the vectors orthogonal to the ground state) and H3 (even trial vectors '
+             'near it), and hconv: the scaled ground-state transforms converge on Re s > ½ to E·ξ with E analytic and E(2) ≠ 0 '
+             '(envelope form), or to a limit vanishing at ζ’s zeros'},
     {'t': 'Yang–Mills positivity', 'm': {'WeilKernel'},
      'doors': ['RH.YMPositivity.rh_iff_weilKernel', 'RH.YMPositivity.rh_of_brandt_realisations'],
      'proved': ['RH.YMPositivity.weilKernel_nnKernel_le_seven_halves'],
@@ -158,11 +165,21 @@ def nov12(R):
         sealed |= set(lands)
         cards.append({'t': rc['t'], 'doors': doors, 'proved': rc['proved'], 'open': rc['open'], 'lands': lands})
     onroute = set().union(*(rc['m'] for rc in ROUTES12))
-    nodoor = []
+    nodoor, auto = [], []
     for m in mods:
         if m in onroute or not thm[m]:
             continue
-        assert not any(r['door'] or r['equiv'] for r in thm[m]), f'{m} has a door: give it a card in ROUTES12'
+        doors = [r['name'] for r in thm[m] if r['door'] or r['equiv']]
+        if doors:  # a door module with no written card: shown from its Lean alone
+            for n in doors:
+                put(n)
+            lands = sorted({d for n in doors for d in G[n]['deps'] if d in R and (R[d]['door'] or R[d]['equiv'])})
+            sealed |= set(lands)
+            hy = sorted({h for n in doors for h in ix[n]['h']})
+            cards.append({'t': f'{m} (filed since; not described here)', 'doors': doors, 'proved': [], 'lands': lands,
+                          'open': 'read off Lean: the hypotheses ' + ', '.join(hy) + f' of its doors ({thm[m][0]["source"]})'})
+            auto.append(m)
+            continue
         nodoor.append({'m': m, 'n': len(thm[m]), 'f': thm[m][0]['source'], 'w': NODOOR.get(m, ''),
                        'ax': '[' + ', '.join(sorted({a for r in thm[m] for a in r['axioms']})) + ']'})
     for n in BORN:
@@ -208,7 +225,7 @@ def nov12(R):
     bad = [p for p, d in dims.items() if brandt_dim(p) != d]
     assert not bad, f'measured Brandt dimensions off the formula: {bad}'
     rec = [{'r': d, 'v': vline(f'{RC}/{d}'), 'b': b, 'w': w} for d, b, w in RECEIPTS12]
-    return ({'mods': mods, 'live': live, 'ix': ix, 'cards': cards, 'nodoor': nodoor, 'rec': rec, 'flow': flow,
+    return ({'mods': mods, 'live': live, 'ix': ix, 'cards': cards, 'auto': auto, 'nodoor': nodoor, 'rec': rec, 'flow': flow,
              'zt': zt, 'qi': qi, 'w3': w3, 'ylo': math.floor(math.log10(min(lams))), 'yhi': math.ceil(math.log10(max(lams))),
              'sat': sat, 'levels': [[int(r['N']), int(r['dim'])] for r in B], 'satrec': name(BL2),
              'dims': sorted([p, d] for p, d in dims.items()), 'dimrec': [name(BE), name(BL2)]}, sealed)
@@ -249,6 +266,9 @@ def main():
           'closes': E['certificate_closes'], 'rec': KB, 'verdict': verdict(KB)}
     wb = {'l2': lam(f'{WB}/data/widen_budget.jsonl', 2, 80, '1'), 'l3': lam(f'{WB}/data/widen_budget.jsonl', 3, 80, '1'),
           'l3c': lam(f'{WB}/data/control_comb101.jsonl', 3, 80, '101/100'), 'rec': WB, 'verdict': verdict(WB)}
+    lst = lambda n: [int(x) for x in re.search(r'=\s*\[([-0-9,\s]+)\]', R[n]['concl']).group(1).split(',')]
+    n12['leechL'], n12['tauL'] = lst('RH.LadderRing.leech_values'), lst('RH.LadderRing.tau_values')
+    assert n12['leechL'][:3] == [1, 0, 196560] and n12['tauL'][:4] == [0, 1, -24, 252], (n12['leechL'][:3], n12['tauL'][:4])
     blob = json.dumps({'nodes': nodes, 'intake': intake, 'L3': L3, 'L3file': L3_FILE, 'kb': kb, 'wb': wb, 'n12': n12},
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'results.html')
@@ -258,7 +278,8 @@ def main():
     print(f'resultsview: {len(nodes)} DAG statements found, missing: {missing or "none"}; level 3 '
           f'{"in routes.jsonl" if L3 in R else "from intake"}; {na}/{len(intake)} intake axiom lines; '
           f'receipts {KB.split("/")[-1]} {kb["verdict"]}, {WB.split("/")[-1]} {wb["verdict"]}; '
-          f'2026-11-11/12: {len(n12["mods"])} modules, {len(n12["cards"])} routes, {len(n12["nodoor"])} with no door, '
+          f'2026-11-11/12: {len(n12["mods"])} modules, {len(n12["cards"])} routes '
+          f'({len(n12["auto"])} from Lean alone: {", ".join(n12["auto"]) or "none"}), {len(n12["nodoor"])} with no door, '
           f'{len(n12["ix"])} intake statements named, {len(n12["live"])} concluding PFLevel or widen_core, '
           f'{len(n12["rec"])} receipts; '
           f'wrote dag/viewer/results.html ({os.path.getsize(out) // 1024} KB)')
@@ -457,6 +478,17 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
   </div>
   <div class="chart" style="margin-top:14px"><svg id="swh" viewBox="0 0 680 240"></svg></div>
   <div class="card facts" id="swfacts" style="margin-top:12px"></div>
+  <h3>Shells and harmonics on each rung</h3>
+  <p class="lede">A rung's theta series counts lattice vectors shell by shell: r(n) vectors of norm 2n (of norm n for ℤ² and ℤ⁴).
+  It splits into the photon part, an Eisenstein series whose n-th coefficient is a constant times σ<sub>m</sub>(n) (the harmonic),
+  and the cusp part. Below 24 the photon is all there is. At 24 and 32 the cusp part is a ripple on top, and at a prime p the
+  shell is c<sub>E</sub>(1 + pᵐ) + c<sub>cusp</sub> · 2p<sup>m/2</sup> cos θ<sub>p</sub>: the photon's pair p<sup>±m/2</sup> and
+  the cusp form's pair e<sup>±iθ<sub>p</sub></sup>, the two sides of the swap above. The ripple's phase is the Satake angle.</p>
+  <div class="btns" style="margin:0 0 10px"><div class="seg" id="shd" style="margin:0"></div></div>
+  <div class="chart"><svg id="shz" viewBox="0 0 680 250"></svg></div>
+  <div class="chart" style="margin-top:14px"><svg id="shr" viewBox="0 0 680 230"></svg></div>
+  <div class="tw" style="margin-top:12px"><table class="dict sm" id="shtab"></table></div>
+  <div class="card facts" id="shfacts" style="margin-top:12px"></div>
 </section>
 
 <section id="tracks-s">
@@ -1082,7 +1114,7 @@ function cuspForms(){ if (CUSPF) return CUSPF; const NT6 = 600, T = [0n, 1n], s1
   const DE4 = [0n]; for (let n = 1; n <= NT6; n++){ let v = 0n; for (let m = 0; m < n; m++) v += E4[m] * T[n - m]; DE4.push(v); }
   const ps = []; for (let n = 2; n <= NT6; n++) if (isPrime(n)) ps.push(n);
   const rows = (A, k) => ps.map(p => { const c = Number(A[p]) / (2 * Math.pow(p, (k - 1) / 2)); return [p, c, Math.acos(Math.max(-1, Math.min(1, c)))]; });
-  CUSPF = {24: {name: 'Δ', k: 12, rows: rows(T, 12)}, 32: {name: 'ΔE₄', k: 16, rows: rows(DE4, 16)},
+  CUSPF = {24: {name: 'Δ', k: 12, rows: rows(T, 12)}, 32: {name: 'ΔE₄', k: 16, rows: rows(DE4, 16)}, T, DE4, E4,
     ok: T[2] === -24n && T[3] === 252n && T[5] === 4830n && DE4[2] === 216n && DE4[3] === -3348n};
   return CUSPF; }
 const supx = v => String(v).replace('-', '−');
@@ -1150,6 +1182,77 @@ function renderSwapHist(){
     ['A cusp form’s pair stays on |α| = 1 on every rung (Deligne’s theorem, classical; at p = 2 on the certified Brandt levels it is in Lean). At level one the first cusp form is Δ at D = 24, then ΔE₄ at D = 32; below 24 a level-one theta series is photon only. The Brandt forms of the data are weight 2 at prime level: D = 4', ['RH.BrandtSites.brandtCert_site_sq_le_four']],
     [`Δ and ΔE₄ here come from their definitions: τ(n) by the exact recursion (n − 1)τ(n) = −24 Σ σ₁(m) τ(n − m), and ΔE₄ = Δ · E₄, in integer arithmetic as on the Flow page; τ(2) = −24, τ(3) = 252, τ(5) = 4830 and ΔE₄’s 216, −3348 check ${C.ok ? 'out' : 'FAILED'}. Their angles are one form over many primes, the Sato–Tate direction; the Brandt histograms above are many forms at one prime, the Plancherel direction`, []],
   ]);
+}
+
+// ---------- shells and harmonics: each rung's theta series from its definition, checked against the sealed values ----------
+const SHR = [[2, 'ℤ²'], [4, 'ℤ⁴'], [8, 'E8'], [16, 'E8 ⊕ E8'], [24, 'Leech'], [32, 'E8⁴']];
+const SHINFO = {2: {m: 0, cE: '4', form: 'r(n) = 4 Σ χ₋₄(d) over d | n'}, 4: {m: 1, cE: '8', form: 'r(n) = 8 Σ d over d | n, 4 ∤ d'},
+  8: {m: 3, cE: '240', form: 'r(n) = 240 σ₃(n)'}, 16: {m: 7, cE: '480', form: 'r(n) = 480 σ₇(n)'},
+  24: {m: 11, cE: '65520/691', form: 'r(n) = (65520/691)(σ₁₁(n) − τ(n))'}, 32: {m: 15, cE: '16320/3617', form: 'r(n) = (16320 σ₁₅(n) + 3456000 a(n))/3617, a = ΔE₄'}};
+let SHD = 24, SHCACHE = {}, SHCHECK = null;
+const sigB = (k, n) => { let s = 0n; for (let d = 1; d <= n; d++) if (n % d === 0) s += BigInt(d) ** BigInt(k); return s; };
+function shells(D, NS){ const key = D + ':' + NS; if (SHCACHE[key]) return SHCACHE[key]; const C = cuspForms(), out = [];
+  for (let n = 1; n <= NS; n++){ let r, ph, cu = 0;
+    if (D === 2){ let s = 0n; for (let d = 1; d <= n; d++) if (n % d === 0) s += BigInt(d % 2 ? (d % 4 === 1 ? 1 : -1) : 0); r = 4n * s; ph = Number(r); }
+    else if (D === 4){ let s = 0n; for (let d = 1; d <= n; d++) if (n % d === 0 && d % 4) s += BigInt(d); r = 8n * s; ph = Number(r); }
+    else if (D === 8){ r = 240n * sigB(3, n); ph = Number(r); }
+    else if (D === 16){ r = 480n * sigB(7, n); ph = Number(r); }
+    else if (D === 24){ const s = sigB(11, n), num = 65520n * (s - C.T[n]); r = num % 691n ? null : num / 691n; ph = 65520 * Number(s) / 691; cu = -65520 * Number(C.T[n]) / 691; }
+    else { const s = sigB(15, n), num = 16320n * s + 3456000n * C.DE4[n]; r = num % 3617n ? null : num / 3617n; ph = 16320 * Number(s) / 3617; cu = 3456000 * Number(C.DE4[n]) / 3617; }
+    out.push({n, r, ph, cu}); }
+  return SHCACHE[key] = out; }
+function shellChecks(){ if (SHCHECK) return SHCHECK; const C = cuspForms(), res = [];
+  const L = shells(24, 40), ok1 = N.leechL.slice(1).every((v, i) => L[i].r !== null && L[i].r === BigInt(v));
+  res.push([`Leech shells 1–${N.leechL.length - 1} equal the sealed leech_values`, ok1]);
+  res.push([`τ(1)–τ(${N.tauL.length - 1}) equal the sealed tau_values`, N.tauL.slice(1).every((v, i) => C.T[i + 1] === BigInt(v))]);
+  const E8 = shells(8, 3); res.push(['E8 shells 1–3 are 240, 2160, 6720 (e8_shells)', E8[0].r === 240n && E8[1].r === 2160n && E8[2].r === 6720n]);
+  const conv = (A, B, n) => { let v = 0n; for (let a = 0; a <= n; a++) v += A[a] * B[n - a]; return v; };
+  const E42 = [], E44 = []; for (let n = 0; n <= 40; n++) E42.push(conv(C.E4, C.E4, n)); for (let n = 0; n <= 40; n++) E44.push(conv(E42, E42, n));
+  const D16 = shells(16, 40), D32 = shells(32, 40);
+  res.push(['E₄² has coefficients 480 σ₇(n) to n = 40 (sigma7_convolution)', D16.every((s, i) => E42[i + 1] === s.r)]);
+  res.push(['E₄⁴ (the E8⁴ theta series) has the coefficients of E₁₆ + (3456000/3617) ΔE₄ to n = 40, all integers (E4_pow_four_decomp)', D32.every((s, i) => s.r !== null && E44[i + 1] === s.r)]);
+  res.push(['Leech shells are integers to n = 40', L.every(s => s.r !== null)]);
+  return SHCHECK = res; }
+function shSeg(){ $('shd').innerHTML = SHR.map(([D, n]) => `<button data-d="${D}" class="${D === SHD ? 'on' : ''}">D = ${D}: ${n}</button>`).join(''); }
+function renderShells(){
+  const D = SHD, I = SHINFO[D], S = shells(D, 40), m = I.m, cuspy = D >= 24, C = cuspForms();
+  const lr = S.map(s => s.r === null || s.r === 0n ? null : Math.log10(Number(s.r))), top = Math.ceil(Math.max(...lr.filter(v => v !== null)));
+  const px = n => 70 + (n - 0.5) / 40 * 590, py = v => 214 - v / Math.max(top, 1) * 180;
+  let s = '';
+  for (let v = 0; v <= top; v += Math.max(1, Math.ceil(top / 6))) s += `<line x1="70" y1="${py(v)}" x2="660" y2="${py(v)}" stroke="var(--grid)"/>` + st(64, py(v), '10' + sup(v), 'end');
+  S.forEach((x, i) => { const v = lr[i], X = px(x.n);
+    if (v === null) s += `<path d="M${X - 4} ${py(0) - 4}l8 8m0 -8l-8 8" stroke="var(--test)" stroke-width="1.6"/>`;
+    else s += `<rect x="${(X - 5).toFixed(1)}" y="${py(v).toFixed(1)}" width="10" height="${(py(0) - py(v)).toFixed(1)}" fill="var(--c-i)" opacity="0.55"/>`; });
+  s += `<polyline fill="none" stroke="var(--c-z)" stroke-width="2" points="${S.map(x => px(x.n).toFixed(1) + ',' + py(Math.log10(Math.max(x.ph, 1e-9))).toFixed(1)).join(' ')}"/>`;
+  [1, 10, 20, 30, 40].forEach(n => s += st(px(n), 228, n));
+  s += st(365, 244, 'shell n', 'middle') + st(660, 12, `${SHR.find(r => r[0] === D)[1]}: ${I.form}`, 'end', 'var(--ink)') +
+    st(660, 30, 'bars: vectors on the shell · line: the photon part alone' + (S.some(x => x.r === 0n) ? ' · ×: an empty shell' : ''), 'end', 'var(--muted)');
+  $('shz').innerHTML = s;
+  // the ripple: cusp part over photon part, n ≤ 100
+  let t = '';
+  if (!cuspy){ t = st(340, 110, `rung ${D}: the theta series is photon only, so there is no cusp ripple; the shells are the harmonic alone`, 'middle', 'var(--muted)'); }
+  else { const R = shells(D, 100), refc = D === 24 ? 1 : 3456000 / 16320, lo = -16, hi = 3, qx = n => 70 + (n - 1) / 99 * 590, qy = v => 200 - (v - lo) / (hi - lo) * 176;
+    for (let v = lo; v <= hi; v += 3) t += `<line x1="70" y1="${qy(v)}" x2="660" y2="${qy(v)}" stroke="var(--grid)"/>` + st(64, qy(v), '10' + sup(v), 'end');
+    t += `<polyline fill="none" stroke="var(--muted)" stroke-dasharray="4 4" points="${Array.from({length: 100}, (_, i) => { const n = i + 1; return qx(n).toFixed(1) + ',' + qy(Math.log10(refc * 2 * Math.pow(n, -m / 2))).toFixed(1); }).join(' ')}"/>`;
+    R.forEach(x => { if (!x.cu) return; const v = Math.log10(Math.abs(x.cu / x.ph)), pr = isPrime(x.n);
+      t += `<circle cx="${qx(x.n).toFixed(1)}" cy="${qy(v).toFixed(1)}" r="${pr ? 3.6 : 2}" fill="${x.cu > 0 ? 'var(--c-i)' : 'var(--c-z)'}" opacity="${pr ? 0.95 : 0.45}"/>`; });
+    [1, 25, 50, 75, 100].forEach(n => t += st(qx(n), 214, n));
+    t += st(660, 12, `|cusp part / photon part| on a log scale; amber +, blue −; primes large`, 'end', 'var(--ink)') +
+      st(660, 30, `dashed: ${refc === 1 ? '' : f2(refc, 1) + ' · '}2 n^(−${m / 2}), the bound at primes (Deligne)`, 'end', 'var(--muted)');
+  }
+  $('shr').innerHTML = t;
+  const rows = S.slice(0, 10).map(x => { const pr = isPrime(x.n) && cuspy ? C[D].rows.find(r => r[0] === x.n) : null;
+    return `<tr><td class="mono">${x.n}</td><td class="mono">${x.r === null ? '—' : x.r.toLocaleString('en-US')}</td><td class="mono">${x.ph.toPrecision(7)}</td><td class="mono">${cuspy ? x.cu.toPrecision(7) : '0'}</td><td class="mono">${pr ? pr[2].toFixed(4) : ''}</td></tr>`; }).join('');
+  $('shtab').innerHTML = `<tr><th>shell n</th><th>vectors r(n)</th><th>photon part ${I.cE} σ<sub>${m}</sub>(n)</th><th>cusp part</th><th>θ<sub>n</sub> at a prime</th></tr>` + rows;
+  const refs = {2: [], 4: [], 8: ['RH.DLadder.thetaE8MF_eq_E4', 'Thermo47.e8_shells', 'RH.DLadder.ZE8_eq_zeta'], 16: ['RH.CascadeBridge.D16Rung.rPair_eq', 'RH.CascadeBridge.D16Rung.ZPair_eq_zeta', 'RH.Doubling.sigma7_convolution'],
+    24: ['RH.LadderRing.leechForm_apply', 'RH.LadderRing.leech_values', 'RH.LadderRing.tau_values', 'Thermo47.leech_shells'], 32: ['RH.Doubling.E4_pow_four_decomp', 'RH.Doubling.E16_coeff_one']}[D];
+  const say = {2: 'ℤ²’s theta series has weight 1; its Dirichlet series is 4 ζ(s) L(s, χ₋₄), the ℚ(i) route’s zeta, so its harmonic at p is the pair (1, χ₋₄(p)): an inert prime gives an empty shell (Jacobi, classical)',
+    4: 'ℤ⁴’s theta series has weight 2: r(n) = 8 Σ d over the divisors of n not divisible by 4 (Jacobi’s four-square theorem, classical); a photon of weight 2, as for the Brandt modules',
+    8: 'E8’s theta series is E₄: r(n) = 240 σ₃(n), photon only, and its spectrum is 240 · 2<sup>−s</sup> ζ(s) ζ(s − 3)',
+    16: 'E8 ⊕ E8 (and D16⁺) has theta series E₈ = E₄²: r(n) = 480 σ₇(n), photon only, spectrum 480 · 2<sup>−s</sup> ζ(s) ζ(s − 7)',
+    24: 'Leech: Θ = Θ<sub>E8</sub>³ − 720Δ = E₁₂ − (65520/691)Δ. Its shell 1 is empty, with no roots, because the cusp part cancels the photon there exactly: σ₁₁(1) = τ(1) = 1. At a prime, r(p) = (65520/691)(1 + p¹¹ − 2p<sup>11/2</sup> cos θ<sub>p</sub>)',
+    32: 'E8⁴: Θ = E₄⁴ = E₁₆ + (3456000/3617) ΔE₄. At shell 1 the cusp part is most of it: of the 960 roots, 16320/3617 ≈ 4.5 are photon and 955.5 are cusp'}[D];
+  $('shfacts').innerHTML = facts([[say, refs], ['Checked in this page against the sealed statements: ' + shellChecks().map(([t, ok]) => `${t} ${ok ? '✓' : '✗'}`).join('; '), []]]);
 }
 
 // ---------- mod 12: the two cycles together (residues, splitting and Eichler's dimension from their definitions) ----------
@@ -1279,7 +1382,8 @@ $('sseg').addEventListener('click', e => { const b = e.target.closest('button');
 $('smode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SMODE = b.dataset.m; satSeg(); renderSatake(); });
 $('cvS').addEventListener('input', renderConvD);
 $('fS').addEventListener('input', () => renderFlow(false));
-swSeg();
+swSeg(); shSeg();
+$('shd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SHD = +b.dataset.d; shSeg(); renderShells(); });
 $('swd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SWD = +b.dataset.d; swSeg(); renderSwap(); renderSwapHist(); });
 $('swp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SWP = +b.dataset.p; swSeg(); renderSwap(); });
 $('swflip').addEventListener('click', () => { cancelAnimationFrame(SWRAF); const from = SWF > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now();
@@ -1287,7 +1391,7 @@ $('swflip').addEventListener('click', () => { cancelAnimationFrame(SWRAF); const
   SWRAF = requestAnimationFrame(step); });
 $('mS').addEventListener('input', renderMod);
 window.addEventListener('resize', renderMod);
-renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderSwap(); renderSwapHist(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
+renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderSwap(); renderSwapHist(); renderShells(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
