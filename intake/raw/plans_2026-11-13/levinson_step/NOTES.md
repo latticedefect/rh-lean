@@ -54,11 +54,25 @@ path (`widen_core_ge_three`) is the even sector alone; the odd sector appears in
 
 1. `Cross (log n) (log (n + 1))` for every `n ≥ 3`. Given the step below it, it is equivalent to stationary positivity at
    `log (n + 1)` (`statPos_iff_cross`), so it is the widening step for both sectors: RH-strength, the same as the leaf.
-2. `OddPos 3`: the odd sector at level 3 with its negative pole term. Not in Lean. What exists: the odd sector without its pole
-   term at level `11/5` (`plans_2026-11-12/odd_prime_two/`, margin `7/1000`; the pole term there is at most `2(sinh a − a)∫g²
-   ≈ 0.0206 ∫g²`, `a = ½ log(11/5)`, by Cauchy–Schwarz, so that margin does not cover it), and the odd sector of the door's
-   matrix form at level 2 (`plans_2026-11-12/door_h3_level_two/`, `RH.DoorH3.oddBound_two`; whether it gives `OddPos 2` on smooth
-   windows was not checked).
+2. `OddPos 3` (or `OddPos 2` with `riemannHypothesis_of_cross` at `m = 2`): the odd sector at one level with its negative pole
+   term. Not in Lean. Checked 2026-11-13 (Tom: "Yes, prove it"), no proof written:
+   * `RH.DoorH3.oddBound_two` (`plans_2026-11-12/door_h3_level_two/`) is the statement wanted at level 2, pole included, margin
+     `0.0489`, but for coefficient vectors of the door's trigonometric modes on `[0, log 2]` (`OddBound`, `qWeil 2`), not for
+     smooth windows. Its proof reads the vector only through its function (`fV`, `hOdd`) and that function's period-`2L` Fourier
+     coefficients (`coef`); `hasSum_convStar_self`, `hasSum_conj_mul_fourierCoeffOn`, `cs_bound`, `gram` and the numeric bounds
+     (`Bounds.lean`, the certificate) are already stated for general functions; `coef`, `phiV`, `hasSum_phiV`, `hasSum_coef`,
+     `levy_ge`, `hasSum_pole`, `form_two_ge`, the odd lemmas of `OddSector.lean` and the final assembly are stated for vectors.
+     So `OddPos 2` needs those restated for a bounded function supported in `[0, L]` and odd about `L/2` (about 500 lines), and
+     the Lévy form of the archimedean term for odd windows (from the sealed even one through the even antiderivative, as
+     `autocorr_polar` does for the autocorrelation). No corollary.
+   * `plans_2026-11-12/odd_prime_two/` (the odd sector without its pole term, margin `7/1000` at `11/5`, hence at level 2, where
+     the prime-2 term vanishes; that restriction is not stated in Lean): the pole term is at most `2(sinh a − a)∫g²` by
+     Cauchy–Schwarz, sharp, `= 0.01396 ∫g²` at level 2 (`a = ½ log 2`) and `0.0206 ∫g²` at `11/5`. The margin does not cover it;
+     a certificate with margin above `0.014` at level 2, or one with the pole term inside it, would be a new registered search
+     and a changed checker.
+   * From the sealed even sector alone, by hand: for odd `g`, `g − g(· − r)` is even about `r/2`, so even positivity at the larger
+     level gives `W(g) ≥ B(g, g(· − r))`, not `W(g) ≥ 0`. The two sectors are separate constraints at each level (as the run
+     shows).
 
 Not proved here: that RH implies `StatPos` (Weil's criterion on functions that are not even; the sealed criterion is on even
 windows), so the door's hypotheses are not shown equivalent to RH in Lean.
