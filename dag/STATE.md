@@ -136,7 +136,8 @@ route (`dag/ROUTES.md`). Intake: 23,800 Lean files, 254,845 declarations, of whi
 
 ## 9. Where the proof could move (each is one step, none is RH)
 
-- **`ℚ(i)` level 6:** a certificate search as for levels 4 and 5 (`2026-11-11_qi_four_magicW`, `2026-11-12_qi_five_magicW`); the split
+- **`ℚ(i)` level 6:** no certificate in the level-5 shapes (`2026-11-12_qi_six_magicW`, inconclusive: `K₆ < 0` near `τ = 27.3`, damped by the
+  weight); next: a larger unweighted budget or several photons. Earlier plan: a certificate search as for levels 4 and 5 (`2026-11-11_qi_four_magicW`, `2026-11-12_qi_five_magicW`); the split
   prime 5 enters there with weight `2 log 5/√5` and the measured minimum drops to 0.37.
 - **`WeilCriterionK`:** the explicit formula of `L(·, χ₋₄)`; after it the `ℚ(i)` route's one open input is the level ladder.
 - **Other class-number-one fields:** `ℚ(√−3)` measured on the ladder (`2026-11-12_rung_minus3`, positive: locks in order, the slide, an even

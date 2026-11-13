@@ -4653,3 +4653,11 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `x < 8`, some where the parity order is `eooe`). The correlation surface is flat (median 0.99938 at `γ₁` against 0.99999 at the best
   band on `ζ`), so the band is set by small differences. Beside the prolate leakage `1 − λ₀(aγ₁)` the margin is far smaller and falls
   faster (`ℚ(i)`: `7.6·10⁻⁸` against `1.7·10⁻⁵` at level 10, `2.9·10⁻¹⁴` against `3.0·10⁻⁷` at 20).
+
+### 2026-11-12 — no level-6 certificate for `ℚ(i)` in the level-5 shapes (Tom: "wire all of them"; receipt `compute/receipts/2026-11-12_qi_six_magicW`)
+- INCONCLUSIVE by the registered rule (every control passes; 143 of 144 LPs solved, all with negative margin; the 144th ended with HiGHS
+  status 15). The level-6 kernel is `K₆ = K₅ − (4 log 5/√5) cos(τ log 5)`; `K₆ < 0` on `[27.08, 27.51]` (minimum −0.2155 at 27.294, where the
+  three low cosines align near `6π/log 2`), and every solved LP binds there: the weight `(τ² + ¼)² ≈ 5.6·10⁵` damps the weighted cosines,
+  so even `Σ|d| ≈ 1.4·10⁵` lifts the dip only to −0.144 (level-5 shape) or −0.082 (with unweighted far cosines, `Σ|e| ≤ 0.25`, at the
+  cap). The form itself is positive (measured `λK(6) = 0.366`); the obstruction is the certificate shape. Leads, not run: a larger
+  unweighted budget, several photons `Π_L`, `L ≥ log 6` (each reads zero on pole-free windows).
