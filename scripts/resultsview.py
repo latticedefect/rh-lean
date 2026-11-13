@@ -32,7 +32,8 @@ NAMED = [
     'RH.Hodge.weil_hodgeHyp_iff_index_le_one', 'RH.E8Hodge.lattice_hodge_index', 'RH.E8Hodge.lattice_signature_1_9',
     'RH.DLadder.ZE8_eq_zeta', 'RH.DimensionCollapse.rh_iff_e8Lines', 'RH.FoldOrbits.re_rungRefl', L3,
     'RH.Stitch.TransferStep.widen_core_ge_three', 'RH.Stitch.TransferStep.widen_core_two',
-    'RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves',
+    'RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves', 'RH.FillM8.BrandtCert.ramanujan_sq',
+    'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.eis_dirichlet',
 ]
 INTAKE = {
     'RH.KerrModeMap.omega_real_iff': f'{I}/kerr_superradiance/ModeMap',
@@ -175,16 +176,19 @@ def nov12(R):
         PB = json.load(f)['partB']['rows']
     sat, nb = [], 30
     for row in PB:
-        p, ang = row['p'], []
+        p, ang, mx = row['p'], [], 0.0
         for r in B:
             t = r['p'][str(p)]['re']
             iph = min(range(len(t)), key=lambda i: abs(t[i] - (p + 1)))
-            ang += [math.acos(max(-1.0, min(1.0, v / (2 * math.sqrt(p))))) for i, v in enumerate(t) if i != iph]
-        assert len(ang) == row['n'], (p, len(ang), row['n'])
+            cusp = [v for i, v in enumerate(t) if i != iph]
+            mx = max(mx, max(abs(v) for v in cusp) / (2 * math.sqrt(p)))
+            ang += [math.acos(max(-1.0, min(1.0, v / (2 * math.sqrt(p))))) for v in cusp]
+        assert len(ang) == row['n'] and mx <= 1 + 1e-9, (p, len(ang), row['n'], mx)
         h = [0] * nb
         for a in ang:
             h[min(nb - 1, int(a / math.pi * nb))] += 1
-        sat.append({'p': p, 'n': len(ang), 'h': h, 'dst': row['D_ST'], 'dpl': row['D_PL']})
+        sat.append({'p': p, 'n': len(ang), 'h': h, 'dst': row['D_ST'], 'dpl': row['D_PL'], 'mx': mx,
+                    'a': [round(a, 3) for a in sorted(ang)]})
     rec = [{'r': d, 'v': vline(f'{RC}/{d}'), 'b': b, 'w': w} for d, b, w in RECEIPTS12]
     return ({'mods': mods, 'live': live, 'ix': ix, 'cards': cards, 'nodoor': nodoor, 'rec': rec, 'flow': flow,
              'zt': zt, 'qi': qi, 'w3': w3, 'ylo': math.floor(math.log10(min(lams))), 'yhi': math.ceil(math.log10(max(lams))),
@@ -333,8 +337,12 @@ h3{font-size:16px;margin:22px 0 8px;font-weight:650}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.grid-sat{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid3,.grid2,.grid-sat{grid-template-columns:1fr}}
 .cap{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.btn{font:13px var(--sans);padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
 .card b.t{display:block;font-size:15px;margin:0 0 4px}
 .card .row{font-size:13.5px;margin:8px 0 0}
 .card .row>i{font-style:normal;color:var(--muted);font-size:12.5px}
@@ -386,10 +394,19 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
   <h2>Satake angles at the small primes</h2>
   <p class="lede">A Hecke eigenvalue a at the prime p on a Brandt module is 2√p cos θ, and θ is its Satake angle. The histogram
   holds every cusp-form angle at four prime levels. The curves are Sato–Tate's law (2/π) sin²θ, the limit as p grows, and Serre's
-  p-adic Plancherel measure μ<sub>p</sub>, the law at one fixed p. The photon, a = p + 1, lies past the band edge a = 2√p (θ = 0):
-  its angle is imaginary.</p>
+  p-adic Plancherel measure μ<sub>p</sub>, the law at one fixed p. The cusp limits |a| = 2√p (green) are the two ends of the angle
+  axis, and on the right the unit circle, where each cusp form's Satake pair e<sup>±iθ</sup> sits, drawn as on the Flow page. Every
+  cusp form stays inside them. The photon, a = p + 1, lies outside: its pair is √p and 1/√p, and its angle is imaginary. Press
+  <b>Flip</b> for the Flow page's flip at the prime p, α ↦ 1/α: each cusp pair trades places with its conjugate without leaving the
+  circle, and the photon's √p and 1/√p trade places through it.</p>
   <div class="seg" id="sseg"></div>
-  <div class="chart"><svg id="sz" viewBox="0 0 680 284"></svg></div>
+  <div class="grid-sat">
+    <div class="chart"><svg id="sz" viewBox="0 0 460 296"></svg></div>
+    <div class="chart"><svg id="sc" viewBox="0 0 300 296"></svg>
+    <div class="btns"><button class="btn" id="sflip" type="button">Flip α ↦ 1/α</button><button class="btn" id="sloop" type="button">Keep flipping</button><span class="cap" id="sflipcap" style="margin:0"></span></div>
+    <p class="cap">Each Satake pair in the plane, a = √p (α + 1/α); radius drawn as 1 + ½ ln |α|; the flip drawn as α ↦ α<sup>1−2t</sup>,
+    t from 0 to 1</p></div>
+  </div>
   <div class="stats" id="sstats" style="margin-top:12px"></div>
   <div class="card facts" id="sfacts"></div>
 </section>
@@ -730,35 +747,72 @@ function renderSatake(){
   const ST = t => 2 / Math.PI * Math.sin(t) ** 2;
   const PL = t => (p + 1) / ((Math.sqrt(p) + 1 / Math.sqrt(p)) ** 2 - 4 * Math.cos(t) ** 2) * ST(t);
   const dens = d.h.map(c => c / (d.n * dt));
-  let ym = Math.max(...dens, 2 / Math.PI); for (let i = 0; i <= 200; i++) ym = Math.max(ym, PL(i / 200 * Math.PI)); ym *= 1.12;
-  const px = t => 170 + t / Math.PI * 466, py = v => 244 - v / ym * 200;
-  let s = `<line x1="170" y1="244" x2="636" y2="244" stroke="var(--muted)"/>`;
-  [[0, '0'], [Math.PI / 4, 'π/4'], [Math.PI / 2, 'π/2'], [3 * Math.PI / 4, '3π/4'], [Math.PI, 'π']].forEach(([t, l]) => s += st(px(t), 258, l));
-  s += st(636, 276, 'Satake angle θ, where a = 2√p cos θ', 'end');
+  let ym = Math.max(...dens, 2 / Math.PI); for (let i = 0; i <= 200; i++) ym = Math.max(ym, PL(i / 200 * Math.PI)); ym *= 1.25;
+  const px = t => 120 + t / Math.PI * 326, py = v => 244 - v / ym * 200;
+  let s = `<line x1="${px(0)}" y1="244" x2="${px(Math.PI)}" y2="244" stroke="var(--muted)"/>`;
+  [[0, '0'], [Math.PI / 4, 'π/4'], [Math.PI / 2, 'π/2'], [3 * Math.PI / 4, '3π/4'], [Math.PI, 'π']].forEach(([t, l]) => s += st(px(t), 256, l));
+  s += st(px(Math.PI / 2), 288, 'Satake angle θ, where a = 2√p cos θ', 'middle');
   dens.forEach((v, i) => s += `<rect x="${(px(i * dt) + 0.5).toFixed(1)}" y="${py(v).toFixed(1)}" width="${(px(dt) - px(0) - 1).toFixed(1)}" height="${(244 - py(v)).toFixed(1)}" fill="var(--c-i)" opacity="0.35"/>`);
   const curve = (F, c, dash) => `<polyline fill="none" stroke="${c}" stroke-width="2"${dash ? ' stroke-dasharray="5 4"' : ''} points="${Array.from({length: 201}, (_, i) => { const t = i / 200 * Math.PI; return px(t).toFixed(1) + ',' + py(F(t)).toFixed(1); }).join(' ')}"/>`;
   s += curve(ST, 'var(--muted)', true) + curve(PL, 'var(--c-z)', false);
-  s += st(636, 14, 'Plancherel μₚ, p fixed', 'end', 'var(--c-z)') + st(636, 30, 'Sato–Tate (2/π) sin²θ', 'end', 'var(--muted)') + st(636, 46, 'cusp-form angles', 'end', 'var(--c-i)');
-  s += `<line x1="${px(0)}" y1="30" x2="${px(0)}" y2="244" stroke="var(--line)" stroke-dasharray="3 3"/>`;
-  s += st(px(0), 270, 'a = 2√p', 'middle');
-  s += `<circle cx="78" cy="132" r="6" fill="var(--test)"/>` + st(78, 110, 'photon', 'middle', 'var(--test)') +
-    st(78, 156, 'a = p + 1 = ' + (p + 1), 'middle') + st(78, 174, 'θ = i · ½ log p', 'middle') + st(78, 192, '= ' + (0.5 * Math.log(p)).toFixed(4) + ' i', 'middle');
+  s += st(446, 12, 'Plancherel μₚ, p fixed', 'end', 'var(--c-z)') + st(446, 26, 'Sato–Tate (2/π) sin²θ', 'end', 'var(--muted)') +
+    st(446, 40, 'cusp-form angles', 'end', 'var(--c-i)') + st(446, 54, 'cusp limits |a| = 2√p', 'end', 'var(--hz)');
+  [0, Math.PI].forEach(t => s += `<line x1="${px(t)}" y1="66" x2="${px(t)}" y2="244" stroke="var(--hz)" stroke-width="2"/>`);
+  s += st(px(0), 271, 'a = +2√p', 'middle', 'var(--hz)') + st(456, 271, 'a = −2√p', 'end', 'var(--hz)');
+  s += `<circle cx="50" cy="132" r="6" fill="var(--test)"/>` + st(50, 110, 'photon', 'middle', 'var(--test)') +
+    st(50, 156, 'a = p + 1 = ' + (p + 1), 'middle') + st(50, 174, 'θ = i · ½ log p', 'middle') +
+    st(50, 192, '= ' + (0.5 * Math.log(p)).toFixed(4) + ' i', 'middle') + st(50, 214, 'outside the limit', 'middle', 'var(--muted)');
   $('sz').innerHTML = s;
+  renderCircle();
   $('sstats').innerHTML = [
     [String(d.n), `cusp-form angles at p = ${p}, over the levels ${N.levels.map(l => l[0]).join(', ')} (dimensions ${N.levels.map(l => l[1]).join(', ')})`],
     [fx(d.dst), 'Kolmogorov distance to Sato–Tate'],
     [fx(d.dpl), 'Kolmogorov distance to Plancherel μₚ'],
     [f2(d.dst / d.dpl, 1) + '×', `closer to μₚ (${esc(N.satrec)}, Part B)`],
+    [d.mx.toFixed(4), `the largest |a|/2√p over the ${d.n} cusp forms: inside the cusp limit 1`],
   ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   const be = recOf('2026-11-12_born_exact');
   $('sfacts').innerHTML = facts([
+    ['The flip of the Flow page is the mirror w ↦ D/2 − w of rung D, which fixes exactly the corner line Re w = D/4; at the prime p it is α ↦ 1/α. The photon part of a theta function of rank D is ζ(w)ζ(w − m), m = D/2 − 1, so its prime p has eigenvalue σ<sub>m</sub>(p) and normalised pair p<sup>±m/2</sup>. The Brandt modules’ theta series come from rank-4 lattices (the norm forms of quaternion ideals): D = 4, m = 1, the photon σ₁(p) = p + 1 and its pair √p, 1/√p', ['RH.FoldOrbits.re_rungRefl', 'RH.FoldOrbits.rungRefl_fixed_iff', 'RH.FoldOrbits.eis_dirichlet']],
+    ['The cusp limit at p = 2, in Lean on the certified Brandt levels: an eigenvalue λ of B₂ orthogonal to the photon (the mass vector) has (λ/√2)² ≤ 4, that is |λ| ≤ 2√2, from the level’s Ramanujan certificate; λ/√2 is then a Lee–Yang site', ['RH.BrandtSites.brandtCert_site_sq_le_four', 'RH.FillM8.BrandtCert.ramanujan_sq']],
     ['The photon is the eigenvalue p + 1 = 2√p cosh(½ log p): its Satake parameter is cosh(½ log p) > 1, an imaginary angle, frequency i/2', ['RH.BornPhoton.satakeU_photon', 'RH.BornPhoton.imFreq_photon']],
     ['The thesis’s Born witness took it at angle 0, and that clamp was its whole floor', ['RH.BornPhoton.old_photon_angle']],
     ['At its exact angle the photon’s term is (∫ g cosh(w/2))², the Weil form’s pole moment squared, and 0 on pole-free windows', ['RH.BornPhoton.termExact_photon', 'RH.BornPhoton.weilForm_pole_split', 'RH.BornPhoton.bornWitnessExact_photon_poleFree']],
-    ['Every other eigenvalue λ of B₂ on the certified Brandt levels gives a Lee–Yang site λ/√2, with (λ/√2)² ≤ 4', ['RH.BrandtSites.brandtCert_site_sq_le_four']],
     [`Measured with the photon fixed on <span class="mono">${esc(be.r)}</span>, verdict ${esc(be.v)}: ${esc(be.w)}`, []],
   ]);
 }
+
+let SFP = 0, SPLAY = 0, SLOOP = 0, SLOOPON = false;  // SFP ∈ [0, 1]: how far the flip α ↦ 1/α has turned
+function renderCircle(){
+  const d = N.sat.find(r => r.p === SP), p = SP, e = 1 - 2 * SFP, cx = 150, cy = 136, U = 72;
+  const at = (la, th) => { const r = U * (1 + 0.5 * la * e); return [cx + r * Math.cos(th * e), cy - r * Math.sin(th * e)]; };  // α^(1−2t), α = e^(la + iθ)
+  let c = `<line x1="14" y1="${cy}" x2="286" y2="${cy}" stroke="var(--grid)"/><line x1="${cx}" y1="18" x2="${cx}" y2="254" stroke="var(--grid)"/>`;
+  c += `<circle cx="${cx}" cy="${cy}" r="${U}" fill="none" stroke="var(--hz)" stroke-width="2"/>`;
+  let path = '';
+  d.a.forEach(t => [t, -t].forEach(th => { const [x, y] = at(0, th); path += `M${(x - 2.2).toFixed(1)} ${y.toFixed(1)}a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0`; }));
+  c += `<path d="${path}" fill="var(--c-i)" opacity="0.32"/>`;
+  c += `<circle cx="${cx + U}" cy="${cy}" r="7" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/>`;
+  const L = 0.5 * Math.log(p), po = at(L, 0), pi = at(-L, 0);
+  c += `<circle cx="${po[0].toFixed(1)}" cy="${cy}" r="5" fill="var(--test)"/><circle cx="${pi[0].toFixed(1)}" cy="${cy}" r="5" fill="none" stroke="var(--test)" stroke-width="2"/>`;
+  const outer = po[0] >= pi[0];
+  c += st(po[0] + (outer ? 3 : -3), cy - 14, '√p', outer ? 'start' : 'end', 'var(--test)') + st(pi[0] + (outer ? -3 : 3), cy - 14, '1/√p', outer ? 'end' : 'start', 'var(--test)');
+  c += st(cx + U - 8, cy + 22, 'angle 0: the old clamp', 'middle', 'var(--muted)');
+  c += st(cx, cy - U - 14, 'cusp limit |α| = 1', 'middle', 'var(--hz)') +
+    st(cx, cy + U + 22, `${d.n} cusp pairs e<tspan baseline-shift="super" font-size="9">±iθ</tspan> on it`, 'middle', 'var(--c-i)') +
+    st(cx, cy + U + 40, 'photon pair √p (filled), 1/√p (ring)', 'middle', 'var(--test)');
+  $('sc').innerHTML = c;
+  $('sflipcap').textContent = SFP === 0 ? '' : SFP === 1 ? 'flipped: √p and 1/√p have traded places, and each cusp pair with its conjugate' : 'flipping…';
+}
+function stopLoop(){ SLOOPON = false; cancelAnimationFrame(SLOOP); $('sloop').textContent = 'Keep flipping'; $('sloop').classList.remove('on'); }
+$('sflip').addEventListener('click', () => { cancelAnimationFrame(SPLAY); if (SLOOPON) stopLoop();
+  const from = SFP > 0.5 ? 1 : 0, to = 1 - from, t0 = performance.now();
+  const step = now => { const u = Math.min(1, (now - t0) / 1800); SFP = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * u)); if (u >= 1) SFP = to; renderCircle(); if (u < 1) SPLAY = requestAnimationFrame(step); };
+  SPLAY = requestAnimationFrame(step); });
+$('sloop').addEventListener('click', () => { if (SLOOPON){ stopLoop(); return; } cancelAnimationFrame(SPLAY); SLOOPON = true;
+  $('sloop').textContent = 'Stop flipping'; $('sloop').classList.add('on');
+  const t0 = performance.now() - Math.acos(1 - 2 * SFP) / Math.PI * 1800; let last = 0;
+  const step = now => { if (now - last > 33){ last = now; SFP = 0.5 - 0.5 * Math.cos(Math.PI * (now - t0) / 1800); renderCircle(); } if (SLOOPON) SLOOP = requestAnimationFrame(step); };
+  SLOOP = requestAnimationFrame(step); });
 
 const LK = {u: 'var(--ink)', s: 'var(--hz)', n: 'var(--test)', r: 'var(--orb)', c: 'var(--muted)'};
 const sqr = n => { const r = Math.round(Math.sqrt(n)); return r * r === n ? r : 0; };
