@@ -642,3 +642,44 @@ state, and the photon-free restriction removes the photon only up to the misalig
 - In Sturm–Liouville terms the photon is state 0 (no node); the harmonic ordering measured above starts from it.
 - A Lean version (the positivity, simplicity and evenness of `M`'s ground state at every level) needs Beurling–Deny for this integral
   form on `L²(−a, a)`; not built.
+
+## The Weyl ladder of the archimedean form, and what the primes cancel (2026-11-12; Tom: "chase", "push it higher 2,3,5 are primordial")
+
+Exploratory, not registered (ζ, `J = 24 … 40`, 40–50 digits; the prediction from `τ₀` was stated before the scan was read).
+
+**Without primes the second state stays odd, and the archimedean form alone loses positivity.** The form without its pole term and
+without primes (`Ar` alone, a pure jump-process form) has the photon as its ground state and then an odd second state, as jump
+processes on an interval do (the second eigenfunction of a symmetric stable process on an interval is odd: Bañuelos–Kulczycki,
+Kwaśnicki). Its lowest odd eigenvalue crosses 0 at `x = 2.126`, its second even one at `3.449`. With the primes, both stay positive,
+and the second state of the full `M` turns even from `x ≈ 2.65` (odd below: `λ₂^even = 0.0283`, `λ₁^odd = 0.0198` at 2.60; `0.0138`,
+`0.0198` at 2.70). So the even zero-detecting state comes second because of the primes.
+
+**The archimedean negative directions follow a Weyl law, not the primes.** The archimedean kernel `k(τ) = Re ψ(¼ + iτ/2) − log π`
+changes sign at `τ₀ = 6.28984` (within 0.1% of `2π`, which is Stirling: `k(τ) ≈ log(τ/2π)`). A time-limited (`|w| ≤ a`) operator with
+symbol negative on `|τ| < τ₀` has about `(2a)(2τ₀)/(2π) = (τ₀/π) log x` negative directions, so a new one every `π/τ₀ = 0.4995` in
+`log x`. Measured, the `k`-th negative direction of `Ar` appears at
+
+| `k` | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `x_k` | 2.126 | 3.449 | 5.739 | 9.403 | 15.55 | 25.57 | 42.19 | 69.46 | 114.5 | 188.6 |
+| parity | odd | even | odd | even | odd | even | odd | even | odd | even |
+
+with spacings in `log x` of 0.484, 0.509, 0.494, 0.503, 0.497, 0.501, 0.499, 0.500, 0.499 (Weyl: 0.4995), alternating parity. The
+thresholds are geometric (ratio `e^{π/τ₀} = 1.649`), not locked to primes.
+
+**What the primes do.** With the primes (`M = Ar + Σ Pr_m`) there is exactly one negative direction, the photon, at every level resolved
+(90 levels to `x = 31` at `J = 40`, 50 digits; beyond `x ≈ 31` the second eigenvalue is below `10⁻⁴⁹`, the precision floor, and the
+count is not meaningful). So the prime powers below `x` cancel the `≈ (τ₀/π) log x − 1` archimedean negative directions other than the
+photon: one at `x = 2.2` (the prime 2 alone), two at 3.6 (2, 3), three at 6 (2, 3, 4, 5), six at 30 (16 prime powers).
+
+**"2, 3, 5 are primordial", made exact.** The first three archimedean negative directions after the photon appear at 2.126, 3.449 and
+5.739, so they are cancelled by the prime powers `≤ 2`, `≤ 3` and `≤ 5` alone: the first by the single term `−2 (log 2/√2) A_g(log 2)`,
+the second by the terms of 2 and 3 (the sealed level-`7/2` theorem `RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves` covers
+exactly that regime, `3.449 < 3.5`), the third by 2, 3, 4, 5. Later directions arrive with many prime powers available (16 below 30
+for the sixth), so the first ones are where the cancellation has the least room. In this language, positivity at every level is: the
+prime powers below `x` cancel every archimedean negative direction except the photon; the count to cancel grows like `2 log x`, the
+supply like `x/log x`, and the content is that the cancellation is exact in sign, which is RH.
+
+**A Lean target this gives.** The odd sector at levels `2 < x < 3` is rescued by the prime 2 alone: `Ar_odd(g) − 2(log 2/√2)A_g(log 2) ≥ 0`
+on odd windows, a single explicit inequality (the full odd minimum is 0.0326 at `x = 2.2`, 0.0198 at 2.6) of the same kind as the
+sealed level-3 certificate.
