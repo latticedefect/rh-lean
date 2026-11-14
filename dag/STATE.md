@@ -128,6 +128,21 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
   toward `(γ₁ + γ₂)/2` (`2026-11-12_prolate_harmonics`).
 - The door's form does not commute with a prolate operator (`2026-11-12_sturm_commutator`: no better than with scrambled primes);
   the hard-window sampled Pólya kernel has off-circle roots at the window edge (`2026-11-12_sampled_polya`).
+- **A Gram of level vectors gives values of `L`, not its zeros.** The lattice or Brandt side is the smooth weight `Λ`; the Weil form
+  is point masses at the zeros (`Λ′/Λ`). Found four times: `plans_2026-11-02/fold_test_v2/` (and v1), `2026-11-02_u167_wick` (the
+  Hecke-translate Gram at 167), `2026-10-29_fricke_parity_v2` (fixed linear maps), `2026-11-14_linear_gram` (every integer of the
+  window, three levels). Every Hecke or Brandt span carries the prime side and not the sign (sealed `RH.Span.free_scale_match_iff`).
+  By Eichler `ζ` sits only on the photon of a level (sealed `RH.CascadeBridge.photon_carries_zeta`, `RH.EisensteinRung.poleMoment_heckeW_eisenstein`;
+  the photon's Gram is the pole term, intake `RH.PhotonPole.tendsto_photonFunctional`); the cusp part carries the newforms' `L(f)`.
+  Do not run another Gram of Hecke translates against the Weil form without a reason these four do not cover.
+- **The modular surface's Maass and scattering side sees `ζ` on `Re s = 1`, not on the line.** The zeros are the resonances at `ρ/2`
+  (sealed `RH.Paths.Scattering.isPole_phi_iff`, `rh_iff_resonances_quarter`; `RH.Hammer.ResonanceStrip.zeta_resonance_strip`: squeezing
+  the spectrum toward `½` cannot see RH); the Maass–Selberg kernel's prime weight sits on `Re s = 1` (sealed
+  `RH.EisensteinRung.ms_line_nonneg`, with `MaassSelbergRealisation` a named input); the cusp forms do not carry `ζ`
+  (`2026-11-03_horn_dissolve`: the Maass spectrum by Hejhal, the zeros entering through the continuous spectrum's winding;
+  `2026-11-04_horn_levinson`); the Lax–Phillips margin is indefinite whether RH holds or not (`plans_2026-11-02/lp_margin/`). None of
+  it is built for the Bianchi groups (`PSL₂(ℤ[i])`, the paper `literature/papers/declerck2025wdwbianchi.md`); what exists there is
+  the `ℚ(i)` route of §4.
 - The golden split fails for 11 and 19 (`2026-11-07_golden_split`); no rung-two magic certificate (`2026-11-07_rung_two_magic`); the
   untapered magic transport has no selection rule (`2026-11-08_magic_transport_untapered`).
 

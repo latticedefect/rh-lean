@@ -170,6 +170,38 @@ AREA_OF_PREFIX = {
     'RH.Hub': 10, 'RH.DoorCascade': 10, 'RH.CascadeBridge': 10,
     # computation certificates
     'RH.FillM8': 11, 'Thermo47': 11, 'RH.LineCount.Cert': 11, 'RH.Thesis.Cert41': 11, 'RH.Thesis.Cert83': 11,
+    # added 2026-11-14: the namespaces of 2026-11-07 … 11-14 (sealed units 48–60 and the intake modules), which sat in Other
+    # zeta and xi, analytic: the fold rungs and their primes, the golden residue
+    'RH.RungRoute': 0, 'RH.EisensteinPoint': 0, 'RH.PrimePath': 0, 'RH.FoldStepChase': 0, 'RH.GoldenResidue': 0,
+    'RH.Thesis.SigmaLocalization': 0, 'NumberField': 0, 'IntervalIntegrable': 0,
+    # explicit formula and Weil positivity: the widening step in its forms, the level ladders of ζ, ℚ(i), ℚ(√−3)
+    'RH.ZQSwitch': 1, 'RH.Connections': 1, 'RH.BandHM': 1, 'RH.LevelThree': 1, 'RH.Thesis.TheSwing': 1,
+    'RH.LevinsonStep': 1, 'RH.OddSectorTwo': 1, 'RH.CrossPairing': 1, 'RH.LevinsonEquiv': 1, 'RH.OddPrimeTwo': 1,
+    'RH.RungTwo': 1, 'RH.QiChain': 1, 'RH.QiLevelFour': 1, 'RH.QiLevelFive': 1, 'RH.WCK': 1, 'RH.EisChain': 1,
+    # Lee-Yang
+    'RH.VitaliLeeYang': 2, 'YM.EveryPhase': 2, 'RH.BrandtSites': 2,
+    # spectral: Connes-van Suijlekom's door, Connes-Consani, scattering and the Kerr rung, graph zeta
+    'RH.ConnesVSQuad': 3, 'RH.DoorH3': 3, 'RH.KerrComplexTime': 3, 'RH.KerrModeMap': 3, 'RH.KerrSuperradiance': 3,
+    'RH.WardSpectral': 3, 'RH.KnotsPrimes': 3, 'RH.IharaKM': 3, 'RH.PhotonRow': 3, 'RH.Helicity': 3,
+    'RH.EisensteinRung': 3,
+    # Brandt, quaternion and Hecke: certified towers, maximal orders, Gross lattices, the photon
+    'RH.CertTower': 4, 'RH.MaximalLam0': 4, 'RH.Gross23': 4, 'RH.GrossLattice': 4, 'RH.Euler23': 4,
+    'RH.BrandtJoins': 4, 'RH.MonsterFlip': 4, 'RH.BornFloor': 4, 'RH.BornPhoton': 4, 'RH.PhotonPole': 4,
+    'RH.YMDictionary': 4, 'RH.Thesis.Ward': 4,
+    # modular forms, CM and FLT data
+    'RHIntake.EichlerRam': 5, 'RHIntake.EichlerAll': 5, 'RHIntake.FLTLink': 5, 'RHIntake.BrandtEmbed': 5,
+    'RHIntake.FrSurj': 5, 'HeckeMatch': 5, 'RH.Thesis.Remainder': 5,
+    # Hodge, Gram and Krein-Langer: realisations of the Weil form
+    'RH.NaturalHodgeWiring': 6, 'RH.RealisationNoGo': 6, 'RH.TowerLimit': 6, 'RH.TowerLimitRealisation': 6,
+    'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6,
+    # special functions
+    'RH.Thesis.Andreief': 8, 'RH.Thesis.Kerr': 8,
+    # curves, lattices
+    'WeilPos': 9, 'RH.FourD': 9, 'RH.HurwitzWilson': 9, 'RHIntake': 9, 'WeilConjectures': 9, 'Stacks': 9,
+    # doors
+    'RH.PhotonDoors': 10,
+    # computation certificates
+    'RH.QiCheck': 11, 'RH.QiCheck5': 11, 'RH.QiLift': 11, 'RH.QiLift5': 11, 'RH.LevelThree.KernelBlock': 11,
 }
 # Namespaces matched only exactly (their sub-namespaces are NOT swept in), so a broad parent never hides unclassified work.
 AREA_OF_EXACT = {'RH': 10, 'RH.Connect': 10, 'RH.Hammer': 2, 'RH.Thesis': 1}

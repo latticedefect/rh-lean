@@ -40,6 +40,16 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   3. Freeze a route only when its chain is assembled and Tom says so: one pass for the whole route (all its files, its
      doors), never one unit per folder. No freezing of a piece whose route is not built.
   4. When asked "is it wired", answer from Lean (the route's doors and what they apply), not from the pipeline's steps.
+- **Look it up before answering or proposing (Tom 2026-11-14: "we have an index already", "you're not seeing what we have here").**
+  The indexes are generated from Lean and the receipts: `dag/viewer/index.html` (every frozen statement and intake theorem by area,
+  route and search; its data are `dag/graph.jsonl`, `dag/routes.jsonl`, `dag/intake_graph.jsonl`), `compute/INDEX.md` (every run with
+  its question and verdict), `dag/INVENTORY.md`, `dag/triage/`. Before answering "what about X", proposing a test or writing a Lean
+  file: search them by the idea, not by one word (one object has several names here: photon / pole / Eisenstein line; Gram /
+  realisation / Born witness / Hodge form); name what was found; say which parts of the record were not read. A proposal's
+  disclosure lists every earlier run of the idea by receipt name.
+- **Correct in place (Tom 2026-11-14: "make it tidy and incorporate the results").** When a result lands or contradicts a line, the
+  line on that topic in `dag/STATE.md` is corrected or replaced in the same commit; a new dated entry alone is not filing. A new
+  namespace gets its area in `scripts/viewer.py` (`AREA_OF_PREFIX`) in the same commit, so nothing sits under "Other".
 - Experiments: the Sage script's proposal block is filled before the run; the run writes its receipt folder; verdict
   negative ⇒ `LIVE_PROOF.md` §8 the same day; `scripts/receipts-index.py` regenerates `compute/INDEX.md`.
 - Statements: `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]` + `scripts/lock-update.sh`; every open statement is
