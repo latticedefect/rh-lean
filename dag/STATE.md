@@ -3,7 +3,7 @@
 The one page to read first. It is kept by hand, so every claim names the Lean statement or the generated file it rests on;
 where it and a generated file differ, the generated file wins. Checked on 2026-11-13 against `dag/ROUTES.md` (generated
 2026-11-10 at `df10a293`; no file of `Theorems/`, `Definitions/`, `Solutions/`, `Vendor/` has changed since), `dag/INVENTORY.md`
-(generated 2026-11-13) and `compute/INDEX.md`. §10 is the reassessment of 2026-11-13: every door read off Lean.
+(generated 2026-11-13) and `compute/INDEX.md`. §10 is the reassessment of 2026-11-13: every door read off Lean, with the live path read statement by statement on 2026-11-14.
 
 ## 0. The documents: what each one is, and which are current
 
@@ -79,7 +79,7 @@ theorem "hypothesis ⇒ RH" (or `ζ ≠ 0`); its open input is its hypothesis, a
 | Shell | `riemannHypothesis_of_crossBound` (sealed) | above `n = 10¹⁰` the step is one cross-term inequality | `CrossBound n` for `n ≥ 10¹⁰`, and the step for `3 ≤ n < 10¹⁰` | `plans_2026-11-08/widen_shell/` |
 | Lee–Yang / Ruelle | `rh_of_xiIsLeeYangLimit`, `rh_of_leeYang_ising_diagonal`, `rh_of_siteProd_approximants`, `rh_of_primon_stages` (sealed); their Vitali forms (intake) | `ruelle_core` (multivariate Lee–Yang); prime-built stages never converge to `ξ` (`stages_not_tendsto_xi` sealed; coupled: `CoupledNoGo`, intake) | `XiIsLeeYangLimit`, or Vitali's `hbd` (local bounds) + `hseg` (convergence on a segment) | `plans_2026-11-11/vitali_leeyang/`, `plans_2026-11-10/coupled_nogo/`; receipt `leeyang_tied_scale` (inconclusive) |
 | Brandt sites and couplings | `RH.BrandtSites.rh_of_brandtCert_sites`, `rh_of_brandtCert_ferromagnets` (intake) | Ramanujan and the couplings from the sealed certified levels `RH.FillM8` (`11 ≤ q ≤ 293`) | convergence of the Brandt products to `Ξ` (`hbd` + `hseg`). The product's zeros are the Satake angles `(±θ + 2πk)/σ`; over every form at one prime they spread evenly with density growing with the dimension (Sato–Tate, `2026-11-12_born_exact`), so the open input is a choice of forms and scales made without the zeros. The across-primes data (`Euler23`) is unused | `plans_2026-11-11/brandt_sites/` (§ the Satake-angle reading), `plans_2026-11-07/fold_rungs/` |
-| Levinson step (the stationary form) | `RH.OddSectorTwo.riemannHypothesis_of_cross_two`, `RH.LevinsonStep.riemannHypothesis_of_cross` (intake), onto the sealed `stability_iff_rh` | the Weil form on functions that need not be even (`weilS`) is translation invariant, quadratic, equal to the sealed `weilForm` on even windows and the sum of its even and odd sectors; `statPos_iff_cross`: given positivity at length `L` (used on two translated copies), positivity at `L' < 2L` is the Cauchy–Schwarz inequality between the copies; the base: `statPos_log_two`, from the sealed even sector at level 2 and `oddSector_two_ge` (the odd sector at level 2 with its negative pole term, `≥ 0.0489 ∫g²`, `door_h3_level_two`'s proof restated for functions) | `Cross (log n) (log (n + 1))` for every `n ≥ 2` (the step in both sectors, RH-strength), the door's only open input; RH gives every one of them (`RH.LevinsonEquiv.cross_of_rh`, `rh_iff_statPos`: RH ⇔ the stationary form is nonnegative at every length), so the door is an equivalence. Between pieces that do not overlap the pairing is explicit (`RH.CrossPairing.weilSB_of_disjoint_kernel`): the cross-correlation `X` of the two pieces against `e^{y/2} − e^{−5y/2}/(1 − e^{−2y})` (pole, trivial zeros) minus `Σ Λ(n)n^{−1/2}X(log n)`. The runs show the two sectors bound the prime weights from the two sides: too much weight is lost in the even sector, too little or a missing prime in the odd sector (`weil_levinson`; in exact arithmetic at every integer `≤ 24`, `2026-11-13_prime_innovation`, the only one of its findings that is the same at both spacings) | `plans_2026-11-13/levinson_step/`; receipts `2026-11-04_weil_levinson`, `2026-11-13_prime_innovation` |
+| Levinson step (the stationary form) | `RH.OddSectorTwo.riemannHypothesis_of_cross_two`, `RH.LevinsonStep.riemannHypothesis_of_cross` (intake), onto the sealed `stability_iff_rh` | the Weil form on functions that need not be even (`weilS`) is translation invariant, quadratic, equal to the sealed `weilForm` on even windows and the sum of its even and odd sectors; `statPos_iff_cross`: given positivity at length `L` (used on two translated copies), positivity at `L' < 2L` is the Cauchy–Schwarz inequality between the copies; the base: `statPos_log_two`, from the sealed even sector at level 2 and `oddSector_two_ge` (the odd sector at level 2 with its negative pole term, `≥ 0.0489 ∫g²`, `door_h3_level_two`'s proof restated for functions) | `Cross (log n) (log (n + 1))` for every `n ≥ 2` (the step in both sectors, RH-strength), the door's only open input; RH gives every one of them (`RH.LevinsonEquiv.cross_of_rh`, `rh_iff_statPos`: RH ⇔ the stationary form is nonnegative at every length), so the door is an equivalence. The same step is sealed in two other splittings, the shell (`CrossBound`) and the null window, and the kernel and its index were on record from 2026-10-24 (§10, "The live path read in Lean"). Between pieces that do not overlap the pairing is explicit (`RH.CrossPairing.weilSB_of_disjoint_kernel`): the cross-correlation `X` of the two pieces against `e^{y/2} − e^{−5y/2}/(1 − e^{−2y})` (pole, trivial zeros) minus `Σ Λ(n)n^{−1/2}X(log n)`. The runs show the two sectors bound the prime weights from the two sides: too much weight is lost in the even sector, too little or a missing prime in the odd sector (`weil_levinson`; in exact arithmetic at every integer `≤ 24`, `2026-11-13_prime_innovation`, the only one of its findings that is the same at both spacings) | `plans_2026-11-13/levinson_step/`; receipts `2026-11-04_weil_levinson`, `2026-11-13_prime_innovation` |
 | Yang–Mills positivity | `RH.YMPositivity.rh_iff_weilKernel`, `rh_of_brandt_realisations` (intake) | the Weil kernel is positive at levels `≤ 7/2`; `RH.YMDictionary.finite_massGap` on any `BrandtTower` | realisations whose Gram kernels converge to the Weil kernel above `7/2` (equivalent to RH); `BrandtTower` instances now exist for the 58 certified levels (`RH.CertTower.tower`, intake `plans_2026-11-12/brandt_tower/`; `T 2` certified, odd `T ℓ` a stand-in) with the mass gap at 2 (`cert_massGap_two`); missing: Brandt matrices at odd primes, Ramanujan at every prime | `plans_2026-11-11/ym_positivity/`, `ym_dictionary/` |
 | Born–height | `RH.Thesis.BornHeight.nonempty_construction_iff` (sealed) | — | a `Construction`: the Weil form as a Born square (Gross–Waldspurger) plus a positive height (Gross–Zagier) on every window | `plans_2026-10-31/ricci/` |
 | Poincaré form of the step | `riemannHypothesis_of_widen_core`, `widen_core_two` (sealed); `MagicMap`, `WireGolden` (intake) | — | `−rungMass n ‖g‖² ≤ nearEnergy + combEnergy` at `n ≥ 3` | `plans_2026-11-07/zq_switch/`, `plans_2026-11-10/wire_golden/` |
@@ -179,6 +179,41 @@ sectors, where the live path needs the even sector only; and the explicit kernel
 that do not overlap, while the two copies in `Cross (log n) (log (n + 1))` overlap on `log (n²/(n + 1))` of their length `log n`, so
 the open input is not in explicit form. Of `prime_innovation`'s findings only the sector signs are the same at both spacings
 (its RESULTS, "After the run"); "in the middle" and "`|γ_k| ≤ 0.225`" are read off the grid.
+
+**The live path read in Lean (2026-11-14: the 70 frozen statements under the root, from `dag/graph.jsonl`).**
+- The open statement `widen_core_ge_three (hn : 3 ≤ n) (h : PFLevel n)` offers positivity at level `n` as a hypothesis.
+  `widen_core_iff` shows its conclusion alone is `PFLevel (n + 1)`, and the proved statements on the live path only pass `h`
+  along to the open one; none derives anything from it. As Lean stands the step has no inductive content.
+- The level below is used in three places, each stating the step as a Cauchy–Schwarz inequality between two pieces of the
+  wider window:
+
+  | splitting | Lean | the two pieces |
+  |---|---|---|
+  | the shell (sealed) | `RH.Connections.WidenShell.shell_split`, `posAt_succ_iff_crossBound_of_shell` (for `n ≥ 2` with `PFLevel n` and the form nonnegative on shell windows: the step at `n` ⇔ `CrossBound n`), `weilForm_shell_margin` (the shell's own form, a margin growing like `½ log n`), `shell_nonneg` (`n ≥ 10¹⁰`) | a pole-free window of level `n` and a shell window (zero on `|w| < log(n − ½)/2`); even functions |
+  | the null window (sealed) | `RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector` | at the critical level between `n` and `n + 1`: a null vector and its Euler–Lagrange equation |
+  | Levinson (intake) | `RH.LevinsonStep.statPos_iff_cross` | two translated copies of length `log n`; functions that need not be even, pole term included |
+
+  No Lean theorem relates `Cross` to `CrossBound`: that these are one inequality in three splittings is a reading.
+- The same structure in the earlier record (`LIVE_PROOF.md` §7, the map inherited from `new-physics/brandt_bridge`, read on
+  2026-11-14 to line 3387, and the §8 entries of 2026-10-25/26):
+  - the parity split: `RH.WeilParity.weil_parity_split`, `riemannHypothesis_of_sectors` (sealed);
+  - the shift-invariant kernel and its Krein–Langer realisation (`LIVE_PROOF.md` §7.10 L7–L8); sealed
+    `RH.KreinLanger.kernel_card_negEigen_le_one`, `RH.PencilGaps.pencilGram_card_negEigen_le_one` (a pencil Gram matrix of
+    Brandt vectors has at most one negative eigenvalue). `statPos_iff_cross` is the step of that kernel's positivity from length `L` to `L′ < 2L`, and the runs are its recursion on a grid;
+  - the index (`LIVE_PROOF.md` §7.12.6, §7.14 rows 17–23): RH ⇔ the form without its pole term has exactly one negative
+    square on every window span. Measured (`pontryagin_index`, 60 digits): the square is the pole, along `cosh(w/2)`. The
+    Brandt level's pencil has one negative direction, the photon: sealed `RH.WilsonPencil.photon_metric_indefinite`,
+    `ramanujan_of_metric`, `RH.LocalWeil.pen_add_photon_nonneg`, `pen_frickeOdd_nonneg`, `pen_orbit_eq` (at one prime the
+    pencil Gram of the Hecke orbit is the local Weil form), `RH.Bridge.VisibleZeros.offline_pair_negPlane`,
+    `RH.Bridge.KappaRH.visible_on_line_of_κf` (per level);
+  - the negatives: no Gram correspondence between the window form and the level's pencil space, by the Hecke orbit
+    (`pontryagin_index` F), the Fricke-dual orbit (`gram_dual`), the weight aspect (`weight_aspect`), the dual remainder
+    (`2026-10-25_dual_remainder`: the level's far-left zeros) or the Hecke generator (`2026-10-26_hecke_generator`); the bare
+    existence of such vectors is equivalent to the index being at most one (`LIVE_PROOF.md` §7.10 L5–L6). The eigenvalue
+    features of the form without its pole term are not at `log p^k`, and the index is constant over 1301 window lengths
+    (`2026-10-26_kappa_resonance`);
+  - the margins: `LIVE_PROOF.md` §7.12.6 records that the fall of the smallest eigenvalue as the window widens is expected
+    and is no evidence either way.
 
 **Loose in the record.**
 - 3,266 of the 3,962 frozen statements that are not doors are used by no route (`dag/ROUTES.md` §4), among them all 56 of
