@@ -6,6 +6,7 @@
 -- `cert_quad`, `omF_le`, `pF_le`, `c0_le`), and joined to the stationary form through the intake `ArchLevy`
 -- (`arch_eq_archPair`, `two_poleMoment_sq`) and `OddPrimeTwo` (the even antiderivative of an odd window).
 import Certificate
+import Theorems.Thm_RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves
 import ArchLevy
 import LevinsonStep
 
@@ -541,54 +542,6 @@ open RH.OddPrimeTwo RH.LevinsonStep
 
 variable {g : ℝ → ℝ}
 
-lemma cosTransform_of_odd (hodd : ∀ w, g (-w) = -g w) (τ : ℝ) : cosTransform g τ = 0 := by
-  unfold cosTransform
-  have h := integral_neg_eq_self (fun w => g w * Real.cos (τ * w)) (volume : Measure ℝ)
-  have h2 : (fun w => g (-w) * Real.cos (τ * -w)) = fun w => -(g w * Real.cos (τ * w)) := by
-    funext w; rw [hodd, mul_neg, Real.cos_neg]; ring
-  rw [h2, integral_neg] at h
-  linarith
-
-lemma integral_deriv_mul_exp {f f' : ℝ → ℝ} (hd : ∀ w, HasDerivAt f (f' w) w) (hfc : Continuous f)
-    (hf'c : Continuous f') (hc : HasCompactSupport f) (hc' : HasCompactSupport f') (c : ℝ) :
-    ∫ w, f' w * Real.exp (c * w) = -c * ∫ w, f w * Real.exp (c * w) := by
-  have key := integral_mul_deriv_eq_deriv_mul_of_integrable (u := fun w => Real.exp (c * w)) (v := f)
-    (u' := fun w => c * Real.exp (c * w)) (v' := f')
-    (fun w _ => by
-      have := ((hasDerivAt_id w).const_mul c).exp
-      simpa [mul_comm] using this)
-    (fun w _ => hd w)
-    (((by fun_prop : Continuous fun w => Real.exp (c * w)).mul hf'c).integrable_of_hasCompactSupport hc'.mul_left)
-    (((by fun_prop : Continuous fun w => c * Real.exp (c * w)).mul hfc).integrable_of_hasCompactSupport hc.mul_left)
-    (((by fun_prop : Continuous fun w => Real.exp (c * w)).mul hfc).integrable_of_hasCompactSupport hc.mul_left)
-  have e1 : ∫ w, f' w * Real.exp (c * w) = ∫ w, Real.exp (c * w) * f' w := by congr 1; funext w; ring
-  have e2 : ∫ w, c * Real.exp (c * w) * f w = c * ∫ w, f w * Real.exp (c * w) := by
-    rw [← integral_const_mul]; congr 1; funext w; ring
-  rw [e1, key, e2]; ring
-
-lemma poleMoment_eq (f : ℝ → ℝ) : poleMoment f = ∫ w, f w * Real.exp ((-1 / 2 : ℝ) * w) := by
-  unfold poleMoment; congr 1; funext w; congr 2; ring
-
-lemma poleP_eq (f : ℝ → ℝ) : poleP f = ∫ w, f w * Real.exp ((1 / 2 : ℝ) * w) := by
-  unfold poleP; congr 1; funext w; congr 2; ring
-
-lemma poleMoment_deriv_window {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) :
-    poleMoment (deriv h) = (1 / 2) * poleMoment h := by
-  rw [poleMoment_eq, poleMoment_eq, integral_deriv_mul_exp (window_hasDerivAt hh) hh.smooth.continuous
-    (window_continuous_deriv hh) (RH.Thesis.Base.window_hasCompactSupport hh) (window_compact_deriv hh)]
-  ring
-
-lemma poleP_deriv_window {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) : poleP (deriv h) = -(1 / 2) * poleP h := by
-  rw [poleP_eq, poleP_eq, integral_deriv_mul_exp (window_hasDerivAt hh) hh.smooth.continuous
-    (window_continuous_deriv hh) (RH.Thesis.Base.window_hasCompactSupport hh) (window_compact_deriv hh)]
-
-lemma poleMoment_deriv2_window {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) :
-    poleMoment (deriv (deriv h)) = (1 / 4) * poleMoment h := by
-  rw [poleMoment_eq, integral_deriv_mul_exp (window_hasDerivAt_deriv hh) (window_continuous_deriv hh)
-    (isWindow_deriv2 hh).smooth.continuous (window_compact_deriv hh)
-    (RH.Thesis.Base.window_hasCompactSupport (isWindow_deriv2 hh)), ← poleMoment_eq, poleMoment_deriv_window hh]
-  ring
-
 lemma bump_right_zero {a b : ℝ} {u : ℝ → ℝ} (h : IsBump a b u) : u b = 0 := by
   have hcl : IsClosed {w | u w = 0} := isClosed_eq h.continuous continuous_const
   have hsub : Set.Ioi b ⊆ {w | u w = 0} := fun w hw => h.support w (Or.inr hw)
@@ -759,6 +712,17 @@ theorem riemannHypothesis_of_cross_two
     (hc : ∀ n : ℕ, 2 ≤ n → Cross (Real.log (n : ℝ)) (Real.log ((n : ℝ) + 1))) : _root_.RiemannHypothesis :=
   riemannHypothesis_of_cross (m := 2) le_rfl (by simpa using statPos_log_two) hc
 
+/-- **The Levinson door from level 3.** The odd sector at level 3 (pole term included) and the cross inequalities for every
+`n ≥ 3` give RH; the even sector at level 3 is the sealed `weilForm_nonneg_of_le_seven_halves`. Proof path: the door's open
+inputs with everything sealed removed. -/
+theorem _root_.RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross (ho : OddPos 3)
+    (hc : ∀ n : ℕ, 3 ≤ n → Cross (Real.log (n : ℝ)) (Real.log ((n : ℝ) + 1))) : _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_cross (m := 3) (by norm_num) ?_ hc
+  have h3 : StatPos (Real.log 3) :=
+    statPos_of_sectors (by norm_num)
+      (fun g hg => RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves (by norm_num) (by norm_num) g hg) ho
+  simpa using h3
+
 end OddWindow
 
 end RH.OddSectorTwo
@@ -770,3 +734,4 @@ end RH.OddSectorTwo
 #print axioms RH.OddSectorTwo.oddPos_two
 #print axioms RH.OddSectorTwo.statPos_log_two
 #print axioms RH.OddSectorTwo.riemannHypothesis_of_cross_two
+#print axioms RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross
