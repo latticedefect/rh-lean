@@ -4721,3 +4721,21 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   or not; `oddPos_of_rh`: RH gives the odd sector with its pole term at every level (the thesis's explicit formula on three even
   windows: for an odd window `g = h′`, `weilS g = (W(h) + W(h″) − W(h + h″))/2 = Σ_ρ m_ρ γ² C_h(γ)²` on the line); `cross_of_rh`:
   RH gives every cross inequality. So the Levinson door's hypotheses are RH and no more.
+
+### 2026-11-13 — what the lags below an integer say about it (Tom: "the margins adn the how it grows/shrinsk is shere the rh is hiding", "Go for the gusto"; receipt `compute/receipts/2026-11-13_prime_innovation`)
+- MIXED (H1 positive; H2 inconclusive; H3, H4 hold as measured and are inconclusive by the registered rule: control C4 failed as
+  registered, its reference value being a one-lag estimate; the bisection was then confirmed by eigenvalues, post hoc). Levinson's
+  recursion on translates of a cubic B-spline in exact arithmetic (mpmath, spacing 0.004 to level 25 and 0.008 to level 13; the
+  Toeplitz column from the kernel form `RH.CrossPairing.weilSB_of_disjoint_kernel`, equal to `weil_levinson`'s frequency-space
+  column to `2·10⁻¹³`). **H1:** `weil_levinson`'s float64 reflection coefficients were right (within `3.6·10⁻⁵` to `x = 8.58`,
+  `0.012` throughout). **The interval at each integer:** the lags below `n` fix an interval of weights for a point mass at
+  `log n`; the true weight (`Λ(n)n^{−1/2}`, or 0) is inside at all 27 positions, and from `n = 7` on the half-width is under 1% of
+  the natural size: the lags below 23 give its weight as `0.653791 ± 3.1·10⁻⁵` (true `0.653796`), those below 24 give
+  `−4·10⁻⁶ ± 1.7·10⁻⁵` (not a prime power). Below `n = 7` the interval is wide (`±0.30` at 3, `±0.055` at 4). **Sectors:** every
+  interval is closed by the even sector above and the odd sector below (27 of 27, 15 of 15). **Position:** the true weight sits at
+  `p ∈ [−0.24, +0.29]` of the half-width: in the middle at its entry, never near an end. **Sharpening:** `h_n` falls from
+  `8.5·10⁻³` (5) to `1.7·10⁻⁵` (24), `10^{−0.139 n}`; and the interval of one prime narrows as the window extends past it
+  (`n = 5`: `8.5·10⁻³` to level 5.2, `4.8·10⁻⁴` to 5.4, `6.8·10⁻⁸` to 7.39): a prime's weight is pinned by the lags after it.
+  Per step every `|γ_k| ≤ 0.225` from lag 3 on, each block keeps 87–95% of the margin. Post hoc: for `5 ≤ n ≤ 11` the blocks at
+  integers lose about twice the margin of the blocks at half-integers, the composites 6 and 10 included; no contrast from 12 on.
+  Not established: `h_n` against the level reached as a designed scan; anything independent of the bump and the spacing.
