@@ -4795,3 +4795,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `0.84 … 0.96` and does not rise. On paper: `σ(n)` has mean value `ζ(2) n`, so `Φ_s(g) ≈ ζ(2) N^{(2−s)/2} ∫ g e^{(2−s)w}`, the
   pole's functional for even `g` at `s = 3/2`. So the level's photon line carries the pole (rows 16–18 of §7.14, now with the
   map), positive in the Eichler metric and negative in the pencil. At 3/2 nothing else improves (`η` row `0.85 … 0.94`).
+- LEAN (intake, `intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean`, namespace `RH.PhotonPole`; Tom: "Yes, write it"; no `sorry`,
+  `[propext, Classical.choice, Quot.sound]`): **the photon line carries the pole, proved.** `tendsto_photonFunctional`: for a
+  continuous window `h` supported in `[−A, A]`, `X^{-1/2} Σ_n h(log(X/n)) n^{-3/2} σ₁(n) → (π²/6) · poleMoment h` as `X → ∞`, with
+  the sealed `poleMoment`; `photon_heightGram_eq`: on a sealed Hecke tower, the photon's height Gram with those coefficients is
+  `Φ_X(h)² ⟨𝟙, 𝟙⟩` (the sealed `heightGram_photon_sq`). The proof: `σ₁(n)/n = Σ_{d|n} 1/d` turns the sum into a `d⁻²`-weighted
+  family of Riemann sums with step `d/X` (`photonSum_eq`), each tends to `∫₀^∞ ψ` (`tendsto_riemannSum`, a real-step lemma Mathlib
+  does not have), Tannery and `Σ d⁻² = π²/6`, then `u = e^{−w}`. Limits of the statement: a fixed window with the scale going to
+  infinity (the run's windows widen with the level), no rate, one level at a time for the Gram, the Eichler metric only; it is
+  the known part of the form, not a step toward the open statement.

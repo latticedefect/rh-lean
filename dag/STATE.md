@@ -12,7 +12,7 @@ where it and a generated file differ, the generated file wins. Checked on 2026-1
 | `dag/STATE.md` | this page: the live path, what is proved, every route with its door and open input, where the work is | yes (2026-11-13) |
 | `dag/ROUTES.md` | generated from Lean: the live path, every sealed door and its hypotheses, which routes use each statement | yes (DAG unchanged since it was generated) |
 | `dag/INVENTORY.md`, `dag/inventory/*.tsv` | generated: every Lean declaration in `intake/`, sealed or not, folder by folder, with `sorry`, axioms, compile records | yes (`scripts/inventory.py`) |
-| `dag/viewer/index.html`, `dag/graph.jsonl`, `dag/intake_graph.jsonl` | generated: the clickable map of the frozen statements and, marked intake, the theorems of the 116 intake files of 2026-11-07 … 11-13 that compile as modules; not in the map: `plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean` with its certificate and `plans_2026-11-12/p2_theta/` (each compiled in a build folder of its own, `.lake/intake_build_oddcheck`, `.lake/intake_build_p2`, which `scripts/intake_graph.py` does not search) (`scripts/intake_modules.tsv`; `scripts/intake_graph.py` builds them into `.lake/intake_build/` and reads their dependencies, doors and axioms off Lean) | yes |
+| `dag/viewer/index.html`, `dag/graph.jsonl`, `dag/intake_graph.jsonl` | generated: the clickable map of the frozen statements and, marked intake, the theorems of the 117 intake files of 2026-11-07 … 11-14 that compile as modules; not in the map: `plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean` with its certificate and `plans_2026-11-12/p2_theta/` (each compiled in a build folder of its own, `.lake/intake_build_oddcheck`, `.lake/intake_build_p2`, which `scripts/intake_graph.py` does not search) (`scripts/intake_modules.tsv`; `scripts/intake_graph.py` builds them into `.lake/intake_build/` and reads their dependencies, doors and axioms off Lean) | yes |
 | `compute/INDEX.md` | generated: every receipt and its verdict | yes (`scripts/receipts-index.py`) |
 | `intake/raw/plans_<date>/<folder>/NOTES.md` | the working notes of each intake folder (listed with their folders in `dag/INVENTORY.md` §2) | each as of its last edit; read the Lean beside it |
 | `dag/plans/2026-11-10_wire_routes.md` | the build plan for the routes in intake (order of building) | yes; its route table is merged into §4 here |
@@ -134,7 +134,7 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
 ## 8. The numbers
 
 Sealed DAG: 4,134 frozen statements; 110 doors; 62 equivalences with RH; 5 open; 70 statements on the root's path; 3,266 used by no
-route (`dag/ROUTES.md`). Intake: 24,154 Lean files, 257,037 declarations, of which 5,748 are sealed nodes, 3,633 vendored helpers
+route (`dag/ROUTES.md`). Intake: 24,155 Lean files, 257,056 declarations, of which 5,748 are sealed nodes, 3,633 vendored helpers
 (compiled in `lake build`, not nodes) and the rest intake only (`dag/INVENTORY.md`).
 
 ## 9. Where the proof could move (each is one step, none is RH)
@@ -220,7 +220,8 @@ the open input is not in explicit form. Of `prime_innovation`'s findings only th
     equation; Eichler, Fricke-sector and pencil forms; `η` row, trivial row, photon; even and odd spans; 5003, 20021, 50021) is
     NEG: every distance is `≥ 0.44`, it rises with the level for the `η` row, the form it gives resembles the archimedean term
     and is orthogonal to the comb, and a random spectrum does as well from 20021 on. Post hoc, same receipt: the photon's Gram
-    at exponent `3/2` is the pole term in the limit (distance `0.39, 0.18, 0.083` at the three levels). The bare
+    at exponent `3/2` is the pole term in the limit (distance `0.39, 0.18, 0.083` at the three levels); proved in intake for a
+    fixed window, `RH.PhotonPole.tendsto_photonFunctional` with `photon_heightGram_eq` (`plans_2026-11-14/photon_pole/`). The bare
     existence of such vectors is equivalent to the index being at most one (`LIVE_PROOF.md` §7.10 L5–L6). The eigenvalue
     features of the form without its pole term are not at `log p^k`, and the index is constant over 1301 window lengths
     (`2026-10-26_kappa_resonance`);

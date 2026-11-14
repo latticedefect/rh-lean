@@ -101,4 +101,6 @@ Not evaluated: no candidate has `d < 0.3`.
 Any map other than this one (the window sampled at the integers of one interval, Hecke translates of the CM vector, two
 registered exponents, two shifts); the pencil forms at 50021; levels above 50021; the targets beyond float64 (`ζ`'s form has 7
 to 10 eigenvalues at the float floor on these spans, so `d` against `Q_ζ` is decided by its negative square and its few large
-eigenvalues); the paper identity and the photon limit as Lean statements; why two pairs at 5003 sit below the null.
+eigenvalues); the paper identity as a Lean statement; why two pairs at 5003 sit below the null. Added the same day: the photon
+limit of item 1 is proved in Lean for a fixed window (`intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean`,
+`RH.PhotonPole.tendsto_photonFunctional`); the run's widening windows are not covered by it.
