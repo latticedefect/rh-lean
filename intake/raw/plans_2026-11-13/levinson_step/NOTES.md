@@ -97,6 +97,32 @@ Lévy singularity at lag 0) enters. The formula applies to the parts with disjoi
 against the right end `(L, L']`: for the step `n → n + 1` their lags lie in `(log(n²/(n + 1)), log(n + 1)]`, which holds at
 most the prime powers `n` and `n + 1` (by hand).
 
+## The door is an equivalence (`LevinsonEquiv.lean`, namespace `RH.LevinsonEquiv`)
+
+Tom 2026-11-13: "Keep building", "read while you build". Compiled by `test_thesis.sh` against `.lake/intake_build/` and the thesis
+layout `.lake/intake_thesis/` (`LevinsonEquiv.out`: no errors, no warnings, standard axioms); a row of
+`scripts/intake_modules.tsv` (search `thesis`).
+
+| theorem | statement |
+|---|---|
+| `weilS_odd_eq` | for an odd window `g` of level `x`, `h = anti x g`: `weilS g = (W_x(h) + W_x(h″) − W_x(h + h″)) / 2`, at every level (primes included) |
+| **`oddPos_of_rh`** | RH gives `OddPos x` for every `x > 1`: the odd sector with its pole term |
+| **`rh_iff_statPos`** | RH ⇔ `StatPos L` for every `L > 0`: Weil's criterion on functions that need not be even |
+| `cross_of_rh` | RH gives `Cross (log n) (log (n + 1))` for every `n ≥ 2` |
+| **`rh_iff_base_and_cross`** | RH ⇔ `StatPos (log 2)` and `Cross (log n) (log (n + 1))` for every `n ≥ 2` |
+
+How: the thesis's explicit formula on windows (`RiemannHypothesis.Assembly.explicit_formula_windows_weighted`, public in the thesis
+layout; inside the sealed solution of `stability_of_rh` it is private) writes `W_x(f)` of an even window as
+`Σ_ρ m_ρ Re ∫ A_f(w) e^{(ρ−½)w} dw`; on the line each term is `m_ρ C_f(γ)²`, and `C_h² + C_{h″}² − C_{h+h″}² = 2γ² C_h²`
+(`tau_sq_mul_sq`), so the odd form is `Σ_ρ m_ρ γ² C_h(γ)² ≥ 0`. The thesis's definitions equal the sealed `RH.Thesis` ones by `rfl`.
+
+Two files, one equivalence: this file imports the thesis layout and cannot be imported together with `OddSectorTwo.lean` or
+`CrossPairing.lean` (they import the level-three vendor modules, which declare thesis names again). So "RH ⇔ the cross
+inequalities for every `n ≥ 2`" is two theorems: `cross_of_rh` here and `riemannHypothesis_of_cross_two` in `OddSectorTwo.lean`
+(or `rh_iff_base_and_cross` here with `statPos_log_two` there). For this, `LevinsonStep.lean` no longer imports the level-three
+theorem: `RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross` is now declared in `OddSectorTwo.lean` (same name), and the
+general lemmas on odd functions and the pole moments of derivatives are in `LevinsonStep.lean`.
+
 ## Open inputs (the attack points)
 
 1. `Cross (log n) (log (n + 1))` for every `n ≥ 2` (`riemannHypothesis_of_cross_two`). Given the step below it, it is equivalent
@@ -109,8 +135,7 @@ most the prime powers `n` and `n + 1` (by hand).
    the sealed even sector alone, for odd `g`, `g − g(· − r)` is even about `r/2`, so even positivity at the larger level gives
    `W(g) ≥ B(g, g(· − r))`, not `W(g) ≥ 0` (by hand): the two sectors are separate constraints at each level.
 
-Not proved here: that RH implies `StatPos` (Weil's criterion on functions that are not even; the sealed criterion is on even
-windows), so the door's hypotheses are not shown equivalent to RH in Lean.
+RH implies `StatPos` at every length (`RH.LevinsonEquiv.statPos_of_rh`), so the door's hypotheses are equivalent to RH in Lean.
 
 ## The Yang–Mills submission against this step (read, not wired)
 

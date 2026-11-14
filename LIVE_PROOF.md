@@ -4716,3 +4716,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (`crossK_eq`). It rests on `archS_bump`: the Lévy form of the archimedean term for every smooth function on an interval, not only
   even windows. By hand: in `x = e^y` the kernel is `x^{−1/2} d(x − ½ log(1 − x^{−2}) − ψ(x))`, the explicit formula's error measure.
   An identity; the cross inequality itself (overlapping copies) is untouched.
+- The door is an equivalence (Tom: "Keep building"; intake `levinson_step/LevinsonEquiv.lean`, standard axioms):
+  `RH.LevinsonEquiv.rh_iff_statPos`: RH ⇔ the stationary Weil form is nonnegative on every smooth function of compact support, even
+  or not; `oddPos_of_rh`: RH gives the odd sector with its pole term at every level (the thesis's explicit formula on three even
+  windows: for an odd window `g = h′`, `weilS g = (W(h) + W(h″) − W(h + h″))/2 = Σ_ρ m_ρ γ² C_h(γ)²` on the line); `cross_of_rh`:
+  RH gives every cross inequality. So the Levinson door's hypotheses are RH and no more.
