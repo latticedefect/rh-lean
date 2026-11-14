@@ -206,9 +206,17 @@ the open input is not in explicit form. Of `prime_innovation`'s findings only th
     `ramanujan_of_metric`, `RH.LocalWeil.pen_add_photon_nonneg`, `pen_frickeOdd_nonneg`, `pen_orbit_eq` (at one prime the
     pencil Gram of the Hecke orbit is the local Weil form), `RH.Bridge.VisibleZeros.offline_pair_negPlane`,
     `RH.Bridge.KappaRH.visible_on_line_of_κf` (per level);
-  - the negatives: no Gram correspondence between the window form and the level's pencil space, by the Hecke orbit
-    (`pontryagin_index` F), the Fricke-dual orbit (`gram_dual`), the weight aspect (`weight_aspect`), the dual remainder
-    (`2026-10-25_dual_remainder`: the level's far-left zeros) or the Hecke generator (`2026-10-26_hecke_generator`); the bare
+  - the negatives, each for what it tested (receipts reread 2026-11-14). `pontryagin_index` F and `gram_dual`: the recipe
+    `v_i = Σ A_ii(log n) n^{−1/2} B(n)P` with the autocorrelation of the window as weight, on the Hecke orbit and with the
+    Fricke-dual orbit; it is quadratic in the window, so its Gram is quartic and the Weil form quadratic: no test of a Gram
+    linear in the window. `2026-10-26_fricke_parity`: `RH.LocalWeil.FrickeParityGram` (linear, one prime's powers below the
+    window) is false by rank. `2026-10-29_fricke_parity_v2`: free coefficients fit any positive form and a random spectrum
+    fits identically; the fixed linear maps (functional calculus of `T₂`, and `Σ g(s log n) n^{−1/2} T(n)P` over 7-smooth
+    `n`, odd span, no shift) stay at `d ≥ 0.39` with the random control equal or better. `weight_aspect`: the Gross-weighted
+    family sum has conductor `p` and weight 2 and is not the level's own form. `2026-10-25_dual_remainder`: the level's own
+    form is not positive at 5003 (far-left zeros). `2026-10-26_hecke_generator`: the window kernel's generator is not in the
+    Hecke algebra (one level with a window, smoothing past it). Not run: the fixed linear map on every integer of the window
+    with lag 0 at the window's edge, both Fricke sectors, even and odd spans (registered, `2026-11-14_linear_gram`). The bare
     existence of such vectors is equivalent to the index being at most one (`LIVE_PROOF.md` §7.10 L5–L6). The eigenvalue
     features of the form without its pole term are not at `log p^k`, and the index is constant over 1301 window lengths
     (`2026-10-26_kappa_resonance`);
@@ -220,6 +228,6 @@ the open input is not in explicit form. Of `prime_innovation`'s findings only th
   `RH.ConnesVS`: the Connes–van Suijlekom doors that apply `theorem_6_1` are intake only (`wire_connes`, `ground_state_door`).
 - Of the 5 open frozen statements one is false as frozen (`windowRealisation_tower`, §6) and one sealed statement is vacuous
   (`widenCore_of_dilation_galerkin`); neither is on a route.
-- Registered and not run: `2026-11-07_zq_switch`, `2026-11-13_door_births`.
+- Registered and not run: `2026-11-07_zq_switch`, `2026-11-13_door_births`, `2026-11-14_linear_gram`.
 - Not in the intake map: the two folders named in §0.
 

@@ -4743,3 +4743,29 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   position `p_n` changes size and sign, and the `|γ_k|` shrink with the spacing (`0.65` at 0.05, `0.26` at 0.008, `0.20` at
   0.004 over `5 ≤ x < 8`). So "in the middle" and "`|γ_k| ≤ 0.225`" are read off the grid, not the form; "inside the interval" is
   positivity on the span restated. Only the sector signs are the same at both spacings.
+
+### 2026-11-14 — what the Gram negatives tested, and where Gross's matrices sit (Tom: "what about gross matrixs", "did we make a mistake based on what we leanr", "Yes, register it"; no run; proposal `compute/receipts/2026-11-14_linear_gram`)
+- FIX (receipts reread, nothing computed): §7.14 row 23 ("no Gram correspondence", by the Hecke orbit and by the Fricke-dual
+  orbit) rests on `pontryagin_index` F and `gram_dual`. Both use one recipe, `v_i = Σ_n A_ii(log n) n^{−1/2} B(n)P`, with the
+  autocorrelation of the window as the weight ("The recipe is quadratic in g, so one vector per basis function", F). Its Gram is
+  quartic in the window and the Weil form is quadratic, so the two cannot agree on a span whatever the level holds, and the
+  distance reported depends on the basis; the "bil" form of both runs is a comb with the level's coefficients in place of `Λ(n)`,
+  not a Gram. Row 23 stands for that recipe only. The receipts' own verdicts say "the specific candidate"; the row, and the
+  sentence of `dag/STATE.md` §10 written on 2026-11-14, said more, and the state page is corrected.
+- What did test a Gram linear in the window: `fricke_parity` (2026-10-26; `FrickeParityGram`, free coefficients on one prime's
+  powers below the window: false by rank) and `fricke_parity_v2` (2026-10-29; free coefficients fit any positive form and a random
+  spectrum fits identically; the fixed maps, `g(sH₂)P` with its heat and complex-time versions and
+  `Σ g(s log n) n^{−1/2} T(n)P` over 7-smooth `n < N` on the odd span with no shift, stay at `d ≥ 0.39`, the random control equal
+  or better). `hecke_generator` (the kernel's generator against the Hecke algebra) is linear and stands with its own caveats.
+- Gross's matrices in the record: the sealed height Gram `⟨T_m v, T_n v⟩` (`RH.Thesis.DeBruijnBudget.heightGram_posSemidef`,
+  `heightGram_eigen_sq`, `heightGram_photon_sq`; used by no door); the sealed Born–height door
+  (`RH.Thesis.BornHeight.nonempty_construction_iff`, a square plus a positive height on every window, equivalent to RH, the two
+  maps not supplied); intake `RH.YMPositivity.rh_of_brandt_realisations` (maps of windows into Brandt modules whose Gram kernels
+  converge to the Weil kernel give RH; the hypothesis is RH, `rh_iff_gram_gt_seven_halves`); intake `RH.GrossLattice`,
+  `RH.Gross23` (the Gross lattices at `j = 1728` and at 23; used by nothing outside their files).
+- Registered, not run (`linear_gram`): the fixed linear map on every integer of the window, `v_g = Σ_n g(log n − a − L/2) n^{−σ}
+  B(n)P`, for which a pair `(m, n)` sits at lag `log(mn) − (2a + L)`, so that lag 0 is the edge `mn = N` of the level's window
+  (`a = 0`) or the centre `p/4π²` of its functional equation; Eichler Gram, the two Fricke-sector Grams, the pencil form; `P_η`,
+  the trivial row, the photon; even and odd spans; a random-spectrum null. On paper, unchecked: inside the level's window this
+  Gram is `6 Σ_j e(j) Φ_j ⊗ Φ_j`, `e = id * (μχ₋₃) > 0`, a sum of squares of values with no zero in it; the registered
+  prediction is negative.
