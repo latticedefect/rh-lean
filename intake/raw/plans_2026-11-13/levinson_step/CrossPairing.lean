@@ -299,7 +299,170 @@ theorem weilSB_of_disjoint (hu : IsBump a₁ b₁ u) (hv : IsBump a₂ b₂ v) (
   rw [weilS_eq, weilS_eq u, weilS_eq v]
   linear_combination hPole + (1 / 2) * hArch - hComb
 
+/-! ### The kernel form: pole, trivial zeros, primes -/
+
+/-- Exponential moments of the cross-correlation factor: `∫ X(y) e^{cy} dy = (∫ u e^{−cw}) (∫ v e^{cz})`. -/
+lemma integral_crossCorr_exp (hu : IsBump a₁ b₁ u) (hv : IsBump a₂ b₂ v) (c : ℝ) :
+    Integrable (fun y => crossCorr u v y * Real.exp (c * y))
+      ∧ ∫ y, crossCorr u v y * Real.exp (c * y)
+        = (∫ w, u w * Real.exp (-(c * w))) * ∫ z, v z * Real.exp (c * z) := by
+  have huc := hu.continuous
+  have hvc := hv.continuous
+  set H : ℝ → ℝ → ℝ := fun w t => u w * v (w + t) * Real.exp (c * t) with hH
+  have hHc : Continuous (Function.uncurry H) := by
+    simp only [hH]
+    fun_prop
+  have hHs : HasCompactSupport (Function.uncurry H) := by
+    refine HasCompactSupport.intro (K := Set.Icc a₁ b₁ ×ˢ Set.Icc (a₂ - b₁) (b₂ - a₁))
+      (isCompact_Icc.prod isCompact_Icc) fun z hz => ?_
+    simp only [Function.uncurry, hH]
+    rw [Set.mem_prod, not_and_or] at hz
+    by_cases h1 : z.1 ∈ Set.Icc a₁ b₁
+    · have hz2 : z.2 ∉ Set.Icc (a₂ - b₁) (b₂ - a₁) := hz.resolve_left (not_not.mpr h1)
+      rw [Set.mem_Icc, not_and_or, not_le, not_le] at hz2
+      have hv0 : v (z.1 + z.2) = 0 := hv.support _ (by
+        rcases hz2 with h | h
+        · left; linarith [h1.2]
+        · right; linarith [h1.1])
+      rw [hv0]; ring
+    · have hu0 : u z.1 = 0 := hu.support _ (by
+        rw [Set.mem_Icc, not_and_or, not_le, not_le] at h1; exact h1)
+      rw [hu0]; ring
+  have hHi : Integrable (Function.uncurry H) (volume.prod volume) := by
+    rw [← Measure.volume_eq_prod]
+    exact hHc.integrable_of_hasCompactSupport hHs
+  have hinner : ∀ t, ∫ w, H w t = crossCorr u v t * Real.exp (c * t) := by
+    intro t
+    simp only [hH]
+    rw [integral_mul_const]
+    rfl
+  have hMM : (∫ w, u w * Real.exp (-(c * w))) * (∫ z, v z * Real.exp (c * z)) = ∫ w, ∫ t, H w t := by
+    rw [← integral_mul_const]
+    congr 1
+    funext w
+    rw [← integral_const_mul,
+      ← integral_add_right_eq_self (fun z => u w * Real.exp (-(c * w)) * (v z * Real.exp (c * z))) w]
+    congr 1
+    funext t
+    simp only [hH]
+    have he : Real.exp (c * t) = Real.exp (-(c * w)) * Real.exp (c * (w + t)) := by
+      rw [← Real.exp_add]; congr 1; ring
+    rw [add_comm t w, he]
+    ring
+  refine ⟨?_, ?_⟩
+  · have hi := hHi.integral_prod_right
+    refine hi.congr (Filter.Eventually.of_forall fun t => ?_)
+    exact hinner t
+  · rw [hMM, integral_integral_swap hHi]
+    congr 1
+    funext t
+    exact (hinner t).symm
+
+/-- The kernel of the cross pairing at positive lags: the pole `e^{y/2}` minus the trivial zeros
+`e^{−5y/2}/(1 − e^{−2y}) = Σ_{m ≥ 1} e^{−(2m + ½)y}`. -/
+def crossK (y : ℝ) : ℝ := Real.exp (y / 2) - Real.exp (-(5 * y) / 2) / (1 - Real.exp (-2 * y))
+
+lemma crossK_eq {y : ℝ} (hy : 0 < y) :
+    crossK y = Real.exp (1 / 2 * y) + Real.exp (-1 / 2 * y) - 1 / 2 * levyW y := by
+  have hq : 1 - Real.exp (-2 * y) ≠ 0 := by
+    have h := Real.exp_lt_exp.mpr (show -2 * y < 0 by linarith)
+    rw [Real.exp_zero] at h
+    linarith
+  have h5 : Real.exp (-(5 * y) / 2) = Real.exp (-1 / 2 * y) * Real.exp (-2 * y) := by
+    rw [← Real.exp_add]; congr 1; ring
+  have h1 : Real.exp (-y / 2) = Real.exp (-1 / 2 * y) := by congr 1; ring
+  have h2 : Real.exp (y / 2) = Real.exp (1 / 2 * y) := by congr 1; ring
+  unfold crossK levyW
+  rw [h5, h1, h2, div_eq_mul_inv, div_eq_mul_inv]
+  have hinv := inv_mul_cancel₀ hq
+  linear_combination (Real.exp (-1 / 2 * y)) * hinv
+
+/-- The trivial zeros as a series: `e^{−5y/2}/(1 − e^{−2y}) = Σ_{m ≥ 0} e^{−(2(m + 1) + ½) y}` for `y > 0`. -/
+lemma hasSum_trivial {y : ℝ} (hy : 0 < y) :
+    HasSum (fun m : ℕ => Real.exp (-(2 * ((m : ℝ) + 1) + 1 / 2) * y))
+      (Real.exp (-(5 * y) / 2) / (1 - Real.exp (-2 * y))) := by
+  have hq0 : 0 ≤ Real.exp (-2 * y) := (Real.exp_pos _).le
+  have hq1 : Real.exp (-2 * y) < 1 := by
+    have h := Real.exp_lt_exp.mpr (show -2 * y < 0 by linarith)
+    rwa [Real.exp_zero] at h
+  have hg := (hasSum_geometric_of_lt_one hq0 hq1).mul_left (Real.exp (-(5 * y) / 2))
+  have e : (fun m : ℕ => Real.exp (-(2 * ((m : ℝ) + 1) + 1 / 2) * y))
+      = fun m : ℕ => Real.exp (-(5 * y) / 2) * Real.exp (-2 * y) ^ m := by
+    funext m
+    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    congr 1; ring
+  rw [e, div_eq_mul_inv]
+  exact hg
+
+/-- **The cross pairing in kernel form.** For `u` to the left of `v` with disjoint supports,
+`B(u, v) = ∫₀ᴸ (e^{y/2} − e^{−5y/2}/(1 − e^{−2y})) X(y) dy − Σ_n Λ(n) n^{−1/2} X(log n)`, `X` the cross-correlation: the pole, the
+trivial zeros and the primes. Proof path: the cross term of Levinson's step is the explicit formula's kernel read on the
+cross-correlation of the two pieces. -/
+theorem weilSB_of_disjoint_kernel (hu : IsBump a₁ b₁ u) (hv : IsBump a₂ b₂ v) (ha : a₁ ≤ b₁) (hb : a₂ ≤ b₂)
+    (h12 : b₁ < a₂) :
+    weilSB u v = (∫ y in (0:ℝ)..(b₂ - a₁), crossK y * crossCorr u v y)
+      - ∑' n : ℕ, Λ n / Real.sqrt (n : ℝ) * crossCorr u v (Real.log (n : ℝ)) := by
+  have hL : (0:ℝ) ≤ b₂ - a₁ := by linarith
+  have hu' : IsBump a₁ b₂ u := hu.mono le_rfl (by linarith)
+  have hv' : IsBump a₁ b₂ v := hv.mono (by linarith) le_rfl
+  have hab : a₁ < b₂ := by linarith
+  obtain ⟨_, iu⟩ := archS_bump hab hu'
+  obtain ⟨_, iv⟩ := archS_bump hab hv'
+  obtain ⟨_, iuv⟩ := archS_bump hab (hu'.add hv')
+  have hX0u : crossCorr u v 0 = 0 := crossCorr_left_zero hu hv (by linarith)
+  have hX0v : crossCorr v u 0 = 0 := crossCorr_right_zero hu hv h12 le_rfl
+  have h0 : autocorr (fun w => u w + v w) 0 = autocorr u 0 + autocorr v 0 := by
+    rw [autocorr_add hu' hv', hX0u, hX0v]; ring
+  -- the three pieces are integrable on `[0, L]`
+  have iW : IntervalIntegrable (fun y => levyW y * crossCorr u v y) volume 0 (b₂ - a₁) := by
+    have hcomb := (((iuv.sub iu).sub iv).const_mul (-1 / 2 : ℝ))
+    refine hcomb.congr fun y hy => ?_
+    rw [Set.uIoc_of_le hL] at hy
+    have hAy := autocorr_add hu' hv' y
+    rw [crossCorr_right_zero hu hv h12 hy.1.le] at hAy
+    linear_combination (-levyW y) * h0 + (levyW y) * hAy
+  obtain ⟨jp, vp⟩ := integral_crossCorr_exp hu hv (1 / 2)
+  obtain ⟨jm, vm⟩ := integral_crossCorr_exp hu hv (-1 / 2)
+  have hcut : ∀ c : ℝ, (∫ y, crossCorr u v y * Real.exp (c * y))
+      = ∫ y in (0:ℝ)..(b₂ - a₁), crossCorr u v y * Real.exp (c * y) := by
+    intro c
+    rw [intervalIntegral.integral_of_le hL]
+    refine (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => ?_).symm
+    rw [Set.mem_Ioc, not_and_or, not_lt, not_le] at hy
+    rcases hy with hy | hy
+    · rw [crossCorr_left_zero hu hv (by linarith), zero_mul]
+    · rw [crossCorr_far_zero hu hv hy, zero_mul]
+  have hp : poleP v * poleMoment u = ∫ y in (0:ℝ)..(b₂ - a₁), crossCorr u v y * Real.exp (1 / 2 * y) := by
+    rw [← hcut, vp, poleP_eq, poleMoment_eq, mul_comm]
+    congr 2; funext w; congr 2; ring
+  have hm : poleP u * poleMoment v = ∫ y in (0:ℝ)..(b₂ - a₁), crossCorr u v y * Real.exp (-1 / 2 * y) := by
+    rw [← hcut, vm, poleP_eq, poleMoment_eq]
+    congr 2; funext w; congr 2; ring
+  have kp : IntervalIntegrable (fun y => crossCorr u v y * Real.exp (1 / 2 * y)) volume 0 (b₂ - a₁) :=
+    jp.intervalIntegrable
+  have km : IntervalIntegrable (fun y => crossCorr u v y * Real.exp (-1 / 2 * y)) volume 0 (b₂ - a₁) :=
+    jm.intervalIntegrable
+  have kpm : IntervalIntegrable (fun y => crossCorr u v y * Real.exp (1 / 2 * y)
+      + crossCorr u v y * Real.exp (-1 / 2 * y)) volume 0 (b₂ - a₁) := kp.add km
+  have kW : IntervalIntegrable (fun y => 1 / 2 * (levyW y * crossCorr u v y)) volume 0 (b₂ - a₁) :=
+    iW.const_mul _
+  have hK : (∫ y in (0:ℝ)..(b₂ - a₁), crossK y * crossCorr u v y)
+      = (∫ y in (0:ℝ)..(b₂ - a₁), crossCorr u v y * Real.exp (1 / 2 * y))
+        + (∫ y in (0:ℝ)..(b₂ - a₁), crossCorr u v y * Real.exp (-1 / 2 * y))
+        - 1 / 2 * ∫ y in (0:ℝ)..(b₂ - a₁), levyW y * crossCorr u v y := by
+    rw [← intervalIntegral.integral_add kp km, ← intervalIntegral.integral_const_mul,
+      ← intervalIntegral.integral_sub kpm kW]
+    refine intervalIntegral.integral_congr fun y hy => ?_
+    rw [Set.uIcc_of_le hL] at hy
+    rcases eq_or_lt_of_le hy.1 with h | h
+    · rw [← h, hX0u]; ring
+    · rw [crossK_eq h]; ring
+  rw [weilSB_of_disjoint hu hv ha hb h12, hK, hp, hm]
+  ring
+
 end RH.CrossPairing
 
 #print axioms RH.CrossPairing.archS_bump
 #print axioms RH.CrossPairing.weilSB_of_disjoint
+#print axioms RH.CrossPairing.hasSum_trivial
+#print axioms RH.CrossPairing.weilSB_of_disjoint_kernel
