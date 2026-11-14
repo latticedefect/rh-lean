@@ -1,18 +1,18 @@
-# STATE — where the proof stands (2026-11-12)
+# STATE — where the proof stands (2026-11-13)
 
 The one page to read first. It is kept by hand, so every claim names the Lean statement or the generated file it rests on;
-where it and a generated file differ, the generated file wins. Checked on 2026-11-12 against `dag/ROUTES.md` (generated
+where it and a generated file differ, the generated file wins. Checked on 2026-11-13 against `dag/ROUTES.md` (generated
 2026-11-10 at `df10a293`; no file of `Theorems/`, `Definitions/`, `Solutions/`, `Vendor/` has changed since), `dag/INVENTORY.md`
-(generated 2026-11-12) and `compute/INDEX.md`.
+(generated 2026-11-13) and `compute/INDEX.md`. §10 is the reassessment of 2026-11-13: every door read off Lean.
 
 ## 0. The documents: what each one is, and which are current
 
 | document | what it is | current? |
 |---|---|---|
-| `dag/STATE.md` | this page: the live path, what is proved, every route with its door and open input, where the work is | yes (2026-11-12) |
+| `dag/STATE.md` | this page: the live path, what is proved, every route with its door and open input, where the work is | yes (2026-11-13) |
 | `dag/ROUTES.md` | generated from Lean: the live path, every sealed door and its hypotheses, which routes use each statement | yes (DAG unchanged since it was generated) |
 | `dag/INVENTORY.md`, `dag/inventory/*.tsv` | generated: every Lean declaration in `intake/`, sealed or not, folder by folder, with `sorry`, axioms, compile records | yes (`scripts/inventory.py`) |
-| `dag/viewer/index.html`, `dag/graph.jsonl`, `dag/intake_graph.jsonl` | generated: the clickable map of the frozen statements and, marked intake, the theorems of the 85 intake files of 2026-11-07 … 11-11 that compile as modules (`scripts/intake_modules.tsv`; `scripts/intake_graph.py` builds them into `.lake/intake_build/` and reads their dependencies, doors and axioms off Lean) | yes |
+| `dag/viewer/index.html`, `dag/graph.jsonl`, `dag/intake_graph.jsonl` | generated: the clickable map of the frozen statements and, marked intake, the theorems of the 116 intake files of 2026-11-07 … 11-13 that compile as modules; not in the map: `plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean` with its certificate and `plans_2026-11-12/p2_theta/` (each compiled in a build folder of its own, `.lake/intake_build_oddcheck`, `.lake/intake_build_p2`, which `scripts/intake_graph.py` does not search) (`scripts/intake_modules.tsv`; `scripts/intake_graph.py` builds them into `.lake/intake_build/` and reads their dependencies, doors and axioms off Lean) | yes |
 | `compute/INDEX.md` | generated: every receipt and its verdict | yes (`scripts/receipts-index.py`) |
 | `intake/raw/plans_<date>/<folder>/NOTES.md` | the working notes of each intake folder (listed with their folders in `dag/INVENTORY.md` §2) | each as of its last edit; read the Lean beside it |
 | `dag/plans/2026-11-10_wire_routes.md` | the build plan for the routes in intake (order of building) | yes; its route table is merged into §4 here |
@@ -36,7 +36,7 @@ RiemannHypothesis (Mathlib)
        └ n ≥ 3  RH.Stitch.TransferStep.widen_core_ge_three   OPEN, the one statement the root reaches
 ```
 
-`lake build FinalCheck` (as recorded at `df10a293`; nothing it builds has changed since):
+`lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):
 `'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`; every `sorryAx` comes from
 `widen_core_ge_three`.
 
@@ -79,7 +79,7 @@ theorem "hypothesis ⇒ RH" (or `ζ ≠ 0`); its open input is its hypothesis, a
 | Shell | `riemannHypothesis_of_crossBound` (sealed) | above `n = 10¹⁰` the step is one cross-term inequality | `CrossBound n` for `n ≥ 10¹⁰`, and the step for `3 ≤ n < 10¹⁰` | `plans_2026-11-08/widen_shell/` |
 | Lee–Yang / Ruelle | `rh_of_xiIsLeeYangLimit`, `rh_of_leeYang_ising_diagonal`, `rh_of_siteProd_approximants`, `rh_of_primon_stages` (sealed); their Vitali forms (intake) | `ruelle_core` (multivariate Lee–Yang); prime-built stages never converge to `ξ` (`stages_not_tendsto_xi` sealed; coupled: `CoupledNoGo`, intake) | `XiIsLeeYangLimit`, or Vitali's `hbd` (local bounds) + `hseg` (convergence on a segment) | `plans_2026-11-11/vitali_leeyang/`, `plans_2026-11-10/coupled_nogo/`; receipt `leeyang_tied_scale` (inconclusive) |
 | Brandt sites and couplings | `RH.BrandtSites.rh_of_brandtCert_sites`, `rh_of_brandtCert_ferromagnets` (intake) | Ramanujan and the couplings from the sealed certified levels `RH.FillM8` (`11 ≤ q ≤ 293`) | convergence of the Brandt products to `Ξ` (`hbd` + `hseg`). The product's zeros are the Satake angles `(±θ + 2πk)/σ`; over every form at one prime they spread evenly with density growing with the dimension (Sato–Tate, `2026-11-12_born_exact`), so the open input is a choice of forms and scales made without the zeros. The across-primes data (`Euler23`) is unused | `plans_2026-11-11/brandt_sites/` (§ the Satake-angle reading), `plans_2026-11-07/fold_rungs/` |
-| Levinson step (the stationary form) | `RH.OddSectorTwo.riemannHypothesis_of_cross_two`, `RH.LevinsonStep.riemannHypothesis_of_cross` (intake), onto the sealed `stability_iff_rh` | the Weil form on functions that need not be even (`weilS`) is translation invariant, quadratic, equal to the sealed `weilForm` on even windows and the sum of its even and odd sectors; `statPos_iff_cross`: given positivity at length `L` (used on two translated copies), positivity at `L' < 2L` is the Cauchy–Schwarz inequality between the copies; the base: `statPos_log_two`, from the sealed even sector at level 2 and `oddSector_two_ge` (the odd sector at level 2 with its negative pole term, `≥ 0.0489 ∫g²`, `door_h3_level_two`'s proof restated for functions) | `Cross (log n) (log (n + 1))` for every `n ≥ 2` (the step in both sectors, RH-strength), the door's only open input; RH gives every one of them (`RH.LevinsonEquiv.cross_of_rh`, `rh_iff_statPos`: RH ⇔ the stationary form is nonnegative at every length), so the door is an equivalence. Between pieces that do not overlap the pairing is explicit (`RH.CrossPairing.weilSB_of_disjoint_kernel`): the cross-correlation `X` of the two pieces against `e^{y/2} − e^{−5y/2}/(1 − e^{−2y})` (pole, trivial zeros) minus `Σ Λ(n)n^{−1/2}X(log n)`. The run shows the two sectors bound the prime weights from the two sides: too much weight is lost in the even sector, too little or a missing prime in the odd sector | `plans_2026-11-13/levinson_step/`; receipt `2026-11-04_weil_levinson` |
+| Levinson step (the stationary form) | `RH.OddSectorTwo.riemannHypothesis_of_cross_two`, `RH.LevinsonStep.riemannHypothesis_of_cross` (intake), onto the sealed `stability_iff_rh` | the Weil form on functions that need not be even (`weilS`) is translation invariant, quadratic, equal to the sealed `weilForm` on even windows and the sum of its even and odd sectors; `statPos_iff_cross`: given positivity at length `L` (used on two translated copies), positivity at `L' < 2L` is the Cauchy–Schwarz inequality between the copies; the base: `statPos_log_two`, from the sealed even sector at level 2 and `oddSector_two_ge` (the odd sector at level 2 with its negative pole term, `≥ 0.0489 ∫g²`, `door_h3_level_two`'s proof restated for functions) | `Cross (log n) (log (n + 1))` for every `n ≥ 2` (the step in both sectors, RH-strength), the door's only open input; RH gives every one of them (`RH.LevinsonEquiv.cross_of_rh`, `rh_iff_statPos`: RH ⇔ the stationary form is nonnegative at every length), so the door is an equivalence. Between pieces that do not overlap the pairing is explicit (`RH.CrossPairing.weilSB_of_disjoint_kernel`): the cross-correlation `X` of the two pieces against `e^{y/2} − e^{−5y/2}/(1 − e^{−2y})` (pole, trivial zeros) minus `Σ Λ(n)n^{−1/2}X(log n)`. The runs show the two sectors bound the prime weights from the two sides: too much weight is lost in the even sector, too little or a missing prime in the odd sector (`weil_levinson`; in exact arithmetic at every integer `≤ 24`, `2026-11-13_prime_innovation`, the only one of its findings that is the same at both spacings) | `plans_2026-11-13/levinson_step/`; receipts `2026-11-04_weil_levinson`, `2026-11-13_prime_innovation` |
 | Yang–Mills positivity | `RH.YMPositivity.rh_iff_weilKernel`, `rh_of_brandt_realisations` (intake) | the Weil kernel is positive at levels `≤ 7/2`; `RH.YMDictionary.finite_massGap` on any `BrandtTower` | realisations whose Gram kernels converge to the Weil kernel above `7/2` (equivalent to RH); `BrandtTower` instances now exist for the 58 certified levels (`RH.CertTower.tower`, intake `plans_2026-11-12/brandt_tower/`; `T 2` certified, odd `T ℓ` a stand-in) with the mass gap at 2 (`cert_massGap_two`); missing: Brandt matrices at odd primes, Ramanujan at every prime | `plans_2026-11-11/ym_positivity/`, `ym_dictionary/` |
 | Born–height | `RH.Thesis.BornHeight.nonempty_construction_iff` (sealed) | — | a `Construction`: the Weil form as a Born square (Gross–Waldspurger) plus a positive height (Gross–Zagier) on every window | `plans_2026-10-31/ricci/` |
 | Poincaré form of the step | `riemannHypothesis_of_widen_core`, `widen_core_two` (sealed); `MagicMap`, `WireGolden` (intake) | — | `−rungMass n ‖g‖² ≤ nearEnergy + combEnergy` at `n ≥ 3` | `plans_2026-11-07/zq_switch/`, `plans_2026-11-10/wire_golden/` |
@@ -134,7 +134,7 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
 ## 8. The numbers
 
 Sealed DAG: 4,134 frozen statements; 110 doors; 62 equivalences with RH; 5 open; 70 statements on the root's path; 3,266 used by no
-route (`dag/ROUTES.md`). Intake: 23,800 Lean files, 254,845 declarations, of which 5,748 are sealed nodes, 3,633 vendored helpers
+route (`dag/ROUTES.md`). Intake: 24,154 Lean files, 257,037 declarations, of which 5,748 are sealed nodes, 3,633 vendored helpers
 (compiled in `lake build`, not nodes) and the rest intake only (`dag/INVENTORY.md`).
 
 ## 9. Where the proof could move (each is one step, none is RH)
@@ -151,3 +151,40 @@ route (`dag/ROUTES.md`). Intake: 23,800 Lean files, 254,845 declarations, of whi
 - **The odd sector with its pole term:** proved at level 2 (`RH.OddSectorTwo.oddSector_two_ge`, margin `0.0489`; the Levinson door's base, `plans_2026-11-13/levinson_step/`). Above level 2 it is inside the cross inequalities; in the run `weil_levinson` a lowered or missing prime weight is lost in the odd sector first. The odd sector without its pole term at `11/5` (`odd_prime_two/`, margin `7/1000`) does not cover the pole term's sharp bound (`0.0206` there).
 - **Lee–Yang:** the tied-scale construction now solved to `M = 8` (`2026-11-12_leeyang_tied_scale_m7`, positive by the old rule; it uses
   the zeros, so it is no route); still open: a ferromagnet sequence built from the primes without the zeros (a tapered sampled kernel untested).
+
+## 10. Reassessment (2026-11-13): every door, sealed and intake, read off Lean
+
+Read: the 110 sealed doors and 62 equivalences of `dag/ROUTES.md` §2–§3, the 87 intake doors and equivalences of
+`dag/intake_graph.jsonl`, each with its hypotheses. Run: `lake build` (passes), `lake build FinalCheck` (the line in §1),
+`forbidden-scan`, `lock-check`, `mk_roots`, `receipts-index` (all clean).
+
+**No door concluding RH has its hypotheses proved.** The one with no hypothesis, `RH.RungRoute.riemannHypothesis_of_rungMap_all`
+(intake), carries `sorryAx`; every other one's hypothesis is RH-strength or more. The sealed statements `ζ s ≠ 0` without such a
+hypothesis are about places with no nontrivial zero for elementary reasons: `Re s ≤ 0`, `Re s = 0`, real `s` in `(0, 1)`, the
+negative odd integers.
+
+**The open inputs are of five kinds** (a door is listed by what it still needs, not by its name):
+
+| kind | the doors | proved inside it | what stops it |
+|---|---|---|---|
+| 1. Positivity of `ζ`'s Weil form at every level, in some coordinates | the live path (`widen_core_ge_three`); `PFLevel n`, `n ≥ 4`; the shell (`CrossBound` and the steps below `10¹⁰`); no null vector; the Poincaré form; magic certificates (`WeilMagic2/E/P`, `RungMagic`); `PFMat`; `BanachWiden`; a representing measure or density (`NaturalOfMeasure`); the `Window` doubles (square, Krein, photon), `Throat`; `WeilRR`; Hodge, natural and tower-limit realisations; the Born–height `Construction`; the sectors (`EvenSectorPositive` alone gives RH, sealed `riemannHypothesis_of_evenSector'`); the Yang–Mills kernel; the Levinson `Cross` | the whole form at levels `≤ 7/2` (sealed); the odd sector at level 2 (intake) | the margins: `λ(3) = 9.45·10⁻⁴`, `λ(4) ≈ 10⁻⁷`, `λ(5) ≈ 3·10⁻¹²` (§3, measured; the counting heuristic in `2026-11-13_door_births/proposal.md` gives one new near-null direction per sector per unit of `x`). A certificate per level does not become the step, and no inequality implying the step has survived (§7) |
+| 2. The same for another `L`-function, plus its explicit formula | `ℚ(i)` (`PFLevelK n`, `n ≥ 6`, and `ExplicitFormulaChi`); `ℚ(√−3)` (`PFLevelE n`, `n ≥ 3`, and `WeilCriterionE`); `GoldenRH`; the photon towers (`regularizedL`) | `ℚ(i)` to level 5, `ℚ(√−3)` to level 2 (intake) | the same margins, later (`λK` falls from 1.51 to `1.7·10⁻⁴` over levels 3–12); each asks for RH and a GRH together |
+| 3. Functions with zeros on a line or circle converging to `ξ` (Hurwitz) | Lee–Yang, Ising, primon, site products (`XiIsLeeYangLimit`, `hconv`); de Bruijn sequences; real-rooted polynomials; Brandt sites; Toeplitz and Connes–van Suijlekom ground states (H2, H3, `hconv`); the P2 theta chain (G2, G3, G5); the Vitali forms (`hbd`, `hseg`) | Ruelle's theorem; H1; G1, G4; the door's level 2 | no sequence built from the primes without the zeros is known to converge: prime-built stages do not (`stages_not_tendsto_xi`, `CoupledNoGo`), the hard-window G2 fails, the Brandt products spread by Sato–Tate |
+| 4. The zeros' location restated | the strip, `RungMap`, `RungDefinite`, Li, Jensen, `Λ ≤ 0`, resonances at `¼`, Casimir, a self-adjoint operator with the zeros as spectrum, Mertens, `Re ξ′/ξ ≥ 0`, the twisted bound, the fold step and abscissa | — | nothing to compute with: each hypothesis is RH said again |
+| 5. Arithmetic geometry not in Lean | Weil–Eichler (Eichler–Shimura mod `ℓ`), `HeckeMatch` (three theorems with `sorryAx`), the cascade and curve tower | Weil for curves (sealed) | the objects (`X₀(q)` mod `ℓ` as a scheme) are not formalised |
+
+**What 2026-11-13 added.** The Levinson route is a new coordinate for kind 1: RH ⇔ the base and every `Cross (log n) (log (n + 1))`
+(`rh_iff_base_and_cross`), the base proved. It is not closer to a proof than the live path: `Cross` at `n` is the step in both
+sectors, where the live path needs the even sector only; and the explicit kernel (`weilSB_of_disjoint_kernel`) holds for pieces
+that do not overlap, while the two copies in `Cross (log n) (log (n + 1))` overlap on `log (n²/(n + 1))` of their length `log n`, so
+the open input is not in explicit form. Of `prime_innovation`'s findings only the sector signs are the same at both spacings
+(its RESULTS, "After the run"); "in the middle" and "`|γ_k| ≤ 0.225`" are read off the grid.
+
+**Loose in the record.**
+- 3,266 of the 3,962 frozen statements that are not doors are used by no route (`dag/ROUTES.md` §4), among them all 56 of
+  `RH.ConnesVS`: the Connes–van Suijlekom doors that apply `theorem_6_1` are intake only (`wire_connes`, `ground_state_door`).
+- Of the 5 open frozen statements one is false as frozen (`windowRealisation_tower`, §6) and one sealed statement is vacuous
+  (`widenCore_of_dilation_galerkin`); neither is on a route.
+- Registered and not run: `2026-11-07_zq_switch`, `2026-11-13_door_births`.
+- Not in the intake map: the two folders named in §0.
+

@@ -4739,3 +4739,7 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Per step every `|γ_k| ≤ 0.225` from lag 3 on, each block keeps 87–95% of the margin. Post hoc: for `5 ≤ n ≤ 11` the blocks at
   integers lose about twice the margin of the blocks at half-integers, the composites 6 and 10 included; no contrast from 12 on.
   Not established: `h_n` against the level reached as a designed scan; anything independent of the bump and the spacing.
+  Checked the same day between the two spacings (RESULTS, "After the run"): the half-widths differ by a factor 2 to 27, the
+  position `p_n` changes size and sign, and the `|γ_k|` shrink with the spacing (`0.65` at 0.05, `0.26` at 0.008, `0.20` at
+  0.004 over `5 ≤ x < 8`). So "in the middle" and "`|γ_k| ≤ 0.225`" are read off the grid, not the form; "inside the interval" is
+  positivity on the span restated. Only the sector signs are the same at both spacings.

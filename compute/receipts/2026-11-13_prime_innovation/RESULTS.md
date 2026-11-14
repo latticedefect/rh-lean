@@ -110,6 +110,16 @@ Upper end closed by the even sector and lower end by the odd sector at 23 of 23 
   integer blocks are 39% of the lags from `log 5` on and carry 50% of the loss. Two composites below 12 and a contrast that
   fades: an observation to test, not a finding.
 
+* The two spacings against each other (2026-11-13, at the reassessment; from the stored `rows` and `g`):
+  the half-width, the position and the per-step coefficients are not stable between spacing 0.008 and 0.004, so they are
+  quantities of the discretisation, not of the form. `h_n(0.004)/h_n(0.008)` is `2.3` at `n = 2`, `7.3` at 3, `17.6` at 5,
+  `26.7` at 7, `24.1` at 12 (15 common positions; the finer spacing has the wider interval). The position `p_n` changes
+  size and sign: `n = 5`: `−0.112` against `+0.245`; `n = 10`: `+0.391` against `+0.065`; `n = 12`: `+0.014` against
+  `−0.127`. The largest `|γ_k|` over `5 ≤ x < 8` is `0.412, 0.649, 0.256, 0.199` at spacing `0.1, 0.05, 0.008, 0.004`:
+  the coefficients shrink as the spacing does, so "every `|γ_k| ≤ 0.225`" says the grid is fine, not that the step has
+  room. What does not depend on the spacing: the true weight is inside its interval (this is positivity of `ζ`'s form on
+  the span, restated, nothing more), and the even sector closes the top and the odd the bottom at both spacings.
+
 ## Not established
 The dependence of `h_n` on the level the window reaches (three values at `n = 5`, from three spacings, not a designed scan); the
 contrast between integers and half-integers beyond `n = 11`; anything above level 25 or at a spacing below 0.004; any statement
