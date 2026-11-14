@@ -1841,6 +1841,7 @@ One chain, OpenAI's shape, Tom's parts. Each link carries its status. Read this 
       │     photon the one negative direction); a pencil-Gram realisation of the window form would give κ ≤ 1 from
       │     Deligne alone. Tested 10-24 night (pontryagin_index/): κ as RH predicts everywhere, pencil Π₁ confirmed,
       │     but no Gram correspondence between the two; the archimedean term is absent on the level side (W1)   TESTED, NEG
+      │     (2026-11-14: the recipe tested was quadratic in the window, so the NEG is for that recipe only; §8 2026-11-14)
       └─► THE OPEN INPUT (unchanged): the forward levels are eventually zero-free on compacts of Re s > θ,
             uniformly in the level. Inside the front this equals L(η)'s zero-freeness (pinning), so a closing
             theorem must come from the structure shared by all levels (θ_S^c > 0 and log-concave at every
@@ -3128,7 +3129,7 @@ established tonight or corrected tonight.
 | 20 ★ | κ exceeds its RH value | ⟺ | the comb is truncated short of the test functions' reach (doubled windows with the level's comb: κ = 2–8) | C | `pontryagin_index` D |
 | 21 ★ | the pencil polynomial `1 − tx + nx²` | = | the generating function `Σ_k p_k(t,n) x^{k−2}` of the Eichler–Selberg weight-k elliptic weights; its positive range `t² < 4n` = Ramanujan; weight 1 is outside it (`p₁ ≡ 0`) | C exact (k ≤ 60), trace formula 240/240 | `weight_aspect` (1) |
 | 22 ★ | the Gross-weighted family sum `Σ_f w_f W_{L(f)}` | ≠ | the level's own explicit formula; it has conductor p and is not W_η (the wrong comparison of the night) | C, N | `weight_aspect` (2), corrected §7.12.10 |
-| 23 ★ | the level's pencil Π₁ space and the window form's Π₁ structure | have | the same index and the same ghost but **no Gram correspondence**: not with the Hecke orbit of `P_η`, not with the Fricke-dual orbit at the shifted frequency `log(m/N₀)` (distance to `Q_η` 0.88–1.00; the dual part indefinite and fitted away) | C, N | `pontryagin_index` F; `gram_dual` |
+| 23 ★ | the level's pencil Π₁ space and the window form's Π₁ structure | have | the same index and the same ghost but **no Gram correspondence**: not with the Hecke orbit of `P_η`, not with the Fricke-dual orbit at the shifted frequency `log(m/N₀)` (distance to `Q_η` 0.88–1.00; the dual part indefinite and fitted away). 2026-11-14: both runs used the recipe `v_i = Σ A_ii(log n) n^{−1/2} B(n)P`, quadratic in the window, so the row holds for that recipe only; linear recipes were tested in `fricke_parity` and `fricke_parity_v2` (§8 2026-11-14) | C, N | `pontryagin_index` F; `gram_dual` |
 | 24 | the local Euler factor `1 − a p^{−s} + p^{1−2s}`, `a² ≤ 4p` | has | both roots on `|p^{½−s}| = 1`; finite products Lee–Yang; GraphRH at every level | T | `PhotonRenorm.heckePoly_ne_zero`, `LeeYangPrimes`, `GraphRH` |
 | 25 | the level determinant `det(I − uB_q + qu²)` | = | the product of pencils (Bowen–Lanford); its Plücker relations hold identically (rank one), excluding nothing | T | `BowenLanford`, `Corner.collective_plucker` |
 | 26 | off-line zeros of finite symmetric levels | are | collided pairs (an L zero next to a Ward zero of E) above the front, returning to the line as p grows (12/16 → 14/16 → 16/16) | C | `PHOTON_RESULTS.md` l.100–119, §7.12.5 |
@@ -3184,7 +3185,8 @@ remainder), and the finite statement "κ ≤ 1 of the level's form on windows be
 is a theorem; the two are joined by one missing classical piece, the residue theorem on `Λ_S` over a rectangle with the
 tail bound against the visible part (L3 proper). At one prime the Weil form is literally the pencil Gram of the Hecke
 orbit; across primes no Gram realisation of the window form has survived measurement (direct orbit, dual orbit at either
-frequency or weighting), and the bare existential is Cholesky-equivalent to positivity. The Sage of the night is in
+frequency or weighting; 2026-11-14: these were all the recipe quadratic in the window, see §8 2026-11-14), and the bare
+existential is Cholesky-equivalent to positivity. The Sage of the night is in
 `research/sage_2026-10-24/` (nine runs), each with a RESULTS.md and each recorded in §8.
 
 **7.12.14 L3, the level's own explicit formula, built in Lean (2026-10-24 ~23:50 to 2026-10-25 ~00:50; Tom: "so build L3 the
