@@ -4709,3 +4709,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (`door_h3_level_two`'s proof of `oddBound_two` restated for a function, joined to the stationary form through the even
   antiderivative); with the sealed even sector, `statPos_log_two`; so `riemannHypothesis_of_cross_two`: the cross inequalities for
   every `n ≥ 2` give RH with nothing else assumed. A base: below the wall, the open content is unchanged.
+- The cross term between pieces that do not overlap, explicit (Tom: "Yes, do that"; intake `levinson_step/CrossPairing.lean`,
+  standard axioms): `RH.CrossPairing.weilSB_of_disjoint_kernel`: for `u` to the left of `v`, with `X(y) = ∫ u(w) v(w + y) dw`,
+  `B(u, v) = ∫₀ᴸ (e^{y/2} − e^{−5y/2}/(1 − e^{−2y})) X(y) dy − Σ Λ(n) n^{−1/2} X(log n)`: the pole, the trivial zeros
+  (`Σ_{m≥1} e^{−(2m+½)y}`, `hasSum_trivial`) and the primes; the Lévy weight's first term cancels the pole's `e^{−y/2}`
+  (`crossK_eq`). It rests on `archS_bump`: the Lévy form of the archimedean term for every smooth function on an interval, not only
+  even windows. By hand: in `x = e^y` the kernel is `x^{−1/2} d(x − ½ log(1 − x^{−2}) − ψ(x))`, the explicit formula's error measure.
+  An identity; the cross inequality itself (overlapping copies) is untouched.

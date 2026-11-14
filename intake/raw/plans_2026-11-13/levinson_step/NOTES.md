@@ -73,6 +73,30 @@ lags the level-`L` hypothesis does not constrain together with the overlap. In L
 positive; the comb × 0.99 and the missing prime 5 are lost in the odd sector with the even sector still positive. The sealed live
 path (`widen_core_ge_three`) is the even sector alone; the odd sector appears in this door as `OddPos 3` and inside `Cross`.
 
+## The cross term, explicit (`CrossPairing.lean`, namespace `RH.CrossPairing`)
+
+Tom 2026-11-13: "Yes, do that" (to: put the cross pairing's explicit form, pole, trivial zeros, primes, into Lean). Compiled by
+`test_h3.sh` (`CrossPairing.out`: no errors, no warnings, standard axioms); a row of `scripts/intake_modules.tsv`.
+
+| theorem | statement |
+|---|---|
+| **`archS_bump`** | for every smooth `f` supported in `[a, b]`: `(1/π) ∫₀^∞ (C_f² + S_f²) k = archPair (b − a) (2A_f)`, the Lévy form `c_L · 2A_f(0) + ½ ∫₀ᴸ w(y)(2A_f(0) − 2A_f(y)) dy` of the door, now without evenness (the even part by `ArchLevy`'s `arch_eq_archPair`, the odd part through its even antiderivative, `archS_odd`; `A_f = A_{even} + A_{odd}`, `autocorr_sector`; translation) |
+| `weilSB_of_disjoint` | `u` supported in `[a₁, b₁]`, `v` in `[a₂, b₂]`, `b₁ < a₂`, `X(y) = ∫ u(w) v(w + y) dw`, `L = b₂ − a₁`: `B(u, v) = M₊(u)M₋(v) + M₊(v)M₋(u) − ½ ∫₀ᴸ w(y) X(y) dy − Σ_n Λ(n) n^{−1/2} X(log n)` |
+| `integral_crossCorr_exp` | `∫ X(y) e^{cy} dy = (∫ u e^{−cw})(∫ v e^{cz})`: the pole moments are the exponential moments of `X` at `c = ±½` |
+| `crossK_eq`, `hasSum_trivial` | at `y > 0`: `e^{y/2} + e^{−y/2} − ½ w(y) = e^{y/2} − e^{−5y/2}/(1 − e^{−2y})` (the first term of the Lévy weight cancels the pole's `e^{−y/2}`), and `e^{−5y/2}/(1 − e^{−2y}) = Σ_{m ≥ 1} e^{−(2m + ½)y}` |
+| **`weilSB_of_disjoint_kernel`** | `B(u, v) = ∫₀ᴸ (e^{y/2} − e^{−5y/2}/(1 − e^{−2y})) X(y) dy − Σ_n Λ(n) n^{−1/2} X(log n)` |
+
+Reading (by hand, not in Lean): with `x = e^y` the kernel is `x^{−1/2} d(x − ½ log(1 − x^{−2}) − ψ(x))`, the smooth part of von
+Mangoldt's explicit formula minus the prime counting measure. So the pairing of two pieces that do not overlap is their
+cross-correlation integrated against the explicit formula's error measure; each term is a pairing of a functional of the left
+piece with a functional of the right piece (the pole: `M₋(u) M₊(v)`; the `m`-th trivial zero: `(∫ u e^{(2m+½)w})(∫ v e^{−(2m+½)z})`;
+a prime power `n`: the left piece against the right piece shifted by `log n`).
+
+What it does not cover: in `Cross L L'` the two copies overlap, and on the overlap the diagonal of the form (`k(0)` and the
+Lévy singularity at lag 0) enters. The formula applies to the parts with disjoint supports, e.g. the left end `[0, L' − L)`
+against the right end `(L, L']`: for the step `n → n + 1` their lags lie in `(log(n²/(n + 1)), log(n + 1)]`, which holds at
+most the prime powers `n` and `n + 1` (by hand).
+
 ## Open inputs (the attack points)
 
 1. `Cross (log n) (log (n + 1))` for every `n ≥ 2` (`riemannHypothesis_of_cross_two`). Given the step below it, it is equivalent
