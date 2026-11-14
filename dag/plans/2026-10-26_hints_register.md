@@ -192,7 +192,7 @@ with p (cosine λ_min −1.66, −0.28, −0.0072 at N = 46, 185, 463)".
 - Points at: the photon (Eisenstein line, `σ₁(n)`) as the one negative direction balancing the prime comb; the pole as the
   one ghost of the Weil form.
 - Status: **TOUCHED** — `pontryagin_index` (TEST: κ = 1 for ζ, 0 for η, the ghost is the mirror mode `cosh(w/2)` = the pole; the
-  pencil Π₁'s ghost is the photon); (F) NEG (no Gram correspondence; 2026-11-14: for the recipe quadratic in the window only, as `gram_dual`, see `LIVE_PROOF.md` §8 2026-11-14); `gram_dual` NEG; `hecke_generator` NEG (the photon's pencil
+  pencil Π₁'s ghost is the photon); (F) NEG (no Gram correspondence; 2026-11-14: for the recipe quadratic in the window only, as `gram_dual`, see `LIVE_PROOF.md` §8 2026-11-14; the linear map on every integer of the window, `linear_gram` 2026-11-14, is NEG too); `gram_dual` NEG; `hecke_generator` NEG (the photon's pencil
   mass is ≈ 500× too light to be the pole). Run 2026-10-26 (C1): the ghost is the mirror mode at every window length, the negative
   eigenvector of ζ overlapping cosh(u/2) with cos ≥ 0.984 (≥ 0.9999 by L ≈ 4–5) and λ₁ = −R_pole·Φ, Φ ∈ [0.906, 0.99999]; the arch alone
   adds one negative square per unit L and the true comb cancels all six to ~1e−60 (RH-strength cancellation, not a per-prime mechanism);

@@ -1,0 +1,34 @@
+start 2026-11-14 14:06:59 EST
+[rows p=5003     0.9s] H = 418 classes, window N = 46, NMAX = 23200, NCOL = 60
+[rows p=5003     2.0s] CM cells [199, 402, 404] (optimal embeddings, units: [(199, 2, 2), (402, 2, 2), (404, 2, 2)])
+[rows p=5003     2.0s] Eichler mass sum 1/u_a = 2501/12, (p-1)/24 = 2501/12, equal: True
+[rows p=5003     2.0s] theta series of the pair (402, 199) done
+[rows p=5003     2.0s] theta series of the pair (402, 402) done
+[rows p=5003     2.0s] theta series of the pair (199, 199) done
+[rows p=5003     2.0s] theta series of the pair (404, 402) done
+[rows p=5003     2.0s] theta series of the pair (404, 404) done
+[rows p=5003     2.0s] theta series of the pair (404, 199) done
+[rows p=5003     5.1s] check columns done (1251 theta series to n = 60)
+[rows p=5003     5.2s] wrote compute/receipts/2026-11-14_linear_gram/data/rows_5003.npz
+[rows p=20021     4.4s] H = 1669 classes, window N = 185, NMAX = 374600, NCOL = 0
+[rows p=20021     9.8s] CM cells [25, 32, 1209] (optimal embeddings, units: [(25, 2, 2), (32, 2, 2), (1209, 2, 2)])
+[rows p=20021     9.8s] Eichler mass sum 1/u_a = 5005/6, (p-1)/24 = 5005/6, equal: True
+[rows p=20021    10.1s] theta series of the pair (25, 25) done
+[rows p=20021    10.2s] theta series of the pair (1209, 25) done
+[rows p=20021    10.2s] theta series of the pair (1209, 1209) done
+[rows p=20021    10.2s] theta series of the pair (1209, 32) done
+[rows p=20021    10.2s] theta series of the pair (32, 32) done
+[rows p=20021    10.2s] theta series of the pair (32, 25) done
+[rows p=20021    10.8s] wrote compute/receipts/2026-11-14_linear_gram/data/rows_20021.npz
+[rows p=50021    16.5s] H = 4169 classes, window N = 463, NMAX = 214419, NCOL = 0
+[rows p=50021    30.2s] CM cells [927, 928, 1609] (optimal embeddings, units: [(927, 2, 2), (928, 2, 2), (1609, 2, 2)])
+[rows p=50021    30.2s] Eichler mass sum 1/u_a = 12505/6, (p-1)/24 = 12505/6, equal: True
+[rows p=50021    30.4s] theta series of the pair (927, 927) done
+[rows p=50021    30.4s] theta series of the pair (928, 928) done
+[rows p=50021    30.4s] theta series of the pair (1609, 1609) done
+[rows p=50021    30.4s] theta series of the pair (1609, 927) done
+[rows p=50021    30.4s] theta series of the pair (1609, 928) done
+[rows p=50021    30.4s] theta series of the pair (928, 927) done
+[rows p=50021    30.7s] wrote compute/receipts/2026-11-14_linear_gram/data/rows_50021.npz
+rows exit 0
+end 2026-11-14 14:07:57 EST

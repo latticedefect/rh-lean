@@ -215,8 +215,12 @@ the open input is not in explicit form. Of `prime_innovation`'s findings only th
     `n`, odd span, no shift) stay at `d ≥ 0.39` with the random control equal or better. `weight_aspect`: the Gross-weighted
     family sum has conductor `p` and weight 2 and is not the level's own form. `2026-10-25_dual_remainder`: the level's own
     form is not positive at 5003 (far-left zeros). `2026-10-26_hecke_generator`: the window kernel's generator is not in the
-    Hecke algebra (one level with a window, smoothing past it). Not run: the fixed linear map on every integer of the window
-    with lag 0 at the window's edge, both Fricke sectors, even and odd spans (registered, `2026-11-14_linear_gram`). The bare
+    Hecke algebra (one level with a window, smoothing past it). `2026-11-14_linear_gram`: the fixed linear map on every integer
+    of the window (`v_g = Σ g(log n − a − L/2) n^{−σ} B(n)P`, lag 0 at the window's edge or at the centre of the functional
+    equation; Eichler, Fricke-sector and pencil forms; `η` row, trivial row, photon; even and odd spans; 5003, 20021, 50021) is
+    NEG: every distance is `≥ 0.44`, it rises with the level for the `η` row, the form it gives resembles the archimedean term
+    and is orthogonal to the comb, and a random spectrum does as well from 20021 on. Post hoc, same receipt: the photon's Gram
+    at exponent `3/2` is the pole term in the limit (distance `0.39, 0.18, 0.083` at the three levels). The bare
     existence of such vectors is equivalent to the index being at most one (`LIVE_PROOF.md` §7.10 L5–L6). The eigenvalue
     features of the form without its pole term are not at `log p^k`, and the index is constant over 1301 window lengths
     (`2026-10-26_kappa_resonance`);
@@ -228,6 +232,6 @@ the open input is not in explicit form. Of `prime_innovation`'s findings only th
   `RH.ConnesVS`: the Connes–van Suijlekom doors that apply `theorem_6_1` are intake only (`wire_connes`, `ground_state_door`).
 - Of the 5 open frozen statements one is false as frozen (`windowRealisation_tower`, §6) and one sealed statement is vacuous
   (`widenCore_of_dilation_galerkin`); neither is on a route.
-- Registered and not run: `2026-11-07_zq_switch`, `2026-11-13_door_births`, `2026-11-14_linear_gram`.
+- Registered and not run: `2026-11-07_zq_switch`, `2026-11-13_door_births`.
 - Not in the intake map: the two folders named in §0.
 

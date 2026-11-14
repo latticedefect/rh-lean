@@ -4746,7 +4746,7 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   0.004 over `5 ≤ x < 8`). So "in the middle" and "`|γ_k| ≤ 0.225`" are read off the grid, not the form; "inside the interval" is
   positivity on the span restated. Only the sector signs are the same at both spacings.
 
-### 2026-11-14 — what the Gram negatives tested, and where Gross's matrices sit (Tom: "what about gross matrixs", "did we make a mistake based on what we leanr", "Yes, register it"; no run; proposal `compute/receipts/2026-11-14_linear_gram`)
+### 2026-11-14 — what the Gram negatives tested, where Gross's matrices sit, and the linear Gram run (Tom: "what about gross matrixs", "did we make a mistake based on what we leanr", "Yes, register it", "Yes, fix and run"; receipt `compute/receipts/2026-11-14_linear_gram`)
 - FIX (receipts reread, nothing computed): §7.14 row 23 ("no Gram correspondence", by the Hecke orbit and by the Fricke-dual
   orbit) rests on `pontryagin_index` F and `gram_dual`. Both use one recipe, `v_i = Σ_n A_ii(log n) n^{−1/2} B(n)P`, with the
   autocorrelation of the window as the weight ("The recipe is quadratic in g, so one vector per basis function", F). Its Gram is
@@ -4765,9 +4765,33 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   maps not supplied); intake `RH.YMPositivity.rh_of_brandt_realisations` (maps of windows into Brandt modules whose Gram kernels
   converge to the Weil kernel give RH; the hypothesis is RH, `rh_iff_gram_gt_seven_halves`); intake `RH.GrossLattice`,
   `RH.Gross23` (the Gross lattices at `j = 1728` and at 23; used by nothing outside their files).
-- Registered, not run (`linear_gram`): the fixed linear map on every integer of the window, `v_g = Σ_n g(log n − a − L/2) n^{−σ}
+- Registered (`linear_gram`; run the same day, next item): the fixed linear map on every integer of the window, `v_g = Σ_n g(log n − a − L/2) n^{−σ}
   B(n)P`, for which a pair `(m, n)` sits at lag `log(mn) − (2a + L)`, so that lag 0 is the edge `mn = N` of the level's window
   (`a = 0`) or the centre `p/4π²` of its functional equation; Eichler Gram, the two Fricke-sector Grams, the pencil form; `P_η`,
   the trivial row, the photon; even and odd spans; a random-spectrum null. On paper, unchecked: inside the level's window this
   Gram is `6 Σ_j e(j) Φ_j ⊗ Φ_j`, `e = id * (μχ₋₃) > 0`, a sum of squares of values with no zero in it; the registered
   prediction is negative.
+- NEG (`linear_gram`, receipt `compute/receipts/2026-11-14_linear_gram/`, run the same day on Tom's "Yes, fix and run"; proposal
+  f9fe2a52 and script 7ddc18e9 committed before the run; Sage theta-series rows and numpy, by the session, no agent): **no Gross
+  Gram of level vectors linear in the window reproduces the pole-free Weil form.** `η` row against `Q_η`: `d = 0.49 … 0.82` over
+  16 candidates, two spans, three levels (Tom's rule of 2026-10-29: NEG at `d ≥ 0.1`); the smallest, `0.493`, is `𝒢⁺`, σ = 1/2,
+  a = 0, on the sine span at 5003. Trivial row and photon against `Q_Z₀`, `Q_ζ`: `0.44 … 1.00`, the smallest with a negative
+  scalar (the photon's rank one against the form's negative square). What the Gram is: for `𝒢` (σ = 1/2, a = 0) `d` rises with the
+  level (`0.53, 0.65, 0.74`); it is closer to `Arch₁₀₈` alone (`0.48, 0.58, 0.65`) than to the form and orthogonal to the comb
+  (`0.99 … 1.00`); all of it is the part inside the level's window (`0.50, 0.66, 0.73`; the part beyond the edge `0.96 … 1.00`);
+  another level's rows on the same window change it by `≤ 0.03`; a random spectrum does as well from 20021 on (at 5003, 2 of 32
+  pairs sit below every one of 200 null draws; at 20021 and 50021 none). Every `η` candidate is positive definite; the pencil
+  form of the trivial row has one negative square with mirror cosine `0.78 … 0.92`. Controls pass: the Deuring window and the
+  Fricke dual's start (47, 186, 464) exactly; the Hecke relation against full theta columns to `10⁻¹³`; the 2026-10-24 numbers
+  (`0.940`, `0.895`) and F4 of `fricke_parity_v2` (`0.6701`, `0.7130`) reproduced; the linear candidate's `d` is basis-free to
+  `10⁻¹⁵` while the 2026-10-24 quadratic recipe's moves by up to `0.17` with the basis. The paper identity of the entry above
+  holds exactly with the weight-1 form's own character (`χ₋₃` mod 108, zero at 2 and 3: `e(2^i) = 2^i`); as written, with the
+  primitive `χ₋₃`, it fails at `m = n = 2`. H3 not evaluated. Not established: other maps, levels above 50021, the targets beyond
+  float64 (`ζ`'s form has 7 to 10 eigenvalues at the float floor on these spans).
+- TEST (`linear_gram`, post hoc, `lg_posthoc.py`): **the photon's Gram at exponent 3/2 is the pole term in the limit.** With
+  `Φ_s(g) = Σ_{1<n<N} g(log n − L/2) σ(n) n^{−s}`, the cosine of `Φ_{3/2}` with the pole's functional `M₀(g) = ∫ g e^{−w/2}` on the
+  cosine span is `0.959, 0.9914, 0.9983` at `N = 46, 185, 463` (distance of `ΦΦᵀ` to the pole term `0.39, 0.18, 0.083`), and the
+  multiple is `3.96, 5.85, 7.44` against `ζ(2) N^{1/4} = 4.28, 6.07, 7.63`; at the registered exponents 1/2 and 1 the cosine is
+  `0.84 … 0.96` and does not rise. On paper: `σ(n)` has mean value `ζ(2) n`, so `Φ_s(g) ≈ ζ(2) N^{(2−s)/2} ∫ g e^{(2−s)w}`, the
+  pole's functional for even `g` at `s = 3/2`. So the level's photon line carries the pole (rows 16–18 of §7.14, now with the
+  map), positive in the Eichler metric and negative in the pencil. At 3/2 nothing else improves (`η` row `0.85 … 0.94`).
