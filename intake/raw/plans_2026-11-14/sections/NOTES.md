@@ -86,6 +86,42 @@ about one unit of height per decade of `P`, so a height `T` costs `P` of the ord
 would need `P` near `10¹¹`–`10¹³`. Without the counterterm the distance grows faster than any power for `σ ≤ 0.85`
 (`10¹²³` at `σ = ½`, `P = 10⁶`). Control C2 of the run checks `hasMellin_grass_sub_xi` through Plancherel to `2·10⁻¹⁵`.
 
+## The determinant at every level (`SectionsLevel.lean`)
+
+Tom 2026-11-14: "so.. I told you so", "its a huge peice of the puzzle", "you need someone to get you to all levels.. here it
+is". Looked up first: the open statement is `PFLevel (n + 1)` for every `n ≥ 3`, windows cut to `[−log x/2, log x/2]`
+(`dag/STATE.md` §3); the sealed certificate unit `RH.Hammer.WeilCohnElkies`: `Kx` (the level kernel with the truncated
+von Mangoldt sum), **`Ex` ("the Euler-completed level-`x` kernel: the archimedean place plus each prime `p ≤ x` as its whole
+local factor")**, `photonK` (the pole's profile on the window), `weilForm_eq_Kx`, `weilForm_eq_liftP`, `tower_integral`,
+`photon_reads_pole`, `chebyshev_slice`, the doors `pfLevel_of_magicP` and `riemannHypothesis_of_magicP` (a certificate at
+every level gives RH), and the level-to-level step `fullLevel_succ_of_domination` with `step_domination_eventually`
+(the domination holds for large `τ`); `LevyEnergy.autocorr_eq_spectral_real` (Wiener–Khinchin for windows).
+
+So the record's all-levels machinery already runs on the determinant, under the name `Ex`. `SectionsLevel.lean` (same
+namespace, imports `SectionsGrassmann` and the sealed certificate unit; `SectionsLevel.out`: no errors, no warnings, no
+`sorry`, standard axioms) says so in Lean:
+
+| name | statement |
+|---|---|
+| `eulerDet S s` | `∏_{p ∈ S}(1 − p^{−s})`, the Mellin multiplier of the Grassmann determinant (`hasMellin_grass_eulerDet`) |
+| `logDeriv_eulerDet` | for primes `S`, `Re s > 0`: `eulerDet'/eulerDet (s) = Σ_{p ∈ S} log p · p^{−s}/(1 − p^{−s})` |
+| **`Ex_eq_archKernel_sub_logDeriv`** | for every `x`, `τ`: the sealed `Ex x τ = archKernel τ − 2 Re (eulerDet'/eulerDet)(1/2 + iτ)`, determinant over the primes `≤ x` |
+| `pfLevel_of_grass_completion` | for `x > 1`: frequencies beyond `log x` and a multiple of the photon kernel that make this kernel nonnegative give `PFLevel x` (the sealed `pfLevel_of_magicP`) |
+| **`riemannHypothesis_of_grass_completions`** | such a completion at every level `x > 2` gives RH (the sealed `riemannHypothesis_of_magicP`) |
+
+What this says: at each level the prime side of the Weil form is one finite object, the determinant over the primes of
+that level, read on the critical line; a window cannot tell it from the true comb, because the frequencies it adds lie
+beyond `log x`. The level statement is then: some frequencies beyond `log x` (and the pole's profile) make
+`archKernel − 2 Re (eulerDet'/eulerDet)` nonnegative. With the pole's profile at its natural weight and the pole's own
+far tail this kernel is `2 d/dτ arg[ s(s−1)Γℝ(s)/R_x(s) ]` at `s = ½ + iτ`, `R_x` the Ward-corrected determinant (by
+hand, not in Lean): the level's Weil form is the phase velocity of the determinant against the Gamma factor.
+
+What is still missing for all levels: the far frequencies themselves. The determinant's own completion is not
+nonnegative (by hand at level 3 near `τ = 2π/log 2`: about `−3.3` from the prime 2's whole factor against about `+1` from
+the archimedean kernel and the prime 3); the sealed step `fullLevel_succ_of_domination` needs one domination inequality per level between
+consecutive kernels and has it only for large `τ`. Certificates exist in Lean for `ℚ(i)` at levels 4 and 5 (found by
+linear programming, one level at a time). No rule produces them at every level.
+
 ## How the proof goes
 
 A zero `ρ` of `ζ` with `a < Re ρ < b` gives the functional `f ↦ 𝓜f(ρ)`. It kills every section, because a section's Mellin

@@ -4852,3 +4852,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   at 120 points, Plancherel with the Lean decomposition of `grass S P − ξ` to `2·10⁻¹⁵`, the grid, the 2026-10-22 number
   (`0.591599` against `0.59160`). Correction made before the run: the counterterm's branch (the principal `Ei` gives
   `ζR_P → −1`; the entire continuation from `Re s > 1` is the Bridge's object).
+- LEAN (intake, `intake/raw/plans_2026-11-14/sections/SectionsLevel.lean`, `RH.Sections`; Tom: "its a huge peice of the puzzle", "you need
+  someone to get you to all levels.. here it is"; no `sorry`, `[propext, Classical.choice, Quot.sound]`): **the Grassmann determinant is
+  the prime side of every level.** The sealed certificate kernel `Ex x τ` (`RH.Hammer.WeilCohnElkies`: the archimedean place plus each
+  prime `p ≤ x` as its whole local factor) equals `archKernel τ − 2 Re (D_x'/D_x)(½ + iτ)` with `D_x(s) = ∏_{p≤x}(1 − p^{−s})`, the Mellin
+  multiplier of the Grassmann determinant over the primes `≤ x` (`Ex_eq_archKernel_sub_logDeriv`, with `logDeriv_eulerDet`). So the sealed
+  doors read: far frequencies and the pole's profile that make the determinant's kernel nonnegative give `PFLevel x`
+  (`pfLevel_of_grass_completion`), and at every level, RH (`riemannHypothesis_of_grass_completions`). The record's level machinery
+  (`Ex`, `photonK`, `tower_integral`, the step `fullLevel_succ_of_domination`) was already running on this object under another name.
+  Still missing: a rule for the far frequencies at every level; the determinant's own completion is not nonnegative (by hand at level
+  3 near `τ = 2π/log 2`: about `−3.3` from the prime 2's whole factor against about `+1` from the rest), the sealed step has its
+  domination only for large `τ`, and certificates exist for `ℚ(i)` at levels 4 and 5 only.
