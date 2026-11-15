@@ -82,5 +82,7 @@ Not built (readings, each named in `dag/STATE.md`):
 | `OneSidedGeneral.lean` | `landau_core`: the Landau step for any entire right-hand side `R` (`D · zetaReg · transform = R`); `zetaReg_ne_zero_of_oneSided_general`: relation `−N · zetaReg′ + E · zetaReg`, no zero where the multiplier's numerator `N ≠ 0` (readers of `Λ` against any kernel); `zetaReg_ne_zero_of_oneSided_inverse`: relation `= G`, no zero where `G ≠ 0` (readers of `μ`; no differential equation) |
 | `MertensOneSided.lean` | `mertensReader_rel` (`s · zetaReg(s) · ∫₁^∞ x^(−s−1) M(x) dx = s − 1`); `zeta_ne_zero_of_oneSided_mertens_exponent`; **`riemannHypothesis_of_oneSided_mertens`: `σ · M(x) ≤ C x^(½+ε)` for one sign and every `ε` gives RH**: the sealed `RH.Thesis.MoebiusDoor.rh_of_mertensSqrt` with its two-sided bound replaced by one sign |
 
+| `OneSidedZ.lean` | `landau_core_Z`, `ne_zero_of_oneSided_general_Z`: the same Landau step and general door for any entire `Z` with no zero at real points right of `½` in place of `zetaReg` (the form the `χ` routes need, `Z = zetaReg · L(·, χ)`) |
+
 Still not built: the door for smooth (bump) kernels, which `zetaReg_ne_zero_of_oneSided_general` is ready for (it needs the
 Mellin relation of a smooth reader, with `N` the kernel's transform); the one-sided twisted bound; the `χ` routes.
