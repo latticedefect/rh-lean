@@ -39,6 +39,7 @@ NAMED = [
     'RH.LadderRing.leech_values', 'RH.LadderRing.leechForm_apply', 'RH.LadderRing.tau_values', 'Thermo47.leech_shells',
     'Thermo47.e8_shells', 'RH.CascadeBridge.D16Rung.rPair_eq', 'RH.CascadeBridge.D16Rung.ZPair_eq_zeta',
     'RH.Doubling.sigma7_convolution', 'RH.Doubling.E4_pow_four_decomp', 'RH.Doubling.E16_coeff_one',
+    'RH.Doubling.qExpansion_E8_eq',
 ]
 INTAKE = {
     'RH.KerrModeMap.omega_real_iff': f'{I}/kerr_superradiance/ModeMap',
@@ -489,6 +490,14 @@ proof. Below the line, the intake of 2026-11-08. Intake results are not in the D
   <div class="chart" style="margin-top:14px"><svg id="shr" viewBox="0 0 680 230"></svg></div>
   <div class="tw" style="margin-top:12px"><table class="dict sm" id="shtab"></table></div>
   <div class="card facts" id="shfacts" style="margin-top:12px"></div>
+  <h3>ζ's values set the constants</h3>
+  <p class="lede">Every constant on these rungs is a value of ζ. The photon of weight k = D/2 carries 2/ζ(1 − k), and ζ(1 − k) =
+  −B<sub>k</sub>/k is a Bernoulli number, computed here exactly. The rows in grey are the weights where no even unimodular lattice
+  exists (D not a multiple of 8). The numerators 691 of ζ(−11) and 3617 of ζ(−15) also tie the cusp forms to the photon: Leech's
+  shells are whole numbers only because τ(n) ≡ σ₁₁(n) mod 691, and E8⁴'s only because ΔE₄'s coefficients ≡ σ₁₅(n) mod 3617.</p>
+  <div class="tw"><table class="dict sm" id="zvtab"></table></div>
+  <div class="chart" style="margin-top:12px"><svg id="zcong" viewBox="0 0 680 170"></svg></div>
+  <div class="card facts" id="zfacts" style="margin-top:12px"></div>
 </section>
 
 <section id="tracks-s">
@@ -1255,6 +1264,45 @@ function renderShells(){
   $('shfacts').innerHTML = facts([[say, refs], ['Checked in this page against the sealed statements: ' + shellChecks().map(([t, ok]) => `${t} ${ok ? '✓' : '✗'}`).join('; '), []]]);
 }
 
+// ---------- ζ's values: Bernoulli numbers exactly, and the 691 / 3617 congruences ----------
+const bgcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const bred = ([n, d]) => { if (d < 0n){ n = -n; d = -d; } const g = bgcd(n, d) || 1n; return [n / g, d / g]; };
+const bfrac = ([n, d]) => d === 1n ? n.toString().replace('-', '−') : `${n.toString().replace('-', '−')}/${d}`;
+function bernoulli(nmax){ const B = [[1n, 1n]];
+  const binom = (n, k) => { let r = 1n; for (let i = 0n; i < BigInt(k); i++) r = r * (BigInt(n) - i) / (i + 1n); return r; };
+  for (let n = 1; n <= nmax; n++){ let num = 0n, den = 1n;
+    for (let j = 0; j < n; j++){ const c = binom(n + 1, j), [a, b] = B[j]; [num, den] = bred([num * b + c * a * den, den * b]); }
+    B.push(bred([-num, den * BigInt(n + 1)])); }
+  return B; }
+function sigArr(k, N){ const a = new Array(N + 1).fill(0n); for (let d = 1; d <= N; d++){ const pw = BigInt(d) ** BigInt(k); for (let m = d; m <= N; m += d) a[m] += pw; } return a; }
+function renderZeta(){
+  const B = bernoulli(16), ok = bfrac(B[12]) === '−691/2730' && bfrac(B[16]) === '−3617/510' && bfrac(B[2]) === '1/6';
+  const lat = {2: 'E₂ (weight 2): the photon of the Brandt rung; 12 = −1/ζ(−1)', 4: 'E8', 6: '—', 8: 'E8 ⊕ E8, D16⁺', 10: '—', 12: 'Leech (and the 23 other Niemeier lattices); Δ', 14: '—', 16: 'E8⁴, BW32 and more than a billion others; ΔE₄'};
+  const refs = {4: ['RH.DLadder.thetaE8MF_eq_E4'], 8: ['RH.Doubling.qExpansion_E8_eq'], 12: ['Thermo47.leech_shells'], 16: ['RH.Doubling.E16_coeff_one']};
+  $('zvtab').innerHTML = '<tr><th>weight k</th><th>rung D = 2k</th><th>ζ(1 − k) = −Bₖ/k</th><th>photon constant 2/ζ(1 − k)</th><th>lattice or form</th><th>in Lean</th></tr>' +
+    [2, 4, 6, 8, 10, 12, 14, 16].map(k => { const z = bred([-B[k][0], B[k][1] * BigInt(k)]), c = bred([2n * z[1], z[0]]), well = k % 4 === 0;
+      return `<tr style="${well || k === 2 ? '' : 'opacity:.5'}"><td class="mono">${k}</td><td class="mono">${2 * k}</td><td class="mono">${bfrac(z)}</td><td class="mono">${bfrac(c)}</td><td>${lat[k]}</td><td>${(refs[k] || []).map(ref).join('<br>')}</td></tr>`; }).join('');
+  // the congruences at every n ≤ 600
+  const C = cuspForms(), NC = 600, s11 = sigArr(11, NC), s15 = sigArr(15, NC);
+  const rows = [['τ(n) ≡ σ₁₁(n) mod 691', n => (C.T[n] - s11[n]) % 691n === 0n, 'var(--hz)'], ['ΔE₄: a(n) ≡ σ₁₅(n) mod 3617', n => (C.DE4[n] - s15[n]) % 3617n === 0n, 'var(--hz)'],
+    ['for contrast: τ(n) ≡ σ₁₁(n) mod 683', n => (C.T[n] - s11[n]) % 683n === 0n, 'var(--muted)']];
+  const px = n => 210 + (n - 1) / NC * 460;
+  let s = ''; const hits = [];
+  rows.forEach(([l, f, col], i) => { const y = 24 + i * 44; let h = 0;
+    s += st(200, y + 8, l, 'end', 'var(--ink)');
+    for (let n = 1; n <= NC; n++){ const yes = f(n); if (yes) h++; s += `<rect x="${px(n).toFixed(2)}" y="${y}" width="${(460 / NC + 0.2).toFixed(2)}" height="16" fill="${yes ? col : 'var(--test)'}" opacity="${yes ? 0.85 : 0.5}"/>`; }
+    hits.push(h); s += st(670, y + 28, `${h} of ${NC}`, 'end', 'var(--muted)'); });
+  [1, 200, 400, 600].forEach(n => s += st(px(n), 160, 'n = ' + n, n === 600 ? 'end' : 'middle', 'var(--muted)'));
+  $('zcong').innerHTML = s;
+  const ex = n => `n = ${n}: τ − σ₁₁ = ${(C.T[n] - s11[n]).toString().replace('-', '−')} = ${((C.T[n] - s11[n]) / 691n).toString().replace('-', '−')} × 691`;
+  $('zfacts').innerHTML = facts([
+    [`Bernoulli numbers exactly by their recursion: B₁₂ = −691/2730 and B₁₆ = −3617/510 ${ok ? '✓' : '✗'}. The photon constants 240, 480 and 16320/3617 and Leech’s 65520/691 are sealed through the statements on their rows`, []],
+    [`Ramanujan’s congruence (classical): ${hits[0]} of ${NC} shells satisfy it here; for example ${ex(2)}, ${ex(3)}. Since 65520 has no factor 691, it is exactly what makes every Leech shell (65520/691)(σ₁₁(n) − τ(n)) a whole number; the sealed leech_shells has n = 1 … 4`, ['Thermo47.leech_shells', 'RH.LadderRing.leech_values']],
+    [`At weight 16, ${hits[1]} of ${NC}: ΔE₄’s coefficients agree with σ₁₅(n) mod 3617, the numerator of ζ(−15), so E8⁴’s shells E₁₆ + (3456000/3617) ΔE₄ are whole (3456000 ≡ −16320 mod 3617)`, ['RH.Doubling.E4_pow_four_decomp', 'RH.Doubling.E16_coeff_one']],
+    [`The contrast row: a nearby prime, 683, divides τ(n) − σ₁₁(n) at only ${hits[2]} of ${NC}; 691 is not an accident. Checked from the definitions at every n ≤ ${NC}, not proved here. These are ζ’s values at negative integers; RH is about its zeros in the strip, which ride on each rung’s two lines Re w = ½ and m + ½`, []],
+  ]);
+}
+
 // ---------- mod 12: the two cycles together (residues, splitting and Eichler's dimension from their definitions) ----------
 const MN = [100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000];
 let PRIMES1M = null;
@@ -1391,7 +1439,7 @@ $('swflip').addEventListener('click', () => { cancelAnimationFrame(SWRAF); const
   SWRAF = requestAnimationFrame(step); });
 $('mS').addEventListener('input', renderMod);
 window.addEventListener('resize', renderMod);
-renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderSwap(); renderSwapHist(); renderShells(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
+renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderSwap(); renderSwapHist(); renderShells(); renderZeta(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
 </script>
