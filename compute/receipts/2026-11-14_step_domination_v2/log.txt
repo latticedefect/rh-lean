@@ -1,0 +1,18 @@
+start 2026-11-14 23:27:19 EST
+C8 box archimedean integral -1.943356403973  mpmath -1.943356403971  diff 1.97e-12
+n=2 N=24  full 6.269e-08  photon-free 9.8017e-04  B 1.339e-03  kappa 1.263e-06  step: eps=0.5 -0.36629  eps=0.1 -0.80009  cond G 4.8e+05
+n=2 N=36  full 5.819e-08  photon-free 9.5903e-04  B 1.333e-03  kappa 1.176e-06  step: eps=0.5 -0.36631  eps=0.1 -0.80048  cond G 2.4e+06
+n=2 N=48  full 5.680e-08  photon-free 9.5269e-04  B 1.332e-03  kappa 1.149e-06  step: eps=0.5 -0.36632  eps=0.1 -0.80061  cond G 7.6e+06
+n=3 N=24  full 1.012e-12  photon-free 1.3143e-07  B 6.269e-08  kappa 1.619e-07  step: eps=0.5 -0.66536  eps=0.1 -1.26535  cond G 4.8e+05
+n=3 N=36  full 9.139e-13  photon-free 1.1161e-07  B 5.818e-08  kappa 1.575e-07  step: eps=0.5 -0.66541  eps=0.1 -1.26805  cond G 2.4e+06
+n=3 N=48  full 8.514e-13  photon-free 1.0545e-07  B 5.680e-08  kappa 1.559e-07  step: eps=0.5 -0.66543  eps=0.1 -1.26885  cond G 7.6e+06
+n=4 N=24  full 1.239e-16  photon-free 4.4277e-12  B 1.012e-12  kappa 1.370e-08  step: eps=0.5 -0.83317  eps=0.1 -1.64355  cond G 4.8e+05
+n=4 N=36  full 9.077e-17  photon-free 4.2611e-12  B 9.135e-13  kappa 1.368e-08  step: eps=0.5 -0.83330  eps=0.1 -1.65816  cond G 2.4e+06
+n=4 N=48  full 4.648e-17  photon-free 3.9280e-12  B 8.515e-13  kappa 1.367e-08  step: eps=0.5 -0.83334  eps=0.1 -1.66142  cond G 7.6e+06
+C5' Gram 7.47e-10
+C7 N=24  lambda(2) 0.54751  lambda(3) 9.8017e-04  full level 3 6.269e-08
+C7 N=36  lambda(2) 0.54729  lambda(3) 9.5903e-04  full level 3 5.819e-08
+C7 N=48  lambda(2) 0.54720  lambda(3) 9.5269e-04  full level 3 5.680e-08
+C7 True   H3' True   POS cases []   controls True   VERDICT NEG
+done in 21 s
+end 2026-11-14 23:27:41 EST

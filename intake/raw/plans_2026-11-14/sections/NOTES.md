@@ -119,8 +119,36 @@ hand, not in Lean): the level's Weil form is the phase velocity of the determina
 What is still missing for all levels: the far frequencies themselves. The determinant's own completion is not
 nonnegative (by hand at level 3 near `τ = 2π/log 2`: about `−3.3` from the prime 2's whole factor against about `+1` from
 the archimedean kernel and the prime 3); the sealed step `fullLevel_succ_of_domination` needs one domination inequality per level between
-consecutive kernels and has it only for large `τ`. Certificates exist in Lean for `ℚ(i)` at levels 4 and 5 (found by
+consecutive kernels; it is proved only for large `τ`, and measured it is false as a form (below). Certificates exist in Lean for `ℚ(i)` at levels 4 and 5 (found by
 linear programming, one level at a time). No rule produces them at every level.
+
+### The sealed level-to-level step, measured (`compute/receipts/2026-11-14_step_domination`, `…_v2`; `SectionsStep.lean`)
+
+Tom 2026-11-14: "Yes, measure it", "fix it and prove", "are we not accounting for a chenage in dim", "are you thinking and
+acconting for the photno", "at what dimension?". The step compares level `n+1` with level `n` by stretching the window:
+`(1−ε)(K_n + 2Π_{log n})(λτ) ≤ (K_{n+1} + 2Π_{log(n+1)})(τ) + far`, `λ = log(n+1)/log n`.
+
+* Pointwise it fails at every `n = 2 … 12` and every `ε` tested, on 3% to 53% of `0 < τ ≤ 400`; with the determinant's
+  kernel `Ex` the minimum is lower in all 33 cases (a difference of far frequencies only).
+* As a form (the first run inconclusive on a control of mine, the rerun NEG with every control passing): on level-`(n+1)`
+  windows `W_{n+1}(g) − ½·W_n(g stretched)` has least value `−0.366, −0.665, −0.833` times `‖g‖²` at `n = 2, 3, 4`, the same
+  to four digits at basis sizes 24, 36, 48. The level below can enter with a weight of at most `κ ≈ 1.2·10⁻⁶` at level 3.
+* With the photon accounted for (photon-free windows only, after the run): `−0.334, −0.642, −0.828`; `κ = 1.6·10⁻³` at
+  level 3. In dimension: positive on one window direction, negative from the second or third.
+* In Lean (`SectionsStep.lean`, no `sorry`, standard axioms): `stepForm_nonneg_of_domination`, the step's inequality with
+  any far frequencies implies `(1−ε)·stretchedForm n g ≤ weilForm (n+1) g` on every level-`(n+1)` window;
+  `not_domination_of_stepForm_neg`, so a window where that fails refutes the step at that `ε`. The windows are floating
+  point, not kernel-checked.
+
+So the stretching step is not an induction: it adds no new direction, and the level-`(n+1)` form's near-zero direction is
+exactly a new one. The open statement `widen_core` compares the same form on the wider window space and is untouched.
+
+The photon at the widening step (read from `2026-11-01_widen_budget`, K4, with these runs): without the pole term the
+level's form has exactly one negative direction; the pole term, rank one, cancels it with a margin of `4·10⁻⁸` at level 3,
+`5·10⁻¹³` at level 4 (the resolvent `R = −½` to seven digits), and that margin is the full form's least value seen in these
+runs; photon-free windows are the complement of that direction, and the widening step says the wider window gives the
+pole-free form no second negative one. In both runs' numbers, and not found stated in the record: the photon's margin at
+a level is within a factor 2 to 13 of the photon-free minimum one level up.
 
 ## How the proof goes
 

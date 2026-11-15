@@ -4863,3 +4863,18 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Still missing: a rule for the far frequencies at every level; the determinant's own completion is not nonnegative (by hand at level
   3 near `τ = 2π/log 2`: about `−3.3` from the prime 2's whole factor against about `+1` from the rest), the sealed step has its
   domination only for large `τ`, and certificates exist for `ℚ(i)` at levels 4 and 5 only.
+- TEST (`step_domination`, receipt `compute/receipts/2026-11-14_step_domination/`, registered d23a726b, amended e2ac1f50 before the run, script
+  312bcd9b; Tom: "Yes, measure it"): INCONCLUSIVE by its rule, a control of mine failed (the tapered window basis had not converged:
+  level-2 and level-3 photon-free eigenvalues 0.5594, 1.217·10⁻³ against `widen_budget`'s 0.5470, 9.451·10⁻⁴). Measured: the inequality of the
+  sealed step `fullLevel_succ_of_domination` fails pointwise at every `n = 2 … 12` and `ε = 1, 1/2, 1/10` (3–14%, 9–30%, about half of
+  `τ ≤ 400`; minima −1.3 … −9.7), and the determinant's kernel `Ex` is lower at the minimum in 33 of 33 cases. Amendment before the run:
+  the first design's linear program for the far terms is ill-posed on a bounded range of `τ` (far cosines are dense there).
+- NEG (`step_domination_v2`, receipt `compute/receipts/2026-11-14_step_domination_v2/`, registered 1a9fa471, script 22e4a349; Tom: "fix it and
+  prove"; the box window added to the basis, every control passing: level-2 and level-3 eigenvalues 0.5473, 9.59·10⁻⁴): **the sealed
+  stretching step is false as a form.** On level-`(n+1)` windows `W_{n+1}(g) − ½W_n(g stretched)` has least value `−0.366, −0.665, −0.833`
+  times `‖g‖²` at `n = 2, 3, 4` (four digits stable over basis sizes 24, 36, 48); the level below can carry a weight of at most
+  `κ ≈ 1.2·10⁻⁶` at level 3. After the run: on photon-free windows `−0.334, −0.642, −0.828` and `κ = 1.6·10⁻³`; positive on one window
+  direction, negative from the second or third. Lean (intake `SectionsStep.lean`, no `sorry`): `stepForm_nonneg_of_domination`,
+  `not_domination_of_stepForm_neg`, a window where the step form is negative refutes the step's inequality for every choice of far
+  frequencies (the windows are floating point). The stretch is one-to-one and adds no direction; the wider level's near-zero direction
+  is a new one. The open statement `widen_core` (the same form on the wider window space) is not what was measured and is untouched.
