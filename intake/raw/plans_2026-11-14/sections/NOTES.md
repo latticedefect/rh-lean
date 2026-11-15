@@ -1,0 +1,87 @@
+# The sections of `Spec ℤ` and the density door
+
+Tom 2026-11-14: "Yes, go after sections" (to: build the space of sections on the square of `Spec ℤ`, starting from the untried
+`h⁰` variants; asked after the Grothendieck–Riemann–Roch comparison, `intake/raw/grothendieck_riemann_roch/NOTES_rh-lean.md`,
+which ended at "for `ζ` the argument stops at the missing space of sections").
+
+## Looked up first
+
+* Sealed: `RH.RiemannRochAttack` (`WeilRR`, `h0W`, `h1W`, `h2W`, `chiW`, `h0Ar`, `arakelov_rr`, `eventually_h0_pos`,
+  `euler_effectivity`, `exists_weilRR_iff_rh`, `rr_any_eff_iff_rh`, `not_rr_nonneg_of_photon_signChange`);
+  `RH.BerryKeating.Theta` (`periodized`, `periodizedReg`, `hasMellin_periodizedReg`,
+  `riemannZeta_eq_zero_iff_mellin_periodizedReg`, `periodized_eq`), `RH.BerryKeating.mellin_dilate`, `mellin_xi`.
+* Intake: `plans_2026-11-08/jacobian_specZ/` (`h⁰` on prime circles negative in its narrow form; untouched there: adelic theta
+  sums with `p`-adic coset data, shift-invariant functionals, the `𝕊`-algebra Riemann–Roch, other `h¹`).
+* In the viewer's data (`dag/graph.jsonl`, `dag/intake_graph.jsonl`), `LIVE_PROOF.md`, `compute/INDEX.md`: no hit for
+  Nyman, Beurling, Báez-Duarte, Wiener's Tauberian theorem, or a density statement for dilates. No earlier run of this idea.
+* Not read for this: `LIVE_PROOF.md` lines 1–505 and 3388–3584, the hints register and `GAP_QUEUE` in full, Connes–Consani's
+  `𝕊`-algebra Riemann–Roch paper (not in `literature/`).
+
+## What is in the file
+
+`Sections.lean`, namespace `RH.Sections`, compiled by `test.sh` (`Sections.out`: no errors, no warnings, no `sorry`, the twelve
+theorems printed have `[propext, Classical.choice, Quot.sound]`); a row of `scripts/intake_modules.tsv`. It imports Mathlib and
+eight sealed modules (two definition bundles, six statements), no other intake file.
+
+The sections are the first untried variant at level 1: the adelic theta sum of the Gaussian, restricted to the archimedean
+coordinate, is the sealed periodized ground state `Σ_{n≥1} ξ(nu)`; its dilates span the image of the Poisson-sum map.
+
+| name | statement |
+|---|---|
+| `sections` | the real span of the dilates `u ↦ e^{x/2} P(e^x u)`, `x ∈ ℝ`, of the sealed `periodizedReg` `P(u) = Σ_{n≥1} ξ(nu) − 2^{1/4}/(2u)` |
+| `hasMellin_dilate_periodizedReg` | on `0 < Re s < 1` the dilate by `x` has Mellin transform `e^{x(1/2−s)} · (2^{1/4}/2) · Λ(s)` |
+| `hasMellin_section_of_zeta_eq_zero` | at a zero of `ζ` in the critical strip every section has a convergent Mellin transform equal to `0` |
+| `wt`, `normSq`, `FiniteNorm` | the norm of the strip `(a, b)`: `∫₀^∞ f(u)² w(u) du`, `w = u^{2a−1}` on `(0, 1]`, `u^{2b−1}` on `(1, ∞)` |
+| `integral_dualK` | `∫₀^∞ u^{2σ−2}/w(u) du = 1/(2(σ−a)) + 1/(2(b−σ))` for `a < σ < b` |
+| **`mellin_bound`** | for `a < Re s < b` and `f` of finite norm: the Mellin transform converges at `s` and `|𝓜f(s)|² ≤ (1/(2(σ−a)) + 1/(2(b−σ))) · ‖f‖²` |
+| **`zeta_ne_zero_of_close`** | strip `(a, b) ⊆ (0, 1)`, `s` in it: one section `S` with `mass · ‖S − f‖² < |𝓜f(s)|²` gives `ζ(s) ≠ 0` |
+| `zeta_ne_zero_of_approx` | the same from approximation: `f` with `𝓜f(s) ≠ 0` approximated by sections in the strip's norm gives `ζ(s) ≠ 0` |
+| `riemannHypothesis_of_approx` | one `f` with `𝓜f` zero-free on `1/2 < Re s < 1`, approximated in every strip `1/2 < a < b < 1`, gives RH (onto the sealed `RH.riemann_hypothesis_of_zeta_ne_zero`) |
+| `tame_periodizedReg` | `P` is continuous on `(0, ∞)`, bounded near `0` (the theta functional equation) and `O(1/u)` at infinity |
+| `finiteNorm_section_sub_xi` | for `0 < a`, `b < 1`: every section minus the Gaussian `ξ` has finite norm, so the distance is a number |
+| **`zeta_ne_zero_of_section_close_xi`** | for `0 < a < Re s < b < 1`: one section with `mass · ‖S − ξ‖² < |2^{1/4} Γℝ(s)/2|²` proves `ζ(s) ≠ 0` (two numbers compared, no other hypothesis) |
+| **`riemannHypothesis_of_dist_xi`** | if the distance from `ξ` to the sections is `0` in the norm of every strip `1/2 < a < b < 1`, RH |
+
+## How the proof goes
+
+A zero `ρ` of `ζ` with `a < Re ρ < b` gives the functional `f ↦ 𝓜f(ρ)`. It kills every section, because a section's Mellin
+transform is `Λ(s)` times an exponential polynomial (sealed `hasMellin_periodizedReg`, `mellin_dilate`). It is continuous in the
+strip's norm: Cauchy–Schwarz against `u^{ρ−1}/w`, whose weighted square integrates to the mass (written as the pointwise
+inequality `|y| u^{σ−1} ≤ (t y² w + t⁻¹ u^{2σ−2}/w)/2` and an optimisation in `t`, so no `L²` space is set up). So it kills
+every limit of sections, and a target whose transform is nonzero at `ρ` cannot be such a limit.
+
+## What the hypothesis is (mine, not in Lean, not checked against a source)
+
+* It is the Nyman–Beurling criterion in the record's objects: the Gaussian's Poisson sum in place of the fractional part, all
+  dilations instead of contractions, a strip norm instead of `L²(0, 1)`. In this two-sided form it is Wiener's Tauberian theorem
+  moved from the line `Re s = 1` into the strip, and the quotient of the space by the closure of the sections is Connes' (1999)
+  and Meyer's (2005) spectral realisation (cited from memory, not opened).
+* It is equivalent to having no zero in the strip. Sketch: under the Mellin transform the space is the Hardy space of the strip;
+  the closure of the sections is invariant under multiplication by `e^{xs}`, `x ∈ ℝ`, hence by every bounded analytic function
+  of the strip, so by Beurling's theorem it is `θ · H²` with `θ` the inner part of `Λ`; `Λ` continues across the two lines and
+  decays only like `e^{−π|t|/4}`, so `θ` is the Blaschke product of the zeros in the open strip. So the cokernel `H¹(a, b)` has
+  one dimension per zero in `a < Re s < b`, and the door's hypothesis says `H¹(a, b) = 0` for `1/2 < a`.
+* The count that comes with it: multiplication by `ζ` on the strip's space has no kernel and that cokernel, so "`h⁰ − h¹`" is
+  minus the number of zeros in the strip, by the argument principle. It is the Riemann–von Mangoldt count, not a positivity.
+* The Gram of the sections sees values, not zeros: in `L²(du)` (the critical line, `a = b = 1/2`, where `P` also lies)
+  `⟨U_x P, U_y P⟩ = (2^{1/2}/8π) ∫ |Λ(1/2 + it)|² e^{−i(x−y)t} dt`, and there the sections are dense whatever the zeros are
+  (they are a null set of the line). This is the finding of `dag/STATE.md` §7 (a Gram of level vectors gives values of `L`)
+  once more: the zeros off the line are in the cokernel for a strip norm, never in a Gram of sections.
+* Where it holds without hypothesis: to the right of `Re s = 1`, with the unregularised `periodized` (in the space for `a > 1`),
+  by Möbius inversion `ξ(u) = Σ μ(n) P₀(nu)`, absolutely convergent there. In the strip the same sum converges in the norm
+  only if `Σ μ(n) n^{−s}` does, which is RH.
+
+## What it does not say
+
+* It does not close `widen_core_ge_three`, and it gives no method for the density. The hypothesis is RH-strength.
+* `mellin_bound` turned around: a zero `ρ` in the strip forces `dist(ξ, sections)² ≥ |2^{1/4} Γℝ(ρ)/2|² / mass`, which is of
+  size `e^{−π γ/2}` at height `γ`. A computed distance cannot rule out a zero high up; `zeta_ne_zero_of_section_close_xi` can
+  certify points of bounded height only, where the zeros are already known numerically.
+* The space of sections here is on the curve, not on the square. Weil's argument needs sections on the surface, whose number
+  grows like `n² D²/2` under `D ↦ nD`. In the record's Arakelov count (sealed `h0Ar`, the logarithm of a theta sum over the
+  lattice of sections) the product of two line bundles on `Spec ℤ` has the lattice `ℤ ⊗_ℤ ℤ = ℤ`, so its count is
+  `h0Ar(d₁ + d₂)`: linear in `n`, not quadratic. The sealed `h0W + h2W = 2 · poleMoment²` is quadratic only because it is the
+  product part `2 d₁ d₂`; the primitive part is `h1W = weilForm`, whose sign is the open statement. A count on the square with
+  quadratic growth on the primitive part is what is missing; nothing in the record has it.
+* Untouched variants: theta sums with `p`-adic coset data (sections with level, giving Dirichlet `L`-functions), the
+  shift-invariant functionals, the `𝕊`-algebra Riemann–Roch, a general Schwartz function in place of the Gaussian.

@@ -4804,3 +4804,16 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   does not have), Tannery and `Σ d⁻² = π²/6`, then `u = e^{−w}`. Limits of the statement: a fixed window with the scale going to
   infinity (the run's windows widen with the level), no rate, one level at a time for the Gram, the Eichler metric only; it is
   the known part of the form, not a step toward the open statement.
+- LEAN (intake, `intake/raw/plans_2026-11-14/sections/Sections.lean`, namespace `RH.Sections`; Tom: "Yes, go after sections"; no
+  `sorry`, `[propext, Classical.choice, Quot.sound]`): **the sections of `Spec ℤ` and the density door.** The sections are the
+  span of the dilates of the sealed `periodizedReg` (the image of the Poisson-sum map on the Gaussian). Proved: every section's
+  Mellin transform is `0` at a zero of `ζ` in the strip; Mellin evaluation at `s` is bounded by the norm of a strip
+  `a < Re s < b` (`∫ f² w`, `w = u^{2a−1}` below 1, `u^{2b−1}` above) with constant `1/(2(σ−a)) + 1/(2(b−σ))` (`mellin_bound`);
+  sections and `ξ` have finite norm for `0 < a`, `b < 1`; so one section with `mass·‖S − ξ‖² < |2^{1/4}Γℝ(s)/2|²` proves
+  `ζ(s) ≠ 0` (`zeta_ne_zero_of_section_close_xi`), and distance `0` from `ξ` to the sections in every strip `1/2 < a < b < 1`
+  gives RH (`riemannHypothesis_of_dist_xi`). The hypothesis is the Nyman–Beurling criterion in our objects (absent from the
+  record until now), equivalent to no zero in the strip (Beurling's theorem on the strip, not in Lean): the cokernel has one
+  dimension per zero, and its count is the argument principle, not a positivity. Limits: RH-strength, no method for the density;
+  a zero at height `γ` moves the distance by `e^{−πγ/2}` only; the sections are on the curve. On the square the record's
+  Arakelov count degenerates (`ℤ ⊗_ℤ ℤ = ℤ`: the count of a product is `h0Ar(d₁ + d₂)`, linear where Weil's argument needs
+  `n²`); a count with quadratic growth on the primitive part is the missing object (`NOTES.md` of the folder).
