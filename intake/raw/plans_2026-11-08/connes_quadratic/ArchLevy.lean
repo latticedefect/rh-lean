@@ -138,7 +138,7 @@ theorem continuous_autocorr {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Co
   · filter_upwards with w
     exact continuous_const.mul (hgc.comp (continuous_const.add continuous_id))
 
-/-- `|A_g(u)| ≤ ‖g‖²` (from the sealed edge-strip bound), so `‖g‖² − A_g` is bounded. -/
+/-- `|A_g(u)| ≤ ‖g‖²` (from the edge-strip bound), so `‖g‖² − A_g` is bounded. -/
 theorem abs_autocorr_le {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (u : ℝ) :
     |autocorr g u| ≤ ∫ w, g w ^ 2 := by
   refine (RH.Hammer.StripCS.autocorr_le_edge hg u).trans ?_
@@ -165,7 +165,7 @@ theorem autocorr_eq_zero_of_lt {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {
 /-! ## 3. Summability of the Lévy terms -/
 
 /-- The Lévy terms of a window are summable, so `levyEnergy g = Σ' n, levyTerm g n` is their sum and the series can be
-exchanged with the integral; the partial sums are bounded by `(1/π)∫₀^∞ ĝ²(k − k(0))` through the sealed pairing and
+exchanged with the integral; the partial sums are bounded by `(1/π)∫₀^∞ ĝ²(k − k(0))` through the pairing and
 the series of Lorentzian tails. -/
 theorem summable_levyTerm {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
     Summable (fun n : ℕ => levyTerm g n) := by
@@ -294,7 +294,7 @@ theorem integrableOn_levyW_mul {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
   exact lt_top_iff_ne_top.mpr (tsum_lintegral_levyIntegrand_ne_top hg)
 
 /-- **The Lévy energy is one integral against the Lévy weight**:
-`levyEnergy g = ∫₀^∞ w(u)(‖g‖² − A_g(u)) du`. This turns the sealed archimedean identity `arch_eq_levy` into a
+`levyEnergy g = ∫₀^∞ w(u)(‖g‖² − A_g(u)) du`. This turns the archimedean identity `arch_eq_levy` into a
 pairing of `2A_g` with a single distribution on `[0, ∞)`. -/
 theorem levyEnergy_eq_integral {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
     levyEnergy g = ∫ u in Set.Ioi (0 : ℝ), levyW u * ((∫ w, g w ^ 2) - autocorr g u) := by

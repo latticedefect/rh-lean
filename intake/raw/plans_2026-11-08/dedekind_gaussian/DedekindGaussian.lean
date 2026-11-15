@@ -73,7 +73,7 @@ theorem primeComb_add_primeCombChi (x : ℝ) (g : ℝ → ℝ) :
 /-! ## Level 3: the twisted comb reads nothing -/
 
 /-- On a level-3 window the twisted comb vanishes: `Λ(1) = 0`, `χ₋₄(2) = 0` (2 ramifies), and `A_g(log 3) = 0` at the
-support edge (sealed `RH.Stitch.B2.autocorr_endpoint_zero`). -/
+support edge (`RH.Stitch.B2.autocorr_endpoint_zero`). -/
 theorem primeCombChi_three (g : ℝ → ℝ) (hg : IsWindow 3 g) : primeCombChi 3 g = 0 := by
   unfold primeCombChi
   have h3 : ⌊(3 : ℝ)⌋₊ = 3 := by norm_num
@@ -94,7 +94,7 @@ theorem weilFormK_three (g : ℝ → ℝ) (hg : IsWindow 3 g) :
 /-! ## The kernel difference `k_χ − k = π sech(πτ) + log 4` -/
 
 /-- Digamma reflection `ψ(z) − ψ(1 − z) = −π cos(πz)/sin(πz)` off the integers: the logarithmic derivative of Mathlib's
-`Gamma_mul_Gamma_one_sub`, the method of the sealed `digamma_one_quarter_sub_three_quarters` at a general point. -/
+`Gamma_mul_Gamma_one_sub`, the method of the `digamma_one_quarter_sub_three_quarters` at a general point. -/
 theorem digamma_sub_digamma_one_sub {z : ℂ} (hz : ∀ n : ℤ, z ≠ n) :
     Complex.digamma z - Complex.digamma (1 - z)
       = -(Real.pi : ℂ) * (Complex.cos (Real.pi * z) / Complex.sin (Real.pi * z)) := by
@@ -214,7 +214,7 @@ theorem archKernelChi_sub_archKernel (τ : ℝ) :
 noncomputable def chiC : DirichletCharacter ℂ 4 := ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)
 
 /-- Every zero of `ζ` is a zero of `ζ_{ℚ(i)} = ζ · L(·, χ₋₄)`: a zero-free `ζ_{ℚ(i)}` on `Re s > ½` gives Mathlib's RH
-(through the sealed `RH.riemann_hypothesis_of_zeta_ne_zero`). -/
+(through the `RH.riemann_hypothesis_of_zeta_ne_zero`). -/
 theorem riemannHypothesis_of_dedekindGaussian_ne_zero
     (h : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s * DirichletCharacter.LFunction chiC s ≠ 0) :
     _root_.RiemannHypothesis :=

@@ -701,20 +701,20 @@ theorem oddSector_two_ge (hg : IsOddWindow 2 g) : (15267 / 312500) * (∫ w, g w
 theorem oddPos_two : OddPos 2 := fun g hg =>
   le_trans (mul_nonneg (by norm_num) (integral_nonneg fun w => sq_nonneg _)) (oddSector_two_ge hg)
 
-/-- **Stationary positivity at length `log 2`**: the sealed even positivity at level 2 and `oddPos_two`. -/
+/-- **Stationary positivity at length `log 2`**: the even positivity at level 2 and `oddPos_two`. -/
 theorem statPos_log_two : StatPos (Real.log 2) :=
   statPos_of_sectors one_lt_two
     (fun g hg => RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves one_lt_two (by norm_num) g hg) oddPos_two
 
-/-- **The Levinson door with its base proved.** The cross Cauchy–Schwarz inequalities for every `n ≥ 2` give RH. Proof path:
+/-- **The Levinson door with its base shown.** The cross Cauchy–Schwarz inequalities for every `n ≥ 2` give RH. Proof path:
 the widening step in Levinson's form with nothing else assumed. -/
 theorem riemannHypothesis_of_cross_two
     (hc : ∀ n : ℕ, 2 ≤ n → Cross (Real.log (n : ℝ)) (Real.log ((n : ℝ) + 1))) : _root_.RiemannHypothesis :=
   riemannHypothesis_of_cross (m := 2) le_rfl (by simpa using statPos_log_two) hc
 
 /-- **The Levinson door from level 3.** The odd sector at level 3 (pole term included) and the cross inequalities for every
-`n ≥ 3` give RH; the even sector at level 3 is the sealed `weilForm_nonneg_of_le_seven_halves`. Proof path: the door's open
-inputs with everything sealed removed. -/
+`n ≥ 3` give RH; the even sector at level 3 is the `weilForm_nonneg_of_le_seven_halves`. Proof path: the door's open
+inputs with everything removed. -/
 theorem _root_.RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross (ho : OddPos 3)
     (hc : ∀ n : ℕ, 3 ≤ n → Cross (Real.log (n : ℝ)) (Real.log ((n : ℝ) + 1))) : _root_.RiemannHypothesis := by
   refine riemannHypothesis_of_cross (m := 3) (by norm_num) ?_ hc

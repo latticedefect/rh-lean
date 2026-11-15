@@ -177,7 +177,7 @@ theorem weilFormE_two_ge {g : ℝ → ℝ} (hg : IsWindow 2 g) (hM : poleMoment 
   rw [hexp]
   linarith
 
-/-- **The gap at every level `≤ 2`**: `λ = log 3`. Proof path: the margin the `ℚ(√−3)` ladder starts from, with the sealed
+/-- **The gap at every level `≤ 2`**: `λ = log 3`. Proof path: the margin the `ℚ(√−3)` ladder starts from, with the 
 `RH.Stitch.B2.photonFree_le_two`. -/
 theorem gapE_le_two {x : ℝ} (hx : 1 < x) (hx2 : x ≤ 2) : GapE x (Real.log 3) := by
   intro g hg hM
@@ -210,7 +210,7 @@ theorem combs_three_cancel {g : ℝ → ℝ} (hg : IsWindow 3 g) : primeComb 3 g
 /-! ## The door -/
 
 /-- **The Weil criterion for `ζ_{ℚ(√−3)}` on `ζ`'s zeros**: an off-line zero `ρ` of `ξ` gives a pole-free window `G` at some
-level `x > 1` with `weilFormE x G < 0`. For `ζ`'s own form this is the sealed `RH.Thesis.PhotonFree.exists_photonFree_window_neg`;
+level `x > 1` with `weilFormE x G < 0`. For `ζ`'s own form this is the `RH.Thesis.PhotonFree.exists_photonFree_window_neg`;
 for `ζ_{ℚ(√−3)}` it is the explicit formula of `L(·, χ₋₃)`'s consequence, stated as the route's hypothesis. -/
 def WeilCriterionE : Prop :=
   ∀ ρ : ℂ, RH.Thesis.Xi.xi ρ = 0 → ρ.re ≠ 1 / 2 → ρ.im ≠ 0 →
@@ -232,8 +232,8 @@ theorem riemannHypothesis_of_pfLevelE (hW : WeilCriterionE) (hPF : ∀ x : ℝ, 
     _root_.RiemannHypothesis :=
   RH.Connections.thesisRH_iff_rh.mp (thesisRH_of_pfLevelE hW hPF)
 
-/-- **The `ℚ(√−3)` door from level 3.** Levels `≤ 2` are proved (`pfLevelE_le_two`), so `WeilCriterionE` and `PFLevelE n` at
-every integer `n ≥ 3` give Mathlib's RH. Proof path: the route's door with every proved level discharged. -/
+/-- **The `ℚ(√−3)` door from level 3.** Levels `≤ 2` hold (`pfLevelE_le_two`), so `WeilCriterionE` and `PFLevelE n` at
+every integer `n ≥ 3` give Mathlib's RH. Proof path: the route's door with every shown level discharged. -/
 theorem riemannHypothesis_of_pfLevelE_ge_three (hW : WeilCriterionE) (hPF : ∀ n : ℕ, 3 ≤ n → PFLevelE n) :
     _root_.RiemannHypothesis := by
   refine riemannHypothesis_of_pfLevelE hW fun x hx => ?_
@@ -244,8 +244,8 @@ theorem riemannHypothesis_of_pfLevelE_ge_three (hW : WeilCriterionE) (hPF : ∀ 
       omega
     exact pfLevelE_mono hx (Nat.le_ceil x) (hPF _ hn)
 
-/-- Every zero of `ζ` is a zero of `L(η₀) = ζ · L(·, χ₋₃)` (the sealed `RH.PhotonSector.Leta0`): a zero-free `L(η₀)` on
-`Re s > ½` gives Mathlib's RH. Proof path: the `ℚ(√−3)` route lands on the sealed `RH.riemann_hypothesis_of_zeta_ne_zero`. -/
+/-- Every zero of `ζ` is a zero of `L(η₀) = ζ · L(·, χ₋₃)` (the `RH.PhotonSector.Leta0`): a zero-free `L(η₀)` on
+`Re s > ½` gives Mathlib's RH. Proof path: the `ℚ(√−3)` route lands on the `RH.riemann_hypothesis_of_zeta_ne_zero`. -/
 theorem riemannHypothesis_of_Leta0_ne_zero (h : ∀ s : ℂ, 1 / 2 < s.re → RH.PhotonSector.Leta0 s ≠ 0) :
     _root_.RiemannHypothesis :=
   RH.riemann_hypothesis_of_zeta_ne_zero fun s hs => left_ne_zero_of_mul (h s hs)

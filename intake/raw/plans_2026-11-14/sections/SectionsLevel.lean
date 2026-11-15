@@ -18,7 +18,7 @@ open RH.Thesis RH.Hammer.WeilCohnElkies
 /-- The Mellin multiplier of the Grassmann determinant over the finite set `S`: `∏_{p ∈ S}(1 − p^{−s})`. -/
 def eulerDet (S : Finset ℕ) (s : ℂ) : ℂ := ∏ p ∈ S, (1 - ((p : ℕ) : ℂ) ^ (-s))
 
-/-- The primes `≤ x`, as the sealed level kernel indexes them. -/
+/-- The primes `≤ x`, as the level kernel indexes them. -/
 def primesLe (x : ℝ) : Finset ℕ := (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime
 
 lemma prime_of_mem_primesLe {x : ℝ} {p : ℕ} (hp : p ∈ primesLe x) : p.Prime := (Finset.mem_filter.mp hp).2
@@ -82,7 +82,7 @@ theorem logDeriv_eulerDet (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) {s : ℂ}
   rw [logDeriv_apply, (hderiv p hp).deriv]
   ring
 
-/-- One prime's local factor of the sealed kernel is minus twice the real part of its term of the logarithmic
+/-- One prime's local factor of the kernel is minus twice the real part of its term of the logarithmic
 derivative: `log p · (1 − P_{p^{−1/2}}(τ log p)) = −2 Re( log p · p^{−s}/(1 − p^{−s}) )` at `s = 1/2 + iτ`. -/
 lemma local_factor_eq {p : ℕ} (hp : p.Prime) (τ : ℝ) :
     Real.log p * (1 - poissonK (1 / Real.sqrt p) (τ * Real.log p))
@@ -127,7 +127,7 @@ lemma local_factor_eq {p : ℕ} (hp : p.Prime) (τ : ℝ) :
   rw [h1]
   ring
 
-/-- **The sealed level kernel is the Grassmann determinant's logarithmic derivative on the critical line.** For every
+/-- **The level kernel is the Grassmann determinant's logarithmic derivative on the critical line.** For every
 `x` and `τ`: `Ex x τ = archKernel τ − 2 Re (eulerDet'/eulerDet)(1/2 + iτ)` with the determinant over the primes `≤ x`.
 Proof path: at every level the prime side of the certificate kernel is one object, the determinant of that level. -/
 theorem Ex_eq_archKernel_sub_logDeriv (x τ : ℝ) :
@@ -145,7 +145,7 @@ theorem Ex_eq_archKernel_sub_logDeriv (x τ : ℝ) :
 and a multiple `c` of the photon kernel such that
 `archKernel τ − 2 Re (eulerDet'/eulerDet)(1/2 + iτ) + Σ_j d_j cos(τ s_j) + c · photonK (log x) τ ≥ 0` for every `τ > 0`
 give photon-free positivity at level `x`.
-Proof path: the sealed certificate door `pfLevel_of_magicP`, read as a statement about the Grassmann determinant. -/
+Proof path: the certificate door `pfLevel_of_magicP`, read as a statement about the Grassmann determinant. -/
 theorem pfLevel_of_grass_completion {x : ℝ} (hx : 1 < x) {M : ℕ} (d s : Fin M → ℝ) (hs : ∀ j, Real.log x < s j)
     (c : ℝ)
     (h : ∀ τ : ℝ, 0 < τ → 0 ≤ archKernel τ - 2 * (logDeriv (eulerDet (primesLe x)) ((1 / 2 : ℂ) + τ * Complex.I)).re
@@ -158,7 +158,7 @@ theorem pfLevel_of_grass_completion {x : ℝ} (hx : 1 < x) {M : ℕ} (d s : Fin 
 /-- **Every level from the determinant.** If at every level `x > 2` the kernel
 `archKernel τ − 2 Re (eulerDet'/eulerDet)(1/2 + iτ)` of the Grassmann determinant over the primes `≤ x` becomes
 nonnegative after adding frequencies beyond `log x` and a multiple of the photon kernel, the Riemann hypothesis holds.
-Proof path: the sealed door `riemannHypothesis_of_magicP`; its one input at each level is a completion of the
+Proof path: the door `riemannHypothesis_of_magicP`; its one input at each level is a completion of the
 determinant's kernel. -/
 theorem riemannHypothesis_of_grass_completions
     (H : ∀ x : ℝ, 2 < x → ∃ (M : ℕ) (d s : Fin M → ℝ) (c : ℝ), (∀ j, Real.log x < s j) ∧

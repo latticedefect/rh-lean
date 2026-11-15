@@ -132,7 +132,7 @@ theorem tq_eq (n : ℕ) (a : ℚ) : ((tq n a : ℚ) : ℝ) = RH.Thesis.CC.termK 
 theorem list_sum_range (g : ℕ → ℝ) (N : ℕ) : ((List.range N).map g).sum = ∑ n ∈ Finset.range N, g n := by
   simp [Finset.sum_eq_multiset_sum, Finset.range_val, Multiset.range]
 
-/-- **`kLow a ≤ k(a)`**: `k(0) > −5.381` (sealed) plus 60 rounded-down terms of the sealed series lower bound. -/
+/-- **`kLow a ≤ k(a)`**: `k(0) > −5.381` plus 60 rounded-down terms of the series lower bound. -/
 theorem kLow_le (a : ℚ) : ((kLow a : ℚ) : ℝ) ≤ RH.Thesis.archKernel (a : ℝ) := by
   have h0 := RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_gt_sharp
   have hp := RH.Thesis.CC.archKernel_ge_partial (a : ℝ) 60
@@ -302,7 +302,7 @@ theorem list_bound (t r : ℚ) (u : ℝ) (hu : |u| ≤ r) :
 /-! ## The parts of a piece -/
 
 /-- The certificate function with the kernel and the photon kernel written out
-(`KQ_eq`, `photonK_four` of `Lift.lean`). -/
+(`KQ_eq`, `photonK_four` of `Lift`). -/
 noncomputable def Fexp (τ : ℝ) : ℝ :=
   (τ ^ 2 + 1 / 4) ^ 2 * (2 * RH.Thesis.archKernel τ + Real.pi / Real.cosh (Real.pi * τ) + Real.log 4
       - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2))

@@ -162,7 +162,7 @@ theorem window_integrable_mul {u : ℝ → ℝ} (hu : IsWindow x u) {φ : ℝ �
   (hu.smooth.continuous.mul hφ).integrable_of_hasCompactSupport
     ((RH.Thesis.Base.window_hasCompactSupport hu).mul_right)
 
-/-- `cos`-transform of the second derivative: `C_{h″}(τ) = −τ² C_h(τ)` (the sealed `cosTransform_Q` and linearity). -/
+/-- `cos`-transform of the second derivative: `C_{h″}(τ) = −τ² C_h(τ)` (the `cosTransform_Q` and linearity). -/
 theorem cosTransform_deriv2 (hh : IsWindow x h) (τ : ℝ) :
     cosTransform (deriv (deriv h)) τ = -τ ^ 2 * cosTransform h τ := by
   have hQ := RH.Thesis.CC.cosTransform_Q hh.smooth (RH.Thesis.Base.window_hasCompactSupport hh) τ
@@ -388,7 +388,7 @@ theorem primeComb_eleven_fifths (g : ℝ → ℝ) :
 
 /-- **The odd sector from a certificate.** If `τ² (k(τ) − √2 log 2 cos(τ log 2) − λ) + Σ_j (d_j + e_j τ²) cos(τ s_j) ≥ 0` for every `τ > 0`,
 with every `s_j > log(11/5)`, then the Weil form without its pole term is at least `λ ‖g‖²` on every odd window at level `11/5`. Proof
-path: the prime 2 cancels the archimedean negative direction of the odd sector (`compute/receipts/2026-11-12_odd_prime_two_cert`). -/
+path: the prime 2 cancels the archimedean negative direction of the odd sector. -/
 theorem oddFormM_ge_of_certificate {N : ℕ} (s d e : Fin N → ℝ) (lam : ℝ) (hs : ∀ j, Real.log (11 / 5) < s j)
     (hG : ∀ τ : ℝ, 0 < τ → 0 ≤ τ ^ 2 * (archKernel τ - Real.sqrt 2 * Real.log 2 * Real.cos (τ * Real.log 2) - lam)
       + ∑ j, (d j + e j * τ ^ 2) * Real.cos (τ * s j))

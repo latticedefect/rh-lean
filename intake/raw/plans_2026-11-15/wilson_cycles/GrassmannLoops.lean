@@ -89,8 +89,7 @@ theorem eulerDet_eq_det (S : Finset ℕ) (s : ℂ) : eulerDet S s = (1 - primeDi
   rw [h, det_diagonal, eulerDet]
   exact (Finset.prod_coe_sort S fun p => 1 - ((p : ℕ) : ℂ) ^ (-s)).symm
 
-/-- **On Mellin transforms the Grassmann determinant over `S` is multiplication by `det(1 − W(s))`.** The sealed-side
-statement `hasMellin_grass_eulerDet` with the multiplier written as the determinant. -/
+/-- **On Mellin transforms the Grassmann determinant over `S` is multiplication by `det(1 − W(s))`.** The statement `hasMellin_grass_eulerDet` with the multiplier written as the determinant. -/
 theorem hasMellin_grass_det (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) {f : ℝ → ℝ} {s m : ℂ}
     (hf : HasMellin (fun u => ((f u : ℝ) : ℂ)) s m) :
     HasMellin (fun u => ((grass S f u : ℝ) : ℂ)) s ((1 - primeDiag S s).det * m) := by
@@ -180,7 +179,7 @@ theorem hasSum_pow_mul_cos {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (θ : ℝ) :
   intro n
   exact (hterm n).symm
 
-/-- **The level kernel as loops, at every level.** For every `x` and `τ`, the sealed Euler-completed kernel is
+/-- **The level kernel as loops, at every level.** For every `x` and `τ`, the Euler-completed kernel is
 `Ex x τ = archKernel τ − 2 Σ_{k ≥ 1} Σ_{p ≤ x} log p · p^{−k/2} cos(k τ log p)`: each prime `p ≤ x` and each number of turns
 `k` contributes one cosine, at the frequency `k log p` that is the loop's length. -/
 theorem Ex_loops (x τ : ℝ) :
@@ -235,7 +234,7 @@ def loopKernel (x τ : ℝ) : ℝ :=
   ∑' k : ℕ, ∑ p ∈ primesLe x,
     Real.log p * ((1 / Real.sqrt p) ^ (k + 1) * Real.cos (((k + 1 : ℕ) : ℝ) * (τ * Real.log p)))
 
-/-- The sealed level kernel is the archimedean kernel minus twice the loop kernel, at every level. -/
+/-- The level kernel is the archimedean kernel minus twice the loop kernel, at every level. -/
 theorem Ex_eq_archKernel_sub_loopKernel (x τ : ℝ) : Ex x τ = archKernel τ - 2 * loopKernel x τ := by
   have h := (Ex_loops x τ).tsum_eq
   unfold loopKernel
@@ -245,7 +244,7 @@ theorem Ex_eq_archKernel_sub_loopKernel (x τ : ℝ) : Ex x τ = archKernel τ -
 /-- **A level from a completion of its loop kernel.** For `x > 1`: frequencies `s_j > log x` with weights `d_j` and a
 multiple `c` of the photon kernel such that `archKernel τ − 2 · loopKernel x τ + Σ_j d_j cos(τ s_j) + c · photonK (log x) τ ≥ 0`
 for every `τ > 0` give photon-free positivity at level `x`.
-Proof path: the sealed certificate door `pfLevel_of_magicP`, with the level's prime side written as its loops. -/
+Proof path: the certificate door `pfLevel_of_magicP`, with the level's prime side written as its loops. -/
 theorem pfLevel_of_loop_completion {x : ℝ} (hx : 1 < x) {M : ℕ} (d s : Fin M → ℝ) (hs : ∀ j, Real.log x < s j)
     (c : ℝ)
     (h : ∀ τ : ℝ, 0 < τ → 0 ≤ archKernel τ - 2 * loopKernel x τ
@@ -257,7 +256,7 @@ theorem pfLevel_of_loop_completion {x : ℝ} (hx : 1 < x) {M : ℕ} (d s : Fin M
 
 /-- **Every level from its loops.** If at every level `x > 2` the kernel `archKernel τ − 2 · loopKernel x τ` becomes
 nonnegative after adding frequencies beyond `log x` and a multiple of the photon kernel, the Riemann hypothesis holds.
-Proof path: the sealed door `riemannHypothesis_of_magicP`; its one input at each level is a completion of the loop kernel
+Proof path: the door `riemannHypothesis_of_magicP`; its one input at each level is a completion of the loop kernel
 of the primes up to that level. -/
 theorem riemannHypothesis_of_loop_completions
     (H : ∀ x : ℝ, 2 < x → ∃ (M : ℕ) (d s : Fin M → ℝ) (c : ℝ), (∀ j, Real.log x < s j) ∧

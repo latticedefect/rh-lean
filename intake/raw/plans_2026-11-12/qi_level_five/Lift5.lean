@@ -115,7 +115,7 @@ theorem certCp_abs : |certCp| ≤ 136 / 1000 := by
 /-! ## The tail `τ ≥ 25` -/
 
 /-- **The tail.** For any data with `|c′| ≤ 0.136` and `Σ|d_j| ≤ 678`, the weighted inequality holds at every `τ ≥ 25`:
-there `K₅(τ) ≥ 0.35` (sealed `archKernel_ge_log_sharp`), `|c′ P₅(τ)| ≤ 0.017`, `(τ² + ¼)² ≥ 390000`. -/
+there `K₅(τ) ≥ 0.35` (`archKernel_ge_log_sharp`), `|c′ P₅(τ)| ≤ 0.017`, `(τ² + ¼)² ≥ 390000`. -/
 theorem lift_tail5 {M : ℕ} (d s : Fin M → ℝ) (cp : ℝ) (hc : |cp| ≤ 136 / 1000) (hd : ∑ j, |d j| ≤ 678)
     (τ : ℝ) (hτ : 25 ≤ τ) :
     0 ≤ (τ ^ 2 + 1 / 4) ^ 2 * (KQ5 τ + cp * P5 τ) + ∑ j, d j * Real.cos (τ * s j) := by

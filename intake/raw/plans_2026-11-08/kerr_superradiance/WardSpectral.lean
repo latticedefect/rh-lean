@@ -42,7 +42,7 @@ def SpectralPositivity : Prop :=
   ∀ x : ℝ, 1 < x → ∃ μ : Measure ℝ, ∃ F : (ℝ → ℝ) → ℝ → ℂ,
     ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → weilForm x g = ∫ τ, ‖F g τ‖ ^ 2 ∂μ
 
-/-- **Spectral positivity gives RH** through the sealed `photonFree_iff_rh`.
+/-- **Spectral positivity gives RH** through the `photonFree_iff_rh`.
 Proof path: the Källén–Lehmann step closes the photon-free route. -/
 theorem rh_of_spectral (h : SpectralPositivity) : RH.Thesis.RiemannHypothesis := by
   refine photonFree_iff_rh.1 fun x hx g hg hM => ?_

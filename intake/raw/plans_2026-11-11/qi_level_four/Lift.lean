@@ -115,7 +115,7 @@ theorem certC_abs : |certC| ≤ 2776 / 1000 := by
 /-! ## The tail `τ ≥ 20` -/
 
 /-- **The tail.** For any data with `|c| ≤ 2.776` and `Σ|d_j| ≤ 322`, the weighted certificate inequality holds at every
-`τ ≥ 20`: there `K(τ) ≥ 0.7` (sealed `archKernel_ge_log_sharp`), `|c Π(τ)| ≤ 0.361`, `(τ² + ¼)² ≥ 160000`. -/
+`τ ≥ 20`: there `K(τ) ≥ 0.7` (`archKernel_ge_log_sharp`), `|c Π(τ)| ≤ 0.361`, `(τ² + ¼)² ≥ 160000`. -/
 theorem lift_tail {M : ℕ} (d s : Fin M → ℝ) (c : ℝ) (hc : |c| ≤ 2776 / 1000) (hd : ∑ j, |d j| ≤ 322)
     (τ : ℝ) (hτ : 20 ≤ τ) :
     0 ≤ (τ ^ 2 + 1 / 4) ^ 2 * (KQ τ + c * photonK (Real.log 4) τ) + ∑ j, d j * Real.cos (τ * s j) := by

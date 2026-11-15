@@ -289,7 +289,7 @@ theorem riemannHypothesis_of_approx (f : ℝ → ℝ)
 
 /-- **The density door with the ground state as target.** If the sections approximate the Gaussian ground state `ξ`
 in the norm of every strip `(a, b)` with `1/2 < a < b < 1`, then the Riemann hypothesis holds.
-Proof path: the same door with the one target the sealed record already has a Mellin transform for (`2^{1/4} Γℝ(s)/2`). -/
+Proof path: the same door with the one target the record already has a Mellin transform for (`2^{1/4} Γℝ(s)/2`). -/
 theorem riemannHypothesis_of_approx_xi
     (happ : ∀ a b : ℝ, 1 / 2 < a → a < b → b < 1 → Approx a b xi) : RiemannHypothesis :=
   riemannHypothesis_of_approx xi (fun s hs _ => by

@@ -175,7 +175,7 @@ theorem weilFormK_three_ge {g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMomen
   nlinarith
 
 /-- **`PFLevelK 3`, unconditionally.** Photon-free positivity of the `ℚ(i)` form at level 3, from the level-3 bound and
-the sealed `RH.LevelThree.KernelBlock.pfLevel_three_kernel`. Proof path: the base of the `ℚ(i)` ladder. -/
+the `RH.LevelThree.KernelBlock.pfLevel_three_kernel`. Proof path: the base of the `ℚ(i)` ladder. -/
 theorem pfLevelK_three : PFLevelK 3 := by
   intro g hg hM
   have h1 := weilFormK_three_ge hg hM
@@ -211,8 +211,7 @@ def K3Step (n lam : ℝ) : Prop :=
     ∃ h : ℝ → ℝ, IsWindow n h ∧ poleMoment h = 0 ∧ weilFormK n h - lam * ∫ w, h w ^ 2 ≤ weilFormK (n + 1) g
 
 /-- **The transfer step.** A gap `λ` at level `n` and K3 at step `n` with the same `λ` give `PFLevelK (n + 1)`. Proof
-path: the `ℚ(i)` analogue of the widening step; its input K3 is measured to hold at steps 2–4 and to fail from step 5
-(`compute/receipts/2026-11-08_dedekind_transfer`). -/
+path: the `ℚ(i)` analogue of the widening step; its input K3 is measured to hold at steps 2–4 and to fail from step 5. -/
 theorem pfLevelK_succ_of_K3 {n lam : ℝ} (hgap : GapK n lam) (hK3 : K3Step n lam) : PFLevelK (n + 1) := by
   intro g hg hM
   obtain ⟨h, hh, hhM, hle⟩ := hK3 g hg hM
@@ -222,7 +221,7 @@ theorem pfLevelK_succ_of_K3 {n lam : ℝ} (hgap : GapK n lam) (hK3 : K3Step n la
 /-! ## The door -/
 
 /-- **The Weil criterion for `ζ_{ℚ(i)}` on `ζ`'s zeros**: an off-line zero `ρ` of `ξ` gives a pole-free window `G` at some
-level `x > 1` with `weilFormK x G < 0`. For `ζ`'s own form this is the sealed
+level `x > 1` with `weilFormK x G < 0`. For `ζ`'s own form this is the 
 `RH.Thesis.PhotonFree.exists_photonFree_window_neg`; for `ζ_{ℚ(i)}` it follows from the explicit formula of `L(·, χ₋₄)`. -/
 def WeilCriterionK : Prop :=
   ∀ ρ : ℂ, RH.Thesis.Xi.xi ρ = 0 → ρ.re ≠ 1 / 2 → ρ.im ≠ 0 →
@@ -244,8 +243,8 @@ theorem riemannHypothesis_of_pfLevelK (hW : WeilCriterionK) (hPF : ∀ x : ℝ, 
     _root_.RiemannHypothesis :=
   RH.Connections.thesisRH_iff_rh.mp (thesisRH_of_pfLevelK hW hPF)
 
-/-- **The `ℚ(i)` door from level 4.** Level 3 is proved (`pfLevelK_three`), so `WeilCriterionK` and `PFLevelK n` at every
-integer `n ≥ 4` give Mathlib's RH. Proof path: the route's door with every proved level discharged. -/
+/-- **The `ℚ(i)` door from level 4.** Level 3 holds (`pfLevelK_three`), so `WeilCriterionK` and `PFLevelK n` at every
+integer `n ≥ 4` give Mathlib's RH. Proof path: the route's door with every shown level discharged. -/
 theorem riemannHypothesis_of_pfLevelK_ge_four (hW : WeilCriterionK) (hPF : ∀ n : ℕ, 4 ≤ n → PFLevelK n) :
     _root_.RiemannHypothesis := by
   refine riemannHypothesis_of_pfLevelK hW fun x hx => ?_

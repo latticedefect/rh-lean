@@ -666,7 +666,7 @@ theorem foldKerr_corner {D : ℝ} (hD : 2 < D) :
   exact ⟨(corner_radius hlt ha).1, RH.FoldOrbits.rungRefl_fixed_iff D⟩
 
 /-- **RH is the statement that no rung corner carries a zero**: `RiemannHypothesis` iff `RungDefinite D` (no zero of
-`rungM D w = ζ(w) ζ(w − D/2 + 1)` on `Re w = D/4`) for every `2 < D ≤ 4`, from the sealed `rh_of_rungDefinite` and
+`rungM D w = ζ(w) ζ(w − D/2 + 1)` on `Re w = D/4`) for every `2 < D ≤ 4`, from the `rh_of_rungDefinite` and
 `rungDefinite_of_rh`. -/
 theorem rh_iff_corner :
     RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D :=
@@ -691,7 +691,7 @@ theorem rh_iff_corner_temperature :
   · intro h D hD h4; exact h D hD ((foldKerr_temp_le_photon_iff hD).mpr h4)
 
 /-- **The lattice rungs are definite**: `RungDefinite (8k)` for every `k ≥ 1` (so `D = 8, 16, 24, 32`), while
-`RungDefinite (8n + 12)` fails for every `n` (sealed `not_rungDefinite_twelve_add`). -/
+`RungDefinite (8n + 12)` fails for every `n` (`not_rungDefinite_twelve_add`). -/
 theorem lattice_rungs :
     (∀ k : ℕ, 1 ≤ k → RH.FoldOrbits.RungDefinite (8 * k)) ∧ (∀ n : ℕ, ¬ RH.FoldOrbits.RungDefinite (8 * n + 12)) := by
   refine ⟨fun k hk => RH.FoldOrbits.rungDefinite_of_gt_four ?_ fun n hn => ?_, RH.FoldOrbits.not_rungDefinite_twelve_add⟩

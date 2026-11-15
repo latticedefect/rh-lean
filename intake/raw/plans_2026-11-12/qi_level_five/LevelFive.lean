@@ -205,7 +205,7 @@ structure MagicKW5 where
       + ∑ j, d j * Real.cos (τ * s j)
 
 /-- **A weighted certificate gives `PFLevelK 5`.** On a pole-free level-5 window `g = h/4 − h''` with `h` a level-5
-window (sealed `exists_Qpre`, `cosTransform_Q`); the photon term reads `π M₀² = 0` against `ĝ²`, the far cosines read `0`
+window (`exists_Qpre`, `cosTransform_Q`); the photon term reads `π M₀² = 0` against `ĝ²`, the far cosines read `0`
 against `ĥ²`, so `QK5 g = (1/π) ∫ ĥ² · lift ≥ 0`. Proof path: level 5 of the `ℚ(i)` ladder from a pointwise inequality. -/
 theorem pfLevelK_five_of_magicW (C : MagicKW5) : PFLevelK 5 := by
   rw [pfLevelK_five_iff]

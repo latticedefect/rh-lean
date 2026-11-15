@@ -92,7 +92,7 @@ theorem xi_two_ne_zero : RH.Thesis.Xi.xi 2 ≠ 0 := by
 states' transforms of the form `E · ξ`, `E` analytic on `Re s > 1/2` and `E 2 ≠ 0`. The zero condition of the general door is
 then automatic (`xi_eq_zero_of_zeta`). Under RH that condition is vacuous for a general `L`, so the general door's content is
 only in which functions converge; this form states the content the data shows: the ground states approach `Ξ` times a smooth
-envelope (`compute/receipts/2026-11-12_door_ground_states`). -/
+envelope. -/
 theorem riemannHypothesis_of_weil_ground_states_envelope (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)

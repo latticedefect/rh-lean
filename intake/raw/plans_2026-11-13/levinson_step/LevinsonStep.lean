@@ -166,7 +166,7 @@ theorem combS_of_window {x : ℝ} (hx : 0 < x) {g : ℝ → ℝ} (hg : IsWindow 
   · have hxn : x < (n : ℝ) := Nat.lt_of_floor_lt hn
     rw [RH.Hammer.WeilCohnElkies.autocorr_eq_zero_of_far hg (Real.log_lt_log hx hxn), mul_zero]
 
-/-- **On an even window the stationary form is the sealed `weilForm`.** Proof path: stationary positivity at every length gives
+/-- **On an even window the stationary form is the `weilForm`.** Proof path: stationary positivity at every length gives
 the stability hypothesis, hence RH. -/
 theorem weilS_eq_weilForm {x : ℝ} (hx : 0 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : weilS g = weilForm x g := by
   unfold weilS weilForm
@@ -541,7 +541,7 @@ theorem IsBump.od {c : ℝ} (h : IsBump (-c) c u) : IsBump (-c) c (fun w => (u w
     rw [h1, h2]; simp⟩
 
 /-- **The stationary form splits into the even and the odd sector**: `W(u) = W(u_even) + W(u_odd)` for `u` supported in
-`[−c, c]`. Proof path: stationary positivity at one level is the sealed even positivity together with the odd sector. -/
+`[−c, c]`. Proof path: stationary positivity at one level is the even positivity together with the odd sector. -/
 theorem weilS_sector {c : ℝ} (h : IsBump (-c) c u) :
     weilS u = weilS (fun w => (u w + u (-w)) / 2) + weilS (fun w => (u w - u (-w)) / 2) := by
   have h1 := weilS_add_smul h.ev h.od 1
@@ -555,7 +555,7 @@ theorem weilS_sector {c : ℝ} (h : IsBump (-c) c u) :
 /-- **Odd-sector positivity at level `x`**: the stationary form (pole term included) is nonnegative on every odd window. -/
 def OddPos (x : ℝ) : Prop := ∀ g : ℝ → ℝ, IsOddWindow x g → 0 ≤ weilS g
 
-/-- **Stationary positivity at one level from its two sectors.** Proof path: the base of the Levinson door is the sealed even
+/-- **Stationary positivity at one level from its two sectors.** Proof path: the base of the Levinson door is the even
 positivity and the odd sector. -/
 theorem statPos_of_sectors {x : ℝ} (hx : 1 < x) (he : ∀ g : ℝ → ℝ, IsWindow x g → 0 ≤ weilForm x g) (ho : OddPos x) :
     StatPos (Real.log x) := by
