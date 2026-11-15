@@ -195,6 +195,8 @@ AREA_OF_PREFIX = {
     # Hodge, Gram and Krein-Langer: realisations of the Weil form
     'RH.NaturalHodgeWiring': 6, 'RH.RealisationNoGo': 6, 'RH.TowerLimit': 6, 'RH.TowerLimitRealisation': 6,
     'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6,
+    # the Yang–Mills transfer-step forms (intake ym_krein_pencil): Krein pencil, Gram area, Wilson metric, trace doubling
+    'YangMills': 6,
     # special functions
     'RH.Thesis.Andreief': 8, 'RH.Thesis.Kerr': 8,
     # curves, lattices

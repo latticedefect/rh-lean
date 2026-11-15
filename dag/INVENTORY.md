@@ -219,7 +219,7 @@ Totals: 24277 files (21318 unique), 258979 declarations: 5829 sealed, 3633 vendo
 | `raw/plans_2026-11-15/level_joins` | 1 | 1 | 14 | 0 | 0 | 14 | 0 | 0 | 1/0/0 | `intake/raw/plans_2026-11-15/level_joins/NOTES.md` |
 | `raw/plans_2026-11-15/one_sided_riesz` | 20 | 20 | 164 | 0 | 0 | 164 | 0 | 0 | 20/0/0 | `intake/raw/plans_2026-11-15/one_sided_riesz/NOTES.md` |
 | `raw/plans_2026-11-15/wilson_cycles` | 3 | 3 | 60 | 0 | 0 | 60 | 0 | 0 | 3/0/0 | `intake/raw/plans_2026-11-15/wilson_cycles/NOTES.md` |
-| `raw/plans_2026-11-15/ym_krein_pencil` | 6 | 6 | 124 | 0 | 0 | 124 | 0 | 0 | 4/0/0 |  |
+| `raw/plans_2026-11-15/ym_krein_pencil` | 6 | 6 | 124 | 0 | 0 | 124 | 0 | 0 | 4/0/0 | `intake/raw/plans_2026-11-15/ym_krein_pencil/NOTES.md` |
 | `raw/scratch_2026-11-05/work_band` | 6 | 5 | 58 | 0 | 0 | 58 | 0 | 0 | - |  |
 | `raw/scratch_2026-11-05/work_hammer` | 35 | 35 | 1295 | 0 | 0 | 1295 | 3 | 0 | - |  |
 | `raw/scratch_2026-11-05/work_hzero` | 6 | 5 | 220 | 0 | 0 | 220 | 0 | 0 | - |  |
