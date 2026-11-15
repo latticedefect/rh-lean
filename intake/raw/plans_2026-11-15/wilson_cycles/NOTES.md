@@ -114,6 +114,41 @@ What remains for `det B₂(167) = −27` as a statement about the matrix: that t
 listed numbers. The thesis proves the first six by compiled evaluation and takes the other nine from Sage; no matrix is
 in this file. A kernel check needs the powers computed on lists and tied to `Matrix` multiplication.
 
+## The join at every level (`GrassmannLoops.lean`; Tom 2026-11-15: "why not all levels", "didn't we just do teh grassmanian", "Yes, join them")
+
+`GrassmannLoops.lean`, namespace `RH.Sections`, imports `SectionsLevel` (2026-11-14) and `NewtonBridge`; compiled by
+`test.sh GrassmannLoops` (`GrassmannLoops.out`: no errors, no warnings, no `sorry`; the twelve theorems printed have
+`[propext, Classical.choice, Quot.sound]`); a row of `scripts/intake_modules.tsv`.
+
+`primeDiag S s` is the diagonal matrix with one entry `p^{−s}` for each `p` of a finite set `S`.
+
+| theorem | statement |
+|---|---|
+| **`eulerDet_eq_det`** | `eulerDet S s = det(1 − primeDiag S s)`: the Grassmann determinant's multiplier `∏_{p ∈ S}(1 − p^{−s})` is `det(1 − W)` |
+| `hasMellin_grass_det` | on Mellin transforms the Grassmann determinant over `S` (`grass`) is multiplication by `det(1 − W(s))` |
+| `eulerDet_eq_eval` | it is the value at `1` of the polynomial `det(1 − X W)` |
+| **`trace_primeDiag_pow`** | the loop sums: `Tr(W^k) = Σ_{p ∈ S} (p^{−s})^k` |
+| `esym_diagonal`, **`esym_primeDiag`** | the terms of the Grassmann determinant by degree: `e_k(W) = Σ_{T ⊆ S, #T = k} ∏_{p ∈ T} p^{−s}` |
+| `eulerDet_cycle_expansion` | the cycle expansion for every `S`, `s`, `N` (from `charpolyRev_logDeriv`) |
+| `eulerDet_newton` | Newton's identities between the Grassmann terms and the loop sums, for every `S` and `s` |
+| `hasSum_pow_mul_cos` | the Poisson series: `Σ_{k ≥ 1} r^k cos(kθ) = (r cos θ − r²)/(1 − 2r cos θ + r²)`, `0 ≤ r < 1` |
+| **`Ex_loops`** | at every level `x` and every `τ`: `Ex x τ = archKernel τ − 2 Σ_{k ≥ 1} Σ_{p ≤ x} log p · p^{−k/2} cos(k τ log p)` |
+| `loopKernel`, `Ex_eq_archKernel_sub_loopKernel` | the loop kernel of a level, and `Ex x τ = archKernel τ − 2 · loopKernel x τ` |
+| **`pfLevel_of_loop_completion`**, **`riemannHypothesis_of_loop_completions`** | the sealed certificate doors (`pfLevel_of_magicP`, `riemannHypothesis_of_magicP`) with the prime side written as loops: if at every level `x > 2` the kernel `archKernel − 2 · loopKernel x` becomes nonnegative after adding frequencies beyond `log x` and a multiple of the photon kernel, the Riemann hypothesis holds |
+
+Wired: the last row is a door onto Mathlib's `RiemannHypothesis` through the sealed `riemannHypothesis_of_magicP`; its open
+input is the one the level-certificate route already names (a completion at every level), now stated on loops.
+
+So the three statements of one shape are one statement. The sealed level kernel `Ex x` is the archimedean kernel minus
+the loops of `det(1 − W)` over the primes up to the level: the loop of `k` turns around `p` has length `k log p`, weight
+`log p · p^{−k/2}`, and enters as one cosine at its length. The sealed `Kx` (the level's exact kernel) is by its
+definition the same sum kept to the loops with `p^k ≤ x`; that restatement is not in Lean here.
+
+Not joined: the sealed `RH.Thesis.FrobeniusTrace` identities (the `2 × 2` Frobenius at each prime, with coefficients in
+the Hecke ring) are not derived from `charpolyRev_logDeriv`; `primeDiag` is the rank-one-per-prime case (`ζ`), not the
+rank-two one.
+
+## What it does not say
 ## What it does not say
 
 * The exponential form `ζ = exp(Σ N_k u^k/k)` (a power series in characteristic zero, or an analytic statement for small

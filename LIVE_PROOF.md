@@ -4949,3 +4949,13 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `newton_esym` (Newton's identities, any commutative ring) and `RH.IharaKM.charpolyRev_newton`. `elem167`: the thesis's fifteen walk counts give
   `[1, 4, −17, …, −27]`, checked by the kernel; `det_of_walkCounts167`: a matrix with those traces has determinant `−27`. Not checked here: that
   `B₂(167)` has those traces (the thesis has the first six by compiled evaluation, the other nine from Sage).
+- LEAN (intake, `intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean`, `RH.Sections`; Tom: "didn't we just do teh grassmanian",
+  "Yes, join them"; no `sorry`, standard axioms): the Grassmann determinant of 2026-11-14 over any finite set of primes is `det(1 − W)` for
+  `W = primeDiag S s`, the diagonal matrix of the `p^(−s)` (`eulerDet_eq_det`, `hasMellin_grass_det`); its traces are the prime power sums and
+  its coefficients the sums over sets of distinct primes (`trace_primeDiag_pow`, `esym_primeDiag`), with the cycle expansion and Newton's
+  identities of `WilsonCycles`/`NewtonBridge` applied to it (`eulerDet_cycle_expansion`, `eulerDet_newton`). **The sealed level kernel is a sum
+  over loops at every level: `Ex x τ = archKernel τ − 2·loopKernel x τ`, `loopKernel x τ = Σ_{k ≥ 1} Σ_{p ≤ x} log p · p^(−k/2) cos(k τ log p)`**
+  (`Ex_loops`, `Ex_eq_archKernel_sub_loopKernel`). Doors: `pfLevel_of_loop_completion` (far frequencies beyond `log x` and a photon term that
+  make `archKernel − 2·loopKernel` nonnegative give `PFLevel x`) and `riemannHypothesis_of_loop_completions` (such a completion at every
+  `x > 2` gives RH), the sealed `pfLevel_of_magicP` / `riemannHypothesis_of_magicP` with the kernel written as its loop sum. Open input: the
+  completions themselves, at every level.
