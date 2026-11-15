@@ -102,7 +102,7 @@ theorem mertensReader_rel {s : ℂ} (hs : 1 < s.re) :
     _ = s - 1 := by rw [hT, hL, mul_one]
 
 /-- **One sign of `M(x)` at one exponent gives a zero-free half-plane**: if `σ · M(x) ≤ C · x^(½ + e)` for all large `x`,
-then `ζ ≠ 0` on `Re s > ½ + e`. Proof path: the one-sided form of the sealed Mertens door. -/
+then `ζ ≠ 0` on `Re s > ½ + e`. Proof path: the one-sided form of the Mertens door. -/
 theorem zeta_ne_zero_of_oneSided_mertens_exponent (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e)
     (hbound : ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * (mertens x : ℝ) ≤ C * x ^ (1 / 2 + e))
     (s : ℂ) (hs : 1 / 2 + e < s.re) : riemannZeta s ≠ 0 := by
@@ -148,7 +148,7 @@ theorem zeta_ne_zero_of_oneSided_mertens_exponent (σ : ℝ) (hσ : σ = 1 ∨ �
   exact right_ne_zero_of_mul hz
 
 /-- **The one-sided Mertens door.** If for one sign `σ = ±1` and every `ε > 0`, `σ · M(x) ≤ C · x^(½ + ε)` for all large
-`x`, then RH. Proof path: the sealed `rh_of_mertensSqrt` with its two-sided bound replaced by one sign. -/
+`x`, then RH. Proof path: `rh_of_mertensSqrt` with its two-sided bound replaced by one sign. -/
 theorem riemannHypothesis_of_oneSided_mertens (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (hbound : ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * (mertens x : ℝ) ≤ C * x ^ (1 / 2 + ε)) :
     RiemannHypothesis := by

@@ -1,0 +1,234 @@
+{
+ "unit": "unit62",
+ "why": "Tom 2026-11-15 ('copy seths file and get it itn'): unit 62 files Seth Schultz's Landau lemma on nonnegative Mellin transforms (lattice-collab, compiled at the pin) and the one-sided readers built on it: the Riesz door at every order, the one-sided Mertens door, the Landau step for a general relation, the dilation-average doors and the Abel bridge.",
+ "tom": "Tom 2026-11-15: 'copy seths file and get it itn'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "file": "lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean",
+   "why": "Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment",
+   "spans": [
+    [
+     1,
+     2
+    ],
+    [
+     31,
+     590
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "file": "plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean",
+   "why": "the abstract one-sided step for zetaReg",
+   "spans": [
+    [
+     8,
+     247
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import NonnegativeMellinBoundary",
+     "old": "import NonnegativeMellinBoundary\n",
+     "new": "import Plans.Nov15.NonnegativeMellinBoundary\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "file": "plans_2026-11-15/one_sided_riesz/RieszReader.lean",
+   "why": "the sharp reader and its Mellin relation",
+   "spans": [
+    [
+     7,
+     300
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedDoor",
+     "old": "import OneSidedDoor\n",
+     "new": "import Plans.Nov15.OneSidedDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.TailPrimitive",
+   "file": "plans_2026-11-15/one_sided_riesz/TailPrimitive.lean",
+   "why": "the transform of a primitive (one Fubini step)",
+   "spans": [
+    [
+     6,
+     126
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "file": "plans_2026-11-15/one_sided_riesz/RieszDoor.lean",
+   "why": "the Riesz door at every order",
+   "spans": [
+    [
+     7,
+     160
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import RieszReader",
+     "old": "import RieszReader\n",
+     "new": "import Plans.Nov15.RieszReader\n"
+    },
+    {
+     "name": "import TailPrimitive",
+     "old": "import TailPrimitive\n",
+     "new": "import Plans.Nov15.TailPrimitive\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.OneSidedGeneral",
+   "file": "plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean",
+   "why": "the Landau step for a general relation and multiplier",
+   "spans": [
+    [
+     7,
+     214
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedDoor",
+     "old": "import OneSidedDoor\n",
+     "new": "import Plans.Nov15.OneSidedDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "file": "plans_2026-11-15/one_sided_riesz/MertensOneSided.lean",
+   "why": "the one-sided Mertens door",
+   "spans": [
+    [
+     6,
+     159
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedGeneral",
+     "old": "import OneSidedGeneral\n",
+     "new": "import Plans.Nov15.OneSidedGeneral\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.OneSidedZ",
+   "file": "plans_2026-11-15/one_sided_riesz/OneSidedZ.lean",
+   "why": "the Landau step for any entire function with no real zero right of one half",
+   "spans": [
+    [
+     5,
+     189
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedDoor",
+     "old": "import OneSidedDoor\n",
+     "new": "import Plans.Nov15.OneSidedDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "file": "plans_2026-11-15/one_sided_riesz/DilationAverage.lean",
+   "why": "the transform of a dilated reader",
+   "spans": [
+    [
+     5,
+     107
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import RieszDoor",
+     "old": "import RieszDoor\n",
+     "new": "import Plans.Nov15.RieszDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "file": "plans_2026-11-15/one_sided_riesz/DilationDoor.lean",
+   "why": "the door for averages of the sharp error over dilations",
+   "spans": [
+    [
+     6,
+     380
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import DilationAverage",
+     "old": "import DilationAverage\n",
+     "new": "import Plans.Nov15.DilationAverage\n"
+    },
+    {
+     "name": "import MertensOneSided",
+     "old": "import MertensOneSided\n",
+     "new": "import Plans.Nov15.MertensOneSided\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "file": "plans_2026-11-15/one_sided_riesz/PoleReader.lean",
+   "why": "the same door for the pole-compensated error",
+   "spans": [
+    [
+     7,
+     134
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import DilationDoor",
+     "old": "import DilationDoor\n",
+     "new": "import Plans.Nov15.DilationDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.AbelBridge",
+   "file": "plans_2026-11-15/one_sided_riesz/AbelBridge.lean",
+   "why": "the Abel bridge from prime sums to the pole-compensated error",
+   "spans": [
+    [
+     5,
+     149
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import PoleReader",
+     "old": "import PoleReader\n",
+     "new": "import Plans.Nov15.PoleReader\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "chapter": "c66_unit62_one_sided",
+ "title": "Unit 62: one-sided readers (Landau's theorem and the Riesz door) (2026-11-15)",
+ "intro": "From intake/raw lattice\\_collab (Seth Schultz's lemma on nonnegative Mellin transforms) and plans\\_2026-11-15 one\\_sided\\_riesz: a bound on one sign of a reader of the prime error gives zero-freeness; the Riesz door at every order, the one-sided Mertens door, the dilation-average doors and the Abel bridge."
+}

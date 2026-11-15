@@ -199,8 +199,8 @@ lemma Dk_real_ne_zero (k : ℕ) {t : ℝ} (ht : 0 < t) : Dk k (t : ℂ) ≠ 0 :=
 
 /-! ### The Mellin relation at order 0 -/
 
-/-- `s · zetaReg(s) · ∫₁^∞ x^(−s−1) err0(x) dx = −zetaReg′(s) − zetaSing(s) zetaReg(s)` for `Re s > 2`: the sealed
-Abel-summation identity and the sealed derivative of `zetaReg`. -/
+/-- `s · zetaReg(s) · ∫₁^∞ x^(−s−1) err0(x) dx = −zetaReg′(s) − zetaSing(s) zetaReg(s)` for `Re s > 2`: the
+Abel-summation identity of the Dirichlet series and the derivative of `zetaReg`. -/
 theorem reader_rel_zero {s : ℂ} (hs : 2 < s.re) :
     Dk 0 s * zetaReg s * tailMellin (reader 0) s = -deriv zetaReg s - zetaSing s * zetaReg s := by
   have h1 : 1 < s.re := by linarith
