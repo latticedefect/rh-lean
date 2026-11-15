@@ -41,7 +41,9 @@ The proof is Matsuura–Ohta's, rearranged for block matrices: with the start ma
 - The two integrals: the Gaussian integral over the Hermitian scalars `Φ_v` (giving `det(M − q A_U)^{−1/2}`, their
   (3.8)) and the Haar integral over the links (their §4). The theorems are the identity of the integrands.
 - The cycle expansion `ζ_G(q; X) = exp Σ_k (1/k) Σ_{C reduced, |C| = k} Tr P_C(X)` (their (2.10), Wilson loops along
-  reduced cycles): not proved; `W`'s entries are the one-step version.
+  reduced cycles): proved since, in its logarithmic-derivative form, in `../../plans_2026-11-15/wilson_cycles/`
+  (`trace_W_pow`: `Tr(W^k)` is the sum of the Wilson loops over closed reduced paths of length `k`; `cycle_expansion`). The
+  exponential form is not stated.
 - No Brandt graph is built as a `Graph` here; the link to the Brandt side is `extended_ihara_regular` (for `K = 1`,
   `X = 1` the eigen-factors `1 − λ u + q u²` are `RH.WilsonPencil.pencil` at `q = 2` and the local Ihara factors of
   `RH.EsTower.ihara_root_on_circle`).

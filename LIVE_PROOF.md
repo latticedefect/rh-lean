@@ -4932,3 +4932,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   unequal spins, the half on `log 2`. Random number sets fit about as often (at least 26% and 40%); the planes do not nest from six to eight
   and their spins are not ordered by their primes. Existence does not single the primes out; the overdetermined number remains the
   equal-spin six-dimensional cell (0.59%, chance 3.5%).
+- LEAN (intake, `intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean`, `RH.IharaKM`; Tom: "have we not done some of this work before
+  … plaquette action, wilson loops and stuff … the Hurwitz–Wilson and Ihara–Kazakov–Migdal", "Yes, prove it"; no `sorry`, standard axioms):
+  the cycle expansion that `ihara_km` listed as not proved. **`trace_W_pow`: the trace of the `k`-th power of the edge matrix is the sum, over
+  the closed reduced paths of length `k`, of the traces of their Wilson loops** (ordered products of the transports `X e`, `(X e)⁻¹`).
+  **`cycle_expansion`**: with `P = det(1 − uW) = ζ⁻¹` and `N_k` those sums, `P′ + P·Σ_{k ≤ N} N_k u^{k−1}` is divisible by `u^N` for every `N`, that is
+  `u ζ′/ζ = Σ_k N_k u^k` (Matsuura–Ohta (2.10), logarithmic-derivative form, in every characteristic); `cycle_expansion_coeff` the same as
+  Newton's identities. General statements proved on the way: the trace of an ordered product of matrices as a sum over closed chains
+  (`trace_prod_ofFn`), Jacobi's formula for a matrix of polynomials (`derivative_det`). Not stated: the exponential form; the Gaussian and
+  Haar integrals of the Kazakov–Migdal model. Nothing toward `widen_core_ge_three`.
