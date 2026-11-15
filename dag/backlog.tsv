@@ -1,4 +1,5 @@
 # intake Lean files of plans_2026-10-30..11-06 (SpherePacking ports left out) against scripts/pipeline/units/*.json and dag/transfer.yaml; generated 2026-11-06
+# labels of UNFILED rows (2026-11-15), in the status column: for a file on the map (dag/intake_graph.jsonl) `door: k of n` (k of its n theorems conclude RH or an equivalence), `feeds a door` / `feeds a door: k of n` (theorems some intake door uses), `on the map, no door`; for a file not on the map, the verdict of scripts/dupscan.py. Regenerate after the map or the scan changes.
 status	theorems	sorry	file
 UNFILED	31	0	intake/raw/plans_2026-10-30/ZetaPoleDoor.lean
 UNFILED	5	0	intake/raw/plans_2026-10-30/window_doors/Lucas.lean
@@ -315,28 +316,28 @@ SEALED(unit44)	53	1	intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring
 SEALED(unit47)	7	0	intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean
 SEALED(unit47)	4	0	intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean
 SEALED(unit47)	7	0	intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean
-UNFILED	17	0	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
+UNFILED(feeds a door: 15 of 27)	17	0	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
 UNFILED	11	0	intake/raw/openai_knp/Dictionary.lean
 SEALED(unit49)	7	0	intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean
-UNFILED	45	0	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
+UNFILED(door: 1 of 45)	45	0	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
 SEALED(unit49)	16	0	intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean
 SEALED(unit49)	12	0	intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean
-UNFILED	28	0	intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean
-UNFILED	3	0	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
-UNFILED	6	0	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
-UNFILED	12	0	intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean
-UNFILED	21	0	intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean
-UNFILED	18	0	intake/raw/plans_2026-11-07/rung_two/RungTwo.lean
-UNFILED	22	0	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
-UNFILED	9	0	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
-UNFILED	13	0	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
-UNFILED	54	0	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
+UNFILED(on the map, no door)	28	0	intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean
+UNFILED(on the map, no door)	3	0	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
+UNFILED(on the map, no door)	6	0	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
+UNFILED(on the map, no door)	12	0	intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean
+UNFILED(on the map, no door)	21	0	intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean
+UNFILED(on the map, no door)	18	0	intake/raw/plans_2026-11-07/rung_two/RungTwo.lean
+UNFILED(on the map, no door)	22	0	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
+UNFILED(on the map, no door)	9	0	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
+UNFILED(on the map, no door)	13	0	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
+UNFILED(door: 3 of 54)	54	0	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
 UNFILED	7	0	intake/raw/plans_2026-11-08/flip_temperature/FlipTemperature.lean
 UNFILED	2	0	intake/raw/plans_2026-11-08/loogle_connections/DoorsFromSource.lean
-UNFILED	1	0	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
+UNFILED(door: 1 of 1)	1	0	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
 SEALED(unit55)	17	0	intake/raw/plans_2026-11-08/loogle_connections/Connections.lean
-UNFILED	19	0	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
-UNFILED	13	0	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
+UNFILED(door: 2 of 19)	19	0	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
+UNFILED(on the map, no door)	13	0	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
 UNFILED	37	0	intake/raw/plans_2026-11-08/thesis_gaps/PinningLemma.lean
 UNFILED	10	0	intake/raw/plans_2026-11-08/doubling/Doubling.lean
 UNFILED	51	0	intake/raw/lattice_collab/pin/V265AtPin.lean
@@ -348,26 +349,26 @@ SEALED(unit53)	117	0	intake/raw/plans_2026-11-08/null_window/NullWindow.lean
 UNFILED	8	0	intake/raw/plans_2026-11-08/level_three/Arch.lean
 UNFILED	10	0	intake/raw/plans_2026-11-08/level_three/MatrixForm.lean
 UNFILED	6	0	intake/raw/plans_2026-11-08/level_three/Cross.lean
-UNFILED	37	0	intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean
+UNFILED(on the map, no door)	37	0	intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean
 UNFILED	2	0	intake/raw/plans_2026-11-08/level_three/ZeroSquares.lean
-UNFILED	46	0	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
+UNFILED(on the map, no door)	46	0	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
 UNFILED	16	0	intake/raw/plans_2026-11-08/jacobian_specZ/Divisors.lean
 UNFILED	9	0	intake/raw/plans_2026-11-08/jacobian_specZ/Orbits.lean
-UNFILED	13	0	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
-UNFILED	84	0	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
-UNFILED	16	0	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
-UNFILED	26	0	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
+UNFILED(door: 1 of 13)	13	0	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
+UNFILED(feeds a door: 80 of 84)	84	0	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
+UNFILED(feeds a door)	16	0	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
+UNFILED(feeds a door: 22 of 23)	26	0	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
 UNFILED	1	0	intake/raw/plans_2026-11-08/level_three/band_port/Bridge.lean
 UNFILED	16	0	intake/raw/plans_2026-11-08/jacobian_specZ/ThetaOrbits.lean
 SEALED(unit50)	33	0	intake/raw/plans_2026-11-08/level_three/band_port/Scalars.lean
 SEALED(unit56)	62	0	intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean
-UNFILED	13	0	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
-UNFILED	8	0	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
-UNFILED	4	0	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean
-UNFILED	6	0	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
-UNFILED	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
-UNFILED	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
-UNFILED	107	0	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
+UNFILED(door: 1 of 13)	13	0	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
+UNFILED(feeds a door: 1 of 8)	8	0	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
+UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean
+UNFILED(door: 2 of 6)	6	0	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
+UNFILED(feeds a door: 3 of 5)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
+UNFILED(door: 2 of 5)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
+UNFILED(feeds a door: 109 of 113)	107	0	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
 SEALED(unit50)	3	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Ball.lean
 SEALED(unit50)	71	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Cert.lean
 SEALED(unit50)	0	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/CertData.lean
@@ -393,49 +394,49 @@ SEALED(unit57)	1	0	intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean
 SEALED(unit58)	4	0	intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean
 SEALED(unit59)	2	0	intake/raw/plans_2026-11-10/band_level/BandLevel.lean
 SEALED(unit60)	8	0	intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean
-UNFILED	4	0	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
-UNFILED	9	0	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
-UNFILED	3	0	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
-UNFILED	3	0	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
-UNFILED	2	0	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
-UNFILED	4	0	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
-UNFILED	20	0	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
-UNFILED	12	0	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
-UNFILED	32	0	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
-UNFILED	17	0	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean
-UNFILED	13	0	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
-UNFILED	15	0	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean
-UNFILED	7	0	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
-UNFILED	9	0	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
-UNFILED	14	0	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
-UNFILED	11	0	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
-UNFILED	11	0	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
+UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
+UNFILED(door: 7 of 9)	9	0	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
+UNFILED(door: 3 of 3)	3	0	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
+UNFILED(door: 3 of 3)	3	0	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
+UNFILED(door: 2 of 2)	2	0	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
+UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
+UNFILED(door: 10 of 20)	20	0	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
+UNFILED(on the map, no door)	12	0	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
+UNFILED(on the map, no door)	32	0	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
+UNFILED(door: 6 of 16)	17	0	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean
+UNFILED(on the map, no door)	13	0	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
+UNFILED(on the map, no door)	15	0	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean
+UNFILED(on the map, no door)	7	0	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
+UNFILED(door: 4 of 9)	9	0	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
+UNFILED(door: 3 of 14)	14	0	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
+UNFILED(feeds a door: 10 of 21)	11	0	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
+UNFILED(feeds a door)	11	0	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
 UNFILED	0	0	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
-UNFILED	35	0	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
-UNFILED	4	0	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
-UNFILED	7	0	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
+UNFILED(feeds a door)	35	0	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
+UNFILED(feeds a door)	4	0	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
+UNFILED(door: 1 of 7)	7	0	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
 UNFILED	124	0	intake/raw/plans_2026-11-11/qi_level_four/chunks
-UNFILED	11	0	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
-UNFILED	11	0	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
+UNFILED(feeds a door: 12 of 16)	11	0	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
+UNFILED(feeds a door)	11	0	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
 UNFILED	0	0	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
-UNFILED	9	0	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
-UNFILED	9	0	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
-UNFILED	3	0	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
-UNFILED	7	0	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
+UNFILED(feeds a door)	9	0	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
+UNFILED(on the map, no door)	9	0	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
+UNFILED(feeds a door)	3	0	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
+UNFILED(door: 1 of 7)	7	0	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
 UNFILED	166	0	intake/raw/plans_2026-11-12/qi_level_five/chunks
-UNFILED	5	0	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
-UNFILED	9	0	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
-UNFILED	40	0	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
-UNFILED	3	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
-UNFILED	19	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
+UNFILED(door: 2 of 5)	5	0	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
+UNFILED(door: 4 of 16)	9	0	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
+UNFILED(door: 3 of 40)	40	0	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
+UNFILED(door: 2 of 10)	3	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
+UNFILED(on the map, no door)	19	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
 UNFILED	4	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/PositiveExponentialSums.lean
-UNFILED	30	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
-UNFILED	6	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean
-UNFILED	6	0	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
-UNFILED	27	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean
-UNFILED	1	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
-UNFILED	97	0	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
-UNFILED	15	0	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean
+UNFILED(on the map, no door)	30	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
+UNFILED(on the map, no door)	6	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean
+UNFILED(feeds a door: 11 of 14)	6	0	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
+UNFILED(door: 1 of 27)	27	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean
+UNFILED(on the map, no door)	1	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
+UNFILED(on the map, no door)	97	0	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
+UNFILED(on the map, no door)	15	0	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean
 UNFILED	2	0	intake/raw/plans_2026-11-12/p2_theta/ZetaThetaBridge.lean
 UNFILED	4	0	intake/raw/plans_2026-11-12/p2_theta/PrimonGasLeeYang.lean
 UNFILED	0	0	intake/raw/plans_2026-11-12/p2_theta/ConnesChainAHurwitz.lean
@@ -449,14 +450,14 @@ UNFILED	13	0	intake/raw/plans_2026-11-12/p2_theta/PolyaCasimir.lean
 UNFILED	11	0	intake/raw/plans_2026-11-12/p2_theta/ThetaKernelTransform.lean
 UNFILED	12	0	intake/raw/plans_2026-11-12/p2_theta/ThetaBridge.lean
 UNFILED	18	0	intake/raw/plans_2026-11-12/p2_theta/P2Door.lean
-UNFILED	19	0	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
-UNFILED	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
-UNFILED	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
-UNFILED	28	0	intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean
-UNFILED	22	0	intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean
-UNFILED	32	0	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
-UNFILED	41	0	intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean
-UNFILED	34	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
+UNFILED(on the map, no door)	19	0	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
+UNFILED(feeds a door: 6 of 12)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
+UNFILED(feeds a door: 3 of 12)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
+UNFILED(feeds a door: 24 of 28)	28	0	intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean
+UNFILED(feeds a door: 6 of 22)	22	0	intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean
+UNFILED(feeds a door: 30 of 32)	32	0	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
+UNFILED(on the map, no door)	41	0	intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean
+UNFILED(feeds a door: 31 of 37)	34	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
 UNFILED	1	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean
 UNFILED	0	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCertDefs.lean
 UNFILED	0	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCheckComp.lean
@@ -464,39 +465,39 @@ UNFILED	7	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddK0.lean
 UNFILED	40	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCheckSound.lean
 UNFILED	7	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCoverCore.lean
 UNFILED	5	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCover.lean
-UNFILED	52	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
-UNFILED	38	0	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
-UNFILED	21	0	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
-UNFILED	9	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean
-UNFILED	15	0	intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean
-UNFILED	35	0	intake/raw/plans_2026-11-14/sections/Sections.lean
-UNFILED	6	0	intake/raw/plans_2026-11-14/s_count/SCount.lean
-UNFILED	18	0	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
-UNFILED	10	0	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
-UNFILED	2	0	intake/raw/plans_2026-11-14/sections/SectionsStep.lean
+UNFILED(door: 1 of 60)	52	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
+UNFILED(door: 2 of 32)	38	0	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
+UNFILED(feeds a door: 20 of 21)	21	0	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
+UNFILED(door: 2 of 9)	9	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean
+UNFILED(on the map, no door)	15	0	intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean
+UNFILED(door: 6 of 35)	35	0	intake/raw/plans_2026-11-14/sections/Sections.lean
+UNFILED(on the map, no door)	6	0	intake/raw/plans_2026-11-14/s_count/SCount.lean
+UNFILED(door: 1 of 18)	18	0	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
+UNFILED(door: 1 of 10)	10	0	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
+UNFILED(on the map, no door)	2	0	intake/raw/plans_2026-11-14/sections/SectionsStep.lean
 UNFILED	5	0	intake/raw/lattice_collab/pin/V319ShellCount.lean
 UNFILED	3	0	intake/raw/lattice_collab/pin/V319AtPin.lean
 UNFILED	3	0	intake/raw/lattice_collab/pin/SethCrossReader.lean
-UNFILED	17	0	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
-UNFILED	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean
-UNFILED	20	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean
-UNFILED	1	0	intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean
-UNFILED	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean
-UNFILED	11	0	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
-UNFILED	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedWire.lean
-UNFILED	3	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean
-UNFILED	9	0	intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean
-UNFILED	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean
-UNFILED	5	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean
-UNFILED	17	0	intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean
-UNFILED	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean
-UNFILED	8	0	intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean
-UNFILED	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean
-UNFILED	13	0	intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean
-UNFILED	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/CrossSmooth.lean
-UNFILED	3	0	intake/raw/plans_2026-11-15/compositions/Compositions.lean
-UNFILED	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairing.lean
-UNFILED	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean
-UNFILED	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/PositivityDoor.lean
-UNFILED	14	0	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
-UNFILED	11	0	intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean
+UNFILED(on the map, no door)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
+UNFILED(feeds a door)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean
+UNFILED(door: 2 of 20)	20	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean
+UNFILED(feeds a door)	1	0	intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean
+UNFILED(door: 2 of 6)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean
+UNFILED(on the map, no door)	11	0	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
+UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedWire.lean
+UNFILED(feeds a door)	3	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean
+UNFILED(door: 2 of 9)	9	0	intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean
+UNFILED(feeds a door)	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean
+UNFILED(feeds a door)	5	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean
+UNFILED(door: 1 of 17)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean
+UNFILED(door: 1 of 6)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean
+UNFILED(door: 1 of 8)	8	0	intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean
+UNFILED(feeds a door: 3 of 4)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean
+UNFILED(door: 2 of 13)	13	0	intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean
+UNFILED(feeds a door)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/CrossSmooth.lean
+UNFILED(door: 3 of 3)	3	0	intake/raw/plans_2026-11-15/compositions/Compositions.lean
+UNFILED(feeds a door)	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairing.lean
+UNFILED(door: 1 of 10)	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean
+UNFILED(door: 1 of 2)	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/PositivityDoor.lean
+UNFILED(door: 1 of 14)	14	0	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
+UNFILED(door: 2 of 11)	11	0	intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean

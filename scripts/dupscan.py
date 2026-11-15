@@ -32,6 +32,7 @@ if cmd == 'sealed':
 elif cmd == 'intake':
     rows = [l.split('\t') for l in open('dag/backlog.tsv', encoding='utf-8') if l.startswith('UNFILED')]
     files = [r[3].strip() for r in rows]
+    nofile = [f for f in files if not os.path.isfile(f)]; files = [f for f in files if os.path.isfile(f)]   # a backlog row may name a folder of generated chunks or a path since moved
     mods = {f: modname(f) for f in files}; byname = {v: k for k, v in mods.items()}
     deps = {}; skip = {}
     for f in files:
@@ -66,7 +67,9 @@ elif cmd == 'intake':
             todo = [f for f in todo if f not in ready]
     for f in todo: status[f] = 'not compiled: depends on a failed file'
     for f, why in skip.items(): status[f] = 'not compiled: ' + why
-    json.dump({f: [mods[f], status.get(f, '?')] for f in files}, open(f'{W}/status.json', 'w'), indent=1)
+    out = {f: [mods[f], status.get(f, '?')] for f in files}
+    out.update({f: ['-', 'not compiled: not a file (a folder or a missing path)'] for f in nofile})
+    json.dump(out, open(f'{W}/status.json', 'w'), indent=1)
 elif cmd == 'report':
     S = collections.defaultdict(list)
     for l in open(f'{W}/sealed.tsv', encoding='utf-8'):
