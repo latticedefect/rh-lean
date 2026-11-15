@@ -69,3 +69,16 @@ level's weakest window made photon-free. The two problems have nearly the same l
 ## What the run does not say
 Floating point on a finite basis (sizes 48 and 64 agree within 6% on every resolved value); nothing is proved; the range is
 `x ≤ 4` for the full form. Nothing about RH.
+
+## After the run (not registered; read from `data/results.json`; Tom: "why negative that says something", "we're excepting a level of quantization here as well")
+* **What is an integer.** The pole-free form has exactly one negative direction at every level (this run, `photon_index`,
+  `widen_budget`): the photon is one direction, and photon-free windows are a subspace of codimension one. By interlacing
+  the photon-free minimum lies between the full form's first and second eigenvalues (C3).
+* **A ratio that locks.** `λ_PF(x)` divided by the full form's second eigenvalue at the same level:
+  `0.828, 0.685` at `x = 2, 2.5`; `0.6479, 0.6448, 0.6421, 0.6413, 0.6413, 0.6398, 0.6396, 0.6402, 0.6398, 0.6393, 0.6398` at
+  `x = 3.0, 3.2, …, 5.0`, the same to four digits at basis sizes 48 and 64, while both numbers fall from `10⁻³` to `4·10⁻¹²`.
+  From level 3.4 on the photon-free minimum is `0.640 ± 0.001` times the second eigenvalue of the full form. (At `x = 5.2`
+  the two sizes differ, `0.6396` and `0.6423`: the floor.) If only the two lowest eigenvectors of the full form matter, this
+  ratio is `c₀²/(c₀² + c₁²)` with `c₀, c₁` their pole moments, and `0.640` means `|c₁/c₀| = 0.750 ± 0.003`; that reading is
+  mine and the two pole moments were not stored. Whether the value is exactly `16/25` cannot be decided from these digits.
+* **What is not an integer.** The exchange rate with the level (`0.96` to `1.14`, drifting).
