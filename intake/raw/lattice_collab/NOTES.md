@@ -305,3 +305,6 @@ Nothing here proves it. What the record has that is the same kind of object:
 
 Every form above is RH-strength; none is a proof. Not read for this: `LIVE_PROOF.md` §8, `dag/triage/`, the V305–V318
 Lean beyond the statements cited.
+
+`NOTE_FOR_SETH_V305.md` (Tom: "Write the 305 note"): the ideas above written for Seth, each item marked Lean, measured or
+reading.
