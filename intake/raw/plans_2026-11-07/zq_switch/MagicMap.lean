@@ -309,7 +309,7 @@ theorem weilForm_ge_of_rungMass_nonneg {n : ℕ} (hn : 2 ≤ n) (h : 0 ≤ rungM
   linarith
 
 /-- **RH from one Poincaré inequality per rung.** If for every `n ≥ 2` every photon-free level-`(n+1)` window has near and prime
-jump energy at least `−rungMass n · ‖g‖²`, Mathlib's `RiemannHypothesis` holds (through the sealed `riemannHypothesis_of_widen_core`). -/
+jump energy at least `−rungMass n · ‖g‖²`, Mathlib's `RiemannHypothesis` holds (through `riemannHypothesis_of_widen_core`). -/
 theorem riemannHypothesis_of_poincare
     (H : ∀ n : ℕ, 2 ≤ n → ∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
       -rungMass n * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log ((n : ℝ) + 1)) g + combEnergy (n : ℝ) g) :

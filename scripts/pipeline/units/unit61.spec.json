@@ -1,0 +1,35 @@
+{
+ "unit": "unit61",
+ "why": "Tom 2026-11-15 ('can we please seal what we need to please and make sure we know it's sealed', 'they should already be prepped'): unit 61 files MagicMap, FoldStep and WireGolden, the Poincare form of the widening step and the fold step at one rung with their doors; the verdict table is the duplicate scan of the same day.",
+ "tom": "Tom 2026-11-15: 'can we please seal what we need to please and make sure we know it's sealed'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "file": "plans_2026-11-07/zq_switch/MagicMap.lean",
+   "why": "the Poincare form of the widening step"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "file": "plans_2026-11-08/fold_step/FoldStep.lean",
+   "why": "the fold step at one rung"
+  },
+  {
+   "module": "Plans.Nov10.WireGolden",
+   "file": "plans_2026-11-10/wire_golden/WireGolden.lean",
+   "why": "the doors of the magic map and the fold step"
+  }
+ ],
+ "namespace_renames": {},
+ "triage": [
+  "dag/dupscan.tsv"
+ ],
+ "drop": [
+  "IN_DAG",
+  "IN_MATHLIB",
+  "COPY"
+ ],
+ "chapter": "c65_unit61_fold_magic",
+ "title": "Unit 61: the Poincar\\'e form of the step, the fold step and their doors (2026-11-15)",
+ "intro": "From intake/raw plans\\_2026-11-07 zq\\_switch, plans\\_2026-11-08 fold\\_step and plans\\_2026-11-10 wire\\_golden: the widening step as a Poincar\\'e inequality (the magic map), the fold step at one rung, and the doors that apply them."
+}

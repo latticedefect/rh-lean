@@ -123,7 +123,7 @@ theorem foldStepAt_iff_abscissa {D : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) :
     exact (rungs_definite_iff_zeroFree (le_max_right _ _)).2 hZθ' D'' (by linarith) (by linarith)
 
 /-- **`FoldStep` says the zero-free abscissa never stops above `½`**: for every `½ < c ≤ 1`, if `ζ` is zero-free on `Re s > c`, it
-is zero-free on some `Re s > θ` with `θ < c`. With the sealed `foldStep_iff_rh`, this is RH. -/
+is zero-free on some `Re s > θ` with `θ < c`. With `foldStep_iff_rh`, this is RH. -/
 theorem foldStep_iff_abscissa :
     FoldStep ↔ ∀ c : ℝ, 1 / 2 < c → c ≤ 1 → ZeroFreeAbove c → ∃ θ : ℝ, θ < c ∧ ZeroFreeAbove θ := by
   rw [foldStep_iff_forall_at]
@@ -154,7 +154,7 @@ theorem foldStepAt_four_iff_quasiRH : FoldStepAt 4 ↔ ∃ θ : ℝ, θ < 1 ∧ 
   · rintro ⟨θ, hθ, hZ⟩ _
     exact ⟨θ, by norm_num; linarith, hZ⟩
 
-/-- If `ζ s ≠ 0` for `7/8 < Re s` (the hypothesis `hzf` of the sealed `sevenEighths` nodes), every rung in `(7/2, 4]` is
+/-- If `ζ s ≠ 0` for `7/8 < Re s` (the hypothesis `hzf` of the `sevenEighths` statements), every rung in `(7/2, 4]` is
 definite. -/
 theorem rungs_definite_of_sevenEighths (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) :
     ∀ D : ℝ, 7 / 2 < D → D ≤ 4 → RungDefinite D := fun D hD h4 =>
