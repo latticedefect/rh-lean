@@ -97,13 +97,25 @@ Mellin relation of a smooth reader, with `N` the kernel's transform); the one-si
 **`zeta_ne_zero_of_oneSided_dilAvg`**: for a continuous weight `k`, `1 < w < 2`, one sign and one exponent `e > 0`,
 `σ · dilAvg k w x ≤ C x^(½+e)` for large `x` gives `ζ(s) ≠ 0` wherever `Re s > ½ + e` and `dilMult k w s ≠ 0`.
 
-### The plan from here (step 1 is built; steps 2–4 are not)
+### Fourth pass (Tom: "Go on"): the pole-compensated reader and the Abel bridge, built
+
+The Weil form's far pairing is primes minus pole, and that is exactly a reader of `ψ(t) − t` (no Euler–Maclaurin term), so
+this pass is for `errP x = ψ(x) − x` rather than for the `−1`-compensated smooth sums of the old step 2.
+
+- `PoleReader.lean` (no errors, no warnings, standard axioms): `errP`, `errP_eq` (`errP = err0 −` fractional part),
+  `dilAvgP`, `abs_dilAvgP_sub_le` (the two dilation averages differ by at most a constant),
+  **`zeta_ne_zero_of_oneSided_dilAvgP`** (the dilation-average door for `ψ(x) − x`).
+- `AbelBridge.lean`: **`sum_vonMangoldt_sub_integral`**: for `F` of class `C¹` vanishing outside `[c, d]`, `1 < c ≤ d`,
+  `Σ_{n ≤ d+1} F(n) Λ(n) − ∫₁^{d+1} F = −∫₁^{d+1} errP(t) F′(t) dt` (Abel summation and one integration by parts).
+
+### The plan from here (the door and the bridge are built; the rest is not)
 
 1. **Dilation averages.** For a continuous weight `k` on `[1, w]`, `1 < w < 2`: `A_k(x) = ∫₁^w err0(x u) k(u) du`. By Fubini
    and `dilate_transform`, `s · (transform of A_k) = K(s) · s · (transform of err0) + K(s) − K(0)`, `K(s) = ∫₁^w k(u) u^s du`
    entire. With `zetaReg_ne_zero_of_oneSided_general` (`N = K`): a one-sided bound on `A_k` gives no zero where `K ≠ 0`.
-2. **Smooth readers are dilation averages** (Abel summation): `Σ (Λ(n) − 1) n^{-1/2} Y(log(n/x)) = x^{-1/2} ∫₁^w err0(x u) k(u) du`
-   with `k(u) = −u^{-3/2}(Y′(log u) − Y(log u)/2)`.
+2. **The far pairing as a dilation average of `errP`**: apply `sum_vonMangoldt_sub_integral` to `F(t) = t^{-1/2} X(log t)`, `X` the
+   cross-correlation of the two pieces (needs `X` of class `C¹`, the substitution `t = e^y` in the pole integral, the change
+   of variable `t = x u`, and the trivial-zero term, which is `O(x^{-5/2})`).
 3. **The Weil form's far pairing is such a reader** up to the pole and trivial-zero terms
    (`lattice_collab/pin/SethCrossReader.lean`); even photon-free two-piece windows give one side of it.
 4. **The `χ` versions**: the same with `Λ(n)(1 + χ(n))`, `Z = zetaReg · L(·, χ)` (`OneSidedZ.lean`), the far pairing of
