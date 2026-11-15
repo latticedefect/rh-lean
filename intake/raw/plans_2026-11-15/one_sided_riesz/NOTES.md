@@ -172,12 +172,56 @@ definition and its archimedean Lévy form (`Def_RH_Thesis_WeilForm`, `LevyEnergy
 What it is not: a proof of anything unconditional. The hypothesis is RH-equivalent (`rh_iff_statPos`), and for `ζ` the
 statement itself was already in the record; what is new is the proof, which does not use the zeros.
 
-### The plan from here (steps 1 to 4 are built; 5 is not)
+### Eighth pass (Tom: "Go on"): even windows of zero pole moment; the statement of `WeilCriterionK` for `ℚ`
+
+`WeilCriterionK` and `WeilCriterionE` ask, for each off-line zero, for an **even** window with **zero pole moment** and
+negative form. The seventh pass used pieces that are neither. This pass does the same argument inside that class, for the
+form of `ℚ`, where the far pairing already exists. Before this, in the record: the sealed
+`RH.Thesis.PhotonFree.PhotonFreePositivity`, `zeta_ne_zero_of_photonFree`, `exists_photonFree_window_neg`,
+`photonFree_iff_rh` (all through the explicit formula); `RH.LevinsonStep.weilS_eq_weilForm`, `weilS_shift`.
+
+- `PieceTransform.lean` (no errors, no warnings, standard axioms): the two-sided transform `lap u z = ∫ e^{wz} u(w) dw`
+  with `lap_add`, `lap_const_mul`, `lap_shift`, `lap_reflect`, `lap_deriv` (integration by parts on the line);
+  **`lap_crossCorr`**: `lap (crossCorr u v) z = lap u (−z) · lap v z` (Fubini), the product formula of the earlier plan;
+  `integral_cexp_shift_eq_lap` (the multiplier's integral is `e^{cz} · lap X z`); the pole-free piece
+  `polePiece φ = φ″ − φ/4` with **`lap_polePiece`**: `lap (polePiece φ) z = (z² − ¼) · lap φ z`; `ofReal_poleMoment` (the
+  pole moment is the transform at `−½`); **`lap_ne_zero`** (the transform of a nonnegative piece with `a · |Im z| ≤ 1` is
+  not zero).
+- `PhotonFreeDoor.lean`: `mirrorWin a S p`, the piece `p` and its mirror image, centred: an even window at level `e^{S+a}`
+  (`isWindow_mirrorWin`) with zero pole moment when `p = polePiece φ` (`poleMoment_mirrorWin`); after a translation it is
+  the two-piece function `p(a − ·) + p(· − S)`, so
+  **`neg_weilSB_le_of_photonFree`**: `PhotonFreePositivity` gives `−weilSB (p(a − ·)) (shift S p) ≤ const` for every
+  `S > a`. The pair's multiplier is `−s · e^{(c−a)(s−½)} · ((s−½)² − ¼)² · (lap φ (s−½))²`, zero only at `s = 0, 1` for a
+  short nonnegative `φ`. Hence **`zeta_ne_zero_of_photonFreePos`**, `riemannHypothesis_of_photonFreePos`
+  (`PhotonFreePositivity → RH`, `s = 1` by Mathlib's `riemannZeta_one_ne_zero`), and
+  **`exists_photonFree_window_neg_of_offLine`**: for `ξ(ρ) = 0` with `Re ρ ≠ ½` there are `x > 1` and a window `G` with
+  `poleMoment G = 0` and `weilForm x G < 0`: the body of `WeilCriterionK` with `weilForm` in place of `weilFormK` (by
+  contraposition, with the sealed `xi_zero_iff` and `leaf_iff_thesisRH`).
+
+Dependency check (closure by module, read from Lean): as in the seventh pass, plus `Def_RH_Thesis_PhotonFree`,
+`Hammer.WeilCohnElkies.autocorr_eq_zero_of_far`, and for the last theorem `Hub.leaf_iff_thesisRH`, `Xi.xi_zero_iff`,
+`Window.leaf_of_thesisRH`. No module of the explicit formula; the one constant taken from the sealed knife's solution
+module is `xi`'s unfolding equation.
+
+What it is not: the three statements were sealed already, through the explicit formula. The hypothesis is RH-equivalent.
+
+### The plan from here (steps 1 to 5 are built; 6 is not)
 
 1. **Dilation averages** (built: `DilationDoor.lean`, `PoleReader.lean`).
 2. **The far pairing as a dilation average of `errP`** (built: `weilSB_far_eq`).
 3. **Positivity gives one side of it** (built: `zeta_ne_zero_of_statPos_pair`).
 4. **Every point is seen by some pair** (built: `MultiplierCover.lean`).
-5. **The `χ` versions**: the same with `Λ(n)(1 + χ(n))`, `Z = zetaReg · L(·, χ)` (`OneSidedZ.lean`), the far pairing of
-   `weilFormChi` (its Lévy form is in `plans_2026-11-12/qi_ground_state_door/`), and no zero of `L(·, χ₋₄)` at real points
-   of `(½, 1)` (not in the record). The end of this line is `WeilCriterionK` without `ExplicitFormulaChi`.
+5. **The same inside even windows of zero pole moment, for `ℚ`** (built: `PhotonFreeDoor.lean`).
+6. **The field's form** (not built). For `ℚ(i)`, in the order the `ℚ` chain used them:
+   a. a stationary form `weilSK` on functions that need not be even, with `weilSK = weilFormK` on even windows and
+      translation invariance (the analogue of `LevinsonStep`'s `weilS`; the Lévy form of `weilFormChi` is in
+      `plans_2026-11-12/qi_ground_state_door/`);
+   b. its far pairing in kernel form (the analogue of `weilSB_of_disjoint_kernel`): the primes enter as
+      `Λ(n)(1 + χ₋₄(n))`, the pole is the pole of `ζ` alone;
+   c. the reader relation for `Σ Λ(n)(1 + χ₋₄(n)) − x` with `Z = zetaReg · L(·, χ₋₄)` (`OneSidedZ.lean`,
+      `ne_zero_of_oneSided_general_Z`), and the dilation and Abel steps, which do not depend on the weights;
+   d. no zero of `L(·, χ₋₄)` at real points of `(½, 1)` (not in the record);
+   e. the assembly: positivity of `weilFormK` on even pole-free windows gives `ζ(s) · L(s, χ₋₄) ≠ 0`, hence `ζ(s) ≠ 0`,
+      right of the critical line, and by contraposition `WeilCriterionK` without `ExplicitFormulaChi`.
+   The pieces, the mirror window, the multiplier and its non-vanishing (`PieceTransform.lean`, `MultiplierCover.lean`,
+   `mirrorWin`) are independent of the field and are reused as they are.
