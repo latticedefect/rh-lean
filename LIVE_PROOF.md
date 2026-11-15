@@ -4941,3 +4941,11 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Newton's identities. General statements proved on the way: the trace of an ordered product of matrices as a sum over closed chains
   (`trace_prod_ofFn`), Jacobi's formula for a matrix of polynomials (`derivative_det`). Not stated: the exponential form; the Gaussian and
   Haar integrals of the Kazakov–Migdal model. Nothing toward `widen_core_ge_three`.
+- LEAN (intake, `intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean`, `RH.WalkCounts`; Tom: "we should have some of this in the thesis
+  or in the RH lean repo", "Yes, close it"; no `sorry`, standard axioms): the thesis's `WalkCountsToDeterminant.lean` gets the characteristic
+  polynomial and determinant of `B₂(167)` from its walk counts by Newton's identities as list arithmetic, and lists as open that the recursion
+  returns the determinant (`open:fl-equals-det-bridge`). **Proved, for every `n × n` rational matrix: `elemList [Tr M, …, Tr M^n] = [e_0, …, e_n]`
+  (`elemList_traces`) and its last entry is `det M` (`elemList_getLast`)**, with the thesis's two list functions copied verbatim, from
+  `newton_esym` (Newton's identities, any commutative ring) and `RH.IharaKM.charpolyRev_newton`. `elem167`: the thesis's fifteen walk counts give
+  `[1, 4, −17, …, −27]`, checked by the kernel; `det_of_walkCounts167`: a matrix with those traces has determinant `−27`. Not checked here: that
+  `B₂(167)` has those traces (the thesis has the first six by compiled evaluation, the other nine from Sage).

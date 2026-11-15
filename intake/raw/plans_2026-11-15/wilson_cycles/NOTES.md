@@ -53,7 +53,7 @@ by the permutation expansion and Cramer's rule; `(1 − XW) Σ_{j<N} (XW)^j = 1 
   `native_decide`, and `p₇ … p₁₅` are Sage literals. Its docstring lists as open the bridge from that recursion to
   `Matrix.det` and the characteristic polynomial (`open:fl-equals-det-bridge`), naming Newton's identities for a matrix
   as "a real formalization". **`charpolyRev_newton` here is that statement in general** (any matrix over any commutative
-  ring, no eigenvalues). It is not applied to `B₂(167)` or to the thesis's list function here.
+  ring, no eigenvalues), and `NewtonBridge.lean` (below) applies it to the thesis's own list function: the bridge is closed.
 * **Thesis RH Lean, `intake/raw/thesis_rh/lean_rh_final/ClassicalRH/`:** `ChebyshevIhara.lean` (`iharaWalk`, the
   non-backtracking walk polynomials `W_{n+2} = t W_{n+1} − q W_n` of a regular graph, their Chebyshev form, the Ono–Saad
   link); `KMLogPotentialProved.lean` (the Kesten–McKay log potential resummed to the Euler factor);
@@ -64,10 +64,55 @@ by the permutation expansion and Cramer's rule; `(1 − XW) Σ_{j<N} (XW)^j = 1 
   167, 263, and `RH.AttackCurves.ihara_closure_of_trace_bound` (if every power sum of the roots is `O(q^{n/2})` the roots
   lie on the circle `√q`). `trace_W_pow` says what those power sums count on a graph; joining the two needs
   `Tr(W^n) = Σ λ_i^n`, which Mathlib at the pin does not have and which is not proved here.
-* Not found anywhere: the expansion over closed paths with matrices on the links, Jacobi's formula, Newton's identities
-  for a general matrix. Searched: every intake Lean file for Ihara, non-backtracking, closed walk, walk count, Wilson
-  loop, cycle expansion, plaquette; the frozen statements by name. Read: the headers of the three thesis files above.
-  Not read: the other Brandt framework files that match, the thesis chapters and Sage scripts.
+* **Sealed, at every prime of a Hecke tower (found on a broader search; Tom: "I thougth we proved a few things at all
+  levels", "can you serach a little more broadly"):** `RH.Thesis.FrobeniusTrace` (11 statements) is this same identity for
+  the `2 × 2` Frobenius companion `F_p`, whose `det(1 − X F_p)` is the pencil `1 − T_p X + p X²`:
+  `frobSeries_mul_pencil` ("Newton's identity": `(Σ_{k ≥ 1} Tr(F_p^k) X^k)(1 − T_p X + p X²) = T_p X − 2p X²`, the trace series
+  is `−X·pencil′/pencil`), `frobSeries_eq`, `trace_frobenius_pow` (`Tr(F_p^k) = α^k + ᾱ^k`), `frobTrace_add_two` (the Ihara
+  recursion), `frobTrace_photon` (`1 + p^k` on the photon), `T_prime_pow_eq_dickson`; with
+  `RH.Thesis.HeckeLOperator.localSeries_mul_pencil` (the local Euler factor) and `ward_all`. `charpolyRev_logDeriv` here is
+  the statement for a matrix of any size; the sealed one is its rank-two case with coefficients in the Hecke ring. The two
+  are not derived from each other in Lean.
+* **At every level `x` of the Weil form (intake, 2026-11-14; Tom: "didn't we just do teh grassmanian"):**
+  `../../plans_2026-11-14/sections/SectionsGrassmann.lean`, `SectionsLevel.lean`: the Grassmann determinant over any finite
+  set of primes (`grass`, `grass_periodized_eq`, `hasMellin_grass`), `eulerDet S s = ∏_{p ∈ S}(1 − p^{−s})`,
+  `logDeriv_eulerDet`, and `Ex_eq_archKernel_sub_logDeriv`: at every level `x` the certificate's kernel is `archKernel`
+  minus `2 Re` of the logarithmic derivative of that determinant over the primes `≤ x`. In the terms of this file,
+  `eulerDet S s` is `det(1 − W)` for the diagonal matrix `W = diag(p^{−s})`, its expansion over subsets of `S` is the sum of
+  the `(−1)^k e_k`, and `Tr(W^k) = Σ_p p^{−ks}` are the loop sums; that identification is not in Lean.
+* **Sealed, on the Brandt side:** the 58 levels `11 ≤ q ≤ 293` with kernel-checked certificates (`RH.FillM8.b11 … b293`,
+  `BrandtCert.ihara_rh` at any certified level); `brandt167` with `trace_B` and `charpoly_factor_annihilates`.
+* So one shape is in the record three times: the logarithmic derivative of a determinant is a sum over loops. Per prime,
+  `2 × 2`, sealed; over the primes up to a level, intake; for any matrix and for a graph with matrices on its links, here.
+  Not in the record before this file: the expansion over closed paths with matrices on the links, Jacobi's formula, and
+  Newton's identities for a matrix of any size.
+* Searched: every intake Lean file for Ihara, non-backtracking, closed walk, walk count, Wilson loop, cycle expansion,
+  plaquette; every frozen statement's docstring and signature for a level, a tower or a certificate (170 hits, read by
+  group); the frozen statements by name. Read: the headers of the three thesis files above, the sealed statements quoted.
+  Not read: the other Brandt framework files that match, the thesis chapters and Sage scripts, `RH.ZQSwitch.OneWindow`
+  (31 of the 170 hits).
+
+## The bridge from walk counts to the determinant (`NewtonBridge.lean`; Tom 2026-11-15: "Yes, close it")
+
+`NewtonBridge.lean`, namespace `RH.WalkCounts`, imports `WilsonCycles`; compiled by `test.sh NewtonBridge`
+(`NewtonBridge.out`: no errors, no warnings, no `sorry`; the seven theorems printed have
+`[propext, Classical.choice, Quot.sound]`); a row of `scripts/intake_modules.tsv`.
+
+| name | statement |
+|---|---|
+| `esym M k` | `(−1)^k` times the coefficient of `X^k` in `det(1 − X M)`: the `k`-th elementary symmetric function of the eigenvalues, defined without them |
+| `esym_zero`, `esym_card` | `e_0 = 1`; `e_n = det M` for an `n × n` matrix |
+| `newton_esym` | `(k + 1) e_{k+1} = Σ_{i ≤ k} (−1)^i e_{k−i} Tr(M^{i+1})`, over any commutative ring |
+| `newtonStep`, `elemList` | the thesis's two list functions, copied verbatim from `Framework.Brandt` |
+| **`elemList_traces`** | for an `n × n` rational matrix, `elemList [Tr M, …, Tr M^n] = [e_0, …, e_n]` |
+| **`elemList_getLast`** | the last entry is `det M`: the thesis's `open:fl-equals-det-bridge` |
+| `det_eq_of_traces_eq` | two `n × n` rational matrices with the same traces of the first `n` powers have the same determinant |
+| `elem167` | on the thesis's fifteen walk counts the recursion returns `[1, 4, −17, −78, 99, 578, −212, −2066, 10, 3778, 550, −3351, −710, 1113, 324, −27]` (checked by the kernel, `decide +kernel`; the thesis used compiled evaluation) |
+| `det_of_walkCounts167` | a `15 × 15` rational matrix with those fifteen traces has determinant `−27` |
+
+What remains for `det B₂(167) = −27` as a statement about the matrix: that the traces of its first fifteen powers are the
+listed numbers. The thesis proves the first six by compiled evaluation and takes the other nine from Sage; no matrix is
+in this file. A kernel check needs the powers computed on lists and tied to `Matrix` multiplication.
 
 ## What it does not say
 
