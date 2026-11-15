@@ -4966,3 +4966,11 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `Re s > ½`** (`goldenRH_iff_dedekind`); door `riemannHypothesis_of_dedekindGolden`. The general one-sided door applies
   (`riemannHypothesis_of_oneSided_golden`): open inputs `L(t, χ₅) ≠ 0` on real `(½, 1)` and a one-sided bound on a reader for every `ε`.
   Not built: the concrete reader (the prime-ideal count of `ℚ(√5)`, from `RH.KnotsPrimes.golden_logDeriv`).
+- LEAN (intake, `intake/raw/plans_2026-11-15/compositions/Compositions.lean`; Tom: "did you not look at the intake dag and what is
+  important?", "Yes, both in order"; no `sorry`, standard axioms): the intake graph read for proved statements that conclude a door's
+  hypothesis and are applied by no door (53 of them, over 80 hypotheses). Composed: `RH.RungRoute.riemannHypothesis_of_isometry`,
+  `riemannHypothesis_of_contraction` (the sealed `rungMap_of_isometry` / `rungMap_of_contraction` at `D = 2` with the sealed bottom-rung
+  door: RH from an isometry or contraction realising `ξ′/ξ` on `Re s > ½`), and `riemannHypothesis_of_density_ground_states`
+  (Proposition 4.1 for a continuous density with the ground-state door). Not composed, each with its reason in the folder's NOTES: the
+  `ℚ(i)` K3 step (measured false from step 5), the Wilson Boltzmann kernel with the Yang–Mills kernel door (a positive-valued kernel cannot
+  converge to the Weil kernel), the `7/8` fold results (the rungs are nested), the one-level `lamStar` bounds, the refuted tower door.
