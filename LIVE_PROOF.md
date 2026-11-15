@@ -4817,3 +4817,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   a zero at height `γ` moves the distance by `e^{−πγ/2}` only; the sections are on the curve. On the square the record's
   Arakelov count degenerates (`ℤ ⊗_ℤ ℤ = ℤ`: the count of a product is `h0Ar(d₁ + d₂)`, linear where Weil's argument needs
   `n²`); a count with quadratic growth on the primitive part is the missing object (`NOTES.md` of the folder).
+- READ (`literature/papers/connes2023riemannrochz`, `connes2022riemannrochspecz`, both in full; Tom: "Yes, read it"; Lean:
+  `intake/raw/plans_2026-11-14/s_count/SCount.lean`, `RH.SCount`, no `sorry`, standard axioms): **Connes–Consani's Riemann–Roch count
+  for `ℤ` is not quadratic on the square: NEG for that lead.** Their `dim H⁰(D)` is a least number of generators of
+  `[−e^{deg D}, e^{deg D}] ∩ ℤ` under admissible sums (`n + 1` for `2^{n−1} ≤ e^{deg D} < 2^n` over `𝕊`, `⌈log₃(2n+1)⌉` over `𝕊[±1]`),
+  `H¹` is the circle with a tolerance, and `dim H⁰ − dim H¹ = ⌈deg₂ D⌉′ + 1`: genus 0, `K = −2{2}`. Checked in Lean: the counting
+  lower bounds (`2m+1 ≤ 2^{#G}`, `2n+1 ≤ 3^{#F}`), the fifteen generating sets the 2023 paper lists for `a ≤ 15`, the powers of 3
+  for `n = 1, 4, 13`. The papers contain no product of two curves. With their definitions: the sum of divisors gives an additive
+  count (as the sealed `h0Ar`); the internal Hom between two archimedean modules is one scaling (2022, Lemma 5.1), the count of
+  the difference; the smash product over `𝕊` is not treated: on the digit part its count is `N·M`, on the whole module a hand
+  estimate gives exponential growth (the carries make every bipartite pattern a new element). Each of these is a count for a
+  product divisor; the primitive part needs the square as a space. Not in Lean: the upper bounds for general `a`, `H¹`, the
+  duality, the smash product (hand computation, `NOTES.md` of the folder).

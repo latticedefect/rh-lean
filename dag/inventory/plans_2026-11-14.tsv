@@ -19,6 +19,14 @@ INTAKE	lemma	RH.PhotonPole.photonSum_lift	photon_pole/PhotonPole.lean	369	0	ok
 INTAKE	theorem	RH.PhotonPole.tendsto_photonFunctional	photon_pole/PhotonPole.lean	397	0	ok
 INTAKE	theorem	RH.PhotonPole.tendsto_photonFunctional_sq	photon_pole/PhotonPole.lean	410	0	ok
 INTAKE	theorem	RH.PhotonPole.photon_heightGram_eq	photon_pole/PhotonPole.lean	428	0	ok
+INTAKE	def	RH.SCount.GenS	s_count/SCount.lean	15	0	ok
+INTAKE	theorem	RH.SCount.GenS.two_pow_card	s_count/SCount.lean	23	0	ok
+INTAKE	theorem	RH.SCount.GenS.succ_le_card	s_count/SCount.lean	37	0	ok
+INTAKE	def	RH.SCount.GenPM	s_count/SCount.lean	51	0	ok
+INTAKE	theorem	RH.SCount.GenPM.three_pow_card	s_count/SCount.lean	60	0	ok
+INTAKE	theorem	RH.SCount.table_2023	s_count/SCount.lean	79	0	ok
+INTAKE	theorem	RH.SCount.lemma_3_1_2022	s_count/SCount.lean	87	0	ok
+INTAKE	theorem	RH.SCount.two_needs_three	s_count/SCount.lean	91	0	ok
 INTAKE	def	RH.Sections.sections	sections/Sections.lean	26	0	ok
 INTAKE	lemma	RH.Sections.mellinConvergent_dilate	sections/Sections.lean	31	0	ok
 INTAKE	theorem	RH.Sections.hasMellin_dilate_periodizedReg	sections/Sections.lean	45	0	ok
