@@ -48,6 +48,9 @@ proved here for `K`.
 ## What it does not say
 - `dedekindZeta_eq` is for `Re s > 1`, where the series converge. `GoldenRH` concerns `1/2 < Re s`; the identity there is
   Mathlib's continuation of the right-hand side, and this file says nothing about its zeros.
+- Wired 2026-11-15 (`plans_2026-11-15/golden_door/GoldenDoor.lean`): `dedekindZeta_eq` and `LFunction_chi5_one` are applied by
+  `goldenRH_iff_dedekind` (`GoldenRH` ⇔ the continuation of `(s − 1) ζ_K(s)` to `Re s > ½` has no zero; its value at `1` is the
+  residue) and by the one-sided door `riemannHypothesis_of_oneSided_golden`.
 - Bearing on `dag/ROUTES.md`: none of the 99 doors' hypotheses is discharged. `GoldenRH` concerns zeros of `ζ · L(χ₅)` in
   `1/2 < Re s`. This file computes the residue at `s = 1`, which says nothing about zeros.
 - Prior work: no Lean proof of the regulator, class number or residue of `ℚ(√5)` was found in this repository (2026-11-08 search).

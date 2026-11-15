@@ -4959,3 +4959,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   make `archKernel − 2·loopKernel` nonnegative give `PFLevel x`) and `riemannHypothesis_of_loop_completions` (such a completion at every
   `x > 2` gives RH), the sealed `pfLevel_of_magicP` / `riemannHypothesis_of_magicP` with the kernel written as its loop sum. Open input: the
   completions themselves, at every level.
+- LEAN (intake, `intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean`, `RH.GoldenResidue`; Tom: "a lot of stuff has been left in intake
+  and not used", "Yes, start wiring"; no `sorry`, standard axioms): doors for `golden_residue` (2026-11-08), whose 113 theorems on the map no door
+  applied. `goldenReg = zetaReg · L(·, χ₅)` is entire, equals `(s − 1) ζ_{ℚ(√5)}(s)` right of `1` and `2 log φ/√5` at `1`, and is the only
+  holomorphic continuation to `Re s > ½`. **`GoldenRH` ⇔ the continued Dedekind zeta function of `ℚ(√5)` (times `s − 1`) has no zero on
+  `Re s > ½`** (`goldenRH_iff_dedekind`); door `riemannHypothesis_of_dedekindGolden`. The general one-sided door applies
+  (`riemannHypothesis_of_oneSided_golden`): open inputs `L(t, χ₅) ≠ 0` on real `(½, 1)` and a one-sided bound on a reader for every `ε`.
+  Not built: the concrete reader (the prime-ideal count of `ℚ(√5)`, from `RH.KnotsPrimes.golden_logDeriv`).
