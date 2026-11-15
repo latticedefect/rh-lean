@@ -150,6 +150,11 @@ runs; photon-free windows are the complement of that direction, and the widening
 pole-free form no second negative one. In both runs' numbers, and not found stated in the record: the photon's margin at
 a level is within a factor 2 to 13 of the photon-free minimum one level up.
 
+That pattern tested (`compute/receipts/2026-11-15_photon_inheritance/`, NEG by its rule, controls passing): on
+`x = 2.0 … 4.0` the ratio `λ_PF(x+1)/λ_full(x)` rises from `0.71` to `4.5`, below 1 for `x ≤ 2.3`; forbidding the photon costs
+`0.96` to `1.14` units of level; the two minimisers overlap `0.62`. An exchange rate near one, not an inequality and not an
+inherited vector.
+
 ## How the proof goes
 
 A zero `ρ` of `ζ` with `a < Re ρ < b` gives the functional `f ↦ 𝓜f(ρ)`. It kills every section, because a section's Mellin

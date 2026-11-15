@@ -4878,3 +4878,11 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `not_domination_of_stepForm_neg`, a window where the step form is negative refutes the step's inequality for every choice of far
   frequencies (the windows are floating point). The stretch is one-to-one and adds no direction; the wider level's near-zero direction
   is a new one. The open statement `widen_core` (the same form on the wider window space) is not what was measured and is untouched.
+- NEG (`photon_inheritance`, receipt `compute/receipts/2026-11-15_photon_inheritance/`, registered c8fb7bf8, script b48ce2f3; Tom: "so what
+  does the photon do at the widening step", "Yes, test it"; every control passing against `widen_budget` and `photon_index`): the bound
+  `λ_PF(x+1) ≥ λ_full(x)` (the photon-free minimum one level up against the full form's least value) is false at `x = 2.0 … 2.3`
+  (ratios 0.713 … 0.913) and holds on `2.4 … 4.0` with the ratio rising to 4.47. **A photon is worth about one level:** forbidding it
+  costs the same as `0.96` to `1.14` units of level over `x = 2 … 3.9`, while the minima fall nine orders of magnitude. The full
+  form's least value is `1.3` times the margin `−(1 + 2R)` and its minimiser is mostly photon (`M₀²/‖g‖² = 0.55 … 0.71`). The mechanism
+  I proposed (the next level's weakest photon-free window is the lower one made photon-free) is not supported: overlaps `0.62 … 0.64`.
+  Equal values with different vectors: an exchange rate, not an inheritance.
