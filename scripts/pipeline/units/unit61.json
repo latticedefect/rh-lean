@@ -1,0 +1,514 @@
+{
+ "unit": "unit61",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-15 ('can we please seal what we need to please and make sure we know it's sealed', 'they should already be prepped'): unit 61 files MagicMap, FoldStep and WireGolden, the Poincare form of the widening step and the fold step at one rung with their doors; the verdict table is the duplicate scan of the same day.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "file": "plans_2026-11-07/zq_switch/MagicMap.lean",
+   "plan": "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean",
+   "plan_commit": "62cea0a8",
+   "section": "(whole file; commit 62cea0a8, the Poincare form of the widening step)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "file": "plans_2026-11-08/fold_step/FoldStep.lean",
+   "plan": "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean",
+   "plan_commit": "62cea0a8",
+   "section": "(whole file; commit 62cea0a8, the fold step at one rung)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov10.WireGolden",
+   "file": "plans_2026-11-10/wire_golden/WireGolden.lean",
+   "plan": "intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean",
+   "plan_commit": "d5336cf4",
+   "section": "(whole file; commit d5336cf4, the doors of the magic map and the fold step)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_MagicMap": {
+   "decls": [
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.nearTerm"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.farTerm"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.nearEnergy"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.farMass"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.rungMass"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.overlapMass"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.surfaceMass2"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.jumpDensity"
+    ],
+    [
+     "Plans.Nov07.MagicMap",
+     "RH.ZQSwitch.MagicMap.photonFreeMass2"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit61 node statements of MagicMap.lean need; frozen with this unit"
+  },
+  "Def_FoldStep": {
+   "decls": [
+    [
+     "Plans.Nov08.FoldStep",
+     "RH.FoldStepChase.ZeroFreeAbove"
+    ],
+    [
+     "Plans.Nov08.FoldStep",
+     "RH.FoldStepChase.FoldStepAt"
+    ],
+    [
+     "Plans.Nov08.FoldStep",
+     "RH.FoldStepChase.RungDefiniteUpTo"
+    ],
+    [
+     "Plans.Nov08.FoldStep",
+     "RH.FoldStepChase.zeroBox"
+    ],
+    [
+     "Plans.Nov08.FoldStep",
+     "RH.FoldStepChase.badUpTo"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit61 node statements of FoldStep.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.autocorr_cont_bdd",
+   "rh": "RH.ZQSwitch.MagicMap.autocorr_cont_bdd",
+   "id": "RH_ZQSwitch_MagicMap_autocorr_cont_bdd"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.levyTerm_split",
+   "rh": "RH.ZQSwitch.MagicMap.levyTerm_split",
+   "id": "RH_ZQSwitch_MagicMap_levyTerm_split"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.nearTerm_nonneg",
+   "rh": "RH.ZQSwitch.MagicMap.nearTerm_nonneg",
+   "id": "RH_ZQSwitch_MagicMap_nearTerm_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.summable_levyTerm",
+   "rh": "RH.ZQSwitch.MagicMap.summable_levyTerm",
+   "id": "RH_ZQSwitch_MagicMap_summable_levyTerm"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.farTerm_le_geom",
+   "rh": "RH.ZQSwitch.MagicMap.farTerm_le_geom",
+   "id": "RH_ZQSwitch_MagicMap_farTerm_le_geom"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.summable_farTerm",
+   "rh": "RH.ZQSwitch.MagicMap.summable_farTerm",
+   "id": "RH_ZQSwitch_MagicMap_summable_farTerm"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.levyEnergy_split",
+   "rh": "RH.ZQSwitch.MagicMap.levyEnergy_split",
+   "id": "RH_ZQSwitch_MagicMap_levyEnergy_split"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.weilForm_mass",
+   "rh": "RH.ZQSwitch.MagicMap.weilForm_mass",
+   "id": "RH_ZQSwitch_MagicMap_weilForm_mass"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.nearEnergy_nonneg",
+   "rh": "RH.ZQSwitch.MagicMap.nearEnergy_nonneg",
+   "id": "RH_ZQSwitch_MagicMap_nearEnergy_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.weilForm_rung_mass",
+   "rh": "RH.ZQSwitch.MagicMap.weilForm_rung_mass",
+   "id": "RH_ZQSwitch_MagicMap_weilForm_rung_mass"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.widen_core_iff_poincare",
+   "rh": "RH.ZQSwitch.MagicMap.widen_core_iff_poincare",
+   "id": "RH_ZQSwitch_MagicMap_widen_core_iff_poincare"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.poincare_of_rungMagic",
+   "rh": "RH.ZQSwitch.MagicMap.poincare_of_rungMagic",
+   "id": "RH_ZQSwitch_MagicMap_poincare_of_rungMagic"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.weilForm_ge_of_rungMass_nonneg",
+   "rh": "RH.ZQSwitch.MagicMap.weilForm_ge_of_rungMass_nonneg",
+   "id": "RH_ZQSwitch_MagicMap_weilForm_ge_of_rungMass_nonneg"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare",
+   "rh": "RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare",
+   "id": "RH_ZQSwitch_MagicMap_riemannHypothesis_of_poincare"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.sq_integral_eq_interval",
+   "rh": "RH.ZQSwitch.MagicMap.sq_integral_eq_interval",
+   "id": "RH_ZQSwitch_MagicMap_sq_integral_eq_interval"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.overlapMass_reflect",
+   "rh": "RH.ZQSwitch.MagicMap.overlapMass_reflect",
+   "id": "RH_ZQSwitch_MagicMap_overlapMass_reflect"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.autocorr_le_overlapMass",
+   "rh": "RH.ZQSwitch.MagicMap.autocorr_le_overlapMass",
+   "id": "RH_ZQSwitch_MagicMap_autocorr_le_overlapMass"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.autocorr_reflect",
+   "rh": "RH.ZQSwitch.MagicMap.autocorr_reflect",
+   "id": "RH_ZQSwitch_MagicMap_autocorr_reflect"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.autocorr_le_half",
+   "rh": "RH.ZQSwitch.MagicMap.autocorr_le_half",
+   "id": "RH_ZQSwitch_MagicMap_autocorr_le_half"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.nearTerm_ge_surface",
+   "rh": "RH.ZQSwitch.MagicMap.nearTerm_ge_surface",
+   "id": "RH_ZQSwitch_MagicMap_nearTerm_ge_surface"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.summable_nearTerm",
+   "rh": "RH.ZQSwitch.MagicMap.summable_nearTerm",
+   "id": "RH_ZQSwitch_MagicMap_summable_nearTerm"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.nearEnergy_ge_surface",
+   "rh": "RH.ZQSwitch.MagicMap.nearEnergy_ge_surface",
+   "id": "RH_ZQSwitch_MagicMap_nearEnergy_ge_surface"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.weilForm_two_ge_surface",
+   "rh": "RH.ZQSwitch.MagicMap.weilForm_two_ge_surface",
+   "id": "RH_ZQSwitch_MagicMap_weilForm_two_ge_surface"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.archKernel_zero_lt",
+   "rh": "RH.ZQSwitch.MagicMap.archKernel_zero_lt",
+   "id": "RH_ZQSwitch_MagicMap_archKernel_zero_lt"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.two_combMass_two_gt",
+   "rh": "RH.ZQSwitch.MagicMap.two_combMass_two_gt",
+   "id": "RH_ZQSwitch_MagicMap_two_combMass_two_gt"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.farMass_log_three_lt",
+   "rh": "RH.ZQSwitch.MagicMap.farMass_log_three_lt",
+   "id": "RH_ZQSwitch_MagicMap_farMass_log_three_lt"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.rungMass_two_neg",
+   "rh": "RH.ZQSwitch.MagicMap.rungMass_two_neg",
+   "id": "RH_ZQSwitch_MagicMap_rungMass_two_neg"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.integral_sech_half_cos",
+   "rh": "RH.ZQSwitch.MagicMap.integral_sech_half_cos",
+   "id": "RH_ZQSwitch_MagicMap_integral_sech_half_cos"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.integrable_sech_half",
+   "rh": "RH.ZQSwitch.MagicMap.integrable_sech_half",
+   "id": "RH_ZQSwitch_MagicMap_integrable_sech_half"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.flipKernel_eq_density",
+   "rh": "RH.ZQSwitch.MagicMap.flipKernel_eq_density",
+   "id": "RH_ZQSwitch_MagicMap_flipKernel_eq_density"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.autocorr_neg",
+   "rh": "RH.ZQSwitch.MagicMap.autocorr_neg",
+   "id": "RH_ZQSwitch_MagicMap_autocorr_neg"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.autocorr_eq_zero_of_abs",
+   "rh": "RH.ZQSwitch.MagicMap.autocorr_eq_zero_of_abs",
+   "id": "RH_ZQSwitch_MagicMap_autocorr_eq_zero_of_abs"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.photon_pairing",
+   "rh": "RH.ZQSwitch.MagicMap.photon_pairing",
+   "id": "RH_ZQSwitch_MagicMap_photon_pairing"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.flip_pairing",
+   "rh": "RH.ZQSwitch.MagicMap.flip_pairing",
+   "id": "RH_ZQSwitch_MagicMap_flip_pairing"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.flip_decouple",
+   "rh": "RH.ZQSwitch.MagicMap.flip_decouple",
+   "id": "RH_ZQSwitch_MagicMap_flip_decouple"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.cosh_half_log_three_sq",
+   "rh": "RH.ZQSwitch.MagicMap.cosh_half_log_three_sq",
+   "id": "RH_ZQSwitch_MagicMap_cosh_half_log_three_sq"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.flip_decouple_three",
+   "rh": "RH.ZQSwitch.MagicMap.flip_decouple_three",
+   "id": "RH_ZQSwitch_MagicMap_flip_decouple_three"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.photonFree_jump_identity",
+   "rh": "RH.ZQSwitch.MagicMap.photonFree_jump_identity",
+   "id": "RH_ZQSwitch_MagicMap_photonFree_jump_identity"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.nearTerm_ge_photon",
+   "rh": "RH.ZQSwitch.MagicMap.nearTerm_ge_photon",
+   "id": "RH_ZQSwitch_MagicMap_nearTerm_ge_photon"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.hasSum_jumpDensity",
+   "rh": "RH.ZQSwitch.MagicMap.hasSum_jumpDensity",
+   "id": "RH_ZQSwitch_MagicMap_hasSum_jumpDensity"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.nearEnergy_ge_photon",
+   "rh": "RH.ZQSwitch.MagicMap.nearEnergy_ge_photon",
+   "id": "RH_ZQSwitch_MagicMap_nearEnergy_ge_photon"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.weilForm_two_ge_photonFree",
+   "rh": "RH.ZQSwitch.MagicMap.weilForm_two_ge_photonFree",
+   "id": "RH_ZQSwitch_MagicMap_weilForm_two_ge_photonFree"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.farMass_half_log_three_lt",
+   "rh": "RH.ZQSwitch.MagicMap.farMass_half_log_three_lt",
+   "id": "RH_ZQSwitch_MagicMap_farMass_half_log_three_lt"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.surfaceMass2_neg",
+   "rh": "RH.ZQSwitch.MagicMap.surfaceMass2_neg",
+   "id": "RH_ZQSwitch_MagicMap_surfaceMass2_neg"
+  },
+  {
+   "module": "Plans.Nov07.MagicMap",
+   "src": "RH.ZQSwitch.MagicMap.photonFreeMass2_neg",
+   "rh": "RH.ZQSwitch.MagicMap.photonFreeMass2_neg",
+   "id": "RH_ZQSwitch_MagicMap_photonFreeMass2_neg"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStep_iff_forall_at",
+   "rh": "RH.FoldStepChase.foldStep_iff_forall_at",
+   "id": "RH_FoldStepChase_foldStep_iff_forall_at"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.zeta_mirror_ne",
+   "rh": "RH.FoldStepChase.zeta_mirror_ne",
+   "id": "RH_FoldStepChase_zeta_mirror_ne"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.rungs_definite_iff_zeroFree",
+   "rh": "RH.FoldStepChase.rungs_definite_iff_zeroFree",
+   "id": "RH_FoldStepChase_rungs_definite_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.above_iff_zeroFree",
+   "rh": "RH.FoldStepChase.above_iff_zeroFree",
+   "id": "RH_FoldStepChase_above_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStepAt_iff_abscissa",
+   "rh": "RH.FoldStepChase.foldStepAt_iff_abscissa",
+   "id": "RH_FoldStepChase_foldStepAt_iff_abscissa"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStep_iff_abscissa",
+   "rh": "RH.FoldStepChase.foldStep_iff_abscissa",
+   "id": "RH_FoldStepChase_foldStep_iff_abscissa"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.rh_iff_abscissa",
+   "rh": "RH.FoldStepChase.rh_iff_abscissa",
+   "id": "RH_FoldStepChase_rh_iff_abscissa"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStepAt_four_iff_quasiRH",
+   "rh": "RH.FoldStepChase.foldStepAt_four_iff_quasiRH",
+   "id": "RH_FoldStepChase_foldStepAt_four_iff_quasiRH"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.rungs_definite_of_sevenEighths",
+   "rh": "RH.FoldStepChase.rungs_definite_of_sevenEighths",
+   "id": "RH_FoldStepChase_rungs_definite_of_sevenEighths"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStepAt_four_of_sevenEighths",
+   "rh": "RH.FoldStepChase.foldStepAt_four_of_sevenEighths",
+   "id": "RH_FoldStepChase_foldStepAt_four_of_sevenEighths"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.rungDefinite_iff_forall_upTo",
+   "rh": "RH.FoldStepChase.rungDefinite_iff_forall_upTo",
+   "id": "RH_FoldStepChase_rungDefinite_iff_forall_upTo"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.zeroBox_finite",
+   "rh": "RH.FoldStepChase.zeroBox_finite",
+   "id": "RH_FoldStepChase_zeroBox_finite"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.badUpTo_finite",
+   "rh": "RH.FoldStepChase.badUpTo_finite",
+   "id": "RH_FoldStepChase_badUpTo_finite"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.rungDefiniteUpTo_of_not_mem",
+   "rh": "RH.FoldStepChase.rungDefiniteUpTo_of_not_mem",
+   "id": "RH_FoldStepChase_rungDefiniteUpTo_of_not_mem"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.badRungsUpTo_finite",
+   "rh": "RH.FoldStepChase.badRungsUpTo_finite",
+   "id": "RH_FoldStepChase_badRungsUpTo_finite"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.isolated_upTo",
+   "rh": "RH.FoldStepChase.isolated_upTo",
+   "id": "RH_FoldStepChase_isolated_upTo"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStep_upTo_iff",
+   "rh": "RH.FoldStepChase.foldStep_upTo_iff",
+   "id": "RH_FoldStepChase_foldStep_upTo_iff"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStepAt_four_upTo",
+   "rh": "RH.FoldStepChase.foldStepAt_four_upTo",
+   "id": "RH_FoldStepChase_foldStepAt_four_upTo"
+  },
+  {
+   "module": "Plans.Nov08.FoldStep",
+   "src": "RH.FoldStepChase.foldStepAt_four_iff_uniform",
+   "rh": "RH.FoldStepChase.foldStepAt_four_iff_uniform",
+   "id": "RH_FoldStepChase_foldStepAt_four_iff_uniform"
+  },
+  {
+   "module": "Plans.Nov10.WireGolden",
+   "src": "RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three",
+   "rh": "RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three",
+   "id": "RH_ZQSwitch_MagicMap_Wire_riemannHypothesis_of_poincare_ge_three"
+  },
+  {
+   "module": "Plans.Nov10.WireGolden",
+   "src": "RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt",
+   "rh": "RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt",
+   "id": "RH_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt"
+  },
+  {
+   "module": "Plans.Nov10.WireGolden",
+   "src": "RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa",
+   "rh": "RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa",
+   "id": "RH_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}

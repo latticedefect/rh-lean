@@ -1388,6 +1388,7 @@ import Vendor.Nov06.MaximalLam1
 import Vendor.Nov07.EisensteinPoint
 import Vendor.Nov07.EisensteinRung
 import Vendor.Nov07.HyperbolicKappa
+import Vendor.Nov07.MagicMap
 import Vendor.Nov07.NaturalHodgeWiring
 import Vendor.Nov07.OneWindow
 import Vendor.Nov07.PrimePath
@@ -1398,6 +1399,7 @@ import Vendor.Nov07.SoninFourier
 import Vendor.Nov07.SwitchAlgebra
 import Vendor.Nov07.ThetaFourier
 import Vendor.Nov08.Connections
+import Vendor.Nov08.FoldStep
 import Vendor.Nov08.Lvl3ArchIntegrability
 import Vendor.Nov08.Lvl3ArchKernel
 import Vendor.Nov08.Lvl3Assembly
@@ -1438,6 +1440,7 @@ import Vendor.Nov09.ShellDoor
 import Vendor.Nov10.BandLevel
 import Vendor.Nov10.PhotonDoors
 import Vendor.Nov10.RouteDoors
+import Vendor.Nov10.WireGolden
 import Vendor.Oct31.A5
 import Vendor.Oct31.BornHeight
 import Vendor.Oct31.BrandtFixedOdd

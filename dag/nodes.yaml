@@ -32930,3 +32930,539 @@ nodes:
     source: "intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean (whole file; commit 9e6d9f73, the doors of the null-window, rung, photon and band results) :: RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four @ 9e6d9f73 (intake copy intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean; unit60)"
     receipts: []
     blueprint: thm:rh-levelthree-band-wire-riemannhypothesis-of-pflevel-ge-four
+  - id: RH_ZQSwitch_MagicMap_autocorr_cont_bdd
+    name: RH.ZQSwitch.MagicMap.autocorr_cont_bdd
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Continuous (autocorr g) ∧ ∀ u, |autocorr g u| ≤ ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.autocorr_cont_bdd @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-autocorr-cont-bdd
+  - id: RH_ZQSwitch_MagicMap_levyTerm_split
+    name: RH.ZQSwitch.MagicMap.levyTerm_split
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (k : ℕ) : levyTerm g k = nearTerm (Real.log x) g k + farTerm (Real.log x) k * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.levyTerm_split @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-levyterm-split
+  - id: RH_ZQSwitch_MagicMap_nearTerm_nonneg
+    name: RH.ZQSwitch.MagicMap.nearTerm_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (L : ℝ) (k : ℕ) : 0 ≤ nearTerm L g k`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.nearTerm_nonneg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-nearterm-nonneg
+  - id: RH_ZQSwitch_MagicMap_summable_levyTerm
+    name: RH.ZQSwitch.MagicMap.summable_levyTerm
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Summable (levyTerm g)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.summable_levyTerm @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-summable-levyterm
+  - id: RH_ZQSwitch_MagicMap_farTerm_le_geom
+    name: RH.ZQSwitch.MagicMap.farTerm_le_geom
+    tier: Theorem
+    statement: >-
+      Lean statement: `(L : ℝ) (k : ℕ) : farTerm L k ≤ 4 * Real.exp (-L / 2) * Real.exp (-2 * L) ^ k`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.farTerm_le_geom @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-farterm-le-geom
+  - id: RH_ZQSwitch_MagicMap_summable_farTerm
+    name: RH.ZQSwitch.MagicMap.summable_farTerm
+    tier: Theorem
+    statement: >-
+      Lean statement: `{L : ℝ} (hL : 0 < L) : Summable (farTerm L)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.summable_farTerm @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-summable-farterm
+  - id: RH_ZQSwitch_MagicMap_levyEnergy_split
+    name: RH.ZQSwitch.MagicMap.levyEnergy_split
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : levyEnergy g = nearEnergy (Real.log x) g + farMass (Real.log x) * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.levyEnergy_split @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-levyenergy-split
+  - id: RH_ZQSwitch_MagicMap_weilForm_mass
+    name: RH.ZQSwitch.MagicMap.weilForm_mass
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : weilForm x g = 2 * poleMoment g ^ 2 + nearEnergy (Real.log x) g + combEnergy x g + (archKernel 0 - 2 * combMass x + farMass (Real.log x)) * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.weilForm_mass @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-weilform-mass
+  - id: RH_ZQSwitch_MagicMap_nearEnergy_nonneg
+    name: RH.ZQSwitch.MagicMap.nearEnergy_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (L : ℝ) : 0 ≤ nearEnergy L g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.nearEnergy_nonneg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-nearenergy-nonneg
+  - id: RH_ZQSwitch_MagicMap_weilForm_rung_mass
+    name: RH.ZQSwitch.MagicMap.weilForm_rung_mass
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) : weilForm (n : ℝ) g = 2 * poleMoment g ^ 2 + nearEnergy (Real.log ((n : ℝ) + 1)) g + combEnergy (n : ℝ) g + rungMass n * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.weilForm_rung_mass @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-weilform-rung-mass
+  - id: RH_ZQSwitch_MagicMap_widen_core_iff_poincare
+    name: RH.ZQSwitch.MagicMap.widen_core_iff_poincare
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) : (∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔ (∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → -rungMass n * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log ((n : ℝ) + 1)) g + combEnergy (n : ℝ) g)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.widen_core_iff_poincare @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-widen-core-iff-poincare
+  - id: RH_ZQSwitch_MagicMap_poincare_of_rungMagic
+    name: RH.ZQSwitch.MagicMap.poincare_of_rungMagic
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (C : RH.ZQSwitch.Rung.RungMagic n) : ∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → -rungMass n * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log ((n : ℝ) + 1)) g + combEnergy (n : ℝ) g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.poincare_of_rungMagic @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-poincare-of-rungmagic
+  - id: RH_ZQSwitch_MagicMap_weilForm_ge_of_rungMass_nonneg
+    name: RH.ZQSwitch.MagicMap.weilForm_ge_of_rungMass_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{n : ℕ} (hn : 2 ≤ n) (h : 0 ≤ rungMass n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) : 2 * poleMoment g ^ 2 ≤ weilForm (n : ℝ) g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.weilForm_ge_of_rungMass_nonneg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-weilform-ge-of-rungmass-nonneg
+  - id: RH_ZQSwitch_MagicMap_riemannHypothesis_of_poincare
+    name: RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare
+    tier: Theorem
+    statement: >-
+      Lean statement: `(H : ∀ n : ℕ, 2 ≤ n → ∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → -rungMass n * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log ((n : ℝ) + 1)) g + combEnergy (n : ℝ) g) : _root_.RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-riemannhypothesis-of-poincare
+  - id: RH_ZQSwitch_MagicMap_sq_integral_eq_interval
+    name: RH.ZQSwitch.MagicMap.sq_integral_eq_interval
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : (∫ w, g w ^ 2) = ∫ w in (-(Real.log x / 2))..(Real.log x / 2), g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.sq_integral_eq_interval @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-sq-integral-eq-interval
+  - id: RH_ZQSwitch_MagicMap_overlapMass_reflect
+    name: RH.ZQSwitch.MagicMap.overlapMass_reflect
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (u : ℝ) : overlapMass x g u + overlapMass x g (Real.log x - u) = ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.overlapMass_reflect @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-overlapmass-reflect
+  - id: RH_ZQSwitch_MagicMap_autocorr_le_overlapMass
+    name: RH.ZQSwitch.MagicMap.autocorr_le_overlapMass
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (_hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ} (hu0 : 0 ≤ u) (huL : u ≤ Real.log x) : autocorr g u ≤ overlapMass x g u`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.autocorr_le_overlapMass @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-autocorr-le-overlapmass
+  - id: RH_ZQSwitch_MagicMap_autocorr_reflect
+    name: RH.ZQSwitch.MagicMap.autocorr_reflect
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ} (hu0 : 0 ≤ u) (huL : u ≤ Real.log x) : autocorr g u + autocorr g (Real.log x - u) ≤ ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.autocorr_reflect @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-autocorr-reflect
+  - id: RH_ZQSwitch_MagicMap_autocorr_le_half
+    name: RH.ZQSwitch.MagicMap.autocorr_le_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ} (hu : Real.log x / 2 ≤ u) : autocorr g u ≤ (∫ w, g w ^ 2) / 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.autocorr_le_half @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-autocorr-le-half
+  - id: RH_ZQSwitch_MagicMap_nearTerm_ge_surface
+    name: RH.ZQSwitch.MagicMap.nearTerm_ge_surface
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (k : ℕ) : (farTerm (Real.log x / 2) k - farTerm (Real.log x) k) * (∫ w, g w ^ 2) ≤ nearTerm (Real.log x) g k`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.nearTerm_ge_surface @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-nearterm-ge-surface
+  - id: RH_ZQSwitch_MagicMap_summable_nearTerm
+    name: RH.ZQSwitch.MagicMap.summable_nearTerm
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : Summable (nearTerm (Real.log x) g)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.summable_nearTerm @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-summable-nearterm
+  - id: RH_ZQSwitch_MagicMap_nearEnergy_ge_surface
+    name: RH.ZQSwitch.MagicMap.nearEnergy_ge_surface
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : (farMass (Real.log x / 2) - farMass (Real.log x)) * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log x) g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.nearEnergy_ge_surface @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-nearenergy-ge-surface
+  - id: RH_ZQSwitch_MagicMap_weilForm_two_ge_surface
+    name: RH.ZQSwitch.MagicMap.weilForm_two_ge_surface
+    tier: Theorem
+    statement: >-
+      Lean statement: `{g : ℝ → ℝ} (hg : IsWindow (((2 : ℕ) : ℝ) + 1) g) : 2 * poleMoment g ^ 2 + surfaceMass2 * (∫ w, g w ^ 2) ≤ weilForm ((2 : ℕ) : ℝ) g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.weilForm_two_ge_surface @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-weilform-two-ge-surface
+  - id: RH_ZQSwitch_MagicMap_archKernel_zero_lt
+    name: RH.ZQSwitch.MagicMap.archKernel_zero_lt
+    tier: Theorem
+    statement: >-
+      Lean statement: `: archKernel 0 < -24 / 5`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.archKernel_zero_lt @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-archkernel-zero-lt
+  - id: RH_ZQSwitch_MagicMap_two_combMass_two_gt
+    name: RH.ZQSwitch.MagicMap.two_combMass_two_gt
+    tier: Theorem
+    statement: >-
+      Lean statement: `: 97 / 100 < 2 * combMass ((2 : ℕ) : ℝ)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.two_combMass_two_gt @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-two-combmass-two-gt
+  - id: RH_ZQSwitch_MagicMap_farMass_log_three_lt
+    name: RH.ZQSwitch.MagicMap.farMass_log_three_lt
+    tier: Theorem
+    statement: >-
+      Lean statement: `: farMass (Real.log 3) < 2602 / 1000`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.farMass_log_three_lt @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-farmass-log-three-lt
+  - id: RH_ZQSwitch_MagicMap_rungMass_two_neg
+    name: RH.ZQSwitch.MagicMap.rungMass_two_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: rungMass 2 < 0`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.rungMass_two_neg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-rungmass-two-neg
+  - id: RH_ZQSwitch_MagicMap_integral_sech_half_cos
+    name: RH.ZQSwitch.MagicMap.integral_sech_half_cos
+    tier: Theorem
+    statement: >-
+      Lean statement: `(τ : ℝ) : ∫ u : ℝ, (1 / Real.cosh (u / 2)) * Real.cos (τ * u) = 2 * Real.pi / Real.cosh (Real.pi * τ)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.integral_sech_half_cos @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-integral-sech-half-cos
+  - id: RH_ZQSwitch_MagicMap_integrable_sech_half
+    name: RH.ZQSwitch.MagicMap.integrable_sech_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Integrable (fun u : ℝ => 1 / Real.cosh (u / 2))`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.integrable_sech_half @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-integrable-sech-half
+  - id: RH_ZQSwitch_MagicMap_flipKernel_eq_density
+    name: RH.ZQSwitch.MagicMap.flipKernel_eq_density
+    tier: Theorem
+    statement: >-
+      Lean statement: `(τ : ℝ) : RH.HornWick.Wick.flipKernel τ = ∫ u in Set.univ, (1 / 4 * (1 / Real.cosh (u / 2))) * Real.cos (τ * u)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.flipKernel_eq_density @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-flipkernel-eq-density
+  - id: RH_ZQSwitch_MagicMap_autocorr_neg
+    name: RH.ZQSwitch.MagicMap.autocorr_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (u : ℝ) : autocorr g (-u) = autocorr g u`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.autocorr_neg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-autocorr-neg
+  - id: RH_ZQSwitch_MagicMap_autocorr_eq_zero_of_abs
+    name: RH.ZQSwitch.MagicMap.autocorr_eq_zero_of_abs
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {u : ℝ} (hu : Real.log x < |u|) : autocorr g u = 0`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.autocorr_eq_zero_of_abs @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-autocorr-eq-zero-of-abs
+  - id: RH_ZQSwitch_MagicMap_photon_pairing
+    name: RH.ZQSwitch.MagicMap.photon_pairing
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : ∫ t in (-Real.log x)..(Real.log x), Real.cosh (t / 2) * autocorr g t = poleMoment g ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.photon_pairing @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-photon-pairing
+  - id: RH_ZQSwitch_MagicMap_flip_pairing
+    name: RH.ZQSwitch.MagicMap.flip_pairing
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) : (1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ) = ∫ t in (-Real.log x)..(Real.log x), (1 / 4 * (1 / Real.cosh (t / 2))) * autocorr g t`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.flip_pairing @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-flip-pairing
+  - id: RH_ZQSwitch_MagicMap_flip_decouple
+    name: RH.ZQSwitch.MagicMap.flip_decouple
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) (c B : ℝ) (hB : ∀ t ∈ Set.Icc (-Real.log x) (Real.log x), |1 / 4 * (1 / Real.cosh (t / 2)) - c * Real.cosh (t / 2)| ≤ B) : |(1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)| ≤ 2 * Real.log x * B * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.flip_decouple @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-flip-decouple
+  - id: RH_ZQSwitch_MagicMap_cosh_half_log_three_sq
+    name: RH.ZQSwitch.MagicMap.cosh_half_log_three_sq
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Real.cosh (Real.log 3 / 2) ^ 2 = 4 / 3`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.cosh_half_log_three_sq @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-cosh-half-log-three-sq
+  - id: RH_ZQSwitch_MagicMap_flip_decouple_three
+    name: RH.ZQSwitch.MagicMap.flip_decouple_three
+    tier: Theorem
+    statement: >-
+      Lean statement: `{g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) : |(1 / Real.pi) * (∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * RH.HornWick.Wick.flipKernel τ)| ≤ 2 * Real.log 3 * (1 / 25) * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.flip_decouple_three @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-flip-decouple-three
+  - id: RH_ZQSwitch_MagicMap_photonFree_jump_identity
+    name: RH.ZQSwitch.MagicMap.photonFree_jump_identity
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) : ∫ u in (0:ℝ)..(Real.log x), Real.cosh (u / 2) * ((∫ w, g w ^ 2) - autocorr g u) = 2 * Real.sinh (Real.log x / 2) * ∫ w, g w ^ 2`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.photonFree_jump_identity @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-photonfree-jump-identity
+  - id: RH_ZQSwitch_MagicMap_nearTerm_ge_photon
+    name: RH.ZQSwitch.MagicMap.nearTerm_ge_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) (k : ℕ) : 2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * Real.log x) / Real.cosh (Real.log x / 2) * (2 * Real.sinh (Real.log x / 2) * ∫ w, g w ^ 2) ≤ nearTerm (Real.log x) g k`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.nearTerm_ge_photon @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-nearterm-ge-photon
+  - id: RH_ZQSwitch_MagicMap_hasSum_jumpDensity
+    name: RH.ZQSwitch.MagicMap.hasSum_jumpDensity
+    tier: Theorem
+    statement: >-
+      Lean statement: `{L : ℝ} (hL : 0 < L) : HasSum (fun k : ℕ => 2 * Real.exp (-(2 * (k : ℝ) + 1 / 2) * L)) (2 * Real.exp (-L / 2) * (1 - Real.exp (-2 * L))⁻¹)`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.hasSum_jumpDensity @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-hassum-jumpdensity
+  - id: RH_ZQSwitch_MagicMap_nearEnergy_ge_photon
+    name: RH.ZQSwitch.MagicMap.nearEnergy_ge_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) : 2 * Real.sinh (Real.log x / 2) / Real.cosh (Real.log x / 2) * jumpDensity (Real.log x) * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log x) g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.nearEnergy_ge_photon @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-nearenergy-ge-photon
+  - id: RH_ZQSwitch_MagicMap_weilForm_two_ge_photonFree
+    name: RH.ZQSwitch.MagicMap.weilForm_two_ge_photonFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `{g : ℝ → ℝ} (hg : IsWindow (((2 : ℕ) : ℝ) + 1) g) (hM : poleMoment g = 0) : photonFreeMass2 * (∫ w, g w ^ 2) ≤ weilForm ((2 : ℕ) : ℝ) g`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.weilForm_two_ge_photonFree @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-weilform-two-ge-photonfree
+  - id: RH_ZQSwitch_MagicMap_farMass_half_log_three_lt
+    name: RH.ZQSwitch.MagicMap.farMass_half_log_three_lt
+    tier: Theorem
+    statement: >-
+      Lean statement: `: farMass (Real.log 3 / 2) < 4616 / 1000`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.farMass_half_log_three_lt @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-farmass-half-log-three-lt
+  - id: RH_ZQSwitch_MagicMap_surfaceMass2_neg
+    name: RH.ZQSwitch.MagicMap.surfaceMass2_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: surfaceMass2 < 0`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.surfaceMass2_neg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-surfacemass2-neg
+  - id: RH_ZQSwitch_MagicMap_photonFreeMass2_neg
+    name: RH.ZQSwitch.MagicMap.photonFreeMass2_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: photonFreeMass2 < 0`.
+    source: "intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean (whole file; commit 62cea0a8, the Poincare form of the widening step) :: RH.ZQSwitch.MagicMap.photonFreeMass2_neg @ 62cea0a8 (intake copy intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-photonfreemass2-neg
+  - id: RH_FoldStepChase_foldStep_iff_forall_at
+    name: RH.FoldStepChase.foldStep_iff_forall_at
+    tier: Theorem
+    statement: >-
+      Lean statement: `: FoldStep ↔ ∀ D : ℝ, 2 < D → D ≤ 4 → FoldStepAt D`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStep_iff_forall_at @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstep-iff-forall-at
+  - id: RH_FoldStepChase_zeta_mirror_ne
+    name: RH.FoldStepChase.zeta_mirror_ne
+    tier: Theorem
+    statement: >-
+      Lean statement: `{θ D : ℝ} (hθ : ZeroFreeAbove θ) (h1 : 1 / 2 ≤ θ) (hD : 4 * θ < D) (h4 : D ≤ 4) (t : ℝ) : riemannZeta (1 - (D : ℂ) / 4 + t * I) ≠ 0`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.zeta_mirror_ne @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-zeta-mirror-ne
+  - id: RH_FoldStepChase_rungs_definite_iff_zeroFree
+    name: RH.FoldStepChase.rungs_definite_iff_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `{θ : ℝ} (h1 : 1 / 2 ≤ θ) : (∀ D : ℝ, 4 * θ < D → D ≤ 4 → RungDefinite D) ↔ ZeroFreeAbove θ`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.rungs_definite_iff_zeroFree @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-rungs-definite-iff-zerofree
+  - id: RH_FoldStepChase_above_iff_zeroFree
+    name: RH.FoldStepChase.above_iff_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (h2 : 2 < D) : (∀ D' : ℝ, D < D' → D' ≤ 4 + 1 → RungDefinite D') ↔ ZeroFreeAbove (D / 4)`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.above_iff_zeroFree @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-above-iff-zerofree
+  - id: RH_FoldStepChase_foldStepAt_iff_abscissa
+    name: RH.FoldStepChase.foldStepAt_iff_abscissa
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) : FoldStepAt D ↔ (ZeroFreeAbove (D / 4) → ∃ θ : ℝ, θ < D / 4 ∧ ZeroFreeAbove θ)`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStepAt_iff_abscissa @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstepat-iff-abscissa
+  - id: RH_FoldStepChase_foldStep_iff_abscissa
+    name: RH.FoldStepChase.foldStep_iff_abscissa
+    tier: Theorem
+    statement: >-
+      Lean statement: `: FoldStep ↔ ∀ c : ℝ, 1 / 2 < c → c ≤ 1 → ZeroFreeAbove c → ∃ θ : ℝ, θ < c ∧ ZeroFreeAbove θ`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStep_iff_abscissa @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstep-iff-abscissa
+  - id: RH_FoldStepChase_rh_iff_abscissa
+    name: RH.FoldStepChase.rh_iff_abscissa
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RiemannHypothesis ↔ ∀ c : ℝ, 1 / 2 < c → c ≤ 1 → ZeroFreeAbove c → ∃ θ : ℝ, θ < c ∧ ZeroFreeAbove θ`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.rh_iff_abscissa @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-rh-iff-abscissa
+  - id: RH_FoldStepChase_foldStepAt_four_iff_quasiRH
+    name: RH.FoldStepChase.foldStepAt_four_iff_quasiRH
+    tier: Theorem
+    statement: >-
+      Lean statement: `: FoldStepAt 4 ↔ ∃ θ : ℝ, θ < 1 ∧ ZeroFreeAbove θ`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStepAt_four_iff_quasiRH @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstepat-four-iff-quasirh
+  - id: RH_FoldStepChase_rungs_definite_of_sevenEighths
+    name: RH.FoldStepChase.rungs_definite_of_sevenEighths
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) : ∀ D : ℝ, 7 / 2 < D → D ≤ 4 → RungDefinite D`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.rungs_definite_of_sevenEighths @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-rungs-definite-of-seveneighths
+  - id: RH_FoldStepChase_foldStepAt_four_of_sevenEighths
+    name: RH.FoldStepChase.foldStepAt_four_of_sevenEighths
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) : FoldStepAt 4`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStepAt_four_of_sevenEighths @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstepat-four-of-seveneighths
+  - id: RH_FoldStepChase_rungDefinite_iff_forall_upTo
+    name: RH.FoldStepChase.rungDefinite_iff_forall_upTo
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) : RungDefinite D ↔ ∀ T : ℝ, RungDefiniteUpTo D T`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.rungDefinite_iff_forall_upTo @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-rungdefinite-iff-forall-upto
+  - id: RH_FoldStepChase_zeroBox_finite
+    name: RH.FoldStepChase.zeroBox_finite
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) : (zeroBox T).Finite`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.zeroBox_finite @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-zerobox-finite
+  - id: RH_FoldStepChase_badUpTo_finite
+    name: RH.FoldStepChase.badUpTo_finite
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) : (badUpTo T).Finite`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.badUpTo_finite @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-badupto-finite
+  - id: RH_FoldStepChase_rungDefiniteUpTo_of_not_mem
+    name: RH.FoldStepChase.rungDefiniteUpTo_of_not_mem
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D T : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) (hD : D ∉ badUpTo T) : RungDefiniteUpTo D T`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.rungDefiniteUpTo_of_not_mem @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-rungdefiniteupto-of-not-mem
+  - id: RH_FoldStepChase_badRungsUpTo_finite
+    name: RH.FoldStepChase.badRungsUpTo_finite
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) : {D : ℝ | 2 < D ∧ D ≤ 4 ∧ ¬ RungDefiniteUpTo D T}.Finite`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.badRungsUpTo_finite @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-badrungsupto-finite
+  - id: RH_FoldStepChase_isolated_upTo
+    name: RH.FoldStepChase.isolated_upTo
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D T : ℝ) : ∃ ε : ℝ, 0 < ε ∧ ∀ D'' : ℝ, 2 < D'' → D'' ≤ 4 → |D'' - D| < ε → D'' ≠ D → RungDefiniteUpTo D'' T`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.isolated_upTo @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-isolated-upto
+  - id: RH_FoldStepChase_foldStep_upTo_iff
+    name: RH.FoldStepChase.foldStep_upTo_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D T : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) : (∃ ε : ℝ, 0 < ε ∧ ∀ D'' : ℝ, 2 < D'' → D - ε < D'' → D'' ≤ D → RungDefiniteUpTo D'' T) ↔ RungDefiniteUpTo D T`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStep_upTo_iff @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstep-upto-iff
+  - id: RH_FoldStepChase_foldStepAt_four_upTo
+    name: RH.FoldStepChase.foldStepAt_four_upTo
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) : ∃ ε : ℝ, 0 < ε ∧ ∀ D'' : ℝ, 2 < D'' → 4 - ε < D'' → D'' ≤ 4 → RungDefiniteUpTo D'' T`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStepAt_four_upTo @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstepat-four-upto
+  - id: RH_FoldStepChase_foldStepAt_four_iff_uniform
+    name: RH.FoldStepChase.foldStepAt_four_iff_uniform
+    tier: Theorem
+    statement: >-
+      Lean statement: `: FoldStepAt 4 ↔ ∃ ε : ℝ, 0 < ε ∧ ∀ T : ℝ, ∀ D'' : ℝ, 2 < D'' → 4 - ε < D'' → D'' ≤ 4 → RungDefiniteUpTo D'' T`.
+    source: "intake/raw/plans_2026-11-08/fold_step/FoldStep.lean (whole file; commit 62cea0a8, the fold step at one rung) :: RH.FoldStepChase.foldStepAt_four_iff_uniform @ 62cea0a8 (intake copy intake/raw/plans_2026-11-08/fold_step/FoldStep.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-foldstepat-four-iff-uniform
+  - id: RH_ZQSwitch_MagicMap_Wire_riemannHypothesis_of_poincare_ge_three
+    name: RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three
+    tier: Theorem
+    statement: >-
+      Lean statement: `(H : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → -rungMass n * (∫ w, g w ^ 2) ≤ nearEnergy (Real.log ((n : ℝ) + 1)) g + combEnergy (n : ℝ) g) : _root_.RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean (whole file; commit d5336cf4, the doors of the magic map and the fold step) :: RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three @ d5336cf4 (intake copy intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-zqswitch-magicmap-wire-riemannhypothesis-of-poincare-ge-three
+  - id: RH_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_foldStepAt
+    name: RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hq : ∃ θ : ℝ, θ < 1 ∧ ZeroFreeAbove θ) (h : ∀ D : ℝ, 2 < D → D < 4 → FoldStepAt D) : RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean (whole file; commit d5336cf4, the doors of the magic map and the fold step) :: RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt @ d5336cf4 (intake copy intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-wire-riemannhypothesis-of-quasirh-and-foldstepat
+  - id: RH_FoldStepChase_Wire_riemannHypothesis_of_quasiRH_and_abscissa
+    name: RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hq : ∃ θ : ℝ, θ < 1 ∧ ZeroFreeAbove θ) (h : ∀ c : ℝ, 1 / 2 < c → c < 1 → ZeroFreeAbove c → ∃ θ : ℝ, θ < c ∧ ZeroFreeAbove θ) : RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean (whole file; commit d5336cf4, the doors of the magic map and the fold step) :: RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa @ d5336cf4 (intake copy intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean; unit61)"
+    receipts: []
+    blueprint: thm:rh-foldstepchase-wire-riemannhypothesis-of-quasirh-and-abscissa
