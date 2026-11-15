@@ -4900,3 +4900,13 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   on the extremal rung `D = 2` at `r = 2.697 M` (0.14 … 0.39 at the named rungs above; 27–133% for the other orders). The exact solution
   is at `a = 1.04025 M`, `r = 2.49627 M`: beyond the extremal bound. Not tested: six or more spacetime dimensions (no spin bound there),
   charge, eccentric or inclined orbits. The epicyclic formulas are from memory, checked against the innermost stable orbit.
+- TEST (`mp_orbital_235`, receipt `compute/receipts/2026-11-15_mp_orbital_235/`, registered 313cd023, script 1bf39a71; Tom: "Yes, test it",
+  "you are amking up assumptions here", "vs. findingin the path or potential"; the frequencies of circular orbits of Myers–Perry black holes,
+  computed from the metric, `d = 4 … 11` and equal spins also at 16, 24): INCONCLUSIVE by its rule (C1 failed on one earlier solution, because a
+  guard of mine, `∂g_φφ/∂r > 0`, leaves part of the grid unexamined; C4 failed on a reference radius, its spin agreeing with Igata's to 40
+  digits). **Found: in six dimensions (one spin, orbit in the plane that does not spin) `log 2, log 3, log 5` are matched exactly eight times on
+  stable orbits of black holes with a horizon** (spins `1.80 … 3.36 μ^{1/3}`, from the critical spin `1.6281`); no other dimension 5 to 11 has
+  such stable orbits. Four dimensions re-derived from the metric (the 4.5% and the `1.04025 M` stand). With every axis spinning equally (the
+  record's cells), in the part examined: stable orbits only above the extremal spin from `d = 5` up; at `d = 5` the extremal cell is exactly
+  the edge (radial frequency zero at every radius); exact matches at `1.028 a_ext` (`d = 5`), `1.285` (`d = 7, 9`), none at 11, 16, 24.
+  The "not a black hole" of the entry above is a statement about four dimensions only.
