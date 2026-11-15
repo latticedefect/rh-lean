@@ -204,7 +204,8 @@ def cands(ns,k):   # what `open k` inside `namespace ns` can name: ns.k, its par
     q=ns.split('.'); return [('.'.join(q[:i])+'.'+k) for i in range(len(q),0,-1)]+[k]
 def projns(ns,k): return k.startswith(PROJ) or any(c in PNS or c in RNS for c in cands(ns,k))
 if SCOPED:   # unit 17: a namespace the project shares with Mathlib (Matrix, QuaternionAlgebra, WeierstrassCurve, ...) always exists: only RH.* names count as project namespaces
-    def projns(ns,k): return any((c in PNS or c in RNS) and (c=='RH' or c.startswith('RH.')) for c in cands(ns,k))   # unit 11: relative names of project namespaces too; unit 12: and the repository's RH namespaces
+    PROJ_ROOTS=('DesertTargetAudit',)   # unit 62: Seth Schultz's namespace is a project namespace too (no Mathlib namespace has this root)
+    def projns(ns,k): return any((c in PNS or c in RNS) and (c=='RH' or c.startswith('RH.') or c.split('.')[0] in PROJ_ROOTS) for c in cands(ns,k))   # unit 11: relative names of project namespaces too; unit 12: and the repository's RH namespaces
 def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports provide (open tokens naming any other are dropped)
     nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']
     if avail is not None:

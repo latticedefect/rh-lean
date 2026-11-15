@@ -33466,3 +33466,787 @@ nodes:
     source: "intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean (whole file; commit d5336cf4, the doors of the magic map and the fold step) :: RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa @ d5336cf4 (intake copy intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean; unit61)"
     receipts: []
     blueprint: thm:rh-foldstepchase-wire-riemannhypothesis-of-quasirh-and-abscissa
+  - id: DesertTargetAudit_V305_re_tailExp
+    name: DesertTargetAudit.V305.re_tailExp
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) : (-s - (1 / 2 : ℂ)).re = -s.re - 1 / 2`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.re_tailExp @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-re-tailexp
+  - id: DesertTargetAudit_V305_ofReal_cpow_eq_exp'
+    name: DesertTargetAudit.V305.ofReal_cpow_eq_exp'
+    tier: Theorem
+    statement: >-
+      Lean statement: `(z : ℂ) {y : ℝ} (hy : 0 < y) : (y : ℂ) ^ z = Complex.exp ((Real.log y : ℂ) * z)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.ofReal_cpow_eq_exp' @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-ofreal-cpow-eq-exp
+  - id: DesertTargetAudit_V305_ofReal_cpow_hasDerivAt
+    name: DesertTargetAudit.V305.ofReal_cpow_hasDerivAt
+    tier: Theorem
+    statement: >-
+      Lean statement: `(z : ℂ) {u : ℝ} (hu : 0 < u) : HasDerivAt (fun y : ℝ => (y : ℂ) ^ z) ((u : ℂ) ^ z * (((u⁻¹ : ℝ) : ℂ) * z)) u`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.ofReal_cpow_hasDerivAt @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-ofreal-cpow-hasderivat
+  - id: DesertTargetAudit_V305_norm_tailFun
+    name: DesertTargetAudit.V305.norm_tailFun
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (s : ℂ) {x : ℝ} (hx : 0 < x) : ‖tailFun h s x‖ = x ^ (-s.re - 1 / 2) * |h x|`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.norm_tailFun @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-norm-tailfun
+  - id: DesertTargetAudit_V305_dist_ofReal_ofReal
+    name: DesertTargetAudit.V305.dist_ofReal_ofReal
+    tier: Theorem
+    statement: >-
+      Lean statement: `(a b : ℝ) : dist (a : ℂ) (b : ℂ) = |a - b|`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.dist_ofReal_ofReal @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-dist-ofreal-ofreal
+  - id: DesertTargetAudit_V305_aesm_tailFun
+    name: DesertTargetAudit.V305.aesm_tailFun
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (s : ℂ) : AEStronglyMeasurable (tailFun h s) (volume.restrict (Ioi (1 : ℝ)))`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.aesm_tailFun @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-aesm-tailfun
+  - id: DesertTargetAudit_V305_aesm_logWeight
+    name: DesertTargetAudit.V305.aesm_logWeight
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) : AEStronglyMeasurable (fun y => -Real.log y * h y) (volume.restrict (Ioi (1 : ℝ)))`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.aesm_logWeight @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-aesm-logweight
+  - id: DesertTargetAudit_V305_aesm_logPow
+    name: DesertTargetAudit.V305.aesm_logPow
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (n : ℕ) : AEStronglyMeasurable (logPow h n) (volume.restrict (Ioi (1 : ℝ)))`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.aesm_logPow @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-aesm-logpow
+  - id: DesertTargetAudit_V305_logPow_zero
+    name: DesertTargetAudit.V305.logPow_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) : logPow h 0 = h`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.logPow_zero @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-logpow-zero
+  - id: DesertTargetAudit_V305_logPow_succ
+    name: DesertTargetAudit.V305.logPow_succ
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (n : ℕ) : logPow h (n + 1) = fun y => -Real.log y * logPow h n y`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.logPow_succ @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-logpow-succ
+  - id: DesertTargetAudit_V305_integrableOn_tailFun_mono
+    name: DesertTargetAudit.V305.integrableOn_tailFun_mono
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) {s s' : ℂ} (hs : IntegrableOn (tailFun h s) (Ioi 1)) (hle : s.re ≤ s'.re) : IntegrableOn (tailFun h s') (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.integrableOn_tailFun_mono @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-integrableon-tailfun-mono
+  - id: DesertTargetAudit_V305_integrableOn_logWeight
+    name: DesertTargetAudit.V305.integrableOn_logWeight
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (b : ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (hint : ∀ s : ℂ, b < s.re → IntegrableOn (tailFun h s) (Ioi 1)) : ∀ s : ℂ, b < s.re → IntegrableOn (tailFun (fun y => -Real.log y * h y) s) (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.integrableOn_logWeight @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-integrableon-logweight
+  - id: DesertTargetAudit_V305_hint_logPow
+    name: DesertTargetAudit.V305.hint_logPow
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (b : ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (hint : ∀ s : ℂ, b < s.re → IntegrableOn (tailFun h s) (Ioi 1)) : ∀ n : ℕ, ∀ s : ℂ, b < s.re → IntegrableOn (tailFun (logPow h n) s) (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.hint_logPow @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-hint-logpow
+  - id: DesertTargetAudit_V305_integrableOn_tailFun_of_real
+    name: DesertTargetAudit.V305.integrableOn_tailFun_of_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) {σ : ℝ} (hg : IntegrableOn (fun x : ℝ => x ^ (-σ - 1 / 2) * h x) (Ioi 1)) : IntegrableOn (tailFun h (σ : ℂ)) (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.integrableOn_tailFun_of_real @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-integrableon-tailfun-of-real
+  - id: DesertTargetAudit_V305_integrableOn_moment
+    name: DesertTargetAudit.V305.integrableOn_moment
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (n : ℕ) (s₀ : ℝ) (hi : IntegrableOn (tailFun (logPow h n) (s₀ : ℂ)) (Ioi 1)) : IntegrableOn (fun x : ℝ => Real.log x ^ n * (x ^ (-s₀ - 1 / 2) * h x)) (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.integrableOn_moment @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-integrableon-moment
+  - id: DesertTargetAudit_V305_hasDerivAt_tailFun
+    name: DesertTargetAudit.V305.hasDerivAt_tailFun
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) {x : ℝ} (hx : 0 < x) (s : ℂ) : HasDerivAt (fun z : ℂ => tailFun h z x) (tailFun (fun y => -Real.log y * h y) s x) s`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.hasDerivAt_tailFun @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-hasderivat-tailfun
+  - id: DesertTargetAudit_V305_hasDerivAt_tailMellin
+    name: DesertTargetAudit.V305.hasDerivAt_tailMellin
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (b : ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (hint : ∀ s : ℂ, b < s.re → IntegrableOn (tailFun h s) (Ioi 1)) {s₀ : ℂ} (hs₀ : b < s₀.re) : HasDerivAt (tailMellin h) (tailMellin (fun y => -Real.log y * h y) s₀) s₀`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.hasDerivAt_tailMellin @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-hasderivat-tailmellin
+  - id: DesertTargetAudit_V305_differentiableOn_tailMellin_of_integrable
+    name: DesertTargetAudit.V305.differentiableOn_tailMellin_of_integrable
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (b : ℝ) (hloc : MeasureTheory.LocallyIntegrableOn h (Set.Ioi 1)) (hint : ∀ s : ℂ, b < s.re → MeasureTheory.IntegrableOn (fun x : ℝ => (x : ℂ) ^ (-s - (1 / 2 : ℂ)) * (h x : ℂ)) (Set.Ioi 1)) : DifferentiableOn ℂ (tailMellin h) {s : ℂ | b < s.re}`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.differentiableOn_tailMellin_of_integrable @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-differentiableon-tailmellin-of-integrable
+  - id: DesertTargetAudit_V305_iteratedDeriv_tailMellin
+    name: DesertTargetAudit.V305.iteratedDeriv_tailMellin
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (b : ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (hint : ∀ s : ℂ, b < s.re → IntegrableOn (tailFun h s) (Ioi 1)) : ∀ n : ℕ, ∀ s : ℂ, b < s.re → iteratedDeriv n (tailMellin h) s = tailMellin (logPow h n) s`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.iteratedDeriv_tailMellin @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-iteratedderiv-tailmellin
+  - id: DesertTargetAudit_V305_iteratedDeriv_eqOn_of_eqOn
+    name: DesertTargetAudit.V305.iteratedDeriv_eqOn_of_eqOn
+    tier: Theorem
+    statement: >-
+      Lean statement: `{f g : ℂ → ℂ} {V : Set ℂ} (hV : IsOpen V) (hfg : Set.EqOn f g V) : ∀ n : ℕ, Set.EqOn (iteratedDeriv n f) (iteratedDeriv n g) V`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.iteratedDeriv_eqOn_of_eqOn @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-iteratedderiv-eqon-of-eqon
+  - id: DesertTargetAudit_V305_hasSum_exp_real
+    name: DesertTargetAudit.V305.hasSum_exp_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : ℝ) : HasSum (fun n : ℕ => u ^ n / (n.factorial : ℝ)) (Real.exp u)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.hasSum_exp_real @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-hassum-exp-real
+  - id: DesertTargetAudit_V305_hasSum_momentTerm
+    name: DesertTargetAudit.V305.hasSum_momentTerm
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (s₀ t : ℝ) {x : ℝ} (hx : 0 < x) : HasSum (fun n : ℕ => momentTerm h s₀ t n x) (x ^ (-(s₀ - t) - 1 / 2) * h x)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.hasSum_momentTerm @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-hassum-momentterm
+  - id: DesertTargetAudit_V305_integral_momentTerm
+    name: DesertTargetAudit.V305.integral_momentTerm
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (s₀ t : ℝ) (n : ℕ) : ∫ x in Ioi (1 : ℝ), momentTerm h s₀ t n x = t ^ n / (n.factorial : ℝ) * ∫ x in Ioi (1 : ℝ), Real.log x ^ n * (x ^ (-s₀ - 1 / 2) * h x)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.integral_momentTerm @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-integral-momentterm
+  - id: DesertTargetAudit_V305_integrableOn_real_of_summable_moments
+    name: DesertTargetAudit.V305.integrableOn_real_of_summable_moments
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (hpos : ∀ x : ℝ, 1 < x → 0 ≤ h x) {s₀ t : ℝ} (ht : 0 ≤ t) (hmom : ∀ n : ℕ, IntegrableOn (fun x : ℝ => Real.log x ^ n * (x ^ (-s₀ - 1 / 2) * h x)) (Ioi 1)) (hsum : Summable (fun n : ℕ => ∫ x in Ioi (1 : ℝ), momentTerm h s₀ t n x)) : IntegrableOn (fun x : ℝ => x ^ (-(s₀ - t) - 1 / 2) * h x) (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.integrableOn_real_of_summable_moments @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-integrableon-real-of-summable-moments
+  - id: DesertTargetAudit_V305_tailMellin_logPow_real
+    name: DesertTargetAudit.V305.tailMellin_logPow_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (n : ℕ) (s₀ : ℝ) : tailMellin (logPow h n) (s₀ : ℂ) = (((-1) ^ n * ∫ x in Ioi (1 : ℝ), Real.log x ^ n * (x ^ (-s₀ - 1 / 2) * h x) : ℝ) : ℂ)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.tailMellin_logPow_real @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-tailmellin-logpow-real
+  - id: DesertTargetAudit_V305_taylor_coeff_algebra
+    name: DesertTargetAudit.V305.taylor_coeff_algebra
+    tier: Theorem
+    statement: >-
+      Lean statement: `(t m : ℝ) (n : ℕ) : ((n.factorial : ℂ))⁻¹ * ((-(t : ℂ)) ^ n * (((-1) ^ n * m : ℝ) : ℂ)) = ((t ^ n / (n.factorial : ℝ) * m : ℝ) : ℂ)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.taylor_coeff_algebra @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-taylor-coeff-algebra
+  - id: DesertTargetAudit_V305_taylor_step
+    name: DesertTargetAudit.V305.taylor_step
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (hh : AEStronglyMeasurable h (volume.restrict (Ioi (1 : ℝ)))) (hpos : ∀ x : ℝ, 1 < x → 0 ≤ h x) {c ρ : ℝ} (hρ : 0 < ρ) (hint : ∀ s : ℂ, c < s.re → IntegrableOn (tailFun h s) (Ioi 1)) {G : ℂ → ℂ} (hG : DifferentiableOn ℂ G (Metric.ball (c : ℂ) ρ)) (hGT : ∀ z ∈ Metric.ball (c : ℂ) ρ, c < z.re → G z = tailMellin h z) : IntegrableOn (tailFun h ((c - ρ / 8 : ℝ) : ℂ)) (Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.taylor_step @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-taylor-step
+  - id: DesertTargetAudit_V305_nonnegative_mellin_integrable_of_entire_relation
+    name: DesertTargetAudit.V305.nonnegative_mellin_integrable_of_entire_relation
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ℝ → ℝ) (P Q : ℂ → ℂ) (b r0 : ℝ) (hloc : MeasureTheory.LocallyIntegrableOn h (Set.Ioi 1)) (hpos : ∀ x : ℝ, 1 < x → 0 ≤ h x) (hP : Differentiable ℂ P) (hQ : Differentiable ℂ Q) (hnz : ∀ r : ℝ, b < r → P (r : ℂ) ≠ 0) (hinit : MeasureTheory.IntegrableOn (fun x : ℝ => (x : ℂ) ^ (-(r0 : ℂ) - (1 / 2 : ℂ)) * (h x : ℂ)) (Set.Ioi 1)) (hrel : ∀ s : ℂ, max b r0 < s.re → P s * tailMellin h s = Q s) : ∀ s : ℂ, b < s.re → MeasureTheory.IntegrableOn (fun x : ℝ => (x : ℂ) ^ (-s - (1 / 2 : ℂ)) * (h x : ℂ)) (Set.Ioi 1)`.
+    source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) :: DesertTargetAudit.V305.nonnegative_mellin_integrable_of_entire_relation @ be609d42 (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean; unit62)"
+    receipts: []
+    blueprint: thm:deserttargetaudit-v305-nonnegative-mellin-integrable-of-entire-relation
+  - id: RH_OneSided_cpow_mul_rpow
+    name: RH.OneSided.cpow_mul_rpow
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) (ε : ℝ) {x : ℝ} (hx : 0 < x) : (x : ℂ) ^ (-s - (1 / 2 : ℂ)) * ((x ^ ε : ℝ) : ℂ) = (x : ℂ) ^ (-s - (1 / 2 : ℂ) + (ε : ℂ))`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) :: RH.OneSided.cpow_mul_rpow @ 253d45b5 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-cpow-mul-rpow
+  - id: RH_OneSided_re_pow_exp
+    name: RH.OneSided.re_pow_exp
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) (ε : ℝ) : (-s - (1 / 2 : ℂ) + (ε : ℂ)).re = -s.re - 1 / 2 + ε`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) :: RH.OneSided.re_pow_exp @ 253d45b5 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-re-pow-exp
+  - id: RH_OneSided_integrableOn_pow
+    name: RH.OneSided.integrableOn_pow
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) (ε : ℝ) (hs : 1 / 2 + ε < s.re) : IntegrableOn (fun x : ℝ => (x : ℂ) ^ (-s - (1 / 2 : ℂ)) * ((x ^ ε : ℝ) : ℂ)) (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) :: RH.OneSided.integrableOn_pow @ 253d45b5 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-integrableon-pow
+  - id: RH_OneSided_integral_pow
+    name: RH.OneSided.integral_pow
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) (ε : ℝ) (hs : 1 / 2 + ε < s.re) : ∫ x in Ioi (1 : ℝ), (x : ℂ) ^ (-s - (1 / 2 : ℂ)) * ((x ^ ε : ℝ) : ℂ) = 1 / (s - ((1 / 2 + ε : ℝ) : ℂ))`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) :: RH.OneSided.integral_pow @ 253d45b5 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-integral-pow
+  - id: RH_OneSided_zetaReg_ne_zero_of_real
+    name: RH.OneSided.zetaReg_ne_zero_of_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `{t : ℝ} (ht : 1 / 2 < t) : zetaReg (t : ℂ) ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) :: RH.OneSided.zetaReg_ne_zero_of_real @ 253d45b5 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zetareg-ne-zero-of-real
+  - id: RH_OneSided_zetaReg_ne_zero_of_oneSided
+    name: RH.OneSided.zetaReg_ne_zero_of_oneSided
+    tier: Theorem
+    statement: >-
+      Lean statement: `(r : ℝ → ℝ) (D : ℂ → ℂ) (hD : Differentiable ℂ D) (hDreal : ∀ t : ℝ, 1 / 2 < t → D (t : ℂ) ≠ 0) (hloc : LocallyIntegrableOn r (Ioi 1)) (r1 : ℝ) (hinit : IntegrableOn (tailFun r (r1 : ℂ)) (Ioi 1)) (hrel : ∀ s : ℂ, r1 < s.re → D s * zetaReg s * tailMellin r s = -deriv zetaReg s - zetaSing s * zetaReg s) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (ε C : ℝ) (hε : 0 < ε) (hone : ∀ x : ℝ, 1 < x → σ * r x ≤ C * x ^ ε) (s₀ : ℂ) (hs₀ : 1 / 2 + ε < s₀.re) : zetaReg s₀ ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) :: RH.OneSided.zetaReg_ne_zero_of_oneSided @ 253d45b5 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zetareg-ne-zero-of-onesided
+  - id: RH_OneSided_errK_succ
+    name: RH.OneSided.errK_succ
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (x : ℝ) : errK (k + 1) x = ∫ t in (1 : ℝ)..x, errK k t`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.errK_succ @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-errk-succ
+  - id: RH_OneSided_abs_term_le
+    name: RH.OneSided.abs_term_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (hk : 1 ≤ k) : |Λ k - 1| ≤ (k : ℝ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.abs_term_le @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-term-le
+  - id: RH_OneSided_abs_err0_le
+    name: RH.OneSided.abs_err0_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 0 ≤ x) : |err0 x| ≤ x ^ 2`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.abs_err0_le @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-err0-le
+  - id: RH_OneSided_err0_cast
+    name: RH.OneSided.err0_cast
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) : ((err0 x : ℝ) : ℂ) = psum (vonM - 1) x`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.err0_cast @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-err0-cast
+  - id: RH_OneSided_err0_eq_re
+    name: RH.OneSided.err0_eq_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `: err0 = fun x => (psum (vonM - 1) x).re`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.err0_eq_re @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-err0-eq-re
+  - id: RH_OneSided_measurable_err0
+    name: RH.OneSided.measurable_err0
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Measurable err0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.measurable_err0 @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-err0
+  - id: RH_OneSided_locallyIntegrable_err0
+    name: RH.OneSided.locallyIntegrable_err0
+    tier: Theorem
+    statement: >-
+      Lean statement: `: LocallyIntegrable err0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.locallyIntegrable_err0 @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-locallyintegrable-err0
+  - id: RH_OneSided_intervalIntegrable_of_loc
+    name: RH.OneSided.intervalIntegrable_of_loc
+    tier: Theorem
+    statement: >-
+      Lean statement: `{f : ℝ → ℝ} (hf : LocallyIntegrable f) (a b : ℝ) : IntervalIntegrable f volume a b`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.intervalIntegrable_of_loc @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-intervalintegrable-of-loc
+  - id: RH_OneSided_locallyIntegrable_errK
+    name: RH.OneSided.locallyIntegrable_errK
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : LocallyIntegrable (errK k)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.locallyIntegrable_errK @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-locallyintegrable-errk
+  - id: RH_OneSided_measurable_errK
+    name: RH.OneSided.measurable_errK
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : Measurable (errK k)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.measurable_errK @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-errk
+  - id: RH_OneSided_abs_errK_le
+    name: RH.OneSided.abs_errK_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : ∀ x : ℝ, 1 ≤ x → |errK k x| ≤ x ^ (k + 2)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.abs_errK_le @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-errk-le
+  - id: RH_OneSided_abs_reader_le
+    name: RH.OneSided.abs_reader_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) {x : ℝ} (hx : 1 ≤ x) : |reader k x| ≤ x ^ (3 / 2 : ℝ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.abs_reader_le @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-reader-le
+  - id: RH_OneSided_locallyIntegrableOn_reader
+    name: RH.OneSided.locallyIntegrableOn_reader
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : LocallyIntegrableOn (reader k) (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.locallyIntegrableOn_reader @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-locallyintegrableon-reader
+  - id: RH_OneSided_tailFun_reader
+    name: RH.OneSided.tailFun_reader
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (s : ℂ) {x : ℝ} (hx : 0 < x) : tailFun (reader k) s x = (x : ℂ) ^ (-(s + (k : ℂ) + 1)) * ((errK k x : ℝ) : ℂ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.tailFun_reader @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-tailfun-reader
+  - id: RH_OneSided_integrableOn_tailFun_reader
+    name: RH.OneSided.integrableOn_tailFun_reader
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : IntegrableOn (tailFun (reader k) ((3 : ℝ) : ℂ)) (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.integrableOn_tailFun_reader @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-integrableon-tailfun-reader
+  - id: RH_OneSided_differentiable_Dk
+    name: RH.OneSided.differentiable_Dk
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : Differentiable ℂ (Dk k)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.differentiable_Dk @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-differentiable-dk
+  - id: RH_OneSided_Dk_real_ne_zero
+    name: RH.OneSided.Dk_real_ne_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) {t : ℝ} (ht : 0 < t) : Dk k (t : ℂ) ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.Dk_real_ne_zero @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-dk-real-ne-zero
+  - id: RH_OneSided_reader_rel_zero
+    name: RH.OneSided.reader_rel_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs : 2 < s.re) : Dk 0 s * zetaReg s * tailMellin (reader 0) s = -deriv zetaReg s - zetaSing s * zetaReg s`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.reader_rel_zero @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-reader-rel-zero
+  - id: RH_OneSided_riemannHypothesis_of_oneSided_of_rel
+    name: RH.OneSided.riemannHypothesis_of_oneSided_of_rel
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (hrel : ∀ s : ℂ, (3 : ℝ) < s.re → Dk k s * zetaReg s * tailMellin (reader k) s = -deriv zetaReg s - zetaSing s * zetaReg s) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (hbound : ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * errK k x ≤ C * x ^ ((k : ℝ) + 1 / 2 + ε)) : RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.riemannHypothesis_of_oneSided_of_rel @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-riemannhypothesis-of-onesided-of-rel
+  - id: RH_OneSided_riemannHypothesis_of_oneSided_sharp
+    name: RH.OneSided.riemannHypothesis_of_oneSided_sharp
+    tier: Theorem
+    statement: >-
+      Lean statement: `(σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (hbound : ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * err0 x ≤ C * x ^ (1 / 2 + ε)) : RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.riemannHypothesis_of_oneSided_sharp @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-riemannhypothesis-of-onesided-sharp
+  - id: RH_OneSided_tail_primitive
+    name: RH.OneSided.tail_primitive
+    tier: Theorem
+    statement: >-
+      Lean statement: `(e : ℝ → ℝ) (he : Measurable e) (m : ℝ) (hm : 0 ≤ m) (hbd : ∀ t : ℝ, 1 ≤ t → |e t| ≤ t ^ m) (w : ℂ) (hw : m + 1 < w.re) : ∫ x in Ioi (1 : ℝ), (x : ℂ) ^ (-(w + 1)) * ((∫ t in (1 : ℝ)..x, e t : ℝ) : ℂ) = w⁻¹ * ∫ t in Ioi (1 : ℝ), (t : ℂ) ^ (-w) * ((e t : ℝ) : ℂ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean (lines 6-126; commit 9bfff290, the transform of a primitive (one Fubini step)) :: RH.OneSided.tail_primitive @ 9bfff290 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-tail-primitive
+  - id: RH_OneSided_tailMellin_reader
+    name: RH.OneSided.tailMellin_reader
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (s : ℂ) : tailMellin (reader k) s = ∫ x in Ioi (1 : ℝ), (x : ℂ) ^ (-(s + (k : ℂ) + 1)) * ((errK k x : ℝ) : ℂ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean (lines 7-160; commit 4fe016ac, the Riesz door at every order) :: RH.OneSided.tailMellin_reader @ 4fe016ac (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-tailmellin-reader
+  - id: RH_OneSided_tailMellin_reader_succ
+    name: RH.OneSided.tailMellin_reader_succ
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) {s : ℂ} (hs : 3 < s.re) : tailMellin (reader (k + 1)) s = (s + ((k + 1 : ℕ) : ℂ))⁻¹ * tailMellin (reader k) s`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean (lines 7-160; commit 4fe016ac, the Riesz door at every order) :: RH.OneSided.tailMellin_reader_succ @ 4fe016ac (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-tailmellin-reader-succ
+  - id: RH_OneSided_reader_rel
+    name: RH.OneSided.reader_rel
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) : ∀ s : ℂ, (3 : ℝ) < s.re → Dk k s * zetaReg s * tailMellin (reader k) s = -deriv zetaReg s - zetaSing s * zetaReg s`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean (lines 7-160; commit 4fe016ac, the Riesz door at every order) :: RH.OneSided.reader_rel @ 4fe016ac (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-reader-rel
+  - id: RH_OneSided_riemannHypothesis_of_oneSided_riesz
+    name: RH.OneSided.riemannHypothesis_of_oneSided_riesz
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (hbound : ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * errK k x ≤ C * x ^ ((k : ℝ) + 1 / 2 + ε)) : RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean (lines 7-160; commit 4fe016ac, the Riesz door at every order) :: RH.OneSided.riemannHypothesis_of_oneSided_riesz @ 4fe016ac (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-riemannhypothesis-of-onesided-riesz
+  - id: RH_OneSided_zeta_ne_zero_of_oneSided_exponent
+    name: RH.OneSided.zeta_ne_zero_of_oneSided_exponent
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e) (hbound : ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * errK k x ≤ C * x ^ ((k : ℝ) + 1 / 2 + e)) (s : ℂ) (hs : 1 / 2 + e < s.re) : riemannZeta s ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean (lines 7-160; commit 4fe016ac, the Riesz door at every order) :: RH.OneSided.zeta_ne_zero_of_oneSided_exponent @ 4fe016ac (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zeta-ne-zero-of-onesided-exponent
+  - id: RH_OneSided_errK_one_eq
+    name: RH.OneSided.errK_one_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 ≤ x) : errK 1 x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (x - (n : ℝ)) * (Λ n - 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean (lines 7-160; commit 4fe016ac, the Riesz door at every order) :: RH.OneSided.errK_one_eq @ 4fe016ac (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-errk-one-eq
+  - id: RH_OneSided_landau_core
+    name: RH.OneSided.landau_core
+    tier: Theorem
+    statement: >-
+      Lean statement: `(r : ℝ → ℝ) (D R : ℂ → ℂ) (hD : Differentiable ℂ D) (hR : Differentiable ℂ R) (hDreal : ∀ t : ℝ, 1 / 2 < t → D (t : ℂ) ≠ 0) (hloc : LocallyIntegrableOn r (Ioi 1)) (r1 : ℝ) (hinit : IntegrableOn (tailFun r (r1 : ℂ)) (Ioi 1)) (hrel : ∀ s : ℂ, r1 < s.re → D s * zetaReg s * tailMellin r s = R s) (σ : ℝ) (ε C : ℝ) (hε : 0 < ε) (hone : ∀ x : ℝ, 1 < x → σ * r x ≤ C * x ^ ε) : ∃ T : ℂ → ℂ, DifferentiableOn ℂ T {z : ℂ | 1 / 2 + ε < z.re} ∧ ∀ z : ℂ, 1 / 2 + ε < z.re → (z - ((1 / 2 + ε : ℝ) : ℂ)) * (D z * zetaReg z) * T z = (C : ℂ) * (D z * zetaReg z) - (σ : ℂ) * ((z - ((1 / 2 + ε : ℝ) : ℂ)) * R z)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean (lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier) :: RH.OneSided.landau_core @ db813e1a (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-landau-core
+  - id: RH_OneSided_zetaReg_ne_zero_of_oneSided_general
+    name: RH.OneSided.zetaReg_ne_zero_of_oneSided_general
+    tier: Theorem
+    statement: >-
+      Lean statement: `(r : ℝ → ℝ) (D N E : ℂ → ℂ) (hD : Differentiable ℂ D) (hN : Differentiable ℂ N) (hE : Differentiable ℂ E) (hDreal : ∀ t : ℝ, 1 / 2 < t → D (t : ℂ) ≠ 0) (hloc : LocallyIntegrableOn r (Ioi 1)) (r1 : ℝ) (hinit : IntegrableOn (tailFun r (r1 : ℂ)) (Ioi 1)) (hrel : ∀ s : ℂ, r1 < s.re → D s * zetaReg s * tailMellin r s = -(N s * deriv zetaReg s) + E s * zetaReg s) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (ε C : ℝ) (hε : 0 < ε) (hone : ∀ x : ℝ, 1 < x → σ * r x ≤ C * x ^ ε) (s₀ : ℂ) (hs₀ : 1 / 2 + ε < s₀.re) (hN₀ : N s₀ ≠ 0) : zetaReg s₀ ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean (lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier) :: RH.OneSided.zetaReg_ne_zero_of_oneSided_general @ db813e1a (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zetareg-ne-zero-of-onesided-general
+  - id: RH_OneSided_zetaReg_ne_zero_of_oneSided_inverse
+    name: RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse
+    tier: Theorem
+    statement: >-
+      Lean statement: `(r : ℝ → ℝ) (D G : ℂ → ℂ) (hD : Differentiable ℂ D) (hG : Differentiable ℂ G) (hDreal : ∀ t : ℝ, 1 / 2 < t → D (t : ℂ) ≠ 0) (hloc : LocallyIntegrableOn r (Ioi 1)) (r1 : ℝ) (hinit : IntegrableOn (tailFun r (r1 : ℂ)) (Ioi 1)) (hrel : ∀ s : ℂ, r1 < s.re → D s * zetaReg s * tailMellin r s = G s) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (ε C : ℝ) (hε : 0 < ε) (hone : ∀ x : ℝ, 1 < x → σ * r x ≤ C * x ^ ε) (s₀ : ℂ) (hs₀ : 1 / 2 + ε < s₀.re) (hG₀ : G s₀ ≠ 0) : zetaReg s₀ ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean (lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier) :: RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse @ db813e1a (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zetareg-ne-zero-of-onesided-inverse
+  - id: RH_OneSided_locallyIntegrableOn_of_bound
+    name: RH.OneSided.locallyIntegrableOn_of_bound
+    tier: Theorem
+    statement: >-
+      Lean statement: `{f : ℝ → ℝ} (hf : Measurable f) (B : ℝ → ℝ) (hB : Monotone B) (hfb : ∀ x : ℝ, 1 < x → |f x| ≤ B x) : LocallyIntegrableOn f (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.locallyIntegrableOn_of_bound @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-locallyintegrableon-of-bound
+  - id: RH_OneSided_measurable_mertens
+    name: RH.OneSided.measurable_mertens
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Measurable (fun x : ℝ => (mertens x : ℝ))`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.measurable_mertens @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-mertens
+  - id: RH_OneSided_measurable_mertensReader
+    name: RH.OneSided.measurable_mertensReader
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Measurable mertensReader`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.measurable_mertensReader @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-mertensreader
+  - id: RH_OneSided_abs_mertensReader_le
+    name: RH.OneSided.abs_mertensReader_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 1 ≤ x) : |mertensReader x| ≤ x ^ (1 / 2 : ℝ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.abs_mertensReader_le @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-mertensreader-le
+  - id: RH_OneSided_locallyIntegrableOn_mertensReader
+    name: RH.OneSided.locallyIntegrableOn_mertensReader
+    tier: Theorem
+    statement: >-
+      Lean statement: `: LocallyIntegrableOn mertensReader (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.locallyIntegrableOn_mertensReader @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-locallyintegrableon-mertensreader
+  - id: RH_OneSided_integrableOn_tailFun_mertensReader
+    name: RH.OneSided.integrableOn_tailFun_mertensReader
+    tier: Theorem
+    statement: >-
+      Lean statement: `: IntegrableOn (tailFun mertensReader ((2 : ℝ) : ℂ)) (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.integrableOn_tailFun_mertensReader @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-integrableon-tailfun-mertensreader
+  - id: RH_OneSided_mertensReader_rel
+    name: RH.OneSided.mertensReader_rel
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs : 1 < s.re) : s * zetaReg s * tailMellin mertensReader s = s - 1`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.mertensReader_rel @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-mertensreader-rel
+  - id: RH_OneSided_zeta_ne_zero_of_oneSided_mertens_exponent
+    name: RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent
+    tier: Theorem
+    statement: >-
+      Lean statement: `(σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e) (hbound : ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * (mertens x : ℝ) ≤ C * x ^ (1 / 2 + e)) (s : ℂ) (hs : 1 / 2 + e < s.re) : riemannZeta s ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zeta-ne-zero-of-onesided-mertens-exponent
+  - id: RH_OneSided_riemannHypothesis_of_oneSided_mertens
+    name: RH.OneSided.riemannHypothesis_of_oneSided_mertens
+    tier: Theorem
+    statement: >-
+      Lean statement: `(σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (hbound : ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * (mertens x : ℝ) ≤ C * x ^ (1 / 2 + ε)) : RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean (lines 6-159; commit 9b8df538, the one-sided Mertens door) :: RH.OneSided.riemannHypothesis_of_oneSided_mertens @ 9b8df538 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-riemannhypothesis-of-onesided-mertens
+  - id: RH_OneSided_landau_core_Z
+    name: RH.OneSided.landau_core_Z
+    tier: Theorem
+    statement: >-
+      Lean statement: `(Z : ℂ → ℂ) (hZ : Differentiable ℂ Z) (hZreal : ∀ t : ℝ, 1 / 2 < t → Z (t : ℂ) ≠ 0) (r : ℝ → ℝ) (D R : ℂ → ℂ) (hD : Differentiable ℂ D) (hR : Differentiable ℂ R) (hDreal : ∀ t : ℝ, 1 / 2 < t → D (t : ℂ) ≠ 0) (hloc : LocallyIntegrableOn r (Ioi 1)) (r1 : ℝ) (hinit : IntegrableOn (tailFun r (r1 : ℂ)) (Ioi 1)) (hrel : ∀ s : ℂ, r1 < s.re → D s * Z s * tailMellin r s = R s) (σ : ℝ) (ε C : ℝ) (hε : 0 < ε) (hone : ∀ x : ℝ, 1 < x → σ * r x ≤ C * x ^ ε) : ∃ T : ℂ → ℂ, DifferentiableOn ℂ T {z : ℂ | 1 / 2 + ε < z.re} ∧ ∀ z : ℂ, 1 / 2 + ε < z.re → (z - ((1 / 2 + ε : ℝ) : ℂ)) * (D z * Z z) * T z = (C : ℂ) * (D z * Z z) - (σ : ℂ) * ((z - ((1 / 2 + ε : ℝ) : ℂ)) * R z)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean (lines 5-189; commit 88d75438, the Landau step for any entire function with no real zero right of one half) :: RH.OneSided.landau_core_Z @ 88d75438 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-landau-core-z
+  - id: RH_OneSided_ne_zero_of_oneSided_general_Z
+    name: RH.OneSided.ne_zero_of_oneSided_general_Z
+    tier: Theorem
+    statement: >-
+      Lean statement: `(Z : ℂ → ℂ) (hZ : Differentiable ℂ Z) (hZreal : ∀ t : ℝ, 1 / 2 < t → Z (t : ℂ) ≠ 0) (r : ℝ → ℝ) (D N E : ℂ → ℂ) (hD : Differentiable ℂ D) (hN : Differentiable ℂ N) (hE : Differentiable ℂ E) (hDreal : ∀ t : ℝ, 1 / 2 < t → D (t : ℂ) ≠ 0) (hloc : LocallyIntegrableOn r (Ioi 1)) (r1 : ℝ) (hinit : IntegrableOn (tailFun r (r1 : ℂ)) (Ioi 1)) (hrel : ∀ s : ℂ, r1 < s.re → D s * Z s * tailMellin r s = -(N s * deriv Z s) + E s * Z s) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (ε C : ℝ) (hε : 0 < ε) (hone : ∀ x : ℝ, 1 < x → σ * r x ≤ C * x ^ ε) (s₀ : ℂ) (hs₀ : 1 / 2 + ε < s₀.re) (hN₀ : N s₀ ≠ 0) : Z s₀ ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean (lines 5-189; commit 88d75438, the Landau step for any entire function with no real zero right of one half) :: RH.OneSided.ne_zero_of_oneSided_general_Z @ 88d75438 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-ne-zero-of-onesided-general-z
+  - id: RH_OneSided_err0_eq_neg_one
+    name: RH.OneSided.err0_eq_neg_one
+    tier: Theorem
+    statement: >-
+      Lean statement: `{v : ℝ} (h1 : 1 ≤ v) (h2 : v < 2) : err0 v = -1`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean (lines 5-107; commit 94422a6c, the transform of a dilated reader) :: RH.OneSided.err0_eq_neg_one @ 94422a6c (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-err0-eq-neg-one
+  - id: RH_OneSided_tailFun_reader_zero
+    name: RH.OneSided.tailFun_reader_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) {x : ℝ} (hx : 0 < x) : tailFun (reader 0) s x = gfun s x`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean (lines 5-107; commit 94422a6c, the transform of a dilated reader) :: RH.OneSided.tailFun_reader_zero @ 94422a6c (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-tailfun-reader-zero
+  - id: RH_OneSided_integrableOn_gfun
+    name: RH.OneSided.integrableOn_gfun
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs : 3 < s.re) : IntegrableOn (gfun s) (Ioi 1)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean (lines 5-107; commit 94422a6c, the transform of a dilated reader) :: RH.OneSided.integrableOn_gfun @ 94422a6c (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-integrableon-gfun
+  - id: RH_OneSided_tailMellin_reader_zero
+    name: RH.OneSided.tailMellin_reader_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) : tailMellin (reader 0) s = ∫ v in Ioi (1 : ℝ), gfun s v`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean (lines 5-107; commit 94422a6c, the transform of a dilated reader) :: RH.OneSided.tailMellin_reader_zero @ 94422a6c (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-tailmellin-reader-zero
+  - id: RH_OneSided_dilate_transform
+    name: RH.OneSided.dilate_transform
+    tier: Theorem
+    statement: >-
+      Lean statement: `{u : ℝ} (hu1 : 1 < u) (hu2 : u < 2) {s : ℂ} (hs : 3 < s.re) : ∫ x in Ioi (1 : ℝ), (x : ℂ) ^ (-(s + 1)) * ((err0 (x * u) : ℝ) : ℂ) = (u : ℂ) ^ s * (∫ v in Ioi (1 : ℝ), gfun s v) + ((u : ℂ) ^ s - 1) / s`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean (lines 5-107; commit 94422a6c, the transform of a dilated reader) :: RH.OneSided.dilate_transform @ 94422a6c (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-dilate-transform
+  - id: RH_OneSided_exists_bound_k
+    name: RH.OneSided.exists_bound_k
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) : ∃ Kb : ℝ, 0 ≤ Kb ∧ ∀ u ∈ Icc (1 : ℝ) w, |k u| ≤ Kb`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) :: RH.OneSided.exists_bound_k @ 24957b1d (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-exists-bound-k
+  - id: RH_OneSided_differentiable_dilMult
+    name: RH.OneSided.differentiable_dilMult
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) (hw1 : 1 < w) : Differentiable ℂ (dilMult k w)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) :: RH.OneSided.differentiable_dilMult @ 24957b1d (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-differentiable-dilmult
+  - id: RH_OneSided_measurable_dilAvg
+    name: RH.OneSided.measurable_dilAvg
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) (hw1 : 1 < w) : Measurable (dilAvg k w)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) :: RH.OneSided.measurable_dilAvg @ 24957b1d (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-dilavg
+  - id: RH_OneSided_abs_dilAvg_le
+    name: RH.OneSided.abs_dilAvg_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (w : ℝ) (hw1 : 1 < w) (hw2 : w < 2) {Kb : ℝ} (hKb : ∀ u ∈ Icc (1 : ℝ) w, |k u| ≤ Kb) (hKb0 : 0 ≤ Kb) {x : ℝ} (hx : 1 ≤ x) : |dilAvg k w x| ≤ 4 * Kb * x ^ 2`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) :: RH.OneSided.abs_dilAvg_le @ 24957b1d (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-dilavg-le
+  - id: RH_OneSided_dilReader_rel
+    name: RH.OneSided.dilReader_rel
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) (hw1 : 1 < w) (hw2 : w < 2) {s : ℂ} (hs : 3 < s.re) : s * tailMellin (dilReader k w) s = dilMult k w s * (s * tailMellin (reader 0) s) + (dilMult k w s - dilMult k w 0)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) :: RH.OneSided.dilReader_rel @ 24957b1d (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-dilreader-rel
+  - id: RH_OneSided_zeta_ne_zero_of_oneSided_dilAvg
+    name: RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) (hw1 : 1 < w) (hw2 : w < 2) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e) (hbound : ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * dilAvg k w x ≤ C * x ^ (1 / 2 + e)) (s : ℂ) (hs : 1 / 2 + e < s.re) (hK : dilMult k w s ≠ 0) : riemannZeta s ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) :: RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg @ 24957b1d (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zeta-ne-zero-of-onesided-dilavg
+  - id: RH_OneSided_errP_eq
+    name: RH.OneSided.errP_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) : errP x = err0 x - (x - (⌊x⌋₊ : ℝ))`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.errP_eq @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-errp-eq
+  - id: RH_OneSided_measurable_floorCast
+    name: RH.OneSided.measurable_floorCast
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Measurable (fun x : ℝ => ((⌊x⌋₊ : ℕ) : ℝ))`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.measurable_floorCast @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-floorcast
+  - id: RH_OneSided_measurable_errP
+    name: RH.OneSided.measurable_errP
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Measurable errP`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.measurable_errP @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-measurable-errp
+  - id: RH_OneSided_frac_nonneg
+    name: RH.OneSided.frac_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} (hx : 0 ≤ x) : 0 ≤ x - ((⌊x⌋₊ : ℕ) : ℝ)`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.frac_nonneg @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-frac-nonneg
+  - id: RH_OneSided_frac_le_one
+    name: RH.OneSided.frac_le_one
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) : x - ((⌊x⌋₊ : ℕ) : ℝ) ≤ 1`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.frac_le_one @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-frac-le-one
+  - id: RH_OneSided_intervalIntegrable_of_bound
+    name: RH.OneSided.intervalIntegrable_of_bound
+    tier: Theorem
+    statement: >-
+      Lean statement: `{f : ℝ → ℝ} (hf : Measurable f) {a b B : ℝ} (hab : a ≤ b) (hB : ∀ u ∈ Ioc a b, |f u| ≤ B) : IntervalIntegrable f volume a b`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.intervalIntegrable_of_bound @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-intervalintegrable-of-bound
+  - id: RH_OneSided_abs_dilAvgP_sub_le
+    name: RH.OneSided.abs_dilAvgP_sub_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) (hw1 : 1 < w) (hw2 : w < 2) {Kb : ℝ} (hKb : ∀ u ∈ Icc (1 : ℝ) w, |k u| ≤ Kb) (hKb0 : 0 ≤ Kb) {x : ℝ} (hx : 1 ≤ x) : |dilAvgP k w x - dilAvg k w x| ≤ Kb`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.abs_dilAvgP_sub_le @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-dilavgp-sub-le
+  - id: RH_OneSided_zeta_ne_zero_of_oneSided_dilAvgP
+    name: RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℝ → ℝ) (hk : Continuous k) (w : ℝ) (hw1 : 1 < w) (hw2 : w < 2) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e) (hbound : ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * dilAvgP k w x ≤ C * x ^ (1 / 2 + e)) (s : ℂ) (hs : 1 / 2 + e < s.re) (hK : dilMult k w s ≠ 0) : riemannZeta s ≠ 0`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) :: RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP @ ecb784d8 (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-zeta-ne-zero-of-onesided-dilavgp
+  - id: RH_OneSided_abs_errP_le
+    name: RH.OneSided.abs_errP_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `{t : ℝ} (ht : 0 ≤ t) : |errP t| ≤ t ^ 2 + 1`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) :: RH.OneSided.abs_errP_le @ ed6b75ee (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-abs-errp-le
+  - id: RH_OneSided_sum_Icc_zero_eq
+    name: RH.OneSided.sum_Icc_zero_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(g : ℕ → ℝ) (hg : g 0 = 0) (n : ℕ) : ∑ k ∈ Finset.Icc 0 n, g k = ∑ k ∈ Finset.Icc 1 n, g k`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) :: RH.OneSided.sum_Icc_zero_eq @ ed6b75ee (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-sum-icc-zero-eq
+  - id: RH_OneSided_sum_vonMangoldt_sub_integral
+    name: RH.OneSided.sum_vonMangoldt_sub_integral
+    tier: Theorem
+    statement: >-
+      Lean statement: `(F : ℝ → ℝ) (hF : ContDiff ℝ 1 F) {c d : ℝ} (hc : 1 < c) (hcd : c ≤ d) (hsupp : ∀ t : ℝ, t ∉ Icc c d → F t = 0) : (∑ k ∈ Finset.Icc 1 ⌊d + 1⌋₊, F k * Λ k) - ∫ t in (1 : ℝ)..(d + 1), F t = -∫ t in (1 : ℝ)..(d + 1), errP t * deriv F t`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) :: RH.OneSided.sum_vonMangoldt_sub_integral @ ed6b75ee (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-sum-vonmangoldt-sub-integral
+  - id: RH_OneSided_sum_vonMangoldt_sub_integral_of_hasDerivAt
+    name: RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt
+    tier: Theorem
+    statement: >-
+      Lean statement: `(F F' : ℝ → ℝ) {D : ℝ} (h1D : 1 ≤ D) (hd : ∀ t ∈ Icc (1 : ℝ) D, HasDerivAt F (F' t) t) (hc : ContinuousOn F' (Icc (1 : ℝ) D)) (hF'm : Measurable F') (hF1 : F 1 = 0) (hFD : F D = 0) : (∑ k ∈ Finset.Icc 1 ⌊D⌋₊, F k * Λ k) - ∫ t in (1 : ℝ)..D, F t = -∫ t in (1 : ℝ)..D, errP t * F' t`.
+    source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) :: RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt @ ed6b75ee (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean; unit62)"
+    receipts: []
+    blueprint: thm:rh-onesided-sum-vonmangoldt-sub-integral-of-hasderivat

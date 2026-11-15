@@ -25617,3 +25617,455 @@ transfers:
     node: def:Def_FoldStep
     stage: verified
     note: "unit61 Def bundle (Tom 2026-11-15: 'can we please seal what we need to please and make sure we know it's sealed'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit61; removed from Vendor.Nov08.FoldStep by vendor.py, which imports the bundle"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.re_tailExp"
+    node: DesertTargetAudit_V305_re_tailExp
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.re_tailExp_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.ofReal_cpow_eq_exp'"
+    node: DesertTargetAudit_V305_ofReal_cpow_eq_exp'
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.ofReal_cpow_eq_exp'_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.ofReal_cpow_hasDerivAt"
+    node: DesertTargetAudit_V305_ofReal_cpow_hasDerivAt
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.ofReal_cpow_hasDerivAt_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.norm_tailFun"
+    node: DesertTargetAudit_V305_norm_tailFun
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.norm_tailFun_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.dist_ofReal_ofReal"
+    node: DesertTargetAudit_V305_dist_ofReal_ofReal
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.dist_ofReal_ofReal_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.aesm_tailFun"
+    node: DesertTargetAudit_V305_aesm_tailFun
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.aesm_tailFun_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.aesm_logWeight"
+    node: DesertTargetAudit_V305_aesm_logWeight
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.aesm_logWeight_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.aesm_logPow"
+    node: DesertTargetAudit_V305_aesm_logPow
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.aesm_logPow_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.logPow_zero"
+    node: DesertTargetAudit_V305_logPow_zero
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.logPow_zero_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.logPow_succ"
+    node: DesertTargetAudit_V305_logPow_succ
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.logPow_succ_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.integrableOn_tailFun_mono"
+    node: DesertTargetAudit_V305_integrableOn_tailFun_mono
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.integrableOn_tailFun_mono_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.integrableOn_logWeight"
+    node: DesertTargetAudit_V305_integrableOn_logWeight
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.integrableOn_logWeight_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.hint_logPow"
+    node: DesertTargetAudit_V305_hint_logPow
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.hint_logPow_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.integrableOn_tailFun_of_real"
+    node: DesertTargetAudit_V305_integrableOn_tailFun_of_real
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.integrableOn_tailFun_of_real_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.integrableOn_moment"
+    node: DesertTargetAudit_V305_integrableOn_moment
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.integrableOn_moment_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.hasDerivAt_tailFun"
+    node: DesertTargetAudit_V305_hasDerivAt_tailFun
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.hasDerivAt_tailFun_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.hasDerivAt_tailMellin"
+    node: DesertTargetAudit_V305_hasDerivAt_tailMellin
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.hasDerivAt_tailMellin_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.differentiableOn_tailMellin_of_integrable"
+    node: DesertTargetAudit_V305_differentiableOn_tailMellin_of_integrable
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.differentiableOn_tailMellin_of_integrable_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.iteratedDeriv_tailMellin"
+    node: DesertTargetAudit_V305_iteratedDeriv_tailMellin
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.iteratedDeriv_tailMellin_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.iteratedDeriv_eqOn_of_eqOn"
+    node: DesertTargetAudit_V305_iteratedDeriv_eqOn_of_eqOn
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.iteratedDeriv_eqOn_of_eqOn_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.hasSum_exp_real"
+    node: DesertTargetAudit_V305_hasSum_exp_real
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.hasSum_exp_real_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.hasSum_momentTerm"
+    node: DesertTargetAudit_V305_hasSum_momentTerm
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.hasSum_momentTerm_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.integral_momentTerm"
+    node: DesertTargetAudit_V305_integral_momentTerm
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.integral_momentTerm_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.integrableOn_real_of_summable_moments"
+    node: DesertTargetAudit_V305_integrableOn_real_of_summable_moments
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.integrableOn_real_of_summable_moments_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.tailMellin_logPow_real"
+    node: DesertTargetAudit_V305_tailMellin_logPow_real
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.tailMellin_logPow_real_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.taylor_coeff_algebra"
+    node: DesertTargetAudit_V305_taylor_coeff_algebra
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.taylor_coeff_algebra_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.taylor_step"
+    node: DesertTargetAudit_V305_taylor_step
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.taylor_step_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.nonnegative_mellin_integrable_of_entire_relation"
+    node: DesertTargetAudit_V305_nonnegative_mellin_integrable_of_entire_relation
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @DesertTargetAudit.V305.nonnegative_mellin_integrable_of_entire_relation_vendored`, compiled once in module Vendor.Nov15.NonnegativeMellinBoundary; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean@253d45b5 (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean) :: RH.OneSided.cpow_mul_rpow"
+    node: RH_OneSided_cpow_mul_rpow
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.cpow_mul_rpow_vendored`, compiled once in module Vendor.Nov15.OneSidedDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean@253d45b5 (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean) :: RH.OneSided.re_pow_exp"
+    node: RH_OneSided_re_pow_exp
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.re_pow_exp_vendored`, compiled once in module Vendor.Nov15.OneSidedDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean@253d45b5 (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean) :: RH.OneSided.integrableOn_pow"
+    node: RH_OneSided_integrableOn_pow
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.integrableOn_pow_vendored`, compiled once in module Vendor.Nov15.OneSidedDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean@253d45b5 (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean) :: RH.OneSided.integral_pow"
+    node: RH_OneSided_integral_pow
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.integral_pow_vendored`, compiled once in module Vendor.Nov15.OneSidedDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean@253d45b5 (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean) :: RH.OneSided.zetaReg_ne_zero_of_real"
+    node: RH_OneSided_zetaReg_ne_zero_of_real
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zetaReg_ne_zero_of_real_vendored`, compiled once in module Vendor.Nov15.OneSidedDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean@253d45b5 (lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean) :: RH.OneSided.zetaReg_ne_zero_of_oneSided"
+    node: RH_OneSided_zetaReg_ne_zero_of_oneSided
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zetaReg_ne_zero_of_oneSided_vendored`, compiled once in module Vendor.Nov15.OneSidedDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.errK_succ"
+    node: RH_OneSided_errK_succ
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.errK_succ_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.abs_term_le"
+    node: RH_OneSided_abs_term_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_term_le_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.abs_err0_le"
+    node: RH_OneSided_abs_err0_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_err0_le_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.err0_cast"
+    node: RH_OneSided_err0_cast
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.err0_cast_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.err0_eq_re"
+    node: RH_OneSided_err0_eq_re
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.err0_eq_re_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.measurable_err0"
+    node: RH_OneSided_measurable_err0
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_err0_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.locallyIntegrable_err0"
+    node: RH_OneSided_locallyIntegrable_err0
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.locallyIntegrable_err0_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.intervalIntegrable_of_loc"
+    node: RH_OneSided_intervalIntegrable_of_loc
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.intervalIntegrable_of_loc_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.locallyIntegrable_errK"
+    node: RH_OneSided_locallyIntegrable_errK
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.locallyIntegrable_errK_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.measurable_errK"
+    node: RH_OneSided_measurable_errK
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_errK_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.abs_errK_le"
+    node: RH_OneSided_abs_errK_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_errK_le_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.abs_reader_le"
+    node: RH_OneSided_abs_reader_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_reader_le_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.locallyIntegrableOn_reader"
+    node: RH_OneSided_locallyIntegrableOn_reader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.locallyIntegrableOn_reader_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.tailFun_reader"
+    node: RH_OneSided_tailFun_reader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.tailFun_reader_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.integrableOn_tailFun_reader"
+    node: RH_OneSided_integrableOn_tailFun_reader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.integrableOn_tailFun_reader_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.differentiable_Dk"
+    node: RH_OneSided_differentiable_Dk
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.differentiable_Dk_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.Dk_real_ne_zero"
+    node: RH_OneSided_Dk_real_ne_zero
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.Dk_real_ne_zero_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.reader_rel_zero"
+    node: RH_OneSided_reader_rel_zero
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.reader_rel_zero_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.riemannHypothesis_of_oneSided_of_rel"
+    node: RH_OneSided_riemannHypothesis_of_oneSided_of_rel
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.riemannHypothesis_of_oneSided_of_rel_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.riemannHypothesis_of_oneSided_sharp"
+    node: RH_OneSided_riemannHypothesis_of_oneSided_sharp
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.riemannHypothesis_of_oneSided_sharp_vendored`, compiled once in module Vendor.Nov15.RieszReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean@9bfff290 (lines 6-126; commit 9bfff290, the transform of a primitive (one Fubini step)) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean) :: RH.OneSided.tail_primitive"
+    node: RH_OneSided_tail_primitive
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.tail_primitive_vendored`, compiled once in module Vendor.Nov15.TailPrimitive; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean@4fe016ac (lines 7-160; commit 4fe016ac, the Riesz door at every order) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean) :: RH.OneSided.tailMellin_reader"
+    node: RH_OneSided_tailMellin_reader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.tailMellin_reader_vendored`, compiled once in module Vendor.Nov15.RieszDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean@4fe016ac (lines 7-160; commit 4fe016ac, the Riesz door at every order) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean) :: RH.OneSided.tailMellin_reader_succ"
+    node: RH_OneSided_tailMellin_reader_succ
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.tailMellin_reader_succ_vendored`, compiled once in module Vendor.Nov15.RieszDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean@4fe016ac (lines 7-160; commit 4fe016ac, the Riesz door at every order) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean) :: RH.OneSided.reader_rel"
+    node: RH_OneSided_reader_rel
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.reader_rel_vendored`, compiled once in module Vendor.Nov15.RieszDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean@4fe016ac (lines 7-160; commit 4fe016ac, the Riesz door at every order) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean) :: RH.OneSided.riemannHypothesis_of_oneSided_riesz"
+    node: RH_OneSided_riemannHypothesis_of_oneSided_riesz
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.riemannHypothesis_of_oneSided_riesz_vendored`, compiled once in module Vendor.Nov15.RieszDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean@4fe016ac (lines 7-160; commit 4fe016ac, the Riesz door at every order) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean) :: RH.OneSided.zeta_ne_zero_of_oneSided_exponent"
+    node: RH_OneSided_zeta_ne_zero_of_oneSided_exponent
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zeta_ne_zero_of_oneSided_exponent_vendored`, compiled once in module Vendor.Nov15.RieszDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean@4fe016ac (lines 7-160; commit 4fe016ac, the Riesz door at every order) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean) :: RH.OneSided.errK_one_eq"
+    node: RH_OneSided_errK_one_eq
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.errK_one_eq_vendored`, compiled once in module Vendor.Nov15.RieszDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean@db813e1a (lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean) :: RH.OneSided.landau_core"
+    node: RH_OneSided_landau_core
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.landau_core_vendored`, compiled once in module Vendor.Nov15.OneSidedGeneral; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean@db813e1a (lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean) :: RH.OneSided.zetaReg_ne_zero_of_oneSided_general"
+    node: RH_OneSided_zetaReg_ne_zero_of_oneSided_general
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zetaReg_ne_zero_of_oneSided_general_vendored`, compiled once in module Vendor.Nov15.OneSidedGeneral; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean@db813e1a (lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean) :: RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse"
+    node: RH_OneSided_zetaReg_ne_zero_of_oneSided_inverse
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse_vendored`, compiled once in module Vendor.Nov15.OneSidedGeneral; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.locallyIntegrableOn_of_bound"
+    node: RH_OneSided_locallyIntegrableOn_of_bound
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.locallyIntegrableOn_of_bound_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.measurable_mertens"
+    node: RH_OneSided_measurable_mertens
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_mertens_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.measurable_mertensReader"
+    node: RH_OneSided_measurable_mertensReader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_mertensReader_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.abs_mertensReader_le"
+    node: RH_OneSided_abs_mertensReader_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_mertensReader_le_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.locallyIntegrableOn_mertensReader"
+    node: RH_OneSided_locallyIntegrableOn_mertensReader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.locallyIntegrableOn_mertensReader_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.integrableOn_tailFun_mertensReader"
+    node: RH_OneSided_integrableOn_tailFun_mertensReader
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.integrableOn_tailFun_mertensReader_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.mertensReader_rel"
+    node: RH_OneSided_mertensReader_rel
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.mertensReader_rel_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent"
+    node: RH_OneSided_zeta_ne_zero_of_oneSided_mertens_exponent
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.riemannHypothesis_of_oneSided_mertens"
+    node: RH_OneSided_riemannHypothesis_of_oneSided_mertens
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.riemannHypothesis_of_oneSided_mertens_vendored`, compiled once in module Vendor.Nov15.MertensOneSided; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean@88d75438 (lines 5-189; commit 88d75438, the Landau step for any entire function with no real zero right of one half) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean) :: RH.OneSided.landau_core_Z"
+    node: RH_OneSided_landau_core_Z
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.landau_core_Z_vendored`, compiled once in module Vendor.Nov15.OneSidedZ; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean@88d75438 (lines 5-189; commit 88d75438, the Landau step for any entire function with no real zero right of one half) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean) :: RH.OneSided.ne_zero_of_oneSided_general_Z"
+    node: RH_OneSided_ne_zero_of_oneSided_general_Z
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.ne_zero_of_oneSided_general_Z_vendored`, compiled once in module Vendor.Nov15.OneSidedZ; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean@94422a6c (lines 5-107; commit 94422a6c, the transform of a dilated reader) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean) :: RH.OneSided.err0_eq_neg_one"
+    node: RH_OneSided_err0_eq_neg_one
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.err0_eq_neg_one_vendored`, compiled once in module Vendor.Nov15.DilationAverage; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean@94422a6c (lines 5-107; commit 94422a6c, the transform of a dilated reader) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean) :: RH.OneSided.tailFun_reader_zero"
+    node: RH_OneSided_tailFun_reader_zero
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.tailFun_reader_zero_vendored`, compiled once in module Vendor.Nov15.DilationAverage; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean@94422a6c (lines 5-107; commit 94422a6c, the transform of a dilated reader) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean) :: RH.OneSided.integrableOn_gfun"
+    node: RH_OneSided_integrableOn_gfun
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.integrableOn_gfun_vendored`, compiled once in module Vendor.Nov15.DilationAverage; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean@94422a6c (lines 5-107; commit 94422a6c, the transform of a dilated reader) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean) :: RH.OneSided.tailMellin_reader_zero"
+    node: RH_OneSided_tailMellin_reader_zero
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.tailMellin_reader_zero_vendored`, compiled once in module Vendor.Nov15.DilationAverage; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean@94422a6c (lines 5-107; commit 94422a6c, the transform of a dilated reader) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean) :: RH.OneSided.dilate_transform"
+    node: RH_OneSided_dilate_transform
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.dilate_transform_vendored`, compiled once in module Vendor.Nov15.DilationAverage; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.exists_bound_k"
+    node: RH_OneSided_exists_bound_k
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.exists_bound_k_vendored`, compiled once in module Vendor.Nov15.DilationDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.differentiable_dilMult"
+    node: RH_OneSided_differentiable_dilMult
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.differentiable_dilMult_vendored`, compiled once in module Vendor.Nov15.DilationDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.measurable_dilAvg"
+    node: RH_OneSided_measurable_dilAvg
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_dilAvg_vendored`, compiled once in module Vendor.Nov15.DilationDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.abs_dilAvg_le"
+    node: RH_OneSided_abs_dilAvg_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_dilAvg_le_vendored`, compiled once in module Vendor.Nov15.DilationDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.dilReader_rel"
+    node: RH_OneSided_dilReader_rel
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.dilReader_rel_vendored`, compiled once in module Vendor.Nov15.DilationDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg"
+    node: RH_OneSided_zeta_ne_zero_of_oneSided_dilAvg
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg_vendored`, compiled once in module Vendor.Nov15.DilationDoor; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.errP_eq"
+    node: RH_OneSided_errP_eq
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.errP_eq_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.measurable_floorCast"
+    node: RH_OneSided_measurable_floorCast
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_floorCast_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.measurable_errP"
+    node: RH_OneSided_measurable_errP
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.measurable_errP_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.frac_nonneg"
+    node: RH_OneSided_frac_nonneg
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.frac_nonneg_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.frac_le_one"
+    node: RH_OneSided_frac_le_one
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.frac_le_one_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.intervalIntegrable_of_bound"
+    node: RH_OneSided_intervalIntegrable_of_bound
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.intervalIntegrable_of_bound_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.abs_dilAvgP_sub_le"
+    node: RH_OneSided_abs_dilAvgP_sub_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_dilAvgP_sub_le_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP"
+    node: RH_OneSided_zeta_ne_zero_of_oneSided_dilAvgP
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP_vendored`, compiled once in module Vendor.Nov15.PoleReader; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean@ed6b75ee (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean) :: RH.OneSided.abs_errP_le"
+    node: RH_OneSided_abs_errP_le
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.abs_errP_le_vendored`, compiled once in module Vendor.Nov15.AbelBridge; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean@ed6b75ee (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean) :: RH.OneSided.sum_Icc_zero_eq"
+    node: RH_OneSided_sum_Icc_zero_eq
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.sum_Icc_zero_eq_vendored`, compiled once in module Vendor.Nov15.AbelBridge; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean@ed6b75ee (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean) :: RH.OneSided.sum_vonMangoldt_sub_integral"
+    node: RH_OneSided_sum_vonMangoldt_sub_integral
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.sum_vonMangoldt_sub_integral_vendored`, compiled once in module Vendor.Nov15.AbelBridge; lake build ok"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean@ed6b75ee (lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean) :: RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt"
+    node: RH_OneSided_sum_vonMangoldt_sub_integral_of_hasDerivAt
+    stage: verified
+    note: "unit62 node (Tom 2026-11-15: 'copy seths file and get it itn'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit62): `theorem solution : type_of% @RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt_vendored`, compiled once in module Vendor.Nov15.AbelBridge; lake build ok"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.tailMellin"
+    node: def:Def_NonnegativeMellinBoundary
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.NonnegativeMellinBoundary by vendor.py, which imports the bundle"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.tailFun"
+    node: def:Def_NonnegativeMellinBoundary
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.NonnegativeMellinBoundary by vendor.py, which imports the bundle"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.logPow"
+    node: def:Def_NonnegativeMellinBoundary
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.NonnegativeMellinBoundary by vendor.py, which imports the bundle"
+  - source: "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean@be609d42 (lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment) (intake copy intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean) :: DesertTargetAudit.V305.momentTerm"
+    node: def:Def_NonnegativeMellinBoundary
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.NonnegativeMellinBoundary by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.err0"
+    node: def:Def_RieszReader
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.RieszReader by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.errK"
+    node: def:Def_RieszReader
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.RieszReader by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.reader"
+    node: def:Def_RieszReader
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.RieszReader by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean) :: RH.OneSided.Dk"
+    node: def:Def_RieszReader
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.RieszReader by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean@9b8df538 (lines 6-159; commit 9b8df538, the one-sided Mertens door) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean) :: RH.OneSided.mertensReader"
+    node: def:Def_MertensOneSided
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.MertensOneSided by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean@94422a6c (lines 5-107; commit 94422a6c, the transform of a dilated reader) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean) :: RH.OneSided.gfun"
+    node: def:Def_DilationAverage
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.DilationAverage by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.dilAvg"
+    node: def:Def_DilationDoor
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.DilationDoor by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.dilReader"
+    node: def:Def_DilationDoor
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.DilationDoor by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean@24957b1d (lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean) :: RH.OneSided.dilMult"
+    node: def:Def_DilationDoor
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.DilationDoor by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.errP"
+    node: def:Def_PoleReader
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.PoleReader by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean@ecb784d8 (lines 7-134; commit ecb784d8, the same door for the pole-compensated error) (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean) :: RH.OneSided.dilAvgP"
+    node: def:Def_PoleReader
+    stage: verified
+    note: "unit62 Def bundle (Tom 2026-11-15: 'copy seths file and get it itn'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit62; removed from Vendor.Nov15.PoleReader by vendor.py, which imports the bundle"

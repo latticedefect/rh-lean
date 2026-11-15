@@ -1,0 +1,33 @@
+-- GENERATED statement from intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean@9b8df538 (lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation) :: RH.OneSided.errK_succ
+-- (intake copy intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean; laid out at the pin as module Plans.Nov15.RieszReader = config preamble + lines 7-300 of the copy with its recorded source patches).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit62 (Stage 2 spans; no namespace renames).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_OneSided_errK_succ
+import Definitions.Def_RieszReader
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.NumberTheory.ArithmeticFunction.Defs
+import Mathlib.Order.Filter.Basic
+import Mathlib.Topology.Defs.Filter
+
+namespace RH.OneSided
+
+noncomputable section
+open MeasureTheory Set Filter Topology
+open scoped ArithmeticFunction
+
+@[blueprint "thm:rh-onesided-errk-succ"]
+lemma errK_succ (k : ℕ) (x : ℝ) : errK (k + 1) x = ∫ t in (1 : ℝ)..x, errK k t := by p2m_exact_reverting @P2MW.S_RH_OneSided_errK_succ.solution
+
+end
+
+end RH.OneSided

@@ -1,0 +1,952 @@
+{
+ "unit": "unit62",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-15 ('copy seths file and get it itn'): unit 62 files Seth Schultz's Landau lemma on nonnegative Mellin transforms (lattice-collab, compiled at the pin) and the one-sided readers built on it: the Riesz door at every order, the one-sided Mertens door, the Landau step for a general relation, the dilation-average doors and the Abel bridge.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "file": "lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean",
+   "plan": "intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean",
+   "plan_commit": "be609d42",
+   "section": "(lines 1-2, 31-590; commit be609d42, Seth Schultz's Landau lemma on nonnegative Mellin transforms, his file as it is apart from its header comment)",
+   "preamble": "",
+   "spans": [
+    [
+     1,
+     2
+    ],
+    [
+     31,
+     590
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "file": "plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean",
+   "plan_commit": "253d45b5",
+   "section": "(lines 8-247; commit 253d45b5, the abstract one-sided step for zetaReg)",
+   "preamble": "",
+   "spans": [
+    [
+     8,
+     247
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import NonnegativeMellinBoundary",
+     "old": "import NonnegativeMellinBoundary\n",
+     "new": "import Plans.Nov15.NonnegativeMellinBoundary\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "file": "plans_2026-11-15/one_sided_riesz/RieszReader.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean",
+   "plan_commit": "9b8df538",
+   "section": "(lines 7-300; commit 9b8df538, the sharp reader and its Mellin relation)",
+   "preamble": "",
+   "spans": [
+    [
+     7,
+     300
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedDoor",
+     "old": "import OneSidedDoor\n",
+     "new": "import Plans.Nov15.OneSidedDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.TailPrimitive",
+   "file": "plans_2026-11-15/one_sided_riesz/TailPrimitive.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean",
+   "plan_commit": "9bfff290",
+   "section": "(lines 6-126; commit 9bfff290, the transform of a primitive (one Fubini step))",
+   "preamble": "",
+   "spans": [
+    [
+     6,
+     126
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "file": "plans_2026-11-15/one_sided_riesz/RieszDoor.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean",
+   "plan_commit": "4fe016ac",
+   "section": "(lines 7-160; commit 4fe016ac, the Riesz door at every order)",
+   "preamble": "",
+   "spans": [
+    [
+     7,
+     160
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import RieszReader",
+     "old": "import RieszReader\n",
+     "new": "import Plans.Nov15.RieszReader\n"
+    },
+    {
+     "name": "import TailPrimitive",
+     "old": "import TailPrimitive\n",
+     "new": "import Plans.Nov15.TailPrimitive\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.OneSidedGeneral",
+   "file": "plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean",
+   "plan_commit": "db813e1a",
+   "section": "(lines 7-214; commit db813e1a, the Landau step for a general relation and multiplier)",
+   "preamble": "",
+   "spans": [
+    [
+     7,
+     214
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedDoor",
+     "old": "import OneSidedDoor\n",
+     "new": "import Plans.Nov15.OneSidedDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "file": "plans_2026-11-15/one_sided_riesz/MertensOneSided.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean",
+   "plan_commit": "9b8df538",
+   "section": "(lines 6-159; commit 9b8df538, the one-sided Mertens door)",
+   "preamble": "",
+   "spans": [
+    [
+     6,
+     159
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedGeneral",
+     "old": "import OneSidedGeneral\n",
+     "new": "import Plans.Nov15.OneSidedGeneral\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.OneSidedZ",
+   "file": "plans_2026-11-15/one_sided_riesz/OneSidedZ.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean",
+   "plan_commit": "88d75438",
+   "section": "(lines 5-189; commit 88d75438, the Landau step for any entire function with no real zero right of one half)",
+   "preamble": "",
+   "spans": [
+    [
+     5,
+     189
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import OneSidedDoor",
+     "old": "import OneSidedDoor\n",
+     "new": "import Plans.Nov15.OneSidedDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "file": "plans_2026-11-15/one_sided_riesz/DilationAverage.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean",
+   "plan_commit": "94422a6c",
+   "section": "(lines 5-107; commit 94422a6c, the transform of a dilated reader)",
+   "preamble": "",
+   "spans": [
+    [
+     5,
+     107
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import RieszDoor",
+     "old": "import RieszDoor\n",
+     "new": "import Plans.Nov15.RieszDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "file": "plans_2026-11-15/one_sided_riesz/DilationDoor.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean",
+   "plan_commit": "24957b1d",
+   "section": "(lines 6-380; commit 24957b1d, the door for averages of the sharp error over dilations)",
+   "preamble": "",
+   "spans": [
+    [
+     6,
+     380
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import DilationAverage",
+     "old": "import DilationAverage\n",
+     "new": "import Plans.Nov15.DilationAverage\n"
+    },
+    {
+     "name": "import MertensOneSided",
+     "old": "import MertensOneSided\n",
+     "new": "import Plans.Nov15.MertensOneSided\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "file": "plans_2026-11-15/one_sided_riesz/PoleReader.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean",
+   "plan_commit": "ecb784d8",
+   "section": "(lines 7-134; commit ecb784d8, the same door for the pole-compensated error)",
+   "preamble": "",
+   "spans": [
+    [
+     7,
+     134
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import DilationDoor",
+     "old": "import DilationDoor\n",
+     "new": "import Plans.Nov15.DilationDoor\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.AbelBridge",
+   "file": "plans_2026-11-15/one_sided_riesz/AbelBridge.lean",
+   "plan": "intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean",
+   "plan_commit": "ed6b75ee",
+   "section": "(lines 5-149; commit ed6b75ee, the Abel bridge from prime sums to the pole-compensated error)",
+   "preamble": "",
+   "spans": [
+    [
+     5,
+     149
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "import PoleReader",
+     "old": "import PoleReader\n",
+     "new": "import Plans.Nov15.PoleReader\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_NonnegativeMellinBoundary": {
+   "decls": [
+    [
+     "Plans.Nov15.NonnegativeMellinBoundary",
+     "DesertTargetAudit.V305.tailMellin"
+    ],
+    [
+     "Plans.Nov15.NonnegativeMellinBoundary",
+     "DesertTargetAudit.V305.tailFun"
+    ],
+    [
+     "Plans.Nov15.NonnegativeMellinBoundary",
+     "DesertTargetAudit.V305.logPow"
+    ],
+    [
+     "Plans.Nov15.NonnegativeMellinBoundary",
+     "DesertTargetAudit.V305.momentTerm"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit62 node statements of NonnegativeMellinBoundary.lean need; frozen with this unit"
+  },
+  "Def_RieszReader": {
+   "decls": [
+    [
+     "Plans.Nov15.RieszReader",
+     "RH.OneSided.err0"
+    ],
+    [
+     "Plans.Nov15.RieszReader",
+     "RH.OneSided.errK"
+    ],
+    [
+     "Plans.Nov15.RieszReader",
+     "RH.OneSided.reader"
+    ],
+    [
+     "Plans.Nov15.RieszReader",
+     "RH.OneSided.Dk"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit62 node statements of RieszReader.lean need; frozen with this unit"
+  },
+  "Def_MertensOneSided": {
+   "decls": [
+    [
+     "Plans.Nov15.MertensOneSided",
+     "RH.OneSided.mertensReader"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit62 node statements of MertensOneSided.lean need; frozen with this unit"
+  },
+  "Def_DilationAverage": {
+   "decls": [
+    [
+     "Plans.Nov15.DilationAverage",
+     "RH.OneSided.gfun"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit62 node statements of DilationAverage.lean need; frozen with this unit"
+  },
+  "Def_DilationDoor": {
+   "decls": [
+    [
+     "Plans.Nov15.DilationDoor",
+     "RH.OneSided.dilAvg"
+    ],
+    [
+     "Plans.Nov15.DilationDoor",
+     "RH.OneSided.dilReader"
+    ],
+    [
+     "Plans.Nov15.DilationDoor",
+     "RH.OneSided.dilMult"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit62 node statements of DilationDoor.lean need; frozen with this unit"
+  },
+  "Def_PoleReader": {
+   "decls": [
+    [
+     "Plans.Nov15.PoleReader",
+     "RH.OneSided.errP"
+    ],
+    [
+     "Plans.Nov15.PoleReader",
+     "RH.OneSided.dilAvgP"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit62 node statements of PoleReader.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.re_tailExp",
+   "rh": "DesertTargetAudit.V305.re_tailExp",
+   "id": "DesertTargetAudit_V305_re_tailExp"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.ofReal_cpow_eq_exp'",
+   "rh": "DesertTargetAudit.V305.ofReal_cpow_eq_exp'",
+   "id": "DesertTargetAudit_V305_ofReal_cpow_eq_exp'"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.ofReal_cpow_hasDerivAt",
+   "rh": "DesertTargetAudit.V305.ofReal_cpow_hasDerivAt",
+   "id": "DesertTargetAudit_V305_ofReal_cpow_hasDerivAt"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.norm_tailFun",
+   "rh": "DesertTargetAudit.V305.norm_tailFun",
+   "id": "DesertTargetAudit_V305_norm_tailFun"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.dist_ofReal_ofReal",
+   "rh": "DesertTargetAudit.V305.dist_ofReal_ofReal",
+   "id": "DesertTargetAudit_V305_dist_ofReal_ofReal"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.aesm_tailFun",
+   "rh": "DesertTargetAudit.V305.aesm_tailFun",
+   "id": "DesertTargetAudit_V305_aesm_tailFun"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.aesm_logWeight",
+   "rh": "DesertTargetAudit.V305.aesm_logWeight",
+   "id": "DesertTargetAudit_V305_aesm_logWeight"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.aesm_logPow",
+   "rh": "DesertTargetAudit.V305.aesm_logPow",
+   "id": "DesertTargetAudit_V305_aesm_logPow"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.logPow_zero",
+   "rh": "DesertTargetAudit.V305.logPow_zero",
+   "id": "DesertTargetAudit_V305_logPow_zero"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.logPow_succ",
+   "rh": "DesertTargetAudit.V305.logPow_succ",
+   "id": "DesertTargetAudit_V305_logPow_succ"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.integrableOn_tailFun_mono",
+   "rh": "DesertTargetAudit.V305.integrableOn_tailFun_mono",
+   "id": "DesertTargetAudit_V305_integrableOn_tailFun_mono"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.integrableOn_logWeight",
+   "rh": "DesertTargetAudit.V305.integrableOn_logWeight",
+   "id": "DesertTargetAudit_V305_integrableOn_logWeight"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.hint_logPow",
+   "rh": "DesertTargetAudit.V305.hint_logPow",
+   "id": "DesertTargetAudit_V305_hint_logPow"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.integrableOn_tailFun_of_real",
+   "rh": "DesertTargetAudit.V305.integrableOn_tailFun_of_real",
+   "id": "DesertTargetAudit_V305_integrableOn_tailFun_of_real"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.integrableOn_moment",
+   "rh": "DesertTargetAudit.V305.integrableOn_moment",
+   "id": "DesertTargetAudit_V305_integrableOn_moment"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.hasDerivAt_tailFun",
+   "rh": "DesertTargetAudit.V305.hasDerivAt_tailFun",
+   "id": "DesertTargetAudit_V305_hasDerivAt_tailFun"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.hasDerivAt_tailMellin",
+   "rh": "DesertTargetAudit.V305.hasDerivAt_tailMellin",
+   "id": "DesertTargetAudit_V305_hasDerivAt_tailMellin"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.differentiableOn_tailMellin_of_integrable",
+   "rh": "DesertTargetAudit.V305.differentiableOn_tailMellin_of_integrable",
+   "id": "DesertTargetAudit_V305_differentiableOn_tailMellin_of_integrable"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.iteratedDeriv_tailMellin",
+   "rh": "DesertTargetAudit.V305.iteratedDeriv_tailMellin",
+   "id": "DesertTargetAudit_V305_iteratedDeriv_tailMellin"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.iteratedDeriv_eqOn_of_eqOn",
+   "rh": "DesertTargetAudit.V305.iteratedDeriv_eqOn_of_eqOn",
+   "id": "DesertTargetAudit_V305_iteratedDeriv_eqOn_of_eqOn"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.hasSum_exp_real",
+   "rh": "DesertTargetAudit.V305.hasSum_exp_real",
+   "id": "DesertTargetAudit_V305_hasSum_exp_real"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.hasSum_momentTerm",
+   "rh": "DesertTargetAudit.V305.hasSum_momentTerm",
+   "id": "DesertTargetAudit_V305_hasSum_momentTerm"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.integral_momentTerm",
+   "rh": "DesertTargetAudit.V305.integral_momentTerm",
+   "id": "DesertTargetAudit_V305_integral_momentTerm"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.integrableOn_real_of_summable_moments",
+   "rh": "DesertTargetAudit.V305.integrableOn_real_of_summable_moments",
+   "id": "DesertTargetAudit_V305_integrableOn_real_of_summable_moments"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.tailMellin_logPow_real",
+   "rh": "DesertTargetAudit.V305.tailMellin_logPow_real",
+   "id": "DesertTargetAudit_V305_tailMellin_logPow_real"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.taylor_coeff_algebra",
+   "rh": "DesertTargetAudit.V305.taylor_coeff_algebra",
+   "id": "DesertTargetAudit_V305_taylor_coeff_algebra"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.taylor_step",
+   "rh": "DesertTargetAudit.V305.taylor_step",
+   "id": "DesertTargetAudit_V305_taylor_step"
+  },
+  {
+   "module": "Plans.Nov15.NonnegativeMellinBoundary",
+   "src": "DesertTargetAudit.V305.nonnegative_mellin_integrable_of_entire_relation",
+   "rh": "DesertTargetAudit.V305.nonnegative_mellin_integrable_of_entire_relation",
+   "id": "DesertTargetAudit_V305_nonnegative_mellin_integrable_of_entire_relation"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "src": "RH.OneSided.cpow_mul_rpow",
+   "rh": "RH.OneSided.cpow_mul_rpow",
+   "id": "RH_OneSided_cpow_mul_rpow"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "src": "RH.OneSided.re_pow_exp",
+   "rh": "RH.OneSided.re_pow_exp",
+   "id": "RH_OneSided_re_pow_exp"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "src": "RH.OneSided.integrableOn_pow",
+   "rh": "RH.OneSided.integrableOn_pow",
+   "id": "RH_OneSided_integrableOn_pow"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "src": "RH.OneSided.integral_pow",
+   "rh": "RH.OneSided.integral_pow",
+   "id": "RH_OneSided_integral_pow"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "src": "RH.OneSided.zetaReg_ne_zero_of_real",
+   "rh": "RH.OneSided.zetaReg_ne_zero_of_real",
+   "id": "RH_OneSided_zetaReg_ne_zero_of_real"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedDoor",
+   "src": "RH.OneSided.zetaReg_ne_zero_of_oneSided",
+   "rh": "RH.OneSided.zetaReg_ne_zero_of_oneSided",
+   "id": "RH_OneSided_zetaReg_ne_zero_of_oneSided"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.errK_succ",
+   "rh": "RH.OneSided.errK_succ",
+   "id": "RH_OneSided_errK_succ"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.abs_term_le",
+   "rh": "RH.OneSided.abs_term_le",
+   "id": "RH_OneSided_abs_term_le"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.abs_err0_le",
+   "rh": "RH.OneSided.abs_err0_le",
+   "id": "RH_OneSided_abs_err0_le"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.err0_cast",
+   "rh": "RH.OneSided.err0_cast",
+   "id": "RH_OneSided_err0_cast"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.err0_eq_re",
+   "rh": "RH.OneSided.err0_eq_re",
+   "id": "RH_OneSided_err0_eq_re"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.measurable_err0",
+   "rh": "RH.OneSided.measurable_err0",
+   "id": "RH_OneSided_measurable_err0"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.locallyIntegrable_err0",
+   "rh": "RH.OneSided.locallyIntegrable_err0",
+   "id": "RH_OneSided_locallyIntegrable_err0"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.intervalIntegrable_of_loc",
+   "rh": "RH.OneSided.intervalIntegrable_of_loc",
+   "id": "RH_OneSided_intervalIntegrable_of_loc"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.locallyIntegrable_errK",
+   "rh": "RH.OneSided.locallyIntegrable_errK",
+   "id": "RH_OneSided_locallyIntegrable_errK"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.measurable_errK",
+   "rh": "RH.OneSided.measurable_errK",
+   "id": "RH_OneSided_measurable_errK"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.abs_errK_le",
+   "rh": "RH.OneSided.abs_errK_le",
+   "id": "RH_OneSided_abs_errK_le"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.abs_reader_le",
+   "rh": "RH.OneSided.abs_reader_le",
+   "id": "RH_OneSided_abs_reader_le"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.locallyIntegrableOn_reader",
+   "rh": "RH.OneSided.locallyIntegrableOn_reader",
+   "id": "RH_OneSided_locallyIntegrableOn_reader"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.tailFun_reader",
+   "rh": "RH.OneSided.tailFun_reader",
+   "id": "RH_OneSided_tailFun_reader"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.integrableOn_tailFun_reader",
+   "rh": "RH.OneSided.integrableOn_tailFun_reader",
+   "id": "RH_OneSided_integrableOn_tailFun_reader"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.differentiable_Dk",
+   "rh": "RH.OneSided.differentiable_Dk",
+   "id": "RH_OneSided_differentiable_Dk"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.Dk_real_ne_zero",
+   "rh": "RH.OneSided.Dk_real_ne_zero",
+   "id": "RH_OneSided_Dk_real_ne_zero"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.reader_rel_zero",
+   "rh": "RH.OneSided.reader_rel_zero",
+   "id": "RH_OneSided_reader_rel_zero"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.riemannHypothesis_of_oneSided_of_rel",
+   "rh": "RH.OneSided.riemannHypothesis_of_oneSided_of_rel",
+   "id": "RH_OneSided_riemannHypothesis_of_oneSided_of_rel"
+  },
+  {
+   "module": "Plans.Nov15.RieszReader",
+   "src": "RH.OneSided.riemannHypothesis_of_oneSided_sharp",
+   "rh": "RH.OneSided.riemannHypothesis_of_oneSided_sharp",
+   "id": "RH_OneSided_riemannHypothesis_of_oneSided_sharp"
+  },
+  {
+   "module": "Plans.Nov15.TailPrimitive",
+   "src": "RH.OneSided.tail_primitive",
+   "rh": "RH.OneSided.tail_primitive",
+   "id": "RH_OneSided_tail_primitive"
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "src": "RH.OneSided.tailMellin_reader",
+   "rh": "RH.OneSided.tailMellin_reader",
+   "id": "RH_OneSided_tailMellin_reader"
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "src": "RH.OneSided.tailMellin_reader_succ",
+   "rh": "RH.OneSided.tailMellin_reader_succ",
+   "id": "RH_OneSided_tailMellin_reader_succ"
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "src": "RH.OneSided.reader_rel",
+   "rh": "RH.OneSided.reader_rel",
+   "id": "RH_OneSided_reader_rel"
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "src": "RH.OneSided.riemannHypothesis_of_oneSided_riesz",
+   "rh": "RH.OneSided.riemannHypothesis_of_oneSided_riesz",
+   "id": "RH_OneSided_riemannHypothesis_of_oneSided_riesz"
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "src": "RH.OneSided.zeta_ne_zero_of_oneSided_exponent",
+   "rh": "RH.OneSided.zeta_ne_zero_of_oneSided_exponent",
+   "id": "RH_OneSided_zeta_ne_zero_of_oneSided_exponent"
+  },
+  {
+   "module": "Plans.Nov15.RieszDoor",
+   "src": "RH.OneSided.errK_one_eq",
+   "rh": "RH.OneSided.errK_one_eq",
+   "id": "RH_OneSided_errK_one_eq"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedGeneral",
+   "src": "RH.OneSided.landau_core",
+   "rh": "RH.OneSided.landau_core",
+   "id": "RH_OneSided_landau_core"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedGeneral",
+   "src": "RH.OneSided.zetaReg_ne_zero_of_oneSided_general",
+   "rh": "RH.OneSided.zetaReg_ne_zero_of_oneSided_general",
+   "id": "RH_OneSided_zetaReg_ne_zero_of_oneSided_general"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedGeneral",
+   "src": "RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse",
+   "rh": "RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse",
+   "id": "RH_OneSided_zetaReg_ne_zero_of_oneSided_inverse"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.locallyIntegrableOn_of_bound",
+   "rh": "RH.OneSided.locallyIntegrableOn_of_bound",
+   "id": "RH_OneSided_locallyIntegrableOn_of_bound"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.measurable_mertens",
+   "rh": "RH.OneSided.measurable_mertens",
+   "id": "RH_OneSided_measurable_mertens"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.measurable_mertensReader",
+   "rh": "RH.OneSided.measurable_mertensReader",
+   "id": "RH_OneSided_measurable_mertensReader"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.abs_mertensReader_le",
+   "rh": "RH.OneSided.abs_mertensReader_le",
+   "id": "RH_OneSided_abs_mertensReader_le"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.locallyIntegrableOn_mertensReader",
+   "rh": "RH.OneSided.locallyIntegrableOn_mertensReader",
+   "id": "RH_OneSided_locallyIntegrableOn_mertensReader"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.integrableOn_tailFun_mertensReader",
+   "rh": "RH.OneSided.integrableOn_tailFun_mertensReader",
+   "id": "RH_OneSided_integrableOn_tailFun_mertensReader"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.mertensReader_rel",
+   "rh": "RH.OneSided.mertensReader_rel",
+   "id": "RH_OneSided_mertensReader_rel"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent",
+   "rh": "RH.OneSided.zeta_ne_zero_of_oneSided_mertens_exponent",
+   "id": "RH_OneSided_zeta_ne_zero_of_oneSided_mertens_exponent"
+  },
+  {
+   "module": "Plans.Nov15.MertensOneSided",
+   "src": "RH.OneSided.riemannHypothesis_of_oneSided_mertens",
+   "rh": "RH.OneSided.riemannHypothesis_of_oneSided_mertens",
+   "id": "RH_OneSided_riemannHypothesis_of_oneSided_mertens"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedZ",
+   "src": "RH.OneSided.landau_core_Z",
+   "rh": "RH.OneSided.landau_core_Z",
+   "id": "RH_OneSided_landau_core_Z"
+  },
+  {
+   "module": "Plans.Nov15.OneSidedZ",
+   "src": "RH.OneSided.ne_zero_of_oneSided_general_Z",
+   "rh": "RH.OneSided.ne_zero_of_oneSided_general_Z",
+   "id": "RH_OneSided_ne_zero_of_oneSided_general_Z"
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "src": "RH.OneSided.err0_eq_neg_one",
+   "rh": "RH.OneSided.err0_eq_neg_one",
+   "id": "RH_OneSided_err0_eq_neg_one"
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "src": "RH.OneSided.tailFun_reader_zero",
+   "rh": "RH.OneSided.tailFun_reader_zero",
+   "id": "RH_OneSided_tailFun_reader_zero"
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "src": "RH.OneSided.integrableOn_gfun",
+   "rh": "RH.OneSided.integrableOn_gfun",
+   "id": "RH_OneSided_integrableOn_gfun"
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "src": "RH.OneSided.tailMellin_reader_zero",
+   "rh": "RH.OneSided.tailMellin_reader_zero",
+   "id": "RH_OneSided_tailMellin_reader_zero"
+  },
+  {
+   "module": "Plans.Nov15.DilationAverage",
+   "src": "RH.OneSided.dilate_transform",
+   "rh": "RH.OneSided.dilate_transform",
+   "id": "RH_OneSided_dilate_transform"
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "src": "RH.OneSided.exists_bound_k",
+   "rh": "RH.OneSided.exists_bound_k",
+   "id": "RH_OneSided_exists_bound_k"
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "src": "RH.OneSided.differentiable_dilMult",
+   "rh": "RH.OneSided.differentiable_dilMult",
+   "id": "RH_OneSided_differentiable_dilMult"
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "src": "RH.OneSided.measurable_dilAvg",
+   "rh": "RH.OneSided.measurable_dilAvg",
+   "id": "RH_OneSided_measurable_dilAvg"
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "src": "RH.OneSided.abs_dilAvg_le",
+   "rh": "RH.OneSided.abs_dilAvg_le",
+   "id": "RH_OneSided_abs_dilAvg_le"
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "src": "RH.OneSided.dilReader_rel",
+   "rh": "RH.OneSided.dilReader_rel",
+   "id": "RH_OneSided_dilReader_rel"
+  },
+  {
+   "module": "Plans.Nov15.DilationDoor",
+   "src": "RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg",
+   "rh": "RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg",
+   "id": "RH_OneSided_zeta_ne_zero_of_oneSided_dilAvg"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.errP_eq",
+   "rh": "RH.OneSided.errP_eq",
+   "id": "RH_OneSided_errP_eq"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.measurable_floorCast",
+   "rh": "RH.OneSided.measurable_floorCast",
+   "id": "RH_OneSided_measurable_floorCast"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.measurable_errP",
+   "rh": "RH.OneSided.measurable_errP",
+   "id": "RH_OneSided_measurable_errP"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.frac_nonneg",
+   "rh": "RH.OneSided.frac_nonneg",
+   "id": "RH_OneSided_frac_nonneg"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.frac_le_one",
+   "rh": "RH.OneSided.frac_le_one",
+   "id": "RH_OneSided_frac_le_one"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.intervalIntegrable_of_bound",
+   "rh": "RH.OneSided.intervalIntegrable_of_bound",
+   "id": "RH_OneSided_intervalIntegrable_of_bound"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.abs_dilAvgP_sub_le",
+   "rh": "RH.OneSided.abs_dilAvgP_sub_le",
+   "id": "RH_OneSided_abs_dilAvgP_sub_le"
+  },
+  {
+   "module": "Plans.Nov15.PoleReader",
+   "src": "RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP",
+   "rh": "RH.OneSided.zeta_ne_zero_of_oneSided_dilAvgP",
+   "id": "RH_OneSided_zeta_ne_zero_of_oneSided_dilAvgP"
+  },
+  {
+   "module": "Plans.Nov15.AbelBridge",
+   "src": "RH.OneSided.abs_errP_le",
+   "rh": "RH.OneSided.abs_errP_le",
+   "id": "RH_OneSided_abs_errP_le"
+  },
+  {
+   "module": "Plans.Nov15.AbelBridge",
+   "src": "RH.OneSided.sum_Icc_zero_eq",
+   "rh": "RH.OneSided.sum_Icc_zero_eq",
+   "id": "RH_OneSided_sum_Icc_zero_eq"
+  },
+  {
+   "module": "Plans.Nov15.AbelBridge",
+   "src": "RH.OneSided.sum_vonMangoldt_sub_integral",
+   "rh": "RH.OneSided.sum_vonMangoldt_sub_integral",
+   "id": "RH_OneSided_sum_vonMangoldt_sub_integral"
+  },
+  {
+   "module": "Plans.Nov15.AbelBridge",
+   "src": "RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt",
+   "rh": "RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt",
+   "id": "RH_OneSided_sum_vonMangoldt_sub_integral_of_hasDerivAt"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}
