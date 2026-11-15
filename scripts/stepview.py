@@ -60,7 +60,7 @@ def main():
         g = L.data(PR, name)
         rows_g = [{'pos': float(r['pos']), 'ct': float(r['c_true']), 'cp': float(r['c_plus']), 'cm': float(r['c_minus']), 'h': float(r['h']),
                    'up': r['upper'], 'lo': r['lower']} for r in g['rows'] if 'c_plus' in r and 'c_minus' in r]
-        grids[f'{g["delta"]}|{g["dps"]}'] = {'delta': g['delta'], 'dps': g['dps'], 'rows': rows_g}
+        grids[f'{g["delta"]}|{g["dps"]}'] = {'delta': g['delta'], 'dps': g['dps'], 'rows': sorted(rows_g, key=lambda r: r['pos'])}
     d_pr = {'grids': grids}
 
     # ---- ward_sections ----
