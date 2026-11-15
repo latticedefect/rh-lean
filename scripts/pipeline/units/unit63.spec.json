@@ -184,12 +184,56 @@
   {
    "module": "Plans.Nov10.WireKerr",
    "file": "plans_2026-11-10/wire_kerr/WireKerr.lean",
-   "why": "plans 2026-11-10/wire kerr: WireKerr"
+   "why": "plans 2026-11-10/wire kerr: WireKerr",
+   "source_patches": [
+    {
+     "name": "import Theorems.Thm_RH_KerrComplexTime_photon_rung_resonances",
+     "old": "import Theorems.Thm_RH_KerrComplexTime_photon_rung_resonances\n",
+     "new": "import Plans.Nov07.KerrComplexTime\n"
+    },
+    {
+     "name": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_corner_temperature",
+     "old": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_corner_temperature\n",
+     "new": ""
+    },
+    {
+     "name": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_resonances_inner_horizon",
+     "old": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_resonances_inner_horizon\n",
+     "new": ""
+    },
+    {
+     "name": "import Theorems.Thm_RH_KerrModeMap_hecke_eq_cos",
+     "old": "import Theorems.Thm_RH_KerrModeMap_hecke_eq_cos\n",
+     "new": "import Plans.Nov08.KerrModeMap\n"
+    },
+    {
+     "name": "import Theorems.Thm_RH_KerrModeMap_omega_real_iff",
+     "old": "import Theorems.Thm_RH_KerrModeMap_omega_real_iff\n",
+     "new": ""
+    }
+   ]
   },
   {
    "module": "Plans.Nov10.WireRungs",
    "file": "plans_2026-11-10/wire_rungs/WireRungs.lean",
-   "why": "plans 2026-11-10/wire rungs: WireRungs"
+   "why": "plans 2026-11-10/wire rungs: WireRungs",
+   "source_patches": [
+    {
+     "name": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limForm_symm",
+     "old": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limForm_symm\n",
+     "new": "import Plans.Nov07.TowerLimit\n"
+    },
+    {
+     "name": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limit_hodgeHyp",
+     "old": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limit_hodgeHyp\n",
+     "new": ""
+    },
+    {
+     "name": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_photonLim_pos",
+     "old": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_photonLim_pos\n",
+     "new": ""
+    }
+   ]
   },
   {
    "module": "Plans.Nov12.LevelFive",
