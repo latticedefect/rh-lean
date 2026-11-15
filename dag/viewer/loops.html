@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops: the determinant, its traces, the walk</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+html{scroll-padding-top:64px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header h1{font-size:16px;margin:0;font-weight:650}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header nav a:hover{background:var(--soft);text-decoration:none}
+.spacer{flex:1}
+@media (max-width:720px){header{position:static} html{scroll-padding-top:8px}}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Loops: the determinant, its traces, the walk</h1>
+  <nav><a href="#wheel-s">A prime is a loop</a><a href="#newton-s">Loops and determinant</a><a href="#walk-s">The walk</a><a href="#graph-s">Three times</a></nav>
+  <span class="spacer"></span>
+  <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
+</header>
+<main>
+
+<section id="wheel-s">
+  <h2>A prime is a loop</h2>
+  <p class="lede">The Grassmann determinant over the primes up to a level is det(1 − W) for the diagonal matrix W with one
+  entry p<sup>−s</sup> per prime. On the critical line s = ½ + iτ that entry is a point on the circle of radius 1/√p,
+  turning at the rate log p as τ grows. The determinant is the product of the chords from 1 to those points. The k-th
+  power of the entry is the loop that goes k times round p: length k log p, size p<sup>−k/2</sup>. The trace of W<sup>k</sup>
+  adds those loops over the primes, and the level's kernel is the archimedean kernel minus twice their sum.</p>
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/search/eulerDet_eq_det">RH.Sections.eulerDet_eq_det</a> <span class="badge b-intake">intake</span><pre class="cc">RH.Sections.eulerDet S s = (1 - RH.Sections.primeDiag S s).det</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasMellin_grass_det">RH.Sections.hasMellin_grass_det</a> <span class="badge b-intake">intake</span><pre class="cc">HasMellin (fun u =&gt; ↑(RH.Sections.grass S f u)) s ((1 - RH.Sections.primeDiag S s).det * m)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/trace_primeDiag_pow">RH.Sections.trace_primeDiag_pow</a> <span class="badge b-intake">intake</span><pre class="cc">(RH.Sections.primeDiag S s ^ k).trace = ∑ p ∈ S, (↑p ^ (-s)) ^ k</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasSum_pow_mul_cos">RH.Sections.hasSum_pow_mul_cos</a> <span class="badge b-intake">intake</span><pre class="cc">HasSum (fun k =&gt; r ^ (k + 1) * Real.cos (↑(k + 1) * θ)) ((r * Real.cos θ - r ^ 2) / (1 - 2 * r * Real.cos θ + r ^ 2))</pre></div><div class="ctx"><a class="mono" href="index.html#/search/Ex_loops">RH.Sections.Ex_loops</a> <span class="badge b-intake">intake</span><pre class="cc">HasSum
+  (fun k =&gt; ∑ p ∈ RH.Sections.primesLe x, Real.log ↑p * ((1 / √↑p) ^ (k + 1) * Real.cos (↑(k + 1) * (τ * Real.log ↑p))))
+  ((RH.Thesis.archKernel τ - RH.Hammer.WeilCohnElkies.Ex x τ) / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/Ex_eq_archKernel_sub_loopKernel">RH.Sections.Ex_eq_archKernel_sub_loopKernel</a> <span class="badge b-intake">intake</span><pre class="cc">RH.Hammer.WeilCohnElkies.Ex x τ = RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.Sections.riemannHypothesis_of_loop_completions">RH.Sections.riemannHypothesis_of_loop_completions</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">RiemannHypothesis</pre></div></div>
+  <div class="controls">
+    <div class="ctl"><label for="wx">level x = <b id="wxv"></b> (primes p ≤ x)</label><input id="wx" type="range" min="2" max="60" step="1" value="13"></div>
+    <div class="ctl"><label for="wt">height τ = <b id="wtv"></b></label><input id="wt" type="range" min="0" max="40" step="0.01" value="14.13"></div>
+    <button class="btn" id="wplay">Turn</button>
+  </div>
+  <div class="stats" id="wstats"></div>
+  <div class="grid2">
+    <div class="chart"><h4>The primes on their circles</h4><div class="cap">each prime at p<sup>−½−iτ</sup>; the chord from 1 is its factor 1 − p<sup>−s</sup> of the determinant; the smaller dots are its second, third, … turns (2, 3 and 5 shown)</div><div id="wheel" class="pic"></div></div>
+    <div class="chart"><h4>The loop kernel of the level</h4><div class="cap">Σ over primes p ≤ x and turns k of log p · p<sup>−k/2</sup> cos(kτ log p), against τ, with the share of 2, 3 and 5; the line marks the τ of the wheel</div><div id="wkern"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>all primes ≤ x</span><span><i style="background:var(--open)"></i>p = 2</span><span><i style="background:var(--sealed)"></i>p = 3</span><span><i style="background:var(--equiv)"></i>p = 5</span></div></div>
+  </div>
+</section>
+
+<section id="newton-s">
+  <h2>The loops determine the determinant</h2>
+  <p class="lede">Expanded by degree, the determinant is a sum over sets of primes (the Grassmann terms e<sub>k</sub>); expanded
+  by length, its logarithmic derivative is the sum of the loops Tr W<sup>k</sup>. Newton's identities turn one list into the
+  other, so the traces of the first n powers fix the determinant of an n × n matrix. On the left, both lists for the
+  level and height chosen above. On the right, the same recursion run on the fifteen walk counts of the Brandt matrix
+  of level 167: it returns the coefficients of the characteristic polynomial, the last one the determinant.</p>
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/search/esym_primeDiag">RH.Sections.esym_primeDiag</a> <span class="badge b-intake">intake</span><pre class="cc">RH.WalkCounts.esym (RH.Sections.primeDiag S s) k = ∑ T ∈ Finset.powersetCard k S, ∏ p ∈ T, ↑p ^ (-s)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/eulerDet_newton">RH.Sections.eulerDet_newton</a> <span class="badge b-intake">intake</span><pre class="cc">(↑k + 1) * ∑ T ∈ Finset.powersetCard (k + 1) S, ∏ p ∈ T, ↑p ^ (-s) =
+  ∑ i ∈ Finset.range (k + 1),
+    ((-1) ^ i * ∑ T ∈ Finset.powersetCard (k - i) S, ∏ p ∈ T, ↑p ^ (-s)) * ∑ p ∈ S, (↑p ^ (-s)) ^ (i + 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/eulerDet_cycle_expansion">RH.Sections.eulerDet_cycle_expansion</a> <span class="badge b-intake">intake</span><pre class="cc">∃ Q,
+  Polynomial.derivative (RH.Sections.primeDiag S s).charpolyRev +
+      (RH.Sections.primeDiag S s).charpolyRev *
+        ∑ j ∈ Finset.range N, Polynomial.C (∑ p ∈ S, (↑p ^ (-s)) ^ (j + 1)) * Polynomial.X ^ j =
+    Polynomial.X ^ N * Q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/newton_esym">RH.WalkCounts.newton_esym</a> <span class="badge b-intake">intake</span><pre class="cc">(↑k + 1) * RH.WalkCounts.esym M (k + 1) =
+  ∑ i ∈ Finset.range (k + 1), (-1) ^ i * RH.WalkCounts.esym M (k - i) * (M ^ (i + 1)).trace</pre></div><div class="ctx"><a class="mono" href="index.html#/search/elemList_getLast">RH.WalkCounts.elemList_getLast</a> <span class="badge b-intake">intake</span><pre class="cc">(RH.WalkCounts.elemList (RH.WalkCounts.traces M)).getLast! = M.det</pre></div><div class="ctx"><a class="mono" href="index.html#/search/det_eq_of_traces_eq">RH.WalkCounts.det_eq_of_traces_eq</a> <span class="badge b-intake">intake</span><pre class="cc">M.det = N.det</pre></div><div class="ctx"><a class="mono" href="index.html#/search/elem167">RH.WalkCounts.elem167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.WalkCounts.elemList RH.WalkCounts.walkCounts167 =
+  [1, 4, -17, -78, 99, 578, -212, -2066, 10, 3778, 550, -3351, -710, 1113, 324, -27]</pre></div><div class="ctx"><a class="mono" href="index.html#/search/det_of_walkCounts167">RH.WalkCounts.det_of_walkCounts167</a> <span class="badge b-intake">intake</span><pre class="cc">B.det = -27</pre></div></div>
+  <div class="stats" id="nstats"></div>
+  <div class="grid2">
+    <div class="chart"><h4>By degree and by length</h4><div class="cap">|e<sub>k</sub>| (sets of k primes) and |Tr W<sup>k</sup>| (loops of k turns) at the level and height of the wheel (log scale)</div><div id="nchart"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>|Tr W<sup>k</sup>|, the loops</span><span><i style="background:var(--equiv)"></i>|e<sub>k</sub>|, the Grassmann terms</span></div></div>
+    <div class="chart"><h4>Level 167: from fifteen walk counts to the determinant</h4><div class="cap">the list in the conclusion of <span class="mono">RH.WalkCounts.elem167</span>: e<sub>0</sub> … e<sub>15</sub>, signed, on a symmetric log scale; the last entry is the determinant</div><div id="n167"></div></div>
+  </div>
+</section>
+
+<section id="walk-s">
+  <h2>The walk and its three-term recursion</h2>
+  <p class="lede">Per prime the same shape is sealed, for the 2 × 2 Frobenius block whose det(1 − XF) is the pencil
+  1 − T<sub>p</sub>X + pX². Its two eigenvalues are a pair α, ᾱ with αᾱ = p; the trace of F<sup>k</sup> is α<sup>k</sup> + ᾱ<sup>k</sup>
+  and obeys the three-term recursion, which is the recursion of a walk without backtracking on the (p + 1)-regular tree:
+  from the sphere of radius k + 1 a step lands on the sphere of radius k + 2, or falls back on the sphere of radius k,
+  each of whose points is reached p times. On the critical line the pair sits on the circle of radius √p at the angle
+  τ log p, the angle of the wheel above. The photon has T<sub>p</sub> = p + 1: its pair is p and 1, off the circle.</p>
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.LocalWeil.T_rec_nat">RH.LocalWeil.T_rec_nat</a> <span class="badge b-sealed">sealed</span><pre class="cc">B.T (ℓ ^ (k + 2)) = B.T ℓ * B.T (ℓ ^ (k + 1)) - ↑ℓ • B.T (ℓ ^ k)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Thesis.FrobeniusTrace.T_prime_pow_eq_dickson">RH.Thesis.FrobeniusTrace.T_prime_pow_eq_dickson</a> <span class="badge b-sealed">sealed</span><pre class="cc">S.T (p ^ k) = (Polynomial.aeval (S.T p)) (Polynomial.dickson 2 (↑p) k)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Thesis.FrobeniusTrace.trace_frobenius_pow">RH.Thesis.FrobeniusTrace.trace_frobenius_pow</a> <span class="badge b-sealed">sealed</span><pre class="cc">(RH.Thesis.FrobeniusTrace.frobenius S p ^ k).trace = RH.Thesis.FrobeniusTrace.frobTrace S p k</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Thesis.FrobeniusTrace.frobTrace_add_two">RH.Thesis.FrobeniusTrace.frobTrace_add_two</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.Thesis.FrobeniusTrace.frobTrace S p (k + 2) =
+  S.T p * RH.Thesis.FrobeniusTrace.frobTrace S p (k + 1) - ↑p • RH.Thesis.FrobeniusTrace.frobTrace S p k</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Thesis.FrobeniusTrace.frobSeries_mul_pencil">RH.Thesis.FrobeniusTrace.frobSeries_mul_pencil</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.Thesis.FrobeniusTrace.frobSeries S p * RH.Thesis.HeckeLOperator.pencil S p =
+  PowerSeries.C (S.T p) * PowerSeries.X - PowerSeries.C ((2 * ↑p) • 1) * PowerSeries.X ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Thesis.FrobeniusTrace.frobTrace_photon">RH.Thesis.FrobeniusTrace.frobTrace_photon</a> <span class="badge b-sealed">sealed</span><pre class="cc">(RH.Thesis.FrobeniusTrace.frobTrace S p k).mulVec (RH.Thesis.HeckeLOperator.photon H) =
+  (1 + ↑p ^ k) • RH.Thesis.HeckeLOperator.photon H</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.HornWick.Ladder.chebA_closed">RH.HornWick.Ladder.chebA_closed</a> <span class="badge b-sealed">sealed</span><pre class="cc">Real.sin θ * RH.HornWick.Ladder.chebA t d n * r = r ^ n * Real.sin (↑n * θ)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.WalkAngle.tree_on_line">RH.WalkAngle.tree_on_line</a> <span class="badge b-sealed">sealed</span><pre class="cc">↑q ^ (1 / 2 + ↑t * Complex.I) + ↑q ^ (1 - (1 / 2 + ↑t * Complex.I)) = ↑(2 * √q * Real.cos (t * Real.log q))</pre></div></div>
+  <div class="controls">
+    <div class="ctl"><label for="fp">prime p = <b id="fpv"></b></label><input id="fp" type="range" min="0" max="3" step="1" value="0"></div>
+    <div class="ctl"><label for="ft">height τ = <b id="ftv"></b> (walk angle θ = τ log p = <b id="fthv"></b>)</label><input id="ft" type="range" min="0" max="20" step="0.01" value="2.2"></div>
+    <div class="ctl"><label for="fk">sphere of radius k = <b id="fkv"></b></label><input id="fk" type="range" min="0" max="5" step="1" value="2"></div>
+    <button class="btn" id="fphoton">Photon</button>
+  </div>
+  <div class="stats" id="fstats"></div>
+  <div class="grid2">
+    <div class="chart"><h4>The (p + 1)-regular tree</h4><div class="cap">the classical picture of the recursion (not itself a Lean statement): the sphere of radius k round a point, and the p + 1 steps from one of its points: p outward, one back</div><div id="tree" class="pic"></div></div>
+    <div class="chart"><h4>The Frobenius pair and the trace of its powers</h4><div class="cap">left: α<sup>k</sup>/p<sup>k/2</sup> for k = 0 … 12 on the unit circle; right: Tr F<sup>k</sup>/p<sup>k/2</sup> by the recursion (dots) and as 2 cos kθ (line)</div><div id="frob" class="pic"></div><div id="ftrace"></div></div>
+  </div>
+</section>
+
+<section id="graph-s">
+  <h2>One shape, three times</h2>
+  <p class="lede">The third place is a graph with matrices on its links: the trace of a power of the edge matrix is the sum
+  of the Wilson loops over the closed reduced paths of that length. Below, the notes of that folder, as written,
+  including which of the three are derived from one another in Lean and which are not.</p>
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/search/trace_W_pow">RH.IharaKM.trace_W_pow</a> <span class="badge b-intake">intake</span><pre class="cc">(RH.IharaKM.W G X ^ (n + 1)).trace = RH.IharaKM.loopSum G X n</pre></div><div class="ctx"><a class="mono" href="index.html#/search/cycle_expansion">RH.IharaKM.cycle_expansion</a> <span class="badge b-intake">intake</span><pre class="cc">∃ Q,
+  Polynomial.derivative (RH.IharaKM.W G X).charpolyRev +
+      (RH.IharaKM.W G X).charpolyRev *
+        ∑ j ∈ Finset.range N, Polynomial.C (RH.IharaKM.loopSum G X j) * Polynomial.X ^ j =
+    Polynomial.X ^ N * Q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/extended_ihara">RH.IharaKM.extended_ihara</a> <span class="badge b-intake">intake</span><pre class="cc">(1 - u ^ 2) ^ (Fintype.card κ * Fintype.card V) * (1 - u • RH.IharaKM.W G X).det =
+  (1 - u ^ 2) ^ (Fintype.card κ * Fintype.card E) * (1 - u • RH.IharaKM.A G X + u ^ 2 • (RH.IharaKM.D 𝕜 κ G - 1)).det</pre></div></div>
+  <div class="written"><h4>intake/raw/plans_2026-11-15/wilson_cycles/NOTES.md, as written</h4><details class="wr"><summary>What the thesis and the DAG already had (looked up 2026-11-15; Tom: "we should have some of this in the thesis or in the RH lean repo")</summary><p class="li"><span class="mk">•</span> <b>Thesis framework, <code>intake/raw/thesis_lean_framework/Framework/Brandt/WalkCountsToDeterminant.lean</code>:</b> Newton's identities (Faddeev–LeVerrier) run as list arithmetic on the walk counts <code>p_k = Tr(B₂(167)^k)</code>, giving the whole characteristic polynomial and <code>det B₂(167) = −27</code> (<code>elem167</code>, <code>det167_from_walkCounts</code>). Computation-grade there: <code>native_decide</code>, and <code>p₇ … p₁₅</code> are Sage literals. Its docstring lists as open the bridge from that recursion to <code>Matrix.det</code> and the characteristic polynomial (<code>open:fl-equals-det-bridge</code>), naming Newton's identities for a matrix as "a real formalization". <b><code>charpolyRev_newton</code> here is that statement in general</b> (any matrix over any commutative ring, no eigenvalues), and <code>NewtonBridge.lean</code> (below) applies it to the thesis's own list function: the bridge is closed.</p><p class="li"><span class="mk">•</span> <b>Thesis RH Lean, <code>intake/raw/thesis_rh/lean_rh_final/ClassicalRH/</code>:</b> <code>ChebyshevIhara.lean</code> (<code>iharaWalk</code>, the non-backtracking walk polynomials <code>W_{n+2} = t W_{n+1} − q W_n</code> of a regular graph, their Chebyshev form, the Ono–Saad link); <code>KMLogPotentialProved.lean</code> (the Kesten–McKay log potential resummed to the Euler factor); <code>WeilExplicit.lean</code> (<code>cuspidal_walk_bound</code>). Per eigenvalue on regular graphs; none states <code>Tr(W^k)</code> as a sum over loops, and none is in the DAG.</p><p class="li"><span class="mk">•</span> <b>Sealed in this repository:</b> <code>RH.Thesis.Ihara.*</code> (4), <code>RH.WalkAngle.*</code> (9), <code>RH.WilsonPencil.*</code> (9), <code>RH.ConnectRuelle.ihara_factor_eq_site</code>, <code>RH.EsTower.ihara_root_on_circle</code>, the Brandt certificates <code>ihara_rh</code> at 41, 83, 167, 263, and <code>RH.AttackCurves.ihara_closure_of_trace_bound</code> (if every power sum of the roots is <code>O(q^{n/2})</code> the roots lie on the circle <code>√q</code>). <code>trace_W_pow</code> says what those power sums count on a graph; joining the two needs <code>Tr(W^n) = Σ λ_i^n</code>, which Mathlib at the pin does not have and which is not proved here.</p><p class="li"><span class="mk">•</span> <b>Sealed, at every prime of a Hecke tower (found on a broader search; Tom: "I thougth we proved a few things at all levels", "can you serach a little more broadly"):</b> <code>RH.Thesis.FrobeniusTrace</code> (11 statements) is this same identity for the <code>2 × 2</code> Frobenius companion <code>F_p</code>, whose <code>det(1 − X F_p)</code> is the pencil <code>1 − T_p X + p X²</code>: <code>frobSeries_mul_pencil</code> ("Newton's identity": <code>(Σ_{k ≥ 1} Tr(F_p^k) X^k)(1 − T_p X + p X²) = T_p X − 2p X²</code>, the trace series is <code>−X·pencil′/pencil</code>), <code>frobSeries_eq</code>, <code>trace_frobenius_pow</code> (<code>Tr(F_p^k) = α^k + ᾱ^k</code>), <code>frobTrace_add_two</code> (the Ihara recursion), <code>frobTrace_photon</code> (<code>1 + p^k</code> on the photon), <code>T_prime_pow_eq_dickson</code>; with <code>RH.Thesis.HeckeLOperator.localSeries_mul_pencil</code> (the local Euler factor) and <code>ward_all</code>. <code>charpolyRev_logDeriv</code> here is the statement for a matrix of any size; the sealed one is its rank-two case with coefficients in the Hecke ring. The two are not derived from each other in Lean.</p><p class="li"><span class="mk">•</span> <b>At every level <code>x</code> of the Weil form (intake, 2026-11-14; Tom: "didn't we just do teh grassmanian"):</b> <code>../../plans_2026-11-14/sections/SectionsGrassmann.lean</code>, <code>SectionsLevel.lean</code>: the Grassmann determinant over any finite set of primes (<code>grass</code>, <code>grass_periodized_eq</code>, <code>hasMellin_grass</code>), <code>eulerDet S s = ∏_{p ∈ S}(1 − p^{−s})</code>, <code>logDeriv_eulerDet</code>, and <code>Ex_eq_archKernel_sub_logDeriv</code>: at every level <code>x</code> the certificate's kernel is <code>archKernel</code> minus <code>2 Re</code> of the logarithmic derivative of that determinant over the primes <code>≤ x</code>. In the terms of this file, <code>eulerDet S s</code> is <code>det(1 − W)</code> for the diagonal matrix <code>W = diag(p^{−s})</code>, its expansion over subsets of <code>S</code> is the sum of the <code>(−1)^k e_k</code>, and <code>Tr(W^k) = Σ_p p^{−ks}</code> are the loop sums; that identification is not in Lean.</p><p class="li"><span class="mk">•</span> <b>Sealed, on the Brandt side:</b> the 58 levels <code>11 ≤ q ≤ 293</code> with kernel-checked certificates (<code>RH.FillM8.b11 … b293</code>, <code>BrandtCert.ihara_rh</code> at any certified level); <code>brandt167</code> with <code>trace_B</code> and <code>charpoly_factor_annihilates</code>.</p><p class="li"><span class="mk">•</span> So one shape is in the record three times: the logarithmic derivative of a determinant is a sum over loops. Per prime, <code>2 × 2</code>, sealed; over the primes up to a level, intake; for any matrix and for a graph with matrices on its links, here. Not in the record before this file: the expansion over closed paths with matrices on the links, Jacobi's formula, and Newton's identities for a matrix of any size.</p><p class="li"><span class="mk">•</span> Searched: every intake Lean file for Ihara, non-backtracking, closed walk, walk count, Wilson loop, cycle expansion, plaquette; every frozen statement's docstring and signature for a level, a tower or a certificate (170 hits, read by group); the frozen statements by name. Read: the headers of the three thesis files above, the sealed statements quoted. Not read: the other Brandt framework files that match, the thesis chapters and Sage scripts, <code>RH.ZQSwitch.OneWindow</code> (31 of the 170 hits).</p></details><details class="wr" open><summary>The join at every level (<code>GrassmannLoops.lean</code>; Tom 2026-11-15: "why not all levels", "didn't we just do teh grassmanian", "Yes, join them")</summary><p class=""><code>GrassmannLoops.lean</code>, namespace <code>RH.Sections</code>, imports <code>SectionsLevel</code> (2026-11-14) and <code>NewtonBridge</code>; compiled by <code>test.sh GrassmannLoops</code> (<code>GrassmannLoops.out</code>: no errors, no warnings, no <code>sorry</code>; the twelve theorems printed have <code>[propext, Classical.choice, Quot.sound]</code>); a row of <code>scripts/intake_modules.tsv</code>.</p><p class=""><code>primeDiag S s</code> is the diagonal matrix with one entry <code>p^{−s}</code> for each <code>p</code> of a finite set <code>S</code>.</p><div class="tbl"><table><thead><tr><th>theorem</th><th>statement</th></tr></thead><tbody><tr><td><b><code>eulerDet_eq_det</code></b></td><td><code>eulerDet S s = det(1 − primeDiag S s)</code>: the Grassmann determinant's multiplier <code>∏_{p ∈ S}(1 − p^{−s})</code> is <code>det(1 − W)</code></td></tr><tr><td><code>hasMellin_grass_det</code></td><td>on Mellin transforms the Grassmann determinant over <code>S</code> (<code>grass</code>) is multiplication by <code>det(1 − W(s))</code></td></tr><tr><td><code>eulerDet_eq_eval</code></td><td>it is the value at <code>1</code> of the polynomial <code>det(1 − X W)</code></td></tr><tr><td><b><code>trace_primeDiag_pow</code></b></td><td>the loop sums: <code>Tr(W^k) = Σ_{p ∈ S} (p^{−s})^k</code></td></tr><tr><td><code>esym_diagonal</code>, <b><code>esym_primeDiag</code></b></td><td>the terms of the Grassmann determinant by degree: <code>e_k(W) = Σ_{T ⊆ S, #T = k} ∏_{p ∈ T} p^{−s}</code></td></tr><tr><td><code>eulerDet_cycle_expansion</code></td><td>the cycle expansion for every <code>S</code>, <code>s</code>, <code>N</code> (from <code>charpolyRev_logDeriv</code>)</td></tr><tr><td><code>eulerDet_newton</code></td><td>Newton's identities between the Grassmann terms and the loop sums, for every <code>S</code> and <code>s</code></td></tr><tr><td><code>hasSum_pow_mul_cos</code></td><td>the Poisson series: <code>Σ_{k ≥ 1} r^k cos(kθ) = (r cos θ − r²)/(1 − 2r cos θ + r²)</code>, <code>0 ≤ r &lt; 1</code></td></tr><tr><td><b><code>Ex_loops</code></b></td><td>at every level <code>x</code> and every <code>τ</code>: <code>Ex x τ = archKernel τ − 2 Σ_{k ≥ 1} Σ_{p ≤ x} log p · p^{−k/2} cos(k τ log p)</code></td></tr><tr><td><code>loopKernel</code>, <code>Ex_eq_archKernel_sub_loopKernel</code></td><td>the loop kernel of a level, and <code>Ex x τ = archKernel τ − 2 · loopKernel x τ</code></td></tr><tr><td><b><code>pfLevel_of_loop_completion</code></b>, <b><code>riemannHypothesis_of_loop_completions</code></b></td><td>the sealed certificate doors (<code>pfLevel_of_magicP</code>, <code>riemannHypothesis_of_magicP</code>) with the prime side written as loops: if at every level <code>x &gt; 2</code> the kernel <code>archKernel − 2 · loopKernel x</code> becomes nonnegative after adding frequencies beyond <code>log x</code> and a multiple of the photon kernel, the Riemann hypothesis holds</td></tr></tbody></table></div><p class="">Wired: the last row is a door onto Mathlib's <code>RiemannHypothesis</code> through the sealed <code>riemannHypothesis_of_magicP</code>; its open input is the one the level-certificate route already names (a completion at every level), now stated on loops.</p><p class="">So the three statements of one shape are one statement. The sealed level kernel <code>Ex x</code> is the archimedean kernel minus the loops of <code>det(1 − W)</code> over the primes up to the level: the loop of <code>k</code> turns around <code>p</code> has length <code>k log p</code>, weight <code>log p · p^{−k/2}</code>, and enters as one cosine at its length. The sealed <code>Kx</code> (the level's exact kernel) is by its definition the same sum kept to the loops with <code>p^k ≤ x</code>; that restatement is not in Lean here.</p><p class="">Not joined: the sealed <code>RH.Thesis.FrobeniusTrace</code> identities (the <code>2 × 2</code> Frobenius at each prime, with coefficients in the Hecke ring) are not derived from <code>charpolyRev_logDeriv</code>; <code>primeDiag</code> is the rank-one-per-prime case (<code>ζ</code>), not the rank-two one.</p></details></div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/loopsview.py</span>. Statuses and conclusions: <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/intake_graph.jsonl</span>. The level-167 list: the conclusion of <span class="mono">RH.WalkCounts.elem167</span>. The wheel, the kernel, the two lists, the tree and the Frobenius pair are computed in this browser (float64) from the formulas of the statements named: pictures of the definitions, not receipts and not statuses. The tree is the classical picture of the recursion.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"elem167":[1,4,-17,-78,99,578,-212,-2066,10,3778,550,-3351,-710,1113,324,-27]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+
+const stat = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+const PR = (n => { const s = []; for (let i = 2; i <= n; i++) if (s.every(p => i % p)) s.push(i); return s; })(60);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cabs = a => Math.hypot(a[0], a[1]);
+const PC = ['var(--open)', 'var(--sealed)', 'var(--equiv)'];
+const zp = (p, tau) => { const r = 1 / Math.sqrt(p), th = tau * Math.log(p); return [r * Math.cos(th), -r * Math.sin(th)]; };
+// log p · Σ_{k ≥ 1} p^(−k/2) cos(kτ log p) = log p · (r cos θ − r²)/(1 − 2r cos θ + r²)   (hasSum_pow_mul_cos)
+const loopOf = (p, tau) => { const r = 1 / Math.sqrt(p), c = Math.cos(tau * Math.log(p)); return Math.log(p) * (r * c - r * r) / (1 - 2 * r * c + r * r); };
+
+// ---------- the wheel ----------
+function wheel(){
+  const x = +$('wx').value, tau = +$('wt').value, P = PR.filter(p => p <= x), S = 460, c = S / 2, R = 205;
+  $('wxv').textContent = x; $('wtv').textContent = tau.toFixed(2);
+  let s = `<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)"/><line x1="${c - R - 8}" y1="${c}" x2="${c + R + 8}" y2="${c}" stroke="var(--grid)"/><line x1="${c}" y1="${c - R - 8}" x2="${c}" y2="${c + R + 8}" stroke="var(--grid)"/>`;
+  let det = [1, 0], kern = 0;
+  P.forEach((p, i) => { const z = zp(p, tau), col = i < 3 ? PC[i] : 'var(--accent)', X = c + R * z[0], Y = c - R * z[1], f = [1 - z[0], -z[1]];
+    det = cmul(det, f); kern += loopOf(p, tau);
+    s += `<circle cx="${c}" cy="${c}" r="${(R / Math.sqrt(p)).toFixed(1)}" fill="none" stroke="var(--grid)" stroke-width="${i < 3 ? 1.2 : .7}"/>`;
+    s += `<line x1="${c + R}" y1="${c}" x2="${X.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${i < 3 ? 1.4 : .6}" opacity="${i < 3 ? .8 : .35}"/>`;
+    if (i < 3){ let w = z; for (let k = 2; k <= 6; k++){ w = cmul(w, z); s += `<circle cx="${(c + R * w[0]).toFixed(1)}" cy="${(c - R * w[1]).toFixed(1)}" r="${Math.max(1.4, 3.4 - .4 * k)}" fill="${col}" opacity=".55" data-tip="p = ${p}, ${k} turns<br>length ${k} log ${p} = ${(k * Math.log(p)).toFixed(3)}<br>size ${p}<sup>−${k}/2</sup> = ${cabs(w).toFixed(4)}"/>`; } }
+    s += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${i < 3 ? 5 : 3.2}" fill="${col}" data-tip="p = ${p}<br>p<sup>−s</sup> at radius 1/√${p} = ${(1 / Math.sqrt(p)).toFixed(4)}, angle −τ log ${p}<br>chord |1 − p<sup>−s</sup>| = ${cabs(f).toFixed(4)}<br>its loops add ${loopOf(p, tau).toFixed(4)} to the kernel"/>`;
+    if (i < 3) s += `<text class="ink" x="${(X + 8).toFixed(1)}" y="${(Y - 7).toFixed(1)}">${p}</text>`; });
+  s += `<circle cx="${c + R}" cy="${c}" r="4" fill="var(--ink)"/><text class="ink" x="${c + R + 7}" y="${c + 16}">1</text><text x="${c + 6}" y="${c - R - 10}">unit circle</text>`;
+  $('wheel').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the primes on their circles">${s}</svg>`;
+  $('wstats').innerHTML = stat(P.length, 'primes up to the level') + stat(cabs(det).toFixed(4), '|det(1 − W)|, the product of the chords')
+    + stat((Math.atan2(det[1], det[0]) / Math.PI).toFixed(4) + ' π', 'its argument') + stat(kern.toFixed(4), 'loop kernel at this τ') + stat((-2 * kern).toFixed(4), 'what the loops take from the archimedean kernel');
+  const N = 500, T = 40, tot = [], per = [[], [], []]; let lo = 0, hi = 0;
+  for (let j = 0; j <= N; j++){ const t = T * j / N; let v = 0; P.forEach((p, i) => { const l = loopOf(p, t); v += l; if (i < 3) per[i].push([t, l]); }); tot.push([t, v]); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  plot($('wkern'), {h: 340, x: {min: 0, max: T, label: 'τ'}, y: {min: Math.floor(lo), max: Math.ceil(hi), label: 'loop kernel'}, aria: 'the loop kernel against tau', hlines: [{y: 0, label: '', color: 'var(--muted)'}],
+    series: per.map((q, i) => ({color: PC[i], line: true, r: 0, pts: q})).concat([{color: 'var(--accent)', line: true, r: 0, pts: tot}, {color: 'var(--ink)', line: true, r: 0, dash: true, pts: [[tau, Math.floor(lo)], [tau, Math.ceil(hi)]]}])});
+  newton(P, tau);
+}
+// ---------- Newton: the Grassmann terms and the loops ----------
+function newton(P, tau){
+  const Z = P.map(p => zp(p, tau)), n = Z.length, K = Math.min(n, 12);
+  let c = [[1, 0]];                                     // coefficients of ∏ (1 − z X)
+  Z.forEach(z => { const d = c.map(v => v.slice()); d.push([0, 0]); c.forEach((v, i) => { const m = cmul(v, z); d[i + 1][0] -= m[0]; d[i + 1][1] -= m[1]; }); c = d; });
+  const e = c.map((v, k) => (k % 2 ? [-v[0], -v[1]] : v)), tr = [];
+  for (let k = 1; k <= K; k++){ let s = [0, 0]; Z.forEach(z => { let w = [1, 0]; for (let i = 0; i < k; i++) w = cmul(w, z); s[0] += w[0]; s[1] += w[1]; }); tr.push(s); }
+  let res = 0;                                          // (k + 1) e_{k+1} = Σ_{i ≤ k} (−1)^i e_{k−i} Tr W^{i+1}
+  for (let k = 0; k < K; k++){ let s = [0, 0]; for (let i = 0; i <= k; i++){ const m = cmul(e[k - i], tr[i]); s[0] += (i % 2 ? -1 : 1) * m[0]; s[1] += (i % 2 ? -1 : 1) * m[1]; } res = Math.max(res, Math.hypot((k + 1) * e[k + 1][0] - s[0], (k + 1) * e[k + 1][1] - s[1])); }
+  const E = D.elem167;
+  $('nstats').innerHTML = stat(n, 'size of W (one entry per prime)') + stat(res.toExponential(1), `largest residual of Newton's identities, k ≤ ${K} (float64)`) + stat(E.length - 1, 'walk counts of level 167 used') + stat(E[E.length - 1], 'the determinant they give');
+  const a = tr.map((v, i) => [i + 1, cabs(v)]).filter(p => p[1] > 0), b = e.slice(1, K + 1).map((v, i) => [i + 1, cabs(v)]).filter(p => p[1] > 0), all = a.concat(b).map(p => p[1]);
+  const lo = Math.floor(Math.log10(Math.min(...all))), hi = Math.ceil(Math.log10(Math.max(...all)) + 1e-9);
+  plot($('nchart'), {x: {min: 0.5, max: K + 0.5, label: 'k', ticks: a.map(p => p[0])}, y: {min: Math.pow(10, lo), max: Math.pow(10, Math.max(hi, lo + 1)), log: true, label: 'modulus (log scale)', fmt: v => '1e' + Math.round(Math.log10(v))}, aria: 'loops and Grassmann terms',
+    series: [{color: 'var(--equiv)', line: true, r: 3, pts: b.map(p => [p[0], p[1], `e<sub>${p[0]}</sub>: sets of ${p[0]} primes<br>|e| = ${p[1].toExponential(3)}`])}, {color: 'var(--accent)', line: true, r: 3, pts: a.map(p => [p[0], p[1], `Tr W<sup>${p[0]}</sup>: loops of ${p[0]} turns<br>|Tr| = ${p[1].toExponential(3)}`])}]});
+}
+(function(){ const E = D.elem167; if (!E.length) return; const sl = v => Math.sign(v) * Math.log10(1 + Math.abs(v)), m = Math.ceil(Math.max(...E.map(v => Math.abs(sl(v)))));
+  plot($('n167'), {x: {min: -0.7, max: E.length - 0.3, label: 'k', ticks: E.map((_, i) => i).filter(i => i % 3 === 0)}, y: {min: -m, max: m, label: 'e_k (symmetric log scale)', ticks: [-3, -2, -1, 0, 1, 2, 3].filter(t => Math.abs(t) <= m), fmt: v => v === 0 ? '0' : (v < 0 ? '−' : '') + '1e' + Math.abs(v)}, aria: 'the level-167 list',
+    hlines: [{y: 0, label: '', color: 'var(--muted)'}], ranges: [{w: 9, pts: E.map((v, i) => [i, 0, sl(v), `e<sub>${i}</sub> = ${v}`])}],
+    series: [{color: 'var(--open)', r: 5, pts: [[E.length - 1, sl(E[E.length - 1]), `e<sub>${E.length - 1}</sub> = ${E[E.length - 1]}: the determinant`]]}]}); })();
+
+// ---------- the walk ----------
+let PHOTON = false;
+function walk(){
+  const p = [2, 3, 5, 7][+$('fp').value], tau = +$('ft').value, th = tau * Math.log(p), k = +$('fk').value, sq = Math.sqrt(p);
+  $('fpv').textContent = p; $('ftv').textContent = tau.toFixed(2); $('fthv').textContent = (th / Math.PI).toFixed(3) + ' π'; $('fkv').textContent = k;
+  const Tp = PHOTON ? p + 1 : 2 * sq * Math.cos(th);
+  // the tree, to the depth that stays legible
+  const depth = p === 2 ? 5 : p === 3 ? 4 : 3, S = 460, c = S / 2, dr = (S / 2 - 18) / depth, pts = [[{a: 0, w: 2 * Math.PI, par: -1}]];
+  for (let d = 1; d <= depth; d++){ const row = []; pts[d - 1].forEach((v, i) => { const kids = d === 1 ? p + 1 : p; for (let j = 0; j < kids; j++){ const w = v.w / kids; row.push({a: v.a - v.w / 2 + w * (j + .5), w, par: i}); } }); pts.push(row); }
+  const xy = (d, v) => [c + d * dr * Math.cos(v.a), c + d * dr * Math.sin(v.a)];
+  let s = ''; for (let d = 1; d <= depth; d++) s += `<circle cx="${c}" cy="${c}" r="${d * dr}" fill="none" stroke="${d === k ? 'var(--accent)' : 'var(--grid)'}" stroke-width="${d === k ? 1.6 : .8}"/>`;
+  for (let d = 1; d <= depth; d++) pts[d].forEach(v => { const a = xy(d, v), b = xy(d - 1, pts[d - 1][v.par]); s += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="var(--line)" stroke-width=".8"/>`; });
+  const kk = Math.min(k, depth - 1);                     // the steps from one point of the sphere of radius kk
+  if (kk >= 1){ const v = pts[kk][0], a = xy(kk, v), b = xy(kk - 1, pts[kk - 1][v.par]);
+    s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--open)" stroke-width="2.4"/>`;
+    pts[kk + 1].forEach((u, i) => { if (u.par === 0){ const q = xy(kk + 1, u); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--sealed)" stroke-width="2.4"/>`; } }); }
+  for (let d = 0; d <= depth; d++) pts[d].forEach(v => { const a = xy(d, v); s += `<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${d === k ? 3.4 : d === 0 ? 4 : 1.9}" fill="${d === k ? 'var(--accent)' : d === 0 ? 'var(--ink)' : 'var(--muted)'}"/>`; });
+  $('tree').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the regular tree">${s}</svg>`;
+  // the pair on its circle, and the trace by the recursion
+  const K = 12, t = [2, Tp]; for (let i = 2; i <= K; i++) t.push(Tp * t[i - 1] - p * t[i - 2]);
+  const F = 220, fc = F / 2, FR = 86; let f = `<circle cx="${fc}" cy="${fc}" r="${FR}" fill="none" stroke="var(--line)"/><line x1="${fc - FR - 8}" y1="${fc}" x2="${fc + FR + 8}" y2="${fc}" stroke="var(--grid)"/>`;
+  if (!PHOTON) for (let i = K; i >= 0; i--){ const X = fc + FR * Math.cos(i * th), Y = fc - FR * Math.sin(i * th);
+    f += `<line x1="${fc}" y1="${fc}" x2="${X.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="var(--accent)" stroke-width="${i === 1 ? 1.6 : .5}" opacity="${i === 1 ? 1 : .4}"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${i <= 1 ? 4.5 : 2.6}" fill="${i === 1 ? 'var(--accent)' : 'var(--muted)'}" data-tip="α<sup>${i}</sup>/p<sup>${i}/2</sup> at angle ${i}θ"/>${i === 1 ? `<circle cx="${X.toFixed(1)}" cy="${(2 * fc - Y).toFixed(1)}" r="4.5" fill="none" stroke="var(--accent)" stroke-width="1.5"/>` : ''}`; }
+  else { const U = FR / sq;                                // the photon's pair p and 1: at √p and 1/√p in these units, off the circle
+    f = `<circle cx="${fc}" cy="${fc}" r="${U}" fill="none" stroke="var(--line)"/><line x1="${fc - FR - 8}" y1="${fc}" x2="${fc + FR + 8}" y2="${fc}" stroke="var(--grid)"/>`
+      + `<circle cx="${fc + FR}" cy="${fc}" r="5" fill="var(--live)"/><circle cx="${fc + U / sq}" cy="${fc}" r="5" fill="var(--live)"/><text x="${fc + U / sq - 6}" y="${fc - 10}" class="ink">1</text><text x="${fc + FR - 4}" y="${fc - 10}" class="ink">p</text>`; }
+  f += `<text x="${fc - FR}" y="${F - 4}">radius √p, shown as 1</text>`;
+  $('frob').innerHTML = `<svg viewBox="-10 0 ${F + 80} ${F}" style="max-width:320px;margin:0 auto" role="img" aria-label="the Frobenius pair">${f}</svg>`;
+  const rec = t.map((v, i) => [i, v / Math.pow(sq, i)]), ym = PHOTON ? Math.ceil(Math.max(...rec.map(r => r[1]))) : 2.2, line = [];
+  for (let j = 0; j <= 240; j++){ const u = K * j / 240; line.push([u, PHOTON ? Math.pow(sq, u) + Math.pow(sq, -u) : 2 * Math.cos(u * th)]); }
+  plot($('ftrace'), {h: 230, x: {min: -0.4, max: K + 0.4, label: 'k', ticks: rec.map(r => r[0])}, y: {min: PHOTON ? 0 : -2.2, max: ym, label: 'Tr Fᵏ / p^(k/2)'}, aria: 'the trace of the powers',
+    series: [{color: 'var(--muted)', line: true, r: 0, pts: line}, {color: PHOTON ? 'var(--live)' : 'var(--accent)', r: 3.6, pts: rec.map(r => [r[0], r[1], `k = ${r[0]}<br>Tr F<sup>k</sup> = ${t[r[0]].toPrecision(8)} by the recursion<br>${PHOTON ? '1 + p<sup>k</sup> = ' + (1 + Math.pow(p, r[0])) : '2 p<sup>k/2</sup> cos kθ = ' + (2 * Math.pow(sq, r[0]) * Math.cos(r[0] * th)).toPrecision(8)}`])}]});
+  const sph = k === 0 ? 1 : (p + 1) * Math.pow(p, k - 1); let sig = 0; for (let i = 0; i <= k; i++) sig += Math.pow(p, i);
+  $('fstats').innerHTML = stat(PHOTON ? p + 1 : Tp.toFixed(4), PHOTON ? 'T_p on the photon: p + 1' : 'T_p = 2√p cos θ on the line') + stat(sph, `points on the sphere of radius ${k}`)
+    + stat(sig, `1 + p + … + p<sup>${k}</sup>: T(p<sup>${k}</sup>) on the photon`) + stat(Math.max(...t.map((v, i) => Math.abs(v - (PHOTON ? 1 + Math.pow(p, i) : 2 * Math.pow(sq, i) * Math.cos(i * th))) / Math.pow(sq, i))).toExponential(1), 'recursion against the closed form, largest difference (float64)');
+}
+['wx', 'wt'].forEach(id => $(id).addEventListener('input', wheel)); ['fp', 'ft', 'fk'].forEach(id => $(id).addEventListener('input', walk));
+$('fphoton').addEventListener('click', () => { PHOTON = !PHOTON; $('fphoton').classList.toggle('on', PHOTON); walk(); });
+let RUN = false, last = 0;
+function tick(ts){ if (!RUN) return; if (ts - last > 40){ last = ts; let v = +$('wt').value + 0.02; if (v > 40) v = 0; $('wt').value = v; wheel(); } requestAnimationFrame(tick); }
+$('wplay').addEventListener('click', () => { RUN = !RUN; $('wplay').classList.toggle('on', RUN); $('wplay').textContent = RUN ? 'Stop' : 'Turn'; if (RUN) requestAnimationFrame(tick); });
+wheel(); walk();
+
+</script>
+</body>
+</html>

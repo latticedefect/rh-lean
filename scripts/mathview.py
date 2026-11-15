@@ -299,7 +299,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <a href="#ladder-s">Ladder</a><a href="#chain-s">Chain</a><a href="#explore-s">One window</a><a href="#frontier-s">Frontier</a>
   </nav>
   <span class="spacer"></span>
-  <nav><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros and the Weil form</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros and the Weil form</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
 <main>
 
