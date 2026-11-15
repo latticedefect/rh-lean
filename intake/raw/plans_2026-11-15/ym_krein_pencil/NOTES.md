@@ -11,5 +11,8 @@
 - **Copies only.** `KreinPencil.lean` and `ReplicaArea.lean` import ym_gap's library (`YMGap.BlockContraction`,
   `YMGap.SmearedVectors`, OpenAI's Yang–Mills construction), which is not in this repository; they do not compile here
   (`unknown module prefix 'YMGap'`).
+- **Against the sealed pencil.** `T_ℓ 𝟙 = (ℓ + 1) 𝟙` while `E_ℓ Ω = Ω`, so the sealed `ramanujan` bound `2√ℓ` is ym_gap's
+  `ContractsAt` off the photon at rate `2√ℓ/(ℓ + 1)` (`WilsonPencil`: the same at any `q`). `PFLevel` (the Weil form) has
+  no transfer operator and is not an instance of `ContractsAt`; the open input on either side does not map to the other.
 
 Not frozen; not in the DAG.
