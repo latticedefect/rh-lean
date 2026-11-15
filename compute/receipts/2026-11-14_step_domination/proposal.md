@@ -67,3 +67,30 @@ computed for this test. By hand: `k(0) = ψ(¼) − log π ≈ −5.37`, so ever
 combs are bounded by about `4√n`, so the last failure is expected far beyond `τ = 400` for small `ε`; at `ε = 1` the true
 optimum of M2 is the level's least eigenvalue (level 4: about `10⁻⁷` on photon-free windows by `widen_budget`), below what a
 double-precision linear program resolves.
+
+## Amendment 1 (2026-11-14, before the run; nothing has been computed at registered values)
+A smoke run of the script at `n = 20`, `ε = 0.3` (not registered values) showed that M2 as registered is ill-posed. On a
+bounded range of `τ` the cosines of frequency beyond `log(n+1)` are dense in the continuous functions (a measure on a bounded
+interval whose cosine transform vanishes beyond `log(n+1)` is zero, the transform being entire), so the linear program's
+optimum is set by its coefficient bound: 311 of the 400 coefficients sat at the bound and the repaired function was
+`−2.9·10⁴` just outside the grid. M2, H3, C5 and the POS rule are withdrawn and replaced, before any registered value is
+computed. M1, H1, H2 and C1–C4, C6 stand.
+
+* **M2′ (the step as a form).** Far terms can repair `Δ_n(·; ε)` for all `τ > 0` exactly when the form
+  `g ↦ (1/π)∫ĝ(τ)² Δ_n(τ; ε) dτ = W_{n+1}(g) − (1−ε)·W̃_n(g)` is nonnegative on level-`(n+1)` windows, where
+  `W̃_n(g) = (1/π)∫ĝ(τ)² F_n(λτ) dτ` is the level-`n` form of the stretched window. Basis of level-`(n+1)` windows:
+  `g_k(w) = cos(2πkw/L)·(1 − (2w/L)²)²`, `L = log(n+1)`, `k = 0 … N−1`, `N = 24` and `36`. Matrices `A = (W_{n+1}(g_i, g_j))`,
+  `B = (W̃_n(g_i, g_j))` and the Gram matrix `G` from the symbol integrals on `0 ≤ τ ≤ 2000`, step `0.005`, with the
+  transforms in closed form. Reported for `n = 2, 3, 4`: the least eigenvalue of `A − (1−ε)B` relative to `G` for the three
+  `ε`, and `κ_n = sup{c ≥ 0 : A − cB ⪰ −10⁻⁹ G}` by bisection: the step can hold only with `1 − ε ≤ κ_n`. A negative least
+  eigenvalue is a window on which the step fails whatever the far terms.
+* **H3′:** at `n = 2` and `n = 3` the least eigenvalue at `ε = 1/2` is negative at both basis sizes (the step cannot hold with
+  `ε ≤ 1/2`). Registered expectation: yes, with `κ_n` below `0.1`.
+* **VERDICT (replaces the rule above):** POS if for `n = 3` or `n = 4` the least eigenvalue at `ε = 1/2` is `≥ 10⁻³` at both
+  basis sizes (the step would be usable at an open level with half of the level below); NEG if H1 and H3′ hold; INCONCLUSIVE
+  otherwise, or if a control fails. Registered expectation: NEG.
+* **C5′ (replaces C5):** the Gram matrix from the symbol integral `(1/π)∫ĝ_i ĝ_j` against `∫g_i g_j dw`: `10⁻⁸` in every entry
+  (`N = 36`, levels 3, 4, 5).
+* **C7:** on this basis (`N = 36`) the photon-free least eigenvalue (combinations with zero pole moment) of the level-2 and
+  level-3 forms against `2026-11-01_widen_budget` (`0.5470`, `9.451·10⁻⁴`): within `0.005`, and within `[9.3·10⁻⁴, 1.2·10⁻³]`;
+  and the full form's least eigenvalue at level 3 is nonnegative (the sealed level).
