@@ -51,3 +51,26 @@ second kernel is needed (his "two widths").
 `plans_2026-11-08/fold_step/` (`rh_iff_abscissa`: RH iff the zero-free abscissa can always be lowered; the same shape with
 no reader); sealed `RH.Collab.Mellin.riemannHypothesis_of_twisted_bound` (two-sided); sealed
 `RH.Thesis.MoebiusDoor.rh_of_mertensSqrt` (two-sided, Mertens). No one-sided statement of ours before this folder.
+
+## What it feeds (Tom: "does it open other stuff widen core is not the only thing we have", "keep and mark in the dag the useful stuff")
+
+Built (`OneSidedWire.lean`, compiled against `.lake/intake_build`, no errors, standard axioms; and
+`RieszDoor.zeta_ne_zero_of_oneSided_exponent`):
+
+| statement | what it feeds |
+|---|---|
+| `zeta_ne_zero_of_oneSided_exponent`: one sign, one exponent `e > 0`, any order: `σ · errK k x ≤ C x^(k+½+e)` for large `x` ⇒ `ζ ≠ 0` on `Re s > ½ + e` | every statement whose hypothesis is a zero-free half-plane |
+| `zeroFreeAbove_of_oneSided`, `foldStepAt_four_of_oneSided` (`e < ½`), `rungs_definite_of_oneSided` (rungs `(2 + 4e, 4]`) | the fold route (`plans_2026-11-08/fold_step/`, sealed `rh_of_foldStep`): the exponent of the bound is the rung, `D = 2 + 4e` |
+| `realRooted_of_oneSided`: the bound at `e = 3/8` ⇒ `H_t` real-rooted for every `t ≥ 9/128` | the sealed de Bruijn statements `realRooted_of_sevenEighths`, `lambdaT_le_of_sevenEighths` |
+
+Not built (readings, each named in `dag/STATE.md`):
+
+- **`WeilCriterionK`, `WeilCriterionE` without the explicit formula** (the `ℚ(i)` and `ℚ(√−3)` routes' classical input):
+  positivity on even photon-free windows made of a piece and its mirror image far apart is a one-sided bound on the
+  far cross pairing; Landau's theorem then gives zero-freeness. Needs the far pairing of `weilFormChi` in kernel form
+  (the `ζ` case is `RH.CrossPairing.weilSB_of_disjoint_kernel`), the door for bump kernels, and no real zero of
+  `L(·, χ)` in `(½, 1)`.
+- **One-sided forms of the sealed two-sided doors**: `RH.Collab.Mellin.riemannHypothesis_of_twisted_bound` and
+  `RH.Thesis.MoebiusDoor.rh_of_mertensSqrt` (for Mertens the relation is `s ζ(s) · transform = 1`, so no ODE step).
+- **The even sector by this route**: the sealed `riemannHypothesis_of_evenSector'` says one sector suffices; even windows
+  give only one side of the far pairing, and one side is what Landau's theorem needs.

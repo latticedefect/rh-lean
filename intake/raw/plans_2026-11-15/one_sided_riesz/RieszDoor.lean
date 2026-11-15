@@ -77,6 +77,54 @@ theorem riemannHypothesis_of_oneSided_riesz (k : ℕ) (σ : ℝ) (hσ : σ = 1 �
   riemannHypothesis_of_oneSided_of_rel k (reader_rel k) σ hσ hbound
 
 
+/-! ### The graded door: one fixed exponent -/
+
+/-- **A one-sided bound at one exponent gives a zero-free half-plane.** For any order `k`, one sign `σ` and one `e > 0`:
+if `σ · errK k x ≤ C · x^(k + ½ + e)` for all large `x`, then `ζ` has no zero on `Re s > ½ + e`.
+Proof path: the Riesz door at a fixed exponent; it feeds every statement whose hypothesis is a zero-free half-plane
+(the fold step, the rungs, the de Bruijn statements `…_of_sevenEighths`). -/
+theorem zeta_ne_zero_of_oneSided_exponent (k : ℕ) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e)
+    (hbound : ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * errK k x ≤ C * x ^ ((k : ℝ) + 1 / 2 + e))
+    (s : ℂ) (hs : 1 / 2 + e < s.re) : riemannZeta s ≠ 0 := by
+  rcases le_or_gt 1 s.re with h1 | h1
+  · exact riemannZeta_ne_zero_of_one_le_re h1
+  have hs1 : s ≠ 1 := by
+    intro h
+    rw [h] at h1
+    simp at h1
+  obtain ⟨C, X0, hC⟩ := hbound
+  have habsσ : |σ| = 1 := by rcases hσ with h | h <;> simp [h]
+  set X1 : ℝ := max X0 1 with hX1
+  set K : ℝ := X1 ^ (3 / 2 : ℝ) with hK
+  have hK0 : 0 ≤ K := Real.rpow_nonneg (le_trans zero_le_one (le_max_right _ _)) _
+  have hone : ∀ x : ℝ, 1 < x → σ * reader k x ≤ max C K * x ^ e := by
+    intro x hx
+    have hx0 : 0 < x := by linarith
+    have hxe : 1 ≤ x ^ e := Real.one_le_rpow hx.le he.le
+    rcases le_or_gt X0 x with hX | hX
+    · have h1' := hC x hX
+      have hp : 0 < x ^ (-((k : ℝ) + 1 / 2)) := Real.rpow_pos_of_pos hx0 _
+      calc σ * reader k x = (σ * errK k x) * x ^ (-((k : ℝ) + 1 / 2)) := by unfold reader; ring
+        _ ≤ (C * x ^ ((k : ℝ) + 1 / 2 + e)) * x ^ (-((k : ℝ) + 1 / 2)) :=
+            mul_le_mul_of_nonneg_right h1' hp.le
+        _ = C * x ^ e := by
+            rw [mul_assoc, ← Real.rpow_add hx0]
+            congr 2
+            ring
+        _ ≤ max C K * x ^ e := mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)
+    · have hxX1 : x ≤ X1 := le_trans hX.le (le_max_left _ _)
+      calc σ * reader k x ≤ |σ * reader k x| := le_abs_self _
+        _ = |reader k x| := by rw [abs_mul, habsσ, one_mul]
+        _ ≤ x ^ (3 / 2 : ℝ) := abs_reader_le k hx.le
+        _ ≤ K := Real.rpow_le_rpow hx0.le hxX1 (by norm_num)
+        _ ≤ K * x ^ e := le_mul_of_one_le_right hK0 hxe
+        _ ≤ max C K * x ^ e := mul_le_mul_of_nonneg_right (le_max_right _ _) (by linarith)
+  have hz := zetaReg_ne_zero_of_oneSided (reader k) (Dk k) (differentiable_Dk k)
+    (fun t ht => Dk_real_ne_zero k (by linarith)) (locallyIntegrableOn_reader k) 3
+    (integrableOn_tailFun_reader k) (reader_rel k) σ hσ e (max C K) he hone s hs
+  rw [zetaReg_of_ne hs1] at hz
+  exact right_ne_zero_of_mul hz
+
 /-! ### Order 1 in closed form -/
 
 /-- **The order-1 reader is the first Riesz mean**: `errK 1 x = Σ_{n ≤ x} (x − n)(Λ(n) − 1)` for `x ≥ 1`, the weight
@@ -111,6 +159,7 @@ theorem errK_one_eq {x : ℝ} (hx : 1 ≤ x) :
 
 end RH.OneSided
 
+#print axioms RH.OneSided.zeta_ne_zero_of_oneSided_exponent
 #print axioms RH.OneSided.errK_one_eq
 #print axioms RH.OneSided.reader_rel
 #print axioms RH.OneSided.riemannHypothesis_of_oneSided_riesz

@@ -16,3 +16,5 @@ if [ "$1" = "--deps" ]; then
 fi
 lake env sh -c "LEAN_PATH=\$LEAN_PATH:$PWD/$B lean -o $B/$1.olean -i $B/$1.ilean $D/$1.lean" > $D/$1.out 2>&1 || { cat $D/$1.out; exit 1; }
 cat $D/$1.out
+# OneSidedWire.lean also imports the intake module FoldStep: compile it against .lake/intake_build instead
+# (after `/usr/bin/python3 scripts/intake_graph.py build`): lake env sh -c "LEAN_PATH=\$LEAN_PATH:$PWD/.lake/intake_build lean $D/OneSidedWire.lean"
