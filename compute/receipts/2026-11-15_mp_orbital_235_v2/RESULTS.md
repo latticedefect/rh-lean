@@ -47,6 +47,33 @@ member of the pair equals `Ω` (to `3·10⁻¹⁰` here) and `ω_p` is the other
 7. One spin with the orbit in the spinning plane: no exact match at `d ≥ 5`. At `d = 6` the map counts 157 of 480,000 grid
    points as stable (spins above 6.65, at the horizon, not in one window) and 4 at `d = 7`: unresolved, possibly rounding.
 
+## After the run: the half (2026-11-15, read from the stored rows of `data/results.json`; Tom: "isn't ite N-1/2 is the spin planes", "well it tells you something")
+The number of spin planes is `(N − 1)/2`: a whole number of planes in odd `N`, and a half left over in even `N` (the one
+direction with no partner; its frequency is `ω_α`). In the rows of M3:
+
+| `N` | `(N − 1)/2` | stable orbit at the extremal cell | best choice among stable orbits | its mismatch | rank |
+|---|---|---|---|---|---|
+| 5, 7, 9, 11 | 2, 3, 4, 5 | none | | | |
+| 6 | 2.5 | yes | half `ω_α` ↔ `log 2`, other plane `ω_p` ↔ `log 3`, orbit's plane `Ω` ↔ `log 5` | 0.00587 | 1 of 19 |
+| 8 | 3.5 | yes | the same | 0.0771 | 1 of 17 |
+| 10 | 4.5 | yes | the same | 0.1295 | 1 of 17 |
+| 16 | 7.5 | yes | the same | 0.2147 | 1 of 17 |
+| 24 | 11.5 | yes | the same | 0.2685 | 1 of 17 |
+
+* Only the cells with a half have stable orbits at the extremal spin, and in each of them the same assignment is the best:
+  the half carries `log 2`, the second plane `log 3`, the orbit's own plane `log 5`.
+* The mismatch is least where the slots (planes and half) number exactly three, at `N = 6`, and grows with every plane
+  added.
+* Reading (mine, formed after seeing these rows; not tested): one slot per prime, so `2, 3, 5` belong to `N = 6` and
+  `2, 3, 5, 7` to `N = 8` (three planes and a half), where the three planes would have to turn at different rates; with
+  equal spins two of the slots coincide, which this run's equal-spin row at `N = 8` cannot separate.
+* In the record this shape already exists on the lattice side (intake `plans_2026-11-11/ihara_km`, `hurwitz_wilson`,
+  `ym_dictionary`; sealed `RH.WilsonPencil`): a Wilson loop is the trace of a rotation, `2 cos` per plane and `1` for a
+  leftover axis, and each prime's term in the Weil form is `2 cos(τ log p)`. The statement that would join them, the Ihara
+  zeta as a sum of Wilson loops along closed cycles (Matsuura–Ohta (2.10)), is listed as not proved in `ihara_km/NOTES.md`.
+  No earlier reading of the prime terms as rotation planes was found (searched `dag/STATE.md`, the hints register,
+  `LIVE_PROOF.md`, the notes of the November plan folders).
+
 ## What the first run said that this one corrects
 "A horizon and stable orbits exclude each other for equal spins" is false at the extremal cells of even dimension (find 2).
 The equal-spin exact matches listed there (`1.028 a_ext` at `d = 5`, `1.285` at `d = 7, 9`) are still solutions; nearer ones
