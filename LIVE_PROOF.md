@@ -4917,3 +4917,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (`ω_α, ω_p, Ω` at `1.2985` horizon radii; exact at `1.00105 a_ext`; four dimensions: 4.5%, `1.04025`). Chance, after the run: 3.5% of random
   targets come as close at `d = 6`, 30% at `d = 4`. In every dimension the nearest exact match on a stable orbit is just above extremal, where
   the stable orbits are. Below extremal the exact matches (`d = 8, 10, 16, 24`; one spin `d = 7 … 10`) are on radially unstable orbits.
+- MIXED (`kerr_ecc_111`, receipt `compute/receipts/2026-11-15_kerr_ecc_111/`, registered 5b1d6811, script 6460144c; Tom: "why cicruclasr vs
+  ellitical? 111 direction", "The orbit's tilt"; elliptical and tilted bound orbits of four-dimensional Kerr, the tilt at the [111] angle
+  `arccos(1/√3)` in particular; all four controls pass, the frequency formulas confirmed against directly integrated geodesics to `5·10⁻¹⁰`).
+  An ellipse lowers the spin the match needs, a tilt raises it: natural order `1.04025 M` (circle, in the plane) → `1.01763 M` (eccentricity
+  0.95, still falling); at the [111] tilt `1.2256 M` (circle) → `1.1811 M`. **No bound orbit examined matches on a four-dimensional black hole**
+  (tilts to 85°, eccentricity to 0.95, six orders, both directions), and none at the ladder's spins or the golden `2/√5`. The matches on holes
+  with a horizon remain the six-dimensional ones of `mp_orbital_235_v2`.

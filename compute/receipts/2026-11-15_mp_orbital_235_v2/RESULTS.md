@@ -14,7 +14,7 @@ member of the pair equals `Ω` (to `3·10⁻¹⁰` here) and `ω_p` is the other
 2. **The extremal equal-spin cells of even dimension have stable orbits, in a band that starts at the horizon** (the first
    run could not see them: its guard cut exactly this region). The band reaches `1.71, 1.36, 1.27, 1.19, 1.16` horizon radii
    at `d = 6, 8, 10, 16, 24`. Odd dimensions have none: at `d = 5` the radial frequency is zero at every radius, at
-   `d = 7, 9, 11` its square is negative at every radius. On the spin grid no spin below extremal has a stable orbit (the
+   `d = 7, 9, 11` its square is negative at every radius and tends to zero at the horizon. On the spin grid no spin below extremal has a stable orbit (the
    nearest grid spin is `0.983 a_ext`), so the band opens at the extremal spin or within 1.7% below it; not resolved.
 3. **The six-dimensional extremal cell comes within 0.59% of the three frequencies, on a stable orbit:** `ω_α, ω_p, Ω`
    proportional to `log 2, log 3, log 5` with mismatch `0.00587` at `r = 0.51532` (`1.2985` horizon radii). The match is
