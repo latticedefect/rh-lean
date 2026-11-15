@@ -1,0 +1,4772 @@
+{
+ "unit": "unit63",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-15 ('okay the other one got in lets get everything else in'): unit 63 files the backlog files labelled that day as holding a door or feeding one, with the files they import, as far as they compile in the plain build; the verdict table is the duplicate scan of the same day.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "file": "plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean",
+   "plan": "intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-08/dedekind gaussian: DedekindGaussian)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "file": "plans_2026-11-11/qi_chain/QiChain.lean",
+   "plan": "intake/raw/plans_2026-11-11/qi_chain/QiChain.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-11/qi chain: QiChain)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import DedekindGaussian",
+     "old": "import DedekindGaussian\n",
+     "new": "import Plans.Nov08.DedekindGaussian\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "file": "plans_2026-11-11/qi_level_four/LevelFour.lean",
+   "plan": "intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-11/qi level four: LevelFour)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import DedekindGaussian",
+     "old": "import DedekindGaussian\n",
+     "new": "import Plans.Nov08.DedekindGaussian\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "file": "plans_2026-11-11/qi_level_four/Lift.lean",
+   "plan": "intake/raw/plans_2026-11-11/qi_level_four/Lift.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-11/qi level four: Lift)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import LevelFour",
+     "old": "import LevelFour\n",
+     "new": "import Plans.Nov11.LevelFour\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov11.CheckComp",
+   "file": "plans_2026-11-11/qi_level_four/CheckComp.lean",
+   "plan": "intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean",
+   "plan_commit": "5179c876",
+   "section": "(whole file; commit 5179c876, plans 2026-11-11/qi level four: CheckComp)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "file": "plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean",
+   "plan": "intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean",
+   "plan_commit": "1b6325c2",
+   "section": "(whole file; commit 1b6325c2, plans 2026-11-11/vitali leeyang: VitaliLeeYang)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "file": "plans_2026-11-11/brandt_sites/BrandtSites.lean",
+   "plan": "intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean",
+   "plan_commit": "85a4e3cf",
+   "section": "(whole file; commit 85a4e3cf, plans 2026-11-11/brandt sites: BrandtSites)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import VitaliLeeYang",
+     "old": "import VitaliLeeYang\n",
+     "new": "import Plans.Nov11.VitaliLeeYang\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "file": "plans_2026-11-11/ihara_km/IharaKM.lean",
+   "plan": "intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean",
+   "plan_commit": "36bd3202",
+   "section": "(whole file; commit 36bd3202, plans 2026-11-11/ihara km: IharaKM)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "file": "plans_2026-11-08/connes_quadratic/Prop41.lean",
+   "plan": "intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean",
+   "plan_commit": "bd42e16f",
+   "section": "(whole file; commit bd42e16f, plans 2026-11-08/connes quadratic: Prop41)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "file": "plans_2026-11-08/connes_quadratic/ArchLevy.lean",
+   "plan": "intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(lines 1-39, 50-71, 107-599; commit b64d42b5, plans 2026-11-08/connes quadratic: ArchLevy)",
+   "preamble": "import Plans.Nov08.ConnesQuadProp41\n",
+   "spans": [
+    [
+     1,
+     39
+    ],
+    [
+     50,
+     71
+    ],
+    [
+     107,
+     599
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "file": "plans_2026-11-08/connes_quadratic/Gaps.lean",
+   "plan": "intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean",
+   "plan_commit": "bd42e16f",
+   "section": "(whole file; commit bd42e16f, plans 2026-11-08/connes quadratic: Gaps)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "file": "plans_2026-11-08/connes_quadratic/PhotonRow.lean",
+   "plan": "intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean",
+   "plan_commit": "b706eb3c",
+   "section": "(whole file; commit b706eb3c, plans 2026-11-08/connes quadratic: PhotonRow)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadHelicity",
+   "file": "plans_2026-11-08/connes_quadratic/Helicity.lean",
+   "plan": "intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean",
+   "plan_commit": "1ca0fef8",
+   "section": "(whole file; commit 1ca0fef8, plans 2026-11-08/connes quadratic: Helicity)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.KerrModeMap",
+   "file": "plans_2026-11-08/kerr_superradiance/ModeMap.lean",
+   "plan": "intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean",
+   "plan_commit": "b3115e30",
+   "section": "(whole file; commit b3115e30, plans 2026-11-08/kerr superradiance: ModeMap)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.KerrWardSpectral",
+   "file": "plans_2026-11-08/kerr_superradiance/WardSpectral.lean",
+   "plan": "intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-08/kerr superradiance: WardSpectral)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov08.HarchDischarge",
+   "file": "plans_2026-11-08/loogle_connections/HarchDischarge.lean",
+   "plan": "intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean",
+   "plan_commit": "8b655c1f",
+   "section": "(whole file; commit 8b655c1f, plans 2026-11-08/loogle connections: HarchDischarge)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "file": "plans_2026-11-07/natural_hodge/TowerLimit.lean",
+   "plan": "intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean",
+   "plan_commit": "20af1c27",
+   "section": "(whole file; commit 20af1c27, plans 2026-11-07/natural hodge: TowerLimit)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov10.WireRungs",
+   "file": "plans_2026-11-10/wire_rungs/WireRungs.lean",
+   "plan": "intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean",
+   "plan_commit": "d5336cf4",
+   "section": "(whole file; commit d5336cf4, plans 2026-11-10/wire rungs: WireRungs)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limForm_symm",
+     "old": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limForm_symm\n",
+     "new": "import Plans.Nov07.TowerLimit\n"
+    },
+    {
+     "name": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limit_hodgeHyp",
+     "old": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_limit_hodgeHyp\n",
+     "new": ""
+    },
+    {
+     "name": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_photonLim_pos",
+     "old": "import Theorems.Thm_RH_TowerLimit_BrandtSystem_photonLim_pos\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "file": "plans_2026-11-12/qi_level_five/LevelFive.lean",
+   "plan": "intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-12/qi level five: LevelFive)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import LevelFour",
+     "old": "import LevelFour\n",
+     "new": "import Plans.Nov11.LevelFour\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "file": "plans_2026-11-12/qi_level_five/Lift5.lean",
+   "plan": "intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-12/qi level five: Lift5)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import LevelFive",
+     "old": "import LevelFive\n",
+     "new": "import Plans.Nov12.LevelFive\n"
+    },
+    {
+     "name": "import Lift",
+     "old": "import Lift\n",
+     "new": "import Plans.Nov11.Lift\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.CheckComp5",
+   "file": "plans_2026-11-12/qi_level_five/CheckComp5.lean",
+   "plan": "intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean",
+   "plan_commit": "e643e325",
+   "section": "(whole file; commit e643e325, plans 2026-11-12/qi level five: CheckComp5)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import CheckComp",
+     "old": "import CheckComp\n",
+     "new": "import Plans.Nov11.CheckComp\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "file": "plans_2026-11-12/eisenstein_chain/EisensteinChain.lean",
+   "plan": "intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-12/eisenstein chain: EisensteinChain)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import QiChain",
+     "old": "import QiChain\n",
+     "new": "import Plans.Nov11.QiChain\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "file": "plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean",
+   "plan": "intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-12/odd prime two: OddPrimeTwo)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov12.TowerLimitRealisation",
+   "file": "plans_2026-11-12/tower_limit/TowerLimitRealisation.lean",
+   "plan": "intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean",
+   "plan_commit": "44ab38ed",
+   "section": "(whole file; commit 44ab38ed, plans 2026-11-12/tower limit: TowerLimitRealisation)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import TowerLimit",
+     "old": "import TowerLimit\n",
+     "new": "import Plans.Nov07.TowerLimit\n"
+    },
+    {
+     "name": "import WireRungs",
+     "old": "import WireRungs\n",
+     "new": "import Plans.Nov10.WireRungs\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "file": "plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean",
+   "plan": "intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean",
+   "plan_commit": "3b734e16",
+   "section": "(whole file; commit 3b734e16, plans 2026-11-12/weil criterion k: ChiZeroFamily)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import DedekindGaussian",
+     "old": "import DedekindGaussian\n",
+     "new": "import Plans.Nov08.DedekindGaussian\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "file": "plans_2026-11-13/levinson_step/LevinsonStep.lean",
+   "plan": "intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-13/levinson step: LevinsonStep)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import OddPrimeTwo",
+     "old": "import OddPrimeTwo\n",
+     "new": "import Plans.Nov12.OddPrimeTwo\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "file": "plans_2026-11-12/door_h3_level_two/Fourier.lean",
+   "plan": "intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean",
+   "plan_commit": "18a87634",
+   "section": "(whole file; commit 18a87634, plans 2026-11-12/door h3 level two: Fourier)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import Prop41",
+     "old": "import Prop41\n",
+     "new": "import Plans.Nov08.ConnesQuadProp41\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "file": "plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean",
+   "plan": "intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean",
+   "plan_commit": "18a87634",
+   "section": "(whole file; commit 18a87634, plans 2026-11-12/door h3 level two: LevelTwoForm)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import Fourier",
+     "old": "import Fourier\n",
+     "new": "import Plans.Nov12.Fourier\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "file": "plans_2026-11-12/door_h3_level_two/Bounds.lean",
+   "plan": "intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean",
+   "plan_commit": "18a87634",
+   "section": "(whole file; commit 18a87634, plans 2026-11-12/door h3 level two: Bounds)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import ArchLevy",
+     "old": "import ArchLevy\n",
+     "new": "import Plans.Nov08.ConnesQuadArchLevy\n"
+    },
+    {
+     "name": "import LevelTwoForm",
+     "old": "import LevelTwoForm\n",
+     "new": "import Plans.Nov12.LevelTwoForm\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "file": "plans_2026-11-14/sections/Sections.lean",
+   "plan": "intake/raw/plans_2026-11-14/sections/Sections.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-14/sections: Sections)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "file": "plans_2026-11-14/sections/SectionsGrassmann.lean",
+   "plan": "intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean",
+   "plan_commit": "08e372a9",
+   "section": "(whole file; commit 08e372a9, plans 2026-11-14/sections: SectionsGrassmann)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import Sections",
+     "old": "import Sections\n",
+     "new": "import Plans.Nov14.Sections\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "file": "plans_2026-11-14/sections/SectionsLevel.lean",
+   "plan": "intake/raw/plans_2026-11-14/sections/SectionsLevel.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-14/sections: SectionsLevel)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import SectionsGrassmann",
+     "old": "import SectionsGrassmann\n",
+     "new": "import Plans.Nov14.SectionsGrassmann\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "file": "plans_2026-11-15/wilson_cycles/WilsonCycles.lean",
+   "plan": "intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean",
+   "plan_commit": "75a7bd91",
+   "section": "(whole file; commit 75a7bd91, plans 2026-11-15/wilson cycles: WilsonCycles)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import IharaKM",
+     "old": "import IharaKM\n",
+     "new": "import Plans.Nov11.IharaKM\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "file": "plans_2026-11-15/wilson_cycles/NewtonBridge.lean",
+   "plan": "intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean",
+   "plan_commit": "8959c17e",
+   "section": "(whole file; commit 8959c17e, plans 2026-11-15/wilson cycles: NewtonBridge)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import WilsonCycles",
+     "old": "import WilsonCycles\n",
+     "new": "import Plans.Nov15.WilsonCycles\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "file": "plans_2026-11-15/wilson_cycles/GrassmannLoops.lean",
+   "plan": "intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean",
+   "plan_commit": "b64d42b5",
+   "section": "(whole file; commit b64d42b5, plans 2026-11-15/wilson cycles: GrassmannLoops)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import NewtonBridge",
+     "old": "import NewtonBridge\n",
+     "new": "import Plans.Nov15.NewtonBridge\n"
+    },
+    {
+     "name": "import SectionsLevel",
+     "old": "import SectionsLevel\n",
+     "new": "import Plans.Nov14.SectionsLevel\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "file": "plans_2026-11-15/level_joins/LevelJoins.lean",
+   "plan": "intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean",
+   "plan_commit": "88041e87",
+   "section": "(whole file; commit 88041e87, plans 2026-11-15/level joins: LevelJoins)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "import GrassmannLoops",
+     "old": "import GrassmannLoops\n",
+     "new": "import Plans.Nov15.GrassmannLoops\n"
+    },
+    {
+     "name": "import LevinsonStep",
+     "old": "import LevinsonStep\n",
+     "new": "import Plans.Nov13.LevinsonStep\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_U63_DedekindGaussian": {
+   "decls": [
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.chi4"
+    ],
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.archKernelChi"
+    ],
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.primeCombChi"
+    ],
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.weilFormChi"
+    ],
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.weilFormK"
+    ],
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.PFLevelK"
+    ],
+    [
+     "Plans.Nov08.DedekindGaussian",
+     "RH.Plans.DedekindGaussian.chiC"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of DedekindGaussian.lean need; frozen with this unit"
+  },
+  "Def_U63_QiChain": {
+   "decls": [
+    [
+     "Plans.Nov11.QiChain",
+     "RH.QiChain.GapK"
+    ],
+    [
+     "Plans.Nov11.QiChain",
+     "RH.QiChain.K3Step"
+    ],
+    [
+     "Plans.Nov11.QiChain",
+     "RH.QiChain.WeilCriterionK"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of QiChain.lean need; frozen with this unit"
+  },
+  "Def_U63_LevelFour": {
+   "decls": [
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.QK"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.KQ"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicK.noConfusion"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicK.rec"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicK"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicK.casesOn"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicK.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicK.mk"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicKW.noConfusion"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicKW.casesOn"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicKW.rec"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicKW"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicKW.mk"
+    ],
+    [
+     "Plans.Nov11.LevelFour",
+     "RH.QiLevelFour.MagicKW.mk.noConfusion"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of LevelFour.lean need; frozen with this unit"
+  },
+  "Def_U63_Lift": {
+   "decls": [
+    [
+     "Plans.Nov11.Lift",
+     "RH.QiLift.certC"
+    ],
+    [
+     "Plans.Nov11.Lift",
+     "RH.QiLift.certS"
+    ],
+    [
+     "Plans.Nov11.Lift",
+     "RH.QiLift.certD"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of Lift.lean need; frozen with this unit"
+  },
+  "Def_U63_VitaliLeeYang": {
+   "decls": [
+    [
+     "Plans.Nov11.VitaliLeeYang",
+     "YM.EveryPhase.boundedHere"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of VitaliLeeYang.lean need; frozen with this unit"
+  },
+  "Def_U63_BrandtSites": {
+   "decls": [
+    [
+     "Plans.Nov11.BrandtSites",
+     "RH.BrandtSites.certJ"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of BrandtSites.lean need; frozen with this unit"
+  },
+  "Def_U63_IharaKM": {
+   "decls": [
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.rec"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.noConfusion"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.casesOn"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.mk"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.s"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Graph.t"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Is"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.It"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.St"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.D"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Xh"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.Yh"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.En"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.J"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.W"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.A"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.zeta"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.deg"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.kmMass"
+    ],
+    [
+     "Plans.Nov11.IharaKM",
+     "RH.IharaKM.linkAd"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of IharaKM.lean need; frozen with this unit"
+  },
+  "Def_U63_ConnesQuadProp41": {
+   "decls": [
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.Ub"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.convStar"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qPt"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.psiDirac"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qDirac"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.psiDiracComb"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qDensity"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.psiDensity"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qFP"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.psiFP"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.levyW"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.archPair"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qArch"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.psiArch"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qForm"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.phiV"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.fV"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.kC"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.qWeil"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.psiWeil"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.lamWeil"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadProp41",
+     "RH.ConnesVSQuad.lamStar"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of ConnesQuadProp41.lean need; frozen with this unit"
+  },
+  "Def_U63_ConnesQuadGaps": {
+   "decls": [
+    [
+     "Plans.Nov08.ConnesQuadGaps",
+     "RH.ConnesVSQuad.volume_eq_haarAddCircle_one"
+    ],
+    [
+     "Plans.Nov08.ConnesQuadGaps",
+     "RH.ConnesVSQuad.memLp_liftIoc_one"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of ConnesQuadGaps.lean need; frozen with this unit"
+  },
+  "Def_U63_ConnesQuadHelicity": {
+   "decls": [
+    [
+     "Plans.Nov08.ConnesQuadHelicity",
+     "RH.Helicity.helicity"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of ConnesQuadHelicity.lean need; frozen with this unit"
+  },
+  "Def_U63_KerrModeMap": {
+   "decls": [
+    [
+     "Plans.Nov08.KerrModeMap",
+     "RH.KerrModeMap.omega"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of KerrModeMap.lean need; frozen with this unit"
+  },
+  "Def_U63_KerrWardSpectral": {
+   "decls": [
+    [
+     "Plans.Nov08.KerrWardSpectral",
+     "RH.WardSpectral.SpectralPositivity"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of KerrWardSpectral.lean need; frozen with this unit"
+  },
+  "Def_U63_TowerLimit": {
+   "decls": [
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.ub"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.le_ub_left"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.le_ub_right"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.rec"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.casesOn"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.noConfusion"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.mk"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.B"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.hH"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.F"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.map_map"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.G"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.f"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.Lim"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.form_indep"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairAt"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairAt_eq"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairAt_compat"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairLim"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairLim_of"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairLimLin"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.pairLimLin_compat"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.limForm"
+    ],
+    [
+     "Plans.Nov07.TowerLimit",
+     "RH.TowerLimit.BrandtSystem.photonLim"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of TowerLimit.lean need; frozen with this unit"
+  },
+  "Def_U63_LevelFive": {
+   "decls": [
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.QK5"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.KQ5"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.MagicKW5.casesOn"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.MagicKW5.noConfusion"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.MagicKW5.rec"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.MagicKW5"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.MagicKW5.mk"
+    ],
+    [
+     "Plans.Nov12.LevelFive",
+     "RH.QiLevelFive.MagicKW5.mk.noConfusion"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of LevelFive.lean need; frozen with this unit"
+  },
+  "Def_U63_Lift5": {
+   "decls": [
+    [
+     "Plans.Nov12.Lift5",
+     "RH.QiLift5.P5"
+    ],
+    [
+     "Plans.Nov12.Lift5",
+     "RH.QiLift5.certCp"
+    ],
+    [
+     "Plans.Nov12.Lift5",
+     "RH.QiLift5.certC"
+    ],
+    [
+     "Plans.Nov12.Lift5",
+     "RH.QiLift5.certS"
+    ],
+    [
+     "Plans.Nov12.Lift5",
+     "RH.QiLift5.certD"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of Lift5.lean need; frozen with this unit"
+  },
+  "Def_U63_EisensteinChain": {
+   "decls": [
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.chi3"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.archKernelChi3"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.primeCombChi3"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.weilFormChi3"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.weilFormE"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.PFLevelE"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.GapE"
+    ],
+    [
+     "Plans.Nov12.EisensteinChain",
+     "RH.EisChain.WeilCriterionE"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of EisensteinChain.lean need; frozen with this unit"
+  },
+  "Def_U63_OddPrimeTwo": {
+   "decls": [
+    [
+     "Plans.Nov12.OddPrimeTwo",
+     "RH.OddPrimeTwo.IsOddWindow"
+    ],
+    [
+     "Plans.Nov12.OddPrimeTwo",
+     "RH.OddPrimeTwo.sinTransform"
+    ],
+    [
+     "Plans.Nov12.OddPrimeTwo",
+     "RH.OddPrimeTwo.oddFormM"
+    ],
+    [
+     "Plans.Nov12.OddPrimeTwo",
+     "RH.OddPrimeTwo.anti"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of OddPrimeTwo.lean need; frozen with this unit"
+  },
+  "Def_U63_TowerLimitRealisation": {
+   "decls": [
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.LimitWindowRealisation"
+    ],
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.LimitWindowRealisation.noConfusion"
+    ],
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.LimitWindowRealisation.rec"
+    ],
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.LimitWindowRealisation.casesOn"
+    ],
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.LimitWindowRealisation.mk"
+    ],
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.LimitWindowRealisation.mk.noConfusion"
+    ],
+    [
+     "Plans.Nov12.TowerLimitRealisation",
+     "RH.TowerLimitRealisation.limitWindowRealisation_statement"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of TowerLimitRealisation.lean need; frozen with this unit"
+  },
+  "Def_U63_LevinsonStep": {
+   "decls": [
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.IsBump"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.shift"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.poleP"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.combS"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.weilS"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.cut"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.weilSB"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.StatPos"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.Cross"
+    ],
+    [
+     "Plans.Nov13.LevinsonStep",
+     "RH.LevinsonStep.OddPos"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of LevinsonStep.lean need; frozen with this unit"
+  },
+  "Def_U63_Fourier": {
+   "decls": [
+    [
+     "Plans.Nov12.Fourier",
+     "RH.DoorH3.coef"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of Fourier.lean need; frozen with this unit"
+  },
+  "Def_U63_LevelTwoForm": {
+   "decls": [
+    [
+     "Plans.Nov12.LevelTwoForm",
+     "RH.DoorH3.cArch"
+    ],
+    [
+     "Plans.Nov12.LevelTwoForm",
+     "RH.DoorH3.levyCos"
+    ],
+    [
+     "Plans.Nov12.LevelTwoForm",
+     "RH.DoorH3.poleCos"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of LevelTwoForm.lean need; frozen with this unit"
+  },
+  "Def_U63_Bounds": {
+   "decls": [
+    [
+     "Plans.Nov12.Bounds",
+     "RH.DoorH3.Cin"
+    ],
+    [
+     "Plans.Nov12.Bounds",
+     "RH.DoorH3.cosT"
+    ],
+    [
+     "Plans.Nov12.Bounds",
+     "RH.DoorH3.cinLow"
+    ],
+    [
+     "Plans.Nov12.Bounds",
+     "RH.DoorH3.cinPoly"
+    ],
+    [
+     "Plans.Nov12.Bounds",
+     "RH.DoorH3.levyHead"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of Bounds.lean need; frozen with this unit"
+  },
+  "Def_U63_Sections": {
+   "decls": [
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.sections"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.wt"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.normSq"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.FiniteNorm"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.dualK"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.mass"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.Approx"
+    ],
+    [
+     "Plans.Nov14.Sections",
+     "RH.Sections.Tame"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of Sections.lean need; frozen with this unit"
+  },
+  "Def_U63_SectionsGrassmann": {
+   "decls": [
+    [
+     "Plans.Nov14.SectionsGrassmann",
+     "RH.Sections.grass"
+    ],
+    [
+     "Plans.Nov14.SectionsGrassmann",
+     "RH.Sections.roughTail"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of SectionsGrassmann.lean need; frozen with this unit"
+  },
+  "Def_U63_SectionsLevel": {
+   "decls": [
+    [
+     "Plans.Nov14.SectionsLevel",
+     "RH.Sections.eulerDet"
+    ],
+    [
+     "Plans.Nov14.SectionsLevel",
+     "RH.Sections.primesLe"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of SectionsLevel.lean need; frozen with this unit"
+  },
+  "Def_U63_WilsonCycles": {
+   "decls": [
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.src"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.tgt"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.link"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.Follows"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.instDecidableFollows"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.Reduced"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.instDecidableReduced"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.hol"
+    ],
+    [
+     "Plans.Nov15.WilsonCycles",
+     "RH.IharaKM.loopSum"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of WilsonCycles.lean need; frozen with this unit"
+  },
+  "Def_U63_NewtonBridge": {
+   "decls": [
+    [
+     "Plans.Nov15.NewtonBridge",
+     "RH.WalkCounts.esym"
+    ],
+    [
+     "Plans.Nov15.NewtonBridge",
+     "RH.WalkCounts.newtonStep"
+    ],
+    [
+     "Plans.Nov15.NewtonBridge",
+     "RH.WalkCounts.elemList"
+    ],
+    [
+     "Plans.Nov15.NewtonBridge",
+     "RH.WalkCounts.traces"
+    ],
+    [
+     "Plans.Nov15.NewtonBridge",
+     "RH.WalkCounts.esymList"
+    ],
+    [
+     "Plans.Nov15.NewtonBridge",
+     "RH.WalkCounts.walkCounts167"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of NewtonBridge.lean need; frozen with this unit"
+  },
+  "Def_U63_GrassmannLoops": {
+   "decls": [
+    [
+     "Plans.Nov15.GrassmannLoops",
+     "RH.Sections.primeDiag"
+    ],
+    [
+     "Plans.Nov15.GrassmannLoops",
+     "RH.Sections.loopKernel"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit63 node statements of GrassmannLoops.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.chi4_cases",
+   "rh": "RH.Plans.DedekindGaussian.chi4_cases",
+   "id": "RH_Plans_DedekindGaussian_chi4_cases"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.chi4_two",
+   "rh": "RH.Plans.DedekindGaussian.chi4_two",
+   "id": "RH_Plans_DedekindGaussian_chi4_two"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.chi4_three",
+   "rh": "RH.Plans.DedekindGaussian.chi4_three",
+   "id": "RH_Plans_DedekindGaussian_chi4_three"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.weightK_nonneg",
+   "rh": "RH.Plans.DedekindGaussian.weightK_nonneg",
+   "id": "RH_Plans_DedekindGaussian_weightK_nonneg"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.primeComb_add_primeCombChi",
+   "rh": "RH.Plans.DedekindGaussian.primeComb_add_primeCombChi",
+   "id": "RH_Plans_DedekindGaussian_primeComb_add_primeCombChi"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.primeCombChi_three",
+   "rh": "RH.Plans.DedekindGaussian.primeCombChi_three",
+   "id": "RH_Plans_DedekindGaussian_primeCombChi_three"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.weilFormK_three",
+   "rh": "RH.Plans.DedekindGaussian.weilFormK_three",
+   "id": "RH_Plans_DedekindGaussian_weilFormK_three"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.digamma_sub_digamma_one_sub",
+   "rh": "RH.Plans.DedekindGaussian.digamma_sub_digamma_one_sub",
+   "id": "RH_Plans_DedekindGaussian_digamma_sub_digamma_one_sub"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.re_cot_quarter",
+   "rh": "RH.Plans.DedekindGaussian.re_cot_quarter",
+   "id": "RH_Plans_DedekindGaussian_re_cot_quarter"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.re_digamma_three_quarters_sub_one_quarter",
+   "rh": "RH.Plans.DedekindGaussian.re_digamma_three_quarters_sub_one_quarter",
+   "id": "RH_Plans_DedekindGaussian_re_digamma_three_quarters_sub_one_quarter"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.archKernelChi_sub_archKernel",
+   "rh": "RH.Plans.DedekindGaussian.archKernelChi_sub_archKernel",
+   "id": "RH_Plans_DedekindGaussian_archKernelChi_sub_archKernel"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero",
+   "rh": "RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero",
+   "id": "RH_Plans_DedekindGaussian_riemannHypothesis_of_dedekindGaussian_ne_zero"
+  },
+  {
+   "module": "Plans.Nov08.DedekindGaussian",
+   "src": "RH.Plans.DedekindGaussian.LFunction_chiC_one_ne_zero",
+   "rh": "RH.Plans.DedekindGaussian.LFunction_chiC_one_ne_zero",
+   "id": "RH_Plans_DedekindGaussian_LFunction_chiC_one_ne_zero"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.primeCombChi_eq_of_le",
+   "rh": "RH.QiChain.primeCombChi_eq_of_le",
+   "id": "RH_QiChain_primeCombChi_eq_of_le"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.weilFormK_eq_of_le",
+   "rh": "RH.QiChain.weilFormK_eq_of_le",
+   "id": "RH_QiChain_weilFormK_eq_of_le"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.pfLevelK_mono",
+   "rh": "RH.QiChain.pfLevelK_mono",
+   "id": "RH_QiChain_pfLevelK_mono"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.primeComb_three",
+   "rh": "RH.QiChain.primeComb_three",
+   "id": "RH_QiChain_primeComb_three"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.integrable_sq_window",
+   "rh": "RH.QiChain.integrable_sq_window",
+   "id": "RH_QiChain_integrable_sq_window"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.abs_autocorr_le",
+   "rh": "RH.QiChain.abs_autocorr_le",
+   "id": "RH_QiChain_abs_autocorr_le"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.weilFormK_three_ge",
+   "rh": "RH.QiChain.weilFormK_three_ge",
+   "id": "RH_QiChain_weilFormK_three_ge"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.pfLevelK_three",
+   "rh": "RH.QiChain.pfLevelK_three",
+   "id": "RH_QiChain_pfLevelK_three"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.gapK_three",
+   "rh": "RH.QiChain.gapK_three",
+   "id": "RH_QiChain_gapK_three"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.pfLevelK_of_gapK",
+   "rh": "RH.QiChain.pfLevelK_of_gapK",
+   "id": "RH_QiChain_pfLevelK_of_gapK"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.pfLevelK_succ_of_K3",
+   "rh": "RH.QiChain.pfLevelK_succ_of_K3",
+   "id": "RH_QiChain_pfLevelK_succ_of_K3"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.thesisRH_of_pfLevelK",
+   "rh": "RH.QiChain.thesisRH_of_pfLevelK",
+   "id": "RH_QiChain_thesisRH_of_pfLevelK"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.riemannHypothesis_of_pfLevelK",
+   "rh": "RH.QiChain.riemannHypothesis_of_pfLevelK",
+   "id": "RH_QiChain_riemannHypothesis_of_pfLevelK"
+  },
+  {
+   "module": "Plans.Nov11.QiChain",
+   "src": "RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four",
+   "rh": "RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four",
+   "id": "RH_QiChain_riemannHypothesis_of_pfLevelK_ge_four"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.chi4_four",
+   "rh": "RH.QiLevelFour.chi4_four",
+   "id": "RH_QiLevelFour_chi4_four"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.primeCombK_four",
+   "rh": "RH.QiLevelFour.primeCombK_four",
+   "id": "RH_QiLevelFour_primeCombK_four"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.primeCombK_three",
+   "rh": "RH.QiLevelFour.primeCombK_three",
+   "id": "RH_QiLevelFour_primeCombK_three"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.weilFormK_eq_QK",
+   "rh": "RH.QiLevelFour.weilFormK_eq_QK",
+   "id": "RH_QiLevelFour_weilFormK_eq_QK"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.weilFormK_four",
+   "rh": "RH.QiLevelFour.weilFormK_four",
+   "id": "RH_QiLevelFour_weilFormK_four"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.weilFormK_three_eq",
+   "rh": "RH.QiLevelFour.weilFormK_three_eq",
+   "id": "RH_QiLevelFour_weilFormK_three_eq"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.pfLevelK_four_iff",
+   "rh": "RH.QiLevelFour.pfLevelK_four_iff",
+   "id": "RH_QiLevelFour_pfLevelK_four_iff"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.QK_eq_spectral",
+   "rh": "RH.QiLevelFour.QK_eq_spectral",
+   "id": "RH_QiLevelFour_QK_eq_spectral"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.integrableOn_sq_KQ",
+   "rh": "RH.QiLevelFour.integrableOn_sq_KQ",
+   "id": "RH_QiLevelFour_integrableOn_sq_KQ"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.pfLevelK_four_of_magic",
+   "rh": "RH.QiLevelFour.pfLevelK_four_of_magic",
+   "id": "RH_QiLevelFour_pfLevelK_four_of_magic"
+  },
+  {
+   "module": "Plans.Nov11.LevelFour",
+   "src": "RH.QiLevelFour.pfLevelK_four_of_magicW",
+   "rh": "RH.QiLevelFour.pfLevelK_four_of_magicW",
+   "id": "RH_QiLevelFour_pfLevelK_four_of_magicW"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.photonK_closed",
+   "rh": "RH.QiLift.photonK_closed",
+   "id": "RH_QiLift_photonK_closed"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.photonK_four",
+   "rh": "RH.QiLift.photonK_four",
+   "id": "RH_QiLift_photonK_four"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.KQ_eq",
+   "rh": "RH.QiLift.KQ_eq",
+   "id": "RH_QiLift_KQ_eq"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.log_two_bounds",
+   "rh": "RH.QiLift.log_two_bounds",
+   "id": "RH_QiLift_log_two_bounds"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.log_four_eq",
+   "rh": "RH.QiLift.log_four_eq",
+   "id": "RH_QiLift_log_four_eq"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.sqrt_two_lt",
+   "rh": "RH.QiLift.sqrt_two_lt",
+   "id": "RH_QiLift_sqrt_two_lt"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.certS_far",
+   "rh": "RH.QiLift.certS_far",
+   "id": "RH_QiLift_certS_far"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.certD_sum_abs",
+   "rh": "RH.QiLift.certD_sum_abs",
+   "id": "RH_QiLift_certD_sum_abs"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.certC_abs",
+   "rh": "RH.QiLift.certC_abs",
+   "id": "RH_QiLift_certC_abs"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.lift_tail",
+   "rh": "RH.QiLift.lift_tail",
+   "id": "RH_QiLift_lift_tail"
+  },
+  {
+   "module": "Plans.Nov11.Lift",
+   "src": "RH.QiLift.cert_lift_tail",
+   "rh": "RH.QiLift.cert_lift_tail",
+   "id": "RH_QiLift_cert_lift_tail"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "YM.EveryPhase.nearby",
+   "rh": "YM.EveryPhase.nearby",
+   "id": "YM_EveryPhase_nearby"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "YM.EveryPhase.equi_on",
+   "rh": "YM.EveryPhase.equi_on",
+   "id": "YM_EveryPhase_equi_on"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "YM.EveryPhase.propagate_limit",
+   "rh": "YM.EveryPhase.propagate_limit",
+   "id": "YM_EveryPhase_propagate_limit"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.tendstoLocallyUniformlyOn_of_vitali",
+   "rh": "RH.VitaliLeeYang.tendstoLocallyUniformlyOn_of_vitali",
+   "id": "RH_VitaliLeeYang_tendstoLocallyUniformlyOn_of_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.frequently_segment",
+   "rh": "RH.VitaliLeeYang.frequently_segment",
+   "id": "RH_VitaliLeeYang_frequently_segment"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.tendstoLocallyUniformlyOn_of_segment",
+   "rh": "RH.VitaliLeeYang.tendstoLocallyUniformlyOn_of_segment",
+   "id": "RH_VitaliLeeYang_tendstoLocallyUniformlyOn_of_segment"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.tendstoLocallyUniformly_of_segment",
+   "rh": "RH.VitaliLeeYang.tendstoLocallyUniformly_of_segment",
+   "id": "RH_VitaliLeeYang_tendstoLocallyUniformly_of_segment"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.tendstoLocallyUniformlyOn_halfPlane_of_segment",
+   "rh": "RH.VitaliLeeYang.tendstoLocallyUniformlyOn_halfPlane_of_segment",
+   "id": "RH_VitaliLeeYang_tendstoLocallyUniformlyOn_halfPlane_of_segment"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_realRooted_polynomials_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_realRooted_polynomials_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_realRooted_polynomials_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_deBruijn_sequence_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_deBruijn_sequence_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_deBruijn_sequence_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_leeYang_approximants_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_leeYang_approximants_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_leeYang_approximants_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_siteProd_approximants_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_siteProd_approximants_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_siteProd_approximants_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.xiIsLeeYangLimit_of_vitali",
+   "rh": "RH.VitaliLeeYang.xiIsLeeYangLimit_of_vitali",
+   "id": "RH_VitaliLeeYang_xiIsLeeYangLimit_of_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_leeYang_ising_approximants_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_leeYang_ising_approximants_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_leeYang_ising_approximants_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_leeYang_ising_diagonal_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_leeYang_ising_diagonal_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_leeYang_ising_diagonal_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.riemannHypothesis_of_leeYang_stages_vitali",
+   "rh": "RH.VitaliLeeYang.riemannHypothesis_of_leeYang_stages_vitali",
+   "id": "RH_VitaliLeeYang_riemannHypothesis_of_leeYang_stages_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.leaf_of_leeYang_stages_vitali",
+   "rh": "RH.VitaliLeeYang.leaf_of_leeYang_stages_vitali",
+   "id": "RH_VitaliLeeYang_leaf_of_leeYang_stages_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.rh_of_primon_stages_vitali",
+   "rh": "RH.VitaliLeeYang.rh_of_primon_stages_vitali",
+   "id": "RH_VitaliLeeYang_rh_of_primon_stages_vitali"
+  },
+  {
+   "module": "Plans.Nov11.VitaliLeeYang",
+   "src": "RH.VitaliLeeYang.riemannHypothesis_of_zeroFree_limit_vitali",
+   "rh": "RH.VitaliLeeYang.riemannHypothesis_of_zeroFree_limit_vitali",
+   "id": "RH_VitaliLeeYang_riemannHypothesis_of_zeroFree_limit_vitali"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.site_sq_le_four",
+   "rh": "RH.BrandtSites.site_sq_le_four",
+   "id": "RH_BrandtSites_site_sq_le_four"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.brandtCert_site_sq_le_four",
+   "rh": "RH.BrandtSites.brandtCert_site_sq_le_four",
+   "id": "RH_BrandtSites_brandtCert_site_sq_le_four"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.site167_sq_le_four",
+   "rh": "RH.BrandtSites.site167_sq_le_four",
+   "id": "RH_BrandtSites_site167_sq_le_four"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.rh_of_brandtCert_sites",
+   "rh": "RH.BrandtSites.rh_of_brandtCert_sites",
+   "id": "RH_BrandtSites_rh_of_brandtCert_sites"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.rh_of_brandtCert_sites_vitali",
+   "rh": "RH.BrandtSites.rh_of_brandtCert_sites_vitali",
+   "id": "RH_BrandtSites_rh_of_brandtCert_sites_vitali"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.certJ_nonneg",
+   "rh": "RH.BrandtSites.certJ_nonneg",
+   "id": "RH_BrandtSites_certJ_nonneg"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.certJ_symm",
+   "rh": "RH.BrandtSites.certJ_symm",
+   "id": "RH_BrandtSites_certJ_symm"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.rh_of_brandtCert_ferromagnets",
+   "rh": "RH.BrandtSites.rh_of_brandtCert_ferromagnets",
+   "id": "RH_BrandtSites_rh_of_brandtCert_ferromagnets"
+  },
+  {
+   "module": "Plans.Nov11.BrandtSites",
+   "src": "RH.BrandtSites.rh_of_brandtCert_ferromagnets_vitali",
+   "rh": "RH.BrandtSites.rh_of_brandtCert_ferromagnets_vitali",
+   "id": "RH_BrandtSites_rh_of_brandtCert_ferromagnets_vitali"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.Xh_mul_one_kron_apply",
+   "rh": "RH.IharaKM.Xh_mul_one_kron_apply",
+   "id": "RH_IharaKM_Xh_mul_one_kron_apply"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.Yh_mul_one_kron_apply",
+   "rh": "RH.IharaKM.Yh_mul_one_kron_apply",
+   "id": "RH_IharaKM_Yh_mul_one_kron_apply"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.It_mul_Is_transpose",
+   "rh": "RH.IharaKM.It_mul_Is_transpose",
+   "id": "RH_IharaKM_It_mul_Is_transpose"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.It_mul_It_transpose",
+   "rh": "RH.IharaKM.It_mul_It_transpose",
+   "id": "RH_IharaKM_It_mul_It_transpose"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.Is_mul_Is_transpose",
+   "rh": "RH.IharaKM.Is_mul_Is_transpose",
+   "id": "RH_IharaKM_Is_mul_Is_transpose"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.Is_mul_It_transpose",
+   "rh": "RH.IharaKM.Is_mul_It_transpose",
+   "id": "RH_IharaKM_Is_mul_It_transpose"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.one_kron_mul_transpose",
+   "rh": "RH.IharaKM.one_kron_mul_transpose",
+   "id": "RH_IharaKM_one_kron_mul_transpose"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.one_kron_transpose_mul",
+   "rh": "RH.IharaKM.one_kron_transpose_mul",
+   "id": "RH_IharaKM_one_kron_transpose_mul"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.En_mul_St_transpose",
+   "rh": "RH.IharaKM.En_mul_St_transpose",
+   "id": "RH_IharaKM_En_mul_St_transpose"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.W_ff",
+   "rh": "RH.IharaKM.W_ff",
+   "id": "RH_IharaKM_W_ff"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.W_fb",
+   "rh": "RH.IharaKM.W_fb",
+   "id": "RH_IharaKM_W_fb"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.W_bf",
+   "rh": "RH.IharaKM.W_bf",
+   "id": "RH_IharaKM_W_bf"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.W_bb",
+   "rh": "RH.IharaKM.W_bb",
+   "id": "RH_IharaKM_W_bb"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.kron_transpose_mul_Xh_apply",
+   "rh": "RH.IharaKM.kron_transpose_mul_Xh_apply",
+   "id": "RH_IharaKM_kron_transpose_mul_Xh_apply"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.kron_transpose_mul_Yh_apply",
+   "rh": "RH.IharaKM.kron_transpose_mul_Yh_apply",
+   "id": "RH_IharaKM_kron_transpose_mul_Yh_apply"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.A_apply",
+   "rh": "RH.IharaKM.A_apply",
+   "id": "RH_IharaKM_A_apply"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.incidence_transpose_mul_self",
+   "rh": "RH.IharaKM.incidence_transpose_mul_self",
+   "id": "RH_IharaKM_incidence_transpose_mul_self"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.D_eq",
+   "rh": "RH.IharaKM.D_eq",
+   "id": "RH_IharaKM_D_eq"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.Xh_mul_Yh",
+   "rh": "RH.IharaKM.Xh_mul_Yh",
+   "id": "RH_IharaKM_Xh_mul_Yh"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.Yh_mul_Xh",
+   "rh": "RH.IharaKM.Yh_mul_Xh",
+   "id": "RH_IharaKM_Yh_mul_Xh"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.J_mul_J",
+   "rh": "RH.IharaKM.J_mul_J",
+   "id": "RH_IharaKM_J_mul_J"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.J_mul_En",
+   "rh": "RH.IharaKM.J_mul_En",
+   "id": "RH_IharaKM_J_mul_En"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.det_one_sub_smul_J",
+   "rh": "RH.IharaKM.det_one_sub_smul_J",
+   "id": "RH_IharaKM_det_one_sub_smul_J"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.det_smul_one_sub_mul_comm",
+   "rh": "RH.IharaKM.det_smul_one_sub_mul_comm",
+   "id": "RH_IharaKM_det_smul_one_sub_mul_comm"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.extended_ihara",
+   "rh": "RH.IharaKM.extended_ihara",
+   "id": "RH_IharaKM_extended_ihara"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.ihara_bass",
+   "rh": "RH.IharaKM.ihara_bass",
+   "id": "RH_IharaKM_ihara_bass"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.extended_ihara_regular",
+   "rh": "RH.IharaKM.extended_ihara_regular",
+   "id": "RH_IharaKM_extended_ihara_regular"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.kmMass_sub",
+   "rh": "RH.IharaKM.kmMass_sub",
+   "id": "RH_IharaKM_kmMass_sub"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.gKM_det_eq_ihara",
+   "rh": "RH.IharaKM.gKM_det_eq_ihara",
+   "id": "RH_IharaKM_gKM_det_eq_ihara"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.gKM_det_mul_zeta",
+   "rh": "RH.IharaKM.gKM_det_mul_zeta",
+   "id": "RH_IharaKM_gKM_det_mul_zeta"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.linkAd_isUnit",
+   "rh": "RH.IharaKM.linkAd_isUnit",
+   "id": "RH_IharaKM_linkAd_isUnit"
+  },
+  {
+   "module": "Plans.Nov11.IharaKM",
+   "src": "RH.IharaKM.gKM_unitary",
+   "rh": "RH.IharaKM.gKM_unitary",
+   "id": "RH_IharaKM_gKM_unitary"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.star_mul_exp",
+   "rh": "RH.ConnesVSQuad.star_mul_exp",
+   "id": "RH_ConnesVSQuad_star_mul_exp"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integrand_pos",
+   "rh": "RH.ConnesVSQuad.integrand_pos",
+   "id": "RH_ConnesVSQuad_integrand_pos"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integrand_neg",
+   "rh": "RH.ConnesVSQuad.integrand_neg",
+   "id": "RH_ConnesVSQuad_integrand_neg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_Ub_pos",
+   "rh": "RH.ConnesVSQuad.convStar_Ub_pos",
+   "id": "RH_ConnesVSQuad_convStar_Ub_pos"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_Ub_neg",
+   "rh": "RH.ConnesVSQuad.convStar_Ub_neg",
+   "id": "RH_ConnesVSQuad_convStar_Ub_neg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_neg",
+   "rh": "RH.ConnesVSQuad.convStar_neg",
+   "id": "RH_ConnesVSQuad_convStar_neg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_Ub_off",
+   "rh": "RH.ConnesVSQuad.convStar_Ub_off",
+   "id": "RH_ConnesVSQuad_convStar_Ub_off"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_Ub_diag",
+   "rh": "RH.ConnesVSQuad.convStar_Ub_diag",
+   "id": "RH_ConnesVSQuad_convStar_Ub_diag"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.exp_arg",
+   "rh": "RH.ConnesVSQuad.exp_arg",
+   "id": "RH_ConnesVSQuad_exp_arg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_off",
+   "rh": "RH.ConnesVSQuad.qPt_off",
+   "id": "RH_ConnesVSQuad_qPt_off"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_diag",
+   "rh": "RH.ConnesVSQuad.qPt_diag",
+   "id": "RH_ConnesVSQuad_qPt_diag"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_re",
+   "rh": "RH.ConnesVSQuad.qPt_re",
+   "id": "RH_ConnesVSQuad_qPt_re"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.psiDirac_int",
+   "rh": "RH.ConnesVSQuad.psiDirac_int",
+   "id": "RH_ConnesVSQuad_psiDirac_int"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.hasDerivAt_psiDirac",
+   "rh": "RH.ConnesVSQuad.hasDerivAt_psiDirac",
+   "id": "RH_ConnesVSQuad_hasDerivAt_psiDirac"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.deriv_psiDirac_int",
+   "rh": "RH.ConnesVSQuad.deriv_psiDirac_int",
+   "id": "RH_ConnesVSQuad_deriv_psiDirac_int"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.psiDirac_neg",
+   "rh": "RH.ConnesVSQuad.psiDirac_neg",
+   "id": "RH_ConnesVSQuad_psiDirac_neg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.deriv_psiDirac_neg",
+   "rh": "RH.ConnesVSQuad.deriv_psiDirac_neg",
+   "id": "RH_ConnesVSQuad_deriv_psiDirac_neg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_off_psi",
+   "rh": "RH.ConnesVSQuad.qPt_off_psi",
+   "id": "RH_ConnesVSQuad_qPt_off_psi"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_diag_psi",
+   "rh": "RH.ConnesVSQuad.qPt_diag_psi",
+   "id": "RH_ConnesVSQuad_qPt_diag_psi"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_zero",
+   "rh": "RH.ConnesVSQuad.qPt_zero",
+   "id": "RH_ConnesVSQuad_qPt_zero"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_add",
+   "rh": "RH.ConnesVSQuad.specialQ_add",
+   "id": "RH_ConnesVSQuad_specialQ_add"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.deriv_psiDiracComb",
+   "rh": "RH.ConnesVSQuad.deriv_psiDiracComb",
+   "id": "RH_ConnesVSQuad_deriv_psiDiracComb"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_dirac",
+   "rh": "RH.ConnesVSQuad.specialQ_dirac",
+   "id": "RH_ConnesVSQuad_specialQ_dirac"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.psiDensity_eq",
+   "rh": "RH.ConnesVSQuad.psiDensity_eq",
+   "id": "RH_ConnesVSQuad_psiDensity_eq"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.continuous_psiDirac_left",
+   "rh": "RH.ConnesVSQuad.continuous_psiDirac_left",
+   "id": "RH_ConnesVSQuad_continuous_psiDirac_left"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_psiDirac_mul",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_psiDirac_mul",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_psiDirac_mul"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.hasDerivAt_psiDensity",
+   "rh": "RH.ConnesVSQuad.hasDerivAt_psiDensity",
+   "id": "RH_ConnesVSQuad_hasDerivAt_psiDensity"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_density",
+   "rh": "RH.ConnesVSQuad.specialQ_density",
+   "id": "RH_ConnesVSQuad_specialQ_density"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_continuousOn",
+   "rh": "RH.ConnesVSQuad.specialQ_continuousOn",
+   "id": "RH_ConnesVSQuad_specialQ_continuousOn"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_pole",
+   "rh": "RH.ConnesVSQuad.specialQ_pole",
+   "id": "RH_ConnesVSQuad_specialQ_pole"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_primeComb",
+   "rh": "RH.ConnesVSQuad.specialQ_primeComb",
+   "id": "RH_ConnesVSQuad_specialQ_primeComb"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_pole_primeComb",
+   "rh": "RH.ConnesVSQuad.specialQ_pole_primeComb",
+   "id": "RH_ConnesVSQuad_specialQ_pole_primeComb"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_smul",
+   "rh": "RH.ConnesVSQuad.specialQ_smul",
+   "id": "RH_ConnesVSQuad_specialQ_smul"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_congr",
+   "rh": "RH.ConnesVSQuad.specialQ_congr",
+   "id": "RH_ConnesVSQuad_specialQ_congr"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_delta",
+   "rh": "RH.ConnesVSQuad.specialQ_delta",
+   "id": "RH_ConnesVSQuad_specialQ_delta"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.aestronglyMeasurable_of_mul",
+   "rh": "RH.ConnesVSQuad.aestronglyMeasurable_of_mul",
+   "id": "RH_ConnesVSQuad_aestronglyMeasurable_of_mul"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.abs_psiDirac_sub_le",
+   "rh": "RH.ConnesVSQuad.abs_psiDirac_sub_le",
+   "id": "RH_ConnesVSQuad_abs_psiDirac_sub_le"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.abs_derivPsi_sub_le",
+   "rh": "RH.ConnesVSQuad.abs_derivPsi_sub_le",
+   "id": "RH_ConnesVSQuad_abs_derivPsi_sub_le"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_FP",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_FP",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_FP"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.hasDerivAt_psiFP",
+   "rh": "RH.ConnesVSQuad.hasDerivAt_psiFP",
+   "id": "RH_ConnesVSQuad_hasDerivAt_psiFP"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_FP",
+   "rh": "RH.ConnesVSQuad.specialQ_FP",
+   "id": "RH_ConnesVSQuad_specialQ_FP"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.abs_mul_levyW_le",
+   "rh": "RH.ConnesVSQuad.abs_mul_levyW_le",
+   "id": "RH_ConnesVSQuad_abs_mul_levyW_le"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_mul_levyW",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_mul_levyW",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_mul_levyW"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_arch",
+   "rh": "RH.ConnesVSQuad.specialQ_arch",
+   "id": "RH_ConnesVSQuad_specialQ_arch"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_weilKernel",
+   "rh": "RH.ConnesVSQuad.specialQ_weilKernel",
+   "id": "RH_ConnesVSQuad_specialQ_weilKernel"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.dotProduct_trunc",
+   "rh": "RH.ConnesVSQuad.dotProduct_trunc",
+   "id": "RH_ConnesVSQuad_dotProduct_trunc"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qForm_add",
+   "rh": "RH.ConnesVSQuad.qForm_add",
+   "id": "RH_ConnesVSQuad_qForm_add"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.phiV_zero",
+   "rh": "RH.ConnesVSQuad.phiV_zero",
+   "id": "RH_ConnesVSQuad_phiV_zero"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integrable_Ub_pos",
+   "rh": "RH.ConnesVSQuad.integrable_Ub_pos",
+   "id": "RH_ConnesVSQuad_integrable_Ub_pos"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integrable_Ub_neg",
+   "rh": "RH.ConnesVSQuad.integrable_Ub_neg",
+   "id": "RH_ConnesVSQuad_integrable_Ub_neg"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.star_fV_mul",
+   "rh": "RH.ConnesVSQuad.star_fV_mul",
+   "id": "RH_ConnesVSQuad_star_fV_mul"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_fV",
+   "rh": "RH.ConnesVSQuad.convStar_fV",
+   "id": "RH_ConnesVSQuad_convStar_fV"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.phiV_eq",
+   "rh": "RH.ConnesVSQuad.phiV_eq",
+   "id": "RH_ConnesVSQuad_phiV_eq"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.norm_convStar_le",
+   "rh": "RH.ConnesVSQuad.norm_convStar_le",
+   "id": "RH_ConnesVSQuad_norm_convStar_le"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.convStar_self_zero",
+   "rh": "RH.ConnesVSQuad.convStar_self_zero",
+   "id": "RH_ConnesVSQuad_convStar_self_zero"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integrable_normSq_fV",
+   "rh": "RH.ConnesVSQuad.integrable_normSq_fV",
+   "id": "RH_ConnesVSQuad_integrable_normSq_fV"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.abs_phiV_le",
+   "rh": "RH.ConnesVSQuad.abs_phiV_le",
+   "id": "RH_ConnesVSQuad_abs_phiV_le"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qPt_re_kC",
+   "rh": "RH.ConnesVSQuad.qPt_re_kC",
+   "id": "RH_ConnesVSQuad_qPt_re_kC"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.continuous_kC",
+   "rh": "RH.ConnesVSQuad.continuous_kC",
+   "id": "RH_ConnesVSQuad_continuous_kC"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_fun_sum",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_fun_sum",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_fun_sum"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integral_sum_sum",
+   "rh": "RH.ConnesVSQuad.integral_sum_sum",
+   "id": "RH_ConnesVSQuad_integral_sum_sum"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_density_qPt",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_density_qPt",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_density_qPt"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_FPd",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_FPd",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_FPd"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.intervalIntegrable_FP_qPt",
+   "rh": "RH.ConnesVSQuad.intervalIntegrable_FP_qPt",
+   "id": "RH_ConnesVSQuad_intervalIntegrable_FP_qPt"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qForm_qDirac",
+   "rh": "RH.ConnesVSQuad.qForm_qDirac",
+   "id": "RH_ConnesVSQuad_qForm_qDirac"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qForm_qDensity",
+   "rh": "RH.ConnesVSQuad.qForm_qDensity",
+   "id": "RH_ConnesVSQuad_qForm_qDensity"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qForm_qArch",
+   "rh": "RH.ConnesVSQuad.qForm_qArch",
+   "id": "RH_ConnesVSQuad_qForm_qArch"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.levyW_nonneg'",
+   "rh": "RH.ConnesVSQuad.levyW_nonneg'",
+   "id": "RH_ConnesVSQuad_levyW_nonneg'"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.archPair_phiV_ge",
+   "rh": "RH.ConnesVSQuad.archPair_phiV_ge",
+   "id": "RH_ConnesVSQuad_archPair_phiV_ge"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.integral_pole",
+   "rh": "RH.ConnesVSQuad.integral_pole",
+   "id": "RH_ConnesVSQuad_integral_pole"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.pole_phiV_ge",
+   "rh": "RH.ConnesVSQuad.pole_phiV_ge",
+   "id": "RH_ConnesVSQuad_pole_phiV_ge"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.primes_phiV_ge",
+   "rh": "RH.ConnesVSQuad.primes_phiV_ge",
+   "id": "RH_ConnesVSQuad_primes_phiV_ge"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.differentiableAt_psiArch",
+   "rh": "RH.ConnesVSQuad.differentiableAt_psiArch",
+   "id": "RH_ConnesVSQuad_differentiableAt_psiArch"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.differentiableAt_psiDiracComb",
+   "rh": "RH.ConnesVSQuad.differentiableAt_psiDiracComb",
+   "id": "RH_ConnesVSQuad_differentiableAt_psiDiracComb"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.specialQ_qWeil",
+   "rh": "RH.ConnesVSQuad.specialQ_qWeil",
+   "id": "RH_ConnesVSQuad_specialQ_qWeil"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.qWeil_lower",
+   "rh": "RH.ConnesVSQuad.qWeil_lower",
+   "id": "RH_ConnesVSQuad_qWeil_lower"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.rayleigh_nonempty",
+   "rh": "RH.ConnesVSQuad.rayleigh_nonempty",
+   "id": "RH_ConnesVSQuad_rayleigh_nonempty"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.rayleigh_lower",
+   "rh": "RH.ConnesVSQuad.rayleigh_lower",
+   "id": "RH_ConnesVSQuad_rayleigh_lower"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.lamWeil_le_lamStar",
+   "rh": "RH.ConnesVSQuad.lamWeil_le_lamStar",
+   "id": "RH_ConnesVSQuad_lamWeil_le_lamStar"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.H1_weil",
+   "rh": "RH.ConnesVSQuad.H1_weil",
+   "id": "RH_ConnesVSQuad_H1_weil"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadProp41",
+   "src": "RH.ConnesVSQuad.theorem_6_1_weil",
+   "rh": "RH.ConnesVSQuad.theorem_6_1_weil",
+   "id": "RH_ConnesVSQuad_theorem_6_1_weil"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.levyW_hasSum",
+   "rh": "RH.ConnesVSQuad.levyW_hasSum",
+   "id": "RH_ConnesVSQuad_levyW_hasSum"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.continuous_autocorr",
+   "rh": "RH.ConnesVSQuad.continuous_autocorr",
+   "id": "RH_ConnesVSQuad_continuous_autocorr"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.summable_levyTerm",
+   "rh": "RH.ConnesVSQuad.summable_levyTerm",
+   "id": "RH_ConnesVSQuad_summable_levyTerm"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.integrableOn_levyIntegrand",
+   "rh": "RH.ConnesVSQuad.integrableOn_levyIntegrand",
+   "id": "RH_ConnesVSQuad_integrableOn_levyIntegrand"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.tsum_lintegral_levyIntegrand_ne_top",
+   "rh": "RH.ConnesVSQuad.tsum_lintegral_levyIntegrand_ne_top",
+   "id": "RH_ConnesVSQuad_tsum_lintegral_levyIntegrand_ne_top"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.integrableOn_levyW_mul",
+   "rh": "RH.ConnesVSQuad.integrableOn_levyW_mul",
+   "id": "RH_ConnesVSQuad_integrableOn_levyW_mul"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.levyEnergy_eq_integral",
+   "rh": "RH.ConnesVSQuad.levyEnergy_eq_integral",
+   "id": "RH_ConnesVSQuad_levyEnergy_eq_integral"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.levyEnergy_eq_split",
+   "rh": "RH.ConnesVSQuad.levyEnergy_eq_split",
+   "id": "RH_ConnesVSQuad_levyEnergy_eq_split"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.arch_eq_archPair",
+   "rh": "RH.ConnesVSQuad.arch_eq_archPair",
+   "id": "RH_ConnesVSQuad_arch_eq_archPair"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.convStar_add_neg_ofReal",
+   "rh": "RH.ConnesVSQuad.convStar_add_neg_ofReal",
+   "id": "RH_ConnesVSQuad_convStar_add_neg_ofReal"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.arch_eq_archPair_convStar",
+   "rh": "RH.ConnesVSQuad.arch_eq_archPair_convStar",
+   "id": "RH_ConnesVSQuad_arch_eq_archPair_convStar"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.hasCompactSupport_autocorr",
+   "rh": "RH.ConnesVSQuad.hasCompactSupport_autocorr",
+   "id": "RH_ConnesVSQuad_hasCompactSupport_autocorr"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.poleMoment_eq_exp_pos",
+   "rh": "RH.ConnesVSQuad.poleMoment_eq_exp_pos",
+   "id": "RH_ConnesVSQuad_poleMoment_eq_exp_pos"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.poleMoment_sq",
+   "rh": "RH.ConnesVSQuad.poleMoment_sq",
+   "id": "RH_ConnesVSQuad_poleMoment_sq"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.two_poleMoment_sq",
+   "rh": "RH.ConnesVSQuad.two_poleMoment_sq",
+   "id": "RH_ConnesVSQuad_two_poleMoment_sq"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.neg_two_primeComb",
+   "rh": "RH.ConnesVSQuad.neg_two_primeComb",
+   "id": "RH_ConnesVSQuad_neg_two_primeComb"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.weilForm_eq_pairing",
+   "rh": "RH.ConnesVSQuad.weilForm_eq_pairing",
+   "id": "RH_ConnesVSQuad_weilForm_eq_pairing"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadArchLevy",
+   "src": "RH.ConnesVSQuad.weilForm_eq_pairing_convStar",
+   "rh": "RH.ConnesVSQuad.weilForm_eq_pairing_convStar",
+   "id": "RH_ConnesVSQuad_weilForm_eq_pairing_convStar"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.hk_line",
+   "rh": "RH.ConnesVSQuad.hk_line",
+   "id": "RH_ConnesVSQuad_hk_line"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.norm_hk_line_sq_le",
+   "rh": "RH.ConnesVSQuad.norm_hk_line_sq_le",
+   "id": "RH_ConnesVSQuad_norm_hk_line_sq_le"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.tendsto_hk_line",
+   "rh": "RH.ConnesVSQuad.tendsto_hk_line",
+   "id": "RH_ConnesVSQuad_tendsto_hk_line"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.tendsto_ftl2_line",
+   "rh": "RH.ConnesVSQuad.tendsto_ftl2_line",
+   "id": "RH_ConnesVSQuad_tendsto_ftl2_line"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.hU_of_ne_zero",
+   "rh": "RH.ConnesVSQuad.hU_of_ne_zero",
+   "id": "RH_ConnesVSQuad_hU_of_ne_zero"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.theorem_6_1'",
+   "rh": "RH.ConnesVSQuad.theorem_6_1'",
+   "id": "RH_ConnesVSQuad_theorem_6_1'"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.ne_zero_of_H3",
+   "rh": "RH.ConnesVSQuad.ne_zero_of_H3",
+   "id": "RH_ConnesVSQuad_ne_zero_of_H3"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.theorem_6_1''",
+   "rh": "RH.ConnesVSQuad.theorem_6_1''",
+   "id": "RH_ConnesVSQuad_theorem_6_1''"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.integral_exp_fourier",
+   "rh": "RH.ConnesVSQuad.integral_exp_fourier",
+   "id": "RH_ConnesVSQuad_integral_exp_fourier"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.memLp_conj_exp",
+   "rh": "RH.ConnesVSQuad.memLp_conj_exp",
+   "id": "RH_ConnesVSQuad_memLp_conj_exp"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.fourierCoeff_toLp_liftIoc",
+   "rh": "RH.ConnesVSQuad.fourierCoeff_toLp_liftIoc",
+   "id": "RH_ConnesVSQuad_fourierCoeff_toLp_liftIoc"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.summable_sq_of_fourierCoeffOn",
+   "rh": "RH.ConnesVSQuad.summable_sq_of_fourierCoeffOn",
+   "id": "RH_ConnesVSQuad_summable_sq_of_fourierCoeffOn"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.ftOn01_eq_ftl2",
+   "rh": "RH.ConnesVSQuad.ftOn01_eq_ftl2",
+   "id": "RH_ConnesVSQuad_ftOn01_eq_ftl2"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadGaps",
+   "src": "RH.ConnesVSQuad.theorem_6_1_L2",
+   "rh": "RH.ConnesVSQuad.theorem_6_1_L2",
+   "id": "RH_ConnesVSQuad_theorem_6_1_L2"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.heckeEig_eq_photon_iff",
+   "rh": "RH.PhotonRow.heckeEig_eq_photon_iff",
+   "id": "RH_PhotonRow_heckeEig_eq_photon_iff"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.re_of_heckeEig_eq_photon",
+   "rh": "RH.PhotonRow.re_of_heckeEig_eq_photon",
+   "id": "RH_PhotonRow_re_of_heckeEig_eq_photon"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.stripZero_heckeEig_ne_photon",
+   "rh": "RH.PhotonRow.stripZero_heckeEig_ne_photon",
+   "id": "RH_PhotonRow_stripZero_heckeEig_ne_photon"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.zetaZero_heckeEig_ne_photon",
+   "rh": "RH.PhotonRow.zetaZero_heckeEig_ne_photon",
+   "id": "RH_PhotonRow_zetaZero_heckeEig_ne_photon"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.zetaZero_heckeEig_ne_photon_nat",
+   "rh": "RH.PhotonRow.zetaZero_heckeEig_ne_photon_nat",
+   "id": "RH_PhotonRow_zetaZero_heckeEig_ne_photon_nat"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.four_not_mem_badRungs",
+   "rh": "RH.PhotonRow.four_not_mem_badRungs",
+   "id": "RH_PhotonRow_four_not_mem_badRungs"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.toep2_det",
+   "rh": "RH.PhotonRow.toep2_det",
+   "id": "RH_PhotonRow_toep2_det"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadPhotonRow",
+   "src": "RH.PhotonRow.abs_le_of_toep2_posSemidef",
+   "rh": "RH.PhotonRow.abs_le_of_toep2_posSemidef",
+   "id": "RH_PhotonRow_abs_le_of_toep2_posSemidef"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadHelicity",
+   "src": "RH.Helicity.helicity_conj",
+   "rh": "RH.Helicity.helicity_conj",
+   "id": "RH_Helicity_helicity_conj"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadHelicity",
+   "src": "RH.Helicity.helicity_one_sub",
+   "rh": "RH.Helicity.helicity_one_sub",
+   "id": "RH_Helicity_helicity_one_sub"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadHelicity",
+   "src": "RH.Helicity.helicity_one_sub_conj",
+   "rh": "RH.Helicity.helicity_one_sub_conj",
+   "id": "RH_Helicity_helicity_one_sub_conj"
+  },
+  {
+   "module": "Plans.Nov08.ConnesQuadHelicity",
+   "src": "RH.Helicity.rh_iff_no_antiAligned",
+   "rh": "RH.Helicity.rh_iff_no_antiAligned",
+   "id": "RH_Helicity_rh_iff_no_antiAligned"
+  },
+  {
+   "module": "Plans.Nov08.KerrModeMap",
+   "src": "RH.KerrModeMap.omega_im",
+   "rh": "RH.KerrModeMap.omega_im",
+   "id": "RH_KerrModeMap_omega_im"
+  },
+  {
+   "module": "Plans.Nov08.KerrModeMap",
+   "src": "RH.KerrModeMap.omega_re",
+   "rh": "RH.KerrModeMap.omega_re",
+   "id": "RH_KerrModeMap_omega_re"
+  },
+  {
+   "module": "Plans.Nov08.KerrModeMap",
+   "src": "RH.KerrModeMap.omega_real_iff",
+   "rh": "RH.KerrModeMap.omega_real_iff",
+   "id": "RH_KerrModeMap_omega_real_iff"
+  },
+  {
+   "module": "Plans.Nov08.KerrModeMap",
+   "src": "RH.KerrModeMap.omega_photon",
+   "rh": "RH.KerrModeMap.omega_photon",
+   "id": "RH_KerrModeMap_omega_photon"
+  },
+  {
+   "module": "Plans.Nov08.KerrModeMap",
+   "src": "RH.KerrModeMap.hecke_eq_cos",
+   "rh": "RH.KerrModeMap.hecke_eq_cos",
+   "id": "RH_KerrModeMap_hecke_eq_cos"
+  },
+  {
+   "module": "Plans.Nov08.KerrWardSpectral",
+   "src": "RH.WardSpectral.ward_identity",
+   "rh": "RH.WardSpectral.ward_identity",
+   "id": "RH_WardSpectral_ward_identity"
+  },
+  {
+   "module": "Plans.Nov08.KerrWardSpectral",
+   "src": "RH.WardSpectral.ward_photon",
+   "rh": "RH.WardSpectral.ward_photon",
+   "id": "RH_WardSpectral_ward_photon"
+  },
+  {
+   "module": "Plans.Nov08.KerrWardSpectral",
+   "src": "RH.WardSpectral.rh_of_spectral",
+   "rh": "RH.WardSpectral.rh_of_spectral",
+   "id": "RH_WardSpectral_rh_of_spectral"
+  },
+  {
+   "module": "Plans.Nov08.KerrWardSpectral",
+   "src": "RH.WardSpectral.spectral_of_rh",
+   "rh": "RH.WardSpectral.spectral_of_rh",
+   "id": "RH_WardSpectral_spectral_of_rh"
+  },
+  {
+   "module": "Plans.Nov08.KerrWardSpectral",
+   "src": "RH.WardSpectral.spectral_iff_rh",
+   "rh": "RH.WardSpectral.spectral_iff_rh",
+   "id": "RH_WardSpectral_spectral_iff_rh"
+  },
+  {
+   "module": "Plans.Nov08.HarchDischarge",
+   "src": "sectors_no_harch",
+   "rh": "sectors_no_harch",
+   "id": "sectors_no_harch"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.gram_quad",
+   "rh": "RH.TowerLimit.gram_quad",
+   "id": "RH_TowerLimit_gram_quad"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.pair_comb",
+   "rh": "RH.TowerLimit.pair_comb",
+   "id": "RH_TowerLimit_pair_comb"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.card_negEigen_le_one_of_hodgeHyp",
+   "rh": "RH.TowerLimit.card_negEigen_le_one_of_hodgeHyp",
+   "id": "RH_TowerLimit_card_negEigen_le_one_of_hodgeHyp"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.limForm_of",
+   "rh": "RH.TowerLimit.BrandtSystem.limForm_of",
+   "id": "RH_TowerLimit_BrandtSystem_limForm_of"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.limForm_of_level",
+   "rh": "RH.TowerLimit.BrandtSystem.limForm_of_level",
+   "id": "RH_TowerLimit_BrandtSystem_limForm_of_level"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.limForm_symm",
+   "rh": "RH.TowerLimit.BrandtSystem.limForm_symm",
+   "id": "RH_TowerLimit_BrandtSystem_limForm_symm"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.of_unitPhoton",
+   "rh": "RH.TowerLimit.BrandtSystem.of_unitPhoton",
+   "id": "RH_TowerLimit_BrandtSystem_of_unitPhoton"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.photonLim_pos",
+   "rh": "RH.TowerLimit.BrandtSystem.photonLim_pos",
+   "id": "RH_TowerLimit_BrandtSystem_photonLim_pos"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.limit_hodgeHyp",
+   "rh": "RH.TowerLimit.BrandtSystem.limit_hodgeHyp",
+   "id": "RH_TowerLimit_BrandtSystem_limit_hodgeHyp"
+  },
+  {
+   "module": "Plans.Nov07.TowerLimit",
+   "src": "RH.TowerLimit.BrandtSystem.limit_card_negEigen_le_one",
+   "rh": "RH.TowerLimit.BrandtSystem.limit_card_negEigen_le_one",
+   "id": "RH_TowerLimit_BrandtSystem_limit_card_negEigen_le_one"
+  },
+  {
+   "module": "Plans.Nov10.WireRungs",
+   "src": "RH.TowerLimit.Wire.rh_of_brandtSystem_windowMap",
+   "rh": "RH.TowerLimit.Wire.rh_of_brandtSystem_windowMap",
+   "id": "RH_TowerLimit_Wire_rh_of_brandtSystem_windowMap"
+  },
+  {
+   "module": "Plans.Nov10.WireRungs",
+   "src": "RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch",
+   "rh": "RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch",
+   "id": "RH_PencilGaps_Wire_riemannHypothesis_of_eichlerGram_sectors_no_harch"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.chi4_five",
+   "rh": "RH.QiLevelFive.chi4_five",
+   "id": "RH_QiLevelFive_chi4_five"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.vonMangoldt_four",
+   "rh": "RH.QiLevelFive.vonMangoldt_four",
+   "id": "RH_QiLevelFive_vonMangoldt_four"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.primeCombK_five",
+   "rh": "RH.QiLevelFive.primeCombK_five",
+   "id": "RH_QiLevelFive_primeCombK_five"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.weilFormK_eq_QK5",
+   "rh": "RH.QiLevelFive.weilFormK_eq_QK5",
+   "id": "RH_QiLevelFive_weilFormK_eq_QK5"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.weilFormK_five",
+   "rh": "RH.QiLevelFive.weilFormK_five",
+   "id": "RH_QiLevelFive_weilFormK_five"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.pfLevelK_five_iff",
+   "rh": "RH.QiLevelFive.pfLevelK_five_iff",
+   "id": "RH_QiLevelFive_pfLevelK_five_iff"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.integrableOn_sq_KQ_gen",
+   "rh": "RH.QiLevelFive.integrableOn_sq_KQ_gen",
+   "id": "RH_QiLevelFive_integrableOn_sq_KQ_gen"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.QK_eq_spectral_gen",
+   "rh": "RH.QiLevelFive.QK_eq_spectral_gen",
+   "id": "RH_QiLevelFive_QK_eq_spectral_gen"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.integrableOn_sq_KQ5",
+   "rh": "RH.QiLevelFive.integrableOn_sq_KQ5",
+   "id": "RH_QiLevelFive_integrableOn_sq_KQ5"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.QK5_eq_spectral",
+   "rh": "RH.QiLevelFive.QK5_eq_spectral",
+   "id": "RH_QiLevelFive_QK5_eq_spectral"
+  },
+  {
+   "module": "Plans.Nov12.LevelFive",
+   "src": "RH.QiLevelFive.pfLevelK_five_of_magicW",
+   "rh": "RH.QiLevelFive.pfLevelK_five_of_magicW",
+   "id": "RH_QiLevelFive_pfLevelK_five_of_magicW"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.log_five_eq",
+   "rh": "RH.QiLift5.log_five_eq",
+   "id": "RH_QiLift5_log_five_eq"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.log_five_bounds",
+   "rh": "RH.QiLift5.log_five_bounds",
+   "id": "RH_QiLift5_log_five_bounds"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.sqrt_five_mul_self",
+   "rh": "RH.QiLift5.sqrt_five_mul_self",
+   "id": "RH_QiLift5_sqrt_five_mul_self"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.sqrt_five_pos",
+   "rh": "RH.QiLift5.sqrt_five_pos",
+   "id": "RH_QiLift5_sqrt_five_pos"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.photonK_five",
+   "rh": "RH.QiLift5.photonK_five",
+   "id": "RH_QiLift5_photonK_five"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.KQ5_eq",
+   "rh": "RH.QiLift5.KQ5_eq",
+   "id": "RH_QiLift5_KQ5_eq"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.certC_photon",
+   "rh": "RH.QiLift5.certC_photon",
+   "id": "RH_QiLift5_certC_photon"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.certS_far",
+   "rh": "RH.QiLift5.certS_far",
+   "id": "RH_QiLift5_certS_far"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.certD_sum_abs",
+   "rh": "RH.QiLift5.certD_sum_abs",
+   "id": "RH_QiLift5_certD_sum_abs"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.certCp_abs",
+   "rh": "RH.QiLift5.certCp_abs",
+   "id": "RH_QiLift5_certCp_abs"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.lift_tail5",
+   "rh": "RH.QiLift5.lift_tail5",
+   "id": "RH_QiLift5_lift_tail5"
+  },
+  {
+   "module": "Plans.Nov12.Lift5",
+   "src": "RH.QiLift5.cert_lift_tail5",
+   "rh": "RH.QiLift5.cert_lift_tail5",
+   "id": "RH_QiLift5_cert_lift_tail5"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.archKernelChi3_sub_archKernel",
+   "rh": "RH.EisChain.archKernelChi3_sub_archKernel",
+   "id": "RH_EisChain_archKernelChi3_sub_archKernel"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.chi3_two",
+   "rh": "RH.EisChain.chi3_two",
+   "id": "RH_EisChain_chi3_two"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.weightE_nonneg",
+   "rh": "RH.EisChain.weightE_nonneg",
+   "id": "RH_EisChain_weightE_nonneg"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.primeCombChi3_eq_of_le",
+   "rh": "RH.EisChain.primeCombChi3_eq_of_le",
+   "id": "RH_EisChain_primeCombChi3_eq_of_le"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.weilFormE_eq_of_le",
+   "rh": "RH.EisChain.weilFormE_eq_of_le",
+   "id": "RH_EisChain_weilFormE_eq_of_le"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.isWindow_mono",
+   "rh": "RH.EisChain.isWindow_mono",
+   "id": "RH_EisChain_isWindow_mono"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.pfLevelE_mono",
+   "rh": "RH.EisChain.pfLevelE_mono",
+   "id": "RH_EisChain_pfLevelE_mono"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.combs_two",
+   "rh": "RH.EisChain.combs_two",
+   "id": "RH_EisChain_combs_two"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.weilFormE_two_ge",
+   "rh": "RH.EisChain.weilFormE_two_ge",
+   "id": "RH_EisChain_weilFormE_two_ge"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.gapE_le_two",
+   "rh": "RH.EisChain.gapE_le_two",
+   "id": "RH_EisChain_gapE_le_two"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.pfLevelE_le_two",
+   "rh": "RH.EisChain.pfLevelE_le_two",
+   "id": "RH_EisChain_pfLevelE_le_two"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.combs_three_cancel",
+   "rh": "RH.EisChain.combs_three_cancel",
+   "id": "RH_EisChain_combs_three_cancel"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.thesisRH_of_pfLevelE",
+   "rh": "RH.EisChain.thesisRH_of_pfLevelE",
+   "id": "RH_EisChain_thesisRH_of_pfLevelE"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.riemannHypothesis_of_pfLevelE",
+   "rh": "RH.EisChain.riemannHypothesis_of_pfLevelE",
+   "id": "RH_EisChain_riemannHypothesis_of_pfLevelE"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.riemannHypothesis_of_pfLevelE_ge_three",
+   "rh": "RH.EisChain.riemannHypothesis_of_pfLevelE_ge_three",
+   "id": "RH_EisChain_riemannHypothesis_of_pfLevelE_ge_three"
+  },
+  {
+   "module": "Plans.Nov12.EisensteinChain",
+   "src": "RH.EisChain.riemannHypothesis_of_Leta0_ne_zero",
+   "rh": "RH.EisChain.riemannHypothesis_of_Leta0_ne_zero",
+   "id": "RH_EisChain_riemannHypothesis_of_Leta0_ne_zero"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.IsOddWindow.continuous",
+   "rh": "RH.OddPrimeTwo.IsOddWindow.continuous",
+   "id": "RH_OddPrimeTwo_IsOddWindow_continuous"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.IsOddWindow.zero_of_le",
+   "rh": "RH.OddPrimeTwo.IsOddWindow.zero_of_le",
+   "id": "RH_OddPrimeTwo_IsOddWindow_zero_of_le"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.hasDerivAt_anti",
+   "rh": "RH.OddPrimeTwo.hasDerivAt_anti",
+   "id": "RH_OddPrimeTwo_hasDerivAt_anti"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.deriv_anti",
+   "rh": "RH.OddPrimeTwo.deriv_anti",
+   "id": "RH_OddPrimeTwo_deriv_anti"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.contDiff_anti",
+   "rh": "RH.OddPrimeTwo.contDiff_anti",
+   "id": "RH_OddPrimeTwo_contDiff_anti"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.integral_symm_odd",
+   "rh": "RH.OddPrimeTwo.integral_symm_odd",
+   "id": "RH_OddPrimeTwo_integral_symm_odd"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.anti_even",
+   "rh": "RH.OddPrimeTwo.anti_even",
+   "id": "RH_OddPrimeTwo_anti_even"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.anti_support",
+   "rh": "RH.OddPrimeTwo.anti_support",
+   "id": "RH_OddPrimeTwo_anti_support"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.isWindow_anti",
+   "rh": "RH.OddPrimeTwo.isWindow_anti",
+   "id": "RH_OddPrimeTwo_isWindow_anti"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.deriv_zero_of_support",
+   "rh": "RH.OddPrimeTwo.deriv_zero_of_support",
+   "id": "RH_OddPrimeTwo_deriv_zero_of_support"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.isWindow_deriv2",
+   "rh": "RH.OddPrimeTwo.isWindow_deriv2",
+   "id": "RH_OddPrimeTwo_isWindow_deriv2"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.cosTransform_deriv2",
+   "rh": "RH.OddPrimeTwo.cosTransform_deriv2",
+   "id": "RH_OddPrimeTwo_cosTransform_deriv2"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.tau_sq_mul_sq",
+   "rh": "RH.OddPrimeTwo.tau_sq_mul_sq",
+   "id": "RH_OddPrimeTwo_tau_sq_mul_sq"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.window_compact_deriv",
+   "rh": "RH.OddPrimeTwo.window_compact_deriv",
+   "id": "RH_OddPrimeTwo_window_compact_deriv"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.window_hasDerivAt",
+   "rh": "RH.OddPrimeTwo.window_hasDerivAt",
+   "id": "RH_OddPrimeTwo_window_hasDerivAt"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.window_hasDerivAt_deriv",
+   "rh": "RH.OddPrimeTwo.window_hasDerivAt_deriv",
+   "id": "RH_OddPrimeTwo_window_hasDerivAt_deriv"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.window_continuous_deriv",
+   "rh": "RH.OddPrimeTwo.window_continuous_deriv",
+   "id": "RH_OddPrimeTwo_window_continuous_deriv"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.byparts_one",
+   "rh": "RH.OddPrimeTwo.byparts_one",
+   "id": "RH_OddPrimeTwo_byparts_one"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.byparts_two",
+   "rh": "RH.OddPrimeTwo.byparts_two",
+   "id": "RH_OddPrimeTwo_byparts_two"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.autocorr_polar",
+   "rh": "RH.OddPrimeTwo.autocorr_polar",
+   "id": "RH_OddPrimeTwo_autocorr_polar"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.autocorr_deriv_far",
+   "rh": "RH.OddPrimeTwo.autocorr_deriv_far",
+   "id": "RH_OddPrimeTwo_autocorr_deriv_far"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.autocorr_deriv_spectral",
+   "rh": "RH.OddPrimeTwo.autocorr_deriv_spectral",
+   "id": "RH_OddPrimeTwo_autocorr_deriv_spectral"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.sinTransform_deriv",
+   "rh": "RH.OddPrimeTwo.sinTransform_deriv",
+   "id": "RH_OddPrimeTwo_sinTransform_deriv"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.integrableOn_tau_sq",
+   "rh": "RH.OddPrimeTwo.integrableOn_tau_sq",
+   "id": "RH_OddPrimeTwo_integrableOn_tau_sq"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.integrableOn_sq_one",
+   "rh": "RH.OddPrimeTwo.integrableOn_sq_one",
+   "id": "RH_OddPrimeTwo_integrableOn_sq_one"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.integral_deriv_sq",
+   "rh": "RH.OddPrimeTwo.integral_deriv_sq",
+   "id": "RH_OddPrimeTwo_integral_deriv_sq"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.primeComb_eleven_fifths",
+   "rh": "RH.OddPrimeTwo.primeComb_eleven_fifths",
+   "id": "RH_OddPrimeTwo_primeComb_eleven_fifths"
+  },
+  {
+   "module": "Plans.Nov12.OddPrimeTwo",
+   "src": "RH.OddPrimeTwo.oddFormM_ge_of_certificate",
+   "rh": "RH.OddPrimeTwo.oddFormM_ge_of_certificate",
+   "id": "RH_OddPrimeTwo_oddFormM_ge_of_certificate"
+  },
+  {
+   "module": "Plans.Nov12.TowerLimitRealisation",
+   "src": "RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation",
+   "rh": "RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation",
+   "id": "RH_TowerLimitRealisation_riemannHypothesis_of_limitWindowRealisation"
+  },
+  {
+   "module": "Plans.Nov12.TowerLimitRealisation",
+   "src": "RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation_wire",
+   "rh": "RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation_wire",
+   "id": "RH_TowerLimitRealisation_riemannHypothesis_of_limitWindowRealisation_wire"
+  },
+  {
+   "module": "Plans.Nov12.TowerLimitRealisation",
+   "src": "RH.TowerLimitRealisation.nonempty_hodgeRealisation_of_limitWindowRealisation",
+   "rh": "RH.TowerLimitRealisation.nonempty_hodgeRealisation_of_limitWindowRealisation",
+   "id": "RH_TowerLimitRealisation_nonempty_hodgeRealisation_of_limitWindowRealisation"
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "src": "RH.WCK.chiC_ne_one",
+   "rh": "RH.WCK.chiC_ne_one",
+   "id": "RH_WCK_chiC_ne_one"
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "src": "RH.WCK.dirichletCharacter_two_eq_one",
+   "rh": "RH.WCK.dirichletCharacter_two_eq_one",
+   "id": "RH_WCK_dirichletCharacter_two_eq_one"
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "src": "RH.WCK.chiC_isPrimitive",
+   "rh": "RH.WCK.chiC_isPrimitive",
+   "id": "RH_WCK_chiC_isPrimitive"
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "src": "RH.WCK.completedLFunction_ne_zero_of_one_le_re",
+   "rh": "RH.WCK.completedLFunction_ne_zero_of_one_le_re",
+   "id": "RH_WCK_completedLFunction_ne_zero_of_one_le_re"
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "src": "RH.WCK.lZero_re_lt_one",
+   "rh": "RH.WCK.lZero_re_lt_one",
+   "id": "RH_WCK_lZero_re_lt_one"
+  },
+  {
+   "module": "Plans.Nov12.ChiZeroFamily",
+   "src": "RH.WCK.lZero_re_pos",
+   "rh": "RH.WCK.lZero_re_pos",
+   "id": "RH_WCK_lZero_re_pos"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.continuous",
+   "rh": "RH.LevinsonStep.IsBump.continuous",
+   "id": "RH_LevinsonStep_IsBump_continuous"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.hasCompactSupport",
+   "rh": "RH.LevinsonStep.IsBump.hasCompactSupport",
+   "id": "RH_LevinsonStep_IsBump_hasCompactSupport"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.integrable_mul",
+   "rh": "RH.LevinsonStep.IsBump.integrable_mul",
+   "id": "RH_LevinsonStep_IsBump_integrable_mul"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.shift",
+   "rh": "RH.LevinsonStep.IsBump.shift",
+   "id": "RH_LevinsonStep_IsBump_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.mono",
+   "rh": "RH.LevinsonStep.IsBump.mono",
+   "id": "RH_LevinsonStep_IsBump_mono"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleP_shift",
+   "rh": "RH.LevinsonStep.poleP_shift",
+   "id": "RH_LevinsonStep_poleP_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleMoment_shift",
+   "rh": "RH.LevinsonStep.poleMoment_shift",
+   "id": "RH_LevinsonStep_poleMoment_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.autocorr_shift",
+   "rh": "RH.LevinsonStep.autocorr_shift",
+   "id": "RH_LevinsonStep_autocorr_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cosTransform_shift",
+   "rh": "RH.LevinsonStep.cosTransform_shift",
+   "id": "RH_LevinsonStep_cosTransform_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.sinTransform_shift",
+   "rh": "RH.LevinsonStep.sinTransform_shift",
+   "id": "RH_LevinsonStep_sinTransform_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.weilS_shift",
+   "rh": "RH.LevinsonStep.weilS_shift",
+   "id": "RH_LevinsonStep_weilS_shift"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleP_of_even",
+   "rh": "RH.LevinsonStep.poleP_of_even",
+   "id": "RH_LevinsonStep_poleP_of_even"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.sinTransform_of_even",
+   "rh": "RH.LevinsonStep.sinTransform_of_even",
+   "id": "RH_LevinsonStep_sinTransform_of_even"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.combS_of_window",
+   "rh": "RH.LevinsonStep.combS_of_window",
+   "id": "RH_LevinsonStep_combS_of_window"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.weilS_eq_weilForm",
+   "rh": "RH.LevinsonStep.weilS_eq_weilForm",
+   "id": "RH_LevinsonStep_weilS_eq_weilForm"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cut_contDiff",
+   "rh": "RH.LevinsonStep.cut_contDiff",
+   "id": "RH_LevinsonStep_cut_contDiff"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cut_eq_zero",
+   "rh": "RH.LevinsonStep.cut_eq_zero",
+   "id": "RH_LevinsonStep_cut_eq_zero"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cut_eq_one",
+   "rh": "RH.LevinsonStep.cut_eq_one",
+   "id": "RH_LevinsonStep_cut_eq_one"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.cut_left",
+   "rh": "RH.LevinsonStep.IsBump.cut_left",
+   "id": "RH_LevinsonStep_IsBump_cut_left"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.cut_right",
+   "rh": "RH.LevinsonStep.IsBump.cut_right",
+   "id": "RH_LevinsonStep_IsBump_cut_right"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.nonneg_add_of_cross",
+   "rh": "RH.LevinsonStep.nonneg_add_of_cross",
+   "id": "RH_LevinsonStep_nonneg_add_of_cross"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.StatPos.mono",
+   "rh": "RH.LevinsonStep.StatPos.mono",
+   "id": "RH_LevinsonStep_StatPos_mono"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.statPos_of_cross",
+   "rh": "RH.LevinsonStep.statPos_of_cross",
+   "id": "RH_LevinsonStep_statPos_of_cross"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.add",
+   "rh": "RH.LevinsonStep.IsBump.add",
+   "id": "RH_LevinsonStep_IsBump_add"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.const_mul",
+   "rh": "RH.LevinsonStep.IsBump.const_mul",
+   "id": "RH_LevinsonStep_IsBump_const_mul"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.integral_lin",
+   "rh": "RH.LevinsonStep.integral_lin",
+   "id": "RH_LevinsonStep_integral_lin"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cosTransform_lin",
+   "rh": "RH.LevinsonStep.cosTransform_lin",
+   "id": "RH_LevinsonStep_cosTransform_lin"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.sinTransform_lin",
+   "rh": "RH.LevinsonStep.sinTransform_lin",
+   "id": "RH_LevinsonStep_sinTransform_lin"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleP_lin",
+   "rh": "RH.LevinsonStep.poleP_lin",
+   "id": "RH_LevinsonStep_poleP_lin"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleMoment_lin",
+   "rh": "RH.LevinsonStep.poleMoment_lin",
+   "id": "RH_LevinsonStep_poleMoment_lin"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.ev_window",
+   "rh": "RH.LevinsonStep.IsBump.ev_window",
+   "id": "RH_LevinsonStep_IsBump_ev_window"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.od_window",
+   "rh": "RH.LevinsonStep.IsBump.od_window",
+   "id": "RH_LevinsonStep_IsBump_od_window"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cosTransform_ev",
+   "rh": "RH.LevinsonStep.cosTransform_ev",
+   "id": "RH_LevinsonStep_cosTransform_ev"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.sinTransform_od",
+   "rh": "RH.LevinsonStep.sinTransform_od",
+   "id": "RH_LevinsonStep_sinTransform_od"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.arch_integrable",
+   "rh": "RH.LevinsonStep.IsBump.arch_integrable",
+   "id": "RH_LevinsonStep_IsBump_arch_integrable"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.autocorr_far",
+   "rh": "RH.LevinsonStep.IsBump.autocorr_far",
+   "id": "RH_LevinsonStep_IsBump_autocorr_far"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.combS_eq_sum",
+   "rh": "RH.LevinsonStep.IsBump.combS_eq_sum",
+   "id": "RH_LevinsonStep_IsBump_combS_eq_sum"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.autocorr_quad",
+   "rh": "RH.LevinsonStep.autocorr_quad",
+   "id": "RH_LevinsonStep_autocorr_quad"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.weilS_quad",
+   "rh": "RH.LevinsonStep.weilS_quad",
+   "id": "RH_LevinsonStep_weilS_quad"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.weilS_add_smul",
+   "rh": "RH.LevinsonStep.weilS_add_smul",
+   "id": "RH_LevinsonStep_weilS_add_smul"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cross_of_statPos",
+   "rh": "RH.LevinsonStep.cross_of_statPos",
+   "id": "RH_LevinsonStep_cross_of_statPos"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.statPos_iff_cross",
+   "rh": "RH.LevinsonStep.statPos_iff_cross",
+   "id": "RH_LevinsonStep_statPos_iff_cross"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.weilS_neg",
+   "rh": "RH.LevinsonStep.weilS_neg",
+   "id": "RH_LevinsonStep_weilS_neg"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.ev",
+   "rh": "RH.LevinsonStep.IsBump.ev",
+   "id": "RH_LevinsonStep_IsBump_ev"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.IsBump.od",
+   "rh": "RH.LevinsonStep.IsBump.od",
+   "id": "RH_LevinsonStep_IsBump_od"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.weilS_sector",
+   "rh": "RH.LevinsonStep.weilS_sector",
+   "id": "RH_LevinsonStep_weilS_sector"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.statPos_of_sectors",
+   "rh": "RH.LevinsonStep.statPos_of_sectors",
+   "id": "RH_LevinsonStep_statPos_of_sectors"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.cosTransform_of_odd",
+   "rh": "RH.LevinsonStep.cosTransform_of_odd",
+   "id": "RH_LevinsonStep_cosTransform_of_odd"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.integral_deriv_mul_exp",
+   "rh": "RH.LevinsonStep.integral_deriv_mul_exp",
+   "id": "RH_LevinsonStep_integral_deriv_mul_exp"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleMoment_eq",
+   "rh": "RH.LevinsonStep.poleMoment_eq",
+   "id": "RH_LevinsonStep_poleMoment_eq"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleP_eq",
+   "rh": "RH.LevinsonStep.poleP_eq",
+   "id": "RH_LevinsonStep_poleP_eq"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleMoment_deriv_window",
+   "rh": "RH.LevinsonStep.poleMoment_deriv_window",
+   "id": "RH_LevinsonStep_poleMoment_deriv_window"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleP_deriv_window",
+   "rh": "RH.LevinsonStep.poleP_deriv_window",
+   "id": "RH_LevinsonStep_poleP_deriv_window"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.poleMoment_deriv2_window",
+   "rh": "RH.LevinsonStep.poleMoment_deriv2_window",
+   "id": "RH_LevinsonStep_poleMoment_deriv2_window"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.stability_of_statPos",
+   "rh": "RH.LevinsonStep.stability_of_statPos",
+   "id": "RH_LevinsonStep_stability_of_statPos"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.statPos_log_nat",
+   "rh": "RH.LevinsonStep.statPos_log_nat",
+   "id": "RH_LevinsonStep_statPos_log_nat"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.statPos_all",
+   "rh": "RH.LevinsonStep.statPos_all",
+   "id": "RH_LevinsonStep_statPos_all"
+  },
+  {
+   "module": "Plans.Nov13.LevinsonStep",
+   "src": "RH.LevinsonStep.riemannHypothesis_of_cross",
+   "rh": "RH.LevinsonStep.riemannHypothesis_of_cross",
+   "id": "RH_LevinsonStep_riemannHypothesis_of_cross"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.hasSum_of_eq",
+   "rh": "RH.DoorH3.hasSum_of_eq",
+   "id": "RH_DoorH3_hasSum_of_eq"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.hasSum_conj_mul_fourierCoeffOn",
+   "rh": "RH.DoorH3.hasSum_conj_mul_fourierCoeffOn",
+   "id": "RH_DoorH3_hasSum_conj_mul_fourierCoeffOn"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.intervalIntegral_eq_integral_of_supp",
+   "rh": "RH.DoorH3.intervalIntegral_eq_integral_of_supp",
+   "id": "RH_DoorH3_intervalIntegral_eq_integral_of_supp"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.memLp_Ioc_of_bound",
+   "rh": "RH.DoorH3.memLp_Ioc_of_bound",
+   "id": "RH_DoorH3_memLp_Ioc_of_bound"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.fourierCoeffOn_shift",
+   "rh": "RH.DoorH3.fourierCoeffOn_shift",
+   "id": "RH_DoorH3_fourierCoeffOn_shift"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.hasSum_convStar_self",
+   "rh": "RH.DoorH3.hasSum_convStar_self",
+   "id": "RH_DoorH3_hasSum_convStar_self"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.coef_nonneg",
+   "rh": "RH.DoorH3.coef_nonneg",
+   "id": "RH_DoorH3_coef_nonneg"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.fV_supp",
+   "rh": "RH.DoorH3.fV_supp",
+   "id": "RH_DoorH3_fV_supp"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.fV_measurable",
+   "rh": "RH.DoorH3.fV_measurable",
+   "id": "RH_DoorH3_fV_measurable"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.fV_bound",
+   "rh": "RH.DoorH3.fV_bound",
+   "id": "RH_DoorH3_fV_bound"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.hasSum_phiV",
+   "rh": "RH.DoorH3.hasSum_phiV",
+   "id": "RH_DoorH3_hasSum_phiV"
+  },
+  {
+   "module": "Plans.Nov12.Fourier",
+   "src": "RH.DoorH3.hasSum_coef",
+   "rh": "RH.DoorH3.hasSum_coef",
+   "id": "RH_DoorH3_hasSum_coef"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.phiV_end",
+   "rh": "RH.DoorH3.phiV_end",
+   "id": "RH_DoorH3_phiV_end"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.form_two",
+   "rh": "RH.DoorH3.form_two",
+   "id": "RH_DoorH3_form_two"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.intervalIntegrable_of_bound",
+   "rh": "RH.DoorH3.intervalIntegrable_of_bound",
+   "id": "RH_DoorH3_intervalIntegrable_of_bound"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.one_sub_cos_nonneg",
+   "rh": "RH.DoorH3.one_sub_cos_nonneg",
+   "id": "RH_DoorH3_one_sub_cos_nonneg"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.intervalIntegrable_levyW_one_sub_cos",
+   "rh": "RH.DoorH3.intervalIntegrable_levyW_one_sub_cos",
+   "id": "RH_DoorH3_intervalIntegrable_levyW_one_sub_cos"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.intervalIntegrable_levyW_phiV",
+   "rh": "RH.DoorH3.intervalIntegrable_levyW_phiV",
+   "id": "RH_DoorH3_intervalIntegrable_levyW_phiV"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.hasSum_phiV_sub",
+   "rh": "RH.DoorH3.hasSum_phiV_sub",
+   "id": "RH_DoorH3_hasSum_phiV_sub"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.coef_summable",
+   "rh": "RH.DoorH3.coef_summable",
+   "id": "RH_DoorH3_coef_summable"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.summable_coef_mul",
+   "rh": "RH.DoorH3.summable_coef_mul",
+   "id": "RH_DoorH3_summable_coef_mul"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.levy_ge",
+   "rh": "RH.DoorH3.levy_ge",
+   "id": "RH_DoorH3_levy_ge"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.hasSum_pole",
+   "rh": "RH.DoorH3.hasSum_pole",
+   "id": "RH_DoorH3_hasSum_pole"
+  },
+  {
+   "module": "Plans.Nov12.LevelTwoForm",
+   "src": "RH.DoorH3.form_two_ge",
+   "rh": "RH.DoorH3.form_two_ge",
+   "id": "RH_DoorH3_form_two_ge"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.levyW_eq",
+   "rh": "RH.DoorH3.levyW_eq",
+   "id": "RH_DoorH3_levyW_eq"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.sinh_le_poly",
+   "rh": "RH.DoorH3.sinh_le_poly",
+   "id": "RH_DoorH3_sinh_le_poly"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.poly_le_sinh",
+   "rh": "RH.DoorH3.poly_le_sinh",
+   "id": "RH_DoorH3_poly_le_sinh"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.levyW_ge",
+   "rh": "RH.DoorH3.levyW_ge",
+   "id": "RH_DoorH3_levyW_ge"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.levyW_le",
+   "rh": "RH.DoorH3.levyW_le",
+   "id": "RH_DoorH3_levyW_le"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.abs_one_sub_cos_div_le",
+   "rh": "RH.DoorH3.abs_one_sub_cos_div_le",
+   "id": "RH_DoorH3_abs_one_sub_cos_div_le"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.intervalIntegrable_cin",
+   "rh": "RH.DoorH3.intervalIntegrable_cin",
+   "id": "RH_DoorH3_intervalIntegrable_cin"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.Cin_mono",
+   "rh": "RH.DoorH3.Cin_mono",
+   "id": "RH_DoorH3_Cin_mono"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_one_sub_cos_div",
+   "rh": "RH.DoorH3.integral_one_sub_cos_div",
+   "id": "RH_DoorH3_integral_one_sub_cos_div"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.pow_two_mul_I'",
+   "rh": "RH.DoorH3.pow_two_mul_I'",
+   "id": "RH_DoorH3_pow_two_mul_I'"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.cosT_eq_re",
+   "rh": "RH.DoorH3.cosT_eq_re",
+   "id": "RH_DoorH3_cosT_eq_re"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.cosT_bound",
+   "rh": "RH.DoorH3.cosT_bound",
+   "id": "RH_DoorH3_cosT_bound"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.cosT_succ_split",
+   "rh": "RH.DoorH3.cosT_succ_split",
+   "id": "RH_DoorH3_cosT_succ_split"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.cinPoly_le",
+   "rh": "RH.DoorH3.cinPoly_le",
+   "id": "RH_DoorH3_cinPoly_le"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_cinPoly",
+   "rh": "RH.DoorH3.integral_cinPoly",
+   "id": "RH_DoorH3_integral_cinPoly"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.Cin_ge",
+   "rh": "RH.DoorH3.Cin_ge",
+   "id": "RH_DoorH3_Cin_ge"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_rho_one_sub_cos",
+   "rh": "RH.DoorH3.integral_rho_one_sub_cos",
+   "id": "RH_DoorH3_integral_rho_one_sub_cos"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.levyCos_ge",
+   "rh": "RH.DoorH3.levyCos_ge",
+   "id": "RH_DoorH3_levyCos_ge"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.poleCos_eq",
+   "rh": "RH.DoorH3.poleCos_eq",
+   "id": "RH_DoorH3_poleCos_eq"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.levyHead_le",
+   "rh": "RH.DoorH3.levyHead_le",
+   "id": "RH_DoorH3_levyHead_le"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.levyW_le_head",
+   "rh": "RH.DoorH3.levyW_le_head",
+   "id": "RH_DoorH3_levyW_le_head"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.exp_neg_half_log_two",
+   "rh": "RH.DoorH3.exp_neg_half_log_two",
+   "id": "RH_DoorH3_exp_neg_half_log_two"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_exp_Ioi_log_two",
+   "rh": "RH.DoorH3.integral_exp_Ioi_log_two",
+   "id": "RH_DoorH3_integral_exp_Ioi_log_two"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.exp_mul_log_two",
+   "rh": "RH.DoorH3.exp_mul_log_two",
+   "id": "RH_DoorH3_exp_mul_log_two"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integrableOn_exp_Ioi",
+   "rh": "RH.DoorH3.integrableOn_exp_Ioi",
+   "id": "RH_DoorH3_integrableOn_exp_Ioi"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_levyHead",
+   "rh": "RH.DoorH3.integral_levyHead",
+   "id": "RH_DoorH3_integral_levyHead"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_levyW_Ioi_ge",
+   "rh": "RH.DoorH3.integral_levyW_Ioi_ge",
+   "id": "RH_DoorH3_integral_levyW_Ioi_ge"
+  },
+  {
+   "module": "Plans.Nov12.Bounds",
+   "src": "RH.DoorH3.integral_levyW_Ioi_le",
+   "rh": "RH.DoorH3.integral_levyW_Ioi_le",
+   "id": "RH_DoorH3_integral_levyW_Ioi_le"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.mellinConvergent_dilate",
+   "rh": "RH.Sections.mellinConvergent_dilate",
+   "id": "RH_Sections_mellinConvergent_dilate"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.hasMellin_dilate_periodizedReg",
+   "rh": "RH.Sections.hasMellin_dilate_periodizedReg",
+   "id": "RH_Sections_hasMellin_dilate_periodizedReg"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.hasMellin_section_of_zeta_eq_zero",
+   "rh": "RH.Sections.hasMellin_section_of_zeta_eq_zero",
+   "id": "RH_Sections_hasMellin_section_of_zeta_eq_zero"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.wt_pos",
+   "rh": "RH.Sections.wt_pos",
+   "id": "RH_Sections_wt_pos"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.dualK_Ioc",
+   "rh": "RH.Sections.dualK_Ioc",
+   "id": "RH_Sections_dualK_Ioc"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.dualK_Ioi",
+   "rh": "RH.Sections.dualK_Ioi",
+   "id": "RH_Sections_dualK_Ioi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.integrableOn_dualK_Ioc",
+   "rh": "RH.Sections.integrableOn_dualK_Ioc",
+   "id": "RH_Sections_integrableOn_dualK_Ioc"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.integral_dualK_Ioc",
+   "rh": "RH.Sections.integral_dualK_Ioc",
+   "id": "RH_Sections_integral_dualK_Ioc"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.integrableOn_dualK_Ioi",
+   "rh": "RH.Sections.integrableOn_dualK_Ioi",
+   "id": "RH_Sections_integrableOn_dualK_Ioi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.integral_dualK_Ioi",
+   "rh": "RH.Sections.integral_dualK_Ioi",
+   "id": "RH_Sections_integral_dualK_Ioi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.integrableOn_dualK",
+   "rh": "RH.Sections.integrableOn_dualK",
+   "id": "RH_Sections_integrableOn_dualK"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.integral_dualK",
+   "rh": "RH.Sections.integral_dualK",
+   "id": "RH_Sections_integral_dualK"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.mass_pos",
+   "rh": "RH.Sections.mass_pos",
+   "id": "RH_Sections_mass_pos"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.pointwise_le",
+   "rh": "RH.Sections.pointwise_le",
+   "id": "RH_Sections_pointwise_le"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.sq_le_of_forall",
+   "rh": "RH.Sections.sq_le_of_forall",
+   "id": "RH_Sections_sq_le_of_forall"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.mellin_bound",
+   "rh": "RH.Sections.mellin_bound",
+   "id": "RH_Sections_mellin_bound"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.zeta_ne_zero_of_close",
+   "rh": "RH.Sections.zeta_ne_zero_of_close",
+   "id": "RH_Sections_zeta_ne_zero_of_close"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.zeta_ne_zero_of_approx",
+   "rh": "RH.Sections.zeta_ne_zero_of_approx",
+   "id": "RH_Sections_zeta_ne_zero_of_approx"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.riemannHypothesis_of_approx",
+   "rh": "RH.Sections.riemannHypothesis_of_approx",
+   "id": "RH_Sections_riemannHypothesis_of_approx"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.riemannHypothesis_of_approx_xi",
+   "rh": "RH.Sections.riemannHypothesis_of_approx_xi",
+   "id": "RH_Sections_riemannHypothesis_of_approx_xi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.tame_zero",
+   "rh": "RH.Sections.tame_zero",
+   "id": "RH_Sections_tame_zero"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.Tame.add",
+   "rh": "RH.Sections.Tame.add",
+   "id": "RH_Sections_Tame_add"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.Tame.smul",
+   "rh": "RH.Sections.Tame.smul",
+   "id": "RH_Sections_Tame_smul"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.Tame.dilate",
+   "rh": "RH.Sections.Tame.dilate",
+   "id": "RH_Sections_Tame_dilate"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.measurable_wt",
+   "rh": "RH.Sections.measurable_wt",
+   "id": "RH_Sections_measurable_wt"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.wt_le",
+   "rh": "RH.Sections.wt_le",
+   "id": "RH_Sections_wt_le"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.Tame.finiteNorm",
+   "rh": "RH.Sections.Tame.finiteNorm",
+   "id": "RH_Sections_Tame_finiteNorm"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.isBigO_exp_neg_mul_sq",
+   "rh": "RH.Sections.isBigO_exp_neg_mul_sq",
+   "id": "RH_Sections_isBigO_exp_neg_mul_sq"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.periodizedReg_eq",
+   "rh": "RH.Sections.periodizedReg_eq",
+   "id": "RH_Sections_periodizedReg_eq"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.tame_periodizedReg",
+   "rh": "RH.Sections.tame_periodizedReg",
+   "id": "RH_Sections_tame_periodizedReg"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.tame_xi",
+   "rh": "RH.Sections.tame_xi",
+   "id": "RH_Sections_tame_xi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.tame_of_mem_sections",
+   "rh": "RH.Sections.tame_of_mem_sections",
+   "id": "RH_Sections_tame_of_mem_sections"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.finiteNorm_section_sub_xi",
+   "rh": "RH.Sections.finiteNorm_section_sub_xi",
+   "id": "RH_Sections_finiteNorm_section_sub_xi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.zeta_ne_zero_of_section_close_xi",
+   "rh": "RH.Sections.zeta_ne_zero_of_section_close_xi",
+   "id": "RH_Sections_zeta_ne_zero_of_section_close_xi"
+  },
+  {
+   "module": "Plans.Nov14.Sections",
+   "src": "RH.Sections.riemannHypothesis_of_dist_xi",
+   "rh": "RH.Sections.riemannHypothesis_of_dist_xi",
+   "id": "RH_Sections_riemannHypothesis_of_dist_xi"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.sum_powerset_neg_one_pow_mul_prod",
+   "rh": "RH.Sections.sum_powerset_neg_one_pow_mul_prod",
+   "id": "RH_Sections_sum_powerset_neg_one_pow_mul_prod"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.sum_powerset_dvd",
+   "rh": "RH.Sections.sum_powerset_dvd",
+   "id": "RH_Sections_sum_powerset_dvd"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.xi_nonneg",
+   "rh": "RH.Sections.xi_nonneg",
+   "id": "RH_Sections_xi_nonneg"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.summable_xi",
+   "rh": "RH.Sections.summable_xi",
+   "id": "RH_Sections_summable_xi"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.periodized_mul",
+   "rh": "RH.Sections.periodized_mul",
+   "id": "RH_Sections_periodized_mul"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.grass_periodized",
+   "rh": "RH.Sections.grass_periodized",
+   "id": "RH_Sections_grass_periodized"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.grass_periodized_eq",
+   "rh": "RH.Sections.grass_periodized_eq",
+   "id": "RH_Sections_grass_periodized_eq"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.roughTail_le",
+   "rh": "RH.Sections.roughTail_le",
+   "id": "RH_Sections_roughTail_le"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.grass_poleTerm",
+   "rh": "RH.Sections.grass_poleTerm",
+   "id": "RH_Sections_grass_poleTerm"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.grass_sub",
+   "rh": "RH.Sections.grass_sub",
+   "id": "RH_Sections_grass_sub"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.grass_periodizedReg",
+   "rh": "RH.Sections.grass_periodizedReg",
+   "id": "RH_Sections_grass_periodizedReg"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.grass_mem_sections",
+   "rh": "RH.Sections.grass_mem_sections",
+   "id": "RH_Sections_grass_mem_sections"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.hasMellin_finset_sum",
+   "rh": "RH.Sections.hasMellin_finset_sum",
+   "id": "RH_Sections_hasMellin_finset_sum"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.natCast_prod_cpow",
+   "rh": "RH.Sections.natCast_prod_cpow",
+   "id": "RH_Sections_natCast_prod_cpow"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.hasMellin_grass",
+   "rh": "RH.Sections.hasMellin_grass",
+   "id": "RH_Sections_hasMellin_grass"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.hasMellin_grass_sub_xi",
+   "rh": "RH.Sections.hasMellin_grass_sub_xi",
+   "id": "RH_Sections_hasMellin_grass_sub_xi"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.euler_error_le",
+   "rh": "RH.Sections.euler_error_le",
+   "id": "RH_Sections_euler_error_le"
+  },
+  {
+   "module": "Plans.Nov14.SectionsGrassmann",
+   "src": "RH.Sections.zeta_ne_zero_of_grass_close",
+   "rh": "RH.Sections.zeta_ne_zero_of_grass_close",
+   "id": "RH_Sections_zeta_ne_zero_of_grass_close"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.prime_of_mem_primesLe",
+   "rh": "RH.Sections.prime_of_mem_primesLe",
+   "id": "RH_Sections_prime_of_mem_primesLe"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.hasMellin_grass_eulerDet",
+   "rh": "RH.Sections.hasMellin_grass_eulerDet",
+   "id": "RH_Sections_hasMellin_grass_eulerDet"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.natCast_cpow_neg_re_im",
+   "rh": "RH.Sections.natCast_cpow_neg_re_im",
+   "id": "RH_Sections_natCast_cpow_neg_re_im"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.norm_natCast_cpow_neg_lt_one",
+   "rh": "RH.Sections.norm_natCast_cpow_neg_lt_one",
+   "id": "RH_Sections_norm_natCast_cpow_neg_lt_one"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.one_sub_cpow_ne_zero",
+   "rh": "RH.Sections.one_sub_cpow_ne_zero",
+   "id": "RH_Sections_one_sub_cpow_ne_zero"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.logDeriv_eulerDet",
+   "rh": "RH.Sections.logDeriv_eulerDet",
+   "id": "RH_Sections_logDeriv_eulerDet"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.local_factor_eq",
+   "rh": "RH.Sections.local_factor_eq",
+   "id": "RH_Sections_local_factor_eq"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.Ex_eq_archKernel_sub_logDeriv",
+   "rh": "RH.Sections.Ex_eq_archKernel_sub_logDeriv",
+   "id": "RH_Sections_Ex_eq_archKernel_sub_logDeriv"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.pfLevel_of_grass_completion",
+   "rh": "RH.Sections.pfLevel_of_grass_completion",
+   "id": "RH_Sections_pfLevel_of_grass_completion"
+  },
+  {
+   "module": "Plans.Nov14.SectionsLevel",
+   "src": "RH.Sections.riemannHypothesis_of_grass_completions",
+   "rh": "RH.Sections.riemannHypothesis_of_grass_completions",
+   "id": "RH_Sections_riemannHypothesis_of_grass_completions"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.prod_ofFn_apply",
+   "rh": "RH.IharaKM.prod_ofFn_apply",
+   "id": "RH_IharaKM_prod_ofFn_apply"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.snoc_succ_cyclic",
+   "rh": "RH.IharaKM.snoc_succ_cyclic",
+   "id": "RH_IharaKM_snoc_succ_cyclic"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.snoc_zero'",
+   "rh": "RH.IharaKM.snoc_zero'",
+   "id": "RH_IharaKM_snoc_zero'"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.trace_prod_ofFn",
+   "rh": "RH.IharaKM.trace_prod_ofFn",
+   "id": "RH_IharaKM_trace_prod_ofFn"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.trace_pow_succ",
+   "rh": "RH.IharaKM.trace_pow_succ",
+   "id": "RH_IharaKM_trace_pow_succ"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.derivative_det",
+   "rh": "RH.IharaKM.derivative_det",
+   "id": "RH_IharaKM_derivative_det"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.map_derivative_one_sub",
+   "rh": "RH.IharaKM.map_derivative_one_sub",
+   "id": "RH_IharaKM_map_derivative_one_sub"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.derivative_charpolyRev",
+   "rh": "RH.IharaKM.derivative_charpolyRev",
+   "id": "RH_IharaKM_derivative_charpolyRev"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.trace_map_C_pow",
+   "rh": "RH.IharaKM.trace_map_C_pow",
+   "id": "RH_IharaKM_trace_map_C_pow"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.charpolyRev_logDeriv",
+   "rh": "RH.IharaKM.charpolyRev_logDeriv",
+   "id": "RH_IharaKM_charpolyRev_logDeriv"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.charpolyRev_newton",
+   "rh": "RH.IharaKM.charpolyRev_newton",
+   "id": "RH_IharaKM_charpolyRev_newton"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.W_apply",
+   "rh": "RH.IharaKM.W_apply",
+   "id": "RH_IharaKM_W_apply"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.trace_W_pow",
+   "rh": "RH.IharaKM.trace_W_pow",
+   "id": "RH_IharaKM_trace_W_pow"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.eval_charpolyRev_W",
+   "rh": "RH.IharaKM.eval_charpolyRev_W",
+   "id": "RH_IharaKM_eval_charpolyRev_W"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.zeta_eq_inv_eval",
+   "rh": "RH.IharaKM.zeta_eq_inv_eval",
+   "id": "RH_IharaKM_zeta_eq_inv_eval"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.cycle_expansion",
+   "rh": "RH.IharaKM.cycle_expansion",
+   "id": "RH_IharaKM_cycle_expansion"
+  },
+  {
+   "module": "Plans.Nov15.WilsonCycles",
+   "src": "RH.IharaKM.cycle_expansion_coeff",
+   "rh": "RH.IharaKM.cycle_expansion_coeff",
+   "id": "RH_IharaKM_cycle_expansion_coeff"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.esym_zero",
+   "rh": "RH.WalkCounts.esym_zero",
+   "id": "RH_WalkCounts_esym_zero"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.esym_card",
+   "rh": "RH.WalkCounts.esym_card",
+   "id": "RH_WalkCounts_esym_card"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.newton_esym",
+   "rh": "RH.WalkCounts.newton_esym",
+   "id": "RH_WalkCounts_newton_esym"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.list_sum_range",
+   "rh": "RH.WalkCounts.list_sum_range",
+   "id": "RH_WalkCounts_list_sum_range"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.newtonStep_esymList",
+   "rh": "RH.WalkCounts.newtonStep_esymList",
+   "id": "RH_WalkCounts_newtonStep_esymList"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.foldl_newtonStep",
+   "rh": "RH.WalkCounts.foldl_newtonStep",
+   "id": "RH_WalkCounts_foldl_newtonStep"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.elemList_traces",
+   "rh": "RH.WalkCounts.elemList_traces",
+   "id": "RH_WalkCounts_elemList_traces"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.elemList_getLast",
+   "rh": "RH.WalkCounts.elemList_getLast",
+   "id": "RH_WalkCounts_elemList_getLast"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.det_eq_of_traces_eq",
+   "rh": "RH.WalkCounts.det_eq_of_traces_eq",
+   "id": "RH_WalkCounts_det_eq_of_traces_eq"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.elem167",
+   "rh": "RH.WalkCounts.elem167",
+   "id": "RH_WalkCounts_elem167"
+  },
+  {
+   "module": "Plans.Nov15.NewtonBridge",
+   "src": "RH.WalkCounts.det_of_walkCounts167",
+   "rh": "RH.WalkCounts.det_of_walkCounts167",
+   "id": "RH_WalkCounts_det_of_walkCounts167"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.eval_charpolyRev",
+   "rh": "RH.Sections.eval_charpolyRev",
+   "id": "RH_Sections_eval_charpolyRev"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.sum_powerset_signed_prod",
+   "rh": "RH.Sections.sum_powerset_signed_prod",
+   "id": "RH_Sections_sum_powerset_signed_prod"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.charpolyRev_diagonal",
+   "rh": "RH.Sections.charpolyRev_diagonal",
+   "id": "RH_Sections_charpolyRev_diagonal"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.esym_diagonal",
+   "rh": "RH.Sections.esym_diagonal",
+   "id": "RH_Sections_esym_diagonal"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.trace_diagonal_pow",
+   "rh": "RH.Sections.trace_diagonal_pow",
+   "id": "RH_Sections_trace_diagonal_pow"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.eulerDet_eq_det",
+   "rh": "RH.Sections.eulerDet_eq_det",
+   "id": "RH_Sections_eulerDet_eq_det"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.hasMellin_grass_det",
+   "rh": "RH.Sections.hasMellin_grass_det",
+   "id": "RH_Sections_hasMellin_grass_det"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.eulerDet_eq_eval",
+   "rh": "RH.Sections.eulerDet_eq_eval",
+   "id": "RH_Sections_eulerDet_eq_eval"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.trace_primeDiag_pow",
+   "rh": "RH.Sections.trace_primeDiag_pow",
+   "id": "RH_Sections_trace_primeDiag_pow"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.esym_primeDiag",
+   "rh": "RH.Sections.esym_primeDiag",
+   "id": "RH_Sections_esym_primeDiag"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.eulerDet_cycle_expansion",
+   "rh": "RH.Sections.eulerDet_cycle_expansion",
+   "id": "RH_Sections_eulerDet_cycle_expansion"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.eulerDet_newton",
+   "rh": "RH.Sections.eulerDet_newton",
+   "id": "RH_Sections_eulerDet_newton"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.hasSum_pow_mul_cos",
+   "rh": "RH.Sections.hasSum_pow_mul_cos",
+   "id": "RH_Sections_hasSum_pow_mul_cos"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.Ex_loops",
+   "rh": "RH.Sections.Ex_loops",
+   "id": "RH_Sections_Ex_loops"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.Ex_eq_archKernel_sub_loopKernel",
+   "rh": "RH.Sections.Ex_eq_archKernel_sub_loopKernel",
+   "id": "RH_Sections_Ex_eq_archKernel_sub_loopKernel"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.pfLevel_of_loop_completion",
+   "rh": "RH.Sections.pfLevel_of_loop_completion",
+   "id": "RH_Sections_pfLevel_of_loop_completion"
+  },
+  {
+   "module": "Plans.Nov15.GrassmannLoops",
+   "src": "RH.Sections.riemannHypothesis_of_loop_completions",
+   "rh": "RH.Sections.riemannHypothesis_of_loop_completions",
+   "id": "RH_Sections_riemannHypothesis_of_loop_completions"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.weilForm_nonneg_of_statPos",
+   "rh": "RH.LevinsonStep.weilForm_nonneg_of_statPos",
+   "id": "RH_LevinsonStep_weilForm_nonneg_of_statPos"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.pfLevel_of_statPos",
+   "rh": "RH.LevinsonStep.pfLevel_of_statPos",
+   "id": "RH_LevinsonStep_pfLevel_of_statPos"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.oddPos_of_statPos",
+   "rh": "RH.LevinsonStep.oddPos_of_statPos",
+   "id": "RH_LevinsonStep_oddPos_of_statPos"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.statPos_iff_sectors",
+   "rh": "RH.LevinsonStep.statPos_iff_sectors",
+   "id": "RH_LevinsonStep_statPos_iff_sectors"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.log_succ_sub_log_lt",
+   "rh": "RH.LevinsonStep.log_succ_sub_log_lt",
+   "id": "RH_LevinsonStep_log_succ_sub_log_lt"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.statPos_succ_iff_cross",
+   "rh": "RH.LevinsonStep.statPos_succ_iff_cross",
+   "id": "RH_LevinsonStep_statPos_succ_iff_cross"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.cross_iff_sectors",
+   "rh": "RH.LevinsonStep.cross_iff_sectors",
+   "id": "RH_LevinsonStep_cross_iff_sectors"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.pfLevel_succ_of_cross",
+   "rh": "RH.LevinsonStep.pfLevel_succ_of_cross",
+   "id": "RH_LevinsonStep_pfLevel_succ_of_cross"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.posAt_succ_of_cross",
+   "rh": "RH.LevinsonStep.posAt_succ_of_cross",
+   "id": "RH_LevinsonStep_posAt_succ_of_cross"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.LevinsonStep.crossBound_of_cross",
+   "rh": "RH.LevinsonStep.crossBound_of_cross",
+   "id": "RH_LevinsonStep_crossBound_of_cross"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.Connections.Wire.pfLevel_succ_of_crossBound",
+   "rh": "RH.Connections.Wire.pfLevel_succ_of_crossBound",
+   "id": "RH_Connections_Wire_pfLevel_succ_of_crossBound"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.Connections.Wire.crossBound_of_pfLevel_succ",
+   "rh": "RH.Connections.Wire.crossBound_of_pfLevel_succ",
+   "id": "RH_Connections_Wire_crossBound_of_pfLevel_succ"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.Connections.Wire.crossBound_of_loop_completion",
+   "rh": "RH.Connections.Wire.crossBound_of_loop_completion",
+   "id": "RH_Connections_Wire_crossBound_of_loop_completion"
+  },
+  {
+   "module": "Plans.Nov15.LevelJoins",
+   "src": "RH.Connections.Wire.riemannHypothesis_of_mixed_steps",
+   "rh": "RH.Connections.Wire.riemannHypothesis_of_mixed_steps",
+   "id": "RH_Connections_Wire_riemannHypothesis_of_mixed_steps"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {},
+ "imported_nodes": {}
+}

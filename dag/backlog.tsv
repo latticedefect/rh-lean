@@ -316,7 +316,7 @@ SEALED(unit44)	53	1	intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring
 SEALED(unit47)	7	0	intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean
 SEALED(unit47)	4	0	intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean
 SEALED(unit47)	7	0	intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean
-UNFILED(feeds a door: 15 of 27)	17	0	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
+SEALED(unit63)	17	0	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
 UNFILED(new: 11 of 11)	11	0	intake/raw/openai_knp/Dictionary.lean
 SEALED(unit49)	7	0	intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean
 SEALED(unit61)	45	0	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
@@ -331,10 +331,10 @@ UNFILED(on the map, no door)	18	0	intake/raw/plans_2026-11-07/rung_two/RungTwo.l
 UNFILED(on the map, no door)	22	0	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
 UNFILED(on the map, no door)	9	0	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
 UNFILED(on the map, no door)	13	0	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
-UNFILED(door: 3 of 54)	54	0	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
+UNFILED(door: 3 of 54; held: the vendoring step cannot rename a reference in parentheses)	54	0	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
 UNFILED(new: 7 of 7)	7	0	intake/raw/plans_2026-11-08/flip_temperature/FlipTemperature.lean
 UNFILED(in the DAG)	2	0	intake/raw/plans_2026-11-08/loogle_connections/DoorsFromSource.lean
-UNFILED(door: 1 of 1)	1	0	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
+SEALED(unit63)	1	0	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
 SEALED(unit55)	17	0	intake/raw/plans_2026-11-08/loogle_connections/Connections.lean
 SEALED(unit61)	19	0	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
 UNFILED(on the map, no door)	13	0	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
@@ -354,21 +354,21 @@ UNFILED(new: 2 of 2)	2	0	intake/raw/plans_2026-11-08/level_three/ZeroSquares.lea
 UNFILED(on the map, no door)	46	0	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
 UNFILED(new: 15 of 16)	16	0	intake/raw/plans_2026-11-08/jacobian_specZ/Divisors.lean
 UNFILED(new: 9 of 9)	9	0	intake/raw/plans_2026-11-08/jacobian_specZ/Orbits.lean
-UNFILED(door: 1 of 13)	13	0	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
-UNFILED(feeds a door: 80 of 84)	84	0	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
-UNFILED(feeds a door)	16	0	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
-UNFILED(feeds a door: 22 of 23)	26	0	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
+UNFILED(door: 1 of 13; held: a generated definition bundle does not compile, or it imports such a file)	13	0	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
+SEALED(unit63)	84	0	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
+SEALED(unit63)	16	0	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
+SEALED(unit63)	26	0	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
 UNFILED(not compiled: imports outside the repo build: RiemannHypothesis.FiniteCertificate)	1	0	intake/raw/plans_2026-11-08/level_three/band_port/Bridge.lean
 UNFILED(new: 16 of 16)	16	0	intake/raw/plans_2026-11-08/jacobian_specZ/ThetaOrbits.lean
 SEALED(unit50)	33	0	intake/raw/plans_2026-11-08/level_three/band_port/Scalars.lean
 SEALED(unit56)	62	0	intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean
-UNFILED(door: 1 of 13)	13	0	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
-UNFILED(feeds a door: 1 of 8)	8	0	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
+SEALED(unit63)	13	0	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
+SEALED(unit63)	8	0	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
 UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean
-UNFILED(door: 2 of 6)	6	0	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
-UNFILED(feeds a door: 3 of 5)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
-UNFILED(door: 2 of 5)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
-UNFILED(feeds a door: 109 of 113)	107	0	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
+SEALED(unit63)	6	0	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
+SEALED(unit63)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
+SEALED(unit63)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
+UNFILED(feeds a door: 109 of 113; held: its definitions use its own theorem (two-pass mode needed))	107	0	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
 SEALED(unit50)	3	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Ball.lean
 SEALED(unit50)	71	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Cert.lean
 SEALED(unit50)	0	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/CertData.lean
@@ -395,45 +395,45 @@ SEALED(unit58)	4	0	intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean
 SEALED(unit59)	2	0	intake/raw/plans_2026-11-10/band_level/BandLevel.lean
 SEALED(unit60)	8	0	intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean
 UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
-UNFILED(door: 7 of 9)	9	0	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
+UNFILED(door: 7 of 9; held: a generated definition bundle does not compile, or it imports such a file)	9	0	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
 SEALED(unit61)	3	0	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
-UNFILED(door: 3 of 3)	3	0	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
-UNFILED(door: 2 of 2)	2	0	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
+UNFILED(door: 3 of 3; held: the vendoring step cannot rename a reference in parentheses)	3	0	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
+SEALED(unit63)	2	0	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
 UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
-UNFILED(door: 10 of 20)	20	0	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
+SEALED(unit63)	20	0	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
 UNFILED(on the map, no door)	12	0	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
-UNFILED(on the map, no door)	32	0	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
-UNFILED(door: 6 of 16)	17	0	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean
+SEALED(unit63)	32	0	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
+UNFILED(door: 6 of 16; held: needs the Yang-Mills library)	17	0	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean
 UNFILED(on the map, no door)	13	0	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
 UNFILED(on the map, no door)	15	0	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean
 UNFILED(on the map, no door)	7	0	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
-UNFILED(door: 4 of 9)	9	0	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
-UNFILED(door: 3 of 14)	14	0	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
-UNFILED(feeds a door: 10 of 21)	11	0	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
-UNFILED(feeds a door)	11	0	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
-UNFILED(no theorems)	0	0	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
-UNFILED(feeds a door)	35	0	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
-UNFILED(feeds a door)	4	0	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
-UNFILED(door: 1 of 7)	7	0	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
+SEALED(unit63)	9	0	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
+SEALED(unit63)	14	0	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
+SEALED(unit63)	0	0	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
+UNFILED(feeds a door; held: the vendoring step missed uses of renamed theorems, or it imports such a file)	35	0	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
+UNFILED(feeds a door; held: the vendoring step missed uses of renamed theorems, or it imports such a file)	4	0	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
+UNFILED(door: 1 of 7; held: needs the generated certificate chunks)	7	0	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
 UNFILED(not compiled: not a file (a folder or a missing path))	124	0	intake/raw/plans_2026-11-11/qi_level_four/chunks
-UNFILED(feeds a door: 12 of 16)	11	0	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
-UNFILED(feeds a door)	11	0	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
-UNFILED(not compiled: imports outside the repo build: CheckComp)	0	0	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
-UNFILED(feeds a door)	9	0	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
+SEALED(unit63)	0	0	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
+UNFILED(feeds a door; held: the vendoring step missed uses of renamed theorems, or it imports such a file)	9	0	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
 UNFILED(on the map, no door)	9	0	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
-UNFILED(feeds a door)	3	0	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
-UNFILED(door: 1 of 7)	7	0	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
+UNFILED(feeds a door; held: the vendoring step missed uses of renamed theorems, or it imports such a file)	3	0	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
+UNFILED(door: 1 of 7; held: needs the generated certificate chunks)	7	0	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
 UNFILED(not compiled: not a file (a folder or a missing path))	166	0	intake/raw/plans_2026-11-12/qi_level_five/chunks
-UNFILED(door: 2 of 5)	5	0	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
-UNFILED(door: 4 of 16)	9	0	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
-UNFILED(door: 3 of 40)	40	0	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
-UNFILED(door: 2 of 10)	3	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
+UNFILED(door: 2 of 5; held: a generated definition bundle does not compile, or it imports such a file)	5	0	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
+SEALED(unit63)	9	0	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
+UNFILED(door: 3 of 40; held: a generated definition bundle does not compile, or it imports such a file)	40	0	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
+SEALED(unit63)	3	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
 UNFILED(on the map, no door)	19	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
 UNFILED(not compiled: not a file (a folder or a missing path))	4	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/PositiveExponentialSums.lean
 UNFILED(on the map, no door)	30	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
 UNFILED(on the map, no door)	6	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean
-UNFILED(feeds a door: 11 of 14)	6	0	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
-UNFILED(door: 1 of 27)	27	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean
+SEALED(unit63)	6	0	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
+UNFILED(door: 1 of 27; held: needs thesis modules)	27	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean
 UNFILED(on the map, no door)	1	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
 UNFILED(on the map, no door)	97	0	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
 UNFILED(on the map, no door)	15	0	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean
@@ -450,14 +450,14 @@ UNFILED(not compiled: imports outside the repo build: Oscillator)	13	0	intake/ra
 UNFILED(not compiled: imports outside the repo build: PolyaCasimir)	11	0	intake/raw/plans_2026-11-12/p2_theta/ThetaKernelTransform.lean
 UNFILED(not compiled: imports outside the repo build: SpherePacking.ModularForms.DimensionFormulas, SpherePacking.Modu)	12	0	intake/raw/plans_2026-11-12/p2_theta/ThetaBridge.lean
 UNFILED(not compiled: imports outside the repo build: ThetaKernelTransform, ThetaZerosLattice)	18	0	intake/raw/plans_2026-11-12/p2_theta/P2Door.lean
-UNFILED(on the map, no door)	19	0	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
-UNFILED(feeds a door: 6 of 12)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
-UNFILED(feeds a door: 3 of 12)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
-UNFILED(feeds a door: 24 of 28)	28	0	intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean
-UNFILED(feeds a door: 6 of 22)	22	0	intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean
-UNFILED(feeds a door: 30 of 32)	32	0	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
+UNFILED(on the map, no door; held: a generated definition bundle does not compile, or it imports such a file)	19	0	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
+SEALED(unit63)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
+SEALED(unit63)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
+SEALED(unit63)	28	0	intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean
+UNFILED(feeds a door: 6 of 22; held: a generated definition bundle does not compile, or it imports such a file)	22	0	intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean
+UNFILED(feeds a door: 30 of 32; held: a generated definition bundle does not compile, or it imports such a file)	32	0	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
 UNFILED(on the map, no door)	41	0	intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean
-UNFILED(feeds a door: 31 of 37)	34	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
+SEALED(unit63)	34	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
 UNFILED(not compiled: imports outside the repo build: OddPrimeTwo, OddCover)	1	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean
 UNFILED(no theorems)	0	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCertDefs.lean
 UNFILED(no theorems)	0	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCheckComp.lean
@@ -465,41 +465,41 @@ UNFILED(not compiled: imports outside the repo build: OddCheckComp)	7	0	intake/r
 UNFILED(not compiled: imports outside the repo build: OddCertDefs, OddCheckComp, OddK0)	40	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCheckSound.lean
 UNFILED(not compiled: imports outside the repo build: OddCheckSound)	7	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCoverCore.lean
 UNFILED(not compiled: imports outside the repo build: OddCoverCore, OddChunk_0_0, OddChunk_0_1)	5	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCover.lean
-UNFILED(door: 1 of 60)	52	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
-UNFILED(door: 2 of 32)	38	0	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
-UNFILED(feeds a door: 20 of 21)	21	0	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
-UNFILED(door: 2 of 9)	9	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean
+SEALED(unit63)	52	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
+UNFILED(door: 2 of 32; held: a generated definition bundle does not compile, or it imports such a file)	38	0	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
+UNFILED(feeds a door: 20 of 21; held: a generated definition bundle does not compile, or it imports such a file)	21	0	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
+UNFILED(door: 2 of 9; held: needs thesis modules)	9	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean
 UNFILED(on the map, no door)	15	0	intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean
-UNFILED(door: 6 of 35)	35	0	intake/raw/plans_2026-11-14/sections/Sections.lean
+SEALED(unit63)	35	0	intake/raw/plans_2026-11-14/sections/Sections.lean
 UNFILED(on the map, no door)	6	0	intake/raw/plans_2026-11-14/s_count/SCount.lean
-UNFILED(door: 1 of 18)	18	0	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
-UNFILED(door: 1 of 10)	10	0	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
+SEALED(unit63)	18	0	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
+SEALED(unit63)	10	0	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
 UNFILED(on the map, no door)	2	0	intake/raw/plans_2026-11-14/sections/SectionsStep.lean
 UNFILED(new: 5 of 5)	5	0	intake/raw/lattice_collab/pin/V319ShellCount.lean
 UNFILED(new: 3 of 3)	3	0	intake/raw/lattice_collab/pin/V319AtPin.lean
 UNFILED(not compiled: imports outside the repo build: CrossPairing)	3	0	intake/raw/lattice_collab/pin/SethCrossReader.lean
-UNFILED(on the map, no door)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
+SEALED(unit63)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
 SEALED(unit62)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean
 SEALED(unit62)	20	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean
 SEALED(unit62)	1	0	intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean
 SEALED(unit62)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean
-UNFILED(on the map, no door)	11	0	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
 UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedWire.lean
 SEALED(unit62)	3	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean
 SEALED(unit62)	9	0	intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean
 SEALED(unit62)	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean
 SEALED(unit62)	5	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean
-UNFILED(door: 1 of 17)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean
+SEALED(unit63)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean
 SEALED(unit62)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean
 SEALED(unit62)	8	0	intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean
 SEALED(unit62)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean
-UNFILED(door: 2 of 13)	13	0	intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean
+UNFILED(door: 2 of 13; held: imports a unit 62 module)	13	0	intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean
 UNFILED(feeds a door)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/CrossSmooth.lean
-UNFILED(door: 3 of 3)	3	0	intake/raw/plans_2026-11-15/compositions/Compositions.lean
+UNFILED(door: 3 of 3; held: a generated definition bundle does not compile, or it imports such a file)	3	0	intake/raw/plans_2026-11-15/compositions/Compositions.lean
 UNFILED(feeds a door)	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairing.lean
 UNFILED(door: 1 of 10)	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean
 UNFILED(door: 1 of 2)	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/PositivityDoor.lean
-UNFILED(door: 1 of 14)	14	0	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
+SEALED(unit63)	14	0	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
 UNFILED(door: 2 of 11)	11	0	intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean
 UNFILED(not compiled: imports outside the repo build: MultiplierCover)	13	0	intake/raw/plans_2026-11-15/one_sided_riesz/PieceTransform.lean
 UNFILED(not compiled: imports outside the repo build: PieceTransform)	8	0	intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean

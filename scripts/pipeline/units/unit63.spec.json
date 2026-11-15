@@ -51,35 +51,6 @@
    "why": "plans 2026-11-11/qi level four: CheckComp"
   },
   {
-   "module": "Plans.Nov11.CheckSound",
-   "file": "plans_2026-11-11/qi_level_four/CheckSound.lean",
-   "why": "plans 2026-11-11/qi level four: CheckSound",
-   "source_patches": [
-    {
-     "name": "import CheckComp",
-     "old": "import CheckComp\n",
-     "new": "import Plans.Nov11.CheckComp\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov11.CoverCore",
-   "file": "plans_2026-11-11/qi_level_four/CoverCore.lean",
-   "why": "plans 2026-11-11/qi level four: CoverCore",
-   "source_patches": [
-    {
-     "name": "import CheckSound",
-     "old": "import CheckSound\n",
-     "new": "import Plans.Nov11.CheckSound\n"
-    },
-    {
-     "name": "import Lift",
-     "old": "import Lift\n",
-     "new": "import Plans.Nov11.Lift\n"
-    }
-   ]
-  },
-  {
    "module": "Plans.Nov11.VitaliLeeYang",
    "file": "plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean",
    "why": "plans 2026-11-11/vitali leeyang: VitaliLeeYang"
@@ -132,11 +103,6 @@
    "why": "plans 2026-11-08/connes quadratic: Gaps"
   },
   {
-   "module": "Plans.Nov08.ConnesQuadToeplitz",
-   "file": "plans_2026-11-08/connes_quadratic/Toeplitz.lean",
-   "why": "plans 2026-11-08/connes quadratic: Toeplitz"
-  },
-  {
    "module": "Plans.Nov08.ConnesQuadPhotonRow",
    "file": "plans_2026-11-08/connes_quadratic/PhotonRow.lean",
    "why": "plans 2026-11-08/connes quadratic: PhotonRow"
@@ -145,11 +111,6 @@
    "module": "Plans.Nov08.ConnesQuadHelicity",
    "file": "plans_2026-11-08/connes_quadratic/Helicity.lean",
    "why": "plans 2026-11-08/connes quadratic: Helicity"
-  },
-  {
-   "module": "Plans.Nov08.GoldenResidue",
-   "file": "plans_2026-11-08/golden_residue/GoldenResidue.lean",
-   "why": "plans 2026-11-08/golden residue: GoldenResidue"
   },
   {
    "module": "Plans.Nov08.KerrModeMap",
@@ -167,51 +128,9 @@
    "why": "plans 2026-11-08/loogle connections: HarchDischarge"
   },
   {
-   "module": "Plans.Nov07.KerrComplexTime",
-   "file": "plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean",
-   "why": "plans 2026-11-07/kerr complex time: KerrComplexTime"
-  },
-  {
    "module": "Plans.Nov07.TowerLimit",
    "file": "plans_2026-11-07/natural_hodge/TowerLimit.lean",
    "why": "plans 2026-11-07/natural hodge: TowerLimit"
-  },
-  {
-   "module": "Plans.Nov10.WireConnes",
-   "file": "plans_2026-11-10/wire_connes/WireConnes.lean",
-   "why": "plans 2026-11-10/wire connes: WireConnes"
-  },
-  {
-   "module": "Plans.Nov10.WireKerr",
-   "file": "plans_2026-11-10/wire_kerr/WireKerr.lean",
-   "why": "plans 2026-11-10/wire kerr: WireKerr",
-   "source_patches": [
-    {
-     "name": "import Theorems.Thm_RH_KerrComplexTime_photon_rung_resonances",
-     "old": "import Theorems.Thm_RH_KerrComplexTime_photon_rung_resonances\n",
-     "new": "import Plans.Nov07.KerrComplexTime\n"
-    },
-    {
-     "name": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_corner_temperature",
-     "old": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_corner_temperature\n",
-     "new": ""
-    },
-    {
-     "name": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_resonances_inner_horizon",
-     "old": "import Theorems.Thm_RH_KerrComplexTime_rh_iff_resonances_inner_horizon\n",
-     "new": ""
-    },
-    {
-     "name": "import Theorems.Thm_RH_KerrModeMap_hecke_eq_cos",
-     "old": "import Theorems.Thm_RH_KerrModeMap_hecke_eq_cos\n",
-     "new": "import Plans.Nov08.KerrModeMap\n"
-    },
-    {
-     "name": "import Theorems.Thm_RH_KerrModeMap_omega_real_iff",
-     "old": "import Theorems.Thm_RH_KerrModeMap_omega_real_iff\n",
-     "new": ""
-    }
-   ]
   },
   {
    "module": "Plans.Nov10.WireRungs",
@@ -277,57 +196,6 @@
    ]
   },
   {
-   "module": "Plans.Nov12.CheckSound5",
-   "file": "plans_2026-11-12/qi_level_five/CheckSound5.lean",
-   "why": "plans 2026-11-12/qi level five: CheckSound5",
-   "source_patches": [
-    {
-     "name": "import CheckComp5",
-     "old": "import CheckComp5\n",
-     "new": "import Plans.Nov12.CheckComp5\n"
-    },
-    {
-     "name": "import CheckSound",
-     "old": "import CheckSound\n",
-     "new": "import Plans.Nov11.CheckSound\n"
-    },
-    {
-     "name": "import Lift5",
-     "old": "import Lift5\n",
-     "new": "import Plans.Nov12.Lift5\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov12.CoverCore5",
-   "file": "plans_2026-11-12/qi_level_five/CoverCore5.lean",
-   "why": "plans 2026-11-12/qi level five: CoverCore5",
-   "source_patches": [
-    {
-     "name": "import CheckSound5",
-     "old": "import CheckSound5\n",
-     "new": "import Plans.Nov12.CheckSound5\n"
-    },
-    {
-     "name": "import CoverCore",
-     "old": "import CoverCore\n",
-     "new": "import Plans.Nov11.CoverCore\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov12.GroundStateDoor",
-   "file": "plans_2026-11-12/ground_state_door/GroundStateDoor.lean",
-   "why": "plans 2026-11-12/ground state door: GroundStateDoor",
-   "source_patches": [
-    {
-     "name": "import WireConnes",
-     "old": "import WireConnes\n",
-     "new": "import Plans.Nov10.WireConnes\n"
-    }
-   ]
-  },
-  {
    "module": "Plans.Nov12.EisensteinChain",
    "file": "plans_2026-11-12/eisenstein_chain/EisensteinChain.lean",
    "why": "plans 2026-11-12/eisenstein chain: EisensteinChain",
@@ -336,23 +204,6 @@
      "name": "import QiChain",
      "old": "import QiChain\n",
      "new": "import Plans.Nov11.QiChain\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov12.QiGroundStateDoor",
-   "file": "plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean",
-   "why": "plans 2026-11-12/qi ground state door: QiGroundStateDoor",
-   "source_patches": [
-    {
-     "name": "import DedekindGaussian",
-     "old": "import DedekindGaussian\n",
-     "new": "import Plans.Nov08.DedekindGaussian\n"
-    },
-    {
-     "name": "import WireConnes",
-     "old": "import WireConnes\n",
-     "new": "import Plans.Nov10.WireConnes\n"
     }
    ]
   },
@@ -403,18 +254,6 @@
    ]
   },
   {
-   "module": "Plans.Nov12.Parity",
-   "file": "plans_2026-11-12/door_h3_level_two/Parity.lean",
-   "why": "plans 2026-11-12/door h3 level two: Parity",
-   "source_patches": [
-    {
-     "name": "import WireConnes",
-     "old": "import WireConnes\n",
-     "new": "import Plans.Nov10.WireConnes\n"
-    }
-   ]
-  },
-  {
    "module": "Plans.Nov12.Fourier",
    "file": "plans_2026-11-12/door_h3_level_two/Fourier.lean",
    "why": "plans 2026-11-12/door h3 level two: Fourier",
@@ -452,69 +291,6 @@
      "name": "import LevelTwoForm",
      "old": "import LevelTwoForm\n",
      "new": "import Plans.Nov12.LevelTwoForm\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov12.OddSector",
-   "file": "plans_2026-11-12/door_h3_level_two/OddSector.lean",
-   "why": "plans 2026-11-12/door h3 level two: OddSector",
-   "source_patches": [
-    {
-     "name": "import Bounds",
-     "old": "import Bounds\n",
-     "new": "import Plans.Nov12.Bounds\n"
-    },
-    {
-     "name": "import Parity",
-     "old": "import Parity\n",
-     "new": "import Plans.Nov12.Parity\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov12.Certificate",
-   "file": "plans_2026-11-12/door_h3_level_two/Certificate.lean",
-   "why": "plans 2026-11-12/door h3 level two: Certificate",
-   "source_patches": [
-    {
-     "name": "import OddSector",
-     "old": "import OddSector\n",
-     "new": "import Plans.Nov12.OddSector\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov13.OddSectorTwo",
-   "file": "plans_2026-11-13/levinson_step/OddSectorTwo.lean",
-   "why": "plans 2026-11-13/levinson step: OddSectorTwo",
-   "source_patches": [
-    {
-     "name": "import ArchLevy",
-     "old": "import ArchLevy\n",
-     "new": "import Plans.Nov08.ConnesQuadArchLevy\n"
-    },
-    {
-     "name": "import Certificate",
-     "old": "import Certificate\n",
-     "new": "import Plans.Nov12.Certificate\n"
-    },
-    {
-     "name": "import LevinsonStep",
-     "old": "import LevinsonStep\n",
-     "new": "import Plans.Nov13.LevinsonStep\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov13.CrossPairing",
-   "file": "plans_2026-11-13/levinson_step/CrossPairing.lean",
-   "why": "plans 2026-11-13/levinson step: CrossPairing",
-   "source_patches": [
-    {
-     "name": "import OddSectorTwo",
-     "old": "import OddSectorTwo\n",
-     "new": "import Plans.Nov13.OddSectorTwo\n"
     }
    ]
   },
@@ -585,23 +361,6 @@
      "name": "import SectionsLevel",
      "old": "import SectionsLevel\n",
      "new": "import Plans.Nov14.SectionsLevel\n"
-    }
-   ]
-  },
-  {
-   "module": "Plans.Nov15.Compositions",
-   "file": "plans_2026-11-15/compositions/Compositions.lean",
-   "why": "plans 2026-11-15/compositions: Compositions",
-   "source_patches": [
-    {
-     "name": "import Prop41",
-     "old": "import Prop41\n",
-     "new": "import Plans.Nov08.ConnesQuadProp41\n"
-    },
-    {
-     "name": "import WireConnes",
-     "old": "import WireConnes\n",
-     "new": "import Plans.Nov10.WireConnes\n"
     }
    ]
   },
