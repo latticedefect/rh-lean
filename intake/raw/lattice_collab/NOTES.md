@@ -261,3 +261,7 @@ in `card_latticeN_eq_240_sigma3`). That step is his Lean at his pin; its chain (
 `PhysicalLifts`) is not compiled or ported here. The count itself is proved at our pin (Lean v4.33.1, Mathlib `0df444a`),
 not at his: it uses `levelOne_weight_four_rank_one`, which his Mathlib does not have. This closes his V319 target only; it
 is structural (his scope: a replacement for a cited count) and moves none of his RH nodes.
+
+`NOTE_FOR_SETH_V319.md` (Tom: "Write the note"): the result, the change of basis, the finish on his side and what he needs
+to use it, written for Seth. Checked for it: `intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean` compiles on its own at
+our pin (`import Mathlib` only; `lake env lean`, no errors, 2026-11-15).
