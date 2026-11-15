@@ -84,5 +84,20 @@ Not built (readings, each named in `dag/STATE.md`):
 
 | `OneSidedZ.lean` | `landau_core_Z`, `ne_zero_of_oneSided_general_Z`: the same Landau step and general door for any entire `Z` with no zero at real points right of `½` in place of `zetaReg` (the form the `χ` routes need, `Z = zetaReg · L(·, χ)`) |
 
+| `DilationAverage.lean` | `dilate_transform`: for `1 < u < 2`, `Re s > 3`, `∫₁^∞ x^(−(s+1)) err0(x u) dx = u^s ∫₁^∞ v^(−(s+1)) err0(v) dv + (u^s − 1)/s` (the transform of one dilate of the sharp error; `err0 = −1` on `[1, 2)` gives the boundary term) |
+
 Still not built: the door for smooth (bump) kernels, which `zetaReg_ne_zero_of_oneSided_general` is ready for (it needs the
 Mellin relation of a smooth reader, with `N` the kernel's transform); the one-sided twisted bound; the `χ` routes.
+
+### The plan from here (not built)
+
+1. **Dilation averages.** For a continuous weight `k` on `[1, w]`, `1 < w < 2`: `A_k(x) = ∫₁^w err0(x u) k(u) du`. By Fubini
+   and `dilate_transform`, `s · (transform of A_k) = K(s) · s · (transform of err0) + K(s) − K(0)`, `K(s) = ∫₁^w k(u) u^s du`
+   entire. With `zetaReg_ne_zero_of_oneSided_general` (`N = K`): a one-sided bound on `A_k` gives no zero where `K ≠ 0`.
+2. **Smooth readers are dilation averages** (Abel summation): `Σ (Λ(n) − 1) n^{-1/2} Y(log(n/x)) = x^{-1/2} ∫₁^w err0(x u) k(u) du`
+   with `k(u) = −u^{-3/2}(Y′(log u) − Y(log u)/2)`.
+3. **The Weil form's far pairing is such a reader** up to the pole and trivial-zero terms
+   (`lattice_collab/pin/SethCrossReader.lean`); even photon-free two-piece windows give one side of it.
+4. **The `χ` versions**: the same with `Λ(n)(1 + χ(n))`, `Z = zetaReg · L(·, χ)` (`OneSidedZ.lean`), the far pairing of
+   `weilFormChi` (its Lévy form is in `plans_2026-11-12/qi_ground_state_door/`), and no zero of `L(·, χ₋₄)` at real points
+   of `(½, 1)` (not in the record). The end of this line is `WeilCriterionK` without `ExplicitFormulaChi`.
