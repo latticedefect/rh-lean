@@ -206,37 +206,12 @@ Mathlib `81a5d257`), not ours. Five of its files are copied into intake, `intake
   `63 ((upper/lower)² − 1)` (`PlaquetteWeight.time_clustering`, `PlaquetteWeightClustering.lean`).
 - **From this repository.** `GoldenResidue.lean` (§3.6 of this page, `plans_2026-11-08/golden_residue/`) is copied there
   adapted to their pin (ten lines, `GoldenResidue.pin.diff`) and used by `YMGap/GoldenArithmetic.lean`.
-- **Into this repository: the open statement in the Brandt pencil's forms** (`intake/raw/plans_2026-11-15/ym_krein_pencil/`,
-  copied 2026-11-15, not frozen; its `NOTES.md` has the dictionary, each row read against the sealed statement). The
-  open statement there is `ContractsAt V ℓ w`: one transfer step `E_ℓ = e^{−ℓH}` contracts every vector orthogonal to
-  the vacuum by `w`. The dictionary: Hecke operator `T_ℓ` ↔ transfer step `E_ℓ`, photon `𝟙` ↔ vacuum `Ω`, `2√ℓ` ↔ `w` in
-  the form; as a rate `w` matches `2√ℓ/(ℓ + 1)`, because `T_ℓ 𝟙 = (ℓ + 1) 𝟙` and `E_ℓ Ω = Ω`.
-  - `KreinPencil.lean`: `pencil V ℓ w u = w²‖u‖² − ‖E_ℓ u‖²` (the sealed `RH.BrandtTower.pen` on the diagonal).
-    `ContractsAt` is: nonnegativity off the vacuum (`contractsAt_iff_pencil_nonneg`; sealed `pen_cusp_nonneg`);
-    pole-paid positivity (`contractsAt_iff_pencil_paid`; `pen_add_photon_nonneg`); for `w < 1`, no negative-definite
-    plane (`contractsAt_iff_no_negPlane`; `pen_noNegPlane`, `RH.KreinLanger.pencilRealisation_card_negEigen_le_one`,
-    and for the Weil Gram matrix `RH.ConnectWeil.pfSpan_iff_index_le_one`, `RH.Bridge.Connect.pfSpan_of_noNegPlaneG`);
-    under a swap fixing the vacuum, the odd sector with nothing subtracted and the even sector off the vacuum
-    (`Swap.contractsAt_iff_even_odd`, `Swap.pencil_odd_nonneg`; `RH.LocalWeil.pen_frickeOdd_nonneg`; no swap of the
-    chamber is constructed); contraction of every area, `gramDet (E_ℓ u) (E_ℓ v) ≤ w² gramDet u v`
-    (`contractsAt_iff_area`; no sealed counterpart). `pencil_omega = w² − 1` is `pen_photon`. One level gives every
-    level (`contractsAt_level`); `RH.Thesis.Fib.pfLevel_mono` goes one way only, and `PFLevel` is the Weil form, an
-    analogy, not a map.
-  - `ReplicaArea.lean`: the area statement on two copies of the Wilson lattice law, `LatticeAreaContraction`,
-    equivalent to the one-scale statement (`constructedLatticeArea_iff_block`); terminal
-    `jointExistenceWithGap_of_latticeArea`.
-  - `WilsonPencil.lean`: the sealed `RH.WilsonPencil` (`q = 2`) at any `q`; the vacuum is the indefinite direction
-    (`vacuum_metric`), and a positive metric is contraction by `2√q/(q + 1)` (`metric_nonneg_iff_contract`).
-  - `TraceDoubling.lean`, `TraceConcentration.lean`: the doubling criterion for torus partition functions
-    (`delta_double`, `delta_iterate`, `gap_of_delta`, under the hypothesis `Positivity`) and, for a finite spectrum, the
-    concentration of the trace (`p_double_le`, `ratio_pow_le`); the doubling defect is the trace on the swap-odd part
-    of two copies (`Spectrum.Z_sq_sub_Z_two_mul`). The Wilson partition functions are not identified with such traces.
-  - Compiled here, one file at a time at our pin (`test.sh`): `WilsonPencil`, `TraceDoubling`, `TraceConcentration`
-    (Mathlib only; `TraceConcentration`'s import of `YMGap.TraceDoubling` renamed to the folder's `TraceDoubling`): no
-    errors, no warnings, 36 theorems on the standard axioms. `KreinPencil`, `ReplicaArea` import OpenAI's Yang–Mills
-    library (`YMGap.BlockContraction`, `YMGap.SmearedVectors`) and do not compile here.
-  - Not copied: OpenAI's two-dimensional `O(n)` decay proof, `openai-math/lean/OAI/Probability/ClassicalON/` (117
-    files), which is not under `intake/raw/openai_bridge/`; Tom decides.
+- **Into this repository** (`intake/raw/plans_2026-11-15/ym_krein_pencil/`, copied 2026-11-15, not frozen):
+  `KreinPencil`, `ReplicaArea`, `WilsonPencil`, `TraceDoubling`, `TraceConcentration` from `ym_gap/YMGap/`.
+  `WilsonPencil`, `TraceDoubling`, `TraceConcentration` (Mathlib only) compile at our pin, one file at a time
+  (`test.sh`), with one change: `TraceConcentration`'s `import YMGap.TraceDoubling` became `import TraceDoubling`.
+  `KreinPencil` and `ReplicaArea` need ym_gap's library (`YMGap.BlockContraction`, `YMGap.SmearedVectors`) and are
+  copies only.
 - **Effect on §7.** "YM submission: the mass gap" is now: their theorem plus `OneScaleInequality` gives the gap; the
   inequality is open and nothing proves it. Under the inequality there is one phase. Uniqueness of the subsequential
-  infinite-volume limit itself is not addressed. The forms in `ym_krein_pencil/` restate the inequality; none proves it.
+  infinite-volume limit itself is not addressed.
