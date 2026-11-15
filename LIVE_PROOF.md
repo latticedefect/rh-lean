@@ -4973,4 +4973,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   door: RH from an isometry or contraction realising `ξ′/ξ` on `Re s > ½`), and `riemannHypothesis_of_density_ground_states`
   (Proposition 4.1 for a continuous density with the ground-state door). Not composed, each with its reason in the folder's NOTES: the
   `ℚ(i)` K3 step (measured false from step 5), the Wilson Boltzmann kernel with the Yang–Mills kernel door (a positive-valued kernel cannot
-  converge to the Weil kernel), the `7/8` fold results (the rungs are nested), the one-level `lamStar` bounds, the refuted tower door.
+  converge to the Weil kernel), the `7/8` fold results (valid, but it only splits the strip at `7/8`), the one-level `lamStar` bounds, the refuted tower door.
+- LEAN (intake, `intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean`, `RH.LevinsonStep`, `RH.Connections.Wire`; Tom: "do we wire it all
+  in and togther", "Yes, both in order"; no `sorry`, standard axioms): the routes that take the widening step one level at a time, joined
+  through the step `PosAt n (n + 1)` = `PFLevel (n + 1)`. **Levinson's `Cross (log n) (log (n + 1))` gives the shell's `CrossBound n`**
+  (`crossBound_of_cross`), and is exactly both sectors at level `n + 1`, pole term included (`cross_iff_sectors`,
+  `statPos_iff_sectors`); `CrossBound n` is the photon-free even step alone, so there is no arrow back: the difference is the odd sector
+  and the windows with a pole moment. A loop completion at level `n + 1` gives `CrossBound n` (`crossBound_of_loop_completion`).
+  Door `riemannHypothesis_of_mixed_steps`: RH if each step `n ≥ 3` holds in any one of four coordinates (shell, Levinson, loops,
+  certificate), so a proof may change coordinates from level to level.

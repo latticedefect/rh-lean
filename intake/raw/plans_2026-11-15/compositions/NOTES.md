@@ -28,8 +28,10 @@ The two sealed operator theorems were used by no door, sealed or intake. Earlier
   the Weil kernel; the door would be vacuous. `overlap_nnKernel` (`Re Tr(A B†)`) pulled back is a Gram kernel of matrices,
   a case of the Hilbert-space door already in `ym_positivity/WeilKernel.lean` (`gram_nnKernel`).
 - `RH.FoldStepChase.foldStepAt_four_of_sevenEighths`, `rungs_definite_of_sevenEighths` (zero-free right of `7/8` gives
-  the rungs `7/2 < D ≤ 4`): the rungs are nested (`rungMap_mono`), so the remaining rungs `2 < D ≤ 7/2` already give the
-  ones above; a door joining the two has a redundant hypothesis.
+  the rungs `7/2 < D ≤ 4`): a rung `D` is "no zero on the line `Re = D/4`", so with the sealed `rh_of_rungDefinite` the
+  composition is valid (zero-free right of `7/8` and the rungs `2 < D ≤ 7/2` give RH) but only splits the strip at `7/8`;
+  the fold door `riemannHypothesis_of_quasiRH_and_foldStepAt` already takes a zero-free half-plane as its input. Not
+  written. (An earlier version of this line said the rungs are nested; they are not.)
 - `RH.ConnesVSQuad.lamStar_two_lt`, `lamStar_le_rayleigh`, `lamStar_eq_lamStarOf`: bounds at one level; the ground-state
   doors ask for H2 and H3 along a sequence of levels with convergence, which these do not supply.
 - `RH.EisensteinPoint.ladder_rungDefinite_iff`, `RH.KerrComplexTime.lattice_rungs`: rungs on the ladder `4cos²(π/n)` and
