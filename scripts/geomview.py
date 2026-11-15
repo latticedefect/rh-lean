@@ -6,9 +6,10 @@ rank-10 lattice U ⊕ E8 of RH.E8Hodge), the Wick split of the archimedean kerne
 magic angle (RH.WalkAngle). The E8 and D4 root systems are generated here from Mathlib's Cartan matrices (the E₈ matrix is
 parsed from Mathlib's source; D n is Mathlib's formula), projected to their Coxeter planes; the spectrum of A₀ = (−U) ⊕ E₈
 is computed by Jacobi rotations and checked against the E8 exponents. ζ and L(s, χ₄) zeros are found in the browser
-(float64). Pictures of the definitions, not receipts and not statuses. Every status shown comes from dag/routes.jsonl.
+(float64). The window space of one level (the Weil form without its pole square on a span of windows, its one negative
+direction, the photon-free plane and the cone between them) is computed in the browser from the frozen definitions. Pictures of the definitions, not receipts and not statuses. Every status shown comes from dag/routes.jsonl.
 No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3 (standard library only)."""
-import cmath, json, math, os, re
+import cmath, html, json, math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -38,6 +39,15 @@ NAMED = [
     'RH.FoldOrbits.zeta_ne_zero_of_re_nonpos', 'RH.FoldOrbits.orbitLines_nodup_iff', 'RH.FoldOrbits.rungM_rungRefl',
     'RH.Thesis.GoldenFive.coxE8_pow_thirty', 'RH.Thesis.GoldenFive.goldE8_eq', 'RH.Thesis.GoldenFive.goldE8_golden',
     'RH.Thesis.GoldenFive.order_five_golden', 'RH.GoldenDigamma.goldE8_trace', 'RH.SheetSwap.sheets_goldE8',
+    'RH.Thesis.TheSwing.stability_iff_rh', 'RH.Thesis.PhotonFree.photonFree_iff_rh', 'RH.Hammer.WeilCohnElkies.weilForm_eq_Kx',
+    'RH.Thesis.PhotonFree.exists_photonFree_window_neg', 'RH.Bridge.VisibleZeros.offline_pair_negPlane',
+    'RH.PencilGaps.pencilGram_card_negEigen_le_one', 'RH.KreinLanger.kernel_card_negEigen_le_one',
+]
+# intake theorems named on the page from dag/intake_graph.jsonl (their axioms as Lean printed them; not DAG statuses)
+INTAKE_G = [
+    'RH.LevinsonStep.statPos_iff_sectors', 'RH.LevinsonEquiv.rh_iff_statPos', 'RH.OneSided.exists_photonFree_window_neg_of_offLine',
+    'RH.GoldenResidue.dedekindZeta_eq', 'RH.GoldenResidue.goldenReg_one', 'RH.GoldenResidue.goldenRH_iff_goldenReg',
+    'RH.GoldenResidue.riemannHypothesis_of_dedekindGolden', 'RH.GoldenResidue.riemannHypothesis_of_oneSided_golden',
 ]
 # intake results named on the page with the axiom line of their recorded `lake env lean` output (not DAG statuses)
 INTAKE = {
@@ -312,7 +322,21 @@ def main():
         with open(P(stem + '.out'), encoding='utf-8') as f:
             m_ = re.search(r"'" + re.escape(n) + r"' depends on axioms: (\[[^\]]*\])", f.read())
         intake[n] = {'f': stem + '.lean', 'ax': m_.group(1) if m_ else None}
-    A0 = [[0, -1] + [0] * 8, [-1, 0] + [0] * 8] + [[0, 0] + [float(x) for x in row] for row in E8]   # (−U) ⊕ E₈
+    with open(P('dag', 'intake_graph.jsonl'), encoding='utf-8') as f:
+        IG = {r['name']: r for r in (json.loads(l) for l in f if l.strip())}
+    for n in INTAKE_G:
+        if n in IG:
+            intake[n] = {'f': IG[n]['source'], 'ax': '[' + ', '.join(sorted(IG[n]['axioms'])) + ']'}
+    # the record's own measurement of the index of the window form: the LIVE_PROOF.md paragraph as written, the verdict from compute/INDEX.md
+    with open(P('LIVE_PROOF.md'), encoding='utf-8') as f:
+        m_ = re.search(r'\*\*The photon pays for exactly one negative direction.*?(?=\n\s*\n)', f.read(), re.S)
+    para = html.escape(' '.join(m_.group(0).split()), quote=False) if m_ else ''
+    para = re.sub(r'`([^`]+)`', r'<span class="mono">\1</span>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', para))
+    with open(P('compute', 'INDEX.md'), encoding='utf-8') as f:
+        row = next((l for l in f if '| photon_index |' in l), '')
+    rid, ver = re.search(r'\[([0-9-]+_photon_index)\]', row), re.search(r'\*\*([A-Z?]+)\*\*', row)
+    pidx = {'id': rid.group(1) if rid else None, 'verdict': ver.group(1) if ver else None, 'para': para}
+    A0 =[[0, -1] + [0] * 8, [-1, 0] + [0] * 8] + [[0, 0] + [float(x) for x in row] for row in E8]   # (−U) ⊕ E₈
     eig = jacobi_eigs([[float(x) for x in r] for r in A0])
     exps = [1, 7, 11, 13, 17, 19, 23, 29]
     expect = sorted([-1.0, 1.0] + [2 - 2 * math.cos(m * math.pi / 30) for m in exps])
@@ -323,8 +347,8 @@ def main():
     chain_note = ', '.join('%s %d roots |W| %d' % (c['name'], len(c['idx']), c['W']) for c in chain_sys)
     data = {'chain': chain_sys, 'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts,
-            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake}
-    blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake, 'pidx': pidx}
+    blob =json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(TEMPLATE.replace('/*__DATA__*/', blob))
@@ -445,7 +469,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#hod-s">Hodge index</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#hod-s">Hodge index</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -628,6 +652,34 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="legend"><span><span class="chip" style="background:var(--div-neg);opacity:.35"></span>A₀ &lt; 0</span><span><span class="chip" style="background:var(--div-pos);opacity:.35"></span>A₀ &gt; 0</span></div></div>
   </div>
   <p class="note" id="hod-note"></p>
+</section>
+
+<section id="home-s">
+  <h2>Where Weil positivity lives: the window space of one level</h2>
+  <p class="lede">The lattice above is a model of the shape. This is the form itself. The windows of level x are the even smooth functions on
+  |w| ≤ log x / 2, and on them the Weil form is W = 2M₀² + Q: the square of the pole moment, plus the rest, archimedean minus primes. On
+  very short windows Q is positive. As the level rises a negative direction appears, the photon, and the pole square is what pays for it.
+  RH is the statement that nothing else is ever negative, said in two ways that Lean has sealed as equivalent to it: with the pole square the form is non-negative on every window, and
+  without it Q is non-negative on the hyperplane M₀ = 0 of windows the pole cannot see. Below, the real form is computed here on a small span
+  of windows of one level. The cone is where Q = 0, and Q is negative inside it. The disc is the photon-free plane. Positivity at this level
+  is the disc staying outside the cone, and the open step has to keep that gap open as the level rises.</p>
+  <div class="card facts" id="home-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls">
+    <div class="ctl"><label for="hx">level x = <b id="hxv"></b> (windows on |w| ≤ <b id="hav"></b>)</label><input id="hx" type="range" min="1.2" max="6" step="0.01" value="2.5"></div>
+    <div class="ctl"><label for="hd">windows in the span: <b id="hdv"></b></label><input id="hd" type="range" min="4" max="10" step="1" value="8"></div>
+  </div></div>
+  <div class="stats" id="home-stats" style="margin-bottom:14px"></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>The cone Q = 0 and the photon-free plane</h4><div class="cap">three directions of the span, each with ∫g² = 1: up, the pole direction (the span's copy of cosh(w/2)); across, the two photon-free windows on which Q is smallest. Drag to turn.</div>
+      <div class="cvwrap" id="w-home" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-home"></canvas></div>
+      <div class="legend"><span><span class="chip" style="background:var(--div-neg);opacity:.5"></span>inside the cone: Q &lt; 0</span><span><span class="chip" style="background:var(--div-pos);opacity:.4"></span>the photon-free plane M₀ = 0</span></div></div>
+    <div>
+      <div class="chart"><h4>The spectrum, three ways</h4><div class="cap">eigenvalues relative to ∫g², placed by size on a log scale; red is negative, blue positive</div><div id="c-homeeig"></div></div>
+      <div class="chart" style="margin-top:10px"><h4>The three windows</h4><div class="cap">the pole direction against cosh(w/2) (dashed), and the two softest photon-free windows</div><div id="c-homewin"></div>
+        <div class="legend"><span><span class="chip" style="background:var(--ink)"></span>pole direction</span><span><span class="chip" style="background:var(--c1)"></span>softest photon-free window</span><span><span class="chip" style="background:var(--c2)"></span>next softest</span></div></div>
+    </div>
+  </div>
+  <p class="note" id="home-note"></p>
 </section>
 
 <section id="gold-s">
@@ -1638,6 +1690,7 @@ function renderGoldFacts(){
     ['A 2 × 2 matrix of determinant 1 and order 5 has golden trace; the sheet projections E(±√5) of the golden matrix both have trace 4, paired by the Galois matrix σ', ['RH.Thesis.GoldenFive.order_five_golden', 'RH.SheetSwap.sheets_goldE8']],
     ['The same field ℚ(√5): ζ of ℚ(√5) has residue 2 log φ / √5 at s = 1, L(1, χ₅) = 2 log φ / √5, regulator log φ', ['RH.GoldenResidue.residue', 'RH.GoldenResidue.LFunction_chi5_one', 'RH.GoldenResidue.regulator_K']],
     ['Its unit φ gives the closed orbit of length 2 log φ whose local half-density weight is exactly 1; 2 sinh(log φ) = 1', ['RH.KnotsPrimes.golden_halfTrace', 'RH.KnotsPrimes.golden_selberg']],
+    ['The doors: right of 1, ζ of ℚ(√5) is ζ · L(·, χ₅); its regularisation (s − 1)ζ<sub>K</sub> is 2 log φ / √5 at s = 1; GoldenRH is that it has no zero right of ½; any holomorphic continuation of (s − 1)ζ<sub>K</sub> with no zero there gives RH, and so does a reader of it bounded on one side, given L(t, χ₅) ≠ 0 on real ½ &lt; t &lt; 1', ['RH.GoldenResidue.dedekindZeta_eq', 'RH.GoldenResidue.goldenReg_one', 'RH.GoldenResidue.goldenRH_iff_goldenReg', 'RH.GoldenResidue.riemannHypothesis_of_dedekindGolden', 'RH.GoldenResidue.riemannHypothesis_of_oneSided_golden']],
   ].map(([t, r]) => `<div>${t}<br>${r.map(iref).join(' · ')}</div>`).join('');
 }
 function goldTo(target){ cancelAnimationFrame(GANIM); GLOOP = false; $('goldloop').textContent = 'Keep swapping'; const from = GU, t0 = performance.now(); let last = 0;
@@ -1649,8 +1702,121 @@ $('goldloop').addEventListener('click', () => { cancelAnimationFrame(GANIM); if 
   const step = now => { if (now - last > 33){ last = now; GU = ((now - t0) / 1800) % 2; if (GU > 1) GU = 2 - GU; renderGold(); } if (GLOOP) GANIM = requestAnimationFrame(step); };
   GANIM = requestAnimationFrame(step); });
 
-function renderAll(){ renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
-requestAnimationFrame(es3Loop); renderGoldFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+// ---------- where Weil positivity lives: the window space of one level ----------
+// span: b_j(w) = cos⁴(πw/2a) cos(jπw/a) on |w| ≤ a = log x / 2, j < d.  Q(g) = (1/π) ∫ ĝ² K_x (archimedean − primes), M₀(g) = ∫ g cosh(w/2),
+// W = 2M₀² + Q (RH.Thesis.weilForm).  Everything below is float64 in this browser.
+const HV = {yaw: 0.62, pitch: 0.3}; let HX = 2.5, HDIM = 8, HOME = null;
+const hArch = t => digammaRe(0.25, t / 2) - Math.log(Math.PI);
+const HLAM = [[2, 2], [3, 3], [4, 2], [5, 5], [7, 7], [8, 2]].map(([n, p]) => [n, Math.log(p) / Math.sqrt(n), Math.log(n)]);
+function jacobiSym(A){ const n = A.length, a = A.map(r => Array.from(r)), V = a.map((_, i) => a.map((_, j) => +(i === j)));
+  for (let sw = 0; sw < 80; sw++){ let off = 0, dg = 0; for (let i = 0; i < n; i++){ dg += a[i][i] * a[i][i]; for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j]; } if (off <= 1e-30 * dg) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ if (a[p][q] === 0) continue; const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = (th < 0 ? -1 : 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < n; k++){ const x = a[k][p], y = a[k][q]; a[k][p] = c * x - s * y; a[k][q] = s * x + c * y; }
+      for (let k = 0; k < n; k++){ const x = a[p][k], y = a[q][k]; a[p][k] = c * x - s * y; a[q][k] = s * x + c * y; }
+      for (let k = 0; k < n; k++){ const x = V[k][p], y = V[k][q]; V[k][p] = c * x - s * y; V[k][q] = s * x + c * y; } } }
+  const ix = a.map((_, i) => i).sort((i, j) => a[i][i] - a[j][j]); return {val: ix.map(i => a[i][i]), vec: ix.map(i => V.map(r => r[i]))}; }
+function homeForms(x, d, DT){
+  const a = Math.log(x) / 2, k = Math.PI / (2 * a), NT = Math.ceil((2 * (d + 1) + 40) * k / DT), lam = HLAM.filter(l => l[0] <= x);
+  const Q = [...Array(d)].map(() => Array(d).fill(0)), G = [...Array(d)].map(() => Array(d).fill(0)), E = new Float64Array(d + 3), B = new Float64Array(d);
+  const sinc = u => Math.abs(u) < 1e-9 ? 2 * a : 2 * Math.sin(u * a) / u;
+  for (let i = 0; i <= NT; i++){ const tau = i * DT, wt = (i ? 1 : 0.5) * DT / Math.PI;
+    for (let n = 0; n < d + 2; n++) E[n] = 0.5 * (sinc(tau - 2 * k * n) + sinc(tau + 2 * k * n));              // ∫ cos(nπw/a) cos(τw) dw over |w| ≤ a
+    for (let j = 0; j < d; j++) B[j] = 0.375 * E[j] + 0.25 * (E[Math.abs(j - 1)] + E[j + 1]) + 0.0625 * (E[Math.abs(j - 2)] + E[j + 2]);
+    let K = hArch(tau); for (const l of lam) K -= 2 * l[1] * Math.cos(tau * l[2]);                                // K_x(τ)
+    for (let p = 0; p < d; p++){ const bp = wt * B[p]; for (let q = 0; q <= p; q++){ const v = bp * B[q]; G[p][q] += v; Q[p][q] += v * K; } } }
+  for (let p = 0; p < d; p++) for (let q = p + 1; q < d; q++){ G[p][q] = G[q][p]; Q[p][q] = Q[q][p]; }
+  const sh = Math.sinh(a / 2), J = n => (n % 2 ? -1 : 1) * sh / (0.25 + 4 * k * k * n * n);                        // ∫ cos(nπw/a) cosh(w/2) dw
+  const m = [...Array(d)].map((_, j) => 0.375 * J(j) + 0.25 * (J(Math.abs(j - 1)) + J(j + 1)) + 0.0625 * (J(Math.abs(j - 2)) + J(j + 2)));
+  // whiten by ∫g²: G = LLᵀ, y = Lᵀv, so ∫g² = |y|²
+  const L = [...Array(d)].map(() => Array(d).fill(0)); for (let i = 0; i < d; i++) for (let j = 0; j <= i; j++){ let s = G[i][j]; for (let q = 0; q < j; q++) s -= L[i][q] * L[j][q]; L[i][j] = i === j ? Math.sqrt(s) : s / L[j][j]; }
+  const fs = b => { const y = Array(d); for (let i = 0; i < d; i++){ let s = b[i]; for (let q = 0; q < i; q++) s -= L[i][q] * y[q]; y[i] = s / L[i][i]; } return y; };
+  const bs = y => { const v = Array(d); for (let i = d - 1; i >= 0; i--){ let s = y[i]; for (let q = i + 1; q < d; q++) s -= L[q][i] * v[q]; v[i] = s / L[i][i]; } return v; };
+  const Xc = [...Array(d)].map((_, j) => fs(Q.map(r => r[j]))), C = [...Array(d)].map((_, i) => fs(Xc.map(c => c[i])));   // C = L⁻¹ Q L⁻ᵀ
+  for (let i = 0; i < d; i++) for (let j = i + 1; j < d; j++) C[i][j] = C[j][i] = 0.5 * (C[i][j] + C[j][i]);
+  const nw = fs(m), M0 = Math.hypot(...nw), nh = nw.map(v => v / M0);                                             // M₀(g) = nw · y; nh is the pole direction
+  const eC = jacobiSym(C), eW = jacobiSym(C.map((r, i) => r.map((v, j) => v + 2 * nw[i] * nw[j])));
+  // the photon-free hyperplane y ⟂ nh, through the Householder reflection that carries e₀ to nh
+  const u = nh.map((v, i) => v - (i === 0 ? 1 : 0)), un = Math.hypot(...u), H = [...Array(d)].map((_, i) => [...Array(d)].map((_, j) => (i === j ? 1 : 0) - (un > 1e-12 ? 2 * u[i] * u[j] / (un * un) : 0)));
+  const mul = (A, Bm) => A.map(r => Bm[0].map((_, j) => r.reduce((s, v, q) => s + v * Bm[q][j], 0))), HCH = mul(mul(H, C), H);
+  const ePF = jacobiSym(HCH.slice(1).map(r => r.slice(1))), yOf = z => H.map(r => r.slice(1).reduce((s, v, q) => s + v * z[q], 0));
+  const fix = y => (bs(y).reduce((s, v) => s + v, 0) < 0 ? y.map(v => -v) : y);                                    // sign: positive at w = 0
+  const q1 = fix(yOf(ePF.vec[0])), q2 = fix(yOf(ePF.vec[1])), F = [q1, q2, nh], Cv = v => C.map(r => r.reduce((s, c, q) => s + c * v[q], 0));
+  const M3 = F.map(fi => { const c = Cv(fi); return F.map(fj => fj.reduce((s, v, q) => s + v * c[q], 0)); }), e3 = jacobiSym(M3);
+  return {a, k, d, lam, eC, eW, ePF, M0, nh, q1, q2, M3, e3, coef: bs, align: Math.abs(eC.vec[0].reduce((s, v, q) => s + v * nh[q], 0))};
+}
+function drawHome(){ if (!HOME) return; const {g, W} = setupCanvas('w-home', 'c-home', 520), c = W / 2, S = W / 2 - 40, P = proj3(HV), h = HOME;
+  const to = v => { const q = P(v[0], v[1], v[2]); return [c + S * q[0], c - S * q[1]]; };
+  const neg = css('--div-neg'), pos = css('--div-pos'), ink = css('--ink'), mut = css('--muted');
+  const line = (p, q, col, lw, dash, al) => { const A = to(p), B2 = to(q); g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.globalAlpha = al == null ? 1 : al; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B2[0], B2[1]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; };
+  const loop = (pts, col, lw, fillAl) => { g.beginPath(); pts.forEach((p, i) => { const A = to(p); i ? g.lineTo(A[0], A[1]) : g.moveTo(A[0], A[1]); }); g.closePath(); g.fillStyle = col; g.globalAlpha = fillAl; g.fill(); g.globalAlpha = 1; g.strokeStyle = col; g.lineWidth = lw; g.stroke(); };
+  const lab = (t, v, col, dy) => { const A = to(v), r = A[0] > c + 4; g.font = '600 11.5px ' + css('--sans'); g.textAlign = r ? 'right' : 'left'; g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(t, A[0] + (r ? -6 : 6), A[1] + (dy || -4)); g.fillStyle = col; g.fillText(t, A[0] + (r ? -6 : 6), A[1] + (dy || -4)); g.textAlign = 'left'; };
+  g.strokeStyle = mut; g.globalAlpha = 0.35; g.lineWidth = 1; g.beginPath(); g.arc(c, c, S, 0, TAU); g.stroke(); g.globalAlpha = 1;      // the sphere ∫g² = 1
+  const half = sgn => { const pts = h.gen.map(v => v.map(x => sgn * x)); if (!pts.length) return; loop(pts, neg, 1.6, 0.13); pts.forEach((p, i) => { if (i % 5 === 0) line([0, 0, 0], p, neg, 1, null, 0.4); }); };
+  const far = HV.pitch >= 0 ? -1 : 1;                                                                               // which half of the cone is behind the plane
+  half(far * (h.axis[2] >= 0 ? 1 : -1));
+  loop([...Array(96)].map((_, i) => [Math.cos(TAU * i / 96), Math.sin(TAU * i / 96), 0]), pos, 1.4, 0.16);
+  line([-1.12, 0, 0], [1.12, 0, 0], mut, 1); line([0, -1.12, 0], [0, 1.12, 0], mut, 1);
+  half(-far * (h.axis[2] >= 0 ? 1 : -1));
+  line([0, 0, -1.15], [0, 0, 1.15], ink, 1.8); line(h.axis.map(v => -1.1 * v), h.axis.map(v => 1.1 * v), neg, 1.4, [5, 4]);
+  lab('pole direction', [0, 0, 1.15], ink); lab('softest photon-free window', [1.12, 0, 0], pos); lab('next softest', [0, 1.12, 0], mut);
+  if (h.gen.length) lab('photon: Q most negative', h.axis.map(v => -1.1 * v * (h.axis[2] >= 0 ? 1 : -1)), neg, 14);
+  else { const n3 = h.e3.val.filter(v => v < 0).length; g.font = '600 13px ' + css('--sans'); g.fillStyle = ink; g.fillText(n3 ? 'no cone: in these three directions Q has ' + n3 + ' negative' : 'no cone at this level: Q is positive in all three directions', 14, 22); } }
+function renderHome(){
+  const h = homeForms(HX, HDIM, 0.1), h2 = homeForms(HX, HDIM, 0.13), nu = h.ePF.val, tol = 20 * Math.abs(nu[0] - h2.ePF.val[0]) + 1e-11;
+  $('hxv').textContent = HX.toFixed(2); $('hav').textContent = h.a.toFixed(3); $('hdv').textContent = HDIM;
+  const [l0, l1, l2] = h.e3.val; h.gen = []; h.clear = null; h.axis = h.e3.vec[0];
+  if (l0 < 0 && l1 > 0){ let mn = 1; for (let i = 0; i < 720; i++){ const ph = TAU * i / 720, r = 1 / Math.sqrt(l1 * Math.cos(ph) ** 2 + l2 * Math.sin(ph) ** 2),
+      v = [0, 1, 2].map(q => h.e3.vec[0][q] / Math.sqrt(-l0) + r * (Math.cos(ph) * h.e3.vec[1][q] + Math.sin(ph) * h.e3.vec[2][q])), n = Math.hypot(...v), w = v.map(x => x / n);
+      mn = Math.min(mn, Math.abs(w[2])); if (i % 6 === 0) h.gen.push(w); } h.clear = Math.asin(mn) * 180 / Math.PI; }
+  HOME = h;
+  const nneg = h.eC.val.filter(v => v < 0).length, sg = v => (v < 0 ? '−' : '') + Math.abs(v).toPrecision(3), small = Math.abs(nu[0]) < tol;
+  const tolW = 20 * Math.abs(h.eW.val[0] - h2.eW.val[0]) + 1e-11, smallW = Math.abs(h.eW.val[0]) < tolW;
+  $('home-stats').innerHTML = [[h.lam.length, 'prime powers in this level (n ≤ x)'], [nneg, `negative direction${nneg === 1 ? '' : 's'} of Q on this span`], [sg(h.eC.val[0]), nneg ? 'Q there, per unit ∫g²' : 'the least of Q on the span: no negative direction at this level'],
+    [small ? '0 ± ' + tol.toExponential(0) : sg(nu[0]), 'the margin on this span: the least of Q on the photon-free plane'], [smallW ? '0 ± ' + tolW.toExponential(0) : sg(h.eW.val[0]), 'the least of W = Q + 2M₀² on the whole span'],
+    [h.clear === null ? '—' : h.clear < 0.01 ? h.clear.toExponential(1) + '°' : h.clear.toFixed(2) + '°', 'the angle by which the cone clears the photon-free plane, in these three directions']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  drawHome();
+  // the spectrum, three ways
+  const be = $('c-homeeig'), We = Math.max(260, be.clientWidth), He = 134, me = {l: 10, r: 14, t: 6, b: 24}, rows = [['Q on the span', h.eC.val], ['Q on the photon-free plane M₀ = 0', nu], ['W = Q + 2M₀² on the span', h.eW.val]];
+  const mags = rows.flatMap(r => r[1].map(Math.abs)).filter(v => v > 0), lo = Math.max(-12, Math.floor(Math.log10(Math.min(...mags)))), hi = Math.ceil(Math.log10(Math.max(...mags)));
+  const sxe = v => me.l + (Math.max(lo, Math.log10(Math.abs(v) || 1e-300)) - lo) / (hi - lo) * (We - me.l - me.r);
+  let se = `<svg viewBox="0 0 ${We} ${He}"><g class="ax">`; for (let e = lo; e <= hi; e += (hi - lo > 8 ? 2 : 1)) se += `<line x1="${sxe(10 ** e)}" x2="${sxe(10 ** e)}" y1="${me.t}" y2="${He - me.b}"/><text x="${sxe(10 ** e)}" y="${He - me.b + 15}" text-anchor="middle">1e${sup(e)}</text>`;
+  se += '</g>'; rows.forEach(([name, vals], r) => { const y = me.t + 14 + r * 34; se += `<text x="${me.l}" y="${y - 3}" class="lbl muted" style="font-size:11px">${name}</text>`;
+    vals.slice().sort((p, q) => q - p).forEach(v => { se += `<circle cx="${sxe(v).toFixed(1)}" cy="${y + 11}" r="${v < 0 ? 6.5 : 5}" style="fill:${v < 0 ? 'var(--div-neg)' : 'var(--div-pos)'};fill-opacity:${v < 0 ? 1 : .8};stroke:var(--panel);stroke-width:${v < 0 ? 2 : 1}" data-tip="${esc(name + ': ' + (v < 0 ? '−' : '+') + Math.abs(v).toExponential(3))}"/>`; }); });
+  be.innerHTML = se + '</svg>';
+  // the three windows
+  const bw = $('c-homewin'), Ww = Math.max(260, bw.clientWidth), Hw = 190, mw = {l: 36, r: 10, t: 8, b: 26};
+  const shape = y => { const v = h.coef(y); return w => { let s = 0; for (let j = 0; j < h.d; j++) s += v[j] * Math.cos(2 * j * h.k * w); return Math.cos(h.k * w) ** 4 * s; }; };
+  const fn = [shape(h.nh), shape(h.q1), shape(h.q2)], cur = [[], [], []], csh = []; let ym = 0;
+  for (let i = 0; i <= 200; i++){ const w = -h.a + 2 * h.a * i / 200; fn.forEach((f, q) => { const v = f(w); cur[q].push([w, v]); ym = Math.max(ym, Math.abs(v)); }); csh.push([w, Math.cosh(w / 2) / h.M0]); }
+  const fw = frame(Ww, Hw, mw, [-h.a, h.a], [-1.1 * ym, 1.1 * ym], {xlab: 'w'});
+  bw.innerHTML = `<svg viewBox="0 0 ${Ww} ${Hw}">` + fw.s + `<path d="${path(csh, fw.sx, fw.sy)}" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/><path d="${path(cur[2], fw.sx, fw.sy)}" style="fill:none;stroke:var(--c2);stroke-width:1.4"/>`
+    + `<path d="${path(cur[1], fw.sx, fw.sy)}" style="fill:none;stroke:var(--c1);stroke-width:2"/><path d="${path(cur[0], fw.sx, fw.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2"/></svg>`;
+  const pi = D.pidx || {};
+  $('home-note').innerHTML = `At level x = ${HX.toFixed(2)}, on these ${HDIM} windows: Q has ${nneg || 'no'} negative direction${nneg === 1 ? '' : 's'}${nneg === 1 ? `, and the cosine of its angle to the pole direction is ${h.align.toFixed(4)}` : ''};
+    on the photon-free plane the least of Q is ${small ? 'below what this page resolves (' + tol.toExponential(0) + ')' : nu[0].toExponential(2)}; with the pole square back, the least of W is ${smallW ? 'below what this page resolves (' + tolW.toExponential(0) + ')' : h.eW.val[0].toExponential(2)}.
+    The margin shown is the least over this span only; over all windows of the level it is smaller, and the Step page draws the measured minima by level.
+    The span is cos⁴(πw/2a) · cos(jπw/a), j &lt; ${HDIM}, which is even and finitely smooth (<span class="mono">IsWindow</span> asks for smooth); the integrals are trapezoid sums over τ in float64, repeated at a second step to set the resolution: pictures of the definitions, not receipts.`
+    + (pi.id ? `<br>The record's own measurement of the count, receipt <span class="mono">${esc(pi.id)}</span> (${esc(pi.verdict || '?')}), in the words of <span class="mono">LIVE_PROOF.md</span>: ${pi.para}` : '');
+}
+function renderHomeFacts(){ $('home-facts').innerHTML = [
+    ['W ≥ 0 on every window of every level is RH, and W ≥ 0 on the windows with M₀ = 0 at every level is RH', ['RH.Thesis.TheSwing.stability_iff_rh', 'RH.Thesis.PhotonFree.photonFree_iff_rh']],
+    ['On M₀ = 0 the pole square is gone and W is Q, the window’s light ĝ² resting on the level kernel: W = (1/π) ∫ ĝ² K<sub>x</sub>', ['RH.Hammer.WeilCohnElkies.weilForm_eq_Kx']],
+    ['A zero off the line gives a level and a photon-free window with W &lt; 0: sealed through the explicit formula, and in intake a second time through Landau’s theorem with no explicit formula', ['RH.Thesis.PhotonFree.exists_photonFree_window_neg', 'RH.OneSided.exists_photonFree_window_neg_of_offLine']],
+    ['Why a hyperplane cannot dodge that: a sum of squares, minus one square, plus the cross term of one more pair of functionals has a negative plane, two negative directions, and a plane always meets a hyperplane', ['RH.Bridge.VisibleZeros.offline_pair_negPlane']],
+    ['At a Brandt level the count is sealed: a pencil Gram matrix, and the shift-invariant kernel, have at most one negative eigenvalue', ['RH.PencilGaps.pencilGram_card_negEigen_le_one', 'RH.KreinLanger.kernel_card_negEigen_le_one']],
+    ['On functions that need not be even: positivity at length log x is W ≥ 0 on every window of level x (pole square included) together with the odd sector at x; at every length it is RH', ['RH.LevinsonStep.statPos_iff_sectors', 'RH.LevinsonEquiv.rh_iff_statPos']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(iref).join(' · ')}</div>`).join(''); }
+let hraf = 0; const homeSoon = () => { cancelAnimationFrame(hraf); hraf = requestAnimationFrame(renderHome); };
+$('hx').addEventListener('input', e => { HX = +e.target.value; homeSoon(); });
+$('hd').addEventListener('input', e => { HDIM = +e.target.value; homeSoon(); });
+{ const wrap = $('w-home'); let drag = null;
+  wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: HV.yaw, pitch: HV.pitch}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; HV.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; HV.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); drawHome(); });
+  wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
+
+function renderAll(){ renderHome(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>

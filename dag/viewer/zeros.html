@@ -56,6 +56,7 @@ h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
 .b-door{color:var(--door);border-color:var(--door)}
 .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
 .b-missing{color:var(--muted);border-color:var(--muted)}
+.b-intake{color:var(--live);border-color:var(--live)} .axm{color:var(--muted);font-family:var(--mono);font-size:11.5px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
 .chart h4{margin:0;font-size:14px;font-weight:650}
@@ -94,7 +95,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Zeros and the Weil form</h1>
-  <nav><a href="#bal-s">Two ways</a><a href="#off-s">Off the line</a><a href="#cnt-s">Counting</a></nav>
+  <nav><a href="#bal-s">Two ways</a><a href="#off-s">Off the line</a><a href="#far-s">At a distance</a><a href="#cnt-s">Counting</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -137,6 +138,26 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card facts" style="margin-top:14px" id="facts"></div>
 </section>
 
+<section id="far-s">
+  <h2>Positivity at a distance: two pieces read the primes from one side</h2>
+  <p class="lede">Take the window above as a piece and set its mirror image a distance S away. The pair is again an even photon-free window,
+  of level e<sup>S</sup> times the piece's own, and its form is the two pieces' own energy plus a cross term. Seen from the zeros the cross
+  term is a sum of waves in S, one for each zero: 4ĝ(γ)² cos(γS). Seen from the primes it is a reading of the prime powers near
+  x = e<sup>S</sup>, each weighed by the overlap of the two pieces at its lag. Positivity says the cross term never falls below minus the
+  energy: a bound from one side only. Lean has that one side is enough: for the sharp count ψ(x) − ⌊x⌋ and its Riesz means (sealed), and
+  for this pairing itself, where photon-free positivity gives RH without the explicit formula (intake). A zero placed off the line in the map
+  above is a wave that grows like e<sup>δS</sup>, so at some distance it takes the pair through the floor.</p>
+  <div class="card facts" style="margin-bottom:14px" id="far-facts"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls">
+    <div class="ctl"><label for="fs">distance between the pieces S = <b id="fsv"></b>: they read near x = e<sup>S</sup> = <b id="fxv"></b>, and the pair is a window of level <b id="flv"></b></label><input id="fs" type="range" min="0" max="8" step="0.01" value="3"></div>
+  </div></div>
+  <div class="stats" id="far-stats"></div>
+  <div class="chart"><h4>The pair on the w line</h4><div class="cap">the piece and its mirror image, centred at ±S/2; where they overlap they add</div><div id="c-pair"></div></div>
+  <div class="chart" style="margin-top:14px"><h4>The pair's form against the distance, in units of the two pieces' energy</h4><div class="cap">1 + cross / energy: from the primes (line) and from the zeros found on the line (dots). The floor is 0, where the cross term has used up the energy. The ticks along the bottom are the prime powers, at S = log n, as tall as their weight Λ(n)/√n. Dashed red: the same with the zero placed in the map above.</div><div id="c-far"></div></div>
+  <div class="chart" style="margin-top:14px"><h4>The sharp reading on the same axis</h4><div class="cap">(ψ(x) − ⌊x⌋)/√x (thin) and its first Riesz mean, errK 1 x / x<sup>3/2</sup> (bold), against S = log x, from the prime powers up to e<sup>8</sup>. Dashed red: the wave that the zero placed in the map above would add to the sharp reading, by the classical explicit formula for ψ.</div><div id="c-read"></div></div>
+  <p class="note" id="far-note"></p>
+</section>
+
 <section id="cnt-s">
   <h2>Counting the zeros on the line</h2>
   <p class="lede">The zeros above were found as sign changes of Hardy's Z(t) = e<sup>iθ(t)</sup>ζ(½ + it), which is real on
@@ -157,7 +178,7 @@ pictures of the definitions, not receipts and not statuses.</footer>
 </main>
 <div id="tip"></div>
 <script>
-const D = {"nodes":{"RH.P2M.ConnesRZ.explicit_formula":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Wire.riemannHypothesis_of_weil_eq_onLine":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.Thesis.PhotonFree.exists_photonFree_window_neg":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.photonFree_iff_rh":{"o":false,"d":false,"e":true,"l":true,"ro":[]},"RH.LineCount.riemannHypothesis_iff_count":{"o":false,"d":false,"e":true,"l":false,"ro":[]},"RH.LineCount.N₀_unbounded":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.xi_hardySeq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.N₀_lt_N_of_offline":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.CC.cosTransform_Q":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.CC.exists_Qpre":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":false,"d":false,"e":false,"l":true,"ro":[]}}};
+const D = {"nodes":{"RH.P2M.ConnesRZ.explicit_formula":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Wire.riemannHypothesis_of_weil_eq_onLine":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.Thesis.PhotonFree.exists_photonFree_window_neg":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.photonFree_iff_rh":{"o":false,"d":false,"e":true,"l":true,"ro":[]},"RH.LineCount.riemannHypothesis_iff_count":{"o":false,"d":false,"e":true,"l":false,"ro":[]},"RH.LineCount.N₀_unbounded":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.xi_hardySeq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.N₀_lt_N_of_offline":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.CC.cosTransform_Q":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.CC.exists_Qpre":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_sharp":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_riesz":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.OneSided.errK_one_eq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_mertens":{"o":false,"d":true,"e":false,"l":false,"ro":[]}},"intake":{"RH.OneSided.isWindow_mirrorWin":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.poleMoment_mirrorWin":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.weilSB_far_eq":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.neg_weilSB_le_of_photonFree":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.riemannHypothesis_of_photonFreePos":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.exists_photonFree_window_neg_of_offLine":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"}}};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
@@ -169,6 +190,8 @@ function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-miss
   if (x.l) s += '<span class="badge b-live">live</span>';
   if (x.e) s += '<span class="badge b-equiv">⟺ RH</span>'; else if (x.d) s += '<span class="badge b-door">door</span>'; return s; }
 const ref = n => `<a class="mono" style="font-size:11.5px" href="${vlink(n)}">${esc(short(n))}</a> ${badges(n)}`;
+const iref = n => { const i = (D.intake || {})[n]; if (!i) return ref(n);
+  return `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span><span class="axm">${esc(i.ax)}</span>`; };
 const tip = $('tip');
 function showTip(html, ev){ tip.innerHTML = html; tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
   let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
@@ -221,14 +244,14 @@ function makeWindow(x, om){
     else for (let j = 1; j <= M; j++){ const w = j * dw; r += H[j] * Math.cos(tr * w) * Math.cosh(ti * w); i -= H[j] * Math.sin(tr * w) * Math.sinh(ti * w); }
     r *= 2 * dw * sc; i *= 2 * dw * sc; const qr = tr * tr - ti * ti + 0.25, qi = 2 * tr * ti; return [qr * r - qi * i, qr * i + qi * r]; };
   // the primes side: archimedean − primes (Simpson on a τ grid scaled to the window)
-  const dt = Math.min(0.04 / a, 0.25), Tm = (320 + om * a) / a; let NT = Math.ceil(Tm / dt); if (NT % 2) NT++;
-  let arch = 0; for (let i = 0; i <= NT; i++){ const t = i * dt, v = ghat(t)[0] ** 2, wt = (i === 0 || i === NT) ? 1 : (i % 2 ? 4 : 2); arch += wt * v * kArch(t); }
+  const dt = Math.min(0.04 / a, 0.05), Tm = (320 + om * a) / a; let NT = Math.ceil(Tm / dt); if (NT % 2) NT++;
+  const VK = new Float64Array(NT + 1); let arch = 0; for (let i = 0; i <= NT; i++){ const t = i * dt, v = ghat(t)[0] ** 2, wt = (i === 0 || i === NT) ? 1 : (i % 2 ? 4 : 2); VK[i] = wt * v * kArch(t); arch += VK[i]; }
   arch *= dt / 3 / Math.PI;
   const A = t => { if (t >= 2 * a) return 0; let s = 0; for (let j = -M; j <= M; j++){ const w = j * dw; s += gf(w) * gf(w + t); } return s * dw * sc * sc; };
   let comb = 0; for (let n = 2; n <= Math.floor(x + 1e-12); n++){ const L = vonM(n); if (L) comb += L / Math.sqrt(n) * A(Math.log(n)); }
   const gz = ZEROS.map(g => ghat(g)[0] ** 2);
   const zsum = gz.reduce((s, v) => s + 2 * v, 0);
-  return {a, ghat, arch, prime: -2 * comb, W: arch - 2 * comb, gz, zsum, tail: 2 * gz[gz.length - 1]};
+  return {a, ghat, arch, prime: -2 * comb, W: arch - 2 * comb, gz, zsum, tail: 2 * gz[gz.length - 1], VK, dt, NT, g: w => gf(w) * sc};
 }
 
 // ---------- chart kit ----------
@@ -286,8 +309,86 @@ function renderBalance(){
   $('bal-note').innerHTML = `Every term on the zeros side is a square, because every zero found is on the line. For this window those zeros alone
     account for W to ${Math.abs(diff).toExponential(0)}. ${ref('RH.Wire.riemannHypothesis_of_weil_eq_onLine')} says: if W equals the sum over the on-line
     zeros for every photon-free window, RH follows. The balance itself is the explicit formula, ${ref('RH.P2M.ConnesRZ.explicit_formula')}.`;
-  renderMap();
+  renderMap(); buildFar(); renderFar();
 }
+
+// ---------- section 2b: at a distance ----------
+// the pair G_S(w) = g(w − S/2) + g(w + S/2).  Its form is 2F(0) + 2F(S) with F(S) = (1/π)∫ĝ² cos(τS)·archKernel − Σ_n Λ(n)/√n [A(log n − S) + A(log n + S)],
+// A the overlap of g with itself; from the zeros F(S) = Σ_γ 2ĝ(γ)² cos(γS).
+const SMAX = 8, PP = (() => { const N = Math.ceil(13 * Math.exp(SMAX)) + 2, sv = new Uint8Array(N + 1), out = [];   // prime powers: [log n, Λ(n)/√n, n]
+  for (let p = 2; p <= N; p++){ if (sv[p]) continue; for (let q = p * p; q <= N; q += p) sv[q] = 1; const lp = Math.log(p); for (let q = p; q <= N; q *= p) out.push([Math.log(q), lp / Math.sqrt(q), q]); }
+  return out.sort((u, v) => u[0] - v[0]); })();
+const NR = Math.floor(Math.exp(SMAX)), READ = (() => { const lam = new Float64Array(NR + 1); for (const [, w, n] of PP) if (n <= NR) lam[n] = w * Math.sqrt(n);
+  const r0 = [], r1 = []; let e0 = 0, k1 = 0, rm = 0;                                                                // e0 = ψ(n) − n, k1 = ∫₁ⁿ (ψ − ⌊·⌋) = errK 1 n
+  for (let n = 1; n <= NR; n++){ const kn = k1; e0 += lam[n] - 1; k1 += e0; const v = e0 / Math.sqrt(n); rm = Math.max(rm, Math.abs(v)); r0.push([Math.log(n), v], [Math.log(n + 1), e0 / Math.sqrt(n + 1)]); r1.push([Math.log(n), kn / n ** 1.5]); }
+  return {r0, r1, rm}; })();
+let FS = 3, FAR = null;
+function buildFar(){
+  const a = WIN.a, Mg = 800, h = 2 * a / Mg, Gt = new Float64Array(Mg + 1), At = new Float64Array(Mg + 1);
+  for (let i = 0; i <= Mg; i++) Gt[i] = WIN.g(-a + i * h);
+  for (let j = 0; j <= Mg; j++){ let s = 0; for (let i = 0; i + j <= Mg; i++) s += Gt[i] * Gt[i + j]; At[j] = s * h; }                       // A(jh) = ∫ g(w) g(w + jh) dw
+  const at = j => j < 0 ? At[-j] : j > Mg ? 0 : At[j];
+  const A = t => { t = Math.abs(t); if (t >= 2 * a) return 0; const u = t / h, j = Math.floor(u), f = u - j, p0 = at(j - 1), p1 = at(j), p2 = at(j + 1), p3 = at(j + 2);
+    return 0.5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (3 * p1 - p0 - 3 * p2 + p3) * f * f * f); };
+  const cosT = S => { const c1 = Math.cos(WIN.dt * S); let s = WIN.VK[0], cm = 1, cc = c1; for (let i = 1; i <= WIN.NT; i++){ s += WIN.VK[i] * cc; const cn = 2 * c1 * cc - cm; cm = cc; cc = cn; } return s * WIN.dt / 3 / Math.PI; };
+  const lo = t => { let i0 = 0, i1 = PP.length; while (i0 < i1){ const m = (i0 + i1) >> 1; if (PP[m][0] < t) i0 = m + 1; else i1 = m; } return i0; };
+  const F = S => { let s = 0; for (let i = lo(S - 2 * a), e = lo(S + 2 * a); i < e; i++) s += PP[i][1] * A(PP[i][0] - S);
+    if (S < 2 * a) for (let i = 0, e = lo(2 * a - S); i < e; i++) s += PP[i][1] * A(PP[i][0] + S); return cosT(S) - s; };
+  const NS = 320, Ss = [], Fp = [], Fz = []; let dmax = 0;
+  for (let i = 0; i <= NS; i++){ const S = SMAX * i / NS; let z = 0; for (let k = 0; k < ZEROS.length; k++) z += 2 * WIN.gz[k] * Math.cos(ZEROS[k] * S); Ss.push(S); Fp.push(F(S)); Fz.push(z); dmax = Math.max(dmax, Math.abs(Fp[i] - z)); }
+  FAR = {a, Ss, Fp, Fz, F0: Fp[0], dmax, F};
+}
+function renderFar(){ if (!FAR) return;
+  const a = FAR.a, F0 = FAR.F0, big = v => v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString('en');
+  $('fsv').textContent = FS.toFixed(2); $('fxv').textContent = big(Math.exp(FS)); $('flv').textContent = big(Math.exp(FS + 2 * a));
+  let pw = null, wave = null;
+  if (PLACED){ const d = PLACED.sig - 0.5, t = PLACED.t, [r, im] = WIN.ghat(t, -d), re2 = r * r - im * im, im2 = 2 * r * im, sp = 0.5 + d, sm = 0.5 - d;
+    pw = S => 4 * (re2 * (1 + Math.cos(t * S) * Math.cosh(d * S)) - im2 * Math.sin(t * S) * Math.sinh(d * S));                     // 4 Re ĝ(z)²(1 + cos zS), z = t − iδ
+    wave = S => -2 * Math.exp(d * S) * (sp * Math.cos(t * S) + t * Math.sin(t * S)) / (sp * sp + t * t) - 2 * Math.exp(-d * S) * (sm * Math.cos(t * S) + t * Math.sin(t * S)) / (sm * sm + t * t); }
+  const yp = FAR.Ss.map((S, i) => [S, 1 + FAR.Fp[i] / F0]), yz = FAR.Ss.map((S, i) => [S, 1 + FAR.Fz[i] / F0]).filter((_, i) => i % 4 === 0), yh = pw ? FAR.Ss.map((S, i) => [S, 1 + (FAR.Fp[i] + pw(S)) / F0]) : null;
+  let zh = 0; for (let k = 0; k < ZEROS.length; k++) zh += 2 * WIN.gz[k] * Math.cos(ZEROS[k] * FS);
+  const here = 1 + FAR.F(FS) / F0, hz = 1 + zh / F0, low = yp.reduce((m, p) => p[1] < m[1] ? p : m, yp[0]), cross = yh ? yh.find(p => p[1] < 0) : null;
+  $('far-stats').innerHTML = [[here.toFixed(4), 'the pair’s form at this distance, in units of the two pieces’ energy, from the primes'], [hz.toFixed(4), 'the same from the zeros'],
+    [low[1].toFixed(4), `the lowest it gets for 0 ≤ S ≤ ${SMAX}, at S = ${low[0].toFixed(2)}; the floor is 0`], [FAR.dmax.toExponential(1), 'largest difference between the two computations along the curve'],
+    [cross ? 'S = ' + cross[0].toFixed(2) : PLACED ? 'not by S = ' + SMAX : '—', PLACED ? `where the zero placed at ${PLACED.sig.toFixed(3)} ± ${PLACED.t.toFixed(2)}i takes the pair below the floor` : 'no zero placed: click the map above']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  // the pair on the w line
+  const bp = $('c-pair'), W = Math.max(280, bp.clientWidth), Hp = 120, m = {l: 46, r: 12, t: 8, b: 28}, wm = SMAX / 2 + a, pp = []; let pm = 0;
+  for (let i = 0; i <= 2400; i++){ const w = -wm + 2 * wm * i / 2400, v = WIN.g(w - FS / 2) + WIN.g(w + FS / 2); pp.push([w, v]); pm = Math.max(pm, Math.abs(v)); }
+  const fp = frame(W, Hp, m, [-wm, wm], [-1.1 * pm, 1.1 * pm], {xlab: 'w', ny: 2});
+  bp.innerHTML = `<svg viewBox="0 0 ${W} ${Hp}">` + fp.s + `<path d="${path(pp, fp.sx, fp.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`
+    + `<line x1="${fp.sx(-FS / 2)}" x2="${fp.sx(FS / 2)}" y1="${Hp - m.b - 3}" y2="${Hp - m.b - 3}" style="stroke:var(--arch);stroke-width:2"/><text x="${fp.sx(0)}" y="${Hp - m.b - 7}" text-anchor="middle" class="lbl" style="fill:var(--arch);font-size:11px">S = ${FS.toFixed(2)}</text></svg>`;
+  // the form against the distance
+  const b = $('c-far'), H = 280, m2 = {l: 46, r: 12, t: 10, b: 30}, yr = [-0.5, 2.3], f = frame(W, H, m2, [0, SMAX], yr, {xlab: 'S: the distance between the pieces; they read near x = e^S'});
+  let s = `<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="farclip"><rect x="${m2.l}" y="${m2.t}" width="${W - m2.l - m2.r}" height="${H - m2.t - m2.b}"/></clipPath></defs>` + f.s;
+  s += `<rect x="${m2.l}" y="${f.sy(0)}" width="${W - m2.l - m2.r}" height="${f.sy(yr[0]) - f.sy(0)}" style="fill:var(--div-neg);fill-opacity:.10"/>`;
+  s += `<line x1="${m2.l}" x2="${W - m2.r}" y1="${f.sy(1)}" y2="${f.sy(1)}" style="stroke:var(--muted);stroke-dasharray:3 4"/><text x="${W - m2.r - 4}" y="${f.sy(1) - 5}" text-anchor="end" class="lbl muted" style="font-size:10.5px">the two pieces’ energy alone</text>`;
+  s += `<text x="${W - m2.r - 4}" y="${f.sy(0) + 14}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--div-neg)">below the floor: the pair’s form would be negative</text>`;
+  for (const [l, w] of PP){ if (l > SMAX) break; const X0 = f.sx(l).toFixed(1); s += `<line x1="${X0}" x2="${X0}" y1="${H - m2.b}" y2="${(H - m2.b - 3 - 16 * w).toFixed(1)}" style="stroke:var(--muted);opacity:.6"/>`; }
+  if (yh) s += `<path clip-path="url(#farclip)" d="${path(yh, f.sx, f.sy)}" style="fill:none;stroke:var(--div-neg);stroke-width:1.6;stroke-dasharray:5 4"/>`;
+  s += `<path d="${path(yp, f.sx, f.sy)}" style="fill:none;stroke:var(--arch);stroke-width:1.8"/>`;
+  for (const p of yz) s += `<circle cx="${f.sx(p[0]).toFixed(1)}" cy="${f.sy(p[1]).toFixed(1)}" r="2.3" style="fill:var(--zero)"/>`;
+  s += `<line x1="${f.sx(FS)}" x2="${f.sx(FS)}" y1="${m2.t}" y2="${H - m2.b}" style="stroke:var(--ink);opacity:.6"/><circle cx="${f.sx(FS)}" cy="${f.sy(here)}" r="4.5" style="fill:var(--arch);stroke:var(--panel);stroke-width:1.5"/>`;
+  b.innerHTML = s + '</svg>';
+  crosshair(b, W, m2, [0, SMAX], S => `S = ${S.toFixed(2)}, x = e^S = ${big(Math.exp(S))}<br>from the primes: ${(1 + FAR.F(S) / F0).toFixed(4)}`);
+  // the sharp reading
+  const b3 = $('c-read'), H3 = 230, ym = 1.15 * READ.rm, f3 = frame(W, H3, m2, [0, SMAX], [-ym, ym], {xlab: 'S = log x'});
+  let s3 = `<svg viewBox="0 0 ${W} ${H3}"><defs><clipPath id="readclip"><rect x="${m2.l}" y="${m2.t}" width="${W - m2.l - m2.r}" height="${H3 - m2.t - m2.b}"/></clipPath></defs>` + f3.s;
+  s3 += `<path d="${path(READ.r0, f3.sx, f3.sy)}" style="fill:none;stroke:var(--muted);stroke-width:.9"/><path d="${path(READ.r1, f3.sx, f3.sy)}" style="fill:none;stroke:var(--arch);stroke-width:2"/>`;
+  if (wave){ const wp = []; for (let i = 0; i <= 2400; i++){ const S = SMAX * i / 2400; wp.push([S, wave(S)]); } s3 += `<path clip-path="url(#readclip)" d="${path(wp, f3.sx, f3.sy)}" style="fill:none;stroke:var(--div-neg);stroke-width:1.4;stroke-dasharray:5 4"/>`; }
+  s3 += `<line x1="${f3.sx(FS)}" x2="${f3.sx(FS)}" y1="${m2.t}" y2="${H3 - m2.b}" style="stroke:var(--ink);opacity:.6"/>`;
+  b3.innerHTML = s3 + '</svg>';
+  $('far-note').innerHTML = `Computed here in float64. The primes side is the definition: the archimedean integral as a cosine transform at lag S, minus each prime power's weight times the overlap of the
+    two pieces at its lag. The zeros side is the sum over the ${ZEROS.length} zeros found on the line up to height ${TMAX}. Every wave on the zeros side has a non-negative amplitude 2ĝ(γ)², so the curve cannot
+    reach below the floor: at worst every wave is in its trough at once. The dashed curves put one more zero in by hand through the classical explicit formula; they say nothing about ζ.`;
+}
+function renderFarFacts(){ $('far-facts').innerHTML = [
+    ['One sign is enough for the sharp count: σ·(ψ(x) − ⌊x⌋) ≤ C·x<sup>½+ε</sup> for one sign σ and every ε gives RH; the same for the Riesz mean of any order, the first being Σ (x − n)(Λ(n) − 1); the same for Mertens’ function', ['RH.OneSided.riemannHypothesis_of_oneSided_sharp', 'RH.OneSided.riemannHypothesis_of_oneSided_riesz', 'RH.OneSided.errK_one_eq', 'RH.OneSided.riemannHypothesis_of_oneSided_mertens']],
+    ['A piece and its mirror image a distance S apart are an even window, and a photon-free one when the piece is φ″ − φ/4', ['RH.OneSided.isWindow_mirrorWin', 'RH.OneSided.poleMoment_mirrorWin']],
+    ['The cross term of two short pieces far apart is x<sup>−½</sup> times a dilation average of ψ(x) − x, less a bounded trivial-zero term', ['RH.OneSided.weilSB_far_eq']],
+    ['Photon-free positivity bounds that cross term from one side by half the two energies, and that gives RH with no explicit formula; so a zero off the line gives a photon-free window with W &lt; 0', ['RH.OneSided.neg_weilSB_le_of_photonFree', 'RH.OneSided.riemannHypothesis_of_photonFreePos', 'RH.OneSided.exists_photonFree_window_neg_of_offLine']],
+  ].map(([t, r]) => `<div>${t}<br>${r.map(iref).join(' · ')}</div>`).join(''); }
+$('fs').addEventListener('input', e => { FS = +e.target.value; renderFar(); });
 
 // ---------- section 2: the strip ----------
 let PLACED = null;
@@ -336,7 +437,7 @@ function renderReadout(){
 }
 $('mapwrap').addEventListener('click', ev => { if (!MAP) return; const r = $('mapwrap').getBoundingClientRect(), px = (ev.clientX - r.left) * MAP.W / r.width, py = (ev.clientY - r.top) * MAP.H / r.height;
   const t = (px - MAP.m.l) / MAP.cw * MAP.Tm, sig = 1 - (py - MAP.m.t) / MAP.ch; if (t < 0 || t > MAP.Tm || sig < 0 || sig > 1) return;
-  PLACED = {t, sig: Math.abs(sig - 0.5) < 0.02 ? 0.5 : sig}; renderMap(); });
+  PLACED = {t, sig: Math.abs(sig - 0.5) < 0.02 ? 0.5 : sig}; renderMap(); renderFar(); });
 function renderFacts(){
   $('facts').innerHTML = `<div><b>What the Lean says about an off-line zero.</b></div>
     <div>${ref('RH.Thesis.PhotonFree.exists_photonFree_window_neg')}: if ξ(ρ₀) = 0 with Re ρ₀ ≠ ½ and Im ρ₀ ≠ 0, there is a level x and a
@@ -381,7 +482,7 @@ let raf = 0;
 $('xs').addEventListener('input', e => { X = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(renderBalance); });
 $('ws').addEventListener('input', e => { OM = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(renderBalance); });
 $('mode').addEventListener('change', renderMap);
-renderFacts(); renderBalance(); renderCount(); renderZ();
+renderFacts(); renderFarFacts(); renderBalance(); renderCount(); renderZ();
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderBalance(); renderCount(); renderZ(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
