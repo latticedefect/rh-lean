@@ -131,7 +131,8 @@ def lean_card(names):
         if r is None:
             out.append(f'<div class="ctx"><span class="mono">{html.escape(n)}</span> <span class="badge v-inc">not in the Lean data</span></div>')
         else:
-            out.append(f'<div class="ctx">{stmt(n)}<pre class="cc">{html.escape(r["concl"])}</pre></div>')
+            hyps = ''.join(h + '\n' for h in r['hyps'])
+            out.append(f'<div class="ctx">{stmt(n)}<pre class="cc">{html.escape(hyps + ("⊢ " if hyps else "") + r["concl"])}</pre></div>')
     return '<div class="card">' + ''.join(out) + '</div>'
 
 
