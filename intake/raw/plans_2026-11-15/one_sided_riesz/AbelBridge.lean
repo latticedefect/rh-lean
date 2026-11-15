@@ -87,6 +87,66 @@ theorem sum_vonMangoldt_sub_integral (F : ℝ → ℝ) (hF : ContDiff ℝ 1 F) {
   rw [habel, hibp, hcomm]
   ring
 
+/-- **The Abel bridge with an explicit derivative.** If `F` has derivative `F′` at every point of `[1, D]`, `F′` is
+continuous there, and `F(1) = F(D) = 0`, then `Σ_{n ≤ D} F(n) Λ(n) − ∫₁^D F = −∫₁^D errP(t) F′(t) dt`.
+Proof path: the form the far pairing's kernel `t^(-1/2) X(log t)` needs (it is only differentiable for `t > 0`). -/
+theorem sum_vonMangoldt_sub_integral_of_hasDerivAt (F F' : ℝ → ℝ) {D : ℝ} (h1D : 1 ≤ D)
+    (hd : ∀ t ∈ Icc (1 : ℝ) D, HasDerivAt F (F' t) t) (hc : ContinuousOn F' (Icc (1 : ℝ) D))
+    (hF'm : Measurable F') (hF1 : F 1 = 0) (hFD : F D = 0) :
+    (∑ k ∈ Finset.Icc 1 ⌊D⌋₊, F k * Λ k) - ∫ t in (1 : ℝ)..D, F t
+      = -∫ t in (1 : ℝ)..D, errP t * F' t := by
+  have hderiv : ∀ t ∈ Icc (1 : ℝ) D, deriv F t = F' t := fun t ht => (hd t ht).deriv
+  -- Abel summation for the prime sum
+  have habel := sum_mul_eq_sub_integral_mul₀ (f := F) (fun k : ℕ => (Λ k : ℝ)) (by simp) D
+    (fun t ht => (hd t ht).differentiableAt)
+    ((hc.integrableOn_Icc).congr_fun (fun t ht => (hderiv t ht).symm) measurableSet_Icc)
+  rw [hFD, zero_mul, zero_sub] at habel
+  have hsumL : ∑ k ∈ Finset.Icc 0 ⌊D⌋₊, F k * Λ k = ∑ k ∈ Finset.Icc 1 ⌊D⌋₊, F k * Λ k :=
+    sum_Icc_zero_eq (fun k => F k * Λ k) (by simp) _
+  have hpsi : ∀ t : ℝ, ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, (Λ k : ℝ) = errP t + t := by
+    intro t
+    rw [sum_Icc_zero_eq (fun k => (Λ k : ℝ)) (by simp)]
+    unfold errP
+    ring
+  rw [hsumL] at habel
+  simp only [hpsi] at habel
+  have hcongr : ∫ t in Ioc (1 : ℝ) D, deriv F t * (errP t + t) = ∫ t in Ioc (1 : ℝ) D, F' t * (errP t + t) :=
+    setIntegral_congr_fun measurableSet_Ioc (fun t ht => by rw [hderiv t ⟨ht.1.le, ht.2⟩])
+  rw [hcongr] at habel
+  -- integration by parts for the integral of `F`
+  have hiF' : IntervalIntegrable F' volume 1 D := hc.intervalIntegrable_of_Icc h1D
+  have hibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul (a := (1 : ℝ)) (b := D)
+    (u := F) (v := fun t => t) (u' := F') (v' := fun _ => (1 : ℝ))
+    (fun t ht => hd t (by rwa [Set.uIcc_of_le h1D] at ht)) (fun t _ => hasDerivAt_id t)
+    hiF' (continuous_const.intervalIntegrable _ _)
+  simp only [mul_one, hFD, hF1, zero_mul, sub_zero, zero_sub] at hibp
+  -- the two integrals
+  obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn (f := F') (s := Icc (1 : ℝ) D) hc
+  have hiE : IntervalIntegrable (fun t => F' t * errP t) volume 1 D := by
+    refine intervalIntegrable_of_bound (hF'm.mul measurable_errP) h1D
+      (B := M * (D ^ 2 + 1)) (fun t ht => ?_)
+    have ht0 : (0 : ℝ) ≤ t := by linarith [ht.1]
+    have hMt : |F' t| ≤ M := by simpa using hM t ⟨ht.1.le, ht.2⟩
+    have hM0 : 0 ≤ M := le_trans (abs_nonneg _) hMt
+    show |F' t * errP t| ≤ M * (D ^ 2 + 1)
+    rw [abs_mul]
+    refine mul_le_mul hMt ((abs_errP_le ht0).trans ?_) (abs_nonneg _) hM0
+    have : t ^ 2 ≤ D ^ 2 := by nlinarith [ht.1, ht.2]
+    linarith
+  have hiT : IntervalIntegrable (fun t => F' t * t) volume 1 D :=
+    (hc.mul continuousOn_id).intervalIntegrable_of_Icc h1D
+  have hsplit : ∫ t in Ioc (1 : ℝ) D, F' t * (errP t + t)
+      = (∫ t in (1 : ℝ)..D, F' t * errP t) + ∫ t in (1 : ℝ)..D, F' t * t := by
+    rw [← intervalIntegral.integral_of_le h1D, ← intervalIntegral.integral_add hiE hiT]
+    refine intervalIntegral.integral_congr (fun t _ => ?_)
+    ring
+  rw [hsplit] at habel
+  have hcomm : ∫ t in (1 : ℝ)..D, errP t * F' t = ∫ t in (1 : ℝ)..D, F' t * errP t :=
+    intervalIntegral.integral_congr (fun t _ => mul_comm _ _)
+  rw [habel, hibp, hcomm]
+  ring
+
 end RH.OneSided
 
 #print axioms RH.OneSided.sum_vonMangoldt_sub_integral
+#print axioms RH.OneSided.sum_vonMangoldt_sub_integral_of_hasDerivAt

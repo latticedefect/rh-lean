@@ -108,6 +108,15 @@ this pass is for `errP x = ψ(x) − x` rather than for the `−1`-compensated s
 - `AbelBridge.lean`: **`sum_vonMangoldt_sub_integral`**: for `F` of class `C¹` vanishing outside `[c, d]`, `1 < c ≤ d`,
   `Σ_{n ≤ d+1} F(n) Λ(n) − ∫₁^{d+1} F = −∫₁^{d+1} errP(t) F′(t) dt` (Abel summation and one integration by parts).
 
+### Fifth pass (Tom: "Go on"): toward the far pairing
+
+- `CrossSmooth.lean` (compiled against `.lake/intake_build`; it imports the intake module `CrossPairing`):
+  `hasDerivAt_crossCorr` (the cross-correlation of a continuous and a `C¹` compactly supported function has derivative the
+  cross-correlation with the derivative), `continuous_crossCorr`, `continuous_crossCorr_deriv`,
+  `contDiff_one_deriv_of_smooth`.
+- `AbelBridge.lean`: `sum_vonMangoldt_sub_integral_of_hasDerivAt`, the bridge for `F` with an explicit derivative on
+  `[1, D]` and `F(1) = F(D) = 0` (the kernel `t^(-1/2) X(log t)` is only differentiable for `t > 0`).
+
 ### The plan from here (the door and the bridge are built; the rest is not)
 
 1. **Dilation averages.** For a continuous weight `k` on `[1, w]`, `1 < w < 2`: `A_k(x) = ∫₁^w err0(x u) k(u) du`. By Fubini
