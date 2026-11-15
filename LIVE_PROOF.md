@@ -4886,3 +4886,17 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   form's least value is `1.3` times the margin `−(1 + 2R)` and its minimiser is mostly photon (`M₀²/‖g‖² = 0.55 … 0.71`). The mechanism
   I proposed (the next level's weakest photon-free window is the lower one made photon-free) is not supported: overlaps `0.62 … 0.64`.
   Equal values with different vectors: an exchange rate, not an inheritance.
+- TEST (`photon_lock`, receipt `compute/receipts/2026-11-15_photon_lock/`, registered 3cfa9087, script 596186de; Tom: "we're excepting a level of
+  quantization here as well", "Yes, test the lock"; 150 digits with `widen_budget`'s method): INCONCLUSIVE by its rule (a hash control of mine
+  cannot pass: the cache file's byte order is not reproducible; the content control passes to 30 digits). **Measured: the photon-free
+  minimum is `0.63937 … 0.63988` times the full form's second eigenvalue at every integer level 4 to 10** (resolved in the basis; `0.64002`,
+  `0.64013` at 11, 12 unresolved), while the eigenvalues fall from `10⁻⁷` to `10⁻³⁶`. Not exactly `16/25` (deviation `−6·10⁻⁴ … −1·10⁻⁴`). The
+  ratio equals `c₀²/(c₀² + c₁²)` to `10⁻⁶ … 10⁻¹⁰`, `c₀, c₁` the pole moments of the full form's two lowest eigenvectors, with
+  `|c₁/c₀| = 0.7503 … 0.7510`: the two weakest directions couple to the pole as `4 : 3` to one part in a thousand. No derivation.
+- NEG (`kerr_orbital_235`, receipt `compute/receipts/2026-11-15_kerr_orbital_235/`, registered 3cfa9087; Tom: "what if the RH and the 3
+  frequenscies is just M, Q , J into graviational waves", "try the oritbtial frequenesies from the kerr but it will change based on dimension
+  and their interaction"; my reading: `log 2, log 3, log 5` against the radial, vertical and azimuthal frequencies of an equatorial circular
+  orbit of the ladder's Kerr black holes `a/M = 2√(D−1)/D`): no rung matches within `10⁻³`. Least mismatch 4.5%, natural order, prograde,
+  on the extremal rung `D = 2` at `r = 2.697 M` (0.14 … 0.39 at the named rungs above; 27–133% for the other orders). The exact solution
+  is at `a = 1.04025 M`, `r = 2.49627 M`: beyond the extremal bound. Not tested: six or more spacetime dimensions (no spin bound there),
+  charge, eccentric or inclined orbits. The epicyclic formulas are from memory, checked against the innermost stable orbit.
