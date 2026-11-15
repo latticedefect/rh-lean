@@ -1,0 +1,22 @@
+start 2026-11-15 00:50:39 EST
+C1 0.0e+00 0.0e+00   C2 1.75e-14   C3 2.22e-16
+r=log2 theta=log3 phi=log5         prograde   best delta 4.5417e-02 at D = 2.0 (a = 1.00000), x = 2.69651
+r=log2 theta=log3 phi=log5         retrograde best delta 4.8986e-01 at D = 40.0 (a = -0.31225), x = 11.49476
+r=log2 theta=log5 phi=log3         prograde   best delta 3.2274e-01 at D = 40.0 (a = 0.31225), x = 17.87577
+r=log2 theta=log5 phi=log3         retrograde best delta 2.7295e-01 at D = 2.0 (a = -1.00000), x = 10.99939
+r=log3 theta=log2 phi=log5         prograde   best delta 5.0047e-01 at D = 2.0 (a = 1.00000), x = 2.28919
+r=log3 theta=log2 phi=log5         retrograde best delta 1.3251e+00 at D = 40.0 (a = -0.31225), x = 60.00000
+r=log3 theta=log5 phi=log2         prograde   best delta 5.6989e-01 at D = 40.0 (a = 0.31225), x = 60.00000
+r=log3 theta=log5 phi=log2         retrograde best delta 5.5409e-01 at D = 2.0 (a = -1.00000), x = 16.31273
+r=log5 theta=log2 phi=log3         prograde   best delta 4.8458e-01 at D = 2.0 (a = 1.00000), x = 8.35477
+r=log5 theta=log2 phi=log3         retrograde best delta 5.8716e-01 at D = 40.0 (a = -0.31225), x = 60.00000
+r=log5 theta=log3 phi=log2         prograde   best delta 5.8772e-01 at D = 2.0 (a = 1.00000), x = 60.00000
+r=log5 theta=log3 phi=log2         retrograde best delta 5.9266e-01 at D = 40.0 (a = -0.31225), x = 60.00000
+exact solutions, r=log2 theta=log3 phi=log5: a = 1.04025, x = 2.49627 (beyond extremal); a = 1.12917, x = 0.88110 (beyond extremal)
+exact solutions, r=log2 theta=log5 phi=log3: a = 2.64655, x = 2.17247 (beyond extremal)
+exact solutions, r=log3 theta=log2 phi=log5: none
+exact solutions, r=log3 theta=log5 phi=log2: none
+exact solutions, r=log5 theta=log2 phi=log3: none
+exact solutions, r=log5 theta=log3 phi=log2: none
+best: r=log2 theta=log3 phi=log5 prograde delta 4.5417e-02 at D = 2.0, x = 2.69651   H1 False  H2 False  controls True  VERDICT NEG
+end 2026-11-15 00:51:13 EST
