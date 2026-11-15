@@ -89,7 +89,15 @@ Not built (readings, each named in `dag/STATE.md`):
 Still not built: the door for smooth (bump) kernels, which `zetaReg_ne_zero_of_oneSided_general` is ready for (it needs the
 Mellin relation of a smooth reader, with `N` the kernel's transform); the one-sided twisted bound; the `χ` routes.
 
-### The plan from here (not built)
+### Third pass (Tom: "Continue"): step 1 of the plan, built
+
+`DilationDoor.lean` (no errors, no warnings, standard axioms): `dilAvg k w x = ∫₁^w err0(x u) k(u) du`,
+`dilMult k w s = ∫₁^w k(u) u^s du`; `differentiable_dilMult` (the multiplier is entire); `measurable_dilAvg`, `abs_dilAvg_le`;
+`dilReader_rel` (Fubini with `dilate_transform`: `s · transform = K(s) · s · (transform of err0) + K(s) − K(0)`);
+**`zeta_ne_zero_of_oneSided_dilAvg`**: for a continuous weight `k`, `1 < w < 2`, one sign and one exponent `e > 0`,
+`σ · dilAvg k w x ≤ C x^(½+e)` for large `x` gives `ζ(s) ≠ 0` wherever `Re s > ½ + e` and `dilMult k w s ≠ 0`.
+
+### The plan from here (step 1 is built; steps 2–4 are not)
 
 1. **Dilation averages.** For a continuous weight `k` on `[1, w]`, `1 < w < 2`: `A_k(x) = ∫₁^w err0(x u) k(u) du`. By Fubini
    and `dilate_transform`, `s · (transform of A_k) = K(s) · s · (transform of err0) + K(s) − K(0)`, `K(s) = ∫₁^w k(u) u^s du`
