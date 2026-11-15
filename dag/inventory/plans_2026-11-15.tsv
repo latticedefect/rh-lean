@@ -6,6 +6,15 @@ INTAKE	lemma	RH.OneSided.tailFun_reader_zero	one_sided_riesz/DilationAverage.lea
 INTAKE	lemma	RH.OneSided.integrableOn_gfun	one_sided_riesz/DilationAverage.lean	30	0	ok
 INTAKE	lemma	RH.OneSided.tailMellin_reader_zero	one_sided_riesz/DilationAverage.lean	37	0	ok
 INTAKE	theorem	RH.OneSided.dilate_transform	one_sided_riesz/DilationAverage.lean	45	0	ok
+INTAKE	def	RH.OneSided.dilAvg	one_sided_riesz/DilationDoor.lean	19	0	ok
+INTAKE	def	RH.OneSided.dilReader	one_sided_riesz/DilationDoor.lean	22	0	ok
+INTAKE	def	RH.OneSided.dilMult	one_sided_riesz/DilationDoor.lean	25	0	ok
+INTAKE	lemma	RH.OneSided.exists_bound_k	one_sided_riesz/DilationDoor.lean	29	0	ok
+INTAKE	theorem	RH.OneSided.differentiable_dilMult	one_sided_riesz/DilationDoor.lean	34	0	ok
+INTAKE	lemma	RH.OneSided.measurable_dilAvg	one_sided_riesz/DilationDoor.lean	106	0	ok
+INTAKE	lemma	RH.OneSided.abs_dilAvg_le	one_sided_riesz/DilationDoor.lean	117	0	ok
+INTAKE	theorem	RH.OneSided.dilReader_rel	one_sided_riesz/DilationDoor.lean	148	0	ok
+INTAKE	theorem	RH.OneSided.zeta_ne_zero_of_oneSided_dilAvg	one_sided_riesz/DilationDoor.lean	282	0	ok
 INTAKE	lemma	RH.OneSided.locallyIntegrableOn_of_bound	one_sided_riesz/MertensOneSided.lean	20	0	ok
 INTAKE	def	RH.OneSided.mertensReader	one_sided_riesz/MertensOneSided.lean	31	0	ok
 INTAKE	lemma	RH.OneSided.measurable_mertens	one_sided_riesz/MertensOneSided.lean	33	0	ok
