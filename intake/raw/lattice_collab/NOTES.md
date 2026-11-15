@@ -308,3 +308,8 @@ Lean beyond the statements cited.
 
 `NOTE_FOR_SETH_V305.md` (Tom: "Write the 305 note"): the ideas above written for Seth, each item marked Lean, measured or
 reading.
+
+**Built here (Tom: "can you try it here", "Yes, Riesz door"):** `intake/raw/plans_2026-11-15/one_sided_riesz/`, the
+one-sided door for the classical prime sum and its Riesz smoothings: `RH.OneSided.riemannHypothesis_of_oneSided_riesz`
+(for any order `k`, `σ · errK k x ≤ C x^(k+½+ε)` for one sign and every `ε` gives RH), using his Landau lemma unchanged.
+The bump-kernel form of `pin/SethCrossReader.lean` is not built.

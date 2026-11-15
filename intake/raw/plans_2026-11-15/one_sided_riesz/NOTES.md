@@ -1,0 +1,53 @@
+# One-sided readers: the Riesz door (2026-11-15)
+
+Tom: "seth wants ideas for 305", "can you try it here", "don't we have stuff in our repo on this", "could the smoothness
+come from doing to higher dimensions", "Yes, Riesz door".
+
+Seth Schultz's V305 (`intake/raw/lattice_collab/`) proves: one fixed sign of his sharp block reader of `Λ − 1`, bounded by
+`C x^ε`, gives RH. This folder is the same statement for the classical prime sum and its Riesz smoothings, built on what the
+DAG already had sealed from his Mellin door.
+
+## What is proved (`lake env lean` through `test.sh`, no errors, no warnings; every theorem on `[propext, Classical.choice, Quot.sound]`)
+
+| file | statement |
+|---|---|
+| `OneSidedDoor.lean` | `zetaReg_ne_zero_of_oneSided`: a reader `r` with `D(s) · zetaReg(s) · ∫₁^∞ x^(−s−½) r(x) dx = −zetaReg′(s) − zetaSing(s) zetaReg(s)` on `Re s > r1` (`D` entire, nonzero at real points right of `½`) and `σ · r(x) ≤ C x^ε` for one sign and all `x > 1` has `zetaReg ≠ 0` on `Re s > ½ + ε` |
+| `RieszReader.lean` | `err0 x = Σ_{n ≤ x} (Λ(n) − 1)`, `errK k` its `k`-fold integral from 1, `reader k x = errK k x / x^(k+½)`; `reader_rel_zero` (order 0); `riemannHypothesis_of_oneSided_of_rel`; **`riemannHypothesis_of_oneSided_sharp`: `σ · (ψ(x) − ⌊x⌋) ≤ C x^(½+ε)` for one sign and every `ε` gives RH** |
+| `TailPrimitive.lean` | `tail_primitive`: `∫₁^∞ x^(−(w+1)) (∫₁^x e) dx = w⁻¹ ∫₁^∞ t^(−w) e(t) dt` for measurable `e` with `\|e t\| ≤ t^m`, `m + 1 < Re w` (Fubini; Mathlib only) |
+| `RieszDoor.lean` | `reader_rel` (every order: multiplier `1/(s(s+1)⋯(s+k))`); **`riemannHypothesis_of_oneSided_riesz`: for any `k`, `σ · errK k x ≤ C x^(k+½+ε)` for one sign and every `ε` gives RH**; `errK_one_eq`: `errK 1 x = Σ_{n ≤ x} (x − n)(Λ(n) − 1)`, the first Riesz mean |
+
+## What it uses
+
+- Landau's theorem on Mellin transforms of nonnegative functions: Seth Schultz's
+  `nonnegative_mellin_integrable_of_entire_relation` and `differentiableOn_tailMellin_of_integrable`
+  (`lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean`, Mathlib only,
+  read end to end, compiled unchanged at the pin into `.lake/intake_build_riesz/` by `test.sh --deps`).
+- Sealed, from his Mellin door (`RH.Collab.Mellin`): `LSeries_eq_mellinCont` (Abel summation), `zetaReg`, `zetaSing`,
+  `deriv_zetaReg`, `eventually_eq_zero_of_deriv_eq_mul`; sealed `RH.Shot.riemannZeta_ne_zero_of_real` and
+  `RH.riemann_hypothesis_of_zeta_ne_zero`.
+
+## How it goes
+
+`h(x) = C x^ε − σ r(x) ≥ 0`. With `P = (s − ½ − ε) · D · zetaReg` and an entire `Q`, `P · (Mellin transform of h) = Q` on a
+right half-plane; `P` has no real zero right of `½ + ε` (no real zero of `ζ` in `(0, 1)`), so Landau's theorem pushes the
+transform's convergence to `Re s > ½ + ε`. There `zetaReg′ = q · zetaReg` with `q` continuous wherever `Re s > ½ + ε`, so a
+zero of `zetaReg` would make it vanish identically. The multiplier of order `k` has no zeros, so one reader is enough: no
+second kernel is needed (his "two widths").
+
+## What is not proved
+
+- The open input: the one-sided bound itself, for any sign and any order. It is RH-strength. That RH gives it is classical
+  and not in Lean here.
+- The closed form of `errK k` for `k ≥ 2` (`Σ (x − n)^k (Λ(n) − 1)/k!` minus nothing: the base point is 1 and `Λ(1) − 1 = −1`
+  is in the sum); only `k = 1` is proved.
+- Tom's question whether the smoothing comes from higher dimensions: classically a sharp ball in `d + 2k` dimensions summed
+  over the `2k` extra coordinates is the Riesz weight of order `k` on the `d`-dimensional norms. That is a reading; nothing
+  here is about lattices. The sealed `RH.DLadder` statements are the theta (Gaussian) reader of `E₈`, a different kernel.
+- The same door for the cross-pairing kernels of `lattice_collab/pin/SethCrossReader.lean` (smooth bumps): not built; it
+  would need a hypothesis that two multipliers have no common zero.
+
+## Before this, in the record
+
+`plans_2026-11-08/fold_step/` (`rh_iff_abscissa`: RH iff the zero-free abscissa can always be lowered; the same shape with
+no reader); sealed `RH.Collab.Mellin.riemannHypothesis_of_twisted_bound` (two-sided); sealed
+`RH.Thesis.MoebiusDoor.rh_of_mertensSqrt` (two-sided, Mertens). No one-sided statement of ours before this folder.

@@ -8,7 +8,6 @@ import OneSidedDoor
 import Theorems.Thm_RH_Collab_Mellin_LSeries_eq_mellinCont
 import Theorems.Thm_RH_Collab_Mellin_deriv_zetaReg
 import Theorems.Thm_RH_Collab_Mellin_LSeriesSummable_vonM
-import Theorems.«Thm_RH_Collab_Mellin_LSeriesSummable_one'»
 import Theorems.Thm_RH_Collab_Mellin_measurable_psum
 import Theorems.Thm_RH_Collab_Mellin_locallyIntegrable_psum
 import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
@@ -211,10 +210,10 @@ theorem reader_rel_zero {s : ℂ} (hs : 2 < s.re) :
     rw [← err0_cast, Complex.norm_real, Real.norm_eq_abs, one_mul, Real.norm_eq_abs,
       abs_of_nonneg (Real.rpow_nonneg hx _), Real.rpow_two]
     exact abs_err0_le hx
-  have hS : LSeriesSummable (vonM - 1) s := (LSeriesSummable_vonM h1).sub (LSeriesSummable_one' h1)
+  have hS : LSeriesSummable (vonM - 1) s := (LSeriesSummable_vonM h1).sub (LSeriesSummable_one_iff.mpr h1)
   have hL := LSeries_eq_mellinCont (vonM - 1) (by norm_num : (0 : ℝ) ≤ 2) hO hs hS
   have hsub : LSeries (vonM - 1) s = LSeries vonM s - LSeries 1 s :=
-    LSeries_sub (LSeriesSummable_vonM h1) (LSeriesSummable_one' h1)
+    LSeries_sub (LSeriesSummable_vonM h1) (LSeriesSummable_one_iff.mpr h1)
   have hT : tailMellin (reader 0) s = ∫ x in Ioi (1 : ℝ), psum (vonM - 1) x * (x : ℂ) ^ (-(s + 1)) := by
     unfold tailMellin
     refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
