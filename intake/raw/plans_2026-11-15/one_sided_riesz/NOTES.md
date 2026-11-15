@@ -117,16 +117,44 @@ this pass is for `errP x = ψ(x) − x` rather than for the `−1`-compensated s
 - `AbelBridge.lean`: `sum_vonMangoldt_sub_integral_of_hasDerivAt`, the bridge for `F` with an explicit derivative on
   `[1, D]` and `F(1) = F(D) = 0` (the kernel `t^(-1/2) X(log t)` is only differentiable for `t > 0`).
 
-### The plan from here (the door and the bridge are built; the rest is not)
+### Sixth pass (Tom: "Go on"): the far pairing is a dilation average, its door, and positivity as the one side
 
-1. **Dilation averages.** For a continuous weight `k` on `[1, w]`, `1 < w < 2`: `A_k(x) = ∫₁^w err0(x u) k(u) du`. By Fubini
-   and `dilate_transform`, `s · (transform of A_k) = K(s) · s · (transform of err0) + K(s) − K(0)`, `K(s) = ∫₁^w k(u) u^s du`
-   entire. With `zetaReg_ne_zero_of_oneSided_general` (`N = K`): a one-sided bound on `A_k` gives no zero where `K ≠ 0`.
-2. **The far pairing as a dilation average of `errP`**: apply `sum_vonMangoldt_sub_integral` to `F(t) = t^{-1/2} X(log t)`, `X` the
-   cross-correlation of the two pieces (needs `X` of class `C¹`, the substitution `t = e^y` in the pole integral, the change
-   of variable `t = x u`, and the trivial-zero term, which is `O(x^{-5/2})`).
-3. **The Weil form's far pairing is such a reader** up to the pole and trivial-zero terms
-   (`lattice_collab/pin/SethCrossReader.lean`); even photon-free two-piece windows give one side of it.
-4. **The `χ` versions**: the same with `Λ(n)(1 + χ(n))`, `Z = zetaReg · L(·, χ)` (`OneSidedZ.lean`), the far pairing of
+All three files are compiled against `.lake/intake_build` (they import the intake module `CrossPairing` through
+`CrossSmooth`); no errors, no warnings, standard axioms.
+
+- `FarPairing.lean`: `isBump_deriv` (the derivative of a piece is a piece), `crossCorr_shift` (translating the right piece
+  translates the cross-correlation), the kernel `Fk X T t = t^(-1/2) X(log t − T)` with its derivative `Fk'`
+  (`hasDerivAt_Fk`, continuity, measurability), `tsum_primes_eq` (the primes read on `X(log n − T)` are a finite sum),
+  `integral_pole_eq` (the pole integral in the variable `t = e^y`).
+- `FarPairingDoor.lean`: the weight `kap X X′ c U = U^(-3/2) (X′(log U − c) − X(log U − c)/2)` (clamped at `U = 1`),
+  `integral_errP_Fk'_eq` (the change of variable `t = x U`), the trivial-zero kernel `triv` with `crossK = e^{y/2} − triv`
+  and its bound right of `δ/2`, and
+  **`weilSB_far_eq`**: for smooth pieces `u` on `[0, a]`, `v` on `[0, b]`, a margin `δ > 0` and `x ≥ 1`,
+  `weilSB u (shift (log x + a + δ) v) = x^(-1/2) · dilAvgP kap e^{a+b+2δ} x − ∫ triv · X`, with `X = crossCorr u v` and
+  `kap` built from `X` and `crossCorr u v′`. So the far pairing **is** a dilation average of `ψ(x) − x`, up to a bounded
+  trivial-zero term (`abs_tau_le`). Hence the door **`zeta_ne_zero_of_oneSided_far`**: for `a + b + 2δ < log 2`, one sign
+  `σ` and an exponent `e > 0`, `σ · weilSB u (shift (log x + a + δ) v) ≤ C x^e` for large `x` gives `ζ(s) ≠ 0` wherever
+  `Re s > ½ + e` and the pair's multiplier `dilMult kap e^{a+b+2δ} s` is not zero.
+- `PositivityDoor.lean`: `neg_weilSB_le_of_statPos` (the two-piece function `u + v_T` is one test function, so
+  nonnegativity of the form gives `−weilSB u v_T ≤ (weilS u + weilS v)/2`: one side, with a constant), and
+  **`zeta_ne_zero_of_statPos_pair`**: stationary positivity at every length gives `ζ(s) ≠ 0` at every `s` with
+  `Re s > ½` where the multiplier of some pair of short pieces does not vanish.
+
+What this is and is not. For `ζ` the implication "positivity ⇒ RH" is already in the record through the explicit formula
+(`RH.LevinsonEquiv.rh_iff_statPos`); this chain reaches the same conclusion from the form's definition, Abel summation and
+Landau's theorem, with no explicit formula, which is what the `χ` routes lack. It is not yet "positivity ⇒ RH" on this
+path: the multiplier hypothesis is still there.
+
+### The plan from here (steps 1 to 3 are built; 4 and 5 are not)
+
+1. **Dilation averages** (built: `DilationDoor.lean`, `PoleReader.lean`).
+2. **The far pairing as a dilation average of `errP`** (built: `weilSB_far_eq`).
+3. **Positivity gives one side of it** (built: `zeta_ne_zero_of_statPos_pair`).
+4. **Every zero is seen by some pair** (not built; a reading). With `U = e^y` and one integration by parts the multiplier
+   should be `−s · e^{(a+δ)(s−½)} · (∫ u(w) e^{−w(s−½)} dw) · (∫ v(t) e^{t(s−½)} dt)`: the cross-correlation's transform is
+   a product. For nonnegative pieces shorter than `π / (2 |Im s|)` both factors have positive real part, so the multiplier
+   is not zero. That would remove the hypothesis `hK` and give `(∀ L, StatPos L) → RiemannHypothesis` without the explicit
+   formula. Needs: a nonnegative nonzero piece of every length, the product formula, the two non-vanishing bounds.
+5. **The `χ` versions**: the same with `Λ(n)(1 + χ(n))`, `Z = zetaReg · L(·, χ)` (`OneSidedZ.lean`), the far pairing of
    `weilFormChi` (its Lévy form is in `plans_2026-11-12/qi_ground_state_door/`), and no zero of `L(·, χ₋₄)` at real points
    of `(½, 1)` (not in the record). The end of this line is `WeilCriterionK` without `ExplicitFormulaChi`.
