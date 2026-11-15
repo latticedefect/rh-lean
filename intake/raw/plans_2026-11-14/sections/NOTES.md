@@ -155,6 +155,13 @@ That pattern tested (`compute/receipts/2026-11-15_photon_inheritance/`, NEG by i
 `0.96` to `1.14` units of level; the two minimisers overlap `0.62`. An exchange rate near one, not an inequality and not an
 inherited vector.
 
+The lock inside that exchange (`compute/receipts/2026-11-15_photon_lock/`, 150 digits with `widen_budget`'s method;
+INCONCLUSIVE by its rule on a hash control that cannot pass, the content control passing to 30 digits): at one level, the
+photon-free minimum is `0.63937 … 0.63988` times the full form's second eigenvalue at every integer level 4 to 10, while the
+eigenvalues fall from `10⁻⁷` to `10⁻³⁶`. Not exactly `16/25` (off by `1·10⁻⁴` to `6·10⁻⁴`). It equals `c₀²/(c₀² + c₁²)` to
+`10⁻⁶` and better, `c₀, c₁` the pole moments of the full form's two lowest eigenvectors, with `|c₁/c₀| = 0.7503 … 0.7510`.
+Measured, with no derivation.
+
 ## How the proof goes
 
 A zero `ρ` of `ζ` with `a < Re ρ < b` gives the functional `f ↦ 𝓜f(ρ)`. It kills every section, because a section's Mellin
