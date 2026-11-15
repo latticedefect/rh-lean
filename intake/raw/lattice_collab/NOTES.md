@@ -265,3 +265,43 @@ is structural (his scope: a replacement for a cited count) and moves none of his
 `NOTE_FOR_SETH_V319.md` (Tom: "Write the note"): the result, the change of basis, the finish on his side and what he needs
 to use it, written for Seth. Checked for it: `intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean` compiles on its own at
 our pin (`import Mathlib` only; `lake env lean`, no errors, 2026-11-15).
+
+## Ideas for V305 from our record (Tom, 2026-11-15: "this is 305", "yes seth wants ideas for 305")
+
+V305's open premise, read in his Lean (`v305-one-sided-projected-rh-bridge/OneSidedProjectedMellin.lean:18-21`):
+`OneSidedProjectedTwoWidthBound σ`, one fixed sign of the block reader `D̃ x w (Λ − 1)` bounded by `C x^ε` for all large
+real `x`, `w = 2, 4`; V306 (`v306-sc1-endpoint/SC1Endpoint.lean:67`, `v306-sc1-flip/SC1Flip.lean:653`) reduces it to
+`SC1 σ`, one-sided `x^{1/2+ε}` control of block-relative partial sums of `Λ − 1` with one affine-in-`log` fit removed.
+Nothing here proves it. What the record has that is the same kind of object:
+
+- **Our cross pairing is a block reader.** `RH.CrossPairing.weilSB_of_disjoint_kernel` (intake
+  `plans_2026-11-13/levinson_step/`, added after our first read of his repository): for a piece `u` left of a piece `v`,
+  `B(u, v) = ∫ crossK · X − Σ_n Λ(n) n^{-1/2} X(log n)`, `X` the cross-correlation, `crossK(y) = e^{y/2} − e^{−5y/2}/(1 − e^{−2y})`
+  (pole and trivial zeros). With `v` translated by `t` the sum runs over `n ∈ [e^{t−a}, e^{t+b}]`, a block `[x, w x)` with
+  `w = e^{a+b}`. Reading, not in Lean: the pole term is `Σ_n n^{-1/2} X(log n)` up to an Euler–Maclaurin error that is
+  negligible for smooth `X`, so this is a reader of his `f = Λ − 1` against the smooth kernel `n^{-1/2} X(log n)`.
+- **Tested, `pin/SethCrossReader.lean`** (`lake env lean` against `.lake/intake_build`, no errors, standard axioms; output
+  `pin/SethCrossReader.out`): `weilS_two_piece`: for `t > a`, `weilS (u + shift t v) = weilS u + weilS v + 2 · (block
+  reader)`, the two diagonal values independent of `t`; so a one-sided bound on the reader is a lower bound for the Weil
+  form on the two-piece functions `u + shift t v` (the other sign: `u − shift t v`). `weilSB_shift_sq_le`,
+  `block_reader_sq_le`: if the stationary form is nonnegative at every length (RH, by `RH.LevinsonEquiv.rh_iff_statPos`),
+  `(block reader)² ≤ weilS u · weilS v` for every `t`: bounded uniformly in `x`. Not proved: the V305 direction for these
+  kernels (a one-sided bound for two fixed pairs ⇒ RH); his Landau lemma `nonnegative_mellin_integrable_of_entire_relation`
+  (`NonnegativeMellinBoundary.lean:508`) is the tool.
+- **One sign is one parity sector.** Sealed `RH.ConnectLeeYang.riemannHypothesis_of_evenSector'` (the even sector alone
+  gives RH) is our form of "one sign suffices". Measured (`2026-11-13_prime_innovation`, MIXED; with
+  `2026-11-04_weil_levinson`, NEG): positivity through lag `log n` pins the weight a point mass at `log n` may carry to an
+  interval around `Λ(n) n^{-1/2}`; at all 27 positions the upper end is closed by the even sector and the lower end by
+  the odd sector; the half-width falls from `0.30` (`n = 3`) to `3·10⁻⁵` (`n ≈ 20`) at spacing `0.004`.
+- **Unconditional base.** `RH.OddSectorTwo.statPos_log_two` (intake): the stationary form is nonnegative on every piece
+  of length `≤ log 2`; for such a piece `weilS u` has no prime term (its autocorrelation vanishes beyond `log 2`). Sealed:
+  the whole form on even windows at every level `≤ 7/2`.
+- **Negatives that match his walls.** A Gram of lattice, Hecke or Brandt vectors gives values of `L`, not the sign
+  (`fold_test_v2`, `2026-11-02_u167_wick`, `2026-10-29_fricke_parity_v2`, `2026-11-14_linear_gram`; his V213 wall and
+  harmonic-Hecke negative). A positive multiple of the level below does not give the next level
+  (`2026-11-14_step_domination_v2`, NEG; his V307/V308 supercritical renormalization). No inequality implying the step
+  survived `2026-11-01_widen_budget`. The step is not a pointwise kernel comparison (sealed
+  `RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails`).
+
+Every form above is RH-strength; none is a proof. Not read for this: `LIVE_PROOF.md` §8, `dag/triage/`, the V305–V318
+Lean beyond the statements cited.
