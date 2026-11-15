@@ -4,8 +4,11 @@ Read against `seth-schultz/lattice-collab`, branch `seth-gh-2026-10-31` @ `0d9c5
 `v305-one-sided-projected-rh-bridge/OneSidedProjectedMellin.lean:18`: for one fixed `σ = ±1`, every `ε > 0` has `C, X0`
 with `σ · D̃ x w (Λ − 1) ≤ C · x^ε` for all real `x ≥ X0` and `w = 2, 4`.
 
-We have no proof of it. What follows is what our Weil-positivity work says about the same object. Each item is marked
-**Lean** (compiles on our side, standard axioms), **measured** (a registered run), or **reading** (not checked).
+We have no proof of it. What follows is what our side says about the same object. Each item is marked **Lean** (compiles
+on our side, standard axioms), **measured** (a registered run), or **reading** (not checked).
+
+New since the first version of this note: §2, your V305 argument run for the classical prime sum and its Riesz
+smoothings, in Lean, using your Landau lemma unchanged.
 
 ## 1. Your reader is the Weil form on a two-piece test function
 
@@ -60,7 +63,7 @@ interface does not include, for smooth kernels.
   **Reading:** your V305 route should run unchanged: the Mellin multiplier is the product of the two pieces'
   transforms, entire; two pairs `(u, v)` of different lengths play the role of your two widths in
   `riemannHypothesis_of_multiplier_continuations`. With `block_reader_sq_le` that would make the smooth premise an
-  equivalence with RH. We have not done this step.
+  equivalence with RH. We have not done this step for bump kernels; §2 does it for Riesz kernels.
 - *Your sharp reader as a limit.* **Reading:** letting `u` shrink to a point mass turns `X_t` into `v_t` itself, the
   linear reader. `W(u)` then diverges (logarithmically, from the `k` term), which is where a `log` power appears in the
   sharp case and not in the smooth one.
@@ -72,7 +75,52 @@ interface does not include, for smooth kernels.
   number computed from no primes at all. That is an exact check of the kind your `NEXT_TASK.md` asks for; it tests the
   identity, and a violation would refute RH, so it is not evidence either way.
 
-## 2. One sign is one parity sector
+## 2. Your one-sided argument for the prime sum and its Riesz means (built)
+
+**Lean (`riemannHypothesis_of_oneSided_riesz`):**
+
+```lean
+def err0 (x : ℝ) : ℝ := ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, (Λ k - 1)        -- ψ(x) − ⌊x⌋: your f = Λ − 1, summed sharply
+def errK : ℕ → ℝ → ℝ
+  | 0 => err0
+  | k + 1 => fun x => ∫ t in (1 : ℝ)..x, errK k t                  -- integrated k times from 1
+
+theorem riemannHypothesis_of_oneSided_riesz (k : ℕ) (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
+    (hbound : ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x →
+      σ * errK k x ≤ C * x ^ ((k : ℝ) + 1 / 2 + ε)) : RiemannHypothesis
+```
+
+One fixed sign, every `ε`, all large real `x`, any order `k`. Order 0 is the classical sharp case. Order 1 is the first
+Riesz mean: `errK 1 x = Σ_{n ≤ x} (x − n)(Λ(n) − 1)` (**Lean**: `errK_one_eq`).
+
+How it is built:
+
+- **Your Landau lemma, unchanged.** `nonnegative_mellin_integrable_of_entire_relation` and
+  `differentiableOn_tailMellin_of_integrable` from your `NonnegativeMellinBoundary.lean` compile as they are at our
+  revision (Lean `v4.33.1`).
+- **Order 0 from your own Mellin door.** We had ported your `OriginalMellinRH` on 2026-11-01; its Abel summation
+  (`LSeries_eq_mellinCont`), `zetaReg`, `zetaSing`, `deriv_zetaReg` and `eventually_eq_zero_of_deriv_eq_mul` give
+  `s · zetaReg(s) · ∫₁^∞ x^(−s−1) err0(x) dx = −zetaReg′(s) − zetaSing(s) zetaReg(s)` for `Re s > 2`.
+- **Each further order is one Fubini step** (`tail_primitive`, Mathlib only):
+  `∫₁^∞ x^(−(w+1)) (∫₁^x e) dx = w⁻¹ ∫₁^∞ t^(−w) e(t) dt`. So order `k` has the multiplier `1/(s(s+1)⋯(s+k))`.
+- **The step itself is graded** (`zetaReg_ne_zero_of_oneSided`): a one-sided bound with exponent `ε` gives no zero on
+  `Re s > ½ + ε`.
+
+What this says for V305:
+
+- **No second kernel is needed.** The Riesz multiplier has no zeros, so one reader and one sign suffice. **Reading:** your
+  two widths are there because the multipliers of the sharp block kernel do vanish.
+- **Smoothing weakens the premise and keeps the conclusion.** **Reading:** integrating a one-sided bound gives a one-sided
+  bound, so the order-`k` premise follows from the sharp one, and it still gives RH. Applied to your `D̃` (integrate in `x`),
+  the premise you must prove gets weaker; your two widths stay, since your multipliers are unchanged up to the factors
+  `1/(s + j)`.
+- **Where the smoothing could come from.** **Reading**, classical: a sharp ball in `d + 2k` dimensions, summed over the
+  `2k` extra coordinates, is the Riesz weight of order `k` on the `d`-dimensional norms. So an order-`k` reader is what a
+  sharp cutoff on a lattice of `2k` more dimensions reads on the smaller one. Nothing in our Lean is about lattices.
+- **Portable in principle.** The four files use only Mathlib, your two files above, and two facts you have (`ζ ≠ 0` at
+  real points of `(0, 1)`; `ζ ≠ 0` on `Re s > ½` gives Mathlib's RH). Not compiled at your pin.
+
+## 3. One sign is one parity sector
 
 **Lean (sealed on our side):** positivity of the Weil form on the even sector alone gives RH
 (`riemannHypothesis_of_evenSector'`). That is our form of your "one fixed sign suffices".
@@ -86,7 +134,7 @@ much prime weight fails first on even functions, too little on odd ones.
 So an upper bound on prime weight is an even-sector statement and a lower bound an odd-sector one. Everything we have
 proved unconditionally (below) is in the even sector or at length `≤ log 2`.
 
-## 3. A finite form you can compute
+## 4. A finite form you can compute
 
 **Measured, same run:** the half-width of that interval falls from `0.30` at `n = 3` to `0.0085` at `n = 5`, `5·10⁻⁴` at
 `n = 11` and between `2·10⁻⁵` and `6·10⁻⁵` at `n = 19–23` (grid spacing `0.004`), with the true weight inside at every
@@ -96,7 +144,7 @@ Levinson's recursion for the translation-invariant form: each new lag must land 
 It is a restatement of positivity, not a law that proves it. The step from one length to the next is our own open input
 (a Cauchy–Schwarz inequality between two overlapping copies, RH-strength at each step).
 
-## 4. Negatives of ours that match your walls
+## 5. Negatives of ours that match your walls
 
 - **Lattice, Hecke or Brandt Gram vectors carry values of `L`, not the sign.** Four runs (`fold_test_v2`,
   `2026-11-02_u167_wick`, `2026-10-29_fricke_parity_v2`, `2026-11-14_linear_gram`). Same finding as your V213 wall and
@@ -112,14 +160,21 @@ It is a restatement of positivity, not a law that proves it. The step from one l
 - `W(u) ≥ 0` for every piece of length `≤ log 2` (**Lean**), and for every even window at level `≤ 7/2` (**Lean**, sealed).
 - Nothing at large separation. `W(u ± v_t) ≥ −C e^{εt}` for large `t` is your premise in our language, and we cannot
   prove it either. Every form in this note is RH-strength.
+- The one-sided bound of §2, for any sign and any order. That RH gives it is classical and not in our Lean, so §2 is a
+  door, not yet an equivalence.
 - We have not read the Lean of V306–V318; what we know of `SC1` is its definition and `riemannHypothesis_of_SC1`.
 
 ## Where it lives
 
-In Tom's `rh-lean` (Lean `v4.33.1`, Mathlib `0df444a`), not portable as single files: the proofs use our sealed corpus.
+In Tom's `rh-lean` (Lean `v4.33.1`, Mathlib `0df444a`). §1 is not portable as single files: its proofs use our sealed
+corpus. §2 is four files, about 800 lines, on Mathlib and your own two files.
 
 | statement | file |
 |---|---|
+| `riemannHypothesis_of_oneSided_riesz`, `reader_rel`, `errK_one_eq` | `intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean` |
+| `riemannHypothesis_of_oneSided_sharp`, `reader_rel_zero`, the readers | `…/one_sided_riesz/RieszReader.lean` |
+| `zetaReg_ne_zero_of_oneSided` (the graded step) | `…/one_sided_riesz/OneSidedDoor.lean` |
+| `tail_primitive` (Fubini, Mathlib only) | `…/one_sided_riesz/TailPrimitive.lean` |
 | `weilS_two_piece`, `weilSB_shift_sq_le`, `block_reader_sq_le` | `intake/raw/lattice_collab/pin/SethCrossReader.lean` |
 | `weilSB_of_disjoint_kernel` (the cross pairing in kernel form) | `intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean` |
 | `rh_iff_statPos`, `cross_of_statPos`, `weilS_shift`, `statPos_log_two` | `intake/raw/plans_2026-11-13/levinson_step/` |
