@@ -1,0 +1,37 @@
+start 2026-11-14 21:54:04 EST
+C0 exp(Ei): max relative difference scipy vs mpmath over 15 points: 5.983e-14
+C0 counterterm exp(-E1((s-1)L)): scipy vs mpmath max relative difference 3.413e-15; jump across s = 1: 3.277e-06
+line sigma=0.50 (54 s): P=100 ward 5.254276e-02 raw 2.586085e+00  P=1000 ward 4.168693e-02 raw 1.010479e+04  P=10000 ward 3.504662e-02 raw 1.971565e+14  P=100000 ward 2.716471e-02 raw 1.085879e+43  P=1000000 ward 1.907542e-02 raw 1.060800e+123
+line sigma=0.55 (58 s): P=100 ward 2.144790e-02 raw 1.213385e+00  P=1000 ward 1.250943e-02 raw 3.196811e+02  P=10000 ward 7.909969e-03 raw 7.332065e+08  P=100000 ward 4.467989e-03 raw 1.036609e+25  P=1000000 ward 2.126210e-03 raw 4.550382e+65
+line sigma=0.60 (58 s): P=100 ward 8.964335e-03 raw 6.444421e-01  P=1000 ward 3.925406e-03 raw 2.527464e+01  P=10000 ward 1.922247e-03 raw 1.785069e+05  P=100000 ward 8.149192e-04 raw 1.503390e+14  P=1000000 ward 2.682966e-04 raw 3.721745e+34
+line sigma=0.70 (57 s): P=100 ward 1.664371e-03 raw 2.346682e-01  P=1000 ward 4.295184e-04 raw 1.017305e+00  P=10000 ward 1.333896e-04 raw 1.951254e+01  P=100000 ward 3.350123e-05 raw 6.147958e+03  P=1000000 ward 5.484432e-06 raw 3.790858e+08
+line sigma=0.75 (58 s): P=100 ward 7.369400e-04 raw 1.561012e-01  P=1000 ward 1.484821e-04 raw 3.650492e-01  P=10000 ward 3.739319e-05 raw 1.846543e+00  P=100000 ward 7.329227e-06 raw 3.114530e+01  P=1000000 ward 8.556665e-07 raw 4.601858e+03
+line sigma=0.80 (58 s): P=100 ward 3.316973e-04 raw 1.106182e-01  P=1000 ward 5.261434e-05 raw 1.644401e-01  P=10000 ward 1.082402e-05 raw 3.810992e-01  P=100000 ward 1.663368e-06 raw 1.426900e+00  P=1000000 ward 1.391326e-07 raw 1.140589e+01
+line sigma=0.85 (57 s): P=100 ward 1.515966e-04 raw 8.489684e-02  P=1000 ward 1.905249e-05 raw 8.819802e-02  P=10000 ward 3.217791e-06 raw 1.245721e-01  P=100000 ward 3.887935e-07 raw 2.204800e-01  P=1000000 ward 2.338897e-08 raw 4.949803e-01
+line sigma=0.90 (58 s): P=100 ward 7.027893e-05 raw 7.408028e-02  P=1000 ward 7.031523e-06 raw 5.679051e-02  P=10000 ward 9.782002e-07 raw 5.599190e-02  P=100000 ward 9.309680e-08 raw 6.422025e-02  P=1000000 ward 4.042238e-09 raw 8.225138e-02
+line sigma=0.95 (58 s): P=100 ward 3.301708e-05 raw 8.684076e-02  P=1000 ward 2.638649e-06 raw 5.069700e-02  P=10000 ward 3.030536e-07 raw 3.724048e-02  P=100000 ward 2.274604e-08 raw 3.117412e-02  P=1000000 ward 7.154222e-10 raw 2.840943e-02
+H1 POS   H3 NOT
+strip 0.60-0.90: P=100 reach 1.777 (sigma 0.750)  P=1000 reach 2.265 (sigma 0.750)  P=10000 reach 2.692 (sigma 0.750)  P=100000 reach 3.209 (sigma 0.750)  P=1000000 reach 3.885 (sigma 0.750)
+strip 0.55-0.95: P=100 reach 1.457 (sigma 0.710)  P=1000 reach 1.762 (sigma 0.710)  P=10000 reach 2.026 (sigma 0.710)  P=100000 reach 2.360 (sigma 0.750)  P=1000000 reach 2.804 (sigma 0.750)
+strip 0.70-0.90: P=100 reach 2.482 (sigma 0.800)  P=1000 reach 3.322 (sigma 0.800)  P=10000 reach 4.046 (sigma 0.800)  P=100000 reach 4.904 (sigma 0.800)  P=1000000 reach 6.031 (sigma 0.800)
+strip 0.75-0.85: P=100 reach 2.468 (sigma 0.800)  P=1000 reach 3.484 (sigma 0.800)  P=10000 reach 4.357 (sigma 0.800)  P=100000 reach 5.387 (sigma 0.800)  P=1000000 reach 6.741 (sigma 0.800)
+C1 PASS   H2 SHORT (largest reach 6.7410)
+C2 sigma=0.6 P=2: t-integral 5.1091100061e-01  u-integral 5.1091100061e-01  rel 0.00e+00
+C2 sigma=0.6 P=3: t-integral 3.2637250181e-01  u-integral 3.2637250181e-01  rel 3.40e-16
+C2 sigma=0.6 P=5: t-integral 2.7855990027e-01  u-integral 2.7855990027e-01  rel 1.99e-16
+C2 sigma=0.6 P=7: t-integral 2.6556946947e-01  u-integral 2.6556946947e-01  rel 0.00e+00
+C2 sigma=0.8 P=2: t-integral 4.5497671822e-01  u-integral 4.5497671822e-01  rel 1.95e-15
+C2 sigma=0.8 P=3: t-integral 2.4349328619e-01  u-integral 2.4349328619e-01  rel 1.94e-15
+C2 sigma=0.8 P=5: t-integral 1.8105974320e-01  u-integral 1.8105974320e-01  rel 2.15e-15
+C2 sigma=0.8 P=7: t-integral 1.5302319247e-01  u-integral 1.5302319247e-01  rel 1.81e-15
+C3 sigma=0.6: P=100 rel 5.81e-16  P=1000 rel 1.55e-15  P=10000 rel 1.02e-15  P=100000 rel 1.64e-14  P=1000000 rel 2.42e-15
+C3 sigma=0.9: P=100 rel 1.74e-15  P=1000 rel 3.98e-15  P=10000 rel 3.70e-14  P=100000 rel 4.51e-14  P=1000000 rel 2.35e-12
+C4 mean |R_P(0.75+iy)|^2 e^{-y^2}: 0.591599 (earlier run 0.59160 at P = 10^7)
+pointwise |zeta R_P - 1| at 0.75+it, P=100: 6.765e-02  3.389e-02  3.167e-02  5.138e-02  1.758e-01  8.384e-02
+pointwise |zeta R_P - 1| at 0.75+it, P=1000: 3.502e-02  8.805e-03  6.419e-03  5.692e-03  7.422e-02  2.440e-02
+pointwise |zeta R_P - 1| at 0.75+it, P=10000: 1.887e-02  3.953e-03  2.887e-03  4.545e-03  3.266e-02  7.867e-03
+pointwise |zeta R_P - 1| at 0.75+it, P=100000: 8.698e-03  1.651e-03  1.039e-03  1.573e-03  1.602e-02  4.817e-03
+pointwise |zeta R_P - 1| at 0.75+it, P=1000000: 2.879e-03  9.778e-04  9.270e-04  1.128e-03  6.518e-03  2.452e-03
+pointwise |zeta R_P - 1| at 0.75+it, P=10000000: 1.368e-03  5.199e-04  5.159e-04  6.676e-04  3.851e-03  9.942e-04
+controls PASS   VERDICT POS   (134 s)
+end 2026-11-14 21:56:20 EST

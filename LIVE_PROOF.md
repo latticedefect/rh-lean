@@ -4840,3 +4840,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (`euler_error_le`). The door's distance for these sections is the distance of `ζ` times the finite Grassmann product from 1.
   Limits: the Ward counterterm is not a finite combination of dilates and is not in the file; without it the distance does not
   go to zero; with it the statement is the Bridge's Ward door in mean square, RH-strength.
+- TEST (`ward_sections`, receipt `compute/receipts/2026-11-14_ward_sections/`, registered 08e372a9, script 910bcb0d; Tom: "Yes, write
+  it"): **POS for the mean-square form of the Ward / Grassmann convergence in the sections door's norm; the door's certificate is
+  SHORT.** `J_σ(P) = (1/2π)∫|KΓℝ(s)(ζ(s)R_P(s) − 1)|² dt` on `Re s = σ`, `R_P = ∏_{p≤P}(1 − p^{−s})·exp(−E₁((s−1) log P))`: falls at
+  every step `P = 10² … 10⁶` for every `σ` from 0.55 to 0.95 (0.75: `7.4·10⁻⁴ → 8.6·10⁻⁷`), with slope `1 − 2σ` to within 0.03 for
+  `σ ≥ 0.7` once `log² P` is removed (the size the zeros on the line give). The certificate (`mass·(J_a + J_b) < |KΓℝ(σ+it)|²`)
+  reaches height 6.74 at `P = 10⁶` on the strip (0.75, 0.85), about one unit per decade of `P`; the first zero's height 14.13
+  would need `P` near `10¹¹`–`10¹³` (extrapolated after the run). So with this door a height `T` costs `P ≈ e^{2T}`: it cannot
+  decide anything the zero computations have not. Raw product: blows up for `σ ≤ 0.85` (`10¹²³` at `σ = ½`), not monotone at
+  0.9, falling at 0.95 (the registered rule H3 gives NOT; my expectation was wrong at 0.9). Controls pass: the Lean inequality
+  at 120 points, Plancherel with the Lean decomposition of `grass S P − ξ` to `2·10⁻¹⁵`, the grid, the 2026-10-22 number
+  (`0.591599` against `0.59160`). Correction made before the run: the counterterm's branch (the principal `Ei` gives
+  `ζR_P → −1`; the entire continuation from `Re s > 1` is the Bridge's object).

@@ -76,6 +76,16 @@ named errors: the unsieved tail (below the scale `1/P`) and the pole's tail. Not
 `exp(li(P^{1−s}))`, which is not a finite combination of dilates; without it the distance does not go to zero (the Bridge's
 raw blow-up). Still RH-strength: with the counterterm, convergence on `Re s > θ` is the absence of zeros there.
 
+### The run (`compute/receipts/2026-11-14_ward_sections/`, registered before computing; POS, reach SHORT)
+
+With the Ward counterterm `exp(−E₁((s−1) log P))` (the entire function equal to `exp(li(P^{1−s}))` on `Re s > 1`; on
+`Re s < 1` it is minus the exponential of the principal `Ei`), the squared distance on the line `Re s = σ` in the door's
+weight, `J_σ(P) = (1/2π)∫|KΓℝ(ζR_P − 1)|²`, falls at every step from `P = 10²` to `10⁶` for every `σ` from 0.55 to 0.95,
+like `P^{1−2σ}/log² P`. The door's certificate with it reaches height 6.74 at `P = 10⁶` (strip (0.75, 0.85)) and gains
+about one unit of height per decade of `P`, so a height `T` costs `P` of the order of `e^{2T}`: the first zero's height
+would need `P` near `10¹¹`–`10¹³`. Without the counterterm the distance grows faster than any power for `σ ≤ 0.85`
+(`10¹²³` at `σ = ½`, `P = 10⁶`). Control C2 of the run checks `hasMellin_grass_sub_xi` through Plancherel to `2·10⁻¹⁵`.
+
 ## How the proof goes
 
 A zero `ρ` of `ζ` with `a < Re ρ < b` gives the functional `f ↦ 𝓜f(ρ)`. It kills every section, because a section's Mellin

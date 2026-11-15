@@ -309,6 +309,8 @@ applies".
   determinant over the primes is the inverse of the Poisson-sum map whose image is the sections (`RH.Sections.grass_periodized_eq`,
   `grass_periodizedReg`, `hasMellin_grass_sub_xi`, `euler_error_le`); the sections door's distance is the distance of `ζ·∏(1 − p^{−s})`
   from 1. RH-strength; H22 was run on 2026-10-26 (NEG, see H22), so the line above is superseded on that point.
+  Run `2026-11-14_ward_sections` (POS, reach SHORT): in the door's norm the Ward-corrected product converges like `P^{1−2σ}/log² P`; the
+  door's certificate reaches height 6.74 at `P = 10⁶`, about one unit per decade of `P`.
 - Bears on: #2; R25, R27.
 
 **H28.** Tom 10-20 12:44 [e2f0], TR l.384: "and the grassmanian show the action on the saddle".
