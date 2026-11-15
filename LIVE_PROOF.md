@@ -4910,3 +4910,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   record's cells), in the part examined: stable orbits only above the extremal spin from `d = 5` up; at `d = 5` the extremal cell is exactly
   the edge (radial frequency zero at every radius); exact matches at `1.028 a_ext` (`d = 5`), `1.285` (`d = 7, 9`), none at 11, 16, 24.
   The "not a black hole" of the entry above is a statement about four dimensions only.
+- MIXED (`mp_orbital_235_v2`, receipt `compute/receipts/2026-11-15_mp_orbital_235_v2/`, registered 55f15aee, script be2ff483; Tom: "Yes, rerun";
+  the map of `mp_orbital_235` with my guard removed; all five controls pass). The eight six-dimensional exact matches stand. **Corrected: the
+  extremal equal-spin cells of even dimension have stable orbits, in a band starting at the horizon** (to `1.71, 1.36, 1.27, 1.19, 1.16` horizon
+  radii at `d = 6, 8, 10, 16, 24`; none in odd `d`). **The six-dimensional extremal cell is 0.59% from `log 2, log 3, log 5` on a stable orbit**
+  (`ω_α, ω_p, Ω` at `1.2985` horizon radii; exact at `1.00105 a_ext`; four dimensions: 4.5%, `1.04025`). Chance, after the run: 3.5% of random
+  targets come as close at `d = 6`, 30% at `d = 4`. In every dimension the nearest exact match on a stable orbit is just above extremal, where
+  the stable orbits are. Below extremal the exact matches (`d = 8, 10, 16, 24`; one spin `d = 7 … 10`) are on radially unstable orbits.

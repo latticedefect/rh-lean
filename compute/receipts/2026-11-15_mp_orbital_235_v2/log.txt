@@ -1,0 +1,51 @@
+08:29:59  C1 points: worst 6.106e-16
+08:30:00  C2 d=5 Ricci ratio 9.649e-31, wrong power 6.982e-02
+08:30:02  C2 d=6 Ricci ratio 2.302e-30, wrong power 1.166e-02
+08:30:04  C2 d=7 Ricci ratio 1.079e-30, wrong power 4.421e-03
+08:30:05  C3(i) d=5 case A worst 8.668e-16
+08:30:06  C3(i) d=6 case B worst 1.178e-15
+08:30:07  C3(i) d=7 case E worst 1.055e-15
+08:45:13  C3(ii) {"mode": "r", "predicted": 0.0833396241131762, "measured": 0.08333962411875807, "rel_diff": 6.697731258498152e-11, "crossings": 40, "d": 4, "a": 0.45, "r": 3.0}
+08:45:13  C3(ii) {"mode": "al", "predicted": 0.11629795050271714, "measured": 0.11629795050245574, "rel_diff": 2.2476465133536294e-12, "crossings": 40, "d": 4, "a": 0.45, "r": 3.0}
+08:45:13  C3(ii) {"mode": "r", "predicted": 0.10030414376570607, "measured": 0.10030414376862845, "rel_diff": 2.913513874602813e-11, "crossings": 40, "d": 6, "a": 2.0, "r": 1.6449296378163298}
+08:45:13  C3(ii) {"mode": "+", "predicted": 0.09690628757227462, "measured": 0.09690628757214327, "rel_diff": 1.3554712907648536e-12, "crossings": 39, "d": 6, "a": 2.0, "r": 1.6449296378163298}
+08:45:13  C3(ii) {"mode": "-", "predicted": 0.042829322135435194, "measured": 0.04282932213550524, "rel_diff": 1.6355805598777806e-12, "crossings": 40, "d": 6, "a": 2.0, "r": 1.6449296378163298}
+08:45:13  C4 {"a_found": "1.6281288532401067371", "a_igata_eq64": "1.6281288532401067371", "r_found": "1.4146653689062889349", "r_reference_mine": "1.4146653689062889349", "abs_diff_a": 3.0886588729684425e-42, "abs_diff_r": 9.858397439987149e-42, "pass": true}
+08:52:34  C6 {"dg_phiphi_dr": -0.7612596247563614, "integration": [{"mode": "r", "predicted": 0.44031732644657784, "measured": 0.44031732646249094, "rel_diff": 3.6139979897598096e-11, "crossings": 12, "a_over_M": 1.12917, "r_over_M": 0.8811}, {"mode": "al", "predicted": 0.6978863573072686, "measured": 0.6978863573045951, "rel_diff": 3.83071352416664e-12, "crossings": 12, "a_over_M": 1.12917, "r_over_M": 0.8811}], "pass": true}
+08:52:35  map d=4 case A: stable {'pro': 363351, 'retro': 324783}, with horizon {'pro': 316093, 'retro': 298261}; exact matches 3
+08:52:36  map d=5 case A: stable {'pro': 0, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 0
+08:52:36  map d=5 case B: stable {'pro': 40545}, with horizon {'pro': 0}; exact matches 12
+08:52:38  map d=5 case E: stable {'pro': 49200, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 6; dropped member dev 6.35e-11
+08:52:39  map d=6 case A: stable {'pro': 157, 'retro': 0}, with horizon {'pro': 157, 'retro': 0}; exact matches 0
+08:52:40  map d=6 case B: stable {'pro': 19382}, with horizon {'pro': 19382}; exact matches 8
+08:52:42  map d=6 case E: stable {'pro': 4930, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 17; dropped member dev 1.42e-11
+08:52:43  map d=7 case A: stable {'pro': 4, 'retro': 0}, with horizon {'pro': 4, 'retro': 0}; exact matches 0
+08:52:44  map d=7 case B: stable {'pro': 0}, with horizon {'pro': 0}; exact matches 1
+08:52:46  map d=7 case E: stable {'pro': 23078, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 5; dropped member dev 1.46e-11
+08:52:47  map d=8 case A: stable {'pro': 0, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 0
+08:52:48  map d=8 case B: stable {'pro': 0}, with horizon {'pro': 0}; exact matches 1
+08:52:50  map d=8 case E: stable {'pro': 1919, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 17; dropped member dev 1.50e-11
+08:52:51  map d=9 case A: stable {'pro': 0, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 0
+08:52:52  map d=9 case B: stable {'pro': 0}, with horizon {'pro': 0}; exact matches 1
+08:52:54  map d=9 case E: stable {'pro': 20367, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 7; dropped member dev 3.24e-10
+08:52:55  map d=10 case A: stable {'pro': 0, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 0
+08:52:56  map d=10 case B: stable {'pro': 0}, with horizon {'pro': 0}; exact matches 1
+08:52:59  map d=10 case E: stable {'pro': 1184, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 16; dropped member dev 3.34e-12
+08:52:59  map d=11 case A: stable {'pro': 0, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 0
+08:53:00  map d=11 case B: stable {'pro': 0}, with horizon {'pro': 0}; exact matches 0
+08:53:02  map d=11 case E: stable {'pro': 14143, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 6; dropped member dev 6.79e-12
+08:53:05  map d=16 case E: stable {'pro': 552, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 12; dropped member dev 1.30e-11
+08:53:07  map d=24 case E: stable {'pro': 322, 'retro': 0}, with horizon {'pro': 0, 'retro': 0}; exact matches 10; dropped member dev 7.29e-12
+08:53:08  extremal cell d=4: a_ext=0.500000 r_ext=0.500000 stable {'stable_root+1': {'r_in': 0.5001329755882863, 'r_out': 100.0, 'points': 20000}, 'stable_root-1': {'r_in': 4.501139254788727, 'r_out': 100.0, 'points': 11706}} least 0.04542 pro ['r', 'perp', 'Om'] r=1.34825 stable=True
+08:53:09  extremal cell d=5: a_ext=0.500000 r_ext=0.500000 stable {'stable_root+1': {'r_in': 0.5000005, 'r_out': 99.9470308699341, 'points': 9712}, 'stable_root-1': None} least 1 pro ['r', 'p', 'Om'] r=32.99093 stable=True
+08:53:10  extremal cell d=6: a_ext=0.687365 r_ext=0.396850 stable {'stable_root+1': {'r_in': 0.3968506598423129, 'r_out': 0.6798306768477668, 'points': 1948}, 'stable_root-1': None} least 0.005868 pro ['al', 'p', 'Om'] r=0.51532 stable=True
+08:53:11  extremal cell d=7: a_ext=0.620403 r_ext=0.438691 stable {'stable_root+1': None, 'stable_root-1': None} least None
+08:53:13  extremal cell d=8: a_ext=0.763122 r_ext=0.341279 stable {'stable_root+1': {'r_in': 0.34127909312528837, 'r_out': 0.4639221470111256, 'points': 1082}, 'stable_root-1': None} least 0.06654 pro ['p', 'al', 'Om'] r=0.50794 stable=False
+08:53:14  extremal cell d=9: a_ext=0.687365 r_ext=0.396850 stable {'stable_root+1': None, 'stable_root-1': None} least None
+08:53:15  extremal cell d=10: a_ext=0.806302 r_ext=0.304753 stable {'stable_root+1': {'r_in': 0.3047537183045324, 'r_out': 0.38747110971492243, 'points': 830}, 'stable_root-1': None} least 0.1295 pro ['al', 'p', 'Om'] r=0.36865 stable=True
+08:53:16  extremal cell d=11: a_ext=0.731432 r_ext=0.365716 stable {'stable_root+1': {'r_in': 0.36571618571173486, 'r_out': 0.36571618571173486, 'points': 1}, 'stable_root-1': None} least 1 pro ['r', 'p', 'Om'] r=0.36572 stable=True
+08:53:18  extremal cell d=16: a_ext=0.870614 r_ext=0.241465 stable {'stable_root+1': {'r_in': 0.24146521107320146, 'r_out': 0.28809580204848095, 'points': 587}, 'stable_root-1': None} least 0.009806 pro ['p', 'Om', 'al'] r=0.69536 stable=False
+08:53:19  extremal cell d=24: a_ext=0.907686 r_ext=0.198073 stable {'stable_root+1': {'r_in': 0.19807362468323142, 'r_out': 0.23056006126067163, 'points': 489}, 'stable_root-1': None} least 0.1386 pro ['p', 'Om', 'al'] r=0.27640 stable=False
+08:53:19  C1 {"points": [{"a_over_M": 0.5, "r_over_M": 8.0, "max_abs_diff_of_squared_ratios": 1.6653345369377348e-16}, {"a_over_M": 0.9, "r_over_M": 4.0, "max_abs_diff_of_squared_ratios": 1.6653345369377348e-16}, {"a_over_M": -0.5, "r_over_M": 10.0, "max_abs_diff_of_squared_ratios": 6.106226635438361e-16}], "worst": 6.106226635438361e-16, "extremal_delta": 0.045417131273792544, "extremal_r_over_M": 2.696509822244274, "earlier_solutions": [{"log2_log3_log5": ["r", "perp", "Om"], "a_over_M": 1.04025, "r_over_M": 2.49627, "found": true}, {"log2_log3_log5": ["r", "perp", "Om"], "a_over_M": 1.12917, "r_over_M": 0.8811, "found": true}, {"log2_log3_log5": ["r", "Om", "perp"], "a_over_M": 2.64655, "r_over_M": 2.17247, "found": true}], "pass": true}
+08:53:19  matches: 123 in all; d>=5 with a horizon 16 (stable orbit: 8); F1 hits 0
+08:53:19  controls C1 True C2 True C3 True C4 True C6 True   VERDICT MIXED   wall 1400 s
