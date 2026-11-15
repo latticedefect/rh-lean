@@ -1,0 +1,251 @@
+{
+ "outermost_recomputed": [
+  {
+   "N": 6,
+   "primes": [
+    2,
+    5,
+    3
+   ],
+   "run_flag": true,
+   "recomputed": true,
+   "min_Pi_minus_r": 2.3272044291644534e-09
+  },
+  {
+   "N": 6,
+   "primes": [
+    3,
+    2,
+    5
+   ],
+   "run_flag": false,
+   "recomputed": true,
+   "min_Pi_minus_r": 2.735999593550531e-09
+  },
+  {
+   "N": 6,
+   "primes": [
+    3,
+    5,
+    2
+   ],
+   "run_flag": true,
+   "recomputed": true,
+   "min_Pi_minus_r": 1.250255066143069e-09
+  },
+  {
+   "N": 8,
+   "primes": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "run_flag": true,
+   "recomputed": true,
+   "min_Pi_minus_r": 2.5565589090170704e-09
+  },
+  {
+   "N": 8,
+   "primes": [
+    2,
+    3,
+    7,
+    5
+   ],
+   "run_flag": false,
+   "recomputed": true,
+   "min_Pi_minus_r": 2.6309401879309746e-09
+  },
+  {
+   "N": 8,
+   "primes": [
+    2,
+    5,
+    7,
+    3
+   ],
+   "run_flag": false,
+   "recomputed": true,
+   "min_Pi_minus_r": 2.4267346465656203e-09
+  },
+  {
+   "N": 8,
+   "primes": [
+    3,
+    5,
+    7,
+    2
+   ],
+   "run_flag": true,
+   "recomputed": true,
+   "min_Pi_minus_r": 1.927397408341136e-09
+  },
+  {
+   "N": 8,
+   "primes": [
+    7,
+    2,
+    3,
+    5
+   ],
+   "run_flag": false,
+   "recomputed": true,
+   "min_Pi_minus_r": 2.58009502651646e-09
+  },
+  {
+   "N": 8,
+   "primes": [
+    7,
+    2,
+    3,
+    5
+   ],
+   "run_flag": false,
+   "recomputed": true,
+   "min_Pi_minus_r": 1.8826459280418817e-09
+  }
+ ],
+ "N6_primary_least_mismatch_over_the_extremal_family": {
+  "mismatch": 0.005407997377634199,
+  "r_e": 0.39666174320420655,
+  "a1": 0.7047740976288691,
+  "a2": 0.67017329224207,
+  "a2_over_a1": 0.9509051120022579,
+  "r_over_r_e": 1.297185644716886,
+  "branch": 1,
+  "root": 1,
+  "at_the_equal_spin_end": false,
+  "stable_points": 38842
+ },
+ "N6_every_order_fine_search": [
+  {
+   "a1": 0.697034650080846,
+   "a2": 0.6777625334225251,
+   "a2_over_a1": 0.9723512788695863,
+   "r_e": 0.39679177175112906,
+   "r_over_r_e": 1.2979796944345583,
+   "stable_orbit": true,
+   "direction": "pro",
+   "over_Omega": {
+    "r": 0.08187887422006605,
+    "al": 0.43067655807338057,
+    "p2": 0.6826061944859718,
+    "o2": 1.012071523828566
+   },
+   "primes_on_half_plane_orbit": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "a1": 1.0034672100607653,
+   "a2": 0.4328889535080509,
+   "a2_over_a1": 0.4313932225865528,
+   "r_e": 0.34804244750847135,
+   "r_over_r_e": 1.3613219365780365,
+   "stable_orbit": false,
+   "direction": "pro",
+   "over_Omega": {
+    "r": NaN,
+    "al": 0.6309297535714786,
+    "p2": 1.4649735207179442,
+    "o2": 0.7404272892128654
+   },
+   "primes_on_half_plane_orbit": [
+    2,
+    5,
+    3
+   ]
+  },
+  {
+   "a1": 0.8614124922448887,
+   "a2": 0.5331839969340543,
+   "a2_over_a1": 0.6189647836944496,
+   "r_e": 0.38013505929664254,
+   "r_over_r_e": 1.5183422132805828,
+   "stable_orbit": false,
+   "direction": "pro",
+   "over_Omega": {
+    "r": NaN,
+    "al": 0.6826061944859884,
+    "p2": 0.43067655807339317,
+    "o2": 1.207156708194797
+   },
+   "primes_on_half_plane_orbit": [
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "a1": 1.424117125544392,
+   "a2": 0.2400553370039806,
+   "a2_over_a1": 0.16856432150004202,
+   "r_e": 0.22831168995878656,
+   "r_over_r_e": 2.0010156468725286,
+   "stable_orbit": false,
+   "direction": "pro",
+   "over_Omega": {
+    "r": NaN,
+    "al": 1.5849625007210748,
+    "p2": 2.3219280948874843,
+    "o2": 0.23817270624801157
+   },
+   "primes_on_half_plane_orbit": [
+    3,
+    5,
+    2
+   ]
+  }
+ ],
+ "N8_primary_orders_fine_search": [
+  {
+   "primes_on_half_plane2_plane3_orbit": [
+    2,
+    3,
+    7,
+    5
+   ],
+   "a1": 0.7830480622028927,
+   "a2": 0.9906024528244224,
+   "a3": 0.5571076393764404,
+   "r_e": 0.32579226310874443,
+   "r_over_r_e": 1.2110599859176139,
+   "stable_orbit": true,
+   "direction": "pro",
+   "over_Omega": {
+    "r": 0.044964953956597685,
+    "al": 0.4306765580734008,
+    "p2": 0.6826061944859959,
+    "o2": 0.843378504376069,
+    "p3": 1.2090619551221577,
+    "o3": 0.8846289177009453
+   }
+  },
+  {
+   "primes_on_half_plane2_plane3_orbit": [
+    2,
+    5,
+    7,
+    3
+   ],
+   "a1": 1.182570440855163,
+   "a2": 0.7147370934719909,
+   "a3": 0.4956244807828909,
+   "r_e": 0.30849577041599757,
+   "r_over_r_e": 1.2161850321908816,
+   "stable_orbit": false,
+   "direction": "pro",
+   "over_Omega": {
+    "r": NaN,
+    "al": 0.6309297535713272,
+    "p2": 1.4649735207180608,
+    "o2": 1.111431782548623,
+    "p3": 1.7712437491614959,
+    "o3": 1.2415113412183179
+   }
+  }
+ ]
+}

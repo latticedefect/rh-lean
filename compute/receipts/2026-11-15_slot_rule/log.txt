@@ -1,0 +1,28 @@
+10:45:17  models built (3 s)
+10:45:17  S1 {"N6_here": 0.005948656224800342, "N6_stored_grid": 0.0059486562248050046, "N8_here": 0.0772350734754439, "N8_stored_refined": 0.07712087235946896, "pass": true}
+10:45:18  integration {"mode": "r", "predicted": 0.3155286219191932, "measured": 0.3155286136666685, "rel_diff": 2.6154599264138767e-08, "crossings": 8, "rhs_steps": 13994, "plane": null}
+10:45:18  integration {"mode": "al", "predicted": 2.342697810575296, "measured": 2.342697670996269, "rel_diff": 5.958046589427113e-08, "crossings": 8, "rhs_steps": 9638, "plane": null}
+10:45:19  integration {"mode": "+", "predicted": 0.7795965065960642, "measured": 0.7795965022226748, "rel_diff": 5.609811282170085e-09, "crossings": 7, "rhs_steps": 9638, "plane": 2}
+10:45:19  integration {"mode": "-", "predicted": 0.3197049725364345, "measured": 0.3197049754810184, "rel_diff": 9.210316287422415e-09, "crossings": 8, "rhs_steps": 9641, "plane": 2}
+10:45:20  integration (plane 3) {"mode": "+", "predicted": 0.9612404976105884, "measured": 0.9612404907325637, "rel_diff": 7.155362968802592e-09, "crossings": 7, "rhs_steps": 9626, "plane": 3}
+10:45:21  integration (plane 3) {"mode": "-", "predicted": 0.3146460939527654, "measured": 0.3146460980072457, "rel_diff": 1.2885843503340766e-08, "crossings": 8, "rhs_steps": 9641, "plane": 3}
+10:45:21  integration {"mode": "r", "predicted": 0.5329917079269686, "measured": 0.5329917075949925, "rel_diff": 6.228542126507364e-10, "crossings": 8, "rhs_steps": 9638, "plane": null}
+10:45:22  integration {"mode": "al", "predicted": 1.8577150839404837, "measured": 1.8577150696703435, "rel_diff": 7.68155472563592e-09, "crossings": 8, "rhs_steps": 9638, "plane": null}
+10:45:22  integration {"mode": "+", "predicted": 0.7187987928971774, "measured": 0.7187987927373464, "rel_diff": 2.223585759963953e-10, "crossings": 7, "rhs_steps": 9638, "plane": 2}
+10:45:22  integration {"mode": "-", "predicted": 0.5326078091716083, "measured": 0.5326078093787286, "rel_diff": 3.88879595192293e-10, "crossings": 8, "rhs_steps": 9641, "plane": 2}
+10:45:22  S2 worst [np.float64(5.958046589427113e-08), np.float64(7.68155472563592e-09)] pass True
+10:45:29  S3 {"spins": [0.551321263801275, 0.4250357964070548, 0.610820205761443], "ratio": 2.049259273130985e-30, "ratio_wrong_power": 0.0012841223011925435, "pass": true}
+10:45:30  N=6 [2, 5, 3]: a1=1.003467 a2=0.432889 a2/a1=0.43139 r_e=0.348042 r/r_e=1.36132 stable=False pro
+10:45:30  N=6 [3, 2, 5]: a1=0.861412 a2=0.533184 a2/a1=0.61896 r_e=0.380135 r/r_e=1.51834 stable=False pro
+10:45:30  N=6 [3, 5, 2]: a1=1.424117 a2=0.240055 a2/a1=0.16856 r_e=0.228312 r/r_e=2.00102 stable=False pro
+10:46:21  null N=6: 262 of 1000 random targets have a stable extremal solution in the primary assignment; the primes: 0
+10:46:22  N=8 grid 90 x 140 x 160 (1 s); stable points {1: 51327, -1: 0}
+10:46:25  N=8 [2, 3, 5, 7]: a1=0.648234 a2=1.147683 a3=0.573543 r_e=0.317841 r/r_e=1.19199 stable=True pro
+10:46:25  N=8 [2, 3, 7, 5]: a1=0.783048 a2=0.990602 a3=0.557108 r_e=0.325792 r/r_e=1.21106 stable=True pro
+10:46:25  N=8 [2, 5, 7, 3]: a1=1.182570 a2=0.714737 a3=0.495624 r_e=0.308496 r/r_e=1.21619 stable=False pro
+10:46:25  N=8 [3, 5, 7, 2]: a1=1.694751 a2=0.593258 a3=0.378426 r_e=0.258341 r/r_e=1.45550 stable=False pro
+10:46:25  N=8 [7, 2, 3, 5]: a1=0.955975 a2=0.850694 a3=0.528000 r_e=0.322685 r/r_e=2.75218 stable=False pro
+10:46:25  N=8 [7, 2, 3, 5]: a1=0.349002 a2=1.368398 a3=0.800074 r_e=0.264735 r/r_e=3.80875 stable=False retro
+10:47:02  null N=8: 80 of 200 random targets have a stable extremal solution with the half on the first number; the primes: 2
+10:47:02  F6 0  F8 1  null6 0.262  null8 0.400
+10:47:02  controls S1 True S2 True S3 True   VERDICT MIXED   wall 108 s

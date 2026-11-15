@@ -4924,3 +4924,11 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   0.95, still falling); at the [111] tilt `1.2256 M` (circle) → `1.1811 M`. **No bound orbit examined matches on a four-dimensional black hole**
   (tilts to 85°, eccentricity to 0.95, six orders, both directions), and none at the ladder's spins or the golden `2/√5`. The matches on holes
   with a horizon remain the six-dimensional ones of `mp_orbital_235_v2`.
+- MIXED (`slot_rule`, receipt `compute/receipts/2026-11-15_slot_rule/`, registered 7c07af94, script 369cd00c; Tom: "isn't ite N-1/2 is the spin
+  planes", "well it tells you something", "its 6 dimensions but we get 8 as time is emergents 111 8", "Yes, test it"; one slot per prime, at extremal
+  Myers–Perry cells with unequal spins; all three controls pass; the registered solver missed one solution, found after the run). **Six
+  dimensions: `log 2, log 3, log 5` exactly on a stable orbit of an extremal black hole** (half, plane, orbit; spins `0.6970, 0.6778`, ratio
+  `0.972`, where equal spins were 0.59% off). **Eight dimensions: `log 2, log 3, log 5, log 7` exactly, in two ways**, stable, extremal, three
+  unequal spins, the half on `log 2`. Random number sets fit about as often (at least 26% and 40%); the planes do not nest from six to eight
+  and their spins are not ordered by their primes. Existence does not single the primes out; the overdetermined number remains the
+  equal-spin six-dimensional cell (0.59%, chance 3.5%).
