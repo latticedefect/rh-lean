@@ -142,19 +142,42 @@ All three files are compiled against `.lake/intake_build` (they import the intak
 
 What this is and is not. For `ζ` the implication "positivity ⇒ RH" is already in the record through the explicit formula
 (`RH.LevinsonEquiv.rh_iff_statPos`); this chain reaches the same conclusion from the form's definition, Abel summation and
-Landau's theorem, with no explicit formula, which is what the `χ` routes lack. It is not yet "positivity ⇒ RH" on this
-path: the multiplier hypothesis is still there.
+Landau's theorem, with no explicit formula, which is what the `χ` routes lack. With the seventh pass the multiplier
+hypothesis is gone and the chain is "positivity ⇒ RH" on this path.
 
-### The plan from here (steps 1 to 3 are built; 4 and 5 are not)
+### Seventh pass (Tom: "Go on"): every point is seen by some pair; positivity ⇒ RH with no explicit formula
+
+`MultiplierCover.lean` (compiled against `.lake/intake_build`; no errors, no warnings, standard axioms):
+
+- **`dilMult_kap_eq`**: if `X` has derivative `X′` and vanishes at `−c` and `L − c`, then
+  `dilMult (kap X X′ c) e^L s = −s · ∫₀^L e^{y(s−½)} X(y − c) dy` (the substitution `U = e^y`, `dilMult_kap_exp`, and one
+  integration by parts, `integral_cexp_deriv_eq`). The multiplier hypothesis of the far-pairing door in terms of `X` alone.
+- **`integral_cexp_ne_zero`**: for `X ≥ 0` continuous with `X(0) > 0`, vanishing outside `[−ρ, ρ]`, and `ρ · |Im z| ≤ 1`,
+  that integral is not zero: after removing the phase `e^{cz}` the integrand's real part is
+  `e^{(y−c) Re z} cos((y−c) Im z) X(y − c) ≥ 0`, positive at `y = c`. No product formula was needed: the piece is paired
+  with itself, so `X = crossCorr φ φ ≥ 0` and `X(0) = ∫ φ² > 0` (`crossCorr_nonneg`, `crossCorr_self_pos`).
+- `exists_nonneg_bump`: a nonnegative smooth piece on `[0, a]` for every `a > 0` (Mathlib's `ContDiffBump`). The record's
+  earlier nonnegative bump, `RH.RealisationNoGo.symBump` (`plans_2026-11-07/natural_hodge/`), is symmetric about 0 and
+  not an `IsBump 0 a`; it was not reused.
+- **`zeta_ne_zero_of_statPos`**, **`riemannHypothesis_of_statPos`**: `(∀ L > 0, StatPos L) → RiemannHypothesis`. For a
+  given `s`, the piece has length `a = min(1/8, 1/(|Im s| + 1))` and the margin is `δ = 1/8`.
+
+Dependency check (the transitive closure of `riemannHypothesis_of_statPos`, by module, read from Lean): the Weil form's
+definition and its archimedean Lévy form (`Def_RH_Thesis_WeilForm`, `LevyEnergy`, `ArchLevy`, `Thesis.CC`), `LevinsonStep`,
+`CrossPairing`, `OddPrimeTwo`, `OddSectorTwo`, `Prop41`, the sealed `Collab.Mellin` and `DigammaSeries` statements,
+`Shot.riemannZeta_ne_zero_of_real`, Seth Schultz's `NonnegativeMellinBoundary`, this folder's modules, and the sealed door
+`riemann_hypothesis_of_zeta_ne_zero`. No module of the explicit formula (zeros side), of `TheSwing`, or of
+`LevinsonEquiv` is in it.
+
+What it is not: a proof of anything unconditional. The hypothesis is RH-equivalent (`rh_iff_statPos`), and for `ζ` the
+statement itself was already in the record; what is new is the proof, which does not use the zeros.
+
+### The plan from here (steps 1 to 4 are built; 5 is not)
 
 1. **Dilation averages** (built: `DilationDoor.lean`, `PoleReader.lean`).
 2. **The far pairing as a dilation average of `errP`** (built: `weilSB_far_eq`).
 3. **Positivity gives one side of it** (built: `zeta_ne_zero_of_statPos_pair`).
-4. **Every zero is seen by some pair** (not built; a reading). With `U = e^y` and one integration by parts the multiplier
-   should be `−s · e^{(a+δ)(s−½)} · (∫ u(w) e^{−w(s−½)} dw) · (∫ v(t) e^{t(s−½)} dt)`: the cross-correlation's transform is
-   a product. For nonnegative pieces shorter than `π / (2 |Im s|)` both factors have positive real part, so the multiplier
-   is not zero. That would remove the hypothesis `hK` and give `(∀ L, StatPos L) → RiemannHypothesis` without the explicit
-   formula. Needs: a nonnegative nonzero piece of every length, the product formula, the two non-vanishing bounds.
+4. **Every point is seen by some pair** (built: `MultiplierCover.lean`).
 5. **The `χ` versions**: the same with `Λ(n)(1 + χ(n))`, `Z = zetaReg · L(·, χ)` (`OneSidedZ.lean`), the far pairing of
    `weilFormChi` (its Lévy form is in `plans_2026-11-12/qi_ground_state_door/`), and no zero of `L(·, χ₋₄)` at real points
    of `(½, 1)` (not in the record). The end of this line is `WeilCriterionK` without `ExplicitFormulaChi`.
