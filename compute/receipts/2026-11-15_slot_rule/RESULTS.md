@@ -28,8 +28,9 @@ Every number is in `data/results.json` and `data/posthoc.json`. Units `μ = 1`; 
      plane for 7 is added.
    * Order: the spins are not ordered by their primes in a consistent way (`N = 6`: 3 below 5; `N = 8`: `3 > 7 > 5` in one
      solution, `3 > 5 > 7` in the other).
-5. The other orders (the half not on `log 2`) have extremal solutions only on unstable orbits, at both dimensions: 3 of the
-   other 5 orders at `N = 6`, 3 solutions at `N = 8`.
+5. **Every stable solution has the half on `log 2`.** All the other solutions found are on unstable orbits: three at
+   `N = 6` (half, plane, orbit on `2, 5, 3`; `3, 2, 5`; `3, 5, 2`) and four at `N = 8` (one with the half on `log 2`, one with
+   it on `log 3`, two with it on `log 7`).
 
 ## Controls
 * **S1 PASS:** at equal spins the model gives the stored rows: `N = 6`, `0.0059486562` (equal to `10⁻¹⁴`); `N = 8`,
