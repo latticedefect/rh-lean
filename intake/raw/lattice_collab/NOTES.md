@@ -3,11 +3,13 @@
 Tom: "can you look at https://github.com/seth-schultz/lattice-collab and see if anything we need", "might be a new branch".
 Private repository (Seth Schultz; "Physics collaboration with lattice-defect"). `main`, `lattice-files`, `seth-files` carry
 only the credential-scanning setup (last commits 2026-10-18 / 2026-11-03); the work is on `seth-gh-2026-10-31`, last commit
-`441078a29e7dec237258308038412db62ea40ca9` (2026-11-09 00:12 UTC, "Prove conditional RH bridge from one fixed sign of
-projected reader", V305; first copied at `bf2ab0ad`, V304, and refreshed, Tom: "Yes, update intake").
-`src/` is a sparse copy of that commit: every `.lean` and `.md`, the root `lakefile.toml`, `lean-toolchain`,
-`lake-manifest.json` and `research/current/` (1476 files, each checked against the commit's git blob hash; logs, JSON
-receipts and binaries are not copied; `TREE_seth-gh-2026-10-31.tsv` lists every file of the commit with its size, 6215). Project `DesertRH`, Lean v4.28,
+`0d9c598d97ed884b992c1176bae42e935903e073` (2026-11-14 17:19 UTC, "Prove V319 U3 theta series and S/T transformation
+laws", V319; first copied at `bf2ab0ad`, V304; refreshed at `441078a2`, V305, Tom: "Yes, update intake"; refreshed again on
+2026-11-15, Tom: "his repo is not updated here so how do you know", "did you want to update it or something", after he
+switched the `gh` account to the one that can see the repository; last section below).
+`src/` is a sparse copy of that commit: every `.lean`, `.md` and `.toml`, the root `lean-toolchain`,
+`lake-manifest.json` and `research/current/` (1577 files, each checked against the commit's git blob hash; logs, JSON
+receipts and binaries are not copied; `TREE_seth-gh-2026-10-31.tsv` lists every file of the commit with its size, 6571). Project `DesertRH`, Lean v4.28,
 Mathlib `8f9d9cff` (the thesis's own pin, not ours). Intake only: nothing here is in the DAG.
 
 ## What it is
@@ -195,3 +197,67 @@ The only commit on the branch since `bf2ab0ad`. New sources, read end to end:
   Antigravity (`RealZetaNonvanishing`), Codex (`OneSidedProjectedMellin`, integration). Not tested at our pin.
 - **Their next step** (`research/current/NEXT_TASK.md`): "propose one independent arithmetic law" for the signed reader, i.e.
   no candidate for the premise yet.
+
+## V306–V319, head `0d9c598d` (Tom, 2026-11-15: "seth is asking for help can you see if we have a solution?", "can you test to see maybe a bit more and try and serach a bit more carefully")
+
+18 commits since `441078a2`: V306 Stages A–C (`SC1`), V307–V309 (transfer, column and Möbius-row identities of the projected
+reader), V310–V311 (octavian non-principal intersections), V312–V316 (kernel convexity, zones, log-grid identities, shadow
+localization), V317–V318 (tie-defect transport, left-Moufang lattice identities), V319 U1 and U3 (E8 shell count, in
+progress). 103 files fetched (101 new; `README.md`, `docs/proof-map.md` changed; none removed).
+
+**Read end to end:** `research/candidates/v319-e8-shell-count/SCOPE.md`, `U1/V319Frame.lean`, `U3/V319Theta.lean`;
+`research/current/STATE.json`, `NEXT_TASK.md` (both unchanged since V305); `formal/modern/LatticeIntegral.lean:1-30`,
+`OctavianTypes.lean`, `ShellFrame.lean:27-65`, `OriginalOctavians24.lean:70-82` and its declaration list (his `octG`,
+`oct_gram`, `oct_even`, `oct_unimodular`).
+**Not read:** the other 55 `.lean` and 45 `.md` of the 103 fetched files (the Lean and reviews of V306–V318, V319's audits
+and reviews, `README.md`, the new `docs/proof-map.md`); `research/current/HANDOFF.md` (unchanged since V305). What is said
+here about V306–V309 comes from the map file Tom sent
+(`RH_PROOF_MAP.md`, Seth's coordination map; not in his repository), not from their Lean.
+
+**His open inputs are unchanged** (`research/current/STATE.json`; each new unit's report says "V305 … remains open"):
+`OneSidedProjectedTwoWidthBound σ` (equivalently his `SC1 σ`), `ProjectedTwoWidthBound`, `TwoWidthBound`, the signed
+moving-height bound for `G`/`H` (node S), its implication to RH (node I), the mixed-reader lower bound (node M). Nothing in
+the DAG or intake proves any of them: each is RH-strength and our root is open (`widen_core_ge_three`).
+
+### V319: the one place our record supplies what he lists as missing
+
+His target (`SCOPE.md` §1): `(shell n).card = 240 * σ 3 n` for `n ≥ 1` on his octavian shells, "equivalent coefficient form
+… from the reviewed `V171.coefficientShellEquiv`: `Nat.card {c : VecZ // latticeN c = n} = 240 * σ 3 n`". His route R1 is
+`θ_E8 = ½(θ₂⁸ + θ₃⁸ + θ₄⁸) = E₄` in seven units, estimated 2,400–4,200 Lean lines; U1 (frame bridge, `shell_card_zero`)
+and U3 (`θ₂, θ₃, θ₄` and their `S`/`T` laws) are in the repository, U2 and U4–U7 are not. He lists as MISSING at his pin
+(Lean 4.28, Mathlib `8f9d9cff`): `Δ = η²⁴` as a weight-12 cusp form with its `S`-law ("hardest"), `S₄ = 0` /
+`dim M₄(SL₂ℤ) = 1`, a lattice theta series, multi-dimensional Poisson summation, Jacobi's eight-square count.
+
+- **Sealed in our DAG (unit 29; source `intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean`, `E8Absorption.lean`; compiled
+  in `Vendor.Nov02.DLadder`):** `RH.DLadder.rE8_eq`: for `n ≥ 1`, `rE8 n = 240 * σ 3 n`, `rE8 m = Nat.card {v : Fin 8 → ℤ //
+  Qi v = 2m}`, `Qi v = vᵀ E₈ v` with Mathlib's `CartanMatrix.E₈`; under it `RH.DLadder.thetaE8MF_eq_E4` (the lattice theta
+  function `Σ_{v ∈ ℤ⁸} exp(πiτ Qi v)` as a `ModularForm 𝒮ℒ 4` equals `E₄`) and `hasSum_theta_q`. Also sealed there:
+  `RH.DLadder.Four.jacobi_four_squares` (the exact four-square count `8 Σ_{d ∣ n, 4 ∤ d} d`; his V173 has `m ≤ R₄(m)` for
+  odd `m`), `Four.card_S_eq` (Hurwitz quaternions of norm `n`: `24 σ(odd part)`), `ZE8_eq_zeta`
+  (`Z_{E8}(s) = 240 · 2^{-s} ζ(s) ζ(s − 3)`).
+- **In Mathlib at our pin (`0df444a`), absent at his:** `Mathlib/NumberTheory/ModularForms/Discriminant.lean`
+  (`ModularForm.discriminant`, `discriminant_S_invariant`, `discriminant_T_invariant`, `discriminant_ne_zero`,
+  `exp_isBigO_discriminant`, `CuspForm.discriminant : CuspForm 𝒮ℒ 12`) and `LevelOne/DimensionFormula.lean`
+  (`levelOne_weight_four_rank_one`, `sturm_bound_levelOne`, `E₄_qExpansion_coeff_one`): his units U5 and U6.
+
+**Tested at our pin** (`lake env lean`, no errors; every `#print axioms` `[propext, Classical.choice, Quot.sound]`):
+
+- `pin/V319ShellCount.lean` (output `pin/V319ShellCount.out`): his `VecZ` and `latticeN` copied verbatim
+  (`OctavianTypes.lean:5`, `LatticeIntegral.lean:7-30`, checked identical by `diff`);
+  `two_latticeN_toOct`: `2 · latticeN (toOct v) = Qi v`, `toOct` an integer change of basis with integer inverse `ofOct`
+  (`ofOct_toOct`, `toOct_ofOct`; the columns are a simple-root system of his lattice in the Cartan numbering, found by an
+  exact enumeration of his 240 norm-1 vectors, and checked in Lean by `ring`);
+  **`card_latticeN_eq_240_sigma3`: for `n ≥ 1`, `Nat.card {c : VecZ // latticeN c = n} = 240 * σ 3 n`**, from the sealed
+  `rE8_eq`; `card_latticeN_one` (`= 240`). This is his target in the coefficient form his scope states.
+- `pin/V319AtPin.lean` (output `pin/V319AtPin.out`): the Mathlib names above resolve; `eq_zero_of_coeff_zero` (a level-one
+  form of weight 4 with constant `q`-coefficient 0 is 0: his U6 as stated), `eq_E4_of_coeff_zero`, `coeff_eq_240_sigma3`
+  (constant coefficient 1 ⇒ `n`-th coefficient `240 σ₃(n)`: the gate of his U7).
+- His `U3/V319Theta.lean` compiles unchanged at our pin (it imports Mathlib only).
+- `pin/SethWindow.lean` recompiled on 2026-11-15: no errors, same axioms.
+
+**What is left for his `shell n`.** On his side `(shell n).card = Nat.card (ShellIndex n) = Nat.card (CoefficientShell n)`
+by his `V171.coefficientShellEquiv` (`ShellFrame.lean:30`; `CoefficientShell n = {c : VecZ // latticeN c = n}`, the set
+in `card_latticeN_eq_240_sigma3`). That step is his Lean at his pin; its chain (`ShellFrame` → `OctavianLattice` → … →
+`PhysicalLifts`) is not compiled or ported here. The count itself is proved at our pin (Lean v4.33.1, Mathlib `0df444a`),
+not at his: it uses `levelOne_weight_four_rank_one`, which his Mathlib does not have. This closes his V319 target only; it
+is structural (his scope: a replacement for a cited count) and moves none of his RH nodes.

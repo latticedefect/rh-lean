@@ -1,0 +1,14 @@
+discriminant_S_invariant : discriminant ∣[12] ModularGroup.S = discriminant
+discriminant_T_invariant : discriminant ∣[12] ModularGroup.T = discriminant
+discriminant_ne_zero : ∀ (z : ℍ), discriminant z ≠ 0
+exp_isBigO_discriminant : (fun τ => Real.exp (-2 * Real.pi * τ.im)) =O[atImInfty] discriminant
+levelOne_weight_four_rank_one : Module.rank ℂ (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 4) = 1
+@sturm_bound_levelOne : ∀ {k : ℤ} {f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k},
+  ↑(k.toNat / 12) < (qExpansion 1 ⇑f).order → f = 0
+@E_qExpansion_coeff : ∀ {k : ℕ} (hk : 3 ≤ k),
+  Even k →
+    ∀ (m : ℕ),
+      (PowerSeries.coeff m) (qExpansion 1 ⇑(E hk)) = if m = 0 then 1 else -(2 * ↑k / ↑(bernoulli k)) * ↑((σ (k - 1)) m)
+'RH.Connections.SethV319.eq_zero_of_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethV319.eq_E4_of_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.SethV319.coeff_eq_240_sigma3' depends on axioms: [propext, Classical.choice, Quot.sound]

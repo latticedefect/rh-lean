@@ -1,0 +1,15 @@
+# V314 projected log-grid identity — author candidate
+
+Status: frozen `lean_candidate`, awaiting fresh independent Claude Lean rebuild/review and AG intended-object review. This author does not accept or promote the result.
+
+The exact reviewed V1 scope is implemented over the imported `V282.blk`, `V282.kW`, `V282.f`, `V298.Dtilde`, projection objects, and `V312.logDivDiff2`. The main identity holds for every positive real start, every real width, and every real-valued natural input. No arithmetic premise on the input is used. Original natural ceilings, truncated subtraction, all samples and every zero component are retained.
+
+The total fitted residual has zero constant and log moments. The fit is unique for at least two samples; explicit Gram determinant, coefficient, inverse-entry and projection-entry formulas are checked. Both boundary terms are present in the generic log-grid telescope before the residual moments cancel them. Compensator cancellation and the exact adjacent divided-difference/determinant normalization use the existing kernel. Strict interior weight positivity retains positive start, width at most 16, at least three samples and actual interior membership. The missing named positive divided-difference supplier is proved from existing V312 determinant and Vandermonde positivity.
+
+Zero-, one- and two-sample cases are explicit. Canonical kernel vanishing reuses V312. The retained fit plus every indexed interior bridge component determines the full input vector on the block. Under the positivity guards the full weighted component vector can replace that bridge vector. No scalar-sum reconstruction claim is made. Lambda and Lambda-minus-one are specialized literally, with the nonempty-block guard on the intercept shift.
+
+Validation: all three targets compiled at the pinned native Lean 4.28.0 defaults with four threads. Both proof logs are empty; the audit has no errors or warnings. There are 75 named declarations (9 definitions, 66 theorems), 102 generated constants, 177 exact owned axiom records and 560 direct-supplier axiom records. Only `propext`, `Classical.choice`, and `Quot.sound` occur. All 38 finite supplier sources and objects are pinned; no shadow imported modules are used. The final author workspace is `.build/v314-codex-author/audit02`, governor token `5203f8ee34ac49d69ce3e0806c07cea7`, return code 0, released. The governor recorded 908,993,816 bytes peak; the checker also preserves its independent child-process `ru_maxrss` metric (5,577,834,496 bytes).
+
+The frozen source, object, log and checker identities were reconciled after the build. Earlier refusals and failed development/audit attempts remain unchanged under `dev01`, `dev02`, `dev03`, `dev04`, and `audit01`. Each compiled attempt has exact source snapshots and separate raw stdout/stderr; the first audit postcheck failure has an explicit supplemental exit record.
+
+No quantitative bridge estimate, weight-mass asymptotic, AN2 ordinary-grid formalization, V305 bound, transfer theorem or RH implication is claimed. AN2 ordinary-grid work is DEFERRED. The existing actual-height connection is preserved.
