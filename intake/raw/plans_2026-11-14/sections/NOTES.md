@@ -42,6 +42,40 @@ coordinate, is the sealed periodized ground state `Σ_{n≥1} ξ(nu)`; its dilat
 | **`zeta_ne_zero_of_section_close_xi`** | for `0 < a < Re s < b < 1`: one section with `mass · ‖S − ξ‖² < |2^{1/4} Γℝ(s)/2|²` proves `ζ(s) ≠ 0` (two numbers compared, no other hypothesis) |
 | **`riemannHypothesis_of_dist_xi`** | if the distance from `ξ` to the sections is `0` in the norm of every strip `1/2 < a < b < 1`, RH |
 
+## The Grassmann determinant (`SectionsGrassmann.lean`)
+
+Tom 2026-11-14: "grasmanian deterimintn?", "Yes, write it". Looked up first: the hints register H27 (Tom 2026-10-22: "the
+grassmann peice solves it", "you're not looking to where it should fit"), H22, H28, H48; `LIVE_PROOF.md` item 12 of §7.5
+(`det(I − uB)·Σ h_k u^k = 1`, the per-prime factorisation), item 5 (the Ward / Grassmann door of the Bridge,
+`R_P(s) = ∏_{p≤P}(1 − p^{−s})·exp(li(P^{1−s}))`, `WardConvergence ⟺ RH`), §7.12.11 (the positive Grassmannian, taken and not
+decisive), the negatives of §8 (every transfer of the determinant into the strip is an axiom or a named hypothesis; Plücker
+relations exclude nothing); runs `grassmann_ward` (2026-10-22, side session), `2026-10-26_ward_identity`,
+`2026-10-30_deep_bridge`. `WardGrassmann` and `Corner` are in the Bridge repository, not in this DAG or the intake map.
+
+Where it fits: the sections are the image of the Poisson sum `ξ ↦ Σ_n ξ(nu)` (a sum over all integers); the Grassmann
+determinant over the primes, `∏_p (1 − D_p)` with `D_p f(u) = f(pu)`, is the inverse of that sum. `SectionsGrassmann.lean`
+(same namespace, imports `Sections`; `SectionsGrassmann.out`: no errors, no warnings, no `sorry`, standard axioms) proves it
+for a finite set `S` of primes:
+
+| name | statement |
+|---|---|
+| `grass S f` | `Σ_{T ⊆ S} (−1)^{#T} f((∏T)·u)`, the expansion of `∏_{p ∈ S}(1 − D_p)` |
+| **`grass_periodized`** | on the Poisson sum: `grass S P₀ (u) = Σ_{n ≥ 1, no prime of S divides n} ξ(nu)` |
+| `grass_periodized_eq` | `= ξ(u) + roughTail S u` (the terms `n ≥ 2`) |
+| `roughTail_le` | if `S` holds every prime `≤ P`: `roughTail S u ≤ e^{−(π/2)P²u²} · P₀(u/√2)`; above the scale `1/P` the determinant returns `ξ` |
+| `grass_poleTerm` | on the pole term the determinant is the number `∏_{p ∈ S}(1 − 1/p)` |
+| **`grass_periodizedReg`** | on the sections' generator: `grass S P − ξ = roughTail S − (2^{1/4}/(2u)) ∏_{p ∈ S}(1 − 1/p)` |
+| `grass_mem_sections` | `grass S P` is a section |
+| `hasMellin_grass` | if `f` has Mellin transform `m` at `s`, `grass S f` has `∏_{p ∈ S}(1 − p^{−s}) · m` |
+| **`hasMellin_grass_sub_xi`** | on `0 < Re s < 1`: `grass S P − ξ` has Mellin transform `(2^{1/4}/2) Γℝ(s) (ζ(s) ∏_{p ∈ S}(1 − p^{−s}) − 1)` |
+| **`euler_error_le`** | for `0 < a < Re s < b < 1`: `|(2^{1/4}/2) Γℝ(s)|² |ζ(s) ∏_{p ∈ S}(1 − p^{−s}) − 1|² ≤ mass · ‖grass S P − ξ‖²` |
+| `zeta_ne_zero_of_grass_close` | the certificate with the determinant as the section |
+
+So the door's distance for these sections is the distance of `ζ` times the finite Grassmann product from `1`, and it has two
+named errors: the unsieved tail (below the scale `1/P`) and the pole's tail. Not in the file: the Ward counterterm
+`exp(li(P^{1−s}))`, which is not a finite combination of dilates; without it the distance does not go to zero (the Bridge's
+raw blow-up). Still RH-strength: with the counterterm, convergence on `Re s > θ` is the absence of zeros there.
+
 ## How the proof goes
 
 A zero `ρ` of `ζ` with `a < Re ρ < b` gives the functional `f ↦ 𝓜f(ρ)`. It kills every section, because a section's Mellin

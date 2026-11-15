@@ -4829,3 +4829,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   estimate gives exponential growth (the carries make every bipartite pattern a new element). Each of these is a count for a
   product divisor; the primitive part needs the square as a space. Not in Lean: the upper bounds for general `a`, `H¹`, the
   duality, the smash product (hand computation, `NOTES.md` of the folder).
+- LEAN (intake, `intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean`, `RH.Sections`; Tom: "grasmanian deterimintn?", "Yes, write
+  it"; no `sorry`, `[propext, Classical.choice, Quot.sound]`): **where the Grassmann determinant fits (hint H27): it is the inverse of
+  the Poisson-sum map whose image is the sections.** For a finite set `S` of primes, `grass S f(u) = Σ_{T ⊆ S} (−1)^{#T} f((∏T)u)`
+  (the expansion of `∏_{p∈S}(1 − D_p)`): on the sealed Poisson sum it leaves `Σ ξ(nu)` over the `n` with no prime factor in `S`
+  (`grass_periodized`), i.e. `ξ(u)` plus a tail that is at most `e^{−(π/2)P²u²} P₀(u/√2)` when `S` holds the primes `≤ P`
+  (`roughTail_le`); on the sections' generator it is a section with `grass S P − ξ = roughTail − (2^{1/4}/(2u))∏(1 − 1/p)`
+  (`grass_periodizedReg`), whose Mellin transform on the strip is `(2^{1/4}/2)Γℝ(s)(ζ(s)∏_{p∈S}(1 − p^{−s}) − 1)`
+  (`hasMellin_grass_sub_xi`); so `|(2^{1/4}/2)Γℝ(s)|²|ζ(s)∏(1 − p^{−s}) − 1|² ≤ mass·‖grass S P − ξ‖²` for every point of a strip
+  (`euler_error_le`). The door's distance for these sections is the distance of `ζ` times the finite Grassmann product from 1.
+  Limits: the Ward counterterm is not a finite combination of dilates and is not in the file; without it the distance does not
+  go to zero; with it the statement is the Bridge's Ward door in mean square, RH-strength.

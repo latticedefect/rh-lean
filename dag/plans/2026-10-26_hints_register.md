@@ -305,6 +305,10 @@ applies".
 - Status: **TOUCHED** — `WardGrassmann` (COND: `WardConvergence` RH-equivalent); Grassmann cluster (NEG: every transfer to the
   strip is an axiom or a named Prop); `Corner` (Plücker relations exclude nothing). The fit point named in the record is the
   Ward identity (H22), untested.
+- Status (added 2026-11-14): a second fit point, in Lean (intake `plans_2026-11-14/sections/SectionsGrassmann.lean`): the
+  determinant over the primes is the inverse of the Poisson-sum map whose image is the sections (`RH.Sections.grass_periodized_eq`,
+  `grass_periodizedReg`, `hasMellin_grass_sub_xi`, `euler_error_le`); the sections door's distance is the distance of `ζ·∏(1 − p^{−s})`
+  from 1. RH-strength; H22 was run on 2026-10-26 (NEG, see H22), so the line above is superseded on that point.
 - Bears on: #2; R25, R27.
 
 **H28.** Tom 10-20 12:44 [e2f0], TR l.384: "and the grassmanian show the action on the saddle".
