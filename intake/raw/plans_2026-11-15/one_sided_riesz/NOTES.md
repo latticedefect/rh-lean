@@ -205,7 +205,35 @@ module is `xi`'s unfolding equation.
 
 What it is not: the three statements were sealed already, through the explicit formula. The hypothesis is RH-equivalent.
 
-### The plan from here (steps 1 to 5 are built; 6 is not)
+### Ninth pass (Tom: "Go on"): the `ℚ(i)` form on mirror windows, one side of its far pairing
+
+Before this, in the record: `RH.Plans.DedekindGaussian` (`weilFormK = weilForm + weilFormChi`, `PFLevelK`, and
+`archKernelChi_sub_archKernel`: `k_χ − k = π sech(πτ) + log 4`); `RH.QiChain.weilFormK_three_ge` (the split of the `χ`
+kernel with Plancherel, at level 3) and `WeilCriterionK`; `RH.CrossPairing.autocorr_add`, `crossCorr_right_zero`,
+`RH.LevinsonStep.IsBump.autocorr_far`, `autocorr_shift`. Also `RH.CrossPairing.integral_crossCorr_exp`, the real form of
+the product formula: the eighth pass rebuilt it over `ℂ` as `lap_crossCorr` without having found it (the multiplier needs
+the complex form).
+
+- `KFarPairing.lean` (compiled against `.lake/intake_build`, imports `PhotonFreeDoor` and `QiChain`; no errors, no
+  warnings, standard axioms):
+  `psiChi t = Σ_{n ≤ t} Λ(n) χ₋₄(n)` and its dilation average `dilAvgChi`;
+  `sum_weight_eq_neg_integral` (Abel summation with general weights against a kernel vanishing at the right end) and
+  `integral_gen_Fk'_eq` (the change of variable `t = x U` for a general reader);
+  **`weilFormK_le_of_poleFree`**: on an even window of zero pole moment, at every level,
+  `weilFormK ≤ 2 weilForm + 2 (primeComb − primeCombChi) + (π + log 4) ∫ g²`;
+  `autocorr_mirrorWin`, `comb_mirrorWin` (a weighted prime comb of the mirror window is a finite sum of the kernel `Fk`
+  read on the cross-correlation), `integral_pole_mirror_eq_zero` (the pole integral of a pole-free pair vanishes);
+  **`pfK_far_bound`**: if `PFLevelK x` holds for every `x > 1`, then for the pair `(p(a − ·), p)`, `p = φ″ − φ/4`, there is
+  `C` with `−x^(-1/2) · (dilAvgP kap w x + dilAvgChi kap w x) ≤ C` for all `x ≥ 1`: one side of the dilation average of
+  `ψ(x) − x + ψ(x, χ₋₄)`.
+- The planned stationary form of `weilFormChi` (step 6a below) was not needed: mirror windows are even, so the sealed
+  even-window statements apply, and the `χ` archimedean term is handled by the kernel identity and Plancherel, with no
+  Lévy form.
+
+What it is not: the door. `pfK_far_bound` is the hypothesis of a Landau door for the reader `ψ(x) − x + ψ(x, χ₋₄)`; that
+door, the real non-vanishing of `L(·, χ₋₄)` and the assembly are not built.
+
+### The plan from here (steps 1 to 5 and 6b are built; 6a is not needed; 6c, 6d, 6e are not built)
 
 1. **Dilation averages** (built: `DilationDoor.lean`, `PoleReader.lean`).
 2. **The far pairing as a dilation average of `errP`** (built: `weilSB_far_eq`).
