@@ -67,3 +67,11 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
 
 Not read for this: the Ricci thesis text, `RicciFlowMassGap.lean`, `Vendor/Whole/Nov12/TowerLimitResidue.lean` beyond its
 statements, `RH.EsTower.Wire` (the intake routes to `EichlerCorrespondence`).
+
+## Sealed (2026-11-16, Tom: "updaet the dag as well")
+
+One pass for the route, `scripts/seal_whole.py seal RicciHorth` (`Vendor/Whole/Nov16/RicciHorth.lean`): the file with its
+doors `rh_of_brandt_banach_clip` and `rh_of_brandt_banach_heckeClip` (onto the sealed `RH.Plans.DoorWiden.rh_of_brandt_banach`),
+everything it imports already in the build. `lake build Vendor` passes; the axiom check reads 124 whole-file modules, 2,391
+theorems, none outside the standard axioms; `statements.lock` regenerated; ledger and backlog rows written. The route's open
+input is `hbanach` for the clipped vectors. `plans_2026-11-16/hopf_e8/` is not sealed: no door applies it.

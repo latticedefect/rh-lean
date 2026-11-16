@@ -511,7 +511,7 @@ theorem heckeFlow_tendsto_photon_cert {n q : ℕ} (c : RH.FillM8.BrandtCert n) (
 
 end LimitLevels
 
-/-! ## The sharp rate: Ramanujan on both sides, the norm bound, and the thesis's step `1/4`
+/-! ## The sharp rate: Ramanujan on both sides, the norm bound, and the step `1/4`
 
 Ramanujan (`|ν| ≤ b` for the eigenvalues of `B` off the photon) bounds the form of `Bᵀ` on both sides,
 `|⟨x, Bᵀx⟩_W| ≤ b ‖x‖²_W` on sum-zero `x` (the sealed `lap_gap`, applied to `B` and to `−B`); polarization turns this
@@ -759,9 +759,10 @@ end SharpRate
 section SharpLevels
 open Matrix Filter Topology RH.EsTower
 
-/-- **The thesis's flow, proved at every certified level.** For a Brandt certificate `c` good at `q` with a good
-Ramanujan certificate, the Hecke flow at `ℓ = 2` with the step `1/4` (the flow of receipt `367`) converges from every `x`
-to the photon component, and its photon-free part shrinks by `(1 + 2√2)/4` per step in `‖·‖_W`. -/
+/-- **The step-1/4 flow at every certified level.** For a Brandt certificate `c` good at `q` with a good Ramanujan
+certificate, the Hecke flow at `ℓ = 2` with the step `1/4` converges from every `x` to the photon component, and its
+photon-free part shrinks by `(1 + 2√2)/4` per step in `‖·‖_W`: the clip of the photon that the Brandt–Banach door's `horth`
+reads, as a limit with a rate, at each certified level. -/
 theorem quarterFlow_tendsto_cert {n q : ℕ} (c : RH.FillM8.BrandtCert n) (hq : q.Prime) (hq2 : q ≠ 2)
     (hg : c.Good q) (r : RH.FillM8.RamCert n) (hr : r.Good c) (x : Fin n → ℝ) :
     Tendsto (β := Fin n → ℝ) (fun N => flowIter (c.cascadeLevel hq hq2 hg) (heckeLap (c.cascadeLevel hq hq2 hg) 2)
