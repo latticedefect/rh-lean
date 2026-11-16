@@ -5,12 +5,13 @@ to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are m
 "don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving"; "Primes as a trace", "d-1/2?";
 "tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued"; "Yes, glue them"; "what are you missing
 from the paper or in the lean"; "s7 = e8"; "E₈ lattice letters"; "Prove all shells"; "deploy an opus
-worker to do that"; "lets keep exploring the paper adn the math please".
+worker to do that"; "lets keep exploring the paper adn the math please"; "what is most excisting";
+"Test the duality".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 124 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 135 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
@@ -601,6 +602,46 @@ match above is `y = e^{−touch}` (`x̃ = r₋/r₊`). These are not two rules.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
+## 5e. The duality tested against rung definiteness
+
+Tom: "Test the duality". The question: the duality `t ↦ t* = (t + 1)/(t − 1)` of §5d is a symmetry of the rung variable;
+does it do anything to `RungDefinite`?
+
+**What it does to the range.** `dualRung D = 1 + ((√(D − 1) + 1)/(√(D − 1) − 1))²`.
+* **[Lean]** `dualRung_involutive`: `dualRung (dualRung D) = D` for `D > 2`. `yRung_dualRung`: `y_{D*} = 1/√(D − 1)`.
+* **[Lean]** `dualRung_gt_twelve`: for `2 < D < 4`, `D* > 12` (by hand: `D* > 8 + 4√3`, the dual of rung 4). **The open range
+  of RH is sent into the deconfined rungs, where definiteness is already sealed.**
+* **[Lean]** `dual_definite_iff`: for `2 < D < 4`, rung `D*` is definite iff `D*` is not a lattice rung `8n + 12` (sealed
+  `rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`). On the dual side the only obstruction is a trivial zero of `ζ`
+  (`ζ(−2n − 2) = 0` on the mirror of the corner line); on the original side it is a non-trivial zero.
+
+**The result: the duality does not carry definiteness.**
+* **[Lean]** `duality_preserving_refutes_rh`: **if rung `D` were definite exactly when its dual is, for every `2 < D < 4`,
+  the Riemann hypothesis would be false.** The dual of rung 20 lies in `(2, 4)` (`dualRung_exceptional_range`), rung 20 is
+  not definite, and RH makes its dual definite. So the duality is a symmetry of the temperature variable and of the
+  dictionary, and is not a symmetry of the zeros.
+* **[Lean]** `rungDefinite_reflect`: the reflection `D ↦ 4 − D` (corner line `σ ↦ 1 − σ`) does carry definiteness: the rung
+  function on the corner line is the same product. That is the functional equation's symmetry, and the duality is a
+  different map.
+
+**What is left of it: the lines it singles out.**
+* **[Lean]** `dualRung_exceptional_range`: for `n ≥ 1` the dual of the lattice rung `8n + 12` lies in `(2, 4)`.
+  `exceptional_line`: its corner line is at distance `√(8n + 11)/(√(8n + 11) − 1)²` from the critical line
+  (`σ − ½ = (D − 2)/4`, the count of §5b). By hand: `σ₁ ≈ 0.886` (the dual of rung 20), `σ₂ ≈ 0.795`, and
+  `σₙ − ½ ≈ 1/√(8n + 11)`: the lines accumulate at the critical line. They are the dual images of the trivial zeros
+  `−4, −6, −8, …`.
+* **[Lean]** `rh_iff_pullback_and_exceptional`: RH iff (a) for `2 < D < 4`, definiteness of the dual rung implies
+  definiteness of the rung, and (b) the rungs `(8n + 12)*`, `n ≥ 1`, are definite. This is a regrouping, not a reduction:
+  (a) is RH on every corner line except the `σₙ`, (b) is RH on the `σₙ`; neither half is easier. What it records is which
+  lines the duality singles out.
+
+**Verdict.** Negative for the hope stated before the test (that the duality might carry something across from the decided
+side): it carries the range and not the zeros, and it cannot, by `duality_preserving_refutes_rh`. Positive only as
+bookkeeping: the trivial zeros have named images `σₙ → ½` inside the critical strip. Not tested: the twist
+`D ↦ D/(D − 1)` composed with the reflection, `D ↦ (3D − 4)/(D − 1)`, which maps `(2, 4)` into `(2, 8/3)` (by hand).
+
+---------------------------------------------------------------------------------------------------------------------------------
+
 ## 6. The gap at `|u₁| = ½` and the three saddles (the paper's own formulas, checked)
 
 * **[Lean]** `density_nonneg_iff`: `1 + 2u cos θ ≥ 0` for all `θ` iff `|u| ≤ ½` (eq. 16). The `uₙ` are Fourier coefficients of
@@ -644,7 +685,8 @@ match above is `y = e^{−touch}` (`x̃ = r₋/r₊`). These are not two rules.
 * The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3's ninth sector (`su(1,2|3)`,
   `φ⁻⁴`) is not done; the file is not on the map
   (`dag/intake_graph.jsonl`), `scripts/dupscan.py` has not been run on it, and the by-hand numbers in §5 and §5b have no receipt.
-* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 124` (label written by hand, not generated), waiting for Tom's word.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 124` (to become `6 of 135`; the row and the `dag/STATE.md` line were not
+  updated with §5e because another session's seal was staged in those files) (label written by hand, not generated), waiting for Tom's word.
 
 ## 8. Record searched
 
