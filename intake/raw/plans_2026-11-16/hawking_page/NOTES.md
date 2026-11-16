@@ -3,12 +3,13 @@
 Tom: the link `https://hexagonmath.org/2611.00175v1`; "since our RH is based on tiny blackholes in dimensions and phase seems
 to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are missing the so what"; "the operator is here";
 "don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving"; "Primes as a trace", "d-1/2?";
-"tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued"; "Yes, glue them".
+"tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued"; "Yes, glue them"; "what are you missing
+from the paper or in the lean"; "s7 = e8"; "E₈ lattice letters".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 80 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 93 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
@@ -460,6 +461,64 @@ compute.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
+## 5c. Lattice letters: `S⁷ = E₈`, `S³ = D₄`
+
+Tom: "s7 = e8". This corrects §5 and §5b. There `S⁷` was treated as a sphere carrying fields, and three field-type letter
+functions were tested on rung 8 and failed. The record's rung 8 is the lattice `E₈`, whose 240 roots sit on `S⁷`; rung 4 is
+`ℤ⁴` / `D₄` (the Hurwitz quaternions), whose 24 units sit on `S³`. The letters of a rung are the lattice vectors, shell by
+shell. All of this was already sealed and was not used: `RH.DLadder.Four.ZZ4_eq_zeta`, `jacobi_four_squares`, `card_S_eq`,
+`RH.DLadder.ZE8_eq_zeta`, `rE8_eq`, `thetaE8MF_eq_E4`, `hasSum_theta_q`, `RH.DimensionCollapse.e8Lines_iff_d4Lines`, and the
+two-copies map `RH.DLadderMap` (`copy1 ρ = 2ρ`, `copy2 D ρ = 2ρ + (D − 2)`, `copies_centered_iff`).
+
+**The rung function is the spectral zeta of the lattice letters.**
+* **[Lean]** `rung_four_is_Z4`: for `Re s > 2`, `Σ_{v ∈ ℤ⁴, v ≠ 0} |v|^{−2s} = 8(1 − 4^{1−s}) · rungM 4 s`.
+* **[Lean]** `rung_eight_is_E8`: for `Re s > 4`, `Σ_{v ∈ E₈, v ≠ 0} (vᵀE₈v)^{−s} = 240 · 2^{−s} · rungM 8 s`.
+* This is the statement §4 did not have. For the field letters of the paper, `Tr D₀^{−s} = 2^{s+1}(ζ(s − 2) − ζ(s))` is a
+  difference, and its zeros are not `ζ`'s. For the lattice letters the trace of `N^{−s}` over the letters **is** the rung
+  function `ζ(s)ζ(s − D/2 + 1)`, a product, whose zeros on the corner line are what `RungDefinite` is about. So on the
+  lattice side the operator is simply "norm of the lattice vector", and the rung is its spectral zeta.
+* **[Lean]** `first_shells`: 24 Hurwitz units on `S³`, 240 roots of `E₈` on `S⁷` (from the sealed `card_S_eq`, `rE8_eq`).
+
+**Two copies, again.**
+* **[Lean]** `e8_two_copies`: `−(rungM 8)′/rungM 8 (w) = Σ Λ(n) n^{−w} + Σ Λ(n) n^{−(w − 3)}` for `Re w > 4`: on `E₈` the prime
+  letters come in two copies, the second shifted by `3` (§4b at `D = 8`).
+* **[Lean]** `copies_offset_is_count`: the sealed two copies of a zero, `copy2 D ρ − copy1 ρ = D − 2`, are offset by
+  `4·y_D/(1 − y_D)² = 4 Σ_k k y_D^k`: four times the rung's thermal count (§5b). The sealed `copies_centered_iff` (the two
+  copies are centred on `D/2` iff `Re ρ = ½`) is RH in this picture; `copies_merge_at_two` is the extremal rung.
+
+**`E₈` is two copies of `D₄` glued, shell by shell.** With `r₀(0) = 1`, `r₀(j) = 24·Fo(j)` (the `D₄` shell count, `Fo` = the
+sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the three cosets of `D₄` in its dual:
+
+    240 σ₃(n) = Σ_{j + k = n} r₀(j) r₀(k) + 3 · 64 · Σ_{a + b = 2n, a, b odd} σ(a) σ(b).
+
+* **[Lean]** `e8_glue_counts_one … six`: this holds on the first six shells (`decide`). Shell 1: `240 = 24 + 24 + 192`: the
+  roots of the two `D₄` and `3 · 8 · 8` glue vectors. Shell 2: `2160 = 48 + 576 + 1536`.
+* The general statement is the theta identity `Θ_{E₈} = Θ_{D₄}² + 3 Θ_{D₄+v}²` (equivalently
+  `E₄ = ½(θ₂⁸ + θ₃⁸ + θ₄⁸)`); it is **not proved here** and I did not find it in the record. The `3` is the three glue
+  classes (vector and the two spinors): the triality of `D₄`.
+* So the pairing that failed for sphere letters in §5b ("pairs in the same class, with the twisted sector") is exactly
+  right for lattice letters: the first sum is the untwisted-with-untwisted pairs, the second is the glue classes.
+
+**The twist on the lattice.**
+* **[Lean]** `z4_parity_split` (shells up to norm 12, `decide`): the vectors of `ℤ⁴` of even norm `2m` are the `24·Fo(m)`
+  vectors of `D₄`, and those of odd norm `a` are the `8σ(a)` vectors of the coset (counts from the sealed Jacobi formula).
+  So `ℤ⁴ = D₄ ⊔ (D₄ + v)` by the parity of the norm: `D₄ = ½(untwisted + twisted)`, coset `= ½(untwisted − twisted)`, the
+  twist being the sign `(−1)^{norm}`. This is the lattice's fermion sign: the paper's letters split the same way by the
+  parity of `k` (bosons even, fermions odd, §1). General `m`: not proved here.
+* **[Lean]** `twist_zeros_on_hagedorn_line`: `4^{1−w} = 1` forces `Re w = 1`. The factor at 2 of `ℤ⁴` (the twist) has its
+  zeros exactly on the corner line of the photon rung, the Hagedorn line `σ = 1` of §3; `E₈` has no such factor
+  (`e8_no_twist`). **Going from `D₄` to `E₈` removes the zeros that the twist put on the Hagedorn line.**
+
+**What is still not connected.**
+* The paper's field letters on `S³` (`2(k² − 1)` at energy `k/2`) and the lattice letters of `D₄` (`24·Fo(n)` on shell `n`)
+  are different sequences. What they share is proved separately: the field theory's Hagedorn point is rung 4 (§1–§3), and
+  the lattice's spectral zeta is rung 4 (here). No map between the two sets of letters is written.
+* The lattice letter function's own Hagedorn point (`Θ − 1 = 1`) against the rungs is not tested: it needs a registered
+  run (a root of a theta series), not a by-hand number.
+* The gluing identity for all shells, and the parity split for all norms.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
 ## 6. The gap at `|u₁| = ½` and the three saddles (the paper's own formulas, checked)
 
 * **[Lean]** `density_nonneg_iff`: `1 + 2u cos θ ≥ 0` for all `θ` iff `|u| ≤ ½` (eq. 16). The `uₙ` are Fourier coefficients of
@@ -498,7 +557,12 @@ compute.
 * The three saddles against the rung's two horizons and corner, and the free action against floor − flips, are readings (§3).
 * The glued letter function with its Hagedorn point at rung 8 is not found; three candidates fail (§5b); the six-form's
   letters are not worked out.
-* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 80`, waiting for Tom's word.
+* §5 and §5b tested sphere/field letters on `S⁷`; §5c replaces that with the lattice letters. The `E₈` gluing identity is
+  checked on six shells only.
+* The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3 of the paper (its
+  Hagedorn values `0.381966`, `0.145898` against the golden rung) is not tested; the file is not on the map
+  (`dag/intake_graph.jsonl`), `scripts/dupscan.py` has not been run on it, and the by-hand numbers in §5 and §5b have no receipt.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 93` (label written by hand, not generated), waiting for Tom's word.
 
 ## 8. Record searched
 
