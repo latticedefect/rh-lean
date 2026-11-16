@@ -1751,7 +1751,8 @@ of which the Bridge used only `lean_rh_final/RHClose` (a few dozen modules), `14
 `proof.md`'s ledger, and the Sep notes read for §7.2. Never read, by folder (files): `experiments/sage` (725),
 `16_riemann_hypothesis/sage` (464), `16_riemann_hypothesis/lean_rh_final` beyond RHClose (11,318 in all), `lean_clean`
 (728), `lean_flt_base` (761, the Lean 4.33 supersingular carrier), `lean/Framework` (239), `notes/Turok Correspondance`
-(283, notebooks 84–136), `11_qm_brandt_arithmetic/sage` (222), `07_mass_spectrum/sage` (91), `05_brandt_hamiltonian/sage`
+(283, notebooks 84–136; of these `8_letter_to_send.md` is read, 2026-11-16, `intake/raw/plans_2026-11-16/turok_letter/`:
+no door or open statement is supplied by it), `11_qm_brandt_arithmetic/sage` (222), `07_mass_spectrum/sage` (91), `05_brandt_hamiltonian/sage`
 (55), `14_number_theory/sage` (48), `Refs/notes` and `Refs/papers`. The icosian strand (§7.2 bit 11) lives entirely in
 that unread part. Tom's reading of this (2026-10-24): "all that work should have been carrying; no wonder we can't figure
 it out." The standing fix is §6 rule 4a and the inventory of §7.2: before any new Bridge step, the relevant thesis

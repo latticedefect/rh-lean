@@ -1,0 +1,718 @@
+Thermo47.two_cos_two_pi_div_five ::  ⊢ 2 * Real.cos (2 * Real.pi / 5) = Real.goldenRatio - 1
+RH.Thesis.PackingMass.rowSum41 ::  ⊢ (RH.Thesis.PackingMass.brandt41.mulVec fun x => 1) = fun x => 3
+RH.LadderRing.portE6_eq ::  ⊢ ⇑RH.LadderRing.portE6 = ⇑ModularForm.E₆
+Thermo47.theta_D3_10 ::  ⊢ (Thermo47.D3shell 10).card = 24
+RH.E8Hodge.hodge_perp_negSemidef :: (h : RH.WeilCS.HodgeHyp B H) (T : Submodule ℝ V) (hHT : H ∈ T) (D : V) (_ : D ∈ RH.E8Hodge.perp B T) ⊢ (B D) D ≤ 0
+RH.Thesis.Ricci.loop_disc :: (t : ℤ) (h : t ^ 2 < 8) ⊢ t ^ 2 - 8 ∈ {-8, -7, -4}
+RH.Thesis.Ramanujan167.cunningham_chain ::  ⊢ Nat.Prime 41 ∧ Nat.Prime 83 ∧ Nat.Prime 167 ∧ 83 = 2 * 41 + 1 ∧ 167 = 2 * 83 + 1 ∧ ∑ i, RH.Thesis.Ramanujan167.mass167 i = (167 - 1) / 2
+Thermo47.ico_norm ::  ⊢ 1 ^ 2 + Real.goldenRatio ^ 2 = Real.goldenRatio + 2
+RH.Connect.OrderLadder.iB_rung_four :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.iB m ^ 4 = 1 ∧ RH.Thesis.Ricci.CMOrders.iB m ^ 2 ≠ 1 ∧ QuaternionAlgebra.trd (RH.Thesis.Ricci.CMOrders.iB m) = 0
+RH.BornPhoton.integral_cosh_eq_poleMoment :: (hev : ∀ (w : ℝ), g (-w) = g w) (hi : MeasureTheory.Integrable (fun w => g w * Real.exp (-w / 2)) MeasureTheory.volume) ⊢ ∫ (w : ℝ), g w * Real.cosh (w / 2) = RH.Thesis.poleMoment g
+RH.WalkCounts.newton_esym :: (M : Matrix ι ι R) (k : ℕ) ⊢ (↑k + 1) * RH.WalkCounts.esym M (k + 1) = ∑ i ∈ Finset.range (k + 1), (-1) ^ i * RH.WalkCounts.esym M (k - i) * (M ^ (i + 1)).trace
+RH.SheetSwap.castZ_apply :: (M : Matrix n n ℤ) (i : n) (j : n) ⊢ RH.SheetSwap.castZ M i j = ↑(M i j)
+RH.Thesis.RicciBrandt167.ricci_flow_gap_167 :: (dt : ℝ) (hdt0 : 0 ≤ dt) (hdt : dt ≤ 1 / 18) (x : RH.Thesis.SpectralBridge.Vec 15) ⊢ ∃ c, ∀ (N : ℕ), ‖RH.Thesis.RicciClip.flowIter dt RH.Thesis.RicciClip.H167 N x - c • RH.Thesis.RicciClip.photonEuclid‖ ≤ (1 - dt * (3 - 2 * √2)) ^ N * ‖x‖
+RH.Ruelle.Brandt167.J167_nonneg :: (i : Fin 15) (j : Fin 15) ⊢ 0 ≤ RH.Ruelle.Brandt167.J167 i j
+RH.SheetSwap.sig2_eigG :: (k : ℕ) ⊢ RH.SheetSwap.sig2 (RH.SheetSwap.eigG k) = RH.SheetSwap.eigG (7 * k)
+RH.Thesis.Ricci.FLTAtkinLehner.prime_dvd_two_of_half_eq :: (p : ℕ) (hpp : Nat.Prime p) (c : ℤ) (ε : ℚ) (hε : ε = 1 ∨ ε = -1) (h : ↑c / 2 = ε * (↑p)⁻¹) ⊢ p = 2
+RH.Thesis.PackingE8.weight4_coeff :: (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 4) (hn : n ≠ 0) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑f) = (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑f) * (240 * ↑((ArithmeticFunction.sigma 3) n))
+RH.Thesis.Ricci.CMOrders.memO0_zero :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO0 0
+RH.Connect.BrandtGolden.brandt_on_golden ::  ⊢ RH.Connect.BrandtGolden.brandt167.mulVec RH.Connect.BrandtGolden.gold1 = -RH.Connect.BrandtGolden.gold2 ∧ RH.Connect.BrandtGolden.brandt167.mulVec RH.Connect.BrandtGolden.gold2 = -RH.Connect.BrandtGolden.gold1 - RH.Connect.BrandtGolden.gold2
+RH.WalkCounts.elemList_getLast :: (M : Matrix (Fin n) (Fin n) ℚ) ⊢ (RH.WalkCounts.elemList (RH.WalkCounts.traces M)).getLast! = M.det
+RH.DLadder.LSeriesHasSum_sigma3 :: (hs : 4 < s.re) ⊢ LSeriesHasSum (fun n => ↑((ArithmeticFunction.sigma 3) n)) s (riemannZeta s * riemannZeta (s - 3))
+RH.WalkCounts.det_eq_of_traces_eq :: (M : Matrix (Fin n) (Fin n) ℚ) (N : Matrix (Fin n) (Fin n) ℚ) (h : RH.WalkCounts.traces M = RH.WalkCounts.traces N) ⊢ M.det = N.det
+RH.SheetSwap.sigmaV_mulVec :: (M : Matrix m m RH.SheetSwap.K5) (v : m → RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigmaV (M.mulVec v) = (RH.SheetSwap.sigmaMat M).mulVec (RH.SheetSwap.sigmaV v)
+Thermo47.forty_seven_cubic ::  ⊢ 47 = 4 * 12 - 1
+RH.DLadderMap.copies_merge_at_two :: (ρ : ℂ) ⊢ RH.DLadderMap.copy2 2 ρ = RH.DLadderMap.copy1 ρ
+RH.SheetSwap.comp_trace :: (T : RH.SheetSwap.K5) ⊢ (RH.SheetSwap.comp T).trace = T
+RH.SheetSwap.lam_sq_add :: (t : K) (ht : t * t = 5) ⊢ RH.SheetSwap.lam t * RH.SheetSwap.lam t + RH.SheetSwap.lam t - 1 = 0
+RH.Thesis.GoldenFive.goldE8_golden ::  ⊢ RH.Thesis.GoldenFive.goldE8 * RH.Thesis.GoldenFive.goldE8 + RH.Thesis.GoldenFive.goldE8 - 1 = 0
+RH.Thesis.GoldenKernel.comb_energy_of_kernel :: (g : ℝ → ℝ) (x : ℝ) (hinv : ∀ (t : ℝ), RH.Thesis.autocorr g t = 1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * Real.cos (τ * t ⊢ 1 / (2 * Real.pi) * ((∫ (u : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g u ^ 2 * RH.Thesis.archKernel u) - ∫ (u : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g u ^ 2 * RH.Thesis.archKernel (u / Real.goldenRatio)) ≤ RH.Thesis.GoldenKernel.combAt 1 x g - RH.Thesis.Gol
+RH.MonsterFlip.fact23 ::  ⊢ Fact (Nat.Prime 23)
+RH.BrandtJoins.join19_37 ::  ⊢ RH.BrandtJoins.w37 0 ≠ 0 ∧ (∀ (i : Fin 3), RH.BrandtJoins.w37 (RH.FillM8.c37.fr i) = RH.BrandtJoins.w37 i) ∧ ∑ i, RH.FillM8.c37.mass i * RH.BrandtJoins.w37 i = 0 ∧ ∀ (i : Fin 3), ∑ j, RH.FillM8.c37.B i j * RH.BrandtJoins.w37 j = 0
+RH.Thesis.GoldenFive.brandt167_gold2 ::  ⊢ (RH.Thesis.GoldenFive.brandt167 * RH.Thesis.GoldenFive.brandt167 + RH.Thesis.GoldenFive.brandt167 - 1).mulVec RH.Thesis.GoldenFive.gold2 = 0
+Thermo47.Pc_sq :: (a : R) (n : R) (e : ℕ) ⊢ Thermo47.Pc a n e * Thermo47.Pc a n e = Thermo47.Pc a n (2 * e) + 2 * n ^ e
+RH.SheetSwap.Vf_pos :: (x : ℝ) ⊢ 0 < RH.SheetSwap.Vf x
+RH.MonsterFlip.mass23_sum ::  ⊢ ∑ i, RH.MonsterFlip.mass23 i = 11
+RH.MonsterFlip.brandt167_gold2' ::  ⊢ RH.Thesis.Ramanujan167.brandt167.mulVec RH.Thesis.GoldenFive.gold2 = -RH.Thesis.GoldenFive.gold1 - RH.Thesis.GoldenFive.gold2
+RH.Thesis.PackingMass.massSum167 ::  ⊢ ∑ i, RH.Thesis.Ramanujan167.mass167 i = 83
+RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam1 :: (m : ℤ) (p : ℕ) (hp : ↑p = 4 * m + 3) (hpp : Nat.Prime p) ⊢ QuaternionAlgebra.normIdeal (RH.Thesis.Ricci.CMOrders.Lam1 m) p = RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal (RH.Thesis.Ricci.CMOrders.Lam1 m) (RH.Thesis.Ricci.CMOrders.jB m)
+RH.SheetSwap.gX_golden ::  ⊢ RH.SheetSwap.gX * RH.SheetSwap.gX + RH.SheetSwap.gX - 1 = 0
+RH.Connect.OrderLadder.a5_image_golden :: (ℓ : ℕ) (ρ : G →* GL (Fin 2) (ZMod ℓ)) (h : Nonempty (↥(RH.Wiring.specialProjImage ρ) ≃* ↥(alternatingGroup (Fin 5)))) ⊢ ∃ σ, (↑(ρ σ)).det = 1 ∧ (↑(ρ σ)).trace ^ 4 - 3 * (↑(ρ σ)).trace ^ 2 + 1 = 0
+RH.Thesis.Ricci.CMOrders.isOrder_Lam0 :: (m : ℤ) ⊢ QuaternionAlgebra.IsOrder (RH.Thesis.Ricci.CMOrders.Lam0 m)
+RH.Connect.CoxeterFrobenius.e2_is_minus_points_167 ::  ⊢ 9 * -12 + 9 * 16 + -12 * 16 = -↑(RH.Connect.CoxeterFrobenius.numPoints 167)
+RH.SheetSwap.sheets_goldE8 ::  ⊢ RH.SheetSwap.SheetPair RH.SheetSwap.sigmaMat RH.SheetSwap.Xa ∧ (RH.SheetSwap.E RH.SheetSwap.r5 RH.SheetSwap.Xa).trace = 4 ∧ (RH.SheetSwap.E (-RH.SheetSwap.r5) RH.SheetSwap.Xa).trace = 4
+RH.BornPhoton.imFreq_photon :: (hq : 1 < q) ⊢ RH.BornPhoton.imFreq q (q + 1) = 1 / 2
+Thermo47.Pc_rec :: (a : R) (n : R) (m : ℕ) ⊢ Thermo47.Pc a n (m + 2) = a * Thermo47.Pc a n (m + 1) - n * Thermo47.Pc a n m
+RH.Thesis.Fib.photon_term_le :: (hg : RH.Thesis.IsWindow x g) (hpos : ∀ (w : ℝ), 0 ≤ g w) ⊢ RH.Thesis.Fib.moment 1 g ^ 2 - Real.goldenRatio * RH.Thesis.Fib.moment Real.goldenRatio g ^ 2 ≤ (Real.cosh (Real.log x / 2 / 2) ^ 2 - Real.goldenRatio) * (∫ (w : ℝ), g w) ^ 2
+RH.BrandtJoins.fr17_id :: (i : Fin 2) ⊢ RH.FillM8.c17.fr i = i
+RH.Connect.OrderLadder.pow_five_of :: (h : x * x = t • x - d • 1) ⊢ x ^ 5 = (t ^ 4 - 3 * d * t ^ 2 + d ^ 2) • x - (d * (t ^ 3 - 2 * d * t)) • 1
+RH.Thesis.Fib.doubly_golden_not_closed ::  ⊢ 1 / Real.goldenRatio / Real.goldenRatio ∉ {1, 1 / Real.goldenRatio}
+RH.Connect.OrderLadder.not_isSquare_five_rat ::  ⊢ ¬IsSquare 5
+RH.Ruelle.Brandt167.J167_symm :: (i : Fin 15) (j : Fin 15) ⊢ RH.Ruelle.Brandt167.J167 i j = RH.Ruelle.Brandt167.J167 j i
+RH.Thesis.Fib.golden_orbit_of_closed :: (S : Set ℝ) (h1 : 1 ∈ S) (hcl : ∀ c ∈ S, c / Real.goldenRatio ∈ S) (k : ℕ) ⊢ (Real.goldenRatio ^ k)⁻¹ ∈ S
+Thermo47.fib_twelve ::  ⊢ Nat.fib 12 = 144 ∧ 144 = 12 ^ 2 ∧ Nat.fib 2 ≠ 2 ^ 2 ∧ Nat.fib 6 ≠ 6 ^ 2 ∧ Nat.fib 24 ≠ 24 ^ 2
+RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff :: (hΛ : QuaternionAlgebra.IsOrder Λ) (z : QuaternionAlgebra ℚ a 0 b) ⊢ z ⊗ₜ[ℚ] 1 ∈ Λ.finiteAdeleBox ↔ z ∈ Λ
+RH.DLadder.Low.ZZ2_eq_zeta :: (hs : 1 < s.re) ⊢ RH.DLadder.Low.ZZ2 s = 4 * (riemannZeta s * DirichletCharacter.LFunction RH.DLadder.Low.chiC s)
+RH.Thesis.Ricci.FLTAtkinLehner.jBUnit_hecke :: (m : ℤ) (p : ℕ) (hp : ↑p = 4 * m + 3) (hpp : Nat.Prime p) ⊢ ∃ (hP : 4 * ↑m + 3 ≠ 0), (Submodule.finiteIdeleDiagonal (RH.Thesis.Ricci.CMOrders.BB m)) (RH.Thesis.Ricci.FLTAtkinLehner.jBUnit m hP) ∈ QuaternionAlgebra.primeHeckeSet (RH.Thesis.Ricci.CMOrders.Lam1 m) p ∧ Nonempty (QuaternionAlgebra.HeckeIncidence (RH.Thesis.
+RH.Euler23.golden_first ::  ⊢ RH.Euler23.a 1 = (1, 0) ∧ RH.Euler23.a 2 = (0, 1) ∧ RH.Euler23.a 23 = (1, 0)
+RH.BrandtProbe.row_pairing_bound_nonprincipal :: (F : RH.BrandtProbe.RowFamily B T) (hH : 0 < B.H) (n : ℕ) (hn0 : 0 < n) (hn : n.Coprime p) (r : F.R) (hr : r ≠ F.principal) ⊢ ‖B.ip (F.rowVec r) ((B.T n).mulVec (F.rowVec r))‖ ≤ ↑n.divisors.card * √↑n * F.cuspMass r
+RH.Thesis.Ricci.FLTAtkinLehner.mem_leftIdeal ::  ⊢ w ∈ RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal Λ j ↔ ∃ x ∈ Λ, j * x = w
+RH.MonsterFlip.flipOdd83_iff :: (v : Fin 8 → ℤ) ⊢ RH.MonsterFlip.FlipOdd RH.Thesis.PackingMass.frob83 v ↔ ∃ c, v = c • RH.MonsterFlip.u83
+RH.Thesis.Golden.cosTransform_dilate :: (g : ℝ → ℝ) (hl : 0 < lam) (τ : ℝ) ⊢ RH.Thesis.cosTransform (fun w => g (w / lam)) τ = lam * RH.Thesis.cosTransform g (lam * τ)
+Thermo47.photonNorm_eq :: (ℓ : ℕ) (e : ℕ) (hℓ : 0 < ℓ) ⊢ Thermo47.photonNorm ℓ e = √↑ℓ ^ e + (√↑ℓ ^ e)⁻¹
+RH.MonsterFlip.brandt23_eigen_golden :: (v : Fin 3 → ℝ) (lam : ℝ) (hv : (RH.MonsterFlip.brandt23.map Int.cast).mulVec v = lam • v) (hperp : (fun i => ↑(RH.MonsterFlip.mass23 i)) ⬝ᵥ v = 0) (h ⊢ lam ^ 2 + lam - 1 = 0
+RH.SheetSwap.sigma_sigma :: (z : RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigma (RH.SheetSwap.sigma z) = z
+RH.Thesis.GoldenFive.golden_trace_of_order_five :: (A : Matrix (Fin 2) (Fin 2) K) (hdet : A.det = 1) (h5 : A ^ 5 = 1) (h1 : A ≠ 1) ⊢ A.trace ^ 2 + A.trace - 1 = 0
+RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam0 :: (m : ℤ) (p : ℕ) (hp : ↑p = 3 * m + 2) (hpp : Nat.Prime p) (hp2 : p ≠ 2) ⊢ QuaternionAlgebra.normIdeal (RH.Thesis.Ricci.CMOrders.Lam0 m) p = RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal (RH.Thesis.Ricci.CMOrders.Lam0 m) (RH.Thesis.Ricci.CMOrders.jA m)
+Thermo47.D3_min_eq_cuboct ::  ⊢ Thermo47.D3shell 2 = Thermo47.cuboct
+RH.Connect.BrandtGolden.no_golden_root_167 ::  ⊢ ¬∃ t, t ^ 2 + t - 1 = 0
+RH.Connect.BrandtGolden.golden_mass_orthogonal ::  ⊢ RH.Connect.BrandtGolden.mass167 ⬝ᵥ RH.Connect.BrandtGolden.gold1 = 0 ∧ RH.Connect.BrandtGolden.mass167 ⬝ᵥ RH.Connect.BrandtGolden.gold2 = 0
+RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one_complex :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) ⊢ (((CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q')).map Int.cast).mulVec fun x => 1) = fun x => 1
+RH.Thesis.PackingE8.e8Count_one ::  ⊢ RH.Thesis.PackingE8.e8Count 1 = 240
+RH.DLadder.Low.d2_lines_of_grh :: (hZ : ∀ (ρ : ℂ), 0 < ρ.re → ρ.re < 1 → riemannZeta ρ = 0 → ρ.re = 1 / 2) (hL : ∀ (ρ : ℂ), 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction RH.DLadde ⊢ s.re = 1
+RH.Connect.OrderLadder.no_projective_order_five_quaternion_Q :: (a : ℚ) (b : ℚ) (x : QuaternionAlgebra ℚ a 0 b) (hd : x.nrd ≠ 0) (hns : RH.Connect.OrderLadder.NonScalar x) (h5 : x ^ 5 = c • 1) ⊢ False
+RH.DLadder.Low.mellin_P2reg_eq_zero_iff_zeta :: (h0 : 0 < s.re) (h1 : s.re < 2) ⊢ mellin (fun u => ↑(RH.DLadder.Low.P2reg u)) s = 0 ↔ riemannZeta (s / 2) = 0 ∨ DirichletCharacter.LFunction RH.DLadder.Low.chiC (s / 2) = 0
+RH.Thesis.Ricci.disc_conductors ::  ⊢ -12 = 2 ^ 2 * -3 ∧ -16 = 2 ^ 2 * -4 ∧ ¬∃ f, 1 < f ^ 2 ∧ f ^ 2 ∣ 15
+RH.MonsterFlip.flip_fixed_counts ::  ⊢ {i | RH.Thesis.PackingMass.frob41 i = i}.card = 4 ∧ {i | RH.Thesis.PackingMass.frob83 i = i}.card = 6 ∧ {i | RH.Thesis.Ramanujan167.frob167 i = i}.card = 11
+Thermo47.theta_D3_8 ::  ⊢ (Thermo47.D3shell 8).card = 12
+Thermo47.sigma_prime :: (ℓ : ℕ) (hℓ : Nat.Prime ℓ) ⊢ (ArithmeticFunction.sigma 1) ℓ = ℓ + 1
+RH.DLadder.mellin_P8reg_eq_zero_iff_zeta :: (h0 : 0 < s.re) (h1 : s.re < 8) (h2 : s ≠ 2) ⊢ mellin (fun u => ↑(RH.E8Absorption.P8reg u)) s = 0 ↔ riemannZeta (s / 2) = 0 ∨ riemannZeta (s / 2 - 3) = 0
+RH.Thesis.PackingE8.weight4_eq_smul_E4 :: (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 4) ⊢ f = (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑f) • ModularForm.E₄
+Thermo47.orb_values ::  ⊢ Thermo47.orb 0 = 3 ∧ Thermo47.orb 1 = 7 ∧ Thermo47.orb 2 = 47 ∧ Thermo47.orb 3 = 2207
+RH.Thesis.FLT167.pow_167_eq_star :: (x : RH.Thesis.FLT167.F167) ⊢ x ^ 167 = star x
+RH.LadderRing.portDelta_eq_one_div_1728 :: (z : UpperHalfPlane) ⊢ RH.LadderRing.portDelta z = 1 / 1728 * (RH.LadderRing.portE4 z ^ 3 - RH.LadderRing.portE6 z ^ 2)
+RH.Thesis.Ricci.CMOrders.jB_normalizes :: (m : ℤ) ⊢ (∀ (x : RH.Thesis.Ricci.CMOrders.BB m), RH.Thesis.Ricci.CMOrders.memO1 x → ∃ y, RH.Thesis.Ricci.CMOrders.memO1 y ∧ RH.Thesis.Ricci.CMOrders.jB m * x = y * RH.Thesis.Ricci.CMOrders.jB m) ∧ ∀ (x : RH.Thesis.Ricci.CMOrders.BB m), RH.Thesis.Ricci.CMOrders.memO1 x 
+RH.Thesis.PackingMass.pairs83 ::  ⊢ RH.Thesis.PackingMass.swappedPairs RH.Thesis.PackingMass.frob83 = 1
+RH.Thesis.Ramanujan167.mass167_sum ::  ⊢ ∑ i, RH.Thesis.Ramanujan167.mass167 i = 83
+Thermo47.orbit_ne_photonNorm :: (ℓ : ℕ) (k : ℕ) ⊢ Thermo47.photonNorm ℓ (2 ^ k) ≠ ↑(Thermo47.cheb 3 k)
+RH.SheetSwap.lin_mul :: (X : A) (hX : X * X = 1 - X) (a : K) (b : K) (c : K) (d : K) ⊢ (a • 1 + b • X) * (c • 1 + d • X) = (a * c + b * d) • 1 + (a * d + b * c - b * d) • X
+RH.Euler23.boxes_complete ::  ⊢ (∀ (x y : ℤ), RH.Euler23.P x y ≤ 100 → (-12 ≤ x ∧ x ≤ 12) ∧ -4 ≤ y ∧ y ≤ 4) ∧ ∀ (x y : ℤ), RH.Euler23.C x y ≤ 100 → (-8 ≤ x ∧ x ≤ 8) ∧ -5 ≤ y ∧ y ≤ 5
+RH.SheetSwap.sigmaMat_smul :: (c : RH.SheetSwap.K5) (a : Matrix n n RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigmaMat (c • a) = RH.SheetSwap.sigma c • RH.SheetSwap.sigmaMat a
+Thermo47.ihara_open :: (hq : 0 < q) (hl : 4 * q < lam ^ 2) ⊢ ∃ r, q * r ^ 2 - lam * r + 1 = 0
+RH.Thesis.PackingMass.mass_aut83 :: (i : Fin 8) ⊢ RH.Thesis.PackingMass.mass83 i * ↑(RH.Thesis.PackingMass.aut83 i) = 12
+RH.Thesis.GoldenHighFreq.abs_integral_cosSum_le :: (s : Finset ℕ) (c : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ n ∈ s, 0 < a n) (T : ℝ) ⊢ |∫ (τ : ℝ) in 0..T, ∑ n ∈ s, c n * Real.cos (τ * a n)| ≤ ∑ n ∈ s, |c n| / a n
+Thermo47.integral_points_open :: (t : ℤ) (h : |t| < 2) ⊢ t = -1 ∨ t = 0 ∨ t = 1
+RH.KreinLanger.eichlerRealisation_posSemidef :: (B : RH.BrandtTower p) (Q : (ℝ → ℝ) → (ℝ → ℝ) → ℂ) (hQ : RH.KreinLanger.EichlerRealisation B Q) (g : Fin m → ℝ → ℝ) ⊢ (Matrix.of fun i j => Q (g i) (g j)).PosSemidef
+RH.SheetSwap.Xb_golden ::  ⊢ RH.SheetSwap.Xb * RH.SheetSwap.Xb = 1 - RH.SheetSwap.Xb
+RH.Thesis.PackingE8.eisenstein4_coeff_eq_sigma :: (hn : n ≠ 0) ⊢ ↑((PowerSeries.coeff n) ModularCurve.eisenstein4) = 240 * ↑((ArithmeticFunction.sigma 3) n)
+RH.SheetSwap.sqrt5_mul ::  ⊢ √5 * √5 = 5
+Thermo47.map_Pc :: (f : R →+* S) (a : R) (n : R) (e : ℕ) ⊢ f (Thermo47.Pc a n e) = Thermo47.Pc (f a) (f n) e
+RH.BornPhoton.termExact_photon :: (hq : 1 < q) (ht : t = q + 1) (g : ℝ → ℝ) ⊢ RH.BornPhoton.termExact q t g = (∫ (w : ℝ), g w * Real.cosh (w / 2)) ^ 2
+RH.BornPhoton.satakeU_photon :: (hq : 0 < q) ⊢ RH.BornPhoton.satakeU q (q + 1) = Real.cosh (Real.log q / 2)
+RH.DLadder.rE8_eq :: (n : ℕ) (hn : 1 ≤ n) ⊢ RH.DLadder.rE8 n = 240 * (ArithmeticFunction.sigma 3) n
+RH.Connect.BrandtCharpoly.qb_evals ::  ⊢ RH.Connect.BrandtCharpoly.evalInt RH.Connect.BrandtCharpoly.qbCoeffs (-1) = 1 ∧ RH.Connect.BrandtCharpoly.evalInt RH.Connect.BrandtCharpoly.qbCoeffs 0 = 9 ∧ RH.Connect.BrandtCharpoly.evalInt RH.Connect.BrandtCharpoly.qbCoeffs 1 = -47 ∧ RH.Connect.BrandtCharpol
+RH.Thesis.Ramanujan167.ihara_root_on_circle :: (lam : ℝ) (hlam : lam ^ 2 ≤ 8) (u : ℂ) (hu : 2 * u ^ 2 - ↑lam * u + 1 = 0) ⊢ Complex.normSq u = 1 / 2
+RH.SheetSwap.star_rho_ne :: (x : ℝ) ⊢ star (RH.SheetSwap.rho x) ≠ RH.SheetSwap.rho x
+RH.Thesis.FLT167.veluQuotient2_j_count :: (i : Fin 15) (W : WeierstrassCurve RH.Thesis.FLT167.F167) (hj : W.j = RH.Thesis.FLT167.ssJ i) (hι : Fintype.card ι = 3) (P : ι → RH.Thesis.FLT167.F167 ⊢ ↑{l | (W.veluQuotient2 (P l).1 (P l).2).j = RH.Thesis.FLT167.ssJ j}.card = RH.Thesis.Ramanujan167.brandt167 i j
+RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_eq_of_classSetHeckeMatrix_ne_zero :: (q' : ℕ) (X₁ : WeierstrassCurve κ) (hss : ∀ (P : X₁.toAffine.Point), q' • P = 0 → P = 0) (a : ℚ) (b : ℚ) (hdef : QuaternionAlgebra.IsDefiniteRamifiedE ⊢ ModularCurve.frobOnPlacesGeomLevel κ N data hKr ↑(e c) = ↑(e c) ∧ ModularCurve.ssFrobMatrixC q' κ N data hKr (e c) (e c) = 1
+RH.GhostDigamma.archKernel_zero_le ::  ⊢ RH.Thesis.archKernel 0 ≤ -5.3175
+RH.Connect.OrderLadder.golden_hecke_projective :: (lam : R) (p : R) (h : lam ^ 2 + lam - 1 = 0) ⊢ lam ^ 4 - 3 * p * lam ^ 2 + p ^ 2 = (p - 1) * (3 * lam + p - 2)
+RH.BrandtJoins.fr31_id :: (i : Fin 3) ⊢ RH.FillM8.c31.fr i = i
+RH.Connect.OrderLadder.sl2_pow_five_iff :: (A : Matrix (Fin 2) (Fin 2) K) (hdet : A.det = 1) ⊢ A ^ 5 = 1 ↔ A.trace ^ 2 + A.trace - 1 = 0 ∨ A = 1
+RH.Thesis.PackingMass.chain_and_pairs ::  ⊢ Nat.Prime 41 ∧ Nat.Prime 83 ∧ Nat.Prime 167 ∧ 83 = 2 * 41 + 1 ∧ 167 = 2 * 83 + 1 ∧ RH.Thesis.PackingMass.swappedPairs RH.Thesis.PackingMass.frob41 = 0 ∧ RH.Thesis.PackingMass.swappedPairs RH.Thesis.PackingMass.frob83 = 1 ∧ RH.Thesis.PackingMass.swappedPairs RH
+Thermo47.aeval_mulVec_eigen :: (B : RH.BrandtTower p) (h : M.mulVec v = c • v) (f : Polynomial ℂ) ⊢ ((Polynomial.aeval M) f).mulVec v = Polynomial.eval c f • v
+RH.LadderRing.tau_exact :: (n : ℕ) (_ : n ∈ Finset.range 12) ⊢ 1728 ∣ RH.LadderRing.cube4 n - RH.LadderRing.sq6 n
+Thermo47.forty_seven_golden ::  ⊢ 47 = Real.goldenRatio ^ 8 + (Real.goldenRatio ^ 8)⁻¹
+RH.Euler23.nrd_Lam1_five :: (a : ℤ) (b : ℤ) (c : ℤ) (d : ℤ) ⊢ RH.MaximalLam1.nrd 5 (a • RH.Thesis.Ricci.CMOrders.f0 5 + b • RH.Thesis.Ricci.CMOrders.f1 5 + c • RH.Thesis.Ricci.CMOrders.f2 5 + d • RH.Thesis.Ricci.CMOrders.f3 5) = ↑(RH.Euler23.P a c + RH.Euler23.P b d)
+Thermo47.ico_inner_edge' ::  ⊢ 0 * 1 + 1 * Real.goldenRatio + Real.goldenRatio * 0 = Real.goldenRatio
+Thermo47.cheb3_eq_phi_add_inv :: (k : ℕ) ⊢ ↑(Thermo47.cheb 3 k) = Real.goldenRatio ^ 2 ^ (k + 1) + (Real.goldenRatio ^ 2 ^ (k + 1))⁻¹
+RH.Golden.zeta_ne_zero_of_goldenRH [DOOR] :: (h : RH.Golden.GoldenRH) (s : ℂ) (hs : 1 / 2 < s.re) ⊢ riemannZeta s ≠ 0
+Thermo47.layers_of_min ::  ⊢ (Thermo47.layer 2 0).card = 6 ∧ (Thermo47.layer 2 2).card = 3 ∧ (Thermo47.layer 2 (-2)).card = 3 ∧ {v ∈ Thermo47.D3shell 2 | Thermo47.ssum v ≠ 0 ∧ Thermo47.ssum v ≠ 2 ∧ Thermo47.ssum v ≠ -2}.card = 0
+Thermo47.Pop_sq :: (B : RH.BrandtTower p) (ℓ : ℕ) (e : ℕ) ⊢ Thermo47.Pop B ℓ e * Thermo47.Pop B ℓ e = Thermo47.Pop B ℓ (2 * e) + (2 * ↑ℓ ^ e) • 1
+RH.MonsterFlip.ssJ41_frobenius :: (i : Fin 4) ⊢ RH.Thesis.Cert41.ssJ i ^ 41 = RH.Thesis.Cert41.ssJ i
+RH.WalkCounts.elem167 ::  ⊢ RH.WalkCounts.elemList RH.WalkCounts.walkCounts167 = [1, 4, -17, -78, 99, 578, -212, -2066, 10, 3778, 550, -3351, -710, 1113, 324, -27]
+RH.SheetSwap.eigG_par :: (k : ℕ) (_ : k ∈ RH.SheetSwap.parExp) ⊢ RH.SheetSwap.eigG k = RH.SheetSwap.gX
+RH.SheetSwap.res_scalar :: (hD : c ^ 2 + c / 2 - 1 / 4 ≠ 0) (t : ℝ) (ht : t * t = 5) ⊢ RH.SheetSwap.GD.resA c + RH.SheetSwap.GD.resB c * RH.SheetSwap.lam t = 1 / (c - RH.SheetSwap.lam t / 2)
+RH.Thesis.Ramanujan167.frob167_comm ::  ⊢ RH.Thesis.Ramanujan167.brandt167.submatrix ⇑RH.Thesis.Ramanujan167.frob167 ⇑RH.Thesis.Ramanujan167.frob167 = RH.Thesis.Ramanujan167.brandt167
+RH.LadderRing.portE4_eq ::  ⊢ ⇑RH.LadderRing.portE4 = ⇑ModularForm.E₄
+RH.SheetSwap.X_mul_E :: (X : A) (hX : X * X = 1 - X) (t : K) (ht : t * t = 5) ⊢ X * RH.SheetSwap.E t X = RH.SheetSwap.lam t • RH.SheetSwap.E t X
+RH.SheetSwap.sigma_fixed_iff :: (z : RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigma z = z ↔ ∃ q, z = (algebraMap ℚ RH.SheetSwap.K5) q
+RH.Thesis.PackingMass.rowSum83 ::  ⊢ (RH.Thesis.PackingMass.brandt83.mulVec fun x => 1) = fun x => 3
+RH.Connect.OrderLadder.exists_order_five_alt ::  ⊢ ∃ x, orderOf x = 5
+RH.Connect.OrderLadder.matrix_nonScalar_of_offdiag :: (h : M 0 1 ≠ 0 ∨ M 1 0 ≠ 0 ∨ M 0 0 ≠ M 1 1) ⊢ RH.Connect.OrderLadder.NonScalar M
+RH.YMDictionary.ham_eigenvalue_im :: (B : RH.BrandtTower p) (hw : w ≠ 0) (h : (RH.KreinLanger.ham B ℓ).mulVec w = E • w) ⊢ E.im = 0
+RH.Thesis.Ward.brandt_row_sum :: (B : Matrix (Fin n) (Fin n) ℝ) (h_row_sum : ∀ (i : Fin n), ∑ j, B i j = 3) ⊢ (B.mulVec fun x => 1) = fun x => 3
+RH.SheetSwap.res_mul_E :: (c : ℝ) (t : ℝ) (ht : t * t = 5) ⊢ RH.SheetSwap.GD.resolvent c * RH.SheetSwap.E t RH.SheetSwap.GD.gR = (RH.SheetSwap.GD.resA c + RH.SheetSwap.GD.resB c * RH.SheetSwap.lam t) • RH.SheetSwap.E t RH.SheetSwap.GD.gR
+Thermo47.golden_t_quadratic ::  ⊢ (Real.goldenRatio - 1) ^ 2 + (Real.goldenRatio - 1) - 1 = 0
+Thermo47.norm_q_cpow_neg :: (hq : 0 < q) (s : ℂ) ⊢ ‖↑q ^ (-s)‖ = q ^ (-s.re)
+RH.Thesis.GoldenKernel.primeCos_zero_le :: (hx : 1 < x) ⊢ RH.Thesis.GoldenKernel.primeCos 1 x 0 ≤ RH.Thesis.GoldenKernel.primeCos Real.goldenRatio (x ^ Real.goldenRatio) 0
+RH.BrandtProbe.rows_pairing_total :: (F : RH.BrandtProbe.RowFamily B T) (hH : 0 < B.H) (n : ℕ) (hn0 : 0 < n) (hn : n.Coprime p) ⊢ ∑ r, B.ip (F.rowVec r) ((B.T n).mulVec (F.rowVec r)) = ↑(RH.BrandtTower.sigma n * ‖B.ip (RH.BrandtTower.photon B.H) (F.rowVec F.principal)‖ ^ 2 / B.mass) + ∑ r, B.ip (F.cuspRow r) ((B.T n).mulVec (F.cuspRow r))
+RH.E8Hodge.hodge_index_abstract :: (hsym : ∀ (x y : V), (B x) y = (B y) x) (hH : 0 < (B H) H) (h : ¬∃ D, (B D) H = 0 ∧ 0 < (B D) D) ⊢ (∀ (D : V), (B D) H = 0 → (B D) D ≤ 0) ∧ (∀ (D : V), (B D) D * (B H) H ≤ (B D) H ^ 2) ∧ (∀ (W : Submodule ℝ V), (∀ w ∈ W, w ≠ 0 → 0 < (B w) w) → Module.finrank ℝ ↥W ≤ 1) ∧ ∃ W, (∀ w ∈ W, w ≠ 0 → 0 < (B w) w) ∧ Module.finrank ℝ ↥W = 1
+Thermo47.norm_eq_one_iff :: (hq : 1 < q) (s : ℂ) ⊢ ‖↑q ^ (-s)‖ = 1 ↔ s.re = 0
+RH.SheetSwap.comp_ne_one :: (T : RH.SheetSwap.K5) ⊢ RH.SheetSwap.comp T ≠ 1
+RH.Connect.OrderLadder.companion_ne_one :: (t : K) ⊢ RH.Connect.OrderLadder.companion t ≠ 1
+Thermo47.fermat_step :: (k : ℕ) ⊢ ↑(Thermo47.fermatTwo (k + 1)) = ↑(Thermo47.fermatTwo k) ^ 2 - 2 * 2 ^ 2 ^ k
+RH.YMDictionary.ip_add_left :: (B : RH.BrandtTower p) (u : Fin B.H → ℂ) (v : Fin B.H → ℂ) (w : Fin B.H → ℂ) ⊢ B.ip (u + v) w = B.ip u w + B.ip v w
+Thermo47.second_half :: (t : ℝ) (u : ℝ) (v : ℝ) (ht : t < 2) ⊢ u ^ 2 + t * u * (v - u) + (v - u) ^ 2 = (2 - t) * (u ^ 2 - u * v + 1 / (2 - t) * v ^ 2)
+RH.WardSpectral.ward_identity :: (L : ℝ) (s : ℂ) ⊢ -(s - 1) * ∫ (u : ℝ) in 0..L, -Complex.exp ((1 - s) * ↑u) = 1 - Complex.exp ((1 - s) * ↑L)
+RH.SheetSwap.sigma_ne_id ::  ⊢ RH.SheetSwap.sigma ≠ AlgEquiv.refl
+RH.Connect.OrderLadder.cm_orders_at_167 ::  ⊢ QuaternionAlgebra.nrd (RH.Thesis.Ricci.CMOrders.jA 55) = 167 ∧ QuaternionAlgebra.nrd (RH.Thesis.Ricci.CMOrders.jB 41) = 167
+RH.WardSpectral.spectral_iff_rh ::  ⊢ RH.WardSpectral.SpectralPositivity ↔ RH.Thesis.RiemannHypothesis
+RH.Thesis.Ricci.CMOrders.jA_eq :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.jA m = -1 • RH.Thesis.Ricci.CMOrders.e0 m + 2 • RH.Thesis.Ricci.CMOrders.e1 m + 2 • RH.Thesis.Ricci.CMOrders.e2 m + -3 • RH.Thesis.Ricci.CMOrders.e3 m
+RH.DLadder.Four.ZZ4_eq_zeta :: (hs : 2 < s.re) ⊢ RH.DLadder.Four.ZZ4 s = 8 * (riemannZeta s * ((1 - 4 ^ (1 - s)) * riemannZeta (s - 1)))
+Thermo47.theta_D3_6 ::  ⊢ (Thermo47.D3shell 6).card = 24
+RH.Thesis.Ricci.LevelInv.levelHecke_isPerm :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) ⊢ ∃ π ∈ QuaternionAlgebra.primeHeckeSet S q', ∃ σ, (∀ (x : (TensorProduct ℚ (QuaternionAlgebra ℚ a 0 b) (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ))ˣ), σ (QuaternionAlgebra.ClassSet.mk S.finiteIdeleStabilizer x) = QuaternionAlgebra.ClassS
+RH.Connect.OrderLadder.zmod5_golden ::  ⊢ 2 ^ 2 + 2 - 1 = 0
+RH.Thesis.PackingMass.eichler83 ::  ⊢ ∑ i, 1 / ↑(RH.Thesis.PackingMass.aut83 i) = (83 - 1) / 24
+RH.SheetSwap.sigma_r5 ::  ⊢ RH.SheetSwap.sigma RH.SheetSwap.r5 = -RH.SheetSwap.r5
+RH.BornFloor.satakeAngle_photon :: (h : 1 < qp1) ⊢ RH.BornFloor.satakeAngle (qp1 - 1) qp1 = 0
+RH.SheetSwap.seven_swaps_exps ::  ⊢ (∀ k ∈ RH.SheetSwap.parExp, 7 * k % 30 ∈ RH.SheetSwap.perpExp) ∧ ∀ k ∈ RH.SheetSwap.perpExp, 7 * k % 30 ∈ RH.SheetSwap.parExp
+RH.GhostDigamma.archBilin_bump_le ::  ⊢ RH.ConnectWeil.archBilin RH.GhostDigamma.bump RH.GhostDigamma.bump ≤ Real.pi * ((-0.62 * ∫ (w : ℝ), RH.GhostDigamma.bump w ^ 2) + 182e-4 * ∫ (w : ℝ), deriv RH.GhostDigamma.bump w ^ 2)
+RH.Connect.OrderLadder.proj_order_five_full :: (h : x * x = t • x - d • 1) (hx : RH.Connect.OrderLadder.NonScalar x) (hc : x ^ 5 = c • 1) ⊢ t ^ 4 - 3 * d * t ^ 2 + d ^ 2 = 0 ∧ c + d * (t ^ 3 - 2 * d * t) = 0
+RH.E8Hodge.hodge_perp_negDef :: (hsym : ∀ (x y : V), (B x) y = (B y) x) (h : RH.WeilCS.HodgeHyp B H) (T : Submodule ℝ V) (hHT : H ∈ T) (hnd : ∀ D ∈ RH.E8Hodge.perp B T, (∀ E ∈ RH.E8H ⊢ 0 < -(B D) D
+Thermo47.cuboct_kissing :: (v : ℤ × ℤ × ℤ) (_ : v ∈ Thermo47.cuboct) (w : ℤ × ℤ × ℤ) (_ : w ∈ Thermo47.cuboct) (_ : v ≠ w) ⊢ Thermo47.inner v w ≤ 1
+RH.GhostDigamma.deriv_smoothTransition_le_two :: (x : ℝ) ⊢ deriv Real.smoothTransition x ≤ 2
+Thermo47.photon_closure ::  ⊢ Nat.lcm 3 143 = 429 ∧ Nat.gcd 3 143 = 1 ∧ 429 = 3 * 143
+RH.WardSpectral.spectral_of_rh :: (h : RH.Thesis.RiemannHypothesis) ⊢ RH.WardSpectral.SpectralPositivity
+RH.SheetSwap.lam_r5 ::  ⊢ RH.SheetSwap.lam RH.SheetSwap.r5 = RH.SheetSwap.gold5⁻¹
+RH.MonsterFlip.flipOdd167_iff :: (v : Fin 15 → ℤ) ⊢ RH.MonsterFlip.FlipOdd RH.Thesis.Ramanujan167.frob167 v ↔ ∃ a b, v = a • RH.Thesis.GoldenFive.gold1 + b • RH.Thesis.GoldenFive.gold2
+RH.BrandtProbe.row_mellin_eq_completed :: (F : RH.BrandtProbe.RowFamily B T) (Dl : RH.BrandtProbe.DualRow F) (r : F.R) (hS : ∀ (n : ℕ), ‖F.coeff r n‖ ≤ 6 * ↑n ^ (3 / 2)) (hD : ∀ (n : ℕ), ‖Dl.D ⊢ MellinConvergent (RH.Theta.theta (F.coeff r) Dl.q) s ∧ mellin (RH.Theta.theta (F.coeff r) Dl.q) s = RH.Theta.completed (F.coeff r) (Dl.D r) Dl.q s
+RH.SheetSwap.scalar_lamneg_pos ::  ⊢ 1 / 2 + RH.SheetSwap.r5 / 10 + RH.SheetSwap.r5 / 5 * RH.SheetSwap.lam (-RH.SheetSwap.r5) = 0
+RH.Thesis.Fib.combAt_bounds :: (hg : RH.Thesis.IsWindow x g) (hpos : ∀ (w : ℝ), 0 ≤ g w) (hM : ∀ (w : ℝ), g w ≤ M) (lam : ℝ) (y : ℝ) ⊢ 0 ≤ RH.Thesis.Fib.combAt lam y g ∧ RH.Thesis.Fib.combAt lam y g ≤ (M * ∫ (w : ℝ), g w) * RH.Thesis.Fib.combWeight y
+Thermo47.theta_D3_12 ::  ⊢ (Thermo47.D3shell 12).card = 8
+RH.WardSpectral.ward_photon :: (L : ℝ) ⊢ 1 - Complex.exp ((1 - 1) * ↑L) = 0
+Thermo47.mem_D3shell :: (n : ℤ) (hn : n ≤ 15) (v : ℤ × ℤ × ℤ) ⊢ v ∈ Thermo47.D3shell n ↔ Thermo47.nrm v = n ∧ Thermo47.ssum v % 2 = 0
+RH.Thesis.PackingE8.E4_coeff :: (n : ℕ) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄) = if n = 0 then 1 else 240 * ↑((ArithmeticFunction.sigma 3) n)
+RH.SheetSwap.r5_mul_self ::  ⊢ RH.SheetSwap.r5 * RH.SheetSwap.r5 = 5
+RH.Thesis.Ward.row_sum_eigenvector :: (B : Matrix (Fin n) (Fin n) ℝ) (r : ℝ) (h_row_sum : ∀ (i : Fin n), ∑ j, B i j = r) ⊢ (B.mulVec fun x => 1) = fun x => r
+RH.Ruelle.Brandt167.B167_pair_sum_range :: (i : Fin 15) (j : Fin 15) ⊢ 0 ≤ RH.Ruelle.BrandtData.B167 i j + RH.Ruelle.BrandtData.B167 j i ∧ RH.Ruelle.BrandtData.B167 i j + RH.Ruelle.BrandtData.B167 j i ≤ 6
+RH.SheetSwap.sl2_trace_sq :: (A : Matrix (Fin 2) (Fin 2) F) (hdet : A.det = 1) ⊢ (A ^ 2).trace = A.trace ^ 2 - 2
+RH.Thesis.PackingE8.e8_theta_eq_E4_of_modular :: (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 4) (H : ∀ (n : ℕ), (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑f) = ↑(RH.Thesis.Pac ⊢ f = ModularForm.E₄ ∧ ∀ (n : ℕ), n ≠ 0 → ↑(RH.Thesis.PackingE8.e8Count n) = 240 * ↑((ArithmeticFunction.sigma 3) n)
+RH.KreinLanger.opM_T :: (B : RH.BrandtTower p) (n : ℕ) ⊢ RH.KreinLanger.opM B (B.T n) = B.Op n
+RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ :: (i : Fin 15) ⊢ ModularCurve.fibrePoly ModularCurve.phiTwo (RH.Thesis.FLT167.ssJ i) = ∏ j, (Polynomial.X - Polynomial.C (RH.Thesis.FLT167.ssJ j)) ^ (RH.Thesis.Ramanujan167.brandt167 i j).toNat
+RH.Connect.OrderLadder.isSquare_natCast_zmod5 :: (m : ℕ) (_ : m < 5) (_ : m ≠ 0) ⊢ IsSquare ↑m ↔ m = 1 ∨ m = 4
+RH.Thesis.Fib.moment_eq_cosh :: (hg : RH.Thesis.IsWindow x g) (c : ℝ) ⊢ RH.Thesis.Fib.moment c g = ∫ (w : ℝ), g w * Real.cosh (c * w / 2)
+RH.SheetSwap.Xb_trace ::  ⊢ RH.SheetSwap.Xb.trace = -1
+RH.LadderRing.portDelta_eq :: (z : UpperHalfPlane) ⊢ RH.LadderRing.portDelta z = ModularForm.discriminant z
+RH.BrandtJoins.join31_211 ::  ⊢ RH.BrandtJoins.w211 0 ≠ 0 ∧ (∀ (i : Fin 18), RH.BrandtJoins.w211 (RH.FillM8.c211.fr i) = RH.BrandtJoins.w211 i) ∧ ∑ i, RH.FillM8.c211.mass i * RH.BrandtJoins.w211 i = 0 ∧ ∀ (i : Fin 18), ∑ j, RH.FillM8.c211.B i j * ∑ k, RH.FillM8.c211.B j k * RH.BrandtJoins.w2
+RH.YMDictionary.ham_kernel :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (w : Fin B.H → ℂ) ⊢ (RH.KreinLanger.ham B ℓ).mulVec w = 0 ↔ ∃ c, w = c • RH.BrandtTower.photon B.H
+RH.Thesis.Ricci.CMOrders.memO1_f1 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO1 (RH.Thesis.Ricci.CMOrders.f1 m)
+Thermo47.Pc_eq_Uc :: (a : R) (n : R) (k : ℕ) ⊢ Thermo47.Pc a n (k + 2) = Thermo47.Uc a n (k + 2) - n * Thermo47.Uc a n k
+RH.BornFloor.BrandtLevel.photonVec_ne_zero :: (self : RH.BornFloor.BrandtLevel) ⊢ self.photonVec ≠ 0
+Thermo47.cusp_gap :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hp : ℓ.Coprime p) (w : Fin B.H → ℂ) (hw : RH.BrandtTower.eip B.weight (RH.BrandtTower.photon B.H) w = 0) ⊢ (RH.BrandtTower.eip B.weight w ((B.T ℓ).mulVec w)).re + (√↑ℓ - 1) ^ 2 * (RH.BrandtTower.eip B.weight w w).re ≤ (↑ℓ + 1) * (RH.BrandtTower.eip B.weight w w).re
+RH.SheetSwap.order5_trace_cases :: (A : Matrix (Fin 2) (Fin 2) RH.SheetSwap.K5) (hdet : A.det = 1) (h5 : A ^ 5 = 1) (hne : A ≠ 1) ⊢ A.trace = RH.SheetSwap.lam RH.SheetSwap.r5 ∨ A.trace = RH.SheetSwap.lam (-RH.SheetSwap.r5)
+RH.SheetSwap.zeta5_sheets ::  ⊢ RH.SheetSwap.E10 RH.SheetSwap.sq5 RH.SheetSwap.gX = 10 ∧ RH.SheetSwap.E10 (-RH.SheetSwap.sq5) RH.SheetSwap.gX = 0 ∧ RH.SheetSwap.E10 RH.SheetSwap.sq5 (RH.SheetSwap.sig2 RH.SheetSwap.gX) = 0 ∧ RH.SheetSwap.E10 (-RH.SheetSwap.sq5) (RH.SheetSwap.sig2 RH.SheetSwap
+RH.DLadderMap.offset_rung_invariant :: (D : ℝ) (ρ : ℂ) ⊢ (RH.DLadderMap.copy1 ρ).re - D / 2 = 2 * ρ.re - 1 + (1 - D / 2)
+RH.SheetSwap.sl2_CH :: (A : Matrix (Fin 2) (Fin 2) F) (hdet : A.det = 1) ⊢ A * A = A.trace • A - 1
+RH.LadderRing.p24_inverse :: (n : ℕ) (_ : n ∈ Finset.range 11) ⊢ RH.LadderRing.cauchy RH.LadderRing.dq RH.LadderRing.p24 n = if n = 0 then 1 else 0
+RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually :: (hx : 2 ≤ x ^ Real.goldenRatio) ⊢ ¬∃ τ₁, ∀ (τ : ℝ), τ₁ ≤ τ → (RH.Thesis.archKernel τ - RH.Thesis.archKernel (τ / Real.goldenRatio)) / 2 ≤ RH.Thesis.GoldenNotEventually.primeCos 1 x τ - RH.Thesis.GoldenNotEventually.primeCos Real.goldenRatio (x ^ Real.goldenRatio) τ
+RH.KreinLanger.opM_commute :: (B : RH.BrandtTower p) (h : Commute M N) ⊢ Commute (RH.KreinLanger.opM B M) (RH.KreinLanger.opM B N)
+Thermo47.sigTwo_step :: (k : ℕ) ⊢ 2 * (Thermo47.sigTwo (k + 1) + 1) = (Thermo47.sigTwo k + 1) ^ 2
+RH.Thesis.PackingMass.massDiv167 ::  ⊢ ∑ i, ↑(RH.Thesis.Ramanujan167.mass167 i) / 12 = (167 - 1) / 24
+RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167 :: (dt : ℝ) (hdt0 : 0 < dt) (hdt : dt ≤ 1 / 18) (x : RH.Thesis.SpectralBridge.Vec 15) ⊢ ∃ c, Filter.Tendsto (fun N => RH.Thesis.RicciClip.flowIter dt RH.Thesis.RicciClip.H167 N x) Filter.atTop (nhds (c • RH.Thesis.RicciClip.photonEuclid))
+Thermo47.agree_diverge ::  ⊢ ↑(Thermo47.sigTwo 0) = Thermo47.orb 0 ∧ ↑(Thermo47.sigTwo 1) = Thermo47.orb 1 ∧ ↑(Thermo47.sigTwo 2) ≠ Thermo47.orb 2 ∧ ↑(Thermo47.sigTwo 3) ≠ Thermo47.orb 3
+RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam1 :: (k : ℤ) (q' : ℕ) (hq' : ↑q' = 4 * k + 3) (X₁ : WeierstrassCurve κ) (hss : ∀ (P : X₁.toAffine.Point), q' • P = 0 → P = 0) (hdef : QuaternionAlgebra.IsD ⊢ ModularCurve.frobOnPlacesGeomLevel κ N data hKr ↑(e (QuaternionAlgebra.ClassSet.mk R.finiteIdeleStabilizer 1)) = ↑(e (QuaternionAlgebra.ClassSet.mk R.finiteIdeleStabilizer 1)) ∧ ModularCurve.ssFrobMatrixC q' κ N data hKr (e (QuaternionAlgebra.ClassSet.mk R.fin
+RH.Thesis.GoldenNotEventually.coeff_zero_of_nonneg_tail :: (s : Finset ℕ) (c : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ j ∈ s, 0 < a j) (hj0 : j0 ∈ s) (hd : ∀ j ∈ s, j ≠ j0 → a j ≠ a j0) (hf : ∀ (τ : ℝ), τ₁ ≤ τ → 0 ≤ ∑ j ∈  ⊢ c j0 = 0
+RH.Thesis.Fib.golden_step_of_comb :: (x : ℝ) (h : ℝ → ℝ) (hpos : 0 ≤ RH.Thesis.weilForm x h) (hcomp : RH.Thesis.Fib.moment 1 h ^ 2 - Real.goldenRatio * RH.Thesis.Fib.moment Real.goldenRat ⊢ 0 ≤ RH.Thesis.weilForm (x ^ Real.goldenRatio) fun w => h (w / Real.goldenRatio)
+Thermo47.square_kissing ::  ⊢ {p ∈ Thermo47.sqbox 1 | Thermo47.Nsq p = 1}.card = 4
+RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal :: (hΛ : QuaternionAlgebra.IsOrder Λ) (hj : j ∈ Λ) (p : ℕ) (hn : j.nrd = ↑p) ⊢ RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal Λ j ≤ QuaternionAlgebra.normIdeal Λ p
+RH.Connect.CoxeterFrobenius.coxeter_sym_functions ::  ⊢ 9 + -12 + 16 = 13 ∧ 9 * -12 + 9 * 16 + -12 * 16 = -156 ∧ 9 * -12 * 16 = -1728
+RH.DLadderMap.copies_centered_iff :: (D : ℝ) (ρ : ℂ) ⊢ ((RH.DLadderMap.copy1 ρ).re + (RH.DLadderMap.copy2 D ρ).re) / 2 = D / 2 ↔ ρ.re = 1 / 2
+Thermo47.planar3 :: (v : ℤ × ℤ × ℤ) ⊢ 3 * Thermo47.nrm v - Thermo47.ssum v ^ 2 = (v.1 - v.2.1) ^ 2 + (v.2.1 - v.2.2) ^ 2 + (v.2.2 - v.1) ^ 2
+RH.SheetSwap.Bplane_golden ::  ⊢ RH.SheetSwap.Bplane * RH.SheetSwap.Bplane + RH.SheetSwap.Bplane - 1 = 0
+RH.MonsterFlip.brandt23_eq_card_isoNbr :: (i : Fin 3) (j : Fin 3) ⊢ RH.MonsterFlip.brandt23 i j = ↑{l | RH.MonsterFlip.isoNbr23 i l = j}.card
+RH.Thesis.PackingMass.mass_aut167 :: (i : Fin 15) ⊢ RH.Thesis.Ramanujan167.mass167 i * ↑(RH.Thesis.PackingMass.aut167 i) = 12
+RH.BrandtProbe.rows_pairing_bound :: (F : RH.BrandtProbe.RowFamily B T) (hH : 0 < B.H) (n : ℕ) (hn0 : 0 < n) (hn : n.Coprime p) ⊢ ∑ r, ‖B.ip (F.rowVec r) ((B.T n).mulVec (F.rowVec r))‖ ≤ ∑ r, (RH.BrandtTower.sigma n * ‖B.ip (RH.BrandtTower.photon B.H) (F.rowVec r)‖ ^ 2 / B.mass + ↑n.divisors.card * √↑n * F.cuspMass r)
+RH.LadderRing.qExpansion_discriminant_eq ::  ⊢ UpperHalfPlane.qExpansion 1 ModularForm.discriminant = (1 / 1728) • (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄ ^ 3 - UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆ ^ 2)
+RH.Euler23.golden_multiplicative :: (m : ℕ) (_ : m ∈ Finset.range 101) (n : ℕ) (_ : n ∈ Finset.range 101) (_ : 1 ≤ m) (_ : 1 ≤ n) (_ : m * n ≤ 100) (_ : m.Coprime n) ⊢ RH.Euler23.a (m * n) = RH.Euler23.mulG (RH.Euler23.a m) (RH.Euler23.a n)
+RH.E8Hodge.e8_roots_card ::  ⊢ {v | v ⬝ᵥ CartanMatrix.E₈.mulVec v = 2}.Finite ∧ {v | v ⬝ᵥ CartanMatrix.E₈.mulVec v = 2}.ncard = 240
+Thermo47.alpha_backbone ::  ⊢ 144 - 7 = 137
+RH.Hum167.no_order_three_167 :: (x : ZMod 167) (_ : x ^ 3 = 1) ⊢ x = 1
+Thermo47.emul_conj :: (z : ℤ × ℤ) ⊢ Thermo47.emul z (Thermo47.econj z) = (Thermo47.enorm z, 0)
+Thermo47.theta_A2_13 ::  ⊢ (Thermo47.A2shell 13).card = 12
+Thermo47.normalised_doubling :: (x : ℝ) (hx : x ≠ 0) (e : ℕ) ⊢ x ^ (2 * e) + (x ^ (2 * e))⁻¹ = (x ^ e + (x ^ e)⁻¹) ^ 2 - 2
+RH.SheetSwap.E_idem :: (X : A) (hX : X * X = 1 - X) (t : K) (ht : t * t = 5) ⊢ RH.SheetSwap.E t X * RH.SheetSwap.E t X = RH.SheetSwap.E t X
+RH.DLadder.rh_strip_of_e8_lines :: (hlines : ∀ (s : ℂ), 0 < s.re → s.re < 8 → s ≠ 2 → mellin (fun u => ↑(RH.E8Absorption.P8reg u)) s = 0 → s.re = 1 ∨ s.re = 7) (hρ : riemannZeta ρ = 0)  ⊢ ρ.re = 1 / 2
+Thermo47.sigTwo_values ::  ⊢ Thermo47.sigTwo 0 = 3 ∧ Thermo47.sigTwo 1 = 7 ∧ Thermo47.sigTwo 2 = 31 ∧ Thermo47.sigTwo 3 = 511 ∧ Thermo47.sigTwo 4 = 131071
+Thermo47.mem_cube :: (R : ℕ) (a : ℤ) (b : ℤ) (c : ℤ) ⊢ (a, b, c) ∈ Thermo47.cube R ↔ -↑R ≤ a ∧ a ≤ ↑R ∧ -↑R ≤ b ∧ b ≤ ↑R ∧ -↑R ≤ c ∧ c ≤ ↑R
+RH.BrandtProbe.RowFamily.cuspMass_nonneg :: (F : RH.BrandtProbe.RowFamily B T) (r : F.R) ⊢ 0 ≤ F.cuspMass r
+RH.DLadder.e8_lines_of_rh :: (hRH : RiemannHypothesis) (h0 : 0 < s.re) (h1 : s.re < 8) (h2 : s ≠ 2) (hz : mellin (fun u => ↑(RH.E8Absorption.P8reg u)) s = 0) ⊢ s.re = 1 ∨ s.re = 7
+Thermo47.Pc_prod :: (a : R) (n : R) (j : ℕ) (k : ℕ) ⊢ Thermo47.Pc a n j * Thermo47.Pc a n (j + k) = Thermo47.Pc a n (2 * j + k) + n ^ j * Thermo47.Pc a n k
+RH.SheetSwap.scalar_lam_neg ::  ⊢ 1 / 2 + -RH.SheetSwap.r5 / 10 + -RH.SheetSwap.r5 / 5 * RH.SheetSwap.lam RH.SheetSwap.r5 = 0
+RH.Thesis.Ricci.CMOrders.jA_normalizes :: (m : ℤ) ⊢ (∀ (x : RH.Thesis.Ricci.CMOrders.BA m), RH.Thesis.Ricci.CMOrders.memO0 x → ∃ y, RH.Thesis.Ricci.CMOrders.memO0 y ∧ RH.Thesis.Ricci.CMOrders.jA m * x = y * RH.Thesis.Ricci.CMOrders.jA m) ∧ ∀ (x : RH.Thesis.Ricci.CMOrders.BA m), RH.Thesis.Ricci.CMOrders.memO0 x 
+RH.MonsterFlip.brandt167_gold1' ::  ⊢ RH.Thesis.Ramanujan167.brandt167.mulVec RH.Thesis.GoldenFive.gold1 = -RH.Thesis.GoldenFive.gold2
+RH.Thesis.Ricci.LevelInv.levelHecke_sq_complex :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) ⊢ (CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q')).map Int.cast * (CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q')).map Int.cast = 1
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction [DOOR] :: (hx₀ : 1 < x₀) (hbase : RH.Thesis.Fib.PFLevel x₀) (hstep : ∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) ⊢ riemannZeta s ≠ 0
+Thermo47.ico_cos_sq ::  ⊢ (Real.goldenRatio + 2) ^ 2 = 5 * Real.goldenRatio ^ 2
+RH.Thesis.PackingMass.selfAdjoint167 ::  ⊢ Matrix.diagonal RH.Thesis.Ramanujan167.mass167 * RH.Thesis.Ramanujan167.brandt167 = (Matrix.diagonal RH.Thesis.Ramanujan167.mass167 * RH.Thesis.Ramanujan167.brandt167).transpose
+RH.E8Hodge.lattice_hodge_index ::  ⊢ (∀ (D : RH.E8Hodge.Idx → ℝ), (RH.E8Hodge.latB D) RH.E8Hodge.Hcls = 0 → (RH.E8Hodge.latB D) D ≤ 0) ∧ (∀ (D : RH.E8Hodge.Idx → ℝ), (RH.E8Hodge.latB D) D * (RH.E8Hodge.latB RH.E8Hodge.Hcls) RH.E8Hodge.Hcls ≤ (RH.E8Hodge.latB D) RH.E8Hodge.Hcls ^ 2) ∧ (∀ (W : Subm
+RH.Connect.OrderLadder.golden_of_order_five :: (h : x * x = t • x - 1 • 1) (h5 : x ^ 5 = 1) (h1 : x ≠ 1) (hsc : ∀ (r : K), x = r • 1 → r ^ 2 = 1) ⊢ t ^ 2 + t - 1 = 0
+RH.Thesis.GoldenFive.goldE8_eq ::  ⊢ RH.Thesis.GoldenFive.goldE8 = RH.Thesis.GoldenFive.coxE8 ^ 6 + RH.Thesis.GoldenFive.coxE8 ^ 24
+RH.Thesis.Ricci.CMOrders.memO1_f0 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO1 (RH.Thesis.Ricci.CMOrders.f0 m)
+RH.BrandtProbe.row_coeff_bound :: (F : RH.BrandtProbe.RowFamily B T) (hH : 0 < B.H) (r : F.R) (hr : r ≠ F.principal) (hmass : F.cuspMass r ≤ 6) (n : ℕ) (hn0 : 0 < n) (hn : n.Coprime p) ⊢ ‖F.coeff r n‖ ≤ 6 * ↑n ^ (3 / 2)
+RH.KreinLanger.exp_apply_of_ker :: (X : E →L[ℂ] E) (x : E) (hx : X x = 0) ⊢ (NormedSpace.exp X) x = x
+RH.SheetSwap.sigma_trace_order5 :: (h : τ = RH.SheetSwap.lam RH.SheetSwap.r5 ∨ τ = RH.SheetSwap.lam (-RH.SheetSwap.r5)) ⊢ RH.SheetSwap.sigma τ = -1 - τ
+RH.LadderRing.qExpansion_discriminant_coeff_tau :: (n : ℕ) (hn : n < 12) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ModularForm.discriminant) = ↑(RH.LadderRing.tauc n)
+RH.Connect.OrderLadder.pow_three_of :: (h : x * x = t • x - d • 1) ⊢ x ^ 3 = (t ^ 2 - d) • x - (t * d) • 1
+RH.SheetSwap.Xa_golden ::  ⊢ RH.SheetSwap.Xa * RH.SheetSwap.Xa = 1 - RH.SheetSwap.Xa
+RH.E8Hodge.shioda_e8 ::  ⊢ (∀ D ∈ RH.E8Hodge.perp RH.E8Hodge.latB RH.E8Hodge.Tu, ∃ w, D = RH.E8Hodge.ι8 w) ∧ (∀ (w : Fin 8 → ℝ), -(RH.E8Hodge.latB (RH.E8Hodge.ι8 w)) (RH.E8Hodge.ι8 w) = w ⬝ᵥ RH.E8Hodge.C8.mulVec w) ∧ ∀ (w : Fin 8 → ℝ), w ≠ 0 → 0 < -(RH.E8Hodge.latB (RH.E8Hodge.ι8 w)) (R
+RH.YMDictionary.finite_massGap :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) ⊢ (∀ (u v : Fin B.H → ℂ), B.ip ((RH.KreinLanger.ham B ℓ).mulVec u) v = B.ip u ((RH.KreinLanger.ham B ℓ).mulVec v)) ∧ (∀ (w : Fin B.H → ℂ), 0 ≤ (B.ip w ((RH.KreinLanger.ham B ℓ).mulVec w)).re) ∧ (∀ (w : Fin B.H → ℂ), (RH.KreinLanger.ham B ℓ).mulVec w = 0 ↔ ∃ c, w
+RH.LadderRing.coefficient_196884 ::  ⊢ RH.LadderRing.jm 0 = 1 ∧ RH.LadderRing.jm 1 = 24 ∧ RH.LadderRing.jm 2 = 196884 ∧ RH.LadderRing.jm 2 = RH.LadderRing.p24 2 * RH.LadderRing.leechc 0 + RH.LadderRing.p24 1 * RH.LadderRing.leechc 1 + RH.LadderRing.p24 0 * RH.LadderRing.leechc 2 ∧ RH.LadderRing.p24
+RH.Thesis.Ricci.CMOrders.memO0_e1 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO0 (RH.Thesis.Ricci.CMOrders.e1 m)
+RH.LadderRing.portE6_apply :: (z : UpperHalfPlane) ⊢ RH.LadderRing.portE6 z = ModularForm.E₆ z
+RH.Thesis.PackingE8.e8Count_zero ::  ⊢ RH.Thesis.PackingE8.e8Count 0 = 1
+Thermo47.cheb3_values ::  ⊢ Thermo47.cheb 3 0 = 3 ∧ Thermo47.cheb 3 1 = 7 ∧ Thermo47.cheb 3 2 = 47 ∧ Thermo47.cheb 3 3 = 2207
+RH.Thesis.Ricci.CMOrders.memO0_e2 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO0 (RH.Thesis.Ricci.CMOrders.e2 m)
+RH.Connect.OrderLadder.golden_root_iff_isSquare_five :: (hp2 : p ≠ 2) ⊢ (∃ t, t ^ 2 + t - 1 = 0) ↔ IsSquare 5
+RH.LadderRing.qExpansion_discriminant_coeff :: (n : ℕ) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ModularForm.discriminant) = ↑(RH.LadderRing.cube4 n - RH.LadderRing.sq6 n) / 1728
+RH.KreinLanger.opM_isSymmetric :: (B : RH.BrandtTower p) (M : Matrix (Fin B.H) (Fin B.H) ℂ) (hM : ∀ (u v : Fin B.H → ℂ), B.ip (M.mulVec u) v = B.ip u (M.mulVec v)) ⊢ (RH.KreinLanger.opM B M).IsSymmetric
+RH.Hum167.mod_classes_167 ::  ⊢ 167 % 3 = 2 ∧ 167 % 4 = 3 ∧ 167 % 12 = 11 ∧ 167 % 30 = 17
+RH.Connect.OrderLadder.coeff_eq_zero_of_nonScalar :: (hx : RH.Connect.OrderLadder.NonScalar x) (h : a • x = b • 1) ⊢ a = 0 ∧ b = 0
+RH.WalkCounts.det_of_walkCounts167 :: (B : Matrix (Fin 15) (Fin 15) ℚ) (h : RH.WalkCounts.traces B = RH.WalkCounts.walkCounts167) ⊢ B.det = -27
+RH.DLadder.Low.hasMellin_P2reg :: (h0 : 0 < s.re) (h1 : s.re < 2) ⊢ HasMellin (fun u => ↑(RH.DLadder.Low.P2reg u)) s (RH.DLadder.Low.Λ2 s)
+RH.SheetSwap.Xa_trace ::  ⊢ RH.SheetSwap.Xa.trace = -4
+RH.DLadderMap.mirror_copy :: (D : ℝ) (ρ : ℂ) ⊢ ↑D - RH.DLadderMap.copy1 ρ = RH.DLadderMap.copy2 D (1 - ρ)
+RH.Thesis.Ramanujan167.brandt167_row_sum ::  ⊢ (RH.Thesis.Ramanujan167.brandt167.mulVec fun x => 1) = fun x => 3
+RH.Thesis.Ricci.FLTAtkinLehner.coord_mem_integers_of_mem_finiteAdeleBox :: (Λ : Submodule ℤ D) (φ : D →ₗ[ℚ] ℚ) (hφ : ∀ z ∈ Λ, ∃ n, φ z = ↑n) (w : TensorProduct ℚ D (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ⊢ ((TensorProduct.lid ℚ (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)) ((LinearMap.rTensor (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ) φ) w)) v ∈ IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v
+RH.BornPhoton.bornWitnessExact_photon :: (bl : RH.BornFloor.BrandtLevel) (hq : 2 < bl.qp1) (hg : RH.Thesis.IsWindow x g) ⊢ ∃ i, ⋯.eigenvalues i = bl.qp1 ∧ 2 * RH.BornPhoton.termExact (bl.qp1 - 1) (⋯.eigenvalues i) g = 2 * RH.Thesis.poleMoment g ^ 2
+Thermo47.E4_sq_eq_E8_upto :: (n : ℕ) (_ : n ∈ Finset.Icc 1 14) ⊢ Thermo47.sig 7 n = Thermo47.sig 3 n + 120 * ∑ m ∈ Finset.Ioo 0 n, Thermo47.sig 3 m * Thermo47.sig 3 (n - m)
+Thermo47.norm_eq_inv_sqrt_iff :: (hq : 1 < q) (s : ℂ) ⊢ ‖↑q ^ (-s)‖ = 1 / √q ↔ s.re = 1 / 2
+Thermo47.ihara_closed_norm :: (hq : 0 < q) (hl : lam ^ 2 < 4 * q) (hu : ↑q * u ^ 2 - ↑lam * u + 1 = 0) ⊢ ‖u‖ = 1 / √q
+RH.SheetSwap.eigG_perp :: (k : ℕ) (_ : k ∈ RH.SheetSwap.perpExp) ⊢ RH.SheetSwap.eigG k = RH.SheetSwap.sig2 RH.SheetSwap.gX
+Thermo47.photon_gap_int :: (q : ℤ) ⊢ 4 * q < (q + 1) ^ 2 ↔ q ≠ 1
+Thermo47.cheb_gt_two :: (hc : 2 < c) (k : ℕ) ⊢ 2 < Thermo47.cheb c k ∧ Thermo47.cheb c k < Thermo47.cheb c (k + 1)
+RH.BornFloor.bornWitness_photon_floor :: (bl : RH.BornFloor.BrandtLevel) (h : 1 < bl.qp1) (g : ℝ → ℝ) ⊢ 2 * (∫ (w : ℝ), g w) ^ 2 ≤ RH.BornFloor.bornWitness bl g
+RH.SheetSwap.order5_sheet :: (A : Matrix (Fin 2) (Fin 2) RH.SheetSwap.K5) (hdet : A.det = 1) (h5 : A ^ 5 = 1) (hne : A ≠ 1) ⊢ (A.trace = RH.SheetSwap.lam RH.SheetSwap.r5 ∧ RH.SheetSwap.E RH.SheetSwap.r5 (A + A ^ 4) = 1 ∧ RH.SheetSwap.E (-RH.SheetSwap.r5) (A + A ^ 4) = 0 ∨ A.trace = RH.SheetSwap.lam (-RH.SheetSwap.r5) ∧ RH.SheetSwap.E RH.SheetSwap.r5 (A + A ^ 4) = 0 ∧ RH.SheetSwap.E (
+RH.Thesis.PackingMass.monsterPrimes_prime :: (p : ℕ) (_ : p ∈ RH.Thesis.PackingMass.monsterPrimes) ⊢ Nat.Prime p
+RH.Connect.OrderLadder.golden_root_iff_mod_thirty :: (ℓ : ℕ) (h5 : 5 < ℓ) ⊢ (∃ t, t ^ 2 + t - 1 = 0) ↔ ℓ % 30 ∈ {1, 11, 19, 29}
+RH.Thesis.Golden.golden_two_sided :: (g : ℝ → ℝ) (hI : MeasureTheory.IntegrableOn (fun u => RH.Thesis.cosTransform g u ^ 2 * RH.Thesis.archKernel u) (Set.Ioi 0) MeasureTheory.volume) (hIs ⊢ (RH.Thesis.Golden.archEnergy fun w => g (w / Real.goldenRatio)) ≤ Real.goldenRatio * RH.Thesis.Golden.archEnergy g ∧ Real.goldenRatio⁻¹ * RH.Thesis.Golden.archEnergy g ≤ RH.Thesis.Golden.archEnergy fun w => g (w / Real.goldenRatio⁻¹)
+Thermo47.ihara_closed :: (hq : 0 < q) (hl : lam ^ 2 < 4 * q) (hu : ↑q * u ^ 2 - ↑lam * u + 1 = 0) ⊢ q * ‖u‖ ^ 2 = 1
+RH.Thesis.Fib.poleMoment_eq_moment_one :: (h : ℝ → ℝ) ⊢ RH.Thesis.poleMoment h = RH.Thesis.Fib.moment 1 h
+RH.BornFloor.bornWitness_degenerate :: (bl : RH.BornFloor.BrandtLevel) (h : bl.qp1 ≤ 1) (g : ℝ → ℝ) ⊢ RH.BornFloor.bornWitness bl g = 2 * ↑bl.dim * RH.Thesis.cosTransform g (Real.pi / 2) ^ 2
+RH.KreinLanger.pencilRealisation_card_negEigen_le_one :: (B : RH.BrandtTower p) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (hH : 0 < B.H) (Q : (ℝ → ℝ) → (ℝ → ℝ) → ℂ) (hQ : RH.KreinLanger.PencilRealisatio ⊢ ∃ (hH' : (Matrix.of fun i j => Q (g i) (g j)).IsHermitian), {i | hH'.eigenvalues i < 0}.card ≤ 1
+RH.Connect.BrandtGolden.goldBlock_det ::  ⊢ RH.Connect.BrandtGolden.goldBlock.det = -1
+RH.SheetSwap.star_jK :: (z : RH.SheetSwap.K5) ⊢ star (RH.SheetSwap.jK z) = RH.SheetSwap.jK (RH.SheetSwap.sigma z)
+RH.SheetSwap.E_neg_eq :: (t : K) (X : A) ⊢ RH.SheetSwap.E (-t) X = 1 - RH.SheetSwap.E t X
+RH.BornPhoton.bornWitnessExact_photon_poleFree :: (bl : RH.BornFloor.BrandtLevel) (hq : 2 < bl.qp1) (hg : RH.Thesis.IsWindow x g) (hM : RH.Thesis.poleMoment g = 0) ⊢ ∃ i, ⋯.eigenvalues i = bl.qp1 ∧ RH.BornPhoton.termExact (bl.qp1 - 1) (⋯.eigenvalues i) g = 0
+RH.GhostDigamma.nine_sixteenths_le_integral_bump_sq ::  ⊢ 9 / 16 ≤ ∫ (w : ℝ), RH.GhostDigamma.bump w ^ 2
+Thermo47.eunits_mem :: (z : ℤ × ℤ) ⊢ z ∈ Thermo47.eunits ↔ Thermo47.enorm z = 1
+RH.Euler23.nrd_O19 :: (a : ℤ) (b : ℤ) (c : ℤ) (d : ℤ) ⊢ RH.MaximalLam1.nrd 5 { re := ↑a + ↑b / 2, imI := ↑c / 4, imJ := ↑b / 2, imK := 5 * ↑c / 4 + 2 * ↑d } = ↑(RH.Euler23.P a b + (36 * c ^ 2 + 115 * c * d + 92 * d ^ 2))
+RH.KreinLanger.kernel_card_negEigen_le_one :: (B : RH.BrandtTower p) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (hH : 0 < B.H) (U : ℝ → (Fin B.H → ℂ) →ₗ[ℂ] Fin B.H → ℂ) (e₀ : Fin B.H → ℂ) (t : ⊢ ∃ (hK : (RH.KreinLanger.kernelMat B ℓ U e₀ t).IsHermitian), {i | hK.eigenvalues i < 0}.card ≤ 1
+RH.DLadder.hasSum_theta_q :: (τ : UpperHalfPlane) ⊢ HasSum (fun m => ↑(RH.DLadder.rE8 m) • Function.Periodic.qParam 1 ↑τ ^ m) (RH.DLadder.ThetaH τ)
+RH.Thesis.GoldenFive.brandt167_gold1 ::  ⊢ (RH.Thesis.GoldenFive.brandt167 * RH.Thesis.GoldenFive.brandt167 + RH.Thesis.GoldenFive.brandt167 - 1).mulVec RH.Thesis.GoldenFive.gold1 = 0
+RH.SheetSwap.neg_sqrt5_mul ::  ⊢ -√5 * -√5 = 5
+Thermo47.fib_values ::  ⊢ Nat.fib 2 = 1 ∧ Nat.fib 4 = 3 ∧ Nat.fib 8 = 21 ∧ Nat.fib 16 = 987
+RH.Thesis.Ricci.LevelInv.levelHecke_sq :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) ⊢ CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q') * CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q') = 1
+RH.Connect.BrandtGolden.brandt_golden_poly_gold1 ::  ⊢ (RH.Connect.BrandtGolden.brandt167 * RH.Connect.BrandtGolden.brandt167 + RH.Connect.BrandtGolden.brandt167 - 1).mulVec RH.Connect.BrandtGolden.gold1 = 0
+RH.DLadder.Four.card_S_eq :: (n : ℕ) (hn : 0 < n) ⊢ (RH.DLadder.Four.S n).card = 24 * RH.DLadder.Four.Fo n
+RH.Thesis.Ricci.CMOrders.memO1_f3 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO1 (RH.Thesis.Ricci.CMOrders.f3 m)
+RH.Connect.OrderLadder.no_golden_root_rat ::  ⊢ ¬∃ t, t ^ 2 + t - 1 = 0
+RH.SheetSwap.lam_neg_r5 ::  ⊢ RH.SheetSwap.lam (-RH.SheetSwap.r5) = -RH.SheetSwap.gold5
+RH.SheetSwap.z5_geom ::  ⊢ 1 + RH.SheetSwap.z5 + RH.SheetSwap.z5 ^ 2 + RH.SheetSwap.z5 ^ 3 + RH.SheetSwap.z5 ^ 4 = 0
+Thermo47.lucas_binet :: (n : ℕ) ⊢ ↑(Thermo47.lucas n) = Real.goldenRatio ^ n + Real.goldenConj ^ n
+RH.SheetSwap.evR_mk :: (u : ℝ) (v : ℝ) ⊢ RH.SheetSwap.evR { re := u, im := v } = u + v * √5
+RH.Connect.BrandtCharpoly.charpoly_factor_annihilates ::  ⊢ (RH.Connect.BrandtCharpoly.brandt167 - 3 • 1) * (RH.Connect.BrandtCharpoly.brandt167 * RH.Connect.BrandtCharpoly.brandt167 + RH.Connect.BrandtCharpoly.brandt167 - 1) * RH.Connect.BrandtCharpoly.evalMat RH.Connect.BrandtCharpoly.qbCoeffs RH.Connect.BrandtCharpo
+RH.Thesis.Ricci.CMOrders.mem_Lam1 ::  ⊢ x ∈ RH.Thesis.Ricci.CMOrders.Lam1 m ↔ RH.Thesis.Ricci.CMOrders.memO1 x
+RH.Thesis.Ramanujan167.brandt167_ramanujan :: (v : Fin 15 → ℝ) (lam : ℝ) (hv : (RH.Thesis.Ramanujan167.brandt167.map Int.cast).mulVec v = lam • v) (hperp : (fun i => ↑(RH.Thesis.Ramanujan167.mass1 ⊢ lam ^ 2 ≤ 8
+RH.KreinLanger.W_sq :: (B : RH.BrandtTower p) ⊢ B.T p * B.T p = 1
+RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_eq_one :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) (hinc : Nonempty (Quate ⊢ CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q') (QuaternionAlgebra.ClassSet.mk S.finiteIdeleStabilizer 1) (QuaternionAlgebra.ClassSet.mk S.finiteIdeleStabilizer 1) = 1
+RH.Thesis.Ricci.CMOrders.mem_Lam0 ::  ⊢ x ∈ RH.Thesis.Ricci.CMOrders.Lam0 m ↔ RH.Thesis.Ricci.CMOrders.memO0 x
+RH.LadderRing.leechForm_apply :: (z : UpperHalfPlane) ⊢ RH.LadderRing.leechForm z = RH.DLadder.thetaE8MF z ^ 3 - 720 * ModularForm.discriminant z
+RH.Connect.OrderLadder.proj_order_five :: (h : x * x = t • x - d • 1) (hx : RH.Connect.OrderLadder.NonScalar x) (hc : x ^ 5 = c • 1) ⊢ t ^ 4 - 3 * d * t ^ 2 + d ^ 2 = 0
+RH.BrandtProbe.rows_short_sum_trivial :: (F : RH.BrandtProbe.RowFamily B T) (hH : 0 < B.H) (K : ℕ) (hp : ∀ (n : ℕ), 0 < n → n < K → n.Coprime p) (a : ℕ → ℂ) ⊢ ∑ r, ‖F.shortSum r a K‖ ≤ (∑ n ∈ Finset.Ico 1 K, ‖a n‖ * ↑n.divisors.card * √↑n) * ∑ r, F.cuspMass r
+RH.Thesis.RicciBrandt167.M167R_quad_lower :: (x : Fin 15 → ℝ) (hx : (fun i => ↑(RH.Thesis.Ramanujan167.mass167 i)) ⬝ᵥ x = 0) ⊢ (3 - 2 * √2) * x ⬝ᵥ x ≤ x ⬝ᵥ RH.Thesis.DelignePSD167.M167R.mulVec x
+RH.Connect.OrderLadder.icosian5_ne_one ::  ⊢ RH.Connect.OrderLadder.icosian5 ≠ 1
+RH.KreinLanger.opM_mul :: (B : RH.BrandtTower p) (M : Matrix (Fin B.H) (Fin B.H) ℂ) (N : Matrix (Fin B.H) (Fin B.H) ℂ) ⊢ RH.KreinLanger.opM B (M * N) = RH.KreinLanger.opM B M * RH.KreinLanger.opM B N
+RH.E8Hodge.lattice_signature_1_9 ::  ⊢ Module.finrank ℝ (RH.E8Hodge.Idx → ℝ) = 10 ∧ (∃ W, Module.finrank ℝ ↥W = 9 ∧ ∀ w ∈ W, w ≠ 0 → (RH.E8Hodge.latB w) w < 0) ∧ (∀ (W : Submodule ℝ (RH.E8Hodge.Idx → ℝ)), (∀ w ∈ W, w ≠ 0 → 0 < (RH.E8Hodge.latB w) w) → Module.finrank ℝ ↥W ≤ 1) ∧ ∃ W, (∀ w ∈ W, w ≠ 0
+RH.Connect.CoxeterFrobenius.coxeter_pair_products ::  ⊢ [1 * RH.Connect.CoxeterFrobenius.aE197[9]!, RH.Connect.CoxeterFrobenius.aE197[3]! * RH.Connect.CoxeterFrobenius.aE197[8]!, RH.Connect.CoxeterFrobenius.aE197[4]! * RH.Connect.CoxeterFrobenius.aE197[7]!, RH.Connect.CoxeterFrobenius.aE197[5]! * RH.Connect.Coxeter
+RH.LadderRing.qExpansion_E4_eq ::  ⊢ UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄ = (PowerSeries.map (Int.castRingHom ℂ)) RH.LadderRing.E4Z
+Thermo47.goldenAngle_irrational ::  ⊢ Irrational (Real.goldenRatio - 1)
+RH.Connect.OrderLadder.E197_galois_cases :: (ℓ : ℕ) (hℓ2 : ℓ ≠ 2) ⊢ Group.IsSolvable ↥(RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ RH.Connect.OrderLadder.E197 ℓ)) ∨ RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ RH.Connect.OrderLadder.E197 ℓ) = ⊤ ∨ Nonempty (↥(RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ RH.Connect.
+RH.Thesis.PackingMass.massSum41 ::  ⊢ ∑ i, RH.Thesis.PackingMass.mass41 i = 20
+Thermo47.photonNorm_doubling :: (ℓ : ℕ) (e : ℕ) (hℓ : 0 < ℓ) ⊢ Thermo47.photonNorm ℓ (2 * e) = Thermo47.photonNorm ℓ e ^ 2 - 2
+RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam0 :: (k : ℤ) (p : ℕ) (hp : ↑p = 3 * k + 2) (hpp : Nat.Prime p) (hp2 : p ≠ 2) (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt (-3) (-(3 * ↑k + 2)) p)  ⊢ CerednikDrinfeld.classSetHeckeMatrix (RH.Thesis.Ricci.CMOrders.Lam0 k).finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet (RH.Thesis.Ricci.CMOrders.Lam0 k) p) (QuaternionAlgebra.ClassSet.mk (RH.Thesis.Ricci.CMOrders.Lam0 k).finiteIdeleStabilizer 1) (Quater
+RH.SheetSwap.sigmaMat_comp :: (T : RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigmaMat (RH.SheetSwap.comp T) = RH.SheetSwap.comp (RH.SheetSwap.sigma T)
+Thermo47.theta_A2_4 ::  ⊢ (Thermo47.A2shell 4).card = 6
+RH.E8Hodge.lattice_photonFree ::  ⊢ RH.E8Hodge.A0.mulVec RH.E8Hodge.Hcls ⬝ᵥ RH.E8Hodge.Hcls = -2 ∧ ∀ (w : RH.E8Hodge.Idx → ℝ), RH.E8Hodge.A0.mulVec RH.E8Hodge.Hcls ⬝ᵥ w = 0 → 0 ≤ w ⬝ᵥ RH.E8Hodge.A0.mulVec w
+Thermo47.layer0_card_eq_units ::  ⊢ (Thermo47.layer 2 0).card = Thermo47.eunits.card
+RH.Thesis.Ricci.CMOrders.memO0_e3 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO0 (RH.Thesis.Ricci.CMOrders.e3 m)
+RH.SheetSwap.E_neg_mul :: (X : A) (hX : X * X = 1 - X) (t : K) (ht : t * t = 5) ⊢ RH.SheetSwap.E (-t) X * RH.SheetSwap.E t X = 0
+RH.Connect.OrderLadder.quat_pow_five_of_golden :: (a : K) (b : K) (x : QuaternionAlgebra K a 0 b) (hn : RH.Connect.OrderLadder.qnrd a b x = 1) (ht : RH.Connect.OrderLadder.qtrd a b x ^ 2 + RH.Connect. ⊢ x ^ 5 = 1
+RH.YMDictionary.ham_eigen_perp :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (hE : E ≠ 0) (h : (RH.KreinLanger.ham B ℓ).mulVec w = E • w) ⊢ B.ip (RH.BrandtTower.photon B.H) w = 0
+RH.LadderRing.qExpansion_E4_coeff :: (n : ℕ) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄) = ↑(RH.LadderRing.e4c n)
+RH.Hum167.rational_cubic_residue_at_inert :: (hp : p % 3 = 2) (x : ZMod p) (hx : x ≠ 0) ⊢ x ^ ((p ^ 2 - 1) / 3) = 1
+RH.BrandtJoins.join17_113 ::  ⊢ RH.BrandtJoins.w113 0 ≠ 0 ∧ (∀ (i : Fin 10), RH.BrandtJoins.w113 (RH.FillM8.c113.fr i) = RH.BrandtJoins.w113 i) ∧ ∑ i, RH.FillM8.c113.mass i * RH.BrandtJoins.w113 i = 0 ∧ ∀ (i : Fin 10), ∑ j, RH.FillM8.c113.B i j * RH.BrandtJoins.w113 j = -RH.BrandtJoins.w113 
+RH.LadderRing.jm_eq_p24_mul_leech :: (n : ℕ) (_ : n ∈ Finset.range 11) ⊢ RH.LadderRing.jm n = RH.LadderRing.cauchy RH.LadderRing.p24 RH.LadderRing.leechc n
+RH.DLadder.thetaE8MF_eq_E4 ::  ⊢ RH.DLadder.thetaE8MF = ModularForm.E₄
+RH.LadderRing.levelOne_generated_aux :: (n : ℕ) (k : ℤ) (_ : k ≤ ↑n) (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) ⊢ ∃ P, ∀ (z : UpperHalfPlane), f z = (MvPolynomial.eval ![RH.DLadder.thetaE8MF z, ModularForm.E₆ z]) P
+RH.Thesis.Fib.autocorr_dilate :: (h : ℝ → ℝ) (hl : 0 < lam) (t : ℝ) ⊢ RH.Thesis.autocorr (fun w => h (w / lam)) t = lam * RH.Thesis.autocorr h (t / lam)
+Thermo47.cheb3_disc :: (k : ℕ) ⊢ Thermo47.cheb 3 k ^ 2 - 4 = 5 * ↑(Nat.fib (2 ^ (k + 1))) ^ 2
+Thermo47.sigma_rec :: (ℓ : ℕ) (k : ℕ) (hℓ : Nat.Prime ℓ) ⊢ (ArithmeticFunction.sigma 1) (ℓ ^ (k + 2)) + ℓ * (ArithmeticFunction.sigma 1) (ℓ ^ k) = (ℓ + 1) * (ArithmeticFunction.sigma 1) (ℓ ^ (k + 1))
+RH.Golden.goldenRH_iff ::  ⊢ RH.Golden.GoldenRH ↔ (∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0) ∧ ∀ (s : ℂ), 1 / 2 < s.re → DirichletCharacter.LFunction RH.Golden.chi5 s ≠ 0
+Thermo47.two_cos_pi_div_five ::  ⊢ 2 * Real.cos (Real.pi / 5) = Real.goldenRatio
+RH.Thesis.PackingMass.massSum83 ::  ⊢ ∑ i, RH.Thesis.PackingMass.mass83 i = 41
+RH.SheetSwap.star_mk5 :: (u : ℝ) (v : ℝ) ⊢ star { re := u, im := v } = { re := u, im := -v }
+RH.SheetSwap.z5_pow_mod :: (n : ℕ) ⊢ RH.SheetSwap.z5 ^ n = RH.SheetSwap.z5 ^ (n % 5)
+RH.Thesis.Fib.autocorr_bounds :: (hg : RH.Thesis.IsWindow x g) (hpos : ∀ (w : ℝ), 0 ≤ g w) (hM : ∀ (w : ℝ), g w ≤ M) (t : ℝ) ⊢ 0 ≤ RH.Thesis.autocorr g t ∧ RH.Thesis.autocorr g t ≤ M * ∫ (w : ℝ), g w
+RH.Connect.OrderLadder.five_dvd_sq_sub_one_iff :: (ℓ : ℕ) (hℓ : 1 ≤ ℓ) ⊢ 5 ∣ ℓ ^ 2 - 1 ↔ ℓ % 5 = 1 ∨ ℓ % 5 = 4
+RH.Thesis.Fib.hcomp_iff_monotone :: (x : ℝ) (h : ℝ → ℝ) ⊢ RH.Thesis.Fib.moment 1 h ^ 2 - Real.goldenRatio * RH.Thesis.Fib.moment Real.goldenRatio h ^ 2 + 1 / (2 * Real.pi) * ((∫ (u : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform h u ^ 2 * RH.Thesis.archKernel u) - ∫ (u : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform h u ^ 2 * RH
+RH.Ruelle.Brandt167.brandt167_zeros_on_circle :: (β : ℝ) (hβ : 0 < β) (z : ℂ) (_ : RH.Ruelle.Brandt167.isingZ_diag 15 RH.Ruelle.Brandt167.J167 β z = 0) ⊢ ‖z‖ = 1
+RH.BornFloor.cosTransform_zero :: (g : ℝ → ℝ) ⊢ RH.Thesis.cosTransform g 0 = ∫ (w : ℝ), g w
+RH.Connect.BrandtGolden.golden_massDot_zero :: (a : ℚ) (b : ℚ) ⊢ (RH.Connect.BrandtGolden.massDot fun i => a * ↑(RH.Connect.BrandtGolden.gold1 i) + b * ↑(RH.Connect.BrandtGolden.gold2 i)) = 0
+RH.Thesis.FLT167.ssJ_frob167 :: (r : Fin 15) ⊢ RH.Thesis.FLT167.ssJ (RH.Thesis.Ramanujan167.frob167 r) = star (RH.Thesis.FLT167.ssJ r)
+RH.GhostDigamma.Aq_bump_le :: (x : ℝ) ⊢ RH.GhostDigamma.Aq x RH.GhostDigamma.bump ≤ -575e-4
+Thermo47.layer_tables_6 ::  ⊢ (Thermo47.layer 6 4).card = 3 ∧ (Thermo47.layer 6 2).card = 6 ∧ (Thermo47.layer 6 0).card = 6 ∧ (Thermo47.layer 6 (-2)).card = 6 ∧ (Thermo47.layer 6 (-4)).card = 3
+RH.YMDictionary.ham_spectrum :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (hw : w ≠ 0) (h : (RH.KreinLanger.ham B ℓ).mulVec w = E • w) ⊢ E = 0 ∨ E.im = 0 ∧ (√↑ℓ - 1) ^ 2 ≤ E.re ∧ E.re ≤ (√↑ℓ + 1) ^ 2
+RH.Connect.OrderLadder.proj_order_three :: (h : x * x = t • x - d • 1) (hx : RH.Connect.OrderLadder.NonScalar x) (hc : x ^ 3 = c • 1) ⊢ t ^ 2 - d = 0
+Thermo47.theta_A2_7 ::  ⊢ (Thermo47.A2shell 7).card = 12
+RH.SheetSwap.sig2_sq5 ::  ⊢ RH.SheetSwap.sig2 RH.SheetSwap.sq5 = -RH.SheetSwap.sq5
+RH.Connect.BrandtCharpoly.golden_factor_not_global ::  ⊢ RH.Connect.BrandtCharpoly.brandt167 * RH.Connect.BrandtCharpoly.brandt167 + RH.Connect.BrandtCharpoly.brandt167 - 1 ≠ 0
+RH.MonsterFlip.ssJ23_frobenius :: (i : Fin 3) ⊢ RH.MonsterFlip.ssJ23 i ^ 23 = RH.MonsterFlip.ssJ23 i
+RH.BornFloor.weilForm_ge_of_born_tower :: (hq : ∀ (N : ℕ), 1 < (bl N).qp1) (h : Filter.Tendsto (fun N => RH.BornFloor.bornWitness (bl N) g) Filter.atTop (nhds (RH.Thesis.weilForm x g))) ⊢ 2 * (∫ (w : ℝ), g w) ^ 2 ≤ RH.Thesis.weilForm x g
+RH.Thesis.PackingMass.massDiv41 ::  ⊢ ∑ i, ↑(RH.Thesis.PackingMass.mass41 i) / 12 = (41 - 1) / 24
+RH.BrandtProbe.exists_stripLevel_principal :: (F : RH.BrandtProbe.RowFamily B T.toTarget) (Dl : RH.BrandtProbe.DualRow F) (hH : 0 < B.H) (hP : B.ip (RH.BrandtTower.photon B.H) (F.rowVec F.principa ⊢ ∃ L, L.c = 6 ∧ L.N = F.N ∧ L.q = Dl.q ∧ L.D = Dl.D F.principal ∧ ∀ (n : ℕ), L.coeff n = F.coeff F.principal n
+RH.MonsterFlip.brandt83_u83 ::  ⊢ RH.Thesis.Cert83.brandt.mulVec RH.MonsterFlip.u83 = -RH.MonsterFlip.u83
+RH.Thesis.Ricci.FLTAtkinLehner.jAUnit_hecke :: (m : ℤ) (p : ℕ) (hp : ↑p = 3 * m + 2) (hpp : Nat.Prime p) (hp2 : p ≠ 2) ⊢ ∃ (hP : 3 * ↑m + 2 ≠ 0), (Submodule.finiteIdeleDiagonal (RH.Thesis.Ricci.CMOrders.BA m)) (RH.Thesis.Ricci.FLTAtkinLehner.jAUnit m hP) ∈ QuaternionAlgebra.primeHeckeSet (RH.Thesis.Ricci.CMOrders.Lam0 m) p ∧ Nonempty (QuaternionAlgebra.HeckeIncidence (RH.Thesis.
+RH.SheetSwap.sq5_mul ::  ⊢ RH.SheetSwap.sq5 * RH.SheetSwap.sq5 = 5
+Thermo47.redForms_neg3 ::  ⊢ (Thermo47.redForms (-3)).card = 1
+RH.LadderRing.coeff_E4Z_cube :: (n : ℕ) ⊢ (PowerSeries.coeff n) (RH.LadderRing.E4Z ^ 3) = RH.LadderRing.cube4 n
+Thermo47.Pc_photon :: (n : R) (e : ℕ) ⊢ Thermo47.Pc (n + 1) n e = n ^ e + 1
+RH.BrandtJoins.c17_poly :: (i : Fin 2) (k : Fin 2) ⊢ (∑ j, RH.FillM8.c17.B i j * RH.FillM8.c17.B j k - 2 * RH.FillM8.c17.B i k - 3 * if i = k then 1 else 0) = 0
+RH.Euler23.rP_table ::  ⊢ (List.map (fun n => ↑(RH.Euler23.rP n)) do let a ← List.range 101 pure ↑a) = RH.Euler23.rPL
+RH.Connect.OrderLadder.a5_image_golden_root :: (ℓ : ℕ) (ρ : G →* GL (Fin 2) (ZMod ℓ)) (h : Nonempty (↥(RH.Wiring.specialProjImage ρ) ≃* ↥(alternatingGroup (Fin 5)))) ⊢ (∃ t, t ^ 2 + t - 1 = 0) ∧ (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1)
+Thermo47.leech_shells ::  ⊢ 65520 * (↑(Thermo47.sig 11 1) - 1) = 0 * 691 ∧ 65520 * (↑(Thermo47.sig 11 2) + 24) = 196560 * 691 ∧ 65520 * (↑(Thermo47.sig 11 3) - 252) = 16773120 * 691 ∧ 65520 * (↑(Thermo47.sig 11 4) + 1472) = 398034000 * 691
+RH.LadderRing.coeff_E6Z_sq :: (n : ℕ) ⊢ (PowerSeries.coeff n) (RH.LadderRing.E6Z ^ 2) = RH.LadderRing.sq6 n
+RH.Thesis.PackingE8.cuspForm_weight4_eq_zero :: (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 4) ⊢ f = 0
+Thermo47.Uc_rec :: (a : R) (n : R) (m : ℕ) ⊢ Thermo47.Uc a n (m + 2) = a * Thermo47.Uc a n (m + 1) - n * Thermo47.Uc a n m
+RH.Thesis.Fib.weilForm_eq_of_le :: (hy : 1 < y) (hyx : y ≤ x) (hg : RH.Thesis.IsWindow y g) ⊢ RH.Thesis.weilForm x g = RH.Thesis.weilForm y g
+RH.Thesis.Ricci.FLTAtkinLehner.exists_int_of_forall_mem_adicCompletionIntegers :: (q : ℚ) (h : ∀ (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)), ((algebraMap ℚ (IsDedekindDomain.FiniteAdeleRing (NumberField. ⊢ ∃ n, q = ↑n
+RH.SheetSwap.scalar_lam_pos ::  ⊢ 1 / 2 + RH.SheetSwap.r5 / 10 + RH.SheetSwap.r5 / 5 * RH.SheetSwap.lam RH.SheetSwap.r5 = 1
+RH.SheetSwap.imageSum_split :: (x : ℝ) ⊢ RH.SheetSwap.GD.imageSum 5 x = RH.SheetSwap.contrib (√5) x + RH.SheetSwap.contrib (-√5) x
+RH.SheetSwap.trace_E_gR :: (t : ℝ) ⊢ (RH.SheetSwap.E t RH.SheetSwap.GD.gR).trace = 4
+RH.DLadder.Low.grh_strip_of_d2_lines :: (hlines : ∀ (s : ℂ), 0 < s.re → s.re < 2 → mellin (fun u => ↑(RH.DLadder.Low.P2reg u)) s = 0 → s.re = 1) ⊢ (∀ (ρ : ℂ), 0 < ρ.re → ρ.re < 1 → riemannZeta ρ = 0 → ρ.re = 1 / 2) ∧ ∀ (ρ : ℂ), 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction RH.DLadder.Low.chiC ρ = 0 → ρ.re = 1 / 2
+RH.Golden.chi5_two ::  ⊢ RH.Golden.chi5 2 = -1
+RH.LadderRing.levelOne_generated :: (k : ℤ) (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) ⊢ ∃ P, ∀ (z : UpperHalfPlane), f z = (MvPolynomial.eval ![RH.DLadder.thetaE8MF z, ModularForm.E₆ z]) P
+RH.Ruelle.Brandt167.lee_yang_brandt167 :: (β : ℝ) (hβ : 0 < β) (z : Fin 15 → ℂ) (hz : ∀ (k : Fin 15), ‖z k‖ < 1) ⊢ RH.Ruelle.NSpinFull.isingZ 15 RH.Ruelle.Brandt167.J167 β z ≠ 0
+RH.Hum167.inert_sqrt5_167 :: (y : ZMod 167) ⊢ y ^ 2 ≠ 5
+RH.WalkCounts.newtonStep_esymList :: (M : Matrix (Fin n) (Fin n) ℚ) (j : ℕ) (hj : j < n) ⊢ RH.WalkCounts.newtonStep (RH.WalkCounts.traces M) (RH.WalkCounts.esymList M j) j = RH.WalkCounts.esymList M (j + 1)
+Thermo47.heegner_disc :: (c : ℤ) ⊢ (-1) ^ 2 - 4 * 1 * c = 1 - 4 * c
+RH.Thesis.Ricci.golden_pair_roots ::  ⊢ (-Real.goldenRatio) ^ 2 + -Real.goldenRatio - 1 = 0 ∧ (-Real.goldenConj) ^ 2 + -Real.goldenConj - 1 = 0
+RH.MonsterFlip.golden_photonFree23 :: (v : Fin 3 → ℤ) (hv : RH.MonsterFlip.mass23 ⬝ᵥ v = 0) ⊢ RH.MonsterFlip.brandt23.mulVec (RH.MonsterFlip.brandt23.mulVec v) + RH.MonsterFlip.brandt23.mulVec v - v = 0
+RH.SheetSwap.contrib_neg_eq :: (x : ℝ) ⊢ RH.SheetSwap.contrib (-√5) x = RH.SheetSwap.evR (star (RH.SheetSwap.rho x))
+Thermo47.theta_D3_2 ::  ⊢ (Thermo47.D3shell 2).card = 12
+RH.SheetSwap.contrib_eq :: (t : ℝ) (x : ℝ) (ht : t * t = 5) ⊢ RH.SheetSwap.contrib t x = 2 / 5 * (Real.cosh (x / 2) / (Real.cosh x - RH.SheetSwap.lam t / 2))
+RH.MonsterFlip.minusOne_mod24_monster ::  ⊢ 23 ∈ RH.Thesis.PackingMass.monsterPrimes ∧ 47 ∈ RH.Thesis.PackingMass.monsterPrimes ∧ 71 ∈ RH.Thesis.PackingMass.monsterPrimes ∧ 167 ∉ RH.Thesis.PackingMass.monsterPrimes
+RH.SheetSwap.castZ_mulVec :: (M : Matrix m m ℤ) (v : m → ℤ) ⊢ (RH.SheetSwap.castZ M).mulVec (RH.SheetSwap.castV v) = RH.SheetSwap.castV (M.mulVec v)
+RH.Thesis.Ricci.FLTAtkinLehner.nonempty_heckeIncidence_of_mem :: (hΛ : QuaternionAlgebra.IsOrder Λ) (p : ℕ) (u : (QuaternionAlgebra ℚ a 0 b)ˣ) (h1 : ↑u ∈ Λ) (h2 : ↑p • ↑u⁻¹ ∈ Λ) (h3 : ↑u⁻¹ ∉ Λ) (h4 : (↑p)⁻¹ • ↑u ∉ Λ ⊢ Nonempty (QuaternionAlgebra.HeckeIncidence Λ.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet Λ p) 1 (QuaternionAlgebra.ClassSet.mk Λ.finiteIdeleStabilizer 1))
+RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam1 :: (k : ℤ) (p : ℕ) (hp : ↑p = 4 * k + 3) (hpp : Nat.Prime p) (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt (-1) (-(4 * ↑k + 3)) p) (hS : Quaterni ⊢ CerednikDrinfeld.classSetHeckeMatrix (RH.Thesis.Ricci.CMOrders.Lam1 k).finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet (RH.Thesis.Ricci.CMOrders.Lam1 k) p) (QuaternionAlgebra.ClassSet.mk (RH.Thesis.Ricci.CMOrders.Lam1 k).finiteIdeleStabilizer 1) (Quater
+RH.Thesis.Ricci.inner_fixed_odd :: (W : E →ₗ[𝕜] E) (hW : ∀ (x y : E), inner 𝕜 (W x) y = inner 𝕜 x (W y)) (hx : W x = x) (hu : W u = -u) ⊢ inner 𝕜 x u = 0
+RH.Thesis.Fib.poleMoment_dilate :: (h : ℝ → ℝ) (hl : 0 < lam) ⊢ (RH.Thesis.poleMoment fun w => h (w / lam)) = lam * RH.Thesis.Fib.moment lam h
+RH.BrandtProbe.rows_short_sum_of_sieve :: (F : RH.BrandtProbe.RowFamily B T) (hs : RH.BrandtProbe.RowSieve F C ε) (K : ℕ) (a : ℕ → ℂ) ⊢ ∑ r, ‖F.shortSum r a K‖ ≤ √(↑(Fintype.card F.R) * ((C * (↑p + ↑K) ^ (1 + ε) * ∑ n ∈ Finset.Ico 1 K, ‖a n‖ ^ 2) * ∑ r, F.cuspMass r ^ 2))
+RH.Thesis.Ricci.CMOrders.memO1_add :: (hx : RH.Thesis.Ricci.CMOrders.memO1 x) (hy : RH.Thesis.Ricci.CMOrders.memO1 y) ⊢ RH.Thesis.Ricci.CMOrders.memO1 (x + y)
+RH.KreinLanger.T_comm_prime :: (B : RH.BrandtTower p) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (n : ℕ) (_ : 0 < n) ⊢ Commute (B.T ℓ) (B.T n)
+Thermo47.goldenAngle_t_mem ::  ⊢ 0 < Real.goldenRatio - 1 ∧ Real.goldenRatio - 1 < 1
+RH.SheetSwap.sigmaV_castV :: (v : m → ℤ) ⊢ RH.SheetSwap.sigmaV (RH.SheetSwap.castV v) = RH.SheetSwap.castV v
+RH.Thesis.GoldenFive.brandt167_row_sum ::  ⊢ (RH.Thesis.GoldenFive.brandt167.mulVec fun x => 1) = fun x => 3
+RH.Thesis.Ricci.golden_resolvent_share_neg :: (hβ : 2 < β) ⊢ (2 - β) / (β ^ 2 + β - 1) < 0
+RH.Thesis.Fib.photonFree_of_golden_induction :: (hx₀ : 1 < x₀) (hbase : RH.Thesis.Fib.PFLevel x₀) (hstep : ∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) ⊢ RH.Thesis.PhotonFree.PhotonFreePositivity
+RH.GhostDigamma.integral_bump_deriv_sq_le ::  ⊢ ∫ (w : ℝ), deriv RH.GhostDigamma.bump w ^ 2 ≤ 16
+RH.Thesis.PackingMass.selfAdjoint83 ::  ⊢ Matrix.diagonal RH.Thesis.PackingMass.mass83 * RH.Thesis.PackingMass.brandt83 = (Matrix.diagonal RH.Thesis.PackingMass.mass83 * RH.Thesis.PackingMass.brandt83).transpose
+RH.DLadder.Four.rh_strip_of_d4_lines :: (hlines : ∀ (s : ℂ), 0 < s.re → s.re < 4 → s ≠ 2 → 4 ^ (1 - s / 2) ≠ 1 → mellin (fun u => ↑(RH.DLadder.Four.P4reg u)) s = 0 → s.re = 1 ∨ s.re = 3) (hρ ⊢ ρ.re = 1 / 2
+RH.Connect.OrderLadder.golden_root_of_quartic :: (t : K) (h : t ^ 4 - 3 * t ^ 2 + 1 = 0) ⊢ ∃ u, u ^ 2 + u - 1 = 0
+RH.SheetSwap.exps_are_units ::  ⊢ RH.SheetSwap.parExp ∪ RH.SheetSwap.perpExp = {k ∈ Finset.range 30 | k.Coprime 30}
+RH.WardSpectral.rh_of_spectral [DOOR] :: (h : RH.WardSpectral.SpectralPositivity) ⊢ RH.Thesis.RiemannHypothesis
+RH.LadderRing.deltaForm_apply :: (z : UpperHalfPlane) ⊢ RH.LadderRing.deltaForm z = (ModularForm.E₄ z ^ 3 - ModularForm.E₆ z ^ 2) / 1728
+RH.Connect.OrderLadder.proj_order_six :: (h : x * x = t • x - d • 1) (hx : RH.Connect.OrderLadder.NonScalar x) (hc : x ^ 6 = c • 1) ⊢ t * (t ^ 2 - d) * (t ^ 2 - 3 * d) = 0
+RH.WalkCounts.esym_zero :: (M : Matrix ι ι R) ⊢ RH.WalkCounts.esym M 0 = 1
+RH.BrandtJoins.fr19_id :: (i : Fin 2) ⊢ RH.FillM8.c19.fr i = i
+RH.LadderRing.jm_times_delta :: (n : ℕ) (_ : n ∈ Finset.range 11) ⊢ RH.LadderRing.cauchy RH.LadderRing.dq RH.LadderRing.jm n = RH.LadderRing.leechc n
+RH.KreinLanger.W_ip_isometry :: (B : RH.BrandtTower p) (u : Fin B.H → ℂ) (v : Fin B.H → ℂ) ⊢ B.ip ((B.T p).mulVec u) ((B.T p).mulVec v) = B.ip u v
+RH.LadderRing.qExpansion_E6_coeff :: (n : ℕ) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆) = ↑(RH.LadderRing.e6c n)
+RH.WalkCounts.elemList_traces :: (M : Matrix (Fin n) (Fin n) ℚ) ⊢ RH.WalkCounts.elemList (RH.WalkCounts.traces M) = RH.WalkCounts.esymList M n
+RH.Thesis.Ricci.CMOrders.memO1_f2 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO1 (RH.Thesis.Ricci.CMOrders.f2 m)
+RH.SheetSwap.brandt167_gold2 ::  ⊢ RH.Thesis.GoldenFive.brandt167.mulVec RH.Thesis.GoldenFive.gold2 = -RH.Thesis.GoldenFive.gold1 - RH.Thesis.GoldenFive.gold2
+RH.Connect.CoxeterFrobenius.trace_59 ::  ⊢ RH.Connect.CoxeterFrobenius.aP 59 = 0 ∧ RH.Connect.CoxeterFrobenius.numPoints 59 = 60
+RH.DLadder.Low.two_squares_count :: (n : ℕ) (hn : 0 < n) ⊢ ↑(Nat.card { v // v.1 ^ 2 + v.2 ^ 2 = ↑n }) = 4 * ∑ d ∈ n.divisors, ZMod.χ₄ ↑d
+RH.LadderRing.monoForm_apply :: (a : ℕ) (b : ℕ) (k : ℤ) (h : ↑a * 4 + ↑b * 6 = k) (z : UpperHalfPlane) ⊢ (RH.LadderRing.monoForm a b k h) z = RH.DLadder.thetaE8MF z ^ a * ModularForm.E₆ z ^ b
+RH.YMDictionary.ip_zero_right :: (B : RH.BrandtTower p) (u : Fin B.H → ℂ) ⊢ B.ip u 0 = 0
+Thermo47.eunits_card ::  ⊢ Thermo47.eunits.card = 6
+RH.MonsterFlip.golden_flipOdd167 :: (v : Fin 15 → ℤ) (h : RH.MonsterFlip.FlipOdd RH.Thesis.Ramanujan167.frob167 v) ⊢ RH.Thesis.Ramanujan167.brandt167.mulVec (RH.Thesis.Ramanujan167.brandt167.mulVec v) + RH.Thesis.Ramanujan167.brandt167.mulVec v - v = 0
+Thermo47.redForms_two_of_ge_two :: (a : ℤ) (b : ℤ) (ha : 2 ≤ a) (hb0 : 0 ≤ b) (hba : b ≤ a) (hg : a.gcd b = 1) ⊢ 2 ≤ (Thermo47.redForms (b ^ 2 - 4 * a ^ 2)).card
+RH.LadderRing.monoForm_coeff_zero :: (a : ℕ) (b : ℕ) (k : ℤ) (h : ↑a * 4 + ↑b * 6 = k) ⊢ (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑(RH.LadderRing.monoForm a b k h)) = 1
+RH.Thesis.Fib.primeComb_eq_combAt_one :: (y : ℝ) (h : ℝ → ℝ) ⊢ RH.Thesis.primeComb y h = RH.Thesis.Fib.combAt 1 y h
+RH.Connect.BrandtGolden.frob_minus_space :: (v : Fin 15 → ℚ) ⊢ (∀ (i : Fin 15), v (RH.Connect.BrandtGolden.frob167 i) = -v i) ↔ ∃ a b, v = fun i => a * ↑(RH.Connect.BrandtGolden.gold1 i) + b * ↑(RH.Connect.BrandtGolden.gold2 i)
+Thermo47.units_eq_min_vectors ::  ⊢ Thermo47.eunits.card = (Thermo47.A2shell 1).card
+Thermo47.mem_A2shell :: (n : ℤ) (hn : n ≤ 13) (p : ℤ × ℤ) ⊢ p ∈ Thermo47.A2shell n ↔ Thermo47.Nhex p = n
+RH.BornPhoton.weilForm_pole_split :: (x : ℝ) (g : ℝ → ℝ) ⊢ RH.Thesis.weilForm x g = 2 * RH.Thesis.poleMoment g ^ 2 + ((1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Thesis.archKernel τ) - 2 * RH.Thesis.primeComb x g)
+RH.Thesis.Fib.pfLevel_mono :: (hy : 1 < y) (hyx : y ≤ x) (h : RH.Thesis.Fib.PFLevel x) ⊢ RH.Thesis.Fib.PFLevel y
+RH.Thesis.Ricci.FLTAtkinLehner.finiteIdeleDiagonal_mem_primeHeckeSet :: (hΛ : QuaternionAlgebra.IsOrder Λ) (p : ℕ) (u : (QuaternionAlgebra ℚ a 0 b)ˣ) (h1 : ↑u ∈ Λ) (h2 : ↑p • ↑u⁻¹ ∈ Λ) (h3 : ↑u⁻¹ ∉ Λ) (h4 : (↑p)⁻¹ • ↑u ∉ Λ ⊢ (Submodule.finiteIdeleDiagonal (QuaternionAlgebra ℚ a 0 b)) u ∈ QuaternionAlgebra.primeHeckeSet Λ p
+RH.LadderRing.qExpansion_leech_first_four ::  ⊢ (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 1 ∧ (PowerSeries.coeff 1) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 0 ∧ (PowerSeries.coeff 2) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = 196560 ∧ (Power
+RH.E8Hodge.e8_even ::  ⊢ (∀ (i : Fin 8), CartanMatrix.E₈ i i = 2) ∧ ∀ (v : Fin 8 → ℤ), Even (v ⬝ᵥ CartanMatrix.E₈.mulVec v)
+RH.Ruelle.Brandt167.isingZ_diag_self_inversive :: (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ_symm : ∀ (i j : Fin n), J i j = J j i) (β : ℝ) (z : ℂ) (_ : z ≠ 0) ⊢ RH.Ruelle.Brandt167.isingZ_diag n J β z = z ^ n * RH.Ruelle.Proof.conj (RH.Ruelle.Brandt167.isingZ_diag n J β (1 / RH.Ruelle.Proof.conj z))
+RH.Connect.OrderLadder.companion_det :: (t : K) ⊢ (RH.Connect.OrderLadder.companion t).det = 1
+RH.Connect.OrderLadder.lin_aux :: (hc : a • x - e • 1 = c • 1) ⊢ a • x = (c + e) • 1
+Thermo47.forty_seven_prime ::  ⊢ Nat.Prime 47
+RH.Connect.OrderLadder.exists_order_five_iff_golden_root ::  ⊢ (∃ A, A.det = 1 ∧ A ^ 5 = 1 ∧ A ≠ 1) ↔ ∃ t, t ^ 2 + t - 1 = 0
+RH.Ruelle.Brandt167.isingZ_diag_eq_sum :: (n : ℕ) (J : Fin n → Fin n → ℝ) (β : ℝ) (z : ℂ) ⊢ RH.Ruelle.Brandt167.isingZ_diag n J β z = ∑ S, z ^ S.card * ↑(RH.Ruelle.Brandt167.isingWeight n J β S)
+RH.Hum167.cube_bijective_167 ::  ⊢ Function.Bijective fun x => x ^ 3
+Thermo47.theta_A2_dirichlet :: (n : ℤ) (_ : n ∈ Finset.Icc 1 13) ⊢ ↑(Thermo47.A2shell n).card = 6 * ∑ d ∈ n.toNat.divisors, Thermo47.chi3 d
+Thermo47.theta_D3_4 ::  ⊢ (Thermo47.D3shell 4).card = 6
+RH.Thesis.Fib.moment_bounds :: (hg : RH.Thesis.IsWindow x g) (hpos : ∀ (w : ℝ), 0 ≤ g w) (hc : 0 ≤ c) ⊢ ∫ (w : ℝ), g w ≤ RH.Thesis.Fib.moment c g ∧ RH.Thesis.Fib.moment c g ≤ Real.cosh (c * (Real.log x / 2) / 2) * ∫ (w : ℝ), g w
+RH.Thesis.PackingMass.massDiv83 ::  ⊢ ∑ i, ↑(RH.Thesis.PackingMass.mass83 i) / 12 = (83 - 1) / 24
+RH.MonsterFlip.ssJ23_vieta_raw :: (i : Fin 3) ⊢ RH.MonsterFlip.ssJ23 (RH.MonsterFlip.isoNbr23 i 0) + RH.MonsterFlip.ssJ23 (RH.MonsterFlip.isoNbr23 i 1) + RH.MonsterFlip.ssJ23 (RH.MonsterFlip.isoNbr23 i 2) = -(-RH.MonsterFlip.ssJ23 i ^ 2 + 1488 * RH.MonsterFlip.ssJ23 i - 162000) ∧ RH.MonsterFlip.ssJ23 (RH.Mo
+RH.Connect.OrderLadder.golden_trace_of_order_five :: (A : Matrix (Fin 2) (Fin 2) K) (hdet : A.det = 1) (h5 : A ^ 5 = 1) (h1 : A ≠ 1) ⊢ A.trace ^ 2 + A.trace - 1 = 0
+RH.SheetSwap.Bk_iotaK :: (v : Fin 2 → RH.SheetSwap.K5) ⊢ RH.SheetSwap.Bk.mulVec (RH.SheetSwap.iotaK v) = RH.SheetSwap.iotaK (RH.SheetSwap.Xb.mulVec v)
+RH.Connect.OrderLadder.pow_four_of :: (h : x * x = t • x - d • 1) ⊢ x ^ 4 = (t ^ 3 - 2 * d * t) • x - (d * (t ^ 2 - d)) • 1
+RH.KreinLanger.kernelMatIp_stationary :: (B : RH.BrandtTower p) (U : ℝ → (Fin B.H → ℂ) →ₗ[ℂ] Fin B.H → ℂ) (hiso : ∀ (s : ℝ) (u v : Fin B.H → ℂ), B.ip ((U s) u) ((U s) v) = B.ip u v) (hgrp : ∀ ⊢ RH.KreinLanger.kernelMatIp B U e₀ t i j = B.ip e₀ ((U (t j - t i)) e₀)
+Thermo47.theta_A2_12 ::  ⊢ (Thermo47.A2shell 12).card = 6
+Thermo47.lucas_sq_sub :: (n : ℕ) ⊢ Thermo47.lucas n ^ 2 - 5 * ↑(Nat.fib n) ^ 2 = 4 * (-1) ^ n
+RH.Thesis.RicciBrandt167.ricci_fixed_space_167 :: (w : Fin 15 → ℝ) ⊢ (RH.Thesis.RicciPhotonProjection.normalizedLaplacian RH.Thesis.RicciBrandt167.A167 2).mulVec w = 0 ↔ (RH.Thesis.RicciPhotonProjection.photonProjector (RH.Thesis.RicciPhotonProjection.unitPhoton RH.Thesis.RicciBrandt167.m167)).mulVec w = w
+RH.YMDictionary.ip_zero_left :: (B : RH.BrandtTower p) (v : Fin B.H → ℂ) ⊢ B.ip 0 v = 0
+RH.Connect.OrderLadder.quat_mul_self :: (a : K) (b : K) (x : QuaternionAlgebra K a 0 b) ⊢ x * x = RH.Connect.OrderLadder.qtrd a b x • x - RH.Connect.OrderLadder.qnrd a b x • 1
+RH.GhostDigamma.negExists_level :: (hn : 2 ≤ n) ⊢ RH.GhostDigamma.NegExists (↑n) (↑n + 1)
+RH.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta :: (h0 : 0 < s.re) (h1 : s.re < 4) (h2 : s ≠ 2) ⊢ mellin (fun u => ↑(RH.DLadder.Four.P4reg u)) s = 0 ↔ riemannZeta (s / 2) = 0 ∨ riemannZeta (s / 2 - 1) = 0 ∨ 4 ^ (1 - s / 2) = 1
+RH.SheetSwap.sheetPair :: (F : A →+* A) (hF : ∀ (c : RH.SheetSwap.K5) (a : A), F (c • a) = RH.SheetSwap.sigma c • F a) (X : A) (hX : X * X = 1 - X) (hFX : F X = X) ⊢ RH.SheetSwap.SheetPair F X
+RH.GhostDigamma.moment2_window :: (hg : RH.Thesis.IsWindow x g) ⊢ MeasureTheory.Integrable (fun τ => τ ^ 2 * RH.Thesis.cosTransform g τ ^ 2) MeasureTheory.volume ∧ ∫ (τ : ℝ) in Set.Ioi 0, τ ^ 2 * RH.Thesis.cosTransform g τ ^ 2 = Real.pi * ∫ (w : ℝ), deriv g w ^ 2
+Thermo47.lucas_values ::  ⊢ Thermo47.lucas 2 = 3 ∧ Thermo47.lucas 4 = 7 ∧ Thermo47.lucas 8 = 47 ∧ Thermo47.lucas 16 = 2207
+RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal :: (hΛ : QuaternionAlgebra.IsOrder Λ) (hN : RH.Thesis.Ricci.FLTAtkinLehner.Normalises Λ j) (p : ℕ) (hdiv : ∀ y ∈ Λ, ∀ (k : ℤ), y.nrd = ↑p * ↑k → y ∈ RH.T ⊢ QuaternionAlgebra.normIdeal Λ p ≤ RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal Λ j
+RH.Connect.OrderLadder.proj_order_four :: (h : x * x = t • x - d • 1) (hx : RH.Connect.OrderLadder.NonScalar x) (hc : x ^ 4 = c • 1) ⊢ t * (t ^ 2 - 2 * d) = 0
+RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq_graded ::  ⊢ (DirectSum.of (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range) 12) (ModularFormClass.modularForm CuspForm.discriminant) = (1 / 1728) • ((DirectSum.of (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range) 4) RH.DLadder.thetaE8MF ^ 3 - (DirectSum.of (Mo
+RH.MonsterFlip.flipOdd41_eq_zero :: (v : Fin 4 → ℤ) (h : RH.MonsterFlip.FlipOdd RH.Thesis.PackingMass.frob41 v) ⊢ v = 0
+RH.SheetSwap.sl2_pow_five :: (A : Matrix (Fin 2) (Fin 2) F) (hdet : A.det = 1) (hT : A.trace ^ 2 + A.trace - 1 = 0) ⊢ A ^ 5 = 1
+RH.SheetSwap.star_rho_add_star :: (x : ℝ) ⊢ star (RH.SheetSwap.rho x + star (RH.SheetSwap.rho x)) = RH.SheetSwap.rho x + star (RH.SheetSwap.rho x)
+Thermo47.cuboct_edges ::  ⊢ {p ∈ Thermo47.cuboct.product Thermo47.cuboct | Thermo47.inner p.1 p.2 = 1}.card = 48
+Thermo47.in_plane_share ::  ⊢ (Thermo47.layer 2 0).card * 2 = (Thermo47.D3shell 2).card ∧ (Thermo47.layer 2 2).card + (Thermo47.layer 2 (-2)).card = (Thermo47.layer 2 0).card
+RH.LadderRing.qExpansion_leech_coeff_values :: (n : ℕ) (hn : n < 12) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = ↑(RH.LadderRing.leechc n)
+Thermo47.photon_gap :: (hq : 0 ≤ q) ⊢ q + 1 - 2 * √q = (√q - 1) ^ 2
+Thermo47.T_pow_eq_aeval :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hp : ℓ.Coprime p) (k : ℕ) ⊢ B.T (ℓ ^ k) = (Polynomial.aeval (B.T ℓ)) (Thermo47.Uc Polynomial.X (Polynomial.C ↑ℓ) k)
+RH.SheetSwap.comp_det :: (T : RH.SheetSwap.K5) ⊢ (RH.SheetSwap.comp T).det = 1
+RH.SheetSwap.trace_E :: (X : Matrix n n RH.SheetSwap.K5) (t : RH.SheetSwap.K5) ⊢ (RH.SheetSwap.E t X).trace = ↑(Fintype.card n) * (1 / 2 + t / 10) + t / 5 * X.trace
+RH.Thesis.Fib.moment_shrink :: (c : ℝ) (g : ℝ → ℝ) ⊢ (RH.Thesis.Fib.moment c fun w => g (Real.goldenRatio * w)) = Real.goldenRatio⁻¹ * RH.Thesis.Fib.moment (c / Real.goldenRatio) g
+RH.LadderRing.leech_values ::  ⊢ RH.LadderRing.lst RH.LadderRing.leechc 12 = [1, 0, 196560, 16773120, 398034000, 4629381120, 34417656000, 187489935360, 814879774800, 2975551488000, 9486551299680, 27052945920000]
+RH.SheetSwap.lam_mul_neg :: (t : K) (ht : t * t = 5) ⊢ RH.SheetSwap.lam t * RH.SheetSwap.lam (-t) = -1
+RH.Thesis.Ricci.born_fixed_odd :: (W : E →ₗ[𝕜] E) (hW : ∀ (x y : E), inner 𝕜 (W x) y = inner 𝕜 x (W y)) (hx : W x = x) (hu : W u = -u) ⊢ ‖inner 𝕜 x u‖ ^ 2 = 0
+RH.Euler23.rC_table ::  ⊢ (List.map (fun n => ↑(RH.Euler23.rC n)) do let a ← List.range 101 pure ↑a) = RH.Euler23.rCL
+Thermo47.sig_first ::  ⊢ Thermo47.sig 3 1 = 1 ∧ Thermo47.sig 3 2 = 9 ∧ Thermo47.sig 3 3 = 28 ∧ Thermo47.sig 7 2 = 129
+RH.MonsterFlip.frob83_apply :: (i : Fin 8) ⊢ RH.Thesis.PackingMass.frob83 i = ![0, 1, 3, 2, 4, 5, 6, 7] i
+Thermo47.classNumberOne_iff :: (a : ℤ) (b : ℤ) (ha : 1 ≤ a) (hb0 : 0 ≤ b) (hba : b ≤ a) (hg : a.gcd b = 1) ⊢ (Thermo47.redForms (b ^ 2 - 4 * a ^ 2)).card = 1 ↔ a = 1
+RH.Hum167.inert_i_167 :: (y : ZMod 167) ⊢ y ^ 2 ≠ -1
+RH.Thesis.Ricci.CMOrders.memO0_add :: (hx : RH.Thesis.Ricci.CMOrders.memO0 x) (hy : RH.Thesis.Ricci.CMOrders.memO0 y) ⊢ RH.Thesis.Ricci.CMOrders.memO0 (x + y)
+RH.DLadder.ZE8_eq_zeta :: (hs : 4 < s.re) ⊢ RH.E8Absorption.ZE8 s = 240 * 2 ^ (-s) * (riemannZeta s * riemannZeta (s - 3))
+RH.SheetSwap.sigma_apply :: (z : RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigma z = star z
+RH.KreinLanger.W_pen_isometry :: (B : RH.BrandtTower p) (ℓ : ℕ) (u : Fin B.H → ℂ) (v : Fin B.H → ℂ) ⊢ B.pen ℓ ((B.T p).mulVec u) ((B.T p).mulVec v) = B.pen ℓ u v
+Thermo47.layer_tables_4 ::  ⊢ (Thermo47.layer 4 2).card = 3 ∧ (Thermo47.layer 4 (-2)).card = 3 ∧ (Thermo47.layer 4 0).card = 0
+RH.Euler23.abs_le_of_sq_le :: (h : x ^ 2 ≤ (n + 1) ^ 2 - 1) (hn : 0 ≤ n) ⊢ -n ≤ x ∧ x ≤ n
+RH.DLadder.Four.hasMellin_P4reg :: (h0 : 0 < s.re) (h1 : s.re < 4) ⊢ HasMellin (fun u => ↑(RH.DLadder.Four.P4reg u)) s (RH.DLadder.Four.Λ4 s)
+RH.Thesis.PackingMass.ogg_membership ::  ⊢ 41 ∈ RH.Thesis.PackingMass.monsterPrimes ∧ 83 ∉ RH.Thesis.PackingMass.monsterPrimes ∧ 167 ∉ RH.Thesis.PackingMass.monsterPrimes
+RH.MonsterFlip.frob41_is_frobenius :: (i : Fin 4) ⊢ RH.Thesis.Cert41.ssJ (RH.Thesis.PackingMass.frob41 i) = RH.Thesis.Cert41.ssJ i ^ 41
+Thermo47.mem_sqbox :: (R : ℕ) (a : ℤ) (b : ℤ) ⊢ (a, b) ∈ Thermo47.sqbox R ↔ -↑R ≤ a ∧ a ≤ ↑R ∧ -↑R ≤ b ∧ b ≤ ↑R
+RH.Thesis.Ricci.CMOrders.jA_mem_Lam0 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.jA m ∈ RH.Thesis.Ricci.CMOrders.Lam0 m
+RH.Connect.BrandtGolden.goldBlock_trace ::  ⊢ RH.Connect.BrandtGolden.goldBlock.trace = -1
+RH.Thesis.Ramanujan167.brandt167_ihara_rh :: (v : Fin 15 → ℝ) (lam : ℝ) (hv : (RH.Thesis.Ramanujan167.brandt167.map Int.cast).mulVec v = lam • v) (hperp : (fun i => ↑(RH.Thesis.Ramanujan167.mass1 ⊢ Complex.normSq u = 1 / 2
+RH.Thesis.PackingMass.pairs167 ::  ⊢ RH.Thesis.PackingMass.swappedPairs RH.Thesis.Ramanujan167.frob167 = 2
+RH.Connect.OrderLadder.pow_five_scalar_of_trace :: (h : x * x = t • x - d • 1) (ht : t ^ 4 - 3 * d * t ^ 2 + d ^ 2 = 0) ⊢ x ^ 5 = -(d * (t ^ 3 - 2 * d * t)) • 1
+RH.Thesis.PackingMass.rowSum167 ::  ⊢ (RH.Thesis.Ramanujan167.brandt167.mulVec fun x => 1) = fun x => 3
+Thermo47.photon_gap_pos :: (hq : 0 < q) (h1 : q ≠ 1) ⊢ 0 < q + 1 - 2 * √q
+Thermo47.fib_squares_upto :: (n : ℕ) (_ : n < 31) ⊢ IsSquare (Nat.fib n) ↔ n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 12
+RH.Thesis.PackingMass.pairs41 ::  ⊢ RH.Thesis.PackingMass.swappedPairs RH.Thesis.PackingMass.frob41 = 0
+RH.LadderRing.coe_deltaForm ::  ⊢ ⇑RH.LadderRing.deltaForm = ModularForm.discriminant
+RH.DLadder.Four.re_eq_two_of_four_cpow :: (h : 4 ^ (1 - s / 2) = 1) ⊢ s.re = 2
+Thermo47.cheb3_disc_values ::  ⊢ 3 ^ 2 - 4 = 5 * 1 ^ 2 ∧ 7 ^ 2 - 4 = 5 * 3 ^ 2 ∧ 47 ^ 2 - 4 = 5 * 21 ^ 2 ∧ 2207 ^ 2 - 4 = 5 * 987 ^ 2
+RH.Golden.chi5_ne_one ::  ⊢ RH.Golden.chi5 ≠ 1
+RH.DLadder.Four.d4_zeros_of_rh :: (hRH : RiemannHypothesis) (h0 : 0 < s.re) (h1 : s.re < 4) (h2 : s ≠ 2) (hz : mellin (fun u => ↑(RH.DLadder.Four.P4reg u)) s = 0) ⊢ s.re = 1 ∨ s.re = 3 ∨ s.re = 2 ∧ 4 ^ (1 - s / 2) = 1
+RH.DLadder.Four.card_S_prime :: (h2 : 2 ≠ 0) (σ : ZMod p) (τ : ZMod p) (hst : σ ^ 2 + τ ^ 2 = -1) ⊢ (RH.DLadder.Four.S p).card = 24 * (p + 1)
+RH.Thesis.PackingE8.E4_coeff_FLT :: (n : ℕ) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₄) = ↑((PowerSeries.coeff n) ModularCurve.eisenstein4)
+RH.Connect.OrderLadder.exists_order_five_zmod_iff :: (ℓ : ℕ) ⊢ (∃ A, A.det = 1 ∧ A ^ 5 = 1 ∧ A ≠ 1) ↔ ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1
+RH.Thesis.Ricci.CMOrders.jA_mem :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO0 (RH.Thesis.Ricci.CMOrders.jA m)
+RH.SheetSwap.contrib_pos_eq :: (x : ℝ) ⊢ RH.SheetSwap.contrib (√5) x = RH.SheetSwap.evR (RH.SheetSwap.rho x)
+RH.BornPhoton.old_photon_angle :: (hq : 1 < q) ⊢ RH.BornFloor.satakeAngle q (q + 1) = 0
+Thermo47.enorm_mul :: (z : ℤ × ℤ) (w : ℤ × ℤ) ⊢ Thermo47.enorm (Thermo47.emul z w) = Thermo47.enorm z * Thermo47.enorm w
+RH.SheetSwap.evK_r5 ::  ⊢ RH.SheetSwap.evK RH.SheetSwap.r5 = √5
+RH.YMDictionary.ham_nonneg :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (w : Fin B.H → ℂ) ⊢ 0 ≤ (B.ip w ((RH.KreinLanger.ham B ℓ).mulVec w)).re
+RH.MonsterFlip.frob167_apply :: (i : Fin 15) ⊢ RH.Thesis.Ramanujan167.frob167 i = ![0, 1, 2, 3, 6, 5, 4, 8, 7, 9, 10, 11, 12, 13, 14] i
+Thermo47.Pop_photon :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hp : ℓ.Coprime p) (e : ℕ) ⊢ (Thermo47.Pop B ℓ e).mulVec (RH.BrandtTower.photon B.H) = (↑ℓ ^ e + 1) • RH.BrandtTower.photon B.H
+RH.Connect.OrderLadder.gl2_projective_order_five :: (M : Matrix (Fin 2) (Fin 2) K) (hns : M 0 1 ≠ 0 ∨ M 1 0 ≠ 0 ∨ M 0 0 ≠ M 1 1) (h5 : M ^ 5 = c • 1) ⊢ M.trace ^ 4 - 3 * M.det * M.trace ^ 2 + M.det ^ 2 = 0
+RH.WalkCounts.list_sum_range :: (f : ℕ → ℚ) (m : ℕ) ⊢ (List.map f (List.range m)).sum = ∑ i ∈ Finset.range m, f i
+RH.Thesis.PackingMass.selfAdjoint41 ::  ⊢ Matrix.diagonal RH.Thesis.PackingMass.mass41 * RH.Thesis.PackingMass.brandt41 = (Matrix.diagonal RH.Thesis.PackingMass.mass41 * RH.Thesis.PackingMass.brandt41).transpose
+RH.Thesis.PackingMass.frob83_comm ::  ⊢ RH.Thesis.PackingMass.brandt83.submatrix ⇑RH.Thesis.PackingMass.frob83 ⇑RH.Thesis.PackingMass.frob83 = RH.Thesis.PackingMass.brandt83
+RH.Connect.BrandtGolden.golden_in_AL_plus :: (W : (Fin 15 → ℚ) →ₗ[ℚ] Fin 15 → ℚ) (hW : RH.Connect.BrandtGolden.CuspidalFrobAL W) (a : ℚ) (b : ℚ) ⊢ (W fun i => a * ↑(RH.Connect.BrandtGolden.gold1 i) + b * ↑(RH.Connect.BrandtGolden.gold2 i)) = fun i => a * ↑(RH.Connect.BrandtGolden.gold1 i) + b * ↑(RH.Connect.BrandtGolden.gold2 i)
+RH.DLadder.Z4_inversion :: (ht : 0 < t) ⊢ HurwitzZeta.evenKernel 0 (1 / t) ^ 4 = t ^ 2 * HurwitzZeta.evenKernel 0 t ^ 4
+RH.Connect.BrandtCharpoly.qb_deriv_evals ::  ⊢ RH.Connect.BrandtCharpoly.evalInt (RH.Connect.BrandtCharpoly.derivCoeffs RH.Connect.BrandtCharpoly.qbCoeffs) 0 = 120 ∧ RH.Connect.BrandtCharpoly.evalInt (RH.Connect.BrandtCharpoly.derivCoeffs RH.Connect.BrandtCharpoly.qbCoeffs) 1 = 54
+Thermo47.ihara_photon :: (hq : q ≠ 0) (u : ℂ) ⊢ ↑q * u ^ 2 - ↑(q + 1) * u + 1 = 0 ↔ u = 1 ∨ u = ↑(1 / q)
+RH.MonsterFlip.brandt167_flipOdd :: (a : ℤ) (b : ℤ) ⊢ RH.Thesis.Ramanujan167.brandt167.mulVec (a • RH.Thesis.GoldenFive.gold1 + b • RH.Thesis.GoldenFive.gold2) = -b • RH.Thesis.GoldenFive.gold1 + (-a - b) • RH.Thesis.GoldenFive.gold2
+Thermo47.theta_A2_zero ::  ⊢ (Thermo47.A2shell 2).card = 0 ∧ (Thermo47.A2shell 5).card = 0 ∧ (Thermo47.A2shell 6).card = 0 ∧ (Thermo47.A2shell 8).card = 0
+Thermo47.layer0_is_A2 :: (a : ℤ) (b : ℤ) ⊢ Thermo47.nrm (a, b, -a - b) = 2 * (a ^ 2 + a * b + b ^ 2) ∧ Thermo47.ssum (a, b, -a - b) = 0
+RH.Thesis.PackingE8.e8Count_one_eq_sigma ::  ⊢ ↑(RH.Thesis.PackingE8.e8Count 1) = 240 * ↑((ArithmeticFunction.sigma 3) 1)
+RH.Connect.OrderLadder.golden_root_zmod_iff :: (ℓ : ℕ) ⊢ (∃ t, t ^ 2 + t - 1 = 0) ↔ ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1
+RH.SheetSwap.sigma_lam :: (t : RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigma (RH.SheetSwap.lam t) = RH.SheetSwap.lam (RH.SheetSwap.sigma t)
+RH.SheetSwap.contrib_UV :: (t : ℝ) (x : ℝ) (ht : t * t = 5) ⊢ RH.SheetSwap.contrib t x = 2 / 5 * (RH.SheetSwap.Uf x + t * RH.SheetSwap.Vf x)
+RH.DLadder.Z2_inversion :: (ht : 0 < t) ⊢ HurwitzZeta.evenKernel 0 (1 / t) ^ 2 = t * HurwitzZeta.evenKernel 0 t ^ 2
+RH.Thesis.Golden.archKernel_mono :: (ha : 0 ≤ a) (hab : a ≤ b) ⊢ RH.Thesis.archKernel a ≤ RH.Thesis.archKernel b
+RH.SheetSwap.sheets_real ::  ⊢ RH.SheetSwap.evK.mapMatrix (RH.SheetSwap.E RH.SheetSwap.r5 RH.SheetSwap.Xa) = RH.SheetSwap.E (√5) RH.SheetSwap.GD.gR ∧ RH.SheetSwap.evK.mapMatrix (RH.SheetSwap.E (-RH.SheetSwap.r5) RH.SheetSwap.Xa) = RH.SheetSwap.E (-√5) RH.SheetSwap.GD.gR
+Thermo47.octahedron_card ::  ⊢ (Thermo47.Z3shell 1).card = 6 ∧ (Thermo47.Z3shell 2).card = 12 ∧ Thermo47.Z3shell 2 = Thermo47.D3shell 2
+RH.WalkCounts.esym_card :: (M : Matrix ι ι R) ⊢ RH.WalkCounts.esym M (Fintype.card ι) = M.det
+Thermo47.redForms_neg15 ::  ⊢ 2 ≤ (Thermo47.redForms (-15)).card
+Thermo47.fermat_values ::  ⊢ Thermo47.fermatTwo 0 = 3 ∧ Thermo47.fermatTwo 1 = 5 ∧ Thermo47.fermatTwo 2 = 17 ∧ Thermo47.fermatTwo 3 = 257 ∧ Thermo47.fermatTwo 4 = 65537
+Thermo47.redForms_neg3_eq ::  ⊢ Thermo47.redForms (-3) = {(1, 1, 1)}
+RH.Thesis.RicciBrandt167.brandt167_annihilated ::  ⊢ (RH.Thesis.Ramanujan167.brandt167 - 3 • 1) * (RH.Thesis.Ramanujan167.brandt167 ^ 2 + RH.Thesis.Ramanujan167.brandt167 - 1) * RH.Thesis.RicciBrandt167.Q12Mat RH.Thesis.Ramanujan167.brandt167 = 0
+RH.SheetSwap.sig2_gX ::  ⊢ RH.SheetSwap.sig2 RH.SheetSwap.gX = -1 - RH.SheetSwap.gX
+RH.SheetSwap.E_scalar :: (t : RH.SheetSwap.K5) (x : RH.SheetSwap.K5) ⊢ RH.SheetSwap.E t (x • 1) = (1 / 2 + t / 10 + t / 5 * x) • 1
+RH.E8Hodge.photonFree_iff_hodgeHyp :: (A₀ : Matrix n n ℝ) (c : n → ℝ) (x₀ : n → ℝ) (hx : A₀.mulVec x₀ = c) ⊢ (∀ (w : n → ℝ), c ⬝ᵥ w = 0 → 0 ≤ w ⬝ᵥ A₀.mulVec w) ↔ RH.WeilCS.HodgeHyp (RH.E8Hodge.negForm A₀) x₀
+RH.LadderRing.tau_values ::  ⊢ RH.LadderRing.lst RH.LadderRing.tauc 12 = [0, 1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612]
+Thermo47.phase_cycle ::  ⊢ 143 = 12 ^ 2 - 1 ∧ 143 = 11 * 13
+Thermo47.theta_A2_1 ::  ⊢ (Thermo47.A2shell 1).card = 6
+RH.BrandtJoins.c31_poly :: (i : Fin 3) (k : Fin 3) ⊢ (∑ j, ∑ l, RH.FillM8.c31.B i j * RH.FillM8.c31.B j l * RH.FillM8.c31.B l k - 4 * ∑ j, RH.FillM8.c31.B i j * RH.FillM8.c31.B j k + 2 * RH.FillM8.c31.B i k + 3 * if i = k then 1 else 0) = 0
+Thermo47.e8_shells ::  ⊢ 240 * Thermo47.sig 3 1 = 240 ∧ 240 * Thermo47.sig 3 2 = 2160 ∧ 240 * Thermo47.sig 3 3 = 6720
+RH.MonsterFlip.frob83_is_frobenius :: (i : Fin 8) ⊢ RH.Thesis.Cert83.ssJ (RH.Thesis.PackingMass.frob83 i) = RH.Thesis.Cert83.ssJ i ^ 83
+RH.DLadder.ZE8cont_eq_Zfun :: (hw0 : w ≠ 0) (hw1 : w ≠ 1) (hw4 : w ≠ 4) ⊢ RH.DLadder.ZE8cont w = RH.DLadder.Zfun w
+RH.Thesis.GoldenFive.coxE8_pow_thirty ::  ⊢ RH.Thesis.GoldenFive.coxE8 ^ 30 = 1
+RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam0 :: (k : ℤ) (q' : ℕ) (hq' : ↑q' = 3 * k + 2) (hq'2 : q' ≠ 2) (X₁ : WeierstrassCurve κ) (hss : ∀ (P : X₁.toAffine.Point), q' • P = 0 → P = 0) (hdef : Quate ⊢ ModularCurve.frobOnPlacesGeomLevel κ N data hKr ↑(e (QuaternionAlgebra.ClassSet.mk R.finiteIdeleStabilizer 1)) = ↑(e (QuaternionAlgebra.ClassSet.mk R.finiteIdeleStabilizer 1)) ∧ ModularCurve.ssFrobMatrixC q' κ N data hKr (e (QuaternionAlgebra.ClassSet.mk R.fin
+RH.Connect.BrandtGolden.frob167_comm ::  ⊢ RH.Connect.BrandtGolden.brandt167.submatrix ⇑RH.Connect.BrandtGolden.frob167 ⇑RH.Connect.BrandtGolden.frob167 = RH.Connect.BrandtGolden.brandt167
+RH.SheetSwap.exps_disjoint ::  ⊢ Disjoint RH.SheetSwap.parExp RH.SheetSwap.perpExp
+RH.Thesis.RicciBrandt167.concrete_ramanujan_eigen :: (v : Fin 15 → ℝ) (l : ℝ) (hv : RH.Thesis.RicciBrandt167.Bℝ.mulVec v = l • v) (hne : v ≠ 0) (hl : l ≠ 3) ⊢ |l| ≤ 2 * √2
+RH.Hum167.inert_omega_167 :: (y : ZMod 167) ⊢ y ^ 2 ≠ -3
+Thermo47.shift_layer :: (v : ℤ × ℤ × ℤ) ⊢ Thermo47.ssum (v.1 + 2, v.2.1 + 2, v.2.2 + 2) = Thermo47.ssum v + 6 ∧ 3 * Thermo47.nrm (v.1 + 2, v.2.1 + 2, v.2.2 + 2) - Thermo47.ssum (v.1 + 2, v.2.1 + 2, v.2.2 + 2) ^ 2 = 3 * Thermo47.nrm v - Thermo47.ssum v ^ 2
+RH.KreinLanger.ham_selfAdjoint_ip :: (B : RH.BrandtTower p) (ℓ : ℕ) (u : Fin B.H → ℂ) (v : Fin B.H → ℂ) ⊢ B.ip ((RH.KreinLanger.ham B ℓ).mulVec u) v = B.ip u ((RH.KreinLanger.ham B ℓ).mulVec v)
+Thermo47.photonNorm_one_ne_three :: (ℓ : ℕ) ⊢ Thermo47.photonNorm ℓ 1 ≠ 3
+Thermo47.goldenAngle_t_inv ::  ⊢ Real.goldenRatio - 1 = Real.goldenRatio⁻¹
+Thermo47.theta_D3_14 ::  ⊢ (Thermo47.D3shell 14).card = 48
+Thermo47.ico_inner_edge ::  ⊢ 0 * 0 + 1 * -1 + Real.goldenRatio * Real.goldenRatio = Real.goldenRatio
+RH.SheetSwap.scalar_lamneg_neg ::  ⊢ 1 / 2 + -RH.SheetSwap.r5 / 10 + -RH.SheetSwap.r5 / 5 * RH.SheetSwap.lam (-RH.SheetSwap.r5) = 1
+RH.E8Hodge.e8_height_two_card ::  ⊢ {v | -(RH.E8Hodge.latB (RH.E8Hodge.ι8 fun i => ↑(v i))) (RH.E8Hodge.ι8 fun i => ↑(v i)) = 2}.ncard = 240
+RH.Thesis.Golden.archEnergy_dilate :: (g : ℝ → ℝ) (hl : 0 < lam) ⊢ (RH.Thesis.Golden.archEnergy fun w => g (w / lam)) = lam * ∫ (u : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g u ^ 2 * RH.Thesis.archKernel (u / lam)
+RH.SheetSwap.sheets_brandt167 ::  ⊢ RH.SheetSwap.SheetPair RH.SheetSwap.sigmaMat RH.SheetSwap.Xb ∧ (RH.SheetSwap.E RH.SheetSwap.r5 RH.SheetSwap.Xb).trace = 1 ∧ (RH.SheetSwap.E (-RH.SheetSwap.r5) RH.SheetSwap.Xb).trace = 1 ∧ (∀ (w : Fin 2 → RH.SheetSwap.K5), RH.SheetSwap.Bk.mulVec (RH.SheetSwap.i
+RH.Connect.OrderLadder.pow_six_of :: (h : x * x = t • x - d • 1) ⊢ x ^ 6 = (t ^ 5 - 4 * d * t ^ 3 + 3 * d ^ 2 * t) • x - (d * (t ^ 4 - 3 * d * t ^ 2 + d ^ 2)) • 1
+RH.Thesis.Ricci.FLTAtkinLehner.exists_coordinates :: (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ ↑Λ = ⊤) ⊢ ∃ ι x φ, ∀ (z : D), z ∈ Λ ↔ ∀ (i : ι), ∃ n, (φ i) z = ↑n
+RH.Thesis.FLT167.veluQuotient2_j_count_unconditional :: (i : Fin 15) (j : Fin 15) ⊢ ∃ W, ∃ (x : W.IsElliptic), ∃ P, W.j = RH.Thesis.FLT167.ssJ i ∧ Function.Injective P ∧ (∀ (l : Fin 3), W.toAffine.Equation (P l).1 (P l).2) ∧ (∀ (l : Fin 3), W.veluGy (P l).1 (P l).2 = 0) ∧ ∃ (hΔ : ∀ (l : Fin 3), (W.veluQuotient2 (P l).1 (P l).2).Δ ≠ 0), ↑{l | 
+RH.SheetSwap.sigmaMat_castZ :: (M : Matrix n n ℤ) ⊢ RH.SheetSwap.sigmaMat (RH.SheetSwap.castZ M) = RH.SheetSwap.castZ M
+RH.Euler23.ramanujan_of_ok :: (h : RH.Euler23.ramanujanOK q v = true) (s : ℝ) (hs : s ^ 2 = 5) ⊢ ((2 * ↑v.1 - ↑v.2 + ↑v.2 * s) / 2) ^ 2 ≤ 4 * ↑q
+RH.Connect.CoxeterFrobenius.ladder_first_ten ::  ⊢ List.map (fun ap => decide (ap.1 ^ 2 = 0 ∨ ap.1 ^ 2 = ap.2 ∨ ap.1 ^ 2 = 2 * ap.2 ∨ ap.1 ^ 2 = 3 * ap.2)) (RH.Connect.CoxeterFrobenius.aE197.zip RH.Connect.CoxeterFrobenius.coxeterPrimes) = [true, true, true, false, false, false, false, false, false, false] ∧ (
+RH.Thesis.PackingE8.e8RootsDbl_card ::  ⊢ RH.Thesis.PackingE8.e8RootsDbl.card = 240
+RH.Connect.OrderLadder.isSquare_five_iff_mod_five :: (h5 : 5 < p) ⊢ IsSquare 5 ↔ p % 5 = 1 ∨ p % 5 = 4
+RH.Thesis.FLT167.brandt167_frob_invariant :: (i : Fin 15) (j : Fin 15) ⊢ RH.Thesis.Ramanujan167.brandt167 (RH.Thesis.Ramanujan167.frob167 i) (RH.Thesis.Ramanujan167.frob167 j) = RH.Thesis.Ramanujan167.brandt167 i j
+Thermo47.inv_add_inj :: (ht : 1 < t) (hs : 1 < s) (h : t + t⁻¹ = s + s⁻¹) ⊢ t = s
+RH.Thesis.Fib.primeComb_dilate :: (h : ℝ → ℝ) (hl : 0 < lam) (y : ℝ) ⊢ (RH.Thesis.primeComb y fun w => h (w / lam)) = lam * RH.Thesis.Fib.combAt lam y h
+RH.SheetSwap.brandt167_eq ::  ⊢ RH.Thesis.GoldenFive.brandt167 = RH.Thesis.Ramanujan167.brandt167
+RH.MonsterFlip.primes_minusOne_mod24 ::  ⊢ {p ∈ Finset.range 168 | p % 24 = 23 ∧ Nat.Prime p} = {23, 47, 71, 167}
+Thermo47.T_sq :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hp : ℓ.Coprime p) ⊢ B.T ℓ * B.T ℓ = B.T (ℓ ^ 2) + ↑ℓ • 1
+Thermo47.mem_box :: (N : ℕ) (a : ℤ) (b : ℤ) (c : ℤ) ⊢ (a, b, c) ∈ Thermo47.box N ↔ 0 ≤ a ∧ a ≤ ↑N ∧ -↑N ≤ b ∧ b ≤ ↑N ∧ 0 ≤ c ∧ c ≤ ↑N
+RH.E8Hodge.e8_unimodular ::  ⊢ CartanMatrix.E₈.det = 1 ∧ RH.E8Hodge.C8.det = 1
+RH.Thesis.FLT167.frob167_fixed_iff :: (r : Fin 15) ⊢ RH.Thesis.Ramanujan167.frob167 r = r ↔ (RH.Thesis.FLT167.ssJ r).im = 0
+RH.Ruelle.Brandt167.isingWeight_compl :: (n : ℕ) (J : Fin n → Fin n → ℝ) (hJ_symm : ∀ (i j : Fin n), J i j = J j i) (β : ℝ) (S : Finset (Fin n)) ⊢ RH.Ruelle.Brandt167.isingWeight n J β (Finset.univ \ S) = RH.Ruelle.Brandt167.isingWeight n J β S
+Thermo47.forty_seven_not_sigma :: (n : ℕ) ⊢ (ArithmeticFunction.sigma 1) n ≠ 47
+Thermo47.cuboct_card ::  ⊢ Thermo47.cuboct.card = 12
+RH.Connect.OrderLadder.icosian5_nrd ::  ⊢ RH.Connect.OrderLadder.qnrd (-1) (-1) RH.Connect.OrderLadder.icosian5 = 1
+Thermo47.layer_tables_8 ::  ⊢ (Thermo47.layer 8 4).card = 3 ∧ (Thermo47.layer 8 0).card = 6 ∧ (Thermo47.layer 8 (-4)).card = 3
+RH.BornFloor.BrandtLevel.ward :: (self : RH.BornFloor.BrandtLevel) ⊢ (self.Tm 2).mulVec self.photonVec = self.qp1 • self.photonVec
+RH.BornPhoton.window_integrable_exp :: (hg : RH.Thesis.IsWindow x g) ⊢ MeasureTheory.Integrable (fun w => g w * Real.exp (-w / 2)) MeasureTheory.volume
+Thermo47.lcm_general :: (a : ℕ) (b : ℕ) (h : a.Coprime b) ⊢ a.lcm b = a * b
+RH.SheetSwap.companions ::  ⊢ RH.SheetSwap.comp (RH.SheetSwap.lam RH.SheetSwap.r5) ^ 5 = 1 ∧ RH.SheetSwap.comp (RH.SheetSwap.lam (-RH.SheetSwap.r5)) ^ 5 = 1 ∧ RH.SheetSwap.sigmaMat (RH.SheetSwap.comp (RH.SheetSwap.lam RH.SheetSwap.r5)) = RH.SheetSwap.comp (RH.SheetSwap.lam (-RH.SheetSwap.r
+RH.WalkCounts.foldl_newtonStep :: (M : Matrix (Fin n) (Fin n) ℚ) (j : ℕ) (hj : j ≤ n) ⊢ List.foldl (RH.WalkCounts.newtonStep (RH.WalkCounts.traces M)) [1] (List.range j) = RH.WalkCounts.esymList M j
+Thermo47.commensurable_iff_rational :: (t : ℝ) ⊢ (∃ c, c ≠ 0 ∧ ∃ a b, c = ↑a ∧ c * t = ↑b) ↔ ∃ q, ↑q = t
+RH.BrandtProbe.brandt_rows_zeroFree_iff :: (hL2 : T.L 2 ≠ 0) (Bk : (k : ℕ) → RH.BrandtTower (pk k)) (Fk : (k : ℕ) → RH.BrandtProbe.RowFamily (Bk k) T.toTarget) (Dk : (k : ℕ) → RH.BrandtProbe.Du ⊢ ∃ levels, (∀ (k : ℕ), (levels k).c = 6 ∧ (levels k).N = (Fk k).N ∧ (levels k).q = (Dk k).q ∧ ∀ (n : ℕ), (levels k).coeff n = (Fk k).coeff (Fk k).principal n) ∧ ((∀ (s : ℂ), θ < s.re → T.L s ≠ 0) ↔ ∀ K ⊆ {s | θ < s.re}, IsCompact K → ∀ᶠ (k : ℕ) in Filter.atTop,
+RH.KreinLanger.ham_cusp_bounds :: (B : RH.BrandtTower p) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (w : Fin B.H → ℂ) (hw : B.ip (RH.BrandtTower.photon B.H) w = 0) ⊢ (√↑ℓ - 1) ^ 2 * ‖B.toE w‖ ^ 2 ≤ (B.ip w ((RH.KreinLanger.ham B ℓ).mulVec w)).re ∧ (B.ip w ((RH.KreinLanger.ham B ℓ).mulVec w)).re ≤ (√↑ℓ + 1) ^ 2 * ‖B.toE w‖ ^ 2
+Thermo47.ico_inner_irrational ::  ⊢ Irrational Real.goldenRatio
+RH.Thesis.GoldenNotEventually.abs_integral_cos_le_two :: (hb : b ≠ 0) (α : ℝ) (β : ℝ) ⊢ |∫ (τ : ℝ) in α..β, Real.cos (τ * b)| ≤ 2 / |b|
+RH.Connect.OrderLadder.companion_trace :: (t : K) ⊢ (RH.Connect.OrderLadder.companion t).trace = t
+Thermo47.eunit_iff :: (z : ℤ × ℤ) ⊢ (∃ w, Thermo47.emul z w = (1, 0)) ↔ Thermo47.enorm z = 1
+RH.Connect.OrderLadder.matrix_mul_self :: (M : Matrix (Fin 2) (Fin 2) K) ⊢ M * M = M.trace • M - M.det • 1
+RH.YMDictionary.photon_decomp :: (B : RH.BrandtTower p) (hH : 0 < B.H) (w : Fin B.H → ℂ) ⊢ ∃ c w', w = c • RH.BrandtTower.photon B.H + w' ∧ B.ip (RH.BrandtTower.photon B.H) w' = 0
+RH.Golden.golden_ne_zero_of_one_le_re :: (s : ℂ) (hs : 1 ≤ s.re) ⊢ riemannZeta s * DirichletCharacter.LFunction RH.Golden.chi5 s ≠ 0
+RH.E8Hodge.e8_posDef ::  ⊢ RH.E8Hodge.C8.PosDef
+RH.KreinLanger.ham_photon :: (B : RH.BrandtTower p) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) ⊢ (RH.KreinLanger.ham B ℓ).mulVec (RH.BrandtTower.photon B.H) = 0
+RH.LadderRing.split_off_discriminant :: (a : ℕ) (b : ℕ) (k : ℤ) (h : ↑a * 4 + ↑b * 6 = k) (f : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range k) ⊢ ∃ g, ∀ (z : UpperHalfPlane), f z = (PowerSeries.coeff 0) (UpperHalfPlane.qExpansion 1 ⇑f) * (RH.DLadder.thetaE8MF z ^ a * ModularForm.E₆ z ^ b) + ModularForm.discriminant z * g z
+RH.Golden.goldenRH [OPEN] ::  ⊢ RH.Golden.GoldenRH
+RH.SheetSwap.iotaK_add :: (v : Fin 2 → RH.SheetSwap.K5) (w : Fin 2 → RH.SheetSwap.K5) ⊢ RH.SheetSwap.iotaK (v + w) = RH.SheetSwap.iotaK v + RH.SheetSwap.iotaK w
+RH.Thesis.RicciBrandt167.brandt167_eq_framework ::  ⊢ RH.Thesis.Ramanujan167.brandt167 = RH.Thesis.Framework.Brandt.B167
+Thermo47.ico_slack ::  ⊢ 2 * Real.goldenRatio < Real.goldenRatio + 2
+RH.Thesis.GoldenKernel.combAt_eq_integral :: (g : ℝ → ℝ) (lam : ℝ) (y : ℝ) (hinv : ∀ (t : ℝ), RH.Thesis.autocorr g t = 1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * Real. ⊢ RH.Thesis.GoldenKernel.combAt lam y g = 1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Thesis.GoldenKernel.primeCos lam y τ
+RH.SheetSwap.sl2_order5_aux :: (A : Matrix (Fin 2) (Fin 2) F) (hdet : A.det = 1) (h5 : A ^ 5 = 1) ⊢ A + A ^ 4 = A.trace • 1
+Thermo47.redForms_neg4 ::  ⊢ (Thermo47.redForms (-4)).card = 1
+RH.LadderRing.qExpansion_E6_eq ::  ⊢ UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆ = (PowerSeries.map (Int.castRingHom ℂ)) RH.LadderRing.E6Z
+Thermo47.chebyshev_step_fails ::  ⊢ ↑(Thermo47.sigTwo 1) ^ 2 - 2 ≠ ↑(Thermo47.sigTwo 2)
+RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_eq_leftIdeal :: (hΛ : QuaternionAlgebra.IsOrder Λ) (hj : j ∈ Λ) (hN : RH.Thesis.Ricci.FLTAtkinLehner.Normalises Λ j) (p : ℕ) (hn : j.nrd = ↑p) (hdiv : ∀ y ∈ Λ, ∀ (k : ⊢ QuaternionAlgebra.normIdeal Λ p = RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal Λ j
+RH.KreinLanger.opM_toE :: (B : RH.BrandtTower p) (M : Matrix (Fin B.H) (Fin B.H) ℂ) (v : Fin B.H → ℂ) ⊢ (RH.KreinLanger.opM B M) (B.toE v) = B.toE (M.mulVec v)
+RH.SheetSwap.E_mul_neg :: (X : A) (hX : X * X = 1 - X) (t : K) (ht : t * t = 5) ⊢ RH.SheetSwap.E t X * RH.SheetSwap.E (-t) X = 0
+RH.GhostDigamma.archKernel_le_quad :: (τ : ℝ) ⊢ RH.Thesis.archKernel τ ≤ -0.62 + 182e-4 * τ ^ 2
+RH.DLadder.Low.d2_lines_of_rh :: (hRH : RiemannHypothesis) (hL : ∀ (ρ : ℂ), 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction RH.DLadder.Low.chiC ρ = 0 → ρ.re = 1 / 2) (h0 : 0 < s.re ⊢ s.re = 1
+RH.MonsterFlip.brandt23_eq_of_isoNbr ::  ⊢ RH.MonsterFlip.brandt23 = Matrix.of fun i j => ↑{l | RH.MonsterFlip.isoNbr23 i l = j}.card
+RH.SheetSwap.sig2_z5 ::  ⊢ RH.SheetSwap.sig2 RH.SheetSwap.z5 = RH.SheetSwap.z5 ^ 2
+RH.Connect.OrderLadder.quat_golden_of_order_five :: (a : K) (b : K) (x : QuaternionAlgebra K a 0 b) (hn : RH.Connect.OrderLadder.qnrd a b x = 1) (h5 : x ^ 5 = 1) (h1 : x ≠ 1) ⊢ RH.Connect.OrderLadder.qtrd a b x ^ 2 + RH.Connect.OrderLadder.qtrd a b x - 1 = 0
+Thermo47.sigma_two_pow :: (e : ℕ) ⊢ (ArithmeticFunction.sigma 1) (2 ^ e) + 1 = 2 ^ (e + 1)
+RH.Euler23.golden_ramanujan :: (q : ℕ) (_ : q ∈ Finset.range 101) (_ : Nat.Prime q) (s : ℝ) (_ : s ^ 2 = 5) ⊢ ((2 * ↑(RH.Euler23.a q).1 - ↑(RH.Euler23.a q).2 + ↑(RH.Euler23.a q).2 * s) / 2) ^ 2 ≤ 4 * ↑q
+RH.Thesis.PackingMass.eichler167 ::  ⊢ ∑ i, 1 / ↑(RH.Thesis.PackingMass.aut167 i) = (167 - 1) / 24
+RH.Thesis.GoldenFive.order_five_golden ::  ⊢ (∀ {K : Type u_1} [inst : Field K] (A : Matrix (Fin 2) (Fin 2) K), A.det = 1 → A ^ 5 = 1 → A ≠ 1 → A.trace ^ 2 + A.trace - 1 = 0) ∧ RH.Thesis.GoldenFive.goldE8 * RH.Thesis.GoldenFive.goldE8 + RH.Thesis.GoldenFive.goldE8 - 1 = 0 ∧ (RH.Thesis.GoldenFive.brandt16
+RH.MonsterFlip.twelve28_eq ::  ⊢ 1728 = 3
+RH.Connect.BrandtGolden.goldBlock_golden ::  ⊢ RH.Connect.BrandtGolden.goldBlock * RH.Connect.BrandtGolden.goldBlock + RH.Connect.BrandtGolden.goldBlock - 1 = 0
+RH.BornFloor.BrandtLevel.Tm_hermitian :: (self : RH.BornFloor.BrandtLevel) (m : ℕ) ⊢ (self.Tm m).IsHermitian
+Thermo47.cheb3_eq_lucas :: (k : ℕ) ⊢ Thermo47.cheb 3 k = Thermo47.lucas (2 ^ (k + 1))
+RH.Thesis.Ricci.CMOrders.memO1_zero :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO1 0
+RH.E8Hodge.height_int :: (v : Fin 8 → ℤ) ⊢ -(RH.E8Hodge.latB (RH.E8Hodge.ι8 fun i => ↑(v i))) (RH.E8Hodge.ι8 fun i => ↑(v i)) = ↑(v ⬝ᵥ CartanMatrix.E₈.mulVec v)
+RH.Connect.CoxeterFrobenius.traces_first_ten ::  ⊢ [RH.Connect.CoxeterFrobenius.aP 2, RH.Connect.CoxeterFrobenius.aP 3, RH.Connect.CoxeterFrobenius.aP 5, RH.Connect.CoxeterFrobenius.aP 7, RH.Connect.CoxeterFrobenius.aP 11, RH.Connect.CoxeterFrobenius.aP 13, RH.Connect.CoxeterFrobenius.aP 17, RH.Connect.Coxeter
+RH.Thesis.Ramanujan167.brandt167_selfAdjoint ::  ⊢ Matrix.diagonal RH.Thesis.Ramanujan167.mass167 * RH.Thesis.Ramanujan167.brandt167 = (Matrix.diagonal RH.Thesis.Ramanujan167.mass167 * RH.Thesis.Ramanujan167.brandt167).transpose
+RH.Thesis.Ricci.CMOrders.jB_mem_Lam1 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.jB m ∈ RH.Thesis.Ricci.CMOrders.Lam1 m
+RH.YMDictionary.gap_pos :: (hℓ : Nat.Prime ℓ) ⊢ 0 < (√↑ℓ - 1) ^ 2
+RH.DLadder.Four.jacobi_four_squares :: (n : ℕ) (hn : 0 < n) ⊢ Nat.card { v // v.1 ^ 2 + v.2.1 ^ 2 + v.2.2.1 ^ 2 + v.2.2.2 ^ 2 = ↑n } = 8 * ∑ d ∈ n.divisors with ¬4 ∣ d, d
+RH.KreinLanger.ham_mulVec :: (B : RH.BrandtTower p) (ℓ : ℕ) (u : Fin B.H → ℂ) ⊢ (RH.KreinLanger.ham B ℓ).mulVec u = (↑ℓ + 1) • u - (B.T ℓ).mulVec u
+RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq :: (z : UpperHalfPlane) ⊢ ModularForm.discriminant z = (RH.DLadder.thetaE8MF z ^ 3 - ModularForm.E₆ z ^ 2) / 1728
+RH.SheetSwap.E_add_neg :: (t : K) (X : A) ⊢ RH.SheetSwap.E t X + RH.SheetSwap.E (-t) X = 1
+RH.YMDictionary.ip_self_re_pos :: (B : RH.BrandtTower p) (hw : w ≠ 0) ⊢ 0 < (B.ip w w).re
+RH.SheetSwap.Bplane_trace ::  ⊢ RH.SheetSwap.Bplane.trace = -1
+RH.Ruelle.Brandt167.J167_le_one :: (i : Fin 15) (j : Fin 15) ⊢ RH.Ruelle.Brandt167.J167 i j ≤ 1
+RH.SheetSwap.jK_mk :: (z : RH.SheetSwap.K5) ⊢ RH.SheetSwap.jK z = { re := ↑z.re, im := ↑z.im }
+RH.Thesis.GoldenNotEventually.diff_eq_sum :: (lam : ℝ) (x : ℝ) (y : ℝ) (τ : ℝ) ⊢ RH.Thesis.GoldenNotEventually.primeCos 1 x τ - RH.Thesis.GoldenNotEventually.primeCos lam y τ = ∑ j ∈ RH.Thesis.GoldenNotEventually.idx ⌊x⌋₊ ⌊y⌋₊, RH.Thesis.GoldenNotEventually.cc j * Real.cos (τ * RH.Thesis.GoldenNotEventually.aa lam j)
+RH.Connect.OrderLadder.galoisImage_cases_Q_golden :: (E : WeierstrassCurve ℚ) (ℓ : ℕ) (hℓ2 : ℓ ≠ 2) ⊢ Group.IsSolvable ↥(RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ E ℓ)) ∨ RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ E ℓ) = ⊤ ∨ Nonempty (↥(RH.Wiring.specialProjImage (RH.Wiring.galoisRepQ E ℓ)) ≃* ↥(alternatingGroup (Fin 5))) ∧ (∃ t, t ^ 2 + t - 1 = 0
+RH.Euler23.O19_block_reduce :: (x : ℤ) (y : ℤ) ⊢ 36 * (-3 * x - 5 * y) ^ 2 + 115 * (-3 * x - 5 * y) * (2 * x + 3 * y) + 92 * (2 * x + 3 * y) ^ 2 = RH.Euler23.C x y ∧ !![-3, -5; 2, 3].det = 1
+RH.Thesis.PackingMass.mass_aut41 :: (i : Fin 4) ⊢ RH.Thesis.PackingMass.mass41 i * ↑(RH.Thesis.PackingMass.aut41 i) = 12
+RH.Thesis.Ricci.deg4_disc :: (t : ℤ) (h : t ^ 2 < 16) ⊢ t ^ 2 - 16 ∈ {-16, -15, -12, -7}
+RH.Connect.BrandtCharpoly.trace_B ::  ⊢ RH.Connect.BrandtCharpoly.brandt167.trace = 4
+RH.BrandtProbe.Window.inverse_window_bound_poly :: (ha : a * a' = 1) (hC : 0 ≤ C) (hbound : ∀ (n : ℕ), ‖a n‖ ≤ C * ↑n ^ k) (hm : 0 < m) (h1 : m ≤ ‖a 1‖) ⊢ ∃ K C', 0 ≤ C' ∧ ∀ (n : ℕ), ‖a' n‖ ≤ C' * ↑n ^ K
+RH.E8Hodge.lattice_hodgeHyp ::  ⊢ RH.WeilCS.HodgeHyp RH.E8Hodge.latB RH.E8Hodge.Hcls
+RH.KreinLanger.kernel_posSemidef :: (B : RH.BrandtTower p) (U : ℝ → (Fin B.H → ℂ) →ₗ[ℂ] Fin B.H → ℂ) (e₀ : Fin B.H → ℂ) (t : Fin m → ℝ) ⊢ (RH.KreinLanger.kernelMatIp B U e₀ t).PosSemidef
+RH.Thesis.Ricci.LevelInv.levelHecke_transpose :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) ⊢ (CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q')).transpose = CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q')
+Thermo47.integral_points :: (t : ℤ) (h0 : 0 ≤ t) (h1 : t ≤ 1) ⊢ t = 0 ∧ t ^ 2 - 4 = -4 ∨ t = 1 ∧ t ^ 2 - 4 = -3
+RH.Euler23.golden_table ::  ⊢ RH.Euler23.goldenList = RH.Euler23.goldenLit ∧ ∀ n ∈ Finset.range 101, 4 ∣ RH.Euler23.conv RH.Euler23.rPL RH.Euler23.rPL n - RH.Euler23.conv RH.Euler23.rCL RH.Euler23.rCL n ∧ 4 ∣ RH.Euler23.conv RH.Euler23.rPL RH.Euler23.rPL n - 2 * RH.Euler23.conv RH.Euler23.
+RH.KreinLanger.ham_comm_T :: (B : RH.BrandtTower p) (ℓ : ℕ) (hℓ : Nat.Prime ℓ) (hℓp : ℓ.Coprime p) (n : ℕ) (hn : 0 < n) ⊢ Commute (RH.KreinLanger.ham B ℓ) (B.T n)
+RH.SheetSwap.lam_add_neg :: (t : K) ⊢ RH.SheetSwap.lam t + RH.SheetSwap.lam (-t) = -1
+RH.SheetSwap.sigmaV_iotaK :: (v : Fin 2 → RH.SheetSwap.K5) ⊢ RH.SheetSwap.sigmaV (RH.SheetSwap.iotaK v) = RH.SheetSwap.iotaK (RH.SheetSwap.sigmaV v)
+RH.Connect.BrandtGolden.brandt_golden_poly_gold2 ::  ⊢ (RH.Connect.BrandtGolden.brandt167 * RH.Connect.BrandtGolden.brandt167 + RH.Connect.BrandtGolden.brandt167 - 1).mulVec RH.Connect.BrandtGolden.gold2 = 0
+RH.BrandtJoins.c19_poly :: (i : Fin 2) (k : Fin 2) ⊢ ∑ j, RH.FillM8.c19.B i j * RH.FillM8.c19.B j k - 3 * RH.FillM8.c19.B i k = 0
+RH.LadderRing.qExpansion_leech_coeff :: (n : ℕ) ⊢ (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑RH.LadderRing.leechForm) = ↑(RH.LadderRing.cube4 n) - 720 * (↑(RH.LadderRing.cube4 n - RH.LadderRing.sq6 n) / 1728)
+RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one :: (hq' : Nat.Prime q') (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b q') (hS : QuaternionAlgebra.IsEichlerOrder S N) ⊢ ((CerednikDrinfeld.classSetHeckeMatrix S.finiteIdeleStabilizer (QuaternionAlgebra.primeHeckeSet S q')).mulVec fun x => 1) = fun x => 1
+RH.MonsterFlip.fibrePoly_phiTwo_ssJ23 :: (i : Fin 3) ⊢ ModularCurve.fibrePoly ModularCurve.phiTwo (RH.MonsterFlip.ssJ23 i) = ∏ j, (Polynomial.X - Polynomial.C (RH.MonsterFlip.ssJ23 j)) ^ (RH.MonsterFlip.brandt23 i j).toNat
+RH.SheetSwap.imageSum_eq_U :: (x : ℝ) ⊢ RH.SheetSwap.GD.imageSum 5 x = 4 / 5 * RH.SheetSwap.Uf x
+RH.SheetSwap.E_map :: (τ : K →+* K') (F : A →+* A') (hF : ∀ (c : K) (a : A), F (c • a) = τ c • F a) (X : A) (t : K) ⊢ F (RH.SheetSwap.E t X) = RH.SheetSwap.E (τ t) (F X)
+RH.Thesis.GoldenHighFreq.no_positive_floor :: (s : Finset ℕ) (c : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ n ∈ s, 0 < a n) (hε : 0 < ε) ⊢ ¬∀ (τ : ℝ), τ₁ ≤ τ → ε ≤ ∑ n ∈ s, c n * Real.cos (τ * a n)
+RH.KreinLanger.kernelMat_stationary :: (B : RH.BrandtTower p) (ℓ : ℕ) (U : ℝ → (Fin B.H → ℂ) →ₗ[ℂ] Fin B.H → ℂ) (hiso : ∀ (s : ℝ) (u v : Fin B.H → ℂ), B.pen ℓ ((U s) u) ((U s) v) = B.pen ℓ  ⊢ RH.KreinLanger.kernelMat B ℓ U e₀ t i j = B.pen ℓ e₀ ((U (t j - t i)) e₀)
+RH.Thesis.Ricci.CMOrders.memO0_e0 :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO0 (RH.Thesis.Ricci.CMOrders.e0 m)
+Thermo47.electron_short ::  ⊢ 428 = 429 - 1 ∧ 428 = 4 * 107
+Thermo47.theta_D3_odd ::  ⊢ (Thermo47.D3shell 1).card = 0 ∧ (Thermo47.D3shell 3).card = 0 ∧ (Thermo47.D3shell 5).card = 0
+Thermo47.orbit_forms_in_Q_sqrt5 ::  ⊢ 3 ^ 2 - 4 = 5 * 1 ^ 2 ∧ 7 ^ 2 - 4 = 5 * 3 ^ 2 ∧ 47 ^ 2 - 4 = 5 * 21 ^ 2 ∧ 2207 ^ 2 - 4 = 5 * 987 ^ 2
+RH.Thesis.Ricci.odd_preserved :: (W : E →ₗ[𝕜] E) (U : E →ₗ[𝕜] E) (hc : W ∘ₗ U = U ∘ₗ W) (hu : W u = -u) ⊢ W (U u) = -U u
+RH.MonsterFlip.brandt23_photon ::  ⊢ (RH.MonsterFlip.brandt23.mulVec fun x => 1) = fun x => 3
+RH.Connect.BrandtGolden.two_inert ::  ⊢ ¬∃ t, t ^ 2 + t - 1 = 0
+RH.Thesis.RicciBrandt167.ricci_gap_eigen :: (v : Fin 15 → ℝ) (l : ℝ) (hv : RH.Thesis.RicciBrandt167.Bℝ.mulVec v = l • v) (hperp : (fun i => ↑(RH.Thesis.Ramanujan167.mass167 i)) ⬝ᵥ v = 0) (hne :  ⊢ 3 - 2 * √2 ≤ 3 - l ∧ 0 < 3 - 2 * √2 ∧ |l| ≤ 2 * √2
+RH.KreinLanger.windowPositive_of_eichlerRealisation :: (B : RH.BrandtTower p) (a : ArithmeticFunction ℂ) (a' : ArithmeticFunction ℂ) (k : ℝ → ℝ) (N : ℕ) (Q : (ℝ → ℝ) → (ℝ → ℝ) → ℂ) (hQ : RH.KreinLanger.Eic ⊢ RH.WeilWindow.WindowPositive a a' k N
+RH.MonsterFlip.brandt23_selfAdjoint ::  ⊢ Matrix.diagonal RH.MonsterFlip.mass23 * RH.MonsterFlip.brandt23 = (Matrix.diagonal RH.MonsterFlip.mass23 * RH.MonsterFlip.brandt23).transpose
+Thermo47.theta_A2_3 ::  ⊢ (Thermo47.A2shell 3).card = 6
+RH.Thesis.GoldenHighFreq.abs_integral_cos_le :: (ha : 0 < a) (T : ℝ) ⊢ |∫ (τ : ℝ) in 0..T, Real.cos (τ * a)| ≤ 1 / a
+RH.Hum167.rational_cubic_residue_167 :: (x : ZMod 167) (hx : x ≠ 0) ⊢ x ^ ((167 ^ 2 - 1) / 3) = 1
+RH.BornFloor.born_tower_floor :: (hq : ∀ᶠ (N : ℕ) in Filter.atTop, 1 < (bl N).qp1) (h : Filter.Tendsto (fun N => RH.BornFloor.bornWitness (bl N) g) Filter.atTop (nhds L)) ⊢ 2 * (∫ (w : ℝ), g w) ^ 2 ≤ L
+RH.Thesis.FLT167.brandt167_eq_card_isoNbr :: (i : Fin 15) (j : Fin 15) ⊢ RH.Thesis.Ramanujan167.brandt167 i j = ↑{l | RH.Thesis.FLT167.isoNbr i l = j}.card
+RH.BornFloor.photon_eigenvalue :: (bl : RH.BornFloor.BrandtLevel) ⊢ ∃ i, ⋯.eigenvalues i = bl.qp1
+RH.SheetSwap.iotaK_smul :: (c : RH.SheetSwap.K5) (v : Fin 2 → RH.SheetSwap.K5) ⊢ RH.SheetSwap.iotaK (c • v) = c • RH.SheetSwap.iotaK v
+RH.Thesis.Ricci.golden_resolvent_share :: (β : ℝ) (h : β ^ 2 + β - 1 ≠ 0) ⊢ -Real.goldenRatio / (β - -Real.goldenRatio) + -Real.goldenConj / (β - -Real.goldenConj) = (2 - β) / (β ^ 2 + β - 1)
+Thermo47.Pop_eq :: (B : RH.BrandtTower p) (hℓ : Nat.Prime ℓ) (hp : ℓ.Coprime p) (k : ℕ) ⊢ Thermo47.Pop B ℓ (k + 2) = B.T (ℓ ^ (k + 2)) - ↑ℓ • B.T (ℓ ^ k)
+RH.SheetSwap.brandt167_iota :: (v : Fin 2 → ℤ) ⊢ RH.Thesis.GoldenFive.brandt167.mulVec (RH.SheetSwap.iota v) = RH.SheetSwap.iota (RH.SheetSwap.Bplane.mulVec v)
+RH.SheetSwap.brandt167_gold1 ::  ⊢ RH.Thesis.GoldenFive.brandt167.mulVec RH.Thesis.GoldenFive.gold1 = -RH.Thesis.GoldenFive.gold2
+RH.KreinLanger.ham_comm_W :: (B : RH.BrandtTower p) (ℓ : ℕ) ⊢ Commute (RH.KreinLanger.ham B ℓ) (B.T p)
+RH.Thesis.Ricci.CMOrders.isOrder_Lam1 :: (m : ℤ) ⊢ QuaternionAlgebra.IsOrder (RH.Thesis.Ricci.CMOrders.Lam1 m)
+RH.Connect.OrderLadder.matrix_nonScalar_iff :: (M : Matrix (Fin 2) (Fin 2) K) ⊢ RH.Connect.OrderLadder.NonScalar M ↔ M 0 1 ≠ 0 ∨ M 1 0 ≠ 0 ∨ M 0 0 ≠ M 1 1
+RH.DLadder.Four.d4_lines_of_rh :: (hRH : RiemannHypothesis) (h0 : 0 < s.re) (h1 : s.re < 4) (h2 : s ≠ 2) (h3 : 4 ^ (1 - s / 2) ≠ 1) (hz : mellin (fun u => ↑(RH.DLadder.Four.P4reg u)) s ⊢ s.re = 1 ∨ s.re = 3
+RH.SheetSwap.rho_add_star :: (x : ℝ) ⊢ RH.SheetSwap.rho x + star (RH.SheetSwap.rho x) = { re := 4 / 5 * RH.SheetSwap.Uf x, im := 0 }
+RH.Thesis.Ricci.CMOrders.jB_mem :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.memO1 (RH.Thesis.Ricci.CMOrders.jB m)
+RH.SheetSwap.E_mul_X :: (X : A) (hX : X * X = 1 - X) (t : K) (ht : t * t = 5) ⊢ RH.SheetSwap.E t X * X = RH.SheetSwap.lam t • RH.SheetSwap.E t X
+Thermo47.theta_A2_9 ::  ⊢ (Thermo47.A2shell 9).card = 6
+RH.Connect.OrderLadder.icosian5_pow_five ::  ⊢ RH.Connect.OrderLadder.icosian5 ^ 5 = 1
+RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox :: (hz : z ∈ Λ) ⊢ z ⊗ₜ[ℚ] 1 ∈ Λ.finiteAdeleBox
+RH.Connect.OrderLadder.no_order_five_quaternion_Q :: (a : ℚ) (b : ℚ) (x : QuaternionAlgebra ℚ a 0 b) (hn : x.nrd = 1) (h5 : x ^ 5 = 1) ⊢ x = 1
+RH.Connect.CoxeterFrobenius.points_167 ::  ⊢ RH.Connect.CoxeterFrobenius.numPoints 167 = 156
+RH.Connect.OrderLadder.omega0_rung_three :: (m : ℤ) ⊢ RH.Thesis.Ricci.CMOrders.omega0 m ^ 3 = 1 ∧ RH.Thesis.Ricci.CMOrders.omega0 m ≠ 1 ∧ QuaternionAlgebra.trd (RH.Thesis.Ricci.CMOrders.omega0 m) = -1
+RH.LadderRing.portE4_apply :: (z : UpperHalfPlane) ⊢ RH.LadderRing.portE4 z = ModularForm.E₄ z
+Thermo47.enorm_nonneg :: (z : ℤ × ℤ) ⊢ 0 ≤ Thermo47.enorm z
+RH.Euler23.golden_hecke :: (q : ℕ) (_ : q ∈ Finset.range 101) (e : ℕ) (_ : e ∈ Finset.range 8) (_ : Nat.Prime q) (_ : q ≠ 23) (_ : 2 ≤ e) (_ : q ^ e ≤ 100) ⊢ RH.Euler23.a (q ^ e) = ((RH.Euler23.mulG (RH.Euler23.a q) (RH.Euler23.a (q ^ (e - 1)))).1 - ↑q * (RH.Euler23.a (q ^ (e - 2))).1, (RH.Euler23.mulG (RH.Euler23.a q) (RH.Euler23.a (q ^ (e - 1)))).2 - ↑q * (RH.Euler23.a (q ^ (e - 2))).2)
+Thermo47.redForms_neg4_eq ::  ⊢ Thermo47.redForms (-4) = {(1, 0, 1)}
+RH.MonsterFlip.brandt23_golden ::  ⊢ RH.MonsterFlip.brandt23 * RH.MonsterFlip.brandt23 + RH.MonsterFlip.brandt23 - 1 = Matrix.of fun x j => RH.MonsterFlip.mass23 j
+RH.Thesis.PackingMass.eichler41 ::  ⊢ ∑ i, 1 / ↑(RH.Thesis.PackingMass.aut41 i) = (41 - 1) / 24
+RH.Thesis.Fib.isWindow_shrink :: (hx : 1 < x) (hg : RH.Thesis.IsWindow (x ^ Real.goldenRatio) g) ⊢ RH.Thesis.IsWindow x fun w => g (Real.goldenRatio * w)
+RH.SheetSwap.imageSum_eq_ev_trace :: (x : ℝ) ⊢ RH.SheetSwap.GD.imageSum 5 x = RH.SheetSwap.evR (RH.SheetSwap.rho x + star (RH.SheetSwap.rho x))
