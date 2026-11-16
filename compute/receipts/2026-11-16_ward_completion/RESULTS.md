@@ -1,14 +1,15 @@
 # ward_completion — results
 
-**VERDICT: INCONCLUSIVE by the rule** (C2 and C3 fail). H1 NEG, H2 NEG. What it shows:
+**VERDICT: INCONCLUSIVE by the rule** (C2 and C3 fail; C2 was a wrong control, C3 a tolerance below its own truncation). H1 NEG, H2 NEG. What it shows:
 
-1. **The Ward term is not a far completion (C2).** On the critical line the Ward counterterm adds
-   `W(x, τ) = 2√x (½ cos τL + τ sin τL)/(¼ + τ²)` to the level kernel (C1: equal to the numerical derivative of `−E₁((s−1)L)`
-   to `10⁻¹²`). Paired with a window's `ĝ²` it does not vanish: `(1/π)∫ĝ²W = 0.609` at `x = 3` and `1.951` at `x = 7`, 80% and
-   71% of `(1/π)∫ĝ²|W|`. Reason (after the run): `e^{−iτL}/(½ − iτ) = ∫_{−L}^{∞} e^{−(v+L)/2} e^{iτv} dv`, the transform of a
-   decaying exponential starting at `−L`, which overlaps the windows' range `[−L, L]`; the form "supported beyond `L`" holds
-   only on `Re s > 1` (the growing `e^{u/2}` on `u ≥ L`) and does not continue to the line as a kernel. So adding `W` changes
-   the Weil form on windows: it is not a completion in the sense of `WeilMagicP` (frequencies beyond `log x`).
+1. **Corrected after the run (Tom: "you made a mistake or a bad assumption"): the Ward term is an admissible completion,
+   and it is the photon.** C2 was a wrong control: its window `cos²(πw/L)` has a pole moment, while `PFLevel` asks only for
+   photon-free windows. Exactly, `W(x, τ) = 2√x(½cos τL + τ sin τL)/(¼ + τ²) = 2∫_{−L}^{∞} e^{−v/2} cos(τv) dv
+   = 2·photonK(L, τ) + 2∫_{L}^{∞} e^{−v/2} cos(τv) dv` (`data/posthoc.json`: error `≤ 4·10⁻¹⁵` at `x = 3, 7, 10`): the photon
+   kernel at weight 2 plus a tail supported beyond `log x`. Its pairing with a window is the product of the window's two pole
+   moments (C2's `0.609` is that, `2 × 0.3047`), and on a photon-free window it is `10⁻¹⁷` of its absolute pairing
+   (`wc_posthoc.py`, `g = cos² − β cos⁶`, pole moment `0`). So the Ward counterterm is admissible on the windows `PFLevel` uses,
+   and it adds nothing the free photon weight `c` does not already have, except a far tail. (C1 PASS `≤ 7·10⁻¹³`.)
 2. **Even admitted, it does not make the kernel nonnegative (H1, H2).**
 
 | `x` | `min Ex` | `min (Ex + W)` | best `c`, `min (Ex + W + c·photonK)` at `τ` | without `W`: best `c`, min | grid fraction negative |
@@ -26,6 +27,7 @@
 3. Controls: C1 PASS (`≤ 7·10⁻¹³`), C4 PASS (`9·10⁻¹⁶`), C3 fails on its own truncation (`1.54·10⁻⁹` against `10⁻⁹`; the
    60-term tail at `p = 2` is `1.3·10⁻⁹`).
 
-So the completion `riemannHypothesis_of_grass_completions` needs must come from frequencies beyond `log x` proper (the
-certificates' cosines), not from the Ward factor; the Ward factor's role stays the mean-square convergence of
-`2026-11-14_ward_sections`, which is a different statement.
+So the Ward factor is the photon on the windows that matter, plus a tail beyond `log x`, and with it the kernel stays
+negative at every level tested: the completion `riemannHypothesis_of_grass_completions` needs must come from far frequencies
+that the Ward factor does not supply (a finite cosine sum, as the certificates use, or a tail that is not this one). The Ward
+factor's role stays the mean-square convergence of `2026-11-14_ward_sections`, a different statement.
