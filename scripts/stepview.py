@@ -126,6 +126,7 @@ def main():
   <div class="controls">
     <div class="ctl"><label for="sx">level x = <b id="sxv"></b>: the window listens for log x = <b id="sLv"></b></label><input id="sx" type="range" min="1.5" max="60" step="0.1" value="3.5"></div>
     <div class="ctl"><label for="st">aim the window's light at τ₀ = <b id="stv"></b></label><input id="st" type="range" min="0" max="60" step="0.05" value="14.1"></div>
+    <button class="btn" id="splay" type="button">Play: sweep the aim</button>
   </div>
   <div class="stats" id="sstats"></div>
   <div class="grid2">
@@ -134,6 +135,7 @@ def main():
     <div class="chart"><h4>In lag: the window against its own shift, and each orbit's bite</h4><div class="cap">Dashed: the overlap A(t)/A(0) of the window with itself shifted by t; it ends at t = log x (the plain line). Each prime power n ≤ x stands at its lag log n and takes 2 Λ(n)/√n · A(log n)/A(0) from the background: orange where it takes, green where it gives back. Grey marks are the orbits still out of earshot.</div><div id="s-comb"></div>
       <div class="legend"><span><i class="ln" style="color:var(--equiv)"></i>overlap A(t)/A(0)</span><span><i style="background:var(--open)"></i>orbit takes</span><span><i style="background:var(--sealed)"></i>orbit gives back</span><span><i style="background:var(--muted)"></i>out of earshot</span></div></div>
   </div>
+  <div class="chart" style="margin-bottom:14px"><h4>Ring the primes: the balance as the aim sweeps the frequencies</h4><div class="cap">W(g) / ‖g‖² for the same window aimed at each τ₀ in turn, at this level, from the primes alone. The dashed lines are ζ's zeros. Where the aim meets a zero the primes fall into the troughs of the window's wave and the balance rises; between zeros they sit on the crests and take almost all of it. Raise the level and the peaks sharpen onto the zeros. The dot is the window above; Play moves it.</div><div id="s-res"></div></div>
   <p class="note" style="margin:0 0 14px">The window drawn is one probe, not a Lean object: g = h/4 − h″ with h(w) = cos⁴(πw / log x) · cos(τ₀w) on |w| ≤ log x / 2,
   which is even, has no pole moment and is finitely smooth (<span class="mono">IsWindow</span> asks for smooth). Its numbers are computed in this page in
   float64; the zeros are found here from the Riemann–Siegel formula with one correction term and are good to about 0.01.</p>
@@ -393,7 +395,18 @@ const p10 = v => '1e' + Math.round(Math.log10(v));
         {color: 'var(--accent)', r: 4, pts: S.lock.filter(p => p[2]).map(p => [p[0], p[1], `level ${p[0]}<br>λ_PF = ${p[1].toExponential(3)} (photon_lock, resolved)`])},
         {color: 'var(--accent)', r: 4, open: true, pts: S.lock.filter(p => !p[2]).map(p => [p[0], p[1], `level ${p[0]}<br>λ_PF = ${p[1].toExponential(3)} (photon_lock, not resolved)`])}])});
   }
-  ['sx', 'st'].forEach(id => $(id).addEventListener('input', draw)); draw(); window.__zeros = ZEROS;
+  // ring the primes: the balance against the aim τ₀. The integrand is band-limited, so the τ grid of step 0.1 loses nothing against 0.02.
+  let RES = {x: null, pts: []}, rt = 0, run = 0;
+  function curve(){ const x = +$('sx').value, L = Math.log(x), n = Math.round(TMAX / 0.1), K = new Float64Array(n + 1), pts = []; for (let i = 0; i <= n; i++) K[i] = Kx(x, i * 0.1, AR[i * 5]);
+    for (let j = 0; j <= 240; j++){ const t0 = j * 0.25; let nu = 0, de = 0; for (let i = 0; i <= n; i++){ const g2 = (i ? 1 : 0.5) * ghat(i * 0.1, L, t0) ** 2; nu += g2 * K[i]; de += g2; } pts.push([t0, nu / de]); }
+    RES = {x, pts}; drawRes(); }
+  function drawRes(){ if (!RES.pts.length) return; const t0 = +$('st').value, ys = RES.pts.map(p => p[1]), lo = Math.min(0, ...ys), hi = Math.max(...ys) * 1.05, p = RES.pts[Math.min(240, Math.round(t0 / 0.25))];
+    plot($('s-res'), {w: 1100, h: 270, x: {min: 0, max: 60, label: 'τ₀: where the window is aimed'}, y: {min: lo, max: hi, label: 'the balance W(g) / ‖g‖²'}, aria: 'the balance against the aim of the window', hlines: [{y: 0, label: '', color: 'var(--muted)'}],
+      series: ZEROS.map(z => ({color: 'var(--live)', line: true, dash: true, r: 0, pts: [[z, lo], [z, hi]]})).concat([{color: 'var(--accent)', line: true, r: 0, pts: RES.pts}, {color: 'var(--open)', r: 6, pts: [[p[0], p[1], `aimed at τ₀ = ${p[0].toFixed(2)}<br>balance ${p[1].toPrecision(4)}`]]}])}); }
+  const drawAll = () => { draw(); if (RES.x !== +$('sx').value){ clearTimeout(rt); rt = setTimeout(curve, 140); } drawRes(); };
+  $('splay').addEventListener('click', () => { if (run){ cancelAnimationFrame(run); run = 0; $('splay').textContent = 'Play: sweep the aim'; return; } $('splay').textContent = 'Stop';
+    const step = () => { const e = $('st'), v = +e.value + 0.06; e.value = v > 60 ? 0 : v; drawAll(); run = requestAnimationFrame(step); }; run = requestAnimationFrame(step); });
+  ['sx', 'st'].forEach(id => $(id).addEventListener('input', drawAll)); drawAll(); window.__zeros = ZEROS;
 })();
 '''
 

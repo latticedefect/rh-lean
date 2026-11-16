@@ -660,18 +660,20 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   lattice vectors on shell n: 1 for the integers, r₂(n) for ℤ², r₄(n) for ℤ⁴, 240σ₃(n) for E8. The first steps wander. Later ones turn by less and less and wind
   into a spiral, and the centre of that spiral is the value of the lattice's sum at σ + it. A zero is a height t at which the spiral is centred on the starting
   point: every shell's phase has cancelled, and the lattice resonates. On each lattice's line this happens at the heights of ζ's zeros (for ℤ² also at those of
-  L(·, χ₄)). Move σ off the line and the walk passes home without landing. RH is the statement that it never lands off the line. Press Play and watch it come home.</p>
+  L(·, χ₄)). Move σ off the line and the walk passes home without landing. RH is the statement that it never lands off the line. Press Play and watch it come home.
+  Off the line there are two walks, this one and its mirror image on the other side of the line (pink). The functional equation ties them: one lands exactly when
+  the other does, so a zero off the line would be a pair. On the line the walk is its own mirror. Mirror swap carries one walk across the line into the other.</p>
   <div class="card facts" id="spin-facts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls">
     <div class="ctl" style="min-width:300px"><label>the lattice (dimension 1, 2, 4, 8)</label><span id="spinlat"><button class="btn on" data-l="0" type="button">integers</button> <button class="btn" data-l="1" type="button">ℤ²</button> <button class="btn" data-l="2" type="button">ℤ⁴</button> <button class="btn" data-l="3" type="button">E8</button></span></div>
     <div class="ctl"><label for="spt">height t = <b id="sptv"></b></label><input id="spt" type="range" min="0.5" max="50" step="0.01" value="14.13"></div>
-    <div class="ctl"><label for="spd">distance of σ from the line: <b id="spdv"></b></label><input id="spd" type="range" min="-0.2" max="0.4" step="0.01" value="0"></div>
-    <button class="btn" id="spplay" type="button">Play</button>
+    <div class="ctl"><label for="spd">distance of σ from the line: <b id="spdv"></b></label><input id="spd" type="range" min="-0.4" max="0.4" step="0.01" value="0"></div>
+    <button class="btn" id="spplay" type="button">Play</button> <button class="btn" id="spswap" type="button">Mirror swap</button>
   </div></div>
   <div class="stats" id="spin-stats" style="margin-bottom:14px"></div>
   <div class="grid-sp">
     <div class="chart"><h4>The walk</h4><div class="cap" id="spin-cap"></div><div id="c-spin"></div>
-      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the steps, one per shell</span><span><span class="chip" style="background:var(--div-neg)"></span>where the walk settles</span><span>○ home, the starting point</span></div></div>
+      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the steps, one per shell</span><span><span class="chip" style="background:var(--div-neg)"></span>where the walk settles</span><span><span class="chip" style="background:var(--c2)"></span>the mirror walk and where it settles (off the line only)</span><span>○ home, the starting point</span></div></div>
     <div class="chart"><h4>How far from home it settles, against the height</h4><div class="cap">the size of the lattice's sum at σ + it; dashed lines at ζ's zeros on the critical line, dotted at those of L(·, χ₄); the dot is the walk on the left</div><div id="c-spinres"></div></div>
   </div>
   <p class="note" id="spin-note"></p>
@@ -1855,8 +1857,11 @@ function spVal(L, sig, t){ // the sum continued to σ + it: Σ a(n) n^{−s} e^{
 function renderSpin(){ const L = SPA[SPL], sig = L.p - 0.5 + SPD, t = SPT, F = spVal(L, sig, t), dist = Math.hypot(F[0], F[1]), Nw = Math.min(220, Math.ceil(3 * t / Math.PI) + 25), pts = [[0, 0]]; let x = 0, y = 0;
   for (let n = 1; n <= Nw; n++){ const a = L.a[n]; if (!a) continue; const w = a * Math.exp(-sig * SPLOG[n]), ph = -t * SPLOG[n]; x += w * Math.cos(ph); y += w * Math.sin(ph); pts.push([x, y]); }
   $('sptv').textContent = t.toFixed(2); $('spdv').textContent = (SPD > 0 ? '+' : SPD < 0 ? '−' : '') + Math.abs(SPD).toFixed(2) + (SPD === 0 ? ' (on the line)' : '');
-  const R = 1.08 * Math.max(...pts.concat([F]).map(p => Math.hypot(p[0], p[1]))) || 1, b = $('c-spin'), W = Math.max(260, Math.min(b.clientWidth, 560)), c = W / 2, X = v => c + v / R * (c - 10), Y = v => c - v / R * (c - 10);
-  b.innerHTML = `<svg viewBox="0 0 ${W} ${W}" style="max-width:${W}px;margin:0 auto"><path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('')}" style="fill:none;stroke:var(--c1);stroke-width:1.3;stroke-linejoin:round"/>`
+  // the mirror walk, at the same height on the other side of the line
+  const sigM = L.p - 0.5 - SPD, FM = SPD ? spVal(L, sigM, t) : F, ptsM = [[0, 0]]; if (SPD){ let xm = 0, ymm = 0; for (let n = 1; n <= Nw; n++){ const a = L.a[n]; if (!a) continue; const w = a * Math.exp(-sigM * SPLOG[n]), ph = -t * SPLOG[n]; xm += w * Math.cos(ph); ymm += w * Math.sin(ph); ptsM.push([xm, ymm]); } }
+  const R = 1.08 * Math.max(...pts.concat(ptsM, [F, FM]).map(p => Math.hypot(p[0], p[1]))) || 1, b = $('c-spin'), W = Math.max(260, Math.min(b.clientWidth, 560)), c = W / 2, X = v => c + v / R * (c - 10), Y = v => c - v / R * (c - 10), pd = P => P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${W}" style="max-width:${W}px;margin:0 auto">` + (SPD ? `<path d="${pd(ptsM)}" style="fill:none;stroke:var(--c2);stroke-width:1;stroke-linejoin:round;opacity:.75"/><circle cx="${X(FM[0])}" cy="${Y(FM[1])}" r="5" style="fill:none;stroke:var(--c2);stroke-width:2"/>` : '')
+    + `<path d="${pd(pts)}" style="fill:none;stroke:var(--c1);stroke-width:1.3;stroke-linejoin:round"/>`
     + `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(F[0])}" y2="${Y(F[1])}" style="stroke:var(--div-neg);stroke-dasharray:4 3"/><circle cx="${X(0)}" cy="${Y(0)}" r="8" style="fill:none;stroke:var(--ink);stroke-width:2"/>`
     + `<circle cx="${X(F[0])}" cy="${Y(F[1])}" r="5" style="fill:var(--div-neg);stroke:var(--panel);stroke-width:1.5"/><text x="${X(0) + 12}" y="${Y(0) - 10}" class="lbl halo">home</text></svg>`;
   $('spin-cap').textContent = `${L.name}: step n has length a(n) · n^−σ with σ = ${sig.toFixed(2)}, ${SPD === 0 ? 'on' : 'off'} the line; ${pts.length - 1} steps drawn`;
@@ -1865,7 +1870,8 @@ function renderSpin(){ const L = SPA[SPL], sig = L.p - 0.5 + SPD, t = SPT, F = s
   b2.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + ZZ.map(z => vl(z, 'stroke:var(--c2);stroke-dasharray:4 3;opacity:.8')).join('') + (L.chi ? ZC.map(z => vl(z, 'stroke:var(--muted);stroke-dasharray:1 3')).join('') : '')
     + `<path d="${path(SPRES.pts, f.sx, f.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.6"/><circle cx="${f.sx(t)}" cy="${f.sy(Math.min(dist, 1.08 * SPRES.ym))}" r="5" style="fill:var(--div-neg);stroke:var(--panel);stroke-width:1.5"/></svg>`;
   const zs = L.chi ? ZZ.concat(ZC) : ZZ, near = zs.reduce((q, z) => Math.abs(z - t) < Math.abs(q - t) ? z : q, zs[0]), ez = zetaS(sig, t), chk = SPL === 0 ? Math.hypot(F[0] - ez[0], F[1] - ez[1]) : null;
-  $('spin-stats').innerHTML = [[dist.toPrecision(3), 'how far from home the walk settles: the size of the sum at σ + it'], [near.toFixed(3), 'the nearest zero on the line, as a height'], [(t - near >= 0 ? '+' : '−') + Math.abs(t - near).toFixed(2), 'this height minus that zero']]
+  $('spin-stats').innerHTML = [[dist.toPrecision(3), 'how far from home the walk settles: the size of the sum at σ + it'], [SPD ? Math.hypot(FM[0], FM[1]).toPrecision(3) : 'the same walk', SPD ? `how far from home its mirror walk settles, at σ = ${sigM.toFixed(2)}` : 'on the line the walk is its own mirror'],
+    [near.toFixed(3), 'the nearest zero on the line, as a height'], [(t - near >= 0 ? '+' : '−') + Math.abs(t - near).toFixed(2), 'this height minus that zero']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   $('spin-note').innerHTML = `The settled point is the lattice's sum continued to σ + it, computed here in float64 as Σ a(n) n<sup>−s</sup> e<sup>−(n/N)⁸</sup> minus the pole's share`
     + (chk === null ? '.' : `; for the integers it agrees with ζ(σ + it) by Euler–Maclaurin to ${chk.toExponential(1)} at this height.`)
@@ -1876,6 +1882,8 @@ function renderSpinFacts(){ $('spin-facts').innerHTML = `<div>What Lean has on w
 $('spinlat').querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { SPL = +bt.dataset.l; $('spinlat').querySelectorAll('button').forEach(o => o.classList.toggle('on', o === bt)); renderSpin(); }));
 $('spt').addEventListener('input', e => { SPT = +e.target.value; renderSpin(); });
 $('spd').addEventListener('input', e => { SPD = +e.target.value; renderSpin(); });
+let SPSW = 0; $('spswap').addEventListener('click', () => { cancelAnimationFrame(SPSW); const d0 = SPD || 0.3, t0 = performance.now();   // carry δ across the line to −δ
+  const step = now => { const u = Math.min(1, (now - t0) / 2200), e = 0.5 - 0.5 * Math.cos(Math.PI * u); SPD = Math.round((d0 * (1 - 2 * e)) * 1000) / 1000; $('spd').value = SPD; renderSpin(); if (u < 1) SPSW = requestAnimationFrame(step); }; SPSW = requestAnimationFrame(step); });
 $('spplay').addEventListener('click', () => { if (SPRUN){ cancelAnimationFrame(SPRUN); SPRUN = 0; $('spplay').textContent = 'Play'; return; }
   $('spplay').textContent = 'Stop'; const step = () => { SPT = SPT + 0.02 > 50 ? 0.5 : SPT + 0.02; $('spt').value = SPT; renderSpin(); SPRUN = requestAnimationFrame(step); }; SPRUN = requestAnimationFrame(step); });
 
