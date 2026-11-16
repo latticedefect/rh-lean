@@ -469,7 +469,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#yt-s">Torus doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -663,6 +663,32 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="cvwrap" id="w-etor" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-etor"></canvas></div>
     <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the outer ergosphere's half</span><span><span class="chip" style="background:var(--c2)"></span>the inner ergosphere's half</span><span><span class="chip" style="background:var(--ink)"></span>the two circles r = M the flip fixes</span><span><span class="chip" style="background:var(--live)"></span>the cycle</span></div></div>
   <p class="note" id="ergo-note"></p>
+</section>
+
+<section id="yt-s">
+  <h2>The torus that doubles: the trace route to a mass gap</h2>
+  <p class="lede">From the Yang–Mills folder. A lattice theory on a torus with time period n and space period w has the partition function
+  Z(n, w) = Tr Kⁿ = Σ λᵢⁿ, K the transfer operator across one time step. Take two copies of the torus, cut each along a time slice and join them
+  crosswise: they are one torus of period 2n. The defect p = 2 log Z(n, w) − log Z(2n, w) is what that joining costs. It is −log Σ tᵢ² for the
+  weights tᵢ = λᵢⁿ / Z, so it is zero exactly when the whole trace sits on the top eigenvalue. q is the same across a space line, and
+  Δ = 4 log Z(n, w) − log Z(2n, 2w) joins four copies into the torus of twice the side; everything proportional to the area cancels in Δ.
+  The Lean recursion: if Δ ≤ 2⁻¹⁰ at one box, doubling the box at most squares it (times 64), so it falls doubly exponentially, and the second
+  eigenvalue stays below e<sup>−log 2 / n</sup> times the first at every doubled volume. That is a gap from one number at one box. Its inputs are
+  hypotheses there, and for Yang–Mills they are open. Below, the same quantities are computed exactly on a stand-in, the two-dimensional Ising
+  model on a torus above its critical temperature.</p>
+  <div class="card facts" id="yt-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls">
+    <div class="ctl"><label for="ytk">coupling K = <b id="ytkv"></b> (critical at 0.4407)</label><input id="ytk" type="range" min="0.1" max="0.43" step="0.005" value="0.3"></div>
+    <div class="ctl"><label for="ytn">the first box: n = w = <b id="ytnv"></b></label><input id="ytn" type="range" min="2" max="24" step="1" value="12"></div>
+    <button class="btn" id="ytdbl" type="button">Double the box</button> <button class="btn" id="ytrst" type="button">Back to the first box</button>
+  </div></div>
+  <div class="stats" id="yt-stats" style="margin-bottom:14px"></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>Four patches, one torus</h4><div class="cap" id="yt-cap"></div><div class="cvwrap" id="w-yt" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-yt"></canvas></div>
+      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>time slices (time runs round the axis)</span><span><span class="chip" style="background:var(--c2)"></span>lines of one space position (space runs round the tube)</span><span><span class="chip" style="background:var(--ink)"></span>the seams between the four patches</span></div></div>
+    <div class="chart"><h4>Δ along the doublings</h4><div class="cap">log₁₀ Δ at the boxes of side n, 2n, 4n, … (dots); the line 2⁻¹⁰ the recursion needs; and from the first box under it, the Lean bound (1/64)(1/2)^(2ᵏ) (open squares). The large dot is the box whose four patches are drawn on the torus.</div><div id="c-ytd"></div></div>
+  </div>
+  <p class="note" id="yt-note"></p>
 </section>
 
 <section id="hod-s">
@@ -1991,8 +2017,88 @@ $('egplay').addEventListener('click', () => { cancelAnimationFrame(EGRUN); const
   wrap.addEventListener('pointermove', e => { if (!drag) return; EGV.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; EGV.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); renderErgo(); });
   wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
 
-function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
-requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+// ---------- the torus that doubles: ym_gap's TraceDoubling, computed on the 2D Ising torus as a stand-in ----------
+// Kaufman's formula for the n × w torus at K below critical, with γ(φ) = acosh(cosh 2K coth 2K − cos φ):
+//   log Z = n w f + n J(w) + log(1 + ε),  f = ½ log(2 sinh 2K) + (1/2π)∫₀^π γ,  J(w) = (1/π)∫₀^π log(1 + e^(−wγ)),
+// ε the weight of everything above the top eigenvalue. The area term n w f cancels in p, q and Δ; it is used only in the check against
+// the direct sum. Every other term is a sum of small terms of one sign, so nothing is lost to rounding.
+const YTV = {yaw: 0.5, pitch: 0.95}, YTM = 1600; let YTK = 0.3, YTN = 12, YTD = 0, YTS = 0, YTRUN = 0, YTG = null, YTCHK = null;
+function ytGrid(K){ if (YTG && YTG.K === K) return YTG; const c = Math.cosh(2 * K) / Math.tanh(2 * K), g = new Float64Array(YTM + 1); let I = 0;
+  for (let i = 0; i <= YTM; i++){ g[i] = Math.acosh(Math.max(1, c - Math.cos(Math.PI * i / YTM))); I += (i === 0 || i === YTM ? 0.5 : 1) * g[i]; }
+  return YTG = {K, c, g, f: 0.5 * Math.log(2 * Math.sinh(2 * K)) + 0.5 * I / YTM}; }
+function isingTorus(K, n, w){ const G = ytGrid(K), ga = j => Math.acosh(Math.max(1, G.c - Math.cos(Math.PI * j / w)));
+  let J = 0, A = 0; for (let i = 0; i <= YTM; i++){ const x = Math.exp(-w * G.g[i]), h = i === 0 || i === YTM ? 0.5 : 1; J += h * Math.log1p(x); A += h * Math.atanh(x); }
+  J /= YTM; A *= 2 / YTM;   // J(w), and half the difference between the two sectors' ground energies
+  let l1 = 0, l2 = 0, l3 = 0, l4 = 0;
+  for (let k = 1; k <= w; k++){ const xo = Math.exp(-n * ga(2 * k - 1)), xe = Math.exp(-n * ga(2 * k - 2)); l1 += Math.log1p(xo); l2 += Math.log1p(-xo); l3 += Math.log1p(xe); l4 += Math.log1p(-xe); }
+  const eps = 0.5 * (Math.expm1(l1) + Math.expm1(l2)) + Math.exp(-n * A) * 0.5 * (Math.expm1(l3) - Math.expm1(l4)), L = n * J + Math.log1p(eps);
+  return {L, eps, m: G.g[0], full: n * w * G.f + L}; }
+function ytCheck(){ if (YTCHK !== null) return YTCHK; let worst = 0;   // the formula against the sum over all spin configurations, on small tori
+  for (const [n, w] of [[2, 2], [2, 3], [3, 2], [3, 3], [3, 4], [4, 3], [4, 4]]){ const N = n * w, cnt = new Float64Array(4 * N + 1), nb = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < w; j++){ const a = i * w + j; nb.push(a, ((i + 1) % n) * w + j, a, i * w + (j + 1) % w); }
+    for (let s = 0; s < 1 << N; s++){ let e = 0; for (let b = 0; b < nb.length; b += 2) e += ((s >> nb[b] ^ s >> nb[b + 1]) & 1) ? -1 : 1; cnt[e + 2 * N]++; }
+    for (const K of [0.15, 0.3, 0.42]){ let Z = 0; for (let e = 0; e <= 4 * N; e++) Z += cnt[e] * Math.exp(K * (e - 2 * N)); worst = Math.max(worst, Math.abs(Math.log(Z) - isingTorus(K, n, w).full)); } }
+  return YTCHK = worst; }
+// The torus of side 2N with its lattice, cut by the seams into four patches of side N. While a doubling runs (YTS from 0 to 1) the whole
+// torus shrinks into one patch of the next one.
+function drawYT(){ const {g, W} = setupCanvas('w-yt', 'c-yt', 520), c = W / 2, P = proj3(YTV), N = YTN * 2 ** YTD, R = 1.5, r = 0.62, S = (c - 12) / (R + r), c1 = css('--c1'), c2 = css('--c2'), ink = css('--ink');
+  const e = YTS * YTS * (3 - 2 * YTS), f = 1 + e, st = 2 ** Math.max(0, Math.ceil(Math.log2(N / 48) - 1e-9)), fade = 4 * N / st > 96, da = TAU * st / (2 * N * f), nl = Math.ceil(TAU / da - 1e-9);
+  const B = new Map(), cut = [0, Math.PI / f, TAU / f, TAU].filter((v, i, A) => !i || v - A[i - 1] > 1e-9);
+  const seg = (dir, u, v0, v1, col, al, lw) => { if (al < 0.02 || v1 - v0 < 1e-9) return; const key = col + al.toFixed(2) + lw; let b = B.get(key); if (!b) B.set(key, b = {col, al, lw, fr: new Path2D(), bk: new Path2D()});
+    const n = Math.max(1, Math.ceil((v1 - v0) / TAU * (dir ? 72 : 32))); let p0 = null;
+    for (let i = 0; i <= n; i++){ const v = v0 + (v1 - v0) * i / n, a = dir ? v : u, t = dir ? u : v, rho = R + r * Math.cos(t), q = P(rho * Math.cos(a), rho * Math.sin(a), r * Math.sin(t)), p = [c + S * q[0], c - S * q[1]];
+      if (p0){ const vm = v - (v1 - v0) / (2 * n), am = dir ? vm : u, tm = dir ? u : vm, path = P(Math.cos(tm) * Math.cos(am), Math.cos(tm) * Math.sin(am), Math.sin(tm))[2] < 0 ? b.fr : b.bk; path.moveTo(p0[0], p0[1]); path.lineTo(p[0], p[1]); }
+      p0 = p; } };
+  const em = (a, t) => (1 - e) * (a < Math.PI / f && t < Math.PI / f) + e * (a < TAU / f && t < TAU / f);
+  for (let i = 0; i < nl; i++){ const u = i * da, od = fade && i % 2 ? 1 - e : 1;
+    for (let k = 0; k + 1 < cut.length; k++){ const mid = (cut[k] + cut[k + 1]) / 2; seg(0, u, cut[k], cut[k + 1], c1, od * (0.2 + 0.65 * em(u, mid)), 1); seg(1, u, cut[k], cut[k + 1], c2, od * (0.2 + 0.65 * em(mid, u)), 1); } }
+  for (const dir of [0, 1]){ seg(dir, 0, 0, TAU / f, ink, 1, 2.2); seg(dir, 0, TAU / f, TAU, ink, e, 2.2); seg(dir, TAU / f, 0, TAU / f, ink, e > 0 ? 1 : 0, 2.2); seg(dir, TAU / f, TAU / f, TAU, ink, e, 2.2); seg(dir, Math.PI / f, 0, TAU / f, ink, 1 - e, 2.2); }
+  g.lineCap = 'round'; for (const side of ['bk', 'fr']) for (const b of B.values()){ g.strokeStyle = b.col; g.lineWidth = b.lw; g.globalAlpha = b.al * (side === 'bk' ? 0.3 : 1); g.stroke(b[side]); }
+  g.globalAlpha = 1; }
+function renderYT(){ const K = YTK, kmax = 5, LO = -40, Ls = [], D = []; for (let k = 0; k <= kmax + 2; k++){ const n = YTN * 2 ** k; Ls.push(isingTorus(K, n, n).L); }
+  for (let k = 0; k <= kmax + 1; k++) D.push(4 * Ls[k] - Ls[k + 1]);
+  const k0 = D.slice(0, kmax + 1).findIndex(v => v <= 1 / 1024), N = YTN * 2 ** YTD, a = isingTorus(K, N, N), b = isingTorus(K, 2 * N, N), p = 2 * Math.log1p(a.eps) - Math.log1p(b.eps);
+  const fe = v => v > 0 ? v.toExponential(2) : 'under 1e−300', st = 2 ** Math.max(0, Math.ceil(Math.log2(N / 48) - 1e-9)), holds = k0 >= 0 && D[k0 + 1] <= 64 * D[k0] ** 2, chk = ytCheck();
+  $('ytkv').textContent = K.toFixed(3); $('ytnv').textContent = YTN; $('ytdbl').disabled = YTD >= kmax;
+  $('yt-stats').innerHTML = [[fe(D[YTD]), `Δ at the box of side ${N}: four separate tori against the one of side ${2 * N}`], [fe(p), 'p at that box: what joining two copies in time costs, −log Σ tᵢ²'],
+    [k0 < 0 ? 'none up to ' + YTN * 2 ** kmax : 'side ' + YTN * 2 ** k0, 'the first of these boxes with Δ ≤ 2⁻¹⁰'],
+    [k0 < 0 ? '—' : holds ? 'holds' : 'fails', k0 < 0 ? 'Δ(2n, 2n) ≤ 64 Δ(n, n)², the step of the recursion' : `Δ(2n, 2n) ≤ 64 Δ(n, n)² from that box: ${fe(D[k0 + 1])} against ${fe(64 * D[k0] ** 2)}`],
+    [a.m.toFixed(4), 'this model’s own gap per time step in infinite volume, 1 / correlation length'],
+    [k0 < 0 ? '—' : (Math.LN2 / (YTN * 2 ** k0)).toFixed(4), 'the gap per time step the Lean statement would give from that box, log 2 / n']].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('yt-cap').textContent = `The torus of side ${2 * N}, cut by the bold seams into four patches of side ${N}; one patch is drawn stronger. Δ at the box of side ${N} compares four separate tori, each a patch closed up on itself, with this one. ${st > 1 ? `One lattice line in ${st} is drawn. ` : ''}Doubling shrinks this whole torus into one patch of the next. Drag to turn.`;
+  drawYT();
+  const bx = $('c-ytd'), W = Math.max(260, bx.clientWidth), H = 300, m = {l: 44, r: 12, t: 10, b: 30}, lg = v => v > 0 ? Math.max(LO, Math.log10(v)) : LO, th = Math.log10(1 / 1024);
+  const fr = frame(W, H, m, [-0.3, kmax + 0.3], [LO - 2, 1], {xt: [0, 1, 2, 3, 4, 5], xfmt: v => (YTN * 2 ** v) + '', yt: [-40, -30, -20, -10, 0], xlab: 'box side n = w'});
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + fr.s + `<line x1="${m.l}" x2="${W - m.r}" y1="${fr.sy(th)}" y2="${fr.sy(th)}" style="stroke:var(--div-neg);stroke-dasharray:5 4"/><text x="${W - m.r - 4}" y="${fr.sy(th) - 5}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--div-neg)">2⁻¹⁰</text>`;
+  if (k0 >= 0){ let d = ''; for (let k = k0; k <= kmax; k++){ const v = Math.log10(1 / 64) - 2 ** (k - k0) * Math.log10(2); d += (d ? 'L' : 'M') + fr.sx(k).toFixed(1) + ' ' + fr.sy(v).toFixed(1);
+      s += `<rect x="${fr.sx(k) - 5}" y="${fr.sy(v) - 5}" width="10" height="10" style="fill:none;stroke:var(--muted);stroke-width:1.5" data-tip="${esc('Lean bound at side ' + YTN * 2 ** k + ': ' + (10 ** v).toExponential(2))}"/>`; }
+    s += `<path d="${d}" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>`; }
+  s += `<path d="${D.slice(0, kmax + 1).map((v, k) => (k ? 'L' : 'M') + fr.sx(k).toFixed(1) + ' ' + fr.sy(lg(v)).toFixed(1)).join('')}" style="fill:none;stroke:var(--c1);stroke-opacity:.45"/>`;
+  D.slice(0, kmax + 1).forEach((v, k) => { const off = !(v > 0) || Math.log10(v) < LO; s += `<circle cx="${fr.sx(k)}" cy="${fr.sy(lg(v))}" r="${k === YTD ? 7 : 4.5}" style="fill:${off ? 'none' : 'var(--c1)'};stroke:var(--c1);stroke-width:1.5" data-tip="${esc('side ' + YTN * 2 ** k + ': Δ ' + fe(v))}"/>`; });
+  bx.innerHTML = s + '</svg>';
+  $('yt-note').innerHTML = `The stand-in is exact: Kaufman's formula for the Ising torus, arranged so that its small terms are summed directly and nothing is lost to rounding. It was checked in this browser when the page loaded,
+    against the direct sum over all spin configurations on the seven tori from 2 × 2 to 4 × 4, at three couplings: the largest difference in log Z was ${chk.toExponential(1)}. These numbers are computed here and are not receipts. Dots under 10⁻⁴⁰ sit hollow on the bottom edge.
+    The Ising model is not Yang–Mills. It is here because its transfer matrix is finite with positive eigenvalues in both directions, the setting of <span class="mono">TraceConcentration.lean</span>, so every quantity of the recursion can be seen.
+    For the Wilson lattice measure, the identification of the partition functions with such traces and the one number Δ ≤ 2⁻¹⁰ at a box of fixed physical size are open. The gap is not proved.`; }
+function renderYTFacts(){ const im = n => `<span class="mono" style="font-size:11.5px">${n}</span>`;
+  $('yt-facts').innerHTML = `<div>Two files copied from <span class="mono">new-physics/ym_gap</span> into <span class="mono">intake/raw/plans_2026-11-15/ym_krein_pencil/</span>: <span class="mono">TraceDoubling.lean</span> and <span class="mono">TraceConcentration.lean</span> <span class="badge b-missing">intake, not in the DAG</span>. The folder's notes record that both compile at this repository's pin on the standard axioms.</div>
+    <div>${im('Spectrum.Z_sq_sub_Z_two_mul')}, ${im('Spectrum.exp_p_sub_one')}: Z(n)² is the trace on two copies and Z(2n) the trace with the swap of the copies inserted, since two sheets of period n joined crosswise are one sheet of period 2n; e<sup>p</sup> − 1 is the swap-odd trace over the swap-twisted trace.</div>
+    <div>${im('Spectrum.p_nonneg')}, ${im('Spectrum.p_double_le')}, ${im('Spectrum.ratio_pow_le')}: for finitely many eigenvalues λᵢ ≥ 0 with a largest positive one, p ≥ 0; p(2n) ≤ 4 p(n)² once p(n) ≤ 1/4; and then every other eigenvalue has (λⱼ / λ₁)ⁿ ≤ 2 p(n).</div>
+    <div>${im('delta_add_area')}: adding c · n · w to log Z does not change Δ. ${im('Positivity')}: the hypothesis that p and q are nonnegative and that each, once at most 1/4, at most squares (times 4) when its own direction is doubled.</div>
+    <div>${im('delta_double')}: under it, Δ(n, w) ≤ 2⁻¹⁰ gives Δ(2n, 2w) ≤ 64 Δ(n, w)². ${im('delta_iterate')}: then Δ(2ᵏn, 2ᵏw) ≤ (1/64)(1/2)^(2ᵏ).</div>
+    <div>${im('gap_of_delta')}: if also the ratio r of the second eigenvalue to the first satisfies rⁿ ≤ 2p whenever p ≤ 1/4, and Δ(n, n) ≤ 2⁻¹⁰, then r ≤ e<sup>−log 2 / n</sup> at every space period 2ᵏn.</div>`; }
+$('ytk').addEventListener('input', e => { YTK = +e.target.value; renderYT(); });
+$('ytn').addEventListener('input', e => { YTN = +e.target.value; YTRUN++; YTS = 0; renderYT(); });
+$('ytdbl').addEventListener('click', () => { if (YTS > 0 || YTD >= 5) return; const id = ++YTRUN, t0 = performance.now();
+  const tick = t => { if (id !== YTRUN) return; YTS = Math.min(1, Math.max(0, (t - t0) / 1500)); if (YTS < 1){ drawYT(); requestAnimationFrame(tick); } else { YTS = 0; YTD++; renderYT(); } }; requestAnimationFrame(tick); });
+$('ytrst').addEventListener('click', () => { YTRUN++; YTS = 0; YTD = 0; renderYT(); });
+{ const wrap = $('w-yt'); let drag = null;
+  wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: YTV.yaw, pitch: YTV.pitch}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; YTV.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; YTV.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); drawYT(); });
+  wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
+
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderYT(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
