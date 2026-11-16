@@ -4992,7 +4992,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   local factors dominate. (The run first read the Ward term as changing the form, from a control window with a pole moment; corrected.)
 - NEG (2026-11-16, `compute/receipts/2026-11-16_grassmann_banach`, H1/H2/H2′ NEG, controls pass; Tom: "why don't you do the banack with
   prime and the graassmnina determinent", "Yes, measure them"): the Grassmann approximants `Q_k` (the Weil form at level `n` with the
-  Euler determinant over the first `k` primes, each its whole local factor) do not meet `BanachWiden`'s hypotheses. `hpos` fails at
-  every `n = 3 … 8` already at `k = 0` (the archimedean term alone: least value `−0.084 … −0.56` per unit norm on photon-free
-  `(n+1)`-windows), and partial determinants stay negative until the last prime; the errors `Q_k − W_n` are indefinite, so they vanish
-  on windows where the next error does not, and no order of the primes contracts. Only `n = 2` (one prime) meets both.
+  Euler determinant over the first `k` primes, each its whole local factor) do not meet `BanachWiden`'s hypotheses (run 2 on
+  `widen_budget`'s exact machinery, `J = 80`, dps 150; run 1 was not converged, Tom: "you didn't do it proplery"). `hpos` fails at
+  every `n = 3 … 8` already at `k = 0` (the archimedean term alone: least value `−0.154 … −0.636` per unit norm on photon-free
+  `(n+1)`-windows), and the determinant over every proper subset of the primes is negative; the errors `Q_k − W_n` are indefinite, so
+  they vanish on windows where the next error does not, decided for every order at `n = 4, 5, 6`. Only `n = 2` (one prime) meets both.
