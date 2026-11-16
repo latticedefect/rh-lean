@@ -685,8 +685,7 @@ bookkeeping: the trivial zeros have named images `σₙ → ½` inside the criti
 * The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3's ninth sector (`su(1,2|3)`,
   `φ⁻⁴`) is not done; the file is not on the map
   (`dag/intake_graph.jsonl`), `scripts/dupscan.py` has not been run on it, and the by-hand numbers in §5 and §5b have no receipt.
-* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 124` (to become `6 of 135`; the row and the `dag/STATE.md` line were not
-  updated with §5e because another session's seal was staged in those files) (label written by hand, not generated), waiting for Tom's word.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 6 of 135` (label written by hand, not generated), waiting for Tom's word.
 
 ## 8. Record searched
 
