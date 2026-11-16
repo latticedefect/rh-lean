@@ -672,10 +672,12 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div></div>
   <div class="stats" id="spin-stats" style="margin-bottom:14px"></div>
   <div class="grid-sp">
+    <div class="chart"><h4>The lattice, each shell turning at its own rate</h4><div class="cap" id="splat-cap"></div><div class="cvwrap" id="w-splat"><canvas class="pc" id="c-splat"></canvas></div>
+      <div class="legend"><span>the shell's phase, 0 to 2π <span style="display:inline-block;width:120px;height:10px;border-radius:3px;vertical-align:-1px;margin-left:6px;background:linear-gradient(90deg,hsl(0,72%,56%),hsl(60,72%,56%),hsl(120,72%,56%),hsl(180,72%,56%),hsl(240,72%,56%),hsl(300,72%,56%),hsl(360,72%,56%))"></span></span><span>shell n turns by log n for each unit of height</span></div></div>
     <div class="chart"><h4>The walk</h4><div class="cap" id="spin-cap"></div><div id="c-spin"></div>
-      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the steps, one per shell</span><span><span class="chip" style="background:var(--div-neg)"></span>where the walk settles</span><span><span class="chip" style="background:var(--c2)"></span>the mirror walk and where it settles (off the line only)</span><span>○ home, the starting point</span></div></div>
-    <div class="chart"><h4>How far from home it settles, against the height</h4><div class="cap">the size of the lattice's sum at σ + it; dashed lines at ζ's zeros on the critical line, dotted at those of L(·, χ₄); the dot is the walk on the left</div><div id="c-spinres"></div></div>
+      <div class="legend"><span>each step has the colour of its shell on the lattice</span><span><span class="chip" style="background:var(--div-neg)"></span>where the walk settles</span><span><span class="chip" style="background:var(--c2)"></span>the mirror walk and where it settles (off the line only)</span><span>○ home, the starting point</span></div></div>
   </div>
+  <div class="chart" style="margin-top:14px"><h4>How far from home it settles, against the height</h4><div class="cap">the size of the lattice's sum at σ + it; dashed lines at ζ's zeros on the critical line, dotted at those of L(·, χ₄); the dot is the walk on the left</div><div id="c-spinres"></div></div>
   <p class="note" id="spin-note"></p>
 </section>
 
@@ -1854,14 +1856,28 @@ function spVal(L, sig, t){ // the sum continued to σ + it: Σ a(n) n^{−s} e^{
   const N = Math.max(160, 0.66 * t * t), M = Math.min(SPN, Math.ceil(1.6 * N)); let re = 0, im = 0;
   for (let n = 1; n <= M; n++){ const a = L.a[n]; if (!a) continue; const u = n / N, u2 = u * u, u4 = u2 * u2, w = a * Math.exp(-sig * SPLOG[n] - u4 * u4), ph = -t * SPLOG[n]; re += w * Math.cos(ph); im += w * Math.sin(ph); }
   const lg = lgam((L.p - sig) / 8, -t / 8), mag = L.c * 0.125 * Math.exp(lg[0] + (L.p - sig) * Math.log(N)), ph = lg[1] - t * Math.log(N); return [re - mag * Math.cos(ph), im - mag * Math.sin(ph)]; }
+// the lattices themselves: ℤ² to norm 36; ℤ⁴ to norm 6, projected with eightfold symmetry; E8's shells 1 to 3 in the Coxeter plane (the page's own data)
+const spHue = (n, t) => `hsl(${((((-t * SPLOG[n]) % TAU) + TAU) % TAU * 360 / TAU).toFixed(0)},72%,56%)`;
+const SPPTS = (() => { const z2 = [], z4 = [], e8 = [], q = Math.SQRT1_2; for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++){ const n = a * a + b * b; if (n && n <= 36) z2.push([a, b, n]); }
+  for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) for (let d = -2; d <= 2; d++){ const n = a * a + b * b + c * c + d * d; if (n && n <= 6) z4.push([a + (b - d) * q, c + (b + d) * q, n]); }
+  for (const n of [3, 2, 1]){ const a = D.shxy[n]; for (let i = 0; i < a.length; i += 2) e8.push([a[i], a[i + 1], n]); } return [null, z2, z4, e8]; })();
+function drawSpLat(L, t){ const {g, W} = setupCanvas('w-splat', 'c-splat', 520), c = W / 2;
+  if (SPL === 0){ const per = 20, s = (W - 24) / per; for (let n = 1; n <= 200; n++){ g.fillStyle = spHue(n, t); g.beginPath(); g.arc(12 + ((n - 1) % per + 0.5) * s, 12 + (Math.floor((n - 1) / per) + 0.5) * s, s * 0.36, 0, TAU); g.fill(); }
+    $('splat-cap').textContent = 'the integers 1 to 200, twenty to a row: a lattice in one dimension, every point its own shell'; return; }
+  const P = SPPTS[SPL], S = (c - 12) / Math.max(...P.map(p => Math.hypot(p[0], p[1])));
+  if (SPL === 1){ g.lineWidth = 1; g.globalAlpha = 0.3; for (let n = 1; n <= 36; n++){ if (!L.a[n]) continue; g.strokeStyle = spHue(n, t); g.beginPath(); g.arc(c, c, S * Math.sqrt(n), 0, TAU); g.stroke(); } g.globalAlpha = 1; }
+  const r = SPL === 3 ? 1.5 : SPL === 2 ? 3.6 : 4.4; for (const p of P){ g.fillStyle = spHue(p[2], t); g.beginPath(); g.arc(c + S * p[0], c - S * p[1], r, 0, TAU); g.fill(); }
+  g.fillStyle = css('--ink'); g.beginPath(); g.arc(c, c, 3, 0, TAU); g.fill();
+  $('splat-cap').textContent = SPL === 1 ? `ℤ²: the ${P.length} points with a² + b² ≤ 36; shell n is the circle of radius √n` : SPL === 2 ? `ℤ⁴: the ${P.length} points of norm at most 6, projected to the plane with eightfold symmetry; a shell is all points of one norm` : `E8: shells 1, 2 and 3 (${P.length} vectors) in the Coxeter plane`; }
 function renderSpin(){ const L = SPA[SPL], sig = L.p - 0.5 + SPD, t = SPT, F = spVal(L, sig, t), dist = Math.hypot(F[0], F[1]), Nw = Math.min(220, Math.ceil(3 * t / Math.PI) + 25), pts = [[0, 0]]; let x = 0, y = 0;
-  for (let n = 1; n <= Nw; n++){ const a = L.a[n]; if (!a) continue; const w = a * Math.exp(-sig * SPLOG[n]), ph = -t * SPLOG[n]; x += w * Math.cos(ph); y += w * Math.sin(ph); pts.push([x, y]); }
+  for (let n = 1; n <= Nw; n++){ const a = L.a[n]; if (!a) continue; const w = a * Math.exp(-sig * SPLOG[n]), ph = -t * SPLOG[n]; x += w * Math.cos(ph); y += w * Math.sin(ph); pts.push([x, y, n]); }
+  drawSpLat(L, t);
   $('sptv').textContent = t.toFixed(2); $('spdv').textContent = (SPD > 0 ? '+' : SPD < 0 ? '−' : '') + Math.abs(SPD).toFixed(2) + (SPD === 0 ? ' (on the line)' : '');
   // the mirror walk, at the same height on the other side of the line
   const sigM = L.p - 0.5 - SPD, FM = SPD ? spVal(L, sigM, t) : F, ptsM = [[0, 0]]; if (SPD){ let xm = 0, ymm = 0; for (let n = 1; n <= Nw; n++){ const a = L.a[n]; if (!a) continue; const w = a * Math.exp(-sigM * SPLOG[n]), ph = -t * SPLOG[n]; xm += w * Math.cos(ph); ymm += w * Math.sin(ph); ptsM.push([xm, ymm]); } }
   const R = 1.08 * Math.max(...pts.concat(ptsM, [F, FM]).map(p => Math.hypot(p[0], p[1]))) || 1, b = $('c-spin'), W = Math.max(260, Math.min(b.clientWidth, 560)), c = W / 2, X = v => c + v / R * (c - 10), Y = v => c - v / R * (c - 10), pd = P => P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
   b.innerHTML = `<svg viewBox="0 0 ${W} ${W}" style="max-width:${W}px;margin:0 auto">` + (SPD ? `<path d="${pd(ptsM)}" style="fill:none;stroke:var(--c2);stroke-width:1;stroke-linejoin:round;opacity:.75"/><circle cx="${X(FM[0])}" cy="${Y(FM[1])}" r="5" style="fill:none;stroke:var(--c2);stroke-width:2"/>` : '')
-    + `<path d="${pd(pts)}" style="fill:none;stroke:var(--c1);stroke-width:1.3;stroke-linejoin:round"/>`
+    + pts.slice(1).map((p, i) => `<line x1="${X(pts[i][0]).toFixed(1)}" y1="${Y(pts[i][1]).toFixed(1)}" x2="${X(p[0]).toFixed(1)}" y2="${Y(p[1]).toFixed(1)}" style="stroke:${spHue(p[2], t)};stroke-width:1.6;stroke-linecap:round"/>`).join('')
     + `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(F[0])}" y2="${Y(F[1])}" style="stroke:var(--div-neg);stroke-dasharray:4 3"/><circle cx="${X(0)}" cy="${Y(0)}" r="8" style="fill:none;stroke:var(--ink);stroke-width:2"/>`
     + `<circle cx="${X(F[0])}" cy="${Y(F[1])}" r="5" style="fill:var(--div-neg);stroke:var(--panel);stroke-width:1.5"/><text x="${X(0) + 12}" y="${Y(0) - 10}" class="lbl halo">home</text></svg>`;
   $('spin-cap').textContent = `${L.name}: step n has length a(n) · n^−σ with σ = ${sig.toFixed(2)}, ${SPD === 0 ? 'on' : 'off'} the line; ${pts.length - 1} steps drawn`;
