@@ -46,6 +46,7 @@ NAMED = [
     'RH.Thesis.Ramanujan167.brandt167_row_sum', 'RH.Thesis.Ramanujan167.brandt167_ramanujan', 'RH.Thesis.Ramanujan167.brandt167_ihara_rh',
     'RH.WilsonPencil.transfer_metric', 'RH.WilsonPencil.photon_metric_indefinite', 'RH.WilsonPencil.ramanujan_of_metric',
     'RH.WilsonPencil.pencil_eq_heckePoly', 'RH.WilsonPencil.pencil_massless_photonPoly', 'RH.IharaKM.trace_W_pow',
+    'RH.Thesis.Ramanujan167.brandt167_selfAdjoint', 'RH.Thesis.Ramanujan167.mass167_sum',
 ]
 # intake theorems named on the page from dag/intake_graph.jsonl (their axioms as Lean printed them; not DAG statuses)
 INTAKE_G = [
@@ -88,7 +89,32 @@ def brandt_doubling():
     mass = lean_vector15('Definitions/Def_RH_Thesis_Ramanujan167.lean', 'mass167')
     N = range(15)
     assert all(sum(r) == 3 for r in B)                                             # brandt167_row_sum: the photon has eigenvalue 3
-    assert all(mass[i] * B[i][j] == mass[j] * B[j][i] for i in N for j in N)       # B is self-adjoint for the mass pairing
+    assert all(mass[i] * B[i][j] == mass[j] * B[j][i] for i in N for j in N)       # brandt167_selfAdjoint: B is self-adjoint for the mass pairing
+    assert sum(mass) == 83                                                         # mass167_sum
+    # A drawing order for the 15 curves round a circle, neighbours kept close (a layout choice, not data): hill climbing on the
+    # squared circular distance over the joined pairs, from the identity and from fixed shuffles, so the page is reproducible.
+    adj = [[i != j and (B[i][j] > 0 or B[j][i] > 0) for j in N] for i in N]
+    def cost(o):
+        pos = {v: k for k, v in enumerate(o)}
+        return sum(min(abs(pos[i] - pos[j]), 15 - abs(pos[i] - pos[j])) ** 2 for i in N for j in range(i) if adj[i][j])
+    order, oc, seed = list(N), None, 167
+    for trial in range(60):
+        o = list(N)
+        for k in range(14, 0, -1):
+            seed = (seed * 1103515245 + 12345) % 2 ** 31
+            r = (seed >> 8) % (k + 1) if trial else k
+            o[k], o[r] = o[r], o[k]
+        c, moved = cost(o), True
+        while moved:
+            moved = False
+            for x in N:
+                for y in range(x):
+                    o[x], o[y] = o[y], o[x]
+                    c2 = cost(o)
+                    if c2 < c: c, moved = c2, True
+                    else: o[x], o[y] = o[y], o[x]
+        if oc is None or c < oc: order, oc = o[:], c
+    order = order[order.index(0):] + order[:order.index(0)]
     a = [[B[i][j] * math.sqrt(mass[i] / mass[j]) for j in N] for i in N]           # symmetric: the same operator in the mass pairing
     assert max(abs(a[i][j] - a[j][i]) for i in N for j in N) < 1e-12
     for _ in range(100):                                                           # cyclic Jacobi rotations, run to convergence
@@ -114,7 +140,9 @@ def brandt_doubling():
     assert chk < 1e-9, chk                                                         # the eigenvalues against the exact traces, n ≤ 64
     pw = [{'n': 2 ** k, 'tr': str(tr[k - 1]), 's': s[k - 1],
            'p': (2 * math.log1p(s[k - 1]) - math.log1p(s[k])) if k < 11 else None} for k in range(1, 12)]
-    return {'ev': [round(x, 12) for x in ev], 'pw': pw, 'chk': chk}
+    B2 = mul(B, B)
+    assert sum(B2[i][j] * B2[j][i] for i in N for j in N) == tr[1]                 # two walkers swapping homes in 2 steps each are one loop of 4
+    return {'ev': [round(x, 12) for x in ev], 'pw': pw, 'chk': chk, 'B': B, 'mass': mass, 'order': order}
 
 
 def mathlib_E8():
@@ -751,27 +779,48 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 
 <section id="yb-s">
   <h2>The same doubling on our side: the Hecke step at level 167</h2>
-  <p class="lede">The Riemann work has this shape at a finite level, and there the vacuum and the gap are sealed. At level 167 the Hecke operator at 2
-  acts on the 15 supersingular curves as the matrix B₂(167): three steps out of every curve, counted with multiplicity. Read it as the transfer
-  operator of one time step. Its vacuum is the photon, the constant vector, with eigenvalue 3; every eigenvector mass-orthogonal to it has λ² ≤ 8.
-  Tr Bⁿ counts the closed walks of n steps, so it is the partition function of time period n, and two such walks joined crosswise are one walk of
-  period 2n. The defect p(n) is then the weight of everything but the photon, and doubling the period squares it away. In the pencil's language
+  <p class="lede">The Riemann work has this shape at a finite level, and there the vacuum and the gap are sealed. Space is the 15 supersingular curves at
+  level 167. One step of time is the Hecke operator at 2, the matrix B₂(167): three ways on from every curve, counted with multiplicity. Read it as
+  the transfer operator of one time step. A walker taking these steps forgets where it started: its cloud settles on the even state, every curve
+  holding its weight's share, and that state is the vacuum, the photon, eigenvalue 3. How fast it forgets is the gap: every other eigenvalue has
+  λ² ≤ 8, so what is left of the start shrinks at every step by the factor 2√2/3 or better. A walk of n steps that ends where it began is a loop in
+  time, and Tr Bⁿ counts them: the partition function of time period n. Doubling puts one question to two walkers with n steps each: does each come
+  home, or do they swap homes? A swap is one loop of 2n steps, so over all pairs of homes the two counts are (Tr Bⁿ)² and Tr B²ⁿ, and their ratio is
+  e<sup>p(n)</sup>. Once the walkers have forgotten their homes a swap is as likely as coming home: p goes to 0, and from p ≤ ¼ on,
+  p(2n) ≤ 4 p(n)². In the pencil's language
   each eigenvalue λ carries a transfer T<sub>λ</sub> with an invariant metric M<sub>λ</sub>: det M<sub>λ</sub> = (8 − λ²)/4 is positive inside the band
   λ² &lt; 8 and negative at the photon, and for every eigenvalue off the photon the roots of the pencil 1 − λu + 2u² lie on the circle |u|² = ½, which is the line Re s = ½ for u = 2⁻ˢ; the photon's own two roots are real, ½ and 1.
   One indefinite direction, the vacuum, and positivity off it: the shape of ζ's window form, whose one negative direction is the pole. What does
   not carry over is in the note at the end.</p>
   <div class="card facts" id="yb-facts" style="margin-bottom:14px"></div>
-  <div class="card" style="margin-bottom:14px"><div class="controls">
-    <button class="btn" id="ybdbl" type="button">Double the period</button> <button class="btn" id="ybrst" type="button">Back to period 2</button>
-    <div class="ctl"><label>time period n = <b id="ybnv"></b></label></div>
-  </div></div>
+  <div class="chart" style="margin-bottom:14px"><h4>A walker forgets where it started</h4>
+    <div class="cap">The 15 curves, set round a circle in an order chosen for the drawing, with a line wherever B₂(167) has a step between two of them (heavier where there is more than one) and a ring where a curve steps to itself. Gold is the walker's cloud: the area of a disc is the chance of finding the walker there. The outline on every curve is the even state, its share mass/83. When gold fills the outlines, the start is forgotten.</div>
+    <div class="controls" style="margin:10px 0"><button class="btn" id="ybgstep" type="button">One step</button> <button class="btn" id="ybgplay" type="button">Walk</button> <button class="btn" id="ybgrst" type="button">Start again</button>
+      <div class="ctl"><label>steps taken: <b id="ybgt"></b> · click a curve to start there</label></div></div>
+    <div class="cvwrap" id="w-ybg" style="cursor:pointer"><canvas class="pc" id="c-ybg"></canvas></div>
+    <div class="legend"><span><span class="chip" style="background:var(--live)"></span>the walker's cloud</span><span><span class="chip" style="background:var(--ink)"></span>the even state: the photon</span><span><span class="chip" style="background:var(--c1)"></span>the starting curve</span></div>
+    <div class="cap" id="ybg-read" style="margin-top:8px"></div>
+  </div>
+  <div class="chart" style="margin-bottom:14px"><h4>Two walkers: each comes home, or they swap homes</h4>
+    <div class="cap" id="ybh-cap"></div>
+    <div class="controls" style="margin:10px 0"><button class="btn" id="ybdbl" type="button">Double the steps</button> <button class="btn" id="ybrst" type="button">Back to 2 steps</button> <button class="btn" id="ybhnew" type="button">Other walks</button>
+      <div class="ctl"><label>steps each, the time period: n = <b id="ybnv"></b> · click a curve to move a home</label></div></div>
+    <div class="grid-sp">
+      <div><div class="cap" style="text-align:center"><b>Each comes home</b>: two loops of n steps</div><div class="cvwrap" id="w-ybh1" style="cursor:pointer"><canvas class="pc" id="c-ybh1"></canvas></div></div>
+      <div><div class="cap" style="text-align:center"><b>They swap homes</b>: one loop of 2n steps</div><div class="cvwrap" id="w-ybh2" style="cursor:pointer"><canvas class="pc" id="c-ybh2"></canvas></div></div>
+    </div>
+    <div class="legend"><span><span class="chip" style="background:var(--live)"></span>walker 1 and its home (the inner ring)</span><span><span class="chip" style="background:var(--c1)"></span>walker 2 and its home (the outer ring)</span></div>
+    <div class="cap" id="ybh-read" style="margin-top:8px"></div>
+  </div>
   <div class="stats" id="yb-stats" style="margin-bottom:14px"></div>
   <div class="grid-sp">
-    <div class="chart"><h4>The band and the vacuum</h4><div class="cap">The 15 eigenvalues of B₂(167) on the curve det M<sub>λ</sub> = (8 − λ²)/4. Inside the band the metric is positive; the photon, at λ = 3, sits below zero at −¼.</div><div id="c-ybband"></div></div>
-    <div class="chart"><h4>The trace under doubling</h4><div class="cap" id="yb-cap"></div><div id="c-ybw"></div></div>
+    <div class="chart"><h4>The trace under doubling</h4><div class="cap" id="yb-cap"></div>
+      <div class="controls" style="margin:10px 0"><button class="btn" id="ybdbl2" type="button">Double the period</button> <button class="btn" id="ybrst2" type="button">Back to period 2</button></div>
+      <div id="c-ybw"></div></div>
+    <div class="chart"><h4>p along the doublings</h4><div class="cap">log₁₀ p(n) at n = 2, 4, …, 512 (dots); the line ¼ from which the Lean statement applies; and from the first period under it, the worst case it allows, p(2n) = 4 p(n)² (open squares). The large dot is the period shown.</div><div id="c-ybp"></div></div>
   </div>
   <div class="grid-sp" style="margin-top:14px">
-    <div class="chart"><h4>p along the doublings</h4><div class="cap">log₁₀ p(n) at n = 2, 4, …, 512 (dots); the line ¼ from which the Lean statement applies; and from the first period under it, the worst case it allows, p(2n) = 4 p(n)² (open squares). The large dot is the period shown.</div><div id="c-ybp"></div></div>
+    <div class="chart"><h4>The band and the vacuum</h4><div class="cap">The 15 eigenvalues of B₂(167) on the curve det M<sub>λ</sub> = (8 − λ²)/4. Inside the band the metric is positive; the photon, at λ = 3, sits below zero at −¼.</div><div id="c-ybband"></div></div>
     <div class="chart"><h4>The level's critical circle</h4><div class="cap">The roots u of 1 − λu + 2u² for every eigenvalue. Off the photon they lie on |u|² = ½; the photon's two roots are real, at ½ and 1.</div><div id="c-ybcirc"></div></div>
   </div>
   <p class="note" id="yb-note"></p>
@@ -2186,6 +2235,69 @@ $('ytrst').addEventListener('click', () => { YTRUN++; YTS = 0; YTD = 0; renderYT
 // ---------- our side of the doubling: the Hecke step at 2 on level 167 as a transfer operator ----------
 // The eigenvalues and the exact traces of the powers come from the generator (the sealed matrix brandt167 and its weights); not receipts.
 const YB = D.brandt, YBR = 2 * Math.SQRT2, YBMAX = 9; let YBK = 1, YBX = 2, YBRUN = 0;   // period n = 2^YBK; YBX is the exponent drawn
+// The walk itself: the 15 curves joined by the steps of B (YB.B the sealed matrix, YB.mass its weights, YB.order a drawing order round the circle).
+const YBN = 15, YBP = YB.B.map(r => r.map(x => x / 3)), YBM = YB.mass.reduce((a, b) => a + b, 0), YBPI = YB.mass.map(m => m / YBM), YBPOS = []; YB.order.forEach((v, k) => { YBPOS[v] = k; });
+const ybMul = (X, Y) => X.map(r => Y[0].map((_, j) => r.reduce((s, x, k) => s + x * Y[k][j], 0)));
+const YBPW = [YBP.map((r, i) => r.map((_, j) => +(i === j)))]; for (let r = 1; r <= 32; r++) YBPW.push(ybMul(YBPW[r - 1], YBP));   // (B/3)^r, r = 0..32: row h is the cloud after r steps from h
+const YBP2 = [YBP]; for (let k = 1; k <= YBMAX; k++) YBP2.push(ybMul(YBP2[k - 1], YBP2[k - 1]));                                  // (B/3)^(2^k)
+const ybBig = t => t.length <= 13 ? t : t[0] + '.' + t.slice(1, 4) + ' × 10^' + (t.length - 1), ybFe = v => v >= 1e-3 ? v.toFixed(4) : v.toExponential(2);
+let YBH = 0, YBT = 0, YBF = 0, YBGRUN = 0, YBGPLAY = false;                                 // the cloud: its starting curve, the steps taken, the fraction of the step in flight
+let YBH1 = YB.order[0], YBH2 = YB.order.find(v => v !== YB.order[0] && YBP[YB.order[0]][v] === 0 && YBPW[2][YB.order[0]][v] > 0) || YB.order[7], YBTURN = 0, YBWK = null, YBS = 1, YBHRUN = 0;   // the two walkers: their homes, whose home the next click moves, the sampled walks, the fraction of them drawn
+function ybGeo(W){ const c = W / 2, R = W * 0.36, lr = W * 0.04, ang = v => -Math.PI / 2 + TAU * YBPOS[v] / YBN;
+  return {c, R, lr, ang, xy: v => [c + R * Math.cos(ang(v)), c + R * Math.sin(ang(v))],
+    at: (i, j, u, off) => { if (i === j){ const a = ang(i), b = a + Math.PI + TAU * u; return [c + (R + lr) * Math.cos(a) + lr * Math.cos(b), c + (R + lr) * Math.sin(a) + lr * Math.sin(b)]; }   // a step from a curve to itself runs round its ring
+      const x = c + R * Math.cos(ang(i)), y = c + R * Math.sin(ang(i)), p = c + R * Math.cos(ang(j)), q = c + R * Math.sin(ang(j)), d = Math.hypot(p - x, q - y) || 1, o = off || 0; return [x + (p - x) * u - (q - y) / d * o, y + (q - y) * u + (p - x) / d * o]; }}; }
+function ybBase(g, G, col, al){ g.lineCap = 'round'; g.strokeStyle = col; g.globalAlpha = al;
+  for (let i = 0; i < YBN; i++){ const [x, y] = G.xy(i);
+    if (YB.B[i][i] > 0){ g.beginPath(); g.arc(G.c + (G.R + G.lr) * Math.cos(G.ang(i)), G.c + (G.R + G.lr) * Math.sin(G.ang(i)), G.lr, 0, TAU); g.lineWidth = YB.B[i][i] > 1 ? 2.4 : 1; g.stroke(); }
+    for (let j = 0; j < i; j++){ const m = Math.max(YB.B[i][j], YB.B[j][i]); if (!m) continue; const [p, q] = G.xy(j); g.beginPath(); g.moveTo(x, y); g.lineTo(p, q); g.lineWidth = m > 1 ? 2.4 : 1; g.stroke(); } }
+  g.globalAlpha = 1; }
+function ybLabels(g, G, col){ g.fillStyle = col; g.font = '10px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let v = 0; v < YBN; v++) g.fillText(v, G.c + (G.R + 2.6 * G.lr) * Math.cos(G.ang(v)), G.c + (G.R + 2.6 * G.lr) * Math.sin(G.ang(v))); }
+function ybNode(ev, cvId){ const r = $(cvId).getBoundingClientRect(), G = ybGeo(r.width), x = ev.clientX - r.left, y = ev.clientY - r.top; let best = -1, bd = r.width * 0.08;
+  for (let v = 0; v < YBN; v++){ const [p, q] = G.xy(v), d = Math.hypot(p - x, q - y); if (d < bd){ bd = d; best = v; } } return best; }
+function drawYBG(){ const {g, W} = setupCanvas('w-ybg', 'c-ybg', 520), G = ybGeo(W), live = css('--live'), c1 = css('--c1'), mu = css('--muted'), ink = css('--ink'), q0 = YBPW[YBT][YBH], q1 = YBPW[Math.min(32, YBT + 1)][YBH], e = YBF * YBF * (3 - 2 * YBF), rad = m => W * 0.085 * Math.sqrt(m);
+  ybBase(g, G, mu, 0.5);
+  for (let v = 0; v < YBN; v++){ const [x, y] = G.xy(v), m = YBF > 0 ? q0[v] * Math.max(0, 1 - 3 * e) + q1[v] * Math.max(0, 3 * e - 2) : q0[v];   // in flight the mass leaves over the first third of the step and lands over the last
+    if (m > 1e-6){ g.beginPath(); g.arc(x, y, rad(m), 0, TAU); g.fillStyle = live; g.globalAlpha = 0.9; g.fill(); g.globalAlpha = 1; }
+    g.beginPath(); g.arc(x, y, rad(YBPI[v]), 0, TAU); g.strokeStyle = ink; g.lineWidth = 1.3; g.stroke();
+    if (v === YBH){ g.beginPath(); g.arc(x, y, rad(YBPI[v]) + 5, 0, TAU); g.strokeStyle = c1; g.lineWidth = 2; g.stroke(); } }
+  if (YBF > 0) for (let i = 0; i < YBN; i++) for (let j = 0; j < YBN; j++){ const f = q0[i] * YBP[i][j]; if (f < 1e-4) continue; const [x, y] = G.at(i, j, e, 0); g.beginPath(); g.arc(x, y, rad(f), 0, TAU); g.fillStyle = live; g.globalAlpha = 0.85; g.fill(); }
+  g.globalAlpha = 1; ybLabels(g, G, mu); }
+function renderYBG(){ const t = YBT, h = YBH, q = YBPW[t][h], d = Math.sqrt(q.reduce((s, x, j) => s + (x - YBPI[j]) ** 2 / YBPI[j], 0)), d0 = Math.sqrt(1 / YBPI[h] - 1), tr = YBPW[t].reduce((s, r, i) => s + r[i], 0) - 1;
+  $('ybgt').textContent = t; $('ybgstep').disabled = t >= 32; $('ybgplay').textContent = YBGPLAY ? 'Pause' : 'Walk'; $('ybgplay').disabled = t >= 32;
+  $('ybg-read').innerHTML = `After <b>${t}</b> step${t === 1 ? '' : 's'} from curve ${h}: back on it with chance <b>${ybFe(q[h])}</b>; its even share is ${YB.mass[h]}/${YBM} = ${YBPI[h].toFixed(4)}.<br>
+    Distance from the even state, measured in the weights: <b>${ybFe(d)}</b>. The sealed bound λ² ≤ 8 allows at most (2√2/3)<sup>${t}</sup> of the starting ${d0.toFixed(3)}, which is ${ybFe(d0 * (YBR / 3) ** t)}.<br>
+    Over all 15 starting curves the chances of being back add to Tr B<sup>${t}</sup>/3<sup>${t}</sup> = <b>${(1 + tr).toFixed(4)}</b>: 1 from the photon and ${(tr < 0 ? '−' : '') + ybFe(Math.abs(tr))} from the other 14 eigenvalues together.`;
+  drawYBG(); }
+function ybgStep(){ if (YBT >= 32 || YBF > 0) return; const id = ++YBGRUN; let t0 = null; YBF = 1e-6;
+  const done = () => { YBF = 0; YBT++; renderYBG(); if (YBGPLAY) setTimeout(ybgPlay, 150); };
+  const tick = t => { if (id !== YBGRUN) return; if (t0 === null) t0 = t; const u = Math.min(1, (t - t0) / 900); if (u < 1){ YBF = Math.max(1e-6, u); drawYBG(); requestAnimationFrame(tick); } else done(); };
+  requestAnimationFrame(tick); setTimeout(() => { if (id === YBGRUN && t0 === null){ YBGRUN++; done(); } }, 500); }   // a page that is not being painted still takes the step
+function ybgPlay(){ if (!YBGPLAY || YBF > 0) return; if (YBT >= 32){ YBGPLAY = false; renderYBG(); return; } ybgStep(); }
+// Two walkers, n steps each. A walk is sampled uniformly among all walks of n steps from a to b, counted as B counts them: from x with r steps left,
+// the next curve y is taken with weight B(x, y) · Bʳ⁻¹(y, b).
+function ybWalk(a, b, n){ if (n > 32 || !(YBPW[n][a][b] > 0)) return null; const w = [a]; let x = a;
+  for (let r = n; r >= 1; r--){ const wt = YBP[x].map((p, y) => p * YBPW[r - 1][y][b]); let u = Math.random() * wt.reduce((s, v) => s + v, 0), pick = -1; for (let y = 0; y < YBN; y++){ if (!(wt[y] > 0)) continue; pick = y; u -= wt[y]; if (u <= 0) break; } x = pick; w.push(x); }
+  return w; }
+function ybSample(){ const n = 2 ** YBK; YBWK = {n, home: [ybWalk(YBH1, YBH1, n), ybWalk(YBH2, YBH2, n)], swap: [ybWalk(YBH1, YBH2, n), ybWalk(YBH2, YBH1, n)]}; }
+function drawYBH(){ const n = YBWK.n, live = css('--live'), c1 = css('--c1'), mu = css('--muted'), s = YBS * n;
+  [['w-ybh1', 'c-ybh1', YBWK.home], ['w-ybh2', 'c-ybh2', YBWK.swap]].forEach(([wid, cid, ws]) => { const {g, W} = setupCanvas(wid, cid, 400), G = ybGeo(W); ybBase(g, G, mu, 0.4); g.lineJoin = 'round';
+    ws.forEach((w, k) => { if (!w) return; g.strokeStyle = k ? c1 : live; g.lineWidth = 2; g.globalAlpha = n > 8 ? 0.5 : 0.85;   // each walker keeps to its own lane beside the line, so a step out and the step back show as two
+      for (let i = 0; i < n && i < s; i++){ const u1 = Math.min(1, s - i), m = w[i] === w[i + 1] ? 24 : 1; g.beginPath(); for (let q = 0; q <= m; q++){ const [x, y] = G.at(w[i], w[i + 1], u1 * q / m, k ? 5.5 : 2.5); if (q) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); } });
+    g.globalAlpha = 1;
+    for (let v = 0; v < YBN; v++){ const [x, y] = G.xy(v); g.beginPath(); g.arc(x, y, 4, 0, TAU); g.fillStyle = mu; g.fill(); }
+    [[YBH1, live, 9], [YBH2, c1, 12.5]].forEach(([v, col, r]) => { const [x, y] = G.xy(v); g.beginPath(); g.arc(x, y, r, 0, TAU); g.strokeStyle = col; g.lineWidth = 2.5; g.stroke(); });
+    ws.forEach((w, k) => { if (!w) return; const i = Math.min(n - 1, Math.floor(s)), [x, y] = G.at(w[i], w[i + 1], Math.min(1, s - i), k ? 5.5 : 2.5); g.beginPath(); g.arc(x, y, 5.5, 0, TAU); g.fillStyle = k ? c1 : live; g.fill(); });
+    ybLabels(g, G, mu);
+    if (!ws[0] || !ws[1]){ g.clearRect(G.c - 78, G.c - 22, 156, 40); g.fillStyle = mu; g.font = '12px system-ui, sans-serif'; (n > 32 ? [n + ' steps each:', 'too many to draw'] : ['no walk of ' + n + ' steps', 'joins these two homes']).forEach((t, i) => g.fillText(t, G.c, G.c - 10 + 17 * i)); } }); }
+function renderYBH(){ const n = 2 ** YBK, Pn = YBP2[YBK], a = YBH1, b = YBH2, hm = Pn[a][a] * Pn[b][b], sw = Pn[a][b] * Pn[b][a], cur = YB.pw[YBK - 1], nxt = YB.pw[YBK], T = BigInt(cur.tr), rt = v => v >= 1000 ? v.toExponential(2) : v >= 10 ? v.toFixed(1) : v.toFixed(3);
+  $('ybh-cap').innerHTML = `Walker 1 lives on curve ${a}, walker 2 on curve ${b}, and each takes ${n} steps. On the left each ends at its own home. On the right each ends at the other's, and gold followed by blue is one loop of ${2 * n} steps. The walks drawn are samples, picked at random among all the walks with these ends. The next click on a curve moves the home of walker ${YBTURN + 1}.`;
+  $('ybh-read').innerHTML = `From these two homes: both come home with chance <b>${ybFe(hm)}</b>` + (sw > 0 ? `; they swap with chance <b>${ybFe(sw)}</b>, so coming home is <b>${rt(hm / sw)}</b> times as likely.` : `; they cannot swap, because no walk of ${n} steps joins these homes.`)
+    + `<br>Over every pair of homes: <b>${ybBig((T * T).toString())}</b> ways for both to come home, (Tr Bⁿ)², against <b>${ybBig(nxt.tr)}</b> ways to swap, Tr B²ⁿ. Their ratio is e<sup>p(n)</sup> = <b>${cur.p >= 1e-3 ? Math.exp(cur.p).toFixed(4) : '1 + ' + cur.p.toExponential(2)}</b>.`;
+  drawYBH(); }
+function ybhGo(){ ybSample(); const id = ++YBHRUN, n = YBWK.n, dur = 900 + 100 * n; let t0 = null; YBS = YBWK.home[0] ? 0 : 1; renderYBH(); if (YBS) return;
+  const tick = t => { if (id !== YBHRUN) return; if (t0 === null) t0 = t; YBS = Math.min(1, (t - t0) / dur); drawYBH(); if (YBS < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); setTimeout(() => { if (id === YBHRUN && t0 === null){ YBHRUN++; YBS = 1; drawYBH(); } }, 500); }   // a page that is not being painted shows the finished walks
 function drawYBW(){ const bx = $('c-ybw'), W = Math.max(260, bx.clientWidth), H = 250, m = {l: 40, r: 10, t: 10, b: 26}, w = YB.ev.map(v => Math.exp(YBX * Math.log(Math.abs(v) / 3))), Z = w.reduce((a, b) => a + b, 0);
   const fr = frame(W, H, m, [-0.7, YB.ev.length - 0.3], [0, 1], {xt: [0], xfmt: () => 'photon', yt: [0, 0.25, 0.5, 0.75, 1]}), bw = (fr.sx(1) - fr.sx(0)) * 0.7;
   let s = `<svg viewBox="0 0 ${W} ${H}">` + fr.s;
@@ -2193,7 +2305,8 @@ function drawYBW(){ const bx = $('c-ybw'), W = Math.max(260, bx.clientWidth), H 
   bx.innerHTML = s + '</svg>'; }
 function renderYB(){ const n = 2 ** YBK, cur = YB.pw[YBK - 1], nxt = YB.pw[YBK], ev = YB.ev, lam2 = Math.max(...ev.slice(1).map(Math.abs)), det = v => (8 - v * v) / 4;
   const fe = v => v >= 1e-3 ? v.toFixed(4) : v.toExponential(2), big = t => t.length <= 13 ? t : t[0] + '.' + t.slice(1, 4) + ' × 10^' + (t.length - 1);
-  $('ybnv').textContent = n; $('ybdbl').disabled = YBK >= YBMAX; YBX = n;
+  $('ybnv').textContent = n; $('ybdbl').disabled = $('ybdbl2').disabled = YBK >= YBMAX; YBX = n;
+  if (!YBWK || YBWK.n !== n){ YBHRUN++; ybSample(); YBS = 1; } renderYBH(); renderYBG();
   const hold = cur.p <= 0.25 ? (nxt.p <= 4 * cur.p * cur.p ? 'holds' : 'fails') : '—';
   $('yb-stats').innerHTML = [[big(cur.tr), `Tr Bⁿ at n = ${n}: the closed walks of n steps, the partition function of time period n`],
     [fe(cur.s / (1 + cur.s)), 'the share of that trace off the photon'],
@@ -2226,12 +2339,17 @@ function renderYB(){ const n = 2 ** YBK, cur = YB.pw[YBK - 1], nxt = YB.pw[YBK],
     + `<text x="${X(0.5) + 6}" y="${oy + 19}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--live)">u = ½, s = 1</text><text x="${X(1)}" y="${oy - 11}" text-anchor="middle" class="lbl" style="font-size:10.5px;fill:var(--live)">u = 1, s = 0</text>`;
   bc.innerHTML = sc + '</svg>';
   $('yb-note').innerHTML = `Computed by this page's generator from the sealed matrix <span class="mono">brandt167</span> and its weights <span class="mono">mass167</span>: the traces are exact integers, and the eigenvalues, found by Jacobi rotations, agree with them to ${YB.chk.toExponential(1)}. These numbers are not receipts.
+    The weights are 6 on thirteen curves, 3 on one and 2 on one (classically 12 over the number of automorphisms of the curve; the page uses only the sealed numbers).
+    Three things on the drawings are this page's linear algebra, not sealed statements in this form. The cloud's bound: its distance from the even state, measured in the weights, shrinks by 2√2/3 a step at worst, from <span class="mono">brandt167_ramanujan</span> and <span class="mono">brandt167_selfAdjoint</span> by the spectral theorem.
+    Home against swap: (Tr Bⁿ)² is the sum over pairs of homes of Bⁿ(A, A) · Bⁿ(B, B), and Tr B²ⁿ the sum of Bⁿ(A, B) · Bⁿ(B, A).
+    And at an even number of steps coming home is at least as likely as a swap for every pair of homes, because Bⁿ is then nonnegative in the weights: positivity, read off two walkers.
     What carries over: the trace picture of the Yang–Mills folder, on an object of the Riemann work that has a transfer operator, with its vacuum (the photon) and its gap (Ramanujan at 2) sealed.
     What does not: there is one direction here, the Hecke step at 2, so there is p and no q or Δ; the record has no Brandt matrices at odd primes with which to double a second direction (<span class="mono">dag/STATE.md</span>, row Yang–Mills positivity).
     And this is one level. ζ's own form, the Weil form on windows, has no transfer operator and is not an instance of the Yang–Mills folder's one-scale inequality, so the open statement on either side does not map to the other (the intake notes of <span class="mono">ym_krein_pencil</span>).
     The open input on our side stays the one that row names: realisations whose Gram kernels converge to the Weil kernel above level 7/2.`; }
 function renderYBFacts(){ const pl = n => `<span class="mono" style="font-size:11.5px">${n}</span>`;
   $('yb-facts').innerHTML = `<div>${ref('RH.Thesis.Ramanujan167.brandt167_row_sum')} B₂(167) sends the constant vector to 3 times itself: the photon, eigenvalue 3.</div>
+    <div>${ref('RH.Thesis.Ramanujan167.brandt167_selfAdjoint')} the matrix mass · B₂(167) is symmetric: a step from i to j, weighted by the mass of i, is a step from j to i weighted by the mass of j. With the row sums, a step carries the weights to 3 times themselves: the even state. ${ref('RH.Thesis.Ramanujan167.mass167_sum')} the weights add to 83.</div>
     <div>${ref('RH.Thesis.Ramanujan167.brandt167_ramanujan')} a real eigenvector of B₂(167) that is mass-orthogonal to the photon has λ² ≤ 8.</div>
     <div>${ref('RH.Thesis.Ramanujan167.brandt167_ihara_rh')} for such a λ, every root u of 2u² − λu + 1 has |u|² = ½.</div>
     <div>${ref('RH.WilsonPencil.transfer_metric')} T<sub>λ</sub>ᵀ M<sub>λ</sub> T<sub>λ</sub> = 2 M<sub>λ</sub>, for T<sub>λ</sub> = [[λ, −2], [1, 0]] and M<sub>λ</sub> = [[1, −λ/2], [−λ/2, 2]].</div>
@@ -2240,9 +2358,17 @@ function renderYBFacts(){ const pl = n => `<span class="mono" style="font-size:1
     <div>${ref('RH.IharaKM.trace_W_pow')} Tr Wⁿ⁺¹ is the sum, over the closed reduced paths of length n + 1, of the traces of their Wilson loops (the ordered product of a matrix on every edge, its inverse when the edge is run backward). Those paths never turn straight back; Tr Bⁿ on this page counts all closed walks.</div>
     <div>${iref('RH.YMDictionary.finite_massGap')} on a Brandt level, at a Hecke prime ℓ away from the level, H = (ℓ + 1) − T<sub>ℓ</sub> is self-adjoint and nonnegative, its kernel is the photon line, and every other eigenvalue is real in [(√ℓ − 1)², (√ℓ + 1)²].</div>
     <div>${pl('YangMills.WilsonPencil.metric_nonneg_iff_contract')} <span class="badge b-missing">intake, not in the DAG</span> for the step normalised to fix the vacuum, an eigenvalue μ has det M ≥ 0 exactly when |μ| ≤ 2√q/(q + 1); at q = 2 that is 2√2/3. ${pl('Spectrum.p_double_le')} and ${pl('Spectrum.ratio_pow_le')}, in the section above, ask for eigenvalues ≥ 0, so they are read here on B², the even periods.</div>`; }
-$('ybdbl').addEventListener('click', () => { if (YBK >= YBMAX || YBX !== 2 ** YBK) return; const id = ++YBRUN, t0 = performance.now(), n = 2 ** YBK;
-  const tick = t => { if (id !== YBRUN) return; const u = Math.min(1, Math.max(0, (t - t0) / 1300)), e = u * u * (3 - 2 * u); YBX = n * (1 + e); if (u < 1){ drawYBW(); requestAnimationFrame(tick); } else { YBK++; renderYB(); } }; requestAnimationFrame(tick); });
-$('ybrst').addEventListener('click', () => { YBRUN++; YBK = 1; renderYB(); });
+function ybDouble(){ if (YBK >= YBMAX) return; const id = ++YBRUN, n = 2 ** YBK; let t0 = null; YBK++; renderYB(); YBX = n; drawYBW(); ybhGo();   // the walkers answer at once; the bars run from period n to 2n
+  const tick = t => { if (id !== YBRUN) return; if (t0 === null) t0 = t; const u = Math.min(1, (t - t0) / 1300), e = u * u * (3 - 2 * u); YBX = n * (1 + e); drawYBW(); if (u < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); setTimeout(() => { if (id === YBRUN && t0 === null){ YBX = 2 * n; drawYBW(); } }, 500); }
+function ybReset(){ YBRUN++; YBK = 1; renderYB(); ybhGo(); }
+['ybdbl', 'ybdbl2'].forEach(id => $(id).addEventListener('click', ybDouble)); ['ybrst', 'ybrst2'].forEach(id => $(id).addEventListener('click', ybReset));
+$('ybhnew').addEventListener('click', ybhGo);
+['c-ybh1', 'c-ybh2'].forEach(id => $(id).addEventListener('click', ev => { const v = ybNode(ev, id); if (v < 0) return; if (YBTURN) YBH2 = v; else YBH1 = v; YBTURN = 1 - YBTURN; ybhGo(); }));
+$('c-ybg').addEventListener('click', ev => { const v = ybNode(ev, 'c-ybg'); if (v < 0) return; YBGRUN++; YBF = 0; YBGPLAY = false; YBH = v; YBT = 0; renderYBG(); });
+$('ybgstep').addEventListener('click', () => { YBGPLAY = false; $('ybgplay').textContent = 'Walk'; ybgStep(); });
+$('ybgplay').addEventListener('click', () => { YBGPLAY = !YBGPLAY; $('ybgplay').textContent = YBGPLAY ? 'Pause' : 'Walk'; ybgPlay(); });
+$('ybgrst').addEventListener('click', () => { YBGRUN++; YBF = 0; YBGPLAY = false; YBT = 0; renderYBG(); });
 
 function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
 requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
