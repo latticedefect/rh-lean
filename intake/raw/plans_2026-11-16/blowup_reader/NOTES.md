@@ -31,3 +31,23 @@ every theorem on `[propext, Classical.choice, Quot.sound]`.
 * The door is elementary (at a zero of `ζ` the sequence is `0`); its hypothesis, with `W` the Ward term, is the Bridge's
   `WardConvergence` restricted to the strip, RH-strength. Open: the hypothesis itself. Not in Lean: the Ward term as an entire
   function (`exp(−E₁((s−1) log P))`; Mathlib has no complex `E₁`) and the explicit formula, which the blow-up reading uses.
+
+## `WardBase.lean` (Tom: "can you try to prove something why not", "we have the dimensions that move around the strip converges")
+Same namespace; imports `Sections`, `SectionsLevel` (intake build) and the sealed `Def_FoldStep`, `Def_RH_Triangle_FoldOrbits`,
+`rungs_definite_iff_zeroFree`, `rh_iff_abscissa`. `sh …/test.sh WardBase` (`WardBase.out`): no errors, no warnings, no `sorry`;
+every theorem on `[propext, Classical.choice, Quot.sound]`. (`partialDet` is defined in both files, so the two are not imported
+together; a merge keeps one.)
+
+| name | statement |
+|---|---|
+| `wardInt P s`, `ward P s` | `∫_P^∞ u^{−s}/log u du` and `exp(−wardInt)`: the Ward factor `exp(li(P^{1−s}))` in its `Re s > 1` form |
+| `euler_part_tendsto` | `Re s > 1`: `ζ(s)·∏_{p≤P}(1 − p^{−s}) → 1` (Mathlib's `riemannZeta_eulerProduct`) |
+| `wardInt_tendsto_zero` | `Re s > 1`: `‖wardInt P s‖ ≤ P^{1−σ}/(σ − 1)` for `P ≥ 3`, so `→ 0` |
+| **`ward_tendsto_of_one_lt_re`** | **Ward convergence at the top rung:** `Re s > 1`: `ζ(s)·∏_{p≤P}(1 − p^{−s})·exp(li(P^{1−s})) → 1`, with the actual Ward factor |
+| `zeroFreeAbove_of_corrected_tendsto` | any correction with `ζ·∏·W → 1` on `θ < Re s < 1` gives the sealed `ZeroFreeAbove θ` |
+| **`rungs_of_corrected_tendsto`** | `θ ≥ ½`: the same gives `RungDefinite D` for every `D ∈ (4θ, 4]` (through the sealed `rungs_definite_iff_zeroFree`) |
+
+The rung ladder in Ward coordinates: rung `D` is Ward convergence down to `Re s = D/4`. Proved: the top (`D = 4`, `Re s > 1`), with
+the true counterterm. Open: every rung `D < 4`, i.e. Ward convergence on `Re s > θ` for some `θ < 1`, which is a zero-free
+vertical half-plane, not known for any `θ < 1`. The next step down, the line `Re s = 1` (`t ≠ 0`), is true (prime number theorem
+strength) and not at the pin.
