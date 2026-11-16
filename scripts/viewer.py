@@ -162,7 +162,7 @@ AREA_OF_PREFIX = {
     'RH.Bessel': 8, 'RH.DigammaSeries': 8, 'RH.GoldenDigamma': 8, 'RH.GhostDigamma': 8, 'RH.Screw': 8,
     'RH.Theta': 8, 'RH.Mellin': 8,
     # curves, triangle groups, E8 and lattices
-    'RH.RHCurves': 9, 'RH.TriangleFamily': 9, 'RH.TriangleGeometric': 9, 'RH.Connect.E8Fold': 9,
+    'RH.RHCurves': 9, 'RH.TriangleFamily': 9, 'RH.TriangleGeometric': 9, 'RH.Connect.E8Fold': 9, 'RH.HopfE8': 9,
     'RH.FoldOrbits': 9, 'RH.SheetSwap': 9, 'RH.Golden': 9, 'RH.GoldenFold': 9, 'GoldenIcosian': 9, 'RH.Horn': 9,
     'RH.HornWick': 9, 'RH.DLadder': 9, 'RH.DLadderMap': 9, 'RH.Connect.OrderLadder': 9, 'RH.E8Absorption': 9,
     'RH.Thesis.RHCurves': 9, 'RH.Thesis.Ihara': 9, 'RH.AttackCurves': 9, 'RH.RiemannRochAttack': 9, 'RH.SCount': 9, 
