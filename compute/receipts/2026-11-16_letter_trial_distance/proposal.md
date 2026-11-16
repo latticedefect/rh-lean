@@ -99,3 +99,20 @@ Not seen: any value of `d`, `D`, `E` or `R`; `K_x` has not been computed here at
   at `w = a − log n`, and its energy is small only through a cancellation that a truncated smooth basis does not keep.
   Only the least excess `η_min = δ d²` compatible with the distance is reported.
 * Positive verdicts are numerical statements on `[2, 4]`; they are not the door's hypotheses.
+
+## Amendment 1 (2026-11-16, before any computation; committed with the generator)
+The stored ground state is a polynomial of degree 126 in `w/a`. A 48-node rule is exact only to degree 95, so the
+quadrature fixed above would not integrate `K_x · θ_x` to the accuracy control C3 asks, for a reason that has nothing to
+do with the measurement. Changed, and nothing else:
+* inner products and norms on each interval between breakpoints: **100** Gauss–Legendre nodes (was 48);
+* C3 compares with **140** nodes (was 64);
+* the transform of the stored ground state: 200 nodes on `[−a, a]`; the transform of `K_x`: the same 100 nodes per piece;
+* `⟨K_x, K_x(−·)⟩` (for `d_even` and `o`) on the intervals between the breakpoints and their mirrors;
+* the prolate "Legendre basis of size 120" means the functions `P̄_0 … P̄_119`, of which the 60 even ones are used
+  (C2: size 160, 80 even);
+* C1's `χ` is the least-squares factor over the four points; C4 checks a sign change of the stored vector's transform
+  within `10⁻⁶` of the stored zero and reports the stored vector's Gram norm (its unit norm "after normalisation" was
+  empty as written); C5 uses the 21 or more interior points of the pieces at `x = 3.5`;
+* C6's sum over `n` runs until `n e^w > 12`, and its integral uses 100 nodes on each of `[−6,−3]`, `[−3,−1.5]`,
+  `[−1.5,0]`, `[0,1.5]`, `[1.5,3]`, `[3,6]`.
+Generator: `compute/sage/letter_trial_distance/letter_trial_distance.py`.
