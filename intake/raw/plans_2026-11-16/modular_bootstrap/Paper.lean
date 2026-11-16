@@ -447,6 +447,191 @@ def LemmaB3 : Prop :=
     (∫ t in Set.Ioi (0:ℝ), |g t|) ≤ 4 / π ^ 2 * cardyMass (cp / 12) g ∧
       ∀ t, 0 ≤ t → |g t| ≤ 8 / π * cardyMass (cp / 12) g
 
+/-! ## Lemma 6.3 — the uniformizing map and the fold of the slits
+
+On the real boundary of the upper half-plane the conformal map of Lemma 6.3 is `b(z) = (1/2π) log((z − 1)/(z(z + 1)))`.
+Each slit is the image of an interval folded at its tip; the fold is `z ↦ (z + 1)/(z − 1)`, and the tips are its fixed
+points `1 ± √2`, where `e^{2πb} = 3 − 2√2 = e^{−2πx₁*}`. -/
+
+/-- `e^{2πb(z)} = (z − 1)/(z(z + 1))` ((6.12)). -/
+noncomputable def unif (z : ℝ) : ℝ := (z - 1) / (z * (z + 1))
+
+/-- The fold of the slits: `z ↦ (z + 1)/(z − 1)`. -/
+noncomputable def foldMap (z : ℝ) : ℝ := (z + 1) / (z - 1)
+
+/-- The uniformizing map takes the same value at `z` and at its fold: the two lips of a slit. -/
+theorem unif_fold {z : ℝ} (h0 : z ≠ 0) (h1 : z ≠ 1) (hm1 : z ≠ -1) : unif (foldMap z) = unif z := by
+  unfold unif foldMap
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have a2 : z + 1 ≠ 0 := fun h => hm1 (by linarith)
+  have e1 : (z + 1) / (z - 1) - 1 = 2 / (z - 1) := by field_simp; ring
+  have e2 : (z + 1) / (z - 1) + 1 = 2 * z / (z - 1) := by field_simp; ring
+  rw [e1, e2]
+  field_simp
+
+/-- The fold is an involution. -/
+theorem foldMap_involutive {z : ℝ} (h1 : z ≠ 1) : foldMap (foldMap z) = z := by
+  unfold foldMap
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have e1 : (z + 1) / (z - 1) - 1 = 2 / (z - 1) := by field_simp; ring
+  have e2 : (z + 1) / (z - 1) + 1 = 2 * z / (z - 1) := by field_simp; ring
+  rw [e1, e2]
+  field_simp
+
+/-- The tips: the fixed points of the fold are `1 ± √2` (Lemma 6.3, (C.1)). -/
+theorem foldMap_fixed_iff {z : ℝ} (h1 : z ≠ 1) :
+    foldMap z = z ↔ z = 1 + Real.sqrt 2 ∨ z = 1 - Real.sqrt 2 := by
+  unfold foldMap
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  rw [div_eq_iff a1]
+  constructor
+  · intro h
+    have h' : (z - 1 - Real.sqrt 2) * (z - 1 + Real.sqrt 2) = 0 := by
+      linear_combination (-1 : ℝ) * h - hs
+    rcases mul_eq_zero.mp h' with h'' | h''
+    · left; linarith
+    · right; linarith
+  · rintro (h | h) <;> rw [h] <;> linear_combination (-1 : ℝ) * hs
+
+/-- `e^{πx₁*} = 1 + √2`. -/
+theorem exp_pi_xStar : Real.exp (π * xStar) = 1 + Real.sqrt 2 := by
+  have h : π * xStar = Real.arsinh 1 := by
+    unfold xStar
+    field_simp
+  rw [h, Real.exp_arsinh]
+  norm_num
+
+/-- `e^{−2πx₁*} = 3 − 2√2`. -/
+theorem exp_neg_two_pi_xStar : Real.exp (-(2 * π * xStar)) = 3 - 2 * Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have e : -(2 * π * xStar) = -(π * xStar) + -(π * xStar) := by ring
+  rw [e, Real.exp_add, Real.exp_neg, exp_pi_xStar, ← mul_inv]
+  exact inv_eq_of_mul_eq_one_right (by linear_combination (-(2 * Real.sqrt 2 + 1)) * hs)
+
+/-- At the tip the uniformizing map is `3 − 2√2`. -/
+theorem unif_tip : unif (1 + Real.sqrt 2) = 3 - 2 * Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  unfold unif
+  rw [div_eq_iff (by positivity)]
+  linear_combination (2 * Real.sqrt 2 + 3) * hs
+
+/-- **The tip of the slit is `x₁*`** (Lemma 6.3: `b(1 ∓ √2) = ±x₁*`): `(1/2π) log(unif(1 + √2)) = −x₁*`. -/
+theorem b_tip : 1 / (2 * π) * Real.log (unif (1 + Real.sqrt 2)) = -xStar := by
+  have hpi : π ≠ 0 := Real.pi_ne_zero
+  rw [unif_tip, ← exp_neg_two_pi_xStar, Real.log_exp]
+  field_simp
+
+/-! ## The fold is the Frobenius swap at the place 2
+
+In `α = z − 1` the fold is `α ↦ 2/α`: the exchange of the two roots `α`, `β = 2/α` of a Hecke factor
+`1 − (α + β)t + 2t²` at the prime 2.  With `α = 2^s` it is the reflection `s ↦ 1 − s`, and the tip is `s = ½`.  The
+uniformizing variable is `e^{−2πb} = z · z* = (1 + α)(1 + β)`, the factor at `t = −1`; on the fixed circle `|α|² = 2`
+(the line `Re s = ½`) it is the perfect square `|z|²`, and it runs over the gap `|b| ≤ x₁*` between the tips. -/
+
+/-- **The fold is the swap `α ↦ 2/α`** in `α = z − 1`. -/
+theorem foldMap_eq_swap {z : ℝ} (h1 : z ≠ 1) : foldMap z = 1 + 2 / (z - 1) := by
+  unfold foldMap
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  rw [div_eq_iff a1, add_mul, div_mul_cancel₀ _ a1]
+  ring
+
+/-- **`e^{−2πb(z)} = z · z*`**: the uniformizing variable is the inverse of the product of a point and its fold. -/
+theorem unif_mul_fold {z : ℝ} (h0 : z ≠ 0) (h1 : z ≠ 1) (hm1 : z ≠ -1) : unif z * (z * foldMap z) = 1 := by
+  unfold unif foldMap
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have a2 : z + 1 ≠ 0 := fun h => hm1 (by linarith)
+  field_simp
+
+/-- **`e^{−2πb}` is the Hecke factor of the prime 2 at `t = −1`**: with `z = 1 + α`,
+`1/unif(z) = 1 − (α + 2/α)t + 2t²` at `t = −1`, which is `(1 + α)(1 + 2/α)`. -/
+theorem inv_unif_hecke {α : ℝ} (h0 : α ≠ 0) (h1 : α ≠ -1) (h2 : α ≠ -2) :
+    (unif (1 + α))⁻¹ = 1 - (α + 2 / α) * (-1) + 2 * (-1) ^ 2 := by
+  unfold unif
+  have a1 : 1 + α ≠ 0 := fun h => h1 (by linarith)
+  have a2 : 1 + α + 1 ≠ 0 := fun h => h2 (by linarith)
+  rw [inv_div, show 1 + α - 1 = α by ring]
+  field_simp
+  ring
+
+/-- **The fold is the reflection `s ↦ 1 − s`** in the coordinate `z = 1 + 2^s`. -/
+theorem fold_rpow (s : ℝ) : foldMap (1 + (2:ℝ) ^ s) = 1 + (2:ℝ) ^ (1 - s) := by
+  have hpos : 0 < (2:ℝ) ^ s := Real.rpow_pos_of_pos (by norm_num) _
+  rw [foldMap_eq_swap (by linarith), add_sub_cancel_left, Real.rpow_sub (by norm_num), Real.rpow_one]
+
+/-- The tip is `s = ½`: `1 + 2^{1/2} = 1 + √2`. -/
+theorem tip_rpow : 1 + (2:ℝ) ^ ((1:ℝ) / 2) = 1 + Real.sqrt 2 := by
+  rw [Real.sqrt_eq_rpow]
+
+/-- **On the fixed circle of the fold the uniformizing variable is a perfect square**: for `|z − 1|² = 2`,
+`(z − 1)/(z(z + 1)) = 1/|z|²` (there the fold is complex conjugation). -/
+theorem unifC_circle {z : ℂ} (hz : Complex.normSq (z - 1) = 2) :
+    (z - 1) / (z * (z + 1)) = 1 / (Complex.normSq z : ℂ) := by
+  have hw : (z - 1) * (starRingEnd ℂ) (z - 1) = 2 := by
+    rw [Complex.mul_conj, hz]; norm_num
+  have h1 : z - 1 ≠ 0 := by
+    intro h; rw [h] at hz; simp at hz
+  have h0 : z ≠ 0 := by
+    intro h; rw [h] at hz; norm_num at hz
+  have hc : (starRingEnd ℂ) z ≠ 0 := by simpa using h0
+  have e : z + 1 = (z - 1) * (starRingEnd ℂ) z := by
+    rw [map_sub, map_one] at hw
+    linear_combination (-1 : ℂ) * hw
+  rw [← Complex.mul_conj, e]
+  field_simp
+
+/-- On the circle `z = 1 + √2 e^{iθ}`, `|z|² = 3 + 2√2 cos θ`. -/
+theorem normSq_circle (θ : ℝ) :
+    Complex.normSq (1 + (Real.sqrt 2 : ℂ) * Complex.exp (θ * Complex.I))
+      = 3 + 2 * Real.sqrt 2 * Real.cos θ := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have e : 1 + (Real.sqrt 2 : ℂ) * Complex.exp (θ * Complex.I)
+      = ((1 + Real.sqrt 2 * Real.cos θ : ℝ) : ℂ) + ((Real.sqrt 2 * Real.sin θ : ℝ) : ℂ) * Complex.I := by
+    rw [Complex.exp_mul_I]; push_cast; ring
+  rw [e, Complex.normSq_add_mul_I]
+  linear_combination (Real.cos θ ^ 2 + Real.sin θ ^ 2) * hs + 2 * Real.sin_sq_add_cos_sq θ
+
+/-- `e^{2πx₁*} = 3 + 2√2`. -/
+theorem exp_two_pi_xStar : Real.exp (2 * π * xStar) = 3 + 2 * Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have e : 2 * π * xStar = π * xStar + π * xStar := by ring
+  rw [e, Real.exp_add, exp_pi_xStar]
+  linear_combination hs
+
+/-- **The fixed circle is the gap between the tips**: on `z = 1 + √2 e^{iθ}`, `|log |z|²| ≤ 2πx₁*`, that is
+`|b| ≤ x₁*`, with the tips at `θ = 0` and `θ = π`. -/
+theorem circle_in_gap (θ : ℝ) :
+    |Real.log (3 + 2 * Real.sqrt 2 * Real.cos θ)| ≤ 2 * π * xStar := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hlt : 2 * Real.sqrt 2 < 3 := by nlinarith
+  have hc1 := Real.cos_le_one θ
+  have hc2 := Real.neg_one_le_cos θ
+  have hlo : 3 - 2 * Real.sqrt 2 ≤ 3 + 2 * Real.sqrt 2 * Real.cos θ := by nlinarith
+  have hhi : 3 + 2 * Real.sqrt 2 * Real.cos θ ≤ 3 + 2 * Real.sqrt 2 := by nlinarith
+  have hN : 0 < 3 + 2 * Real.sqrt 2 * Real.cos θ := by linarith
+  rw [abs_le]
+  constructor
+  · rw [Real.le_log_iff_exp_le hN, exp_neg_two_pi_xStar]
+    exact hlo
+  · rw [Real.log_le_iff_le_exp hN, exp_two_pi_xStar]
+    exact hhi
+
+/-- **On the slit, `e^{−2πb}` is a temperature difference**: at `z = 1 − 2^{D/4}`,
+`1/unif(z) = 3 − (2^{D/4} + 2^{1 − D/4})`; the ends `2^{D/4} = 1, 2` are excluded (there `b = ∞`). -/
+theorem inv_unif_temp {D : ℝ} (h1 : (2:ℝ) ^ (D / 4) ≠ 1) (h2 : (2:ℝ) ^ (D / 4) ≠ 2) :
+    (unif (1 - (2:ℝ) ^ (D / 4)))⁻¹ = 3 - ((2:ℝ) ^ (D / 4) + (2:ℝ) ^ (1 - D / 4)) := by
+  have hpos : 0 < (2:ℝ) ^ (D / 4) := Real.rpow_pos_of_pos (by norm_num) _
+  rw [Real.rpow_sub (by norm_num), Real.rpow_one]
+  generalize (2:ℝ) ^ (D / 4) = u at *
+  have a1 : 1 - u ≠ 0 := fun h => h1 (by linarith)
+  have a2 : 1 - u + 1 ≠ 0 := fun h => h2 (by linarith)
+  unfold unif
+  rw [inv_div, show 1 - u - 1 = -u by ring]
+  field_simp
+  ring
+
 end RH.Bootstrap.Paper
 
 #print axioms RH.Bootstrap.Paper.sinh_pi_xStar
@@ -481,3 +666,20 @@ end RH.Bootstrap.Paper
 #print axioms RH.Bootstrap.Paper.half_add_varpi
 #print axioms RH.Bootstrap.Paper.varpi_cayley
 #print axioms RH.Bootstrap.Paper.lemma_B3_arith
+#print axioms RH.Bootstrap.Paper.unif_fold
+#print axioms RH.Bootstrap.Paper.foldMap_involutive
+#print axioms RH.Bootstrap.Paper.foldMap_fixed_iff
+#print axioms RH.Bootstrap.Paper.exp_pi_xStar
+#print axioms RH.Bootstrap.Paper.exp_neg_two_pi_xStar
+#print axioms RH.Bootstrap.Paper.unif_tip
+#print axioms RH.Bootstrap.Paper.b_tip
+#print axioms RH.Bootstrap.Paper.foldMap_eq_swap
+#print axioms RH.Bootstrap.Paper.unif_mul_fold
+#print axioms RH.Bootstrap.Paper.inv_unif_hecke
+#print axioms RH.Bootstrap.Paper.fold_rpow
+#print axioms RH.Bootstrap.Paper.tip_rpow
+#print axioms RH.Bootstrap.Paper.unifC_circle
+#print axioms RH.Bootstrap.Paper.normSq_circle
+#print axioms RH.Bootstrap.Paper.exp_two_pi_xStar
+#print axioms RH.Bootstrap.Paper.circle_in_gap
+#print axioms RH.Bootstrap.Paper.inv_unif_temp

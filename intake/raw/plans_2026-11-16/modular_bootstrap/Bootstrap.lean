@@ -23,6 +23,8 @@ import Theorems.Thm_RH_ArchEnclosure_continuous_archKernel
 import Theorems.Thm_RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
 import Vendor.Nov08.NullWindow
 import Vendor.Whole.Nov10.WireConnes
+import Vendor.Whole.Nov16.HawkingPage
+import Definitions.Def_RH_PhotonRenorm_Ward
 import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_critical_null_vector
 import Theorems.Thm_RH_Plans_DigammaFix_ArchLogSharp_archKernel_ge_log_sharp
 import Theorems.Thm_RH_Hammer_WeilCohnElkies_poissonK_le
@@ -977,6 +979,297 @@ theorem riemannHypothesis_of_approx_far_at_critical
 
 end RH.Bootstrap.NullWire
 
+/-! ## Part 6 — the record's duality is the fold of the paper's slits
+
+The sealed `RH.HawkingPage.kw_duality` (`t ↦ (t + 1)/(t − 1)`, `sinh τ · sinh τ* = 1`) and `dualRung` are the fold
+`z ↦ (z + 1)/(z − 1)` of the paper's uniformizing map (its Lemma 6.3), with `z = t = √(D − 1)`: a rung and its dual
+are the two lips of one point of the slit, the position on the slit is the product of their Boltzmann variables, and
+the self-dual rung `D = 4 + 2√2` is the tip, where `sinh τ = 1` and `e^{−2πx₁*} = 3 − 2√2`. -/
+
+namespace RH.Bootstrap.Duality
+
+open RH.HawkingPage
+
+/-- **The position on the slit is the product of the Boltzmann variables of a rung and its dual.** With `t = √(D − 1)`,
+`(t − 1)/(t(t + 1)) = y_D · y_{D*}` (the left side is `e^{2πb(t)}` of the paper's Lemma 6.3). -/
+theorem unif_eq_yRung_mul {D : ℝ} (hD : 2 < D) :
+    (Real.sqrt (D - 1) - 1) / (Real.sqrt (D - 1) * (Real.sqrt (D - 1) + 1))
+      = yRung D * yRung (dualRung D) := by
+  have ht : 1 < Real.sqrt (D - 1) := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  have a1 : Real.sqrt (D - 1) - 1 ≠ 0 := by linarith
+  have a2 : Real.sqrt (D - 1) + 1 ≠ 0 := by linarith
+  have a3 : Real.sqrt (D - 1) ≠ 0 := by linarith
+  have e1 : (Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1) - 1 = 2 / (Real.sqrt (D - 1) - 1) := by
+    field_simp; ring
+  have e2 : (Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1) + 1
+      = 2 * Real.sqrt (D - 1) / (Real.sqrt (D - 1) - 1) := by
+    field_simp; ring
+  unfold yRung
+  rw [sqrt_dualRung hD, e1, e2]
+  field_simp
+
+/-- `√(3 + 2√2) = 1 + √2`. -/
+theorem sqrt_three_add : Real.sqrt (3 + 2 * Real.sqrt 2) = 1 + Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  rw [show 3 + 2 * Real.sqrt 2 = (1 + Real.sqrt 2) ^ 2 by linear_combination (-1 : ℝ) * hs]
+  exact Real.sqrt_sq (by positivity)
+
+/-- **The self-dual rung is `D = 4 + 2√2`.** -/
+theorem dualRung_selfDual : dualRung (4 + 2 * Real.sqrt 2) = 4 + 2 * Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h3 : Real.sqrt (4 + 2 * Real.sqrt 2 - 1) = 1 + Real.sqrt 2 := by
+    rw [show 4 + 2 * Real.sqrt 2 - 1 = 3 + 2 * Real.sqrt 2 by ring]
+    exact sqrt_three_add
+  have hs0 : Real.sqrt 2 ≠ 0 := hpos.ne'
+  unfold dualRung
+  rw [h3]
+  have e : (1 + Real.sqrt 2 + 1) / (1 + Real.sqrt 2 - 1) = 1 + Real.sqrt 2 := by
+    rw [div_eq_iff (by simp)]
+    linear_combination (-1 : ℝ) * hs
+  rw [e]
+  linear_combination hs
+
+/-- **At the self-dual rung `sinh τ = 1`**: with `t = e^τ = 1 + √2`, `(t − t⁻¹)/2 = 1`.  This is the paper's critical
+point `sinh πb = 1`, `πx₁* = arcsinh 1 = log(1 + √2)`. -/
+theorem sinh_selfDual : ((1 + Real.sqrt 2) - (1 + Real.sqrt 2)⁻¹) / 2 = 1 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have hinv : (1 + Real.sqrt 2)⁻¹ = Real.sqrt 2 - 1 :=
+    inv_eq_of_mul_eq_one_right (by linear_combination hs)
+  rw [hinv]
+  ring
+
+/-- **The self-dual rung sits at the tip of the slit**: the product of its Boltzmann variable with itself is
+`3 − 2√2 = e^{−2 arcsinh 1}`, the value of the paper's uniformizing map at the tip `x₁* = arcsinh(1)/π`. -/
+theorem yRung_selfDual_sq :
+    yRung (4 + 2 * Real.sqrt 2) * yRung (dualRung (4 + 2 * Real.sqrt 2))
+      = Real.exp (-(2 * Real.arsinh 1)) := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have h3 : Real.sqrt (4 + 2 * Real.sqrt 2 - 1) = 1 + Real.sqrt 2 := by
+    rw [show 4 + 2 * Real.sqrt 2 - 1 = 3 + 2 * Real.sqrt 2 by ring]
+    exact sqrt_three_add
+  have hy : yRung (4 + 2 * Real.sqrt 2) = Real.sqrt 2 - 1 := by
+    unfold yRung
+    rw [h3, div_eq_iff (by positivity)]
+    linear_combination (-1 : ℝ) * hs
+  have hE : Real.exp (Real.arsinh 1) = 1 + Real.sqrt 2 := by
+    rw [Real.exp_arsinh]
+    norm_num
+  have e : -(2 * Real.arsinh 1) = -Real.arsinh 1 + -Real.arsinh 1 := by ring
+  rw [dualRung_selfDual, hy, e, Real.exp_add, Real.exp_neg, hE]
+  have hinv : (1 + Real.sqrt 2)⁻¹ = Real.sqrt 2 - 1 :=
+    inv_eq_of_mul_eq_one_right (by linear_combination hs)
+  rw [hinv]
+
+/-! ### The Frobenius swap at 2, the reflection, and the Euler factors of `Ex`
+
+In `α = z − 1` the fold is `α ↦ 2/α`; with `α = 2^(D/4)` it is the reflection `D ↦ 4 − D`, which carries rung
+definiteness (sealed `rungDefinite_reflect`), where the same fold read in `t = √(D − 1)` does not (sealed
+`duality_preserving_refutes_rh`).  The term of each prime in the Euler-completed kernel `Ex` is a Poisson kernel
+whose values run from the Boltzmann variable of rung `p + 1` to the dual of `√p`; at `p = 2` these are the paper's
+two tips `e^{∓2πx₁*} = 3 ∓ 2√2`. -/
+
+open RH.Hammer.WeilCohnElkies
+
+/-- **In the Frobenius coordinate `z = 1 + 2^(D/4)` the fold is the reflection `D ↦ 4 − D`.** -/
+theorem fold_frobenius (D : ℝ) :
+    (1 + (2:ℝ) ^ (D / 4) + 1) / (1 + (2:ℝ) ^ (D / 4) - 1) = 1 + (2:ℝ) ^ ((4 - D) / 4) := by
+  have hpos : 0 < (2:ℝ) ^ (D / 4) := Real.rpow_pos_of_pos (by norm_num) _
+  rw [show (4 - D) / 4 = 1 - D / 4 by ring, Real.rpow_sub (by norm_num), Real.rpow_one, add_sub_cancel_left,
+    div_eq_iff hpos.ne', add_mul, div_mul_cancel₀ _ hpos.ne']
+  ring
+
+/-- **The fold carries rung definiteness in the Frobenius coordinate**: if rung `D'` is the fold of rung `D` in
+`z = 1 + 2^(D/4)`, the two rungs are definite together. -/
+theorem rungDefinite_of_fold {D D' : ℝ}
+    (h : (1 + (2:ℝ) ^ (D / 4) + 1) / (1 + (2:ℝ) ^ (D / 4) - 1) = 1 + (2:ℝ) ^ (D' / 4)) :
+    RH.FoldOrbits.RungDefinite D' ↔ RH.FoldOrbits.RungDefinite D := by
+  have h2 : (2:ℝ) ^ (D' / 4) = (2:ℝ) ^ ((4 - D) / 4) := by linarith [fold_frobenius D]
+  have h3 : D' / 4 = (4 - D) / 4 :=
+    le_antisymm ((Real.rpow_le_rpow_left_iff (by norm_num)).mp h2.le)
+      ((Real.rpow_le_rpow_left_iff (by norm_num)).mp h2.ge)
+  have h4 : D' = 4 - D := by linarith
+  rw [h4]
+  exact rungDefinite_reflect D
+
+/-- The Poisson kernel at radius `1/t`: `(t² − 1)/(t² − 2t cos θ + 1)`. -/
+theorem poissonK_inv {t : ℝ} (ht : 1 < t) (θ : ℝ) :
+    poissonK (1 / t) θ = (t ^ 2 - 1) / (t ^ 2 - 2 * t * Real.cos θ + 1) := by
+  have ht0 : t ≠ 0 := by linarith
+  have hd : 0 < t ^ 2 - 2 * t * Real.cos θ + 1 := by
+    nlinarith [Real.cos_le_one θ, sq_nonneg (t - 1)]
+  unfold poissonK
+  rw [eq_div_iff hd.ne']
+  have hden : 1 - 2 * (1 / t) * Real.cos θ + (1 / t) ^ 2 = (t ^ 2 - 2 * t * Real.cos θ + 1) / t ^ 2 := by
+    field_simp
+  have hnum : 1 - (1 / t) ^ 2 = (t ^ 2 - 1) / t ^ 2 := by
+    field_simp
+  rw [hden, hnum]
+  field_simp
+  exact mul_div_cancel_right₀ _
+    (by have h : 0 < t * (t - 2 * Real.cos θ) + 1 := by nlinarith [hd]
+        exact h.ne')
+
+/-- **The term of a prime in `Ex` runs between the rung's Boltzmann variable and the dual of `√p`**: for `p > 1`,
+`y_{p+1} ≤ poissonK(1/√p, θ) ≤ (√p + 1)/(√p − 1)`. -/
+theorem poissonK_prime_range {p : ℝ} (hp : 1 < p) (θ : ℝ) :
+    yRung (p + 1) ≤ poissonK (1 / Real.sqrt p) θ ∧
+      poissonK (1 / Real.sqrt p) θ ≤ (Real.sqrt p + 1) / (Real.sqrt p - 1) := by
+  have ht : 1 < Real.sqrt p := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  have hd : 0 < Real.sqrt p ^ 2 - 2 * Real.sqrt p * Real.cos θ + 1 := by
+    nlinarith [Real.cos_le_one θ, sq_nonneg (Real.sqrt p - 1)]
+  have hc1 := Real.cos_le_one θ
+  have hc2 := Real.neg_one_le_cos θ
+  rw [poissonK_inv ht]
+  unfold yRung
+  rw [add_sub_cancel_right]
+  constructor
+  · rw [div_le_div_iff₀ (by linarith) hd]
+    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ Real.sqrt p - 1) (by nlinarith : (0:ℝ) ≤ 2 * Real.sqrt p * (1 + Real.cos θ))]
+  · rw [div_le_div_iff₀ hd (by linarith)]
+    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ Real.sqrt p + 1) (by nlinarith : (0:ℝ) ≤ 2 * Real.sqrt p * (1 - Real.cos θ))]
+
+/-- The lower end is attained at `θ = π`: `poissonK(1/√p, π) = y_{p+1}`. -/
+theorem poissonK_prime_pi {p : ℝ} (hp : 1 < p) : poissonK (1 / Real.sqrt p) Real.pi = yRung (p + 1) := by
+  have ht : 1 < Real.sqrt p := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  rw [poissonK_inv ht, Real.cos_pi]
+  unfold yRung
+  rw [add_sub_cancel_right, div_eq_div_iff (by nlinarith [sq_nonneg (Real.sqrt p + 1)]) (by linarith)]
+  ring
+
+/-- The upper end is attained at `θ = 0`: `poissonK(1/√p, 0) = (√p + 1)/(√p − 1)`, the dual of `√p`. -/
+theorem poissonK_prime_zero {p : ℝ} (hp : 1 < p) :
+    poissonK (1 / Real.sqrt p) 0 = (Real.sqrt p + 1) / (Real.sqrt p - 1) := by
+  have ht : 1 < Real.sqrt p := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  rw [poissonK_inv ht, Real.cos_zero]
+  rw [div_eq_div_iff (by nlinarith [sq_nonneg (Real.sqrt p - 1)]) (by linarith)]
+  ring
+
+/-- **The prime 2 in `Ex` is the paper's uniformizing variable**: `poissonK(1/√2, θ) = 1/(3 − 2√2 cos θ)`, the
+inverse of `|1 − √2 e^{iθ}|²`. -/
+theorem poissonK_two (θ : ℝ) :
+    poissonK (1 / Real.sqrt 2) θ = (3 - 2 * Real.sqrt 2 * Real.cos θ)⁻¹ := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have ht : 1 < Real.sqrt 2 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
+  rw [poissonK_inv ht, hs, show (2:ℝ) - 1 = 1 by norm_num, one_div,
+    show 2 - 2 * Real.sqrt 2 * Real.cos θ + 1 = 3 - 2 * Real.sqrt 2 * Real.cos θ by ring]
+
+/-- **The prime 2 in `Ex` sweeps the gap between the paper's tips**: `|log poissonK(1/√2, θ)| ≤ 2 arcsinh 1 = 2πx₁*`,
+with the ends at `θ = 0` and `θ = π`. -/
+theorem poissonK_two_gap (θ : ℝ) :
+    |Real.log (poissonK (1 / Real.sqrt 2) θ)| ≤ 2 * Real.arsinh 1 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hc1 := Real.cos_le_one θ
+  have hc2 := Real.neg_one_le_cos θ
+  have hE : Real.exp (Real.arsinh 1) = 1 + Real.sqrt 2 := by
+    rw [Real.exp_arsinh]
+    norm_num
+  have hE2 : Real.exp (2 * Real.arsinh 1) = 3 + 2 * Real.sqrt 2 := by
+    rw [show 2 * Real.arsinh 1 = Real.arsinh 1 + Real.arsinh 1 by ring, Real.exp_add, hE]
+    linear_combination hs
+  have hEm : Real.exp (-(2 * Real.arsinh 1)) = 3 - 2 * Real.sqrt 2 := by
+    rw [Real.exp_neg, hE2]
+    exact inv_eq_of_mul_eq_one_right (by linear_combination (-4 : ℝ) * hs)
+  have hN : 0 < 3 - 2 * Real.sqrt 2 * Real.cos θ := by nlinarith
+  rw [poissonK_two, Real.log_inv, abs_neg, abs_le]
+  constructor
+  · rw [Real.le_log_iff_exp_le hN, hEm]
+    nlinarith
+  · rw [Real.log_le_iff_le_exp hN, hE2]
+    nlinarith
+
+/-! ### Each prime of `Ex` is an inverse Ward factor on the critical line
+
+With the sealed `heckePoly a p s = 1 − a p^{−s} + p p^{−2s}`, `photonPoly p = heckePoly (p + 1) p` and
+`ward a p = photonPoly p / heckePoly a p`: at `s = ½ + iτ` the term of the prime `p` in `Ex` is
+`1 − poissonK(1/√p, τ log p) = 1/ward 2 p s`. -/
+
+open RH.Thesis
+
+/-- On the critical line `p^{−s} = e^{−iτ log p}/√p`. -/
+theorem cpow_crit {p : ℕ} (hp : 2 ≤ p) (τ : ℝ) :
+    (p : ℂ) ^ (-(1 / 2 + (τ : ℂ) * Complex.I))
+      = Complex.exp (-((τ : ℂ) * (Real.log p : ℂ)) * Complex.I) / (Real.sqrt p : ℂ) := by
+  have hpos : (0:ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+  have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hpos.ne'
+  have hsq : Real.exp (Real.log p / 2) = Real.sqrt p := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hpos]
+    congr 1
+    ring
+  have hlog : Complex.log (p : ℂ) = (Real.log p : ℂ) := by
+    rw [Complex.ofReal_log hpos.le, Complex.ofReal_natCast]
+  rw [Complex.cpow_def_of_ne_zero hp0, hlog,
+    show (Real.log p : ℂ) * -(1 / 2 + (τ : ℂ) * Complex.I)
+      = -((τ : ℂ) * (Real.log p : ℂ)) * Complex.I + -((Real.log p / 2 : ℝ) : ℂ) by push_cast; ring,
+    Complex.exp_add, Complex.exp_neg, ← Complex.ofReal_exp, hsq, div_eq_mul_inv]
+
+/-- The algebra of the Ward form: with `2c = E + E⁻¹`,
+`1 − (t² − 1)/(t² − 2tc + 1)` is the ratio of the polynomials `1 − 2T + t²T²` and `1 − (t² + 1)T + t²T²` at `T = E/t`. -/
+theorem ward_algebra {t c E : ℂ} (ht : t ≠ 0) (hE : E ≠ 0) (hc : c = (E + E⁻¹) / 2)
+    (hd : t ^ 2 - 2 * t * c + 1 ≠ 0) :
+    1 - (t ^ 2 - 1) / (t ^ 2 - 2 * t * c + 1)
+      = (1 - 2 * (E / t) + t ^ 2 * (E / t) ^ 2) / (1 - (t ^ 2 + 1) * (E / t) + t ^ 2 * (E / t) ^ 2) := by
+  have hph : 1 - (t ^ 2 + 1) * (E / t) + t ^ 2 * (E / t) ^ 2 = -(E / t) * (t ^ 2 - 2 * t * c + 1) := by
+    rw [hc]; field_simp; ring
+  have hB : 1 - 2 * (E / t) + t ^ 2 * (E / t) ^ 2 = -(E / t) * (2 - 2 * t * c) := by
+    rw [hc]; field_simp; ring
+  have hET : -(E / t) ≠ 0 := neg_ne_zero.mpr (div_ne_zero hE ht)
+  rw [hph, hB, mul_div_mul_left _ _ hET, eq_div_iff hd, sub_mul, one_mul, div_mul_cancel₀ _ hd]
+  ring
+
+/-- **The term of a prime in `Ex` is the inverse Ward factor of eigenvalue 2 on the critical line**:
+`1 − poissonK(1/√p, τ log p) = 1/ward 2 p (½ + iτ)`. -/
+theorem euler_term_ward {p : ℕ} (hp : 2 ≤ p) (τ : ℝ) :
+    ((1 - poissonK (1 / Real.sqrt p) (τ * Real.log p) : ℝ) : ℂ)
+      = (RH.PhotonRenorm.ward 2 p (1 / 2 + (τ : ℂ) * Complex.I))⁻¹ := by
+  have hpos : (0:ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+  have hp1 : (1:ℝ) < p := by exact_mod_cast (by omega : 1 < p)
+  have ht : 1 < Real.sqrt p := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  have ht0 : ((Real.sqrt p : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by linarith)
+  have ht2 : ((Real.sqrt p : ℝ) : ℂ) ^ 2 = (p : ℂ) := by
+    rw [← Complex.ofReal_pow, Real.sq_sqrt hpos.le, Complex.ofReal_natCast]
+  have hE0 : Complex.exp (-((τ : ℂ) * (Real.log p : ℂ)) * Complex.I) ≠ 0 := Complex.exp_ne_zero _
+  have hEinv : (Complex.exp (-((τ : ℂ) * (Real.log p : ℂ)) * Complex.I))⁻¹
+      = Complex.exp ((τ : ℂ) * (Real.log p : ℂ) * Complex.I) := by
+    rw [← Complex.exp_neg]
+    congr 1
+    ring
+  have hcos : Complex.cos ((τ : ℂ) * (Real.log p : ℂ))
+      = (Complex.exp (-((τ : ℂ) * (Real.log p : ℂ)) * Complex.I)
+          + (Complex.exp (-((τ : ℂ) * (Real.log p : ℂ)) * Complex.I))⁻¹) / 2 := by
+    rw [hEinv, Complex.cos]
+    ring
+  have hd : 0 < Real.sqrt p ^ 2 - 2 * Real.sqrt p * Real.cos (τ * Real.log p) + 1 := by
+    nlinarith [Real.cos_le_one (τ * Real.log p), sq_nonneg (Real.sqrt p - 1)]
+  have hdC : ((Real.sqrt p : ℝ) : ℂ) ^ 2 - 2 * ((Real.sqrt p : ℝ) : ℂ) * Complex.cos ((τ : ℂ) * (Real.log p : ℂ)) + 1 ≠ 0 := by
+    have h := Complex.ofReal_ne_zero.mpr hd.ne'
+    simp only [Complex.ofReal_sub, Complex.ofReal_one, Complex.ofReal_pow, Complex.ofReal_add,
+      Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_cos] at h
+    exact h
+  rw [RH.PhotonRenorm.ward, inv_div]
+  unfold RH.PhotonRenorm.photonPoly RH.PhotonRenorm.heckePoly
+  rw [cpow_crit hp, poissonK_inv ht]
+  simp only [Complex.ofReal_sub, Complex.ofReal_one, Complex.ofReal_div, Complex.ofReal_pow, Complex.ofReal_add,
+      Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_cos, Complex.ofReal_natCast]
+  rw [← ht2]
+  exact ward_algebra ht0 hE0 hcos hdC
+
+/-- **`Ex` in Ward form**: the Euler-completed kernel is the archimedean kernel plus, for each prime of the level,
+`log p` times the real part of the inverse Ward factor of eigenvalue 2 on the critical line. -/
+theorem Ex_eq_ward (x τ : ℝ) :
+    Ex x τ = archKernel τ + ∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime,
+      Real.log p * ((RH.PhotonRenorm.ward 2 p (1 / 2 + (τ : ℂ) * Complex.I))⁻¹).re := by
+  unfold Ex
+  congr 1
+  refine Finset.sum_congr rfl fun p hp => ?_
+  rw [← euler_term_ward (Finset.mem_filter.mp hp).2.two_le τ, Complex.ofReal_re]
+
+end RH.Bootstrap.Duality
+
 #print axioms RH.Bootstrap.weilForm_eq_lift
 #print axioms RH.Bootstrap.pfLevel_of_far
 #print axioms RH.Bootstrap.riemannHypothesis_of_far
@@ -1008,3 +1301,20 @@ end RH.Bootstrap.NullWire
 #print axioms RH.Bootstrap.NullWire.farPart_ge
 #print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_at_critical
 #print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_approx_far_at_critical
+#print axioms RH.Bootstrap.Duality.unif_eq_yRung_mul
+#print axioms RH.Bootstrap.Duality.sqrt_three_add
+#print axioms RH.Bootstrap.Duality.dualRung_selfDual
+#print axioms RH.Bootstrap.Duality.sinh_selfDual
+#print axioms RH.Bootstrap.Duality.yRung_selfDual_sq
+#print axioms RH.Bootstrap.Duality.fold_frobenius
+#print axioms RH.Bootstrap.Duality.rungDefinite_of_fold
+#print axioms RH.Bootstrap.Duality.poissonK_inv
+#print axioms RH.Bootstrap.Duality.poissonK_prime_range
+#print axioms RH.Bootstrap.Duality.poissonK_prime_pi
+#print axioms RH.Bootstrap.Duality.poissonK_prime_zero
+#print axioms RH.Bootstrap.Duality.poissonK_two
+#print axioms RH.Bootstrap.Duality.poissonK_two_gap
+#print axioms RH.Bootstrap.Duality.cpow_crit
+#print axioms RH.Bootstrap.Duality.ward_algebra
+#print axioms RH.Bootstrap.Duality.euler_term_ward
+#print axioms RH.Bootstrap.Duality.Ex_eq_ward

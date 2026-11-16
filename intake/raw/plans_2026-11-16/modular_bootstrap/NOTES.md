@@ -11,10 +11,12 @@ given, **[sealed]** = a statement already in the build, **[paper]** = stated in 
 
 Three things are in this folder:
 * `paper/` — the paper written out in markdown, all 131 pages (§0).
-* `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 32 theorems (the statements of the paper that are
+* `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 49 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Bootstrap.lean` — 31 theorems, 4 structures, on sealed and vendored statements, six doors. Namespace `RH.Bootstrap`
+* `Bootstrap.lean` — 48 theorems, 4 structures, on sealed and vendored statements, six doors. Namespace
+  `RH.Bootstrap.Duality` (17 theorems, no door): the fold of the paper's slits against the record's duality,
+  reflection and Ward factor (§4c). Namespace `RH.Bootstrap`
   (12 theorems): the application to the level-certificate route (§2, §3). Namespace `RH.Bootstrap.NullWire`
   (19 theorems): slackness wired into the null-window door, the entire transform, and the bridge from the record's
   certificates (§4).
@@ -213,6 +215,72 @@ hypothesis one may use in building it. Earlier versions of this section (commits
 * **Theorem 7** (zeros of near-optimal functionals follow one law, by compactness of subharmonic profiles) has the shape
   of the open input `hconv` of the Connes–van Suijlekom row (ground states' transforms converge to `Ξ`), but it gives a
   density of zeros, not convergence of functions. **[reading]**, not tested.
+
+## 4c. Duality: the fold of the paper's slits is the Frobenius swap at 2 (`RH.Bootstrap.Duality`, and `Paper.lean`)
+
+Tom: "we tried duality but it failed for one use case maybe for this one"; "we use a lot of reflection, perfect squares,
+ward, phi feilds, the hawking entroyp"; "the duality can come from the frobieus swap we see above 2, reflection".
+
+**Looked up first.** Sealed `Vendor/Whole/Nov16/HawkingPage.lean`: `kw_duality` (`t ↦ (t + 1)/(t − 1)`,
+`sinh τ · sinh τ* = 1`), `yRung`, `dualRung`, `dualRung_involutive`, `duality_preserving_refutes_rh` (the use that failed:
+the duality read in `t = √(D − 1)` does not carry rung definiteness), `rungDefinite_reflect` (`D ↦ 4 − D` does),
+`twist_dual_rung` (hawking_page `NOTES.md`: the twist exchanges the two horizons, the record's sheet swap). Sealed
+`RH.KerrComplexTime.sheet_swap_horizons`, `RH.SheetSwap` (the swap `√5 ↦ −√5`), `frobenius_two_swaps_vendored`
+(Frobenius at 2 on the `ζ₅` periods). Intake `thesis_holonomy/HorizonWindow.lean` (another session's):
+`hecke_factor_split`, `horizons_coincide_iff` (`‖p^{−s}‖ = ‖p^{s−1}‖ ↔ Re s = ½`), `rungTemp D = 2^{D/4} + 2^{1−D/4}`,
+`rh_iff_window_rungs`. Sealed `RH.PhotonRenorm.heckePoly`, `photonPoly`, `ward`, `ward_two`, `heckePoly_two`
+(`1 + 2T² = (1 − T)(1 − 2T) + 3T`), `RH.WardSpectral.ward_identity`. Receipt `2026-11-16_ward_completion` (the Ward
+counterterm as a far completion: STATE says H1 and H2 negative). Not found in the indexes under those words: phi fields,
+entropy (no statement name contains them); not searched under other names.
+
+**The fold.** The paper's uniformizing map (Lemma 6.3) on the real line is `e^{2πb(z)} = (z − 1)/(z(z + 1))` (`unif`).
+* **[Lean, `Paper.lean`]** `unif_fold`: it takes the same value at `z` and at `z* = (z + 1)/(z − 1)` (`foldMap`): the two
+  lips of a slit. `foldMap_involutive`; `foldMap_fixed_iff`: the fixed points are `1 ± √2`, the tips; `unif_tip`, `b_tip`:
+  `b(1 + √2) = −x₁*`; `exp_pi_xStar`: `e^{πx₁*} = 1 + √2`.
+* **[Lean]** `foldMap_eq_swap`: `z* = 1 + 2/(z − 1)`. In `α = z − 1` the fold is `α ↦ 2/α`: the exchange of the two roots
+  `α`, `β = 2/α` of a Hecke factor `1 − (α + β)t + 2t²` at the prime 2. `unif_mul_fold`: `e^{−2πb} = z · z*`;
+  `inv_unif_hecke`: that is the factor at `t = −1`, `(1 + α)(1 + β)`.
+* **[Lean]** `fold_rpow`: with `α = 2^s` the fold is `s ↦ 1 − s`; `tip_rpow`: the tip is `s = ½`.
+* **[Lean]** `unifC_circle`: on the fixed circle `|z − 1|² = 2` (where the fold is complex conjugation, the line
+  `Re s = ½`) `e^{2πb} = 1/|z|²`: a perfect square. `normSq_circle`: `|1 + √2e^{iθ}|² = 3 + 2√2 cos θ`;
+  `circle_in_gap`: `|log|z|²| ≤ 2πx₁*`. So real `s` is the slit, `s ↔ 1 − s` its two lips, `s = ½` the tip, and the
+  critical line is the gap `|b| ≤ x₁*` between the tips. (The converse, that only `Re s = ½` lands in the gap, is the
+  intake `horizons_coincide_iff`; not proved again.)
+* **[Lean]** `inv_unif_temp`: at `z = 1 − 2^{D/4}`, `e^{−2πb} = 3 − (2^{D/4} + 2^{1−D/4})`, the Hawking–Page temperature
+  `3` minus the rung's temperature (`rungTemp D` of the intake `HorizonWindow`). **[by hand]**, with the intake
+  `window_iff`: the rungs `0 < D < 4`, `D ≠ 2` are the open slit `b > x₁*`, `D ↔ 4 − D` its lips, `D = 2` the tip, the
+  photon rung `D = 4` at `b = ∞`; so `rh_iff_window_rungs` reads "every rung on the open slit is definite". Not composed
+  in Lean (`HorizonWindow.lean` is an intake file, not a module).
+
+**Against the record's duality (`Bootstrap.lean`, `RH.Bootstrap.Duality`).**
+* **[Lean]** `unif_eq_yRung_mul`: with `z = √(D − 1)`, `e^{2πb} = y_D · y_{D*}` (sealed `yRung`, `dualRung`).
+  `dualRung_selfDual`: the self-dual rung is `D = 4 + 2√2`; `sinh_selfDual`; `yRung_selfDual_sq`: it sits at the tip,
+  `y² = e^{−2 arcsinh 1}`.
+* **[Lean]** `fold_frobenius`: in the coordinate `z = 1 + 2^{D/4}` the same fold is `D ↦ 4 − D`;
+  `rungDefinite_of_fold` (on the sealed `rungDefinite_reflect`): there the fold carries rung definiteness. So the fold
+  is one map with two readings: in `t = √(D − 1)` it is the duality that failed (`duality_preserving_refutes_rh`), in
+  `α = 2^{D/4}` it is the reflection. This is a restatement of the sealed reflection; it adds no door.
+
+**In the certificate kernel.** `Ex x τ = archKernel τ + Σ_{p ≤ x} log p · (1 − poissonK(1/√p, τ log p))` (sealed).
+* **[Lean]** `poissonK_inv`, `poissonK_prime_range`, `poissonK_prime_pi`, `poissonK_prime_zero`: for `p > 1`,
+  `y_{p+1} ≤ poissonK(1/√p, θ) ≤ (√p + 1)/(√p − 1)`, the ends at `θ = π` and `θ = 0`: the Boltzmann variable of rung
+  `p + 1` and the dual of `√p` under `kw_duality`. (The bound `primeBound` of §4 is the upper end.)
+* **[Lean]** `poissonK_two`, `poissonK_two_gap`: `poissonK(1/√2, θ) = 1/(3 − 2√2 cos θ) = 1/|1 − √2e^{iθ}|²`, and
+  `|log poissonK(1/√2, θ)| ≤ 2 arcsinh 1 = 2πx₁*`: **the prime 2 of `Ex` is the paper's uniformizing variable on the
+  fixed circle, and sweeps exactly the gap between the paper's two tips.**
+* **[Lean]** `cpow_crit`, `ward_algebra`, `euler_term_ward`, `Ex_eq_ward`: at `s = ½ + iτ`,
+  `1 − poissonK(1/√p, τ log p) = 1/ward 2 p s` (sealed `ward a p = photonPoly p / heckePoly a p`), so
+  `Ex x τ = archKernel τ + Σ_{p ≤ x} log p · Re(1/ward 2 p (½ + iτ))`: each prime enters as the Hecke polynomial of
+  eigenvalue 2 over the photon polynomial.
+
+**What this does not do.** No door is added and no door's open input is smaller: the open input of §4 (`ε`-certificates
+at the critical pairs) stands. The paper's extremal functional lives on the slit strip of *its* kernel; nothing here
+transports it to a far part for `Ex`. What is new is the dictionary: the paper's fold, tips and gap are the record's
+swap of the two roots at 2, the point `s = ½`, and the critical line; each prime's Poisson kernel is
+`(1 − 1/p)/|1 − p^{−s}|²` on that line, a perfect square in the denominator (**[by hand]** from the sealed definition;
+in Lean only at `p = 2`, in the real form of `poissonK_two`). **[reading]** A far part built as a sum over the fold's orbits (a function
+of `e^{−2πb}`, so invariant under the swap) is the shape the paper's functional has; whether such a function can satisfy
+the sum rule of `FarCompletion` is not tested.
 
 ## 5. The paper in Lean: what is converted, what is not
 
