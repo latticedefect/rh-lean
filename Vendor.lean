@@ -3185,6 +3185,7 @@ import Vendor.Whole.Nov14.SCount
 import Vendor.Whole.Nov14.SectionsStep
 import Vendor.Whole.Nov15.Compositions
 import Vendor.Whole.Nov15.GoldenDoor
+import Vendor.Whole.Nov15.WiringPass
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite

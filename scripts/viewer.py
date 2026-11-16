@@ -215,7 +215,7 @@ AREA_OF_PREFIX = {
     'RH.DimCascade': 6, 'RH.CollapseBridge': 6,
     'RH.FlipTemperature': 7,
     'PowerSeries': 9, 'RH.Thesis.PackingE8': 9,
-    'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,
+    'RH.WiringPass': 10, 'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,
 }
 # Namespaces matched only exactly (their sub-namespaces are NOT swept in), so a broad parent never hides unclassified work.
 AREA_OF_EXACT = {'RH': 10, 'RH.Connect': 10, 'RH.Hammer': 2, 'RH.Thesis': 1}
