@@ -155,6 +155,82 @@ theorem widen_three_of_wilson_loops (K : ℕ) (a b : Fin K → ℝ) (c : ℝ)
   rw [h4]
   exact pfLevel_four_of_wilson_loops K a b c h
 
+/-! ## The flip `r ↦ 2M − r` and the shells
+
+In units where the outer horizon of the rung-3 Kerr black hole (`M = ¾`, `a = √2/2`, `r₋ = ½`, `r₊ = 1`) is the
+nearest-neighbour distance, put `r = √p cos θ`.  The term of the prime `p` in the certificate kernel is
+`(1 − r)/((p + 1)/2 − r)`: it lives on `|r| ≤ √p`, vanishes at `r = 1` and has its pole at `r = (p + 1)/2`.  At `p = 2`
+the denominator is the flip `r ↦ 2M − r = 3/2 − r` of that black hole. -/
+
+/-- **The term of a prime in the radius `r = √p cos θ`**: `1 − poissonK(1/√p, θ) = (1 − r)/((p + 1)/2 − r)`. -/
+theorem euler_term_shell {p : ℝ} (hp : 1 < p) (θ : ℝ) :
+    1 - poissonK (1 / Real.sqrt p) θ
+      = (1 - Real.sqrt p * Real.cos θ) / ((p + 1) / 2 - Real.sqrt p * Real.cos θ) := by
+  have hpos : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by linarith)
+  have hs : Real.sqrt p ^ 2 = p := Real.sq_sqrt (by linarith)
+  have h1 : 1 < Real.sqrt p := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  have hc := Real.cos_le_one θ
+  have hden : 0 < p + 1 - 2 * Real.sqrt p * Real.cos θ := by
+    nlinarith [mul_le_mul_of_nonneg_left hc hpos.le, sq_nonneg (Real.sqrt p - 1),
+      mul_pos (sub_pos.mpr h1) (sub_pos.mpr h1)]
+  rw [RH.Bootstrap.Kerr.euler_term_eigen hp, div_eq_div_iff hden.ne' (by linarith)]
+  ring
+
+/-- The radius stays inside the shell of radius `√p`: `|√p cos θ| ≤ √p`. -/
+theorem abs_shell_le {p : ℝ} (θ : ℝ) : |Real.sqrt p * Real.cos θ| ≤ Real.sqrt p := by
+  rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg p)]
+  exact mul_le_of_le_one_right (Real.sqrt_nonneg p) (Real.abs_cos_le_one θ)
+
+/-- **The prime 2 is the flip of the rung-3 black hole**: with `r = √2 cos θ`, the term is `(r₊ − r)/(r₊ + r₋ − r)`
+for `M = ¾`, `a = √2/2`: the outer horizon minus `r`, over the flip `r ↦ 2M − r` of `r`. -/
+theorem euler_two_flip (θ : ℝ) :
+    1 - poissonK (1 / Real.sqrt 2) θ
+      = (RH.KerrComplexTime.rp (3 / 4) (Real.sqrt 2 / 2) - Real.sqrt 2 * Real.cos θ)
+          / (RH.KerrComplexTime.rp (3 / 4) (Real.sqrt 2 / 2) + RH.KerrComplexTime.rm (3 / 4) (Real.sqrt 2 / 2)
+              - Real.sqrt 2 * Real.cos θ) := by
+  have h := RH.Bootstrap.Kerr.rung_horizons (p := 2) (by norm_num)
+  rw [show ((2:ℝ) + 1) / 4 = 3 / 4 by norm_num] at h
+  rw [h.1, h.2, euler_term_shell (by norm_num)]
+  norm_num
+
+/-- **The inverse Poisson kernel of the prime 2 is twice the flipped radius**: `1/poissonK(1/√2, θ) = 2(3/2 − r)`,
+`r = √2 cos θ`; this is the uniformizing variable `e^{−2πb}` of the modular bootstrap at the place 2. -/
+theorem inv_poissonK_two_flip (θ : ℝ) :
+    (poissonK (1 / Real.sqrt 2) θ)⁻¹ = 2 * (3 / 2 - Real.sqrt 2 * Real.cos θ) := by
+  rw [RH.Bootstrap.Duality.poissonK_two, inv_inv]
+  ring
+
+/-- **The flip on the first, second and fourth shells** (radii `1, √2, 2`): `3/2 − 1 = ½ = r₋` (the nearest
+neighbours go to the inner horizon; twice it is `1`, the BTZ threshold `e^{−2πb} = 1`); `2(3/2 − √2) = e^{−2 arcsinh 1}`
+(the second shell goes to the tip); `3/2 − 2 = −½ = −r₋` (the fourth shell goes through the centre to the inner horizon;
+twice it is `−1`, the vacuum). -/
+theorem flip_shells :
+    (3 / 2 - 1 : ℝ) = RH.KerrComplexTime.rm (3 / 4) (Real.sqrt 2 / 2) ∧
+      2 * (3 / 2 - Real.sqrt 2) = Real.exp (-(2 * Real.arsinh 1)) ∧
+      (3 / 2 - 2 : ℝ) = -RH.KerrComplexTime.rm (3 / 4) (Real.sqrt 2 / 2) := by
+  have h := RH.Bootstrap.Kerr.rung_horizons (p := 2) (by norm_num)
+  rw [show ((2:ℝ) + 1) / 4 = 3 / 4 by norm_num] at h
+  rw [h.2, RH.Bootstrap.Kerr.exp_two_arsinh.2]
+  refine ⟨by norm_num, by ring, by norm_num⟩
+
+/-- **The two-prime kernel on the shells.** For `3 ≤ y < 5`, with `r₂ = √2 cos(τ log 2)` (inside the second shell) and
+`r₃ = √3 cos(τ log 3)` (inside the third), `Ex y τ = archKernel τ + log 2 · (1 − r₂)/(3/2 − r₂) + log 3 · (1 − r₃)/(2 − r₃)`:
+both terms vanish on the first shell `r = 1`; the pole of the prime 2 is at `3/2`, between the second and third
+shells, and the pole of the prime 3 is the fourth shell `r = 2`. -/
+theorem Ex_low_shells {y : ℝ} (h3 : 3 ≤ y) (h5 : y < 5) (τ : ℝ) :
+    Ex y τ = archKernel τ
+      + Real.log 2 * ((1 - Real.sqrt 2 * Real.cos (τ * Real.log 2))
+          / (3 / 2 - Real.sqrt 2 * Real.cos (τ * Real.log 2)))
+      + Real.log 3 * ((1 - Real.sqrt 3 * Real.cos (τ * Real.log 3))
+          / (2 - Real.sqrt 3 * Real.cos (τ * Real.log 3))) := by
+  have e2 := euler_term_shell (p := 2) (by norm_num) (τ * Real.log 2)
+  have e3 := euler_term_shell (p := 3) (by norm_num) (τ * Real.log 3)
+  unfold Ex
+  rw [primes_low h3 h5, Finset.sum_pair (by norm_num)]
+  simp only [Nat.cast_ofNat]
+  rw [e2, e3, show ((2:ℝ) + 1) / 2 = 3 / 2 by norm_num, show ((3:ℝ) + 1) / 2 = 2 by norm_num]
+  ring
+
 end RH.Bootstrap.StepThree
 
 #print axioms RH.Bootstrap.StepThree.primes_low
@@ -164,3 +240,9 @@ end RH.Bootstrap.StepThree
 #print axioms RH.Bootstrap.StepThree.flip_decouple_four
 #print axioms RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops
 #print axioms RH.Bootstrap.StepThree.widen_three_of_wilson_loops
+#print axioms RH.Bootstrap.StepThree.euler_term_shell
+#print axioms RH.Bootstrap.StepThree.abs_shell_le
+#print axioms RH.Bootstrap.StepThree.euler_two_flip
+#print axioms RH.Bootstrap.StepThree.inv_poissonK_two_flip
+#print axioms RH.Bootstrap.StepThree.flip_shells
+#print axioms RH.Bootstrap.StepThree.Ex_low_shells

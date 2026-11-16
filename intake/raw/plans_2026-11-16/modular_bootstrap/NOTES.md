@@ -14,7 +14,7 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 7 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
+* `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 13 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
@@ -432,6 +432,27 @@ standard axioms (`StepThree.out`), on the sealed `Vendor.Whole.Nov16.Bootstrap`.
   kernel, with `Ex 3 τ + Σ a_k cos((k + 3)τ log 2) + Σ b_k cos((k + 2)τ log 3) + c · photonK(log 4, τ) ≥ 0` on `τ > 0`,
   give `PFLevel 4`; **`widen_three_of_wilson_loops`**: the same gives the widening step at `n = 3`, the first instance
   of the open `RH.Stitch.TransferStep.widen_core_ge_three`.
+
+**The flip of the watcher (Tom: screenshots of `dag/viewer/kerr.html`, "in the watcher").** The page (another
+session's illustration, `scripts/kerrview.py`) draws the rung-3 Kerr black hole (`M = ¾`, `a = √2/2`, `r₋ = ½`, `r₊ = 1`)
+inside the fcc shells of radii `1, √2, √3, 2` (12, 6, 24, 12 points: sealed `Thermo47.theta_D3_2/4/6/8`) and the flip
+`r ↦ 2M − r = 3/2 − r`, with flipped radii `0.500, 0.086, −0.232, −0.500`. In my dictionary the rung-3 black hole is the
+prime 2 (rung `p + 1`). Six more theorems in `StepThree.lean` (13 in all, standard axioms):
+* **[Lean]** `euler_term_shell`, `abs_shell_le`: in the radius `r = √p cos θ` the term of the prime `p` is
+  `(1 − r)/((p + 1)/2 − r)` with `|r| ≤ √p`: it lives inside the shell of radius `√p`, vanishes on the first shell
+  `r = 1` (for every prime), and has its pole at `r = (p + 1)/2`.
+* **[Lean]** `euler_two_flip`: at `p = 2` the term is `(r₊ − r)/(r₊ + r₋ − r)` for the rung-3 black hole: the
+  denominator is the watcher's flip of `r`. `inv_poissonK_two_flip`: `1/poissonK(1/√2, θ) = 2(3/2 − r)`: the modular
+  bootstrap's variable `e^{−2πb}` at the place 2 is twice the flipped radius.
+* **[Lean]** `flip_shells`: the flip sends the first shell to `r₋` (twice it is `1`, the BTZ threshold), the second shell
+  to `e^{−2 arcsinh 1}/2` (the tip; the page's `0.086`), the fourth shell to `−r₋` (twice it is `−1`, the vacuum).
+* **[Lean]** `Ex_low_shells`: for `3 ≤ y < 5`,
+  `Ex y τ = archKernel τ + log 2 · (1 − r₂)/(3/2 − r₂) + log 3 · (1 − r₃)/(2 − r₃)`, `r₂` inside the second shell and
+  `r₃` inside the third; the pole of the prime 3 is the fourth shell `r = 2`.
+So the page's four shells are, for the kernel of the open step: 1, where both primes' terms vanish; 2, the edge of the
+prime 2; 3, the edge of the prime 3; 4, the pole of the prime 3. **[reading]** for that sentence as a description of the
+picture; the page's third flipped radius `−0.232 = 3/2 − √3` has no statement here. The archimedean flip
+(`flipKernel`) of the item above is a different object from this flip; both are in the kernel.
 
 **Open input:** finitely many weights `a_k`, `b_k` and one `c` making that one explicit function of `τ` nonnegative.
 Whether such weights exist with loop frequencies only is not known here: no run was made. The earlier certificate runs
