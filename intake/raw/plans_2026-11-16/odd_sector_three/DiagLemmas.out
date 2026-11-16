@@ -1,0 +1,17 @@
+intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean:70:54: warning: Variable name `hs0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean:137:53: warning: Variable name `hs0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RH.OddThree.series_ge_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddThree.series_ge_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddThree.pole_ge_even'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddThree.pole_ge_odd'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OddThree.cos_mode_le' depends on axioms: [propext, Classical.choice, Quot.sound]
