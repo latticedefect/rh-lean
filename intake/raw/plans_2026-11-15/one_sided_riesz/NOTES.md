@@ -233,6 +233,24 @@ the complex form).
 What it is not: the door. `pfK_far_bound` is the hypothesis of a Landau door for the reader `ψ(x) − x + ψ(x, χ₋₄)`; that
 door, the real non-vanishing of `L(·, χ₋₄)` and the assembly are not built.
 
+### Tenth pass (Tom: "we have new information", "Yes, write it"): the one-sided far-range door as one theorem
+
+What the route needs of Levinson's cross term, stated once. Before this the pieces were assembled only under full
+positivity (`riemannHypothesis_of_statPos`).
+
+- `OneSidedFarDoor.lean` (compiled against `.lake/intake_build`, imports `MultiplierCover`; no errors, no warnings,
+  standard axioms):
+  `dilMult_self_ne_zero` (the multiplier of a nonnegative piece paired with itself is not zero at `s ≠ 0` when
+  `a · |Im s| ≤ 1`; the argument of `zeta_ne_zero_of_statPos`, stated once for every margin `δ`);
+  `zeta_ne_zero_of_oneSided_far_self` (one sign, one exponent `e`: `ζ ≠ 0` on `Re s > ½ + e`);
+  **`riemannHypothesis_of_oneSided_far`**: if for one sign `σ`, every nonnegative piece `φ` on `[0, a]`, `a ≤ 1/8`, and
+  every `e > 0`, `σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for all large `x`, then RH.
+- Against the Levinson door (`Cross (log n) (log (n + 1))` for every `n ≥ 2`, the step in both sectors, exact and
+  two-sided, between copies that overlap): this hypothesis has copies that do not overlap, one sign, growth `x^e`
+  allowed, and no level. Stationary positivity at every length gives it with a constant (`neg_weilSB_le_of_statPos`).
+  By `weilSB_far_eq` it is a one-sided bound on a dilation average of `ψ(x) − x` at exponent `½ + e`.
+- It is not a proof of any level and it is RH-strength (RH gives it through `statPos_of_rh`, in another module).
+
 ### The plan from here (steps 1 to 5 and 6b are built; 6a is not needed; 6c, 6d, 6e are not built)
 
 1. **Dilation averages** (built: `DilationDoor.lean`, `PoleReader.lean`).

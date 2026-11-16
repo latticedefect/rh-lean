@@ -1,0 +1,94 @@
+-- rh-lean's own (2026-11-15; Tom: "Yes, write it"). The one-sided far-range door as one theorem: the weakest form of
+-- Levinson's cross term that gives RH on this route. Hypothesis: for every nonnegative piece `φ` of length `a ≤ 1/8`,
+-- one sign of the pairing of `φ` with its translate far to the right, `weilSB φ (shift (log x + a + 1/8) φ)`, is bounded
+-- by `C x^e` for large `x`, for every `e > 0`. No positivity of the form, no level, no overlap of the two copies, and
+-- the bound may grow. `dilMult_self_ne_zero` is the multiplier's non-vanishing for a nonnegative piece paired with
+-- itself, stated once. Compile against `.lake/intake_build`. Intake only: not built, not in the DAG.
+import MultiplierCover
+
+set_option autoImplicit false
+noncomputable section
+
+namespace RH.OneSided
+
+open MeasureTheory Set Filter Topology
+open RH.CrossPairing RH.LevinsonStep
+
+/-- **The multiplier of a nonnegative piece paired with itself does not vanish** at `s ≠ 0`, when the piece on `[0, a]`
+is short against `1/|Im s|` (`a · |Im s| ≤ 1`).
+Proof path: the multiplier hypothesis of the far-pairing door, discharged for the pairs the one-sided door uses. -/
+theorem dilMult_self_ne_zero {a δ : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) (hδ : 0 < δ)
+    (hnn : ∀ w, 0 ≤ φ w) {w₀ : ℝ} (h0 : φ w₀ ≠ 0) {s : ℂ} (hs0 : s ≠ 0) (hz : a * |s.im| ≤ 1) :
+    dilMult (kap (crossCorr φ φ) (crossCorr φ (deriv φ)) (a + δ)) (Real.exp (a + a + 2 * δ)) s ≠ 0 := by
+  have hv1 : ContDiff ℝ 1 φ := hφ.smooth.of_le (by exact_mod_cast le_top)
+  have hXc : Continuous (crossCorr φ φ) :=
+    continuous_crossCorr hφ.continuous hφ.hasCompactSupport hv1 hφ.hasCompactSupport
+  have hX'c : Continuous (crossCorr φ (deriv φ)) :=
+    continuous_crossCorr_deriv hφ.continuous hφ.hasCompactSupport (contDiff_one_deriv_of_smooth hφ.smooth)
+      hφ.hasCompactSupport
+  have hX : ∀ r, HasDerivAt (crossCorr φ φ) (crossCorr φ (deriv φ) r) r :=
+    hasDerivAt_crossCorr hφ.continuous hφ.hasCompactSupport hv1 hφ.hasCompactSupport
+  rw [dilMult_kap_eq hXc hX'c hX (a + δ) (by linarith) (crossCorr_zero_left hφ hφ (by linarith))
+    (crossCorr_zero_right hφ hφ (by linarith)) s]
+  have him : (s - 1 / 2).im = s.im := by simp
+  refine mul_ne_zero (neg_ne_zero.mpr hs0) ?_
+  refine integral_cexp_ne_zero hXc (crossCorr_nonneg hnn hnn)
+    (crossCorr_self_pos hφ.continuous hφ.hasCompactSupport hnn h0) (ρ := a) (fun r hr => ?_)
+    (by linarith) (by linarith) (s - 1 / 2) (by rw [him]; exact hz)
+  rcases lt_abs.mp hr with h | h
+  · exact crossCorr_zero_right hφ hφ h
+  · exact crossCorr_zero_left hφ hφ (by linarith)
+
+/-- **One sign of the far pairing at one exponent gives a zero-free half-plane.** If for one sign `σ = ±1` and one
+`e > 0`, for every nonnegative piece `φ` on `[0, a]` with `a ≤ 1/8`, the pairing of `φ` with its translate satisfies
+`σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for all large `x`, then `ζ(s) ≠ 0` on `Re s > ½ + e`.
+Proof path: the far-pairing door with its multiplier hypothesis discharged; Levinson's cross term between copies that
+do not overlap, one sign, with growth allowed. -/
+theorem zeta_ne_zero_of_oneSided_far_self (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e)
+    (H : ∀ a : ℝ, 0 < a → a ≤ 1 / 8 → ∀ φ : ℝ → ℝ, IsBump 0 a φ → (∀ w, 0 ≤ φ w) →
+      ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * weilSB φ (shift (Real.log x + (a + 1 / 8)) φ) ≤ C * x ^ e)
+    (s : ℂ) (hs : 1 / 2 + e < s.re) : riemannZeta s ≠ 0 := by
+  have hden : 0 < |s.im| + 1 := by positivity
+  have ha : 0 < min (1 / 8 : ℝ) (1 / (|s.im| + 1)) := lt_min (by norm_num) (by positivity)
+  obtain ⟨a, haeq⟩ : ∃ a : ℝ, a = min (1 / 8 : ℝ) (1 / (|s.im| + 1)) := ⟨_, rfl⟩
+  rw [← haeq] at ha
+  have ha8 : a ≤ 1 / 8 := haeq ▸ min_le_left _ _
+  have ha1 : a ≤ 1 / (|s.im| + 1) := haeq ▸ min_le_right _ _
+  have haim : a * |s.im| ≤ 1 := by
+    have h1 : a * |s.im| ≤ 1 / (|s.im| + 1) * |s.im| := mul_le_mul_of_nonneg_right ha1 (abs_nonneg _)
+    have h2 : 1 / (|s.im| + 1) * |s.im| ≤ 1 := by
+      rw [div_mul_eq_mul_div, one_mul, div_le_one hden]
+      linarith
+    linarith
+  obtain ⟨φ, hφ, hnn, hmid⟩ := exists_nonneg_bump ha
+  have hlen : a + a + 2 * (1 / 8 : ℝ) < Real.log 2 := by
+    have := Real.log_two_gt_d9
+    linarith
+  have hs0 : s ≠ 0 := by
+    intro h
+    rw [h, Complex.zero_re] at hs
+    linarith
+  have hmid0 : φ (a / 2) ≠ 0 := by
+    rw [hmid]
+    exact one_ne_zero
+  exact zeta_ne_zero_of_oneSided_far hφ hφ ha ha (by norm_num : (0 : ℝ) < 1 / 8) hlen σ hσ e he
+    (H a ha ha8 φ hφ hnn) s hs
+    (dilMult_self_ne_zero hφ ha (by norm_num : (0 : ℝ) < 1 / 8) hnn hmid0 hs0 haim)
+
+/-- **The one-sided far-range door.** If for one sign `σ = ±1`, for every nonnegative piece `φ` on `[0, a]` with
+`a ≤ 1/8` and every `e > 0`, `σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for all large `x`, then RH.
+Proof path: what the route needs of Levinson's cross term: copies that do not overlap, one sign, growth `x^e` allowed;
+stationary positivity at every length gives it with a constant. -/
+theorem riemannHypothesis_of_oneSided_far (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
+    (H : ∀ a : ℝ, 0 < a → a ≤ 1 / 8 → ∀ φ : ℝ → ℝ, IsBump 0 a φ → (∀ w, 0 ≤ φ w) → ∀ e : ℝ, 0 < e →
+      ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * weilSB φ (shift (Real.log x + (a + 1 / 8)) φ) ≤ C * x ^ e) :
+    RiemannHypothesis :=
+  RH.riemann_hypothesis_of_zeta_ne_zero (fun s hs =>
+    zeta_ne_zero_of_oneSided_far_self σ hσ ((s.re - 1 / 2) / 2) (by linarith)
+      (fun a ha ha8 φ hφ hnn => H a ha ha8 φ hφ hnn _ (by linarith)) s (by linarith))
+
+end RH.OneSided
+
+#print axioms RH.OneSided.dilMult_self_ne_zero
+#print axioms RH.OneSided.zeta_ne_zero_of_oneSided_far_self
+#print axioms RH.OneSided.riemannHypothesis_of_oneSided_far
