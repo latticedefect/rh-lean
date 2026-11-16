@@ -33,6 +33,13 @@ contents agree.)
    `J`: undecided by this method, not a pass.
 3. **`n = 2` passes both** (`Q_∅ ≥ 0.0825`, `Q_{2} = W_2`), the level already sealed.
 
+Reading in the Lévy form (sealed `RH.Thesis.LevyEnergy`, `MagicMap.weilForm_rung_mass`): on photon-free windows
+`W_n = E + C_n − M_n‖g‖²` with `E` (archimedean jump energy) and `C_n` (prime jump energy) both `≥ 0` and the mass
+`M_n = 2Σ_{m≤n} Λ(m)m^{−½} − k(0)`. A partial determinant adds each prime's jump energy with its mass, while the arch's mass
+`−k(0) = 5.37` is there from `k = 0`; the negatives above are that mass, not a sign of the energies. The `∅` column is
+`2026-11-07_golden_arch_ground`'s `λ_arch` (`0.08250`, `−0.15433` at levels 3, 4; agreement to 6 digits), not cited in the
+proposal; the Poincaré form itself is `MagicMap.widen_core_iff_poincare` (`plans_2026-11-07/zq_switch/`).
+
 Reach: building the determinant one prime's local factor at a time gives no nonnegative sequence at any level above 2, in any
 order, so the Banach doors gain nothing from the determinant and stay equivalent to `widen_core`. Earlier run of the same forms:
 `2026-11-01_widen_budget` (the widening step lowers the archimedean energy, `Δ_arch < 0`; projection monotonicity refuted).
