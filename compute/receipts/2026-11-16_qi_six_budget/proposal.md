@@ -19,6 +19,7 @@ This run changes only the cap and the tail start: the cap is the binding constra
   `[0, T]`; `|d_j| ≤ D`, `|c| ≤ 20`, `Σ|e_j| ≤ E`.
 * Budget and tail pairs `(E, T) ∈ {(0.5, 60), (1.5, 120), (2.5, 200), (4, 400)}`; `J ∈ {160, 320}`; `δ ∈ {0.05, 0.1}`; `D = 1000`:
   16 LPs. Tail bound at `T` as before: `Klow(T) − |c| Π̄(T) − Σ|e| − Σ|d|/(T² + ¼)²`.
+* LP grid: step `0.005` on `[0, 60]`, `0.02` beyond (memory; written before the run); the fine grid `0.0005` rechecks every certificate.
 * For every LP with `m > 0`: the sparse pass of the earlier run (minimise `Σ|d| + Σ|e|` at `f m`, `f ∈ {½, ¾}`).
 
 ## Hypotheses and decision rules

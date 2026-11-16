@@ -90,9 +90,12 @@ def main():
                 and ctl["parallel_vs_serial"] < 1e-14 and ctl["comb_spectral"] < 1e-9 and a6 == 0.0)
     log("controls", ctl, "PASS" if ctl_pass else "FAIL")
     tauL = np.array([i * float(H_LP) for i in range(nLP + 1)]); tauF = np.array([i * float(H_FINE) for i in range(nF + 1)])
+    # LP grid: step 0.005 on [0, 60] (the dip), 0.02 beyond (>= 9 points per period at the top frequency); the fine grid rechecks
+    keep = (tauL <= 60 + 1e-12) | (np.abs(tauL / 0.02 - np.round(tauL / 0.02)) < 1e-9)
+    tauL, KL, PiL = tauL[keep], KL[keep], PiL[keep]
     cfgs = [(160, 0.05, 1000, 0.25, 60, None, None)] + [(J, dl, 1000, E, T, None, None) for (E, T) in PAIRS
                                                         for J in [160, 320] for dl in [0.05, 0.1]]
-    with Pool(NW, initializer=init, initargs=(tauL, KL, PiL)) as pool:
+    with Pool(4, initializer=init, initargs=(tauL, KL, PiL)) as pool:
         rows = pool.map(lp, cfgs, chunksize=1)
     for r in rows:
         if r["ok"]:
@@ -106,7 +109,7 @@ def main():
                for f in [0.5, 0.75]]
     sparse = []
     if sp_cfgs:
-        with Pool(min(NW, len(sp_cfgs)), initializer=init, initargs=(tauL, KL, PiL)) as pool:
+        with Pool(min(4, len(sp_cfgs)), initializer=init, initargs=(tauL, KL, PiL)) as pool:
             sparse = pool.map(lp, sp_cfgs, chunksize=1)
         for r in sparse:
             if r["ok"]:
