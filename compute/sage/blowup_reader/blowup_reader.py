@@ -113,7 +113,7 @@ iP = PS.index(math.floor(10 ** 6) + 0.5)
 for sg in (0.9, 0.4):
     for t in (3.0, 14.1347, 17.0, 21.0220, 30.0):
         s = complex(sg, t); hv = h_all(s)[iP]; zv = Zsum(s, PS[iP], ZEROS)
-        ok = abs(hv - zv) <= 0.02 + 0.02 * abs(zv)
+        ok = bool(abs(hv - zv) <= 0.02 + 0.02 * abs(zv))
         res['C1'].append({'sigma': sg, 't': t, 'h': hv, 'zero_sum': zv, 'pass': ok})
         print(f"C1 s={sg}+{t}i h={hv:.5f} zeros={zv:.5f} {ok}", flush=True)
 # C2: L(s, chi_-4)
