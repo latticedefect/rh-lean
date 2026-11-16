@@ -1,9 +1,3 @@
-/-
-Intake (not built). Source: hexagon:2611.00175v1, "The Hawking–Page transition at weak coupling"
-(https://hexagonmath.org/2611.00175v1; N = 4 super Yang–Mills on S³), read against the fold rungs of
-`RH.KerrComplexTime` (`Vendor/Whole/Nov07/KerrComplexTime.lean`), the arch kernel and the D4 / E8 spectra.
-Notes: `NOTES.md` in this folder.
--/
 import Mathlib
 import Vendor.Whole.Nov07.KerrComplexTime
 import Definitions.Def_RH_Triangle_HornWick
@@ -18,16 +12,34 @@ import Theorems.Thm_RH_DLadder_rE8_eq
 import Theorems.Thm_RH_DLadder_Four_card_S_eq
 import Definitions.Def_RH_LineCount_DLadderMap
 
+/-!
+# The fold rungs as the phases of a gauge theory on `S³`, and the lattices `D₄`, `E₈`
+
+The single-letter partition function `z` of `N = 4` Yang–Mills theory on `S³` (hexagon:2611.00175v1), read on the fold rungs
+`RH.FoldOrbits.rungM D` through the rung's Boltzmann variable `yRung D`.
+
+Doors (each with the open input of the door it stands on):
+* `rh_iff_confined_rungs`, `rh_iff_strictly_confined_rungs`, `riemannHypothesis_of_confined_rungs`, on
+  `RH.KerrComplexTime.rh_iff_corner`: `RungDefinite D` for `2 < D < 4`, named as the rungs with `z (yRung D) < 1`.
+* `rh_iff_flips_le_oneLoopFloor`, `rh_iff_primeTrace_le_oneLoop`, on `RH.Counting.B.rh_iff_floor_ge_flips`: the floor as
+  the pairing with `oneLoop`, the flips as the pairing with `primeTrace`.
+* `rh_iff_pullback_and_exceptional`, on the same corner equivalence, through `dualRung`.
+
+The other statements are what these use or what places the rungs: the Hagedorn point at rung 4, the count
+`(D − 2)/4 = Σ k y^k`, the twist `D ↦ D/(D − 1)`, the lattice letters of `ℤ⁴` and `E₈` with `rungM 4`, `rungM 8` as their
+spectral zetas, and `E₈` as two copies of `D₄` with three glue classes (`e8_glue_three`, `triality`).
+-/
+
 namespace RH.HawkingPage
 
 open Real
 
-/-! ## The free theory on S³ (paper §2) -/
+/-! ## The free theory on S³ -/
 
-/-- The single-letter partition function of `N = 4` super Yang–Mills on `S³` in `y = √x = e^{−β/2}` (paper eq. 9). -/
+/-- The single-letter partition function of `N = 4` super Yang–Mills on `S³` in `y = √x = e^{−β/2}`. -/
 noncomputable def z (y : ℝ) : ℝ := 2 * y ^ 2 * (3 - y) / (1 - y) ^ 3
 
-/-- The free Hagedorn value `y_H = 2 − √3` (paper eqs. 14, 15). -/
+/-- The free Hagedorn value `y_H = 2 − √3`. -/
 noncomputable def yH : ℝ := 2 - Real.sqrt 3
 
 lemma sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
@@ -40,10 +52,10 @@ lemma yH_pos : 0 < yH := by unfold yH; linarith [sqrt3_lt]
 
 lemma yH_lt_one : yH < 1 := by unfold yH; linarith [sqrt3_gt]
 
-/-- `y_H` is the root in `(0, 1)` of `y² − 4y + 1` (paper eq. 14). -/
+/-- `y_H` is the root in `(0, 1)` of `y² − 4y + 1`. -/
 lemma yH_quad : yH ^ 2 - 4 * yH + 1 = 0 := by unfold yH; nlinarith [sqrt3_sq]
 
-/-- `z(y_H) = 1`: the Hagedorn point of the free theory (paper eq. 14). -/
+/-- `z(y_H) = 1`: the Hagedorn point of the free theory. -/
 theorem z_yH : z yH = 1 := by
   have h1 : (1 - yH) ≠ 0 := by linarith [yH_lt_one]
   unfold z; rw [div_eq_one_iff_eq (pow_ne_zero 3 h1)]
@@ -65,7 +77,7 @@ theorem z_hasDerivAt (y : ℝ) (hy : y ≠ 1) : HasDerivAt z (12 * y / (1 - y) ^
   unfold z
   exact key.congr_deriv (by field_simp; ring)
 
-/-- `x z′(x) = (y/2) dz/dy = 3/2` at the Hagedorn point (paper, below eq. 24). -/
+/-- `x z′(x) = (y/2) dz/dy = 3/2` at the Hagedorn point. -/
 theorem slope_yH : yH / 2 * (12 * yH / (1 - yH) ^ 4) = 3 / 2 := by
   have h1 : (1 - yH) ≠ 0 := by linarith [yH_lt_one]
   have hq : (1 - yH) ^ 2 = 2 * yH := by nlinarith [yH_quad]
@@ -73,7 +85,7 @@ theorem slope_yH : yH / 2 * (12 * yH / (1 - yH) ^ 4) = 3 / 2 := by
   have : yH ≠ 0 := yH_pos.ne'
   field_simp; ring
 
-/-- `d₁(x_H) = 3/2` (paper eqs. 36, 37): the logarithm's coefficient is the square of the Hagedorn polynomial. -/
+/-- `d₁(x_H) = 3/2`: the logarithm's coefficient is the square of the Hagedorn polynomial. -/
 theorem d1_yH :
     2 * (1 + yH) ^ 2 / (1 - yH) ^ 6 *
       (-(1 - 4 * yH + yH ^ 2) ^ 2 * Real.log (1 - yH ^ 2) - yH ^ 2 * (1 - 8 * yH + 2 * yH ^ 2)) = 3 / 2 := by
@@ -85,9 +97,9 @@ theorem d1_yH :
   have : yH ≠ 0 := yH_pos.ne'
   field_simp; ring
 
-/-! ## The gap and the three saddles (paper §3) -/
+/-! ## The gap and the three saddles -/
 
-/-- The one-mode density `1 + 2u cos θ` is non-negative iff `|u| ≤ ½` (paper eq. 16). -/
+/-- The one-mode density `1 + 2u cos θ` is non-negative iff `|u| ≤ ½`. -/
 theorem density_nonneg_iff (u : ℝ) : (∀ θ : ℝ, 0 ≤ 1 + 2 * u * Real.cos θ) ↔ |u| ≤ 1 / 2 := by
   constructor
   · intro h
@@ -101,8 +113,8 @@ theorem density_nonneg_iff (u : ℝ) : (∀ θ : ℝ, 0 ≤ 1 + 2 * u * Real.cos
     have hc' := Real.cos_le_one θ
     nlinarith [h.1, h.2]
 
-/-- The two branches of the Gross–Witten–Wadia potential (paper eq. 19) agree at `u = ½` in value, first and second
-derivative; the gapped branch's third derivative there is `8`, so `V − u² = (4/3)ε³` to leading order (paper eq. 20). -/
+/-- The two branches of the Gross–Witten–Wadia potential agree at `u = ½` in value, first and second
+derivative; the gapped branch's third derivative there is `8`, so `V − u² = (4/3)ε³` to leading order. -/
 theorem gww_join :
     ((1 : ℝ) / 2) ^ 2 = 1 / 4 - 1 / 2 * Real.log (2 * (1 - 1 / 2)) ∧
     HasDerivAt (fun u : ℝ => 1 / 4 - 1 / 2 * Real.log (2 * (1 - u))) (2 * (1 / 2 : ℝ)) (1 / 2) ∧
@@ -123,9 +135,9 @@ theorem gww_join :
       (hasDerivAt_const (1 / 2 : ℝ) (1 : ℝ)).div h2 (by norm_num)
     exact k.congr_deriv (by norm_num)
 
-/-- With `b < 0` (`B = |b|`): the barrier top `u_s² = m/(2B)` (the small black hole, paper eq. 22) lies below the gap
+/-- With `b < 0` (`B = |b|`): the barrier top `u_s² = m/(2B)` (the small black hole) lies below the gap
 `u = ½` iff `m < B/2`, and the value `¼m − B/16` of the action at the new minimum (the large black hole) changes sign
-at `m = B/4` (paper table 2). -/
+at `m = B/4`. -/
 theorem landau_thresholds (m B : ℝ) (hB : 0 < B) :
     (m / (2 * B) < (1 / 2 : ℝ) ^ 2 ↔ m < B / 2) ∧ (m / 4 - B / 16 < 0 ↔ m < B / 4) := by
   refine ⟨?_, ?_⟩
@@ -260,7 +272,7 @@ theorem confined_strict_iff {D : ℝ} (hD : 2 < D) : z (yRung D) < 1 ↔ D < 4 :
   rw [lt_iff_le_and_ne, confined_iff hD, Ne, hagedorn_iff_photon_rung hD, lt_iff_le_and_ne]
 
 /-- **The Hagedorn rung is definite**: at the Hagedorn point itself (`z(y_D) = 1`, the photon rung) there is no zero on
-the corner line; this is the sealed `RH.FoldOrbits.rungDefinite_four` (the corner line is `Re w = 1`). -/
+the corner line; this is `RH.FoldOrbits.rungDefinite_four` (the corner line is `Re w = 1`). -/
 theorem hagedorn_rung_definite {D : ℝ} (hD : 2 < D) (h : z (yRung D) = 1) : RH.FoldOrbits.RungDefinite D := by
   rw [(hagedorn_iff_photon_rung hD).mp h]
   exact RH.FoldOrbits.rungDefinite_four
@@ -378,11 +390,10 @@ theorem digamma_nat_add_one (j : ℕ) :
       Complex.digamma_apply_add_one _ hs, ih, harmonic_succ]
     push_cast; ring
 
-/-- The eigenvalue `2h(j)` of the complete one-loop dilatation operator on the two-letter module `V_j`
-(paper eq. 32), continued in the spin `j`: `2(ψ(j + 1) + γ)`. -/
+/-- The eigenvalue `2h(j)` of the complete one-loop dilatation operator on the two-letter module `V_j`, continued in the spin `j`: `2(ψ(j + 1) + γ)`. -/
 noncomputable def oneLoop (j : ℂ) : ℂ := 2 * (Complex.digamma (j + 1) + Real.eulerMascheroniConstant)
 
-/-- At integer spin it is the paper's `2h(j)`. -/
+/-- At integer spin it is the `2h(j)`. -/
 theorem oneLoop_nat (j : ℕ) : oneLoop j = 2 * ((harmonic j : ℚ) : ℂ) := by
   unfold oneLoop; rw [digamma_nat_add_one]; ring
 
@@ -431,8 +442,8 @@ theorem letters_hasSum (y : ℝ) (hy : |y| < 1) :
     unfold z; field_simp; ring
   rw [hf, hv]; exact h
 
-/-- **The second winding sees the letters with the fermion sign**: `z(−y²) = Σ_k (−1)^k 2(k² − 1) (y²)^k`, the paper's
-`z₂(x) = z_B(x²) − z_F(x²)` (bosons at even `k`, fermions at odd `k`). -/
+/-- **The second winding sees the letters with the fermion sign**: `z(−y²) = Σ_k (−1)^k 2(k² − 1) (y²)^k`: the letter function at `−y²` is the
+sum of the letter counts with the sign `(−1)^k`. -/
 theorem letters_twisted_hasSum (y : ℝ) (hy : |y| < 1) :
     HasSum (fun n : ℕ => (-1 : ℝ) ^ n * (2 * (((n : ℝ) + 2) ^ 2 - 1) * (y ^ 2) ^ (n + 2))) (z (-(y ^ 2))) := by
   have h : |-(y ^ 2)| < 1 := by
@@ -526,7 +537,7 @@ theorem deconfined_iff {D : ℝ} (hD : 2 < D) : 1 < z (yRung D) ↔ 4 < D := by
   rw [← not_le, confined_iff hD, not_le]
 
 /-- **The lattice rungs are all deconfined**, and there definiteness is decided: `D = 8k` definite, `D = 8n + 12` not
-(the sealed `RH.KerrComplexTime.lattice_rungs`). -/
+(`RH.KerrComplexTime.lattice_rungs`). -/
 theorem lattice_rungs_deconfined :
     (∀ k : ℕ, 1 ≤ k → 1 < z (yRung (8 * k)) ∧ RH.FoldOrbits.RungDefinite (8 * k)) ∧
       (∀ n : ℕ, 1 < z (yRung (8 * n + 12)) ∧ ¬ RH.FoldOrbits.RungDefinite (8 * n + 12)) := by
@@ -537,7 +548,7 @@ theorem lattice_rungs_deconfined :
   · have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     exact (deconfined_iff (by linarith)).mpr (by linarith)
 
-/-- The barrier (the small black hole, paper eq. 22): `u_s = √(m/2B)` is a critical point of `m u² − B u⁴`, and the
+/-- The barrier (the small black hole): `u_s = √(m/2B)` is a critical point of `m u² − B u⁴`, and the
 barrier's height is `m²/(4B)`. -/
 theorem landau_barrier (m B : ℝ) (hm : 0 < m) (hB : 0 < B) :
     2 * m * Real.sqrt (m / (2 * B)) - 4 * B * Real.sqrt (m / (2 * B)) ^ 3 = 0 ∧
@@ -550,7 +561,7 @@ theorem landau_barrier (m B : ℝ) (hm : 0 < m) (hB : 0 < B) :
   · rw [h3]; field_simp; ring
   · rw [hs, h4]; field_simp; ring
 
-/-- The three temperatures (paper eqs. 24–26): with `m₁² = (3/2) β₀ δ`, `δ = (T_H − T)/T_H`, the transition (`m₁² = B/4`)
+/-- The three temperatures: with `m₁² = (3/2) β₀ δ`, `δ = (T_H − T)/T_H`, the transition (`m₁² = B/4`)
 is at `δ = B/(6β₀)` and the black holes are born (`m₁² = B/2`) at `δ = B/(3β₀)`; the latent heat is `(3/2)·(½)² = 3/8`. -/
 theorem transition_windows (β₀ B δ : ℝ) (hβ : 0 < β₀) :
     (3 / 2 * β₀ * δ = B / 4 ↔ δ = B / (6 * β₀)) ∧ (3 / 2 * β₀ * δ = B / 2 ↔ δ = B / (3 * β₀)) ∧
@@ -562,69 +573,6 @@ theorem transition_windows (β₀ B δ : ℝ) (hβ : 0 < β₀) :
   · constructor
     · intro h; rw [eq_div_iff (by positivity)]; linarith
     · intro h; rw [eq_div_iff (by positivity)] at h; linarith
-
-/-! ## The three-form on `S⁷` -/
-
-/-- The single-letter partition function of the conformal three-form gauge field (four-form field strength) on `S⁷`,
-from the character `x⁴(70 − 112x + 56x² − 16x³ + 2x⁴)/(1 − x)⁸`; the counterpart of the gluon function
-`2x²(3 − x)/(1 − x)³` on `S³`. -/
-noncomputable def z8 (x : ℝ) : ℝ := 2 * x ^ 4 * (35 - 21 * x + 7 * x ^ 2 - x ^ 3) / (1 - x) ^ 7
-
-/-- In `t = (1 + x)/(1 − x)` the constant cancels and an odd polynomial is left, as on `S³`. -/
-theorem z8_t (t : ℝ) (ht : 0 < t) :
-    1 - z8 ((t - 1) / (t + 1)) = -t * (5 * t ^ 6 - 21 * t ^ 4 + 35 * t ^ 2 - 35) / 16 := by
-  have a2 : t + 1 ≠ 0 := by linarith
-  have e : 1 - (t - 1) / (t + 1) = 2 / (t + 1) := by field_simp; ring
-  unfold z8; rw [e]; field_simp; ring
-
-lemma integral_one_sub_sq_cube (t : ℝ) :
-    ∫ s in (0 : ℝ)..t, (1 - s ^ 2) ^ 3 = t - t ^ 3 + 3 / 5 * t ^ 5 - 1 / 7 * t ^ 7 := by
-  have hd : ∀ s ∈ Set.uIcc (0 : ℝ) t,
-      HasDerivAt (fun s : ℝ => s - s ^ 3 + 3 / 5 * s ^ 5 - 1 / 7 * s ^ 7) ((1 - s ^ 2) ^ 3) s := by
-    intro s _
-    have k : HasDerivAt (fun s : ℝ => s - s ^ 3 + 3 / 5 * s ^ 5 - 1 / 7 * s ^ 7) _ s :=
-      (((hasDerivAt_id' s).sub (hasDerivAt_pow 3 s)).add ((hasDerivAt_pow 5 s).const_mul (3 / 5))).sub
-        ((hasDerivAt_pow 7 s).const_mul (1 / 7))
-    exact k.congr_deriv (by norm_num; ring)
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
-    ((by fun_prop : Continuous fun s : ℝ => (1 - s ^ 2) ^ 3).intervalIntegrable _ _)]
-  ring
-
-/-- **The same cap integral with the exponent `3`**: `1 − z₈ = ∫₀ᵗ (1 − s²)³ ds / ∫₀¹ (1 − s²)³ ds`. The exponent is
-`D/2 − 1` (`1` on `S³`, `3` on `S⁷`), the shift of the rung function `ζ(w)ζ(w − D/2 + 1)`. -/
-theorem z8_cap (t : ℝ) (ht : 0 < t) :
-    1 - z8 ((t - 1) / (t + 1)) = (∫ s in (0 : ℝ)..t, (1 - s ^ 2) ^ 3) / ∫ s in (0 : ℝ)..1, (1 - s ^ 2) ^ 3 := by
-  rw [z8_t t ht, integral_one_sub_sq_cube, integral_one_sub_sq_cube]; norm_num; ring
-
-/-- The three-form's mass on rung `D`. -/
-theorem z8_rung {D : ℝ} (hD : 2 < D) :
-    1 - z8 (yRung D) =
-      -Real.sqrt (D - 1) * (5 * (D - 1) ^ 3 - 21 * (D - 1) ^ 2 + 35 * (D - 1) - 35) / 16 := by
-  have ht : 0 < Real.sqrt (D - 1) := lt_trans one_pos (one_lt_sqrt hD)
-  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
-  unfold yRung
-  rw [z8_t _ ht, show Real.sqrt (D - 1) ^ 6 = (Real.sqrt (D - 1) ^ 2) ^ 3 by ring,
-    show Real.sqrt (D - 1) ^ 4 = (Real.sqrt (D - 1) ^ 2) ^ 2 by ring, hs]
-
-/-- **The three-form on `S⁷` does not have its Hagedorn point at rung 8**: there `1 − z₈ = −56√7`; it is deconfined at
-rung 4 too (`−√3`), still confined at rung `7/2` and deconfined at rung `71/20`: its Hagedorn rung lies in
-`(3.5, 3.55)`. -/
-theorem z8_rung_values :
-    1 - z8 (yRung 8) = -56 * Real.sqrt 7 ∧ 1 - z8 (yRung 4) = -Real.sqrt 3 ∧
-      0 < 1 - z8 (yRung (7 / 2)) ∧ 1 - z8 (yRung (71 / 20)) < 0 := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [z8_rung (by norm_num)]; norm_num; ring
-  · rw [z8_rung (by norm_num)]; norm_num; ring
-  · rw [z8_rung (by norm_num)]
-    have h : 0 < Real.sqrt (7 / 2 - 1) := Real.sqrt_pos.mpr (by norm_num)
-    have c : (5 * ((7 : ℝ) / 2 - 1) ^ 3 - 21 * ((7 : ℝ) / 2 - 1) ^ 2 + 35 * ((7 : ℝ) / 2 - 1) - 35) = -(5 / 8) := by
-      norm_num
-    rw [c]; nlinarith
-  · rw [z8_rung (by norm_num)]
-    have h : 0 < Real.sqrt (71 / 20 - 1) := Real.sqrt_pos.mpr (by norm_num)
-    have c : (5 * ((71 : ℝ) / 20 - 1) ^ 3 - 21 * ((71 : ℝ) / 20 - 1) ^ 2 + 35 * ((71 : ℝ) / 20 - 1) - 35) = 967 / 1600 := by
-      norm_num
-    rw [c]; nlinarith
 
 /-! ## The operator in the floor-versus-flips door -/
 
@@ -745,13 +693,13 @@ theorem rh_iff_primeTrace_le_oneLoop :
 end
 
 /-- **`ζ` is the confined partition function with one mode per prime**: `ζ(s) = ∏_p (1 − p^{−s})⁻¹`, the form
-`∏ₙ (1 − zₙ)⁻¹` of the paper's confined phase with `z_p = p^{−s}` (Mathlib's Euler product). -/
+`∏ₙ (1 − zₙ)⁻¹` of the confined phase with `z_p = p^{−s}` . -/
 theorem zeta_confined (s : ℂ) (hs : 1 < s.re) :
     riemannZeta s = ∏' p : Nat.Primes, (1 - (p : ℂ) ^ (-s))⁻¹ :=
   (riemannZeta_eulerProduct_tprod hs).symm
 
 /-- **The energy of the prime letters is the von Mangoldt series**: `Σ Λ(n) n^{−s} = −ζ′(s)/ζ(s)`, the derivative in
-the inverse temperature of `log` of the confined partition function (Mathlib). -/
+the inverse temperature of `log` of the confined partition function. -/
 theorem primeEnergy (s : ℂ) (hs : 1 < s.re) :
     LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s = -deriv riemannZeta s / riemannZeta s :=
   ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs
@@ -840,9 +788,6 @@ theorem rung_join {D₁ D₂ : ℝ} (h1 : 2 < D₁) (h2 : 2 < D₂) :
       RH.KerrComplexTime.foldKerr_ratio h2]; ring
   · unfold RH.FoldOrbits.spinAxis; ring
 
-/-- The cap integrand of `S⁷` is two copies of the cap integrand of `S³` and one glue factor. -/
-theorem cap_join (s : ℝ) : (1 - s ^ 2) ^ 3 = (1 - s ^ 2) * (1 - s ^ 2) * (1 - s ^ 2) := by ring
-
 /-! ## Gluing: the twist is the exchange of the horizons, and the rung is a count -/
 
 /-- **The twist is the dual rung**: the fermion sign `y ↦ −y` sends rung `D` to rung `D′ = D/(D − 1)`, and
@@ -930,59 +875,10 @@ theorem scalar_rung {D : ℝ} (hD : 2 < D) :
   unfold yRung; rw [hdef, e, e', show D = t ^ 2 + 1 by linarith]
   constructor <;> (field_simp; ring)
 
-/-- The single middle-degree field on `S⁷` in the count `u = (D − 2)/4`: `1 − z₈ = −√(D − 1)(20u³ − 6u² + 2u − 1)`, against
-`1 − z = −√(D − 1)(2u − 1)` on `S³`: the coefficients `1, 2, 6, 20` are the central binomials, the Taylor coefficients of
-`(1 + 4u)^{−1/2} = 1/√(D − 1)`. -/
-theorem middle_form_count {D : ℝ} (hD : 2 < D) :
-    1 - z (yRung D) = -Real.sqrt (D - 1) * (2 * ((D - 2) / 4) - 1) ∧
-      1 - z8 (yRung D) =
-        -Real.sqrt (D - 1) * (20 * ((D - 2) / 4) ^ 3 - 6 * ((D - 2) / 4) ^ 2 + 2 * ((D - 2) / 4) - 1) := by
-  refine ⟨?_, ?_⟩
-  · rw [polyakovMass_rung hD]; ring
-  · rw [z8_rung hD]; ring
-
-/-- Two copies of the `S³` letters glued by the scalar's rule (`scalar_join`): a pair of letters of energies `E₁, E₂`
-gives letters of energies `E₁ + E₂ + 1 + 2j`, `j ≥ 0`; in `y = e^{−β/2}` the glue is `y²/(1 − y⁴)`. -/
-noncomputable def glued (y : ℝ) : ℝ := z y ^ 2 * (y ^ 2 / (1 - y ^ 4))
-
-/-- The glued function on rung `D`: the glue is `u²/(√(D − 1)·2M)`, `u = (D − 2)/4`, `M = D/4`. -/
-theorem glued_rung {D : ℝ} (hD : 2 < D) :
-    glued (yRung D) =
-      (1 + Real.sqrt (D - 1) * (D - 4) / 2) ^ 2 * (((D - 2) / 4) ^ 2 / (Real.sqrt (D - 1) * (D / 2))) := by
-  have hz : z (yRung D) = 1 + Real.sqrt (D - 1) * (D - 4) / 2 := by
-    have := polyakovMass_rung hD; linarith
-  unfold glued; rw [hz]; congr 1
-  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
-    ⟨_, one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
-  have a2 : t + 1 ≠ 0 := by linarith
-  have a3 : t ≠ 0 := by linarith
-  have a4 : t ^ 2 + 1 ≠ 0 := by positivity
-  unfold yRung; rw [hdef, show D = t ^ 2 + 1 by linarith]
-  have e : 1 - ((t - 1) / (t + 1)) ^ 4 = 8 * t * (t ^ 2 + 1) / (t + 1) ^ 4 := by field_simp; ring
-  rw [e]; field_simp; ring
-
-/-- **The scalar's gluing rule does not put the Hagedorn point of two glued `S³` theories at rung 8**: the glued
-function is below `1` at rung 4 and above `1` at rung 8. -/
-theorem glued_rung_values : glued (yRung 4) < 1 ∧ 1 < glued (yRung 8) := by
-  refine ⟨?_, ?_⟩
-  · rw [glued_rung (by norm_num)]
-    have h3 : (1 : ℝ) < Real.sqrt (4 - 1) := one_lt_sqrt (by norm_num)
-    generalize Real.sqrt (4 - 1) = r at h3 ⊢
-    have e : (1 + r * ((4 : ℝ) - 4) / 2) ^ 2 * ((((4 : ℝ) - 2) / 4) ^ 2 / (r * (4 / 2))) = 1 / (8 * r) := by
-      field_simp; ring
-    rw [e, div_lt_one (by positivity)]; linarith
-  · rw [glued_rung (by norm_num)]
-    have h7 : (1 : ℝ) < Real.sqrt (8 - 1) := one_lt_sqrt (by norm_num)
-    generalize Real.sqrt (8 - 1) = r at h7 ⊢
-    have e : (1 + r * ((8 : ℝ) - 4) / 2) ^ 2 * ((((8 : ℝ) - 2) / 4) ^ 2 / (r * (8 / 2))) =
-        9 * (1 + 2 * r) ^ 2 / (16 * r) := by
-      field_simp; ring
-    rw [e, lt_div_iff₀ (by positivity)]; nlinarith
-
 /-! ## Lattice letters: `S³` carries `D₄` (the Hurwitz units), `S⁷` carries `E₈` -/
 
 /-- **Rung 4 is the spectral zeta of the lattice letters of `ℤ⁴`**, up to the factor at 2:
-`Σ_{v ≠ 0} |v|^{−2s} = 8(1 − 4^{1−s}) · rungM 4 s` (the sealed `ZZ4_eq_zeta`). -/
+`Σ_{v ≠ 0} |v|^{−2s} = 8(1 − 4^{1−s}) · rungM 4 s` (`ZZ4_eq_zeta`). -/
 theorem rung_four_is_Z4 {s : ℂ} (hs : 2 < s.re) :
     RH.DLadder.Four.ZZ4 s = 8 * (1 - (4 : ℂ) ^ (1 - s)) * RH.FoldOrbits.rungM 4 s := by
   rw [RH.DLadder.Four.ZZ4_eq_zeta hs]
@@ -991,7 +887,7 @@ theorem rung_four_is_Z4 {s : ℂ} (hs : 2 < s.re) :
   ring
 
 /-- **Rung 8 is the spectral zeta of the lattice letters of `E₈`**: `Σ_{v ≠ 0} (vᵀE₈v)^{−s} = 240 · 2^{−s} · rungM 8 s`
-(the sealed `ZE8_eq_zeta`): no factor at 2. -/
+(`ZE8_eq_zeta`): no factor at 2. -/
 theorem rung_eight_is_E8 {s : ℂ} (hs : 4 < s.re) :
     RH.E8Absorption.ZE8 s = 240 * (2 : ℂ) ^ (-s) * RH.FoldOrbits.rungM 8 s := by
   rw [RH.DLadder.ZE8_eq_zeta hs]
@@ -1016,48 +912,13 @@ theorem e8_two_copies {w : ℂ} (hw : 4 < w.re) :
   rw [show w - ((8 : ℝ) : ℂ) / 2 + 1 = w - 3 by push_cast; ring] at this
   exact this
 
-/-- **The offset between the two copies of a zero is four times the rung's count**: the sealed `copy2 D ρ − copy1 ρ = D − 2`
+/-- **The offset between the two copies of a zero is four times the rung's count**: `copy2 D ρ − copy1 ρ = D − 2`
 equals `4·y_D/(1 − y_D)² = 4 Σ_k k y_D^k`. -/
 theorem copies_offset_is_count {D : ℝ} (hD : 2 < D) (ρ : ℂ) :
     RH.DLadderMap.copy2 D ρ - RH.DLadderMap.copy1 ρ = ((4 * (yRung D / (1 - yRung D) ^ 2) : ℝ) : ℂ) := by
   rw [(rung_count hD).1]
   unfold RH.DLadderMap.copy2 RH.DLadderMap.copy1
   push_cast; ring
-
-/-- The shell count of `D₄` with the zero vector: `r₀(0) = 1`, `r₀(j) = 24·Fo(j)` (Hurwitz quaternions of norm `j`). -/
-def r0 (j : ℕ) : ℕ := if j = 0 then 1 else 24 * RH.DLadder.Four.Fo j
-
-/-- The right-hand side of the gluing: pairs from `D₄ × D₄` plus the three glue classes (`8σ(a)` vectors of odd norm `a` in
-each coset of `D₄` in its dual). -/
-def glueCount (n : ℕ) : ℕ :=
-  ∑ j ∈ Finset.range (n + 1), r0 j * r0 (n - j) +
-    192 * ∑ a ∈ (Finset.range (2 * n + 1)).filter Odd, ArithmeticFunction.sigma 1 a * ArithmeticFunction.sigma 1 (2 * n - a)
-
-/-- **`E₈` is two copies of `D₄` glued, shell by shell** (first shells): `240 σ₃(n)` vectors of `E₈` on the `n`-th shell of
-`S⁷` are the pairs of `D₄` vectors with norms adding to `n`, plus `3 · 8 · 8` times the pairs of odd norms adding to `2n` from
-the three glue classes. `n = 1`: `240 = 24 + 24 + 192`. -/
-theorem e8_glue_counts_one : 240 * ArithmeticFunction.sigma 3 1 = glueCount 1 := by decide
-
-theorem e8_glue_counts_two : 240 * ArithmeticFunction.sigma 3 2 = glueCount 2 := by decide
-
-theorem e8_glue_counts_three : 240 * ArithmeticFunction.sigma 3 3 = glueCount 3 := by decide
-
-theorem e8_glue_counts_four : 240 * ArithmeticFunction.sigma 3 4 = glueCount 4 := by decide
-
-theorem e8_glue_counts_five : 240 * ArithmeticFunction.sigma 3 5 = glueCount 5 := by decide
-
-theorem e8_glue_counts_six : 240 * ArithmeticFunction.sigma 3 6 = glueCount 6 := by decide
-
-/-- Jacobi's count of the vectors of `ℤ⁴` of norm `n` (the sealed `jacobi_four_squares`). -/
-def jac (n : ℕ) : ℕ := 8 * ∑ d ∈ n.divisors.filter (fun d => ¬ 4 ∣ d), d
-
-/-- **The twist on the lattice: `ℤ⁴` splits by the parity of the norm into `D₄` and its vector coset** (first shells): the
-vectors of even norm `2m` are the `24·Fo(m)` vectors of `D₄` (the Hurwitz quaternions of norm `m`), and the vectors of odd
-norm `a` are the `8σ(a)` vectors of the coset, the count that enters the glue. The sign `(−1)^{norm}` is the lattice's
-fermion sign: `D₄ = ½(untwisted + twisted)`, coset `= ½(untwisted − twisted)`. -/
-theorem z4_parity_split :
-    ∀ m ∈ Finset.Icc 1 6, jac (2 * m) = 24 * RH.DLadder.Four.Fo m ∧
-      jac (2 * m - 1) = 8 * ArithmeticFunction.sigma 1 (2 * m - 1) := by decide
 
 /-- **The zeros of the factor at 2 lie on the Hagedorn line**: `4^{1−w} = 1` forces `Re w = 1`, the corner line of the
 photon rung (`D/4` at `D = 4`), the line of the pole. The twist of `ℤ⁴` puts its zeros exactly there; `E₈` has none. -/
@@ -1186,7 +1047,7 @@ theorem z4_split (t : ℝ) :
 
 end
 
-/-! ## More from the paper: every winding, the exchange of `u₂`, the sectors of table 3, the two-loop shift -/
+/-! ## Every winding, the exchange of the second winding, the two-loop shift of the Hagedorn point -/
 
 /-- In the twisted sector the letter function never reaches `1`: `z(−w) < 1` for `0 ≤ w < 1`. -/
 theorem z_twisted_lt_one (w : ℝ) (h0 : 0 ≤ w) (h1 : w < 1) : z (-w) < 1 := by
@@ -1213,7 +1074,7 @@ theorem z_mono (a b : ℝ) (h0 : 0 ≤ a) (hab : a ≤ b) (hb : b < 1) : z a ≤
   calc 2 * a ^ 2 * (3 - a) / (1 - a) ^ 3 ≤ 2 * b ^ 2 * (3 - b) / (1 - a) ^ 3 := by gcongr
     _ ≤ 2 * b ^ 2 * (3 - b) / (1 - b) ^ 3 := by gcongr
 
-/-- **Below the Hagedorn point every winding mode is massive** (paper §2.3): the mode `uₙ` sees `zₙ = z(−(−y)ⁿ)` (the
+/-- **Below the Hagedorn point every winding mode is massive**: the mode `uₙ` sees `zₙ = z(−(−y)ⁿ)` (the
 letters wound `n` times, with the fermion sign for even `n`), and `z(y) < 1` gives `zₙ < 1` for every `n ≥ 1`. The first
 mode to go soft is `n = 1`. -/
 theorem confined_all_windings (y : ℝ) (h0 : 0 < y) (h1 : y < 1) (hz : z y < 1) (n : ℕ) (hn : 1 ≤ n) :
@@ -1226,7 +1087,7 @@ theorem confined_all_windings (y : ℝ) (h0 : 0 < y) (h1 : y < 1) (hz : z y < 1)
   · rw [Odd.neg_pow ho, neg_neg]
     exact lt_of_le_of_lt (z_mono _ _ hpow0 (pow_le_of_le_one h0.le h1.le hn0) h1) hz
 
-/-- **The exchange of the second winding is a completed square** (paper eq. 18): for a mass `m > 0` and a real cubic
+/-- **The exchange of the second winding is a completed square**: for a mass `m > 0` and a real cubic
 coupling `κ`, `m|u₂|² + 2κ Re(u₁² ū₂) = m|u₂ + (κ/m)u₁²|² − (κ²/m)|u₁|⁴`. Integrating `u₂` out leaves `−(κ²/m)|u₁|⁴`,
 negative whatever the sign of `κ`. -/
 theorem exchange_complete_square (m κ : ℝ) (hm : 0 < m) (u1 u2 : ℂ) :
@@ -1247,96 +1108,16 @@ theorem exchange_lower_bound (m κ : ℝ) (hm : 0 < m) (u1 u2 : ℂ) :
   have := mul_nonneg hm.le (Complex.normSq_nonneg (u2 + ((κ / m : ℝ) : ℂ) * u1 ^ 2))
   linarith
 
-/-! ### The near-BPS sectors (paper table 3) -/
-
-/-- Letter functions of eight of the decoupled sectors, in `y = √x̃` (letters inferred from the sector names: scalars at `y²`,
-fermions at `y³`, a derivative tower `1/(1 − y²)`); each reproduces the table's `x̃_H` and `A₂`. -/
-noncomputable def zSU2 (y : ℝ) : ℝ := 2 * y ^ 2
-noncomputable def zSU11 (y : ℝ) : ℝ := y ^ 2 + y ^ 3
-noncomputable def zSU12 (y : ℝ) : ℝ := 2 * y ^ 2 + y ^ 3
-noncomputable def zSU23 (y : ℝ) : ℝ := 3 * y ^ 2 + 2 * y ^ 3
-noncomputable def zSL2b (y : ℝ) : ℝ := y ^ 2 / (1 - y ^ 2)
-noncomputable def zSL2f (y : ℝ) : ℝ := y ^ 3 / (1 - y ^ 2)
-noncomputable def zSL2s1 (y : ℝ) : ℝ := (y ^ 2 + y ^ 3) / (1 - y ^ 2)
-noncomputable def zSL2s2 (y : ℝ) : ℝ := (2 * y ^ 2 + 2 * y ^ 3) / (1 - y ^ 2)
-
-/-- The rational sectors: `su(2)` and bosonic `su(1,1)` have `x̃_H = ½`; `su(2|3)` and `su(1,1|2)` have `x̃_H = ¼`. -/
-theorem sectors_rational (y : ℝ) (hy : y ^ 2 = 1 / 2) :
-    zSU2 y = 1 ∧ zSL2b y = 1 ∧ zSU23 (1 / 2) = 1 ∧ zSL2s2 (1 / 2) = 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold zSU2; rw [hy]; norm_num
-  · unfold zSL2b; rw [hy]; norm_num
-  · unfold zSU23; norm_num
-  · unfold zSL2s2; norm_num
-
-/-- The table's `A₂ = 1 − z(−y_H²)` (the second winding sees the fermion sign): `½`, `27/32`, `2/3`, `9/10`. -/
-theorem sectors_A2 :
-    1 - zSU2 (-(1 / 2)) = 1 / 2 ∧ 1 - zSU23 (-(1 / 4)) = 27 / 32 ∧ 1 - zSL2b (-(1 / 2)) = 2 / 3 ∧
-      1 - zSL2s2 (-(1 / 4)) = 9 / 10 := by
-  unfold zSU2 zSU23 zSL2b zSL2s2; norm_num
-
-/-- **The golden sectors**: `su(1|2)` and `su(1,1|1)` have their Hagedorn point at `y = 1/φ`, `x̃_H = φ⁻²`
-(the table's `0.381966`). -/
-theorem sectors_golden : zSU12 Real.goldenRatio⁻¹ = 1 ∧ zSL2s1 Real.goldenRatio⁻¹ = 1 := by
-  have hφ := Real.goldenRatio_sq
-  have hpos := Real.goldenRatio_pos
-  obtain ⟨g, hg⟩ : ∃ g : ℝ, g = Real.goldenRatio⁻¹ := ⟨_, rfl⟩
-  rw [← hg]
-  have hgφ : g * Real.goldenRatio = 1 := by rw [hg]; exact inv_mul_cancel₀ hpos.ne'
-  have hg1 : g ^ 2 + g = 1 := by
-    have e1 : g ^ 2 * Real.goldenRatio ^ 2 = 1 := by rw [← mul_pow, hgφ, one_pow]
-    have e2 : g ^ 2 * (Real.goldenRatio + 1) = g * (g * Real.goldenRatio) + g ^ 2 := by ring
-    rw [hgφ] at e2
-    rw [hφ] at e1
-    linarith
-  have hg3 : g ^ 3 = 2 * g - 1 := by
-    have : g ^ 2 = 1 - g := by linarith
-    rw [pow_succ, this]; nlinarith
-  have hgpos : 0 < g := by rw [hg]; exact inv_pos.mpr hpos
-  refine ⟨?_, ?_⟩
-  · unfold zSU12; nlinarith
-  · unfold zSL2s1
-    have hd : (1 - g ^ 2) ≠ 0 := by
-      have : g ^ 2 = 1 - g := by linarith
-      rw [this]; linarith
-    rw [div_eq_one_iff_eq hd]; nlinarith
-
-/-- **The golden sectors sit on the golden Kerr**: their Hagedorn Boltzmann factor `x̃_H = φ⁻²` is `κ₊/κ₋` of the
-golden Kerr hole (the sealed `golden_kerr`: `κ₋/κ₊ = φ²`), and `1/(D − 1)` on the golden rung `D² − 5D + 5 = 0`
-(the sealed `foldKerr_golden`). -/
-theorem golden_sector_kerr {M : ℝ} (hM : 0 < M) {D : ℝ} (hD : 2 < D) (hgold : D ^ 2 - 5 * D + 5 = 0) :
-    (Real.goldenRatio⁻¹) ^ 2 =
-        RH.KerrComplexTime.kp M (2 * M / Real.sqrt 5) / RH.KerrComplexTime.km M (2 * M / Real.sqrt 5) ∧
-      (Real.goldenRatio⁻¹) ^ 2 = 1 / (D - 1) := by
-  obtain ⟨-, -, -, hk⟩ := RH.KerrComplexTime.golden_kerr hM
-  have hr := (RH.KerrComplexTime.foldKerr_golden hD).mpr hgold
-  rw [RH.KerrComplexTime.foldKerr_ratio hD] at hr
-  refine ⟨?_, ?_⟩
-  · rw [inv_pow, ← hk, inv_div]
-  · rw [inv_pow, ← hr, one_div]
-
-/-- The plastic sectors: `su(1|1)` and fermionic `su(1,1)` have their Hagedorn point at the root of `y³ + y² = 1`
-(`x̃_H = y² = 0.569840`). -/
-theorem sectors_plastic (y : ℝ) (hy : y ^ 3 + y ^ 2 = 1) (hy1 : 1 - y ^ 2 ≠ 0) : zSU11 y = 1 ∧ zSL2f y = 1 := by
-  refine ⟨?_, ?_⟩
-  · unfold zSU11; linarith
-  · unfold zSL2f; rw [div_eq_one_iff_eq hy1]; linarith
-
-/-- `su(2)`: the paper's exact `Q₄ = 4x³ + 8x⁴`, `c₃ = 2x³` at `x̃_H = ½`, `A₂ = ½` give `b/G̃² = −(½Q₄ + 2c₃²/A₂) = −¾`. -/
-theorem su2_quartic :
-    -((4 * (1 / 2 : ℝ) ^ 3 + 8 * (1 / 2 : ℝ) ^ 4) / 2 + 2 * (2 * (1 / 2 : ℝ) ^ 3) ^ 2 / (1 / 2)) = -(3 / 4) := by
-  norm_num
-
 /-! ### The Hagedorn temperature and its two-loop shift -/
 
-/-- `β₀ = −log x_H = 2 log(2 + √3)` (paper eq. 15: `2.6339158`). -/
+/-- `β₀ = −log x_H = 2 log(2 + √3)`. -/
 theorem beta0_eq : -Real.log (yH ^ 2) = 2 * Real.log (2 + Real.sqrt 3) := by
   have hpos : (0 : ℝ) < 2 + Real.sqrt 3 := by positivity
   have e : yH = (2 + Real.sqrt 3)⁻¹ :=
     eq_inv_of_mul_eq_one_left (by unfold yH; nlinarith [sqrt3_sq])
   rw [e, Real.log_pow, Real.log_inv]; push_cast; ring
 
-/-- **The two-loop shift of the Hagedorn temperature in closed form** (paper eq. 43): with `1/T_H⁽⁰⁾ = 2 log(2 + √3)`,
+/-- **The two-loop shift of the Hagedorn temperature in closed form**: with `1/T_H⁽⁰⁾ = 2 log(2 + √3)`,
 `(1/T_H⁽⁰⁾)(−86/√3 + 24 log 12 / log(2 + √3)) = 48 log 12 − (172/√3) log(2 + √3)`, and `log 12 = 2 log 2 + log 3`:
 the shift is built from `log 2`, `log 3` and the Hagedorn point's own `log(2 + √3)`. -/
 theorem hagedorn_two_loop_closed :
@@ -1369,36 +1150,10 @@ theorem kw_duality (t : ℝ) (ht : 1 < t) :
   · rw [inv_div]; field_simp; ring
 
 /-- **The rung's Boltzmann variable is `e^{−τ*}`**: `y_D = 1/t*` with `t* = (√(D−1) + 1)/(√(D−1) − 1)`, the dual of
-`t = √(D − 1) = e^{touch_D}`. So "`y = tanh(touch/2)`" (the theory on `S³`, §2) and "`y = e^{−touch}`" (the sectors on the
-golden Kerr) are one rule read on a rung and on its dual. -/
+`t = √(D − 1) = e^{touch_D}`. So `y = tanh(touch/2)` on a rung is `y = e^{−touch}` on its dual rung. -/
 theorem yRung_eq_dual (D : ℝ) :
     yRung D = ((Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1))⁻¹ := by
   unfold yRung; rw [inv_div]
-
-/-- In the theory's own dictionary the sectors sit on these rungs: `su(2|3)` and `su(1,1|2)` (`y_H = ½`) on rung `10`,
-and the golden sectors (`y_H = 1/φ`) on rung `φ⁶ + 1`, the dual of the golden rung `φ² + 1`. -/
-theorem sector_rungs :
-    yRung 10 = 1 / 2 ∧ yRung (Real.goldenRatio ^ 6 + 1) = Real.goldenRatio⁻¹ := by
-  have hφ := Real.goldenRatio_sq
-  have hpos := Real.goldenRatio_pos
-  refine ⟨?_, ?_⟩
-  · unfold yRung
-    rw [show (10 : ℝ) - 1 = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num
-  · unfold yRung
-    rw [show Real.goldenRatio ^ 6 + 1 - 1 = (Real.goldenRatio ^ 3) ^ 2 by ring, Real.sqrt_sq (by positivity)]
-    have h3 : Real.goldenRatio ^ 3 = 2 * Real.goldenRatio + 1 := by
-      rw [pow_succ, hφ]; nlinarith
-    rw [h3]
-    have a : 2 * Real.goldenRatio + 1 + 1 ≠ 0 := by linarith
-    rw [div_eq_iff a, show 2 * Real.goldenRatio + 1 - 1 = 2 * Real.goldenRatio by ring]
-    have hne := hpos.ne'
-    have hg : Real.goldenRatio⁻¹ * Real.goldenRatio = 1 := inv_mul_cancel₀ hne
-    have h1 : Real.goldenRatio = 1 + Real.goldenRatio⁻¹ := by
-      have h := congrArg (fun v => Real.goldenRatio⁻¹ * v) hφ
-      beta_reduce at h
-      rw [pow_two, ← mul_assoc, hg, one_mul, mul_add, hg, mul_one] at h
-      linarith
-    linear_combination 2 * h1 - 2 * hg
 
 /-! ## Triality: the three glue classes have one theta function (Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴`) -/
 
@@ -1475,7 +1230,7 @@ theorem triality {t : ℝ} (ht : 0 < t) : thV t = thS t := by
   rw [hEq] at hVP
   exact hVP.unique hSQ
 
-/-- Jacobi's identity in Mathlib's kernels: `θ₃(t)⁴ − θ₄(t)⁴ = θ₂(t)⁴` for `t > 0`. -/
+/-- Jacobi's identity for the kernels `evenKernel 0`, `cosKernel half`, `evenKernel half`: `θ₃(t)⁴ − θ₄(t)⁴ = θ₂(t)⁴` for `t > 0`. -/
 theorem jacobi_theta_identity {t : ℝ} (ht : 0 < t) :
     evenKernel 0 t ^ 4 - cosKernel half t ^ 4 = evenKernel half t ^ 4 := by
   have h := triality ht
@@ -1543,7 +1298,7 @@ theorem dualRung_exceptional_range (n : ℕ) (hn : 1 ≤ n) :
   linarith
 
 /-- **On the dual side definiteness is decided**: for `2 < D < 4`, rung `D*` is definite iff `D*` is not one of the
-lattice rungs `8n + 12` (the sealed `rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`): there the only
+lattice rungs `8n + 12` (`rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`): there the only
 obstruction is a trivial zero of `ζ`. -/
 theorem dual_definite_iff {D : ℝ} (h2 : 2 < D) (h4 : D < 4) :
     RH.FoldOrbits.RungDefinite (dualRung D) ↔ ∀ n : ℕ, dualRung D ≠ 8 * n + 12 := by
