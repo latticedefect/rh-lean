@@ -21,6 +21,11 @@ import Theorems.Thm_RH_Hammer_WeilCohnElkies_integral_sq_Ex
 import Theorems.Thm_RH_Hammer_WeilCohnElkies_weilForm_eq_Kx
 import Theorems.Thm_RH_ArchEnclosure_continuous_archKernel
 import Theorems.Thm_RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
+import Vendor.Nov08.NullWindow
+import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_critical_null_vector
+import Theorems.Thm_RH_Plans_DigammaFix_ArchLogSharp_archKernel_ge_log_sharp
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_poissonK_le
+import Theorems.Thm_RH_Stitch_TransferStep_weilForm_succ_eq
 
 namespace RH.Bootstrap
 
@@ -238,6 +243,396 @@ theorem far_budget_chebyshev {x : ℝ} (hx : 1 ≤ x) (C : WeilMagicP x) :
 
 end RH.Bootstrap
 
+/-! ## Part 3 — complementary slackness wired into the null-window door
+
+The null-window route produces, from a failure of RH, a critical pair `(n, y*)` and a null vector: an `L²` limit `g*` of
+windows `f_j` of level `y*` of zero pole moment with `∫ g*² = 1` and `W_n(f_j) → 0`.  A strict lift of `W_n` at level
+`y*` is incompatible with such a vector. -/
+
+namespace RH.Bootstrap.NullWire
+
+open MeasureTheory Set Filter Topology RH.Thesis RH.Connections.NullWindow
+
+/-- **A strict lift of the fixed form `W_n` on windows of level `y`:** a measurable density `L` on the frequency axis,
+nonnegative on `τ > 0`, positive at almost every `τ > 0`, at least a positive constant from some frequency on, and
+representing the form: for every level-`y` window `g` of zero pole moment, `ĝ² L` is integrable on `(0, ∞)` and
+`W_n(g) = (1/π) ∫ ĝ² L`. -/
+structure StrictLift (n y : ℝ) where
+  L : ℝ → ℝ
+  meas : Measurable L
+  nonneg : ∀ τ, 0 < τ → 0 ≤ L τ
+  far : ∃ T m : ℝ, 0 < m ∧ ∀ τ, T ≤ τ → m ≤ L τ
+  pos : ∀ᵐ τ ∂(volume.restrict (Ioi (0:ℝ))), 0 < L τ
+  rep : ∀ g : ℝ → ℝ, IsWindow y g → poleMoment g = 0 →
+    IntegrableOn (fun τ => cosTransform g τ ^ 2 * L τ) (Ioi 0) ∧
+      weilForm n g = (1 / Real.pi) * ∫ τ in Ioi (0:ℝ), cosTransform g τ ^ 2 * L τ
+
+/-- `L²` convergence of windows to `g*` gives convergence of `∫ f_j²` to `∫ g*²`. -/
+lemma tendsto_integral_sq_of_l2 {y : ℝ} {f : ℕ → ℝ → ℝ} (hf : ∀ j, IsWindow y (f j)) {gs : ℝ → ℝ}
+    (hgs : MemLp gs 2 volume)
+    (hlim : Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0)) :
+    Tendsto (fun j => ∫ w, f j w ^ 2) atTop (𝓝 (∫ w, gs w ^ 2)) := by
+  have hcross := tendsto_integral_mul_of_l2 (fun j => memLp_window (hf j)) hgs hgs hlim
+  have hgg : ∫ w, gs w * gs w = ∫ w, gs w ^ 2 := by
+    congr 1
+    funext w
+    ring
+  rw [hgg] at hcross
+  have i3 : Integrable (fun w => gs w ^ 2) := hgs.integrable_sq
+  have key : ∀ j, ∫ w, f j w ^ 2
+      = (∫ w, (f j w - gs w) ^ 2) + 2 * (∫ w, f j w * gs w) - ∫ w, gs w ^ 2 := by
+    intro j
+    have i1 : Integrable (fun w => (f j w - gs w) ^ 2) := ((memLp_window (hf j)).sub hgs).integrable_sq
+    have i2 : Integrable (fun w => f j w * gs w) := integrable_mul_of_memLp (memLp_window (hf j)) hgs
+    have e : (fun w => f j w ^ 2) = fun w => (f j w - gs w) ^ 2 + 2 * (f j w * gs w) - gs w ^ 2 := by
+      funext w
+      ring
+    have i12 : Integrable (fun w => (f j w - gs w) ^ 2 + 2 * (f j w * gs w)) := i1.add (i2.const_mul 2)
+    have s1 : ∫ w, ((f j w - gs w) ^ 2 + 2 * (f j w * gs w) - gs w ^ 2)
+        = (∫ w, ((f j w - gs w) ^ 2 + 2 * (f j w * gs w))) - ∫ w, gs w ^ 2 := integral_sub i12 i3
+    have s2 : ∫ w, ((f j w - gs w) ^ 2 + 2 * (f j w * gs w))
+        = (∫ w, (f j w - gs w) ^ 2) + ∫ w, 2 * (f j w * gs w) := integral_add i1 (i2.const_mul 2)
+    rw [e, s1, s2, integral_const_mul]
+  have h := (hlim.add (hcross.const_mul 2)).sub_const (∫ w, gs w ^ 2)
+  have e2 : (0:ℝ) + 2 * (∫ w, gs w ^ 2) - ∫ w, gs w ^ 2 = ∫ w, gs w ^ 2 := by ring
+  rw [e2] at h
+  exact h.congr fun j => (key j).symm
+
+/-- **Complementary slackness in the limit.** If the forms `W_n(f_j)` of windows tend to `0` and their transforms
+converge pointwise to `a`, then `a` vanishes at almost every frequency `τ > 0`: the limit carries no spectral mass
+where the strict lift is positive, and that is almost everywhere. -/
+lemma limit_slack {n y : ℝ} (S : StrictLift n y) {f : ℕ → ℝ → ℝ}
+    (hf : ∀ j, IsWindow y (f j) ∧ poleMoment (f j) = 0) {a : ℝ → ℝ}
+    (hpt : ∀ τ, Tendsto (fun j => cosTransform (f j) τ) atTop (𝓝 (a τ)))
+    (hW : Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0)) :
+    ∀ᵐ τ ∂(volume.restrict (Ioi (0:ℝ))), a τ = 0 := by
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hF0 : ∀ i, ∀ᵐ τ ∂(volume.restrict (Ioi (0:ℝ))), 0 ≤ cosTransform (f i) τ ^ 2 * S.L τ := fun i =>
+    (ae_restrict_iff' measurableSet_Ioi).mpr
+      (ae_of_all _ fun τ hτ => mul_nonneg (sq_nonneg _) (S.nonneg τ hτ))
+  have hFm : ∀ i, Measurable (fun τ => cosTransform (f i) τ ^ 2 * S.L τ) := fun i =>
+    ((cosTransform_decay' (hf i).1).1.measurable.pow_const 2).mul S.meas
+  have hFi : ∀ i, Integrable (fun τ => cosTransform (f i) τ ^ 2 * S.L τ) (volume.restrict (Ioi (0:ℝ))) :=
+    fun i => (S.rep _ (hf i).1 (hf i).2).1
+  have hlimF : ∀ τ, Tendsto (fun i => cosTransform (f i) τ ^ 2 * S.L τ) atTop (𝓝 (a τ ^ 2 * S.L τ)) :=
+    fun τ => ((hpt τ).pow 2).mul_const _
+  have hIeq : ∀ i, ∫ τ in Ioi (0:ℝ), cosTransform (f i) τ ^ 2 * S.L τ = Real.pi * weilForm n (f i) := by
+    intro i
+    rw [(S.rep _ (hf i).1 (hf i).2).2]
+    field_simp
+  have hI0 : Tendsto (fun i => ∫ τ in Ioi (0:ℝ), cosTransform (f i) τ ^ 2 * S.L τ) atTop (𝓝 0) := by
+    have h := hW.const_mul Real.pi
+    rw [mul_zero] at h
+    exact h.congr fun i => (hIeq i).symm
+  have hG : ∀ ε : ℝ, 0 < ε →
+      Integrable (fun τ => a τ ^ 2 * S.L τ) (volume.restrict (Ioi (0:ℝ))) ∧
+        ∫ τ in Ioi (0:ℝ), a τ ^ 2 * S.L τ ≤ ε := fun ε hε =>
+    fatou_real hF0 hFm hFi hlimF (hI0.eventually (eventually_le_nhds hε))
+  have hGint := (hG 1 one_pos).1
+  have hGnn : 0 ≤ᵐ[volume.restrict (Ioi (0:ℝ))] fun τ => a τ ^ 2 * S.L τ :=
+    (ae_restrict_iff' measurableSet_Ioi).mpr
+      (ae_of_all _ fun τ hτ => mul_nonneg (sq_nonneg _) (S.nonneg τ hτ))
+  have hGle : ∫ τ in Ioi (0:ℝ), a τ ^ 2 * S.L τ ≤ 0 := by
+    by_contra hc
+    have hpos : 0 < ∫ τ in Ioi (0:ℝ), a τ ^ 2 * S.L τ := not_le.mp hc
+    have := (hG _ (half_pos hpos)).2
+    linarith
+  have hGzero : ∫ τ in Ioi (0:ℝ), a τ ^ 2 * S.L τ = 0 :=
+    le_antisymm hGle (integral_nonneg_of_ae hGnn)
+  have hae := (integral_eq_zero_iff_of_nonneg_ae hGnn hGint).mp hGzero
+  filter_upwards [hae, S.pos] with τ h1 h2
+  have h3 : a τ ^ 2 * S.L τ = 0 := h1
+  have h4 : a τ ^ 2 = 0 := (mul_eq_zero.mp h3).resolve_right h2.ne'
+  exact pow_eq_zero_iff (two_ne_zero) |>.mp h4
+
+/-- **A strict lift excludes the null vector.** No function `g*` with `∫ g*² = 1` supported in the level-`y` window is an
+`L²` limit of level-`y` windows of zero pole moment whose forms `W_n` tend to `0`, if `W_n` has a strict lift at level
+`y`. -/
+theorem no_null_of_strictLift {n y : ℝ} (hy : 1 < y) (S : StrictLift n y) {gs : ℝ → ℝ}
+    (hgs : MemLp gs 2 volume) (hsupp : ∀ w, Real.log y / 2 < |w| → gs w = 0)
+    (h1 : ∫ w, gs w ^ 2 = 1) {f : ℕ → ℝ → ℝ}
+    (hf : ∀ j, IsWindow y (f j) ∧ poleMoment (f j) = 0)
+    (hlim : Tendsto (fun j => ∫ w, (f j w - gs w) ^ 2) atTop (𝓝 0))
+    (hW : Tendsto (fun j => weilForm n (f j)) atTop (𝓝 0)) : False := by
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hfw : ∀ j, IsWindow y (f j) := fun j => (hf j).1
+  have hpt : ∀ τ, Tendsto (fun j => cosTransform (f j) τ) atTop (𝓝 (cosTransform gs τ)) :=
+    fun τ => tendsto_cosTransform_of_l2 hfw hgs hsupp hlim τ
+  -- slackness: the limit transform vanishes almost everywhere on `τ > 0`
+  have hzero := limit_slack S hf hpt hW
+  -- the norms converge to `1`
+  have hN : Tendsto (fun j => ∫ w, f j w ^ 2) atTop (𝓝 1) := by
+    have h := tendsto_integral_sq_of_l2 hfw hgs hlim
+    rwa [h1] at h
+  obtain ⟨T, m, hm, hfar⟩ := S.far
+  set T0 : ℝ := max T 0 with hT0
+  have hT0nn : (0:ℝ) ≤ T0 := le_max_right _ _
+  have hTT0 : T ≤ T0 := le_max_left _ _
+  -- the pieces of the spectral mass of `f_j`
+  have hsqint : ∀ j, IntegrableOn (fun τ => cosTransform (f j) τ ^ 2) (Ioi 0) := fun j => integrableOn_sq (hfw j)
+  have hIint : ∀ j, IntegrableOn (fun τ => cosTransform (f j) τ ^ 2 * S.L τ) (Ioi 0) :=
+    fun j => (S.rep _ (hf j).1 (hf j).2).1
+  have hsub : Ioi T0 ⊆ Ioi (0:ℝ) := Ioi_subset_Ioi hT0nn
+  have hsubc : Ioc (0:ℝ) T0 ⊆ Ioi (0:ℝ) := Ioc_subset_Ioi_self
+  have hsplit : ∀ j, ∫ τ in Ioi (0:ℝ), cosTransform (f j) τ ^ 2
+      = (∫ τ in Ioc (0:ℝ) T0, cosTransform (f j) τ ^ 2) + ∫ τ in Ioi T0, cosTransform (f j) τ ^ 2 := by
+    intro j
+    rw [← Ioc_union_Ioi_eq_Ioi hT0nn]
+    exact setIntegral_union (Ioc_disjoint_Ioi le_rfl) measurableSet_Ioi
+      ((hsqint j).mono_set hsubc) ((hsqint j).mono_set hsub)
+  have htot : ∀ j, ∫ τ in Ioi (0:ℝ), cosTransform (f j) τ ^ 2 = Real.pi * ∫ w, f j w ^ 2 := by
+    intro j
+    have h := integral_sq_spectral (hfw j)
+    rw [← h]
+    field_simp
+  have hIeq : ∀ j, ∫ τ in Ioi (0:ℝ), cosTransform (f j) τ ^ 2 * S.L τ = Real.pi * weilForm n (f j) := by
+    intro j
+    rw [(S.rep _ (hf j).1 (hf j).2).2]
+    field_simp
+  have htail_nn : ∀ j, 0 ≤ ∫ τ in Ioi T0, cosTransform (f j) τ ^ 2 := fun j =>
+    setIntegral_nonneg measurableSet_Ioi fun τ _ => sq_nonneg _
+  have htail : ∀ j, ∫ τ in Ioi T0, cosTransform (f j) τ ^ 2 ≤ Real.pi * weilForm n (f j) / m := by
+    intro j
+    have hA : ∫ τ in Ioi T0, m * cosTransform (f j) τ ^ 2
+        ≤ ∫ τ in Ioi T0, cosTransform (f j) τ ^ 2 * S.L τ := by
+      refine setIntegral_mono_on (((hsqint j).mono_set hsub).const_mul m) ((hIint j).mono_set hsub)
+        measurableSet_Ioi (fun τ hτ => ?_)
+      have hL : m ≤ S.L τ := hfar τ (hTT0.trans (le_of_lt hτ))
+      nlinarith [sq_nonneg (cosTransform (f j) τ)]
+    have hB : ∫ τ in Ioi T0, cosTransform (f j) τ ^ 2 * S.L τ
+        ≤ ∫ τ in Ioi (0:ℝ), cosTransform (f j) τ ^ 2 * S.L τ := by
+      refine setIntegral_mono_set (hIint j) ?_ (Eventually.of_forall hsub)
+      exact (ae_restrict_iff' measurableSet_Ioi).mpr
+        (ae_of_all _ fun τ hτ => mul_nonneg (sq_nonneg _) (S.nonneg τ hτ))
+    rw [integral_const_mul] at hA
+    rw [hIeq j] at hB
+    rw [le_div_iff₀ hm]
+    linarith
+  -- the mass on `(0, T0]` tends to `π`
+  have hmass : Tendsto (fun j => ∫ τ in Ioc (0:ℝ) T0, cosTransform (f j) τ ^ 2) atTop (𝓝 Real.pi) := by
+    have hup : Tendsto (fun j => Real.pi * ∫ w, f j w ^ 2) atTop (𝓝 Real.pi) := by
+      have h := hN.const_mul Real.pi
+      rwa [mul_one] at h
+    have hlow : Tendsto (fun j => Real.pi * (∫ w, f j w ^ 2) - Real.pi * weilForm n (f j) / m) atTop
+        (𝓝 Real.pi) := by
+      have h := hup.sub ((hW.const_mul Real.pi).div_const m)
+      simpa using h
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le hlow hup (fun j => ?_) (fun j => ?_)
+    · have h1' := hsplit j
+      have h2' := htot j
+      have h3' := htail j
+      show Real.pi * (∫ w, f j w ^ 2) - Real.pi * weilForm n (f j) / m
+        ≤ ∫ τ in Ioc (0:ℝ) T0, cosTransform (f j) τ ^ 2
+      linarith
+    · have h1' := hsplit j
+      have h2' := htot j
+      have h3' := htail_nn j
+      show ∫ τ in Ioc (0:ℝ) T0, cosTransform (f j) τ ^ 2 ≤ Real.pi * ∫ w, f j w ^ 2
+      linarith
+  -- dominated convergence on `(0, T0]`
+  have hbound : ∀ᶠ j in atTop, ∀ τ, |cosTransform (f j) τ| ≤ (2 + Real.log y) / 2 := by
+    have hev : ∀ᶠ j in atTop, ∫ w, f j w ^ 2 ≤ 2 := hN.eventually (eventually_le_nhds (by norm_num))
+    filter_upwards [hev] with j hj τ
+    calc |cosTransform (f j) τ| ≤ ∫ w, |f j w| := abs_cosTransform_window_le (hfw j) τ
+      _ ≤ ((∫ w, f j w ^ 2) + Real.log y) / 2 := integral_abs_window_le (hfw j) hy
+      _ ≤ (2 + Real.log y) / 2 := by linarith
+  have hdct : Tendsto (fun j => ∫ τ in Ioc (0:ℝ) T0, cosTransform (f j) τ ^ 2) atTop
+      (𝓝 (∫ τ in Ioc (0:ℝ) T0, cosTransform gs τ ^ 2)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun _ => ((2 + Real.log y) / 2) ^ 2)
+      (Eventually.of_forall fun j =>
+        ((cosTransform_decay' (hfw j)).1.pow 2).aestronglyMeasurable) ?_ (integrable_const _)
+      (ae_of_all _ fun τ => (hpt τ).pow 2)
+    filter_upwards [hbound] with j hj
+    refine ae_of_all _ fun τ => ?_
+    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), ← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) (hj τ) 2
+  have hzeroInt : ∫ τ in Ioc (0:ℝ) T0, cosTransform gs τ ^ 2 = 0 := by
+    have hz' : ∀ᵐ τ ∂(volume.restrict (Ioc (0:ℝ) T0)), cosTransform gs τ = 0 :=
+      ae_restrict_of_ae_restrict_of_subset hsubc hzero
+    refine integral_eq_zero_of_ae ?_
+    filter_upwards [hz'] with τ hτ
+    simp [hτ]
+  rw [hzeroInt] at hdct
+  have := tendsto_nhds_unique hmass hdct
+  linarith
+
+/-- **The door.** If at every critical pair `(n, y*)` (`n ≥ 2`, `n ≤ y* ≤ n + 1`, the fixed form `W_n` nonnegative on
+pole-free windows of level `y*` and not beyond) the form `W_n` has a strict lift at level `y*`, then Mathlib's
+`RiemannHypothesis` holds. -/
+theorem riemannHypothesis_of_strictLifts
+    (H : ∀ n : ℕ, 2 ≤ n → ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → PosAt n ystar →
+      (∀ y : ℝ, ystar < y → ¬ PosAt n y) → Nonempty (StrictLift (n : ℝ) ystar)) :
+    _root_.RiemannHypothesis := by
+  apply RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector
+  rintro ⟨n, hn, ystar, hle, hle', hpos, hneg, gs, hgs, -, hsupp, h1, -, -, -, f, hf, hlim, hW⟩
+  obtain ⟨S⟩ := H n hn ystar hle hle' (hpos ystar hle le_rfl) hneg
+  have hy : 1 < ystar := by
+    have : (2:ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  exact no_null_of_strictLift hy S hgs hsupp h1 hf hlim hW
+
+end RH.Bootstrap.NullWire
+
+/-! ## Part 4 — the bridge: a far completion is a strict lift
+
+A far completion at level `y` whose far part is measurable and bounded below, and whose lifted kernel is positive almost
+everywhere, is a strict lift of `W_n` at level `y` whenever `W_n = W_y` on level-`y` windows (`⌊y⌋ = n`, or `y = n + 1`).
+The margin at large frequency is the growth of the archimedean kernel. -/
+
+namespace RH.Bootstrap.NullWire
+
+open MeasureTheory Set Filter Topology RH.Thesis RH.Hammer.WeilCohnElkies
+
+/-- What the primes `p ≤ x` can take away from the Euler-completed kernel, at most: `Σ log p · ((1 + r)/(1 − r) − 1)`,
+`r = p^{−1/2}`. -/
+noncomputable def primeBound (x : ℝ) : ℝ :=
+  ∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime,
+    Real.log p * ((1 + 1 / Real.sqrt p) / (1 - 1 / Real.sqrt p) - 1)
+
+/-- The Euler-completed kernel is at least the archimedean kernel minus a constant of the level. -/
+theorem Ex_ge (x τ : ℝ) : archKernel τ - primeBound x ≤ Ex x τ := by
+  have h : -primeBound x ≤ ∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime,
+      Real.log p * (1 - poissonK (1 / Real.sqrt p) (τ * Real.log p)) := by
+    unfold primeBound
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_le_sum fun p hp => ?_
+    have hp2 : (2:ℝ) ≤ p := by exact_mod_cast (Finset.mem_filter.mp hp).2.two_le
+    have hs : (1:ℝ) < Real.sqrt p := by
+      rw [show (1:ℝ) = Real.sqrt 1 by simp]
+      exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
+    have h0 : (0:ℝ) ≤ 1 / Real.sqrt p := by positivity
+    have h1 : 1 / Real.sqrt p < 1 := by
+      rw [div_lt_one (by linarith)]
+      exact hs
+    have hP := poissonK_le h0 h1 (τ * Real.log p)
+    have hlog : 0 ≤ Real.log (p:ℝ) := Real.log_nonneg (by linarith)
+    nlinarith [mul_le_mul_of_nonneg_left hP hlog]
+  unfold Ex
+  linarith
+
+/-- **The margin at large frequency.** For every level `x` and every `B` there is `T > 0` beyond which
+`Ex x τ − B ≥ 1`: the archimedean kernel grows like `log τ`. -/
+theorem exists_margin (x B : ℝ) : ∃ T : ℝ, 0 < T ∧ ∀ τ, T ≤ τ → 1 ≤ Ex x τ - B := by
+  refine ⟨max 17 (2 * Real.pi * Real.exp (primeBound x + B + 2)), by positivity, fun τ hτ => ?_⟩
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have h17 : (17:ℝ) ≤ τ := (le_max_left _ _).trans hτ
+  have hE : 2 * Real.pi * Real.exp (primeBound x + B + 2) ≤ τ := (le_max_right _ _).trans hτ
+  have hτpos : 0 < τ := by linarith
+  have harch := RH.Plans.DigammaFix.ArchLogSharp.archKernel_ge_log_sharp (τ := τ) (by linarith)
+  have hlog : primeBound x + B + 2 ≤ Real.log (τ / (2 * Real.pi)) := by
+    rw [Real.le_log_iff_exp_le (by positivity), le_div_iff₀ (by positivity)]
+    calc Real.exp (primeBound x + B + 2) * (2 * Real.pi)
+        = 2 * Real.pi * Real.exp (primeBound x + B + 2) := by ring
+      _ ≤ τ := hE
+  have h17' : 17 / τ ≤ 1 := by
+    rw [div_le_one hτpos]
+    exact h17
+  have hEx := Ex_ge x τ
+  linarith
+
+/-- Inside `[n, n + 1)` the form only sees `⌊y⌋`. -/
+theorem weilForm_eq_of_floor {n : ℕ} {y : ℝ} (hfl : ⌊y⌋₊ = n) (g : ℝ → ℝ) :
+    weilForm (n : ℝ) g = weilForm y g := by
+  unfold weilForm primeComb
+  rw [Nat.floor_natCast, hfl]
+
+/-- **The bridge.** A far completion at level `y`, with `W_n = W_y` on level-`y` windows, a measurable far part bounded
+below on `τ > 0`, and a lifted kernel positive at almost every `τ > 0`, is a strict lift of `W_n` at level `y`. -/
+noncomputable def StrictLift.ofFar {n y : ℝ} (hy : 1 < y) (C : FarCompletion y)
+    (hW : ∀ g : ℝ → ℝ, IsWindow y g → weilForm n g = weilForm y g)
+    (hFm : Measurable C.F) {B : ℝ} (hB : ∀ τ, 0 < τ → -B ≤ C.F τ)
+    (hpos : ∀ᵐ τ ∂(volume.restrict (Ioi (0:ℝ))), 0 < Ex y τ + C.F τ) : StrictLift n y where
+  L := fun τ => Ex y τ + C.F τ
+  meas := (continuous_Ex y).measurable.add hFm
+  nonneg := C.lift
+  far := by
+    obtain ⟨T, hT0, hT⟩ := exists_margin y B
+    refine ⟨T, 1, one_pos, fun τ hτ => ?_⟩
+    have h1 := hT τ hτ
+    have h2 := hB τ (lt_of_lt_of_le hT0 hτ)
+    linarith
+  pos := hpos
+  rep := fun g hg hM => by
+    refine ⟨?_, ?_⟩
+    · refine (Integrable.add (integrableOn_sq_Ex hg) (C.int g hg hM)).congr (ae_of_all _ fun τ => ?_)
+      simp only [Pi.add_apply]
+      ring
+    · rw [hW g hg]
+      exact weilForm_eq_lift hy C hg hM
+
+/-- **The door from far completions at the critical pairs.** If at every critical pair `(n, y*)` there is a far
+completion at level `y*` with a measurable far part bounded below and a lifted kernel positive almost everywhere, then
+Mathlib's `RiemannHypothesis` holds. -/
+theorem riemannHypothesis_of_far_at_critical
+    (H : ∀ n : ℕ, 2 ≤ n → ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 →
+      RH.Connections.NullWindow.PosAt n ystar →
+      (∀ y : ℝ, ystar < y → ¬ RH.Connections.NullWindow.PosAt n y) →
+      ∃ C : FarCompletion ystar, Measurable C.F ∧ (∃ B : ℝ, ∀ τ, 0 < τ → -B ≤ C.F τ) ∧
+        ∀ᵐ τ ∂(volume.restrict (Ioi (0:ℝ))), 0 < Ex ystar τ + C.F τ) :
+    _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_strictLifts fun n hn ystar hle hle' hpos hneg => ?_
+  obtain ⟨C, hFm, ⟨B, hB⟩, hp⟩ := H n hn ystar hle hle' hpos hneg
+  have hn2 : (2:ℝ) ≤ n := by exact_mod_cast hn
+  have hy : 1 < ystar := by linarith
+  have hW : ∀ g : ℝ → ℝ, IsWindow ystar g → weilForm (n : ℝ) g = weilForm ystar g := by
+    intro g hg
+    rcases lt_or_eq_of_le hle' with hlt | heq
+    · exact weilForm_eq_of_floor ((Nat.floor_eq_iff (by linarith)).mpr ⟨hle, hlt⟩) g
+    · subst heq
+      exact (RH.Stitch.TransferStep.weilForm_succ_eq hn hg).symm
+  exact ⟨StrictLift.ofFar hy C hW hFm hB hp⟩
+
+/-- The far part of a photon certificate is continuous in the frequency. -/
+theorem continuous_farPart {x : ℝ} (C : WeilMagicP x) : Continuous (farPart C) := by
+  have hph : Continuous (fun τ : ℝ => photonK (Real.log x) τ) := by
+    show Continuous (fun τ : ℝ => ∫ t in Icc (-Real.log x) (Real.log x), Real.cosh (t / 2) * Real.cos (τ * t))
+    exact continuous_parametric_integral_of_continuous (by fun_prop) isCompact_Icc
+  show Continuous (fun τ => ∑ j, C.d j * Real.cos (τ * C.s j) + C.c * photonK (Real.log x) τ)
+  exact (continuous_finsetSum _ fun j _ => by fun_prop).add (continuous_const.mul hph)
+
+/-- The far part of a photon certificate is bounded below. -/
+theorem farPart_ge {x : ℝ} (hx : 1 ≤ x) (C : WeilMagicP x) (τ : ℝ) :
+    -(∑ j, |C.d j| + |C.c| * (4 * Real.sinh (Real.log x / 2))) ≤ farPart C τ := by
+  have hL : 0 ≤ Real.log x := Real.log_nonneg hx
+  have h1 : -(∑ j, |C.d j|) ≤ ∑ j, C.d j * Real.cos (τ * C.s j) := by
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_le_sum fun j _ => ?_
+    have h := abs_mul (C.d j) (Real.cos (τ * C.s j))
+    have h2 : |C.d j| * |Real.cos (τ * C.s j)| ≤ |C.d j| * 1 :=
+      mul_le_mul_of_nonneg_left (Real.abs_cos_le_one _) (abs_nonneg _)
+    have h3 := neg_abs_le (C.d j * Real.cos (τ * C.s j))
+    linarith
+  have h2 : -(|C.c| * (4 * Real.sinh (Real.log x / 2))) ≤ C.c * photonK (Real.log x) τ := by
+    have h := abs_mul C.c (photonK (Real.log x) τ)
+    have h2 : |C.c| * |photonK (Real.log x) τ| ≤ |C.c| * (4 * Real.sinh (Real.log x / 2)) :=
+      mul_le_mul_of_nonneg_left (abs_photonK_le hL τ) (abs_nonneg _)
+    have h3 := neg_abs_le (C.c * photonK (Real.log x) τ)
+    linarith
+  unfold farPart
+  linarith
+
+/-- **The door from photon certificates at the critical pairs.** If at every critical pair `(n, y*)` there is a photon
+certificate at level `y*` whose lifted kernel is positive at almost every frequency, then Mathlib's `RiemannHypothesis`
+holds. -/
+theorem riemannHypothesis_of_magicP_at_critical
+    (H : ∀ n : ℕ, 2 ≤ n → ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 →
+      RH.Connections.NullWindow.PosAt n ystar →
+      (∀ y : ℝ, ystar < y → ¬ RH.Connections.NullWindow.PosAt n y) →
+      ∃ C : WeilMagicP ystar, ∀ᵐ τ ∂(volume.restrict (Ioi (0:ℝ))),
+        0 < Ex ystar τ + ∑ j, C.d j * Real.cos (τ * C.s j) + C.c * photonK (Real.log ystar) τ) :
+    _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_far_at_critical fun n hn ystar hle hle' hpos hneg => ?_
+  obtain ⟨C, hp⟩ := H n hn ystar hle hle' hpos hneg
+  have hn2 : (2:ℝ) ≤ n := by exact_mod_cast hn
+  have hy1 : 1 ≤ ystar := by linarith
+  refine ⟨ofMagicP C, (continuous_farPart C).measurable, ⟨_, fun τ _ => farPart_ge hy1 C τ⟩, ?_⟩
+  filter_upwards [hp] with τ hτ
+  show 0 < Ex ystar τ + farPart C τ
+  unfold farPart
+  linarith
+
+end RH.Bootstrap.NullWire
+
 #print axioms RH.Bootstrap.weilForm_eq_lift
 #print axioms RH.Bootstrap.pfLevel_of_far
 #print axioms RH.Bootstrap.riemannHypothesis_of_far
@@ -250,3 +645,14 @@ end RH.Bootstrap
 #print axioms RH.Bootstrap.continuous_Ex
 #print axioms RH.Bootstrap.neg_Ex_zero_le
 #print axioms RH.Bootstrap.far_budget_chebyshev
+#print axioms RH.Bootstrap.NullWire.tendsto_integral_sq_of_l2
+#print axioms RH.Bootstrap.NullWire.limit_slack
+#print axioms RH.Bootstrap.NullWire.no_null_of_strictLift
+#print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_strictLifts
+#print axioms RH.Bootstrap.NullWire.Ex_ge
+#print axioms RH.Bootstrap.NullWire.exists_margin
+#print axioms RH.Bootstrap.NullWire.weilForm_eq_of_floor
+#print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_far_at_critical
+#print axioms RH.Bootstrap.NullWire.continuous_farPart
+#print axioms RH.Bootstrap.NullWire.farPart_ge
+#print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_at_critical

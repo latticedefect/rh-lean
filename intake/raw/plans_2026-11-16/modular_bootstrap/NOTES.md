@@ -134,11 +134,11 @@ The dictionary, each line with its Lean:
   `Σ_{p ≤ x} 2 log p/(√p − 1) − k(0) − 4|c| sinh(log x / 2) ≤ Σ |dⱼ|`. The far cosines pay whatever of the primes'
   coherent sum the photon profile does not cover.
 
-## 4. Wired: slackness into the null-window door (`NullWire.lean`)
+## 4. Wired: slackness into the null-window door (`Bootstrap.lean`, namespace `RH.Bootstrap.NullWire`)
 
-`NullWire.lean`: namespace `RH.Bootstrap.NullWire`, 4 theorems, 1 structure; `lake env lean` exit 0, no warnings, every
-theorem on `[propext, Classical.choice, Quot.sound]` (`NullWire.out`). It imports `Vendor.Nov08.NullWindow` and the sealed
-`riemannHypothesis_of_no_critical_null_vector`.
+11 theorems, 1 structure; `lake env lean` exit 0, no warnings, every theorem on `[propext, Classical.choice, Quot.sound]`
+(`Bootstrap.out`). Uses `Vendor.Nov08.NullWindow` and the sealed `riemannHypothesis_of_no_critical_null_vector`,
+`archKernel_ge_log_sharp`, `poissonK_le`, `weilForm_succ_eq`.
 
 The null-window route turns a failure of RH into a critical pair `(n, y*)` (`n ≥ 2`, `n ≤ y* ≤ n + 1`, the fixed form
 `W_n` nonnegative on pole-free windows of level `y*` and not beyond) with a null vector: a `g*` with `∫ g*² = 1`,
@@ -164,11 +164,32 @@ frequency). No analyticity or injectivity of the transform was needed. Open inpu
 pair. It gives RH; whether RH gives it is not known (under RH a critical pair can only sit at `y* = n + 1`,
 **[by hand]**, not in Lean).
 
-Not done: the bridge from the record's certificates to a strict lift. A far completion at level `y` with `⌊y⌋ = n`
-(so `W_y = W_n` and `Ex y = Ex n`), a measurable and bounded `F`, gives `rep`, `nonneg`, and the margin (`Ex n τ` grows
-like `log τ`: the sealed `archKernel_ge_log_sharp`, `poissonK_le`); positivity almost everywhere would follow from
-real-analyticity of the lift (not in Lean) or be assumed. `Bootstrap.lean` and `NullWire.lean` are separate intake
-files, so the bridge needs them in one module.
+**The bridge from the record's certificates (Tom: "Yes, build it").**
+
+* **[Lean]** `Ex_ge`, `exists_margin`: `Ex x τ ≥ archKernel τ − primeBound x` (the sealed `poissonK_le`), and for every
+  `B` there is `T > 0` with `Ex x τ − B ≥ 1` for `τ ≥ T` (the sealed `archKernel_ge_log_sharp`): the margin at large
+  frequency is free for any far part bounded below.
+* **[Lean]** `weilForm_eq_of_floor`: inside `[n, n + 1)` the form only sees `⌊y⌋`; at `y = n + 1` the sealed
+  `weilForm_succ_eq` gives `W_{n+1} = W_n` on level-`(n+1)` windows. So at every critical pair `W_n = W_{y*}` on the
+  windows of level `y*`.
+* **[Lean]** `StrictLift.ofFar`: a far completion at level `y` (§2) with `W_n = W_y` on level-`y` windows, a measurable
+  far part bounded below on `τ > 0`, and a lifted kernel positive at almost every `τ > 0`, is a strict lift of `W_n` at
+  level `y`.
+* **[Lean]** **door** `riemannHypothesis_of_far_at_critical`: such a far completion at every critical pair gives RH.
+* **[Lean]** `continuous_farPart`, `farPart_ge`: the far part of a photon certificate is continuous in the frequency and
+  bounded below by `−(Σ|dⱼ| + 4|c| sinh(log x/2))`.
+* **[Lean]** **door** `riemannHypothesis_of_magicP_at_critical`: **if at every critical pair `(n, y*)` there is a photon
+  certificate `WeilMagicP y*` whose lifted kernel `Ex y* + Σ dⱼ cos(τ sⱼ) + c·photonK` is positive at almost every
+  frequency, then RH.**
+
+Open input of the last door, as it stands: at each critical pair, a photon certificate with a lift positive almost
+everywhere. Two remarks, neither in Lean. (1) The lifted kernel of a photon certificate is real-analytic in `τ` and not
+identically zero (it tends to infinity), so its zero set is discrete and "positive almost everywhere" is automatic; with
+that proved the hypothesis is just "a photon certificate at each critical pair". (2) Under RH a critical pair can only
+sit at `y* = n + 1`, so the door then asks for certificates at integer levels only, as `riemannHypothesis_of_magicP`
+does; the difference is on the other side: if RH fails, the first critical pair has no photon certificate, although the
+form is nonnegative there. So the door reads: **RH holds if nonnegativity of the form at a critical pair always comes
+with a photon certificate.** That is a statement about duality for the level kernel, with positivity given.
 
 ## 4b. Other steps this opens, with what each needs
 * **Duality.** The paper leaves open whether its program and the numerical one have the same value (section 2.6). Here:
