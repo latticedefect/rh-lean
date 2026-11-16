@@ -4983,3 +4983,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   and the windows with a pole moment. A loop completion at level `n + 1` gives `CrossBound n` (`crossBound_of_loop_completion`).
   Door `riemannHypothesis_of_mixed_steps`: RH if each step `n ≥ 3` holds in any one of four coordinates (shell, Levinson, loops,
   certificate), so a proof may change coordinates from level to level.
+- NEG (2026-11-16, `compute/receipts/2026-11-16_ward_completion`, INCONCLUSIVE by its rule on two controls, H1/H2 NEG; Tom: "Yes,
+  check Ward"): the Ward counterterm `exp(li(x^{1−s}))` of the Grassmann determinant is not the far completion of the level kernel
+  `Ex`. On the critical line it adds `W = 2√x(½cos τL + τ sin τL)/(¼ + τ²)`, the transform of `e^{−(v+L)/2}` on `v ≥ −L`, which
+  overlaps the windows (its pairing with a window's `ĝ²` is 80% of its absolute pairing at `x = 3`); "supported beyond `log x`" holds
+  only on `Re s > 1`. Admitted anyway, with the photon at its best weight the kernel's minimum is `−3.39, −3.40, −4.04, −4.04, −4.96,
+  −4.75` at `x = 3, 4, 5, 6, 8, 10`, within `0.07` of the photon alone; the deficit sits at `τ → 0` or at large `τ` (`108.7`, `74.3`),
+  where the primes' whole local factors dominate.
