@@ -22,10 +22,18 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
 
 - The level-167 clip of `Vendor/Nov01/RicciBrandt/RicciClip.lean` (`flow_clips_to_photon_167`) cannot be fed to `horth` as it is:
   its flow is self-adjoint for the Euclidean product, so its photon-free part is `∑ xᵢ/wᵢ = 0`; `level167`'s photon-orthogonal
-  part is `∑ xᵢ = 0` (`BH_mass_right`). `euclidClip_not_horth_167` is a vector on which they differ.
+  part is `∑ xᵢ = 0` (`BH_mass_right`). `euclidClip_not_horth_167` is a vector on which they differ. The thesis made the
+  same remark (`thesis_rh/L_AUTOMORPHIC_BRIDGE_2026-09-20.md`, "Photon separation by the metric-corrected flow"; receipt
+  `thesis_rh/sage/_out/366_ricci_hopf_photon_projector_167.json`: Euclidean projector entry `9/481` against the
+  Eichler-normalized `3/83`, `projectors_differ = True`); the theorem here is that remark checked in Lean.
 - The flow that meets `horth` is the level's own Hecke Laplacian, `3 − B₂ᵀ` at 167. By hand, not in Lean: `M167R = 3D − BD =
   D(3 − B₂ᵀ)` (Eichler symmetry `BD = DBᵀ`), so it is `RicciClip`'s operator with the weights `D` divided out; same kernel
-  (the photon line), self-adjoint for `B` instead of the Euclidean product.
+  (the photon line), self-adjoint for `B` instead of the Euclidean product. The thesis's normalized generator `3I − S_P`,
+  `S_P = D^{−1/2} B₂ D^{1/2}`, is this flow in Eichler-normalized coordinates, and its photon complement is what the thesis
+  calls the Hopf-horizontal projector (`POLYA_GAP_AFTER_INVOLUTION_2026-09-20.md`). Receipt
+  `367_all_prime_photon_hopf_flow_census.json` checked numerically, at the 166 primes `5 ≤ P < 1000`, that step `1/4`
+  converges to the photon projector (row sum 3, reversibility, connectivity). `B_heckeClip_H` is the orthogonality in Lean at
+  every level; `heckeClip_gap_cert` is the rate in Lean at the 58 certified levels.
 - Levels in the record: `level167` (`primes = {2}`), every `LevelData.toCascadeLevel` (EsTower; `ℓ₀ ∈ primes`), FillM8's
   `cascadeLevel`/`normLevel` at every certified `q` (`primes = {2}`; `N23`, `N67`, `N107`, `N167`, `N501`, `C167`, `T835`),
   their `rescale`/`scaleForm`, and `trivLevel` (no Hecke prime; the Fricke clip applies). The Hecke clip meets `horth` at every

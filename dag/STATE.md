@@ -145,7 +145,9 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
   the photon's Gram is the pole term, intake `RH.PhotonPole.tendsto_photonFunctional`); the cusp part carries the newforms' `L(f)`. A level's Hecke-Laplacian flow clips exactly that photon: its clip is
   `B`-orthogonal to it at every cascade level and every time (intake `RH.RicciHorth.B_heckeClip_H`), with the gap `3 − 2√2` on
   it at the 58 certified levels `11 ≤ q ≤ 293` (`heckeClip_gap_cert`); `RicciClip`'s Euclidean flow at 167 does not
-  (`euclidClip_not_horth_167`: its photon-free part is `∑ xᵢ/wᵢ = 0`, `level167`'s is `∑ xᵢ = 0`).
+  (`euclidClip_not_horth_167`: its photon-free part is `∑ xᵢ/wᵢ = 0`, `level167`'s is `∑ xᵢ = 0`; the thesis's receipt
+  `366_ricci_hopf_photon_projector_167`, projector entries `9/481` against `3/83`). The level's flow is the thesis's
+  "Hopf-horizontal" photon filter; receipt `367_all_prime_photon_hopf_flow_census` checked it numerically at 166 primes `< 1000`.
   Do not run another Gram of Hecke translates against the Weil form without a reason these four do not cover.
 - **The modular surface's Maass and scattering side sees `ζ` on `Re s = 1`, not on the line.** The zeros are the resonances at `ρ/2`
   (sealed `RH.Paths.Scattering.isPole_phi_iff`, `rh_iff_resonances_quarter`; `RH.Hammer.ResonanceStrip.zeta_resonance_strip`: squeezing
