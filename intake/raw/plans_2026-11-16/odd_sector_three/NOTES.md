@@ -31,3 +31,4 @@ the stationary form, then the sealed door `RH.LevinsonStep.riemannHypothesis_of_
 | file | statement | state |
 |---|---|---|
 | `ThreeForm.lean` | `form_three`, `form_three_ge` | `test.sh`: no errors, no warnings, standard axioms |
+| `DkExact.lean` | `integral_exp_one_sub_cos`, `hasSum_levyCos` (`W_k` as a series of `termK` and boundary terms), `hasSum_levyW_Ioi` (`∫_L^∞ w = Σ 2e^{−a_m L}/a_m`), **`diag_exact`**: `c_L + W_k/2 − k(πk/L)/2 = Σ_m (−1)^k e^{−a_m L} a_m/(a_m² + (πk/L)²)` for every `L > 0`, `k` | `test.sh`: no errors, no warnings, standard axioms |
