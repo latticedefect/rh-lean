@@ -109,7 +109,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -275,6 +275,30 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div>
   <div class="stats" id="k3-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
   <p class="note" id="k3-note"></p>
+</section>
+
+<section id="ergo-s">
+  <h2>Where the two ergospheres touch</h2>
+  <p class="lede">The flip r ↦ 2M − r exchanges the two horizons and the two ergospheres. At real angles the ergospheres never meet. Continue the polar angle
+  past the pole into imaginary values and they do: at the angle iy with y = ½ log(r₊/r₋) both surfaces are at r = M, the one radius the flip leaves alone. So the
+  outer ergosphere, the inner one and the bridges through the poles make one closed loop, and the flip turns that loop over, outer half onto inner half, with the
+  touching points held fixed. Carried round the axis, the loop sweeps out a surface shaped like a torus whose two halves are the two spheres. For the fold rung D
+  the angle is ½ log(D − 1), the half-width of a window of level D − 1. The loop and the torus are a picture of three intake statements: no Lean statement says
+  torus, and the intake notes record that the involution has not been tested against any RH statement.</p>
+  <div class="card facts" id="ergo-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls">
+    <div class="ctl"><label for="egd">rung D = <b id="egdv"></b></label><input id="egd" type="range" min="2.2" max="32" step="0.1" value="8"></div>
+    <div class="ctl"><label for="egu">the flip r ↦ 2M − r: <b id="eguv"></b> of the way</label><input id="egu" type="range" min="0" max="1" step="0.01" value="0"></div>
+    <button class="btn" id="egplay" type="button">Flip</button>
+  </div></div>
+  <div class="stats" id="ergo-stats" style="margin-bottom:14px"></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>The loop in space</h4><div class="cap">the meridian of each ergosphere at real angles (solid, in the plane of the page's axis), and its continuation to imaginary angles (dashed, turned a quarter turn out of that plane). Drag to turn.</div>
+      <div class="cvwrap" id="w-ergo" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-ergo"></canvas></div>
+      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere</span><span><span class="chip" style="background:var(--c2)"></span>inner ergosphere</span><span><span class="chip" style="background:var(--ink)"></span>where they touch, r = M</span></div></div>
+    <div class="chart"><h4>The same loop, unrolled</h4><div class="cap">r against the angle: from the equator to the pole at real angles, then from the pole into imaginary angles up to the touch. The flip is the mirror in the line r = M.</div><div id="c-ergo2"></div></div>
+  </div>
+  <p class="note" id="ergo-note"></p>
 </section>
 
 <section id="hod-s">
@@ -1543,8 +1567,48 @@ let SPSW = 0; $('spswap').addEventListener('click', () => { cancelAnimationFrame
 $('spplay').addEventListener('click', () => { if (SPRUN){ cancelAnimationFrame(SPRUN); SPRUN = 0; $('spplay').textContent = 'Play'; return; }
   $('spplay').textContent = 'Stop'; const step = () => { SPT = SPT + 0.02 > 50 ? 0.5 : SPT + 0.02; $('spt').value = SPT; renderSpin(); SPRUN = requestAnimationFrame(step); }; SPRUN = requestAnimationFrame(step); });
 
-function renderAll(){ renderHome(); renderSpin(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
-requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+// ---------- where the two ergospheres touch ----------
+// r_E±(θ) = M ± √(M² − a²cos²θ); at θ = iy, cos θ = cosh y, and both reach r = M at y* = arcosh(M/a) = ½ log(r₊/r₋). Drawn in (Re ρ, Im ρ, z), ρ = √(r² + a²) sin θ, z = r cos θ.
+const EGV = {yaw: 0.85, pitch: 0.3}; let EGD = 8, EGU = 0, EGRUN = 0;
+function ergoCurves(D, u){ const k = kerrOf(D), M = k.M, a = k.a, ys = Math.acosh(M / a), fl = r => (1 - u) * r + u * (2 * M - r), out = [[], []];
+  for (const sg of [1, -1]){ const P = out[sg > 0 ? 0 : 1];
+    for (let i = 0; i <= 60; i++){ const th = Math.PI / 2 * (1 - i / 60), r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cos(th) ** 2))); P.push([Math.sqrt(r * r + a * a) * Math.sin(th), 0, r * Math.cos(th), i / 60, r, 0]); }
+    for (let i = 0; i <= 40; i++){ const y = ys * i / 40, r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cosh(y) ** 2))); P.push([0, Math.sqrt(r * r + a * a) * Math.sinh(y), r * Math.cosh(y), 1 + i / 40, r, 1]); } }
+  return {k, ys, out}; }
+function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCanvas('w-ergo', 'c-ergo', 520), c = W / 2, P = proj3(EGV), all = E.out[0].concat(E.out[1]);
+  const S = (c - 26) / Math.max(...all.map(p => Math.max(Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2])))), to = (x, y, z) => { const q = P(x, y, z); return [c + S * q[0], c - S * q[1]]; };
+  const ink = css('--ink'), mut = css('--muted'), cols = [css('--c1'), css('--c2')], ext = 1.12 * (c - 26) / S;
+  for (const [A, B, dash] of [[[-ext, 0, 0], [ext, 0, 0], []], [[0, -ext, 0], [0, ext, 0], [3, 4]], [[0, 0, -ext], [0, 0, ext], []]]){ const p = to(...A), q = to(...B); g.strokeStyle = mut; g.globalAlpha = 0.5; g.lineWidth = 1; g.setLineDash(dash); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+  g.globalAlpha = 1;
+  E.out.forEach((C, w) => { for (const im of [0, 1]) for (const sa of [1, -1]) for (const sz of [1, -1]){ g.strokeStyle = cols[w]; g.lineWidth = im ? 1.5 : 2.2; g.setLineDash(im ? [5, 4] : []); g.beginPath(); let first = true;
+      for (const p of C){ if (p[5] !== im) continue; const q = to(sa * p[0], sa * p[1], sz * p[2]); first ? g.moveTo(q[0], q[1]) : g.lineTo(q[0], q[1]); first = false; } g.stroke(); } });
+  g.setLineDash([]); const T = E.out[0][E.out[0].length - 1]; for (const sa of [1, -1]) for (const sz of [1, -1]){ const q = to(0, sa * T[1], sz * T[2]); g.fillStyle = ink; g.beginPath(); g.arc(q[0], q[1], 4.5, 0, TAU); g.fill(); }
+  const lab = (t, x, y, z, col) => { const q = to(x, y, z); g.font = '600 11.5px ' + css('--sans'); g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(t, q[0] + 6, q[1] - 5); g.fillStyle = col; g.fillText(t, q[0] + 6, q[1] - 5); };
+  lab('touch: r = M', 0, T[1], T[2], ink); lab('real angles', ext, 0, 0, mut); lab('imaginary angles', 0, ext, 0, mut); lab('axis', 0, 0, ext, mut);
+  $('egdv').textContent = EGD.toFixed(1); $('eguv').textContent = Math.round(100 * EGU) + '%';
+  $('ergo-stats').innerHTML = [[k.rp.toFixed(3), 'outer horizon r₊'], [k.rm.toFixed(3), 'inner horizon r₋'], [k.M.toFixed(3), 'r = M: the radius the flip fixes, where the two surfaces touch'], [E.ys.toFixed(4), 'the imaginary angle of the touch, ½ log(r₊/r₋)'], [(k.rp / k.rm).toFixed(2), 'r₊/r₋ = D − 1: the level whose window has that half-width']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 300, m = {l: 40, r: 12, t: 10, b: 30}, f = frame(W2, H2, m, [0, 2], [0, 2 * k.M * 1.04], {xt: [0, 1, 2], xfmt: v => ['equator', 'pole', 'touch'][v]});
+  b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + `<rect x="${f.sx(1)}" y="${m.t}" width="${f.sx(2) - f.sx(1)}" height="${H2 - m.t - m.b}" style="fill:var(--muted);fill-opacity:.08"/><line x1="${m.l}" x2="${W2 - m.r}" y1="${f.sy(k.M)}" y2="${f.sy(k.M)}" style="stroke:var(--muted);stroke-dasharray:4 3"/>`
+    + `<text x="${m.l + 6}" y="${f.sy(k.M) - 5}" class="lbl muted" style="font-size:10.5px">r = M, fixed by the flip</text><text x="${f.sx(1.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">imaginary angles</text><text x="${f.sx(0.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">real angles</text>`
+    + E.out.map((C, w) => `<path d="${path(C.map(p => [p[3], p[4]]), f.sx, f.sy)}" style="fill:none;stroke:var(--c${w + 1});stroke-width:2.2"/>`).join('') + `<circle cx="${f.sx(2)}" cy="${f.sy(k.M)}" r="5" style="fill:var(--ink)"/></svg>`;
+  $('ergo-note').innerHTML = `Rung D = ${EGD.toFixed(1)}: M = D/4 = ${k.M.toFixed(3)}, a = √(D − 1)/2 = ${k.a.toFixed(3)}. At real angles the outer surface runs from r = 2M at the equator to r₊ at the pole and the inner one from the ring at r = 0 to r₋; past the pole, at the angle iy, both move toward r = M and meet at y = ${E.ys.toFixed(4)} = ½ log ${(k.rp / k.rm).toFixed(2)}.
+    The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; }
+function renderErgoFacts(){ const im = n => `<span class="mono" style="font-size:11.5px">${n}</span> <span class="badge b-missing">intake</span>`;
+  $('ergo-facts').innerHTML = `<div>In <span class="mono">intake/raw/plans_2026-11-07/kerr_complex_time</span> (not in the DAG): ${im('ergo_mirror')} the two ergosurfaces r = M ± √(M² − a²cos²θ) add to 2M, so the flip swaps them as it swaps the horizons, and at the poles they are the horizons.</div>
+    <div>${im('ergo_touch')} at the imaginary angle θ = iy with y = ½ log(r₊/r₋), a cosh y = M and both surfaces sit at r = M, the fixed point of the flip.</div>
+    <div>${im('foldKerr_touch')} for the fold rung D that angle is ½ log(D − 1), the half-width of a level-(D − 1) window.</div>`; }
+$('egd').addEventListener('input', e => { EGD = +e.target.value; renderErgo(); });
+$('egu').addEventListener('input', e => { EGU = +e.target.value; renderErgo(); });
+$('egplay').addEventListener('click', () => { cancelAnimationFrame(EGRUN); const u0 = EGU, u1 = EGU > 0.5 ? 0 : 1, t0 = performance.now();
+  const step = now => { const s = Math.min(1, (now - t0) / 2600), e = 0.5 - 0.5 * Math.cos(Math.PI * s); EGU = u0 + (u1 - u0) * e; $('egu').value = EGU; renderErgo(); if (s < 1) EGRUN = requestAnimationFrame(step); }; EGRUN = requestAnimationFrame(step); });
+{ const wrap = $('w-ergo'); let drag = null;
+  wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: EGV.yaw, pitch: EGV.pitch}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; EGV.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; EGV.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); renderErgo(); });
+  wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
+
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
