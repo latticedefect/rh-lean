@@ -1,0 +1,1041 @@
+door	hypothesis index	theorem	outcome	result	note
+RH.ConnectRuelle.rh_of_xiIsLeeYangLimit	1	RH.VitaliLeeYang.xiIsLeeYangLimit_of_vitali	0	not composed: the theorem needs data the door does not fix	
+RH.QiChain.riemannHypothesis_of_pfLevelK	1	RH.WCK.weilCriterionK_iff	1	not composed: what remains is the hypothesis itself	
+RH.QiChain.riemannHypothesis_of_pfLevelK	1	RH.WCK.weilCriterionK_iff	2	wired: RH.WiringAuto.door_1	
+RH.QiChain.riemannHypothesis_of_pfLevelK	2	RH.QiChain.pfLevelK_of_gapK	0	not composed: the theorem needs data the door does not fix	
+RH.QiChain.riemannHypothesis_of_pfLevelK	2	RH.QiChain.pfLevelK_mono	0	not composed: the theorem needs data the door does not fix	
+RH.EisChain.riemannHypothesis_of_Leta0_ne_zero	1	RH.PhotonSector.Leta0_ne_zero_of_one_lt_re	0	wired: RH.WiringAuto.door_2	
+RH.OddSectorTwo.riemannHypothesis_of_cross_two	1	RH.LevinsonStep.statPos_iff_cross	1	wired: RH.WiringAuto.door_3	
+RH.OddSectorTwo.riemannHypothesis_of_cross_two	1	RH.LevinsonStep.statPos_succ_iff_cross	1	wired: RH.WiringAuto.door_4	
+RH.OddSectorTwo.riemannHypothesis_of_cross_two	1	RH.LevinsonStep.cross_iff_sectors	4	wired: RH.WiringAuto.door_5	
+RH.OddSectorTwo.riemannHypothesis_of_cross_two	1	RH.LevinsonStep.cross_of_statPos	0	wired: RH.WiringAuto.door_6	
+RH.FoldOrbits.rh_of_foldStep	1	RH.FoldStepChase.foldStep_iff_abscissa	2	wired: RH.WiringAuto.door_7	
+RH.FoldOrbits.rh_of_foldStep	1	RH.FoldStepChase.foldStep_iff_forall_at	2	wired: RH.WiringAuto.door_8	
+RH.FoldOrbits.rh_of_foldStep	1	RH.FoldOrbits.foldStep_iff_noSplit	2	wired: RH.WiringAuto.door_9	
+RH.FoldOrbits.rh_of_foldStep	1	RH.FoldOrbits.foldStep_of_rh	0	wired: RH.WiringAuto.door_10	
+RH.FoldOrbits.rh_of_foldStep	1	RH.FoldOrbits.orbitFoldStep_iff_foldStep	1	wired: RH.WiringAuto.door_11	
+RH.Plans.WidenPrime.rh_of_steps	1	RH.Plans.WidenPrime.hcore_iff_primeStep	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.hcore_iff_primeStep`
+RH.Plans.WidenPrime.rh_of_steps	1	RH.Plans.WidenPrime.primeStep_iff_pfLevel	2	wired: RH.WiringAuto.door_13	
+RH.Plans.WidenPrime.rh_of_steps	1	RH.Plans.WidenPrime.primeStep_of_cert	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	1	RH.Plans.WidenPrime.widenCore_iff_primeStep	1	wired: RH.WiringAuto.door_14	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_eight_fifths`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.WidenShell.posAt_succ_iff_crossBound	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevinsonStep.posAt_succ_of_cross	0	wired: RH.WiringAuto.door_17	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.Rung.widen_core_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevinsonStep.stability_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `LevinsonStep.stability_of_statPos`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Window.windowPositivity_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.FillM3M7.companionUnitary_imp_photonFree`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevinsonStep.pfLevel_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.CC.photonFree_upto_1_4	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.CC.photonFree_upto_1_4`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.OneWindow.widenCore_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ZQSwitch.OneWindow.widenCore_iff_energy`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound_of_shell`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.WidenPrime.widenCore_iff_freeStep	1	wired: RH.WiringAuto.door_27	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.WidenPrime.widenCore_iff_freeStep	2	Lean rejects the generated proof	failed
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Plans.WidenPrime.rh_of_steps	2	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.OneWindow.photonFree_of_bddBelow`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevinsonStep.statPos_iff_sectors	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.statPos_iff_sectors`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.WidenPrime.widenCore_of_rh	0	wired: RH.WiringAuto.door_32	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Companion.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Companion.companionUnitary_imp_photonFree`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Stitch.TransferStep.widen_core_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectLeeYang.photonFreePositivity_of_evenSector`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Stitch.B2.photonFree_le_two	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Stitch.B2.photonFree_le_two`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.TheSwing.stability_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Flips.widenCore_of_dilation_galerkin	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.WidenPrime.widenCore_iff_widenStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_widenStep`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.BanachWiden.widen_core_of_banach_approx	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.nonempty_weilRRQ_iff_pfAt`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.DoorWiden.widen_core_of_brandt_banach	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.CC.photonFree_le_seven_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_seven_fifths`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.Transfer.photonFree_of_base_and_transfer`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.WidenShell.widen_core_of_crossBound	0	wired: RH.WiringAuto.door_48	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.WidenPrime.widenCore_iff_pfLevel	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.EFBridge.stability_of_rh_copy	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.weilForm_nonneg_of_rh`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WidenHammer.widen_iff_dilation	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Hammer.WidenHammer.widen_iff_dilation`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ConnectLeeYang.widenCore_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Plans.DoorWiden.pfL_one_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.DoorWiden.pfL_one_iff`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Stitch.TransferStep.widen_core_of_step	0	wired: RH.WiringAuto.door_52	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_seventeen_tenths`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.WidenShell.posAt_of_crossBound_split	0	wired: RH.WiringAuto.door_54	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Thesis.CC.photonFree_le_1_7_of_band	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_1_7_of_band`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.WidenShell.shell_nonneg	0	wired: RH.WiringAuto.door_56	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Stitch.TransferStep.widen_core_of_ge_three	0	wired: RH.WiringAuto.door_57	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.NullWindow.posAt_critical	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.NullWindow.posAt_critical`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ZQSwitch.OneWindow.widen_core_of_bddBelow	0	wired: RH.WiringAuto.door_60	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ConnectWeil.widenCore_iff_allSpans_all	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectWeil.widenCore_iff_allSpans_all`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Plans.WidenPrime.rh_of_steps	2	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Connections.NullWindow.widen_core_of_no_null_vector	0	wired: RH.WiringAuto.door_63	
+RH.Plans.WidenPrime.rh_of_steps	2	RH.Bet.pfAt_iff_full	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Bet.pfAt_iff_full`
+riemannHypothesis_of_all_rungs	1	rungDefinite_of_zeroFree	0	not composed: the theorem needs data the door does not fix	
+riemannHypothesis_of_all_rungs	1	collapseRung_consequences	2	not composed: the theorem needs data the door does not fix	
+riemannHypothesis_of_all_rungs	1	rungs_definite_of_OAI	0	wired: RH.WiringAuto.door_65	
+riemannHypothesis_of_all_rungs	1	RH.RungRoute.rungDefinite_of_rungMap	0	wired: RH.WiringAuto.door_66	
+riemannHypothesis_of_all_rungs	1	rungs_iff_zeroFree	2	Lean rejects the generated proof	invalid coercion notation, expected type is not known
+RH.Companion.companionUnitary_imp_mathlibRH	1	RH.Companion.companionUnitary_of	0	wired: RH.WiringAuto.door_68	
+RH.GoldenResidue.riemannHypothesis_of_dedekindGolden	1	RH.GoldenResidue.goldenRH_iff_dedekind	1	wired: RH.WiringAuto.door_69	
+RH.GoldenResidue.riemannHypothesis_of_oneSided_golden	1	RH.Golden.goldenRH_iff	3	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Golden.goldenRH_iff`
+RH.EisChain.thesisRH_of_pfLevelE	2	RH.EisChain.pfLevelE_le_two	0	wired: RH.WiringAuto.door_71	
+RH.EisChain.thesisRH_of_pfLevelE	2	RH.EisChain.pfLevelE_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Companion.companionUnitary_imp_leaf	1	RH.Companion.companionUnitary_of	0	wired: RH.WiringAuto.door_72	
+RH.Horn.rh_of_hornLimit	4	RH.Horn.hornLimit_iff_hypConverges	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Horn.hornLimit_iff_hypConverges`
+RH.Horn.rh_of_hornLimit	5	RH.Horn.hornPositivity_iff_zeta_form	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Horn.hornPositivity_iff_zeta_form`
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	wired: RH.WiringAuto.door_75	
+RH.Horn.rh_of_hornLimit	6	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.LevinsonStep.stability_of_statPos	0	wired: RH.WiringAuto.door_76	
+RH.Horn.rh_of_hornLimit	6	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Window.windowPositivity_of_rh	0	wired: RH.WiringAuto.door_77	
+RH.Horn.rh_of_hornLimit	6	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_78	
+RH.Horn.rh_of_hornLimit	6	RH.LevinsonStep.pfLevel_of_statPos	0	wired: RH.WiringAuto.door_79	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.CC.photonFree_upto_1_4	0	wired: RH.WiringAuto.door_80	
+RH.Horn.rh_of_hornLimit	6	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	wired: RH.WiringAuto.door_79	
+RH.Horn.rh_of_hornLimit	6	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Horn.rh_of_hornLimit	6	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	wired: RH.WiringAuto.door_78	
+RH.Horn.rh_of_hornLimit	6	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	wired: RH.WiringAuto.door_82	
+RH.Horn.rh_of_hornLimit	6	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.LevinsonStep.statPos_iff_sectors	2	wired: RH.WiringAuto.door_79	
+RH.Horn.rh_of_hornLimit	6	RH.Companion.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_83	
+RH.Horn.rh_of_hornLimit	6	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	wired: RH.WiringAuto.door_84	
+RH.Horn.rh_of_hornLimit	6	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Stitch.B2.photonFree_le_two	0	wired: RH.WiringAuto.door_85	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.TheSwing.stability_of_rh	0	wired: RH.WiringAuto.door_77	
+RH.Horn.rh_of_hornLimit	6	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.Fib.photonFree_of_golden_induction	0	wired: RH.WiringAuto.door_86	
+RH.Horn.rh_of_hornLimit	6	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	wired: RH.WiringAuto.door_87	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Horn.rh_of_hornLimit	6	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.nonempty_weilRRQ_iff_pfAt`
+RH.Horn.rh_of_hornLimit	6	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Horn.rh_of_hornLimit	6	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Horn.rh_of_hornLimit	6	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.CC.photonFree_le_seven_fifths	0	wired: RH.WiringAuto.door_93	
+RH.Horn.rh_of_hornLimit	6	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Horn.rh_of_hornLimit	6	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	wired: RH.WiringAuto.door_96	
+RH.Horn.rh_of_hornLimit	6	RH.EFBridge.stability_of_rh_copy	0	wired: RH.WiringAuto.door_77	
+RH.Horn.rh_of_hornLimit	6	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	wired: RH.WiringAuto.door_87	
+RH.Horn.rh_of_hornLimit	6	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	wired: RH.WiringAuto.door_97	
+RH.Horn.rh_of_hornLimit	6	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Plans.DoorWiden.pfL_one_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.DoorWiden.pfL_one_iff`
+RH.Horn.rh_of_hornLimit	6	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	wired: RH.WiringAuto.door_99	
+RH.Horn.rh_of_hornLimit	6	RH.Thesis.CC.photonFree_le_1_7_of_band	0	wired: RH.WiringAuto.door_100	
+RH.Horn.rh_of_hornLimit	6	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Horn.rh_of_hornLimit	6	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Horn.rh_of_hornLimit	6	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Horn.rh_of_hornLimit	6	RH.Bet.pfAt_iff_full	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Bet.pfAt_iff_full`
+RH.Golden.zeta_ne_zero_of_goldenRH	1	RH.GoldenResidue.goldenRH_iff_goldenReg	2	wired: RH.WiringAuto.door_104	
+RH.Golden.zeta_ne_zero_of_goldenRH	1	RH.Shot.goldenRH_of_eulerProduct_converges	0	not composed: the theorem needs data the door does not fix	
+RH.Golden.zeta_ne_zero_of_goldenRH	1	RH.GoldenResidue.goldenRH_iff_dedekind	2	wired: RH.WiringAuto.door_105	
+RH.Golden.zeta_ne_zero_of_goldenRH	1	RH.Golden.goldenRH_iff	4	wired: RH.WiringAuto.door_106	
+RH.Golden.zeta_ne_zero_of_goldenRH	1	RH.Golden.golden_ne_zero_of_one_le_re	0	wired: RH.WiringAuto.door_107	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_gt_four_iff	2	wired: RH.WiringAuto.door_108	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldStepChase.above_iff_zeroFree	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@FoldStepChase.above_iff_zeroFree`
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldStepChase.rungs_definite_of_sevenEighths	0	wired: RH.WiringAuto.door_110	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldStepChase.rungs_definite_iff_zeroFree	2	not composed: the theorem needs data the door does not fix	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.Doubling.rungDefinite_of_four_lt_lt_twelve	0	wired: RH.WiringAuto.door_111	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_of_gt_four	0	wired: RH.WiringAuto.door_108	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.foldStepPointwise_of_foldStep	0	wired: RH.WiringAuto.door_112	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_iff_orbitDefinite	2	wired: RH.WiringAuto.door_113	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_iff	4	wired: RH.WiringAuto.door_114	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_iff_completed	2	wired: RH.WiringAuto.door_115	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_of_rh	0	wired: RH.WiringAuto.door_116	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.EisensteinPoint.rungDefinite_iff_eisL	2	wired: RH.WiringAuto.door_117	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldStepChase.rungDefinite_iff_forall_upTo	2	wired: RH.WiringAuto.door_118	
+RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners	1	RH.FoldOrbits.rungDefinite_of_mem_Ioc_four_five	0	wired: RH.WiringAuto.door_119	
+RH.ConnectWeil.riemannHypothesis_of_matrices	1	RH.ZQSwitch.OneWindow.widenCore_iff_energy	3	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ZQSwitch.OneWindow.widenCore_iff_energy`
+RH.ConnectWeil.riemannHypothesis_of_matrices	1	RH.ZQSwitch.OneWindow.stability_iff_energy	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.ConnectWeil.riemannHypothesis_of_matrices	1	RH.ConnectWeil.widenCore_iff_allSpans_all	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectWeil.widenCore_iff_allSpans_all`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_eight_fifths`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.Transfer.pfLevel_mono	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.Transfer.pfLevel_mono`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevinsonStep.posAt_succ_of_cross	0	wired: RH.WiringAuto.door_126	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.Rung.widen_core_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevinsonStep.stability_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `LevinsonStep.stability_of_statPos`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Window.windowPositivity_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.FillM3M7.companionUnitary_imp_photonFree`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevinsonStep.pfLevel_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.CC.photonFree_upto_1_4	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.CC.photonFree_upto_1_4`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.OneWindow.widenCore_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ZQSwitch.OneWindow.widenCore_iff_energy`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound_of_shell`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.WidenPrime.widenCore_iff_freeStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_freeStep`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Stitch.riemannHypothesis_of_widen_core	1	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.OneWindow.photonFree_of_bddBelow`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevinsonStep.statPos_iff_sectors	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.statPos_iff_sectors`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.WidenPrime.widenCore_of_rh	0	wired: RH.WiringAuto.door_10	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Companion.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Companion.companionUnitary_imp_photonFree`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Stitch.TransferStep.widen_core_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectLeeYang.photonFreePositivity_of_evenSector`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Stitch.B2.photonFree_le_two	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Stitch.B2.photonFree_le_two`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.TheSwing.stability_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Flips.widenCore_of_dilation_galerkin	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.WidenPrime.widenCore_iff_widenStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_widenStep`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: what remains is the hypothesis itself	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.BanachWiden.widen_core_of_banach_approx	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.nonempty_weilRRQ_iff_pfAt`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.BostConnes.weilForm_nonneg_iff_dominance	2	wired: RH.WiringAuto.door_148	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.DoorWiden.widen_core_of_brandt_banach	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.CC.photonFree_le_seven_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_seven_fifths`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.Transfer.photonFree_of_base_and_transfer`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.WidenShell.widen_core_of_crossBound	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.WidenPrime.widenCore_iff_pfLevel	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.EFBridge.stability_of_rh_copy	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.weilForm_nonneg_of_rh`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WidenHammer.widen_iff_dilation	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Hammer.WidenHammer.widen_iff_dilation`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ConnectLeeYang.widenCore_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Plans.DoorWiden.pfL_one_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.DoorWiden.pfL_one_iff`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Stitch.TransferStep.widen_core_of_step	0	wired: RH.WiringAuto.door_158	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_seventeen_tenths`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.WidenShell.posAt_of_crossBound_split	0	wired: RH.WiringAuto.door_160	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Thesis.CC.photonFree_le_1_7_of_band	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_1_7_of_band`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.WidenShell.shell_nonneg	0	wired: RH.WiringAuto.door_162	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Stitch.TransferStep.widen_core_of_ge_three	0	wired: RH.WiringAuto.door_163	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.NullWindow.posAt_critical	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.NullWindow.posAt_critical`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ZQSwitch.OneWindow.widen_core_of_bddBelow	0	wired: RH.WiringAuto.door_166	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ConnectWeil.widenCore_iff_allSpans_all	2	Lean rejects the generated proof	maximum number of errors (100; from option `maxErrors`) reached, exiting
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Stitch.riemannHypothesis_of_widen_core	1	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Connections.NullWindow.widen_core_of_no_null_vector	0	wired: RH.WiringAuto.door_169	
+RH.Stitch.riemannHypothesis_of_widen_core	1	RH.Bet.pfAt_iff_full	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Bet.pfAt_iff_full`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	wired: RH.WiringAuto.door_171	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.LevinsonStep.stability_of_statPos	0	wired: RH.WiringAuto.door_172	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Window.windowPositivity_of_rh	0	wired: RH.WiringAuto.door_173	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_174	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.LevinsonStep.pfLevel_of_statPos	0	wired: RH.WiringAuto.door_175	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.CC.photonFree_upto_1_4	0	wired: RH.WiringAuto.door_176	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	wired: RH.WiringAuto.door_175	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	wired: RH.WiringAuto.door_179	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.LevinsonStep.statPos_iff_sectors	2	wired: RH.WiringAuto.door_175	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Companion.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_180	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	wired: RH.WiringAuto.door_181	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Stitch.B2.photonFree_le_two	0	wired: RH.WiringAuto.door_182	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.TheSwing.stability_of_rh	0	wired: RH.WiringAuto.door_173	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	wired: RH.WiringAuto.door_183	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	wired: RH.WiringAuto.door_185	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.CC.photonFree_le_seven_fifths	0	wired: RH.WiringAuto.door_189	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	wired: RH.WiringAuto.door_190	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	wired: RH.WiringAuto.door_191	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	wired: RH.WiringAuto.door_192	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.EFBridge.stability_of_rh_copy	0	wired: RH.WiringAuto.door_173	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	wired: RH.WiringAuto.door_183	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	wired: RH.WiringAuto.door_193	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Plans.DoorWiden.pfL_one_iff	1	wired: RH.WiringAuto.door_194	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	wired: RH.WiringAuto.door_195	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Thesis.CC.photonFree_le_1_7_of_band	0	wired: RH.WiringAuto.door_196	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	3	RH.Bet.pfAt_iff_full	2	wired: RH.WiringAuto.door_199	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	wired: RH.WiringAuto.door_200	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.LevinsonStep.stability_of_statPos	0	wired: RH.WiringAuto.door_201	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Window.windowPositivity_of_rh	0	wired: RH.WiringAuto.door_202	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_203	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.LevinsonStep.pfLevel_of_statPos	0	wired: RH.WiringAuto.door_204	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.CC.photonFree_upto_1_4	0	wired: RH.WiringAuto.door_205	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	wired: RH.WiringAuto.door_204	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	wired: RH.WiringAuto.door_208	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.LevinsonStep.statPos_iff_sectors	2	wired: RH.WiringAuto.door_204	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Companion.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_209	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	wired: RH.WiringAuto.door_210	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Stitch.B2.photonFree_le_two	0	wired: RH.WiringAuto.door_211	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.TheSwing.stability_of_rh	0	wired: RH.WiringAuto.door_202	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.Fib.photonFree_of_golden_induction	0	wired: RH.WiringAuto.door_212	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	wired: RH.WiringAuto.door_213	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.Fib.pfLevel_mono	0	wired: RH.WiringAuto.door_214	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	wired: RH.WiringAuto.door_216	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.CC.photonFree_le_seven_fifths	0	wired: RH.WiringAuto.door_220	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	wired: RH.WiringAuto.door_222	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	wired: RH.WiringAuto.door_223	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.EFBridge.stability_of_rh_copy	0	wired: RH.WiringAuto.door_202	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	wired: RH.WiringAuto.door_213	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	wired: RH.WiringAuto.door_224	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Plans.DoorWiden.pfL_one_iff	1	wired: RH.WiringAuto.door_225	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	wired: RH.WiringAuto.door_226	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Thesis.CC.photonFree_le_1_7_of_band	0	wired: RH.WiringAuto.door_227	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Fib.zeta_ne_zero_of_golden_induction	4	RH.Bet.pfAt_iff_full	2	wired: RH.WiringAuto.door_230	
+RH.DoorCascade.rh_of_curveTowerLimit	1	RH.DoorCascade.curveTowerLimit_of_rh	0	wired: RH.WiringAuto.door_10	
+RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized	1	RH.Connections.zeroFree_of_photonTower	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized	1	RH.Connections.photonTower_iff_zeroFree	1	wired: RH.WiringAuto.door_231	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	wired: RH.WiringAuto.door_232	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.Transfer.pfLevel_mono	0	wired: RH.WiringAuto.door_233	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.LevinsonStep.stability_of_statPos	0	wired: RH.WiringAuto.door_234	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Window.windowPositivity_of_rh	0	wired: RH.WiringAuto.door_235	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_236	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.LevinsonStep.pfLevel_of_statPos	0	wired: RH.WiringAuto.door_237	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.CC.photonFree_upto_1_4	0	wired: RH.WiringAuto.door_238	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	wired: RH.WiringAuto.door_237	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	wired: RH.WiringAuto.door_236	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	wired: RH.WiringAuto.door_240	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.LevinsonStep.statPos_iff_sectors	2	wired: RH.WiringAuto.door_237	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Companion.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_241	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	wired: RH.WiringAuto.door_242	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Stitch.B2.photonFree_le_two	0	wired: RH.WiringAuto.door_243	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.TheSwing.stability_of_rh	0	wired: RH.WiringAuto.door_235	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.Fib.photonFree_of_golden_induction	0	wired: RH.WiringAuto.door_244	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	wired: RH.WiringAuto.door_245	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.Fib.pfLevel_mono	0	wired: RH.WiringAuto.door_246	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	wired: RH.WiringAuto.door_248	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.CC.photonFree_le_seven_fifths	0	wired: RH.WiringAuto.door_252	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	wired: RH.WiringAuto.door_254	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	not composed: what remains is the hypothesis itself	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.EFBridge.stability_of_rh_copy	0	wired: RH.WiringAuto.door_235	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	wired: RH.WiringAuto.door_245	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	wired: RH.WiringAuto.door_255	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Plans.DoorWiden.pfL_one_iff	1	wired: RH.WiringAuto.door_256	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	wired: RH.WiringAuto.door_257	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Thesis.CC.photonFree_le_1_7_of_band	0	wired: RH.WiringAuto.door_258	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	1	RH.Bet.pfAt_iff_full	2	wired: RH.WiringAuto.door_261	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	wired: RH.WiringAuto.door_262	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.Transfer.pfLevel_mono	0	wired: RH.WiringAuto.door_263	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.LevinsonStep.stability_of_statPos	0	wired: RH.WiringAuto.door_264	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Window.windowPositivity_of_rh	0	wired: RH.WiringAuto.door_265	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_266	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.LevinsonStep.pfLevel_of_statPos	0	wired: RH.WiringAuto.door_267	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.CC.photonFree_upto_1_4	0	wired: RH.WiringAuto.door_268	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	wired: RH.WiringAuto.door_267	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	wired: RH.WiringAuto.door_271	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.LevinsonStep.statPos_iff_sectors	2	wired: RH.WiringAuto.door_267	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Companion.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_272	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	wired: RH.WiringAuto.door_273	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Stitch.B2.photonFree_le_two	0	wired: RH.WiringAuto.door_274	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.TheSwing.stability_of_rh	0	wired: RH.WiringAuto.door_265	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	wired: RH.WiringAuto.door_275	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	wired: RH.WiringAuto.door_276	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.Fib.pfLevel_mono	0	wired: RH.WiringAuto.door_277	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	wired: RH.WiringAuto.door_279	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.CC.photonFree_le_seven_fifths	0	wired: RH.WiringAuto.door_283	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	wired: RH.WiringAuto.door_285	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	not composed: what remains is the hypothesis itself	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.EFBridge.stability_of_rh_copy	0	wired: RH.WiringAuto.door_265	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	wired: RH.WiringAuto.door_276	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	wired: RH.WiringAuto.door_286	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Plans.DoorWiden.pfL_one_iff	1	wired: RH.WiringAuto.door_287	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	wired: RH.WiringAuto.door_288	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Thesis.CC.photonFree_le_1_7_of_band	0	wired: RH.WiringAuto.door_289	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer	2	RH.Bet.pfAt_iff_full	2	wired: RH.WiringAuto.door_292	
+RH.EFBridge.riemannHypothesis_of_offLine_zero	1	RH.CollapseBridge.e8Lines_iff_offLine_zero	1	wired: RH.WiringAuto.door_293	
+RH.EFBridge.riemannHypothesis_of_offLine_zero	1	RH.CollapseBridge.d4Lines_iff_offLine_zero	1	wired: RH.WiringAuto.door_294	
+RH.EFBridge.riemannHypothesis_of_offLine_zero	1	RH.EFBridge.offLine_zero_of_rh	0	wired: RH.WiringAuto.door_10	
+RH.EFBridge.riemannHypothesis_of_offLine_zero	1	RH.CollapseBridge.offLine_zero_of_d2Lines	0	wired: RH.WiringAuto.door_295	
+RH.WeilParity.riemannHypothesis_of_sectors	1	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	8	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	1	RH.DimensionCollapse.d2Lines_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `DimensionCollapse.d2Lines_iff`
+RH.WeilParity.riemannHypothesis_of_sectors	2	RH.FreeItems.archIntegrable_conv	0	wired: RH.WiringAuto.door_297	
+RH.WeilParity.riemannHypothesis_of_sectors	2	RH.FreeItems.archIntegrable_of_isTest	0	wired: RH.WiringAuto.door_298	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.PencilGaps.oddSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.WeilParity.sectors_of_weilPositive	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.WeilParity.sectors_of_weilPositive	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.WeilParity.weilPositive_of_sectors	0	not composed: what remains is the hypothesis itself	
+RH.WeilParity.riemannHypothesis_of_sectors	3	TestA.hpf_of_hGe	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.PencilGaps.evenSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.NaturalHodge.oddLinear_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddLinear_iff`
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.PencilGaps.oddSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.NaturalHodge.oddDiag_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddDiag_iff`
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.PencilGaps.oddSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	3	RH.PencilGaps.evenSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.PencilGaps.oddSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.WeilParity.sectors_of_weilPositive	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.WeilParity.sectors_of_weilPositive	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.WeilParity.weilPositive_of_sectors	0	not composed: what remains is the hypothesis itself	
+RH.WeilParity.riemannHypothesis_of_sectors	4	TestA.hpf_of_hGe	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.PencilGaps.evenSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.NaturalHodge.oddLinear_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddLinear_iff`
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.PencilGaps.oddSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.NaturalHodge.oddDiag_iff	2	wired: RH.WiringAuto.door_306	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.PencilGaps.oddSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+RH.WeilParity.riemannHypothesis_of_sectors	4	RH.PencilGaps.evenSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero	2	RH.FoldStepChase.above_iff_zeroFree	1	not composed: the theorem needs data the door does not fix	
+RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero	2	RH.FoldStepChase.rungs_definite_iff_zeroFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@FoldStepChase.rungs_definite_iff_zeroFree`
+RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero	2	RH.Paths.Shedding.leaf_iff_shed	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.Shedding.leaf_iff_shed`
+RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero	2	RH.Golden.goldenRH_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Golden.goldenRH_iff`
+RH.RungRoute.riemannHypothesis_of_rungMaps	1	RH.Connections.rungMap_iff_zeroFree	2	Lean rejects the generated proof	invalid coercion notation, expected type is not known
+RH.RungRoute.riemannHypothesis_of_rungMaps	1	RH.RungRoute.rungMap_of_zeroFree	0	Lean rejects the generated proof	invalid coercion notation, expected type is not known
+RH.RungRoute.riemannHypothesis_of_rungMaps	1	RH.RungRoute.rungMap_of_contraction	0	not composed: the theorem needs data the door does not fix	
+RH.RungRoute.riemannHypothesis_of_rungMaps	1	RH.RungRoute.rungMap_of_isometry	0	not composed: the theorem needs data the door does not fix	
+RH.RungRoute.riemannHypothesis_of_rungMaps	1	RH.Connections.rungMap_mono	0	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.PencilGaps.oddSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.WeilParity.sectors_of_weilPositive	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.WeilParity.sectors_of_weilPositive	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.WeilParity.weilPositive_of_sectors	0	not composed: what remains is the hypothesis itself	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	TestA.hpf_of_hGe	0	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.PencilGaps.evenSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.NaturalHodge.oddLinear_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddLinear_iff`
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.PencilGaps.oddSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.NaturalHodge.oddDiag_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddDiag_iff`
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.PencilGaps.oddSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+RH.ConnectLeeYang.riemannHypothesis_of_evenSector'	1	RH.PencilGaps.evenSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.EisChain.riemannHypothesis_of_pfLevelE_ge_three	2	RH.EisChain.pfLevelE_le_two	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@EisChain.pfLevelE_le_two`
+RH.EisChain.riemannHypothesis_of_pfLevelE_ge_three	2	RH.EisChain.pfLevelE_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Companion.companionUnitary_imp_thesisRH	1	RH.Companion.companionUnitary_of	0	wired: RH.WiringAuto.door_316	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_iff_cross	2	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_all	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_log_nat	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_iff_sectors	3	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.statPos_iff_sectors`
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_iff_sectors	4	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_of_cross	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.OddSectorTwo.statPos_log_two	0	wired: RH.WiringAuto.door_318	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_succ_iff_cross	2	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.cross_iff_sectors	3	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.StatPos.mono	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.OddSectorTwo.oddPos_two	0	wired: RH.WiringAuto.door_319	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.statPos_of_sectors	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	1	RH.LevinsonStep.oddPos_of_statPos	0	wired: RH.WiringAuto.door_320	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	2	RH.LevinsonStep.statPos_iff_cross	1	wired: RH.WiringAuto.door_321	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	2	RH.LevinsonStep.statPos_succ_iff_cross	1	wired: RH.WiringAuto.door_322	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	2	RH.LevinsonStep.cross_iff_sectors	4	wired: RH.WiringAuto.door_323	
+RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross	2	RH.LevinsonStep.cross_of_statPos	0	wired: RH.WiringAuto.door_324	
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt	1	RH.FoldStepChase.foldStep_iff_abscissa	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `FoldStepChase.foldStep_iff_abscissa`
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt	1	RH.FoldStepChase.foldStepAt_four_iff_quasiRH	1	wired: RH.WiringAuto.door_326	
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt	2	RH.FoldStepChase.foldStep_iff_forall_at	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `FoldStepChase.foldStep_iff_forall_at`
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt	2	RH.FoldStepChase.foldStepAt_iff_abscissa	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@FoldStepChase.foldStepAt_iff_abscissa`
+RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero	1	RH.Connections.zeroFree_of_photonTower	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero	1	RH.Connections.photonTower_iff_zeroFree	1	wired: RH.WiringAuto.door_231	
+RH.Connections.Wire.riemannHypothesis_of_rungMap_two	1	RH.Connections.rungMap_iff_zeroFree	2	Lean rejects the generated proof	invalid coercion notation, expected type is not known
+RH.Connections.Wire.riemannHypothesis_of_rungMap_two	1	RH.RungRoute.rungMap_of_zeroFree	0	Lean rejects the generated proof	invalid coercion notation, expected type is not known
+RH.Connections.Wire.riemannHypothesis_of_rungMap_two	1	RH.RungRoute.rungMap_of_contraction	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.Wire.riemannHypothesis_of_rungMap_two	1	RH.RungRoute.rungMap_of_isometry	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.Wire.riemannHypothesis_of_rungMap_two	1	RH.Connections.rungMap_mono	0	not composed: the theorem needs data the door does not fix	
+RH.WardSpectral.rh_of_spectral	1	RH.WardSpectral.spectral_of_rh	0	wired: RH.WiringAuto.door_330	
+RH.riemann_hypothesis_of_zeta_ne_zero	1	RH.FoldStepChase.above_iff_zeroFree	1	not composed: the theorem needs data the door does not fix	
+RH.riemann_hypothesis_of_zeta_ne_zero	1	RH.FoldStepChase.rungs_definite_iff_zeroFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@FoldStepChase.rungs_definite_iff_zeroFree`
+RH.riemann_hypothesis_of_zeta_ne_zero	1	RH.Paths.Shedding.leaf_iff_shed	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.Shedding.leaf_iff_shed`
+RH.riemann_hypothesis_of_zeta_ne_zero	1	RH.Golden.goldenRH_iff	2	wired: RH.WiringAuto.door_69	
+RH.EisChain.riemannHypothesis_of_pfLevelE	2	RH.EisChain.pfLevelE_le_two	0	wired: RH.WiringAuto.door_333	
+RH.EisChain.riemannHypothesis_of_pfLevelE	2	RH.EisChain.pfLevelE_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le	1	RH.RungRoute.zeroFree_of_rungMap	0	wired: RH.WiringAuto.door_334	
+RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le	1	zeroFree_of_rungs	0	wired: RH.WiringAuto.door_335	
+RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le	1	RH.Connections.rungMap_iff_zeroFree	1	wired: RH.WiringAuto.door_334	
+RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le	1	rungs_iff_zeroFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@rungs_iff_zeroFree`
+RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le	1	zeroFree_of_re_logDeriv_xi_nonneg	0	wired: RH.WiringAuto.door_337	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_gt_four_iff	2	wired: RH.WiringAuto.door_108	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldStepChase.above_iff_zeroFree	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@FoldStepChase.above_iff_zeroFree`
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldStepChase.rungs_definite_of_sevenEighths	0	wired: RH.WiringAuto.door_338	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldStepChase.rungs_definite_iff_zeroFree	2	not composed: the theorem needs data the door does not fix	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.Doubling.rungDefinite_of_four_lt_lt_twelve	0	wired: RH.WiringAuto.door_111	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_of_gt_four	0	wired: RH.WiringAuto.door_108	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.foldStepPointwise_of_foldStep	0	wired: RH.WiringAuto.door_339	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_iff_orbitDefinite	2	wired: RH.WiringAuto.door_113	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_iff	4	wired: RH.WiringAuto.door_114	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_iff_completed	2	wired: RH.WiringAuto.door_115	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_of_rh	0	wired: RH.WiringAuto.door_10	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.EisensteinPoint.rungDefinite_iff_eisL	2	wired: RH.WiringAuto.door_117	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldStepChase.rungDefinite_iff_forall_upTo	2	wired: RH.WiringAuto.door_118	
+RH.FoldOrbits.rh_of_rungDefinite	1	RH.FoldOrbits.rungDefinite_of_mem_Ioc_four_five	0	wired: RH.WiringAuto.door_119	
+RH.FoldStepChase.zeta_mirror_ne	3	RH.FoldStepChase.above_iff_zeroFree	1	not composed: the theorem needs data the door does not fix	
+RH.FoldStepChase.zeta_mirror_ne	3	RH.FoldStepChase.rungs_definite_iff_zeroFree	1	wired: RH.WiringAuto.door_340	
+RH.FoldStepChase.zeta_mirror_ne	3	RH.Paths.Shedding.leaf_iff_shed	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.Shedding.leaf_iff_shed`
+RH.FoldStepChase.zeta_mirror_ne	3	RH.Golden.goldenRH_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Golden.goldenRH_iff`
+riemannHypothesis_of_collapseRung_two	1	zeroFree_of_re_logDeriv_xi_nonneg	0	wired: RH.WiringAuto.door_343	
+RH.Sections.zeta_ne_zero_of_close	11	RH.Sections.Tame.finiteNorm	0	Lean rejects the generated proof	failed to synthesize instance of type class
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_eight_fifths`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.Transfer.pfLevel_mono	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.Transfer.pfLevel_mono`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevinsonStep.posAt_succ_of_cross	0	wired: RH.WiringAuto.door_348	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.Rung.widen_core_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevinsonStep.stability_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `LevinsonStep.stability_of_statPos`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Window.windowPositivity_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.FillM3M7.companionUnitary_imp_photonFree`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevinsonStep.pfLevel_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.CC.photonFree_upto_1_4	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.CC.photonFree_upto_1_4`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.OneWindow.widenCore_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ZQSwitch.OneWindow.widenCore_iff_energy`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound_of_shell`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.WidenPrime.widenCore_iff_freeStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_freeStep`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.OneWindow.photonFree_of_bddBelow`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevinsonStep.statPos_iff_sectors	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.statPos_iff_sectors`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.WidenPrime.widenCore_of_rh	0	wired: RH.WiringAuto.door_362	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Companion.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Companion.companionUnitary_imp_photonFree`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Stitch.TransferStep.widen_core_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectLeeYang.photonFreePositivity_of_evenSector`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Stitch.B2.photonFree_le_two	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Stitch.B2.photonFree_le_two`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.TheSwing.stability_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Flips.widenCore_of_dilation_galerkin	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.WidenPrime.widenCore_iff_widenStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_widenStep`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Stitch.TransferStep.transfer_step_of_widen_core`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.BanachWiden.widen_core_of_banach_approx	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.nonempty_weilRRQ_iff_pfAt`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.BostConnes.weilForm_nonneg_iff_dominance	2	wired: RH.WiringAuto.door_372	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.DoorWiden.widen_core_of_brandt_banach	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.CC.photonFree_le_seven_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_seven_fifths`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.Transfer.photonFree_of_base_and_transfer`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.WidenShell.widen_core_of_crossBound	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.WidenPrime.widenCore_iff_pfLevel	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.EFBridge.stability_of_rh_copy	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.weilForm_nonneg_of_rh`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WidenHammer.widen_iff_dilation	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Hammer.WidenHammer.widen_iff_dilation`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ConnectLeeYang.widenCore_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Plans.DoorWiden.pfL_one_iff	1	Lean rejects the generated proof	maximum number of errors (100; from option `maxErrors`) reached, exiting
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Stitch.TransferStep.widen_core_of_step	0	wired: RH.WiringAuto.door_382	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_seventeen_tenths`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.WidenShell.posAt_of_crossBound_split	0	wired: RH.WiringAuto.door_384	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Thesis.CC.photonFree_le_1_7_of_band	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_1_7_of_band`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.WidenShell.shell_nonneg	0	wired: RH.WiringAuto.door_386	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Stitch.TransferStep.widen_core_of_ge_three	0	wired: RH.WiringAuto.door_387	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.NullWindow.posAt_critical	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.NullWindow.posAt_critical`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ZQSwitch.OneWindow.widen_core_of_bddBelow	0	wired: RH.WiringAuto.door_390	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ConnectWeil.widenCore_iff_allSpans_all	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectWeil.widenCore_iff_allSpans_all`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Connections.NullWindow.widen_core_of_no_null_vector	0	wired: RH.WiringAuto.door_393	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	1	RH.Bet.pfAt_iff_full	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Bet.pfAt_iff_full`
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	2	RH.Connections.WidenShell.posAt_succ_iff_crossBound	1	wired: RH.WiringAuto.door_395	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	2	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	1	wired: RH.WiringAuto.door_396	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	2	RH.Connections.Wire.crossBound_of_pfLevel_succ	0	wired: RH.WiringAuto.door_397	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	2	RH.Connections.Wire.crossBound_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	2	RH.LevinsonStep.crossBound_of_cross	0	wired: RH.WiringAuto.door_398	
+RH.Connections.WidenShell.riemannHypothesis_of_crossBound	2	RH.Connections.WidenShell.crossBound_of_posAt	0	wired: RH.WiringAuto.door_399	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	wired: RH.WiringAuto.door_400	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.LevinsonStep.stability_of_statPos	0	wired: RH.WiringAuto.door_401	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Window.windowPositivity_of_rh	0	wired: RH.WiringAuto.door_402	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_403	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.LevinsonStep.pfLevel_of_statPos	0	wired: RH.WiringAuto.door_404	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.CC.photonFree_upto_1_4	0	wired: RH.WiringAuto.door_405	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	wired: RH.WiringAuto.door_404	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	wired: RH.WiringAuto.door_403	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	wired: RH.WiringAuto.door_407	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.LevinsonStep.statPos_iff_sectors	2	wired: RH.WiringAuto.door_404	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Companion.companionUnitary_imp_photonFree	0	wired: RH.WiringAuto.door_408	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	wired: RH.WiringAuto.door_409	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Stitch.B2.photonFree_le_two	0	wired: RH.WiringAuto.door_410	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.TheSwing.stability_of_rh	0	wired: RH.WiringAuto.door_402	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.Fib.photonFree_of_golden_induction	0	wired: RH.WiringAuto.door_411	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	wired: RH.WiringAuto.door_412	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	wired: RH.WiringAuto.door_413	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.nonempty_weilRRQ_iff_pfAt`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.CC.photonFree_le_seven_fifths	0	wired: RH.WiringAuto.door_418	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	wired: RH.WiringAuto.door_421	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.EFBridge.stability_of_rh_copy	0	wired: RH.WiringAuto.door_402	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	wired: RH.WiringAuto.door_412	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	wired: RH.WiringAuto.door_422	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Plans.DoorWiden.pfL_one_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.DoorWiden.pfL_one_iff`
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	wired: RH.WiringAuto.door_424	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Thesis.CC.photonFree_le_1_7_of_band	0	wired: RH.WiringAuto.door_425	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Bet.photonFree_iff_S3	2	wired: RH.WiringAuto.door_426	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	TestE.weilHodgeIndex_iff_photonFree	1	wired: RH.WiringAuto.door_427	
+RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree	1	RH.Bet.pfAt_iff_full	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Bet.pfAt_iff_full`
+sectors_no_harch	1	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	8	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	1	RH.DimensionCollapse.d2Lines_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `DimensionCollapse.d2Lines_iff`
+sectors_no_harch	2	RH.PencilGaps.oddSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	2	RH.WeilParity.sectors_of_weilPositive	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+sectors_no_harch	2	RH.WeilParity.sectors_of_weilPositive	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+sectors_no_harch	2	RH.WeilParity.weilPositive_of_sectors	0	not composed: what remains is the hypothesis itself	
+sectors_no_harch	2	TestA.hpf_of_hGe	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	2	RH.PencilGaps.evenSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	2	RH.NaturalHodge.oddLinear_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddLinear_iff`
+sectors_no_harch	2	RH.PencilGaps.oddSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	2	RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	2	RH.NaturalHodge.oddDiag_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddDiag_iff`
+sectors_no_harch	2	RH.PencilGaps.oddSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	2	RH.PencilGaps.evenSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.PencilGaps.oddSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.WeilParity.sectors_of_weilPositive	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+sectors_no_harch	3	RH.WeilParity.sectors_of_weilPositive	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `WeilParity.sectors_of_weilPositive`
+sectors_no_harch	3	RH.WeilParity.weilPositive_of_sectors	0	not composed: what remains is the hypothesis itself	
+sectors_no_harch	3	TestA.hpf_of_hGe	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.PencilGaps.evenSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.NaturalHodge.oddLinear_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `NaturalHodge.oddLinear_iff`
+sectors_no_harch	3	RH.PencilGaps.oddSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.NaturalHodge.oddDiag_iff	2	wired: RH.WiringAuto.door_437	
+sectors_no_harch	3	RH.PencilGaps.oddSectorPositive_of_eichlerGram	0	not composed: the theorem needs data the door does not fix	
+sectors_no_harch	3	RH.PencilGaps.evenSectorPositive_iff_exists_eichlerGram	2	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_eight_fifths`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevinsonStep.posAt_succ_of_cross	0	wired: RH.WiringAuto.door_440	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.Rung.widen_core_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevinsonStep.stability_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `LevinsonStep.stability_of_statPos`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Window.windowPositivity_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.FillM3M7.companionUnitary_imp_photonFree`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevinsonStep.pfLevel_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.CC.photonFree_upto_1_4	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.CC.photonFree_upto_1_4`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.OneWindow.widenCore_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ZQSwitch.OneWindow.widenCore_iff_energy`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound_of_shell`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.WidenPrime.widenCore_iff_freeStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_freeStep`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.Paths.FirstFailure.rh_of_allLevels	1	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.OneWindow.photonFree_of_bddBelow`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevinsonStep.statPos_iff_sectors	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.WidenPrime.widenCore_of_rh	0	wired: RH.WiringAuto.door_453	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Companion.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Companion.companionUnitary_imp_photonFree`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Stitch.TransferStep.widen_core_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectLeeYang.photonFreePositivity_of_evenSector`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Stitch.B2.photonFree_le_two	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Stitch.B2.photonFree_le_two`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.TheSwing.stability_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Flips.widenCore_of_dilation_galerkin	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.WidenPrime.widenCore_iff_widenStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_widenStep`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.BanachWiden.widen_core_of_banach_approx	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	wired: RH.WiringAuto.door_461	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.DoorWiden.widen_core_of_brandt_banach	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.CC.photonFree_le_seven_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_seven_fifths`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.Transfer.photonFree_of_base_and_transfer`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.WidenShell.widen_core_of_crossBound	0	wired: RH.WiringAuto.door_469	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.WidenPrime.widenCore_iff_pfLevel	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.EFBridge.stability_of_rh_copy	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.weilForm_nonneg_of_rh`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WidenHammer.widen_iff_dilation	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Hammer.WidenHammer.widen_iff_dilation`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ConnectLeeYang.widenCore_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Plans.DoorWiden.pfL_one_iff	1	wired: RH.WiringAuto.door_472	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Stitch.TransferStep.widen_core_of_step	0	wired: RH.WiringAuto.door_473	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_seventeen_tenths`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.WidenShell.posAt_of_crossBound_split	0	wired: RH.WiringAuto.door_475	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Thesis.CC.photonFree_le_1_7_of_band	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_1_7_of_band`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.WidenShell.shell_nonneg	0	wired: RH.WiringAuto.door_162	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Stitch.TransferStep.widen_core_of_ge_three	0	wired: RH.WiringAuto.door_477	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.NullWindow.posAt_critical	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.NullWindow.posAt_critical`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ZQSwitch.OneWindow.widen_core_of_bddBelow	0	wired: RH.WiringAuto.door_480	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ConnectWeil.widenCore_iff_allSpans_all	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectWeil.widenCore_iff_allSpans_all`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.Paths.FirstFailure.rh_of_allLevels	1	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Connections.NullWindow.widen_core_of_no_null_vector	0	wired: RH.WiringAuto.door_483	
+RH.Paths.FirstFailure.rh_of_allLevels	1	RH.Bet.pfAt_iff_full	2	wired: RH.WiringAuto.door_484	
+RH.QiChain.thesisRH_of_pfLevelK	1	RH.WCK.weilCriterionK_iff	1	not composed: what remains is the hypothesis itself	
+RH.QiChain.thesisRH_of_pfLevelK	1	RH.WCK.weilCriterionK_iff	2	wired: RH.WiringAuto.door_485	
+RH.QiChain.thesisRH_of_pfLevelK	2	RH.QiChain.pfLevelK_of_gapK	0	not composed: the theorem needs data the door does not fix	
+RH.QiChain.thesisRH_of_pfLevelK	2	RH.QiChain.pfLevelK_mono	0	not composed: the theorem needs data the door does not fix	
+RH.FoldOrbits.zeta_ne_zero_of_rh	1	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	8	not composed: the theorem needs data the door does not fix	
+RH.FoldOrbits.zeta_ne_zero_of_rh	1	RH.DimensionCollapse.d2Lines_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `DimensionCollapse.d2Lines_iff`
+RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four	1	RH.WCK.weilCriterionK_iff	1	not composed: what remains is the hypothesis itself	
+RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four	1	RH.WCK.weilCriterionK_iff	2	wired: RH.WiringAuto.door_487	
+RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four	2	RH.QiChain.pfLevelK_of_gapK	0	not composed: the theorem needs data the door does not fix	
+RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four	2	RH.QiChain.pfLevelK_mono	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_iff_cross	2	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_all	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_log_nat	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_iff_sectors	3	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_iff_sectors	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.statPos_iff_sectors`
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_of_cross	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.OddSectorTwo.statPos_log_two	0	wired: RH.WiringAuto.door_489	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_succ_iff_cross	2	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.cross_iff_sectors	3	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.StatPos.mono	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.OddSectorTwo.oddPos_two	0	wired: RH.WiringAuto.door_490	
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.statPos_of_sectors	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.statPos_of_sectors`
+RH.LevinsonStep.riemannHypothesis_of_cross	3	RH.LevinsonStep.oddPos_of_statPos	0	not composed: the theorem needs data the door does not fix	
+RH.LevinsonStep.riemannHypothesis_of_cross	4	RH.LevinsonStep.statPos_iff_cross	1	wired: RH.WiringAuto.door_492	
+RH.LevinsonStep.riemannHypothesis_of_cross	4	RH.LevinsonStep.statPos_succ_iff_cross	1	wired: RH.WiringAuto.door_493	
+RH.LevinsonStep.riemannHypothesis_of_cross	4	RH.LevinsonStep.cross_iff_sectors	4	wired: RH.WiringAuto.door_494	
+RH.LevinsonStep.riemannHypothesis_of_cross	4	RH.LevinsonStep.cross_of_statPos	0	wired: RH.WiringAuto.door_495	
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa	1	RH.FoldStepChase.foldStep_iff_abscissa	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `FoldStepChase.foldStep_iff_abscissa`
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa	1	RH.FoldStepChase.foldStepAt_four_iff_quasiRH	1	wired: RH.WiringAuto.door_497	
+RH.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa	2	RH.FoldStepChase.foldStep_iff_abscissa	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `FoldStepChase.foldStep_iff_abscissa`
+RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	1	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_two_iff_turan	2	not composed: the theorem needs data the door does not fix	
+RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	1	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_three_zero_of_moments	0	wired: RH.WiringAuto.door_499	
+RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	1	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_three_of_HOT	0	not composed: the theorem needs data the door does not fix	
+RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	1	RH.Hammer.JensenClosed.RH.Jensen.hyperbolic_three_zero_of_mu	0	not composed: the theorem needs data the door does not fix	
+RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	1	RH.Hammer.JensenClosed.RH.Jensen.jensen_two_hyperbolic	0	not composed: the theorem needs data the door does not fix	
+RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic	1	RH.Hammer.JensenClosed.RH.Jensen.jensen_two_hyperbolic_of_phiLogConcave	0	not composed: the theorem needs data the door does not fix	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	re_logDeriv_xi_nonneg_of_one_le	0	wired: RH.WiringAuto.door_500	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	collapseRung_consequences	1	not composed: the theorem needs data the door does not fix	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	re_logDeriv_xi_nonneg_of_rh	0	wired: RH.WiringAuto.door_10	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	re_logDeriv_xi_nonneg_of_OAI	0	wired: RH.WiringAuto.door_501	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	re_logDeriv_xi_nonneg_of_zeroFree	0	not composed: the theorem needs data the door does not fix	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	RH.RungRoute.re_logDeriv_xi_nonneg_of_rungMap	0	not composed: the theorem needs data the door does not fix	
+riemannHypothesis_of_re_logDeriv_xi_nonneg	1	re_logDeriv_xi_nonneg_of_rungs	0	not composed: the theorem needs data the door does not fix	
+RH.OneSided.riemannHypothesis_of_oneSided_of_rel	2	RH.OneSided.reader_rel	0	wired: RH.WiringAuto.door_502	
+RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare	1	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare	1	RH.ZQSwitch.MagicMap.poincare_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors	5	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	8	not composed: the theorem needs data the door does not fix	
+RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors	5	RH.DimensionCollapse.d2Lines_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `DimensionCollapse.d2Lines_iff`
+RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors	6	RH.FreeItems.archIntegrable_conv	0	wired: RH.WiringAuto.door_505	
+RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors	6	RH.FreeItems.archIntegrable_of_isTest	0	wired: RH.WiringAuto.door_506	
+RH.Hub.mathlibRH_imp_thesisRH	1	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	8	not composed: the theorem needs data the door does not fix	
+RH.Hub.mathlibRH_imp_thesisRH	1	RH.DimensionCollapse.d2Lines_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `DimensionCollapse.d2Lines_iff`
+RH.ConnesVSQuad.Wire.riemannHypothesis_of_specialQ_ground_states	4	RH.ConnesVSQuad.specialQ_congr	0	not composed: the theorem needs data the door does not fix	
+RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch	5	RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh	8	not composed: the theorem needs data the door does not fix	
+RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch	5	RH.DimensionCollapse.d2Lines_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `DimensionCollapse.d2Lines_iff`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.CC.Band.photonFree_le_eight_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_eight_fifths`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.Transfer.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WeilCohnElkies.fullLevel_of_domination	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicD	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevinsonStep.posAt_succ_of_cross	0	wired: RH.WiringAuto.door_509	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.Rung.widen_core_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevinsonStep.stability_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `LevinsonStep.stability_of_statPos`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Sections.pfLevel_of_grass_completion	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Window.windowPositivity_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.FillM3M7.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Plans.FillM3M7.companionUnitary_imp_photonFree`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevinsonStep.pfLevel_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.CC.photonFree_upto_1_4	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Thesis.CC.photonFree_upto_1_4`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.OneWindow.widenCore_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ZQSwitch.OneWindow.widenCore_iff_energy`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Bet.pfAt_of_IR_nonneg	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevinsonStep.weilForm_nonneg_of_statPos	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.WidenShell.posAt_succ_iff_crossBound_of_shell`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.OneWindow.stability_iff_energy	4	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_energy`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Bet.pfAt_of_S1_S2	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.WidenPrime.widenCore_iff_freeStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_freeStep`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.FillM3M7.companionUnitary_iff_pf	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Plans.FillM3M7.companionUnitary_iff_pf`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	TestE.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.OneWindow.photonFree_of_bddBelow	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.OneWindow.photonFree_of_bddBelow`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magic2	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevinsonStep.statPos_iff_sectors	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevinsonStep.pfLevel_of_statPos`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.WidenPrime.widenCore_of_rh	0	wired: RH.WiringAuto.door_512	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Companion.companionUnitary_imp_photonFree	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Companion.companionUnitary_imp_photonFree`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Stitch.TransferStep.widen_core_iff	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ConnectLeeYang.photonFreePositivity_of_evenSector	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectLeeYang.photonFreePositivity_of_evenSector`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Bet.pfAt_of_S3	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Stitch.B2.photonFree_le_two	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Stitch.B2.photonFree_le_two`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.TheSwing.stability_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ConnectLeeYang.stability_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.RiemannRochAttack.physical_of_weilRRQ	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.HornWick.photonFree_of_shedIsWeil	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Flips.widenCore_of_dilation_galerkin	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.WidenPrime.widenCore_iff_widenStep	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.WidenPrime.widenCore_iff_widenStep`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.DoorWiden.pfLevel_of_qpf	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Stitch.TransferStep.transfer_step_of_widen_core	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.Fib.photonFree_of_golden_induction	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.Fib.pfLevel_mono	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.BanachWiden.widen_core_of_banach_approx	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Paths.WeilHodge.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Paths.WeilHodge.weilHodgeIndex_iff_photonFree`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.RiemannRochAttack.nonempty_weilRRQ_iff_pfAt	1	wired: RH.WiringAuto.door_461	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.BostConnes.weilForm_nonneg_iff_dominance	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@BostConnes.weilForm_nonneg_iff_dominance`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Sections.pfLevel_of_loop_completion	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.DoorWiden.widen_core_of_brandt_banach	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.RiemannRochAttack.rr_bot_iff	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.rr_bot_iff`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.OneWindow.stability_iff_posSpan	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `ZQSwitch.OneWindow.stability_iff_posSpan`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.CC.photonFree_le_seven_fifths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_seven_fifths`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.DoorWiden.pfLevel_iff_all_cuts	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Plans.DoorWiden.pfLevel_iff_all_cuts`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.Transfer.photonFree_of_base_and_transfer	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.Transfer.photonFree_of_base_and_transfer`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.WidenShell.widen_core_of_crossBound	0	wired: RH.WiringAuto.door_469	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.WidenPrime.widenCore_iff_pfLevel	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Stitch.TransferStep.widen_core_iff`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.EFBridge.stability_of_rh_copy	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Window.windowPositivity_of_rh`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.RiemannRochAttack.weilForm_nonneg_of_rh	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `RiemannRochAttack.weilForm_nonneg_of_rh`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WidenHammer.widen_iff_dilation	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Hammer.WidenHammer.widen_iff_dilation`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ConnectLeeYang.widenCore_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.RiemannRochAttack.physical_of_weilRR	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Plans.DoorWiden.pfL_one_iff	1	wired: RH.WiringAuto.door_472	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Stitch.TransferStep.widen_core_of_step	0	wired: RH.WiringAuto.door_515	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Hammer.WeilCohnElkies.pfLevel_of_magicE	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.CC.Band.photonFree_le_seventeen_tenths	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.Band.photonFree_le_seventeen_tenths`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.WidenShell.posAt_of_crossBound_split	0	wired: RH.WiringAuto.door_516	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Thesis.CC.photonFree_le_1_7_of_band	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `Thesis.CC.photonFree_le_1_7_of_band`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.WidenShell.shell_nonneg	0	wired: RH.WiringAuto.door_162	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.OneWindow.fullLevel_of_magicP	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Bet.S3_iff_pfAt	1	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Stitch.TransferStep.widen_core_of_ge_three	0	wired: RH.WiringAuto.door_517	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.NullWindow.posAt_critical	0	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@Connections.NullWindow.posAt_critical`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Bet.photonFree_iff_S3	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `Bet.photonFree_iff_S3`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ZQSwitch.OneWindow.widen_core_of_bddBelow	0	wired: RH.WiringAuto.door_480	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ConnectWeil.widenCore_iff_allSpans_all	2	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `ConnectWeil.widenCore_iff_allSpans_all`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.ConnectLeeYang.photonFree_of_leeYang_stages	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	TestH.pfp_of_specZ	0	not composed: the theorem needs data the door does not fix	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	TestE.weilHodgeIndex_iff_photonFree	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the type of `TestE.weilHodgeIndex_iff_photonFree`
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Connections.NullWindow.widen_core_of_no_null_vector	0	wired: RH.WiringAuto.door_519	
+RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four	1	RH.Bet.pfAt_iff_full	2	wired: RH.WiringAuto.door_484	
+RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three	1	RH.ZQSwitch.MagicMap.widen_core_iff_poincare	1	Lean rejects the generated proof	Tactic `apply` failed: could not unify the conclusion of `@ZQSwitch.MagicMap.widen_core_iff_poincare`
+RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three	1	RH.ZQSwitch.MagicMap.poincare_of_rungMagic	0	not composed: the theorem needs data the door does not fix	
+TestA.rh_of_eichlerGram_even	3	RH.FreeItems.archIntegrable_conv	0	wired: RH.WiringAuto.door_521	
+TestA.rh_of_eichlerGram_even	3	RH.FreeItems.archIntegrable_of_isTest	0	wired: RH.WiringAuto.door_522	
+RH.ConnesVSQuad.QiGround.riemannHypothesis_of_specialQ_ground_states_limit	4	RH.ConnesVSQuad.specialQ_congr	0	not composed: the theorem needs data the door does not fix	
