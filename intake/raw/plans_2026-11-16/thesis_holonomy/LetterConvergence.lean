@@ -52,8 +52,9 @@ noncomputable def kRiemann : ℝ → ℝ := scaleSum hRiemann
 noncomputable def mellinLine (k : ℝ → ℝ) (z : ℂ) : ℂ :=
   ∫ u in Set.Ioi (0 : ℝ), (k u : ℂ) * (u : ℂ) ^ (I * z) / u
 
-/-- The paper's Fact 6.2: `Ξ` is the transform of `k = ℰ(h)`. Stated, not proved. -/
-def Fact62 : Prop := ∀ t : ℝ, Xi t = mellinLine kRiemann t
+/-- The paper's Fact 6.2: `Ξ` is the transform of `k = ℰ(h)`, with the constant that the paper's own `h` and `ξ`
+give: `ζ(s) · ∫ h(u) u^(s−1) du = ξ(s)/4`. Stated, not proved. -/
+def Fact62 : Prop := ∀ t : ℝ, Xi t = 4 * mellinLine kRiemann t
 
 /-- `f` is supported in `[−lam, lam]`, even, continuous there, and reproduced up to the factor `χ` by the Fourier
 transform cut to that interval: a prolate function of the interval, with `χ` its eigenvalue. -/

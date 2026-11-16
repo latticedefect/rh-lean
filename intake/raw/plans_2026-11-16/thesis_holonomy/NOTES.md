@@ -543,6 +543,59 @@ The run to register measures 2 and 3: at each level the two lowest values of the
 normalised `ℰ(h_λ)`, the ratio `η/δ` against `1/(λ log λ)`, the `L²` distance to the ground state against `√(η/δ)`, and
 the centred transforms off the line.
 
+### 3.6 The run: how close the ground state is to the letter's trial function
+
+Tom: "Yes, register it", "Yes, run it". Receipt `compute/receipts/2026-11-16_letter_trial_distance/` (proposal registered in
+`ab4dda0a1`, generator and amendment 1 in `d743113a7`, both before any computation). All numbers below are from that
+receipt.
+
+What was measured. At the 201 stored levels `x = 1.5 … 4` of `2026-11-12_door_ground_states` (rung 1, `ζ`): the `L²`
+distance `d(x)` between the normalised trial function `K_x = ℰ(h_λ)` of the letter and the line of the stored ground
+state of the door's form; `D = d · √(√x log x)`, the door's `Mbar · d`; the difference `E` of the two centred transforms
+at 93 points of the half strip (`Re s ∈ {0.6, 0.75, 0.9}`, height 0 to 30); and `R`, the distance of the trial
+function's transform from `ξ` on those points (Fact 6.4). The energy excess `η` was not measured (the trial function has
+jumps of size about `e^(−πx)`, and its energy is small only through a cancellation a truncated basis loses); the distance
+is what the door uses.
+
+Result (registered verdict: positive on both parts; six controls pass).
+
+| x | d | D | E | R |
+|---|---|---|---|---|
+| 1.5 | 1.2·10⁻¹ | 8.5·10⁻² | 8.1·10⁻² | 0.47 |
+| 2 | 1.4·10⁻² | 1.4·10⁻² | 7.5·10⁻³ | 0.25 |
+| 2.5 | 2.1·10⁻³ | 2.5·10⁻³ | 1.5·10⁻³ | 0.17 |
+| 3 | 1.1·10⁻³ | 1.5·10⁻³ | 9.4·10⁻⁴ | 0.13 |
+| 3.5 | 1.0·10⁻³ | 1.6·10⁻³ | 9.2·10⁻⁴ | 0.11 |
+| 4 | 7.8·10⁻⁴ | 1.3·10⁻³ | 6.8·10⁻⁴ | 0.092 |
+
+* The ground state of the form built from the primes up to `x` is the letter's prolate function to about one part in a
+  thousand from level 3 on, and its transform agrees with the trial function's to the same accuracy off the line. The
+  ground state is even at every level.
+* The fitted slope of `log d` over `[2, 4]` is `−4.6`, of `log D` `−3.8`. Post hoc, outside the verdict: almost all of
+  the fall is before level 3. On `[3, 4]` `d` moves between `3·10⁻⁴` and `1.1·10⁻³` without a clear trend (it rises
+  between consecutive levels 60 times out of 160 on `[2, 4]`). This is not the accuracy of the stored vectors: the
+  80-function ground states of the earlier run are within `1.5·10⁻⁵`, `2.4·10⁻⁶`, `4.2·10⁻⁶` of the 64-function ones at
+  `x = 2, 3, 4`.
+* `R` falls slowly, `0.25 → 0.13 → 0.092` at levels 2, 3, 4. So on this range the half of the convergence input that
+  has the primes in it is the close one, and Fact 6.4, the half with no primes, is the slow one.
+* The least energy excess compatible with the distance, `η_min = δ d²`, is `3·10⁻⁴` to `4·10⁻⁴` of the bottom value at
+  levels 3 to 4: far below what the gap bound alone allowed (`√(μ₁/μ₂)` is about `0.05`).
+
+What it says for the door. `riemannHypothesis_of_gap_and_trial` needs `D → 0` as the level grows without bound. The run
+shows `D` small (about `10⁻³`) and fallen by a factor of about 60 from level 1.5 to level 3; it does not show `D` still
+falling from 3 to 4. The stored ground states stop at level 4. Whether the fall resumes, or `d` has a floor near
+`10⁻³`, needs ground states at higher levels (the earlier pipeline at more digits).
+
+**[reading]** Why `R` is slow while the zeros agree. The transform of `ℰ(h_λ)` is `ζ(½ + iz)` times the transform of
+`h_λ`, up to the cut. Its zeros are those of `ζ` from the first factor; `R` measures the second factor against the
+transform of the Hermite function, which is the Γ-factor of `ξ`. So the trial function's transform is `ξ` times an
+envelope that tends to 1 slowly. This is the "`Ξ` times a smooth envelope" seen on the line in
+`2026-11-12_door_ground_states`.
+
+Found by control C6: with the paper's `h` and `ξ`, the transform of `k = ℰ(h)` is `ξ/4` (to `3·10⁻⁵⁰` in the ratios, and
+by hand: `ζ(s) ∫ h(u) u^(s−1) du = (1/8) s(s−1) π^(−s/2) Γ(s/2) ζ(s)`). The Lean `Fact62` had no factor; corrected to
+`Xi t = 4 * mellinLine kRiemann t`.
+
 ## 4. What in the thesis does not bear on RH
 
 By the log's summaries and the items read: the quartic coefficient `b` on isogeny graphs (items (xii), (xiv), (xv),
@@ -560,7 +613,7 @@ found level-specific (item (ix)).
   likeliest.
 * `compute/INDEX.md` and `dag/triage/` were not searched for earlier runs of these ideas.
 * No comparison door by door with `dag/ROUTES.md` §2.
-* §3.4: Fact 6.4 and Fact 6.2 are stated, not proved; the distance between the ground state and `ℰ(h_λ)` has not been
-  computed (no run registered).
+* §3.4: Fact 6.4 and Fact 6.2 are stated, not proved. §3.6: the distance is measured on levels 1.5 to 4 only; ground
+  states beyond level 4 are not computed.
 * §3: the paper's reference list, the rest of `Boost.lean` and
   `LorentzGap.lean`, and `ym_gap/YM/Pert/Rigid/` were not read; the PDF Tom added is untracked and has no literature note.
