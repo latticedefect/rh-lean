@@ -14,9 +14,10 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 32 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Bootstrap.lean` — 23 theorems, 2 structures, on sealed and vendored statements, four doors. Namespace `RH.Bootstrap`
+* `Bootstrap.lean` — 28 theorems, 2 structures, on sealed and vendored statements, four doors. Namespace `RH.Bootstrap`
   (12 theorems): the application to the level-certificate route (§2, §3). Namespace `RH.Bootstrap.NullWire`
-  (11 theorems): slackness wired into the null-window door and the bridge from the record's certificates (§4).
+  (16 theorems): slackness wired into the null-window door, the entire transform, and the bridge from the record's
+  certificates (§4).
   (`NullWire.lean` of commit `a2b3ad195` was merged into this file so the bridge can use both.)
 
 Both compile under `lake env lean` with exit 0, no warnings, and every theorem on standard axioms (`Paper.out`,
@@ -132,60 +133,59 @@ The dictionary, each line with its Lean:
 
 ## 4. Wired: slackness into the null-window door (`Bootstrap.lean`, namespace `RH.Bootstrap.NullWire`)
 
-11 theorems, 1 structure; `lake env lean` exit 0, no warnings, every theorem on `[propext, Classical.choice, Quot.sound]`
-(`Bootstrap.out`). Uses `Vendor.Nov08.NullWindow` and the sealed `riemannHypothesis_of_no_critical_null_vector`,
-`archKernel_ge_log_sharp`, `poissonK_le`, `weilForm_succ_eq`.
+16 theorems, 1 structure; `lake env lean` exit 0, no warnings, every theorem on `[propext, Classical.choice, Quot.sound]`
+(`Bootstrap.out`). Uses `Vendor.Nov08.NullWindow`, `Vendor.Whole.Nov10.WireConnes` and the sealed
+`riemannHypothesis_of_no_critical_null_vector`, `differentiable_ftOn01`, `archKernel_ge_log_sharp`, `poissonK_le`,
+`weilForm_succ_eq`.
 
 The null-window route turns a failure of RH into a critical pair `(n, y*)` (`n ≥ 2`, `n ≤ y* ≤ n + 1`, the fixed form
 `W_n` nonnegative on pole-free windows of level `y*` and not beyond) with a null vector: a `g*` with `∫ g*² = 1`,
 supported in the window, an `L²` limit of pole-free level-`y*` windows `f_j` with `W_n(f_j) → 0`. Its door asks that no
-such vector exists. Slackness says where such a vector's spectral mass can be:
+such vector exists. Slackness says where such a vector's spectral mass can be.
 
-* **[Lean]** `StrictLift n y`: a measurable density `L` on the frequencies, `L ≥ 0` on `τ > 0`, `L > 0` at almost every
-  `τ > 0`, `L ≥ m > 0` from some frequency on, and `W_n(g) = (1/π) ∫ ĝ² L` (with `ĝ² L` integrable) for every pole-free
-  window `g` of level `y`.
-* **[Lean]** `limit_slack`: if `W_n(f_j) → 0` and the transforms `f̂_j` converge pointwise to `a`, then `a = 0` at almost
-  every `τ > 0` (the vendored `fatou_real` gives `∫ a² L = 0`; `L > 0` almost everywhere).
-* **[Lean]** `no_null_of_strictLift`: a strict lift excludes the null vector. `∫₀^∞ f̂_j² = π ∫ f_j² → π` (the vendored
+**The door, in the record's terms.** **[Lean]** `riemannHypothesis_of_magicP_at_critical`: **if at every critical pair
+`(n, y*)` there is a photon certificate `WeilMagicP y*`, then RH.** Read the other way: if RH fails, the first critical
+pair has a nonnegative form and no photon certificate. So RH holds if nonnegativity of the form at a critical pair
+always comes with a certificate: a statement about duality for the level kernel, with positivity given. Open input: a
+photon certificate at the critical pairs only. It gives RH; whether RH gives it is not known (under RH a critical pair
+can only sit at `y* = n + 1`, **[by hand]**, not in Lean).
+
+How it is proved:
+
+* **[Lean]** `Lift n y`: a measurable density `L` on the frequencies, `L ≥ 0` on `τ > 0`, `L ≥ m > 0` from some
+  frequency on, and `W_n(g) = (1/π) ∫ ĝ² L` (with `ĝ² L` integrable) for every pole-free window `g` of level `y`.
+* **[Lean]** `limit_slack`: if `W_n(f_j) → 0` and the transforms `f̂_j` converge pointwise to `a`, then `a² L = 0` at
+  almost every `τ > 0` (the vendored `fatou_real` gives `∫ a² L = 0`). This is the paper's complementary slackness.
+* **[Lean]** `cosTransform_eq_zero_of_ae_ray`: for a square-integrable `g` supported in `[−A, A]`, if `ĝ = 0` almost
+  everywhere on a ray then `ĝ = 0` everywhere. The entire-ness was already in the record under another name: the sealed
+  `RH.ConnesVSQuad.Wire.differentiable_ftOn01` (the transform on `(0, 1]` of an `L²` function is differentiable on `ℂ`).
+  Here it is moved to the window by the affine change of variable `w = 2At − A` (`pull`, `memLp_pull`, `expT`,
+  `differentiable_expT`, `expT_eq`), the cosine transform is the even part on the real axis (`cos_link`), and Mathlib's
+  identity theorem finishes. (Searched before writing: sealed and vendored names with analytic, entire, differentiable,
+  Paley, `trigFT`, `ftl2`, `ftOn01`, `lap`; `PinningLemma.lean` is about the prolate ladder, a different object.)
+* **[Lean]** `no_null_of_lift`: a lift excludes the null vector. `∫₀^∞ f̂_j² = π ∫ f_j² → π` (the vendored
   `integral_sq_spectral`, with `tendsto_integral_sq_of_l2`); the part beyond `T` is at most `π W_n(f_j)/m → 0` (the
-  margin); so `∫₀^T f̂_j² → π`; dominated convergence on `(0, T]` (`|f̂_j| ≤ (2 + log y)/2` eventually) gives
-  `∫₀^T ĝ*² = π`; slackness gives `0`.
-* **[Lean]** **the door** `riemannHypothesis_of_strictLifts`: a strict lift at every critical pair gives Mathlib's
-  `RiemannHypothesis`.
+  margin); so `∫₀^T f̂_j² → π`; dominated convergence on `(0, T]` gives `∫₀^T ĝ*² = π`; slackness and the margin give
+  `ĝ* = 0` almost everywhere beyond `T`, hence everywhere, hence `0 = π`.
+* **[Lean]** **door** `riemannHypothesis_of_lifts`: a lift at every critical pair gives RH.
+
+The bridge from the record's certificates (Tom: "Yes, build it", "Yes, prove it"):
+
+* **[Lean]** `Ex_ge`, `exists_margin`: `Ex x τ ≥ archKernel τ − primeBound x` (the sealed `poissonK_le`), and for every
+  `B` there is `T > 0` with `Ex x τ − B ≥ 1` for `τ ≥ T` (the sealed `archKernel_ge_log_sharp`): the margin is free for
+  any far part bounded below.
+* **[Lean]** `weilForm_eq_of_floor`: inside `[n, n + 1)` the form only sees `⌊y⌋`; at `y = n + 1` the sealed
+  `weilForm_succ_eq` gives `W_{n+1} = W_n` on level-`(n+1)` windows.
+* **[Lean]** `Lift.ofFar`: a far completion at level `y` (§2) with `W_n = W_y` on level-`y` windows and a measurable far
+  part bounded below on `τ > 0` is a lift of `W_n` at level `y`.
+* **[Lean]** **door** `riemannHypothesis_of_far_at_critical`: such a far completion at every critical pair gives RH.
+* **[Lean]** `continuous_farPart`, `farPart_ge`: the far part of a photon certificate is continuous in the frequency and
+  bounded below by `−(Σ|dⱼ| + 4|c| sinh(log x/2))`, so a photon certificate is such a far completion.
 
 What this changes: the level-certificate doors (`riemannHypothesis_of_magicP`, `riemannHypothesis_of_far`) ask for a
 completion at every level. This door asks for one only at the critical pairs, where positivity `PosAt n y*` is a
-hypothesis one may use in building it; the price is strictness (positive almost everywhere, a margin at large
-frequency). No analyticity or injectivity of the transform was needed. Open input: the strict lift at each critical
-pair. It gives RH; whether RH gives it is not known (under RH a critical pair can only sit at `y* = n + 1`,
-**[by hand]**, not in Lean).
-
-**The bridge from the record's certificates (Tom: "Yes, build it").**
-
-* **[Lean]** `Ex_ge`, `exists_margin`: `Ex x τ ≥ archKernel τ − primeBound x` (the sealed `poissonK_le`), and for every
-  `B` there is `T > 0` with `Ex x τ − B ≥ 1` for `τ ≥ T` (the sealed `archKernel_ge_log_sharp`): the margin at large
-  frequency is free for any far part bounded below.
-* **[Lean]** `weilForm_eq_of_floor`: inside `[n, n + 1)` the form only sees `⌊y⌋`; at `y = n + 1` the sealed
-  `weilForm_succ_eq` gives `W_{n+1} = W_n` on level-`(n+1)` windows. So at every critical pair `W_n = W_{y*}` on the
-  windows of level `y*`.
-* **[Lean]** `StrictLift.ofFar`: a far completion at level `y` (§2) with `W_n = W_y` on level-`y` windows, a measurable
-  far part bounded below on `τ > 0`, and a lifted kernel positive at almost every `τ > 0`, is a strict lift of `W_n` at
-  level `y`.
-* **[Lean]** **door** `riemannHypothesis_of_far_at_critical`: such a far completion at every critical pair gives RH.
-* **[Lean]** `continuous_farPart`, `farPart_ge`: the far part of a photon certificate is continuous in the frequency and
-  bounded below by `−(Σ|dⱼ| + 4|c| sinh(log x/2))`.
-* **[Lean]** **door** `riemannHypothesis_of_magicP_at_critical`: **if at every critical pair `(n, y*)` there is a photon
-  certificate `WeilMagicP y*` whose lifted kernel `Ex y* + Σ dⱼ cos(τ sⱼ) + c·photonK` is positive at almost every
-  frequency, then RH.**
-
-Open input of the last door, as it stands: at each critical pair, a photon certificate with a lift positive almost
-everywhere. Two remarks, neither in Lean. (1) The lifted kernel of a photon certificate is real-analytic in `τ` and not
-identically zero (it tends to infinity), so its zero set is discrete and "positive almost everywhere" is automatic; with
-that proved the hypothesis is just "a photon certificate at each critical pair". (2) Under RH a critical pair can only
-sit at `y* = n + 1`, so the door then asks for certificates at integer levels only, as `riemannHypothesis_of_magicP`
-does; the difference is on the other side: if RH fails, the first critical pair has no photon certificate, although the
-form is nonnegative there. So the door reads: **RH holds if nonnegativity of the form at a critical pair always comes
-with a photon certificate.** That is a statement about duality for the level kernel, with positivity given.
+hypothesis one may use in building it. Earlier versions of this section (commits `a2b3ad195`, `a0e2c2af1`) had a
+"strict lift" with a clause "positive almost everywhere"; that clause is gone: the transform's analyticity replaces it.
 
 ## 4b. Other steps this opens, with what each needs
 * **Duality.** The paper leaves open whether its program and the numerical one have the same value (section 2.6). Here:
