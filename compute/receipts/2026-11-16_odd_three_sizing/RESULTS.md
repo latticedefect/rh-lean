@@ -128,3 +128,12 @@ Wall time 435 s.
   `riemannHypothesis_of_oddPos_three_of_cross`: the Levinson route's open input moves from `Cross (log n) (log (n + 1))`, `n ≥ 2`, to
   `n ≥ 3`. It does not touch the cross inequalities themselves.
 * The intermediate levels show the first positive cutoff growing with the level: `K = 3, 4–5, 6, 8, 9` at `x = 2, 2.25, 2.5, 2.75, 3`.
+
+## Correction to the reading (2026-11-16, after the run, while starting the Lean certificate)
+The third bullet above lists the rational data as coming from `Cin(πk)`, `log 2`, `log 3`, `π` and the cosines, as at level 2. That
+is not enough: the level-2 lower bound on the Lévy weight (`levyW ≥ 1/y + ½ − y/24 − y²/16`) drops terms of order `10⁻²` at
+`y = log 3` (by hand from the Taylor series), three orders above the margin. With `levyW = 2Σ e^{−(2m+½)y}` and the kernel's series,
+`c_L + W_k/2 + p_k = ½k(πk/L) + (−1)^k [e^{L/2}/(2(¼ + ω²)) + Σ_{m ≥ 1} e^{−(2m+½)L}(2m+½)/((2m+½)² + ω²)]` exactly (by hand), so
+the certificate needs the archimedean kernel `k` at `πk/log 3` to about `10⁻⁷`: its differences from `k(45)` are in the sealed
+`ArchEnclosure` (`plans_2026-11-02/arch_enclosure/`, width `2.5·10⁻¹³`), and its absolute value needs `γ` and `log π` to about
+`10⁻⁷`, not in the record. The verdict and the numbers of this run are unchanged.
