@@ -1,0 +1,144 @@
+-- rh-lean's own. One prime's map `f ↦ h + f(p·)` is a contraction in the sections door's strip norm, its fixed point has the
+-- local Euler factor as Mellin multiplier, and the door: a correction of the partial Euler products that makes
+-- `ζ · ∏(1 − p^{−s}) · W_P` tend to `1` on the strip right of the line gives RH.
+import Mathlib
+import Sections
+import SectionsLevel
+
+set_option autoImplicit false
+noncomputable section
+
+namespace RH.BlowupReader
+
+open MeasureTheory Set Filter Topology RH.Sections
+
+/-! ### One prime's map contracts in the strip norm -/
+
+/-- For `p ≥ 1` and `a ≤ b`, the strip weight read at `v/p` is at most `p^{1−2a}` times the weight at `v`.
+Proof path: the change of variables `v = pu` in the strip norm of `f(p·)`. -/
+lemma wt_div_le {a b p v : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) (hv : 0 < v) :
+    wt a b (v / p) ≤ p ^ (1 - 2 * a) * wt a b v := by
+  have hp0 : 0 < p := by linarith
+  have hpow : ∀ c : ℝ, (v / p) ^ c = p ^ (-c) * v ^ c := fun c => by
+    rw [Real.div_rpow hv.le hp0.le, Real.rpow_neg hp0.le]; ring
+  unfold wt
+  by_cases h1 : v ≤ 1
+  · have h2 : v / p ≤ 1 := by rw [div_le_one hp0]; linarith
+    rw [if_pos h2, if_pos h1, hpow]; ring_nf; exact le_rfl
+  · push Not at h1
+    rw [if_neg (not_le.mpr h1)]
+    by_cases h2 : v / p ≤ 1
+    · rw [if_pos h2, hpow, show -(2 * a - 1) = 1 - 2 * a by ring]
+      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le h1.le (by linarith))
+        (Real.rpow_nonneg hp0.le _)
+    · rw [if_neg h2, hpow, show -(2 * b - 1) = 1 - 2 * b by ring]
+      exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le hp (by linarith))
+        (Real.rpow_nonneg hv.le _)
+
+/-- **One prime's dilation contracts:** for `p ≥ 1`, `a ≤ b` and `f` of finite strip norm,
+`‖f(p·)‖² ≤ p^{−2a} ‖f‖²` in the weighted square norm of the strip `(a, b)`.
+Proof path: the per-prime map `f ↦ h + f(p·)` is a contraction by `p^{−a}`, so its iterates converge to the fixed point
+whose Mellin transform carries the local Euler factor. -/
+theorem normSq_comp_mul_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) {f : ℝ → ℝ} (hf : FiniteNorm a b f) :
+    normSq a b (fun u => f (p * u)) ≤ p ^ (-2 * a) * normSq a b f := by
+  have hp0 : 0 < p := by linarith
+  unfold normSq
+  have hsub : ∫ u in Ioi (0 : ℝ), f (p * u) ^ 2 * wt a b u
+      = p⁻¹ * ∫ v in Ioi (0 : ℝ), f v ^ 2 * wt a b (v / p) := by
+    have := integral_comp_mul_left_Ioi (fun v => f v ^ 2 * wt a b (v / p)) 0 hp0
+    rw [mul_zero, smul_eq_mul] at this
+    rw [← this]
+    refine setIntegral_congr_fun measurableSet_Ioi fun u _ => ?_
+    simp only [mul_div_cancel_left₀ u hp0.ne']
+  rw [hsub]
+  have hmono : ∫ v in Ioi (0 : ℝ), f v ^ 2 * wt a b (v / p)
+      ≤ ∫ v in Ioi (0 : ℝ), p ^ (1 - 2 * a) * (f v ^ 2 * wt a b v) := by
+    refine integral_mono_of_nonneg ?_ (hf.2.const_mul _) ?_
+    · refine ae_restrict_of_forall_mem measurableSet_Ioi fun v hv => ?_
+      exact mul_nonneg (sq_nonneg _) (wt_pos a b (div_pos hv hp0)).le
+    · refine ae_restrict_of_forall_mem measurableSet_Ioi fun v hv => ?_
+      have := wt_div_le hab hp hv
+      calc f v ^ 2 * wt a b (v / p) ≤ f v ^ 2 * (p ^ (1 - 2 * a) * wt a b v) :=
+            mul_le_mul_of_nonneg_left this (sq_nonneg _)
+        _ = p ^ (1 - 2 * a) * (f v ^ 2 * wt a b v) := by ring
+  rw [integral_const_mul] at hmono
+  have hpi : 0 ≤ p⁻¹ := inv_nonneg.mpr hp0.le
+  calc p⁻¹ * ∫ v in Ioi (0 : ℝ), f v ^ 2 * wt a b (v / p)
+      ≤ p⁻¹ * (p ^ (1 - 2 * a) * ∫ v in Ioi (0 : ℝ), f v ^ 2 * wt a b v) :=
+        mul_le_mul_of_nonneg_left hmono hpi
+    _ = p ^ (-2 * a) * ∫ v in Ioi (0 : ℝ), f v ^ 2 * wt a b v := by
+        rw [← mul_assoc, ← Real.rpow_neg_one, ← Real.rpow_add hp0]; ring_nf
+
+/-- The per-prime map `T_p h f = h + f(p·)`, whose fixed point is `Σ_k h(p^k ·)`. -/
+def primeMap (p : ℝ) (h f : ℝ → ℝ) : ℝ → ℝ := fun u => h u + f (p * u)
+
+/-- The difference of `k` steps of the per-prime map is the difference of the starts, dilated by `p^k`.
+Proof path: the iterates of `T_p` contract geometrically, by `normSq_comp_mul_le` at `p^k`. -/
+lemma primeMap_iterate_sub (p : ℝ) (h f g : ℝ → ℝ) (k : ℕ) :
+    (primeMap p h)^[k] f - (primeMap p h)^[k] g = fun u => (f - g) (p ^ k * u) := by
+  induction k with
+  | zero => funext u; simp
+  | succ k ih =>
+    funext u
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+    have := congrFun ih (p * u)
+    simp only [Pi.sub_apply] at this ⊢
+    simp only [primeMap]
+    rw [show p ^ (k + 1) * u = p ^ k * (p * u) by ring]
+    linarith
+
+/-- **The per-prime map is a geometric contraction:** for `p ≥ 1`, `a ≤ b` and starts at finite strip distance,
+`‖T_p^k f − T_p^k g‖² ≤ (p^k)^{−2a} ‖f − g‖²`.
+Proof path: the Banach fixed point of one prime in the strip norm; its limit is `Σ_k h(p^k ·)`. -/
+theorem primeMap_contracts {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) (h f g : ℝ → ℝ) (hfg : FiniteNorm a b (f - g))
+    (k : ℕ) :
+    normSq a b ((primeMap p h)^[k] f - (primeMap p h)^[k] g) ≤ (p ^ k) ^ (-2 * a) * normSq a b (f - g) := by
+  rw [primeMap_iterate_sub]
+  exact normSq_comp_mul_le hab (one_le_pow₀ hp) hfg
+
+/-! ### The fixed point's closed form -/
+
+/-- **The fixed point carries the local Euler factor:** if `F = h + F(p·)` on `(0, ∞)` and both have convergent Mellin
+transforms at `s`, then `(1 − p^{−s}) 𝓜F(s) = 𝓜h(s)`.
+Proof path: the closed form of one prime's Banach fixed point; over the primes of `S` it is `eulerDet S s`'s inverse. -/
+theorem mellin_fixedPoint {p : ℝ} (hp : 0 < p) {F h : ℝ → ℂ} {s : ℂ}
+    (hfix : ∀ u, 0 < u → F u = h u + F (p * u)) (hF : MellinConvergent F s) (hh : MellinConvergent h s) :
+    (1 - (p : ℂ) ^ (-s)) * mellin F s = mellin h s := by
+  have hFp : MellinConvergent (fun t => F (p * t)) s := (MellinConvergent.comp_mul_left hp).2 hF
+  have hsum : mellin F s = mellin h s + mellin (fun t => F (p * t)) s := by
+    unfold mellin
+    rw [← integral_add hh hFp]
+    refine setIntegral_congr_fun measurableSet_Ioi fun u hu => ?_
+    simp only [hfix u hu, smul_add]
+  rw [mellin_comp_mul_left F s hp, smul_eq_mul] at hsum
+  linear_combination hsum
+
+/-! ### The door -/
+
+/-- The partial Euler product over the primes `≤ P`, as the sections' `eulerDet`. -/
+def partialDet (P : ℕ) (s : ℂ) : ℂ := RH.Sections.eulerDet ((Finset.range (P + 1)).filter Nat.Prime) s
+
+/-- **The corrected-blow-up door:** for any correction `W` (the Ward term `exp(li(P^{1−s}))` among them), if
+`ζ(s) · ∏_{p≤P}(1 − p^{−s}) · W P s → 1` as `P → ∞` at every `s` with `½ < Re s < 1`, then RH.
+Proof path: the open input of the blow-up route: what is left of the partial Euler products after their explicit blow-ups
+are removed converges on the strip right of the line; through the sealed `riemann_hypothesis_of_zeta_ne_zero`. -/
+theorem riemannHypothesis_of_corrected_tendsto (W : ℕ → ℂ → ℂ)
+    (h : ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
+      Tendsto (fun P : ℕ => riemannZeta s * partialDet P s * W P s) atTop (𝓝 1)) :
+    RiemannHypothesis := by
+  refine RH.riemann_hypothesis_of_zeta_ne_zero fun s hs => ?_
+  rcases lt_or_ge s.re 1 with h1 | h1
+  · intro hz
+    have h0 : Tendsto (fun P : ℕ => riemannZeta s * partialDet P s * W P s) atTop (𝓝 0) := by
+      simp only [hz, zero_mul]; exact tendsto_const_nhds
+    exact one_ne_zero (tendsto_nhds_unique (h s hs h1) h0)
+  · exact riemannZeta_ne_zero_of_one_le_re h1
+
+end RH.BlowupReader
+
+#print axioms RH.BlowupReader.wt_div_le
+#print axioms RH.BlowupReader.normSq_comp_mul_le
+#print axioms RH.BlowupReader.primeMap_iterate_sub
+#print axioms RH.BlowupReader.primeMap_contracts
+#print axioms RH.BlowupReader.mellin_fixedPoint
+#print axioms RH.BlowupReader.riemannHypothesis_of_corrected_tendsto
