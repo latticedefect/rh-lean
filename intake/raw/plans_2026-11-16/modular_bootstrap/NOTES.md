@@ -17,7 +17,11 @@ Three things are in this folder:
 * `Bootstrap.lean` — namespace `RH.Bootstrap`, 12 theorems, 1 structure, 2 definitions, on sealed statements: the
   application to the level-certificate route (§2, §3).
 
-Both Lean files: no `sorry`, checked with the Lean server (no diagnostics; axioms printed for `riemannHypothesis_of_far`,
+* `NullWire.lean` — namespace `RH.Bootstrap.NullWire`, 4 theorems, 1 structure: slackness wired into the null-window
+  door (§4); the door `riemannHypothesis_of_strictLifts`.
+
+All three compile under `lake env lean` with exit 0 and every theorem on standard axioms (`Paper.out`, `Bootstrap.out`,
+`NullWire.out`); `forbidden-scan` clean, `lock-check` ok. Earlier in the day: no `sorry`, checked with the Lean server (no diagnostics; axioms printed for `riemannHypothesis_of_far`,
 `slack`, `far_half_mass`: standard). Intake, not built by `lake` (another session was sealing while this was written, and
 the lock check, which fires after every shell command, was printing thousands of lines; no shell command was run here
 after the first reads). Filed: `dag/backlog.tsv` rows, the "Level certificates" row of `dag/STATE.md` §4, `RH.Bootstrap`
@@ -130,20 +134,43 @@ The dictionary, each line with its Lean:
   `Σ_{p ≤ x} 2 log p/(√p − 1) − k(0) − 4|c| sinh(log x / 2) ≤ Σ |dⱼ|`. The far cosines pay whatever of the primes'
   coherent sum the photon profile does not cover.
 
-## 4. Next steps this opens, with what each needs
+## 4. Wired: slackness into the null-window door (`NullWire.lean`)
 
-* **Slackness against the null-window door.** `slack` is for a smooth window. The null-window route's object is an `L²`
-  null vector at a critical level (`IsNullVector n y* g*`: even, supported in `[−log y*/2, log y*/2]`, `∫ g*² = 1`,
-  `weilForm n g* = 0`, an `L²` limit of pole-free windows `f_j` with `weilForm n (f_j) → 0`), and the door
-  `riemannHypothesis_of_no_null_vector` asks that none exists. **[reading]**, by hand, not in Lean: a far completion for
-  the fixed form `W_n` at window level `y*` with a bounded `F` excludes the null vector: `∫ f̂_j² (Ex n + F) = π W_n(f_j) → 0`,
-  `f̂_j → ĝ*` uniformly (Cauchy–Schwarz on the support), Fatou gives `ĝ*² (Ex n + F) = 0` almost everywhere, the lift is
-  positive at large `τ` (`Ex n τ` grows like `log τ`, `F` bounded), `ĝ*` is analytic, so `ĝ* = 0` and `g* = 0`, against
-  `∫ g*² = 1`. That would be a door from far completions at the critical pairs only. Needed in Lean and not found in the
-  record: analyticity of the cosine transform of a compactly supported `L²` function with the identity theorem on the
-  line; injectivity of the cosine transform on even `L²` functions of compact support; the two-level form (`W_n` on
-  windows of level `y*`, `n ≤ y* ≤ n + 1`) written with `Ex n`; the lower bound `Ex n τ → ∞`. The sealed `fatou_real`
-  (`Vendor/Nov08/NullWindow.lean`) covers Fatou.
+`NullWire.lean`: namespace `RH.Bootstrap.NullWire`, 4 theorems, 1 structure; `lake env lean` exit 0, no warnings, every
+theorem on `[propext, Classical.choice, Quot.sound]` (`NullWire.out`). It imports `Vendor.Nov08.NullWindow` and the sealed
+`riemannHypothesis_of_no_critical_null_vector`.
+
+The null-window route turns a failure of RH into a critical pair `(n, y*)` (`n ≥ 2`, `n ≤ y* ≤ n + 1`, the fixed form
+`W_n` nonnegative on pole-free windows of level `y*` and not beyond) with a null vector: a `g*` with `∫ g*² = 1`,
+supported in the window, an `L²` limit of pole-free level-`y*` windows `f_j` with `W_n(f_j) → 0`. Its door asks that no
+such vector exists. Slackness says where such a vector's spectral mass can be:
+
+* **[Lean]** `StrictLift n y`: a measurable density `L` on the frequencies, `L ≥ 0` on `τ > 0`, `L > 0` at almost every
+  `τ > 0`, `L ≥ m > 0` from some frequency on, and `W_n(g) = (1/π) ∫ ĝ² L` (with `ĝ² L` integrable) for every pole-free
+  window `g` of level `y`.
+* **[Lean]** `limit_slack`: if `W_n(f_j) → 0` and the transforms `f̂_j` converge pointwise to `a`, then `a = 0` at almost
+  every `τ > 0` (the vendored `fatou_real` gives `∫ a² L = 0`; `L > 0` almost everywhere).
+* **[Lean]** `no_null_of_strictLift`: a strict lift excludes the null vector. `∫₀^∞ f̂_j² = π ∫ f_j² → π` (the vendored
+  `integral_sq_spectral`, with `tendsto_integral_sq_of_l2`); the part beyond `T` is at most `π W_n(f_j)/m → 0` (the
+  margin); so `∫₀^T f̂_j² → π`; dominated convergence on `(0, T]` (`|f̂_j| ≤ (2 + log y)/2` eventually) gives
+  `∫₀^T ĝ*² = π`; slackness gives `0`.
+* **[Lean]** **the door** `riemannHypothesis_of_strictLifts`: a strict lift at every critical pair gives Mathlib's
+  `RiemannHypothesis`.
+
+What this changes: the level-certificate doors (`riemannHypothesis_of_magicP`, `riemannHypothesis_of_far`) ask for a
+completion at every level. This door asks for one only at the critical pairs, where positivity `PosAt n y*` is a
+hypothesis one may use in building it; the price is strictness (positive almost everywhere, a margin at large
+frequency). No analyticity or injectivity of the transform was needed. Open input: the strict lift at each critical
+pair. It gives RH; whether RH gives it is not known (under RH a critical pair can only sit at `y* = n + 1`,
+**[by hand]**, not in Lean).
+
+Not done: the bridge from the record's certificates to a strict lift. A far completion at level `y` with `⌊y⌋ = n`
+(so `W_y = W_n` and `Ex y = Ex n`), a measurable and bounded `F`, gives `rep`, `nonneg`, and the margin (`Ex n τ` grows
+like `log τ`: the sealed `archKernel_ge_log_sharp`, `poissonK_le`); positivity almost everywhere would follow from
+real-analyticity of the lift (not in Lean) or be assumed. `Bootstrap.lean` and `NullWire.lean` are separate intake
+files, so the bridge needs them in one module.
+
+## 4b. Other steps this opens, with what each needs
 * **Duality.** The paper leaves open whether its program and the numerical one have the same value (section 2.6). Here:
   does `PFLevel x` give a far completion at level `x`? By the step above a bounded far completion gives strict
   positivity, so the question is about levels where the form is positive with no null vector. Not tested.
