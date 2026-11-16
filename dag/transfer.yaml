@@ -29461,3 +29461,47 @@ transfers:
     node: whole:Vendor.Whole.Nov15.WiringAuto
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.WiringAuto by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/CrossSmooth.lean@ed6b75ee (whole file)"
+    node: whole:Vendor.Whole.Nov15.CrossSmooth
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.CrossSmooth by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/FarPairing.lean@98c6da18 (whole file)"
+    node: whole:Vendor.Whole.Nov15.FarPairing
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.FarPairing by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean@98c6da18 (whole file)"
+    node: whole:Vendor.Whole.Nov15.FarPairingDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.FarPairingDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/KFarPairing.lean@73742b16 (whole file)"
+    node: whole:Vendor.Whole.Nov15.KFarPairing
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.KFarPairing by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean@dced7b94 (whole file)"
+    node: whole:Vendor.Whole.Nov15.MultiplierCover
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.MultiplierCover by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean@0daee1cd (whole file)"
+    node: whole:Vendor.Whole.Nov15.PhotonFreeDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.PhotonFreeDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PieceTransform.lean@0daee1cd (whole file)"
+    node: whole:Vendor.Whole.Nov15.PieceTransform
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.PieceTransform by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/PositivityDoor.lean@98c6da18 (whole file)"
+    node: whole:Vendor.Whole.Nov15.PositivityDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.PositivityDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/qi_criterion/ChiL.lean@eb7f0089 (whole file)"
+    node: whole:Vendor.Whole.Nov16.ChiL
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.ChiL by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/qi_criterion/QiCriterion.lean@eb7f0089 (whole file)"
+    node: whole:Vendor.Whole.Nov16.QiCriterion
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.QiCriterion by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/qi_criterion/QiDoor.lean@eb7f0089 (whole file)"
+    node: whole:Vendor.Whole.Nov16.QiDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.QiDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"

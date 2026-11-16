@@ -47,3 +47,15 @@ reader are the same terms (`chiC_eq`, `dilAvgChi_eq`, by `rfl`).
 - `WeilCriterionE` for `ℚ(√−3)`: the same chain with `χ₋₃`; `ChiL` is written for `χ₋₄` (the partial sums of `χ₋₃` are
   also `0` or `1`, so the positivity argument is the same), and the far pairing of the `ℚ(√−3)` form is not built.
 - `ExplicitFormulaChi` itself: no longer needed by the route; still not in Lean.
+
+## Sealed (2026-11-16, Tom: "Yes, seal it")
+
+One pass for the route, `scripts/seal_whole.py seal` with every unsealed file of its closure: `CrossSmooth`, `FarPairing`,
+`FarPairingDoor`, `PositivityDoor`, `MultiplierCover`, `PieceTransform`, `PhotonFreeDoor`, `KFarPairing`
+(`Vendor/Whole/Nov15/`) and `ChiL`, `QiDoor`, `QiCriterion` (`Vendor/Whole/Nov16/`). `lake build Vendor` passes; the axiom
+check reads 110 whole-file modules, 2,207 theorems, none outside the standard axioms. The doors now in the build:
+`RH.QiCriterion.weilCriterionK` (no input), `riemannHypothesis_of_pfLevelK` (input: `PFLevelK` at every level),
+`riemannHypothesis_of_pfLevelK_ge_four` (input: `PFLevelK n` for `n ≥ 4`); with them the `ζ` doors of the same files
+(`riemannHypothesis_of_statPos`, `riemannHypothesis_of_photonFreePos`, `exists_photonFree_window_neg_of_offLine`, the
+far-pairing door). Held: `QiLevelSix` (it imports `Cover5`, and the level-4 and level-5 certificate chunks that `Cover` and
+`Cover5` import are not modules of the build).
