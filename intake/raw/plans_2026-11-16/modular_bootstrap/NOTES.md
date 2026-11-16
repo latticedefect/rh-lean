@@ -14,6 +14,8 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
+* `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 7 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
+  step 3 → 4 written out (§4f).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
   `RH.Bootstrap.Kerr` (15 theorems, one door and its equivalence): every Euler factor as a Kerr black hole, the
@@ -402,6 +404,39 @@ registered proposal with no result; not touched.
 **Open input now:** at each step `n ≥ 3` that no other certificate takes, `ε`-certificates (far parts bounded below by
 one constant) at the critical levels in `[max(n, 7/2), n + 1]` only. The first is the step `3 → 4` with
 `y* ∈ [7/2, 4]`. Still at least RH-strength taken over all steps; no certificate was produced.
+
+## 4f. The step 3 → 4: Wilson loops of 2 and 3, and the flip (`StepThree.lean`, `RH.Bootstrap.StepThree`)
+
+Tom: "I think is just the wilson loop under 3"; "and some flipping I guess".
+
+**Looked up:** sealed `RH.Sections.loopKernel`, `Ex_loops`, `Ex_eq_archKernel_sub_loopKernel`, `pfLevel_of_loop_completion`
+(from `plans_2026-11-15/wilson_cycles/`); sealed `RH.HornWick.Wick.contKernel`, `flipKernel = (π/2)/cosh(πτ)`,
+`weilForm_wick`, `flipForm_nonneg`; sealed `RH.ZQSwitch.MagicMap.flip_decouple`, `flip_decouple_three`, `flip_pairing`;
+vendored `RH.HornWick.Arch.archKernel_split`; receipt `2026-11-01_widen_budget` (level gaps `λ(2) = 0.547`,
+`λ(3) = 9.451e−4`, "far smaller beyond"; `λ(4)` not converged there). `StepThree.lean`: 7 theorems, `lake env lean` exit 0,
+standard axioms (`StepThree.out`), on the sealed `Vendor.Whole.Nov16.Bootstrap`.
+
+* **[Lean]** `primes_low`, `Ex_low`, `Ex_eq_three`: at every level `3 ≤ y < 5` the certificate kernel is one function,
+  `archKernel τ + log 2 · (2 − e₂)/(3 − e₂) + log 3 · (2 − e₃)/(4 − e₃)`, `e_p = 2√p cos(τ log p)`: two primes, the Kerr
+  black holes of rungs 3 and 4 (the prime 3 is the photon rung). The steps `3 → 4` and `4 → 5` have their critical
+  levels in this range.
+* **[Lean]** `Ex_low_wick`: `Ex y τ = contKernel τ − flipKernel τ − 2 · loopKernel 3 τ` there: the continuous kernel,
+  minus the flip, minus the Wilson loops of the primes up to 3. This is the sentence above as an identity.
+* **[Lean]** `flip_decouple_four`: on photon-free windows of level 4 the flip pairing is at most `(2 log 4/20)‖g‖²`
+  (about `0.139‖g‖²`), with photon multiple `c = 1/5`. With the sealed level-3 bound `(2 log 3/25)‖g‖²` (about `0.088`)
+  and the receipt's gap `λ(3) = 9.451e−4`: the flip's bound is about a hundred times the level gap, so the flip cannot
+  be dropped by its bound at these levels; it has to stay in the kernel (it is inside `Ex` through `archKernel`).
+  **[reading]** for the comparison: the bound is from Lean, the gap from the receipt.
+* **[Lean]** doors for the step: **`pfLevel_four_of_wilson_loops`**: weights on the loops of 2 beyond the level
+  (`(k + 3) log 2`: the powers 8, 16, …) and of 3 (`(k + 2) log 3`: 9, 27, …), any signs, and a multiple of the photon
+  kernel, with `Ex 3 τ + Σ a_k cos((k + 3)τ log 2) + Σ b_k cos((k + 2)τ log 3) + c · photonK(log 4, τ) ≥ 0` on `τ > 0`,
+  give `PFLevel 4`; **`widen_three_of_wilson_loops`**: the same gives the widening step at `n = 3`, the first instance
+  of the open `RH.Stitch.TransferStep.widen_core_ge_three`.
+
+**Open input:** finitely many weights `a_k`, `b_k` and one `c` making that one explicit function of `τ` nonnegative.
+Whether such weights exist with loop frequencies only is not known here: no run was made. The earlier certificate runs
+(§4d list) used free far frequencies; `2026-11-16_band_level_four` (another session's) attacks the same step by the band
+certificate.
 
 ## 5. The paper in Lean: what is converted, what is not
 
