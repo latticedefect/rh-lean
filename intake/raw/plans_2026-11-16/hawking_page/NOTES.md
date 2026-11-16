@@ -4,12 +4,12 @@ Tom: the link `https://hexagonmath.org/2611.00175v1`; "since our RH is based on 
 to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are missing the so what"; "the operator is here";
 "don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving"; "Primes as a trace", "d-1/2?";
 "tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued"; "Yes, glue them"; "what are you missing
-from the paper or in the lean"; "s7 = e8"; "E₈ lattice letters".
+from the paper or in the lean"; "s7 = e8"; "E₈ lattice letters"; "Prove all shells".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 93 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 102 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
@@ -493,9 +493,26 @@ sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the thr
 
 * **[Lean]** `e8_glue_counts_one … six`: this holds on the first six shells (`decide`). Shell 1: `240 = 24 + 24 + 192`: the
   roots of the two `D₄` and `3 · 8 · 8` glue vectors. Shell 2: `2160 = 48 + 576 + 1536`.
-* The general statement is the theta identity `Θ_{E₈} = Θ_{D₄}² + 3 Θ_{D₄+v}²` (equivalently
-  `E₄ = ½(θ₂⁸ + θ₃⁸ + θ₄⁸)`); it is **not proved here** and I did not find it in the record. The `3` is the three glue
-  classes (vector and the two spinors): the triality of `D₄`.
+* **All shells at once.** Tom: "Prove all shells". The record already defines the theta function of `E₈` in Jacobi form,
+  `thetaE8 t = ½(θ₃⁸ + θ₄⁸ + θ₂⁸)` (Mathlib's `evenKernel 0`, `cosKernel half`, `evenKernel half`), and proves it is the sum over
+  the lattice (`RH.E8Absorption.hasSum_E8ind`, `theta_E8_eq_jacobi`, in the definitions bundle). On that:
+  - **[Lean]** `hasSum_D4`: the vectors of `ℤ⁴` with even coordinate sum (`D₄`) have theta function
+    `thD4 = ½(θ₃⁴ + θ₄⁴)`; `hasSum_V`: the vector coset (odd sum) has `thV = ½(θ₃⁴ − θ₄⁴)`; `hasSum_S`: each of the two
+    spinor cosets (half-integer vectors, by the parity of the sum) has `thS = ½θ₂⁴` (with the record's `hasSum_pi_prod`,
+    `hasSum_th2/3/4`, `hasSum_th2_alt`). `z4_split`: `θ₃⁴ = thD4 + thV` and the twisted `θ₄⁴ = thD4 − thV`.
+  - **[Lean]** `e8_glue_all_shells`: **for every `t > 0`,
+    `Σ_{v ∈ E₈} e^{−πt·vᵀE₈v} = thD4(t)² + thV(t)² + thS(t)² + thS(t)²`**: the pairs from `D₄ × D₄` and the pairs of each of
+    the three glue classes with itself. `hasSum_E8_glue` is the same as a sum over the coordinate model. This is the
+    gluing on every shell at once, as an identity of theta functions; it is not a statement about one shell count.
+  - **[Lean]** `e8_glue_triality`: if the three glue classes have one theta function (`thV t = thS t`), then
+    `Θ_{E₈} = thD4² + 3·thV²`, the form whose shell counts are the displayed `192 = 3 · 64` identity.
+  - **Not proved: triality**, `thV = thS`, i.e. Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴`. It is in the record as `jacobi_identity :
+    H₂ + H₄ = H₃` of the SpherePacking port (`intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/
+    ModularForms/JacobiTheta.lean`, line 1044), which is not in the build and is stated for functions of `τ`, not for
+    Mathlib's kernels at `t`. Using it needs that module compiled at the pin and a bridge `H₂, H₃, H₄ ↔ evenKernel,
+    cosKernel`; not started (a port needs Tom's word). So the displayed count identity with `192` is proved on six shells and,
+    for all shells, with the two spinor classes kept separate from the vector class.
+  - Also not done: passing from the identity of theta functions to each shell count (uniqueness of the coefficients).
 * So the pairing that failed for sphere letters in §5b ("pairs in the same class, with the twisted sector") is exactly
   right for lattice letters: the first sum is the untwisted-with-untwisted pairs, the second is the glue classes.
 
@@ -515,7 +532,8 @@ sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the thr
   the lattice's spectral zeta is rung 4 (here). No map between the two sets of letters is written.
 * The lattice letter function's own Hagedorn point (`Θ − 1 = 1`) against the rungs is not tested: it needs a registered
   run (a root of a theta series), not a by-hand number.
-* The gluing identity for all shells, and the parity split for all norms.
+* Triality (Jacobi's identity) at the pin, the passage from theta functions to shell counts, and the parity split of the
+  Jacobi counts for all norms.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -557,12 +575,12 @@ sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the thr
 * The three saddles against the rung's two horizons and corner, and the free action against floor − flips, are readings (§3).
 * The glued letter function with its Hagedorn point at rung 8 is not found; three candidates fail (§5b); the six-form's
   letters are not worked out.
-* §5 and §5b tested sphere/field letters on `S⁷`; §5c replaces that with the lattice letters. The `E₈` gluing identity is
-  checked on six shells only.
+* §5 and §5b tested sphere/field letters on `S⁷`; §5c replaces that with the lattice letters. The `E₈` gluing is proved for all
+  shells as an identity of theta functions with the four classes; the form with `3 ×` needs triality, not proved.
 * The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3 of the paper (its
   Hagedorn values `0.381966`, `0.145898` against the golden rung) is not tested; the file is not on the map
   (`dag/intake_graph.jsonl`), `scripts/dupscan.py` has not been run on it, and the by-hand numbers in §5 and §5b have no receipt.
-* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 93` (label written by hand, not generated), waiting for Tom's word.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 102` (label written by hand, not generated), waiting for Tom's word.
 
 ## 8. Record searched
 

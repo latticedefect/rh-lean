@@ -1075,4 +1075,115 @@ theorem twist_zeros_on_hagedorn_line (w : ℂ) (h : (4 : ℂ) ^ (1 - w) = 1) : w
   simp at h0
   linarith
 
+/-! ## `E₈` is two copies of `D₄` glued: all shells at once -/
+
+section
+open Real HurwitzZeta RH.E8Absorption
+
+/-- The Gaussian weight of a vector of `ℤ⁴`. -/
+noncomputable def w4 (t : ℝ) (n : Fin 4 → ℤ) : ℝ := rexp (-π * (∑ i, ((n i : ℤ) : ℝ) ^ 2) * t)
+
+/-- The Gaussian weight of a vector of `(ℤ + ½)⁴`. -/
+noncomputable def w4h (t : ℝ) (n : Fin 4 → ℤ) : ℝ := rexp (-π * (∑ i, (((n i : ℤ) : ℝ) + 1 / 2) ^ 2) * t)
+
+lemma w4_prod (t : ℝ) (n : Fin 4 → ℤ) : w4 t n = ∏ i, rexp (-π * ((n i : ℤ) : ℝ) ^ 2 * t) := by
+  unfold w4; rw [← Real.exp_sum]; congr 1; rw [Finset.mul_sum, Finset.sum_mul]
+
+lemma w4h_prod (t : ℝ) (n : Fin 4 → ℤ) : w4h t n = ∏ i, rexp (-π * (((n i : ℤ) : ℝ) + 1 / 2) ^ 2 * t) := by
+  unfold w4h; rw [← Real.exp_sum]; congr 1; rw [Finset.mul_sum, Finset.sum_mul]
+
+/-- The theta function of `D₄`: `½(θ₃⁴ + θ₄⁴)`, untwisted plus twisted. -/
+noncomputable def thD4 (t : ℝ) : ℝ := (1 / 2) * (evenKernel 0 t ^ 4 + cosKernel half t ^ 4)
+
+/-- The theta function of the vector coset of `D₄`: `½(θ₃⁴ − θ₄⁴)`, untwisted minus twisted. -/
+noncomputable def thV (t : ℝ) : ℝ := (1 / 2) * (evenKernel 0 t ^ 4 - cosKernel half t ^ 4)
+
+/-- The theta function of each spinor coset of `D₄`: `½ θ₂⁴`. -/
+noncomputable def thS (t : ℝ) : ℝ := (1 / 2) * evenKernel half t ^ 4
+
+/-- `D₄` (the vectors of `ℤ⁴` with even coordinate sum) has theta function `½(θ₃⁴ + θ₄⁴)`. -/
+theorem hasSum_D4 {t : ℝ} (ht : 0 < t) :
+    HasSum (fun n : Fin 4 → ℤ => if (∑ i, n i) % 2 = 0 then w4 t n else 0) (thD4 t) := by
+  have hA := hasSum_pi_prod 4 _ (summ3 ht)
+  have hA' := hasSum_pi_prod 4 _ (summ4 ht)
+  rw [(hasSum_th3 ht).tsum_eq] at hA
+  rw [(hasSum_th4 ht).tsum_eq] at hA'
+  refine ((hA.add hA').mul_left (1 / 2)).congr_fun fun n => ?_
+  simp only [w4_prod, Finset.prod_mul_distrib, prod_negOne_zpow]
+  rw [negOne_zpow_eq]
+  by_cases h : (∑ i, n i) % 2 = 0
+  · simp only [if_pos h]; ring
+  · simp only [if_neg h]; ring
+
+/-- The vector coset (odd coordinate sum) has theta function `½(θ₃⁴ − θ₄⁴)`. -/
+theorem hasSum_V {t : ℝ} (ht : 0 < t) :
+    HasSum (fun n : Fin 4 → ℤ => if (∑ i, n i) % 2 = 0 then 0 else w4 t n) (thV t) := by
+  have hA := hasSum_pi_prod 4 _ (summ3 ht)
+  have hA' := hasSum_pi_prod 4 _ (summ4 ht)
+  rw [(hasSum_th3 ht).tsum_eq] at hA
+  rw [(hasSum_th4 ht).tsum_eq] at hA'
+  refine ((hA.sub hA').mul_left (1 / 2)).congr_fun fun n => ?_
+  simp only [w4_prod, Finset.prod_mul_distrib, prod_negOne_zpow]
+  rw [negOne_zpow_eq]
+  by_cases h : (∑ i, n i) % 2 = 0
+  · simp only [if_pos h]; ring
+  · simp only [if_neg h]; ring
+
+/-- Each of the two spinor cosets (half-integer vectors, by the parity of the sum) has theta function `½ θ₂⁴`. -/
+theorem hasSum_S {t : ℝ} (ht : 0 < t) :
+    HasSum (fun n : Fin 4 → ℤ => if (∑ i, n i) % 2 = 0 then w4h t n else 0) (thS t) ∧
+      HasSum (fun n : Fin 4 → ℤ => if (∑ i, n i) % 2 = 0 then 0 else w4h t n) (thS t) := by
+  have hB := hasSum_pi_prod 4 _ (summ2 ht)
+  have hB' := hasSum_pi_prod 4 _ (summ2' ht)
+  rw [(hasSum_th2 ht).tsum_eq] at hB
+  rw [(hasSum_th2_alt ht).tsum_eq] at hB'
+  have hv : (1 / 2 : ℝ) * (evenKernel half t ^ 4 + 0 ^ 4) = thS t := by unfold thS; ring
+  have hv' : (1 / 2 : ℝ) * (evenKernel half t ^ 4 - 0 ^ 4) = thS t := by unfold thS; ring
+  refine ⟨?_, ?_⟩
+  · rw [← hv]
+    refine ((hB.add hB').mul_left (1 / 2)).congr_fun fun n => ?_
+    simp only [w4h_prod, Finset.prod_mul_distrib, prod_negOne_zpow]
+    rw [negOne_zpow_eq]
+    by_cases h : (∑ i, n i) % 2 = 0
+    · simp only [if_pos h]; ring
+    · simp only [if_neg h]; ring
+  · rw [← hv']
+    refine ((hB.sub hB').mul_left (1 / 2)).congr_fun fun n => ?_
+    simp only [w4h_prod, Finset.prod_mul_distrib, prod_negOne_zpow]
+    rw [negOne_zpow_eq]
+    by_cases h : (∑ i, n i) % 2 = 0
+    · simp only [if_pos h]; ring
+    · simp only [if_neg h]; ring
+
+/-- **`E₈` is two copies of `D₄` glued, on every shell at once**: for every `t > 0`,
+`Σ_{v ∈ E₈} e^{−πt·vᵀE₈v} = Θ_{D₄}(t)² + Θ_{D₄+v}(t)² + Θ_{D₄+s}(t)² + Θ_{D₄+c}(t)²`: the pairs from `D₄ × D₄` and the pairs
+from each of the three glue classes with itself. (`thS` is the theta function of each spinor class.) -/
+theorem e8_glue_all_shells {t : ℝ} (ht : 0 < t) :
+    1 + thetaP Qz t = thD4 t ^ 2 + thV t ^ 2 + thS t ^ 2 + thS t ^ 2 := by
+  rw [theta_E8_eq_jacobi ht]
+  unfold thetaE8 thD4 thV thS
+  ring
+
+/-- The same as a sum over the lattice in the coordinate model. -/
+theorem hasSum_E8_glue {t : ℝ} (ht : 0 < t) :
+    HasSum (E8ind t) (thD4 t ^ 2 + thV t ^ 2 + thS t ^ 2 + thS t ^ 2) := by
+  have h := hasSum_E8ind ht
+  have e : thetaE8 t = thD4 t ^ 2 + thV t ^ 2 + thS t ^ 2 + thS t ^ 2 := by
+    unfold thetaE8 thD4 thV thS; ring
+  rwa [e] at h
+
+/-- With triality (the three glue classes have one theta function, `Θ_{D₄+v} = Θ_{D₄+s}`: Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴`),
+the gluing is `Θ_{E₈} = Θ_{D₄}² + 3 Θ_{D₄+v}²`, the form whose shell counts are `240σ₃(n) = Σ r₀r₀ + 192 Σ σσ`. -/
+theorem e8_glue_triality {t : ℝ} (ht : 0 < t) (htri : thV t = thS t) :
+    1 + thetaP Qz t = thD4 t ^ 2 + 3 * thV t ^ 2 := by
+  rw [e8_glue_all_shells ht, ← htri]; ring
+
+/-- **`ℤ⁴` is `D₄` and its vector coset**: `θ₃⁴ = Θ_{D₄} + Θ_{D₄+v}`, and the twisted sum is their difference,
+`θ₄⁴ = Θ_{D₄} − Θ_{D₄+v}`. -/
+theorem z4_split (t : ℝ) :
+    evenKernel 0 t ^ 4 = thD4 t + thV t ∧ cosKernel half t ^ 4 = thD4 t - thV t := by
+  unfold thD4 thV; constructor <;> ring
+
+end
+
 end RH.HawkingPage
