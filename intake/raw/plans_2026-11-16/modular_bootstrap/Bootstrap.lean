@@ -1,9 +1,7 @@
 /-
 `RH.Bootstrap` — hexagon:2611.00174v1, "The spinless modular bootstrap at large central charge", read against the
-level-certificate route (the sealed `RH.Hammer.WeilCohnElkies`).  Intake, not built.  Notes: `NOTES.md` beside this file;
-the paper written out: `paper/`.
+level-certificate route (`RH.Hammer.WeilCohnElkies`).
 
-The paper's own statements are in `Paper.lean` (Mathlib only).  Here, on sealed statements:
 Part 1: the paper's class of functionals (its Definition 2.5: defined by what a functional does, not by how it is built)
 for the level kernel: a far completion, its door, the certificates it contains, its half-mass condition and its
 complementary slackness.
@@ -252,7 +250,7 @@ end RH.Bootstrap
 
 /-! ## Part 3 — the cosine transform of a function supported in a window is entire
 
-The record already has the fact: the sealed `RH.ConnesVSQuad.Wire.differentiable_ftOn01` (the transform on `(0, 1]` of a
+The fact is `RH.ConnesVSQuad.Wire.differentiable_ftOn01` (the transform on `(0, 1]` of a
 square-integrable function is differentiable on all of `ℂ`).  Here it is moved to a window `[−A, A]` by an affine change
 of variable, and the identity theorem gives: a cosine transform that vanishes almost everywhere on a ray vanishes. -/
 
@@ -283,7 +281,7 @@ lemma memLp_pull {A : ℝ} (hA : 0 < A) {gs : ℝ → ℝ} (hgs : MemLp gs 2 vol
   refine hi2.integrableOn.congr (ae_of_all _ fun t => ?_)
   simp [pull, sq_abs]
 
-/-- The exponential transform over `[−A, A]`, written through the sealed transform on `(0, 1]`. -/
+/-- The exponential transform over `[−A, A]`, written through the transform on `(0, 1]`. -/
 noncomputable def expT (A : ℝ) (gs : ℝ → ℝ) (z : ℂ) : ℂ :=
   (2 * A : ℂ) * (Complex.exp (Complex.I * z * A) * ftOn01 (pull A gs) (2 * A * z))
 
@@ -983,9 +981,9 @@ theorem riemannHypothesis_of_approx_far_at_critical
 
 end RH.Bootstrap.NullWire
 
-/-! ## Part 6 — the record's duality is the fold of the paper's slits
+/-! ## Part 6 — the Hawking–Page duality is the fold of the paper's slits
 
-The sealed `RH.HawkingPage.kw_duality` (`t ↦ (t + 1)/(t − 1)`, `sinh τ · sinh τ* = 1`) and `dualRung` are the fold
+`RH.HawkingPage.kw_duality` (`t ↦ (t + 1)/(t − 1)`, `sinh τ · sinh τ* = 1`) and `dualRung` are the fold
 `z ↦ (z + 1)/(z − 1)` of the paper's uniformizing map (its Lemma 6.3), with `z = t = √(D − 1)`: a rung and its dual
 are the two lips of one point of the slit, the position on the slit is the product of their Boltzmann variables, and
 the self-dual rung `D = 4 + 2√2` is the tip, where `sinh τ = 1` and `e^{−2πx₁*} = 3 − 2√2`. -/
@@ -1071,7 +1069,7 @@ theorem yRung_selfDual_sq :
 /-! ### The Frobenius swap at 2, the reflection, and the Euler factors of `Ex`
 
 In `α = z − 1` the fold is `α ↦ 2/α`; with `α = 2^(D/4)` it is the reflection `D ↦ 4 − D`, which carries rung
-definiteness (sealed `rungDefinite_reflect`), where the same fold read in `t = √(D − 1)` does not (sealed
+definiteness (`rungDefinite_reflect`), where the same fold read in `t = √(D − 1)` does not (
 `duality_preserving_refutes_rh`).  The term of each prime in the Euler-completed kernel `Ex` is a Poisson kernel
 whose values run from the Boltzmann variable of rung `p + 1` to the dual of `√p`; at `p = 2` these are the paper's
 two tips `e^{∓2πx₁*} = 3 ∓ 2√2`. -/
@@ -1188,7 +1186,7 @@ theorem poissonK_two_gap (θ : ℝ) :
 
 /-! ### Each prime of `Ex` is an inverse Ward factor on the critical line
 
-With the sealed `heckePoly a p s = 1 − a p^{−s} + p p^{−2s}`, `photonPoly p = heckePoly (p + 1) p` and
+With `heckePoly a p s = 1 − a p^{−s} + p p^{−2s}`, `photonPoly p = heckePoly (p + 1) p` and
 `ward a p = photonPoly p / heckePoly a p`: at `s = ½ + iτ` the term of the prime `p` in `Ex` is
 `1 − poissonK(1/√p, τ log p) = 1/ward 2 p s`. -/
 
@@ -1276,10 +1274,10 @@ end RH.Bootstrap.Duality
 
 /-! ## Part 7 — every Euler factor of `Ex` is a Kerr black hole; the spectral curve is the duality
 
-The sealed `RH.KerrComplexTime` makes rung `D` a Kerr black hole with `M = D/4`, `a = √(D − 1)/2`, horizons `r₋ = ½`,
+`RH.KerrComplexTime` makes rung `D` a Kerr black hole with `M = D/4`, `a = √(D − 1)/2`, horizons `r₋ = ½`,
 `r₊ = (D − 1)/2`.  The Poisson kernel at radius `a/r₊` of any Kerr black hole is `√(M² − a²)/(M − a cos θ)`; at rung
 `p + 1` the radius is `1/√p`, so the term of the prime `p` in the certificate kernel is
-`(r₋ − a cos θ)/(M − a cos θ)`.  The paper's spectral curve `cosh 2πp + cosh 2πb = 2` is the sealed relation
+`(r₋ − a cos θ)/(M − a cos θ)`.  The paper's spectral curve `cosh 2πp + cosh 2πb = 2` is the relation
 `sinh τ · sinh τ* = 1` of `kw_duality`. -/
 
 namespace RH.Bootstrap.Kerr
@@ -1331,7 +1329,7 @@ theorem kerr_term_neg_iff {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
     exact Or.inr ⟨by linarith, hden⟩
 
 /-- **The Poisson kernel in surface gravity and angular velocity**: `poissonK = κ₊/(1/(2r₊) − Ω₊ cos θ)`, where
-`1/(2r₊)` is the modulus of the complex surface gravity `κ₊ + iΩ₊` (sealed `kappa_sq_add_omega_sq`). -/
+`1/(2r₊)` is the modulus of the complex surface gravity `κ₊ + iΩ₊` (`kappa_sq_add_omega_sq`). -/
 theorem kerr_poisson_kappa {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
     poissonK (a / RH.KerrComplexTime.rp M a) θ
       = RH.KerrComplexTime.kp M a
@@ -1429,9 +1427,9 @@ theorem poissonK_two_btz : poissonK (1 / Real.sqrt 2) (Real.pi / 4) = 1 := by
     show 3 - 2 * Real.sqrt 2 * (Real.sqrt 2 / 2) = 1 by linear_combination (-1 : ℝ) * hs]
   norm_num
 
-/-- **The paper's spectral curve is the record's duality.** For `t > 1` with dual `t* = (t + 1)/(t − 1)`, put
+/-- **The paper's spectral curve is the Hawking–Page duality.** For `t > 1` with dual `t* = (t + 1)/(t − 1)`, put
 `u = e^{2πb} = (t − 1)/(t(t + 1)) = 1/(t t*)` and `v = e^{2πp} = −(t + 1)/(t(t − 1)) = −t*/t`.  Then
-`(u + 1/u)/2 + (v + 1/v)/2 = 2 · sinh τ · sinh τ*`, which is `2` by the sealed `kw_duality`: the curve (4.13),
+`(u + 1/u)/2 + (v + 1/v)/2 = 2 · sinh τ · sinh τ*`, which is `2` by `kw_duality`: the curve (4.13),
 `cosh 2πp + cosh 2πb = 2`. -/
 theorem spectral_curve_kw (t : ℝ) (ht : 1 < t) :
     ((t - 1) / (t * (t + 1)) + ((t - 1) / (t * (t + 1)))⁻¹) / 2
@@ -1451,7 +1449,7 @@ theorem spectral_curve_kw (t : ℝ) (ht : 1 < t) :
 
 /-! ### The door: every zero in the gap between the slits
 
-The sealed `RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound` at `ℓ = 2`, in the paper's coordinate: at a point `ρ`
+`RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound` at `ℓ = 2`, in the paper's coordinate: at a point `ρ`
 the uniformizing variable of the place 2 is `e^{−2πb} = 3 − (2^ρ + 2^{1−ρ})`; the gap between the tips is
 `e^{−2πx₁*} ≤ e^{−2πb} ≤ e^{2πx₁*}` on the real axis, `2πx₁* = 2 arcsinh 1`. -/
 
@@ -1570,10 +1568,10 @@ theorem riemannHypothesis_of_zeros_in_kerr_range
 
 end RH.Bootstrap.Kerr
 
-/-! ## Part 8 — the held certificates applied: one step at a time, from level 3
+/-! ## Part 8 — the band certificate applied: one step at a time, from level 3
 
-The record holds photon-free positivity on the whole band `(1, 7/2]` (sealed `pfLevel_of_le_seven_halves`) and the
-step `PFLevel n → PFLevel (n + 1)` is what is open from `n = 3` (sealed `widen_core_iff`).  Here the critical-pair
+Photon-free positivity holds on the whole band `(1, 7/2]` (`pfLevel_of_le_seven_halves`) and the
+step `PFLevel n → PFLevel (n + 1)` is what is open from `n = 3` (`widen_core_iff`).  Here the critical-pair
 certificates are one more way to take a step: at a step `n` where `PFLevel n` holds, either the next level is had by
 any other means, or the step's critical pairs carry approximate far completions.  With the band certificate a
 critical pair of any step `n ≥ 3` has `y* ≥ 7/2`. -/
@@ -1616,9 +1614,9 @@ theorem critical_ge_seven_halves {n : ℕ} (hn : 3 ≤ n) {ystar : ℝ} (hle : (
   exact RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves (by norm_num) le_rfl g hg hgM
 
 /-- **The door, one step at a time.** Suppose that for every `n ≥ 3` with `PFLevel n` either `PFLevel (n + 1)` holds
-(by any of the record's step certificates), or every critical level `y* ∈ [n, n + 1]` of `W_n`, necessarily
+(by any step certificate), or every critical level `y* ∈ [n, n + 1]` of `W_n`, necessarily
 `y* ≥ 7/2`, carries approximate far completions.  Then the Riemann hypothesis holds.  The levels up to `7/2` are the
-sealed band certificate. -/
+band certificate `pfLevel_of_le_seven_halves`. -/
 theorem riemannHypothesis_of_steps_or_critical
     (H : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
       RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) ∨
@@ -1650,7 +1648,7 @@ theorem riemannHypothesis_of_steps_or_critical
       exact_mod_cast hstep
   exact RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four fun n hn => all n (by omega)
 
-/-- **The same door with the record's photon certificates as the other option**: at each step `n ≥ 3` with
+/-- **The same door with a photon certificate as the other option**: at each step `n ≥ 3` with
 `PFLevel n`, either a photon certificate `WeilMagicP (n + 1)` at the next level, or approximate far completions at the
 step's critical pairs (`y* ≥ 7/2`). -/
 theorem riemannHypothesis_of_magicP_or_critical
