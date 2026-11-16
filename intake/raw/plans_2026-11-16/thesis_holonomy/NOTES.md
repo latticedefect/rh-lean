@@ -3,7 +3,8 @@
 Tom: "look in the new physics repo and the commits the other agent has been doing on the thesis final on the same
 material", then "find other angles for the RH proof".
 
-Tags: **[Lean]** = a theorem of `HorizonWindow.lean`, `BrandtSeries.lean` or `LightCone.lean` in this folder (name given), **[sealed]** = a statement in the build,
+Tags: **[Lean]** = a theorem of `HorizonWindow.lean`, `BrandtSeries.lean`, `LightCone.lean` or `LetterConvergence.lean` in this
+folder (name given), **[sealed]** = a statement in the build,
 **[thesis]** = stated in the other repository's chapter with its own tag there, **[by hand]** = worked here, not in Lean,
 **[reading]** = an interpretation, not tested.
 
@@ -358,6 +359,89 @@ approximants, at each level where its hypothesis holds. The light-cone covering 
 one frame to all, and the invariance it rests on is what the zeros of `ζ` do not have. The open inputs are unchanged:
 H2, H3 and `hconv` for the route through Theorem 6.1.
 
+### 3.4 The convergence candidate: Fact 6.4 and the prolate approximant (`LetterConvergence.lean`)
+
+Tom: "Yes, Fact 6.4"; "you had a convergence candidate that was more promosing".
+
+`LetterConvergence.lean`: namespace `RH.Letter`, 12 theorems, no `sorry`, standard axioms (`lake env lean`, every
+theorem's axioms printed); intake, not built. It imports the sealed `RH.ConnesVS.theorem_6_1`,
+`RH.Hurwitz.hurwitz_ne_zero`, `RH.Thesis.Xi.xi_zero_iff`, `RH.Shot.riemannZeta_ne_zero_of_real`,
+`RH.FoldOrbits.rh_iff_strip`.
+
+The idea. The route through Theorem 6.1 has one input that is about a limit: `hconv`, the ground states' transforms
+converge to `Ξ` (`dag/STATE.md`, Connes–van Suijlekom row). The record's doors ask it on the whole half plane
+`Re s > ½`. The letter gives something to converge *through*: explicit functions `k_λ`, built from two prolate
+functions, whose transforms do converge to `Ξ` on the open strip `|Im z| < ½` (its Fact 6.4, stated there with a
+rate). Then `hconv` splits into two statements of different kinds:
+
+1. Fact 6.4: `k̂_λ → Ξ` on closed substrips. A statement about prolate and Hermite functions; no primes in it.
+2. Closeness: the ground state's transform at level `x` is close to `k̂_λ`, `λ = √x`, locally uniformly on the half
+   strip. This is where the primes are.
+
+The strip `|Im z| < ½` in the variable `z` is the critical strip `0 < Re s < 1` in `s = ½ + i z`; its half
+`½ < Re s < 1` is enough for the Hurwitz step, since `ξ(1 − s) = ξ(s)`.
+
+Stated, not proved (the paper's objects, in my formalisation; the paper states Facts 6.2 and 6.4 without proof and
+fixes `h_λ` only up to a scalar):
+
+* `Xi z = ξ(½ + i z)`; `scaleSum` (the map `ℰ(f)(u) = u^(1/2) Σ f(nu)`); `hRiemann u = (π/2) u² (2πu² − 3) e^(−πu²)`;
+  `kRiemann = ℰ(h)`; `mellinLine k z = ∫₀^∞ k(u) u^(iz) du/u`.
+* `Fact62`: `Ξ(t) = mellinLine kRiemann t` for real `t`.
+* `IsProlate lam χ f`: `f` supported in `[−lam, lam]`, even, continuous there, and reproduced up to `χ` by the Fourier
+  transform cut to the interval. `IsLetterApprox lam hl`: `hl` is a nonzero combination with vanishing integral of the
+  two such functions with the largest positive eigenvalues (the paper's `h_{0,λ}`, `h_{4,λ}`: the eigenvalue of
+  `h_{2m,λ}` has sign `(−1)^m`). `kLam`: `ℰ(h_λ)` on `[λ⁻¹, λ]`. `IsLetterTransform lam G`: `G` is the transform of
+  such a `k_λ` times a nonzero scalar. The scalar is my reading of "up to a multiplicative scalar".
+* `ConvergesOnSubstrips G`: `G lam → Ξ` uniformly on every closed substrip `a ≤ Im z ≤ b` of `|Im z| < ½`.
+  `LetterFact64`: there is a family of letter transforms that converges on substrips (Fact 6.4, first sentence).
+  `RateOnLines G`: on `Im z = α` the difference is at most `C λ^(−1/2−α)/(1 − 2α)` (second sentence). The rate is
+  stated and used by nothing: a constant for each line does not by itself give uniformity on a substrip.
+
+Proved:
+
+* **[Lean]** `xi_one_sub`: `ξ(1 − s) = ξ(s)`. `rh_of_xi_ne_zero_halfStrip`: if `ξ` has no zero with `½ < Re s < 1`, RH
+  (on the sealed `rh_iff_strip`, `xi_zero_iff`).
+* **[Lean]** `riemannHypothesis_of_half_strip_limit`: the Hurwitz step on the half strip. Functions differentiable and
+  without zeros on `½ < Re s < 1` that converge to `ξ` locally uniformly there give RH. On the sealed
+  `RH.Hurwitz.hurwitz_ne_zero` (any open connected set), with `ξ(3/4) ≠ 0` from the sealed
+  `riemannZeta_ne_zero_of_real`. The record's sealed door of this kind asks convergence on all of `Re s > ½`; this one
+  asks it only where Fact 6.4 gives it.
+* **[Lean]** `tendsto_half_strip`: uniform convergence on every closed substrip is locally uniform convergence on the
+  half strip. `tendsto_of_close`: functions close to a convergent family converge to its limit.
+  `tendsto_of_convergesOnSubstrips`: Fact 6.4 in the variable `s`, along any `lam k → ∞` (`Xi_rotate`:
+  `Ξ(−i(s − ½)) = ξ(s)`).
+* **[Lean]** `riemannHypothesis_of_fact64` (door): a family `G` that converges on substrips, and functions `F k`
+  differentiable and without zeros on the half strip with `F k − G (lam k) → 0` locally uniformly there, give RH.
+* **[Lean]** `ne_zero_of_real_zeros`: a function with only real zeros gives, in the variable `s`, a function without
+  zeros off the critical line.
+* **[Lean]** `riemannHypothesis_of_theorem61_and_fact64` (door): the same with `F k` the rescaled transforms of the
+  ground states of the sealed `theorem_6_1` at levels `k` (its hypotheses H1, H2, H3 at each level).
+
+What each door still needs.
+
+* `ConvergesOnSubstrips G` for a family of letter transforms: Fact 6.4. The paper states it and points to "the
+  classical estimates on the convergence of the prolate wave functions towards the Hermite–Weber function"; no proof
+  is in the paper. To prove it here: the prolate functions as objects (existence, the two top eigenvalues), the
+  convergence of `h_{0,λ}`, `h_{4,λ}` to `h₀`, `h₄`, and Fact 6.2. None of that is in Mathlib or the record.
+* `hclose`: the ground state's transform is close to `k̂_λ` on the half strip. The paper's own remaining step ("it
+  still remains to show that `k_λ` is a sufficiently good approximation of `θ_x`, `λ = √x`"); its evidence is
+  numerical (its reference [25] and Figure 1: the smallest eigenvalue falls like `1 − χ₂(λ)`).
+* H1, H2, H3 at each level (the lowest value simple with even eigenvector): the paper's other remaining step; the
+  record has the even bottom at level 2 and the odd sector bounds (`RH.DoorH3.*`), numerically true at every computed
+  level.
+* `hdiff`: the rescaled transform of the ground state is differentiable on the half strip. A hypothesis here; the
+  record's door gets it from `differentiable_ftOn01` for transforms of functions on `(0, 1]`.
+
+What is and is not gained. Under RH the door's hypotheses can be met trivially (take `F k = ξ`), so it is not empty,
+and all its content is in which functions are close. What the split gains is that the limit statement no longer
+mentions the ground states: `hconv` was "an eigenvector of a matrix built from primes converges to `Ξ`", and is now
+"that eigenvector is close to a function built from two prolate functions", with the passage to `Ξ` a separate
+statement with no primes. The record has two measurements that bear on closeness and were made for a different
+question: the door's form does not commute with a prolate operator (`2026-11-12_sturm_commutator`), and the door's
+states are prolate harmonics whose band rises with the level (`2026-11-12_prolate_harmonics`). Neither measured the
+distance between the ground state and `ℰ(h_λ)`. That distance, level by level, is the number this candidate turns on;
+it has not been computed here.
+
 ## 4. What in the thesis does not bear on RH
 
 By the log's summaries and the items read: the quartic coefficient `b` on isogeny graphs (items (xii), (xiv), (xv),
@@ -375,5 +459,7 @@ found level-specific (item (ix)).
   likeliest.
 * `compute/INDEX.md` and `dag/triage/` were not searched for earlier runs of these ideas.
 * No comparison door by door with `dag/ROUTES.md` §2.
-* §3: Connes's Fact 6.4 and the approximant `k_λ` are not in Lean; the paper's reference list, the rest of `Boost.lean` and
+* §3.4: Fact 6.4 and Fact 6.2 are stated, not proved; the distance between the ground state and `ℰ(h_λ)` has not been
+  computed (no run registered).
+* §3: the paper's reference list, the rest of `Boost.lean` and
   `LorentzGap.lean`, and `ym_gap/YM/Pert/Rigid/` were not read; the PDF Tom added is untracked and has no literature note.
