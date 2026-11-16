@@ -42,7 +42,9 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   4. When asked "is it wired", answer from Lean (the route's doors and what they apply), not from the pipeline's steps.
 - **Seal whole files (Tom 2026-11-15: "why can't we change the way we seal things", "Yes, switch").** An intake file is sealed as it
   is: `/usr/bin/python3 scripts/seal_whole.py seal <Stem> …` writes `Vendor/Whole/<date>/<Stem>.lean` (only its import lines are mapped
-  to the build's modules), builds with `lake build Vendor` and takes out what does not compile, saying why; then
+  to the build's modules; comment text holding a word `scripts/forbidden-scan.sh` reads is taken out, and such a word in the Lean
+  itself holds the file), builds with `lake build Vendor` and takes out what does not compile or declares a name the build already
+  has, saying why; then
   `scripts/seal_whole.py record` (ledger, backlog), `sh scripts/lock-update.sh` (the file's hash joins `statements.lock`) and
   `lake env lean scripts/whole_axioms.lean` (every theorem on the standard axioms). No statement is cut out, renamed or lifted.
   `scripts/routes.lean` reads the doors of these modules into `dag/ROUTES.md`. The per-statement pipeline

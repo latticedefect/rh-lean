@@ -84,6 +84,38 @@ def closure(m):   # every intake file reached from `m` through imports, `m` excl
         seen.append(y); todo += intake_imports(y, IDS)
     return seen
 
+def regions(line, depth):
+    """One line cut into (text, kind) pieces, kind in code / line (a -- comment) / open / close / comment (inside /- -/),
+    given the block-comment depth at its start; returns (pieces, depth at its end)."""
+    out = []; i = 0; n = len(line); buf = ''
+    def flush(k):
+        nonlocal buf
+        if buf: out.append((buf, k)); buf = ''
+    while i < n:
+        two = line[i:i + 2]
+        if depth == 0:
+            if two == '--':
+                flush('code'); out.append((line[i:], 'line')); break
+            if two == '/-':
+                flush('code'); j = i + 2
+                if j < n and line[j] in '-!': j += 1
+                out.append((line[i:j], 'open')); i = j; depth = 1; continue
+            if line[i] == '"':
+                j = i + 1
+                while j < n and line[j] != '"': j += 2 if line[j] == '\\' else 1
+                buf += line[i:j + 1]; i = j + 1; continue
+            buf += line[i]; i += 1
+        else:
+            if two == '/-': depth += 1; buf += two; i += 2; continue
+            if two == '-/':
+                depth -= 1; i += 2
+                if depth == 0: flush('comment'); out.append((two, 'close'))
+                else: buf += two
+                continue
+            buf += line[i]; i += 1
+    flush('comment' if depth else 'code')
+    return out, depth
+
 def lay_out(m, whole, ids):
     """The module text for intake module `m`, or (None, why)."""
     src = M[m]['src']; t = open(src, encoding='utf-8').read()
@@ -124,16 +156,22 @@ def lay_out(m, whole, ids):
         new = [i for i in r if i not in seen]; seen += new
         if first: new = [i for i in seen]; first = False   # the layout's imports go with the first import line
         out += ['import ' + i for i in new]
-    body = []
+    body = []; depth = 0; cut = 0
     for ln in out:
+        ps, d2 = regions(ln, depth)
         if FORBID.search(ln):
-            if re.match(r'^\s*--', ln): continue
-            return None, 'a word the forbidden scan reads, outside a comment line: ' + ln.strip()[:80]
-        body.append(ln)
+            # the scan reads comments too: comment text holding such a word is taken out (its delimiters stay); in the Lean it holds the file
+            if any(k == 'code' and FORBID.search(s) for s, k in ps) or not any(FORBID.search(s) for s, k in ps):
+                return None, 'a word the forbidden scan reads, in the Lean: ' + ln.strip()[:80]
+            new = ''.join(s for s, k in ps if k in ('code', 'open', 'close')).rstrip(); cut += 1
+            if new.strip(): body.append(new)
+        else: body.append(ln)
+        depth = d2
     commit = subprocess.run(['git', 'log', '-1', '--format=%h', '--', src], capture_output=True, text=True).stdout.strip()
     sha = hashlib.sha256(open(src, 'rb').read()).hexdigest()
     head = (f"-- VENDORED from {src}@{commit} (whole file, sealed as it is; source sha256 {sha}): only the import lines are mapped to the\n"
-            f"-- build's modules" + (f"; lines {M[m]['spans']} kept (the others are another sealed file's declarations)" if M[m]['spans'] else '') + ".\n"
+            f"-- build's modules" + (f"; lines {M[m]['spans']} kept (the others are another sealed file's declarations)" if M[m]['spans'] else '')
+            + (f"; the comment text of {cut} line(s) is taken out (it holds a word scripts/forbidden-scan.sh reads)" if cut else '') + ".\n"
             "-- Generator: scripts/seal_whole.py. Do not edit; regenerate.\n")
     return head + '\n'.join(body), None
 
@@ -144,6 +182,8 @@ def build():
     for mm in re.finditer(r'^✖ \[\d+/\d+\] Building (Vendor\.Whole\.\S+)', out, re.M):
         e = re.search(r'^error: ' + re.escape(path(mm.group(1))) + r':\d+:\d+: (.*)$', out, re.M)
         failed[mm.group(1)] = e.group(1)[:160] if e else 'did not compile'
+    for mm in re.finditer(r"import (Vendor\.Whole\.\S+) failed, environment already contains '([^']+)' from (\S+)", out):
+        failed[mm.group(1)] = f"declares {mm.group(2)}, which the build already has ({mm.group(3)})"   # seen at the root import
     if r.returncode == 0:   # every frozen statement and every vendored module in one environment, and the axioms
         r = subprocess.run(['lake', 'env', 'lean', 'scripts/whole_axioms.lean'], capture_output=True, text=True); out = r.stdout + r.stderr
         if r.returncode != 0:
@@ -173,7 +213,7 @@ if sys.argv[1] == 'seal':
         os.makedirs(os.path.dirname(path(mod)), exist_ok=True); open(path(mod), 'w', encoding='utf-8').write(text)
         whole[M[m]['src']] = mod; written[m] = mod; NEW.add(mod)
     print(f'{len(written)} modules written; not written: {held}', flush=True)
-    for it in range(12):
+    for it in range(60):
         rc, failed, out = build()
         if rc == 0: print('lake build Vendor: passes; ' + [l for l in out.split('\n') if 'whole-file modules:' in l][-1]); break
         if not failed: print('the build or the all-together check failed outside the modules of this run:'); print(out[-1500:]); break

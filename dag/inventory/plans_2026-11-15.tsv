@@ -129,6 +129,9 @@ SEALED	lemma	RH.OneSided.integrableOn_pow	one_sided_riesz/OneSidedDoor.lean	35	0
 SEALED	lemma	RH.OneSided.integral_pow	one_sided_riesz/OneSidedDoor.lean	43	0	ok
 SEALED	lemma	RH.OneSided.zetaReg_ne_zero_of_real	one_sided_riesz/OneSidedDoor.lean	69	0	ok
 SEALED	theorem	RH.OneSided.zetaReg_ne_zero_of_oneSided	one_sided_riesz/OneSidedDoor.lean	87	0	ok
+INTAKE	theorem	RH.OneSided.dilMult_self_ne_zero	one_sided_riesz/OneSidedFarDoor.lean	20	0	ok
+INTAKE	theorem	RH.OneSided.zeta_ne_zero_of_oneSided_far_self	one_sided_riesz/OneSidedFarDoor.lean	47	0	ok
+INTAKE	theorem	RH.OneSided.riemannHypothesis_of_oneSided_far	one_sided_riesz/OneSidedFarDoor.lean	82	0	ok
 SEALED	theorem	RH.OneSided.landau_core	one_sided_riesz/OneSidedGeneral.lean	21	0	ok
 SEALED	theorem	RH.OneSided.zetaReg_ne_zero_of_oneSided_general	one_sided_riesz/OneSidedGeneral.lean	134	0	ok
 SEALED	theorem	RH.OneSided.zetaReg_ne_zero_of_oneSided_inverse	one_sided_riesz/OneSidedGeneral.lean	190	0	ok

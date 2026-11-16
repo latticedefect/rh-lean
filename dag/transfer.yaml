@@ -29137,3 +29137,295 @@ transfers:
     node: whole:Vendor.Whole.Nov15.GoldenDoor
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.GoldenDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/bridge_port/ArgumentPrinciple.lean@fadf030c (whole file)"
+    node: whole:Vendor.Whole.Nov01.ArgumentPrinciple
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.ArgumentPrinciple by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/bostconnes/BCGNS.lean@19e73a2e (whole file)"
+    node: whole:Vendor.Whole.Nov01.BCGNS
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.BCGNS by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/bostconnes/BCPartition.lean@19e73a2e (whole file)"
+    node: whole:Vendor.Whole.Nov01.BCPartition
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.BCPartition by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/bostconnes/BCSpec.lean@19e73a2e (whole file)"
+    node: whole:Vendor.Whole.Nov01.BCSpec
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.BCSpec by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/debruijn/Connect.lean@69e63f27 (whole file)"
+    node: whole:Vendor.Whole.Nov01.Connect
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.Connect by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/debruijn/DeBruijnLadder.lean@69e63f27 (whole file)"
+    node: whole:Vendor.Whole.Nov01.DeBruijnLadder
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.DeBruijnLadder by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/packing/E8Theta.lean@3fa75e06 (whole file)"
+    node: whole:Vendor.Whole.Nov01.E8Theta
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.E8Theta by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/doors/door3/Gas_scratch.lean@eb68545b (whole file)"
+    node: whole:Vendor.Whole.Nov01.Gas_scratch
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.Gas_scratch by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/paths/KreinGuptaBleuler.lean@23fc8cd9 (whole file)"
+    node: whole:Vendor.Whole.Nov01.KreinGuptaBleuler
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.KreinGuptaBleuler by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-01/paths/SpecZCohomology.lean@e492729b (whole file)"
+    node: whole:Vendor.Whole.Nov01.SpecZCohomology
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov01.SpecZCohomology by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean@28098772 (whole file)"
+    node: whole:Vendor.Whole.Nov03.ArchSplit
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.ArchSplit by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/door_widen/DoorWiden.lean@e3e53fa6 (whole file)"
+    node: whole:Vendor.Whole.Nov03.DoorWiden
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.DoorWiden by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/fill/FillDeBruijn.lean@b377d839 (whole file)"
+    node: whole:Vendor.Whole.Nov03.FillDeBruijn
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.FillDeBruijn by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/fill/FillM3M7.lean@69f6bb62 (whole file)"
+    node: whole:Vendor.Whole.Nov03.FillM3M7
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.FillM3M7 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/stitches/Stitches.lean@41fad4c5 (whole file)"
+    node: whole:Vendor.Whole.Nov03.Stitches
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.Stitches by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean@d4515480 (whole file)"
+    node: whole:Vendor.Whole.Nov03.WidenPrime
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.WidenPrime by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-03/scan/check_feeds.lean@462d186d (whole file)"
+    node: whole:Vendor.Whole.Nov03.check_feeds
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov03.check_feeds by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-05/dimension_collapse/DimCascade.lean@e40c33bb (whole file)"
+    node: whole:Vendor.Whole.Nov05.DimCascade
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov05.DimCascade by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-05/line_count/EFBridge.lean@cb184f7e (whole file)"
+    node: whole:Vendor.Whole.Nov05.EFBridge
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov05.EFBridge by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/level_three/Cutoff.lean@50c78592 (whole file)"
+    node: whole:Vendor.Whole.Nov08.Cutoff
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.Cutoff by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/jacobian_specZ/Divisors.lean@e693acde (whole file)"
+    node: whole:Vendor.Whole.Nov08.Divisors
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.Divisors by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/doubling/Doubling.lean@9aa77e72 (whole file)"
+    node: whole:Vendor.Whole.Nov08.Doubling
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.Doubling by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/flip_temperature/FlipTemperature.lean@9deb741f (whole file)"
+    node: whole:Vendor.Whole.Nov08.FlipTemperature
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.FlipTemperature by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/jacobian_specZ/Orbits.lean@c1e6da4b (whole file)"
+    node: whole:Vendor.Whole.Nov08.Orbits
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.Orbits by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/thesis_gaps/PinningLemma.lean@72c6826b (whole file)"
+    node: whole:Vendor.Whole.Nov08.PinningLemma
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.PinningLemma by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/jacobian_specZ/ThetaOrbits.lean@c1e6da4b (whole file)"
+    node: whole:Vendor.Whole.Nov08.ThetaOrbits
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.ThetaOrbits by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/level_three/ZeroSquares.lean@da9afa08 (whole file)"
+    node: whole:Vendor.Whole.Nov08.ZeroSquares
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.ZeroSquares by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/p2_theta/Oscillator.lean@e1886351 (whole file)"
+    node: whole:Vendor.Whole.Nov12.Oscillator
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.Oscillator by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/p2_theta/PrimonGasLeeYang.lean@e1886351 (whole file)"
+    node: whole:Vendor.Whole.Nov12.PrimonGasLeeYang
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.PrimonGasLeeYang by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-10-30/window_doors/Lucas.lean@efba0524 (whole file)"
+    node: whole:Vendor.Whole.Oct30.Lucas
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Oct30.Lucas by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-10-30/ZetaPoleDoor.lean@eb6d700d (whole file)"
+    node: whole:Vendor.Whole.Oct30.ZetaPoleDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Oct30.ZetaPoleDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-10-31/connes_vansuijlekom/Finite.lean@c4b5a1f3 (whole file)"
+    node: whole:Vendor.Whole.Oct31.Finite
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Oct31.Finite by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/FourthMoment.lean@a0af13f0 (whole file)"
+    node: whole:Vendor.Whole.Oct31.FourthMoment
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Oct31.FourthMoment by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/Stitch.lean@a0af13f0 (whole file)"
+    node: whole:Vendor.Whole.Oct31.Stitch
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Oct31.Stitch by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/openai_knp/Dictionary.lean@2efa5b9b (whole file)"
+    node: whole:Vendor.Whole.Other.Dictionary
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Other.Dictionary by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/lattice_collab/pin/SethWindow.lean@a4423562 (whole file)"
+    node: whole:Vendor.Whole.Other.SethWindow
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Other.SethWindow by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/lattice_collab/pin/SethWindowArch.lean@76a6bb39 (whole file)"
+    node: whole:Vendor.Whole.Other.SethWindowArch
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Other.SethWindowArch by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/lattice_collab/pin/V265AtPin.lean@d3a8bdd5 (whole file)"
+    node: whole:Vendor.Whole.Other.V265AtPin
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Other.V265AtPin by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/lattice_collab/pin/V319AtPin.lean@eda6e1d7 (whole file)"
+    node: whole:Vendor.Whole.Other.V319AtPin
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Other.V319AtPin by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/lattice_collab/pin/V319ShellCount.lean@eda6e1d7 (whole file)"
+    node: whole:Vendor.Whole.Other.V319ShellCount
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Other.V319ShellCount by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean@ed83e6a3 (whole file)"
+    node: whole:Vendor.Whole.Nov07.Euler23
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.Euler23 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean@8ffc9165 (whole file)"
+    node: whole:Vendor.Whole.Nov07.GoldenRH
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.GoldenRH by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean@865be4ab (whole file)"
+    node: whole:Vendor.Whole.Nov07.GoldenStep
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.GoldenStep by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean@a1524942 (whole file)"
+    node: whole:Vendor.Whole.Nov07.Gross23
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.Gross23 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean@01ae4bfa (whole file)"
+    node: whole:Vendor.Whole.Nov07.GrossLattice
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.GrossLattice by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/brandt_joins/Joins.lean@f731d995 (whole file)"
+    node: whole:Vendor.Whole.Nov07.Joins
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.Joins by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean@14912453 (whole file)"
+    node: whole:Vendor.Whole.Nov07.MaximalLam0
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.MaximalLam0 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean@57f041b3 (whole file)"
+    node: whole:Vendor.Whole.Nov07.MonsterFlip
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.MonsterFlip by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean@6c3c5b34 (whole file)"
+    node: whole:Vendor.Whole.Nov07.RealisationNoGo
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.RealisationNoGo by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/rung_two/RungTwo.lean@d79a9aeb (whole file)"
+    node: whole:Vendor.Whole.Nov07.RungTwo
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.RungTwo by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean@ce2b80e2 (whole file)"
+    node: whole:Vendor.Whole.Nov08.KnotsPrimes
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.KnotsPrimes by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean@94def653 (whole file)"
+    node: whole:Vendor.Whole.Nov08.Superradiance
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.Superradiance by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean@998c8bf0 (whole file)"
+    node: whole:Vendor.Whole.Nov08.WindowTowerRefuted
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.WindowTowerRefuted by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean@8ed1505a (whole file)"
+    node: whole:Vendor.Whole.Nov10.CoupledNoGo
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov10.CoupledNoGo by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-11/born_floor/BornFloor.lean@f64113f7 (whole file)"
+    node: whole:Vendor.Whole.Nov11.BornFloor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov11.BornFloor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean@e564bc91 (whole file)"
+    node: whole:Vendor.Whole.Nov11.FiniteMassGap
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov11.FiniteMassGap by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-11/e8_4d/FourD.lean@a5a114f9 (whole file)"
+    node: whole:Vendor.Whole.Nov11.FourD
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov11.FourD by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean@c72f4546 (whole file)"
+    node: whole:Vendor.Whole.Nov12.BornPhoton
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.BornPhoton by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean@ffe13625 (whole file)"
+    node: whole:Vendor.Whole.Nov12.CertTower
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.CertTower by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean@ffe13625 (whole file)"
+    node: whole:Vendor.Whole.Nov12.CertTowerGap
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.CertTowerGap by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean@18a87634 (whole file)"
+    node: whole:Vendor.Whole.Nov12.EvenTrial
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.EvenTrial by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean@44ab38ed (whole file)"
+    node: whole:Vendor.Whole.Nov12.TowerLimitResidue
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.TowerLimitResidue by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean@3f53d89b (whole file)"
+    node: whole:Vendor.Whole.Nov12.WeilCriterionKBody
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.WeilCriterionKBody by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean@177c7e56 (whole file)"
+    node: whole:Vendor.Whole.Nov12.ZetaCounts
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.ZetaCounts by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean@b57a7914 (whole file)"
+    node: whole:Vendor.Whole.Nov14.PhotonPole
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov14.PhotonPole by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-14/s_count/SCount.lean@00f1a544 (whole file)"
+    node: whole:Vendor.Whole.Nov14.SCount
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov14.SCount by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-14/sections/SectionsStep.lean@65e406e2 (whole file)"
+    node: whole:Vendor.Whole.Nov14.SectionsStep
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov14.SectionsStep by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/weil_deligne/BrandtHalfFromEmbedding.lean@b8738266 (whole file)"
+    node: whole:Vendor.Whole.Nov07.BrandtHalfFromEmbedding
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.BrandtHalfFromEmbedding by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromFLT.lean@9e10e989 (whole file)"
+    node: whole:Vendor.Whole.Nov07.ESWeilFromFLT
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.ESWeilFromFLT by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeil.lean@9b2d499f (whole file)"
+    node: whole:Vendor.Whole.Nov07.ESWeilFromWeil
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.ESWeilFromWeil by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/weil_deligne/EichlerFromFLTWeil.lean@215e3cf7 (whole file)"
+    node: whole:Vendor.Whole.Nov07.EichlerFromFLTWeil
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.EichlerFromFLTWeil by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/weil_deligne/EichlerFromRamanujan.lean@589da6b5 (whole file)"
+    node: whole:Vendor.Whole.Nov07.EichlerFromRamanujan
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.EichlerFromRamanujan by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-07/weil_deligne/FrSurjectiveFromFLT.lean@802d7dae (whole file)"
+    node: whole:Vendor.Whole.Nov07.FrSurjectiveFromFLT
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.FrSurjectiveFromFLT by lake build Vendor, hashed in statements.lock; no statement file per theorem"

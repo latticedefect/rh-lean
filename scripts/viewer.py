@@ -205,6 +205,17 @@ AREA_OF_PREFIX = {
     'RH.PhotonDoors': 10,
     # computation certificates
     'RH.QiCheck': 11, 'RH.QiCheck5': 11, 'RH.QiLift': 11, 'RH.QiLift5': 11, 'RH.LevelThree.KernelBlock': 11,
+    # namespaces of the whole-file modules sealed 2026-11-15 (Vendor/Whole/)
+    'DesertOctavian': 0, 'DesertTransfer': 0, 'QuadraticAlgebra': 0, 'lucas': 0,
+    'AttackThermal': 1, 'RH.EFBridge': 1, 'RH.Thesis.ArchKernel': 1, 'RH.Thesis.ArchWeld': 1, 'RH.Thesis.Assembly': 1,
+    'RH.Thesis.ExplicitFormulaWindows': 1, 'RH.Thesis.GuinandWeil': 1, 'RH.Thesis.PoleTerms': 1, 'RH.Thesis.PinningLemma': 1,
+    'RH.Thesis.SonnetGrind': 1,
+    'RH.Thesis.PrimonGasLeeYang': 2,
+    'ConnesVS': 3, 'RH.BostConnes': 3, 'RH.Intake.KNPDictionary': 3, 'RH.JacobianSpecZ': 3, 'RH.Thesis.Oscillator': 3,
+    'RH.DimCascade': 6,
+    'RH.FlipTemperature': 7,
+    'PowerSeries': 9, 'RH.Thesis.PackingE8': 9,
+    'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,
 }
 # Namespaces matched only exactly (their sub-namespaces are NOT swept in), so a broad parent never hides unclassified work.
 AREA_OF_EXACT = {'RH': 10, 'RH.Connect': 10, 'RH.Hammer': 2, 'RH.Thesis': 1}
