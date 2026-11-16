@@ -3199,7 +3199,12 @@ import Vendor.Whole.Nov15.WiringPass2
 import Vendor.Whole.Nov15.WiringPass3
 import Vendor.Whole.Nov15.WiringPass4
 import Vendor.Whole.Nov15.WiringPass5
+import Vendor.Whole.Nov16.ChiGen
 import Vendor.Whole.Nov16.ChiL
+import Vendor.Whole.Nov16.ChiNeg3
+import Vendor.Whole.Nov16.ECriterion
+import Vendor.Whole.Nov16.EFarPairing
+import Vendor.Whole.Nov16.GenDoor
 import Vendor.Whole.Nov16.QiCriterion
 import Vendor.Whole.Nov16.QiDoor
 import Vendor.Whole.Oct30.Lucas

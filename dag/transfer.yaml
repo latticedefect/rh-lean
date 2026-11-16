@@ -29505,3 +29505,23 @@ transfers:
     node: whole:Vendor.Whole.Nov16.QiDoor
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.QiDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/eisenstein_criterion/ChiGen.lean@ee90ad50 (whole file)"
+    node: whole:Vendor.Whole.Nov16.ChiGen
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.ChiGen by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/eisenstein_criterion/ChiNeg3.lean@ee90ad50 (whole file)"
+    node: whole:Vendor.Whole.Nov16.ChiNeg3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.ChiNeg3 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/eisenstein_criterion/ECriterion.lean@ee90ad50 (whole file)"
+    node: whole:Vendor.Whole.Nov16.ECriterion
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.ECriterion by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/eisenstein_criterion/EFarPairing.lean@ee90ad50 (whole file)"
+    node: whole:Vendor.Whole.Nov16.EFarPairing
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.EFarPairing by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/eisenstein_criterion/GenDoor.lean@ee90ad50 (whole file)"
+    node: whole:Vendor.Whole.Nov16.GenDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.GenDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"

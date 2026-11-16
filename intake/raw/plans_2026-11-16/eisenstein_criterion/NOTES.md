@@ -21,3 +21,14 @@ explicit formula of `L(·, χ₋₃)`, not in Lean) and `PFLevelE` at every leve
   3, 4, 5, `2026-11-12_rung_minus3`). It asks for RH and GRH for `χ₋₃` together; it is RH-strength.
 - Other fields: `ChiGen` and `GenDoor` take any character with nonnegative bounded partial sums; a field's form, its
   kernel difference and its far pairing are what each new field needs.
+
+## Sealed (2026-11-16, Tom: "Yes, seal it")
+
+One pass for the route, `scripts/seal_whole.py seal ChiGen ChiNeg3 GenDoor EFarPairing ECriterion` (`Vendor/Whole/Nov16/`);
+everything else in their closure was already in the build (`KFarPairing` and the far-pairing files whole, Nov15; the
+unit-62 one-sided files; `EisensteinChain`, unit 63). `lake build Vendor` passes; the axiom check reads 115 whole-file
+modules, 2,246 theorems, none outside the standard axioms. The doors now in the build: `RH.EisCriterion.weilCriterionE`
+(no input), `leta0_ne_zero_of_pfLevelE` (input: `PFLevelE` at every level), `riemannHypothesis_of_pfLevelE` and
+`riemannHypothesis_of_pfLevelE_ge_three` (input: `PFLevelE n` for `n ≥ 3`); the general `RH.ChiGen.ne_zero_of_oneSided_dilAvgGenZ`,
+`ne_zero_of_oneSided_dilAvgPGenZ` and `LFunction_ne_zero_of_real` for any nontrivial real character with nonnegative bounded
+partial sums. Held: none.
