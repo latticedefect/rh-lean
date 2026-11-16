@@ -3185,6 +3185,7 @@ import Vendor.Whole.Nov14.SCount
 import Vendor.Whole.Nov14.SectionsStep
 import Vendor.Whole.Nov15.Compositions
 import Vendor.Whole.Nov15.GoldenDoor
+import Vendor.Whole.Nov15.WiringAuto
 import Vendor.Whole.Nov15.WiringPass
 import Vendor.Whole.Nov15.WiringPass2
 import Vendor.Whole.Nov15.WiringPass3
