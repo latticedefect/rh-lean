@@ -47,6 +47,7 @@ NAMED = [
     'RH.WilsonPencil.transfer_metric', 'RH.WilsonPencil.photon_metric_indefinite', 'RH.WilsonPencil.ramanujan_of_metric',
     'RH.WilsonPencil.pencil_eq_heckePoly', 'RH.WilsonPencil.pencil_massless_photonPoly', 'RH.IharaKM.trace_W_pow',
     'RH.Thesis.Ramanujan167.brandt167_selfAdjoint', 'RH.Thesis.Ramanujan167.mass167_sum',
+    'RH.Paths.SpecZ.Examples.ramanujan167_form_nonneg',
 ]
 # intake theorems named on the page from dag/intake_graph.jsonl (their axioms as Lean printed them; not DAG statuses)
 INTAKE_G = [
@@ -2351,6 +2352,7 @@ function renderYBFacts(){ const pl = n => `<span class="mono" style="font-size:1
   $('yb-facts').innerHTML = `<div>${ref('RH.Thesis.Ramanujan167.brandt167_row_sum')} B₂(167) sends the constant vector to 3 times itself: the photon, eigenvalue 3.</div>
     <div>${ref('RH.Thesis.Ramanujan167.brandt167_selfAdjoint')} the matrix mass · B₂(167) is symmetric: a step from i to j, weighted by the mass of i, is a step from j to i weighted by the mass of j. With the row sums, a step carries the weights to 3 times themselves: the even state. ${ref('RH.Thesis.Ramanujan167.mass167_sum')} the weights add to 83.</div>
     <div>${ref('RH.Thesis.Ramanujan167.brandt167_ramanujan')} a real eigenvector of B₂(167) that is mass-orthogonal to the photon has λ² ≤ 8.</div>
+    <div>${ref('RH.Paths.SpecZ.Examples.ramanujan167_form_nonneg')} for every real v mass-orthogonal to the photon, v · Q v ≥ 0, where Q = 83 · M (8 − B²) and M is the diagonal matrix of the weights: the same bound as a form, on every vector and not only on eigenvectors.</div>
     <div>${ref('RH.Thesis.Ramanujan167.brandt167_ihara_rh')} for such a λ, every root u of 2u² − λu + 1 has |u|² = ½.</div>
     <div>${ref('RH.WilsonPencil.transfer_metric')} T<sub>λ</sub>ᵀ M<sub>λ</sub> T<sub>λ</sub> = 2 M<sub>λ</sub>, for T<sub>λ</sub> = [[λ, −2], [1, 0]] and M<sub>λ</sub> = [[1, −λ/2], [−λ/2, 2]].</div>
     <div>${ref('RH.WilsonPencil.photon_metric_indefinite')} det M₃ = −¼ &lt; 0. ${ref('RH.WilsonPencil.ramanujan_of_metric')} if det M<sub>λ</sub> ≥ 0 then 1 − λ · 2⁻ˢ + 2 · 2⁻²ˢ has no zero with Re s &gt; ½.</div>
