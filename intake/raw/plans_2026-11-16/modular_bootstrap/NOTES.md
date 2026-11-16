@@ -14,17 +14,13 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 32 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Bootstrap.lean` — namespace `RH.Bootstrap`, 12 theorems, 1 structure, 2 definitions, on sealed statements: the
-  application to the level-certificate route (§2, §3).
+* `Bootstrap.lean` — 23 theorems, 2 structures, on sealed and vendored statements, four doors. Namespace `RH.Bootstrap`
+  (12 theorems): the application to the level-certificate route (§2, §3). Namespace `RH.Bootstrap.NullWire`
+  (11 theorems): slackness wired into the null-window door and the bridge from the record's certificates (§4).
+  (`NullWire.lean` of commit `a2b3ad195` was merged into this file so the bridge can use both.)
 
-* `NullWire.lean` — namespace `RH.Bootstrap.NullWire`, 4 theorems, 1 structure: slackness wired into the null-window
-  door (§4); the door `riemannHypothesis_of_strictLifts`.
-
-All three compile under `lake env lean` with exit 0 and every theorem on standard axioms (`Paper.out`, `Bootstrap.out`,
-`NullWire.out`); `forbidden-scan` clean, `lock-check` ok. Earlier in the day: no `sorry`, checked with the Lean server (no diagnostics; axioms printed for `riemannHypothesis_of_far`,
-`slack`, `far_half_mass`: standard). Intake, not built by `lake` (another session was sealing while this was written, and
-the lock check, which fires after every shell command, was printing thousands of lines; no shell command was run here
-after the first reads). Filed: `dag/backlog.tsv` rows, the "Level certificates" row of `dag/STATE.md` §4, `RH.Bootstrap`
+Both compile under `lake env lean` with exit 0, no warnings, and every theorem on standard axioms (`Paper.out`,
+`Bootstrap.out`); `forbidden-scan` clean, `lock-check` ok. Intake: not in the `lake build`. Filed: `dag/backlog.tsv` rows, the "Level certificates" row of `dag/STATE.md` §4, `RH.Bootstrap`
 in `AREA_OF_PREFIX` of `scripts/viewer.py`.
 
 ## 0. The source, and where it is written down
