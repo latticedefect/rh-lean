@@ -237,3 +237,16 @@ theorem far_budget_chebyshev {x : ℝ} (hx : 1 ≤ x) (C : WeilMagicP x) :
   linarith
 
 end RH.Bootstrap
+
+#print axioms RH.Bootstrap.weilForm_eq_lift
+#print axioms RH.Bootstrap.pfLevel_of_far
+#print axioms RH.Bootstrap.riemannHypothesis_of_far
+#print axioms RH.Bootstrap.farPart_integrable
+#print axioms RH.Bootstrap.far_mean_zero
+#print axioms RH.Bootstrap.far_half_mass
+#print axioms RH.Bootstrap.cert_half_mass
+#print axioms RH.Bootstrap.slack
+#print axioms RH.Bootstrap.far_budget_ge
+#print axioms RH.Bootstrap.continuous_Ex
+#print axioms RH.Bootstrap.neg_Ex_zero_le
+#print axioms RH.Bootstrap.far_budget_chebyshev

@@ -448,3 +448,36 @@ def LemmaB3 : Prop :=
       ∀ t, 0 ≤ t → |g t| ≤ 8 / π * cardyMass (cp / 12) g
 
 end RH.Bootstrap.Paper
+
+#print axioms RH.Bootstrap.Paper.sinh_pi_xStar
+#print axioms RH.Bootstrap.Paper.cosh_pi_xStar
+#print axioms RH.Bootstrap.Paper.inv_lamV
+#print axioms RH.Bootstrap.Paper.arsinh_one_pos
+#print axioms RH.Bootstrap.Paper.arsinh_one_lt_one
+#print axioms RH.Bootstrap.Paper.xStar_pos
+#print axioms RH.Bootstrap.Paper.lamV_lt_twelve
+#print axioms RH.Bootstrap.Paper.six_lt_lamV
+#print axioms RH.Bootstrap.Paper.Xi_one
+#print axioms RH.Bootstrap.Paper.Xi_inv
+#print axioms RH.Bootstrap.Paper.hasDerivAt_Xi_one
+#print axioms RH.Bootstrap.Paper.gap_of_feasible
+#print axioms RH.Bootstrap.Paper.no_bound_below_threshold
+#print axioms RH.Bootstrap.Paper.half_mass
+#print axioms RH.Bootstrap.Paper.optimality_of_concentration
+#print axioms RH.Bootstrap.Paper.cardy_coeff_nonneg
+#print axioms RH.Bootstrap.Paper.cardy_coeff_low
+#print axioms RH.Bootstrap.Paper.cardy_v2
+#print axioms RH.Bootstrap.Paper.sheetMap_involutive
+#print axioms RH.Bootstrap.Paper.tanh_add_half_pi_I
+#print axioms RH.Bootstrap.Paper.hasDerivAt_arcsin_mul_arsinh
+#print axioms RH.Bootstrap.Paper.key_identity_value
+#print axioms RH.Bootstrap.Paper.U_edge_zero
+#print axioms RH.Bootstrap.Paper.p_vacuum
+#print axioms RH.Bootstrap.Paper.curve_imag_axis
+#print axioms RH.Bootstrap.Paper.deficit_integrand_pos
+#print axioms RH.Bootstrap.Paper.kappa_lambda_gt_eight
+#print axioms RH.Bootstrap.Paper.varpi_inv
+#print axioms RH.Bootstrap.Paper.one_sub_varpi
+#print axioms RH.Bootstrap.Paper.half_add_varpi
+#print axioms RH.Bootstrap.Paper.varpi_cayley
+#print axioms RH.Bootstrap.Paper.lemma_B3_arith
