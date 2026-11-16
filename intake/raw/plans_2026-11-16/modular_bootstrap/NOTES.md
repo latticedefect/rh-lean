@@ -11,8 +11,9 @@ given, **[sealed]** = a statement already in the build, **[paper]** = stated in 
 
 Three things are in this folder:
 * `paper/` — the paper written out in markdown, all 131 pages (§0).
-* `Paper.lean` — namespace `RH.Bootstrap.Paper`, 32 theorems, 5 definitions, Mathlib only: the statements of the paper
-  that are provable at the pin (§5 lists them and what is not yet converted).
+* `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 32 theorems (the statements of the paper that are
+  provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
+  (§5 lists both and what is not yet converted).
 * `Bootstrap.lean` — namespace `RH.Bootstrap`, 12 theorems, 1 structure, 2 definitions, on sealed statements: the
   application to the level-certificate route (§2, §3).
 
@@ -170,6 +171,30 @@ The dictionary, each line with its Lean:
 | Lemma 6.7, the deficit integrand is positive inside the tip; (6.26) `κ₀λ₀ > 8` | `deficit_integrand_pos`, `kappa_lambda_gt_eight` |
 | section 8.2, the variable `ϖ` of the Laguerre generating function and the Abel modulus (8.8) | `varpi`, `varpi_inv`, `one_sub_varpi`, `half_add_varpi`, `varpi_cayley` |
 | Lemma B.3, the arithmetic | `lemma_B3_arith` |
+
+**Stated, not proved (`Paper.lean`, last section; each a definition or a `def … : Prop` to be used as a named
+hypothesis; `cp` is `c′ = c − 1`, `a = cp/12`, `c ≥ 40` is `39 ≤ cp`):**
+
+| paper | `RH.Bootstrap.Paper` |
+|---|---|
+| the Bessel kernels through one entire function `B(w) = Σ wᵏ/(k!)²`: `K_α(t) = B(4π²αt)` (2.11), `J₀(4π√(st)) = B(−4π²st)` | `besselB`, `cardyK` |
+| the Cardy weight `V` (2.12), the transform (2.9), the mass `M[g]` (2.16), `g_vac` (2.15) | `cardyV`, `hankel`, `cardyMass`, `gvac` |
+| Definition 2.5, the class Ā | `InClass` |
+| Definition 2.3, feasible and weakly feasible at `T` | `FeasibleAt`, `WeaklyFeasibleAt` |
+| (2.2), Definition 2.1, the reduced partition function and an admissible spectrum | `Zhat`, `Admissible` |
+| (2.20), the best gap bound `T_V` | `TV` (`sInf`; it is `0`, not `+∞`, when no functional is feasible) |
+| (6.24) `κ(δ)`, (6.22) `κ_tip`, (7.5) `A₁` | `deficit`, `kappaTip`, `A1` |
+| Theorem 1 `T_V(c)/c′ → ξ₁*` | `Theorem1` |
+| Theorem 2 (certification) | `Theorem2` |
+| Theorem 3 (concentration), (6.1) | `Theorem3` |
+| Theorem 4 (optimality), first statement and the rate (6.3) | `Theorem4`, `Theorem4Rate` |
+| Theorem 5 (attainment), in the form used for Theorem 1 | `Theorem5` |
+| Lemma B.2(a) lower bound, (c), (d); Lemma B.3 | `LemmaB2a`, `LemmaB2c`, `LemmaB2d`, `LemmaB3` |
+
+These statements were written from the paper's text and type-check; none was checked against a second reading, and no
+theorem here links them (`Theorem4` from `Theorem3`, `Theorem1` from `Theorem4Rate` and `Theorem5` are not proved in
+Lean; the abstract step is `optimality_of_concentration`). Not stated: Theorem 7, Proposition 6.4, Lemmas 6.1–6.7, the
+whole of section 7 and appendices C–I (they need the continuation to the strip, harmonic measure or the comb).
 
 **Elementary and not converted yet:** the change of variables `(ρ, w)` of (3.9)–(3.10) and the general solution (3.11);
 the Curie–Weiss threshold of Result H1; the values of `p` on the real axis and the slits (they need the complex

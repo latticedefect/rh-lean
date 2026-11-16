@@ -324,4 +324,127 @@ theorem lemma_B3_arith {N A B S M : ℝ} (hN : N = A + B) (hA : A ≤ 1 / (4 * �
     _ ≤ 2 * π * (4 / π ^ 2 * M) := by gcongr
     _ = 8 / π * M := by field_simp; ring
 
+/-! ## The objects of the paper and its main theorems, stated
+
+Nothing in this section is proved.  The definitions are the paper's; each `def … : Prop` is the statement of one of its
+results, to be used as a named hypothesis.  Throughout `cp` is the paper's `c′ = c − 1` and `a = c′/12`; the standing
+assumption `c ≥ 40` is `39 ≤ cp`. -/
+
+/-- The entire function `B(w) = Σ wᵏ/(k!)²`: `I₀(2√w)` for `w ≥ 0` and `J₀(2√(−w))` for `w ≤ 0`.  The paper's two Bessel
+kernels are `K_α(t) = I₀(4π√(αt)) = B(4π²αt)` and `J₀(4π√(st)) = B(−4π²st)`. -/
+noncomputable def besselB (w : ℝ) : ℝ := ∑' k : ℕ, w ^ k / ((k.factorial : ℝ)) ^ 2
+
+/-- The Cardy kernel `K_α(t) = I₀(4π√(αt))` ((2.11)). -/
+noncomputable def cardyK (α t : ℝ) : ℝ := besselB (4 * π ^ 2 * α * t)
+
+/-- The Cardy weight `V = K_a − 2K_{a−1} + K_{a−2}` ((2.12)); the Cardy density is `ρ_C = 2πV`. -/
+noncomputable def cardyV (a t : ℝ) : ℝ := cardyK a t - 2 * cardyK (a - 1) t + cardyK (a - 2) t
+
+/-- The planar radial Fourier transform in the variable `t` ((2.9)): `ĝ(s) = 2π ∫₀^∞ g(t) J₀(4π√(st)) dt`. -/
+noncomputable def hankel (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+  2 * π * ∫ t in Set.Ioi (0:ℝ), g t * besselB (-(4 * π ^ 2 * s * t))
+
+/-- The Cardy-weighted mass `M[g] = ∫₀^∞ |g| V dt` ((2.16)). -/
+noncomputable def cardyMass (a : ℝ) (g : ℝ → ℝ) : ℝ := ∫ t in Set.Ioi (0:ℝ), |g t| * cardyV a t
+
+/-- **The class Ā (Definition 2.5):** real continuous functions on `[0, ∞)` that are integrable, are sent to minus
+themselves by the transform (2.9), and have finite Cardy-weighted mass. -/
+structure InClass (a : ℝ) (g : ℝ → ℝ) : Prop where
+  cont : ContinuousOn g (Set.Ici 0)
+  int : IntegrableOn g (Set.Ioi 0)
+  odd : ∀ s, 0 ≤ s → hankel g s = -g s
+  mass : IntegrableOn (fun t => |g t| * cardyV a t) (Set.Ioi 0)
+
+/-- The value on the vacuum, `g_vac = −∫₀^∞ g ρ_C dt` with `ρ_C = 2πV` ((2.15), Definition 2.5). -/
+noncomputable def gvac (a : ℝ) (g : ℝ → ℝ) : ℝ := -(2 * π * ∫ t in Set.Ioi (0:ℝ), g t * cardyV a t)
+
+/-- Feasible at `T` (Definition 2.3): nonnegative from `T` on, positive on the vacuum. -/
+def FeasibleAt (a : ℝ) (g : ℝ → ℝ) (T : ℝ) : Prop := (∀ t, 0 ≤ t → T ≤ t → 0 ≤ g t) ∧ 0 < gvac a g
+
+/-- Weakly feasible at `T` (Definition 2.3): nonnegative from `T` on, nonnegative on the vacuum. -/
+def WeaklyFeasibleAt (a : ℝ) (g : ℝ → ℝ) (T : ℝ) : Prop := (∀ t, 0 ≤ t → T ≤ t → 0 ≤ g t) ∧ 0 ≤ gvac a g
+
+/-- The reduced partition function `Ẑ(β) = e^{2πβa}(1 − e^{−2πβ})² + Σ dₙ e^{−2πβtₙ}` ((2.2)). -/
+noncomputable def Zhat {ι : Type} (a : ℝ) (t d : ι → ℝ) (β : ℝ) : ℝ :=
+  Real.exp (2 * π * β * a) * (1 - Real.exp (-2 * π * β)) ^ 2 + ∑' n, d n * Real.exp (-2 * π * β * t n)
+
+/-- **An admissible spectrum (Definition 2.1):** positive degeneracies, `tₙ > −a`, locally finite, `Ẑ` finite and
+satisfying the crossing equation `Ẑ(β) = β⁻¹ Ẑ(1/β)` ((2.3)). -/
+structure Admissible {ι : Type} (a : ℝ) (t d : ι → ℝ) : Prop where
+  pos : ∀ n, 0 < d n
+  unitary : ∀ n, -a < t n
+  locFinite : ∀ R : ℝ, {n | t n ≤ R}.Finite
+  summable : ∀ β, 0 < β → Summable (fun n => d n * Real.exp (-2 * π * β * t n))
+  crossing : ∀ β, 0 < β → Zhat a t d β = β⁻¹ * Zhat a t d β⁻¹
+
+/-- The best gap bound `T_V(c)` ((2.20)), as a function of `c′`.  (The paper sets it to `+∞` when no functional is
+feasible; `sInf` of the empty set is `0` here, which matters only below the `c` of Theorem 5.) -/
+noncomputable def TV (cp : ℝ) : ℝ := sInf {T | ∃ g, InClass (cp / 12) g ∧ FeasibleAt (cp / 12) g T}
+
+/-- The Cardy deficit `κ(δ) = (4/3) ∫_{x₁*−δ}^{x₁*} (π/2 − arcsin(sinh πs)) ds` (Lemma 6.7, (6.24)). -/
+noncomputable def deficit (δ : ℝ) : ℝ :=
+  4 / 3 * ∫ s in (xStar - δ)..xStar, (π / 2 - Real.arcsin (Real.sinh (π * s)))
+
+/-- `κ_tip = 4·2^{3/4}/(9√π)` ((6.22)). -/
+noncomputable def kappaTip : ℝ := 4 * (2:ℝ) ^ (3 / 4 : ℝ) / (9 * Real.sqrt π)
+
+/-- `A₁ = (2/3) x₁* κ_tip^{−2/3} (7/4)^{2/3}` ((7.5); printed value `0.483`). -/
+noncomputable def A1 : ℝ := 2 / 3 * xStar * kappaTip ^ (-(2 / 3) : ℝ) * (7 / 4 : ℝ) ^ (2 / 3 : ℝ)
+
+/-- **Theorem 1 (the slope; proved, computer-assisted):** `T_V(c)/c′ → ξ₁* = (x₁*)²/3` ((2.21)). -/
+def Theorem1 : Prop :=
+  Filter.Tendsto (fun cp : ℝ => TV cp / cp) Filter.atTop (nhds (xStar ^ 2 / 3))
+
+/-- **Theorem 2 (certification; proved):** for `c ≥ 40`, a member of the class feasible at some `T > 0` forces every
+admissible spectrum to have a primary with `tₙ < T`. -/
+def Theorem2 : Prop :=
+  ∀ cp : ℝ, 39 ≤ cp → ∀ (g : ℝ → ℝ) (T : ℝ), InClass (cp / 12) g → 0 < T → FeasibleAt (cp / 12) g T →
+    ∀ (ι : Type) [Countable ι] (t d : ι → ℝ), Admissible (cp / 12) t d → ∃ n, t n < T
+
+/-- **Theorem 3 (concentration; proved):** for every `δ ∈ (0, x₁*)` there is `C_δ` with, for all `c ≥ 40` and every
+member `g` of the class, whatever its signs, `∫₀^{c′(x₁*−δ)²/3} |g| V ≤ C_δ c′⁴ e^{−κ(δ)c′} M[g]` ((6.1)). -/
+def Theorem3 : Prop :=
+  ∀ δ : ℝ, 0 < δ → δ < xStar → ∃ C : ℝ, ∀ cp : ℝ, 39 ≤ cp → ∀ g : ℝ → ℝ, InClass (cp / 12) g →
+    ∫ t in Set.Ioc (0:ℝ) (cp * (xStar - δ) ^ 2 / 3), |g t| * cardyV (cp / 12) t
+      ≤ C * cp ^ 4 * Real.exp (-(deficit δ * cp)) * cardyMass (cp / 12) g
+
+/-- **Theorem 4 (optimality; proved), first statement:** for every `Λ > Λ_V` there is `c₀(Λ)` beyond which no nonzero
+member of the class is weakly feasible at a `T` with `T + a ≤ c/Λ`. -/
+def Theorem4 : Prop :=
+  ∀ Λ : ℝ, lamV < Λ → ∃ cp0 : ℝ, ∀ cp : ℝ, cp0 ≤ cp → 39 ≤ cp → ∀ (g : ℝ → ℝ) (T : ℝ),
+    InClass (cp / 12) g → (∃ t, 0 ≤ t ∧ g t ≠ 0) → WeaklyFeasibleAt (cp / 12) g T →
+      (cp + 1) / Λ < T + cp / 12
+
+/-- **Theorem 4, the rate ((6.3)):** beyond some `c₀`, every nonzero weakly feasible member has its last sign change at
+least `ξ₁* c′ − 0.44 c′^{1/3} log^{2/3} c′`. -/
+def Theorem4Rate : Prop :=
+  ∃ cp0 : ℝ, ∀ cp : ℝ, cp0 ≤ cp → 39 ≤ cp → ∀ (g : ℝ → ℝ) (T : ℝ),
+    InClass (cp / 12) g → (∃ t, 0 ≤ t ∧ g t ≠ 0) → WeaklyFeasibleAt (cp / 12) g T →
+      xStar ^ 2 / 3 * cp - 0.44 * cp ^ (1 / 3 : ℝ) * Real.log cp ^ (2 / 3 : ℝ) ≤ T
+
+/-- **Theorem 5 (attainment; proved, computer-assisted), in the form used for Theorem 1:** beyond some `c₀ ≥ 40` there is
+a member of the class feasible at `ξ₁* c′ + A₁ c′^{1/3} + O(1)`. -/
+def Theorem5 : Prop :=
+  ∃ cp0 B : ℝ, 39 ≤ cp0 ∧ ∀ cp : ℝ, cp0 ≤ cp → ∃ (g : ℝ → ℝ) (T : ℝ),
+    InClass (cp / 12) g ∧ FeasibleAt (cp / 12) g T ∧ T ≤ xStar ^ 2 / 3 * cp + A1 * cp ^ (1 / 3 : ℝ) + B
+
+/-- **Lemma B.2(a), the lower bound:** `V(t) ≥ 8π⁴t²` for `t > 0`, `c ≥ 40`. -/
+def LemmaB2a : Prop := ∀ cp : ℝ, 39 ≤ cp → ∀ t : ℝ, 0 < t → 8 * π ^ 4 * t ^ 2 ≤ cardyV (cp / 12) t
+
+/-- **Lemma B.2(c):** `V(t) ≥ 0.9 K_a(t)` for `t ≥ ξ₁* c′`. -/
+def LemmaB2c : Prop :=
+  ∀ cp : ℝ, 39 ≤ cp → ∀ t : ℝ, xStar ^ 2 / 3 * cp ≤ t → 0.9 * cardyK (cp / 12) t ≤ cardyV (cp / 12) t
+
+/-- **Lemma B.2(d):** `V(t) ≤ (4π²t/a) K_a(t) ≤ (4π²t/a) e^{4π√(at)}` for `t > 0`. -/
+def LemmaB2d : Prop :=
+  ∀ cp : ℝ, 39 ≤ cp → ∀ t : ℝ, 0 < t →
+    cardyV (cp / 12) t ≤ 4 * π ^ 2 * t / (cp / 12) * cardyK (cp / 12) t ∧
+      cardyK (cp / 12) t ≤ Real.exp (4 * π * Real.sqrt (cp / 12 * t))
+
+/-- **Lemma B.3 ((B.4)):** for every member of the class, `∫₀^∞ |g| ≤ (4/π²) M[g]` and `sup |g| ≤ (8/π) M[g]`. -/
+def LemmaB3 : Prop :=
+  ∀ cp : ℝ, 39 ≤ cp → ∀ g : ℝ → ℝ, InClass (cp / 12) g →
+    (∫ t in Set.Ioi (0:ℝ), |g t|) ≤ 4 / π ^ 2 * cardyMass (cp / 12) g ∧
+      ∀ t, 0 ≤ t → |g t| ≤ 8 / π * cardyMass (cp / 12) g
+
 end RH.Bootstrap.Paper
