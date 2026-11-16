@@ -46,6 +46,26 @@ partial def reach (env : Environment) (n : Name) : NameSet := Id.run do
       if s.endsWith "_vendored" then todo := todo.push (.str p (s.dropRight "_vendored".length))
   return seen
 
+/-- The open frozen statements that the proof of `n` reaches, for any declaration of ours (memoised; a vendored copy
+`X_vendored` stands for `X`, as in `reach`). 2026-11-15: computed for every frozen statement, not only for doors: a statement
+closed by applying the root (`RH.RungRoute.rungMap_all`) reaches the root's open statement and was shown as reaching none. -/
+partial def openReach (env : Environment) (ours isOpenF : Name → Bool) (n : Name) :
+    StateM (Std.HashMap Name (Array Name)) (Array Name) := do
+  if !ours n then return #[]
+  if let some r := (← get)[n]? then return r
+  modify (·.insert n #[])
+  let mut acc : Array Name := if isOpenF n then #[n] else #[]
+  let mut next : Array Name := match env.find? n with
+    | some ci => usedConsts ci
+    | none => #[]
+  if let .str p s := n then
+    if s.endsWith "_vendored" then next := next.push (.str p (s.dropRight "_vendored".length))
+  for c in next do
+    for x in ← openReach env ours isOpenF c do
+      if !acc.contains x then acc := acc.push x
+  modify (·.insert n acc)
+  return acc
+
 def isRHConcl (e : Expr) : Bool :=
   e.isConstOf ``RiemannHypothesis || e.isConstOf `RH.Thesis.RiemannHypothesis || e.isConstOf `RH.Hub.Leaf ||
   (e.isAppOfArity ``Ne 3 && (e.getArg! 1).getAppFn.isConstOf ``riemannZeta)
@@ -103,12 +123,23 @@ run_meta do
     if isOpen d then ro := ro.push d
     reachOpen := reachOpen.insert d ro
   let rootOpen := live.toList.filter (fun x => frozenSet.contains x && isOpen x)
+  -- every frozen statement, door or not: the open statements its proof reaches
+  let oursR : Name → Bool := fun c => match modOf c with
+    | some m => let r := m.getRoot
+                r == `Theorems || r == `Solutions || r == `Definitions || r == `Vendor || r == `Certificates || r == `ForMathlib || r == `P2M
+    | none => false
+  let mut memo : Std.HashMap Name (Array Name) := {}
+  let mut reachAll : Std.HashMap Name (Array Name) := {}
+  for (n, _) in frozen do
+    let (r, m') := (openReach env oursR (fun x => frozenSet.contains x && isOpen x) n).run memo
+    memo := m'
+    reachAll := reachAll.insert n r
   let mut out : Array String := #[]
   for (n, m) in frozen do
     let (isDoor, isEquiv, hyps, concl) := info.getD n (false, false, #[], "")
     let arr (xs : Array String) := "[" ++ ",".intercalate (xs.map jstr).toList ++ "]"
     out := out.push ("{" ++ s!"\"name\":{jstr n.toString},\"module\":{jstr m.toString},\"open\":{isOpen n}," ++
       s!"\"door\":{isDoor},\"equiv\":{isEquiv},\"live\":{live.contains n},\"hyps\":{arr hyps},\"concl\":{jstr concl}," ++
-      s!"\"reaches_open\":{arr ((reachOpen.getD n #[]).map toString)},\"used_by_doors\":{arr ((usedBy.getD n #[]).map toString)}" ++ "}")
+      s!"\"reaches_open\":{arr ((reachAll.getD n #[]).map toString)},\"used_by_doors\":{arr ((usedBy.getD n #[]).map toString)}" ++ "}")
   IO.FS.writeFile "dag/routes.jsonl" ("\n".intercalate out.toList ++ "\n")
   logInfo s!"routes: {frozen.size} frozen statements, {doors.size} doors/equivalences, root reaches open: {rootOpen}"
