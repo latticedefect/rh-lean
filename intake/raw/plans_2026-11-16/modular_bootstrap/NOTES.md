@@ -26,7 +26,9 @@ Three things are in this folder:
   (`NullWire.lean` of commit `a2b3ad195` was merged into this file so the bridge can use both.)
 
 Both compile under `lake env lean` with exit 0, no warnings, and every theorem on standard axioms (`Paper.out`,
-`Bootstrap.out`); `forbidden-scan` clean, `lock-check` ok. Intake: not in the `lake build`. Filed: `dag/backlog.tsv` rows, the "Level certificates" row of `dag/STATE.md` §4, `RH.Bootstrap`
+`Bootstrap.out`); `forbidden-scan` clean, `lock-check` ok. `Bootstrap.lean` is in the build as the whole-file module
+`Vendor/Whole/Nov16/Bootstrap.lean` (`scripts/seal_whole.py seal Bootstrap`; its comments were first cleared of status
+words and file references, the Lean unchanged); `Paper.lean` has no door that applies it and stays here. Filed: `dag/backlog.tsv` rows, the "Level certificates" row of `dag/STATE.md` §4, `RH.Bootstrap`
 in `AREA_OF_PREFIX` of `scripts/viewer.py`.
 
 ## 0. The source, and where it is written down

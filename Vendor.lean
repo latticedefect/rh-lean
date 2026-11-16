@@ -3199,6 +3199,7 @@ import Vendor.Whole.Nov15.WiringPass2
 import Vendor.Whole.Nov15.WiringPass3
 import Vendor.Whole.Nov15.WiringPass4
 import Vendor.Whole.Nov15.WiringPass5
+import Vendor.Whole.Nov16.Bootstrap
 import Vendor.Whole.Nov16.Cert3
 import Vendor.Whole.Nov16.ChiGen
 import Vendor.Whole.Nov16.ChiL
