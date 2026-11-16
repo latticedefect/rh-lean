@@ -9,6 +9,7 @@ import Vendor.Whole.Nov07.KerrComplexTime
 import Definitions.Def_RH_Triangle_HornWick
 import Theorems.Thm_RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta
 import Theorems.Thm_RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_FoldOrbits_rungDefinite_four
 
 namespace RH.HawkingPage
 
@@ -246,6 +247,30 @@ theorem rh_iff_confined_rungs :
     RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → z (yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D :=
   ⟨fun hRH D h2 hz => RH.KerrComplexTime.rh_iff_corner.mp hRH D h2 ((confined_iff h2).mp hz),
     riemannHypothesis_of_confined_rungs⟩
+
+/-- Strictly confined (the Polyakov loop's mass is positive) iff strictly cooler than the photon rung. -/
+theorem confined_strict_iff {D : ℝ} (hD : 2 < D) : z (yRung D) < 1 ↔ D < 4 := by
+  rw [lt_iff_le_and_ne, confined_iff hD, Ne, hagedorn_iff_photon_rung hD, lt_iff_le_and_ne]
+
+/-- **The Hagedorn rung is definite**: at the Hagedorn point itself (`z(y_D) = 1`, the photon rung) there is no zero on
+the corner line; this is the sealed `RH.FoldOrbits.rungDefinite_four` (the corner line is `Re w = 1`). -/
+theorem hagedorn_rung_definite {D : ℝ} (hD : 2 < D) (h : z (yRung D) = 1) : RH.FoldOrbits.RungDefinite D := by
+  rw [(hagedorn_iff_photon_rung hD).mp h]
+  exact RH.FoldOrbits.rungDefinite_four
+
+/-- **RH is the interior of the confined phase**: RH iff every rung on which the Polyakov loop's mass is strictly
+positive is definite. The boundary (the Hagedorn point) is `hagedorn_rung_definite`; the deconfined side is not in the
+statement. -/
+theorem rh_iff_strictly_confined_rungs :
+    RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → z (yRung D) < 1 → RH.FoldOrbits.RungDefinite D := by
+  constructor
+  · intro hRH D h2 hz
+    exact rh_iff_confined_rungs.mp hRH D h2 hz.le
+  · intro h
+    refine riemannHypothesis_of_confined_rungs fun D h2 hz => ?_
+    rcases lt_or_eq_of_le hz with hlt | heq
+    · exact h D h2 hlt
+    · exact hagedorn_rung_definite h2 heq
 
 /-! ## The operator -/
 
