@@ -212,7 +212,7 @@ AREA_OF_PREFIX = {
     'RH.Thesis.SonnetGrind': 1,
     'RH.Thesis.PrimonGasLeeYang': 2,
     'ConnesVS': 3, 'RH.BostConnes': 3, 'RH.Intake.KNPDictionary': 3, 'RH.JacobianSpecZ': 3, 'RH.Thesis.Oscillator': 3,
-    'RH.DimCascade': 6,
+    'RH.DimCascade': 6, 'RH.CollapseBridge': 6,
     'RH.FlipTemperature': 7,
     'PowerSeries': 9, 'RH.Thesis.PackingE8': 9,
     'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,

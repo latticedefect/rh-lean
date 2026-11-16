@@ -161,12 +161,11 @@ Theorems 7 and 11, published, not formalised); `RH.NaturalHodgeWiring.windowReal
 
 ## 8. The numbers
 
-Sealed DAG: 6,821 frozen statements (4,864 statement files and the 1,957 theorems of 91 whole-file modules, `Vendor/Whole/`, sealed as
-they are by `scripts/seal_whole.py`; 181 of the 1,957 are equation lemmas Lean writes for definitions, which the readers count); 198 doors
-(36 in whole-file modules); 79 equivalences with RH; 5 open; 4,916 used by no route (`dag/ROUTES.md`). Units 61–63 and the whole-file
-modules (2026-11-15) sealed most doors that §4 still marks as intake; `dag/backlog.tsv` has every file's status (95 files not sealed, each
-with its reason) and `dag/ROUTES.md` every sealed door. Intake: 24,279 Lean files, 258,992 declarations, of which 6,653 are sealed, 6,107
-vendored (compiled in `lake build`, not nodes) and the rest intake only (`dag/INVENTORY.md`).
+Sealed DAG: 6,682 frozen statements (4,864 statement files and the 1,818 theorems of 93 whole-file modules, `Vendor/Whole/`, sealed by
+`scripts/seal_whole.py`); 198 doors (36 in whole-file modules); 79 equivalences with RH; 5 open; 4,784 used by no route (`dag/ROUTES.md`).
+None of the whole-file modules is on the live path: sealing them wired nothing. `dag/backlog.tsv` has every file's status and
+`dag/ROUTES.md` every sealed door. Intake: 24,280 Lean files, 259,015 declarations, of which 6,653 are sealed, 6,350 vendored (compiled
+in `lake build`, not nodes) and the rest intake only (`dag/INVENTORY.md`).
 
 ## 9. Where the proof could move (each is one step, none is RH)
 
