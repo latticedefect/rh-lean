@@ -1,0 +1,41 @@
+5761455 primes, 0s
+k=1 g=14.1347 s=0.3 beta_hat=0.5048 noM slope=0.21433227495814208 (1s)
+k=1 g=14.1347 s=0.35 beta_hat=0.527 noM slope=0.17984605362029485 (1s)
+k=1 g=14.1347 s=0.4 beta_hat=0.5621 noM slope=0.16302217320567497 (1s)
+k=1 g=14.1347 s=0.45 beta_hat=0.6477 noM slope=0.19810436357355063 (2s)
+k=2 g=21.0220 s=0.3 beta_hat=0.5006 noM slope=0.1964757844779646 (2s)
+k=2 g=21.0220 s=0.35 beta_hat=0.5233 noM slope=0.1725496781738284 (2s)
+k=2 g=21.0220 s=0.4 beta_hat=0.5584 noM slope=0.15855654820307966 (3s)
+k=2 g=21.0220 s=0.45 beta_hat=0.6399 noM slope=0.19088959522804488 (3s)
+k=3 g=25.0109 s=0.3 beta_hat=0.4952 noM slope=0.19745726401003136 (3s)
+k=3 g=25.0109 s=0.35 beta_hat=0.5194 noM slope=0.17007234618686423 (4s)
+k=3 g=25.0109 s=0.4 beta_hat=0.5555 noM slope=0.1558450147812661 (4s)
+k=3 g=25.0109 s=0.45 beta_hat=0.6376 noM slope=0.1879707900277736 (4s)
+k=4 g=30.4249 s=0.3 beta_hat=0.4999 noM slope=0.19136559761581573 (5s)
+k=4 g=30.4249 s=0.35 beta_hat=0.5232 noM slope=0.16965401526635848 (5s)
+k=4 g=30.4249 s=0.4 beta_hat=0.5588 noM slope=0.15701471482631202 (5s)
+k=4 g=30.4249 s=0.45 beta_hat=0.6427 noM slope=0.1907357413696127 (5s)
+k=5 g=32.9351 s=0.3 beta_hat=0.5037 noM slope=0.19645538458640488 (6s)
+k=5 g=32.9351 s=0.35 beta_hat=0.5262 noM slope=0.1728364092383464 (6s)
+k=5 g=32.9351 s=0.4 beta_hat=0.5615 noM slope=0.15952243031897548 (6s)
+k=5 g=32.9351 s=0.45 beta_hat=0.6475 noM slope=0.19486283888752892 (7s)
+scan k=1 t_hat=14.135 gamma=14.1347 (43s)
+scan k=2 t_hat=21.022 gamma=21.0220 (81s)
+scan k=3 t_hat=25.011 gamma=25.0109 (118s)
+scan k=4 t_hat=30.425 gamma=30.4249 (156s)
+scan k=5 t_hat=32.935 gamma=32.9351 (195s)
+C1 s=0.9+3.0i h=-0.00009 zeros=-0.00008 True
+C1 s=0.9+14.1347i h=-0.00052 zeros=-0.00052 True
+C1 s=0.9+17.0i h=-0.00002 zeros=-0.00002 True
+C1 s=0.9+21.022i h=-0.00061 zeros=-0.00061 True
+C1 s=0.9+30.0i h=-0.00038 zeros=-0.00039 True
+C1 s=0.4+3.0i h=-0.09307 zeros=-0.08567 True
+C1 s=0.4+14.1347i h=3.06262 zeros=3.05471 True
+C1 s=0.4+17.0i h=-0.02416 zeros=-0.01759 True
+C1 s=0.4+21.022i h=2.96455 zeros=2.96307 True
+C1 s=0.4+30.0i h=-0.18771 zeros=-0.19651 True
+C2 g=6.0209 beta_hat=0.5722
+C2 g=10.2438 beta_hat=0.5577
+C2 g=12.9881 beta_hat=0.5693
+C3 beta_hat=0.6842481074429652
+H1 UNDECIDED H2 NEG/UNDECIDED {'C1': True, 'C2': False, 'C3': True, 'C4': True} VERDICT INCONCLUSIVE 202s
