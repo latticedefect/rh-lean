@@ -1,0 +1,193 @@
+#!/usr/bin/python3
+"""scripts/seal_whole.py — seal an intake file as it is (Tom 2026-11-15: "why can't we change the way we seal things",
+"Yes, switch").
+
+The file goes into the build unchanged as one module, Vendor/Whole/<MonDD>/<Stem>.lean: no statement is cut out, no theorem
+renamed, no definition lifted. Only its import lines change, each mapped to the build's module for the same file:
+  * an intake file sealed whole            -> import Vendor.Whole.<MonDD>.<Stem>
+  * an intake file sealed by a unit        -> its definition bundles, its vendored module and the frozen statements of its nodes
+  * a frozen statement, Mathlib            -> kept
+Comment lines that spell a word the forbidden scan reads are dropped; such a word anywhere else stops the file.
+`lake build Vendor` compiles the modules and the root Vendor.lean, which imports every vendored module, so a name declared
+twice shows there. scripts/whole_axioms.lean checks every theorem of the whole-file modules for the standard axioms.
+scripts/lock-update.sh hashes Vendor/Whole/ with Theorems/ in statements.lock; scripts/routes.lean reads their doors.
+
+  /usr/bin/python3 scripts/seal_whole.py seal <Stem> [<Stem> ...]   write the modules (module-list order), build, and take
+                                                                   out a module that does not compile with what imports it
+  /usr/bin/python3 scripts/seal_whole.py record                    ledger rows (dag/transfer.yaml) and backlog status for
+                                                                   every module under Vendor/Whole/ that has none
+"""
+import glob, hashlib, json, os, re, subprocess, sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(REPO)
+MON = {'10': 'Oct', '11': 'Nov', '12': 'Dec'}
+FORBID = re.compile(r'\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC|\bsorry\b')
+KEEP = ('Mathlib', 'Lean', 'Batteries', 'Std', 'Init', 'Aesop', 'Qq')
+BUILT = ('Theorems.', 'Definitions.', 'Vendor.', 'Solutions.', 'Certificates.', 'ForMathlib.', 'P2M', 'Architect')
+
+def modules():
+    M = {}
+    for l in open('scripts/intake_modules.tsv', encoding='utf-8'):
+        if not l.strip() or l.startswith('#'): continue
+        r = l.rstrip('\n').split('\t') + [''] * 7
+        if r[0] == 'module': continue
+        M[r[0]] = dict(src=r[1], aliases=[a for a in r[4].split(',') if a], imports=[a for a in r[5].split(',') if a], spans=r[6])
+    return M
+M = modules(); ORDER = list(M); ALIAS = {a: m for m, v in M.items() for a in v['aliases']}
+def whole_module(m):
+    mm = re.match(r'intake/raw/plans_2026-(\d\d)-(\d\d)', M[m]['src'])
+    return f"Vendor.Whole.{MON[mm.group(1)]}{mm.group(2)}.{m}" if mm else f"Vendor.Whole.Other.{m}"
+def path(mod): return mod.replace('.', '/') + '.lean'
+def units():   # intake source -> the imports that stand for it, for a file sealed by a unit of the pipeline
+    out = {}
+    for p in sorted(glob.glob('scripts/pipeline/units/unit*.json')):
+        if p.endswith('.spec.json'): continue
+        c = json.load(open(p, encoding='utf-8'))
+        for m in c.get('modules', []):
+            if not m.get('plan', '').startswith('intake/raw/') or not m['module'].startswith('Plans.'): continue
+            imps = ['Definitions.' + b for b, v in c.get('external_bundles', {}).items() if any(d[0] == m['module'] for d in v.get('decls', []))]
+            imps.append('Vendor.' + m['module'][len('Plans.'):])
+            imps += ['Theorems.Thm_' + n.get('id', n['rh'].replace('.', '_')) for n in c.get('nodes', []) if n['module'] == m['module']]
+            if all(os.path.exists(path(i)) for i in imps): out[m['plan']] = imps
+    return out
+UNITS = units()
+def sealed_whole():   # intake source -> module, for the modules already under Vendor/Whole/
+    out = {}
+    for p in glob.glob('Vendor/Whole/**/*.lean', recursive=True):
+        m = re.match(r'-- VENDORED from (intake/\S+?)@', open(p, encoding='utf-8').readline())
+        if m: out[m.group(1)] = p[:-5].replace('/', '.')
+    return out
+def graph_ids():   # a statement that was never frozen, by the id its file would have: the intake file that declares it
+    out = {}
+    for l in open('dag/intake_graph.jsonl', encoding='utf-8'):
+        t = json.loads(l); out.setdefault(t['name'].replace('.', '_').lower(), set()).add(t['module'])
+    return out
+
+def intake_imports(m, ids):   # the intake files a file imports directly
+    out = list(M[m]['imports'])
+    for i in re.findall(r'^import (\S+)\s*$', open(M[m]['src'], encoding='utf-8').read(), re.M):
+        x = None
+        if i in M: x = i
+        elif i.startswith('Plans.') and i.split('.')[-1] in ALIAS: x = ALIAS[i.split('.')[-1]]
+        elif i.startswith('Plans.') and i.split('.')[-1] in M: x = i.split('.')[-1]
+        elif i.startswith('Theorems.Thm_') and not os.path.exists(path(i)):
+            c = ids.get(i[len('Theorems.Thm_'):].lower(), set())
+            if len(c) == 1: x = next(iter(c))
+        if x and x not in out: out.append(x)
+    return out
+IDS = {}
+def closure(m):   # every intake file reached from `m` through imports, `m` excluded
+    seen = []; todo = intake_imports(m, IDS)
+    while todo:
+        y = todo.pop()
+        if y in seen or y == m: continue
+        seen.append(y); todo += intake_imports(y, IDS)
+    return seen
+
+def lay_out(m, whole, ids):
+    """The module text for intake module `m`, or (None, why)."""
+    src = M[m]['src']; t = open(src, encoding='utf-8').read()
+    if M[m]['spans']:
+        L = t.split('\n'); t = '\n'.join('\n'.join(L[int(a) - 1:int(b)]) for a, b in (x.split('-') for x in M[m]['spans'].split(','))) + '\n'
+    def stand_in(x):
+        if M[x]['src'] in whole: return [whole[M[x]['src']]]
+        if M[x]['src'] not in UNITS: return None
+        # a file sealed by a unit keeps its public names in its statement files, which its vendored module does not import:
+        # the files it imports (and theirs) are named here too, so that everything the intake file reached is reached
+        out = list(UNITS[M[x]['src']])
+        for y in closure(x):
+            r = [whole[M[y]['src']]] if M[y]['src'] in whole else UNITS.get(M[y]['src'])
+            if r is None: return None
+            out += [i for i in r if i not in out]
+        return out
+    def resolve(i):
+        if i == 'Mathlib' or i.split('.')[0] in KEEP: return [i]
+        if i.startswith(BUILT) and os.path.exists(path(i)): return [i]
+        x = None
+        if i in M: x = i
+        elif i.startswith('Plans.') and i.split('.')[-1] in ALIAS: x = ALIAS[i.split('.')[-1]]
+        elif i.startswith('Plans.') and i.split('.')[-1] in M: x = i.split('.')[-1]
+        elif i.startswith('Theorems.Thm_'):
+            c = ids.get(i[len('Theorems.Thm_'):].lower(), set())
+            if len(c) == 1: x = next(iter(c))
+        return stand_in(x) if x else None
+    seen = []; out = []; first = True
+    for x in M[m]['imports']:
+        r = stand_in(x)
+        if r is None: return None, f'the file it is laid out after, {x}, is not in the build'
+        seen += [i for i in r if i not in seen]
+    for ln in t.split('\n'):
+        mm = re.match(r'^import (\S+)\s*$', ln)
+        if not mm: out.append(ln); continue
+        r = resolve(mm.group(1))
+        if r is None: return None, f'import {mm.group(1)} is not in the build'
+        new = [i for i in r if i not in seen]; seen += new
+        if first: new = [i for i in seen]; first = False   # the layout's imports go with the first import line
+        out += ['import ' + i for i in new]
+    body = []
+    for ln in out:
+        if FORBID.search(ln):
+            if re.match(r'^\s*--', ln): continue
+            return None, 'a word the forbidden scan reads, outside a comment line: ' + ln.strip()[:80]
+        body.append(ln)
+    commit = subprocess.run(['git', 'log', '-1', '--format=%h', '--', src], capture_output=True, text=True).stdout.strip()
+    sha = hashlib.sha256(open(src, 'rb').read()).hexdigest()
+    head = (f"-- VENDORED from {src}@{commit} (whole file, sealed as it is; source sha256 {sha}): only the import lines are mapped to the\n"
+            f"-- build's modules" + (f"; lines {M[m]['spans']} kept (the others are another sealed file's declarations)" if M[m]['spans'] else '') + ".\n"
+            "-- Generator: scripts/seal_whole.py. Do not edit; regenerate.\n")
+    return head + '\n'.join(body), None
+
+def build():
+    subprocess.run(['sh', 'scripts/mk_roots.sh'], check=True, capture_output=True)
+    r = subprocess.run(['lake', 'build', 'Vendor'], capture_output=True, text=True); out = r.stdout + r.stderr
+    failed = {}
+    for mm in re.finditer(r'^✖ \[\d+/\d+\] Building (Vendor\.Whole\.\S+)', out, re.M):
+        e = re.search(r'^error: ' + re.escape(path(mm.group(1))) + r':\d+:\d+: (.*)$', out, re.M)
+        failed[mm.group(1)] = e.group(1)[:160] if e else 'did not compile'
+    return r.returncode, failed, out
+
+if sys.argv[1] == 'seal':
+    want = [m for m in ORDER if m in sys.argv[2:]]; missing = [x for x in sys.argv[2:] if x not in M]
+    assert not missing, ('not on scripts/intake_modules.tsv', missing)
+    whole = sealed_whole(); ids = graph_ids(); IDS.update(ids); written = {}; held = {}
+    for m in want:
+        if M[m]['src'] in whole or M[m]['src'] in UNITS: held[m] = 'already in the build'; continue
+        mod = whole_module(m)
+        if os.path.exists(path(mod)): held[m] = 'a module of this name exists'; continue
+        text, why = lay_out(m, whole, ids)
+        if text is None: held[m] = why; continue
+        os.makedirs(os.path.dirname(path(mod)), exist_ok=True); open(path(mod), 'w', encoding='utf-8').write(text)
+        whole[M[m]['src']] = mod; written[m] = mod
+    print(f'{len(written)} modules written; not written: {held}', flush=True)
+    for it in range(12):
+        rc, failed, out = build()
+        if rc == 0: print('lake build Vendor: passes'); break
+        if not failed: print('lake build Vendor failed outside the whole-file modules:'); print(out[-1500:]); break
+        bad = set(failed)
+        ch = True
+        while ch:   # what imports a module that did not compile goes with it
+            ch = False
+            for m, mod in written.items():
+                if mod in bad or not os.path.exists(path(mod)): continue
+                if any(re.search(r'^import ' + re.escape(b) + r'$', open(path(mod), encoding='utf-8').read(), re.M) for b in bad): bad.add(mod); ch = True
+        for m, mod in list(written.items()):
+            if mod in bad:
+                os.remove(path(mod)); held[m] = failed.get(mod, 'imports a module that did not compile'); del written[m]
+        print(f'pass {it + 1}: taken out {sorted(bad)}', flush=True)
+    json.dump({'sealed': written, 'held': held}, open('.lake/seal_whole_last.json', 'w'), indent=1, ensure_ascii=False)
+    print('sealed whole:', sorted(written)); print('held:', json.dumps(held, ensure_ascii=False, indent=1))
+elif sys.argv[1] == 'record':
+    led = open('dag/transfer.yaml', encoding='utf-8').read(); rows = []; srcs = {}
+    for p in sorted(glob.glob('Vendor/Whole/**/*.lean', recursive=True)):
+        h = open(p, encoding='utf-8').readline(); m = re.match(r'-- VENDORED from (intake/\S+?)@(\w+) \(whole file, sealed as it is; source sha256 (\w+)\)', h)
+        mod = p[:-5].replace('/', '.'); srcs[m.group(1)] = mod
+        if f'node: whole:{mod}\n' in led: continue
+        rows.append(f"  - source: \"{m.group(1)}@{m.group(2)} (whole file)\"\n    node: whole:{mod}\n    stage: verified\n"
+                    f"    note: \"sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module {mod} by lake build Vendor, hashed in statements.lock; no statement file per theorem\"\n")
+    open('dag/transfer.yaml', 'a', encoding='utf-8').write(''.join(rows))
+    bl = open('dag/backlog.tsv', encoding='utf-8').read().split('\n'); n = 0
+    for i, l in enumerate(bl):
+        r = l.split('\t')
+        if len(r) == 4 and r[3] in srcs and not r[0].startswith('SEALED'): r[0] = 'SEALED(whole file)'; bl[i] = '\t'.join(r); n += 1
+    open('dag/backlog.tsv', 'w', encoding='utf-8').write('\n'.join(bl))
+    print(f'{len(rows)} ledger rows, {n} backlog rows')

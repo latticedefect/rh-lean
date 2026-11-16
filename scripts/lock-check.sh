@@ -8,7 +8,7 @@ grep '\.lean$' statements.lock | while read -r sum f; do
   cur=$(shasum -a 256 "$f" | cut -d' ' -f1)
   [ "$cur" = "$sum" ] || { echo "LOCK: $f changed since it was locked" >&2; exit 1; }
 done || fail=1
-for f in $(find Theorems -name '*.lean' | sort); do
+for f in $({ find Theorems -name '*.lean'; if [ -d Vendor/Whole ]; then find Vendor/Whole -name '*.lean'; fi; } | sort); do
   grep -q " $f\$" statements.lock || { echo "LOCK: $f is not in statements.lock (run scripts/lock-update.sh in a statement-change commit)" >&2; fail=1; }
 done
 [ $fail -eq 0 ] && echo "lock-check: ok"

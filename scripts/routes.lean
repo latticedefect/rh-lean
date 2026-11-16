@@ -12,6 +12,7 @@ One JSON line per frozen statement (a constant declared in a `Theorems.*` module
 -/
 import Solutions
 import Theorems
+import Vendor   -- 2026-11-15: the whole-file modules (Vendor.Whole.*, scripts/seal_whole.py) hold statements too
 open Lean Meta
 
 /-- Constants used by a declaration: its type and its value (theorem, definition or opaque). -/
@@ -54,7 +55,7 @@ run_meta do
   for (n, ci) in env.constants.toList do
     if n.isInternal then continue
     let some m := modOf n | continue
-    unless (`Theorems).isPrefixOf m do continue
+    unless (`Theorems).isPrefixOf m || (`Vendor.Whole).isPrefixOf m do continue
     if let .thmInfo _ := ci then frozen := frozen.push (n, m)
   let frozenSet : NameSet := frozen.foldl (fun s (n, _) => s.insert n) {}
   let isOpen (n : Name) : Bool := match env.find? n with
