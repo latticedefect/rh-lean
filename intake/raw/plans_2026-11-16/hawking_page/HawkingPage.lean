@@ -1489,4 +1489,148 @@ theorem e8_glue_three {t : ℝ} (ht : 0 < t) : 1 + thetaP Qz t = thD4 t ^ 2 + 3 
 
 end
 
+/-! ## The duality tested against rung definiteness -/
+
+/-- The dual rung: `D* = 1 + t*²`, `t* = (t + 1)/(t − 1)`, `t = √(D − 1)` (`kw_duality`). -/
+noncomputable def dualRung (D : ℝ) : ℝ := 1 + ((Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1)) ^ 2
+
+lemma sqrt_dualRung {D : ℝ} (hD : 2 < D) :
+    Real.sqrt (dualRung D - 1) = (Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1) := by
+  unfold dualRung
+  rw [add_sub_cancel_left, Real.sqrt_sq]
+  exact (div_pos (by linarith [one_lt_sqrt hD]) (by linarith [one_lt_sqrt hD])).le
+
+theorem dualRung_gt_two {D : ℝ} (hD : 2 < D) : 2 < dualRung D := by
+  have h := (kw_duality _ (one_lt_sqrt hD)).1
+  unfold dualRung
+  nlinarith [h]
+
+/-- The duality is an involution on the rungs above the extremal one. -/
+theorem dualRung_involutive {D : ℝ} (hD : 2 < D) : dualRung (dualRung D) = D := by
+  have ht := one_lt_sqrt hD
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  rw [dualRung, sqrt_dualRung hD, (kw_duality _ ht).2.1, hs]; ring
+
+/-- On the dual rung the Boltzmann variable is `e^{−touch}`: `y_{D*} = 1/√(D − 1)`. -/
+theorem yRung_dualRung {D : ℝ} (hD : 2 < D) : yRung (dualRung D) = (Real.sqrt (D - 1))⁻¹ := by
+  rw [yRung_eq_dual, sqrt_dualRung hD, (kw_duality _ (one_lt_sqrt hD)).2.1]
+
+/-- **The duality sends the open range to the decided range**: for `2 < D < 4`, `D* > 12` (in fact `D* > 8 + 4√3`). -/
+theorem dualRung_gt_twelve {D : ℝ} (h2 : 2 < D) (h4 : D < 4) : 12 < dualRung D := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, one_lt_sqrt h2, Real.sq_sqrt (by linarith), rfl⟩
+  have ht2 : t < 1.74 := by nlinarith
+  unfold dualRung; rw [hdef, div_pow]
+  have hp : (0 : ℝ) < (t - 1) ^ 2 := pow_pos (by linarith) 2
+  have key : 11 < (t + 1) ^ 2 / (t - 1) ^ 2 := by
+    rw [lt_div_iff₀ hp]
+    nlinarith [mul_pos (sub_pos.mpr ht) (sub_pos.mpr ht2)]
+  linarith
+
+/-- The dual-exceptional rungs: for `n ≥ 1` the dual of the lattice rung `8n + 12` lies in the open range `(2, 4)`. -/
+theorem dualRung_exceptional_range (n : ℕ) (hn : 1 ≤ n) :
+    2 < dualRung (8 * n + 12) ∧ dualRung (8 * n + 12) < 4 := by
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hD : (2 : ℝ) < 8 * n + 12 := by linarith
+  refine ⟨dualRung_gt_two hD, ?_⟩
+  obtain ⟨r, hr, hs, hdef⟩ : ∃ r : ℝ, 1 < r ∧ r ^ 2 = 8 * (n : ℝ) + 12 - 1 ∧ Real.sqrt (8 * (n : ℝ) + 12 - 1) = r :=
+    ⟨_, one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
+  have hr4 : 4 ≤ r := by nlinarith
+  unfold dualRung; rw [hdef, div_pow]
+  have hp : (0 : ℝ) < (r - 1) ^ 2 := pow_pos (by linarith) 2
+  have key : (r + 1) ^ 2 / (r - 1) ^ 2 < 3 := by
+    rw [div_lt_iff₀ hp]; nlinarith
+  linarith
+
+/-- **On the dual side definiteness is decided**: for `2 < D < 4`, rung `D*` is definite iff `D*` is not one of the
+lattice rungs `8n + 12` (the sealed `rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`): there the only
+obstruction is a trivial zero of `ζ`. -/
+theorem dual_definite_iff {D : ℝ} (h2 : 2 < D) (h4 : D < 4) :
+    RH.FoldOrbits.RungDefinite (dualRung D) ↔ ∀ n : ℕ, dualRung D ≠ 8 * n + 12 := by
+  have h12 := dualRung_gt_twelve h2 h4
+  constructor
+  · intro hd n hn
+    rw [hn] at hd
+    exact RH.FoldOrbits.not_rungDefinite_twelve_add n hd
+  · intro hex
+    exact RH.FoldOrbits.rungDefinite_of_gt_four (by linarith) hex
+
+/-- **The duality does not carry definiteness**: if rung `D` were definite exactly when its dual is, for every
+`2 < D < 4`, the Riemann hypothesis would be false. (The dual of rung 20 lies in `(2, 4)`; rung 20 is not definite,
+because of the trivial zero `ζ(−4) = 0`.) -/
+theorem duality_preserving_refutes_rh
+    (h : ∀ D : ℝ, 2 < D → D < 4 → (RH.FoldOrbits.RungDefinite D ↔ RH.FoldOrbits.RungDefinite (dualRung D))) :
+    ¬ RiemannHypothesis := by
+  intro hRH
+  obtain ⟨h2, h4⟩ := dualRung_exceptional_range 1 le_rfl
+  have hinv : dualRung (dualRung (8 * ((1 : ℕ) : ℝ) + 12)) = 8 * ((1 : ℕ) : ℝ) + 12 :=
+    dualRung_involutive (by norm_num)
+  have hdef := RH.FoldOrbits.rungDefinite_of_rh hRH h2 h4.le
+  have hdual := (h _ h2 h4).mp hdef
+  rw [hinv] at hdual
+  exact RH.FoldOrbits.not_rungDefinite_twelve_add 1 hdual
+
+/-- **RH through the duality**: RH iff definiteness pulls back along the duality from the decided side, and the
+countably many dual-exceptional rungs `(8n + 12)*`, `n ≥ 1`, are definite. -/
+theorem rh_iff_pullback_and_exceptional :
+    RiemannHypothesis ↔
+      (∀ D : ℝ, 2 < D → D < 4 → RH.FoldOrbits.RungDefinite (dualRung D) → RH.FoldOrbits.RungDefinite D) ∧
+        (∀ n : ℕ, 1 ≤ n → RH.FoldOrbits.RungDefinite (dualRung (8 * n + 12))) := by
+  constructor
+  · intro hRH
+    refine ⟨fun D h2 h4 _ => RH.FoldOrbits.rungDefinite_of_rh hRH h2 h4.le, fun n hn => ?_⟩
+    obtain ⟨h2, h4⟩ := dualRung_exceptional_range n hn
+    exact RH.FoldOrbits.rungDefinite_of_rh hRH h2 h4.le
+  · rintro ⟨hpull, hex⟩
+    refine RH.KerrComplexTime.rh_iff_corner.mpr fun D h2 h4 => ?_
+    rcases lt_or_eq_of_le h4 with hlt | heq
+    · by_cases hd : RH.FoldOrbits.RungDefinite (dualRung D)
+      · exact hpull D h2 hlt hd
+      · have h12 := dualRung_gt_twelve h2 hlt
+        have hx : ∃ n : ℕ, dualRung D = 8 * n + 12 := by
+          by_contra hne
+          exact hd (RH.FoldOrbits.rungDefinite_of_gt_four (by linarith) fun n hn => hne ⟨n, hn⟩)
+        obtain ⟨n, hn⟩ := hx
+        have hn1 : 1 ≤ n := by
+          by_contra h0
+          have hz : n = 0 := by omega
+          subst hz
+          simp at hn
+          linarith
+        have hfin := hex n hn1
+        rw [← hn, dualRung_involutive h2] at hfin
+        exact hfin
+    · rw [heq]; exact RH.FoldOrbits.rungDefinite_four
+
+/-- The dual-exceptional lines: the corner line of `(8n + 12)*` is at distance
+`√(8n + 11)/(√(8n + 11) − 1)²` from the critical line (`σ − ½ = (D − 2)/4`); they accumulate at `σ = ½`. -/
+theorem exceptional_line (n : ℕ) :
+    (dualRung (8 * n + 12) - 2) / 4 =
+      Real.sqrt (8 * (n : ℝ) + 11) / (Real.sqrt (8 * (n : ℝ) + 11) - 1) ^ 2 := by
+  have hD : (2 : ℝ) < 8 * n + 12 := by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+                                       linarith
+  have hr := one_lt_sqrt hD
+  unfold dualRung
+  rw [show (8 : ℝ) * n + 12 - 1 = 8 * n + 11 by ring] at hr ⊢
+  have a : Real.sqrt (8 * (n : ℝ) + 11) - 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- The reflection `D ↦ 4 − D` (the corner line `σ ↦ 1 − σ`) does carry definiteness: the rung function on its corner
+line is the same product. This is the symmetry the duality is not. -/
+theorem rungDefinite_reflect (D : ℝ) :
+    RH.FoldOrbits.RungDefinite (4 - D) ↔ RH.FoldOrbits.RungDefinite D := by
+  have key : ∀ t : ℝ, RH.FoldOrbits.rungM (4 - D) (((4 - D : ℝ) : ℂ) / 4 + t * Complex.I) =
+      RH.FoldOrbits.rungM D ((D : ℂ) / 4 + t * Complex.I) := by
+    intro t
+    unfold RH.FoldOrbits.rungM
+    rw [show ((4 - D : ℝ) : ℂ) / 4 + t * Complex.I - ((4 - D : ℝ) : ℂ) / 2 + 1 = (D : ℂ) / 4 + t * Complex.I by
+        push_cast; ring,
+      show (D : ℂ) / 4 + t * Complex.I - (D : ℂ) / 2 + 1 = ((4 - D : ℝ) : ℂ) / 4 + t * Complex.I by push_cast; ring]
+    ring
+  unfold RH.FoldOrbits.RungDefinite
+  constructor
+  · intro h t; rw [← key t]; exact h t
+  · intro h t; rw [key t]; exact h t
+
 end RH.HawkingPage

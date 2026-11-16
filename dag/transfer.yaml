@@ -29525,3 +29525,35 @@ transfers:
     node: whole:Vendor.Whole.Nov16.GenDoor
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.GenDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/Cert3.lean@a2b866ae2 (whole file)"
+    node: whole:Vendor.Whole.Nov16.Cert3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.Cert3 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean@218ae3162 (whole file)"
+    node: whole:Vendor.Whole.Nov16.DiagLemmas
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.DiagLemmas by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/DiagModes.lean@218ae3162 (whole file)"
+    node: whole:Vendor.Whole.Nov16.DiagModes
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.DiagModes by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean@523d07072 (whole file)"
+    node: whole:Vendor.Whole.Nov16.DkExact
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.DkExact by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean@8fa25376b (whole file)"
+    node: whole:Vendor.Whole.Nov16.KValues
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.KValues by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/Odd3.lean@1dd5935a9 (whole file)"
+    node: whole:Vendor.Whole.Nov16.Odd3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.Odd3 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/OddSectorThree.lean@84ba7ef8d (whole file)"
+    node: whole:Vendor.Whole.Nov16.OddSectorThree
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.OddSectorThree by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean@77ded3b0a (whole file)"
+    node: whole:Vendor.Whole.Nov16.ThreeForm
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.ThreeForm by lake build Vendor, hashed in statements.lock; no statement file per theorem"

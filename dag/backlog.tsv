@@ -533,15 +533,15 @@ UNFILED(door: 5 of 124; riemannHypothesis_of_confined_rungs, rh_iff_confined_run
 UNFILED(door: 1 of 6; riemannHypothesis_of_corrected_tendsto on the sealed riemann_hypothesis_of_zeta_ne_zero, open input the corrected Euler products tending to 1 on ½ < Re s < 1 (Ward convergence); not sealed, Tom's word needed)	6	0	intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean
 UNFILED(door: 2 of 58; rh_of_brandt_banach_clip and rh_of_brandt_banach_heckeClip on the sealed rh_of_brandt_banach, horth proved at every cascade level by the Hecke or Fricke flow clip; the Hecke flow's limit is the photon projection at every Eichler level and at the 58 certified levels, with receipt 367's step 1/4 at rate (1+2√2)/4 there (quarterFlow_tendsto_cert) and step 1/(ℓ+1) at rate 2√ℓ/(ℓ+1) at every Eichler level; open input hbanach for the clipped vectors; not sealed, Tom's word needed)	58	0	intake/raw/plans_2026-11-16/ricci_clip_horth/RicciHorth.lean
 UNFILED(door: 2 of 5; rungs_of_corrected_tendsto and zeroFreeAbove_of_corrected_tendsto on the sealed rungs_definite_iff_zeroFree, open input Ward convergence below Re s = 1; ward_tendsto_of_one_lt_re proves the top rung; not sealed, Tom's word needed)	5	0	intake/raw/plans_2026-11-16/blowup_reader/WardBase.lean
-UNFILED(feeds a door)	2	0	intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean
-UNFILED(feeds a door)	4	0	intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean
-UNFILED(feeds a door)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean
 UNFILED(on the map, no door: the line Re s = 1 of the Ward route from the cited PNTError; euler_line_tendsto and corrected_line_tendsto, the edge of the top rung; not sealed, Tom's word needed)	29	0	intake/raw/plans_2026-11-16/blowup_reader/WardLine.lean
-UNFILED(feeds a door)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean
 UNFILED(on the map, no door: the cited Vinogradov–Korobov region in rung coordinates, zeroFreeBand_of_VK and vkWidth_tendsto_zero; not sealed, Tom's word needed)	5	0	intake/raw/plans_2026-11-16/blowup_reader/VinogradovKorobov.lean
-UNFILED(feeds a door)	28	0	intake/raw/plans_2026-11-16/odd_sector_three/DiagModes.lean
+SEALED(whole file)	28	0	intake/raw/plans_2026-11-16/odd_sector_three/DiagModes.lean
 UNFILED(no route; e8_roots_eq (the 240 roots of E8, via an isometry from RH.E8Hodge.rootList, are the Hurwitz pairs of total norm 2 glued mod the prime (1+i) over 2), fibres_spec and act_mem (10 free orbits of the 24 Hurwitz units, the discrete Hopf S3 -> S7 -> S4, base the cross-polytope of S4); not sealed, Tom's word needed)	15	0	intake/raw/plans_2026-11-16/hopf_e8/HopfE8.lean
-UNFILED(feeds a door)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/Cert3.lean
-UNFILED(feeds a door)	11	0	intake/raw/plans_2026-11-16/odd_sector_three/Odd3.lean
-UNFILED(door: 1 of 12; riemannHypothesis_of_cross_three on the sealed riemannHypothesis_of_oddPos_three_of_cross, OddPos 3 proved (oddPos_three, from oddSector_three_ge and weilS_odd_three_eq), with statPos_log_three and cross_two_three; open input Cross (log n) (log (n + 1)) for n ≥ 3; not sealed, Tom's word needed)	12	0	intake/raw/plans_2026-11-16/odd_sector_three/OddSectorThree.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/Cert3.lean
+SEALED(whole file)	11	0	intake/raw/plans_2026-11-16/odd_sector_three/Odd3.lean
+SEALED(whole file)	12	0	intake/raw/plans_2026-11-16/odd_sector_three/OddSectorThree.lean
 UNFILED(next step, no Lean yet: level-6 Q(i) certificate exists (qi_six_budget POS, qi_six_shrink ~12k pieces); sharpen the tail bound to T ~ 100-150, then LevelSix/Lift6/CheckSound6/chunks/Cover6 on the qi_level_five template)	0	0	compute/receipts/2026-11-16_qi_six_shrink
