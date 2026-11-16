@@ -2,12 +2,13 @@
 
 Tom: the link `https://hexagonmath.org/2611.00175v1`; "since our RH is based on tiny blackholes in dimensions and phase seems
 to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are missing the so what"; "the operator is here";
-"don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving".
+"don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving"; "Primes as a trace", "d-1/2?";
+"tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 57 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 72 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
@@ -256,6 +257,56 @@ double-trace piece is what the paper computes (`q₄ = −2.234(3)`). Not tested
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
+## 4b. The primes as a trace, and the line `(D − 1)/2`
+
+§4 put the operator on the floor side of `rh_iff_floor_ge_flips`. This is the other side.
+
+**The prime letters.** Take the primes as letters, the letter `p` with energy `log p`; the state `n = p^m` is the letter `p`
+wound `m` times around the thermal circle, exactly as the paper's `zₙ(x) = z(xⁿ)` is a letter wound `n` times.
+* **[Lean]** `zeta_confined` (Mathlib's Euler product): for `Re s > 1`, `ζ(s) = ∏_p (1 − p^{−s})⁻¹`. This is the paper's
+  confined partition function `∏ₙ (1 − zₙ)⁻¹`, with one mode per prime and attraction `z_p = p^{−s}`: **`ζ` is the confined
+  phase of the prime letters at inverse temperature `s`.** Every mode is massive for real `s > 0` (`1 − p^{−s} > 0`); the
+  pole at `s = 1` is not one mode going soft, it is the product over all modes diverging (the density of primes) **[reading]**
+  for the last sentence.
+* **[Lean]** `primeEnergy` (Mathlib): `Σ Λ(n) n^{−s} = −ζ′(s)/ζ(s)`: the von Mangoldt series is `−d/ds log` of that partition
+  function, the energy of the prime letters at inverse temperature `s`.
+* **[Lean]** `vonMangoldt_prime_pow`: `Λ(p^m) = log p`: the letter wound `m` times carries the energy of the letter, `log p`,
+  not `m log p`. This is the trace of `H e^{−m s H}` over the letters (`H p = log p`), one term per winding `m`, which is how
+  `−d/ds` of `Σ_m (1/m) Tr e^{−msH}` reads **[by hand]** for the last identification.
+
+**The record's flips are that trace, cut at the level.**
+* **[Lean]** `primeTrace x τ = Σ_{n ≤ x} Λ(n) n^{−(½ + iτ)}`, and `primeSym_eq_re`: the sealed flip kernel
+  `P_x(τ) = Σ_{n ≤ x} Λ(n) n^{−1/2} cos(τ log n)` is `Re primeTrace x τ` (through `prime_weight`: the Boltzmann weight of the
+  state `n` at inverse temperature `½ + iτ` has real part `cos(τ log n)/√n`). `primeTrace_primePowers`: only wound prime
+  letters (`n = p^m ≤ x`) contribute.
+* So the flips are the energy of the prime letters at the **complex inverse temperature `½ + iτ`**: the critical line is
+  inverse temperature `½`. In the paper's variable `y = e^{−β/2}` the weight `n^{−1/2} = e^{−(log n)/2}` is `y^E` at `β = 1`,
+  `E = log n`: the same half-unit Boltzmann factor the paper introduces for the fermions **[reading]** for this sentence.
+* The series itself does not converge at `Re s = ½`; only the truncation at level `x` exists there. That truncation is the
+  record's level. `primeEnergy` and `zeta_confined` are statements in `Re s > 1`; nothing here continues the trace to the line.
+
+**The door with a trace on one side and the operator on the other.** **[Lean]** `flipTerm_eq_primeFlips` and
+`rh_iff_primeTrace_le_oneLoop`: **RH iff on every window with zero pole moment, at every level,**
+
+    (2/π) ∫₀^∞ ĝ(τ)² · Re primeTrace x τ dτ  ≤  (1/π) ∫₀^∞ ĝ(τ)² · (½ Re oneLoop(−¾ + iτ/2) − γ − log π) dτ.
+
+Left: the energy trace of the prime letters at inverse temperature `½ + iτ`, cut at the level. Right: the eigenvalue of the
+one-loop dilatation operator at spin `−¾ + iτ/2`. The open input is unchanged (it is `rh_iff_floor_ge_flips`'s). What is
+not shown: that the two sides are traces of one operator on one space. The prime letters (energies `log p`) and the letters
+of `S³` (energies `k/2`, §4) are different spectra; the only bridge written is that both `Tr D₀^{−s}` and `ζ` are built
+from the integers.
+
+**`(D − 1)/2`: the second copy of the primes.** On rung `D` the function is `ζ(w)ζ(w − D/2 + 1)`.
+* **[Lean]** `rung_logDeriv`: for `Re w > 1` and `Re(w − D/2 + 1) > 1`,
+  `−(rungM D)′/rungM D (w) = Σ Λ(n) n^{−w} + Σ Λ(n) n^{−(w − D/2 + 1)}`: **on rung `D` the prime letters come in two copies,
+  the second shifted by `D/2 − 1`**, the same number as the degree of the form and the exponent of the cap integral (§5).
+* **[Lean]** `prime_weight_norm`, `shifted_prime_weight_norm`: the first copy has the weight `n^{−1/2}` on `Re w = ½`, and
+  **the shifted copy has the weight `n^{−1/2}` on `Re w = (D − 1)/2`** (`spinAxis D`). The rung's two lines are its two
+  horizons (`r₋ = ½`, `r₊ = (D − 1)/2`, sealed `foldKerr_horizons`): each horizon is the line on which one copy of the primes
+  is at inverse temperature `½`. That is the `(d − 1)/2`: `3/2` on rung 4, `7/2` on rung 8.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
 ## 5. The twist
 
 **In the paper.** The letters split by parity of `k`: bosons at even `k` (integer energy), fermions at odd `k` (half-integer
@@ -298,8 +349,12 @@ reading the twist `D4 → D8`, `S³ → S⁷` is the fermion sign `(−1)^F`, th
 is the twist Tom means (as against the Hopf fibration `S³ → S⁷ → S⁴`, or the twisted trace form that makes the icosians
 `E₈`, `LIVE_PROOF.md` §"The icosian ring") is not settled here.
 
-**`S⁷`: the three-form, tested.** The counterpart on `S⁷` of the gluon on `S³` is the conformal three-form gauge field (a
-four-form field strength, the middle-degree form in eight dimensions, as the two-form `F` is in four). **[by hand]** Its
+**`S⁷`: a three-form potential, tested, and it was the wrong object.** What was tested is one field on `S⁷`: the conformal
+gauge field whose potential is a three-form and whose field strength is a four-form (the middle degree `D/2` in eight
+dimensions, as the two-form `F` is in four). Tom: "isn't this 6 form?", "s7 is two copies of s3 glued". The photon's `F`
+can be carried up two ways that agree only at `D = 4`: the middle degree `D/2` (a four-form at `D = 8`), or `D − 2` (a
+six-form at `D = 8`); and the six-form on `S⁷` is the product of the volume three-forms of the two `S³` of which `S⁷` is
+the join. The test below is of the first; the gluing is the next block. **[by hand]** Its
 letters come from the character `x⁴(70 − 112x + 56x² − 16x³ + 2x⁴)/(1 − x)⁸` (the four-forms, less `dF = 0` and `d*F = 0`,
 plus the relations among them; the same pattern gives the gluon's `x²(6 − 8x + 2x²)/(1 − x)⁴`), which reduces to
 `z₈(x) = 2x⁴(35 − 21x + 7x² − x³)/(1 − x)⁷`, against the gluon's `2x²(3 − x)/(1 − x)³`: the coefficients are
@@ -321,11 +376,28 @@ plus the relations among them; the same pattern gives the gluon's `x²(6 − 8x 
   `S⁵` deconfines near rung `3.69`; the sequence is `4, 3.69, 3.53` for `S³, S⁵, S⁷`.)
 
 So with the dictionary of §2 (the letter function's argument is `yRung D`), **the statement "the Hagedorn point of `S^{D−1}`
-is rung `D`" is true for `S³` and false for the three-form on `S⁷`**. What does carry from `D4` to `D8` is the exponent
+is rung `D`" is true for `S³` and false for this single field on `S⁷`**, which says only that this field is not the
+counterpart. What does carry from `D4` to `D8` is the exponent
 `D/2 − 1`. What an `S⁷` counterpart with its Hagedorn point at rung 8 would need: `t² = 7`, `y₈ = (4 − √7)/3`,
 `y₈ + 1/y₈ = 8/3`, `sech(β/2) = κ₋(8) = ¾`. On `S³` the supersymmetric completion (`N = 4`) kept the gluon's function and
 only changed its argument from `x` to `√x` (§1); there is no superconformal theory in eight dimensions to do the same on
 `S⁷`, and no other candidate was tried. This is the open half of "D4 s3 D8 s7", now with one candidate ruled out.
+
+**`S⁷` is two copies of `S³` glued.** `ℝ⁸ = ℝ⁴ ⊕ ℝ⁴`, and `S⁷` is the join of the two unit `S³`.
+* **[Lean]** `harmonics_join`: `(1 + x)/(1 − x)⁷ = ((1 + x)/(1 − x)³)² · 1/(1 − x²)`: the harmonics of `S⁷` are pairs of
+  harmonics of `S³`, with a radial tower of step two (the join coordinate) as the glue.
+* **[Lean]** `scalar_join`: `x³(1 + x)/(1 − x)⁷ = (x(1 + x)/(1 − x)³)² · x/(1 − x²)`: **the conformal scalar on `S⁷` is the
+  square of the conformal scalar on `S³` times the glue `x/(1 − x²) = 1/(2 sinh β)`.**
+* **[Lean]** `rung_join`: for rungs `D₁, D₂`: the horizon ratio of rung `D₁ + D₂` is `(D₁ − 1) + (D₂ − 1) + 1`, the
+  dimension of the join of `S^{D₁−1}` and `S^{D₂−1}`; its second line is `spinAxis D₁ + spinAxis D₂ + ½`; its shift is
+  `(D₁/2 − 1) + (D₂/2 − 1) + 1`. For `4 + 4 = 8`: ratio `7 = 3 + 3 + 1`, line `7/2 = 3/2 + 3/2 + 1/2`, shift
+  `3 = 1 + 1 + 1`. `cap_join`: the cap integrand `(1 − s²)³` of `S⁷` is two copies of `S³`'s and one glue factor.
+  In every one of these the two copies add and the gluing contributes one more unit.
+* Not done: the letter function of "two copies of the `S³` theory glued" is not written down. The scalar's rule (square
+  times `x/(1 − x²)`) applied to the full `N = 4` letter function does not put the Hagedorn point at rung 8 (by hand:
+  `z(y₈)² · y₈/(1 − y₈²) ≈ 22`, not `1`), and the three-form potential's function is not of that form
+  (`z₈/z₄²` is not the glue). What the six-form (the product of the two volume forms) contributes as letters is not
+  worked out. On the lattice side the same gluing is `E₈` from two copies of `D₄` (§5, the twist).
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -356,13 +428,16 @@ only changed its argument from `x` to `√x` (§1); there is no superconformal t
 
 * No rung with `2 < D < 4` is proved definite; the open input of every door here is RH's.
 * The paper's result `b < 0` is used by no Lean statement (§3, last block): the counterpart of `λ` is not identified.
-* No `S⁷` letter count with its Hagedorn point at rung 8; the three-form is ruled out (§5). The general cap-integral rule
+* No `S⁷` letter count with its Hagedorn point at rung 8; the single three-form potential is ruled out and the
+  "two copies of `S³` glued" letter function is not written down (§5).
+* The prime trace is proved as a trace only for `Re s > 1` and as a finite truncation on the critical line; the two sides
+  of `rh_iff_primeTrace_le_oneLoop` are not shown to be traces of one operator (§4b). The general cap-integral rule
   (`p = D/2 − 1`) is proved for `p = 1` and `p = 3` only.
 * The field-by-field split of the letters (bosons even `k`, fermions odd `k`) and the three-form's character are by hand.
 * The operator is not constructed in Lean; the prime side is not shown to be a trace of it (§4). The door
   `rh_iff_flips_le_oneLoopFloor` has the operator's eigenvalue function in it, not the operator.
 * The three saddles against the rung's two horizons and corner, and the free action against floor − flips, are readings (§3).
-* Not sealed: `dag/backlog.tsv` has the file as `door: 4 of 57`, waiting for Tom's word.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 72`, waiting for Tom's word.
 
 ## 8. Record searched
 

@@ -668,4 +668,174 @@ theorem rh_iff_flips_le_oneLoopFloor :
 
 end
 
+/-! ## The primes as a trace -/
+
+section
+open Complex
+open MeasureTheory RH.Thesis RH.Counting.Door2Verbatim RH.Counting.B
+
+/-- The truncated energy trace of the prime letters at inverse temperature `½ + iτ`:
+`Σ_{n ≤ x} Λ(n) n^{−(½ + iτ)}` (letters = primes with energy `log p`; `n = p^m` is the letter `p` wound `m` times). -/
+noncomputable def primeTrace (x τ : ℝ) : ℂ :=
+  ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (ArithmeticFunction.vonMangoldt n : ℂ) * (n : ℂ) ^ (-((1 / 2 : ℂ) + τ * Complex.I))
+
+/-- The Boltzmann weight of the state `n` at inverse temperature `½ + iτ`: real part `cos(τ log n)/√n`. -/
+lemma prime_weight (n : ℕ) (hn : 1 ≤ n) (τ : ℝ) :
+    ((n : ℂ) ^ (-((1 / 2 : ℂ) + τ * Complex.I))).re = Real.cos (τ * Real.log n) / Real.sqrt n := by
+  have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hn)
+  have hpos : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [Complex.cpow_def_of_ne_zero hn0, ← Complex.natCast_log, Complex.exp_re]
+  have hre : ∀ L : ℝ, ((L : ℂ) * (-((1 / 2 : ℂ) + τ * Complex.I))).re = -(L / 2) := by
+    intro L; simp [Complex.mul_re]; try ring
+  have him : ∀ L : ℝ, ((L : ℂ) * (-((1 / 2 : ℂ) + τ * Complex.I))).im = -(τ * L) := by
+    intro L; simp [Complex.mul_im]; try ring
+  rw [hre, him, Real.cos_neg, Real.exp_neg]
+  have h2 : Real.exp (Real.log n / 2) = Real.sqrt n := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hpos]; ring_nf
+  rw [h2]; ring
+
+/-- **The prime flip kernel is the real part of the prime trace**: `P_x(τ) = Re Σ_{n ≤ x} Λ(n) n^{−(½ + iτ)}`. -/
+theorem primeSym_eq_re (x τ : ℝ) : primeSym x τ = (primeTrace x τ).re := by
+  unfold primeSym primeTrace
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  have h1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
+  rw [Complex.re_ofReal_mul, prime_weight n h1 τ]; ring
+
+open Classical in
+/-- Only wound prime letters contribute: the trace runs over the prime powers `n = p^m ≤ x`. -/
+theorem primeTrace_primePowers (x τ : ℝ) :
+    primeTrace x τ = ∑ n ∈ (Finset.Icc 1 ⌊x⌋₊).filter IsPrimePow,
+      (ArithmeticFunction.vonMangoldt n : ℂ) * (n : ℂ) ^ (-((1 / 2 : ℂ) + τ * Complex.I)) := by
+  unfold primeTrace
+  symm
+  apply Finset.sum_filter_of_ne
+  intro n _ h
+  by_contra hc
+  apply h
+  rw [ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr hc]; simp
+
+/-- The letter `p` wound `m` times carries the energy `log p` (not `m log p`): `Λ(p^m) = log p`. -/
+theorem vonMangoldt_prime_pow (p m : ℕ) (hp : p.Prime) (hm : m ≠ 0) :
+    ArithmeticFunction.vonMangoldt (p ^ m) = Real.log p := by
+  rw [ArithmeticFunction.vonMangoldt_apply_pow hm, ArithmeticFunction.vonMangoldt_apply_prime hp]
+
+/-- The prime flips of a window: its pairing with the real part of the prime trace. -/
+noncomputable def primeFlips (x : ℝ) (g : ℝ → ℝ) : ℝ :=
+  (2 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * (primeTrace x τ).re
+
+theorem flipTerm_eq_primeFlips (x : ℝ) (g : ℝ → ℝ) : flipTerm x g = primeFlips x g := by
+  unfold flipTerm primeFlips
+  simp only [primeSym_eq_re]
+
+/-- **RH with a trace on one side and the operator on the other**: RH iff on every window with zero pole moment the
+pairing with the prime trace (the energy of the prime letters at inverse temperature `½ + iτ`, cut at the level) is at
+most the pairing with the one-loop dilatation eigenvalue at spin `−¾ + iτ/2`. -/
+theorem rh_iff_primeTrace_le_oneLoop :
+    _root_.RiemannHypothesis ↔
+      ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → primeFlips x g ≤ oneLoopFloor g := by
+  rw [rh_iff_flips_le_oneLoopFloor]
+  simp only [flipTerm_eq_primeFlips]
+
+end
+
+/-- **`ζ` is the confined partition function with one mode per prime**: `ζ(s) = ∏_p (1 − p^{−s})⁻¹`, the form
+`∏ₙ (1 − zₙ)⁻¹` of the paper's confined phase with `z_p = p^{−s}` (Mathlib's Euler product). -/
+theorem zeta_confined (s : ℂ) (hs : 1 < s.re) :
+    riemannZeta s = ∏' p : Nat.Primes, (1 - (p : ℂ) ^ (-s))⁻¹ :=
+  (riemannZeta_eulerProduct_tprod hs).symm
+
+/-- **The energy of the prime letters is the von Mangoldt series**: `Σ Λ(n) n^{−s} = −ζ′(s)/ζ(s)`, the derivative in
+the inverse temperature of `log` of the confined partition function (Mathlib). -/
+theorem primeEnergy (s : ℂ) (hs : 1 < s.re) :
+    LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s = -deriv riemannZeta s / riemannZeta s :=
+  ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs
+
+/-- **On rung `D` the prime letters come in two copies**, the second shifted by `D/2 − 1`:
+`−(rungM D)′/rungM D (w) = Σ Λ(n) n^{−w} + Σ Λ(n) n^{−(w − D/2 + 1)}`. -/
+theorem rung_logDeriv {D : ℝ} {w : ℂ} (h1 : 1 < w.re) (h2 : 1 < (w - (D : ℂ) / 2 + 1).re) :
+    -(deriv (RH.FoldOrbits.rungM D) w / RH.FoldOrbits.rungM D w) =
+      LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) w +
+        LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) (w - (D : ℂ) / 2 + 1) := by
+  have hz1 : riemannZeta w ≠ 0 := riemannZeta_ne_zero_of_one_le_re h1.le
+  have hz2 : riemannZeta (w - (D : ℂ) / 2 + 1) ≠ 0 := riemannZeta_ne_zero_of_one_le_re h2.le
+  have hw1 : w ≠ 1 := by intro h; rw [h] at h1; simp at h1
+  have hw2 : w - (D : ℂ) / 2 + 1 ≠ 1 := by intro h; rw [h] at h2; simp at h2
+  have d1 : HasDerivAt riemannZeta (deriv riemannZeta w) w := (differentiableAt_riemannZeta hw1).hasDerivAt
+  have hin : HasDerivAt (fun w : ℂ => w - (D : ℂ) / 2 + 1) 1 w := by
+    simpa using ((hasDerivAt_id w).sub_const ((D : ℂ) / 2)).add_const 1
+  have d2 : HasDerivAt (fun w : ℂ => riemannZeta (w - (D : ℂ) / 2 + 1))
+      (deriv riemannZeta (w - (D : ℂ) / 2 + 1)) w :=
+    (((differentiableAt_riemannZeta hw2).hasDerivAt).comp w hin).congr_deriv (mul_one _)
+  have d : HasDerivAt (RH.FoldOrbits.rungM D)
+      (deriv riemannZeta w * riemannZeta (w - (D : ℂ) / 2 + 1) +
+        riemannZeta w * deriv riemannZeta (w - (D : ℂ) / 2 + 1)) w := d1.mul d2
+  rw [d.deriv, ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div h1,
+    ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div h2]
+  unfold RH.FoldOrbits.rungM
+  generalize riemannZeta (w - (D : ℂ) / 2 + 1) = Z2 at hz2 ⊢
+  generalize deriv riemannZeta (w - (D : ℂ) / 2 + 1) = dZ2
+  generalize riemannZeta w = Z1 at hz1 ⊢
+  generalize deriv riemannZeta w = dZ1
+  field_simp; ring
+
+/-- On the line `Re w = ½` the first copy of the prime letters has the weight `n^{−1/2}`. -/
+theorem prime_weight_norm (n : ℕ) (hn : 0 < n) (w : ℂ) (hw : w.re = 1 / 2) :
+    ‖(n : ℂ) ^ (-w)‖ = (n : ℝ) ^ (-(1 / 2 : ℝ)) := by
+  rw [Complex.norm_natCast_cpow_of_pos hn]; simp [hw]
+
+/-- **On the line `Re w = (D − 1)/2` the shifted copy has the weight `n^{−1/2}`**: the rung's second line
+(`spinAxis D`, the outer horizon `r₊`) is where the second copy of the primes is at its critical weight, as the first is
+on `Re w = ½` (the inner horizon `r₋`). -/
+theorem shifted_prime_weight_norm (D : ℝ) (n : ℕ) (hn : 0 < n) (w : ℂ) (hw : w.re = RH.FoldOrbits.spinAxis D) :
+    ‖(n : ℂ) ^ (-(w - (D : ℂ) / 2 + 1))‖ = (n : ℝ) ^ (-(1 / 2 : ℝ)) := by
+  rw [Complex.norm_natCast_cpow_of_pos hn]
+  congr 1
+  have : ((D : ℂ) / 2).re = D / 2 := by simp
+  simp only [Complex.neg_re, Complex.add_re, Complex.sub_re, Complex.one_re, this, hw, RH.FoldOrbits.spinAxis]
+  ring
+
+/-! ## `S⁷` is two copies of `S³` glued -/
+
+/-- **The harmonics of `S⁷` are pairs of harmonics of `S³` with a radial tower of step two**:
+`(1 + x)/(1 − x)⁷ = ((1 + x)/(1 − x)³)² · 1/(1 − x²)` (generating functions of `dim H_k(ℝ⁸)` and `dim H_k(ℝ⁴)`; `ℝ⁸ = ℝ⁴ ⊕ ℝ⁴`,
+`S⁷` the join of two `S³`). -/
+theorem harmonics_join (x : ℝ) (h1 : x ≠ 1) (h2 : x ≠ -1) :
+    (1 + x) / (1 - x) ^ 7 = ((1 + x) / (1 - x) ^ 3) ^ 2 * (1 / (1 - x ^ 2)) := by
+  have a1 : (1 - x) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  have a2 : (1 + x) ≠ 0 := by intro h; apply h2; linarith
+  have a3 : (1 - x ^ 2) ≠ 0 := by
+    rw [show (1 - x ^ 2) = (1 - x) * (1 + x) by ring]; exact mul_ne_zero a1 a2
+  field_simp
+  ring
+
+/-- **The conformal scalar on `S⁷` is the square of the conformal scalar on `S³`, times the glue `x/(1 − x²)`**:
+`x³(1 + x)/(1 − x)⁷ = (x(1 + x)/(1 − x)³)² · x/(1 − x²)`. -/
+theorem scalar_join (x : ℝ) (h1 : x ≠ 1) (h2 : x ≠ -1) :
+    x ^ 3 * (1 + x) / (1 - x) ^ 7 = (x * (1 + x) / (1 - x) ^ 3) ^ 2 * (x / (1 - x ^ 2)) := by
+  have a1 : (1 - x) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  have a2 : (1 + x) ≠ 0 := by intro h; apply h2; linarith
+  have a3 : (1 - x ^ 2) ≠ 0 := by
+    rw [show (1 - x ^ 2) = (1 - x) * (1 + x) by ring]; exact mul_ne_zero a1 a2
+  field_simp
+  ring
+
+/-- **Gluing two rungs**: the horizon ratio of rung `D₁ + D₂` is the sum of the two ratios plus one (the dimension of
+the join of `S^{D₁−1}` and `S^{D₂−1}`), and its second line is the sum of the two second lines plus one half. For
+`D₁ = D₂ = 4`: ratio `7 = 3 + 3 + 1`, line `7/2 = 3/2 + 3/2 + 1/2`, shift `3 = 1 + 1 + 1`. -/
+theorem rung_join {D₁ D₂ : ℝ} (h1 : 2 < D₁) (h2 : 2 < D₂) :
+    RH.KerrComplexTime.km ((D₁ + D₂) / 4) (Real.sqrt (D₁ + D₂ - 1) / 2) /
+        RH.KerrComplexTime.kp ((D₁ + D₂) / 4) (Real.sqrt (D₁ + D₂ - 1) / 2) =
+      RH.KerrComplexTime.km (D₁ / 4) (Real.sqrt (D₁ - 1) / 2) / RH.KerrComplexTime.kp (D₁ / 4) (Real.sqrt (D₁ - 1) / 2) +
+        RH.KerrComplexTime.km (D₂ / 4) (Real.sqrt (D₂ - 1) / 2) / RH.KerrComplexTime.kp (D₂ / 4) (Real.sqrt (D₂ - 1) / 2) + 1 ∧
+      RH.FoldOrbits.spinAxis (D₁ + D₂) = RH.FoldOrbits.spinAxis D₁ + RH.FoldOrbits.spinAxis D₂ + 1 / 2 ∧
+      (D₁ + D₂) / 2 - 1 = (D₁ / 2 - 1) + (D₂ / 2 - 1) + 1 := by
+  refine ⟨?_, ?_, by ring⟩
+  · rw [RH.KerrComplexTime.foldKerr_ratio (D := D₁ + D₂) (by linarith), RH.KerrComplexTime.foldKerr_ratio h1,
+      RH.KerrComplexTime.foldKerr_ratio h2]; ring
+  · unfold RH.FoldOrbits.spinAxis; ring
+
+/-- The cap integrand of `S⁷` is two copies of the cap integrand of `S³` and one glue factor. -/
+theorem cap_join (s : ℝ) : (1 - s ^ 2) ^ 3 = (1 - s ^ 2) * (1 - s ^ 2) * (1 - s ^ 2) := by ring
+
 end RH.HawkingPage
