@@ -67,7 +67,7 @@ lemma Vser_hasSum (k : ℤ) :
   exact h
 
 /-- **The series for even `k`, from below.** With `s ≤ 1/√3` and `ω² ≤ W`. -/
-lemma series_ge_even {k : ℤ} (he : Even k) {s W : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ (Real.sqrt 3)⁻¹)
+lemma series_ge_even {k : ℤ} (he : Even k) {s W : ℝ} (_hs0 : 0 ≤ s) (hs : s ≤ (Real.sqrt 3)⁻¹)
     (hW : (Real.pi * k / Real.log 3) ^ 2 ≤ W) (M : ℕ) :
     ∑ m ∈ range M, s * (1 / 9) ^ m * aE m / (aE m ^ 2 + W) ≤ Vser k := by
   have h := Vser_hasSum k
@@ -134,7 +134,7 @@ lemma series_ge_odd {k : ℤ} (ho : Odd k) {s W : ℝ} (hs : (Real.sqrt 3)⁻¹ 
   linarith
 
 /-- The pole entry for even `k`, from below: `4s/(1 + 4W) ≤ p_k` for `s ≤ 1/√3`, `ω² ≤ W`. -/
-lemma pole_ge_even' {k : ℤ} (he : Even k) {s W : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ (Real.sqrt 3)⁻¹)
+lemma pole_ge_even' {k : ℤ} (he : Even k) {s W : ℝ} (_hs0 : 0 ≤ s) (hs : s ≤ (Real.sqrt 3)⁻¹)
     (hW : (Real.pi * k / Real.log 3) ^ 2 ≤ W) : 4 * s / (1 + 4 * W) ≤ poleCos (Real.log 3) k := by
   rw [poleCos_three, he.neg_one_zpow, mul_one]
   have hω : 0 ≤ (Real.pi * k / Real.log 3) ^ 2 := sq_nonneg _
