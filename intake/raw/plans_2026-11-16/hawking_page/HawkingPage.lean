@@ -838,4 +838,140 @@ theorem rung_join {D₁ D₂ : ℝ} (h1 : 2 < D₁) (h2 : 2 < D₂) :
 /-- The cap integrand of `S⁷` is two copies of the cap integrand of `S³` and one glue factor. -/
 theorem cap_join (s : ℝ) : (1 - s ^ 2) ^ 3 = (1 - s ^ 2) * (1 - s ^ 2) * (1 - s ^ 2) := by ring
 
+/-! ## Gluing: the twist is the exchange of the horizons, and the rung is a count -/
+
+/-- **The twist is the dual rung**: the fermion sign `y ↦ −y` sends rung `D` to rung `D′ = D/(D − 1)`, and
+`1/D + 1/D′ = 1`. In `t = √(D − 1) = √(r₊/r₋)` it is `t ↦ 1/t`: the exchange of the two horizons. -/
+theorem twist_dual_rung {D : ℝ} (hD : 1 < D) :
+    -yRung D = yRung (D / (D - 1)) ∧ 1 / D + 1 / (D / (D - 1)) = 1 ∧
+      Real.sqrt (D / (D - 1) - 1) = (Real.sqrt (D - 1))⁻¹ := by
+  have a1 : D - 1 ≠ 0 := by linarith
+  have a2 : D ≠ 0 := by linarith
+  have e : D / (D - 1) - 1 = (D - 1)⁻¹ := by field_simp; ring
+  have ht : 0 < Real.sqrt (D - 1) := Real.sqrt_pos.mpr (by linarith)
+  refine ⟨?_, ?_, ?_⟩
+  · unfold yRung
+    rw [e, Real.sqrt_inv]
+    have b1 : Real.sqrt (D - 1) + 1 ≠ 0 := by linarith
+    have b2 : (Real.sqrt (D - 1))⁻¹ + 1 ≠ 0 := by positivity
+    have b3 : Real.sqrt (D - 1) ≠ 0 := ht.ne'
+    field_simp
+    ring
+  · field_simp; ring
+  · rw [e, Real.sqrt_inv]
+
+/-- The mass of the Polyakov loop in the twisted sector (what a mode with the fermion sign sees) on rung `D`:
+`1 − z(−y_D) = (3D − 4)/(2(D − 1)√(D − 1))`; it is the untwisted mass `t(3 − t²)/2` at `t ↦ 1/t`. -/
+theorem polyakovMass_twisted {D : ℝ} (hD : 1 < D) :
+    1 - z (-yRung D) = (3 * D - 4) / (2 * (D - 1) * Real.sqrt (D - 1)) := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 0 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, Real.sqrt_pos.mpr (by linarith), Real.sq_sqrt (by linarith), rfl⟩
+  unfold z yRung; rw [hdef]
+  have hD' : D = t ^ 2 + 1 := by linarith
+  rw [hD']
+  have a2 : t + 1 ≠ 0 := by linarith
+  have a3 : t ≠ 0 := ht.ne'
+  have e : 1 - -((t - 1) / (t + 1)) = 2 * t / (t + 1) := by field_simp; ring
+  have e3 : 3 - -((t - 1) / (t + 1)) = (4 * t + 2) / (t + 1) := by field_simp; ring
+  rw [e, e3]; field_simp; ring
+
+/-- **The rung is a count**: `(D − 2)/4 = y_D/(1 − y_D)² = Σ_k k y_D^k`. The half horizon gap `(r₊ − r₋)/2` of the rung
+is the thermal count of a tower with `k` states at level `k`. -/
+theorem rung_count {D : ℝ} (hD : 2 < D) :
+    yRung D / (1 - yRung D) ^ 2 = (D - 2) / 4 ∧
+      HasSum (fun k : ℕ => (k : ℝ) * yRung D ^ k) ((D - 2) / 4) := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
+  have a2 : t + 1 ≠ 0 := by linarith
+  have h1 : yRung D / (1 - yRung D) ^ 2 = (D - 2) / 4 := by
+    unfold yRung; rw [hdef]
+    have e : 1 - (t - 1) / (t + 1) = 2 / (t + 1) := by field_simp; ring
+    rw [e, show D = t ^ 2 + 1 by linarith]; field_simp; ring
+  refine ⟨h1, ?_⟩
+  have hy : ‖yRung D‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_lt]
+    have hpos := yRung_pos hD
+    refine ⟨by linarith, ?_⟩
+    unfold yRung; rw [hdef, div_lt_one (by linarith)]; linarith
+  rw [← h1]
+  exact hasSum_coe_mul_geometric_of_norm_lt_one hy
+
+/-- **The Hagedorn point as a count**: for `0 < y < 1`, `z(y) = 1` iff `y/(1 − y)² = ½`, i.e. `Σ_k k y^k = ½`
+(on the rung: `(D − 2)/4 = ½`). -/
+theorem hagedorn_iff_count (y : ℝ) (h0 : 0 < y) (h1 : y < 1) : z y = 1 ↔ y / (1 - y) ^ 2 = 1 / 2 := by
+  have a1 : (1 - y) ≠ 0 := by linarith
+  unfold z
+  rw [div_eq_one_iff_eq (pow_ne_zero 3 a1), div_eq_iff (pow_ne_zero 2 a1)]
+  constructor
+  · intro h
+    have hf : (y + 1) * (y ^ 2 - 4 * y + 1) = 0 := by linear_combination (-1 : ℝ) * h
+    rcases mul_eq_zero.mp hf with h2 | h2
+    · linarith
+    · linear_combination (-1 / 2 : ℝ) * h2
+  · intro h
+    have h2 : y ^ 2 - 4 * y + 1 = 0 := by linear_combination (-2 : ℝ) * h
+    linear_combination (-(y + 1)) * h2
+
+/-- The conformal scalar on `S³` and on `S⁷` at rung `D`: `√(D − 1)·((D − 2)/4)^p`, `p = 1` and `p = 3`. So the glue
+between two copies is `((D − 2)/4)/√(D − 1)`: the half horizon gap over the root of the horizon ratio. -/
+theorem scalar_rung {D : ℝ} (hD : 2 < D) :
+    yRung D * (1 + yRung D) / (1 - yRung D) ^ 3 = Real.sqrt (D - 1) * ((D - 2) / 4) ∧
+      yRung D ^ 3 * (1 + yRung D) / (1 - yRung D) ^ 7 = Real.sqrt (D - 1) * ((D - 2) / 4) ^ 3 := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
+  have a2 : t + 1 ≠ 0 := by linarith
+  have e : 1 - (t - 1) / (t + 1) = 2 / (t + 1) := by field_simp; ring
+  have e' : 1 + (t - 1) / (t + 1) = 2 * t / (t + 1) := by field_simp; ring
+  unfold yRung; rw [hdef, e, e', show D = t ^ 2 + 1 by linarith]
+  constructor <;> (field_simp; ring)
+
+/-- The single middle-degree field on `S⁷` in the count `u = (D − 2)/4`: `1 − z₈ = −√(D − 1)(20u³ − 6u² + 2u − 1)`, against
+`1 − z = −√(D − 1)(2u − 1)` on `S³`: the coefficients `1, 2, 6, 20` are the central binomials, the Taylor coefficients of
+`(1 + 4u)^{−1/2} = 1/√(D − 1)`. -/
+theorem middle_form_count {D : ℝ} (hD : 2 < D) :
+    1 - z (yRung D) = -Real.sqrt (D - 1) * (2 * ((D - 2) / 4) - 1) ∧
+      1 - z8 (yRung D) =
+        -Real.sqrt (D - 1) * (20 * ((D - 2) / 4) ^ 3 - 6 * ((D - 2) / 4) ^ 2 + 2 * ((D - 2) / 4) - 1) := by
+  refine ⟨?_, ?_⟩
+  · rw [polyakovMass_rung hD]; ring
+  · rw [z8_rung hD]; ring
+
+/-- Two copies of the `S³` letters glued by the scalar's rule (`scalar_join`): a pair of letters of energies `E₁, E₂`
+gives letters of energies `E₁ + E₂ + 1 + 2j`, `j ≥ 0`; in `y = e^{−β/2}` the glue is `y²/(1 − y⁴)`. -/
+noncomputable def glued (y : ℝ) : ℝ := z y ^ 2 * (y ^ 2 / (1 - y ^ 4))
+
+/-- The glued function on rung `D`: the glue is `u²/(√(D − 1)·2M)`, `u = (D − 2)/4`, `M = D/4`. -/
+theorem glued_rung {D : ℝ} (hD : 2 < D) :
+    glued (yRung D) =
+      (1 + Real.sqrt (D - 1) * (D - 4) / 2) ^ 2 * (((D - 2) / 4) ^ 2 / (Real.sqrt (D - 1) * (D / 2))) := by
+  have hz : z (yRung D) = 1 + Real.sqrt (D - 1) * (D - 4) / 2 := by
+    have := polyakovMass_rung hD; linarith
+  unfold glued; rw [hz]; congr 1
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
+  have a2 : t + 1 ≠ 0 := by linarith
+  have a3 : t ≠ 0 := by linarith
+  have a4 : t ^ 2 + 1 ≠ 0 := by positivity
+  unfold yRung; rw [hdef, show D = t ^ 2 + 1 by linarith]
+  have e : 1 - ((t - 1) / (t + 1)) ^ 4 = 8 * t * (t ^ 2 + 1) / (t + 1) ^ 4 := by field_simp; ring
+  rw [e]; field_simp; ring
+
+/-- **The scalar's gluing rule does not put the Hagedorn point of two glued `S³` theories at rung 8**: the glued
+function is below `1` at rung 4 and above `1` at rung 8. -/
+theorem glued_rung_values : glued (yRung 4) < 1 ∧ 1 < glued (yRung 8) := by
+  refine ⟨?_, ?_⟩
+  · rw [glued_rung (by norm_num)]
+    have h3 : (1 : ℝ) < Real.sqrt (4 - 1) := one_lt_sqrt (by norm_num)
+    generalize Real.sqrt (4 - 1) = r at h3 ⊢
+    have e : (1 + r * ((4 : ℝ) - 4) / 2) ^ 2 * ((((4 : ℝ) - 2) / 4) ^ 2 / (r * (4 / 2))) = 1 / (8 * r) := by
+      field_simp; ring
+    rw [e, div_lt_one (by positivity)]; linarith
+  · rw [glued_rung (by norm_num)]
+    have h7 : (1 : ℝ) < Real.sqrt (8 - 1) := one_lt_sqrt (by norm_num)
+    generalize Real.sqrt (8 - 1) = r at h7 ⊢
+    have e : (1 + r * ((8 : ℝ) - 4) / 2) ^ 2 * ((((8 : ℝ) - 2) / 4) ^ 2 / (r * (8 / 2))) =
+        9 * (1 + 2 * r) ^ 2 / (16 * r) := by
+      field_simp; ring
+    rw [e, lt_div_iff₀ (by positivity)]; nlinarith
+
 end RH.HawkingPage

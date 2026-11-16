@@ -3,12 +3,12 @@
 Tom: the link `https://hexagonmath.org/2611.00175v1`; "since our RH is based on tiny blackholes in dimensions and phase seems
 to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are missing the so what"; "the operator is here";
 "don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving"; "Primes as a trace", "d-1/2?";
-"tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued".
+"tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued"; "Yes, glue them".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 72 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 80 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
@@ -401,6 +401,65 @@ only changed its argument from `x` to `√x` (§1); there is no superconformal t
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
+## 5b. Gluing two `S³` into `S⁷`: what glues, what the twist is, and what is still missing
+
+Tom: "Yes, glue them". What was done: every quantity of the rung was put in the variable in which gluing is addition, the
+twist was identified, and the one gluing rule that is proved from the geometry was applied to the `S³` letters and tested on
+rung 8.
+
+**The rung is a count, and the count is what adds.** Put `u = y/(1 − y)²`.
+* **[Lean]** `rung_count`: on rung `D`, `u = (D − 2)/4 = Σ_k k y_D^k`. So `(D − 2)/4`, which is the half horizon gap
+  `(r₊ − r₋)/2 = √(M² − a²)` of the rung's Kerr hole (sealed `foldKerr_horizons`), is a thermal count: a tower with `k` states
+  at level `k`, at the rung's temperature.
+* **[Lean]** `hagedorn_iff_count`: for `0 < y < 1`, `z(y) = 1 ↔ y/(1 − y)² = ½`. **The Hagedorn point of the theory on `S³`
+  is `Σ_k k y^k = ½`**, i.e. `u = ½`, i.e. `D − 2 = 2`. In `u` and `t = √(1 + 4u)` the letter function is `z = 1 + t(2u − 1)`
+  (`middle_form_count`).
+* Gluing in this variable (`rung_join`, §5): `u₁ + u₂ + ½`; the Kerr mass `M = D/4` adds with no glue; the horizon ratio adds
+  `+ 1`; the second line adds `+ ½`; the shift adds `+ 1`. Rung 8 is `u = 3/2 = ½ + ½ + ½`: **two copies each at their own
+  Hagedorn count `½`, plus `½` for the glue.** So "the Hagedorn point of two glued `S³` theories is rung 8" is the statement
+  that the glued letter function equals `1` at `u = 3/2`; that is what a candidate has to satisfy.
+
+**The twist is the exchange of the two horizons.**
+* **[Lean]** `twist_dual_rung`: for `D > 1`, `−yRung D = yRung(D/(D − 1))`, `1/D + 1/D′ = 1` with `D′ = D/(D − 1)`, and
+  `√(D′ − 1) = 1/√(D − 1)`. The fermion sign `y ↦ −y` of §5 is `t ↦ 1/t` in `t = √(r₊/r₋)`: **it exchanges the two
+  horizons, and sends rung `D` to the dual rung `D′`, the conjugate exponent of `D`.** Rung 4 ↔ rung `4/3`, rung 8 ↔ rung
+  `8/7`; the extremal rung `D = 2` is the fixed point. (By hand: for `D′ < 2` the rung's Kerr hole has `r₊ = ½` and
+  `r₋ = (D′ − 1)/2`, the same horizon ratio with the fixed line `½` now outside; the sealed `foldKerr_horizons` is stated
+  for `D > 2` only.) This is the record's flip `r ↦ 2M − r` and sheet swap, which exchange the horizons
+  (`kerr_complex_time`): the twist `D4 → D8` and the flip are one operation **[reading]** for this last identification.
+* **[Lean]** `polyakovMass_twisted`: in the twisted sector the mass of the Polyakov loop on rung `D` is
+  `1 − z(−y_D) = (3D − 4)/(2(D − 1)√(D − 1))`, the untwisted `t(3 − t²)/2` at `t ↦ 1/t`. It is positive on every rung
+  `D > 4/3`: the twisted sector never goes soft where the untwisted one does (rung 4: `8/(6√3)`; rung 8: `20/(14√7)`).
+* On the count: `u ↦ −u/(1 + 4u)` under the twist **[by hand]**.
+
+**The glue.**
+* **[Lean]** `scalar_rung`: the conformal scalar on `S³` and on `S⁷` at rung `D` is `√(D − 1)·u^p`, `p = 1` and `p = 3`. With
+  `scalar_join`: the glue between two copies is `u/√(D − 1)`, the half horizon gap over the root of the horizon ratio
+  (`= ½ sinh(touch_D)`, by hand).
+* **[Lean]** `middle_form_count`: the single middle-degree field: `1 − z = −√(D − 1)(2u − 1)` on `S³`,
+  `1 − z₈ = −√(D − 1)(20u³ − 6u² + 2u − 1)` on `S⁷`. The coefficients `1, 2, 6, 20` are the central binomials, the Taylor
+  coefficients of `(1 + 4u)^{−1/2} = 1/√(D − 1)`: `1 − z` is `√(D − 1)` times the Taylor polynomial of `1/√(D − 1)` in `u`,
+  cut at degree `D/2 − 1` (checked for degrees 1 and 3; by hand for the pattern).
+
+**The scalar's gluing rule applied to the `S³` letters, tested.** The only gluing rule proved from the geometry is the
+scalar's (`scalar_join`): a pair of letters of energies `E₁, E₂` gives letters of energies `E₁ + E₂ + 1 + 2j`, `j ≥ 0`.
+* **[Lean]** `glued y = z(y)² · y²/(1 − y⁴)`, and `glued_rung`: on rung `D`,
+  `glued = (1 + √(D − 1)(D − 4)/2)² · u²/(√(D − 1)·2M)`.
+* **[Lean]** `glued_rung_values`: `glued < 1` at rung 4 and `glued > 1` at rung 8. **This rule does not put the Hagedorn
+  point at rung 8**: it lies between (by hand, near rung `5.6`).
+* By hand, also failing at rung 8: the `E₈`-type gluing, pairs in the same class with the twisted sector,
+  `½(z(y)² + z(−y)²)` (about `19.9` before any glue factor); and the product `z(y)·z(−y)` (about `2.9`).
+
+**Where this leaves "D4 s3, D8 s7".** Proved: every rung quantity glues by addition with one unit of glue (`rung_join`), the
+harmonics and the conformal scalar of `S⁷` are the square of `S³`'s times a glue factor, the twist is the exchange of the
+horizons, and rung 8 is exactly "two Hagedorn counts and the glue" in the count `u`. Not found: a letter function for the
+glued theory whose value at `u = 3/2` is `1`. Three candidates fail: the single middle-degree field (§5), the scalar's rule
+on the `S³` letters, and the `E₈`-type pairing with the twisted sector. What none of them uses is the six-form: the product of
+the two `S³` volume forms is not a letter of either copy, and its contribution is not worked out. That is the next thing to
+compute.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
 ## 6. The gap at `|u₁| = ½` and the three saddles (the paper's own formulas, checked)
 
 * **[Lean]** `density_nonneg_iff`: `1 + 2u cos θ ≥ 0` for all `θ` iff `|u| ≤ ½` (eq. 16). The `uₙ` are Fourier coefficients of
@@ -437,7 +496,9 @@ only changed its argument from `x` to `√x` (§1); there is no superconformal t
 * The operator is not constructed in Lean; the prime side is not shown to be a trace of it (§4). The door
   `rh_iff_flips_le_oneLoopFloor` has the operator's eigenvalue function in it, not the operator.
 * The three saddles against the rung's two horizons and corner, and the free action against floor − flips, are readings (§3).
-* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 72`, waiting for Tom's word.
+* The glued letter function with its Hagedorn point at rung 8 is not found; three candidates fail (§5b); the six-form's
+  letters are not worked out.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 80`, waiting for Tom's word.
 
 ## 8. Record searched
 
