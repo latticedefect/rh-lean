@@ -10,6 +10,7 @@ is computed by Jacobi rotations and checked against the E8 exponents. ζ and L(s
 direction, the photon-free plane and the cone between them) is computed in the browser from the frozen definitions. Pictures of the definitions, not receipts and not statuses. Every status shown comes from dag/routes.jsonl.
 No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3 (standard library only)."""
 import cmath, html, json, math, os, re
+from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -42,12 +43,16 @@ NAMED = [
     'RH.Thesis.TheSwing.stability_iff_rh', 'RH.Thesis.PhotonFree.photonFree_iff_rh', 'RH.Hammer.WeilCohnElkies.weilForm_eq_Kx',
     'RH.Thesis.PhotonFree.exists_photonFree_window_neg', 'RH.Bridge.VisibleZeros.offline_pair_negPlane',
     'RH.PencilGaps.pencilGram_card_negEigen_le_one', 'RH.KreinLanger.kernel_card_negEigen_le_one',
+    'RH.Thesis.Ramanujan167.brandt167_row_sum', 'RH.Thesis.Ramanujan167.brandt167_ramanujan', 'RH.Thesis.Ramanujan167.brandt167_ihara_rh',
+    'RH.WilsonPencil.transfer_metric', 'RH.WilsonPencil.photon_metric_indefinite', 'RH.WilsonPencil.ramanujan_of_metric',
+    'RH.WilsonPencil.pencil_eq_heckePoly', 'RH.WilsonPencil.pencil_massless_photonPoly', 'RH.IharaKM.trace_W_pow',
 ]
 # intake theorems named on the page from dag/intake_graph.jsonl (their axioms as Lean printed them; not DAG statuses)
 INTAKE_G = [
     'RH.LevinsonStep.statPos_iff_sectors', 'RH.LevinsonEquiv.rh_iff_statPos', 'RH.OneSided.exists_photonFree_window_neg_of_offLine',
     'RH.GoldenResidue.dedekindZeta_eq', 'RH.GoldenResidue.goldenReg_one', 'RH.GoldenResidue.goldenRH_iff_goldenReg',
     'RH.GoldenResidue.riemannHypothesis_of_dedekindGolden', 'RH.GoldenResidue.riemannHypothesis_of_oneSided_golden',
+    'RH.YMDictionary.finite_massGap',
 ]
 # intake results named on the page with the axiom line of their recorded `lake env lean` output (not DAG statuses)
 INTAKE = {
@@ -57,6 +62,59 @@ INTAKE = {
     'RH.KnotsPrimes.golden_halfTrace': 'intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes',
     'RH.KnotsPrimes.golden_selberg': 'intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes',
 }
+
+
+def lean_matrix15(path, name):
+    src = open(P(path), encoding='utf-8').read()
+    m = re.search(r'def ' + name + r' : Matrix \(Fin 15\) \(Fin 15\) ℤ := !!\[(.*?)\]', src, re.S)
+    rows = [[int(x) for x in r.split(',')] for r in m.group(1).split(';')]
+    assert len(rows) == 15 and all(len(r) == 15 for r in rows)
+    return rows
+
+
+def lean_vector15(path, name):
+    src = open(P(path), encoding='utf-8').read()
+    m = re.search(r'def ' + name + r' : Fin 15 → ℤ :=\s*!\[(.*?)\]', src, re.S)
+    v = [int(x) for x in m.group(1).split(',')]
+    assert len(v) == 15
+    return v
+
+
+def brandt_doubling():
+    """The Hecke step at 2 on level 167 read as a transfer operator: the eigenvalues of the sealed `brandt167` and the exact
+    traces of its powers B^n at n = 2, 4, …, 2048 (Tr B^n counts the closed walks of n steps), with the doubling defect
+    p(n) = 2 log Tr B^n − log Tr B^(2n). Computed here from the Definitions file; not a receipt."""
+    B = lean_matrix15('Definitions/Def_RH_Thesis_Ramanujan167.lean', 'brandt167')
+    mass = lean_vector15('Definitions/Def_RH_Thesis_Ramanujan167.lean', 'mass167')
+    N = range(15)
+    assert all(sum(r) == 3 for r in B)                                             # brandt167_row_sum: the photon has eigenvalue 3
+    assert all(mass[i] * B[i][j] == mass[j] * B[j][i] for i in N for j in N)       # B is self-adjoint for the mass pairing
+    a = [[B[i][j] * math.sqrt(mass[i] / mass[j]) for j in N] for i in N]           # symmetric: the same operator in the mass pairing
+    assert max(abs(a[i][j] - a[j][i]) for i in N for j in N) < 1e-12
+    for _ in range(100):                                                           # cyclic Jacobi rotations, run to convergence
+        if sum(a[i][j] ** 2 for i in N for j in range(i + 1, 15)) < 1e-28: break
+        for p_ in N:
+            for q_ in range(p_ + 1, 15):
+                if a[p_][q_] == 0: continue
+                th = (a[q_][q_] - a[p_][p_]) / (2 * a[p_][q_])
+                t = (1 if th >= 0 else -1) / (abs(th) + math.sqrt(th * th + 1)); c = 1 / math.sqrt(t * t + 1); sn = t * c
+                for k in N:
+                    x, y = a[k][p_], a[k][q_]; a[k][p_], a[k][q_] = c * x - sn * y, sn * x + c * y
+                for k in N:
+                    x, y = a[p_][k], a[q_][k]; a[p_][k], a[q_][k] = c * x - sn * y, sn * x + c * y
+    ev = sorted((a[i][i] for i in N), reverse=True)
+    assert abs(ev[0] - 3) < 1e-9 and all(x * x <= 8 + 1e-9 for x in ev[1:]), ev    # brandt167_ramanujan, seen numerically
+    mul = lambda X, Y: [[sum(X[i][k] * Y[k][j] for k in N) for j in N] for i in N]
+    Pw, tr = mul(B, B), []
+    for _ in range(11):
+        tr.append(sum(Pw[i][i] for i in N))
+        Pw = mul(Pw, Pw)
+    s = [float(Fraction(t - 3 ** (2 ** k), 3 ** (2 ** k))) for k, t in enumerate(tr, 1)]   # the trace off the photon, relative to 3^n
+    chk = max(abs(sum(x ** (2 ** k) for x in ev) / t - 1) for k, t in enumerate(tr[:6], 1))
+    assert chk < 1e-9, chk                                                         # the eigenvalues against the exact traces, n ≤ 64
+    pw = [{'n': 2 ** k, 'tr': str(tr[k - 1]), 's': s[k - 1],
+           'p': (2 * math.log1p(s[k - 1]) - math.log1p(s[k])) if k < 11 else None} for k in range(1, 12)]
+    return {'ev': [round(x, 12) for x in ev], 'pw': pw, 'chk': chk}
 
 
 def mathlib_E8():
@@ -347,7 +405,7 @@ def main():
     chain_note = ', '.join('%s %d roots |W| %d' % (c['name'], len(c['idx']), c['W']) for c in chain_sys)
     data = {'chain': chain_sys, 'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts,
-            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake, 'pidx': pidx}
+            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake, 'pidx': pidx, 'brandt': brandt_doubling()}
     blob =json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -469,7 +527,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#yt-s">Torus doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <span class="spacer"></span>
   <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
 </header>
@@ -689,6 +747,34 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="chart"><h4>Δ along the doublings</h4><div class="cap">log₁₀ Δ at the boxes of side n, 2n, 4n, … (dots); the line 2⁻¹⁰ the recursion needs; and from the first box under it, the Lean bound (1/64)(1/2)^(2ᵏ) (open squares). The large dot is the box whose four patches are drawn on the torus.</div><div id="c-ytd"></div></div>
   </div>
   <p class="note" id="yt-note"></p>
+</section>
+
+<section id="yb-s">
+  <h2>The same doubling on our side: the Hecke step at level 167</h2>
+  <p class="lede">The Riemann work has this shape at a finite level, and there the vacuum and the gap are sealed. At level 167 the Hecke operator at 2
+  acts on the 15 supersingular curves as the matrix B₂(167): three steps out of every curve, counted with multiplicity. Read it as the transfer
+  operator of one time step. Its vacuum is the photon, the constant vector, with eigenvalue 3; every eigenvector mass-orthogonal to it has λ² ≤ 8.
+  Tr Bⁿ counts the closed walks of n steps, so it is the partition function of time period n, and two such walks joined crosswise are one walk of
+  period 2n. The defect p(n) is then the weight of everything but the photon, and doubling the period squares it away. In the pencil's language
+  each eigenvalue λ carries a transfer T<sub>λ</sub> with an invariant metric M<sub>λ</sub>: det M<sub>λ</sub> = (8 − λ²)/4 is positive inside the band
+  λ² &lt; 8 and negative at the photon, and for every eigenvalue off the photon the roots of the pencil 1 − λu + 2u² lie on the circle |u|² = ½, which is the line Re s = ½ for u = 2⁻ˢ; the photon's own two roots are real, ½ and 1.
+  One indefinite direction, the vacuum, and positivity off it: the shape of ζ's window form, whose one negative direction is the pole. What does
+  not carry over is in the note at the end.</p>
+  <div class="card facts" id="yb-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls">
+    <button class="btn" id="ybdbl" type="button">Double the period</button> <button class="btn" id="ybrst" type="button">Back to period 2</button>
+    <div class="ctl"><label>time period n = <b id="ybnv"></b></label></div>
+  </div></div>
+  <div class="stats" id="yb-stats" style="margin-bottom:14px"></div>
+  <div class="grid-sp">
+    <div class="chart"><h4>The band and the vacuum</h4><div class="cap">The 15 eigenvalues of B₂(167) on the curve det M<sub>λ</sub> = (8 − λ²)/4. Inside the band the metric is positive; the photon, at λ = 3, sits below zero at −¼.</div><div id="c-ybband"></div></div>
+    <div class="chart"><h4>The trace under doubling</h4><div class="cap" id="yb-cap"></div><div id="c-ybw"></div></div>
+  </div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>p along the doublings</h4><div class="cap">log₁₀ p(n) at n = 2, 4, …, 512 (dots); the line ¼ from which the Lean statement applies; and from the first period under it, the worst case it allows, p(2n) = 4 p(n)² (open squares). The large dot is the period shown.</div><div id="c-ybp"></div></div>
+    <div class="chart"><h4>The level's critical circle</h4><div class="cap">The roots u of 1 − λu + 2u² for every eigenvalue. Off the photon they lie on |u|² = ½; the photon's two roots are real, at ½ and 1.</div><div id="c-ybcirc"></div></div>
+  </div>
+  <p class="note" id="yb-note"></p>
 </section>
 
 <section id="hod-s">
@@ -2097,8 +2183,69 @@ $('ytrst').addEventListener('click', () => { YTRUN++; YTS = 0; YTD = 0; renderYT
   wrap.addEventListener('pointermove', e => { if (!drag) return; YTV.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; YTV.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); drawYT(); });
   wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
 
-function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderYT(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
-requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+// ---------- our side of the doubling: the Hecke step at 2 on level 167 as a transfer operator ----------
+// The eigenvalues and the exact traces of the powers come from the generator (the sealed matrix brandt167 and its weights); not receipts.
+const YB = D.brandt, YBR = 2 * Math.SQRT2, YBMAX = 9; let YBK = 1, YBX = 2, YBRUN = 0;   // period n = 2^YBK; YBX is the exponent drawn
+function drawYBW(){ const bx = $('c-ybw'), W = Math.max(260, bx.clientWidth), H = 250, m = {l: 40, r: 10, t: 10, b: 26}, w = YB.ev.map(v => Math.exp(YBX * Math.log(Math.abs(v) / 3))), Z = w.reduce((a, b) => a + b, 0);
+  const fr = frame(W, H, m, [-0.7, YB.ev.length - 0.3], [0, 1], {xt: [0], xfmt: () => 'photon', yt: [0, 0.25, 0.5, 0.75, 1]}), bw = (fr.sx(1) - fr.sx(0)) * 0.7;
+  let s = `<svg viewBox="0 0 ${W} ${H}">` + fr.s;
+  YB.ev.forEach((v, i) => { const t = w[i] / Z; s += `<rect x="${(fr.sx(i) - bw / 2).toFixed(1)}" y="${fr.sy(t).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0.5, fr.sy(0) - fr.sy(t)).toFixed(1)}" style="fill:${i ? 'var(--c1)' : 'var(--live)'}" data-tip="${esc((i ? 'λ = ' + v.toFixed(4) : 'the photon, λ = 3') + ': share ' + (t < 1e-4 ? t.toExponential(2) : t.toFixed(4)))}"/>`; });
+  bx.innerHTML = s + '</svg>'; }
+function renderYB(){ const n = 2 ** YBK, cur = YB.pw[YBK - 1], nxt = YB.pw[YBK], ev = YB.ev, lam2 = Math.max(...ev.slice(1).map(Math.abs)), det = v => (8 - v * v) / 4;
+  const fe = v => v >= 1e-3 ? v.toFixed(4) : v.toExponential(2), big = t => t.length <= 13 ? t : t[0] + '.' + t.slice(1, 4) + ' × 10^' + (t.length - 1);
+  $('ybnv').textContent = n; $('ybdbl').disabled = YBK >= YBMAX; YBX = n;
+  const hold = cur.p <= 0.25 ? (nxt.p <= 4 * cur.p * cur.p ? 'holds' : 'fails') : '—';
+  $('yb-stats').innerHTML = [[big(cur.tr), `Tr Bⁿ at n = ${n}: the closed walks of n steps, the partition function of time period n`],
+    [fe(cur.s / (1 + cur.s)), 'the share of that trace off the photon'],
+    [fe(cur.p), 'p(n) = 2 log Tr Bⁿ − log Tr B²ⁿ, from the exact traces'],
+    [hold, cur.p <= 0.25 ? `p(2n) ≤ 4 p(n)²: ${fe(nxt.p)} against ${fe(4 * cur.p * cur.p)}` : 'p(2n) ≤ 4 p(n)² is stated once p(n) ≤ 1/4; not yet at this period'],
+    [lam2.toFixed(4), `the largest |λ| off the photon; the sealed bound is 2√2 = ${YBR.toFixed(4)}`],
+    [(3 - ev[1]).toFixed(4), 'the gap of H = 3 − B above the photon; the floor is (√2 − 1)² = 0.1716']].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('yb-cap').textContent = `The 15 eigenvalues' shares of Tr Bⁿ at period n = ${n}: the photon first, the rest in decreasing order of λ. Doubling the period squares every λⁿ, so the trace runs to the photon.`;
+  drawYBW();
+  const bb = $('c-ybband'), Wb = Math.max(260, bb.clientWidth), Hb = 250, mb = {l: 40, r: 10, t: 10, b: 30}, fb = frame(Wb, Hb, mb, [-3.3, 3.3], [-0.6, 2.2], {xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 1, 2], xlab: 'eigenvalue λ of B₂(167)'});
+  let sb = `<svg viewBox="0 0 ${Wb} ${Hb}">` + fb.s + `<rect x="${fb.sx(-YBR).toFixed(1)}" y="${mb.t}" width="${(fb.sx(YBR) - fb.sx(-YBR)).toFixed(1)}" height="${Hb - mb.t - mb.b}" style="fill:var(--c1);opacity:.07"/>`, d = '';
+  for (let i = 0; i <= 120; i++){ const v = -3.3 + 6.6 * i / 120; d += (i ? 'L' : 'M') + fb.sx(v).toFixed(1) + ' ' + fb.sy(det(v)).toFixed(1); }
+  sb += `<path d="${d}" style="fill:none;stroke:var(--muted);stroke-width:1.5"/><text x="${(fb.sx(YBR) - 5).toFixed(1)}" y="${mb.t + 12}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--c1)">the band λ² ≤ 8</text>`;
+  ev.forEach((v, i) => { sb += `<circle cx="${fb.sx(v).toFixed(1)}" cy="${fb.sy(det(v)).toFixed(1)}" r="${i ? 4 : 6.5}" style="fill:${i ? 'var(--c1)' : 'var(--live)'}" data-tip="${esc((i ? 'λ = ' + v.toFixed(4) : 'the photon, λ = 3') + ': det M = ' + det(v).toFixed(4))}"/>`; });
+  bb.innerHTML = sb + '</svg>';
+  const bp = $('c-ybp'), Wp = Math.max(260, bp.clientWidth), Hp = 250, mp = {l: 44, r: 12, t: 10, b: 30}, pk = YB.pw.slice(0, YBMAX), lp = pk.map(o => Math.log10(o.p)), lo = Math.floor(Math.min(...lp)) - 1, k0 = pk.findIndex(o => o.p <= 0.25), q = Math.log10(0.25);
+  const fp = frame(Wp, Hp, mp, [0.6, YBMAX + 0.4], [lo, 1], {xt: pk.map((_, i) => i + 1), xfmt: v => (2 ** v) + '', ny: 5, xlab: 'time period n'});
+  let sp = `<svg viewBox="0 0 ${Wp} ${Hp}">` + fp.s + `<line x1="${mp.l}" x2="${Wp - mp.r}" y1="${fp.sy(q).toFixed(1)}" y2="${fp.sy(q).toFixed(1)}" style="stroke:var(--div-neg);stroke-dasharray:5 4"/><text x="${Wp - mp.r - 4}" y="${(fp.sy(q) - 5).toFixed(1)}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--div-neg)">¼</text>`;
+  if (k0 >= 0){ let b = pk[k0].p, e = ''; for (let k = k0; k < YBMAX; k++){ const y = Math.log10(b); if (y < lo) break; e += (e ? 'L' : 'M') + fp.sx(k + 1).toFixed(1) + ' ' + fp.sy(y).toFixed(1);
+      sp += `<rect x="${(fp.sx(k + 1) - 5).toFixed(1)}" y="${(fp.sy(y) - 5).toFixed(1)}" width="10" height="10" style="fill:none;stroke:var(--muted);stroke-width:1.5" data-tip="${esc('worst case at n = ' + pk[k].n + ': ' + fe(b))}"/>`; b = 4 * b * b; }
+    sp += `<path d="${e}" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>`; }
+  sp += `<path d="${lp.map((y, k) => (k ? 'L' : 'M') + fp.sx(k + 1).toFixed(1) + ' ' + fp.sy(y).toFixed(1)).join('')}" style="fill:none;stroke:var(--c1);stroke-opacity:.45"/>`;
+  lp.forEach((y, k) => { sp += `<circle cx="${fp.sx(k + 1).toFixed(1)}" cy="${fp.sy(y).toFixed(1)}" r="${k + 1 === YBK ? 7 : 4.5}" style="fill:var(--c1)" data-tip="${esc('n = ' + pk[k].n + ': p = ' + fe(pk[k].p))}"/>`; });
+  bp.innerHTML = sp + '</svg>';
+  const bc = $('c-ybcirc'), Wc = Math.max(260, Math.min(bc.clientWidth, 460)), Hc = Math.round(Wc * 0.74), Sc = Hc / 2.5, ox = Wc / 2 - 0.2 * Sc, oy = Hc / 2, X = u => (ox + Sc * u).toFixed(1), Y = v => (oy - Sc * v).toFixed(1);
+  let sc = `<svg viewBox="0 0 ${Wc} ${Hc}" style="max-width:${Wc}px;display:block;margin:0 auto"><line x1="${X(-0.95)}" x2="${X(1.3)}" y1="${oy}" y2="${oy}" style="stroke:var(--muted);opacity:.5"/><line x1="${ox}" x2="${ox}" y1="${Y(-0.95)}" y2="${Y(0.95)}" style="stroke:var(--muted);opacity:.5"/>`
+    + `<circle cx="${ox}" cy="${oy}" r="${(Sc * Math.SQRT1_2).toFixed(1)}" style="fill:none;stroke:var(--c1);stroke-width:1.5"/><text x="${X(-0.55)}" y="${Y(0.66)}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--c1)">|u|² = ½: Re s = ½</text>`;
+  ev.slice(1).forEach(v => { const re = v / 4, im = Math.sqrt(Math.max(0, 8 - v * v)) / 4; for (const sg of [1, -1]) sc += `<circle cx="${X(re)}" cy="${Y(sg * im)}" r="3.6" style="fill:var(--c1)" data-tip="${esc('λ = ' + v.toFixed(4) + ': u = ' + re.toFixed(3) + (sg > 0 ? ' + ' : ' − ') + im.toFixed(3) + ' i')}"/>`; });
+  sc += `<circle cx="${X(0.5)}" cy="${oy}" r="5.5" style="fill:var(--live)" data-tip="the photon: u = ½, s = 1"/><circle cx="${X(1)}" cy="${oy}" r="5.5" style="fill:var(--live)" data-tip="the photon: u = 1, s = 0"/>`
+    + `<text x="${X(0.5) + 6}" y="${oy + 19}" text-anchor="end" class="lbl" style="font-size:10.5px;fill:var(--live)">u = ½, s = 1</text><text x="${X(1)}" y="${oy - 11}" text-anchor="middle" class="lbl" style="font-size:10.5px;fill:var(--live)">u = 1, s = 0</text>`;
+  bc.innerHTML = sc + '</svg>';
+  $('yb-note').innerHTML = `Computed by this page's generator from the sealed matrix <span class="mono">brandt167</span> and its weights <span class="mono">mass167</span>: the traces are exact integers, and the eigenvalues, found by Jacobi rotations, agree with them to ${YB.chk.toExponential(1)}. These numbers are not receipts.
+    What carries over: the trace picture of the Yang–Mills folder, on an object of the Riemann work that has a transfer operator, with its vacuum (the photon) and its gap (Ramanujan at 2) sealed.
+    What does not: there is one direction here, the Hecke step at 2, so there is p and no q or Δ; the record has no Brandt matrices at odd primes with which to double a second direction (<span class="mono">dag/STATE.md</span>, row Yang–Mills positivity).
+    And this is one level. ζ's own form, the Weil form on windows, has no transfer operator and is not an instance of the Yang–Mills folder's one-scale inequality, so the open statement on either side does not map to the other (the intake notes of <span class="mono">ym_krein_pencil</span>).
+    The open input on our side stays the one that row names: realisations whose Gram kernels converge to the Weil kernel above level 7/2.`; }
+function renderYBFacts(){ const pl = n => `<span class="mono" style="font-size:11.5px">${n}</span>`;
+  $('yb-facts').innerHTML = `<div>${ref('RH.Thesis.Ramanujan167.brandt167_row_sum')} B₂(167) sends the constant vector to 3 times itself: the photon, eigenvalue 3.</div>
+    <div>${ref('RH.Thesis.Ramanujan167.brandt167_ramanujan')} a real eigenvector of B₂(167) that is mass-orthogonal to the photon has λ² ≤ 8.</div>
+    <div>${ref('RH.Thesis.Ramanujan167.brandt167_ihara_rh')} for such a λ, every root u of 2u² − λu + 1 has |u|² = ½.</div>
+    <div>${ref('RH.WilsonPencil.transfer_metric')} T<sub>λ</sub>ᵀ M<sub>λ</sub> T<sub>λ</sub> = 2 M<sub>λ</sub>, for T<sub>λ</sub> = [[λ, −2], [1, 0]] and M<sub>λ</sub> = [[1, −λ/2], [−λ/2, 2]].</div>
+    <div>${ref('RH.WilsonPencil.photon_metric_indefinite')} det M₃ = −¼ &lt; 0. ${ref('RH.WilsonPencil.ramanujan_of_metric')} if det M<sub>λ</sub> ≥ 0 then 1 − λ · 2⁻ˢ + 2 · 2⁻²ˢ has no zero with Re s &gt; ½.</div>
+    <div>${ref('RH.WilsonPencil.pencil_eq_heckePoly')} at u = 2⁻ˢ the pencil 1 − λu + 2u² is that site polynomial; ${ref('RH.WilsonPencil.pencil_massless_photonPoly')} at λ = 3 it is the photon's.</div>
+    <div>${ref('RH.IharaKM.trace_W_pow')} Tr Wⁿ⁺¹ is the sum, over the closed reduced paths of length n + 1, of the traces of their Wilson loops (the ordered product of a matrix on every edge, its inverse when the edge is run backward). Those paths never turn straight back; Tr Bⁿ on this page counts all closed walks.</div>
+    <div>${iref('RH.YMDictionary.finite_massGap')} on a Brandt level, at a Hecke prime ℓ away from the level, H = (ℓ + 1) − T<sub>ℓ</sub> is self-adjoint and nonnegative, its kernel is the photon line, and every other eigenvalue is real in [(√ℓ − 1)², (√ℓ + 1)²].</div>
+    <div>${pl('YangMills.WilsonPencil.metric_nonneg_iff_contract')} <span class="badge b-missing">intake, not in the DAG</span> for the step normalised to fix the vacuum, an eigenvalue μ has det M ≥ 0 exactly when |μ| ≤ 2√q/(q + 1); at q = 2 that is 2√2/3. ${pl('Spectrum.p_double_le')} and ${pl('Spectrum.ratio_pow_le')}, in the section above, ask for eigenvalues ≥ 0, so they are read here on B², the even periods.</div>`; }
+$('ybdbl').addEventListener('click', () => { if (YBK >= YBMAX || YBX !== 2 ** YBK) return; const id = ++YBRUN, t0 = performance.now(), n = 2 ** YBK;
+  const tick = t => { if (id !== YBRUN) return; const u = Math.min(1, Math.max(0, (t - t0) / 1300)), e = u * u * (3 - 2 * u); YBX = n * (1 + e); if (u < 1){ drawYBW(); requestAnimationFrame(tick); } else { YBK++; renderYB(); } }; requestAnimationFrame(tick); });
+$('ybrst').addEventListener('click', () => { YBRUN++; YBK = 1; renderYB(); });
+
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
