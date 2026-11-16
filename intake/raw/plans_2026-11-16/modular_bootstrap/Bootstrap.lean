@@ -30,6 +30,9 @@ import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_criti
 import Theorems.Thm_RH_Plans_DigammaFix_ArchLogSharp_archKernel_ge_log_sharp
 import Theorems.Thm_RH_Hammer_WeilCohnElkies_poissonK_le
 import Theorems.Thm_RH_Stitch_TransferStep_weilForm_succ_eq
+import Theorems.Thm_RH_Stitch_TransferStep_widen_core_iff
+import Theorems.Thm_RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_pfLevel_of_magicP
 
 namespace RH.Bootstrap
 
@@ -1516,7 +1519,153 @@ theorem rh_iff_zeros_in_gap :
   · rw [Complex.ofReal_re]; nlinarith
   · rw [Complex.ofReal_re]; nlinarith
 
+/-! ### Where a certificate has to act, and the door at every prime -/
+
+/-- **`Ex` is negative only inside some prime's inner horizon.** If the archimedean kernel is nonnegative at `τ` and
+`Ex x τ < 0`, then some prime `p ≤ x` has `1/√p < cos(τ log p)`, that is `r₋ < a cos θ` for the Kerr black hole of rung
+`p + 1` (`kerr_term_neg_iff`).  A far part of a certificate at level `x` is needed only at such frequencies. -/
+theorem Ex_neg_inside_horizon {x τ : ℝ} (harch : 0 ≤ archKernel τ) (hneg : Ex x τ < 0) :
+    ∃ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, 1 / Real.sqrt p < Real.cos (τ * Real.log p) := by
+  by_contra hno
+  have hsum : 0 ≤ ∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime,
+      Real.log p * (1 - poissonK (1 / Real.sqrt p) (τ * Real.log p)) := by
+    refine Finset.sum_nonneg fun p hp => ?_
+    have hp1 : (1:ℝ) < p := by exact_mod_cast (Finset.mem_filter.mp hp).2.one_lt
+    have hs : Real.sqrt p ^ 2 = p := Real.sq_sqrt (by linarith)
+    have hpos : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by linarith)
+    have hc : Real.cos (τ * Real.log p) ≤ 1 / Real.sqrt p := not_lt.mp fun h => hno ⟨p, hp, h⟩
+    have hc' : Real.sqrt p * Real.cos (τ * Real.log p) ≤ 1 := by
+      have := mul_le_mul_of_nonneg_left hc hpos.le
+      rwa [mul_one_div_cancel hpos.ne'] at this
+    have hc1 := Real.cos_le_one (τ * Real.log p)
+    rw [euler_term_eigen hp1]
+    refine mul_nonneg (Real.log_nonneg hp1.le) (div_nonneg (by linarith) ?_)
+    nlinarith [sq_nonneg (Real.sqrt p - 1), mul_le_mul_of_nonneg_left hc1 hpos.le]
+  unfold Ex at hneg
+  linarith
+
+/-- **The door at any prime, in Kerr variables.** If at every nontrivial zero `ρ` there is some `ℓ > 1` at which
+`ℓ + 1 − (ℓ^ρ + ℓ^{1−ρ})` (four times `M − a cos θ` for the Kerr black hole of rung `ℓ + 1`) is real and lies between
+`(√ℓ − 1)² = 4(M − a)` and `(√ℓ + 1)² = 4(M + a)`, the Riemann hypothesis holds. -/
+theorem riemannHypothesis_of_zeros_in_kerr_range
+    (h : ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ → ∃ ℓ : ℝ, 1 < ℓ ∧
+      (((ℓ : ℂ) + 1) - ((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ))).im = 0 ∧
+      (Real.sqrt ℓ - 1) ^ 2 ≤ (((ℓ : ℂ) + 1) - ((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ))).re ∧
+      (((ℓ : ℂ) + 1) - ((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ))).re ≤ (Real.sqrt ℓ + 1) ^ 2) :
+    _root_.RiemannHypothesis := by
+  refine RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound fun ρ hρ => ?_
+  obtain ⟨ℓ, hℓ, him, hlo, hhi⟩ := h ρ hρ
+  have hs : Real.sqrt ℓ ^ 2 = ℓ := Real.sq_sqrt (by linarith)
+  have e1 : (((ℓ : ℂ) + 1) - ((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ))).im
+      = -((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ)).im := by
+    rw [Complex.sub_im]; simp
+  have e2 : (((ℓ : ℂ) + 1) - ((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ))).re
+      = ℓ + 1 - ((ℓ : ℂ) ^ ρ + (ℓ : ℂ) ^ (1 - ρ)).re := by
+    rw [Complex.sub_re]; simp
+  rw [e1] at him
+  rw [e2] at hlo hhi
+  refine ⟨ℓ, hℓ, by linarith, ?_⟩
+  rw [abs_le]
+  constructor <;> nlinarith
+
 end RH.Bootstrap.Kerr
+
+/-! ## Part 8 — the held certificates applied: one step at a time, from level 3
+
+The record holds photon-free positivity on the whole band `(1, 7/2]` (sealed `pfLevel_of_le_seven_halves`) and the
+step `PFLevel n → PFLevel (n + 1)` is what is open from `n = 3` (sealed `widen_core_iff`).  Here the critical-pair
+certificates are one more way to take a step: at a step `n` where `PFLevel n` holds, either the next level is had by
+any other means, or the step's critical pairs carry approximate far completions.  With the band certificate a
+critical pair of any step `n ≥ 3` has `y* ≥ 7/2`. -/
+
+namespace RH.Bootstrap.NullWire
+
+open MeasureTheory Set Filter Topology RH.Thesis RH.Hammer.WeilCohnElkies RH.Connections.NullWindow
+
+/-- **One step from approximate lifts at its critical pairs.** For `n ≥ 2` with `PFLevel n`: if every critical level
+`y* ∈ [n, n + 1]` of the fixed form `W_n` carries an approximate lift, then `PFLevel (n + 1)`. -/
+theorem pfLevel_succ_of_critical_approxLifts {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ))
+    (H : ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → PosAt n ystar →
+      (∀ y : ℝ, ystar < y → ¬ PosAt n y) → Nonempty (ApproxLift (n : ℝ) ystar)) :
+    RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) := by
+  refine (RH.Stitch.TransferStep.widen_core_iff hn).mp fun g hg hgM => ?_
+  by_contra hneg
+  obtain ⟨ystar, h1, h2, h3, h4, gs, hnull, f, hf, hlim, hW⟩ :=
+    null_vector_of_failure_vendored hn hPF hg hgM (not_le.mp hneg)
+  obtain ⟨S⟩ := H ystar h1 h2 (h3 ystar h1 le_rfl) h4
+  have hy : 1 < ystar := by
+    have : (2:ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  exact no_null_of_approxLift hy S hnull.1 hnull.2.2.1 hnull.2.2.2.1 hf hlim hW
+
+/-- **With the band certificate, a critical pair of a step `n ≥ 3` has `y* ≥ 7/2`.** -/
+theorem critical_ge_seven_halves {n : ℕ} (hn : 3 ≤ n) {ystar : ℝ} (hle : (n : ℝ) ≤ ystar)
+    (hneg : ∀ y : ℝ, ystar < y → ¬ PosAt n y) : 7 / 2 ≤ ystar := by
+  by_contra hlt
+  have hlt' : ystar < 7 / 2 := not_le.mp hlt
+  have hn3 : (3:ℝ) ≤ n := by exact_mod_cast hn
+  have hn4 : (n:ℝ) < 4 := by linarith
+  have hn4' : n < 4 := by exact_mod_cast hn4
+  have hn_eq : n = 3 := by omega
+  subst hn_eq
+  refine hneg (7 / 2) hlt' fun g hg hgM => ?_
+  have hfl : ⌊(7 / 2 : ℝ)⌋₊ = 3 := by
+    rw [Nat.floor_eq_iff (by norm_num)]
+    constructor <;> norm_num
+  rw [weilForm_eq_of_floor hfl g]
+  exact RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves (by norm_num) le_rfl g hg hgM
+
+/-- **The door, one step at a time.** Suppose that for every `n ≥ 3` with `PFLevel n` either `PFLevel (n + 1)` holds
+(by any of the record's step certificates), or every critical level `y* ∈ [n, n + 1]` of `W_n`, necessarily
+`y* ≥ 7/2`, carries approximate far completions.  Then the Riemann hypothesis holds.  The levels up to `7/2` are the
+sealed band certificate. -/
+theorem riemannHypothesis_of_steps_or_critical
+    (H : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) ∨
+      (∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → 7 / 2 ≤ ystar → PosAt n ystar →
+        (∀ y : ℝ, ystar < y → ¬ PosAt n y) → Nonempty (ApproxFar ystar))) :
+    _root_.RiemannHypothesis := by
+  have all : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) := by
+    intro n hn
+    induction n, hn using Nat.le_induction with
+    | base =>
+      have h := RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves (y := 3) (by norm_num) (by norm_num)
+      exact_mod_cast h
+    | succ n hn ih =>
+      have hn2 : 2 ≤ n := by omega
+      have hstep : RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) := by
+        rcases H n hn ih with h | h
+        · exact h
+        · refine pfLevel_succ_of_critical_approxLifts hn2 ih fun ystar hle hle' hpos hneg => ?_
+          obtain ⟨C⟩ := h ystar hle hle' (critical_ge_seven_halves hn hle hneg) hpos hneg
+          have hn2' : (2:ℝ) ≤ n := by exact_mod_cast hn2
+          have hy : 1 < ystar := by linarith
+          have hW : ∀ g : ℝ → ℝ, IsWindow ystar g → weilForm (n : ℝ) g = weilForm ystar g := by
+            intro g hg
+            rcases lt_or_eq_of_le hle' with hlt | heq
+            · exact weilForm_eq_of_floor ((Nat.floor_eq_iff (by linarith)).mpr ⟨hle, hlt⟩) g
+            · subst heq
+              exact (RH.Stitch.TransferStep.weilForm_succ_eq hn2 hg).symm
+          exact ⟨ApproxLift.ofFar hy C hW⟩
+      exact_mod_cast hstep
+  exact RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four fun n hn => all n (by omega)
+
+/-- **The same door with the record's photon certificates as the other option**: at each step `n ≥ 3` with
+`PFLevel n`, either a photon certificate `WeilMagicP (n + 1)` at the next level, or approximate far completions at the
+step's critical pairs (`y* ≥ 7/2`). -/
+theorem riemannHypothesis_of_magicP_or_critical
+    (H : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      Nonempty (WeilMagicP ((n : ℝ) + 1)) ∨
+      (∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → 7 / 2 ≤ ystar → PosAt n ystar →
+        (∀ y : ℝ, ystar < y → ¬ PosAt n y) → Nonempty (ApproxFar ystar))) :
+    _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_steps_or_critical fun n hn hPF => ?_
+  rcases H n hn hPF with ⟨⟨C⟩⟩ | h
+  · have hn3 : (3:ℝ) ≤ n := by exact_mod_cast hn
+    exact Or.inl (pfLevel_of_magicP (by linarith) C)
+  · exact Or.inr h
+
+end RH.Bootstrap.NullWire
 
 #print axioms RH.Bootstrap.weilForm_eq_lift
 #print axioms RH.Bootstrap.pfLevel_of_far
@@ -1581,3 +1730,9 @@ end RH.Bootstrap.Kerr
 #print axioms RH.Bootstrap.Kerr.exp_two_arsinh
 #print axioms RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap
 #print axioms RH.Bootstrap.Kerr.rh_iff_zeros_in_gap
+#print axioms RH.Bootstrap.Kerr.Ex_neg_inside_horizon
+#print axioms RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_kerr_range
+#print axioms RH.Bootstrap.NullWire.pfLevel_succ_of_critical_approxLifts
+#print axioms RH.Bootstrap.NullWire.critical_ge_seven_halves
+#print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_steps_or_critical
+#print axioms RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_or_critical

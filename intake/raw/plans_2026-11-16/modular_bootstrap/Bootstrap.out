@@ -65,3 +65,13 @@
 'RH.Bootstrap.Kerr.exp_two_arsinh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.Kerr.rh_iff_zeros_in_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Kerr.Ex_neg_inside_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_kerr_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.NullWire.pfLevel_succ_of_critical_approxLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.NullWire.critical_ge_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.NullWire.riemannHypothesis_of_steps_or_critical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_or_critical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

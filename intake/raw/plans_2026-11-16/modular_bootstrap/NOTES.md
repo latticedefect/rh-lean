@@ -14,7 +14,8 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Bootstrap.lean` — 63 theorems, 4 structures, on sealed and vendored statements, seven doors. Namespace
+* `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
+  certificates applied, one step at a time from level 3). Namespace
   `RH.Bootstrap.Kerr` (15 theorems, one door and its equivalence): every Euler factor as a Kerr black hole, the
   spectral curve as the record's duality, and the zeros in the gap (§4d). Namespace
   `RH.Bootstrap.Duality` (17 theorems, no door): the fold of the paper's slits against the record's duality,
@@ -364,6 +365,41 @@ odd sector, level 11/5), `2026-11-14_step_domination`, `2026-11-14_step_dominati
 `2026-11-16_ward_completion` (inconclusive), `2026-11-01_widen_budget`. Read from `compute/INDEX.md` by its questions
 only; the receipt folders were not opened, so whether any of them restricted its far frequencies to `k log p` is not
 checked. No run made.
+
+## 4e. The held certificates applied (`Bootstrap.lean`, Part 8 and the end of `RH.Bootstrap.Kerr`)
+
+Tom: "I just think you could look around and apply what you have more.. certs at this point.. we have it" (in place of a
+new run: no run was proposed or made).
+
+**What the record holds, looked up:** photon-free positivity on the whole band `(1, 7/2]`
+(sealed `RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves`; level 3 also `pfLevel_three_kernel`); the step at `n` is
+`PFLevel (n + 1)` (sealed `widen_core_iff`), open from `n = 3` (`widen_core_ge_three`); a failure of a step gives a
+critical level, a null vector and its approximating windows (vendored `null_vector_of_failure_vendored`); the sealed
+`RH.Connections.Wire.riemannHypothesis_of_mixed_steps` (at each `n ≥ 3` with `PFLevel n`, one of four kinds of step
+certificate: shell cross bound, stationary positivity, loop completion, `WeilMagicP (n + 1)`); sealed
+`pfLevel_of_magicP`. `2026-11-16_band_level_four` (the band certificate pushed to level 4) is another session's
+registered proposal with no result; not touched.
+
+* **[Lean]** `pfLevel_succ_of_critical_approxLifts`: for `n ≥ 2` with `PFLevel n`, approximate lifts at the critical
+  levels `y* ∈ [n, n + 1]` of `W_n` give `PFLevel (n + 1)`. The step-by-step form of §4's door.
+* **[Lean]** `critical_ge_seven_halves`: with the band certificate, a critical pair of a step `n ≥ 3` has `y* ≥ 7/2`.
+* **[Lean]** door **`riemannHypothesis_of_steps_or_critical`**: for every `n ≥ 3` with `PFLevel n`, either
+  `PFLevel (n + 1)` (by any of the record's step certificates) or approximate far completions at the step's critical
+  levels, which lie in `[max(n, 7/2), n + 1]`. Levels up to `7/2` are the sealed band certificate; the pairs with
+  `n = 2` and those of `n = 3` below `7/2` are gone from the hypothesis.
+* **[Lean]** door `riemannHypothesis_of_magicP_or_critical`: the same with a photon certificate `WeilMagicP (n + 1)` as
+  the other option.
+* **[Lean]** `Ex_neg_inside_horizon`: where the archimedean kernel is nonnegative, `Ex x τ < 0` forces some prime
+  `p ≤ x` with `1/√p < cos(τ log p)` (`r₋ < a cos θ` for the Kerr black hole of rung `p + 1`). So a far part is needed
+  only at frequencies inside some prime's inner-horizon window, `|τ log p| < arccos(1/√p)` modulo `2π`; at `p = 2` that
+  is within `π/4`, the BTZ side.
+* **[Lean]** door `riemannHypothesis_of_zeros_in_kerr_range`: the sealed `riemannHypothesis_of_hecke_bound` in Kerr
+  variables at any `ℓ > 1`: at each zero, `ℓ + 1 − (ℓ^ρ + ℓ^{1−ρ})` (four times `M − a cos θ` on rung `ℓ + 1`) real and
+  between `(√ℓ − 1)²` and `(√ℓ + 1)²`.
+
+**Open input now:** at each step `n ≥ 3` that no other certificate takes, `ε`-certificates (far parts bounded below by
+one constant) at the critical levels in `[max(n, 7/2), n + 1]` only. The first is the step `3 → 4` with
+`y* ∈ [7/2, 4]`. Still at least RH-strength taken over all steps; no certificate was produced.
 
 ## 5. The paper in Lean: what is converted, what is not
 
