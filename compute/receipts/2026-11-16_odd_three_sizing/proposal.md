@@ -82,3 +82,19 @@ VERDICT: the rule of H, with C1–C5 passing.
 None edited. Context: sealed `RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross`, `RH.OddSectorTwo.oddSector_two_ge`,
 `RH.OddSectorTwo.riemannHypothesis_of_cross_two` (`Vendor/Whole/Nov13/OddSectorTwo.lean`), `RH.DoorH3.oddBound_two`
 (`Vendor/Whole/Nov12/OddSector.lean`, from `plans_2026-11-12/door_h3_level_two/`).
+
+## Addendum A (registered 2026-11-16, after a smoke test and before the run)
+A smoke test of the script at reduced sizes (`NGRID 2¹⁶`, `d_k` to `k = 2000`, `K ≤ 60`, `J = 40, 60`, sine sums to `m = 2·10⁵`;
+output in `.lake/odd_three/smoke/`, not kept) failed C1, C3 and C4 for three reasons, none in the objects:
+1. **C1's cutoff.** DoorH3's NOTES ("exact `d_k` gives 0.0568 at `K = 5`") count the low modes, five of them: in this proposal's
+   convention (`K` the first tail mode) that is `β(6)`. C1 now reads `β(6) = 0.0568 ± 2·10⁻⁴`; the rest of C1 is unchanged.
+2. **`λ'` when the `m_k` are negative.** `sup_h a·diag(m)a / (L ∫ h²)` is `max(λ_max(G^{1/2} diag(m) G^{1/2}), 0)`: functions `h`
+   with no low-mode component exist, so the supremum is never below 0. The proposal's `λ'` and `λ''` are replaced by these maxima
+   (C4 caught the difference at `x = 2.5`, `K = 2`, where every `m_k < 0`).
+3. **C3's basis size.** In the cosine basis `μ_odd(J)` approaches the recorded value like `J^{−1.5}` (smoke: `J = 40, 60` at
+   `x = 2` are `1.9·10⁻⁴`, `1.0·10⁻⁴` above it), so `J = 200` cannot meet C3's `10⁻⁴` at `x = 2`. The bases are `J = 400, 500, 600`;
+   C3 compares `J = 600` with the record and `J = 500` with `J = 600`.
+Also fixed, and written here because the proposal says otherwise: `d_k` by the DCT for `k ≤ 10⁵` (at `10⁶` the trapezoid on `2²¹`
+points is not accurate); above `10⁵`, `∫₀ᴸ (w − 1/y) cos(πky/L)` by its two boundary terms (error `O(k⁻⁴)`), and in C5 its bound by
+`(|g′(0)| + |g′(L)| + ∫|g″|)/(πk/L)²` (`g = w − 1/y`), an upper bound of the proposal's `max_{k′ ≥ k}`. `K_tail` uses the computed
+`∫₀ᴸ (w − 1/y) cos(πky/L)` and `|p_k|` with the prime term at its amplitude. The rules of H and the verdict are unchanged.
