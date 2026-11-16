@@ -174,11 +174,11 @@ AREA_OF_PREFIX = {
     # zeta and xi, analytic: the fold rungs and their primes, the golden residue
     'RH.RungRoute': 0, 'RH.EisensteinPoint': 0, 'RH.PrimePath': 0, 'RH.FoldStepChase': 0, 'RH.GoldenResidue': 0,
     'RH.Thesis.SigmaLocalization': 0, 'NumberField': 0, 'IntervalIntegrable': 0,
-    'RH.OneSided': 0, 'DesertTargetAudit': 0,
+    'RH.OneSided': 0, 'RH.ChiGen': 0, 'DesertTargetAudit': 0,
     # explicit formula and Weil positivity: the widening step in its forms, the level ladders of ζ, ℚ(i), ℚ(√−3)
     'RH.ZQSwitch': 1, 'RH.Connections': 1, 'RH.BandHM': 1, 'RH.LevelThree': 1, 'RH.Thesis.TheSwing': 1,
     'RH.LevinsonStep': 1, 'RH.OddSectorTwo': 1, 'RH.CrossPairing': 1, 'RH.LevinsonEquiv': 1, 'RH.OddPrimeTwo': 1,
-    'RH.RungTwo': 1, 'RH.QiChain': 1, 'RH.QiLevelFour': 1, 'RH.QiLevelFive': 1, 'RH.WCK': 1, 'RH.QiCriterion': 1, 'RH.EisChain': 1,
+    'RH.RungTwo': 1, 'RH.QiChain': 1, 'RH.QiLevelFour': 1, 'RH.QiLevelFive': 1, 'RH.WCK': 1, 'RH.QiCriterion': 1, 'RH.EisChain': 1, 'RH.EisCriterion': 1,
     # Lee-Yang
     'RH.VitaliLeeYang': 2, 'YM.EveryPhase': 2, 'RH.BrandtSites': 2,
     # spectral: Connes-van Suijlekom's door, Connes-Consani, scattering and the Kerr rung, graph zeta
