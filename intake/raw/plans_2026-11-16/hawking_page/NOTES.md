@@ -4,12 +4,13 @@ Tom: the link `https://hexagonmath.org/2611.00175v1`; "since our RH is based on 
 to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are missing the so what"; "the operator is here";
 "don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving"; "Primes as a trace", "d-1/2?";
 "tested with the conformal three-form isn't this 6 form?"; "yeah but s7 is two copies of s3 glued"; "Yes, glue them"; "what are you missing
-from the paper or in the lean"; "s7 = e8"; "E₈ lattice letters"; "Prove all shells".
+from the paper or in the lean"; "s7 = e8"; "E₈ lattice letters"; "Prove all shells"; "deploy an opus
+worker to do that"; "lets keep exploring the paper adn the math please".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 102 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 124 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
@@ -506,12 +507,16 @@ sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the thr
     gluing on every shell at once, as an identity of theta functions; it is not a statement about one shell count.
   - **[Lean]** `e8_glue_triality`: if the three glue classes have one theta function (`thV t = thS t`), then
     `Θ_{E₈} = thD4² + 3·thV²`, the form whose shell counts are the displayed `192 = 3 · 64` identity.
-  - **Not proved: triality**, `thV = thS`, i.e. Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴`. It is in the record as `jacobi_identity :
-    H₂ + H₄ = H₃` of the SpherePacking port (`intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/
-    ModularForms/JacobiTheta.lean`, line 1044), which is not in the build and is stated for functions of `τ`, not for
-    Mathlib's kernels at `t`. Using it needs that module compiled at the pin and a bridge `H₂, H₃, H₄ ↔ evenKernel,
-    cosKernel`; not started (a port needs Tom's word). So the displayed count identity with `192` is proved on six shells and,
-    for all shells, with the two spinor classes kept separate from the vector class.
+  - **[Lean]** `triality`: **`thV t = thS t` for every `t > 0`**: the vector coset and the spinor coset of `D₄` have one theta
+    function, which is Jacobi's `θ₃⁴ − θ₄⁴ = θ₂⁴` (`jacobi_theta_identity`, in Mathlib's kernels). Proof (an Opus worker's,
+    read end to end, recompiled and its axioms printed before it was wired in): the triality isometry
+    `½[[1,1,1,1],[1,1,−1,−1],[1,−1,1,−1],[1,−1,−1,1]]` carries the odd-sum vectors of `ℤ⁴` onto the even-sum vectors of
+    `(ℤ + ½)⁴`, norm for norm. In coordinates: `trialP (a,b,c,m) = (a, b, c, 2m + 1 − a − b − c)` runs once over the odd-sum
+    vectors, `trialQ (a,b,c,m) = (m, a + b − m − 1, a + c − m − 1, m − b − c)` once over the even-sum half-integer ones, and
+    the two Gaussian weights agree (`trial_weights`, by `ring`). No port and no divisor counting were needed; the
+    SpherePacking `jacobi_identity` was not used.
+  - **[Lean]** `e8_glue_three`: **for every `t > 0`, `Σ_{v ∈ E₈} e^{−πt·vᵀE₈v} = Θ_{D₄}(t)² + 3·Θ_{D₄+v}(t)²`**, with no
+    hypothesis. `E₈` is two copies of `D₄` and three times the glue, on every shell at once.
   - Also not done: passing from the identity of theta functions to each shell count (uniqueness of the coefficients).
 * So the pairing that failed for sphere letters in §5b ("pairs in the same class, with the twisted sector") is exactly
   right for lattice letters: the first sum is the untwisted-with-untwisted pairs, the second is the glue classes.
@@ -532,8 +537,67 @@ sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the thr
   the lattice's spectral zeta is rung 4 (here). No map between the two sets of letters is written.
 * The lattice letter function's own Hagedorn point (`Θ − 1 = 1`) against the rungs is not tested: it needs a registered
   run (a root of a theta series), not a by-hand number.
-* Triality (Jacobi's identity) at the pin, the passage from theta functions to shell counts, and the parity split of the
-  Jacobi counts for all norms.
+* The passage from the identity of theta functions to each shell count, and the parity split of the Jacobi counts for
+  all norms.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## 5d. More from the paper: every winding, the exchange of `u₂`, the sectors of table 3, the two-loop shift
+
+Tom: "lets keep exploring the paper adn the math please".
+
+**Every winding mode below the Hagedorn point** (paper §2.3).
+* The mode `uₙ` sees the letters wound `n` times, with the fermion sign when `n` is even: `zₙ = z(−(−y)ⁿ)` (`z(yⁿ)` for odd
+  `n`, `z(−yⁿ)` for even `n`; by hand from eq. 11, extending `letters_twisted_hasSum`).
+* **[Lean]** `z_twisted_lt_one`: `z(−w) < 1` for `0 ≤ w < 1`: a mode with the fermion sign never goes soft
+  (`(1 − w)(w² + 4w + 1) > 0`). `z_mono`: `z` increases on `[0, 1)`.
+* **[Lean]** `confined_all_windings`: if `z(y) < 1` then `zₙ < 1` for every `n ≥ 1`. **Below the Hagedorn point every
+  winding mode is massive; the first to go soft is `n = 1`, and the even windings never do.** With §3: on every rung
+  `2 < D < 4` the confined saddle is a minimum in every direction.
+
+**The exchange of the second winding** (paper eq. 18).
+* **[Lean]** `exchange_complete_square`: `m|u₂|² + 2κ Re(u₁² ū₂) = m|u₂ + (κ/m)u₁²|² − (κ²/m)|u₁|⁴` for `m > 0`, real `κ`.
+  `exchange_lower_bound`: so the exchange can only lower the quartic term, by exactly `(κ²/m)|u₁|⁴`, whatever the sign of
+  `κ`. This is the paper's "exchange of a massive mode always produces an attraction" (the term `−2c₃²/A₂` of `b`). It is a
+  Schur complement: the same algebra as removing a direction from a quadratic form. **[reading, not tested]** The record
+  removes the pole direction the same way (the `2·poleMoment²` term of the Bost–Connes dominance inequality).
+
+**The near-BPS sectors of table 3.** The letter functions are inferred from the sector names (scalars at `y²`, fermions at
+`y³`, a derivative tower `1/(1 − y²)`), and each reproduces the table's `x̃_H` and `A₂`; the paper does not print them.
+`su(1,2|3)` (`x̃_H = 0.145898 = φ⁻⁴`) is not done: its letters were not identified.
+* **[Lean]** `sectors_rational`: `su(2)` (`2y²`) and bosonic `su(1,1)` (`y²/(1 − y²)`) have `x̃_H = ½`; `su(2|3)`
+  (`3y² + 2y³`) and `su(1,1|2)` have `x̃_H = ¼`. `sectors_A2`: `A₂ = 1 − z(−y_H²)` gives the table's `½`, `27/32 = 0.84375`,
+  `2/3`, `9/10`.
+* **[Lean]** `sectors_golden`: **`su(1|2)` (`2y² + y³`) and `su(1,1|1)` have their Hagedorn point at `y = 1/φ`**,
+  `x̃_H = φ⁻² = 0.381966`: both conditions are `(y + 1)(y² + y − 1) = 0`.
+* **[Lean]** `sectors_plastic`: `su(1|1)` (`y² + y³`) and fermionic `su(1,1)` have theirs at the root of `y³ + y² = 1`
+  (`x̃_H = 0.569840`, the reciprocal of the plastic number squared).
+* **[Lean]** `su2_quartic`: the paper's exact `su(2)` functions `Q₄ = 4x³ + 8x⁴`, `c₃ = 2x³` at `x̃_H = ½`, `A₂ = ½` give
+  `b/G̃² = −(½Q₄ + 2c₃²/A₂) = −¾`, the table's value.
+* **[Lean]** `golden_sector_kerr`: **the golden sectors' `x̃_H = φ⁻²` is `κ₊/κ₋` of the golden Kerr hole** (sealed
+  `golden_kerr`: `κ₋/κ₊ = φ²`) **and `1/(D − 1)` on the golden rung** `D² − 5D + 5 = 0` (sealed `foldKerr_golden`).
+
+**One dictionary, and a duality.** For the theory on `S³` the rule was `y = tanh(touch/2)` (§2); for the golden sectors the
+match above is `y = e^{−touch}` (`x̃ = r₋/r₊`). These are not two rules.
+* **[Lean]** `kw_duality`: for `t = e^τ > 1` put `t* = (t + 1)/(t − 1)` (`e^{τ*} = coth(τ/2)`); it is an involution and
+  **`sinh τ · sinh τ* = 1`**. `yRung_eq_dual`: `y_D = 1/t*`: **the rung's Boltzmann variable is always `e^{−τ*}`, the dual of
+  its touching angle.** So `tanh(touch/2)` on a rung is `e^{−touch}` on the dual rung.
+* **[Lean]** `sector_rungs`: in the theory's own dictionary `su(2|3)` and `su(1,1|2)` (`y_H = ½`) sit on **rung 10**, and
+  the golden sectors (`y_H = 1/φ`) on rung `φ⁶ + 1`, the dual of the golden rung `φ² + 1`. (By hand: the theory itself, at
+  rung 4, has dual rung `8 + 4√3`; `su(2)` sits on `18 + 12√2`, dual rung 3; the self-dual rung is `4 + 2√2`, `t = 1 + √2`.)
+* **[reading, not tested]** `sinh τ sinh τ* = 1` is the form of the Kramers–Wannier duality of the two-dimensional Ising
+  model (`sinh 2K sinh 2K* = 1`), and the record has Ising and Lee–Yang doors (`rh_of_leeYang_ising_diagonal`); no link to
+  them is written.
+
+**The Hagedorn temperature and its two-loop shift** (paper eqs. 15, 42, 43).
+* **[Lean]** `beta0_eq`: `β₀ = −log x_H = 2 log(2 + √3)`.
+* **[Lean]** `hagedorn_two_loop_closed`: the paper's two-loop coefficient
+  `(1/T_H⁽⁰⁾)(−86/√3 + 24 log 12/log(2 + √3))` equals `48 log 12 − (172/√3) log(2 + √3)`, and `log 12 = 2 log 2 + log 3`:
+  the shift of the Hagedorn point is built from `log 2`, `log 3` and the Hagedorn point's own `log(2 + √3)`.
+* **[by hand]** With the interaction the Hagedorn rung moves: `T_H = T_H⁽⁰⁾(1 + 2g² + …)` gives
+  `D_H = 4 + 2√3 β₀ g² + …` (from `D = 1 + coth²(β/4)`, `dD/dβ = −√3` at rung 4): the pole's line moves to the right of
+  `σ = 1`, and rung 4 lies strictly inside the confined phase once `λ > 0`. Not in Lean, and no counterpart of `λ` on our
+  side is identified (§3).
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -576,11 +640,11 @@ sum of the odd divisors) and `8σ(a)` vectors of odd norm `a` in each of the thr
 * The glued letter function with its Hagedorn point at rung 8 is not found; three candidates fail (§5b); the six-form's
   letters are not worked out.
 * §5 and §5b tested sphere/field letters on `S⁷`; §5c replaces that with the lattice letters. The `E₈` gluing is proved for all
-  shells as an identity of theta functions with the four classes; the form with `3 ×` needs triality, not proved.
-* The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3 of the paper (its
-  Hagedorn values `0.381966`, `0.145898` against the golden rung) is not tested; the file is not on the map
+  shells as an identity of theta functions, `Θ_{E₈} = Θ_{D₄}² + 3Θ_{D₄+v}²`, with triality proved.
+* The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3's ninth sector (`su(1,2|3)`,
+  `φ⁻⁴`) is not done; the file is not on the map
   (`dag/intake_graph.jsonl`), `scripts/dupscan.py` has not been run on it, and the by-hand numbers in §5 and §5b have no receipt.
-* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 102` (label written by hand, not generated), waiting for Tom's word.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 5 of 124` (label written by hand, not generated), waiting for Tom's word.
 
 ## 8. Record searched
 

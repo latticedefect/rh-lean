@@ -1186,4 +1186,307 @@ theorem z4_split (t : ℝ) :
 
 end
 
+/-! ## More from the paper: every winding, the exchange of `u₂`, the sectors of table 3, the two-loop shift -/
+
+/-- In the twisted sector the letter function never reaches `1`: `z(−w) < 1` for `0 ≤ w < 1`. -/
+theorem z_twisted_lt_one (w : ℝ) (h0 : 0 ≤ w) (h1 : w < 1) : z (-w) < 1 := by
+  unfold z
+  have hp : (0 : ℝ) < (1 - -w) ^ 3 := pow_pos (by linarith) 3
+  rw [div_lt_one hp]
+  nlinarith [mul_pos (sub_pos.mpr h1) (show (0 : ℝ) < w ^ 2 + 4 * w + 1 by positivity)]
+
+/-- The letter function increases with temperature on `[0, 1)`. -/
+theorem z_mono (a b : ℝ) (h0 : 0 ≤ a) (hab : a ≤ b) (hb : b < 1) : z a ≤ z b := by
+  unfold z
+  have ha1 : a < 1 := lt_of_le_of_lt hab hb
+  have hnum : 2 * a ^ 2 * (3 - a) ≤ 2 * b ^ 2 * (3 - b) := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hab) (show (0 : ℝ) ≤ 3 * (a + b) - (a ^ 2 + a * b + b ^ 2) by nlinarith),
+      mul_nonneg h0 (le_trans h0 hab)]
+  have hden : (1 - b) ^ 3 ≤ (1 - a) ^ 3 := pow_le_pow_left₀ (by linarith) (by linarith) 3
+  have hpb : (0 : ℝ) < (1 - b) ^ 3 := by have : 0 < 1 - b := by linarith
+                                         positivity
+  have hpa : (0 : ℝ) < (1 - a) ^ 3 := by have : 0 < 1 - a := by linarith
+                                         positivity
+  have hnb : (0 : ℝ) ≤ 2 * b ^ 2 * (3 - b) := by
+    have : 0 ≤ 3 - b := by linarith
+    positivity
+  calc 2 * a ^ 2 * (3 - a) / (1 - a) ^ 3 ≤ 2 * b ^ 2 * (3 - b) / (1 - a) ^ 3 := by gcongr
+    _ ≤ 2 * b ^ 2 * (3 - b) / (1 - b) ^ 3 := by gcongr
+
+/-- **Below the Hagedorn point every winding mode is massive** (paper §2.3): the mode `uₙ` sees `zₙ = z(−(−y)ⁿ)` (the
+letters wound `n` times, with the fermion sign for even `n`), and `z(y) < 1` gives `zₙ < 1` for every `n ≥ 1`. The first
+mode to go soft is `n = 1`. -/
+theorem confined_all_windings (y : ℝ) (h0 : 0 < y) (h1 : y < 1) (hz : z y < 1) (n : ℕ) (hn : 1 ≤ n) :
+    z (-(-y) ^ n) < 1 := by
+  have hn0 : n ≠ 0 := by omega
+  have hpow1 : y ^ n < 1 := pow_lt_one₀ h0.le h1 hn0
+  have hpow0 : 0 ≤ y ^ n := by positivity
+  rcases Nat.even_or_odd n with he | ho
+  · rw [Even.neg_pow he]; exact z_twisted_lt_one _ hpow0 hpow1
+  · rw [Odd.neg_pow ho, neg_neg]
+    exact lt_of_le_of_lt (z_mono _ _ hpow0 (pow_le_of_le_one h0.le h1.le hn0) h1) hz
+
+/-- **The exchange of the second winding is a completed square** (paper eq. 18): for a mass `m > 0` and a real cubic
+coupling `κ`, `m|u₂|² + 2κ Re(u₁² ū₂) = m|u₂ + (κ/m)u₁²|² − (κ²/m)|u₁|⁴`. Integrating `u₂` out leaves `−(κ²/m)|u₁|⁴`,
+negative whatever the sign of `κ`. -/
+theorem exchange_complete_square (m κ : ℝ) (hm : 0 < m) (u1 u2 : ℂ) :
+    m * Complex.normSq u2 + 2 * κ * (u1 ^ 2 * (starRingEnd ℂ) u2).re =
+      m * Complex.normSq (u2 + ((κ / m : ℝ) : ℂ) * u1 ^ 2) - κ ^ 2 / m * Complex.normSq u1 ^ 2 := by
+  obtain ⟨a, b⟩ := u1
+  obtain ⟨c, d⟩ := u2
+  have hm' : m ≠ 0 := hm.ne'
+  simp only [Complex.normSq_apply, pow_two, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im]
+  field_simp
+  ring
+
+/-- The exchange can only lower the quartic term: `m|u₂|² + 2κ Re(u₁² ū₂) ≥ −(κ²/m)|u₁|⁴`. -/
+theorem exchange_lower_bound (m κ : ℝ) (hm : 0 < m) (u1 u2 : ℂ) :
+    -(κ ^ 2 / m * Complex.normSq u1 ^ 2) ≤ m * Complex.normSq u2 + 2 * κ * (u1 ^ 2 * (starRingEnd ℂ) u2).re := by
+  rw [exchange_complete_square m κ hm]
+  have := mul_nonneg hm.le (Complex.normSq_nonneg (u2 + ((κ / m : ℝ) : ℂ) * u1 ^ 2))
+  linarith
+
+/-! ### The near-BPS sectors (paper table 3) -/
+
+/-- Letter functions of eight of the decoupled sectors, in `y = √x̃` (letters inferred from the sector names: scalars at `y²`,
+fermions at `y³`, a derivative tower `1/(1 − y²)`); each reproduces the table's `x̃_H` and `A₂`. -/
+noncomputable def zSU2 (y : ℝ) : ℝ := 2 * y ^ 2
+noncomputable def zSU11 (y : ℝ) : ℝ := y ^ 2 + y ^ 3
+noncomputable def zSU12 (y : ℝ) : ℝ := 2 * y ^ 2 + y ^ 3
+noncomputable def zSU23 (y : ℝ) : ℝ := 3 * y ^ 2 + 2 * y ^ 3
+noncomputable def zSL2b (y : ℝ) : ℝ := y ^ 2 / (1 - y ^ 2)
+noncomputable def zSL2f (y : ℝ) : ℝ := y ^ 3 / (1 - y ^ 2)
+noncomputable def zSL2s1 (y : ℝ) : ℝ := (y ^ 2 + y ^ 3) / (1 - y ^ 2)
+noncomputable def zSL2s2 (y : ℝ) : ℝ := (2 * y ^ 2 + 2 * y ^ 3) / (1 - y ^ 2)
+
+/-- The rational sectors: `su(2)` and bosonic `su(1,1)` have `x̃_H = ½`; `su(2|3)` and `su(1,1|2)` have `x̃_H = ¼`. -/
+theorem sectors_rational (y : ℝ) (hy : y ^ 2 = 1 / 2) :
+    zSU2 y = 1 ∧ zSL2b y = 1 ∧ zSU23 (1 / 2) = 1 ∧ zSL2s2 (1 / 2) = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold zSU2; rw [hy]; norm_num
+  · unfold zSL2b; rw [hy]; norm_num
+  · unfold zSU23; norm_num
+  · unfold zSL2s2; norm_num
+
+/-- The table's `A₂ = 1 − z(−y_H²)` (the second winding sees the fermion sign): `½`, `27/32`, `2/3`, `9/10`. -/
+theorem sectors_A2 :
+    1 - zSU2 (-(1 / 2)) = 1 / 2 ∧ 1 - zSU23 (-(1 / 4)) = 27 / 32 ∧ 1 - zSL2b (-(1 / 2)) = 2 / 3 ∧
+      1 - zSL2s2 (-(1 / 4)) = 9 / 10 := by
+  unfold zSU2 zSU23 zSL2b zSL2s2; norm_num
+
+/-- **The golden sectors**: `su(1|2)` and `su(1,1|1)` have their Hagedorn point at `y = 1/φ`, `x̃_H = φ⁻²`
+(the table's `0.381966`). -/
+theorem sectors_golden : zSU12 Real.goldenRatio⁻¹ = 1 ∧ zSL2s1 Real.goldenRatio⁻¹ = 1 := by
+  have hφ := Real.goldenRatio_sq
+  have hpos := Real.goldenRatio_pos
+  obtain ⟨g, hg⟩ : ∃ g : ℝ, g = Real.goldenRatio⁻¹ := ⟨_, rfl⟩
+  rw [← hg]
+  have hgφ : g * Real.goldenRatio = 1 := by rw [hg]; exact inv_mul_cancel₀ hpos.ne'
+  have hg1 : g ^ 2 + g = 1 := by
+    have e1 : g ^ 2 * Real.goldenRatio ^ 2 = 1 := by rw [← mul_pow, hgφ, one_pow]
+    have e2 : g ^ 2 * (Real.goldenRatio + 1) = g * (g * Real.goldenRatio) + g ^ 2 := by ring
+    rw [hgφ] at e2
+    rw [hφ] at e1
+    linarith
+  have hg3 : g ^ 3 = 2 * g - 1 := by
+    have : g ^ 2 = 1 - g := by linarith
+    rw [pow_succ, this]; nlinarith
+  have hgpos : 0 < g := by rw [hg]; exact inv_pos.mpr hpos
+  refine ⟨?_, ?_⟩
+  · unfold zSU12; nlinarith
+  · unfold zSL2s1
+    have hd : (1 - g ^ 2) ≠ 0 := by
+      have : g ^ 2 = 1 - g := by linarith
+      rw [this]; linarith
+    rw [div_eq_one_iff_eq hd]; nlinarith
+
+/-- **The golden sectors sit on the golden Kerr**: their Hagedorn Boltzmann factor `x̃_H = φ⁻²` is `κ₊/κ₋` of the
+golden Kerr hole (the sealed `golden_kerr`: `κ₋/κ₊ = φ²`), and `1/(D − 1)` on the golden rung `D² − 5D + 5 = 0`
+(the sealed `foldKerr_golden`). -/
+theorem golden_sector_kerr {M : ℝ} (hM : 0 < M) {D : ℝ} (hD : 2 < D) (hgold : D ^ 2 - 5 * D + 5 = 0) :
+    (Real.goldenRatio⁻¹) ^ 2 =
+        RH.KerrComplexTime.kp M (2 * M / Real.sqrt 5) / RH.KerrComplexTime.km M (2 * M / Real.sqrt 5) ∧
+      (Real.goldenRatio⁻¹) ^ 2 = 1 / (D - 1) := by
+  obtain ⟨-, -, -, hk⟩ := RH.KerrComplexTime.golden_kerr hM
+  have hr := (RH.KerrComplexTime.foldKerr_golden hD).mpr hgold
+  rw [RH.KerrComplexTime.foldKerr_ratio hD] at hr
+  refine ⟨?_, ?_⟩
+  · rw [inv_pow, ← hk, inv_div]
+  · rw [inv_pow, ← hr, one_div]
+
+/-- The plastic sectors: `su(1|1)` and fermionic `su(1,1)` have their Hagedorn point at the root of `y³ + y² = 1`
+(`x̃_H = y² = 0.569840`). -/
+theorem sectors_plastic (y : ℝ) (hy : y ^ 3 + y ^ 2 = 1) (hy1 : 1 - y ^ 2 ≠ 0) : zSU11 y = 1 ∧ zSL2f y = 1 := by
+  refine ⟨?_, ?_⟩
+  · unfold zSU11; linarith
+  · unfold zSL2f; rw [div_eq_one_iff_eq hy1]; linarith
+
+/-- `su(2)`: the paper's exact `Q₄ = 4x³ + 8x⁴`, `c₃ = 2x³` at `x̃_H = ½`, `A₂ = ½` give `b/G̃² = −(½Q₄ + 2c₃²/A₂) = −¾`. -/
+theorem su2_quartic :
+    -((4 * (1 / 2 : ℝ) ^ 3 + 8 * (1 / 2 : ℝ) ^ 4) / 2 + 2 * (2 * (1 / 2 : ℝ) ^ 3) ^ 2 / (1 / 2)) = -(3 / 4) := by
+  norm_num
+
+/-! ### The Hagedorn temperature and its two-loop shift -/
+
+/-- `β₀ = −log x_H = 2 log(2 + √3)` (paper eq. 15: `2.6339158`). -/
+theorem beta0_eq : -Real.log (yH ^ 2) = 2 * Real.log (2 + Real.sqrt 3) := by
+  have hpos : (0 : ℝ) < 2 + Real.sqrt 3 := by positivity
+  have e : yH = (2 + Real.sqrt 3)⁻¹ :=
+    eq_inv_of_mul_eq_one_left (by unfold yH; nlinarith [sqrt3_sq])
+  rw [e, Real.log_pow, Real.log_inv]; push_cast; ring
+
+/-- **The two-loop shift of the Hagedorn temperature in closed form** (paper eq. 43): with `1/T_H⁽⁰⁾ = 2 log(2 + √3)`,
+`(1/T_H⁽⁰⁾)(−86/√3 + 24 log 12 / log(2 + √3)) = 48 log 12 − (172/√3) log(2 + √3)`, and `log 12 = 2 log 2 + log 3`:
+the shift is built from `log 2`, `log 3` and the Hagedorn point's own `log(2 + √3)`. -/
+theorem hagedorn_two_loop_closed :
+    2 * Real.log (2 + Real.sqrt 3) * (-86 / Real.sqrt 3 + 24 * Real.log 12 / Real.log (2 + Real.sqrt 3)) =
+        48 * Real.log 12 - 172 / Real.sqrt 3 * Real.log (2 + Real.sqrt 3) ∧
+      Real.log 12 = 2 * Real.log 2 + Real.log 3 := by
+  have hL : Real.log (2 + Real.sqrt 3) ≠ 0 := by
+    have : 0 < Real.log (2 + Real.sqrt 3) := Real.log_pos (by linarith [sqrt3_gt])
+    exact this.ne'
+  have h3 : Real.sqrt 3 ≠ 0 := by linarith [sqrt3_gt]
+  refine ⟨by field_simp; ring, ?_⟩
+  rw [show (12 : ℝ) = 2 ^ 2 * 3 by norm_num, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+  push_cast; ring
+
+/-! ### One dictionary for the theory and its sectors: the duality `sinh τ · sinh τ* = 1` -/
+
+/-- **The duality of the rung variable**: for `t = e^τ > 1` put `t* = (t + 1)/(t − 1)` (`e^{τ*} = coth(τ/2)`). It is an
+involution, and `sinh τ · sinh τ* = 1`. -/
+theorem kw_duality (t : ℝ) (ht : 1 < t) :
+    1 < (t + 1) / (t - 1) ∧ ((t + 1) / (t - 1) + 1) / ((t + 1) / (t - 1) - 1) = t ∧
+      (t - t⁻¹) / 2 * (((t + 1) / (t - 1) - ((t + 1) / (t - 1))⁻¹) / 2) = 1 := by
+  have a1 : t - 1 ≠ 0 := by linarith
+  have a2 : t + 1 ≠ 0 := by linarith
+  have a3 : t ≠ 0 := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · rw [lt_div_iff₀ (by linarith)]; linarith
+  · have e1 : (t + 1) / (t - 1) + 1 = 2 * t / (t - 1) := by field_simp; ring
+    have e2 : (t + 1) / (t - 1) - 1 = 2 / (t - 1) := by field_simp; ring
+    rw [e1, e2]; field_simp
+  · rw [inv_div]; field_simp; ring
+
+/-- **The rung's Boltzmann variable is `e^{−τ*}`**: `y_D = 1/t*` with `t* = (√(D−1) + 1)/(√(D−1) − 1)`, the dual of
+`t = √(D − 1) = e^{touch_D}`. So "`y = tanh(touch/2)`" (the theory on `S³`, §2) and "`y = e^{−touch}`" (the sectors on the
+golden Kerr) are one rule read on a rung and on its dual. -/
+theorem yRung_eq_dual (D : ℝ) :
+    yRung D = ((Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1))⁻¹ := by
+  unfold yRung; rw [inv_div]
+
+/-- In the theory's own dictionary the sectors sit on these rungs: `su(2|3)` and `su(1,1|2)` (`y_H = ½`) on rung `10`,
+and the golden sectors (`y_H = 1/φ`) on rung `φ⁶ + 1`, the dual of the golden rung `φ² + 1`. -/
+theorem sector_rungs :
+    yRung 10 = 1 / 2 ∧ yRung (Real.goldenRatio ^ 6 + 1) = Real.goldenRatio⁻¹ := by
+  have hφ := Real.goldenRatio_sq
+  have hpos := Real.goldenRatio_pos
+  refine ⟨?_, ?_⟩
+  · unfold yRung
+    rw [show (10 : ℝ) - 1 = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num
+  · unfold yRung
+    rw [show Real.goldenRatio ^ 6 + 1 - 1 = (Real.goldenRatio ^ 3) ^ 2 by ring, Real.sqrt_sq (by positivity)]
+    have h3 : Real.goldenRatio ^ 3 = 2 * Real.goldenRatio + 1 := by
+      rw [pow_succ, hφ]; nlinarith
+    rw [h3]
+    have a : 2 * Real.goldenRatio + 1 + 1 ≠ 0 := by linarith
+    rw [div_eq_iff a, show 2 * Real.goldenRatio + 1 - 1 = 2 * Real.goldenRatio by ring]
+    have hne := hpos.ne'
+    have hg : Real.goldenRatio⁻¹ * Real.goldenRatio = 1 := inv_mul_cancel₀ hne
+    have h1 : Real.goldenRatio = 1 + Real.goldenRatio⁻¹ := by
+      have h := congrArg (fun v => Real.goldenRatio⁻¹ * v) hφ
+      beta_reduce at h
+      rw [pow_two, ← mul_assoc, hg, one_mul, mul_add, hg, mul_one] at h
+      linarith
+    linear_combination 2 * h1 - 2 * hg
+
+/-! ## Triality: the three glue classes have one theta function (Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴`) -/
+
+section
+open Real HurwitzZeta RH.E8Absorption
+
+/-- Parametrisation of the odd-sum vectors of `ℤ⁴`: `(a, b, c, m) ↦ (a, b, c, 2m + 1 − a − b − c)`. -/
+def trialP (p : Fin 4 → ℤ) : Fin 4 → ℤ := ![p 0, p 1, p 2, 2 * p 3 + 1 - p 0 - p 1 - p 2]
+
+/-- The same vector after the triality isometry `½[[1,1,1,1],[1,1,−1,−1],[1,−1,1,−1],[1,−1,−1,1]]`, minus `½`:
+`(a, b, c, m) ↦ (m, a + b − m − 1, a + c − m − 1, m − b − c)`. -/
+def trialQ (p : Fin 4 → ℤ) : Fin 4 → ℤ :=
+  ![p 3, p 0 + p 1 - p 3 - 1, p 0 + p 2 - p 3 - 1, p 3 - p 1 - p 2]
+
+lemma trialP_injective : Function.Injective trialP := by
+  intro p q h
+  have h0 := congrFun h 0; have h1 := congrFun h 1; have h2 := congrFun h 2; have h3 := congrFun h 3
+  simp [trialP] at h0 h1 h2 h3
+  funext i; fin_cases i <;> simp <;> omega
+
+lemma trialQ_injective : Function.Injective trialQ := by
+  intro p q h
+  have h0 := congrFun h 0; have h1 := congrFun h 1; have h2 := congrFun h 2; have h3 := congrFun h 3
+  simp [trialQ] at h0 h1 h2 h3
+  funext i; fin_cases i <;> simp <;> omega
+
+/-- The isometry keeps the norm: the weight of an odd-sum vector is the weight of its image in the spinor coset. -/
+lemma trial_weights {t : ℝ} (p : Fin 4 → ℤ) :
+    (if (∑ i, trialP p i) % 2 = 0 then 0 else w4 t (trialP p)) =
+      (if (∑ i, trialQ p i) % 2 = 0 then w4h t (trialQ p) else 0) := by
+  have hP : ¬ (∑ i, trialP p i) % 2 = 0 := by simp [trialP, Fin.sum_univ_four]
+  have hQ : (∑ i, trialQ p i) % 2 = 0 := by simp [trialQ, Fin.sum_univ_four]; omega
+  rw [if_neg hP, if_pos hQ]
+  unfold w4 w4h
+  congr 3
+  simp only [trialP, trialQ, Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+  push_cast
+  ring
+
+/-- **Triality**: the vector coset and the spinor coset of `D₄` have the same theta function, `Θ_{D₄+v} = Θ_{D₄+s}`,
+i.e. Jacobi's `θ₃⁴ − θ₄⁴ = θ₂⁴`. The isometry carries the odd-sum vectors of `ℤ⁴` onto the even-sum vectors of
+`(ℤ + ½)⁴`, norm for norm. -/
+theorem triality {t : ℝ} (ht : 0 < t) : thV t = thS t := by
+  set V : (Fin 4 → ℤ) → ℝ := fun n => if (∑ i, n i) % 2 = 0 then 0 else w4 t n with hV
+  set S : (Fin 4 → ℤ) → ℝ := fun n => if (∑ i, n i) % 2 = 0 then w4h t n else 0 with hS
+  have hVs : HasSum V (thV t) := hasSum_V ht
+  have hSs : HasSum S (thS t) := (hasSum_S ht).1
+  have hVP : HasSum (V ∘ trialP) (thV t) := by
+    refine (trialP_injective.hasSum_iff fun x hx => ?_).2 hVs
+    simp only [hV]
+    by_cases hodd : (∑ i, x i) % 2 = 0
+    · rw [if_pos hodd]
+    exfalso
+    apply hx
+    refine ⟨![x 0, x 1, x 2, (x 0 + x 1 + x 2 + x 3 - 1) / 2], ?_⟩
+    have hs : ∑ i, x i = x 0 + x 1 + x 2 + x 3 := Fin.sum_univ_four _
+    rw [hs] at hodd
+    funext i; fin_cases i <;> simp [trialP] <;> omega
+  have hSQ : HasSum (S ∘ trialQ) (thS t) := by
+    refine (trialQ_injective.hasSum_iff fun x hx => ?_).2 hSs
+    simp only [hS]
+    by_cases hev : (∑ i, x i) % 2 = 0
+    swap
+    · rw [if_neg hev]
+    exfalso
+    apply hx
+    have hs : ∑ i, x i = x 0 + x 1 + x 2 + x 3 := Fin.sum_univ_four _
+    rw [hs] at hev
+    set a := (x 0 + x 1 + x 2 + x 3 + 2) / 2
+    refine ⟨![a, x 1 + x 0 + 1 - a, x 2 + x 0 + 1 - a, x 0], ?_⟩
+    funext i; fin_cases i <;> simp [trialQ, a] <;> omega
+  have hEq : V ∘ trialP = S ∘ trialQ := funext fun p => trial_weights p
+  rw [hEq] at hVP
+  exact hVP.unique hSQ
+
+/-- Jacobi's identity in Mathlib's kernels: `θ₃(t)⁴ − θ₄(t)⁴ = θ₂(t)⁴` for `t > 0`. -/
+theorem jacobi_theta_identity {t : ℝ} (ht : 0 < t) :
+    evenKernel 0 t ^ 4 - cosKernel half t ^ 4 = evenKernel half t ^ 4 := by
+  have h := triality ht
+  unfold thV thS at h
+  linarith
+
+/-- **`E₈` is two copies of `D₄` and three times the glue**: for every `t > 0`,
+`Σ_{v ∈ E₈} e^{−πt·vᵀE₈v} = Θ_{D₄}(t)² + 3·Θ_{D₄+v}(t)²`. -/
+theorem e8_glue_three {t : ℝ} (ht : 0 < t) : 1 + thetaP Qz t = thD4 t ^ 2 + 3 * thV t ^ 2 :=
+  e8_glue_triality ht (triality ht)
+
+end
+
 end RH.HawkingPage
