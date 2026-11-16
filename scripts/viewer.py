@@ -145,7 +145,7 @@ AREA_OF_PREFIX = {
     # Brandt, quaternion, Hecke
     'RH.BrandtTower': 4, 'RH.BrandtProbe': 4, 'RH.Connect.BrandtGolden': 4, 'RH.Connect.BrandtCharpoly': 4,
     'RH.FillM8.BrandtCert': 4, 'RH.EsTower': 4, 'RH.Hum167': 4, 'RH.Span': 4, 'RH.Thesis.PackingMass': 4,
-    'RH.Thesis.PackingMine': 4, 'RH.Thesis.RicciBrandt167': 4, 'RH.Connect.Octavians': 4, 'RH.Shot': 4,
+    'RH.Thesis.PackingMine': 4, 'RH.Thesis.RicciBrandt167': 4, 'RH.RicciHorth': 4, 'RH.Connect.Octavians': 4, 'RH.Shot': 4,
     'RH.Companion': 4, 'RH.Ostmann': 4, 'RH.Thesis.HeckeLOperator': 4, 'RH.Thesis.Bridge167': 4,
     # modular forms, CM, FLT data
     'RH.FLTLaws': 5, 'RH.Thesis.FLT167': 5, 'RH.Thesis.Ricci': 5, 'RH.Thesis.Ramanujan167': 5,
