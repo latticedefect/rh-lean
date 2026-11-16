@@ -137,3 +137,8 @@ is not enough: the level-2 lower bound on the Lévy weight (`levyW ≥ 1/y + ½ 
 the certificate needs the archimedean kernel `k` at `πk/log 3` to about `10⁻⁷`: its differences from `k(45)` are in the sealed
 `ArchEnclosure` (`plans_2026-11-02/arch_enclosure/`, width `2.5·10⁻¹³`), and its absolute value needs `γ` and `log π` to about
 `10⁻⁷`, not in the record. The verdict and the numbers of this run are unchanged.
+Its last sentence is wrong (corrected the same day, Tom: "you messed something up or operating under a false assumption"): the
+record has the absolute value. The sealed level-3 kernel certificate (`Vendor/Nov08/Lvl3FarFloor.lean`, from
+`plans_2026-11-08/level_three/kernel_block/KernelBlock/FarFloor.lean`) bounds `γ ≤ 0.57721566490154045251` (Euler–Maclaurin at
+`n = 1024`) and `log π`, `log 3`, `π`, `log 2` to 20 digits, and takes `k(70)` from below by `k(0)`'s closed form, an exact rational
+head of the kernel's series and the sealed `tail_enclosure`; the same route gives `k(τ)` from below at every `τ ≤ 70`.
