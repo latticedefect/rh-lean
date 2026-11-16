@@ -3209,6 +3209,7 @@ import Vendor.Whole.Nov16.DkExact
 import Vendor.Whole.Nov16.ECriterion
 import Vendor.Whole.Nov16.EFarPairing
 import Vendor.Whole.Nov16.GenDoor
+import Vendor.Whole.Nov16.HawkingPage
 import Vendor.Whole.Nov16.KValues
 import Vendor.Whole.Nov16.Odd3
 import Vendor.Whole.Nov16.OddSectorThree

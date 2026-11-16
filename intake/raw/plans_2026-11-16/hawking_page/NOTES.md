@@ -11,8 +11,12 @@ worker to do that"; "lets keep exploring the paper adn the math please"; "what i
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 135 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
-axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 112 theorems, no `sorry`, standard axioms; sealed whole as
+`Vendor.Whole.Nov16.HawkingPage` (`scripts/seal_whole.py seal HawkingPage`, in `lake build Vendor`). `HawkingPageTests.lean`
+(same namespace, imports the sealed module, 23 theorems, standard axioms, `lake env lean`; intake, not built, no route) holds
+the tests no door applies: the single three-form on `S⁷` (`z8…`, §5), the scalar's gluing rule (`glued…`, `cap_join`, §5b),
+the near-BPS sector functions (`sectors_…`, `golden_sector_kerr`, `su2_quartic`, `sector_rungs`, §5d), the six shell counts
+(`e8_glue_counts_…`) and `z4_parity_split` (§5c). A **[Lean]** tag on one of those names means the tests file. The route file imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
 sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
 
@@ -685,7 +689,10 @@ bookkeeping: the trivial zeros have named images `σₙ → ½` inside the criti
 * The source has not been compared door by door with `dag/ROUTES.md` §2 and the open statements; Table 3's ninth sector (`su(1,2|3)`,
   `φ⁻⁴`) is not done; the file is not on the map
   (`dag/intake_graph.jsonl`), `scripts/dupscan.py` has not been run on it, and the by-hand numbers in §5 and §5b have no receipt.
-* Not sealed: `dag/backlog.tsv` has the file as `door: 6 of 135` (label written by hand, not generated), waiting for Tom's word.
+* Sealed (Tom: "Prepare and seal"): the route file, 112 theorems with its six doors, is `Vendor.Whole.Nov16.HawkingPage`; the 23
+  tests are in `HawkingPageTests.lean`, `no route` in `dag/backlog.tsv`. Each door's open input is unchanged by the seal:
+  `RungDefinite D` for `2 < D < 4` (the three confined-rung doors), the floor/flip inequality on every pole-free window (the
+  two one-loop doors), and RH itself regrouped (`rh_iff_pullback_and_exceptional`).
 
 ## 8. Record searched
 
