@@ -16,6 +16,10 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
 | `esForm_mass`, `sum_heckeClip_eq_zero` | at the level `LevelData.toCascadeLevel` (EsTower, FillM8), `B x m = (∑ x)(∑ m)`; so the Hecke clip has coordinate sum `0` |
 | **`heckeClip_gap`** | at every EsTower level with `EichlerCorrespondence`, every Hecke prime `ℓ`: `(ℓ + 1 − 2√ℓ) ∑ cᵢ²/mᵢ ≤ c · lap c` on the clip `c` (the sealed `lap_gap_of_eichler` applied) |
 | **`heckeClip_gap_cert`** | at every certified level (`BrandtCert` good at `q`, `RamCert` good): the same with `ℓ = 2`, `(3 − 2√2)`, no assumption (the sealed `BrandtCert.lap_gap_two` applied); instantiated in the file at `q = 23, 167, 293` |
+| **`dIter_tendsto`** (with `sum_dIter`, `dIter_decomp`, `wip_BT_le`, `wip_dLap_le`, `wip_dStep_le`, `wip_dIter_le`) | for weights `m > 0` and a nonnegative `B` with row sums `μ` and `mᵢ Bᵢⱼ = mⱼ Bⱼᵢ`, a gap `0 < g ≤ 2μ` of `μ − Bᵀ` on coordinate-sum-zero vectors in `⟨x, y⟩_W = ∑ xᵢ yᵢ/mᵢ` gives: the flow with `dt = g/(4μ²)` converges from every `x` to `(∑ x/∑ m) · m`; one step multiplies `‖·‖²_W` of the sum-zero part by at most `1 − g²/(4μ²)` (Cauchy–Schwarz `‖Bᵀx‖_W ≤ μ ‖x‖_W` from reversibility; no spectral theorem) |
+| `wip_dLap_eq_lap`, `flowIter_heckeLap_eq`, `gap_wip` | `⟨x, (μ − Bᵀ) x⟩_W` is EsTower's `x · lap x`; the cascade-level Hecke flow is this matrix flow; `lap_gap_of_eichler` in this form |
+| **`heckeFlow_tendsto_photon`**, `heckeClip_tendsto` | at every EsTower level with `EichlerCorrespondence` and every Hecke prime `ℓ`: the Hecke flow with `dt = (ℓ + 1 − 2√ℓ)/(4(ℓ + 1)²)` converges from every `x` to the photon component `(∑ x/∑ m) · m`, and the clip to the photon-free part `x − (∑ x/∑ m) · m` |
+| **`heckeFlow_tendsto_photon_cert`** | the same at every certified level (`ℓ = 2`, `dt = (3 − 2√2)/36`), no assumption; instantiated in the file at `q = 23, 167, 293` |
 | **`euclidClip_not_horth_167`** | `RicciClip`'s level-167 flow `x ↦ x − dt H₁₆₇ x` (Euclidean, photon `1/wᵢ`) sends `2e₀ − e₁` to `0` for every `dt` in its window, while `level167.B (2e₀ − e₁) level167.H = 83` |
 
 ## Reading
@@ -33,7 +37,9 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
   calls the Hopf-horizontal projector (`POLYA_GAP_AFTER_INVOLUTION_2026-09-20.md`). Receipt
   `367_all_prime_photon_hopf_flow_census.json` checked numerically, at the 166 primes `5 ≤ P < 1000`, that step `1/4`
   converges to the photon projector (row sum 3, reversibility, connectivity). `B_heckeClip_H` is the orthogonality in Lean at
-  every level; `heckeClip_gap_cert` is the rate in Lean at the 58 certified levels.
+  every level; `heckeFlow_tendsto_photon_cert` is the convergence in Lean at the 58 certified levels, with no assumption
+  (`heckeClip_gap_cert` the gap on the clip there). At `q = 167` its limit is the projection that pairs to zero with the
+  mass vector, the thesis's Eichler-normalized projector (`3/83`), not `RicciClip`'s Euclidean one (`9/481`).
 - Levels in the record: `level167` (`primes = {2}`), every `LevelData.toCascadeLevel` (EsTower; `ℓ₀ ∈ primes`), FillM8's
   `cascadeLevel`/`normLevel` at every certified `q` (`primes = {2}`; `N23`, `N67`, `N107`, `N167`, `N501`, `C167`, `T835`),
   their `rescale`/`scaleForm`, and `trivLevel` (no Hecke prime; the Fricke clip applies). The Hecke clip meets `horth` at every
@@ -50,9 +56,9 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
 - `hbanach` for clipped vectors, at any level, for any `X`. With `U` unconstrained, `DoorWiden`'s
   `brandt_banach_hyps_of_widen_core` shows the door's hypotheses equivalent to `widen_core` (on `trivLevel`); the same for the
   clip door is not proved here.
-- The limit at every level: that the Hecke flow converges to the `B`-orthogonal photon projection, with rate the gap. It needs
-  the gap above, the upper bound `ℓ + 1 + 2√ℓ` (Ramanujan, `ramanujan_of_eichler` / `BrandtCert.ramanujan_abs`), and
-  `RicciClip`'s eigenbasis argument in the `W`-weighted product. `horth` does not need it.
+- The sharp rate. The contraction factor `1 − g²/(4μ²)` per step comes from the crude bound `‖(μ − Bᵀ)x‖_W ≤ 2μ ‖x‖_W`; the
+  Ramanujan upper bound `ℓ + 1 + 2√ℓ` and an eigenbasis would give the step `1/4` and the rate of receipt 367. Not needed for
+  the limit.
 
 Not read for this: the Ricci thesis text, `RicciFlowMassGap.lean`, `Vendor/Whole/Nov12/TowerLimitResidue.lean` beyond its
 statements, `RH.EsTower.Wire` (the intake routes to `EichlerCorrespondence`).

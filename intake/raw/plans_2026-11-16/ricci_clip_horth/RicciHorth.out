@@ -5,3 +5,8 @@
 'RH.RicciHorth.heckeClip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RicciHorth.euclidClip_not_horth_167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RicciHorth.heckeClip_gap_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.dIter_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.wip_dLap_eq_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.heckeFlow_tendsto_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.heckeClip_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.heckeFlow_tendsto_photon_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
