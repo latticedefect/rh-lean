@@ -179,7 +179,7 @@ def build():
     subprocess.run(['sh', 'scripts/mk_roots.sh'], check=True, capture_output=True)
     r = subprocess.run(['lake', 'build', 'Vendor'], capture_output=True, text=True); out = r.stdout + r.stderr
     failed = {}
-    for mm in re.finditer(r'^✖ \[\d+/\d+\] Building (Vendor\.Whole\.\S+)', out, re.M):
+    for mm in re.finditer(r'^✖ \[\d+/\d+\] (?:Building|Running) (Vendor\.Whole\.\S+)', out, re.M):
         e = re.search(r'^error: ' + re.escape(path(mm.group(1))) + r':\d+:\d+: (.*)$', out, re.M)
         failed[mm.group(1)] = e.group(1)[:160] if e else 'did not compile'
     for mm in re.finditer(r"import (Vendor\.Whole\.\S+) failed, environment already contains '([^']+)' from (\S+)", out):
@@ -230,7 +230,7 @@ if sys.argv[1] == 'seal':
         print(f'pass {it + 1}: taken out {sorted(bad)}', flush=True)
     json.dump({'sealed': written, 'held': held}, open('.lake/seal_whole_last.json', 'w'), indent=1, ensure_ascii=False)
     print('sealed whole:', sorted(written)); print('held:', json.dumps(held, ensure_ascii=False, indent=1))
-    if written:   # one command: the hashes are locked and the ledger and backlog rows written here
+    if written and rc == 0:   # one command: only after the build and the axioms pass are the hashes locked and the rows written
         subprocess.run(['sh', 'scripts/lock-update.sh'], check=True); subprocess.run([sys.executable, 'scripts/seal_whole.py', 'record'], check=True)
 elif sys.argv[1] == 'record':
     led = open('dag/transfer.yaml', encoding='utf-8').read(); rows = []; srcs = {}

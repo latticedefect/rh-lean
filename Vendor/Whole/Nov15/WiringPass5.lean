@@ -1,10 +1,10 @@
--- VENDORED from intake/raw/plans_2026-11-15/wiring_pass/WiringPass5.lean@e059d154 (whole file, sealed as it is; source sha256 7556326e637bb4937649e088d37c97b9caa1bf840bdcc417cc504a399dd04408): only the import lines are mapped to the
+-- VENDORED from intake/raw/plans_2026-11-15/wiring_pass/WiringPass5.lean@fb4ae223 (whole file, sealed as it is; source sha256 f86c3978e3c7b69b8b4429f4ce5c82217f11865735b8cd8f352149376431c2ca): only the import lines are mapped to the
 -- build's modules.
 -- Generator: scripts/seal_whole.py. Do not edit; regenerate.
 import Theorems.Thm_RH_HornWick_rh_of_door
 import Theorems.Thm_RH_NaturalHodge_rh_of_natural
 import Vendor.Nov02.NaturalHodge
-import 
+import Vendor.Nov03.HornWick
 
 /-!
 # WiringPass5 — two more structures joined to their builders
