@@ -3,7 +3,10 @@ scripts/whole_axioms.lean — the axioms of every theorem in the whole-file modu
 scripts/seal_whole.py). Run from the repository root after `lake build Vendor`:
   lake env lean scripts/whole_axioms.lean
 It fails if any theorem of those modules depends on anything but propext, Classical.choice and Quot.sound.
+It imports every frozen statement and every vendored module together, so a name a whole-file module declares that a
+frozen statement or another vendored module also declares stops it at the import.
 -/
+import Theorems
 import Vendor
 open Lean Meta
 

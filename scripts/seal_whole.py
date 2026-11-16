@@ -144,7 +144,21 @@ def build():
     for mm in re.finditer(r'^✖ \[\d+/\d+\] Building (Vendor\.Whole\.\S+)', out, re.M):
         e = re.search(r'^error: ' + re.escape(path(mm.group(1))) + r':\d+:\d+: (.*)$', out, re.M)
         failed[mm.group(1)] = e.group(1)[:160] if e else 'did not compile'
+    if r.returncode == 0:   # every frozen statement and every vendored module in one environment, and the axioms
+        r = subprocess.run(['lake', 'env', 'lean', 'scripts/whole_axioms.lean'], capture_output=True, text=True); out = r.stdout + r.stderr
+        if r.returncode != 0:
+            mm = re.search(r"environment already contains '([^']+)' from (\S+)", out)
+            if mm:   # a name declared twice: the whole-file module that declares it comes out
+                last = mm.group(1).split('.')[-1]
+                for p in glob.glob('Vendor/Whole/**/*.lean', recursive=True):
+                    if p[:-5].replace('/', '.') in NEW and re.search(r'(theorem|lemma|def|abbrev|structure|instance|inductive|class)\s+(\S*\.)?' + re.escape(last) + r'\b', open(p, encoding='utf-8').read()):
+                        failed[p[:-5].replace('/', '.')] = f"declares {mm.group(1)}, which the build already has ({mm.group(2)})"
+            for mm in re.finditer(r'^(\S+) depends on (\S+)$', out, re.M):   # a non-standard axiom
+                c = mm.group(1)
+                for p in glob.glob('Vendor/Whole/**/*.lean', recursive=True):
+                    if p[:-5].replace('/', '.') in NEW and c.split('.')[-1] in open(p, encoding='utf-8').read(): failed[p[:-5].replace('/', '.')] = f'{c} depends on {mm.group(2)}'
     return r.returncode, failed, out
+NEW = set()   # the modules written by this run
 
 if sys.argv[1] == 'seal':
     want = [m for m in ORDER if m in sys.argv[2:]]; missing = [x for x in sys.argv[2:] if x not in M]
@@ -157,12 +171,12 @@ if sys.argv[1] == 'seal':
         text, why = lay_out(m, whole, ids)
         if text is None: held[m] = why; continue
         os.makedirs(os.path.dirname(path(mod)), exist_ok=True); open(path(mod), 'w', encoding='utf-8').write(text)
-        whole[M[m]['src']] = mod; written[m] = mod
+        whole[M[m]['src']] = mod; written[m] = mod; NEW.add(mod)
     print(f'{len(written)} modules written; not written: {held}', flush=True)
     for it in range(12):
         rc, failed, out = build()
-        if rc == 0: print('lake build Vendor: passes'); break
-        if not failed: print('lake build Vendor failed outside the whole-file modules:'); print(out[-1500:]); break
+        if rc == 0: print('lake build Vendor: passes; ' + [l for l in out.split('\n') if 'whole-file modules:' in l][-1]); break
+        if not failed: print('the build or the all-together check failed outside the modules of this run:'); print(out[-1500:]); break
         bad = set(failed)
         ch = True
         while ch:   # what imports a module that did not compile goes with it
