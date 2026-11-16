@@ -1,0 +1,178 @@
+import Mathlib
+import Theorems.Thm_RH_ConnesVS_theorem_6_1
+
+/-!
+# The light cone of the Hecke factor: boosts, the rest frame, and the theorem that pins zeros to it
+
+At a prime `p` the Hecke factor of a mode with spectral parameter `s` has the two roots (horizons) `p^(s−1)` and
+`p^(−s)`, with product `1/p`. In light-cone coordinates `u = p^(s−½)`, `v = p^(½−s)`, `uv = 1`: a shift of `Re s` by
+`θ / log p` is the boost `u ↦ e^θ u`, `v ↦ e^(−θ) v`, the invariant mass is `1`, and the energy is
+`(u + v)/2 = (p^s + p^(1−s)) / (2√p)`.
+
+* For real `σ` the energy is `cosh((σ − ½) log p)`: it is at least the mass, with equality exactly in the rest frame
+  `σ = ½` (`lam_real_eq_cosh`, `rest_frame`).
+* For complex `s`, `Re s = ½` exactly when the eigenvalue `p^s + p^(1−s)` is real with square at most `4p`: the mode
+  is confined to the light cone's inside, no boost (`re_half_iff_confined`).
+* The covering step of the mass-gap argument in the plane: a momentum of the closed forward cone, the light cone
+  included, with invariant mass below `Δ` is carried by a boost to energy below `Δ` (`lightCone_cover`).
+
+Doors: `rh_iff_zeros_confined` (RH said per zero: every nontrivial zero is confined at the place 2) and
+`connes_zeros_confined` (the sealed `RH.ConnesVS.theorem_6_1` composed with the light cone: under its hypotheses every
+zero of the ground state's transform is confined at every prime). The open input of a route through the second is the
+convergence of those transforms to `Ξ`; nothing here supplies it.
+-/
+
+namespace RH.LightCone
+
+open Real
+
+/-- The eigenvalue of the mode with spectral parameter `s` at `p`: `p^s + p^(1−s)`. -/
+noncomputable def lam (p : ℝ) (s : ℂ) : ℂ := (p : ℂ) ^ s + (p : ℂ) ^ (1 - s)
+
+lemma cpow_re_im {p : ℝ} (hp : 0 < p) (s : ℂ) :
+    ((p : ℂ) ^ s).re = Real.exp (Real.log p * s.re) * Real.cos (Real.log p * s.im) ∧
+    ((p : ℂ) ^ s).im = Real.exp (Real.log p * s.re) * Real.sin (Real.log p * s.im) := by
+  have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
+  rw [Complex.cpow_def_of_ne_zero hp0, ← Complex.ofReal_log hp.le, Complex.exp_re, Complex.exp_im]
+  simp
+
+/-- Real and imaginary parts of the eigenvalue: with `A = p^σ`, `B = p^(1−σ)` and `φ = τ log p`,
+`λ = (A + B) cos φ + i (A − B) sin φ`. -/
+lemma lam_re_im {p : ℝ} (hp : 0 < p) (s : ℂ) :
+    (lam p s).re = (Real.exp (Real.log p * s.re) + Real.exp (Real.log p * (1 - s.re))) *
+        Real.cos (Real.log p * s.im) ∧
+    (lam p s).im = (Real.exp (Real.log p * s.re) - Real.exp (Real.log p * (1 - s.re))) *
+        Real.sin (Real.log p * s.im) := by
+  obtain ⟨a1, a2⟩ := cpow_re_im hp s
+  obtain ⟨b1, b2⟩ := cpow_re_im hp (1 - s)
+  simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, zero_sub, mul_neg,
+    Real.cos_neg, Real.sin_neg] at b1 b2
+  unfold lam
+  rw [Complex.add_re, Complex.add_im, a1, a2, b1, b2]
+  constructor <;> ring
+
+/-- **Confined to the light cone exactly on the critical line.** At a prime (any real `p > 1`), `Re s = ½` iff the
+eigenvalue `p^s + p^(1−s)` is real and its square is at most `4p`. -/
+theorem re_half_iff_confined {p : ℝ} (hp : 1 < p) (s : ℂ) :
+    s.re = 1 / 2 ↔ (lam p s).im = 0 ∧ (lam p s).re ^ 2 ≤ 4 * p := by
+  have hp0 : 0 < p := by linarith
+  have hL : 0 < Real.log p := Real.log_pos hp
+  obtain ⟨hre, him⟩ := lam_re_im hp0 s
+  set A := Real.exp (Real.log p * s.re) with hA
+  set B := Real.exp (Real.log p * (1 - s.re)) with hB
+  have hAB : A * B = p := by
+    rw [hA, hB, ← Real.exp_add, show Real.log p * s.re + Real.log p * (1 - s.re) = Real.log p by ring,
+      Real.exp_log hp0]
+  have hA0 : 0 < A := Real.exp_pos _
+  have hB0 : 0 < B := Real.exp_pos _
+  have hEq : A = B ↔ s.re = 1 / 2 := by
+    rw [hA, hB, Real.exp_eq_exp]
+    constructor
+    · intro h; nlinarith
+    · intro h; rw [h]; ring
+  constructor
+  · intro h
+    have hab : A = B := hEq.mpr h
+    refine ⟨by rw [him, hab]; ring, ?_⟩
+    have hBB : B * B = p := by rw [← hAB, hab]
+    rw [hre, hab, mul_pow]
+    nlinarith [mul_nonneg (sub_nonneg.mpr (Real.cos_sq_le_one (Real.log p * s.im))) (mul_pos hB0 hB0).le]
+  · rintro ⟨h1, h2⟩
+    rw [him] at h1
+    rw [hre] at h2
+    apply hEq.mp
+    rcases mul_eq_zero.mp h1 with h | h
+    · linarith
+    · have hc : Real.cos (Real.log p * s.im) ^ 2 = 1 := by
+        have := Real.sin_sq_add_cos_sq (Real.log p * s.im)
+        rw [h] at this; linarith
+      have h3 : (A + B) ^ 2 ≤ 4 * (A * B) := by
+        have : ((A + B) * Real.cos (Real.log p * s.im)) ^ 2 = (A + B) ^ 2 := by rw [mul_pow, hc, mul_one]
+        rw [hAB, ← this]; exact h2
+      have h4 : (A - B) ^ 2 ≤ 0 := by nlinarith
+      have h5 : (A - B) ^ 2 = 0 := le_antisymm h4 (sq_nonneg _)
+      exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h5)
+
+/-- **RH, per zero, on the light cone**: every nontrivial zero's eigenvalue at the place 2 is real with square at
+most `8`. -/
+theorem rh_iff_zeros_confined :
+    RiemannHypothesis ↔ ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 →
+      (lam 2 s).im = 0 ∧ (lam 2 s).re ^ 2 ≤ 4 * 2 := by
+  unfold RiemannHypothesis
+  constructor
+  · intro h s hs hn h1
+    exact (re_half_iff_confined (by norm_num) s).mp (h s hs hn h1)
+  · intro h s hs hn h1
+    exact (re_half_iff_confined (by norm_num) s).mpr (h s hs hn h1)
+
+/-- For a real spectral parameter the energy is the hyperbolic cosine of the rapidity `(σ − ½) log p`:
+`p^σ + p^(1−σ) = 2√p · cosh((σ − ½) log p)`. -/
+theorem lam_real_eq_cosh {p : ℝ} (hp : 0 < p) (σ : ℝ) :
+    p ^ σ + p ^ (1 - σ) = 2 * √p * Real.cosh ((σ - 1 / 2) * Real.log p) := by
+  have hs : √p = Real.exp (Real.log p / 2) := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hp]; congr 1; ring
+  have e1 : Real.exp (Real.log p * σ) = Real.exp (Real.log p / 2) * Real.exp ((σ - 1 / 2) * Real.log p) := by
+    rw [← Real.exp_add]; congr 1; ring
+  have e2 : Real.exp (Real.log p * (1 - σ)) =
+      Real.exp (Real.log p / 2) * Real.exp (-((σ - 1 / 2) * Real.log p)) := by
+    rw [← Real.exp_add]; congr 1; ring
+  rw [Real.rpow_def_of_pos hp, Real.rpow_def_of_pos hp, hs, Real.cosh_eq, e1, e2]
+  ring
+
+/-- **The rest frame**: for real `σ` and `p > 1` the energy `p^σ + p^(1−σ)` is at least the mass `2√p`, with
+equality exactly at `σ = ½`. -/
+theorem rest_frame {p : ℝ} (hp : 1 < p) (σ : ℝ) :
+    2 * √p ≤ p ^ σ + p ^ (1 - σ) ∧ (p ^ σ + p ^ (1 - σ) = 2 * √p ↔ σ = 1 / 2) := by
+  have hp0 : 0 < p := by linarith
+  have hL : 0 < Real.log p := Real.log_pos hp
+  have hsq : 0 < √p := Real.sqrt_pos.mpr hp0
+  rw [lam_real_eq_cosh hp0 σ]
+  constructor
+  · nlinarith [Real.one_le_cosh ((σ - 1 / 2) * Real.log p)]
+  · constructor
+    · intro h
+      have hc : Real.cosh ((σ - 1 / 2) * Real.log p) = 1 := by
+        have h2 : 2 * √p * Real.cosh ((σ - 1 / 2) * Real.log p) = 2 * √p * 1 := by rw [h]; ring
+        exact mul_left_cancel₀ (by positivity) h2
+      by_contra hne
+      have : (σ - 1 / 2) * Real.log p ≠ 0 := mul_ne_zero (sub_ne_zero.mpr hne) hL.ne'
+      exact absurd hc (ne_of_gt (Real.one_lt_cosh.mpr this))
+    · intro h; rw [h]; simp
+
+/-- **The covering step in the plane.** In light-cone coordinates `u, v ≥ 0` (not both zero), energy `(u + v)/2`
+and invariant mass squared `uv`: if `uv < Δ²` then some boost `u ↦ c u`, `v ↦ v / c` brings the energy below `Δ`.
+The light cone `uv = 0` is included. -/
+theorem lightCone_cover {Δ u v : ℝ} (hΔ : 0 < Δ) (hu : 0 ≤ u) (hv : 0 ≤ v) (h : u * v < Δ ^ 2) :
+    ∃ c : ℝ, 0 < c ∧ (c * u + v / c) / 2 < Δ := by
+  rcases hu.eq_or_lt with hu0 | hu0
+  · refine ⟨(v + 1) / Δ, by positivity, ?_⟩
+    rw [← hu0, mul_zero, zero_add, div_div_eq_mul_div, div_div, div_lt_iff₀ (by positivity)]
+    nlinarith
+  · refine ⟨Δ / u, by positivity, ?_⟩
+    rw [div_mul_cancel₀ _ hu0.ne', div_div_eq_mul_div]
+    have h3 : v * u / Δ < Δ := by
+      rw [div_lt_iff₀ hΔ]; nlinarith
+    linarith
+
+open RH.ConnesVS Finset Matrix in
+/-- **The theorem that pins zeros, on the light cone.** Under the hypotheses of the sealed
+`RH.ConnesVS.theorem_6_1` (a special-form kernel whose lowest eigenvalue is simple with even eigenvector `ξ`), every
+zero `z` of the transform of `ξ` gives a mode `s = ½ + i z` confined to the light cone at every prime: its eigenvalue
+`p^s + p^(1−s)` is real with square at most `4p`. -/
+theorem connes_zeros_confined {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam' δ : ℝ) (hδ : 0 < δ)
+    (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam' * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam' + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H3 : ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
+      ∑' k, (extZ u k - ξ k) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc q N *ᵥ u < lam' + ε)
+    (hev : ∀ k, ξ (-k) = ξ k) (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ ftl2 ξ z₁ ≠ 0)
+    {p : ℝ} (hp : 1 < p) :
+    ∀ z : ℂ, ftl2 ξ z = 0 →
+      (lam p (1 / 2 + Complex.I * z)).im = 0 ∧ (lam p (1 / 2 + Complex.I * z)).re ^ 2 ≤ 4 * p := by
+  intro z hz
+  have hz0 : z.im = 0 := theorem_6_1 hq lam' δ hδ ξ hξ H1 H2 H3 hev hU z hz
+  refine (re_half_iff_confined hp _).mp ?_
+  simp [hz0]
+
+end RH.LightCone

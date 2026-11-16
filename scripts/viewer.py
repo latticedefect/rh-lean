@@ -182,7 +182,7 @@ AREA_OF_PREFIX = {
     # Lee-Yang
     'RH.VitaliLeeYang': 2, 'YM.EveryPhase': 2, 'RH.BrandtSites': 2,
     # spectral: Connes-van Suijlekom's door, Connes-Consani, scattering and the Kerr rung, graph zeta
-    'RH.Sections': 3, 'RH.ConnesVSQuad': 3, 'RH.DoorH3': 3, 'RH.KerrComplexTime': 3, 'RH.KerrModeMap': 3, 'RH.KerrSuperradiance': 3, 'RH.HawkingPage': 3, 'RH.HorizonWindow': 3, 'RH.BrandtSeries': 3,
+    'RH.Sections': 3, 'RH.ConnesVSQuad': 3, 'RH.DoorH3': 3, 'RH.KerrComplexTime': 3, 'RH.KerrModeMap': 3, 'RH.KerrSuperradiance': 3, 'RH.HawkingPage': 3, 'RH.HorizonWindow': 3, 'RH.BrandtSeries': 3, 'RH.LightCone': 3,
     'RH.WardSpectral': 3, 'RH.KnotsPrimes': 3, 'RH.IharaKM': 3, 'RH.WalkCounts': 4, 'RH.PhotonRow': 3, 'RH.Helicity': 3,
     'RH.EisensteinRung': 3,
     # Brandt, quaternion and Hecke: certified towers, maximal orders, Gross lattices, the photon

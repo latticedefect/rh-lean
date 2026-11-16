@@ -3,7 +3,7 @@
 Tom: "look in the new physics repo and the commits the other agent has been doing on the thesis final on the same
 material", then "find other angles for the RH proof".
 
-Tags: **[Lean]** = a theorem of `HorizonWindow.lean` or `BrandtSeries.lean` in this folder (name given), **[sealed]** = a statement in the build,
+Tags: **[Lean]** = a theorem of `HorizonWindow.lean`, `BrandtSeries.lean` or `LightCone.lean` in this folder (name given), **[sealed]** = a statement in the build,
 **[thesis]** = stated in the other repository's chapter with its own tag there, **[by hand]** = worked here, not in Lean,
 **[reading]** = an interpretation, not tested.
 
@@ -252,7 +252,113 @@ the paper's letter weight and the 3-4-1 inequality are one positivity.
 
 `rh_iff_zero_horizons_coincide`. RH said again; listed so it is not proposed twice.
 
-## 3. What in the thesis does not bear on RH
+## 3. The light cone, and the theorem that pins zeros to it (`LightCone.lean`)
+
+Tom: "cones rigitity therom is begging on the light cone to solve"; "I put connes rh paper in literature"; "I thought
+maybe that was yM but in the thsies work they talked abotu the cone rigity light cone result"; "maybe the commits from
+that agent is better".
+
+`LightCone.lean`: namespace `RH.LightCone`, 8 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+axioms printed); intake, not built. It imports the sealed `Theorems.Thm_RH_ConnesVS_theorem_6_1`.
+
+### 3.1 What was found, and where
+
+* **The light cone, in the thesis** (`new-physics/thesis_final/13_engagements_open_conclusions/chapter.md`, "The
+  spin-factor light cone — RH and YM are one Jordan-algebra statement", Sage receipts 104, 105 there) **[thesis]**. Each
+  Brandt eigenvalue `λ` is sent to the quadratic `q u² − λ u + 1`; the product of its roots is `1/q` for every eigenvalue;
+  its discriminant `(λ/q)² − 4/q` is called the light-cone form: positive for the photon, negative for cuspidal modes
+  (roots on the circle `|u| = 1/√q`), zero on the null cone `|λ| = 2√q`, the Ramanujan edge. "Graph-RH is light-cone
+  confinement." This is the quadratic of §1 (the Hecke factor, the two horizons).
+* **The light-cone result, in the other agent's commits** (`new-physics`, commit `ab6ea1673` of 2026-11-15 17:42,
+  `ym_gap/YMGap/Boost.lean` and `LorentzGap.lean`; Lean, read here: the header, the statement and proof of
+  `belowGap_forwardCone_cover`, the statements of `hasMassGap_of_energy_gap` and `hasMassGap_iff_energy_gap`; the rest
+  of the two files not read) **[thesis]**. A nonzero momentum of the closed forward cone with `p² < Δ²`, the light cone
+  `t = r` included, either has energy below `Δ` or is carried there by a boost (`e^θ = Δ/(t + r)` gives energy
+  `(Δ + (t² − r²)/Δ)/2 < Δ`). With positive energy and the Lorentz invariance of the energy–momentum measure, an energy
+  gap is therefore a mass gap: nothing sits on the light cone or anywhere below the mass shell. That file's own caveat:
+  it converts one form of the gap into the other and produces no gap.
+* **No theorem named "cone rigidity" was found** in those commits or in the thesis chapters. The record has the phrase
+  once, as Tom's, on the `flow_entropy` run of 2026-10-29 (`LIVE_PROOF.md` §8, negative: along the abscissa the form is
+  a step function, so there is no flow, and "constant ⇒ cone point" was false on that run). `ym_gap/YM/Pert/Rigid/` is a
+  folder of the vendored Yang–Mills Lean and was not opened.
+* **Connes's paper** (`literature/papers/2602.04022v1.pdf`, "The Riemann Hypothesis: Past, Present and a Letter Through
+  Time", arXiv:2602.04022, 5 February 2026; pages 1 to 34 read, the reference list not read). The word "rigidity" does
+  not occur in it. The theorem that forces zeros onto the line is its Theorem 6.1 (with van Suijlekom): for a real
+  distribution on `[0, L]` whose quadratic form is lower bounded with lowest spectral value a simple isolated eigenvalue
+  and even eigenfunction `η`, every zero of `η̂` is real. The letter: the Weil form restricted to test functions supported
+  in `[1, 13]` uses the primes up to 13 only; the transform of its minimiser has zeros agreeing with the first 50 zeros
+  of `ζ` to between `2.6·10⁻⁵⁵` and `10⁻³`; by Theorem 6.1 those approximating zeros are on the critical line, modulo
+  the lowest eigenvalue being simple and even; what is not known is that they converge to the zeros of `ζ` as the
+  support grows, after which Hurwitz's theorem would give RH. Its §6: `Ξ` is the Fourier transform of `k = ℰ(h)`,
+  `ℰ(f)(u) = u^(1/2) Σ f(nu)`, `h` the combination of the Hermite functions `h₀`, `h₄` with vanishing integral
+  (Fact 6.2); the prolate functions `h_{0,λ}`, `h_{4,λ}` give `k_λ = ℰ(h_λ)` on `[λ⁻¹, λ]`, and `k̂_λ → Ξ` uniformly on
+  closed substrips of `|Im z| < ½`, the difference on `Im z = α` bounded by `c λ^(−1/2−α)(1 − 2α)⁻¹` (Fact 6.4); the
+  smallest eigenvalue `ε(λ)` of the Weil form's operator falls like `1 − χ₂(λ)`, exponentially in `λ²` (Figure 1).
+  Remaining steps (its §6.6): the smallest eigenvalue of the Weil form is simple with even eigenvector; `k_λ` is close
+  enough to the minimiser. Its §7: the archimedean trace formula `W_∞(f) = log(TW) f(1) + Trace(ϑ(f)(1 − P_T − P̂_W))`,
+  the Sonin-space lower bound (Theorem 7.1), the semilocal trace formula with the primes of `S`.
+
+Record. All of the paper's route is already here: Theorem 6.1 is sealed (`RH.ConnesVS.theorem_6_1`, with
+`rh_iff_realRooted_approximants`, `allLevels_iff_rh`); the Hurwitz step is the ground-state doors
+`RH.ConnesVSQuad.Wire.riemannHypothesis_of_density_ground_states` and
+`RH.ConnesVSQuad.GroundLimit.riemannHypothesis_of_weil_ground_states_envelope` (intake); their open inputs in
+`dag/STATE.md` are H2 (a spectral gap above the lowest value), H3 (even trial vectors close to the ground state) and
+`hconv` (the ground states' transforms converge to `Ξ`), which are the paper's two remaining steps and its "what we do
+not know". Prolate functions have been run against the door: its form does not commute with a prolate operator
+(`2026-11-12_sturm_commutator`), and the door's states are prolate harmonics whose band is not the gap
+(`2026-11-12_prolate_harmonics`). The earlier paper's note is `literature/papers/connes2025quadraticforms.md`. Not in
+the record: Fact 6.4 with its rate, and the explicit approximant `k_λ = ℰ(h_λ)` as a candidate for `hconv`.
+
+### 3.2 What is proved
+
+Light-cone coordinates. At a prime `p` the two horizons are `p^(s−1)` and `p^(−s)`, with product `1/p`. Put
+`u = p^(s−½)`, `v = p^(½−s)`: `uv = 1`, a shift of `Re s` by `θ / log p` is the boost `u ↦ e^θ u`, `v ↦ e^(−θ) v`, the
+invariant mass is 1 and the energy is `(u + v)/2 = (p^s + p^(1−s))/(2√p)`. The imaginary part of `s` turns `u` and `v`
+by opposite phases: a rotation, where the real part is a boost.
+
+* **[Lean]** `lam_re_im`: with `A = p^σ`, `B = p^(1−σ)`, `φ = τ log p`,
+  `p^s + p^(1−s) = (A + B) cos φ + i (A − B) sin φ`.
+* **[Lean]** `re_half_iff_confined`: for real `p > 1`, `Re s = ½` iff `p^s + p^(1−s)` is real with square at most `4p`.
+  This is the thesis's "light-cone confinement" for a single mode, as an equivalence at one prime: no boost, a pure
+  rotation. Reality alone does not give it (a real `s` has a real eigenvalue); the bound alone does not (when
+  `cos φ = 0`, off the line, the eigenvalue is imaginary and its square is negative).
+* **[Lean]** `rh_iff_zeros_confined`: RH iff every nontrivial zero is confined at the place 2. RH said per zero, as
+  `rh_iff_zero_horizons_coincide` of §1.
+* **[Lean]** `lam_real_eq_cosh`: for real `σ`, `p^σ + p^(1−σ) = 2√p · cosh((σ − ½) log p)`: the energy of a unit mass
+  at rapidity `(σ − ½) log p`. So rung `D` (`σ = D/4`) is the boost of rapidity `(D − 2)/4 · log p`; the rung `D = 2`
+  is the rest frame, and the photon rung has `e^θ = √p`. **[by hand]** for the rung sentence.
+* **[Lean]** `rest_frame`: for real `σ` and `p > 1` the energy is at least the mass `2√p`, with equality exactly at
+  `σ = ½`. This is the equality case, the one statement here that is a rigidity in the plain sense: energy equal to
+  mass forces the rest frame.
+* **[Lean]** `lightCone_cover`: the covering step of the other agent's theorem, in the plane. For `u, v ≥ 0` with
+  `uv < Δ²`, the light cone `uv = 0` included, some boost `u ↦ c u`, `v ↦ v/c` brings the energy `(u + v)/2` below `Δ`.
+* **[Lean]** `connes_zeros_confined` (door piece): under the hypotheses of the sealed `theorem_6_1`, every zero `z` of
+  the ground state's transform gives a mode `s = ½ + i z` that is confined to the light cone at every prime. This is
+  Connes's theorem stated on the light cone: at every level where the lowest value is simple with even eigenvector, the
+  approximating zeros are at rest at every place.
+
+### 3.3 What the light-cone result would need here, and does not have
+
+The Yang–Mills statement works because the energy–momentum measure is invariant under boosts: a gap seen in one frame
+is then a gap in every frame, and a point of the cone that a boost carries into the gap has null measure. In the plane
+of the two horizons a boost is a shift of `Re s`. The zeros of `ζ` are not carried to zeros by a shift of `Re s`, so
+that invariance is not available and the theorem does not transport as it stands. **[by hand]** What is available:
+
+* the reflection `Re s ↦ 1 − Re s` (the functional equation; the exchange of the two horizons; `rungDefinite_reflect`):
+  a single boost-reversal, not the group;
+* the rung ladder, which is the family of boosted frames: all rungs in `(4θ, 4]` definite iff `ζ` is zero-free above
+  `θ` (**[sealed]** `rungs_definite_iff_zeroFree`). In these words RH is "definite in every frame between rest and the
+  photon's", which is `rh_iff_window_rungs` again;
+* a different rapidity at each prime: a zero with `Re ρ = β` has rapidity `(β − ½) log p` at `p`, so an off-line zero is
+  boosted without bound along the primes and a zero on the line is at rest at all of them. **[by hand]** No statement
+  in the record uses this growth in `p`.
+
+So the two results sit like this. Connes's theorem is the one that pins: it gives rest at every place, for the
+approximants, at each level where its hypothesis holds. The light-cone covering is the one that would spread a gap from
+one frame to all, and the invariance it rests on is what the zeros of `ζ` do not have. The open inputs are unchanged:
+H2, H3 and `hconv` for the route through Theorem 6.1.
+
+## 4. What in the thesis does not bear on RH
 
 By the log's summaries and the items read: the quartic coefficient `b` on isogeny graphs (items (xii), (xiv), (xv),
 (xviii), (xix)), the count 42 as hypermultiplets (xvi), the three resolvents (xx), the lepton and `α` readings (viii),
@@ -260,7 +366,7 @@ By the log's summaries and the items read: the quartic coefficient `b` on isogen
 `b < 0` is still used by no Lean statement here. The single-trace counts at 167 were tested there for structure and
 found level-specific (item (ix)).
 
-## 4. Not done
+## 5. Not done
 
 * (C), (D), (E) are not in Lean. No run was made; no receipt.
 * (B): the continuation of the series, the Epstein form of the entries, the pairing with cusp vectors and the functional
@@ -269,3 +375,5 @@ found level-specific (item (ix)).
   likeliest.
 * `compute/INDEX.md` and `dag/triage/` were not searched for earlier runs of these ideas.
 * No comparison door by door with `dag/ROUTES.md` §2.
+* §3: Connes's Fact 6.4 and the approximant `k_λ` are not in Lean; the paper's reference list, the rest of `Boost.lean` and
+  `LorentzGap.lean`, and `ym_gap/YM/Pert/Rigid/` were not read; the PDF Tom added is untracked and has no literature note.
