@@ -74,3 +74,22 @@ The cited input, a hypothesis of each theorem that uses it (not proved here):
 Reading: the line `Re s = 1` is the edge of the top rung, true at prime-number-theorem strength, here from one cited classical
 estimate. It moves no rung below 4. Not proved: that the line Ward factor `exp(li(P^{−it}))` itself tends to `1` (`li(P^{−it}) =
 −E₁(it log P) → 0`; it needs the improper integral, which Lean's Bochner integral does not give on this line).
+
+## `VinogradovKorobov.lean` (Tom: "do option 2 vinogradov korobov and try")
+Namespace `RH.BlowupReader.VK`; imports Mathlib only. `sh …/test.sh VinogradovKorobov` (`VinogradovKorobov.out`): no errors, no
+warnings, no `sorry`; every theorem on `[propext, Classical.choice, Quot.sound]`. The proof of Vinogradov–Korobov (exponential sums)
+is not formalised; the region is cited.
+
+| name | statement |
+|---|---|
+| `vkWidth t` | `η(t) = 1/(57.54 (log t)^{2/3}(log log t)^{1/3})` |
+| `VKRegion` | cited (Ford 2002): `ζ(σ + it) ≠ 0` for `|t| ≥ 3`, `σ ≥ 1 − η(|t|)` |
+| `ZeroFreeBand θ T₀ T` | no zero with `Re s > θ`, `T₀ ≤ |Im s| ≤ T` |
+| `vkWidth_anti` | `3 ≤ t ≤ T ⇒ η(T) ≤ η(t)` |
+| **`zeroFreeBand_of_VK`** | `VKRegion ⇒ ZeroFreeBand (1 − η(T)) 3 T` for every `T`: rung `4(1 − η(T))` up to height `T` |
+| **`vkWidth_tendsto_zero`** | `η(T) → 0`: the bands contain no fixed strip |
+| `exists_height_width_lt` | every `ε > 0` has a height `T ≥ 3` with `η(T) < ε` |
+
+Numbers (by hand, `η(T)` and the rung `4(1 − η(T))` up to `T`): `T = 10³`: `0.00385`, `3.9846`; `10¹²`: `0.00127`, `3.9949`;
+`10¹⁰⁰`: `0.00026`, `3.9989`. The frontier: below rung 4 by `4η(T)` up to each height, the margin shrinking to `0`; a fixed rung
+below 4 at every height is the sealed `foldStepAt_four_iff_uniform`, the quasi-Riemann hypothesis.
