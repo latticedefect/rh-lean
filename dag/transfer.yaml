@@ -29429,3 +29429,11 @@ transfers:
     node: whole:Vendor.Whole.Nov07.FrSurjectiveFromFLT
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov07.FrSurjectiveFromFLT by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean@60ba0859 (whole file)"
+    node: whole:Vendor.Whole.Nov05.CollapseBridge
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov05.CollapseBridge by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-10-31/connes_consani/Main.lean@b08138dd (whole file)"
+    node: whole:Vendor.Whole.Oct31.Main
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Oct31.Main by lake build Vendor, hashed in statements.lock; no statement file per theorem"

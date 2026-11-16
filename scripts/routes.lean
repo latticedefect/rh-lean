@@ -15,6 +15,16 @@ import Theorems
 import Vendor   -- 2026-11-15: the whole-file modules (Vendor.Whole.*, scripts/seal_whole.py) hold statements too
 open Lean Meta
 
+/-- A lemma Lean writes by itself for a definition or a structure (`f.eq_1`, `f.eq_def`, `f.congr_simp`, `C.injEq`, `C.inj`,
+`C.sizeOf_spec`): it is in a whole-file module's environment and is not a statement of the source file. -/
+def selfWritten (env : Environment) (n : Name) : Bool :=
+  match n with
+  | .str p s =>
+    s == "eq_def" || s == "eq_unfold" || s == "congr_simp" || s == "injEq" || s == "sizeOf_spec"
+      || (s == "inj" && env.contains (.str p "injEq"))
+      || (s.startsWith "eq_" && s.length > 3 && (s.toList.drop 3).all Char.isDigit)
+  | _ => false
+
 /-- Constants used by a declaration: its type and its value (theorem, definition or opaque). -/
 def usedConsts (ci : ConstantInfo) : Array Name :=
   ci.type.getUsedConstants ++ (match ci with
@@ -56,6 +66,7 @@ run_meta do
     if n.isInternal then continue
     let some m := modOf n | continue
     unless (`Theorems).isPrefixOf m || (`Vendor.Whole).isPrefixOf m do continue
+    if (`Vendor.Whole).isPrefixOf m && selfWritten env n then continue   -- not a statement of the file
     if let .thmInfo _ := ci then frozen := frozen.push (n, m)
   let frozenSet : NameSet := frozen.foldl (fun s (n, _) => s.insert n) {}
   let isOpen (n : Name) : Bool := match env.find? n with

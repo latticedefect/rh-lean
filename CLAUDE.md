@@ -40,15 +40,13 @@ are the check, not a merge. Every step that adds work also files it: into the DA
   3. Freeze a route only when its chain is assembled and Tom says so: one pass for the whole route (all its files, its
      doors), never one unit per folder. No freezing of a piece whose route is not built.
   4. When asked "is it wired", answer from Lean (the route's doors and what they apply), not from the pipeline's steps.
-- **Seal whole files (Tom 2026-11-15: "why can't we change the way we seal things", "Yes, switch").** An intake file is sealed as it
-  is: `/usr/bin/python3 scripts/seal_whole.py seal <Stem> …` writes `Vendor/Whole/<date>/<Stem>.lean` (only its import lines are mapped
-  to the build's modules; comment text holding a word `scripts/forbidden-scan.sh` reads is taken out, and such a word in the Lean
-  itself holds the file), builds with `lake build Vendor` and takes out what does not compile or declares a name the build already
-  has, saying why; then
-  `scripts/seal_whole.py record` (ledger, backlog), `sh scripts/lock-update.sh` (the file's hash joins `statements.lock`) and
-  `lake env lean scripts/whole_axioms.lean` (every theorem on the standard axioms). No statement is cut out, renamed or lifted.
-  `scripts/routes.lean` reads the doors of these modules into `dag/ROUTES.md`. The per-statement pipeline
-  (`scripts/pipeline/file_unit.py`) is only for statements wanted as Prove2me nodes.
+- **A file goes in with its route (Tom 2026-11-15: "did you even wire any of these into it", "you have no fucking routing or wiring while
+  you are doing that").** Before a file is sealed, name from Lean the door that applies its results: an existing door, or one written and
+  tested in the same pass. No such door: it is not sealed, and `dag/backlog.tsv` says `no route`. Then one command for the file and its
+  door together, `/usr/bin/python3 scripts/seal_whole.py seal <Stem> …`: it copies them to `Vendor/Whole/` (what it changes in a file is
+  written in the module's header), builds, checks every theorem's axioms, takes out what fails and says why, locks the hashes and writes
+  the ledger and backlog rows. A pass is reported by the doors it added and what each still needs, never by how many files it sealed.
+  `scripts/pipeline/file_unit.py` is only for statements wanted as Prove2me nodes.
 - **Look it up before answering or proposing (Tom 2026-11-14: "we have an index already", "you're not seeing what we have here").**
   The indexes are generated from Lean and the receipts: `dag/viewer/index.html` (every frozen statement and intake theorem by area,
   route and search; its data are `dag/graph.jsonl`, `dag/routes.jsonl`, `dag/intake_graph.jsonl`), `compute/INDEX.md` (every run with
@@ -82,7 +80,8 @@ are the check, not a merge. Every step that adds work also files it: into the DA
 ## Checks you run before saying "done"
 `sh scripts/forbidden-scan.sh` · `sh scripts/lock-check.sh` · `/usr/bin/python3 scripts/receipts-index.py` ·
 `sh scripts/mk_roots.sh` (roots current) · `lake build` · `lake build Vendor` (the whole-file modules) · `lake env lean scripts/whole_axioms.lean` · `lake build FinalCheck` (report its axiom line as printed) ·
-`sh scripts/blueprint.sh` when statements changed · `lake env lean scripts/routes.lean && /usr/bin/python3 scripts/routes.py`
+`sh scripts/blueprint.sh` when statements changed. On request and once, after everything is in, never between batches (Tom
+2026-11-15: "we have been regenerating for hours"): `lake env lean scripts/routes.lean && /usr/bin/python3 scripts/routes.py`
 (regenerates `dag/ROUTES.md`: the live proof path, every route with its hypotheses, which routes use each statement; commit it
 with the change) · `lake env lean scripts/graph.lean && /usr/bin/python3 scripts/viewer.py` (regenerates `dag/graph.jsonl` and
 `dag/viewer/index.html`, the clickable map; after the routes line). Read `dag/ROUTES.md` before any proof work: it, not memory, is the map. Comparing any source with the proof means every

@@ -3121,6 +3121,7 @@ import Vendor.Whole.Nov03.FillM3M7
 import Vendor.Whole.Nov03.Stitches
 import Vendor.Whole.Nov03.WidenPrime
 import Vendor.Whole.Nov03.check_feeds
+import Vendor.Whole.Nov05.CollapseBridge
 import Vendor.Whole.Nov05.DimCascade
 import Vendor.Whole.Nov05.EFBridge
 import Vendor.Whole.Nov07.BrandtHalfFromEmbedding
@@ -3188,6 +3189,7 @@ import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite
 import Vendor.Whole.Oct31.FourthMoment
+import Vendor.Whole.Oct31.Main
 import Vendor.Whole.Oct31.Stitch
 import Vendor.Whole.Other.Dictionary
 import Vendor.Whole.Other.SethWindow

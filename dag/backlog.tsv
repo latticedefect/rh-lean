@@ -5,7 +5,7 @@ SEALED(whole file)	31	0	intake/raw/plans_2026-10-30/ZetaPoleDoor.lean
 SEALED(whole file)	5	0	intake/raw/plans_2026-10-30/window_doors/Lucas.lean
 UNFILED(not compiled: imports outside the repo build: RiemannHypothesis.TheSwing, RiemannHypothesis.PairGramExpansion)	4	0	intake/raw/plans_2026-10-30/window_doors/PhotonFree.lean
 UNFILED(in the DAG)	2	0	intake/raw/plans_2026-10-31/cfsg/A4S4.lean
-UNFILED(new: 35 of 66; held: 31 of 66 already in the DAG; redeclares RH.Thesis.CC.t0 (Definitions.Def_RH_Thesis_CC))	66	0	intake/raw/plans_2026-10-31/connes_consani/Main.lean
+SEALED(whole file; the declarations the DAG already holds are left out)	66	0	intake/raw/plans_2026-10-31/connes_consani/Main.lean
 UNFILED(new: 2 of 2; held: an unproved statement in the Lean)	2	3	intake/raw/plans_2026-10-31/connes_consani/Open.lean
 SEALED(whole file)	15	0	intake/raw/plans_2026-10-31/connes_vansuijlekom/Finite.lean
 SEALED(unit42)	56	0	intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean
@@ -45,7 +45,7 @@ SEALED(unit40)	21	1	intake/raw/plans_2026-11-01/connect_groups/Octavians.lean
 SEALED(unit40)	52	0	intake/raw/plans_2026-11-01/connect_groups/OrderLadder.lean
 SEALED(unit35)	6	0	intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean
 SEALED(unit35)	23	0	intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean
-UNFILED(new: 11 of 19; held: 8 of 19 already in the DAG; redeclares RH.ConnectLeeYang.xiLine (Definitions.Def_RH_LeeYangDoors_RealZeroDoor))	19	0	intake/raw/plans_2026-11-01/connect_leeyang/XiHub.lean
+UNFILED(new: 11 of 19; held: 8 of 19 already in the DAG; with those left out, the other proofs do not go through on the DAG's definitions)	19	0	intake/raw/plans_2026-11-01/connect_leeyang/XiHub.lean
 SEALED(unit42)	66	0	intake/raw/plans_2026-11-01/counting/Counting.lean
 SEALED(whole file)	9	0	intake/raw/plans_2026-11-01/debruijn/Connect.lean
 SEALED(whole file)	4	2	intake/raw/plans_2026-11-01/debruijn/DeBruijnLadder.lean
@@ -123,7 +123,7 @@ SEALED(unit41)	138	0	intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.
 SEALED(unit41)	24	0	intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean
 UNFILED(in the DAG)	55	0	intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean
 SEALED(whole file)	47	0	intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean
-UNFILED(new: 12 of 35; held: 19 of 35 already in the DAG, 4 copies of another intake file; redeclares RH.DimensionCollapse.E8Lines (Definitions.Def_RH_Tower_DimensionCollapse))	217	1	intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean
+SEALED(whole file; the declarations the DAG already holds are left out)	217	1	intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean
 SEALED(whole file)	4	0	intake/raw/plans_2026-11-05/dimension_collapse/DimCascade.lean
 SEALED(unit37)	6	0	intake/raw/plans_2026-11-05/dimension_collapse/DimensionCollapse.lean
 SEALED(unit38)	202	4	intake/raw/plans_2026-11-05/dimension_collapse/JensenHardyCollapse.lean
@@ -511,3 +511,4 @@ UNFILED	8	0	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceDoubling.lean
 UNFILED	21	0	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceConcentration.lean
 UNFILED	9	0	intake/raw/plans_2026-11-15/hecke_blocking/HeckeBlocking.lean
 UNFILED	3	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedFarDoor.lean
+UNFILED	21	0	intake/raw/plans_2026-11-15/hecke_walk/HeckeWalk.lean

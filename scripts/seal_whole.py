@@ -64,7 +64,7 @@ def graph_ids():   # a statement that was never frozen, by the id its file would
     return out
 
 def intake_imports(m, ids):   # the intake files a file imports directly
-    out = list(M[m]['imports'])
+    out = [x for x in M[m]['imports'] if x in M]   # a module of the build named there is not an intake file
     for i in re.findall(r'^import (\S+)\s*$', open(M[m]['src'], encoding='utf-8').read(), re.M):
         x = None
         if i in M: x = i
@@ -145,7 +145,7 @@ def lay_out(m, whole, ids):
         return stand_in(x) if x else None
     seen = []; out = []; first = True
     for x in M[m]['imports']:
-        r = stand_in(x)
+        r = [x] if x not in M and x.startswith(BUILT) and os.path.exists(path(x)) else stand_in(x)
         if r is None: return None, f'the file it is laid out after, {x}, is not in the build'
         seen += [i for i in r if i not in seen]
     for ln in t.split('\n'):
@@ -230,6 +230,8 @@ if sys.argv[1] == 'seal':
         print(f'pass {it + 1}: taken out {sorted(bad)}', flush=True)
     json.dump({'sealed': written, 'held': held}, open('.lake/seal_whole_last.json', 'w'), indent=1, ensure_ascii=False)
     print('sealed whole:', sorted(written)); print('held:', json.dumps(held, ensure_ascii=False, indent=1))
+    if written:   # one command: the hashes are locked and the ledger and backlog rows written here
+        subprocess.run(['sh', 'scripts/lock-update.sh'], check=True); subprocess.run([sys.executable, 'scripts/seal_whole.py', 'record'], check=True)
 elif sys.argv[1] == 'record':
     led = open('dag/transfer.yaml', encoding='utf-8').read(); rows = []; srcs = {}
     for p in sorted(glob.glob('Vendor/Whole/**/*.lean', recursive=True)):
