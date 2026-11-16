@@ -649,7 +649,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card" style="margin-bottom:14px"><div class="controls">
     <div class="ctl"><label for="egd">rung D = <b id="egdv"></b></label><input id="egd" type="range" min="2.2" max="32" step="0.1" value="8"></div>
     <div class="ctl"><label for="egu">the flip r ↦ 2M − r: <b id="eguv"></b> of the way</label><input id="egu" type="range" min="0" max="1" step="0.01" value="0"></div>
-    <button class="btn" id="egplay" type="button">Flip</button>
+    <button class="btn" id="egplay" type="button">Flip</button> <button class="btn" id="egdplay" type="button">Play the dimension</button>
   </div></div>
   <div class="stats" id="ergo-stats" style="margin-bottom:14px"></div>
   <div class="grid-sp">
@@ -658,6 +658,10 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere</span><span><span class="chip" style="background:var(--c2)"></span>inner ergosphere</span><span><span class="chip" style="background:var(--ink)"></span>where they touch, r = M</span></div></div>
     <div class="chart"><h4>The same loop, unrolled</h4><div class="cap">r against the angle: from the equator to the pole at real angles, then from the pole into imaginary angles up to the touch. The flip is the mirror in the line r = M.</div><div id="c-ergo2"></div></div>
   </div>
+  <div class="chart" style="margin-top:14px"><h4>The torus: the loop carried round the axis, the flip turning it inside out, and a cycle wound on it</h4><div class="cap" id="etor-cap"></div>
+    <div class="controls" style="margin:4px 0 6px"><div class="ctl"><label for="egk">the cycle winds <b id="egkv"></b> times round the loop for one turn round the axis</label><input id="egk" type="range" min="1" max="6" step="1" value="2"></div></div>
+    <div class="cvwrap" id="w-etor" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-etor"></canvas></div>
+    <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the outer ergosphere's half</span><span><span class="chip" style="background:var(--c2)"></span>the inner ergosphere's half</span><span><span class="chip" style="background:var(--ink)"></span>the two circles r = M the flip fixes</span><span><span class="chip" style="background:var(--live)"></span>the cycle</span></div></div>
   <p class="note" id="ergo-note"></p>
 </section>
 
@@ -1953,7 +1957,27 @@ function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCa
     + `<text x="${m.l + 6}" y="${f.sy(k.M) - 5}" class="lbl muted" style="font-size:10.5px">r = M, fixed by the flip</text><text x="${f.sx(1.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">imaginary angles</text><text x="${f.sx(0.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">real angles</text>`
     + E.out.map((C, w) => `<path d="${path(C.map(p => [p[3], p[4]]), f.sx, f.sy)}" style="fill:none;stroke:var(--c${w + 1});stroke-width:2.2"/>`).join('') + `<circle cx="${f.sx(2)}" cy="${f.sy(k.M)}" r="5" style="fill:var(--ink)"/></svg>`;
   $('ergo-note').innerHTML = `Rung D = ${EGD.toFixed(1)}: M = D/4 = ${k.M.toFixed(3)}, a = √(D − 1)/2 = ${k.a.toFixed(3)}. At real angles the outer surface runs from r = 2M at the equator to r₊ at the pole and the inner one from the ring at r = 0 to r₋; past the pole, at the angle iy, both move toward r = M and meet at y = ${E.ys.toFixed(4)} = ½ log ${(k.rp / k.rm).toFixed(2)}.
-    The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; }
+    The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; drawErgoTorus(E); }
+// the torus as a schematic: across the tube is r (measured from r = M), up the tube is the angle travelled (real, then imaginary), round the axis is φ
+const EGT = {yaw: 0.6, pitch: 0.8}; let EGK = 2, EGDRUN = 0;
+function drawErgoTorus(E){ const M = E.k.M, {g, W} = setupCanvas('w-etor', 'c-etor', 600), c = W / 2, P = proj3(EGT), hz = 0.8, R0 = 2.2, top = Math.PI / 2 + E.ys;
+  const pt = (p, w, sgn) => [(p[4] - M) / M, sgn * (p[5] ? Math.PI / 2 + (p[3] - 1) * E.ys : p[3] * Math.PI / 2), w], thin = C => C.filter((_, i) => i % 3 === 0 || i === C.length - 1), o = thin(E.out[0]), n = thin(E.out[1]);
+  const loop = o.map(p => pt(p, 0, 1)).concat(n.slice().reverse().map(p => pt(p, 1, 1)), n.map(p => pt(p, 1, -1)), o.slice().reverse().map(p => pt(p, 0, -1)));   // outer north, inner north back, inner south, outer south back
+  const S = (c - 16) / Math.max(R0 + 1.05, hz * top * 1.05), to = (q, ph) => { const rho = R0 + q[0], v = P(rho * Math.cos(ph), rho * Math.sin(ph), hz * q[1]); return [c + S * v[0], c - S * v[1]]; }, cols = [css('--c1'), css('--c2')];
+  g.lineWidth = 1; g.globalAlpha = 0.5;
+  for (let a = 0; a < 28; a++){ const ph = TAU * a / 28; for (let j = 0; j < loop.length; j++){ const A = loop[j], p = to(A, ph), q = to(loop[(j + 1) % loop.length], ph); g.strokeStyle = cols[A[2]]; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); } }
+  for (let j = 0; j < loop.length; j += 6){ g.strokeStyle = cols[loop[j][2]]; g.beginPath(); for (let a = 0; a <= 60; a++){ const p = to(loop[j], TAU * a / 60); a ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); }
+  g.globalAlpha = 1; g.strokeStyle = css('--ink'); g.lineWidth = 2; for (const sgn of [1, -1]){ g.beginPath(); for (let a = 0; a <= 60; a++){ const p = to([0, sgn * top, 0], TAU * a / 60); a ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); }
+  g.strokeStyle = css('--live'); g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath(); const NT = loop.length * EGK; for (let j = 0; j <= NT; j++){ const p = to(loop[j % loop.length], TAU * j / NT); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
+  const lg = Math.log(E.k.rp / E.k.rm); $('egkv').textContent = EGK;
+  $('etor-cap').textContent = `A schematic. Across the tube is r, with the outer ergosphere on the outside, the inner on the inside and r = M on the top and bottom circles; up the tube is the angle, real and then imaginary; round the axis is the Kerr angle φ. The flip turns the tube inside out about the two fixed circles. Raising D lengthens the imaginary part, so the torus grows taller. The cycle passes a pole ${2 * EGK} times. Each passage, out along one surface's bridge and back along the other's, covers the imaginary angle log(D − 1) = ${lg.toFixed(4)}, the full width of a window of level D − 1; over the whole cycle that is ${(2 * EGK * lg).toFixed(4)}.`; }
+$('egk').addEventListener('input', e => { EGK = +e.target.value; renderErgo(); });
+$('egdplay').addEventListener('click', () => { if (EGDRUN){ cancelAnimationFrame(EGDRUN); EGDRUN = 0; $('egdplay').textContent = 'Play the dimension'; return; } $('egdplay').textContent = 'Stop'; const t0 = performance.now();
+  const step = now => { const s = ((now - t0) / 9000) % 2, e = 0.5 - 0.5 * Math.cos(Math.PI * s); EGD = Math.round((2.2 + 29.8 * e * e) * 10) / 10; $('egd').value = EGD; renderErgo(); EGDRUN = requestAnimationFrame(step); }; EGDRUN = requestAnimationFrame(step); });
+{ const wrap = $('w-etor'); let drag = null;
+  wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: EGT.yaw, pitch: EGT.pitch}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; EGT.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; EGT.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); renderErgo(); });
+  wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
 function renderErgoFacts(){ const im = n => `<span class="mono" style="font-size:11.5px">${n}</span> <span class="badge b-missing">intake</span>`;
   $('ergo-facts').innerHTML = `<div>In <span class="mono">intake/raw/plans_2026-11-07/kerr_complex_time</span> (not in the DAG): ${im('ergo_mirror')} the two ergosurfaces r = M ± √(M² − a²cos²θ) add to 2M, so the flip swaps them as it swaps the horizons, and at the poles they are the horizons.</div>
     <div>${im('ergo_touch')} at the imaginary angle θ = iy with y = ½ log(r₊/r₋), a cosh y = M and both surfaces sit at r = M, the fixed point of the flip.</div>
