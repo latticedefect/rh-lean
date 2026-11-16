@@ -29453,3 +29453,7 @@ transfers:
     node: whole:Vendor.Whole.Nov15.WiringPass4
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.WiringPass4 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/wiring_pass/WiringPass5.lean@e059d154 (whole file)"
+    node: whole:Vendor.Whole.Nov15.WiringPass5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.WiringPass5 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
