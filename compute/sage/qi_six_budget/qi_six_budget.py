@@ -9,8 +9,8 @@ from multiprocessing import Pool
 from scipy.optimize import linprog
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location("q6", os.path.join(HERE, "..", "qi_six_magicW", "qi_six_magicW.py"))
-q6 = importlib.util.module_from_spec(spec); spec.loader.exec_module(q6)
+sys.path.insert(0, os.path.join(HERE, "..", "qi_six_magicW"))
+import qi_six_magicW as q6  # an ordinary import, so the spawned workers can unpickle its functions
 OUT = os.path.join("compute", "receipts", "2026-11-16_qi_six_budget")
 NW = 8
 TMAX = 400
