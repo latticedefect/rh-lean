@@ -363,7 +363,7 @@ H2, H3 and `hconv` for the route through Theorem 6.1.
 
 Tom: "Yes, Fact 6.4"; "you had a convergence candidate that was more promosing".
 
-`LetterConvergence.lean`: namespace `RH.Letter`, 12 theorems, no `sorry`, standard axioms (`lake env lean`, every
+`LetterConvergence.lean`: namespace `RH.Letter`, 12 theorems at this commit and 20 after §3.5, no `sorry`, standard axioms (`lake env lean`, every
 theorem's axioms printed); intake, not built. It imports the sealed `RH.ConnesVS.theorem_6_1`,
 `RH.Hurwitz.hurwitz_ne_zero`, `RH.Thesis.Xi.xi_zero_iff`, `RH.Shot.riemannZeta_ne_zero_of_real`,
 `RH.FoldOrbits.rh_iff_strip`.
@@ -415,7 +415,8 @@ Proved:
 * **[Lean]** `ne_zero_of_real_zeros`: a function with only real zeros gives, in the variable `s`, a function without
   zeros off the critical line.
 * **[Lean]** `riemannHypothesis_of_theorem61_and_fact64` (door): the same with `F k` the rescaled transforms of the
-  ground states of the sealed `theorem_6_1` at levels `k` (its hypotheses H1, H2, H3 at each level).
+  ground states of the sealed `theorem_6_1` at levels `k` (its hypotheses H1, H2, H3 at each level), each multiplied by
+  a function of `s` without zeros on the half strip (corrected in §3.5: it was a constant).
 
 What each door still needs.
 
@@ -441,6 +442,106 @@ question: the door's form does not commute with a prolate operator (`2026-11-12_
 states are prolate harmonics whose band rises with the level (`2026-11-12_prolate_harmonics`). Neither measured the
 distance between the ground state and `ℰ(h_λ)`. That distance, level by level, is the number this candidate turns on;
 it has not been computed here.
+
+### 3.5 Second look, and the shot: closeness from a gap and a trial energy
+
+Tom: "have a second look at the math you made and take a shot", "in lean".
+
+`LetterConvergence.lean` now has 20 theorems (same checks). What follows is in that file unless tagged otherwise.
+
+**Second look. One error of mine, which the record's doors share.** The sealed Theorem 6.1 speaks of `ftl2 ξ`, the
+transform on `[0, 1]` (`ftOn01 g z = ∫₀¹ g(t) e^(−izt) dt`). A ground state with even coefficients is symmetric about
+`t = ½`, so `ftOn01 g (w) = e^(−iw/2) · C(w)` with `C` the centred transform. On the critical line the factor has
+modulus 1. Off it, at `w = σ · (−i(s − ½))`, it is `e^(−σ(s−½)/2)`: not a constant in `s`. My door
+`riemannHypothesis_of_theorem61_and_fact64` had a constant `c k` in front of `ftl2`; with that, its closeness
+hypothesis could not hold. **[by hand]** If the centred transforms converge to a limit that is nonzero at two points
+`s₁`, `s₂` of different real part, and `c_k e^(−σ_k(s−½)/2) C_k(s)` converges at both to nonzero values, then
+`e^(−σ_k Re(s₁−s₂)/2)` converges to a nonzero number, so `σ_k` stays bounded; the levels cannot go to infinity. The
+door is corrected: `c k` is now a function of `s` without zeros on the half strip. The record's intake doors
+`riemannHypothesis_of_weil_ground_states`, `_limit` and `_envelope` (`plans_2026-11-10/wire_connes/`,
+`plans_2026-11-12/ground_state_door/`) have a constant `c k` in front of `ftOn01` in the same way; their `hconv` has the
+same difficulty. They are not changed here. The measurement `2026-11-12_door_ground_states` that found "`Ξ` times an
+envelope" was on the line, where the factor is a phase. The run to be registered should use the centred transform.
+
+**Second look. What Fact 6.4 is.** **[by hand]** The transform of `ℰ(f)` is
+`∫₀^∞ u^(1/2) Σ f(nu) u^(iz) du/u = ζ(½ + iz) · ∫₀^∞ f(u) u^(1/2+iz) du/u`: the summation map puts `ζ` itself in front.
+So `k̂_λ` is `ζ(½ + iz)` times the transform of `h_λ`, up to the cut to `[λ⁻¹, λ]`. The approximants carry the zeros of
+`ζ` by construction, wherever those are; Fact 6.4 holds whether or not RH does. Nothing about the place of the zeros
+is in it. All of that is in the other half: that the minimiser of the form built from the primes up to `x` is close to
+this function. If `ζ` had a zero off the line, `k̂_λ` would nearly vanish at a point off the real axis while the ground
+state's transform has only real zeros (Theorem 6.1), so they could not be close near that point. The closeness is where
+RH is.
+
+**Second look, the rest.** The statements of `HorizonWindow.lean`, `BrandtSeries.lean` and `LightCone.lean` were read
+again against their notes; no change. In `LetterConvergence.lean` the formalisation of the prolate functions and the
+scalar in `IsLetterTransform` remain my reading of the paper.
+
+**The shot.** The closeness is a statement about entire functions on a strip. It follows from two numbers at each
+level.
+
+* **[Lean]** `gap_closeness`: a symmetric form `B` on a real inner product space, a unit eigenvector `θ` of eigenvalue
+  `ε`, and the gap `B(w, w) ≥ (ε + δ)‖w‖²` on the orthogonal complement of `θ`. Then for every `v`,
+  `δ · ‖v − ⟨θ, v⟩θ‖² ≤ B(v, v) − ε‖v‖²`. (Write `v = aθ + w`; the cross terms vanish because `θ` is an eigenvector.)
+* **[Lean]** `trial_close`: if moreover `B(v, v) ≤ (ε + η)‖v‖²`, then `‖v − ⟨θ, v⟩θ‖ ≤ √(η/δ) ‖v‖`. A trial vector
+  whose energy is within `η` of the bottom is within `√(η/δ)` of the ground state.
+* **[Lean]** `tendsto_zero_of_bound`: functions bounded on a set by numbers tending to zero converge to zero locally
+  uniformly there.
+* **[Lean]** `riemannHypothesis_of_gap_and_trial` (door). At each level `k`: such a form with eigenvector `θ k`, bottom
+  `ε k`, gap `δ k > 0`; a trial vector `v k` with energy excess `η k`, not orthogonal to `θ k`; a transform, linear in
+  the vector, bounded on the half strip by `Mbar k` times the norm; the transform of `θ k` differentiable and without
+  zeros on the half strip (what Theorem 6.1 gives); the transform of `v k` equal to the letter's approximant at
+  `lam k`. If the approximants converge to `Ξ` on closed substrips (Fact 6.4) and
+
+      Mbar k · √(η k / δ k) · ‖v k‖ → 0,
+
+  RH holds. The closeness hypothesis is gone; in its place are the gap and the trial energy.
+
+What `Mbar` is. **[by hand]** For the centred transform of a function supported in `[−ℓ, ℓ]` (`ℓ = log λ`),
+`ĝ(s) = ∫ g(x) e^((s−½)x) dx`, Cauchy–Schwarz gives `|ĝ(s)| ≤ ‖g‖₂ · (∫ e^(2(Re s−½)x) dx)^(1/2) ≤ ‖g‖₂ · √(2ℓ) · e^(ℓ/2)`
+for `Re s < 1`. So `Mbar = √(2 λ log λ)`, and the door's condition is
+
+      (η / δ) · λ log λ → 0      (with `‖v‖` bounded).
+
+On a closed substrip `Re s ≤ b < 1` the bound is `√(2ℓ) · λ^(b−½)`, so for locally uniform convergence
+`η/δ = O(1/λ)` is enough; the door as proved uses the bound on the whole half strip. This Cauchy–Schwarz step is not in
+Lean.
+
+What kind of condition this is. It is relative (the excess against the gap), it is a power of `λ`, and it does not
+ask the bottom `ε` to be positive: nowhere in the door is the sign of `ε k` used. Theorem 6.1 gives real zeros for a
+simple even bottom of either sign. Whether `η/δ` falls like `1/λ` has not been computed; the paper's Figure 1 is about
+`ε` itself against `1 − χ₂`, not about the gap.
+
+**The other use of the same data, and why it is worse.** Positivity at a level, directly:
+
+* **[Lean]** `temple`: for a symmetric operator `A` with eigenvector `θ` of eigenvalue `ε₁ ≤ ε₂` and
+  `⟨Aw, w⟩ ≥ ε₂‖w‖²` on the orthogonal complement, `‖Av‖² − (ε₁ + ε₂)⟨Av, v⟩ + ε₁ε₂‖v‖² ≥ 0` for every `v`
+  (Temple's inequality: `(A − ε₁)(A − ε₂) ≥ 0`).
+* **[Lean]** `bottom_nonneg_of_trial`: a vector `v` with `⟨Av, v⟩ < ε₂‖v‖²` and `‖Av‖² ≤ ε₂⟨Av, v⟩` gives `ε₁ ≥ 0`.
+  `form_nonneg_of_bottom`: then the form is nonnegative on every vector.
+* **[Lean]** `riemannHypothesis_of_temple` (door): a family of such operators, each with such a trial vector, whose
+  forms bound the Weil form of every window of zero pole moment from below up to any `η > 0`, gives RH (on the sealed
+  `RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree`).
+
+This asks one trial vector per level and no limit. **[by hand]** But its condition `‖Av‖² ≤ ε₂⟨Av, v⟩` is in the graph
+norm, and it asks the residual of the trial vector to be of the size of the bottom itself: writing `v = aθ + w`, it is
+`‖Aw‖² − ε₂⟨Aw, w⟩ ≤ a² ε₁ (ε₂ − ε₁)`, and the left side is positive for any part of `w` above `ε₂`. With `ε₁` falling
+faster than exponentially in the level (`2026-11-01_widen_budget`: `9.45·10⁻⁴`, about `10⁻⁷`, about `3·10⁻¹²` at
+levels 3, 4, 5), that is a certificate of ever finer precision at each level: the obstruction the record already has
+(`dag/STATE.md`, "Why levels cannot be pushed one by one to the end"). The route through the gap and Hurwitz asks for a
+power of `λ` relative to the gap, and no sign.
+
+What is still open, exactly.
+
+1. Fact 6.4 (`ConvergesOnSubstrips` for the letter's transforms): stated, not proved. No primes; needs the prolate
+   functions as objects.
+2. At each level, a simple bottom with even eigenvector and a gap `δ` (the record's H2, H3).
+3. `(η/δ) · λ log λ → 0` for the trial vector `ℰ(h_λ)`: not computed.
+4. The realisation: an inner product space and transform at each level for which the trial vector's transform is the
+   letter's approximant and the ground state's transform is the one of Theorem 6.1, with the bound `Mbar`.
+
+The run to register measures 2 and 3: at each level the two lowest values of the even sector, the energy of the
+normalised `ℰ(h_λ)`, the ratio `η/δ` against `1/(λ log λ)`, the `L²` distance to the ground state against `√(η/δ)`, and
+the centred transforms off the line.
 
 ## 4. What in the thesis does not bear on RH
 

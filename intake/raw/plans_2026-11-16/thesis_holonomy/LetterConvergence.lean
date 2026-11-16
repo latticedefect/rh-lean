@@ -4,6 +4,7 @@ import Theorems.Thm_RH_Hurwitz_hurwitz_ne_zero
 import Theorems.Thm_RH_Thesis_Xi_xi_zero_iff
 import Theorems.Thm_RH_Shot_riemannZeta_ne_zero_of_real
 import Theorems.Thm_RH_FoldOrbits_rh_iff_strip
+import Theorems.Thm_RH_Thesis_PhotonFree_zeta_ne_zero_of_photonFree
 
 /-!
 # The convergence input of the ground-state route, split in two
@@ -218,8 +219,9 @@ theorem ne_zero_of_real_zeros {T : ℂ → ℂ} (hT : ∀ w : ℂ, T w = 0 → w
 open RH.ConnesVS Finset Matrix in
 /-- **The door on Theorem 6.1.** At levels `k`, kernels `q k` of the special form whose lowest value is simple with
 even eigenvector `ξ k` (the hypotheses of the sealed `RH.ConnesVS.theorem_6_1`); if the transforms of the `ξ k`,
-rescaled, are differentiable on the half strip and close there to a family that converges to `Ξ` on closed substrips
-(Fact 6.4), then RH holds. -/
+rescaled and multiplied by functions `c k` without zeros on the half strip, are differentiable there and close to a
+family that converges to `Ξ` on closed substrips (Fact 6.4), then RH holds. The factor `c k` is a function of `s`:
+`ftl2` is the transform on `[0, 1]`, which differs from the centred transform by an exponential in `s`. -/
 theorem riemannHypothesis_of_theorem61_and_fact64
     (q : ℕ → ℤ → ℤ → ℝ) (a b : ℕ → ℤ → ℝ) (hq : ∀ k, SpecialQ (q k) (a k) (b k))
     (lamStar δ : ℕ → ℝ) (hδ : ∀ k, 0 < δ k) (ξ : ℕ → ℤ → ℝ) (hξ : ∀ k, Summable fun j => ξ k j ^ 2)
@@ -229,18 +231,223 @@ theorem riemannHypothesis_of_theorem61_and_fact64
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (q k) N *ᵥ u < lamStar k + ε)
     (hev : ∀ k j, ξ k (-j) = ξ k j) (hU : ∀ k, ∃ z₁ : ℂ, 0 < z₁.im ∧ ftl2 (ξ k) z₁ ≠ 0)
-    (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
-    (hdiff : ∀ k, DifferentiableOn ℂ (fun s => c k * ftl2 (ξ k) ((σ k : ℂ) * (-I * (s - 1 / 2)))) halfStrip)
+    (c : ℕ → ℂ → ℂ) (hc : ∀ k, ∀ s ∈ halfStrip, c k s ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hdiff : ∀ k, DifferentiableOn ℂ (fun s => c k s * ftl2 (ξ k) ((σ k : ℂ) * (-I * (s - 1 / 2)))) halfStrip)
     (G : ℝ → ℂ → ℂ) (hG : ConvergesOnSubstrips G) (lam : ℕ → ℝ) (hlam : Tendsto lam atTop atTop)
     (hclose : TendstoLocallyUniformlyOn
-      (fun k s => c k * ftl2 (ξ k) ((σ k : ℂ) * (-I * (s - 1 / 2))) - G (lam k) (-I * (s - 1 / 2)))
+      (fun k s => c k s * ftl2 (ξ k) ((σ k : ℂ) * (-I * (s - 1 / 2))) - G (lam k) (-I * (s - 1 / 2)))
       0 atTop halfStrip) :
     RiemannHypothesis :=
   riemannHypothesis_of_fact64 G hG lam hlam
-    (fun k s => c k * ftl2 (ξ k) ((σ k : ℂ) * (-I * (s - 1 / 2)))) hdiff
-    (fun k _ hs => ne_zero_of_real_zeros
+    (fun k s => c k s * ftl2 (ξ k) ((σ k : ℂ) * (-I * (s - 1 / 2)))) hdiff
+    (fun k s hs => ne_zero_of_real_zeros
       (theorem_6_1 (hq k) (lamStar k) (δ k) (hδ k) (ξ k) (hξ k) (H1 k) (H2 k) (H3 k) (hev k) (hU k))
-      (hc k) (hσ k) (ne_of_gt hs.1))
+      (hc k s hs) (hσ k) (ne_of_gt hs.1))
     hclose
+
+/-! ### Closeness from a gap and a trial energy
+
+The closeness of the ground state's transform to the approximant's is a statement about entire functions. It follows
+from two numbers at each level: the gap `δ` above the lowest value `ε` of the form, and the excess `η` of the
+approximant's energy over `ε`. A trial vector whose energy is within `η` of the bottom is within `√(η/δ)` of the
+ground state, and a bounded transform carries that to the transforms. -/
+
+section Gap
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **The gap inequality.** For a symmetric form `B` with unit eigenvector `θ` of eigenvalue `ε` and gap `δ` on the
+orthogonal complement of `θ`: the energy of any `v` above `ε ‖v‖²` is at least `δ` times the squared distance from
+`v` to the line of `θ`. -/
+theorem gap_closeness (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hsymm : ∀ x y, B x y = B y x) {θ : E} (hθ : ‖θ‖ = 1)
+    {ε δ : ℝ} (heig : ∀ w, B θ w = ε * ⟪θ, w⟫_ℝ)
+    (hgap : ∀ w, ⟪θ, w⟫_ℝ = 0 → (ε + δ) * ‖w‖ ^ 2 ≤ B w w) (v : E) :
+    δ * ‖v - ⟪θ, v⟫_ℝ • θ‖ ^ 2 ≤ B v v - ε * ‖v‖ ^ 2 := by
+  have hθθ : ⟪θ, θ⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq, hθ]; norm_num
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = ⟪θ, v⟫_ℝ := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w : E, w = v - a • θ := ⟨_, rfl⟩
+  rw [← ha, ← hw]
+  have hw0 : ⟪θ, w⟫_ℝ = 0 := by rw [hw, inner_sub_right, inner_smul_right, hθθ, ← ha]; ring
+  have hv : v = a • θ + w := by rw [hw]; abel
+  have h1 : B θ w = 0 := by rw [heig, hw0, mul_zero]
+  have h2 : B w θ = 0 := by rw [hsymm, h1]
+  have h3 : B θ θ = ε := by rw [heig, hθθ, mul_one]
+  have hB : B v v = a ^ 2 * ε + B w w := by
+    rw [hv]
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, h1, h2, h3]
+    ring
+  have hn : ‖v‖ ^ 2 = a ^ 2 + ‖w‖ ^ 2 := by
+    rw [hv, norm_add_sq_real, norm_smul, inner_smul_left, hw0, hθ]
+    simp
+  have hg := hgap w hw0
+  rw [hB, hn]
+  nlinarith
+
+/-- **A trial vector with energy near the bottom is near the ground state.** With gap `δ > 0`, a vector `v` of energy
+at most `(ε + η) ‖v‖²` is within `√(η/δ) ‖v‖` of its component along `θ`. -/
+theorem trial_close (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hsymm : ∀ x y, B x y = B y x) {θ : E} (hθ : ‖θ‖ = 1)
+    {ε δ η : ℝ} (hδ : 0 < δ) (hη : 0 ≤ η) (heig : ∀ w, B θ w = ε * ⟪θ, w⟫_ℝ)
+    (hgap : ∀ w, ⟪θ, w⟫_ℝ = 0 → (ε + δ) * ‖w‖ ^ 2 ≤ B w w) {v : E}
+    (hv : B v v ≤ (ε + η) * ‖v‖ ^ 2) :
+    ‖v - ⟪θ, v⟫_ℝ • θ‖ ≤ Real.sqrt (η / δ) * ‖v‖ := by
+  have h := gap_closeness B hsymm hθ heig hgap v
+  have h2 : ‖v - ⟪θ, v⟫_ℝ • θ‖ ^ 2 ≤ (Real.sqrt (η / δ) * ‖v‖) ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt (div_nonneg hη hδ.le), div_mul_eq_mul_div, le_div_iff₀ hδ]
+    nlinarith
+  exact (abs_le_of_sq_le_sq' h2 (by positivity)).2
+
+end Gap
+
+/-- Functions bounded on `U` by numbers that tend to zero converge to zero locally uniformly on `U`. -/
+theorem tendsto_zero_of_bound {f : ℕ → ℂ → ℂ} {U : Set ℂ} {m : ℕ → ℝ}
+    (hb : ∀ k, ∀ s ∈ U, ‖f k s‖ ≤ m k) (hm : Tendsto m atTop (𝓝 0)) :
+    TendstoLocallyUniformlyOn f 0 atTop U := by
+  refine TendstoUniformlyOn.tendstoLocallyUniformlyOn ?_
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε hε
+  filter_upwards [hm.eventually (gt_mem_nhds hε)] with k hk s hs
+  rw [Pi.zero_apply, dist_zero_left]
+  exact lt_of_le_of_lt (hb k s hs) hk
+
+open scoped InnerProductSpace in
+/-- **The door with the closeness reduced to two numbers per level.** At each level `k`: a symmetric form `B k` on an
+inner product space, with unit eigenvector `θ k` of eigenvalue `ε k` and gap `δ k > 0` on its orthogonal complement;
+a trial vector `v k` of energy at most `(ε k + η k) ‖v k‖²`, not orthogonal to `θ k`; a transform `T k s`, linear in
+the vector, bounded on the half strip by `Mbar k` times the norm, with the transform of `θ k` differentiable and
+without zeros on the half strip (Theorem 6.1) and the transform of `v k` the letter's approximant at `lam k`. If the
+approximants converge to `Ξ` on closed substrips (Fact 6.4) and `Mbar k · √(η k / δ k) · ‖v k‖ → 0`, RH holds. -/
+theorem riemannHypothesis_of_gap_and_trial {E : ℕ → Type*} [∀ k, NormedAddCommGroup (E k)]
+    [∀ k, InnerProductSpace ℝ (E k)]
+    (B : ∀ k, E k →ₗ[ℝ] E k →ₗ[ℝ] ℝ) (hsymm : ∀ k x y, B k x y = B k y x)
+    (θ : ∀ k, E k) (hθ : ∀ k, ‖θ k‖ = 1) (ε δ η : ℕ → ℝ) (hδ : ∀ k, 0 < δ k) (hη : ∀ k, 0 ≤ η k)
+    (heig : ∀ k w, B k (θ k) w = ε k * ⟪θ k, w⟫_ℝ)
+    (hgap : ∀ k w, ⟪θ k, w⟫_ℝ = 0 → (ε k + δ k) * ‖w‖ ^ 2 ≤ B k w w)
+    (v : ∀ k, E k) (hv : ∀ k, B k (v k) (v k) ≤ (ε k + η k) * ‖v k‖ ^ 2)
+    (hav : ∀ k, ⟪θ k, v k⟫_ℝ ≠ 0)
+    (T : ∀ k, ℂ → E k →ₗ[ℝ] ℂ) (Mbar : ℕ → ℝ) (hM0 : ∀ k, 0 ≤ Mbar k)
+    (hTbound : ∀ k, ∀ s ∈ halfStrip, ∀ g : E k, ‖T k s g‖ ≤ Mbar k * ‖g‖)
+    (hTdiff : ∀ k, DifferentiableOn ℂ (fun s => T k s (θ k)) halfStrip)
+    (hTne : ∀ k, ∀ s ∈ halfStrip, T k s (θ k) ≠ 0)
+    (G : ℝ → ℂ → ℂ) (hG : ConvergesOnSubstrips G) (lam : ℕ → ℝ) (hlam : Tendsto lam atTop atTop)
+    (hTv : ∀ k, ∀ s ∈ halfStrip, T k s (v k) = G (lam k) (-I * (s - 1 / 2)))
+    (hsmall : Tendsto (fun k => Mbar k * (Real.sqrt (η k / δ k) * ‖v k‖)) atTop (𝓝 0)) :
+    RiemannHypothesis := by
+  refine riemannHypothesis_of_fact64 G hG lam hlam
+    (fun k s => ((⟪θ k, v k⟫_ℝ : ℝ) : ℂ) * T k s (θ k))
+    (fun k => (hTdiff k).const_mul _)
+    (fun k s hs => mul_ne_zero (Complex.ofReal_ne_zero.mpr (hav k)) (hTne k s hs))
+    (tendsto_zero_of_bound (fun k s hs => ?_) hsmall)
+  have e : ((⟪θ k, v k⟫_ℝ : ℝ) : ℂ) * T k s (θ k) - G (lam k) (-I * (s - 1 / 2)) =
+      -(T k s (v k - ⟪θ k, v k⟫_ℝ • θ k)) := by
+    rw [← hTv k s hs, map_sub, map_smul, Complex.real_smul]
+    ring
+  rw [e, norm_neg]
+  exact (hTbound k s hs _).trans (mul_le_mul_of_nonneg_left
+    (trial_close (B k) (hsymm k) (hθ k) (hδ k) (hη k) (heig k) (hgap k) (hv k)) (hM0 k))
+
+/-! ### Positivity at a level from one trial vector (Temple's inequality)
+
+The same eigen-data give positivity of the form directly, with no limit: if the form has lowest eigenvalue `ε₁` with
+eigenvector `θ` and is at least `ε₂` on the orthogonal complement, then `(A − ε₁)(A − ε₂) ≥ 0`, and a trial vector
+`v` with `‖A v‖² ≤ ε₂ ⟪A v, v⟫` and `⟪A v, v⟫ < ε₂ ‖v‖²` forces `ε₁ ≥ 0`. The condition on `v` is in the graph norm
+and at the scale of `ε₁` itself. -/
+
+section Temple
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- **Temple's inequality.** For a symmetric `A` with unit eigenvector `θ` of eigenvalue `ε₁ ≤ ε₂` and
+`⟪A w, w⟫ ≥ ε₂ ‖w‖²` on the orthogonal complement of `θ`: `‖A v‖² − (ε₁ + ε₂) ⟪A v, v⟫ + ε₁ ε₂ ‖v‖² ≥ 0`. -/
+theorem temple (A : E →ₗ[ℝ] E) (hsymm : ∀ x y, ⟪A x, y⟫_ℝ = ⟪x, A y⟫_ℝ) {θ : E} (hθ : ‖θ‖ = 1)
+    {ε₁ ε₂ : ℝ} (heig : A θ = ε₁ • θ) (h12 : ε₁ ≤ ε₂)
+    (hgap : ∀ w, ⟪θ, w⟫_ℝ = 0 → ε₂ * ‖w‖ ^ 2 ≤ ⟪A w, w⟫_ℝ) (v : E) :
+    0 ≤ ‖A v‖ ^ 2 - (ε₁ + ε₂) * ⟪A v, v⟫_ℝ + ε₁ * ε₂ * ‖v‖ ^ 2 := by
+  have hθθ : ⟪θ, θ⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq, hθ]; norm_num
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = ⟪θ, v⟫_ℝ := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w : E, w = v - a • θ := ⟨_, rfl⟩
+  have hw0 : ⟪θ, w⟫_ℝ = 0 := by rw [hw, inner_sub_right, real_inner_smul_right, hθθ, ← ha]; ring
+  have hv : v = a • θ + w := by rw [hw]; abel
+  have hc : ⟪θ, A w⟫_ℝ = 0 := by rw [← hsymm, heig, real_inner_smul_left, hw0, mul_zero]
+  have hc' : ⟪A w, θ⟫_ℝ = 0 := by rw [real_inner_comm]; exact hc
+  have hAv : A v = (a * ε₁) • θ + A w := by rw [hv, map_add, map_smul, heig, smul_smul]
+  have hn : ‖v‖ ^ 2 = a ^ 2 + ‖w‖ ^ 2 := by
+    rw [hv, norm_add_sq_real, norm_smul, real_inner_smul_left, hw0, hθ, Real.norm_eq_abs, mul_one, sq_abs]
+    ring
+  have hq : ‖A v‖ ^ 2 = (a * ε₁) ^ 2 + ‖A w‖ ^ 2 := by
+    rw [hAv, norm_add_sq_real, norm_smul, real_inner_smul_left, hc, hθ, Real.norm_eq_abs, mul_one, sq_abs]
+    ring
+  have hi : ⟪A v, v⟫_ℝ = a ^ 2 * ε₁ + ⟪A w, w⟫_ℝ := by
+    rw [hAv, hv]
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hθθ, hw0, hc']
+    ring
+  have hg := hgap w hw0
+  have hsq : 0 ≤ ‖A w - ε₂ • w‖ ^ 2 := sq_nonneg _
+  rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs] at hsq
+  rw [hq, hi, hn]
+  nlinarith [mul_nonneg (sub_nonneg.mpr h12) (sub_nonneg.mpr hg)]
+
+/-- **The bottom is nonnegative, from one trial vector.** With the data of `temple`, a vector `v` with
+`⟪A v, v⟫ < ε₂ ‖v‖²` and `‖A v‖² ≤ ε₂ ⟪A v, v⟫` gives `0 ≤ ε₁`. -/
+theorem bottom_nonneg_of_trial (A : E →ₗ[ℝ] E) (hsymm : ∀ x y, ⟪A x, y⟫_ℝ = ⟪x, A y⟫_ℝ) {θ : E}
+    (hθ : ‖θ‖ = 1) {ε₁ ε₂ : ℝ} (heig : A θ = ε₁ • θ) (h12 : ε₁ ≤ ε₂)
+    (hgap : ∀ w, ⟪θ, w⟫_ℝ = 0 → ε₂ * ‖w‖ ^ 2 ≤ ⟪A w, w⟫_ℝ) {v : E}
+    (hρ : ⟪A v, v⟫_ℝ < ε₂ * ‖v‖ ^ 2) (hres : ‖A v‖ ^ 2 ≤ ε₂ * ⟪A v, v⟫_ℝ) : 0 ≤ ε₁ := by
+  have h := temple A hsymm hθ heig h12 hgap v
+  by_contra hneg
+  rw [not_le] at hneg
+  nlinarith [mul_pos (neg_pos.mpr hneg) (sub_pos.mpr hρ)]
+
+/-- With a nonnegative bottom and the gap, the form is nonnegative on every vector. -/
+theorem form_nonneg_of_bottom (A : E →ₗ[ℝ] E) (hsymm : ∀ x y, ⟪A x, y⟫_ℝ = ⟪x, A y⟫_ℝ) {θ : E}
+    (hθ : ‖θ‖ = 1) {ε₁ ε₂ : ℝ} (heig : A θ = ε₁ • θ) (h1 : 0 ≤ ε₁) (h12 : ε₁ ≤ ε₂)
+    (hgap : ∀ w, ⟪θ, w⟫_ℝ = 0 → ε₂ * ‖w‖ ^ 2 ≤ ⟪A w, w⟫_ℝ) (u : E) : 0 ≤ ⟪A u, u⟫_ℝ := by
+  have hθθ : ⟪θ, θ⟫_ℝ = 1 := by rw [real_inner_self_eq_norm_sq, hθ]; norm_num
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a = ⟪θ, u⟫_ℝ := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w : E, w = u - a • θ := ⟨_, rfl⟩
+  have hw0 : ⟪θ, w⟫_ℝ = 0 := by rw [hw, inner_sub_right, real_inner_smul_right, hθθ, ← ha]; ring
+  have hu : u = a • θ + w := by rw [hw]; abel
+  have hc : ⟪θ, A w⟫_ℝ = 0 := by rw [← hsymm, heig, real_inner_smul_left, hw0, mul_zero]
+  have hc' : ⟪A w, θ⟫_ℝ = 0 := by rw [real_inner_comm]; exact hc
+  have hAu : A u = (a * ε₁) • θ + A w := by rw [hu, map_add, map_smul, heig, smul_smul]
+  have hi : ⟪A u, u⟫_ℝ = a ^ 2 * ε₁ + ⟪A w, w⟫_ℝ := by
+    rw [hAu, hu]
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hθθ, hw0, hc']
+    ring
+  have hg := hgap w hw0
+  rw [hi]
+  nlinarith [sq_nonneg a, sq_nonneg ‖w‖, mul_nonneg (sq_nonneg a) h1, mul_nonneg (h1.trans h12) (sq_nonneg ‖w‖)]
+
+end Temple
+
+open scoped InnerProductSpace in
+/-- **The door through Temple's inequality.** A family of symmetric operators `A i`, each with a unit eigenvector
+`θ i` of eigenvalue `ε₁ i ≤ ε₂ i`, at least `ε₂ i` on its orthogonal complement, and a trial vector `v i` with
+`⟪A v, v⟫ < ε₂ ‖v‖²` and `‖A v‖² ≤ ε₂ ⟪A v, v⟫`. If the Weil form of every window of zero pole moment is, up to any
+`η > 0`, at least the form of some `A i` at some vector, then RH holds (on the sealed
+`RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree`). -/
+theorem riemannHypothesis_of_temple {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
+    [∀ i, InnerProductSpace ℝ (E i)]
+    (A : ∀ i, E i →ₗ[ℝ] E i) (hsymm : ∀ i x y, ⟪A i x, y⟫_ℝ = ⟪x, A i y⟫_ℝ)
+    (θ : ∀ i, E i) (hθ : ∀ i, ‖θ i‖ = 1) (ε₁ ε₂ : ι → ℝ) (heig : ∀ i, A i (θ i) = ε₁ i • θ i)
+    (h12 : ∀ i, ε₁ i ≤ ε₂ i)
+    (hgap : ∀ i w, ⟪θ i, w⟫_ℝ = 0 → ε₂ i * ‖w‖ ^ 2 ≤ ⟪A i w, w⟫_ℝ)
+    (v : ∀ i, E i) (hρ : ∀ i, ⟪A i (v i), v i⟫_ℝ < ε₂ i * ‖v i‖ ^ 2)
+    (hres : ∀ i, ‖A i (v i)‖ ^ 2 ≤ ε₂ i * ⟪A i (v i), v i⟫_ℝ)
+    (hrep : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 →
+      ∀ η : ℝ, 0 < η → ∃ (i : ι) (u : E i), ⟪A i u, u⟫_ℝ ≤ RH.Thesis.weilForm x g + η) :
+    RiemannHypothesis := by
+  have hPF : RH.Thesis.PhotonFree.PhotonFreePositivity := by
+    intro x hx g hg hp
+    refine le_of_forall_pos_le_add fun η hη => ?_
+    obtain ⟨i, u, hu⟩ := hrep x hx g hg hp η hη
+    have h1 := bottom_nonneg_of_trial (A i) (hsymm i) (hθ i) (heig i) (h12 i) (hgap i) (hρ i) (hres i)
+    have h2 := form_nonneg_of_bottom (A i) (hsymm i) (hθ i) (heig i) h1 (h12 i) (hgap i) u
+    linarith
+  exact rh_of_xi_ne_zero_halfStrip fun s hs h0 =>
+    RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree hPF s hs.1 ((RH.Thesis.Xi.xi_zero_iff s).mp h0).1
 
 end RH.Letter
