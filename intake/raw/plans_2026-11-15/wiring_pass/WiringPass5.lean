@@ -1,7 +1,7 @@
 import Theorems.Thm_RH_HornWick_rh_of_door
 import Theorems.Thm_RH_NaturalHodge_rh_of_natural
 import Vendor.Nov02.NaturalHodge
-import 
+import Vendor.Nov03.HornWick
 
 /-!
 # WiringPass5 — two more structures joined to their builders
