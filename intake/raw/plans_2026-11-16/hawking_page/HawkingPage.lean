@@ -12,6 +12,11 @@ import Theorems.Thm_RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
 import Theorems.Thm_RH_FoldOrbits_rungDefinite_four
 import Theorems.Thm_RH_Counting_B_rh_iff_floor_ge_flips
 import Theorems.Thm_RH_Counting_B_archKernel_eq_two_thetaDeriv
+import Theorems.Thm_RH_DLadder_Four_ZZ4_eq_zeta
+import Theorems.Thm_RH_DLadder_ZE8_eq_zeta
+import Theorems.Thm_RH_DLadder_rE8_eq
+import Theorems.Thm_RH_DLadder_Four_card_S_eq
+import Definitions.Def_RH_LineCount_DLadderMap
 
 namespace RH.HawkingPage
 
@@ -973,5 +978,101 @@ theorem glued_rung_values : glued (yRung 4) < 1 ∧ 1 < glued (yRung 8) := by
         9 * (1 + 2 * r) ^ 2 / (16 * r) := by
       field_simp; ring
     rw [e, lt_div_iff₀ (by positivity)]; nlinarith
+
+/-! ## Lattice letters: `S³` carries `D₄` (the Hurwitz units), `S⁷` carries `E₈` -/
+
+/-- **Rung 4 is the spectral zeta of the lattice letters of `ℤ⁴`**, up to the factor at 2:
+`Σ_{v ≠ 0} |v|^{−2s} = 8(1 − 4^{1−s}) · rungM 4 s` (the sealed `ZZ4_eq_zeta`). -/
+theorem rung_four_is_Z4 {s : ℂ} (hs : 2 < s.re) :
+    RH.DLadder.Four.ZZ4 s = 8 * (1 - (4 : ℂ) ^ (1 - s)) * RH.FoldOrbits.rungM 4 s := by
+  rw [RH.DLadder.Four.ZZ4_eq_zeta hs]
+  unfold RH.FoldOrbits.rungM
+  rw [show s - ((4 : ℝ) : ℂ) / 2 + 1 = s - 1 by push_cast; ring]
+  ring
+
+/-- **Rung 8 is the spectral zeta of the lattice letters of `E₈`**: `Σ_{v ≠ 0} (vᵀE₈v)^{−s} = 240 · 2^{−s} · rungM 8 s`
+(the sealed `ZE8_eq_zeta`): no factor at 2. -/
+theorem rung_eight_is_E8 {s : ℂ} (hs : 4 < s.re) :
+    RH.E8Absorption.ZE8 s = 240 * (2 : ℂ) ^ (-s) * RH.FoldOrbits.rungM 8 s := by
+  rw [RH.DLadder.ZE8_eq_zeta hs]
+  unfold RH.FoldOrbits.rungM
+  rw [show s - ((8 : ℝ) : ℂ) / 2 + 1 = s - 3 by push_cast; ring]
+
+/-- The first shells: `24` Hurwitz units on `S³`, `240` roots of `E₈` on `S⁷`. -/
+theorem first_shells : (RH.DLadder.Four.S 1).card = 24 ∧ RH.DLadder.rE8 1 = 240 := by
+  refine ⟨?_, ?_⟩
+  · rw [RH.DLadder.Four.card_S_eq 1 one_pos]; decide
+  · rw [RH.DLadder.rE8_eq 1 le_rfl]; simp
+
+/-- **On `E₈` the prime letters come in two copies, the second shifted by 3**:
+`−(rungM 8)′/rungM 8 (w) = Σ Λ(n) n^{−w} + Σ Λ(n) n^{−(w − 3)}` for `Re w > 4`. -/
+theorem e8_two_copies {w : ℂ} (hw : 4 < w.re) :
+    -(deriv (RH.FoldOrbits.rungM 8) w / RH.FoldOrbits.rungM 8 w) =
+      LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) w +
+        LSeries (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) (w - 3) := by
+  have h2 : 1 < (w - ((8 : ℝ) : ℂ) / 2 + 1).re := by
+    rw [show w - ((8 : ℝ) : ℂ) / 2 + 1 = w - 3 by push_cast; ring]; simp; linarith
+  have := rung_logDeriv (D := 8) (w := w) (by linarith) h2
+  rw [show w - ((8 : ℝ) : ℂ) / 2 + 1 = w - 3 by push_cast; ring] at this
+  exact this
+
+/-- **The offset between the two copies of a zero is four times the rung's count**: the sealed `copy2 D ρ − copy1 ρ = D − 2`
+equals `4·y_D/(1 − y_D)² = 4 Σ_k k y_D^k`. -/
+theorem copies_offset_is_count {D : ℝ} (hD : 2 < D) (ρ : ℂ) :
+    RH.DLadderMap.copy2 D ρ - RH.DLadderMap.copy1 ρ = ((4 * (yRung D / (1 - yRung D) ^ 2) : ℝ) : ℂ) := by
+  rw [(rung_count hD).1]
+  unfold RH.DLadderMap.copy2 RH.DLadderMap.copy1
+  push_cast; ring
+
+/-- The shell count of `D₄` with the zero vector: `r₀(0) = 1`, `r₀(j) = 24·Fo(j)` (Hurwitz quaternions of norm `j`). -/
+def r0 (j : ℕ) : ℕ := if j = 0 then 1 else 24 * RH.DLadder.Four.Fo j
+
+/-- The right-hand side of the gluing: pairs from `D₄ × D₄` plus the three glue classes (`8σ(a)` vectors of odd norm `a` in
+each coset of `D₄` in its dual). -/
+def glueCount (n : ℕ) : ℕ :=
+  ∑ j ∈ Finset.range (n + 1), r0 j * r0 (n - j) +
+    192 * ∑ a ∈ (Finset.range (2 * n + 1)).filter Odd, ArithmeticFunction.sigma 1 a * ArithmeticFunction.sigma 1 (2 * n - a)
+
+/-- **`E₈` is two copies of `D₄` glued, shell by shell** (first shells): `240 σ₃(n)` vectors of `E₈` on the `n`-th shell of
+`S⁷` are the pairs of `D₄` vectors with norms adding to `n`, plus `3 · 8 · 8` times the pairs of odd norms adding to `2n` from
+the three glue classes. `n = 1`: `240 = 24 + 24 + 192`. -/
+theorem e8_glue_counts_one : 240 * ArithmeticFunction.sigma 3 1 = glueCount 1 := by decide
+
+theorem e8_glue_counts_two : 240 * ArithmeticFunction.sigma 3 2 = glueCount 2 := by decide
+
+theorem e8_glue_counts_three : 240 * ArithmeticFunction.sigma 3 3 = glueCount 3 := by decide
+
+theorem e8_glue_counts_four : 240 * ArithmeticFunction.sigma 3 4 = glueCount 4 := by decide
+
+theorem e8_glue_counts_five : 240 * ArithmeticFunction.sigma 3 5 = glueCount 5 := by decide
+
+theorem e8_glue_counts_six : 240 * ArithmeticFunction.sigma 3 6 = glueCount 6 := by decide
+
+/-- Jacobi's count of the vectors of `ℤ⁴` of norm `n` (the sealed `jacobi_four_squares`). -/
+def jac (n : ℕ) : ℕ := 8 * ∑ d ∈ n.divisors.filter (fun d => ¬ 4 ∣ d), d
+
+/-- **The twist on the lattice: `ℤ⁴` splits by the parity of the norm into `D₄` and its vector coset** (first shells): the
+vectors of even norm `2m` are the `24·Fo(m)` vectors of `D₄` (the Hurwitz quaternions of norm `m`), and the vectors of odd
+norm `a` are the `8σ(a)` vectors of the coset, the count that enters the glue. The sign `(−1)^{norm}` is the lattice's
+fermion sign: `D₄ = ½(untwisted + twisted)`, coset `= ½(untwisted − twisted)`. -/
+theorem z4_parity_split :
+    ∀ m ∈ Finset.Icc 1 6, jac (2 * m) = 24 * RH.DLadder.Four.Fo m ∧
+      jac (2 * m - 1) = 8 * ArithmeticFunction.sigma 1 (2 * m - 1) := by decide
+
+/-- **The zeros of the factor at 2 lie on the Hagedorn line**: `4^{1−w} = 1` forces `Re w = 1`, the corner line of the
+photon rung (`D/4` at `D = 4`), the line of the pole. The twist of `ℤ⁴` puts its zeros exactly there; `E₈` has none. -/
+theorem twist_zeros_on_hagedorn_line (w : ℂ) (h : (4 : ℂ) ^ (1 - w) = 1) : w.re = 1 := by
+  have hn := congrArg norm h
+  rw [show (4 : ℂ) = ((4 : ℕ) : ℂ) by norm_num, Complex.norm_natCast_cpow_of_pos (by norm_num), norm_one] at hn
+  push_cast at hn
+  have h0 : (1 - w).re = 0 := by
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have := Real.rpow_lt_one_of_one_lt_of_neg (x := (4 : ℝ)) (by norm_num) hlt
+      linarith
+    · have := Real.one_lt_rpow (x := (4 : ℝ)) (by norm_num) hgt
+      linarith
+  simp at h0
+  linarith
 
 end RH.HawkingPage
