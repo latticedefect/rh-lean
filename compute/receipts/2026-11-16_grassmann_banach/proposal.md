@@ -44,3 +44,26 @@ Tom: "why don't you do the banack with prime and the graassmnina determinent", t
   under RH; a failure means a bug).
 * **C4 (τ cutoff):** the archimedean matrix at `τ ≤ 400` and `τ ≤ 800` agree to `10⁻⁹` relative.
 * Reported, not a rule: `λ_k(n)` at `J = 6` against `J = 9`.
+
+## Addendum A (registered 2026-11-16, after run 1, before run 2): run 1 was not done properly
+Tom: "you didn't do it proplery". Run 1 (`grassmann_banach.py`) used its own basis of 9 bump-times-Legendre functions in double
+precision, not the record's converged machinery, and its numbers are not converged: its target at `n = 2` (`W_2` on photon-free
+3-windows) is `6.8·10⁻³` at `J = 9` and `1.08·10⁻²` at `J = 6`, against the record's converged `λ(3) = 9.451·10⁻⁴`
+(`2026-11-01_widen_budget`, `J = 80`, dps 150). The earlier-runs list also missed `2026-11-01_widen_budget`, which measures the
+same forms (`Δ_arch < 0` at every `n`; projection monotonicity K2 refuted). Run 1's verdict is withdrawn; run 2 decides.
+
+Run 2 objects: `widen_budget.py`'s own `level(·, n+1, J, 1)` (plain Legendre basis `P_{2j}(w/a)` on `[−a, a]`, exact autocorrelation
+polynomials over `ℚ`, w-space archimedean term, the pole vector `c`) and its `cmin` (least value of `vᵀMv / vᵀGv` on `cᵀv = 0`),
+read from the same file at commit `a5fd555a`'s hash; cache rebuilt by `widen_budget.py polys 80`. `Q_S = Ar + Σ_{m ≤ n, p(m) ∈ S} Pr_m`
+for each set `S` of primes `≤ n` (an order's `Q_k` is `Q` of its first `k` primes), `E_S = Q_S − W_n`. `n = 2 … 8`; `J = 40, 60, 80`
+at dps 150; `N = 300` nodes (widen_budget's).
+
+Run 2 rules (replace H1/H2 rules above). A value's sign is **decided** if `|v(J80)| > 10 |v(J80) − v(J60)|` (widen_budget's 10× rule).
+* H1: NEG if some decided `λ_S(n) < 0` with `S` a proper prefix of every order (in particular `S = ∅`); POS if every `λ_S ≥ 0`
+  decided for some order's prefixes at every `n`; else UNDECIDED at that `n`.
+* H2 (per order): NEG at `n` if for some prefix `S ⊂ S′` (one prime added) `E_S` has decided eigenvalues of both signs and the
+  window `v` on its zero cone (pencil of its extreme eigenvectors, `E_S(v) = 0`) has `|E_{S′}(v)|` decided nonzero; H2′ NEG if
+  every order is NEG at some `n`.
+* VERDICT as above.
+* Controls: C1′ `λ_{all primes}(n)` reproduces widen_budget's recorded `lam_m` at the same `(n, J, dps)` to `10⁻²⁰` relative;
+  C2′ the dps-100 value at `J = 80` agrees with dps 150 to `10⁻²⁰` relative at `n = 2`.
