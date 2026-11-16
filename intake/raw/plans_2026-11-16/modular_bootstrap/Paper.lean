@@ -632,6 +632,109 @@ theorem inv_unif_temp {D : ℝ} (h1 : (2:ℝ) ^ (D / 4) ≠ 1) (h2 : (2:ℝ) ^ (
   field_simp
   ring
 
+/-! ## Section 4 — the quarter-turn, the momentum, and the spectral curve
+
+In the half-plane of (4.11) the Fourier transform is the quarter-turn `R(z) = (1 + z)/(1 − z)`.  It is minus the fold;
+`z ↦ −z` exchanges position and momentum (`e^{2πp(z)} = e^{2πb(−z)}`); and the curve (4.13),
+`cosh 2πp + cosh 2πb = 2`, is an identity of the uniformization. -/
+
+/-- The quarter-turn `R(z) = (1 + z)/(1 − z)` (section 4.4). -/
+noncomputable def quarterTurn (z : ℝ) : ℝ := (1 + z) / (1 - z)
+
+/-- **The Fourier quarter-turn is minus the fold.** -/
+theorem quarterTurn_eq_neg_fold {z : ℝ} (h1 : z ≠ 1) : quarterTurn z = -foldMap z := by
+  unfold quarterTurn foldMap
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have a2 : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  rw [eq_neg_iff_add_eq_zero, div_add_div _ _ a2 a1, div_eq_zero_iff]
+  left
+  ring
+
+/-- `R² = −1/z`: twice the quarter-turn is the change of sign of the square root. -/
+theorem quarterTurn_sq {z : ℝ} (h0 : z ≠ 0) (h1 : z ≠ 1) : quarterTurn (quarterTurn z) = -(1 / z) := by
+  unfold quarterTurn
+  have a2 : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  have e1 : 1 + (1 + z) / (1 - z) = 2 / (1 - z) := by field_simp; ring
+  have e2 : 1 - (1 + z) / (1 - z) = -(2 * z) / (1 - z) := by field_simp; ring
+  rw [e1, e2]
+  field_simp
+
+/-- The quarter-turn fixes `z = i`, the point `b = p = 0`: the BTZ threshold, `τ = i`. -/
+theorem quarterTurnC_I : (1 + Complex.I) / (1 - Complex.I) = Complex.I := by
+  have h : (1 - Complex.I) ≠ 0 := by
+    intro h
+    have := congrArg Complex.re h
+    simp at this
+  rw [div_eq_iff h]
+  linear_combination Complex.I_sq
+
+/-- **At the BTZ threshold `e^{2πb} = 1`**: the uniformizing variable at `z = i`. -/
+theorem unifC_I : (Complex.I - 1) / (Complex.I * (Complex.I + 1)) = 1 := by
+  have h : Complex.I * (Complex.I + 1) ≠ 0 := by
+    intro h
+    have := congrArg Complex.re h
+    simp at this
+  rw [div_eq_iff h]
+  linear_combination (-1 : ℂ) * Complex.I_sq
+
+/-- **The BTZ threshold is the prime above 2**: `z = i` is `α = z − 1 = −1 + i`, on the fixed circle `|α|² = 2`,
+and `(−1 + i)(−1 − i) = 2`. -/
+theorem btz_gaussian_prime :
+    Complex.normSq (Complex.I - 1) = 2 ∧ (-1 + Complex.I) * (-1 - Complex.I) = 2 := by
+  constructor
+  · rw [Complex.normSq_apply]; simp; norm_num
+  · linear_combination (-1 : ℂ) * Complex.I_sq
+
+/-- **The vacuum**: at `z = √2 − 1`, `e^{2πb} = −1`, that is `b = ±i/2`. -/
+theorem unif_vacuum : unif (Real.sqrt 2 - 1) = -1 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h1 : 1 < Real.sqrt 2 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
+  unfold unif
+  rw [div_eq_iff (mul_ne_zero (by linarith) (by linarith))]
+  linear_combination hs
+
+/-- The vacuum is the image of the tip under `z ↦ 1/z`: `(1 + √2)⁻¹ = √2 − 1`. -/
+theorem vacuum_inv_tip : (1 + Real.sqrt 2)⁻¹ = Real.sqrt 2 - 1 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  exact inv_eq_of_mul_eq_one_right (by linear_combination hs)
+
+/-- **`z ↦ −z` exchanges position and momentum**: `e^{2πb(−z)} = −(z + 1)/(z(z − 1))`, which is `e^{2πp(z)}` of (4.11). -/
+theorem unif_neg {z : ℝ} (h0 : z ≠ 0) (h1 : z ≠ 1) : unif (-z) = -((z + 1) / (z * (z - 1))) := by
+  unfold unif
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have a2 : -z + 1 ≠ 0 := by
+    intro h; apply a1; linarith
+  field_simp
+  ring
+
+/-- **`b ∘ R = −p`** in exponential form: `e^{2πb(Rz)} · e^{2πp(z)} = 1`. -/
+theorem unif_quarterTurn {z : ℝ} (h0 : z ≠ 0) (h1 : z ≠ 1) (hm1 : z ≠ -1) :
+    unif (quarterTurn z) * unif (-z) = 1 := by
+  rw [unif_neg h0 h1]
+  unfold unif quarterTurn
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have a2 : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
+  have a3 : z + 1 ≠ 0 := fun h => hm1 (by linarith)
+  have a4 : 1 + z ≠ 0 := fun h => hm1 (by linarith)
+  have e1 : (1 + z) / (1 - z) - 1 = 2 * z / (1 - z) := by field_simp; ring
+  have e2 : (1 + z) / (1 - z) + 1 = 2 / (1 - z) := by field_simp; ring
+  rw [e1, e2]
+  field_simp
+  ring
+
+/-- **The spectral curve (4.13), `cosh 2πp + cosh 2πb = 2`, is an identity of the uniformization**: with
+`u = e^{2πb(z)}` and `v = e^{2πp(z)} = e^{2πb(−z)}`, `(u + 1/u)/2 + (v + 1/v)/2 = 2`. -/
+theorem spectral_curve {z : ℝ} (h0 : z ≠ 0) (h1 : z ≠ 1) (hm1 : z ≠ -1) :
+    (unif z + (unif z)⁻¹) / 2 + (unif (-z) + (unif (-z))⁻¹) / 2 = 2 := by
+  rw [unif_neg h0 h1]
+  unfold unif
+  have a1 : z - 1 ≠ 0 := sub_ne_zero.mpr h1
+  have a3 : z + 1 ≠ 0 := fun h => hm1 (by linarith)
+  rw [inv_div, inv_neg, inv_div]
+  field_simp
+  ring
+
 end RH.Bootstrap.Paper
 
 #print axioms RH.Bootstrap.Paper.sinh_pi_xStar
@@ -683,3 +786,13 @@ end RH.Bootstrap.Paper
 #print axioms RH.Bootstrap.Paper.exp_two_pi_xStar
 #print axioms RH.Bootstrap.Paper.circle_in_gap
 #print axioms RH.Bootstrap.Paper.inv_unif_temp
+#print axioms RH.Bootstrap.Paper.quarterTurn_eq_neg_fold
+#print axioms RH.Bootstrap.Paper.quarterTurn_sq
+#print axioms RH.Bootstrap.Paper.quarterTurnC_I
+#print axioms RH.Bootstrap.Paper.unifC_I
+#print axioms RH.Bootstrap.Paper.btz_gaussian_prime
+#print axioms RH.Bootstrap.Paper.unif_vacuum
+#print axioms RH.Bootstrap.Paper.vacuum_inv_tip
+#print axioms RH.Bootstrap.Paper.unif_neg
+#print axioms RH.Bootstrap.Paper.unif_quarterTurn
+#print axioms RH.Bootstrap.Paper.spectral_curve

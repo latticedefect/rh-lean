@@ -25,6 +25,7 @@ import Vendor.Nov08.NullWindow
 import Vendor.Whole.Nov10.WireConnes
 import Vendor.Whole.Nov16.HawkingPage
 import Definitions.Def_RH_PhotonRenorm_Ward
+import Vendor.Whole.Nov10.WireKerr
 import Theorems.Thm_RH_Connections_NullWindow_Wire_riemannHypothesis_of_no_critical_null_vector
 import Theorems.Thm_RH_Plans_DigammaFix_ArchLogSharp_archKernel_ge_log_sharp
 import Theorems.Thm_RH_Hammer_WeilCohnElkies_poissonK_le
@@ -1270,6 +1271,253 @@ theorem Ex_eq_ward (x τ : ℝ) :
 
 end RH.Bootstrap.Duality
 
+/-! ## Part 7 — every Euler factor of `Ex` is a Kerr black hole; the spectral curve is the duality
+
+The sealed `RH.KerrComplexTime` makes rung `D` a Kerr black hole with `M = D/4`, `a = √(D − 1)/2`, horizons `r₋ = ½`,
+`r₊ = (D − 1)/2`.  The Poisson kernel at radius `a/r₊` of any Kerr black hole is `√(M² − a²)/(M − a cos θ)`; at rung
+`p + 1` the radius is `1/√p`, so the term of the prime `p` in the certificate kernel is
+`(r₋ − a cos θ)/(M − a cos θ)`.  The paper's spectral curve `cosh 2πp + cosh 2πb = 2` is the sealed relation
+`sinh τ · sinh τ* = 1` of `kw_duality`. -/
+
+namespace RH.Bootstrap.Kerr
+
+open RH.Hammer.WeilCohnElkies RH.Thesis RH.HawkingPage
+
+/-- **The Poisson kernel of a Kerr black hole**: at radius `a/r₊`, `poissonK = √(M² − a²)/(M − a cos θ)`. -/
+theorem kerr_poisson {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    poissonK (a / RH.KerrComplexTime.rp M a) θ = RH.KerrComplexTime.D M a / (M - a * Real.cos θ) := by
+  have hR : 0 < RH.KerrComplexTime.rp M a :=
+    lt_trans (RH.KerrComplexTime.rm_pos h ha) (RH.KerrComplexTime.rp_gt_rm h ha)
+  have h1 := RH.KerrComplexTime.rp_sq_add h.le ha.le
+  have hD : RH.KerrComplexTime.D M a = RH.KerrComplexTime.rp M a - M := by
+    unfold RH.KerrComplexTime.rp; ring
+  have hc := Real.cos_le_one θ
+  have hden : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  generalize RH.KerrComplexTime.rp M a = R at *
+  have hd1 : 0 < R ^ 2 - 2 * a * R * Real.cos θ + a ^ 2 := by nlinarith [mul_pos hR hden]
+  have e : poissonK (a / R) θ = (R ^ 2 - a ^ 2) / (R ^ 2 - 2 * a * R * Real.cos θ + a ^ 2) := by
+    unfold poissonK
+    have hnum : 1 - (a / R) ^ 2 = (R ^ 2 - a ^ 2) / R ^ 2 := by field_simp
+    have hdn : 1 - 2 * (a / R) * Real.cos θ + (a / R) ^ 2 = (R ^ 2 - 2 * a * R * Real.cos θ + a ^ 2) / R ^ 2 := by
+      field_simp
+    rw [hnum, hdn, div_div_div_cancel_right₀ (pow_ne_zero 2 hR.ne')]
+  rw [e, hD, div_eq_div_iff hd1.ne' hden.ne']
+  linear_combination (-(R - a * Real.cos θ)) * h1
+
+/-- **One minus the Poisson kernel of a Kerr black hole**: `(r₋ − a cos θ)/(M − a cos θ)`. -/
+theorem kerr_one_sub_poisson {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    1 - poissonK (a / RH.KerrComplexTime.rp M a) θ
+      = (RH.KerrComplexTime.rm M a - a * Real.cos θ) / (M - a * Real.cos θ) := by
+  have hc := Real.cos_le_one θ
+  have hden : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  rw [kerr_poisson h ha, eq_div_iff hden.ne', sub_mul, one_mul, div_mul_cancel₀ _ hden.ne']
+  unfold RH.KerrComplexTime.rm
+  ring
+
+/-- **The term is negative exactly inside the inner horizon's circle**: `1 − poissonK < 0 ↔ r₋ < a cos θ`. -/
+theorem kerr_term_neg_iff {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    1 - poissonK (a / RH.KerrComplexTime.rp M a) θ < 0 ↔ RH.KerrComplexTime.rm M a < a * Real.cos θ := by
+  have hc := Real.cos_le_one θ
+  have hden : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  rw [kerr_one_sub_poisson h ha, div_neg_iff]
+  constructor
+  · rintro (⟨_, h2⟩ | ⟨h1, _⟩)
+    · linarith
+    · linarith
+  · intro h1
+    exact Or.inr ⟨by linarith, hden⟩
+
+/-- **The Poisson kernel in surface gravity and angular velocity**: `poissonK = κ₊/(1/(2r₊) − Ω₊ cos θ)`, where
+`1/(2r₊)` is the modulus of the complex surface gravity `κ₊ + iΩ₊` (sealed `kappa_sq_add_omega_sq`). -/
+theorem kerr_poisson_kappa {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    poissonK (a / RH.KerrComplexTime.rp M a) θ
+      = RH.KerrComplexTime.kp M a
+          / (1 / (2 * RH.KerrComplexTime.rp M a) - RH.KerrComplexTime.omp M a * Real.cos θ) := by
+  have hR : 0 < RH.KerrComplexTime.rp M a :=
+    lt_trans (RH.KerrComplexTime.rm_pos h ha) (RH.KerrComplexTime.rp_gt_rm h ha)
+  have hM : 0 < M := lt_trans ha h
+  have h1 := RH.KerrComplexTime.rp_sq_add h.le ha.le
+  have hc := Real.cos_le_one θ
+  have hden : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  have hk : RH.KerrComplexTime.kp M a = RH.KerrComplexTime.D M a / (2 * M * RH.KerrComplexTime.rp M a) := by
+    unfold RH.KerrComplexTime.kp
+    rw [h1]
+    unfold RH.KerrComplexTime.rp RH.KerrComplexTime.rm
+    have : 0 < M + RH.KerrComplexTime.D M a := hR
+    field_simp
+    ring
+  have ho : RH.KerrComplexTime.omp M a = a / (2 * M * RH.KerrComplexTime.rp M a) := by
+    unfold RH.KerrComplexTime.omp
+    rw [h1]
+  rw [kerr_poisson h ha, hk, ho]
+  have e : 1 / (2 * RH.KerrComplexTime.rp M a) - a / (2 * M * RH.KerrComplexTime.rp M a) * Real.cos θ
+      = (M - a * Real.cos θ) / (2 * M * RH.KerrComplexTime.rp M a) := by
+    field_simp
+  rw [e, div_div_div_cancel_right₀ (by positivity)]
+
+/-- The Kerr black hole of rung `p + 1`: `M = (p + 1)/4`, `a = √p/2`, with `√(M² − a²) = (p − 1)/4`. -/
+theorem rung_D {p : ℝ} (hp : 1 < p) :
+    RH.KerrComplexTime.D ((p + 1) / 4) (Real.sqrt p / 2) = (p - 1) / 4 := by
+  have hs : Real.sqrt p ^ 2 = p := Real.sq_sqrt (by linarith)
+  unfold RH.KerrComplexTime.D
+  rw [show ((p + 1) / 4) ^ 2 - (Real.sqrt p / 2) ^ 2 = ((p - 1) / 4) ^ 2 by
+    simp only [div_pow, hs]; ring]
+  exact Real.sqrt_sq (by linarith)
+
+/-- Its horizons: `r₊ = p/2`, `r₋ = ½`. -/
+theorem rung_horizons {p : ℝ} (hp : 1 < p) :
+    RH.KerrComplexTime.rp ((p + 1) / 4) (Real.sqrt p / 2) = p / 2 ∧
+      RH.KerrComplexTime.rm ((p + 1) / 4) (Real.sqrt p / 2) = 1 / 2 := by
+  unfold RH.KerrComplexTime.rp RH.KerrComplexTime.rm
+  rw [rung_D hp]
+  constructor <;> ring
+
+/-- The rung is below extremality: `a < M`, that is `2√p < p + 1`. -/
+theorem rung_subextremal {p : ℝ} (hp : 1 < p) : Real.sqrt p / 2 < (p + 1) / 4 := by
+  have hs : Real.sqrt p ^ 2 = p := Real.sq_sqrt (by linarith)
+  have h1 : 1 < Real.sqrt p := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  nlinarith [sq_nonneg (Real.sqrt p - 1), mul_pos (sub_pos.mpr h1) (sub_pos.mpr h1)]
+
+/-- **The term of a prime in `Ex` is the Kerr black hole of rung `p + 1`**:
+`1 − poissonK(1/√p, θ) = (r₋ − a cos θ)/(M − a cos θ)` with `M = (p + 1)/4`, `a = √p/2`. -/
+theorem euler_term_kerr {p : ℝ} (hp : 1 < p) (θ : ℝ) :
+    1 - poissonK (1 / Real.sqrt p) θ
+      = (RH.KerrComplexTime.rm ((p + 1) / 4) (Real.sqrt p / 2) - Real.sqrt p / 2 * Real.cos θ)
+          / ((p + 1) / 4 - Real.sqrt p / 2 * Real.cos θ) := by
+  have hs : Real.sqrt p ^ 2 = p := Real.sq_sqrt (by linarith)
+  have hpos : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by linarith)
+  have hr : Real.sqrt p / 2 / RH.KerrComplexTime.rp ((p + 1) / 4) (Real.sqrt p / 2) = 1 / Real.sqrt p := by
+    rw [(rung_horizons hp).1, div_div_div_cancel_right₀ (by norm_num), div_eq_div_iff (by linarith) hpos.ne']
+    linarith [hs]
+  rw [← hr]
+  exact kerr_one_sub_poisson (rung_subextremal hp) (by linarith) θ
+
+/-- **In the eigenvalue `2√p cos θ`**: the term is `(2 − e)/(p + 1 − e)`: zero at the eigenvalue `2 = 4r₋`, a pole at
+the photon's `p + 1 = 4M`, and `e` runs over `|e| ≤ 2√p = 4a`. -/
+theorem euler_term_eigen {p : ℝ} (hp : 1 < p) (θ : ℝ) :
+    1 - poissonK (1 / Real.sqrt p) θ
+      = (2 - 2 * Real.sqrt p * Real.cos θ) / (p + 1 - 2 * Real.sqrt p * Real.cos θ) := by
+  have hpos : 0 < Real.sqrt p := Real.sqrt_pos.mpr (by linarith)
+  have hc := Real.cos_le_one θ
+  have hsub := rung_subextremal hp
+  have hden : 0 < (p + 1) / 4 - Real.sqrt p / 2 * Real.cos θ := by
+    nlinarith [mul_le_mul_of_nonneg_left hc (by linarith : (0:ℝ) ≤ Real.sqrt p / 2)]
+  rw [euler_term_kerr hp, (rung_horizons hp).2, div_eq_div_iff hden.ne' (by linarith)]
+  ring
+
+/-- **`Ex` in Kerr form**: the Euler-completed kernel is the archimedean kernel plus, for each prime of the level,
+`log p · (r₋ − a cos θ)/(M − a cos θ)` at `θ = τ log p`, for the Kerr black hole of rung `p + 1`. -/
+theorem Ex_eq_kerr (x τ : ℝ) :
+    Ex x τ = archKernel τ + ∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime,
+      Real.log p * ((RH.KerrComplexTime.rm (((p : ℝ) + 1) / 4) (Real.sqrt p / 2)
+          - Real.sqrt p / 2 * Real.cos (τ * Real.log p))
+        / (((p : ℝ) + 1) / 4 - Real.sqrt p / 2 * Real.cos (τ * Real.log p))) := by
+  unfold Ex
+  congr 1
+  refine Finset.sum_congr rfl fun p hp => ?_
+  have hp1 : (1:ℝ) < p := by exact_mod_cast (Finset.mem_filter.mp hp).2.one_lt
+  rw [euler_term_kerr hp1]
+
+/-- **The prime 2 changes sign at the BTZ threshold**: `poissonK(1/√2, π/4) = 1`, the paper's `b = 0`
+(`α = 1 + i`, the prime above 2). -/
+theorem poissonK_two_btz : poissonK (1 / Real.sqrt 2) (Real.pi / 4) = 1 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  rw [RH.Bootstrap.Duality.poissonK_two, Real.cos_pi_div_four,
+    show 3 - 2 * Real.sqrt 2 * (Real.sqrt 2 / 2) = 1 by linear_combination (-1 : ℝ) * hs]
+  norm_num
+
+/-- **The paper's spectral curve is the record's duality.** For `t > 1` with dual `t* = (t + 1)/(t − 1)`, put
+`u = e^{2πb} = (t − 1)/(t(t + 1)) = 1/(t t*)` and `v = e^{2πp} = −(t + 1)/(t(t − 1)) = −t*/t`.  Then
+`(u + 1/u)/2 + (v + 1/v)/2 = 2 · sinh τ · sinh τ*`, which is `2` by the sealed `kw_duality`: the curve (4.13),
+`cosh 2πp + cosh 2πb = 2`. -/
+theorem spectral_curve_kw (t : ℝ) (ht : 1 < t) :
+    ((t - 1) / (t * (t + 1)) + ((t - 1) / (t * (t + 1)))⁻¹) / 2
+        + (-((t + 1) / (t * (t - 1))) + (-((t + 1) / (t * (t - 1))))⁻¹) / 2 = 2 := by
+  have a1 : t - 1 ≠ 0 := by linarith
+  have a2 : t + 1 ≠ 0 := by linarith
+  have a3 : t ≠ 0 := by linarith
+  have hkw := (kw_duality t ht).2.2
+  have e : ((t - 1) / (t * (t + 1)) + ((t - 1) / (t * (t + 1)))⁻¹) / 2
+        + (-((t + 1) / (t * (t - 1))) + (-((t + 1) / (t * (t - 1))))⁻¹) / 2
+      = 2 * ((t - t⁻¹) / 2 * (((t + 1) / (t - 1) - ((t + 1) / (t - 1))⁻¹) / 2)) := by
+    rw [inv_div, inv_neg, inv_div, inv_div]
+    field_simp
+    ring
+  rw [e, hkw]
+  norm_num
+
+/-! ### The door: every zero in the gap between the slits
+
+The sealed `RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound` at `ℓ = 2`, in the paper's coordinate: at a point `ρ`
+the uniformizing variable of the place 2 is `e^{−2πb} = 3 − (2^ρ + 2^{1−ρ})`; the gap between the tips is
+`e^{−2πx₁*} ≤ e^{−2πb} ≤ e^{2πx₁*}` on the real axis, `2πx₁* = 2 arcsinh 1`. -/
+
+/-- `e^{2 arcsinh 1} = 3 + 2√2` and `e^{−2 arcsinh 1} = 3 − 2√2`. -/
+theorem exp_two_arsinh :
+    Real.exp (2 * Real.arsinh 1) = 3 + 2 * Real.sqrt 2 ∧
+      Real.exp (-(2 * Real.arsinh 1)) = 3 - 2 * Real.sqrt 2 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hE : Real.exp (Real.arsinh 1) = 1 + Real.sqrt 2 := by
+    rw [Real.exp_arsinh]
+    norm_num
+  have hE2 : Real.exp (2 * Real.arsinh 1) = 3 + 2 * Real.sqrt 2 := by
+    rw [show 2 * Real.arsinh 1 = Real.arsinh 1 + Real.arsinh 1 by ring, Real.exp_add, hE]
+    linear_combination hs
+  refine ⟨hE2, ?_⟩
+  rw [Real.exp_neg, hE2]
+  exact inv_eq_of_mul_eq_one_right (by linear_combination (-4 : ℝ) * hs)
+
+/-- The paper's uniformizing variable of the place 2 at a point `ρ`: `e^{−2πb} = 3 − (2^ρ + 2^{1−ρ})`, the
+Hawking–Page temperature minus the Hecke value at 2. -/
+noncomputable def slitVar (ρ : ℂ) : ℂ := 3 - (((2:ℝ) : ℂ) ^ ρ + ((2:ℝ) : ℂ) ^ (1 - ρ))
+
+/-- **Every zero in the gap gives RH.** If at every nontrivial zero `ρ` of `ζ` the variable `e^{−2πb}` of the place 2
+is real and lies between `e^{−2πx₁*}` and `e^{2πx₁*}` (the zero sits on the real axis of the strip between the two
+tips, not on a slit), then the Riemann hypothesis holds. -/
+theorem riemannHypothesis_of_zeros_in_gap
+    (h : ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ → (slitVar ρ).im = 0 ∧
+      Real.exp (-(2 * Real.arsinh 1)) ≤ (slitVar ρ).re ∧ (slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1)) :
+    _root_.RiemannHypothesis := by
+  refine RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound fun ρ hρ => ⟨2, by norm_num, ?_, ?_⟩
+  · obtain ⟨him, _, _⟩ := h ρ hρ
+    have e : ((2:ℝ) : ℂ) ^ ρ + ((2:ℝ) : ℂ) ^ (1 - ρ) = 3 - slitVar ρ := by unfold slitVar; ring
+    rw [e, Complex.sub_im, him]
+    norm_num
+  · obtain ⟨_, hlo, hhi⟩ := h ρ hρ
+    rw [exp_two_arsinh.2] at hlo
+    rw [exp_two_arsinh.1] at hhi
+    have e : ((2:ℝ) : ℂ) ^ ρ + ((2:ℝ) : ℂ) ^ (1 - ρ) = 3 - slitVar ρ := by unfold slitVar; ring
+    have e3 : (3 : ℂ).re = 3 := by norm_num
+    rw [e, Complex.sub_re, e3, abs_le]
+    constructor <;> linarith
+
+/-- **RH iff every zero is in the gap between the slits.** -/
+theorem rh_iff_zeros_in_gap :
+    _root_.RiemannHypothesis ↔ ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ → (slitVar ρ).im = 0 ∧
+      Real.exp (-(2 * Real.arsinh 1)) ≤ (slitVar ρ).re ∧ (slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1) := by
+  refine ⟨fun hRH ρ hρ => ?_, riemannHypothesis_of_zeros_in_gap⟩
+  have hre := RH.Counting.D.rh_iff_strip.mp hRH ρ hρ
+  have hω := (RH.KerrModeMap.omega_real_iff ρ).mpr hre
+  have hcos := RH.KerrModeMap.hecke_eq_cos (ℓ := 2) (by norm_num) ρ
+  have hωr : RH.KerrModeMap.omega ρ = (((RH.KerrModeMap.omega ρ).re : ℝ) : ℂ) := by
+    apply Complex.ext
+    · simp
+    · simp [hω]
+  have e : slitVar ρ
+      = ((3 - 2 * Real.sqrt 2 * Real.cos ((RH.KerrModeMap.omega ρ).re * Real.log 2) : ℝ) : ℂ) := by
+    unfold slitVar
+    rw [hcos, hωr, ← Complex.ofReal_mul, ← Complex.ofReal_cos]
+    simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_re]
+  have hpos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hc1 := Real.cos_le_one ((RH.KerrModeMap.omega ρ).re * Real.log 2)
+  have hc2 := Real.neg_one_le_cos ((RH.KerrModeMap.omega ρ).re * Real.log 2)
+  rw [e, exp_two_arsinh.1, exp_two_arsinh.2]
+  refine ⟨Complex.ofReal_im _, ?_, ?_⟩
+  · rw [Complex.ofReal_re]; nlinarith
+  · rw [Complex.ofReal_re]; nlinarith
+
+end RH.Bootstrap.Kerr
+
 #print axioms RH.Bootstrap.weilForm_eq_lift
 #print axioms RH.Bootstrap.pfLevel_of_far
 #print axioms RH.Bootstrap.riemannHypothesis_of_far
@@ -1318,3 +1566,18 @@ end RH.Bootstrap.Duality
 #print axioms RH.Bootstrap.Duality.ward_algebra
 #print axioms RH.Bootstrap.Duality.euler_term_ward
 #print axioms RH.Bootstrap.Duality.Ex_eq_ward
+#print axioms RH.Bootstrap.Kerr.kerr_poisson
+#print axioms RH.Bootstrap.Kerr.kerr_one_sub_poisson
+#print axioms RH.Bootstrap.Kerr.kerr_term_neg_iff
+#print axioms RH.Bootstrap.Kerr.kerr_poisson_kappa
+#print axioms RH.Bootstrap.Kerr.rung_D
+#print axioms RH.Bootstrap.Kerr.rung_horizons
+#print axioms RH.Bootstrap.Kerr.rung_subextremal
+#print axioms RH.Bootstrap.Kerr.euler_term_kerr
+#print axioms RH.Bootstrap.Kerr.euler_term_eigen
+#print axioms RH.Bootstrap.Kerr.Ex_eq_kerr
+#print axioms RH.Bootstrap.Kerr.poissonK_two_btz
+#print axioms RH.Bootstrap.Kerr.spectral_curve_kw
+#print axioms RH.Bootstrap.Kerr.exp_two_arsinh
+#print axioms RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap
+#print axioms RH.Bootstrap.Kerr.rh_iff_zeros_in_gap

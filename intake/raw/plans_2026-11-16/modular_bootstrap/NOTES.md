@@ -11,10 +11,12 @@ given, **[sealed]** = a statement already in the build, **[paper]** = stated in 
 
 Three things are in this folder:
 * `paper/` — the paper written out in markdown, all 131 pages (§0).
-* `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 49 theorems (the statements of the paper that are
+* `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Bootstrap.lean` — 48 theorems, 4 structures, on sealed and vendored statements, six doors. Namespace
+* `Bootstrap.lean` — 63 theorems, 4 structures, on sealed and vendored statements, seven doors. Namespace
+  `RH.Bootstrap.Kerr` (15 theorems, one door and its equivalence): every Euler factor as a Kerr black hole, the
+  spectral curve as the record's duality, and the zeros in the gap (§4d). Namespace
   `RH.Bootstrap.Duality` (17 theorems, no door): the fold of the paper's slits against the record's duality,
   reflection and Ward factor (§4c). Namespace `RH.Bootstrap`
   (12 theorems): the application to the level-certificate route (§2, §3). Namespace `RH.Bootstrap.NullWire`
@@ -281,6 +283,87 @@ swap of the two roots at 2, the point `s = ½`, and the critical line; each prim
 in Lean only at `p = 2`, in the real form of `poissonK_two`). **[reading]** A far part built as a sum over the fold's orbits (a function
 of `e^{−2πb}`, so invariant under the swap) is the shape the paper's functional has; whether such a function can satisfy
 the sum rule of `FarCompletion` is not tested.
+
+## 4d. The black-hole side: Kerr in every Euler factor, the spectral curve, the zeros in the gap (`RH.Bootstrap.Kerr`)
+
+Tom: "the paper is rich in black hole phsyics … we litterally call reimena the kerr extreamal or near extreamal things
+is there not other places to apply this it should be everywhere"; "you may want to read parts of it again for context".
+
+**Read again:** the paper's sections 1, 2.4–2.5, 4.1–4.6, 6.5–6.6, 11.2 in `paper/` (BTZ threshold, Cardy continuum, the
+sheets and the quarter-turn, the spectral curve, the strip, the extremal potential). **Looked up:** the sealed
+`RH.KerrComplexTime` (54 statements: `rp`, `rm`, `kp`, `km`, `omp`, `D`, `rp_sq_add`, `foldKerr_horizons`,
+`foldKerr_touch`, `kappa_sq_add_omega_sq`, `complex_surface_gravity`, `btz_two_horizons`, `rh_iff_corner`), sealed
+`RH.KerrModeMap` (`omega`, `hecke_eq_cos`, `omega_real_iff`) and its door
+`RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound`, sealed `RH.KerrSuperradiance`, `RH.FlipTemperature`
+(`rung_temps`, `rung_temp_tendsto_extremal`), `RH.Thesis.Throat`; STATE's "Kerr / scattering" row and the orbital
+finding (`2026-11-15_kerr_orbital_235` and its reruns). The Poisson kernel of `Ex` was not tied to a Kerr black hole
+anywhere in the build or intake (searched `poissonK` against `rp`, `rm`, `horizon`, `rung`).
+
+**Every Euler factor is a Kerr black hole.** Sealed: rung `D` is the Kerr black hole `M = D/4`, `a = √(D − 1)/2`,
+`r₋ = ½`, `r₊ = (D − 1)/2`.
+* **[Lean]** `kerr_poisson`: for any `0 < a < M`, `poissonK(a/r₊, θ) = √(M² − a²)/(M − a cos θ)`.
+  `kerr_one_sub_poisson`: `1 − poissonK = (r₋ − a cos θ)/(M − a cos θ)`. `kerr_term_neg_iff`: it is negative exactly
+  when `r₋ < a cos θ`. `kerr_poisson_kappa`: `poissonK = κ₊/(1/(2r₊) − Ω₊ cos θ)`, with `1/(2r₊) = |κ₊ + iΩ₊|` (sealed
+  `kappa_sq_add_omega_sq`).
+* **[Lean]** `rung_D`, `rung_horizons`, `rung_subextremal`: at rung `p + 1`, `M = (p + 1)/4`, `a = √p/2`,
+  `√(M² − a²) = (p − 1)/4`, `r₊ = p/2`, `r₋ = ½`, and `a < M` is `2√p < p + 1`. The radius is `a/r₊ = 1/√p`.
+* **[Lean]** `euler_term_kerr`, `Ex_eq_kerr`: the term of the prime `p` in the certificate kernel is
+  `log p · (r₋ − a cos θ)/(M − a cos θ)` at `θ = τ log p`, for the Kerr black hole of rung `p + 1`.
+  `euler_term_eigen`: in the eigenvalue `e = 2√p cos θ` it is `(2 − e)/(p + 1 − e)`. Three scales of the same hole:
+  the photon's eigenvalue `p + 1 = 4M` (the pole), the Ramanujan bound `2√p = 4a` (the range of `e`), the sign change
+  `2 = 4r₋`. Extremality `a = M` is `p = 1`: the factor disappears. **[reading]** `M − a cos θ` over `√(M² − a²)` is
+  Kepler's radius over the semi-minor axis for an ellipse of semi-major axis `M` and focal distance `a`.
+* **[Lean]** `poissonK_two_btz`: `poissonK(1/√2, π/4) = 1`: the prime 2 changes sign at `θ = π/4`, which is the paper's
+  `b = 0`, the BTZ threshold. In `Paper.lean`: `unifC_I` (`e^{2πb} = 1` at `z = i`), `quarterTurnC_I` (`z = i` is the
+  fixed point of the Fourier quarter-turn), `btz_gaussian_prime` (`z = i` is `α = −1 + i`, `|α|² = 2`,
+  `(−1 + i)(−1 − i) = 2`: the prime above 2). The prime-2 term of `Ex` is negative exactly for `0 < b ≤ x₁*`, which in
+  the paper is the lobe interval, where its optimal functional is negative and carries the half mass (2.16).
+  **[reading]** for that last sentence: the two negative regions are the same interval of `b`; no theorem links the
+  paper's functional to `Ex`.
+
+**The paper's landmarks at the place 2**, in the Hecke value `e = α + 2/α` with `e^{−2πb} = 3 − e` (twisted sign, as in
+`Ex`): photon / Hawking–Page `e = 3` (`b = +∞`); the band (slit) `2√2 < e < 3`, the rungs `0 < D < 4`; tip `e = 2√2`,
+the rung `D = 2`, extremal Kerr, the critical line's end; the gap `|e| ≤ 2√2`, the critical line; BTZ threshold
+`e = 2` (`b = 0`); the CM point `e = 0` where `e^{−2πb} = 3`, the Ward gap of the sealed `heckePoly_two`; the vacuum
+`e = 4` (`e^{−2πb} = −1`, `b = ±i/2`; `unif_vacuum`), the image of the tip under `z ↦ 1/z` (`vacuum_inv_tip`).
+**[by hand]** except where a Lean name is given.
+
+**The Fourier transform and the spectral curve (`Paper.lean`).**
+* **[Lean]** `quarterTurn_eq_neg_fold`: the paper's quarter-turn `R(z) = (1 + z)/(1 − z)` (its Fourier transform on
+  sheets) is minus the fold. `quarterTurn_sq`: `R² = −1/z`. `unif_neg`: `z ↦ −z` exchanges position and momentum,
+  `e^{2πb(−z)} = e^{2πp(z)}`. `unif_quarterTurn`: `b ∘ R = −p`.
+* **[Lean]** `spectral_curve`: with `u = e^{2πb(z)}`, `v = e^{2πb(−z)}`, `(u + 1/u)/2 + (v + 1/v)/2 = 2`: the paper's
+  Result H2, `cosh 2πp + cosh 2πb = 2`, as an identity of its uniformization (the paper reaches the curve from four
+  hypotheses; the identity is algebra).
+* **[Lean, `Bootstrap.lean`]** `spectral_curve_kw`: for `t > 1` the same left side is `2 sinh τ sinh τ*`, which is `2`
+  by the sealed `kw_duality`. **The paper's spectral curve is the record's duality relation `sinh τ · sinh τ* = 1`**,
+  with `b = −(τ + τ*)/(2π)` and `p = i/2 + (τ* − τ)/(2π)` (**[by hand]** for the two formulas; `e^τ = t = √(r₊/r₋)`).
+  In the record's maps on `t`: the duality is the fold, the twist `t ↦ 1/t` (the exchange of the horizons) is `−R²`,
+  and the Fourier quarter-turn is the duality after the twist (**[by hand]**).
+
+**The door.** Sealed `riemannHypothesis_of_hecke_bound`: RH if at each zero the Hecke value at some `ℓ > 1` is real and
+at most `2√ℓ` in absolute value.
+* **[Lean]** `slitVar ρ = 3 − (2^ρ + 2^{1−ρ})` (the paper's `e^{−2πb}` at the place 2); `exp_two_arsinh`;
+  **`riemannHypothesis_of_zeros_in_gap`**: if at every nontrivial zero `slitVar ρ` is real and lies in
+  `[e^{−2πx₁*}, e^{2πx₁*}]`, RH holds. **`rh_iff_zeros_in_gap`**: RH iff every zero is in the gap between the paper's
+  slits. Open input: that statement, which is RH. It is the sealed door at `ℓ = 2` in the paper's coordinate, not a
+  smaller hypothesis.
+
+**Not matched.** `RH.KerrSuperradiance` (`Superradiant`, `flux_neg_iff`): the sign condition `r₋ < a cos θ` is
+`a/r₊ < cos θ`, not of the form `0 < ω < mΩ`; no link made. `RH.Thesis.Throat`, `btz_two_horizons`: not compared.
+The paper's Theorem 3 (potential theory on the slit strip) and its extremal potential `U` have no counterpart in Lean
+here. The Cardy density and the half-mass condition of the paper are in `Paper.lean` only as §5 says.
+
+**Prime-power far parts (Tom: "this is a good direction").** A far part invariant under the swap at a prime is a
+cosine series in `kτ log p`; its harmonics with `p^k > x` are far frequencies of `WeilMagicP`. Earlier runs of far
+completions, by receipt: `2026-11-07_rung_two_magic` (negative), `2026-11-08_level_three_block` (positive),
+`2026-11-08_magic_transport_untapered` (negative), `2026-11-11_qi_four_magic` (inconclusive), `2026-11-11_qi_four_magicW`,
+`2026-11-12_qi_five_magicW` (positive), `2026-11-12_qi_six_magicW` (inconclusive), `2026-11-16_qi_six_budget`
+(positive), `2026-11-16_qi_six_shrink` (inconclusive), `2026-11-12_odd_prime_two_cert` (positive: the prime 2 alone,
+odd sector, level 11/5), `2026-11-14_step_domination`, `2026-11-14_step_domination_v2` (NEG),
+`2026-11-16_ward_completion` (inconclusive), `2026-11-01_widen_budget`. Read from `compute/INDEX.md` by its questions
+only; the receipt folders were not opened, so whether any of them restricted its far frequencies to `k log p` is not
+checked. No run made.
 
 ## 5. The paper in Lean: what is converted, what is not
 
