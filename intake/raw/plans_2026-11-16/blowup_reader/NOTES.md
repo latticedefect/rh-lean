@@ -51,3 +51,26 @@ The rung ladder in Ward coordinates: rung `D` is Ward convergence down to `Re s 
 the true counterterm. Open: every rung `D < 4`, i.e. Ward convergence on `Re s > θ` for some `θ < 1`, which is a zero-free
 vertical half-plane, not known for any `θ < 1`. The next step down, the line `Re s = 1` (`t ≠ 0`), is true (prime number theorem
 strength) and not at the pin.
+
+## `WardLine.lean` (Tom: "Yes, the line Re s = 1", "yes cite it and prove the rest")
+Namespace `RH.BlowupReader.Line`; imports `Sections`, `SectionsLevel` (intake build). Written by an Opus agent in this session
+to a fixed plan, read end to end and recompiled here: `sh …/test.sh WardLine` (`WardLine.out`): no errors, no warnings, no
+`sorry`; all 29 theorems on `[propext, Classical.choice, Quot.sound]`.
+
+The cited input, a hypothesis of each theorem that uses it (not proved here):
+`PNTError : ∃ C, ∀ x ≥ 3, |θ(x) − x| ≤ C·x/log²x` (Mathlib's `Chebyshev.theta`; de la Vallée Poussin 1899).
+
+| name | statement |
+|---|---|
+| `prime_sum_abel` | Abel summation (Mathlib's `sum_mul_eq_sub_sub_integral_mul'`): `∑_{P<p≤Q} p^{−s} = wt(Q)θ(Q) − wt(P)θ(P) − ∫_P^Q wt′θ`, `wt = u^{−s}/log u` |
+| `main_identity`, `main_bound` | the main term by parts against `u^{−s}`: `‖1 − s‖ · ‖main‖ ≤ 3/log P` (the oscillation of the line) |
+| **`prime_tail_bound`** | `PNTError`, `t ≠ 0`: `‖∑_{P<p≤Q} p^{−s}‖ ≤ K/log P` for all `3 ≤ P ≤ Q`, `Im s = t`, `1 ≤ Re s ≤ 2`; `K = 3/|t| + 2C + (|t| + 3)C` |
+| `log_tail_sub_le` | the `k ≥ 2` part of `log(1 − p^{−s})⁻¹` over `P < p ≤ Q` is `≤ 1/P` |
+| `euler_bound_right` | `1 < Re s ≤ 2`, `δ = K/log P + 1/P ≤ 1`: `‖ζ(s)·partialDet P s − 1‖ ≤ 2δ` (limit in `Q` of Mathlib's Euler product) |
+| `euler_bound_line` | the same `2δ` at `s = 1 + it`, by continuity of `ζ` off `s = 1` (`σ → 1⁺`) |
+| **`euler_line_tendsto`** | `PNTError`, `t ≠ 0`: `ζ(1 + it)·∏_{p≤P}(1 − p^{−1−it}) → 1` |
+| **`corrected_line_tendsto`** | the same with any `W P (1 + it) → 1` multiplied in (the Ward factor `exp(li(P^{−it}))` among them) |
+
+Reading: the line `Re s = 1` is the edge of the top rung, true at prime-number-theorem strength, here from one cited classical
+estimate. It moves no rung below 4. Not proved: that the line Ward factor `exp(li(P^{−it}))` itself tends to `1` (`li(P^{−it}) =
+−E₁(it log P) → 0`; it needs the improper integral, which Lean's Bochner integral does not give on this line).
