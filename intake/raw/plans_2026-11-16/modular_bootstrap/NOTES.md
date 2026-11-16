@@ -14,9 +14,9 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 32 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Bootstrap.lean` — 28 theorems, 2 structures, on sealed and vendored statements, four doors. Namespace `RH.Bootstrap`
+* `Bootstrap.lean` — 31 theorems, 4 structures, on sealed and vendored statements, six doors. Namespace `RH.Bootstrap`
   (12 theorems): the application to the level-certificate route (§2, §3). Namespace `RH.Bootstrap.NullWire`
-  (16 theorems): slackness wired into the null-window door, the entire transform, and the bridge from the record's
+  (19 theorems): slackness wired into the null-window door, the entire transform, and the bridge from the record's
   certificates (§4).
   (`NullWire.lean` of commit `a2b3ad195` was merged into this file so the bridge can use both.)
 
@@ -133,7 +133,7 @@ The dictionary, each line with its Lean:
 
 ## 4. Wired: slackness into the null-window door (`Bootstrap.lean`, namespace `RH.Bootstrap.NullWire`)
 
-16 theorems, 1 structure; `lake env lean` exit 0, no warnings, every theorem on `[propext, Classical.choice, Quot.sound]`
+19 theorems, 3 structures; `lake env lean` exit 0, no warnings, every theorem on `[propext, Classical.choice, Quot.sound]`
 (`Bootstrap.out`). Uses `Vendor.Nov08.NullWindow`, `Vendor.Whole.Nov10.WireConnes` and the sealed
 `riemannHypothesis_of_no_critical_null_vector`, `differentiable_ftOn01`, `archKernel_ge_log_sharp`, `poissonK_le`,
 `weilForm_succ_eq`.
@@ -181,6 +181,23 @@ The bridge from the record's certificates (Tom: "Yes, build it", "Yes, prove it"
 * **[Lean]** **door** `riemannHypothesis_of_far_at_critical`: such a far completion at every critical pair gives RH.
 * **[Lean]** `continuous_farPart`, `farPart_ge`: the far part of a photon certificate is continuous in the frequency and
   bounded below by `−(Σ|dⱼ| + 4|c| sinh(log x/2))`, so a photon certificate is such a far completion.
+
+**Approximate certificates are enough (Tom: "thats fine keep going").**
+
+* **[Lean]** `ApproxLift n y`: for every `ε > 0` a measurable density `L ε` representing `W_n` on pole-free windows of
+  level `y`, at least `−ε` on `τ > 0`, with one margin `L ε τ ≥ m > 0` for `τ ≥ T` for all `ε`.
+* **[Lean]** `no_null_of_approxLift` (the core theorem; `no_null_of_lift` is now its corollary through `Lift.toApprox`):
+  with `ε = m/2` the margin keeps at least `π/2` of the windows' spectral mass on `(0, T]`; for every `ε`, Fatou on
+  `ĝ*²(L ε + ε)` bounds the null vector's spectral mass beyond `T` by `2επ/m`; so it is zero there, the transform
+  vanishes almost everywhere on a ray, hence everywhere, against the `π/2`.
+* **[Lean]** **door** `riemannHypothesis_of_approxLifts`; `ApproxFar y` (for every `ε > 0` a measurable far part `F ε`
+  with the sum rule, `Ex y + F ε ≥ −ε`, and `F ε ≥ −B` with one `B`), `ApproxLift.ofFar`, and the **door**
+  `riemannHypothesis_of_approx_far_at_critical`.
+
+Open input as it now stands: at each critical pair, `ε`-certificates for every `ε > 0` whose far parts are bounded
+below by one constant. Positivity `PosAt n y*` is what one expects to give `ε`-certificates for each `ε` (duality without
+attainment, **[reading]**, not in Lean and not proved by hand here); the content left is the uniform bound: if RH
+fails, at the first critical pair the far parts of any `ε`-certificates are unbounded below as `ε → 0`.
 
 What this changes: the level-certificate doors (`riemannHypothesis_of_magicP`, `riemannHypothesis_of_far`) ask for a
 completion at every level. This door asks for one only at the critical pairs, where positivity `PosAt n y*` is a

@@ -17,7 +17,9 @@
 'RH.Bootstrap.NullWire.cosTransform_eq_zero_of_ae_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.tendsto_integral_sq_of_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.limit_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.NullWire.no_null_of_approxLift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.no_null_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.NullWire.riemannHypothesis_of_approxLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.riemannHypothesis_of_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.Ex_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.exists_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,5 +28,8 @@
 'RH.Bootstrap.NullWire.continuous_farPart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.farPart_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_at_critical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Bootstrap.NullWire.riemannHypothesis_of_approx_far_at_critical' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
