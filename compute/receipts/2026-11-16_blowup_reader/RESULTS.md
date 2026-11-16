@@ -22,3 +22,12 @@ Reading: the partial Euler product's blow-ups are a hierarchy of singularities o
 named (pole: Ward; prime powers: `M_P`), and what is left blows up at each zero `ρ` at rate `P^{β−σ}`, centred at `γ`. Read from
 primes up to `10⁸`, the first five zeros of `ζ` and three of `L(χ₋₄)` have `β = ½` to `0.006`. This is the explicit formula read
 from the prime side, not a proof: a zero at height `γ` is read only once `log P ≫ 1/(β − σ)` and `P` resolves `γ`.
+
+## Post hoc 2: the other zeros removed by the explicit formula (Tom: "go with the explicity formula wsa the loss of maring on small primes? it should converge highe")
+The scatter of item 3 (`|β − ½| ≤ 0.019` at `P = 10^{3.5}`, `≤ 0.006` at `10⁸`, oscillating in `P`) is not a loss on the small
+primes: the prime side is exact at every `P`. It is the other zeros' terms, with phases `(γ_j − γ_k) log P`, which fall only like
+`1/log P` against the diagonal. Removing them (`br_posthoc2.py`: `h_P + Re Σ_{j≠k}[E₁((s − ρ_j)log P) + E₁((s − ρ̄_j)log P)]` over
+the first 2000 zeros, the conjugate partner included, every other zero held at `β = ½`) and solving `Ei((β − σ)log P) = h_P^{(k)}`
+for the one zero left (`data/posthoc2.json`): at `P = 10⁸`, `β = ½` to `3·10⁻⁵` in all 20 cases (five zeros, four `σ`); at
+`10^{4.5}` and `10⁷` to `10⁻⁵`; the largest at any `P` is `1.2·10⁻³` (`P = 10^{3.5}`). What remains is the truncation of the zero
+sum at `γ ≤ 2515` (oscillating tail). Conditional reading: each zero is read with the others on the line.
