@@ -10,3 +10,7 @@
 'RH.RicciHorth.heckeFlow_tendsto_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RicciHorth.heckeClip_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RicciHorth.heckeFlow_tendsto_photon_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.wip_BT_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.quarterFlow_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.quarterFlow_tendsto_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciHorth.ramFlow_tendsto_eichler' depends on axioms: [propext, Classical.choice, Quot.sound]

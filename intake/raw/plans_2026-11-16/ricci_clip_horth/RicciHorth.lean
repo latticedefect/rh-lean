@@ -8,6 +8,9 @@ import Theorems.Thm_RH_EsTower_lap_gap_of_eichler
 import Vendor.Nov01.RicciBrandt.RicciClip
 import Theorems.Thm_RH_FillM8_BrandtCert_lap_gap_two
 import Vendor.Nov03.FillM8
+import Theorems.Thm_RH_EsTower_lap_gap
+import Theorems.Thm_RH_FillM8_BrandtCert_ramanujan_abs
+import Theorems.Thm_RH_EsTower_ramanujan_of_eichler
 
 set_option autoImplicit false
 noncomputable section
@@ -508,6 +511,322 @@ theorem heckeFlow_tendsto_photon_cert {n q : ℕ} (c : RH.FillM8.BrandtCert n) (
 
 end LimitLevels
 
+/-! ## The sharp rate: Ramanujan on both sides, the norm bound, and the thesis's step `1/4`
+
+Ramanujan (`|ν| ≤ b` for the eigenvalues of `B` off the photon) bounds the form of `Bᵀ` on both sides,
+`|⟨x, Bᵀx⟩_W| ≤ b ‖x‖²_W` on sum-zero `x` (the sealed `lap_gap`, applied to `B` and to `−B`); polarization turns this
+into `‖Bᵀx‖_W ≤ b ‖x‖_W`; so a flow step contracts the photon-free part by `|1 − dt μ| + dt b`. At `ℓ = 2` and the step
+`1/4` of the thesis's flow this is `(1 + 2√2)/4 < 1`. -/
+
+section SharpRate
+open Matrix Filter Topology
+variable {ι : Type} [Fintype ι]
+variable {m : ι → ℝ} {μ : ℝ} {B : Matrix ι ι ℝ}
+
+theorem wip_comm (x y : ι → ℝ) : wip m x y = wip m y x :=
+  Finset.sum_congr rfl fun i _ => by ring
+
+theorem wip_add_left (x y z : ι → ℝ) : wip m (x + y) z = wip m x z + wip m y z := by
+  simp only [wip, Pi.add_apply, ← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem wip_add_right (x y z : ι → ℝ) : wip m x (y + z) = wip m x y + wip m x z := by
+  rw [wip_comm, wip_add_left, wip_comm y, wip_comm z]
+
+theorem wip_smul_left (c : ℝ) (x y : ι → ℝ) : wip m (c • x) y = c * wip m x y := by
+  simp only [wip, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem wip_smul_right (c : ℝ) (x y : ι → ℝ) : wip m x (c • y) = c * wip m x y := by
+  rw [wip_comm, wip_smul_left, wip_comm]
+
+theorem wip_neg_left (x y : ι → ℝ) : wip m (-x) y = - wip m x y := by
+  rw [show -x = (-1 : ℝ) • x by simp, wip_smul_left]; ring
+
+theorem wip_neg_right (x y : ι → ℝ) : wip m x (-y) = - wip m x y := by
+  rw [wip_comm, wip_neg_left, wip_comm]
+
+/-- `Bᵀ` is self-adjoint for `⟨·, ·⟩_W` (reversibility `mᵢ Bᵢⱼ = mⱼ Bⱼᵢ`). -/
+theorem wip_BT_symm (hm : ∀ i, 0 < m i) (hsa : ∀ i j, m i * B i j = m j * B j i) (x y : ι → ℝ) :
+    wip m (Bᵀ *ᵥ x) y = wip m x (Bᵀ *ᵥ y) := by
+  simp only [wip, mulVec, dotProduct, transpose_apply, Finset.sum_mul, Finset.mul_sum, Finset.sum_div]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
+  have hi := (hm i).ne'
+  have hj := (hm j).ne'
+  rw [div_eq_div_iff hi hj]
+  have := hsa i j
+  calc B j i * x j * y i * m j = (m j * B j i) * x j * y i := by ring
+    _ = (m i * B i j) * x j * y i := by rw [this]
+    _ = x j * (B i j * y i) * m i := by ring
+
+/-- `Bᵀ` keeps the coordinate sum zero. -/
+theorem sum_BT (hrow : ∀ i, ∑ j, B i j = μ) {x : ι → ℝ} (hx : ∑ i, x i = 0) : ∑ i, (Bᵀ *ᵥ x) i = 0 := by
+  have h := sum_dLap hrow x
+  simp only [dLap, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hx,
+    mul_zero, zero_sub, neg_eq_zero] at h
+  exact h
+
+theorem wip_dLap_split (x : ι → ℝ) : wip m x (dLap μ B x) = μ * wip m x x - wip m x (Bᵀ *ᵥ x) := by
+  simp only [dLap, sub_eq_add_neg, wip_add_right, wip_smul_right, wip_neg_right]
+
+/-- **Ramanujan, on both sides, as a form bound.** If every eigenvalue `ν` of `B` on a mass-orthogonal eigenvector has
+`|ν| ≤ b`, then `|⟨x, Bᵀx⟩_W| ≤ b ‖x‖²_W` for every `x` with coordinate sum zero. -/
+theorem form_BT_bound [DecidableEq ι] (hm : ∀ i, 0 < m i) (hrow : ∀ i, ∑ j, B i j = μ)
+    (hsa : ∀ i j, m i * B i j = m j * B j i) {b : ℝ}
+    (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B *ᵥ v = ν • v → |ν| ≤ b) {x : ι → ℝ}
+    (hx : ∑ i, x i = 0) : |wip m x (Bᵀ *ᵥ x)| ≤ b * wip m x x := by
+  have e : ∑ i, x i ^ 2 / m i = wip m x x := Finset.sum_congr rfl fun i _ => by ring
+  have up := RH.EsTower.lap_gap m hm B μ hrow hsa b hb x hx
+  rw [e, ← wip_dLap_eq_lap, wip_dLap_split] at up
+  have hrow' : ∀ i, ∑ j, (-B) i j = -μ := fun i => by simp [Finset.sum_neg_distrib, hrow i]
+  have hsa' : ∀ i j, m i * (-B) i j = m j * (-B) j i := fun i j => by simp [hsa i j]
+  have hb' : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → (-B) *ᵥ v = ν • v → |ν| ≤ b := by
+    intro v ν h1 h2 h3
+    have : B *ᵥ v = (-ν) • v := by
+      rw [neg_smul, ← h3, Matrix.neg_mulVec, neg_neg]
+    simpa using hb v (-ν) h1 h2 this
+  have lo := RH.EsTower.lap_gap m hm (-B) (-μ) hrow' hsa' b hb' x hx
+  rw [e, ← wip_dLap_eq_lap, wip_dLap_split, Matrix.transpose_neg, Matrix.neg_mulVec, wip_neg_right] at lo
+  rw [abs_le]; constructor <;> linarith
+
+/-- **Polarization: the form bound gives the norm bound.** If `Bᵀ` is `W`-self-adjoint, keeps sum zero, and
+`|⟨z, Bᵀz⟩_W| ≤ b ‖z‖²_W` for sum-zero `z`, with `b > 0`, then `‖Bᵀx‖²_W ≤ b² ‖x‖²_W` for sum-zero `x`. -/
+theorem wip_BT_sq_le (hm : ∀ i, 0 < m i) (hrow : ∀ i, ∑ j, B i j = μ) (hsa : ∀ i j, m i * B i j = m j * B j i)
+    {b : ℝ} (hb0 : 0 < b) (hform : ∀ z : ι → ℝ, ∑ i, z i = 0 → |wip m z (Bᵀ *ᵥ z)| ≤ b * wip m z z)
+    {x : ι → ℝ} (hx : ∑ i, x i = 0) : wip m (Bᵀ *ᵥ x) (Bᵀ *ᵥ x) ≤ b ^ 2 * wip m x x := by
+  set y : ι → ℝ := (1 / b) • (Bᵀ *ᵥ x) with hy
+  have hy0 : ∑ i, y i = 0 := by
+    simp only [hy, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum, sum_BT hrow hx, mul_zero]
+  have hu : ∑ i, (x + y) i = 0 := by simp [Finset.sum_add_distrib, hx, hy0]
+  have hw : ∑ i, (x - y) i = 0 := by simp [Finset.sum_sub_distrib, hx, hy0]
+  have f1 := (abs_le.mp (hform _ hu)).2
+  have f2 := (abs_le.mp (hform _ hw)).1
+  set a := wip m (Bᵀ *ᵥ x) (Bᵀ *ᵥ x)
+  set c := wip m x x
+  have hTy : Bᵀ *ᵥ y = (1 / b) • (Bᵀ *ᵥ (Bᵀ *ᵥ x)) := by rw [hy, Matrix.mulVec_smul]
+  have hxy : wip m x (Bᵀ *ᵥ y) = (1 / b) * a := by
+    rw [← wip_BT_symm hm hsa, hy, wip_smul_right]
+  have hyx : wip m y (Bᵀ *ᵥ x) = (1 / b) * a := by rw [hy, wip_smul_left]
+  have hyy : wip m y y = (1 / b) ^ 2 * a := by rw [hy, wip_smul_left, wip_smul_right]; ring
+  have hyTy : wip m y (Bᵀ *ᵥ y) = (1 / b) * wip m y (Bᵀ *ᵥ (Bᵀ *ᵥ x)) := by rw [hTy, wip_smul_right]
+  have hxy' : wip m x y = (1 / b) * wip m x (Bᵀ *ᵥ x) := by rw [hy, wip_smul_right]
+  have eu : wip m (x + y) (Bᵀ *ᵥ (x + y)) =
+      wip m x (Bᵀ *ᵥ x) + wip m x (Bᵀ *ᵥ y) + wip m y (Bᵀ *ᵥ x) + wip m y (Bᵀ *ᵥ y) := by
+    rw [Matrix.mulVec_add, wip_add_left, wip_add_right, wip_add_right]; ring
+  have ew : wip m (x - y) (Bᵀ *ᵥ (x - y)) =
+      wip m x (Bᵀ *ᵥ x) - wip m x (Bᵀ *ᵥ y) - wip m y (Bᵀ *ᵥ x) + wip m y (Bᵀ *ᵥ y) := by
+    rw [sub_eq_add_neg x y, Matrix.mulVec_add, Matrix.mulVec_neg, wip_add_left, wip_add_right, wip_add_right,
+      wip_neg_left, wip_neg_left, wip_neg_right, wip_neg_right]; ring
+  have nu : wip m (x + y) (x + y) = c + 2 * wip m x y + wip m y y := by
+    rw [wip_add_left, wip_add_right, wip_add_right, wip_comm y x]; ring
+  have nw : wip m (x - y) (x - y) = c - 2 * wip m x y + wip m y y := by
+    rw [sub_eq_add_neg x y, wip_add_left, wip_add_right, wip_add_right, wip_neg_left, wip_neg_right,
+      wip_neg_right, wip_neg_left, wip_comm y x]; ring
+  rw [eu, hxy, hyx] at f1
+  rw [ew, hxy, hyx] at f2
+  rw [nu, hyy] at f1
+  rw [nw, hyy] at f2
+  have key : 4 * ((1 / b) * a) ≤ b * (2 * c + 2 * ((1 / b) ^ 2 * a)) := by nlinarith
+  have hbt : b * (1 / b) = 1 := by field_simp
+  have hbt2 : b * (1 / b) ^ 2 = 1 / b := by rw [pow_two, ← mul_assoc, hbt, one_mul]
+  have e1 : b * (2 * c + 2 * ((1 / b) ^ 2 * a)) = 2 * (b * c) + 2 * ((1 / b) * a) := by
+    linear_combination (2 * a) * hbt2
+  have h3 : (1 / b) * a ≤ b * c := by linarith
+  have ea : a = b * ((1 / b) * a) := by rw [← mul_assoc, hbt, one_mul]
+  calc a = b * ((1 / b) * a) := ea
+    _ ≤ b * (b * c) := mul_le_mul_of_nonneg_left h3 hb0.le
+    _ = b ^ 2 * c := by ring
+
+/-- **One step of the flow, with Ramanujan.** If `|⟨x, Bᵀx⟩_W| ≤ b ‖x‖²_W` and `‖Bᵀx‖²_W ≤ b² ‖x‖²_W`, then for `dt ≥ 0`
+the step `x ↦ x − dt (μ − Bᵀ) x` has `‖·‖²_W ≤ (|1 − dt μ| + dt b)² ‖x‖²_W`. -/
+theorem wip_dStep_le_ram {dt b : ℝ} (hdt : 0 ≤ dt) {x : ι → ℝ}
+    (hform : |wip m x (Bᵀ *ᵥ x)| ≤ b * wip m x x) (hnorm : wip m (Bᵀ *ᵥ x) (Bᵀ *ᵥ x) ≤ b ^ 2 * wip m x x) :
+    wip m (dStep μ dt B x) (dStep μ dt B x) ≤ (|1 - dt * μ| + dt * b) ^ 2 * wip m x x := by
+  have hd : dStep μ dt B x = (1 - dt * μ) • x + dt • (Bᵀ *ᵥ x) := by
+    funext i; simp only [dStep, dLap, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+  set a := 1 - dt * μ
+  have hexp : wip m (a • x + dt • (Bᵀ *ᵥ x)) (a • x + dt • (Bᵀ *ᵥ x)) =
+      a ^ 2 * wip m x x + 2 * (dt * (a * wip m x (Bᵀ *ᵥ x))) + dt ^ 2 * wip m (Bᵀ *ᵥ x) (Bᵀ *ᵥ x) := by
+    simp only [wip_add_left, wip_add_right, wip_smul_left, wip_smul_right]
+    rw [wip_comm (Bᵀ *ᵥ x) x]; ring
+  rw [hd, hexp]
+  have h1 : a * wip m x (Bᵀ *ᵥ x) ≤ |a| * (b * wip m x x) := by
+    calc a * wip m x (Bᵀ *ᵥ x) ≤ |a * wip m x (Bᵀ *ᵥ x)| := le_abs_self _
+      _ = |a| * |wip m x (Bᵀ *ᵥ x)| := abs_mul _ _
+      _ ≤ |a| * (b * wip m x x) := mul_le_mul_of_nonneg_left hform (abs_nonneg _)
+  have h3 := mul_le_mul_of_nonneg_left hnorm (sq_nonneg dt)
+  have h4 := mul_le_mul_of_nonneg_left h1 hdt
+  have hsq : |a| ^ 2 = a ^ 2 := sq_abs a
+  calc a ^ 2 * wip m x x + 2 * (dt * (a * wip m x (Bᵀ *ᵥ x))) + dt ^ 2 * wip m (Bᵀ *ᵥ x) (Bᵀ *ᵥ x)
+      ≤ a ^ 2 * wip m x x + 2 * (dt * (|a| * (b * wip m x x))) + dt ^ 2 * (b ^ 2 * wip m x x) := by linarith
+    _ = (|a| + dt * b) ^ 2 * wip m x x := by rw [add_sq, hsq]; ring
+
+/-- **Convergence from a one-step contraction.** If one step multiplies `‖·‖²_W` of every sum-zero vector by at most
+`q ∈ [0, 1)`, then the flow from `x` converges to `(∑ x / ∑ m) · m`, and the photon-free part after `N` steps has
+`‖·‖²_W ≤ qᴺ ‖x − (∑ x / ∑ m) · m‖²_W`. -/
+theorem dIter_tendsto_of_step [Nonempty ι] (hm : ∀ i, 0 < m i) (hrow : ∀ i, ∑ j, B i j = μ)
+    (hsa : ∀ i j, m i * B i j = m j * B j i) {dt q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hstep : ∀ y : ι → ℝ, ∑ i, y i = 0 → wip m (dStep μ dt B y) (dStep μ dt B y) ≤ q * wip m y y)
+    (x : ι → ℝ) :
+    Tendsto (fun N => dIter μ dt B N x) atTop (𝓝 (((∑ i, x i) / ∑ i, m i) • m)) ∧
+      ∀ N, wip m (dIter μ dt B N x - ((∑ i, x i) / ∑ i, m i) • m) (dIter μ dt B N x - ((∑ i, x i) / ∑ i, m i) • m)
+        ≤ q ^ N * wip m (x - ((∑ i, x i) / ∑ i, m i) • m) (x - ((∑ i, x i) / ∑ i, m i) • m) := by
+  have hM : 0 < ∑ i, m i := Finset.sum_pos (fun i _ => hm i) Finset.univ_nonempty
+  set c := (∑ i, x i) / ∑ i, m i with hc
+  set y := x - c • m with hydef
+  have hy : ∑ i, y i = 0 := by
+    have h1 : ∑ i, y i = ∑ i, x i - c * ∑ i, m i := by
+      simp only [hydef, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_sub_distrib, Finset.mul_sum]
+    rw [h1, hc, div_mul_cancel₀ _ hM.ne', sub_self]
+  have hx : x = c • m + y := by simp [hydef]
+  have hdec : ∀ N, dIter μ dt B N x = c • m + dIter μ dt B N y := fun N => by
+    conv_lhs => rw [hx]
+    exact dIter_decomp hrow hsa dt c N y
+  have hrate : ∀ N, wip m (dIter μ dt B N y) (dIter μ dt B N y) ≤ q ^ N * wip m y y := by
+    intro N
+    induction N with
+    | zero => simp [dIter]
+    | succ N ih =>
+      rw [dIter, Function.iterate_succ_apply', ← dIter]
+      have hs : ∑ i, dIter μ dt B N y i = 0 := by rw [sum_dIter hrow, hy]
+      calc _ ≤ q * wip m (dIter μ dt B N y) (dIter μ dt B N y) := hstep _ hs
+        _ ≤ q * (q ^ N * wip m y y) := mul_le_mul_of_nonneg_left ih hq0
+        _ = _ := by ring
+  have hsub : ∀ N, dIter μ dt B N x - c • m = dIter μ dt B N y := fun N => by rw [hdec]; abel
+  refine ⟨?_, fun N => by rw [hsub]; exact hrate N⟩
+  have hzero : Tendsto (fun N => dIter μ dt B N y) atTop (𝓝 0) := by
+    rw [tendsto_pi_nhds]
+    intro i
+    have hsq : Tendsto (fun N => (dIter μ dt B N y i) ^ 2) atTop (𝓝 0) := by
+      have hlim : Tendsto (fun N : ℕ => m i * (q ^ N * wip m y y)) atTop (𝓝 0) := by
+        have := ((tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const (wip m y y)).const_mul (m i)
+        simpa using this
+      refine squeeze_zero (fun N => sq_nonneg _) (fun N => ?_) hlim
+      calc (dIter μ dt B N y i) ^ 2 ≤ m i * wip m (dIter μ dt B N y) (dIter μ dt B N y) := coord_sq_le hm _ i
+        _ ≤ m i * (q ^ N * wip m y y) := mul_le_mul_of_nonneg_left (hrate N) (hm i).le
+    have habs : Tendsto (fun N => |dIter μ dt B N y i|) atTop (𝓝 0) := by
+      have := (Real.continuous_sqrt.tendsto 0).comp hsq
+      simpa [Function.comp_def, Real.sqrt_sq_eq_abs] using this
+    simpa using (tendsto_zero_iff_abs_tendsto_zero _).mpr habs
+  have := (tendsto_const_nhds (x := c • m)).add hzero
+  simp only [add_zero] at this
+  exact this.congr fun N => (hdec N).symm
+
+/-- **The flow at a Ramanujan rate.** With row sums `μ`, reversibility and Ramanujan `|ν| ≤ b` (`b > 0`) off the photon,
+a step `dt ≥ 0` with `ρ = |1 − dt μ| + dt b < 1` gives convergence from every `x` to `(∑ x / ∑ m) · m`, the photon-free part
+shrinking in `‖·‖_W` by at least `ρ` per step. -/
+theorem ramFlow_tendsto [DecidableEq ι] [Nonempty ι] (hm : ∀ i, 0 < m i) (hrow : ∀ i, ∑ j, B i j = μ)
+    (hsa : ∀ i j, m i * B i j = m j * B j i) {b dt : ℝ} (hb0 : 0 < b)
+    (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B *ᵥ v = ν • v → |ν| ≤ b) (hdt : 0 ≤ dt)
+    (hρ : |1 - dt * μ| + dt * b < 1) (x : ι → ℝ) :
+    Tendsto (fun N => dIter μ dt B N x) atTop (𝓝 (((∑ i, x i) / ∑ i, m i) • m)) ∧
+      ∀ N, wip m (dIter μ dt B N x - ((∑ i, x i) / ∑ i, m i) • m)
+          (dIter μ dt B N x - ((∑ i, x i) / ∑ i, m i) • m)
+        ≤ ((|1 - dt * μ| + dt * b) ^ 2) ^ N *
+          wip m (x - ((∑ i, x i) / ∑ i, m i) • m) (x - ((∑ i, x i) / ∑ i, m i) • m) := by
+  have hform : ∀ z : ι → ℝ, ∑ i, z i = 0 → |wip m z (Bᵀ *ᵥ z)| ≤ b * wip m z z :=
+    fun z hz => form_BT_bound hm hrow hsa hb hz
+  have hstep : ∀ y : ι → ℝ, ∑ i, y i = 0 →
+      wip m (dStep μ dt B y) (dStep μ dt B y) ≤ (|1 - dt * μ| + dt * b) ^ 2 * wip m y y :=
+    fun y hy => wip_dStep_le_ram hdt (hform y hy) (wip_BT_sq_le hm hrow hsa hb0 hform hy)
+  have h0 : 0 ≤ |1 - dt * μ| + dt * b := by positivity
+  have hq1 : (|1 - dt * μ| + dt * b) ^ 2 < 1 := by nlinarith
+  exact dIter_tendsto_of_step hm hrow hsa (sq_nonneg _) hq1 hstep x
+
+/-- **The step-1/4 flow, at the sharp rate.** With row sums `3`, reversibility and Ramanujan `|ν| ≤ 2√2` off the photon,
+the flow `x ↦ x − ¼ (3 − Bᵀ) x = (x + Bᵀx)/4` converges from every `x` to `(∑ x / ∑ m) · m`, and the photon-free part
+shrinks in `‖·‖_W` by at least `(1 + 2√2)/4` per step. -/
+theorem quarterFlow_tendsto [DecidableEq ι] [Nonempty ι] (hm : ∀ i, 0 < m i) (hrow : ∀ i, ∑ j, B i j = 3)
+    (hsa : ∀ i j, m i * B i j = m j * B j i)
+    (hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B *ᵥ v = ν • v → |ν| ≤ 2 * Real.sqrt 2) (x : ι → ℝ) :
+    Tendsto (fun N => dIter 3 (1 / 4) B N x) atTop (𝓝 (((∑ i, x i) / ∑ i, m i) • m)) ∧
+      ∀ N, wip m (dIter 3 (1 / 4) B N x - ((∑ i, x i) / ∑ i, m i) • m)
+          (dIter 3 (1 / 4) B N x - ((∑ i, x i) / ∑ i, m i) • m)
+        ≤ (((1 + 2 * Real.sqrt 2) / 4) ^ 2) ^ N *
+          wip m (x - ((∑ i, x i) / ∑ i, m i) • m) (x - ((∑ i, x i) / ∑ i, m i) • m) := by
+  have hs0 := Real.sqrt_nonneg (2 : ℝ)
+  have hs2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have hρ : |1 - 1 / 4 * (3 : ℝ)| + 1 / 4 * (2 * Real.sqrt 2) = (1 + 2 * Real.sqrt 2) / 4 := by
+    rw [show (1 : ℝ) - 1 / 4 * 3 = 1 / 4 by norm_num, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 4)]; ring
+  have key := ramFlow_tendsto (μ := 3) (dt := 1 / 4) hm hrow hsa (by positivity) hb (by norm_num)
+    (by rw [hρ]; nlinarith) x
+  rw [hρ] at key
+  exact key
+
+end SharpRate
+
+/-! ## The step-1/4 flow at every certified level, and the step `1/(ℓ + 1)` at every Eichler level -/
+
+section SharpLevels
+open Matrix Filter Topology RH.EsTower
+
+/-- **The thesis's flow, proved at every certified level.** For a Brandt certificate `c` good at `q` with a good
+Ramanujan certificate, the Hecke flow at `ℓ = 2` with the step `1/4` (the flow of receipt `367`) converges from every `x`
+to the photon component, and its photon-free part shrinks by `(1 + 2√2)/4` per step in `‖·‖_W`. -/
+theorem quarterFlow_tendsto_cert {n q : ℕ} (c : RH.FillM8.BrandtCert n) (hq : q.Prime) (hq2 : q ≠ 2)
+    (hg : c.Good q) (r : RH.FillM8.RamCert n) (hr : r.Good c) (x : Fin n → ℝ) :
+    Tendsto (β := Fin n → ℝ) (fun N => flowIter (c.cascadeLevel hq hq2 hg) (heckeLap (c.cascadeLevel hq hq2 hg) 2)
+        (1 / 4) N x) atTop
+      (𝓝 (((∑ i, x i) / ∑ i, (c.toLevelData hq hq2 hg).m i) • (c.toLevelData hq hq2 hg).m)) ∧
+    ∀ N, wip (c.toLevelData hq hq2 hg).m
+        (@id (Fin n → ℝ) (flowIter (c.cascadeLevel hq hq2 hg) (heckeLap (c.cascadeLevel hq hq2 hg) 2) (1 / 4) N x) -
+          ((∑ i, x i) / ∑ i, (c.toLevelData hq hq2 hg).m i) • (c.toLevelData hq hq2 hg).m)
+        (@id (Fin n → ℝ) (flowIter (c.cascadeLevel hq hq2 hg) (heckeLap (c.cascadeLevel hq hq2 hg) 2) (1 / 4) N x) -
+          ((∑ i, x i) / ∑ i, (c.toLevelData hq hq2 hg).m i) • (c.toLevelData hq hq2 hg).m)
+      ≤ (((1 + 2 * Real.sqrt 2) / 4) ^ 2) ^ N *
+        wip (c.toLevelData hq hq2 hg).m (x - ((∑ i, x i) / ∑ i, (c.toLevelData hq hq2 hg).m i) • (c.toLevelData hq hq2 hg).m)
+          (x - ((∑ i, x i) / ∑ i, (c.toLevelData hq hq2 hg).m i) • (c.toLevelData hq hq2 hg).m) := by
+  have := c.nonempty hq hg
+  set D := c.toLevelData hq hq2 hg
+  have h2 : (2 : ℕ) ∈ D.primes := Set.mem_singleton 2
+  have hrow : ∀ i, ∑ j, D.B 2 i j = 3 := fun i => by rw [D.facts.rowSum 2 h2 i]; norm_num
+  have hb : ∀ (v : Fin n → ℝ) (ν : ℝ), v ≠ 0 → D.m ⬝ᵥ v = 0 → D.B 2 *ᵥ v = ν • v → |ν| ≤ 2 * Real.sqrt 2 :=
+    fun v ν h1 h2' h3 => RH.FillM8.BrandtCert.ramanujan_abs c hg r hr v ν h3 h2' h1
+  have key := quarterFlow_tendsto D.facts.m_pos hrow (D.facts.selfAdj 2 h2) hb x
+  have heq : ∀ N, @id (Fin n → ℝ) (flowIter (c.cascadeLevel hq hq2 hg) (heckeLap (c.cascadeLevel hq hq2 hg) 2)
+      (1 / 4) N x) = dIter 3 (1 / 4) (D.B 2) N x := fun N => by
+    rw [show (3 : ℝ) = ((2 : ℕ) : ℝ) + 1 by norm_num]
+    exact flowIter_heckeLap_eq D 2 (1 / 4) N x
+  refine ⟨key.1.congr fun N => (heq N).symm, fun N => ?_⟩
+  rw [heq N]
+  exact key.2 N
+
+/-- **The Ramanujan-rate flow at every Eichler level.** At every Eichler–Shimura level with the Eichler correspondence
+and every Hecke prime `ℓ`, the Hecke flow with step `1/(ℓ + 1)` (one step is `x ↦ Bᵀx/(ℓ + 1)`) converges from every `x`
+to the photon component, the photon-free part shrinking in `‖·‖_W` by at least `2√ℓ/(ℓ + 1)` per step. -/
+theorem ramFlow_tendsto_eichler {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (D : RH.EsTower.LevelData ι)
+    (hE : EichlerCorrespondence D.m D.B D.primes) {ℓ : ℕ} (hℓ : ℓ ∈ D.primes) (x : ι → ℝ) :
+    Tendsto (β := ι → ℝ) (fun N => flowIter D.toCascadeLevel (heckeLap D.toCascadeLevel ℓ) (1 / ((ℓ : ℝ) + 1)) N x)
+        atTop (𝓝 (((∑ i, x i) / ∑ i, D.m i) • D.m)) ∧
+    ∀ N, wip D.m (@id (ι → ℝ) (flowIter D.toCascadeLevel (heckeLap D.toCascadeLevel ℓ) (1 / ((ℓ : ℝ) + 1)) N x) -
+          ((∑ i, x i) / ∑ i, D.m i) • D.m)
+        (@id (ι → ℝ) (flowIter D.toCascadeLevel (heckeLap D.toCascadeLevel ℓ) (1 / ((ℓ : ℝ) + 1)) N x) -
+          ((∑ i, x i) / ∑ i, D.m i) • D.m)
+      ≤ ((2 * Real.sqrt ℓ / ((ℓ : ℝ) + 1)) ^ 2) ^ N *
+        wip D.m (x - ((∑ i, x i) / ∑ i, D.m i) • D.m) (x - ((∑ i, x i) / ∑ i, D.m i) • D.m) := by
+  have h2 : (2 : ℝ) ≤ ℓ := by exact_mod_cast (D.facts.primes_prime ℓ hℓ).1.two_le
+  have hs : 1 < Real.sqrt ℓ := by
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
+  have hsq := Real.sq_sqrt (show (0 : ℝ) ≤ ℓ by linarith)
+  have hl : 0 < (ℓ : ℝ) + 1 := by linarith
+  have hb : ∀ (v : ι → ℝ) (ν : ℝ), v ≠ 0 → D.m ⬝ᵥ v = 0 → D.B ℓ *ᵥ v = ν • v → |ν| ≤ 2 * Real.sqrt ℓ :=
+    fun v ν h1 h2' h3 => ramanujan_of_eichler D.facts hE ℓ hℓ v ν h1 h2' h3
+  have hρ : |1 - 1 / ((ℓ : ℝ) + 1) * ((ℓ : ℝ) + 1)| + 1 / ((ℓ : ℝ) + 1) * (2 * Real.sqrt ℓ) =
+      2 * Real.sqrt ℓ / ((ℓ : ℝ) + 1) := by
+    rw [show (1 : ℝ) - 1 / ((ℓ : ℝ) + 1) * ((ℓ : ℝ) + 1) = 0 by field_simp; ring, abs_zero]; ring
+  have hlt : 2 * Real.sqrt ℓ / ((ℓ : ℝ) + 1) < 1 := by
+    rw [div_lt_one hl]; nlinarith [mul_pos (sub_pos.mpr hs) (sub_pos.mpr hs)]
+  have key := ramFlow_tendsto (b := 2 * Real.sqrt ℓ) (dt := 1 / ((ℓ : ℝ) + 1)) D.facts.m_pos (D.facts.rowSum ℓ hℓ)
+    (D.facts.selfAdj ℓ hℓ) (by positivity) hb (by positivity) (by rw [hρ]; exact hlt) x
+  rw [hρ] at key
+  have heq : ∀ N, @id (ι → ℝ) (flowIter D.toCascadeLevel (heckeLap D.toCascadeLevel ℓ) (1 / ((ℓ : ℝ) + 1)) N x) =
+      dIter ((ℓ : ℝ) + 1) (1 / ((ℓ : ℝ) + 1)) (D.B ℓ) N x := fun N => flowIter_heckeLap_eq D ℓ _ N x
+  refine ⟨key.1.congr fun N => (heq N).symm, fun N => ?_⟩
+  rw [heq N]
+  exact key.2 N
+
+end SharpLevels
+
 /-! ## `RicciClip`'s level-167 flow is Euclidean, and its remainder is not photon-orthogonal for `level167` -/
 
 section Euclid167
@@ -595,3 +914,10 @@ example (x : Fin _ → ℝ) := RH.RicciHorth.heckeFlow_tendsto_photon_cert c293 
 #print axioms RH.RicciHorth.heckeFlow_tendsto_photon
 #print axioms RH.RicciHorth.heckeClip_tendsto
 #print axioms RH.RicciHorth.heckeFlow_tendsto_photon_cert
+open RH.FillM8 in
+example (x : Fin _ → ℝ) := RH.RicciHorth.quarterFlow_tendsto_cert c167 (by norm_num) (by norm_num) good167 r167
+  ram167_vendored x
+#print axioms RH.RicciHorth.wip_BT_sq_le
+#print axioms RH.RicciHorth.quarterFlow_tendsto
+#print axioms RH.RicciHorth.quarterFlow_tendsto_cert
+#print axioms RH.RicciHorth.ramFlow_tendsto_eichler

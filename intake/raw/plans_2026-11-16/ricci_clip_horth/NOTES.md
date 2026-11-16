@@ -20,6 +20,11 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
 | `wip_dLap_eq_lap`, `flowIter_heckeLap_eq`, `gap_wip` | `⟨x, (μ − Bᵀ) x⟩_W` is EsTower's `x · lap x`; the cascade-level Hecke flow is this matrix flow; `lap_gap_of_eichler` in this form |
 | **`heckeFlow_tendsto_photon`**, `heckeClip_tendsto` | at every EsTower level with `EichlerCorrespondence` and every Hecke prime `ℓ`: the Hecke flow with `dt = (ℓ + 1 − 2√ℓ)/(4(ℓ + 1)²)` converges from every `x` to the photon component `(∑ x/∑ m) · m`, and the clip to the photon-free part `x − (∑ x/∑ m) · m` |
 | **`heckeFlow_tendsto_photon_cert`** | the same at every certified level (`ℓ = 2`, `dt = (3 − 2√2)/36`), no assumption; instantiated in the file at `q = 23, 167, 293` |
+| `wip_BT_symm`, `sum_BT`, **`form_BT_bound`** | `Bᵀ` is `W`-self-adjoint and keeps sum zero; Ramanujan (`|ν| ≤ b` off the photon) gives `|⟨x, Bᵀx⟩_W| ≤ b ‖x‖²_W` on sum-zero `x`, both sides (the sealed `RH.EsTower.lap_gap` applied to `B` and to `−B`) |
+| **`wip_BT_sq_le`** | polarization (with `y = Bᵀx / b`): the form bound gives `‖Bᵀx‖²_W ≤ b² ‖x‖²_W` on sum-zero `x` |
+| `wip_dStep_le_ram`, `dIter_tendsto_of_step`, **`ramFlow_tendsto`** | a step `dt ≥ 0` contracts the photon-free part by `ρ = |1 − dt μ| + dt b`; if `ρ < 1` the flow converges to the photon component and `‖flowᴺ x − Px‖²_W ≤ ρ^{2N} ‖x − Px‖²_W` |
+| `quarterFlow_tendsto`, **`quarterFlow_tendsto_cert`** | row sums 3 and `b = 2√2`, step `1/4` (the flow of receipt `367`): `ρ = (1 + 2√2)/4 < 1`; at every certified level with no assumption, instantiated at `q = 167` |
+| **`ramFlow_tendsto_eichler`** | at every EsTower level with `EichlerCorrespondence` and Hecke prime `ℓ`, step `1/(ℓ + 1)` (one step is `x ↦ Bᵀx/(ℓ + 1)`): `ρ = 2√ℓ/(ℓ + 1) < 1` (`ramanujan_of_eichler`) |
 | **`euclidClip_not_horth_167`** | `RicciClip`'s level-167 flow `x ↦ x − dt H₁₆₇ x` (Euclidean, photon `1/wᵢ`) sends `2e₀ − e₁` to `0` for every `dt` in its window, while `level167.B (2e₀ − e₁) level167.H = 83` |
 
 ## Reading
@@ -56,9 +61,9 @@ warnings; every theorem on `[propext, Classical.choice, Quot.sound]`). Intake on
 - `hbanach` for clipped vectors, at any level, for any `X`. With `U` unconstrained, `DoorWiden`'s
   `brandt_banach_hyps_of_widen_core` shows the door's hypotheses equivalent to `widen_core` (on `trivLevel`); the same for the
   clip door is not proved here.
-- The sharp rate. The contraction factor `1 − g²/(4μ²)` per step comes from the crude bound `‖(μ − Bᵀ)x‖_W ≤ 2μ ‖x‖_W`; the
-  Ramanujan upper bound `ℓ + 1 + 2√ℓ` and an eigenbasis would give the step `1/4` and the rate of receipt 367. Not needed for
-  the limit.
+- Receipt `367`'s flow at all 166 primes `5 ≤ P < 1000`: in Lean only at the 58 certified levels `11 ≤ q ≤ 293` (no
+  assumption) and at levels given `EichlerCorrespondence`. The rate `(1 + 2√2)/4` is the worst case over spectra allowed by
+  Ramanujan; the actual rate at a level is set by its largest cusp eigenvalue, not computed here.
 
 Not read for this: the Ricci thesis text, `RicciFlowMassGap.lean`, `Vendor/Whole/Nov12/TowerLimitResidue.lean` beyond its
 statements, `RH.EsTower.Wire` (the intake routes to `EichlerCorrespondence`).
