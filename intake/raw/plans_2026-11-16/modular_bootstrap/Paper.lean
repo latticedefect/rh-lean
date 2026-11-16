@@ -1,0 +1,327 @@
+/-
+`RH.Bootstrap.Paper` — the statements of hexagon:2611.00174v1, "The spinless modular bootstrap at large central charge",
+that are provable at the pin with Mathlib alone.  Intake, not built.  The paper written out: `paper/`; notes: `NOTES.md`.
+Each theorem names the place in the paper it comes from.  The application to the proof is `Bootstrap.lean`.
+-/
+import Mathlib
+
+namespace RH.Bootstrap.Paper
+
+open MeasureTheory Real
+
+/-! ## The constants of Theorem 1 -/
+
+/-- The paper's `x₁* = arcsinh(1)/π` (Theorem 1). -/
+noncomputable def xStar : ℝ := Real.arsinh 1 / π
+
+/-- The paper's slope `Λ_V = 12π²/(π² + 4 arcsinh² 1)` (Theorem 1). -/
+noncomputable def lamV : ℝ := 12 * π ^ 2 / (π ^ 2 + 4 * Real.arsinh 1 ^ 2)
+
+/-- `sinh(π x₁*) = 1`: where the extremal potential first touches the Cardy line (after (1.2); Lemma 6.5(c)). -/
+theorem sinh_pi_xStar : Real.sinh (π * xStar) = 1 := by
+  have h : π * xStar = Real.arsinh 1 := by
+    unfold xStar
+    field_simp
+  rw [h, Real.sinh_arsinh]
+
+/-- `cosh(π x₁*) = √2` (used in Lemma 6.7 and (6.22)). -/
+theorem cosh_pi_xStar : Real.cosh (π * xStar) = Real.sqrt 2 := by
+  have h := Real.cosh_sq (π * xStar)
+  rw [sinh_pi_xStar] at h
+  have hpos := Real.cosh_pos (π * xStar)
+  rw [← Real.sqrt_sq hpos.le, h]
+  norm_num
+
+/-- `1/Λ_V = 1/12 + (x₁*)²/3` ((2.19) with Theorem 1). -/
+theorem inv_lamV : 1 / lamV = 1 / 12 + xStar ^ 2 / 3 := by
+  unfold lamV xStar
+  have hpi : π ≠ 0 := Real.pi_ne_zero
+  have h : π ^ 2 + 4 * Real.arsinh 1 ^ 2 ≠ 0 := by positivity
+  field_simp
+  ring
+
+theorem arsinh_one_pos : 0 < Real.arsinh 1 := Real.arsinh_pos_iff.mpr one_pos
+
+theorem arsinh_one_lt_one : Real.arsinh 1 < 1 := by
+  have h : (1:ℝ) < Real.sinh 1 := Real.self_lt_sinh_iff.mpr one_pos
+  calc Real.arsinh 1 < Real.arsinh (Real.sinh 1) := Real.arsinh_lt_arsinh.mpr h
+    _ = 1 := Real.arsinh_sinh 1
+
+theorem xStar_pos : 0 < xStar := div_pos arsinh_one_pos Real.pi_pos
+
+/-- `Λ_V < 12`: the slope stays short of the BTZ threshold (Table 1, last row; section 2.4). -/
+theorem lamV_lt_twelve : lamV < 12 := by
+  unfold lamV
+  have ha := arsinh_one_pos
+  rw [div_lt_iff₀ (by positivity)]
+  nlinarith [sq_pos_of_pos ha]
+
+/-- `6 < Λ_V`: the slope is beyond Hellerman's (Table 1, first row). -/
+theorem six_lt_lamV : 6 < lamV := by
+  unfold lamV
+  have ha := arsinh_one_pos
+  have ha1 := arsinh_one_lt_one
+  have ha2 : Real.arsinh 1 ^ 2 < 1 := by nlinarith
+  have hpi : (9:ℝ) < π ^ 2 := by nlinarith [Real.pi_gt_three]
+  rw [lt_div_iff₀ (by positivity)]
+  nlinarith
+
+/-! ## Section 2 — the problem -/
+
+/-- The crossing kernel `Ξ_β(t) = e^{−2πβt} − β⁻¹ e^{−2πt/β}` ((2.4)). -/
+noncomputable def Xi (β t : ℝ) : ℝ := Real.exp (-2 * π * β * t) - β⁻¹ * Real.exp (-2 * π * t / β)
+
+/-- The crossing kernel vanishes at the self-dual point. -/
+theorem Xi_one (t : ℝ) : Xi 1 t = 0 := by simp [Xi]
+
+/-- The crossing kernel is odd under `β ↦ 1/β` up to the factor `β`: `Ξ_{1/β} = −β Ξ_β` (the form the crossing equation
+(2.3) takes on the kernel). -/
+theorem Xi_inv {β : ℝ} (hβ : 0 < β) (t : ℝ) : Xi β⁻¹ t = -β * Xi β t := by
+  have hβ' := hβ.ne'
+  unfold Xi
+  have h1 : -2 * π * β⁻¹ * t = -2 * π * t / β := by field_simp
+  have h2 : -2 * π * t / β⁻¹ = -2 * π * β * t := by field_simp
+  rw [h1, h2, inv_inv]
+  field_simp
+  ring
+
+/-- **The functional of lowest order (section 2.2).** `∂_β Ξ_β` at `β = 1` is `(1 − 4πt) e^{−2πt}`. -/
+theorem hasDerivAt_Xi_one (t : ℝ) :
+    HasDerivAt (fun β => Xi β t) ((1 - 4 * π * t) * Real.exp (-2 * π * t)) 1 := by
+  have h1 : HasDerivAt (fun β : ℝ => Real.exp (-2 * π * β * t))
+      (Real.exp (-2 * π * 1 * t) * (-2 * π * t)) 1 := by
+    have h : HasDerivAt (fun β : ℝ => -2 * π * β * t) (-2 * π * t) 1 := by
+      have := ((hasDerivAt_id (1:ℝ)).const_mul (-2 * π)).mul_const t
+      simpa using this
+    exact h.exp
+  have hinv : HasDerivAt (fun β : ℝ => β⁻¹) (-((1:ℝ) ^ 2)⁻¹) 1 := hasDerivAt_inv one_ne_zero
+  have h3 : HasDerivAt (fun β : ℝ => Real.exp (-2 * π * t / β))
+      (Real.exp (-2 * π * t / 1) * (-2 * π * t * (-((1:ℝ) ^ 2)⁻¹))) 1 := by
+    have h : HasDerivAt (fun β : ℝ => -2 * π * t / β) (-2 * π * t * (-((1:ℝ) ^ 2)⁻¹)) 1 := by
+      simpa [div_eq_mul_inv] using hinv.const_mul (-2 * π * t)
+    exact h.exp
+  have h5 := h1.sub (hinv.mul h3)
+  refine h5.congr_deriv ?_
+  norm_num
+  ring
+
+/-- **The bootstrap bound (section 2.2).** A sum rule `g_vac + Σ dₙ g(tₙ) = 0` with positive degeneracies, a functional
+positive on the vacuum and nonnegative from `T` on: some `tₙ` lies below `T`. -/
+theorem gap_of_feasible {ι : Type*} (t d : ι → ℝ) (g : ℝ → ℝ) (gvac S T : ℝ)
+    (hd : ∀ n, 0 < d n) (hsum : HasSum (fun n => d n * g (t n)) S)
+    (hrule : gvac + S = 0) (hvac : 0 < gvac) (hg : ∀ u, T ≤ u → 0 ≤ g u) :
+    ∃ n, t n < T := by
+  by_contra h
+  simp only [not_exists, not_lt] at h
+  have : 0 ≤ S := hsum.nonneg (fun n => mul_nonneg (hd n).le (hg _ (h n)))
+  linarith
+
+/-- **No bound below the threshold (section 2.4, Friedan–Keller).** With `g_vac = −∫ g ρ_C` ((2.15)) and `ρ_C ≥ 0`, a
+functional that is nonnegative on all of `t > 0` has `g_vac ≤ 0`: it is not feasible. -/
+theorem no_bound_below_threshold {g ρ : ℝ → ℝ} (hg : ∀ t, 0 < t → 0 ≤ g t) (hρ : ∀ t, 0 < t → 0 ≤ ρ t) :
+    -∫ t in Set.Ioi (0:ℝ), g t * ρ t ≤ 0 := by
+  have h : 0 ≤ ∫ t in Set.Ioi (0:ℝ), g t * ρ t :=
+    setIntegral_nonneg measurableSet_Ioi (fun t ht => mul_nonneg (hg t ht) (hρ t ht))
+  linarith
+
+/-- **The half-mass condition ((2.16)), abstract form.** If `∫ h ≤ 0` then the negative part of `h` carries at least half
+of `∫ |h|`.  In the paper `h = g · V` with `V ≥ 0` the Cardy weight and `∫ g V = −g_vac/2π ≤ 0`. -/
+theorem half_mass {α : Type*} [MeasurableSpace α] {μ : Measure α} {h : α → ℝ}
+    (hint : Integrable h μ) (hneg : ∫ a, h a ∂μ ≤ 0) :
+    (1 / 2) * ∫ a, |h a| ∂μ ≤ ∫ a, max (-h a) 0 ∂μ := by
+  have hm : Integrable (fun a => max (-h a) 0) μ := hint.neg.pos_part
+  have habs : (fun a => |h a|) = fun a => h a + 2 * max (-h a) 0 := by
+    funext a
+    rcases le_total (h a) 0 with h0 | h0
+    · rw [abs_of_nonpos h0, max_eq_left (by linarith)]; ring
+    · rw [abs_of_nonneg h0, max_eq_right (by linarith)]; ring
+  have : ∫ a, |h a| ∂μ = ∫ a, h a ∂μ + 2 * ∫ a, max (-h a) 0 ∂μ := by
+    rw [habs, integral_add hint (hm.const_mul 2), integral_const_mul]
+  linarith
+
+/-- **Theorem 4 from Theorem 3 (section 6.1), abstract form.** If the negative part of `h` lives in a set `s` (the
+functional is nonnegative beyond its last sign change), `∫ h ≤ 0` (weak feasibility), and `s` carries less than half of
+`∫ |h|` (the concentration bound), there is a contradiction: no weakly feasible functional has its last sign change
+inside the region the concentration bound empties. -/
+theorem optimality_of_concentration {α : Type*} [MeasurableSpace α] {μ : Measure α} {h : α → ℝ}
+    {s : Set α} (hs : MeasurableSet s) (hint : Integrable h μ) (hneg : ∫ a, h a ∂μ ≤ 0)
+    (hsupp : ∀ a, a ∉ s → 0 ≤ h a) {ε : ℝ} (hε : ε < 1 / 2) (hM : 0 < ∫ a, |h a| ∂μ)
+    (hconc : ∫ a in s, |h a| ∂μ ≤ ε * ∫ a, |h a| ∂μ) : False := by
+  have hm := half_mass hint hneg
+  have hle : ∫ a, max (-h a) 0 ∂μ ≤ ∫ a, s.indicator (fun a => |h a|) a ∂μ := by
+    refine integral_mono hint.neg.pos_part (hint.abs.indicator hs) (fun a => ?_)
+    by_cases ha : a ∈ s
+    · show max (-h a) 0 ≤ s.indicator (fun a => |h a|) a
+      rw [Set.indicator_of_mem ha]
+      exact max_le (neg_le_abs _) (abs_nonneg _)
+    · show max (-h a) 0 ≤ s.indicator (fun a => |h a|) a
+      rw [Set.indicator_of_notMem ha]
+      exact max_le (by linarith [hsupp a ha]) le_rfl
+  rw [integral_indicator hs] at hle
+  nlinarith [mul_pos (sub_pos.mpr hε) hM]
+
+/-- **The Cardy weight has nonnegative Taylor coefficients ((2.13)).** For `a ≥ 2`, `aᵏ − 2(a−1)ᵏ + (a−2)ᵏ ≥ 0`, by
+convexity of `α ↦ αᵏ`. -/
+theorem cardy_coeff_nonneg {a : ℝ} (ha : 2 ≤ a) (k : ℕ) :
+    0 ≤ a ^ k - 2 * (a - 1) ^ k + (a - 2) ^ k := by
+  have hc := (convexOn_pow k).2 (Set.mem_Ici.mpr (by linarith : (0:ℝ) ≤ a))
+    (Set.mem_Ici.mpr (by linarith : (0:ℝ) ≤ a - 2))
+    (by norm_num : (0:ℝ) ≤ 1 / 2) (by norm_num : (0:ℝ) ≤ 1 / 2) (by norm_num)
+  simp only [smul_eq_mul] at hc
+  have h1 : (1 / 2 : ℝ) * a + 1 / 2 * (a - 2) = a - 1 := by ring
+  rw [h1] at hc
+  linarith
+
+/-- The coefficients of `t⁰` and `t¹` in the Cardy weight vanish and the bracket at `k = 2` is `2` ((2.13), Lemma B.2(a)). -/
+theorem cardy_coeff_low (a : ℝ) :
+    a ^ 0 - 2 * (a - 1) ^ 0 + (a - 2) ^ 0 = 0 ∧ a ^ 1 - 2 * (a - 1) ^ 1 + (a - 2) ^ 1 = 0 ∧
+      a ^ 2 - 2 * (a - 1) ^ 2 + (a - 2) ^ 2 = 2 := by
+  refine ⟨by norm_num, by ring, by ring⟩
+
+/-- The leading coefficient of the Cardy weight: `(4π²)²/(2!)² · 2 = 8π⁴` ((2.13): `V(t) ≥ 8π⁴t²`). -/
+theorem cardy_v2 : (4 * π ^ 2) ^ 2 / ((Nat.factorial 2 : ℝ)) ^ 2 * 2 = 8 * π ^ 4 := by
+  norm_num [Nat.factorial]
+  ring
+
+/-! ## Section 3 — the sheet map of the warm-up -/
+
+/-- The sheet map `(ξ, τ) ↦ (τ²ξ + τ/(2πi), −1/τ)` ((3.6)). -/
+noncomputable def sheetMap (p : ℂ × ℂ) : ℂ × ℂ :=
+  (p.2 ^ 2 * p.1 + p.2 / (2 * π * Complex.I), -1 / p.2)
+
+/-- The sheet map is an involution ((3.6)). -/
+theorem sheetMap_involutive {ξ τ : ℂ} (hτ : τ ≠ 0) : sheetMap (sheetMap (ξ, τ)) = (ξ, τ) := by
+  have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  simp only [sheetMap, Prod.mk.injEq]
+  constructor
+  · field_simp
+    ring
+  · field_simp
+
+/-- `tanh(w + iπ/2) = 1/tanh w` (used for (3.11)). -/
+theorem tanh_add_half_pi_I (w : ℂ) (hs : Complex.sinh w ≠ 0) :
+    Complex.tanh (w + (π / 2 : ℝ) * Complex.I) = 1 / Complex.tanh w := by
+  have h1 : Complex.sin ((π / 2 : ℝ) : ℂ) = 1 := by
+    rw [← Complex.ofReal_sin, Real.sin_pi_div_two]; simp
+  have h2 : Complex.cos ((π / 2 : ℝ) : ℂ) = 0 := by
+    rw [← Complex.ofReal_cos, Real.cos_pi_div_two]; simp
+  rw [Complex.tanh_eq_sinh_div_cosh, Complex.tanh_eq_sinh_div_cosh, Complex.sinh_add, Complex.cosh_add,
+    Complex.sinh_mul_I, Complex.cosh_mul_I, h1, h2]
+  have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+  field_simp
+  ring
+
+/-! ## Section 6 — the closed forms of the extremal potential -/
+
+/-- **The antiderivative behind the key identity ((6.20)).** `d/du [arcsin u · arcsinh u] = arcsinh u/√(1−u²) +
+arcsin u/√(1+u²)` on `(−1, 1)`. -/
+theorem hasDerivAt_arcsin_mul_arsinh {u : ℝ} (h1 : -1 < u) (h2 : u < 1) :
+    HasDerivAt (fun u => Real.arcsin u * Real.arsinh u)
+      (Real.arsinh u / Real.sqrt (1 - u ^ 2) + Real.arcsin u / Real.sqrt (1 + u ^ 2)) u := by
+  have ha := Real.hasDerivAt_arcsin h1.ne' h2.ne
+  have hb := Real.hasDerivAt_arsinh u
+  refine (ha.mul hb).congr_deriv ?_
+  ring
+
+/-- The value of the key identity ((6.20)): `(1/π) · arcsin 1 · arcsinh 1 = ½ arcsinh 1`. -/
+theorem key_identity_value : (1 / π) * (Real.arcsin 1 * Real.arsinh 1) = Real.arsinh 1 / 2 := by
+  rw [Real.arcsin_one]
+  have hpi : π ≠ 0 := Real.pi_ne_zero
+  field_simp
+
+/-- **The extremal potential vanishes on the edges (Lemma 6.5(c)).** `−(2π/3) x₁* + (4/3)·½ arcsinh 1 = 0`: the place
+where `arcsinh(1)/π` enters the rigorous argument. -/
+theorem U_edge_zero : -(2 * π / 3) * xStar + 4 / 3 * (Real.arsinh 1 / 2) = 0 := by
+  unfold xStar
+  have hpi : π ≠ 0 := Real.pi_ne_zero
+  field_simp
+  ring
+
+/-- The momentum at the vacuum: `p(i/2) = (1/π) arcsinh(sin(π/2)) = x₁*` (Lemma 6.5(a)). -/
+theorem p_vacuum : (1 / π) * Real.arsinh (Real.sin (π * (1 / 2))) = xStar := by
+  rw [show π * (1 / 2) = π / 2 by ring, Real.sin_pi_div_two]
+  unfold xStar
+  ring
+
+/-- **The spectral curve on the imaginary axis ((1.4), Lemma 6.5).** For `b = iy` and `πp = arcsinh(sin πy)`,
+`sinh πb = i sinh πp`. -/
+theorem curve_imag_axis (y : ℝ) :
+    Complex.sinh (((π * y : ℝ) : ℂ) * Complex.I)
+      = Complex.I * Complex.sinh ((Real.arsinh (Real.sin (π * y)) : ℝ)) := by
+  rw [Complex.sinh_mul_I, ← Complex.ofReal_sinh, Real.sinh_arsinh, ← Complex.ofReal_sin]
+  ring
+
+/-- **The integrand of the Cardy deficit is positive inside the tip (Lemma 6.7).** For `0 ≤ s < x₁*`,
+`π/2 − arcsin(sinh πs) > 0`. -/
+theorem deficit_integrand_pos {s : ℝ} (hs : s < xStar) :
+    0 < π / 2 - Real.arcsin (Real.sinh (π * s)) := by
+  have h : Real.sinh (π * s) < 1 := by
+    rw [← sinh_pi_xStar]
+    exact Real.sinh_lt_sinh.mpr (mul_lt_mul_of_pos_left hs Real.pi_pos)
+  linarith [Real.arcsin_lt_pi_div_two.mpr h]
+
+/-- The constants of the effective rate ((6.26)): with `κ₀ = (8/9)√(2π)` and `λ₀ = 3.6`, `κ₀ λ₀ > 8`. -/
+theorem kappa_lambda_gt_eight : 8 < 8 / 9 * Real.sqrt (2 * π) * 3.6 := by
+  have h : (2.5:ℝ) < Real.sqrt (2 * π) := by
+    rw [Real.lt_sqrt (by norm_num)]
+    nlinarith [Real.pi_gt_d2]
+  nlinarith
+
+/-! ## Section 8 — the variable of the Laguerre generating function -/
+
+/-- `ϖ(β) = (β − 1)/(β + 1)` (before (8.3)). -/
+noncomputable def varpi (β : ℝ) : ℝ := (β - 1) / (β + 1)
+
+/-- `β ↦ 1/β` is `ϖ ↦ −ϖ` (before (8.3)). -/
+theorem varpi_inv {β : ℝ} (hβ : 0 < β) : varpi β⁻¹ = -varpi β := by
+  have h1 : β ≠ 0 := hβ.ne'
+  have h2 : β + 1 ≠ 0 := by positivity
+  have h3 : β⁻¹ + 1 ≠ 0 := by positivity
+  unfold varpi
+  field_simp
+  ring
+
+/-- `1 − ϖ = 2/(β + 1)` (before (8.3)). -/
+theorem one_sub_varpi {β : ℝ} (hβ : 0 < β) : 1 - varpi β = 2 / (β + 1) := by
+  have h2 : β + 1 ≠ 0 := by positivity
+  unfold varpi
+  field_simp
+  ring
+
+/-- `½ + ϖ/(1 − ϖ) = β/2` (before (8.3)): the exponent of the generating function is that of `e_β`. -/
+theorem half_add_varpi {β : ℝ} (hβ : 0 < β) : 1 / 2 + varpi β / (1 - varpi β) = β / 2 := by
+  have h2 : β + 1 ≠ 0 := by positivity
+  rw [one_sub_varpi hβ]
+  unfold varpi
+  field_simp
+  ring
+
+/-- `ϖ((1 + z)/(1 − z)) = z`: the Abel mean moves the modulus to `β_r` with `ϖ(β_r) = r ϖ(β)` ((8.8)). -/
+theorem varpi_cayley {z : ℝ} (hz : 1 - z ≠ 0) : varpi ((1 + z) / (1 - z)) = z := by
+  have h1 : (1 + z) / (1 - z) - 1 = 2 * z / (1 - z) := by field_simp; ring
+  have h2 : (1 + z) / (1 - z) + 1 = 2 / (1 - z) := by field_simp; ring
+  rw [varpi, h1, h2]
+  field_simp
+
+/-! ## Appendix B — the window at the threshold -/
+
+/-- **Lemma B.3, the arithmetic.** With `N = ∫₀^∞ |g|` split at `t* = 1/4π` into `A + B`, `S = sup |g|`, the bounds
+`A ≤ t* S`, `S ≤ 2π N` (from `ĝ = −g` and `|J₀| ≤ 1`) and `B ≤ (2/π²) M` (from `V ≥ π²/2` beyond `t*`) give
+`N ≤ (4/π²) M` and `S ≤ (8/π) M` ((B.4)). -/
+theorem lemma_B3_arith {N A B S M : ℝ} (hN : N = A + B) (hA : A ≤ 1 / (4 * π) * S)
+    (hS : S ≤ 2 * π * N) (hB : B ≤ 2 / π ^ 2 * M) :
+    N ≤ 4 / π ^ 2 * M ∧ S ≤ 8 / π * M := by
+  have hpi : 0 < π := Real.pi_pos
+  have hA' : A ≤ N / 2 := by
+    calc A ≤ 1 / (4 * π) * S := hA
+      _ ≤ 1 / (4 * π) * (2 * π * N) := by gcongr
+      _ = N / 2 := by field_simp; ring
+  have h4 : 4 / π ^ 2 * M = 2 * (2 / π ^ 2 * M) := by ring
+  have hNle : N ≤ 4 / π ^ 2 * M := by rw [h4]; linarith
+  refine ⟨hNle, ?_⟩
+  calc S ≤ 2 * π * N := hS
+    _ ≤ 2 * π * (4 / π ^ 2 * M) := by gcongr
+    _ = 8 / π * M := by field_simp; ring
+
+end RH.Bootstrap.Paper

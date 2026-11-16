@@ -125,7 +125,7 @@ AREA_OF_PREFIX = {
     'RH.Thesis.GoldenFive': 0, 'RH.Thesis.GoldenNotEventually': 0, 'RH.Thesis.GoldenHighFreq': 0,
     'RH.Thesis.GoldenKernel': 0,
     # explicit formula and Weil positivity
-    'RH.Hammer.WeilCohnElkies': 1, 'RH.WeilParity': 1, 'RH.WeilWindow': 1, 'RH.WeilCS': 1, 'RH.LocalWeil': 1,
+    'RH.Hammer.WeilCohnElkies': 1, 'RH.Bootstrap': 1, 'RH.WeilParity': 1, 'RH.WeilWindow': 1, 'RH.WeilCS': 1, 'RH.LocalWeil': 1,
     'RH.ConnectWeil': 1, 'RH.Bet': 1, 'RH.Paths': 1, 'RH.FreeItems': 1, 'RH.Thesis.Throat': 1,
     'RH.Thesis.Base': 1, 'RH.Thesis.LevyEnergy': 1, 'RH.Thesis.Transfer': 1, 'RH.Thesis.PhotonFree': 1,
     'RH.Thesis.Fib': 1, 'RH.Thesis.BanachWiden': 1, 'RH.Thesis.CasimirMoments': 1, 'RH.PhotonRenorm': 1,

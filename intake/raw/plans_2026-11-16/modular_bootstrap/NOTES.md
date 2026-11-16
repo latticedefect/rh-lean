@@ -1,0 +1,187 @@
+# modular_bootstrap — notes (2026-11-16)
+
+Tom: "can you please read literature/papers/bootstrap.pdf and apply to proof"; "how much can you extract first into intake";
+"get the stuff written down so you don't have to do it again and start applying it"; "okay go for it".
+
+"have you been putting it down into lean or a file?"; "so are you going to convert it into lean in the intake".
+
+Tags: **[Lean]** = a theorem of `Paper.lean` (the paper's own statements) or `Bootstrap.lean` (the application), name
+given, **[sealed]** = a statement already in the build, **[paper]** = stated in the paper and not in Lean here,
+**[reading]** = an interpretation, not tested.
+
+Three things are in this folder:
+* `paper/` — the paper written out in markdown, all 131 pages (§0).
+* `Paper.lean` — namespace `RH.Bootstrap.Paper`, 32 theorems, 5 definitions, Mathlib only: the statements of the paper
+  that are provable at the pin (§5 lists them and what is not yet converted).
+* `Bootstrap.lean` — namespace `RH.Bootstrap`, 12 theorems, 1 structure, 2 definitions, on sealed statements: the
+  application to the level-certificate route (§2, §3).
+
+Both Lean files: no `sorry`, checked with the Lean server (no diagnostics; axioms printed for `riemannHypothesis_of_far`,
+`slack`, `far_half_mass`: standard). Intake, not built by `lake` (another session was sealing while this was written, and
+the lock check, which fires after every shell command, was printing thousands of lines; no shell command was run here
+after the first reads). Filed: `dag/backlog.tsv` rows, the "Level certificates" row of `dag/STATE.md` §4, `RH.Bootstrap`
+in `AREA_OF_PREFIX` of `scripts/viewer.py`.
+
+## 0. The source, and where it is written down
+
+hexagon:2611.00174v1, "The spinless modular bootstrap at large central charge" (author line: Claude, Anthropic; 131 pages;
+`literature/papers/bootstrap.pdf`, untracked; `literature/papers/2611.00174v1.pdf` carries the same number and was not
+compared with it).
+
+**The paper is written out in `paper/`**, page by page (`## page N` headings): every numbered statement with its tag and
+full statement, every numbered equation, each proof as ordered steps, tables, figures, notation. Read these, not the PDF.
+
+| file | pages | contents | written by |
+|---|---|---|---|
+| `paper/p001-025.md` | 1–25 | introduction, sections 2–5: the problem, the class, Theorems 1–2 stated, the heuristic curve, numerics | Opus agent |
+| `paper/p026-049.md` | 26–49 | section 6 (optimality: Theorems 3, 4, Lemmas 6.1–6.7), section 7 (attainment: Theorem 5, Lemmas 7.1–7.12) | Opus agent |
+| `paper/p050-066.md` | 50–66 | section 8 (Theorem 2 proved), 9 (second functional), 10 (Theorem 7), 11 (discussion) | Opus agent |
+| `paper/p067-099.md` | 67–99 | appendices A (Mellin), B (Bessel), C (potential theory), D, E | Opus agent |
+| `paper/p100-131.md` | 100–110 | appendix F, first part (Lemmas F.1–F.9) | Opus agent |
+| `paper/p100-131.part2.md` | 111–121 | appendix F to its end (F.10–F.12), appendix G (the vacuum inequality) | Opus agent |
+| `paper/p100-131.part3.md` | 122–131 | appendix H (table 4, the 11 certified inequalities), appendix I, notation index, references 1–85 | Opus agent |
+
+What I read myself in the PDF: pages 1–18, 26–36, 50–55, 67–68, 82–85. `p050-066.md` was checked against my reading of
+pages 50–52 (statements (Z1)–(Z4), (St), (8.1)–(8.4) agree). The other files were not checked line by line.
+
+Spots the writers marked unsure:
+* p. 17, (3.11) "ℱ = tanh · E": it is a product (`E` even with `E(w + iπ/2) = 1/E(w)`; the selection rule gives `E ≡ 1`,
+  which is why p. 18 prints `E ≡ 1`). Resolved from the text of section 3.4, which I read.
+* p. 33, proof of Lemma 6.5(a): the cut set is printed once as `ℂ ∖ i[1, ∞)`; the lemma's statement has `±i[1, ∞)`.
+* p. 78, (A.41): the arc `ω_d(τ)` is printed as `λω_*(τ/(1−η)λ)`; whether the argument is `τ/((1−η)λ)` or
+  `(τ/(1−η))·λ` is not settled. Appendix A carries no status tag in the paper.
+* p. 107, (F.31): a subscript printed `𝒫_{5/2}`, probably `𝒫_{χ_{5/2}}` as in (G.4).
+* p. 122, caption of table 4: "E.2 stands for appendix F.2", copied as printed.
+
+Not done: the comparison against every door of `dag/ROUTES.md` §2, hypothesis by hypothesis. What was compared: the route
+table of `dag/STATE.md` §4, the Lean of the level-certificate route (`Definitions/Def_RH_Lattice_WeilCohnElkies.lean` and
+its sealed theorems), the measure and density doors `RH.NaturalOfMeasure.riemannHypothesis_of_measure`, `…_of_density`, and
+the null-window doors `RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector`, `…Wire.…_of_no_critical_null_vector`.
+
+## 1. What the paper proves
+
+A linear program. A functional is a real function `g(t)` on `t ≥ 0` that the planar radial Fourier transform sends to
+`−g`; it certifies a gap `T` if `g ≥ 0` on `[T, ∞)` and its value on the vacuum is positive. The results:
+
+* (2.5), section 2.2: the sum rule `g_vac + Σ dₙ g(tₙ) = 0` and the bound it gives. **[Lean]** `gap_of_feasible`.
+* Section 2.2, complementary slackness: at the optimum a degeneracy is positive only where the functional vanishes (a
+  simple zero at the gap, double zeros beyond). **[paper]**
+* (2.15): the vacuum's value is minus the integral of `g` against the Cardy density, `g_vac = −∫ g ρ_C`: the one term
+  with no sign is traded for a continuum inside the program. **[paper]**
+* Definition 2.5: the class of functionals is defined by three properties (integrable, Fourier-odd, finite Cardy-weighted
+  mass), not by a construction; Lemma 2.6: it contains every functional of finite order. **[paper]**
+* (2.16), the half-mass condition: a weakly feasible `g` carries at least half of `∫ |g| V` on its negative part.
+  **[Lean]** `half_mass` (abstract form). (2.13), `V` has nonnegative Taylor coefficients: **[Lean]** `cardy_coeff_nonneg`.
+* Theorem 3 (concentration): every functional, whatever its signs, has an exponentially small fraction of `∫ |g| V` below
+  `t = (ξ₁* − ε)c′`; by potential theory on a strip (a harmonic majorant in closed form). **[paper]**
+* Theorem 4 (optimality) = half-mass + Theorem 3: no functional of the class certifies a slope above
+  `Λ_V = 12π²/(π² + 4 arcsinh² 1)`. Constants: **[Lean]** `sinh_pi_xStar`, `inv_lamV`.
+* Theorem 5 (attainment, computer-assisted) and Theorem 2 (a functional that is not of finite order still bounds every
+  spectrum; Abel means of the Laguerre series, a positive kernel, Fatou). **[paper]**
+* Theorem 7: the zeros of any sequence of functionals that attains the slope follow one density. **[paper]**
+
+Theorems 3, 4 and 7 are statements about the method (what the linear program can prove), not about spectra.
+
+## 2. Applied: the class of far completions and its door
+
+The record's object of the same kind is the photon certificate, sealed 2026-11-05: `RH.Hammer.WeilCohnElkies.WeilMagicP x`
+(far cosines `Σ dⱼ cos(τ sⱼ)`, `sⱼ > log x`, and a multiple `c` of the photon profile, lifting the Euler-completed kernel
+`Ex x` to a nonnegative function) with its door `riemannHypothesis_of_magicP`; its siblings `WeilMagic`, `WeilMagicD`,
+`WeilMagic2`, `WeilMagicE` each fix a shape of the far part. The paper's Definition 2.5 says: define the class by what a
+functional does. Done here:
+
+* **[Lean]** `FarCompletion x`: a function `F` of the frequency with, for every level-`x` window `g` of zero pole moment,
+  `ĝ² F` integrable on `(0, ∞)` and `∫ ĝ² F = 0` (the sum rule), and `0 ≤ Ex x τ + F τ` for `τ > 0`.
+* **[Lean]** `weilForm_eq_lift`: on such a window `weilForm x g = (1/π) ∫ ĝ² (Ex x + F)` (from the sealed
+  `weilForm_eq_Kx`, `integral_sq_Ex`).
+* **[Lean]** `pfLevel_of_far`: a far completion at level `x > 1` gives `PFLevel x` (the paper's Theorem 2; here it is two
+  lines, because the class is defined by integrals against `ĝ²`).
+* **[Lean]** **the door** `riemannHypothesis_of_far`: a far completion at every integer level `n ≥ 4` gives Mathlib's
+  `RiemannHypothesis` (on the sealed `riemannHypothesis_of_pfLevel_ge_four`). Open input: `Nonempty (FarCompletion n)` for
+  `n ≥ 4`, at least RH in strength (it gives RH; whether RH gives it is the duality question of §4).
+* **[Lean]** `ofMagicP`: every photon certificate is a far completion (the paper's Lemma 2.6), through `farPart`,
+  `farPart_integrable`, `far_mean_zero` (the sealed `spectral_cossum_far`, `photon_reads_pole`). The other four shapes and
+  the loop and Ward completions of `STATE.md` §4 are not mapped into the class yet.
+
+The dictionary, each line with its Lean:
+
+| paper | record |
+|---|---|
+| spectrum `{tₙ, dₙ}`, a positive measure obeying crossing | the spectral measure `ĝ(τ)² dτ` of a level-`x` window |
+| the crossing kernels `Ξ_β` (what every spectrum annihilates) | the far cosines `cos(τ s)`, `s > log x` **[sealed]** `spectral_cossum_far` |
+| the vacuum, traded for the Cardy continuum (2.15) | the pole, traded for the photon profile **[sealed]** `photon_reads_pole` |
+| the class Ā (Definition 2.5) and Lemma 2.6 | **[Lean]** `FarCompletion`, `ofMagicP` |
+| the sum rule `⟨𝔪, g⟩ = 0` (8.1) | the field `sumRule`; for a photon certificate **[Lean]** `far_mean_zero` |
+| Theorem 2: a member of the class gives the bound | **[Lean]** `pfLevel_of_far`, `riemannHypothesis_of_far` |
+| the half-mass condition (2.16) | **[Lean]** `far_half_mass`, `cert_half_mass` |
+| complementary slackness (section 2.2) | **[Lean]** `slack` |
+
+## 3. Applied: what every member of the class must satisfy
+
+* **[Lean]** `far_half_mass`: for every far completion at level `x` and every level-`x` window of zero pole moment,
+  `∫ ĝ² · (Ex x)₋ ≤ ½ ∫ ĝ² · |F|`. The completion is half negative against every window, and its positive half has to
+  cover the kernel's negative part. This is the paper's first step of optimality. `cert_half_mass` is the photon case.
+* **[Lean]** `slack`: if a level-`x` window of zero pole moment has `weilForm x g = 0` and a far completion exists at
+  level `x`, then `ĝ(τ)² · (Ex x τ + F τ) = 0` for almost every `τ > 0`: the window's transform vanishes wherever the
+  lift is positive.
+* **[Lean]** `far_budget_ge`: for a photon certificate, at every `τ > 0`, `−(Ex x τ + c · photonK (log x) τ) ≤ Σ |dⱼ|`.
+* **[Lean]** `far_budget_chebyshev` (through `continuous_Ex`, `neg_Ex_zero_le`, the sealed `Ex_zero`, `abs_photonK_le`):
+  `Σ_{p ≤ x} 2 log p/(√p − 1) − k(0) − 4|c| sinh(log x / 2) ≤ Σ |dⱼ|`. The far cosines pay whatever of the primes'
+  coherent sum the photon profile does not cover.
+
+## 4. Next steps this opens, with what each needs
+
+* **Slackness against the null-window door.** `slack` is for a smooth window. The null-window route's object is an `L²`
+  null vector at a critical level (`IsNullVector n y* g*`: even, supported in `[−log y*/2, log y*/2]`, `∫ g*² = 1`,
+  `weilForm n g* = 0`, an `L²` limit of pole-free windows `f_j` with `weilForm n (f_j) → 0`), and the door
+  `riemannHypothesis_of_no_null_vector` asks that none exists. **[reading]**, by hand, not in Lean: a far completion for
+  the fixed form `W_n` at window level `y*` with a bounded `F` excludes the null vector: `∫ f̂_j² (Ex n + F) = π W_n(f_j) → 0`,
+  `f̂_j → ĝ*` uniformly (Cauchy–Schwarz on the support), Fatou gives `ĝ*² (Ex n + F) = 0` almost everywhere, the lift is
+  positive at large `τ` (`Ex n τ` grows like `log τ`, `F` bounded), `ĝ*` is analytic, so `ĝ* = 0` and `g* = 0`, against
+  `∫ g*² = 1`. That would be a door from far completions at the critical pairs only. Needed in Lean and not found in the
+  record: analyticity of the cosine transform of a compactly supported `L²` function with the identity theorem on the
+  line; injectivity of the cosine transform on even `L²` functions of compact support; the two-level form (`W_n` on
+  windows of level `y*`, `n ≤ y* ≤ n + 1`) written with `Ex n`; the lower bound `Ex n τ → ∞`. The sealed `fatou_real`
+  (`Vendor/Nov08/NullWindow.lean`) covers Fatou.
+* **Duality.** The paper leaves open whether its program and the numerical one have the same value (section 2.6). Here:
+  does `PFLevel x` give a far completion at level `x`? By the step above a bounded far completion gives strict
+  positivity, so the question is about levels where the form is positive with no null vector. Not tested.
+* **The paper's second step.** Theorem 3 (a bound on every functional from analyticity in a strip) has no counterpart
+  here. Its counterpart would bound what far completions can do: a statement about the method, like `LIVE_PROOF.md` §8.
+* **Theorem 7** (zeros of near-optimal functionals follow one law, by compactness of subharmonic profiles) has the shape
+  of the open input `hconv` of the Connes–van Suijlekom row (ground states' transforms converge to `Ξ`), but it gives a
+  density of zeros, not convergence of functions. **[reading]**, not tested.
+
+## 5. The paper in Lean: what is converted, what is not
+
+**Converted (`Paper.lean`, each theorem's docstring names its place in the paper):**
+
+| paper | `RH.Bootstrap.Paper` |
+|---|---|
+| Theorem 1, constants: `sinh πx₁* = 1`, `cosh πx₁* = √2`, `1/Λ_V = 1/12 + x₁*²/3`, `6 < Λ_V < 12` | `sinh_pi_xStar`, `cosh_pi_xStar`, `inv_lamV`, `six_lt_lamV`, `lamV_lt_twelve` (with `arsinh_one_pos`, `arsinh_one_lt_one`, `xStar_pos`) |
+| (2.4) the crossing kernel; `Ξ₁ = 0`; `Ξ_{1/β} = −βΞ_β`; `∂_βΞ_β` at `1` is `(1 − 4πt)e^{−2πt}` (section 2.2) | `Xi`, `Xi_one`, `Xi_inv`, `hasDerivAt_Xi_one` |
+| section 2.2, the bound from the sum rule | `gap_of_feasible` |
+| section 2.4, no bound below the threshold (Friedan–Keller), given (2.15) | `no_bound_below_threshold` |
+| (2.16) half-mass, abstract | `half_mass` |
+| Theorem 4 from Theorem 3 (section 6.1), abstract | `optimality_of_concentration` |
+| (2.13), Lemma B.2(a): coefficients of the Cardy weight | `cardy_coeff_nonneg`, `cardy_coeff_low`, `cardy_v2` |
+| (3.6) the sheet map is an involution; `tanh(w + iπ/2) = 1/tanh w` (for (3.11)) | `sheetMap`, `sheetMap_involutive`, `tanh_add_half_pi_I` |
+| (6.20) the antiderivative and the value of the key identity; Lemma 6.5(c) `U = 0` on the edges; `p(i/2) = x₁*`; the curve `sinh πb = i sinh πp` on the imaginary axis | `hasDerivAt_arcsin_mul_arsinh`, `key_identity_value`, `U_edge_zero`, `p_vacuum`, `curve_imag_axis` |
+| Lemma 6.7, the deficit integrand is positive inside the tip; (6.26) `κ₀λ₀ > 8` | `deficit_integrand_pos`, `kappa_lambda_gt_eight` |
+| section 8.2, the variable `ϖ` of the Laguerre generating function and the Abel modulus (8.8) | `varpi`, `varpi_inv`, `one_sub_varpi`, `half_add_varpi`, `varpi_cayley` |
+| Lemma B.3, the arithmetic | `lemma_B3_arith` |
+
+**Elementary and not converted yet:** the change of variables `(ρ, w)` of (3.9)–(3.10) and the general solution (3.11);
+the Curie–Weiss threshold of Result H1; the values of `p` on the real axis and the slits (they need the complex
+`arcsinh`, which Mathlib does not have under that name); the integral forms (6.18), (6.21)–(6.24) (improper integrals
+with a square-root singularity); Theorem 1 from Theorems 4 and 5 as a limit; the numerical constants that need a bound
+on `arcsinh 1` to several digits (`x₁* = 0.2805…`, `Λ_V = 9.1266…`, `0.44`, Lemma 6.2's `11.9`); the comb identities of
+section 7 (Lemma 7.3) and appendix D.
+
+**Not converted, and not provable at the pin as they stand:**
+* Statable, with classical facts as named hypotheses: the Bessel kernel `K_α`, the weight `V` and Lemmas B.1, B.2, B.4;
+  the class of functionals with its Hankel transform; the Laguerre functions and the Abel kernel of section 8. Whether
+  Mathlib at the pin has Bessel functions was not checked.
+* Not at the pin without building theory first: the potential theory of section 6 and appendix C (subharmonic functions,
+  harmonic measure, Poisson–Jensen), hence Proposition 6.4, Theorems 3 and 7; the steepest descent and the comb of
+  section 7 and appendices D–G; the interval-arithmetic inequalities of appendix H; the obstacle problem of appendix A.
