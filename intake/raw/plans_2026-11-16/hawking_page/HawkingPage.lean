@@ -1,0 +1,382 @@
+/-
+Intake (not built). Source: hexagon:2611.00175v1, "The Hawking–Page transition at weak coupling"
+(https://hexagonmath.org/2611.00175v1; N = 4 super Yang–Mills on S³), read against the fold rungs of
+`RH.KerrComplexTime` (`Vendor/Whole/Nov07/KerrComplexTime.lean`), the arch kernel and the D4 / E8 spectra.
+Notes: `NOTES.md` in this folder.
+-/
+import Mathlib
+import Vendor.Whole.Nov07.KerrComplexTime
+import Definitions.Def_RH_Triangle_HornWick
+import Theorems.Thm_RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta
+import Theorems.Thm_RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
+
+namespace RH.HawkingPage
+
+open Real
+
+/-! ## The free theory on S³ (paper §2) -/
+
+/-- The single-letter partition function of `N = 4` super Yang–Mills on `S³` in `y = √x = e^{−β/2}` (paper eq. 9). -/
+noncomputable def z (y : ℝ) : ℝ := 2 * y ^ 2 * (3 - y) / (1 - y) ^ 3
+
+/-- The free Hagedorn value `y_H = 2 − √3` (paper eqs. 14, 15). -/
+noncomputable def yH : ℝ := 2 - Real.sqrt 3
+
+lemma sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+
+lemma sqrt3_gt : (1.7 : ℝ) < Real.sqrt 3 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
+
+lemma sqrt3_lt : Real.sqrt 3 < 1.8 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
+
+lemma yH_pos : 0 < yH := by unfold yH; linarith [sqrt3_lt]
+
+lemma yH_lt_one : yH < 1 := by unfold yH; linarith [sqrt3_gt]
+
+/-- `y_H` is the root in `(0, 1)` of `y² − 4y + 1` (paper eq. 14). -/
+lemma yH_quad : yH ^ 2 - 4 * yH + 1 = 0 := by unfold yH; nlinarith [sqrt3_sq]
+
+/-- `z(y_H) = 1`: the Hagedorn point of the free theory (paper eq. 14). -/
+theorem z_yH : z yH = 1 := by
+  have h1 : (1 - yH) ≠ 0 := by linarith [yH_lt_one]
+  unfold z; rw [div_eq_one_iff_eq (pow_ne_zero 3 h1)]
+  have h2 : yH ^ 2 = 4 * yH - 1 := by linarith [yH_quad]
+  have h3 : yH ^ 3 = 15 * yH - 4 := by rw [pow_succ, h2]; nlinarith
+  nlinarith
+
+/-- `dz/dy = 12y/(1 − y)⁴`. -/
+theorem z_hasDerivAt (y : ℝ) (hy : y ≠ 1) : HasDerivAt z (12 * y / (1 - y) ^ 4) y := by
+  have h1 : (1 - y) ≠ 0 := sub_ne_zero.mpr (Ne.symm hy)
+  have a : HasDerivAt (fun y : ℝ => y ^ 2) (2 * y) y := by simpa using hasDerivAt_pow 2 y
+  have b : HasDerivAt (fun y : ℝ => 3 - y) (-1) y := by simpa using (hasDerivAt_id y).const_sub 3
+  have c : HasDerivAt (fun y : ℝ => 1 - y) (-1) y := by simpa using (hasDerivAt_id y).const_sub 1
+  have hn : HasDerivAt (fun y : ℝ => 2 * y ^ 2 * (3 - y)) (2 * (2 * y) * (3 - y) + 2 * y ^ 2 * (-1)) y :=
+    (a.const_mul 2).mul b
+  have hd : HasDerivAt (fun y : ℝ => (1 - y) ^ 3) (3 * (1 - y) ^ 2 * (-1)) y :=
+    (c.pow 3).congr_deriv (by norm_num)
+  have key : HasDerivAt (fun y : ℝ => 2 * y ^ 2 * (3 - y) / (1 - y) ^ 3) _ y := hn.div hd (pow_ne_zero 3 h1)
+  unfold z
+  exact key.congr_deriv (by field_simp; ring)
+
+/-- `x z′(x) = (y/2) dz/dy = 3/2` at the Hagedorn point (paper, below eq. 24). -/
+theorem slope_yH : yH / 2 * (12 * yH / (1 - yH) ^ 4) = 3 / 2 := by
+  have h1 : (1 - yH) ≠ 0 := by linarith [yH_lt_one]
+  have hq : (1 - yH) ^ 2 = 2 * yH := by nlinarith [yH_quad]
+  rw [show (1 - yH) ^ 4 = ((1 - yH) ^ 2) ^ 2 by ring, hq]
+  have : yH ≠ 0 := yH_pos.ne'
+  field_simp; ring
+
+/-- `d₁(x_H) = 3/2` (paper eqs. 36, 37): the logarithm's coefficient is the square of the Hagedorn polynomial. -/
+theorem d1_yH :
+    2 * (1 + yH) ^ 2 / (1 - yH) ^ 6 *
+      (-(1 - 4 * yH + yH ^ 2) ^ 2 * Real.log (1 - yH ^ 2) - yH ^ 2 * (1 - 8 * yH + 2 * yH ^ 2)) = 3 / 2 := by
+  have h0 : 1 - 4 * yH + yH ^ 2 = 0 := by linarith [yH_quad]
+  have hq : (1 - yH) ^ 2 = 2 * yH := by nlinarith [yH_quad]
+  have hp : (1 + yH) ^ 2 = 6 * yH := by nlinarith [yH_quad]
+  have h8 : 1 - 8 * yH + 2 * yH ^ 2 = -1 := by nlinarith [yH_quad]
+  rw [h0, h8, hp, show (1 - yH) ^ 6 = ((1 - yH) ^ 2) ^ 3 by ring, hq]
+  have : yH ≠ 0 := yH_pos.ne'
+  field_simp; ring
+
+/-! ## The gap and the three saddles (paper §3) -/
+
+/-- The one-mode density `1 + 2u cos θ` is non-negative iff `|u| ≤ ½` (paper eq. 16). -/
+theorem density_nonneg_iff (u : ℝ) : (∀ θ : ℝ, 0 ≤ 1 + 2 * u * Real.cos θ) ↔ |u| ≤ 1 / 2 := by
+  constructor
+  · intro h
+    have h0 := h 0
+    have hpi := h Real.pi
+    simp at h0 hpi
+    rw [abs_le]; constructor <;> linarith
+  · intro h θ
+    rw [abs_le] at h
+    have hc := Real.neg_one_le_cos θ
+    have hc' := Real.cos_le_one θ
+    nlinarith [h.1, h.2]
+
+/-- The two branches of the Gross–Witten–Wadia potential (paper eq. 19) agree at `u = ½` in value, first and second
+derivative; the gapped branch's third derivative there is `8`, so `V − u² = (4/3)ε³` to leading order (paper eq. 20). -/
+theorem gww_join :
+    ((1 : ℝ) / 2) ^ 2 = 1 / 4 - 1 / 2 * Real.log (2 * (1 - 1 / 2)) ∧
+    HasDerivAt (fun u : ℝ => 1 / 4 - 1 / 2 * Real.log (2 * (1 - u))) (2 * (1 / 2 : ℝ)) (1 / 2) ∧
+    HasDerivAt (fun u : ℝ => 1 / (2 * (1 - u))) (2 : ℝ) (1 / 2) ∧
+    HasDerivAt (fun u : ℝ => 1 / (2 * (1 - u) ^ 2)) (8 : ℝ) (1 / 2) := by
+  have c : HasDerivAt (fun u : ℝ => 1 - u) (-1) (1 / 2) := by simpa using (hasDerivAt_id (1 / 2 : ℝ)).const_sub 1
+  have h : HasDerivAt (fun u : ℝ => 2 * (1 - u)) (2 * (-1)) (1 / 2) := c.const_mul 2
+  have h2 : HasDerivAt (fun u : ℝ => 2 * (1 - u) ^ 2) (2 * (2 * (1 - 1 / 2) * (-1))) (1 / 2) :=
+    ((c.pow 2).congr_deriv (by norm_num)).const_mul 2
+  refine ⟨by norm_num, ?_, ?_, ?_⟩
+  · have k : HasDerivAt (fun u : ℝ => 1 / 4 - 1 / 2 * Real.log (2 * (1 - u))) _ (1 / 2) :=
+      ((h.log (by norm_num)).const_mul (1 / 2)).const_sub (1 / 4)
+    exact k.congr_deriv (by norm_num)
+  · have k : HasDerivAt (fun u : ℝ => 1 / (2 * (1 - u))) _ (1 / 2) :=
+      (hasDerivAt_const (1 / 2 : ℝ) (1 : ℝ)).div h (by norm_num)
+    exact k.congr_deriv (by norm_num)
+  · have k : HasDerivAt (fun u : ℝ => 1 / (2 * (1 - u) ^ 2)) _ (1 / 2) :=
+      (hasDerivAt_const (1 / 2 : ℝ) (1 : ℝ)).div h2 (by norm_num)
+    exact k.congr_deriv (by norm_num)
+
+/-- With `b < 0` (`B = |b|`): the barrier top `u_s² = m/(2B)` (the small black hole, paper eq. 22) lies below the gap
+`u = ½` iff `m < B/2`, and the value `¼m − B/16` of the action at the new minimum (the large black hole) changes sign
+at `m = B/4` (paper table 2). -/
+theorem landau_thresholds (m B : ℝ) (hB : 0 < B) :
+    (m / (2 * B) < (1 / 2 : ℝ) ^ 2 ↔ m < B / 2) ∧ (m / 4 - B / 16 < 0 ↔ m < B / 4) := by
+  refine ⟨?_, ?_⟩
+  · rw [div_lt_iff₀ (by positivity)]; constructor <;> intro h <;> nlinarith
+  · constructor <;> intro h <;> linarith
+
+/-! ## The rung dictionary: temperature is the touching angle -/
+
+/-- The Boltzmann variable of fold rung `D`: `y_D = (√(D−1) − 1)/(√(D−1) + 1)`. -/
+noncomputable def yRung (D : ℝ) : ℝ := (Real.sqrt (D - 1) - 1) / (Real.sqrt (D - 1) + 1)
+
+lemma one_lt_sqrt {D : ℝ} (hD : 2 < D) : 1 < Real.sqrt (D - 1) :=
+  (Real.lt_sqrt (by norm_num)).mpr (by norm_num; linarith)
+
+/-- `y_D = tanh(touch_D / 2)`, where `touch_D = ½ log(D − 1) = ½ log(r₊/r₋)` is the imaginary angle at which the rung's
+two ergospheres touch (`RH.KerrComplexTime.foldKerr_touch`). -/
+theorem yRung_eq_tanh_touch {D : ℝ} (hD : 2 < D) :
+    yRung D = Real.tanh (Real.log (RH.KerrComplexTime.rp (D / 4) (Real.sqrt (D - 1) / 2) /
+      RH.KerrComplexTime.rm (D / 4) (Real.sqrt (D - 1) / 2)) / 2 / 2) := by
+  rw [RH.KerrComplexTime.foldKerr_touch hD]
+  set e := Real.exp (Real.log (D - 1) / 2 / 2) with he
+  have hepos : 0 < e := Real.exp_pos _
+  have h4 : e ^ 4 = D - 1 := by
+    rw [he, ← Real.exp_nat_mul]; push_cast
+    rw [show (4 : ℝ) * (Real.log (D - 1) / 2 / 2) = Real.log (D - 1) by ring, Real.exp_log (by linarith)]
+  have hs : Real.sqrt (D - 1) = e ^ 2 := by
+    rw [← h4, show e ^ 4 = (e ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg e)]
+  rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq, Real.exp_neg, ← he]
+  unfold yRung; rw [hs]
+  have : e ≠ 0 := hepos.ne'
+  field_simp
+
+/-- `y_D + 1/y_D = 2/κ₋(D) = 2D/(D − 2)`, i.e. `sech(β_D/2) = κ₋(D)`: the inner horizon's surface gravity is the
+hyperbolic secant of half the inverse temperature. -/
+theorem yRung_add_inv {D : ℝ} (hD : 2 < D) :
+    yRung D + (yRung D)⁻¹ = 2 / RH.KerrComplexTime.km (D / 4) (Real.sqrt (D - 1) / 2) := by
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  have ht := one_lt_sqrt hD
+  rw [(RH.KerrComplexTime.foldKerr_kappa hD).1]
+  unfold yRung
+  have a1 : Real.sqrt (D - 1) - 1 ≠ 0 := by linarith
+  have a2 : Real.sqrt (D - 1) + 1 ≠ 0 := by linarith
+  have a3 : D - 2 ≠ 0 := by linarith
+  have a4 : D ≠ 0 := by linarith
+  rw [inv_div]; field_simp; nlinarith [hs]
+
+/-- The photon rung `D = 4` sits at the free Hagedorn point of the theory on `S³`. -/
+theorem yRung_four : yRung 4 = yH := by
+  unfold yRung yH
+  rw [show (4 : ℝ) - 1 = 3 by norm_num, div_eq_iff (by linarith [sqrt3_gt])]
+  nlinarith [sqrt3_sq]
+
+/-- `((1 + y_H)/(1 − y_H))² = κ₋/κ₊` of the photon rung (`= D − 1 = 3`). -/
+theorem hagedorn_eq_rung_ratio :
+    ((1 + yH) / (1 - yH)) ^ 2 = RH.KerrComplexTime.km (4 / 4) (Real.sqrt (4 - 1) / 2) /
+      RH.KerrComplexTime.kp (4 / 4) (Real.sqrt (4 - 1) / 2) := by
+  rw [RH.KerrComplexTime.foldKerr_ratio (D := 4) (by norm_num)]
+  have hq : (1 - yH) ^ 2 = 2 * yH := by nlinarith [yH_quad]
+  have hp : (1 + yH) ^ 2 = 6 * yH := by nlinarith [yH_quad]
+  rw [div_pow, hp, hq]
+  have : yH ≠ 0 := yH_pos.ne'
+  field_simp; norm_num
+
+/-- **The mass of the Polyakov loop on rung `D`**: `m₁² = 1 − z(y_D) = √(D − 1)·(4 − D)/2`. With the corner line
+`Re w = σ = D/4` this is `2√(4σ − 1)(1 − σ)`: it is `1` at the critical line `σ = ½` (zero temperature, the extremal
+rung) and vanishes exactly at `σ = 1`, the line of the pole. -/
+theorem polyakovMass_rung {D : ℝ} (hD : 2 < D) :
+    1 - z (yRung D) = Real.sqrt (D - 1) * (4 - D) / 2 := by
+  obtain ⟨t, ht, hs, hdef⟩ : ∃ t : ℝ, 1 < t ∧ t ^ 2 = D - 1 ∧ Real.sqrt (D - 1) = t :=
+    ⟨_, one_lt_sqrt hD, Real.sq_sqrt (by linarith), rfl⟩
+  unfold z yRung; rw [hdef]
+  have hD' : D = t ^ 2 + 1 := by linarith
+  rw [hD']
+  have a2 : t + 1 ≠ 0 := by linarith
+  have e : 1 - (t - 1) / (t + 1) = 2 / (t + 1) := by field_simp; ring
+  have e3 : 3 - (t - 1) / (t + 1) = (2 * t + 4) / (t + 1) := by field_simp; ring
+  rw [e, e3]; field_simp; ring
+
+/-- **Confined iff no hotter than the photon rung**: `z(y_D) ≤ 1` iff `D ≤ 4`. -/
+theorem confined_iff {D : ℝ} (hD : 2 < D) : z (yRung D) ≤ 1 ↔ D ≤ 4 := by
+  have h := polyakovMass_rung hD
+  have ht : 0 < Real.sqrt (D - 1) := lt_trans one_pos (one_lt_sqrt hD)
+  constructor
+  · intro hz
+    by_contra h4
+    have : Real.sqrt (D - 1) * (4 - D) < 0 := mul_neg_of_pos_of_neg ht (by linarith)
+    linarith
+  · intro h4
+    have : 0 ≤ Real.sqrt (D - 1) * (4 - D) := mul_nonneg ht.le (by linarith)
+    linarith
+
+/-- The Hagedorn point is the photon rung and no other: `z(y_D) = 1` iff `D = 4`. -/
+theorem hagedorn_iff_photon_rung {D : ℝ} (hD : 2 < D) : z (yRung D) = 1 ↔ D = 4 := by
+  have h := polyakovMass_rung hD
+  have ht : 0 < Real.sqrt (D - 1) := lt_trans one_pos (one_lt_sqrt hD)
+  constructor
+  · intro hz
+    have h0 : Real.sqrt (D - 1) * (4 - D) = 0 := by linarith
+    rcases mul_eq_zero.mp h0 with h1 | h1
+    · exact absurd h1 ht.ne'
+    · linarith
+  · intro h4
+    subst h4
+    rw [show (4 : ℝ) - 4 = 0 by norm_num, mul_zero, zero_div] at h
+    linarith
+
+/-- The confined phase in the rung's own temperature: `z(y_D) ≤ 1` iff the inner-horizon temperature `κ₋/(2π)` is at
+most the photon rung's. -/
+theorem confined_iff_temp {D : ℝ} (hD : 2 < D) :
+    z (yRung D) ≤ 1 ↔
+      RH.KerrComplexTime.km (D / 4) (Real.sqrt (D - 1) / 2) / (2 * Real.pi) ≤
+        RH.KerrComplexTime.km (4 / 4) (Real.sqrt (4 - 1) / 2) / (2 * Real.pi) :=
+  (confined_iff hD).trans (RH.KerrComplexTime.foldKerr_temp_le_photon_iff hD).symm
+
+/-! ## The door -/
+
+/-- **RH from the confined phase**: if every fold rung in the confined phase of the theory on `S³` (`z(y_D) ≤ 1`:
+the Polyakov loop's mass is non-negative) has no zero of `rungM D` on its corner line, then RH. -/
+theorem riemannHypothesis_of_confined_rungs
+    (h : ∀ D : ℝ, 2 < D → z (yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D) : RiemannHypothesis :=
+  RH.KerrComplexTime.rh_iff_corner.mpr fun D h2 h4 => h D h2 ((confined_iff h2).mpr h4)
+
+/-- **RH is the confined phase**: RH iff every confined rung is definite. The deconfined rungs (`D > 4`) are not in
+the statement; among them the lattice rungs `8k` are definite and `8n + 12` are not (`RH.KerrComplexTime.lattice_rungs`). -/
+theorem rh_iff_confined_rungs :
+    RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → z (yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D :=
+  ⟨fun hRH D h2 hz => RH.KerrComplexTime.rh_iff_corner.mp hRH D h2 ((confined_iff h2).mp hz),
+    riemannHypothesis_of_confined_rungs⟩
+
+/-! ## The operator -/
+
+/-- The free dilatation operator `D₀` has `2(k² − 1)` letters at energy `k/2`; termwise form of its spectral zeta. -/
+lemma letter_term (s : ℂ) (hs0 : s ≠ 0) (hs2 : s - 2 ≠ 0) (k : ℕ) :
+    (2 * ((k : ℂ) ^ 2 - 1)) * (1 / ((k : ℂ) / 2) ^ s) = 2 ^ (s + 1) * (1 / (k : ℂ) ^ (s - 2) - 1 / (k : ℂ) ^ s) := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp [Complex.zero_cpow hs0, Complex.zero_cpow hs2]
+  · have hk0 : (k : ℂ) ≠ 0 := by exact_mod_cast hk.ne'
+    have e1 : ((k : ℂ) / 2) ^ s = (k : ℂ) ^ s / 2 ^ s := by
+      have := Complex.div_cpow_ofReal_nonneg (a := (k : ℝ)) (b := 2) (by positivity) (by norm_num) s
+      simpa using this
+    have e2 : (k : ℂ) ^ (s - 2) = (k : ℂ) ^ s / (k : ℂ) ^ 2 := by
+      rw [Complex.cpow_sub _ _ hk0]; norm_num
+    have e3 : (2 : ℂ) ^ (s + 1) = 2 ^ s * 2 := by rw [Complex.cpow_add _ _ (by norm_num)]; simp
+    have hks : (k : ℂ) ^ s ≠ 0 := by simp [Complex.cpow_eq_zero_iff, hk0]
+    have h2s : (2 : ℂ) ^ s ≠ 0 := by simp [Complex.cpow_eq_zero_iff]
+    rw [e1, e2, e3]; field_simp
+
+/-- **The spectral zeta of the free operator on the letters of `S³`**: `Tr D₀^{−s} = 2^{s+1}(ζ(s − 2) − ζ(s))`. -/
+theorem letters_dirichlet (s : ℂ) (hs : 3 < s.re) :
+    ∑' k : ℕ, (2 * ((k : ℂ) ^ 2 - 1)) * (1 / ((k : ℂ) / 2) ^ s)
+      = 2 ^ (s + 1) * (riemannZeta (s - 2) - riemannZeta s) := by
+  have h1 : 1 < (s - 2).re := by simp; linarith
+  have h0 : 1 < s.re := by linarith
+  have hs0 : s ≠ 0 := by intro h; rw [h] at hs; simp at hs; linarith
+  have hs2 : s - 2 ≠ 0 := by intro h; rw [h] at h1; simp at h1; linarith
+  rw [zeta_eq_tsum_one_div_nat_cpow h1, zeta_eq_tsum_one_div_nat_cpow h0,
+    ← (Complex.summable_one_div_nat_cpow.mpr h1).tsum_sub (Complex.summable_one_div_nat_cpow.mpr h0), ← tsum_mul_left]
+  exact tsum_congr fun k => letter_term s hs0 hs2 k
+
+/-- An alternating sum is twice its even part less the whole. -/
+lemma tsum_alternating_general (f : ℕ → ℂ) (hf : Summable f) :
+    ∑' k : ℕ, (-1 : ℂ) ^ k * f k = 2 * ∑' k : ℕ, f (2 * k) - ∑' k : ℕ, f k := by
+  have hg : Summable (fun k : ℕ => (-1 : ℂ) ^ k * f k) := by
+    refine Summable.of_norm ?_
+    simpa using hf.norm
+  have i2 : Function.Injective (fun k : ℕ => 2 * k) := fun a b h => by simp only at h; omega
+  have i3 : Function.Injective (fun k : ℕ => 2 * k + 1) := fun a b h => by simp only at h; omega
+  have s1 := tsum_even_add_odd (f := f) (hf.comp_injective i2) (hf.comp_injective i3)
+  have s2 := tsum_even_add_odd (f := fun k : ℕ => (-1 : ℂ) ^ k * f k) (hg.comp_injective i2) (hg.comp_injective i3)
+  have ee : ∀ k : ℕ, (-1 : ℂ) ^ (2 * k) * f (2 * k) = f (2 * k) := fun k => by
+    rw [Even.neg_one_pow (even_two_mul k), one_mul]
+  have eo : ∀ k : ℕ, (-1 : ℂ) ^ (2 * k + 1) * f (2 * k + 1) = -f (2 * k + 1) := fun k => by
+    rw [Odd.neg_one_pow (odd_two_mul_add_one k), neg_one_mul]
+  simp only [ee, eo, tsum_neg] at s2
+  linear_combination -s2 - s1
+
+/-- The alternating zeta: `Σ (−1)^k k^{−p} = (2^{1−p} − 1) ζ(p)` for `Re p > 1`. -/
+lemma tsum_alternating (p : ℂ) (hp : 1 < p.re) :
+    ∑' k : ℕ, (-1 : ℂ) ^ k * (1 / (k : ℂ) ^ p) = (2 ^ (1 - p) - 1) * riemannZeta p := by
+  have hf : Summable (fun k : ℕ => 1 / (k : ℂ) ^ p) := Complex.summable_one_div_nat_cpow.mpr hp
+  have key := tsum_alternating_general _ hf
+  have he : ∑' k : ℕ, 1 / ((2 * k : ℕ) : ℂ) ^ p = 2 ^ (-p) * ∑' k : ℕ, 1 / (k : ℂ) ^ p := by
+    rw [← tsum_mul_left]
+    refine tsum_congr fun k => ?_
+    have := Complex.mul_cpow_ofReal_nonneg (a := 2) (b := (k : ℝ)) (by norm_num) (by positivity) p
+    push_cast at this
+    rw [Nat.cast_mul, Nat.cast_ofNat, this, Complex.cpow_neg, one_div, mul_inv, one_div]
+  have e2 : (2 : ℂ) ^ (1 - p) = 2 * 2 ^ (-p) := by
+    rw [sub_eq_add_neg, Complex.cpow_add _ _ (by norm_num)]; simp
+  rw [key, he, zeta_eq_tsum_one_div_nat_cpow hp, e2]; ring
+
+/-- **The twisted spectral zeta**: with the fermion sign `(−1)^k` (integer energies `+`, half-integer `−`; what the
+second winding `u₂` sees), each zeta picks up its factor at the prime 2:
+`Str D₀^{−s} = 2^{s+1}((1 − 2^{1−s}) ζ(s) − (1 − 2^{3−s}) ζ(s − 2))`. The untwisted sum (`letters_dirichlet`) has none. -/
+theorem letters_dirichlet_twisted (s : ℂ) (hs : 3 < s.re) :
+    ∑' k : ℕ, (-1 : ℂ) ^ k * ((2 * ((k : ℂ) ^ 2 - 1)) * (1 / ((k : ℂ) / 2) ^ s))
+      = 2 ^ (s + 1) * ((1 - 2 ^ (1 - s)) * riemannZeta s - (1 - 2 ^ (3 - s)) * riemannZeta (s - 2)) := by
+  have h1 : 1 < (s - 2).re := by simp; linarith
+  have h0 : 1 < s.re := by linarith
+  have hs0 : s ≠ 0 := by intro h; rw [h] at hs; simp at hs; linarith
+  have hs2 : s - 2 ≠ 0 := by intro h; rw [h] at h1; simp at h1; linarith
+  have t1 := tsum_alternating (s - 2) h1
+  have t0 := tsum_alternating s h0
+  have hg1 : Summable (fun k : ℕ => (-1 : ℂ) ^ k * (1 / (k : ℂ) ^ (s - 2))) :=
+    Summable.of_norm_bounded (Complex.summable_one_div_nat_cpow.mpr h1).norm (fun k => by simp)
+  have hg0 : Summable (fun k : ℕ => (-1 : ℂ) ^ k * (1 / (k : ℂ) ^ s)) :=
+    Summable.of_norm_bounded (Complex.summable_one_div_nat_cpow.mpr h0).norm (fun k => by simp)
+  have key : ∑' k : ℕ, (-1 : ℂ) ^ k * ((2 * ((k : ℂ) ^ 2 - 1)) * (1 / ((k : ℂ) / 2) ^ s))
+      = 2 ^ (s + 1) * (∑' k : ℕ, (-1 : ℂ) ^ k * (1 / (k : ℂ) ^ (s - 2)) - ∑' k : ℕ, (-1 : ℂ) ^ k * (1 / (k : ℂ) ^ s)) := by
+    rw [← hg1.tsum_sub hg0, ← tsum_mul_left]
+    refine tsum_congr fun k => ?_
+    rw [letter_term s hs0 hs2 k]; ring
+  rw [key, t1, t0, show (1 : ℂ) - (s - 2) = 3 - s by ring]; ring
+
+/-- The harmonic numbers are the digamma function: `ψ(j + 1) = h(j) − γ`. -/
+theorem digamma_nat_add_one (j : ℕ) :
+    Complex.digamma ((j : ℂ) + 1) = ((harmonic j : ℚ) : ℂ) - Real.eulerMascheroniConstant := by
+  induction j with
+  | zero => simp [Complex.digamma_one]
+  | succ j ih =>
+    have hs : ∀ m : ℕ, (j : ℂ) + 1 ≠ -(m : ℂ) := by
+      intro m h
+      have h' : ((j + 1 + m : ℕ) : ℂ) = 0 := by push_cast; linear_combination h
+      exact absurd (Nat.cast_eq_zero.mp h') (by omega)
+    rw [show ((j + 1 : ℕ) : ℂ) + 1 = ((j : ℂ) + 1) + 1 by push_cast; ring,
+      Complex.digamma_apply_add_one _ hs, ih, harmonic_succ]
+    push_cast; ring
+
+/-- The eigenvalue `2h(j)` of the complete one-loop dilatation operator on the two-letter module `V_j`
+(paper eq. 32), continued in the spin `j`: `2(ψ(j + 1) + γ)`. -/
+noncomputable def oneLoop (j : ℂ) : ℂ := 2 * (Complex.digamma (j + 1) + Real.eulerMascheroniConstant)
+
+/-- At integer spin it is the paper's `2h(j)`. -/
+theorem oneLoop_nat (j : ℕ) : oneLoop j = 2 * ((harmonic j : ℚ) : ℂ) := by
+  unfold oneLoop; rw [digamma_nat_add_one]; ring
+
+/-- **The archimedean kernel is the one-loop operator at complex spin**: `k(τ) = Re ψ(¼ + iτ/2) − log π` is half the
+one-loop eigenvalue at `j = −¾ + iτ/2`, less `γ + log π`. -/
+theorem archKernel_eq_oneLoop (τ : ℝ) :
+    RH.HornWick.Arch.archKernel τ =
+      (oneLoop (-3 / 4 + (τ : ℂ) / 2 * Complex.I)).re / 2 - Real.eulerMascheroniConstant - Real.log Real.pi := by
+  unfold RH.HornWick.Arch.archKernel oneLoop
+  rw [show (-3 / 4 + (τ : ℂ) / 2 * Complex.I + 1) = 1 / 4 + (τ : ℂ) / 2 * Complex.I by ring]
+  simp [Complex.mul_re]
+
+/-! ## The twist: D4 carries the factor at 2, E8 does not -/
+
+/-- Off the zeros of the two zetas, the zeros of the `ℤ⁴` spectrum are exactly the twist family `4^{1−s/2} = 1`. -/
+theorem d4_twist_zeros {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 4) (h2 : s ≠ 2)
+    (ha : riemannZeta (s / 2) ≠ 0) (hb : riemannZeta (s / 2 - 1) ≠ 0) :
+    mellin (fun u => ((RH.DLadder.Four.P4reg u : ℝ) : ℂ)) s = 0 ↔ (4 : ℂ) ^ (1 - s / 2) = 1 := by
+  rw [RH.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta h0 h1 h2]
+  simp [ha, hb]
+
+/-- Off the zeros of its two zetas the `E₈` spectrum has no zero: the twist family is gone. -/
+theorem e8_no_twist {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 8) (h2 : s ≠ 2)
+    (ha : riemannZeta (s / 2) ≠ 0) (hb : riemannZeta (s / 2 - 3) ≠ 0) :
+    mellin (fun u => ((RH.E8Absorption.P8reg u : ℝ) : ℂ)) s ≠ 0 := by
+  rw [Ne, RH.DLadder.mellin_P8reg_eq_zero_iff_zeta h0 h1 h2]
+  simp [ha, hb]
+
+end RH.HawkingPage
