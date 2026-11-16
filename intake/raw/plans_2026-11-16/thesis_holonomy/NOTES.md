@@ -3,12 +3,15 @@
 Tom: "look in the new physics repo and the commits the other agent has been doing on the thesis final on the same
 material", then "find other angles for the RH proof".
 
-Tags: **[Lean]** = a theorem of `HorizonWindow.lean` in this folder (name given), **[sealed]** = a statement in the build,
+Tags: **[Lean]** = a theorem of `HorizonWindow.lean` or `BrandtSeries.lean` in this folder (name given), **[sealed]** = a statement in the build,
 **[thesis]** = stated in the other repository's chapter with its own tag there, **[by hand]** = worked here, not in Lean,
 **[reading]** = an interpretation, not tested.
 
 `HorizonWindow.lean`: namespace `RH.HorizonWindow`, 10 theorems, no `sorry`, standard axioms (`lake env lean`, every
 theorem's axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov16.HawkingPage`.
+
+`BrandtSeries.lean` (Tom: "Brandt series"): namespace `RH.BrandtSeries`, 21 theorems, same checks; §2 (B). It imports
+the sealed `Vendor.Whole.Nov12.CertTowerGap` and the frozen tower and rung statements.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -106,7 +109,7 @@ Hawking, Ramanujan, Brandt series, Rankin, 3-4-1 / Mertens, Sato), and what a do
 Door `rh_iff_window_rungs`. Open input unchanged. Its pieces are the gravitational ones (the horizon equation, the two
 temperatures, the exchange of the two black holes), where the sealed doors use the letters.
 
-### (B) All primes at once: the Brandt series — not tested
+### (B) All primes at once: the Brandt series — built (`BrandtSeries.lean`)
 
 **[thesis]** item (xxii), a proposal there. Take as words the isogenies themselves. The open words from curve `i` to
 curve `j` of degree `n` are counted by the Brandt matrix `B(n)`, and
@@ -122,15 +125,66 @@ input the convergence of the Brandt products to `Ξ`, and its row in `dag/STATE.
 unused"), `rh_of_brandt_banach` (sealed; open input `hbanach`). `LIVE_PROOF.md` records
 `BowenLanford.not_tower_of_periodic`: no tower of one-prime determinants reaches `ζ`. The class-number-one case of the
 series is sealed: for the Hurwitz order the matrix is one by one and the count at norm `n` is the sum of the odd
-divisors (`RH.FourD.card_blocks_of_pos`; `RH.DLadder.Four.ZZ4_eq_zeta`; `RH.HawkingPage.rung_four_is_Z4`). There is no
-hit for a Brandt Dirichlet series at a level with more than one class.
+divisors (`RH.FourD.card_blocks_of_pos`; `RH.DLadder.Four.ZZ4_eq_zeta`; `RH.HawkingPage.rung_four_is_Z4`). There was no
+hit for a Brandt Dirichlet series at a level with more than one class. What the record did have, and what the file is
+built on: the frozen structure `RH.BrandtTower p` (`Definitions/Def_RH_BrandtTower_Tower.lean`), which carries a Hecke
+matrix `T n` for every `n` with coprime multiplicativity, the Hecke recursion at primes away from the level, the photon
+law `T n · photon = σ₁(n) · photon` for `n` prime to the level, and the level involution `T p` with
+`T (p m) = T p · T m`; the sealed `RH.BrandtTower.T_level_pow_mul`; and the sealed towers
+`RH.CertTower.tower11`, `tower13`, `tower167`.
 
-Why it is an angle. It is the one object in this material that the one-prime no-go does not cover: every prime is in
-it, and its Eisenstein eigenvalue is a rung function exactly. What a door would be: at a prime level, the rung-4
-function as the mass-weighted row sum of the Epstein zeta functions of one genus (Siegel's identity), the level-`p`
-form of the sealed `ZZ4_eq_zeta`. What it needs that does not exist here: the Brandt matrices `B(n)` at one level for
-every `n` in Lean (the record has `B₂(167)` and the certified levels at the Hecke primes it uses). What it would still
-not give: a statement about rungs below 4, since the quaternary forms sit at `D = 4`.
+What is proved. `BrandtSeries.lean`: namespace `RH.BrandtSeries`, 21 theorems, no `sorry`, standard axioms
+(`lake env lean`, every theorem's axioms printed); intake, not built.
+
+* **[Lean]** `T_photon_all`: for every tower and every `n ≥ 1`, the level's multiples included,
+  `T n · photon = c_p(n) · photon` with `c_p(n)` the sum of the divisors of `n` prime to `p` (`photonCoeff`). The
+  record had this at primes (`T_photon`) and away from the level (the structure's field). Steps: `n = p^e m` with
+  `p ∤ m`; `T (p^e m) = (T p)^e · T m` (sealed); the level involution fixes the photon (`level_pow_photon`); and the
+  divisors of `p^e m` prime to `p` are the divisors of `m` (`photonCoeff_pow_mul`).
+* **[Lean]** `hasSum_term_awayFrom`: for any `q ≥ 1` and `Re s > 2`, the Dirichlet series of `n ↦ n·[q ∤ n]` is
+  `(1 − q^(1−s)) ζ(s − 1)`. This is the step of the sealed `ZZ4_eq_zeta` with 4 replaced by any modulus; `conv_eq`:
+  `c_p = 1 * (n·[p ∤ n])` as a Dirichlet convolution.
+* **[Lean]** `photon_hasSum`: for every tower at level `p` and `Re s > 2`,
+
+      Σ_n n^(−s) · (T n · photon) = ζ(s) (1 − p^(1−s)) ζ(s − 1) · photon.
+
+  The photon is an eigenvector of the Brandt series, every prime in it at once, and the eigenvalue is the same function
+  at every level up to the one factor `1 − p^(1−s)`.
+* **[Lean]** `rowSum_hasSum`: every row of the series sums to that function: for each class `i`,
+  `Σ_n n^(−s) Σ_j T n i j = ζ(s)(1 − p^(1−s)) ζ(s − 1)`.
+* **[Lean]** `eisEigen`, `eisEigen_eq`, `photon_hasSum_rung`: the eigenvalue is `(1 − p^(1−s)) · rungM 4 s`, the rung
+  function of the photon rung times the level's factor. At `p = 2` with one class this is the sealed Hurwitz / `ℤ⁴`
+  identity; here it holds at every prime level and any number of classes.
+* **[Lean]** `hasSum_of_eigen`, `eigen_hasSum`: a simultaneous eigenvector of the `T n` with eigenvalues `a(n)` is an
+  eigenvector of the series with eigenvalue the Dirichlet series of `a`, wherever that converges. So on a cusp vector
+  the series is that vector's `L`-function. No continuation and no bound on `a` is proved; convergence is a hypothesis.
+* **[Lean]** `photon_hasSum_tower11`, `photon_hasSum_tower167`: the statement at the sealed towers. Those towers carry
+  the certified Brandt matrix at the prime 2 and the certified involution at the level; at primes `ℓ ∤ 2q` their cusp
+  part is a stand-in (`2√ℓ`), as their own docstring says. The photon statement is exact on them because the photon law
+  is exact; the cusp side of those two towers is not the true one.
+* **[Lean]** `zeta_ne_zero_of_neg`: `ζ` has no zero with `−1 < Re < 0`, from the sealed `rungDefinite_of_gt_four` and
+  `rungDefinite_iff` (the rungs `4 < D < 8`). `levelFactor_zero`: `1 − p^(1−s) = 0` forces `Re s = 1`.
+* **[Lean]** `rh_iff_eisEigen_zeros` (door): for a prime `p`, RH iff every zero of `eisEigen p` with `0 < Re s < 2` has
+  `Re s = ½`, `1` or `3/2`. The three lines are the zeros of `ζ(s)`, of the level's factor, and of `ζ(s − 1)`. It
+  stands on the sealed `RH.FoldOrbits.rh_iff_strip`, `rungDefinite_of_gt_four`, `rungDefinite_iff`.
+
+What it is and is not.
+
+* The strip `0 < Re s < 2` is the strip of the functional equation `s ↔ 2 − s` of a quaternary form; the middle line
+  `Re s = 1` is rung 4's own corner line, where the rung is definite (**[sealed]** `rungDefinite_four`) and where the
+  level puts its own zeros. The zeros of `ζ` sit on the two lines a half to either side. **[reading]**
+* The door's open input is RH: the zeros of `eisEigen p` with `0 < Re s < 1` are the zeros of `ζ(s)`. The other two
+  lines and the emptiness of the rest are proved. It is RH restated on the eigenvalue of the series, with every prime
+  in the object; it does not move the zeros.
+* The series is proved equal to `eisEigen p` for `Re s > 2` only. `eisEigen` is defined on the whole plane through
+  `riemannZeta`; the continuation of the series itself (through the theta function of the genus) is not built.
+* The tower is the frozen abstract structure. Its entries are not shown to be representation numbers of quaternary
+  forms, so "the rung-4 function is the mass-weighted sum of the Epstein zeta functions of one genus" (Siegel) is not
+  proved here; what is proved is the row-sum identity for any tower. **[reading]** for the Epstein form.
+* Nothing here is below rung 4: the quaternary forms sit at `D = 4`.
+* What would make it differ from the one-prime routes: the pairing of the series with a cusp vector (the series is then
+  that vector's `L`-function times a fixed projector, and at a zero of `ζ` the photon part of the series vanishes and
+  only the cusp part is left); and the functional equation through the level involution `T p`. Neither is built.
 
 ### (C) The backtrack family: zeros leaving the circle one at a time — not tested
 
@@ -208,7 +262,9 @@ found level-specific (item (ix)).
 
 ## 4. Not done
 
-* (B), (C), (D), (E) are not in Lean. No run was made; no receipt.
+* (C), (D), (E) are not in Lean. No run was made; no receipt.
+* (B): the continuation of the series, the Epstein form of the entries, the pairing with cusp vectors and the functional
+  equation through the level involution are not built; the sealed towers' cusp side at odd primes is a stand-in.
 * The unread parts of the thesis additions (§0) may hold more; Chapter 12's additions and Chapter 4 §4.5.2d are the
   likeliest.
 * `compute/INDEX.md` and `dag/triage/` were not searched for earlier runs of these ideas.
