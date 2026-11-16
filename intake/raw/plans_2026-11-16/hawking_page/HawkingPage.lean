@@ -10,6 +10,8 @@ import Definitions.Def_RH_Triangle_HornWick
 import Theorems.Thm_RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta
 import Theorems.Thm_RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
 import Theorems.Thm_RH_FoldOrbits_rungDefinite_four
+import Theorems.Thm_RH_Counting_B_rh_iff_floor_ge_flips
+import Theorems.Thm_RH_Counting_B_archKernel_eq_two_thetaDeriv
 
 namespace RH.HawkingPage
 
@@ -403,5 +405,267 @@ theorem e8_no_twist {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 8) (h2 : s ≠ 2)
     mellin (fun u => ((RH.E8Absorption.P8reg u : ℝ) : ℂ)) s ≠ 0 := by
   rw [Ne, RH.DLadder.mellin_P8reg_eq_zero_iff_zeta h0 h1 h2]
   simp [ha, hb]
+
+/-! ## The letter count -/
+
+/-- **The letters of `S³`**: `z(y) = Σ_{k ≥ 2} 2(k² − 1) y^k` (`k = n + 2`; the `k = 1` term is zero): `2(k² − 1)` letters at
+energy `k/2`. -/
+theorem letters_hasSum (y : ℝ) (hy : |y| < 1) :
+    HasSum (fun n : ℕ => 2 * (((n : ℝ) + 2) ^ 2 - 1) * y ^ (n + 2)) (z y) := by
+  have hy' : ‖y‖ < 1 := by simpa using hy
+  have h2 := hasSum_choose_mul_geometric_of_norm_lt_one 2 hy'
+  have h1 := hasSum_choose_mul_geometric_of_norm_lt_one 1 hy'
+  have h := ((h2.mul_left 4).add (h1.mul_left 2)).mul_left (y ^ 2)
+  have hne : (1 - y) ≠ 0 := by have := abs_lt.mp hy; linarith
+  have hf : (fun n : ℕ => 2 * (((n : ℝ) + 2) ^ 2 - 1) * y ^ (n + 2)) =
+      fun i : ℕ => y ^ 2 * (4 * (((i + 2).choose 2 : ℕ) * y ^ i) + 2 * (((i + 1).choose 1 : ℕ) * y ^ i)) := by
+    funext n
+    rw [Nat.cast_choose_two, Nat.choose_one_right]
+    push_cast; ring
+  have hv : z y = y ^ 2 * (4 * (1 / (1 - y) ^ (2 + 1)) + 2 * (1 / (1 - y) ^ (1 + 1))) := by
+    unfold z; field_simp; ring
+  rw [hf, hv]; exact h
+
+/-- **The second winding sees the letters with the fermion sign**: `z(−y²) = Σ_k (−1)^k 2(k² − 1) (y²)^k`, the paper's
+`z₂(x) = z_B(x²) − z_F(x²)` (bosons at even `k`, fermions at odd `k`). -/
+theorem letters_twisted_hasSum (y : ℝ) (hy : |y| < 1) :
+    HasSum (fun n : ℕ => (-1 : ℝ) ^ n * (2 * (((n : ℝ) + 2) ^ 2 - 1) * (y ^ 2) ^ (n + 2))) (z (-(y ^ 2))) := by
+  have h : |-(y ^ 2)| < 1 := by
+    rw [abs_neg, abs_pow]; exact pow_lt_one₀ (abs_nonneg y) hy two_ne_zero
+  convert letters_hasSum (-(y ^ 2)) h using 1
+  funext n
+  have e : (-(y ^ 2)) ^ (n + 2) = (-1) ^ n * (y ^ 2) ^ (n + 2) := by
+    rw [neg_pow (y ^ 2) (n + 2), pow_add (-1 : ℝ) n 2]; norm_num
+  rw [e]; ring
+
+/-! ## The rung's phase: `κ₋ + iΩ₋ = sech(β/2) + i tanh(β/2)` -/
+
+lemma yRung_pos {D : ℝ} (hD : 2 < D) : 0 < yRung D :=
+  div_pos (by linarith [one_lt_sqrt hD]) (by linarith [one_lt_sqrt hD])
+
+/-- The inverse temperature of rung `D`: `y_D = e^{−β_D/2}`. -/
+noncomputable def betaRung (D : ℝ) : ℝ := -2 * Real.log (yRung D)
+
+/-- **`κ₋ = sech(β_D/2)`**: the inner horizon's surface gravity is the hyperbolic secant of half the inverse temperature. -/
+theorem sech_betaRung {D : ℝ} (hD : 2 < D) :
+    (Real.cosh (betaRung D / 2))⁻¹ = RH.KerrComplexTime.km (D / 4) (Real.sqrt (D - 1) / 2) := by
+  have hy := yRung_pos hD
+  have h := yRung_add_inv hD
+  rw [(RH.KerrComplexTime.foldKerr_kappa hD).1] at h ⊢
+  rw [show betaRung D / 2 = -Real.log (yRung D) by unfold betaRung; ring, Real.cosh_neg, Real.cosh_log hy, h]
+  have a3 : D - 2 ≠ 0 := by linarith
+  have a4 : D ≠ 0 := by linarith
+  field_simp
+
+/-- **`Ω₋ = tanh(β_D/2)`**: the inner horizon's angular velocity is the hyperbolic tangent of half the inverse temperature.
+With `sech_betaRung` and `foldKerr_phase` (`κ₋² + Ω₋² = 1`): the rung's phase angle is the Gudermannian of `β_D/2`. -/
+theorem tanh_betaRung {D : ℝ} (hD : 2 < D) :
+    Real.tanh (betaRung D / 2) = RH.KerrComplexTime.omm (D / 4) (Real.sqrt (D - 1) / 2) := by
+  have hy := yRung_pos hD
+  rw [show betaRung D / 2 = -Real.log (yRung D) by unfold betaRung; ring, Real.tanh_neg,
+    Real.tanh_eq_sinh_div_cosh, Real.sinh_log hy, Real.cosh_log hy]
+  unfold RH.KerrComplexTime.omm
+  rw [(RH.KerrComplexTime.foldKerr_horizons hD).2]
+  unfold yRung
+  obtain ⟨t, ht, hdef⟩ : ∃ t : ℝ, 1 < t ∧ Real.sqrt (D - 1) = t := ⟨_, one_lt_sqrt hD, rfl⟩
+  rw [hdef, inv_div]
+  have a1 : t - 1 ≠ 0 := by linarith
+  have a2 : t + 1 ≠ 0 := by linarith
+  have a3 : (t - 1) / (t + 1) + (t + 1) / (t - 1) ≠ 0 := by
+    have : 0 < (t - 1) / (t + 1) + (t + 1) / (t - 1) :=
+      add_pos (div_pos (by linarith) (by linarith)) (div_pos (by linarith) (by linarith))
+    exact this.ne'
+  have a4 : (1 / 2 : ℝ) ^ 2 + (t / 2) ^ 2 ≠ 0 := by positivity
+  have hA : (t - 1) / (t + 1) - (t + 1) / (t - 1) = -(4 * t) / ((t + 1) * (t - 1)) := by field_simp; ring
+  have hB : (t - 1) / (t + 1) + (t + 1) / (t - 1) = (2 * t ^ 2 + 2) / ((t + 1) * (t - 1)) := by field_simp; ring
+  have a5 : 2 * t ^ 2 + 2 ≠ 0 := by positivity
+  have a6 : (1 : ℝ) + t ^ 2 ≠ 0 := by positivity
+  rw [hA, hB]
+  field_simp
+  ring
+
+/-! ## The mass of the Polyakov loop as a cap integral -/
+
+lemma integral_one_sub_sq (t : ℝ) : ∫ s in (0 : ℝ)..t, (1 - s ^ 2) = t - t ^ 3 / 3 := by
+  have hd : ∀ s ∈ Set.uIcc (0 : ℝ) t, HasDerivAt (fun s : ℝ => s - 1 / 3 * s ^ 3) (1 - s ^ 2) s := by
+    intro s _
+    have k : HasDerivAt (fun s : ℝ => s - 1 / 3 * s ^ 3) _ s :=
+      (hasDerivAt_id' s).sub ((hasDerivAt_pow 3 s).const_mul (1 / 3))
+    exact k.congr_deriv (by norm_num; ring)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((by fun_prop : Continuous fun s : ℝ => 1 - s ^ 2).intervalIntegrable _ _)]
+  ring
+
+/-- **The mass of the Polyakov loop on rung `D` is a normalised cap integral**:
+`1 − z(y_D) = ∫₀^{√(D−1)} (1 − s²) ds / ∫₀¹ (1 − s²) ds`. It is `1` at `√(D−1) = 1` (zero temperature); beyond `s = 1` the
+integrand is negative and the mass falls to `0` at `√(D−1) = √3`. -/
+theorem polyakovMass_cap {D : ℝ} (hD : 2 < D) :
+    1 - z (yRung D) = (∫ s in (0 : ℝ)..Real.sqrt (D - 1), (1 - s ^ 2)) / ∫ s in (0 : ℝ)..1, (1 - s ^ 2) := by
+  rw [polyakovMass_rung hD, integral_one_sub_sq, integral_one_sub_sq]
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  have h3 : Real.sqrt (D - 1) ^ 3 = Real.sqrt (D - 1) * (D - 1) := by rw [pow_succ, hs]; ring
+  rw [h3]; norm_num; ring
+
+/-- **The mass of the Polyakov loop is a triple-angle cosine**: with `√(D − 1) = 2 cos φ`, `1 − z(y_D) = −cos 3φ`
+(`z − 1` is the Chebyshev polynomial `T₃` of `√(D − 1)/2`). Zero temperature is `φ = π/3`, the Hagedorn point is `φ = π/6`. -/
+theorem polyakovMass_cos {D : ℝ} (hD : 2 < D) (φ : ℝ) (h : Real.sqrt (D - 1) = 2 * Real.cos φ) :
+    1 - z (yRung D) = -Real.cos (3 * φ) := by
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  rw [polyakovMass_rung hD, Real.cos_three_mul, h]
+  rw [h] at hs
+  have hD' : D = (2 * Real.cos φ) ^ 2 + 1 := by linarith
+  rw [hD']; ring
+
+/-- Deconfined iff hotter than the photon rung. -/
+theorem deconfined_iff {D : ℝ} (hD : 2 < D) : 1 < z (yRung D) ↔ 4 < D := by
+  rw [← not_le, confined_iff hD, not_le]
+
+/-- **The lattice rungs are all deconfined**, and there definiteness is decided: `D = 8k` definite, `D = 8n + 12` not
+(the sealed `RH.KerrComplexTime.lattice_rungs`). -/
+theorem lattice_rungs_deconfined :
+    (∀ k : ℕ, 1 ≤ k → 1 < z (yRung (8 * k)) ∧ RH.FoldOrbits.RungDefinite (8 * k)) ∧
+      (∀ n : ℕ, 1 < z (yRung (8 * n + 12)) ∧ ¬ RH.FoldOrbits.RungDefinite (8 * n + 12)) := by
+  obtain ⟨h1, h2⟩ := RH.KerrComplexTime.lattice_rungs
+  refine ⟨fun k hk => ⟨?_, h1 k hk⟩, fun n => ⟨?_, h2 n⟩⟩
+  · have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    exact (deconfined_iff (by linarith)).mpr (by linarith)
+  · have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    exact (deconfined_iff (by linarith)).mpr (by linarith)
+
+/-- The barrier (the small black hole, paper eq. 22): `u_s = √(m/2B)` is a critical point of `m u² − B u⁴`, and the
+barrier's height is `m²/(4B)`. -/
+theorem landau_barrier (m B : ℝ) (hm : 0 < m) (hB : 0 < B) :
+    2 * m * Real.sqrt (m / (2 * B)) - 4 * B * Real.sqrt (m / (2 * B)) ^ 3 = 0 ∧
+      m * Real.sqrt (m / (2 * B)) ^ 2 - B * Real.sqrt (m / (2 * B)) ^ 4 = m ^ 2 / (4 * B) := by
+  have hs : Real.sqrt (m / (2 * B)) ^ 2 = m / (2 * B) := Real.sq_sqrt (by positivity)
+  have h3 : Real.sqrt (m / (2 * B)) ^ 3 = Real.sqrt (m / (2 * B)) * (m / (2 * B)) := by rw [pow_succ, hs]; ring
+  have h4 : Real.sqrt (m / (2 * B)) ^ 4 = (m / (2 * B)) ^ 2 := by
+    rw [show Real.sqrt (m / (2 * B)) ^ 4 = (Real.sqrt (m / (2 * B)) ^ 2) ^ 2 by ring, hs]
+  refine ⟨?_, ?_⟩
+  · rw [h3]; field_simp; ring
+  · rw [hs, h4]; field_simp; ring
+
+/-- The three temperatures (paper eqs. 24–26): with `m₁² = (3/2) β₀ δ`, `δ = (T_H − T)/T_H`, the transition (`m₁² = B/4`)
+is at `δ = B/(6β₀)` and the black holes are born (`m₁² = B/2`) at `δ = B/(3β₀)`; the latent heat is `(3/2)·(½)² = 3/8`. -/
+theorem transition_windows (β₀ B δ : ℝ) (hβ : 0 < β₀) :
+    (3 / 2 * β₀ * δ = B / 4 ↔ δ = B / (6 * β₀)) ∧ (3 / 2 * β₀ * δ = B / 2 ↔ δ = B / (3 * β₀)) ∧
+      ((3 : ℝ) / 2 * (1 / 2) ^ 2 = 3 / 8) := by
+  refine ⟨?_, ?_, by norm_num⟩
+  · constructor
+    · intro h; rw [eq_div_iff (by positivity)]; linarith
+    · intro h; rw [eq_div_iff (by positivity)] at h; linarith
+  · constructor
+    · intro h; rw [eq_div_iff (by positivity)]; linarith
+    · intro h; rw [eq_div_iff (by positivity)] at h; linarith
+
+/-! ## The three-form on `S⁷` -/
+
+/-- The single-letter partition function of the conformal three-form gauge field (four-form field strength) on `S⁷`,
+from the character `x⁴(70 − 112x + 56x² − 16x³ + 2x⁴)/(1 − x)⁸`; the counterpart of the gluon function
+`2x²(3 − x)/(1 − x)³` on `S³`. -/
+noncomputable def z8 (x : ℝ) : ℝ := 2 * x ^ 4 * (35 - 21 * x + 7 * x ^ 2 - x ^ 3) / (1 - x) ^ 7
+
+/-- In `t = (1 + x)/(1 − x)` the constant cancels and an odd polynomial is left, as on `S³`. -/
+theorem z8_t (t : ℝ) (ht : 0 < t) :
+    1 - z8 ((t - 1) / (t + 1)) = -t * (5 * t ^ 6 - 21 * t ^ 4 + 35 * t ^ 2 - 35) / 16 := by
+  have a2 : t + 1 ≠ 0 := by linarith
+  have e : 1 - (t - 1) / (t + 1) = 2 / (t + 1) := by field_simp; ring
+  unfold z8; rw [e]; field_simp; ring
+
+lemma integral_one_sub_sq_cube (t : ℝ) :
+    ∫ s in (0 : ℝ)..t, (1 - s ^ 2) ^ 3 = t - t ^ 3 + 3 / 5 * t ^ 5 - 1 / 7 * t ^ 7 := by
+  have hd : ∀ s ∈ Set.uIcc (0 : ℝ) t,
+      HasDerivAt (fun s : ℝ => s - s ^ 3 + 3 / 5 * s ^ 5 - 1 / 7 * s ^ 7) ((1 - s ^ 2) ^ 3) s := by
+    intro s _
+    have k : HasDerivAt (fun s : ℝ => s - s ^ 3 + 3 / 5 * s ^ 5 - 1 / 7 * s ^ 7) _ s :=
+      (((hasDerivAt_id' s).sub (hasDerivAt_pow 3 s)).add ((hasDerivAt_pow 5 s).const_mul (3 / 5))).sub
+        ((hasDerivAt_pow 7 s).const_mul (1 / 7))
+    exact k.congr_deriv (by norm_num; ring)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+    ((by fun_prop : Continuous fun s : ℝ => (1 - s ^ 2) ^ 3).intervalIntegrable _ _)]
+  ring
+
+/-- **The same cap integral with the exponent `3`**: `1 − z₈ = ∫₀ᵗ (1 − s²)³ ds / ∫₀¹ (1 − s²)³ ds`. The exponent is
+`D/2 − 1` (`1` on `S³`, `3` on `S⁷`), the shift of the rung function `ζ(w)ζ(w − D/2 + 1)`. -/
+theorem z8_cap (t : ℝ) (ht : 0 < t) :
+    1 - z8 ((t - 1) / (t + 1)) = (∫ s in (0 : ℝ)..t, (1 - s ^ 2) ^ 3) / ∫ s in (0 : ℝ)..1, (1 - s ^ 2) ^ 3 := by
+  rw [z8_t t ht, integral_one_sub_sq_cube, integral_one_sub_sq_cube]; norm_num; ring
+
+/-- The three-form's mass on rung `D`. -/
+theorem z8_rung {D : ℝ} (hD : 2 < D) :
+    1 - z8 (yRung D) =
+      -Real.sqrt (D - 1) * (5 * (D - 1) ^ 3 - 21 * (D - 1) ^ 2 + 35 * (D - 1) - 35) / 16 := by
+  have ht : 0 < Real.sqrt (D - 1) := lt_trans one_pos (one_lt_sqrt hD)
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  unfold yRung
+  rw [z8_t _ ht, show Real.sqrt (D - 1) ^ 6 = (Real.sqrt (D - 1) ^ 2) ^ 3 by ring,
+    show Real.sqrt (D - 1) ^ 4 = (Real.sqrt (D - 1) ^ 2) ^ 2 by ring, hs]
+
+/-- **The three-form on `S⁷` does not have its Hagedorn point at rung 8**: there `1 − z₈ = −56√7`; it is deconfined at
+rung 4 too (`−√3`), still confined at rung `7/2` and deconfined at rung `71/20`: its Hagedorn rung lies in
+`(3.5, 3.55)`. -/
+theorem z8_rung_values :
+    1 - z8 (yRung 8) = -56 * Real.sqrt 7 ∧ 1 - z8 (yRung 4) = -Real.sqrt 3 ∧
+      0 < 1 - z8 (yRung (7 / 2)) ∧ 1 - z8 (yRung (71 / 20)) < 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [z8_rung (by norm_num)]; norm_num; ring
+  · rw [z8_rung (by norm_num)]; norm_num; ring
+  · rw [z8_rung (by norm_num)]
+    have h : 0 < Real.sqrt (7 / 2 - 1) := Real.sqrt_pos.mpr (by norm_num)
+    have c : (5 * ((7 : ℝ) / 2 - 1) ^ 3 - 21 * ((7 : ℝ) / 2 - 1) ^ 2 + 35 * ((7 : ℝ) / 2 - 1) - 35) = -(5 / 8) := by
+      norm_num
+    rw [c]; nlinarith
+  · rw [z8_rung (by norm_num)]
+    have h : 0 < Real.sqrt (71 / 20 - 1) := Real.sqrt_pos.mpr (by norm_num)
+    have c : (5 * ((71 : ℝ) / 20 - 1) ^ 3 - 21 * ((71 : ℝ) / 20 - 1) ^ 2 + 35 * ((71 : ℝ) / 20 - 1) - 35) = 967 / 1600 := by
+      norm_num
+    rw [c]; nlinarith
+
+/-! ## The operator in the floor-versus-flips door -/
+
+section
+open Complex
+open MeasureTheory RH.Thesis RH.Counting.Door2Verbatim RH.Counting.B
+
+/-- The archimedean kernel of the Weil form is the one-loop eigenvalue at complex spin. -/
+theorem thesis_archKernel_eq_oneLoop (τ : ℝ) :
+    archKernel τ =
+      (oneLoop (-3 / 4 + (τ : ℂ) / 2 * Complex.I)).re / 2 - Real.eulerMascheroniConstant - Real.log Real.pi := by
+  unfold archKernel oneLoop
+  rw [show (-3 / 4 + (τ : ℂ) / 2 * Complex.I + 1) = 1 / 4 + (τ : ℂ) / 2 * Complex.I by ring]
+  simp [Complex.mul_re]
+
+/-- The floor written with the one-loop dilatation eigenvalue: `(1/π) ∫₀^∞ ĝ(τ)² (½ Re oneLoop(−¾ + iτ/2) − γ − log π) dτ`. -/
+noncomputable def oneLoopFloor (g : ℝ → ℝ) : ℝ :=
+  (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 *
+    ((oneLoop (-3 / 4 + (τ : ℂ) / 2 * Complex.I)).re / 2 - Real.eulerMascheroniConstant - Real.log Real.pi)
+
+/-- The thermal floor of a window is its pairing with the one-loop operator's eigenvalue at spin `j = −¾ + iτ/2`. -/
+theorem floorTerm_eq_oneLoopFloor (g : ℝ → ℝ) : floorTerm g = oneLoopFloor g := by
+  have hθ : ∀ τ : ℝ, deriv theta τ =
+      ((oneLoop (-3 / 4 + (τ : ℂ) / 2 * Complex.I)).re / 2 - Real.eulerMascheroniConstant - Real.log Real.pi) / 2 := by
+    intro τ
+    have h1 := archKernel_eq_two_thetaDeriv τ
+    have h2 := thesis_archKernel_eq_oneLoop τ
+    linarith
+  have e : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * deriv theta τ =
+      (1 / 2) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 *
+        ((oneLoop (-3 / 4 + (τ : ℂ) / 2 * Complex.I)).re / 2 - Real.eulerMascheroniConstant - Real.log Real.pi) := by
+    rw [← MeasureTheory.integral_const_mul]
+    refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun τ => ?_)
+    beta_reduce
+    rw [hθ τ]; ring
+  unfold floorTerm oneLoopFloor
+  rw [e]; ring
+
+/-- **RH with the operator in it**: RH iff on every window with zero pole moment the prime flips are at most the
+window's pairing with the one-loop dilatation eigenvalue at complex spin. -/
+theorem rh_iff_flips_le_oneLoopFloor :
+    _root_.RiemannHypothesis ↔
+      ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → flipTerm x g ≤ oneLoopFloor g := by
+  rw [rh_iff_floor_ge_flips]
+  simp only [floorTerm_eq_oneLoopFloor]
+
+end
 
 end RH.HawkingPage

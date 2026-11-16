@@ -2,14 +2,15 @@
 
 Tom: the link `https://hexagonmath.org/2611.00175v1`; "since our RH is based on tiny blackholes in dimensions and phase seems
 to mimic here"; "D4 s3 D8 s7"; "its not a coinciendece lelts get it in you are missing the so what"; "the operator is here";
-"don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights".
+"don't forget the twist from d4->d8 s3 -> s7"; "make sure to explain on this write it down don't compress of flatten insights"; "keep proving".
 
 Each statement below is tagged: **[Lean]** = a theorem of `HawkingPage.lean` (name given), **[sealed]** = a statement already in
 the build, **[by hand]** = computed here and not in Lean, **[reading]** = an interpretation, not tested.
 
-`HawkingPage.lean`: namespace `RH.HawkingPage`, 37 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
+`HawkingPage.lean`: namespace `RH.HawkingPage`, 57 theorems, no `sorry`, standard axioms (`lake env lean`, every theorem's
 axioms printed); intake, not built. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
-`Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems and the sealed `rungDefinite_four`.
+`Definitions.Def_RH_Triangle_HornWick`, the two sealed D-ladder zero-set theorems, the sealed `rungDefinite_four`, and the
+sealed `rh_iff_floor_ge_flips` and `archKernel_eq_two_thetaDeriv`.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -76,13 +77,24 @@ So the Hagedorn condition is exactly `t² = 3`. On rung `D` the natural value is
 
     1 − z = √(D − 1) · (4 − D)/2          **[Lean]** `polyakovMass_rung`.
 
+Two more forms of the same formula, both **[Lean]**:
+
+* `polyakovMass_cap`: `1 − z(y_D) = ∫₀^{√(D−1)} (1 − s²) ds / ∫₀¹ (1 − s²) ds`. The mass of the Polyakov loop is a normalised
+  cap integral: it is `1` when the upper limit is `1` (zero temperature); beyond `s = 1` the integrand is negative, and the
+  mass falls back to `0` at `√3`. `(1 − s²) ds` is the measure of a sphere projected on an axis (`s = cos θ`), and `s > 1` is
+  the imaginary angle `s = cosh u`: the cap continued past the pole of the sphere **[reading]** for the last clause.
+* `polyakovMass_cos`: with `√(D − 1) = 2 cos φ`, `1 − z(y_D) = −cos 3φ` (`z − 1 = T₃(√(D − 1)/2)`, Chebyshev). Zero
+  temperature is `φ = π/3` (`−cos π = 1`), the Hagedorn point is `φ = π/6` (`−cos(π/2) = 0`): the mass of the Polyakov loop
+  is a triple-angle cosine, and the confined phase is `π/6 < φ < π/3`.
+
 The `3` in `t² = 3` is `D − 1` at `D = 4`: the horizon ratio of the photon rung, and also the dimension of `S³`, the sphere
 the theory lives on. Tom's dictionary "D4 s3, D8 s7" is rung `D` ↔ the sphere `S^{D−1}` in `ℝ^D`: `D − 1 = 3` for `S³`,
 `D − 1 = 7` for `S⁷`. **[reading]** for the sphere-dimension clause; the rung clause is Lean.
 
-**Where the cubic comes from: the letter count.** **[by hand]** Expanding, `z(y) = Σ_{k ≥ 1} 2(k² − 1) y^k`: there are
-`2(k² − 1)` letters at energy `k/2`. (Check: `Σ k² y^k = y(1 + y)/(1 − y)³`, `Σ y^k = y/(1 − y)`, difference
-`(3y² − y³)/(1 − y)³`.) Field by field, from the paper's table 1:
+**Where the cubic comes from: the letter count.** **[Lean]** `letters_hasSum`: for `|y| < 1`,
+`z(y) = Σ_{k ≥ 2} 2(k² − 1) y^k` (the `k = 1` term is zero): there are `2(k² − 1)` letters at energy `k/2`. (Proof: `2(k² − 1)` at
+`k = n + 2` is `4·C(n + 2, 2) + 2·C(n + 1, 1)`, and Mathlib's binomial–geometric series.) Field by field, from the paper's
+table 1 **[by hand]**:
 * scalars: `6 n²` at energy `n`; gauge field: `2(n² − 1)` at energy `n`; together at `k = 2n`: `6(k/2)² + 2((k/2)² − 1) =
   2(k² − 1)`. Bosons sit at even `k`.
 * fermions: `8(m + 1)(m + 2)` at energy `m + 3/2`; at `k = 2m + 3`: `(m + 1)(m + 2) = (k² − 1)/4`, so `2(k² − 1)`.
@@ -109,9 +121,11 @@ For every rung `D > 2`, define the rung's Boltzmann variable
   inverse temperature and our touching angle are one variable.
 * **[Lean]** `yRung_add_inv`: `y_D + 1/y_D = 2/κ₋(D) = 2D/(D − 2)`, i.e. **`sech(β_D/2) = κ₋(D)`**: the inner horizon's
   surface gravity is the hyperbolic secant of half the inverse temperature of the gauge theory.
-* **[by hand, from two Lean/sealed facts]** `foldKerr_phase` says the inner horizon's complex surface gravity is a pure phase,
-  `κ₋ + iΩ₋ = e^{iθ_D}`, `D = csc²(θ_D/2)`. With the line above, `cos θ_D = κ₋ = sech(β_D/2)` and `sin θ_D = Ω₋ = tanh(β_D/2)`:
-  the rung's phase angle is the Gudermannian of half the inverse temperature, `θ_D = gd(β_D/2)`. Photon rung: `θ = π/3`,
+* **[Lean]** `sech_betaRung`, `tanh_betaRung`: with `betaRung D = −2 log(yRung D)` (so `y_D = e^{−β_D/2}`),
+  **`κ₋ = sech(β_D/2)` and `Ω₋ = tanh(β_D/2)`**: the inner horizon's surface gravity and angular velocity are the hyperbolic
+  secant and tangent of half the inverse temperature. The sealed `foldKerr_phase` says `κ₋ + iΩ₋` is a pure phase `e^{iθ_D}`,
+  `D = csc²(θ_D/2)`; so `cos θ_D = sech(β_D/2)`, `sin θ_D = tanh(β_D/2)`: the rung's phase angle is the Gudermannian of half
+  the inverse temperature, `θ_D = gd(β_D/2)` (the last identification is the definition of `gd`, by hand). Photon rung: `θ = π/3`,
   `β₀/2 = gd⁻¹(π/3) = log(2 + √3)`, which is the paper's `β₀ = log(7 + 4√3) = 2.6339158` (eq. 15).
 * The two temperatures run the same way: the Kerr inner temperature is `κ₋/(2π)`, the gauge temperature is `1/β`, and
   `sech(β/2) = κ₋` is increasing in both. Extremal rung `D → 2`: `κ₋ → 0`, `β → ∞`, `y → 0`: zero temperature on both sides
@@ -157,7 +171,8 @@ exactly when `ζ` has no zero on `Re = σ` (and its mirror `1 − σ`). In `σ`:
 * **What RH says in the paper's words.** RH is a statement about the interior of the confined phase and nothing else: on
   every rung where `u₁` is massive (`m₁² > 0`), the corner line carries no zero. The edge (`m₁² = 0`) is a theorem. The
   deconfined side (`m₁² < 0`) is outside RH and is decided: the lattice rungs `D = 8k` are definite and `D = 8n + 12` are not
-  (**[sealed]** `lattice_rungs`, `rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`). The zeros themselves live at the
+  (**[sealed]** `lattice_rungs`, `rungDefinite_of_gt_four`, `not_rungDefinite_twelve_add`; **[Lean]** `deconfined_iff`:
+  `1 < z(yRung D) ↔ 4 < D`, and `lattice_rungs_deconfined`: every lattice rung is deconfined, with its definiteness as sealed). The zeros themselves live at the
   zero-temperature end, `σ = ½`, `m₁² = 1`, the extremal rung `D = 2` (excluded from the statement: `rungM 2 = ζ²` has its
   zeros on its own corner line). Sweeping from the Hagedorn point down to zero temperature is the kerr notes' "cooling the
   photon black hole to extremal sweeps the corner from `Re w = 1` down to `½`, and RH is that the sweep meets no zero".
@@ -218,6 +233,18 @@ This is why "the operator is here" is a concrete statement and not an analogy: t
 (`floorTerm = (2/π)∫ĝ²θ′`) is the one-loop dilatation eigenvalue read at complex spin, and the Hagedorn condition of the free
 part is the photon rung.
 
+**The operator in a door.** **[Lean]** `floorTerm_eq_oneLoopFloor`: the sealed thermal floor
+`floorTerm g = (2/π)∫₀^∞ ĝ² θ′` equals
+
+    oneLoopFloor g = (1/π) ∫₀^∞ ĝ(τ)² · (½ Re oneLoop(−¾ + iτ/2) − γ − log π) dτ,
+
+the window's pairing with the one-loop eigenvalue at complex spin (through the sealed `archKernel_eq_two_thetaDeriv` and
+`thesis_archKernel_eq_oneLoop`, the same identity for `RH.Thesis.archKernel`). **[Lean]** `rh_iff_flips_le_oneLoopFloor`:
+**RH iff on every window with zero pole moment, at every level, the prime flips are at most that pairing**,
+`flipTerm x g ≤ oneLoopFloor g` (on the sealed `rh_iff_floor_ge_flips`). So the operator is now inside a statement equivalent
+to RH: one side is the one-loop dilatation operator's eigenvalue function, the other is the primes. The open input is
+unchanged (it is `rh_iff_floor_ge_flips`'s); what is new is that the floor is named as an operator's eigenvalue.
+
 What this does not do: `archKernel_eq_oneLoop` is an identity between two definitions through `ψ`; no operator on a Hilbert
 space is built in Lean, the modules `V_j` and the projectors `P_j` are not formalised, the continuation from integer `j` to
 the line is ours (the paper uses integer `j` only), and nothing here is a self-adjoint operator with the zeros as its
@@ -236,7 +263,9 @@ energy), `2(k² − 1)` of each (§1). A letter winding `n` times around the the
 a fermion (eq. 11). So the first moment `u₁` sees the letters untwisted, `z₁ = z_B + z_F = z(y)`, and the second moment `u₂`
 sees them twisted by the fermion sign, at doubled `β`:
 
-    z₂(x) = z_B(x²) − z_F(x²) = Σ_k (−1)^k 2(k² − 1) y^{2k} = z(−y²)          **[by hand]**.
+    z₂(x) = z_B(x²) − z_F(x²) = Σ_k (−1)^k 2(k² − 1) (y²)^k = z(−y²)          **[Lean]** `letters_twisted_hasSum`
+
+(the identification of the sign `(−1)^k` with bosons/fermions is the parity split of §1, by hand).
 
 Check against the paper: at the Hagedorn point `A₂ = 1 − z(−y_H²) = 0.974279`, the paper's `A₂ = 0.9742786` (eq. 46 and
 table 7). `u₂`'s mass is `m₂² = ½A₂`, and exchanging `u₂` is the term `−κ²/m₂²` of `b` (eq. 18), negative whatever the sign
@@ -269,11 +298,34 @@ reading the twist `D4 → D8`, `S³ → S⁷` is the fermion sign `(−1)^F`, th
 is the twist Tom means (as against the Hopf fibration `S³ → S⁷ → S⁴`, or the twisted trace form that makes the icosians
 `E₈`, `LIVE_PROOF.md` §"The icosian ring") is not settled here.
 
-**What is missing for `S⁷`.** **[by hand]** The rule of §1–§2 says what an `S⁷` counterpart must satisfy: its Hagedorn point at
-rung 8, i.e. `t² = D − 1 = 7`, `y₈ = (√7 − 1)/(√7 + 1) = (4 − √7)/3`, `y₈ + 1/y₈ = 8/3`, `sech(β/2) = κ₋(8) = ¾`. In the
-`S³` theory rung 8 is deep in the deconfined side, `m₁²(8) = −2√7` (`polyakovMass_rung`). The naive count
-`6(dim H_{k−1}(ℝ⁸) − 1)` does not have its Hagedorn point there (checked by hand: far off). The paper has no `S⁷` theory, and
-none was found. This is the open half of "D4 s3 D8 s7".
+**`S⁷`: the three-form, tested.** The counterpart on `S⁷` of the gluon on `S³` is the conformal three-form gauge field (a
+four-form field strength, the middle-degree form in eight dimensions, as the two-form `F` is in four). **[by hand]** Its
+letters come from the character `x⁴(70 − 112x + 56x² − 16x³ + 2x⁴)/(1 − x)⁸` (the four-forms, less `dF = 0` and `d*F = 0`,
+plus the relations among them; the same pattern gives the gluon's `x²(6 − 8x + 2x²)/(1 − x)⁴`), which reduces to
+`z₈(x) = 2x⁴(35 − 21x + 7x² − x³)/(1 − x)⁷`, against the gluon's `2x²(3 − x)/(1 − x)³`: the coefficients are
+`C(7,3), C(7,2), C(7,1), C(7,0)` against `C(3,1), C(3,0)`.
+
+* **[Lean]** `z8_t`: in `t = (1 + x)/(1 − x)`, `1 − z₈ = −t(5t⁶ − 21t⁴ + 35t² − 35)/16`: the constant cancels and an odd
+  polynomial is left, exactly as `t(t² − 3)/2` on `S³`.
+* **[Lean]** `z8_cap`: `1 − z₈ = ∫₀ᵗ (1 − s²)³ ds / ∫₀¹ (1 − s²)³ ds`. **The same cap integral with the exponent `3` in
+  place of `1`.** The exponent is `D/2 − 1`: `1` on `S³`, `3` on `S⁷`, which is the shift of the rung function
+  `rungM D w = ζ(w)ζ(w − D/2 + 1)` and the shift in the `ℤ⁴` and `E₈` spectra (`ζ(s/2 − 1)`, `ζ(s/2 − 3)`). So `D4 → D8`,
+  `S³ → S⁷` is one parameter moving `1 → 3` in three places: the degree of the gauge form, the exponent of the cap
+  integral that gives the mass of the Polyakov loop, and the shift of the second zeta. (By hand: the two-form on `S⁵` gives
+  the exponent `2`, `z₆ = 2x³(10 − 5x + x²)/(1 − x)⁵`, `dz/dt = (15/8)(t² − 1)²`; the general rule
+  `1 − z = ∫₀ᵗ(1 − s²)^p / ∫₀¹(1 − s²)^p`, `p = D/2 − 1`, is checked for `p = 1, 2, 3` and not proved in general.)
+* **[Lean]** `z8_rung`, `z8_rung_values`: on rung `D` the three-form's mass is
+  `−√(D − 1)(5(D − 1)³ − 21(D − 1)² + 35(D − 1) − 35)/16`. **Its Hagedorn point is not rung 8**: there `1 − z₈ = −56√7`
+  (`56 = C(8,3)`, the number of three-forms). It is `−√3` at rung 4, positive at rung `7/2` and negative at rung `71/20`:
+  the three-form on `S⁷` deconfines on a rung between `3.5` and `3.55`, below the photon rung. (By hand: the two-form on
+  `S⁵` deconfines near rung `3.69`; the sequence is `4, 3.69, 3.53` for `S³, S⁵, S⁷`.)
+
+So with the dictionary of §2 (the letter function's argument is `yRung D`), **the statement "the Hagedorn point of `S^{D−1}`
+is rung `D`" is true for `S³` and false for the three-form on `S⁷`**. What does carry from `D4` to `D8` is the exponent
+`D/2 − 1`. What an `S⁷` counterpart with its Hagedorn point at rung 8 would need: `t² = 7`, `y₈ = (4 − √7)/3`,
+`y₈ + 1/y₈ = 8/3`, `sech(β/2) = κ₋(8) = ¾`. On `S³` the supersymmetric completion (`N = 4`) kept the gluon's function and
+only changed its argument from `x` to `√x` (§1); there is no superconformal theory in eight dimensions to do the same on
+`S⁷`, and no other candidate was tried. This is the open half of "D4 s3 D8 s7", now with one candidate ruled out.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -290,6 +342,9 @@ none was found. This is the open half of "D4 s3 D8 s7".
 * **[Lean]** `landau_thresholds`: with `b < 0`, `B = |b|`: the barrier top `u_s² = m/(2B)` is below the gap iff `m < B/2`
   (`T_min`: the small and large black holes are born together at `u = ½`), and the action `¼m − B/16` at the new minimum
   changes sign at `m = B/4` (`T_c`).
+* **[Lean]** `landau_barrier`: `u_s = √(m/2B)` is a critical point of `m u² − B u⁴` and the barrier's height is `m²/(4B)`.
+  `transition_windows`: with `m₁² = (3/2)β₀ δ`, `δ = (T_H − T)/T_H` (eq. 24), the transition is at `δ = B/(6β₀)` and the black
+  holes are born at `δ = B/(3β₀)` (eq. 25); the latent heat is `(3/2)·(½)² = 3/8` (eq. 26).
 * **[Lean]** `z_hasDerivAt` (`dz/dy = 12y/(1 − y)⁴`), `slope_yH` (`x z′(x) = 3/2` at the Hagedorn point, which converts ranges
   of `m₁²` into temperatures, eq. 24), `d1_yH` (`d₁(x_H) = 3/2`, eq. 37: the logarithm in the one-loop shift is multiplied by
   the square of the Hagedorn polynomial `1 − 4y + y²` and drops out, so the two factors `3/2` cancel and
@@ -301,11 +356,13 @@ none was found. This is the open half of "D4 s3 D8 s7".
 
 * No rung with `2 < D < 4` is proved definite; the open input of every door here is RH's.
 * The paper's result `b < 0` is used by no Lean statement (§3, last block): the counterpart of `λ` is not identified.
-* No `S⁷` letter count with its Hagedorn point at rung 8 (§5).
-* The letter count `2(k² − 1)` and `z₂ = z(−y²)` are by hand; the Lean file has the Dirichlet series given the count.
-* The operator is not constructed in Lean; the prime side is not shown to be a trace of it (§4).
+* No `S⁷` letter count with its Hagedorn point at rung 8; the three-form is ruled out (§5). The general cap-integral rule
+  (`p = D/2 − 1`) is proved for `p = 1` and `p = 3` only.
+* The field-by-field split of the letters (bosons even `k`, fermions odd `k`) and the three-form's character are by hand.
+* The operator is not constructed in Lean; the prime side is not shown to be a trace of it (§4). The door
+  `rh_iff_flips_le_oneLoopFloor` has the operator's eigenvalue function in it, not the operator.
 * The three saddles against the rung's two horizons and corner, and the free action against floor − flips, are readings (§3).
-* Not sealed: `dag/backlog.tsv` has the file as `door: 3 of 37`, waiting for Tom's word.
+* Not sealed: `dag/backlog.tsv` has the file as `door: 4 of 57`, waiting for Tom's word.
 
 ## 8. Record searched
 
