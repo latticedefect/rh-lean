@@ -355,6 +355,61 @@ theorem golden_touch_dual :
   · rw [add_sub_cancel_right, Real.sqrt_sq Real.goldenRatio_pos.le]
   · rw [Real.log_pow]; norm_num
 
+/-! ## Prograde and retrograde: the twist by half a period -/
+
+section Twist
+
+open RH.Hammer.WeilCohnElkies
+
+/-- `poissonK (−r) θ = poissonK r (θ + π)`. Reversing the spin (`r ↦ −r`, the sign of `p^{−s}`) is the same kernel half
+a period later; this is how a character value `−1` acts on the Euler term of a prime. -/
+theorem poissonK_twist (r θ : ℝ) : poissonK (-r) θ = poissonK r (θ + Real.pi) := by
+  unfold poissonK; rw [Real.cos_add_pi]; ring
+
+/-- For `0 ≤ r < 1`, `poissonK r θ + poissonK (−r) θ = 2·poissonK (r²) (2θ)`. The kernel and its twist add to the
+kernel of the squared radius at the doubled angle: a prime inert in a quadratic field enters that field's form through
+its norm `p²` only. -/
+theorem prograde_retrograde {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) :
+    poissonK r θ + poissonK (-r) θ = 2 * poissonK (r ^ 2) (2 * θ) := by
+  unfold poissonK
+  rw [Real.cos_two_mul]
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have hr : 0 < (1 - r) ^ 2 := pow_pos (sub_pos.2 h1) 2
+  have dA : 0 < 1 - 2 * r * Real.cos θ + r ^ 2 := by nlinarith [mul_le_mul_of_nonneg_left hc h0]
+  have dB : 0 < 1 + 2 * r * Real.cos θ + r ^ 2 := by nlinarith [mul_le_mul_of_nonneg_left hc' h0]
+  have eB : 1 - 2 * (-r) * Real.cos θ + (-r) ^ 2 = 1 + 2 * r * Real.cos θ + r ^ 2 := by ring
+  have er : 1 - (-r) ^ 2 = 1 - r ^ 2 := by ring
+  have e3 : 1 - 2 * r ^ 2 * (2 * Real.cos θ ^ 2 - 1) + (r ^ 2) ^ 2
+      = (1 - 2 * r * Real.cos θ + r ^ 2) * (1 + 2 * r * Real.cos θ + r ^ 2) := by ring
+  rw [eB, er, e3, div_add_div _ _ dA.ne' dB.ne', ← mul_div_assoc,
+    div_left_inj' (mul_ne_zero dA.ne' dB.ne')]
+  ring
+
+/-- For `0 ≤ r < 1`, `(1 − P_r(θ)) + (1 − P_{−r}(θ)) = 2(1 − P_{r²}(2θ))`. The Euler term and its twisted copy add to
+twice the term of the squared radius: the twisted copy, unlike the copy with the horizons exchanged, is a term of a
+form (that of a quadratic field in which the prime is inert). -/
+theorem euler_pair {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) :
+    (1 - poissonK r θ) + (1 - poissonK (-r) θ) = 2 * (1 - poissonK (r ^ 2) (2 * θ)) := by
+  have := prograde_retrograde h0 h1 θ
+  linarith
+
+/-- For `0 ≤ q < 1`, `1 − P_q(φ) ≥ −2q/(1 − q)`. At radius `1/√p` the floor of a term is `−2/(√p − 1)`; at the squared
+radius `1/p` it is `−2/(p − 1)`: pairing a term with its twist lowers the negative part but does not remove it. -/
+theorem term_lower {q : ℝ} (h0 : 0 ≤ q) (h1 : q < 1) (φ : ℝ) : -(2 * q) / (1 - q) ≤ 1 - poissonK q φ := by
+  have hc := Real.cos_le_one φ
+  have hr : 0 < (1 - q) ^ 2 := pow_pos (sub_pos.2 h1) 2
+  have d : 0 < 1 - 2 * q * Real.cos φ + q ^ 2 := by nlinarith [mul_le_mul_of_nonneg_left hc h0]
+  have hq : 0 < 1 - q := sub_pos.2 h1
+  have hP : poissonK q φ ≤ (1 + q) / (1 - q) := by
+    unfold poissonK
+    rw [div_le_div_iff₀ d hq]
+    nlinarith [mul_nonneg (mul_nonneg h0 (by linarith : (0:ℝ) ≤ 1 + q)) (sub_nonneg.2 hc)]
+  have e : -(2 * q) / (1 - q) = 1 - (1 + q) / (1 - q) := by field_simp; ring
+  rw [e]; linarith
+
+end Twist
+
 end RH.Bootstrap.Midpoint
 #print axioms RH.Bootstrap.Midpoint.pair_horizon
 #print axioms RH.Bootstrap.Midpoint.pair_sum
@@ -382,3 +437,7 @@ end RH.Bootstrap.Midpoint
 #print axioms RH.Bootstrap.Midpoint.rung_areas
 #print axioms RH.Bootstrap.Midpoint.golden_rung_root_five
 #print axioms RH.Bootstrap.Midpoint.golden_touch_dual
+#print axioms RH.Bootstrap.Midpoint.poissonK_twist
+#print axioms RH.Bootstrap.Midpoint.prograde_retrograde
+#print axioms RH.Bootstrap.Midpoint.euler_pair
+#print axioms RH.Bootstrap.Midpoint.term_lower

@@ -18,7 +18,7 @@ Three things are in this folder:
   dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
-* `Midpoint.lean` — namespace `RH.Bootstrap.Midpoint`, 26 theorems, no door: the midpoint `½` through the rungs (the
+* `Midpoint.lean` — namespace `RH.Bootstrap.Midpoint`, 30 theorems, no door: the midpoint `½` through the rungs (the
   pair `ρ, 1 − ρ` as two horizons, the golden pair, ladder values as rungs, the exchange of the order-3 and order-6
   values, `2√p` against `p + 1`) (§4h).
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
@@ -572,7 +572,7 @@ ramjan bound so there is always a little bit of positivity"; "Yes, 2 vs 2√2"; 
 "fcc shells round the rung-3 Kerr hole" (shells 2, 3, 4; flip `r ↦ 3/2 − r`; radii after the flip `0.500, 0.086,
 −0.232, −0.500`); "Yes, save them".
 
-`Midpoint.lean`: 26 theorems, `lake env lean` exit 0, standard axioms, on the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
+`Midpoint.lean`: 30 theorems, `lake env lean` exit 0, standard axioms, on the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Vendor.Whole.Nov16.HawkingPage`, `Vendor.Whole.Nov16.Bootstrap` and the definition `casimir`. No door: every statement
 is an identity or a restatement; none has a zero in its hypothesis and `Re ρ = ½` in its conclusion.
 
@@ -647,6 +647,25 @@ golden rung's touch is `log φ`; its dual under **[sealed]** `kw_duality` is `φ
 `sinh(log φ) = ½`, `sinh(3 log φ) = 2`. (**[sealed]** `flip_shells` already has the flipped radii `3/2 − 1 = r₋`,
 `2(3/2 − √2) = e^{−2 arsinh 1}`, `3/2 − 2 = −r₋`; `rung3_flip_shells` above repeats part of it, which the look-up for
 part 5 missed.)
+
+**7. Prograde and retrograde: the twist.** Tom: "no because we have the natural twist of time sqrt5"; "you are either
+prograde or retero and the ward saves us"; "you are forggeting about the wick rotation that happens at the same time a
+quarter turn into the phi field its drillinginto a layer"; "so even though its swapped it bulk has drilled through like
+kumato drilling". **[Lean]** `poissonK_twist`: `P_{−r}(θ) = P_r(θ + π)`: the retrograde kernel (spin reversed, the sign
+of `p^{−s}`) is the prograde kernel half a period later (**[sealed]** `flip_is_half_period` is the same half period in
+the paper's variable; **[sealed]** `kerr_poisson_twist` is the product `P(θ)P(θ + π)`). `prograde_retrograde`:
+`P_r(θ) + P_{−r}(θ) = 2 P_{r²}(2θ)`. `euler_pair`: `(1 − P_r) + (1 − P_{−r}) = 2(1 − P_{r²}(2θ))`. `term_lower`:
+`1 − P_q ≥ −2q/(1 − q)`, so the floor of a term is `−2/(√p − 1)` and the floor of half a pair is `−2/(p − 1)`.
+**[reading]** the twisted copy is a term of a form, unlike the exchanged copy of part 6: in the form of a quadratic
+field a prime with character value `−1` contributes the pair, hence only through its norm `p²`. For `ℚ(√5)`,
+**[sealed]** `chi5_two`: `χ₅(2) = −1`; by the same residues 3, 7, 13, 17, 23 are inert and 11 is the first split prime
+(not Lean statements here). The door for that field exists: `RH.GoldenResidue.riemannHypothesis_of_dedekindGolden`
+(sealed whole, `Vendor/Whole/Nov15/GoldenDoor.lean`), whose input is `GoldenRH`: RH and the same statement for
+`L(·, χ₅)` together, a stronger input than RH. No level chain for the golden field's form (the counterpart of
+`RH.QiChain` for `ℚ(i)`) is in Lean. **Not tested:** the Ward factor under the twist (the eigenvalue `2 ↦ −2` in
+**[sealed]** `euler_term_ward`); "the Wick rotation, a quarter turn into the `φ` field, drilling into a layer" was not
+turned into a statement (**[sealed]** `weilForm_wick` splits the form into the continuous kernel minus the flip
+kernel; the paper's quarter turn is `quarterTurn` in `Paper.lean`).
 
 **What is missing.** A statement with a zero `ρ` in its hypothesis whose conclusion is `Re ρ = ½`, that is, a reason
 the mirror pair of a zero must coincide in real part. Every statement above holds equally for a pair off the line.
