@@ -1,0 +1,95 @@
+# real_axis_door — the ground-state door with its analytic inputs on the real axis (2026-11-17)
+
+Tom, after hexagon:2611.00175v1 was read again: "we missed someting we could apply here", then "Yes, take it further".
+
+What was missed on the first read of that paper (`plans_2026-11-16/hawking_page/NOTES.md` has no line on it): its §9, the
+mode cut-off and its counterterms. A sharp cut-off on modes keeps only some symmetries; what it breaks comes back as a few
+finite terms, and each is fixed by exact conditions on protected quantities, not by extrapolating in the cut-off. The
+level `x` of the Connes–van Suijlekom doors is a cut-off of that kind, and the place where everything is exact and nothing
+vanishes is the real axis.
+
+## 1. The file
+
+`RealAxisDoor.lean`: namespace `RH.ConnesVSQuad.GroundLimit` (already in `scripts/viewer.py`'s `AREA_OF_PREFIX`), 18
+theorems, 2 definitions, four doors, `lake env lean` exit 0, every theorem within `[propext, Classical.choice,
+Quot.sound]` (`RealAxisDoor.out`, 18 lines). Imports the sealed `Vendor.Whole.Nov12.GroundStateDoor` and the frozen
+statements `riemannHypothesis_of_zeroFree_limit_vitali`, `tendstoLocallyUniformlyOn_of_segment`, `hurwitz_ne_zero`,
+`riemannZeta_ne_zero_of_real`, `rh_iff_strip`, `Reflection.xi_one_sub`. Intake, not sealed.
+
+* `hbd_of_real_axis`: a family on `Re s > ½` with `‖F k s‖ ≤ ‖F k (Re s)‖`, bounded on every real interval `[a, b]`,
+  `½ < a`, is locally bounded at every point of the half plane. This is the `hbd` of the sealed Vitali door.
+* `riemannHypothesis_of_zeroFree_limit_real_axis`: the sealed
+  `RH.VitaliLeeYang.riemannHypothesis_of_zeroFree_limit_vitali` with `hbd` replaced by that majorant and the bound on real
+  intervals. Both analytic inputs (the bound, the convergence on a segment) are then statements at real points.
+* `ftOn01_laplace`: `ĝ(σ · (−i (s − ½))) = ∫₀¹ g(t) e^{−σ (s − ½) t} dt`.
+* `norm_ftOn01_le_re`: if `g t` is a non-negative real on `(0, 1]`, the norm of that transform at `s` is at most its norm
+  at `Re s`.
+* `norm_expLin_le_re`, `norm_gauss_le_re`: the prefactors `exp(α (s − ½))`, `α` real, and `exp(β (s − ½)²)`, `β ≥ 0`,
+  have norm at `s` at most their norm at `Re s`.
+* **Door** `riemannHypothesis_of_weil_ground_states_real_axis`: H2, H3, even ground states (the sealed
+  `ftOn01_zero_real` makes each transform zero-free off the line), the ground states non-negative functions (`hpos`), a
+  prefactor analytic and zero-free with `‖c k s‖ ≤ ‖c k (Re s)‖` (`hcmaj`), the functions
+  `c k t · ĝ_k(σ_k · (−i (t − ½)))` bounded on real intervals (`hbdR`) and convergent at the real points of one segment
+  `(u, v)`, `½ < u` (`hseg`), to an analytic `L` with `L 2 ≠ 0` vanishing at the zeros of `ζ`: Mathlib's
+  `RiemannHypothesis`.
+* **Door** `riemannHypothesis_of_weil_ground_states_real_axis_envelope`: the same with `L = E · ξ`.
+* `ftOn01_real_point`, `realMoment` (definition: `∫₀¹ ‖g u‖ e^{(α − σ u)(t − ½)} du`), `norm_centred_real`,
+  `norm_pinned_real`: for a non-negative `g` the norm of `C e^{α (t − ½)} ĝ(σ · (−i (t − ½)))` at a real `t` is
+  `|C| · realMoment g α σ t`, an exponential moment of the ground state.
+* `realMoment_integrable`, `realMoment_le_endpoints`: for `a ≤ t ≤ b` the moment at `t` is at most the sum of the
+  moments at `a` and `b` (`e^{c t} ≤ e^{c a} + e^{c b}` under the integral).
+* **Door** `riemannHypothesis_of_weil_ground_states_real_points`: with the pinned prefactor `C_k e^{α_k (s − ½)}`
+  (`α_k = σ_k/2` is the centred transform), `hbdR` is replaced by a bound at each single real `t > ½` (`hpt`).
+* `rightStrip` (definition: `½ < Re s < 1`), `isOpen_rightStrip`, `isPreconnected_rightStrip`,
+  `rh_of_xi_ne_zero_rightStrip`: the half strip and the last step, from sealed statements. These repeat `halfStrip`,
+  `isOpen_halfStrip`, `isPreconnected_halfStrip`, `rh_of_xi_ne_zero_halfStrip` of the intake
+  `plans_2026-11-16/thesis_holonomy/LetterConvergence.lean`, which this file cannot import; one copy has to go when
+  either is sealed.
+* **Door** `riemannHypothesis_of_weil_ground_states_two_points`: H2, H3, even non-negative ground states, the pinned
+  prefactor, the moments `|C_k| · realMoment (g k) (α k) (σ k) t` bounded at the two points `t = ½` and `t = 1`
+  (`hhalf`, `hone`), and convergence to `ξ(t)` at the real points of one segment `(u, v)`, `½ < u < v < 1`: Mathlib's
+  `RiemannHypothesis`. On the sealed `tendstoLocallyUniformlyOn_of_segment` and `hurwitz_ne_zero` on the half strip.
+
+## 2. What the door changes and what it does not
+
+* Against `riemannHypothesis_of_weil_ground_states_limit_cfun` (`plans_2026-11-17/door_repairs/`): that door asks
+  `hconv`, locally uniform convergence on all of `Re s > ½`, every height. Here the same conclusion is reached from
+  `hbdR` and `hseg`, which mention only real `t`: Laplace transforms of non-negative functions at real points against the
+  real values of the limit. The price is `hpos` and `hcmaj`.
+* Open inputs: H2, H3 (unchanged), `hpos`, `hbdR`, `hseg`; for the last door H2, H3, `hpos`, `hhalf`, `hone`, `hseg`.
+  Together they are of RH's strength; nothing here proves any of them.
+* What the last door's inputs are. With `hpos` the ground state, divided by its integral, is a probability density, and
+  `realMoment` at `t` is its moment generating function at `t − ½` (for `α = σ/2`, in the centred variable). With
+  `C_k = ξ(½)/∫g_k`, `hhalf` holds with equality, `hone` is a bound on one moment (the mean of `cosh` of half the centred
+  variable, by evenness), and `hseg` says the moment generating functions converge to `ξ(t)/ξ(½)` on a real segment
+  inside the critical strip. No height, no zero and no complex value of `ζ` enters the inputs after H2, H3.
+* The prefactor. As in `door_repairs/NOTES.md` §2, a free prefactor makes a half-plane door hold exactly when RH does;
+  the content is in a pinned family. Pinned families that satisfy `hcmaj` by the two lemmas above:
+  `c_k e^{σ_k (s − ½)/2}` (the centred transform) and `c_k e^{σ_k (s − ½)/2 + β_k (s − ½)²}`, `β_k ≥ 0`.
+* By hand, not in Lean: on the half plane a bound at large real `t` is not implied by `hseg` (mass near the edge of the
+  window is invisible on a bounded segment); the half-strip door needs no real point right of 1.
+* By hand, not in Lean: for an even transform with real zeros `γ_n(x)` and `Ξ` under RH, the envelope
+  `E_x = Tθ_x/Ξ` (normalised) is the ratio of the two products over zeros, so the coefficients of `log E_x` in
+  `z² = (s − ½)²` are differences of power sums of zeros, `Σ γ_n(x)^{−2j} − Σ γ_n^{−2j}`, and equally differences of
+  cumulants of the two densities (the `z²` coefficient is half the difference of the variances). The record has a
+  product for `ξ` (`RH.Thesis.Xi.xi_eq_exp_mul_xiProduct`, frozen; not read here); nothing in the file uses any of this.
+
+## 3. Quick tests (scratch; no proposal, no receipt, not cited as results)
+
+In `plans_2026-11-16/hawking_page/scratch/`: `cutoff_counterterm.py`, `envelope_gaussian.py`, `ground_state_sign.py`,
+`real_axis_inputs.py`, on the stored data of `2026-11-12_door_ground_states`, `2026-11-16_letter_envelope_reach` and
+`2026-11-17_centred_envelope`. They ask whether the stored ground states are of one sign (the door's `hpos`), whether
+the envelope is an even Gaussian fixed by real-axis values, whether its leading number is the difference of the
+variances, how the envelope behaves at real points as the level rises (`hseg`, `hbdR`), and whether the sum of
+`1/γ²` over the zeros found on the line equals half the variance. Their numbers were reported to Tom in the session and are
+not written here; a registered run is needed before any of them is cited.
+
+## 4. Record searched
+
+`dag/STATE.md`, `LIVE_PROOF.md`, `dag/backlog.tsv`, `dag/INVENTORY.md`, `dag/ROUTES.md`, `compute/INDEX.md`, the three
+`dag/*.jsonl` for: Vitali, Montel, Lindwart, Laguerre–Pólya, one sign, Perron, non-negative ground state, real axis.
+Found: the sealed Vitali doors of unit 63 (`Vendor/Nov11/VitaliLeeYang.lean`; row "Lee–Yang / Ruelle" of `dag/STATE.md`,
+inputs `hbd` and `hseg`), `wardConvergence_iff_bounded` (`LIVE_PROOF.md`), the repaired ground-state doors. Not found: a
+Vitali form of any ground-state door, a reduction of `hbd` to real points, or the sign of the ground state as a
+hypothesis. Not read: `dag/triage/`, the viewer data beyond the search, `LIVE_PROOF.md` beyond the hits,
+`plans_2026-11-12/ground_state_door/` beyond its Lean file; `scripts/dupscan.py` not run.
