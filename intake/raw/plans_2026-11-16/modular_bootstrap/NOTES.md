@@ -18,7 +18,7 @@ Three things are in this folder:
   dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
-* `Midpoint.lean` — namespace `RH.Bootstrap.Midpoint`, 22 theorems, no door: the midpoint `½` through the rungs (the
+* `Midpoint.lean` — namespace `RH.Bootstrap.Midpoint`, 26 theorems, no door: the midpoint `½` through the rungs (the
   pair `ρ, 1 − ρ` as two horizons, the golden pair, ladder values as rungs, the exchange of the order-3 and order-6
   values, `2√p` against `p + 1`) (§4h).
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
@@ -572,7 +572,7 @@ ramjan bound so there is always a little bit of positivity"; "Yes, 2 vs 2√2"; 
 "fcc shells round the rung-3 Kerr hole" (shells 2, 3, 4; flip `r ↦ 3/2 − r`; radii after the flip `0.500, 0.086,
 −0.232, −0.500`); "Yes, save them".
 
-`Midpoint.lean`: 22 theorems, `lake env lean` exit 0, standard axioms, on the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
+`Midpoint.lean`: 26 theorems, `lake env lean` exit 0, standard axioms, on the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
 `Vendor.Whole.Nov16.HawkingPage`, `Vendor.Whole.Nov16.Bootstrap` and the definition `casimir`. No door: every statement
 is an identity or a restatement; none has a zero in its hypothesis and `Re ρ = ½` in its conclusion.
 
@@ -629,6 +629,24 @@ gap of the photon value over the bound, and the margin below extremal are one qu
 it keeps the term finite, it does not fix its sign (the numerator is negative for `cos θ > 1/√p`, **[sealed]**
 `Ex_neg_inside_horizon`; the term is zero at the angle `π/4` for `p = 2`, **[sealed]** `poissonK_two_btz`; **[sealed]**
 `Ex_loops` has no constant term).
+
+**6. The swap as a source of positivity, the areas, `√5`.** Tom: "does the tau exponents tell use anything mass /
+(lnphi)" (meant: the tau lepton's `n = ln(m_τ/m_e)/ln φ ≈ 17`, a measured mass, nothing a Lean statement about `ζ` can
+use; the reading as the touch angle is `golden_touch_dual` below); "the positivity will come from the inner and outer
+orbits swaping but always at 1/2 and the surface area will always be positive because when they cancel only the sqrt5
+is left". **[Lean]** `swap_sum`: `(r₋ − a cos θ)/(M − a cos θ) + (r₊ − a cos θ)/(M − a cos θ) = 2`: the term and its
+copy with the horizons exchanged add to a constant. **[sealed]** the exchanged copy is `1 + P > 0`
+(`kerr_one_add_poisson`, `kerr_flipped_term_pos`). So the exchanged copy's positivity is the statement "the term is
+below 2": an upper bound on the term. Through the swap the question becomes a ceiling on the positive copies,
+`Σ_{p ≤ x} log p (1 + P_p) ≤ archKernel + 2 Σ_{p ≤ x} log p` in the sense of the form, not their positivity. **[sealed]**
+the flipped radii are outside the range the kernel's angle reaches (`kerr_range_flip_disjoint`), so the exchanged copy is
+not a value of the same kernel. `rung_areas`: `r₋² + a² = D/4`, `r₊² + a² = D(D − 1)/4`, both positive at every rung,
+whatever the sign of the term. `golden_rung_root_five`: `φ√5 = φ + 2` is the golden rung, its inner surface gravity is
+`1/√5`, and the two golden rungs multiply to 5: the golden ratio cancels and `√5` is left. `golden_touch_dual`: the
+golden rung's touch is `log φ`; its dual under **[sealed]** `kw_duality` is `φ³`, touch `3 log φ`, with
+`sinh(log φ) = ½`, `sinh(3 log φ) = 2`. (**[sealed]** `flip_shells` already has the flipped radii `3/2 − 1 = r₋`,
+`2(3/2 − √2) = e^{−2 arsinh 1}`, `3/2 − 2 = −r₋`; `rung3_flip_shells` above repeats part of it, which the look-up for
+part 5 missed.)
 
 **What is missing.** A statement with a zero `ρ` in its hypothesis whose conclusion is `Re ρ = ½`, that is, a reason
 the mirror pair of a zero must coincide in real part. Every statement above holds equally for a pair off the line.

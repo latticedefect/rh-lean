@@ -286,6 +286,75 @@ theorem gap_three_ways {p : ℝ} (hp : 1 < p) :
   have : 0 < (Real.sqrt p - 1) ^ 2 := pow_pos (by linarith) 2
   nlinarith
 
+/-! ## The swap of the two horizons, the areas, and the golden rung -/
+
+/-- `(r₋ − a cos θ)/(M − a cos θ) + (r₊ − a cos θ)/(M − a cos θ) = 2`. The Euler term of a rung and its copy with the
+horizons exchanged add to a constant: the exchanged copy is positive exactly because the term is below `2`, so it
+bounds the term from above and not from below. -/
+theorem swap_sum {M a : ℝ} (θ : ℝ) (hne : M - a * Real.cos θ ≠ 0) :
+    (rm M a - a * Real.cos θ) / (M - a * Real.cos θ) + (rp M a - a * Real.cos θ) / (M - a * Real.cos θ) = 2 := by
+  rw [← add_div, div_eq_iff hne]
+  have := rp_add_rm (M := M) (a := a)
+  linarith
+
+/-- For the hole of rung `D > 2`: `r₋² + a² = D/4` and `r₊² + a² = D(D − 1)/4`, both positive. The two horizon areas
+(up to `4π`) are positive at every rung; this holds whatever the sign of the Euler term. -/
+theorem rung_areas {D : ℝ} (hD : 2 < D) :
+    rm (D / 4) (Real.sqrt (D - 1) / 2) ^ 2 + (Real.sqrt (D - 1) / 2) ^ 2 = D / 4 ∧
+    rp (D / 4) (Real.sqrt (D - 1) / 2) ^ 2 + (Real.sqrt (D - 1) / 2) ^ 2 = D * (D - 1) / 4 ∧
+    0 < D / 4 ∧ 0 < D * (D - 1) / 4 := by
+  obtain ⟨h1, h2⟩ := foldKerr_horizons hD
+  have hsp : RH.FoldOrbits.spinAxis D = (D - 1) / 2 := by unfold RH.FoldOrbits.spinAxis; ring
+  have hs : Real.sqrt (D - 1) ^ 2 = D - 1 := Real.sq_sqrt (by linarith)
+  have ha : (Real.sqrt (D - 1) / 2) ^ 2 = (D - 1) / 4 := by rw [div_pow, hs]; norm_num
+  refine ⟨by rw [h2, ha]; ring, by rw [h1, hsp, ha]; ring, by linarith, by nlinarith⟩
+
+/-- `φ√5 = φ + 2`, it solves `D² − 5D + 5 = 0`, the inner surface gravity of the rung `D = φ√5` is `1/√5`, and
+`φ√5 · (√5/φ) = 5`. At the golden rung the golden ratio cancels from the inner surface gravity and from the product of
+the two golden rungs, leaving `√5`. -/
+theorem golden_rung_root_five :
+    Real.goldenRatio * Real.sqrt 5 = Real.goldenRatio + 2 ∧
+    (Real.goldenRatio * Real.sqrt 5) ^ 2 - 5 * (Real.goldenRatio * Real.sqrt 5) + 5 = 0 ∧
+    km (Real.goldenRatio * Real.sqrt 5 / 4) (Real.sqrt (Real.goldenRatio * Real.sqrt 5 - 1) / 2) = 1 / Real.sqrt 5 ∧
+    Real.goldenRatio * Real.sqrt 5 * (Real.sqrt 5 / Real.goldenRatio) = 5 := by
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have h5pos : 0 < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
+  have hφ := Real.goldenRatio_pos
+  have hD : Real.goldenRatio * Real.sqrt 5 = Real.goldenRatio + 2 := by
+    rw [Real.goldenRatio]; linear_combination (1 / 2 : ℝ) * h5
+  have h2 : 2 < Real.goldenRatio * Real.sqrt 5 := by rw [hD]; linarith
+  refine ⟨hD, ?_, ?_, ?_⟩
+  · rw [hD]; linear_combination (1 : ℝ) * Real.goldenRatio_sq
+  · rw [(foldKerr_kappa h2).1]
+    have e : Real.goldenRatio * Real.sqrt 5 - 2 = Real.goldenRatio := by linarith
+    rw [e, div_eq_div_iff (by positivity) h5pos.ne']; ring
+  · field_simp
+    linear_combination (1 : ℝ) * h5
+
+/-- `(φ + 1)/(φ − 1) = φ³`, `(φ − φ⁻¹)/2 = ½`, `(φ³ − φ⁻³)/2 = 2`, the touch of the rung `φ² + 1` is `log φ`, and
+`log φ³ = 3 log φ`. Under the duality `t ↦ (t + 1)/(t − 1)` of the rungs the golden rung is paired with the rung of
+`φ³`: in units of `log φ` the two touches are `1` and `3`, with `sinh` values `½` and `2`. -/
+theorem golden_touch_dual :
+    (Real.goldenRatio + 1) / (Real.goldenRatio - 1) = Real.goldenRatio ^ 3 ∧
+    (Real.goldenRatio - Real.goldenRatio⁻¹) / 2 = 1 / 2 ∧
+    (Real.goldenRatio ^ 3 - (Real.goldenRatio ^ 3)⁻¹) / 2 = 2 ∧
+    Real.log (Real.sqrt ((Real.goldenRatio ^ 2 + 1) - 1)) = Real.log Real.goldenRatio ∧
+    Real.log (Real.goldenRatio ^ 3) = 3 * Real.log Real.goldenRatio := by
+  have hne : Real.goldenRatio - 1 ≠ 0 := by
+    have := Real.one_lt_goldenRatio; intro h; linarith
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [div_eq_iff hne]
+    linear_combination (-(Real.goldenRatio ^ 2 + 1)) * Real.goldenRatio_sq
+  · rw [Real.inv_goldenRatio]
+    linear_combination (1 / 2 : ℝ) * Real.goldenRatio_add_goldenConj
+  · rw [← inv_pow, Real.inv_goldenRatio]
+    linear_combination
+      (((Real.goldenRatio + Real.goldenConj) ^ 2 + (Real.goldenRatio + Real.goldenConj) + 1
+          - 3 * (Real.goldenRatio * Real.goldenConj)) / 2) * Real.goldenRatio_add_goldenConj
+        - (3 / 2 : ℝ) * Real.goldenRatio_mul_goldenConj
+  · rw [add_sub_cancel_right, Real.sqrt_sq Real.goldenRatio_pos.le]
+  · rw [Real.log_pow]; norm_num
+
 end RH.Bootstrap.Midpoint
 #print axioms RH.Bootstrap.Midpoint.pair_horizon
 #print axioms RH.Bootstrap.Midpoint.pair_sum
@@ -309,3 +378,7 @@ end RH.Bootstrap.Midpoint
 #print axioms RH.Bootstrap.Midpoint.rung3_flip_shells
 #print axioms RH.Bootstrap.Midpoint.shells_one_four_cancel
 #print axioms RH.Bootstrap.Midpoint.gap_three_ways
+#print axioms RH.Bootstrap.Midpoint.swap_sum
+#print axioms RH.Bootstrap.Midpoint.rung_areas
+#print axioms RH.Bootstrap.Midpoint.golden_rung_root_five
+#print axioms RH.Bootstrap.Midpoint.golden_touch_dual
