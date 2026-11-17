@@ -1,0 +1,25 @@
+intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean:315:11: warning: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean:334:37: warning: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean:341:16: warning: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean:343:21: warning: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hΦ, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RH.Bootstrap.CriticalDuality.tailDom_of_approxLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.tailDom_of_approxFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.no_null_of_tailDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.pfLevel_succ_of_critical_tailDom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Bootstrap.CriticalDuality.riemannHypothesis_of_steps_or_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Bootstrap.CriticalDuality.critical_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.step_iff_no_critical_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.step_iff_critical_approxFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.step_iff_critical_tailDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.farkas_of_approxLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.CriticalDuality.farkas_of_approxFar' depends on axioms: [propext, Classical.choice, Quot.sound]
