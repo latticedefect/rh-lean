@@ -480,12 +480,23 @@ TEMPLATE = r'''<!doctype html>
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
-  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-header h1{font-size:16px;margin:0;font-weight:650}
-header nav{display:flex;gap:4px;flex-wrap:wrap}
-header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
 header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+section{scroll-margin-top:calc(var(--hdr,38px) + 10px)}
+.stick{position:sticky;top:var(--hdr,38px);z-index:4;padding:8px 14px;box-shadow:0 6px 16px rgba(0,0,0,.10)}
+.stick .controls{margin:0;gap:6px 22px} .stick .ctl{min-width:150px}
 .spacer{flex:1}
 main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
 section{margin:0 0 48px}
@@ -556,9 +567,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
-  <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -733,22 +743,26 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   the angle is ½ log(D − 1), the half-width of a window of level D − 1. The loop and the torus are a picture of three intake statements: no Lean statement says
   torus, and the intake notes record that the involution has not been tested against any RH statement.</p>
   <div class="card facts" id="ergo-facts" style="margin-bottom:14px"></div>
-  <div class="card" style="margin-bottom:14px"><div class="controls">
+  <div class="card stick"><div class="controls">
     <div class="ctl"><label for="egd">rung D = <b id="egdv"></b></label><input id="egd" type="range" min="2.2" max="32" step="0.1" value="8"></div>
     <div class="ctl"><label for="egu">the flip r ↦ 2M − r: <b id="eguv"></b> of the way</label><input id="egu" type="range" min="0" max="1" step="0.01" value="0"></div>
-    <button class="btn" id="egplay" type="button">Flip</button> <button class="btn" id="egdplay" type="button">Play the dimension</button>
+    <div class="ctl"><label for="egk">the cycle winds <b id="egkv"></b> times round the loop</label><input id="egk" type="range" min="1" max="6" step="1" value="2"></div>
+    <div><button class="btn" id="egplay" type="button">Flip</button> <button class="btn" id="egdplay" type="button">Play the dimension</button></div>
   </div></div>
-  <div class="stats" id="ergo-stats" style="margin-bottom:14px"></div>
-  <div class="grid-sp">
-    <div class="chart"><h4>The loop in space</h4><div class="cap">the meridian of each ergosphere at real angles (solid, in the plane of the page's axis), and its continuation to imaginary angles (dashed, turned a quarter turn out of that plane). Drag to turn.</div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>The loop in space</h4>
       <div class="cvwrap" id="w-ergo" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-ergo"></canvas></div>
-      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere</span><span><span class="chip" style="background:var(--c2)"></span>inner ergosphere</span><span><span class="chip" style="background:var(--ink)"></span>where they touch, r = M</span></div></div>
-    <div class="chart"><h4>The same loop, unrolled</h4><div class="cap">r against the angle: from the equator to the pole at real angles, then from the pole into imaginary angles up to the touch. The flip is the mirror in the line r = M.</div><div id="c-ergo2"></div></div>
+      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere</span><span><span class="chip" style="background:var(--c2)"></span>inner ergosphere</span><span><span class="chip" style="background:var(--ink)"></span>where they touch, r = M</span></div>
+      <div class="cap" style="margin-top:6px">the meridian of each ergosphere at real angles (solid, in the plane of the page's axis), and its continuation to imaginary angles (dashed, turned a quarter turn out of that plane). Drag to turn.</div></div>
+    <div class="chart"><h4>The torus: the loop carried round the axis, and a cycle wound on it</h4>
+      <div class="cvwrap" id="w-etor" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-etor"></canvas></div>
+      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the outer ergosphere's half</span><span><span class="chip" style="background:var(--c2)"></span>the inner ergosphere's half</span><span><span class="chip" style="background:var(--ink)"></span>the two circles r = M the flip fixes</span><span><span class="chip" style="background:var(--live)"></span>the cycle</span></div>
+      <div class="cap" id="etor-cap" style="margin-top:6px"></div></div>
   </div>
-  <div class="chart" style="margin-top:14px"><h4>The torus: the loop carried round the axis, the flip turning it inside out, and a cycle wound on it</h4><div class="cap" id="etor-cap"></div>
-    <div class="controls" style="margin:4px 0 6px"><div class="ctl"><label for="egk">the cycle winds <b id="egkv"></b> times round the loop for one turn round the axis</label><input id="egk" type="range" min="1" max="6" step="1" value="2"></div></div>
-    <div class="cvwrap" id="w-etor" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-etor"></canvas></div>
-    <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>the outer ergosphere's half</span><span><span class="chip" style="background:var(--c2)"></span>the inner ergosphere's half</span><span><span class="chip" style="background:var(--ink)"></span>the two circles r = M the flip fixes</span><span><span class="chip" style="background:var(--live)"></span>the cycle</span></div></div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>The same loop, unrolled</h4><div class="cap">r against the angle: from the equator to the pole at real angles, then from the pole into imaginary angles up to the touch. The flip is the mirror in the line r = M.</div><div id="c-ergo2"></div></div>
+    <div class="stats" id="ergo-stats"></div>
+  </div>
   <p class="note" id="ergo-note"></p>
 </section>
 
@@ -2101,7 +2115,9 @@ function ergoCurves(D, u){ const k = kerrOf(D), M = k.M, a = k.a, ys = Math.acos
     for (let i = 0; i <= 60; i++){ const th = Math.PI / 2 * (1 - i / 60), r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cos(th) ** 2))); P.push([Math.sqrt(r * r + a * a) * Math.sin(th), 0, r * Math.cos(th), i / 60, r, 0]); }
     for (let i = 0; i <= 40; i++){ const y = ys * i / 40, r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cosh(y) ** 2))); P.push([0, Math.sqrt(r * r + a * a) * Math.sinh(y), r * Math.cosh(y), 1 + i / 40, r, 1]); } }
   return {k, ys, out}; }
-function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCanvas('w-ergo', 'c-ergo', 520), c = W / 2, P = proj3(EGV), all = E.out[0].concat(E.out[1]);
+// the loop and the torus as large as the window allows below the header and the section's control bar
+function ergoCap(){ const h = document.querySelector('header').offsetHeight + $('ergo-s').querySelector('.stick').offsetHeight; return Math.max(260, Math.min(520, innerHeight - h - 90)); }
+function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCanvas('w-ergo', 'c-ergo', ergoCap()), c = W / 2, P = proj3(EGV), all = E.out[0].concat(E.out[1]);
   const S = (c - 26) / Math.max(...all.map(p => Math.max(Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2])))), to = (x, y, z) => { const q = P(x, y, z); return [c + S * q[0], c - S * q[1]]; };
   const ink = css('--ink'), mut = css('--muted'), cols = [css('--c1'), css('--c2')], ext = 1.12 * (c - 26) / S;
   for (const [A, B, dash] of [[[-ext, 0, 0], [ext, 0, 0], []], [[0, -ext, 0], [0, ext, 0], [3, 4]], [[0, 0, -ext], [0, 0, ext], []]]){ const p = to(...A), q = to(...B); g.strokeStyle = mut; g.globalAlpha = 0.5; g.lineWidth = 1; g.setLineDash(dash); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
@@ -2114,7 +2130,7 @@ function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCa
   $('egdv').textContent = EGD.toFixed(1); $('eguv').textContent = Math.round(100 * EGU) + '%';
   $('ergo-stats').innerHTML = [[k.rp.toFixed(3), 'outer horizon r₊'], [k.rm.toFixed(3), 'inner horizon r₋'], [k.M.toFixed(3), 'r = M: the radius the flip fixes, where the two surfaces touch'], [E.ys.toFixed(4), 'the imaginary angle of the touch, ½ log(r₊/r₋)'], [(k.rp / k.rm).toFixed(2), 'r₊/r₋ = D − 1: the level whose window has that half-width']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
-  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 300, m = {l: 40, r: 12, t: 10, b: 30}, f = frame(W2, H2, m, [0, 2], [0, 2 * k.M * 1.04], {xt: [0, 1, 2], xfmt: v => ['equator', 'pole', 'touch'][v]});
+  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 260, m = {l: 40, r: 12, t: 10, b: 30}, f = frame(W2, H2, m, [0, 2], [0, 2 * k.M * 1.04], {xt: [0, 1, 2], xfmt: v => ['equator', 'pole', 'touch'][v]});
   b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + `<rect x="${f.sx(1)}" y="${m.t}" width="${f.sx(2) - f.sx(1)}" height="${H2 - m.t - m.b}" style="fill:var(--muted);fill-opacity:.08"/><line x1="${m.l}" x2="${W2 - m.r}" y1="${f.sy(k.M)}" y2="${f.sy(k.M)}" style="stroke:var(--muted);stroke-dasharray:4 3"/>`
     + `<text x="${m.l + 6}" y="${f.sy(k.M) - 5}" class="lbl muted" style="font-size:10.5px">r = M, fixed by the flip</text><text x="${f.sx(1.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">imaginary angles</text><text x="${f.sx(0.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">real angles</text>`
     + E.out.map((C, w) => `<path d="${path(C.map(p => [p[3], p[4]]), f.sx, f.sy)}" style="fill:none;stroke:var(--c${w + 1});stroke-width:2.2"/>`).join('') + `<circle cx="${f.sx(2)}" cy="${f.sy(k.M)}" r="5" style="fill:var(--ink)"/></svg>`;
@@ -2122,7 +2138,7 @@ function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCa
     The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; drawErgoTorus(E); }
 // the torus as a schematic: across the tube is r (measured from r = M), up the tube is the angle travelled (real, then imaginary), round the axis is φ
 const EGT = {yaw: 0.6, pitch: 0.8}; let EGK = 2, EGDRUN = 0;
-function drawErgoTorus(E){ const M = E.k.M, {g, W} = setupCanvas('w-etor', 'c-etor', 600), c = W / 2, P = proj3(EGT), hz = 0.8, R0 = 2.2, top = Math.PI / 2 + E.ys;
+function drawErgoTorus(E){ const M = E.k.M, {g, W} = setupCanvas('w-etor', 'c-etor', ergoCap()), c = W / 2, P = proj3(EGT), hz = 0.8, R0 = 2.2, top = Math.PI / 2 + E.ys;
   const pt = (p, w, sgn) => [(p[4] - M) / M, sgn * (p[5] ? Math.PI / 2 + (p[3] - 1) * E.ys : p[3] * Math.PI / 2), w], thin = C => C.filter((_, i) => i % 3 === 0 || i === C.length - 1), o = thin(E.out[0]), n = thin(E.out[1]);
   const loop = o.map(p => pt(p, 0, 1)).concat(n.slice().reverse().map(p => pt(p, 1, 1)), n.map(p => pt(p, 1, -1)), o.slice().reverse().map(p => pt(p, 0, -1)));   // outer north, inner north back, inner south, outer south back
   const S = (c - 16) / Math.max(R0 + 1.05, hz * top * 1.05), to = (q, ph) => { const rho = R0 + q[0], v = P(rho * Math.cos(ph), rho * Math.sin(ph), hz * q[1]); return [c + S * v[0], c - S * v[1]]; }, cols = [css('--c1'), css('--c2')];
@@ -2375,6 +2391,9 @@ $('ybgrst').addEventListener('click', () => { YBGRUN++; YBF = 0; YBGPLAY = false
 
 function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
 requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+const setHdr = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+document.addEventListener('click', e => { const d = document.querySelector('header details'); if (d.open && !d.contains(e.target)) d.open = false; });
+document.querySelectorAll('header details nav a').forEach(a => a.addEventListener('click', () => { a.closest('details').open = false; }));
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
 </script>
 </body>
