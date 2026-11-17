@@ -19,3 +19,18 @@
 'RH.Connections.NullWindow.comb_term_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.NullWindow.weilBInf_eq_weilB' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connections.NullWindow.groundState_wholeLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.weilBInf_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.groundState_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.eigen_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.eigenvalue_eq_zero_of_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.wholeLineUniqueness_of_nullWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Connections.NullWindow.riemannHypothesis_of_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.riemannHypothesis_of_nearNull_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Connections.NullWindow.riemannHypothesis_of_overlap_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.riemannHypothesis_of_nearNull_overlap_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

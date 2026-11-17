@@ -224,6 +224,135 @@ theorem riemannHypothesis_of_localised_ground_states (hC : LocalisedCompactness)
   exact riemannHypothesis_of_localised_limit hU (fun j => x (φ j)) (hx.comp hφ.tendsto_atTop)
     (fun j => m (φ j)) (fun j => (hgs (φ j)).1) mInf hm p hp
 
+/-! ### The overlap: a symmetric form, a null vector, a ground state
+
+Eigenvectors of a symmetric form with different eigenvalues are orthogonal. For a ground state `θ` of level `x` with
+bottom `m` and any window `h` of the level, `m ∫ θ h = B_∞(h, θ)`. If `h` is nearly null, the right side is small, so
+either the bottom is small or the ground state is nearly orthogonal to `h`. No limit of ground states and no sum over
+zeros is used. -/
+
+/-- The whole-line polarised form is symmetric. -/
+theorem weilBInf_comm (g h : ℝ → ℝ) : weilBInf g h = weilBInf h g := by
+  have e1 : (fun τ => cosTransform g τ * cosTransform h τ * archKernel τ) =
+      fun τ => cosTransform h τ * cosTransform g τ * archKernel τ := by
+    funext τ; ring
+  have e2 : (fun n : ℕ => Λ n / Real.sqrt (n : ℝ) *
+      (RH.ConnectWeil.crossAutocorr g h (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr h g (Real.log (n : ℝ)))) =
+      fun n : ℕ => Λ n / Real.sqrt (n : ℝ) *
+        (RH.ConnectWeil.crossAutocorr h g (Real.log (n : ℝ)) + RH.ConnectWeil.crossAutocorr g h (Real.log (n : ℝ))) := by
+    funext n; ring
+  unfold weilBInf
+  rw [e1, e2]
+  ring
+
+/-- For a ground state `θ` of level `x` with bottom `m` and a window `h` of level `y ≤ x`: `m ∫ θ h = B_∞(h, θ)`. On
+the route: the bottom times the overlap with a window is the form's pairing of that window with the ground state. -/
+theorem groundState_pairing {x m : ℝ} {θ : ℝ → ℝ} (hgs : IsGroundState x m θ) {y : ℝ} {h : ℝ → ℝ}
+    (hy : 1 < y) (hyx : y ≤ x) (hh : IsWindow y h) : m * ∫ w, θ w * h w = weilBInf h θ := by
+  rw [weilBInf_comm]
+  exact ((groundState_wholeLine hgs hy hyx hh).2.2).symm
+
+/-- Two functions that satisfy each other's whole-line eigen-equation with eigenvalues `m` and `m'` have
+`(m − m') ∫ p q = 0`. On the route: eigenvectors of the symmetric form with different eigenvalues are orthogonal. -/
+theorem eigen_orthogonal {m m' : ℝ} {p q : ℝ → ℝ} (hp : weilBInf p q = m * ∫ w, p w * q w)
+    (hq : weilBInf q p = m' * ∫ w, q w * p w) : (m - m') * ∫ w, p w * q w = 0 := by
+  have e : (∫ w, q w * p w) = ∫ w, p w * q w := by
+    congr 1; funext w; ring
+  rw [e, weilBInf_comm] at hq
+  rw [sub_mul]
+  linarith
+
+/-- A function that is null against `p` and not orthogonal to it forces the eigenvalue of `p` to be 0. -/
+theorem eigenvalue_eq_zero_of_null {m : ℝ} {p q : ℝ → ℝ} (hp : weilBInf p q = m * ∫ w, p w * q w)
+    (hq : weilBInf q p = 0) (hne : ∫ w, p w * q w ≠ 0) : m = 0 := by
+  have h := eigen_orthogonal hp (m' := 0) (by rw [hq, zero_mul])
+  rw [sub_zero] at h
+  exact (mul_eq_zero.mp h).resolve_right hne
+
+/-- **Step 3 from a null witness, stated.** Every localised eigenfunction `p` on the whole line has a partner `q` on
+which `p`'s eigen-equation holds, which is null against `p`, and which is not orthogonal to `p`. Not proved here; by
+hand `q` is a convolution of the kernel of `ξ`. -/
+def NullWitness : Prop :=
+  ∀ (m : ℝ) (p : ℝ → ℝ), IsLocalisedEigen m p →
+    ∃ q : ℝ → ℝ, weilBInf p q = m * ∫ w, p w * q w ∧ weilBInf q p = 0 ∧ ∫ w, p w * q w ≠ 0
+
+/-- Step 3 follows from the null witness. On the route: `WholeLineUniqueness` is orthogonality to a null vector. -/
+theorem wholeLineUniqueness_of_nullWitness (h : NullWitness) : WholeLineUniqueness := fun m p hp => by
+  obtain ⟨q, h1, h2, h3⟩ := h m p hp
+  exact eigenvalue_eq_zero_of_null h1 h2 h3
+
+/-- **Door.** Ground states `θ k` at levels `x k → ∞` and windows `h k` of the levels with `B_∞(h k, θ k) → 0` and
+`|∫ θ_k h_k| ≥ δ > 0` give Mathlib's `RiemannHypothesis`. On the route: nearly null windows against which the ground
+states keep an overlap; no limit of the ground states and no localisation is asked. -/
+theorem riemannHypothesis_of_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ) (θ : ℕ → ℝ → ℝ)
+    (hgs : ∀ k, IsGroundState (x k) (m k) (θ k)) (y : ℕ → ℝ) (hy : ∀ k, 1 < y k) (hyx : ∀ k, y k ≤ x k)
+    (h : ℕ → ℝ → ℝ) (hh : ∀ k, IsWindow (y k) (h k)) (δ : ℝ) (hδ : 0 < δ)
+    (hov : ∀ k, δ ≤ |∫ w, θ k w * h k w|)
+    (hnull : Tendsto (fun k => weilBInf (h k) (θ k)) atTop (𝓝 0)) : _root_.RiemannHypothesis := by
+  have hm : Tendsto m atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun k => ?_) (by simpa using hnull.norm.div_const δ)
+    have e := groundState_pairing (hgs k) (hy k) (hyx k) (hh k)
+    have h1 : |m k| * δ ≤ |weilBInf (h k) (θ k)| := by
+      rw [← e, abs_mul]
+      exact mul_le_mul_of_nonneg_left (hov k) (abs_nonneg _)
+    simp only [Real.norm_eq_abs]
+    rw [le_div_iff₀ hδ]
+    exact h1
+  exact riemannHypothesis_of_lowerAt_tendsto x hx m hm fun k => (hgs k).1
+
+/-- `h` is null, up to `ε`, against every even unit `L²` function in the window of level `x`:
+`|B_∞(h, θ)| ≤ ε`. On the route: what a truncation of a whole-line null vector is at a level. -/
+def NearNull (x ε : ℝ) (h : ℝ → ℝ) : Prop :=
+  ∀ θ : ℝ → ℝ, MemLp θ 2 volume → (∀ w, θ (-w) = θ w) → (∀ w, Real.log x / 2 < |w| → θ w = 0) →
+    ∫ w, θ w ^ 2 = 1 → |weilBInf h θ| ≤ ε
+
+/-- **Door.** Windows `h k` of levels `x k → ∞` that are null up to `ε k → 0`, and ground states that keep an overlap
+`|∫ θ_k h_k| ≥ δ > 0` with them, give Mathlib's `RiemannHypothesis`. On the route: the first input is a statement
+about nearly null windows alone; the second is the one input from the ground states. -/
+theorem riemannHypothesis_of_nearNull_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ)
+    (θ : ℕ → ℝ → ℝ) (hgs : ∀ k, IsGroundState (x k) (m k) (θ k)) (y : ℕ → ℝ) (hy : ∀ k, 1 < y k)
+    (hyx : ∀ k, y k ≤ x k) (h : ℕ → ℝ → ℝ) (hh : ∀ k, IsWindow (y k) (h k)) (ε : ℕ → ℝ)
+    (hε : Tendsto ε atTop (𝓝 0)) (hnn : ∀ k, NearNull (x k) (ε k) (h k)) (δ : ℝ) (hδ : 0 < δ)
+    (hov : ∀ k, δ ≤ |∫ w, θ k w * h k w|) : _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_overlap x hx m θ hgs y hy hyx h hh δ hδ hov ?_
+  refine squeeze_zero_norm (fun k => ?_) hε
+  obtain ⟨_, hL, hev, hsupp, hunit, _⟩ := hgs k
+  rw [Real.norm_eq_abs]
+  exact hnn k (θ k) hL hev hsupp hunit
+
+/-- **Door, with rates.** Ground states `θ k` at levels `x k → ∞`, windows `h k` of the levels, and bounds
+`0 < δ k ≤ |∫ θ_k h_k|` with `|B_∞(h k, θ k)| / δ k → 0` give Mathlib's `RiemannHypothesis`. On the route: the overlap
+may tend to 0, as long as it stays above the windows' null defect. -/
+theorem riemannHypothesis_of_overlap_rate (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ)
+    (θ : ℕ → ℝ → ℝ) (hgs : ∀ k, IsGroundState (x k) (m k) (θ k)) (y : ℕ → ℝ) (hy : ∀ k, 1 < y k)
+    (hyx : ∀ k, y k ≤ x k) (h : ℕ → ℝ → ℝ) (hh : ∀ k, IsWindow (y k) (h k)) (δ : ℕ → ℝ) (hδ : ∀ k, 0 < δ k)
+    (hov : ∀ k, δ k ≤ |∫ w, θ k w * h k w|)
+    (hnull : Tendsto (fun k => |weilBInf (h k) (θ k)| / δ k) atTop (𝓝 0)) : _root_.RiemannHypothesis := by
+  have hm : Tendsto m atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun k => ?_) hnull
+    have e := groundState_pairing (hgs k) (hy k) (hyx k) (hh k)
+    have h1 : |m k| * δ k ≤ |weilBInf (h k) (θ k)| := by
+      rw [← e, abs_mul]
+      exact mul_le_mul_of_nonneg_left (hov k) (abs_nonneg _)
+    simp only [Real.norm_eq_abs]
+    rw [le_div_iff₀ (hδ k)]
+    exact h1
+  exact riemannHypothesis_of_lowerAt_tendsto x hx m hm fun k => (hgs k).1
+
+/-- **Door, with rates.** Windows `h k` of levels `x k → ∞` that are null up to `ε k`, and ground states with
+`0 < δ k ≤ |∫ θ_k h_k|` and `ε k / δ k → 0`, give Mathlib's `RiemannHypothesis`. On the route: the ground states'
+overlap with nearly null windows need only stay above the windows' null defect. -/
+theorem riemannHypothesis_of_nearNull_overlap_rate (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ)
+    (θ : ℕ → ℝ → ℝ) (hgs : ∀ k, IsGroundState (x k) (m k) (θ k)) (y : ℕ → ℝ) (hy : ∀ k, 1 < y k)
+    (hyx : ∀ k, y k ≤ x k) (h : ℕ → ℝ → ℝ) (hh : ∀ k, IsWindow (y k) (h k)) (ε : ℕ → ℝ)
+    (hnn : ∀ k, NearNull (x k) (ε k) (h k)) (δ : ℕ → ℝ) (hδ : ∀ k, 0 < δ k)
+    (hov : ∀ k, δ k ≤ |∫ w, θ k w * h k w|) (hrate : Tendsto (fun k => ε k / δ k) atTop (𝓝 0)) :
+    _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_overlap_rate x hx m θ hgs y hy hyx h hh δ hδ hov ?_
+  refine squeeze_zero (fun k => div_nonneg (abs_nonneg _) (hδ k).le) (fun k => ?_) hrate
+  obtain ⟨_, hL, hev, hsupp, hunit, _⟩ := hgs k
+  exact div_le_div_of_nonneg_right (hnn k (θ k) hL hev hsupp hunit) (hδ k).le
+
 end RH.Connections.NullWindow
 
 #print axioms RH.Connections.NullWindow.lowerAt_mono
@@ -237,3 +366,12 @@ end RH.Connections.NullWindow
 #print axioms RH.Connections.NullWindow.comb_term_eq_zero
 #print axioms RH.Connections.NullWindow.weilBInf_eq_weilB
 #print axioms RH.Connections.NullWindow.groundState_wholeLine
+#print axioms RH.Connections.NullWindow.weilBInf_comm
+#print axioms RH.Connections.NullWindow.groundState_pairing
+#print axioms RH.Connections.NullWindow.eigen_orthogonal
+#print axioms RH.Connections.NullWindow.eigenvalue_eq_zero_of_null
+#print axioms RH.Connections.NullWindow.wholeLineUniqueness_of_nullWitness
+#print axioms RH.Connections.NullWindow.riemannHypothesis_of_overlap
+#print axioms RH.Connections.NullWindow.riemannHypothesis_of_nearNull_overlap
+#print axioms RH.Connections.NullWindow.riemannHypothesis_of_overlap_rate
+#print axioms RH.Connections.NullWindow.riemannHypothesis_of_nearNull_overlap_rate

@@ -155,9 +155,9 @@ door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+
 
 ## 6. The chain in Lean (`LocalisedLimit.lean`; Tom: "Yes, try it")
 
-`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 11 theorems,
-7 definitions, three doors, `lake env lean` exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
-(`LocalisedLimit.out`, 11 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
+`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 20 theorems,
+9 definitions, seven doors (this section and §7), `lake env lean` exit 0, every theorem within `[propext,
+Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 20 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
 `weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Intake, not sealed. It is §5 over the
 record's form `RH.Thesis.weilForm` (pole term included, every window of the level).
 
@@ -215,4 +215,58 @@ What the Lean does and does not contain:
   sum, null vector), `plans_2026-11-17/widen_core_attempt/WidenCoreAttempt.lean` (`PFCofinal`: photon-free positivity
   at unboundedly many integer levels is RH; the lower-bound form here allows negative bottoms tending to 0 and uses
   every window). `scripts/dupscan.py` not run.
+
+## 7. The overlap (same file; Tom: "take your shot it should be obvious")
+
+What was obvious and missed in §5 and §6: the form is symmetric, so eigenvectors with different eigenvalues are
+orthogonal; and the kernel of `ξ` is a null vector of the whole-line form whatever the zeros are (its transform is `ξ`,
+which vanishes at every zero). Nothing has to be passed to a limit and no sum over zeros is needed.
+
+Proved (in `LocalisedLimit.lean`):
+
+* `weilBInf_comm`: `B_∞(g, h) = B_∞(h, g)`.
+* `groundState_pairing`: for a ground state `θ` of level `x` with bottom `m` and every window `h` of a level `y ≤ x`,
+  `m ∫ θ h = B_∞(h, θ)`. The bottom times the overlap with a window is the form's pairing of that window with the
+  ground state. If `h` is nearly null the right side is small: the bottom is small, or the ground state is nearly
+  orthogonal to `h`.
+* `eigen_orthogonal`, `eigenvalue_eq_zero_of_null`: two functions satisfying each other's whole-line eigen-equation
+  with eigenvalues `m`, `m′` have `(m − m′) ∫ p q = 0`; a function null against `p` and not orthogonal to it forces
+  `m = 0`.
+* `NullWitness` (definition, a `Prop`) and `wholeLineUniqueness_of_nullWitness`: step 3 of §5 is orthogonality to a
+  null vector. The Laplace transform and the sum over zeros of §5's step 3 are not needed for it.
+* `NearNull x ε h` (definition): `|B_∞(h, θ)| ≤ ε` for every even unit `L²` function `θ` in the window of level `x`.
+* **Doors** `riemannHypothesis_of_overlap`, `riemannHypothesis_of_nearNull_overlap`, and with rates
+  `riemannHypothesis_of_overlap_rate`, `riemannHypothesis_of_nearNull_overlap_rate`: ground states `θ_k` at levels
+  tending to infinity, windows `h_k` of the levels null up to `ε_k`, and `0 < δ_k ≤ |∫ θ_k h_k|` with `ε_k/δ_k → 0`,
+  give Mathlib's `RiemannHypothesis`. Each proof is `groundState_pairing`, a squeeze, and the door of step 4.
+
+What these doors ask, and what they no longer ask:
+
+* Not asked: localisation of the ground states, a limit of them, `LocalisedCompactness`, `WholeLineUniqueness`. The two
+  doors of §6 that take those remain in the file; this route does not use them.
+* Asked, and by hand independent of RH: windows null up to `ε_k → 0`. By hand they are the kernel of `ξ`,
+  `Φ(u) = 2 Σ_n (2π²n⁴e^{9|u|/2} − 3πn²e^{5|u|/2}) e^{−πn²e^{2|u|}}` (`ξ(½ + z) = ∫ Φ e^{zu}`), cut smoothly to the window:
+  `B_∞(Φ, h) = 0` for every window `h`, and the cut leaves a defect of the size of `Φ` where the cut begins, which falls
+  like `e^{−π x^θ}` in the level. Why `Φ` is null, by hand: in the proof of the explicit formula for the pair `(Φ, h)`
+  the integrand carries `ξ · ζ′/ζ`, which is `ξ′` minus `ξ` times the logarithmic derivative of the gamma factor and
+  of `s(s − 1)`: no pole at a zero, so the contour moves freely; the term with `ξ′` is odd about the centre and drops;
+  the rest is the pole and archimedean terms. Not in Lean: it needs Mellin inversion for `Φ ∗ h` and the decay of `ξ`
+  on vertical lines. This is the one statement left on this route that does not depend on RH.
+* Asked, of RH's strength: the ground states exist and their overlap with those windows stays above `ε_k`. In words:
+  the ground state of the level's form is not orthogonal to the kernel of `ξ`. If RH fails, the receipt
+  `2026-11-17_edge_state_control` shows what happens in the family it ran: the bottom is taken over by an edge state,
+  and an eigenvector with a different eigenvalue is orthogonal to the localised one.
+* The identity `m = B_∞(h, θ)/∫ θ h` holds for every window `h` of the level with `∫ θ h ≠ 0`; it is exact at each
+  level.
+
+Quick tests (this folder's `scratch/`, float64, no proposal, no receipt; numbers reported to Tom in the session, not
+written here): `null_vector_check.py` (is `B_∞(Φ, h) = 0` in the normalisation of the Lean definitions, for three
+windows, and what does a cut of `Φ` leave), `overlap_check.py` (on the stored ground states of `ζ`: the overlap with the
+cut kernel, and `m ∫ θ h` against `B_∞(h, θ)`).
+
+Record searched for this section: `Theorems/` by name (explicit formula, zero sum, null vector, kernel);
+`RH.CMStrip.StripLevel.level_explicit_formula` and its six companions (frozen; a rectangle formula for another completed
+function, statements read) and `RH.Bridge.KappaRH.QΞVf_eq_zero_sum`; `Def_RH_Connections_NullWindow` (`IsNullVector`,
+finite level). Not found: the kernel of `ξ` as a null vector of `weilForm`, or the pairing identity. Not read: the
+proofs of those frozen statements; `LIVE_PROOF.md` beyond earlier hits. `scripts/dupscan.py` not run.
 
