@@ -152,3 +152,67 @@ door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+
   `L(χ₋₄)L(χ₅)` has 10 negative coefficients of `−F′/F` below 70, so the sign of the coefficients is not what separates
   the groups.
 * What it does not say: anything about `ζ` (its stored levels stop at 4), or that the argument is proved.
+
+## 6. The chain in Lean (`LocalisedLimit.lean`; Tom: "Yes, try it")
+
+`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 11 theorems,
+7 definitions, three doors, `lake env lean` exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
+(`LocalisedLimit.out`, 11 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
+`weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Intake, not sealed. It is §5 over the
+record's form `RH.Thesis.weilForm` (pole term included, every window of the level).
+
+Proved:
+
+* `LowerAt x m` (definition: `m ∫ g² ≤ W_x(g)` on every window of level `x`), `lowerAt_mono` (a lower bound at level
+  `x` is one at every level `1 < y ≤ x`), `weilForm_nonneg_of_lowerAt_tendsto`.
+* **Door** `riemannHypothesis_of_lowerAt_tendsto` (step 4): lower bounds at levels tending to infinity that tend to 0
+  give Mathlib's `RiemannHypothesis`. `riemannHypothesis_iff_lowerAt_tendsto`: such bounds exist exactly when RH holds.
+  So the input of step 4 is RH said as "the bottom tends to 0"; negative bottoms are allowed along the way.
+* `weilB_self`: the sealed polarised form on the diagonal is the form.
+* `weilBInf` (definition: the polarised form with every `n` in the comb), `crossAutocorr_eq_zero_of_support`,
+  `comb_term_eq_zero`, `weilBInf_eq_weilB`: on a function vanishing outside the window of level `x` and a window of
+  level `y ≤ x`, the whole-line form is the sealed `weilB x`. This ties the new definition to the record's.
+* `IsGroundState x m θ` (definition: `LowerAt x m` and an even unit `L²` function in the window with the weak
+  eigen-equation `B_x(θ, h) = m ∫ θ h` against every window of the level), `groundState_wholeLine`: a ground state
+  satisfies the whole-line eigen-equation against every window of level `y ≤ x`. This is the start of step 2.
+
+Stated, not proved (definitions of type `Prop`, taken as hypotheses by the doors):
+
+* `IsLocalisedEigen m p`: an even `p`, not zero in `L²`, with `∫ p² e^{2c|w|} < ∞` for some `c > ½`, satisfying the
+  whole-line weak eigen-equation with eigenvalue `m` against every window of every level (summability of the comb and
+  integrability of the archimedean pairing are part of the predicate, so no default value of an integral or a sum can
+  satisfy it by accident).
+* `UniformlyLocalised θ`: `∫ θ_k² e^{2c|w|} ≤ C` for one `c > ½` and every `k`.
+* `LocalisedCompactness` (step 2): uniformly localised ground states at levels tending to infinity have a subsequence
+  whose bottoms converge to some `m_∞` for which a localised eigenfunction exists.
+* `WholeLineUniqueness` (step 3): `IsLocalisedEigen m p → m = 0`.
+
+Doors on them:
+
+* `riemannHypothesis_of_localised_limit`: `WholeLineUniqueness`, lower bounds at levels tending to infinity converging
+  to `m_∞`, and a localised eigenfunction with eigenvalue `m_∞`, give RH.
+* `riemannHypothesis_of_localised_ground_states`: `LocalisedCompactness`, `WholeLineUniqueness`, and uniformly
+  localised ground states at levels tending to infinity, give RH.
+
+What the Lean does and does not contain:
+
+* Inside Lean: step 4, the composition of the four steps, and the first move of step 2. Not inside Lean: steps 2 and 3
+  themselves. The last door is a theorem with two unproved analytic statements among its hypotheses; it is not a
+  reduction of RH to the localisation bound until they are proved.
+* By hand, both statements are independent of RH. Step 2 is a compactness argument: the bottoms are bounded above by
+  `lowerAt_mono`; the comb of a function localised at rate `c > ½` is bounded by `Σ Λ(n) n^{−½−c}`, so the archimedean
+  energy of the ground states is bounded, which with the localisation gives a subsequence converging in `L²`; the
+  bottoms are then bounded below through the eigen-equation against one window, and every term of the equation passes
+  to the limit. Step 3 is §5's step 3. Neither has been checked beyond that sketch; if either is false as stated the
+  last door is empty.
+* Step 3 needs Weil's explicit formula for the pair (a localised function, a window) and a uniqueness statement for the
+  sum of exponentials over the zeros. The record has a zero sum over a rectangle for a general entire function
+  (`RH.Bridge.KappaRH.QΞVf_eq_zero_sum`, frozen; statement read, not its proof) and no explicit formula for
+  `RH.Thesis.weilForm` as a sum over the zeros of `ζ`; that is the missing piece.
+* The localised eigenfunction with eigenvalue 0 that the argument expects in every case is the kernel of `ξ`; that it
+  satisfies `IsLocalisedEigen 0` is not proved here either.
+* Record searched for this file: `Theorems/` by name (weilForm, PFLevel, lamStar, stability, thesisRH, explicit, zero
+  sum, null vector), `plans_2026-11-17/widen_core_attempt/WidenCoreAttempt.lean` (`PFCofinal`: photon-free positivity
+  at unboundedly many integer levels is RH; the lower-bound form here allows negative bottoms tending to 0 and uses
+  every window). `scripts/dupscan.py` not run.
+
