@@ -1,6 +1,6 @@
 # centred_envelope — run
 
-- QUESTION: on the ground states stored by `door_ground_states` (the Connes–van Suijlekom door's own form, ζ at x = 1.5 … 4, ℚ(i) at x = 2 … 20), does the envelope E_x(s) = (Tθ_x(s)/Tθ_x(2))·(Ξ(2)/Ξ(s)) of the centred transform, off the critical line (σ = 0.6 … 3, τ ≤ 10), settle as the level doubles (the half-plane ground-state door with the prefactor c_k e^{σ_k(s−½)/2}) and move toward a constant on ζ (the whole-plane door with c_k e^{iσ_k z/2})? (Tom: "Yes, register it", "Yes, run it")
+- QUESTION: on the ground states stored by `door_ground_states` (the Connes–van Suijlekom door's own form, ζ at x = 1.5 … 4, ℚ(i) at x = 2 … 20), does the envelope E_x(s) = (Tθ_x(s)/Tθ_x(2))·(Ξ(2)/Ξ(s)) of the centred transform, off the critical line (σ = 0.6 … 3, τ ≤ 10), settle as the level doubles (the half-plane ground-state door with the prefactor c_k e^{σ_k(s−½)/2}) and move toward a constant on ζ (the whole-plane door with c_k e^{iσ_k z/2})? (Tom: "Yes, register it", "Yes, run it") Not a test of `hconv`: either answer is a trend on stored levels and enters no door.
 - NODES: none (context: intake `RH.ConnesVSQuad.GroundLimit.riemannHypothesis_of_weil_ground_states_envelope_cfun`, `RH.ConnesVSQuad.Wire.riemannHypothesis_of_weil_ground_states_cfun`, `RH.ConnesVSQuad.QiGround.riemannHypothesis_of_weilK_ground_states_limit_cfun`, `RH.ConnesVSQuad.ScaleNoGo.sigma_tendsto_zero`)
 
 ## Proposal
@@ -8,7 +8,10 @@ Registered in `proposal.md` (commit a5d3e41fa) before any computation; generator
 `compute/sage/centred_envelope/centred_envelope.py` committed in 8d9ba8b32 before its run (smoke test on 16 levels in
 `.lake/centred/smoke/`, not kept; it found one formatting fault, the fingerprint of C6 written as a complex string, fixed
 before the commit). No amendment. One point the proposal leaves implicit: the grid point `s = 1` (`σ = 1`, `τ = 0`)
-is evaluated with the limit `Ξ(1) = ½` on both rungs, not through `ζ`'s pole.
+is evaluated with the limit `Ξ(1) = ½` on both rungs, not through `ζ`'s pole. After the run, by hand (Tom: "did you
+wirte doesn't establish", "the next agent won't read trend"): `RESULTS.md`'s VERDICT line put in the index's form (the
+generator wrote `S positive; C positive`, which `scripts/receipts-index.py` reads as `S`; the generator is unchanged),
+the line on what the verdict does not show added under it, and the sentence above added to the QUESTION.
 
 ## Environment
 `sage -python` (Python 3.14.3, mpmath 1.4.1, numpy 2.4.4; macOS-26.5.1-arm64). 12 worker processes. 50 digits.

@@ -1,6 +1,11 @@
 # centred_envelope — results (2026-11-17)
 
-VERDICT: S positive; C positive
+VERDICT: positive (Part S positive; Part C positive)
+
+What this does not show: `hconv` for any door. "Positive" is the registered trend on the stored levels (`ζ` to level 4,
+`ℚ(i)` to 20, heights `≤ 10`): not convergence and not a limit, and no door is entered by it. At height 30 the `ζ`
+envelope is still 165 at level 4, and `ℚ(i)` is not settled (`q(10) = 1.65`). `hconv` is as open as before the run
+(`proposal.md`, "What the run does not show").
 
 Controls: C1_rel 1.26e-44, C2_xi2 0, C2_L1 0, C2_refl_rel 2.84e-50, C3_max 0.000218, C5_rel 2.84e-50, C6_rel 0, C4 {"1:3.0000": {"stored_zero": 14.134771381254685, "sign_change": true, "imag_rel": 0.0}, "1:4.0000": {"stored_zero": 14.134725143042509, "sign_change": true, "imag_rel": 0.0}, "2:10.000": {"stored_zero": 6.020952409127641, "sign_change": true, "imag_rel": 0.0}, "2:20.000": {"stored_zero": 6.020948904699919, "sign_change": true, "imag_rel": 0.0}}, C3 per level {"1:2.0000": 1.09e-07, "1:3.0000": 6.83e-06, "1:4.0000": 2.56e-05, "2:10.000": 7.8e-05, "2:15.000": 0.000181, "2:20.000": 0.000218, "2:5.000": 1.2e-05} (C1_pass True, C2_pass True, C3_pass True, C4_pass True, C5_pass True, C6_pass True)
 
