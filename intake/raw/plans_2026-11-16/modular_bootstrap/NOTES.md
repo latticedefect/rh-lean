@@ -24,7 +24,7 @@ Three things are in this folder:
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
   photon-free positivity (monotone in `ĝ²`, the translation bound, null windows spread), and the test that rules a far
   completion out (§4i).
-* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 7 definitions, 15 theorems, two doors: the level chain of
+* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 8 definitions, 33 theorems and lemmas, four doors: the level chain of
   the form of `ℚ(√5)` (which primes enter, the form below level 4, the levels up to 2, the door given the field's
   criterion) (§4j).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
@@ -723,7 +723,7 @@ Tom (after §4h part 7): "Yes, build it" (the level chain of `ℚ(√5)`, the co
 cubic and z4 is hexagonal" (the second and fourth shells of the watcher's fcc picture: 6 points and 12 points; under the
 flip of the prime-2 hole they land at `(√2 − 1)²/2` and `−½`, §4h part 5).
 
-`GoldenChain.lean`: 7 definitions, 15 theorems, `lake env lean` exit 0, standard axioms, on sealed statements
+`GoldenChain.lean`: 8 definitions, 33 theorems and lemmas, `lake env lean` exit 0, standard axioms, on sealed statements
 (`weilForm_eq_of_le`, `autocorr_eq_zero_of_far`, `integrable_cosTransform_sq`, `integrableOn_sq_arch`,
 `photonFree_le_two`, `primeComb_eq_zero_of_le_two`, `xi_zero_iff`, `xiZero_im_ne_zero`, `thesisRH_iff_rh`). Two doors.
 
@@ -753,8 +753,22 @@ weilFormChi5`, `PFLevelG`, `WeilCriterionG`.
 * Doors: `riemannHypothesis_of_pfLevelG` (the criterion and every level) and `riemannHypothesis_of_pfLevelG_ge_three`
   (the criterion and `PFLevelG n` for every integer `n ≥ 3`).
 
+**The criterion, first piece: `L(t, χ₅) ≠ 0` at real `t > 0`** (Tom: "actually can we try the crtieron now").
+Read first: `ChiGen.lean` (the formula `L(s, χ) = s∫₁^∞ S(x) x^{−s−1} dx` and its use of nonnegative partial sums),
+`ChiNeg3.lean`, `ECriterion.lean` (whole), `GenDoor.lean`'s door, `GoldenDoor.lean`'s one-sided door, the first 125
+lines of `EFarPairing.lean`. **[Lean]** `chi5v_ofReal` (the real sequence is Mathlib's `χ₅`), `abs_chi5v_le`,
+`sum_chi5v_eq` (partial sums `1, 0, −1, 0, 0`), `abs_sum_chi5v_le`; `LFunction_eq'` (the formula on `Re s > 0` for
+partial sums bounded in absolute value: `ChiGen`'s proof with `|S| ≤ B` in place of `0 ≤ S ≤ B`); `partS_chi5v`
+(`S(x) = blk(x) − blk(x − 2)`, `blk` the indicator of integer part `≡ 1` mod 5); `integral_partS_chi5v_pos` (for a
+positive, strictly decreasing, integrable weight `r`, `∫₁^∞ S r = ∫₁^∞ blk(y)(r(y) − r(y + 2)) dy > 0`);
+**`LFunction_chi5_ne_zero_of_real`**. Applied by two doors: `zeta_mul_L_chi5_ne_zero_of_oneSided` (**[sealed]**
+`ChiGen.ne_zero_of_oneSided_dilAvgPGenZ` at `χ₅`: a one-sided bound on the dilation average of `ψ(x) − x + ψ(x, χ₅)`
+gives `ζ(s) L(s, χ₅) ≠ 0`) and `riemannHypothesis_of_oneSided_golden_reader` (**[sealed]**
+`RH.GoldenResidue.riemannHypothesis_of_oneSided_golden` with its hypothesis on real points discharged: its input is
+now the one-sided bound alone).
+
 **Open inputs of the doors.**
-1. `WeilCriterionG`. Not proved. On the `ℚ(i)` pattern it needs (a) `L(t, χ₅) ≠ 0` at real `t > ½`: `ChiGen`'s
+1. `WeilCriterionG`. Not proved; of its two inputs on the `ℚ(i)` pattern, (a) below is now proved. On the `ℚ(i)` pattern it needs (a) `L(t, χ₅) ≠ 0` at real `t > ½`: `ChiGen`'s
    argument asks for nonnegative partial sums of the character, and `χ₅`'s are `1, 0, −1, 0, 0` (not nonnegative; the
    sums of the partial sums `1, 1, 0, 0, 0` are, which would need a second summation by parts, not in Lean here); (b) the
    far pairing of the golden form (the counterpart of `pfK_far_bound`).
