@@ -2112,8 +2112,9 @@ $('spplay').addEventListener('click', () => { if (SPRUN){ cancelAnimationFrame(S
 const EGV = {yaw: 0.85, pitch: 0.3}; let EGD = 8, EGU = 0, EGRUN = 0;
 function ergoCurves(D, u){ const k = kerrOf(D), M = k.M, a = k.a, ys = Math.acosh(M / a), fl = r => (1 - u) * r + u * (2 * M - r), out = [[], []];
   for (const sg of [1, -1]){ const P = out[sg > 0 ? 0 : 1];
-    for (let i = 0; i <= 60; i++){ const th = Math.PI / 2 * (1 - i / 60), r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cos(th) ** 2))); P.push([Math.sqrt(r * r + a * a) * Math.sin(th), 0, r * Math.cos(th), i / 60, r, 0]); }
-    for (let i = 0; i <= 40; i++){ const y = ys * i / 40, r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cosh(y) ** 2))); P.push([0, Math.sqrt(r * r + a * a) * Math.sinh(y), r * Math.cosh(y), 1 + i / 40, r, 1]); } }
+    for (let i = 0; i <= 90; i++){ const th = Math.PI / 2 * (1 - i / 90), r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cos(th) ** 2))); P.push([Math.sqrt(r * r + a * a) * Math.sin(th), 0, r * Math.cos(th), i / 90, r, 0]); }
+    // past the pole: r = M ± √(M² − a² cosh² y) has a square-root edge at the touch, so the steps in y bunch up there (ys − y ∝ t²) and r moves evenly into r = M
+    for (let i = 0; i <= 120; i++){ const t = 1 - i / 120, y = ys * (1 - t * t), r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cosh(y) ** 2))); P.push([0, Math.sqrt(r * r + a * a) * Math.sinh(y), r * Math.cosh(y), 1 + y / ys, r, 1]); } }
   return {k, ys, out}; }
 // the loop and the torus as large as the window allows below the header and the section's control bar
 function ergoCap(){ const h = document.querySelector('header').offsetHeight + $('ergo-s').querySelector('.stick').offsetHeight; return Math.max(260, Math.min(520, innerHeight - h - 90)); }
