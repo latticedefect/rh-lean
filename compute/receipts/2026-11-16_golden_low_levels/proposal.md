@@ -68,4 +68,17 @@ Reported with no verdict: `μ(x)` and `m(x)` at every level and at `x = 4`; the 
   verdict says only that the chain is not dead below level 4.
 * Nothing about levels `≥ 4`, where the terms at 4, 5, 9, 11 enter.
 
+## Amendment 1 (2026-11-16, before any computation): the disclosure, completed
+The search of `compute/INDEX.md` named in the disclosure returned earlier runs that share the idea or the name; the
+sentence "no run of this question exists" stands only in the sense that none computes `μ(x)` above level 2 or the form
+of `ζ · L(·, χ₅)`. By receipt (index rows read; the receipts themselves were not opened in this pass):
+* `2026-10-30_rung_x2` (positive): the band theorem's margin on the prime-free rung `x < 2`. The same object as here
+  (the archimedean form where no prime enters) below level 2.
+* `2026-10-26_kappa_resonance` (negative): the generalised eigenvalues of the pole-free window form `arch − comb` as the
+  window length grows, for `ζ`, `L(η)` and a control. With the comb; not prime-free.
+* `2026-10-29_golden_cone` (verdict A), `2026-10-29_phi_spiral` (mixed), `2026-10-31_golden_cx` (negative): "golden" by
+  name: the Weil element in `ℝ ⊗ ℚ(√5)` at Brandt levels, the Hecke action on golden pairs, the golden stretch
+  `W_{x^φ}(h(·/φ)) ≥ c_x W_x(h)`. None is the level form of `ζ · L(·, χ₅)`.
+No object, hypothesis, control or verdict rule is changed by this amendment.
+
 Nothing computed; no generator yet.
