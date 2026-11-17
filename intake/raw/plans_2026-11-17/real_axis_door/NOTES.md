@@ -262,10 +262,28 @@ What these doors ask, and what they no longer ask:
 Quick tests (this folder's `scratch/`, float64, no proposal, no receipt; numbers reported to Tom in the session, not
 written here): `null_vector_check.py` (is `B_∞(Φ, h) = 0` in the normalisation of the Lean definitions, for three
 windows, and what does a cut of `Φ` leave), `overlap_check.py` (on the stored ground states of `ζ`: the overlap with the
-cut kernel, and `m ∫ θ h` against `B_∞(h, θ)`). Registered (Tom: "Yes, register it"), not run:
-`compute/receipts/2026-11-17_kernel_null_overlap/proposal.md`, which discloses their numbers: the kernel's nullity at
-40 digits, the defect of a smooth cut along eight levels, and the overlap of the bottom state with the cut kernel on
-the stored ground states of `ζ` and `ℚ(i)` and on the five functions of `2026-11-17_edge_state_control`.
+cut kernel, and `m ∫ θ h` against `B_∞(h, θ)`). Registered (Tom: "Yes, register it") and run (Tom: "Yes, add and
+run", with the LMFDB zero lists as a control): `compute/receipts/2026-11-17_kernel_null_overlap/`, verdict inconclusive
+by its registered rule.
+
+Measured there (the proposal, its two amendments and `RUN.md` say what was seen beforehand):
+
+* The kernel of `ξ` is null in the normalisation of the Lean definitions: for six windows, at 45 digits, the pairing is
+  `10⁻³⁵` to `2·10⁻⁴¹` of the sum of its three parts.
+* The defect of its cut on the outer quarter of the window (a sup over unit functions in the span of 80 basis functions
+  of the level's window): 0.145, 0.0256, 0.0059, `1.3·10⁻⁴`, `6.4·10⁻⁶`, `1.2·10⁻⁸`, `4.3·10⁻¹¹`, `1.1·10⁻¹⁵` at levels
+  2, 3, 4, 6, 8, 12, 16, 24.
+* The overlap of the bottom state with the cut kernel: `ζ`, at least 0.988 on the 201 stored levels; `ℚ(i)`, at least
+  0.995 from level 5; `L(χ₋₄)L(χ₅)`, at least 0.9907 from level 10; `ζ_K`, 0.941 at levels 10 and 12, at least 0.959 from
+  14, 0.999 at 70. For the combinations with off-line zeros: at most 0.039, 0.118, 0.125 after their critical level
+  (0 by parity when the bottom is odd), at least 0.846 before it; the localised even state of `c = ½` keeps 0.995.
+* The pairing identity's bound `|∫ θ h|/√∫h² ≤ ε/|m|` holds in every row measured, and is nearly attained by the edge
+  states at level 70.
+* What missed its threshold: `ζ_K`'s overlap at levels 10 and 12 (0.95 asked); the stored matrices against the Lean
+  definitions by quadrature at level 10 (`1.3·10⁻¹¹` relative, `10⁻¹²` asked; `7·10⁻¹⁶` at level 3); the 40-function
+  basis at level 24. Nothing was refuted.
+* What it does not say: that nearly null windows exist at every level (eight levels of one cut on a finite basis), or
+  anything about `ζ` beyond level 4.
 
 Record searched for this section: `Theorems/` by name (explicit formula, zero sum, null vector, kernel);
 `RH.CMStrip.StripLevel.level_explicit_formula` and its six companions (frozen; a rectangle formula for another completed
