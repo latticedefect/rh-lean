@@ -85,8 +85,8 @@ it. Nothing in the record gives one; the identities above hold at every level an
 Tom: "the primes are just the frquencyes ofr the heck of the two touching ergospheres reimen is the interface pattern
 squising it down to the limit"; "go for it"; "yeah and that isling interference lee yang now".
 
-`TouchStep.lean`: namespace `RH.TouchStep`, 13 theorems, no `sorry`, `lake env lean` exit 0, every theorem on
-`[propext, Classical.choice, Quot.sound]`. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`, the frozen
+`TouchStep.lean`: namespace `RH.TouchStep`, 21 theorems (13 here, 8 in §8), no `sorry`, `lake env lean` exit 0, every
+theorem's axioms within `[propext, Classical.choice, Quot.sound]`. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`, the frozen
 window, form, fugacity and stage definitions, and the sealed `autocorr_endpoint_zero`, `weilForm_succ_eq`,
 `weilForm_succ_eq_of_vonMangoldt_zero`, `RH.ConnectLeeYang.widen_core_iff_riemannHypothesis`,
 `widenCore_of_leeYang_stages`, `RH.LeeYangPrimes.norm_fugacity`.
@@ -175,3 +175,34 @@ forms agree on 40, the product `ab` vanishes on 40; the square lattice has 64 un
 of these is 7 or 137. `7 = 1 + 6` is the centre and the hexagonal first shell. No rule saying which 7 of the 144 are
 blocked is in the record, so the claim is not tested.
 
+## 8. The shells of `E₈` in ergosphere quantities (the last section of `TouchStep.lean`)
+
+Tom: "can't we use e8 adn the routes to show the routes and the heck freaquencies of the erospehrs"; "the roots of e8
+adn the eq should give us the erogosphere interactions which give us the hecke freqnecuies"; "Yes, save it".
+
+Eight theorems, on the sealed `RH.DLadder.rE8_eq` (the number of vectors of `E₈` of norm `2n` is `240 σ₃(n)`),
+`RH.Connect.Octavians.Omega_e8_distribution` (a root pairs with the 240 roots at 2, 1, 0, −1, −2 exactly 1, 56, 126,
+56, 1 times), `spinAxis_eight`, `foldKerr_horizons`, `ergo_touch`.
+
+The chain.
+
+1. `root_interactions`: a root meets 126 roots at 90° and 56 at 60°.
+2. Two roots at 90° add to a vector on the shell of 2, two at 60° to one on the shell of 3
+   (`RH.ShellLadder.fcc_shell_of_neighbours` is the same computation for `D₃`; not restated for `E₈`).
+   `roots_to_shells`: `rE8 1 = 240`, `rE8 2 · 14 = 240 · 126`, `rE8 3 · 2 = 240 · 56`. So the prime 2 is fed by the square
+   pairs and the prime 3 by the hexagonal pairs.
+3. `touch_equation`: on rung `p + 1`, `(√p/2) · cosh(touch (p + 1)) = (p + 1)/4`: `2 cosh τ` is twice that rung's
+   mass-to-spin ratio.
+4. `e8_hecke_frequency`: `σ₃(p) = e^{3τ} · 2 cosh(3τ)`, `τ = touch (p + 1) = ½ log p`; `rung8_gap`: the 3 is the gap
+   between the horizons of rung 8. `e8_shell_touch`: the shell of `p` holds `240 · e^{3τ} · 2 cosh(3τ)` vectors.
+   `e8_hecke_cubic`: `σ₃(p) = e^{3τ}(x³ − 3x)`, `x = 2 cosh τ`.
+5. `chain_two_three`: `126/14` and `56/2` are that cubic at the primes 2 and 3.
+
+The weak link. The divisors 14 and 2 are arithmetic here (`240 · 126 = 14 · 2160`, `240 · 56 = 2 · 6720`). The statement
+behind them, that every vector of norm 4 is a sum of two perpendicular roots in exactly 14 ordered ways and every
+vector of norm 6 a sum of two roots at 60° in exactly 2, is not proved. The pair picture stops at the shells of 2 and
+3; the formula of step 4 holds at every prime.
+
+What it does not reach. These are statements about the photon of rung 8: fixed counts, with a `cosh` where a cusp form
+would have a `cos`. `E₈` has no cusp form at this weight. Nothing here is wired to the sealed door of `E₈`,
+`RH.DimensionCollapse.rh_iff_e8Lines`.

@@ -10,6 +10,9 @@ import Theorems.Thm_RH_Stitch_TransferStep_weilForm_succ_eq_of_vonMangoldt_zero
 import Theorems.Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
 import Theorems.Thm_RH_ConnectLeeYang_widenCore_of_leeYang_stages
 import Theorems.Thm_RH_LeeYangPrimes_norm_fugacity
+import Theorems.Thm_RH_DLadder_rE8_eq
+import Theorems.Thm_RH_FoldOrbits_spinAxis_eight
+import Theorems.Thm_RH_Connect_Octavians_Omega_e8_distribution
 
 /-!
 # The touch angle of a rung is the edge of a window: primes enter at the touch
@@ -29,6 +32,11 @@ Lee–Yang circle exactly on the critical line.
 
 The open input of the first door is the step itself (the live path's `widen_core_ge_three`); of the second, the
 convergence of the stages.
+
+The last section reads the shells of `E₈` in the same quantities: a root meets 126 roots at 90° and 56 at 60°; the
+shell of a prime `p` holds `240 · e^{3τ} · 2 cosh(3τ)` vectors, `τ` the touch angle of rung `p + 1` and 3 the gap between
+the horizons of rung 8; and the Hecke value `σ₃(p)` is `e^{3τ}(x³ − 3x)` with `x = 2 cosh τ`, twice the mass-to-spin
+ratio that the touch equation gives. These are statements about the photon of rung 8; no door applies them.
 -/
 
 namespace RH.TouchStep
@@ -157,5 +165,89 @@ theorem fugacity_on_circle_iff {p : ℕ} (hp : 1 < p) (s : ℂ) :
     have := (mul_eq_zero.mp h).resolve_left ht.ne'
     linarith
   · intro h; rw [h]; ring
+
+/-! ## The shells of `E₈` in the same quantities: roots, the touch equation, Hecke values -/
+
+/-- The touch equation of rung `p + 1`: its spin `√p/2` times `cosh` of the touch angle is its mass `(p + 1)/4`. So
+`2 cosh(touch (p + 1))` is twice the mass-to-spin ratio of that rung. -/
+theorem touch_equation {p : ℕ} (hp : 1 < p) :
+    Real.sqrt p / 2 * Real.cosh (touch ((p : ℝ) + 1)) = ((p : ℝ) + 1) / 4 := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp
+  have h := ergospheres_touch (D := (p : ℝ) + 1) (by linarith)
+  rwa [add_sub_cancel_right] at h
+
+/-- The rung-8 Kerr black hole, the rung of `E₈`, has horizons `7/2` and `½`: the gap between them is 3. -/
+theorem rung8_gap :
+    rp (8 / 4) (Real.sqrt (8 - 1) / 2) - rm (8 / 4) (Real.sqrt (8 - 1) / 2) = 3 := by
+  obtain ⟨h1, h2⟩ := foldKerr_horizons (D := 8) (by norm_num)
+  rw [h1, h2, RH.FoldOrbits.spinAxis_eight]; norm_num
+
+/-- A root of `E₈` meets 126 roots at 90° and 56 at 60° (pairings 0 and 1): the interactions that fill the shells of 2
+and of 3. -/
+theorem root_interactions : ∀ u ∈ RH.Connect.Octavians.Omega,
+    (RH.Connect.Octavians.pairings u).count 0 = 126 ∧ (RH.Connect.Octavians.pairings u).count 1 = 56 := by
+  intro u hu
+  have h := RH.Connect.Octavians.Omega_e8_distribution u hu
+  simp only [List.cons.injEq] at h
+  exact ⟨h.2.2.1, h.2.1⟩
+
+/-- At a prime `p` the photon's Hecke value on rung 8, `σ₃(p) = 1 + p³`, is `e^{3τ} · 2 cosh(3τ)`, with `τ` the touch
+angle of rung `p + 1` and 3 the gap between the horizons of rung 8. -/
+theorem e8_hecke_frequency {p : ℕ} (hp : p.Prime) :
+    ((ArithmeticFunction.sigma 3 p : ℕ) : ℝ) =
+      Real.exp (3 * touch ((p : ℝ) + 1)) * (2 * Real.cosh (3 * touch ((p : ℝ) + 1))) := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
+  have hp0 : (0 : ℝ) < p := by linarith
+  have ht : touch ((p : ℝ) + 1) = Real.log p / 2 := by rw [touch_eq (by linarith), add_sub_cancel_right]
+  have hσ : ArithmeticFunction.sigma 3 p = p ^ 3 + 1 := by
+    rw [ArithmeticFunction.sigma_apply, hp.sum_divisors]; simp
+  rw [hσ, ht, Real.cosh_eq]
+  have hE : Real.exp (3 * (Real.log p / 2)) * Real.exp (3 * (Real.log p / 2)) = (p : ℝ) ^ 3 := by
+    rw [← Real.exp_add,
+      show 3 * (Real.log p / 2) + 3 * (Real.log p / 2) = ((3 : ℕ) : ℝ) * Real.log p by push_cast; ring,
+      Real.exp_nat_mul, Real.exp_log hp0]
+  have hE' : Real.exp (3 * (Real.log p / 2)) * Real.exp (-(3 * (Real.log p / 2))) = 1 := by
+    rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  push_cast
+  linear_combination (-1 : ℝ) * hE - hE'
+
+/-- The number of vectors of `E₈` on the shell of a prime `p` is the number of roots, 240, times
+`e^{3τ} · 2 cosh(3τ)`. -/
+theorem e8_shell_touch {p : ℕ} (hp : p.Prime) :
+    (RH.DLadder.rE8 p : ℝ) =
+      240 * (Real.exp (3 * touch ((p : ℝ) + 1)) * (2 * Real.cosh (3 * touch ((p : ℝ) + 1)))) := by
+  rw [RH.DLadder.rE8_eq p hp.one_lt.le, ← e8_hecke_frequency hp]; push_cast; ring
+
+/-- The Hecke value on rung 8 at a prime is `e^{3τ}` times the cubic `x³ − 3x` of `x = 2 cosh τ`, twice the
+mass-to-spin ratio of rung `p + 1` (`touch_equation`). -/
+theorem e8_hecke_cubic {p : ℕ} (hp : p.Prime) :
+    ((ArithmeticFunction.sigma 3 p : ℕ) : ℝ) = Real.exp (3 * touch ((p : ℝ) + 1)) *
+      ((2 * Real.cosh (touch ((p : ℝ) + 1))) ^ 3 - 3 * (2 * Real.cosh (touch ((p : ℝ) + 1)))) := by
+  rw [e8_hecke_frequency hp, Real.cosh_three_mul]; ring
+
+/-- The interaction counts against the shell counts: `E₈` has 240 roots, the shell of 2 holds `240 · 126 / 14` vectors
+and the shell of 3 holds `240 · 56 / 2`. The divisors 14 and 2 are not derived from the roots here. -/
+theorem roots_to_shells :
+    RH.DLadder.rE8 1 = 240 ∧ RH.DLadder.rE8 2 * 14 = 240 * 126 ∧ RH.DLadder.rE8 3 * 2 = 240 * 56 := by
+  have h1 : ArithmeticFunction.sigma 3 1 = 1 := by decide
+  have h2 : ArithmeticFunction.sigma 3 2 = 9 := by decide
+  have h3 : ArithmeticFunction.sigma 3 3 = 28 := by decide
+  refine ⟨?_, ?_, ?_⟩
+  · rw [RH.DLadder.rE8_eq 1 le_rfl, h1]
+  · rw [RH.DLadder.rE8_eq 2 (by norm_num), h2]
+  · rw [RH.DLadder.rE8_eq 3 (by norm_num), h3]
+
+/-- The two ends of the chain at the primes 2 and 3: the 90° count over 14 and the 60° count over 2 are the cubic of
+the touch equation. -/
+theorem chain_two_three :
+    ((126 : ℝ) / 14 = Real.exp (3 * touch ((2 : ℕ) + 1)) *
+        ((2 * Real.cosh (touch ((2 : ℕ) + 1))) ^ 3 - 3 * (2 * Real.cosh (touch ((2 : ℕ) + 1))))) ∧
+    ((56 : ℝ) / 2 = Real.exp (3 * touch ((3 : ℕ) + 1)) *
+        ((2 * Real.cosh (touch ((3 : ℕ) + 1))) ^ 3 - 3 * (2 * Real.cosh (touch ((3 : ℕ) + 1))))) := by
+  have h2 : ArithmeticFunction.sigma 3 2 = 9 := by decide
+  have h3 : ArithmeticFunction.sigma 3 3 = 28 := by decide
+  constructor
+  · rw [← e8_hecke_cubic Nat.prime_two, h2]; norm_num
+  · rw [← e8_hecke_cubic Nat.prime_three, h3]; norm_num
 
 end RH.TouchStep
