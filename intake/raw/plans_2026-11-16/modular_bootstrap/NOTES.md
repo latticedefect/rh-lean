@@ -18,6 +18,9 @@ Three things are in this folder:
   dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
+* `Midpoint.lean` — namespace `RH.Bootstrap.Midpoint`, 22 theorems, no door: the midpoint `½` through the rungs (the
+  pair `ρ, 1 − ρ` as two horizons, the golden pair, ladder values as rungs, the exchange of the order-3 and order-6
+  values, `2√p` against `p + 1`) (§4h).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
   `RH.Bootstrap.Kerr` (15 theorems, one door and its equivalence): every Euler factor as a Kerr black hole, the
@@ -553,6 +556,79 @@ and the flips; they stay in the other repository.
 **Not in Lean:** the torus itself (no statement defines it); the second cycle of the page (round the axis) has no
 counterpart in these statements, which use one angle and its imaginary continuation. The two dictionaries (the rung of the corner line, winding `k` ↦ rung `kD`; the Kerr rung of a prime, winding `k` ↦
 level `p^k`) are one map, `kerrRung` (item above).
+
+## 4h. The midpoint `½` through the rungs (`Midpoint.lean`, `RH.Bootstrap.Midpoint`)
+
+Tom: "I've solv'ed reihman. Root midpoint identity. The quadratic equation x² - x - 1 = 0 has two roots … Their sum is
+φ + φ̄ = 1, which gives the midpoint identity (φ + φ̄)/2 = 1/2"; "if we use the mechsism of the kerr we will see it
+boils down to that"; "the inner and outer erogosphere are the same"; "it just 1"; "the mid point you can tell from teh
+heck freuquencies as you keep the swap in the middle you can increase the D rung and the ellpise will get more cricular
+but its when the quartic and the hexagonal cancel out exactly."; "Ladder values 2, 3"; "its when they exchange the
+inner and outer exchange the inner is cubic and the outer hexagonal then cancel and swap"; "and its might be 2= 2.2
+ramjan bound so there is always a little bit of positivity"; "Yes, 2 vs 2√2"; seven screenshots of the watcher's
+"fcc shells round the rung-3 Kerr hole" (shells 2, 3, 4; flip `r ↦ 3/2 − r`; radii after the flip `0.500, 0.086,
+−0.232, −0.500`); "Yes, save them".
+
+`Midpoint.lean`: 22 theorems, `lake env lean` exit 0, standard axioms, on the sealed `Vendor.Whole.Nov07.KerrComplexTime`,
+`Vendor.Whole.Nov16.HawkingPage`, `Vendor.Whole.Nov16.Bootstrap` and the definition `casimir`. No door: every statement
+is an identity or a restatement; none has a zero in its hypothesis and `Re ρ = ½` in its conclusion.
+
+**Looked up before writing** (by the idea, in the sealed files): the horizon sum `rp_add_rm`, `ergo_mirror`,
+`ergo_touch`, `foldKerr_horizons`, `foldKerr_golden`, `foldKerr_ratio`, `rh_iff_corner` (KerrComplexTime); the reflection
+`reflect_fixed_iff`, `rh_iff_reflect_fixed`, `isNontrivialZero_reflect`; the Casimir forms `rh_iff_casimir_ge_quarter`,
+`rh_iff_casimir_real`, `casimir_resonance_on_line`, `rh_iff_resonances_quarter`; the ladder values `ladder_s_four`,
+`ladder_s_five_one`, `ladder_s_five_two`, `ladder_s_six` (GoldenDigamma); `nhKernel_two_four_sub_two_three_closed`
+(TriangleFamily); `hecke_eq_cos`, `omega_real_iff` (KerrModeMap); `rungDefinite_iff`, `rungDefinite_reflect`,
+`threeAxes_merge_iff`, `spinAxis_midpoint`; `euler_term_kerr`, `rung_horizons`, `Ex_neg_inside_horizon`, `poissonK_two_btz`
+(Bootstrap); `Ex_loops`. **Not read:** `HornWick.Ladder` and `HornWick.Cusp` (whether the record already reads a ladder
+value as a rung); the viewer's indexes (`dag/graph.jsonl`, `dag/intake_graph.jsonl`) were not searched, only `STATE.md`,
+these notes and `scripts/kerrview.py` for "quartic", "hexagon", "ellipse", which returned nothing.
+
+**1. The pair as two horizons.** **[Lean]** `pair_horizon`: `(x − ρ)(x − (1 − ρ)) = x² − x + ρ(1 − ρ)`, the horizon
+quadratic `r² − 2Mr + a²` with `2M = 1`, `a² = ρ(1 − ρ)`. `pair_sum`: the sum is 1 for every `ρ`. `re_half_iff`:
+`Re ρ = ½ ⟺ ρ(1 − ρ)` real and `≥ ¼` (for every complex `ρ`, not only zeros). `golden_pair`: `φ + φ̄ = 1`,
+`φ(1 − φ) = −1`, `Re φ ≠ ½`. `extremal_half`: at `M = a = ½` both horizons are `½`. `same_iff`: `ρ = 1 − ρ ⟺ ρ = ½`.
+So the sum 1 is free (**[sealed]** `rp_add_rm`, `isNontrivialZero_reflect`); the golden pair has `a² = −1` (two real
+roots), a zero on the line has `a² = ¼ + t²` (conjugate roots), `a² = ¼` is the coinciding case; RH in this form is the
+**[sealed]** `rh_iff_casimir_ge_quarter`.
+
+**2. The shape of the rung's hole.** **[Lean]** `axis_ratio`: `r₊²/(r₊² + a²) = 1 − 1/D`; `spin_ratio`:
+`(a/M)² = 1 − ((D − 2)/D)²`. The horizon is rounder as `D` grows and `a = M` only at `D = 2`: the round end and the
+coinciding end are opposite ends. **[sealed]** the inner horizon is `½` at every rung (`foldKerr_horizons`); the rung's
+midpoint is `D/4` (`spinAxis_midpoint`), equal to `½` only at `D = 2` (`threeAxes_merge_iff`).
+
+**3. Ladder values as rungs.** **[reading]** the ladder value `4cos²θ` read as a rung `D` (line `Re = D/4`); the
+identification is this note's, the Lean below does not depend on it. **[Lean]** `ladder_mirror`:
+`4cos²θ + 4cos²(π/2 − θ) = 4`, the sum of `D` and `4 − D` (**[sealed]** `rungDefinite_reflect`). `ladder_four_fixed`:
+order 4 gives 2, the fixed value. `ladder_six_three`: order 6 gives 3, order 3 gives 1, and rung 1 is definite iff rung
+3 is. `golden_rungs`: `φ² + 1`, `φ̄² + 1` solve `D² − 5D + 5 = 0`, sum `2 + 3`, `φ² + φ̄² = 3`, `φ²φ̄² = 1`.
+`golden_shift`: `D² − 5D + 5` is `x² − x − 1` at `x = D − 2` and at `x = 3 − D`; the mirrors of the golden rungs are the
+order-5 ladder values; the midpoint of the golden rungs is `2 + ½`, the line `Re = 5/8`, not the critical line.
+`elliptic_no_cancel`: in **[sealed]** `nhKernel_two_four_sub_two_three_closed` the order-4 term plus `1/16` exceeds the
+order-6 term at every real `r` (the other reading of "the quartic and the hexagonal cancel", which fails).
+
+**4. The exchange.** **[Lean]** `cubic_hexagonal_hole`: `M = 2`, `a = √3` has `r₋ = 1`, `r₊ = 3`, the flip `r ↦ 4 − r`
+exchanges them and fixes 2, the ratio is `4 − 1`, and the hole is twice the rung `D = 4`. `mirror_pair_product`:
+`D(4 − D) = 16σ(1 − σ)` at `σ = D/4`, equal to 4 iff `D = 2`. `zero_rungs`: for every `ρ` the rungs `4 Re ρ` and
+`4 Re(1 − ρ̄)` add to 4 and are equal iff `Re ρ = ½`. A zero at `Re = ¾` with its reflection at `Re = ¼` would be this
+inner-cubic, outer-hexagonal pair and the flip would exchange the two with no contradiction. **[sealed]** the line
+`Re = ¼` is the resonance line of `rh_iff_resonances_quarter` (in the halved variable), with the same constant `3/16`
+(`casimir_resonance_on_line`).
+
+**5. `2√p` against `p + 1`, and the watcher's flip at the prime 2.** **[Lean]** `ramanujan_gap`:
+`p + 1 − 2√p = (√p − 1)² > 0`, `2 < 2√p`, and `(2 − e)/(p + 1 − e) < 0` for `2 < e ≤ 2√p`. `rung3_horizons`: the hole
+of the prime 2 has `r₊ = 1`, `r₋ = ½`. `rung3_flip_shells`: under `r ↦ 3/2 − r` the radii `1, √2, √3, 2` go to `½`,
+`(√2 − 1)²/2 > 0`, a negative number, `−½` (the watcher's `0.500, 0.086, −0.232, −0.500`). `shells_one_four_cancel`:
+the radii 1 and 2 land at `±½` because they add to `3 = p + 1`; in general two radii land opposite iff they add to
+`4M`. `gap_three_ways`: `2M − 2a = (p + 1 − 2√p)/2 = (√p − 1)²/2` and `M − a > 0`: the flipped radius `2a`, half the
+gap of the photon value over the bound, and the margin below extremal are one quantity. With **[sealed]**
+`euler_term_kerr` (`1 − P = (r₋ − a cos θ)/(M − a cos θ)`) that quantity is the least value of the term's denominator:
+it keeps the term finite, it does not fix its sign (the numerator is negative for `cos θ > 1/√p`, **[sealed]**
+`Ex_neg_inside_horizon`; the term is zero at the angle `π/4` for `p = 2`, **[sealed]** `poissonK_two_btz`; **[sealed]**
+`Ex_loops` has no constant term).
+
+**What is missing.** A statement with a zero `ρ` in its hypothesis whose conclusion is `Re ρ = ½`, that is, a reason
+the mirror pair of a zero must coincide in real part. Every statement above holds equally for a pair off the line.
 
 ## 5. The paper in Lean: what is converted, what is not
 
