@@ -596,6 +596,74 @@ Found by control C6: with the paper's `h` and `ξ`, the transform of `k = ℰ(h)
 by hand: `ζ(s) ∫ h(u) u^(s−1) du = (1/8) s(s−1) π^(−s/2) Γ(s/2) ζ(s)`). The Lean `Fact62` had no factor; corrected to
 `Xi t = 4 * mellinLine kRiemann t`.
 
+### 3.7 The pointwise door: one level, one point, no limit
+
+Tom: "what are some new routes and paths we can explore door and progress", then "Pointwise door".
+`LetterConvergence.lean` now has 27 theorems (same checks).
+
+The idea. At a zero of `ζ` the transform of a function of the form `ℰ(f)` vanishes, because it is `ζ(s)` times the
+transform of `f`. The ground state's transform does not vanish off the line (Theorem 6.1). So at a point `s` off the
+line, if the two are closer than the ground state's transform is large, `s` is not a zero. One level and one point: no
+limit over levels, no convergence to `Ξ`, so Fact 6.4 is not used.
+
+Record. This door's shape is already in the sections route: intake `RH.Sections.zeta_ne_zero_of_close`
+(`plans_2026-11-14/sections/Sections.lean`): for a strip `(a, b) ⊆ (0, 1)`, a point `s` of it, any `f` and a section `S`
+with `(1/(2(σ−a)) + 1/(2(b−σ))) · ‖S − f‖² < |𝓜f(s)|²`, `ζ(s) ≠ 0`; with `mellin_bound` (evaluation of the Mellin
+transform is bounded by the strip's norm) and `hasMellin_section_of_zeta_eq_zero`. There the sections are the span of
+the dilates of the periodized Gaussian, and the function used was the Gaussian itself
+(`zeta_ne_zero_of_section_close_xi`; door `riemannHypothesis_of_dist_xi`; measured in `2026-11-14_ward_sections`: the
+certificate reaches height 6.74 at `P = 10⁶`, and "a zero at height `γ` moves the distance by `e^{−πγ/2}` only"). I
+described this door on 2026-11-16 as new before reading that file; what is added here is narrower, and is the list
+below.
+
+Proved.
+
+* **[Lean]** `zeta_ne_zero_of_close_at`: if `S = ζ(s) · M` and `‖F − S‖ < ‖F‖`, then `ζ(s) ≠ 0`. The section is any value
+  of the form `ζ(s) · M`: it need not come from the Gaussian's dilates, so `ℰ` of a compactly supported function is
+  allowed once its transform is known to have that form.
+* **[Lean]** `zeta_ne_zero_of_level_close`: the level form. A transform at `s`, linear in the vector and bounded by
+  `Mbar` times the norm; a trial vector `v` whose transform, up to a tail `τ`, is `ζ(s) · M`; any vector `θ` and real
+  `a`. If `Mbar · ‖v − aθ‖ + |τ| < |a · Tθ|`, then `ζ(s) ≠ 0`.
+* **[Lean]** `zeta_ne_zero_of_gap_trial_at`: the same with the distance bounded by `trial_close`: a simple bottom with
+  gap `δ`, energy excess `η`, and `Mbar · √(η/δ) · ‖v‖ + |τ| < |⟨θ, v⟩ · Tθ|`.
+* **[Lean]** `rh_of_zeta_ne_zero_halfStrip`; `rh_iff_pointwise`: RH iff at every point of the half strip some `F` is
+  closer to some `S = ζ(s) · M` than its own size. The pair may be chosen point by point (under RH take
+  `F = S = ζ(s)`), so this equivalence is RH said again. The content of the route is in taking `F` and `S` from one
+  level for a whole region.
+* **[Lean]** `prod_abs_re_le_norm`, `abs_im_pow_le_norm`: a product over real roots is, at `z`, at least the product of
+  the distances of `Re z` to the roots, and at least `|Im z|` to the number of roots.
+
+What the door does not use, and what makes its right side usable. Logically the door does not need Theorem 6.1: the
+strict inequality already forces `Tθ ≠ 0`. What Theorem 6.1 gives is that the right side cannot vanish off the line,
+and more: **[by hand]** the transform `F` of an even real function of compact support with only real zeros is
+`F(0) ∏(1 − z²/x_k²)`, so `|F(x + iy)| ≥ |F(x)| ∏(1 + y²/(x − x_k)²)^(1/2)`: its size off the line is bounded below by
+its values and zeros on the line. In Lean only the finite product is proved (the two lemmas above); the infinite
+product is not.
+
+What it still needs.
+
+1. The identity for the trial function: the transform of `ℰ(h_λ)` over all of `(0, ∞)` is `ζ(s)` times the transform
+   of `h_λ`, for `0 < Re s < 1` (Müntz's formula; it is why `h_λ` must have vanishing integral). Not in Lean for a
+   compactly supported function; the record has it for the periodized Gaussian (`hasMellin_periodizedReg`). The tail
+   `τ` is the part of `ℰ(h_λ)` below `λ⁻¹`, cut off by the window.
+2. The transform realised on a space at the level, with its bound `Mbar` (by hand: `√(√x log x)` for `L²` of the
+   window).
+3. The inequality itself, at every point of the half strip, at some level.
+
+How far it reaches as measured. **[by hand]** With the run's numbers, `Mbar · d` is about `1.3·10⁻³` at levels 3 to 4.
+The ground state's transform at height `τ` is about `ζ(s)` times the transform of `h_λ`, which falls like the
+Γ-factor, `e^{−π|τ|/4}`. So the inequality can hold only while `e^{−π|τ|/4}` exceeds about `10⁻³`: up to height about 8,
+below the first zero at 14.13. With an `L²` distance alone the door certifies nothing that is not known. This is the
+same wall as the sections route's `e^{−πγ/2}`.
+
+What would change that. The zeros of the two transforms agree to about the size of the bottom value (`10⁻¹²` at level
+4, the margin law of `2026-11-12_door_ground_states`) while the `L²` distance is `10⁻³`. That is what one would see if
+the two transforms differ by a smooth factor close to 1 and not by an additive error: `Tθ = (1 + ε(s)) · T K̂` with `ε`
+small and without zeros. Then `|a Tθ − T K̂| = |ε| |T K̂|` is small relative to `|Tθ|` at every height where `|ε| < 1`,
+and the door's inequality holds there whatever the Γ-factor does. Whether the mismatch has that form, and up to what
+height, has not been measured: the run stored only a difference normalised by the maximum over the 93 points. It can
+be measured on the stored data.
+
 ## 4. What in the thesis does not bear on RH
 
 By the log's summaries and the items read: the quartic coefficient `b` on isogeny graphs (items (xii), (xiv), (xv),

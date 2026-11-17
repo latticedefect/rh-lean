@@ -451,4 +451,104 @@ theorem riemannHypothesis_of_temple {ι : Type*} {E : ι → Type*} [∀ i, Norm
   exact rh_of_xi_ne_zero_halfStrip fun s hs h0 =>
     RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree hPF s hs.1 ((RH.Thesis.Xi.xi_zero_iff s).mp h0).1
 
+/-! ### The pointwise door: one level, one point, no limit
+
+At a zero of `ζ` the transform of a function of the form `ℰ(f)` vanishes, because it is `ζ(s)` times the transform of
+`f`. So if at a point `s` a function `F` is closer to such a transform than `|F(s)|`, then `ζ(s) ≠ 0`. The intake
+`RH.Sections.zeta_ne_zero_of_close` is this statement for the sections spanned by the dilates of the periodized
+Gaussian, in the norm of a strip. Here the section is any value of the form `ζ(s) · M`, and the comparison function is
+the ground state of a level: no limit over levels and no convergence to `Ξ` enters. -/
+
+/-- If `S = ζ(s) · M` and `F` is closer to `S` than its own size, then `ζ(s) ≠ 0`. -/
+theorem zeta_ne_zero_of_close_at {s : ℂ} {F S M : ℂ} (hS : S = riemannZeta s * M) (h : ‖F - S‖ < ‖F‖) :
+    riemannZeta s ≠ 0 := by
+  intro hz
+  rw [hS, hz, zero_mul, sub_zero] at h
+  exact lt_irrefl _ h
+
+/-- **The pointwise door at a level.** `T` the transform at the point `s`, bounded by `Mbar` times the norm; `v` a
+trial vector whose transform, up to a tail `τ`, is `ζ(s) · M`; `θ` any vector and `a` a real number. If
+`Mbar · ‖v − aθ‖ + |τ| < |a · Tθ|`, then `ζ(s) ≠ 0`. -/
+theorem zeta_ne_zero_of_level_close {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (T : E →ₗ[ℝ] ℂ) {Mbar : ℝ} (hT : ∀ g, ‖T g‖ ≤ Mbar * ‖g‖) (θ v : E) (a : ℝ) {s : ℂ} {M τ : ℂ}
+    (hsec : T v + τ = riemannZeta s * M)
+    (h : Mbar * ‖v - a • θ‖ + ‖τ‖ < ‖(a : ℂ) * T θ‖) : riemannZeta s ≠ 0 := by
+  refine zeta_ne_zero_of_close_at (F := (a : ℂ) * T θ) hsec ?_
+  have e : (a : ℂ) * T θ - (T v + τ) = -(T (v - a • θ)) - τ := by
+    rw [map_sub, map_smul, Complex.real_smul]; ring
+  rw [e]
+  calc ‖-(T (v - a • θ)) - τ‖ ≤ ‖-(T (v - a • θ))‖ + ‖τ‖ := norm_sub_le _ _
+    _ = ‖T (v - a • θ)‖ + ‖τ‖ := by rw [norm_neg]
+    _ ≤ Mbar * ‖v - a • θ‖ + ‖τ‖ := by gcongr; exact hT _
+    _ < _ := h
+
+open scoped InnerProductSpace in
+/-- **The pointwise door from a gap and a trial energy.** With the eigen-data of `trial_close` (a simple bottom `ε`
+with eigenvector `θ`, gap `δ`, a trial vector `v` of energy at most `(ε + η)‖v‖²`) and a transform at `s` bounded by
+`Mbar`: if the trial vector's transform is `ζ(s) · M` up to a tail `τ` and
+`Mbar · √(η/δ) · ‖v‖ + |τ| < |⟨θ, v⟩ · Tθ|`, then `ζ(s) ≠ 0`. -/
+theorem zeta_ne_zero_of_gap_trial_at {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hsymm : ∀ x y, B x y = B y x) {θ : E} (hθ : ‖θ‖ = 1)
+    {ε δ η : ℝ} (hδ : 0 < δ) (hη : 0 ≤ η) (heig : ∀ w, B θ w = ε * ⟪θ, w⟫_ℝ)
+    (hgap : ∀ w, ⟪θ, w⟫_ℝ = 0 → (ε + δ) * ‖w‖ ^ 2 ≤ B w w) {v : E}
+    (hv : B v v ≤ (ε + η) * ‖v‖ ^ 2)
+    (T : E →ₗ[ℝ] ℂ) {Mbar : ℝ} (hM0 : 0 ≤ Mbar) (hT : ∀ g, ‖T g‖ ≤ Mbar * ‖g‖) {s : ℂ} {M τ : ℂ}
+    (hsec : T v + τ = riemannZeta s * M)
+    (h : Mbar * (Real.sqrt (η / δ) * ‖v‖) + ‖τ‖ < ‖((⟪θ, v⟫_ℝ : ℝ) : ℂ) * T θ‖) : riemannZeta s ≠ 0 := by
+  refine zeta_ne_zero_of_level_close T hT θ v ⟪θ, v⟫_ℝ hsec (lt_of_le_of_lt ?_ h)
+  have hd := trial_close B hsymm hθ hδ hη heig hgap hv
+  gcongr
+
+/-- If `ζ` has no zero with `½ < Re s < 1`, RH holds. -/
+theorem rh_of_zeta_ne_zero_halfStrip (h : ∀ s ∈ halfStrip, riemannZeta s ≠ 0) : RiemannHypothesis :=
+  rh_of_xi_ne_zero_halfStrip fun s hs h0 => h s hs ((RH.Thesis.Xi.xi_zero_iff s).mp h0).1
+
+/-- **RH, pointwise.** RH iff at every point of the half strip some `F` is closer to some `S = ζ(s) · M` than its own
+size. The pair may depend on the point, so this is RH said again; the route's content is in taking `F` and `S` from one
+level for a whole region. -/
+theorem rh_iff_pointwise :
+    RiemannHypothesis ↔ ∀ s ∈ halfStrip, ∃ F S M : ℂ, S = riemannZeta s * M ∧ ‖F - S‖ < ‖F‖ := by
+  constructor
+  · intro hRH s hs
+    have hz : riemannZeta s ≠ 0 := by
+      intro h0
+      have hre := hRH s h0 (by
+        rintro ⟨n, rfl⟩
+        have h1 := hs.1
+        have e : ((-2 : ℂ) * ((n : ℂ) + 1)).re = -2 * ((n : ℝ) + 1) := by simp
+        rw [e] at h1
+        have := Nat.cast_nonneg (α := ℝ) n
+        linarith) (by
+        intro h1; have := hs.2; rw [h1] at this; simp at this)
+      have := hs.1
+      linarith
+    exact ⟨riemannZeta s, riemannZeta s, 1, by ring, by simpa using hz⟩
+  · intro h
+    exact rh_of_zeta_ne_zero_halfStrip fun s hs => by
+      obtain ⟨F, S, M, hS, hlt⟩ := h s hs
+      exact zeta_ne_zero_of_close_at hS hlt
+
+/-! ### What real zeros give off the line
+
+A function with only real zeros cannot be small off the real axis: for a product over real roots, the modulus at
+`x + iy` is at least the modulus at `x`, and at least `|y|` to the number of roots. This is why the ground state's
+transform (real zeros, Theorem 6.1) is a usable comparison function: its size off the line is bounded below by data on
+the line. -/
+
+/-- A product over real roots is at least as large at `z` as the product of the distances of `Re z` to the roots. -/
+theorem prod_abs_re_le_norm {ι : Type*} (t : Finset ι) (r : ι → ℝ) (z : ℂ) :
+    ∏ i ∈ t, |z.re - r i| ≤ ‖∏ i ∈ t, (z - (r i : ℂ))‖ := by
+  rw [norm_prod]
+  refine Finset.prod_le_prod (fun i _ => abs_nonneg _) fun i _ => ?_
+  have := Complex.abs_re_le_norm (z - (r i : ℂ))
+  simpa using this
+
+/-- A product over real roots is at least `|Im z|` to the number of roots. -/
+theorem abs_im_pow_le_norm {ι : Type*} (t : Finset ι) (r : ι → ℝ) (z : ℂ) :
+    |z.im| ^ t.card ≤ ‖∏ i ∈ t, (z - (r i : ℂ))‖ := by
+  rw [norm_prod, ← Finset.prod_const]
+  refine Finset.prod_le_prod (fun i _ => abs_nonneg _) fun i _ => ?_
+  have := Complex.abs_im_le_norm (z - (r i : ℂ))
+  simpa using this
+
 end RH.Letter
