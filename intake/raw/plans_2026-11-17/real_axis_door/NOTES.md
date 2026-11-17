@@ -84,6 +84,11 @@ variances, how the envelope behaves at real points as the level rises (`hseg`, `
 `1/γ²` over the zeros found on the line equals half the variance. Their numbers were reported to Tom in the session and are
 not written here; a registered run is needed before any of them is cited.
 
+In this folder's `scratch/`: `offline_control.py` (data `offline_control.jsonl`), the test of §5 on functions with
+off-line zeros (Tom: "Yes, test it"). Its numbers are disclosed in the proposal
+`compute/receipts/2026-11-17_edge_state_control/proposal.md` (Tom: "Yes, register it"; registered, not run) and are not
+results until that run.
+
 ## 4. Record searched
 
 `dag/STATE.md`, `LIVE_PROOF.md`, `dag/backlog.tsv`, `dag/INVENTORY.md`, `dag/ROUTES.md`, `compute/INDEX.md`, the three
@@ -93,3 +98,38 @@ inputs `hbd` and `hseg`), `wardConvergence_iff_bounded` (`LIVE_PROOF.md`), the r
 Vitali form of any ground-state door, a reduction of `hbd` to real points, or the sign of the ground state as a
 hypothesis. Not read: `dag/triage/`, the viewer data beyond the search, `LIVE_PROOF.md` beyond the hits,
 `plans_2026-11-12/ground_state_door/` beyond its Lean file; `scripts/dupscan.py` not run.
+
+## 5. By hand: localisation in place of convergence (not in Lean; Tom: "take a step back and think")
+
+The doors of §1 ask for more than the route needs. By hand:
+
+1. Each ground state `θ_k` satisfies the eigen-equation of the form on its window `[−a_k, a_k]`: for every test
+   function `h` supported in the window, the form's pairing of `θ_k` with `h` is `λ_k ⟨θ_k, h⟩`, `λ_k` the bottom
+   eigenvalue.
+2. Suppose the `θ_k`, normalised, are exponentially localised at one rate above `½`, uniformly in `k`, and do not
+   vanish in the limit (for non-negative ground states: tightness with one exponential moment above rate `½` bounded).
+   A subsequence converges; the pairing with a fixed `h` grows at most like `e^{|w|/2}` times a power, so both sides
+   pass to the limit: first `λ_k` is bounded, hence convergent (it does not increase with the window), then the limit
+   `p` satisfies the eigen-equation on the whole line with eigenvalue `λ_∞`.
+3. On the whole line the form's kernel, by the explicit formula, is the sum of the exponentials `e^{(ρ−½)(w−w′)}` over
+   the zeros of `ζ`. So `Σ_ρ F(ρ − ½) e^{(ρ−½)w} = λ_∞ p(w)`, `F` the transform of `p`. The one-sided Laplace transform
+   of the left side has a pole at every `ρ − ½` with residue `F(ρ − ½)`; that of the right side is analytic past all of
+   them, because `p` decays faster than `e^{−|w|/2}`. So every residue vanishes, the left side is 0, and `λ_∞ = 0`
+   since `p ≠ 0`.
+4. The bottom eigenvalue does not increase with the window and tends to 0, so it is `≥ 0` at every level: Weil
+   positivity, which the record has as RH (`RH.Connections.allLevels_iff_rh`, sealed).
+
+So on this route the content is one bound, the uniform localisation of the ground states; H2, H3, `hpos` and `hseg` are
+not used. What this is and is not:
+
+* It is of RH's strength, and its conclusion passes through a hypothesis the record already has a sealed door for
+  (positivity at every level). Its only difference is its kind: a decay bound on eigenfunctions.
+* Steps 2 and 3 are sketches (the prime sum against a sequence of functions; uniqueness for the exponential sum).
+  Nothing is in Lean.
+* Step 3 is the link the null-vector route names as missing (`RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector`,
+  row of `dag/STATE.md` §4: a failure forcing an off-line zero into the null vector's transform), but only in the limit
+  of infinite level: on a finite window the exponentials are not independent.
+* The argument applies to any localised sequence of eigenfunctions, not only ground states, and the kernel of the
+  completed function is a null vector whatever the zeros. So a localised state with eigenvalue tending to 0 is expected
+  in every function, and RH for a function says that state is never overtaken by another.
+* At one level, a localised ground state does not give a non-negative eigenvalue; the statement is about the limit.
