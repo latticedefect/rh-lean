@@ -71,6 +71,9 @@ INTAKE = {
 STEP3 = ['Vendor/Whole/Nov16/StepThree.lean', 'intake/raw/plans_2026-11-16/modular_bootstrap/StepThree.lean']
 KERR = ['Vendor/Whole/Nov16/Bootstrap.lean']
 LETTER = ['intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean']
+TOUCH = ['intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean']
+HAWK = ['Vendor/Whole/Nov16/HawkingPage.lean', 'intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean']
+MIDPT = ['intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean']
 LOCATE = {
     'RH.Bootstrap.StepThree.Ex_low': STEP3, 'RH.Bootstrap.StepThree.Ex_eq_three': STEP3, 'RH.Bootstrap.StepThree.Ex_low_wick': STEP3,
     'RH.Bootstrap.StepThree.flip_decouple_four': STEP3, 'RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops': STEP3,
@@ -81,6 +84,16 @@ LOCATE = {
     'RH.KerrComplexTime.foldKerr_touch': ['Vendor/Whole/Nov07/KerrComplexTime.lean'],
     'RH.Letter.riemannHypothesis_of_fact64': LETTER, 'RH.Letter.riemannHypothesis_of_gap_and_trial': LETTER,
     'RH.Letter.trial_close': LETTER, 'RH.Letter.riemannHypothesis_of_temple': LETTER, 'RH.Letter.Fact62': LETTER,
+    **{'RH.TouchStep.' + t: TOUCH for t in ['touch_eq', 'ergospheres_touch', 'isWindow_succ_iff_touch', 'frequency_eq_touch',
+                                             'prime_enters_at_touch', 'rh_iff_touch_step', 'touch_equation', 'rung8_gap',
+                                             'root_interactions', 'e8_hecke_frequency', 'e8_shell_touch', 'e8_hecke_cubic',
+                                             'roots_to_shells', 'chain_two_three', 'touch_ratio', 'top_point_at_edge',
+                                             'weilForm_eq_stretch_residual', 'rh_iff_stretch_residual']},
+    **{'RH.HawkingPage.' + t: HAWK for t in ['z', 'z_yH', 'yRung_eq_tanh_touch', 'yRung_four', 'hagedorn_iff_photon_rung',
+                                             'hagedorn_eq_rung_ratio', 'polyakovMass_rung', 'confined_iff', 'confined_iff_temp',
+                                             'rh_iff_confined_rungs', 'riemannHypothesis_of_confined_rungs',
+                                             'hagedorn_rung_definite']},
+    **{'RH.Bootstrap.Midpoint.' + t: MIDPT for t in ['poissonK_twist', 'prograde_retrograde', 'euler_pair', 'term_lower']},
 }
 
 
@@ -390,6 +403,17 @@ def main():
     e8r, d4r = roots_of(E8), roots_of(D4)
     assert len(e8r) == 240 and all(sum(x * y for x, y in zip(r, mv(E8, r))) == 2 for r in e8r)   # e8_roots_card
     assert len(d4r) == 24 and all(sum(x * y for x, y in zip(r, mv(D4, r))) == 2 for r in d4r)
+    dists = set()
+    for r in e8r:   # one root's inner products with all 240 (itself included); every root sees the same counts
+        Er = mv(E8, r)
+        dist = {}
+        for t in e8r:
+            ip = sum(x * y for x, y in zip(t, Er))
+            dist[ip] = dist.get(ip, 0) + 1
+        dists.add(tuple(sorted(dist.items())))
+    assert len(dists) == 1, dists
+    rootpair = dict(next(iter(dists)))
+    assert rootpair == {2: 1, 1: 56, 0: 126, -1: 56, -2: 1}, rootpair   # root_interactions: 126 at pairing 0, 56 at pairing 1
     plane8 = coxeter_plane(E8, 30)
     e8xy, s8 = project(E8, e8r, *plane8)
     e8P = [[round(x / s8, 12) for x in mv(E8, plane8[0])], [round(x / s8, 12) for x in mv(E8, plane8[1])]]   # xy(r) = (e8P[0]·r, e8P[1]·r)
@@ -511,7 +535,7 @@ def main():
     data = {'chain': chain_sys, 'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts,
             'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake, 'pidx': pidx, 'brandt': brandt_doubling(),
-            'loc': loc, 'pro': pro}
+            'loc': loc, 'pro': pro, 'rootpair': [[k, rootpair[k]] for k in sorted(rootpair, reverse=True)]}
     blob =json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -644,7 +668,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#touch-s">Touch angle</a><a href="#hp-s">Phases</a><a href="#tw-s">Twist</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -903,6 +927,72 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div>
   <div class="stats" id="pr-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
   <p class="note" id="pr-note"></p>
+</section>
+
+<section id="touch-s">
+  <h2>The touch angle: where the primes enter, and E8's shells</h2>
+  <p class="lede">On rung D the Kerr hole has M = D/4 and a = √(D − 1)/2, and its two ergospheres meet at one imaginary polar angle, the touch
+  angle τ<sub>D</sub> = ½ log(D − 1), where a cosh τ<sub>D</sub> = M. The intake file TouchStep reads that angle two ways. As a window's edge: a
+  window of level n is supported inside the touch angle of rung n + 1, and the integer n enters the prime sum at the frequency log n = 2τ<sub>n+1</sub>,
+  at the reach of the windows below it, where their autocorrelation is zero. So the step from level n to n + 1 is a dilation by the ratio of two
+  touch angles, log(n + 1)/log n, and RH is the statement that what is left after the stretch is never negative. As E8's shells: the touch equation
+  (√p/2) cosh τ = (p + 1)/4 on rung p + 1 turns σ₃(p) = 1 + p³ into e<sup>3τ</sup> · 2cosh 3τ, a cubic in x = 2cosh τ, so the shell of E8 at a
+  prime p holds 240 times that many vectors. No door applies the shell statements; the step statements say RH again, with the step as the open input.</p>
+  <div class="card facts" id="touch-facts" style="margin-bottom:14px"></div>
+  <div class="card stick"><div class="controls">
+    <div class="ctl"><label for="tsn">n = <b id="tsnv"></b>: the step from level n to n + 1, on rung n + 1</label><input id="tsn" type="range" min="2" max="40" step="1" value="7"></div>
+    <div><button class="btn" id="tsplay" type="button">Climb</button></div>
+  </div></div>
+  <div class="chart" style="margin-top:14px"><h4>Where n + 1 enters: the prime sum and its stretch</h4><div class="cap" id="tsd-cap"></div><div id="c-tsd"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>the points log m of level n + 1 (bar: Λ(m)/√m)</span><span><span class="sw" style="background:var(--c2)"></span>the same points compressed by λ</span><span><span class="chip" style="background:var(--accent);opacity:.18"></span>the reach of a level-n window, u ≤ log n = 2τ<sub>n+1</sub></span></div></div>
+  <div class="stats" id="ts-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>One root's view of E8</h4><div class="cap" id="tsr-cap"></div><div id="c-tsr"></div></div>
+    <div class="chart"><h4>The shells against the touch formula</h4><div class="cap" id="tss-cap"></div><div id="c-tss"></div></div>
+  </div>
+  <p class="note" id="touch-note"></p>
+</section>
+
+<section id="hp-s">
+  <h2>The rungs as phases: confined below the photon rung</h2>
+  <p class="lede">The sealed file HawkingPage reads the fold rungs as temperatures of free N = 4 Yang–Mills theory on S³ (the paper
+  hexagon:2611.00175v1). Its single-letter partition function is z(y) = 2y²(3 − y)/(1 − y)³ in the Boltzmann variable y; the theory is confined
+  while z &lt; 1, and its Hagedorn point z = 1 is y<sub>H</sub> = 2 − √3. Rung D gets the variable y<sub>D</sub> = (√(D − 1) − 1)/(√(D − 1) + 1) =
+  tanh(τ<sub>D</sub>/2), τ<sub>D</sub> the touch angle of the section above. Then the photon rung D = 4 is the Hagedorn point and no other rung is, and
+  the mass of the Polyakov loop is m₁² = 1 − z(y<sub>D</sub>) = √(D − 1)(4 − D)/2: positive (confined) below rung 4, negative above. RH is the
+  statement that every confined rung is definite. The open input is the rungs 2 &lt; D &lt; 4, the corner the sealed <span class="mono">rh_iff_corner</span>
+  already names, here as one phase of a gauge theory; the hotter rungs D &gt; 4 are not in it.</p>
+  <div class="card facts" id="hp-facts" style="margin-bottom:14px"></div>
+  <div class="card stick"><div class="controls">
+    <div class="ctl"><label for="hpd">rung D = <b id="hpdv"></b></label><input id="hpd" type="range" min="2.02" max="12" step="0.01" value="3"></div>
+    <div><button class="btn" id="hpplay" type="button">Heat through the rungs</button></div>
+  </div></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>The letter count z(y)</h4><div class="cap" id="hpz-cap"></div><div id="c-hpz"></div></div>
+    <div class="chart"><h4>The Polyakov loop's mass on each rung</h4><div class="cap" id="hpm-cap"></div><div id="c-hpm"></div></div>
+  </div>
+  <div class="stats" id="hp-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <p class="note" id="hp-note"></p>
+</section>
+
+<section id="tw-s">
+  <h2>Prograde and retrograde: the twist of an Euler term</h2>
+  <p class="lede">Each Euler term of the certificate kernel is 1 − P<sub>r</sub>(θ), the Poisson kernel of the prime's Kerr hole with r = 1/√p, at the
+  angle θ = τ log p. Reverse the hole's spin, r ↦ −r, and the kernel moves half a period: P<sub>−r</sub>(θ) = P<sub>r</sub>(θ + π). The term and its
+  twisted copy add to twice the term of the squared radius at the doubled angle, the term of p². The twisted copy is a term of a form, that of a
+  quadratic field in which p is inert; the copy with the horizons exchanged is not. Twisting does not remove the dip: each term is at least
+  −2q/(1 − q), so the floor goes from −2/(√p − 1) for one term to −2/(p − 1) for the pair. Slide the twist from 0 (prograde) to 1 (retrograde).</p>
+  <div class="card facts" id="tw-facts" style="margin-bottom:14px"></div>
+  <div class="card stick"><div class="controls">
+    <div class="ctl"><label for="twp">the prime's rung p + 1, p = <b id="twpv"></b></label><input id="twp" type="range" min="2" max="31" step="0.01" value="3"></div>
+    <div class="ctl"><label for="twt">the twist θ ↦ θ + tπ, t = <b id="twtv"></b></label><input id="twt" type="range" min="0" max="1" step="0.01" value="1"></div>
+  </div></div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>The term, its twisted copy and their mean</h4><div class="cap" id="tw-cap"></div><div id="c-tw"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>1 − P<sub>r</sub>(θ), prograde</span><span><span class="sw" style="background:var(--c2)"></span>1 − P<sub>r</sub>(θ + tπ)</span><span><span class="sw" style="background:var(--ink)"></span>their mean</span><span><span class="sw" style="background:var(--accent)"></span>1 − P<sub>r²</sub>(2θ), the term of p² (dashed)</span></div></div>
+    <div class="stats" id="tw-stats"></div>
+  </div>
+  <p class="note" id="tw-note"></p>
 </section>
 
 <section id="yt-s">
@@ -2533,9 +2623,9 @@ $('ybgplay').addEventListener('click', () => { YBGPLAY = !YBGPLAY; $('ybgplay').
 $('ybgrst').addEventListener('click', () => { YBGRUN++; YBF = 0; YBGPLAY = false; YBT = 0; renderYBG(); });
 
 // ---- the step from level 3 to 4 (RH.Bootstrap.StepThree; RH.Bootstrap.Kerr): computed here in float64 from the definitions ----
-const lref = n => { if (NODE(n)) return ref(n); const i = (D.loc || {})[n]; if (!i) return `<span class="mono" style="font-size:11.5px">${esc(short(n))}</span> <span class="badge b-missing">not found</span>`;
+const lref = (n, quiet) => { if (NODE(n)) return ref(n); const i = (D.loc || {})[n]; if (!i) return `<span class="mono" style="font-size:11.5px">${esc(short(n))}</span> <span class="badge b-missing">not found</span>`;
   const nm = `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> `;
-  return nm + (i.kind === 'whole' ? `<span class="badge b-missing" title="${esc(i.f)}">whole-file module, not yet in routes.jsonl</span>` : `<span class="badge b-intake" title="${esc(i.f)}">intake</span><span class="ax">${i.ax ? esc(i.ax) : 'no recorded output'}</span>`); };
+  return nm + (i.kind === 'whole' ? `<span class="badge b-missing" title="${esc(i.f)}: a whole-file module, not yet in routes.jsonl">${quiet ? 'whole file' : 'whole-file module, not yet in routes.jsonl'}</span>` : `<span class="badge b-intake" title="${esc(i.f)}">intake</span>` + (i.ax ? `<span class="ax">${esc(i.ax)}</span>` : quiet ? '' : `<span class="ax">no recorded output</span>`)); };
 const WL_L2 = Math.log(2), WL_L3 = Math.log(3), WL_LPI = Math.log(Math.PI), WL_L2PI = Math.log(2 * Math.PI);
 const poissonK = (r, th) => (1 - r * r) / (1 - 2 * r * Math.cos(th) + r * r);                       // Def_RH_Lattice_WeilCohnElkies.poissonK
 const archK = t => digammaRe(0.25, t / 2) - WL_LPI;                                                    // k(τ) = Re ψ(¼ + iτ/2) − log π
@@ -2671,10 +2761,158 @@ $('prx').addEventListener('input', e => { PRI = +e.target.value; renderPR(); });
 $('prplay').addEventListener('click', () => { if (PRRUN){ clearInterval(PRRUN); PRRUN = 0; $('prplay').textContent = 'Climb the levels'; return; } $('prplay').textContent = 'Stop'; if (PRI >= D.pro.gs.length - 1) PRI = 0;
   PRRUN = setInterval(() => { PRI++; $('prx').value = PRI; renderPR(); if (PRI >= D.pro.gs.length - 1){ clearInterval(PRRUN); PRRUN = 0; $('prplay').textContent = 'Climb the levels'; } }, 160); });
 
-function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+// ---- the touch angle (RH.TouchStep), the rungs as phases (RH.HawkingPage), the twist (RH.Bootstrap.Midpoint): float64 pictures ----
+const tsVM = n => { for (let p = 2; p <= n; p++) if (n % p === 0){ let m = n; while (m % p === 0) m /= p; return m === 1 ? Math.log(p) : 0; } return 0; };
+const tsSig3 = n => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += d ** 3; return s; };
+const tsPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+let TSN = 7, TSRUN = 0;
+function renderTouchFacts(){
+  $('touch-facts').innerHTML = `<div>${lref('RH.TouchStep.touch_eq', 1)} touch D = ½ log(D − 1); ${lref('RH.TouchStep.ergospheres_touch', 1)} √(D − 1)/2 · cosh(touch D) = D/4: the two ergosurfaces meet there, at the radius M the flip fixes.</div>
+    <div>${lref('RH.TouchStep.isWindow_succ_iff_touch', 1)} a window of level n + 1 is a smooth even function vanishing beyond touch(n + 2); ${lref('RH.TouchStep.frequency_eq_touch', 1)} log n = 2 · touch(n + 1); ${lref('RH.TouchStep.prime_enters_at_touch', 1)} on a window of level n + 1 the autocorrelation is 0 at 2 · touch(n + 2), the point where n + 2 enters.</div>
+    <div>${lref('RH.TouchStep.touch_ratio', 1)} touch(n + 2)/touch(n + 1) = log(n + 1)/log n; ${lref('RH.TouchStep.top_point_at_edge', 1)} log(n + 1)/λ = 2 · touch(n + 1); ${lref('RH.TouchStep.weilForm_eq_stretch_residual', 1)} on a pole-free window of level n + 1, weilForm n g = λ · stepResidual λ n g.</div>
+    <div>Doors that say RH again: ${lref('RH.TouchStep.rh_iff_touch_step', 1)} (the step from each rung to the next) and ${lref('RH.TouchStep.rh_iff_stretch_residual', 1)} (the residual is non-negative at every stretch). Open input: that step, which is <span class="mono">widen_core_ge_three</span>.</div>
+    <div>${lref('RH.TouchStep.touch_equation', 1)} (√p/2) cosh(touch(p + 1)) = (p + 1)/4; ${lref('RH.TouchStep.e8_hecke_frequency', 1)} σ₃(p) = e<sup>3τ</sup> · 2cosh 3τ; ${lref('RH.TouchStep.e8_hecke_cubic', 1)} = e<sup>3τ</sup>(x³ − 3x), x = 2cosh τ; ${lref('RH.TouchStep.e8_shell_touch', 1)} r<sub>E8</sub>(p) = 240 · e<sup>3τ</sup> · 2cosh 3τ, p prime; ${lref('RH.TouchStep.rung8_gap', 1)} the horizons of rung 8 are 7/2 and ½, three apart.</div>
+    <div>${lref('RH.TouchStep.root_interactions', 1)} a root meets 126 roots at 90° and 56 at 60°; ${lref('RH.TouchStep.roots_to_shells', 1)} r(1) = 240, r(2) · 14 = 240 · 126, r(3) · 2 = 240 · 56; ${lref('RH.TouchStep.chain_two_three', 1)} 126/14 and 56/2 are the cubic at p = 2 and 3. The divisors 14 and 2 are arithmetic; they are not derived from the roots.</div>`;
+  $('touch-note').innerHTML = `Pictures of the definitions evaluated in the browser. The root counts are computed by the page's generator from Mathlib's E8 Cartan matrix (each of the 240 roots sees the same counts); the shells r(n) = 240σ₃(n) are the sealed <span class="mono">rE8_eq</span>. TouchStep is intake with no recorded <span class="mono">lake env lean</span> output beside it; its commits record exit 0 and the standard axioms.`; }
+function renderTouch(){ const n = TSN, lam = Math.log(n + 1) / Math.log(n), tau = Math.log(n) / 2, x = 2 * Math.cosh(tau);
+  $('tsn').value = n; $('tsnv').textContent = n;
+  const b = $('c-tsd'), W = Math.max(320, b.clientWidth), H = 230, m = {l: 100, r: 14, t: 16, b: 30}, U = Math.log(41) * 1.02;
+  const f = frame(W, H, m, [0, U], [0, 1], {yt: [], xlab: 'u, the frequency', xt: [0, 1, 2, 3]});
+  const yA = 0.6, yB = 0.08, h = 0.34, pts = [];
+  for (let k = 2; k <= n + 1; k++){ const v = tsVM(k); if (v > 0) pts.push([k, v / Math.sqrt(k)]); }
+  const hmax = Math.max(...pts.map(q => q[1]), 0.5);
+  let s = f.s + `<rect x="${f.sx(0)}" y="${m.t}" width="${f.sx(Math.log(n)) - f.sx(0)}" height="${H - m.t - m.b}" style="fill:var(--accent);opacity:.12"/>`
+    + `<line x1="${f.sx(Math.log(n))}" x2="${f.sx(Math.log(n))}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--accent);stroke-dasharray:4 3"/>`
+    + `<text x="${f.sx(Math.log(n)) + 4}" y="${m.t + 4}" class="lbl" style="font-size:10.5px;fill:var(--accent)">log ${n} = 2τ<tspan font-size="8" dy="3">${n + 1}</tspan></text>`;
+  [[yA, `level ${n + 1}`, 1, 'var(--c1)'], [yB, 'compressed by λ', lam, 'var(--c2)']].forEach(([y0, lab, d, col]) => {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f.sy(y0)}" y2="${f.sy(y0)}" style="stroke:var(--line)"/><text x="${m.l - 6}" y="${f.sy(y0) + 3}" text-anchor="end" class="lbl" style="font-size:10.5px">${lab}</text>`;
+    pts.forEach(([k, w]) => { const u = Math.log(k) / d, top = k === n + 1, X = f.sx(u), Y0 = f.sy(y0), Y1 = f.sy(y0 + h * w / hmax);
+      s += `<line x1="${X}" x2="${X}" y1="${Y0}" y2="${Y1}" style="stroke:${col};stroke-width:${top ? 3.2 : 2};opacity:${top ? 1 : 0.75}"/>`;
+      if (top || k <= 5) s += `<text x="${X}" y="${Y1 - 4}" text-anchor="middle" class="lbl" style="font-size:${top ? 11 : 9.5}px;${top ? 'font-weight:650' : ''}">${k}</text>`; }); });
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  const nxt = tsVM(n + 1) > 0;
+  $('tsd-cap').innerHTML = `Top row: the points log m, m ≤ ${n + 1}, where the prime powers sit in the prime sum of level ${n + 1}. Bottom row: the same points divided by λ = log ${n + 1}/log ${n} = ${lam.toFixed(4)}, the ratio of the touch angles of rungs ${n + 2} and ${n + 1}. The top point lands on log ${n}, the edge of a level-${n} window's reach, where the autocorrelation vanishes. ${nxt ? `${n + 1} is a prime power, so this step adds a term.` : `${n + 1} is not a prime power, so the prime sum does not change at this step (<span class="mono">weilForm_succ_of_not_primePow</span>).`}`;
+  const prime = tsPrime(n), sig = tsSig3(n), e3 = Math.exp(3 * tau), c3 = 2 * Math.cosh(3 * tau), cub = x ** 3 - 3 * x;
+  $('ts-stats').innerHTML = [
+    [tau.toFixed(4), `τ = touch(${n + 1}) = ½ log ${n}`],
+    [lam.toFixed(4), `λ = log ${n + 1}/log ${n}, the stretch`],
+    [x.toFixed(4), `x = 2cosh τ = √${n} + 1/√${n}`],
+    [(Math.sqrt(n) / 2 * Math.cosh(tau)).toFixed(4), `(√${n}/2) cosh τ, equal to (${n} + 1)/4 = ${((n + 1) / 4).toFixed(4)}`],
+    [(e3 * c3).toFixed(1), `e<sup>3τ</sup> · 2cosh 3τ = ${n}³ + 1; the cubic e<sup>3τ</sup>(x³ − 3x) = ${(e3 * cub).toFixed(1)}`],
+    [String(sig), `σ₃(${n})${prime ? ` = ${n}³ + 1: ${n} is prime` : `, not ${n}³ + 1: ${n} is not prime`}`],
+    [String(240 * sig), `the E8 shell r(${n}) = 240σ₃(${n})`],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  const r = $('c-tsr'), W2 = Math.max(280, r.clientWidth), H2 = 250, cx = W2 / 2, cy = H2 - 44, R0 = Math.min(W2 / 2 - 44, H2 - 84);
+  let t = `<path d="M${cx - R0},${cy} A${R0},${R0} 0 0 1 ${cx + R0},${cy}" style="fill:none;stroke:var(--line)"/><line x1="${cx - R0 - 12}" x2="${cx + R0 + 12}" y1="${cy}" y2="${cy}" style="stroke:var(--line)"/>`;
+  const cmax = Math.max(...D.rootpair.map(q => q[1]));
+  D.rootpair.forEach(([ip, c]) => { const ang = Math.acos(ip / 2), L = R0 * (0.2 + 0.8 * Math.sqrt(c / cmax)), co = Math.cos(ang), si = Math.sin(ang);
+    const col = ip === 1 ? 'var(--c2)' : ip === 0 ? 'var(--c1)' : 'var(--muted)';
+    t += `<line x1="${cx}" y1="${cy}" x2="${cx + L * co}" y2="${cy - L * si}" style="stroke:${col};stroke-width:${ip === 1 || ip === 0 ? 4 : 2};stroke-linecap:round"/>`
+      + `<text x="${cx + L * co + (si < 0.1 ? 0 : 9 * si)}" y="${cy - L * si + (si < 0.1 ? -8 : 9 * co + 4)}" text-anchor="${si < 0.1 ? 'middle' : co < -0.1 ? 'end' : 'start'}" class="lbl" style="font-size:12px;font-weight:600">${c}</text>`
+      + `<text x="${cx + (R0 + 4) * co}" y="${si < 0.1 ? cy + 18 : cy - (R0 + 24) * si + 4}" text-anchor="middle" class="lbl muted" style="font-size:10px">${Math.round(ang * 180 / Math.PI)}°</text>`; });
+  t += `<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:var(--ink)"/>`;
+  r.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">${t}</svg>`;
+  $('tsr-cap').innerHTML = `The 240 roots seen from one of them, by angle (inner products ${D.rootpair.map(q => q[0]).join(', ')}): ${D.rootpair.map(q => q[1]).join(', ')}. The rays at 0° and 180° are the root itself and its negative. Ray length grows with the count. 126/14 = 9 = σ₃(2) and 56/2 = 28 = σ₃(3), the shells of 2 and 3 over the first shell.`;
+  const q = $('c-tss'), W3 = Math.max(280, q.clientWidth), H3 = 250, m3 = {l: 40, r: 12, t: 12, b: 30}, M = 40;
+  const f3 = frame(W3, H3, m3, [1.5, M + 0.5], [0.95, 1.22], {xlab: 'm', yt: [1, 1.05, 1.1, 1.15, 1.2]});
+  let u = f3.s; const bw = Math.max(2, (W3 - m3.l - m3.r) / (M + 1) * 0.7);
+  for (let k = 2; k <= M; k++){ const v = tsSig3(k) / (k ** 3 + 1), pr = tsPrime(k), X = f3.sx(k), vt = Math.min(v, 1.22);
+    if (k === n) u += `<rect x="${X - bw / 2 - 3}" y="${m3.t}" width="${bw + 6}" height="${H3 - m3.t - m3.b}" style="fill:var(--accent);opacity:.13"/><text x="${X}" y="${m3.t + 10}" text-anchor="middle" class="lbl" style="font-size:10px;fill:var(--accent)">${k}</text>`;
+    u += `<rect x="${X - bw / 2}" y="${f3.sy(vt)}" width="${bw}" height="${Math.max(1.5, f3.sy(0.95) - f3.sy(vt))}" style="fill:${pr ? 'var(--c1)' : 'var(--muted)'};opacity:${k === n ? 1 : 0.55}"/>`;
+  }
+  u += `<line x1="${m3.l}" x2="${W3 - m3.r}" y1="${f3.sy(1)}" y2="${f3.sy(1)}" style="stroke:var(--ink);stroke-dasharray:4 3"/>`;
+  q.innerHTML = `<svg viewBox="0 0 ${W3} ${H3}">${u}</svg>`;
+  $('tss-cap').innerHTML = `σ₃(m) over e<sup>3τ</sup> · 2cosh 3τ = m³ + 1, with τ = touch(m + 1), for m = 2 … ${M}: exactly 1 at every prime (coloured) and above 1 at every other m, where σ₃ counts more divisors. The touch formula is the shell of a prime, not of every m.`;
+}
+$('tsn').addEventListener('input', () => { TSRUN++; $('tsplay').textContent = 'Climb'; TSN = +$('tsn').value; renderTouch(); });
+$('tsplay').addEventListener('click', () => { if ($('tsplay').textContent === 'Stop'){ TSRUN++; $('tsplay').textContent = 'Climb'; return; }
+  const tok = ++TSRUN; $('tsplay').textContent = 'Stop'; if (TSN >= 40) TSN = 2;
+  const go = () => { if (tok !== TSRUN) return; if (TSN >= 40){ $('tsplay').textContent = 'Climb'; return; } TSN++; renderTouch(); setTimeout(go, 650); }; renderTouch(); setTimeout(go, 650); });
+
+const hpZ = y => 2 * y * y * (3 - y) / (1 - y) ** 3, hpY = d => (Math.sqrt(d - 1) - 1) / (Math.sqrt(d - 1) + 1), HP_YH = 2 - Math.sqrt(3);
+let HPD = 3, HPRUN = 0;
+function renderHPFacts(){
+  $('hp-facts').innerHTML = `<div>${lref('RH.HawkingPage.z', 1)} z(y) = 2y²(3 − y)/(1 − y)³; ${lref('RH.HawkingPage.z_yH', 1)} z(2 − √3) = 1, the Hagedorn point.</div>
+    <div>${lref('RH.HawkingPage.yRung_eq_tanh_touch', 1)} y<sub>D</sub> = tanh(½ · ½ log(r₊/r₋)), half the rung's touch angle; ${lref('RH.HawkingPage.yRung_four', 1)} y₄ = y<sub>H</sub>; ${lref('RH.HawkingPage.hagedorn_iff_photon_rung', 1)} z(y<sub>D</sub>) = 1 iff D = 4; ${lref('RH.HawkingPage.hagedorn_eq_rung_ratio', 1)} ((1 + y<sub>H</sub>)/(1 − y<sub>H</sub>))² = κ₋/κ₊ of the photon rung, which is 3.</div>
+    <div>${lref('RH.HawkingPage.polyakovMass_rung', 1)} 1 − z(y<sub>D</sub>) = √(D − 1)(4 − D)/2; ${lref('RH.HawkingPage.confined_iff', 1)} z(y<sub>D</sub>) ≤ 1 iff D ≤ 4; ${lref('RH.HawkingPage.confined_iff_temp', 1)} the same as the inner horizon's temperature κ₋/2π being at most the photon rung's; ${lref('RH.HawkingPage.hagedorn_rung_definite', 1)} the Hagedorn rung itself is definite.</div>
+    <div>Doors: ${lref('RH.HawkingPage.rh_iff_confined_rungs', 1)} RH iff every confined rung is definite; ${lref('RH.HawkingPage.riemannHypothesis_of_confined_rungs', 1)}; both on the sealed <span class="mono">RH.KerrComplexTime.rh_iff_corner</span>. Open input: <span class="mono">RungDefinite D</span> for 2 &lt; D &lt; 4.</div>`;
+  $('hp-note').innerHTML = `HawkingPage is a whole-file module (<span class="mono">Vendor/Whole/Nov16/HawkingPage.lean</span>, in statements.lock), sealed after dag/routes.jsonl was last generated, so its statements carry no status from it yet. Pictures of the definitions z and y<sub>D</sub> evaluated in the browser. y<sub>H</sub> = 2 − √3 is also 1/(2 + √3), the unit <span class="mono">ladderS 12</span> of the intake file TwelveFold (the mode count of the square and hexagonal lattices together). It is the same number; no Lean statement joins the two readings.`; }
+function renderHP(){ const d = HPD, y = hpY(d), z = hpZ(y), m2 = Math.sqrt(d - 1) * (4 - d) / 2, hag = Math.abs(d - 4) < 0.005, conf = d < 4 && !hag;
+  const col = conf ? 'var(--c1)' : hag ? 'var(--accent)' : 'var(--c2)';
+  $('hpd').value = d; $('hpdv').textContent = d.toFixed(2);
+  const b = $('c-hpz'), W = Math.max(280, b.clientWidth), H = 260, m = {l: 40, r: 12, t: 12, b: 30}, Y1 = 0.5, f = frame(W, H, m, [0, Y1], [0, 3], {xlab: 'y', yt: [0, 1, 2, 3]});
+  const pts = []; for (let i = 0; i <= 400; i++){ const v = Y1 * i / 400; if (hpZ(v) > 3.05) break; pts.push([v, hpZ(v)]); }
+  let s = f.s + `<rect x="${f.sx(0)}" y="${f.sy(1)}" width="${f.sx(HP_YH) - f.sx(0)}" height="${f.sy(0) - f.sy(1)}" style="fill:var(--c1);opacity:.12"/>`
+    + `<line x1="${m.l}" x2="${W - m.r}" y1="${f.sy(1)}" y2="${f.sy(1)}" style="stroke:var(--ink);stroke-dasharray:4 3"/>`
+    + `<line x1="${f.sx(HP_YH)}" x2="${f.sx(HP_YH)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--accent);stroke-dasharray:4 3"/>`
+    + `<text x="${f.sx(HP_YH) + 4}" y="${m.t + 10}" class="lbl" style="font-size:10.5px;fill:var(--accent)">y<tspan font-size="8" dy="3">H</tspan><tspan dy="-3"> = 2 − √3: rung 4</tspan></text>`
+    + `<text x="${f.sx(0.02)}" y="${f.sy(1) - 6}" class="lbl muted" style="font-size:10.5px">confined, z &lt; 1</text>`
+    + `<path d="${path(pts, f.sx, f.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+  [2.5, 3, 3.5, 4, 5, 6, 8, 10].forEach(D_ => { const yy = hpY(D_), zz = hpZ(yy); if (yy <= Y1 && zz <= 3) s += `<circle cx="${f.sx(yy)}" cy="${f.sy(zz)}" r="2.6" style="fill:var(--muted)"/><text x="${f.sx(yy) - 5}" y="${f.sy(zz) - 5}" text-anchor="end" class="lbl muted" style="font-size:9.5px">${D_}</text>`; });
+  if (y <= Y1 && z <= 3) s += `<circle cx="${f.sx(y)}" cy="${f.sy(z)}" r="6" style="fill:${col};stroke:var(--panel);stroke-width:2"/>`;
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  $('hpz-cap').innerHTML = `The free theory's letter count against y = e<sup>−β/2</sup>. Grey dots: the rungs 2.5 … 10 at y<sub>D</sub>; large dot: rung ${d.toFixed(2)}${y > Y1 || z > 3 ? ' (off the drawn range)' : ''}.`;
+  const c = $('c-hpm'), W2 = Math.max(280, c.clientWidth), f2 = frame(W2, H, m, [2, 12], [-15, 2.5], {xlab: 'D', yt: [-15, -10, -5, 0]});
+  const q = []; for (let i = 0; i <= 200; i++){ const D_ = 2 + 10 * i / 200; q.push([D_, Math.sqrt(D_ - 1) * (4 - D_) / 2]); }
+  const t = f2.s + `<rect x="${f2.sx(2)}" y="${m.t}" width="${f2.sx(4) - f2.sx(2)}" height="${H - m.t - m.b}" style="fill:var(--c1);opacity:.12"/>`
+    + `<text x="${f2.sx(2.1)}" y="${m.t + 12}" class="lbl" style="font-size:10.5px">2 &lt; D &lt; 4: the open input</text>`
+    + `<line x1="${f2.sx(4)}" x2="${f2.sx(4)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--accent);stroke-dasharray:4 3"/>`
+    + `<text x="${f2.sx(4) + 4}" y="${H - m.b - 8}" class="lbl" style="font-size:10.5px;fill:var(--accent)">the photon rung</text>`
+    + `<path d="${path(q, f2.sx, f2.sy)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`
+    + `<circle cx="${f2.sx(d)}" cy="${f2.sy(m2)}" r="6" style="fill:${col};stroke:var(--panel);stroke-width:2"/>`;
+  c.innerHTML = `<svg viewBox="0 0 ${W2} ${H}">${t}</svg>`;
+  $('hpm-cap').innerHTML = `m₁² = 1 − z(y<sub>D</sub>) = √(D − 1)(4 − D)/2 against the rung: positive (confined) for D &lt; 4, zero at the photon rung, negative (deconfined) above.`;
+  $('hp-stats').innerHTML = [
+    [(Math.log(d - 1) / 2).toFixed(4), `τ<sub>D</sub> = ½ log(D − 1), the touch angle`],
+    [y.toFixed(5), `y<sub>D</sub> = tanh(τ<sub>D</sub>/2)`],
+    [z.toFixed(5), `z(y<sub>D</sub>)`],
+    [m2.toFixed(5), `m₁² = 1 − z = √(D − 1)(4 − D)/2`],
+    [hag ? 'Hagedorn' : conf ? 'confined' : 'deconfined', hag ? 'D = 4, the photon rung' : conf ? 'D &lt; 4: RH asks this rung to be definite' : 'D &gt; 4: not in the door’s hypothesis'],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+$('hpd').addEventListener('input', () => { HPRUN++; $('hpplay').textContent = 'Heat through the rungs'; HPD = +$('hpd').value; renderHP(); });
+$('hpplay').addEventListener('click', () => { if ($('hpplay').textContent === 'Stop'){ HPRUN++; $('hpplay').textContent = 'Heat through the rungs'; return; }
+  const tok = ++HPRUN; $('hpplay').textContent = 'Stop'; if (HPD >= 11.99) HPD = 2.02;
+  const go = () => { if (tok !== HPRUN) return; HPD = Math.min(12, HPD + 0.03); renderHP(); if (HPD >= 12){ $('hpplay').textContent = 'Heat through the rungs'; return; } requestAnimationFrame(go); }; go(); });
+
+let TWP = 3, TWT = 1;
+function renderTWFacts(){
+  $('tw-facts').innerHTML = `<div>${lref('RH.Bootstrap.Midpoint.poissonK_twist')} P<sub>−r</sub>(θ) = P<sub>r</sub>(θ + π); ${lref('RH.Bootstrap.Midpoint.prograde_retrograde')} P<sub>r</sub>(θ) + P<sub>−r</sub>(θ) = 2P<sub>r²</sub>(2θ) for 0 ≤ r &lt; 1; ${lref('RH.Bootstrap.Midpoint.euler_pair')} (1 − P<sub>r</sub>) + (1 − P<sub>−r</sub>) = 2(1 − P<sub>r²</sub>(2θ)).</div>
+    <div>${lref('RH.Bootstrap.Midpoint.term_lower')} 1 − P<sub>q</sub>(φ) ≥ −2q/(1 − q) for 0 ≤ q &lt; 1. No door applies these; the golden field's door needs GoldenRH, which is RH and the same statement for L(·, χ₅) together.</div>`;
+  $('tw-note').innerHTML = `Pictures of poissonK evaluated in the browser. Not tested, and said so in the intake notes: the Ward factor under the twist.`; }
+function renderTW(){ const p = TWP, tw = TWT, r = 1 / Math.sqrt(p), P = (rr, th) => (1 - rr * rr) / (1 - 2 * rr * Math.cos(th) + rr * rr);
+  $('twp').value = p; $('twpv').textContent = p.toFixed(2); $('twt').value = tw; $('twtv').textContent = tw.toFixed(2);
+  const fl1 = -2 * r / (1 - r), fl2 = -2 * r * r / (1 - r * r);
+  const b = $('c-tw'), W = Math.max(300, b.clientWidth), H = 280, m = {l: 44, r: 12, t: 12, b: 30}, ylo = Math.min(-0.5, fl1 * 1.08);
+  const f = frame(W, H, m, [0, 2 * Math.PI], [ylo, 1.6], {xlab: 'θ = τ log p', xt: [0, Math.PI / 2, Math.PI, 1.5 * Math.PI, 2 * Math.PI], xfmt: v => ['0', 'π/2', 'π', '3π/2', '2π'][Math.round(v / (Math.PI / 2))]});
+  const A = [], B = [], Mn = [], Q = [];
+  for (let i = 0; i <= 720; i++){ const th = 2 * Math.PI * i / 720, a = 1 - P(r, th), c = 1 - P(r, th + tw * Math.PI);
+    A.push([th, a]); B.push([th, c]); Mn.push([th, (a + c) / 2]); Q.push([th, 1 - P(r * r, 2 * th)]); }
+  let s = f.s;
+  [[fl1, 'one term ≥ −2/(√p − 1)', 'var(--c1)'], [fl2, 'the pair ≥ −2/(p − 1)', 'var(--accent)']].forEach(([v, l, cl]) => {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f.sy(v)}" y2="${f.sy(v)}" style="stroke:${cl};stroke-dasharray:2 3;opacity:.8"/><text x="${W - m.r - 4}" y="${f.sy(v) + 12}" text-anchor="end" class="lbl" style="font-size:10px;fill:${cl}">${l}</text>`; });
+  s += `<path d="${path(A, f.sx, f.sy)}" style="fill:none;stroke:var(--c1);stroke-width:2"/><path d="${path(B, f.sx, f.sy)}" style="fill:none;stroke:var(--c2);stroke-width:2"/>`
+    + `<path d="${path(Mn, f.sx, f.sy)}" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>`
+    + `<path d="${path(Q, f.sx, f.sy)}" style="fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4;opacity:${tw > 0.995 ? 1 : 0.35}"/>`;
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  const gap = Math.max(...Mn.map((q, i) => Math.abs(q[1] - Q[i][1])));
+  $('tw-cap').innerHTML = `r = 1/√p = ${r.toFixed(4)}. At t = 1 the mean of the prograde and retrograde terms is the term of p² at the doubled angle (dashed); at t = ${tw.toFixed(2)} the largest gap between the mean and that term is ${gap.toExponential(2)}.`;
+  const mA = Math.min(...A.map(q => q[1])), mM = Math.min(...Mn.map(q => q[1]));
+  $('tw-stats').innerHTML = [
+    [mA.toFixed(4), 'the lowest value of one term, 1 − P<sub>r</sub>'],
+    [fl1.toFixed(4), '−2r/(1 − r) = −2/(√p − 1), its floor'],
+    [mM.toFixed(4), `the lowest value of the mean at t = ${tw.toFixed(2)}`],
+    [fl2.toFixed(4), '−2r²/(1 − r²) = −2/(p − 1), the floor of the term of p²'],
+    [(r * r).toFixed(4), 'r² = 1/p, the radius of the term of p²'],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+$('twp').addEventListener('input', () => { TWP = +$('twp').value; renderTW(); });
+$('twt').addEventListener('input', () => { TWT = +$('twt').value; renderTW(); });
+
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderTouch(); renderHP(); renderTW(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
 requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 
-renderWLFacts(); renderPRFacts();
+renderWLFacts(); renderPRFacts(); renderTouchFacts(); renderHPFacts(); renderTWFacts();
 const setHdr = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
 document.addEventListener('click', e => { const d = document.querySelector('header details'); if (d.open && !d.contains(e.target)) d.open = false; });
 document.querySelectorAll('header details nav a').forEach(a => a.addEventListener('click', () => { a.closest('details').open = false; }));

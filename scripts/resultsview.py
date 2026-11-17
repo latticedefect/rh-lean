@@ -17,7 +17,7 @@ Intake results are named with the axiom line of their recorded `lake env lean` o
 theorem is read from routes.jsonl when it is there and from its intake file otherwise. Numbers come from the receipts named.
 ζ's zeros, the Hecke values and the orbit weights are computed in the browser (float64): pictures of the definitions, not
 receipts and not statuses. No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3."""
-import json, math, os, re
+import cmath, json, math, os, re
 from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -115,6 +115,132 @@ RECEIPTS12 = [
     ('2026-11-12_rung_minus3', 'ℚ(√−3), a route not yet in Lean', "the photon-free ground state takes the first eight zeros of ζ_ℚ(√−3) in order and keeps them; margins far below ℚ(i)'s"),
     ('2026-11-12_born_exact', 'Born–height, Brandt', "with the photon at its exact angle the floor is gone, but the witness grows with the Brandt dimension and does not converge to the Weil form"),
 ]
+
+
+# ---- 2026-11-13 to 11-17: where the proof stands ----
+# Statements named in the section: the first source file (in order) that declares the name. A Vendor/Whole file counts only
+# once statements.lock lists it; an intake file brings the axiom line of its recorded `lake env lean` output when one is stored
+# next to it. A name already in dag/routes.jsonl takes its status from there (NOW_SEALED).
+I16, I17 = 'intake/raw/plans_2026-11-16', 'intake/raw/plans_2026-11-17'
+NOW_FILES = {
+    'RH.Bootstrap.GoldenChain': [f'{I16}/modular_bootstrap/GoldenChain.lean'],
+    'RH.Bootstrap.CriticalDuality': [f'{I17}/critical_duality/CriticalDuality.lean'],
+    'RH.WidenCoreAttempt': [f'{I17}/widen_core_attempt/WidenCoreAttempt.lean'],
+    'RH.Flips': [f'{I17}/door_repairs/GalerkinRepair.lean'],
+    'RH.ConnesVSQuad.GroundLimit': [f'{I17}/door_repairs/GroundStateRepair.lean'],
+    'RH.ConnesVSQuad.ScaleNoGo': [f'{I17}/door_repairs/ScaleNoGo.lean'],
+    'RH.TouchStep': [f'{I16}/shell_ladder/TouchStep.lean'],
+    'RH.TwelveFold': [f'{I16}/shell_ladder/TwelveFold.lean'],
+    'RH.Bootstrap.Midpoint': [f'{I16}/modular_bootstrap/Midpoint.lean'],
+    'RH.HawkingPage': ['Vendor/Whole/Nov16/HawkingPage.lean'],
+    'RH.Bootstrap.StepThree': ['Vendor/Whole/Nov16/StepThree.lean'],
+    'RH.Bootstrap.Winding': ['Vendor/Whole/Nov16/Winding.lean'],
+    'RH.RicciHorth': ['Vendor/Whole/Nov16/RicciHorth.lean'],
+}
+NOW_NAMES = [
+    'RH.Bootstrap.GoldenChain.pfLevelG_of_le_two', 'RH.Bootstrap.GoldenChain.pfLevelG_mono', 'RH.Bootstrap.GoldenChain.weilCriterionG',
+    'RH.Bootstrap.GoldenChain.LFunction_chi5_ne_zero_of_real', 'RH.Bootstrap.GoldenChain.pfLevelG_lt_four_iff',
+    'RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three_levels', 'RH.Bootstrap.GoldenChain.pfLevelG_four_of_magicW',
+    'RH.Bootstrap.GoldenChain.riemannHypothesis_of_magicW_ge_five', 'RH.Bootstrap.GoldenChain.weilFormG_four',
+    'RH.Bootstrap.CriticalDuality.TailDom', 'RH.Bootstrap.CriticalDuality.critical_obstruction',
+    'RH.Bootstrap.CriticalDuality.step_iff_no_critical_below', 'RH.Bootstrap.CriticalDuality.step_iff_critical_tailDom',
+    'RH.Bootstrap.CriticalDuality.step_iff_critical_approxFar', 'RH.Bootstrap.CriticalDuality.no_null_of_tailDom',
+    'RH.Bootstrap.CriticalDuality.riemannHypothesis_of_steps_or_tail', 'RH.Bootstrap.CriticalDuality.farkas_of_approxFar',
+    'RH.WidenCoreAttempt.PFCofinal', 'RH.WidenCoreAttempt.cofinal_iff_riemannHypothesis', 'RH.WidenCoreAttempt.cofinal_of_target',
+    'RH.Flips.not_nondegAlong_zero', 'RH.Flips.riemannHypothesis_of_dilation_galerkin',
+    'RH.ConnesVSQuad.GroundLimit.riemannHypothesis_of_weil_ground_states_envelope_cfun', 'RH.ConnesVSQuad.ScaleNoGo.sigma_tendsto_zero',
+    'RH.TouchStep.rh_iff_stretch_residual', 'RH.TouchStep.touch_ratio', 'RH.TouchStep.e8_shell_touch',
+    'RH.TwelveFold.riemannHypothesis_of_Z12_ne_zero', 'RH.TwelveFold.Z12_ne_zero_iff_interaction', 'RH.TwelveFold.modes12_eq_sq_twist',
+    'RH.TwelveFold.ladderS_twelve',
+    'RH.Bootstrap.Midpoint.euler_pair', 'RH.Bootstrap.Midpoint.poissonK_twist',
+    'RH.HawkingPage.rh_iff_confined_rungs', 'RH.HawkingPage.polyakovMass_rung',
+    'RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops', 'RH.Bootstrap.StepThree.widen_three_of_wilson_loops',
+    'RH.Bootstrap.Winding.rh_iff_winding_bound', 'RH.Bootstrap.Winding.loop_boltzmann',
+    'RH.RicciHorth.rh_of_brandt_banach_clip',
+]
+NOW_SEALED = ['RH.riemann_hypothesis', 'RH.Stitch.TransferStep.widen_core_iff', 'RH.QiCriterion.weilCriterionK',
+              'RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_four', 'RH.EisCriterion.weilCriterionE',
+              'RH.EisCriterion.riemannHypothesis_of_pfLevelE_ge_three', 'RH.ConnectLeeYang.widen_core_iff_riemannHypothesis',
+              'RH.KerrComplexTime.rh_iff_corner', 'RH.Golden.goldenRH']
+GLL, GLD, G4 = f'{RC}/2026-11-16_golden_low_levels', f'{RC}/2026-11-17_golden_ladder', f'{RC}/2026-11-17_golden_four_magicW'
+QI6, NOW_REC = f'{RC}/2026-11-16_qi_six_budget', ['2026-11-16_golden_low_levels', '2026-11-17_golden_ladder',
+                                                   '2026-11-17_golden_four_magicW', '2026-11-16_qi_six_budget', '2026-11-12_rung_minus3']
+
+
+def locate_now(R):
+    with open(P('statements.lock'), encoding='utf-8') as f:
+        locked = {l.split()[-1] for l in f if l.strip()}
+    loc = {}
+    for n in NOW_NAMES:
+        if n in R:
+            continue
+        ns, short = n.rsplit('.', 1)
+        files = next(v for k, v in sorted(NOW_FILES.items(), key=lambda kv: -len(kv[0])) if ns == k or ns.startswith(k + '.'))
+        pat = re.compile(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev)\s+' + re.escape(short) + r'\b', re.M)
+        for fp in files:
+            if not os.path.exists(P(fp)) or (fp.startswith('Vendor/Whole/') and fp not in locked):
+                continue
+            with open(P(fp), encoding='utf-8') as f:
+                if not pat.search(f.read()):
+                    continue
+            ent = {'f': fp, 'kind': 'whole' if fp.startswith('Vendor/') else 'intake', 'ax': None}
+            out = P(fp[:-len('.lean')] + '.out')
+            if ent['kind'] == 'intake' and os.path.exists(out):
+                with open(out, encoding='utf-8') as f:
+                    m_ = re.search(r"'" + re.escape(n) + r"' depends on axioms: (\[[^\]]*\])", f.read())
+                ent['ax'] = ' '.join(m_.group(1).split()) if m_ else None
+            loc[n] = ent
+            break
+        assert n in loc, ('not declared in', n, files)
+    return loc
+
+
+def digamma_c(z):
+    """ψ(z) for Re z > 0: recurrence up to Re z ≥ 12, then the asymptotic series (float64)."""
+    acc = 0
+    while z.real < 12:
+        acc -= 1 / z
+        z += 1
+    iz2 = 1 / (z * z)
+    return acc + cmath.log(z) - 0.5 / z - iz2 * (1 / 12 - iz2 * (1 / 120 - iz2 * (1 / 252 - iz2 * (1 / 240 - iz2 / 132))))
+
+
+def golden_now():
+    """The golden form's lowest value on pole-free windows, levels 2 … 12 on the 0.05 grid (golden_low_levels' margin
+    m = 2μ + log 5 below 4, golden_ladder's μ_G from 4), and the sparse level-4 certificate rechecked against its receipt."""
+    rows, low4 = [], None
+    for r in jl(f'{GLL}/data/ladder.jsonl'):
+        x = float(r['x'])
+        if x >= 4:   # the receipt's extra level 4, reported with no verdict: kept only to check the join
+            low4 = float(r['m']) if x == 4 else low4
+        elif abs(x * 20 - round(x * 20)) < 1e-9:
+            rows.append([round(x, 4), float(r['m'])])
+    for r in jl(f'{GLD}/data/ladder.jsonl'):
+        x = float(r['x'])
+        if r.get('field') == 'golden' and abs(x * 20 - round(x * 20)) < 1e-9:
+            rows.append([round(x, 4), float(r['mu'][0])])
+    rows.sort()
+    assert len({r[0] for r in rows}) == len(rows) and rows[0][0] == 2 and rows[-1][0] == 12 and all(r[1] > 0 for r in rows), rows[:2]
+    j = next(i for i, r in enumerate(rows) if r[0] == 4)
+    assert low4 is not None and abs(rows[j][1] - low4) < 1e-6, (rows[j], low4)   # the two receipts agree at level 4
+    with open(P(G4, 'data', 'certificate_0.json'), encoding='utf-8') as f:
+        C = json.load(f)
+    L, c, s_, d_ = math.log(4), C['c'], C['s'], C['d']
+    def F(t):   # (K_G + c Π_{log 4} + Σ d_j cos(τ s_j)/(τ² + ¼)²), the receipt's normalised margin
+        K = 2 * (digamma_c(complex(0.25, t / 2)).real - math.log(math.pi)) + math.log(5)
+        Pi = (math.sinh(L / 2) * math.cos(t * L) + 2 * t * math.cosh(L / 2) * math.sin(t * L)) / (t * t + 0.25)
+        return K + c * Pi + sum(dj * math.cos(t * sj) for sj, dj in zip(s_, d_)) / (t * t + 0.25) ** 2
+    lo = min((F(i * 0.0005), i * 0.0005) for i in range(int(round(5 / 0.0005)) + 1))   # the minimum sits at τ < 5
+    assert abs(lo[0] - C['fine_min']) < 1e-6 and abs(lo[1] - C['fine_argmin']) < 1e-9, (lo, C['fine_min'], C['fine_argmin'])
+    cert = {'c': c, 's': s_, 'd': d_, 'sl4': C['s_minus_log4'], 'sumd': C['sum_abs_d'], 'min': C['fine_min'], 'arg': C['fine_argmin'],
+            'tail': C['tail'], 'F0': C['F0'], 'recheck': [lo[0], lo[1]]}
+    return rows, cert
+
+
+def verdict1(rec):
+    with open(P(rec, 'RESULTS.md'), encoding='utf-8') as f:
+        m = re.search(r'VERDICT:\**\s*([A-Za-z]+)', f.read())
+    return m.group(1).lower() if m else None
 
 
 def vline(rec):
@@ -270,7 +396,19 @@ def main():
     lst = lambda n: [int(x) for x in re.search(r'=\s*\[([-0-9,\s]+)\]', R[n]['concl']).group(1).split(',')]
     n12['leechL'], n12['tauL'] = lst('RH.LadderRing.leech_values'), lst('RH.LadderRing.tau_values')
     assert n12['leechL'][:3] == [1, 0, 196560] and n12['tauL'][:4] == [0, 1, -24, 252], (n12['leechL'][:3], n12['tauL'][:4])
-    blob = json.dumps({'nodes': nodes, 'intake': intake, 'L3': L3, 'L3file': L3_FILE, 'kb': kb, 'wb': wb, 'n12': n12},
+    for n in NOW_SEALED:
+        assert n in R, ('not in dag/routes.jsonl', n)
+        nodes[n] = {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'], 'ro': R[n]['reaches_open'], 'c': R[n]['concl']}
+    for n in NOW_NAMES:
+        if n in R:
+            nodes[n] = {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'], 'ro': R[n]['reaches_open'], 'c': R[n]['concl']}
+    grows, cert = golden_now()
+    n12['gd'] = grows
+    n12['ylo'] = min(n12['ylo'], math.floor(math.log10(min(r[1] for r in grows))))
+    n12['yhi'] = max(n12['yhi'], math.ceil(math.log10(max(r[1] for r in grows))))
+    now = {'loc': locate_now(R), 'cert': cert, 'rec': {r: verdict1(f'{RC}/{r}') for r in NOW_REC}}
+    assert all(now['rec'].values()), now['rec']
+    blob = json.dumps({'nodes': nodes, 'intake': intake, 'L3': L3, 'L3file': L3_FILE, 'kb': kb, 'wb': wb, 'n12': n12, 'now': now},
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'results.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -283,6 +421,10 @@ def main():
           f'({len(n12["auto"])} from Lean alone: {", ".join(n12["auto"]) or "none"}), {len(n12["nodoor"])} with no door, '
           f'{len(n12["ix"])} intake statements named, {len(n12["live"])} concluding PFLevel or widen_core, '
           f'{len(n12["rec"])} receipts; '
+          f'2026-11-13/17: {len(now["loc"])} statements located off routes.jsonl '
+          f'({sum(1 for v in now["loc"].values() if v["kind"] == "whole")} whole-file, {sum(1 for v in now["loc"].values() if v["ax"])} with an axiom line), '
+          f'golden ladder {len(grows)} levels {grows[0][0]}..{grows[-1][0]}, level-4 certificate rechecked: min {cert["recheck"][0]:.7f} at '
+          f'{cert["recheck"][1]:.4f} (receipt {cert["min"]:.7f} at {cert["arg"]:.4f}); '
           f'wrote dag/viewer/results.html ({os.path.getsize(out) // 1024} KB)')
 
 
@@ -315,9 +457,9 @@ TEMPLATE = r'''<!doctype html>
   --door:#7aa2ff; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
   --hz:#5dcaa5; --orb:#ef9f27; --test:#f0997b;
 }
-:root{--c-z:#2a5bd7; --c-i:#c77700; --c-w:#7c3aed}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-z:#7aa2ff; --c-i:#f2b13a; --c-w:#b794f6} }
-:root[data-theme="dark"]{--c-z:#7aa2ff; --c-i:#f2b13a; --c-w:#b794f6}
+:root{--c-z:#2a5bd7; --c-i:#c77700; --c-w:#7c3aed; --c-g:#0f8a63}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-z:#7aa2ff; --c-i:#f2b13a; --c-w:#b794f6; --c-g:#5dcaa5} }
+:root[data-theme="dark"]{--c-z:#7aa2ff; --c-i:#f2b13a; --c-w:#b794f6; --c-g:#5dcaa5}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
@@ -409,22 +551,56 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>New results</h1>
-  <nav class="sec"><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#mod12-s">Mod 12</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
+  <nav class="sec"><a href="#now-s">Where it stands</a><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#mod12-s">Mod 12</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
-<p class="lede">The intake of 2026-11-11 and 11-12 first: what it says about the mathematics (the levels, the flow of the
-ground states onto the zeros, the Satake angles, the lattices of the modular group's two cycles), then where each piece sits on the
-proof. Below the line, the intake of 2026-11-08. Intake results are not in the DAG; each is named with its axiom line.</p>
+<p class="lede">Where the proof stands on 2026-11-17 first: the routes that reduce RH to levels of a positivity criterion, how far
+each has got, the step said in the ways Lean now has it, and what was filed since 2026-11-13. Then the intake of 2026-11-11 and 11-12:
+what it says about the mathematics (the levels, the flow of the ground states onto the zeros, the Satake angles, the lattices of the
+modular group's two cycles) and where each piece sits on the proof. Below the line, the intake of 2026-11-08. Intake results are not in
+the DAG; each is named with its axiom line where its recorded output has one.</p>
+
+<section id="now-s">
+  <h2>Where the proof stands, 2026-11-17</h2>
+  <p class="lede" id="now-lede"></p>
+  <div class="tw"><table class="dict" id="nowtab"></table></div>
+  <h3>The step from level n to n + 1, said six ways</h3>
+  <p class="lede">The live path's open statement at n is PFLevel (n + 1): the Weil form of level n is non-negative on the pole-free windows
+  of level n + 1. Each line on the right is a theorem that says the same thing another way, or says what a failure of it must look like.
+  The critical level is where positivity stops: given level n, the step fails exactly when some level y* in [n, n + 1) is the last one at
+  which the level-n form is still non-negative; at such a level nothing that the far-completion doors use is available.</p>
+  <div class="grid-sp">
+    <div class="chart"><svg id="nowcrit" viewBox="0 0 460 270"></svg><p class="cap">A schematic of <span class="mono">critical_obstruction</span>,
+    not data: the lowest value of the level-n form on pole-free windows of level y, as y runs from n to n + 1, drawn for a step that fails.</p></div>
+    <div class="card facts" id="nowsteps"></div>
+  </div>
+  <h3>The golden field at level 4: a certificate measured, not yet in Lean</h3>
+  <p class="lede">The golden form (ζ times L(·, χ₅), the field ℚ(√5)) has its criterion proved in intake and its levels up to 2 proved. At
+  level 4 no prime term enters (the weights at 2 and 3 vanish, and the term at 4 reads the window's edge), so the form is the archimedean
+  kernel K<sub>G</sub> = 2k(τ) + log 5 against the squared transform. A certificate is a photon multiple c and cosines beyond log 4 that make
+  one function of τ non-negative. The run found one with seven frequencies; the curve is that function, normalised by (τ² + ¼)², computed here
+  from the receipt's numbers. The door from such a certificate to PFLevelG 4 is in Lean; the certificate's inequality is not, so PFLevelG 4
+  is conditional on it.</p>
+  <div class="chart"><svg id="nowcert" viewBox="0 0 680 270"></svg></div>
+  <div class="stats" id="nowcertstats" style="margin-top:12px"></div>
+  <h3>Filed since 2026-11-13</h3>
+  <p class="lede">Each card is one intake folder or sealed file: what it proves, its doors, and what each door still needs. Geometry pictures
+  of several are on the <a href="geometry.html#touch-s">Geometry</a> page.</p>
+  <div class="grid2" id="nowcards"></div>
+</section>
 
 <section id="levels-s">
-  <h2>The level ladder of three fields</h2>
+  <h2>The level ladder of four fields</h2>
   <p class="lede">A level x is Weil's positivity criterion on windows of support log x. RH needs every level for ζ; the ℚ(i)
-  route needs every level for ζ<sub>ℚ(i)</sub> = ζ · L(·, χ₋₄). The curves are the measured margin λ₁(x), the lowest eigenvalue of the
+  route needs every level for ζ<sub>ℚ(i)</sub> = ζ · L(·, χ₋₄), the ℚ(√−3) route for ζ · L(·, χ₋₃), the golden route for
+  ζ<sub>ℚ(√5)</sub> = ζ · L(·, χ₅). The curves are the measured margin λ₁(x), the lowest eigenvalue of the
   photon-free form on a finite basis: a measurement, not a bound. A level is proved only by a certificate: the bars on top are
-  the levels proved in Lean. Under the axis, the prime powers n each field switches on at x = n, with weight Λ(n)(1 + χ(n)):
-  filled 2 (a split prime), hollow 1, × 0 (an odd power of an inert prime switches nothing on).</p>
-  <div class="chart"><svg id="lz" viewBox="0 0 680 318"></svg></div>
+  the levels proved in Lean. A diamond marks a level where a dual certificate was found numerically and is not yet in Lean (ℚ(i) at 6,
+  the golden field at 4). The golden curve is the lowest value of the golden form on pole-free windows (2 to 12, two receipts that meet
+  at 4). Under the axis, the prime powers n each field switches on at x = n, with weight Λ(n)(1 + χ(n)): filled 2 (a split prime),
+  hollow 1, × 0 (an odd power of an inert prime switches nothing on).</p>
+  <div class="chart"><svg id="lz" viewBox="0 0 680 336"></svg></div>
   <div class="tw" style="margin-top:12px"><table class="dict sm" id="ltab"></table></div>
   <div class="card facts" id="lfacts" style="margin-top:12px"></div>
 </section>
@@ -646,6 +822,10 @@ function ref(n){ const x = NODE(n);
   if (j) return `<span class="mono" style="font-size:11.5px" title="${esc(j.c + '\n' + j.f)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span>` +
     (j.e ? '<span class="badge b-equiv">⟺ RH</span>' : j.d ? '<span class="badge b-door">door</span>' : '') + `<span class="ax">${esc(j.ax)}</span>`;
   if (n === D.L3) return `<span class="mono" style="font-size:11.5px" title="${esc(D.L3file)}">${esc(short(n))}</span> <span class="badge b-intake">intake</span><span class="ax">not yet in dag/routes.jsonl · ${esc(D.L3file)}</span>`;
+  const k = D.now.loc[n];
+  if (k) return `<span class="mono" style="font-size:11.5px" title="${esc(k.f)}">${esc(short(n))}</span> ` + (k.kind === 'whole'
+    ? `<span class="badge b-missing" title="${esc(k.f)}: a whole-file module, sealed after dag/routes.jsonl was last generated">whole file</span>`
+    : `<span class="badge b-intake">intake</span>` + (k.ax ? `<span class="ax">${esc(k.ax)}</span>` : `<span class="ax" title="no lake env lean output stored beside ${esc(k.f)}">no recorded output</span>`));
   return `<span class="mono" style="font-size:11.5px">${esc(short(n))}</span> <span class="badge b-missing">not in Lean data</span>`; }
 const cls = n => { const x = NODE(n); return x ? (x.o ? 'open' : 'sealed') : (n === D.L3 ? 'intake' : ''); };
 const fx = (v, n = 3) => Math.abs(v) >= 1e-2 && Math.abs(v) < 1e4 ? (+v).toFixed(n) : (+v).toExponential(n - 1);
@@ -791,8 +971,9 @@ function renderDict(){
 
 // ---------- 2026-11-11 and 11-12 ----------
 const N = D.n12;
-const FLD = {z: {name: 'ζ', c: 'var(--c-z)'}, i: {name: 'ℚ(i)', c: 'var(--c-i)'}, w: {name: 'ℚ(√−3)', c: 'var(--c-w)'}};
-const CHI = {z: n => 0, i: n => n % 2 === 0 ? 0 : (n % 4 === 1 ? 1 : -1), w: n => n % 3 === 0 ? 0 : (n % 3 === 1 ? 1 : -1)};
+const FLD = {z: {name: 'ζ', c: 'var(--c-z)'}, i: {name: 'ℚ(i)', c: 'var(--c-i)'}, w: {name: 'ℚ(√−3)', c: 'var(--c-w)'}, g: {name: 'ℚ(√5)', c: 'var(--c-g)'}};
+const CHI = {z: n => 0, i: n => n % 2 === 0 ? 0 : (n % 4 === 1 ? 1 : -1), w: n => n % 3 === 0 ? 0 : (n % 3 === 1 ? 1 : -1),
+  g: n => n % 5 === 0 ? 0 : (n % 5 === 1 || n % 5 === 4 ? 1 : -1)};
 const weight = (f, n) => f === 'z' ? 1 : 1 + CHI[f](n);
 const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
 const primePow = n => { for (let p = 2; p <= n; p++) if (n % p === 0){ let m = n; while (m % p === 0) m /= p; return m === 1 ? p : 0; } return 0; };
@@ -808,31 +989,35 @@ function renderLevels(){
   let s = '';
   for (let e = y0; e <= y1; e++){ const y = py(10 ** e); s += `<line x1="80" y1="${y}" x2="636" y2="${y}" stroke="var(--grid)"/>`;
     if ((y1 - e) % 2 === 0) s += st(74, y, '10' + sup(e), 'end'); }
-  [[3.5, 'z', 'ζ: every level ≤ 7/2, sealed', 8], [5, 'i', 'ℚ(i): every level ≤ 5, intake', 24]].forEach(([b, f, t, y]) => {
-    s += `<rect x="${px(X0)}" y="${y}" width="${px(b) - px(X0)}" height="10" rx="2" fill="${FLD[f].c}" opacity="0.4"/>`;
-    s += st(px(b) + 6, y + 5, t, 'start', 'var(--ink)'); });
-  [['z', N.zt], ['i', N.qi], ['w', N.w3]].forEach(([f, rows]) => {
+  [[3.5, 'z', 'ζ: every level ≤ 7/2, sealed', 3], [5, 'i', 'ℚ(i): every level ≤ 5, intake', 16], [2, 'g', 'ℚ(√5): every level ≤ 2, intake', 29]].forEach(([b, f, t, y]) => {
+    s += `<rect x="${px(X0)}" y="${y}" width="${px(b) - px(X0)}" height="9" rx="2" fill="${FLD[f].c}" opacity="0.4"/>`;
+    s += st(px(b) + 6, y + 4.5, t, 'start', 'var(--ink)'); });
+  [['z', N.zt], ['i', N.qi], ['w', N.w3], ['g', N.gd]].forEach(([f, rows]) => {
     s += `<polyline fill="none" stroke="${FLD[f].c}" stroke-width="2" points="${rows.map(r => px(r[0]).toFixed(1) + ',' + py(r[1]).toFixed(1)).join(' ')}"/>`;
     const r = rows[rows.length - 1];
-    s += st(px(r[0]) + (f === 'z' ? 6 : -4), py(r[1]) + (f === 'z' ? 0 : -11), FLD[f].name, f === 'z' ? 'start' : 'end', FLD[f].c); });
+    s += st(px(r[0]) + (f === 'z' || f === 'g' ? 6 : -4), py(r[1]) + (f === 'z' || f === 'g' ? 0 : -11), FLD[f].name, f === 'z' || f === 'g' ? 'start' : 'end', FLD[f].c); });
+  [['i', N.qi, 6], ['g', N.gd, 4]].forEach(([f, rows, x]) => { const r = near(rows, x), X = px(r[0]), Y = py(r[1]);
+    s += `<path d="M${X} ${Y - 7}l7 7l-7 7l-7 -7z" fill="var(--panel)" stroke="${FLD[f].c}" stroke-width="2"><title>${FLD[f].name}: a dual certificate at level ${x} found numerically, not in Lean</title></path>`; });
   s += `<line x1="80" y1="230" x2="636" y2="230" stroke="var(--muted)"/>`;
   for (let x = 2; x <= 20; x += 2) s += st(px(x), 240, x);
-  [['z', 262], ['i', 278], ['w', 294]].forEach(([f, y]) => { s += st(74, y, FLD[f].name, 'end', FLD[f].c);
+  [['z', 262], ['i', 278], ['w', 294], ['g', 310]].forEach(([f, y]) => { s += st(74, y, FLD[f].name, 'end', FLD[f].c);
     for (let n = 2; n <= 20; n++){ if (!primePow(n)) continue; const w = weight(f, n), x = px(n);
       s += w === 2 ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" rx="1.5" fill="${FLD[f].c}"/>`
         : w === 1 ? `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.5" fill="none" stroke="${FLD[f].c}" stroke-width="1.5"/>`
         : `<path d="M${x - 3.5} ${y - 3.5}l7 7m0 -7l-7 7" stroke="var(--muted)" stroke-width="1.3"/>`; } });
-  for (let n = 2; n <= 20; n++) if (primePow(n)) s += st(px(n), 310, n, 'middle', 'var(--muted)');
+  for (let n = 2; n <= 20; n++) if (primePow(n)) s += st(px(n), 326, n, 'middle', 'var(--muted)');
   $('lz').innerHTML = s;
   const XS = [3, 4, 5, 6, 8, 10, 14, 20];
   $('ltab').innerHTML = '<tr><th>λ₁ at level x</th>' + XS.map(x => `<th>x = ${x}</th>`).join('') + '</tr>' +
-    [['z', N.zt], ['i', N.qi], ['w', N.w3]].map(([f, rows]) => `<tr><td style="color:${FLD[f].c};font-weight:600">${FLD[f].name}</td>` +
+    [['z', N.zt], ['i', N.qi], ['w', N.w3], ['g', N.gd]].map(([f, rows]) => `<tr><td style="color:${FLD[f].c};font-weight:600">${FLD[f].name}</td>` +
       XS.map(x => `<td class="mono">${at(rows, x)}</td>`).join('') + '</tr>').join('');
   $('lfacts').innerHTML = facts([
     ['ζ: the whole Weil form is non-negative at every level 1 < x ≤ 7/2; level 3 is the step at n = 2', [L72, D.L3, W2]],
     ['ζ beyond: the one open statement on the live path, PFLevel (n + 1) for every n ≥ 3', [GE3]],
     ['ℚ(i): photon-free positivity at levels 3, 4 and 5, so at every level 1 < x ≤ 5; levels 4 and 5 by dual certificates the kernel checks piece by piece', ['RH.QiChain.pfLevelK_three', 'RH.QiCheck.pfLevelK_four', 'RH.QiCheck5.pfLevelK_five', 'RH.QiChain.pfLevelK_mono']],
-    [`ℚ(√−3): no level in Lean, measured only. The curves: ζ and ℚ(i) from <span class="mono">${esc(N.flow.i.rec)}</span>, verdict ${esc(N.flow.i.v)}; ℚ(√−3) from <span class="mono">${esc(N.flow.w.rec)}</span>, verdict ${esc(N.flow.w.v)}`, []],
+    [`ℚ(√−3): its criterion is sealed (${ref('RH.EisCriterion.weilCriterionE')}); no level above 2 in Lean, measured only. The curves: ζ and ℚ(i) from <span class="mono">${esc(N.flow.i.rec)}</span>, verdict ${esc(N.flow.i.v)}; ℚ(√−3) from <span class="mono">${esc(N.flow.w.rec)}</span>, verdict ${esc(N.flow.w.v)}`, []],
+    [`ℚ(i) at level 6: dual certificates found numerically once the far-cosine budget is raised (<span class="mono">2026-11-16_qi_six_budget</span>, verdict ${esc(D.now.rec['2026-11-16_qi_six_budget'])}); not in Lean`, []],
+    [`ℚ(√5), the golden field: its criterion is proved in intake and its levels up to 2; its curve is the golden form's lowest value on pole-free windows, from <span class="mono">2026-11-16_golden_low_levels</span> (2 to 4, the margin 2μ + log 5) and <span class="mono">2026-11-17_golden_ladder</span> (4 to 12), both verdict positive: positive and falling at every measured level, ${fx(N.gd[N.gd.length - 1][1])} at ${N.gd[N.gd.length - 1][0]}. A finite-basis minimum is an upper bound for the true infimum, so these are not proofs`, ['RH.Bootstrap.GoldenChain.weilCriterionG', 'RH.Bootstrap.GoldenChain.pfLevelG_of_le_two', 'RH.Bootstrap.GoldenChain.pfLevelG_four_of_magicW']],
   ]);
 }
 
@@ -1447,6 +1632,88 @@ $('swflip').addEventListener('click', () => { cancelAnimationFrame(SWRAF); const
   SWRAF = requestAnimationFrame(step); });
 $('mS').addEventListener('input', renderMod);
 window.addEventListener('resize', renderMod);
+// ---------- 2026-11-13 … 17: where the proof stands ----------
+function digammaRe(x, y){ let acc = 0; while (x < 12){ acc -= x / (x * x + y * y); x += 1; }
+  const r2 = x * x + y * y, ix = x / r2, iy = -y / r2; let re = 0.5 * Math.log(r2) - 0.5 * ix;
+  const w2r = ix * ix - iy * iy, w2i = 2 * ix * iy, C = [1/12, -1/120, 1/252, -1/240, 1/132, -691/32760, 1/12];
+  let pr = w2r, pi = w2i; for (const c of C){ re -= c * pr; const nr = pr * w2r - pi * w2i; pi = pr * w2i + pi * w2r; pr = nr; } return re + acc; }
+const CD = 'RH.Bootstrap.CriticalDuality.', GC = 'RH.Bootstrap.GoldenChain.';
+const recv = r => `<span class="mono">${esc(r)}</span> (verdict ${esc(D.now.rec[r] || '?')})`;
+function renderNow(){
+  const root = NODE('RH.riemann_hypothesis'), ro = root ? root.ro : [];
+  $('now-lede').innerHTML = `The root ${ref('RH.riemann_hypothesis')} rests on ${ro.length === 1 ? 'one open statement' : ro.length + ' open statements'} in <span class="mono">dag/routes.jsonl</span>, ${ro.map(ref).join(', ')}: the step from level n to n + 1 for every n ≥ 3. Each row below is a door “hypothesis ⇒ RH” whose hypothesis is that route's open input, and each open input is RH or more: the field routes ask for RH together with the same statement for one Dirichlet L-function. None is a proof. The proof closes when any one row's open input is proved. Badges come from <span class="mono">dag/routes.jsonl</span> (generated before the whole files of 2026-11-16 afternoon were sealed); intake names from their source files and their recorded output.`;
+  const g = N.gd, ga = x => at(g, x), c = D.now.cert;
+  const rows = [
+    ['ζ, the live path', ['RH.Stitch.riemannHypothesis_of_widen_core'], `every level ≤ 7/2<br>${ref(L72)}`, `λ₁(3) = ${at(N.zt, 3)}, λ₁(4) = ${at(N.zt, 4)} (<span class="mono">${esc(N.flow.i.rec)}</span>; its ζ ladder stops at 4)`, `${ref(GE3)}: PFLevel (n + 1) for every n ≥ 3; its first instance, n = 3, from Wilson-loop weights: ${ref('RH.Bootstrap.StepThree.widen_three_of_wilson_loops')}`, 'RH'],
+    ['ℚ(i)', ['RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_four', 'RH.QiCheck5.riemannHypothesis_of_pfLevelK_ge_six'], `the criterion ${ref('RH.QiCriterion.weilCriterionK')}; every level ≤ 5: ${ref('RH.QiCheck5.pfLevelK_five')}`, `λ₁(6) = ${at(N.qi, 6)}; dual certificates at level 6: ${recv('2026-11-16_qi_six_budget')}, not in Lean`, 'PFLevelK n for every n ≥ 6', 'RH and GRH for χ₋₄'],
+    ['ℚ(√−3)', ['RH.EisCriterion.riemannHypothesis_of_pfLevelE_ge_three'], `the criterion ${ref('RH.EisCriterion.weilCriterionE')}`, `λ₁ at 3, 4, 5: ${at(N.w3, 3)}, ${at(N.w3, 4)}, ${at(N.w3, 5)} (${recv('2026-11-12_rung_minus3')})`, 'PFLevelE n for every n ≥ 3', 'RH and GRH for χ₋₃'],
+    ['ℚ(√5), the golden field', [GC + 'riemannHypothesis_of_pfLevelG_ge_three_levels', GC + 'riemannHypothesis_of_magicW_ge_five'], `the criterion ${ref(GC + 'weilCriterionG')}; every level ≤ 2: ${ref(GC + 'pfLevelG_of_le_two')}; a level-4 certificate gives level 4: ${ref(GC + 'pfLevelG_four_of_magicW')}`, `lowest value ${ga(2)} at 2, ${ga(4)} at 4, ${ga(8)} at 8, ${ga(12)} at 12 (${recv('2026-11-16_golden_low_levels')}, ${recv('2026-11-17_golden_ladder')}); a level-4 certificate (${recv('2026-11-17_golden_four_magicW')})`, `PFLevelG n for every n ≥ 3; or the level-4 certificate's inequality in Lean and PFLevelG n for every n ≥ 5`, `GoldenRH: RH and GRH for χ₅ (${ref('RH.Golden.goldenRH')})`],
+    ['The rungs as phases', ['RH.HawkingPage.rh_iff_confined_rungs'], `the photon rung is the Hagedorn point; m₁² = √(D − 1)(4 − D)/2: ${ref('RH.HawkingPage.polyakovMass_rung')}`, '—', 'RungDefinite D for every confined rung, 2 &lt; D &lt; 4 (the sealed corner, ' + ref('RH.KerrComplexTime.rh_iff_corner') + ')', 'RH (an equivalence)'],
+  ];
+  $('nowtab').innerHTML = '<tr><th>route</th><th>door</th><th>proved in Lean</th><th>measured (receipts; not proofs)</th><th>open input</th><th>strength</th></tr>' +
+    rows.map(([t, d, p, m, o, st_]) => `<tr><td><b>${t}</b></td><td>${d.map(ref).join('<br>')}</td><td>${p}</td><td>${m}</td><td>${o}</td><td>${st_}</td></tr>`).join('');
+  $('nowsteps').innerHTML = facts([
+    ['At n the step is PFLevel (n + 1); the step at every n ≥ 2 is RH', ['RH.Stitch.TransferStep.widen_core_iff', 'RH.ConnectLeeYang.widen_core_iff_riemannHypothesis']],
+    ['Given PFLevel n, the step holds iff no critical level lies in [n, n + 1); a failing step has one, y*, with PosAt n y* and with no TailDom, no ApproxLift and no ApproxFar there', [CD + 'step_iff_no_critical_below', CD + 'critical_obstruction']],
+    ['Tail domination at the critical levels below n + 1 (the form bounds the spectral mass above one frequency), or an approximate far completion there, is equivalent to the step; tail domination alone excludes the null vector. The opening\'s negative: positivity at a critical level gives no part of that input (<span class="mono">plans_2026-11-17/critical_duality/NOTES.md</span>)', [CD + 'step_iff_critical_tailDom', CD + 'step_iff_critical_approxFar', CD + 'no_null_of_tailDom', CD + 'riemannHypothesis_of_steps_or_tail']],
+    ['The step is a dilation by λ = log(n + 1)/log n, the ratio of two touch angles; RH iff what is left after the stretch is non-negative at every n', ['RH.TouchStep.touch_ratio', 'RH.TouchStep.rh_iff_stretch_residual']],
+    ['Positivity at unboundedly many integer levels is RH, and the target gives it: any hypothesis with a door onto the whole of widen_core_ge_three is RH-strength. The search behind it (the 486 doors of dag/ROUTES.md, the 2424 entries of dag/intake_graph.jsonl) found no door with every hypothesis proved', ['RH.WidenCoreAttempt.cofinal_iff_riemannHypothesis', 'RH.WidenCoreAttempt.cofinal_of_target']],
+    ['Carried continuously from level 2 along dilation paths (a frozen door repaired: as frozen, its hypothesis failed at the empty truncation)', ['RH.Flips.riemannHypothesis_of_dilation_galerkin', 'RH.Flips.not_nondegAlong_zero']],
+  ]);
+  // the schematic of a failing step
+  const W = 460, H = 270, m = {l: 54, r: 16, t: 22, b: 40}, X = y => m.l + y * (W - m.l - m.r), Y = v => m.t + (1 - (v + 0.95) / 2.0) * (H - m.t - m.b), ys = 0.58;
+  const mu = y => 0.9 * (ys - y) / ys - 0.25 * (y - ys) * (y - ys) * (y > ys ? 1 : 0);
+  let s = `<rect x="${X(0)}" y="${m.t}" width="${X(ys) - X(0)}" height="${H - m.t - m.b}" fill="var(--sealed)" opacity="0.10"/>`
+    + `<rect x="${X(ys)}" y="${m.t}" width="${X(1) - X(ys)}" height="${H - m.t - m.b}" fill="var(--open)" opacity="0.10"/>`
+    + `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`;
+  const pts = []; for (let i = 0; i <= 100; i++){ const y = i / 100; pts.push(X(y).toFixed(1) + ',' + Y(mu(y)).toFixed(1)); }
+  s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2.2" points="${pts.join(' ')}"/>`
+    + `<circle cx="${X(ys)}" cy="${Y(0)}" r="5" fill="var(--open)"/><line x1="${X(ys)}" x2="${X(ys)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--open)" stroke-dasharray="4 3"/>`
+    + st(X(0), H - m.b + 14, 'n') + st(X(ys), H - m.b + 14, 'y*', 'middle', 'var(--open)') + st(X(1), H - m.b + 14, 'n + 1') + st(W - m.r, H - 6, 'level y of the windows', 'end')
+    + st(m.l - 6, Y(0), '0', 'end') + st(X(0.02), m.t + 10, 'PosAt n y: the level-n form ≥ 0', 'start', 'var(--sealed)')
+    + st(X(ys) + 6, m.t + 10, 'no PosAt above y*', 'start', 'var(--open)')
+    + st(X(ys) + 8, Y(0) - 44, 'at y*: PosAt, and no TailDom,', 'start', 'var(--ink)') + st(X(ys) + 8, Y(0) - 30, 'no ApproxLift, no ApproxFar', 'start', 'var(--ink)')
+    + `<circle cx="${X(1)}" cy="${Y(mu(1))}" r="4" fill="none" stroke="var(--open)" stroke-width="2"/>` + st(X(1) - 10, Y(mu(1)) + 2, 'PFLevel (n + 1) fails', 'end', 'var(--open)');
+  $('nowcrit').innerHTML = s;
+  // the golden level-4 certificate, normalised by (τ² + ¼)², from the receipt's numbers
+  const L4 = Math.log(4), sh = Math.sinh(L4 / 2), ch = Math.cosh(L4 / 2), KG = t => 2 * (digammaRe(0.25, t / 2) - Math.log(Math.PI)) + Math.log(5);
+  const Fn = t => { const w = (t * t + 0.25) ** 2, Pi = (sh * Math.cos(t * L4) + 2 * t * ch * Math.sin(t * L4)) / (t * t + 0.25);
+    let cs = 0; for (let j = 0; j < c.s.length; j++) cs += c.d[j] * Math.cos(t * c.s[j]); return KG(t) + c.c * Pi + cs / w; };
+  let lo = [Infinity, 0]; for (let i = 0; i <= 10000; i++){ const t = i * 0.0005, v = Fn(t); if (v < lo[0]) lo = [v, t]; }
+  const T1 = 40, cw = 680, chh = 270, cm = {l: 54, r: 16, t: 14, b: 34}, CX = t => cm.l + t / T1 * (cw - cm.l - cm.r), y0 = -4, y1 = 7, CY = v => cm.t + (1 - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0)) * (chh - cm.t - cm.b);
+  const fp = [], kp = []; for (let i = 0; i <= 2000; i++){ const t = i * T1 / 2000; fp.push(CX(t).toFixed(1) + ',' + CY(Fn(t)).toFixed(1)); kp.push(CX(t).toFixed(1) + ',' + CY(KG(t)).toFixed(1)); }
+  let q = '';
+  for (let v = y0; v <= y1; v += 2){ q += `<line x1="${cm.l}" x2="${cw - cm.r}" y1="${CY(v)}" y2="${CY(v)}" stroke="${v === 0 ? 'var(--muted)' : 'var(--grid)'}"/>` + st(cm.l - 6, CY(v), v, 'end'); }
+  for (let t = 0; t <= T1; t += 5) q += st(CX(t), chh - cm.b + 14, t);
+  q += st(cw - cm.r, chh - 6, 'τ', 'end')
+    + `<polyline fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4" points="${kp.join(' ')}"/>`
+    + `<polyline fill="none" stroke="var(--c-g)" stroke-width="2.2" points="${fp.join(' ')}"/>`
+    + `<circle cx="${CX(lo[1])}" cy="${CY(lo[0])}" r="4.5" fill="var(--c-g)"/>` + st(CX(lo[1]) + 10, CY(lo[0]) - 16, `min ${lo[0].toFixed(4)} at τ = ${lo[1].toFixed(4)}`, 'start', 'var(--ink)')
+    + st(CX(9), CY(-3.2), 'dashed: the kernel K_G alone, negative near 0 (clipped at −4)', 'start');
+  $('nowcert').innerHTML = q;
+  $('nowcertstats').innerHTML = [
+    [lo[0].toFixed(5) + ' at ' + lo[1].toFixed(4), 'the normalised minimum on [0, 5], computed here (step 0.0005)'],
+    [c.min.toFixed(5) + ' at ' + c.arg.toFixed(4), 'the receipt’s fine-grid minimum on [0, 40]; the generator rechecked it before writing the page'],
+    [c.tail.toFixed(3), 'the receipt’s lower bound on τ ≥ 40'],
+    [c.c.toFixed(4), 'c, the photon multiple of Π<sub>log 4</sub>'],
+    [c.sl4.map(v => v.toFixed(3)).join(', '), 's<sub>j</sub> − log 4, the seven frequencies beyond log 4'],
+    [c.sumd.toFixed(2), 'Σ|d<sub>j</sub>|, the weights'],
+  ].map(([v, l]) => `<div class="stat"><b style="font-size:14px">${v}</b><span>${l}</span></div>`).join('');
+  // the cards
+  const cards = [
+    ['The golden field’s level chain (ℚ(√5))', `Criterion proved: an off-line zero of ξ gives a pole-free window on which the golden form is negative, with L(t, χ₅) ≠ 0 at every real t &gt; 0 by a new argument (the partial sums of χ₅ are 1, 0, −1, 0, 0, so the nonnegative-sum argument of ChiGen does not apply). Levels up to 2 proved; below 4 a level is the archimedean form with −½ log 5 as threshold; at 4 the form is K<sub>G</sub> against the squared transform. Still needs: the levels from 3 (or 5, with a certificate at 4), GoldenRH-strength.`, [GC + 'weilCriterionG', GC + 'LFunction_chi5_ne_zero_of_real', GC + 'pfLevelG_of_le_two', GC + 'pfLevelG_lt_four_iff', GC + 'weilFormG_four', GC + 'riemannHypothesis_of_pfLevelG_ge_three_levels', GC + 'pfLevelG_four_of_magicW', GC + 'riemannHypothesis_of_magicW_ge_five']],
+    ['Three golden runs', `The golden form's lowest value on pole-free windows: ${ga(2)} at 2 falling to ${ga(4)} at 4 (${recv('2026-11-16_golden_low_levels')}), then to ${ga(12)} at 12 (${recv('2026-11-17_golden_ladder')}); a sparse level-4 certificate with seven frequencies and Σ|d| = ${c.sumd.toFixed(1)} (${recv('2026-11-17_golden_four_magicW')}). Floating point on a grid with a tail bound; finite-basis minima are upper bounds. Not proofs.`, []],
+    ['Critical duality: what a failing step looks like', `At a failing step from n to n + 1 the last level y* of positivity carries PosAt and nothing the far-completion doors use; tail domination (or an approximate far completion) at those levels is the step itself. An approximate far completion forces positivity on the nonnegative part of the span of the squared transforms.`, [CD + 'TailDom', CD + 'critical_obstruction', CD + 'step_iff_critical_tailDom', CD + 'farkas_of_approxFar', CD + 'riemannHypothesis_of_steps_or_tail']],
+    ['Widening the core: no closed wiring', `PFCofinal, positivity at unboundedly many integer levels, gives the exact target, is equivalent to Mathlib's RiemannHypothesis, and follows from the target. No smaller tractable statement was found, and no analytic approach was tried.`, ['RH.WidenCoreAttempt.PFCofinal', 'RH.WidenCoreAttempt.cofinal_iff_riemannHypothesis', 'RH.WidenCoreAttempt.cofinal_of_target']],
+    ['Door repairs', `Two frozen doors whose statements could not be used, repaired. The Galerkin door asked a nondegeneracy that the empty truncation cannot meet; the repaired door asks it for nonempty truncations. The whole-plane ground-state doors' own hypotheses force their scale to zero (in Lean); the repaired doors put a holomorphic zero-free factor in place of the constant. Each still needs an RH-strength input.`, ['RH.Flips.not_nondegAlong_zero', 'RH.Flips.riemannHypothesis_of_dilation_galerkin', 'RH.ConnesVSQuad.ScaleNoGo.sigma_tendsto_zero', 'RH.ConnesVSQuad.GroundLimit.riemannHypothesis_of_weil_ground_states_envelope_cfun']],
+    ['The touch angle (geometry)', `The touch angle of rung n + 1 is the edge of a level-n window; the step is a dilation by the ratio of touch angles; the E8 shell of a prime is 240 · e<sup>3τ</sup> · 2cosh 3τ. <a href="geometry.html#touch-s">Pictures</a>.`, ['RH.TouchStep.touch_ratio', 'RH.TouchStep.rh_iff_stretch_residual', 'RH.TouchStep.e8_shell_touch']],
+    ['Square and hexagonal lattices together', `The mode count of ℤ[i] and ℤ[ω] together is one lattice's count convolved with its twist by the other's character, a function of period 12; ladderS 12 = 2 + √3. Doors: Z12 = ζ · L(χ₋₄) · L(χ₋₃) · L(χ₁₂) zero-free on Re s &gt; ½ gives RH (more than RH); with both lattices' forms non-negative at every level, Z12 vanishes there only where L(χ₁₂) does.`, ['RH.TwelveFold.modes12_eq_sq_twist', 'RH.TwelveFold.ladderS_twelve', 'RH.TwelveFold.riemannHypothesis_of_Z12_ne_zero', 'RH.TwelveFold.Z12_ne_zero_iff_interaction']],
+    ['Prograde and retrograde (geometry)', `Reversing a prime's spin moves its Poisson kernel half a period; the term and its twisted copy add to twice the term of p². No door. <a href="geometry.html#tw-s">Pictures</a>.`, ['RH.Bootstrap.Midpoint.poissonK_twist', 'RH.Bootstrap.Midpoint.euler_pair']],
+    ['Sealed whole on 2026-11-16, after routes.jsonl', `StepThree: Wilson-loop weights give level 4 and the step at n = 3. Winding: the k-th winding of a prime's loop is the first loop of the rung of dimension 2k, a Boltzmann factor at inverse temperature ½; RH iff the winding traces are bounded. HawkingPage: the rungs as phases (<a href="geometry.html#hp-s">pictures</a>). RicciHorth: the Brandt–Banach door with the photon clipped by a flow; its input is the contraction hbanach.`, ['RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops', 'RH.Bootstrap.StepThree.widen_three_of_wilson_loops', 'RH.Bootstrap.Winding.loop_boltzmann', 'RH.Bootstrap.Winding.rh_iff_winding_bound', 'RH.HawkingPage.rh_iff_confined_rungs', 'RH.RicciHorth.rh_of_brandt_banach_clip']],
+  ];
+  $('nowcards').innerHTML = cards.map(([t, b, r]) => `<div class="card"><b class="t">${t}</b><div style="font-size:13.5px">${b}</div>${r.length ? `<div class="row">${r.map(ref).join('<br>')}</div>` : ''}</div>`).join('');
+}
+renderNow();
 renderLevels(); renderFlow(true); renderSatake(); renderConv(); renderSwap(); renderSwapHist(); renderShells(); renderZeta(); render3d(); renderLattices(); renderMod(); renderDims(); renderRoutes();
 renderLadder(); renderKerr(); renderKerrFacts(); renderOrbits(); renderOrbitFacts(); renderDict();
 $('dS').addEventListener('input', renderKerr); $('eS').addEventListener('input', renderKerr); $('xS').addEventListener('input', renderOrbits);
