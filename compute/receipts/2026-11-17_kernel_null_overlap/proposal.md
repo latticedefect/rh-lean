@@ -106,3 +106,29 @@ first); the levels at which `cos` is least; `∫ h_X²/∫ Φ_F²` (how much the
 None in the DAG. Context: intake `RH.Connections.NullWindow.groundState_pairing`,
 `riemannHypothesis_of_nearNull_overlap_rate` (`intake/raw/plans_2026-11-17/real_axis_door/LocalisedLimit.lean`).
 No statement edited. No generator written; not run.
+
+## Amendment (2026-11-17, before the generator was written and before any registered quantity was computed)
+
+Tom: "Yes, add and run" (the LMFDB zero lists as an extra control). Three changes; nothing else is altered.
+
+1. **Added control C6 (independent zeros).** `data/lmfdb_zeros.json`: the zeros with `0 < t ≤ 100.5` of `ζ` (29),
+   `L(s, χ₋₄)` (51), `L(s, χ₅)` (54), `L(s, χ₋₂₀)` (76) from the LMFDB (`lfunc_lfunctions.positive_zeros`; labels and
+   the query are in the file), transcribed by hand.
+   * C6a: each of the 210 values `γ` is a zero of its function as this run evaluates it:
+     `|L(½ + iγ)| ≤ 10⁻⁸ |L(½ + i(γ + 0.3))|`; the 29 of `ζ` agree with `mpmath.zetazero` to `10⁻²⁵`.
+   * C6b: for `zK` (zeros of `ζ` and of `L(χ₋₂₀)`) and `L2` (zeros of `L(χ₋₄)` and of `L(χ₅)`), at levels 20 and 40 and
+     `J = 80`, the even form of `2026-11-17_edge_state_control` on `g = (1 − (w/a)²)⁶` against `Σ 2 ĝ(γ)²` over those
+     zeros: relative `10⁻⁹`. (The earlier gate had zero lists only for `B0.5` and `B3`.)
+   * Reported with no verdict: the bottom eigenvalue of `zK` and `L2` at levels 20, 40, 60 against the sum over these
+     zeros for the bottom state, and the remainder.
+   A failure of C6 makes the verdict inconclusive, as for the other controls. Not seen at this amendment: any value of
+   C6; the LMFDB lists were read only as lists.
+2. **The cut is on the outer quarter of the window, not the outer half.** The registered formula
+   `η((a_X − |w|)/(a_X/2))` was a slip: the thresholds of HD and HO were set by hand for a cut that begins at
+   `0.75 a_X`, as in the quick tests (`Φ(0.75 a_X)/Φ(0)` is about `5·10⁻⁸` at `X = 16` and `10⁻¹¹` at `X = 24`, against
+   `3·10⁻³` and `3·10⁻⁴` at `0.5 a_X`). The cut used is `h_X(w) = Φ_F(w) · η((a_X − |w|)/(a_X/4))`, the same `η`. No `ε_J`
+   and no overlap with either cut had been computed when this was written.
+3. **C2's tolerance is `10⁻¹²`, not `10⁻²⁰`.** C2 ties the stored matrices to the Lean definitions' normalisation; the
+   stored matrices come from a 360-node quadrature whose accuracy beyond their own receipts' controls is not known,
+   and a normalisation mismatch would show at order 1. No value of C2 had been computed.
+
