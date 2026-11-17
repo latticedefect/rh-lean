@@ -18,6 +18,8 @@ import Theorems.Thm_RH_Thesis_Transfer_weilForm_eq_of_le
 import Theorems.Thm_RH_Connections_allLevels_iff_rh
 import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Connections_thesisRH_iff_rh
+import Vendor.Whole.Nov05.EFBridge
+import Definitions.Def_RH_Thesis_Hadamard
 
 namespace RH.Connections.NullWindow
 
@@ -353,6 +355,180 @@ theorem riemannHypothesis_of_nearNull_overlap_rate (x : ℕ → ℝ) (hx : Tends
   obtain ⟨_, hL, hev, hsupp, hunit, _⟩ := hgs k
   exact div_le_div_of_nonneg_right (hnn k (θ k) hL hev hsupp hunit) (hδ k).le
 
+/-! ### The kernel of `ξ` (start)
+
+Riemann's kernel `Φ`, with `ξ(½ + z) = ∫ Φ(u) e^{zu} du`. By hand it is a null vector of the whole-line form
+(`NOTES.md` §7, §8); the receipt `2026-11-17_kernel_null_overlap` measures that to 35 digits. This section defines it,
+proves its first properties, states the two targets, and restates the sealed explicit formula on windows in public
+names, which is what a proof of the nullity runs on. -/
+
+/-- The term of index `n + 1` of Riemann's kernel:
+`2 (2π²(n+1)⁴ e^{9|u|/2} − 3π(n+1)² e^{5|u|/2}) e^{−π(n+1)² e^{2|u|}}`. -/
+noncomputable def xiKernelTerm (n : ℕ) (u : ℝ) : ℝ :=
+  2 * (2 * Real.pi ^ 2 * ((n : ℝ) + 1) ^ 4 * Real.exp (9 * |u| / 2)
+      - 3 * Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (5 * |u| / 2))
+    * Real.exp (-(Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (2 * |u|)))
+
+/-- **The kernel of `ξ`**: `Φ(u) = Σ_{n ≥ 1} 2 (2π²n⁴ e^{9|u|/2} − 3πn² e^{5|u|/2}) e^{−πn² e^{2|u|}}`. On the route: the
+function whose cut to a window is the nearly null window of the overlap doors. -/
+noncomputable def xiKernel (u : ℝ) : ℝ := ∑' n : ℕ, xiKernelTerm n u
+
+/-- The kernel is even. -/
+theorem xiKernel_even (u : ℝ) : xiKernel (-u) = xiKernel u := by
+  unfold xiKernel xiKernelTerm
+  simp only [abs_neg]
+
+/-- Each term of the kernel is at most a constant, depending on `u`, times `(n+1)⁴ e^{−π(n+1)}`. -/
+theorem xiKernelTerm_abs_le (n : ℕ) (u : ℝ) :
+    |xiKernelTerm n u| ≤ 2 * (2 * Real.pi ^ 2 * Real.exp (9 * |u| / 2) + 3 * Real.pi * Real.exp (5 * |u| / 2))
+      * (((n : ℝ) + 1) ^ 4 * Real.exp (-(Real.pi * ((n : ℝ) + 1)))) := by
+  have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+  set N : ℝ := (n : ℝ) + 1 with hN
+  have hN1 : (1 : ℝ) ≤ N := by rw [hN]; linarith
+  have hN0 : (0 : ℝ) < N := by linarith
+  set A : ℝ := 2 * Real.pi ^ 2 * Real.exp (9 * |u| / 2) with hA
+  set B : ℝ := 3 * Real.pi * Real.exp (5 * |u| / 2) with hB
+  have hApos : 0 < A := by rw [hA]; positivity
+  have hBpos : 0 < B := by rw [hB]; positivity
+  have hN24 : N ^ 2 ≤ N ^ 4 := by
+    have h1 : (1 : ℝ) ≤ N ^ 2 := by nlinarith
+    nlinarith [sq_nonneg N]
+  have hexp1 : (1 : ℝ) ≤ Real.exp (2 * |u|) := Real.one_le_exp (by positivity)
+  have hE : Real.exp (-(Real.pi * N ^ 2 * Real.exp (2 * |u|))) ≤ Real.exp (-(Real.pi * N)) := by
+    apply Real.exp_le_exp.mpr
+    have h2 : N ≤ N ^ 2 * Real.exp (2 * |u|) := by
+      have h3 : N ≤ N ^ 2 := by nlinarith
+      have h4 : N ^ 2 ≤ N ^ 2 * Real.exp (2 * |u|) := le_mul_of_one_le_right (by positivity) hexp1
+      linarith
+    have h5 : Real.pi * N ≤ Real.pi * (N ^ 2 * Real.exp (2 * |u|)) :=
+      mul_le_mul_of_nonneg_left h2 Real.pi_pos.le
+    linarith [h5, mul_assoc Real.pi (N ^ 2) (Real.exp (2 * |u|))]
+  have hterm : xiKernelTerm n u = 2 * (A * N ^ 4 - B * N ^ 2) * Real.exp (-(Real.pi * N ^ 2 * Real.exp (2 * |u|))) := by
+    unfold xiKernelTerm
+    rw [hA, hB, hN]
+    ring
+  have habs : |A * N ^ 4 - B * N ^ 2| ≤ (A + B) * N ^ 4 := by
+    have ha : 0 ≤ A * N ^ 4 := by positivity
+    have hb : 0 ≤ B * N ^ 2 := by positivity
+    have hb' : B * N ^ 2 ≤ B * N ^ 4 := mul_le_mul_of_nonneg_left hN24 hBpos.le
+    rw [abs_le]
+    constructor <;> nlinarith
+  rw [hterm, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _), abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+  calc 2 * |A * N ^ 4 - B * N ^ 2| * Real.exp (-(Real.pi * N ^ 2 * Real.exp (2 * |u|)))
+      ≤ 2 * ((A + B) * N ^ 4) * Real.exp (-(Real.pi * N)) := by
+        apply mul_le_mul (by linarith [habs]) hE (Real.exp_pos _).le (by positivity)
+    _ = 2 * (A + B) * (N ^ 4 * Real.exp (-(Real.pi * N))) := by ring
+
+/-- The series of the kernel converges at every `u`. On the route: `xiKernel` is its sum, not a default value. -/
+theorem xiKernelTerm_summable (u : ℝ) : Summable fun n : ℕ => xiKernelTerm n u := by
+  have h0 : Summable fun n : ℕ => (n : ℝ) ^ 4 * Real.exp (-Real.pi * n) :=
+    Real.summable_pow_mul_exp_neg_nat_mul 4 Real.pi_pos
+  have h1 : Summable fun n : ℕ => ((n : ℝ) + 1) ^ 4 * Real.exp (-(Real.pi * ((n : ℝ) + 1))) := by
+    refine ((summable_nat_add_iff 1).mpr h0).congr fun n => ?_
+    push_cast
+    ring_nf
+  exact Summable.of_norm_bounded (h1.mul_left _) fun n => by
+    rw [Real.norm_eq_abs]
+    exact xiKernelTerm_abs_le n u
+
+/-- The constant `Σ_n (n+1)⁴ e^{−πn}` of the kernel's decay bound. -/
+noncomputable def xiKernelConst : ℝ := ∑' n : ℕ, ((n : ℝ) + 1) ^ 4 * Real.exp (-(Real.pi * (n : ℝ)))
+
+theorem xiKernelConst_summable : Summable fun n : ℕ => ((n : ℝ) + 1) ^ 4 * Real.exp (-(Real.pi * (n : ℝ))) := by
+  have h0 : Summable fun n : ℕ => (n : ℝ) ^ 4 * Real.exp (-Real.pi * n) :=
+    Real.summable_pow_mul_exp_neg_nat_mul 4 Real.pi_pos
+  have h1 : Summable fun n : ℕ => ((n : ℝ) + 1) ^ 4 * Real.exp (-(Real.pi * ((n : ℝ) + 1))) := by
+    refine ((summable_nat_add_iff 1).mpr h0).congr fun n => ?_
+    push_cast
+    ring_nf
+  refine (h1.mul_left (Real.exp Real.pi)).congr fun n => ?_
+  rw [mul_left_comm, ← Real.exp_add]
+  congr 2
+  ring
+
+/-- Each term of the kernel carries the factor `e^{−π e^{2|u|}}`:
+`|term_n(u)| ≤ 2 (2π² e^{9|u|/2} + 3π e^{5|u|/2}) e^{−π e^{2|u|}} · (n+1)⁴ e^{−πn}`. -/
+theorem xiKernelTerm_abs_le_decay (n : ℕ) (u : ℝ) :
+    |xiKernelTerm n u| ≤ 2 * (2 * Real.pi ^ 2 * Real.exp (9 * |u| / 2) + 3 * Real.pi * Real.exp (5 * |u| / 2))
+      * Real.exp (-(Real.pi * Real.exp (2 * |u|))) * (((n : ℝ) + 1) ^ 4 * Real.exp (-(Real.pi * (n : ℝ)))) := by
+  have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+  set N : ℝ := (n : ℝ) + 1 with hN
+  have hN1 : (1 : ℝ) ≤ N := by rw [hN]; linarith
+  set A : ℝ := 2 * Real.pi ^ 2 * Real.exp (9 * |u| / 2) with hA
+  set B : ℝ := 3 * Real.pi * Real.exp (5 * |u| / 2) with hB
+  set t : ℝ := Real.exp (2 * |u|) with ht
+  have hApos : 0 < A := by rw [hA]; positivity
+  have hBpos : 0 < B := by rw [hB]; positivity
+  have ht1 : (1 : ℝ) ≤ t := Real.one_le_exp (by positivity)
+  have hN24 : N ^ 2 ≤ N ^ 4 := by
+    have h1 : (1 : ℝ) ≤ N ^ 2 := by nlinarith
+    nlinarith [sq_nonneg N]
+  have hE : Real.exp (-(Real.pi * N ^ 2 * t)) ≤ Real.exp (-(Real.pi * t)) * Real.exp (-(Real.pi * (n : ℝ))) := by
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    have h2 : t + (n : ℝ) ≤ N ^ 2 * t := by
+      have h3 : (n : ℝ) ≤ (N ^ 2 - 1) * t := by
+        have h4 : (n : ℝ) ≤ N ^ 2 - 1 := by rw [hN]; nlinarith
+        have h5 : N ^ 2 - 1 ≤ (N ^ 2 - 1) * t := le_mul_of_one_le_right (by nlinarith) ht1
+        linarith
+      nlinarith
+    have h6 : Real.pi * (t + (n : ℝ)) ≤ Real.pi * (N ^ 2 * t) := mul_le_mul_of_nonneg_left h2 Real.pi_pos.le
+    nlinarith [h6]
+  have hterm : xiKernelTerm n u = 2 * (A * N ^ 4 - B * N ^ 2) * Real.exp (-(Real.pi * N ^ 2 * t)) := by
+    unfold xiKernelTerm
+    rw [hA, hB, hN, ht]
+    ring
+  have habs : |A * N ^ 4 - B * N ^ 2| ≤ (A + B) * N ^ 4 := by
+    have ha : 0 ≤ A * N ^ 4 := by positivity
+    have hb : 0 ≤ B * N ^ 2 := by positivity
+    have hb' : B * N ^ 2 ≤ B * N ^ 4 := mul_le_mul_of_nonneg_left hN24 hBpos.le
+    rw [abs_le]
+    constructor <;> nlinarith
+  rw [hterm, abs_mul, abs_mul, abs_of_pos (Real.exp_pos _), abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+  calc 2 * |A * N ^ 4 - B * N ^ 2| * Real.exp (-(Real.pi * N ^ 2 * t))
+      ≤ 2 * ((A + B) * N ^ 4) * (Real.exp (-(Real.pi * t)) * Real.exp (-(Real.pi * (n : ℝ)))) := by
+        apply mul_le_mul (by linarith [habs]) hE (Real.exp_pos _).le (by positivity)
+    _ = 2 * (A + B) * Real.exp (-(Real.pi * t)) * (N ^ 4 * Real.exp (-(Real.pi * (n : ℝ)))) := by ring
+
+/-- **The kernel decays doubly exponentially**:
+`|Φ(u)| ≤ 2 (2π² e^{9|u|/2} + 3π e^{5|u|/2}) e^{−π e^{2|u|}} · Σ_n (n+1)⁴ e^{−πn}`. On the route: every exponential moment
+of the kernel is finite, and a cut of it at level `X` leaves a tail of that size at the cut. -/
+theorem xiKernel_abs_le (u : ℝ) :
+    |xiKernel u| ≤ 2 * (2 * Real.pi ^ 2 * Real.exp (9 * |u| / 2) + 3 * Real.pi * Real.exp (5 * |u| / 2))
+      * Real.exp (-(Real.pi * Real.exp (2 * |u|))) * xiKernelConst := by
+  have hs := (xiKernelConst_summable.mul_left
+    (2 * (2 * Real.pi ^ 2 * Real.exp (9 * |u| / 2) + 3 * Real.pi * Real.exp (5 * |u| / 2))
+      * Real.exp (-(Real.pi * Real.exp (2 * |u|))))).hasSum
+  have h := tsum_of_norm_bounded hs fun n => by
+    rw [Real.norm_eq_abs]
+    exact xiKernelTerm_abs_le_decay n u
+  rw [Real.norm_eq_abs, tsum_mul_left] at h
+  exact h
+
+/-- **Target, stated.** The transform of the kernel is `ξ`: `∫ Φ(u) e^{zu} du = ξ(½ + z)` for every complex `z`
+(Riemann). Not proved here. -/
+def KernelTransform : Prop :=
+  ∀ z : ℂ, ∫ u : ℝ, (xiKernel u : ℂ) * Complex.exp (z * (u : ℂ)) = RH.Thesis.Xi.xi (1 / 2 + z)
+
+/-- **Target, stated.** The kernel of `ξ` is a null vector of the whole-line form: `B_∞(Φ, h) = 0` for every window
+`h` of every level. Not proved here. -/
+def KernelNull : Prop :=
+  ∀ (y : ℝ) (h : ℝ → ℝ), 1 < y → IsWindow y h → weilBInf xiKernel h = 0
+
+/-- **The sealed explicit formula on windows, in public names.** For a window `g` of level `x`,
+`W_x(g) = Σ_{ρ on the line} m_ρ ĝ(γ)² + Σ_{ρ off the line} m_ρ (A_g(ρ)² − B_g(ρ)²)`, with `A`, `B` the cosh and sinh
+parts of the transform at `ρ` (`RH.EFBridge.coshPart`, `sinhPart`). On the route: the formula a proof of `KernelNull`
+polarises and passes to the kernel. -/
+theorem weilForm_eq_zeroSide {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    weilForm x g =
+      (∑' u : RH.Thesis.Xi.XiZeros, (if u.val.re = 1 / 2 then (RH.Thesis.Xi.xiDivisor u.val : ℝ) else 0) *
+          cosTransform g u.val.im ^ 2)
+        + ∑' u : RH.Thesis.Xi.XiZeros, if u.val.re = 1 / 2 then 0 else
+            (RH.Thesis.Xi.xiDivisor u.val : ℝ) * (RH.EFBridge.coshPart g u.val ^ 2 - RH.EFBridge.sinhPart g u.val ^ 2) := by
+  have h := RH.EFBridge.weilForm_eq_onLine_add_offLine hx hg
+  rw [RH.EFBridge.offLineSum_eq hg] at h
+  exact h
+
 end RH.Connections.NullWindow
 
 #print axioms RH.Connections.NullWindow.lowerAt_mono
@@ -375,3 +551,10 @@ end RH.Connections.NullWindow
 #print axioms RH.Connections.NullWindow.riemannHypothesis_of_nearNull_overlap
 #print axioms RH.Connections.NullWindow.riemannHypothesis_of_overlap_rate
 #print axioms RH.Connections.NullWindow.riemannHypothesis_of_nearNull_overlap_rate
+#print axioms RH.Connections.NullWindow.xiKernel_even
+#print axioms RH.Connections.NullWindow.xiKernelTerm_abs_le
+#print axioms RH.Connections.NullWindow.xiKernelTerm_summable
+#print axioms RH.Connections.NullWindow.weilForm_eq_zeroSide
+#print axioms RH.Connections.NullWindow.xiKernelConst_summable
+#print axioms RH.Connections.NullWindow.xiKernelTerm_abs_le_decay
+#print axioms RH.Connections.NullWindow.xiKernel_abs_le

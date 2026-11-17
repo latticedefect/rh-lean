@@ -155,9 +155,9 @@ door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+
 
 ## 6. The chain in Lean (`LocalisedLimit.lean`; Tom: "Yes, try it")
 
-`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 20 theorems,
-9 definitions, seven doors (this section and §7), `lake env lean` exit 0, every theorem within `[propext,
-Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 20 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
+`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 27 theorems,
+14 definitions, seven doors (this section, §7 and §8), `lake env lean` exit 0, every theorem within `[propext,
+Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 27 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
 `weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Intake, not sealed. It is §5 over the
 record's form `RH.Thesis.weilForm` (pole term included, every window of the level).
 
@@ -206,9 +206,10 @@ What the Lean does and does not contain:
   to the limit. Step 3 is §5's step 3. Neither has been checked beyond that sketch; if either is false as stated the
   last door is empty.
 * Step 3 needs Weil's explicit formula for the pair (a localised function, a window) and a uniqueness statement for the
-  sum of exponentials over the zeros. The record has a zero sum over a rectangle for a general entire function
-  (`RH.Bridge.KappaRH.QΞVf_eq_zero_sum`, frozen; statement read, not its proof) and no explicit formula for
-  `RH.Thesis.weilForm` as a sum over the zeros of `ζ`; that is the missing piece.
+  sum of exponentials over the zeros. Corrected (§8): the record does have the explicit formula for
+  `RH.Thesis.weilForm` on windows as a sum over the zeros of `ζ`, sealed in `Vendor/Whole/Nov05/EFBridge.lean`; what it
+  does not have is that formula for a pair in which one function is not a window. (An earlier version of this line
+  said the record had no such formula; it had been searched by file name only.)
 * The localised eigenfunction with eigenvalue 0 that the argument expects in every case is the kernel of `ξ`; that it
   satisfies `IsLocalisedEigen 0` is not proved here either.
 * Record searched for this file: `Theorems/` by name (weilForm, PFLevel, lamStar, stability, thesisRH, explicit, zero
@@ -290,4 +291,52 @@ Record searched for this section: `Theorems/` by name (explicit formula, zero su
 function, statements read) and `RH.Bridge.KappaRH.QΞVf_eq_zero_sum`; `Def_RH_Connections_NullWindow` (`IsNullVector`,
 finite level). Not found: the kernel of `ξ` as a null vector of `weilForm`, or the pairing identity. Not read: the
 proofs of those frozen statements; `LIVE_PROOF.md` beyond earlier hits. `scripts/dupscan.py` not run.
+
+## 8. A Lean proof that the kernel of `ξ` is null: the start (Tom: "Yes, start it")
+
+Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKernel`. It is the statement behind the
+"nearly null windows" input of §7's doors, and it does not depend on RH.
+
+**What the record already has** (found on this pass; §6 said otherwise and is corrected):
+
+* The explicit formula on windows, proved: `RH.Thesis.Assembly.explicit_formula_windows_weighted`, private inside the
+  sealed `Vendor/Whole/Nov05/EFBridge.lean` (the solution of `stability_of_rh`), with public forms
+  `RH.EFBridge.weilForm_eq_onLine_add_offLine` and `offLineSum_eq`: for a window `g` of level `x`,
+  `W_x(g) = Σ_{on the line} m_ρ ĝ(γ)² + Σ_{off the line} m_ρ (A_g(ρ)² − B_g(ρ)²)`, `A`, `B` the public `coshPart`,
+  `sinhPart`. Restated here in public names: `weilForm_eq_zeroSide`.
+* `RH.Thesis.Xi.xiZeros_summable_divisor_inv_sq` (`Σ m_ρ/‖ρ‖² < ∞`, frozen), `RH.ConnectWeil.cosTransform_decay`,
+  `RH.EFBridge.integrable_boundaryMeasure` (the on-line sum converges), `abs_sinhPart_le`;
+  `RH.ConnectWeil.weilForm_combo_all` (the form on finite combinations of windows, which gives the polarisation).
+* Not public: the summability of the off-line part (`zeroSum_summable` is private in the sealed file).
+
+**Proved in this pass** (`LocalisedLimit.lean`, last section):
+
+* `xiKernelTerm`, `xiKernel` (definitions): Riemann's kernel as a series.
+* `xiKernel_even`; `xiKernelTerm_abs_le`, `xiKernelTerm_summable`: the series converges at every `u`.
+* `xiKernelConst`, `xiKernelConst_summable`, `xiKernelTerm_abs_le_decay`, `xiKernel_abs_le`: the kernel decays doubly
+  exponentially, `|Φ(u)| ≤ 2 (2π² e^{9|u|/2} + 3π e^{5|u|/2}) e^{−π e^{2|u|}} · Σ_n (n+1)⁴ e^{−πn}`.
+* `weilForm_eq_zeroSide`: the sealed explicit formula in public names.
+* Stated, not proved: `KernelTransform` (`∫ Φ(u) e^{zu} du = ξ(½ + z)`), `KernelNull`.
+
+**The route, by hand, and what each step still needs:**
+
+1. *Polarise the sealed formula.* For windows `g`, `h` of a level: `B_x(g, h) = Σ m_ρ ĝ(γ) ĥ(γ)` on the line plus
+   `Σ m_ρ (A_g A_h − B_g B_h)` off it. Needs the summability of the off-line part for windows in public form (to be
+   re-derived: a decay bound for `coshPart`, `sinhPart` at the zeros and `xiZeros_summable_divisor_inv_sq`), and the
+   linearity of the parts. The cheapest step; not done.
+2. *The kernel.* Decay: done. Then continuity and integrability of `Φ e^{c|u|}` for every `c` (from the decay, with
+   measurability of the series), and `KernelTransform`. The last is Riemann's formula: from Mathlib's completed zeta as
+   a Mellin transform of the theta kernel, through `ξ = ½ (1 + s(s − 1) Λ₀(s))` and two integrations by parts. The
+   longest step; not started.
+3. *Cut the kernel.* `Φ_X = Φ · (smooth cutoff)` is a window (Mathlib's `Real.smoothTransition` gives the cutoff). At
+   each zero the parts of `Φ_X` tend to those of `Φ`, which vanish by step 2; with a bound uniform in `X` and the decay
+   of `h`'s parts, the zero side of `B(Φ_X, h)` tends to 0.
+4. *The other side.* `B(Φ_X, h) → B_∞(Φ, h)` term by term: pole moments and the archimedean pairing by dominated
+   convergence with the decay; the comb is an infinite sum for `Φ`, convergent by the decay.
+5. *Conclude* `KernelNull`; then `NearNull` for the cut with an explicit `ε`, which asks the pairing of the tail
+   against `L²` functions and not only windows.
+
+Nothing in steps 1 to 5 is proved beyond what is listed above; this is a start, and step 2's formula is several
+sessions of work on its own. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
+digits).
 
