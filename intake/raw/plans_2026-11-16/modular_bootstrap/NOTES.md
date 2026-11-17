@@ -24,6 +24,9 @@ Three things are in this folder:
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
   photon-free positivity (monotone in `ĝ²`, the translation bound, null windows spread), and the test that rules a far
   completion out (§4i).
+* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 7 definitions, 13 theorems, two doors: the level chain of
+  the form of `ℚ(√5)` (which primes enter, the form below level 4, the levels up to 2, the door given the field's
+  criterion) (§4j).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
   `RH.Bootstrap.Kerr` (15 theorems, one door and its equivalence): every Euler factor as a Kerr black hole, the
@@ -713,6 +716,50 @@ would hold at every level; that is not a Lean statement here either.
 **What would settle it at a given level.** A window and shift breaking the bound (then no far completion there, by
 `no_far_of_translation_fail`), or the bound proved for all windows together with an extension theorem (not at the pin).
 No run was made; a run that searches the stored ground states for a violation would need its proposal first.
+
+## 4j. The golden field's level chain (`GoldenChain.lean`, `RH.Bootstrap.GoldenChain`)
+
+Tom (after §4h part 7): "Yes, build it" (the level chain of `ℚ(√5)`, the counterpart of `RH.QiChain` for `ℚ(i)`); "z2 is
+cubic and z4 is hexagonal" (the second and fourth shells of the watcher's fcc picture: 6 points and 12 points; under the
+flip of the prime-2 hole they land at `(√2 − 1)²/2` and `−½`, §4h part 5).
+
+`GoldenChain.lean`: 7 definitions, 13 theorems, `lake env lean` exit 0, standard axioms, on sealed statements
+(`weilForm_eq_of_le`, `autocorr_eq_zero_of_far`, `integrable_cosTransform_sq`, `integrableOn_sq_arch`,
+`photonFree_le_two`, `primeComb_eq_zero_of_le_two`, `xi_zero_iff`, `xiZero_im_ne_zero`, `thesisRH_iff_rh`). Two doors.
+
+**Looked up before writing:** the `ℚ(i)` chain (`Definitions/Def_U63_DedekindGaussian.lean`, `Def_U63_QiChain.lean`,
+`Vendor/Nov11/QiChain.lean`: `weilFormK`, `PFLevelK`, `WeilCriterionK`, `primeCombChi_eq_of_le`, `pfLevelK_mono`, the
+door), the general-character files (`Vendor/Whole/Nov16/ChiGen.lean`, `GenDoor.lean`: the one-sided door for `ζ · L(·, χ)`
+for a real character with nonnegative bounded partial sums), the `ℚ(i)` and `ℚ(√−3)` criteria (`QiCriterion`,
+`ECriterion`, headers only), the golden row of `dag/STATE.md`, `GoldenDoor.lean`'s door. **Not read:** the far-pairing
+files (`KFarPairing`, `EFarPairing`) and the proofs of the two criteria.
+
+**Definitions (this file's, not sealed, written from the explicit formula of an even primitive character of conductor
+5 by analogy with the `ℚ(i)` definitions; not checked against a proof of the criterion):** `chi5v` (the character's
+real values), `archKernelChi5 = archKernel + log 5`, `primeCombChi5`, `weilFormChi5`, `weilFormG = weilForm +
+weilFormChi5`, `PFLevelG`, `WeilCriterionG`.
+
+**[Lean]**
+* `chi5v_small`: `χ₅(2) = χ₅(3) = χ₅(7) = −1`, `χ₅(4) = χ₅(9) = χ₅(11) = 1`, `χ₅(5) = 0`.
+* `primeCombChi5_eq_of_le`, `weilFormG_eq_of_le`, `pfLevelG_mono`: the levels are monotone.
+* `comb_add`: the two combs together are `Σ Λ(n)(1 + χ₅(n)) n^{−1/2} A_g(log n)`; `comb_lt_four`: below level 4 they
+  cancel (the pairing of §4h part 7 at the level of the form).
+* `weilFormG_lt_four`, `arch_chi5_split`, `weilFormG_lt_four_pf`: below level 4, on a window of zero pole moment,
+  `weilFormG x g = (2/π) ∫ĝ² (k + ½ log 5)`: no primes, the archimedean kernel raised by `log √5`.
+* `pfLevelG_of_le_two`: `PFLevelG x` for `1 < x ≤ 2` (twice `ζ`'s form plus `(log 5/π)∫ĝ²`).
+* Doors: `riemannHypothesis_of_pfLevelG` (the criterion and every level) and `riemannHypothesis_of_pfLevelG_ge_three`
+  (the criterion and `PFLevelG n` for every integer `n ≥ 3`).
+
+**Open inputs of the doors.**
+1. `WeilCriterionG`. Not proved. On the `ℚ(i)` pattern it needs (a) `L(t, χ₅) ≠ 0` at real `t > ½`: `ChiGen`'s
+   argument asks for nonnegative partial sums of the character, and `χ₅`'s are `1, 0, −1, 0, 0` (not nonnegative; the
+   sums of the partial sums `1, 1, 0, 0, 0` are, which would need a second summation by parts, not in Lean here); (b) the
+   far pairing of the golden form (the counterpart of `pfK_far_bound`).
+2. `PFLevelG n` for every integer `n ≥ 3`. The first open stretch is `2 < x < 4`, where the statement is positivity of
+   `∫ĝ² (k + ½ log 5)` on windows of zero pole moment of half-length up to `log 2`: no primes in it. Then the terms
+   enter at 4 (`2 log 2`, from the norm of 2), 5 (`log 5`), 9, 11 (twice), 16, …
+The input is `GoldenRH`-strength (RH and the same for `L(·, χ₅)`), stronger than RH; what the chain changes is which
+primes its low levels contain. No run was made.
 
 ## 5. The paper in Lean: what is converted, what is not
 
