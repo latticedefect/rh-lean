@@ -829,6 +829,22 @@ Its `weilFormG` and the sealed `goldenWeilForm` are two definitions of the same 
 `ĝ²(2k + log 5)` under one integral and the weight `Λ(n)(1 + χ₅(n))` in one comb); no Lean statement here identifies
 them yet. Measured above 12: levels 13 to 21, by `golden_split`.
 
+**Level 4: a numerical dual certificate** (Tom: "okay now how do we prove the levels", "Yes, level 4", "Yes, run it";
+receipt `compute/receipts/2026-11-17_golden_four_magicW/`, verdict positive, all controls pass; floating-point on a grid
+with a tail bound, not a proof). The shape that proved `PFLevelK 4` for `ℚ(i)` (`plans_2026-11-11/qi_level_four/`):
+`F(τ) = (τ² + ¼)²(K_G(τ) + c Π_{log 4}(τ)) + Σ d_j cos(τ s_j) ≥ 0` on `τ > 0`, `s_j > log 4`, with `K_G = 2k + log 5`
+(no prime term at level 4). 47 of the 72 LPs have a positive margin, the largest `1.041` (the form's measured minimum is
+`1.30077`; for `ℚ(i)` the same search reached `1.415` of `1.44`). The sparse certificate (`data/certificate_0.json`):
+7 frequencies `s_j − log 4 = 0.025, 0.4, 1.15, 1.175, 2.15, 3.075, 3.85`, `Σ|d| = 241.41`, `c = −2.1082`, normalised
+minimum `0.5205` at `τ = 0.8925`, tail bound `4.33` on `τ ≥ 40`, `F(0) = 0.0325` (the `ℚ(i)` certificate: 7
+frequencies, `Σ|d| = 322`, `0.708`, `F(0) = 0.044`). The same code with the `ℚ(i)` kernel returns that run's margin
+`1.4153`. **Not in Lean:** (a) the inequality for this certificate: the `ℚ(i)` level-4 checker (`CheckComp`,
+`CheckSound`, the chunks) with the kernel `2k + log 5` (simpler: no `sech`, no cosine at `log 2`), which there took
+496 pieces; (b) the door from a certificate to `PFLevelG 4`: `weilFormG 4 g = (1/π)∫ĝ² K_G` on level-4 windows of zero
+pole moment (the `x < 4` lemma carried to the edge, or the identification with the sealed `goldenWeilForm`), then the
+proof of `pfLevelK_four_of_magicW` with `K_G`. With both, `PFLevelG 4` and `PFLevelG 3` hold and the door's open
+input starts at level 5.
+
 ## 5. The paper in Lean: what is converted, what is not
 
 **Converted (`Paper.lean`, each theorem's docstring names its place in the paper):**
