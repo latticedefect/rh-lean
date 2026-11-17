@@ -130,7 +130,7 @@ AREA_OF_PREFIX = {
     'RH.Thesis.Base': 1, 'RH.Thesis.LevyEnergy': 1, 'RH.Thesis.Transfer': 1, 'RH.Thesis.PhotonFree': 1,
     'RH.Thesis.Fib': 1, 'RH.Thesis.BanachWiden': 1, 'RH.Thesis.CasimirMoments': 1, 'RH.PhotonRenorm': 1,
     'RH.PhotonSector': 1, 'RH.Bridge': 1, 'RH.P2M': 1, 'RH.LPMargin': 1, 'RH.ArchEnclosure': 1, 'RH.Window': 1,
-    'RH.Wire': 1, 'RH.Wiring': 1, 'RH.Stitch': 1, 'RH.Hammer.WidenHammer': 1, 'RH.Hammer.WidenTwoTail': 1,
+    'RH.Wire': 1, 'RH.Wiring': 1, 'RH.Stitch': 1, 'RH.WidenCoreAttempt': 1, 'RH.Hammer.WidenHammer': 1, 'RH.Hammer.WidenTwoTail': 1,
     'RH.Hammer.WidenTwo': 1, 'RH.Hammer.WidenEps': 1, 'RH.Hammer.WidenKernelNoGo': 1, 'RH.Hammer.WidenTwoQ': 1,
     'RH.Hammer.GaussBoundary': 1, 'RH.Hammer.PacketFlip': 1, 'RH.WLevel': 1, 'RH.WalkAngle': 1,
     'RH.Thesis.CasimirMomentPair': 1, 'RH.Thesis.PhotonSplit': 1,
@@ -852,7 +852,7 @@ function vDoor(name){
   uses.forEach(j => (usesNs[N[j].ns] = usesNs[N[j].ns] || []).push(j));
   M().innerHTML = `<div class="note"><a href="#/routes">Routes</a> ›</div><h2 class="mono" style="font-size:17px;word-break:break-all">${esc(x.n)}</h2>
     <div>${areaTag(i)}${badges(x)} <span class="note">${esc(x.m)}</span> · <a href="${viewHash('route', x.n)}">route page</a></div>
-    <p class="sub" style="margin-top:8px">${x.o ? 'This door is itself open: its proof uses <code>sorry</code>.' : ro.length ? 'Sealed, but its proof reaches open statements: ' + ro.map(j => chip(j)).join('') : x.h.length ? 'Sealed: its proof is closed, so these hypotheses are exactly what this route still needs.' : 'Sealed with no hypotheses.'}</p>
+    <p class="sub" style="margin-top:8px">${x.o ? 'This door is itself open: its proof uses <code>sorry</code>.' : x.it ? `Intake, not frozen: proved in Lean from <code>${esc(x.f)}</code>${x.h.length ? ', so these hypotheses are exactly what this route still needs' : ', with no hypotheses'}.` : ro.length ? 'Sealed, but its proof reaches open statements: ' + ro.map(j => chip(j)).join('') : x.h.length ? 'Sealed: its proof is closed, so these hypotheses are exactly what this route still needs.' : 'Sealed with no hypotheses.'}</p>
     <h3>Missing inputs (${x.h.length})</h3>
     <div class="inputs">${x.h.map(h => `<div class="input${inst(h) ? ' inst' : ''}"><div class="k">hypothesis</div><pre>${esc(h)}</pre></div>`).join('') || '<p class="note">None.</p>'}</div>
     <div class="goal" style="margin-top:10px"><pre>⊢ ${esc(x.c)}</pre></div>
