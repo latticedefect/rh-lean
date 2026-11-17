@@ -4,13 +4,16 @@ Tom: "can you take a look at the rh lean proof and look for unwired insights and
 seem to be have forgotten", "anything we tried that was wronge but now we know there was a mistake and could be fixed like
 it should work", "or an assumption changed", then "Yes, file them".
 
-Two files, each `lake env lean` exit 0, every theorem's axioms printed (`*.out`), within `[propext, Classical.choice,
-Quot.sound]`. Intake, not sealed. Existing namespaces, so no new area in `scripts/viewer.py`.
+Three files, each `lake env lean` exit 0, every theorem's axioms printed (`*.out`), within `[propext, Classical.choice,
+Quot.sound]`. Intake, not sealed. Namespaces under `RH.Flips` and `RH.ConnesVSQuad`, both in `scripts/viewer.py`'s
+`AREA_OF_PREFIX` (longest-prefix match), so no new area. Tom, after the first two doors were filed: "keep going buddy".
 
 * `GalerkinRepair.lean` — namespace `RH.Flips`, 3 theorems, one door. Imports the sealed `Vendor.Nov01.Flips` and the
   frozen `Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core`.
-* `GroundStateRepair.lean` — namespace `RH.ConnesVSQuad.GroundLimit`, 2 theorems, two doors. Imports the sealed
-  `Vendor.Whole.Nov12.GroundStateDoor`.
+* `GroundStateRepair.lean` — namespaces `RH.ConnesVSQuad.GroundLimit`, `.Wire`, `.QiGround`, 7 theorems, seven doors.
+  Imports the sealed `Vendor.Whole.Nov12.GroundStateDoor` and `Vendor.Whole.Nov12.QiGroundStateDoor`.
+* `ScaleNoGo.lean` — namespace `RH.ConnesVSQuad.ScaleNoGo`, 5 theorems, no door: the whole-plane doors' `hconv` forces
+  their scale to zero. Imports the sealed `GroundStateDoor` and the frozen `ftOn01_eq_ftl2`, `xi_one_sub`.
 
 ## 1. The Galerkin door of the widening step
 
@@ -49,25 +52,38 @@ look"). At `w = σ · (−i(s − ½))` the factor is `e^(−σ(s−½)/2)`: a p
   `e^(−σ_k Re(s₁ − s₂)/2)` converge to a nonzero number, so `σ_k` stays bounded. The hypothesis is not contradictory by
   itself (the uncentred product is bounded by `‖g‖₁`), but it cannot hold together with centred convergence at a growing
   scale, which is what the ground states were measured to do.
-* **[by hand, 2026-11-17]** Whole plane (`riemannHypothesis_of_specialQ_ground_states`, `riemannHypothesis_of_weil_ground_states`,
-  `riemannHypothesis_of_weil_pairing_ground_states`, `Vendor/Whole/Nov10/WireConnes.lean`: `c k · ftOn01 (g k) (σ_k z) →
-  xiLine` locally uniformly on `ℂ`). Even coefficients (`hev`) give `g(1 − t) = g(t)` almost everywhere (same Fourier
-  coefficients), hence `ftOn01 g (w) = e^(−iw) · ftOn01 g (−w)` and `F_k(z) = e^(−iσ_k z) · F_k(−z)` for the door's
-  `F_k`. `xiLine` is even and nonzero at `z = i r` for small real `r ≠ 0` (`ξ` has no real zero in `(0, 1)`), so
-  `e^(σ_k r) = F_k(ir)/F_k(−ir) → 1` and `σ_k → 0`. The scale cannot grow with the level; these doors can be entered
-  only with `σ_k → 0`. Not in Lean.
-* `rh_of_toeplitz_ground_states` (same module) has a constant `c k` in front of `Σ_{j ≤ n_k} ξ_j e^(iσ_k t j)`, uncentred
-  by `n_k/2` in the same way; not checked.
+* **In Lean (`ScaleNoGo.sigma_tendsto_zero`).** Whole plane (`riemannHypothesis_of_specialQ_ground_states`,
+  `riemannHypothesis_of_weil_ground_states`, `riemannHypothesis_of_weil_pairing_ground_states`,
+  `Vendor/Whole/Nov10/WireConnes.lean`: `c k · ftOn01 (g k) (σ_k z) → xiLine` locally uniformly on `ℂ`). With the doors'
+  own hypotheses (`hg`, `hcoef`, `hev`, `hσ`, `hconv`), `σ_k → 0`. The proof needs no Fourier uniqueness: termwise
+  `hk z (−k) = e^(−iz) · hk (−z) k` (`hk_neg`), so for even coefficients `ftl2 ξ z = e^(−iz) · ftl2 ξ (−z)` by
+  reindexing (`ftl2_even`); at `z = ±(3/2) i` the sealed `ftOn01_eq_ftl2` applies (`imag_ne_two_pi_int`), both values of
+  `xiLine` are `ξ(2) ≠ 0` (`xiLine_at`, the frozen `xi_one_sub`, the sealed `xi_two_ne_zero`), and so
+  `e^(−(3/2)σ_k) = F_k(−(3/2)i)/F_k((3/2)i) → 1`. These doors can be entered only at a scale tending to zero.
+* **[by hand, 2026-11-17]** Toeplitz (`rh_of_toeplitz_ground_states`, same module: `c k · P_k(e^(iσ_k t)) → xiLine`,
+  `P_k(z) = Σ_{j ≤ n_k} ξ_j z^j`). A Hermitian Toeplitz matrix commutes with conjugation followed by reversal, so with a
+  simple kernel the reversed conjugate of `ξ` is a unimodular multiple of `ξ`, and `P` is self-inversive:
+  `P(z) = a z^n · conj(P(1/conj z))`, `|a| = 1`. At `t = ±ir`, `|P(e^(−σr))| = e^(−nσr) · |P(e^(σr))|`, and both values of
+  `xiLine` are `ξ(½ − r)`, so `n_k σ_k → 0`: the degree times the scale must tend to zero. Not in Lean.
 * The envelope measured in `compute/receipts/2026-11-12_door_ground_states` ("`Ξ` times an envelope") was taken on the
   line, where the factor is a phase; off the line the centred transform was not measured.
 
-**The repair.** `riemannHypothesis_of_weil_ground_states_limit_cfun`, `_envelope_cfun`: the sealed `_limit` and `_envelope`
-with `c : ℕ → ℂ → ℂ`, each `c k` differentiable and zero-free on `Re s > ½`; the proof is the sealed one (the product's
-zeros are those of `ftOn01`, Theorem 6.1 makes them real, the sealed Hurwitz door closes). **[by hand]** The choice
-`c k s = c_k · e^(σ_k(s − ½)/2)` makes `hconv` the convergence of `c_k · C_k(σ_k · (−i(s − ½)))`, the centred transform.
+**The repairs** (`GroundStateRepair.lean`), each the sealed door with `c : ℕ → ℂ → ℂ`, every `c k` holomorphic and
+zero-free on the door's domain, and the sealed proof (the product's zeros are those of the transform):
+* half plane: `GroundLimit.riemannHypothesis_of_weil_ground_states_limit_cfun`, `_envelope_cfun`;
+  `QiGround.riemannHypothesis_of_specialQ_ground_states_limit_cfun`, `riemannHypothesis_of_weilK_ground_states_limit_cfun`
+  (the sealed `_limit_dedekind` composes onto the last in the same way; not written);
+* whole plane: `Wire.riemannHypothesis_of_specialQ_ground_states_cfun`, `riemannHypothesis_of_weil_ground_states_cfun`
+  (the sealed `_weil_pairing_ground_states` is the latter with H2 and H3 rewritten by `qForm_eq_pairing`; not written),
+  `rh_of_toeplitz_ground_states_cfun` (proved directly through `rh_iff_realRooted_approximants`: a root of `P_k` at
+  `e^(iσ_k t)` has modulus 1, so `Im t = 0`).
 
-**What they still need.** H2 and H3 at every level of the sequence, and `hconv`; unchanged otherwise (`dag/STATE.md` §4,
-Connes–van Suijlekom row). The three whole-plane doors and the two `ℚ(i)` doors are not repaired here.
+**[by hand]** The prefactors that undo the shift: `c_k · e^(σ_k(s − ½)/2)` on the half plane, `c_k · e^(iσ_k z/2)` on the
+whole plane, `c_k · e^(−iσ_k n_k t/2)` for Toeplitz; each turns `hconv` into convergence of the centred transform, which
+is even, so the no-go above does not apply to it.
+
+**What they still need.** H2 and H3 at every level of the sequence (H1 for the special-form doors; the Toeplitz door's
+simple kernel), and `hconv` in the centred form; unchanged otherwise (`dag/STATE.md` §4, Connes–van Suijlekom row).
 
 ## 3. The window tower
 
@@ -80,5 +96,6 @@ Connes–van Suijlekom row). The three whole-plane doors and the two `ℚ(i)` do
 
 ## 4. Not done
 
-The whole-plane no-go of §2 in Lean; repairs of the three `WireConnes` doors and the two `ℚ(i)` doors; the Toeplitz door;
-the rerun of `door_ground_states` with the centred transform off the line.
+The Toeplitz no-go of §2 in Lean; the two mechanical compositions named in §2 (`_weil_pairing_ground_states_cfun`,
+`_limit_dedekind_cfun`); the rerun of `door_ground_states` with the centred transform off the line (a run to register
+before computing).
