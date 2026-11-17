@@ -14,6 +14,7 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
+* `Winding.lean` — namespace `RH.Bootstrap.Winding`, 7 theorems: the kernel's loops as windings (§4g).
 * `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 22 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
@@ -484,6 +485,42 @@ certificate follows from that here.
 Whether such weights exist with loop frequencies only is not known here: no run was made. The earlier certificate runs
 (§4d list) used free far frequencies; `2026-11-16_band_level_four` (another session's) attacks the same step by the band
 certificate.
+
+## 4g. Winding and dimension; the prime as a frequency (`Winding.lean`, `RH.Bootstrap.Winding`)
+
+Tom: "could the increase in dimension be like winding number around a torus"; "and primes you can't fold or flips them
+with the torus so its like its frequency"; "or its the frequency of the torus involution the prime is the energy level
+of the torus, the blackhol the temperature"; a screenshot of the watcher ("rung D = 8.0", "the cycle winds 2 times round
+the loop", "The torus: the loop carried round the axis, and a cycle wound on it").
+
+**Looked up:** sealed `RH.Sections.Ex_loops` (the kernel's loop sum, each prime and each number of turns one cosine),
+`RH.IharaKM.cycle_expansion`, `RH.Sections.eulerDet_cycle_expansion`; sealed `RH.KerrComplexTime.kappa_ratio`,
+`foldKerr_ratio`, `foldKerr_touch`; the intake `rungTemp D = 2^{D/4} + 2^{1−D/4}` (corner line `Re w = D/4`). No statement
+name in the indexes contains "torus" or "winding" (the 484 hits of "wind" are "window"). `Winding.lean`: 7 theorems,
+`lake env lean` exit 0, standard axioms (`Winding.out`), on the sealed `Vendor.Whole.Nov16.Bootstrap`.
+
+* **[Lean]** `winding_mul`: `(p^{−w})^k = p^{−w'}` with `w = D/4 + iτ`, `w' = (kD)/4 + i·kτ`: **`k` windings on rung `D`
+  are one winding on rung `kD`**, at `k` times the height. From the photon rung 4, two windings are rung 8 (the page's
+  slider); from the critical line (rung 2), `k` windings are rung `2k`, so the lattice rungs 8, 16, 24 are windings
+  4, 8, 12 of the critical line.
+* **[Lean]** `winding_rung`: for a prime `p ≥ 2` the term of the kernel's loop sum, `p^{−k/2} cos(kτ log p)` (sealed
+  `Ex_loops`), is `Re p^{−w}` at `w = (2k)/4 + i·kτ`: the kernel's loops, winding by winding, are the first loops of the
+  rungs `2, 4, 6, 8, …`.
+* **[Lean]** `loop_boltzmann`: the weight is `(1/√p)^k = e^{−½ · k log p}`: a Boltzmann factor with energy `k log p`,
+  the `k`-th level of a mode of frequency `log p`, at inverse temperature `½` (on rung `D`: `D/4`). **[reading]** "the
+  prime is the energy level, the black hole the temperature": the energy unit is `log p`, the inverse temperature is the
+  rung's `D/4`.
+* **[Lean]** `prime_is_kappa_ratio`: for the Kerr black hole of the rung of `p`, `κ₋/κ₊ = p`: the frequency `log p` is
+  the logarithm of the ratio of its two surface gravities. `winding_touch`: `k · ½ log p = ½ log(p^k)`: `k` windings reach
+  the touching angle of the level `p^k`, where the prime power enters the prime side.
+* **[Lean]** `prime_not_winding`: a prime is not `m^k` with `k ≥ 2`: its loop is not a multiple winding of a shorter
+  loop. `poissonK_neg`: the kernel is even in the angle; the fold and the twist act on the angle `θ = τ log p`, not on
+  the frequency `log p`.
+
+**Not in Lean:** the torus itself (no statement defines it); the second cycle of the page (round the axis) has no
+counterpart in these statements, which use one angle and its imaginary continuation. Two dictionaries are in use and are
+not the same: the rung of the corner line (`Re w = D/4`, winding `k` ↦ rung `kD`) and the Kerr rung of a prime
+(`p ↦ p + 1`, winding `k` ↦ level `p^k`).
 
 ## 5. The paper in Lean: what is converted, what is not
 
