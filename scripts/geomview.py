@@ -65,6 +65,77 @@ INTAKE = {
     'RH.KnotsPrimes.golden_selberg': 'intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes',
 }
 
+# statements named on the Wilson-loop and prolate sections: the first source file (in order) that declares the name. A Vendor/Whole
+# file counts only once statements.lock lists it (the seal script writes the lock); an intake file brings the axiom line of its
+# recorded `lake env lean` output when one is stored next to it. A name already in dag/routes.jsonl takes its status from there.
+STEP3 = ['Vendor/Whole/Nov16/StepThree.lean', 'intake/raw/plans_2026-11-16/modular_bootstrap/StepThree.lean']
+KERR = ['Vendor/Whole/Nov16/Bootstrap.lean']
+LETTER = ['intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean']
+LOCATE = {
+    'RH.Bootstrap.StepThree.Ex_low': STEP3, 'RH.Bootstrap.StepThree.Ex_eq_three': STEP3, 'RH.Bootstrap.StepThree.Ex_low_wick': STEP3,
+    'RH.Bootstrap.StepThree.flip_decouple_four': STEP3, 'RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops': STEP3,
+    'RH.Bootstrap.StepThree.widen_three_of_wilson_loops': STEP3,
+    'RH.Bootstrap.Kerr.euler_term_kerr': KERR, 'RH.Bootstrap.Kerr.euler_term_eigen': KERR, 'RH.Bootstrap.Kerr.rung_horizons': KERR,
+    'RH.Bootstrap.Kerr.Ex_neg_inside_horizon': KERR,
+    'RH.KerrComplexTime.ergo_touch': ['Vendor/Whole/Nov07/KerrComplexTime.lean'],
+    'RH.KerrComplexTime.foldKerr_touch': ['Vendor/Whole/Nov07/KerrComplexTime.lean'],
+    'RH.Letter.riemannHypothesis_of_fact64': LETTER, 'RH.Letter.riemannHypothesis_of_gap_and_trial': LETTER,
+    'RH.Letter.trial_close': LETTER, 'RH.Letter.riemannHypothesis_of_temple': LETTER, 'RH.Letter.Fact62': LETTER,
+}
+
+
+def locate_all(R):
+    with open(P('statements.lock'), encoding='utf-8') as f:
+        locked = {l.split()[-1] for l in f if l.strip()}
+    loc = {}
+    for n, files in LOCATE.items():
+        short = n.rsplit('.', 1)[1]
+        pat = re.compile(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev)\s+' + re.escape(short) + r'\b', re.M)
+        for fp in files:
+            if not os.path.exists(P(fp)) or (fp.startswith('Vendor/Whole/') and fp not in locked):
+                continue
+            with open(P(fp), encoding='utf-8') as f:
+                if not pat.search(f.read()):
+                    continue
+            ent = {'f': fp, 'kind': 'whole' if fp.startswith('Vendor/') else 'intake', 'ax': None}
+            out = P(fp[:-len('.lean')] + '.out')
+            if ent['kind'] == 'intake' and os.path.exists(out):
+                with open(out, encoding='utf-8') as f:
+                    m_ = re.search(r"'" + re.escape(n) + r"' depends on axioms: (\[[^\]]*\])", f.read())
+                ent['ax'] = m_.group(1) if m_ else None
+            loc[n] = ent
+            break
+        assert n in loc, ('not declared in any of', n, files)
+    return loc
+
+
+def prolate_data():
+    """The stored rung-1 ground states of 2026-11-12_door_ground_states (even sector, first vector, g(w) = Σ v_i P_{2i}(w/a) on
+    [−a, a], a = ½ log x, as compute/sage/letter_trial_distance reads them), every fourth level; and the per-level numbers of
+    2026-11-16_letter_trial_distance as its levels.jsonl stores them."""
+    rows = []
+    with open(P('compute', 'receipts', '2026-11-12_door_ground_states', 'data', 'ladder.jsonl'), encoding='utf-8') as f:
+        for l in f:
+            if l.strip():
+                r = json.loads(l)
+                if r['rung'] == 1:
+                    rows.append(r)
+    rows.sort(key=lambda r: float(r['x']))
+    sig = lambda v: float('%.9g' % float(v))
+    gs = []
+    pick = rows[::4] if (len(rows) - 1) % 4 == 0 else rows[::4] + [rows[-1]]
+    for r in pick:
+        x, a = float(r['x']), float(r['a'])
+        assert abs(a - 0.5 * math.log(x)) < 1e-9, (x, a)
+        gs.append({'x': x, 'a': a, 'v': [sig(t) for t in r['even']['vec'][0]], 'mu': [sig(t) for t in r['even']['mu'][:2]]})
+    assert abs(gs[-1]['x'] - 4) < 1e-9, gs[-1]['x']
+    rec = P('compute', 'receipts', '2026-11-16_letter_trial_distance', 'data')
+    with open(os.path.join(rec, 'levels.jsonl'), encoding='utf-8') as f:
+        lv = [{k: float(r[k]) for k in ('x', 'd', 'D', 'E', 'R', 'mu1', 'mu2', 'eta_min', 'eta_min_over_mu1')} for r in (json.loads(l) for l in f if l.strip())]
+    with open(os.path.join(rec, 'summary.json'), encoding='utf-8') as f:
+        sm = json.load(f)
+    return {'gs': gs, 'lv': lv, 'sum': {k: sm[k] for k in ('verdict', 'slope_log_d', 'slope_log_D', 'slope_log_R', 'levels')}}
+
 
 def lean_matrix15(path, name):
     src = open(P(path), encoding='utf-8').read()
@@ -309,6 +380,11 @@ def main():
     nodes = {n: (None if n not in R else {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'],
                                           'ro': R[n]['reaches_open']}) for n in NAMED}
     missing = [n for n in NAMED if nodes[n] is None]
+    for n in LOCATE:
+        if n in R:
+            nodes[n] = {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'], 'ro': R[n]['reaches_open']}
+    loc = {n: e for n, e in locate_all(R).items() if n not in R}
+    pro = prolate_data()
     wce = sum(1 for n in R if n.startswith('RH.Hammer.WeilCohnElkies.'))
     E8, D4 = mathlib_E8(), mathlib_D(4)
     e8r, d4r = roots_of(E8), roots_of(D4)
@@ -434,7 +510,8 @@ def main():
     chain_note = ', '.join('%s %d roots |W| %d' % (c['name'], len(c['idx']), c['W']) for c in chain_sys)
     data = {'chain': chain_sys, 'e8P': e8P, 'leech': leech, 'nodes': nodes, 'E8': E8, 'D4': D4, 'e8r': e8r, 'e8xy': e8xy, 'd4r': d4r, 'd4xy': d4xy, 'A0': A0,
             'eig': [round(x, 10) for x in eig], 'exps': exps, 'wce': wce, 'shxy': shxy, 'shz': shz, 'counts': counts,
-            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake, 'pidx': pidx, 'brandt': brandt_doubling()}
+            'gold': {'xy7': e8xy7, 'r1': r1, 'r7': r7, 'rings1': rings, 'rings7': rings7, 'map': ringMap, 'phi': phi}, 'intake': intake, 'pidx': pidx, 'brandt': brandt_doubling(),
+            'loc': loc, 'pro': pro}
     blob =json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'geometry.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -567,7 +644,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -764,6 +841,56 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="stats" id="ergo-stats"></div>
   </div>
   <p class="note" id="ergo-note"></p>
+</section>
+
+<section id="wl-s">
+  <h2>The step from level 3 to 4: two Kerr holes and their Wilson loops</h2>
+  <p class="lede">At every level 3 ≤ y &lt; 5 the primes are 2 and 3, and the certificate kernel is one function of τ: the archimedean kernel plus
+  the whole Euler term of each prime. Each Euler term is the Poisson kernel of a Kerr hole at the Kerr angle θ = τ log p: rung 3 for the prime 2,
+  rung 4, the photon rung, for the prime 3. Split the other way, the same kernel is the continuous kernel minus the flip minus twice the Wilson
+  loops of 2 and 3, a loop of p wound k times weighing log p · p<sup>−k/2</sup> cos(kτ log p). A certificate for level 4 adds loops of 2 and 3
+  beyond the level (8, 16, … and 9, 27, …) with any weights, and a multiple of the photon kernel, so that one explicit function of τ is
+  nonnegative; the same certificate gives the widening step at n = 3, the first open instance of <span class="mono">widen_core_ge_three</span>.
+  Whether such weights exist is open, and no run has been made.</p>
+  <div class="card facts" id="wl-facts" style="margin-bottom:14px"></div>
+  <div class="chart"><h4>The level-3 kernel, piece by piece</h4><div class="cap" id="wl-cap"></div><div id="c-wl"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--ink);height:3px"></span>E₃, the kernel</span><span><span class="sw" style="background:var(--muted)"></span>k(τ), the archimedean kernel</span><span><span class="sw" style="background:var(--c1)"></span>the Euler term of 2 (rung 3)</span><span><span class="sw" style="background:var(--c2)"></span>the Euler term of 3 (rung 4)</span><span><span class="chip" style="background:var(--div-neg);opacity:.35"></span>E₃ &lt; 0</span></div></div>
+  <div class="chart" style="margin-top:14px"><h4>Where the throats are: the complex τ plane</h4><div class="cap" id="wt-cap"></div>
+    <div class="controls" style="margin:4px 0 6px"><div class="ctl"><label for="wtd">a third rung D = <b id="wtdv"></b>, measured as the kernel measures a prime p = D − 1</label><input id="wtd" type="range" min="2.2" max="32" step="0.1" value="12"></div></div>
+    <div id="c-wt"></div><div class="stats" id="wt-stats" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div></div>
+  <div class="chart" style="margin-top:14px"><h4>Trying a certificate for level 4</h4><div class="cap" id="wc-cap"></div>
+    <div class="controls" style="margin:4px 0 6px">
+      <div class="ctl"><label for="wcc">photon multiple c = <b id="wccv"></b></label><input id="wcc" type="range" min="0" max="8" step="0.01" value="0"></div>
+      <div class="ctl"><label for="wa0">loop 8 = 2³, weight a₀ = <b id="wa0v"></b></label><input id="wa0" type="range" min="-4" max="4" step="0.01" value="0"></div>
+      <div class="ctl"><label for="wa1">loop 16 = 2⁴, weight a₁ = <b id="wa1v"></b></label><input id="wa1" type="range" min="-4" max="4" step="0.01" value="0"></div>
+      <div class="ctl"><label for="wb0">loop 9 = 3², weight b₀ = <b id="wb0v"></b></label><input id="wb0" type="range" min="-4" max="4" step="0.01" value="0"></div>
+      <div class="ctl"><label for="wb1">loop 27 = 3³, weight b₁ = <b id="wb1v"></b></label><input id="wb1" type="range" min="-4" max="4" step="0.01" value="0"></div>
+      <button class="btn" id="wcz" type="button">All weights to 0</button>
+    </div>
+    <div class="grid-sp"><div id="c-wc"></div><div class="stats" id="wc-stats"></div></div></div>
+  <p class="note" id="wl-note"></p>
+</section>
+
+<section id="pr-s">
+  <h2>The ground state and the letter's prolate function</h2>
+  <p class="lede">Connes's letter gives explicit functions to converge through: k<sub>λ</sub> = ℰ(h<sub>λ</sub>), built from two prolate functions
+  on [−λ, λ], whose transforms tend to Ξ on the strip |Im z| &lt; ½ (its Fact 6.4, stated in Lean, not proved). The transform of ℰ(f) is
+  ζ(½ + iz) times the transform of f, so the approximants carry ζ's zeros wherever they are: Fact 6.4 has no primes in it and says nothing
+  about where the zeros lie. RH is in the other half: the ground state of the form built from the primes up to x, whose transform has only real
+  zeros (Theorem 6.1), has to be close to k<sub>λ</sub> at λ = √x. The intake door through a gap and a trial energy turns that closeness into
+  two numbers per level: with gap δ above the bottom and trial excess η, it asks M̄ · √(η/δ) → 0 together with Fact 6.4. The run measured the
+  distance d itself at the 201 stored levels x = 1.5 … 4.</p>
+  <div class="card facts" id="pr-facts" style="margin-bottom:14px"></div>
+  <div class="card stick"><div class="controls">
+    <div class="ctl"><label for="prx">level x = <b id="prxv"></b></label><input id="prx" type="range" min="0" max="50" step="1" value="50"></div>
+    <div><button class="btn" id="prplay" type="button">Climb the levels</button></div>
+  </div></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>The ground state of the level-x form</h4><div class="cap" id="prg-cap"></div><div id="c-prg"></div><div class="legend" id="prg-legend"></div></div>
+    <div class="chart"><h4>How far it is from the letter's trial function</h4><div class="cap" id="prd-cap"></div><div id="c-prd"></div><div class="legend" id="prd-legend"></div></div>
+  </div>
+  <div class="stats" id="pr-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <p class="note" id="pr-note"></p>
 </section>
 
 <section id="yt-s">
@@ -2390,8 +2517,114 @@ $('ybgstep').addEventListener('click', () => { YBGPLAY = false; $('ybgplay').tex
 $('ybgplay').addEventListener('click', () => { YBGPLAY = !YBGPLAY; $('ybgplay').textContent = YBGPLAY ? 'Pause' : 'Walk'; ybgPlay(); });
 $('ybgrst').addEventListener('click', () => { YBGRUN++; YBF = 0; YBGPLAY = false; YBT = 0; renderYBG(); });
 
-function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+// ---- the step from level 3 to 4 (RH.Bootstrap.StepThree; RH.Bootstrap.Kerr): computed here in float64 from the definitions ----
+const lref = n => { if (NODE(n)) return ref(n); const i = (D.loc || {})[n]; if (!i) return `<span class="mono" style="font-size:11.5px">${esc(short(n))}</span> <span class="badge b-missing">not found</span>`;
+  const nm = `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> `;
+  return nm + (i.kind === 'whole' ? `<span class="badge b-missing" title="${esc(i.f)}">whole-file module, not yet in routes.jsonl</span>` : `<span class="badge b-intake" title="${esc(i.f)}">intake</span><span class="ax">${i.ax ? esc(i.ax) : 'no recorded output'}</span>`); };
+const WL_L2 = Math.log(2), WL_L3 = Math.log(3), WL_LPI = Math.log(Math.PI), WL_L2PI = Math.log(2 * Math.PI);
+const poissonK = (r, th) => (1 - r * r) / (1 - 2 * r * Math.cos(th) + r * r);                       // Def_RH_Lattice_WeilCohnElkies.poissonK
+const archK = t => digammaRe(0.25, t / 2) - WL_LPI;                                                    // k(τ) = Re ψ(¼ + iτ/2) − log π
+const eulerT = (p, t) => Math.log(p) * (1 - poissonK(1 / Math.sqrt(p), t * Math.log(p)));           // the summand of Ex
+const photonK4 = t => (0.75 * Math.cos(2 * t * WL_L2) + 2.5 * t * Math.sin(2 * t * WL_L2)) / (0.25 + t * t);   // ∫_{−log 4}^{log 4} cosh(t/2) cos(τt) dt, closed form: sinh(log 2) = ¾, cosh(log 2) = 5/4
+let WLG = null;
+function wlGrid(){ if (WLG) return WLG; const h = 0.01, T = 120, n = Math.round(T / h) + 1, A = () => new Float64Array(n);
+  const G = {h, T, n, tau: A(), arch: A(), e2: A(), e3: A(), ex: A(), ph: A(), c8: A(), c16: A(), c9: A(), c27: A()};
+  for (let i = 0; i < n; i++){ const t = i * h; G.tau[i] = t; G.arch[i] = archK(t); G.e2[i] = eulerT(2, t); G.e3[i] = eulerT(3, t); G.ex[i] = G.arch[i] + G.e2[i] + G.e3[i];
+    G.ph[i] = photonK4(t); G.c8[i] = Math.cos(3 * t * WL_L2); G.c16[i] = Math.cos(4 * t * WL_L2); G.c9[i] = Math.cos(2 * t * WL_L3); G.c27[i] = Math.cos(3 * t * WL_L3); }
+  // Ex_low_wick checked here: E₃ = (Re ψ(½ + iτ) − log 2π) − (π/2)/cosh(πτ) − 2 Σ_{k ≤ 80} Σ_{p ≤ 3} log p · p^{−k/2} cos(kτ log p)
+  let dev = 0; for (let i = 0; i <= 3000; i += 5){ const t = G.tau[i]; let lp = 0; for (let k = 1; k <= 80; k++) lp += WL_L2 * Math.pow(2, -k / 2) * Math.cos(k * t * WL_L2) + WL_L3 * Math.pow(3, -k / 2) * Math.cos(k * t * WL_L3);
+    dev = Math.max(dev, Math.abs(G.ex[i] - (digammaRe(0.5, t) - WL_L2PI - (Math.PI / 2) / Math.cosh(Math.PI * t) - 2 * lp))); }
+  G.dev = dev; WLG = G; return G; }
+const winBars = (p, T) => { const lp = Math.log(p), w = Math.acos(1 / Math.sqrt(p)) / lp, out = []; for (let k = 0; 2 * Math.PI * k / lp - w < T; k++) out.push([Math.max(0, 2 * Math.PI * k / lp - w), Math.min(T, 2 * Math.PI * k / lp + w)]); return out; };
+function renderWL(){ const G = wlGrid(), b = $('c-wl'), W = Math.max(300, b.clientWidth), H = 310, m = {l: 44, r: 12, t: 12, b: 56}, T = 30, Y = [-12, 3];
+  const f = frame(W, H, m, [0, T], Y, {xlab: 'τ'}), cl = v => Math.max(Y[0], Math.min(Y[1], v)), stop = Math.round(T / G.h);
+  const line = (key, st, w) => { const pts = []; for (let i = 0; i <= stop; i += 2) pts.push([G.tau[i], cl(G[key][i])]); return `<path d="${path(pts, f.sx, f.sy)}" style="fill:none;stroke:${st};stroke-width:${w}"/>`; };
+  let neg = '', run = []; for (let i = 0; i <= stop; i++){ if (G.ex[i] < 0) run.push([G.tau[i], cl(G.ex[i])]); if ((G.ex[i] >= 0 || i === stop) && run.length){ neg += `<path d="${path([[run[0][0], 0]].concat(run, [[run[run.length - 1][0], 0]]), f.sx, f.sy)}Z" style="fill:var(--div-neg);fill-opacity:.2;stroke:none"/>`; run = []; } }
+  const bars = [[2, 'var(--c1)', H - m.b + 25], [3, 'var(--c2)', H - m.b + 33]].map(([p, col, y]) => winBars(p, T).map(([a, c]) => `<line x1="${f.sx(a)}" x2="${f.sx(c)}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:5"/>`).join('')
+    + `<text x="${m.l - 6}" y="${y + 4}" text-anchor="end" class="lbl muted" style="font-size:10px">p = ${p}</text>`).join('');
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${f.s}${neg}${line('arch', 'var(--muted)', 1.4)}${line('e2', 'var(--c1)', 1.6)}${line('e3', 'var(--c2)', 1.6)}${line('ex', 'var(--ink)', 2.4)}${bars}</svg>`;
+  crosshair(b, W, m, [0, T], xv => { const i = Math.max(0, Math.min(stop, Math.round(xv / G.h))); return `τ = ${G.tau[i].toFixed(2)}<br>k(τ) = ${G.arch[i].toFixed(3)}<br>Euler term of 2: ${G.e2[i].toFixed(3)}<br>Euler term of 3: ${G.e3[i].toFixed(3)}<br><b>E₃ = ${G.ex[i].toFixed(3)}</b>`; });
+  $('wl-cap').innerHTML = `E₃(τ) = k(τ) + log 2 · (1 − P<sub>2<sup>−1/2</sup></sub>(τ log 2)) + log 3 · (1 − P<sub>3<sup>−1/2</sup></sub>(τ log 3)), the same at every level 3 ≤ y &lt; 5; values below −12 are cut. The bars under the axis are the τ with cos(τ log p) &gt; 1/√p, inside the inner horizon of the rung-(p + 1) hole: wherever k(τ) ≥ 0, the kernel can be negative only over a bar. Checked here in float64: the split into continuous kernel, flip and Wilson loops (80 turns) agrees with E₃ to ${G.dev.toExponential(1)} on [0, 30].`;
+  renderWT(); renderWC(); }
+let WTD = 12;
+function renderWT(){ const b = $('c-wt'), W = Math.max(300, b.clientWidth), H = 250, m = {l: 54, r: 14, t: 16, b: 34}, T = 30, Y = [-0.22, 0.68];
+  const f = frame(W, H, m, [0, T], Y, {yt: [0, 0.5], xlab: 'Re τ'}), rungs = [[2, 'var(--c1)', -0.06, 'rung 3 (p = 2)'], [3, 'var(--c2)', -0.11, 'rung 4 (p = 3)'], [WTD - 1, 'var(--ink)', -0.16, `rung ${WTD.toFixed(1)}`]];
+  let s = `<line x1="${m.l}" x2="${W - m.r}" y1="${f.sy(0.5)}" y2="${f.sy(0.5)}" style="stroke:var(--muted);stroke-dasharray:4 3"/>`
+    + `<text x="${W - m.r}" y="${f.sy(0.5) - 6}" text-anchor="end" class="lbl muted halo" style="font-size:10.5px">Im τ = ½: Re s = 0, the poles of every local factor, where every rung's ergospheres touch</text>`
+    + `<text x="${W - m.r}" y="${f.sy(0) - 6}" text-anchor="end" class="lbl muted halo" style="font-size:10.5px">Im τ = 0: the critical line Re s = ½</text>`;
+  for (const [p, col, yb] of rungs){ const lp = Math.log(p);
+    for (const [a, c] of winBars(p, T)) s += `<line x1="${f.sx(a)}" x2="${f.sx(c)}" y1="${f.sy(yb)}" y2="${f.sy(yb)}" style="stroke:${col};stroke-width:4"/>`;
+    for (let k = 0; 2 * Math.PI * k / lp <= T; k++){ const X = f.sx(2 * Math.PI * k / lp); s += `<line x1="${X}" x2="${X}" y1="${f.sy(yb)}" y2="${f.sy(0.5)}" style="stroke:${col};stroke-width:1.2;stroke-dasharray:2 3;opacity:.7"/><circle cx="${X}" cy="${f.sy(0.5)}" r="4.5" style="fill:${col}"/>`; } }
+  s += rungs.map(([, col, yb, lab]) => `<text x="${m.l - 6}" y="${f.sy(yb) + 3.5}" text-anchor="end" class="lbl" style="font-size:10px;fill:${col}">${lab.split(' (')[0]}</text>`).join('');
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${f.s}${s}</svg>`; $('wtdv').textContent = WTD.toFixed(1);
+  const p = WTD - 1, lp = Math.log(p);
+  $('wt-cap').innerHTML = `By hand, from ${lref('RH.Bootstrap.Kerr.euler_term_kerr')}, ${lref('RH.KerrComplexTime.ergo_touch')} and ${lref('RH.Bootstrap.Kerr.rung_horizons')} (no Lean statement says it in one line): the Euler term of p is (r₋ − a cos θ)/(M − a cos θ), and its denominator vanishes where a cosh y = M, which is where the two ergospheres touch, at θ = i · ½ log p. With θ = τ log p that is τ = i/2 for every prime: s = ½ + iτ = 0, the pole of the local factor (1 − p<sup>−s</sup>)<sup>−1</sup>, repeated every 2π/log p along Im τ = ½ (dots). Measured in τ, every rung's throat has the same depth ½; the rung sets how far apart the throats are and how large the hole is. Below each throat, on the real axis, the window where the kernel can go negative (bars). For a third rung D that is not a prime plus one, the same formulas with p = D − 1; no Euler term of the kernel is that rung.`;
+  $('wt-stats').innerHTML = [[(WTD / 4).toFixed(3), 'M = D/4: the size of the hole'], [(2 * Math.PI / lp).toFixed(3), 'throats every 2π/log(D − 1) along Im τ = ½'], ['½', 'the depth of every throat in τ'], [(Math.acos(1 / Math.sqrt(p)) / lp).toFixed(3), 'half-width of each window, arccos(1/√(D − 1))/log(D − 1)'], [(0.5 * lp).toFixed(3), 'the touch angle ½ log(D − 1) in the Kerr angle']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join(''); }
+const WC = {c: 0, a0: 0, a1: 0, b0: 0, b1: 0};
+function renderWC(){ const G = wlGrid(), b = $('c-wc'), W = Math.max(300, b.clientWidth), H = 290, m = {l: 44, r: 12, t: 12, b: 30}, T = 40, Y = [-12, 12];
+  const F = new Float64Array(G.n); let mn = Infinity, at = 0, negc = 0;
+  for (let i = 1; i < G.n; i++){ F[i] = G.ex[i] + WC.a0 * G.c8[i] + WC.a1 * G.c16[i] + WC.b0 * G.c9[i] + WC.b1 * G.c27[i] + WC.c * G.ph[i]; if (F[i] < mn){ mn = F[i]; at = G.tau[i]; } if (F[i] < 0) negc++; }
+  F[0] = G.ex[0] + WC.a0 + WC.a1 + WC.b0 + WC.b1 + 3 * WC.c;
+  const f = frame(W, H, m, [0, T], Y, {xlab: 'τ'}), cl = v => Math.max(Y[0], Math.min(Y[1], v)), stop = Math.round(T / G.h), pts = [], pe = [];
+  for (let i = 1; i <= stop; i += 2){ pts.push([G.tau[i], cl(F[i])]); pe.push([G.tau[i], cl(G.ex[i])]); }
+  let neg = '', run = []; for (let i = 1; i <= stop; i++){ if (F[i] < 0) run.push([G.tau[i], cl(F[i])]); if ((F[i] >= 0 || i === stop) && run.length){ neg += `<path d="${path([[run[0][0], 0]].concat(run, [[run[run.length - 1][0], 0]]), f.sx, f.sy)}Z" style="fill:var(--div-neg);fill-opacity:.22;stroke:none"/>`; run = []; } }
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${f.s}${neg}<path d="${path(pe, f.sx, f.sy)}" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/><path d="${path(pts, f.sx, f.sy)}" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>`
+    + (at <= T ? `<circle cx="${f.sx(at)}" cy="${f.sy(cl(mn))}" r="4.5" style="fill:var(--div-neg)"/>` : '') + `</svg>`;
+  for (const k of ['c', 'a0', 'a1', 'b0', 'b1']) $('w' + (k === 'c' ? 'cc' : k) + 'v').textContent = WC[k].toFixed(2);
+  $('wc-cap').innerHTML = `The function of ${lref('RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops')}: F(τ) = E₃(τ) + Σ a<sub>k</sub> cos((k + 3) τ log 2) + Σ b<sub>k</sub> cos((k + 2) τ log 3) + c · photonK(log 4, τ) (blue; E₃ dashed). Lean asks F(τ) ≥ 0 at every τ &gt; 0, for some finite set of weights. Here are two loops of each prime, on a float64 grid on [0, 120] at step 0.01: a grid is not a certificate, and no weights are known.`;
+  $('wc-stats').innerHTML = [[mn.toFixed(3), 'least F on the grid'], [at.toFixed(2), 'where (τ)'], [(100 * negc / (G.n - 1)).toFixed(1) + '%', 'of the grid has F < 0'], [F[0].toFixed(3), 'F(0) = E₃(0) + Σa + Σb + 3c']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join(''); }
+function renderWLFacts(){
+  $('wl-facts').innerHTML = `<div>${lref('RH.Bootstrap.StepThree.Ex_low')} for 3 ≤ y &lt; 5, Ex y τ = k(τ) + log 2 · (2 − e₂)/(3 − e₂) + log 3 · (2 − e₃)/(4 − e₃), e<sub>p</sub> = 2√p cos(τ log p); ${lref('RH.Bootstrap.StepThree.Ex_eq_three')} so it is Ex 3 τ throughout.</div>
+    <div>${lref('RH.Bootstrap.StepThree.Ex_low_wick')} there, Ex y τ = contKernel τ − flipKernel τ − 2 · loopKernel 3 τ: the continuous kernel Re ψ(½ + iτ) − log 2π, minus the flip (π/2)/cosh(πτ), minus the loops of the primes up to 3.</div>
+    <div>${lref('RH.Bootstrap.StepThree.flip_decouple_four')} on photon-free windows of level 4 the flip's pairing is at most (2 log 4/20)‖g‖², about 0.139‖g‖²; the record's level gap at 3 is 9.45·10⁻⁴ (receipt 2026-11-01_widen_budget), so the flip cannot be dropped by this bound and stays in the kernel.</div>
+    <div>${lref('RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops')} weights on the loops of 2 of length (k + 3) log 2 and of 3 of length (k + 2) log 3, and a photon multiple c, with F ≥ 0 on τ &gt; 0, give PFLevel 4; ${lref('RH.Bootstrap.StepThree.widen_three_of_wilson_loops')} the same gives 0 ≤ weilForm 3 g on every photon-free window of level 4.</div>
+    <div>${lref('RH.Bootstrap.Kerr.rung_horizons')} for M = (p + 1)/4, a = √p/2: r₊ = p/2, r₋ = ½. ${lref('RH.Bootstrap.Kerr.euler_term_kerr')} 1 − P<sub>1/√p</sub>(θ) = (r₋ − a cos θ)/(M − a cos θ); ${lref('RH.Bootstrap.Kerr.euler_term_eigen')} = (2 − 2√p cos θ)/(p + 1 − 2√p cos θ).</div>
+    <div>${lref('RH.Bootstrap.Kerr.Ex_neg_inside_horizon')} where k(τ) ≥ 0, Ex x τ &lt; 0 forces a prime p ≤ x with 1/√p &lt; cos(τ log p). ${lref('RH.KerrComplexTime.ergo_touch')} a cosh(½ log(r₊/r₋)) = M: the ergospheres touch at the imaginary angle ½ log(r₊/r₋).</div>`;
+  $('wl-note').innerHTML = `Pictures of the definitions (archKernel, poissonK, photonK, loopKernel) evaluated in the browser, not receipts. The open input of the step is finitely many weights making F nonnegative at every τ &gt; 0; the throat picture is a reading by hand of three Lean statements, and no Lean statement uses it.`; }
+// ---- the ground state and the letter's prolate function ----
+let PRI = 50, PRRUN = 0, PRYM = 0;
+function legEven(v, u){ let p0 = 1, p1 = u, s = v[0]; for (let n = 1; n + 1 <= 2 * (v.length - 1); n++){ const p2 = ((2 * n + 1) * u * p1 - n * p0) / (n + 1); p0 = p1; p1 = p2; if ((n + 1) % 2 === 0) s += v[(n + 1) / 2] * p2; } return s; }
+function prCurve(L){ const n2 = L.v.reduce((acc, c, i) => acc + c * c * 2 * L.a / (4 * i + 1), 0), sc = 1 / Math.sqrt(n2), sg = legEven(L.v, 0) < 0 ? -1 : 1, out = [];
+  for (let j = 0; j <= 200; j++){ const w = -L.a + 2 * L.a * j / 200; out.push([w, sg * sc * legEven(L.v, w / L.a)]); } return out; }
+function renderPR(){ const P = D.pro, L = P.gs[PRI], lv = P.lv, near = lv.reduce((b, r) => Math.abs(r.x - L.x) < Math.abs(b.x - L.x) ? r : b, lv[0]);
+  if (!PRYM) PRYM = Math.max(...P.gs.map(g => Math.max(...prCurve(g).map(q => Math.abs(q[1])))));
+  const b = $('c-prg'), W = Math.max(280, b.clientWidth), H = 280, m = {l: 44, r: 12, t: 12, b: 30}, A = P.gs[P.gs.length - 1].a * 1.04, f = frame(W, H, m, [-A, A], [-0.15 * PRYM, PRYM * 1.08], {xlab: 'w'});
+  const refs = [2, 3, 4].map(x => P.gs.reduce((bi, g, i) => Math.abs(g.x - x) < Math.abs(P.gs[bi].x - x) ? i : bi, 0));
+  b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${f.s}` + refs.map((i, k) => `<path d="${path(prCurve(P.gs[i]), f.sx, f.sy)}" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:${0.35 + 0.15 * k}"/>`).join('')
+    + `<path d="${path(prCurve(L), f.sx, f.sy)}" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>` + `<line x1="${f.sx(-L.a)}" x2="${f.sx(-L.a)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--muted);stroke-dasharray:3 3"/><line x1="${f.sx(L.a)}" x2="${f.sx(L.a)}" y1="${m.t}" y2="${H - m.b}" style="stroke:var(--muted);stroke-dasharray:3 3"/></svg>`;
+  $('prg-cap').innerHTML = `The stored ground state at level x (blue): g(w) = Σ v<sub>i</sub> P<sub>2i</sub>(w/a) on [−a, a], a = ½ log x, 64 even Legendre coefficients from receipt 2026-11-12_door_ground_states, normalised to ‖g‖₂ = 1 with g(0) &gt; 0; grey, the levels 2, 3 and 4. Every fourth stored level is drawn.`;
+  $('prg-legend').innerHTML = `<span><span class="sw" style="background:var(--accent)"></span>level ${L.x.toFixed(3)}</span><span><span class="sw" style="background:var(--muted)"></span>levels 2, 3, 4</span><span><span class="sw" style="background:var(--muted);height:1px"></span>the window edges ±a</span>`;
+  const d2 = $('c-prd'), W2 = Math.max(280, d2.clientWidth), H2 = 280, m2 = {l: 44, r: 12, t: 12, b: 30}, f2 = frame(W2, H2, m2, [1.5, 4], [-4, 0], {yt: [-4, -3, -2, -1, 0], xlab: 'x'}), lg = v => Math.max(-4, Math.log10(v));
+  const ser = [['R', 'var(--live)'], ['D', 'var(--c2)'], ['E', 'var(--muted)'], ['d', 'var(--accent)']];
+  d2.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">${f2.s}` + ser.map(([k, col]) => `<path d="${path(lv.map(r => [r.x, lg(r[k])]), f2.sx, f2.sy)}" style="fill:none;stroke:${col};stroke-width:${k === 'd' ? 2.2 : 1.5}"/>`).join('')
+    + `<line x1="${f2.sx(near.x)}" x2="${f2.sx(near.x)}" y1="${m2.t}" y2="${H2 - m2.b}" style="stroke:var(--ink);stroke-width:1"/></svg>`;
+  crosshair(d2, W2, m2, [1.5, 4], xv => { const r = lv.reduce((bb, q) => Math.abs(q.x - xv) < Math.abs(bb.x - xv) ? q : bb, lv[0]); return `x = ${r.x.toFixed(4)}<br>d = ${r.d.toExponential(2)}<br>D = ${r.D.toExponential(2)}<br>E = ${r.E.toExponential(2)}<br>R = ${r.R.toFixed(3)}`; });
+  $('prd-cap').innerHTML = `log<sub>10</sub>, from receipt 2026-11-16_letter_trial_distance (verdict ${esc(P.sum.verdict)}, ${P.sum.levels} levels): d, the L² distance from the normalised trial function K<sub>x</sub> = ℰ(h<sub>λ</sub>), λ = √x, to the ground state's line; D = d · √(√x log x), the door's M̄ · d; E, the gap between the two centred transforms on 93 points of the half strip; R, the trial transform's distance from ξ on those points (Fact 6.4).`;
+  $('prd-legend').innerHTML = ser.slice().reverse().map(([k, col]) => `<span><span class="sw" style="background:${col}"></span>${k}</span>`).join('');
+  $('prxv').textContent = L.x.toFixed(3);
+  $('pr-stats').innerHTML = [[near.d.toExponential(2), 'd: distance to the trial function'], [near.D.toExponential(2), 'D = M̄ · d, what the door needs → 0'], [near.E.toExponential(2), 'E: the transforms, off the line'], [near.R.toFixed(3), 'R: Fact 6.4 at this λ'], [near.mu1.toExponential(3), 'μ₁: the bottom of the even sector'], [near.mu2.toExponential(3), 'μ₂: the next value up'], [near.eta_min_over_mu1.toExponential(2), 'η_min/μ₁: the least excess the distance allows (η_min = δ d²), against the bottom']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  const at = x => lv.reduce((bb, q) => Math.abs(q.x - x) < Math.abs(bb.x - x) ? q : bb, lv[0]);
+  $('pr-note').innerHTML = `From the receipt: d = ${at(2).d.toExponential(1)}, ${at(3).d.toExponential(1)}, ${at(4).d.toExponential(1)} at x = 2, 3, 4, and R = ${at(2).R.toFixed(2)}, ${at(3).R.toFixed(2)}, ${at(4).R.toFixed(2)}; fitted slopes of log d, log D, log R: ${P.sum.slope_log_d.toFixed(2)}, ${P.sum.slope_log_D.toFixed(2)}, ${P.sum.slope_log_R.toFixed(2)}. Almost all of the fall of d is before level 3; on [3, 4] it does not show d still falling, and the stored levels stop at 4. On this range the half with the primes in it (the closeness) is the close one and Fact 6.4, the half without primes, is the slow one. The ground state drawn here is the receipt's stored vector, not a new computation.`; }
+function renderPRFacts(){
+  $('pr-facts').innerHTML = `<div>${lref('RH.Letter.Fact62')} stated, not proved: Ξ(t) = 4 · ∫₀^∞ k(u) u<sup>it</sup> du/u for k = ℰ(h), h(u) = (π/2) u²(2πu² − 3) e<sup>−πu²</sup>; the factor 4 was found by the run's control C6.</div>
+    <div>${lref('RH.Letter.riemannHypothesis_of_fact64')} a family G converging to Ξ on closed substrips of |Im z| &lt; ½ (Fact 6.4), and functions F<sub>k</sub> differentiable and without zeros on ½ &lt; Re s &lt; 1 with F<sub>k</sub> − G(λ<sub>k</sub>) → 0 locally uniformly there, give RH.</div>
+    <div>${lref('RH.Letter.trial_close')} for a symmetric form with unit ground state θ, bottom ε and gap δ, a vector v with B(v, v) ≤ (ε + η)‖v‖² has ‖v − ⟨θ, v⟩θ‖ ≤ √(η/δ) ‖v‖.</div>
+    <div>${lref('RH.Letter.riemannHypothesis_of_gap_and_trial')} the door: at each level a gap δ, a trial vector whose transform is the letter's approximant, a transform bounded by M̄ times the norm, the ground state's transform without zeros on the half strip, Fact 6.4, and M̄ · √(η/δ) · ‖v‖ → 0, give RH. The sign of the bottom is not used.</div>
+    <div>${lref('RH.Letter.riemannHypothesis_of_temple')} the same data used for positivity directly, through Temple's inequality; it asks the trial vector's residual to be of the size of the bottom itself, which falls faster than exponentially in the level.</div>`; }
+$('wtd').addEventListener('input', e => { WTD = +e.target.value; renderWT(); });
+for (const k of ['c', 'a0', 'a1', 'b0', 'b1']) $('w' + (k === 'c' ? 'cc' : k)).addEventListener('input', e => { WC[k] = +e.target.value; renderWC(); });
+$('wcz').addEventListener('click', () => { for (const k of ['c', 'a0', 'a1', 'b0', 'b1']){ WC[k] = 0; $('w' + (k === 'c' ? 'cc' : k)).value = 0; } renderWC(); });
+$('prx').addEventListener('input', e => { PRI = +e.target.value; renderPR(); });
+$('prplay').addEventListener('click', () => { if (PRRUN){ clearInterval(PRRUN); PRRUN = 0; $('prplay').textContent = 'Climb the levels'; return; } $('prplay').textContent = 'Stop'; if (PRI >= D.pro.gs.length - 1) PRI = 0;
+  PRRUN = setInterval(() => { PRI++; $('prx').value = PRI; renderPR(); if (PRI >= D.pro.gs.length - 1){ clearInterval(PRRUN); PRRUN = 0; $('prplay').textContent = 'Climb the levels'; } }, 160); });
+
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
 requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+
+renderWLFacts(); renderPRFacts();
 const setHdr = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
 document.addEventListener('click', e => { const d = document.querySelector('header details'); if (d.open && !d.contains(e.target)) d.open = false; });
 document.querySelectorAll('header details nav a').forEach(a => a.addEventListener('click', () => { a.closest('details').open = false; }));
