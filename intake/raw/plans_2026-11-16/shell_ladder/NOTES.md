@@ -79,3 +79,50 @@ outer surface.
 
 A statement in which a shell of a lattice at a rung is a Hecke eigenvalue's rung of the ladder, with `ζ` or a zero in
 it. Nothing in the record gives one; the identities above hold at every level and are fixed numbers.
+
+## 6. The touch angle is a window's edge: `TouchStep.lean`
+
+Tom: "the primes are just the frquencyes ofr the heck of the two touching ergospheres reimen is the interface pattern
+squising it down to the limit"; "go for it"; "yeah and that isling interference lee yang now".
+
+`TouchStep.lean`: namespace `RH.TouchStep`, 13 theorems, no `sorry`, `lake env lean` exit 0, every theorem on
+`[propext, Classical.choice, Quot.sound]`. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`, the frozen
+window, form, fugacity and stage definitions, and the sealed `autocorr_endpoint_zero`, `weilForm_succ_eq`,
+`weilForm_succ_eq_of_vonMangoldt_zero`, `RH.ConnectLeeYang.widen_core_iff_riemannHypothesis`,
+`widenCore_of_leeYang_stages`, `RH.LeeYangPrimes.norm_fugacity`.
+
+What it proves.
+
+* `touch D = ½ log(r₊/r₋)` for the rung-`D` Kerr black hole; `touch_eq`: it is `½ log(D − 1)` (the sealed
+  `foldKerr_touch`); `ergospheres_touch`: `a cosh(touch D) = M` (the sealed `ergo_touch`).
+* `isWindow_iff_touch`, `isWindow_succ_iff_touch`: a window of level `D − 1` is a smooth even function vanishing beyond
+  the touch angle of rung `D`.
+* `frequency_eq_touch`: `log n = 2 · touch (n + 1)`. The point where `n` enters the prime sum is twice the touch angle of
+  rung `n + 1`.
+* `primeComb_succ`: from level `n` to `n + 1` the prime sum gains exactly `Λ(n + 1)/√(n + 1) · A_g(log(n + 1))`.
+  `primeComb_succ_of_not_primePow`, `weilForm_succ_of_not_primePow`: nothing changes unless `n + 1` is a prime power.
+* `prime_enters_at_touch`: on a window inside the touch angle of rung `n + 2` the autocorrelation at
+  `2 · touch (n + 2) = log(n + 1)` is zero. The new term enters at the edge with weight zero; this is why the sealed
+  `weilForm_succ_eq` holds (the form at level `n + 1` is the form at level `n` on those windows).
+
+Doors.
+
+* `rh_iff_touch_step`: RH iff for every `n ≥ 2`, positivity on the pole-free windows of level `n` gives
+  `0 ≤ weilForm n g` for every smooth even pole-free `g` supported inside the touch angle of rung `n + 2`. From the sealed
+  `widen_core_iff_riemannHypothesis`. It is RH said again in rung terms: the open input is the step, the live path's
+  `widen_core_ge_three`.
+* `touch_step_of_leeYang_stages`: the Lee–Yang stage hypotheses (inverse products of Hecke sites with coefficients
+  inside the Ramanujan bound, converging locally uniformly on `Re s > ½` to an analytic `L` that vanishes at the zeros of
+  `ζ` and not at 2) give that step at every rung. From the sealed `widenCore_of_leeYang_stages`. Open input: the
+  convergence. The sealed `stages_not_tendsto_xi` says the limit cannot be `ξ` itself.
+* The Ising side: `norm_fugacity_touch`, `‖p^(½ − s)‖ = exp(2 · touch (p + 1) · (½ − Re s))`; `fugacity_on_circle_iff`,
+  the fugacity of a prime is on the Lee–Yang circle exactly on the critical line.
+
+What it says about the picture. The primes are frequencies of the touch in this sense: the integer `n` enters at twice
+the touch angle of rung `n + 1`, with weight zero on the windows of the next rung. So the step from one rung to the next
+never tests the new prime: it tests the same form, with the same primes, on windows wider by
+`touch (n + 2) − touch (n + 1) = ½ log((n + 1)/n)`, which shrinks like `1/(2n)`. Nothing here bounds the form on the
+wider windows; that is the open step.
+
+Not done: no statement that the ergosurfaces produce the frequencies (the link is the equality of two numbers); the
+flip `r ↦ 2M − r` is still used by no statement about the form.
