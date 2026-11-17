@@ -293,6 +293,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="ctl"><label for="t3d">dimension D = <b id="t3dv"></b></label><input id="t3d" type="range" min="1" max="16" step="0.05" value="2"></div>
     <div class="ctl"><label for="t3a">ring a = <b id="t3av"></b></label><input id="t3a" type="range" min="-1" max="1" step="0.01" value="-0.55"></div>
     <div class="ctl"><label for="t3b">ring b = <b id="t3bv"></b></label><input id="t3b" type="range" min="-1" max="1" step="0.01" value="0.3"></div>
+    <div class="ctl"><label for="t3u">the flip x ↦ −x: <b id="t3uv"></b> of the way</label><input id="t3u" type="range" min="0" max="1" step="0.01" value="0"></div>
     <button class="btn" id="t3flip" type="button">Flip x ↦ −x</button><button class="btn" id="t3loop" type="button">Keep flipping</button><button class="btn" id="t3spin" type="button">Stop spinning</button>
   </div></div>
   <div class="grid-sp">
@@ -834,7 +835,7 @@ $('dkloop').addEventListener('click', () => { const on = !DKLOOP; dkStop(); if (
   DKANIM = requestAnimationFrame(step); });
 
 // ---------- the throat in 3D ----------
-const T3 = {D: 2, yaw: 0.7, pitch: 0.38, spin: true, a: -0.55, b: 0.3, u: 0, loop: false, drag: null, raf: 0, dirty: true, t0: 0};
+const T3 = {D: 2, yaw: 0.7, pitch: 0.38, spin: true, a: -0.55, b: 0.3, u: 0, loop: false, drag: null, raf: 0, dirty: true, t0: 0, run: 0};
 const T3R = 4;                                                       // the mouths are drawn out to radius 4
 const t3X = D => Math.acosh(Math.pow(T3R, 2 / D));                   // half-length where cosh(x)^{D/2} = 4
 function t3hex(v){ v = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); }
@@ -868,9 +869,9 @@ function drawT3(){
 }
 function t3Loop(now){ if (!document.hidden){ if (T3.spin && !T3.drag){ T3.yaw += 0.004; T3.dirty = true; }
     if (T3.loop){ const c = ((now - T3.t0) / 1600) % 2; T3.u = c > 1 ? 2 - c : c; T3.dirty = true; }
-    if (T3.dirty){ drawT3(); T3.dirty = false; } } T3.raf = requestAnimationFrame(t3Loop); }
-function t3Flip(){ T3.loop = false; $('t3loop').textContent = 'Keep flipping'; const from = T3.u, to = from > 0.5 ? 0 : 1, t0 = performance.now();
-  const step = now => { const a = Math.min(1, (now - t0) / 1600); T3.u = from + (to - from) * a; T3.dirty = true; if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+    if (T3.dirty){ drawT3(); $('t3u').value = T3.u; $('t3uv').textContent = Math.round(100 * T3.u) + '%'; T3.dirty = false; } } T3.raf = requestAnimationFrame(t3Loop); }
+function t3Flip(){ T3.loop = false; $('t3loop').textContent = 'Keep flipping'; const from = T3.u, to = from > 0.5 ? 0 : 1, t0 = performance.now(), id = ++T3.run;
+  const step = now => { if (id !== T3.run) return; const a = Math.min(1, (now - t0) / 1600); T3.u = from + (to - from) * a; T3.dirty = true; if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function renderT3Facts(){
   $('t3-facts').innerHTML = [
     ['The overlap of ξ with its dilation by x is 1/√cosh x', ['RH.Thesis.Throat.throat', 'RH.Counting.A.throat_eq_thermal']],
@@ -882,6 +883,7 @@ $('t3d').addEventListener('input', e => { T3.D = +e.target.value; T3.dirty = tru
 $('t3a').addEventListener('input', e => { T3.a = +e.target.value; T3.u = 0; T3.dirty = true; });
 $('t3b').addEventListener('input', e => { T3.b = +e.target.value; T3.u = 0; T3.dirty = true; });
 $('t3flip').addEventListener('click', t3Flip);
+$('t3u').addEventListener('input', e => { T3.run++; T3.loop = false; $('t3loop').textContent = 'Keep flipping'; T3.u = +e.target.value; T3.dirty = true; });
 $('t3loop').addEventListener('click', () => { T3.loop = !T3.loop; $('t3loop').textContent = T3.loop ? 'Stop flipping' : 'Keep flipping'; T3.t0 = performance.now() - T3.u * 1600; });
 $('t3spin').addEventListener('click', () => { T3.spin = !T3.spin; $('t3spin').textContent = T3.spin ? 'Stop spinning' : 'Spin'; });
 $('c-t3').addEventListener('pointerdown', e => { T3.drag = {x: e.clientX, y: e.clientY, yaw: T3.yaw, pitch: T3.pitch}; e.target.setPointerCapture(e.pointerId); e.target.style.cursor = 'grabbing'; });
