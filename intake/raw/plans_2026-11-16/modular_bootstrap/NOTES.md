@@ -762,8 +762,18 @@ weilFormChi5`, `PFLevelG`, `WeilCriterionG`.
    `∫ĝ² (k + ½ log 5)` on windows of zero pole moment of half-length up to `log 2`: no primes in it. Then the terms
    enter at 4 (`2 log 2`, from the norm of 2), 5 (`log 5`), 9, 11 (twice), 16, …
 The input is `GoldenRH`-strength (RH and the same for `L(·, χ₅)`), stronger than RH; what the chain changes is which
-primes its low levels contain. No run was made; the run for the stretch `2 ≤ x < 4` is registered as
-`compute/receipts/2026-11-16_golden_low_levels/proposal.md` (Tom: "Levels 2 to 4"), nothing computed.
+primes its low levels contain.
+
+**The stretch `2 ≤ x < 4`, measured** (Tom: "Levels 2 to 4", "Yes, run it"; receipt
+`compute/receipts/2026-11-16_golden_low_levels/`, verdict positive, all controls pass; a finite-basis minimum, not a
+proof). `μ(x)` = the lowest value of the archimedean form on windows of zero pole moment, `J = 64`:
+`μ(2) = 0.5470` (the stored `λ(2)`), `μ(3) = 0.0825`, `μ < 0` from `x = 3.3000` (`μ(3.2875) = 0.0013`),
+`μ(3.9875) = −0.1520`, `μ(4) = −0.1543`; threshold `−½ log 5 = −0.8047`. Golden margin `m = 2μ + log 5`: `2.7035` at 2,
+`1.3054` at `3.9875` (the smallest), `1.3008` at 4 (no verdict). `J = 48` against `J = 64` moves `μ` by at most
+`3.6·10⁻⁷`. So in this basis the golden form is positive on windows of zero pole moment at every stored level below 4,
+with a margin of at least `1.3` times the square norm; the archimedean form alone turns negative there near `3.29`.
+Not shown: `PFLevelG x` (the minimum over a finite basis bounds the true infimum from above), the criterion, any level
+`≥ 4`.
 
 ## 5. The paper in Lean: what is converted, what is not
 
