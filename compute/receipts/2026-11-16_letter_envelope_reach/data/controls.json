@@ -1,0 +1,31 @@
+{
+ "C1_resid": "4.5944e-50",
+ "C1_pass": true,
+ "C2_rel": "2.34e-47",
+ "C2_pass": true,
+ "C3_rel": "1.1586e-5",
+ "C3_detail": {
+  "0.75": {
+   "rel_with_tail": "1.1586e-5",
+   "rel_window_only": "0.0014029"
+  },
+  "(0.75+5j)": {
+   "rel_with_tail": "2.376e-6",
+   "rel_window_only": "0.0020583"
+  }
+ },
+ "C3_pass": true,
+ "C4_abs": "0.0",
+ "C4_pass": true,
+ "C5": {
+  "3.0000": {
+   "reach_J64": 30.0,
+   "reach_J80": 30.0
+  },
+  "4.0000": {
+   "reach_J64": 30.0,
+   "reach_J80": 30.0
+  }
+ },
+ "C5_pass": true
+}

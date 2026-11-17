@@ -650,19 +650,51 @@ What it still needs.
    window).
 3. The inequality itself, at every point of the half strip, at some level.
 
-How far it reaches as measured. **[by hand]** With the run's numbers, `Mbar · d` is about `1.3·10⁻³` at levels 3 to 4.
-The ground state's transform at height `τ` is about `ζ(s)` times the transform of `h_λ`, which falls like the
-Γ-factor, `e^{−π|τ|/4}`. So the inequality can hold only while `e^{−π|τ|/4}` exceeds about `10⁻³`: up to height about 8,
-below the first zero at 14.13. With an `L²` distance alone the door certifies nothing that is not known. This is the
-same wall as the sections route's `e^{−πγ/2}`.
+How far the `L²` distance alone reaches. With the run's numbers, `Mbar · d` is about `1.3·10⁻³` at levels 3 to 4, so the
+inequality with the `L²` bound in place of the difference can hold only while the transform exceeds about `10⁻³` of its
+size at height 0. Measured (§3.8): on `σ = 0.75` that is up to height 13.75 to 20.25 at levels 2 to 4, and on
+`σ = 0.55` up to 14.0 at level 4, where it stops at the dip of the transform beside the first zero. (An estimate by
+hand from the Γ-factor's decay `e^{−π|τ|/4}` gave height about 8; it was wrong, the transform falls more slowly off the
+line.) With an `L²` distance alone the door stops near the first few zeros: the same wall as the sections route's
+`e^{−πγ/2}`.
 
 What would change that. The zeros of the two transforms agree to about the size of the bottom value (`10⁻¹²` at level
 4, the margin law of `2026-11-12_door_ground_states`) while the `L²` distance is `10⁻³`. That is what one would see if
 the two transforms differ by a smooth factor close to 1 and not by an additive error: `Tθ = (1 + ε(s)) · T K̂` with `ε`
 small and without zeros. Then `|a Tθ − T K̂| = |ε| |T K̂|` is small relative to `|Tθ|` at every height where `|ε| < 1`,
-and the door's inequality holds there whatever the Γ-factor does. Whether the mismatch has that form, and up to what
-height, has not been measured: the run stored only a difference normalised by the maximum over the 93 points. It can
-be measured on the stored data.
+and the door's inequality holds there whatever the Γ-factor does. Measured in §3.8: the mismatch has that form on the
+stored levels, up to the height the grid reaches.
+
+### 3.8 The run: the mismatch is a factor (`2026-11-16_letter_envelope_reach`)
+
+Tom: "Yes, register it", "Yes, run it". Registered before computing (proposal `d037f4b09`, generator and amendment 1
+`15901272e`); verdict positive, five controls pass. Objects: the 201 stored rung-1 levels `x = 1.5 … 4`;
+`F = ⟨K_x, θ_x⟩ · Tθ_x`, the ground state's centred transform; `S = ζ(s) · M_λ(s)`, the transform of the whole `ℰ(h_λ)` by
+Müntz's formula, `M_λ` in closed form from the Legendre coefficients; `r = |F − S|/|F|`, the door's quantity;
+`ε = F/S − 1`; lines `σ = 0.55, 0.6, 0.75, 0.9`, heights 0 to 30 by 0.25. Control C3 checks Müntz's formula numerically
+at level 2 (the windowed transform plus the tail below the window equals `ζ(s) M_λ(s)` to `1.2·10⁻⁵`).
+
+What it found, on `σ = 0.75` unless said.
+
+* Where `r < 1` fails first, it is at the grid point after a zero of `ζ`: 14.25 or 14.5 (37 levels), 21.25 or 21.5
+  (37), 25.25 (17), after `γ₁ = 14.13`, `γ₂ = 21.02`, `γ₃ = 25.01`. As the level rises the reach steps from one zero to
+  the next: a level's inequality holds up to the first zero its ground state does not carry.
+* From level 2.6375 up (110 of 201 levels) there is no failure up to height 30. The fourth zero is at 30.42, above the
+  grid: the reach of these levels is the grid's cap, not a measurement. The registered hypothesis that the reach grows
+  with the level held only as 30 = 30.
+* The mismatch scales with the transform. At level 4 and height 30, `|F|` is `10^−5.24` of its largest value and
+  `r = 0.050`: the difference is about `3·10⁻⁷` of that value, against about `10⁻³` allowed by the `L²` distance.
+  Over the levels 3.5 to 4, `r < 0.1` holds up to height 29.5 or 30.
+* The factor is not constant: at level 4, `max |ε|` up to heights 5, 10, 14, 20, 30 is `5.8·10⁻⁴`, `4.0·10⁻³`,
+  `8.6·10⁻³`, `1.9·10⁻²`, `5.2·10⁻²`; over levels 3.5 to 4 the value up to height 30 is between `0.026` and `0.141`.
+* Under 1 is not close: at the levels that have only just stopped failing, `r` at height 30 is `0.69` (level 2.75) and
+  `0.51` (level 3).
+
+What it does not say. It is computed with `ζ` itself, on a grid, off the critical line, at levels up to 4 and heights
+up to 30. The door needs the inequality at every height at some level; every level below 2.64 fails at a zero it does
+not carry, and the levels above were not followed past the third zero. Nothing here bounds `ε` without knowing the
+zeros: a bound on `|ε|` at a level is what the pointwise door would need in place of the `L²` distance, and no
+statement of the record gives one.
 
 ## 4. What in the thesis does not bear on RH
 
@@ -682,6 +714,7 @@ found level-specific (item (ix)).
 * `compute/INDEX.md` and `dag/triage/` were not searched for earlier runs of these ideas.
 * No comparison door by door with `dag/ROUTES.md` §2.
 * §3.4: Fact 6.4 and Fact 6.2 are stated, not proved. §3.6: the distance is measured on levels 1.5 to 4 only; ground
-  states beyond level 4 are not computed.
+  states beyond level 4 are not computed. §3.8: the grid stops at height 30, below the fourth zero; the reach of the
+  levels from 2.64 up is not measured.
 * §3: the paper's reference list, the rest of `Boost.lean` and
   `LorentzGap.lean`, and `ym_gap/YM/Pert/Rigid/` were not read; the PDF Tom added is untracked and has no literature note.

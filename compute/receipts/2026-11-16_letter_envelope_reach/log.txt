@@ -1,0 +1,61 @@
+== controls Mon Nov 16 19:39:23 EST 2026
+{
+ "C1_resid": "4.5944e-50",
+ "C1_pass": true,
+ "C2_rel": "2.34e-47",
+ "C2_pass": true,
+ "C3_rel": "1.1586e-5",
+ "C3_detail": {
+  "0.75": {
+   "rel_with_tail": "1.1586e-5",
+   "rel_window_only": "0.0014029"
+  },
+  "(0.75+5j)": {
+   "rel_with_tail": "2.376e-6",
+   "rel_window_only": "0.0020583"
+  }
+ },
+ "C3_pass": true,
+ "C4_abs": "0.0",
+ "C4_pass": true,
+ "C5": {
+  "3.0000": {
+   "reach_J64": 30.0,
+   "reach_J80": 30.0
+  },
+  "4.0000": {
+   "reach_J64": 30.0,
+   "reach_J80": 30.0
+  }
+ },
+ "C5_pass": true
+}
+== run Mon Nov 16 19:43:11 EST 2026
+run 1/201 x=1.5625 reach1(0.75)=14.25 11s
+run 21/201 x=1.7500 reach1(0.75)=14.0 22s
+run 41/201 x=1.9750 reach1(0.75)=21.25 42s
+run 61/201 x=2.2625 reach1(0.75)=21.0 65s
+run 81/201 x=2.4750 reach1(0.75)=25.0 81s
+run 101/201 x=2.7375 reach1(0.75)=30.0 101s
+run 121/201 x=3.0000 reach1(0.75)=30.0 123s
+run 141/201 x=3.2500 reach1(0.75)=30.0 138s
+run 161/201 x=3.5000 reach1(0.75)=30.0 162s
+run 181/201 x=3.7500 reach1(0.75)=30.0 186s
+run 201/201 x=4.0000 reach1(0.75)=30.0 201s
+run done: 201 levels, 201s
+== done Mon Nov 16 19:46:32 EST 2026
+== analyze Mon Nov 16 19:50:50 EST 2026
+{
+ "verdict": "positive",
+ "HR": true,
+ "HG": true,
+ "RR": false,
+ "controls": true,
+ "levels": 201,
+ "levels_hi": 41,
+ "levels_lo": 41,
+ "reach1_075_min_hi": 30.0,
+ "reach1_075_median_hi": 30.0,
+ "reach1_075_median_lo": 30.0,
+ "reach1_075_at_4": 30.0
+}
