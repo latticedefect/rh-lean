@@ -47,3 +47,4 @@ All five ran as one shell command with stdout and stderr to `log.txt`.
 - Control C2 is asserted by the script at the start of every stage (`check_chi5`); the `0` in the controls line records
   that it did not stop the run.
 - The second eigenvalue stays above `0.72` on the whole range: the lowest one is alone near zero.
+- Found afterwards (2026-11-17): this run repeats earlier ones that its disclosure did not open. `2026-11-07_golden_arch_ground` computed the archimedean minimum at levels 2, 3, 4 (`0.54703, 0.08250, −0.15433`, `J = 60`; golden margin `2.703, 1.774, 1.301`), `2026-11-07_golden_comb` the golden minimum at the integer levels 3 to 11, and `2026-11-07_golden_split` at 10 to 21 (`J = 80`). The values agree with this run's to the basis size. The three receipts have empty question fields in `compute/INDEX.md`; the search before registration did not open them.

@@ -809,7 +809,25 @@ relative `1.1·10⁻⁵` at 5 rising to `6.8·10⁻⁴` at 12, so every level is
 The second eigenvalue stays between `2.55` and `0.72`: one direction carries the whole loss. The same code with the
 weights of `ζ` returns the stored `breathing_ladder` values at 3 and 4 in every digit. For comparison (stored, same
 basis): `ζ`'s lowest value is `9.5·10⁻⁴` at 3 and `9.9·10⁻⁸` at 4; `ℚ(i)`'s is `0.0216` at 8 and `1.7·10⁻⁴` at 12. Not
-shown: `PFLevelG x` at any level; anything above 12 (the terms at 16, 19, 25, 29, 31 enter next).
+shown: `PFLevelG x` at any level.
+
+**Found afterwards (2026-11-17, while preparing the level-4 certificate search): both measurements repeat earlier runs,
+and the form was already sealed.** The lookups before `GoldenChain.lean`, `golden_low_levels` and `golden_ladder` missed
+them: the three receipts have empty question fields in `compute/INDEX.md`, and `golden_ladder`'s disclosure listed them
+by folder name without opening them. What exists: `intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean`, sealed whole as
+`Vendor/Whole/Nov07/GoldenRH.lean` (`RH.ZQSwitch.GoldenRH`: `goldenWeight`, `goldenComb`, `goldenWeilForm`,
+`goldenComb_eq_zero` for every level `≤ 4`, `goldenWeilForm_le_four`), and its notes; `2026-11-07_golden_arch_ground`
+(the archimedean minimum at levels 2, 3, 4: golden margin `2.703, 1.774, 1.301`), `2026-11-07_golden_comb` (integer
+levels 3 to 11: `1.774, 1.301, 0.7555, 0.3076, 0.1106, 0.0360, 0.0119, 0.00322, 0.000875`, positive),
+`2026-11-07_golden_split` (integer levels 10 to 21, `J = 80`: positive throughout, `3.006·10⁻⁴` at 12, `1.1·10⁻⁸` at 21,
+falling about `3.3×` per level; its registered question, whether split primes pull the minimum down harder, was
+negative). The values of this section's two runs agree with them to the basis size (`J = 60` there, `J = 64` here; at 12,
+`J = 80` in both: `3.0063·10⁻⁴`). What the two new runs add: the fine grids (160 levels below 4, steps of `0.05` from 4
+to 12), the second eigenvalue, and the cross-check through a second code path. What is new in `GoldenChain.lean`
+stands: the levels up to 2, the non-vanishing of `L(t, χ₅)` at real `t`, the far pairing, the criterion and the doors.
+Its `weilFormG` and the sealed `goldenWeilForm` are two definitions of the same form (the sealed one has the integrand
+`ĝ²(2k + log 5)` under one integral and the weight `Λ(n)(1 + χ₅(n))` in one comb); no Lean statement here identifies
+them yet. Measured above 12: levels 13 to 21, by `golden_split`.
 
 ## 5. The paper in Lean: what is converted, what is not
 

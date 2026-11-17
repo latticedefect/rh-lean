@@ -37,3 +37,4 @@ All four ran as one shell command with stdout and stderr to `log.txt`.
 - Control C5 reads `|Δμ| = 0`: the eigenvalues are stored to 40 significant digits, and the `dps = 100` and `dps = 70`
   values agree in every stored digit.
 - The level `x = 4.0000` is in `ladder.jsonl` and reported with no verdict (the Lean identity is for `x < 4`).
+- Found afterwards (2026-11-17): this run repeats earlier ones that its disclosure did not open. `2026-11-07_golden_arch_ground` computed the archimedean minimum at levels 2, 3, 4 (`0.54703, 0.08250, −0.15433`, `J = 60`; golden margin `2.703, 1.774, 1.301`), `2026-11-07_golden_comb` the golden minimum at the integer levels 3 to 11, and `2026-11-07_golden_split` at 10 to 21 (`J = 80`). The values agree with this run's to the basis size. The three receipts have empty question fields in `compute/INDEX.md`; the search before registration did not open them.
