@@ -37,3 +37,15 @@
 'RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RH.Bootstrap.GoldenChain.weilFormG_eq_of_poleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.weilFormG_le_of_poleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.pfG_far_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.golden_ne_zero_of_pfLevelG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.weilCriterionG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.goldenRH_of_pfLevelG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

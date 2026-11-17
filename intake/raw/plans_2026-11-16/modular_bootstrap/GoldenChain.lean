@@ -15,6 +15,7 @@ import Theorems.Thm_RH_Thesis_Base_plancherel_window
 import Vendor.Whole.Nov16.ChiGen
 import Vendor.Whole.Nov16.GenDoor
 import Vendor.Whole.Nov15.GoldenDoor
+import Vendor.Whole.Nov16.ECriterion
 import Definitions.Def_RH_Golden_Chi5
 import Theorems.Thm_RH_Golden_chi5_ne_one
 import Theorems.Thm_RH_Thesis_Xi_xi_zero_iff
@@ -552,6 +553,277 @@ theorem riemannHypothesis_of_oneSided_golden_reader
 
 end OneSided
 
+/-! ## The far pairing of the golden form, and the field's Weil criterion -/
+
+section Criterion
+
+open Set Filter Topology RH.CrossPairing RH.LevinsonStep RH.OneSided RH.ChiGen
+
+/-- On an even window of zero pole moment, `weilFormG x g = 2 weilForm x g + 2 (primeComb x g − primeCombChi5 x g)
++ log 5 · ∫ g²`. The character is even, so the two archimedean kernels differ by the constant `log 5` and the relation
+is an equality; positivity of the golden form then bounds `ζ`'s form and the two prime combs from one side. -/
+theorem weilFormG_eq_of_poleFree {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) :
+    weilFormG x g = 2 * weilForm x g + 2 * (primeComb x g - primeCombChi5 x g)
+      + Real.log 5 * ∫ w, g w ^ 2 := by
+  have hW : weilForm x g
+      = (1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ) - 2 * primeComb x g := by
+    unfold weilForm
+    rw [hM]
+    ring
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  have e : (1 / Real.pi) * ((∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
+        + Real.log 5 * (Real.pi * ∫ w, g w ^ 2))
+      = (1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
+        + Real.log 5 * ∫ w, g w ^ 2 := by
+    field_simp
+  unfold weilFormG weilFormChi5
+  rw [arch_chi5_split hg, RH.Thesis.Base.plancherel_window hg, e]
+  linarith [hW]
+
+/-- The same relation as an inequality, the form the far pairing uses. -/
+theorem weilFormG_le_of_poleFree {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) :
+    weilFormG x g ≤ 2 * weilForm x g + 2 * (primeComb x g - primeCombChi5 x g)
+      + Real.log 5 * ∫ w, g w ^ 2 :=
+  le_of_eq (weilFormG_eq_of_poleFree hg hM)
+
+/-- The far pairing of the golden form, one side. If the golden form is nonnegative on every even window of zero pole
+moment, then for a piece `φ` on `[0, a]` with pole-free piece `p = φ″ − φ/4`, the weight `kap` of the pair
+`(p(a − ·), p)` and `w = e^{2a+2δ}`, there is a constant `C` with
+`−x^(-1/2) · (dilAvgP kap w x + dilAvgGen chi5v kap w x) ≤ C` for all `x ≥ 1`. This is the one-sided bound on the
+reader `ψ(x) − x + ψ(x, χ₅)` that the door for `ζ · L(·, χ₅)` asks for. -/
+theorem pfG_far_bound (hpos : ∀ x : ℝ, 1 < x → PFLevelG x) {a δ : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ)
+    (ha : 0 < a) (hδ : 0 < δ) (hlen : a + a + 2 * δ < Real.log 2) :
+    ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →
+      -(x ^ (-(1 / 2 : ℝ)) *
+          (dilAvgP (kap (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ))
+              (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ))) (a + δ))
+              (Real.exp (a + a + 2 * δ)) x
+            + dilAvgGen chi5v (kap (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ))
+              (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ))) (a + δ))
+              (Real.exp (a + a + 2 * δ)) x)) ≤ C := by
+  have hp := isBump_polePiece hφ
+  have hr := isBump_reflect hp
+  set X : ℝ → ℝ := crossCorr (fun w => polePiece φ (a - w)) (polePiece φ) with hXdef
+  set X' : ℝ → ℝ := crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ)) with hX'def
+  have hv1 : ContDiff ℝ 1 (polePiece φ) := hp.smooth.of_le (by exact_mod_cast le_top)
+  have hdv := isBump_deriv hp
+  have hXd : ∀ r : ℝ, HasDerivAt X (X' r) r := fun r =>
+    hasDerivAt_crossCorr hr.continuous hr.hasCompactSupport hv1 hp.hasCompactSupport r
+  have hXc : Continuous X := continuous_crossCorr hr.continuous hr.hasCompactSupport hv1 hp.hasCompactSupport
+  have hX'c : Continuous X' :=
+    continuous_crossCorr_deriv hr.continuous hr.hasCompactSupport (contDiff_one_deriv_of_smooth hp.smooth)
+      hp.hasCompactSupport
+  have hXl : ∀ r : ℝ, r < -a → X r = 0 := fun r hr' => crossCorr_zero_left hr hp hr'
+  have hXr : ∀ r : ℝ, a < r → X r = 0 := fun r hr' => crossCorr_zero_right hr hp hr'
+  have hX'l : ∀ r : ℝ, r < -a → X' r = 0 := fun r hr' => crossCorr_zero_left hr hdv hr'
+  have hz : ∀ r : ℝ, r ≤ -(a + δ) → X r = 0 ∧ X' r = 0 := fun r hr' =>
+    ⟨hXl r (by linarith), hX'l r (by linarith)⟩
+  have hcs : HasCompactSupport X :=
+    HasCompactSupport.intro (isCompact_Icc (a := -a) (b := a)) (fun r hr' => by
+      rw [Set.mem_Icc, not_and_or, not_le, not_le] at hr'
+      rcases hr' with h | h
+      · exact hXl r h
+      · exact hXr r h)
+  obtain ⟨Mx, hMx⟩ := hXc.bounded_above_of_compact_support hcs
+  have hM : ∀ r : ℝ, |X r| ≤ Mx := fun r => by simpa using hMx r
+  refine ⟨(weilS (fun w => polePiece φ (a - w)) + weilS (polePiece φ))
+      + 2 * (Mx / (1 - Real.exp (-δ)) * (a + a + 3 * δ / 2))
+      + Real.log 5 / 2 * (autocorr (fun w => polePiece φ (a - w)) 0 + autocorr (polePiece φ) 0),
+    fun x hx => ?_⟩
+  have hx0 : (0 : ℝ) < x := by linarith
+  have hlx : 0 ≤ Real.log x := Real.log_nonneg hx
+  obtain ⟨S, hS⟩ : ∃ S : ℝ, S = Real.log x + (a + δ) := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w : ℝ, w = Real.exp (a + a + 2 * δ) := ⟨_, rfl⟩
+  rw [← hw]
+  have hSa : a < S := by rw [hS]; linarith
+  have hw1 : 1 < w := by rw [hw, ← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith)
+  have hw0 : 0 < w := by linarith
+  have hD0 : 0 < w * x := mul_pos hw0 hx0
+  have h1D : 1 ≤ w * x := by nlinarith
+  have hlogD : Real.log (w * x) = S + a + δ := by
+    rw [Real.log_mul hw0.ne' hx0.ne', hw, Real.log_exp, hS]
+    ring
+  have hexpB : Real.exp (S + a + δ) = w * x := by rw [← hlogD, Real.exp_log hD0]
+  have hlvlD : Real.exp (S + a) ≤ w * x := by
+    rw [← hexpB]
+    exact Real.exp_le_exp.mpr (by linarith)
+  have hlvl1 : 1 < Real.exp (S + a) := by
+    rw [← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (by linarith)
+  have ha2 : a < Real.log 2 := by linarith
+  -- positivity at the mirror window, and the bound against the form of `ℚ`
+  have hwin := isWindow_mirrorWin hp ha hSa
+  have hpm := poleMoment_mirrorWin hφ ha hSa
+  have h0 : 0 ≤ weilFormG (Real.exp (S + a)) (mirrorWin a S (polePiece φ)) := hpos _ hlvl1 _ hwin hpm
+  have hU := weilFormG_le_of_poleFree hwin hpm
+  rw [integral_sq_eq_autocorr, autocorr_mirrorWin_zero hp ha hSa] at hU
+  -- the form of `ℚ` on the mirror window
+  have hsh : weilS (mirrorWin a S (polePiece φ))
+      = weilS (fun w => polePiece φ (a - w) + shift S (polePiece φ) w) :=
+    weilS_shift (isBump_twoPiece hp ha hSa) _
+  have hsp := weilS_shift hp S
+  have hSB : weilSB (fun w => polePiece φ (a - w)) (shift S (polePiece φ))
+      = (weilS (fun w => polePiece φ (a - w) + shift S (polePiece φ) w)
+          - weilS (fun w => polePiece φ (a - w)) - weilS (shift S (polePiece φ))) / 2 := rfl
+  have hWF := weilS_eq_weilForm (Real.exp_pos (S + a)) hwin
+  have hfar := weilSB_far_eq hr hp ha ha hδ hx
+  rw [← hS, ← hw] at hfar
+  have hτ := abs_le.mp (abs_tau_le (a := a) (b := a) (X := X) hδ (by linarith) hM hx S)
+  -- the two prime combs
+  have hc1 := comb_mirrorWin (fun _ => (1 : ℝ)) hp ha ha2 hSa hlvlD
+  simp only [mul_one] at hc1
+  have hpc : primeComb (Real.exp (S + a)) (mirrorWin a S (polePiece φ))
+      = ∑ k ∈ Finset.Icc 1 ⌊w * x⌋₊, Fk X S k * Λ k := hc1
+  have hpcχ : primeCombChi5 (Real.exp (S + a)) (mirrorWin a S (polePiece φ))
+      = ∑ k ∈ Finset.Icc 1 ⌊w * x⌋₊, Fk X S k * (Λ k * chi5v k) :=
+    comb_mirrorWin chi5v hp ha ha2 hSa hlvlD
+  -- Abel summation and the change of variable
+  have hFkD : Fk X S (w * x) = 0 := by
+    unfold Fk
+    rw [hlogD, hXr _ (by linarith), mul_zero]
+  have hFk1 : Fk X S 1 = 0 := by
+    unfold Fk
+    rw [Real.log_one, zero_sub, hXl _ (by linarith), mul_zero]
+  have hdF : ∀ t ∈ Icc (1 : ℝ) (w * x), HasDerivAt (Fk X S) (Fk' X X' S t) t :=
+    fun t ht => hasDerivAt_Fk hXd S (lt_of_lt_of_le one_pos ht.1)
+  have hcF : ContinuousOn (Fk' X X' S) (Icc (1 : ℝ) (w * x)) :=
+    (continuousOn_Fk' hXc hX'c S).mono (fun t ht => lt_of_lt_of_le one_pos ht.1)
+  have hbridge := sum_vonMangoldt_sub_integral_of_hasDerivAt (Fk X S) (Fk' X X' S) h1D hdF hcF
+    (measurable_Fk' hXc hX'c S) hFk1 hFkD
+  have hbridgeχ : ∑ k ∈ Finset.Icc 1 ⌊w * x⌋₊, Fk X S k * (Λ k * chi5v k)
+      = -∫ t in (1 : ℝ)..(w * x), psiGen chi5v t * Fk' X X' S t :=
+    sum_weight_eq_neg_integral (fun k => Λ k * chi5v k) (by simp) (Fk X S) (Fk' X X' S) h1D hdF hcF hFkD
+  have hcv := integral_errP_Fk'_eq hXc hX'c (c := a + δ) (w := w) hx hw1 hz
+  have hcvχ := integral_gen_Fk'_eq (psiGen chi5v) (measurable_psiGen chi5v)
+    (fun t ht => (abs_psiGen_le chi5v abs_chi5v_le ht).trans (le_add_of_nonneg_right zero_le_one)) hXc hX'c
+    (c := a + δ) (w := w) hx hw1 hz
+  rw [← hS] at hcv hcvχ
+  have hdχ : dilAvgGen chi5v (kap X X' (a + δ)) w x = ∫ U in (1 : ℝ)..w, psiGen chi5v (x * U) * kap X X' (a + δ) U := rfl
+  rw [← hdχ] at hcvχ
+  have hpole := integral_pole_eq hXc S (S + a + δ)
+  rw [hexpB, integral_pole_mirror_eq_zero hφ hSa (by linarith)] at hpole
+  linarith [hτ.1, hτ.2]
+
+/-- Positivity of the golden form at every level gives `ζ(s) · L(s, χ₅) ≠ 0` for `Re s > ½`. The far pairing on the
+mirror window of a short pole-free piece gives one side of the reader, the one-sided door gives non-vanishing wherever
+the pair's multiplier is not zero, and the multiplier is not zero for `s ≠ 0, 1`. -/
+theorem golden_ne_zero_of_pfLevelG (hpos : ∀ x : ℝ, 1 < x → PFLevelG x) (s : ℂ) (hs : 1 / 2 < s.re) :
+    riemannZeta s * DirichletCharacter.LFunction RH.Golden.chi5 s ≠ 0 := by
+  by_cases hs1 : s = 1
+  · rw [hs1]
+    exact mul_ne_zero riemannZeta_one_ne_zero (DirichletCharacter.LFunction_apply_one_ne_zero RH.Golden.chi5_ne_one)
+  have hden : 0 < |s.im| + 1 := by positivity
+  have ha : 0 < min (1 / 8 : ℝ) (1 / (|s.im| + 1)) := lt_min (by norm_num) (by positivity)
+  obtain ⟨a, haeq⟩ : ∃ a : ℝ, a = min (1 / 8 : ℝ) (1 / (|s.im| + 1)) := ⟨_, rfl⟩
+  rw [← haeq] at ha
+  have ha8 : a ≤ 1 / 8 := haeq ▸ min_le_left _ _
+  have ha1 : a ≤ 1 / (|s.im| + 1) := haeq ▸ min_le_right _ _
+  have haim : a * |s.im| ≤ 1 := by
+    have h1 : a * |s.im| ≤ 1 / (|s.im| + 1) * |s.im| := mul_le_mul_of_nonneg_right ha1 (abs_nonneg _)
+    have h2 : 1 / (|s.im| + 1) * |s.im| ≤ 1 := by
+      rw [div_mul_eq_mul_div, one_mul, div_le_one hden]
+      linarith
+    linarith
+  obtain ⟨φ, hφ, hnn, hmid⟩ := exists_nonneg_bump ha
+  have hp := isBump_polePiece hφ
+  have hr := isBump_reflect hp
+  have hlen : a + a + 2 * (1 / 8 : ℝ) < Real.log 2 := by
+    have := Real.log_two_gt_d9
+    linarith
+  have he : 0 < (s.re - 1 / 2) / 2 := by linarith
+  have hs0 : s ≠ 0 := by
+    intro h
+    rw [h, Complex.zero_re] at hs
+    linarith
+  have hv1 : ContDiff ℝ 1 (polePiece φ) := hp.smooth.of_le (by exact_mod_cast le_top)
+  have hXc : Continuous (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ)) :=
+    continuous_crossCorr hr.continuous hr.hasCompactSupport hv1 hp.hasCompactSupport
+  have hX'c : Continuous (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ))) :=
+    continuous_crossCorr_deriv hr.continuous hr.hasCompactSupport (contDiff_one_deriv_of_smooth hp.smooth)
+      hp.hasCompactSupport
+  have hL0 : 0 < a + a + 2 * (1 / 8 : ℝ) := by linarith
+  have hw1 : 1 < Real.exp (a + a + 2 * (1 / 8 : ℝ)) := Real.one_lt_exp_iff.mpr hL0
+  have hw2 : Real.exp (a + a + 2 * (1 / 8 : ℝ)) < 2 := by
+    calc Real.exp (a + a + 2 * (1 / 8 : ℝ)) < Real.exp (Real.log 2) := Real.exp_lt_exp.mpr hlen
+      _ = 2 := Real.exp_log (by norm_num)
+  obtain ⟨C, hC⟩ := pfG_far_bound hpos hφ ha (by norm_num : (0 : ℝ) < 1 / 8) hlen
+  refine zeta_mul_L_chi5_ne_zero_of_oneSided
+    (kap (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ))
+      (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ))) (a + 1 / 8))
+    (continuous_kap hXc hX'c _) (Real.exp (a + a + 2 * (1 / 8 : ℝ))) hw1 hw2 (-1) (Or.inr rfl)
+    ((s.re - 1 / 2) / 2) he ⟨max C 0, 1, fun x hx => ?_⟩ s (by linarith) ?_
+  · -- one side of the reader, from `pfG_far_bound`
+    set P := dilAvgP (kap (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ))
+      (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ))) (a + 1 / 8))
+      (Real.exp (a + a + 2 * (1 / 8 : ℝ))) x with hP
+    set Q := dilAvgGen chi5v (kap (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ))
+      (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ))) (a + 1 / 8))
+      (Real.exp (a + a + 2 * (1 / 8 : ℝ))) x with hQ
+    have h := hC x hx
+    have hx0 : (0 : ℝ) < x := by linarith
+    have hxp : 0 < x ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hx0 _
+    have hprod : x ^ (1 / 2 : ℝ) * x ^ (-(1 / 2 : ℝ)) = 1 := by
+      rw [← Real.rpow_add hx0]
+      norm_num
+    have key : -1 * (P + Q) = x ^ (1 / 2 : ℝ) * (-(x ^ (-(1 / 2 : ℝ)) * (P + Q))) := by
+      linear_combination (P + Q) * hprod
+    calc -1 * (P + Q) = x ^ (1 / 2 : ℝ) * (-(x ^ (-(1 / 2 : ℝ)) * (P + Q))) := key
+      _ ≤ x ^ (1 / 2 : ℝ) * max C 0 := mul_le_mul_of_nonneg_left (h.trans (le_max_left _ _)) hxp.le
+      _ ≤ x ^ (1 / 2 + (s.re - 1 / 2) / 2) * max C 0 :=
+          mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le hx (by linarith)) (le_max_right _ _)
+      _ = max C 0 * x ^ (1 / 2 + (s.re - 1 / 2) / 2) := mul_comm _ _
+  · -- the multiplier of a pole-free piece and its mirror image
+    have hX : ∀ r, HasDerivAt (crossCorr (fun w => polePiece φ (a - w)) (polePiece φ))
+        (crossCorr (fun w => polePiece φ (a - w)) (deriv (polePiece φ)) r) r :=
+      hasDerivAt_crossCorr hr.continuous hr.hasCompactSupport hv1 hp.hasCompactSupport
+    rw [dilMult_kap_eq hXc hX'c hX (a + 1 / 8) (by linarith) (crossCorr_zero_left hr hp (by linarith))
+        (crossCorr_zero_right hr hp (by linarith)) s,
+      integral_cexp_shift_eq_lap (X := crossCorr (fun w => polePiece φ (a - w)) (polePiece φ)) (c := a + 1 / 8)
+        (L := a + a + 2 * (1 / 8)) (fun r hr' => crossCorr_zero_left hr hp (by linarith))
+        (fun r hr' => crossCorr_zero_right hr hp (by linarith)) (s - 1 / 2),
+      lap_crossCorr hr hp, lap_reflect, neg_neg, lap_polePiece hφ]
+    have hq : (s - 1 / 2) ^ 2 - 1 / 4 ≠ 0 := by
+      have e : (s - 1 / 2) ^ 2 - 1 / 4 = s * (s - 1) := by ring
+      rw [e]
+      exact mul_ne_zero hs0 (sub_ne_zero.mpr hs1)
+    have hmid0 : φ (a / 2) ≠ 0 := by
+      rw [hmid]
+      exact one_ne_zero
+    have him : (s - 1 / 2).im = s.im := by simp
+    have hlap : lap φ (s - 1 / 2) ≠ 0 := lap_ne_zero hφ hnn hmid0 (s - 1 / 2) (by rw [him]; exact haim)
+    exact mul_ne_zero (neg_ne_zero.mpr hs0) (mul_ne_zero (Complex.exp_ne_zero _)
+      (mul_ne_zero (mul_ne_zero (Complex.exp_ne_zero _) (mul_ne_zero hq hlap)) (mul_ne_zero hq hlap)))
+
+/-- The Weil criterion of the golden field: for every zero `ρ` of `ξ` off the critical line there are a level `x > 1`
+and an even window `G` at level `x` with zero pole moment and `weilFormG x G < 0`. By contraposition from
+`golden_ne_zero_of_pfLevelG`; with it the golden door's only input is the levels. -/
+theorem weilCriterionG : WeilCriterionG := by
+  intro ρ hξ hσ _
+  by_contra hne
+  have hpos : ∀ x : ℝ, 1 < x → PFLevelG x := by
+    intro x hx g hg hp
+    by_contra hlt
+    exact hne ⟨x, hx, g, hg, hp, not_le.mp hlt⟩
+  have hleaf : RH.Hub.Leaf := fun s hs => left_ne_zero_of_mul (golden_ne_zero_of_pfLevelG hpos s hs)
+  exact hσ (RH.Hub.leaf_iff_thesisRH.mp hleaf ρ ((RH.Thesis.Xi.xi_zero_iff ρ).mp hξ))
+
+/-- `PFLevelG` at every level `x > 1` gives the golden closure: `ζ(s) · L(s, χ₅) ≠ 0` for `Re s > ½`. -/
+theorem goldenRH_of_pfLevelG (hPF : ∀ x : ℝ, 1 < x → PFLevelG x) : RH.Golden.GoldenRH :=
+  fun s hs => golden_ne_zero_of_pfLevelG hPF s hs
+
+/-- The golden door with its criterion discharged: `PFLevelG` at every level `x > 1` gives Mathlib's
+`RiemannHypothesis`. -/
+theorem riemannHypothesis_of_pfLevelG_levels (hPF : ∀ x : ℝ, 1 < x → PFLevelG x) : _root_.RiemannHypothesis :=
+  riemannHypothesis_of_pfLevelG weilCriterionG hPF
+
+/-- The same from level 3: the levels up to 2 hold, so `PFLevelG n` at every integer `n ≥ 3` gives Mathlib's
+`RiemannHypothesis`. The route's open input is the levels alone. -/
+theorem riemannHypothesis_of_pfLevelG_ge_three_levels (hPF : ∀ n : ℕ, 3 ≤ n → PFLevelG n) :
+    _root_.RiemannHypothesis :=
+  riemannHypothesis_of_pfLevelG_ge_three weilCriterionG hPF
+
+end Criterion
+
 end RH.Bootstrap.GoldenChain
 #print axioms RH.Bootstrap.GoldenChain.chi5v_small
 #print axioms RH.Bootstrap.GoldenChain.primeCombChi5_eq_of_le
@@ -586,3 +858,11 @@ end RH.Bootstrap.GoldenChain
 #print axioms RH.Bootstrap.GoldenChain.LFunction_chi5_ne_zero_of_real
 #print axioms RH.Bootstrap.GoldenChain.zeta_mul_L_chi5_ne_zero_of_oneSided
 #print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader
+#print axioms RH.Bootstrap.GoldenChain.weilFormG_eq_of_poleFree
+#print axioms RH.Bootstrap.GoldenChain.weilFormG_le_of_poleFree
+#print axioms RH.Bootstrap.GoldenChain.pfG_far_bound
+#print axioms RH.Bootstrap.GoldenChain.golden_ne_zero_of_pfLevelG
+#print axioms RH.Bootstrap.GoldenChain.weilCriterionG
+#print axioms RH.Bootstrap.GoldenChain.goldenRH_of_pfLevelG
+#print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_levels
+#print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three_levels

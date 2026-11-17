@@ -24,7 +24,8 @@ Three things are in this folder:
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
   photon-free positivity (monotone in `ĝ²`, the translation bound, null windows spread), and the test that rules a far
   completion out (§4i).
-* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 8 definitions, 33 theorems and lemmas, four doors: the level chain of
+* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 8 definitions, 41 theorems and lemmas, seven doors, the
+  field's Weil criterion proved: the level chain of
   the form of `ℚ(√5)` (which primes enter, the form below level 4, the levels up to 2, the door given the field's
   criterion) (§4j).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
@@ -723,7 +724,7 @@ Tom (after §4h part 7): "Yes, build it" (the level chain of `ℚ(√5)`, the co
 cubic and z4 is hexagonal" (the second and fourth shells of the watcher's fcc picture: 6 points and 12 points; under the
 flip of the prime-2 hole they land at `(√2 − 1)²/2` and `−½`, §4h part 5).
 
-`GoldenChain.lean`: 8 definitions, 33 theorems and lemmas, `lake env lean` exit 0, standard axioms, on sealed statements
+`GoldenChain.lean`: 8 definitions, 41 theorems and lemmas, `lake env lean` exit 0, standard axioms, on sealed statements
 (`weilForm_eq_of_le`, `autocorr_eq_zero_of_far`, `integrable_cosTransform_sq`, `integrableOn_sq_arch`,
 `photonFree_le_two`, `primeComb_eq_zero_of_le_two`, `xi_zero_iff`, `xiZero_im_ne_zero`, `thesisRH_iff_rh`). Two doors.
 
@@ -767,14 +768,22 @@ gives `ζ(s) L(s, χ₅) ≠ 0`) and `riemannHypothesis_of_oneSided_golden_reade
 `RH.GoldenResidue.riemannHypothesis_of_oneSided_golden` with its hypothesis on real points discharged: its input is
 now the one-sided bound alone).
 
-**Open inputs of the doors.**
-1. `WeilCriterionG`. Not proved; of its two inputs on the `ℚ(i)` pattern, (a) below is now proved. On the `ℚ(i)` pattern it needs (a) `L(t, χ₅) ≠ 0` at real `t > ½`: `ChiGen`'s
-   argument asks for nonnegative partial sums of the character, and `χ₅`'s are `1, 0, −1, 0, 0` (not nonnegative; the
-   sums of the partial sums `1, 1, 0, 0, 0` are, which would need a second summation by parts, not in Lean here); (b) the
-   far pairing of the golden form (the counterpart of `pfK_far_bound`).
-2. `PFLevelG n` for every integer `n ≥ 3`. The first open stretch is `2 < x < 4`, where the statement is positivity of
-   `∫ĝ² (k + ½ log 5)` on windows of zero pole moment of half-length up to `log 2`: no primes in it. Then the terms
-   enter at 4 (`2 log 2`, from the norm of 2), 5 (`log 5`), 9, 11 (twice), 16, …
+**The criterion, proved: `weilCriterionG`.** The far pairing and the assembly are the sealed `ℚ(√−3)` proofs
+(`EFarPairing.pfE_far_bound`, `ECriterion.leta0_ne_zero_of_pfLevelE`, read whole) with `χ₅` in place of `χ₋₃`; the
+general lemmas of `KFarPairing` take the character as a parameter and were not read beyond the statement of
+`comb_mirrorWin`. **[Lean]** `weilFormG_eq_of_poleFree`: on an even window of zero pole moment
+`weilFormG = 2 weilForm + 2 (primeComb − primeCombChi5) + log 5 · ∫g²`, an equality here (the character is even, the two
+archimedean kernels differ by `log 5`; for `χ₋₃` it is an inequality with `π + log 3`); `pfG_far_bound` (positivity of
+the golden form on even windows of zero pole moment bounds one side of the dilation average of
+`ψ(x) − x + ψ(x, χ₅)` by `C x^{1/2}`); `golden_ne_zero_of_pfLevelG` (`PFLevelG` at every level gives
+`ζ(s) L(s, χ₅) ≠ 0` for `Re s > ½`); **`weilCriterionG`**; `goldenRH_of_pfLevelG`. Doors:
+`riemannHypothesis_of_pfLevelG_levels` (every level `x > 1`) and **`riemannHypothesis_of_pfLevelG_ge_three_levels`**:
+`PFLevelG n` for every integer `n ≥ 3` gives Mathlib's `RiemannHypothesis`, with no other hypothesis. Since the
+criterion is proved for this file's `weilFormG`, its definitions are the right ones for the door.
+
+**Open input of the doors.** `PFLevelG n` for every integer `n ≥ 3`, alone. The first stretch is `2 < x < 4`, where the
+statement is positivity of `∫ĝ² (k + ½ log 5)` on windows of zero pole moment of half-length up to `log 2`: no primes in
+it (measured below). Then the terms enter at 4 (`2 log 2`, from the norm of 2), 5 (`log 5`), 9, 11 (twice), 16, …
 The input is `GoldenRH`-strength (RH and the same for `L(·, χ₅)`), stronger than RH; what the chain changes is which
 primes its low levels contain.
 
