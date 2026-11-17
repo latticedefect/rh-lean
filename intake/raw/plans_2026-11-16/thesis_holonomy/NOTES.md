@@ -535,7 +535,8 @@ What is still open, exactly.
 1. Fact 6.4 (`ConvergesOnSubstrips` for the letter's transforms): stated, not proved. No primes; needs the prolate
    functions as objects.
 2. At each level, a simple bottom with even eigenvector and a gap `δ` (the record's H2, H3).
-3. `(η/δ) · λ log λ → 0` for the trial vector `ℰ(h_λ)`: not computed.
+3. `(η/δ) · λ log λ → 0` for the trial vector `ℰ(h_λ)`: not computed (registered 2026-11-17 as
+   `compute/receipts/2026-11-17_trial_energy/`, the form evaluated on the function itself; not run).
 4. The realisation: an inner product space and transform at each level for which the trial vector's transform is the
    letter's approximant and the ground state's transform is the one of Theorem 6.1, with the bound `Mbar`.
 
