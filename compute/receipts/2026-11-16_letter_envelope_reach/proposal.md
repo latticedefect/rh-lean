@@ -76,3 +76,12 @@ occurs and the value of `|ζ(s)|` there.
 * The levels stop at 4. The door needs the inequality at every height, at some level.
 * Beyond the heights where a level resolves the zeros, the two transforms need not be related; the reach is expected to
   be finite at every level.
+
+## Amendment 1 (2026-11-16, before any computation; committed with the generator)
+Control C2 as written cannot reach its tolerance: after `t = λv²` the integrand still has the algebraic factor
+`v^{2s−1}` at `0`, and a Gauss–Legendre rule converges only algebraically on it. Changed, and nothing else:
+* C2 compares the closed form (50 digits) with `λ^s Σ_j a_j/(s + j)`, `a_j` the monomial coefficients of `h_λ(λv)`
+  obtained from the Legendre coefficients at 150 digits; same points, same tolerance `10⁻²⁰`.
+* The reach is reported in units of height on the grid of step `0.25`; a level is a detail level (`ε` stored at every
+  grid point) for `x ∈ {2, 2.5, 3, 3.5, 4}`.
+Generator: `compute/sage/letter_envelope_reach/letter_envelope_reach.py`.
