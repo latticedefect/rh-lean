@@ -11,6 +11,7 @@ import Theorems.Thm_RH_Sections_Ex_eq_archKernel_sub_loopKernel
 import Theorems.Thm_RH_ZQSwitch_MagicMap_flip_decouple
 import Theorems.Thm_RH_Hammer_WeilCohnElkies_pfLevel_of_magicP
 import Theorems.Thm_RH_Stitch_TransferStep_widen_core_iff
+import Theorems.Thm_RH_KerrModeMap_omega_photon
 
 namespace RH.Bootstrap.StepThree
 
@@ -231,6 +232,115 @@ theorem Ex_low_shells {y : ℝ} (h3 : 3 ≤ y) (h5 : y < 5) (τ : ℝ) :
   rw [e2, e3, show ((2:ℝ) + 1) / 2 = 3 / 2 by norm_num, show ((3:ℝ) + 1) / 2 = 2 by norm_num]
   ring
 
+/-! ## The flip tested against the kernel and the zeros
+
+For a Kerr black hole `0 < a < M` put `ρ = a cos θ`.  The term of the kernel is `(r₋ − ρ)/(M − ρ)`; the flip
+`r ↦ 2M − r` applied to `ρ` exchanges the horizons in the numerator and turns `1 − poissonK` into `1 + poissonK`.  The
+denominator vanishes where the two ergosurfaces `M ± √(M² − a² cos²θ)` meet, at the imaginary angle `iy`,
+`y = ½ log(r₊/r₋)`; for the rung of a prime that is the pole `s = 1` of `ζ`, at every prime at once. -/
+
+/-- **The flipped term**: `1 + poissonK(a/r₊, θ) = (r₊ − a cos θ)/(M − a cos θ)`, the outer horizon in the numerator. -/
+theorem kerr_one_add_poisson {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    1 + poissonK (a / RH.KerrComplexTime.rp M a) θ
+      = (RH.KerrComplexTime.rp M a - a * Real.cos θ) / (M - a * Real.cos θ) := by
+  have hc := Real.cos_le_one θ
+  have hden : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  rw [RH.Bootstrap.Kerr.kerr_poisson h ha, eq_div_iff hden.ne', add_mul, one_mul, div_mul_cancel₀ _ hden.ne']
+  unfold RH.KerrComplexTime.rp
+  ring
+
+/-- **The flip exchanges the two horizons in the term**: for `ρ ≠ M`, the term `(r₋ − ρ)/(M − ρ)` taken at the flipped
+radius `r₊ + r₋ − ρ` is `(r₊ − ρ)/(M − ρ)`. -/
+theorem kerr_flip_term {M a ρ : ℝ} (hρ : ρ ≠ M) :
+    (RH.KerrComplexTime.rm M a - (RH.KerrComplexTime.rp M a + RH.KerrComplexTime.rm M a - ρ))
+        / (M - (RH.KerrComplexTime.rp M a + RH.KerrComplexTime.rm M a - ρ))
+      = (RH.KerrComplexTime.rp M a - ρ) / (M - ρ) := by
+  have h1 : M - ρ ≠ 0 := sub_ne_zero.mpr (Ne.symm hρ)
+  have h2 : M - (RH.KerrComplexTime.rp M a + RH.KerrComplexTime.rm M a - ρ) ≠ 0 := by
+    rw [RH.KerrComplexTime.rp_add_rm]
+    intro h
+    apply h1
+    linarith
+  rw [div_eq_div_iff h2 h1, RH.KerrComplexTime.rp_add_rm]
+  unfold RH.KerrComplexTime.rp RH.KerrComplexTime.rm
+  ring
+
+/-- **The flipped term is positive**: `0 < 1 + poissonK`, where the kernel's own term `1 − poissonK` changes sign. -/
+theorem kerr_flipped_term_pos {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    0 < 1 + poissonK (a / RH.KerrComplexTime.rp M a) θ := by
+  have hc := Real.cos_le_one θ
+  have hden : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  have hD := RH.KerrComplexTime.D_pos h ha.le
+  rw [RH.Bootstrap.Kerr.kerr_poisson h ha]
+  have : 0 < RH.KerrComplexTime.D M a / (M - a * Real.cos θ) := div_pos hD hden
+  linarith
+
+/-- **The Poisson kernel times its twist is a square of gaps**: `poissonK(θ) · poissonK(θ + π) = (M² − a²)/(M² − a² cos²θ)`,
+the square of the horizon half-gap `√(M² − a²)` over the half-gap `√(M² − a² cos²θ)` of the two ergosurfaces at `θ`. -/
+theorem kerr_poisson_twist {M a : ℝ} (h : a < M) (ha : 0 < a) (θ : ℝ) :
+    poissonK (a / RH.KerrComplexTime.rp M a) θ * poissonK (a / RH.KerrComplexTime.rp M a) (θ + Real.pi)
+      = (M ^ 2 - a ^ 2) / (M ^ 2 - a ^ 2 * Real.cos θ ^ 2) := by
+  have hc := Real.cos_le_one θ
+  have hc' := Real.neg_one_le_cos θ
+  have h1 : 0 < M - a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc ha.le]
+  have h2 : 0 < M + a * Real.cos θ := by nlinarith [mul_le_mul_of_nonneg_left hc' ha.le]
+  have hD := RH.KerrComplexTime.D_sq h.le ha.le
+  rw [RH.Bootstrap.Kerr.kerr_poisson h ha, RH.Bootstrap.Kerr.kerr_poisson h ha, Real.cos_add_pi,
+    show M - a * -Real.cos θ = M + a * Real.cos θ by ring, div_mul_div_comm,
+    show RH.KerrComplexTime.D M a * RH.KerrComplexTime.D M a = M ^ 2 - a ^ 2 by rw [← hD]; ring,
+    show (M - a * Real.cos θ) * (M + a * Real.cos θ) = M ^ 2 - a ^ 2 * Real.cos θ ^ 2 by ring]
+
+/-- **The touching angle of the rung of a prime**: for `M = (p + 1)/4`, `a = √p/2`, `a · cosh(½ log p) = M`: at the
+imaginary angle `i · ½ log p` the two ergosurfaces meet. -/
+theorem rung_touch {p : ℝ} (hp : 1 < p) :
+    Real.sqrt p / 2 * Real.cosh (Real.log p / 2) = (p + 1) / 4 := by
+  have hpos : 0 < p := by linarith
+  have hsp : 0 < Real.sqrt p := Real.sqrt_pos.mpr hpos
+  have hs : Real.sqrt p ^ 2 = p := Real.sq_sqrt hpos.le
+  have hE : Real.exp (Real.log p / 2) = Real.sqrt p := by
+    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hpos]
+    congr 1
+    ring
+  have hEn : Real.exp (-(Real.log p / 2)) = (Real.sqrt p)⁻¹ := by rw [Real.exp_neg, hE]
+  rw [Real.cosh_eq, hE, hEn]
+  field_simp
+  nlinarith [hs]
+
+/-- **The pole of a prime's term is the touching point**: at `cos θ = cosh(½ log p)` the denominator `M − a cos θ` of the
+term of the prime `p` vanishes and its numerator `r₋ − a cos θ` is `−(p − 1)/4`, minus the horizon half-gap. -/
+theorem euler_pole_at_touch {p : ℝ} (hp : 1 < p) :
+    (p + 1) / 4 - Real.sqrt p / 2 * Real.cosh (Real.log p / 2) = 0 ∧
+      RH.KerrComplexTime.rm ((p + 1) / 4) (Real.sqrt p / 2) - Real.sqrt p / 2 * Real.cosh (Real.log p / 2)
+        = -((p - 1) / 4) := by
+  rw [rung_touch hp, (RH.Bootstrap.Kerr.rung_horizons hp).2]
+  constructor <;> ring
+
+/-- **At the pole of `ζ` every prime is at its touching angle**: the mode of `s = 1` is `ω = −i/2`, so the angle
+`ω · log ℓ` of the prime `ℓ` is `−i · ½ log ℓ`. -/
+theorem touch_is_photon (ℓ : ℝ) :
+    RH.KerrModeMap.omega 1 * (Real.log ℓ : ℂ) = -(Complex.I * ((Real.log ℓ / 2 : ℝ) : ℂ)) := by
+  rw [RH.KerrModeMap.omega_photon]
+  push_cast
+  ring
+
+/-- **The flip is the half-period shift of the strip**: `e^{−2π(b + i/2)} = −e^{−2πb}`.  The flip `r ↦ 2M − r` changes
+the sign of `M − a cos θ`, which at the place 2 is `e^{−2πb}/4`. -/
+theorem flip_is_half_period (b : ℂ) :
+    Complex.exp (-(2 * Real.pi * (b + Complex.I / 2))) = -Complex.exp (-(2 * Real.pi * b)) := by
+  rw [show -(2 * (Real.pi : ℂ) * (b + Complex.I / 2)) = -(2 * Real.pi * b) + -(Real.pi * Complex.I) by ring,
+    Complex.exp_add, Complex.exp_neg ((Real.pi : ℂ) * Complex.I), Complex.exp_pi_mul_I]
+  simp
+
+/-- **The flip is not a symmetry of the zero condition.** A real value in the range `[(√ℓ − 1)², (√ℓ + 1)²]` that the
+zeros must lie in (`RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_kerr_range`) is sent by the flip to its negative,
+which is outside the range. -/
+theorem kerr_range_flip_disjoint {ℓ : ℝ} (hℓ : 1 < ℓ) {X : ℝ} (hX : (Real.sqrt ℓ - 1) ^ 2 ≤ X) :
+    ¬ ((Real.sqrt ℓ - 1) ^ 2 ≤ -X) := by
+  have h1 : 1 < Real.sqrt ℓ := (Real.lt_sqrt (by norm_num)).mpr (by nlinarith)
+  have hpos : 0 < (Real.sqrt ℓ - 1) ^ 2 := pow_pos (by linarith) 2
+  intro h
+  linarith
+
 end RH.Bootstrap.StepThree
 
 #print axioms RH.Bootstrap.StepThree.primes_low
@@ -246,3 +356,12 @@ end RH.Bootstrap.StepThree
 #print axioms RH.Bootstrap.StepThree.inv_poissonK_two_flip
 #print axioms RH.Bootstrap.StepThree.flip_shells
 #print axioms RH.Bootstrap.StepThree.Ex_low_shells
+#print axioms RH.Bootstrap.StepThree.kerr_one_add_poisson
+#print axioms RH.Bootstrap.StepThree.kerr_flip_term
+#print axioms RH.Bootstrap.StepThree.kerr_flipped_term_pos
+#print axioms RH.Bootstrap.StepThree.kerr_poisson_twist
+#print axioms RH.Bootstrap.StepThree.rung_touch
+#print axioms RH.Bootstrap.StepThree.euler_pole_at_touch
+#print axioms RH.Bootstrap.StepThree.touch_is_photon
+#print axioms RH.Bootstrap.StepThree.flip_is_half_period
+#print axioms RH.Bootstrap.StepThree.kerr_range_flip_disjoint

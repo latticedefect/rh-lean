@@ -14,7 +14,7 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 13 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
+* `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 22 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
@@ -453,6 +453,32 @@ So the page's four shells are, for the kernel of the open step: 1, where both pr
 prime 2; 3, the edge of the prime 3; 4, the pole of the prime 3. **[reading]** for that sentence as a description of the
 picture; the page's third flipped radius `−0.232 = 3/2 − √3` has no statement here. The archimedean flip
 (`flipKernel`) of the item above is a different object from this flip; both are in the kernel.
+
+**The flip tested (Tom: the watcher's "Where the two ergospheres touch": "the intake notes record that the involution
+has not been tested against any RH statement").** Looked up: sealed `RH.KerrComplexTime.ergo_mirror`, `ergo_touch`
+(`a cosh y = M`, `y = ½ log(r₊/r₋)`), `foldKerr_touch`, `rp_add_rm`, `D_sq`; sealed `RH.KerrModeMap.omega_photon`
+(`ω(1) = −i/2`). Nine more theorems in `StepThree.lean` (22 in all, standard axioms), with `ρ = a cos θ`:
+* **[Lean]** `kerr_one_add_poisson`, `kerr_flip_term`, `kerr_flipped_term_pos`: the kernel's term is
+  `(r₋ − ρ)/(M − ρ) = 1 − poissonK`; taken at the flipped radius `r₊ + r₋ − ρ` it is `(r₊ − ρ)/(M − ρ) = 1 + poissonK`:
+  **the flip exchanges the horizons in the numerator**, and the flipped term is positive where the kernel's own term
+  changes sign.
+* **[Lean]** `kerr_poisson_twist`: `poissonK(θ) · poissonK(θ + π) = (M² − a²)/(M² − a² cos²θ)`: the square of the
+  horizon half-gap over the half-gap of the two ergosurfaces `M ± √(M² − a² cos²θ)` of `ergo_mirror` at the angle `θ`.
+* **[Lean]** `rung_touch`, `euler_pole_at_touch`: for the rung of a prime, `a cosh(½ log p) = M`; at the touching angle
+  the term's denominator `M − a cos θ` is `0` and its numerator is `−(p − 1)/4`: **the pole of each prime's term is the
+  point where the ergospheres touch.**
+* **[Lean]** `touch_is_photon`: at `s = 1` the angle of the prime `ℓ` is `ω(1) log ℓ = −i · ½ log ℓ`: the pole of `ζ`
+  puts every prime at its touching angle at once.
+* **[Lean]** `flip_is_half_period`: `e^{−2π(b + i/2)} = −e^{−2πb}`: the flip changes the sign of `M − a cos θ`, which at
+  the place 2 is `e^{−2πb}/4`, so in the bootstrap strip it is the shift by `i/2`: the real axis (gap and slits) goes to
+  the edge through the vacuum. (**[by hand]** for "which at the place 2 is `e^{−2πb}/4`": `inv_poissonK_two_flip`.)
+* **[Lean]** `kerr_range_flip_disjoint`: a value in the range `[(√ℓ − 1)², (√ℓ + 1)²]` in which
+  `riemannHypothesis_of_zeros_in_kerr_range` puts the zeros goes to its negative, outside the range: **the flip is not
+  a symmetry of the zero condition** (the reflection `s ↦ 1 − s` is; it fixes `ℓ^s + ℓ^{1−s}`). The flip's one fixed
+  value `M − a cos θ = 0` is `s ∈ {0, 1}`, not a zero.
+So the result of the test: the flip does not carry the RH condition to itself; what it fixes is the pole. It turns the
+kernel's sign-changing terms into positive ones (`1 + poissonK`), which is `Ex ↦ Ex + 2 Σ log p · poissonK`; no
+certificate follows from that here.
 
 **Open input:** finitely many weights `a_k`, `b_k` and one `c` making that one explicit function of `τ` nonnegative.
 Whether such weights exist with loop frequencies only is not known here: no run was made. The earlier certificate runs
