@@ -3217,7 +3217,9 @@ import Vendor.Whole.Nov16.OddSectorThree
 import Vendor.Whole.Nov16.QiCriterion
 import Vendor.Whole.Nov16.QiDoor
 import Vendor.Whole.Nov16.RicciHorth
+import Vendor.Whole.Nov16.StepThree
 import Vendor.Whole.Nov16.ThreeForm
+import Vendor.Whole.Nov16.Winding
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite

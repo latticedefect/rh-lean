@@ -14,9 +14,9 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Winding.lean` — namespace `RH.Bootstrap.Winding`, 19 theorems, three doors: the kernel's loops as windings, the two
+* `Winding.lean` — sealed whole as `Vendor/Whole/Nov16/Winding.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.Winding`, 19 theorems, three doors: the kernel's loops as windings, the two
   dictionaries as one map, the door of the windings (§4g).
-* `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 22 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
+* `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
