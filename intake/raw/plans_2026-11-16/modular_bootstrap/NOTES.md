@@ -21,6 +21,9 @@ Three things are in this folder:
 * `Midpoint.lean` — namespace `RH.Bootstrap.Midpoint`, 22 theorems, no door: the midpoint `½` through the rungs (the
   pair `ρ, 1 − ρ` as two horizons, the golden pair, ladder values as rungs, the exchange of the order-3 and order-6
   values, `2√p` against `p + 1`) (§4h).
+* `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
+  photon-free positivity (monotone in `ĝ²`, the translation bound, null windows spread), and the test that rules a far
+  completion out (§4i).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
   certificates applied, one step at a time from level 3). Namespace
   `RH.Bootstrap.Kerr` (15 theorems, one door and its equivalence): every Euler factor as a Kerr black hole, the
@@ -629,6 +632,50 @@ it keeps the term finite, it does not fix its sign (the numerator is negative fo
 
 **What is missing.** A statement with a zero `ρ` in its hypothesis whose conclusion is `Re ρ = ½`, that is, a reason
 the mirror pair of a zero must coincide in real part. Every statement above holds equally for a pair off the line.
+
+## 4i. The duality question: what a far completion gives beyond positivity (`FarDual.lean`, `RH.Bootstrap.FarDual`)
+
+Tom: "okay after this don't you have a bunch of math from you paper that is not yet dpleoyed here"; "Duality question"
+(the first item of §4b: does `PFLevel x` give a far completion at level `x`?).
+
+`FarDual.lean`: 9 declarations (one definition `pair`, 2 lemmas, 6 theorems), `lake env lean` exit 0, standard axioms,
+on the sealed `Vendor.Whole.Nov16.Bootstrap`. No door.
+
+**Looked up before writing:** `FarCompletion`, `weilForm_eq_lift`, `pfLevel_of_far`, `slack`, `Lift`, `ApproxLift`
+(Bootstrap); `WeilMagicP`, `PFLevel`, `weilForm`, `IsWindow`, `poleMoment`; `riemannHypothesis_of_sectors`,
+`weil_parity_split` (the even and odd sectors); `cosTransform_shift`, `StatPos`, `weilS_shift` (LevinsonStep: the form on
+all bumps of an interval); `compute/INDEX.md` by "far", "completion", "magic", "dual", "lift", "certificate"
+(`dual_remainder`, `weil_levinson`, `rung_two_magic`, `level_three_block`, `odd_prime_two_cert`, `qi_*_magicW`: none asks
+whether positivity gives a completion); `dag/STATE.md` and `LIVE_PROOF.md` for "strong duality", "duality gap",
+"extension theorem", "far completion" (nothing). No concrete `WeilMagicP` value for the `ζ` kernel is in the build.
+**Not read:** `LevinsonStep`'s proofs; the odd-sector files (`Odd3`, `OddSectorThree`, `OddPrimeTwo`) beyond their
+names; the receipts' own files.
+
+**The question, stated.** **[sealed]** `pfLevel_of_far`: `FarCompletion x → PFLevel x`. The converse asks for a function
+`F` with the sum rule on every level-`x` even window of zero pole moment and `Ex x + F ≥ 0`.
+
+**What a far completion gives that `PFLevel x` does not state.** **[Lean]**
+* `far_monotone`: with a far completion, `ĝ₁² ≤ ĝ₂²` on `τ > 0` gives `W_x(g₁) ≤ W_x(g₂)` (both windows of zero pole
+  moment). `PFLevel x` is the case `g₁ = 0`.
+* `isWindow_pair`, `cosTransform_pair`, `poleMoment_pair`: for `pair a b = b(· − a) + b(· + a)`, the transform is
+  `2cos(τa)·b̂(τ)` and the pole moment is `(e^{−a/2} + e^{a/2})·M(b)`.
+* `far_translation_bound`: `W_x(pair a b) ≤ 4 W_x(b)` for a level-`y` window `b` of zero pole moment and
+  `(log y)/2 + a ≤ (log x)/2`. Since `4b̂² − (2cos(τa)b̂)² = (2 sin(τa) b̂)²`, the difference is the form of the odd pair
+  `b(· − a) − b(· + a)`: a far completion carries positivity on odd pairs.
+* `null_pair_of_far`: if also `W_x(b) = 0` then `W_x(pair a b) = 0`.
+* `no_far_of_translation_fail`: one window and shift with `4 W_x(b) < W_x(pair a b)` gives `IsEmpty (FarCompletion x)`.
+
+**Where the question stands.** The converse `PFLevel x → FarCompletion x` needs the translation bound (and the full
+monotonicity) at level `x`; no statement here derives either from `PFLevel x`. **[reading]** (classical, not in Lean
+here and not checked against a source in this pass): in one variable a form that is nonnegative on all test functions
+supported in an interval, even and odd, is given by a nonnegative measure (Krein's extension, with one negative square
+for the pole in the Krein–Langer form); on that reading the dual of the class is the pair "even windows and odd
+pairs", and `PFLevel x` is half of it. Under RH the sum over the zeros is such a measure at every level, so the bound
+would hold at every level; that is not a Lean statement here either.
+
+**What would settle it at a given level.** A window and shift breaking the bound (then no far completion there, by
+`no_far_of_translation_fail`), or the bound proved for all windows together with an extension theorem (not at the pin).
+No run was made; a run that searches the stored ground states for a violation would need its proposal first.
 
 ## 5. The paper in Lean: what is converted, what is not
 
