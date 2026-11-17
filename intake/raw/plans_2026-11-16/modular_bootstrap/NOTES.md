@@ -24,8 +24,8 @@ Three things are in this folder:
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
   photon-free positivity (monotone in `ĝ²`, the translation bound, null windows spread), and the test that rules a far
   completion out (§4i).
-* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 8 definitions, 41 theorems and lemmas, seven doors, the
-  field's Weil criterion proved: the level chain of
+* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 10 definitions, 48 theorems and lemmas, ten doors, the
+  field's Weil criterion proved, level 4 from a dual certificate: the level chain of
   the form of `ℚ(√5)` (which primes enter, the form below level 4, the levels up to 2, the door given the field's
   criterion) (§4j).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
@@ -724,7 +724,7 @@ Tom (after §4h part 7): "Yes, build it" (the level chain of `ℚ(√5)`, the co
 cubic and z4 is hexagonal" (the second and fourth shells of the watcher's fcc picture: 6 points and 12 points; under the
 flip of the prime-2 hole they land at `(√2 − 1)²/2` and `−½`, §4h part 5).
 
-`GoldenChain.lean`: 8 definitions, 41 theorems and lemmas, `lake env lean` exit 0, standard axioms, on sealed statements
+`GoldenChain.lean`: 10 definitions, 48 theorems and lemmas, `lake env lean` exit 0, standard axioms, on sealed statements
 (`weilForm_eq_of_le`, `autocorr_eq_zero_of_far`, `integrable_cosTransform_sq`, `integrableOn_sq_arch`,
 `photonFree_le_two`, `primeComb_eq_zero_of_le_two`, `xi_zero_iff`, `xiZero_im_ne_zero`, `thesisRH_iff_rh`). Two doors.
 
@@ -838,12 +838,24 @@ with a tail bound, not a proof). The shape that proved `PFLevelK 4` for `ℚ(i)`
 7 frequencies `s_j − log 4 = 0.025, 0.4, 1.15, 1.175, 2.15, 3.075, 3.85`, `Σ|d| = 241.41`, `c = −2.1082`, normalised
 minimum `0.5205` at `τ = 0.8925`, tail bound `4.33` on `τ ≥ 40`, `F(0) = 0.0325` (the `ℚ(i)` certificate: 7
 frequencies, `Σ|d| = 322`, `0.708`, `F(0) = 0.044`). The same code with the `ℚ(i)` kernel returns that run's margin
-`1.4153`. **Not in Lean:** (a) the inequality for this certificate: the `ℚ(i)` level-4 checker (`CheckComp`,
-`CheckSound`, the chunks) with the kernel `2k + log 5` (simpler: no `sech`, no cosine at `log 2`), which there took
-496 pieces; (b) the door from a certificate to `PFLevelG 4`: `weilFormG 4 g = (1/π)∫ĝ² K_G` on level-4 windows of zero
-pole moment (the `x < 4` lemma carried to the edge, or the identification with the sealed `goldenWeilForm`), then the
-proof of `pfLevelK_four_of_magicW` with `K_G`. With both, `PFLevelG 4` and `PFLevelG 3` hold and the door's open
-input starts at level 5.
+`1.4153`.
+
+**The door from a certificate to level 4** (Tom: "Yes, the door"; section "Level 4 from a dual certificate" of
+`GoldenChain.lean`, 7 theorems, 2 definitions, standard axioms). Read first: `qi_level_four/LevelFour.lean` whole
+(`primeCombK_four`, `QK_eq_spectral`, `MagicKW`, `pfLevelK_four_of_magicW`). **[Lean]** `KG` (`2k + log 5`);
+`comb_four`: on a level-4 window the two combs cancel (weights `0` at 2 and 3; the term at 4 reads the
+autocorrelation at the window's edge, **[sealed]** `autocorr_endpoint_zero`); `integrableOn_sq_KG`;
+`weilFormG_four`: on a level-4 window of zero pole moment `weilFormG 4 g = (1/π)∫₀^∞ ĝ² K_G`; `MagicGW` (the
+certificate: frequencies `> log 4`, coefficients, `c`, and the inequality
+`(τ² + ¼)²(K_G + c Π_{log 4}) + Σ d_j cos(τ s_j) ≥ 0` on `τ > 0`); `spectral_nonneg_of_magicW` (the `ℚ(i)` proof with
+`K_G`: **[sealed]** `exists_Qpre`, `cosTransform_Q`, `photon_reads_pole`, `spectral_cossum_far`). Doors:
+**`pfLevelG_four_of_magicW`** (`MagicGW → PFLevelG 4`), `pfLevelG_le_four_of_magicW` (every level `1 < x ≤ 4`),
+**`riemannHypothesis_of_magicW_ge_five`**: a certificate and `PFLevelG n` at every integer `n ≥ 5` give Mathlib's
+`RiemannHypothesis`. So the certificate applies to the form the criterion is proved for; the form's identification
+with the sealed `goldenWeilForm` was not needed and is still not stated.
+**Not in Lean:** a term of type `MagicGW`, that is, the inequality for the numerical certificate: the `ℚ(i)` level-4
+checker (`CheckComp`, `CheckSound`, the chunks) with the kernel `2k + log 5` (simpler: no `sech`, no cosine at
+`log 2`), which there took 496 pieces. Until then `PFLevelG 4` is conditional on it.
 
 ## 5. The paper in Lean: what is converted, what is not
 

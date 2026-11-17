@@ -12,6 +12,13 @@ import Theorems.Thm_RH_Bet_integrableOn_sq_arch
 import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
 import Theorems.Thm_RH_Stitch_B2_primeComb_eq_zero_of_le_two
 import Theorems.Thm_RH_Thesis_Base_plancherel_window
+import Theorems.Thm_RH_Stitch_B2_autocorr_endpoint_zero
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_photon_reads_pole
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_spectral_cossum_far
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_integrableOn_sq_cossum
+import Theorems.Thm_RH_Thesis_CC_exists_Qpre
+import Theorems.Thm_RH_Thesis_CC_cosTransform_Q
+import Theorems.Thm_RH_Thesis_CC_window_hasCompactSupport
 import Vendor.Whole.Nov16.ChiGen
 import Vendor.Whole.Nov16.GenDoor
 import Vendor.Whole.Nov15.GoldenDoor
@@ -824,6 +831,155 @@ theorem riemannHypothesis_of_pfLevelG_ge_three_levels (hPF : ∀ n : ℕ, 3 ≤ 
 
 end Criterion
 
+
+/-! ## Level 4 from a dual certificate -/
+
+section LevelFour
+
+/-- The golden kernel at level 4: `K_G(τ) = 2 k(τ) + log 5`, twice `ζ`'s archimedean kernel plus the conductor term. No
+prime term: 2 and 3 are inert and the norm 4 sits at the window's edge. -/
+noncomputable def KG (τ : ℝ) : ℝ := 2 * archKernel τ + Real.log 5
+
+/-- At level 4 the two combs cancel: the terms at 2 and 3 have weight `1 + χ₅ = 0`, and the term at 4 reads the
+autocorrelation at the window's edge, which is `0`. The level-4 form of the golden field has no prime term. -/
+theorem comb_four {g : ℝ → ℝ} (hg : IsWindow 4 g) : primeComb 4 g + primeCombChi5 4 g = 0 := by
+  rw [comb_add]
+  have h4 : ⌊(4 : ℝ)⌋₊ = 4 := by norm_num
+  rw [h4]
+  have hedge : autocorr g (Real.log ((4 : ℕ) : ℝ)) = 0 := by
+    have := RH.Stitch.B2.autocorr_endpoint_zero (y := 4) (by norm_num) hg
+    simpa using this
+  apply Finset.sum_eq_zero
+  intro n hn
+  simp only [Finset.mem_Icc] at hn
+  obtain ⟨h1, h2⟩ := hn
+  interval_cases n
+  · simp
+  · norm_num [chi5v]
+  · norm_num [chi5v]
+  · rw [hedge, mul_zero]
+
+/-- `ĝ² K_G` is integrable on `τ > 0` for a window. -/
+theorem integrableOn_sq_KG {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
+    IntegrableOn (fun τ => cosTransform g τ ^ 2 * KG τ) (Set.Ioi 0) := by
+  have h1 : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * archKernel τ) (Set.Ioi 0) :=
+    RH.Bet.integrableOn_sq_arch hg
+  have h0 : Integrable (fun τ => cosTransform g τ ^ 2) := RH.Thesis.CC.integrable_cosTransform_sq hg
+  have : IntegrableOn (fun τ => 2 * (cosTransform g τ ^ 2 * archKernel τ) + Real.log 5 * cosTransform g τ ^ 2)
+      (Set.Ioi 0) := (h1.const_mul 2).add (h0.integrableOn.const_mul _)
+  refine this.congr_fun (fun τ _ => ?_) measurableSet_Ioi
+  unfold KG; ring
+
+/-- On a level-4 window of zero pole moment, `weilFormG 4 g = (1/π) ∫₀^∞ ĝ² K_G`: the spectral form a level-4
+certificate reads. -/
+theorem weilFormG_four {g : ℝ → ℝ} (hg : IsWindow 4 g) (hM : poleMoment g = 0) :
+    weilFormG 4 g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KG τ := by
+  have h := comb_four hg
+  have h1 : IntegrableOn (fun τ : ℝ => cosTransform g τ ^ 2 * archKernel τ) (Set.Ioi 0) :=
+    RH.Bet.integrableOn_sq_arch hg
+  have h0 : Integrable (fun τ => cosTransform g τ ^ 2) := RH.Thesis.CC.integrable_cosTransform_sq hg
+  have hsplit : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KG τ
+      = 2 * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
+        + Real.log 5 * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 := by
+    have hpt : (fun τ => cosTransform g τ ^ 2 * KG τ)
+        = fun τ => 2 * (cosTransform g τ ^ 2 * archKernel τ) + Real.log 5 * cosTransform g τ ^ 2 := by
+      funext τ; unfold KG; ring
+    rw [hpt, integral_add (h1.const_mul 2) (h0.integrableOn.const_mul _), integral_const_mul, integral_const_mul]
+  unfold weilFormG weilForm weilFormChi5
+  rw [arch_chi5_split hg, hM, hsplit]
+  linear_combination (-2 : ℝ) * h
+
+/-- A weighted dual certificate for the golden form at level 4: frequencies beyond `log 4`, coefficients, and a multiple
+of the photon kernel `Π_{log 4}`, such that `(τ² + ¼)² (K_G + c Π) + Σ d_j cos(τ s_j) ≥ 0` for every `τ > 0`. -/
+structure MagicGW where
+  M : ℕ
+  d : Fin M → ℝ
+  s : Fin M → ℝ
+  far : ∀ j, Real.log 4 < s j
+  c : ℝ
+  lift : ∀ τ, 0 < τ →
+    0 ≤ (τ ^ 2 + 1 / 4) ^ 2 * (KG τ + c * RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ)
+      + ∑ j, d j * Real.cos (τ * s j)
+
+/-- A weighted certificate makes `∫₀^∞ ĝ² K_G ≥ 0` on level-4 windows of zero pole moment. Such a window is `h/4 − h″`
+for a level-4 window `h`, so `ĝ = (τ² + ¼) ĥ`; the photon term reads the pole moment, which is `0`, against `ĝ²`, and the
+far cosines read `0` against `ĥ²`, leaving `∫ ĥ² · lift ≥ 0`. -/
+theorem spectral_nonneg_of_magicW (C : MagicGW) {g : ℝ → ℝ} (hg : IsWindow 4 g) (hM : poleMoment g = 0) :
+    0 ≤ ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KG τ := by
+  obtain ⟨h, hh, hgh⟩ := RH.Thesis.CC.exists_Qpre (by norm_num) hg hM
+  have hc : HasCompactSupport h := RH.Thesis.CC.window_hasCompactSupport hh
+  have hghat : ∀ τ, cosTransform g τ = (τ ^ 2 + 1 / 4) * cosTransform h τ := by
+    intro τ
+    have : g = fun w => h w / 4 - deriv (deriv h) w := funext hgh
+    rw [this]; exact RH.Thesis.CC.cosTransform_Q hh.smooth hc τ
+  obtain ⟨hphI, hph⟩ := RH.Hammer.WeilCohnElkies.photon_reads_pole hg (le_refl (Real.log 4))
+  have hintK := integrableOn_sq_KG hg
+  have hfar := RH.Hammer.WeilCohnElkies.spectral_cossum_far hh C.d C.s C.far
+  have hintS := RH.Hammer.WeilCohnElkies.integrableOn_sq_cossum hh C.d C.s
+  set P : ℝ → ℝ := fun τ => RH.Hammer.WeilCohnElkies.photonK (Real.log 4) τ with hPdef
+  set S : ℝ → ℝ := fun τ => ∑ j, C.d j * Real.cos (τ * C.s j) with hSdef
+  have hKP : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (KG τ + C.c * P τ)) (Set.Ioi 0) := by
+    have : IntegrableOn (fun τ => cosTransform g τ ^ 2 * KG τ + C.c * (cosTransform g τ ^ 2 * P τ)) (Set.Ioi 0) :=
+      hintK.add (hphI.const_mul _)
+    refine this.congr_fun (fun τ _ => ?_) measurableSet_Ioi
+    ring
+  have h1 : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * (KG τ + C.c * P τ)
+      = ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * KG τ := by
+    have hpt : (fun τ => cosTransform g τ ^ 2 * (KG τ + C.c * P τ))
+        = fun τ => cosTransform g τ ^ 2 * KG τ + C.c * (cosTransform g τ ^ 2 * P τ) := by
+      funext τ; ring
+    have hP' : IntegrableOn (fun τ => C.c * (cosTransform g τ ^ 2 * P τ)) (Set.Ioi 0) := hphI.const_mul _
+    rw [hpt, integral_add hintK hP', integral_const_mul, hph, hM]
+    ring
+  have hLint : IntegrableOn (fun τ => cosTransform h τ ^ 2 *
+      ((τ ^ 2 + 1 / 4) ^ 2 * (KG τ + C.c * P τ) + S τ)) (Set.Ioi 0) := by
+    have : IntegrableOn (fun τ => cosTransform g τ ^ 2 * (KG τ + C.c * P τ) + cosTransform h τ ^ 2 * S τ)
+        (Set.Ioi 0) := hKP.add hintS
+    refine this.congr_fun (fun τ _ => ?_) measurableSet_Ioi
+    simp only [hghat τ]; ring
+  have h2 : ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * (KG τ + C.c * P τ)
+      = ∫ τ in Set.Ioi (0 : ℝ), cosTransform h τ ^ 2 * ((τ ^ 2 + 1 / 4) ^ 2 * (KG τ + C.c * P τ) + S τ) := by
+    have hpt : (fun τ => cosTransform g τ ^ 2 * (KG τ + C.c * P τ))
+        = fun τ => cosTransform h τ ^ 2 * ((τ ^ 2 + 1 / 4) ^ 2 * (KG τ + C.c * P τ) + S τ)
+          - cosTransform h τ ^ 2 * S τ := by
+      funext τ; rw [hghat τ]; ring
+    rw [hpt, integral_sub hLint hintS]
+    have : ∫ τ in Set.Ioi (0 : ℝ), cosTransform h τ ^ 2 * S τ = 0 := hfar
+    rw [this, sub_zero]
+  have hnn : 0 ≤ ∫ τ in Set.Ioi (0 : ℝ), cosTransform h τ ^ 2 *
+      ((τ ^ 2 + 1 / 4) ^ 2 * (KG τ + C.c * P τ) + S τ) :=
+    setIntegral_nonneg measurableSet_Ioi fun τ hτ => mul_nonneg (sq_nonneg _) (C.lift τ hτ)
+  rw [← h1, h2]
+  exact hnn
+
+/-- A weighted certificate gives `PFLevelG 4`: level 4 of the golden chain from a pointwise inequality in one variable. -/
+theorem pfLevelG_four_of_magicW (C : MagicGW) : PFLevelG 4 := by
+  intro g hg hM
+  rw [weilFormG_four hg hM]
+  exact mul_nonneg (by positivity) (spectral_nonneg_of_magicW C hg hM)
+
+/-- With a certificate, `PFLevelG x` holds at every level `1 < x ≤ 4`. -/
+theorem pfLevelG_le_four_of_magicW (C : MagicGW) {x : ℝ} (hx : 1 < x) (hx4 : x ≤ 4) : PFLevelG x :=
+  pfLevelG_mono hx hx4 (pfLevelG_four_of_magicW C)
+
+/-- The golden door from level 5: a level-4 certificate and `PFLevelG n` at every integer `n ≥ 5` give Mathlib's
+`RiemannHypothesis`. The certificate is one inequality in one real variable; with it the route's open input starts at
+level 5, where the term at 4 has entered. -/
+theorem riemannHypothesis_of_magicW_ge_five (C : MagicGW) (hPF : ∀ n : ℕ, 5 ≤ n → PFLevelG n) :
+    _root_.RiemannHypothesis := by
+  refine riemannHypothesis_of_pfLevelG_ge_three_levels fun n hn => ?_
+  rcases Nat.lt_or_ge n 5 with h | h
+  · have h1 : (1 : ℝ) < (n : ℝ) := by
+      have : 1 < n := by omega
+      exact_mod_cast this
+    have h4 : (n : ℝ) ≤ 4 := by
+      have : n ≤ 4 := by omega
+      exact_mod_cast this
+    exact pfLevelG_le_four_of_magicW C h1 h4
+  · exact hPF n h
+
+end LevelFour
+
 end RH.Bootstrap.GoldenChain
 #print axioms RH.Bootstrap.GoldenChain.chi5v_small
 #print axioms RH.Bootstrap.GoldenChain.primeCombChi5_eq_of_le
@@ -866,3 +1022,10 @@ end RH.Bootstrap.GoldenChain
 #print axioms RH.Bootstrap.GoldenChain.goldenRH_of_pfLevelG
 #print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_levels
 #print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three_levels
+#print axioms RH.Bootstrap.GoldenChain.comb_four
+#print axioms RH.Bootstrap.GoldenChain.integrableOn_sq_KG
+#print axioms RH.Bootstrap.GoldenChain.weilFormG_four
+#print axioms RH.Bootstrap.GoldenChain.spectral_nonneg_of_magicW
+#print axioms RH.Bootstrap.GoldenChain.pfLevelG_four_of_magicW
+#print axioms RH.Bootstrap.GoldenChain.pfLevelG_le_four_of_magicW
+#print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_magicW_ge_five
