@@ -262,7 +262,10 @@ What these doors ask, and what they no longer ask:
 Quick tests (this folder's `scratch/`, float64, no proposal, no receipt; numbers reported to Tom in the session, not
 written here): `null_vector_check.py` (is `B_∞(Φ, h) = 0` in the normalisation of the Lean definitions, for three
 windows, and what does a cut of `Φ` leave), `overlap_check.py` (on the stored ground states of `ζ`: the overlap with the
-cut kernel, and `m ∫ θ h` against `B_∞(h, θ)`).
+cut kernel, and `m ∫ θ h` against `B_∞(h, θ)`). Registered (Tom: "Yes, register it"), not run:
+`compute/receipts/2026-11-17_kernel_null_overlap/proposal.md`, which discloses their numbers: the kernel's nullity at
+40 digits, the defect of a smooth cut along eight levels, and the overlap of the bottom state with the cut kernel on
+the stored ground states of `ζ` and `ℚ(i)` and on the five functions of `2026-11-17_edge_state_control`.
 
 Record searched for this section: `Theorems/` by name (explicit formula, zero sum, null vector, kernel);
 `RH.CMStrip.StripLevel.level_explicit_formula` and its six companions (frozen; a rectangle formula for another completed
