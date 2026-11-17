@@ -14,7 +14,8 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `Winding.lean` — namespace `RH.Bootstrap.Winding`, 7 theorems: the kernel's loops as windings (§4g).
+* `Winding.lean` — namespace `RH.Bootstrap.Winding`, 19 theorems, three doors: the kernel's loops as windings, the two
+  dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — namespace `RH.Bootstrap.StepThree`, 22 theorems, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
   step 3 → 4 written out (§4f).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
@@ -517,10 +518,41 @@ name in the indexes contains "torus" or "winding" (the 484 hits of "wind" are "w
   loop. `poissonK_neg`: the kernel is even in the angle; the fold and the twist act on the angle `θ = τ log p`, not on
   the frequency `log p`.
 
+**The two dictionaries reconciled, and doors (Tom: "reconcile the two dictionaries and wire it into a door.. yangmills
+/Users/tomblackburn/Developer/new-physics/ym_gap has it").** Read end to end, in the other repository (nothing written
+there, nothing copied): `ym_gap/YMGap/WindingCopies.lean` at its commit `ac3d2eef9` (196 lines; Lean `v4.32.0`, not this
+pin): for a finite spectrum of nonnegative eigenvalues with `Z n = Σ λ_iⁿ`, `k` copies have `(Z n)^k` (`copies_trace`),
+`k` copies with the cyclic swap have `Z(kn)`, winding number `k` (`winding_trace`), their difference is the sum over the
+configurations the swap moves (`copies_sub_winding`, `winding_le_copies`), a prime winding has no folds (`prime_no_fold`),
+and the flips of 2, 3, 4 copies (`flip_two/three/four`). Its header says the reading of the dimensions as winding
+numbers is a proposal. Not read: the rest of `ym_gap` (`TraceConcentration.lean`, which defines `Spectrum`, is used by
+that file and was not opened). Looked up here: sealed `RH.WiringPass.riemannHypothesis_of_prime_power_levels`
+(`PFLevel (p^k + 1)` at every prime power, with the free steps), sealed `riemannHypothesis_of_hecke_bound`,
+`RH.Counting.D.rh_iff_strip`; no door on power sums or all windings was found (searched "hecke_bound", "power_sum",
+"tensor", "dickson"). Twelve more theorems in `Winding.lean` (19 in all, standard axioms):
+* **[Lean]** `kerrRung p D = 1 + p^{D/2}`; `kerrRung_two` (`= p + 1` on the critical line); **`kerrRung_pow`**:
+  `kerrRung (p^k) D = kerrRung p (kD)`: **the level `p^k` on rung `D` is the level `p` on rung `kD`**: the two
+  dictionaries are one map. `kerrRung_winding`: `k` windings of the critical line at `p` are the rung `p^k + 1`.
+  `euler_term_rung`: on any rung `D > 0` the term `1 − poissonK(p^{−D/4}, θ)` is the Kerr black hole of the fold rung
+  `kerrRung p D` (`M = kerrRung p D/4`, `a = p^{D/4}/2`).
+* **[Lean]** `cpow_level_pow`, **`hecke_winding`**: `(ℓ^k)^ρ + (ℓ^k)^{1−ρ} = (ℓ^ρ)^k + (ℓ^{1−ρ})^k`: the Hecke value at
+  the level `ℓ^k` is the winding-`k` trace of the two roots of `ℓ`. `hecke_copies_two`: two copies minus winding two is
+  `2ℓ` (the other file's `copies_sub_winding` at `k = 2` for the two roots: the two moved configurations weigh the
+  product of the roots).
+* **[Lean]** door **`riemannHypothesis_of_winding_bound`**, with **`rh_iff_winding_bound`**: RH iff at every nontrivial
+  zero some level `ℓ > 1` has `‖(ℓ^ρ)^k + (ℓ^{1−ρ})^k‖ ≤ C(√ℓ)^k` for every winding `k`, with any constant `C` and no
+  reality asked (`unbounded_winding`: off the line one root exceeds `√ℓ` and its windings outgrow every such bound).
+  `riemannHypothesis_of_power_levels_hecke`: the same at the levels `ℓ^k`. Compared with the sealed
+  `riemannHypothesis_of_hecke_bound` (one level, real value, constant 2): every winding of one prime, any constant.
+  Open input: the bound, which is RH.
+* **[Lean]** door `riemannHypothesis_of_winding_levels`: `PFLevel` at the Kerr rung `kerrRung p (2k)` of every winding of
+  every prime, with the free steps: the sealed prime-power-levels door in this dictionary. Open input unchanged.
+**Not rebuilt here:** the general `k` copies and the cyclic swap for a finite spectrum, `prime_no_fold` in that form,
+and the flips; they stay in the other repository.
+
 **Not in Lean:** the torus itself (no statement defines it); the second cycle of the page (round the axis) has no
-counterpart in these statements, which use one angle and its imaginary continuation. Two dictionaries are in use and are
-not the same: the rung of the corner line (`Re w = D/4`, winding `k` ↦ rung `kD`) and the Kerr rung of a prime
-(`p ↦ p + 1`, winding `k` ↦ level `p^k`).
+counterpart in these statements, which use one angle and its imaginary continuation. The two dictionaries (the rung of the corner line, winding `k` ↦ rung `kD`; the Kerr rung of a prime, winding `k` ↦
+level `p^k`) are one map, `kerrRung` (item above).
 
 ## 5. The paper in Lean: what is converted, what is not
 

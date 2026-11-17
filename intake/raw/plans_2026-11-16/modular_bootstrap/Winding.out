@@ -5,3 +5,17 @@
 'RH.Bootstrap.Winding.prime_not_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.Winding.poissonK_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.Winding.winding_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.kerrRung_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.kerrRung_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.kerrRung_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.euler_term_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.cpow_level_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.hecke_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.hecke_copies_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.unbounded_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.riemannHypothesis_of_winding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.rh_iff_winding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.Winding.riemannHypothesis_of_power_levels_hecke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Bootstrap.Winding.riemannHypothesis_of_winding_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
