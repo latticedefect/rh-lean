@@ -11,6 +11,7 @@ import Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq
 import Theorems.Thm_RH_Bet_integrableOn_sq_arch
 import Theorems.Thm_RH_Stitch_B2_photonFree_le_two
 import Theorems.Thm_RH_Stitch_B2_primeComb_eq_zero_of_le_two
+import Theorems.Thm_RH_Thesis_Base_plancherel_window
 import Theorems.Thm_RH_Thesis_Xi_xi_zero_iff
 import Theorems.Thm_RH_Thesis_xiZero_im_ne_zero
 import Theorems.Thm_RH_Connections_thesisRH_iff_rh
@@ -169,6 +170,31 @@ theorem pfLevelG_of_le_two {x : ℝ} (hx : 1 < x) (hx2 : x ≤ 2) : PFLevelG x :
   have h2pi : 0 ≤ 2 / Real.pi := by positivity
   exact mul_nonneg h2pi (add_nonneg hI (mul_nonneg hlog hJ))
 
+/-- Below level 4, on a window of zero pole moment, `weilFormG x g = (2/π)∫ĝ² k + log 5 · ∫g²`. By Plancherel the
+conductor term is `log 5` times the window's square norm: the golden form is twice the archimedean form plus that. -/
+theorem weilFormG_lt_four_plancherel {x : ℝ} (h0 : 0 ≤ x) (h4 : x < 4) {g : ℝ → ℝ} (hg : IsWindow x g)
+    (hM : poleMoment g = 0) :
+    weilFormG x g = (2 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ)
+      + Real.log 5 * ∫ w, g w ^ 2 := by
+  rw [weilFormG_lt_four_pf h0 h4 hg hM, RH.Thesis.Base.plancherel_window hg]
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp
+
+/-- Below level 4, `PFLevelG x` holds iff `(2/π)∫ĝ² k ≥ −log 5 · ∫g²` on every window of zero pole moment. The open
+levels between 2 and 4 are this one inequality for the archimedean form, with no prime in it. -/
+theorem pfLevelG_lt_four_iff {x : ℝ} (h0 : 0 ≤ x) (h4 : x < 4) :
+    PFLevelG x ↔ ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+      -(Real.log 5) * ∫ w, g w ^ 2 ≤ (2 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernel τ := by
+  constructor
+  · intro h g hg hM
+    have := h g hg hM
+    rw [weilFormG_lt_four_plancherel h0 h4 hg hM] at this
+    linarith
+  · intro h g hg hM
+    rw [weilFormG_lt_four_plancherel h0 h4 hg hM]
+    have := h g hg hM
+    linarith
+
 /-- The criterion and `PFLevelG` at every level give the thesis's Riemann hypothesis. -/
 theorem thesisRH_of_pfLevelG (hW : WeilCriterionG) (hPF : ∀ x : ℝ, 1 < x → PFLevelG x) :
     RH.Thesis.RiemannHypothesis := by
@@ -208,6 +234,8 @@ end RH.Bootstrap.GoldenChain
 #print axioms RH.Bootstrap.GoldenChain.arch_chi5_split
 #print axioms RH.Bootstrap.GoldenChain.weilFormG_lt_four_pf
 #print axioms RH.Bootstrap.GoldenChain.pfLevelG_of_le_two
+#print axioms RH.Bootstrap.GoldenChain.weilFormG_lt_four_plancherel
+#print axioms RH.Bootstrap.GoldenChain.pfLevelG_lt_four_iff
 #print axioms RH.Bootstrap.GoldenChain.thesisRH_of_pfLevelG
 #print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG
 #print axioms RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three

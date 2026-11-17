@@ -8,6 +8,8 @@
 'RH.Bootstrap.GoldenChain.arch_chi5_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.GoldenChain.weilFormG_lt_four_pf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.GoldenChain.pfLevelG_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.weilFormG_lt_four_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Bootstrap.GoldenChain.pfLevelG_lt_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.GoldenChain.thesisRH_of_pfLevelG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three' depends on axioms: [propext,

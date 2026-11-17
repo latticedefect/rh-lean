@@ -24,7 +24,7 @@ Three things are in this folder:
 * `FarDual.lean` — namespace `RH.Bootstrap.FarDual`, 9 declarations, no door: what a far completion gives beyond
   photon-free positivity (monotone in `ĝ²`, the translation bound, null windows spread), and the test that rules a far
   completion out (§4i).
-* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 7 definitions, 13 theorems, two doors: the level chain of
+* `GoldenChain.lean` — namespace `RH.Bootstrap.GoldenChain`, 7 definitions, 15 theorems, two doors: the level chain of
   the form of `ℚ(√5)` (which primes enter, the form below level 4, the levels up to 2, the door given the field's
   criterion) (§4j).
 * `Bootstrap.lean` — 69 theorems, 4 structures, on sealed and vendored statements, ten doors (§4e: the held
@@ -723,7 +723,7 @@ Tom (after §4h part 7): "Yes, build it" (the level chain of `ℚ(√5)`, the co
 cubic and z4 is hexagonal" (the second and fourth shells of the watcher's fcc picture: 6 points and 12 points; under the
 flip of the prime-2 hole they land at `(√2 − 1)²/2` and `−½`, §4h part 5).
 
-`GoldenChain.lean`: 7 definitions, 13 theorems, `lake env lean` exit 0, standard axioms, on sealed statements
+`GoldenChain.lean`: 7 definitions, 15 theorems, `lake env lean` exit 0, standard axioms, on sealed statements
 (`weilForm_eq_of_le`, `autocorr_eq_zero_of_far`, `integrable_cosTransform_sq`, `integrableOn_sq_arch`,
 `photonFree_le_two`, `primeComb_eq_zero_of_le_two`, `xi_zero_iff`, `xiZero_im_ne_zero`, `thesisRH_iff_rh`). Two doors.
 
@@ -747,6 +747,9 @@ weilFormChi5`, `PFLevelG`, `WeilCriterionG`.
 * `weilFormG_lt_four`, `arch_chi5_split`, `weilFormG_lt_four_pf`: below level 4, on a window of zero pole moment,
   `weilFormG x g = (2/π) ∫ĝ² (k + ½ log 5)`: no primes, the archimedean kernel raised by `log √5`.
 * `pfLevelG_of_le_two`: `PFLevelG x` for `1 < x ≤ 2` (twice `ζ`'s form plus `(log 5/π)∫ĝ²`).
+* `weilFormG_lt_four_plancherel`, `pfLevelG_lt_four_iff`: with the sealed `plancherel_window`, below level 4 the form
+  is `(2/π)∫ĝ² k + log 5 · ∫g²`, and `PFLevelG x` is `(2/π)∫ĝ² k ≥ −log 5 · ∫g²` on windows of zero pole moment: the
+  archimedean form bounded below by `−½ log 5` times the square norm.
 * Doors: `riemannHypothesis_of_pfLevelG` (the criterion and every level) and `riemannHypothesis_of_pfLevelG_ge_three`
   (the criterion and `PFLevelG n` for every integer `n ≥ 3`).
 
@@ -759,7 +762,8 @@ weilFormChi5`, `PFLevelG`, `WeilCriterionG`.
    `∫ĝ² (k + ½ log 5)` on windows of zero pole moment of half-length up to `log 2`: no primes in it. Then the terms
    enter at 4 (`2 log 2`, from the norm of 2), 5 (`log 5`), 9, 11 (twice), 16, …
 The input is `GoldenRH`-strength (RH and the same for `L(·, χ₅)`), stronger than RH; what the chain changes is which
-primes its low levels contain. No run was made.
+primes its low levels contain. No run was made; the run for the stretch `2 ≤ x < 4` is registered as
+`compute/receipts/2026-11-16_golden_low_levels/proposal.md` (Tom: "Levels 2 to 4"), nothing computed.
 
 ## 5. The paper in Lean: what is converted, what is not
 
