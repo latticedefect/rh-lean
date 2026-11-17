@@ -4997,3 +4997,17 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   every `n = 3 … 8` already at `k = 0` (the archimedean term alone: least value `−0.154 … −0.636` per unit norm on photon-free
   `(n+1)`-windows), and the determinant over every proper subset of the primes is negative; the errors `Q_k − W_n` are indefinite, so
   they vanish on windows where the next error does not, decided for every order at `n = 4, 5, 6`. Only `n = 2` (one prime) meets both.
+- NEG (2026-11-17, H106, intake `intake/raw/plans_2026-11-17/gross_keating/GrossKeatingHeight.lean`, `RH.GrossKeatingHeight`; no
+  `sorry`, standard axioms, no computation; from the H102–H106 read, Tom: "see if there is any number theory and stuff I had worked out
+  for RH that could be useful that got flattened or disproved in thesis final", "yeah make tasks for all of these and get them in"):
+  **Gross–Keating intersection numbers cannot supply the height half of the Born–height door.** A Gross–Keating-type statement
+  (local multiplicities `≥ 0` whose `log p`-weighted sum is an Eisenstein coefficient) gives the door only the sign of its coefficients
+  (`GKType.eisCoeff_nonneg`), and `height_psd` is met for free (the form `y·z` on `ℝ`). For any Born half `b`, a height half exists
+  iff `‖b x g‖² ≤ weilForm x g` on every pole-free window (`heightHalf_iff`); with `b = 0` that is the sealed `WeilHodgeIndex`
+  (`heightHalf_zero_iff`), the RH-strength inequality. The door `riemannHypothesis_of_gkHeight` (through the sealed
+  `riemannHypothesis_of_construction`) has as its open input a map from windows to cycles writing `ζ`'s Weil form as a Born square plus
+  weighted Gross–Keating coefficients, which is RH (`nonempty_gkHeight_iff`, `gkSplit_noBorn_iff`). Local against global in Lean: an
+  indefinite form with nonnegative entries (`hyp_hodge`), and the function-field model where every fixed-point count is `≥ 0` on a
+  whole interval of eigenvalues and only Castelnuovo–Severi forces `√q` (`pointCount_nonneg`, `eq_sqrt_of_castelnuovo_one`). The
+  thesis's "Step 4 via Gross–Keating" is a vanishing at the ramified place, not a height positivity; its Lean is axioms with
+  conclusion `True`. The paper was not read (only its GDZ cover page is in `thesis_final/Refs/_inbox/`).
