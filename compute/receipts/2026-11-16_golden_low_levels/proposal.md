@@ -81,4 +81,18 @@ of `ζ · L(·, χ₅)`. By receipt (index rows read; the receipts themselves we
   `W_{x^φ}(h(·/φ)) ≥ c_x W_x(h)`. None is the level form of `ζ · L(·, χ₅)`.
 No object, hypothesis, control or verdict rule is changed by this amendment.
 
-Nothing computed; no generator yet.
+## Amendment 2 (2026-11-16, before any computation): control C2's tolerance, and what the generator reuses
+* C2 as registered asks `μ(x)` non-increasing "up to `10⁻⁸`". The reason given (a window of zero pole moment at a level
+  is one at every higher level) holds for the true infimum; the computed `μ` is a minimum over polynomials of bounded
+  degree on `[−a, a]`, and a polynomial cut off at a smaller `a` is not such a polynomial on the larger interval, so the
+  computed values are not nested exactly. C2 becomes: `μ(x_{k+1}) ≤ μ(x_k) + 10⁻⁶` for consecutive levels.
+* One more control, internal: at every level the minimiser returned has pole moment, `‖·‖² − 1` and Rayleigh quotient
+  minus `μ` all below `10⁻³⁰` in absolute value.
+* The generator (`compute/sage/golden_low_levels/golden_low_levels.py`) imports `widen_budget` only (`_load`, `gl_nodes`,
+  `legendre_vals`, `cmin`) and copies the archimedean part of `breathing_ladder.level_real`; `widen_budget.py`,
+  `breathing_ladder.py` and `door_ground_states.py` were read end to end before it was written. The even cache is
+  `.lake/breathing/cache64.json` (sha256 `0dce3173…ba50f6`, not in git), the one `door_ground_states` used.
+* A smoke test (`J = 8`, the one level `x = 2.0000`, where the value is already known) is run first and not kept.
+No object, hypothesis, verdict rule or other control is changed.
+
+Nothing computed; the generator is committed with this amendment, before its run.
