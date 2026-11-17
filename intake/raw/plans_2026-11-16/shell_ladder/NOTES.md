@@ -85,7 +85,7 @@ it. Nothing in the record gives one; the identities above hold at every level an
 Tom: "the primes are just the frquencyes ofr the heck of the two touching ergospheres reimen is the interface pattern
 squising it down to the limit"; "go for it"; "yeah and that isling interference lee yang now".
 
-`TouchStep.lean`: namespace `RH.TouchStep`, 21 theorems (13 here, 8 in §8), no `sorry`, `lake env lean` exit 0, every
+`TouchStep.lean`: namespace `RH.TouchStep`, 28 theorems (13 here, 8 in §8, 7 in §9), no `sorry`, `lake env lean` exit 0, every
 theorem's axioms within `[propext, Classical.choice, Quot.sound]`. It imports the sealed `Vendor.Whole.Nov07.KerrComplexTime`, the frozen
 window, form, fugacity and stage definitions, and the sealed `autocorr_endpoint_zero`, `weilForm_succ_eq`,
 `weilForm_succ_eq_of_vonMangoldt_zero`, `RH.ConnectLeeYang.widen_core_iff_riemannHypothesis`,
@@ -206,3 +206,34 @@ vector of norm 6 a sum of two roots at 60° in exactly 2, is not proved. The pai
 What it does not reach. These are statements about the photon of rung 8: fixed counts, with a `cosh` where a cusp form
 would have a `cos`. `E₈` has no cusp form at this weight. Nothing here is wired to the sealed door of `E₈`,
 `RH.DimensionCollapse.rh_iff_e8Lines`.
+
+## 9. The step as a dilation by the ratio of touch angles (the last section of `TouchStep.lean`)
+
+Tom: "we wick swap roatate we have those movements and we have the kerr ergosphere we know its the heck ferquencies
+from the primes and how they contact but don't forget the dilation"; "Dilation first".
+
+Seven theorems and one definition, on the sealed `RH.Hammer.WidenHammer.widen_iff_dilation` (the step is equivalent to
+`DilationStep n`), `weilForm_step_eq`, `arch_drop` and `widen_core_iff_riemannHypothesis`.
+
+* `touch_ratio`: `touch (n + 2)/touch (n + 1) = log(n + 1)/log n`. The factor `λ` of the sealed dilation step is the
+  ratio of the touch angles of the two rungs. `one_lt_touch_ratio`: it is more than 1.
+* `isWindow_compress`: if `g` is a window of rung `n + 2` (level `n + 1`) then `w ↦ g(λw)` is a window of rung `n + 1`
+  (level `n`).
+* `stepResidual λ n g = (1/π) ∫₀^∞ ĥ(u)² k(u/λ) du − 2 Σ_{m ≤ n + 1} Λ(m)/√m · A_h(log m/λ)`, `h(w) = g(λw)`: the
+  archimedean term at the compressed frequency minus the prime sum at the compressed points, on the compressed window.
+* `weilForm_eq_stretch_residual`: on a pole-free window of rung `n + 2`, `weilForm n g = λ · stepResidual λ n g`.
+* `arch_drop_touch`: `k(u/λ) ≤ k(u)` for `u ≥ 0`: the stretch lowers the archimedean kernel.
+* `top_point_at_edge`: `log(n + 1)/λ = 2 · touch (n + 1)`: the top term, compressed, sits at the edge of the compressed
+  window's autocorrelation.
+* Door `rh_iff_stretch_residual`: RH iff for every `n ≥ 2`, positivity on the pole-free windows of level `n` gives
+  `0 ≤ stepResidual λ n g` for every pole-free window `g` of level `n + 1`, `λ = touch (n + 2)/touch (n + 1)`. RH said
+  again; the open input is that non-negativity, the live path's `widen_core_ge_three`.
+
+What the dilation does to the step, read from these. `g` is pole-free; the compressed `h` is a window of level `n` whose pole moment is not zero in general (the pole moment is not invariant under the
+compression). So the hypothesis `PFLevel n` does not apply to `h` directly: the step compares the form at level `n` on
+a window that is one rung too wide with a residual on a window of the right width but with the archimedean kernel
+read at `u/λ` (lower, `arch_drop_touch`) and the primes read at `log m/λ` (pulled in). The stretch is `λ − 1` about
+`1/(n log n)`. Nothing here bounds the residual.
+
+Not done: the residual is not compared with `weilForm n h`; the pole moment of the compressed window is not computed;
+the Wick rotation and the flip are not combined with the dilation in any statement.

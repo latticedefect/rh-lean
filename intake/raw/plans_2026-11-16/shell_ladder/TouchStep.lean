@@ -13,6 +13,10 @@ import Theorems.Thm_RH_LeeYangPrimes_norm_fugacity
 import Theorems.Thm_RH_DLadder_rE8_eq
 import Theorems.Thm_RH_FoldOrbits_spinAxis_eight
 import Theorems.Thm_RH_Connect_Octavians_Omega_e8_distribution
+import Definitions.Def_RH_Widen_WidenHammer
+import Theorems.Thm_RH_Hammer_WidenHammer_widen_iff_dilation
+import Theorems.Thm_RH_Hammer_WidenHammer_weilForm_step_eq
+import Theorems.Thm_RH_Hammer_WidenHammer_arch_drop
 
 /-!
 # The touch angle of a rung is the edge of a window: primes enter at the touch
@@ -249,5 +253,90 @@ theorem chain_two_three :
   constructor
   · rw [← e8_hecke_cubic Nat.prime_two, h2]; norm_num
   · rw [← e8_hecke_cubic Nat.prime_three, h3]; norm_num
+
+/-! ## The step as a dilation by the ratio of touch angles -/
+
+/-- The stretch from rung `n + 1` to rung `n + 2`: the ratio of their touch angles is `log(n + 1)/log n`, the factor
+of the dilation step. -/
+theorem touch_ratio {n : ℕ} (hn : 2 ≤ n) :
+    touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1) = Real.log ((n : ℝ) + 1) / Real.log n := by
+  have h2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hlog : 0 < Real.log (n : ℝ) := Real.log_pos (by linarith)
+  rw [touch_eq (by linarith), touch_eq (by linarith),
+    show (n : ℝ) + 2 - 1 = (n : ℝ) + 1 by ring, add_sub_cancel_right]
+  field_simp
+
+/-- The stretch is more than 1: the next rung's touch angle is larger. -/
+theorem one_lt_touch_ratio {n : ℕ} (hn : 2 ≤ n) : 1 < touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1) := by
+  have h2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hlog : 0 < Real.log (n : ℝ) := Real.log_pos (by linarith)
+  rw [touch_ratio hn, one_lt_div hlog]
+  exact Real.log_lt_log (by linarith) (by linarith)
+
+/-- Compressing by the stretch brings a window of rung `n + 2` back inside the touch angle of rung `n + 1`: if `g` is a
+window of level `n + 1` then `w ↦ g(λw)`, `λ` the ratio of touch angles, is a window of level `n`. -/
+theorem isWindow_compress {n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) :
+    IsWindow (n : ℝ) (fun w => g (touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1) * w)) := by
+  have h2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hlog : 0 < Real.log (n : ℝ) := Real.log_pos (by linarith)
+  have hlam : 0 < touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1) := lt_trans one_pos (one_lt_touch_ratio hn)
+  refine ⟨hg.smooth.comp (contDiff_const.mul contDiff_id), fun w => ?_, fun w hw => ?_⟩
+  · show g (_ * -w) = g (_ * w)
+    rw [mul_neg, hg.even]
+  · apply hg.support
+    rw [abs_mul, abs_of_pos hlam, touch_ratio hn]
+    have : Real.log ((n : ℝ) + 1) / Real.log n * (Real.log n / 2) = Real.log ((n : ℝ) + 1) / 2 := by
+      field_simp
+    rw [← this]
+    exact mul_lt_mul_of_pos_left hw (div_pos (Real.log_pos (by linarith)) hlog)
+
+/-- The residual of the step at stretch `λ`: the archimedean term at the compressed frequency `u/λ` minus twice the
+prime sum at the compressed points `log m/λ`, on the compressed window. -/
+noncomputable def stepResidual (lam : ℝ) (n : ℕ) (g : ℝ → ℝ) : ℝ :=
+  (1 / Real.pi) * (∫ u in Set.Ioi (0:ℝ), cosTransform (fun w => g (lam * w)) u ^ 2 * archKernel (u / lam))
+    - 2 * RH.Thesis.Fib.combAt lam ((n : ℝ) + 1) (fun w => g (lam * w))
+
+/-- On a pole-free window of rung `n + 2` the Weil form of level `n` is the stretch times the residual at that
+stretch. -/
+theorem weilForm_eq_stretch_residual {n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g)
+    (hM : poleMoment g = 0) :
+    weilForm (n : ℝ) g = touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1) *
+      stepResidual (touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1)) n g := by
+  rw [touch_ratio hn]
+  exact RH.Hammer.WidenHammer.weilForm_step_eq n hn g hg hM
+
+/-- The stretch lowers the archimedean kernel: at the compressed frequency it is at most its value at the frequency. -/
+theorem arch_drop_touch {n : ℕ} (hn : 2 ≤ n) {u : ℝ} (hu : 0 ≤ u) :
+    archKernel (u / (touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1))) ≤ archKernel u :=
+  RH.Hammer.WidenHammer.arch_drop _ u (one_lt_touch_ratio hn).le hu
+
+/-- Under the stretch the top term sits at the edge: the point of `n + 1`, compressed, is `log n`, twice the touch
+angle of rung `n + 1`. -/
+theorem top_point_at_edge {n : ℕ} (hn : 2 ≤ n) :
+    Real.log ((n : ℝ) + 1) / (touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1)) = 2 * touch ((n : ℝ) + 1) := by
+  have h2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hlog : 0 < Real.log (n : ℝ) := Real.log_pos (by linarith)
+  have hlog1 : 0 < Real.log ((n : ℝ) + 1) := Real.log_pos (by linarith)
+  rw [touch_ratio hn, ← frequency_eq_touch (by linarith)]
+  field_simp
+
+/-- **The Riemann hypothesis is the non-negativity of the residual of every stretch.** RH holds exactly when, for
+every `n ≥ 2`, positivity on the pole-free windows of level `n` gives a non-negative residual, at the stretch
+`touch (n + 2)/touch (n + 1)`, on every pole-free window of level `n + 1`. The open input is that non-negativity. -/
+theorem rh_iff_stretch_residual :
+    _root_.RiemannHypothesis ↔ ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
+        0 ≤ stepResidual (touch ((n : ℝ) + 2) / touch ((n : ℝ) + 1)) n g := by
+  rw [← RH.ConnectLeeYang.widen_core_iff_riemannHypothesis]
+  constructor
+  · intro H n hn hpf g hg hM
+    have h := (RH.Hammer.WidenHammer.widen_iff_dilation n hn).mp (H n hn hpf) g hg hM
+    rw [touch_ratio hn]
+    exact h
+  · intro H n hn hpf
+    refine (RH.Hammer.WidenHammer.widen_iff_dilation n hn).mpr (fun g hg hM => ?_)
+    have h := H n hn hpf g hg hM
+    rw [touch_ratio hn] at h
+    exact h
 
 end RH.TouchStep
