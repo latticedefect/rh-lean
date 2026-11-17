@@ -82,8 +82,20 @@ zero-free on the door's domain, and the sealed proof (the product's zeros are th
 whole plane, `c_k · e^(−iσ_k n_k t/2)` for Toeplitz; each turns `hconv` into convergence of the centred transform, which
 is even, so the no-go above does not apply to it.
 
+**[by hand] With the prefactor free, the half-plane repairs ask nothing of the ground states.** Under H2, H3 the
+transforms `Tθ_k` have no zeros on `Re s > ½` (the doors' own use of Theorem 6.1); under RH `ξ` has none there, so
+`c k s = ξ(s)/Tθ_k(s)` is holomorphic and zero-free and `c k · Tθ_k = ξ` at every `k`. So `_limit_cfun`,
+`_envelope_cfun` and the two `QiGround` repairs are entered, given H2 and H3, exactly when RH holds; their content is in
+a pinned prefactor, `c_k e^(σ_k(s−½)/2)` with `c_k` a constant. The whole-plane repairs (and the Toeplitz one) keep
+content with a free entire zero-free prefactor: their `hconv` is then equivalent to the zeros of the rescaled transforms
+converging, on every disc, to those of `Ξ` with multiplicity (on a disc `Tθ_k = P_k e^(h_k)`, `Ξ = Q e^h`, `P_k`, `Q` the
+zero polynomials; `e^(p_k)`, `p_k` a polynomial close to `h − h_k`, is admissible; conversely Hurwitz).
+
 **What they still need.** H2 and H3 at every level of the sequence (H1 for the special-form doors; the Toeplitz door's
-simple kernel), and `hconv` in the centred form; unchanged otherwise (`dag/STATE.md` §4, Connes–van Suijlekom row).
+simple kernel), and `hconv`: for the half-plane doors with the pinned prefactor, `c_k Tθ_k → E · Ξ` locally uniformly on
+`Re s > ½`; for the whole-plane doors, the zero convergence above (with the pinned prefactor `c_k e^(iσ_k z/2)`, the
+same with `E` constant). The pinned forms are registered as `compute/receipts/2026-11-17_centred_envelope/proposal.md`
+(not run).
 
 ## 3. The window tower
 
@@ -97,5 +109,6 @@ simple kernel), and `hconv` in the centred form; unchanged otherwise (`dag/STATE
 ## 4. Not done
 
 The Toeplitz no-go of §2 in Lean; the two mechanical compositions named in §2 (`_weil_pairing_ground_states_cfun`,
-`_limit_dedekind_cfun`); the rerun of `door_ground_states` with the centred transform off the line (a run to register
-before computing).
+`_limit_dedekind_cfun`); the rerun of `door_ground_states` with the centred transform off the line (registered,
+`2026-11-17_centred_envelope`, not run; no generator written); the two by-hand statements of §2 on the free prefactor,
+in Lean.
