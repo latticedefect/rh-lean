@@ -1,0 +1,41 @@
+Tue Nov 17 15:19:00 EST 2026
+b7b1209d20f8a959a38654bf46f406462967d35c
+run B3 x=70 J=80: even -7.2649e+02 odd -7.1394e+02 (30.5s; 1/165, 31s)
+run zK x=65 J=80: even +7.9439e-11 odd +1.0111e-07 (32.0s; 11/165, 33s)
+run B3 x=52 J=80: even -4.7938e+02 odd -4.7400e+02 (27.8s; 21/165, 60s)
+run B0.5 x=49 J=80: even -2.7287e-01 odd -4.4549e-01 (28.9s; 31/165, 89s)
+run B3 x=40 J=80: even -3.1815e+02 odd -3.2978e+02 (27.3s; 41/165, 116s)
+run L2 x=36 J=80: even +1.8373e-11 odd +9.8189e-09 (26.6s; 51/165, 143s)
+run zK x=33 J=80: even +4.0165e-06 odd +3.9321e-03 (26.5s; 61/165, 167s)
+run zK x=31 J=80: even +1.2270e-05 odd +9.7722e-03 (26.3s; 71/165, 171s)
+run L2 x=29 J=80: even +6.3852e-10 odd +2.8627e-07 (25.8s; 81/165, 196s)
+run B2 x=28 J=80: even -3.1269e+01 odd -2.8462e+01 (26.1s; 91/165, 222s)
+run L2 x=22 J=80: even +4.1116e-08 odd +9.1073e-06 (26.0s; 101/165, 248s)
+run L2 x=18 J=80: even +3.5939e-07 odd +3.6747e-05 (26.3s; 111/165, 274s)
+run zK x=14 J=80: even +7.3819e-02 odd +1.5890e+00 (26.9s; 121/165, 298s)
+run L2 x=10 J=80: even +7.0248e-05 odd +5.7571e-03 (27.1s; 131/165, 304s)
+run B2 x=8 J=80: even -2.0773e+00 odd -1.7023e+00 (27.0s; 141/165, 330s)
+run L2 x=4 J=80: even +1.8113e-02 odd +6.0251e-01 (36.4s; 151/165, 366s)
+run zK x=2 J=80: even +2.0823e+00 odd +3.1567e+00 (32.2s; 161/165, 398s)
+run B2 x=2 J=80: even +2.0823e+00 odd +3.1567e+00 (31.7s; 165/165, 399s)
+run done: 165 rows, J = 80
+run L2 x=28 J=64: even +1.1961e-09 odd +4.2011e-07 (28.4s; 1/20, 29s)
+run zK x=40 J=64: even +1.4169e-07 odd +1.4222e-04 (29.5s; 11/20, 30s)
+run B2 x=20 J=64: even -1.9108e+01 odd -1.6570e+01 (19.2s; 20/20, 50s)
+run done: 20 rows, J = 64
+C1 B0.5 x=20: form 1.228205537212e+00 zeros 1.228205537212e+00 rel 3.07e-15
+C1 B0.5 x=40: form 1.361352945315e+00 zeros 1.361352945315e+00 rel 2.94e-15
+C1 B3 x=20: form -8.142325764284e-02 zeros -8.142325764284e-02 rel 1.02e-15
+C1 B3 x=40: form -4.355191798935e-01 zeros -4.355191798935e-01 rel 8.92e-16
+C2 max 2.1734e-70
+C3 Qi x=10 J=64: even +7.6408e-08 odd +2.9263e-05 (16.8s; 1/2, 17s)
+C3 Qi x=20 J=64: even +2.8701e-14 odd +2.7131e-11 (17.0s; 2/2, 18s)
+C3 max 2.8751e-40
+C4 largest increase -7.6531e-17, largest baseline outer difference 5.72e-06
+C5 B0.5 x=12 J=80: even +2.4262e-01 odd +1.8224e+00 (31.3s; 1/4, 32s)
+C5 B0.5 x=46 J=80: even -1.2739e-01 odd -3.7195e-01 (31.8s; 4/4, 32s)
+C5 max 0.0
+controls: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True}
+VERDICT: positive (HB True, HE True on ['B0.5', 'B3', 'B2'], HL True; RB False, RE False, RL False; controls True)
+exit 0
+Tue Nov 17 15:27:42 EST 2026

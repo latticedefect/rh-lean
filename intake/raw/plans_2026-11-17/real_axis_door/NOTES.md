@@ -86,8 +86,8 @@ not written here; a registered run is needed before any of them is cited.
 
 In this folder's `scratch/`: `offline_control.py` (data `offline_control.jsonl`), the test of §5 on functions with
 off-line zeros (Tom: "Yes, test it"). Its numbers are disclosed in the proposal
-`compute/receipts/2026-11-17_edge_state_control/proposal.md` (Tom: "Yes, register it"; registered, not run) and are not
-results until that run.
+`compute/receipts/2026-11-17_edge_state_control/proposal.md` (Tom: "Yes, register it"); the registered run (Tom: "Yes,
+run it") is the receipt `compute/receipts/2026-11-17_edge_state_control/`, verdict positive, and §5 cites it.
 
 ## 4. Record searched
 
@@ -133,3 +133,22 @@ not used. What this is and is not:
   completed function is a null vector whatever the zeros. So a localised state with eigenvalue tending to 0 is expected
   in every function, and RH for a function says that state is never overtaken by another.
 * At one level, a localised ground state does not give a non-negative eigenvalue; the statement is about the limit.
+
+Measured (`2026-11-17_edge_state_control`, registered after a disclosed quick test; positive, five controls pass): the
+door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+c)/2) ζ_K + ((1−c)/2) L(χ₋₄)L(χ₅)`,
+`K = ℚ(√−5)`.
+
+* The Euler products `ζ_K` and `L(χ₋₄)L(χ₅)`: the bottom is positive at all 33 levels (down to `2.6·10⁻¹¹` and
+  `6.1·10⁻¹⁷`), its state even and of one sign, with `2.5·10⁻⁴` and `1.6·10⁻⁷` of its `L²` mass in the outer fifth of the
+  window at level 70.
+* `c = ½` (off-line pairs from `0.834 + 15.407i`), `c = 3`, `c = 2`: the bottom turns negative at levels 29, 4, 5. From
+  1.3 times that level on, at every ladder level, it is negative and carried by a state with at least 32%, 36%, 47% of
+  its mass in the outer fifth and a moment above that of a flat profile; it falls to `−1.27`, `−727`, `−124` at level 70.
+* `c = ½`: a localised even state of one sign persists as the second even state at levels 40 to 60, eigenvalue
+  `7.3·10⁻⁶`, `1.2·10⁻⁶`, `2.3·10⁻⁷`, `6.3·10⁻⁸`, `2.5·10⁻⁸`, `3.9·10⁻⁹`, `−3.1·10⁻¹¹`.
+* Post hoc: split by the stored zeros, the negative part of `c = ½`'s bottom is the first off-line pair (`−1.196` of
+  `−1.216` at level 60). Below their critical levels the combinations match the Euler products on every measure of the
+  run. At levels 29 to 32 of `c = ½` the bottom is still the localised state, with eigenvalue `−8·10⁻⁶` to `−7·10⁻⁵`.
+  `L(χ₋₄)L(χ₅)` has 10 negative coefficients of `−F′/F` below 70, so the sign of the coefficients is not what separates
+  the groups.
+* What it does not say: anything about `ζ` (its stored levels stop at 4), or that the argument is proved.
