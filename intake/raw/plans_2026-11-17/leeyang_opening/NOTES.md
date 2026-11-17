@@ -268,6 +268,64 @@ an obstruction). No door applies them, so `dag/backlog.tsv` would say `no route`
    `log Φ + γu² = const + Σ c_j log cosh(η_j u)` on `[−L, L]`. If it fits to `10⁻⁶`, build the Curie–Weiss–Rademacher
    polynomial and count its roots directly.
 
+## Proposed experiment 1, run as a quick test (2026-11-17, the main session; Tom: "Yes, test it")
+**Question.** Does the removal family's error fall as the window widens, with the continuum limit `σ → 0` separated from `N`?
+Refuting result, fixed above: `E_rem` not decreasing in `L` beyond 1.5.
+
+**Objects.** `Ξ_L(t) = 4∫_0^L Φ(u) cos(tu) du`. Its non-real zeros `t₀` in the open first quadrant. The repaired function
+`W_L(t) = (Ξ_L(t)/Ξ_L(0)) / ∏_{t₀} (1 − t²/t₀²)(1 − t²/t̄₀²)`, the `σ → 0` limit of `Q_rem` by `removal_factor`. `E_rem(L)`: the
+receipt's error of `W_L` against `Ξ/Ξ(0)` on its grid (`|t| ≤ 10`, 24 angles, `sampled_polya.xi_grid`).
+
+**Method** (`scratch/continuum.py`; every number is a quick test, not a receipt).
+- `Ξ_L = Ξ − R_L` with `R_L(t) = 4∫_L^∞ Φ cos(tu) du`, the tail, by Gauss–Legendre panels in `v = e^{2u}`; `Ξ` by mpmath's
+  `zeta` and `loggamma` (this is the same function `Ξ_L`, computed without cancellation; no zero of `ζ` is an input). `dps = 30`.
+- The zeros are the solutions of `R_L/Ξ = 1`. From a seed near the axis they are followed along `log(R_L/Ξ) = 2πik`
+  (path following, then Newton); a grid of Newton starts near the axis end catches zeros the chain steps over.
+- Checks: `Ξ = (direct integral over [0, L]) + R_L` to `2·10⁻³⁰` at five points; the tail's derivative against a difference
+  quotient to `10⁻¹⁹`; every zero's residual `|Ξ_L/Ξ| ≤ 4·10⁻²²`; between consecutive chain zeros `(1/2πi)∫G′ = 1` to `0.013`
+  (no solution between them); the count of non-real zeros in `[0, X] × [0.25, Y]` by the argument principle: 3, 5, 9, 15, 25 at
+  `L = 1 … 2`, equal to the zeros found (the chain alone had 24 at `L = 2`; the grid of starts added the one at `220.74 + 0.451i`).
+  The count at `L = 2.25 … 3` was still running when this was written; there the zero sets rest on the links and the grid of starts.
+- Commands, in order: `sage -python continuum.py controls`; `… zeros cont_zeros.jsonl 1.0,1.25,…,3.0`;
+  `… patch cont_zeros.jsonl cont_zeros_patched.jsonl`; `… err cont_zeros_patched.jsonl cont_err.jsonl`;
+  `LS=1.0,…,2.0 … count cont_zeros.jsonl cont_count_a.jsonl`; `LS=2.25,…,3.0 STEP_B=0.12 STEP_E=0.25 … count
+  cont_zeros_patched.jsonl cont_count_b.jsonl`. A first version at `dps = 60` (`cont_zeros_v1_dps60.jsonl`, `L = 1, 1.25, 1.5`)
+  was too slow and was stopped; its zeros are zeros of the second version to `4·10⁻²⁹`.
+
+**Result.**
+
+| L | non-real zeros of `Ξ_L` | `E_rem` | `E_rem · e^{2L}` | lowest `|t₀|` | chain: `Re t₀` from … to | highest `Im t₀` |
+|---|---|---|---|---|---|---|
+| 1.0 | 12 | 0.313 | 2.31 | 30.6 | 23.6 … 31.3 | 22.3 |
+| 1.25 | 20 | 0.176 | 2.14 | 49.0 | 31.2 … 50.7 | 47.3 |
+| 1.5 | 36 | 0.117 | 2.34 | 79.2 | 41.1 … 83.0 | 90.3 |
+| 1.75 | 60 | 0.0688 | 2.28 | 128.5 | 53.8 … 136.5 | 163.6 |
+| 2.0 | 100 | 0.0415 | 2.27 | 209.9 | 70.1 … 220.7 | 287.5 |
+| 2.25 | 164 | 0.0243 | 2.19 | 343.8 | 91.1 … 363.3 | 495.8 |
+| 2.5 | 272 | 0.0147 | 2.19 | 564.3 | 118.0 … 597.2 | 844.5 |
+| 2.75 | 448 | 0.00883 | 2.16 | 927.6 | 152.6 … 981.5 | 1425.9 |
+| 3.0 | 744 | 0.00543 | 2.19 | 1526.3 | 196.9 … 1618.0 | 2393.1 |
+
+- **The error falls at every step, as `2.2 e^{−2L}`** (the heuristic of C3 (iii)(a)). The refuting result did not occur.
+- The zero counts at `L = 1 … 2` are the receipt's large-`N` off-circle counts (12, 20, 36, 60; 100 at `N = 384`), and the lowest
+  and highest zeros agree with `remove.jsonl`'s moved roots.
+- The non-real zeros form one chain from the axis near the crossover (`Re t₀ = 4.2 e^{2L}` at `L = 1`, `4.0 e^{2L}` at `L = 3`)
+  up to its highest point (`Im t₀ = 3.0 e^{2L}` at `L = 1`, rising to `5.9 e^{2L}` at `L = 3`); every one has
+  `|t₀| ≥ 3.78 e^{2L}`.
+- **The finite-`N` cells above (0.024–0.048) are not the limit.** At fixed `L` the continuum error is larger (0.117, 0.069, 0.041
+  at `L = 1.5, 1.75, 2`). Reading, not checked: at finite `σ` each double root at `−1` contributes `cos²(σt/2)`, of the opposite
+  sign to the removed product's error, and the two cancel near one `N`; that is the non-monotone dependence on `N`.
+
+**What it settles and what it does not.**
+- Part (a) of C3's open input holds in the tested range with a clean law: the removed zeros' contribution goes to zero.
+- Part (b) is untouched, and this test cannot touch it: for `L ≤ 3` the chain sits below height 2400, where the zeros of `Ξ` are
+  known to be real, so by Rouché `Ξ_L` has no other non-real zero there. The count confirms it and says nothing new about `Ξ`.
+- So the door's hypothesis for this family is: RH, and (a). Under RH the family converges to `Ξ`; if `Ξ` had an off-line zero,
+  `Ξ_L` would keep one near it (Hurwitz), it would be divided out, and the limit would not be `Ξ`. The circle roots are there
+  because the others were deleted; nothing in the construction forces a root onto the circle. It is a concrete restatement with a
+  computable half, not a mechanism. A mechanism would be an a-priori reason that `Ξ_L` has no non-real zero off the chain; the
+  only candidate for one in this folder is C4.
+
 ## Unsure
 - The deficit formula is a heuristic. It matches the receipt, but I have not proved it.
 - The C3 errors depend on `N` non-monotonically at fixed `L` (`L = 1.5`: 0.047, 0.044, 0.075 at `N` = 128, 192, 256), so
