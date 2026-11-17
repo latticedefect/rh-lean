@@ -381,7 +381,7 @@ nav a:hover{text-decoration:none;background:var(--soft)}
 .hist button:hover,.btn:hover{background:var(--soft)}
 .btn.on{background:var(--soft);font-weight:600}
 #q{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
-  color:var(--ink);flex:0 1 240px;min-width:110px}
+  color:var(--ink);flex:0 1 190px;min-width:100px}
 .spacer{flex:1}
 #wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0;min-height:calc(100vh - var(--hdr,40px))}
 #main{padding:18px 20px 60px;min-width:0}
@@ -473,7 +473,7 @@ svg .more text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .dim{opacity:.22}
 svg .nd.dim{opacity:.18}
 svg .nd .arbar{stroke:none}
-#af{font:inherit;font-size:13px;padding:3px 6px;flex:0 1 auto;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:260px}
+#af{font:inherit;font-size:13px;padding:3px 6px;flex:0 1 auto;min-width:0;max-width:150px !important;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:260px}
 .aleg{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px}
 .aleg a{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
 .aleg a.on{border-color:var(--accent);font-weight:600;background:var(--soft)}

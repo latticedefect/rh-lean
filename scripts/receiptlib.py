@@ -147,8 +147,8 @@ def page(self_href, title, anchors, body, footer, blob, script):
     own = ''.join(f'<a href="#{a}">{html.escape(t)}</a>' for a, t in anchors)
     js = json.dumps(blob, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<title>{html.escape(title)}</title>\n<style>{CSS}</style>\n</head>\n<body>\n<header>\n  <h1>{html.escape(title)}</h1>\n  <nav>{own}</nav>\n'
-            f'  <span class="spacer"></span>\n  <nav>{nav}</nav>\n</header>\n<main>\n{body}\n<footer>{footer}</footer>\n</main>\n<div id="tip"></div>\n'
+            f'<title>{html.escape(title)}</title>\n<style>{CSS}</style>\n</head>\n<body>\n<header>\n  <h1>{html.escape(title)}</h1>\n  <nav class="sec">{own}</nav>\n'
+            f'  <details><summary>Pages ▾</summary><nav>{nav}</nav></details>\n</header>\n<main>\n{body}\n<footer>{footer}</footer>\n</main>\n<div id="tip"></div>\n'
             f'<script>\nconst D = {js};\n{JS}\n{script}\n</script>\n</body>\n</html>\n')
 
 
@@ -252,16 +252,25 @@ CSS = r'''
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
-html{scroll-padding-top:64px}
+
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
-  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-header h1{font-size:16px;margin:0;font-weight:650}
-header nav{display:flex;gap:4px;flex-wrap:wrap}
-header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
 header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
 .spacer{flex:1}
-@media (max-width:720px){header{position:static} html{scroll-padding-top:8px}}
+
 main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
 section{margin:0 0 48px}
 h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
@@ -381,4 +390,8 @@ document.addEventListener('pointermove', ev => { const el = ev.target.closest &&
   tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
   let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
   tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
 '''

@@ -128,11 +128,21 @@ TEMPLATE = r'''<!doctype html>
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-header h1{font-size:16px;margin:0;font-weight:650}
-header nav{display:flex;gap:4px;flex-wrap:wrap}
-header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
 header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
 .spacer{flex:1}
 main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
 section{margin:0 0 48px}
@@ -191,9 +201,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Flip, flow, triangles</h1>
-  <nav><a href="#flip-s">The flip on ζ and the primes</a><a href="#orb-s">Prime orbits</a><a href="#ricci-s">Ricci flow</a><a href="#tri-s">(2,3,n) triangles</a></nav>
-  <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav class="sec"><a href="#flip-s">The flip on ζ and the primes</a><a href="#orb-s">Prime orbits</a><a href="#ricci-s">Ricci flow</a><a href="#tri-s">(2,3,n) triangles</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -664,6 +673,10 @@ $('orbloop').addEventListener('click', () => { ORB.loop = !ORB.loop; $('orbloop'
 function renderAll(){ renderFlip(); renderOrb(); renderRicci(); renderTri(); }
 rInit(); renderFlipFacts(); renderOrbFacts(); renderRicciFacts(); renderTriFacts(); renderAll();
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
 </script>
 </body>
 </html>

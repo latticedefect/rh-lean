@@ -29,16 +29,25 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
-html{scroll-padding-top:64px}
+
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
-  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-header h1{font-size:16px;margin:0;font-weight:650}
-header nav{display:flex;gap:4px;flex-wrap:wrap}
-header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
 header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
 .spacer{flex:1}
-@media (max-width:720px){header{position:static} html{scroll-padding-top:8px}}
+
 main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
 section{margin:0 0 48px}
 h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
@@ -107,9 +116,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Loops: the determinant, its traces, the walk</h1>
-  <nav><a href="#wheel-s">A prime is a loop</a><a href="#newton-s">Loops and determinant</a><a href="#walk-s">The walk</a><a href="#graph-s">Three times</a></nav>
-  <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav class="sec"><a href="#wheel-s">A prime is a loop</a><a href="#newton-s">Loops and determinant</a><a href="#walk-s">The walk</a><a href="#graph-s">Three times</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -120,24 +128,24 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   turning at the rate log p as τ grows. The determinant is the product of the chords from 1 to those points. The k-th
   power of the entry is the loop that goes k times round p: length k log p, size p<sup>−k/2</sup>. The trace of W<sup>k</sup>
   adds those loops over the primes, and the level's kernel is the archimedean kernel minus twice their sum.</p>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/search/eulerDet_eq_det">RH.Sections.eulerDet_eq_det</a> <span class="badge b-intake">intake</span><pre class="cc">(S : Finset ℕ)
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.eulerDet_eq_det">RH.Sections.eulerDet_eq_det</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (s : ℂ)
-⊢ RH.Sections.eulerDet S s = (1 - RH.Sections.primeDiag S s).det</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasMellin_grass_det">RH.Sections.hasMellin_grass_det</a> <span class="badge b-intake">intake</span><pre class="cc">(S : Finset ℕ)
+⊢ RH.Sections.eulerDet S s = (1 - RH.Sections.primeDiag S s).det</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.hasMellin_grass_det">RH.Sections.hasMellin_grass_det</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (hS : ∀ p ∈ S, Nat.Prime p)
 (hf : HasMellin (fun u =&gt; ↑(f u)) s m)
-⊢ HasMellin (fun u =&gt; ↑(RH.Sections.grass S f u)) s ((1 - RH.Sections.primeDiag S s).det * m)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/trace_primeDiag_pow">RH.Sections.trace_primeDiag_pow</a> <span class="badge b-intake">intake</span><pre class="cc">(S : Finset ℕ)
+⊢ HasMellin (fun u =&gt; ↑(RH.Sections.grass S f u)) s ((1 - RH.Sections.primeDiag S s).det * m)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.trace_primeDiag_pow">RH.Sections.trace_primeDiag_pow</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (s : ℂ)
 (k : ℕ)
-⊢ (RH.Sections.primeDiag S s ^ k).trace = ∑ p ∈ S, (↑p ^ (-s)) ^ k</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasSum_pow_mul_cos">RH.Sections.hasSum_pow_mul_cos</a> <span class="badge b-intake">intake</span><pre class="cc">(hr0 : 0 ≤ r)
+⊢ (RH.Sections.primeDiag S s ^ k).trace = ∑ p ∈ S, (↑p ^ (-s)) ^ k</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.hasSum_pow_mul_cos">RH.Sections.hasSum_pow_mul_cos</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hr0 : 0 ≤ r)
 (hr1 : r &lt; 1)
 (θ : ℝ)
-⊢ HasSum (fun k =&gt; r ^ (k + 1) * Real.cos (↑(k + 1) * θ)) ((r * Real.cos θ - r ^ 2) / (1 - 2 * r * Real.cos θ + r ^ 2))</pre></div><div class="ctx"><a class="mono" href="index.html#/search/Ex_loops">RH.Sections.Ex_loops</a> <span class="badge b-intake">intake</span><pre class="cc">(x : ℝ)
+⊢ HasSum (fun k =&gt; r ^ (k + 1) * Real.cos (↑(k + 1) * θ)) ((r * Real.cos θ - r ^ 2) / (1 - 2 * r * Real.cos θ + r ^ 2))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.Ex_loops">RH.Sections.Ex_loops</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
 (τ : ℝ)
 ⊢ HasSum
   (fun k =&gt; ∑ p ∈ RH.Sections.primesLe x, Real.log ↑p * ((1 / √↑p) ^ (k + 1) * Real.cos (↑(k + 1) * (τ * Real.log ↑p))))
-  ((RH.Thesis.archKernel τ - RH.Hammer.WeilCohnElkies.Ex x τ) / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/Ex_eq_archKernel_sub_loopKernel">RH.Sections.Ex_eq_archKernel_sub_loopKernel</a> <span class="badge b-intake">intake</span><pre class="cc">(x : ℝ)
+  ((RH.Thesis.archKernel τ - RH.Hammer.WeilCohnElkies.Ex x τ) / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.Ex_eq_archKernel_sub_loopKernel">RH.Sections.Ex_eq_archKernel_sub_loopKernel</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
 (τ : ℝ)
-⊢ RH.Hammer.WeilCohnElkies.Ex x τ = RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.Sections.riemannHypothesis_of_loop_completions">RH.Sections.riemannHypothesis_of_loop_completions</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (x : ℝ),
+⊢ RH.Hammer.WeilCohnElkies.Ex x τ = RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.Sections.riemannHypothesis_of_loop_completions">RH.Sections.riemannHypothesis_of_loop_completions</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (x : ℝ),
   2 &lt; x →
     ∃ M d s c,
       (∀ (j : Fin M), Real.log x &lt; s j) ∧
@@ -167,30 +175,30 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   other, so the traces of the first n powers fix the determinant of an n × n matrix. On the left, both lists for the
   level and height chosen above. On the right, the same recursion run on the fifteen walk counts of the Brandt matrix
   of level 167: it returns the coefficients of the characteristic polynomial, the last one the determinant.</p>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/search/esym_primeDiag">RH.Sections.esym_primeDiag</a> <span class="badge b-intake">intake</span><pre class="cc">(S : Finset ℕ)
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.esym_primeDiag">RH.Sections.esym_primeDiag</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (s : ℂ)
 (k : ℕ)
-⊢ RH.WalkCounts.esym (RH.Sections.primeDiag S s) k = ∑ T ∈ Finset.powersetCard k S, ∏ p ∈ T, ↑p ^ (-s)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/eulerDet_newton">RH.Sections.eulerDet_newton</a> <span class="badge b-intake">intake</span><pre class="cc">(S : Finset ℕ)
+⊢ RH.WalkCounts.esym (RH.Sections.primeDiag S s) k = ∑ T ∈ Finset.powersetCard k S, ∏ p ∈ T, ↑p ^ (-s)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.eulerDet_newton">RH.Sections.eulerDet_newton</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (s : ℂ)
 (k : ℕ)
 ⊢ (↑k + 1) * ∑ T ∈ Finset.powersetCard (k + 1) S, ∏ p ∈ T, ↑p ^ (-s) =
   ∑ i ∈ Finset.range (k + 1),
-    ((-1) ^ i * ∑ T ∈ Finset.powersetCard (k - i) S, ∏ p ∈ T, ↑p ^ (-s)) * ∑ p ∈ S, (↑p ^ (-s)) ^ (i + 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/eulerDet_cycle_expansion">RH.Sections.eulerDet_cycle_expansion</a> <span class="badge b-intake">intake</span><pre class="cc">(S : Finset ℕ)
+    ((-1) ^ i * ∑ T ∈ Finset.powersetCard (k - i) S, ∏ p ∈ T, ↑p ^ (-s)) * ∑ p ∈ S, (↑p ^ (-s)) ^ (i + 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Sections.eulerDet_cycle_expansion">RH.Sections.eulerDet_cycle_expansion</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (s : ℂ)
 (N : ℕ)
 ⊢ ∃ Q,
   Polynomial.derivative (RH.Sections.primeDiag S s).charpolyRev +
       (RH.Sections.primeDiag S s).charpolyRev *
         ∑ j ∈ Finset.range N, Polynomial.C (∑ p ∈ S, (↑p ^ (-s)) ^ (j + 1)) * Polynomial.X ^ j =
-    Polynomial.X ^ N * Q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/newton_esym">RH.WalkCounts.newton_esym</a> <span class="badge b-intake">intake</span><pre class="cc">(M : Matrix ι ι R)
+    Polynomial.X ^ N * Q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.WalkCounts.newton_esym">RH.WalkCounts.newton_esym</a> <span class="badge b-sealed">sealed</span><pre class="cc">(M : Matrix ι ι R)
 (k : ℕ)
 ⊢ (↑k + 1) * RH.WalkCounts.esym M (k + 1) =
-  ∑ i ∈ Finset.range (k + 1), (-1) ^ i * RH.WalkCounts.esym M (k - i) * (M ^ (i + 1)).trace</pre></div><div class="ctx"><a class="mono" href="index.html#/search/elemList_getLast">RH.WalkCounts.elemList_getLast</a> <span class="badge b-intake">intake</span><pre class="cc">(M : Matrix (Fin n) (Fin n) ℚ)
-⊢ (RH.WalkCounts.elemList (RH.WalkCounts.traces M)).getLast! = M.det</pre></div><div class="ctx"><a class="mono" href="index.html#/search/det_eq_of_traces_eq">RH.WalkCounts.det_eq_of_traces_eq</a> <span class="badge b-intake">intake</span><pre class="cc">(M : Matrix (Fin n) (Fin n) ℚ)
+  ∑ i ∈ Finset.range (k + 1), (-1) ^ i * RH.WalkCounts.esym M (k - i) * (M ^ (i + 1)).trace</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.WalkCounts.elemList_getLast">RH.WalkCounts.elemList_getLast</a> <span class="badge b-sealed">sealed</span><pre class="cc">(M : Matrix (Fin n) (Fin n) ℚ)
+⊢ (RH.WalkCounts.elemList (RH.WalkCounts.traces M)).getLast! = M.det</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.WalkCounts.det_eq_of_traces_eq">RH.WalkCounts.det_eq_of_traces_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(M : Matrix (Fin n) (Fin n) ℚ)
 (N : Matrix (Fin n) (Fin n) ℚ)
 (h : RH.WalkCounts.traces M = RH.WalkCounts.traces N)
-⊢ M.det = N.det</pre></div><div class="ctx"><a class="mono" href="index.html#/search/elem167">RH.WalkCounts.elem167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.WalkCounts.elemList RH.WalkCounts.walkCounts167 =
-  [1, 4, -17, -78, 99, 578, -212, -2066, 10, 3778, 550, -3351, -710, 1113, 324, -27]</pre></div><div class="ctx"><a class="mono" href="index.html#/search/det_of_walkCounts167">RH.WalkCounts.det_of_walkCounts167</a> <span class="badge b-intake">intake</span><pre class="cc">(B : Matrix (Fin 15) (Fin 15) ℚ)
+⊢ M.det = N.det</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.WalkCounts.elem167">RH.WalkCounts.elem167</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.WalkCounts.elemList RH.WalkCounts.walkCounts167 =
+  [1, 4, -17, -78, 99, 578, -212, -2066, 10, 3778, 550, -3351, -710, 1113, 324, -27]</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.WalkCounts.det_of_walkCounts167">RH.WalkCounts.det_of_walkCounts167</a> <span class="badge b-sealed">sealed</span><pre class="cc">(B : Matrix (Fin 15) (Fin 15) ℚ)
 (h : RH.WalkCounts.traces B = RH.WalkCounts.walkCounts167)
 ⊢ B.det = -27</pre></div></div>
   <div class="stats" id="nstats"></div>
@@ -259,17 +267,17 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <p class="lede">The third place is a graph with matrices on its links: the trace of a power of the edge matrix is the sum
   of the Wilson loops over the closed reduced paths of that length. Below, the notes of that folder, as written,
   including which of the three are derived from one another in Lean and which are not.</p>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/search/trace_W_pow">RH.IharaKM.trace_W_pow</a> <span class="badge b-intake">intake</span><pre class="cc">(G : RH.IharaKM.Graph V E)
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.IharaKM.trace_W_pow">RH.IharaKM.trace_W_pow</a> <span class="badge b-sealed">sealed</span><pre class="cc">(G : RH.IharaKM.Graph V E)
 (X : E → Matrix κ κ 𝕜)
 (n : ℕ)
-⊢ (RH.IharaKM.W G X ^ (n + 1)).trace = RH.IharaKM.loopSum G X n</pre></div><div class="ctx"><a class="mono" href="index.html#/search/cycle_expansion">RH.IharaKM.cycle_expansion</a> <span class="badge b-intake">intake</span><pre class="cc">(G : RH.IharaKM.Graph V E)
+⊢ (RH.IharaKM.W G X ^ (n + 1)).trace = RH.IharaKM.loopSum G X n</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.IharaKM.cycle_expansion">RH.IharaKM.cycle_expansion</a> <span class="badge b-sealed">sealed</span><pre class="cc">(G : RH.IharaKM.Graph V E)
 (X : E → Matrix κ κ 𝕜)
 (N : ℕ)
 ⊢ ∃ Q,
   Polynomial.derivative (RH.IharaKM.W G X).charpolyRev +
       (RH.IharaKM.W G X).charpolyRev *
         ∑ j ∈ Finset.range N, Polynomial.C (RH.IharaKM.loopSum G X j) * Polynomial.X ^ j =
-    Polynomial.X ^ N * Q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/extended_ihara">RH.IharaKM.extended_ihara</a> <span class="badge b-intake">intake</span><pre class="cc">(G : RH.IharaKM.Graph V E)
+    Polynomial.X ^ N * Q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.IharaKM.extended_ihara">RH.IharaKM.extended_ihara</a> <span class="badge b-sealed">sealed</span><pre class="cc">(G : RH.IharaKM.Graph V E)
 (hX : ∀ (e : E), IsUnit (X e).det)
 (u : 𝕜)
 (hu : 1 - u ^ 2 ≠ 0)
@@ -337,6 +345,10 @@ document.addEventListener('pointermove', ev => { const el = ev.target.closest &&
   tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
   let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
   tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
 
 
 const stat = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;

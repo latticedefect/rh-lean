@@ -34,12 +34,21 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
-  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-header h1{font-size:16px;margin:0;font-weight:650}
-header nav{display:flex;gap:4px;flex-wrap:wrap}
-header nav a{padding:4px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
 header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
 .spacer{flex:1}
 main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
 section{margin:0 0 44px}
@@ -95,9 +104,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Zeros and the Weil form</h1>
-  <nav><a href="#bal-s">Two ways</a><a href="#off-s">Off the line</a><a href="#far-s">At a distance</a><a href="#cnt-s">Counting</a></nav>
-  <span class="spacer"></span>
-  <nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav>
+  <nav class="sec"><a href="#bal-s">Two ways</a><a href="#off-s">Off the line</a><a href="#far-s">At a distance</a><a href="#cnt-s">Counting</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -178,7 +186,7 @@ pictures of the definitions, not receipts and not statuses.</footer>
 </main>
 <div id="tip"></div>
 <script>
-const D = {"nodes":{"RH.P2M.ConnesRZ.explicit_formula":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Wire.riemannHypothesis_of_weil_eq_onLine":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.Thesis.PhotonFree.exists_photonFree_window_neg":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.photonFree_iff_rh":{"o":false,"d":false,"e":true,"l":true,"ro":[]},"RH.LineCount.riemannHypothesis_iff_count":{"o":false,"d":false,"e":true,"l":false,"ro":[]},"RH.LineCount.N₀_unbounded":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.xi_hardySeq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.N₀_lt_N_of_offline":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.CC.cosTransform_Q":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.CC.exists_Qpre":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_sharp":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_riesz":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.OneSided.errK_one_eq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_mertens":{"o":false,"d":true,"e":false,"l":false,"ro":[]}},"intake":{"RH.OneSided.isWindow_mirrorWin":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.poleMoment_mirrorWin":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.weilSB_far_eq":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.neg_weilSB_le_of_photonFree":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.riemannHypothesis_of_photonFreePos":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.exists_photonFree_window_neg_of_offLine":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"}}};
+const D = {"nodes":{"RH.P2M.ConnesRZ.explicit_formula":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Wire.riemannHypothesis_of_weil_eq_onLine":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.Thesis.PhotonFree.exists_photonFree_window_neg":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.PhotonFree.photonFree_iff_rh":{"o":false,"d":false,"e":true,"l":true,"ro":[]},"RH.LineCount.riemannHypothesis_iff_count":{"o":false,"d":false,"e":true,"l":false,"ro":[]},"RH.LineCount.N₀_unbounded":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.xi_hardySeq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.LineCount.N₀_lt_N_of_offline":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.Thesis.CC.cosTransform_Q":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Thesis.CC.exists_Qpre":{"o":false,"d":false,"e":false,"l":true,"ro":[]},"RH.Stitch.TransferStep.widen_core":{"o":false,"d":false,"e":false,"l":true,"ro":["RH.Stitch.TransferStep.widen_core_ge_three"]},"RH.OneSided.riemannHypothesis_of_oneSided_sharp":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_riesz":{"o":false,"d":true,"e":false,"l":false,"ro":[]},"RH.OneSided.errK_one_eq":{"o":false,"d":false,"e":false,"l":false,"ro":[]},"RH.OneSided.riemannHypothesis_of_oneSided_mertens":{"o":false,"d":true,"e":false,"l":false,"ro":[]}},"intake":{"RH.OneSided.isWindow_mirrorWin":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.poleMoment_mirrorWin":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.weilSB_far_eq":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.neg_weilSB_le_of_photonFree":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.riemannHypothesis_of_photonFreePos":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"},"RH.OneSided.exists_photonFree_window_neg_of_offLine":{"f":"intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean","ax":"[Classical.choice, Quot.sound, propext]"}}};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
@@ -484,6 +492,10 @@ $('ws').addEventListener('input', e => { OM = +e.target.value; cancelAnimationFr
 $('mode').addEventListener('change', renderMap);
 renderFacts(); renderFarFacts(); renderBalance(); renderCount(); renderZ();
 let rz = 0; const onRZ = () => { clearTimeout(rz); rz = setTimeout(() => { renderBalance(); renderCount(); renderZ(); }, 120); }; addEventListener('resize', onRZ); if (window.ResizeObserver) new ResizeObserver(onRZ).observe(document.querySelector('main'));
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
 </script>
 </body>
 </html>
