@@ -113,6 +113,15 @@ is as open as before the run.
 
 ## 4. Not done
 
+**Quick test, LMFDB (Tom: "we have the lmfb mcp now can we use that insdead of these heavy calcls"; `scratch/lmfdb_zeros_check.py`,
+not a receipt).** `lfunc_lfunctions.positive_zeros` holds 30 zeros of `ζ` (to height 101, 100 bits) and 122 of `L(s, χ₋₄)`
+(to 199, about 30 digits). Below 40 they equal the target zeros the run above used (`breathing_ladder_2/data/zeros.json`)
+at double precision and agree with mpmath at 50 digits to `2·10⁻³¹` and `10⁻²⁹`; mpmath took 1.6 s. The database has
+L-function data (zeros, Euler factors, newforms); it has no Weil form, ground state, eigenvalue or trial energy, which are
+the cost of these runs. Its classical newforms give `dim S₂(Γ₀(167)) = 2 + 12` (`167.2.a.a`, `.b`) and 82 for
+`S₂^new(835, χ₅)`, the counts `2026-10-30_icosian_167` used for its base-change prediction; its Hilbert newforms over
+`ℚ(√5)` stop at level norm 4999, below that run's level `(167)` (norm 27889, 167 inert).
+
 The Toeplitz no-go of §2 in Lean; the two mechanical compositions named in §2 (`_weil_pairing_ground_states_cfun`,
 `_limit_dedekind_cfun`); the rerun of `door_ground_states` with the centred transform off the line (run,
 `2026-11-17_centred_envelope`: a trend to level 4 on `ζ` and 20 on `ℚ(i)`, which does not establish `hconv`; higher levels need new ground states); the two by-hand statements of §2 on the free prefactor,
