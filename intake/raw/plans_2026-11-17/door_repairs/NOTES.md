@@ -94,8 +94,11 @@ zero polynomials; `e^(p_k)`, `p_k` a polynomial close to `h − h_k`, is admissi
 **What they still need.** H2 and H3 at every level of the sequence (H1 for the special-form doors; the Toeplitz door's
 simple kernel), and `hconv`: for the half-plane doors with the pinned prefactor, `c_k Tθ_k → E · Ξ` locally uniformly on
 `Re s > ½`; for the whole-plane doors, the zero convergence above (with the pinned prefactor `c_k e^(iσ_k z/2)`, the
-same with `E` constant). The pinned forms are registered as `compute/receipts/2026-11-17_centred_envelope/proposal.md`
-(not run).
+same with `E` constant). The pinned forms were measured in `compute/receipts/2026-11-17_centred_envelope/` (both registered parts positive,
+every control passing): on `ζ`'s stored levels, at `σ = 0.6 … 3` and heights `≤ 10`, the centred transform over `ξ`,
+normalised at 2, falls toward 1 (`max |E − 1|` 2.63 at level 2, 0.77 at level 4; at height 30 still 165 at level 4);
+on `ℚ(i)` it settles slowly (its change over a doubling 11.2 at level 2.5, 1.65 at level 10); the zeros of the
+transforms carry `ζ`'s six zeros below 40 from level 3 on. A trend on stored levels, not a limit.
 
 ## 3. The window tower
 
@@ -109,6 +112,6 @@ same with `E` constant). The pinned forms are registered as `compute/receipts/20
 ## 4. Not done
 
 The Toeplitz no-go of §2 in Lean; the two mechanical compositions named in §2 (`_weil_pairing_ground_states_cfun`,
-`_limit_dedekind_cfun`); the rerun of `door_ground_states` with the centred transform off the line (registered,
-`2026-11-17_centred_envelope`, not run; no generator written); the two by-hand statements of §2 on the free prefactor,
+`_limit_dedekind_cfun`); the rerun of `door_ground_states` with the centred transform off the line (run,
+`2026-11-17_centred_envelope`: a trend to level 4 on `ζ` and 20 on `ℚ(i)`; higher levels need new ground states); the two by-hand statements of §2 on the free prefactor,
 in Lean.
