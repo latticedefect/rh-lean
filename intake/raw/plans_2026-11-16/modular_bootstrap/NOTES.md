@@ -795,8 +795,21 @@ proof). `μ(x)` = the lowest value of the archimedean form on windows of zero po
 `1.3054` at `3.9875` (the smallest), `1.3008` at 4 (no verdict). `J = 48` against `J = 64` moves `μ` by at most
 `3.6·10⁻⁷`. So in this basis the golden form is positive on windows of zero pole moment at every stored level below 4,
 with a margin of at least `1.3` times the square norm; the archimedean form alone turns negative there near `3.29`.
-Not shown: `PFLevelG x` (the minimum over a finite basis bounds the true infimum from above), the criterion, any level
-`≥ 4`.
+Not shown: `PFLevelG x` (the minimum over a finite basis bounds the true infimum from above).
+
+**The stretch `4 ≤ x ≤ 12`, measured** (Tom: "should we add more levels", "okay go", "for primes under 3 I think if we
+do a couple it's a good guide and will be save"; receipt `compute/receipts/2026-11-17_golden_ladder/`, verdict positive,
+all controls pass; a finite-basis minimum, not a proof). `μ_G(x)` = the lowest value of the golden form
+`2 Ar + log 5 · G + Σ (1 + χ₅(m)) Pr_m` on windows of zero pole moment, 161 levels in steps of `0.05`, `J = 64`; the
+terms that enter are 4 (weight 2), 5 (weight 1), 9 (weight 2), 11 (weight 2); 2, 3, 7, 8 have weight 0.
+`μ_G = 1.3008` at 4 (the stored margin, to 40 digits), `0.7555` at 5, `0.3076` at 6, `0.1106` at 7, `0.0360` at 8,
+`0.0119` at 9, `3.216·10⁻³` at 10, `8.745·10⁻⁴` at 11, `3.008·10⁻⁴` at 12; it first falls below `0.1` at `7.10`, below
+`10⁻²` at `9.20`, below `10⁻³` at `10.85`; it is positive and decreasing at every level. `J = 80` against `J = 64`:
+relative `1.1·10⁻⁵` at 5 rising to `6.8·10⁻⁴` at 12, so every level is inside the registered resolution (`x_res = 12`).
+The second eigenvalue stays between `2.55` and `0.72`: one direction carries the whole loss. The same code with the
+weights of `ζ` returns the stored `breathing_ladder` values at 3 and 4 in every digit. For comparison (stored, same
+basis): `ζ`'s lowest value is `9.5·10⁻⁴` at 3 and `9.9·10⁻⁸` at 4; `ℚ(i)`'s is `0.0216` at 8 and `1.7·10⁻⁴` at 12. Not
+shown: `PFLevelG x` at any level; anything above 12 (the terms at 16, 19, 25, 29, 31 enter next).
 
 ## 5. The paper in Lean: what is converted, what is not
 
