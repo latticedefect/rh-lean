@@ -57,8 +57,15 @@ are the check, not a merge. Every step that adds work also files it: into the DA
 - **Correct in place (Tom 2026-11-14: "make it tidy and incorporate the results").** When a result lands or contradicts a line, the
   line on that topic in `dag/STATE.md` is corrected or replaced in the same commit; a new dated entry alone is not filing. A new
   namespace gets its area in `scripts/viewer.py` (`AREA_OF_PREFIX`) in the same commit, so nothing sits under "Other".
-- Experiments: the Sage script's proposal block is filled before the run; the run writes its receipt folder; verdict
-  negative ⇒ `LIVE_PROOF.md` §8 the same day; `scripts/receipts-index.py` regenerates `compute/INDEX.md`.
+- **Try it first (Tom 2026-11-17: "these rules that you made up are too strict and you flinch before trying it", "can you change
+  them"; "the answer will likely be hiding and you will be quick to dismiss it").** A quick test is not an experiment. A scratch
+  computation (Sage, Python, a Lean snippet) that shows whether an idea holds is run at once: no proposal, no receipt, no asking
+  first, by a session or by an agent it briefs; a brief never forbids them. Scratch goes in the idea's `intake/` folder under
+  `scratch/`, and is reported as a quick test with its numbers as measured. An idea is not dropped untried because it is
+  RH-equivalent or resembles something in the record: say so, try it, and look inside it for the part that can be computed or proved.
+- Experiments (a result that goes on the record: `dag/STATE.md`, `LIVE_PROOF.md`, a docstring, a door's notes): the Sage script's
+  proposal block is filled before that run; the run writes its receipt folder; verdict negative ⇒ `LIVE_PROOF.md` §8 the same day;
+  `scripts/receipts-index.py` regenerates `compute/INDEX.md`. A quick test that matters is repeated this way before it is cited.
 - Statements: `Thm_` stub + `dag/nodes.yaml` entry + `@[blueprint]` + `scripts/lock-update.sh`; every open statement is
   wired to the root through a sealed door, so `FinalCheck`'s `sorryAx` traces to named open nodes.
 - Solutions: generated from their source by the pipeline (`scripts/extract_decl_graph.lean`, `scripts/extract_sketch_info.lean`,
