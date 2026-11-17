@@ -132,3 +132,22 @@ Tom: "Yes, add and run" (the LMFDB zero lists as an extra control). Three change
    stored matrices come from a 360-node quadrature whose accuracy beyond their own receipts' controls is not known,
    and a normalisation mismatch would show at order 1. No value of C2 had been computed.
 
+## Second amendment (2026-11-17, with the generator's commit, after its smoke test and before the run)
+
+The smoke test (`KNO_SMOKE=1`: one window at 20 digits; `X = 2, 3, 4` on 8, 10, 12 basis functions; kernels at 15
+digits; the family at `J = 12`, levels 2 to 8, from `.lake/edge/smoke/`) ran every stage. What it showed, and what it
+changes:
+
+1. **Seen in the smoke test, so no longer unseen.** The overlaps on the stored states are cheap and the smoke computed
+   them in full: `ζ`, least overlap 0.988426 at level 1.5 over the 201 levels; `ℚ(i)`, least 0.995121 at level 7.55 over
+   levels `≥ 5` (kernel at smoke precision). HO1 is therefore a confirmation, not a test. At `J = 12` on levels 2 to 8:
+   `zK` least 0.9657, `L2` least 0.9831; `B3` and `B2` bottoms after `1.3 x_c` at most 0.122 and 0.132. The defect at
+   `J ≤ 12`: about 0.14, 0.025, 0.0059 at `X = 2, 3, 4`. One window of HN at 20 digits: ratio `1.7·10⁻¹²`. Still unseen:
+   HN at 45 digits; every `ε` at `J = 40, 64, 80`; the family at `J = 80`; C2 and C6 at their registered sizes.
+2. **C4 is a convergence check, not an ordering.** As registered (`ε_40 ≤ ε_64 ≤ ε_80`) it assumed `ε_J` grows with `J`;
+   it does not, because the cut is truncated to its first `J` coefficients and so changes with `J` (smoke: at `X = 3`,
+   0.02494, 0.02484, 0.02538). C4 is: `|ε_64 − ε_80| ≤ 0.1 ε_80` and `|ε_40 − ε_80| ≤ 0.5 ε_80` at each `X` of HD.
+3. **A fault found and fixed in the generator before its commit.** C6b's sum over the zeros carried a factor `1/a²` that
+   does not belong there; with it the smoke gave a relative difference 0.246 (`= 1/a² − 1` at level 6), without it
+   `2·10⁻¹⁶`. The registered statement of C6b is unchanged.
+
