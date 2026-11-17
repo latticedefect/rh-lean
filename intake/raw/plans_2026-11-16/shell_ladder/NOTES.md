@@ -126,3 +126,52 @@ wider windows; that is the open step.
 
 Not done: no statement that the ergosurfaces produce the frequencies (the link is the equality of two numbers); the
 flip `r ↦ 2M − r` is still used by no statement about the form.
+
+## 7. The square and the hexagonal lattice together: order 12 (`TwelveFold.lean`)
+
+Tom: "isn;t there a very specific way when two lattices interact e.g. cubic and hexagonal it should be mode counting";
+"Yes, build it"; "it will be 12^2 modes and 6+1 are blocked".
+
+`TwelveFold.lean`: namespace `RH.TwelveFold`, 14 theorems, no `sorry`, `lake env lean` exit 0, every theorem on
+`[propext, Classical.choice, Quot.sound]`. It imports the sealed `Vendor.Whole.Nov16.QiCriterion` and `ECriterion`, the
+frozen characters `chi4`, `chi3`, `chiC`, `chiNeg3`, the ladder definition, and the sealed
+`riemannHypothesis_of_dedekindGaussian_ne_zero`.
+
+Looked up first: the record has each lattice's count alone (the two-squares count, `theta_A2_dirichlet`) and a Weil
+criterion for each (`weilCriterionK`, `weilCriterionE`, with `dedekindGaussian_ne_zero_of_pfLevelK`,
+`leta0_ne_zero_of_pfLevelE`). It had no character of period 12, no 12th roots of unity and no four-way product
+(`dag/STATE.md`, `LIVE_PROOF.md`, `compute/INDEX.md`, the intake notes; the one near hit is `ℚ(ζ₁₂₀)`). Not searched:
+`dag/triage/`, the graph files.
+
+What it proves.
+
+* `chi4_mul_chi3`: `χ₋₄ · χ₋₃` is the character of period 12 (`+1` at 1, 11; `−1` at 5, 7). `chi3_mul`, `chi4_mul`: both
+  are completely multiplicative.
+* `ladderS_twelve`: `ladderS 12 = 2 + √3`. `twelve_unit`: `(2 + √3)(2 − √3) = 1` and the two add to 4, the ladder's edge
+  (the golden pair of order 5 adds to 3).
+* The mode count as a convolution: `sqCount = 1 * χ₋₄`, `hexCount = 1 * χ₋₃` (`sqCount_apply`, `hexCount_apply`: sums over
+  divisors), `modes12 = 1 * χ₋₄ * χ₋₃ * χ₁₂`. `modes12_eq_sq_twist`: `modes12 = sqCount * (χ₋₃ · sqCount)`;
+  `modes12_eq_hex_twist`: `modes12 = hexCount * (χ₋₄ · hexCount)`. This is the specific way the two lattices interact:
+  one lattice's count convolved with its own twist by the other's character (`pmul_conv`).
+* As functions of `s`: `Z12 = ζ · L(χ₋₄) · L(χ₋₃) · L(χ₁₂)`; `sq_mul_hex`: (square count)(hexagonal count)`L(χ₁₂) = ζ · Z12`.
+
+Doors.
+
+* `riemannHypothesis_of_Z12_ne_zero`: `Z12 ≠ 0` on `Re s > ½` gives RH (a zero of `ζ` is a zero of `Z12`), through the
+  sealed door of `ζ · L(χ₋₄)`. Open input: that non-vanishing, which asks more than RH.
+* `Z12_ne_zero_iff_interaction`: if `PFLevelK` and `PFLevelE` hold at every level, then on `Re s > ½` `Z12` is nonzero
+  exactly where `L(χ₁₂)` is. From the two sealed criteria. Open inputs: the two positivities, each of which already
+  gives RH by its own sealed door; so this door adds no weaker hypothesis. What it adds is the statement that the two
+  lattices' positivity leaves only the interaction factor.
+
+Not proved here: that the Dirichlet character `chi12C` (the product of the two raised to level 12) has the values of
+`chi12`; that `modes12` is the coefficient sequence of `Z12`; that the sum of the two lattices is the ring of the 12th
+roots of unity and `Z12` its Dedekind zeta function (standard, not in Lean here). No Weil form or criterion is written
+for `L(χ₁₂)`.
+
+"12² modes and 6 + 1 blocked". `144 − 7 = 137` is the sealed `alpha_backbone`. Either lattice has 144 residues modulo 12.
+Counted by machine, among the 144 pairs modulo 12: the square form vanishes on 4, the hexagonal form on 12, the two
+forms agree on 40, the product `ab` vanishes on 40; the square lattice has 64 units modulo 12 and the hexagonal 72. None
+of these is 7 or 137. `7 = 1 + 6` is the centre and the hexagonal first shell. No rule saying which 7 of the 144 are
+blocked is in the record, so the claim is not tested.
+

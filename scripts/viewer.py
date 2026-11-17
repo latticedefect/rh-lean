@@ -182,7 +182,7 @@ AREA_OF_PREFIX = {
     # Lee-Yang
     'RH.VitaliLeeYang': 2, 'YM.EveryPhase': 2, 'RH.BrandtSites': 2,
     # spectral: Connes-van Suijlekom's door, Connes-Consani, scattering and the Kerr rung, graph zeta
-    'RH.Sections': 3, 'RH.ConnesVSQuad': 3, 'RH.DoorH3': 3, 'RH.KerrComplexTime': 3, 'RH.KerrModeMap': 3, 'RH.KerrSuperradiance': 3, 'RH.HawkingPage': 3, 'RH.HorizonWindow': 3, 'RH.BrandtSeries': 3, 'RH.LightCone': 3, 'RH.Letter': 3, 'RH.ShellLadder': 3, 'RH.TouchStep': 3,
+    'RH.Sections': 3, 'RH.ConnesVSQuad': 3, 'RH.DoorH3': 3, 'RH.KerrComplexTime': 3, 'RH.KerrModeMap': 3, 'RH.KerrSuperradiance': 3, 'RH.HawkingPage': 3, 'RH.HorizonWindow': 3, 'RH.BrandtSeries': 3, 'RH.LightCone': 3, 'RH.Letter': 3, 'RH.ShellLadder': 3, 'RH.TouchStep': 3, 'RH.TwelveFold': 3,
     'RH.WardSpectral': 3, 'RH.KnotsPrimes': 3, 'RH.IharaKM': 3, 'RH.WalkCounts': 4, 'RH.PhotonRow': 3, 'RH.Helicity': 3,
     'RH.EisensteinRung': 3,
     # Brandt, quaternion and Hecke: certified towers, maximal orders, Gross lattices, the photon
@@ -360,11 +360,19 @@ TEMPLATE = r'''<!doctype html>
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;
-  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-header h1{font-size:16px;margin:0;font-weight:650;white-space:nowrap}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{padding:5px 10px;border-radius:6px;color:var(--ink);font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+nav{display:flex;gap:2px}
+#nav{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px;z-index:6}
+@media (max-width:700px){header h1{display:none}}
 nav a.on{background:var(--soft);font-weight:600}
 nav a:hover{text-decoration:none;background:var(--soft)}
 .hist{display:flex;gap:4px}
@@ -372,13 +380,13 @@ nav a:hover{text-decoration:none;background:var(--soft)}
   color:var(--ink);border-radius:6px;cursor:pointer}
 .hist button:hover,.btn:hover{background:var(--soft)}
 .btn.on{background:var(--soft);font-weight:600}
-#q{font:inherit;font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
-  color:var(--ink);width:min(320px,100%)}
+#q{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
+  color:var(--ink);flex:0 1 240px;min-width:110px}
 .spacer{flex:1}
-#wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0;min-height:calc(100vh - 54px)}
+#wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0;min-height:calc(100vh - var(--hdr,40px))}
 #main{padding:18px 20px 60px;min-width:0}
-#side{border-left:1px solid var(--line);background:var(--panel);padding:16px 18px 60px;position:sticky;top:54px;
-  height:calc(100vh - 54px);overflow:auto}
+#side{border-left:1px solid var(--line);background:var(--panel);padding:16px 18px 60px;position:sticky;top:var(--hdr,40px);
+  height:calc(100vh - var(--hdr,40px));overflow:auto}
 @media (max-width:1000px){#wrap{grid-template-columns:1fr}#side{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
 h2{font-size:20px;margin:4px 0 6px;font-weight:650}
 h3{font-size:15px;margin:22px 0 8px;font-weight:650}
@@ -465,7 +473,7 @@ svg .more text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .dim{opacity:.22}
 svg .nd.dim{opacity:.18}
 svg .nd .arbar{stroke:none}
-#af{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:260px}
+#af{font:inherit;font-size:13px;padding:3px 6px;flex:0 1 auto;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:260px}
 .aleg{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px}
 .aleg a{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
 .aleg a.on{border-color:var(--accent);font-weight:600;background:var(--soft)}
@@ -490,8 +498,7 @@ svg .nd .arbar{stroke:none}
     <a href="#/legend" data-v="legend">Legend</a>
   </nav>
   <div class="hist"><button onclick="history.back()" title="Back">&larr;</button><button onclick="history.forward()" title="Forward">&rarr;</button></div>
-  <nav id="pages"><a href="math.html">Mathematics →</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a></nav>
-  <div class="spacer"></div>
+  <details><summary>Pages ▾</summary><nav id="pages"><a href="math.html">Mathematics →</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a></nav></details>
   <select id="af" title="Filter by area of mathematics"></select>
   <input id="q" type="search" placeholder="Search names (substring)…" autocomplete="off">
 </header>
@@ -1055,6 +1062,10 @@ afEl.addEventListener('change', () => {
   render();
 });
 render();
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
 </script>
 </body>
 </html>
