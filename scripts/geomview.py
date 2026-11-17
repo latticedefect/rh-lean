@@ -741,6 +741,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="card facts" id="w8-facts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
     <div class="ctl"><label for="w8t">time τ = <b id="w8tv"></b></label><input id="w8t" type="range" min="-1" max="1" step="0.005" value="-0.45"></div>
+    <div class="ctl"><label for="w8u">the flip τ ↦ 1/τ: <b id="w8uv">0%</b> of the way (paths and modes trade places at τ = 1)</label><input id="w8u" type="range" min="0" max="1" step="0.01" value="0"></div>
     <div><span style="font-size:13px;color:var(--muted);margin-right:8px">light up</span><span class="seg" id="w8mode"><button type="button" data-m="paths" class="on">paths, e<sup>−π|v|²/τ</sup></button><button type="button" data-m="modes">modes, e<sup>−πτ|v|²</sup></button></span></div>
     <button class="btn" id="w8play" type="button">Let it walk</button><button class="btn" id="w8flip" type="button">Flip τ ↦ 1/τ</button><button class="btn" id="w8spin" type="button">Pause rotation</button>
   </div></div>
@@ -1488,6 +1489,7 @@ const thetaP = t => { let s = 0; for (let n = 1; n <= 240; n++){ const e = Math.
 const Kret = tau => tau >= 0.5 ? 1 + thetaP(tau) : Math.pow(tau, -4) * (1 + thetaP(1 / tau));                                        // return density at time τ
 const shareW = (tau, n) => Math.pow(tau, -4) * 240 * S3[n] * Math.exp(-TAU * n / tau) / Kret(tau);                                     // paths winding by shell n
 let W8T = Math.pow(10, -0.45), W8M = 'paths', W8YAW = 0.6, W8PITCH = 1.22, W8SPIN = true, W8PLAY = 0, W8RAF = 0;
+let W8U = 0, W8B = {l: -0.45, m: 'paths'};   // the flip: u of the way from the base (log τ₀, picture) to (−log τ₀, the other picture)
 const W8P = (() => { const P = [{x: 0, y: 0, z: 0, n: 0}]; for (const n of [1, 2, 3]){ const a = D.shxy[n], z = D.shz[n]; for (let i = 0; i < z.length; i++) P.push({x: a[2 * i], y: a[2 * i + 1], z: z[i], n}); } return P; })();
 function renderW8Facts(){
   $('w8-facts').innerHTML = `<div>In the Lean, P₈(u) = Σ<sub>v≠0</sub> e<sup>−πu² vᵀE₈v</sup> and P₈reg(u) = P₈(u) − u<sup>−8</sup>. The lemma <span class="mono">theta_E8_inversion</span>
@@ -1551,17 +1553,19 @@ function renderW8Charts(){
     and the spectrum are mirror images, equal at τ = 1. <b>Flip τ ↦ 1/τ</b> runs that: time goes from τ to 1/τ through the self-dual point, the lighting switches there, and the cloud ends exactly as it began. The 3D axes are E8's Coxeter plane (the 30-fold turn, seen from above) and one direction of the plane of exponent 11.`; }
 let W8DIRTY = true;
 function w8Loop(){ if (W8SPIN && !document.hidden){ W8YAW += 0.0035; W8DIRTY = true; } if (W8DIRTY){ drawW8(); W8DIRTY = false; } W8RAF = requestAnimationFrame(w8Loop); }
-$('w8t').addEventListener('input', e => { W8T = 10 ** +e.target.value; renderW8(); });
-$('w8mode').querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { W8M = bt.dataset.m; $('w8mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === bt)); renderW8(); }));
-$('w8flip').addEventListener('click', () => { cancelAnimationFrame(W8PLAY); const l0 = Math.log10(W8T), t0 = performance.now(), m0 = W8M; let swapped = false;
-  const setMode = m => { W8M = m; $('w8mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); };
-  const step = now => { const a = Math.min(1, (now - t0) / 2600), lx = l0 * Math.cos(Math.PI * a);   // log τ runs from l0 to −l0, through τ = 1
-    if (!swapped && a >= 0.5){ swapped = true; setMode(m0 === 'paths' ? 'modes' : 'paths'); }
-    W8T = 10 ** lx; $('w8t').value = lx; renderW8(); if (a < 1) W8PLAY = requestAnimationFrame(step); };
+const w8SetMode = m => { W8M = m; $('w8mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); };
+const w8Base = () => { W8U = 0; W8B = {l: Math.log10(W8T), m: W8M}; $('w8u').value = 0; $('w8uv').textContent = '0%'; };
+function w8Apply(){ const lx = W8B.l * Math.cos(Math.PI * W8U);   // log τ runs from log τ₀ to −log τ₀ through τ = 1, where the two pictures trade places
+  W8T = 10 ** lx; $('w8t').value = lx; w8SetMode(W8U > 0.5 ? (W8B.m === 'paths' ? 'modes' : 'paths') : W8B.m); $('w8u').value = W8U; $('w8uv').textContent = Math.round(100 * W8U) + '%'; renderW8(); }
+$('w8t').addEventListener('input', e => { cancelAnimationFrame(W8PLAY); W8T = 10 ** +e.target.value; w8Base(); renderW8(); });
+$('w8mode').querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { w8SetMode(bt.dataset.m); w8Base(); renderW8(); }));
+$('w8u').addEventListener('input', e => { cancelAnimationFrame(W8PLAY); W8U = +e.target.value; w8Apply(); });
+$('w8flip').addEventListener('click', () => { cancelAnimationFrame(W8PLAY); const u0 = W8U, u1 = W8U > 0.5 ? 0 : 1, t0 = performance.now(), dur = 2600 * Math.max(0.15, Math.abs(u1 - u0));
+  const step = now => { const a = Math.min(1, (now - t0) / dur); W8U = u0 + (u1 - u0) * (0.5 - 0.5 * Math.cos(Math.PI * a)); w8Apply(); if (a < 1) W8PLAY = requestAnimationFrame(step); };
   W8PLAY = requestAnimationFrame(step); });
 $('w8spin').addEventListener('click', () => { W8SPIN = !W8SPIN; $('w8spin').textContent = W8SPIN ? 'Pause rotation' : 'Rotate'; });
 $('w8play').addEventListener('click', () => { cancelAnimationFrame(W8PLAY); let lx = -1; const t0 = performance.now();
-  const step = now => { lx = -1 + 2 * Math.min(1, (now - t0) / 9000); W8T = 10 ** lx; $('w8t').value = lx; renderW8(); if (lx < 1) W8PLAY = requestAnimationFrame(step); }; W8PLAY = requestAnimationFrame(step); });
+  const step = now => { lx = -1 + 2 * Math.min(1, (now - t0) / 9000); W8T = 10 ** lx; $('w8t').value = lx; w8Base(); renderW8(); if (lx < 1) W8PLAY = requestAnimationFrame(step); }; W8PLAY = requestAnimationFrame(step); });
 { const wrap = $('w-w8'); let drag = null;
   wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: W8YAW, pitch: W8PITCH}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
   wrap.addEventListener('pointermove', e => { if (!drag) return; W8YAW = drag.yaw + (e.clientX - drag.x) * 0.01; W8PITCH = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); W8DIRTY = true; });
