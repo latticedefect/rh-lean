@@ -1,0 +1,342 @@
+# scripts/intake_modules.tsv — the intake files that scripts/intake_graph.py compiles as modules into .lake/intake_build/
+# (gitignored) and reads into dag/intake_graph.jsonl. One row per file, in build order (a file after the files it imports).
+# Columns (tab-separated; empty = none):
+#   module   the module name (the file's stem; dotted under `root` for a library file)
+#   source   the intake file
+#   search   `ym` adds .lake/intake_ym/ (built by plans_2026-11-11/ym_positivity/build_ym_cluster.sh) to the search path
+#            `thesis` adds .lake/intake_thesis/ (the thesis modules, built by plans_2026-11-12/thesis_unit11_layout/build.sh)
+#   root     the folder the dotted module name is relative to (default: the file's folder)
+#   aliases  other names intake files import this module by, as `Plans.<date>.<alias>` (the 2026-11-10 layout's names)
+#   imports  modules the file's folder supplied by laying files one after another (its layout_*.sh), added as imports
+#   spans    the line ranges kept (1-based, inclusive) when the file's other lines are another listed file's declarations
+# The 124 `QiChunk_*` modules that `Cover` imports are built by plans_2026-11-11/qi_level_four/build_chunks.sh.
+module	source	search	root	aliases	imports	spans
+DedekindGaussian	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
+QiChain	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
+LevelFour	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
+Lift	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
+CheckComp	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
+CheckSound	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
+CoverCore	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
+Cover	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
+VitaliLeeYang	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
+BrandtSites	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
+BornFloor	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
+FourD	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
+IharaKM	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
+FiniteMassGap	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
+WeilKernel	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean	ym
+HurwitzWilson	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean	ym
+Prop41	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean			ConnesQuadProp41
+ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean			ConnesQuadArchLevy	Prop41	1-39,50-71,107-599
+Gaps	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean			ConnesQuadGaps
+Toeplitz	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean			ConnesQuadToeplitz
+PhotonRow	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean			ConnesQuadPhotonRow
+Helicity	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean			ConnesQuadHelicity
+GoldenResidue	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
+ModeMap	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean			KerrModeMap
+WardSpectral	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean			KerrWardSpectral
+Superradiance	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean			KerrSuperradiance
+KnotsPrimes	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
+NullWindow	intake/raw/plans_2026-11-08/null_window/NullWindow.lean
+FoldStep	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
+HarchDischarge	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
+WindowTowerRefuted	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
+Joins	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
+EisensteinPoint	intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean
+EisensteinRung	intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean
+Euler23	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
+Gross23	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
+GrossLattice	intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean
+MaximalLam0	intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean
+MonsterFlip	intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean
+PrimePath	intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean
+RungMap	intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean
+KerrComplexTime	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
+NaturalHodgeWiring	intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean
+RealisationNoGo	intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean
+TowerLimit	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
+RungTwo	intake/raw/plans_2026-11-07/rung_two/RungTwo.lean
+SectorSplit	intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean
+SoninFourier	intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean
+ThetaFourier	intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean
+BrandtGap	intake/raw/plans_2026-11-07/weil_positivity/BrandtGap.lean
+G1Fields	intake/raw/plans_2026-11-07/weil_positivity/G1Fields.lean
+G1Rel	intake/raw/plans_2026-11-07/weil_positivity/G1Rel.lean
+HasseElliptic	intake/raw/plans_2026-11-07/weil_positivity/HasseElliptic.lean
+HeckeMatch	intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean
+L1	intake/raw/plans_2026-11-07/weil_positivity/L1.lean
+L2	intake/raw/plans_2026-11-07/weil_positivity/L2.lean
+WeilStatement	intake/raw/plans_2026-11-07/weil_positivity/WeilStatement.lean
+WeilStepEnd	intake/raw/plans_2026-11-07/weil_positivity/WeilStepEnd.lean
+GoldenRH	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
+GoldenStep	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
+HyperbolicKappa	intake/raw/plans_2026-11-07/zq_switch/HyperbolicKappa.lean
+MagicMap	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
+OneWindow	intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean
+RungMagic	intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean
+SwitchAlgebra	intake/raw/plans_2026-11-07/zq_switch/SwitchAlgebra.lean
+StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.PositiveExponentialSums	intake/raw/axiommath_stacks/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Trace/PositiveExponentialSums.lean		intake/raw/axiommath_stacks
+RamanujanFromDeligne	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromDeligne.lean
+RankinFromDeligne	intake/raw/plans_2026-11-07/weil_deligne/RankinFromDeligne.lean
+RamanujanFromPointCount	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromPointCount.lean
+ESWeilFromWeil	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeil.lean
+ESWeilFromWeilKummer	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeilKummer.lean
+ESWeilFromFLT	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromFLT.lean
+EichlerFromFLTWeil	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromFLTWeil.lean				ESWeilFromFLT
+BrandtHalfFromEmbedding	intake/raw/plans_2026-11-07/weil_deligne/BrandtHalfFromEmbedding.lean				EichlerFromFLTWeil
+FrSurjectiveFromFLT	intake/raw/plans_2026-11-07/weil_deligne/FrSurjectiveFromFLT.lean				ESWeilFromFLT
+EichlerFromRamanujan	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromRamanujan.lean
+BandLevel	intake/raw/plans_2026-11-10/band_level/BandLevel.lean
+CoupledNoGo	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
+PhotonDoors	intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean
+RouteDoors	intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean
+WireConnes	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
+WireGolden	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
+WireKerr	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
+WireRungs	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
+WireWeil	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
+LevelFive	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
+Lift5	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
+CheckComp5	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
+CheckSound5	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
+BornPhoton	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
+CoverCore5	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
+Cover5	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
+GroundStateDoor	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
+EisensteinChain	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
+QiGroundStateDoor	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
+OddPrimeTwo	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
+TowerLimitRealisation	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
+TowerLimitResidue	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
+CertTower	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
+CertTowerGap	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean	
+ChiZeroFamily	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
+WeilCriterionKBody	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
+WeilCriterionK	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean	thesis
+ZetaCounts	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
+WireStacks	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean
+LevinsonStep	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
+Parity	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
+Fourier	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
+LevelTwoForm	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
+Bounds	intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean
+OddSector	intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean
+Certificate	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
+EvenTrial	intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean
+OddSectorTwo	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
+CrossPairing	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
+LevinsonEquiv	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean	thesis
+PhotonPole	intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean
+Sections	intake/raw/plans_2026-11-14/sections/Sections.lean
+SCount	intake/raw/plans_2026-11-14/s_count/SCount.lean
+SectionsGrassmann	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
+SectionsLevel	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
+SectionsStep	intake/raw/plans_2026-11-14/sections/SectionsStep.lean
+WilsonCycles	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
+NonnegativeMellinBoundary	intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean
+OneSidedDoor	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean
+RieszReader	intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean
+TailPrimitive	intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean
+RieszDoor	intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean
+NewtonBridge	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
+OneSidedWire	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedWire.lean
+OneSidedGeneral	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean
+MertensOneSided	intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean
+GrassmannLoops	intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean
+OneSidedZ	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean
+DilationAverage	intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean
+DilationDoor	intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean
+PoleReader	intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean
+AbelBridge	intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean
+GoldenDoor	intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean
+CrossSmooth	intake/raw/plans_2026-11-15/one_sided_riesz/CrossSmooth.lean
+Compositions	intake/raw/plans_2026-11-15/compositions/Compositions.lean
+FarPairing	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairing.lean
+FarPairingDoor	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean
+PositivityDoor	intake/raw/plans_2026-11-15/one_sided_riesz/PositivityDoor.lean
+LevelJoins	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
+MultiplierCover	intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean
+PieceTransform	intake/raw/plans_2026-11-15/one_sided_riesz/PieceTransform.lean
+PhotonFreeDoor	intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean
+KFarPairing	intake/raw/plans_2026-11-15/one_sided_riesz/KFarPairing.lean
+WilsonPencil	intake/raw/plans_2026-11-15/ym_krein_pencil/WilsonPencil.lean
+TraceDoubling	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceDoubling.lean
+TraceConcentration	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceConcentration.lean
+HeckeBlocking	intake/raw/plans_2026-11-15/hecke_blocking/HeckeBlocking.lean
+ZetaPoleDoor	intake/raw/plans_2026-10-30/ZetaPoleDoor.lean
+Lucas	intake/raw/plans_2026-10-30/window_doors/Lucas.lean
+Main	intake/raw/plans_2026-10-31/connes_consani/Main.lean				Definitions.Def_RH_Thesis_CC,Theorems.Thm_RH_Thesis_CC_archKernel_ge_partial,Theorems.Thm_RH_Thesis_CC_archKernel_zero_ge,Theorems.Thm_RH_Thesis_CC_archKernel_zero_gt2,Theorems.Thm_RH_Thesis_CC_cosTransform_Q,Theorems.Thm_RH_Thesis_CC_cosTransform_abs,Theorems.Thm_RH_Thesis_CC_cumulative_bathtub,Theorems.Thm_RH_Thesis_CC_deriv_contDiff,Theorems.Thm_RH_Thesis_CC_exists_Qpre,Theorems.Thm_RH_Thesis_CC_fourier_sq_window,Theorems.Thm_RH_Thesis_CC_fourier_window,Theorems.Thm_RH_Thesis_CC_hasSum_arch,Theorems.Thm_RH_Thesis_CC_hasSum_t0,Theorems.Thm_RH_Thesis_CC_hasSum_termK,Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq,Theorems.Thm_RH_Thesis_CC_integrable_mul_cont,Theorems.Thm_RH_Thesis_CC_integral_sin_window,Theorems.Thm_RH_Thesis_CC_photonFree_le_seven_fifths,Theorems.Thm_RH_Thesis_CC_photonFree_upto_1_4,Theorems.Thm_RH_Thesis_CC_plancherel_window,Theorems.Thm_RH_Thesis_CC_poleMoment_Q,Theorems.Thm_RH_Thesis_CC_primeComb_eq_zero_of_lt_two,Theorems.Thm_RH_Thesis_CC_re_inv_tail,Theorems.Thm_RH_Thesis_CC_step_bathtub,Theorems.Thm_RH_Thesis_CC_sum_t0_ge,Theorems.Thm_RH_Thesis_CC_t0_ge,Theorems.Thm_RH_Thesis_CC_termK_nonneg,Theorems.Thm_RH_Thesis_CC_window_hasCompactSupport	1-42,46-46,52-52,61-61,78-79,96-96,102-108,111-111,122-122,147-148,159-159,175-207,292-299,308-308,312-312,320-513,516-566,585-588,600-600,646-650,659-659,676-676,682-682,694-694,708-708,724-922,927-937,956-966,971-1008,1019-1025,1123-1272
+Open	intake/raw/plans_2026-10-31/connes_consani/Open.lean
+Finite	intake/raw/plans_2026-10-31/connes_vansuijlekom/Finite.lean
+FourthMoment	intake/raw/plans_2026-10-31/sonnet_grind/FourthMoment.lean
+Stitch	intake/raw/plans_2026-10-31/sonnet_grind/Stitch.lean
+BCGNS	intake/raw/plans_2026-11-01/bostconnes/BCGNS.lean
+BCPartition	intake/raw/plans_2026-11-01/bostconnes/BCPartition.lean
+BCSpec	intake/raw/plans_2026-11-01/bostconnes/BCSpec.lean
+ArgumentPrinciple	intake/raw/plans_2026-11-01/bridge_port/ArgumentPrinciple.lean
+XiHub	intake/raw/plans_2026-11-01/connect_leeyang/XiHub.lean
+Connect	intake/raw/plans_2026-11-01/debruijn/Connect.lean
+DeBruijnLadder	intake/raw/plans_2026-11-01/debruijn/DeBruijnLadder.lean
+Door1	intake/raw/plans_2026-11-01/doors/door1/Door1.lean
+Door2	intake/raw/plans_2026-11-01/doors/door2/Door2.lean
+Door3	intake/raw/plans_2026-11-01/doors/door3/Door3.lean
+Gas_scratch	intake/raw/plans_2026-11-01/doors/door3/Gas_scratch.lean
+Door4	intake/raw/plans_2026-11-01/doors/door4/Door4.lean
+Ghost	intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean
+E8Theta	intake/raw/plans_2026-11-01/packing/E8Theta.lean
+KreinGuptaBleuler	intake/raw/plans_2026-11-01/paths/KreinGuptaBleuler.lean
+SpecZCohomology	intake/raw/plans_2026-11-01/paths/SpecZCohomology.lean
+ArchSplit	intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean
+DoorWiden	intake/raw/plans_2026-11-03/door_widen/DoorWiden.lean
+FillDeBruijn	intake/raw/plans_2026-11-03/fill/FillDeBruijn.lean
+FillM3M7	intake/raw/plans_2026-11-03/fill/FillM3M7.lean
+check_feeds	intake/raw/plans_2026-11-03/scan/check_feeds.lean
+Stitches	intake/raw/plans_2026-11-03/stitches/Stitches.lean
+WidenPrime	intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean
+CollapseBridge	intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean				Definitions.Def_RH_Tower_DimensionCollapse,Theorems.Thm_RH_DimensionCollapse_d2Lines_iff,Theorems.Thm_RH_DimensionCollapse_d2Lines_imp_higher,Theorems.Thm_RH_DimensionCollapse_e8Lines_iff_d4Lines,Theorems.Thm_RH_DimensionCollapse_rh_iff_d4Lines,Theorems.Thm_RH_DimensionCollapse_rh_iff_e8Lines,Theorems.Thm_RH_DimensionCollapse_rh_of_strip,Vendor.Whole.Nov05.EFBridge	1-9842,9849-9869,9890-9890,9908-9910,9938-9938,9948-9948,9953-9953,9959-9959,9962-9962,9966-9966,10160-10160,10169-10169,10356-10356,10363-10372,10375-10375,10380-10380,10384-10384,10439-10439,10446-10446,10457-10457,10461-10461,10487-10487,10501-10501,10515-10515,10521-10530,10535-10535,10540-10540,10567-10567,10594-10594,10600-10600,10607-10607,10617-10617,10647-10647,10657-10664,10668-10668,10672-10672,10676-10676,10685-10685,10690-10690,10695-10695,10698-10698,10702-10702,10711-10711,10715-10744
+DimCascade	intake/raw/plans_2026-11-05/dimension_collapse/DimCascade.lean
+WidenCoreHammer	intake/raw/plans_2026-11-05/hammer/WidenCoreHammer.lean
+EFBridge	intake/raw/plans_2026-11-05/line_count/EFBridge.lean
+Dictionary	intake/raw/openai_knp/Dictionary.lean
+FlipTemperature	intake/raw/plans_2026-11-08/flip_temperature/FlipTemperature.lean
+PinningLemma	intake/raw/plans_2026-11-08/thesis_gaps/PinningLemma.lean
+Doubling	intake/raw/plans_2026-11-08/doubling/Doubling.lean
+V265AtPin	intake/raw/lattice_collab/pin/V265AtPin.lean
+SethWindow	intake/raw/lattice_collab/pin/SethWindow.lean
+SethWindowArch	intake/raw/lattice_collab/pin/SethWindowArch.lean
+Cutoff	intake/raw/plans_2026-11-08/level_three/Cutoff.lean
+ZeroSquares	intake/raw/plans_2026-11-08/level_three/ZeroSquares.lean
+Divisors	intake/raw/plans_2026-11-08/jacobian_specZ/Divisors.lean
+Orbits	intake/raw/plans_2026-11-08/jacobian_specZ/Orbits.lean
+ThetaOrbits	intake/raw/plans_2026-11-08/jacobian_specZ/ThetaOrbits.lean
+PrimonGasLeeYang	intake/raw/plans_2026-11-12/p2_theta/PrimonGasLeeYang.lean
+Oscillator	intake/raw/plans_2026-11-12/p2_theta/Oscillator.lean
+V319ShellCount	intake/raw/lattice_collab/pin/V319ShellCount.lean
+V319AtPin	intake/raw/lattice_collab/pin/V319AtPin.lean
+OneSidedFarDoor	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedFarDoor.lean
+WiringPass	intake/raw/plans_2026-11-15/wiring_pass/WiringPass.lean
+WiringPass2	intake/raw/plans_2026-11-15/wiring_pass/WiringPass2.lean
+WiringPass3	intake/raw/plans_2026-11-15/wiring_pass/WiringPass3.lean
+WiringPass4	intake/raw/plans_2026-11-15/wiring_pass/WiringPass4.lean
+WiringPass5	intake/raw/plans_2026-11-15/wiring_pass/WiringPass5.lean
+WiringAuto	intake/raw/plans_2026-11-15/wiring_pass/WiringAuto.lean
+ChiL	intake/raw/plans_2026-11-16/qi_criterion/ChiL.lean
+QiDoor	intake/raw/plans_2026-11-16/qi_criterion/QiDoor.lean
+QiCriterion	intake/raw/plans_2026-11-16/qi_criterion/QiCriterion.lean
+QiLevelSix	intake/raw/plans_2026-11-16/qi_criterion/QiLevelSix.lean
+ChiGen	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiGen.lean
+ChiNeg3	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiNeg3.lean
+GenDoor	intake/raw/plans_2026-11-16/eisenstein_criterion/GenDoor.lean
+EFarPairing	intake/raw/plans_2026-11-16/eisenstein_criterion/EFarPairing.lean
+ECriterion	intake/raw/plans_2026-11-16/eisenstein_criterion/ECriterion.lean
+ThreeForm	intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean
+DkExact	intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean
+KValues	intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean
+DiagLemmas	intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean
+DiagModes	intake/raw/plans_2026-11-16/odd_sector_three/DiagModes.lean
+Cert3	intake/raw/plans_2026-11-16/odd_sector_three/Cert3.lean
+Odd3	intake/raw/plans_2026-11-16/odd_sector_three/Odd3.lean
+OddSectorThree	intake/raw/plans_2026-11-16/odd_sector_three/OddSectorThree.lean
+RicciHorth	intake/raw/plans_2026-11-16/ricci_clip_horth/RicciHorth.lean
+HopfE8	intake/raw/plans_2026-11-16/hopf_e8/HopfE8.lean
+HawkingPage	intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean
+Bootstrap	intake/raw/plans_2026-11-16/modular_bootstrap/Bootstrap.lean
+StepThree	intake/raw/plans_2026-11-16/modular_bootstrap/StepThree.lean
+Winding	intake/raw/plans_2026-11-16/modular_bootstrap/Winding.lean
+GoldenChain	intake/raw/plans_2026-11-16/modular_bootstrap/GoldenChain.lean
+Midpoint	intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean
+TouchStep	intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean
+TwelveFold	intake/raw/plans_2026-11-16/shell_ladder/TwelveFold.lean
+CriticalDuality	intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean
+WidenCoreAttempt	intake/raw/plans_2026-11-17/widen_core_attempt/WidenCoreAttempt.lean
+GalerkinRepair	intake/raw/plans_2026-11-17/door_repairs/GalerkinRepair.lean
+GroundStateRepair	intake/raw/plans_2026-11-17/door_repairs/GroundStateRepair.lean
+ScaleNoGo	intake/raw/plans_2026-11-17/door_repairs/ScaleNoGo.lean
+LetterConvergence	intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean
+HorizonWindow	intake/raw/plans_2026-11-16/thesis_holonomy/HorizonWindow.lean
+BrandtSeries	intake/raw/plans_2026-11-16/thesis_holonomy/BrandtSeries.lean
+LightCone	intake/raw/plans_2026-11-16/thesis_holonomy/LightCone.lean
+PrimeFixedPoint	intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean
+RealAxisDoor	intake/raw/plans_2026-11-17/real_axis_door/RealAxisDoor.lean
+LeeYangOpening	intake/raw/plans_2026-11-17/leeyang_opening/LeeYangOpening.lean
+GrossKeatingHeight	intake/raw/plans_2026-11-17/gross_keating/GrossKeatingHeight.lean
+EisensteinIndex	intake/raw/plans_2026-11-17/eisenstein_congruence/EisensteinIndex.lean
+PoleWeight	intake/raw/plans_2026-11-17/additive_overdraft/PoleWeight.lean
+MomentOperator	intake/raw/plans_2026-11-17/ym_gap_newer/MomentOperator.lean
+GoldenTree	intake/raw/plans_2026-11-17/ym_gap_newer/GoldenTree.lean
+PrimeTrees	intake/raw/plans_2026-11-17/ym_gap_newer/PrimeTrees.lean
+GoldenArithmetic	intake/raw/plans_2026-11-17/ym_gap_newer/GoldenArithmetic.lean
+WalkEntropy	intake/raw/plans_2026-11-17/ym_gap_newer/WalkEntropy.lean
+LatticeClasses	intake/raw/plans_2026-11-17/ym_gap_newer/LatticeClasses.lean
+Ramanujan167a	intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167a.lean
+Ramanujan167b	intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167b.lean
+TwoPlaces	intake/raw/plans_2026-11-17/ym_gap_newer/TwoPlaces.lean
+ClassField	intake/raw/plans_2026-11-17/ym_gap_newer/ClassField.lean
+PolyakovClasses	intake/raw/plans_2026-11-17/ym_gap_newer/PolyakovClasses.lean
+LinkHolonomy	intake/raw/plans_2026-11-17/ym_gap_newer/LinkHolonomy.lean
+Level23	intake/raw/plans_2026-11-17/ym_gap_newer/Level23.lean
+Flip167	intake/raw/plans_2026-11-17/ym_gap_newer/Flip167.lean
+Level167Curves	intake/raw/plans_2026-11-17/ym_gap_newer/Level167Curves.lean
+HalfBlock	intake/raw/plans_2026-11-17/ym_gap_newer/HalfBlock.lean
+E8Block	intake/raw/plans_2026-11-17/ym_gap_newer/E8Block.lean
+HolonomyTrace	intake/raw/plans_2026-11-17/ym_gap_newer/HolonomyTrace.lean
+WindingCopies	intake/raw/plans_2026-11-17/ym_gap_newer/WindingCopies.lean
+HankelGap	intake/raw/plans_2026-11-17/ym_gap_newer/HankelGap.lean
+TreeFoldDoor	intake/raw/plans_2026-11-17/ym_gap_newer/TreeFoldDoor.lean
+# thesis_final_2026-11-17 (NOTES.md): the 15 sphere-packing port modules of the E₂ closure that RHClose.EisensteinFricke imports, then the folder's modules that compile (not BrandtAsAutomorphicForm, ContinuumBridge, AxiomCheck)
+SpherePacking.ModularForms.BigO	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/BigO.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.Equivs	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/Equivs.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.IteratedDerivs	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/IteratedDerivs.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.TSumDerivWithin	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/TSumDerivWithin.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.Basic	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/Basic.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.Cotangent	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/Cotangent.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.G2	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/G2.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.QExpansion	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/QExpansion.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.IntPNat	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/IntPNat.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.Cauchylems	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/Cauchylems.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.LimUnderLemmas	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/LimUnderLemmas.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.TendsToLemmas	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/TendsToLemmas.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.E2.Basic	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Basic.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SlashActionAuxil	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.E2.Transform	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+RHClose.EisensteinFricke	intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFricke.lean		intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final
+Framework.Substrate.SpinlessBootstrap	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/SpinlessBootstrap.lean		intake/raw/thesis_final_2026-11-17/lean
+Framework.Substrate.HagedornGibbsBias	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/HagedornGibbsBias.lean		intake/raw/thesis_final_2026-11-17/lean
+SheetSwapIcosian	intake/raw/thesis_final_2026-11-17/09_strong_yangmills_qed_precision/review_checks_2026-10-29/sheet_swap_icosian/SheetSwapIcosian.lean
+YMClosure.FourLevelPackage	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FourLevelPackage.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.IntegerMassGapPositivity	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/IntegerMassGapPositivity.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.FoldUnfoldOperator	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FoldUnfoldOperator.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.HeckeOperatorsFromFLT	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/HeckeOperatorsFromFLT.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CMSZLatticeAtH167	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CMSZLatticeAtH167.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.BrandtAsCMSZBigraph	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtAsCMSZBigraph.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.SpherePackingStubs	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpherePackingStubs.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.SpinCountsByDecide	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpinCountsByDecide.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.VacuumStability	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/VacuumStability.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.StrongResolventContraction	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/StrongResolventContraction.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.KreinMassGap	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/KreinMassGap.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangProof	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangProof.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangAsano	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangAsano.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangClose	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangClose.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangFull	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangFull.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangNSpin	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpin.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangNSpinFull	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.YangMillsAtLevel167	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsAtLevel167.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Theorem_YM1	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Theorem_YM2	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM2.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Theorem_YM3	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM3.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.ClayCorollary	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/ClayCorollary.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CascadeAsProjectiveLimit	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CascadeAsProjectiveLimit.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.BCSK25SurfaceSumLink	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BCSK25SurfaceSumLink.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Cha21AreaLawComposition	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Cha21AreaLawComposition.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CNS25_SigmaModel_FromBrandt	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CNS25_SigmaModel_FromBrandt.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Viazovska_E8_Cascade_d8	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Viazovska_E8_Cascade_d8.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CKMRV_Leech_Cascade_d24	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CKMRV_Leech_Cascade_d24.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.BrandtGJBridge	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtGJBridge.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.NissimDeligneComposition	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.RicciFlowSurgery	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowSurgery.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.RicciFlowConvergence	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.YangMillsMeasure	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsMeasure.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.YangMillsExistence	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+SquareDoor	intake/raw/plans_2026-11-17/additive_overdraft/SquareDoor.lean

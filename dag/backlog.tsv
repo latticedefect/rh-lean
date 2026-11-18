@@ -1,0 +1,640 @@
+# intake Lean files of plans_2026-10-30..11-06 (SpherePacking ports left out) against scripts/pipeline/units/*.json and dag/transfer.yaml; generated 2026-11-06
+# labels of UNFILED rows (2026-11-15), in the status column: for a file on the map (dag/intake_graph.jsonl) `door: k of n` (k of its n theorems conclude RH or an equivalence), `feeds a door` / `feeds a door: k of n` (theorems some intake door uses), `on the map, no door`; for a file not on the map, the verdict of scripts/dupscan.py. Regenerate after the map or the scan changes.
+status	theorems	sorry	file
+SEALED(whole file)	31	0	intake/raw/plans_2026-10-30/ZetaPoleDoor.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-10-30/window_doors/Lucas.lean
+UNFILED(not compiled: imports outside the repo build: RiemannHypothesis.TheSwing, RiemannHypothesis.PairGramExpansion)	4	0	intake/raw/plans_2026-10-30/window_doors/PhotonFree.lean
+UNFILED(in the DAG)	2	0	intake/raw/plans_2026-10-31/cfsg/A4S4.lean
+SEALED(whole file; the declarations the DAG already holds are left out)	66	0	intake/raw/plans_2026-10-31/connes_consani/Main.lean
+UNFILED(new: 2 of 2; held: an unproved statement in the Lean)	2	3	intake/raw/plans_2026-10-31/connes_consani/Open.lean
+SEALED(whole file)	15	0	intake/raw/plans_2026-10-31/connes_vansuijlekom/Finite.lean
+SEALED(unit42)	56	0	intake/raw/plans_2026-10-31/connes_vansuijlekom/Full.lean
+SEALED(unit42)	36	0	intake/raw/plans_2026-10-31/doubling/Doubling.lean
+SEALED(unit40)	19	1	intake/raw/plans_2026-10-31/golden_icosian/GoldenSplit.lean
+UNFILED(in the DAG)	4	0	intake/raw/plans_2026-10-31/golden_icosian/IcosianData.lean
+SEALED(unit40)	46	0	intake/raw/plans_2026-10-31/golden_icosian/IcosianGroup.lean
+UNFILED(copy: 2 in the DAG, 1 in another intake file)	3	0	intake/raw/plans_2026-10-31/sonnet_grind/ArchFacts.lean
+SEALED(whole file)	7	0	intake/raw/plans_2026-10-31/sonnet_grind/FourthMoment.lean
+UNFILED(no theorems)	0	3	intake/raw/plans_2026-10-31/sonnet_grind/Hurwitz.lean
+SEALED(unit36)	12	0	intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean
+SEALED(whole file)	3	0	intake/raw/plans_2026-10-31/sonnet_grind/Stitch.lean
+UNFILED(not scanned)	0	1	intake/raw/plans_2026-10-31/sonnet_grind/Unfilled.lean
+SEALED(unit40)	36	0	intake/raw/plans_2026-10-31/thermo_47/Core.lean
+SEALED(unit40)	20	0	intake/raw/plans_2026-10-31/thermo_47/Jitter.lean
+SEALED(unit40)	49	0	intake/raw/plans_2026-10-31/thermo_47/Packing.lean
+SEALED(unit40)	4	0	intake/raw/plans_2026-10-31/thermo_47/Theta.lean
+SEALED(unit40)	25	0	intake/raw/plans_2026-10-31/thermo_47/Tower.lean
+SEALED(unit42)	86	0	intake/raw/plans_2026-11-01/bet/Bet.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-01/bostconnes/BCGNS.lean
+UNFILED(not compiled: imports outside the repo build: Plans.Nov01.Ruelle.PrimonFerromagnet)	7	0	intake/raw/plans_2026-11-01/bostconnes/BCLeeYang.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-01/bostconnes/BCPartition.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-01/bostconnes/BCSpec.lean
+SEALED(whole file)	33	1	intake/raw/plans_2026-11-01/bridge_port/ArgumentPrinciple.lean
+SEALED(unit42)	3	0	intake/raw/plans_2026-11-01/bridge_port/Connect.lean
+SEALED(unit42)	9	0	intake/raw/plans_2026-11-01/bridge_port/GramPhotonSplit.lean
+SEALED(unit42)	29	2	intake/raw/plans_2026-11-01/bridge_port/HalfChain.lean
+SEALED(unit45)	17	0	intake/raw/plans_2026-11-01/bridge_port/KappaRH.lean
+SEALED(unit42)	13	0	intake/raw/plans_2026-11-01/bridge_port/VisibleZeros.lean
+SEALED(unit36)	6	1	intake/raw/plans_2026-11-01/ccfill/CCFill.lean
+SEALED(unit42)	30	0	intake/raw/plans_2026-11-01/collab/OriginalMellinRH.lean
+SEALED(unit37)	5	0	intake/raw/plans_2026-11-01/connect_groups/BrandtCharpoly.lean
+SEALED(unit40)	13	0	intake/raw/plans_2026-11-01/connect_groups/BrandtGolden.lean
+SEALED(unit40)	7	0	intake/raw/plans_2026-11-01/connect_groups/CoxeterFrobenius.lean
+SEALED(unit40)	32	1	intake/raw/plans_2026-11-01/connect_groups/E8Arithmetic.lean
+SEALED(unit40)	21	1	intake/raw/plans_2026-11-01/connect_groups/Octavians.lean
+SEALED(unit40)	52	0	intake/raw/plans_2026-11-01/connect_groups/OrderLadder.lean
+SEALED(unit35)	6	0	intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean
+SEALED(unit35)	23	0	intake/raw/plans_2026-11-01/connect_leeyang/RealZeroDoor.lean
+UNFILED(new: 11 of 19; held: 8 of 19 already in the DAG; with those left out, the other proofs do not go through on the DAG's definitions)	19	0	intake/raw/plans_2026-11-01/connect_leeyang/XiHub.lean
+SEALED(unit42)	66	0	intake/raw/plans_2026-11-01/counting/Counting.lean
+SEALED(whole file)	9	0	intake/raw/plans_2026-11-01/debruijn/Connect.lean
+SEALED(whole file)	4	2	intake/raw/plans_2026-11-01/debruijn/DeBruijnLadder.lean
+UNFILED(new: 9 of 14; held: an unproved statement in the Lean)	14	4	intake/raw/plans_2026-11-01/doors/door1/Door1.lean
+UNFILED(new: 13 of 22; held: an unproved statement in the Lean)	22	3	intake/raw/plans_2026-11-01/doors/door2/Door2.lean
+UNFILED(in the DAG)	11	0	intake/raw/plans_2026-11-01/doors/door3/B_scratch.lean
+UNFILED(new: 3 of 31; held: an unproved statement in the Lean)	31	6	intake/raw/plans_2026-11-01/doors/door3/Door3.lean
+UNFILED(not compiled: imports outside the repo build: Plans.Nov01.Ruelle.PrimonStages)	24	2	intake/raw/plans_2026-11-01/doors/door3/Door3Gas.lean
+SEALED(whole file)	16	0	intake/raw/plans_2026-11-01/doors/door3/Gas_scratch.lean
+UNFILED(new: 30 of 40; held: an unproved statement in the Lean)	35	4	intake/raw/plans_2026-11-01/doors/door4/Door4.lean
+UNFILED(new: 21 of 26; held: an unproved statement in the Lean)	26	4	intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean
+UNFILED(in the DAG)	55	1	intake/raw/plans_2026-11-01/doors/hzero/HZero.lean
+SEALED(unit40)	83	1	intake/raw/plans_2026-11-01/e8fold/E8Fold.lean
+SEALED(unit42)	43	0	intake/raw/plans_2026-11-01/flips/Flips.lean
+SEALED(unit37)	28	0	intake/raw/plans_2026-11-01/hodge/Hodge.lean
+UNFILED(copy: 181 in the DAG, 3 in another intake file)	179	5	intake/raw/plans_2026-11-01/jensen/Jensen.lean
+UNFILED(in the DAG)	122	1	intake/raw/plans_2026-11-01/jensen/LogConcave.lean
+UNFILED(not compiled: imports outside the repo build: SpherePacking.CohnElkies.LPBound, SpherePacking.CohnElkies.Poiss)	7	0	intake/raw/plans_2026-11-01/packing/CohnElkiesBesideWeil.lean
+SEALED(whole file)	11	0	intake/raw/plans_2026-11-01/packing/E8Theta.lean
+SEALED(unit40)	25	0	intake/raw/plans_2026-11-01/packing/MassFormula.lean
+SEALED(unit40)	1	0	intake/raw/plans_2026-11-01/packing_mine/DualCertificate.lean
+SEALED(unit40)	9	0	intake/raw/plans_2026-11-01/packing_mine/GeomTail.lean
+SEALED(unit42)	8	0	intake/raw/plans_2026-11-01/paths/Casimir.lean
+SEALED(unit42)	2	0	intake/raw/plans_2026-11-01/paths/FirstFailure.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-01/paths/KreinGuptaBleuler.lean
+SEALED(unit42)	4	0	intake/raw/plans_2026-11-01/paths/Shedding.lean
+SEALED(whole file)	1	0	intake/raw/plans_2026-11-01/paths/SpecZCohomology.lean
+SEALED(unit42)	5	0	intake/raw/plans_2026-11-01/paths/WeightDynamic.lean
+SEALED(unit51)	2	0	intake/raw/plans_2026-11-01/paths/WeilHodge.lean
+UNFILED(in the DAG)	4	0	intake/raw/plans_2026-11-01/paths/WeilRiemannRoch.lean
+SEALED(unit42)	43	0	intake/raw/plans_2026-11-01/riemannroch/RiemannRoch.lean
+SEALED(unit34)	4	0	intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean
+SEALED(unit34)	9	1	intake/raw/plans_2026-11-01/ruelle/Brandt167.lean
+SEALED(unit34)	5	1	intake/raw/plans_2026-11-01/ruelle/BrandtData.lean
+SEALED(unit34)	4	2	intake/raw/plans_2026-11-01/ruelle/Full.lean
+SEALED(unit35)	18	0	intake/raw/plans_2026-11-01/ruelle/Ising167.lean
+SEALED(unit35)	12	0	intake/raw/plans_2026-11-01/ruelle/LeeYangFamily.lean
+SEALED(unit34)	19	4	intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean
+SEALED(unit35)	6	0	intake/raw/plans_2026-11-01/ruelle/PrimonFerromagnet.lean
+SEALED(unit35)	3	0	intake/raw/plans_2026-11-01/ruelle/PrimonStages.lean
+SEALED(unit34)	18	2	intake/raw/plans_2026-11-01/ruelle/Proof.lean
+SEALED(unit41)	77	3	intake/raw/plans_2026-11-01/scattering/Scattering.lean
+SEALED(unit42)	11	0	intake/raw/plans_2026-11-01/span/Span.lean
+SEALED(unit42)	21	0	intake/raw/plans_2026-11-01/specz_examples/SpecGraphExamples.lean
+SEALED(unit37)	47	1	intake/raw/plans_2026-11-02/es_tower/EsTower.lean
+SEALED(unit41)	43	0	intake/raw/plans_2026-11-02/rh_curves/PointCounts.lean
+SEALED(unit41)	26	0	intake/raw/plans_2026-11-02/rh_curves/TriangleGroups.lean
+UNFILED(not compiled: imports outside the repo build: SpherePacking)	0	0	intake/raw/plans_2026-11-02/sphere_packing/check/AxiomCheck.lean
+UNFILED(not compiled: imports outside the repo build: SpherePacking.CohnElkies.LPBound, SpherePacking.Dim8.E8.Packing,)	0	0	intake/raw/plans_2026-11-02/sphere_packing_mathinc/check/AxiomCheck.lean
+SEALED(unit41)	45	0	intake/raw/plans_2026-11-02/triangle_trace/EllipticLimit.lean
+SEALED(unit41)	8	0	intake/raw/plans_2026-11-03/attack_curves/Rankin.lean
+SEALED(unit41)	3	0	intake/raw/plans_2026-11-03/attack_curves/Rung.lean
+SEALED(whole file)	12	1	intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean
+SEALED(unit41)	61	0	intake/raw/plans_2026-11-03/companion/Companion.lean
+SEALED(unit37)	22	1	intake/raw/plans_2026-11-03/door_cascade/DoorCascade.lean
+SEALED(unit38)	21	0	intake/raw/plans_2026-11-03/door_debruijn/DoorDeBruijn.lean
+SEALED(whole file)	32	0	intake/raw/plans_2026-11-03/door_widen/DoorWiden.lean
+SEALED(whole file)	139	1	intake/raw/plans_2026-11-03/fill/FillDeBruijn.lean
+UNFILED(in the DAG)	31	0	intake/raw/plans_2026-11-03/fill/FillM13.lean
+SEALED(whole file)	77	0	intake/raw/plans_2026-11-03/fill/FillM3M7.lean
+SEALED(unit37)	322	0	intake/raw/plans_2026-11-03/fill/FillM8.lean
+UNFILED(in the DAG)	24	0	intake/raw/plans_2026-11-03/fold_door/FoldDoor.lean
+SEALED(unit41)	77	0	intake/raw/plans_2026-11-03/fold_orbits/FoldOrbits.lean
+SEALED(unit40)	61	0	intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean
+SEALED(unit41)	52	0	intake/raw/plans_2026-11-03/horn/Horn.lean
+SEALED(unit41)	78	0	intake/raw/plans_2026-11-03/horn_v2/HornWick.lean
+SEALED(unit41)	36	0	intake/raw/plans_2026-11-03/ladder_ring/LadderRing.lean
+UNFILED(compile error)	0	0	intake/raw/plans_2026-11-03/scan/check_exact.lean
+SEALED(whole file)	18	0	intake/raw/plans_2026-11-03/scan/check_feeds.lean
+SEALED(unit41)	3	0	intake/raw/plans_2026-11-03/screw/Screw.lean
+SEALED(unit41)	134	0	intake/raw/plans_2026-11-03/sheet_swap/SheetSwap.lean
+SEALED(unit41)	6	0	intake/raw/plans_2026-11-03/stepanov_chase/StepanovChase.lean
+SEALED(whole file)	19	1	intake/raw/plans_2026-11-03/stitches/Stitches.lean
+SEALED(unit41)	138	0	intake/raw/plans_2026-11-03/triangle_family/TriangleFamily.lean
+SEALED(unit41)	24	0	intake/raw/plans_2026-11-03/triangle_geometric/Scattering.lean
+UNFILED(in the DAG)	55	0	intake/raw/plans_2026-11-03/triangle_geometric/TriangleGeometric.lean
+SEALED(whole file)	47	0	intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean
+SEALED(whole file; the declarations the DAG already holds are left out)	217	1	intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-05/dimension_collapse/DimCascade.lean
+SEALED(unit37)	6	0	intake/raw/plans_2026-11-05/dimension_collapse/DimensionCollapse.lean
+SEALED(unit38)	202	4	intake/raw/plans_2026-11-05/dimension_collapse/JensenHardyCollapse.lean
+SEALED(unit37)	10	0	intake/raw/plans_2026-11-05/dimension_collapse/WLevel.lean
+UNFILED(in the DAG)	1	0	intake/raw/plans_2026-11-05/hammer/CubicDisc.lean
+SEALED(unit39)	4	0	intake/raw/plans_2026-11-05/hammer/DLadderMap.lean
+SEALED(unit38)	175	1	intake/raw/plans_2026-11-05/hammer/DeBruijnWired.lean
+UNFILED(in the DAG)	5	0	intake/raw/plans_2026-11-05/hammer/EulerPoisson.lean
+SEALED(unit36)	2	0	intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean
+SEALED(unit38)	4	0	intake/raw/plans_2026-11-05/hammer/GaussBoundary.lean
+UNFILED(in the DAG)	5	0	intake/raw/plans_2026-11-05/hammer/HodgeOfDensity.lean
+UNFILED(copy: 191 in the DAG, 3 in another intake file)	189	4	intake/raw/plans_2026-11-05/hammer/JensenClosed.lean
+UNFILED(in the DAG)	9	0	intake/raw/plans_2026-11-05/hammer/NaturalOfMeasure.lean
+SEALED(unit38)	3	0	intake/raw/plans_2026-11-05/hammer/PacketFlip.lean
+UNFILED(in the DAG)	2	0	intake/raw/plans_2026-11-05/hammer/Regroup.lean
+SEALED(unit36)	6	0	intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean
+SEALED(unit36)	1	0	intake/raw/plans_2026-11-05/hammer/StripCS.lean
+SEALED(unit40)	51	0	intake/raw/plans_2026-11-05/hammer/WeilCohnElkies.lean
+UNFILED(new: 1 of 2; held: an unproved statement in the Lean)	2	2	intake/raw/plans_2026-11-05/hammer/WidenCoreHammer.lean
+UNFILED(in the DAG)	3	0	intake/raw/plans_2026-11-05/hammer/WidenDilate.lean
+SEALED(unit36)	3	0	intake/raw/plans_2026-11-05/hammer/WidenEps.lean
+SEALED(unit36)	4	0	intake/raw/plans_2026-11-05/hammer/WidenHammer.lean
+SEALED(unit36)	2	0	intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean
+SEALED(unit36)	3	0	intake/raw/plans_2026-11-05/hammer/WidenTwo.lean
+SEALED(unit36)	1	0	intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean
+SEALED(unit36)	4	0	intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean
+UNFILED(in the DAG)	8	0	intake/raw/plans_2026-11-05/hammer/XiLine.lean
+UNFILED(in the DAG)	46	0	intake/raw/plans_2026-11-05/hammer/XiReflect.lean
+SEALED(whole file)	208	1	intake/raw/plans_2026-11-05/line_count/EFBridge.lean
+UNFILED(in the DAG)	11	0	intake/raw/plans_2026-11-05/line_count/LineCount.lean
+UNFILED(in the DAG)	62	1	intake/raw/plans_2026-11-05/line_count/PoissonCount.lean
+UNFILED(in the DAG)	80	1	intake/raw/plans_2026-11-05/line_count/Tie.lean
+SEALED(unit39)	94	1	intake/raw/plans_2026-11-05/line_count/Wire.lean
+DUPLICATE(of flt_laws/CosetConditions heckeIncidence_forget, sealed unit33)	1	0	intake/raw/plans_2026-11-06/flt_laws/HeckeForget.lean
+DUPLICATE(p=167 case of flt_laws/MaximalLam1, sealed unit33; isOrder_O = sealed isOrder_Lam1)	23	0	intake/raw/plans_2026-11-06/flt_laws/Order167.lean
+SEALED(unit40)	2	0	intake/raw/plans_2026-11-06/golden_fold/GoldenFoldVacuous.lean
+SEALED(unit9)	9	0	intake/raw/plans_2026-10-29/closing_shot/S13_D_right.lean
+SEALED(unit11)	4	0	intake/raw/plans_2026-10-30/window_doors/Attempt.lean
+SEALED(unit11)	4	0	intake/raw/plans_2026-10-30/window_doors/Krein.lean
+SEALED(unit11)	5	0	intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean
+SEALED(unit16)	125	0	intake/raw/plans_2026-10-31/band/Band.lean
+SEALED(unit14)	17	0	intake/raw/plans_2026-10-31/base/BaseCase.lean
+SEALED(unit17)	10	0	intake/raw/plans_2026-10-31/cfsg/A5.lean
+SEALED(unit17)	125	0	intake/raw/plans_2026-10-31/cfsg/Dickson.lean
+SEALED(unit17)	438	0	intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean
+SEALED(unit17)	9	0	intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean
+SEALED(unit17)	4	0	intake/raw/plans_2026-10-31/cfsg/S3.lean
+SEALED(unit16)	19	0	intake/raw/plans_2026-10-31/connes_consani/Prolate.lean
+SEALED(unit16)	12	3	intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean
+SEALED(unit12)	26	0	intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean
+SEALED(unit12)	3	0	intake/raw/plans_2026-10-31/euler/EulerRefutation.lean
+SEALED(unit12)	5	0	intake/raw/plans_2026-10-31/golden/GoldenDilation.lean
+SEALED(unit14)	3	0	intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean
+SEALED(unit14)	3	0	intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean
+SEALED(unit14)	1	0	intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean
+SEALED(unit14)	10	0	intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean
+SEALED(unit13)	22	0	intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean
+SEALED(unit14)	7	0	intake/raw/plans_2026-10-31/hub/Hub.lean
+SEALED(unit12)	4	0	intake/raw/plans_2026-10-31/kerr_throat/KerrThroat.lean
+SEALED(unit12)	3	0	intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean
+SEALED(unit17)	4	0	intake/raw/plans_2026-10-31/ricci/BornHeight.lean
+SEALED(unit17)	7	0	intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean
+SEALED(unit17)	101	0	intake/raw/plans_2026-10-31/ricci/CMOrders.lean
+SEALED(unit17)	160	0	intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean
+SEALED(unit17)	3	0	intake/raw/plans_2026-10-31/ricci/FixedOdd.lean
+SEALED(unit17)	3	0	intake/raw/plans_2026-10-31/ricci/PendantDisc.lean
+SEALED(unit17)	5	0	intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean
+SEALED(unit17)	5	0	intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean
+SEALED(unit13)	1	0	intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean
+SEALED(unit15)	12	0	intake/raw/plans_2026-10-31/six/CMPoints.lean
+SEALED(unit15)	3	0	intake/raw/plans_2026-10-31/six/Mellin.lean
+SEALED(unit15)	9	0	intake/raw/plans_2026-10-31/six/SpectralSigned.lean
+SEALED(unit15)	6	0	intake/raw/plans_2026-10-31/six/StripLine.lean
+SEALED(unit14)	6	0	intake/raw/plans_2026-10-31/throat/ThroatGram.lean
+SEALED(unit12)	6	2	intake/raw/plans_2026-10-31/transfer/Transfer.lean
+SEALED(unit23)	11	0	intake/raw/plans_2026-11-01/banach/BanachWiden.lean
+SEALED(unit18)	6	0	intake/raw/plans_2026-11-01/cmfrob/CMFrobFixed.lean
+SEALED(unit23w2)	9	0	intake/raw/plans_2026-11-01/connect_flt/Bridge167.lean
+SEALED(unit23w2)	27	0	intake/raw/plans_2026-11-01/connect_flt/Cert41.lean
+SEALED(unit23w2)	31	0	intake/raw/plans_2026-11-01/connect_flt/Cert83.lean
+SEALED(unit23w2)	61	0	intake/raw/plans_2026-11-01/connect_flt/Connect167.lean
+SEALED(unit23w2)	10	0	intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean
+SEALED(unit23w2)	27	0	intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean
+SEALED(unit23w2)	49	0	intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean
+SEALED(unit20)	9	0	intake/raw/plans_2026-11-01/evenground/EvenGround.lean
+SEALED(unit20)	3	0	intake/raw/plans_2026-11-01/evenground/PhotonSplit.lean
+SEALED(unit23w2)	17	0	intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean
+SEALED(unit23)	8	0	intake/raw/plans_2026-11-01/golden5/GoldenFive.lean
+SEALED(unit23)	8	0	intake/raw/plans_2026-11-01/hasse/HasseDerivatives.lean
+SEALED(unit23)	4	0	intake/raw/plans_2026-11-01/hasse/IharaZeros.lean
+SEALED(unit23)	1	0	intake/raw/plans_2026-11-01/hasse/RamanujanBound.lean
+SEALED(unit23)	8	0	intake/raw/plans_2026-11-01/hasse/RiemannHypothesisHEC.lean
+SEALED(unit23)	2	0	intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean
+SEALED(unit23)	3	0	intake/raw/plans_2026-11-01/hasse/StepanovAuxiliary.lean
+SEALED(unit23)	1	0	intake/raw/plans_2026-11-01/hasse/StepanovDegreeBounds.lean
+SEALED(unit23)	11	0	intake/raw/plans_2026-11-01/hasse/StepanovNonSquare.lean
+SEALED(unit23)	1	0	intake/raw/plans_2026-11-01/hasse/StepanovPolynomial.lean
+SEALED(unit23)	15	0	intake/raw/plans_2026-11-01/hasse/StepanovSystem.lean
+SEALED(unit23)	2	0	intake/raw/plans_2026-11-01/hasse/StepanovVanishing.lean
+SEALED(unit23)	2	0	intake/raw/plans_2026-11-01/hasse/WardIdentity.lean
+SEALED(unit19)	9	0	intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean
+SEALED(unit26)	83	0	intake/raw/plans_2026-11-01/polya/Polya.lean
+SEALED(unit23)	14	0	intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean
+SEALED(unit23w2)	5	0	intake/raw/plans_2026-11-01/ricci_brandt/BrandtData.lean
+SEALED(unit23w2)	17	0	intake/raw/plans_2026-11-01/ricci_brandt/BrandtMatrix167.lean
+SEALED(unit23w2)	4	0	intake/raw/plans_2026-11-01/ricci_brandt/ConcreteRamanujan167.lean
+SEALED(unit23w2)	1	0	intake/raw/plans_2026-11-01/ricci_brandt/DelignePSD167.lean
+SEALED(unit23w2)	6	0	intake/raw/plans_2026-11-01/ricci_brandt/DelignePSD167Kernel.lean
+SEALED(unit23w2)	6	0	intake/raw/plans_2026-11-01/ricci_brandt/GoldenIrrationality.lean
+SEALED(unit23w2)	9	0	intake/raw/plans_2026-11-01/ricci_brandt/IharaRicciOperator.lean
+SEALED(unit23w2)	2	0	intake/raw/plans_2026-11-01/ricci_brandt/QuadBound.lean
+SEALED(unit23w2)	55	0	intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean
+SEALED(unit23w2)	35	0	intake/raw/plans_2026-11-01/ricci_brandt/RicciClip.lean
+SEALED(unit23w2)	7	0	intake/raw/plans_2026-11-01/ricci_brandt/RicciFlow.lean
+SEALED(unit23w2)	33	0	intake/raw/plans_2026-11-01/ricci_brandt/RicciFlowMassGap.lean
+SEALED(unit23w2)	6	0	intake/raw/plans_2026-11-01/ricci_brandt/RicciPhotonProjection.lean
+SEALED(unit23w2)	4	0	intake/raw/plans_2026-11-01/ricci_brandt/SpectralSlice.lean
+SEALED(unit22)	49	5	intake/raw/plans_2026-11-01/stitch/Stitch.lean
+SEALED(unit22)	3	1	intake/raw/plans_2026-11-01/stitch/WidenCore.lean
+SEALED(unit24)	6	0	intake/raw/plans_2026-11-01/thesis_xi/Andreief.lean
+SEALED(unit24)	7	0	intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean
+SEALED(unit24)	17	0	intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean
+SEALED(unit24)	12	0	intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean
+SEALED(unit24)	74	0	intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean
+SEALED(unit24)	17	1	intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean
+SEALED(unit24)	17	1	intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean
+SEALED(unit24)	5	0	intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean
+LEDGER	9	0	intake/raw/plans_2026-11-01/thesis_xi/Throat.lean
+SEALED(unit24)	9	0	intake/raw/plans_2026-11-01/thesis_xi/Xi.lean
+SEALED(unit24)	8	0	intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean
+SEALED(unit24)	0	0	intake/raw/plans_2026-11-01/thesis_xi/Zeros.lean
+SEALED(unit25)	14	0	intake/raw/plans_2026-11-01/throat/Throat.lean
+SEALED(unit28)	87	0	intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean
+SEALED(unit28)	14	0	intake/raw/plans_2026-11-02/band_hM/BandHM.lean
+SEALED(unit30)	72	0	intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean
+SEALED(unit30)	18	0	intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean
+SEALED(unit30)	92	0	intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean
+SEALED(unit30)	76	0	intake/raw/plans_2026-11-02/berrykeating/BKModular.lean
+SEALED(unit30)	2	0	intake/raw/plans_2026-11-02/berrykeating/BKOperator.lean
+SEALED(unit30)	40	0	intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean
+SEALED(unit30)	14	0	intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean
+SEALED(unit30)	11	0	intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean
+SEALED(unit27)	20	0	intake/raw/plans_2026-11-02/digamma_fix/ArchLogSharp.lean
+SEALED(unit27)	7	0	intake/raw/plans_2026-11-02/digamma_fix/BalanceResidue.lean
+SEALED(unit27)	48	0	intake/raw/plans_2026-11-02/digamma_fix/DigammaQuarter.lean
+SEALED(unit27)	19	0	intake/raw/plans_2026-11-02/digamma_fix/LevyEnergy.lean
+SEALED(unit29)	183	0	intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean
+SEALED(unit29)	115	0	intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean
+SEALED(unit29)	198	0	intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean
+SEALED(unit29)	96	0	intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean
+SEALED(unit29)	80	0	intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean
+SEALED(unit29)	53	0	intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean
+SEALED(unit29)	28	0	intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean
+SEALED(unit29)	90	0	intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean
+SEALED(unit27)	48	0	intake/raw/plans_2026-11-02/ghost_digamma/GhostDigamma.lean
+SEALED(unit29)	8	0	intake/raw/plans_2026-11-02/hum167/Hum167.lean
+SEALED(unit30)	3	0	intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean
+SEALED(unit30)	25	0	intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean
+SEALED(unit29)	2	0	intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean
+SEALED(unit32)	52	0	intake/raw/plans_2026-11-05/hardy/Hardy.lean
+SEALED(unit33)	9	0	intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean
+SEALED(unit33)	30	0	intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean
+SEALED(unit33)	10	0	intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean
+SEALED(unit33)	12	0	intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromDeligne.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_deligne/RankinFromDeligne.lean
+SEALED(whole file; test of dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeil.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	2	0	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromWeilKummer.lean
+SEALED(whole file; test of dag/plans/2026-11-07_weil_eichler_chain.md)	4	0	intake/raw/plans_2026-11-07/weil_deligne/ESWeilFromFLT.lean
+SEALED(whole file; test of dag/plans/2026-11-07_weil_eichler_chain.md)	2	0	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromFLTWeil.lean
+SEALED(whole file; test of dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_deligne/BrandtHalfFromEmbedding.lean
+SEALED(whole file; test of dag/plans/2026-11-07_weil_eichler_chain.md)	2	0	intake/raw/plans_2026-11-07/weil_deligne/FrSurjectiveFromFLT.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_deligne/RamanujanFromPointCount.lean
+SEALED(whole file; test of dag/plans/2026-11-07_weil_eichler_chain.md)	6	0	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromRamanujan.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_positivity/L1.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	1	0	intake/raw/plans_2026-11-07/weil_positivity/L2.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	0	0	intake/raw/plans_2026-11-07/weil_positivity/WeilStatement.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	4	0	intake/raw/plans_2026-11-07/weil_positivity/BrandtGap.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	7	0	intake/raw/plans_2026-11-07/weil_positivity/WeilStepEnd.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	22	0	intake/raw/plans_2026-11-07/weil_positivity/HasseElliptic.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	22	2	intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	2	0	intake/raw/plans_2026-11-07/weil_positivity/G1Fields.lean
+SEALED(unit48)	40	1	intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean
+TEST(dag/plans/2026-11-07_weil_eichler_chain.md)	2	0	intake/raw/plans_2026-11-07/weil_positivity/G1Rel.lean
+SEALED(unit46)	20	0	intake/raw/plans_2026-11-07/zq_switch/SwitchAlgebra.lean
+SEALED(unit46)	4	0	intake/raw/plans_2026-11-07/zq_switch/HyperbolicKappa.lean
+SEALED(unit46)	79	0	intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean
+SEALED(unit46)	6	0	intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean
+SEALED(unit44)	53	1	intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean
+SEALED(unit47)	7	0	intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean
+SEALED(unit47)	4	0	intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean
+SEALED(unit47)	7	0	intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean
+SEALED(unit63)	17	0	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
+SEALED(whole file)	11	0	intake/raw/openai_knp/Dictionary.lean
+SEALED(unit49)	7	0	intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean
+SEALED(unit61)	45	0	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
+SEALED(unit49)	16	0	intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean
+SEALED(unit49)	12	0	intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean
+SEALED(whole file)	28	0	intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean
+SEALED(whole file)	3	0	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
+SEALED(whole file)	6	0	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
+SEALED(whole file)	12	0	intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean
+SEALED(whole file)	21	0	intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean
+SEALED(whole file)	18	0	intake/raw/plans_2026-11-07/rung_two/RungTwo.lean
+SEALED(whole file)	22	0	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
+SEALED(whole file)	9	0	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
+SEALED(whole file)	54	0	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
+SEALED(whole file)	7	0	intake/raw/plans_2026-11-08/flip_temperature/FlipTemperature.lean
+UNFILED(in the DAG)	2	0	intake/raw/plans_2026-11-08/loogle_connections/DoorsFromSource.lean
+SEALED(unit63)	1	0	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
+SEALED(unit55)	17	0	intake/raw/plans_2026-11-08/loogle_connections/Connections.lean
+SEALED(unit61)	19	0	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
+SEALED(whole file)	37	0	intake/raw/plans_2026-11-08/thesis_gaps/PinningLemma.lean
+SEALED(whole file)	10	0	intake/raw/plans_2026-11-08/doubling/Doubling.lean
+SEALED(whole file)	51	0	intake/raw/lattice_collab/pin/V265AtPin.lean
+SEALED(whole file)	54	0	intake/raw/lattice_collab/pin/SethWindow.lean
+SEALED(whole file)	35	0	intake/raw/lattice_collab/pin/SethWindowArch.lean
+SEALED(whole file)	48	0	intake/raw/plans_2026-11-08/level_three/Cutoff.lean
+UNFILED(not compiled: imports outside the repo build: rung_two.RungTwo, level_three.Cutoff)	12	0	intake/raw/plans_2026-11-08/level_three/Complement.lean
+SEALED(unit53)	117	0	intake/raw/plans_2026-11-08/null_window/NullWindow.lean
+UNFILED(not compiled: imports outside the repo build: level_three.Cutoff, level_three.Complement)	8	0	intake/raw/plans_2026-11-08/level_three/Arch.lean
+UNFILED(not compiled: imports outside the repo build: level_three.Arch)	10	0	intake/raw/plans_2026-11-08/level_three/MatrixForm.lean
+UNFILED(not compiled: imports outside the repo build: level_three.MatrixForm)	6	0	intake/raw/plans_2026-11-08/level_three/Cross.lean
+SEALED(whole file)	37	0	intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-08/level_three/ZeroSquares.lean
+SEALED(whole file)	46	0	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
+SEALED(whole file)	16	0	intake/raw/plans_2026-11-08/jacobian_specZ/Divisors.lean
+SEALED(whole file)	9	0	intake/raw/plans_2026-11-08/jacobian_specZ/Orbits.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean
+SEALED(unit63)	84	0	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean
+SEALED(unit63)	16	0	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean
+SEALED(unit63)	26	0	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean
+UNFILED(not compiled: imports outside the repo build: RiemannHypothesis.FiniteCertificate)	1	0	intake/raw/plans_2026-11-08/level_three/band_port/Bridge.lean
+SEALED(whole file)	16	0	intake/raw/plans_2026-11-08/jacobian_specZ/ThetaOrbits.lean
+SEALED(unit50)	33	0	intake/raw/plans_2026-11-08/level_three/band_port/Scalars.lean
+SEALED(unit56)	62	0	intake/raw/plans_2026-11-08/widen_shell/WidenShell.lean
+SEALED(unit63)	13	0	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
+SEALED(unit63)	8	0	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean
+SEALED(unit63)	6	0	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean
+SEALED(unit63)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean
+SEALED(unit63)	5	0	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean
+SEALED(whole file)	107	0	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
+SEALED(unit50)	3	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Ball.lean
+SEALED(unit50)	71	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Cert.lean
+SEALED(unit50)	0	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/CertData.lean
+SEALED(unit50)	0	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Defs.lean
+SEALED(unit50)	3	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Expand.lean
+SEALED(unit50)	22	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/FarFloor.lean
+SEALED(unit50)	14	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Glue.lean
+SEALED(unit50)	5	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/HalfWidth.lean
+SEALED(unit50)	2	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelSmall.lean
+SEALED(unit50)	2	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/LevelThree.lean
+SEALED(unit50)	59	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Minorant.lean
+SEALED(unit50)	0	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/MinorantData.lean
+SEALED(unit50)	59	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Moments.lean
+SEALED(unit50)	4	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Poly.lean
+SEALED(unit50)	8	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/Series.lean
+SEALED(unit50)	4	0	intake/raw/plans_2026-11-08/level_three/kernel_block/KernelBlock/XExpand.lean
+SEALED(unit50)	44	0	intake/raw/plans_2026-11-08/level_three/kernel_block/CertTest.lean
+SEALED(unit50)	4	0	intake/raw/plans_2026-11-08/level_three/kernel_block/CertReal.lean
+UNFILED(not compiled: imports outside the repo build: KernelBlock.Moments, KernelBlock.MinorantData)	7	0	intake/raw/plans_2026-11-08/level_three/kernel_block/MomentsTest.lean
+SEALED(unit52)	3	1	intake/raw/plans_2026-11-09/level_three_wire/LevelThreeWire.lean
+SEALED(unit54)	1	0	intake/raw/plans_2026-11-09/null_window_door/NullWindowDoor.lean
+SEALED(unit57)	1	0	intake/raw/plans_2026-11-09/shell_door/ShellDoor.lean
+SEALED(unit58)	4	0	intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean
+SEALED(unit59)	2	0	intake/raw/plans_2026-11-10/band_level/BandLevel.lean
+SEALED(unit60)	8	0	intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
+SEALED(whole file)	9	0	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
+SEALED(unit61)	3	0	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
+SEALED(whole file)	3	0	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
+SEALED(unit63)	2	0	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
+UNFILED(on the map, no door; held: needs the Stacks frontier library, through RamanujanFromPointCount and ESWeilFromWeilKummer)	4	0	intake/raw/plans_2026-11-10/wire_weil/WireWeil.lean
+SEALED(unit63)	20	0	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
+SEALED(whole file)	12	0	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
+SEALED(unit63)	32	0	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
+UNFILED(door: 6 of 16; held: needs the Yang-Mills library)	17	0	intake/raw/plans_2026-11-11/ym_positivity/WeilKernel.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
+UNFILED(on the map, no door; held: needs the Yang-Mills library)	15	0	intake/raw/plans_2026-11-11/hurwitz_wilson/HurwitzWilson.lean
+SEALED(whole file)	7	0	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
+SEALED(unit63)	9	0	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
+SEALED(unit63)	14	0	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
+SEALED(unit63)	0	0	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
+SEALED(whole file)	35	0	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
+UNFILED(door: 1 of 7; held: needs the generated certificate chunks)	7	0	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
+UNFILED(not compiled: not a file (a folder or a missing path))	124	0	intake/raw/plans_2026-11-11/qi_level_four/chunks
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
+SEALED(unit63)	0	0	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
+SEALED(whole file)	9	0	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
+SEALED(whole file)	9	0	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
+SEALED(whole file)	3	0	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
+UNFILED(door: 1 of 7; held: needs the generated certificate chunks)	7	0	intake/raw/plans_2026-11-12/qi_level_five/Cover5.lean
+UNFILED(not compiled: not a file (a folder or a missing path))	166	0	intake/raw/plans_2026-11-12/qi_level_five/chunks
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
+SEALED(unit63)	9	0	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
+SEALED(whole file)	40	0	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
+SEALED(unit63)	3	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
+SEALED(whole file)	19	0	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
+UNFILED(not compiled: not a file (a folder or a missing path))	4	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/PositiveExponentialSums.lean
+SEALED(whole file)	30	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
+UNFILED(on the map, no door; held: needs the Stacks frontier library)	6	0	intake/raw/plans_2026-11-12/weil_eichler_stacks/WireStacks.lean
+SEALED(unit63)	6	0	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
+UNFILED(door: 1 of 27; held: needs thesis modules)	27	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean
+SEALED(whole file)	1	0	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
+SEALED(whole file)	97	0	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
+SEALED(whole file)	15	0	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean
+UNFILED(in the DAG)	2	0	intake/raw/plans_2026-11-12/p2_theta/ZetaThetaBridge.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-12/p2_theta/PrimonGasLeeYang.lean
+UNFILED(no theorems)	0	0	intake/raw/plans_2026-11-12/p2_theta/ConnesChainAHurwitz.lean
+UNFILED(not compiled: imports outside the repo build: ConnesChainAHurwitz)	5	0	intake/raw/plans_2026-11-12/p2_theta/HurwitzZeros.lean
+UNFILED(not compiled: imports outside the repo build: HurwitzZeros)	10	0	intake/raw/plans_2026-11-12/p2_theta/LeeYangBridge.lean
+UNFILED(not compiled: imports outside the repo build: LeeYangBridge)	3	0	intake/raw/plans_2026-11-12/p2_theta/LaguerrePolya.lean
+UNFILED(not compiled: imports outside the repo build: LeeYangBridge, SpherePacking.ModularForms.JacobiTheta, SpherePac)	8	0	intake/raw/plans_2026-11-12/p2_theta/ThetaLeeYang.lean
+UNFILED(not compiled: imports outside the repo build: ThetaLeeYang)	43	0	intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean
+SEALED(whole file)	8	0	intake/raw/plans_2026-11-12/p2_theta/Oscillator.lean
+UNFILED(not compiled: imports outside the repo build: Oscillator)	13	0	intake/raw/plans_2026-11-12/p2_theta/PolyaCasimir.lean
+UNFILED(not compiled: imports outside the repo build: PolyaCasimir)	11	0	intake/raw/plans_2026-11-12/p2_theta/ThetaKernelTransform.lean
+UNFILED(not compiled: imports outside the repo build: SpherePacking.ModularForms.DimensionFormulas, SpherePacking.Modu)	12	0	intake/raw/plans_2026-11-12/p2_theta/ThetaBridge.lean
+UNFILED(not compiled: imports outside the repo build: ThetaKernelTransform, ThetaZerosLattice)	18	0	intake/raw/plans_2026-11-12/p2_theta/P2Door.lean
+SEALED(whole file)	19	0	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
+SEALED(unit63)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
+SEALED(unit63)	12	0	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
+SEALED(unit63)	28	0	intake/raw/plans_2026-11-12/door_h3_level_two/Bounds.lean
+SEALED(whole file)	22	0	intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean
+SEALED(whole file)	32	0	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
+SEALED(whole file)	41	0	intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean
+SEALED(unit63)	34	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
+UNFILED(not compiled: imports outside the repo build: OddPrimeTwo, OddCover)	1	0	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean
+UNFILED(no theorems)	0	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCertDefs.lean
+UNFILED(no theorems)	0	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCheckComp.lean
+UNFILED(not compiled: imports outside the repo build: OddCheckComp)	7	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddK0.lean
+UNFILED(not compiled: imports outside the repo build: OddCertDefs, OddCheckComp, OddK0)	40	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCheckSound.lean
+UNFILED(not compiled: imports outside the repo build: OddCheckSound)	7	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCoverCore.lean
+UNFILED(not compiled: imports outside the repo build: OddCoverCore, OddChunk_0_0, OddChunk_0_1)	5	0	intake/raw/plans_2026-11-12/odd_prime_two/check/OddCover.lean
+SEALED(unit63)	52	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
+SEALED(whole file)	38	0	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
+SEALED(whole file)	21	0	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
+UNFILED(door: 2 of 9; held: needs thesis modules)	9	0	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean
+SEALED(whole file)	15	0	intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean
+SEALED(unit63)	35	0	intake/raw/plans_2026-11-14/sections/Sections.lean
+SEALED(whole file)	6	0	intake/raw/plans_2026-11-14/s_count/SCount.lean
+SEALED(unit63)	18	0	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
+SEALED(unit63)	10	0	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-14/sections/SectionsStep.lean
+SEALED(whole file)	5	0	intake/raw/lattice_collab/pin/V319ShellCount.lean
+SEALED(whole file)	3	0	intake/raw/lattice_collab/pin/V319AtPin.lean
+UNFILED(not compiled: imports outside the repo build: CrossPairing)	3	0	intake/raw/lattice_collab/pin/SethCrossReader.lean
+SEALED(unit63)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
+SEALED(unit62)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean
+SEALED(unit62)	20	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean
+SEALED(unit62)	1	0	intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean
+SEALED(unit62)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean
+SEALED(unit63)	11	0	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
+UNFILED(on the map, no door)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedWire.lean
+SEALED(unit62)	3	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean
+SEALED(unit62)	9	0	intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean
+SEALED(unit62)	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedZ.lean
+SEALED(unit62)	5	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationAverage.lean
+SEALED(unit63)	17	0	intake/raw/plans_2026-11-15/wilson_cycles/GrassmannLoops.lean
+SEALED(unit62)	6	0	intake/raw/plans_2026-11-15/one_sided_riesz/DilationDoor.lean
+SEALED(unit62)	8	0	intake/raw/plans_2026-11-15/one_sided_riesz/PoleReader.lean
+SEALED(unit62)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/AbelBridge.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-15/one_sided_riesz/CrossSmooth.lean
+SEALED(whole file)	3	0	intake/raw/plans_2026-11-15/compositions/Compositions.lean
+SEALED(whole file)	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairing.lean
+SEALED(whole file)	10	0	intake/raw/plans_2026-11-15/one_sided_riesz/FarPairingDoor.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-15/one_sided_riesz/PositivityDoor.lean
+SEALED(unit63)	14	0	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
+SEALED(whole file)	11	0	intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean
+SEALED(whole file)	13	0	intake/raw/plans_2026-11-15/one_sided_riesz/PieceTransform.lean
+SEALED(whole file)	8	0	intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean
+SEALED(whole file)	12	0	intake/raw/plans_2026-11-15/one_sided_riesz/KFarPairing.lean
+UNFILED	43	0	intake/raw/plans_2026-11-15/ym_krein_pencil/KreinPencil.lean
+UNFILED	18	0	intake/raw/plans_2026-11-15/ym_krein_pencil/ReplicaArea.lean
+UNFILED	7	0	intake/raw/plans_2026-11-15/ym_krein_pencil/WilsonPencil.lean
+UNFILED	8	0	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceDoubling.lean
+UNFILED	21	0	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceConcentration.lean
+UNFILED	9	0	intake/raw/plans_2026-11-15/hecke_blocking/HeckeBlocking.lean
+UNFILED	3	0	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedFarDoor.lean
+UNFILED(no route)	21	0	intake/raw/plans_2026-11-15/hecke_walk/HeckeWalk.lean
+SEALED(whole file)	12	0	intake/raw/plans_2026-11-15/wiring_pass/WiringPass.lean
+SEALED(whole file)	10	0	intake/raw/plans_2026-11-15/wiring_pass/WiringPass2.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-15/wiring_pass/WiringPass3.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-15/wiring_pass/WiringPass4.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-15/wiring_pass/WiringPass5.lean
+SEALED(whole file)	250	0	intake/raw/plans_2026-11-15/wiring_pass/WiringAuto.lean
+UNFILED(no route: fills BrandtTower.ramanujan, already met by the sealed stand-in towers)	1	1	intake/raw/plans_2026-11-16/eichler_shimura/BrandtRamanujan.lean
+SEALED(whole file)	30	0	intake/raw/plans_2026-11-16/qi_criterion/ChiL.lean
+SEALED(whole file)	7	0	intake/raw/plans_2026-11-16/qi_criterion/QiDoor.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-16/qi_criterion/QiCriterion.lean
+UNFILED(door: 1 of 1; held: imports Cover5, whose level-5 certificate chunks are not modules of the build)	1	0	intake/raw/plans_2026-11-16/qi_criterion/QiLevelSix.lean
+UNFILED(no route: inertia (8,7) of diag(mass)·B₂(167) with the Frobenius split, and tr(3 − A)² = 27 on the golden block; no door takes a Brandt-level inertia)	8	0	intake/raw/plans_2026-11-16/turok_letter/TurokLetter167.lean
+SEALED(whole file)	22	0	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiGen.lean
+SEALED(whole file)	6	0	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiNeg3.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/eisenstein_criterion/GenDoor.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-16/eisenstein_criterion/EFarPairing.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-16/eisenstein_criterion/ECriterion.lean
+SEALED(whole file)	112	0	intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean
+UNFILED(no route: tests beside the sealed HawkingPage; the single three-form on S⁷, the scalar's gluing rule, the near-BPS sector functions written from the sector names, six E₈ shell counts and the ℤ⁴ parity split by decide; no door applies them)	23	0	intake/raw/plans_2026-11-16/hawking_page/HawkingPageTests.lean
+UNFILED(door: 2 of 10; rh_iff_window_rungs on the sealed rh_iff_corner, rungDefinite_four and rungDefinite_reflect, open input RungDefinite D for 2 < D < 4; rh_iff_zero_horizons_coincide, RH said per zero; not sealed, Tom's word needed)	10	0	intake/raw/plans_2026-11-16/thesis_holonomy/HorizonWindow.lean
+UNFILED(door: 1 of 21; rh_iff_eisEigen_zeros on the sealed rh_iff_strip, rungDefinite_of_gt_four and rungDefinite_iff, open input the zeros of (1 − p^(1−s)) · rungM 4 s with 0 < Re s < 1, which is RH; the Brandt series of a tower with the photon's eigenvalue proved for Re s > 2; not sealed, Tom's word needed)	21	0	intake/raw/plans_2026-11-16/thesis_holonomy/BrandtSeries.lean
+UNFILED(door: 2 of 8; connes_zeros_confined on the sealed RH.ConnesVS.theorem_6_1, the approximating zeros confined to the light cone at every prime, open input of its route H2, H3 and hconv; rh_iff_zeros_confined, RH said per zero; not sealed, Tom's word needed)	8	0	intake/raw/plans_2026-11-16/thesis_holonomy/LightCone.lean
+UNFILED(door: 8 of 27; riemannHypothesis_of_half_strip_limit, riemannHypothesis_of_fact64, riemannHypothesis_of_theorem61_and_fact64 and riemannHypothesis_of_gap_and_trial on the sealed RH.Hurwitz.hurwitz_ne_zero, RH.ConnesVS.theorem_6_1, xi_zero_iff and rh_iff_strip, riemannHypothesis_of_temple on the sealed zeta_ne_zero_of_photonFree; the pointwise doors zeta_ne_zero_of_level_close and zeta_ne_zero_of_gap_trial_at (one level, one point) and rh_iff_pointwise; open inputs Fact 6.4 (stated, not proved; not used by the pointwise doors), a gap above a simple even bottom at each level, the trial energy of the prolate approximant against that gap, Müntz's identity for the trial function, the realisation of the transform, and the pointwise inequality on the half strip; not sealed, Tom's word needed)	27	0	intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean
+UNFILED(no route: lattice shells against the torsion ladder, the flip on the fcc shells of the rung-3 Kerr black hole, the half-flip curve in the two Hecke numbers, the square and hexagonal forms on the horizons; no statement has ζ in it; no door applies them)	19	0	intake/raw/plans_2026-11-16/shell_ladder/ShellLadder.lean
+UNFILED(door: 3 of 28; rh_iff_touch_step on the sealed widen_core_iff_riemannHypothesis, RH said per rung step, open input the step itself (widen_core_ge_three); rh_iff_stretch_residual on the sealed widen_iff_dilation, the same step as a residual at the stretch touch(n + 2)/touch(n + 1), same open input; touch_step_of_leeYang_stages on the sealed widenCore_of_leeYang_stages, open input the stages' convergence; 8 statements on the shells of E₈ (the photon of rung 8) that no door applies; not sealed, Tom's word needed)	28	0	intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean
+UNFILED(door: 2 of 14; riemannHypothesis_of_Z12_ne_zero on the sealed riemannHypothesis_of_dedekindGaussian_ne_zero, open input Z12 zero-free on Re s > ½; Z12_ne_zero_iff_interaction on the sealed dedekindGaussian_ne_zero_of_pfLevelK and leta0_ne_zero_of_pfLevelE, open inputs PFLevelK and PFLevelE at every level; not sealed, Tom's word needed)	14	0	intake/raw/plans_2026-11-16/shell_ladder/TwelveFold.lean
+UNFILED(door: 1 of 6; riemannHypothesis_of_corrected_tendsto on the sealed riemann_hypothesis_of_zeta_ne_zero, open input the corrected Euler products tending to 1 on ½ < Re s < 1 (Ward convergence); not sealed, Tom's word needed)	6	0	intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean
+SEALED(whole file)	58	0	intake/raw/plans_2026-11-16/ricci_clip_horth/RicciHorth.lean
+UNFILED(door: 2 of 5; rungs_of_corrected_tendsto and zeroFreeAbove_of_corrected_tendsto on the sealed rungs_definite_iff_zeroFree, open input Ward convergence below Re s = 1; ward_tendsto_of_one_lt_re proves the top rung; not sealed, Tom's word needed)	5	0	intake/raw/plans_2026-11-16/blowup_reader/WardBase.lean
+SEALED(whole file)	2	0	intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean
+SEALED(whole file)	4	0	intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean
+UNFILED(on the map, no door: the line Re s = 1 of the Ward route from the cited PNTError; euler_line_tendsto and corrected_line_tendsto, the edge of the top rung; not sealed, Tom's word needed)	29	0	intake/raw/plans_2026-11-16/blowup_reader/WardLine.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean
+UNFILED(on the map, no door: the cited Vinogradov–Korobov region in rung coordinates, zeroFreeBand_of_VK and vkWidth_tendsto_zero; not sealed, Tom's word needed)	5	0	intake/raw/plans_2026-11-16/blowup_reader/VinogradovKorobov.lean
+SEALED(whole file)	28	0	intake/raw/plans_2026-11-16/odd_sector_three/DiagModes.lean
+UNFILED(no route; e8_roots_eq (the 240 roots of E8, via an isometry from RH.E8Hodge.rootList, are the Hurwitz pairs of total norm 2 glued mod the prime (1+i) over 2), fibres_spec and act_mem (10 free orbits of the 24 Hurwitz units, the discrete Hopf S3 -> S7 -> S4, base the cross-polytope of S4); not sealed, Tom's word needed)	15	0	intake/raw/plans_2026-11-16/hopf_e8/HopfE8.lean
+SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/Cert3.lean
+SEALED(whole file)	11	0	intake/raw/plans_2026-11-16/odd_sector_three/Odd3.lean
+SEALED(whole file)	12	0	intake/raw/plans_2026-11-16/odd_sector_three/OddSectorThree.lean
+UNFILED(next step, no Lean yet: level-6 Q(i) certificate exists (qi_six_budget POS, qi_six_shrink ~12k pieces); sharpen the tail bound to T ~ 100-150, then LevelSix/Lift6/CheckSound6/chunks/Cover6 on the qi_level_five template)	0	0	compute/receipts/2026-11-16_qi_six_shrink
+SEALED(whole file)	69	0	intake/raw/plans_2026-11-16/modular_bootstrap/Bootstrap.lean
+UNFILED(no route: necessary conditions for the hypothesis of the sealed door riemannHypothesis_of_far, on the sealed Bootstrap. With a far completion at level x the form is monotone in the squared transform (far_monotone), the pair of translates of a window costs at most four times the window (far_translation_bound, positivity on the odd pair), null windows spread under translation (null_pair_of_far), and one window breaking the bound rules a far completion out (no_far_of_translation_fail). The converse PFLevel x to FarCompletion x is not proved and not refuted; it needs the translation bound, which nothing here derives from PFLevel x. No door applies them)	9	0	intake/raw/plans_2026-11-16/modular_bootstrap/FarDual.lean
+UNFILED(door: 10 of 48. The level chain of the form of Q(sqrt 5), the counterpart of RH.QiChain: weilFormG = weilForm + weilFormChi5 (the file's own definitions, not sealed), PFLevelG, WeilCriterionG. riemannHypothesis_of_pfLevelG and riemannHypothesis_of_pfLevelG_ge_three give Mathlib's RiemannHypothesis from the criterion and the levels; proved: the levels up to 2 (pfLevelG_of_le_two), monotone levels, the two combs cancel below level 4 (comb_lt_four), below level 4 the form on a window of zero pole moment is (2/pi) times the integral of the squared transform against archKernel + (1/2) log 5 (weilFormG_lt_four_pf). Also proved: L(t, chi5) nonzero at every real t > 0 (LFunction_chi5_ne_zero_of_real), applied by zeta_mul_L_chi5_ne_zero_of_oneSided (the sealed general door at chi5) and riemannHypothesis_of_oneSided_golden_reader (the sealed golden one-sided door with its real-point hypothesis discharged). The field's Weil criterion is proved (weilCriterionG: the far pairing pfG_far_bound and the assembly, the sealed Q(sqrt -3) proofs with chi5), so riemannHypothesis_of_pfLevelG_ge_three_levels gives Mathlib's RiemannHypothesis from PFLevelG n at every integer n >= 3 with no other hypothesis; goldenRH_of_pfLevelG gives the golden closure. Open: PFLevelG n for n >= 3, the first stretch 2 < x < 4 with no primes (measured positive, receipt 2026-11-16_golden_low_levels); levels 4 to 12, where the terms at 4, 5, 9, 11 enter, measured positive (receipt 2026-11-17_golden_ladder, lowest value 1.30 at 4 to 3.0e-4 at 12; both runs repeat 2026-11-07_golden_arch_ground, golden_comb and golden_split, which reach level 21). The form was already sealed as RH.ZQSwitch.GoldenRH.goldenWeilForm (Vendor/Whole/Nov07/GoldenRH.lean); weilFormG here is a second definition, not yet identified with it in Lean. Level 4 has a numerical dual certificate (receipt 2026-11-17_golden_four_magicW, positive: 7 frequencies, sum |d| = 241, normalised minimum 0.52); the door from a certificate is written (pfLevelG_four_of_magicW: MagicGW gives PFLevelG 4; riemannHypothesis_of_magicW_ge_five: a certificate and PFLevelG n for n >= 5 give Mathlib's RiemannHypothesis); no term of MagicGW yet (the certificate's inequality is not checked in Lean). Not sealed: Tom has not asked)	48	0	intake/raw/plans_2026-11-16/modular_bootstrap/GoldenChain.lean
+UNFILED(no route: the paper hexagon:2611.00174v1's own statements provable at the pin, Mathlib only (the constants of its Theorem 1, the crossing kernel and its lowest functional, the sum-rule bound, half-mass, Theorem 4 from Theorem 3 in abstract form, the Cardy weight's coefficients, the closed forms of its section 6, Lemma B.3's arithmetic, the fold of the uniformizing map of Lemma 6.3 as the swap of the two roots at 2 and the reflection s -> 1 - s, the perfect square on its fixed circle, the Fourier quarter-turn as minus the fold, the spectral curve (4.13) as an identity of the uniformization, the BTZ threshold and the vacuum as points of it); not sealed, Tom's word needed)	59	0	intake/raw/plans_2026-11-16/modular_bootstrap/Paper.lean
+SEALED(whole file)	22	0	intake/raw/plans_2026-11-16/modular_bootstrap/StepThree.lean
+SEALED(whole file)	19	0	intake/raw/plans_2026-11-16/modular_bootstrap/Winding.lean
+UNFILED(no route: the midpoint through the Kerr rungs, 30 identities and restatements on the sealed KerrComplexTime, HawkingPage, Bootstrap and the definition casimir (the pair rho, 1 - rho as the root pair of x^2 - x + rho(1 - rho) with re_half_iff; the golden pair; ladder values 4cos^2 as rungs with the mirror D to 4 - D; the hole with horizons the order-3 and order-6 values; the flip of the hole of the prime 2 on the radii 1, sqrt 2, sqrt 3, 2; the gap of p + 1 over 2 sqrt p). No statement has a zero in its hypothesis and Re = 1/2 in its conclusion; no door applies them)	30	0	intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean
+UNFILED(door: 1 of 3. The frozen RH.Flips.widenCore_of_dilation_galerkin repaired: no family meets its NondegAlong at N = 0 (not_nondegAlong_zero); asked only for 0 < N the vendored proof gives WidenCore n (widenCore_of_dilation_galerkin_pos); door riemannHypothesis_of_dilation_galerkin onto the sealed RH.Stitch.riemannHypothesis_of_widen_core; open input: nondegeneracy along the dilation path, continuity and density at every n >= 2; not sealed)	3	0	intake/raw/plans_2026-11-17/door_repairs/GalerkinRepair.lean
+UNFILED(door: 7 of 7. The sealed ground-state doors with a prefactor c k varying with the point, holomorphic and zero-free on the door's domain, in place of the constant c k, which cannot absorb the shift between the transform on [0, 1] (or the Toeplitz polynomial) and the centred transform: GroundLimit _limit_cfun, _envelope_cfun; Wire _specialQ_ground_states_cfun, _weil_ground_states_cfun, rh_of_toeplitz_ground_states_cfun; QiGround _specialQ_ground_states_limit_cfun, _weilK_ground_states_limit_cfun; open inputs H2, H3 (H1), hconv; not sealed)	7	0	intake/raw/plans_2026-11-17/door_repairs/GroundStateRepair.lean
+UNFILED(no route: an Opus agent's search of the record for a closed wiring of widen_core_ge_three (Tom: "launch a opus with lean to solve widden core by wiring or finding the solution"). None found: of the 486 doors of dag/ROUTES.md only RH.riemann_hypothesis has no hypothesis, and it rests on the open statement. The file restates the nearest door: PFCofinal (PFLevel n at unboundedly many n) gives the exact target (widen_core_ge_three_of_cofinal), PFCofinal is equivalent to Mathlib's RiemannHypothesis (cofinal_iff_riemannHypothesis) and follows from the target (cofinal_of_target). RH said again; no analytic approach was tried)	5	0	intake/raw/plans_2026-11-17/widen_core_attempt/WidenCoreAttempt.lean
+UNFILED(no door: the whole-plane ground-state doors' hconv (c k ftOn01 (g k) (sigma k z) -> xiLine, even coefficients) forces sigma k -> 0 (sigma_tendsto_zero), from ftl2_even (ftl2 xi z = e^(-iz) ftl2 xi (-z) for even xi, termwise, hk_neg) read at +-(3/2) i, where xiLine is xi 2; a no-go on the hypothesis of the sealed riemannHypothesis_of_specialQ_ground_states, _weil_ground_states, _weil_pairing_ground_states; not sealed)	5	0	intake/raw/plans_2026-11-17/door_repairs/ScaleNoGo.lean
+UNFILED(door: 1 of 11. RH.Bootstrap.CriticalDuality, an Opus agent's opening on duality at the critical level (Tom: "can you launch another one for another opening please with good instructions"). TailDom n y (the form bounds the spectral mass of a pole-free level-y window above one frequency); tailDom_of_approxLift, tailDom_of_approxFar; no_null_of_tailDom (tail domination alone excludes the null vector); pfLevel_succ_of_critical_tailDom; the door riemannHypothesis_of_steps_or_tail (the sealed riemannHypothesis_of_steps_or_critical with TailDom in place of ApproxFar, more general); critical_obstruction (a failing step has a critical level below n + 1 with PosAt and with no TailDom, no ApproxLift, no ApproxFar); step_iff_no_critical_below, step_iff_critical_approxFar, step_iff_critical_tailDom (each equivalent to PFLevel (n + 1) given PFLevel n); farkas_of_approxLift, farkas_of_approxFar. Open input of the door: TailDom at the critical levels, which is the step restated; negative for the duality opening, STATE section 7. Not sealed)	11	0	intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean
+UNFILED(door: 1 of 13. RH.LeeYangOpening, an Opus agent's pass on the Lee-Yang opening (Tom: "launch another one for the lee yang opening"). Door rh_of_unitRoot_products: the sealed RH.ConnectLeeYang.rh_of_leeYang_approximants for products of (z - e^(i phi_j)), only the convergence to xiLine open; meant for the sampled Polya polynomial with each off-circle root pair replaced by a double root at -1 (removal_factor). No door applies the rest (no route): blaschke_identity, norm_sub_le_of_norm_le_one, norm_sub_ge_of_one_le_norm, cohn_root_on_circle (z^m P + c P* with roots of P in the closed disc has its roots on the circle), normSq_pair_identity, rademacher_root_on_circle ((b + z a)^N + (a + z b)^N has its roots on the circle), sum_sq_shift, uShape_window_bound (weights not decreasing toward the window edge with normalised second moment at most V give (sigma N / 2)^2 <= 3 V), unitRootProd_differentiable, unitRootProd_eq_zero_iff, unitRootProd_norm_of_zero. Quick tests in scratch/ (not receipts): tapers leave as many or more roots off the circle than the hard window; the off-circle count matches a zero-count deficit at the crossover height; the removed family is within 0.024 to 0.048 of Xi/Xi(0) on |t| <= 10 at its best cells, not monotone in N. Open input of the door: the convergence, which is RH together with the removed zeros' contribution tending to zero. Not sealed: Tom has not asked)	13	0	intake/raw/plans_2026-11-17/leeyang_opening/LeeYangOpening.lean
+UNFILED(door: 4 of 18. The ground-state door with its analytic inputs on the real axis (Tom, on hexagon:2611.00175v1 section 9: "we missed someting we could apply here", "Yes, take it further", "yes take it further"). GroundLimit riemannHypothesis_of_weil_ground_states_real_axis, _real_axis_envelope, _real_points (on the sealed RH.VitaliLeeYang.riemannHypothesis_of_zeroFree_limit_vitali and ftOn01_zero_real) and _two_points (on the sealed tendstoLocallyUniformlyOn_of_segment and hurwitz_ne_zero on the half strip): for non-negative ground states the transform's norm at s is at most its norm at Re s (norm_ftOn01_le_re), so Vitali's local bounds come from real points (hbd_of_real_axis, realMoment_le_endpoints) and the convergence input is: the exponential moments bounded at t = 1/2 and t = 1 and convergent to xi on one real segment of the critical strip; open inputs H2, H3, hpos, hhalf, hone, hseg; rightStrip and three lemmas repeat LetterConvergence's halfStrip; not sealed, Tom's word needed)	18	2	intake/raw/plans_2026-11-17/real_axis_door/RealAxisDoor.lean
+UNFILED(door: 7 of 35. The localisation argument and the overlap over RH.Thesis.weilForm (Tom: "take a step back and think"; "Yes, try it"; "take your shot it should be obvious"). RH.Connections.NullWindow: proved riemannHypothesis_of_lowerAt_tendsto and riemannHypothesis_iff_lowerAt_tendsto (lower bounds of the form tending to 0 at levels tending to infinity, exactly RH; on the sealed weilForm_eq_of_le, allLevels_iff_rh, stability_iff_rh, thesisRH_iff_rh); weilBInf_comm, groundState_wholeLine and groundState_pairing (for a ground state theta with bottom m and a window h of the level, m int theta h = B_inf(h, theta)); eigen_orthogonal; the doors riemannHypothesis_of_overlap, _of_nearNull_overlap and their rate versions (windows null up to eps_k against which the ground states keep an overlap above eps_k give RH), with no unproved statement among their hypotheses beyond those inputs; wholeLineUniqueness_of_nullWitness. Stated and not proved: LocalisedCompactness, WholeLineUniqueness, NullWitness (hypotheses of the two doors of the localised limit only). Open inputs of the overlap doors: ground states of the levels, nearly null windows with eps_k tending to 0 (by hand independent of RH: the kernel of xi cut to the window), the overlap above eps_k (of RH's strength); the kernel of xi started (Tom: "Yes, start it"): xiKernel as a series, its convergence (xiKernelTerm_summable), its doubly exponential decay (xiKernel_abs_le); the kernel is twice the sealed RH.Thesis.Polya.Phi (xiKernel_eq_two_mul_Phi, on the sealed polya_even), integrable against every exponential (xiKernel_integrable_cexp), and its transform is xi (Tom: "Yes, start step 2"): kernelTransform proves KernelTransform, int Phi(u) e^(zu) du = xi(1/2 + z) for every complex z, on the sealed RH.Thesis.Polya.H_zero, and kernelTransform_eq_zero (the transform vanishes at the zeros of xi); KernelNull stated, not proved; the explicit formula on windows is in ZeroSidePolar.lean; not sealed)	35	14	intake/raw/plans_2026-11-17/real_axis_door/LocalisedLimit.lean
+UNFILED(on the map, no door: step 1 of a proof that the kernel of xi is null (Tom: "Yes, continue"), the sealed explicit formula on windows polarised to two windows. RH.Connections.NullWindow: weilForm_eq_zeroSide (the sealed RH.EFBridge.weilForm_eq_onLine_add_offLine and offLineSum_eq in public names), weilForm_polar (W(g+h) - W(g-h) = 4 weilBilin, on the vendored weilForm_combo_all_vendored), weilB_eq_weilBilin, onLine_summable (on the sealed integrable_boundaryMeasure), parts_decay (for a window the off-line term at every zero of xi is at most K/|rho|^2: two integrations by parts, cTransform_eq_deriv2, and norm_cTransform_le in the strip), offLineSummable_window (on the frozen xiZeros_summable_divisor_inv_sq; re-derives the convergence that is private in the sealed file), weilBilin_eq_zeroSide and weilB_eq_zeroSide (B_x(g,h) = sum on the line of m ghat(gamma) hhat(gamma) + sum off the line of m (A_g A_h - B_g B_h), for two windows of a level x > 1, no further hypothesis). No door applies it yet: it is the input of steps 3 and 4 (the kernel cut to a window, the two limits), not done; step 2 (KernelTransform) is proved in LocalisedLimit.lean; not sealed)	20	2	intake/raw/plans_2026-11-17/real_axis_door/ZeroSidePolar.lean
+UNFILED(door: 6 of 14. RH.GrossKeatingHeight, H106 (Gross-Keating as the height half of the Born-height door). GKType (local multiplicities >= 0, log p-weighted sum = an Eisenstein coefficient) and eisCoeff_nonneg, its only sign; GKHeight G, toConstruction, the door riemannHypothesis_of_gkHeight through the sealed RH.Thesis.BornHeight.riemannHypothesis_of_construction; nonempty_gkHeight_iff and gkSplit_noBorn_iff (its open input, a map from windows to cycles writing the Weil form as a Born square plus weighted GK coefficients, is RH); HeightHalf b, heightHalf_iff (a height half exists iff the Born half never exceeds the Weil form on pole-free windows), riemannHypothesis_of_heightHalf, heightHalf_zero_iff (with b = 0, the sealed WeilHodgeIndex), heightHalf_zero_iff_rh; hyp, hyp_basis_nonneg, hyp_hodge (nonnegative entries, indefinite form); pointCount_nonneg, eq_sqrt_of_castelnuovo_one (function-field model: counts >= 0 on [1, q], Castelnuovo-Severi forces sqrt q). NEG for H106: GK gives only a sign the door does not need. Not sealed: Tom has not asked)	14	0	intake/raw/plans_2026-11-17/gross_keating/GrossKeatingHeight.lean
+UNFILED(no route: H102, Mazur's Eisenstein congruence on the sealed RH.FillM8 levels (Tom: "see if there is any number theory and stuff I had worked out for RH that could be useful that got flattened or disproved in thesis final", "yeah make tasks for all of these and get them in"). RH.FillM8.BrandtCert.Eisenstein: index_photonLattice (the index of Z v + cusp lattice in Z^n is |deg v|), quotient_photonLattice (the quotient is ZMod |deg v|), deg_hecke, hecke_photon, gcd_photon, eisenstein_congruence (w = N e0 - v in the cusp lattice, T2 w - 3 w in N times the cusp lattice, w nonzero mod every prime of N), mazur11 ... mazur293 (deg photon = numerator((q - 1)/12) at the 58 certified levels, decide +kernel), index167, eisenstein_congruence167. No door applies them: of the 793 doors, equivalences and open statements none has a hypothesis over Z; the Brandt-facing ones (BrandtSites hconv, TowerLimitRealisation orth and weil_eq, BornHeight split, RicciHorth hbanach, the Gram doors) are over R or C)	75	0	intake/raw/plans_2026-11-17/eisenstein_congruence/EisensteinIndex.lean
+UNFILED(no route. RH.Sections, H105 (the thesis receipt 033 on this record's form, receipt 2026-11-17_additive_overdraft). weilForm_ge_of_grass_completion: the input of the intake door RH.Sections.pfLevel_of_grass_completion with photon weight c gives (2 - c) poleMoment^2 <= weilForm on every level-x window; two_sub_le_weight_of_grass_completion (every window with a pole moment bounds c from below); fullLevel_of_grass_completion (c <= 2 gives FullLevel x). Constraints on a door's input, no door to RH; the odd half (c <= kappa_max) needs sine-transform spectral identities for odd windows, not in the record. Not sealed: Tom has not asked)	3	0	intake/raw/plans_2026-11-17/additive_overdraft/PoleWeight.lean
+UNFILED(door: 1 of 12. RH.ZeroModel, the zero-side model on the sealed explicit formula (Tom: "go to the lean and fix"). Door riemannHypothesis_of_parts: at every integer level n >= 4, no off-line zero's sinh part beats its cosh part on a window of zero pole moment, onto the sealed riemannHypothesis_of_pfLevel_ge_four; open input the condition itself (holds under RH). Also exists_offLine_of_weilForm_neg, exists_offLine_cosh_small_of_weilForm_neg, exists_threshold_of_not_rh, weilForm_eq_onLine_of_rh, payment_quadruple. Not sealed: Tom has not asked)	12	0	intake/raw/plans_2026-11-17/zero_model/ZeroModel.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). exists_moment_operator: a Hankel-positive moment sequence with L((Xp)^2) <= lam^2 L(p^2) gives a real Hilbert space, a vector and a self-adjoint T, norm <= lam, with those moments. No door takes it: the rung route's contraction door (RH.RungRoute.riemannHypothesis_of_contraction, intake) would need lam <= 1, the complexification, the defect operator and the moments of xi'/xi in the Cayley variable; the Hankel doors RH.Door4.* take Hankel positivity as input; compiles at the pin, standard axioms; not sealed)	4	0	intake/raw/plans_2026-11-17/ym_gap_newer/MomentOperator.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). the golden tree kernel phi^{-2d}/sqrt5 as the Green's function of (6 - sqrt5) - A on the 4-regular tree, reflection positivity, transfer eigenvalue, the golden fold with contraction exactly 1/phi, sigma = 2 log phi/log 3 > 7/8. Its internal map fills the hK of the sealed RH.Window.zeta_ne_zero_of_golden_fold: see TreeFoldDoor.lean; nothing else is applied by a door; compiles at the pin, standard axioms; not sealed)	85	0	intake/raw/plans_2026-11-17/ym_gap_newer/GoldenTree.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). trees at q at spectral parameter s and at the photon point; the cell {2,3,5} kernel (5/96)/N and its transfer by exp(-sum n_p log p); log 2, log 3, log 5 independent. No door has a hypothesis on a tree kernel; compiles at the pin, standard axioms; not sealed)	15	0	intake/raw/plans_2026-11-17/ym_gap_newer/PrimeTrees.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). the golden tree's gap = 2 regulator of Q(sqrt5), amplitude = 1/sqrt|d|, amplitude x gap = residue of zeta_{Q(sqrt5)} = L(1, chi5), on rh-lean's GoldenResidue. Identities of constants; the golden route's open input GoldenRH untouched; compiles at the pin, standard axioms; not sealed)	4	0	intake/raw/plans_2026-11-17/ym_gap_newer/GoldenArithmetic.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). reversible walks: loss = Dirichlet form, entropy dissipation identity, one step does not raise R, dissipation >= loss of log f. No door; compiles at the pin, standard axioms; not sealed)	16	0	intake/raw/plans_2026-11-17/ym_gap_newer/WalkEntropy.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). HalfStepFamily and its walk; Ramanujan gives contraction 4q/(q+1)^2 and Poincare (sqrt q - 1)^2/(q+1); a certificate proves Ramanujan; level 11 (norms 2, 3) and level 167: B2(167) (sealed as ramanujan167_form_nonneg, proved again) and B3(167), new: its table is the sealed RH.Thesis.Framework.Brandt.B3_167 (scratch/Tables.lean). No door has a hypothesis on Ramanujan at an odd prime; RH.BrandtTower needs every prime with the Hecke relations; compiles at the pin, standard axioms; not sealed)	55	0	intake/raw/plans_2026-11-17/ym_gap_newer/LatticeClasses.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). Ramanujan for B_q(167), q = 5 ... 43 (Sage's tables, kernel-checked certificates). No door: as LatticeClasses; compiles at the pin, standard axioms; not sealed)	73	0	intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167a.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). Ramanujan for B_q(167), q = 47 ... 97. No door: as LatticeClasses; compiles at the pin, standard axioms; not sealed)	67	0	intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167b.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). two class families with the bound: the form 1 - z(B_q + B_q') off the constants, at the Hagedorn point 1/(q+q'+2); at 167 for norms 2 and 3. No door; compiles at the pin, standard axioms; not sealed)	8	0	intake/raw/plans_2026-11-17/ym_gap_newer/TwoPlaces.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). FieldFamily: the class profile of a bounded field observable follows the family's walk and contracts with Ramanujan; observables the half-steps agree on lose nothing. No door; compiles at the pin, standard axioms; not sealed)	23	0	intake/raw/plans_2026-11-17/ym_gap_newer/ClassField.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). Polyakov phase coupling on a walk: centre symmetry, flat minimum, excess = loss up to a quartic term, stiffness from Ramanujan; at 167 (norms 2, 3). No door; compiles at the pin, standard axioms; not sealed)	12	0	intake/raw/plans_2026-11-17/ym_gap_newer/PolyakovClasses.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). link phases B_A: |(B_A^k)_ij| <= (B^k)_ij, Re Tr B_A^k <= Tr B^k, the boson-Grassmann term >= 0, the diamagnetic inequality on a walk. No door; compiles at the pin, standard axioms; not sealed)	11	0	intake/raw/plans_2026-11-17/ym_gap_newer/LinkHolonomy.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). the three supersingular j mod 23 and Phi2 fibres (as the sealed RH.MonsterFlip), B2(23)^2 + B2(23) = 1 + 1m^T, and new: the walk at 23 contracts by (phi/3)^2, Ramanujan, Poincare (5 - sqrt5)/6. Ported: the YM-library tail (holonomy section, six YM doors) cut, Level23.pin.diff. No door; compiles at the pin, standard axioms; not sealed)	31	0	intake/raw/plans_2026-11-17/ym_gap_newer/Level23.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). the flip (4 6)(7 8) (rh-lean's frob167) keeps B2(167), B3(167); on its odd plane B2^2 + B2 = 1, B3^2 + B3 = 1, B3 = -1 - B2, contraction (phi/3)^2 and (phi/4)^2 (golden_flipOdd167 for B2 is sealed). No door; compiles at the pin, standard axioms; not sealed)	28	0	intake/raw/plans_2026-11-17/ym_gap_newer/Flip167.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). the fifteen supersingular j mod 167 in F167[i], Phi2(j_i, Y) = prod (Y - j_j)^{B2(167)_ij} (sealed in Brandt167Isogeny), and new: the flip is Frobenius j -> j^167 (flip167_is_frobenius). Ported: the YM doors cut, Level167Curves.pin.diff. No door; compiles at the pin, standard axioms; not sealed)	12	0	intake/raw/plans_2026-11-17/ym_gap_newer/Level167Curves.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). integer quaternions: norm multiplicative, conj(a)(a x) = N(a) x, 32/48/64 of norm 3/5/7. No door; compiles at the pin, standard axioms; not sealed)	6	0	intake/raw/plans_2026-11-17/ym_gap_newer/HalfBlock.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). octonion product (eight squares); Z[phi]^4: step by phi, A(phi x) + A(x/phi) = 3A(x), A(phi x)A(x/phi) - A(x)^2 = N(x) >= 0 as a sum of squares, the icosian product. No door; compiles at the pin, standard axioms; not sealed)	36	0	intake/raw/plans_2026-11-17/ym_gap_newer/E8Block.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). winding-mode factor 1/(1 - z); confined partition function <= exp(z/(1-z)^2); a spectrum Dominated by it has doubling defect <= 2B and gap ratio <= r when z n <= C r^n. No door; compiles at the pin, standard axioms; not sealed)	20	0	intake/raw/plans_2026-11-17/ym_gap_newer/HolonomyTrace.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). k copies (Z n)^k, with the cyclic swap Z(kn); prime k has no folds; flips of 2, 3, 4 copies (a twin of RH.Bootstrap.Winding, not the same statement). No door; compiles at the pin, standard axioms; not sealed)	13	0	intake/raw/plans_2026-11-17/ym_gap_newer/WindingCopies.lean
+UNFILED(no route: newer ym_gap Lean (new-physics ym_gap@b8b5802ab9db; Tom: "it should be newer check newer stuff", "yeah make tasks for all of these and get them in"). BrandtBridge.HankelGap (brandt_bridge's file unchanged): nodes with weight <= 1 iff the shifted Hankel form >= 0 on every window; the operator form for a symmetric T. No door supplies or takes it (the RH.Door4 Hankel doors take Hankel positivity of the zero moments and carry sorryAx); compiles at the pin, standard axioms; not sealed)	5	0	intake/raw/plans_2026-11-17/ym_gap_newer/HankelGap.lean
+UNFILED(door: 1 of 2. RH.YMGapNewer (rh-lean's, on GoldenTree from new-physics ym_gap@b8b5802ab9db): tree_internal_contracts (the golden tree's internal map contracts by 1/phi) and the door zeta_ne_zero_of_tree_fold, the sealed RH.Window.zeta_ne_zero_of_golden_fold with that map as K; open input hW, the Weil form = phi^{-1}|A g|^2 on every window of every level, that is Weil positivity (the sealed RH.GoldenFold.golden_fold_hyps_of_nonneg). Compiles, standard axioms; not sealed: Tom has not asked)	2	0	intake/raw/plans_2026-11-17/ym_gap_newer/TreeFoldDoor.lean
+UNFILED(no route: RHClose.EisensteinFricke (Tom: "yeah make tasks for all of these and get them in", "just copy it and try it and fix it if broken"; NOTES.md §3): eisN N z = E2 z - N E2(Nz) is Fricke-odd at every level N >= 1 (eisN_fricke, eisN_fricke_slash), on the sphere-packing port's E2_S_transform; compiles at the pin after the one-line port fix in SlashActionAuxil; standard axioms. No modular-form E2 or Fricke sign in the DAG; no door takes one)	4	0	intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFricke.lean
+UNFILED(no route: the RHClose import aggregator of the 2026-10-25 copy (raw/thesis_rh) plus one line, import RHClose.EisensteinFricke; not compiled)	0	0	intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final/RHClose.lean
+UNFILED(no route: Framework.Substrate.SpinlessBootstrap, the spinless-bootstrap identities read against the thesis; compiles, standard axioms. New to rh-lean: hecke_eigenvalue_cosh (q^s + q^(1-s) = 2 sqrt q cosh((s-1/2) log q), the general value of the frozen RH.Thesis.GraphCasimir.iharaEig), letter_through_potential (the transfer step DKD below the letter on D f orthogonal to e); the rest closed-form identities; what rh-lean's modular_bootstrap reading lacks is listed in NOTES.md §5)	96	0	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/SpinlessBootstrap.lean
+UNFILED(no route: Framework.Substrate.HagedornGibbsBias, polynomial identities (letter polynomials, Hagedorn roots, tanh form, Bartholdi family, quartic closed forms, the AdS5 horizon equation as a Hecke factor); compiles, standard axioms; overlaps plans_2026-11-16/hawking_page (z, yH, sectors_golden))	49	0	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/HagedornGibbsBias.lean
+UNFILED(no route: core-Lean decide checks of the Sage numbers of the sheet swap at 167 in the icosians (120 units, a Z-basis, pi'^2 = -167 anticommuting with i+j+k, O0 in the icosian ring, one conjugate outside); compiles; axioms none or propext)	5	0	intake/raw/thesis_final_2026-11-17/09_strong_yangmills_qed_precision/review_checks_2026-10-29/sheet_swap_icosian/SheetSwapIcosian.lean
+UNFILED(no route: YMClosure.CMSZLatticeAtH167: integer identities by decide/norm_num, kept in intake, not wired; one theorem of type True)	7	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CMSZLatticeAtH167.lean
+UNFILED(no route: YMClosure.BrandtAsCMSZBigraph: four theorems of type True; brandtToCMSZ := id)	4	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtAsCMSZBigraph.lean
+UNFILED(no route: YMClosure.FourLevelPackage: integer identities by decide/norm_num, kept in intake, not wired)	9	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FourLevelPackage.lean
+UNFILED(no route: YMClosure.IntegerMassGapPositivity: integer identities by decide/norm_num, kept in intake, not wired)	10	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/IntegerMassGapPositivity.lean
+UNFILED(no route: YMClosure.SpinCountsByDecide: integer identities by decide/norm_num, kept in intake, not wired)	8	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpinCountsByDecide.lean
+UNFILED(no route: YMClosure.VacuumStability: integer identities by decide/norm_num, kept in intake, not wired)	12	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/VacuumStability.lean
+UNFILED(no route: YMClosure.KreinMassGap: integer identities by decide/norm_num, kept in intake, not wired)	18	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/KreinMassGap.lean
+UNFILED(no route: YMClosure.FoldUnfoldOperator: integer identities by decide/norm_num, kept in intake, not wired; Fold/Unfold are the type of all linear maps)	11	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FoldUnfoldOperator.lean
+UNFILED(no route: YMClosure.HeckeOperatorsFromFLT: FLT's abstract double-coset Hecke operator as an R-linear map (Mathlib only), then integer specs; same as raw/thesis_lean_framework/Framework/Vendored)	15	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/HeckeOperatorsFromFLT.lean
+UNFILED(no route: YMClosure.StrongResolventContraction: beta -> 9 + 4/(beta-4) contracts [8,11] (constant 1/4), unique fixed point; same as raw/thesis_lean_framework)	5	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/StrongResolventContraction.lean
+UNFILED(no route: YMClosure.SpherePackingStubs: two densities > 0 and two Prop := True)	2	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpherePackingStubs.lean
+UNFILED(no route: YMClosure.LeeYangProof: two- and three-spin Lee-Yang, Blaschke identity; rh-lean has the n-spin theorem sealed (RH.Ruelle.NSpinFull))	18	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangProof.lean
+UNFILED(no route: YMClosure.LeeYangAsano: the two-spin kernel per edge, products prod(1 + a z_i) != 0)	4	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangAsano.lean
+UNFILED(no route: YMClosure.LeeYangClose: the two-spin kernel per edge)	2	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangClose.lean
+UNFILED(no route: YMClosure.LeeYangFull: the two-spin kernel per edge)	6	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangFull.lean
+UNFILED(no route: YMClosure.LeeYangNSpin: products prod(1 + a z_i) != 0)	4	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpin.lean
+UNFILED(no route: YMClosure.LeeYangNSpinFull: ruelle_core with ruelle_polydisc_bound a sorry (4 theorems use sorryAx); the sealed RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic is the same theorem (exponent -2 beta), proved)	15	1	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean
+UNFILED(no route: YMClosure.YangMillsAtLevel167: integer identities by decide/norm_num, kept in intake, not wired; ContinuumLimitExists is exists S, S = RamanujanBand q)	22	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsAtLevel167.lean
+UNFILED(no route: YMClosure.Theorem_YM1: (sqrt q - 1)^2 > 0 and (q+1) - 2 sqrt q = (sqrt q - 1)^2; compiles after the FLT import replaced (pin/))	5	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean
+UNFILED(no route: YMClosure.Theorem_YM2: the same gap, four rates > 0, walk counts by rfl)	6	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM2.lean
+UNFILED(no route: YMClosure.Theorem_YM3: integer identities by decide/norm_num, kept in intake, not wired (1/sqrt 72 > 0, [7,8,11,12]))	10	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM3.lean
+UNFILED(no route: YMClosure.ClayCorollary: conjunction of YM1-3; two Prop := True)	5	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/ClayCorollary.lean
+UNFILED(no route: YMClosure.CascadeAsProjectiveLimit: the continuum measure is the product of Dirac measures at 0 with its projective-limit property)	6	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CascadeAsProjectiveLimit.lean
+UNFILED(no route: YMClosure.BCSK25SurfaceSumLink: 1/2 <= (sqrt 3 - 1)^2 <= 1; a Prop := True)	2	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BCSK25SurfaceSumLink.lean
+UNFILED(no route: YMClosure.Cha21AreaLawComposition: hypothesis structures with True fields; Cha21AreaLaw q := Cha21Hypothesis q -> True)	5	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Cha21AreaLawComposition.lean
+UNFILED(no route: YMClosure.CNS25_SigmaModel_FromBrandt: hypothesis structures with True fields)	5	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CNS25_SigmaModel_FromBrandt.lean
+UNFILED(no route: YMClosure.Viazovska_E8_Cascade_d8: integer identities by decide/norm_num, kept in intake, not wired)	5	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Viazovska_E8_Cascade_d8.lean
+UNFILED(no route: YMClosure.CKMRV_Leech_Cascade_d24: integer identities by decide/norm_num, kept in intake, not wired (196560 = 240*7*9*13))	6	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CKMRV_Leech_Cascade_d24.lean
+UNFILED(no route: YMClosure.BrandtGJBridge: conjunction of the gap, the fixed point and the two-spin kernel)	4	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtGJBridge.lean
+UNFILED(no route: YMClosure.NissimDeligneComposition: the same conjunction; compiles after the unused OSforGFF import dropped (pin/))	3	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean
+UNFILED(no route: YMClosure.RicciFlowSurgery: integer identities by decide/norm_num, kept in intake, not wired; two axioms no theorem uses)	21	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowSurgery.lean
+UNFILED(no route: YMClosure.RicciFlowConvergence: integer identities by decide/norm_num, kept in intake, not wired; phi - 1/phi = 1; two proofs repaired at the pin (pin/); an axiom no theorem uses)	29	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean
+UNFILED(no route: YMClosure.YangMillsMeasure: deligne_eichler_shifted_posDef proved (diag(d)(beta I - B) positive definite for B >= 0, row sums q+1, reversible, beta > q+1); LatticeQFT structures; 4 theorems use axiom gaussian_from_pd)	30	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsMeasure.lean
+UNFILED(no route: YMClosure.YangMillsExistence: conjunctions of the above; 2 use gaussian_from_pd; compiles after the FLT import and its example dropped (pin/))	7	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean
+UNFILED(no route: YMClosure.BrandtAsAutomorphicForm: does not compile here: FLT's WeightTwoAutomorphicForm; two axioms (eichler_brandt_dim, hecke_commutative for every pair of linear endomorphisms))	3	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtAsAutomorphicForm.lean
+UNFILED(no route: YMClosure.ContinuumBridge: does not compile here: OSforGFF; axiom nissim_master_theorem)	6	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/ContinuumBridge.lean
+UNFILED(no route: the YMClosure root import; compiles after the FLT import dropped (pin/))	0	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure.lean
+UNFILED(no route: #print axioms on 20 YMClosure theorems; compiles; all standard)	0	0	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/AxiomCheck.lean
+UNFILED(door: 3 of 11. RH.Sections.SquareDoor, H105 (receipt 2026-11-17_additive_overdraft), sealed imports only. riemannHypothesis_of_pinned_completions: completions of the sealed Ex (the Grassmann determinant kernel) by frequencies beyond log x with photon weight c <= 2 at every level x > 2 give RH, each level with its pole term (weilForm_ge_of_Ex_completion: (2 - c) poleMoment^2 <= weilForm on every window). riemannHypothesis_of_squareResiduals: the thesis receipt 033 residual (pole + arch - occupancy of the per-prime-power squares; weilForm_eq_squareResidual_add, sq_eq exact) >= 0 on photon-free windows at every level gives RH; input measured false from x = 2.6. riemannHypothesis_of_shared_diagonals: one constant dominating the prime side and paid by the arch at every level gives RH; inputs measured incompatible from x = 3. All onto the sealed photon-free route (zeta_ne_zero_of_photonFree, photonFree_le_two). Seal: /usr/bin/python3 scripts/seal_whole.py seal SquareDoor (not run: Tom has not asked))	11	0	intake/raw/plans_2026-11-17/additive_overdraft/SquareDoor.lean
