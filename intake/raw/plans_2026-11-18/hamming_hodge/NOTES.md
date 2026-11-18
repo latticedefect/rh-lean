@@ -285,7 +285,17 @@ theorems, 11 in all, standard axioms:
   base needs no certificate.
 
 So the open input is the cells at every `n ≥ 3`. `pfMat_of_codeDominant` certifies any one cell from code-basis
-dominance. The quick tests say this certificate works on narrow cells and not on broad ones.
+dominance.
+
+**Tied to the live path** (Tom: "Yes, wire it"). Three more theorems, 14 in all, standard axioms:
+- `widen_core_ge_three_iff_code_cells`: the statement of the frozen open `RH.Stitch.TransferStep.widen_core_ge_three`
+  holds iff, at every `n ≥ 3` with `PFLevel n`, every cube cell of level-`(n + 1)` windows is photon-free positive.
+- `riemannHypothesis_of_code_cells_ge_three`: RH from the cells above level 3 in that shape, through the sealed
+  `widen_core_of_ge_three`, which supplies `n = 2`, and `riemannHypothesis_of_widen_core`.
+- `riemannHypothesis_of_codeDominant_ge_three`: the certified form, with code-dominant dense cells at `n ≥ 3`, given
+  `PFLevel n`.
+
+So the code door's open input is the live path's open statement, written in cube-cell coordinates. The quick tests say this certificate works on narrow cells and not on broad ones.
 
 Intake, not built, nothing sealed. No route for the scratch theorems (a no-go on the home); the door file's route is
 the widening step.

@@ -4,6 +4,7 @@ import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
 import Theorems.Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
 import Theorems.Thm_RH_Connections_allLevels_iff_rh
 import Theorems.Thm_RH_Stitch_TransferStep_widen_core_two
+import Theorems.Thm_RH_Stitch_TransferStep_widen_core_of_ge_three
 
 /-!
 # The code-basis Hodge door
@@ -32,6 +33,13 @@ there, the form is nonnegative on the photon-free span of the cell.
   photon-free positive, through the sealed `widen_core_iff_riemannHypothesis` and `allLevels_iff_rh`.
 * `code_cells_two`: every cube cell of level-3 windows is photon-free positive at level 2 (the sealed
   `widen_core_two`): the base of the cells needs no certificate.
+* `widen_core_ge_three_iff_code_cells`: the statement of the frozen open `RH.Stitch.TransferStep.widen_core_ge_three`
+  holds iff, at every `n ≥ 3` with positivity at level `n`, every cube cell of level-`(n + 1)` windows is photon-free
+  positive: the live path's open statement in code-cell coordinates.
+* `riemannHypothesis_of_code_cells_ge_three`, `riemannHypothesis_of_codeDominant_ge_three`: the cells above level 3
+  (photon-free positive, or code-dominant after a payment and dense), given positivity at level `n` as the live path
+  gives it, yield Mathlib's `RiemannHypothesis`, through the sealed `widen_core_of_ge_three` and
+  `riemannHypothesis_of_widen_core`.
 
 The open input is the cells themselves at every level: code-basis dominance after the payment, and density. On the
 widening step it is of the strength of RH.
@@ -252,6 +260,45 @@ theorem code_cells_two (m : ℕ) (ψ : Cube m → ℝ → ℝ) (hψ : ∀ a, IsW
   have h := (widenCore_iff_code_cells 2).1 (fun g hg hM => RH.Stitch.TransferStep.widen_core_two g hg hM) m ψ hψ'
   simpa using h
 
+/-- **The live path's open statement in code-cell coordinates.** The statement of the frozen
+`RH.Stitch.TransferStep.widen_core_ge_three` holds iff, at every `n ≥ 3` with positivity at level `n`, every cube cell
+of level-`(n + 1)` windows is photon-free positive. -/
+theorem widen_core_ge_three_iff_code_cells :
+    (∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔
+    (∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ), (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ) :=
+  ⟨fun h n hn hP => (widenCore_iff_code_cells n).1 (h n hn hP),
+   fun h n hn hP => (widenCore_iff_code_cells n).2 (h n hn hP)⟩
+
+/-- **Mathlib's Riemann Hypothesis from the cube cells above level 3**, in the live path's shape: at every `n ≥ 3`,
+given positivity at level `n`, every cube cell of level-`(n + 1)` windows is photon-free positive. Level 3 is
+`code_cells_two`, inside the sealed `widen_core_of_ge_three`. -/
+theorem riemannHypothesis_of_code_cells_ge_three
+    (hC : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
+      ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ), (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ) :
+    _root_.RiemannHypothesis :=
+  RH.Stitch.riemannHypothesis_of_widen_core
+    (RH.Stitch.TransferStep.widen_core_of_ge_three (widen_core_ge_three_iff_code_cells.2 hC))
+
+/-- **The certified form above level 3.** At every `n ≥ 3`, given positivity at level `n`: cube cells of
+level-`(n + 1)` windows, code-dominant after a payment on the photon direction and dense in the sense of
+`widenCore_of_code_cells`, give Mathlib's Riemann Hypothesis. -/
+theorem riemannHypothesis_of_codeDominant_ge_three (m : ℕ → ℕ → ℕ) (ψ : ∀ n k, Cube (m n k) → ℝ → ℝ)
+    (hψ : ∀ n : ℕ, 3 ≤ n → ∀ k a, IsWindow ((n : ℝ) + 1) (ψ n k a)) (c : ℕ → ℕ → ℝ)
+    (hdom : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ k,
+      CodeDominant (gram (n : ℝ) (ψ n k) + c n k • vecMulVec (poleVec (ψ n k)) (poleVec (ψ n k))))
+    (hdense : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g : ℝ → ℝ,
+      IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
+      ∃ (kk : ℕ → ℕ) (v : ∀ j, Cube (m n (kk j)) → ℝ),
+        (∀ j, poleMoment (combo (ψ n (kk j)) (v j)) = 0) ∧
+        Filter.Tendsto (fun j => weilForm (n : ℝ) (combo (ψ n (kk j)) (v j))) Filter.atTop
+          (nhds (weilForm (n : ℝ) g))) :
+    _root_.RiemannHypothesis :=
+  RH.Stitch.riemannHypothesis_of_widen_core
+    (RH.Stitch.TransferStep.widen_core_of_ge_three fun n hn hP =>
+      widenCore_of_code_cells (m n) (ψ n) (hψ n hn) (c n) (hdom n hn hP) (hdense n hn hP))
+
 end RH.CodeHodge
 
 #print axioms RH.CodeHodge.quad_nonneg_of_dominant
@@ -263,3 +310,6 @@ end RH.CodeHodge
 #print axioms RH.CodeHodge.widenCore_iff_code_cells
 #print axioms RH.CodeHodge.riemannHypothesis_iff_code_cells
 #print axioms RH.CodeHodge.code_cells_two
+#print axioms RH.CodeHodge.widen_core_ge_three_iff_code_cells
+#print axioms RH.CodeHodge.riemannHypothesis_of_code_cells_ge_three
+#print axioms RH.CodeHodge.riemannHypothesis_of_codeDominant_ge_three
