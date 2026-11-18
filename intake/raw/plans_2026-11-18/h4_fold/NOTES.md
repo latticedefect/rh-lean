@@ -66,8 +66,8 @@ particle / octonion table) are data tables). Intake only: nothing built, nothing
 
 ## The Lean (`H4Fold.lean`, namespace `RH.Connect.H4Fold`)
 
-`lake env lean intake/raw/plans_2026-11-18/h4_fold/H4Fold.lean` (output `H4Fold.out`): no errors, no warnings, about 35 s;
-35 theorems, 19 definitions; the 17 printed theorems are on `[propext, Classical.choice, Quot.sound]` (`units_re_count` on
+`lake env lean intake/raw/plans_2026-11-18/h4_fold/H4Fold.lean` (output `H4Fold.out`): no errors, no warnings, about 75 s;
+42 theorems, 25 definitions; the 21 printed theorems are on `[propext, Classical.choice, Quot.sound]` (`units_re_count` on
 `[propext, Quot.sound]`); finite checks by `decide +kernel`. Imports the vendored `Vendor.Nov02.E8Hodge` (the complete root
 list) and the frozen `GoldenIcosian` and `E8Arithmetic` statements; nothing new is axiomatised.
 
@@ -87,13 +87,20 @@ list) and the frozen `GoldenIcosian` and `E8Arithmetic` statements; nothing new 
 | **`mckay_eigen`** | nine distinct values, nine nonzero eigenvectors of `2 − e8Aff`; the eigenvalue-2 vector is `e8Marks` |
 | **`units_re_count`** | over `GoldenIcosian.units`, `2 Re q` takes exactly those nine values, `1, 12, 20, 12, 30, 12, 20, 12, 1` times |
 | `marks_sq_eq_card` | `Σ e8Marks² = (Uset φ).ncard` (sealed `mckay_marks` and `Uset_ncard` joined) |
+| `nrd_fst_fold` | for every `v`, the rational part of `4ν` (ν the icosian's reduced norm, `a + bφ`) is `2 vᵀ E₈ v` (sealed `nrdRaw_fst`): the shell `vᵀ E₈ v = 2n` is exactly the slice `ν = n + bφ`, so the trace slice of reading 1 is "rational part `= n`" |
+| `shell2_eq` | the 2160-vector list `shell2` (`scratch/shell2_gen.sage`, base-21 codes, checked by `decide +kernel` under `maxRecDepth 100000`) is all of `{v ∣ vᵀ E₈ v = 4}`: complete by the sealed `rE8_eq` (`rE8 2 = 240 σ₃(2)`) |
+| **`second_shell`** | `{v ∣ vᵀ E₈ v = 4}.ncard = 240 σ₃(2)`, `σ₃(2) = 9`, and split by the reduced norm `ν` of the icosian the classes number `120·(1, 5, 6, 5, 1)` over `ν = φ⁻², 2, φ + 2, 2φ + 2, 3φ + 2`, every vector in one of them |
+| `shell2_hecke` | those `ν` have norms `1, 4, 5, 4, 1`; `1, 5, 6, 5, 1` is `1` at norm one and `1 + N(ν)` otherwise; `2 σ₃(2) = 1 + 5 + 6 + 5 + 1` |
 
 ## Route: none (`dag/backlog.tsv`: `no route`)
 
 No door applies these theorems: `RH.Connect.E8Fold`, `GoldenIcosian` and `RH.Connect.E8Arithmetic` are on no route
 (`dag/ROUTES.md` §4: 0 of 212, 0 of 65 used). What each reading still needs before a door can use it:
 
-1. Counting: Moody–Weiss in Lean (`#{x ∈ 𝕀 : nrd x = ν} = 120 σ_K(ν)`; an external theorem, `LIVE_PROOF.md` §7.2 bit 11), and
+1. Counting: n = 2 is now in Lean (`second_shell`: `9 = ½(1 + 5 + 6 + 5 + 1)` with the classes counted). Still not in Lean:
+   that the fold maps `ℤ⁸` onto the whole icosian ring (so the classes are the icosian counts `r_𝕀(ν)`), that `2` and `√5`
+   generate prime ideals (the sealed `not_root_two`, `five_double_root` give the splitting mod 2 and 5, not the ideals),
+   Moody–Weiss in general (`#{x ∈ 𝕀 : nrd x = ν} = 120 σ_K(ν)`; an external theorem, `LIVE_PROOF.md` §7.2 bit 11), and
    the slice identity `σ₃(n) = ½ Σ σ_K(ν)` (the diagonal restriction of the parallel-weight-2 Hilbert Eisenstein series of
    `ℚ(√5)` to `E₄`). With both, the sealed `ZE8_eq_zeta` (`ζ(s) ζ(s − 3)`) and the golden route's `ζ_K = ζ · L(χ₅)` meet in
    one statement; the restriction is not multiplicative, so it relates coefficients, not the two L-functions.

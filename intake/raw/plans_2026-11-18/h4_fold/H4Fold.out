@@ -15,4 +15,8 @@
 'RH.Connect.H4Fold.mckay_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.H4Fold.units_re_count' depends on axioms: [propext, Quot.sound]
 'RH.Connect.H4Fold.marks_sq_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-lake env lean intake/raw/plans_2026-11-18/h4_fold/H4Fold.lean  37.57s user 7.37s system 86% cpu 51.665 total
+'RH.Connect.H4Fold.nrd_fst_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.H4Fold.shell2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.H4Fold.shell2_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.H4Fold.second_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean intake/raw/plans_2026-11-18/h4_fold/H4Fold.lean  72.46s user 8.88s system 93% cpu 1:26.88 total
