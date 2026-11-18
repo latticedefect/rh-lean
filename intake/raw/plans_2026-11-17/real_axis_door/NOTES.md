@@ -336,12 +336,13 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
    (`LocalisedLimit.lean`, below), from the sealed `RH.Thesis.Polya.H_zero`.
 3. *Cut the kernel.* `Φ_X = Φ · (smooth cutoff)` is a window, and the zero side of `B(Φ_X, h)` tends to 0.
    **Proved** (`KernelCut.lean`, below).
-4. *The other side.* `B(Φ_X, h) → B_∞(Φ, h)` term by term: pole moments and the archimedean pairing by dominated
-   convergence with the decay; the comb is an infinite sum for `Φ`, convergent by the decay.
-5. *Conclude* `KernelNull`; then `NearNull` for the cut with an explicit `ε`, which asks the pairing of the tail
-   against `L²` functions and not only windows.
+4. *The other side.* `B_∞(Φ_X, h) → B_∞(Φ, h)`: the pole moment, the archimedean pairing, the comb as an infinite
+   sum. **Proved** (`KernelLimit.lean`, below).
+5. *Conclude.* `KernelNull`: **proved** (`kernelNull`, same file). Then `NearNull` for the cut with an explicit `ε`,
+   which asks the pairing of the kernel and of its tail against `L²` functions and not only windows: not done.
 
-Steps 1, 2 and 3 are proved. Steps 4 and 5 are not. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
+Steps 1 to 4 are proved, and the first half of step 5: the kernel of `ξ` is a null vector of the whole-line form
+(`kernelNull`). The second half of step 5 (`NearNull` for the cuts) is not. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
 digits).
 
 **Step 1, proved** (`ZeroSidePolar.lean`; Tom: "Yes, continue"). Namespace `RH.Connections.NullWindow`, 20 theorems,
@@ -423,8 +424,34 @@ only measurability.
 What step 3 did not need: a decay constant for the cut uniform in `X`. The cut's transform is only bounded on the
 strip, uniformly in `X`; the decay `1/‖ρ‖²` is taken from the window `h`.
 
-What is left for `KernelNull` is step 4, `B_∞(Φ_X, h) → B_∞(Φ, h)`, three limits, none written:
-the pole moments (dominated by `|Φ| e^{|w|/2}`, integrable by `xiKernel_abs_integrable`); the archimedean pairing
-(`|Φ̂_X| ≤ ∫ |Φ|` for every `X`, so it needs `ĥ · archKernel` integrable on `(0, ∞)`; the record has not been
-searched for that yet); the comb, an infinite sum for `Φ` (it needs a bound for `∫ Φ(w) h(w + log n) dw` summable
-against `Λ(n)/√n`, from the kernel's decay). Step 5 is then the uniqueness of the limit.
+**Step 4 and the nullity, proved** (`KernelLimit.lean`; Tom: "Yes, step 4"). Namespace `RH.Connections.NullWindow`,
+16 theorems, no definition, no door, exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
+(`KernelLimit.out`, 16 reports). It imports `KernelCut` by stem (build order in `test.sh`: `LocalisedLimit`,
+`ZeroSidePolar`, `KernelCut`, `KernelLimit`; all four have rows in `scripts/intake_modules.tsv`) and the frozen
+`Thm_RH_OddPrimeTwo_isWindow_deriv2`, `Thm_RH_Thesis_CC_window_hasCompactSupport`.
+
+* `xiKernel_integrable`; `integral_xiCut_mul_tendsto`: the integral of the cut against a measurable weight of size
+  at most `B e^{c|w|}` tends to that of the kernel (dominated convergence).
+* The pole moment: `poleMoment_xiCut_tendsto`.
+* The archimedean pairing: `cosTransform_xiCut_tendsto`, `abs_cosTransform_xiCut_le` (`|Φ̂_X(τ)| ≤ ∫ |Φ|` for every
+  `X`), `cosTransform_eq_re`, `cosTransform_decay4` (for a window, `|ĥ(τ)| (1 + τ⁴) ≤ D`: four integrations by parts,
+  through the sealed `isWindow_deriv2`), `window_cos_arch_integrable` (for a window, `ĥ · k` is integrable on
+  `(0, ∞)`; with the vendored `RH.ConnectWeil.archKernel_abs_le`, `archKernel_measurable`, `cosTransform_continuous`),
+  `arch_xiCut_tendsto`. Record searched for this part: the record's decay `RH.ConnectWeil.cosTransform_decay` is `τ⁻²`
+  and its bound for `k` is linear, which makes the product of two windows' transforms with `k` integrable
+  (`archWin_all`) but not one window's transform with `k`; hence the `τ⁻⁴` decay here. The sharper bounds for `k` on
+  the record (`abs_archKernel_sub_log_le`, logarithmic) were not needed.
+* The comb: `crossAutocorr_swap` (`∫ h(w) g(w + t) dw = ∫ g(w) h(w − t) dw`), `window_bounded`,
+  `crossAutocorr_xiCut_tendsto`, `abs_crossAutocorr_le` (for `|g| ≤ |Φ|` and a window `h` of level `y` bounded by
+  `H`: `|∫ g(w) h(w + s) dw| ≤ H e^{c (log y)/2} e^{−c|s|} ∫ |Φ| e^{c|w|}`, for every `c ≥ 0`), `comb_xiCut_tendsto`
+  (each term of the comb is at most `2K/n²` for every `X`; dominated convergence for sums).
+* `weilBInf_xiCut_tendsto`: `B_∞(Φ_X, h) → B_∞(Φ, h)` as `X → ∞`, for every window `h`.
+* `kernelNull : KernelNull`: `B_∞(Φ, h) = 0` for every window `h` of every level `y > 1`. The two limits of
+  `B_∞(Φ_X, h)`, step 3's and step 4's, are equal. No hypothesis; nothing in it depends on where the zeros are.
+
+What `kernelNull` does not give. The doors of §7 ask `NearNull x ε h`: `|B_∞(h, θ)| ≤ ε` for every even unit `L²`
+function `θ` in the window of level `x`, with `ε → 0` along the levels. `kernelNull` pairs the kernel with windows
+(smooth functions), one at a time. `NearNull` for the cuts needs in addition the nullity against the `L²` functions
+of a level (an extension from windows, by continuity of `θ ↦ B_∞(Φ, θ)` in `L²`) and a bound
+`|B_∞(Φ − Φ_X, θ)| ≤ ε_X ‖θ‖₂` with `ε_X → 0` (the three parts of the form on the tail). Neither is written. The
+overlap input of the doors, the one of RH's strength, is untouched: `kernelNull` is the RH-independent half.

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Compiles a file of this folder at the pin, as a module in .lake/intake_build/ (gitignored; the folder that
 # scripts/intake_graph.py builds into), so that a file of this folder can import another by its stem.
-# Build order: LocalisedLimit, ZeroSidePolar (no intake imports), then KernelCut (imports both).
+# Build order: LocalisedLimit, ZeroSidePolar (no intake imports), then KernelCut (imports both), then KernelLimit
+# (imports KernelCut).
 # RealAxisDoor imports no intake file.
 # Usage (repository root): sh intake/raw/plans_2026-11-17/real_axis_door/test.sh <Module>   (saves <Module>.out)
 set -e
