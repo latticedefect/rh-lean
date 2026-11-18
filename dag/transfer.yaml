@@ -29613,3 +29613,7 @@ transfers:
     node: whole:Vendor.Whole.Nov17.ZeroSidePolar
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.ZeroSidePolar by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/ramanujan_door/RamanujanDoor.lean@cfc7376eb (whole file)"
+    node: whole:Vendor.Whole.Nov18.RamanujanDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.RamanujanDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"

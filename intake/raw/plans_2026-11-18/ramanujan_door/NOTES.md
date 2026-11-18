@@ -3,7 +3,8 @@
 Tom: "Yes, build it", after "like we've tied the dilation and all this stuff together does it not sit toether in lean"
 and the quick test `plans_2026-11-17/real_axis_door/scratch/HeckeKernelQuick.lean` (that folder's NOTES §9).
 
-rh-lean's own. Intake only: not built, not in the DAG, nothing sealed.
+rh-lean's own. Sealed whole (Tom: "Yes, seal it"): `Vendor/Whole/Nov18/RamanujanDoor.lean`, the file as it is, with
+its door inside it; §6 has the seal's checks.
 
 ## 1. The file
 
@@ -78,3 +79,23 @@ inside `FarPairing.lean`.
 ## 5. Attack point
 
 `DilationRamanujan`: `weilForm y (v(· + t) + v(· − t)) ≤ 4 · weilForm y v` on pole-free windows, every `t > 0`.
+
+## 6. Sealed (Tom: "Yes, seal it")
+
+    /usr/bin/python3 scripts/seal_whole.py seal RamanujanDoor
+
+* Before the seal: header and docstrings read against the Lean (two header sentences reworded, no statement changed);
+  no declared name already in the build; no word the forbidden scan reads.
+* The seal: 1 module written, `Vendor/Whole/Nov18/RamanujanDoor.lean` (source at `cfc7376eb`). `lake build Vendor`:
+  passes. `scripts/whole_axioms.lean`: 139 whole-file modules, 2879 theorems, 0 outside
+  `[propext, Classical.choice, Quot.sound]`. Lock regenerated (4864 statements, 139 whole-file modules), 1 ledger
+  row, 1 backlog row.
+* After: `forbidden-scan` clean, `lock-check` ok, `receipts-index` no change (117 runs), `lake build` completed
+  (17571 jobs). `lake build FinalCheck` fails, as it does until the root closes:
+  `'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`.
+* Not regenerated: `dag/ROUTES.md`, `dag/graph.jsonl`, the viewer (on request, once).
+
+Door now in the build, and what it still needs:
+
+* `RH.OneSided.riemannHypothesis_of_dilationRamanujan`: `DilationRamanujan`, the Weil form's Ramanujan bound at every
+  dilation on windows of zero pole moment. It is RH itself (`riemannHypothesis_iff_dilationRamanujan`).
