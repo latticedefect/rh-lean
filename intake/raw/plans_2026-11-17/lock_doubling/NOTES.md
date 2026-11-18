@@ -68,6 +68,39 @@ Measured (size 40; every field row resolved at every level 3 … 24):
 - `ζ` at size 40 is resolved at levels 3 to 6 only (`0.6480, 0.6398, 0.6395, 0.6394`), in agreement with the receipt;
   above level 6 this basis does not resolve it and the printed values are not used.
 
+## 2b. The reflection reading (by hand, not Lean)
+
+Tom: "what if its not going around twice a prime 2 but a reflection". `(p + i)² = (p² − 1) + 2p·i`, so
+`(p² − 1, 2p, p² + 1)` is a right triangle at every `p`; at `p = 2` it is `3, 4, 5`. A reflection in the line of slope
+`1/p` turns a vector by twice the angle `φ`, `tan φ = 1/p`: `cos 2φ = (p² − 1)/(p² + 1)`, `sin 2φ = 2p/(p² + 1)`. `ζ`'s
+lock is `sin² 2φ = 16/25` and its pole-moment ratio `cot 2φ = 3/4` at `p = 2`. The walk's number has the same shape:
+`2√q/(q + 1) = sin 2θ` for the walk angle `tan θ = √q` (`cos² θ = 1/(q + 1)`, the angle of the sealed
+`RH.WalkAngle.gap_eq_angle`). Unlike §1's doubling, this does not rest on a coincidence at 2.
+
+## 2c. The quick test: the locks against the start of the spiral
+
+Tom: "it can't meet it the start of the spiral.. and it needs to be positive in the direction of time". The start of the
+spiral is the stretch `0 ≤ τ < τ₀` on which a form's archimedean kernel `K` is negative, so the Kerr phase
+(`θ′ = K/2`, sealed `rsTheta_hasDerivAt` for `ζ`) turns backward. Sealed for `ζ`: `K` increases with `τ ≥ 0`
+(`archKernel_mono`), `−5.39 < K(0) < −5.356`, `K ≥ 0` from `2πe` on (`archKernel_nonneg_of_ge`); the crossing itself is
+not a Lean statement. `scratch/arch_start.py` (mpmath, 30 digits; `arch_start.out`):
+
+| form | `K(0)` | `τ₀` | backward turn | lock `q` | `\|c₁/c₀\|` |
+|---|---|---|---|---|---|
+| `ζ` | −5.372 | 6.290 | −202.3° | 0.6399 | 0.750 |
+| `ℚ(√−3)` | −6.504 | 3.639 | −207.2° | 0.6209 | 0.781 |
+| `ℚ(i)` | −6.217 | 3.155 | −179.2° | 0.6078 | 0.803 |
+| `ℚ(√5)` | −9.135 | 2.826 | −205.1° | 0.6087 | 0.802 |
+
+(locks: level 24 of §2, `ζ` from the receipt at level 10.)
+
+- The lock falls with the length `τ₀` of the start for `ζ`, `ℚ(√−3)` and the last two together; `ℚ(i)` and `ℚ(√5)` are
+  in the other order, `9·10⁻⁴` apart, with `ℚ(i)` still falling at level 24. So the order agrees with `τ₀` as far as the
+  locks are settled.
+- It does not follow `K(0)` (`ℚ(i)` and `ℚ(√5)` differ by `2.9` there and lock together) or the backward turn
+  (`ℚ(i)`'s is `26°` short of the others).
+- Four forms, one near-tie: an ordering, not a law and not a mechanism.
+
 ## 3. What this says and does not say
 
 - The lock is not special to `ζ`: a level-independent ratio fixed by the two lowest eigenvectors appears for all four
