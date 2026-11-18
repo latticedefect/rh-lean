@@ -142,6 +142,41 @@ the lowest photon-free eigenvalues of the even form.
   (`foldStepAt_four_iff_quasiRH`). That ladder indexes rungs, not the window level `x`; nothing here connects the two.
   At window level 4 the half-width is `log 2`, the prime-2 shift, and the spectrum shows nothing special there.
 
+## Put together: the ℚ(i) route (Tom: "put it all toegther and solve", "it already exists you are not connecting this")
+The route the record already has: `RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_four` (sealed whole,
+`Vendor/Whole/Nov16/QiCriterion.lean`, `WeilCriterionK` discharged) needs `PFLevelK n` for every `n ≥ 4`, where
+`weilFormK = weilForm + weilFormChi` is the form of `ζ·L(·, χ₋₄)`, the Dedekind zeta of `ℚ(i)`.
+- Levels ≤ 5 are kernel-checked (`RH.QiCheck.pfLevelK_four`, `RH.QiCheck5.pfLevelK_five`, intake).
+- The level-6 dual certificate exists (`2026-11-16_qi_six_budget`), but the kernel check is about 12,000 pieces.
+- Open input after level 5: `PFLevelK n`, `n ≥ 6`.
+Quick test `scratch/kform.py` (output `scratch/kform.txt`): the `ℚ(i)` form on even Legendre modes by the Lévy form, with
+`ρ_K(u) = (2e^{−u/2} + 2e^{−3u/2})/(1 − e^{−2u})`, `k₀ + k₀χ = ψ(¼) + ψ(¾) + log 4 − 2 log π`, and primes weighted
+`Λ(m)(1 + χ₋₄(m))`. Then this folder's two-block test, with the layer-cake complement bound on the `ℚ(i)` kernel's envelope.
+- The form reproduces the record: `λK = 1.507, 1.441, 0.367, 0.0216, 1.73·10⁻⁴` at levels 3, 4, 6, 8, 12 (record `1.51`,
+  `1.44`, `0.37`, `0.0216`, `1.7·10⁻⁴`).
+- Spectrum: `μ₀ = 1.18, 0.367, 0.093, 0.022, 5.5·10⁻³, 1.8·10⁻³, 6.5·10⁻⁴, 1.7·10⁻⁴, 2.7·10⁻⁵, 5.5·10⁻⁶, 4.8·10⁻⁷, 5.5·10⁻⁹,
+  8.4·10⁻¹¹` at levels 5–14, 16, 20, 24. `μ₁` stays at 1.3–1.5 to level 8, then `1.0, 0.60, 0.29, 0.14` at levels 9–12 and
+  `9.2·10⁻⁵` at level 20. So there is one small state to level 8, a second from level 9–12, a third near 16–24, against `ζ`'s
+  one more per unit of level. The bottom falls about half a decade per unit of level (`ζ`: 4–5).
+- Two-block (complements of 50 and 60 modes at levels 6–8, 100 and 120 at 10, 12):
+
+  | level | low-block minimum | N where `γ ≤ μ/2` begins | `γ/μ` at N = 30 | at N = 60 |
+  |---:|---:|---:|---:|---:|
+  | 6 | 0.367 | 16 | 0.201 | |
+  | 7 | 0.093 | 20 | 0.216 | |
+  | 8 | 0.022 | 20 | 0.257 | |
+  | 10 | 1.8·10⁻³ | 40 (0.383) | 1.70 | 0.317 |
+  | 12 | 1.7·10⁻⁴ | 40 (0.464) | — (μ < 0) | 0.438 |
+
+  `γ` changes by 1–4 % between the two complement sizes, except at `N = 40` for levels 6–8, where only 20 complement modes
+  are left (9–13 %). No control: a 1 % change in the prime weights leaves this form positive, so it decides nothing here.
+- Reading: on the `ℚ(i)` ladder the primal (matrix) certificate is cheap where `ζ`'s is not. The low block is positive by
+  `O(10⁻¹–10⁻⁴)`, not `10⁻⁷`, so an exact `LDLᵀ` has room, and the shape works at every level tested from 6 to 12. It is
+  a candidate replacement for the 12,000-piece dual check at level 6 and the way up the next rungs. For Lean it needs this
+  folder's open items: the block entries as enclosures, a rigorous `ε_N(T)`, and the coupling over the infinite complement
+  (the polynomial-piece edge obstacle of `plans_2026-11-08/level_three/`). Not RH: the route asks `PFLevelK n` at every `n`,
+  and the margin still falls (half a decade per level, a new small state every few levels).
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable.
