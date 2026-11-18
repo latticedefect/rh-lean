@@ -115,6 +115,33 @@ HiGHS tolerances `10⁻¹⁰`; `J = 640` at `D = 10⁶` did not solve.)
   the larger the coefficients; with `λ` at `10⁻³, 10⁻⁷, 10⁻¹²` the sizes needed grow with the level. Same lesson as
   `2026-11-07_rung_two_magic` (unweighted, ℓ¹-capped, `−0.23`); the weight removes the cap but not the size.
 
+## Is level 4 degenerate? (Tom: "level 4 is degenerate")
+Quick tests `scratch/low_spectrum.py` (integer levels, `low_spectrum.txt`) and `scratch/level_scan.py` (real `x`, the body of
+`widen_budget.level` with `a = log(x)/2` and the prime powers `m < x`; `level_scan.txt`; at `x = 4` it equals `level(4)`):
+the lowest photon-free eigenvalues of the even form.
+
+| x | μ₀ | μ₁ | μ₂ | μ₃ | μ₄ | μ₁/μ₀ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 9.451·10⁻⁴ | 0.663 | 1.063 | | | 702 |
+| 4 | 9.855·10⁻⁸ | 2.057·10⁻³ | 0.528 | 0.877 | | 2.1·10⁴ |
+| 5 | 3.126·10⁻¹² | 3.126·10⁻⁷ | 2.090·10⁻³ | 0.597 | | 1.0·10⁵ |
+| 6 | 8.18·10⁻¹⁷ | 1.814·10⁻¹¹ | 5.61·10⁻⁷ | 3.48·10⁻³ | 0.505 | 2.2·10⁵ |
+| 8 | 1.37·10⁻²⁶ | 1.44·10⁻²⁰ | 3.0·10⁻¹⁵ | 1.27·10⁻¹⁰ | 1.43·10⁻⁶ | 1.1·10⁶ |
+
+(`J = 80`, dps 150; `J = 60` agrees to 3–4 digits.)
+- The bottom is simple at every level 3–8. At level 4 two states sit below the band (`9.9·10⁻⁸` and `2.1·10⁻³`, with the
+  band at `0.53`), a factor `2·10⁴` apart; no level has two nearly equal low eigenvalues.
+- Real `x` from 3 to 6 in steps of 0.1: every eigenvalue falls smoothly, about a factor 2.5–3 per 0.1 in `x`, with no crossing
+  and no visible kink at `x = 4` (`μ₀`: `2.96·10⁻⁷, 9.88·10⁻⁸, 3.42·10⁻⁸` at 3.9, 4.0, 4.1; `μ₁`: `4.35·10⁻³, 2.06·10⁻³,
+  1.00·10⁻³`), nor where the prime powers 3, 4, 5 switch on.
+- The structure that is visible: about one new state leaves the band per unit of `x` (at `x = 7`, where no new prime power
+  enters, as well). At each integer level the newest small state sits near `2–5·10⁻³` and the band bottom near `0.5–0.6`, and
+  each state then falls 4–5 decades per unit of `x`.
+- Where 4 is degenerate in the record: rung 4 of the Hecke/fold ladder, `RH.HornWick.Cusp.ladderS_four` (`ladderS 4 = 2`, the
+  edge `t² = 4d` where the Hecke polynomial's two roots coincide), the photon rung of `RH.FoldStepChase`
+  (`foldStepAt_four_iff_quasiRH`). That ladder indexes rungs, not the window level `x`; nothing here connects the two.
+  At window level 4 the half-width is `log 2`, the prime-2 shift, and the spectrum shows nothing special there.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable.
