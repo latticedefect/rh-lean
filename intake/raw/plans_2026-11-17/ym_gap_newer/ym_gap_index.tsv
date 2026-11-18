@@ -1,0 +1,154 @@
+# ym_gap/YMGap/*.lean, ym_gap/RHClose/*.lean and ym_gap/GoldenResidue.lean at new-physics@b8b5802ab9db (all added 2026-11-15 or later), with git log dates and the first line of the module docstring.
+# Columns: added, last commit, lines, file, header
+2026-11-15	2026-11-15	101	YMGap/Replica.lean	The covariance of two observables is an integral over two independent copies of the configuration:
+2026-11-15	2026-11-15	108	YMGap/ReflectionSplit.lean	Third piece of the reflection splitting. On a lattice of side `2 L`, a configuration is cut into its shared links,
+2026-11-15	2026-11-15	109	YMGap/WilsonPencil.lean	The thesis's D4 Wilson time kernel is the Hecke pencil at 2
+2026-11-15	2026-11-15	111	YMGap/Challenge.lean	The terminal `YangMills.jointExistenceWithGap` is proved here from the submission's own theorem
+2026-11-15	2026-11-15	1312	GoldenResidue.lean	Tom: "Yes, prove it" (after `KnotsPrimes` §C: the golden orbit's local weight is `1`).
+2026-11-15	2026-11-15	1343	YMGap/LadderGap.lean	Tom: "curious about the Bolza surfaces and the 235, 23n and n → ∞ creates a mass gap I have in the Riemann
+2026-11-15	2026-11-15	136	YMGap/WilsonBessel.lean	Tom: "half step", "just search rh-lean, it has it". rh-lean's half-step chain (`RHClose/GammaHalfStep.lean`,
+2026-11-15	2026-11-15	138	YMGap/WilsonLaw.lean	`YangMills.wilsonLaw g l β haar` (`PublicWilson.lean`) is the normalised Wilson weight `exp (−β · wilsonEnergy)` against
+2026-11-15	2026-11-15	148	YMGap/ChannelOperator.lean	`limit_has_gap` gives, for an observable `a` of a box, the limiting connected time correlators `cor t` and the Hankel
+2026-11-15	2026-11-15	148	YMGap/SlabClustering.lean	`TimeClustering.lean` treats an observable based at time zero. The transfer-operator argument needs the correlator
+2026-11-15	2026-11-15	149	YMGap/KreinSquares.lean	Two elementary identities on the submission's lattice, stated because the rest of the project keeps using their
+2026-11-15	2026-11-15	149	YMGap/MomentOperator.lean	The Hankel conditions of `ChannelGap.lean`, for a real sequence `c`, say two things about the linear functional `L`
+2026-11-15	2026-11-15	156	YMGap/EnergyGap.lean	The submission derives its spectrum condition by applying `YM.Paley.supports` to the diagonal energy–momentum measure
+2026-11-15	2026-11-15	156	YMGap/PlaquetteCount.lean	The cluster estimate needs two numbers that do not depend on the size of the lattice: how many plaquettes contain a
+2026-11-15	2026-11-15	166	RHClose/BudgetQuadratic.lean	Stage (D), algebraic layer, of the analytic half of de Bruijn's Lemma 3 (`RHClose/BUDGET-INITIAL-STRIP.md`).
+2026-11-15	2026-11-15	166	YMGap/BoxPotential.lean	To compare lattices of different sizes, a box `[0, R)⁴` is singled out in each of them (`R` at most the side). The
+2026-11-15	2026-11-15	166	YMGap/LorentzGap.lean	`LorentzInput` (`YMGap/Reduction.lean`) is the statement that, for a theory satisfying the public Wightman axioms,
+2026-11-15	2026-11-15	173	YMGap/LevelLatticeTransfer.lean	Tom: "Restate on the lattice", "Yes, check the transfer", "Yes, rerun it".
+2026-11-15	2026-11-15	174	YMGap/PlaquetteTree.lean	Tom: "this should connect to plaquette action". Two connections are proved here.
+2026-11-15	2026-11-15	178	YMGap/Translation.lean	The lattice is a torus, so configurations can be translated by any lattice vector. This file proves that the Wilson
+2026-11-15	2026-11-15	179	YMGap/PhaseUniqueness.lean	The OpenAI submission decomposes its infinite-volume limit into phases: a compact space of characters, a
+2026-11-15	2026-11-15	183	YMGap/ComplexTime.lean	Tom: "complex time"; "Yes, promote it".
+2026-11-15	2026-11-15	189	YMGap/HankelGap.lean	Tom: "Lean first" (the Yang–Mills twin of `re_eq_half_of_eigen_of_ge_quarter`). In lattice Yang–Mills, reflection
+2026-11-15	2026-11-15	192	YMGap/TraceDoubling.lean	OpenAI's proofs of a mass gap for the two-dimensional `O(3)` and `O(4)` models
+2026-11-15	2026-11-15	194	YMGap/Activity.lean	The Wilson weight is a product over plaquettes, `exp(−β · wilsonEnergy) = Π_p exp(−β E_p)`, and `0 ≤ E_p ≤ 2`.
+2026-11-15	2026-11-15	194	YMGap/HankelLimit.lean	`gap_in_limit` is `⟨T G, T G⟩ ≤ λ² ⟨G, G⟩` in the limit, for one mean-zero local observable `G`. A combination
+2026-11-15	2026-11-15	196	YMGap/TimeReflection.lean	First piece of the reflection splitting that `YMGap/ReflectionPositivity.lean` asks for. The reflection is in the
+2026-11-15	2026-11-15	197	YMGap/WilsonLoop.lean	The OpenAI submission's observables are local: each lattice insertion depends on the links in a fixed finite stencil
+2026-11-15	2026-11-15	205	YMGap/ReflectionPositivity.lean	Reflection positivity is the Euclidean form of "there is a Hilbert space with positive norm and a transfer operator".
+2026-11-15	2026-11-15	209	YMGap/PrimeTrees.lean	On the `(q+1)`-regular tree the kernel `C u^{d}` of `YMGap/GoldenTree.lean` is the Green's function of
+2026-11-15	2026-11-15	214	YMGap/MassGap.lean	The OpenAI submission of 2026-10-28 (`ChallengeSpec.lean`, `YangMills.JointExistence`) constructs a Wightman
+2026-11-15	2026-11-15	215	YMGap/TimeClustering.lean	The clustering theorem of `Clustering.lean`, with the time distance on the torus as potential and explicit
+2026-11-15	2026-11-15	227	YMGap/VolumeComparison.lean	For a set `Q` of plaquettes of the lattice, let `⟨A⟩_Q` be the expectation with only the plaquettes of `Q` in the
+2026-11-15	2026-11-15	236	YMGap/Reduction.lean	`JointExistenceWithGap` is the submission's target with a mass gap added. This file states three inputs on the
+2026-11-15	2026-11-15	249	YMGap/InfiniteVolume.lean	Fix an observable `a` of the links of a box `[0, R₀)⁴`. It can be read in the lattice of any side `l ≥ R₀`
+2026-11-15	2026-11-15	253	YMGap/TraceConcentration.lean	The hypotheses of the doubling criterion (`YMGap/TraceDoubling.lean`) for one direction, proved for a finite
+2026-11-15	2026-11-15	258	YMGap/LinkClasses.lean	Second piece of the reflection splitting. On a lattice of side `2 L` the time reflection `t ↦ −t` fixes the two
+2026-11-15	2026-11-15	269	YMGap/HalfBlockKernel.lean	`YMGap/HalfBlock.lean` records that the scalar block `q · ℤ⁴` of the submission is two half-steps, `α` and then its
+2026-11-15	2026-11-15	272	YMGap/Clustering.lean	The covariance of two observables under `wilsonLaw` is an integral over two copies,
+2026-11-15	2026-11-15	2735	YMGap/ReferenceLevel.lean	Tom: "we have other levels … the wilson lattice action are plaquette actions … what do you need to close and can we
+2026-11-15	2026-11-15	282	YMGap/SpectralGap.lean	Reflection positivity makes the even correlators `sₙ = C(2n) = ⟨Tⁿ G, Tⁿ G⟩` of an observable log-convex:
+2026-11-15	2026-11-15	283	YMGap/HankelLattice.lean	A transfer operator `T` would give, for an observable `F` of the positive half, correlators
+2026-11-15	2026-11-15	286	YMGap/HeckeStep.lean	The thesis (Ch9 §9.1) identifies the gauge theory with the Hecke operator `T_q` on the Brandt module, one prime per
+2026-11-15	2026-11-15	294	YMGap/ZeroCoupling.lean	At `β = 0` the law `wilsonLaw g l 0 haar` is the product of `haar` over the links (`wilsonLaw_zero`). Everything is
+2026-11-15	2026-11-15	317	RHClose/BudgetZeroFree.lean	Stage (D), analytic layer, of de Bruijn's Lemma 3 (`RHClose/BUDGET-INITIAL-STRIP.md`). With
+2026-11-15	2026-11-15	317	YMGap/BoxEmbedding.lean	The box `[0, R)⁴` sits inside every lattice of side at least `R`. This file proves that the expectation with only
+2026-11-15	2026-11-15	331	YMGap/TwistedTrace.lean	`CenterSymmetry.lean` twists the links of one sheet by a scalar element `z = ω · 1` of the gauge group and finds
+2026-11-15	2026-11-15	332	YMGap/ClusterBound.lean	The estimate behind exponential clustering at strong coupling, for the doubled lattice.
+2026-11-15	2026-11-15	341	YMGap/CenterSymmetry.lean	If the gauge group contains a scalar matrix `z = ω · 1`, multiply by `z` every link in the direction `a` that starts
+2026-11-15	2026-11-15	342	YMGap/ConstructedPhases.lean	`Hierarchy.PhasesAgree` (`YMGap/Reduction.lean`) says that every phase has the correlations of the mixed state. It
+2026-11-15	2026-11-15	344	YMGap/WordDecay.lean	Tom: "are you going to find something useful to do"; "Yes, promote it".
+2026-11-15	2026-11-15	348	YMGap/HalfEnergy.lean	Last piece of the reflection splitting. On a lattice of side `2 L` the plaquettes are sorted like the links: a
+2026-11-15	2026-11-15	362	YMGap/SmearedVectors.lean	`YMGap/LatticeContraction.lean` proves that the one-scale inequality on the lattice family gives the one-scale
+2026-11-15	2026-11-15	367	YMGap/ChannelGap.lean	`HankelLattice.lean` proves that the time correlator `C(n) = ⟨Tⁿ F, F⟩` of the submission's lattice law is a positive
+2026-11-15	2026-11-15	386	YMGap/Boost.lean	The public `ProperLorentz` is the group of invertible continuous linear maps of `Spacetime` of determinant one that
+2026-11-15	2026-11-15	390	YMGap/LimitGap.lean	`HankelLimit.lean` proves the gap inequality for any sequence of lattices along which the correlators converge.
+2026-11-15	2026-11-15	394	YMGap/PhaseGap.lean	Tom: "why don't you look for ways to close this for me and explore ways to reduce"; "Yes, promote it".
+2026-11-15	2026-11-15	418	YMGap/PlaquetteActivity.lean	`ClusterBound.lean` proves the estimate behind exponential clustering for the Wilson weight. Nothing in the
+2026-11-15	2026-11-15	429	YMGap/ConstructedVectors.lean	`Hierarchy.EuclideanVectors` (`YMGap/EuclideanGap.lean`) is stated on the public objects and was proved there for
+2026-11-15	2026-11-15	453	RHClose/BesselGamma.lean	Stage (B) of the analytic half of de Bruijn's Lemma 3 (`RHClose/BUDGET-INITIAL-STRIP.md`). The budget
+2026-11-15	2026-11-15	455	YMGap/BlockContraction.lean	The open statement was uniform exponential clustering of the lattice family: a bound for all insertions, all shapes,
+2026-11-15	2026-11-15	464	YMGap/ReplicaArea.lean	`YMGap/KreinPencil.lean` proves that the one-scale inequality of the limit, `ContractsAt V ℓ w`, is contraction of
+2026-11-15	2026-11-15	471	YMGap/EuclideanGap.lean	`ReconstructionInput` (`YMGap/Reduction.lean`) asks that clustering of the selected phase give decay of the time
+2026-11-15	2026-11-15	477	YMGap/PlaquetteWeightClustering.lean	`Clustering.lean` and `TimeClustering.lean` prove exponential clustering in time for the Wilson weight at strong
+2026-11-15	2026-11-15	479	YMGap/ConstructedTransfer.lean	`TransferInput` (`YMGap/Reduction.lean`) says that uniform clustering of the lattice family passes to the continuum
+2026-11-15	2026-11-15	48	YMGap/GoldenArithmetic.lean	`YMGap/GoldenTree.lean` proves that the golden tree kernel has amplitude `1/√5` and gap `2 log φ` as real numbers.
+2026-11-15	2026-11-15	551	YMGap/LatticeContraction.lean	`ContractsAt` (`YMGap/BlockContraction.lean`) is a statement about the limit: the heat semigroup of the
+2026-11-15	2026-11-15	557	YMGap/KreinPencil.lean	The thesis's Brandt tower carries a **pencil form** (`brandt_bridge/BrandtBridge/PontryaginPencil.lean`, sealed in
+2026-11-15	2026-11-15	558	YMGap/SecondDifference.lean	The open statement of this project (`OneScaleInequality`, `YMGap/TheirTheorem.lean`) is equivalent, for the
+2026-11-15	2026-11-15	621	RHClose/GammaHalfStep.lean	Stage (A) of the analytic half of de Bruijn's Lemma 3 (the uniform initial strip for the budget
+2026-11-15	2026-11-15	68	YMGap/TheirTheorem.lean	Until now the open statement restated the submission's existence theorem with one addition, and that the
+2026-11-15	2026-11-15	749	YMGap/LossContraction.lean	Tom: "now perfect squares, ward, phi krien should make more sense"; "and the proof should reduce now"; "and just
+2026-11-15	2026-11-15	75	YMGap/GapSupport.lean	The submission's `YM.Paley.supports` (`YM/Paley/Half.lean`, copied unchanged) is the Paley–Wiener step behind its
+2026-11-15	2026-11-15	879	YMGap/GoldenTree.lean	The thesis note `thesis_final/15_self_energy_synthesis/paper/GOLDEN_KERR_TREE_ZETA_BRIDGE_2026-09-26.md` (§2–§3)
+2026-11-15	2026-11-15	89	YMGap/HalfBlock.lean	Tom's reading of the thesis's primes (confirmed 2026-11-15): `q` is a blocking scale, `P` the family of lattices.
+2026-11-16	2026-11-16	125	YMGap/SpecialUnitary.lean	`YMGap/UnitaryCommutant.lean` proves Schur's lemma (`ScalarCommutant`) for a gauge group that contains every
+2026-11-16	2026-11-16	139	YMGap/UnitaryCommutant.lean	`YMGap/LatticeLetter.lean` and `YMGap/PlaquetteLetter.lean` prove that the matrix entries of a link, and the trace
+2026-11-16	2026-11-16	152	YMGap/TwoPlaces.lean	In the holonomy model of the thesis (Chapter 5 §5.5.5) a letter on the half-steps of norm `q` gives the
+2026-11-16	2026-11-16	157	YMGap/PlaquetteDecay.lean	`YMGap/PlaquetteLetter.lean` proves that under one kinetic step (the temporal plaquettes of the Wilson weight, the
+2026-11-16	2026-11-16	163	YMGap/LinkHolonomy.lean	The thesis's Chapter 10 §10.1.3b puts `U(1)` link phases on the edges of the isogeny graph,
+2026-11-16	2026-11-16	172	YMGap/HalfStepNoise.lean	Tom: "All, 1a first" (item 2c of the list of 2026-11-16).
+2026-11-16	2026-11-16	177	YMGap/PolyakovClasses.lean	The holonomy model of the thesis (Chapter 5 §5.5.5 items (xiii), (xxix), (xxx), written 2026-11-16 against
+2026-11-16	2026-11-16	180	YMGap/NormTwo.lean	`YMGap/HalfBlock.lean` reads `ℤ⁴` as the integer quaternions and counts those of norm `3`, `5`, `7`, the block
+2026-11-16	2026-11-16	183	YMGap/SliceDoubling.lean	`YMGap/TraceConcentration.lean` proves, for a finite spectrum, that the defect of doubling the period
+2026-11-16	2026-11-16	183	YMGap/ZeroMomentumGap.lean	`YMGap/LorentzGap.lean` proves that under the Wightman axioms `W0` an energy gap is a mass gap: a momentum of the
+2026-11-16	2026-11-16	200	YMGap/KineticSlice.lean	The third step towards the letter bound on the submission's kernel: `LetterFlip.KineticContraction` holds with the
+2026-11-16	2026-11-16	207	YMGap/PlaquetteCell.lean	Tom, 2026-11-16: "a plaquette is the Myers–Perry black hole at d = 8? 7/2 which is 3.5 and the number of spin axes
+2026-11-16	2026-11-16	213	YMGap/WindingCopies.lean	Tom, 2026-11-16: "could the increase in dimensions be the winding number around the torus"; "and primes you can't
+2026-11-16	2026-11-16	252	YMGap/KineticDoeblin.lean	The first of the three steps left open by `YMGap/TensorContraction.lean` towards
+2026-11-16	2026-11-16	263	YMGap/WalkEntropy.lean	Tom: "look at turok work please and the correspondance grep the entropy please"; "Yes, promote it".
+2026-11-16	2026-11-16	267	YMGap/TensorContraction.lean	The kinetic step of the Wilson theory is a product over the links of a slice of one-link operators. Each one-link
+2026-11-16	2026-11-16	268	YMGap/ClassSplit.lean	Tom: "All, 1a first" (item 1b of the list of 2026-11-16).
+2026-11-16	2026-11-16	270	YMGap/RectangleSpans.lean	`YMGap/WilsonSelection.lean` reduces the order of vanishing of a Wilson loop at strong coupling to a geometric
+2026-11-16	2026-11-16	310	YMGap/SliceGap.lean	`YMGap/SliceGaussLaw.lean` shows that the Wilson partition functions with time period `N` over the spatial torus
+2026-11-16	2026-11-16	320	YMGap/WilsonSelection.lean	The submission proves nothing about Wilson loops, and its assessment lists them and the area law among the open
+2026-11-16	2026-11-16	329	YMGap/ChargeConjugation.lean	`PLAN.md` item G5 asks for "a swap of the chamber from a lattice symmetry (charge conjugation, a spatial
+2026-11-16	2026-11-16	333	YMGap/HolonomyTrace.lean	*The Hawking–Page transition at weak coupling* (hexagon:2611.00175v1, §2; read in full for the thesis's
+2026-11-16	2026-11-16	335	YMGap/LetterFlip.lean	Carried from the thesis (Chapter 14 §14.4.3, addenda of 2026-11-16; Chapter 4 §4.6.2 part 7; thesis Lean
+2026-11-16	2026-11-16	358	YMGap/ClassField.lean	Tom: "now carry it to the gauge field"; "why at 167?".
+2026-11-16	2026-11-16	363	YMGap/PlaquetteLetter.lean	`YMGap/LatticeLetter.lean` defines the lattice letter from the one-link Wilson weight: under the one-link kinetic
+2026-11-16	2026-11-16	364	YMGap/HalfStep.lean	Tom: "All, 1a first" (items 2a, 2b and 2e of the list of 2026-11-16).
+2026-11-16	2026-11-16	373	YMGap/E8Block.lean	Tom: "can you use quanterion or octoanion here on e8"; "Yes, promote it".
+2026-11-16	2026-11-16	386	YMGap/SliceGaussLaw.lean	*The Hawking–Page transition at weak coupling* (hexagon:2611.00175v1, §2) counts open letters (fields carrying
+2026-11-16	2026-11-16	401	YMGap/HagedornGibbsBias.lean	A free gauge theory on `ℝ × S³` has a single-letter partition function `z(x)`, `x = e^{−β}`, and its
+2026-11-16	2026-11-16	409	YMGap/LatticeLetter.lean	*The Hawking–Page transition at weak coupling* (hexagon:2611.00175v1, §2) counts open letters, each with a weight
+2026-11-16	2026-11-16	465	YMGap/LetterCoupling.lean	Tom: "All, 1a first" (the list of 2026-11-16: 1a, the coupling at which the condition of `plaquette_decay_flip`
+2026-11-16	2026-11-16	488	YMGap/HalfStepHaar.lean	Tom: "All, 1a first" (item 2d of the list of 2026-11-16).
+2026-11-16	2026-11-16	704	YMGap/LevelEntropy.lean	Tom: "yeah I think we want all levels"; "dones't the YM have all levels"; "Yes, every level".
+2026-11-16	2026-11-16	826	YMGap/LatticeClasses.lean	Tom: "so what does it unlock fo rus here"; "Yes, build it"; then, for the norm 3 at level 167, "why at 167?" and
+2026-11-16	2026-11-17	1105	YMGap/HorizonFlip.lean	Tom's picture of 2026-11-16, "fcc shells round the rung-3 Kerr hole": the shells of the face-centred cubic lattice
+2026-11-16	2026-11-17	714	YMGap/SliceTensor.lean	The second of the three steps towards `YangMills.LetterFlip.KineticContraction`: the one-link Doeblin contraction of
+2026-11-17	2026-11-17	1044	YMGap/Ramanujan167b.lean	Tom, 2026-11-17: "Ramanujan at more primes".
+2026-11-17	2026-11-17	1135	YMGap/Ramanujan167a.lean	Tom, 2026-11-17: "Ramanujan at more primes".
+2026-11-17	2026-11-17	144	YMGap/FiniteVolumeGap.lean	`YMGap/EigenRatio.lean` bounds the second eigenvalue of the kernel `heat` against the first, given a positive
+2026-11-17	2026-11-17	157	YMGap/TraceFamily.lean	`YMGap/TraceDoubling.lean` proves the doubling criterion for an abstract `L n w` under the hypothesis
+2026-11-17	2026-11-17	188	YMGap/OpeningTraceWilson.lean	`YMGap/OpeningTrace.lean` reduces a volume-uniform ratio of the time transfer spectra to two inputs on the time
+2026-11-17	2026-11-17	204	YMGap/Level167Curves.lean	Tom: "Yes, port 167", after the three curves at 23 (`Level23.lean`).
+2026-11-17	2026-11-17	217	YMGap/CoarseLoopPairs.lean	Tom, 2026-11-17, on the smallest closed set being seven plaquettes (`YMGap/SpatialClosedSet.lean`): "okay that is
+2026-11-17	2026-11-17	221	YMGap/ReferenceCoupling.lean	Tom: "Plan order: F2, F3", "finish it up please properly". Fact F3 of `PLAN.md` "The attack": how large is the
+2026-11-17	2026-11-17	268	YMGap/EvenOddTrace.lean	Tom, 2026-11-17: "didn't we have the mass gap as a 2nd or 1st eigenvalue"; "it will be even odd trace and some
+2026-11-17	2026-11-17	285	YMGap/TransferTrace.lean	Tom: "go back to your list and get everything sorted".
+2026-11-17	2026-11-17	304	YMGap/Flip167.lean	Tom, 2026-11-17: "Trust it for now.. we can build the model and see if its close and then chase that in lean";
+2026-11-17	2026-11-17	325	YMGap/RicciFlow.lean	Tom, on the spectral-triple files (`SpectralTriple`, `TripleRatio`, `TripleJoin`): "it gives us a hint on what is
+2026-11-17	2026-11-17	330	YMGap/OpeningTrace.lean	The trace route (`PLAN.md` §1, line A of "The attack") reduces a volume-uniform gap to one inequality, T8: the
+2026-11-17	2026-11-17	332	YMGap/FirstEigenvalue.lean	`YMGap/KineticSlice.lean` bounds the form of the transfer kernel `heat = D · kin · D` on the functions orthogonal to
+2026-11-17	2026-11-17	332	YMGap/TraceCountable.lean	`YMGap/TraceConcentration.lean` for a spectrum that need not be finite (plan step T4). A transfer operator of a
+2026-11-17	2026-11-17	335	YMGap/HalfStepPairs.lean	Tom, 2026-11-17, to "Run the same pair count for other half-steps (norm 2, norm 5)?": "Yes, count them".
+2026-11-17	2026-11-17	336	YMGap/OpeningWord.lean	`WordLossContraction` (`YMGap/LossContraction.lean`, the one `sorry`, `YMGap/Challenge.lean`) asks, for every word
+2026-11-17	2026-11-17	341	YMGap/ProjectedAreas.lean	Tom, 2026-11-17, on the pair count for the other half-steps: "the projected area should give 8 in d8 e8 it should
+2026-11-17	2026-11-17	355	YMGap/LadderBridge.lean	Tom, on `KerrOrbits` and `RicciFlow`: "the gap is below the curvature is the pure time 111 its 2 vs 2sqrt2";
+2026-11-17	2026-11-17	391	YMGap/SpectralTriple.lean	Tom, on `KerrOrbits` and `BlockRoute`: "so this is like the spectral triple from connes"; "what if it was.. the same
+2026-11-17	2026-11-17	392	YMGap/BlockRoute.lean	Tom, on `KerrOrbits` (the doubling and the tripling of the trace): "can you use it in the proof and wire".
+2026-11-17	2026-11-17	392	YMGap/RepLetter.lean	Tom, on the kinetic contraction with the Doeblin constant: "that's cause you only have the denominators not the
+2026-11-17	2026-11-17	396	YMGap/KerrOrbits.lean	Tom, 2026-11-17, on the two inputs of the time-defect route (`OpeningTrace`, `OpeningGrowth`, `OpeningSize`): "its
+2026-11-17	2026-11-17	404	YMGap/ClassClock.lean	Tom: "Yes, draft it"; "try both"; and, on whether the half-step is a time step or a blocking step, "blocking is on
+2026-11-17	2026-11-17	409	YMGap/Level23.lean	Tom: "okay so at d-24 don't we have the monster leech and the invariants and the primes set", "and d8 as well";
+2026-11-17	2026-11-17	451	YMGap/TraceDoublingFour.lean	`TraceDoubling.lean` is the recursion of OpenAI's two-dimensional proofs (`trace.tex`, Proposition "Rectangular
+2026-11-17	2026-11-17	453	YMGap/EigenRatio.lean	`YMGap/FirstEigenvalue.lean` compares the first two eigenvalues of the submission's kernel `heat` in units of the
+2026-11-17	2026-11-17	481	YMGap/SpatialCluster.lean	Tom, 2026-11-17: "try the half step then all orders in s".
+2026-11-17	2026-11-17	483	YMGap/LevelRoute.lean	Tom: "go back to your list and get everything sorted".
+2026-11-17	2026-11-17	489	YMGap/TraceLadder.lean	Tom, on `LadderBridge`: "explore other areas in the ymproof where this could connect"; of the three places found
+2026-11-17	2026-11-17	497	YMGap/WordHolonomy.lean	`YMGap/ClassHolonomy.lean` proves the inequality of the open statement for observables of a lattice class and one
+2026-11-17	2026-11-17	514	YMGap/PositiveEigenfunction.lean	Let `S` be a compact space with a probability measure `ν`, `d` a positive continuous function, and `k` a continuous
+2026-11-17	2026-11-17	561	YMGap/TimeDefectRoute.lean	Tom: "go back to your list there is so much new lean in the ym gap have you been wiring it together"; then "Prove
+2026-11-17	2026-11-17	600	YMGap/OpeningSize.lean	`YMGap/OpeningTrace.lean` and `YMGap/OpeningTraceWilson.lean` reduce a ratio of the time transfer spectra, uniform
+2026-11-17	2026-11-17	621	YMGap/OpeningGrowth.lean	`YMGap/OpeningTrace.lean` and `YMGap/OpeningTraceWilson.lean` reduce a volume-uniform ratio of the time transfer
+2026-11-17	2026-11-17	635	YMGap/SpatialFirstOrder.lean	Tom, 2026-11-17: "Spatial coupling" (to the question which open piece next).
+2026-11-17	2026-11-17	676	YMGap/TripleRatio.lean	Tom, on `YMGap/SpectralTriple.lean`: "prove the inequality in finite volume and join it to the ratio".
+2026-11-17	2026-11-17	878	YMGap/TripleJoin.lean	Tom, on `YMGap/TripleRatio.lean`: "can you think a little more carefully"; "Yes, write it".
+2026-11-17	2026-11-17	907	YMGap/ClassHolonomy.lean	Tom, 2026-11-17, on the sessions that read *The Hawking–Page transition at weak coupling* (hexagon:2611.00175v1):
+2026-11-17	2026-11-17	921	YMGap/WordHalfStep.lean	Tom, 2026-11-17: "Yes, the half-step" (to the question whether to carry the word across the half-step between
+2026-11-17	2026-11-17	951	YMGap/SpatialClosedSet.lean	Tom, 2026-11-17: "find the smallest closed set on the coarse loop".

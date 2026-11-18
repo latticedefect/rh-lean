@@ -1,0 +1,8 @@
+--- new-physics@b8b5802ab9db:ym_gap/YMGap/E8Block.lean
++++ intake/raw/plans_2026-11-17/ym_gap_newer/E8Block.lean
+@@ -1,4 +1,4 @@
+-import YMGap.HalfBlock
++import HalfBlock
+ import Mathlib.NumberTheory.Real.GoldenRatio
+ 
+ /-!

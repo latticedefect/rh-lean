@@ -1,0 +1,9 @@
+--- new-physics@b8b5802ab9db:ym_gap/YMGap/Ramanujan167a.lean
++++ intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167a.lean
+@@ -1,5 +1,5 @@
+ import Mathlib
+-import YMGap.LatticeClasses
++import LatticeClasses
+ 
+ /-!
+ # The bound of Ramanujan at level 167 for the half-steps of norm 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 (generated, 2026-11-17)

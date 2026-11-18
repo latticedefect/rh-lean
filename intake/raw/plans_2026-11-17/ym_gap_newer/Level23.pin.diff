@@ -1,0 +1,73 @@
+--- new-physics@b8b5802ab9db:ym_gap/YMGap/Level23.lean
++++ intake/raw/plans_2026-11-17/ym_gap_newer/Level23.lean
+@@ -1,4 +1,4 @@
+-import YMGap.ClassClock
++import LatticeClasses
+ 
+ /-!
+ # The Leech prime: the three supersingular curves mod 23 (2026-11-17)
+@@ -350,60 +350,9 @@
+       ≤ level23_two.walk.dissipation f :=
+   (level23_two_poincare _).trans (level23_two.walk.loss_log_le_dissipation f hf)
+ 
+-/-! ### With a holonomy -/
+-
+-section holonomy
+-
+-open YangMills.ClassHolonomy YangMills.LatticeLetter
+-
+-variable (G : YM.Gauge)
+-
+-/-- **At 23 every observable of the three curves and a holonomy contracts** by `max (8/9) (1 − e^{−2β}/linkZ β)²`
+-at every half-step. No hypothesis. -/
+-theorem level23_two_holonomy {β : ℝ} (hβ : 0 ≤ β) {f : Fin 3 → G.El → ℝ} (hf : ∀ j, Continuous (f j))
+-    (h0 : ∑ j, level23_two.mass j * classMean G f j = 0) :
+-    sqNorm G level23_two (holonomyStep G level23_two β f)
+-      ≤ max (8 / 9) ((1 - Real.exp (-(2 * β)) / linkZ G β) ^ 2) * sqNorm G level23_two f := by
+-  have h := holonomyStep_contracts G level23_two hβ level23_two_ramanujan hf h0
+-  rwa [level23_two_kappa] at h
++-- PORT (rh-lean, 2026-11-17): the source's section `holonomy` (`level23_two_holonomy`) and its namespace `YangMills`
++-- doors (`ClassTimeInput23`, `classTimeInput_of_level23`, `jointExistenceWithGap_of_classTime23`, `ClassBlockInput23`,
++-- `classBlockInput_of_level23`, `jointExistenceWithGap_of_classBlock23`) are cut here: they need ym_gap's library
++-- (`ClassHolonomy`, `LatticeLetter`, `ClassClock`, OpenAI's Yang–Mills construction), which is not in this repository.
+ 
+-end holonomy
+-
+ end YangMills.Level23
+-
+-/-! ### The doors at level 23 -/
+-
+-namespace YangMills
+-
+-open ClassClock Level23
+-
+-/-- **Reading A at level 23 (open).** Every family with their history and reference coupling above `6.5·10⁵` has a
+-class model of its reference-level theory on the three supersingular curves mod 23. -/
+-def ClassTimeInput23 : Prop :=
+-  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes →
+-    (650000 : ℝ) < C.path.levels.clock.bar → Nonempty (ClassTimeModel C.path level23_two)
+-
+-/-- At level 23 the bound and `κ < 1` are proved, so a model there is reading A. -/
+-theorem classTimeInput_of_level23 (h : ClassTimeInput23) : ClassTimeInput :=
+-  fun g hg C hm hbar =>
+-    ⟨Fin 3, inferInstance, level23_two, level23_two_ramanujan, level23_two_kappa_lt, h g hg C hm hbar⟩
+-
+-/-- **The terminal from reading A at level 23** and the two decay statements of the descent. -/
+-theorem jointExistenceWithGap_of_classTime23 (h : ClassTimeInput23) (h1 : ProjectedInputRef)
+-    (h2 : ConditionalInput) : JointExistenceWithGap :=
+-  jointExistenceWithGap_of_classTime (classTimeInput_of_level23 h) h1 h2
+-
+-/-- **Reading B at level 23 (open).** Every family with their history has a class model of its descent on the three
+-supersingular curves mod 23, with a linear clock. -/
+-def ClassBlockInput23 : Prop :=
+-  ∀ g : GaugeGroup, g.IsSimple → ∀ C : YM.Family g.core, C.Makes → Nonempty (ClassBlockModel C level23_two)
+-
+-/-- At level 23 the bound and `κ < 1` are proved, so a model there is reading B. -/
+-theorem classBlockInput_of_level23 (h : ClassBlockInput23) : ClassBlockInput :=
+-  fun g hg C hm => ⟨Fin 3, inferInstance, level23_two, level23_two_ramanujan, level23_two_kappa_lt, h g hg C hm⟩
+-
+-/-- **The terminal from reading B at level 23.** -/
+-theorem jointExistenceWithGap_of_classBlock23 (h : ClassBlockInput23) : JointExistenceWithGap :=
+-  jointExistenceWithGap_of_classBlock (classBlockInput_of_level23 h)
+-
+-end YangMills

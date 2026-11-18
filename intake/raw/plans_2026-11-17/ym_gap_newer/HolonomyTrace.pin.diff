@@ -1,0 +1,9 @@
+--- new-physics@b8b5802ab9db:ym_gap/YMGap/HolonomyTrace.lean
++++ intake/raw/plans_2026-11-17/ym_gap_newer/HolonomyTrace.lean
+@@ -1,5 +1,5 @@
+ import Mathlib
+-import YMGap.TraceConcentration
++import TraceConcentration
+ 
+ /-!
+ # The holonomy trace: a confined partition function gives a gap (2026-11-16)
