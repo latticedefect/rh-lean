@@ -314,7 +314,7 @@ Quick tests `scratch/golay_basis.sage.py` (`golay_basis.json`) and `scratch/gola
   Inside a block the primes 2, 3, 5 flip coordinates, as in the Hamming cell. Between blocks the prime 7 couples 0 and 1,
   and 11 couples 0 and 2.
 
-| form, δ | margin | Golay basis off-diag / three-Hamming / random relabellings | paid dominance: Golay | three-Hamming |
+| form, δ | margin | Golay basis off-diag / three-Hamming / median over 300 other labellings of the 24 points (seed 20261118) | paid dominance: Golay | three-Hamming |
 |---|---|---|---|---|
 | ζ, 0.005 | 1.55 | 0.318 / 0.236 / 0.322 | fails (1.29 vs 3.02) | holds (2.02 vs 1.74) |
 | ζ, 0.02 | 0.56 | 0.475 / 0.362 / 0.478 | fails | fails |
@@ -323,12 +323,14 @@ Quick tests `scratch/golay_basis.sage.py` (`golay_basis.json`) and `scratch/gola
 | ℚ(i), 0.02 | 3.41 | 0.272 / 0.170 / 0.277 | holds | holds |
 | ℚ(i), 0.05 | 1.30 | 0.422 / 0.346 / 0.439 | fails | fails |
 
-- The Golay basis does not organise the form. Its off-diagonal share equals the median over random relabellings of the
+- The Golay basis in this labelling does not organise the form. Its off-diagonal share equals the median over the other labellings of the
   24 points at every width, while the block-diagonal basis of three Hamming codes is better at every width. Paid dominance
   in the Golay basis fails for ζ at every width, even the narrowest, where the three-Hamming basis holds.
 - Why, as measured: the form's structure is the prime flips, one coordinate at a time inside each cube. The Hamming
   characters diagonalise that. The Golay codewords mix the three blocks symmetrically, and the primes do not (7 couples
   blocks 0 and 1, 11 couples 0 and 2, nothing couples 1 and 2).
+- The labelling is one choice: Sage's permutation equivalence carries the Paley basis onto the Turyn code, and any
+  automorphism of the code gives another. The basis tested is derived, but not from the primes.
 - What this does not settle: other gluings (other block primes, a cell where the primes act as Golay automorphisms, the
   quadratic-residue labelling on `P¹(F₂₃)` with windows chosen by the residues), and the near-null broad windows, where
   every basis fails.
