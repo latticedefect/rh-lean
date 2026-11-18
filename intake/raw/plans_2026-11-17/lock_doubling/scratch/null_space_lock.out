@@ -1,0 +1,9 @@
+form        <t^2>      <t^4>      predicted c1/c0   predicted q    measured c1/c0   measured q   (tail beyond T=90: see last column)
+zeta        10.20756   299.6655   0.74798           0.64124        0.7502           0.6399       4.56e-49
+Q(sqrt-3)    2.98097    25.7216   0.78745           0.61726        0.7814           0.6209       3.18e-107
+Q(i)         2.27902    14.7374   0.81865           0.59873        0.8033           0.6078       3.47e-107
+Q(sqrt5)     2.31513    15.3827   0.81024           0.60369        0.8019           0.6087       6.25e-109
+
+zeta: xi(0)^2 / |Phi|^2 = (1/4) * 2 pi / I0 = 0.781856   (the limit this predicts for M0^2/|g|^2 of the full form's minimiser;
+      photon_inheritance measured 0.554, 0.619, 0.652, 0.674, 0.689, 0.701, 0.710 at levels 2 to 5)
+sage -python $S/null_space_lock.py $S/lock_fields.jsonl  46.79s user 0.32s system 98% cpu 47.723 total

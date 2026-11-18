@@ -101,12 +101,52 @@ not a Lean statement. `scratch/arch_start.py` (mpmath, 30 digits; `arch_start.ou
   (`ℚ(i)`'s is `26°` short of the others).
 - Four forms, one near-tie: an ordering, not a law and not a mechanism.
 
+## 2d. The quick test that explains the lock: the null space of the whole-line form
+
+Tom 2026-11-18: "actually lets keep going and chase this". From the ghost of `plans_2026-11-17/hodge_count/`.
+
+The kernel `Φ` of `ξ` is null for the whole-line Weil form (sealed `kernelNull`), because its transform `ξ(½ + it)`
+vanishes at every zero. So is `P(∂²)Φ` for every polynomial `P`: its transform is `ξ · P(−t²)`. Cut to a window these
+are the nearly null directions of the full form, the lowest two being `Φ` and `Φ″`. If the full form's two lowest
+eigenvectors tend to the `L²`-orthonormal pair made from `{Φ, Φ″}` (by hand; not proved), their pole moments are
+`c₀ = M₀(Φ)/‖Φ‖` and `c₁ = (M₀(Φ″) + (m₂/a) M₀(Φ))/√(m₄ − m₂²/a)`, with `a = ‖Φ‖²`, `m₂ = ‖Φ′‖²`, `m₄ = ‖Φ″‖²` and
+`M₀(Φ″) = M₀(Φ)/4`. By Parseval:
+
+  `c₁/c₀ = (¼ + ⟨t²⟩)/√(⟨t⁴⟩ − ⟨t²⟩²)`,  `q = 1/(1 + (c₁/c₀)²)`,  `c₀² = ξ(0)² · 2π/∫ξ(½+it)² dt`,
+
+the averages taken with the density `ξ(½ + it)² dt` on the critical line; `¼ + t²` is `s(1 − s)` there. For a field the
+same with `ξ · Λ(·, χ)`. `scratch/null_space_lock.py` (mpmath, 25 digits, `t ≤ 90`; `null_space_lock.out`):
+
+| form | `⟨t²⟩` | `⟨t⁴⟩` | predicted `c₁/c₀` | predicted `q` | measured `c₁/c₀` | measured `q` |
+|---|---|---|---|---|---|---|
+| `ζ` | 10.2076 | 299.67 | 0.74798 | 0.64124 | 0.75020 (level 10) | 0.63988 |
+| `ℚ(√−3)` | 2.9810 | 25.722 | 0.78745 | 0.61726 | 0.7814 (level 24) | 0.6209 |
+| `ℚ(i)` | 2.2790 | 14.737 | 0.81865 | 0.59873 | 0.8033 (level 24) | 0.6078 |
+| `ℚ(√5)` | 2.3151 | 15.383 | 0.81024 | 0.60369 | 0.8019 (level 24) | 0.6087 |
+
+- The prediction is within `0.3 %` for `ζ`, `0.8 %` for `ℚ(√−3)`, `1 %` for `ℚ(√5)`, `2 %` for `ℚ(i)`, in the measured
+  order, and each measured value is still moving toward its prediction where it moves: `ℚ(i)`'s `c₁/c₀` is
+  `0.745, 0.779, 0.792, 0.798, 0.803` at levels 10, 12, 16, 20, 24.
+- `ζ`, from the receipt's stored moments (`2026-11-15_photon_lock`, `J = 80`, 150 digits), levels 3 to 12:
+  `c₀² = 0.652, 0.689, 0.710, 0.723, 0.732, 0.739, 0.744, 0.748, 0.751, 0.754` (predicted limit `0.78186`);
+  `c₁² = 0.354 … 0.424` (predicted `0.43743`); `c₁/c₀` rises to `0.75102` at level 6 and then falls,
+  `0.75059, 0.75058, 0.75033, 0.75020, 0.74997, 0.74979` (predicted `0.74798`); `q` rises from level 6,
+  `0.639375 … 0.639877, 0.640021, 0.640131` (predicted `0.64124`).
+- So the lock is not `16/25`: the measured `q` passes `0.640` between levels 10 and 11 on its way up. `16/25` and `3/4`
+  are near the limits `0.64124` and `0.74798` and are not them. §1's doubling at the prime 2 and §2b's reflection do not
+  explain the lock; they fit two of its digits.
+- §2c's ordering by the start of the spiral is the same fact seen from the kernel: a shorter backward stretch goes with
+  a density `ξ_K²` held closer to `t = 0` (`⟨t²⟩ = 10.2` for `ζ`, `2.3 … 3.0` for the fields).
+- Not established: that the two lowest eigenvectors converge to that pair (it is the assumption); the limits themselves
+  (the measured sequences are short of them by `3·10⁻³` in `c₁/c₀` for `ζ` at level 12); anything about the open step.
+  A quick test, not a receipt.
+
 ## 3. What this says and does not say
 
 - The lock is not special to `ζ`: a level-independent ratio fixed by the two lowest eigenvectors appears for all four
   forms, with a constant that depends on the form.
-- §1's reading (the lock as the prime-2 step after one doubling) fits `ζ`'s two numbers. The fields do not give the
-  analogous values, so the test does not support it beyond `ζ`.
-- Not established: the limits of the fields' ratios (integer levels to 24, two basis sizes, drifts of `10⁻³` remain);
-  any mechanism; anything about the open step.
+- §1's reading (the lock as the prime-2 step after one doubling) fits two digits of `ζ`'s two numbers and nothing else:
+  the fields do not give the analogous values (§2), and §2d gives the lock's source and a limit that is not `16/25`.
+- Not established: the limits of the fields' ratios by measurement (integer levels to 24, two basis sizes, drifts of
+  `10⁻³` remain; §2d predicts them); anything about the open step.
 - Not run: levels between integers; a larger basis for `ζ` above level 6 (the receipt has those to level 10).
