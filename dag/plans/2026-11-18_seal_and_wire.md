@@ -23,11 +23,8 @@ says `no route`.
 
 ## P0. Clear the tree first (blocking; needs Tom)
 
-- **SquareDoor is sealed in the working tree but not committed** (still so at the 18 Nov afternoon update). It has been
-  there since 17 Nov 21:01:
-  `Vendor/Whole/Nov17/SquareDoor.lean`, plus its lines in `Vendor.lean`, `dag/transfer.yaml`, `dag/backlog.tsv` and
-  `statements.lock`. Its backlog row had said "not run: Tom has not asked". The regeneration in `44c8e6823` already counts
-  its three doors. Decide: commit it as it is, or take it out.
+- **SquareDoor and CodeHodge are sealed and committed** (Tom: "Yes, seal both"): SquareDoor as it was sealed on 17 Nov
+  (`219d28d3f`), CodeHodge by `seal_whole.py` on 18 Nov (`0dcc7de8e`, `Vendor/Whole/Nov18/CodeHodge.lean`).
 - `plans_2026-11-17/ym_gap_newer/` is mid-pass in another session: 19 new `.lean` files, `OAI/`, an edited `test.sh`.
   P6 waits for that session to commit.
 - Not from this session, and left alone: `scripts/intake_lib.py` and `.tsv` (untracked since 10 Nov), the IntakeLib lines in
@@ -127,6 +124,12 @@ says `no route`.
       - the equivalence forms are the sealed `widenCore_iff_allSpans_all` and `riemannHypothesis_of_matrices`, so the
         restatements were dropped;
       - open input: certified dense families at `n ≥ 3`.
+    - Sealed whole (`0dcc7de8e`).
+  - **The two sheets in Lean** (`hamming_hodge/TwoSheets.lean`, 31 theorems, standard axioms; Tom: "vs. in lean and use
+    it"): Construction A vs the odd (Leech) sheet over any doubly-even code; the odd sheet even exactly at the negative
+    rungs of the frozen `eis_multiplier_sign`; Golay as the QR code mod 23 and the sealed cube code as the QR code mod 7,
+    by the kernel. No route onto RH: backlog `no route`; the doors that would take it are `LeechLock` (needs the
+    modularity of the sheet pair's theta series) and the `DimCascade` Leech rung (needs its Gram matrix).
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.
