@@ -380,7 +380,13 @@ Integer counts, theta coefficients by norm:
   characters `{x : a·x odd}` and complements) and `codeMat_eq_neg_one_iff`.
 - Assembled: `golay_swap` (shared and odd sheet even and rootless, `eisMult 3 < 0`, Construction A's second sheet has
   roots) and `hamming_swap` (odd sheet even with the root `sVec`).
-- Route: none onto `RiemannHypothesis`. The doors that would take a Leech lattice are the intake `LeechLock`
-  (`riemannHypothesis_iff_lockSum` on the form `E₁₂ − (65520/691)Δ`; identifying that form with the theta series of
-  `sheet0 ∪ sheetB` needs the modularity of a lattice theta series, not in Mathlib) and the open Leech rung of the
-  sealed `DimCascade` (a Gram matrix of `sheet0 ∪ sheetB` and its positivity).
+- The door (§6; Tom: "we have the theta series for leech", "Yes, seal LeechLock", "its a big import … so you can just
+  cite it"): `golayShell n` (vectors of norm `2n` in `sheet0 ∪ sheetB`), `golayShell_zero` (1), `golayShell_one` (0, from
+  the rootless theorems); `golay_theta_eq_leech`: a level-one weight-12 form with these coefficients is the sealed
+  `RH.LeechLock.ThetaLeech`, its `L`-series `ZLeech`, its shells `(65520/691)(σ₁₁(n) − τ(n))`; `golayShell_two` (196560,
+  the count `two_sheets.py` measures); `riemannHypothesis_iff_golayLock` (`RiemannHypothesis ↔ GolayLockSumOnLine Θ`,
+  through the sealed `riemannHypothesis_iff_leechLockSum`) and `riemannHypothesis_iff_golayLock_of_modular`. 38 theorems,
+  the printed 16 on the standard axioms. The one input, `GolayThetaModular` (the pair's theta series is a level-one
+  weight-12 form), is cited: the thesis's `thetaSeries_is_modularForm_weight12` (`lean_rh_final/SpherePacking/Dim24/
+  Uniqueness/Rigidity/Classify/Niemeier/RootlessCase/ThetaMF.lean`, Lean v4.28, not ported), which also asks that the
+  pair be a unimodular `ℤ`-lattice, not proved here. The lock itself (`LeechLockSumOnLine`) is RH-equivalent.

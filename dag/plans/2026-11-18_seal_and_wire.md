@@ -128,8 +128,9 @@ says `no route`.
   - **The two sheets in Lean** (`hamming_hodge/TwoSheets.lean`, 31 theorems, standard axioms; Tom: "vs. in lean and use
     it"): Construction A vs the odd (Leech) sheet over any doubly-even code; the odd sheet even exactly at the negative
     rungs of the frozen `eis_multiplier_sign`; Golay as the QR code mod 23 and the sealed cube code as the QR code mod 7,
-    by the kernel. No route onto RH: backlog `no route`; the doors that would take it are `LeechLock` (needs the
-    modularity of the sheet pair's theta series) and the `DimCascade` Leech rung (needs its Gram matrix).
+    by the kernel. LeechLock sealed (`dbedef23e`), and the door written: `riemannHypothesis_iff_golayLock`, RH iff
+    the lock on the Golay pair's theta series, through the sealed `riemannHypothesis_iff_leechLockSum`; the pair's
+    theta modularity is cited (the thesis's `thetaSeries_is_modularForm_weight12`, not ported).
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.

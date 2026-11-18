@@ -1,3 +1,7 @@
+intake/raw/plans_2026-11-18/hamming_hodge/TwoSheets.lean:436:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/plans_2026-11-18/hamming_hodge/TwoSheets.lean:449:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/plans_2026-11-18/hamming_hodge/TwoSheets.lean:460:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/plans_2026-11-18/hamming_hodge/TwoSheets.lean:464:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
 'RH.TwoSheets.sheetB_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwoSheets.sheetB_even_iff_rung_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwoSheets.sheet0_rootless' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,3 +12,9 @@
 'RH.TwoSheets.codeMat_eq_neg_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwoSheets.golay_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwoSheets.hamming_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.golayShell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.golayShell_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.golay_theta_eq_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.golayShell_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.riemannHypothesis_iff_golayLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.riemannHypothesis_iff_golayLock_of_modular' depends on axioms: [propext, Classical.choice, Quot.sound]

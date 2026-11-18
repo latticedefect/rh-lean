@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_RH_AttackCurves_eis_multiplier_sign
 import Vendor.Whole.Nov18.CodeHodge
+import Vendor.Whole.Nov17.LeechLock
 
 /-!
 # Two sheets under one code: the swap that turns the Golay sheet into the Leech lattice
@@ -23,9 +24,17 @@ characters `CodeHodge.codeMat 3` up to a relabelling of the 8 coordinates (`qr7_
 (`golay_swap`): `sheet0 ∪ sheetB` is even and rootless, `sheet0 ∪ sheetA` has roots; at `p = 7` (`hamming_swap`):
 both second sheets and `sheet0` have roots.
 
+The door (§6): `golayShell n` counts the vectors of norm `2n` of the Golay pair `sheet0 ∪ sheetB`; `golayShell 0 = 1`,
+`golayShell 1 = 0`. A level-one weight-12 modular form with these `q`-coefficients is the sealed
+`RH.LeechLock.ThetaLeech = E₁₂ − (65520/691)Δ`, its `L`-series is `ZLeech`, its shells are `(65520/691)(σ₁₁(n) − τ(n))`
+(`golay_theta_eq_leech`; `golayShell_two`: 196560), and `RiemannHypothesis ↔ GolayLockSumOnLine Θ`
+(`riemannHypothesis_iff_golayLock`, through the sealed `riemannHypothesis_iff_leechLockSum`). The one input,
+`GolayThetaModular` (the pair's theta series is such a form), is cited, not proved here.
+
 On the proof path: the code basis of the sealed `CodeHodge` door lives on the cube (`RM(1, m)`, length `2^m`); this
-file places that cube code at `p = 7` of the quadratic-residue family whose `p = 23` member is Golay, and states the
-sheet swap that separates the two rungs, with the rung sign the frozen `eis_multiplier_sign` carries.
+file places that cube code at `p = 7` of the quadratic-residue family whose `p = 23` member is Golay, states the sheet
+swap that separates the two rungs, with the rung sign the frozen `eis_multiplier_sign` carries, and makes the Golay
+pair the lattice side of the Leech lock door.
 -/
 
 namespace RH.TwoSheets
@@ -406,6 +415,124 @@ theorem hamming_swap :
   refine ⟨(sheetB_even_iff le_rfl qr7_doublyEven qr7_empty).mpr odd_one, sVec_mem le_rfl qr7_empty, ?_⟩
   decide +kernel
 
+/-! ## 6. The Golay sheet pair feeds the Leech lock -/
+
+theorem sheetB_card_le {C : Set (Finset (Fin n))} {x : Fin n → ℤ} (hx : x ∈ sheetB C) :
+    (n : ℤ) ≤ ∑ i, x i ^ 2 :=
+  calc (n : ℤ) = ∑ _i : Fin n, (1 : ℤ) := by simp
+    _ ≤ ∑ i, x i ^ 2 := Finset.sum_le_sum (fun i _ => sq_ge_one_of_odd (hx.1 i))
+
+/-- The shells of the Golay sheet pair `sheet0 ∪ sheetB`: the number of its vectors of norm `2n` (`Σ yᵢ² = 4n` on
+`sheet0`, `Σ xᵢ² = 16n` on `sheetB`), i.e. the `q`-coefficients of its theta series. On the sheet route: the lattice
+side of the Leech lock. -/
+noncomputable def golayShell (n : ℕ) : ℕ :=
+  {y | y ∈ sheet0 (codeOf 24 golayWords) ∧ ∑ i, y i ^ 2 = 4 * (n : ℤ)}.ncard +
+    {x | x ∈ sheetB (codeOf 24 golayWords) ∧ ∑ i, x i ^ 2 = 16 * (n : ℤ)}.ncard
+
+/-- The sheet pair has one vector of norm 0. On the sheet route: the constant term `1` of its theta series. -/
+theorem golayShell_zero : golayShell 0 = 1 := by
+  have h0 : {y : Fin 24 → ℤ | y ∈ sheet0 (codeOf 24 golayWords) ∧ ∑ i, y i ^ 2 = 4 * ((0 : ℕ) : ℤ)} = {0} := by
+    ext y
+    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Nat.cast_zero, mul_zero]
+    constructor
+    · rintro ⟨-, hs⟩
+      funext i
+      have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (y j))).mp hs i (Finset.mem_univ _)
+      simpa using this
+    · rintro rfl
+      refine ⟨⟨?_, by simp⟩, by simp⟩
+      have : univ.filter (fun i : Fin 24 => Odd ((0 : Fin 24 → ℤ) i)) = ∅ := by
+        ext i; simp
+      rw [this]; exact golay_empty
+  have h1 : {x : Fin 24 → ℤ | x ∈ sheetB (codeOf 24 golayWords) ∧ ∑ i, x i ^ 2 = 16 * ((0 : ℕ) : ℤ)} = ∅ := by
+    ext x
+    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and, Nat.cast_zero, mul_zero]
+    intro hx hs
+    have := sheetB_card_le hx
+    rw [hs] at this; norm_num at this
+  unfold golayShell
+  rw [h0, h1, Set.ncard_singleton, Set.ncard_empty]
+
+/-- The sheet pair has no vector of norm 2. On the sheet route: the vanishing `q¹` coefficient that pins the form. -/
+theorem golayShell_one : golayShell 1 = 0 := by
+  have h0 : {y : Fin 24 → ℤ | y ∈ sheet0 (codeOf 24 golayWords) ∧ ∑ i, y i ^ 2 = 4 * ((1 : ℕ) : ℤ)} = ∅ := by
+    ext y
+    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and, Nat.cast_one, mul_one]
+    exact fun hy => sheet0_rootless golay_doublyEven golay_no_four hy
+  have h1 : {x : Fin 24 → ℤ | x ∈ sheetB (codeOf 24 golayWords) ∧ ∑ i, x i ^ 2 = 16 * ((1 : ℕ) : ℤ)} = ∅ := by
+    ext x
+    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and, Nat.cast_one, mul_one]
+    exact fun hx => sheetB_rootless (by norm_num) hx
+  unfold golayShell
+  rw [h0, h1, Set.ncard_empty]
+
+open UpperHalfPlane ModularForm in
+open scoped MatrixGroups ArithmeticFunction.sigma in
+/-- The cited input: the theta series of the Golay sheet pair is a level-one modular form of weight 12, i.e. a form
+whose `q`-coefficients are `golayShell n`. For an even unimodular lattice in `ℝ²⁴` this is the thesis's
+`thetaSeries_is_modularForm_weight12` (Poisson summation; not imported here). On the sheet route: the open input of the
+Golay lock door. -/
+def GolayThetaModular : Prop :=
+  ∃ Θ : ModularForm 𝒮ℒ 12, ∀ n, (qExpansion 1 Θ).coeff n = (golayShell n : ℂ)
+
+open UpperHalfPlane ModularForm in
+open scoped MatrixGroups ArithmeticFunction.sigma in
+/-- A level-one weight-12 form whose `q`-coefficients are the Golay sheet pair's shells is the lock form
+`Θ_Λ = E₁₂ − (65520/691)Δ`, its `L`-series is `Z_Λ`, and every shell is `(65520/691)(σ₁₁(n) − τ(n))`. On the sheet
+route: the sheet pair's rootlessness pins its theta series to the lock form. -/
+theorem golay_theta_eq_leech (Θ : ModularForm 𝒮ℒ 12) (hΘ : ∀ n, (qExpansion 1 Θ).coeff n = (golayShell n : ℂ)) :
+    Θ = RH.LeechLock.ThetaLeech ∧
+      ModularForm.L (Γ := 𝒮ℒ) (k := 12) (by norm_num) Θ = RH.LeechLock.ZLeech ∧
+      ∀ n, n ≠ 0 → (golayShell n : ℂ) = 65520 / 691 * ((σ 11 n : ℂ) - RH.LeechLock.tau n) := by
+  have h0 : (golayShell 0 : ℂ) = 1 := by rw [golayShell_zero]; simp
+  have h1 : (golayShell 1 : ℂ) = 0 := by rw [golayShell_one]; simp
+  obtain ⟨hr, hL⟩ := RH.LeechLock.leech_shells (fun n => (golayShell n : ℂ)) Θ hΘ h0 h1
+  exact ⟨RH.LeechLock.leech_theta_unique Θ (by rw [hΘ, h0]) (by rw [hΘ, h1]), hL, hr⟩
+
+open UpperHalfPlane ModularForm in
+open scoped MatrixGroups ArithmeticFunction.sigma in
+/-- Given the cited input, the sheet pair has 196560 vectors of norm 4 (the count `scratch/two_sheets.py` measures
+directly). On the sheet route: the check that the cited form is this lattice's. -/
+theorem golayShell_two (Θ : ModularForm 𝒮ℒ 12) (hΘ : ∀ n, (qExpansion 1 Θ).coeff n = (golayShell n : ℂ)) :
+    golayShell 2 = 196560 := by
+  have h := (golay_theta_eq_leech Θ hΘ).2.2 2 (by norm_num)
+  rw [RH.LeechLock.tau_two] at h
+  have hσ : (σ 11 2 : ℂ) = 2049 := by
+    rw [ArithmeticFunction.sigma_apply, Nat.Prime.divisors Nat.prime_two]; norm_num
+  rw [hσ] at h
+  have : (golayShell 2 : ℂ) = 196560 := by rw [h]; norm_num
+  exact_mod_cast this
+
+open UpperHalfPlane ModularForm in
+open scoped MatrixGroups in
+/-- The Golay lock: the zeros of `L(Θ, s) + (65520/691) L(Δ, s)` in the strip lie on `Re s = ½`, with `Θ` the theta
+series of the Golay sheet pair. On the sheet route: RH read on the sheet pair's Epstein zeta. -/
+def GolayLockSumOnLine (Θ : ModularForm 𝒮ℒ 12) : Prop :=
+  ∀ s : ℂ, 0 < s.re → s.re < 1 →
+    ModularForm.L (Γ := 𝒮ℒ) (k := 12) (by norm_num) Θ s + 65520 / 691 * RH.LeechLock.LDelta s = 0 → s.re = 1 / 2
+
+open UpperHalfPlane ModularForm in
+open scoped MatrixGroups in
+/-- **The door.** For a level-one weight-12 form whose `q`-coefficients are the Golay sheet pair's shells,
+`RiemannHypothesis ↔ GolayLockSumOnLine Θ`, through the sealed `RH.LeechLock.riemannHypothesis_iff_leechLockSum`. On
+the sheet route: the Golay code's lattice is the lattice side of the Leech lock. -/
+theorem riemannHypothesis_iff_golayLock (Θ : ModularForm 𝒮ℒ 12)
+    (hΘ : ∀ n, (qExpansion 1 Θ).coeff n = (golayShell n : ℂ)) :
+    RiemannHypothesis ↔ GolayLockSumOnLine Θ := by
+  rw [RH.LeechLock.riemannHypothesis_iff_leechLockSum]
+  unfold RH.LeechLock.LeechLockSumOnLine GolayLockSumOnLine
+  rw [(golay_theta_eq_leech Θ hΘ).2.1]
+
+open UpperHalfPlane ModularForm in
+open scoped MatrixGroups in
+/-- **The door, from the cited input.** If the Golay sheet pair's theta series is a level-one weight-12 modular form,
+RH is equivalent to its lock. On the sheet route: the Golay lock with its one cited input. -/
+theorem riemannHypothesis_iff_golayLock_of_modular (h : GolayThetaModular) :
+    ∃ Θ : ModularForm 𝒮ℒ 12, (∀ n, (qExpansion 1 Θ).coeff n = (golayShell n : ℂ)) ∧
+      (RiemannHypothesis ↔ GolayLockSumOnLine Θ) := by
+  obtain ⟨Θ, hΘ⟩ := h
+  exact ⟨Θ, hΘ, riemannHypothesis_iff_golayLock Θ hΘ⟩
+
 end RH.TwoSheets
 
 #print axioms RH.TwoSheets.sheetB_sq_sum
@@ -418,3 +545,9 @@ end RH.TwoSheets
 #print axioms RH.TwoSheets.codeMat_eq_neg_one_iff
 #print axioms RH.TwoSheets.golay_swap
 #print axioms RH.TwoSheets.hamming_swap
+#print axioms RH.TwoSheets.golayShell_zero
+#print axioms RH.TwoSheets.golayShell_one
+#print axioms RH.TwoSheets.golay_theta_eq_leech
+#print axioms RH.TwoSheets.golayShell_two
+#print axioms RH.TwoSheets.riemannHypothesis_iff_golayLock
+#print axioms RH.TwoSheets.riemannHypothesis_iff_golayLock_of_modular
