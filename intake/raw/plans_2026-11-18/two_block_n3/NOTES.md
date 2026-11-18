@@ -258,6 +258,29 @@ Quick test `scratch/ghost_index.py` (output `scratch/ghost_index.out`; 60 even m
   Gupta–Bleuler. RH is the statement that the cancellation never overshoots (`1 + 2R ≤ 0` at every level). `energy_mono`
   makes `R` rise level by level for as long as no second ghost appears. Nothing here bounds the limit from the prime side.
 
+## The family over the conductor N (Tom: "the gram matrix ... lmfdb ... the l functions ... model ... changing with N")
+Quick test `scratch/kfamily.py` (output `scratch/kfamily.out`). The ghost-photon numbers for the Dedekind zetas
+`ζ·L(·, χ_D)` of 28 quadratic fields, `N = |D| ≤ 47`, at levels 4, 6, 8, 50 even modes:
+- even `χ`: `ψ(¼)`, `ρ = 2e^{−u/2}/(1 − e^{−2u})`;
+- odd `χ`: `ψ(¾)`, `ρ = 2e^{−3u/2}/(1 − e^{−2u})`;
+- `log N` in the constant, prime weights `Λ(n)(1 + χ_D(n))`;
+- `D = −4` reproduces `kform.py`.
+LMFDB data (`scratch/lmfdb_quadratic.json`, the SQL in the file): the lowest zero `z₁` and the central value of each
+`L(·, χ_D)`, from `lfunc_lfunctions`.
+- The index is 1 for every field and level, with one exception: `ℚ(√−43)` at level 4 has index 0. Its pole-free form is
+  already positive definite there, because every prime below 43 is inert and drops out of the prime sum.
+- The room in the photon cancellation, `|1 + 2R|` at level 8, runs from `9.4·10⁻⁹` (`D = −3`) to `3.3` (`D = −43`). Its
+  logarithm against the data:
+  - against `z₁`: correlation `−0.988`;
+  - against `log N`: `0.933`;
+  - against the photon-free minimum: `0.891`;
+  - against `log L(½, χ_D)`: `0.461`.
+  The lowest zero sets it: `z₁ = 8.04, 6.02, 6.65` (`D = −3, −4, 5`) give `|1 + 2R| = 9·10⁻⁹, 8·10⁻⁷, 1.6·10⁻⁶`, and
+  `z₁ = 0.84, 1.32, 1.52` (`D = −43, −40, −19`) give `3.3, 1.3, 0.58`.
+- Reading: the closer the field's lowest zero is to the real point, the further the ghost-photon pair is from null, and
+  the more room positivity has. It matches `plans_2026-11-17/zero_model/` (a level sees a stretch of zeros). The room is
+  a statement about the zeros the level can see, measured here; nothing here derives it from the prime side.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
