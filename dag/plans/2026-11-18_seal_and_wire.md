@@ -96,6 +96,15 @@ says `no route`.
     - The archimedean part alone fits to 0.0105, so the primes are what the code misses.
     - The cell is strongly positive (minimum eigenvalue 0.80), so signed forms and random vectors fit it exactly.
     - The code sees the primes only on narrow windows, where positivity is easy.
+  - Quick test, the code as decoder (`hamming_hodge/scratch/code_decoder.py`, after reading the reference
+    `literature/papers/E8toH4fold.pdf`). In the basis of RM(1, m)'s `±1` words, the Hadamard characters (the code's
+    decoder), on the divisor cubes of 2·3·5, 2·3·5·7 and 2·…·11:
+    - the Weil form is nearly diagonal; the off-diagonal share is 0.092, 0.083 and 0.069, against about 0.29 for
+      random labellings, and the arithmetic labelling is always the best;
+    - the pole-free form's one negative direction sits on the trivial character (the untwisted `ζ`, with the photon);
+    - with the record's payment `2M₀²` the code-basis diagonal dominates on all three cells.
+    - Caveats: partly built in (one-prime edges, archimedean term near the identity), narrow windows only, and a cell
+      certificate, not a level one.
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.

@@ -132,4 +132,69 @@ squares plus `±M₀²`?
 - an exact sum-of-squares search with signed codeword forms (Construction A dual vectors) at a level where the form is
   near null.
 
+## The reference, read (Tom: "have you read the refence?", "literature/papers/E8toH4fold.pdf")
+
+Moxness, *The 3D Visualization of E8 using an H4 Folding Matrix* (2014), pages 1–22 read: the main text, Appendix A,
+and the start of Appendix B. The first two maps above were tried before this reading.
+- **Main text.** `E₈` in split real even form: the 112 `D₈` roots and the 128 half-integer `BC₈` roots, built from
+  Pascal's ninth row (`256 = 2⁸` words, the 16 of weight 1 and 7 left out). The paper also gives an 8-bit quantum
+  pattern per root (anti, type, 2 spin, 2 colour, 2 generation), a ninth flip bit, and 480 octonions = 30 Fano-plane
+  indices × 16 sign masks.
+- **The fold matrix.** `H4_fold` is symmetric, with eigenvalues `2·{ST, φ·ST}`, `ST = {−1, 1, 1, 1}`. The paper reads
+  this as the space-time signature in each quaternion half: one negative direction and three positive. That is the
+  Hodge-index shape.
+- **"Hamming"** appears only as one of the named structures in Appendix B's column; the main text does not use the
+  word. ym_gap's `E8Names` identifies those rows as the extended `[8, 4, 4]` code.
+
+## Quick test: the code as decoder (`scratch/code_decoder.py`, `scratch/code_decoder.out`, `scratch/code_decoder_five.out`)
+
+**Why the two maps above used the wrong forms.** RM(1, m)'s words as `±1` vectors are the `2ᵐ` Walsh–Hadamard
+characters `χ_a(x) = (−1)^{a·x}`, and the fast Hadamard transform is this code's decoder. On the divisor cube of `m`
+primes (windows at `±log d`, as in `code_primes`), the prime side couples `d` to `pd` one prime at a time. That is a
+sum of one-coordinate flips, which the characters diagonalise. The two maps above used 0/1 indicator forms instead.
+
+**What a character is, arithmetically.** `χ_a` is the sign twist `p ↦ (−1)^{a_p}` on the cell's primes. The trivial
+twist `a = 0` is `ζ`'s own, the only one with the pole, so the Hodge index should appear as "exactly one character
+negative".
+
+**The test.**
+- The cell's Weil form, in the record's convention (`W = 2M₀M₀ᵀ + ARCH − 2·PRIME`, `A = W − 2M₀M₀ᵀ`), in the code basis.
+- Off-diagonal fraction `‖offdiag(H M Hᵀ)‖_F / ‖M‖_F`.
+- Controls: the other labellings of the divisors (all 30 for `m = 3`, random samples for `m = 4, 5`), and random
+  orthogonal bases.
+- The certificate checked is diagonal dominance in the code basis: operator norm of the off-diagonal part below the
+  smallest diagonal entry. That makes the form positive definite on the cell.
+
+| primes (divisors, level) | negative eigenvalues of `A` | negative code-basis diagonal entries of `A` | photon share on `a = 0` | `W` off-diagonal fraction: code basis / random labellings (median) / random bases | `W` in the code basis: min diagonal vs `‖offdiag‖₂` |
+|---|---|---|---|---|---|
+| 2, 3, 5 (8, 920) | 0 | 0 | 0.86 | 0.092 / 0.264 / 0.309; arithmetic labelling 1st of 30 | 1.48 vs 0.55: dominance holds (also for `A`) |
+| 2, 3, 5, 7 (16, 44545) | 1 | 1, at `a = 0` | 0.70 | 0.083 / 0.287 / 0.325; better than all 2000 random labellings | 1.43 vs 0.78: holds |
+| 2, 3, 5, 7, 11 (32, 5357489) | 1 | 1, at `a = 0` | 0.52 | 0.069 / 0.283 / 0.304; better than all 500 | 1.69 vs 0.80: holds |
+
+Near hits (sum lags within `2δ` of other prime powers, all included): 38, 813 and 29803.
+
+**Reading, as measured.**
+- In the code's basis the Weil form on the divisor cube is nearly diagonal, and the off-diagonal share falls as the
+  code grows (0.092, 0.083, 0.069).
+- The arithmetic labelling is the best of all labellings, every time.
+- The pole-free form has one negative direction (Hodge index 1), and in the code basis it sits on one character, the
+  trivial twist, which carries most of the photon.
+- The photon's payment of the record's form (`2M₀²`) makes the code-basis diagonal dominate on all three cells.
+
+**What this does not show.**
+- Part of the diagonality is built in. The difference-lag edges are one-prime moves by the choice of windows, and for
+  narrow bumps `ARCH` is close to a multiple of the identity in any basis (off-diagonal 0.002–0.004). The off-diagonal
+  that remains is the evenness of the windows: the sum lags `{1, p}`, `p²`, and the near hits.
+- The cells are far from null except along the photon (`W` minimum 1.33, 1.37, 1.63). These are narrow windows, where
+  positivity is easy. The delicate directions are broad and low-frequency; this cube does not reach them.
+- A level's positivity is about all its windows, not one cell. So this is a certificate on the cells, a door shape, and
+  not a door.
+- Floats; a quick test, not a receipt.
+
+**What would make it a route.**
+- The code basis on a family of windows that spans a level: all squarefree `d` up to the level, with broad profiles.
+- A uniform bound on the off-diagonal (evenness) part against the paid diagonal.
+- The Lean form would be: at every level, code-basis dominance after the payment gives `PFLevel`, hence RH through the
+  sealed `riemannHypothesis_of_pfLevel_ge_four`.
+
 Intake, not built, nothing sealed. No route: the scratch theorems are a no-go on the home, and no door applies them.
