@@ -1,0 +1,226 @@
+rows: 793 Counter({('sealed', 'door'): 503, ('intake', 'door'): 153, ('sealed', 'equiv'): 86, ('intake', 'equiv'): 34, ('intake', 'open'): 12, ('sealed', 'open'): 5})
+with a Brandt/Hecke/lattice hypothesis (or an open statement about one): 64
+
+[sealed door] RH.PhotonSector.riemannHypothesis_of_photonTower
+    hyp: (T : RH.PhotonSector.PhotonTower)
+
+[sealed door] RH.WiringAuto.door_68
+    hyp: (_ : RH.Companion.RamanujanBound)
+
+[sealed door] RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower
+    hyp: (h : RH.NaturalHodgeWiring.windowRealisation_tower_statement)
+
+[sealed door] RH.Plans.Stitches.natural_imp_leaf
+    hyp: (R : RH.NaturalHodge.NaturalHodgeRealisation)
+
+[sealed door] RH.RicciHorth.rh_of_brandt_banach_clip
+    hyp: (L : ℕ → RH.CascadeBridge.CascadeLevel)
+
+[sealed door] RH.Plans.DoorWiden.rh_of_brandt_banach
+    hyp: (L : ℕ → RH.CascadeBridge.CascadeLevel)
+
+[sealed door] RH.BrandtSites.rh_of_brandtCert_ferromagnets
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (hconv : TendstoLocallyUniformly   (fun k t => RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) t)   RH.ConnectLeeYang.xiLine Filter.atTop)
+
+[sealed door] RH.BrandtSites.rh_of_brandtCert_sites_vitali
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (r : (k : ℕ) → RH.FillM8.RamCert (n k))
+    hyp: (hperp : ∀ (k i : ℕ), i ∈ F k → (fun j => ↑((c k).mass j)) ⬝ᵥ v k i = 0)
+
+[sealed door] RH.Sections.riemannHypothesis_of_grass_completions
+    hyp: (H : ∀ (x : ℝ),   2 < x →     ∃ M d s c,       (∀ (j : Fin M), Real.log x < s j) ∧         ∀ (τ : ℝ),           0 < τ →             0 ≤               RH.Thesis.archKernel τ -                     2 * (logDeriv (RH.Sections.eulerDet (RH.Sections.primesLe x)) (1 / 2 + ↑τ * Complex.I)).re +             
+
+[sealed door] RH.Plans.Stitches.even_imp_leaf
+    hyp: (E : RH.NaturalHodge.EvenNaturalRealisation)
+
+[sealed door] RH.WiringPass.riemannHypothesis_of_brandt_hilbertPolya
+    hyp: (B : RH.BrandtTower p)
+    hyp: (h : ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → ∃ k v, v ≠ 0 ∧ ((RH.PencilGaps.brandtTower B f).A k) v = (s * (1 - s)) • v)
+
+[sealed door] RH.DoorCascade.rh_of_curveTowerLimit
+    hyp: (h : RH.DoorCascade.CurveTowerLimit)
+
+[sealed door] RH.WiringAuto.door_522
+    hyp: (B : RH.BrandtTower p)
+
+[sealed door] RH.WiringAuto.door_316
+    hyp: (_ : RH.Companion.RamanujanBound)
+
+[sealed open] RH.NaturalHodgeWiring.windowRealisation_tower
+    concl: RH.NaturalHodgeWiring.windowRealisation_tower_statement
+
+[sealed door] RH.Sections.riemannHypothesis_of_loop_completions
+    hyp: (H : ∀ (x : ℝ),   2 < x →     ∃ M d s c,       (∀ (j : Fin M), Real.log x < s j) ∧         ∀ (τ : ℝ),           0 < τ →             0 ≤               RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ + ∑ j, d j * Real.cos (τ * s j) +                 c * RH.Hammer.WeilCohnElkies.photonK (Real.l
+
+[sealed door] RH.Connections.Wire.riemannHypothesis_of_mixed_steps
+    hyp: (H : ∀ (n : ℕ),   3 ≤ n →     RH.Thesis.Transfer.PFLevel ↑n →       (RH.Connections.WidenShell.CrossBound n ∧           ∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e) ∨         RH.LevinsonStep.StatPos (Real.log (↑n + 1)) ∨           (∃ M d s c,             
+
+[sealed door] RH.RicciHorth.rh_of_brandt_banach_heckeClip
+    hyp: (L : ℕ → RH.CascadeBridge.CascadeLevel)
+    hyp: (hbanach : ∀ (n : ℕ),   2 ≤ n →     ∀ (g : ℝ → ℝ),       RH.Thesis.IsWindow (↑n + 1) g →         RH.Thesis.poleMoment g = 0 →           ∃ κ,             0 ≤ κ ∧               κ < 1 ∧                 ∀ (k : ℕ),                   |-((L (k + 1)).B                               (RH.RicciHorth.clip (L (k
+
+[sealed door] RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation_wire
+    hyp: (h : RH.TowerLimitRealisation.limitWindowRealisation_statement)
+
+[sealed door] RH.BrandtSites.rh_of_brandtCert_ferromagnets_vitali
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (hbd : ∀ (x : ℂ),   ∃ ρ,     0 < ρ ∧       ∃ D,         ∀ᶠ (k : ℕ) in Filter.atTop,           ∀ z ∈ Metric.ball x ρ,             ‖RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) z‖ ≤ D)
+    hyp: (hseg : ∀ t ∈ Set.Ioo a b,   Filter.Tendsto (fun k => RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) ↑t)     Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t)))
+
+[sealed door] RH.WiringPass.riemannHypothesis_of_even_and_odd
+    hyp: (E : RH.NaturalHodge.EvenNaturalRealisation)
+
+[sealed door] RH.NaturalHodge.rh_of_natural_even
+    hyp: (E : RH.NaturalHodge.EvenNaturalRealisation)
+
+[sealed door] RH.WiringPass.riemannHypothesis_of_domination
+    hyp: (H : ∀ (n : ℕ),   2 ≤ n →     ∃ ε M J d s,       ε ≤ 1 ∧         (∀ (g : ℝ → ℝ),             RH.Thesis.IsWindow (↑n) g →               MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * M τ) (Set.Ioi 0)                   MeasureTheory.volume ∧                 0 ≤ ∫ (τ : ℝ) in Set.
+
+[sealed door] RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels
+    hyp: (T : RH.SymmetricLevels.SymmetricLevelTower)
+
+[sealed door] RH.WiringPass.riemannHypothesis_of_certified_gram_sectors
+    hyp: (r : RH.FillM8.RamCert n)
+    hyp: (r' : RH.FillM8.RamCert n')
+    hyp: (ve : (ℝ → ℝ) → Fin (RH.CertTower.tower hq hq2 hc r hr).H → ℂ)
+    hyp: (he : ∀ (g : ℝ → ℝ),   RH.WeilParity.IsTest g →     (∀ (u : ℝ), g (-u) = g u) →       RH.WeilParity.weil (RH.WeilParity.conv g g) = ((RH.CertTower.tower hq hq2 hc r hr).ip (ve g) (ve g)).re)
+    hyp: (vo : (ℝ → ℝ) → Fin (RH.CertTower.tower hq' hq2' hc' r' hr').H → ℂ)
+    hyp: (ho : ∀ (g : ℝ → ℝ),   RH.WeilParity.IsTest g →     (∀ (u : ℝ), g (-u) = -g u) →       RH.WeilParity.weil (RH.WeilParity.conv g g) = ((RH.CertTower.tower hq' hq2' hc' r' hr').ip (vo g) (vo g)).re)
+
+[sealed door] RH.WiringAuto.door_521
+    hyp: (B : RH.BrandtTower p)
+
+[sealed door] RH.Sections.zeta_ne_zero_of_close
+    hyp: (hlt : (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => S u - f u) < ‖mellin (fun u => ↑(f u)) s‖ ^ 2)
+
+[sealed door] RH.Shot.zeta_ne_zero_of_tower
+    hyp: (Tw : RH.HilbertPolya.Tower E)
+
+[sealed door] RH.NaturalHodge.rh_of_natural
+    hyp: (R : RH.NaturalHodge.NaturalHodgeRealisation)
+
+[sealed door] RH.Sections.zeta_ne_zero_of_grass_close
+    hyp: (hlt : (RH.Sections.mass a b s.re *     RH.Sections.normSq a b fun u => RH.Sections.grass S RH.BerryKeating.Theta.periodizedReg u - RH.Thesis.Throat.xi u) <   ‖↑(2 ^ (1 / 4)) * (s.Gammaℝ / 2)‖ ^ 2)
+
+[sealed door] RH.WiringPass.riemannHypothesis_of_oddLinearRealisation
+    hyp: (R : RH.NaturalHodge.OddLinearRealisation)
+
+[sealed door] RH.Sections.zeta_ne_zero_of_section_close_xi
+    hyp: (hlt : (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => S u - RH.Thesis.Throat.xi u) <   ‖↑(2 ^ (1 / 4)) * (s.Gammaℝ / 2)‖ ^ 2)
+
+[sealed door] RH.Thesis.BornHeight.riemannHypothesis_of_construction
+    hyp: (C : RH.Thesis.BornHeight.Construction)
+
+[sealed door] RH.TowerLimit.Wire.rh_of_brandtSystem_windowMap
+    hyp: (S : RH.TowerLimit.BrandtSystem p ι)
+    hyp: (horth : ∀ (x : ℝ),   1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → (S.limForm ((U x) g)) S.photonLim = 0)
+
+[sealed door] RH.PhotonRenorm.riemannHypothesis_of_renormalized
+    hyp: (T : RH.PhotonRenorm.RenormalizedTower)
+
+[sealed door] RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors
+    hyp: (B : RH.BrandtTower p)
+    hyp: (B' : RH.BrandtTower q)
+
+[sealed door] RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation
+    hyp: (h : RH.TowerLimitRealisation.limitWindowRealisation_statement)
+
+[sealed door] RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch
+    hyp: (B : RH.BrandtTower p)
+    hyp: (B' : RH.BrandtTower q)
+
+[sealed door] RH.WiringAuto.door_72
+    hyp: (_ : RH.Companion.RamanujanBound)
+
+[sealed door] RH.BrandtSites.rh_of_brandtCert_sites
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (r : (k : ℕ) → RH.FillM8.RamCert (n k))
+    hyp: (hperp : ∀ (k i : ℕ), i ∈ F k → (fun j => ↑((c k).mass j)) ⬝ᵥ v k i = 0)
+
+[sealed door] TestA.rh_of_eichlerGram_even
+    hyp: (B : RH.BrandtTower p)
+
+[sealed door] RH.WiringAuto.door_505
+    hyp: (B : RH.BrandtTower p)
+    hyp: (B' : RH.BrandtTower q)
+
+[sealed door] RH.WiringAuto.door_506
+    hyp: (B : RH.BrandtTower p)
+    hyp: (B' : RH.BrandtTower q)
+
+[sealed door] RH.HodgeRealisation.rh_of_hodgeRealisation
+    hyp: (R : RH.HodgeRealisation.HodgeRealisation)
+
+[intake open] HeckeMatch.exists_primeHeckeSet_injective_cosets
+    hyp: (Λ₁ : Submodule ℤ (QuaternionAlgebra ℚ a 0 b))
+    hyp: (R : Submodule ℤ (QuaternionAlgebra ℚ a 0 b))
+    concl: ∃ s, (∀ (i : Fin (ℓ + 1)), s i ∈ QuaternionAlgebra.primeHeckeSet R ℓ) ∧ Function.Injective fun i => ↑(s i)
+
+[intake open] HeckeMatch.geomFibreCount
+    hyp: (hα : (ModularCurve.heckeAlphaC κ N ℓ).IsIntegral)
+    hyp: (hβ : (ModularCurve.heckeBetaC κ N ℓ).IsIntegral)
+    concl: HeckeMatch.GeomFibreCount q' κ N ℓ hα hβ
+
+[intake door] RH.BrandtSites.rh_of_brandtCert_ferromagnets
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (hconv : TendstoLocallyUniformly   (fun k t => RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) t)   RH.ConnectLeeYang.xiLine Filter.atTop)
+
+[intake door] RH.BrandtSites.rh_of_brandtCert_ferromagnets_vitali
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (hbd : ∀ (x : ℂ),   ∃ ρ,     0 < ρ ∧       ∃ D,         ∀ᶠ (k : ℕ) in Filter.atTop,           ∀ z ∈ Metric.ball x ρ,             ‖RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) z‖ ≤ D)
+    hyp: (hseg : ∀ t ∈ Set.Ioo a b,   Filter.Tendsto (fun k => RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) ↑t)     Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t)))
+
+[intake door] RH.BrandtSites.rh_of_brandtCert_sites
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (r : (k : ℕ) → RH.FillM8.RamCert (n k))
+    hyp: (hperp : ∀ (k i : ℕ), i ∈ F k → (fun j => ↑((c k).mass j)) ⬝ᵥ v k i = 0)
+
+[intake door] RH.BrandtSites.rh_of_brandtCert_sites_vitali
+    hyp: (c : (k : ℕ) → RH.FillM8.BrandtCert (n k))
+    hyp: (r : (k : ℕ) → RH.FillM8.RamCert (n k))
+    hyp: (hperp : ∀ (k i : ℕ), i ∈ F k → (fun j => ↑((c k).mass j)) ⬝ᵥ v k i = 0)
+
+[intake door] RH.Connections.Wire.riemannHypothesis_of_mixed_steps
+    hyp: (H : ∀ (n : ℕ),   3 ≤ n →     RH.Thesis.Transfer.PFLevel ↑n →       (RH.Connections.WidenShell.CrossBound n ∧           ∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e) ∨         RH.LevinsonStep.StatPos (Real.log (↑n + 1)) ∨           (∃ M d s c,             
+
+[intake door] RH.Door4.rh_of_brandtZeroTrace
+    hyp: (h : RH.Door4.BrandtZeroTrace C₀)
+
+[intake door] RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower
+    hyp: (h : RH.NaturalHodgeWiring.windowRealisation_tower_statement)
+
+[intake open] RH.NaturalHodgeWiring.windowRealisation_tower
+    concl: RH.NaturalHodgeWiring.windowRealisation_tower_statement
+
+[intake door] RH.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch
+    hyp: (B : RH.BrandtTower p)
+    hyp: (B' : RH.BrandtTower q)
+
+[intake door] RH.Sections.riemannHypothesis_of_grass_completions
+    hyp: (H : ∀ (x : ℝ),   2 < x →     ∃ M d s c,       (∀ (j : Fin M), Real.log x < s j) ∧         ∀ (τ : ℝ),           0 < τ →             0 ≤               RH.Thesis.archKernel τ -                     2 * (logDeriv (RH.Sections.eulerDet (RH.Sections.primesLe x)) (1 / 2 + ↑τ * Complex.I)).re +             
+
+[intake door] RH.Sections.riemannHypothesis_of_loop_completions
+    hyp: (H : ∀ (x : ℝ),   2 < x →     ∃ M d s c,       (∀ (j : Fin M), Real.log x < s j) ∧         ∀ (τ : ℝ),           0 < τ →             0 ≤               RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ + ∑ j, d j * Real.cos (τ * s j) +                 c * RH.Hammer.WeilCohnElkies.photonK (Real.l
+
+[intake door] RH.Sections.zeta_ne_zero_of_close
+    hyp: (hlt : (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => S u - f u) < ‖mellin (fun u => ↑(f u)) s‖ ^ 2)
+
+[intake door] RH.Sections.zeta_ne_zero_of_grass_close
+    hyp: (hlt : (RH.Sections.mass a b s.re *     RH.Sections.normSq a b fun u => RH.Sections.grass S RH.BerryKeating.Theta.periodizedReg u - RH.Thesis.Throat.xi u) <   ‖↑(2 ^ (1 / 4)) * (s.Gammaℝ / 2)‖ ^ 2)
+
+[intake door] RH.Sections.zeta_ne_zero_of_section_close_xi
+    hyp: (hlt : (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => S u - RH.Thesis.Throat.xi u) <   ‖↑(2 ^ (1 / 4)) * (s.Gammaℝ / 2)‖ ^ 2)
+
+[intake door] RH.TowerLimit.Wire.rh_of_brandtSystem_windowMap
+    hyp: (S : RH.TowerLimit.BrandtSystem p ι)
+    hyp: (horth : ∀ (x : ℝ),   1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → (S.limForm ((U x) g)) S.photonLim = 0)
+
+[intake door] RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation
+    hyp: (h : RH.TowerLimitRealisation.limitWindowRealisation_statement)
+
+[intake door] RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation_wire
+    hyp: (h : RH.TowerLimitRealisation.limitWindowRealisation_statement)
+
+[intake door] RH.YMPositivity.rh_of_brandt_realisations
+    hyp: (B : (n : ℕ) → RH.BrandtTower (p n))
