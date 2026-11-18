@@ -47,12 +47,13 @@ def level_real(mp, data, nodes, x, J):
         for i in range(J): Zm[i, k] = v[i]
     return sorted(mp.eigsy(Zm.T * A * Zm, eigvals_only=True)), ms
 
-cache, J, dps = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-x0, x1, st = (mp.mpf(t) for t in sys.argv[4:7])
-mp.mp.dps = dps
-data = wb._load(cache, mp, J); nodes = wb.gl_nodes(mp, 300)
-x = x0
-while x <= x1 + st / 2:
-    ev, ms = level_real(mp, data, nodes, x, J)
-    print(f"x={mp.nstr(x, 6)} primes<x {ms}: " + "  ".join(mp.nstr(e, 5) for e in ev[:5]), flush=True)
-    x += st
+if __name__ == "__main__":
+    cache, J, dps = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    x0, x1, st = (mp.mpf(t) for t in sys.argv[4:7])
+    mp.mp.dps = dps
+    data = wb._load(cache, mp, J); nodes = wb.gl_nodes(mp, 300)
+    x = x0
+    while x <= x1 + st / 2:
+        ev, ms = level_real(mp, data, nodes, x, J)
+        print(f"x={mp.nstr(x, 6)} primes<x {ms}: " + "  ".join(mp.nstr(e, 5) for e in ev[:5]), flush=True)
+        x += st

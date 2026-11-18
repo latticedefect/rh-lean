@@ -281,6 +281,27 @@ LMFDB data (`scratch/lmfdb_quadratic.json`, the SQL in the file): the lowest zer
   the more room positivity has. It matches `plans_2026-11-17/zero_model/` (a level sees a stretch of zeros). The room is
   a statement about the zeros the level can see, measured here; nothing here derives it from the prime side.
 
+## The codes at the spin-axis levels (Tom: "golay at leech", "different levels of D that it will compress")
+Where the Golay code is in the repository: `intake/raw/thesis_rh/lean_rh_final/ClassicalRH/Confluence/GolayLeechChain.lean`
+(thesis intake, not in the DAG). It wraps the vendored sphere-packing corpus's
+`SpherePacking.Dim24.Uniqueness.BS81.CodingTheory.GolayConcrete` and `Thm15.Lemma21.LeechIsometry`:
+- `golay_code_exists`, a length-24 code with `minDist ≥ 8`;
+- `equality_case_lattice_is_leech`, the lattice built from it is the Leech lattice;
+- `equality_case_shell_is_leech_minvectors`.
+`plans_2026-11-07/zq_switch/NOTES.md` notes 23 as the Golay prime and the record's ladder `d = 8, 16, 24, 32`. The sealed
+`spinAxis D = (D − 1)/2` puts Hamming/E₈ at level 7/2 (where the sealed band certificate stops), BW₁₆ at 15/2, and
+Golay/Leech at 23/2 and 31/2.
+
+Quick test `scratch/d_levels.py` (output `scratch/d_levels.out`): ζ (exact cache, dps 120, 60 modes) at `x = 3.5, 7.5 ± 0.2`;
+`ℚ(i)` (floats) at `x = 3.5, 7.5, 11.5, 15.5 ± 0.2`.
+- Nothing happens at those levels. Every low eigenvalue falls by a constant factor per step through them: ζ's `μ₀` by
+  0.61 per 0.05 at 3.5 and by 0.56 at 7.5, `ℚ(i)`'s by 0.998, 0.929, 0.938, 0.948. There is no kink and no jump.
+- The photon cancellation `e + 2` and the count of small states vary smoothly (a count changes only where an eigenvalue
+  crosses the chosen threshold).
+- So the codes do not show as special levels of the window form. If they compress the form, it has to be through a map or
+  a basis, as `hamming_hodge` does with the Reed–Muller cells, not through the form at `x = (D − 1)/2`. Not tested: a
+  Golay-code cell, the 24-point analogue of the divisor cube.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
