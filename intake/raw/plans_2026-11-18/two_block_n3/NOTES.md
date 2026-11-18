@@ -221,6 +221,43 @@ same cells. The cell's body is re-typed from `code_decoder.cell` with the kernel
   where both forms are nearly null and positivity is decided, are not certified by dominance in the code basis for
   either form. That matches the cluster picture above: the code basis is not aligned with the near-null directions.
 
+## The ghost and the photon (Tom: "you not thinking about this corectorly", "the photon ghost")
+The record's own coordinates for this:
+- `RH.ZQSwitch.OneWindow.mathlibRH_iff_energy` (sealed): RH iff every finite span is photon-free positive and has the
+  energy margin. With `A` the pole-free Gram and `c` the pole vector, the photon energy is `R = cᵀA⁻¹c`, and the margin
+  says `R ≤ −½`.
+- `posM_iff_ge_neg_two`: the whole form `A + 2ccᵀ ⪰ 0` iff `A ≥ −2` on `{c·u = 1}`.
+- `widenCore_iff_energy`: the step is "at most one negative square" given a non-positive photon.
+- `RH.Hodge.photonFree_of_index_le_one` and `index_le_one_of_photonFree`: photon-free positivity iff index ≤ 1 with
+  the photon condition.
+- `energy_mono`: the photon energy only grows as windows are added, while the added Schur complement is positive.
+In physics words: `A` has one ghost, a single negative direction, and the pole term `2ccᵀ` cancels it exactly when
+`1 + 2R ≤ 0` (`W = A + 2ccᵀ` loses `A`'s negative square iff `1 + 2R < 0`).
+
+Quick test `scratch/ghost_index.py` (output `scratch/ghost_index.out`; 60 even modes; ζ at dps 120 from `widen_budget.level`,
+ℚ(i) from `kform.matrices`). `e + 2 = inf{weilForm : M₀ = 1}`, so `1 + 2R = R(e + 2) ≈ −(e + 2)/2`.
+
+| level | ghost `μ₁(A)` ζ / ℚ(i) | `μ₂(A)` ζ / ℚ(i) | `e + 2`, ζ | `e + 2`, ℚ(i) |
+|---:|---:|---:|---:|---:|
+| 2 | −1.29 / −0.85 | 0.582 / 2.56 | `2.4·10⁻³` | 0.725 |
+| 3 | −2.17 / −2.08 | `9.46·10⁻⁴` / 1.53 | `8.49·10⁻⁸` | 0.084 |
+| 4 | −2.84 / −2.69 | `9.88·10⁻⁸` / 1.47 | `1.10·10⁻¹²` | `7.9·10⁻³` |
+| 5 | −3.33 / −3.12 | `3.15·10⁻¹²` / 1.26 | `1.31·10⁻¹⁷` | `4.9·10⁻⁴` |
+| 6 | −3.80 / −3.65 | `8.2·10⁻¹⁷` / 0.379 | `1.02·10⁻²²` | `5.4·10⁻⁵` |
+| 8 | −4.51 / −4.44 | `1.41·10⁻²⁶` / 0.0217 | `5.87·10⁻³³` | `1.57·10⁻⁶` |
+
+- The index is 1 at every level for both forms: exactly one ghost, growing with the level (`μ₁ ≈ −1.3 → −4.5`).
+- The photon energy is pinned at exactly `−½` for both, approached from below. That is the pole term's weight 2, the
+  `EnergyMargin` boundary.
+- ζ's `1 + 2R` (`−4.2·10⁻⁸, −5.5·10⁻¹³, −6.6·10⁻¹⁸` at 3, 4, 5) is `widen_budget`'s `1 + 2R(n+1)` column (`−4.24·10⁻⁸`,
+  `−5.48·10⁻¹³`, `−6.5·10⁻¹⁸`), and `e + 2` is `additive_overdraft`'s pinned photon weight `2 − κ_min` (`8.5·10⁻⁸`,
+  `1.1·10⁻¹²`, `1.3·10⁻¹⁷`): three receipts of one number.
+- `μ₂(A)` equals the photon-free minimum to the digits shown, so the index is no more robust than photon-free positivity.
+  Each level has one delicate number, seen three ways (`μ₂`, `1 + 2R`, `λ`).
+- Reading: the ghost and the photon form a pair whose total norm tends to zero, like the scalar-longitudinal null state of
+  Gupta–Bleuler. RH is the statement that the cancellation never overshoots (`1 + 2R ≤ 0` at every level). `energy_mono`
+  makes `R` rise level by level for as long as no second ghost appears. Nothing here bounds the limit from the prime side.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
