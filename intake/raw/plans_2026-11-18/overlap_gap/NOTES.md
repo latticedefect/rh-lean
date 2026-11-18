@@ -96,6 +96,35 @@ give the cut's weight in it as at least `1 − r_k`.
   cluster's width `η_k = mu_{k−1} − mu₀` (below `R`, so tending to 0 here) would give `|m| δ ≤ |B_∞(h, ψ)| + η_k ‖h‖`
   by the same argument: a door with approximate ground states, not written.
 
+## The door with approximate ground states (`ApproxGround.lean`)
+
+Tom 2026-11-18: "Yes, write it". Compiled with `lake env lean` against the sealed modules it imports
+(`ApproxGround.out`: no errors, no warnings; all ten statements on `[propext, Classical.choice, Quot.sound]`).
+Namespace `RH.OverlapGap`.
+
+| statement | what it says |
+|---|---|
+| `IsApproxGround x m η ψ` | `m` a lower bound of the form at level `x`; `ψ` even, `L²`, in the window, `∫ψ² = 1`, and `|B_x(ψ, h) − m∫ψh| ≤ η (∫h²)^{1/2}` for every window `h` of level `x` |
+| `isApproxGround_of_isGroundState` | a ground state is an approximate ground state of width 0 |
+| `approxGround_pairing` | for a window `h` of level `1 < y ≤ x`: `|m∫ψh − B_∞(h, ψ)| ≤ η (∫h²)^{1/2}` (the sealed `groundState_pairing` up to the width) |
+| `riemannHypothesis_of_approx_overlap` (door) | widths `η_k → 0`, windows `h_k` with `∫h_k² ≤ B`, `B_∞(h_k, ψ_k) → 0`, overlap `≥ δ`: RH (onto the sealed `riemannHypothesis_of_lowerAt_tendsto`) |
+| `riemannHypothesis_of_approx_nearNull_overlap` (door) | the same with `NearNull (x_k) (ε_k) (h_k)`, `ε_k → 0` |
+| `abs_mol_normed_xiCut_le`, `integral_sq_mol_xiCut_le` | for a normalised bump of radius `≤ 1`, `|ρ ⋆ Φ_X| ≤ C₀e³e^{−3|w|}` at every cut, so `∫(ρ ⋆ Φ_X)²` is bounded by one constant |
+| `riemannHypothesis_of_approx_kernel_overlap` (door) | the sealed `riemannHypothesis_of_kernel_overlap` with approximate ground states, for a normalised bump (uses the sealed `nearNull_mol_xiCut`) |
+| `riemannHypothesis_of_approx_cut_overlap` (door) | the sealed `riemannHypothesis_of_cut_overlap` with approximate ground states: widths `η_k → 0` and `|∫ψ_k Φ_X| ≥ δ`, `X = (log x_k)/2 − 1`, give RH (same proof, mollifying inside) |
+| **`riemannHypothesis_of_approx_ground_overlap`** (door) | at each level some approximate ground state at the bottom (`RH.GroundExists.bottom`) of width `η_k → 0` with `|∫ψ Φ_X| ≥ δ`: RH. The exact door `riemannHypothesis_of_ground_overlap` asks the overlap of every exact ground state; this one asks it of one vector |
+| `widen_core_ge_three_of_approx_ground_overlap` | the statement of the live path's open `widen_core_ge_three` from the same hypotheses (`widen_core_iff_riemannHypothesis`) |
+
+- Why the width works: in a spectral picture, a unit `ψ` in the span of states with eigenvalues in `[m, m + η]` has
+  `|B(ψ, h) − m⟨ψ, h⟩| ≤ η‖h‖`. With `ψ` the cut's normalised projection on the lowest `k` states, the quick test above
+  measures the inputs on the basis: width `mu_{k−1} − mu₀`, below the cut's energy (`3.4·10⁻¹⁵` at level 8,
+  `2.5·10⁻²³` at 16), and the cut's weight in the `k` states, all but `3.5·10⁻¹¹` at level 8.
+- Open input: at levels tending to infinity, a unit vector within `η_k → 0` of the bottom (in the sense of
+  `IsApproxGround`) whose overlap with the cut kernel stays above `δ`. Of RH's strength (the door gives RH). The cut
+  of the quick tests is tapered on the outer quarter; the doors' `xiCut` is not.
+- Not sealed. The doors apply sealed results (`riemannHypothesis_of_lowerAt_tendsto`, `nearNull_mol_xiCut`,
+  `abs_overlap_sub_le`, `exists_bump_close`, `widen_core_iff_riemannHypothesis`); nothing sealed applies them.
+
 ## The dropped proofs (read, not used)
 
 - `~/Developer/new-physics/ym_gap` (the YM repository) and its `OAI` drop, the OpenAI Wilson Yang–Mills source
@@ -111,6 +140,7 @@ give the cut's weight in it as at least `1 − r_k`.
 - `GapForm` at a sequence of levels with one `Δ > 0`, and the cut kernel's energy above the bottom at most
   `Δ (∫Φ_k² − δ²)`. Of RH's strength (with the overlap it gives RH). For `ζ` both halves fail on the computed levels: the
   gap falls with the level, and the cut kernel's energy exceeds it from level 4 (quick test above). The gap above the
-  lowest `k` states, `k` growing with the level, does exceed it (second quick test); using that needs a door that takes
-  approximate ground states.
+  lowest `k` states, `k` growing with the level, does exceed it (second quick test); `ApproxGround.lean` gives the door
+  that takes the projection on those states as its ground state: what it still needs is that vector at every level, with
+  the width tending to 0 and the overlap above `δ`.
 - Not sealed.
