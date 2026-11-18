@@ -274,7 +274,10 @@ the cusp lattice. It does not use the index or the congruence modulo `N`, which 
 supplied on this route by the Hecke-flow clip (sealed `rh_of_brandt_banach_clip`, `_heckeClip`); the new door supplies it
 without a flow.
 
-Seal (needs Tom's yes for this route; not run): `/usr/bin/python3 scripts/seal_whole.py seal EisensteinIndex`.
+Sealed whole on 2026-11-17: Tom ran `/usr/bin/python3 scripts/seal_whole.py seal EisensteinIndex`, which wrote `Vendor/Whole/Nov17/EisensteinIndex.lean`
+(this file with only the header added), its `Vendor.lean` import, its `statements.lock` hash and its `dag/transfer.yaml` row,
+and set the backlog row to `SEALED(whole file)`. Its output: `lake build Vendor` passes, 0 theorems outside the three standard
+axioms.
 
 ## 5. Not read, not done
 
