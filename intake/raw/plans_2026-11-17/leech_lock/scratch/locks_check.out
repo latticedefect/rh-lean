@@ -1,0 +1,54 @@
+=== weight 12: Leech, Theta = E12 - (65520/691) Delta; c = -2k/B_k = 65520/691 = 94.8191027496
+  r(n) integer and >= 0 for n = 1..160: True;  r(1) = 0, r(2) = 196560, r(3) = 16773120, r(4) = 398034000
+  Thermo47 shells (r_1..r_4 = [0, 196560, 16773120, 398034000]): match = True
+  validate L(14): continued 0.998583063162746  direct 0.998583063162746
+  validate lock at 14: L + Z/c = 1.2021305269031472527, zeta zeta = 1.2021305269031472527, diff 0.0
+  identity at s = (0.3 + 7.1j): |L + Z/c - zeta zeta| / |zeta zeta| = 4.13e-41
+  identity at s = (0.8 + 40.2j): |L + Z/c - zeta zeta| / |zeta zeta| = 6.71e-27
+  identity at s = (2.5 + 3.3j): |L + Z/c - zeta zeta| / |zeta zeta| = 1.97e-40
+  the lock at zeros (F = Z/L, target -c = -94.8191027496):
+    rho_ 1 = 1/2 +  14.13472514 i  |L| =    19450.0  |lock|/|L| =  5.37e-40  |F + c| =  5.08e-38  |zeta(rho-11)| = 1.931e+4
+    rho_ 2 = 1/2 +  21.02203964 i  |L| =  9.3887e+5  |lock|/|L| =   3.4e-36  |F + c| =  3.23e-34  |zeta(rho-11)| = 9.357e+5
+    rho_ 3 = 1/2 +  25.01085758 i  |L| =   5.554e+6  |lock|/|L| =  1.85e-34  |F + c| =  1.75e-32  |zeta(rho-11)| = 5.559e+6
+    rho_ 4 = 1/2 +  30.42487613 i  |L| =   4.342e+7  |lock|/|L| =  5.41e-32  |F + c| =  5.13e-30  |zeta(rho-11)| = 4.32e+7
+    rho_ 5 = 1/2 +  32.93506159 i  |L| =  1.0058e+8  |lock|/|L| =   7.9e-31  |F + c| =  7.49e-29  |zeta(rho-11)| = 1.0e+8
+    rho_ 6 = 1/2 +  37.58617816 i  |L| =  4.0665e+8  |lock|/|L| =  3.65e-28  |F + c| =  3.46e-26  |zeta(rho-11)| = 4.091e+8
+    rho_ 7 = 1/2 +  40.91871901 i  |L| =  1.0258e+9  |lock|/|L| =  2.26e-26  |F + c| =  2.15e-24  |zeta(rho-11)| = 1.017e+9
+    rho_ 8 = 1/2 +  43.32707328 i  |L| =  1.8782e+9  |lock|/|L| =  1.51e-25  |F + c| =  1.43e-23  |zeta(rho-11)| = 1.882e+9
+    rho_ 9 = 1/2 +  48.00515088 i  |L| =  5.7027e+9  |lock|/|L| =  3.74e-22  |F + c| =  3.54e-20  |zeta(rho-11)| = 5.691e+9
+    rho_10 = 1/2 +  49.77383248 i  |L| =  8.4857e+9  |lock|/|L| =   2.5e-21  |F + c| =  2.37e-19  |zeta(rho-11)| = 8.417e+9
+  worst |lock|/|L| over rho_1..rho_10: 2.5e-21
+  control Re = 0.7, t = gamma_1: |F + c| / c = 0.1709  (nonzero: no lock)
+  control Re = 0.7, t = gamma_2: |F + c| / c = 0.2563  (nonzero: no lock)
+  control Re = 0.7, t = gamma_3: |F + c| / c = 0.3163  (nonzero: no lock)
+  Lemma A on the grid Re = 0.1..0.9, t = 0..60 step 1: min |L(s, f)| = 0.001247 at s = 0.1 + 0 i
+  at the reflected point w = 12 - s: |L(w, f)| = 0.994168, |L(w) - 1| = 0.005832
+
+=== weight 16: BW32, Theta = E16 - (16320/3617) E4 Delta; c = -2k/B_k = 16320/3617 = 4.5120265413
+  r(n) integer and >= 0 for n = 1..160: True;  r(1) = 0, r(2) = 146880, r(3) = 64757760, r(4) = 4844836800
+  validate L(18): continued 1.00081554297151  direct 1.00081554297151
+  validate lock at 18: L + Z/c = 1.2020614917633148631, zeta zeta = 1.2020614917633148631, diff 4.59e-41
+  identity at s = (0.3 + 7.1j): |L + Z/c - zeta zeta| / |zeta zeta| = 6.99e-41
+  identity at s = (0.8 + 40.2j): |L + Z/c - zeta zeta| / |zeta zeta| = 1.54e-29
+  identity at s = (2.5 + 3.3j): |L + Z/c - zeta zeta| / |zeta zeta| = 1.92e-40
+  the lock at zeros (F = Z/L, target -c = -4.51202654133):
+    rho_ 1 = 1/2 +  14.13472514 i  |L| =  1.6798e+6  |lock|/|L| =  2.15e-39  |F + c| =  9.74e-39  |zeta(rho-15)| = 1.687e+6
+    rho_ 2 = 1/2 +  21.02203964 i  |L| =   2.241e+8  |lock|/|L| =  4.63e-37  |F + c| =  2.09e-36  |zeta(rho-15)| = 2.245e+8
+    rho_ 3 = 1/2 +  25.01085758 i  |L| =  2.2565e+9  |lock|/|L| =  6.87e-36  |F + c| =   3.1e-35  |zeta(rho-15)| = 2.256e+9
+    rho_ 4 = 1/2 +  30.42487613 i  |L| = 3.3181e+10  |lock|/|L| =  3.42e-33  |F + c| =  1.54e-32  |zeta(rho-15)| = 3.327e+10
+    rho_ 5 = 1/2 +  32.93506159 i  |L| =  1.007e+11  |lock|/|L| =  7.48e-32  |F + c| =  3.37e-31  |zeta(rho-15)| = 1.01e+11
+    rho_ 6 = 1/2 +  37.58617816 i  |L| = 6.5928e+11  |lock|/|L| =  6.19e-30  |F + c| =  2.79e-29  |zeta(rho-15)| = 6.574e+11
+    rho_ 7 = 1/2 +  40.91871901 i  |L| = 2.2096e+12  |lock|/|L| =  4.68e-28  |F + c| =  2.11e-27  |zeta(rho-15)| = 2.22e+12
+    rho_ 8 = 1/2 +  43.32707328 i  |L| = 5.0664e+12  |lock|/|L| =  7.78e-27  |F + c| =  3.51e-26  |zeta(rho-15)| = 5.061e+12
+    rho_ 9 = 1/2 +  48.00515088 i  |L| = 2.2337e+13  |lock|/|L| =  2.03e-24  |F + c| =  9.14e-24  |zeta(rho-15)| = 2.236e+13
+    rho_10 = 1/2 +  49.77383248 i  |L| = 3.7691e+13  |lock|/|L| =  1.65e-23  |F + c| =  7.46e-23  |zeta(rho-15)| = 3.787e+13
+  worst |lock|/|L| over rho_1..rho_10: 1.65e-23
+  control Re = 0.7, t = gamma_1: |F + c| / c = 0.1731  (nonzero: no lock)
+  control Re = 0.7, t = gamma_2: |F + c| / c = 0.2578  (nonzero: no lock)
+  control Re = 0.7, t = gamma_3: |F + c| / c = 0.3159  (nonzero: no lock)
+  Lemma A on the grid Re = 0.1..0.9, t = 0..60 step 1: min |L(s, f)| = 0.02568 at s = 0.1 + 0 i
+  at the reflected point w = 16 - s: |L(w, f)| = 1.00345, |L(w) - 1| = 0.00345
+
+weight 12: sum_(2<=n<=160) |a_n| n^-(11) = 0.013634418
+weight 16: sum_(2<=n<=160) |a_n| n^-(15) = 0.0068420597
+sage -python intake/raw/plans_2026-11-17/leech_lock/scratch/locks_check.py  100.03s user 0.64s system 98% cpu 1:42.31 total

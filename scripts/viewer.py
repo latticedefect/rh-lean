@@ -152,7 +152,7 @@ AREA_OF_PREFIX = {
     'RH.FLTLaws': 5, 'RH.Thesis.FLT167': 5, 'RH.Thesis.Ricci': 5, 'RH.Thesis.Ramanujan167': 5,
     'RH.Thesis.FrobeniusTrace': 5, 'RH.CMStrip': 5, 'RH.CMPoints': 5, 'RH.CMWindow': 5, 'RH.Doubling': 5,
     'RH.LadderRing': 5, 'RH.Connect.CoxeterFrobenius': 5, 'RH.Connect.E8Arithmetic': 5, 'RH.CFSG': 5,
-    'RH.Thesis.Ramanujan': 5,
+    'RH.Thesis.Ramanujan': 5, 'RH.LeechLock': 5,
     # Hodge, Gram, Krein-Langer
     'RH.Hodge': 6, 'RH.NaturalHodge': 6, 'RH.E8Hodge': 6, 'RH.HodgeRealisation': 6, 'RH.PencilGaps': 6,
     'RH.WilsonPencil': 6, 'RH.KreinLanger': 6, 'RH.NaturalOfMeasure': 6, 'RH.Flips': 1, 'RH.DualCancel': 6,
