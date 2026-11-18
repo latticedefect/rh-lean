@@ -1,9 +1,10 @@
 /-
-`RH.GroundExists` — ground states of the level forms exist (the input `hgs` of the null-window doors
-`riemannHypothesis_of_cut_overlap`, `_kernel_overlap`, `_nearNull_overlap`). The bottom of the form at level `x`
-over unit windows is a lower bound (`lowerAt_bottom`); a minimizing sequence of unit windows converging to `θ`
-makes `θ` a ground state at the bottom, by the variational inequality (`variational_sq`) and the continuity of
-`B_x(·, h)` for a fixed window `h`; what remains is that a minimizing sequence has a convergent subsequence.
+`RH.GroundExists` — ground states of the level forms (the input `hgs` of the null-window doors
+`riemannHypothesis_of_cut_overlap`, `_kernel_overlap`, `_nearNull_overlap`). The bottom of the form at level `x` over
+unit windows is a lower bound (`lowerAt_bottom`); minimizing sequences of unit windows are compact (`minimizingCompact`),
+and a convergent one gives a ground state at the bottom (`groundState_of_tendsto`), so ground states exist at every
+level `x > 1` (`groundState_exists_of_one_lt`); the doors `riemannHypothesis_of_ground_overlap` and
+`widen_core_ge_three_of_ground_overlap` take the overlap of the ground states with the cut kernel of `ξ`.
 -/
 import Vendor.Whole.Nov17.LocalisedLimit
 import Vendor.Whole.Nov17.ZeroSidePolar
@@ -59,9 +60,8 @@ theorem window_smul {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (c : ℝ) : 
 noncomputable def crudeBottom (x : ℝ) : ℝ :=
   archKernel 0 - 2 * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ)
 
-/-- `k(0) − 2 Σ_{n ≤ x} Λ(n) n^{−1/2}` bounds the form at level `x` below: `k ≥ k(0)` on `(0, ∞)` and Plancherel give
-the archimedean part at least `k(0) ∫ g²`, the pole part is a square, and `|A_g| ≤ ∫ g²`. On the null-window route:
-the bottom of each level's form is finite. -/
+/-- `k(0) − 2 Σ_{n ≤ x} Λ(n) n^{−1/2}` bounds the form at level `x` below: `LowerAt x (crudeBottom x)`. On the
+null-window route: the bottom of each level's form is finite. -/
 theorem lowerAt_crude (x : ℝ) : LowerAt x (crudeBottom x) := by
   intro g hg
   have hpl := RH.Thesis.Base.plancherel_window hg
@@ -91,7 +91,7 @@ theorem lowerAt_crude (x : ℝ) : LowerAt x (crudeBottom x) := by
 noncomputable def bottom (x : ℝ) : ℝ :=
   sInf {r : ℝ | ∃ g : ℝ → ℝ, IsWindow x g ∧ ∫ w, g w ^ 2 = 1 ∧ r = weilForm x g}
 
-/-- The values of the form on unit windows of level `x` are bounded below (by `crudeBottom x`). -/
+/-- The values of the form on unit windows of level `x` are bounded below. -/
 theorem bddBelow_values (x : ℝ) :
     BddBelow {r : ℝ | ∃ g : ℝ → ℝ, IsWindow x g ∧ ∫ w, g w ^ 2 = 1 ∧ r = weilForm x g} :=
   ⟨crudeBottom x, by
@@ -525,7 +525,7 @@ theorem uniform_cauchy_of_grid {G : ℕ → ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L
   rw [abs_sub_comm (G k ((i : ℝ) / ((m : ℝ) + 1))) (G k τ)] at t2
   linarith
 
-/-- `k` exceeds any bound: for every `T` there is `R > 0` with `T ≤ k(R)` (`RH.Bet.archKernel_ge_log`). -/
+/-- `k` exceeds any bound: for every `T` there is `R > 0` with `T ≤ k(R)`. -/
 theorem exists_archKernel_ge (T : ℝ) : ∃ R : ℝ, 0 < R ∧ T ≤ archKernel R := by
   refine ⟨2 * Real.exp (2 * (T + 5.39)), by positivity, ?_⟩
   have h := RH.Bet.archKernel_ge_log (τ := 2 * Real.exp (2 * (T + 5.39))) (by positivity)
@@ -547,9 +547,9 @@ theorem window_sub {x : ℝ} {g h : ℝ → ℝ} (hg : IsWindow x g) (hh : IsWin
   have := window_add_smul hg hh (-1)
   simpa [neg_one_mul, ← sub_eq_add_neg] using this
 
-/-- **Minimizing sequences are Cauchy in `L²` once their transforms are uniformly Cauchy on bounded ranges.**
-For windows `g j` of level `x` with energies `E(g j) ≤ C` whose transforms are uniformly Cauchy on every `[0, R]`:
-`∫ (g j − g k)² ≤ ε` for `j, k` large. -/
+/-- **Cauchy in `L²`**: for windows `g j` of level `x` with energies `E(g j) ≤ C` whose transforms are uniformly
+Cauchy on every `[0, R]`, `∫ (g j − g k)² ≤ ε` for `j, k` large. On the null-window route: the step from the
+transforms of a minimizing sequence to the sequence itself. -/
 theorem l2_cauchy {x : ℝ} (g : ℕ → ℝ → ℝ) (hg : ∀ j, IsWindow x (g j)) {C : ℝ}
     (hC : ∀ j, archEnergy (g j) ≤ C)
     (hunif : ∀ δ > 0, ∀ R : ℝ, ∃ N, ∀ j ≥ N, ∀ k ≥ N, ∀ τ ∈ Icc 0 R,
@@ -655,8 +655,7 @@ theorem exists_minimizing {x : ℝ} (hx : 1 < x) : ∃ g : ℕ → ℝ → ℝ, 
 
 /-- **Compactness of minimizing sequences at level `x`**: every sequence of unit windows of level `x` with
 `W_x(g j) → bottom x` has a subsequence converging in `L¹` to an even `θ ∈ L²` vanishing outside the window, with
-`∫ θ² = 1`. On the null-window route: the input of `groundState_exists`; it holds at every level `x > 1`
-(`minimizingCompact`). -/
+`∫ θ² = 1`. On the null-window route: the compactness from which `groundState_exists` gives a ground state. -/
 def MinimizingCompact (x : ℝ) : Prop :=
   ∀ g : ℕ → ℝ → ℝ, (∀ j, IsWindow x (g j)) → (∀ j, ∫ w, g j w ^ 2 = 1) →
     Tendsto (fun j => weilForm x (g j)) atTop (𝓝 (bottom x)) →
@@ -664,12 +663,9 @@ def MinimizingCompact (x : ℝ) : Prop :=
       (∀ w, Real.log x / 2 < |w| → θ w = 0) ∧ ∫ w, θ w ^ 2 = 1 ∧
       Tendsto (fun j => ∫ w, |g (φ j) w - θ w|) atTop (𝓝 0)
 
-/-- **Minimizing sequences are compact at every level `x > 1`.** A sequence of unit windows of level `x` with
-`W_x(g j) → bottom x` has a subsequence converging in `L¹` to an even `θ ∈ L²` vanishing outside the window with
-`∫ θ² = 1`: the energies are bounded (`archEnergy_le`), so the transforms have uniformly small tails (`tail_le`,
-`RH.Bet.archKernel_ge_log`); they are uniformly bounded and Lipschitz (the window is bounded), so a subsequence converges
-on a countable grid and is uniformly Cauchy on bounded ranges; by Plancherel it is Cauchy in `L²`; its limit, made even
-and cut to the window, is `θ`. On the null-window route: the input of `groundState_exists`. -/
+/-- **Minimizing sequences are compact at every level `x > 1`**: `MinimizingCompact x`, every sequence of unit windows
+of level `x` with `W_x(g j) → bottom x` has a subsequence converging in `L¹` to an even `θ ∈ L²` vanishing outside the
+window with `∫ θ² = 1`. On the null-window route: the input of `groundState_exists`. -/
 theorem minimizingCompact {x : ℝ} (hx : 1 < x) : MinimizingCompact x := by
   intro g hg hg1 hW
   set a := Real.log x / 2 with ha_def
@@ -812,7 +808,7 @@ theorem groundState_exists {x : ℝ} (hx : 1 < x) (hC : MinimizingCompact x) :
 
 /-- **The cut-overlap door with ground states supplied**: levels `x k > 1` tending to infinity at which minimizing
 sequences are compact, and a `δ > 0` that every ground state at the bottom of each level keeps as its overlap with the
-cut kernel of `ξ`, `|∫ θ Φ_X| ≥ δ`, `X = (log x k)/2 − 1`, give Mathlib's RH. On the null-window route: the sealed
+cut kernel of `ξ`, `|∫ θ Φ_X| ≥ δ`, `X = (log x k)/2 − 1`, give Mathlib's RH. On the null-window route: the door
 `riemannHypothesis_of_cut_overlap` with its ground states from `groundState_exists`. -/
 theorem riemannHypothesis_of_compact_cut_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (hx1 : ∀ k, 1 < x k)
     (hC : ∀ k, MinimizingCompact (x k)) (δ : ℝ) (hδ : 0 < δ)
@@ -828,18 +824,18 @@ theorem groundState_exists_of_one_lt {x : ℝ} (hx : 1 < x) : ∃ θ : ℝ → �
 
 /-- **The cut-overlap door with nothing but the overlap**: levels `x k > 1` tending to infinity and a `δ > 0` that every
 ground state at the bottom of each level keeps as its overlap with the cut kernel of `ξ`, `|∫ θ Φ_X| ≥ δ`,
-`X = (log x k)/2 − 1`, give Mathlib's RH. On the null-window route: `riemannHypothesis_of_compact_cut_overlap` with
-compactness proved at every level. -/
+`X = (log x k)/2 − 1`, give Mathlib's RH. On the null-window route: `riemannHypothesis_of_cut_overlap` with its ground states
+supplied at every level, so that its one input is the overlap. -/
 theorem riemannHypothesis_of_ground_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (hx1 : ∀ k, 1 < x k)
     (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k θ, IsGroundState (x k) (bottom (x k)) θ → δ ≤ |∫ w, θ w * xiCut (Real.log (x k) / 2 - 1) w|) :
     _root_.RiemannHypothesis :=
   riemannHypothesis_of_compact_cut_overlap x hx hx1 (fun k => minimizingCompact (hx1 k)) δ hδ hov
 
-/-- **The live path's open statement from the overlap alone**: with levels and `δ` as in
-`riemannHypothesis_of_ground_overlap`, for every `n ≥ 3` with photon-free positivity at level `n`, `0 ≤ W_n(g)` for
-every window `g` of level `n + 1` with zero pole moment (the statement `RH.Stitch.TransferStep.widen_core_ge_three`).
-On the route: the door into the root's one open statement, through the sealed `widen_core_iff_riemannHypothesis`. -/
+/-- **The widening step from the overlap**: with levels and `δ` as in `riemannHypothesis_of_ground_overlap`, for every
+`n ≥ 3` with photon-free positivity at level `n`, `0 ≤ W_n(g)` for every window `g` of level `n + 1` with zero pole
+moment (the statement of `RH.Stitch.TransferStep.widen_core_ge_three`). On the route: the hypothesis of
+`RH.Stitch.riemannHypothesis_of_widen_core` at `n ≥ 3`, through `widen_core_iff_riemannHypothesis`. -/
 theorem widen_core_ge_three_of_ground_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (hx1 : ∀ k, 1 < x k)
     (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k θ, IsGroundState (x k) (bottom (x k)) θ → δ ≤ |∫ w, θ w * xiCut (Real.log (x k) / 2 - 1) w|)
