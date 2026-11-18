@@ -112,6 +112,13 @@ says `no route`.
     - but the photon-paid dominance fails from width 0.02–0.05 on, and the negative code-basis entries spread from the
       trivial character outward by Hamming weight (the number of Atkin–Lehner minus signs).
     - The code organises the form; it does not certify it in the delicate regime.
+  - **The door** (`hamming_hodge/CodeHodge.lean`, 8 theorems, standard axioms):
+    - `RH.CodeHodge.riemannHypothesis_of_code_cells`, onto the sealed `RH.Stitch.riemannHypothesis_of_widen_core`;
+    - at every `n ≥ 2`, cells of windows indexed by the cube `Fin m → Fin 2`, diagonally dominant in the basis of the
+      code's `±1` words after a payment on the photon, and dense, give RH;
+    - proved inside: the dominance lemma, character orthogonality (`K K = 2^m · 1`), and `PFMat` from code-basis
+      dominance.
+    - Open input: the cells (RH-strength). Its `dag/STATE.md` row and backlog row were added; not sealed.
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.

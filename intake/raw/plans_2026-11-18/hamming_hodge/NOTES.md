@@ -242,4 +242,36 @@ signature is now counted with a relative tolerance of `1e−9`.
   and that was not checked.
 - Not tested: 24 (Leech, not a cube) and level 167.
 
-Intake, not built, nothing sealed. No route: the scratch theorems are a no-go on the home, and no door applies them.
+## The door (`CodeHodge.lean`, `CodeHodge.out`; Tom: "Write the door")
+
+Namespace `RH.CodeHodge`, 8 theorems. `lake env lean` exit 0; every theorem on
+`[propext, Classical.choice, Quot.sound]`.
+
+- `quad_nonneg_of_dominant`: a real matrix whose diagonal entry is at least half the sum of the absolute off-diagonal
+  entries of its row and column gives a nonnegative quadratic form. This is the certificate the quick tests checked.
+  Mathlib has no such lemma.
+- `codeMat m`: the `±1` character matrix of the cube `Fin m → Fin 2`. Its rows are RM(1, m)'s words (for `m = 3`,
+  the extended Hamming code), the sign twists at the cell's primes. `codeMat_transpose`, and `codeMat_mul_self`
+  (`K K = 2^m · 1`, character orthogonality: the sum over the cube factors into a product over the primes).
+- `CodeDominant X` (dominance of `K X K`) and `quad_nonneg_of_codeDominant`.
+- `pfMat_of_codeDominant`: code-basis dominance of `gram x ψ + c · poleVec poleVecᵀ`, for any payment `c`, gives the
+  photon-free positivity `PFMat x ψ` of the cell. The payment vanishes on photon-free vectors.
+- `widenCore_of_code_cells`: cells of level-`(n + 1)` windows indexed by cubes, code-dominant after a payment, and
+  dense (photon-free combinations whose Weil forms at level `n` converge to that of any photon-free window of level
+  `n + 1`), give `WidenCore n`. It goes through the sealed `RH.ConnectWeil.pfSpan_iff_pfMat_vendored`.
+- **The door** `riemannHypothesis_of_code_cells`: such cells at every `n ≥ 2` give Mathlib's `RiemannHypothesis`,
+  onto the sealed `RH.Stitch.riemannHypothesis_of_widen_core`.
+
+**Open input.** The cells at every `n ≥ 2`: dominance in the code basis after the photon's payment, and density. Given
+density, this is the widening step at every level, so it is RH-strength.
+
+What the quick tests say about it:
+- dominance holds on narrow-window divisor cubes of 3, 4 and 5 primes;
+- it fails on broad windows, where the form is nearly null;
+- and density needs broad windows.
+
+So the attack point is a code-structured family dense enough to approximate broad windows, together with a dominance
+margin that survives there. Not sealed: Tom has not asked.
+
+Intake, not built, nothing sealed. No route for the scratch theorems (a no-go on the home); the door file's route is
+the widening step.

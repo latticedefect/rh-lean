@@ -1,0 +1,16 @@
+intake/raw/plans_2026-11-18/hamming_hodge/CodeHodge.lean:116:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+intake/raw/plans_2026-11-18/hamming_hodge/CodeHodge.lean:137:22: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'RH.CodeHodge.quad_nonneg_of_dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeHodge.codeMat_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeHodge.quad_nonneg_of_codeDominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeHodge.pfMat_of_codeDominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeHodge.widenCore_of_code_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeHodge.riemannHypothesis_of_code_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
