@@ -55,7 +55,8 @@ theorem weilForm_nonneg_of_lowerAt_tendsto (x : ℕ → ℝ) (hx : Tendsto x atT
   exact le_of_tendsto hlim hev
 
 /-- **Door.** Lower bounds of the form at levels tending to infinity that tend to 0 give Mathlib's
-`RiemannHypothesis`. On the route: step 4 of the localisation argument, on the sealed `allLevels_iff_rh`. -/
+`RiemannHypothesis`. On the route: a bottom eigenvalue tending to 0 closes the localisation argument, on the sealed
+`allLevels_iff_rh`. -/
 theorem riemannHypothesis_of_lowerAt_tendsto (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ)
     (hm : Tendsto m atTop (𝓝 0)) (hlow : ∀ k, LowerAt (x k) (m k)) : _root_.RiemannHypothesis :=
   RH.Connections.allLevels_iff_rh.mp fun n hn => fun g hg _ =>
@@ -64,7 +65,8 @@ theorem riemannHypothesis_of_lowerAt_tendsto (x : ℕ → ℝ) (hx : Tendsto x a
           linarith) hg
 
 /-- Lower bounds tending to 0 at levels tending to infinity exist exactly when Mathlib's `RiemannHypothesis` holds. On
-the route: the strength of step 4's input, on the sealed `stability_iff_rh` and `thesisRH_iff_rh`. -/
+the route: the input of `riemannHypothesis_of_lowerAt_tendsto` is exactly RH, on the sealed `stability_iff_rh` and
+`thesisRH_iff_rh`. -/
 theorem riemannHypothesis_iff_lowerAt_tendsto :
     _root_.RiemannHypothesis ↔
       ∃ (x m : ℕ → ℝ), Tendsto x atTop atTop ∧ Tendsto m atTop (𝓝 0) ∧ ∀ k, LowerAt (x k) (m k) := by
@@ -176,8 +178,8 @@ theorem weilBInf_eq_weilB {x y : ℝ} (hy : 1 < y) (hyx : y ≤ x) {θ h : ℝ �
   rw [tsum_eq_sum (s := Finset.Icc 1 ⌊x⌋₊) fun n hn => comb_term_eq_zero hy hyx hθ hh hn]
 
 /-- A ground state at level `x` satisfies the whole-line eigen-equation against every window of level `y ≤ x`, with
-its bottom as eigenvalue. On the route: the start of step 2; the equation of a level is the whole-line equation on
-the windows the level sees. -/
+its bottom as eigenvalue. On the route: the equation of a level is the whole-line equation on the windows the level
+sees. -/
 theorem groundState_wholeLine {x m : ℝ} {θ : ℝ → ℝ} (hgs : IsGroundState x m θ) {y : ℝ} {h : ℝ → ℝ}
     (hy : 1 < y) (hyx : y ≤ x) (hh : IsWindow y h) :
     Summable (fun n : ℕ => Λ n / Real.sqrt (n : ℝ) *
@@ -197,19 +199,22 @@ states. -/
 def UniformlyLocalised (θ : ℕ → ℝ → ℝ) : Prop :=
   ∃ c C : ℝ, 1 / 2 < c ∧ ∀ k, ∫ w, θ k w ^ 2 * Real.exp (2 * c * |w|) ≤ C
 
-/-- **Step 2, stated.** Uniformly localised ground states at levels tending to infinity have a subsequence along which
-the bottoms converge to the eigenvalue of a localised eigenfunction on the whole line. Not proved here. -/
+/-- Uniformly localised ground states at levels tending to infinity have a subsequence along which the bottoms
+converge to the eigenvalue of a localised eigenfunction on the whole line. On the route: the compactness hypothesis
+of the door `riemannHypothesis_of_localised_ground_states`. -/
 def LocalisedCompactness : Prop :=
   ∀ (x : ℕ → ℝ) (m : ℕ → ℝ) (θ : ℕ → ℝ → ℝ), Tendsto x atTop atTop → (∀ k, 1 < x k) →
     (∀ k, IsGroundState (x k) (m k) (θ k)) → UniformlyLocalised θ →
     ∃ (φ : ℕ → ℕ) (mInf : ℝ) (p : ℝ → ℝ), StrictMono φ ∧ Tendsto (fun j => m (φ j)) atTop (𝓝 mInf) ∧
       IsLocalisedEigen mInf p
 
-/-- **Step 3, stated.** A localised eigenfunction on the whole line has eigenvalue 0. Not proved here. -/
+/-- A localised eigenfunction on the whole line has eigenvalue 0. On the route: the uniqueness hypothesis of the
+doors of the localised limit. -/
 def WholeLineUniqueness : Prop := ∀ (m : ℝ) (p : ℝ → ℝ), IsLocalisedEigen m p → m = 0
 
-/-- **Door.** Given step 3, lower bounds of the form at levels tending to infinity that converge to the eigenvalue of
-a localised eigenfunction on the whole line give Mathlib's `RiemannHypothesis`. On the route: steps 3 and 4. -/
+/-- **Door.** Given `WholeLineUniqueness`, lower bounds of the form at levels tending to infinity that converge to
+the eigenvalue of a localised eigenfunction on the whole line give Mathlib's `RiemannHypothesis`. On the route:
+uniqueness on the whole line turns a convergent bottom into a bottom tending to 0. -/
 theorem riemannHypothesis_of_localised_limit (hU : WholeLineUniqueness) (x : ℕ → ℝ)
     (hx : Tendsto x atTop atTop) (m : ℕ → ℝ) (hlow : ∀ k, LowerAt (x k) (m k)) (mInf : ℝ)
     (hm : Tendsto m atTop (𝓝 mInf)) (p : ℝ → ℝ) (hp : IsLocalisedEigen mInf p) : _root_.RiemannHypothesis := by
@@ -217,7 +222,8 @@ theorem riemannHypothesis_of_localised_limit (hU : WholeLineUniqueness) (x : ℕ
   rw [h0] at hm
   exact riemannHypothesis_of_lowerAt_tendsto x hx m hm hlow
 
-/-- **Door.** Given steps 2 and 3, ground states at levels tending to infinity that are exponentially localised at
+/-- **Door.** Given `LocalisedCompactness` and `WholeLineUniqueness`, ground states at levels tending to infinity
+that are exponentially localised at
 one rate above `½`, uniformly in the level, give Mathlib's `RiemannHypothesis`. On the route: the localisation
 argument, with its one input from the ground states. -/
 theorem riemannHypothesis_of_localised_ground_states (hC : LocalisedCompactness) (hU : WholeLineUniqueness)
@@ -272,14 +278,14 @@ theorem eigenvalue_eq_zero_of_null {m : ℝ} {p q : ℝ → ℝ} (hp : weilBInf 
   rw [sub_zero] at h
   exact (mul_eq_zero.mp h).resolve_right hne
 
-/-- **Step 3 from a null witness, stated.** Every localised eigenfunction `p` on the whole line has a partner `q` on
-which `p`'s eigen-equation holds, which is null against `p`, and which is not orthogonal to `p`. Not proved here; by
-hand `q` is a convolution of the kernel of `ξ`. -/
+/-- Every localised eigenfunction `p` on the whole line has a partner `q` on which `p`'s eigen-equation holds, which
+is null against `p`, and which is not orthogonal to `p`. On the route: a hypothesis from which `WholeLineUniqueness`
+follows. -/
 def NullWitness : Prop :=
   ∀ (m : ℝ) (p : ℝ → ℝ), IsLocalisedEigen m p →
     ∃ q : ℝ → ℝ, weilBInf p q = m * ∫ w, p w * q w ∧ weilBInf q p = 0 ∧ ∫ w, p w * q w ≠ 0
 
-/-- Step 3 follows from the null witness. On the route: `WholeLineUniqueness` is orthogonality to a null vector. -/
+/-- `WholeLineUniqueness` follows from `NullWitness`. On the route: uniqueness is orthogonality to a null vector. -/
 theorem wholeLineUniqueness_of_nullWitness (h : NullWitness) : WholeLineUniqueness := fun m p hp => by
   obtain ⟨q, h1, h2, h3⟩ := h m p hp
   exact eigenvalue_eq_zero_of_null h1 h2 h3

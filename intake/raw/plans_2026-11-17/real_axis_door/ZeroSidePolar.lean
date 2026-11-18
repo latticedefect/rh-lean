@@ -156,7 +156,7 @@ theorem offLineSummable_of_bound {g : ℝ → ℝ} (K : ℝ)
 
 /-- **The explicit formula on windows, polarised**, given the convergence of the off-line parts of `g + h` and
 `g − h`: `B_x(g, h) = Σ_{ρ on the line} m_ρ ĝ(γ) ĥ(γ) + Σ_{ρ off the line} m_ρ (A_g(ρ) A_h(ρ) − B_g(ρ) B_h(ρ))`. On the
-route: step 1 of the proof that the kernel of `ξ` is null. -/
+route: the zero side of the pairing of two windows, which the nullity of the kernel of `ξ` is read from. -/
 theorem weilBilin_eq_zeroSide_of_summable {x : ℝ} (hx : 1 < x) {g h : ℝ → ℝ} (hg : IsWindow x g)
     (hh : IsWindow x h) (hsP : OffLineSummable (fun w => g w + h w))
     (hsM : OffLineSummable (fun w => g w - h w)) :
@@ -347,7 +347,8 @@ theorem offLineSummable_window {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : Is
 
 /-- **The explicit formula on windows, polarised.** For windows `g`, `h` of level `x`,
 `B_x(g, h) = Σ_{ρ on the line} m_ρ ĝ(γ) ĥ(γ) + Σ_{ρ off the line} m_ρ (A_g(ρ) A_h(ρ) − B_g(ρ) B_h(ρ))`, with `B_x` the
-sealed `weilBilin`. On the route: step 1 of the proof that the kernel of `ξ` is null, with no hypothesis. -/
+sealed `weilBilin`. On the route: the zero side of the pairing of two windows, with no hypothesis beyond the windows;
+the nullity of the kernel of `ξ` is read from it. -/
 theorem weilBilin_eq_zeroSide {x : ℝ} (hx : 1 < x) {g h : ℝ → ℝ} (hg : IsWindow x g) (hh : IsWindow x h) :
     weilBilin x g h =
       (∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) *

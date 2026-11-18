@@ -343,8 +343,7 @@ theorem abs_overlap_sub_le (φ : ContDiffBump (0 : ℝ)) (hφ1 : φ.rOut ≤ 1) 
 
 /-- **Door.** Ground states `θ k` at levels `x k → ∞` whose overlap with the kernel of `ξ` cut to the level's
 window, `Φ_X` with `X = (log x k)/2 − 1`, stays above one `δ > 0`, give Mathlib's `RiemannHypothesis`. On the
-route: the door `riemannHypothesis_of_kernel_overlap` for the quantity measured on the ladders, the ground state's
-overlap with the cut kernel itself. -/
+route: the door `riemannHypothesis_of_kernel_overlap` with the cut kernel itself in place of its mollification. -/
 theorem riemannHypothesis_of_cut_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ)
     (θ : ℕ → ℝ → ℝ) (hgs : ∀ k, IsGroundState (x k) (m k) (θ k)) (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k, δ ≤ |∫ w, θ k w * xiCut (Real.log (x k) / 2 - 1) w|) :
