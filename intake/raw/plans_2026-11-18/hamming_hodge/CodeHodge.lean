@@ -1,48 +1,37 @@
 import Mathlib
 import Vendor.Nov01.ConnectWeil
 import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
-import Theorems.Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
-import Theorems.Thm_RH_Connections_allLevels_iff_rh
-import Theorems.Thm_RH_Stitch_TransferStep_widen_core_two
 import Theorems.Thm_RH_Stitch_TransferStep_widen_core_of_ge_three
+import Theorems.Thm_RH_FillM8_qform_ldl_nonneg
 
 /-!
-# The code-basis Hodge door
+# The code-basis Hodge certificate on the sealed Galerkin door
 
 The extended Hamming code is the first-order Reed–Muller code `RM(1, m)` at `m = 3`. Its words, written as `±1`
-vectors, are the characters `x ↦ (−1)^{a·x}` of the cube `Fin m → Fin 2`. The squarefree divisors of a product of `m`
-primes are the points of that cube, through their exponent vectors, and the character `a` is the sign twist
-`p ↦ (−1)^{a_p}` at those primes. The Weil form of a cell of windows indexed by the cube is checked in the basis of
-these characters (the code's decoder): if the Gram matrix with a payment on the photon direction is diagonally dominant
-there, the form is nonnegative on the photon-free span of the cell.
+vectors, are the characters `x ↦ (−1)^{a·x}` of the cube `Fin m → Fin 2`; on the squarefree divisors of a product of
+`m` primes (the points of the cube through their exponent vectors) the character `a` is the sign twist
+`p ↦ (−1)^{a_p}`. A cell of windows indexed by the cube is certified photon-free positive by its Gram matrix read in the
+basis of these characters (the code's decoder), after a payment on the photon direction: by diagonal dominance there, or
+by an `L D Lᵀ` factorization there with `D ≥ 0`, the form in which the record's certificates are written.
 
 * `quad_nonneg_of_dominant`: a real matrix whose diagonal dominates the off-diagonal entries of its row and column
   gives a nonnegative quadratic form.
 * `codeMat m`: the `±1` character matrix of the cube; `codeMat_transpose`, `codeMat_mul_self` (`K K = 2^m · 1`).
-* `CodeDominant X`: diagonal dominance of `K X K`. `quad_nonneg_of_codeDominant`: it makes `X` nonnegative.
-* `pfMat_of_codeDominant`: dominance of the Gram matrix plus any multiple of the photon square `c c^T` gives the
-  photon-free positivity `PFMat` of the cell.
-* `widenCore_of_code_cells`: cells of level `n + 1` windows indexed by cubes, each code-dominant after a payment,
-  whose photon-free combinations approximate the Weil form of every photon-free window of level `n + 1`, give the
-  widening step at `n`.
-* `riemannHypothesis_of_code_cells`: such cells at every `n ≥ 2` give Mathlib's `RiemannHypothesis`, through the sealed
-  `RH.Stitch.riemannHypothesis_of_widen_core`.
-* `widenCore_iff_code_cells`: the cube cells are a complete coordinate system for the widening step: it holds at `n`
-  iff every cube cell of level-`(n + 1)` windows is photon-free positive (a single window is a cell of the 0-cube).
-* `riemannHypothesis_iff_code_cells`: Mathlib's `RiemannHypothesis` iff every cube cell at every level `n ≥ 2` is
-  photon-free positive, through the sealed `widen_core_iff_riemannHypothesis` and `allLevels_iff_rh`.
-* `code_cells_two`: every cube cell of level-3 windows is photon-free positive at level 2 (the sealed
-  `widen_core_two`): the base of the cells needs no certificate.
-* `widen_core_ge_three_iff_code_cells`: the statement of the frozen open `RH.Stitch.TransferStep.widen_core_ge_three`
-  holds iff, at every `n ≥ 3` with positivity at level `n`, every cube cell of level-`(n + 1)` windows is photon-free
-  positive: the live path's open statement in code-cell coordinates.
-* `riemannHypothesis_of_code_cells_ge_three`, `riemannHypothesis_of_codeDominant_ge_three`: the cells above level 3
-  (photon-free positive, or code-dominant after a payment and dense), given positivity at level `n` as the live path
-  gives it, yield Mathlib's `RiemannHypothesis`, through the sealed `widen_core_of_ge_three` and
-  `riemannHypothesis_of_widen_core`.
+* `quad_nonneg_of_codeBasis`: a form nonnegative in the code basis (`K X K`) is nonnegative.
+* `CodeDominant`, `CodeLDL`: the two certificates on `K X K`; `pfMat_of_codeDominant`, `pfMat_of_codeLDL` (through the
+  sealed `RH.FillM8.qform_ldl_nonneg`): either one on `gram x ψ + c · poleVec poleVecᵀ` gives `PFMat x ψ`.
+* `pfMat_comp_injective`: photon-free positivity passes to sub-families (extension by zero along an injection).
+* `widenCore_of_code_cells`: cube cells taken as the dyadic blocks of one family `φ : ℕ → ℝ → ℝ` (the block of size `2^m`
+  indexed by binary digits, `finFunctionFinEquiv`), each certified, with the family dense in the sense of the sealed
+  `RH.ConnectWeil.widenCore_of_galerkin_all`, give the widening step at `n`, through that sealed door.
+* `riemannHypothesis_of_code_cells`, `riemannHypothesis_of_code_cells_ge_three`: such families at every `n ≥ 2`, or at
+  every `n ≥ 3` given positivity at level `n` as the live path gives it, yield Mathlib's `RiemannHypothesis`, through the
+  sealed `riemannHypothesis_of_widen_core` and `widen_core_of_ge_three`.
 
-The open input is the cells themselves at every level: code-basis dominance after the payment, and density. On the
-widening step it is of the strength of RH.
+The equivalence of the widening step with photon-free positivity of all finite families is the sealed
+`RH.ConnectWeil.widenCore_iff_allSpans_all` (and RH from all of them, `RH.ConnectWeil.riemannHypothesis_of_matrices`);
+cube indexing adds nothing to it and it is not restated. The open input here is the certified, dense family at every
+level, of the strength of RH; what the code supplies is the certificate's basis.
 -/
 
 open Matrix Finset RH.Thesis RH.ConnectWeil
@@ -155,17 +144,12 @@ theorem codeMat_mul_self (m : ℕ) :
     rw [if_neg hab, mul_zero]
     exact Finset.prod_eq_zero (mem_univ p) (if_neg hp)
 
-/-- Diagonal dominance in the code basis: the matrix `K X K` (the form `X` read on the characters) has each diagonal
-entry at least half the sum of the absolute off-diagonal entries of its row and column. -/
-def CodeDominant {m : ℕ} (X : Matrix (Cube m) (Cube m) ℝ) : Prop :=
-  ∀ a, ∑ b ∈ univ.erase a, (|(codeMat m * X * codeMat m) a b| + |(codeMat m * X * codeMat m) b a|)
-    ≤ 2 * (codeMat m * X * codeMat m) a a
-
-/-- Code-basis dominance makes the quadratic form nonnegative. -/
-theorem quad_nonneg_of_codeDominant {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ} (h : CodeDominant X)
-    (v : Cube m → ℝ) : 0 ≤ v ⬝ᵥ (X *ᵥ v) := by
+/-- A form that is nonnegative in the code basis (`K X K`) is nonnegative. -/
+theorem quad_nonneg_of_codeBasis {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ}
+    (h : ∀ u : Cube m → ℝ, 0 ≤ u ⬝ᵥ ((codeMat m * X * codeMat m) *ᵥ u)) (v : Cube m → ℝ) :
+    0 ≤ v ⬝ᵥ (X *ᵥ v) := by
   set K := codeMat m with hK
-  have hM := quad_nonneg_of_dominant (K * X * K) h (K *ᵥ v)
+  have hM := h (K *ᵥ v)
   have hKK : K * K = (2 ^ m : ℝ) • (1 : Matrix (Cube m) (Cube m) ℝ) := codeMat_mul_self m
   have hKMK : K * (K * X * K) * K = ((2 : ℝ) ^ m * 2 ^ m) • X := by
     have : K * (K * X * K) * K = (K * K) * X * (K * K) := by simp only [Matrix.mul_assoc]
@@ -179,137 +163,151 @@ theorem quad_nonneg_of_codeDominant {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ}
   rw [hcongr] at hM
   exact (mul_nonneg_iff_of_pos_left hpos).1 hM
 
-/-- A cell of windows indexed by the cube, code-dominant after a payment `c` on the photon direction, is photon-free
-positive: the payment vanishes on the photon-free vectors. -/
-theorem pfMat_of_codeDominant {m : ℕ} {x : ℝ} {ψ : Cube m → ℝ → ℝ} (c : ℝ)
-    (h : CodeDominant (gram x ψ + c • vecMulVec (poleVec ψ) (poleVec ψ))) : PFMat x ψ := by
+/-- Diagonal dominance in the code basis: the matrix `K X K` (the form `X` read on the characters) has each diagonal
+entry at least half the sum of the absolute off-diagonal entries of its row and column. -/
+def CodeDominant {m : ℕ} (X : Matrix (Cube m) (Cube m) ℝ) : Prop :=
+  ∀ a, ∑ b ∈ univ.erase a, (|(codeMat m * X * codeMat m) a b| + |(codeMat m * X * codeMat m) b a|)
+    ≤ 2 * (codeMat m * X * codeMat m) a a
+
+/-- An `L D Lᵀ` factorization in the code basis with nonnegative `D`. -/
+def CodeLDL {m : ℕ} (X : Matrix (Cube m) (Cube m) ℝ) : Prop :=
+  ∃ (L : Matrix (Cube m) (Cube m) ℝ) (D : Cube m → ℝ), (∀ a, 0 ≤ D a) ∧
+    codeMat m * X * codeMat m = L * Matrix.diagonal D * Lᵀ
+
+/-- Code-basis dominance makes the quadratic form nonnegative. -/
+theorem quad_nonneg_of_codeDominant {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ} (h : CodeDominant X)
+    (v : Cube m → ℝ) : 0 ≤ v ⬝ᵥ (X *ᵥ v) :=
+  quad_nonneg_of_codeBasis (fun u => quad_nonneg_of_dominant _ h u) v
+
+/-- A code-basis `L D Lᵀ` factorization makes the quadratic form nonnegative (the sealed `qform_ldl_nonneg`). -/
+theorem quad_nonneg_of_codeLDL {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ} (h : CodeLDL X)
+    (v : Cube m → ℝ) : 0 ≤ v ⬝ᵥ (X *ᵥ v) := by
+  obtain ⟨L, D, hD, hX⟩ := h
+  exact quad_nonneg_of_codeBasis (fun u => by rw [hX]; exact RH.FillM8.qform_ldl_nonneg L D hD u) v
+
+/-- A cell whose Gram matrix with any payment `c` on the photon direction is nonnegative is photon-free positive: the
+payment vanishes on the photon-free vectors. -/
+theorem pfMat_of_paid {ι : Type*} [Fintype ι] {x : ℝ} {ψ : ι → ℝ → ℝ} (c : ℝ)
+    (h : ∀ w : ι → ℝ, 0 ≤ w ⬝ᵥ ((gram x ψ + c • vecMulVec (poleVec ψ) (poleVec ψ)) *ᵥ w)) : PFMat x ψ := by
   intro w hw
-  have hq := quad_nonneg_of_codeDominant h w
+  have hq := h w
   rw [Matrix.add_mulVec, dotProduct_add, Matrix.smul_mulVec, dotProduct_smul, Matrix.vecMulVec_mulVec,
     hw] at hq
   simpa using hq
 
-/-- **The code-basis door to the widening step.** Cells of level-`(n + 1)` windows indexed by cubes, each code-dominant
-after a payment on the photon direction, whose photon-free combinations approximate the Weil form at level `n` of every
-photon-free window of level `n + 1`, give the widening step at `n`. -/
-theorem widenCore_of_code_cells {n : ℕ} (m : ℕ → ℕ) (ψ : ∀ k, Cube (m k) → ℝ → ℝ)
-    (hψ : ∀ k a, IsWindow ((n : ℝ) + 1) (ψ k a)) (c : ℕ → ℝ)
-    (hdom : ∀ k, CodeDominant (gram (n : ℝ) (ψ k) + c k • vecMulVec (poleVec (ψ k)) (poleVec (ψ k))))
-    (hdense : ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
-      ∃ (kk : ℕ → ℕ) (v : ∀ j, Cube (m (kk j)) → ℝ),
-        (∀ j, poleMoment (combo (ψ (kk j)) (v j)) = 0) ∧
-        Filter.Tendsto (fun j => weilForm (n : ℝ) (combo (ψ (kk j)) (v j))) Filter.atTop
-          (nhds (weilForm (n : ℝ) g))) :
-    WidenCore n := by
-  intro g hg hM
-  obtain ⟨kk, v, hp, ht⟩ := hdense g hg hM
-  refine ge_of_tendsto' ht fun j => ?_
-  have hpf : PFSpan (n : ℝ) (ψ (kk j)) :=
-    (pfSpan_iff_pfMat_vendored (hψ (kk j)) (archInt_all (hψ (kk j))) _).2
-      (pfMat_of_codeDominant (c (kk j)) (hdom (kk j)))
-  exact hpf (v j) (hp j)
+/-- A cube cell, code-dominant after a payment on the photon direction, is photon-free positive. -/
+theorem pfMat_of_codeDominant {m : ℕ} {x : ℝ} {ψ : Cube m → ℝ → ℝ} (c : ℝ)
+    (h : CodeDominant (gram x ψ + c • vecMulVec (poleVec ψ) (poleVec ψ))) : PFMat x ψ :=
+  pfMat_of_paid c (quad_nonneg_of_codeDominant h)
 
-/-- **The code-basis Hodge door.** At every `n ≥ 2`, cells of level-`(n + 1)` windows indexed by cubes, code-dominant
-after a payment on the photon direction and dense in the sense of `widenCore_of_code_cells`, give Mathlib's Riemann
-Hypothesis. -/
-theorem riemannHypothesis_of_code_cells (m : ℕ → ℕ → ℕ) (ψ : ∀ n k, Cube (m n k) → ℝ → ℝ)
-    (hψ : ∀ n : ℕ, 2 ≤ n → ∀ k a, IsWindow ((n : ℝ) + 1) (ψ n k a)) (c : ℕ → ℕ → ℝ)
-    (hdom : ∀ n : ℕ, 2 ≤ n → ∀ k,
-      CodeDominant (gram (n : ℝ) (ψ n k) + c n k • vecMulVec (poleVec (ψ n k)) (poleVec (ψ n k))))
+/-- A cube cell with a code-basis `L D Lᵀ` factorization after a payment on the photon direction is photon-free
+positive. -/
+theorem pfMat_of_codeLDL {m : ℕ} {x : ℝ} {ψ : Cube m → ℝ → ℝ} (c : ℝ)
+    (h : CodeLDL (gram x ψ + c • vecMulVec (poleVec ψ) (poleVec ψ))) : PFMat x ψ :=
+  pfMat_of_paid c (quad_nonneg_of_codeLDL h)
+
+theorem sum_mul_extend {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] {f : ι → κ}
+    (hf : Function.Injective f) (g : κ → ℝ) (w : ι → ℝ) :
+    ∑ k, g k * Function.extend f w 0 k = ∑ i, g (f i) * w i := by
+  classical
+  rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.image f))]
+  · rw [Finset.sum_image (fun a _ b _ h => hf h)]
+    exact Finset.sum_congr rfl fun i _ => by rw [hf.extend_apply]
+  · intro k _ hk
+    have : ¬ ∃ i, f i = k := by
+      rintro ⟨i, rfl⟩; exact hk (Finset.mem_image_of_mem f (Finset.mem_univ i))
+    rw [Function.extend_apply' _ _ _ this]; simp
+
+/-- Photon-free positivity passes to sub-families: along an injection, extend by zero. -/
+theorem pfMat_comp_injective {ι κ : Type*} [Fintype ι] [Fintype κ] {x : ℝ} {ψ : κ → ℝ → ℝ} {f : ι → κ}
+    (hf : Function.Injective f) (h : PFMat x ψ) : PFMat x (fun i => ψ (f i)) := by
+  classical
+  intro w hw
+  set w' : κ → ℝ := Function.extend f w 0
+  have hp : poleVec ψ ⬝ᵥ w' = 0 := by
+    have := sum_mul_extend hf (fun k => poleVec ψ k) w
+    simp only [dotProduct]; rw [this]; simpa [dotProduct, poleVec] using hw
+  have hq := h w' hp
+  have hin : ∀ k, (gram x ψ *ᵥ w') k = ∑ j, gram x ψ k (f j) * w j := by
+    intro k; simp only [mulVec, dotProduct]; exact sum_mul_extend hf (fun l => gram x ψ k l) w
+  have hout : w' ⬝ᵥ (gram x ψ *ᵥ w') = ∑ i, (gram x ψ *ᵥ w') (f i) * w i := by
+    simp only [dotProduct]
+    rw [← sum_mul_extend hf (fun k => (gram x ψ *ᵥ w') k) w]
+    exact Finset.sum_congr rfl fun k _ => mul_comm _ _
+  rw [hout] at hq
+  simp only [hin] at hq
+  have : w ⬝ᵥ (gram x (fun i => ψ (f i)) *ᵥ w) = ∑ i, (∑ j, gram x ψ (f i) (f j) * w j) * w i := by
+    simp only [dotProduct, mulVec]
+    exact Finset.sum_congr rfl fun i _ => by rw [mul_comm]; rfl
+  rw [this]; exact hq
+
+/-- The cube cell of size `2^m` of a family `φ : ℕ → ℝ → ℝ`: its first `2^m` windows, indexed by binary digits. -/
+def cell (φ : ℕ → ℝ → ℝ) (m : ℕ) : Cube m → ℝ → ℝ := fun a => φ (finFunctionFinEquiv a : ℕ)
+
+/-- Certified dyadic cells give photon-free positivity of every truncation of the family. -/
+theorem pfMat_trunc_of_cells {x : ℝ} (φ : ℕ → ℝ → ℝ) (hcell : ∀ m, PFMat x (cell φ m)) (N : ℕ) :
+    PFMat x (fun i : Fin N => φ i) := by
+  let f : Fin N → Cube N := fun i => finFunctionFinEquiv.symm ⟨i, lt_of_lt_of_le i.isLt Nat.lt_two_pow_self.le⟩
+  have hf : Function.Injective f := by
+    intro i j h
+    have := congrArg (fun a => (finFunctionFinEquiv a : ℕ)) h
+    simp only [f, Equiv.apply_symm_apply] at this
+    exact Fin.ext this
+  have h := pfMat_comp_injective hf (hcell N)
+  have hc : (fun i : Fin N => cell φ N (f i)) = fun i : Fin N => φ i := by
+    funext i; simp [cell, f]
+  rwa [hc] at h
+
+/-- **The code-basis certificate on the sealed Galerkin door.** A family of level-`(n + 1)` windows whose dyadic cube
+cells are each photon-free positive (certified by `pfMat_of_codeDominant` or `pfMat_of_codeLDL`), dense in the sense of
+the sealed `RH.ConnectWeil.widenCore_of_galerkin_all`, gives the widening step at `n`. -/
+theorem widenCore_of_code_cells {n : ℕ} (φ : ℕ → ℝ → ℝ) (hφ : ∀ k, IsWindow ((n : ℝ) + 1) (φ k))
+    (hcell : ∀ m, PFMat (n : ℝ) (cell φ m))
+    (hdense : ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
+      ∃ (N : ℕ → ℕ) (v : ∀ k, Fin (N k) → ℝ),
+        (∀ k, poleMoment (combo (fun i : Fin (N k) => φ i) (v k)) = 0) ∧
+        Filter.Tendsto (fun k => weilForm (n : ℝ) (combo (fun i : Fin (N k) => φ i) (v k)))
+          Filter.atTop (nhds (weilForm (n : ℝ) g))) :
+    WidenCore n :=
+  widenCore_of_galerkin_all φ hφ (pfMat_trunc_of_cells φ hcell) hdense
+
+/-- **RH from certified dyadic cells at every level `n ≥ 2`**, through the sealed `riemannHypothesis_of_widen_core`. -/
+theorem riemannHypothesis_of_code_cells (φ : ℕ → ℕ → ℝ → ℝ)
+    (hφ : ∀ n : ℕ, 2 ≤ n → ∀ k, IsWindow ((n : ℝ) + 1) (φ n k))
+    (hcell : ∀ n : ℕ, 2 ≤ n → ∀ m, PFMat (n : ℝ) (cell (φ n) m))
     (hdense : ∀ n : ℕ, 2 ≤ n → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
-      ∃ (kk : ℕ → ℕ) (v : ∀ j, Cube (m n (kk j)) → ℝ),
-        (∀ j, poleMoment (combo (ψ n (kk j)) (v j)) = 0) ∧
-        Filter.Tendsto (fun j => weilForm (n : ℝ) (combo (ψ n (kk j)) (v j))) Filter.atTop
-          (nhds (weilForm (n : ℝ) g))) :
+      ∃ (N : ℕ → ℕ) (v : ∀ k, Fin (N k) → ℝ),
+        (∀ k, poleMoment (combo (fun i : Fin (N k) => φ n i) (v k)) = 0) ∧
+        Filter.Tendsto (fun k => weilForm (n : ℝ) (combo (fun i : Fin (N k) => φ n i) (v k)))
+          Filter.atTop (nhds (weilForm (n : ℝ) g))) :
     _root_.RiemannHypothesis :=
   RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ =>
-    widenCore_of_code_cells (m n) (ψ n) (hψ n hn) (c n) (hdom n hn) (hdense n hn)
+    widenCore_of_code_cells (φ n) (hφ n hn) (hcell n hn) (hdense n hn)
 
-/-- **The cube cells are complete for the widening step.** It holds at `n` iff every cell of level-`(n + 1)` windows
-indexed by a cube is photon-free positive; a single window is a cell of the 0-cube. -/
-theorem widenCore_iff_code_cells (n : ℕ) :
-    WidenCore n ↔ ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ), (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ := by
-  constructor
-  · intro hW m ψ hψ
-    refine (pfSpan_iff_pfMat_vendored hψ (archInt_all hψ) _).1 fun v hv => ?_
-    exact hW _ (isWindow_combo hψ v) hv
-  · intro hC g hg hM
-    have hψ : ∀ a : Cube 0, IsWindow ((n : ℝ) + 1) ((fun _ => g) a) := fun _ => hg
-    have hpf := (pfSpan_iff_pfMat_vendored hψ (archInt_all hψ) _).2 (hC 0 (fun _ => g) hψ)
-    have hc : combo (fun _ : Cube 0 => g) (fun _ => 1) = g := by
-      funext w; simp [combo]
-    have h1 := hpf (fun _ => 1) (by rw [hc]; exact hM)
-    rwa [hc] at h1
-
-/-- **Mathlib's Riemann Hypothesis iff every cube cell is photon-free positive** at every level `n ≥ 2`. -/
-theorem riemannHypothesis_iff_code_cells :
-    _root_.RiemannHypothesis ↔ ∀ n : ℕ, 2 ≤ n → ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ),
-      (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ := by
-  constructor
-  · intro hRH n hn
-    have hPF := RH.Connections.allLevels_iff_rh.2 hRH n hn
-    exact (widenCore_iff_code_cells n).1 (RH.ConnectLeeYang.widen_core_iff_riemannHypothesis.2 hRH n hn hPF)
-  · intro hC
-    exact RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ => (widenCore_iff_code_cells n).2 (hC n hn)
-
-/-- **The base of the cells is proved**: every cube cell of level-3 windows is photon-free positive at level 2. -/
-theorem code_cells_two (m : ℕ) (ψ : Cube m → ℝ → ℝ) (hψ : ∀ a, IsWindow 3 (ψ a)) : PFMat 2 ψ := by
-  have hψ' : ∀ a, IsWindow (((2 : ℕ) : ℝ) + 1) (ψ a) := by
-    intro a; have h3 : (((2 : ℕ) : ℝ) + 1) = 3 := by norm_num
-    rw [h3]; exact hψ a
-  have h := (widenCore_iff_code_cells 2).1 (fun g hg hM => RH.Stitch.TransferStep.widen_core_two g hg hM) m ψ hψ'
-  simpa using h
-
-/-- **The live path's open statement in code-cell coordinates.** The statement of the frozen
-`RH.Stitch.TransferStep.widen_core_ge_three` holds iff, at every `n ≥ 3` with positivity at level `n`, every cube cell
-of level-`(n + 1)` windows is photon-free positive. -/
-theorem widen_core_ge_three_iff_code_cells :
-    (∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
-      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔
-    (∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
-      ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ), (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ) :=
-  ⟨fun h n hn hP => (widenCore_iff_code_cells n).1 (h n hn hP),
-   fun h n hn hP => (widenCore_iff_code_cells n).2 (h n hn hP)⟩
-
-/-- **Mathlib's Riemann Hypothesis from the cube cells above level 3**, in the live path's shape: at every `n ≥ 3`,
-given positivity at level `n`, every cube cell of level-`(n + 1)` windows is photon-free positive. Level 3 is
-`code_cells_two`, inside the sealed `widen_core_of_ge_three`. -/
-theorem riemannHypothesis_of_code_cells_ge_three
-    (hC : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
-      ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ), (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ) :
-    _root_.RiemannHypothesis :=
-  RH.Stitch.riemannHypothesis_of_widen_core
-    (RH.Stitch.TransferStep.widen_core_of_ge_three (widen_core_ge_three_iff_code_cells.2 hC))
-
-/-- **The certified form above level 3.** At every `n ≥ 3`, given positivity at level `n`: cube cells of
-level-`(n + 1)` windows, code-dominant after a payment on the photon direction and dense in the sense of
-`widenCore_of_code_cells`, give Mathlib's Riemann Hypothesis. -/
-theorem riemannHypothesis_of_codeDominant_ge_three (m : ℕ → ℕ → ℕ) (ψ : ∀ n k, Cube (m n k) → ℝ → ℝ)
-    (hψ : ∀ n : ℕ, 3 ≤ n → ∀ k a, IsWindow ((n : ℝ) + 1) (ψ n k a)) (c : ℕ → ℕ → ℝ)
-    (hdom : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ k,
-      CodeDominant (gram (n : ℝ) (ψ n k) + c n k • vecMulVec (poleVec (ψ n k)) (poleVec (ψ n k))))
-    (hdense : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ g : ℝ → ℝ,
-      IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
-      ∃ (kk : ℕ → ℕ) (v : ∀ j, Cube (m n (kk j)) → ℝ),
-        (∀ j, poleMoment (combo (ψ n (kk j)) (v j)) = 0) ∧
-        Filter.Tendsto (fun j => weilForm (n : ℝ) (combo (ψ n (kk j)) (v j))) Filter.atTop
-          (nhds (weilForm (n : ℝ) g))) :
+/-- **RH from certified dyadic cells above level 3**, in the live path's shape: at every `n ≥ 3`, given positivity at
+level `n`; level 3 is supplied by the sealed `widen_core_of_ge_three`. -/
+theorem riemannHypothesis_of_code_cells_ge_three (φ : ℕ → ℕ → ℝ → ℝ)
+    (hφ : ∀ n : ℕ, 3 ≤ n → ∀ k, IsWindow ((n : ℝ) + 1) (φ n k))
+    (hcell : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ m, PFMat (n : ℝ) (cell (φ n) m))
+    (hdense : ∀ n : ℕ, 3 ≤ n → ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
+      ∃ (N : ℕ → ℕ) (v : ∀ k, Fin (N k) → ℝ),
+        (∀ k, poleMoment (combo (fun i : Fin (N k) => φ n i) (v k)) = 0) ∧
+        Filter.Tendsto (fun k => weilForm (n : ℝ) (combo (fun i : Fin (N k) => φ n i) (v k)))
+          Filter.atTop (nhds (weilForm (n : ℝ) g))) :
     _root_.RiemannHypothesis :=
   RH.Stitch.riemannHypothesis_of_widen_core
     (RH.Stitch.TransferStep.widen_core_of_ge_three fun n hn hP =>
-      widenCore_of_code_cells (m n) (ψ n) (hψ n hn) (c n) (hdom n hn hP) (hdense n hn hP))
+      widenCore_of_code_cells (φ n) (hφ n hn) (hcell n hn hP) (hdense n hn))
 
 end RH.CodeHodge
 
 #print axioms RH.CodeHodge.quad_nonneg_of_dominant
 #print axioms RH.CodeHodge.codeMat_mul_self
-#print axioms RH.CodeHodge.quad_nonneg_of_codeDominant
+#print axioms RH.CodeHodge.quad_nonneg_of_codeBasis
 #print axioms RH.CodeHodge.pfMat_of_codeDominant
+#print axioms RH.CodeHodge.pfMat_of_codeLDL
+#print axioms RH.CodeHodge.pfMat_comp_injective
+#print axioms RH.CodeHodge.pfMat_trunc_of_cells
 #print axioms RH.CodeHodge.widenCore_of_code_cells
 #print axioms RH.CodeHodge.riemannHypothesis_of_code_cells
-#print axioms RH.CodeHodge.widenCore_iff_code_cells
-#print axioms RH.CodeHodge.riemannHypothesis_iff_code_cells
-#print axioms RH.CodeHodge.code_cells_two
-#print axioms RH.CodeHodge.widen_core_ge_three_iff_code_cells
 #print axioms RH.CodeHodge.riemannHypothesis_of_code_cells_ge_three
-#print axioms RH.CodeHodge.riemannHypothesis_of_codeDominant_ge_three

@@ -299,3 +299,38 @@ So the code door's open input is the live path's open statement, written in cube
 
 Intake, not built, nothing sealed. No route for the scratch theorems (a no-go on the home); the door file's route is
 the widening step.
+
+## Rewired onto the sealed doors (Tom: "we should have this already", "can you actually search … properly", "Yes, rewire it")
+
+**What a proper search found.** The search ran over `dag/routes.jsonl` and `dag/intake_graph.jsonl` with about 55
+keywords, plus the sealed modules and Lean/Mathlib search. The record already had most of what the door layer above
+restated:
+- `RH.ConnectWeil.riemannHypothesis_of_matrices` (sealed): photon-free positivity of every finite family at every
+  `n ≥ 2` gives RH.
+- `RH.ConnectWeil.widenCore_iff_allSpans_all` (sealed): the widening step iff all finite families. The cube versions
+  were the same statements with another index set.
+- `RH.ConnectWeil.widenCore_of_galerkin_all` (sealed): the dense-family door.
+- `RH.FillM8.qform_ldl_nonneg` (sealed): the `L D Lᵀ` form of the record's exact certificates (`RH.OddThree.cert3_ldl_t1`,
+  `RH.DoorH3.cert_ldl_t0`, `RH.QiCheck.cover`).
+- `RH.Connect.E8Fold` (sealed, 83 statements): the 240 roots with an encoder/decoder (`enc`, `decode`,
+  `enc_decode_roots`), the Coxeter element of order 30, the golden element, and the √5 fold onto two 4-dimensional
+  eigenspaces.
+- Mathlib: `eigenvalue_mem_ball` (Gershgorin) and `AddChar.sum_eq_ite` (character orthogonality).
+- Zeta is proved only to level 7/2 (`RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves`). Level 4, the `n = 3` step,
+  has doors (`RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops`, `RH.Connections.Wire.pfLevel_succ_of_crossBound`,
+  the critical-duality steps), and nothing proves it.
+
+**The rewired file.** `CodeHodge.lean` now has 16 theorems, `lake env lean` exit 0, standard axioms.
+- Kept: the code's `±1` matrix and `codeMat_mul_self`, `quad_nonneg_of_dominant`, and the dominance certificate.
+- Added: `quad_nonneg_of_codeBasis`; `CodeLDL` and `pfMat_of_codeLDL`, the exact certificate through the sealed
+  `qform_ldl_nonneg`; `pfMat_of_paid`; `pfMat_comp_injective` (photon-free positivity passes to sub-families, by
+  extension by zero along an injection; no sealed lemma does this); `cell` (the dyadic block of size `2^m` of a family,
+  indexed by binary digits through Mathlib's `finFunctionFinEquiv`); `pfMat_trunc_of_cells`.
+- The doors `widenCore_of_code_cells`, `riemannHypothesis_of_code_cells` and `riemannHypothesis_of_code_cells_ge_three`
+  now go through the sealed `widenCore_of_galerkin_all`, `riemannHypothesis_of_widen_core` and `widen_core_of_ge_three`.
+- Dropped as restatements: `widenCore_iff_code_cells`, `riemannHypothesis_iff_code_cells`,
+  `widen_core_ge_three_iff_code_cells` and `code_cells_two` (`widen_core_two` is used directly by
+  `widen_core_of_ge_three`).
+
+**Open input.** At every `n ≥ 3`, a family whose dyadic cells are certified (code-basis dominance or LDL, after the
+payment) and which is dense. That is RH-strength. Not sealed: Tom has not asked.
