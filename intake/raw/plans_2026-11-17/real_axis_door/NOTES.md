@@ -455,3 +455,53 @@ function `θ` in the window of level `x`, with `ε → 0` along the levels. `ker
 of a level (an extension from windows, by continuity of `θ ↦ B_∞(Φ, θ)` in `L²`) and a bound
 `|B_∞(Φ − Φ_X, θ)| ≤ ε_X ‖θ‖₂` with `ε_X → 0` (the three parts of the form on the tail). Neither is written. The
 overlap input of the doors, the one of RH's strength, is untouched: `kernelNull` is the RH-independent half.
+
+**The near-nullity of the cuts: what is proved, the obstacle, and two ways on** (Tom: "Yes, go on").
+
+Target: `NearNull x ε (xiCut X)` with `ε → 0` along the levels: `|B_∞(Φ_X, θ)| ≤ ε` for every even unit `L²`
+function `θ` vanishing outside `[−a, a]`, `a = (log x)/2`, with `X + 1 ≤ a` (the cut has to be a window of the level,
+so the tail `Φ − Φ_X` and `θ` overlap on `X ≤ |w| ≤ a`).
+
+Proved (`KernelTail.lean`, 8 theorems, no door, exit 0, standard axioms; imports `KernelLimit` by stem; row in
+`scripts/intake_modules.tsv`). The part that does not depend on the way on:
+
+* `abs_sub_xiCut_le`, `sub_xiCut_eq_zero`: `|Φ − Φ_X| ≤ |Φ|`, and `Φ − Φ_X = 0` on `[−X, X]`.
+* `xiKernel_tail_le`: `∫ |Φ − Φ_X| e^{c|u|} ≤ e^{−bX} ∫ |Φ| e^{(c+b)|u|}` for every `c` and every `b ≥ 0`.
+* `integrable_mul_of_abs_le_xiKernel`, `abs_integral_sub_xiCut_le`: for a measurable weight `|φ(w)| ≤ B e^{c|w|}`,
+  `|∫ Φ φ − ∫ Φ_X φ| ≤ B ∫ |Φ − Φ_X| e^{c|u|}`. `abs_poleMoment_sub_xiCut_le`, `abs_cosTransform_sub_xiCut_le`: the
+  pole moments differ by at most the tail in the weight `e^{|u|/2}`, the cosine transforms by at most the tail's
+  `L¹` norm, at every `τ`.
+* `integral_abs_le_of_unit`: a unit `L²` function vanishing outside `[−a, a]` has `∫ |θ| ≤ a + ½`.
+
+By hand, the three parts of `B_∞(Φ_X, θ)` against an `L²` function `θ`:
+
+* The pole moment and the comb need nothing more: both are bounded by the tail's weighted `L¹` norms and `∫ |θ|`,
+  which gives `e^{O(a)} e^{−bX}` with `b` free, so they tend to 0 with `X = a − 1`.
+* The archimedean pairing is the obstacle. It is `(1/π) ∫ (Φ̂_X − Φ̂)(τ) θ̂(τ) k(τ) dτ` once the nullity is used.
+  `θ̂` is only bounded (by `∫ |θ|`) and `k` grows, so `(Φ̂_X − Φ̂) k` has to be integrable on `(0, ∞)` with a small
+  integral: the tail's transform has to be small and to decay faster than `1/τ`. Its smallness is proved
+  (`abs_cosTransform_sub_xiCut_le`); its decay is not on the record.
+* Record searched for the decay. `RH.LevelThree.abs_cosTransform_mul_cutoff_le`: `|(p χ)^(τ)| ≤ (∫|p′| + 2 sup|p|)/|τ|`
+  for every cutoff, a decay `1/τ`, not enough against `k`. `RH.Hardy.norm_fourier_PhiC_le`: the kernel's own
+  transform decays exponentially (so `Φ̂ k` is integrable). `RH.Hardy.PhiC_decay`: on `|Im w| ≤ y₁ < π/4`,
+  `‖Φ(w)‖ ≤ K e^{−|Re w|}`; with `analyticOnNhd_PhiC` it gives bounds for the derivatives of the kernel on the line
+  by Cauchy estimates, which are not on the record as statements. `RH.Hammer.JensenClosed.RH.Jensen.hasDerivAt_Phi`
+  and `integrableOn_pow_mul_deriv_Phi` cover the first derivative on `u > 0` only.
+* The nullity itself is against windows (`kernelNull`); against an `L²` function it needs an extension.
+
+Two ways on, neither started:
+
+* **A, the plain cuts.** Prove `NearNull` for `xiCut X` as stated. It needs: the derivatives of the kernel up to
+  order three bounded by `C e^{−|u|}` on the line (Cauchy estimates from the two sealed statements); the derivatives
+  of the cutoff up to order three bounded uniformly in `X`; from these `|Φ̂_X(τ)| ≤ D/τ³` with `D` independent of `X`,
+  so that `|Φ̂_X − Φ̂|` is at most the smaller of the tail and a fixed integrable function; and the nullity extended
+  to `L²` functions by density of windows. The door's remaining hypothesis is then the overlap of the ground states
+  with the cut kernel itself.
+* **B, mollified cuts.** Take the nearly null windows to be `ρ ⋆ Φ_X` for one fixed even window `ρ`. The form moves
+  the mollifier across, `B_∞(ρ ⋆ Φ_X, θ) = B_∞(Φ_X, ρ ⋆ θ)` (three identities: the pole moment and the cosine
+  transform of a convolution, and the cross-correlations), and `ρ ⋆ θ` is a window, so `kernelNull` applies to it as
+  it is and the archimedean pairing is bounded by the tail times `∫ |ρ̂ k|`, finite by `window_cos_arch_integrable`.
+  No derivative of the kernel and no extension of the nullity is needed. The door's remaining hypothesis is then the
+  overlap of the ground states with the mollified cut `ρ ⋆ Φ_X`.
+
+B is the shorter. It changes which windows the door uses, so it is not started without Tom's word.
