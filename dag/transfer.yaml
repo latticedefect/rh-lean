@@ -29629,3 +29629,7 @@ transfers:
     node: whole:Vendor.Whole.Nov18.CodeHodge
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.CodeHodge by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/two_block_n3/SheetIdentity.lean@bc4e05055 (whole file)"
+    node: whole:Vendor.Whole.Nov18.SheetIdentity
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.SheetIdentity by lake build Vendor, hashed in statements.lock; no statement file per theorem"

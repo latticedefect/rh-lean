@@ -3233,6 +3233,7 @@ import Vendor.Whole.Nov17.ZeroSidePolar
 import Vendor.Whole.Nov18.CodeHodge
 import Vendor.Whole.Nov18.GroundStateExists
 import Vendor.Whole.Nov18.RamanujanDoor
+import Vendor.Whole.Nov18.SheetIdentity
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite

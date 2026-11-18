@@ -401,6 +401,9 @@ theorem on `[propext, Classical.choice, Quot.sound]`):
 Open input: `SheetExcess n` for `n ≥ 4`. It is `PFLevel n` exactly, so RH-strength; it is the live ladder read through the
 `ℚ(i)` form, where the `L(·, χ₋₄)` sheet (the flip term with its sign reversed, the conductor, the swapped primes) has to
 cover what ζ's sheet would lack.
+Sealed whole with its door (Tom: "seal it with its route"): `Vendor/Whole/Nov18/SheetIdentity.lean`, by
+`scripts/seal_whole.py seal SheetIdentity`; `lake build Vendor` passes and all 8 theorems are on
+`[propext, Classical.choice, Quot.sound]`.
 
 Reading: the two sheets are one form. They differ by a positive flip term, the conductor, and the primes the swap moves.
 The Dedekind ladder's room is that difference. ζ alone is the sheet with the flip term subtracted and no conductor.
