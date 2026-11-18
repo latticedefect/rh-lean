@@ -156,8 +156,28 @@ form is itself "a nonnegative sum over the zeros minus the square of the pole mo
 `riemannHypothesis_of_spectrum_limit` is then met by constant sequences; the door is an equivalent form of the count,
 not a weaker statement.
 
-Not established: any approximating family. Not read on 2026-11-18: the four Gram runs' receipts (whether they tested
-equality at a finite stage or convergence), the `tower_limit` and `natural_hodge` notes.
+Not established: any approximating family.
 
-Next: the tower's forms against `Bq` on fixed windows, as numbers (a quick test), before more Lean: do the Brandt
-tower limit's forms, pulled back to windows, converge to `Bq` at a level where the form is stored?
+**The Brandt tower as the family: already measured, negative (looked up 2026-11-18, nothing run; Tom: "Yes, run it").**
+The test "do the tower's forms, pulled back to windows by a linear map, converge to `Bq`" is `2026-11-14_linear_gram`:
+level vectors assigned linearly to the window (`v_g = Σ_n g(log n − a − L/2) n^{−σ} B(n)P`), the Gram in the Eichler
+metric, its Fricke sectors and the pencil metric, at three levels. Its distance to the pole-free form after the best
+scalar rises with the level: `0.527`, `0.654`, `0.736` at `p = 5003, 20021, 50021` (cosine span, `σ = ½`, `a = 0`), no
+candidate below `0.44`. `2026-11-12_born_exact`: the Born witness grows with the Brandt dimension and does not converge
+to the Weil form. The register's reason (`dag/STATE.md` §7): a Gram of level vectors gives values of `L`, the smooth
+weight, and the Weil form is point masses at the zeros. So the tower with linear window maps does not supply the
+hypothesis of `riemannHypothesis_of_count_limit`, and no fifth Gram run is made.
+
+One part does come from the tower: in `linear_gram`'s post hoc the photon's Gram tends to the pole term (distance
+`0.39`, `0.18`, `0.08`; intake `RH.PhotonPole.tendsto_photonFunctional`). In `riemannHypothesis_of_spectrum_limit` that
+is the subtracted square `ℓ_k ⊗ ℓ_k`; what is missing is the nonnegative part `P_k`, forms converging on windows to the
+whole Weil form.
+
+What kind of `P_k` the reason above allows: sums of squares of evaluations of the window's transform at real
+frequencies (point masses). That is the Connes–van Suijlekom side (sealed `rh_iff_realRooted_approximants`; the
+ground-state door with `hconv` open), and the sealed `RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx` is
+already a door of this kind for positivity (`hpos`, `hbanach`). Approximants built from finitely many primes agree
+with the Weil form on a window once every prime below the level is in, so their count at a level is the count itself.
+
+Not read on 2026-11-18: the ground-state receipts (`2026-11-12_door_ground_states`, `rung_minus3`,
+`breathing_ladder_2`), `2026-11-16_grassmann_banach`, the `tower_limit` and `natural_hodge` notes.
