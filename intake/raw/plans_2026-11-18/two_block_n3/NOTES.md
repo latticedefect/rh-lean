@@ -87,6 +87,34 @@ Today's split does not use the hypothesis `PFLevel n` of `widen_core_ge_three`; 
   ratio (`1.0·10⁻⁴`, `3.2·10⁻⁵`, `2.6·10⁻⁵`). The argument behind it split the level-`(n+1)` ground state into two pole-free
   pieces, which the separate pole constraints do not allow.
 
+## The prime-side sum of squares at n = 2, 3 (Tom: "try the prime side sum of squares at n = 3")
+`scratch/zeta_magicW.py` (outputs `scratch/zeta_magicW_*.json`): the weighted dual certificate of `golden_four_magicW` /
+`qi_four_magicW`, with ζ's own kernel `K = k(τ) − Σ_{m≤n} 2Λ(m)m^{−1/2} cos(τ log m)`, photon `Π_{log(n+1)}`, far frequencies
+`s_j = log(n + 1) + δj`, and the certificate shape `(τ² + ¼)²(K + cΠ) + Σ d_j cos(τ s_j) ≥ m(τ² + ¼)²`. It is a sum of squares
+for exactly `PFLevel (n + 1)`, because windows are even (`IsWindow.even`) and the pole moment is the pairing with `cosh(w/2)`,
+the zero mode of `¼ − d²`. So every pole-free window `h` is `(¼ − d²)g` of a window `g`, `ĥ = (τ² + ¼)ĝ`, the far cosines
+integrate to zero against `ĝ²`, and `W(h) − m‖h‖² = (1/π)∫ ĝ²·[certificate] ≥ 0`. By duality `m ≤ λ(n + 1)`.
+
+| step | true optimum `λ(n+1)` | best LP `m` (D = 10⁴, 10⁵, 10⁶) | fine-grid min at D = 10⁶ | Σ\|d\| at 10⁶ | control × 1.01 (true optimum) |
+|---|---|---|---|---|---|
+| n = 2 (proved) | `+9.45·10⁻⁴` | `−0.104, −0.039, −0.020` | `−0.021` | `2.6·10⁸` (tail τ ≥ 40 fails) | `−0.024` (`−5.4·10⁻⁴`) |
+| n = 3 | `+9.9·10⁻⁸` | `−0.112, −0.071, −0.045` | `−0.050` | `2.4·10⁸` (tail τ ≥ 120 fails) | `−0.053` (`−4.1·10⁻³`) |
+
+(Best over the configurations run, `J ≤ 320`, `δ ≥ 0.025`; LP grid 0.005 / 0.01 on `[0, 40]` / `[0, 120]`, fine grid 10× finer;
+HiGHS tolerances `10⁻¹⁰`; `J = 640` at `D = 10⁶` did not solve.)
+- No certificate, even at the proved step n = 2. The margin creeps toward 0 as the coefficient cap grows (by a factor 1.6
+  to 2.7 per decade of `D`), and by `D = 10⁶` the coefficients (`Σ|d| ≈ 2.5·10⁸`) break the tail bound.
+- The family does not resolve the arithmetic. Prime weights × 1.01 make the form genuinely negative (`−5.4·10⁻⁴`,
+  `−4.1·10⁻³`), yet the control lands only `0.004` and `0.008` below ζ. The family's own shortfall (`0.02–0.05`) is 20–50
+  times the whole ζ-versus-control signal at n = 2 and `5·10⁵` times `λ(4)`.
+- Contrast: the same family proves the golden and `ℚ(i)` forms at level 4 because their margins are `1.30` and `1.44`. ζ's
+  form at level 4 has `10⁻⁷`; the finite-dimensional SOS (the 80-mode block above: `+9.855·10⁻⁸` for ζ, `−4.13·10⁻³` for the
+  control) is the one that sees it.
+- Reading: the dual function certificate, the prime-side SOS in Fourier form, has to approximate the zero measure
+  `πΣδ(τ − γ)` modulo far frequencies (the explicit formula) and stay `≥ m` between the zeros. The closer `m` is to `λ(n+1)`,
+  the larger the coefficients; with `λ` at `10⁻³, 10⁻⁷, 10⁻¹²` the sizes needed grow with the level. Same lesson as
+  `2026-11-07_rung_two_magic` (unweighted, ℓ¹-capped, `−0.23`); the weight removes the cap but not the size.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable.
