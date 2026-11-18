@@ -86,4 +86,50 @@ photon-free block's eigenvalues run from `3.2e−6` to `2.99`. Every number belo
   autocorrelation samples `g ⋆ g (k log p)`);
 - an exact (rational) sum-of-squares search.
 
+## Quick test: the code on the prime data (`scratch/code_primes.py`, `scratch/code_primes.out`; Tom: "Code on prime data")
+
+**The map.** RM(1,3) lives on the 8 points of `AG(3, 2)`, which are the squarefree divisors `d` of `30 = 2·3·5`
+through their exponent vectors (the cell {2, 3, 5}). Its 14 weight-4 words are the affine planes of that cube. This
+identification has no free choice.
+- Each `d` gets an even window `b_d = φ(w − log d) + φ(w + log d)`, and `b_1 = √2 φ`. `φ` is a bump
+  `(1 − (w/δ)²)⁸` with `δ = 0.02` and `∫φ² = ½`, so each window has unit norm.
+- The level is `x = 940`, so `log 30 + δ` fits.
+- The Weil form is the record's `weilForm` (`2M₀² + (1/π)∫ĝ²k − 2 Σ_{n≤x} Λ(n)n^{−½} A(log n)`), floats, with
+  `τ` up to 20000 in steps of 0.01.
+- By construction its prime side couples `b_d` and `b_{pd}` at `log p`: the cube's edges, with weights
+  `Λ(p)/√p`. Lags `log d + log e` that fall within `2δ` of other prime powers add small couplings, all listed in the
+  output (for example `(6, 6)` at 37 and `(15, 30)` at 433 … 467).
+
+**The question.** The same pole-paid fit as before: is the pole-free part `A` a nonnegative combination of the code's
+squares plus `±M₀²`?
+
+| | residual | control |
+|---|---|---|
+| the 15 codeword forms with the 8 unit forms, arithmetic labelling | **0.309** | it ranks 9th of the 30 inequivalent labellings of the code on the cell (best 0.286, median 0.327, worst 0.351) |
+| random families of 14 four-sets + full set + units | median 0.346 | 1 of 60 as good as the code |
+| the code, archimedean part only (primes removed) | **0.0105** | — |
+| the code, primes × 1.01 | 0.312 | — |
+| the 120 roots of the code's `E₈` | 0 | random sets of 120 vectors are also exact (median 0); uninformative |
+
+**The cell is strongly positive.** The eigenvalues of the full Weil form are 0.80 … 4.38, and the photon-free ones
+1.33 … 4.36. Narrow bumps put the archimedean term in charge (diagonal 2.53, prime entries ≤ 0.63).
+
+**Reading, as measured.**
+- No family gives a certificate that sees the primes.
+- The code's squares come close to the archimedean part (0.0105), and the prime side is what they fail to fit. That
+  side enters with a minus sign on the cube's edges, and squares of all-plus codeword forms only make positive
+  couplings.
+- The labelling that matches the arithmetic (`d ↔` its exponent vector) is not the best of the 30.
+- Signed forms (the roots) fit exactly, and so do random vectors, because the cell is far from null.
+- So the map that makes the code see the primes sharply needs narrow windows, and there positivity is easy. The
+  delicate direction (`3.2e−6` at level 4 in the test above) belongs to broad low modes, where the code acted on
+  Legendre modes and did not see the arithmetic either.
+
+**Not tested:**
+- broad windows on the divisor cube (they overlap at `log 5`, `log 6`);
+- the cube for other prime triples;
+- larger Reed–Muller codes on more primes;
+- an exact sum-of-squares search with signed codeword forms (Construction A dual vectors) at a level where the form is
+  near null.
+
 Intake, not built, nothing sealed. No route: the scratch theorems are a no-go on the home, and no door applies them.

@@ -90,6 +90,12 @@ says `no route`.
     - the 120 roots of the code's `E₈`: residual 0.073, better than random vectors, but the wrong-arithmetic control
       (prime weights × 1.01) fits as well.
     - A first run had a Gram–Schmidt error (a data axis was the photon); it was corrected before any reading.
+  - Quick test, the code on the prime data (`hamming_hodge/scratch/code_primes.py`): the 8 windows are placed at
+    `log d` for `d | 30`, the code's planes are the affine planes of the exponent cube, and the level is 940.
+    - Code with units: residual 0.309, but the arithmetic labelling ranks 9th of 30.
+    - The archimedean part alone fits to 0.0105, so the primes are what the code misses.
+    - The cell is strongly positive (minimum eigenvalue 0.80), so signed forms and random vectors fit it exactly.
+    - The code sees the primes only on narrow windows, where positivity is easy.
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.
