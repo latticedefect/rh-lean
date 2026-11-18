@@ -505,3 +505,48 @@ Two ways on, neither started:
   overlap of the ground states with the mollified cut `ρ ⋆ Φ_X`.
 
 B is the shorter. It changes which windows the door uses, so it is not started without Tom's word.
+
+**Quick tests on the two ways** (Tom: "we have mcp and lfmdb fyi", "we have the lfmdb mcp"). Scratch, no proposal, no
+receipt; numbers as measured, not to be cited before a registered run.
+
+*Mathlib, searched through the Lean MCP* (`lean_leansearch`, checked at the pin): `MeasureTheory.integral_convolution`
+(the integral of a convolution is the product of the integrals), `MeasureTheory.convolution_assoc`,
+`HasCompactSupport.contDiff_convolution_left`, `Real.fourier_mul_convolution_eq` (both functions continuous, so not
+for an `L²` function); for way A, `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` (Cauchy estimates),
+`Real.fourier_iteratedDeriv`, `MeasureTheory.MemLp.exist_eLpNorm_sub_le` (smooth compactly supported functions approximate in
+`L^p`). So neither way lacks a Mathlib lemma; they differ in length.
+
+*Way B's identities, in Lean* (`scratch/MolQuick.lean`, first run through `lean_run_code`, then `lake env lean`, exit 0,
+standard axioms): with `mol ρ f` the convolution, `poleMoment_mol` (`M₀(ρ ⋆ f) = M₀(ρ) M₀(f)` when the two weighted
+functions are integrable) and `mol_adjoint` (`∫ (ρ ⋆ g) F = ∫ g (ρ ⋆ F)` for `ρ` even, continuous with compact
+support, `g` continuous with compact support and `F` only locally integrable; one use of `convolution_assoc`). The
+second gives the cross-correlation identity of way B; the first compiled on the first run, the second on the third.
+Not written: the cosine transform of `ρ ⋆ f`, the windows `ρ ⋆ θ`, the tail bound, the door.
+
+*The overlap to level 10, for `ζ`* (`scratch/overlap_zero_model.py`, data `overlap_zero_model.jsonl`; 9 levels, 5 s
+each). It uses the level matrices that `plans_2026-11-17/zero_model` built on its LMFDB test (its `scratch/mats80`, not
+in git: prime side, basis `P_{2i}(u/a)`, `J = 80`, 60 digits), with the pole term added (`F + 2ccᵀ`, the door's form).
+`cos` is the overlap of the ground state with the kernel of `ξ` cut to the window: plain, cut of `KernelCut.lean`'s
+shape, `1` on `|w| ≤ a/2` (or `3a/4`), `0` from `a` on; mollified, the plain cut ending at `7a/8` convolved with a
+bump of radius `a/8`.
+
+| level | bottom of the form | next eigenvalue | cos, plain (a/2) | cos, plain (3a/4) | cos, mollified | mass in `P_{2i}`, i ≥ 20 |
+|---|---|---|---|---|---|---|
+| 2 | 1.33e-3 | 0.661 | 0.995888 | 0.993405 | 0.991364 | 8.9e-9 |
+| 3 | 5.54e-8 | 1.46e-3 | 0.995487 | 0.993569 | 0.996418 | 1.5e-10 |
+| 4 | 7.55e-13 | 1.54e-7 | 0.996832 | 0.996522 | 0.996617 | 1.9e-14 |
+| 5 | 9.25e-18 | 4.89e-12 | 0.997991 | 0.997944 | 0.997347 | below 1e-15 |
+| 6 | 7.28e-23 | 1.28e-16 | 0.998652 | 0.998644 | 0.997877 | below 1e-15 |
+| 7 | 6.71e-28 | 1.65e-21 | 0.999043 | 0.999042 | 0.998215 | below 1e-15 |
+| 8 | 4.14e-33 | 2.14e-26 | 0.999282 | 0.999282 | 0.998418 | below 1e-15 |
+| 9 | 2.68e-38 | 2.00e-31 | 0.999444 | 0.999444 | 0.998550 | below 1e-15 |
+| 10 | 1.62e-43 | 2.21e-36 | 0.999557 | 0.999557 | 0.998634 | below 1e-15 |
+
+As measured: the overlap does not fall between levels 2 and 10; from level 3 it rises at every level, to 0.99956
+(plain) and 0.99863 (mollified) at level 10. Mollifying costs about 0.001 at this bump radius. The bottom falls by
+about five decimal places per level, and the next eigenvalue is five places above it at every level. The ground state
+has less than `10⁻⁸` of its mass in the modes `P_{2i}`, `i ≥ 20`, at level 2 and less than the float noise from level
+5: inside its window it is a smooth function, and what makes it rough as a function on the line is only its edge.
+Not checked: `J` other than 80; the cut of `KernelCut.lean` itself (its ramp has width 1 and does not fit a window
+with `a ≤ 1.16`); levels above 10; any function other than `ζ`. The earlier measurement of this overlap for `ζ`
+(`2026-11-17_kernel_null_overlap`, at least 0.988) stopped at level 4.
