@@ -504,7 +504,7 @@ Two ways on, neither started:
   No derivative of the kernel and no extension of the nullity is needed. The door's remaining hypothesis is then the
   overlap of the ground states with the mollified cut `ρ ⋆ Φ_X`.
 
-B is the shorter. It changes which windows the door uses, so it is not started without Tom's word.
+B is built (Tom: "Yes, build it"; the last block of this section). A is not.
 
 **Quick tests on the two ways** (Tom: "we have mcp and lfmdb fyi", "we have the lfmdb mcp"). Scratch, no proposal, no
 receipt; numbers as measured, not to be cited before a registered run.
@@ -550,3 +550,56 @@ has less than `10⁻⁸` of its mass in the modes `P_{2i}`, `i ≥ 20`, at level
 Not checked: `J` other than 80; the cut of `KernelCut.lean` itself (its ramp has width 1 and does not fit a window
 with `a ≤ 1.16`); levels above 10; any function other than `ζ`. The earlier measurement of this overlap for `ζ`
 (`2026-11-17_kernel_null_overlap`, at least 0.988) stopped at level 4.
+
+**Way B, built: the mollified cuts are nearly null, and the door** (Tom: "Yes, build it"). Two files, both
+`RH.Connections.NullWindow`, exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`; build order in
+`test.sh`: …, `KernelTail`, `Mollify`, `MollifiedCut`; rows in `scripts/intake_modules.tsv`.
+
+`Mollify.lean` (16 theorems, 1 definition, no door; `Mollify.out`, 16 reports; imports `KernelTail` by stem). The
+generic lemmas were first run through the Lean MCP's `lean_run_code`.
+
+* `mol ρ f` (definition: Mathlib's convolution `∫ ρ(v) f(w − v) dv`), `mol_apply`, `mol_apply_swap`, `mol_apply_even`.
+* `poleMoment_mol`: `M₀(ρ ⋆ f) = M₀(ρ) M₀(f)` (Mathlib's `integral_convolution` on the two weighted functions).
+* `mol_adjoint`: `∫ (ρ ⋆ g) F = ∫ g (ρ ⋆ F)` for `ρ` even, continuous with compact support, `g` continuous with
+  compact support, `F` only locally integrable (one use of Mathlib's `convolution_assoc`).
+* `cosTransform_mol`: the cosine transform of `ρ ⋆ f` is the product of the two, for `ρ` even and `f` integrable.
+* `crossAutocorr_mol_left`, `crossAutocorr_mol_right`: the cross-correlations of `ρ ⋆ g` with `F` are those of `g`
+  with `ρ ⋆ F`.
+* `mol_eq_zero_of_support`, `mol_even`, `mol_contDiff`, `abs_mol_le` (`|ρ ⋆ f| ≤ sup|ρ| ∫|f|`), `isWindow_mol`: for
+  a window `ρ` of level `yρ` and `f` even, locally integrable, vanishing outside the window of level `x`, `ρ ⋆ f` is
+  a window of level `yρ x`.
+* `integrable_of_memLp_support`, `integrable_mul_exp_neg_half`: an `L²` function vanishing outside `[−a, a]` is
+  integrable, also against `e^{−u/2}`.
+* `weilBInf_mol`: `B_∞(ρ ⋆ g, θ) = B_∞(g, ρ ⋆ θ)` for windows `ρ`, `g` and an integrable `θ` vanishing outside a
+  bounded interval.
+
+`MollifiedCut.lean` (13 theorems, 2 definitions, one door; `MollifiedCut.out`, 13 reports; imports `Mollify`).
+
+* `xiTail X` (definition: `Φ − Φ_X`), `combTerm g h n` (definition: the term of index `n` of the comb),
+  `weight_integrable_of_abs_le`, `abs_crossAutocorr_le_gen` (the cross-correlation of any `g` with a window decays
+  exponentially in the shift, in the weighted `L¹` norm of `g`), `abs_combTerm_le` (each term of the comb is at most
+  `2 H y^{3/2} ∫|g| e^{3|w|} / n²`), `combTerm_summable`, `crossAutocorr_sub_xiCut`, `combTerm_sub_xiCut`,
+  `abs_cosTransform_le_integral`, `abs_poleMoment_le_of_support`.
+* `abs_weilBInf_xiCut_le`: for a window `h` of a level `y > 1` bounded by `H` and `X ≥ 0`,
+  `|B_∞(Φ_X, h)| ≤ 2 |M₀(h)| ∫|T| e^{|u|/2} + (1/π) ∫|T| ∫₀^∞ |ĥ k| + 2 H y^{3/2} ∫|T| e^{3|u|} Σ 1/n²`, `T = Φ − Φ_X`.
+  It is `kernelNull` with a rate: `B_∞(Φ_X, h) = B_∞(Φ_X, h) − B_∞(Φ, h)`, and each of the three parts of the
+  difference is bounded by the tail.
+* `nearNull_mol_xiCut`: for an even window `ρ` of level `yρ ≥ 1` there is `C ≥ 0` such that, for every level `x > 1`
+  and every `X ≥ 0`, `NearNull x (C ((log x)/2 + ½) e^{3 (log x)/2 − 4X}) (ρ ⋆ Φ_X)`. The pairing with a unit `L²`
+  function `θ` of the level is `B_∞(Φ_X, ρ ⋆ θ)` by `weilBInf_mol`, `ρ ⋆ θ` is a window bounded by `sup|ρ| ∫|θ|`
+  whose pole moment and `∫ |(ρ ⋆ θ)^ k|` are bounded by `∫|θ| ≤ (log x)/2 + ½`, and the tail is at most `e^{−4X}`
+  times weighted norms of the kernel.
+* **Door** `riemannHypothesis_of_kernel_overlap`: for an even window `ρ` of level `yρ ≥ 1`, ground states `θ_k` at
+  levels `x_k → ∞` (all at least `yρ e²`) with `|∫ θ_k (ρ ⋆ Φ_X)| ≥ δ > 0`, `X = (log x_k)/2 − 1 − (log yρ)/2`, give
+  Mathlib's `RiemannHypothesis`. With that `X` the mollified cut is a window of the level `x_k` itself and its
+  defect is `C ((log x_k)/2 + ½) e^{4 + 2 log yρ} e^{−(log x_k)/2}`, which tends to 0. On the sealed and intake chain:
+  `riemannHypothesis_of_nearNull_overlap` (`LocalisedLimit.lean`), `kernelNull` (`KernelLimit.lean`), the cuts
+  (`KernelCut.lean`), the polarised explicit formula (`ZeroSidePolar.lean`), and the sealed `H_zero`, `EFBridge`,
+  `allLevels_iff_rh`.
+
+What the door asks and what it does not. Its inputs are the ground states (their existence, with the weak
+eigen-equation, at levels tending to infinity) and the one bound `|∫ θ_k (ρ ⋆ Φ_X)| ≥ δ`. Nothing else: no near-null
+hypothesis, no localisation, no convergence. The bound is of RH's strength (by hand it holds under RH and fails
+after the critical level of a function with off-line zeros, where the bottom is an edge state; the receipt
+`2026-11-17_edge_state_control` and the quick test above are about the plain cut). It is not proved.
+Not built: way A (the same door for the plain cuts).
