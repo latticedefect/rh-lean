@@ -23,7 +23,8 @@ says `no route`.
 
 ## P0. Clear the tree first (blocking; needs Tom)
 
-- **SquareDoor is sealed in the working tree but not committed.** It has been there since 17 Nov 21:01:
+- **SquareDoor is sealed in the working tree but not committed** (still so at the 18 Nov afternoon update). It has been
+  there since 17 Nov 21:01:
   `Vendor/Whole/Nov17/SquareDoor.lean`, plus its lines in `Vendor.lean`, `dag/transfer.yaml`, `dag/backlog.tsv` and
   `statements.lock`. Its backlog row had said "not run: Tom has not asked". The regeneration in `44c8e6823` already counts
   its three doors. Decide: commit it as it is, or take it out.
@@ -47,6 +48,7 @@ says `no route`.
 | `one_sided_riesz/OneSidedFarDoor`, `OneSidedWire` | 3, 4 | none named (bare UNFILED; "on the map, no door") | imports the sealed `MultiplierCover`, `RieszDoor`, `FoldStep` | — | look for the door from Lean |
 | `levinson_step/LevinsonEquiv` | 9 | 2 doors | — | — | held: imports `RiemannHypothesis.Assembly`, `LevinsonStep` by intake names; test whether the sealed units supply them |
 | `widen_core_attempt/WidenCoreAttempt` | 5 | none (it restates the nearest door) | — | — | stays in intake as the record of the search |
+| `two_block_n3/` (another session, scratch only: `992a3e862`, `ba207b6ea`) | — | — | — | the first instance of `widen_core_ge_three` (`n = 3`), measured: photon-free minimum `9.855e−8` on 80 even modes; `CrossBound n` measured at `n = 3, 4, 5` | quick tests, not receipts; nothing to seal yet |
 
 ## P2. The Hodge index in count form, and Born–height (kind 1 in counts; H106)
 
@@ -60,6 +62,31 @@ says `no route`.
 - `gross_keating/GrossKeatingHeight` (14 theorems, 6 doors) lands on the sealed
   `RH.Thesis.BornHeight.riemannHypothesis_of_construction`. Open input: a map from windows to cycles writing the Weil form
   as a Born square plus GK coefficients (RH-strength).
+- **The Hamming code as the Hodge home** (Tom 2026-11-18: "this new decoding hamming code is sort of maybe a hodge
+  solution", "now we know what it is.. exactly").
+  - Where the exact object comes from: new-physics `ym_gap/YMGap/E8Names.lean` (kernel-checked on Moxness's
+    appendix B):
+    - `hamming_code`: the rows named Hamming are the extended `[8, 4, 4]` code;
+    - `hamming_half`: those rows are the half-integer roots of `E₈` whose sign word is a codeword (Construction A);
+    - `hamming_extend`: the code is the thesis's Ch 8 `[7, 4, 3]` plus a parity digit.
+    - Its draft `scratch_e8_appendix/shioda_join.lean` puts the 240 roots onto this record's
+      `RH.Plans.E8Hodge.rootList`, the height-2 classes of `U ⊕ E₈(−1)`.
+  - What this record says about that lattice as the home of a `RH.HodgeRealisation.HodgeRealisation` (whose door is
+    `rh_of_hodgeRealisation`):
+    - the sealed `rank_obstruction` and `rank_obstruction_lattice` (at most 9 positive-definite window directions per
+      level in the rank-10 lattice);
+    - and, as a quick test today, `intake/raw/plans_2026-11-18/hamming_hodge/scratch/NoFiniteHome.lean`:
+      `not_finiteDimensional_home` says no Hodge realisation has a finite-dimensional home at level 2, and
+      `not_hamming_home` says it is not the `U ⊕ E₈(−1)` space. Exit 0, standard axioms; the sealed argument of
+      `not_windowRealisation_tower` applied to a Hodge realisation, through the sealed `weilForm_pos_le_two`.
+  - So the code fixes the cell exactly, and the home at a single level must be infinite-dimensional: infinitely many
+    copies, or the Reed–Muller / Barnes–Wall family that the extended Hamming code starts, where the BW lock of H103
+    already sits.
+  - The open input is then the map `U` from windows to codewords with `weilForm = −B(U g, U g)`. Linear maps of this
+    kind were measured negative: `2026-11-14_linear_gram`, `2026-10-29_fricke_parity_v2`.
+  - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
+    `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
+    sessions' work, outside this repository.
 
 ## P3. Ground states and Hurwitz limits: Connes–van Suijlekom and Lee–Yang (kind 3)
 
