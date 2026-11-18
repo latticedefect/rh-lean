@@ -1,4 +1,4 @@
--- VENDORED from intake/raw/plans_2026-11-15/compositions/Compositions.lean@cf775c17 (whole file, sealed as it is; source sha256 a3dda60d9d18ef5a08739e76d51f21095307f594e4af8a963046becd636eb388): only the import lines are mapped to the
+-- VENDORED from intake/raw/plans_2026-11-15/compositions/Compositions.lean@d53ba084e (whole file, sealed as it is; source sha256 78dba373dacb7cfd0860a18233682add8507184095248443115a3a09abccf08c): only the import lines are mapped to the
 -- build's modules.
 -- Generator: scripts/seal_whole.py. Do not edit; regenerate.
 -- rh-lean's own (2026-11-15; Tom: "do we wire it all in and togther", "Yes, both in order").
@@ -143,8 +143,8 @@ open MeasureTheory Filter Topology Matrix RH.ConnesVS
 /-- Let `D k` be continuous on `[0, L k]`, `L k > 0`, and `q k = qDensity (L k) (D k)` its matrix. If the truncations
 of `q k` are bounded below by `lam k` (H1), have a gap `δ k > 0` above `lam k` on the vectors orthogonal to `ξ k` (H2),
 and admit even unit trial vectors close to `ξ k` with energy below `lam k + ε` (H3), where `ξ k` is even and is the
-sequence of Fourier coefficients of a function `g k` square-integrable on `(0, 1]`, and `c k · ĝ_k(σ_k z)` converges
-locally uniformly to `xiLine`, then the Riemann hypothesis holds.
+sequence of Fourier coefficients of a function `g k` square-integrable on `(0, 1]`, and `c k z · ĝ_k(σ_k z)` (`c k`
+entire and zero-free) converges locally uniformly to `xiLine`, then the Riemann hypothesis holds.
 Proof path: the Connes–van Suijlekom route for any continuous density in place of the Weil matrix; Proposition 4.1
 supplies the special form the ground-state door asks for. -/
 theorem riemannHypothesis_of_density_ground_states (L : ℕ → ℝ) (hL : ∀ k, 0 < L k) (D : ℕ → ℝ → ℝ)
@@ -156,13 +156,14 @@ theorem riemannHypothesis_of_density_ground_states (L : ℕ → ℝ) (hL : ∀ k
       (lam k + δ k) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc (qDensity (L k) (D k)) N *ᵥ v)
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (qDensity (L k) (D k)) N *ᵥ u < lam k + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
-    (hconv : TendstoLocallyUniformly (fun k z => c k * ftOn01 (g k) ((σ k : ℂ) * z))
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ) (hcd : ∀ k, Differentiable ℂ (c k))
+    (hc : ∀ k z, c k z ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hconv : TendstoLocallyUniformly (fun k z => c k z * ftOn01 (g k) ((σ k : ℂ) * z))
       RH.ConnectLeeYang.xiLine atTop) :
     _root_.RiemannHypothesis :=
   riemannHypothesis_of_specialQ_ground_states (fun k => qDensity (L k) (D k))
     (fun k n => deriv (psiDensity (L k) (D k)) n) (fun k n => psiDensity (L k) (D k) n)
-    (fun k => specialQ_continuousOn (hL k) (hD k)) lam δ hδ g hg ξ hcoef H1 H2 H3 hev c hc σ hσ hconv
+    (fun k => specialQ_continuousOn (hL k) (hD k)) lam δ hδ g hg ξ hcoef H1 H2 H3 hev c hcd hc σ hσ hconv
 
 end RH.ConnesVSQuad.Wire
 

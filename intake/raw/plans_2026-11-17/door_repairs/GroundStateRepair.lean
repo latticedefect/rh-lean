@@ -1,8 +1,8 @@
 /-
-The ground-state doors of the Connes–van Suijlekom route with a prefactor that may vary with the point. The sealed doors
-put a constant `c k` in front of the transform of the ground state (`ftOn01` on `[0, 1]`, or the Toeplitz polynomial at
-`e^(iσt)`). Here the prefactor is any function `c k` holomorphic and zero-free on the door's domain; each proof is the
-sealed one, with the zeros of the product still those of the transform.
+The ground-state doors of the Connes–van Suijlekom route with a prefactor that may vary with the point, in front of the
+transform of the ground state (`ftOn01` on `[0, 1]`, or the Toeplitz polynomial at `e^(iσt)`): any function `c k`
+holomorphic and zero-free on the door's domain, the zeros of the product still those of the transform. The sealed doors
+carry the same prefactor under their original names; these are the same statements under `_cfun` names.
 `RH.ConnesVSQuad.GroundLimit`: `riemannHypothesis_of_weil_ground_states_limit`, `_envelope` (the half plane).
 `RH.ConnesVSQuad.Wire`: `riemannHypothesis_of_specialQ_ground_states`, `riemannHypothesis_of_weil_ground_states`,
 `rh_of_toeplitz_ground_states` (the whole plane).

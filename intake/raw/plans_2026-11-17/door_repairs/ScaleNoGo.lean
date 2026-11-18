@@ -1,5 +1,6 @@
 /-
-`RH.ConnesVSQuad.ScaleNoGo` — the whole-plane ground-state doors' convergence hypothesis forces their scale to zero.
+`RH.ConnesVSQuad.ScaleNoGo` — with a constant prefactor, the whole-plane ground-state doors' convergence hypothesis forces
+their scale to zero.
 For coefficients that are even in the index, the series transform satisfies `ftl2 ξ z = e^(−iz) · ftl2 ξ (−z)`, term by
 term. Read at `z = ±(3/2) i`, where `xiLine` takes the same nonzero value `ξ(2)`, convergence of
 `c k · ftOn01 (g k) (σ k · z)` to `xiLine` makes `e^(−(3/2) σ_k)` tend to `1`.
@@ -53,7 +54,7 @@ theorem xiLine_at (r : ℝ) : RH.ConnectLeeYang.xiLine (I * r) = RH.Thesis.Xi.xi
 /-- If the coefficients `ξ k` of `g k` on `(0, 1]` are even in the index, `σ k ≠ 0`, and `c k · ftOn01 (g k) (σ k · z)`
 converges locally uniformly to `xiLine` (the convergence hypothesis of the sealed whole-plane ground-state doors
 `riemannHypothesis_of_specialQ_ground_states`, `riemannHypothesis_of_weil_ground_states`,
-`riemannHypothesis_of_weil_pairing_ground_states`), then `σ k → 0`. On the Connes–van Suijlekom route: with a constant
+`riemannHypothesis_of_weil_pairing_ground_states` when their prefactor is the constant `c k`), then `σ k → 0`. On the Connes–van Suijlekom route: with a constant
 prefactor those doors can be entered only at a scale tending to zero, not at one growing with the level. -/
 theorem sigma_tendsto_zero (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)

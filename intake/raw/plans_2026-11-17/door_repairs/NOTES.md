@@ -41,7 +41,7 @@ path's determinants is in the record.
 
 ## 2. The ground-state doors of the Connes–van Suijlekom route
 
-**What was wrong.** The sealed doors put a constant `c k : ℂ` in front of the transform of the ground state on `[0, 1]`,
+**What was wrong.** Until their repair (below) the sealed doors put a constant `c k : ℂ` in front of the transform of the ground state on `[0, 1]`,
 `ftOn01 g z = ∫₀¹ g(t) e^(−izt) dt`. A ground state with even coefficients is symmetric about `t = ½`, so
 `ftOn01 g (w) = e^(−iw/2) · C(w)`, `C` the transform centred at `½` (`plans_2026-11-16/thesis_holonomy/NOTES.md`, "Second
 look"). At `w = σ · (−i(s − ½))` the factor is `e^(−σ(s−½)/2)`: a phase on the critical line, not a constant off it.
@@ -54,12 +54,13 @@ look"). At `w = σ · (−i(s − ½))` the factor is `e^(−σ(s−½)/2)`: a p
   scale, which is what the ground states were measured to do.
 * **In Lean (`ScaleNoGo.sigma_tendsto_zero`).** Whole plane (`riemannHypothesis_of_specialQ_ground_states`,
   `riemannHypothesis_of_weil_ground_states`, `riemannHypothesis_of_weil_pairing_ground_states`,
-  `Vendor/Whole/Nov10/WireConnes.lean`: `c k · ftOn01 (g k) (σ_k z) → xiLine` locally uniformly on `ℂ`). With the doors'
-  own hypotheses (`hg`, `hcoef`, `hev`, `hσ`, `hconv`), `σ_k → 0`. The proof needs no Fourier uniqueness: termwise
+  `Vendor/Whole/Nov10/WireConnes.lean`: `c k · ftOn01 (g k) (σ_k z) → xiLine` locally uniformly on `ℂ`, `c k` a constant,
+  as the doors then asked). With those hypotheses (`hg`, `hcoef`, `hev`, `hσ`, `hconv`), `σ_k → 0`. The proof needs no Fourier uniqueness: termwise
   `hk z (−k) = e^(−iz) · hk (−z) k` (`hk_neg`), so for even coefficients `ftl2 ξ z = e^(−iz) · ftl2 ξ (−z)` by
   reindexing (`ftl2_even`); at `z = ±(3/2) i` the sealed `ftOn01_eq_ftl2` applies (`imag_ne_two_pi_int`), both values of
   `xiLine` are `ξ(2) ≠ 0` (`xiLine_at`, the frozen `xi_one_sub`, the sealed `xi_two_ne_zero`), and so
-  `e^(−(3/2)σ_k) = F_k(−(3/2)i)/F_k((3/2)i) → 1`. These doors can be entered only at a scale tending to zero.
+  `e^(−(3/2)σ_k) = F_k(−(3/2)i)/F_k((3/2)i) → 1`. With a constant prefactor these doors can be entered only at a scale
+  tending to zero.
 * **[by hand, 2026-11-17]** Toeplitz (`rh_of_toeplitz_ground_states`, same module: `c k · P_k(e^(iσ_k t)) → xiLine`,
   `P_k(z) = Σ_{j ≤ n_k} ξ_j z^j`). A Hermitian Toeplitz matrix commutes with conjugation followed by reversal, so with a
   simple kernel the reversed conjugate of `ξ` is a unimodular multiple of `ξ`, and `P` is self-inversive:
@@ -72,14 +73,16 @@ look"). At `w = σ · (−i(s − ½))` the factor is `e^(−σ(s−½)/2)`: a p
 zero-free on the door's domain, and the sealed proof (the product's zeros are those of the transform):
 * half plane: `GroundLimit.riemannHypothesis_of_weil_ground_states_limit_cfun`, `_envelope_cfun` (since 2026-11-18 the
   sealed `Vendor/Whole/Nov12/GroundStateDoor.lean` and `QiGroundStateDoor.lean` carry this prefactor under the original
-  names, `_limit`, `_envelope` and the three `ℚ(i)` doors, re-sealed from the repaired sources; the whole-plane doors still
-  have the constant);
+  names, `_limit`, `_envelope` and the three `ℚ(i)` doors, re-sealed from the repaired sources);
   `QiGround.riemannHypothesis_of_specialQ_ground_states_limit_cfun`, `riemannHypothesis_of_weilK_ground_states_limit_cfun`
   (the sealed `_limit_dedekind` carries the prefactor since the re-seal);
 * whole plane: `Wire.riemannHypothesis_of_specialQ_ground_states_cfun`, `riemannHypothesis_of_weil_ground_states_cfun`
   (the sealed `_weil_pairing_ground_states` is the latter with H2 and H3 rewritten by `qForm_eq_pairing`; not written),
   `rh_of_toeplitz_ground_states_cfun` (proved directly through `rh_iff_realRooted_approximants`: a root of `P_k` at
   `e^(iσ_k t)` has modulus 1, so `Im t = 0`).
+  Since 2026-11-18 the sealed `Vendor/Whole/Nov10/WireConnes.lean` carries the prefactor under the original names (its
+  four ground-state doors, the Toeplitz one by this proof), and so does `riemannHypothesis_of_density_ground_states` in
+  `Vendor/Whole/Nov15/Compositions.lean`, which applies the special-form door; both re-sealed from the repaired sources.
 
 **[by hand]** The prefactors that undo the shift: `c_k · e^(σ_k(s − ½)/2)` on the half plane, `c_k · e^(iσ_k z/2)` on the
 whole plane, `c_k · e^(−iσ_k n_k t/2)` for Toeplitz; each turns `hconv` into convergence of the centred transform, which
