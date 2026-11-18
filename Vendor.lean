@@ -3229,6 +3229,7 @@ import Vendor.Whole.Nov17.LocalisedLimit
 import Vendor.Whole.Nov17.MollifiedCut
 import Vendor.Whole.Nov17.Mollify
 import Vendor.Whole.Nov17.ZeroSidePolar
+import Vendor.Whole.Nov18.GroundStateExists
 import Vendor.Whole.Nov18.RamanujanDoor
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor

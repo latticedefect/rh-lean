@@ -41,4 +41,4 @@ alone (`widen_core_ge_three_of_ground_overlap`).
 - The overlap `δ ≤ |∫ θ_k Φ_X|`, `X = (log x_k)/2 − 1`, for the ground states at the bottom of levels `x_k → ∞`: of RH's
   strength (the ground states are not orthogonal to the kernel of `ξ`; `dag/STATE.md` row 83 has the measurements). It is
   the only input of `riemannHypothesis_of_ground_overlap` and of `widen_core_ge_three_of_ground_overlap`.
-- Not sealed; the root does not use these doors.
+- Sealed whole (`Vendor/Whole/Nov18/GroundStateExists.lean`, Tom: "Yes, seal it"); the root does not use these doors.
