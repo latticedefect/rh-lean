@@ -177,6 +177,23 @@ Quick test `scratch/kform.py` (output `scratch/kform.txt`): the `ℚ(i)` form on
   (the polynomial-piece edge obstacle of `plans_2026-11-08/level_three/`). Not RH: the route asks `PFLevelK n` at every `n`,
   and the margin still falls (half a decade per level, a new small state every few levels).
 
+## Where the Hodge and code doors are decided (Tom: "we have this we hodge", "the photon ghost and now the code")
+The record's Hodge doors are equivalences:
+- `RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation`: one photon `H` with `B(H, H) > 0`, `B ≤ 0` on `H^⊥`, and
+  `weilForm = −B(U g, U g)` on pole-free windows.
+- `RH.CodeHodge.riemannHypothesis_iff_code_cells` (`plans_2026-11-18/hamming_hodge/`, intake): every Reed–Muller cube cell
+  at every level `n ≥ 3` is `PFMat`, certified one cell at a time by code-basis dominance after the photon's payment.
+That session found dominance holds on narrow cells and fails on broad ones, where the form is nearly null. The measurements
+here say how many such directions there are:
+- For `ζ`'s pole-free form at integer level `x = 3 … 8`, the eigenvalues below `5·10⁻³` number exactly `x − 2` (table
+  above). The rest start near 0.5. The two-block test puts all of them in the first 12–30 even modes.
+- For the `ℚ(i)` form, one to level 8, a second from 9–12.
+Outside that cluster the two-block coupling has room (`γ/μ = 0.2–0.4`). So a Hodge or code certificate is needed only on
+an `(x − 2)`-dimensional cluster per level for `ζ`, and on a 1-dimensional one to level 8 for `ℚ(i)`. A certificate by
+dominance in a fixed basis has to align with that cluster, since a dominant matrix with a `10⁻⁷` eigenvalue needs a basis
+vector along its near-null direction. Not tested: code cells on the `ℚ(i)` form; a code basis built from the cluster.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
-(`two_block_n3.py mats`, 9 s each), regenerable.
+(`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
+`plans_2026-11-18/hamming_hodge/scratch/code_map.py` reads it.
