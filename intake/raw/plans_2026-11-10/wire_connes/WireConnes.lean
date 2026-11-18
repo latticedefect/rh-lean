@@ -109,8 +109,8 @@ theorem differentiable_ftOn01 {g : ℝ → ℂ} (hg : MemLp g 2 (volume.restrict
 (`SpecialQ (q k) (a k) (b k)`) whose truncations are bounded below by `lam k` (H1), have a gap `δ k > 0` above `lam k`
 on the vectors orthogonal to `ξ k` (H2), and admit even unit trial vectors close to `ξ k` with energy below
 `lam k + ε` (H3), where `ξ k` is even and is the sequence of Fourier coefficients of a function `g k` square-integrable
-on `(0, 1]`, provided `c k · ĝ_k(σ_k z)` (`c k ≠ 0`, `σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally uniformly to
-`xiLine`. -/
+on `(0, 1]`, provided `c k z · ĝ_k(σ_k z)` (`c k` entire and zero-free, `σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally
+uniformly to `xiLine`. -/
 theorem riemannHypothesis_of_specialQ_ground_states (q : ℕ → ℤ → ℤ → ℝ) (a b : ℕ → ℤ → ℝ)
     (hq : ∀ k, SpecialQ (q k) (a k) (b k)) (lam δ : ℕ → ℝ) (hδ : ∀ k, 0 < δ k)
     (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1))) (ξ : ℕ → ℤ → ℝ)
@@ -120,14 +120,15 @@ theorem riemannHypothesis_of_specialQ_ground_states (q : ℕ → ℤ → ℤ →
       (lam k + δ k) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc (q k) N *ᵥ v)
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (q k) N *ᵥ u < lam k + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
-    (hconv : TendstoLocallyUniformly (fun k z => c k * ftOn01 (g k) ((σ k : ℂ) * z))
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ) (hcd : ∀ k, Differentiable ℂ (c k))
+    (hc : ∀ k z, c k z ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hconv : TendstoLocallyUniformly (fun k z => c k z * ftOn01 (g k) ((σ k : ℂ) * z))
       RH.ConnectLeeYang.xiLine atTop) :
     _root_.RiemannHypothesis := by
   refine RH.ConnectLeeYang.rh_iff_realRooted_approximants.mpr
-    ⟨fun k z => c k * ftOn01 (g k) ((σ k : ℂ) * z), fun k => ?_, fun k z hz => ?_, hconv⟩
-  · exact ((differentiable_ftOn01 (hg k)).comp (differentiable_id.const_mul _)).const_mul _
-  · have h0 := (mul_eq_zero.mp hz).resolve_left (hc k)
+    ⟨fun k z => c k z * ftOn01 (g k) ((σ k : ℂ) * z), fun k => ?_, fun k z hz => ?_, hconv⟩
+  · exact (hcd k).mul ((differentiable_ftOn01 (hg k)).comp (differentiable_id.const_mul _))
+  · have h0 := (mul_eq_zero.mp hz).resolve_left (hc k z)
     have him := RH.ConnesVSQuad.theorem_6_1_L2 (hq k) (lam k) (δ k) (hδ k) (g k) (hg k) (ξ k) (hcoef k)
       (H1 k) (H2 k) (H3 k) (hev k) _ h0
     simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero] at him
@@ -140,7 +141,7 @@ theorem riemannHypothesis_of_specialQ_ground_states (q : ℕ → ℤ → ℤ →
 above `lamStar (x k)`, the infimum of the Rayleigh quotients of its truncations, on the vectors orthogonal to `ξ k`
 (H2), and admits even unit trial vectors close to `ξ k` with energy below `lamStar (x k) + ε` (H3), where `ξ k` is even
 and is the sequence of Fourier coefficients of a function `g k` square-integrable on `(0, 1]`, provided
-`c k · ĝ_k(σ_k z)` (`c k ≠ 0`, `σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally uniformly to `xiLine`. -/
+`c k z · ĝ_k(σ_k z)` (`c k` entire and zero-free, `σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally uniformly to `xiLine`. -/
 theorem riemannHypothesis_of_weil_ground_states (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)
@@ -148,14 +149,15 @@ theorem riemannHypothesis_of_weil_ground_states (x : ℕ → ℝ) (hx : ∀ k, 1
       (lamStar (x k) + δ k) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc (qWeil (x k)) N *ᵥ v)
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (qWeil (x k)) N *ᵥ u < lamStar (x k) + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
-    (hconv : TendstoLocallyUniformly (fun k z => c k * ftOn01 (g k) ((σ k : ℂ) * z))
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ) (hcd : ∀ k, Differentiable ℂ (c k))
+    (hc : ∀ k z, c k z ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hconv : TendstoLocallyUniformly (fun k z => c k z * ftOn01 (g k) ((σ k : ℂ) * z))
       RH.ConnectLeeYang.xiLine atTop) :
     _root_.RiemannHypothesis := by
   refine RH.ConnectLeeYang.rh_iff_realRooted_approximants.mpr
-    ⟨fun k z => c k * ftOn01 (g k) ((σ k : ℂ) * z), fun k => ?_, fun k z hz => ?_, hconv⟩
-  · exact ((differentiable_ftOn01 (hg k)).comp (differentiable_id.const_mul _)).const_mul _
-  · have h0 := (mul_eq_zero.mp hz).resolve_left (hc k)
+    ⟨fun k z => c k z * ftOn01 (g k) ((σ k : ℂ) * z), fun k => ?_, fun k z hz => ?_, hconv⟩
+  · exact (hcd k).mul ((differentiable_ftOn01 (hg k)).comp (differentiable_id.const_mul _))
+  · have h0 := (mul_eq_zero.mp hz).resolve_left (hc k z)
     have hξ := RH.ConnesVSQuad.summable_sq_of_fourierCoeffOn (g k) (hg k) (ξ k) (hcoef k)
     have hU := RH.ConnesVSQuad.hU_of_ne_zero (ξ k) hξ (RH.ConnesVSQuad.ne_zero_of_H3 (ξ k) (H3 k))
     have him : ((σ k : ℂ) * z).im = 0 := by
@@ -241,12 +243,13 @@ theorem riemannHypothesis_of_weil_pairing_ground_states (x : ℕ → ℝ) (hx : 
             (convStar (fV (Real.log (x k)) u) (fV (Real.log (x k)) u) (Real.log (n : ℝ))
               + convStar (fV (Real.log (x k)) u) (fV (Real.log (x k)) u) (-Real.log (n : ℝ))).re
           < lamStar (x k) + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
-    (hconv : TendstoLocallyUniformly (fun k z => c k * ftOn01 (g k) ((σ k : ℂ) * z))
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ) (hcd : ∀ k, Differentiable ℂ (c k))
+    (hc : ∀ k z, c k z ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hconv : TendstoLocallyUniformly (fun k z => c k z * ftOn01 (g k) ((σ k : ℂ) * z))
       RH.ConnectLeeYang.xiLine atTop) :
     _root_.RiemannHypothesis := by
   refine riemannHypothesis_of_weil_ground_states x hx δ hδ g hg ξ hcoef (fun k N v hv => ?_)
-    (fun k ε hε => ?_) hev c hc σ hσ hconv
+    (fun k ε hε => ?_) hev c hcd hc σ hσ hconv
   · rw [qForm_eq_pairing (hx k)]
     exact H2 k N v hv
   · obtain ⟨N, u, hu1, hu2, hu3, hu4⟩ := H3 k ε hε
@@ -297,7 +300,8 @@ theorem riemannHypothesis_of_weilPairing_nonneg_ge_four
 
 /-- Mathlib's `RiemannHypothesis` follows from Hermitian Toeplitz matrices `T_k = toep (n k) (sym k)` and shifts
 `lam k` with `T_k − lam k · 1` positive semidefinite and its kernel the line through `ξ k ≠ 0`, provided
-`c k · P_k(e^{iσ_k t})` (`P_k(z) = Σ_j ξ_k j z^j`, `c k ≠ 0`, `σ k > 0`) converges locally uniformly to `xiLine`. -/
+`c k t · P_k(e^{iσ_k t})` (`P_k(z) = Σ_j ξ_k j z^j`, `c k` entire and zero-free, `σ k > 0`) converges locally uniformly
+to `xiLine`. -/
 theorem rh_of_toeplitz_ground_states (n : ℕ → ℕ) (sym : ℕ → ℤ → ℂ) (lam : ℕ → ℂ)
     (hT : ∀ k, (toep (n k) (sym k) - lam k • (1 : Matrix (Fin (n k + 1)) (Fin (n k + 1)) ℂ)).PosSemidef)
     (ξ : ∀ k, Fin (n k + 1) → ℂ)
@@ -305,22 +309,21 @@ theorem rh_of_toeplitz_ground_states (n : ℕ → ℕ) (sym : ℕ → ℤ → �
     (hξ0 : ∀ k, ξ k ≠ 0)
     (hker : ∀ k v, (toep (n k) (sym k) - lam k • (1 : Matrix (Fin (n k + 1)) (Fin (n k + 1)) ℂ)) *ᵥ v = 0 →
       ∃ a : ℂ, v = a • ξ k)
-    (c : ℕ → ℂ) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (hc : ∀ k, c k ≠ 0)
+    (c : ℕ → ℂ → ℂ) (hcd : ∀ k, Differentiable ℂ (c k)) (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k)
+    (hc : ∀ k t, c k t ≠ 0)
     (hconv : TendstoLocallyUniformly
-      (fun k t => c k * ∑ j : Fin (n k + 1), ξ k j * (Complex.exp (Complex.I * (σ k : ℂ) * t)) ^ (j : ℕ))
+      (fun k t => c k t * ∑ j : Fin (n k + 1), ξ k j * (Complex.exp (Complex.I * (σ k : ℂ) * t)) ^ (j : ℕ))
       RH.ConnectLeeYang.xiLine atTop) :
     _root_.RiemannHypothesis := by
-  refine RH.ConnectLeeYang.rh_of_leeYang_approximants
-    (fun k z => ∑ j : Fin (n k + 1), ξ k j * z ^ (j : ℕ)) (fun k => by fun_prop) c σ hσ hc
-    (fun k z hz h0 => ?_) (fun k z _ h0 => ?_) hconv
-  · have := RH.ConnesVSQuad.ground_state_roots_on_circle (sym k) (lam k) (hT k) (ξ k) (hξ k) (hξ0 k) (hker k) z h0
-    linarith
-  · have h1 := RH.ConnesVSQuad.ground_state_roots_on_circle (sym k) (lam k) (hT k) (ξ k) (hξ k) (hξ0 k) (hker k) z h0
-    have hz : (starRingEnd ℂ z)⁻¹ = z := by
-      rw [Complex.inv_def, Complex.normSq_conj, Complex.conj_conj, Complex.normSq_eq_norm_sq, h1]
-      simp
-    show ∑ j : Fin (n k + 1), ξ k j * ((starRingEnd ℂ) z)⁻¹ ^ (j : ℕ) = 0
-    rwa [hz]
+  refine RH.ConnectLeeYang.rh_iff_realRooted_approximants.mpr
+    ⟨fun k t => c k t * ∑ j : Fin (n k + 1), ξ k j * (Complex.exp (Complex.I * (σ k : ℂ) * t)) ^ (j : ℕ),
+      fun k => (hcd k).mul (by fun_prop), fun k t ht => ?_, hconv⟩
+  have h0 := (mul_eq_zero.mp ht).resolve_left (hc k t)
+  have h1 := RH.ConnesVSQuad.ground_state_roots_on_circle (sym k) (lam k) (hT k) (ξ k) (hξ k) (hξ0 k) (hker k) _ h0
+  rw [Complex.norm_exp, Real.exp_eq_one_iff] at h1
+  simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, one_mul, sub_zero, zero_sub, mul_zero, zero_add, neg_eq_zero] at h1
+  exact (mul_eq_zero.mp h1).resolve_left (hσ k).ne'
 
 /-! ## The photon rung -/
 
