@@ -106,8 +106,8 @@ Not checked: the basis dependence at the 0.1 grid (the unperturbed value moves i
 * This is the zero side of the same statement, not a mechanism: nothing here says why the next stretch of zeros is on the line.
 
 ## Lean (`ZeroModel.lean`, Tom: "go to the lean and fix")
-Namespace `RH.ZeroModel`, 12 theorems, `lake env lean` exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
-(`ZeroModel.out`, 12 lines). Intake, not sealed.
+Namespace `RH.ZeroModel`, 11 theorems, `lake env lean` exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
+(`ZeroModel.out`, 11 lines). Intake, not sealed.
 
 What the record already had, found before writing (so not repeated): the explicit formula on windows split into its on-line
 and off-line parts (`RH.EFBridge.weilForm_eq_onLine_add_offLine`), each zero's payment `A² − B²` (`zeroTransform_re_eq`,
@@ -115,7 +115,11 @@ and off-line parts (`RH.EFBridge.weilForm_eq_onLine_add_offLine`), each zero's p
 (`riemannHypothesis_iff_offLine_zero`), all sealed in `Vendor/Whole/Nov05/EFBridge.lean`; an off-line zero gives a window of
 some level with negative form, no level stated (`RH.OneSided.exists_photonFree_window_neg_of_offLine`, sealed,
 `Vendor/Whole/Nov15/PhotonFreeDoor.lean`); the form does not depend on the level (`weilForm_level`) and `pfLevel_mono`
-(frozen); the same formula polarised (`plans_2026-11-17/real_axis_door/ZeroSidePolar.lean`, intake). So statement (i) of the
+(frozen); the same formula polarised (`plans_2026-11-17/real_axis_door/ZeroSidePolar.lean`, intake); and the single sign
+change of E2 and E3: `RH.Connections.NullWindow.critical_level` (sealed, `Vendor/Nov08/NullWindow.lean`: if RH fails there are
+`n ≥ 2` and `y* ∈ [n, n + 1]` with positivity at every level below `y*` and failure above), with `critical_level_closed` (the
+critical level included), `critical_level_no_gap` (no spectral gap there: `inf W_n(h)/∫h² = 0`, the exact form of the thin
+margins of E3) and `null_vector_critical` (a null vector of the form at that level). So statement (i) of the
 earlier list here (a quadruple pays `4 Re ĝ(z)²`) was already the sealed formula, and E1 is that formula under RH.
 
 What the file adds, each on those:
@@ -130,9 +134,9 @@ What the file adds, each on those:
 * **Door** `riemannHypothesis_of_parts`: the condition at every integer level `n ≥ 4` gives Mathlib's `RiemannHypothesis`, on the
   sealed `riemannHypothesis_of_pfLevel_ge_four`. Open input: the condition itself. It holds under RH (no off-line zeros) and
   nothing here proves it otherwise; a restatement of the level ladder on the zero side, not a mechanism.
-* `exists_threshold_of_not_rh`: if RH fails there is `x₀ ≥ 7/2` with `PFLevel x` for `1 < x < x₀` and `¬ PFLevel x` for `x > x₀`.
-  This is the single sign change of E2 and E3 as a theorem about `ζ` (from the sealed `riemannHypothesis_of_photonFreePos`,
-  `pfLevel_mono`, `pfLevel_of_le_seven_halves`).
+A first version of the file had `exists_threshold_of_not_rh` (one threshold level `x₀ ≥ 7/2`). It repeated the sealed
+`critical_level` in a weaker form (found afterwards, searching "critical level" where the first search had used "threshold") and
+was removed.
 
 Not proved, and why: the table of E3, that an off-line quadruple at height `γ` and distance `δ` puts the threshold at or below
 an explicit `X(γ, δ)` (measured: about `(γ + 20)/13`). A proof has to exhibit a window of level `X` whose off-line payment
@@ -140,9 +144,20 @@ beats the on-line sum over every zero, so it needs explicit constants for sums o
 `xiZeros_summable_divisor_inv_sq`, summability without a constant) or a window built to vanish at the on-line zeros in reach.
 Neither is in the record.
 
+The nearest thing in the record is finite: `BrandtBridge.HankelGap.gap_iff_hankelDiff_nonneg`
+(`plans_2026-11-17/ym_gap_newer/HankelGap.lean`, the Yang–Mills twin, standard axioms) proves that nodes with weight are `≤ 1` iff a
+Hankel form is non-negative on every window, and builds the negative window by Lagrange interpolation (1 at the offending node, 0
+at the others; window length the number of distinct nodes). That is an explicit level for finitely many nodes. Its header names the
+matching object on this side, the rectangle form of the explicit formula: `RH.CMStrip.StripLevel.Qlevel_eq_zero_sum` (frozen) writes
+a level's window form as a sum over the finitely many zeros in a rectangle. The interpolation argument on that form has not been
+tried. It does not transfer to `weilForm` as it stands: a window of a fixed level cannot vanish at infinitely many on-line zeros.
+Of the other Yang–Mills Lean: `WeilKernel`, `KreinPencil`, `ReplicaArea`, `TreeFoldDoor` restate positivity (a kernel, a pencil, an
+area, a fold) and give no level; `intake/raw/yangmills_ym` (9,564 Lean files) has no file naming `ζ`, RH or the Weil form (by `grep`).
+
 ## Not done
 * No level above 10, no pair above height 101, no `δ` below 0.01, no grid finer than 0.1.
 * The effective criterion (above, "Not proved").
 * Not read for this file: `dag/ROUTES.md` (5883 lines; searched by `grep` for the doors named above, not read through),
-  `LIVE_PROOF.md` §8, `RH.CMStrip.StripLevel`, the breathing-ladder receipts, `Vendor/Whole/Nov05/EFBridge.lean` above its line
+  `LIVE_PROOF.md` §8, the proofs of `RH.CMStrip.StripLevel`, the Yang–Mills files beyond headers and declaration lists (except
+  `HankelGap.lean`), the breathing-ladder receipts, `Vendor/Whole/Nov05/EFBridge.lean` above its line
   10360 (the bridge section was read end to end).

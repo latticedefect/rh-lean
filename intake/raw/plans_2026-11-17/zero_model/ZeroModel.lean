@@ -9,18 +9,15 @@ window of some level with negative form. What the model's runs (E1, E2, E3) add 
 * under RH the form is the sum of squares at the zeros (E1);
 * a negative form at a level names an off-line zero whose sinh part beats its cosh part on that window (E2), and that
   zero's distance from the line is bounded below by the window (the dependence on `δ` in E3);
-* if RH fails there is one threshold level: positivity holds at every level below it and fails at every level above
-  (the single sign change of E2 and E3), and the threshold is at least `7/2`.
-The level at which a given off-line zero is first seen (E3's table) is not proved here.
+The single sign change of E2 and E3 is already sealed and is not repeated here: `RH.Connections.NullWindow.critical_level`
+(if RH fails, positivity holds below one level `y*` and fails above it), with `critical_level_closed`,
+`critical_level_no_gap` and `null_vector_critical`. The level at which a given off-line zero is first seen (E3's table)
+is not proved here.
 -/
 import Vendor.Whole.Nov05.EFBridge
-import Vendor.Whole.Nov15.PhotonFreeDoor
 import Definitions.Def_RH_Thesis_Transfer
-import Definitions.Def_RH_Thesis_PhotonFree
 import Definitions.Def_RH_Thesis_Hadamard
 import Theorems.Thm_RH_RungRoute_xiDivisor_nonneg
-import Theorems.Thm_RH_Thesis_Transfer_pfLevel_mono
-import Theorems.Thm_RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves
 import Theorems.Thm_RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
 
 namespace RH.ZeroModel
@@ -118,7 +115,7 @@ theorem exists_offLine_cosh_small_of_weilForm_neg {x : ℝ} (hx : 1 < x) {g : �
   refine ⟨u, hu, lt_of_lt_of_le ?_ (abs_sinhPart_le hg u.val)⟩
   exact sq_lt_sq.mp hlt
 
-/-! ### Positivity at a level, and the threshold -/
+/-! ### Positivity at a level -/
 
 /-- **Positivity at level `x` from the zeros**: if on every window of level `x` with zero pole moment no off-line
 zero's sinh part beats its cosh part, then `PFLevel x`. On the route: the level statement of the live path, from the
@@ -139,32 +136,6 @@ theorem riemannHypothesis_of_parts
   RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four fun n hn =>
     pfLevel_of_parts (by exact_mod_cast (show 1 < n by omega)) (h n hn)
 
-/-- **If RH fails there is one threshold level.** There is `x₀ ≥ 7/2` with `PFLevel x` at every level `1 < x < x₀` and
-`¬ PFLevel x` at every level `x > x₀`. On the route: the single sign change of runs E2 and E3 as a statement about `ζ`;
-from the sealed `riemannHypothesis_of_photonFreePos`, `pfLevel_mono` and `pfLevel_of_le_seven_halves`. -/
-theorem exists_threshold_of_not_rh (hRH : ¬ _root_.RiemannHypothesis) :
-    ∃ x₀ : ℝ, 7 / 2 ≤ x₀ ∧ (∀ x, 1 < x → x < x₀ → PFLevel x) ∧ (∀ x, x₀ < x → ¬ PFLevel x) := by
-  set S : Set ℝ := {x | 1 < x ∧ ¬ PFLevel x} with hS
-  have hne : S.Nonempty := by
-    by_contra hemp
-    rw [Set.not_nonempty_iff_eq_empty] at hemp
-    refine hRH (RH.OneSided.riemannHypothesis_of_photonFreePos fun x hx g hg hM => ?_)
-    have hx' : x ∉ S := by rw [hemp]; exact Set.notMem_empty x
-    have hpf : PFLevel x := by
-      by_contra hc
-      exact hx' ⟨hx, hc⟩
-    exact hpf g hg hM
-  have hbdd : BddBelow S := ⟨1, fun x hx => hx.1.le⟩
-  have hlow : ∀ x ∈ S, 7 / 2 < x := by
-    intro x hx
-    by_contra hle
-    exact hx.2 (RH.LevelThree.Band.Wire.pfLevel_of_le_seven_halves hx.1 (not_lt.mp hle))
-  refine ⟨sInf S, le_csInf hne fun x hx => (hlow x hx).le, fun x hx hlt => ?_, fun x hx hpf => ?_⟩
-  · by_contra hc
-    exact absurd (csInf_le hbdd (show x ∈ S from ⟨hx, hc⟩)) (not_le.mpr hlt)
-  · obtain ⟨s, hs, hsx⟩ := exists_lt_of_csInf_lt hne hx
-    exact hs.2 (pfLevel_mono hs.1 hsx.le hpf)
-
 end RH.ZeroModel
 
 #print axioms RH.ZeroModel.coshPart_conj
@@ -178,4 +149,3 @@ end RH.ZeroModel
 #print axioms RH.ZeroModel.exists_offLine_cosh_small_of_weilForm_neg
 #print axioms RH.ZeroModel.pfLevel_of_parts
 #print axioms RH.ZeroModel.riemannHypothesis_of_parts
-#print axioms RH.ZeroModel.exists_threshold_of_not_rh
