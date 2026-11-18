@@ -16,6 +16,8 @@ Three things are in this folder:
   (§5 lists both and what is not yet converted).
 * `MellinSide.lean` — namespace `RH.Bootstrap.MellinSide`, Mathlib only, 13 theorems, no door: appendix A's starting
   point, its closed-form boundary data, and the link to the temperature for sums of exponentials (§6). The paper's full text is `literature/papers/bootstrap.txt`.
+* `TemperatureLink.lean` — namespace `RH.Bootstrap.TemperatureLink`, 7 theorems on sealed statements, no door: the link
+  to the temperature applied to the theta function of a level (§6).
 * `Winding.lean` — sealed whole as `Vendor/Whole/Nov16/Winding.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.Winding`, 19 theorems, three doors: the kernel's loops as windings, the two
   dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
@@ -946,6 +948,25 @@ exponentials in the temperature has Mellin transform `Γ(s)` times its Dirichlet
 nothing new is integrated: `hasSum_mellin` at `s` and at `k − s`, then the reflection. The paper's functionals are
 weight 1, sign −1; a lattice's theta function in the plane, and the difference of two gapped solutions of the paper's
 crossing equation at one central charge (the vacuum terms cancel), are weight 1, sign +1, the symmetry of `ξ`.
+
+**Applied to the record's theta function** (`TemperatureLink.lean`, namespace `RH.Bootstrap.TemperatureLink`; Tom:
+"Yes, apply it"). Compiles with `lake env lean`, exit 0, standard axioms (`TemperatureLink.out`). It imports the sealed
+`RH.Theta.ThetaAux.mellin_theta_split`, `mellin_theta_eq`, `RH.CMWindow.Level.norm_coeff_le`, `RH.CMStrip.completed_swap`,
+`completed_dual_eq_LSeries`. A level of the record (`RH.CMStrip.StripLevel`) carries the Fricke identity
+`θ_S(1/y) = −y² θ_D(y)` between its theta function and its dual's.
+
+| statement | `RH.Bootstrap.TemperatureLink` |
+|---|---|
+| `F β = ε β^{−k} G(1/β)` gives `mellin F s = ε · mellin G (k − s)`, two functions, no convergence assumed | `mellin_reflect_of_crossing_pair` |
+| the Fricke identity is a crossing relation in the temperature of weight 2 and sign −1; its dual form | `stripLevel_crossing`, `stripLevel_fricke_dual` |
+| `mellin θ_S s = −mellin θ_D (2 − s)` for every `s`, from the Fricke identity alone (no coefficient bound) | `stripLevel_mellin_reflect` |
+| the record's `completed S D q s` is `mellin θ_S s` | `completed_eq_mellin` |
+| the sealed `completed_swap`, proved again as that reflection | `completed_swap_via_temperature` |
+| the sealed `completed_dual_eq_LSeries`, proved again without the swap: reflect to `2 − s`, then `mellin_theta_eq` | `completed_dual_via_temperature` |
+
+What this shows: the record's swap `s ↦ 2 − s` of a level and the paper's reflection are one statement, at weight 2 and
+sign −1 (the paper's functionals are weight 1, sign −1). What it does not show: anything about zeros. The two sealed
+theorems were already proved; these are second proofs. No door applies the file.
 
 **Not converted, in the order the appendix needs them:**
 * The same link for a functional itself, where the sum over `i` is an integral over `t`: for `F` the Laplace transform
