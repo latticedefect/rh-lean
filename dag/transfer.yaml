@@ -29581,3 +29581,35 @@ transfers:
     node: whole:Vendor.Whole.Nov17.EisensteinIndex
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.EisensteinIndex by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/CutOverlap.lean@78f64cc30 (whole file)"
+    node: whole:Vendor.Whole.Nov17.CutOverlap
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.CutOverlap by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/KernelCut.lean@349fc9efd (whole file)"
+    node: whole:Vendor.Whole.Nov17.KernelCut
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.KernelCut by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/KernelLimit.lean@81dd688a8 (whole file)"
+    node: whole:Vendor.Whole.Nov17.KernelLimit
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.KernelLimit by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/KernelTail.lean@01b5e6a04 (whole file)"
+    node: whole:Vendor.Whole.Nov17.KernelTail
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.KernelTail by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/LocalisedLimit.lean@78f64cc30 (whole file)"
+    node: whole:Vendor.Whole.Nov17.LocalisedLimit
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.LocalisedLimit by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/MollifiedCut.lean@72813f35b (whole file)"
+    node: whole:Vendor.Whole.Nov17.MollifiedCut
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.MollifiedCut by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/Mollify.lean@72813f35b (whole file)"
+    node: whole:Vendor.Whole.Nov17.Mollify
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.Mollify by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/ZeroSidePolar.lean@78f64cc30 (whole file)"
+    node: whole:Vendor.Whole.Nov17.ZeroSidePolar
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.ZeroSidePolar by lake build Vendor, hashed in statements.lock; no statement file per theorem"

@@ -3220,7 +3220,15 @@ import Vendor.Whole.Nov16.RicciHorth
 import Vendor.Whole.Nov16.StepThree
 import Vendor.Whole.Nov16.ThreeForm
 import Vendor.Whole.Nov16.Winding
+import Vendor.Whole.Nov17.CutOverlap
 import Vendor.Whole.Nov17.EisensteinIndex
+import Vendor.Whole.Nov17.KernelCut
+import Vendor.Whole.Nov17.KernelLimit
+import Vendor.Whole.Nov17.KernelTail
+import Vendor.Whole.Nov17.LocalisedLimit
+import Vendor.Whole.Nov17.MollifiedCut
+import Vendor.Whole.Nov17.Mollify
+import Vendor.Whole.Nov17.ZeroSidePolar
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite

@@ -158,7 +158,8 @@ door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+
 `LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 35 theorems,
 14 definitions, seven doors (this section and §7), `lake env lean` exit 0, every theorem within `[propext,
 Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 35 reports). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
-`weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Intake, not sealed. It is §5 over the
+`weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Sealed whole
+(`Vendor/Whole/Nov17/LocalisedLimit.lean`; the end of §8). It is §5 over the
 record's form `RH.Thesis.weilForm` (pole term included, every window of the level).
 
 Proved:
@@ -349,7 +350,7 @@ digits).
 2 definitions, no door, `lake env lean` exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
 (`ZeroSidePolar.out`, 20 lines). Imports the frozen `Def_RH_Connections_NullWindow`, `Def_RH_Thesis_Hadamard`, the
 sealed `Vendor.Whole.Nov05.EFBridge` and the frozen statements `xiZeros_summable_divisor_inv_sq`, `xiDivisor_nonneg`,
-`xi_zero_iff`. Intake, not sealed.
+`xi_zero_iff`. Sealed whole (`Vendor/Whole/Nov17/ZeroSidePolar.lean`; the end of this section).
 
 * `weilForm_eq_zeroSide` (moved here from `LocalisedLimit.lean`): the sealed formula for one window, in public names.
 * `isWindow_sub_fun`, `cosTransform_sub_fun`, `coshPart_add_fun`, `coshPart_sub_fun`, `sinhPart_add_fun`,
@@ -633,3 +634,30 @@ This is the door for the quantity the ladders measure (`2026-11-17_kernel_null_o
 up to the shape of the cut: the Lean cut is `RH.LevelThree.cutoff (X + 1) X`, a ramp of width 1 ending at the
 window's edge, which needs `(log x)/2 ≥ 1`; the measured cuts ramp over the outer quarter or half of the window.
 Its inputs are the ground states and the one bound; the bound is of RH's strength and is not proved.
+
+**Sealed** (Tom: "Yes, seal it"). One pass for the route:
+`/usr/bin/python3 scripts/seal_whole.py seal LocalisedLimit ZeroSidePolar KernelCut KernelLimit KernelTail Mollify
+MollifiedCut CutOverlap`. The eight files are the modules `Vendor/Whole/Nov17/<Stem>.lean`, unchanged but for their
+import lines; none was taken out. `RealAxisDoor.lean` is another route and stays in intake.
+
+* Before the seal: docstrings reviewed against the Lean (status words and step labels taken out of twelve; no
+  statement changed), no declared name already in the build, no word the forbidden scan reads.
+* `lake build Vendor`: passes. `scripts/whole_axioms.lean`: 138 whole-file modules, 2867 theorems, 0 outside
+  `[propext, Classical.choice, Quot.sound]`. `lake build`: completed (17571 jobs). `forbidden-scan`: clean.
+  `lock-check`: ok. `receipts-index`: no change.
+* `lake build FinalCheck`: fails, as it does until the root closes;
+  `'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`.
+* Not regenerated: `dag/ROUTES.md`, `dag/graph.jsonl`, the viewer (on request, once).
+
+Doors now in the build, and what each still needs:
+
+* `riemannHypothesis_of_cut_overlap`, `riemannHypothesis_of_kernel_overlap`: ground states at levels tending to
+  infinity (existence, with the weak eigen-equation) whose overlap with the cut kernel of `ξ` (straight, or
+  mollified) stays above one `δ > 0`.
+* `riemannHypothesis_of_overlap`, `_of_nearNull_overlap` and their rate versions: the same ground states and
+  windows that are nearly null against them with an overlap above the defect; for the mollified cuts the
+  near-nullity is `nearNull_mol_xiCut`.
+* `riemannHypothesis_of_lowerAt_tendsto`: lower bounds of the form tending to 0 at levels tending to infinity
+  (exactly RH, `riemannHypothesis_iff_lowerAt_tendsto`).
+* `riemannHypothesis_of_localised_limit`, `riemannHypothesis_of_localised_ground_states`: `WholeLineUniqueness`
+  (and `LocalisedCompactness`), which are definitions here and are not proved, and the localised ground states.
