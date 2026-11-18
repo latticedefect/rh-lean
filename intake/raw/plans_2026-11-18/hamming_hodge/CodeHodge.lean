@@ -1,6 +1,9 @@
 import Mathlib
 import Vendor.Nov01.ConnectWeil
 import Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core
+import Theorems.Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
+import Theorems.Thm_RH_Connections_allLevels_iff_rh
+import Theorems.Thm_RH_Stitch_TransferStep_widen_core_two
 
 /-!
 # The code-basis Hodge door
@@ -23,6 +26,12 @@ there, the form is nonnegative on the photon-free span of the cell.
   widening step at `n`.
 * `riemannHypothesis_of_code_cells`: such cells at every `n ≥ 2` give Mathlib's `RiemannHypothesis`, through the sealed
   `RH.Stitch.riemannHypothesis_of_widen_core`.
+* `widenCore_iff_code_cells`: the cube cells are a complete coordinate system for the widening step: it holds at `n`
+  iff every cube cell of level-`(n + 1)` windows is photon-free positive (a single window is a cell of the 0-cube).
+* `riemannHypothesis_iff_code_cells`: Mathlib's `RiemannHypothesis` iff every cube cell at every level `n ≥ 2` is
+  photon-free positive, through the sealed `widen_core_iff_riemannHypothesis` and `allLevels_iff_rh`.
+* `code_cells_two`: every cube cell of level-3 windows is photon-free positive at level 2 (the sealed
+  `widen_core_two`): the base of the cells needs no certificate.
 
 The open input is the cells themselves at every level: code-basis dominance after the payment, and density. On the
 widening step it is of the strength of RH.
@@ -208,6 +217,41 @@ theorem riemannHypothesis_of_code_cells (m : ℕ → ℕ → ℕ) (ψ : ∀ n k,
   RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ =>
     widenCore_of_code_cells (m n) (ψ n) (hψ n hn) (c n) (hdom n hn) (hdense n hn)
 
+/-- **The cube cells are complete for the widening step.** It holds at `n` iff every cell of level-`(n + 1)` windows
+indexed by a cube is photon-free positive; a single window is a cell of the 0-cube. -/
+theorem widenCore_iff_code_cells (n : ℕ) :
+    WidenCore n ↔ ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ), (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ := by
+  constructor
+  · intro hW m ψ hψ
+    refine (pfSpan_iff_pfMat_vendored hψ (archInt_all hψ) _).1 fun v hv => ?_
+    exact hW _ (isWindow_combo hψ v) hv
+  · intro hC g hg hM
+    have hψ : ∀ a : Cube 0, IsWindow ((n : ℝ) + 1) ((fun _ => g) a) := fun _ => hg
+    have hpf := (pfSpan_iff_pfMat_vendored hψ (archInt_all hψ) _).2 (hC 0 (fun _ => g) hψ)
+    have hc : combo (fun _ : Cube 0 => g) (fun _ => 1) = g := by
+      funext w; simp [combo]
+    have h1 := hpf (fun _ => 1) (by rw [hc]; exact hM)
+    rwa [hc] at h1
+
+/-- **Mathlib's Riemann Hypothesis iff every cube cell is photon-free positive** at every level `n ≥ 2`. -/
+theorem riemannHypothesis_iff_code_cells :
+    _root_.RiemannHypothesis ↔ ∀ n : ℕ, 2 ≤ n → ∀ (m : ℕ) (ψ : Cube m → ℝ → ℝ),
+      (∀ a, IsWindow ((n : ℝ) + 1) (ψ a)) → PFMat (n : ℝ) ψ := by
+  constructor
+  · intro hRH n hn
+    have hPF := RH.Connections.allLevels_iff_rh.2 hRH n hn
+    exact (widenCore_iff_code_cells n).1 (RH.ConnectLeeYang.widen_core_iff_riemannHypothesis.2 hRH n hn hPF)
+  · intro hC
+    exact RH.Stitch.riemannHypothesis_of_widen_core fun n hn _ => (widenCore_iff_code_cells n).2 (hC n hn)
+
+/-- **The base of the cells is proved**: every cube cell of level-3 windows is photon-free positive at level 2. -/
+theorem code_cells_two (m : ℕ) (ψ : Cube m → ℝ → ℝ) (hψ : ∀ a, IsWindow 3 (ψ a)) : PFMat 2 ψ := by
+  have hψ' : ∀ a, IsWindow (((2 : ℕ) : ℝ) + 1) (ψ a) := by
+    intro a; have h3 : (((2 : ℕ) : ℝ) + 1) = 3 := by norm_num
+    rw [h3]; exact hψ a
+  have h := (widenCore_iff_code_cells 2).1 (fun g hg hM => RH.Stitch.TransferStep.widen_core_two g hg hM) m ψ hψ'
+  simpa using h
+
 end RH.CodeHodge
 
 #print axioms RH.CodeHodge.quad_nonneg_of_dominant
@@ -216,3 +260,6 @@ end RH.CodeHodge
 #print axioms RH.CodeHodge.pfMat_of_codeDominant
 #print axioms RH.CodeHodge.widenCore_of_code_cells
 #print axioms RH.CodeHodge.riemannHypothesis_of_code_cells
+#print axioms RH.CodeHodge.widenCore_iff_code_cells
+#print axioms RH.CodeHodge.riemannHypothesis_iff_code_cells
+#print axioms RH.CodeHodge.code_cells_two

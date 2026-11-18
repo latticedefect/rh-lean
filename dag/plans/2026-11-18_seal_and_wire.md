@@ -119,6 +119,11 @@ says `no route`.
     - proved inside: the dominance lemma, character orthogonality (`K K = 2^m · 1`), and `PFMat` from code-basis
       dominance.
     - Open input: the cells (RH-strength). Its `dag/STATE.md` row and backlog row were added; not sealed.
+    - Wired to what the record has (11 theorems):
+      - `riemannHypothesis_iff_code_cells`: RH iff every cube cell at every level `n ≥ 2` is photon-free positive,
+        through the sealed `widenCore_iff_allSpans_all`, `widen_core_iff_riemannHypothesis` and `allLevels_iff_rh`;
+      - `code_cells_two`: the level-3 cells are proved, from the sealed `widen_core_two`;
+      - so the open input is the cells at `n ≥ 3`.
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.

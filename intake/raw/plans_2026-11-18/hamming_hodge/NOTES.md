@@ -273,5 +273,19 @@ What the quick tests say about it:
 So the attack point is a code-structured family dense enough to approximate broad windows, together with a dominance
 margin that survives there. Not sealed: Tom has not asked.
 
+**Wired to what the record has** (Tom: "can you fucking sreach what we have", "we should be wiring"). The indexes
+(`dag/routes.jsonl`, `dag/intake_graph.jsonl`) were searched for proved positivity at levels and on spans. Three more
+theorems, 11 in all, standard axioms:
+- `widenCore_iff_code_cells`: `WidenCore n` iff every cube cell of level-`(n + 1)` windows is `PFMat`. Forward,
+  through the sealed `pfSpan_iff_pfMat_vendored` and `isWindow_combo`; backward, a single window is a cell of the
+  0-cube. So the cells are a complete coordinate system, and density is not needed for this form.
+- `riemannHypothesis_iff_code_cells`: Mathlib's RH iff every cube cell at every level `n ≥ 2` is `PFMat`, with no
+  hypothesis. It goes through the sealed `widen_core_iff_riemannHypothesis` and `allLevels_iff_rh`.
+- `code_cells_two`: every cube cell of level-3 windows is `PFMat` at level 2, from the sealed `widen_core_two`. The
+  base needs no certificate.
+
+So the open input is the cells at every `n ≥ 3`. `pfMat_of_codeDominant` certifies any one cell from code-basis
+dominance. The quick tests say this certificate works on narrow cells and not on broad ones.
+
 Intake, not built, nothing sealed. No route for the scratch theorems (a no-go on the home); the door file's route is
 the widening step.
