@@ -1,4 +1,7 @@
 import Theorems.Thm_RH_Plans_DedekindGaussian_archKernelChi_sub_archKernel
+import Theorems.Thm_RH_Bet_integrableOn_sq_arch
+import Theorems.Thm_RH_OddPrimeTwo_integrableOn_sq_one
+import Theorems.Thm_RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
 import Definitions.Def_U63_DedekindGaussian
 import Mathlib
 
@@ -87,5 +90,44 @@ theorem flipFormChi_nonneg (g : ℝ → ℝ) : 0 ≤ flipFormChi g := by
   unfold flipFormChi
   refine mul_nonneg (by positivity) (setIntegral_nonneg measurableSet_Ioi fun τ _ => ?_)
   exact mul_nonneg (sq_nonneg _) (div_nonneg Real.pi_pos.le (Real.cosh_pos _).le)
+
+/-! ## The door: the `ℚ(i)` form covering its sheet correction -/
+
+/-- **The sheet excess at level `x`**: on every pole-free window of level `x`, the `ℚ(i)` form is at least its sheet
+correction, the flip form plus `log 4` times the mass plus twice the swap comb. On the proof path it is `PFLevel x`
+(`pfLevel_iff_sheetExcess`), read through the `ℚ(i)` form. -/
+def SheetExcess (x : ℝ) : Prop :=
+  ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+    flipFormChi g + Real.log 4 * ((1 / Real.pi) * ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2) + 2 * swapComb x g
+      ≤ weilFormK x g
+
+/-- The sheet identity on a window, with no integrability hypotheses: windows carry them (`RH.Bet.integrableOn_sq_arch`,
+`RH.OddPrimeTwo.integrableOn_sq_one`). -/
+theorem weilFormK_eq_sheets_of_window {x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow y g) :
+    weilFormK x g = 2 * weilForm x g - 2 * poleMoment g ^ 2 + flipFormChi g
+      + Real.log 4 * ((1 / Real.pi) * ∫ τ in Ioi (0 : ℝ), cosTransform g τ ^ 2) + 2 * swapComb x g := by
+  have h2 : IntegrableOn (fun τ => cosTransform g τ ^ 2) (Ioi 0) := by
+    simpa using RH.OddPrimeTwo.integrableOn_sq_one hg
+  exact weilFormK_eq_sheets x g (RH.Bet.integrableOn_sq_arch hg) h2
+
+/-- Photon-free positivity of `ζ` at level `x` is the sheet excess at level `x`: on a pole-free window the `ℚ(i)` form minus
+its sheet correction is twice `ζ`'s form. -/
+theorem pfLevel_iff_sheetExcess (x : ℝ) : RH.Thesis.Transfer.PFLevel x ↔ SheetExcess x := by
+  constructor
+  · intro h g hg hM
+    have hW := h g hg hM
+    rw [weilFormK_eq_sheets_of_window (x := x) hg, hM]
+    nlinarith
+  · intro h g hg hM
+    have hE := h g hg hM
+    rw [weilFormK_eq_sheets_of_window (x := x) hg, hM] at hE
+    nlinarith
+
+/-- **Door.** The sheet excess at every integer level `n ≥ 4` gives Mathlib's `RiemannHypothesis`, through
+`pfLevel_iff_sheetExcess` and the sealed `RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four`. On the proof path
+it is the live ladder read through the `ℚ(i)` form: the open input at each level is that the `L(·, χ₋₄)` sheet, the
+sign-reversed flip term, the conductor and the swapped primes, covers what `ζ`'s sheet would lack. -/
+theorem riemannHypothesis_of_sheetExcess (h : ∀ n : ℕ, 4 ≤ n → SheetExcess (n : ℝ)) : _root_.RiemannHypothesis :=
+  RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four fun n hn => (pfLevel_iff_sheetExcess n).2 (h n hn)
 
 end RH.Connect.SheetIdentity

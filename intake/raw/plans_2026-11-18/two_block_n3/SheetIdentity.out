@@ -3,3 +3,6 @@
 'RH.Connect.SheetIdentity.weilFormChi_eq_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.SheetIdentity.weilFormK_eq_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.SheetIdentity.flipFormChi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.SheetIdentity.weilFormK_eq_sheets_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.SheetIdentity.pfLevel_iff_sheetExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.SheetIdentity.riemannHypothesis_of_sheetExcess' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -390,8 +390,17 @@ theorem on `[propext, Classical.choice, Quot.sound]`):
 - `weilFormK_eq_sheets`: `weilFormK = 2 weilForm − 2M₀² + flipFormChi + log 4·(1/π)∫ĝ² + 2 swapComb`.
 - `flipFormChi_nonneg`.
 
-No door: these are identities on the `ℚ(i)` route's form (`RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_four`), and no
-statement applies them to a level yet.
+**The door** (Tom: "write the door that applies the sheet identity"; same file, now 8 theorems, all on standard axioms):
+- `weilFormK_eq_sheets_of_window`: the identity on any window, with no hypotheses, since windows carry the integrability
+  (the sealed `RH.Bet.integrableOn_sq_arch` and `RH.OddPrimeTwo.integrableOn_sq_one`).
+- `SheetExcess x`: on every pole-free window of level `x`, `flipFormChi g + log 4·(1/π)∫ĝ² + 2 swapComb x g ≤ weilFormK x g`.
+- `pfLevel_iff_sheetExcess`: `PFLevel x ↔ SheetExcess x`, because on a pole-free window the `ℚ(i)` form minus its sheet
+  correction is `2 weilForm`.
+- **`riemannHypothesis_of_sheetExcess`**: `SheetExcess n` at every integer `n ≥ 4` gives Mathlib's `RiemannHypothesis`,
+  onto the sealed `RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four`.
+Open input: `SheetExcess n` for `n ≥ 4`. It is `PFLevel n` exactly, so RH-strength; it is the live ladder read through the
+`ℚ(i)` form, where the `L(·, χ₋₄)` sheet (the flip term with its sign reversed, the conductor, the swapped primes) has to
+cover what ζ's sheet would lack.
 
 Reading: the two sheets are one form. They differ by a positive flip term, the conductor, and the primes the swap moves.
 The Dedekind ladder's room is that difference. ζ alone is the sheet with the flip term subtracted and no conductor.
