@@ -1,0 +1,7 @@
+'RH.Connections.NullWindow.weilBInf_heckeW_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.weilBInf_heckeW_xiCut_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.Connections.NullWindow.kernel_hecke_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connections.NullWindow.heckeW_kernelTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean $S/HeckeKernelQuick.lean  2.06s user 2.66s system 84% cpu 5.570 total

@@ -661,3 +661,38 @@ Doors now in the build, and what each still needs:
   (exactly RH, `riemannHypothesis_iff_lowerAt_tendsto`).
 * `riemannHypothesis_of_localised_limit`, `riemannHypothesis_of_localised_ground_states`: `WholeLineUniqueness`
   (and `LocalisedCompactness`), which are definitions here and are not proved, and the localised ground states.
+
+## 9. The dilation operator on the kernel: a quick test (Tom: "like we've tied the dilation and all this stuff together does it not sit toether in lean")
+
+Scratch, not a result of the record: `scratch/HeckeKernelQuick.lean` (+ `.out`), compiled with `lake env lean` against
+the built modules; four theorems, each within `[propext, Classical.choice, Quot.sound]`. Nothing sealed, no door.
+
+Record searched first (by the idea: dilation / Hecke operator on windows / prime translation; photon / pole /
+Eisenstein line; ghost / negative direction): `Definitions/Def_RH_NaturalHodge.lean` (`heckeW`), the frozen
+`isWindow_heckeW`, `poleMoment_heckeW`, `cosTransform_heckeW`, `cosTransform_heckeW_eisenstein`;
+`Vendor/Whole/Nov03/FillM3M7.lean` (`weilBilin_heckeW_symm`, `weilForm_heckeW_le_of_RH`, `RamanujanBound`);
+`hodge_count/` (`farGhost`, `riemannHypothesis_iff_noNegPlane`); `hecke_reality/`; `lock_doubling/` §2d;
+`leech_lock/` (first 75 lines); the commit notes of `soft_lower/` and `modular_bootstrap/TemperatureLink.lean`.
+Not read: the new files of `ym_gap_newer/`, the rest of `leech_lock/`, `soft_lower/SoftLower.lean` beyond its
+statements, `dag/ROUTES.md`.
+
+What Lean now says, composing sealed statements only:
+
+* `weilBInf_heckeW_symm`: on windows the whole-line form is symmetric under `heckeW p`
+  (`weilBInf_eq_weilB`, `weilB_eq_weilBilin`, the sealed `weilBilin_heckeW_symm`).
+* `weilBInf_heckeW_xiCut_tendsto_zero`: the Hecke image of the cut kernel is null in the limit against every
+  window (the symmetry, then `weilBInf_xiCut_tendsto_zero` on the window `heckeW p h`).
+* `kernel_hecke_eigen`: in the pole-free form `weilBInf − 2 M₀ M₀`, the Hecke image of the cut kernel and `p + 1`
+  times the cut kernel pair equally with every window, in the limit. The eigenvalue is the pole's
+  (`poleMoment_heckeW`). The finite side's sealed statement of the same shape is `RH.BrandtTower.ip_mulVec_photon`:
+  `ip v (T n *ᵥ photon) = σ(n) · ip v photon`.
+* `heckeW_kernelTransform`: `∫ (heckeW p Φ)(u) e^{zu} du = (p^s + p^(1−s)) ξ(s)`, `s = ½ + z`: the multiplier is
+  the Hecke value whose reality at the zeros is `hecke_reality`'s statement of RH (on the sealed `tree_real_iff`).
+
+Read together with `hodge_count` (the kernel is the negative direction of the pole-free form): on the window side
+the one negative direction is the kernel of `ξ` and the dilation acts on it by `p + 1`; on the finite side
+(sealed) the one negative direction is the photon and the Hecke operator acts on it by `σ(n)`. The bound on the
+rest is sealed there (`RH.BrandtTower.pairing_bound_prime`); on windows it is `RamanujanBound`, which the record has
+only from RH (`ramanujanBound_of_rh`). No Lean statement
+carries the count "at most one negative direction" from the finite side to the window form; that is the record's
+named missing link (STATE, "Tower limit" and "Hodge index, the count"), and this test does not supply it.
