@@ -155,9 +155,9 @@ door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+
 
 ## 6. The chain in Lean (`LocalisedLimit.lean`; Tom: "Yes, try it")
 
-`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 26 theorems,
+`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 35 theorems,
 14 definitions, seven doors (this section and §7), `lake env lean` exit 0, every theorem within `[propext,
-Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 26 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
+Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 35 reports). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
 `weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Intake, not sealed. It is §5 over the
 record's form `RH.Thesis.weilForm` (pole term included, every window of the level).
 
@@ -309,6 +309,15 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
   `RH.ConnectWeil.weilForm_combo_all` (the form on finite combinations of windows, which gives the polarisation).
 * Not public: the summability of the off-line part (`zeroSum_summable` is private in the sealed file). Re-derived in
   step 1 below (`offLineSummable_window`).
+* Riemann's formula for the kernel, proved and sealed since unit 26 (found on the step-2 pass; an earlier version of
+  this section called it "the longest step; not started" and "several sessions of work", which was wrong: the record
+  had not been searched for the kernel before the route was written). `RH.Thesis.Polya.Phi` is the same series (from
+  `n = 0`, without the factor 2, with `u` in place of `|u|`); `RH.Thesis.Polya.H_zero`:
+  `∫_{u>0} Phi(u) cos(zu) du = ¼ ξ(½ + iz)` for every complex `z`; `RH.Thesis.Polya.HZero.polya_even`:
+  `Phi(−u) = Phi(u)`; in `Vendor/Nov01/Polya.lean` the public `Phi_bound`, `Phi_measurable`,
+  `integrableOn_gauss_dexp`. Also on the record, not used yet: `RH.Hardy.PhiC`, `PhiC_eq_Phi`, `analyticOnNhd_PhiC`
+  (`Phi` is the restriction to the line of a function analytic on `|Im w| < π/4`),
+  `RH.Hammer.JensenClosed.RH.Jensen.hasDerivAt_Phi`, `integrableOn_pow_mul_Phi`.
 
 **Proved in the first pass** (`LocalisedLimit.lean`, last section):
 
@@ -316,17 +325,15 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
 * `xiKernel_even`; `xiKernelTerm_abs_le`, `xiKernelTerm_summable`: the series converges at every `u`.
 * `xiKernelConst`, `xiKernelConst_summable`, `xiKernelTerm_abs_le_decay`, `xiKernel_abs_le`: the kernel decays doubly
   exponentially, `|Φ(u)| ≤ 2 (2π² e^{9|u|/2} + 3π e^{5|u|/2}) e^{−π e^{2|u|}} · Σ_n (n+1)⁴ e^{−πn}`.
-* Stated, not proved: `KernelTransform` (`∫ Φ(u) e^{zu} du = ξ(½ + z)`), `KernelNull`.
+* Stated: `KernelTransform` (`∫ Φ(u) e^{zu} du = ξ(½ + z)`; proved in step 2 below), `KernelNull` (not proved).
 
 **The route, by hand, and what each step still needs:**
 
 1. *Polarise the sealed formula.* For windows `g`, `h` of a level: `B_x(g, h) = Σ m_ρ ĝ(γ) ĥ(γ)` on the line plus
    `Σ m_ρ (A_g A_h − B_g B_h)` off it. **Proved** (`ZeroSidePolar.lean`, below), with no hypothesis beyond `1 < x` and
    the two windows.
-2. *The kernel.* Decay: done. Then continuity and integrability of `Φ e^{c|u|}` for every `c` (from the decay, with
-   measurability of the series), and `KernelTransform`. The last is Riemann's formula: from Mathlib's completed zeta as
-   a Mellin transform of the theta kernel, through `ξ = ½ (1 + s(s − 1) Λ₀(s))` and two integrations by parts. The
-   longest step; not started.
+2. *The kernel.* Decay, integrability against every exponential, and `KernelTransform`. **Proved**
+   (`LocalisedLimit.lean`, below), from the sealed `RH.Thesis.Polya.H_zero`.
 3. *Cut the kernel.* `Φ_X = Φ · (smooth cutoff)` is a window (Mathlib's `Real.smoothTransition` gives the cutoff). At
    each zero the parts of `Φ_X` tend to those of `Φ`, which vanish by step 2; with a bound uniform in `X` and the decay
    of `h`'s parts, the zero side of `B(Φ_X, h)` tends to 0.
@@ -335,8 +342,7 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
 5. *Conclude* `KernelNull`; then `NearNull` for the cut with an explicit `ε`, which asks the pairing of the tail
    against `L²` functions and not only windows.
 
-Step 1 is proved. Nothing in steps 2 to 5 is proved beyond what is listed above, and step 2's formula is several
-sessions of work on its own. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
+Steps 1 and 2 are proved. Nothing in steps 3 to 5 is proved. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
 digits).
 
 **Step 1, proved** (`ZeroSidePolar.lean`; Tom: "Yes, continue"). Namespace `RH.Connections.NullWindow`, 20 theorems,
@@ -367,3 +373,22 @@ What step 1 does not give: anything for a pair in which one function is not a wi
 that is steps 3 and 4), and no bound on `K` in `parts_decay` in terms of the window (step 3 needs it uniform in the
 cut `X`, for `Φ_X`).
 
+**Step 2, proved** (`LocalisedLimit.lean`, the kernel section; Tom: "Yes, start step 2"). Nine theorems, standard
+axioms; the file imports in addition the frozen `Thm_RH_Thesis_Polya_H_zero`, `Thm_RH_Thesis_Polya_HZero_polya_even`
+and the vendored `Vendor.Nov01.Polya`.
+
+* `xiKernel_eq_two_mul_Phi_abs`, `xiKernel_eq_two_mul_Phi`: `Φ(u) = 2 Phi(|u|) = 2 Phi(u)`, `Phi` the record's
+  `RH.Thesis.Polya.Phi` (the second by the sealed `polya_even`). `xiKernel_measurable`.
+* `xiKernel_abs_le_dexp` (`|Φ(u)| ≤ C e^{9|u|/2 − π e^{2|u|}}` on the line, from the vendored `Phi_bound`),
+  `integrable_dexp_abs` (`e^{L|u| − π e^{2|u|}}` is integrable on the line for every `L`),
+  `xiKernel_integrable_mul_exp_abs` (`Φ(u) e^{c|u|}` is integrable for every real `c`), `xiKernel_integrable_cexp`
+  (`Φ(u) e^{zu}` is integrable for every complex `z`).
+* `kernelTransform : KernelTransform`: `∫ Φ(u) e^{zu} du = ξ(½ + z)` for every complex `z`. The integral over the
+  line is the sum of the two half-lines; by evenness that is `4 ∫_{u>0} Phi(u) cos(−izu) du`, which is the sealed
+  `H_zero` at `−iz`.
+* `kernelTransform_eq_zero`: `∫ Φ(u) e^{(ρ − ½)u} du = 0` at every zero `ρ` of `ξ`.
+
+What step 2 does not give: the smoothness of `Φ`, which step 3 needs for the cut `Φ · (cutoff)` to be a window
+(`IsWindow` asks `C^∞`). The record has it in another form, not applied here: `Phi` is the restriction of the
+analytic `RH.Hardy.PhiC` (`PhiC_eq_Phi`, `analyticOnNhd_PhiC`). Continuity of `Φ` is not proved separately;
+the transform needs only measurability.

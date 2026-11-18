@@ -18,6 +18,9 @@ import Theorems.Thm_RH_Thesis_Transfer_weilForm_eq_of_le
 import Theorems.Thm_RH_Connections_allLevels_iff_rh
 import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Connections_thesisRH_iff_rh
+import Theorems.Thm_RH_Thesis_Polya_H_zero
+import Theorems.Thm_RH_Thesis_Polya_HZero_polya_even
+import Vendor.Nov01.Polya
 
 namespace RH.Connections.NullWindow
 
@@ -353,12 +356,14 @@ theorem riemannHypothesis_of_nearNull_overlap_rate (x : ℕ → ℝ) (hx : Tends
   obtain ⟨_, hL, hev, hsupp, hunit, _⟩ := hgs k
   exact div_le_div_of_nonneg_right (hnn k (θ k) hL hev hsupp hunit) (hδ k).le
 
-/-! ### The kernel of `ξ` (start)
+/-! ### The kernel of `ξ`
 
 Riemann's kernel `Φ`, with `ξ(½ + z) = ∫ Φ(u) e^{zu} du`. By hand it is a null vector of the whole-line form
-(`NOTES.md` §7, §8); the receipt `2026-11-17_kernel_null_overlap` measures that to 35 digits. This section defines it,
-proves its first properties and states the two targets. The sealed explicit formula on windows, restated and
-polarised, is in `ZeroSidePolar.lean`. -/
+(`NOTES.md` §7, §8); the receipt `2026-11-17_kernel_null_overlap` measures that to 35 digits. This section defines it
+as a series, proves its convergence and decay, identifies it with twice the record's Pólya kernel
+`RH.Thesis.Polya.Phi`, and from the sealed `RH.Thesis.Polya.H_zero` proves its transform (`kernelTransform`). The
+nullity (`KernelNull`) is stated. The sealed explicit formula on windows, restated and polarised, is in
+`ZeroSidePolar.lean`. -/
 
 /-- The term of index `n + 1` of Riemann's kernel:
 `2 (2π²(n+1)⁴ e^{9|u|/2} − 3π(n+1)² e^{5|u|/2}) e^{−π(n+1)² e^{2|u|}}`. -/
@@ -503,15 +508,164 @@ theorem xiKernel_abs_le (u : ℝ) :
   rw [Real.norm_eq_abs, tsum_mul_left] at h
   exact h
 
-/-- **Target, stated.** The transform of the kernel is `ξ`: `∫ Φ(u) e^{zu} du = ξ(½ + z)` for every complex `z`
-(Riemann). Not proved here. -/
+/-- The transform of the kernel is `ξ`: `∫ Φ(u) e^{zu} du = ξ(½ + z)` for every complex `z` (Riemann). On the route:
+it makes the kernel's transform vanish at every zero of `ξ`, which is why the kernel pairs to zero with windows. -/
 def KernelTransform : Prop :=
   ∀ z : ℂ, ∫ u : ℝ, (xiKernel u : ℂ) * Complex.exp (z * (u : ℂ)) = RH.Thesis.Xi.xi (1 / 2 + z)
 
-/-- **Target, stated.** The kernel of `ξ` is a null vector of the whole-line form: `B_∞(Φ, h) = 0` for every window
-`h` of every level. Not proved here. -/
+/-- The kernel of `ξ` is a null vector of the whole-line form: `B_∞(Φ, h) = 0` for every window `h` of every level. On
+the route: the statement behind the nearly null windows of the overlap doors. -/
 def KernelNull : Prop :=
   ∀ (y : ℝ) (h : ℝ → ℝ), 1 < y → IsWindow y h → weilBInf xiKernel h = 0
+
+/-! ### The kernel is the record's Pólya kernel; its transform -/
+
+/-- The kernel is twice the record's Pólya kernel at `|u|`. On the route: it carries the sealed results on
+`RH.Thesis.Polya.Phi` to the kernel. -/
+theorem xiKernel_eq_two_mul_Phi_abs (u : ℝ) : xiKernel u = 2 * RH.Thesis.Polya.Phi |u| := by
+  set P : ℕ → ℝ := fun n => (2 * Real.pi ^ 2 * (n : ℝ) ^ 4 * Real.exp (9 * |u| / 2)
+      - 3 * Real.pi * (n : ℝ) ^ 2 * Real.exp (5 * |u| / 2))
+        * Real.exp (-(Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * |u|))) with hP
+  have hterm : ∀ n : ℕ, xiKernelTerm n u = 2 * P (n + 1) := fun n => by
+    simp only [hP, xiKernelTerm]
+    push_cast
+    ring
+  have hs1 : Summable fun n : ℕ => P (n + 1) := by
+    have h := (xiKernelTerm_summable u).mul_left (1 / 2)
+    refine h.congr fun n => ?_
+    rw [hterm]; ring
+  have hs : Summable P := (summable_nat_add_iff 1).mp hs1
+  have h0 : P 0 = 0 := by simp [hP]
+  have hPhi : RH.Thesis.Polya.Phi |u| = ∑' n : ℕ, P n := rfl
+  rw [hPhi, hs.tsum_eq_zero_add, h0, zero_add, ← tsum_mul_left]
+  show (∑' n : ℕ, xiKernelTerm n u) = _
+  exact tsum_congr hterm
+
+/-- The kernel is twice the record's Pólya kernel, by the sealed evenness of the latter. -/
+theorem xiKernel_eq_two_mul_Phi (u : ℝ) : xiKernel u = 2 * RH.Thesis.Polya.Phi u := by
+  rw [xiKernel_eq_two_mul_Phi_abs]
+  rcases abs_choice u with h | h
+  · rw [h]
+  · rw [h, RH.Thesis.Polya.HZero.polya_even]
+
+theorem xiKernel_measurable : Measurable xiKernel := by
+  have h : xiKernel = fun u => 2 * RH.Thesis.Polya.Phi u := funext xiKernel_eq_two_mul_Phi
+  rw [h]
+  exact RH.Thesis.Polya.Phi_measurable.const_mul 2
+
+/-- A bound for the kernel on the whole line: `|Φ(u)| ≤ C e^{9|u|/2 − π e^{2|u|}}`. -/
+theorem xiKernel_abs_le_dexp : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ,
+    |xiKernel u| ≤ C * Real.exp (9 / 2 * |u| - Real.pi * Real.exp (2 * |u|)) := by
+  obtain ⟨C, hC0, hC⟩ := RH.Thesis.Polya.Phi_bound
+  refine ⟨2 * C, by positivity, fun u => ?_⟩
+  rw [xiKernel_eq_two_mul_Phi_abs, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), mul_assoc]
+  have h := hC |u| (abs_nonneg u)
+  have e : (9 : ℝ) / 2 * |u| = 9 * |u| / 2 := by ring
+  rw [e]
+  linarith
+
+/-- `e^{L|u| − π e^{2|u|}}` is integrable on the line, for every `L`. -/
+theorem integrable_dexp_abs (L : ℝ) :
+    Integrable fun u : ℝ => Real.exp (L * |u| - Real.pi * Real.exp (2 * |u|)) := by
+  have h0 : IntegrableOn (fun u : ℝ => Real.exp (L * |u| - Real.pi * Real.exp (2 * |u|))) (Ioi 0) := by
+    refine (RH.Thesis.Polya.integrableOn_gauss_dexp 0 L).congr_fun (fun u hu => ?_) measurableSet_Ioi
+    have hu' : |u| = u := abs_of_pos hu
+    show Real.exp (0 * u ^ 2 + L * u - Real.pi * Real.exp (2 * u))
+      = Real.exp (L * |u| - Real.pi * Real.exp (2 * |u|))
+    rw [hu']; congr 1; ring
+  have h1 : IntegrableOn (fun u : ℝ => Real.exp (L * |u| - Real.pi * Real.exp (2 * |u|))) (Iic 0) := by
+    rw [← Measure.map_neg_eq_self (volume : Measure ℝ)]
+    let m : MeasurableEmbedding fun x : ℝ => -x := (Homeomorph.neg ℝ).measurableEmbedding
+    rw [m.integrableOn_map_iff]
+    simp_rw [Function.comp_def, abs_neg, neg_preimage, neg_Iic, neg_zero]
+    exact Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi h0
+  have h := h1.union h0
+  rwa [Iic_union_Ioi, integrableOn_univ] at h
+
+/-- The kernel against `e^{c|u|}` is integrable, for every real `c`. -/
+theorem xiKernel_integrable_mul_exp_abs (c : ℝ) :
+    Integrable fun u : ℝ => xiKernel u * Real.exp (c * |u|) := by
+  obtain ⟨C, hC0, hC⟩ := xiKernel_abs_le_dexp
+  refine Integrable.mono' ((integrable_dexp_abs (9 / 2 + c)).const_mul C) ?_ ?_
+  · exact (xiKernel_measurable.mul
+      (by fun_prop : Continuous fun u : ℝ => Real.exp (c * |u|)).measurable).aestronglyMeasurable
+  · refine Eventually.of_forall fun u => ?_
+    rw [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _)]
+    calc |xiKernel u| * Real.exp (c * |u|)
+        ≤ (C * Real.exp (9 / 2 * |u| - Real.pi * Real.exp (2 * |u|))) * Real.exp (c * |u|) :=
+          mul_le_mul_of_nonneg_right (hC u) (Real.exp_pos _).le
+      _ = C * Real.exp ((9 / 2 + c) * |u| - Real.pi * Real.exp (2 * |u|)) := by
+          rw [mul_assoc, ← Real.exp_add]; congr 2; ring
+
+/-- The kernel against `e^{zu}` is integrable, for every complex `z`. -/
+theorem xiKernel_integrable_cexp (z : ℂ) :
+    Integrable fun u : ℝ => (xiKernel u : ℂ) * Complex.exp (z * (u : ℂ)) := by
+  obtain ⟨C, hC0, hC⟩ := xiKernel_abs_le_dexp
+  refine Integrable.mono' ((integrable_dexp_abs (9 / 2 + ‖z‖)).const_mul C) ?_ ?_
+  · have hm := xiKernel_measurable
+    exact (by fun_prop :
+      Measurable fun u : ℝ => (xiKernel u : ℂ) * Complex.exp (z * (u : ℂ))).aestronglyMeasurable
+  · refine Eventually.of_forall fun u => ?_
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, Complex.norm_exp]
+    have h1 : (z * (u : ℂ)).re ≤ ‖z‖ * |u| := by
+      calc (z * (u : ℂ)).re ≤ ‖z * (u : ℂ)‖ := Complex.re_le_norm _
+        _ = ‖z‖ * |u| := by rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    calc |xiKernel u| * Real.exp ((z * (u : ℂ)).re)
+        ≤ (C * Real.exp (9 / 2 * |u| - Real.pi * Real.exp (2 * |u|))) * Real.exp (‖z‖ * |u|) :=
+          mul_le_mul (hC u) (Real.exp_le_exp.mpr h1) (Real.exp_pos _).le
+            (mul_nonneg hC0 (Real.exp_pos _).le)
+      _ = C * Real.exp ((9 / 2 + ‖z‖) * |u| - Real.pi * Real.exp (2 * |u|)) := by
+          rw [mul_assoc, ← Real.exp_add]; congr 2; ring
+
+/-- **Riemann's formula for the kernel.** `∫ Φ(u) e^{zu} du = ξ(½ + z)` for every complex `z`: the two half-lines
+of the integral are the sealed cosine transform `RH.Thesis.Polya.H_zero` at `−iz`. On the route: the kernel's
+transform vanishes at the zeros of `ξ`. -/
+theorem kernelTransform : KernelTransform := by
+  intro z
+  set f : ℝ → ℂ := fun u => (xiKernel u : ℂ) * Complex.exp (z * (u : ℂ)) with hf
+  have hint : Integrable f := xiKernel_integrable_cexp z
+  have hsplit : ∫ u, f u = (∫ u in Iic (0 : ℝ), f u) + ∫ u in Ioi (0 : ℝ), f u :=
+    (intervalIntegral.integral_Iic_add_Ioi hint.integrableOn hint.integrableOn).symm
+  have hneg : ∫ u in Iic (0 : ℝ), f u = ∫ u in Ioi (0 : ℝ), f (-u) := by
+    have h := integral_comp_neg_Ioi (0 : ℝ) f
+    rw [neg_zero] at h
+    exact h.symm
+  have hintneg : IntegrableOn (fun u => f (-u)) (Ioi 0) := hint.comp_neg.integrableOn
+  have hpt : ∀ u : ℝ, f (-u) + f u =
+      4 * (((Real.exp (0 * u ^ 2) * RH.Thesis.Polya.Phi u : ℝ) : ℂ)
+        * Complex.cos (-Complex.I * z * (u : ℂ))) := by
+    intro u
+    have e1 : -Complex.I * z * (u : ℂ) * Complex.I = z * (u : ℂ) := by
+      linear_combination (-(z * (u : ℂ))) * Complex.I_sq
+    have e2 : -(-Complex.I * z * (u : ℂ)) * Complex.I = -(z * (u : ℂ)) := by
+      linear_combination (z * (u : ℂ)) * Complex.I_sq
+    have e3 : z * ((-u : ℝ) : ℂ) = -(z * (u : ℂ)) := by push_cast; ring
+    simp only [hf]
+    rw [xiKernel_even u, xiKernel_eq_two_mul_Phi u, Complex.cos, e1, e2, e3]
+    simp only [zero_mul, Real.exp_zero, one_mul]
+    push_cast
+    ring
+  have hH := RH.Thesis.Polya.H_zero (-Complex.I * z)
+  have hx : RH.Thesis.Polya.xiLine (-Complex.I * z) = RH.Thesis.Xi.xi (1 / 2 + z) := by
+    have e : -Complex.I * z * Complex.I = z := by linear_combination (-z) * Complex.I_sq
+    unfold RH.Thesis.Polya.xiLine
+    rw [e]
+  have hHdef : RH.Thesis.Polya.H 0 (-Complex.I * z) = ∫ u in Ioi (0 : ℝ),
+      ((Real.exp (0 * u ^ 2) * RH.Thesis.Polya.Phi u : ℝ) : ℂ)
+        * Complex.cos (-Complex.I * z * (u : ℂ)) := rfl
+  rw [hsplit, hneg, ← integral_add hintneg hint.integrableOn]
+  simp_rw [hpt]
+  rw [integral_const_mul, ← hHdef, hH, hx]
+  ring
+
+/-- The kernel's transform vanishes at every zero of `ξ`: `∫ Φ(u) e^{(ρ − ½)u} du = 0` when `ξ(ρ) = 0`. On the
+route: the zero side of the explicit formula for the kernel is zero term by term. -/
+theorem kernelTransform_eq_zero {ρ : ℂ} (hρ : RH.Thesis.Xi.xi ρ = 0) :
+    ∫ u : ℝ, (xiKernel u : ℂ) * Complex.exp ((ρ - 1 / 2) * (u : ℂ)) = 0 := by
+  have h := kernelTransform (ρ - 1 / 2)
+  have e : (1 : ℂ) / 2 + (ρ - 1 / 2) = ρ := by ring
+  rw [e, hρ] at h
+  exact h
 
 end RH.Connections.NullWindow
 
@@ -541,3 +695,12 @@ end RH.Connections.NullWindow
 #print axioms RH.Connections.NullWindow.xiKernelConst_summable
 #print axioms RH.Connections.NullWindow.xiKernelTerm_abs_le_decay
 #print axioms RH.Connections.NullWindow.xiKernel_abs_le
+#print axioms RH.Connections.NullWindow.xiKernel_eq_two_mul_Phi_abs
+#print axioms RH.Connections.NullWindow.xiKernel_eq_two_mul_Phi
+#print axioms RH.Connections.NullWindow.xiKernel_measurable
+#print axioms RH.Connections.NullWindow.xiKernel_abs_le_dexp
+#print axioms RH.Connections.NullWindow.integrable_dexp_abs
+#print axioms RH.Connections.NullWindow.xiKernel_integrable_mul_exp_abs
+#print axioms RH.Connections.NullWindow.xiKernel_integrable_cexp
+#print axioms RH.Connections.NullWindow.kernelTransform
+#print axioms RH.Connections.NullWindow.kernelTransform_eq_zero
