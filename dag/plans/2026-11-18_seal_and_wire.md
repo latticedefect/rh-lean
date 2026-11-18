@@ -84,6 +84,12 @@ says `no route`.
     already sits.
   - The open input is then the map `U` from windows to codewords with `weilForm = −B(U g, U g)`. Linear maps of this
     kind were measured negative: `2026-11-14_linear_gram`, `2026-10-29_fricke_parity_v2`.
+  - Quick test, the map through the code (`hamming_hodge/scratch/code_map.py`, level 4, 8-mode cell, photon as the
+    parity digit). The Weil form is not a pole-paid sum of squares of the code's forms:
+    - codeword forms: residual 0.477, no better than random four-sets (87 % fit as well);
+    - the 120 roots of the code's `E₈`: residual 0.073, better than random vectors, but the wrong-arithmetic control
+      (prime weights × 1.01) fits as well.
+    - A first run had a Gram–Schmidt error (a data axis was the photon); it was corrected before any reading.
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.

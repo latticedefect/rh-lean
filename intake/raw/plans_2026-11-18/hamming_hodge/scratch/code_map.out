@@ -1,0 +1,16 @@
+# code_map quick test, level x = 4, J = 80, dps 100, primes [2, 3]
+cell matrix (photon on axis 0): eigenvalues [-2.8347e+00  3.2296e-06  4.6392e-03  6.2231e-01  1.3545e+00  1.7642e+00
+  2.1375e+00  2.9999e+00]
+photon-free 7x7 block eigenvalues [3.2296e-06 4.6374e-03 6.1710e-01 1.3536e+00 1.7541e+00 2.1353e+00
+ 2.9945e+00]
+code, canonical order (modes 0..6 on axes 1..7): residual 4.7678e-01
+code, best of 5040 orderings: residual 4.7678e-01 at (0, 1, 2, 3, 4, 5, 6, 7); distinct values over orderings: 30
+  smallest five: ['4.7678e-01', '4.7794e-01', '4.8110e-01', '4.8194e-01', '4.8237e-01']; largest: 5.0619e-01
+  weights at the best ordering (15 words, payment +, payment -): [0.425 0.216 0.316 0.138 0.055 0.18  0.024 0.    0.043 0.    0.    0.059
+ 0.    0.    0.    0.    2.912]
+(1) random families x 60, best of 5040 each: min 4.5372e-01, median 4.6445e-01, fraction <= code 0.867
+(2) same spectrum, random coordinates x 60, code family: min 6.2887e-01, median 8.3212e-01, fraction <= code 0.000
+(3) control matrix (comb 101/100, photon-free min -0.0041328677695326205821): code best residual 4.7721e-01; cell eigenvalues [-2.8422e+00 -2.8561e-03  3.1102e-03  6.1858e-01  1.3544e+00  1.7727e+00
+  2.1407e+00  3.0001e+00]
+(4) E8 roots up to sign as forms (120): residual 7.2590e-02; control matrix 7.3413e-02
+    random 120 vectors of norm sqrt 2 x 60: min 6.9261e-02, median 1.5240e-01, fraction <= roots 0.017

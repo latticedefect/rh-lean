@@ -48,4 +48,42 @@ On the YM side the matching open input is `ym_gap/YMGap/HodgeIndex.lean`'s `Fami
 `P(u) + c·φ(u)² = Σ aₖ lₖ(u)²`. That file's notes say "no sum of squares is exhibited". The code's parity checks as
 the `lₖ` are not tested; that is the ym_gap sessions' work, outside this repository.
 
+## Quick test: the map through the code (`scratch/code_map.py`, `scratch/code_map.out`; Tom: "Yes, try the map")
+
+**The map.** A level-4 window goes to `x ∈ ℝ⁸`, with no free coefficient:
+- axis 0 is its photon coordinate `⟨ĉ, u⟩`, the code's parity digit;
+- axes 1–7 are the first seven photon-free even Legendre modes, the data.
+
+**The data.** The level-4 matrices of `plans_2026-11-18/two_block_n3/scratch/mats80_dps100.json`: the pole-free Weil
+form `A = Ar + Pr`, primes 2 and 3, `J = 80`, `dps = 100`, and its pole vector `c`.
+
+**The question.** It is ym_gap's pole-paid form, `GapCertificate.PolePaid`: is `A` on this cell a nonnegative
+combination of squares of the code's forms, plus a multiple of `x₀²` of either sign (the payment)? The measure is the
+relative Frobenius residual of the nonnegative least-squares fit. Floats, a quick test, not a receipt.
+
+**A mistake corrected before any reading.** The first run built the cell by one-pass Gram–Schmidt, which lost
+orthogonality: its seventh data axis had `c · z = −0.9988`, so it was the photon itself, and its "photon-free" block
+had eigenvalue `−2.82`. The cell is now Householder QR, with the orthogonality asserted. In the corrected cell the
+photon-free block's eigenvalues run from `3.2e−6` to `2.99`. Every number below is from the corrected run.
+
+| forms `lₖ` | residual | control |
+|---|---|---|
+| the 15 codeword forms `Σ_{i∈w} xᵢ` of RM(1,3), best of the 5040 orderings of the data axes (30 values; the canonical order is the best) | **0.477** | 87 % of 60 random families of 14 four-sets and the full set, best ordering each, fit at least as well (median 0.464); the same spectrum in random coordinates fits worse (0.63–0.83) |
+| the same, on the control matrix (prime weights × 1.01, photon-free minimum `−4.1e−3`) | 0.4772 | — |
+| the 120 roots up to sign of the code's `E₈` (Construction A: `√2 eᵢ` and `(±1 on a weight-4 word)/√2`) | **0.0726** | 1 of 60 random sets of 120 vectors of norm `√2` fits as well (median 0.152); the control matrix fits as well, 0.0734 |
+
+**Reading, as measured.**
+- Neither family gives the certificate: the residual is not 0.
+- The codeword forms are no better than random four-sets.
+- The roots fit better than random vectors, but they fit the broken form (× 1.01) as well as the true one. A 7 % fit
+  cannot reach the cell's near-null direction (`3.2e−6`), and the positivity of the step is decided there.
+- On this cell and this map, what the fit sees is the geometry of the root system, not the arithmetic.
+
+**Not tested:**
+- other levels;
+- other cells: higher modes, or the copies an infinite home would need;
+- maps in which the code acts on prime data, not on Legendre modes (for example data digits as the primes'
+  autocorrelation samples `g ⋆ g (k log p)`);
+- an exact (rational) sum-of-squares search.
+
 Intake, not built, nothing sealed. No route: the scratch theorems are a no-go on the home, and no door applies them.
