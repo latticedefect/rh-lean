@@ -5030,3 +5030,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `9.3·10⁻²⁸ / 1.0·10⁻²²` (7) (even below / odd above); the even half in Lean, intake `RH.Sections.weilForm_ge_of_grass_completion`
   (`intake/raw/plans_2026-11-17/additive_overdraft/PoleWeight.lean`, no `sorry`, standard axioms). Not resolved: the joint prime
   operator's top off the photon, which rises with the basis (`1.86 → 2.13` at `x = 100` from `J = 40` to 60).
+- NEG (2026-11-17, intake `intake/raw/plans_2026-11-17/ghost_parity/GhostHost.lean`, `RH.GhostParity`; no `sorry`, standard axioms,
+  no computation; Tom: "can we apply weak ghost symmetry to the weil form", "try building the host where the reflection is manifest";
+  H51): **Bateman–Turok's hidden ghost parity (arXiv:2607.00096, read in the thesis's note) does not transfer to the Weil form.**
+  The sealed explicit formula is a Krein space whose ghost parity is reflection in the critical line, `ρ ↦ 1 − ρ̄`
+  (`ZeroHost`: the reflection a permutation of the zeros, the generator κ-self-adjoint, non-real eigenvectors null). A window's
+  ghost part is `i·sinhPart` at the off-line zeros, with Krein square `−Σ m sinhPart²` (`krein_ghost_self`, `sinhPart_reflect`):
+  null only if it vanishes. In the prime-side host (Schwartz functions, κ the Fourier transform) the reflection is manifest by
+  Poisson summation (`theta_fourier`: `theta (𝓕 f) w = theta f (−w)`), the windows sit in the κ-even part, and the image has
+  Mellin transform 0 at every zero (the Sections route), so its null vectors carry no ghost component. Weak ghost symmetry of
+  a window is `W(g) ≥ 0` itself (`scratch/WeakGhost.lean`, `weakGhost_iff`), and an off-line zero gives a negative pole-free
+  window (sealed `RH.OneSided.exists_photonFree_window_neg_of_offLine`). No door.

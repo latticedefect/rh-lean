@@ -195,7 +195,7 @@ AREA_OF_PREFIX = {
     'RHIntake.FrSurj': 5, 'HeckeMatch': 5, 'RH.Thesis.Remainder': 5,
     # Hodge, Gram and Krein-Langer: realisations of the Weil form
     'RH.NaturalHodgeWiring': 6, 'RH.RealisationNoGo': 6, 'RH.TowerLimit': 6, 'RH.TowerLimitRealisation': 6,
-    'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6, 'RH.GrossKeatingHeight': 6,
+    'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6, 'RH.GrossKeatingHeight': 6, 'RH.GhostParity': 6,
     # the Yang–Mills transfer-step forms (intake ym_krein_pencil): Krein pencil, Gram area, Wilson metric, trace doubling
     'YangMills': 6,
     # newer ym_gap Lean (intake plans_2026-11-17/ym_gap_newer): class families and their Ramanujan certificates, the
