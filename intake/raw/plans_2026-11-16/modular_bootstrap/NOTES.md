@@ -14,6 +14,8 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
+* `MellinSide.lean` — namespace `RH.Bootstrap.MellinSide`, Mathlib only, 10 theorems, no door: appendix A's starting
+  point and its closed-form boundary data (§6). The paper's full text is `literature/papers/bootstrap.txt`.
 * `Winding.lean` — sealed whole as `Vendor/Whole/Nov16/Winding.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.Winding`, 19 theorems, three doors: the kernel's loops as windings, the two
   dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
@@ -913,4 +915,34 @@ section 7 (Lemma 7.3) and appendix D.
   Mathlib at the pin has Bessel functions was not checked.
 * Not at the pin without building theory first: the potential theory of section 6 and appendix C (subharmonic functions,
   harmonic measure, Poisson–Jensen), hence Proposition 6.4, Theorems 3 and 7; the steepest descent and the comb of
-  section 7 and appendices D–G; the interval-arithmetic inequalities of appendix H; the obstacle problem of appendix A.
+  section 7 and appendices D–G; the interval-arithmetic inequalities of appendix H; the obstacle problem of appendix A (its starting point and its
+  boundary data are converted, §6; the obstacle itself is not).
+
+## 6. Appendix A in Lean (`MellinSide.lean`, namespace `RH.Bootstrap.MellinSide`), 2026-11-18
+
+Tom: "what are you doing with it now with the lean". Appendix A is the paper's ceiling theorem in the Mellin variable:
+a functional is an entire symbol odd under `z ↦ 1 − z`, the vacuum is a bound on every vertical line through an
+integer, and the maximum principle does the rest. Compiles with `lake env lean`, exit 0, standard axioms
+(`MellinSide.out`). No door applies it: no statement has a zero of `ζ` in it.
+
+| paper | `RH.Bootstrap.MellinSide` |
+|---|---|
+| (A.3)(i) without the Gamma factor: `F β = −β⁻¹F(1/β)` gives `mellin F (1 − s) = −mellin F s` | `mellin_reflect_of_crossing` |
+| (A.3)(iii): equal size at `s` and `1 − s`; the transform on a line is at most the absolute moment of that order | `norm_mellin_reflect_of_crossing`, `norm_mellin_le_moment` |
+| (A.6), first line: `v tⁿ ≤ V t` bounds the `n`-th absolute moment by the weighted mass | `moment_le_mass` |
+| (A.7): on `Re z = n + 1` the transform is at most `M[g]/vₙ` | `norm_mellin_le_mass_on_line` |
+| (A.19): `cosh 2πb + cos 2πq = 2` iff `sinh² πb = sin² πq` | `curve_iff` |
+| (A.21): the tip `q = ½`, `b = x₁*` is on the curve; its action is `μ* = arsinh 1/3` | `tip_on_curve`, `tip_action` |
+| (A.22): on `Re q = ½`, `sin πq = cosh(π Im q)` | `sin_on_free_boundary` |
+| (A.51): the width of the contact set is the zero law | `contact_width_eq_zero_law` |
+
+**Not converted, in the order the appendix needs them:**
+* The link between the two transforms: for `F` the Laplace transform of `g`, `∫ F β^{z−1} dβ = Γ(z)(2π)^{−z} mellin g (1 − z)`
+  (Fubini and the Gamma integral). With it `mellin_reflect_of_crossing` becomes the reflection of the symbol
+  `m_g(z) = (2π)^z mellin g z / Γ(z)`, and (A.7) holds on the mirror lines too.
+* That `F` has the crossing relation when `ĝ = −g`: the Hankel transform of a Gaussian, (2.8), (2.11). `Paper.lean` has
+  the kernel as the entire function `besselB`; the termwise integration is not done.
+* (A.3)(ii), the values of the symbol at the integers; (A.5), the vacuum as a series over them.
+* (A.9)–(A.13), the obstacle `B` and its derivatives; (A.14), the largest subharmonic minorant; Result M3 (the conformal
+  map and the solution `U`), Result M1 (the comparison step, a Phragmén–Lindelöf argument on a parabolic region), Result
+  M2 (the functional built from the skeleton, appendices A.5–A.7).
