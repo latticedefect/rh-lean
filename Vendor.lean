@@ -3225,6 +3225,7 @@ import Vendor.Whole.Nov17.EisensteinIndex
 import Vendor.Whole.Nov17.KernelCut
 import Vendor.Whole.Nov17.KernelLimit
 import Vendor.Whole.Nov17.KernelTail
+import Vendor.Whole.Nov17.LeechLock
 import Vendor.Whole.Nov17.LocalisedLimit
 import Vendor.Whole.Nov17.MollifiedCut
 import Vendor.Whole.Nov17.Mollify

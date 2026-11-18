@@ -29633,3 +29633,7 @@ transfers:
     node: whole:Vendor.Whole.Nov18.SheetIdentity
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.SheetIdentity by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/leech_lock/LeechLock.lean@7ced3b1bb (whole file)"
+    node: whole:Vendor.Whole.Nov17.LeechLock
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.LeechLock by lake build Vendor, hashed in statements.lock; no statement file per theorem"
