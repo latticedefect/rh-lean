@@ -271,6 +271,30 @@ def stage_thresh(even, odd, outp, J, dps):
         for r in map(_thresh_task, [(even, 0, J, dps), (odd, 1, J, dps)]):
             f.write(json.dumps(r) + "\n"); f.flush(); print(json.dumps(r), flush=True)
 
+# ---------------------------------------------------------------- amendment: the joint prime operator off the photon
+def _offpole_task(task):
+    import mpmath as mp, numpy as np
+    even, odd, J, xs_, dps = task
+    mp.mp.dps = dps; nodes = gl_nodes(mp, 300); x = mp.mpf(Fraction(xs_)); out = []
+    for par, path in ((0, even), (1, odd)):
+        L = level(mp, par, load(mp, path, J)[1], nodes, x, J)
+        G = tonp(L["G"]); p = np.array([float(t) for t in L["p"]]); Ar = tonp(L["Ar"])
+        T = -sum(tonp(M) for M in L["Pr"].values())
+        e, V = gen_eig(T, G); v = V[:, -1]; r = np.linalg.solve(G, p)
+        tTp = float(perp_eig(T, G, p)[0][-1]); bA = float(perp_eig(Ar, G, p)[0][0])
+        out.append({"J": J, "dps": dps, "x": xs_, "parity": par, "top_T": float(e[-1]), "top_T_perp": tTp,
+                    "botAr_perp": bA, "resid_perp": bA - tTp,
+                    "overlap2_top_rep": float((v @ G @ r) ** 2 / ((v @ G @ v) * (r @ G @ r))),
+                    "T_on_rep": float(r @ T @ r / (r @ G @ r)),
+                    "psi_half": float(sum(mp.log(mangoldt(m)) / mp.sqrt(m) for m in L["ms"]))})
+    return out
+
+def stage_offpole(even, odd, outp, Js, xs, dps):
+    tasks = [(even, odd, J, x, dps) for J in Js for x in xs]
+    with get_context('spawn').Pool(NPROC) as pool, open(outp, "a") as f:
+        for res in pool.imap_unordered(_offpole_task, tasks):
+            for o in res: f.write(json.dumps(o) + "\n"); f.flush(); print(json.dumps(o), flush=True)
+
 # ---------------------------------------------------------------- controls
 def stage_control(even, odd, wbjsonl, outp):
     import mpmath as mp
@@ -398,5 +422,6 @@ if __name__ == "__main__":
     elif c == "run": stage_run(a[0], a[1], a[2], [int(t) for t in a[3].split(",")], a[4].split(","), int(a[5]))
     elif c == "kappa": stage_kappa(a[0], a[1], a[2], [int(t) for t in a[3].split(",")], a[4].split(","), int(a[5]))
     elif c == "thresh": stage_thresh(a[0], a[1], a[2], int(a[3]), int(a[4]))
+    elif c == "offpole": stage_offpole(a[0], a[1], a[2], [int(t) for t in a[3].split(",")], a[4].split(","), int(a[5]))
     elif c == "control": stage_control(a[0], a[1], a[2], a[3])
     elif c == "report": stage_report(*a[:6])

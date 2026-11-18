@@ -82,3 +82,18 @@ weight interval `[2 − 1.7·10⁻⁵, 2.180]` at `5/2`, `[2 − 8.5·10⁻⁸, 
   and `1/200000` (`RH.OddThree.oddSector_three_ge`).
 * **C4:** every square `D_n + Pr_n` has bottom `≥ −10⁻⁴⁵` relative to `G` (mpmath), levels 10 and 36, both sectors.
 * **C5:** 40 against 60 digits at `J = 40`: every O(1) quantity agrees to `10⁻¹²`.
+
+## Amendment (registered 2026-11-17 while the registered run was going, before computing these quantities at `J = 60`)
+After the registration, a scratch quick test (`intake/raw/plans_2026-11-17/additive_overdraft/scratch/overlap.py`, `offpole.py`,
+`J = 40`, disclosed here with its numbers) found: the top eigenvector of the windowed joint prime operator `T = −ΣPr` is the
+cosh representer to overlap² `0.86, 0.96, 0.98, 0.99, 0.995` at `x = 6, 10, 16, 36, 100` (`0.33` at 4, `0` at 3), and `T`'s top
+on the pole complement is `0.90, 1.20, 1.46, 1.68, 1.90, 2.08, 1.92, 1.86` (even) at `x = 4, 5, 6, 8, 10, 16, 36, 100` while
+`ψ½(x)` grows from `1.12` to `16.9`; the off-pole residual with that diagonal, `bottom(Ar⊥) − top(T⊥)`, is
+`−1.06 … −3.44` (even), `−0.75 … −2.99` (odd).
+* Added objects: per level and sector, `top(T)`, `top(T⊥)` (on the pole complement), `bottom(Ar⊥) − top(T⊥)`, the overlap² of
+  `T`'s top eigenvector with the pole representer, and `T` on the representer; `J = 40, 60`, 60 digits, the same levels.
+* **H6 (the growth is the photon's):** `top(T⊥) ≤ 2.5` at every resolved level `x ≥ 10` in both sectors, while `top(T) ≥ 2.5`
+  there in the even sector, and the overlap² is `≥ 0.95` at every resolved level `x ≥ 10`. Expectation: holds.
+* **H7 (it still does not close):** `bottom(Ar⊥) − top(T⊥) < −0.5` at every resolved level `x ≥ 4`, both sectors.
+  Expectation: holds.
+* H6 and H7 are reported with their own outcome and do not enter the registered verdict.
