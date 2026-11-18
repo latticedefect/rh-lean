@@ -8,7 +8,7 @@ no errors, no warnings, every theorem on `[propext, Classical.choice, Quot.sound
 | statement | what it says |
 |---|---|
 | `ftOn01_zero_real` | under H2 and H3 at a level `x > 1`, every zero of the ground state's transform `ftOn01 g` is real (Theorem 6.1, `RH.ConnesVSQuad.theorem_6_1_weil`, through `ftOn01_eq_ftl2`) |
-| **`riemannHypothesis_of_weil_ground_states_limit`** | H2, H3 at a sequence of levels and `c k · ĝ_k(σ_k · (−i(s − ½)))` converging locally uniformly on `Re s > ½` to an analytic `L`, `L 2 ≠ 0`, vanishing at every zero of `ζ` there, give Mathlib's RH (the sealed `RH.Hurwitz.riemannHypothesis_of_zeroFree_limit`) |
+| **`riemannHypothesis_of_weil_ground_states_limit`** | H2, H3 at a sequence of levels and `c k s · ĝ_k(σ_k · (−i(s − ½)))` (`c k` differentiable and zero-free on `Re s > ½`) converging locally uniformly on `Re s > ½` to an analytic `L`, `L 2 ≠ 0`, vanishing at every zero of `ζ` there, give Mathlib's RH (the sealed `RH.Hurwitz.riemannHypothesis_of_zeroFree_limit`) |
 
 | `xi_eq_zero_of_zeta`, `xi_two_ne_zero` | `ξ` vanishes at every zero of `ζ` with `Re s > ½` (they lie in the strip); `ξ(2) ≠ 0` |
 | **`riemannHypothesis_of_weil_ground_states_envelope`** | the same with the limit `E · ξ`, `E` analytic on `Re s > ½`, `E 2 ≠ 0`: the zero condition becomes automatic |

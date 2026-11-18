@@ -29105,10 +29105,10 @@ transfers:
     node: whole:Vendor.Whole.Nov12.CoverCore5
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.CoverCore5 by lake build Vendor, hashed in statements.lock; no statement file per theorem"
-  - source: "intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean@b64d42b5 (whole file)"
+  - source: "intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean@5f8563600 (whole file)"
     node: whole:Vendor.Whole.Nov12.GroundStateDoor
     stage: verified
-    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.GroundStateDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'), re-sealed 2026-11-18 from the source repaired at 5f8563600 (Tom: 'you can unseal that one and fix'): compiled once in module Vendor.Whole.Nov12.GroundStateDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
   - source: "intake/raw/plans_2026-11-12/door_h3_level_two/OddSector.lean@18a87634 (whole file)"
     node: whole:Vendor.Whole.Nov12.OddSector
     stage: verified
