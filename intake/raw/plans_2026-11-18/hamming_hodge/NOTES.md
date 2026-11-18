@@ -334,3 +334,31 @@ restated:
 
 **Open input.** At every `n ≥ 3`, a family whose dyadic cells are certified (code-basis dominance or LDL, after the
 payment) and which is dense. That is RH-strength. Not sealed: Tom has not asked.
+
+## Quick test: two sheets and the code under them (`scratch/two_sheets.py`, `scratch/two_sheets.out`; Tom: "have you seen the golay code", "hammond for d8 and golay for compressed", "two sheets at different dimensions swapping and the code changes")
+
+For a doubly-even self-dual code `C` of length `n`, one shared sheet `L0 = {y/√2 : y mod 2 ∈ C, Σy ≡ 0 mod 4}` and two
+choices of the second sheet: `A = L0 + √2e₁` (so `L0 ∪ A` is Construction A of `C`), or the odd sheet
+`B = {x/√8 : all xᵢ odd, {xᵢ ≡ 3 mod 4} ∈ C, Σx ≡ 4 mod 8}` (so `L0 ∪ B` is Conway's Leech construction when `C` is Golay).
+Integer counts, theta coefficients by norm:
+
+| code | n | `L0` | `L0 ∪ A` | `L0 ∪ B` |
+|---|---|---|---|---|
+| Hamming = `RM(1,3)` = extended QR mod 7 | 8 | 112 roots (`D₈`) | 240, 2160 (`E₈`) | 240, 2160 (`E₈`) |
+| `e8 ⊕ e8`, `d16⁺` (same weights) | 16 | 224 roots | 480, 61920 (even) | 224 roots, 4096 of norm 3 (odd) |
+| Golay = extended QR mod 23 | 24 | 0 roots, 98256 | 48 roots, 195408 (Niemeier `A₁²⁴`) | 0 roots, 196560 (Leech) |
+| extended QR mod 31, `RM(2,5)` (same weights) | 32 | 0 roots, 81344 | 64 roots | 0 roots, 2097152 of norm 5 (odd) |
+
+- At `d = 8` swapping the second sheet changes nothing: `E₈` either way (`E₈ = D₈ ∪ (D₈ + spinor)`, as in the sealed
+  `E8Absorption`). At `d = 24` the swap is the whole difference: the same Golay sheet `L0` with sheet `A` has 48 roots, with
+  sheet `B` none, and its 196560 minimal vectors are `L0`'s 98256 plus the odd sheet's 98304 (`(∓3, ±1²³)`).
+- The odd sheet gives an even lattice only at `d = 8, 24` (`(n + 8)/8` even, i.e. `n ≡ 8 mod 16`); at 16 and 32 it gives an
+  odd one. That is the same condition, `d/8` odd, as the fold's sign `(−1)^{d/8}` of `ζ(1 − d/4)` (the record's E8
+  Lorentzian, E8⊕E8 Euclidean, Leech Lorentzian). The two conditions coincide; that they are one mechanism is not tested.
+- Hamming and Golay are both extended binary quadratic-residue codes (`p = 7, 23`, coordinates `P¹(𝔽_p)`, the `p + 1`
+  sheets of `X₀(p) → X(1)`); the swap `x ↦ −1/x` (`0 ↔ ∞`) preserves each (also at 31). Hamming is also `RM(1,3)` on the
+  divisor cube, which is where `CodeHodge` has it; Golay cannot sit on a divisor cube (24 is not `2^m`).
+- What this is not: none of it touches the Weil form. `CodeHodge` has one sheet (the divisor cube, the code `RM(1,m)`);
+  no second sheet, no swap and no Golay code are on the Weil-form side. In the record Golay is only in the thesis intake
+  (`SpherePacking/Dim24/Uniqueness/BS81/CodingTheory`, not sealed); the Leech items (`LeechLock`, `Gross23`, `MonsterFlip`
+  at 23) use the theta series and the Brandt module, not the code.

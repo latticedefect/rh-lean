@@ -5,30 +5,30 @@ import Theorems.Thm_RH_Stitch_TransferStep_widen_core_of_ge_three
 import Theorems.Thm_RH_FillM8_qform_ldl_nonneg
 
 /-!
-# The code-basis Hodge certificate on the sealed Galerkin door
+# The code-basis Hodge certificate on the Galerkin door
 
 The extended Hamming code is the first-order Reed–Muller code `RM(1, m)` at `m = 3`. Its words, written as `±1`
 vectors, are the characters `x ↦ (−1)^{a·x}` of the cube `Fin m → Fin 2`; on the squarefree divisors of a product of
 `m` primes (the points of the cube through their exponent vectors) the character `a` is the sign twist
 `p ↦ (−1)^{a_p}`. A cell of windows indexed by the cube is certified photon-free positive by its Gram matrix read in the
 basis of these characters (the code's decoder), after a payment on the photon direction: by diagonal dominance there, or
-by an `L D Lᵀ` factorization there with `D ≥ 0`, the form in which the record's certificates are written.
+by an `L D Lᵀ` factorization there with `D ≥ 0` (the form of `RH.FillM8.qform_ldl_nonneg`).
 
 * `quad_nonneg_of_dominant`: a real matrix whose diagonal dominates the off-diagonal entries of its row and column
   gives a nonnegative quadratic form.
 * `codeMat m`: the `±1` character matrix of the cube; `codeMat_transpose`, `codeMat_mul_self` (`K K = 2^m · 1`).
 * `quad_nonneg_of_codeBasis`: a form nonnegative in the code basis (`K X K`) is nonnegative.
-* `CodeDominant`, `CodeLDL`: the two certificates on `K X K`; `pfMat_of_codeDominant`, `pfMat_of_codeLDL` (through the
-  sealed `RH.FillM8.qform_ldl_nonneg`): either one on `gram x ψ + c · poleVec poleVecᵀ` gives `PFMat x ψ`.
+* `CodeDominant`, `CodeLDL`: the two certificates on `K X K`; `pfMat_of_codeDominant`, `pfMat_of_codeLDL` (through
+  `RH.FillM8.qform_ldl_nonneg`): either one on `gram x ψ + c · poleVec poleVecᵀ` gives `PFMat x ψ`.
 * `pfMat_comp_injective`: photon-free positivity passes to sub-families (extension by zero along an injection).
 * `widenCore_of_code_cells`: cube cells taken as the dyadic blocks of one family `φ : ℕ → ℝ → ℝ` (the block of size `2^m`
-  indexed by binary digits, `finFunctionFinEquiv`), each certified, with the family dense in the sense of the sealed
-  `RH.ConnectWeil.widenCore_of_galerkin_all`, give the widening step at `n`, through that sealed door.
+  indexed by binary digits, `finFunctionFinEquiv`), each certified, with the family dense in the sense of
+  `RH.ConnectWeil.widenCore_of_galerkin_all`, give the widening step at `n`, through that door.
 * `riemannHypothesis_of_code_cells`, `riemannHypothesis_of_code_cells_ge_three`: such families at every `n ≥ 2`, or at
-  every `n ≥ 3` given positivity at level `n` as the live path gives it, yield Mathlib's `RiemannHypothesis`, through the
-  sealed `riemannHypothesis_of_widen_core` and `widen_core_of_ge_three`.
+  every `n ≥ 3` given positivity at level `n` as the live path gives it, yield Mathlib's `RiemannHypothesis`, through
+  `riemannHypothesis_of_widen_core` and `widen_core_of_ge_three`.
 
-The equivalence of the widening step with photon-free positivity of all finite families is the sealed
+The equivalence of the widening step with photon-free positivity of all finite families is
 `RH.ConnectWeil.widenCore_iff_allSpans_all` (and RH from all of them, `RH.ConnectWeil.riemannHypothesis_of_matrices`);
 cube indexing adds nothing to it and it is not restated. The open input here is the certified, dense family at every
 level, of the strength of RH; what the code supplies is the certificate's basis.
@@ -179,7 +179,7 @@ theorem quad_nonneg_of_codeDominant {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ}
     (v : Cube m → ℝ) : 0 ≤ v ⬝ᵥ (X *ᵥ v) :=
   quad_nonneg_of_codeBasis (fun u => quad_nonneg_of_dominant _ h u) v
 
-/-- A code-basis `L D Lᵀ` factorization makes the quadratic form nonnegative (the sealed `qform_ldl_nonneg`). -/
+/-- A code-basis `L D Lᵀ` factorization makes the quadratic form nonnegative (`RH.FillM8.qform_ldl_nonneg`). -/
 theorem quad_nonneg_of_codeLDL {m : ℕ} {X : Matrix (Cube m) (Cube m) ℝ} (h : CodeLDL X)
     (v : Cube m → ℝ) : 0 ≤ v ⬝ᵥ (X *ᵥ v) := by
   obtain ⟨L, D, hD, hX⟩ := h
@@ -258,9 +258,9 @@ theorem pfMat_trunc_of_cells {x : ℝ} (φ : ℕ → ℝ → ℝ) (hcell : ∀ m
     funext i; simp [cell, f]
   rwa [hc] at h
 
-/-- **The code-basis certificate on the sealed Galerkin door.** A family of level-`(n + 1)` windows whose dyadic cube
+/-- **The code-basis certificate on the Galerkin door.** A family of level-`(n + 1)` windows whose dyadic cube
 cells are each photon-free positive (certified by `pfMat_of_codeDominant` or `pfMat_of_codeLDL`), dense in the sense of
-the sealed `RH.ConnectWeil.widenCore_of_galerkin_all`, gives the widening step at `n`. -/
+`RH.ConnectWeil.widenCore_of_galerkin_all`, gives the widening step at `n`. -/
 theorem widenCore_of_code_cells {n : ℕ} (φ : ℕ → ℝ → ℝ) (hφ : ∀ k, IsWindow ((n : ℝ) + 1) (φ k))
     (hcell : ∀ m, PFMat (n : ℝ) (cell φ m))
     (hdense : ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
@@ -271,7 +271,7 @@ theorem widenCore_of_code_cells {n : ℕ} (φ : ℕ → ℝ → ℝ) (hφ : ∀ 
     WidenCore n :=
   widenCore_of_galerkin_all φ hφ (pfMat_trunc_of_cells φ hcell) hdense
 
-/-- **RH from certified dyadic cells at every level `n ≥ 2`**, through the sealed `riemannHypothesis_of_widen_core`. -/
+/-- **RH from certified dyadic cells at every level `n ≥ 2`**, through `RH.Stitch.riemannHypothesis_of_widen_core`. -/
 theorem riemannHypothesis_of_code_cells (φ : ℕ → ℕ → ℝ → ℝ)
     (hφ : ∀ n : ℕ, 2 ≤ n → ∀ k, IsWindow ((n : ℝ) + 1) (φ n k))
     (hcell : ∀ n : ℕ, 2 ≤ n → ∀ m, PFMat (n : ℝ) (cell (φ n) m))
@@ -285,7 +285,7 @@ theorem riemannHypothesis_of_code_cells (φ : ℕ → ℕ → ℝ → ℝ)
     widenCore_of_code_cells (φ n) (hφ n hn) (hcell n hn) (hdense n hn)
 
 /-- **RH from certified dyadic cells above level 3**, in the live path's shape: at every `n ≥ 3`, given positivity at
-level `n`; level 3 is supplied by the sealed `widen_core_of_ge_three`. -/
+level `n`; level 3 is supplied by `RH.Stitch.TransferStep.widen_core_of_ge_three`. -/
 theorem riemannHypothesis_of_code_cells_ge_three (φ : ℕ → ℕ → ℝ → ℝ)
     (hφ : ∀ n : ℕ, 3 ≤ n → ∀ k, IsWindow ((n : ℝ) + 1) (φ n k))
     (hcell : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) → ∀ m, PFMat (n : ℝ) (cell (φ n) m))
