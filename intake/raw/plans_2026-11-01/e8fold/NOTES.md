@@ -43,7 +43,10 @@ no axiom beyond the trio (`propext`, `Classical.choice`, `Quot.sound`), no `nati
   Orbits as lists are `v, g v, ..., g^(n-1) v`; the closing `g^n = 1` is the matrix identity.
 - **The two shells are not shown to be 600-cells.** Proved: two shells of 120 projected roots with squared radii in ratio
   phi^2 (radius ratio phi). Not proved: that the 120 projected points of a shell form the vertices of a 600-cell
-  (needs the icosian / H4 root-system structure), nor that the projection is injective on each shell.
+  (needs the icosian / H4 root-system structure), nor that the projection is injective on each shell. For another fold
+  of the same roots, Moxness's matrix, both are proved in `plans_2026-11-18/h4_fold/` (`fold_image`, `fold_injOn`: its
+  shells are the record's unit icosians scaled by 2 and 2ϕ); `goldE8`'s fold is not that one (the shells cross, 48/72/72/48)
+  and is not shown conjugate to it, so for `goldE8` both stay open.
 - **Euclidean form.** The inner product is the Cartan Gram form in simple-root coordinates (`Bf`, `cartanE8` cast to R);
   `coxE8_isometry` and `cartanE8_symm` are checked, `goldE8_selfadj` (G^T A = A G) is checked by `decide +kernel`.
 - McKay/Moody-Patera are cited, not proved; the identification of the 1/phi- and -phi-eigenspaces with H4 root lattices

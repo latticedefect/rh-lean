@@ -29077,10 +29077,10 @@ transfers:
     node: whole:Vendor.Whole.Nov08.Toeplitz
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov08.Toeplitz by lake build Vendor, hashed in statements.lock; no statement file per theorem"
-  - source: "intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean@d5336cf4 (whole file)"
+  - source: "intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean@d53ba084e (whole file)"
     node: whole:Vendor.Whole.Nov10.WireConnes
     stage: verified
-    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov10.WireConnes by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'), re-sealed 2026-11-18 from the source repaired at d53ba084e (Tom: 'Yes, fix those'): compiled once in module Vendor.Whole.Nov10.WireConnes by lake build Vendor, hashed in statements.lock; no statement file per theorem"
   - source: "intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean@d5336cf4 (whole file)"
     node: whole:Vendor.Whole.Nov10.WireKerr
     stage: verified
@@ -29129,10 +29129,10 @@ transfers:
     node: whole:Vendor.Whole.Nov13.OddSectorTwo
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov13.OddSectorTwo by lake build Vendor, hashed in statements.lock; no statement file per theorem"
-  - source: "intake/raw/plans_2026-11-15/compositions/Compositions.lean@cf775c17 (whole file)"
+  - source: "intake/raw/plans_2026-11-15/compositions/Compositions.lean@d53ba084e (whole file)"
     node: whole:Vendor.Whole.Nov15.Compositions
     stage: verified
-    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.Compositions by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'), re-sealed 2026-11-18 from the source repaired at d53ba084e (Tom: 'Yes, fix those'): compiled once in module Vendor.Whole.Nov15.Compositions by lake build Vendor, hashed in statements.lock; no statement file per theorem"
   - source: "intake/raw/plans_2026-11-15/golden_door/GoldenDoor.lean@9f45bbd3 (whole file)"
     node: whole:Vendor.Whole.Nov15.GoldenDoor
     stage: verified
