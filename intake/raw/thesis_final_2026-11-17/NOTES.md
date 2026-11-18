@@ -76,7 +76,8 @@ equivalent.
 
 | file | what it states (from the Lean) | thms | compiles | axioms | sorry | door |
 |---|---|---|---|---|---|---|
-| `RHClose/EisensteinFricke.lean` | `eisN N z = E₂ z − N·E₂(Nz)`; `eisN_fricke`: `eisN(−1/(Nz)) = −N z²·eisN z` at every `N ≥ 1`; `eisN_fricke_slash`: `E_N ∣₂ W_N = −E_N` | 4 | yes, on the port's `E2.Transform` (after the port fix) | std | 0 | no route |
+| `RHClose/EisensteinFricke.lean` | `eisN N z = E₂ z − N·E₂(Nz)`; `eisN_fricke`: `eisN(−1/(Nz)) = −N z²·eisN z` at every `N ≥ 1`; `eisN_fricke_slash`: `E_N ∣₂ W_N = −E_N` | 4 | yes, on the port's `E2.Transform` (after the port fix) | std | 0 | wired by `EisensteinFrickeDoor` (§4) |
+| `RHClose/EisensteinFrickeDoor.lean` (written here) | `eisNM_fricke` on Mathlib's `E2`; `gN_isEven`, `mellin_gN_symm`, `gN_neumann` apply the frozen `RH.BerryKeating` Fricke statements | 5 (+ lemmas) | yes | std | 0 | into `RH.BerryKeating.Boundary.IsEven`, `mellin_fricke`, `neumann_of_isEven`; no RH |
 | `RHClose.lean` | import aggregator of the 2026-10-25 `RHClose` library, plus the line above | 0 | not compiled | — | — | no route |
 | `Framework/Substrate/SpinlessBootstrap.lean` | closed-form identities of the spinless bootstrap paper read against the thesis (slopes 6, 12, `Λ_V`; the tip `sinh = 1`; `q^s + q^{1−s} = 2√q cosh((s−½)log q)`; the band edges; Mellin symbols with zeros on `Re = ½` or `D/4`; Kerr/CFT values; lattice determinants; jitterbug; glue counts; tetracode; the Frobenius-odd hop at 167; flips and partial flips) and one Hilbert-space bound, `letter_through_potential` (§4) | 96 | yes | std | 0 | no route |
 | `Framework/Substrate/HagedornGibbsBias.lean` | polynomial identities: letter polynomials and their Hagedorn roots (`2 − √3`, `1/φ`), tanh form, reflection, Hopf resolution, letter count, Dynkin determinants, Bartholdi/backtrack factors, quartic closed forms, the AdS₅ horizon equation as `1 − λρ + 2ρ²`, the golden pair | 49 | yes | std | 0 | no route |
@@ -119,16 +120,26 @@ conjunction of `(√q − 1)² > 0` with such identities.** It is kept here as i
 
 ## 4. What is new to rh-lean, and whether any of it reaches a door
 
-None of it reaches a door. No theorem of this folder concludes RH, `ζ ≠ 0` or an equivalence, and none states the
+None of it reaches an RH door. `EisensteinFricke` is wired into frozen `RH.BerryKeating` statements (below). No theorem of this folder concludes RH, `ζ ≠ 0` or an equivalence, and none states the
 hypothesis of a door or an open statement of `dag/ROUTES.md` §2 (searched there for Fricke, `E₂`, Eisenstein, `isingZ`,
 ferromagnet, `PosDef`, `iharaEig`, Hagedorn, letter, `arsinh`, symbol, quaternion, fixed point: no hypothesis takes
 any of them).
 
 What rh-lean did not have, as mathematics:
 * **`RHClose.EisensteinFricke.eisN_fricke`** — the level-`N` weight-2 Eisenstein combination is Fricke-odd at every `N`.
-  rh-lean has no modular-form `E₂` in its DAG (its `Fricke` statements are the reflection of windows on ℝ). Open in the
-  thesis's own docstring: "It says nothing about the zeros of ζ." Wiring it would need a statement that uses the photon's
-  Fricke sign; none exists.
+  Corrected 2026-11-17 (an earlier line here said rh-lean had no `E₂` and no statement using a Fricke sign; both wrong).
+  Mathlib at the pin has `EisensteinSeries.E2`, `G2_S_transform` and `E2_slash_action`, so the sphere-packing port is
+  not needed (the source's "Mathlib has no `E₂`" is out of date). `RHClose/EisensteinFrickeDoor.lean` (written here)
+  restates it on Mathlib's `E2` (`eisNM_fricke`). It then wires it into the frozen Berry–Keating Fricke statements: on the
+  axis `z = i u/√N`, `g_N(u) = √u·Re E_N(i u/√N)` is in `RH.BerryKeating.Boundary.IsEven` (`gN_isEven`), the sector of
+  `periodizedReg`. The frozen `RH.BerryKeating.Modular.mellin_fricke` gives Mellin symmetry `s ↦ 1 − s` (`mellin_gN_symm`),
+  and the frozen `RH.BerryKeating.Boundary.neumann_of_isEven` gives the Neumann datum, given differentiability on `(0, ∞)`
+  (`gN_neumann`). All on standard axioms (`out/EisensteinFrickeDoor_axioms.out`). None concludes RH. Other Fricke statements
+  in rh-lean are not joined yet: `RH.LocalWeil.FrickeParityGram` / `orbitVec_frickeOdd` (sign on Brandt vectors, photon =
+  `+1` under `T p`, the opposite convention), `RH.NaturalHodge.frickeW`, `RH.HornWick.Shed.Level.photon_fr_even`, and
+  `RH.FillM8.Deg501.pull_fricke` / `Map23.fricke67`. The Mellin transform of `E_N` is the photon L-function
+  `ζ(s)ζ(s−1)(1−N^{1−s})` (`RH.PhotonSector.photon_LSeries`, `RH.Thesis.HeckeLOperator.heckeL_photon_zeta`); stating
+  that link needs `E2`'s q-expansion (`E2_eq_tsum_cexp`), not done.
 * **`SpinlessBootstrap.hecke_eigenvalue_cosh`**: `q^s + q^{1−s} = 2√q cosh((s − ½) log q)` for real `s`, `q > 0`. The
   frozen `RH.Thesis.GraphCasimir.iharaEig q s` is the right side; rh-lean has its values at `s = 0, 1` only
   (`photon_eigenvalue`, `photon_eigenvalue_one`). With this, `iharaEig q s = q^s + q^{1−s}` at every real `s` is one line.
