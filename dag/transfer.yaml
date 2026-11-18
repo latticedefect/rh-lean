@@ -29581,6 +29581,10 @@ transfers:
     node: whole:Vendor.Whole.Nov17.EisensteinIndex
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.EisensteinIndex by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/additive_overdraft/SquareDoor.lean@2ef63084d (whole file)"
+    node: whole:Vendor.Whole.Nov17.SquareDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.SquareDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
   - source: "intake/raw/plans_2026-11-17/real_axis_door/CutOverlap.lean@78f64cc30 (whole file)"
     node: whole:Vendor.Whole.Nov17.CutOverlap
     stage: verified

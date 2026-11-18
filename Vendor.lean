@@ -3228,6 +3228,7 @@ import Vendor.Whole.Nov17.KernelTail
 import Vendor.Whole.Nov17.LocalisedLimit
 import Vendor.Whole.Nov17.MollifiedCut
 import Vendor.Whole.Nov17.Mollify
+import Vendor.Whole.Nov17.SquareDoor
 import Vendor.Whole.Nov17.ZeroSidePolar
 import Vendor.Whole.Nov18.GroundStateExists
 import Vendor.Whole.Nov18.RamanujanDoor
