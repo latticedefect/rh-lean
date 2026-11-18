@@ -1,0 +1,17 @@
+intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean:66:4: warning: This simp argument is unused:
+  ge_iff_le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_div, mul_inv_rev, Pi.add_apply, eventually_atTop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean:116:5: warning: `ModularGroup.coe` has been deprecated: use GL(2, ℝ)
+intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean:116:31: warning: `ModularGroup.coe` has been deprecated: use GL(2, ℝ)
+intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean:117:8: warning: `ModularGroup.coe` has been deprecated: use GL(2, ℝ)
+intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean:252:23: warning: This simp argument is unused:
+  inv_inj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

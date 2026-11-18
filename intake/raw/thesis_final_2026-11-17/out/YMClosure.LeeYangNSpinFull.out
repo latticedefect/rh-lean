@@ -1,0 +1,14 @@
+intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean:161:63: warning: Variable name `β` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _β
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean:205:6: warning: declaration uses `sorry`
+intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean:351:10: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean:535:5: warning: Variable name `hA_symm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA_symm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

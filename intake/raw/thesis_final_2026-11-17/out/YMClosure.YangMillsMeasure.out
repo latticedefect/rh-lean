@@ -1,0 +1,7 @@
+intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsMeasure.lean:459:23: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.mem_cons] at hq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

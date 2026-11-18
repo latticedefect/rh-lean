@@ -1,0 +1,198 @@
+diff --git a/OSforGFF/General/FourierTransforms.lean b/OSforGFF/General/FourierTransforms.lean
+index 03a4f6a..d3be5e9 100644
+--- a/OSforGFF/General/FourierTransforms.lean
++++ b/OSforGFF/General/FourierTransforms.lean
+@@ -106,7 +106,7 @@ lemma fubini_triple_reorder {F : α → α → α → ℂ}
+   have hfR : Integrable fR ((volume : Measure α).prod (volume.prod volume)) := by
+     rw [← (measurePreserving_tripleReorder (α := α)).integrable_comp_emb
+         (tripleReorder (α := α)).measurableEmbedding]
+-    convert hF using 1
++    convert hF using 1; ext p; rfl
+   have hLHS : ∫ x, ∫ y, ∫ k, F x y k ∂volume ∂volume ∂volume =
+       ∫ p, fL p ∂((volume : Measure α).prod (volume.prod volume)) := by
+     have inner_fubini : ∀ᵐ x ∂(volume : Measure α),
+@@ -209,8 +209,7 @@ lemma antideriv_exp_complex_linear (α : ℝ) (hα : α ≠ 0) (k x : ℝ) :
+   have h_exp_deriv : HasDerivAt (fun t : ℝ => Complex.exp (c * t)) (Complex.exp (c * x) * c) x := by
+     have h1 : HasDerivAt (fun t : ℝ => c * (t : ℂ)) c x := by
+       have hid : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := Complex.ofRealCLM.hasDerivAt
+-      convert hid.const_mul c using 1
+-      ring
++      simpa [mul_one] using hid.const_mul c
+     exact HasDerivAt.cexp h1
+   -- Dividing by c: d/dx [e^{cx}/c] = (e^{cx} * c)/c = e^{cx}
+   have h_div : HasDerivAt (fun t : ℝ => Complex.exp (c * t) / c) (Complex.exp (c * x) * c / c) x := by
+@@ -329,7 +328,7 @@ theorem fourier_exp_decay_positive_halfline (μ : ℝ) (hμ : 0 < μ) (k : ℝ)
+     intro x _
+     have h1 : HasDerivAt (fun t : ℝ => c * (t : ℂ)) c x := by
+       have hid : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := Complex.ofRealCLM.hasDerivAt
+-      convert hid.const_mul c using 1; ring
++      simpa [mul_one] using hid.const_mul c
+     have h_exp : HasDerivAt (fun t : ℝ => Complex.exp (c * t)) (Complex.exp (c * x) * c) x :=
+       HasDerivAt.cexp h1
+     have h_div : HasDerivAt (fun t : ℝ => Complex.exp (c * t) / c)
+@@ -387,7 +386,7 @@ theorem fourier_exp_decay_negative_halfline (μ : ℝ) (hμ : 0 < μ) (k : ℝ)
+     intro x _
+     have h1 : HasDerivAt (fun t : ℝ => c * (t : ℂ)) c x := by
+       have hid : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := Complex.ofRealCLM.hasDerivAt
+-      convert hid.const_mul c using 1; ring
++      simpa [mul_one] using hid.const_mul c
+     have h_exp : HasDerivAt (fun t : ℝ => Complex.exp (c * t)) (Complex.exp (c * x) * c) x :=
+       HasDerivAt.cexp h1
+     have h_div : HasDerivAt (fun t : ℝ => Complex.exp (c * t) / c)
+diff --git a/OSforGFF/General/FunctionalAnalysis.lean b/OSforGFF/General/FunctionalAnalysis.lean
+index 6ff563c..58819fe 100644
+--- a/OSforGFF/General/FunctionalAnalysis.lean
++++ b/OSforGFF/General/FunctionalAnalysis.lean
+@@ -157,10 +157,7 @@ instance [MeasurableSpace α] (μ : Measure α) : BorelSpace (Lp ℂ 2 μ) := 
+ lemma Complex.ofRealCLM_isometry : Isometry (Complex.ofRealCLM : ℝ →L[ℝ] ℂ) := by
+   -- Complex.ofRealCLM is defined as ofRealLI.toContinuousLinearMap,
+   -- where ofRealLI is a linear isometry
+-  have h : (Complex.ofRealCLM : ℝ →L[ℝ] ℂ) = Complex.ofRealLI.toContinuousLinearMap := rfl
+-  rw [h]
+-  -- The coercion to function is the same for both
+-  convert Complex.ofRealLI.isometry
++  exact Complex.ofRealLI.isometry
+ 
+ -- Use this to prove our specific case
+ lemma Complex.ofRealCLM_continuous_compLp {α : Type*} [MeasurableSpace α] {μ : Measure α} :
+@@ -423,7 +420,7 @@ lemma integrableOn_compact_diff_ball {d : ℕ}
+       intro x hx
+       have hx_in_K : x ∈ K := hx.1
+       have hx_norm_lower : δ ≤ ‖x‖ := by
+-        simp only [Set.mem_diff, Metric.mem_ball, dist_zero_right, not_lt] at hx
++        simp only [Set.mem_sdiff, Metric.mem_ball, dist_zero_right, not_lt] at hx
+         exact hx.2
+       have hx_norm_upper : ‖x‖ ≤ R := hR x hx_in_K
+       have hx_norm_pos : 0 < ‖x‖ := hδ.trans_le hx_norm_lower
+@@ -578,7 +575,7 @@ theorem schwartz_bilinear_integrable_of_translationInvariant_L1
+     have he_preserves : MeasurePreserving e (volume.prod volume) (volume.prod volume) := by
+       -- Use measurePreserving_sub_prod: (x, y) ↦ (x - y, y) preserves measure
+       have := measurePreserving_sub_prod (G := EuclideanSpace ℝ (Fin d)) volume volume
+-      convert this using 1
++      convert this using 1; rfl
+     have hchange : Integrable (fun p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) =>
+         ‖K₀ (p.1 - p.2)‖ * ‖g p.2‖) (volume.prod volume) := by
+       -- We have hprod : Integrable (fun p => ‖K₀ p.1‖ * ‖g p.2‖)
+@@ -1079,7 +1076,6 @@ theorem double_mollifier_convergence
+       rw [← MeasureTheory.integral_add_right_eq_self (fun x => ψ (x - a) * g x) a]
+       simp only [add_sub_cancel_right]
+       rw [← MeasureTheory.integral_neg_eq_self]
+-      dsimp
+       congr 1; ext x
+       dsimp [ψ]
+       rw [(φ i).normed_neg, add_comm (-x) a, sub_eq_add_neg]
+diff --git a/OSforGFF/General/HadamardExp.lean b/OSforGFF/General/HadamardExp.lean
+index 2c967ac..b7913e9 100644
+--- a/OSforGFF/General/HadamardExp.lean
++++ b/OSforGFF/General/HadamardExp.lean
+@@ -55,7 +55,7 @@ lemma continuous_entrywiseExp (ι : Type u) [Fintype ι] [DecidableEq ι] :
+   -- Coordinate map R ↦ R i j is continuous; compose with exp
+   have hcoord : Continuous (fun R : Matrix ι ι ℝ => R i j) :=
+     (continuous_apply j).comp (continuous_apply i)
+-  simpa [entrywiseExp] using (Real.continuous_exp.comp hcoord)
++  exact (Real.continuous_exp.comp hcoord).congr (fun R => by simp [entrywiseExp])
+ 
+ /-- Over `ℝ`, entrywise exponential preserves Hermitian symmetry. -/
+ private lemma isHermitian_entrywiseExp_real (R : Matrix ι ι ℝ)
+diff --git a/OSforGFF/General/LaplaceIntegral.lean b/OSforGFF/General/LaplaceIntegral.lean
+index c2707d5..8a47614 100644
+--- a/OSforGFF/General/LaplaceIntegral.lean
++++ b/OSforGFF/General/LaplaceIntegral.lean
+@@ -64,7 +64,7 @@ lemma glasser_lower_bound (c u : ℝ) (hu : u ≠ 0) : (c / u - u)^2 ≥ u^2 - 2
+ /-- The derivative of u ↦ c/u - u is -c/u² - 1 -/
+ lemma hasDerivAt_glasser_map (c : ℝ) (u : ℝ) (hu : u ≠ 0) :
+     HasDerivAt (fun x => c / x - x) (-c / u^2 - 1) u := by
+-  convert ((hasDerivAt_inv hu).const_mul c).sub (hasDerivAt_id u) using 1; field_simp
++  simp only [div_eq_mul_inv]; exact ((hasDerivAt_inv hu).const_mul c).sub (hasDerivAt_id u) |>.congr_deriv (by field_simp [sq])
+ 
+ /-! ## Part 3: The core Glasser integral
+ 
+@@ -167,7 +167,7 @@ theorem glasser_integrable (c : ℝ) (_hc : 0 < c) :
+     have h_gauss_int : IntegrableOn (fun u => exp (2*c) * exp (-u^2)) (Ioi 1) := by
+       have h1 : IntegrableOn (fun u => exp (-u^2)) (Ioi 0) := by
+         simpa using integrableOn_Ioi_exp_neg_mul_sq_iff.mpr one_pos
+-      simpa [smul_eq_mul] using (h1.mono_set (Ioi_subset_Ioi one_pos.le)).smul (exp (2*c))
++      exact (h1.mono_set (Ioi_subset_Ioi one_pos.le)).const_mul (exp (2*c))
+     have h_contOn : ContinuousOn (fun u : ℝ => exp (-(c/u - u)^2)) (Ioi 1) := by
+       apply Real.continuous_exp.comp_continuousOn
+       apply ContinuousOn.neg; apply ContinuousOn.pow
+@@ -229,8 +229,7 @@ theorem glasser_weighted_integrable (c : ℝ) (hc : 0 < c) :
+     have h_deriv : ∀ u ∈ Ioc (0 : ℝ) 1, HasDerivWithinAt (fun u => c / u) (-c / u^2) (Ioc 0 1) u := by
+       intro u hu
+       have hu_ne : u ≠ 0 := ne_of_gt hu.1
+-      convert (HasDerivAt.const_mul c (hasDerivAt_inv hu_ne)).hasDerivWithinAt using 1
+-      field_simp
++      simp only [div_eq_mul_inv]; exact (HasDerivAt.const_mul c (hasDerivAt_inv hu_ne)).hasDerivWithinAt.congr_deriv (by field_simp [sq])
+     -- Apply the key change of variables lemma for integrability
+     rw [← h_image] at h_int_image
+     have h_cov := integrableOn_image_iff_integrableOn_deriv_smul_of_antitoneOn
+@@ -280,7 +279,7 @@ theorem glasser_weighted_integrable (c : ℝ) (hc : 0 < c) :
+     have h_dom_int : IntegrableOn (fun u => c * exp (2*c) * exp (-u^2)) (Ioi 1) := by
+       have h1 : IntegrableOn (fun u => exp (-u^2)) (Ioi 0) := by
+         simpa using integrableOn_Ioi_exp_neg_mul_sq_iff.mpr one_pos
+-      simpa using (h1.mono_set (Ioi_subset_Ioi one_pos.le)).const_mul (c * exp (2*c))
++      exact (h1.mono_set (Ioi_subset_Ioi one_pos.le)).const_mul (c * exp (2*c))
+     have h_contOn : ContinuousOn (fun u : ℝ => (c/u^2) * exp (-(c/u - u)^2)) (Ioi 1) := by
+       apply ContinuousOn.mul
+       · exact continuousOn_const.div (continuousOn_pow 2) (fun x hx => pow_ne_zero 2 (ne_of_gt (lt_trans one_pos hx)))
+diff --git a/OSforGFF/General/SchwartzTranslationDecay.lean b/OSforGFF/General/SchwartzTranslationDecay.lean
+index 7166d7c..776a4ad 100644
+--- a/OSforGFF/General/SchwartzTranslationDecay.lean
++++ b/OSforGFF/General/SchwartzTranslationDecay.lean
+@@ -466,7 +466,7 @@ theorem schwartz_bilinear_prod_integrable
+         measurable_invFun := Measurable.prodMk (measurable_fst.add measurable_snd) measurable_snd }
+     have he_preserves : MeasurePreserving e (volume.prod volume) (volume.prod volume) := by
+       have := measurePreserving_sub_prod (G := E) volume volume
+-      convert this using 1
++      convert this using 1; rfl
+     have h_Ks_shifted : Integrable (fun p : E × E => (K_sing (p.1 - p.2) : ℂ) * g (p.2 - a))
+         (volume.prod volume) := by
+       have heq : (fun p : E × E => (K_sing (p.1 - p.2) : ℂ) * g (p.2 - a)) =
+diff --git a/OSforGFF/Schwinger/Defs.lean b/OSforGFF/Schwinger/Defs.lean
+index 0c56526..00b1672 100644
+--- a/OSforGFF/Schwinger/Defs.lean
++++ b/OSforGFF/Schwinger/Defs.lean
+@@ -316,7 +316,7 @@ private lemma expIPartial_tendsto (x : ℝ) :
+               (fun n => (Complex.I : ℂ) ^ n * (x : ℂ) ^ n / (n.factorial : ℂ))) := by
+     funext N; simp [expIPartial]
+   -- Final: tendsto of our partial sums
+-  simpa [hsum_def] using htend.comp hshift
++  rw [hsum_def]; exact htend.comp hshift
+ 
+ private lemma expIPartial_norm_le (x : ℝ) (N : ℕ) :
+   ‖expIPartial N x‖ ≤ Real.exp (|x|) := by
+diff --git a/OSforGFF/Spacetime/DiscreteSymmetry.lean b/OSforGFF/Spacetime/DiscreteSymmetry.lean
+index 203a5c5..56c9a58 100644
+--- a/OSforGFF/Spacetime/DiscreteSymmetry.lean
++++ b/OSforGFF/Spacetime/DiscreteSymmetry.lean
+@@ -147,7 +147,7 @@ def timeReflectionLE : SpaceTime ≃ₗᵢ[ℝ] SpaceTime :=
+ lemma timeReflection_measurePreserving :
+     MeasurePreserving timeReflection volume volume := by
+   -- Any linear isometry equivalence preserves the volume measure.
+-  simpa [timeReflection] using (timeReflectionLE).measurePreserving
++  exact (timeReflectionLE).measurePreserving
+ 
+ example (x : SpaceTime) :
+     timeReflectionCLM x =
+diff --git a/OSforGFF/Spacetime/Euclidean.lean b/OSforGFF/Spacetime/Euclidean.lean
+index 57ff195..e40cd1b 100644
+--- a/OSforGFF/Spacetime/Euclidean.lean
++++ b/OSforGFF/Spacetime/Euclidean.lean
+@@ -242,7 +242,7 @@ lemma measurePreserving_act (g : E) :
+   have trans : MeasurePreserving (fun x : SpaceTime => x + g.t) μ μ := by
+     refine ⟨(continuous_id.add continuous_const).measurable, ?_⟩
+     simpa using map_add_right_eq_self μ g.t
+-  simpa [act, Function.comp] using trans.comp rot
++  show MeasurePreserving (fun x => g.R x + g.t) μ μ; exact trans.comp rot
+ 
+ -- Helper functions for temperate growth (adapted from OS2.lean)
+ open Function
+@@ -251,7 +251,7 @@ private lemma contDiff_act_inv (g : E) :
+     ContDiff ℝ ⊤ (act g⁻¹) := by
+   have h₁ : ContDiff ℝ ⊤ (fun x : SpaceTime => g⁻¹.R x) := g⁻¹.R.contDiff
+   have h₂ : ContDiff ℝ ⊤ (fun _ : SpaceTime => g⁻¹.t) := contDiff_const
+-  simpa [act, add_comm] using h₁.add h₂
++  show ContDiff ℝ ⊤ (fun x => g⁻¹.R x + g⁻¹.t); exact h₁.add h₂
+ 
+ private lemma fderiv_linear_add_const (L : SpaceTime →L[ℝ] SpaceTime) (c : SpaceTime) (x : SpaceTime) :
+     fderiv ℝ (fun y => L y + c) x = fderiv ℝ L x := by

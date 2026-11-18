@@ -1,0 +1,72 @@
+{
+ "H4_order": 14400,
+ "H4_time_reversing_involutions_by_minus1_count": {
+  "2": 3,
+  "3": 4,
+  "4": 1
+ },
+ "O0_basis": [
+  "1/2 + 1/2*u",
+  "1/2*v - 1/2*uv",
+  "-1/3*u + 1/3*uv",
+  "-uv"
+ ],
+ "T5_per_embedding": [
+  {
+   "index_in_I": 27889,
+   "intersection_equals_O0_image": true,
+   "pi_maps_second_sheet_back_to_I": true,
+   "pi_normalises_intersection": true,
+   "second_sheet_equals_I": false
+  },
+  {
+   "index_in_I": 27889,
+   "intersection_equals_O0_image": true,
+   "pi_maps_second_sheet_back_to_I": true,
+   "pi_normalises_intersection": true,
+   "second_sheet_equals_I": false
+  },
+  {
+   "index_in_I": 27889,
+   "intersection_equals_O0_image": true,
+   "pi_maps_second_sheet_back_to_I": true,
+   "pi_normalises_intersection": true,
+   "second_sheet_equals_I": false
+  },
+  {
+   "index_in_I": 27889,
+   "intersection_equals_O0_image": true,
+   "pi_maps_second_sheet_back_to_I": true,
+   "pi_normalises_intersection": true,
+   "second_sheet_equals_I": false
+  },
+  {
+   "index_in_I": 27889,
+   "intersection_equals_O0_image": true,
+   "pi_maps_second_sheet_back_to_I": true,
+   "pi_normalises_intersection": true,
+   "second_sheet_equals_I": false
+  },
+  {
+   "index_in_I": 27889,
+   "intersection_equals_O0_image": true,
+   "pi_maps_second_sheet_back_to_I": true,
+   "pi_normalises_intersection": true,
+   "second_sheet_equals_I": false
+  }
+ ],
+ "conj_by_pi_in_H4": false,
+ "conj_by_pi_minus1_count": 2,
+ "distinct_second_sheets": 2,
+ "embeddings_of_O0": 6,
+ "icosian_Z_rank": 8,
+ "pi_prime_example": "(-5/4*s5 + 31/4)*I + (-5/4*s5 - 31/4)*J + 5/2*s5*Kq",
+ "plane_perp_111": {
+  "norm167_elements": 12,
+  "units_in_plane": 6
+ },
+ "plane_perp_i": {
+  "norm167_elements": 8,
+  "units_in_plane": 4
+ }
+}

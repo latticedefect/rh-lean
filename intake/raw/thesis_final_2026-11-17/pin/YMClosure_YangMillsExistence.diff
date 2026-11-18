@@ -1,0 +1,27 @@
+--- a/15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean
++++ b/15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean
+@@ -1,6 +1,7 @@
+ import YMClosure.YangMillsMeasure
+ import YMClosure.RicciFlowSurgery
+-import YMClosure.BrandtAsAutomorphicForm
++-- pin (rh-lean intake, 2026-11-17): `import YMClosure.BrandtAsAutomorphicForm` dropped (needs FLT); its one use, the
++-- `example : Type := …BrandtAutomorphicSpace` of the section "The FLT-typed substrate", is commented out below.
+ import YMClosure.Theorem_YM3
+ 
+ /-!
+@@ -149,11 +150,12 @@
+ -- The FLT-typed substrate
+ -- ══════════════════════════════════════════════════════════════════════
+ 
+-/-- **The Brandt module IS an FLT automorphic form space.**
++/- pin: was a doc comment on the `example` below. **The Brandt module IS an FLT automorphic form space.**
+     B₃(167) = WeightTwoAutomorphicForm ℚ (QuaternionAlgebra ℚ (-1) 0 (-167)) ℤ.
+     This is not a hypothesis — it's a type equation via FLT. -/
+-example : Type :=
+-  Framework.YMClosure.BrandtAsAutomorphicForm.BrandtAutomorphicSpace
++-- pin: needs FLT.
++-- example : Type :=
++--   Framework.YMClosure.BrandtAsAutomorphicForm.BrandtAutomorphicSpace
+ 
+ -- ══════════════════════════════════════════════════════════════════════
+ -- The composed Millennium closure

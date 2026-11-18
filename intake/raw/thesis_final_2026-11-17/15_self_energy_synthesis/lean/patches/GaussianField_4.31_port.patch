@@ -1,0 +1,632 @@
+diff --git a/Cylinder/FreeHeatSemigroup.lean b/Cylinder/FreeHeatSemigroup.lean
+index 2689f63..c79c6f7 100644
+--- a/Cylinder/FreeHeatSemigroup.lean
++++ b/Cylinder/FreeHeatSemigroup.lean
+@@ -89,7 +89,7 @@ theorem cylinderHeatSemigroup_spatialTranslation_comm {t : ℝ} (ht : 0 ≤ t)
+     cylinderHeatSemigroup L ht mass (cylinderSpatialTranslation L v f) =
+     cylinderSpatialTranslation L v (cylinderHeatSemigroup L ht mass f) := by
+   simp only [cylinderHeatSemigroup, cylinderSpatialTranslation,
+-    ContinuousLinearMap.smul_apply, map_smul]
++    smul_apply, map_smul]
+   congr 1
+   have h_comp1 : (nuclearTensorProduct_mapCLM (circleHeatSemigroup L ht)
+       (freeHeatSemigroup ht)).comp
+@@ -136,7 +136,7 @@ theorem cylinderHeatSemigroup_timeTranslation_comm {t : ℝ} (ht : 0 ≤ t)
+     cylinderHeatSemigroup L ht mass (cylinderTimeTranslation L τ f) =
+     cylinderTimeTranslation L τ (cylinderHeatSemigroup L ht mass f) := by
+   simp only [cylinderHeatSemigroup, cylinderTimeTranslation,
+-    ContinuousLinearMap.smul_apply, map_smul]
++    smul_apply, map_smul]
+   congr 1
+   have h_comp1 : (nuclearTensorProduct_mapCLM (circleHeatSemigroup L ht)
+       (freeHeatSemigroup ht)).comp
+@@ -182,7 +182,7 @@ theorem cylinderHeatSemigroup_timeReflection_comm {t : ℝ} (ht : 0 ≤ t)
+     cylinderHeatSemigroup L ht mass (cylinderTimeReflection L f) =
+     cylinderTimeReflection L (cylinderHeatSemigroup L ht mass f) := by
+   simp only [cylinderHeatSemigroup, cylinderTimeReflection,
+-    ContinuousLinearMap.smul_apply, map_smul]
++    smul_apply, map_smul]
+   congr 1
+   have h_comp1 : (nuclearTensorProduct_mapCLM (circleHeatSemigroup L ht)
+       (freeHeatSemigroup ht)).comp
+diff --git a/Cylinder/ReflectionPositivity.lean b/Cylinder/ReflectionPositivity.lean
+index 3950bb6..ba634fd 100644
+--- a/Cylinder/ReflectionPositivity.lean
++++ b/Cylinder/ReflectionPositivity.lean
+@@ -123,7 +123,7 @@ theorem laplaceEmbeddingCoord_apply (mass : ℝ) (hmass : 0 < mass) (a : ℕ)
+     (1 / Real.sqrt (2 * resolventFreq L mass a)) *
+     schwartzLaplaceEvalCLM (resolventFreq L mass a) (resolventFreq_pos L mass hmass a)
+       (ntpSliceSchwartz L a f) := by
+-  simp [laplaceEmbeddingCoord, ContinuousLinearMap.smul_apply, smul_eq_mul]
++  simp [laplaceEmbeddingCoord, smul_apply, smul_eq_mul]
+ 
+ /-- **Decay bound for the Laplace embedding coordinates.**
+ 
+diff --git a/GaussianField/ConfigurationEmbedding.lean b/GaussianField/ConfigurationEmbedding.lean
+index 8b5c6c4..751bcba 100644
+--- a/GaussianField/ConfigurationEmbedding.lean
++++ b/GaussianField/ConfigurationEmbedding.lean
+@@ -387,7 +387,7 @@ theorem prokhorov_configuration
+       Measure.comap_apply₀ configBasisEval ν_lim configBasisEval_injective h_nmeas
+         (configBasisEval_measurable hT).nullMeasurableSet,
+       Set.image_preimage_eq_inter_range]
+-    have h_split := measure_inter_add_diff₀ T h_range_nm
++    have h_split := measure_inter_add_sdiff₀ T h_range_nm
+     rw [show T \ Set.range (configBasisEval (E := E)) =
+         T ∩ (Set.range configBasisEval)ᶜ from rfl,
+       measure_mono_null Set.inter_subset_right h_conc, add_zero] at h_split
+@@ -638,7 +638,7 @@ theorem prokhorov_configuration
+         | zero => simp
+         | succ n ih =>
+           simp only [Finset.sum_range_succ, ContinuousLinearMap.add_apply, ih,
+-            ContinuousLinearMap.smul_apply, smul_eq_mul, mul_comm]
++            smul_apply, smul_eq_mul, mul_comm]
+       exact (h.tendsto_sum_nat).congr (fun n => (h_eq n).symm)
+ 
+ end GaussianField
+diff --git a/GaussianField/Construction.lean b/GaussianField/Construction.lean
+index f5f3946..d0d6dc0 100644
+--- a/GaussianField/Construction.lean
++++ b/GaussianField/Construction.lean
+@@ -191,14 +191,14 @@ private lemma coeff_sq_summable (T : E →L[ℝ] H)
+   simp only [ENNReal.toReal_ofNat] at hsumm
+   have hsumm' : Summable (fun n => ‖(c : ℕ → ℝ) n‖^(2 : ℕ)) := by
+     simp only [← Real.rpow_natCast] at hsumm ⊢
+-    convert hsumm using 2
+-  convert hsumm' using 2 with n
+-  rw [coeff, show adaptedONB T h_inf n = adaptedBasis T h_inf n from
+-    (adaptedBasis_eq_ONB T h_inf).symm ▸ rfl]
+-  rw [show @inner ℝ H _ (adaptedBasis T h_inf n) (T f) =
+-    (adaptedBasis T h_inf).repr (T f) n from
+-    ((adaptedBasis T h_inf).repr_apply_apply (T f) n).symm]
+-  simp [sq_abs, ← hc_def]
++    exact hsumm.congr (fun n => rfl)
++  exact hsumm'.congr fun n => by
++    rw [coeff, show adaptedONB T h_inf n = adaptedBasis T h_inf n from
++      (adaptedBasis_eq_ONB T h_inf).symm ▸ rfl]
++    rw [show @inner ℝ H _ (adaptedBasis T h_inf n) (T f) =
++      (adaptedBasis T h_inf).repr (T f) n from
++      ((adaptedBasis T h_inf).repr_apply_apply (T f) n).symm]
++    simp [sq_abs, ← hc_def]
+ 
+ /-- Parseval identity: sum of squared coefficients = ‖T f‖². -/
+ private lemma coeff_parseval (T : E →L[ℝ] H)
+@@ -211,7 +211,7 @@ private lemma coeff_parseval (T : E →L[ℝ] H)
+   simp only [ENNReal.toReal_ofNat] at hlp
+   have hlp' : ‖c‖^(2 : ℕ) = ∑' n, ‖(c : ℕ → ℝ) n‖^(2 : ℕ) := by
+     simp only [← Real.rpow_natCast] at hlp ⊢
+-    convert hlp using 2
++    exact hlp
+   calc ∑' n, (coeff T h_inf n f)^2
+       = ∑' n, ‖(c : ℕ → ℝ) n‖^2 := by
+         congr 1; ext n
+@@ -482,8 +482,14 @@ private lemma hilbertEmbedding_inner (hfin : FiniteDimensional ℝ H) (x y : H)
+   simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+   -- RHS: Parseval for the finite ONB
+   rw [← (stdOrthonormalBasis ℝ H).repr.inner_map_map x y, PiLp.inner_apply]
+-  simp only [real_inner_eq_re_inner ℝ, RCLike.inner_apply, conj_trivial,
+-             RCLike.re_to_real, OrthonormalBasis.repr_apply_apply, mul_comm]
++  congr 1
++  ext i
++  change @inner ℝ H _ ((stdOrthonormalBasis ℝ H) i) y *
++         @inner ℝ H _ ((stdOrthonormalBasis ℝ H) i) x =
++         @inner ℝ ℝ _ (((stdOrthonormalBasis ℝ H).repr x).ofLp i)
++                      (((stdOrthonormalBasis ℝ H).repr y).ofLp i)
++  simp only [OrthonormalBasis.repr_apply_apply, WithLp.ofLp,
++    RCLike.inner_apply, conj_trivial, mul_comm]
+ 
+ /-! ## Measure Definition -/
+ 
+diff --git a/GaussianField/NuclearFactorization.lean b/GaussianField/NuclearFactorization.lean
+index 42c6701..5045d10 100644
+--- a/GaussianField/NuclearFactorization.lean
++++ b/GaussianField/NuclearFactorization.lean
+@@ -49,7 +49,7 @@ lemma summable_one_add_rpow_neg_two :
+   have h := (summable_nat_add_iff (f := fun n => (↑n : ℝ) ^ ((-2) : ℝ)) 1).mpr
+     (Real.summable_nat_rpow.mpr (by norm_num : ((-2) : ℝ) < -1))
+   simp only [Nat.cast_add, Nat.cast_one] at h
+-  convert h using 1; ext m; simp [add_comm]
++  refine h.congr (fun m => ?_); simp [add_comm]
+ 
+ /-! ## Finset sup of polynomial bounds -/
+ 
+@@ -103,7 +103,7 @@ theorem clm_image_growth
+     ∃ (C : ℝ) (p₁ : ℕ), 0 < C ∧
+       ∀ m : ℕ, ‖T (DyninMityaginSpace.basis m)‖ ≤ C * (1 + (m : ℝ)) ^ p₁ := by
+   have hcont : Continuous ((normSeminorm ℝ H).comp T.toLinearMap) := by
+-    convert T.continuous.norm using 1
++    convert T.continuous.norm using 1; ext x; simp [coe_normSeminorm]
+   obtain ⟨s, C₀, hC₀_ne, hle⟩ :=
+     Seminorm.bound_of_continuous DyninMityaginSpace.h_with _ hcont
+   have hfinset_bound : ∃ (C₁ : ℝ) (p₁ : ℕ), 0 < C₁ ∧
+@@ -171,7 +171,7 @@ theorem nuclear_clm_representation
+   · -- (ii) Equicontinuity of φ_m
+     obtain ⟨C_s, hCs_pos, s, hdecay_s⟩ := DyninMityaginSpace.coeff_decay (E := E) s_exp
+     exact ⟨s, C_s, hCs_pos, fun m f => by
+-      simp only [hφ_def, ContinuousLinearMap.smul_apply, smul_eq_mul]
++      simp only [hφ_def, smul_apply, smul_eq_mul]
+       rw [abs_mul, abs_of_pos (Real.rpow_pos_of_pos (by positivity : (0:ℝ) < 1 + ↑m) s_real)]
+       rw [hs_def, Real.rpow_natCast, mul_comm]
+       exact hdecay_s f m⟩
+@@ -180,7 +180,7 @@ theorem nuclear_clm_representation
+     rw [DyninMityaginSpace.expansion_H T w f]
+     congr 1
+     ext m
+-    simp only [hφ_def, hy_def, ContinuousLinearMap.smul_apply, smul_eq_mul,
++    simp only [hφ_def, hy_def, smul_apply, smul_eq_mul,
+                inner_smul_right]
+     have hpos : (0 : ℝ) < 1 + (↑m : ℝ) := by positivity
+     rw [Real.rpow_neg (le_of_lt hpos)]
+diff --git a/GaussianField/NuclearSVD.lean b/GaussianField/NuclearSVD.lean
+index ffa9d02..8c10e78 100644
+--- a/GaussianField/NuclearSVD.lean
++++ b/GaussianField/NuclearSVD.lean
+@@ -65,8 +65,8 @@ theorem ell2_basis_orthonormal : Orthonormal ℝ ell2_basis := by
+     rw [lp.inner_eq_tsum]
+     simp only [lp.coeFn_single, Pi.single_apply]
+     convert tsum_zero (α := ℝ) (β := ℕ) with i
+-    simp only [real_inner_eq_re_inner, RCLike.inner_apply, conj_trivial, RCLike.re_to_real]
+-    split_ifs <;> simp_all
++    case e'_3 => rfl
++    case e'_5 => split_ifs <;> simp_all
+ 
+ /-- ℓ² is infinite-dimensional. -/
+ theorem ell2_not_finiteDimensional : ¬ FiniteDimensional ℝ ell2' := by
+@@ -304,7 +304,7 @@ theorem finset_sum_isCompactOperator
+     (hF : ∀ m ∈ s, IsCompactOperator (F m)) :
+     IsCompactOperator (∑ m ∈ s, F m) := by
+   induction s using Finset.induction with
+-  | empty => convert isCompactOperator_zero with x
++  | empty => simp; exact isCompactOperator_zero
+   | @insert a s ha ih =>
+     rw [Finset.sum_insert ha]
+     exact (hF _ (Finset.mem_insert_self _ _)).add
+@@ -612,11 +612,12 @@ theorem nuclear_sequence_svd
+     have h2 := h.mul_left ((σ_ n)⁻¹ ^ 2)
+     simp only [← mul_pow] at h2
+     convert h2 using 1
+-    rw [mul_pow, inv_pow, h_adjnorm, show σ_ n = Real.sqrt (μ_ n) from rfl,
+-        Real.sq_sqrt (hμ_nn n)]
+-    have hμ_ne : μ_ n ≠ 0 := by
+-      intro h; exact hσ_ne (by simp [σ_, h])
+-    exact (inv_mul_cancel₀ hμ_ne).symm
++    · rfl
++    · rw [mul_pow, inv_pow, h_adjnorm, show σ_ n = Real.sqrt (μ_ n) from rfl,
++          Real.sq_sqrt (hμ_nn n)]
++      have hμ_ne : μ_ n ≠ 0 := by
++        intro h; exact hσ_ne (by simp [σ_, h])
++      exact (inv_mul_cancel₀ hμ_ne).symm
+   · -- (7) Row orthogonality
+     intro n k hnk hσn hσk
+     show HasSum (fun m =>
+@@ -633,11 +634,15 @@ theorem nuclear_sequence_svd
+     rw [h_adj_orth] at h
+     have h2 : HasSum (fun m => (A.adjoint (e n) : ℕ → ℝ) m *
+         (A.adjoint (e k) : ℕ → ℝ) m) 0 := by
+-      convert h using 1; ext m
+-      rw [real_inner_eq_re_inner ℝ, RCLike.inner_apply, conj_trivial, RCLike.re_to_real]; ring
++      convert h using 1
++      · rfl
++      · funext m
++        rw [real_inner_eq_re_inner ℝ, RCLike.inner_apply, conj_trivial, RCLike.re_to_real]; ring
+     have h3 := h2.mul_left ((σ_ n)⁻¹ * (σ_ k)⁻¹)
+     simp only [mul_zero] at h3
+-    convert h3 using 1; ext m; ring
++    convert h3 using 1
++    · rfl
++    · funext m; ring
+   · -- (8) Zero rows
+     intro n hσ m
+     show (if σ_ n = 0 then 0 else (σ_ n)⁻¹ * (A.adjoint (e n) : ℕ → ℝ) m) = 0
+diff --git a/GaussianField/TargetFactorization.lean b/GaussianField/TargetFactorization.lean
+index d920d1c..5f0d974 100644
+--- a/GaussianField/TargetFactorization.lean
++++ b/GaussianField/TargetFactorization.lean
+@@ -103,7 +103,7 @@ theorem nuclear_ell2_embedding_from_decay
+       have h := (summable_nat_add_iff (f := fun n => (↑n : ℝ) ^ ((-4 : ℤ) : ℝ)) 1).mpr
+         (Real.summable_nat_rpow.mpr (by norm_num : ((-4 : ℤ) : ℝ) < -1))
+       simp only [Nat.cast_add, Nat.cast_one] at h
+-      convert h using 1; ext m; push_cast; ring_nf
++      simp_rw [show ∀ m : ℕ, (1 + (m : ℝ)) ^ ((-4 : ℤ) : ℝ) = ((m : ℝ) + 1) ^ ((-4 : ℤ) : ℝ) from fun m => by ring_nf]; exact h
+     exact Summable.of_nonneg_of_le
+       (fun m => by positivity)
+       hsq_bound
+@@ -125,7 +125,7 @@ theorem nuclear_ell2_embedding_from_decay
+     have h := (summable_nat_add_iff (f := fun n => (↑n : ℝ) ^ ((-4 : ℤ) : ℝ)) 1).mpr
+       (Real.summable_nat_rpow.mpr (by norm_num : ((-4 : ℤ) : ℝ) < -1))
+     simp only [Nat.cast_add, Nat.cast_one] at h
+-    convert h using 1; ext m; push_cast; ring_nf
++    refine h.congr (fun m => ?_); push_cast; ring
+   set ζ4 := ∑' (m : ℕ), (1 + (m : ℝ)) ^ ((-4 : ℤ) : ℝ) with hζ4_def
+   have h_norm_sq : ∀ f : E, ‖j_fun f‖ ^ 2 ≤
+       C ^ 2 * ζ4 * ((s.sup DyninMityaginSpace.p) f) ^ 2 := by
+@@ -238,7 +238,7 @@ theorem nuclear_clm_target_factorization
+     intro f w
+     rw [DyninMityaginSpace.expansion_H T w f]
+     congr 1; ext m
+-    simp only [hφ_def, hy_def, ContinuousLinearMap.smul_apply, smul_eq_mul, inner_smul_right]
++    simp only [hφ_def, hy_def, smul_apply, smul_eq_mul, inner_smul_right]
+     have hpos : (0 : ℝ) < 1 + (↑m : ℝ) := by positivity
+     rw [Real.rpow_neg (le_of_lt hpos)]
+     have hne : (1 + (↑m : ℝ)) ^ s_real ≠ 0 := (Real.rpow_pos_of_pos hpos s_real).ne'
+@@ -253,7 +253,7 @@ theorem nuclear_clm_target_factorization
+       |φ m f| ≤ (C_d * (s_d.sup DyninMityaginSpace.p) f) *
+         (1 + (m : ℝ)) ^ ((-2 : ℤ) : ℝ) := by
+     intro m f
+-    simp only [hφ_def, ContinuousLinearMap.smul_apply, smul_eq_mul]
++    simp only [hφ_def, smul_apply, smul_eq_mul]
+     rw [abs_mul, abs_of_pos (Real.rpow_pos_of_pos (by positivity : (0:ℝ) < 1 + ↑m) s_real)]
+     have hpos : (0 : ℝ) < 1 + (↑m : ℝ) := by positivity
+     have hd := hdecay_strong f m
+diff --git a/GeneralResults/NuclearExtensionComplex.lean b/GeneralResults/NuclearExtensionComplex.lean
+index cf8ff72..9d96ec2 100644
+--- a/GeneralResults/NuclearExtensionComplex.lean
++++ b/GeneralResults/NuclearExtensionComplex.lean
+@@ -843,7 +843,7 @@ theorem schwartz_nuclear_extension (d n : ℕ)
+       -- fs = Fin.elim0 since Fin 0 → X is a subsingleton
+       have hfs : fs = Fin.elim0 := Subsingleton.elim fs Fin.elim0
+       subst hfs
+-      simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, schwartzPointEvalCLM_apply,
++      simp only [smul_apply, smul_eq_mul, schwartzPointEvalCLM_apply,
+         complexProductTensor_apply, Finset.univ_eq_empty, Finset.prod_empty, mul_one]
+     · -- n ≥ 1: the main case
+       haveI : Inhabited (Fin n) := ⟨⟨0, hn⟩⟩
+diff --git a/HeatKernel/Axioms.lean b/HeatKernel/Axioms.lean
+index b4d65f9..4a4e56f 100644
+--- a/HeatKernel/Axioms.lean
++++ b/HeatKernel/Axioms.lean
+@@ -53,7 +53,7 @@ private theorem spectral_decay_bound (σ : ℕ → ℝ) (hσ : IsBoundedSeq σ)
+   obtain ⟨Cσ, hCσ⟩ := hσ
+   obtain ⟨C, hC_pos, s, hdecay⟩ := DyninMityaginSpace.coeff_decay (E := E) 2
+   refine ⟨s, |Cσ| * C + 1, by positivity, fun m f => ?_⟩
+-  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
++  simp only [smul_apply, smul_eq_mul]
+   have hpos : (0 : ℝ) < 1 + (↑m : ℝ) := by positivity
+   have hm2_pos : (0 : ℝ) < (1 + (↑m : ℝ)) ^ 2 := by positivity
+   have hcd := hdecay f m
+@@ -116,7 +116,7 @@ theorem spectralCLM_coord (σ : ℕ → ℝ) (hσ : IsBoundedSeq σ) (f : E) (m
+     (spectral_decay_bound σ hσ).choose_spec.choose
+     (spectral_decay_bound σ hσ).choose_spec.choose_spec.choose
+     (spectral_decay_bound σ hσ).choose_spec.choose_spec.choose_spec).choose_spec f m
+-  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul] at h
++  simp only [smul_apply, smul_eq_mul] at h
+   exact h
+ 
+ /-- spectralCLM with the zero sequence is zero. -/
+@@ -136,7 +136,7 @@ theorem spectralCLM_smul (c : ℝ) (σ : ℕ → ℝ) (hσ : IsBoundedSeq σ)
+       c • spectralCLM σ hσ := by
+   ext f : 1
+   refine Subtype.ext (funext fun m => ?_)
+-  simp only [ContinuousLinearMap.smul_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
++  simp only [smul_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+   rw [spectralCLM_coord, spectralCLM_coord]
+   ring
+ 
+diff --git a/Lattice/AsymmetricLaplacian.lean b/Lattice/AsymmetricLaplacian.lean
+index f770743..e0459fe 100644
+--- a/Lattice/AsymmetricLaplacian.lean
++++ b/Lattice/AsymmetricLaplacian.lean
+@@ -94,7 +94,7 @@ theorem asymMassOperator_eq_symmetric (a mass : ℝ) :
+     asymMassOperator N a a mass = massOperator 2 N a mass := by
+   ext f x
+   simp only [asymMassOperator, massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply, Pi.smul_apply,
+     smul_eq_mul]
+   have h := asymFiniteLaplacian_eq_symmetric N a f x
+diff --git a/Lattice/CirculantDFT.lean b/Lattice/CirculantDFT.lean
+index ca396b8..23da1ba 100644
+--- a/Lattice/CirculantDFT.lean
++++ b/Lattice/CirculantDFT.lean
+@@ -1001,7 +1001,7 @@ theorem negLaplacian1d_cos_eigenvalue (N : ℕ) [NeZero N] (a : ℝ) (_ha : a 
+     rw [← massOperator_eq_matrix_mulVec]]
+   -- Expand massOperator = -finiteLaplacian + 0²·id
+   simp only [massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply,
+     Pi.smul_apply, smul_eq_mul]
+   -- Unfold finiteLaplacian
+@@ -1048,7 +1048,7 @@ theorem negLaplacian1d_sin_eigenvalue (N : ℕ) [NeZero N] (a : ℝ) (_ha : a 
+     simp only [negLaplacianMatrix]
+     rw [← massOperator_eq_matrix_mulVec]]
+   simp only [massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply,
+     Pi.smul_apply, smul_eq_mul]
+   simp only [finiteLaplacian, ContinuousLinearMap.coe_mk',
+diff --git a/Lattice/CirculantDFT2d.lean b/Lattice/CirculantDFT2d.lean
+index 04e2193..c6d7491 100644
+--- a/Lattice/CirculantDFT2d.lean
++++ b/Lattice/CirculantDFT2d.lean
+@@ -56,7 +56,7 @@ theorem dft_1d_eigenvalue_pointwise (a : ℝ) (ha : a ≠ 0)
+     simp only [negLaplacianMatrix]
+     rw [← massOperator_eq_matrix_mulVec]] at hev
+   simp only [massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply,
+     Pi.smul_apply, smul_eq_mul, sq, mul_zero, zero_mul, add_zero] at hev
+   simp only [finiteLaplacian, ContinuousLinearMap.coe_mk',
+@@ -79,7 +79,7 @@ theorem massOperator_product_eigenvector (a mass : ℝ) (ha : a ≠ 0)
+     (latticeEigenvalue1d N a m₁ + latticeEigenvalue1d N a m₂ + mass ^ 2) *
+       (latticeFourierBasisFun N m₁ (x 0) * latticeFourierBasisFun N m₂ (x 1)) := by
+   simp only [massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply,
+     Pi.smul_apply, smul_eq_mul]
+   simp only [finiteLaplacian, ContinuousLinearMap.coe_mk',
+diff --git a/Lattice/FKG.lean b/Lattice/FKG.lean
+index dfd3974..a423128 100644
+--- a/Lattice/FKG.lean
++++ b/Lattice/FKG.lean
+@@ -2041,7 +2041,7 @@ theorem massOperator_offDiag_nonpos (d N : ℕ) [NeZero N] (a mass : ℝ)
+   intro x y hxy
+   -- Unfold mass operator entry to CLM operations
+   simp only [massOperatorEntry, massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul]
+   -- The delta function at y evaluates to 0 at x ≠ y
+   have hδ : finLatticeDelta d N y x = 0 := by
+@@ -2122,7 +2122,7 @@ theorem gaussianDensity_integrable (a mass : ℝ) (ha : 0 < a) (hmass : 0 < mass
+       mass ^ 2 * ∑ x, φ x ^ 2 ≤ ∑ x, φ x * (massOperator d N a mass φ) x := by
+     intro φ
+     simp only [massOperator, ContinuousLinearMap.add_apply,
+-      ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++      ContinuousLinearMap.neg_apply, smul_apply,
+       ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul]
+     have split : ∀ x : FinLatticeSites d N,
+         φ x * (-(finiteLaplacian d N a φ) x + mass ^ 2 * φ x) =
+diff --git a/Lattice/Laplacian.lean b/Lattice/Laplacian.lean
+index 08509fa..95c2626 100644
+--- a/Lattice/Laplacian.lean
++++ b/Lattice/Laplacian.lean
+@@ -609,7 +609,7 @@ theorem massOperator_pos_def (d N : ℕ) [NeZero N] (a mass : ℝ)
+     (f : FinLatticeField d N) (hf : f ≠ 0) :
+     0 < ∑ x, f x * (massOperator d N a mass f) x := by
+   simp only [massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply, Pi.smul_apply,
+     smul_eq_mul]
+   have split : ∀ x : FinLatticeSites d N,
+diff --git a/Lattice/SpectralCovariance.lean b/Lattice/SpectralCovariance.lean
+index f0bfc02..1188159 100644
+--- a/Lattice/SpectralCovariance.lean
++++ b/Lattice/SpectralCovariance.lean
+@@ -65,7 +65,7 @@ theorem massOperator_selfAdjoint (a mass : ℝ)
+     ∑ x, f x * (massOperator d N a mass g) x =
+     ∑ x, (massOperator d N a mass f) x * g x := by
+   simp only [massOperator, ContinuousLinearMap.add_apply,
+-    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
++    ContinuousLinearMap.neg_apply, smul_apply,
+     ContinuousLinearMap.id_apply, Pi.add_apply, Pi.neg_apply, Pi.smul_apply,
+     smul_eq_mul]
+   -- Split into Laplacian and mass terms
+diff --git a/Nuclear/NuclearSpace.lean b/Nuclear/NuclearSpace.lean
+index 6777071..d7c96af 100644
+--- a/Nuclear/NuclearSpace.lean
++++ b/Nuclear/NuclearSpace.lean
+@@ -79,7 +79,7 @@ lemma exists_CLF_le_seminorm
+   by_cases hf : f = 0
+   · exact ⟨0, by simp [hf, map_zero], fun x => by simp⟩
+   · -- Define linear functional on span {f} with value q(f) at f
+-    let f₀ := LinearPMap.mkSpanSingleton (K := ℝ) f (q f) hf
++    let f₀ : E →ₗ.[ℝ] ℝ := LinearPMap.mkSpanSingleton (K := ℝ) f (q f) hf
+     -- Apply Hahn-Banach extension with N = q (sublinear)
+     obtain ⟨g, hg_ext, hg_le⟩ := exists_extension_of_le_sublinear f₀ q
+       (fun c hc x => by -- positive homogeneity: q(c • x) = c * q(x) for c > 0
+@@ -460,7 +460,7 @@ theorem DyninMityaginSpace.toNuclearSpace (E : Type*)
+       rw [mul_comm]
+       calc |hN.coeff m x| * (1 + (m : ℝ)) ^ (S + 2) ≤ C₂ * (s₂.sup hN.p) x :=
+               hcoeff_decay x m
+-        _ = (C₂nn : ℝ) * (s₂.sup hN.p) x := by simp [hC₂nn_def]
++        _ = (C₂nn : ℝ) * (s₂.sup hN.p) x := by norm_cast
+         _ = (C₂nn • s₂.sup hN.p) x := by simp [NNReal.smul_def]
+         _ ≤ (C₁nn • s₁.sup hN.p) x + (C₂nn • s₂.sup hN.p) x :=
+             le_add_of_nonneg_left (apply_nonneg _ x)
+diff --git a/SchwartzNuclear/HermiteFunctions.lean b/SchwartzNuclear/HermiteFunctions.lean
+index bba474d..3aa9356 100644
+--- a/SchwartzNuclear/HermiteFunctions.lean
++++ b/SchwartzNuclear/HermiteFunctions.lean
+@@ -295,9 +295,8 @@ private theorem deriv_hermiteEval_mul_gaussian (m : ℕ) (x : ℝ) :
+     simp [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, Polynomial.map_id]
+   rw [hpoly]
+   have hexp : deriv (fun u : ℝ => Real.exp (-(u ^ 2 / 2))) x = -x * gaussian x := by
+-    have h1 : HasDerivAt (fun u : ℝ => -(u ^ 2 / 2)) (-x) x := by
+-      have := ((hasDerivAt_pow 2 x).div_const 2).neg
+-      convert this using 1; ring
++    have h1 : HasDerivAt (fun u : ℝ => -(u ^ 2 / 2)) (-x) x :=
++      ((hasDerivAt_pow 2 x).div_const 2).neg.congr_deriv (by simp [mul_comm])
+     exact h1.exp.deriv.trans (mul_comm _ _)
+   rw [hexp]
+   -- Hermite recurrence: H_{m+1}(x) = x · Hₘ(x) - Hₘ'(x)
+@@ -838,19 +837,19 @@ theorem deriv_hermiteFunction (n : ℕ) (x : ℝ) :
+     rwa [mul_comm] at hcomp
+   -- Compute HasDerivAt for the exponential part
+   have hexp_hasderiv : HasDerivAt (fun u : ℝ => Real.exp (-(u ^ 2) / 2)) (-x * e) x := by
+-    have h1 : HasDerivAt (fun u : ℝ => -(u ^ 2) / 2) (-x) x := by
+-      have := ((hasDerivAt_pow 2 x).neg.div_const 2)
+-      convert this using 1; ring
++    have h1 : HasDerivAt (fun u : ℝ => -(u ^ 2) / 2) (-x) x :=
++      ((hasDerivAt_pow 2 x).neg.div_const 2).congr_deriv (by push_cast; ring)
+     have h2 := h1.exp
+     rw [he_def]
+-    convert h2 using 1; ring
++    rwa [mul_comm] at h2
+   -- Compute HasDerivAt for the product poly * exp (pointwise, not Pi.mul)
+   have hprod : HasDerivAt (fun u => (hermiteR n).eval (u * Real.sqrt 2) * Real.exp (-(u ^ 2) / 2))
+       (Real.sqrt 2 * (Polynomial.derivative (hermiteR n)).eval (x * Real.sqrt 2) * e +
+        (hermiteR n).eval (x * Real.sqrt 2) * (-x * e)) x := by
+-    have := hpoly_hasderiv.mul hexp_hasderiv
+-    rw [he_def] at this
+-    convert this using 2
++    have h := hpoly_hasderiv.mul hexp_hasderiv
++    simp only [Pi.mul_def] at h
++    rw [he_def] at h
++    convert h using 2
+   -- Compute HasDerivAt for the full hermiteFunction = c_n * (poly * exp)
+   have hfn_eq : hermiteFunction n = fun u =>
+       hermiteFunctionNormConst n * ((hermiteR n).eval (u * Real.sqrt 2) * Real.exp (-(u ^ 2) / 2)) := by
+@@ -993,8 +992,9 @@ private lemma hasDerivAt_hermiteFunction_sq (n : ℕ) (x : ℝ) :
+       (2 * hermiteFunction n x * deriv (hermiteFunction n) x) x := by
+   have hd : HasDerivAt (hermiteFunction n) (deriv (hermiteFunction n) x) x :=
+     ((hermiteFunction_contDiff n 1).differentiable one_ne_zero x).hasDerivAt
+-  have := hd.mul hd
+-  convert this using 1; ring
++  have h := hd.mul hd
++  simp only [Pi.mul_def] at h
++  exact h.congr_deriv (by ring)
+ 
+ /-- The derivative of hermiteFunction n is in L² (as a MemLp function). -/
+ private lemma deriv_hermiteFunction_memLp (n : ℕ) :
+@@ -1358,7 +1358,7 @@ theorem sobolevHermite_hs_sum_bound (s : ℝ) (hs : 1/2 < s) :
+     have h := (summable_nat_add_iff (f := fun n => (↑n : ℝ) ^ (-2 * s)) 1).mpr
+       (Real.summable_nat_rpow.mpr hexp)
+     simp only [Nat.cast_add, Nat.cast_one] at h
+-    convert h using 1; ext m; simp [add_comm]
++    exact h.congr (fun n => by simp [add_comm])
+   exact ⟨∑' (i : ℕ), (1 + (i : ℝ)) ^ (-2 * s), fun N =>
+     hsumm.sum_le_tsum (Finset.range N) (fun i _ =>
+       Real.rpow_nonneg (by positivity : (0 : ℝ) ≤ 1 + ↑i) _)⟩
+diff --git a/SmoothCircle/Basic.lean b/SmoothCircle/Basic.lean
+index 5f23e6f..b2ebc69 100644
+--- a/SmoothCircle/Basic.lean
++++ b/SmoothCircle/Basic.lean
+@@ -52,7 +52,7 @@ namespace SmoothMap_Circle
+ 
+ instance instFunLike : FunLike (SmoothMap_Circle L ℝ) ℝ ℝ where
+   coe f := f.toFun
+-  coe_injective' f g h := by cases f; cases g; congr
++  coe_injective f g h := by cases f; cases g; congr
+ 
+ @[ext]
+ theorem ext {f g : SmoothMap_Circle L ℝ} (h : ∀ x, f x = g x) : f = g :=
+diff --git a/SmoothCircle/Nuclear.lean b/SmoothCircle/Nuclear.lean
+index 5ebc227..3ed8d66 100644
+--- a/SmoothCircle/Nuclear.lean
++++ b/SmoothCircle/Nuclear.lean
+@@ -152,7 +152,7 @@ private theorem ibp_trig_bound (k : ℕ) (m : ℕ) (hm : 0 < m) :
+       have h_rw : (fun x => Real.cos (c * x)) = fun x =>
+           Real.cos (2 * Real.pi * ↑m * x / L) := by
+         ext x; simp [hc_def]; ring_nf
+-      rw [h_rw] at h_ibp; clear h_rw
++      simp_rw [show ∀ x, Real.cos (c * x) = Real.cos (2 * Real.pi * ↑m * x / L) from congr_fun h_rw] at h_ibp; clear h_rw
+       simp only [h_ibp, hv0, hvL, mul_zero, sub_zero, zero_sub]
+       -- The remaining integral: ∫ (deriv f) · v = (L/(2πm)) ∫ (deriv f) · sin
+       rw [show (fun x => deriv (⇑f) x * v x) =
+@@ -201,7 +201,7 @@ private theorem ibp_trig_bound (k : ℕ) (m : ℕ) (hm : 0 < m) :
+       have h_rw : (fun x => Real.sin (c * x)) = fun x =>
+           Real.sin (2 * Real.pi * ↑m * x / L) := by
+         ext x; simp [hc_def']; ring_nf
+-      rw [h_rw] at h_ibp; clear h_rw
++      simp_rw [show ∀ x, Real.sin (c * x) = Real.sin (2 * Real.pi * ↑m * x / L) from congr_fun h_rw] at h_ibp; clear h_rw
+       rw [h_ibp, hw_eq, sub_self, zero_sub]
+       rw [show (fun x => deriv (⇑f) x * w x) =
+           fun x => -(L / (2 * Real.pi * m)) * ((derivSC f) x * Real.cos (c * x)) from by
+diff --git a/SmoothCircle/Restriction.lean b/SmoothCircle/Restriction.lean
+index 35a0eeb..c5249d5 100644
+--- a/SmoothCircle/Restriction.lean
++++ b/SmoothCircle/Restriction.lean
+@@ -63,8 +63,8 @@ theorem continuous_eval_at (x : ℝ) :
+   -- Enough to show the linear functional f ↦ f(x) is bounded by a seminorm
+   set lm : SmoothMap_Circle L ℝ →ₗ[ℝ] ℝ :=
+     { toFun := fun f => f x
+-      map_add' := fun f g => add_apply f g x
+-      map_smul' := fun r f => smul_apply r f x }
++      map_add' := fun f g => rfl
++      map_smul' := fun r f => by simp [RingHom.id_apply, smul_eq_mul] }
+   change Continuous lm
+   apply WithSeminorms.continuous_of_isBounded smoothCircle_withSeminorms (norm_withSeminorms ℝ ℝ)
+   intro _
+@@ -72,7 +72,9 @@ theorem continuous_eval_at (x : ℝ) :
+   simp only [Seminorm.comp_apply, Finset.sup_singleton, NNReal.smul_def,
+     Seminorm.smul_apply, NNReal.coe_mk]
+   -- Goal: (normSeminorm ℝ ℝ) (lm f) ≤ 1 • sobolevSeminorm 0 f
+-  rw [one_smul, coe_normSeminorm, Real.norm_eq_abs]
++  simp only [coe_normSeminorm, Real.norm_eq_abs]
++  have : (⟨1, by norm_num⟩ : NNReal) = (1 : NNReal) := rfl
++  rw [this, NNReal.coe_one, one_smul]
+   calc |f x| = ‖iteratedDeriv 0 (⇑f) x‖ := by
+         rw [iteratedDeriv_zero]; exact (Real.norm_eq_abs _).symm
+     _ ≤ sobolevSeminorm 0 f := norm_iteratedDeriv_le_sobolevSeminorm' f 0 x
+@@ -82,8 +84,8 @@ theorem continuous_eval_at (x : ℝ) :
+ def circleRestrictionLM (N : ℕ) [NeZero N] :
+     SmoothMap_Circle L ℝ →ₗ[ℝ] (ZMod N → ℝ) where
+   toFun f k := Real.sqrt (circleSpacing L N) * f (circlePoint L N k)
+-  map_add' f g := by ext k; simp [add_apply, mul_add]
+-  map_smul' r f := by ext k; simp [smul_apply, mul_left_comm]
++  map_add' f g := by ext k; simp [mul_add]
++  map_smul' r f := by ext k; simp [mul_left_comm]
+ 
+ /-- The circle restriction map: sample a smooth periodic function at N lattice points.
+ 
+diff --git a/Torus/Symmetry.lean b/Torus/Symmetry.lean
+index e82a2f1..6e1b51a 100644
+--- a/Torus/Symmetry.lean
++++ b/Torus/Symmetry.lean
+@@ -72,8 +72,8 @@ def circleReflection : SmoothMap_Circle L ℝ →L[ℝ] SmoothMap_Circle L ℝ w
+             rw [show -(x + L) = -x - L from by ring]
+             exact f.periodic'.neg (-x)
+           smooth' := f.smooth'.comp contDiff_neg }
+-      map_add' := fun f g => by ext x; exact add_apply f g (-x)
+-      map_smul' := fun r f => by ext x; exact smul_apply r f (-x) }
++      map_add' := fun f g => by ext x; rfl
++      map_smul' := fun r f => by ext x; rfl }
+   cont := by
+     -- Continuity: reflection preserves all Sobolev sup norms
+     -- The toLinearMap defined above
+@@ -85,15 +85,14 @@ def circleReflection : SmoothMap_Circle L ℝ →L[ℝ] SmoothMap_Circle L ℝ w
+               rw [show -(x + L) = -x - L from by ring]
+               exact f.periodic'.neg (-x)
+             smooth' := f.smooth'.comp contDiff_neg }
+-        map_add' := fun f g => by ext x; exact add_apply f g (-x)
+-        map_smul' := fun r f => by ext x; exact smul_apply r f (-x) }
++        map_add' := fun f g => by ext x; rfl
++        map_smul' := fun r f => by ext x; rfl }
+     change Continuous lm
+     apply WithSeminorms.continuous_of_isBounded smoothCircle_withSeminorms smoothCircle_withSeminorms
+     intro k
+     refine ⟨{k}, ⟨⟨1, by norm_num⟩, fun f => ?_⟩⟩
+-    simp only [Seminorm.comp_apply, Finset.sup_singleton, Seminorm.smul_apply, NNReal.smul_def,
+-      NNReal.coe_mk, one_smul]
+-    -- Goal: sobolevSeminorm k (reflected f) ≤ sobolevSeminorm k f
++    simp only [Seminorm.comp_apply, Finset.sup_singleton, Seminorm.smul_apply, NNReal.smul_def]
++    rw [show (⟨1, by norm_num⟩ : NNReal) = (1 : NNReal) from rfl, NNReal.coe_one, one_smul]
+     exact sobolevSeminorm_affine_precomp_le (-1) 0 (by norm_num) k f _
+       (fun x => by simp [lm, neg_mul])
+ 
+@@ -109,8 +108,8 @@ def circleTranslation (v : ℝ) :
+             rw [show x + L - v = (x - v) + L from by ring]
+             exact f.periodic' (x - v)
+           smooth' := f.smooth'.comp (contDiff_id.sub contDiff_const) }
+-      map_add' := fun f g => by ext x; exact add_apply f g (x - v)
+-      map_smul' := fun r f => by ext x; exact smul_apply r f (x - v) }
++      map_add' := fun f g => by ext x; rfl
++      map_smul' := fun r f => by ext x; rfl }
+   cont := by
+     -- Continuity: translation preserves all Sobolev sup norms
+     set lm : SmoothMap_Circle L ℝ →ₗ[ℝ] SmoothMap_Circle L ℝ :=
+@@ -121,14 +120,14 @@ def circleTranslation (v : ℝ) :
+               rw [show x + L - v = (x - v) + L from by ring]
+               exact f.periodic' (x - v)
+             smooth' := f.smooth'.comp (contDiff_id.sub contDiff_const) }
+-        map_add' := fun f g => by ext x; exact add_apply f g (x - v)
+-        map_smul' := fun r f => by ext x; exact smul_apply r f (x - v) }
++        map_add' := fun f g => by ext x; rfl
++        map_smul' := fun r f => by ext x; rfl }
+     change Continuous lm
+     apply WithSeminorms.continuous_of_isBounded smoothCircle_withSeminorms smoothCircle_withSeminorms
+     intro k
+     refine ⟨{k}, ⟨⟨1, by norm_num⟩, fun f => ?_⟩⟩
+-    simp only [Seminorm.comp_apply, Finset.sup_singleton, Seminorm.smul_apply, NNReal.smul_def,
+-      NNReal.coe_mk, one_smul]
++    simp only [Seminorm.comp_apply, Finset.sup_singleton, Seminorm.smul_apply, NNReal.smul_def]
++    rw [show (⟨1, by norm_num⟩ : NNReal) = (1 : NNReal) from rfl, NNReal.coe_one, one_smul]
+     exact sobolevSeminorm_affine_precomp_le 1 (-v) (by norm_num) k f _
+       (fun x => by show f (x - v) = f (1 * x + -v); ring_nf)
+ 

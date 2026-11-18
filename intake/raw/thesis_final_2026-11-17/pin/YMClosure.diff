@@ -1,0 +1,11 @@
+--- a/15_self_energy_synthesis/lean/YMClosure.lean
++++ b/15_self_energy_synthesis/lean/YMClosure.lean
+@@ -8,7 +8,7 @@
+ import YMClosure.CMSZLatticeAtH167
+ import YMClosure.BrandtAsCMSZBigraph
+ import YMClosure.SpherePackingStubs
+-import YMClosure.BrandtAsAutomorphicForm
++-- pin (rh-lean intake, 2026-11-17): `import YMClosure.BrandtAsAutomorphicForm` dropped (needs FLT).
+ import YMClosure.Theorem_YM1
+ import YMClosure.Theorem_YM2
+ import YMClosure.Theorem_YM3

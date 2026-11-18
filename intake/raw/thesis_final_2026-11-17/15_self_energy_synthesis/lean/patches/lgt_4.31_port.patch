@@ -1,0 +1,14 @@
+diff --git a/LGT/MassGap/YMMeasure.lean b/LGT/MassGap/YMMeasure.lean
+index 3d7d20c..a994e1d 100644
+--- a/LGT/MassGap/YMMeasure.lean
++++ b/LGT/MassGap/YMMeasure.lean
+@@ -335,7 +335,8 @@ theorem ymMeasure_isProbabilityMeasure
+   -- Turn ∫ 1 = 1 into (ymMeasure univ) = 1.
+   have : ((ymMeasure G n d N β plaq) Set.univ).toReal = 1 := by
+     have := hInt
+-    simpa [integral_const, Measure.restrict_univ] using this
++    simp only [MeasureTheory.integral_const, MeasureTheory.Measure.restrict_univ, smul_eq_mul, mul_one] at this
++    exact this
+   -- Upgrade toReal = 1 to the ENNReal value = 1.
+   have hlt : (ymMeasure G n d N β plaq) Set.univ < ⊤ := by
+     -- If univ had measure ⊤, toReal would be 0, contradicting 1.

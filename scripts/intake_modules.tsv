@@ -284,3 +284,58 @@ HolonomyTrace	intake/raw/plans_2026-11-17/ym_gap_newer/HolonomyTrace.lean
 WindingCopies	intake/raw/plans_2026-11-17/ym_gap_newer/WindingCopies.lean
 HankelGap	intake/raw/plans_2026-11-17/ym_gap_newer/HankelGap.lean
 TreeFoldDoor	intake/raw/plans_2026-11-17/ym_gap_newer/TreeFoldDoor.lean
+# thesis_final_2026-11-17 (NOTES.md): the 15 sphere-packing port modules of the E₂ closure that RHClose.EisensteinFricke imports, then the folder's modules that compile (not BrandtAsAutomorphicForm, ContinuumBridge, AxiomCheck)
+SpherePacking.ModularForms.BigO	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/BigO.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.Equivs	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/Equivs.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.IteratedDerivs	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/IteratedDerivs.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.TSumDerivWithin	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/TSumDerivWithin.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.Basic	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/Basic.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.Cotangent	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/Cotangent.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.G2	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/G2.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.QExpansion	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/QExpansion.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SummableLemmas.IntPNat	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/IntPNat.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.Cauchylems	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/Cauchylems.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.LimUnderLemmas	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/LimUnderLemmas.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.TendsToLemmas	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/TendsToLemmas.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.E2.Basic	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Basic.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.SlashActionAuxil	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+SpherePacking.ModularForms.E2.Transform	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
+RHClose.EisensteinFricke	intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFricke.lean		intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final
+Framework.Substrate.SpinlessBootstrap	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/SpinlessBootstrap.lean		intake/raw/thesis_final_2026-11-17/lean
+Framework.Substrate.HagedornGibbsBias	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/HagedornGibbsBias.lean		intake/raw/thesis_final_2026-11-17/lean
+SheetSwapIcosian	intake/raw/thesis_final_2026-11-17/09_strong_yangmills_qed_precision/review_checks_2026-10-29/sheet_swap_icosian/SheetSwapIcosian.lean
+YMClosure.FourLevelPackage	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FourLevelPackage.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.IntegerMassGapPositivity	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/IntegerMassGapPositivity.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.FoldUnfoldOperator	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FoldUnfoldOperator.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.HeckeOperatorsFromFLT	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/HeckeOperatorsFromFLT.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CMSZLatticeAtH167	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CMSZLatticeAtH167.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.BrandtAsCMSZBigraph	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtAsCMSZBigraph.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.SpherePackingStubs	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpherePackingStubs.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.SpinCountsByDecide	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpinCountsByDecide.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.VacuumStability	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/VacuumStability.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.StrongResolventContraction	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/StrongResolventContraction.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.KreinMassGap	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/KreinMassGap.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangProof	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangProof.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangAsano	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangAsano.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangClose	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangClose.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangFull	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangFull.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangNSpin	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpin.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.LeeYangNSpinFull	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.YangMillsAtLevel167	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsAtLevel167.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Theorem_YM1	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Theorem_YM2	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM2.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Theorem_YM3	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM3.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.ClayCorollary	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/ClayCorollary.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CascadeAsProjectiveLimit	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CascadeAsProjectiveLimit.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.BCSK25SurfaceSumLink	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BCSK25SurfaceSumLink.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Cha21AreaLawComposition	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Cha21AreaLawComposition.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CNS25_SigmaModel_FromBrandt	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CNS25_SigmaModel_FromBrandt.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.Viazovska_E8_Cascade_d8	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Viazovska_E8_Cascade_d8.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.CKMRV_Leech_Cascade_d24	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CKMRV_Leech_Cascade_d24.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.BrandtGJBridge	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtGJBridge.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.NissimDeligneComposition	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.RicciFlowSurgery	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowSurgery.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.RicciFlowConvergence	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.YangMillsMeasure	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsMeasure.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure.YangMillsExistence	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+YMClosure	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean

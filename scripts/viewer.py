@@ -221,6 +221,12 @@ AREA_OF_PREFIX = {
     'RH.DimCascade': 6, 'RH.CollapseBridge': 6,
     'RH.FlipTemperature': 7,
     'PowerSeries': 9, 'RH.Thesis.PackingE8': 9,
+    # intake thesis_final_2026-11-17: the thesis's Yang–Mills closure (Brandt), its Lee–Yang files, the bootstrap and
+    # Hawking–Page identities, the level-N Eisenstein form
+    'YMClosure': 4, 'Framework': 4, 'IntegerMassGapPositivity': 4, 'VacuumStability': 4,
+    'YMClosure.LeeYangProof': 2, 'YMClosure.LeeYangAsano': 2, 'YMClosure.LeeYangClose': 2, 'YMClosure.LeeYangFull': 2,
+    'YMClosure.LeeYangNSpin': 2, 'YMClosure.LeeYangNSpinFull': 2,
+    'Framework.Substrate.SpinlessBootstrap': 1, 'Framework.Substrate.HagedornGibbsBias': 3, 'RHClose.EisensteinFricke': 5,
     'RH.WiringPass': 10, 'RH.WiringAuto': 10, 'ZetaPoleDoor': 10, 'TestA': 10, 'TestB': 10, 'TestC': 10, 'TestD': 10, 'TestE': 10, 'TestF': 10, 'TestG': 10, 'TestH': 10,
 }
 # Namespaces matched only exactly (their sub-namespaces are NOT swept in), so a broad parent never hides unclassified work.

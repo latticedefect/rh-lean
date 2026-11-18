@@ -1,0 +1,14 @@
+--- a/15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean
++++ b/15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean
+@@ -4,7 +4,10 @@
+ Authors: Brandt-FCC-Kerr Framework
+ -/
+ import Mathlib.Analysis.SpecialFunctions.Pow.Real
+-import YMClosure.BrandtAsAutomorphicForm
++-- pin (rh-lean intake, 2026-11-17): `import YMClosure.BrandtAsAutomorphicForm` (needs FLT; nothing in this file uses
++-- it) replaced by that file's non-FLT imports.
++import Mathlib.Algebra.Quaternion
++import YMClosure.CMSZLatticeAtH167
+ 
+ /-!
+ # `Theorem YM-1` — Yang-Mills at every finite level (unconditional)

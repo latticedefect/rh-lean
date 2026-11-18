@@ -1,0 +1,38 @@
+name = "ChFifteen"
+defaultTargets = ["YMClosure"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+warn.sorry = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+# FLT vendored as a Lake require — pin matches its v4.31.0 toolchain.
+# First build green at 2026-06-20 Session 2. Activating FLT vendor.
+[[require]]
+name = "FLT"
+git = "https://github.com/ImperialCollegeLondon/FLT.git"
+rev = "main"
+
+# Nissim's lattice gauge theory mass gap + OS axioms for GFF.
+# Manifest manually pinned to our batteries/aesop revs.
+[[require]]
+name = "lgt"
+git = "https://github.com/mrdouglasny/lgt.git"
+rev = "main"
+
+[[require]]
+name = "OSforGFF"
+git = "https://github.com/mrdouglasny/OSforGFF.git"
+rev = "main"
+
+[[lean_lib]]
+name = "YMClosure"
+globs = ["YMClosure", "YMClosure.*"]

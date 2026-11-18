@@ -355,3 +355,11 @@ Cosmetic leftovers: ~60 `simpa ... using!` sites and 16 `convert!` sites (listed
 
 `python3 work_spl_mi/drive2.py order_closure.txt` (repo root) compiles every non-ok module in dependency order, applying the
 automatic `using!` repair; `python3 work_spl_mi/mklog.py` regenerates the table.
+
+## 2026-11-17: one module did not compile
+
+`SpherePacking.ModularForms.SlashActionAuxil` failed at the pin (7 errors) when rebuilt for
+`intake/raw/thesis_final_2026-11-17/` (`RHClose.EisensteinFricke` needs `E2.Transform`, which imports it): the renaming pass's
+`open ModularForm hiding E₄ E₆` (line 83) names `ModularForm.E₄`, which this file does not import, so the `open` failed and
+`slash_action_eq'_iff`, `SL_slash_apply` were unknown. Changed to `open ModularForm`; with it the 15 modules of the `E2.Transform`
+closure compile. The other port modules were not rebuilt.

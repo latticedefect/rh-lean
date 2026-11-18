@@ -80,7 +80,7 @@ section slash_action
 
 variable (f : ℍ → ℂ) (k : ℤ) (z : ℍ)
 
-open ModularForm hiding E₄ E₆
+open ModularForm
 
 theorem modular_negI_smul : negI.1 • z = z := by
   have h : negI.1 = -1 := by

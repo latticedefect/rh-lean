@@ -1,0 +1,200 @@
+diff --git a/MarkovSemigroups/Convergence/Doeblin.lean b/MarkovSemigroups/Convergence/Doeblin.lean
+index 48e56ca..f412004 100644
+--- a/MarkovSemigroups/Convergence/Doeblin.lean
++++ b/MarkovSemigroups/Convergence/Doeblin.lean
+@@ -336,10 +336,10 @@ theorem doeblin_correlation_decay {X : Type*} [MeasurableSpace X]
+                   induction d with
+                   | zero => simpa using measurable_id
+                   | succ d ih =>
+-                      simpa [MarkovKernel.transferOp, Function.iterate_succ] using
+-                        ih.comp (Measure.measurable_bind' K.measurable)
+-                simpa [MarkovKernel.iteratePoint] using
+-                  h_transfer_meas.comp Measure.measurable_dirac
++                      simp only [Function.iterate_succ]; unfold MarkovKernel.transferOp
++                      exact ih.comp (Measure.measurable_bind' K.measurable)
++                unfold MarkovKernel.iteratePoint
++                exact h_transfer_meas.comp Measure.measurable_dirac
+               have h_plus : Measurable fun x =>
+                   ENNReal.toReal (∫⁻ y, ENNReal.ofReal (f₂ y) ∂(K.iteratePoint d x)) :=
+                 Measurable.ennreal_toReal <|
+diff --git a/MarkovSemigroups/Coupling/CanonicalCoupling.lean b/MarkovSemigroups/Coupling/CanonicalCoupling.lean
+index 356cc3b..868cc49 100644
+--- a/MarkovSemigroups/Coupling/CanonicalCoupling.lean
++++ b/MarkovSemigroups/Coupling/CanonicalCoupling.lean
+@@ -191,7 +191,7 @@ theorem canonicalMaximalCoupling_fst [Countable S] [MeasurableSingletonClass S]
+   rw [Measure.map_add _ _ measurable_fst]
+   -- Step 2: diagonal part
+   have hd : ((μ ⊓ ν).map (fun a => (a, a))).map Prod.fst = μ ⊓ ν := by
+-    rw [Measure.map_map measurable_fst measurable_diag]; convert Measure.map_id using 2
++    rw [Measure.map_map measurable_fst measurable_diag]; exact Measure.map_id
+   rw [hd, Measure.map_smul]
+   have hp : ((μ - μ ⊓ ν).prod (ν - μ ⊓ ν)).map Prod.fst =
+       (ν - μ ⊓ ν) Set.univ • (μ - μ ⊓ ν) := Measure.map_fst_prod
+@@ -212,7 +212,7 @@ theorem canonicalMaximalCoupling_snd [Countable S] [MeasurableSingletonClass S]
+   unfold canonicalMaximalCoupling
+   rw [Measure.map_add _ _ measurable_snd]
+   have hd : ((μ ⊓ ν).map (fun a => (a, a))).map Prod.snd = μ ⊓ ν := by
+-    rw [Measure.map_map measurable_snd measurable_diag]; convert Measure.map_id using 2
++    rw [Measure.map_map measurable_snd measurable_diag]; exact Measure.map_id
+   rw [hd, Measure.map_smul]
+   have hp : ((μ - μ ⊓ ν).prod (ν - μ ⊓ ν)).map Prod.snd =
+       (μ - μ ⊓ ν) Set.univ • (ν - μ ⊓ ν) := Measure.map_snd_prod
+@@ -317,8 +317,7 @@ theorem canonicalMaximalCoupling_ne
+     -- Diagonal part: 0
+     have hdiag_ne : ((μ ⊓ ν).map (fun a => (a, a))) {p : S × S | p.1 ≠ p.2} = 0 := by
+       rw [Measure.map_apply measurable_diag hne_meas]
+-      convert (μ ⊓ ν).empty
+-      ext x; simp
++      simp only [Set.preimage_setOf_eq, ne_eq, not_true_eq_false, Set.setOf_false, measure_empty]
+     -- Product part on {ne} = total mass of product (since diagonal has 0 mass)
+     have hprod_ne : ((μ - μ ⊓ ν).prod (ν - μ ⊓ ν)) {p : S × S | p.1 ≠ p.2} =
+         ((μ - μ ⊓ ν).prod (ν - μ ⊓ ν)) Set.univ := by
+diff --git a/MarkovSemigroups/Coupling/ProkhorovCoupling.lean b/MarkovSemigroups/Coupling/ProkhorovCoupling.lean
+index 7df97ec..0c69c24 100644
+--- a/MarkovSemigroups/Coupling/ProkhorovCoupling.lean
++++ b/MarkovSemigroups/Coupling/ProkhorovCoupling.lean
+@@ -237,7 +237,7 @@ theorem canonicalMaximalCoupling_compact_fst
+   unfold canonicalMaximalCoupling_compact
+   rw [Measure.map_add _ _ measurable_fst]
+   have hd : ((μ ⊓ ν).map (fun a => (a, a))).map Prod.fst = μ ⊓ ν := by
+-    rw [Measure.map_map measurable_fst measurable_diag]; convert Measure.map_id using 2
++    rw [Measure.map_map measurable_fst measurable_diag]; exact Measure.map_id
+   rw [hd, Measure.map_smul]
+   have hp : ((μ - μ ⊓ ν).prod (ν - μ ⊓ ν)).map Prod.fst =
+       (ν - μ ⊓ ν) Set.univ • (μ - μ ⊓ ν) := Measure.map_fst_prod
+@@ -259,7 +259,7 @@ theorem canonicalMaximalCoupling_compact_snd
+   unfold canonicalMaximalCoupling_compact
+   rw [Measure.map_add _ _ measurable_snd]
+   have hd : ((μ ⊓ ν).map (fun a => (a, a))).map Prod.snd = μ ⊓ ν := by
+-    rw [Measure.map_map measurable_snd measurable_diag]; convert Measure.map_id using 2
++    rw [Measure.map_map measurable_snd measurable_diag]; exact Measure.map_id
+   rw [hd, Measure.map_smul]
+   have hp : ((μ - μ ⊓ ν).prod (ν - μ ⊓ ν)).map Prod.snd =
+       (μ - μ ⊓ ν) Set.univ • (ν - μ ⊓ ν) := Measure.map_snd_prod
+diff --git a/MarkovSemigroups/Coupling/TVCoupling.lean b/MarkovSemigroups/Coupling/TVCoupling.lean
+index 76dad59..9dce19b 100644
+--- a/MarkovSemigroups/Coupling/TVCoupling.lean
++++ b/MarkovSemigroups/Coupling/TVCoupling.lean
+@@ -193,19 +193,19 @@ theorem tvNorm_eq_of_hahn (μ ν : Measure X)
+   have decompose_real (m : Measure X) [IsFiniteMeasure m] (A : Set X) (_hA : MeasurableSet A) :
+       (m A).toReal = (m (A ∩ s)).toReal + (m (A ∩ sᶜ)).toReal := by
+     rw [← ENNReal.toReal_add (measure_ne_top m _) (measure_ne_top m _)]
+-    congr 1; rw [← diff_eq]; exact (measure_inter_add_diff A hs).symm
++    congr 1; rw [← diff_eq]; exact (measure_inter_add_sdiff A hs).symm
+   have decompose_s (m : Measure X) [IsFiniteMeasure m] (A : Set X) (hA : MeasurableSet A) :
+       (m s).toReal = (m (A ∩ s)).toReal + (m (Aᶜ ∩ s)).toReal := by
+     rw [← ENNReal.toReal_add (measure_ne_top m _) (measure_ne_top m _)]
+     congr 1
+     rw [inter_comm A s, inter_comm Aᶜ s, ← diff_eq]
+-    exact (measure_inter_add_diff s hA).symm
++    exact (measure_inter_add_sdiff s hA).symm
+   have decompose_sc (m : Measure X) [IsFiniteMeasure m] (A : Set X) (hA : MeasurableSet A) :
+       (m sᶜ).toReal = (m (A ∩ sᶜ)).toReal + (m (Aᶜ ∩ sᶜ)).toReal := by
+     rw [← ENNReal.toReal_add (measure_ne_top m _) (measure_ne_top m _)]
+     congr 1
+     rw [inter_comm A sᶜ, inter_comm Aᶜ sᶜ, ← diff_eq]
+-    exact (measure_inter_add_diff sᶜ hA).symm
++    exact (measure_inter_add_sdiff sᶜ hA).symm
+   apply le_antisymm
+   · -- sSup ≤ ν(s) - μ(s): every |μ(A) - ν(A)| ≤ ν(s) - μ(s)
+     apply csSup_le
+@@ -302,7 +302,7 @@ theorem overlapMeasure_mass (μ ν : Measure X)
+         -- Diff: μ(s\A) + ν(sᶜ∩A) vs ν(s\A) + μ(sᶜ∩A) by key
+         calc μ s + ν sᶜ
+             = (μ (s ∩ A) + μ (s \ A)) + (ν (sᶜ ∩ A) + ν (sᶜ \ A)) := by
+-              rw [measure_inter_add_diff s hAm, measure_inter_add_diff sᶜ hAm]
++              rw [measure_inter_add_sdiff s hAm, measure_inter_add_sdiff sᶜ hAm]
+           _ = μ (s ∩ A) + ν (sᶜ \ A) + (μ (s \ A) + ν (sᶜ ∩ A)) := by
+               abel
+           _ ≤ μ (s ∩ A) + ν (sᶜ \ A) + (ν (s \ A) + μ (sᶜ ∩ A)) := by
+@@ -315,7 +315,7 @@ theorem overlapMeasure_mass (μ ν : Measure X)
+                   show s \ A = Aᶜ ∩ s from by ext; simp [mem_diff]; tauto,
+                   show sᶜ \ A = Aᶜ \ s from by ext; simp [mem_diff]; tauto]
+           _ = μ A + ν Aᶜ := by
+-              rw [measure_inter_add_diff A hs, measure_inter_add_diff Aᶜ hs]
++              rw [measure_inter_add_sdiff A hs, measure_inter_add_sdiff Aᶜ hs]
+       -- Step 2: μ(A) + ν(Aᶜ) ≤ μ(t) + ν(tᶜ)
+       calc μ s + ν sᶜ
+           ≤ μ A + ν Aᶜ := h_hahn_bound
+@@ -482,9 +482,8 @@ theorem exists_maximal_coupling (μ ν : Measure X)
+     have hdiag_ne : ∀ (m : Measure X), (m.map diag) {p : X × X | p.1 ≠ p.2} = 0 := by
+       intro m
+       rw [Measure.map_apply hdiag hne_meas]
+-      convert m.empty
+-      ext x
+-      simp [diag, mem_preimage, mem_setOf_eq]
++      simp only [Set.preimage_setOf_eq, diag, ne_eq, Prod.mk.injEq,
++                 and_self, not_true, Set.setOf_false, measure_empty]
+     -- Step 2: γ is supported on sᶜ, β is supported on s
+     -- Therefore (γ.prod β) is supported on sᶜ × s ⊆ {p | p.1 ≠ p.2}
+     have hγ_support : ∀ A, MeasurableSet A → γ (A ∩ s) = 0 := by
+diff --git a/MarkovSemigroups/Dobrushin/CondKernelDLR.lean b/MarkovSemigroups/Dobrushin/CondKernelDLR.lean
+index e074c51..390108f 100644
+--- a/MarkovSemigroups/Dobrushin/CondKernelDLR.lean
++++ b/MarkovSemigroups/Dobrushin/CondKernelDLR.lean
+@@ -187,6 +187,7 @@ private lemma lintegral_fiberMeasure_eq_measure
+     (prodEquiv N_f).measurableSet_image.mpr hA
+   -- {ω | (b, ω) ∈ e '' A} = Prod.mk b ⁻¹' (e '' A) definitionally
+   convert Measure.lintegral_condKernel_mem hA' using 1
++  · rfl
+   -- ρ (e '' A) = μ A
+   rw [Measure.map_apply (prodEquiv N_f).measurable hA']
+   congr 1
+diff --git a/MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean b/MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean
+index c75e660..5bd9305 100644
+--- a/MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean
++++ b/MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean
+@@ -1123,7 +1123,7 @@ theorem IsCoreFin_smul (c : ℝ) {f : (Fin n → ℝ) → ℝ} (hf : IsCoreFin f
+     have hsmul : fderiv ℝ (c • f) x = c • fderiv ℝ f x := by
+       exact congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := f) (c := c)) x
+     rw [partialDeriv, hsmul]
+-    simp only [smul_eq_mul, ContinuousLinearMap.smul_apply]
++    simp only [smul_eq_mul, smul_apply]
+     calc
+       ‖c * partialDeriv i f x‖ = ‖c‖ * ‖partialDeriv i f x‖ := norm_mul _ _
+       _ ≤ ‖c‖ * M := mul_le_mul_of_nonneg_left ((hM x).2.1 i) (norm_nonneg _)
+@@ -1135,7 +1135,7 @@ theorem IsCoreFin_smul (c : ℝ) {f : (Fin n → ℝ) → ℝ} (hf : IsCoreFin f
+       have hsmul : fderiv ℝ (c • f) y = c • fderiv ℝ f y := by
+         exact congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := f) (c := c)) y
+       rw [partialDeriv, hsmul]
+-      simp [partialDeriv, smul_eq_mul, ContinuousLinearMap.smul_apply]
++      simp [partialDeriv, smul_eq_mul, smul_apply]
+     rw [hpartial]
+     change ‖(fderiv ℝ (c • partialDeriv i f) x) (Pi.single i 1)‖ ≤ ‖c‖ * M
+     have hsmul : fderiv ℝ (c • partialDeriv i f) x =
+@@ -1143,7 +1143,7 @@ theorem IsCoreFin_smul (c : ℝ) {f : (Fin n → ℝ) → ℝ} (hf : IsCoreFin f
+       exact congrFun
+         (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := partialDeriv i f) (c := c)) x
+     rw [hsmul]
+-    simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
++    simp only [smul_apply, smul_eq_mul]
+     calc
+       ‖c * secondPartial i f x‖ = ‖c‖ * ‖secondPartial i f x‖ := norm_mul _ _
+       _ ≤ ‖c‖ * M := mul_le_mul_of_nonneg_left ((hM x).2.2 i) (norm_nonneg _)
+@@ -1156,7 +1156,7 @@ theorem partialDeriv_mul (i : Fin n) {f g : (Fin n → ℝ) → ℝ}
+   have hdg : DifferentiableAt ℝ g x := (hg.differentiable (by simp)).differentiableAt
+   unfold partialDeriv
+   rw [fderiv_mul hdf hdg, ContinuousLinearMap.add_apply]
+-  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
++  simp only [smul_apply, smul_eq_mul]
+   ring
+ 
+ theorem IsCoreFin_mul {f g : (Fin n → ℝ) → ℝ} (hf : IsCoreFin f) (hg : IsCoreFin g) :
+@@ -1249,7 +1249,7 @@ theorem IsCoreFin_mul {f g : (Fin n → ℝ) → ℝ} (hf : IsCoreFin f) (hg : I
+   have hsmul : fderiv ℝ (c • f) x = c • fderiv ℝ f x := by
+     exact congrFun (fderiv_const_smul_field (𝕜 := ℝ) (R := ℝ) (f := f) (c := c)) x
+   rw [partialDeriv, hsmul]
+-  simp [partialDeriv, smul_eq_mul, ContinuousLinearMap.smul_apply]
++  simp [partialDeriv, smul_eq_mul, smul_apply]
+ 
+ theorem partialDeriv_add (i : Fin n) {f g : (Fin n → ℝ) → ℝ}
+     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) :
+@@ -1270,7 +1270,7 @@ theorem partialDeriv_rpow (i : Fin n) {f : (Fin n → ℝ) → ℝ} (hf : ContDi
+     (hf.differentiable (by simp)).differentiableAt.hasFDerivAt
+   have h := hfx.rpow_const (p := r) (Or.inl (hfne x))
+   unfold partialDeriv
+-  rw [h.fderiv, ContinuousLinearMap.smul_apply, smul_eq_mul]
++  rw [h.fderiv, smul_apply, smul_eq_mul]
+ 
+ /-- **Strictly-positive `rpow` closure for `IsCoreFin`.** If `f` is a Gaussian
+ core function bounded below by some `ε > 0`, then `x ↦ f x ^ r` is again core, for

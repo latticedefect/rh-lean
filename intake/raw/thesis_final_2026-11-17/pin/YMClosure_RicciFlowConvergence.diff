@@ -1,0 +1,54 @@
+--- a/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean
++++ b/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean
+@@ -245,7 +245,8 @@
+ -- §6b. The orbit-a Laplacian golden algebra — b and β₀ from φ
+ -- ══════════════════════════════════════════════════════════════════════
+ 
+-/-- **The orbit-a Laplacian golden algebra** (receipts 265, 266, 2026-06-23).
++/-! pin (rh-lean intake, 2026-11-17): this was a doc comment with no declaration after it, an error at v4.33.1; made
++a module comment. **The orbit-a Laplacian golden algebra** (receipts 265, 266, 2026-06-23).
+ 
+     The orbit-a eigenvalues of B₂(167) are {1/φ, -φ}. The corresponding
+     eigenvalues of the graph Laplacian L = 3I - B are {3 - 1/φ, 3 + φ}.
+@@ -270,14 +271,12 @@
+ 
+ /-- The golden identity: φ - 1/φ = 1. -/
+ theorem phi_minus_inv_phi : φ - 1 / φ = 1 := by
+-  unfold φ
+-  have h5 : (0 : ℝ) < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
+-  have hphi_pos : (0 : ℝ) < (1 + Real.sqrt 5) / 2 := by linarith
+-  have hphi_ne : (1 + Real.sqrt 5) / 2 ≠ 0 := ne_of_gt hphi_pos
+-  rw [div_sub_div _ _ hphi_ne (two_ne_zero)]
+-  rw [div_eq_iff (mul_ne_zero hphi_ne two_ne_zero)]
+-  have h5sq : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+-  nlinarith [h5sq]
++  -- pin (rh-lean intake, 2026-11-17): the original `rw [div_sub_div _ _ hphi_ne two_ne_zero]` no longer matches the
++  -- goal at v4.33.1; the same statement from `phi_sq`.
++  have hne : φ ≠ 0 := phi_pos.ne'
++  have h := phi_sq
++  field_simp
++  nlinarith [h]
+ 
+ /-- The orbit-a Laplacian trace: (3 - 1/φ) + (3 + φ) = 6 + (φ - 1/φ) = 7 = b.
+     PROVED from phi_minus_inv_phi. -/
+@@ -288,15 +287,11 @@
+ /-- The orbit-a Laplacian determinant: (3 - 1/φ)(3 + φ) = 11 = β₀.
+     PROVED from φ² = φ + 1 and φ - 1/φ = 1. -/
+ theorem orbitA_laplacian_prod : (3 - 1 / φ) * (3 + φ) = 11 := by
+-  unfold φ
+-  have h5 : (0 : ℝ) < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
+-  have hphi_pos : (0 : ℝ) < (1 + Real.sqrt 5) / 2 := by linarith
+-  have hphi_ne : (1 + Real.sqrt 5) / 2 ≠ 0 := ne_of_gt hphi_pos
+-  rw [sub_mul, div_mul_eq_mul_div, mul_comm 3 ((1 + Real.sqrt 5) / 2),
+-      mul_div_assoc']
+-  have h5sq : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+-  field_simp
+-  nlinarith [h5sq]
++  -- pin (rh-lean intake, 2026-11-17): the original `rw [sub_mul, div_mul_eq_mul_div, mul_comm 3 …]` no longer
++  -- matches at v4.33.1; the same statement as `8 + 3(φ − 1/φ)` and `phi_minus_inv_phi`.
++  have hne : φ ≠ 0 := phi_pos.ne'
++  have e : (3 - 1 / φ) * (3 + φ) = 8 + 3 * (φ - 1 / φ) := by field_simp; ring
++  rw [e, phi_minus_inv_phi]; norm_num
+ 
+ /-- The orbit-a Laplacian minimal polynomial: μ² - 7μ + 11 = 0.
+     Both roots are the orbit-a Laplacian eigenvalues. -/

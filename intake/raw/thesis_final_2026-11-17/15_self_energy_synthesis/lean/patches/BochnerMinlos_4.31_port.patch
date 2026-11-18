@@ -1,0 +1,49 @@
+diff --git a/Bochner/PositiveDefinite.lean b/Bochner/PositiveDefinite.lean
+index c685d43..9787675 100644
+--- a/Bochner/PositiveDefinite.lean
++++ b/Bochner/PositiveDefinite.lean
+@@ -187,9 +187,9 @@ lemma mul (hpd : IsPositiveDefinite φ) {ψ : α → ℂ} (hψ : IsPositiveDefin
+     let B : Matrix (Fin m) (Fin m) ℂ := fun i j => ψ (x i - x j)
+     let e : Fin m → Fin m × Fin m := fun i => (i, i)
+     have hA : A.PosSemidef := by
+-      simpa [A] using kernelMatrix_posSemidef hpd x
++      convert kernelMatrix_posSemidef hpd x using 1; ext i j; simp [A]
+     have hB : B.PosSemidef := by
+-      simpa [B] using kernelMatrix_posSemidef hψ x
++      convert kernelMatrix_posSemidef hψ x using 1; ext i j; simp [B]
+     have hK : (A ⊗ₖ B).PosSemidef := hA.kronecker hB
+     have hSub : ((A ⊗ₖ B).submatrix e e).PosSemidef := hK.submatrix e
+     have hnonneg := hSub.dotProduct_mulVec_nonneg c
+diff --git a/Minlos/SazonovTightness.lean b/Minlos/SazonovTightness.lean
+index 0fd09dc..c0aadf1 100644
+--- a/Minlos/SazonovTightness.lean
++++ b/Minlos/SazonovTightness.lean
+@@ -451,7 +451,7 @@ private lemma tendsto_exp_slope' (A : ℝ) :
+         ((hasDerivAt_id (0 : ℝ)).mul_const A)
+       simp [zero_mul, Real.exp_zero] at this; exact this
+     have h2 : HasDerivAt (fun _ : ℝ => (1 : ℝ)) 0 0 := hasDerivAt_const 0 1
+-    convert h1.sub h2 using 1; simp
++    exact h1.sub h2 |>.congr_deriv (by simp)
+   have := hd.tendsto_slope_zero_right
+   simp only [zero_add, zero_mul, Real.exp_zero, sub_self, sub_zero] at this
+   exact this.congr fun t => by rw [smul_eq_mul, ← div_eq_inv_mul]
+@@ -959,9 +959,16 @@ theorem orthonormal_diag_le_hilbert_trace (S : H →L[ℝ] H) (hS : S.IsPositive
+       (∑' k, @inner ℝ H _ (b k) (S (b k)) -
+        ∑ j, @inner ℝ H _ (v j) (S (v j))) := by
+     have h := ((hsum.hasSum.sub (hA.add hA)).add hB)
+-    convert h using 1
+-    · ext k; ring
+-    · ring
++    have h2 := h.congr_fun (fun k => show
++        @inner ℝ H _ (b k) (S (b k)) - 2 * @inner ℝ H _ (Pv (b k)) (S (b k)) +
++        @inner ℝ H _ (Pv (b k)) (S (Pv (b k))) =
++        @inner ℝ H _ (b k) (S (b k)) - (@inner ℝ H _ (Pv (b k)) (S (b k)) +
++        @inner ℝ H _ (Pv (b k)) (S (b k))) + @inner ℝ H _ (Pv (b k)) (S (Pv (b k))) by ring)
++    rwa [show (∑' (b_1 : ι), @inner ℝ H _ (b b_1) (S (b b_1)) -
++        (∑ j, @inner ℝ H _ (v j) (S (v j)) + ∑ j, @inner ℝ H _ (v j) (S (v j))) +
++        ∑ j, @inner ℝ H _ (v j) (S (v j))) =
++        (∑' k, @inner ℝ H _ (b k) (S (b k)) - ∑ j, @inner ℝ H _ (v j) (S (v j))) from
++        by ring] at h2
+   linarith [hQ.tsum_eq]
+ 
+ omit [CompleteSpace H] in

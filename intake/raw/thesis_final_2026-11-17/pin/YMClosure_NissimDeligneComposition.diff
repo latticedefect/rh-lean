@@ -1,0 +1,12 @@
+--- a/15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean
++++ b/15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean
+@@ -3,7 +3,8 @@
+ import YMClosure.Theorem_YM3
+ import YMClosure.StrongResolventContraction
+ import YMClosure.LeeYangFull
+-import OSforGFF.OS.Axioms
++-- pin (rh-lean intake, 2026-11-17): `import OSforGFF.OS.Axioms` dropped (the package is not here; the file names it
++-- only in comments).
+ 
+ /-!
+ # Nissim-Deligne Composition — Yang-Mills Closure at Level 167
