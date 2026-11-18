@@ -2,7 +2,8 @@
 -- could be useful that got flattened or disproved in thesis final", "yeah make tasks for all of these and get them in").
 -- The Eisenstein congruence on the sealed Brandt data of `RH.FillM8`: at each certified level `11 ≤ q ≤ 293` the photon
 -- line and the cusp lattice span a sublattice of index `numerator((q - 1)/12)`, with cyclic quotient, and the cusp lattice
--- holds a vector on which `T₂` acts as `3 = 2 + 1` modulo that index. Compile:
+-- holds a vector on which `T₂` acts as `3 = 2 + 1` modulo that index. The door at the end (Tom: "Yes, write it") is the
+-- sealed Brandt–Banach door with its vectors in the span of the congruence vectors; its open input is `hbanach`. Compile:
 -- `lake env lean intake/raw/plans_2026-11-17/eisenstein_congruence/EisensteinIndex.lean`.
 -- Intake only: not built, not in the DAG.
 import Definitions.Def_RH_Tower_FillM8
@@ -11,6 +12,8 @@ import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.GroupTheory.Index
 import Mathlib.Data.Matrix.Mul
+import Vendor.Whole.Nov16.RicciHorth
+import Vendor.Whole.Nov03.DoorWiden
 
 set_option autoImplicit false
 
@@ -266,8 +269,92 @@ theorem eisenstein_congruence167 :
   have := eisenstein_congruence c167 good167 0
   rwa [h83] at this
 
+/-! ## The door: the Brandt–Banach door with its vectors in the span of the congruence vectors -/
+
+/-- The cusp component of the class `i` over the reals: the congruence vector `w = N·eᵢ − v` divided by the modulus
+`N = deg v`. -/
+noncomputable def cuspClass (c : BrandtCert n) (i : Fin n) : Fin n → ℝ :=
+  fun j => (congrVec c i j : ℝ) / (deg (photon c) : ℝ)
+
+/-- `wᵢ / N = eᵢ − v / N`: the class vector minus its component on the photon line along the cusp lattice. -/
+theorem cuspClass_eq (c : BrandtCert n) (i : Fin n) (hN : deg (photon c) ≠ 0) :
+    cuspClass c i = fun j => (Pi.single i (1 : ℝ) : Fin n → ℝ) j - (photon c j : ℝ) / (deg (photon c) : ℝ) := by
+  have hN' : (deg (photon c) : ℝ) ≠ 0 := by exact_mod_cast hN
+  funext j
+  rcases eq_or_ne j i with rfl | h
+  · simp only [cuspClass, congrVec, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one]
+    push_cast
+    field_simp
+  · simp only [cuspClass, congrVec, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_of_ne h, mul_zero,
+      zero_sub]
+    push_cast
+    ring
+
+/-- At a good level the cusp component of every class has coordinate sum `0`. -/
+theorem sum_cuspClass {q : ℕ} (c : BrandtCert n) (hg : c.Good q) (i : Fin n) : ∑ j, cuspClass c i j = 0 := by
+  have h := mem_cusp.mp (eisenstein_congruence c hg i).1
+  rw [deg_apply] at h
+  have h' : (∑ j, (congrVec c i j : ℝ)) = 0 := by exact_mod_cast h
+  simp only [cuspClass]
+  rw [← Finset.sum_div, h', zero_div]
+
+/-- A real combination of the cusp components of the classes. -/
+noncomputable def congrSpan (c : BrandtCert n) (a : Fin n → ℝ) : Fin n → ℝ := ∑ i, a i • cuspClass c i
+
+theorem sum_congrSpan {q : ℕ} (c : BrandtCert n) (hg : c.Good q) (a : Fin n → ℝ) : ∑ j, congrSpan c a j = 0 := by
+  simp only [congrSpan, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum, sum_cuspClass c hg, mul_zero, Finset.sum_const_zero]
+
+/-- The cascade levels of a sequence of Brandt certificates good at primes `q k ≠ 2`. -/
+noncomputable def congrLevels (nk : ℕ → ℕ) (c : (k : ℕ) → BrandtCert (nk k)) (q : ℕ → ℕ)
+    (hq : ∀ k, (q k).Prime) (hq2 : ∀ k, q k ≠ 2) (hg : ∀ k, (c k).Good (q k)) :
+    ℕ → RH.CascadeBridge.CascadeLevel :=
+  fun k => (c k).cascadeLevel (hq k) (hq2 k) (hg k)
+
+/-- The door's vectors: at step `n`, level `k` and window `g`, the combination `a n k g` of the cusp components of the
+classes of level `k`. -/
+noncomputable def congrU (nk : ℕ → ℕ) (c : (k : ℕ) → BrandtCert (nk k)) (q : ℕ → ℕ)
+    (hq : ∀ k, (q k).Prime) (hq2 : ∀ k, q k ≠ 2) (hg : ∀ k, (c k).Good (q k))
+    (a : ℕ → (k : ℕ) → (ℝ → ℝ) → Fin (nk k) → ℝ) :
+    ℕ → ∀ k : ℕ, (ℝ → ℝ) → (congrLevels nk c q hq hq2 hg k).V :=
+  fun n k g => congrSpan (c k) (a n k g)
+
+/-- The door's vectors are orthogonal to the photon in every level's form. -/
+theorem congrU_orth (nk : ℕ → ℕ) (c : (k : ℕ) → BrandtCert (nk k)) (q : ℕ → ℕ)
+    (hq : ∀ k, (q k).Prime) (hq2 : ∀ k, q k ≠ 2) (hg : ∀ k, (c k).Good (q k))
+    (a : ℕ → (k : ℕ) → (ℝ → ℝ) → Fin (nk k) → ℝ) (n k : ℕ) (g : ℝ → ℝ) :
+    (congrLevels nk c q hq hq2 hg k).B (congrU nk c q hq hq2 hg a n k g) (congrLevels nk c q hq hq2 hg k).H = 0 := by
+  have := (c k).nonempty (hq k) (hg k)
+  have h := RH.RicciHorth.esForm_mass ((c k).toLevelData (hq k) (hq2 k) (hg k)) (congrSpan (c k) (a n k g))
+  show ((c k).toLevelData (hq k) (hq2 k) (hg k)).toCascadeLevel.B (congrSpan (c k) (a n k g))
+      ((c k).toLevelData (hq k) (hq2 k) (hg k)).toCascadeLevel.H = 0
+  rw [h, sum_congrSpan (c k) (hg k), zero_mul]
+
+/-- **The Eisenstein-congruence door.** Let `c k` be Brandt certificates good at primes `q k ≠ 2` and `a n k g` real
+coefficients on the classes of level `k`; put `U n k g = Σᵢ a n k g i · wᵢ / N_k`, a combination of the congruence
+vectors over the modulus. If for every `n ≥ 2` and every pole-free window `g` of level `n + 1` there is `κ ∈ [0, 1)`
+with `|−B_{k+1}(U, U) − weilForm n g| ≤ κ |−B_k(U, U) − weilForm n g|` at every `k`, then `RiemannHypothesis`. On the
+proof path: the widening step through the Brandt–Banach door, with its photon-orthogonality supplied by the cusp lattice
+the congruence vectors span; the contraction `hbanach` is the open input. -/
+theorem rh_of_congruence_banach (nk : ℕ → ℕ) (c : (k : ℕ) → BrandtCert (nk k)) (q : ℕ → ℕ)
+    (hq : ∀ k, (q k).Prime) (hq2 : ∀ k, q k ≠ 2) (hg : ∀ k, (c k).Good (q k))
+    (a : ℕ → (k : ℕ) → (ℝ → ℝ) → Fin (nk k) → ℝ)
+    (hbanach : ∀ n : ℕ, 2 ≤ n → ∀ g : ℝ → ℝ, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 →
+      ∃ κ : ℝ, 0 ≤ κ ∧ κ < 1 ∧
+        ∀ k, |(-(congrLevels nk c q hq hq2 hg (k + 1)).B (congrU nk c q hq hq2 hg a n (k + 1) g)
+                (congrU nk c q hq hq2 hg a n (k + 1) g)) - RH.Thesis.weilForm (n : ℝ) g|
+          ≤ κ * |(-(congrLevels nk c q hq hq2 hg k).B (congrU nk c q hq hq2 hg a n k g)
+                (congrU nk c q hq hq2 hg a n k g)) - RH.Thesis.weilForm (n : ℝ) g|) :
+    RiemannHypothesis :=
+  RH.Plans.DoorWiden.rh_of_brandt_banach (congrLevels nk c q hq hq2 hg) (congrU nk c q hq hq2 hg a)
+    (fun n _ g _ _ k => congrU_orth nk c q hq hq2 hg a n k g) hbanach
+
 end RH.FillM8.BrandtCert.Eisenstein
 
+#print axioms RH.FillM8.BrandtCert.Eisenstein.rh_of_congruence_banach
+#print axioms RH.FillM8.BrandtCert.Eisenstein.congrU_orth
+#print axioms RH.FillM8.BrandtCert.Eisenstein.cuspClass_eq
 #print axioms RH.FillM8.BrandtCert.Eisenstein.index_photonLattice
 #print axioms RH.FillM8.BrandtCert.Eisenstein.quotient_photonLattice
 #print axioms RH.FillM8.BrandtCert.Eisenstein.hecke_photon

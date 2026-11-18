@@ -122,9 +122,10 @@ What the table says:
 ## 3. Lean: `EisensteinIndex.lean`
 
 Namespace `RH.FillM8.BrandtCert.Eisenstein`. Its area is "Brandt, quaternion and Hecke" through the prefix `RH.FillM8.BrandtCert`
-that `scripts/viewer.py` already maps, so no `AREA_OF_PREFIX` line is needed. Imports `Definitions.Def_RH_Tower_FillM8` and
-five Mathlib modules. The file has 75 theorems, no `sorry`, and every theorem is on `[propext, Classical.choice, Quot.sound]`
-(`EisensteinIndex.out`: 65 `#print axioms` lines). It compiles in 17 s with `lake env lean`.
+that `scripts/viewer.py` already maps, so no `AREA_OF_PREFIX` line is needed. Imports `Definitions.Def_RH_Tower_FillM8`, five
+Mathlib modules and, for the door (§4b), `Vendor.Whole.Nov16.RicciHorth` and `Vendor.Whole.Nov03.DoorWiden`. The file has 80
+theorems, no `sorry`, and every theorem is on `[propext, Classical.choice, Quot.sound]` (`EisensteinIndex.out`: 68
+`#print axioms` lines, no warnings). It compiles with `lake env lean` (exit 0).
 
 General statements (any `n ≥ 1`, any integral vector; the Hecke part at any good level):
 
@@ -158,7 +159,7 @@ what the Smith form says.
   congruence). Emerton's identification of this module with the integral structure of `S₂(Γ₀(q))`. The carriers (Sage only)
   and the Fricke side (Sage only).
 
-## 4. Doors: none applies, and none is constrained
+## 4. Doors: none of the record's doors applies, and none is constrained (the door written for it is §4b)
 
 `scratch/door_scan.py` covers every door, equivalence and open statement:
 - the sealed DAG (`dag/routes.jsonl`): 503 doors (`dag/ROUTES.md` §2), 86 equivalences, 5 open statements;
@@ -253,12 +254,33 @@ None has an integral field.
 **Verdict.** No door applies the congruence, and none is constrained by it. Every Brandt-facing hypothesis is a statement over
 ℝ or ℂ (eigenvectors, forms, Gram realisations, convergence). Tensoring the integral lattice with ℝ forgets the index, the
 quotient `ℤ/N` and the congruence. A door would need a hypothesis over ℤ, or over `ℤ_r`, on the Brandt lattices. That is the
-thesis's missing "archimedean Eisenstein ideal" (§23), and no statement here has one. So `dag/backlog.tsv` says `no route`,
-and the file is not sealed.
+thesis's missing "archimedean Eisenstein ideal" (§23), and no statement here has one.
+
+## 4b. The door written (Tom: "Yes, write it"; "finish")
+
+`rh_of_congruence_banach` applies the sealed `RH.Plans.DoorWiden.rh_of_brandt_banach`, on the Brandt–Banach (Hecke-flow) route.
+
+| input | where it comes from |
+|---|---|
+| `nk`, `c`, `q`, `hq`, `hq2`, `hg` | any Brandt certificates good at primes `q k ≠ 2` (the sealed `c11 … c293` are such, with `good<q>`) |
+| `L k` | `congrLevels`: the cascade level `(c k).cascadeLevel` |
+| `U n k g` | `congrU`: `Σᵢ a n k g i · wᵢ/N_k`, the congruence vectors over the modulus; `cuspClass_eq`: `wᵢ/N = eᵢ − v/N`, the class's cusp component |
+| `horth` (`B_k(U, H) = 0`) | **discharged**: `congrU_orth`, from `wᵢ ∈ cusp` (`eisenstein_congruence`, `sum_cuspClass`, `sum_congrSpan`) and the sealed `RH.RicciHorth.esForm_mass` |
+| `hbanach` (a geometric contraction `κ < 1` of `|−B_k(U, U) − weilForm n g|` in `k`, at every `n ≥ 2` and pole-free window of level `n + 1`) | **open**, the door's named hypothesis; it carries all the content |
+
+What the door does and does not use: the cusp components `wᵢ/N` of the classes span the whole cusp space over ℝ, so the
+door is the sealed Brandt–Banach door with its vectors written in the congruence coordinates. It uses that each `wᵢ` lies in
+the cusp lattice. It does not use the index or the congruence modulo `N`, which are invisible over ℝ. The same `horth` is
+supplied on this route by the Hecke-flow clip (sealed `rh_of_brandt_banach_clip`, `_heckeClip`); the new door supplies it
+without a flow.
+
+Seal (needs Tom's yes for this route; not run): `/usr/bin/python3 scripts/seal_whole.py seal EisensteinIndex`.
 
 ## 5. Not read, not done
 
 - The thesis's §23.3 onward, beyond its first two bullets, and §24, are not read.
 - Levels 349 and 431, the thesis's other two, are not checked: they are outside the certified range.
 - `T_ℓ` for `ℓ ≠ 2` on the sealed data: only `B₂` is sealed, so the `ℓ = 3, 5, 7` orbit tests use Sage's matrices.
-- In Lean: Mazur's upper bound, the carriers, and the Fricke statement.
+- In Lean: Mazur's upper bound, the carriers, and the Fricke statement; `hbanach`.
+- The lean-lsp axiom check was not run: other sessions' idle lean-lsp workers held 11 processes (five at 5.7 GB). The one
+  compile was `lake env lean`, which exits and frees its memory; `#print axioms` in the `.out` is the kernel's answer.
