@@ -15,12 +15,21 @@ Positivity is used there once, on the mirror window of a pole-free piece. Here t
 * `softLower_zero_of_riemannHypothesis`, `riemannHypothesis_iff_softLower`: the converse and the equivalence;
 * `riemannHypothesis_of_bddBelow`: one constant for all levels, `−C ∫ g² ≤ weilForm x g`, gives RH;
 * `riemannHypothesis_of_lowerAt_rpow`: the same from lower bounds `LowerAt x (−C x^e)` of the full form.
+
+The first rung, with no hypothesis:
+* `weilForm_ge_crude`: `−(5.39 + 4 log x √x) ∫ g² ≤ weilForm x g` on every window of level `x > 1` (the pole term is a
+  square, the archimedean part is at least `k(0) ∫ g²`, and each autocorrelation is at most `∫ g²`);
+* `softLower_crude`: `SoftLower e C` holds for every `e > ½`, with `C = 5.39 + 4/(e − ½)`;
+* `zeta_ne_zero_of_one_lt_re_of_softLower`: through the soft door, `ζ(s) ≠ 0` for `Re s > 1`.
 -/
 import Vendor.Whole.Nov15.PhotonFreeDoor
 import Vendor.Whole.Nov17.LocalisedLimit
 import Theorems.Thm_RH_Thesis_PhotonFree_photonFree_iff_rh
 import Theorems.Thm_RH_Connections_thesisRH_iff_rh
 import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
+import Theorems.Thm_RH_QiChain_abs_autocorr_le
+import Theorems.Thm_RH_Thesis_LevyEnergy_arch_ge_k0
+import Theorems.Thm_RH_Thesis_CC_archKernel_zero_gt2
 
 set_option autoImplicit false
 noncomputable section
@@ -242,8 +251,118 @@ theorem riemannHypothesis_of_lowerAt_rpow
       have := hl x hx g hg
       linarith⟩
 
+/-! ### The first rung: the crude bound -/
+
+open scoped ArithmeticFunction
+
+/-- `Σ_{n ≤ N} 1/√n ≤ 2 √N`. Proof path: the one-sided route; the size of the prime sum in the crude lower bound of
+the Weil form. -/
+lemma sum_inv_sqrt_le (N : ℕ) : ∑ n ∈ Finset.Icc 1 N, 1 / Real.sqrt (n : ℝ) ≤ 2 * Real.sqrt (N : ℝ) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_Icc_succ_top (by omega : 1 ≤ N + 1)]
+    have ha : Real.sqrt ((N + 1 : ℕ) : ℝ) ^ 2 = (N : ℝ) + 1 := by
+      rw [Real.sq_sqrt (by positivity)]
+      push_cast
+      ring
+    have hb : Real.sqrt (N : ℝ) ^ 2 = (N : ℝ) := Real.sq_sqrt (by positivity)
+    have hapos : 0 < Real.sqrt ((N + 1 : ℕ) : ℝ) := Real.sqrt_pos.mpr (by positivity)
+    have key : 1 / Real.sqrt ((N + 1 : ℕ) : ℝ)
+        ≤ 2 * Real.sqrt ((N + 1 : ℕ) : ℝ) - 2 * Real.sqrt (N : ℝ) := by
+      rw [div_le_iff₀ hapos]
+      nlinarith [sq_nonneg (Real.sqrt ((N + 1 : ℕ) : ℝ) - Real.sqrt (N : ℝ))]
+    linarith
+
+/-- `Σ_{n ≤ x} Λ(n)/√n ≤ 2 log x · √x` for `x ≥ 1`. Proof path: the one-sided route; the prime weights of the Weil
+form summed with no cancellation. -/
+lemma sum_vonMangoldt_div_sqrt_le {x : ℝ} (hx : 1 ≤ x) :
+    ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) ≤ 2 * Real.log x * Real.sqrt x := by
+  have hN : ((⌊x⌋₊ : ℕ) : ℝ) ≤ x := Nat.floor_le (by linarith)
+  have hlogx : 0 ≤ Real.log x := Real.log_nonneg hx
+  calc ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ)
+      ≤ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Real.log x * (1 / Real.sqrt (n : ℝ)) := by
+        refine Finset.sum_le_sum fun n hn => ?_
+        have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
+        have hnN : n ≤ ⌊x⌋₊ := (Finset.mem_Icc.mp hn).2
+        have hnx : (n : ℝ) ≤ x := (Nat.cast_le.mpr hnN).trans hN
+        have hnpos : (0 : ℝ) < n := by exact_mod_cast hn1
+        have hΛ : Λ n ≤ Real.log x :=
+          ArithmeticFunction.vonMangoldt_le_log.trans (Real.log_le_log hnpos hnx)
+        rw [div_eq_mul_one_div]
+        exact mul_le_mul_of_nonneg_right hΛ (by positivity)
+    _ = Real.log x * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, 1 / Real.sqrt (n : ℝ) := by rw [Finset.mul_sum]
+    _ ≤ Real.log x * (2 * Real.sqrt ((⌊x⌋₊ : ℕ) : ℝ)) :=
+        mul_le_mul_of_nonneg_left (sum_inv_sqrt_le _) hlogx
+    _ ≤ Real.log x * (2 * Real.sqrt x) :=
+        mul_le_mul_of_nonneg_left (by linarith [Real.sqrt_le_sqrt hN]) hlogx
+    _ = 2 * Real.log x * Real.sqrt x := by ring
+
+/-- **The crude lower bound.** On every window `g` of a level `x > 1`,
+`−(5.39 + 4 log x √x) ∫ g² ≤ weilForm x g`. Proof path: the one-sided route; the first rung of the soft door, from the
+size of the three parts of the form with no cancellation between the pole and the primes. -/
+theorem weilForm_ge_crude {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
+    -((5.39 + 4 * Real.log x * Real.sqrt x) * ∫ w, g w ^ 2) ≤ weilForm x g := by
+  have hI : 0 ≤ ∫ w, g w ^ 2 := integral_nonneg fun w => sq_nonneg _
+  have harch := RH.Thesis.LevyEnergy.arch_ge_k0 hg
+  have hk0 := RH.Thesis.CC.archKernel_zero_gt2
+  have hprime : primeComb x g ≤ (2 * Real.log x * Real.sqrt x) * ∫ w, g w ^ 2 := by
+    unfold primeComb
+    calc ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) * autocorr g (Real.log (n : ℝ))
+        ≤ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) * ∫ w, g w ^ 2 := by
+          refine Finset.sum_le_sum fun n _ => ?_
+          have h1 := RH.QiChain.abs_autocorr_le hg (Real.log (n : ℝ))
+          exact mul_le_mul_of_nonneg_left ((le_abs_self _).trans h1)
+            (div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _))
+      _ = (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ)) * ∫ w, g w ^ 2 := by rw [Finset.sum_mul]
+      _ ≤ (2 * Real.log x * Real.sqrt x) * ∫ w, g w ^ 2 :=
+          mul_le_mul_of_nonneg_right (sum_vonMangoldt_div_sqrt_le hx.le) hI
+  have hpole : 0 ≤ 2 * poleMoment g ^ 2 := by positivity
+  have hk : -5.39 * (∫ w, g w ^ 2) ≤ archKernel 0 * (∫ w, g w ^ 2) :=
+    mul_le_mul_of_nonneg_right hk0.le hI
+  unfold weilForm
+  linarith
+
+/-- **The first rung.** For every `e > ½` the Weil form on pole-free windows is bounded below by
+`−(5.39 + 4/(e − ½)) · x^e · ∫ g²` at every level `x > 1`: `SoftLower e C` holds with no hypothesis. Proof path: the
+one-sided route; the input of the soft door at the exponents the crude bound reaches. -/
+theorem softLower_crude {e : ℝ} (he : 1 / 2 < e) : ∃ C : ℝ, 0 ≤ C ∧ SoftLower e C := by
+  have hδ : 0 < e - 1 / 2 := by linarith
+  have hC : 0 ≤ 5.39 + 4 / (e - 1 / 2) := by
+    have := div_pos (by norm_num : (0 : ℝ) < 4) hδ
+    linarith
+  refine ⟨5.39 + 4 / (e - 1 / 2), hC, fun x hx g hg _ => ?_⟩
+  have h := weilForm_ge_crude hx hg
+  have hI : 0 ≤ ∫ w, g w ^ 2 := integral_nonneg fun w => sq_nonneg _
+  have hx0 : 0 < x := by linarith
+  have hlog : Real.log x ≤ x ^ (e - 1 / 2) / (e - 1 / 2) := Real.log_le_rpow_div hx0.le hδ
+  have hmul : x ^ (e - 1 / 2) * x ^ (1 / 2 : ℝ) = x ^ e := by
+    rw [← Real.rpow_add hx0]
+    congr 1
+    ring
+  have h1 : Real.log x * Real.sqrt x ≤ x ^ e / (e - 1 / 2) := by
+    calc Real.log x * Real.sqrt x
+        ≤ x ^ (e - 1 / 2) / (e - 1 / 2) * Real.sqrt x :=
+          mul_le_mul_of_nonneg_right hlog (Real.sqrt_nonneg x)
+      _ = x ^ e / (e - 1 / 2) := by rw [Real.sqrt_eq_rpow, div_mul_eq_mul_div, hmul]
+  have hxe : 1 ≤ x ^ e := Real.one_le_rpow hx.le (by linarith)
+  have h4 : 4 * (x ^ e / (e - 1 / 2)) = 4 / (e - 1 / 2) * x ^ e := by ring
+  have h2 : 5.39 + 4 * Real.log x * Real.sqrt x ≤ (5.39 + 4 / (e - 1 / 2)) * x ^ e := by
+    nlinarith [h1, hxe, h4]
+  have h3 := mul_le_mul_of_nonneg_right h2 hI
+  linarith
+
+/-- `ζ(s) ≠ 0` for `Re s > 1`, through the soft door with the crude bound as its input. Proof path: the one-sided
+route; the door returns the classical region when fed the bound that uses no cancellation. -/
+theorem zeta_ne_zero_of_one_lt_re_of_softLower (s : ℂ) (hs : 1 < s.re) : riemannZeta s ≠ 0 := by
+  obtain ⟨C, hC, h⟩ := softLower_crude (e := s.re / 2) (by linarith)
+  exact zeta_ne_zero_of_softLower (by linarith) hC h s (by linarith)
+
 end RH.OneSided
 
+#print axioms RH.OneSided.weilForm_ge_crude
+#print axioms RH.OneSided.softLower_crude
+#print axioms RH.OneSided.zeta_ne_zero_of_one_lt_re_of_softLower
 #print axioms RH.OneSided.integral_mirrorWin_sq_le
 #print axioms RH.OneSided.neg_weilSB_le_of_softLower
 #print axioms RH.OneSided.zeta_ne_zero_of_softLower
