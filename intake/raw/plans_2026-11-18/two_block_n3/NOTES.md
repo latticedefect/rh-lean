@@ -363,6 +363,39 @@ eigenvectors `v_k` (unit norm, `μ_k` from `9.5·10⁻⁴` down to the float flo
 - What it is not: the covering gives the Dedekind ladder its room. RH for ζ still needs `W_ζ ≥ 0` itself, and `W_K ≥ 0`
   at every level is RH for ζ and GRH for `L(χ)` together.
 
+## The sheet identity (Tom: "it is pretty importat to chase this")
+The `log 23` plateau is an exact identity. For an odd quadratic character `χ` of conductor `N`, on level-`x` windows:
+
+`W_χ(g) = (W_ζ(g) − 2M₀²) + (1/π)∫ĝ² π sech(πτ) + log N·‖g‖² + 2Σ_{n<x} Λ(n)(1 − χ(n)) n^{−½} A_g(log n)`.
+
+- **The kernel half.** ζ's kernel is `contKernel − flipKernel` (`RH.HornWick.Wick.weilForm_wick`, `flipKernel = (π/2)sech(πτ)`).
+  The odd character's kernel is `contKernel + flipKernel + log N`: the reflection formula, sealed as
+  `RH.Plans.DedekindGaussian.archKernelChi_sub_archKernel` (`π sech(πτ) + log 4`) and
+  `RH.EisChain.archKernelChi3_sub_archKernel` (`+ log 3`). The sheet swap reverses the sign of the Wick flip kernel.
+- **The prime half.** `1 − χ(n)` is 0 for split prime powers, 2 for inert ones and 1 for ramified ones: only the swapped
+  primes separate the sheets.
+- **Why `log 23`.** For `χ₋₂₃` every prime power below 5 splits (2 and 3 are quadratic residues mod 23). So at levels 3–5,
+  `W_χ = W_ζ − 2M₀² + flip + log 23`, the `ℚ(√−23)` form is `2W_ζ − 2M₀² + flip + log 23`, and its photon-free minimum is
+  `log 23` plus ζ's near-null value plus the flip form on it (`3.1358` and `3.1355` against `3.13549`). From level 6, the inert 5 enters.
+
+Checked numerically (`scratch/sheet_identity.py`, `sheet_identity.out`): the residual of the matrix identity is `4·10⁻¹³`
+to `1.4·10⁻¹²` (rounding) for `D = −23, −4, −3, −43` at levels 3, 4, 5, 6, 8, 12.
+
+In Lean, for `χ₋₄`: `SheetIdentity.lean` (namespace `RH.Connect.SheetIdentity`, 5 theorems; `SheetIdentity.out`, every
+theorem on `[propext, Classical.choice, Quot.sound]`):
+- `primeCombChi_eq`: `primeCombChi = primeComb − swapComb`, where `swapComb x g = Σ Λ(n)(1 − χ₋₄(n)) n^{−½} A_g(log n)`.
+- `integrableOn_flip`: the flip term is integrable when `ĝ²` is.
+- **`weilFormChi_eq_sheet`**: `weilFormChi x g = (weilForm x g − 2 M₀²) + flipFormChi g + log 4·(1/π)∫ĝ² + 2 swapComb x g`,
+  given `ĝ²·archKernel` and `ĝ²` integrable on `(0, ∞)`.
+- `weilFormK_eq_sheets`: `weilFormK = 2 weilForm − 2M₀² + flipFormChi + log 4·(1/π)∫ĝ² + 2 swapComb`.
+- `flipFormChi_nonneg`.
+
+No door: these are identities on the `ℚ(i)` route's form (`RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_four`), and no
+statement applies them to a level yet.
+
+Reading: the two sheets are one form. They differ by a positive flip term, the conductor, and the primes the swap moves.
+The Dedekind ladder's room is that difference. ζ alone is the sheet with the flip term subtracted and no conductor.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because

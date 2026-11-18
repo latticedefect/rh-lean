@@ -40,14 +40,15 @@ def parts(x, J, D):
     d = np.sqrt(np.diag(F0))
     return Az / np.outer(d, d), Ac / np.outer(d, d), c / d
 
-J = int(sys.argv[1]); xs = [float(t) for t in sys.argv[2].split(",")]
-print("| x | D | zeta's photon-free low states mu_k (k = 0, 1, 2) | W_chi on them | W_K = W_zeta + W_chi on them | K-form photon-free min |")
-for x in xs:
-    for D in (5, -4, -23, -43):
-        Az, Ac, c = parts(x, J, D)
-        n = len(c); Z, _ = np.linalg.qr(np.column_stack([c, np.eye(n)])); Z = Z[:, 1:n]
-        mz, V = np.linalg.eigh(Z.T @ Az @ Z)
-        Wc = [float(V[:, k] @ (Z.T @ Ac @ Z) @ V[:, k]) for k in range(3)]
-        kmin = np.linalg.eigvalsh(Z.T @ (Az + Ac) @ Z)[0]
-        print(f"| {x:g} | {D} | {', '.join(f'{m:.3e}' for m in mz[:3])} | {', '.join(f'{w:.3f}' for w in Wc)} | "
-              f"{', '.join(f'{m + w:.3f}' for m, w in zip(mz[:3], Wc))} | {kmin:.4e} |", flush=True)
+if __name__ == "__main__":
+    J = int(sys.argv[1]); xs = [float(t) for t in sys.argv[2].split(",")]
+    print("| x | D | zeta's photon-free low states mu_k (k = 0, 1, 2) | W_chi on them | W_K = W_zeta + W_chi on them | K-form photon-free min |")
+    for x in xs:
+        for D in (5, -4, -23, -43):
+            Az, Ac, c = parts(x, J, D)
+            n = len(c); Z, _ = np.linalg.qr(np.column_stack([c, np.eye(n)])); Z = Z[:, 1:n]
+            mz, V = np.linalg.eigh(Z.T @ Az @ Z)
+            Wc = [float(V[:, k] @ (Z.T @ Ac @ Z) @ V[:, k]) for k in range(3)]
+            kmin = np.linalg.eigvalsh(Z.T @ (Az + Ac) @ Z)[0]
+            print(f"| {x:g} | {D} | {', '.join(f'{m:.3e}' for m in mz[:3])} | {', '.join(f'{w:.3f}' for w in Wc)} | "
+                  f"{', '.join(f'{m + w:.3f}' for m, w in zip(mz[:3], Wc))} | {kmin:.4e} |", flush=True)
