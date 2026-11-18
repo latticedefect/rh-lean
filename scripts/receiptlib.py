@@ -14,7 +14,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 PAGES = [('math.html', 'RH as mathematics'), ('routes.html', 'Routes'), ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'),
          ('holes.html', 'Holes'), ('brandt.html', 'Brandt joins'), ('geometry.html', 'Geometry'), ('kerr.html', 'Kerr'),
          ('flow.html', 'Flow'), ('results.html', 'New results'), ('loops.html', 'Loops'), ('orbits.html', 'Orbits'), ('step.html', 'Step'),
-         ('index.html#/live', 'Statement graph →')]
+         ('levels.html', 'Levels'), ('index.html#/live', 'Statement graph →')]
 
 _ROW = re.compile(r'^\| (\d{4}-\d\d-\d\d) \| ([^|]+?) \| (.*) \| \*\*([^*]+)\*\* \| (.*) \| \[([^\]]+)\]\(receipts/[^)]+\) \|$')
 

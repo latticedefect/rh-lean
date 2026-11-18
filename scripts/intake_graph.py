@@ -18,7 +18,8 @@ edit to intake.
          intake folders never meet in one environment), and write dag/intake_graph.jsonl: one line per theorem with its
          dependencies on frozen statements and on other intake theorems, door/equivalence, hypotheses, axioms and source.
 scripts/viewer.py then draws the intake theorems on the same map, marked as intake.
-Usage (repository root): /usr/bin/python3 scripts/intake_graph.py [build] [graph]    (no argument: both)
+Usage (repository root): /usr/bin/python3 scripts/intake_graph.py [build] [graph [M1 M2 …]]    (no argument: both; graph with
+module names reads only those and replaces their rows in dag/intake_graph.jsonl)
 """
 import json, os, re, shlex, subprocess, sys, time
 
@@ -175,7 +176,9 @@ def build():
     return failed
 
 
-def graph():
+def graph(only=()):
+    """Read every compiled module into dag/intake_graph.jsonl; with `only` (module names), read just those and replace
+    their rows (matched by source file) in the existing file, leaving every other row as it is."""
     os.makedirs(WORK, exist_ok=True)
     body = open(BODY, encoding='utf-8').read()
     rs = [r for r in rows() if os.path.exists(olean(r['module']))]
@@ -183,6 +186,11 @@ def graph():
     chunks = sorted(f[:-len('.olean')] for f in os.listdir(OUT) if f.startswith('QiChunk_') and f.endswith('.olean'))
     nodes = ','.join(r['module'] for r in rs)
     allm = ','.join([r['module'] for r in rs] + chunks)
+    if only:
+        unknown = [m for m in only if m not in {r['module'] for r in rs}]
+        if unknown:
+            sys.exit(f'not listed or not compiled: {unknown}')
+        rs = [r for r in rs if r['module'] in only]
     out, failed = [], []
     for r in rs:
         m = r['module']
@@ -203,6 +211,20 @@ def graph():
             x['source'] = r['source']
         out += got
         print(f'read        {m}: {len(got)} theorems ({time.time() - t0:.0f} s)', flush=True)
+    if only:   # keep the other modules' rows as they are; a failed module keeps its old rows
+        read = {r['source'] for r in rs if r['module'] not in failed}
+        path = os.path.join(REPO, 'dag', 'intake_graph.jsonl')
+        old = [json.loads(l) for l in open(path, encoding='utf-8') if l.strip()] if os.path.exists(path) else []
+        kept = []
+        for x in old:
+            if x['source'] in read:
+                continue
+            if x.get('also_in'):
+                x['also_in'] = [s for s in x['also_in'] if s not in read]
+                if not x['also_in']:
+                    del x['also_in']
+            kept.append(x)
+        out = kept + out
     # a name declared in two intake files (each compiled on its own) is listed once, with the other files in `also_in`
     by_name = {}
     for x in out:
@@ -223,5 +245,5 @@ if __name__ == '__main__':
     steps = sys.argv[1:] or ['build', 'graph']
     if 'build' in steps:
         build()
-    if 'graph' in steps:
-        graph()
+    if 'graph' in steps:   # `graph M1 M2 …`: read only those modules and merge their rows into the existing file
+        graph(tuple(a for a in steps if a not in ('build', 'graph')))

@@ -1,0 +1,420 @@
+// scripts/levelsview.js — the script of dag/viewer/levels.html (inlined by scripts/levelsview.py; D is the page's data blob).
+// Everything drawn here is computed in the browser from a definition: pictures, not receipts and not statuses.
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
+const PHI = (1 + Math.sqrt(5)) / 2;
+let DV = 2, PLAY = 0, SWAP = 0;
+
+// ---------------------------------------------------------------- the slider
+const sl = $('dsl');
+function nearestStop(d){ let b = D.stops[0]; D.stops.forEach(s => { if (Math.abs(s[1] - d) < Math.abs(b[1] - d)) b = s; }); return b; }
+$('stops').innerHTML = D.stops.map((s, i) => `<button type="button" data-i="${i}">${esc(s[0])}</button>`).join('');
+$('stops').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { stopPlay(); setD(D.stops[+b.dataset.i][1]); }));
+sl.addEventListener('input', () => { stopPlay(); setD(+sl.value); });
+function setD(d){ DV = Math.max(2, Math.min(36, d)); sl.value = DV; schedule(); }
+let pending = false;
+function schedule(){ if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; renderAll(); }); }
+function stopPlay(){ if (PLAY){ cancelAnimationFrame(PLAY); PLAY = 0; $('play').textContent = 'Play 2 → 36'; } }
+$('play').addEventListener('click', () => { if (PLAY){ stopPlay(); return; } $('play').textContent = 'Stop'; const t0 = performance.now(), d0 = DV >= 35.9 ? 2 : DV;
+  const step = now => { const u = Math.min(1, (now - t0) / (26000 * (36 - d0) / 34)); DV = d0 + (36 - d0) * (0.5 - 0.5 * Math.cos(Math.PI * u)); sl.value = DV; renderAll(true);
+    if (u < 1) PLAY = requestAnimationFrame(step); else stopPlay(); }; PLAY = requestAnimationFrame(step); });
+
+function dLabel(d){ const s = nearestStop(d); return Math.abs(s[1] - d) < 0.006 ? s[0] : d.toFixed(2); }
+function renderNow(){
+  const k = DV / 2, x = DV - 1, M = DV / 4, a = Math.sqrt(DV - 1) / 2, y = Math.log(DV - 1) / 2;
+  $('dval').textContent = 'D = ' + dLabel(DV);
+  const st = nearestStop(DV);
+  $('stops').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', D.stops[i] === st && Math.abs(st[1] - DV) < 0.006));
+  $('now').innerHTML = `weight <b>k = ${fmt(k, 4)}</b> · window level <b>x = D − 1 = ${fmt(x, 4)}</b> · photon pair at p = 2: <b>2^(±${fmt((DV - 2) / 4, 3)})</b>
+    · Kerr a/M = <b>${fmt(a / M, 4)}</b>, touch at imaginary angle <b>y = ½ log(D − 1) = ${fmt(y, 4)}</b> · centre line <b>Re s = D/4 = ${fmt(DV / 4, 4)}</b>`;
+}
+
+// ---------------------------------------------------------------- the level table
+const LEVELS = [
+  {D: 2, lat: 'Z² (D₂ = Construction A of [2,1,2])', code: 'RM(1,1) = F₂²', th: 'θ² ↔ 4 ζ(s) L(s, χ₄); r₂(n) = 4 Σ χ₄(d)', form: 'weight 1: no cusp form; pairs (1, χ₄(p)) on the circle', hodge: 'the copies merge (copies_merge_at_two)'},
+  {D: 2 * Math.SQRT2, lat: 'Z^(2√2): θ^D with D not an integer', code: '—', th: 'no Euler product', form: '—', hodge: '—'},
+  {D: 3, lat: 'Z³: shell 1 the octahedron, shell 2 the cuboctahedron = D₃ minimal vectors', code: '—', th: 'Epstein ζ of Z³, no Euler product', form: 'weight 3/2', hodge: 'the jitterbug’s two ends'},
+  {D: 4, lat: 'Z⁴, D₄ (Construction A of [4,3,2])', code: 'RM(1,2) = [4,3,2]', th: '8 (1 − 4^(1−s)) ζ(s) ζ(s − 1); Jacobi', form: 'weight 2: elliptic curves (11.a, 37.a, 389.a, …)', hodge: 'Hodge index on E × E ⇔ |a_p| ≤ 2√p'},
+  {D: 5, lat: 'Z⁵', code: '—', th: 'no Euler product', form: 'weight 5/2', hodge: '—'},
+  {D: 6, lat: 'Z⁶, E₆ in its own dimension', code: '—', th: 'no Euler product for Z⁶ as a whole', form: 'weight 3', hodge: '—'},
+  {D: 8, lat: 'E₈ from either sheet; the icosian ring', code: 'Hamming = ext QR mod 7 = RM(1,3), [8,4,4]', th: 'θ_E8 = E₄ = 1 + 240 Σ σ₃(n) qⁿ', form: 'weight 4: no cusp form', hodge: 'U ⊕ E₈(−1): signature (1, 9); both sheets E₈'},
+  {D: 12, lat: 'Z¹², D₁₂', code: '—', th: '—', form: 'weight 6: no cusp form', hodge: '—'},
+  {D: 16, lat: 'E₈ ⊕ E₈ and D₁₆⁺ (sheet A); odd lattice (sheet B)', code: 'e8 ⊕ e8 and d16⁺, [16,8,4], one weight enumerator', th: 'θ = E₈ = E₄² for both lattices', form: 'weight 8: no cusp form', hodge: 'the odd sheet is odd'},
+  {D: 24, lat: 'Niemeier A₁²⁴ (sheet A) ↔ Leech (sheet B)', code: 'Golay = ext QR mod 23 = [I | J − A_ico], [24,12,8]', th: 'θ_Leech = E₁₂ − (65520/691) Δ', form: 'weight 12: Δ, τ(n)', hodge: 'the sheet swap: 48 roots ↔ none; the lock (4 | k)'},
+  {D: 32, lat: 'even unimodular, 64 roots (sheet A); odd lattice (sheet B)', code: 'ext QR mod 31 and RM(2,5), [32,16,8]', th: 'E₁₆ + c·ΔE₄', form: 'weight 16: ΔE₄ (1.16.a.a)', hodge: 'the odd sheet is odd; the lock (4 | k)'},
+  {D: 36, lat: 'no even unimodular lattice (36 ≢ 0 mod 8)', code: '—', th: 'E₁₈ + c·ΔE₆', form: 'weight 18: ΔE₆ (1.18.a.a), root number −1', hodge: 'sign −1: L(f, 9) = 0'},
+];
+$('lvtab').innerHTML = '<thead><tr><th>D</th><th>k = D/2</th><th>lattice</th><th>code</th><th>theta and L-function</th><th>forms at weight k</th><th>Hodge / swap</th><th>Kerr y = ½ log(D − 1)</th></tr></thead><tbody>' +
+  LEVELS.map((r, i) => `<tr data-i="${i}"><td class="n">${dLabel(r.D)}</td><td class="n">${fmt(r.D / 2, 4)}</td><td>${esc(r.lat)}</td><td>${esc(r.code)}</td><td>${esc(r.th)}</td><td>${esc(r.form)}</td><td>${esc(r.hodge)}</td><td class="n">${(Math.log(r.D - 1) / 2).toFixed(4)}</td></tr>`).join('') + '</tbody>';
+function renderTable(){ let bi = 0; LEVELS.forEach((r, i) => { if (Math.abs(r.D - DV) < Math.abs(LEVELS[bi].D - DV)) bi = i; });
+  $('lvtab').querySelectorAll('tbody tr').forEach((tr, i) => tr.classList.toggle('cur', i === bi)); }
+
+// ---------------------------------------------------------------- the proof: λ(n)
+function renderProof(){
+  const W = D.widen, x = DV - 1, nn = W.reduce((b, r) => Math.abs(r.n - x) < Math.abs(b.n - x) ? r : b, W[0]);
+  plot($('c-lam'), {w: 560, h: 300, x: {min: 2, max: 40, label: 'window level n'}, y: {min: 1e-90, max: 1, log: true, label: 'λ(n)'},
+    series: [{pts: W.map(r => [r.n, r.lam, `n = ${r.n}: λ = ${r.lam.toExponential(3)}, negative directions = ${r.nneg}`]), line: true, color: 'var(--accent)'}], aria: 'lambda of n'});
+  const svg = $('c-lam').querySelector('svg');
+  if (svg && x >= 2 && x <= 40){ const X = 58 + (x - 2) / 38 * (560 - 58 - 16); svg.insertAdjacentHTML('beforeend', `<line x1="${X}" x2="${X}" y1="14" y2="258" stroke="var(--live)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${X + 4}" y="26" class="hl-t" fill="var(--live)">x = ${fmt(x, 3)}</text>`);
+    if (D.sealedTop){ const S = 58 + (Math.min(D.sealedTop, 40) - 2) / 38 * (560 - 58 - 16); svg.insertAdjacentHTML('afterbegin', `<rect x="58" y="14" width="${Math.max(0, S - 58)}" height="244" fill="var(--sealed-bg)" opacity=".8"/>`); } }
+  const sealed = D.sealedTop && x <= D.sealedTop, inStep = x >= 3;
+  $('proof-stats').innerHTML = [[fmt(x, 4), 'the window level x = D − 1'], [sealed ? 'sealed' : inStep ? 'open' : 'between', sealed ? 'photon-free positivity at this level is a sealed statement' : inStep ? 'this level is covered only by the open widen_core_ge_three (n ≥ 3)' : 'above the sealed range, below the step’s n ≥ 3'],
+    [nn.lam.toExponential(2), `λ at the nearest measured level n = ${nn.n}`], [String(nn.nneg), 'negative directions of the full form there (the photon)']]
+    .map(([b, s]) => `<div class="stat"><b class="${b === 'open' ? 'warn' : b === 'sealed' ? 'okc' : ''}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+// ---------------------------------------------------------------- Λ_D by Gauss–Legendre on [1, 96]
+function glNodes(n){ const x = [], w = []; for (let i = 1; i <= n; i++){ let z = Math.cos(Math.PI * (i - 0.25) / (n + 0.5)), dp = 1;
+  for (let it = 0; it < 100; it++){ let p0 = 1, p1 = z; for (let k = 2; k <= n; k++){ const p2 = ((2 * k - 1) * z * p1 - (k - 1) * p0) / k; p0 = p1; p1 = p2; }
+    dp = n * (z * p1 - p0) / (z * z - 1); const dz = p1 / dp; z -= dz; if (Math.abs(dz) < 1e-15) break; } x.push(z); w.push(2 / ((1 - z * z) * dp * dp)); } return [x, w]; }
+const PANELS = [[1, 1.5], [1.5, 2], [2, 3], [3, 4], [4, 6], [6, 8], [8, 12], [12, 16], [16, 24], [24, 32], [32, 48], [48, 64], [64, 96]];
+const NL = [], NWT = [], NT = [];
+{ const [gx, gw] = glNodes(36); PANELS.forEach(([a, b]) => gx.forEach((z, i) => { const v = (b - a) / 2 * z + (a + b) / 2; let s = 0;
+  for (let n = 1; n < 12; n++){ const e = Math.exp(-Math.PI * n * n * v); s += e; if (e < 1e-300) break; } NL.push(Math.log(v)); NWT.push((b - a) / 2 * gw[i]); NT.push(Math.log1p(2 * s)); })); }
+const NN = NL.length;
+function gOf(Dd){ const g = new Float64Array(NN); for (let i = 0; i < NN; i++) g[i] = NWT[i] * Math.expm1(Dd * NT[i]); return g; }
+function lineF(Dd, g, t){ let acc = 0; const a = Dd / 4 - 1; for (let i = 0; i < NN; i++) acc += g[i] * Math.exp(a * NL[i]) * Math.cos(t * NL[i]); return 2 * acc - (Dd / 2) / ((Dd / 4) ** 2 + t * t); }
+function lineZeros(Dd, T, dt){ const g = gOf(Dd), z = []; let tp = 0.02, fp = lineF(Dd, g, tp);
+  for (let t = tp + dt; t <= T; t += dt){ const f = lineF(Dd, g, t); if (f === 0 || (f > 0) !== (fp > 0)){ let a = t - dt, b = t, fa = fp; for (let k = 0; k < 50; k++){ const m = (a + b) / 2, fm = lineF(Dd, g, m); if ((fm > 0) === (fa > 0)){ a = m; fa = fm; } else b = m; } z.push((a + b) / 2); } fp = f; } return z; }
+
+// the centre-line map over (D, t): computed once
+const TMAX = 16, LX = 340, LY = 320;
+let LMAP = null;
+function computeLineMap(){
+  const C = new Float64Array(LY * NN), ts = []; for (let r = 0; r < LY; r++){ const t = 0.02 + r * (TMAX - 0.02) / (LY - 1); ts.push(t); for (let i = 0; i < NN; i++) C[r * NN + i] = Math.cos(t * NL[i]); }
+  const cols = [];
+  for (let c = 0; c < LX; c++){ const Dd = 2 + c * 34 / (LX - 1), g = gOf(Dd), a = Dd / 4 - 1, E = new Float64Array(NN); for (let i = 0; i < NN; i++) E[i] = g[i] * Math.exp(a * NL[i]);
+    const F = new Float64Array(LY); for (let r = 0; r < LY; r++){ let s = 0; const o = r * NN; for (let i = 0; i < NN; i++) s += E[i] * C[o + i]; F[r] = 2 * s - (Dd / 2) / ((Dd / 4) ** 2 + ts[r] * ts[r]); }
+    const z = []; for (let r = 1; r < LY; r++) if ((F[r] > 0) !== (F[r - 1] > 0)){ const u = F[r - 1] / (F[r - 1] - F[r]); z.push(ts[r - 1] + u * (ts[r] - ts[r - 1])); }
+    cols.push({D: Dd, F, z}); }
+  // where a pair joins or leaves the line: the count changes between neighbouring columns, not at the top edge
+  const ev = [];
+  for (let c = 1; c < LX; c++){ const A = cols[c - 1].z, B = cols[c].z; if (A.length === B.length) continue;
+    const more = A.length > B.length ? A : B, less = A.length > B.length ? B : A, t = lostT(more, less);
+    if (t > TMAX - 0.6) continue;   // a zero crossing the top edge t = 16 of the window
+    ev.push({D: (cols[c - 1].D + cols[c].D) / 2, t, kind: t < 0.6 ? (more === A ? 'axis' : 'fromaxis') : more === A ? 'leave' : 'join'}); }
+  // the sign picture, once, as an image (one pixel per (D, t) cell)
+  const off = document.createElement('canvas'); off.width = LX; off.height = LY; const og = off.getContext('2d'), im = og.createImageData(LX, LY);
+  const hex = h => { const c = h.replace('#', ''); const f = c.length === 3 ? c.split('').map(x => x + x).join('') : c; return [0, 2, 4].map(i => parseInt(f.slice(i, i + 2), 16) || 200); };
+  const P1 = hex(cssv('--door-bg')), P2 = hex(cssv('--open-bg'));
+  cols.forEach((c, ci) => { for (let r = 0; r < LY; r++){ const q = ((LY - 1 - r) * LX + ci) * 4, col = c.F[r] > 0 ? P1 : P2; im.data[q] = col[0]; im.data[q + 1] = col[1]; im.data[q + 2] = col[2]; im.data[q + 3] = 255; } });
+  og.putImageData(im, 0, 0);
+  LMAP = {cols, ts, ev, img: off};
+}
+function lostT(more, less){ // the height of the zeros that the smaller list lacks
+  const used = new Array(more.length).fill(false); less.forEach(t => { let bi = -1, bd = 1e9; more.forEach((u, i) => { if (!used[i] && Math.abs(u - t) < bd){ bd = Math.abs(u - t); bi = i; } }); if (bi >= 0) used[bi] = true; });
+  const rest = more.filter((u, i) => !used[i]); return rest.length ? rest.reduce((a, b) => a + b, 0) / rest.length : 0; }
+
+function setupCanvas(cv, w, h){ const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return g; }
+function renderLine(){
+  const cv = $('c-line'), Wd = 560, Hd = 360, m = {l: 44, r: 10, t: 10, b: 34}, g = setupCanvas(cv, Wd, Hd);
+  const X = d => m.l + (d - 2) / 34 * (Wd - m.l - m.r), Y = t => Hd - m.b - t / TMAX * (Hd - m.t - m.b);
+  g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
+  if (!LMAP){ g.fillStyle = cssv('--muted'); g.font = '13px sans-serif'; g.fillText('computing Λ_D on the centre line for 340 values of D…', m.l + 10, Hd / 2); return; }
+  g.imageSmoothingEnabled = false; g.drawImage(LMAP.img, m.l, m.t, Wd - m.l - m.r, Hd - m.t - m.b);
+  g.fillStyle = cssv('--ink'); LMAP.cols.forEach(c => c.z.forEach(t => g.fillRect(X(c.D) - 0.8, Y(t) - 0.8, 1.8, 1.8)));
+  g.strokeStyle = cssv('--line'); g.lineWidth = 1; g.strokeRect(m.l, m.t, Wd - m.l - m.r, Hd - m.t - m.b);
+  g.fillStyle = cssv('--muted'); g.font = '11px sans-serif'; g.textAlign = 'center';
+  D.stops.forEach(s => { if (['2', '4', '8', '12', '16', '24', '32', '36'].includes(s[0])) g.fillText(s[0], X(s[1]), Hd - m.b + 13); g.fillRect(X(s[1]) - 0.5, Hd - m.b, 1, 4); });
+  g.fillText('D', (m.l + Wd - m.r) / 2, Hd - 6); g.textAlign = 'right'; [0, 4, 8, 12, 16].forEach(t => g.fillText(String(t), m.l - 6, Y(t) + 4));
+  g.save(); g.translate(12, (m.t + Hd - m.b) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('t on Re s = D/4', 0, 0); g.restore();
+  g.fillStyle = cssv('--open'); LMAP.ev.forEach(e => { g.beginPath(); g.arc(X(e.D), Y(e.t), 4, 0, 2 * Math.PI); g.fill(); });
+  g.strokeStyle = cssv('--live'); g.setLineDash([5, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(DV), m.t); g.lineTo(X(DV), Hd - m.b); g.stroke(); g.setLineDash([]);
+  const here = LMAP.cols[Math.round((DV - 2) / 34 * (LX - 1))];
+  $('cap-line').innerHTML = `blue: Λ_D(D/4 + it) &gt; 0, orange: &lt; 0; ${here.z.length} zeros with t ≤ 16 at D = ${dLabel(DV)}${here.z.length ? ': ' + here.z.map(t => t.toFixed(3)).join(', ') : ''}`;
+  const word = {leave: 'a pair leaves the line', join: 'a pair joins the line', axis: 'a zero reaches t = 0 and leaves along the real axis', fromaxis: 'a zero comes in from the real axis'};
+  const evs = LMAP.ev.map(e => `D ≈ ${e.D.toFixed(2)} (t ≈ ${e.t.toFixed(2)}: ${word[e.kind]})`);
+  $('zero-note').innerHTML = `Computed on this page: the zeros on the centre line move continuously with D. The count changes only where two of them meet: on the line, where they leave it as a mirror pair s, D/2 − s̄ (or come back), or at t = 0, where a zero and its conjugate meet and go onto the real axis. Those places: ${evs.length ? evs.join('; ') : 'none in the window'} (orange dots; zeros crossing the top edge t = 16 are not counted; the map is sampled every ΔD = 0.1, so a pair that leaves and returns within one step is not seen). After a zero reaches t = 0, Λ_D has real zeros in the strip, placed symmetrically about the centre, and they move out towards the edges s = 0 and D/2. Real zeros inside the strip, computed: ${[10, 16, 24].map(d => `D = ${d}: ${realZeros(d).map(s => s.toFixed(2)).join(' and ') || 'none'}`).join('; ')}. ` + D2CHECK;
+}
+let D2CHECK = '';
+function lamReal(Dd, g, s){ let re = 0; for (let i = 0; i < NN; i++) re += g[i] * (Math.exp((s - 1) * NL[i]) + Math.exp((Dd / 2 - s - 1) * NL[i])); return re - 1 / s - 1 / (Dd / 2 - s); }
+function realZeros(Dd){ const g = gOf(Dd), z = [], h = Dd / 2; let s = 0.005, p = lamReal(Dd, g, s);
+  for (s = 0.015; s < h - 0.004; s += 0.01){ const f = lamReal(Dd, g, s); if ((f > 0) !== (p > 0)){ let a = s - 0.01, b = s, fa = p; for (let k = 0; k < 40; k++){ const m = (a + b) / 2, fm = lamReal(Dd, g, m); if ((fm > 0) === (fa > 0)){ a = m; fa = fm; } else b = m; } z.push((a + b) / 2); } p = f; } return z; }
+function d2check(){ const z = lineZeros(2, 15, 0.05), ref = D.chi4.filter(t => t < 15).concat(D.zeta.filter(t => t < 15)).sort((a, b) => a - b);
+  D2CHECK = `Check at D = 2 against LMFDB (zeros of L(s, χ₄) and ζ with t &lt; 15): computed ${z.map(t => t.toFixed(4)).join(', ')}; LMFDB ${ref.map(t => t.toFixed(4)).join(', ')}.`; }
+
+// the strip at the current D, domain coloured
+const SX = 170, SY = 220;
+let SC = null;
+function stripTrig(){ if (SC) return; const C = new Float64Array(SY * NN), S = new Float64Array(SY * NN), ts = [];
+  for (let r = 0; r < SY; r++){ const t = 0.03 + r * (TMAX - 0.03) / (SY - 1); ts.push(t); for (let i = 0; i < NN; i++){ C[r * NN + i] = Math.cos(t * NL[i]); S[r * NN + i] = Math.sin(t * NL[i]); } } SC = {C, S, ts}; }
+function hsl2rgb(h, s, l){ const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h * 12) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0) * 255, f(8) * 255, f(4) * 255]; }
+function renderStrip(fast){
+  stripTrig();
+  const cv = $('c-strip'), Wd = 560, Hd = 360, m = {l: 44, r: 10, t: 10, b: 34}, g = setupCanvas(cv, Wd, Hd);
+  const s0 = -1, s1 = DV / 2 + 1, X = s => m.l + (s - s0) / (s1 - s0) * (Wd - m.l - m.r), Y = t => Hd - m.b - t / TMAX * (Hd - m.t - m.b);
+  const nx = fast ? 70 : SX, ny = fast ? 90 : SY, step = fast ? Math.round(SY / ny) : 1, G = gOf(DV);
+  const img = g.createImageData(nx, Math.ceil(SY / step)), E1 = new Float64Array(NN), E2 = new Float64Array(NN);
+  for (let c = 0; c < nx; c++){ const sr = s0 + (c + 0.5) / nx * (s1 - s0); for (let i = 0; i < NN; i++){ E1[i] = G[i] * Math.exp((sr - 1) * NL[i]); E2[i] = G[i] * Math.exp((DV / 2 - sr - 1) * NL[i]); }
+    for (let rr = 0, row = 0; rr < SY; rr += step, row++){ const o = rr * NN, si = SC.ts[rr]; let re = 0, im = 0;
+      for (let i = 0; i < NN; i++){ re += (E1[i] + E2[i]) * SC.C[o + i]; im += (E1[i] - E2[i]) * SC.S[o + i]; }
+      const d1 = sr * sr + si * si; re -= sr / d1; im += si / d1; const ur = DV / 2 - sr, d2 = ur * ur + si * si; re -= ur / d2; im -= si / d2;
+      const ph = (Math.atan2(im, re) / (2 * Math.PI) + 1) % 1, mag = Math.log2(Math.hypot(re, im) + 1e-300), l = 0.42 + 0.16 * (mag - Math.floor(mag));
+      const [R, Gc, B] = hsl2rgb(ph, 0.75, l), p = ((Math.ceil(SY / step) - 1 - row) * nx + c) * 4; img.data[p] = R; img.data[p + 1] = Gc; img.data[p + 2] = B; img.data[p + 3] = 255; } }
+  const off = document.createElement('canvas'); off.width = nx; off.height = Math.ceil(SY / step); off.getContext('2d').putImageData(img, 0, 0);
+  g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd); g.imageSmoothingEnabled = true;
+  const u = SWAP; // the swap: the picture turned over about the centre line, s ↦ D/2 − s
+  g.save(); const cx = X(DV / 4); g.translate(cx, 0); g.scale(1 - 2 * u, 1); g.translate(-cx, 0); g.drawImage(off, m.l, m.t, Wd - m.l - m.r, Hd - m.t - m.b); g.restore();
+  const line = (s, col, dash) => { g.strokeStyle = col; g.setLineDash(dash || []); g.lineWidth = 1.4; g.beginPath(); g.moveTo(X(s), m.t); g.lineTo(X(s), Hd - m.b); g.stroke(); g.setLineDash([]); };
+  line(DV / 4, cssv('--ink')); line(0.5, cssv('--accent'), [5, 4]); line(DV / 2 - 0.5, cssv('--accent'), [5, 4]); line(0, cssv('--muted'), [2, 3]); line(DV / 2, cssv('--muted'), [2, 3]);
+  const ring = (s, t, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(X(s), Y(t), 6, 0, 2 * Math.PI); g.stroke(); };
+  D.zeta.filter(t => t < TMAX).forEach(t => { const a = 0.5 + u * (DV / 2 - 1), b = DV / 2 - 0.5 - u * (DV / 2 - 1); ring(a, t, cssv('--accent')); ring(b, t, cssv('--accent')); });
+  if (Math.abs(DV - 2) < 0.03) D.chi4.filter(t => t < TMAX).forEach(t => ring(0.5, t, cssv('--live')));
+  g.strokeStyle = cssv('--line'); g.strokeRect(m.l, m.t, Wd - m.l - m.r, Hd - m.t - m.b);
+  g.fillStyle = cssv('--muted'); g.font = '11px sans-serif'; g.textAlign = 'center';
+  ticks(s0, s1, 6).forEach(s => g.fillText(String(s), X(s), Hd - m.b + 13)); g.fillText('Re s  (Lean’s w = 2s)', (m.l + Wd - m.r) / 2, Hd - 6);
+  g.textAlign = 'right'; [0, 4, 8, 12, 16].forEach(t => g.fillText(String(t), m.l - 6, Y(t) + 4));
+  $('cap-strip').innerHTML = `D = ${dLabel(DV)}: strip 0 ≤ Re s ≤ D/2 = ${fmt(DV / 2, 4)} (dotted), centre ${fmt(DV / 4, 4)}, copy lines ½ and ${fmt(DV / 2 - 0.5, 4)}${Math.abs(DV - 2) < 0.03 ? '; at D = 2 the copy lines and the centre are one line, and L(s, χ₄)’s zeros are ringed' : ''}${fast ? ' (coarse while playing)' : `; real zeros in the strip: ${realZeros(DV).map(s => s.toFixed(3)).join(', ') || 'none'}`}`;
+}
+$('swapb').addEventListener('click', () => { const t0 = performance.now(), from = SWAP, to = SWAP > 0.5 ? 0 : 1;
+  const st = now => { const u = Math.min(1, (now - t0) / 1400); SWAP = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * u)); renderStrip(true); if (u < 1) requestAnimationFrame(st); else { SWAP = to; renderStrip(false); } }; requestAnimationFrame(st); });
+
+// ---------------------------------------------------------------- Satake pairs
+const SP = [2, 3, 5, 7, 11, 13];
+let HCUR = '11.a';
+function cuspAt(d){ // the cusp form shown at this D, if D is at one of its weights
+  if (Math.abs(d - 4) < 0.12){ const c = D.curves[HCUR]; return {k: 2, name: `elliptic curve ${HCUR} (${c.label})`, ap: c.ap, root: c.root, ord: c.rank}; }
+  for (const k of [12, 16, 18, 20, 22]) if (Math.abs(d - 2 * k) < 0.12){ const f = D.forms[k]; return {k, name: f.label + (k === 12 ? ' = Δ' : k === 16 ? ' = ΔE₄' : k === 18 ? ' = ΔE₆' : ''), ap: f.ap, root: f.root, ord: f.ord}; }
+  return null; }
+function renderSat(){
+  const cv = $('c-sat'), Wd = 520, Hd = 420, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, R = 120;
+  g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
+  g.strokeStyle = cssv('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(20, cy); g.lineTo(Wd - 20, cy); g.moveTo(cx, 20); g.lineTo(cx, Hd - 20); g.stroke();
+  g.strokeStyle = cssv('--ink'); g.lineWidth = 1.6; g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
+  const disp = rho => rho >= 1 ? R * (1 + 0.16 * Math.log(rho)) : R / (1 + 0.16 * Math.log(1 / rho));
+  const e = (DV - 2) / 4;
+  g.font = '11px sans-serif'; g.textAlign = 'center';
+  SP.forEach((p, j) => { const rho = Math.pow(p, e), r1 = Math.min(disp(rho), Wd / 2 - 18), r2 = disp(1 / rho);
+    g.fillStyle = cssv('--open'); [r1, r2].forEach((r, q) => { g.beginPath(); g.arc(cx + r, cy, 4.2, 0, 2 * Math.PI); g.fill(); });
+    g.fillStyle = cssv('--muted'); g.fillText(String(p), cx + r1, cy - 8 - 11 * (j % 3)); });
+  if (Math.abs(DV - 2) < 0.12) SP.forEach(p => { if (p === 2) return; const chi = p % 4 === 1 ? 1 : -1; g.fillStyle = cssv('--accent'); [[1, 0], [chi, 0]].forEach(([x]) => { g.beginPath(); g.arc(cx + R * x, cy, 3.4, 0, 2 * Math.PI); g.fill(); }); });
+  const cf = cuspAt(DV); let rows = '';
+  if (cf){ SP.forEach(p => { const a = cf.ap[p]; if (a === undefined) return; const c = a / (2 * Math.pow(p, (cf.k - 1) / 2)), th = Math.acos(Math.max(-1, Math.min(1, c)));
+      g.fillStyle = cssv('--accent'); [th, -th].forEach(t => { g.beginPath(); g.arc(cx + R * Math.cos(t), cy - R * Math.sin(t), 4, 0, 2 * Math.PI); g.fill(); });
+      g.fillStyle = cssv('--muted'); g.fillText(String(p), cx + (R + 14) * Math.cos(th), cy - (R + 14) * Math.sin(th) + 4);
+      rows += `<tr><td class="n">${p}</td><td class="n">${a}</td><td class="n">${c.toFixed(4)}</td><td class="n">${(th * 180 / Math.PI).toFixed(2)}°</td></tr>`; }); }
+  $('cap-sat').innerHTML = `D = ${dLabel(DV)}, k = ${fmt(DV / 2, 4)}: the photon pair is p^(±${fmt(e, 3)})${Math.abs(DV - 2) < 0.12 ? ': on the circle. At D = 2 the theta function’s pairs are (1, χ₄(p))' : ', off the circle'}.${cf ? ' Shown: ' + esc(cf.name) + '.' : ' No cusp form at this weight on the slider (level 1 forms at k = 12, 16, 18, …; curves at k = 2).'}`;
+  const sgn = cf ? (cf.k % 4 === 0 ? '+1' : cf.k % 2 === 0 ? '−1' : '') : '';
+  $('sat-facts').innerHTML = cf ? `<div class="kv"><span>form</span><b>${esc(cf.name)}</b><span>weight k</span><b>${cf.k}</b>
+      <span>sign of the functional equation</span><b>${cf.k === 2 ? (cf.root === -1 ? '−1' : '+1') + ' (LMFDB)' : 'i^k = ' + sgn}</b><span>order of vanishing at the centre (LMFDB)</span><b>${cf.ord}</b>
+      <span>4 | k (LeechLock’s lock)</span><b>${cf.k % 4 === 0 ? 'yes' : 'no'}</b></div>
+      <div class="tbl"><table class="lv"><thead><tr><th>p</th><th>a_p (computed, = LMFDB)</th><th>cos θ_p</th><th>θ_p</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">|cos θ_p| ≤ 1 at every p shown: the pair is on the circle. The photon’s pair is never on it for D &gt; 2.</p>`
+    : `<p class="note">Move to D = 4 (curves), 24, 32 or 36 to see a cusp form’s pairs. The photon pair moves with D everywhere: at p = 2 its radius is 2^(${fmt(e, 3)}) = ${fmt(Math.pow(2, e), 4)}.</p>`;
+}
+
+// ---------------------------------------------------------------- RH for curves as a Hodge index
+const hcur = $('hcur'); hcur.innerHTML = Object.keys(D.curves).map(k => `<option value="${k}">${k} (${D.curves[k].label}${D.curves[k].cm ? ', CM' : ''}, rank ${D.curves[k].rank})</option>`).join('');
+hcur.addEventListener('change', () => { HCUR = hcur.value; renderHodge(); renderSat(); });
+$('hp').addEventListener('input', renderHodge);
+function jacobi(A){ const n = A.length, a = A.map(r => r.slice()); for (let sweep = 0; sweep < 100; sweep++){ let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j]; if (off < 1e-22) break;
+  for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ if (Math.abs(a[p][q]) < 1e-300) continue; const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+    for (let k = 0; k < n; k++){ const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; } for (let k = 0; k < n; k++){ const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; } } }
+  return a.map((r, i) => r[i]).sort((x, y) => y - x); }
+function renderHodge(){
+  const c = D.curves[HCUR], ps = Object.keys(c.ap).map(Number).sort((a, b) => a - b), hp = $('hp'); hp.max = ps.length - 1; const p = ps[Math.min(+hp.value, ps.length - 1)], a = c.ap[p], N = p + 1 - a;
+  $('hpv').textContent = `${p} (a_p = ${a}, #E(F_p) = ${N})`;
+  const G = [[0, 1, 1, p], [1, 0, 1, 1], [1, 1, 0, N], [p, 1, N, 0]], nm = ['F₁', 'F₂', 'Δ', 'Γ'];
+  $('h-gram').innerHTML = `<table class="mat"><tr><td></td>${nm.map(x => `<td>${x}</td>`).join('')}</tr>${G.map((r, i) => `<tr><td>${nm[i]}</td>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table>
+    <div class="kv" style="margin-top:8px"><span>photon-free block</span><b>[[−2, ${-a}], [${-a}, ${-2 * p}]]</b><span>its determinant 4p − a_p²</span><b class="${4 * p - a * a > 0 ? 'okc' : 'warn'}">${4 * p - a * a}</b></div>`;
+  const ev = jacobi(G); $('h-eig').innerHTML = `eigenvalues ${ev.map(v => v.toFixed(3)).join(', ')}: ${ev.filter(v => v > 1e-9).length} positive, ${ev.filter(v => v < -1e-9).length} negative. Signature (1, 3): one photon.`;
+  plot($('c-hasse'), {w: 380, h: 260, x: {min: 0, max: 200, label: 'p'}, y: {min: -1.1, max: 1.1, label: 'a_p / 2√p'}, hlines: [{y: 1, label: '+1', color: 'var(--open)'}, {y: -1, label: '−1', color: 'var(--open)'}],
+    series: [{pts: ps.map(q => [q, c.ap[q] / (2 * Math.sqrt(q)), `p = ${q}: a_p = ${c.ap[q]}`]), color: 'var(--accent)', r: 2.6}, {pts: [[p, a / (2 * Math.sqrt(p))]], color: 'var(--live)', r: 5}]});
+  // Klein and Bolza: Lean's counts beside a count made here
+  const klein = q => { const F = (x, y, z) => ((x * x % q * x % q * y + y * y % q * y % q * z + z * z % q * z % q * x) % q); let n = 0; for (let x = 0; x < q; x++) for (let y = 0; y < q; y++) if (F(1, x, y) === 0) n++; for (let z = 0; z < q; z++) if (F(0, 1, z) === 0) n++; if (F(0, 0, 1) === 0) n++; return n; };
+  const bolza = q => { let n = 1; for (let x = 0; x < q; x++){ const r = ((((x * x % q) * (x * x % q)) % q * x - x) % q + q) % q; for (let y = 0; y < q; y++) if (y * y % q === r) n++; } return n; };
+  const row = (nm, g, L, f) => Object.entries(L).map(([q, v]) => { q = +q; const here = f(q), mg = 2 * g * Math.sqrt(q) - Math.abs(here - q - 1); return `<tr><td>${nm}</td><td class="n">${q}</td><td class="n">${v}</td><td class="n">${here}${here === v ? '' : ' ≠'}</td><td class="n ${mg >= 0 ? 'okc' : 'warn'}">${mg.toFixed(2)}</td></tr>`; }).join('');
+  $('h-kb').innerHTML = `<div class="tbl" style="margin:0;max-height:300px;overflow:auto"><table class="lv"><thead><tr><th>curve</th><th>p</th><th>Lean N_p</th><th>counted here</th><th>margin</th></tr></thead><tbody>${row('Klein, g = 3', 3, D.klein, klein)}${row('Bolza, g = 2', 2, D.bolza, bolza)}</tbody></table></div>`;
+}
+
+// ---------------------------------------------------------------- codes
+function pc(x){ x = x - ((x >>> 1) & 0x55555555); x = (x & 0x33333333) + ((x >>> 2) & 0x33333333); return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; }
+function rm1(m){ const n = 1 << m, rows = []; let one = 0; for (let u = 0; u < n; u++) one |= (1 << u); rows.push(one >>> 0); for (let j = 0; j < m; j++){ let r = 0; for (let u = 0; u < n; u++) if ((u >> j) & 1) r |= (1 << u); rows.push(r >>> 0); } return {n, rows}; }
+function icoPoints(x, y){ const P = []; [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([s1, s2]) => { P.push([0, s1 * x, s2 * y], [s2 * y, 0, s1 * x], [s1 * x, s2 * y, 0]); }); return P; }
+function adjOf(P, thr2){ const n = P.length, A = Array.from({length: n}, () => new Array(n).fill(0)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++){ const d = P[i].reduce((s, v, k) => s + (v - P[j][k]) ** 2, 0); if (d <= thr2 * (1 + 1e-9)) A[i][j] = A[j][i] = 1; } return A; }
+function genIB(A){ const rows = []; for (let i = 0; i < 12; i++){ let r = 1 << i; for (let j = 0; j < 12; j++) if (i === j || !A[i][j]) r |= (1 << (12 + j)); rows.push(r >>> 0); } return {n: 24, rows}; }
+function enumerate(code){ const k = code.rows.length, we = new Array(code.n + 1).fill(0); let w = 0; we[0]++;
+  for (let i = 1; i < (1 << k); i++){ const b = 31 - Math.clz32(i & -i); w = (w ^ code.rows[b]) >>> 0; we[pc(w)]++; } return we; }
+function weStr(we){ return we.map((c, i) => c ? (i === 0 ? '1' : `${c}y^${i}`) : null).filter(Boolean).join(' + '); }
+const ICO = icoPoints(1 / Math.SQRT2, PHI / Math.SQRT2), ICOA = adjOf(ICO, 2), GOLAY = genIB(ICOA);
+const CODES = [1, 2, 3, 4, 5].map(m => ({D: 1 << m, name: `RM(1,${m})`, c: rm1(m)}));
+CODES.forEach(x => { x.we = enumerate(x.c); x.d = x.we.findIndex((v, i) => i > 0 && v > 0); x.k = x.c.rows.length; x.ones = x.we[x.c.n] === 1; });
+$('codetab').innerHTML = '<thead><tr><th>D = 2^m</th><th>code</th><th>[n, k, d]</th><th>weight enumerator</th></tr></thead><tbody>' +
+  CODES.map((x, i) => `<tr data-i="${i}"><td class="n">${x.D}</td><td>${esc(x.name)}</td><td class="n">[${x.c.n}, ${x.k}, ${x.d}]</td><td class="mono" style="font-size:11.5px">${esc(weStr(x.we))}</td></tr>`).join('') + '</tbody>';
+
+// the record's self-dual codes at D = 8, 16, 24, 32 and their two sheets (a port of hamming_hodge/scratch/two_sheets.py)
+function rankF2(rows){ const B = []; rows.forEach(r0 => { let r = r0 >>> 0; B.forEach(b => { const x = (r ^ b) >>> 0; if (x < r) r = x; }); if (r) B.push(r); }); return B; }
+function spanF2(B){ let W = [0]; B.forEach(b => { W = W.concat(W.map(w => (w ^ b) >>> 0)); }); return W; }
+function enumW(W, n){ const A = new Array(n + 1).fill(0); W.forEach(w => A[pc(w)]++); return A; }
+function vecB(bits){ let v = 0; bits.forEach((b, i) => { if (b) v = (v | (1 << i)) >>> 0; }); return v >>> 0; }
+function qrExt(p){ const Q = new Set(); for (let x = 1; x < p; x++) Q.add(x * x % p); const N = new Set(); for (let x = 1; x < p; x++) if (!Q.has(x)) N.add(x); let best = null;
+  [Q, N].forEach(S => [false, true].forEach(w0 => { const gen = Array.from({length: p}, (_, i) => (S.has(i) || (w0 && i === 0)) ? 1 : 0);
+    const rows = Array.from({length: p}, (_, s) => vecB(gen.slice(p - s).concat(gen.slice(0, p - s)))); const B = rankF2(rows); if (B.length !== (p + 1) / 2) return;
+    const ext = B.map(b => (b | ((pc(b) & 1) << p)) >>> 0), W = spanF2(rankF2(ext)), d = Math.min(...W.filter(w => w).map(pc)); if (!best || d > best.d) best = {d, W}; })); return best.W; }
+function frickeOk(W, p){ const img = x => x === p ? 0 : x === 0 ? p : ((p - modInv(x, p)) % p); const S = new Set(W);
+  return W.every(w => { let v = 0; for (let x = 0; x <= p; x++) if ((w >>> x) & 1) v = (v | (1 << img(x))) >>> 0; return S.has(v >>> 0); }); }
+function modInv(a, p){ for (let b = 1; b < p; b++) if (a * b % p === 1) return b; return 0; }
+function rmW(r, m){ const pts = []; for (let i = 0; i < (1 << m); i++){ const pt = []; for (let j = m - 1; j >= 0; j--) pt.push((i >> j) & 1); pts.push(pt); }
+  const rows = [], comb = (k, start, S) => { if (S.length === k){ rows.push(vecB(pts.map(pt => S.every(i => pt[i]) ? 1 : 0))); return; } for (let i = start; i < m; i++) comb(k, i + 1, S.concat([i])); };
+  for (let k = 0; k <= r; k++) comb(k, 0, []); return spanF2(rankF2(rows)); }
+function d16p(){ const rows = []; for (let i = 0; i < 7; i++) rows.push(vecB(Array.from({length: 16}, (_, j) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 3].includes(j) ? 1 : 0))); rows.push(vecB(Array.from({length: 16}, (_, j) => j % 2))); return spanF2(rankF2(rows)); }
+function pmul(P, R, NM, M){ const o = Array.from({length: NM + 1}, () => new Array(M).fill(0)); for (let a = 0; a <= NM; a++) for (let s = 0; s < M; s++) if (P[a][s]) for (let b = 0; b <= NM - a; b++) for (let t = 0; t < M; t++) if (R[b][t]) o[a + b][(s + t) % M] += P[a][s] * R[b][t]; return o; }
+function ppow(P, k, NM, M){ let o = Array.from({length: NM + 1}, () => new Array(M).fill(0)); o[0][0] = 1; for (let i = 0; i < k; i++) o = pmul(o, P, NM, M); return o; }
+function cpoly(vals, NM, M){ const P = Array.from({length: NM + 1}, () => new Array(M).fill(0)); vals.forEach(v => { if (v * v <= NM) P[v * v][((v % M) + M) % M] += 1; }); return P; }
+function thetaS(A, n, sheet){ let NM, M, sc, on, off, tg; const rng = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+  if (sheet !== 'B'){ NM = 10; M = 4; sc = 2; on = cpoly(rng(-3, 3).filter(v => v % 2), NM, M); off = cpoly(rng(-3, 3).filter(v => v % 2 === 0), NM, M); tg = sheet === '0' ? 0 : 2; }
+  else { NM = 40; M = 8; sc = 8; on = cpoly(rng(-7, 7).filter(v => ((v % 4) + 4) % 4 === 3), NM, M); off = cpoly(rng(-7, 7).filter(v => ((v % 4) + 4) % 4 === 1), NM, M); tg = 4; }
+  const tot = new Array(NM + 1).fill(0); A.forEach((cnt, w) => { if (!cnt) return; const P = pmul(ppow(on, w, NM, M), ppow(off, n - w, NM, M), NM, M); for (let a = 0; a <= NM; a++) tot[a] += cnt * P[a][tg]; });
+  const out = {}; for (let a = 1; a <= NM; a++) if (tot[a]) out[String(a / sc)] = tot[a]; return out; }
+function addT(x, y){ const o = Object.assign({}, x); Object.entries(y).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; }
+function tStr(t){ return Object.keys(t).sort((a, b) => +a - +b).map(k => `${k}: ${t[k]}`).join(', ') || 'none'; }
+const SHEETS = [];
+setTimeout(() => {
+  const h = rmW(1, 3), e8e8 = []; h.forEach(a => h.forEach(b => e8e8.push((a | (b << 8)) >>> 0)));
+  [['QR(7) ext', 8, 8, qrExt(7), 7, 'Hamming = RM(1,3)'], ['e8+e8', 16, 16, e8e8, 0, 'e8 ⊕ e8'], ['d16+', 16, 16, d16p(), 0, 'd16⁺'], ['QR(23) ext', 24, 24, qrExt(23), 23, 'Golay'], ['QR(31) ext', 32, 32, qrExt(31), 31, '= RM(2,5) in weights'], ['RM(2,5)', 32, 32, rmW(2, 5), 0, 'RM(2,5)']]
+    .forEach(([name, Dd, n, W, p, alias]) => { const A = enumW(W, n), t0 = thetaS(A, n, '0'), uA = addT(t0, thetaS(A, n, 'A')), uB = addT(t0, thetaS(A, n, 'B'));
+      const rec = D.twoSheets.sheets[name], recW = D.twoSheets.codes[name];
+      const same = (x, y) => y && Object.keys(y).length === Object.keys(x).length && Object.entries(y).every(([k, v]) => x[String(+k)] === v);
+      const wobj = {}; A.forEach((c, i) => { if (c) wobj[i] = c; });
+      SHEETS.push({name, D: Dd, n, k: Math.log2(W.length), d: A.findIndex((v, i) => i > 0 && v > 0), A, alias, fr: p ? frickeOk(W, p) : null, t0, uA, uB,
+        ok: rec && same(t0, rec['0']) && same(uA, rec.A) && same(uB, rec.B) && same(wobj, recW), odd: Object.keys(uB).some(k => +k % 2 === 1 || +k % 1 !== 0), roots: [uA['2'] || 0, uB['2'] || 0]}); });
+  $('sheettab').innerHTML = '<thead><tr><th>D</th><th>code</th><th>[n, k, d]</th><th>weight enumerator</th><th>x ↦ −1/x keeps it</th><th>L₀ ∪ A (Construction A): theta by norm</th><th>L₀ ∪ B (odd sheet): theta by norm</th><th>= two_sheets.out</th></tr></thead><tbody>' +
+    SHEETS.map(s => `<tr data-d="${s.D}"><td class="n">${s.D}</td><td>${esc(s.name)} <span style="color:var(--muted)">${esc(s.alias)}</span></td><td class="n">[${s.n}, ${s.k}, ${s.d}]</td><td class="mono" style="font-size:11px">${esc(weStr(s.A))}</td><td>${s.fr === null ? '—' : s.fr ? 'yes' : 'no'}</td>
+      <td class="mono" style="font-size:11px">${esc(tStr(s.uA))}<br><span style="color:var(--muted)">${s.roots[0]} roots</span></td><td class="mono" style="font-size:11px">${esc(tStr(s.uB))}<br><span style="color:var(--muted)">${s.odd ? 'odd lattice' : s.roots[1] + ' roots'}</span></td><td class="${s.ok ? 'okc' : 'warn'}">${s.ok ? 'yes' : 'no'}</td></tr>`).join('') + '</tbody>';
+  const G = SHEETS.find(s => s.name === 'QR(23) ext'), jw = enumerate(GOLAY);
+  $('sheet-note').innerHTML = `Computed on this page and compared with the record's <span class="mono">${esc(D.twoSheets.path)}</span>: ${SHEETS.every(s => s.ok) ? 'every code and every sheet agrees' : 'a row differs (marked)'}. At D = 24: Construction A has ${G.roots[0]} roots (the Niemeier lattice A₁²⁴), the odd sheet has ${G.roots[1]} roots and ${G.uB['4']} vectors of norm 4 (Leech). The icosahedron’s [I | J − A] below has the weight enumerator ${jw.join() === G.A.join() ? 'of this Golay code' : 'of a different code'}. The record's Lean for Golay → Leech is thesis intake (<span class="mono">intake/raw/thesis_rh/lean_rh_final/ClassicalRH/Confluence/GolayLeechChain.lean</span>), not on the statement map.`;
+  renderCodes();
+}, 60);
+function renderCodes(){ let bi = 0; CODES.forEach((x, i) => { if (Math.abs(x.D - DV) < Math.abs(CODES[bi].D - DV)) bi = i; });
+  $('codetab').querySelectorAll('tbody tr').forEach((tr, i) => tr.classList.toggle('cur', i === bi));
+  let sd = 0; [8, 16, 24, 32].forEach(d => { if (Math.abs(d - DV) < Math.abs(sd - DV)) sd = d; }); $('sheettab').querySelectorAll('tbody tr').forEach(tr => tr.classList.toggle('cur', +tr.dataset.d === sd));
+  const x = CODES[bi], n = x.c.n; $('bits').style.gridTemplateColumns = `repeat(${n}, 1fr)`; $('bits').style.maxWidth = `${n * 15}px`;
+  $('bits').innerHTML = x.c.rows.map(r => Array.from({length: n}, (_, j) => `<i class="${(r >>> j) & 1 ? 'b1' : ''}"></i>`).join('')).join('');
+  $('bits-cap').textContent = `the generator matrix of ${x.name} (${x.k} × ${n}), nearest to D = ${dLabel(DV)}`; }
+
+// ---------------------------------------------------------------- the jitterbug
+let JU = 0, JROT = 0.6, JRUN = 0;
+const jx = $('jx'); jx.addEventListener('input', () => { JU = +jx.value; renderJit(); });
+$('jico').addEventListener('click', () => { JU = 1 - 1 / Math.SQRT2; jx.value = JU; renderJit(); });
+$('jplay').addEventListener('click', () => { if (JRUN){ cancelAnimationFrame(JRUN); JRUN = 0; $('jplay').textContent = 'Jitter'; return; } $('jplay').textContent = 'Stop'; const t0 = performance.now();
+  const st = now => { const s = ((now - t0) / 16000) % 2; JU = 3 * (0.5 - 0.5 * Math.cos(Math.PI * s)); jx.value = JU; JROT += 0.006; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
+
+// past the octahedron (twist 1 to 3): a path found numerically by intake/raw/plans_2026-11-18/d_motion/scratch/jitterbug_fold.py on
+// the configurations where the 8 triangles stay rigid and all 12 joints stay shut. Triangle e has corners on the z-, x-, y-axis at the
+// octahedron; its corner c is jointed to corner c of e with coordinate c flipped. Keyframes give each triangle a turn q about the
+// centre e/3 of its octahedron face and a new centre. Between keyframes q is slerped and the centre moved straight, then Newton steps
+// (smallest change in the 48 coordinates) put the 36 joint coordinates back to zero. Stage 1 (twist 1 to 2) keeps the three half-turns
+// diag(1,−1,−1), diag(−1,1,−1), diag(−1,−1,1) and ends on the tetrahedron ½(±1, ±1, ±1) with every face two deep; stage 2 (2 to 3)
+// ends with the 8 triangles on one, eight deep.
+const FOLD = D.fold, SIGNS = FOLD.signs;
+const v3 = {sub: (a, b) => a.map((v, i) => v - b[i]), add: (a, b) => a.map((v, i) => v + b[i]), mul: (a, s) => a.map(v => v * s),
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]};
+function octaCorners(e){ return [[0, 0, e[2]], [e[0], 0, 0], [0, e[1], 0]]; }
+function qmulJ(p, q){ const [a, b, c, d] = p, [e, f, g, h] = q; return [a * e - b * f - c * g - d * h, a * f + b * e + c * h - d * g, a * g - b * h + c * e + d * f, a * h + b * g - c * f + d * e]; }
+function qrotJ(q, v){ const u = [q[1], q[2], q[3]], t = v3.mul(v3.cross(u, v), 2); return v3.add(v3.add(v, v3.mul(t, q[0])), v3.cross(u, t)); }
+function qnormJ(q){ const l = Math.hypot(...q); return q.map(v => v / l); }
+function qexpJ(w){ const a = Math.hypot(...w); if (a < 1e-15) return [1, w[0] / 2, w[1] / 2, w[2] / 2]; const k = Math.sin(a / 2) / a; return [Math.cos(a / 2), w[0] * k, w[1] * k, w[2] * k]; }
+function slerpJ(a, b, t){ let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; if (d < 0){ b = b.map(v => -v); d = -d; }
+  if (d > 0.9995) return qnormJ(a.map((v, i) => v + t * (b[i] - v))); const th = Math.acos(d), s = Math.sin(th);
+  return a.map((v, i) => (Math.sin((1 - t) * th) * v + Math.sin(t * th) * b[i]) / s); }
+function triCorners(e, P){ const c0 = e.map(v => v / 3); return octaCorners(e).map(p => v3.add(P.c, qrotJ(P.q, v3.sub(p, c0)))); }
+const HALF = {'1,1,1': [1, 0, 0, 0], '1,-1,-1': [0, 1, 0, 0], '-1,1,-1': [0, 0, 1, 0], '-1,-1,1': [0, 0, 0, 1]};
+function stage1Poses(fr){ // the two free triangles o, E and their images under the half-turns g = e·o or e·E
+  const [o, E] = FOLD.s1.free; return SIGNS.map(e => { const odd = e[0] * e[1] * e[2] < 0, f = odd ? fr[0] : fr[1], g = e.map((v, i) => v * (odd ? o : E)[i]), h = HALF[g.join()];
+    const q = qnormJ(qmulJ(qmulJ(h, f.slice(0, 4)), [h[0], -h[1], -h[2], -h[3]])); return {q, c: g.map((v, i) => v * f[4 + i])}; }); }
+function stage2Poses(fr){ return fr.map(f => ({q: qnormJ(f.slice(0, 4)), c: f.slice(4)})); }
+const JOINTS = []; SIGNS.forEach((e, i) => { if (e[0] * e[1] * e[2] < 0) [0, 1, 2].forEach(c => { const f = e.slice(); f[c] = -f[c]; JOINTS.push([i, SIGNS.findIndex(s => s.join() === f.join()), c]); }); });
+function jointGap(P){ const C = SIGNS.map((e, i) => triCorners(e, P[i])); return Math.max(...JOINTS.map(([i, j, c]) => Math.hypot(...v3.sub(C[i][c], C[j][c])))); }
+function shutJoints(P, iters){ // damped Gauss-Newton x = −Jᵀ(JJᵀ + λ)⁻¹r in the 48 coordinates (turn vector and shift of each triangle);
+  // a step is kept only if it lowers the largest joint gap (the stack at the end of stage 2 is a singular configuration)
+  let gap = jointGap(P);
+  for (let it = 0; it < iters && gap > 1e-13; it++){
+    const C = SIGNS.map((e, i) => triCorners(e, P[i])), r = [], J = [];
+    JOINTS.forEach(([i, j, c]) => { const d = v3.sub(C[i][c], C[j][c]); for (let a = 0; a < 3; a++){ r.push(d[a]); const row = new Float64Array(48);
+      [[i, 1], [j, -1]].forEach(([t, sg]) => { const rr = v3.sub(C[t][c], P[t].c); for (let k = 0; k < 3; k++){ const ek = [0, 0, 0]; ek[k] = 1; row[6 * t + k] += sg * v3.cross(ek, rr)[a]; row[6 * t + 3 + k] += sg * ek[a]; } });
+      J.push(row); } });
+    const m = r.length; let best = null;
+    for (const lam of [1e-10, 1e-6, 1e-3]){
+      const M = J.map((ra, a) => { const row = new Float64Array(m + 1); for (let b = 0; b < m; b++){ let s = a === b ? lam : 0; for (let k = 0; k < 48; k++) s += ra[k] * J[b][k]; row[b] = s; } row[m] = r[a]; return row; });
+      for (let a = 0; a < m; a++){ let p = a; for (let b = a + 1; b < m; b++) if (Math.abs(M[b][a]) > Math.abs(M[p][a])) p = b; [M[a], M[p]] = [M[p], M[a]];
+        for (let b = a + 1; b < m; b++){ const f = M[b][a] / M[a][a]; if (f) for (let k = a; k <= m; k++) M[b][k] -= f * M[a][k]; } }
+      const y = new Float64Array(m); for (let a = m - 1; a >= 0; a--){ let s = M[a][m]; for (let k = a + 1; k < m; k++) s -= M[a][k] * y[k]; y[a] = s / M[a][a]; }
+      const Q = P.map((p, t) => { const x = [0, 1, 2, 3, 4, 5].map(k => { let s = 0; for (let a = 0; a < m; a++) s -= J[a][6 * t + k] * y[a]; return s; });
+        return {q: qnormJ(qmulJ(qexpJ(x.slice(0, 3)), p.q)), c: v3.add(p.c, x.slice(3))}; });
+      const g = jointGap(Q); if (isFinite(g) && g < gap){ best = Q; gap = g; break; } }
+    if (!best) break; P = best; }
+  return P; }
+function lateTriangles(u){ // u in (1, 3]
+  const st = u <= 2 ? FOLD.s1 : FOLD.s2, t = u <= 2 ? u - 1 : u - 2, F = st.frames, n = F.length, x = Math.min(n - 1, Math.max(0, t * (n - 1))), k = Math.min(n - 2, Math.floor(x)), w = x - k;
+  const pose = u <= 2 ? stage1Poses : stage2Poses, A = pose(F[k]), B = pose(F[k + 1]);
+  const P = shutJoints(A.map((a, i) => ({q: slerpJ(a.q, B[i].q, w), c: a.c.map((v, j) => v + w * (B[i].c[j] - v))})), 6);
+  return {tris: SIGNS.map((e, i) => ({e, T: triCorners(e, P[i])})), gap: jointGap(P)}; }
+let JLAST = null, JM111 = true, JM100 = false;
+const GAUGE = ['#e0453a', '#2f9e44', '#3b6fe0'];   // the plane a point lies in: yz, zx, xy (icoPoints pushes them in that order)
+$('jm111').addEventListener('click', () => { JM111 = !JM111; $('jm111').classList.toggle('on', JM111); renderJit(); });
+$('jm100').addEventListener('click', () => { JM100 = !JM100; $('jm100').classList.toggle('on', JM100); renderJit(); });
+function renderJit(){
+  if (JU > 1 + 1e-9) return renderJitLate();
+  const x = 1 - JU, y = (x + Math.sqrt(4 - 3 * x * x)) / 2, P = icoPoints(x, y), A = adjOf(P, 2), deg = A[0].reduce((s, v) => s + v, 0);
+  const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
+  g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
+  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
+  const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
+  const Q = P.map(pr);
+  const poly = (pts, fill, alpha) => { g.globalAlpha = alpha; g.fillStyle = fill; g.beginPath(); pts.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.globalAlpha = 1; };
+  if (JM100) [0, 1, 2].forEach(c => { // the colour rectangle: the 4 points of one plane, in order round the rectangle
+    const idx = [0, 1, 2, 3].map(q => 3 * q + c), ord = [idx[0], idx[1], idx[3], idx[2]]; poly(ord.map(i => Q[i]), GAUGE[c], 0.16); });
+  if (JM111){ // the 8 rigid triangles, one in each {111} plane: (0, e2 x, e3 y), (e1 y, 0, e3 x), (e1 x, e2 y, 0)
+    [-1, 1].forEach(e1 => [-1, 1].forEach(e2 => [-1, 1].forEach(e3 => { const T = [[0, e2 * x, e3 * y], [e1 * y, 0, e3 * x], [e1 * x, e2 * y, 0]].map(pr);
+      const depth = (T[0][2] + T[1][2] + T[2][2]) / 3; poly(T, cssv('--ink'), 0.06 + 0.1 * (depth + 1.2) / 2.4); }))); }
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (A[i][j]){ const d = P[i].reduce((s, v, k) => s + (v - P[j][k]) ** 2, 0), strut = Math.abs(d - 2) < 1e-6;
+    g.strokeStyle = strut ? cssv('--ink') : cssv('--accent'); g.lineWidth = strut ? 1.4 : 2.2; g.globalAlpha = 0.45 + 0.4 * ((Q[i][2] + Q[j][2]) / 4 + 0.5); g.beginPath(); g.moveTo(Q[i][0], Q[i][1]); g.lineTo(Q[j][0], Q[j][1]); g.stroke(); }
+  g.globalAlpha = 1; Q.forEach((q, i) => { g.fillStyle = GAUGE[i % 3]; g.beginPath(); g.arc(q[0], q[1], 5, 0, 2 * Math.PI); g.fill(); });
+  const key = deg + ':' + (x < 1e-9 ? 'o' : '');
+  if (!JLAST || JLAST.key !== key){ const code = genIB(A), we = enumerate(code), d = we.findIndex((v, i) => i > 0 && v > 0), golay = we.join() === GOLAY_WE.join();
+    let ev = ''; if (deg === 5){ const B = Array.from({length: 12}, (_, i) => Array.from({length: 12}, (_, j) => (i === j || !A[i][j]) ? 1 : 0)); ev = jacobi(B).map(v => v.toFixed(4)).join(', '); }
+    JLAST = {key, we, d, golay, ev}; }
+  const atIco = Math.abs(y / Math.max(x, 1e-9) - PHI) < 2e-3, shape = x > 0.9999 ? 'the cuboctahedron' : x < 1e-4 ? 'the octahedron (points doubled)' : atIco ? 'the icosahedron' : (x > 1 / Math.SQRT2 ? 'between cuboctahedron and icosahedron' : 'between icosahedron and octahedron');
+  $('jxv').textContent = `${JU.toFixed(3)} — ${shape}`;
+  $('cap-jit').innerHTML = `12 points (0, ±x, ±y) and their cyclic shifts with x² − xy + y² = 1, so the 8 triangles stay rigid (struts √2). Here x = ${x.toFixed(4)}, y = ${y.toFixed(4)}, y/x = ${x > 1e-6 ? (y / x).toFixed(4) : '∞'} (φ = ${PHI.toFixed(4)} at the icosahedron). Drawn: pairs no farther apart than a strut; blue are the pairs shorter than a strut.`;
+  $('jit-facts').innerHTML = `<div class="kv"><span>graph</span><b>${deg}-regular, ${deg * 6} pairs</b><span>code [I | J − A]</span><b>[24, 12, ${JLAST.d}]</b><span>weight enumerator</span><b style="font-size:11.5px">${esc(weStr(JLAST.we))}</b>
+    <span>is it the Golay code?</span><b class="${JLAST.golay ? 'okc' : 'warn'}">${JLAST.golay ? 'yes' : 'no'}</b>${JLAST.ev ? `<span>eigenvalues of B = J − A</span><b style="font-size:11.5px">${JLAST.ev}</b>` : ''}</div>
+    <div class="kv" style="margin-top:6px"><span>{111} planes</span><b>each rigid triangle is fixed by the cyclic shift of coordinates, so it stays in a {111} plane, at distance (x + y)/√3 = ${((x + y) / Math.sqrt(3)).toFixed(4)} from the centre (2/√3 at the cuboctahedron, 1/√3 at the octahedron, whose faces they become)</b>
+      <span>{100} planes</span><b>each colour’s 4 points span a 2x × 2y rectangle in a coordinate plane; side ratio y/x = ${x > 1e-6 ? (y / x).toFixed(4) : '∞'}${atIco ? ', golden: the three golden rectangles of the icosahedron' : ''}</b></div>
+    <p class="note">B has 144 entries, and its row weight and top eigenvalue (on the all-ones vector) are both ${deg === 5 ? 7 : 12 - deg}. You read 144 − 7 = 137 as the count of coupling modes, the electromagnetic coupling. No Lean statement or receipt in the record ties this count to α. The page shows the count only.</p>`;
+}
+const GOLAY_WE = enumerate(GOLAY);
+function renderJitLate(){
+  const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
+  g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
+  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
+  const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
+  const L = lateTriangles(JU), tris = L.tris.map(t => ({...t, Q: t.T.map(pr)})).sort((a, b) => (a.Q[0][2] + a.Q[1][2] + a.Q[2][2]) - (b.Q[0][2] + b.Q[1][2] + b.Q[2][2]));
+  tris.forEach(t => { const odd = t.e[0] * t.e[1] * t.e[2] < 0; if (JM111){ g.globalAlpha = 0.16; g.fillStyle = odd ? cssv('--accent') : cssv('--ink'); g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.globalAlpha = 1; }
+    g.strokeStyle = cssv('--ink'); g.lineWidth = 1.4; g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke();
+    t.Q.forEach((q, ci) => { g.fillStyle = GAUGE[ci]; g.beginPath(); g.arc(q[0], q[1], 4.5, 0, 2 * Math.PI); g.fill(); }); });
+  const s = JU, shape = s < 1.999 ? 'folding to the tetrahedron' : s < 2.001 ? 'the tetrahedron, each face two deep' : s < 2.999 ? 'folding into one triangle' : 'one triangle, eight deep';
+  $('jxv').textContent = `${JU.toFixed(3)} — ${shape}`;
+  $('cap-jit').innerHTML = `Past the octahedron (twist 1) the motion is not a formula. It is a path found numerically by <span class="mono">${esc(FOLD.path.replace('.json', '.py'))}</span> on the configurations where the 8 triangles stay rigid and all 12 joints stay shut. The linkage is not rigid, so this is one such path among many, and triangles may pass through each other. From 1 to 2 the path keeps the three half-turns about the axes and ends on the tetrahedron ½(±1, ±1, ±1) with every face two deep: each blue (odd) triangle on the face with its own normal, each grey (even) one on the opposite face. From 2 to 3 that symmetry has to break, and the 8 triangles end stacked on one, eight deep, every triangle's corner c on the same point. On this frame the largest joint gap is ${L.gap.toExponential(1)}. This is a quick test, not a Lean statement.`;
+  $('jit-facts').innerHTML = `<div class="kv"><span>stage</span><b>${esc(shape)}</b><span>largest joint gap, this frame</span><b>${L.gap.toExponential(1)} (struts √2)</b>
+    <span>stage 1 path</span><b>${esc(FOLD.s1.result)}; ${FOLD.s1.kept} keyframes; joint residual after each step ≤ ${FOLD.s1.residual.toExponential(1)}</b>
+    <span>stage 2 path</span><b>${esc(FOLD.s2.result)}; ${FOLD.s2.kept} of ${FOLD.s2.computed} keyframes kept; joint residual after each step ≤ ${FOLD.s2.residual.toExponential(1)}</b>
+    <span>{111} planes</span><b>the tetrahedron’s 4 faces lie in {111} planes; the final triangle is its bottom face</b><span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>`;
+}
+
+// ---------------------------------------------------------------- Kerr
+function renderKerr(){
+  const M = DV / 4, a = Math.sqrt(DV - 1) / 2, ys = Math.log(DV - 1) / 2, H = Math.PI / 2, out = [], inn = [], N = 80;
+  for (let i = 0; i <= N; i++){ const s = i / N * H, c = Math.sin(s), q = Math.sqrt(Math.max(0, M * M - a * a * c * c)); out.push([s, M + q]); inn.push([s, M - q]); }
+  for (let i = 0; i <= N; i++){ const y = i / N * ys, c = Math.cosh(y), q = Math.sqrt(Math.max(0, M * M - a * a * c * c)); out.push([H + y, M + q]); inn.push([H + y, M - q]); }
+  plot($('c-kerr'), {w: 560, h: 300, x: {min: 0, max: H + Math.max(ys, 0.05), label: 'real angle from the equator, then imaginary angle y past the pole'}, y: {min: 0, max: 2 * M * 1.05, label: 'r'},
+    hlines: [{y: M, label: 'r = M', color: 'var(--muted)'}], series: [{pts: out, line: true, r: 0, color: 'var(--accent)'}, {pts: inn, line: true, r: 0, color: 'var(--open)'}, {pts: [[H + ys, M, `touch: y = ½ log(D − 1) = ${ys.toFixed(4)}`]], color: 'var(--ink)', r: 5}]});
+  const svg = $('c-kerr').querySelector('svg'); if (svg){ const X = 58 + H / (H + Math.max(ys, 0.05)) * (560 - 74); svg.insertAdjacentHTML('beforeend', `<line x1="${X}" x2="${X}" y1="14" y2="258" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${X + 4}" y="28" class="hl-t" fill="var(--muted)">pole</text>`); }
+  $('cap-kerr').innerHTML = `D = ${dLabel(DV)}: M = ${fmt(M, 4)}, a = ${fmt(a, 4)}, r₊ = ${fmt((DV - 1) / 2, 4)}, r₋ = ½; the surfaces meet at r = M after an imaginary angle y = ½ log(D − 1) = ${fmt(ys, 4)}`;
+  const ns = [3, 4, 5, 6, 7, 8, 9, 10, 12], name = {5: 'icosahedron', 6: 'torus', 7: 'Klein', 8: 'Bolza'};
+  bars($('c-tri'), {w: 520, h: 260, y: {max: 0.2, label: '|1/n − 1/6|'}, cats: ns.map(n => ({label: `${n}${name[n] ? '\n' + name[n] : ''}`, bars: [{v: Math.abs(1 / n - 1 / 6), color: 1 / n - 1 / 6 > 1e-12 ? 'var(--accent)' : Math.abs(1 / n - 1 / 6) < 1e-12 ? 'var(--muted)' : 'var(--open)', text: (1 / n - 1 / 6).toFixed(3), tip: `(2,3,${n}): ${1 / n - 1 / 6 > 1e-12 ? 'sphere' : Math.abs(1 / n - 1 / 6) < 1e-12 ? 'flat' : 'hyperbolic'}`}]}))});
+}
+
+// ---------------------------------------------------------------- all
+function renderAll(fast){ renderNow(); renderTable(); renderProof(); renderLine(); renderStrip(fast); renderSat(); renderCodes(); renderKerr(); }
+renderAll(); renderHodge(); renderJit();
+setTimeout(() => { d2check(); computeLineMap(); renderLine(); }, 30);

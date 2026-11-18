@@ -1,0 +1,5 @@
+stage 1 (octahedron -> tetrahedron, half-turn symmetric): reached the target (last step from distance 2.7e-10); path length 5.049, 43 keyframes, largest joint residual after each step 1.0e-13
+stage 2 start: joint residual at the tetrahedron 1.1e-15 over 12 joints
+stage 2 target: joint residual on the stack 2.2e-16
+stage 2 (tetrahedron -> one triangle eight deep): reached the target (last step from distance 2.1e-10); path length 12.019, 99 keyframes, largest joint residual after each step 1.0e-13
+wrote jitterbug_fold.json
