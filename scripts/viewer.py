@@ -119,6 +119,7 @@ AREAS = [
 ]
 OTHER = 'Other'
 AREA_OF_PREFIX = {
+    'RH.GroundExists': 1,
     # zeta and xi, analytic
     '[anonymous]': 0, 'RH.Thesis.Xi': 0, 'RH.Thesis.Reflection': 0, 'RH.Thesis.MoebiusDoor': 0, 'RH.Euler': 0,
     'RH.Collab': 0, 'RH.DeepRH': 0, 'RH.Hurwitz': 0, 'RH.Thesis.EvenGround': 0, 'RH.Thesis.Golden': 0,
