@@ -29117,10 +29117,10 @@ transfers:
     node: whole:Vendor.Whole.Nov12.Parity
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.Parity by lake build Vendor, hashed in statements.lock; no statement file per theorem"
-  - source: "intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean@83a04807 (whole file)"
+  - source: "intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean@3af40798e (whole file)"
     node: whole:Vendor.Whole.Nov12.QiGroundStateDoor
     stage: verified
-    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov12.QiGroundStateDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'), re-sealed 2026-11-18 from the source repaired at 3af40798e (Tom: 'Yes, fix Qi'): compiled once in module Vendor.Whole.Nov12.QiGroundStateDoor by lake build Vendor, hashed in statements.lock; no statement file per theorem"
   - source: "intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean@cead5352 (whole file)"
     node: whole:Vendor.Whole.Nov13.CrossPairing
     stage: verified

@@ -71,10 +71,11 @@ look"). At `w = σ · (−i(s − ½))` the factor is `e^(−σ(s−½)/2)`: a p
 **The repairs** (`GroundStateRepair.lean`), each the sealed door with `c : ℕ → ℂ → ℂ`, every `c k` holomorphic and
 zero-free on the door's domain, and the sealed proof (the product's zeros are those of the transform):
 * half plane: `GroundLimit.riemannHypothesis_of_weil_ground_states_limit_cfun`, `_envelope_cfun` (since 2026-11-18 the
-  sealed `Vendor/Whole/Nov12/GroundStateDoor.lean` carries this prefactor under the original names `_limit`, `_envelope`,
-  re-sealed from the repaired source; `QiGroundStateDoor` and the whole-plane doors still have the constant);
+  sealed `Vendor/Whole/Nov12/GroundStateDoor.lean` and `QiGroundStateDoor.lean` carry this prefactor under the original
+  names, `_limit`, `_envelope` and the three `ℚ(i)` doors, re-sealed from the repaired sources; the whole-plane doors still
+  have the constant);
   `QiGround.riemannHypothesis_of_specialQ_ground_states_limit_cfun`, `riemannHypothesis_of_weilK_ground_states_limit_cfun`
-  (the sealed `_limit_dedekind` composes onto the last in the same way; not written);
+  (the sealed `_limit_dedekind` carries the prefactor since the re-seal);
 * whole plane: `Wire.riemannHypothesis_of_specialQ_ground_states_cfun`, `riemannHypothesis_of_weil_ground_states_cfun`
   (the sealed `_weil_pairing_ground_states` is the latter with H2 and H3 rewritten by `qForm_eq_pairing`; not written),
   `rh_of_toeplitz_ground_states_cfun` (proved directly through `rh_iff_realRooted_approximants`: a root of `P_k` at

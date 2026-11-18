@@ -1,4 +1,4 @@
--- VENDORED from intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean@83a04807 (whole file, sealed as it is; source sha256 25a0b3665fee485cad0b84ce9ecc878a8e1e91abf13b5067850f494aab5742e5): only the import lines are mapped to the
+-- VENDORED from intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean@3af40798e (whole file, sealed as it is; source sha256 87739c033ed3dbd8fb73e25a26707fc7da268869b5f0741f36d5f87c2c4d0440): only the import lines are mapped to the
 -- build's modules.
 -- Generator: scripts/seal_whole.py. Do not edit; regenerate.
 -- rh-lean's own. Applies the sealed `RH.Hurwitz.riemannHypothesis_of_zeroFree_limit` and the intake
@@ -47,8 +47,9 @@ open RH.Plans.DedekindGaussian (chi4 chi4_cases chiC archKernelChi archKernelChi
 /-- Mathlib's `RiemannHypothesis` follows from a sequence of real kernels `q k` of the special form
 (`SpecialQ (q k) (a k) (b k)`) whose truncations are bounded below by `lam k` (H1), have a gap `δ k > 0` above `lam k` on
 the vectors orthogonal to `ξ k` (H2), and admit even unit trial vectors close to `ξ k` with energy below `lam k + ε` (H3),
-`ξ k` even and the Fourier coefficients of `g k` on `(0, 1]`, provided `c k · ĝ_k(σ_k · (−i (s − 1/2)))` (`c k ≠ 0`,
-`σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally uniformly on `Re s > 1/2` to an analytic `L` with `L 2 ≠ 0` that vanishes at
+`ξ k` even and the Fourier coefficients of `g k` on `(0, 1]`, provided `c k s · ĝ_k(σ_k · (−i (s − 1/2)))` (`c k`
+differentiable and zero-free on `Re s > 1/2`, `σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally uniformly on `Re s > 1/2` to an
+analytic `L` with `L 2 ≠ 0` that vanishes at
 every zero of `ζ` with `Re s > 1/2`, `s ≠ 1`. On the Connes–van Suijlekom route it lets any special-form kernel, the
 `ℚ(i)` Weil matrix among them, use the general-limit form of the ground-state door. -/
 theorem riemannHypothesis_of_specialQ_ground_states_limit (q : ℕ → ℤ → ℤ → ℝ) (a b : ℕ → ℤ → ℝ)
@@ -60,18 +61,20 @@ theorem riemannHypothesis_of_specialQ_ground_states_limit (q : ℕ → ℤ → �
       (lam k + δ k) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc (q k) N *ᵥ v)
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (q k) N *ᵥ u < lam k + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ)
+    (hcd : ∀ k, DifferentiableOn ℂ (c k) {s : ℂ | 1 / 2 < s.re})
+    (hc : ∀ k s, 1 / 2 < s.re → c k s ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
     (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
     (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
     (hconv : TendstoLocallyUniformlyOn
-      (fun k s => c k * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) L atTop {s : ℂ | 1 / 2 < s.re}) :
+      (fun k s => c k s * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) L atTop {s : ℂ | 1 / 2 < s.re}) :
     _root_.RiemannHypothesis := by
   refine RH.Hurwitz.riemannHypothesis_of_zeroFree_limit L hL hL2 hLζ
-    (fun k s => c k * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) (fun k => ?_) (fun k s hs => ?_) hconv
-  · exact (((RH.ConnesVSQuad.Wire.differentiable_ftOn01 (hg k)).comp
-      ((differentiable_id.sub_const _).const_mul _ |>.const_mul _)).const_mul _).differentiableOn
+    (fun k s => c k s * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) (fun k => ?_) (fun k s hs => ?_) hconv
+  · exact (hcd k).mul (((RH.ConnesVSQuad.Wire.differentiable_ftOn01 (hg k)).comp
+      ((differentiable_id.sub_const _).const_mul _ |>.const_mul _))).differentiableOn
   · intro h
-    have h0 := (mul_eq_zero.mp h).resolve_left (hc k)
+    have h0 := (mul_eq_zero.mp h).resolve_left (hc k s hs)
     have him := RH.ConnesVSQuad.theorem_6_1_L2 (hq k) (lam k) (δ k) (hδ k) (g k) (hg k) (ξ k) (hcoef k)
       (H1 k) (H2 k) (H3 k) (hev k) _ h0
     have hre : (0 : ℝ) < s.re - 1 / 2 := by linarith [show (1 : ℝ) / 2 < s.re from hs]
@@ -372,8 +375,8 @@ theorem theorem_6_1_weilK {x : ℝ} (hx : 1 < x) (δ : ℝ) (hδ : 0 < δ) (g : 
 `ζ_{ℚ(i)} = ζ · L(·, χ₋₄)` (the `ζ` matrix `qWeil`, the archimedean pairing of `L(·, χ₋₄)` and the twisted comb on
 `[0, log x k]`, in the basis `U_n`) has a gap `δ k > 0` above `lamStarK (x k)` on the vectors orthogonal to the ground state
 `ξ k` (H2) and even unit trial vectors close to `ξ k` with energy below `lamStarK (x k) + ε` (H3), `ξ k` even and the Fourier
-coefficients of `g k` on `(0, 1]`, provided `c k · ĝ_k(σ_k · (−i (s − 1/2)))` (`c k ≠ 0`, `σ k ≠ 0`, `ĝ = ftOn01 g`)
-converges locally uniformly on `Re s > 1/2` to an analytic `L` with `L 2 ≠ 0` that vanishes at every zero of `ζ` with
+coefficients of `g k` on `(0, 1]`, provided `c k s · ĝ_k(σ_k · (−i (s − 1/2)))` (`c k` differentiable and
+zero-free on `Re s > 1/2`, `σ k ≠ 0`, `ĝ = ftOn01 g`) converges locally uniformly on `Re s > 1/2` to an analytic `L` with `L 2 ≠ 0` that vanishes at every zero of `ζ` with
 `Re s > 1/2`, `s ≠ 1`. On the `ℚ(i)` route this is the Connes–van Suijlekom ground-state door with the general limit. -/
 theorem riemannHypothesis_of_weilK_ground_states_limit (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
@@ -382,15 +385,17 @@ theorem riemannHypothesis_of_weilK_ground_states_limit (x : ℕ → ℝ) (hx : �
       (lamStarK (x k) + δ k) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc (qWeilK (x k)) N *ᵥ v)
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (qWeilK (x k)) N *ᵥ u < lamStarK (x k) + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ)
+    (hcd : ∀ k, DifferentiableOn ℂ (c k) {s : ℂ | 1 / 2 < s.re})
+    (hc : ∀ k s, 1 / 2 < s.re → c k s ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
     (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
     (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
     (hconv : TendstoLocallyUniformlyOn
-      (fun k s => c k * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) L atTop {s : ℂ | 1 / 2 < s.re}) :
+      (fun k s => c k s * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) L atTop {s : ℂ | 1 / 2 < s.re}) :
     _root_.RiemannHypothesis :=
   riemannHypothesis_of_specialQ_ground_states_limit (fun k => qWeilK (x k))
     (fun k n => deriv (psiWeilK (x k)) n) (fun k n => psiWeilK (x k) n) (fun k => specialQ_qWeilK (hx k))
-    (fun k => lamStarK (x k)) δ hδ g hg ξ hcoef (fun k => H1_weilK (hx k)) H2 H3 hev c hc σ hσ L hL hL2 hLζ hconv
+    (fun k => lamStarK (x k)) δ hδ g hg ξ hcoef (fun k => H1_weilK (hx k)) H2 H3 hev c hcd hc σ hσ L hL hL2 hLζ hconv
 
 /-- The door `riemannHypothesis_of_weilK_ground_states_limit` with the limit vanishing at every zero of
 `ζ_{ℚ(i)} = ζ · L(·, χ₋₄)` with `Re s > 1/2`, `s ≠ 1`: each zero of `ζ` is one. On the `ℚ(i)` route: the shape of a limit
@@ -402,14 +407,16 @@ theorem riemannHypothesis_of_weilK_ground_states_limit_dedekind (x : ℕ → ℝ
       (lamStarK (x k) + δ k) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc (qWeilK (x k)) N *ᵥ v)
     (H3 : ∀ k, ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
       ∑' j, (extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc (qWeilK (x k)) N *ᵥ u < lamStarK (x k) + ε)
-    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ) (hc : ∀ k, c k ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
+    (hev : ∀ k j, ξ k (-j) = ξ k j) (c : ℕ → ℂ → ℂ)
+    (hcd : ∀ k, DifferentiableOn ℂ (c k) {s : ℂ | 1 / 2 < s.re})
+    (hc : ∀ k s, 1 / 2 < s.re → c k s ≠ 0) (σ : ℕ → ℝ) (hσ : ∀ k, σ k ≠ 0)
     (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
     (hLK : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 →
       riemannZeta s * DirichletCharacter.LFunction chiC s = 0 → L s = 0)
     (hconv : TendstoLocallyUniformlyOn
-      (fun k s => c k * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) L atTop {s : ℂ | 1 / 2 < s.re}) :
+      (fun k s => c k s * ftOn01 (g k) ((σ k : ℂ) * (-Complex.I * (s - 1 / 2)))) L atTop {s : ℂ | 1 / 2 < s.re}) :
     _root_.RiemannHypothesis :=
-  riemannHypothesis_of_weilK_ground_states_limit x hx δ hδ g hg ξ hcoef H2 H3 hev c hc σ hσ L hL hL2
+  riemannHypothesis_of_weilK_ground_states_limit x hx δ hδ g hg ξ hcoef H2 H3 hev c hcd hc σ hσ L hL hL2
     (fun s hs hs1 hz => hLK s hs hs1 (by rw [hz, zero_mul])) hconv
 
 /-! ## The quadratic form as a pairing on `[0, log x]` -/
