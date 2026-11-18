@@ -141,3 +141,18 @@ shells are still not shown to be 600-cells.
 - Sec. II's particle assignments, charges, eqs. (10)–(14), Sec. IV (Higgs mass): physics labels on roots (Distler–Garibaldi,
   the paper's ref. [7], show no such Theory of Everything sits inside E8); nothing to state.
 - Sec. V's particle-bit assignment of the 480 octonion tables (eqs. (17)–(19)): labels; the count itself is tested above.
+
+## Quick test: the level-3 Wilson-loop certificate (2026-11-18; not a receipt)
+
+Tom: "can you fucking try", "we need to bring it down with compression to 2 which is 1/2", "7/2 is at 8d". Compression
+(`RH.KerrComplexTime.compress_to_base`) followed by the stretch back (`weilForm_dilate`, `arch_drop`) is the sealed
+`DilationStep n`, equivalent to the open widening step (`widen_iff_dilation`); its first case, `n = 3`, has the sealed door
+`RH.Bootstrap.StepThree.widen_three_of_wilson_loops`, whose weights the record lists as "the open input, no run made".
+`scratch/wilson3_lp.py` (`sage -python`, scipy HiGHS LP, kernel as in the Lean: `archKernel = Re ψ(1/4 + iτ/2) − log π`,
+`poissonK`, closed-form `photonK`), output `scratch/wilson3_lp.out`: maximising the kernel's minimum over `τ ∈ (0, 60]`
+with `K` loops of 2 (`m ≥ 3`) and of 3 (`m ≥ 2`), weights in `[−50, 50]`, any photon multiple: best minimum `−1.243,
+−1.039, −0.997, −0.985, −0.981` at `K = 4, 8, 16, 24, 32`, the same on a 10× finer grid to `τ = 400` (minimum at
+`τ ≈ 10–35`, `c ≈ 1.85–1.91`). **No loop-only certificate at level 3** in this search. Reading: the loops cannot touch
+the level's own Euler modes (`m = 1, 2` at 2, `m = 1` at 3), whose aligned phases cost `≈ 2.94` against `archKernel`
+until `τ ≈ 118`, and the photon term decays like `1/τ`. Repeat as a receipt before citing.
+
