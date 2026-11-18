@@ -24,9 +24,29 @@ permutation `σ` of the index, the Krein form is `[u, v] = Σ m_i u_i conj(v_{σ
   identity.
 * `theta_even_of_fourier_eq`, `theta_odd_of_fourier_eq_neg`: κ-even host vectors (`𝓕 f = f`) give even functions of
   `w`, κ-odd ones odd functions.
+
+**The host in the record's own pieces.**
+* `sinhPart_reflect'`, `windowVector_reflect'`: the ghost parity is the record's `RH.Thesis.Reflection.reflect`
+  (fixed set the critical line, sealed `reflect_fixed_iff`). `rh_iff_ghost_free`: Mathlib's RH iff the ghost parity
+  fixes every nontrivial zero (sealed `rh_iff_reflect_fixed`).
+* `qHyp_real`, `payment_eq_qHyp`: an off-line zero's payment `coshPart² − sinhPart²` is the record's hyperbolic form
+  `RH.DoorCascade.qHyp` on the pair `(coshPart, sinhPart)`.
+* `sinhPart_eq_zero_of_helicity`: the ghost coordinate vanishes wherever the record's `RH.Helicity.helicity` does.
+* `sinhPart_one`, `coshPart_one`, `windowVector_one`, `reflect_one`, `poleMoment_eq_zero_iff`: the photon is the real
+  reflection pair `{0, 1}`. A window's coordinate there is its pole moment, so the Gupta–Bleuler gauge condition of
+  `RH.Paths.Krein` (`poleMoment g = 0`) is the vanishing of that coordinate.
+* `physicalPositive_iff_zeroSide`: the Gupta–Bleuler physical positivity at a level (`RH.Paths.Krein.PhysicalPositive`)
+  is the zero-side Krein square: the on-line squares plus `qHyp` at the off-line zeros.
 -/
 import Mathlib
 import Vendor.Whole.Nov05.EFBridge
+import Vendor.Whole.Nov01.KreinGuptaBleuler
+import Definitions.Def_RH_Thesis_Hadamard
+import Definitions.Def_RH_Tower_DoorCascade
+import Definitions.Def_U63_ConnesQuadHelicity
+import Theorems.Thm_RH_Thesis_Reflection_rh_iff_reflect_fixed
+import Theorems.Thm_RH_Hub_leaf_iff_thesisRH
+import Theorems.Thm_RH_Hub_leaf_iff_mathlibRH
 
 namespace RH.GhostParity
 
@@ -340,6 +360,92 @@ theorem theta_odd_of_fourier_eq_neg (f : 𝓢(ℝ, ℂ)) (hf : 𝓕 (f : ℝ →
   unfold theta
   simp only [Pi.neg_apply, tsum_neg, mul_neg]
 
+/-! ## The host in the record's own pieces -/
+
+open RH.Thesis RH.Thesis.Xi
+
+/-- The ghost parity is the record's reflection `RH.Thesis.Reflection.reflect`: it negates `sinhPart`. -/
+theorem sinhPart_reflect' (g : ℝ → ℝ) (ρ : ℂ) :
+    sinhPart g (RH.Thesis.Reflection.reflect ρ) = -sinhPart g ρ := by
+  unfold RH.Thesis.Reflection.reflect; exact sinhPart_reflect g ρ
+
+/-- The ghost parity is the record's reflection: a window's coordinate at `reflect ρ` is the conjugate of its
+coordinate at `ρ`. -/
+theorem windowVector_reflect' (g : ℝ → ℝ) (ρ : ℂ) :
+    windowVector g (RH.Thesis.Reflection.reflect ρ) = conj (windowVector g ρ) := by
+  unfold RH.Thesis.Reflection.reflect; exact window_vector_reflect g ρ
+
+/-- **No ghost sector is RH:** Mathlib's `RiemannHypothesis` holds iff the ghost parity `reflect` fixes every
+nontrivial zero. From the sealed `rh_iff_reflect_fixed` and the hub. -/
+theorem rh_iff_ghost_free :
+    _root_.RiemannHypothesis ↔ ∀ s : ℂ, IsNontrivialZero s → RH.Thesis.Reflection.reflect s = s :=
+  (RH.Hub.leaf_iff_mathlibRH.symm.trans RH.Hub.leaf_iff_thesisRH).trans RH.Thesis.Reflection.rh_iff_reflect_fixed
+
+/-- The record's hyperbolic form `qHyp` on a real pair: `qHyp (a, b) = a² − b²`. -/
+theorem qHyp_real (a b : ℝ) : RH.DoorCascade.qHyp ((a, b) : ℝ × ℝ) = a ^ 2 - b ^ 2 := by
+  simp [RH.DoorCascade.qHyp, Real.norm_eq_abs, sq_abs]
+
+/-- **An off-line zero pays the record's hyperbolic form:** `coshPart² − sinhPart² = qHyp (coshPart, sinhPart)`. -/
+theorem payment_eq_qHyp (g : ℝ → ℝ) (ρ : ℂ) :
+    coshPart g ρ ^ 2 - sinhPart g ρ ^ 2 = RH.DoorCascade.qHyp ((coshPart g ρ, sinhPart g ρ) : ℝ × ℝ) :=
+  (qHyp_real _ _).symm
+
+/-- **The ghost coordinate vanishes where the helicity does:** if `RH.Helicity.helicity ρ = 0` (`ρ` on the line, or
+real) then `sinhPart g ρ = 0`. -/
+theorem sinhPart_eq_zero_of_helicity (g : ℝ → ℝ) {ρ : ℂ} (h : RH.Helicity.helicity ρ = 0) :
+    sinhPart g ρ = 0 := by
+  unfold RH.Helicity.helicity at h
+  unfold sinhPart
+  rcases mul_eq_zero.mp h with h | h
+  · have h' : ρ.re - 1 / 2 = 0 := h
+    simp_rw [h', zero_mul, Real.sinh_zero, zero_mul, mul_zero, MeasureTheory.integral_zero]
+  · simp [h]
+
+/-- The photon pair: `reflect 1 = 0`. -/
+theorem reflect_one : RH.Thesis.Reflection.reflect 1 = 0 := by
+  simp [RH.Thesis.Reflection.reflect]
+
+/-- The ghost coordinate at the photon vanishes: `sinhPart g 1 = 0`. -/
+theorem sinhPart_one (g : ℝ → ℝ) : sinhPart g 1 = 0 := by
+  unfold sinhPart; simp
+
+/-- **A window's coordinate at the photon is its pole moment:** `coshPart g 1 = poleMoment g`. -/
+theorem coshPart_one {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : coshPart g 1 = poleMoment g := by
+  have h1 : ∫ t, g t * Real.exp (t / 2) = ∫ t, g t * Real.exp (-t / 2) := by
+    rw [← MeasureTheory.integral_neg_eq_self (fun t => g t * Real.exp (t / 2)) MeasureTheory.volume]
+    congr 1; funext t; rw [hg.even, neg_div]
+  have hc : ∀ t, g t * (Real.cosh (((1 : ℂ).re - 1 / 2) * t) * Real.cos ((1 : ℂ).im * t)) =
+      (g t * Real.exp (t / 2) + g t * Real.exp (-t / 2)) / 2 := by
+    intro t; simp only [Complex.one_re, Complex.one_im, zero_mul, Real.cos_zero, mul_one, Real.cosh_eq]; ring_nf
+  unfold coshPart poleMoment
+  simp_rw [hc]
+  rw [MeasureTheory.integral_div, MeasureTheory.integral_add (window_integrable_mul hg (by fun_prop))
+    (window_integrable_mul hg (by fun_prop)), h1]
+  ring
+
+/-- A window's full coordinate at the photon is its pole moment. -/
+theorem windowVector_one {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : windowVector g 1 = (poleMoment g : ℂ) := by
+  unfold windowVector; rw [coshPart_one hg, sinhPart_one]; simp
+
+/-- **The Gupta–Bleuler gauge condition is the photon coordinate's vanishing:** `poleMoment g = 0` iff the window's
+coordinate at the reflection pair `{0, 1}` is `0`. -/
+theorem poleMoment_eq_zero_iff {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : poleMoment g = 0 ↔ windowVector g 1 = 0 := by
+  rw [windowVector_one hg]; exact_mod_cast Iff.rfl
+
+/-- **Gupta–Bleuler physical positivity is the zero-side Krein square:** at a level `x > 1`,
+`RH.Paths.Krein.PhysicalPositive x` holds iff on every pole-free window the on-line squares plus the hyperbolic form
+`qHyp (coshPart, sinhPart)` at the off-line zeros (with multiplicities) is nonnegative. -/
+theorem physicalPositive_iff_zeroSide {x : ℝ} (hx : 1 < x) :
+    RH.Paths.Krein.PhysicalPositive x ↔ ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
+      0 ≤ (∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) * cosTransform g u.val.im ^ 2)
+        + ∑' u : XiZeros, if u.val.re = 1 / 2 then 0 else
+            (xiDivisor u.val : ℝ) * RH.DoorCascade.qHyp ((coshPart g u.val, sinhPart g u.val) : ℝ × ℝ) := by
+  unfold RH.Paths.Krein.PhysicalPositive
+  refine forall_congr' fun g => forall_congr' fun hg => forall_congr' fun _ => ?_
+  rw [weilForm_eq_onLine_add_offLine hx hg, offLineSum_eq hg]
+  simp only [qHyp_real]
+  exact Iff.rfl
+
 end RH.GhostParity
 
 #print axioms RH.GhostParity.theta_even_of_fourier_eq
@@ -359,3 +465,15 @@ end RH.GhostParity
 #print axioms RH.GhostParity.poisson_dilate
 #print axioms RH.GhostParity.theta_fourier
 #print axioms RH.GhostParity.theta_fourier_fourier
+#print axioms RH.GhostParity.sinhPart_reflect'
+#print axioms RH.GhostParity.windowVector_reflect'
+#print axioms RH.GhostParity.rh_iff_ghost_free
+#print axioms RH.GhostParity.qHyp_real
+#print axioms RH.GhostParity.payment_eq_qHyp
+#print axioms RH.GhostParity.sinhPart_eq_zero_of_helicity
+#print axioms RH.GhostParity.reflect_one
+#print axioms RH.GhostParity.sinhPart_one
+#print axioms RH.GhostParity.coshPart_one
+#print axioms RH.GhostParity.windowVector_one
+#print axioms RH.GhostParity.poleMoment_eq_zero_iff
+#print axioms RH.GhostParity.physicalPositive_iff_zeroSide

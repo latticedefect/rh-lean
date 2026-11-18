@@ -87,6 +87,35 @@ every pole-free window, and the windows see every zero.
   off-line zero's `B²` beats its `A²` on any pole-free window ⇒ RH" on the same sealed formula. The ghost-null condition
   `B = 0` is a special case of it, so no door is repeated here.
 
+## 4b. The host is the record's own theory, wired in Lean (Tom: "its alreayd everywhere if you fucking srerach", "its not door but another peice of the theory")
+
+The search turned up pieces the host was rebuilding. The file now states the host in their terms (`GhostHost.lean`,
+last section, 29 declarations, all on standard axioms):
+- **The ghost parity is `RH.Thesis.Reflection.reflect`** (`sinhPart_reflect'`, `windowVector_reflect'`). Its fixed set is
+  the critical line (sealed `reflect_fixed_iff`). "No ghost sector" is the sealed `rh_iff_reflect_fixed`, in Mathlib's
+  form as `rh_iff_ghost_free`.
+- **An off-line zero's payment is the record's hyperbolic form `RH.DoorCascade.qHyp`** on `(coshPart, sinhPart)`
+  (`payment_eq_qHyp`). It is the same `qHyp` as the edge form of `shell_lattice` (there on a two-dimensional `E`,
+  signature (2,2); here `E = ℝ`, one hyperbolic plane per off-line zero). The record's
+  `qHyp_isotropic_of_W_invariant` (a `Wswap`-closed set where `qHyp ≥ 0` is isotropic) and
+  `RH.ZQSwitch.hyp_isotropic_axis` / `Witt.hyp_neg_vector` are the hyperbolic-plane facts of §1.
+- **The ghost coordinate is the window's reading of the record's helicity** `RH.Helicity.helicity ρ = (Re ρ − ½) Im ρ`.
+  It vanishes wherever the helicity does (`sinhPart_eq_zero_of_helicity`). Both are odd under `reflect` (sealed
+  `helicity_one_sub_conj`), and `rh_iff_no_antiAligned` is the same no-ghost statement in chirality terms.
+- **The photon is the real reflection pair `{0, 1}`** (`reflect_one`). A window's coordinate there is its pole moment
+  (`coshPart_one`, `sinhPart_one`, `windowVector_one`). So the Gupta–Bleuler gauge condition of the sealed
+  `RH.Paths.Krein` (`poleMoment g = 0`) is the vanishing of that coordinate (`poleMoment_eq_zero_iff`). The record's
+  single scalar-photon ghost (Gupta–Bleuler, Krein–Langer index one, the pencil's photon) is the coordinate at the
+  photon pair. The off-line zeros' coordinates are the further ghosts that a second negative direction would need.
+- **Gupta–Bleuler physical positivity is the zero-side Krein square** (`physicalPositive_iff_zeroSide`):
+  `RH.Paths.Krein.PhysicalPositive x` iff the on-line squares plus `qHyp` at the off-line zeros is nonnegative on every
+  pole-free window.
+
+So Turok's ghost parity, the record's reflection, helicity, the DoorCascade hyperbolic form and the Gupta–Bleuler
+photon are one structure seen from the zero side. The file has no door of its own. Its route is the sealed
+`RH.Paths.Krein.rh_iff_physical_positive` (and `RH.EFBridge.riemannHypothesis_of_offLine_zero`), which its statements
+now feed.
+
 ## 5. Not done
 
 - The zero-side host is finite-index, an algebraic model of finitely many zeros; the infinite sum is the sealed formula.
