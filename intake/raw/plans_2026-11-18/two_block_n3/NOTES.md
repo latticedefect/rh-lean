@@ -193,6 +193,34 @@ an `(x − 2)`-dimensional cluster per level for `ζ`, and on a 1-dimensional on
 dominance in a fixed basis has to align with that cluster, since a dominant matrix with a `10⁻⁷` eigenvalue needs a basis
 vector along its near-null direction. Not tested: code cells on the `ℚ(i)` form; a code basis built from the cluster.
 
+## The code-cell certificate on the ℚ(i) form (Tom: "Test it on ℚ(i)")
+Quick test `scratch/qi_code_cells.py` (output `scratch/qi_code_cells.out`). `hamming_hodge`'s certificate (`RH.CodeHodge`:
+photon-paid diagonal dominance in the RM(1, m) Hadamard basis) on its divisor-cube cells, for `weilFormK = weilForm +
+weilFormChi` (record definitions: `archKernelChi = archOdd + log 4`, prime weights `Λ(n)χ₋₄(n)`), next to `ζ` on the
+same cells. The cell's body is re-typed from `code_decoder.cell` with the kernel as a parameter; `gram`, `hadamard` and
+`offfrac` are imported. The `ζ` rows reproduce `code_broad.out` (for example `2·3·5`, `δ = 0.01`: margin 1.961, `1.479 vs
+0.553`).
+
+| cube | δ where paid dominance last holds: ζ / ℚ(i) | photon-free margin at δ = 0.2: ζ / ℚ(i) | at δ = 0.5: ζ / ℚ(i) |
+|---|---|---|---|
+| 2·3·5 | 0.02 / 0.1 | `9.9·10⁻³` / `0.33` | `9.8·10⁻¹⁰` / `5.9·10⁻⁴` |
+| 2·5·13 | 0.02 / 0.05 | `3.1·10⁻³` / `0.19` | `4.0·10⁻¹⁰` / `1.6·10⁻⁴` |
+| 2·3·5·7 | fails at 0.02 / 0.02 | `6.0·10⁻⁷` / `0.052` | `1.5·10⁻¹³` / `3.5·10⁻⁸` |
+| 2·5·13·17 | fails at 0.02 / 0.02 | `1.0·10⁻⁶` / `0.030` | rounding (`−7·10⁻¹²`, `G` ill-conditioned) / `5.6·10⁻⁸` |
+
+- On `ℚ(i)` the certificate holds on wider windows than on `ζ`: 2–5 times the width on the 3-prime cubes, and at `δ = 0.02`
+  on the 4-prime cubes, where it already fails for `ζ`. The margins on broad windows are `10²–10⁵` times `ζ`'s.
+- It still fails on broad windows (from `δ = 0.2` on every cube, from 0.05 on the 4-prime ones). There the negative
+  code-basis diagonal entries spread from the trivial character outward, as for `ζ`, and the off-diagonal fraction is
+  larger than `ζ`'s (`0.57` against `0.33` on `2·3·5` at `δ = 0.5`).
+- The Hodge index is 1 on every cell for both forms: one negative direction of the pole-free part, at almost the same
+  eigenvalue on broad windows, where the archimedean term dominates.
+- The cube on the primes that split or ramify in `ℚ(i)` (`2·5·13`) is not better than `2·3·5` (at `δ = 0.1` it fails,
+  `1.09 vs 1.42`, where `2·3·5` holds, `1.61 vs 1.30`).
+- Reading: `ℚ(i)` gives the code certificate room, but in the same place as before, the narrow windows. The broad windows,
+  where both forms are nearly null and positivity is decided, are not certified by dominance in the code basis for
+  either form. That matches the cluster picture above: the code basis is not aligned with the near-null directions.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
