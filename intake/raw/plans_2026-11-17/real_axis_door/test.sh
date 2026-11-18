@@ -3,7 +3,8 @@
 # scripts/intake_graph.py builds into), so that a file of this folder can import another by its stem.
 # Build order: LocalisedLimit, ZeroSidePolar (no intake imports), then KernelCut (imports both), then KernelLimit
 # (imports KernelCut), then KernelTail (imports KernelLimit), then Mollify (imports
-# KernelTail), then MollifiedCut (imports Mollify).
+# KernelTail), then MollifiedCut (imports Mollify), then CutOverlap
+# (imports MollifiedCut).
 # RealAxisDoor imports no intake file.
 # Usage (repository root): sh intake/raw/plans_2026-11-17/real_axis_door/test.sh <Module>   (saves <Module>.out)
 set -e

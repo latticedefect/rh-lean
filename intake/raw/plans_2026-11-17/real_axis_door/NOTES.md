@@ -602,4 +602,34 @@ eigen-equation, at levels tending to infinity) and the one bound `|∫ θ_k (ρ 
 hypothesis, no localisation, no convergence. The bound is of RH's strength (by hand it holds under RH and fails
 after the critical level of a function with off-line zeros, where the bottom is an edge state; the receipt
 `2026-11-17_edge_state_control` and the quick test above are about the plain cut). It is not proved.
-Not built: way A (the same door for the plain cuts).
+The same door for the plain cuts is built as a corollary (next block). Way A itself, the near-nullity of the
+plain cuts, is not.
+
+**The door for the straight cuts, as a corollary** (Tom: "what does straight cuts get us", "Yes, write it").
+`CutOverlap.lean`: `RH.Connections.NullWindow`, 14 theorems, no definition, one door, exit 0, every theorem within
+`[propext, Classical.choice, Quot.sound]` (`CutOverlap.out`, 14 reports); imports `MollifiedCut` by stem (last in
+`test.sh`'s build order; row in `scripts/intake_modules.tsv`).
+
+* `xiKernel_abs_le_exp3`: `|Φ(u)| ≤ C₀ e^{−3|u|}`. `integrable_exp_neg_mul_abs`, `abs_xiTail_le_exp` (the tail beyond
+  `X` is at most `C₀ e^{−3X}` everywhere), `xiTail_integrable`, `xiCut_integrable`.
+* `isWindow_normed`: a normalised bump (Mathlib's `ContDiffBump.normed`) centred at 0 is an even window, of level
+  `e^{2 rOut}`. `mol_integrand_integrable`, `abs_mol_normed_le`, `abs_mol_sub_le` (`ρ ⋆ Φ` and `ρ ⋆ Φ − Φ` decay like
+  the kernel for a bump of radius at most 1), `mol_normed_continuous`, `sq_mol_sub_integrable`.
+* `exists_bump_close`: for every `η > 0` there is a normalised bump `ρ` of radius at most 1 with
+  `∫ (ρ ⋆ Φ − Φ)² ≤ η`. Dominated convergence along bumps of radius `1/(n+1)`: pointwise convergence is Mathlib's
+  `ContDiffBump.convolution_tendsto_right_of_continuous`, the dominating function is `B² e^{−6|w|}`. No derivative
+  of the kernel is used.
+* `abs_overlap_sub_le`: for a unit `L²` function `θ` vanishing outside `[−a, a]`, a bump `ρ` bounded by `R` with
+  `∫ (ρ ⋆ Φ − Φ)² ≤ η²`, `X ≥ 0` and any `X'`:
+  `|∫ θ (ρ ⋆ Φ_X') − ∫ θ Φ_X| ≤ η + (a + ½)(R ∫|Φ − Φ_X'| + C₀ e^{−3X})`. The middle term is
+  `|∫ θ (ρ ⋆ Φ − Φ)| ≤ η`, from `2|θ||G| ≤ η θ² + G²/η`.
+* **Door** `riemannHypothesis_of_cut_overlap`: ground states `θ_k` at levels `x_k → ∞` with
+  `|∫ θ_k Φ_X| ≥ δ > 0`, `X = (log x_k)/2 − 1` (the straight cut ending at the edge of the level's window), give
+  Mathlib's `RiemannHypothesis`. Proof: one bump with `∫ (ρ ⋆ Φ − Φ)² ≤ (δ/4)²`; from some level on the tails
+  contribute at most `δ/4`, so `|∫ θ_k (ρ ⋆ Φ_X')| ≥ δ/2`, and `riemannHypothesis_of_kernel_overlap` applies to the
+  levels from there on. No condition on the first levels.
+
+This is the door for the quantity the ladders measure (`2026-11-17_kernel_null_overlap`, and the quick test above),
+up to the shape of the cut: the Lean cut is `RH.LevelThree.cutoff (X + 1) X`, a ramp of width 1 ending at the
+window's edge, which needs `(log x)/2 ≥ 1`; the measured cuts ramp over the outer quarter or half of the window.
+Its inputs are the ground states and the one bound; the bound is of RH's strength and is not proved.
