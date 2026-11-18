@@ -1,0 +1,64 @@
+# shell_coupling.py output, 2026-11-18 (cache60.json from widen_budget.py polys 60, not in git)
+n=3 Ni=30 Ns=20 dps=60: r=0.549306 R=0.693147 primes [2, 3]
+  checks vs widen_budget interior: |A| 3.0e-14, |G| 8.1e-15, |c| 8.4e-15; cross Gram 8.1e-15
+  interior pole-free min (mp) 0.00094629577  (float 9.466965e-04);  shell pole-free min 1.660532
+  joint split, one pole constraint: min 9.960538e-08
+  rho^2 = 0.990614702194463   1 - rho^2 = 0.0093853   next 0.302391
+  ground direction alone: beta0^2/(lambda0) over We = 0.591015943347441  (1 - that = 0.408984)
+  wall 4s (float part 1s)
+n=3 Ni=40 Ns=30 dps=60: r=0.549306 R=0.693147 primes [2, 3]
+  checks vs widen_budget interior: |A| 3.0e-14, |G| 8.1e-15, |c| 8.4e-15; cross Gram 8.1e-15
+  interior pole-free min (mp) 0.00094584036  (float 9.458249e-04);  shell pole-free min 1.660513
+  joint split, one pole constraint: min 9.887220e-08
+  rho^2 = 0.99063346510446   1 - rho^2 = 0.00936653   next 0.303127
+  ground direction alone: beta0^2/(lambda0) over We = 0.590508237421676  (1 - that = 0.409492)
+  wall 5s (float part 1s)
+n=3 Ni=50 Ns=40 dps=60: r=0.549306 R=0.693147 primes [2, 3]
+  checks vs widen_budget interior: |A| 3.0e-14, |G| 8.1e-15, |c| 8.4e-15; cross Gram 8.1e-15
+  interior pole-free min (mp) 0.0009455186  (float 9.454996e-04);  shell pole-free min 1.660508
+  joint split, one pole constraint: min 9.864909e-08
+  rho^2 = 0.990638702544674   1 - rho^2 = 0.0093613   next 0.303438
+  ground direction alone: beta0^2/(lambda0) over We = 0.590252764207793  (1 - that = 0.409747)
+  wall 7s (float part 1s)
+n=4 Ni=30 Ns=20 dps=60: r=0.693147 R=0.804719 primes [2, 3, 4]
+  checks vs widen_budget interior: |A| 3.6e-14, |G| 1.0e-14, |c| 1.1e-14; cross Gram 1.0e-14
+  interior pole-free min (mp) 1.0075487e-7  (float 1.010751e-07);  shell pole-free min 1.914713
+  joint split, one pole constraint: min 3.202402e-12
+  rho^2 = 0.999782144524363   1 - rho^2 = 0.000217855   next 0.912364
+  ground direction alone: beta0^2/(lambda0) over We = 0.740544414727666  (1 - that = 0.259456)
+  wall 3s (float part 0s)
+n=4 Ni=40 Ns=30 dps=60: r=0.693147 R=0.804719 primes [2, 3, 4]
+  checks vs widen_budget interior: |A| 3.6e-14, |G| 1.0e-14, |c| 1.1e-14; cross Gram 1.0e-14
+  interior pole-free min (mp) 9.9585712e-8  (float 9.959118e-08);  shell pole-free min 1.914694
+  joint split, one pole constraint: min 3.179038e-12
+  rho^2 = 0.9997878387132   1 - rho^2 = 0.000212161   next 0.91272
+  ground direction alone: beta0^2/(lambda0) over We = 0.730188190800657  (1 - that = 0.269812)
+  wall 4s (float part 1s)
+n=4 Ni=50 Ns=40 dps=60: r=0.693147 R=0.804719 primes [2, 3, 4]
+  checks vs widen_budget interior: |A| 3.6e-14, |G| 1.0e-14, |c| 1.1e-14; cross Gram 1.0e-14
+  interior pole-free min (mp) 9.9067043e-8  (float 9.906726e-08);  shell pole-free min 1.914688
+  joint split, one pole constraint: min 3.151778e-12
+  rho^2 = 0.999789385729502   1 - rho^2 = 0.000210614   next 0.912971
+  ground direction alone: beta0^2/(lambda0) over We = 0.724607383248262  (1 - that = 0.275393)
+  wall 6s (float part 1s)
+n=5 Ni=30 Ns=20 dps=60: r=0.804719 R=0.895880 primes [2, 3, 4, 5]
+  checks vs widen_budget interior: |A| 4.2e-14, |G| 1.2e-14, |c| 1.3e-14; cross Gram 1.2e-14
+  interior pole-free min (mp) 3.2663286e-12  (float 3.286450e-12);  shell pole-free min 2.116805
+  joint split, one pole constraint: min 2.012838e-14
+  rho^2 = 0.999989866908252   1 - rho^2 = 1.01331e-5   next 0.992933
+  ground direction alone: beta0^2/(lambda0) over We = 0.542537738692165  (1 - that = 0.457462)
+  wall 3s (float part 0s)
+n=5 Ni=40 Ns=30 dps=60: r=0.804719 R=0.895880 primes [2, 3, 4, 5]
+  checks vs widen_budget interior: |A| 4.2e-14, |G| 1.2e-14, |c| 1.3e-14; cross Gram 1.2e-14
+  interior pole-free min (mp) 3.179665e-12  (float 3.196279e-12);  shell pole-free min 2.116786
+  joint split, one pole constraint: min 1.886349e-14
+  rho^2 = 0.999989918217333   1 - rho^2 = 1.00818e-5   next 0.993481
+  ground direction alone: beta0^2/(lambda0) over We = 0.524489739171372  (1 - that = 0.47551)
+  wall 4s (float part 1s)
+n=5 Ni=50 Ns=40 dps=60: r=0.804719 R=0.895880 primes [2, 3, 4, 5]
+  checks vs widen_budget interior: |A| 4.2e-14, |G| 1.2e-14, |c| 1.3e-14; cross Gram 1.2e-14
+  interior pole-free min (mp) 3.1685067e-12  (float 3.186062e-12);  shell pole-free min 2.116781
+  joint split, one pole constraint: min 1.756518e-14
+  rho^2 = 0.999990233417391   1 - rho^2 = 9.76658e-6   next 0.993648
+  ground direction alone: beta0^2/(lambda0) over We = 0.521213169844402  (1 - that = 0.478787)
+  wall 6s (float part 1s)
