@@ -179,7 +179,7 @@ AREA_OF_PREFIX = {
     # explicit formula and Weil positivity: the widening step in its forms, the level ladders of ζ, ℚ(i), ℚ(√−3)
     'RH.ZQSwitch': 1, 'RH.Connections': 1, 'RH.BandHM': 1, 'RH.LevelThree': 1, 'RH.Thesis.TheSwing': 1,
     'RH.LevinsonStep': 1, 'RH.OddSectorTwo': 1, 'RH.CrossPairing': 1, 'RH.LevinsonEquiv': 1, 'RH.OddPrimeTwo': 1, 'RH.OddThree': 1,
-    'RH.RungTwo': 1, 'RH.QiChain': 1, 'RH.QiLevelFour': 1, 'RH.QiLevelFive': 1, 'RH.WCK': 1, 'RH.QiCriterion': 1, 'RH.EisChain': 1, 'RH.EisCriterion': 1,
+    'RH.RungTwo': 1, 'RH.QiChain': 1, 'RH.QiLevelFour': 1, 'RH.QiLevelFive': 1, 'RH.WCK': 1, 'RH.QiCriterion': 1, 'RH.EisChain': 1, 'RH.EisCriterion': 1, 'RH.ZeroModel': 1,
     # Lee-Yang
     'RH.VitaliLeeYang': 2, 'YM.EveryPhase': 2, 'RH.BrandtSites': 2, 'RH.LeeYangOpening': 2,
     # spectral: Connes-van Suijlekom's door, Connes-Consani, scattering and the Kerr rung, graph zeta

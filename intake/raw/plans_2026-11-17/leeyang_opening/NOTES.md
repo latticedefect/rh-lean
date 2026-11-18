@@ -285,7 +285,7 @@ receipt's error of `W_L` against `Ξ/Ξ(0)` on its grid (`|t| ≤ 10`, 24 angles
   quotient to `10⁻¹⁹`; every zero's residual `|Ξ_L/Ξ| ≤ 4·10⁻²²`; between consecutive chain zeros `(1/2πi)∫G′ = 1` to `0.013`
   (no solution between them); the count of non-real zeros in `[0, X] × [0.25, Y]` by the argument principle: 3, 5, 9, 15, 25 at
   `L = 1 … 2`, equal to the zeros found (the chain alone had 24 at `L = 2`; the grid of starts added the one at `220.74 + 0.451i`).
-  The count at `L = 2.25 … 3` was still running when this was written; there the zero sets rest on the links and the grid of starts.
+  At `L = 2.25 … 3` the same count gives 41, 68, 112, 186, again equal to the zeros found (`scratch/cont_count_b.jsonl`).
 - Commands, in order: `sage -python continuum.py controls`; `… zeros cont_zeros.jsonl 1.0,1.25,…,3.0`;
   `… patch cont_zeros.jsonl cont_zeros_patched.jsonl`; `… err cont_zeros_patched.jsonl cont_err.jsonl`;
   `LS=1.0,…,2.0 … count cont_zeros.jsonl cont_count_a.jsonl`; `LS=2.25,…,3.0 STEP_B=0.12 STEP_E=0.25 … count
