@@ -145,7 +145,67 @@ theorem contact_width_eq_zero_law (x A : ℝ) :
   field_simp
   ring
 
+/-! ### The link to the temperature -/
+
+/-- The crossing relation of weight `k` and sign `ε` in the temperature, `F β = ε β^{-k} F(1/β)`, is the reflection
+`s ↦ k - s` of the Mellin transform. The paper's functionals are the case `k = 1`, `ε = -1`; the theta function of a
+lattice in the plane is `k = 1`, `ε = 1`. -/
+theorem mellin_reflect_of_crossing_weight (F : ℝ → ℂ) (k ε : ℂ)
+    (h : ∀ β : ℝ, 0 < β → F β = ε * ((β : ℂ) ^ (-k) * F β⁻¹)) (s : ℂ) :
+    mellin F s = ε * mellin F (k - s) := by
+  have h1 : mellin F s = mellin (fun t : ℝ => ε • ((t : ℂ) ^ (-k) • F t⁻¹)) s := by
+    unfold mellin
+    apply setIntegral_congr_fun measurableSet_Ioi
+    intro t ht
+    have ht' : (0 : ℝ) < t := ht
+    simp only [smul_eq_mul]
+    rw [h t ht']
+  have h3 : -(s + -k) = k - s := by ring
+  rw [h1, mellin_const_smul, mellin_cpow_smul, mellin_comp_inv, h3, smul_eq_mul]
+
+/-- The link to the temperature for a sum of exponentials. If `F β = Σ aᵢ e^{-pᵢ β}` has the crossing relation of
+weight `k` and sign `ε`, its Dirichlet series `Σ aᵢ pᵢ^{-s}` times `Γ(s)` is reflected by `s ↦ k - s`. The step from
+the temperature to the Dirichlet series is Mathlib's `hasSum_mellin`, the lemma under the theta functions of the
+record; the reflection is `mellin_reflect_of_crossing_weight`. -/
+theorem gamma_dirichlet_reflect {ι : Type*} [Countable ι] (a : ι → ℂ) (p : ι → ℝ) (F : ℝ → ℂ) (k ε s : ℂ)
+    (hp : ∀ i, a i = 0 ∨ 0 < p i)
+    (hF : ∀ t ∈ Ioi (0 : ℝ), HasSum (fun i => a i * ((Real.exp (-p i * t) : ℝ) : ℂ)) (F t))
+    (h : ∀ β : ℝ, 0 < β → F β = ε * ((β : ℂ) ^ (-k) * F β⁻¹))
+    (hs : 0 < s.re) (hks : 0 < (k - s).re)
+    (hsum : Summable fun i => ‖a i‖ / (p i) ^ s.re)
+    (hsum' : Summable fun i => ‖a i‖ / (p i) ^ (k - s).re) :
+    ∑' i, Gamma s * a i / (p i : ℂ) ^ s = ε * ∑' i, Gamma (k - s) * a i / (p i : ℂ) ^ (k - s) := by
+  rw [(hasSum_mellin hp hs hF hsum).tsum_eq, (hasSum_mellin hp hks hF hsum').tsum_eq]
+  exact mellin_reflect_of_crossing_weight F k ε h s
+
+/-- The case of weight one and sign one, inside the strip `0 < Re s < 1`: a sum of exponentials in the temperature
+with `F β = β⁻¹ F(1/β)` has `Γ(s) Σ aᵢ pᵢ^{-s}` symmetric under `s ↦ 1 - s`, the symmetry of `ξ`. The difference of
+two solutions of the paper's crossing equation at one central charge is such a sum when both are gapped, because the
+vacuum terms cancel. -/
+theorem gamma_dirichlet_symm {ι : Type*} [Countable ι] (a : ι → ℂ) (p : ι → ℝ) (F : ℝ → ℂ) (s : ℂ)
+    (hp : ∀ i, a i = 0 ∨ 0 < p i)
+    (hF : ∀ t ∈ Ioi (0 : ℝ), HasSum (fun i => a i * ((Real.exp (-p i * t) : ℝ) : ℂ)) (F t))
+    (h : ∀ β : ℝ, 0 < β → F β = (β : ℂ)⁻¹ * F β⁻¹)
+    (hs : 0 < s.re) (hs1 : s.re < 1)
+    (hsum : Summable fun i => ‖a i‖ / (p i) ^ s.re)
+    (hsum' : Summable fun i => ‖a i‖ / (p i) ^ (1 - s.re)) :
+    ∑' i, Gamma s * a i / (p i : ℂ) ^ s = ∑' i, Gamma (1 - s) * a i / (p i : ℂ) ^ (1 - s) := by
+  have h' : ∀ β : ℝ, 0 < β → F β = (1 : ℂ) * ((β : ℂ) ^ (-(1 : ℂ)) * F β⁻¹) := by
+    intro β hβ
+    rw [one_mul, cpow_neg_one]
+    exact h β hβ
+  have e : ((1 : ℂ) - s).re = 1 - s.re := by simp
+  have hks : 0 < ((1 : ℂ) - s).re := by rw [e]; linarith
+  have hsum'' : Summable fun i => ‖a i‖ / (p i) ^ ((1 : ℂ) - s).re := by rw [e]; exact hsum'
+  have key := gamma_dirichlet_reflect a p F 1 1 s hp hF h' hs hks hsum hsum''
+  rw [one_mul] at key
+  exact key
+
 end RH.Bootstrap.MellinSide
+
+#print axioms RH.Bootstrap.MellinSide.mellin_reflect_of_crossing_weight
+#print axioms RH.Bootstrap.MellinSide.gamma_dirichlet_reflect
+#print axioms RH.Bootstrap.MellinSide.gamma_dirichlet_symm
 
 #print axioms RH.Bootstrap.MellinSide.mellin_reflect_of_crossing
 #print axioms RH.Bootstrap.MellinSide.norm_mellin_reflect_of_crossing

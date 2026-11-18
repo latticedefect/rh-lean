@@ -14,8 +14,8 @@ Three things are in this folder:
 * `Paper.lean` — namespace `RH.Bootstrap.Paper`, Mathlib only: 59 theorems (the statements of the paper that are
   provable at the pin), then the paper's objects and its main theorems as definitions and `Prop`s, stated and not proved
   (§5 lists both and what is not yet converted).
-* `MellinSide.lean` — namespace `RH.Bootstrap.MellinSide`, Mathlib only, 10 theorems, no door: appendix A's starting
-  point and its closed-form boundary data (§6). The paper's full text is `literature/papers/bootstrap.txt`.
+* `MellinSide.lean` — namespace `RH.Bootstrap.MellinSide`, Mathlib only, 13 theorems, no door: appendix A's starting
+  point, its closed-form boundary data, and the link to the temperature for sums of exponentials (§6). The paper's full text is `literature/papers/bootstrap.txt`.
 * `Winding.lean` — sealed whole as `Vendor/Whole/Nov16/Winding.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.Winding`, 19 theorems, three doors: the kernel's loops as windings, the two
   dictionaries as one map, the door of the windings (§4g).
 * `StepThree.lean` — sealed whole as `Vendor/Whole/Nov16/StepThree.lean` (Tom: "Seal them"); namespace `RH.Bootstrap.StepThree`, 22 theorems, two doors, on the sealed `Vendor.Whole.Nov16.Bootstrap`: the
@@ -935,11 +935,26 @@ integer, and the maximum principle does the rest. Compiles with `lake env lean`,
 | (A.21): the tip `q = ½`, `b = x₁*` is on the curve; its action is `μ* = arsinh 1/3` | `tip_on_curve`, `tip_action` |
 | (A.22): on `Re q = ½`, `sin πq = cosh(π Im q)` | `sin_on_free_boundary` |
 | (A.51): the width of the contact set is the zero law | `contact_width_eq_zero_law` |
+| the crossing relation of weight `k` and sign `ε` in the temperature, `F β = ε β^{−k} F(1/β)`, gives `mellin F s = ε · mellin F (k − s)` | `mellin_reflect_of_crossing_weight` |
+| the link to the temperature for a sum of exponentials `F β = Σ aᵢ e^{−pᵢβ}`: `Γ(s) Σ aᵢ pᵢ^{−s} = ε Γ(k − s) Σ aᵢ pᵢ^{−(k−s)}`; the case `k = 1`, `ε = 1` in the strip | `gamma_dirichlet_reflect`, `gamma_dirichlet_symm` |
+
+**The link to the temperature** (Tom: "don't we have mellin in the rhlean can we reudce close linnk ot the
+tmeperutre"). Looked up first: the record has this step for its own theta functions (sealed
+`RH.Theta.ThetaAux.mellin_theta_eq`: `mellin (theta a q) s = Γ(s)(2π/√q)^{−s} LSeries a s`; `RH.BerryKeating.mellin_xi`,
+`mellin_gaussian`; `RH.Sections.hasMellin_*`), and it is proved there from Mathlib's `hasSum_mellin` (a sum of
+exponentials in the temperature has Mellin transform `Γ(s)` times its Dirichlet series). So for sums of exponentials
+nothing new is integrated: `hasSum_mellin` at `s` and at `k − s`, then the reflection. The paper's functionals are
+weight 1, sign −1; a lattice's theta function in the plane, and the difference of two gapped solutions of the paper's
+crossing equation at one central charge (the vacuum terms cancel), are weight 1, sign +1, the symmetry of `ξ`.
 
 **Not converted, in the order the appendix needs them:**
-* The link between the two transforms: for `F` the Laplace transform of `g`, `∫ F β^{z−1} dβ = Γ(z)(2π)^{−z} mellin g (1 − z)`
-  (Fubini and the Gamma integral). With it `mellin_reflect_of_crossing` becomes the reflection of the symbol
-  `m_g(z) = (2π)^z mellin g z / Γ(z)`, and (A.7) holds on the mirror lines too.
+* The same link for a functional itself, where the sum over `i` is an integral over `t`: for `F` the Laplace transform
+  of `g`, `∫ F β^{z−1} dβ = Γ(z)(2π)^{−z} mellin g (1 − z)`. `hasSum_mellin` does not cover it; it needs the exchange of
+  the two integrals (Fubini) and the Gamma integral. With it `mellin_reflect_of_crossing` becomes the reflection of the
+  symbol `m_g(z) = (2π)^z mellin g z / Γ(z)`, and (A.7) holds on the mirror lines too.
+* A solution of the crossing equation with its vacuum term is not a sum of decaying exponentials (the vacuum grows in
+  `β`), so `gamma_dirichlet_reflect` does not apply to one spectrum alone; the paper handles the vacuum through its
+  series (A.4)–(A.5).
 * That `F` has the crossing relation when `ĝ = −g`: the Hankel transform of a Gaussian, (2.8), (2.11). `Paper.lean` has
   the kernel as the entire function `besselB`; the termwise integration is not done.
 * (A.3)(ii), the values of the symbol at the integers; (A.5), the vacuum as a series over them.
