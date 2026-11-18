@@ -1,0 +1,7 @@
+-- lean-lsp MCP (rh-lean's pin, v4.33.1 / Mathlib 0df444a), 2026-11-17: lean_diagnostic_messages on SquareDoor.lean: no errors, no warnings.
+'RH.Sections.SquareDoor.weilForm_eq_squareResidual_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.SquareDoor.riemannHypothesis_of_pinned_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.SquareDoor.riemannHypothesis_of_squareResiduals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.SquareDoor.riemannHypothesis_of_shared_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- lean_verify (the three doors): trust standard, no non-standard axioms, no source warnings.
+-- lean_minimal_hypotheses weilForm_ge_of_Ex_completion: hx, d s, hs, c, h, hg all load-bearing.

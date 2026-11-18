@@ -135,6 +135,39 @@ is the intake `RH.Sections.pfLevel_of_grass_completion`: they constrain its inpu
 the odd half (`κ ≤ κ_max`) needs the sine-transform forms of `photon_reads_pole`, `integral_sq_Ex` and `spectral_cossum_far` for
 odd windows, which the record does not have; and the converse (Krein's extension).
 
+## The doors (`SquareDoor.lean`, namespace `RH.Sections.SquareDoor`; sealed imports only)
+
+Checked with the lean-lsp MCP at the pin (Lean v4.33.1, Mathlib 0df444a; `SquareDoor.out`): `lean_diagnostic_messages` gives no
+errors and no warnings; `lean_verify` passes the three doors with standard axioms only. The LSP cannot load
+`.lake/intake_build/`, so `PoleWeight.lean` (which imports the intake `SectionsLevel`) was compiled with `test.sh`
+(`lake env lean`). `SquareDoor.lean` restates its theorem on the sealed `Ex`, which is the Grassmann determinant's kernel by the
+intake `Ex_eq_archKernel_sub_logDeriv`.
+
+| name | statement |
+|---|---|
+| `sq_eq` | on a level-`x` window, the square of the lag `log n`, `∫_{[−a, a − log n]} (g(w) − g(w + log n))²`, is its occupancy `∫_{[−a, a − log n]} (g(w)² + g(w + log n)²)` minus `2·A_g(log n)` |
+| `weilForm_eq_squareResidual_add` | `weilForm x g = squareResidual x g + Σ_{n ≤ x} Λ(n)n^{−1/2}·sq x g n`, with `squareResidual = 2·poleMoment² + archPart − Σ Λ(n)n^{−1/2}·occ`: the thesis's `A = R + Σ d_n†d_n` on this record's form, exactly |
+| `pfLevel_of_squareResidual`, **`riemannHypothesis_of_squareResiduals`** | the additive door: `squareResidual ≥ 0` on photon-free windows at a level gives `PFLevel`; at every level `x > 2`, RH |
+| `pfLevel_of_shared_diagonal`, **`riemannHypothesis_of_shared_diagonals`** | the shared-diagonal door: one `δ` with `2·primeComb ≤ δ∫g²` and `δ∫g² ≤ archPart` on photon-free windows at a level gives `PFLevel`; at every level `x > 2`, RH |
+| `weilForm_ge_of_Ex_completion` | a completion of `Ex x` by frequencies beyond `log x` with photon weight `c` gives `(2 − c)·poleMoment² ≤ weilForm x g` on every level-`x` window |
+| **`riemannHypothesis_of_pinned_completions`** | the pole block's door: such completions at every level `x > 2` with `c ≤ 2` give RH, each level holding with its pole term |
+
+All three doors go onto the sealed photon-free route (`zeta_ne_zero_of_photonFree`, `photonFree_le_two`,
+`riemann_hypothesis_of_zeta_ne_zero`). What each still needs:
+* `riemannHypothesis_of_pinned_completions`: at every level `x > 2`, far frequencies making `Ex + far + c·photonK ≥ 0` with
+  `c ≤ 2`. Measured: `c` is forced into `[κ_min, κ_max]`, and `κ_min = 2 − 8.5·10⁻⁸, 2 − 1.1·10⁻¹², 2 − 1.3·10⁻¹⁷` at
+  `x = 3, 4, 5`, so `c ≤ 2` leaves the window `[κ_min, 2]`; the far frequencies themselves have no rule (by Krein, cited, they
+  exist exactly when the level holds in both sectors).
+* `riemannHypothesis_of_squareResiduals`: `arch + pole ≥` the squares' occupancy on photon-free windows at every level. Measured
+  false from `x = 2.599` (one prime) on; the door is refuted at level 3 numerically, not in Lean.
+* `riemannHypothesis_of_shared_diagonals`: one constant between the prime side and the archimedean part. Measured incompatible
+  from `x = 3` on (`R_J⊥ < 0`; off the photon the needed constant is not resolved in `J`, and it rises with `J`).
+`lean_minimal_hypotheses` on `weilForm_ge_of_Ex_completion`: every explicit hypothesis is load-bearing (`1 < x` for
+`integral_sq_Ex`, the far frequencies beyond `log x`, the kernel inequality, the window).
+
+Seal (not run; Tom has not asked): `/usr/bin/python3 scripts/seal_whole.py seal SquareDoor`. `PoleWeight.lean` would need
+`Sections SectionsGrassmann SectionsLevel PoleWeight` together; `SquareDoor` carries its content on the sealed kernel.
+
 ## What it does not say
 
 * No positivity is proved and nothing bears on `widen_core_ge_three` directly.
