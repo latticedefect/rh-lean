@@ -11,6 +11,8 @@ Door 1 of 2026-11-01 (`plans_2026-11-01/doors/door1/Door1.lean`), starting with 
 | `GhostHalf.out` | Lean's output: 12 `#print axioms` lines, each `[propext, Classical.choice, Quot.sound]`; no error, no warning |
 | `FarGhost.lean` | namespace `RH.Door1`, 18 theorems, no `sorry`; imports `GhostHalf`, the sealed `Vendor/Whole/Nov17/CutOverlap` and `xi_zero_ne_zero` |
 | `FarGhost.out` | Lean's output: 8 `#print axioms` lines, each `[propext, Classical.choice, Quot.sound]`; no error, no warning |
+| `CountLimit.lean` | namespace `RH.Door1`, 10 theorems and 1 definition, no `sorry`; imports `FarGhost` (§6) |
+| `CountLimit.out` | Lean's output: 7 `#print axioms` lines, each `[propext, Classical.choice, Quot.sound]`; no error, no warning |
 | `test.sh` | `sh intake/raw/plans_2026-11-17/hodge_count/test.sh GhostHalf`, then `… FarGhost` (needs `Door1` in `.lake/intake_build/` and `Vendor/Whole/Nov17/` built) |
 
 ## 1. What Door 1 had
@@ -121,3 +123,41 @@ Not read: the `natural_hodge` and `tower_limit` notes in full; intake committed 
   (`limit_card_negEigen_le_one`), to the window form. That is the missing link of the tower-limit and Yang–Mills rows of
   `dag/STATE.md`.
 - Door 1's own `ghost_approx` (the ghost at the fixed level `n + 1`) stays as §2 describes it; it is not needed.
+
+## 6. The count through a limit (`CountLimit.lean`, 2026-11-18)
+
+Tom: "can we stop fuckign around and attack rh", "are we attacking via hodge and retrying there", "Yes, build it".
+
+§5's missing link, made a door: the count is asked of approximating forms, and a limit carries it to the windows.
+
+`NoNegPlaneForm B`: a bilinear form on any real vector space such that every two vectors have a nontrivial
+combination of nonnegative square.
+
+| theorem | statement |
+|---|---|
+| `Aq_comb` | on two windows, `Aq(a g + b h) = a² Aq g + 2ab Bq g h + b² Aq h` |
+| `negdef_of_forall`, `neg_of_negdef` | a binary form is negative on every nonzero vector iff `A < 0` and `AC − B² > 0`: a negative plane is an open condition on three numbers |
+| `exists_nonneg_comb_of_tendsto` | binary forms that each have a nontrivial vector of nonnegative square, converging coefficientwise: the limit has one |
+| `bilin_comb` | the square of `a u + b v` under a symmetric bilinear form |
+| `NoNegPlaneForm.comp` | the count is pulled back by any linear map |
+| `noNegPlaneForm_of_psd_sub_sq` | a form nonnegative on every vector, minus the square of one linear functional, has no negative plane |
+| `noNegPlane_of_limit` | symmetric bilinear forms on functions, each with no negative plane, converging to `Bq x` on every pair of windows of level `y`, give `NoNegPlane x y` |
+| `riemannHypothesis_of_count_limit` | such forms at every level `y > 1` (with `x = y`) give Mathlib's `RiemannHypothesis` |
+| `riemannHypothesis_of_spectrum_limit` | the same with forms `P_k − ℓ_k ⊗ ℓ_k`, `P_k` symmetric and nonnegative, `ℓ_k` one functional |
+
+Wiring: both doors apply `riemannHypothesis_of_noNegPlane` (§3), which lands on Mathlib's `RiemannHypothesis` through
+`farGhost` and the sealed `zeta_ne_zero_of_photonFree`, `riemann_hypothesis_of_zeta_ne_zero`.
+
+What the door asks, and what it does not. The convergence is pointwise on fixed windows, with no rate and no
+uniformity; the approximating forms may live on any spaces (pull back by `NoNegPlaneForm.comp`); nothing is asked at
+a finite stage except the count. The earlier realisation statements asked for equality at a finite stage (the frozen
+`windowRealisation_tower`, false as stated; the four Gram runs of §4). By hand, not in Lean: if RH holds the pole-free
+form is itself "a nonnegative sum over the zeros minus the square of the pole moment", so the hypothesis of
+`riemannHypothesis_of_spectrum_limit` is then met by constant sequences; the door is an equivalent form of the count,
+not a weaker statement.
+
+Not established: any approximating family. Not read on 2026-11-18: the four Gram runs' receipts (whether they tested
+equality at a finite stage or convergence), the `tower_limit` and `natural_hodge` notes.
+
+Next: the tower's forms against `Bq` on fixed windows, as numbers (a quick test), before more Lean: do the Brandt
+tower limit's forms, pulled back to windows, converge to `Bq` at a level where the form is stored?
