@@ -1,0 +1,19 @@
+start 2026-11-17 19:37:23 EST
+zeros: 3001 in 165 s
+{
+ "C6_zeros_60_vs_45": "4.07e-42",
+ "C6_vs_breathing_ladder_2": "0",
+ "C4_tail_vs_quadrature": "7.56e-28",
+ "norm_Phi": "0.28273300654576098020567821855513552",
+ "check_Phi2_vs_numerical": "4.02e-41",
+ "m1": "10.2075647534857",
+ "m2": "299.665496315755",
+ "r_inf": "0.747978756975623",
+ "q_inf": "0.641242586181719",
+ "Xi_tail_check": "1.02e-88"
+}
+[   357s] zero x=12 J=160 lam_zs 8.632244e-47 rel-prime - O0 0.999699 O1 0.998294 (355.8 s)
+[   364s] zero x=10 J=160 lam_zs 1.318972e-36 rel-prime - O0 0.999557 O1 0.997476 (363.1 s)
+[   399s] zero x=11 J=160 lam_zs 1.054493e-41 rel-prime - O0 0.999639 O1 0.997943 (398.7 s)
+[   400s] zero x=9 J=160 lam_zs 1.199878e-31 rel-prime - O0 0.999444 O1 0.996816 (399.5 s)
+stopped 2026-11-17 19:51:54 EST by me on Tom's word ("not just test this in lean this s not what you were suppsoed to do"); the run was not completed and its partial data are not results

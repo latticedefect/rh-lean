@@ -1,0 +1,10 @@
+zero_side_minima scratch, 2026-11-17 (quick tests; commands as run, from this folder, `sage -python`):
+  zeros.py 1 1500 zeros.json ; zeros.py 1501 3200 zeros.json            -> zeros.json (kept)
+  zs.py prime 3,4,5,6,7,8,9,10 80,60 150 1500 prime_J60_80.jsonl        -> an1.py -> an1.stdout; shapes.py 80 -> shapes.stdout;
+                                                                           phi_test.py, phi2_test.py (overlaps with Phi, printed in NOTES §4)
+  zs2.py prime 3,...,10 80,60 150 1000,1500,3000 zs2_prime.jsonl
+  zs2.py zero 3,...,12 120,100 150 1500,3000 zs2_zero.jsonl              -> an2.py -> an2.stdout
+  NPROC=3 zs2.py zero 12,...,3 160 150 1500,3000 zs2_zero160.jsonl       -> law.py -> law_J120.stdout, law_J160.stdout
+  xi_moments.py (moments of Xi^2, r_inf, q_inf)
+The .jsonl outputs (10 MB, coefficients at 70 digits and per-zero shares) were deleted after the summaries were written; every one
+regenerates from the commands above. smoke/: the registered generator's smoke test (J = 20, 60 digits), ctl.json only kept.
