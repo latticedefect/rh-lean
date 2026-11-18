@@ -49,8 +49,8 @@ interval-integrable density (`specialQ_density`), and a Dirac combination with a
 
 `x k > 1`; `δ k > 0`; `g k ∈ L²(0, 1]` with real Fourier coefficients `ξ k`, `ξ k` even; H2: `(lamStarK (x k) + δ k) v·v ≤ v·Q^K_N v`
 for every `N` and `v ⊥ ξ k`; H3: for every `ε > 0` an even unit `u` with `Σ (u_j − ξ k j)² < ε²` and `u·Q^K_N u < lamStarK (x k) + ε`;
-`c k ≠ 0`, `σ k ≠ 0`; `L` analytic on `Re s > ½`, `L 2 ≠ 0`, `L s = 0` at every zero of `ζ` with `Re s > ½`, `s ≠ 1`; and
-`c k · ftOn01 (g k) (σ k · (−i(s − ½))) → L` locally uniformly on `Re s > ½`. H1 is discharged (`H1_weilK`), `SpecialQ` too.
+`c k` differentiable and zero-free on `Re s > ½`, `σ k ≠ 0`; `L` analytic on `Re s > ½`, `L 2 ≠ 0`, `L s = 0` at every zero of `ζ`
+with `Re s > ½`, `s ≠ 1`; and `c k s · ftOn01 (g k) (σ k · (−i(s − ½))) → L` locally uniformly on `Re s > ½`. H1 is discharged (`H1_weilK`), `SpecialQ` too.
 
 ## What remains
 
