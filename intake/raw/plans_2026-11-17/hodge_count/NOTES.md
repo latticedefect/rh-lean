@@ -9,7 +9,9 @@ Door 1 of 2026-11-01 (`plans_2026-11-01/doors/door1/Door1.lean`), starting with 
 |---|---|
 | `GhostHalf.lean` | namespace `RH.Door1`, 12 theorems and 2 definitions, no `sorry`; imports `Door1` and sealed statements |
 | `GhostHalf.out` | Lean's output: 12 `#print axioms` lines, each `[propext, Classical.choice, Quot.sound]`; no error, no warning |
-| `test.sh` | `sh intake/raw/plans_2026-11-17/hodge_count/test.sh GhostHalf` (needs `Door1` in `.lake/intake_build/`) |
+| `FarGhost.lean` | namespace `RH.Door1`, 18 theorems, no `sorry`; imports `GhostHalf`, the sealed `Vendor/Whole/Nov17/CutOverlap` and `xi_zero_ne_zero` |
+| `FarGhost.out` | Lean's output: 8 `#print axioms` lines, each `[propext, Classical.choice, Quot.sound]`; no error, no warning |
+| `test.sh` | `sh intake/raw/plans_2026-11-17/hodge_count/test.sh GhostHalf`, then `… FarGhost` (needs `Door1` in `.lake/intake_build/` and `Vendor/Whole/Nov17/` built) |
 
 ## 1. What Door 1 had
 
@@ -62,23 +64,37 @@ Wiring: the door lands on Mathlib's `RiemannHypothesis` through the sealed `zeta
 `riemann_hypothesis_of_zeta_ne_zero`; the converse through the sealed `photonFree_iff_rh`, `thesisRH_iff_rh` and Door 1's
 `noNegPlane_of_pf`. Applied besides: the sealed `RH.EisChain.isWindow_mono`.
 
-Open inputs of the door:
-1. `NoNegPlane y y` at every level: the count. RH-strength (it is RH, given `FarGhost`).
-2. `FarGhost`. Not proved in Lean. A sketch by hand (this session; not checked in Lean or by a run), using no zero
-   location:
-   - For windows `g, h` at a cut at or above their level, the explicit formula gives
-     `Bq(g, h) = Σ_ρ ĝ(ρ) ĥ(ρ) − 2 M₀(g) M₀(h)`, the sum over all nontrivial zeros, on or off the line.
-   - Take `φ` smooth with compact support in `(0, ∞)` and `P(u) = Σ_{n ≥ 1} φ(nu)`, Mellin transform `ζ(s) φ̃(s)`;
-     subtract the pole part `(∫φ) χ(u)/u` (`χ` a cutoff, `1` near `0`). The Mellin transform of the difference `H` is
-     entire, and at a zero `ρ` it is `−(∫φ) X(ρ)`, where `X` depends only on `χ` and `Σ_ρ |X(ρ)|² < ∞`.
-   - With `φ = ψ(·/b)`: the pole moment of the window made from `H` (symmetrised, its far tail cut off) is
-     `b ∫ψ · (log b + O(1))`, while its values at the zeros are `b ∫ψ · (X(ρ) + X(1 − ρ))`. Normalised to `M₀(e) = 1`:
-     `Σ_ρ |ê(ρ)|² = O(1/log² b)`, at level `y ≈ 4b²`.
-   - Then `Aq(e) = Σ_ρ ê(ρ)² − 2 ≤ −1` for large `b`, and for a pole-free `w`,
-     `|Bq(e, w)| ≤ (Σ_ρ |ê(ρ)|²)^{1/2} (Σ_ρ |ŵ(ρ)|²)^{1/2} → 0`.
-   Measured, far smaller than this bound: the full form's least value over the pole moment squared of its minimiser is
-   `5.6·10⁻⁸ / 0.652 = 8.6·10⁻⁸` at level 3 and `8.0·10⁻¹³ / 0.689 = 1.2·10⁻¹²` at level 4
-   (`compute/receipts/2026-11-15_photon_inheritance`, its table of levels).
+`FarGhost` is proved (`FarGhost.lean`, `farGhost`), so the door has one hypothesis left:
+
+| theorem | statement |
+|---|---|
+| `farGhost` | `FarGhost` |
+| `riemannHypothesis_of_noNegPlane` | no negative plane at any level `y > 1` gives Mathlib's `RiemannHypothesis` |
+| `riemannHypothesis_iff_noNegPlane` | RH ⟺ no negative plane at any level `y > 1` (no hypothesis) |
+
+How `farGhost` is proved: the ghost is the kernel of `ξ`. The sealed kernel-overlap files (`Vendor/Whole/Nov17/`,
+from `plans_2026-11-17/real_axis_door/`) give the kernel `Φ` with transform `ξ` (`kernelTransform`), its cut `Φ_X`
+(`xiCut X`, a window of level `e^{2(X+1)}`), the whole-line form `weilBInf`, `weilBInf (xiCut X) h → 0` for every window
+`h`, convolution by a window moving across the form (`weilBInf_mol`), and the near-nullity of the mollified cuts with a
+rate (`nearNull_mol_xiCut`). With `g_X = ρ ⋆ Φ_X` for one bump `ρ` of positive pole moment:
+
+| theorem | statement |
+|---|---|
+| `weilBilin_eq_weilB`, `Bq_eq_weilBInf` | on windows of a level `Y > 1`: `Bq Y g h = weilBInf g h − 2 M₀(g) M₀(h)` |
+| `exists_window_poleMoment_pos` | a window of a level `≥ 1` with positive pole moment (a normalised bump) |
+| `poleMoment_xiKernel_ne_zero` | `M₀(Φ) ≠ 0`: it is `ξ(0)` (`kernelTransform` at `−½`, sealed `xi_zero_ne_zero`) |
+| `isWindow_molCut`, `poleMoment_molCut`, `poleMoment_molCut_tendsto` | `g_X` is a window of level `yρ e^{2(X+1)}`; `M₀(g_X) → M₀(ρ) M₀(Φ)` |
+| `weilBInf_molCut_tendsto_zero` | `weilBInf g_X w → 0` for every window `w` |
+| `abs_weilBInf_self_le_of_nearNull` | a window null up to `ε` at its own level has `\|weilBInf g g\| ≤ ε (∫ g²)^{1/2}` |
+| `integral_sq_pos_of_poleMoment_ne_zero`, `integral_sq_le_of_bound` | `∫ g² > 0` when `M₀(g) ≠ 0`; `∫ g² ≤ B² log y` for a window bounded by `B` |
+| `weilBInf_molCut_self_tendsto_zero` | `weilBInf g_X g_X → 0` (the rate `(2X + c)² e^{−X}`) |
+
+Then `Aq(g_X) = weilBInf g_X g_X − 2 M₀(g_X)² → −2 (M₀(ρ) M₀(Φ))² < 0` and `Bq(g_X, w) = weilBInf g_X w → 0` for a
+pole-free `w`; a fixed multiple of `g_X`, far enough up, is the ghost. In the kernel's own terms (by hand): `Φ` is null
+for the whole-line form and its pole moment is `ξ(0) = ½`, so `Aq(Φ) = −2 · ¼ = −½`; this is the `R = −½` of Door 1's
+docstring and of the sealed `posSpan_iff_pfMat_of_R_eq`.
+
+The one input left is `NoNegPlane y y` at every level: the count. It is RH itself.
 
 ## 4. What was looked up (2026-11-17)
 
@@ -100,8 +116,8 @@ Not read: the `natural_hodge` and `tower_limit` notes in full; intake committed 
 
 ## 5. Not established, and what is next
 
-- Nothing about `ζ`'s zeros. The door's first input is RH itself.
-- `FarGhost` in Lean. It needs the explicit formula for the bilinear form on windows and the section estimate of §3;
-  the record has the explicit formula (`RH.P2M.ConnesRZ.explicit_formula`, sealed) and sections (`RH.Sections`).
-- What would move the count: carrying "at most one negative direction" from the Brandt tower limit, where it is sealed,
-  to the window form. That is the missing link of the tower-limit and Yang–Mills rows of `dag/STATE.md`.
+- Nothing about `ζ`'s zeros. `riemannHypothesis_iff_noNegPlane` is an equivalence: the count is RH in another form.
+- What would move the count: carrying "at most one negative direction" from the Brandt tower limit, where it is sealed
+  (`limit_card_negEigen_le_one`), to the window form. That is the missing link of the tower-limit and Yang–Mills rows of
+  `dag/STATE.md`.
+- Door 1's own `ghost_approx` (the ghost at the fixed level `n + 1`) stays as §2 describes it; it is not needed.
