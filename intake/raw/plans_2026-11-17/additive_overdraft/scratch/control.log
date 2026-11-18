@@ -1,0 +1,15 @@
+C1 (mine vs widen_budget.level, even sector, J = 20):
+  x=3: prime powers [2] == [2]; max |difference| = 0.0
+  x=5: prime powers [2, 3, 4] == [2, 3, 4]; max |difference| = 0.0
+  x=10: prime powers [2, 3, 4, 5, 7, 8, 9] == [2, 3, 4, 5, 7, 8, 9]; max |difference| = 0.0
+C2 (even photon-free minimum, J = 40, mpmath):
+  x=3: lambda = 0.000945825  (record 9.5e-4)
+  x=4: lambda = 9.95912e-8  (record 9.9e-8)
+C3 (odd full form bottom, J = 40, mpmath):
+  x=2: bottom = 0.0731047 >= sealed bound 0.0488544: True
+  x=3: bottom = 1.49508e-5 >= sealed bound 5e-06: True
+C4 (each square PSD, both sectors, J = 40, levels 10 and 36):
+  parity 0 x=10: min over n < x of bottom(d_n^dag d_n) = -2.04e-40
+  parity 0 x=36: min over n < x of bottom(d_n^dag d_n) = -3.47e-40
+  parity 1 x=10: min over n < x of bottom(d_n^dag d_n) = -1.69e-40
+  parity 1 x=36: min over n < x of bottom(d_n^dag d_n) = -3.67e-40

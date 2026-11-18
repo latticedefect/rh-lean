@@ -5011,3 +5011,22 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   whole interval of eigenvalues and only Castelnuovo–Severi forces `√q` (`pointCount_nonneg`, `eq_sqrt_of_castelnuovo_one`). The
   thesis's "Step 4 via Gross–Keating" is a vanishing at the ramified place, not a height positivity; its Lean is axioms with
   conclusion `True`. The paper was not read (only its GDZ cover page is in `thesis_final/Refs/_inbox/`).
+- NEG (2026-11-17, H105, `compute/receipts/2026-11-17_additive_overdraft`, registered 702f394cd, amendment 48f7ea2f3; INCONCLUSIVE
+  by its rule on a control tolerance of mine (the values equal `widen_budget`'s at the same `J`), NEG for the inference without it;
+  the orchestrator's brief on Tom's "see if there is any number theory and stuff I had worked out for RH that could be useful that
+  got flattened or disproved in thesis final"): the thesis's receipt 033 (`thesis_final/.../033_supercharge_residual_map.sage`) on
+  this record's exact Legendre form, both parities, `J = 60`, 60 digits. Its per-prime-power squares `d_n` (split `½`, optimal for
+  every vector) leave `R = A − Σ d_n†d_n` positive off the pole plane at its one-prime window `x = 5/2` (`+0.042` even, `+0.391`
+  odd; pole block `(+0.082, −0.456)`, the negative entry the odd `sinh` direction, `weilS`'s pole term `−2s²`), but with the same
+  single prime that fails from `x = 2.599`. The overdraft is the squares' occupancy at the window edge, where each prime power's
+  partner point has left the window: `−R⊥ = 0.81–1.01 × ψ½(x)`, `ψ½(x) = Σ_{n<x}Λ(n)n^{−1/2}` (even; odd `0.87–0.91` from `x = 16`),
+  not `≈ 1.8·e^L` (`−R⊥/√x = 0.47 → 1.55` over `x = 4 … 100`); `R` is negative on 59 of 60 directions at `x = 36, 100`. Entering
+  each prime as its whole Euler factor refunds nothing: on the window the sections kernel is the same form, on the line a whole
+  factor bottoms at `−2 log p/(√p − 1)` (sealed `Ex_zero`), and with its far tail free one prime still needs `log p/√p` while one
+  power is seen, `Σ_p δ_p ≥ ψ½(x)` at every level. One diagonal for all primes refunds `17–34%`, mostly the coherent mode, which is
+  the photon direction (overlap² `0.86 → 0.995` at `x = 6 … 100`), and no constant-diagonal residual is nonnegative off the pole
+  from `x = 3`. A completion of `Ex` at level `x` forces `A₀ + κ(c² − s²) ≥ 0` on every window, so its photon weight lies in
+  `[κ_min, κ_max]` = 2 to within `8.5·10⁻⁸ / 1.3·10⁻³` (`x = 3`), `1.1·10⁻¹² / 3.6·10⁻⁸` (4), `1.3·10⁻¹⁷ / 6.7·10⁻¹³` (5),
+  `9.3·10⁻²⁸ / 1.0·10⁻²²` (7) (even below / odd above); the even half in Lean, intake `RH.Sections.weilForm_ge_of_grass_completion`
+  (`intake/raw/plans_2026-11-17/additive_overdraft/PoleWeight.lean`, no `sorry`, standard axioms). Not resolved: the joint prime
+  operator's top off the photon, which rises with the basis (`1.86 → 2.13` at `x = 100` from `J = 40` to 60).
