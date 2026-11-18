@@ -19,4 +19,3 @@
 'RH.Connect.H4Fold.shell2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.H4Fold.shell2_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.H4Fold.second_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
-lake env lean intake/raw/plans_2026-11-18/h4_fold/H4Fold.lean  72.46s user 8.88s system 93% cpu 1:26.88 total
