@@ -29625,3 +29625,7 @@ transfers:
     node: whole:Vendor.Whole.Nov18.GroundStateExists
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.GroundStateExists by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/hamming_hodge/CodeHodge.lean@a4f7fcff3 (whole file)"
+    node: whole:Vendor.Whole.Nov18.CodeHodge
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.CodeHodge by lake build Vendor, hashed in statements.lock; no statement file per theorem"
