@@ -335,6 +335,34 @@ Quick tests `scratch/golay_basis.sage.py` (`golay_basis.json`) and `scratch/gola
   quadratic-residue labelling on `P¹(F₂₃)` with windows chosen by the residues), and the near-null broad windows, where
   every basis fails.
 
+## The sheet swap: where ζ hides, and what the other sheet does there (Tom: "we have the sheet swap")
+The sheets are calculated. `RH.Plans.SheetSwap.parExp = {1, 11, 19, 29}` and `perpExp = {7, 13, 17, 23}` are the eight
+E₈ exponents (the units mod 30) split by the quadratic character mod 5 (`±1` against `±2` mod 5), and ×7 swaps them
+(`seven_swaps_exps`). In a Dedekind form `W_K = W_ζ + W_χ` the same split is the prime weight `1 + χ(p)`: primes that keep
+the sheet (`χ(p) = 1`) count twice, and primes that swap it (`χ(p) = −1`) cancel between the sheets. The Golay code is
+the same picture at 23: quadratic-residue multipliers mod 23 are automorphisms of the extended QR code, and non-residues
+carry it onto its conjugate.
+
+Quick test `scratch/sheet_fill.py` (output `scratch/sheet_fill.out`; 50 modes, floats). On ζ's photon-free low
+eigenvectors `v_k` (unit norm, `μ_k` from `9.5·10⁻⁴` down to the float floor), the other sheet's value `W_χ(v_k)`:
+
+| level | ζ's `μ₀, μ₁` | `W_χ` on them: χ₅ (golden) | χ₋₄ | χ₋₂₃ (Golay) | χ₋₄₃ | K-form minimum: χ₅ / χ₋₄ / χ₋₂₃ / χ₋₄₃ |
+|---:|---|---|---|---|---|---|
+| 3 | `9.5·10⁻⁴`, 0.66 | 1.91, 3.08 | 1.54, 2.46 | 3.14, 3.80 | 4.06, 5.24 | 1.77 / 1.51 / 3.14 / 3.93 |
+| 4 | `9.9·10⁻⁸`, `2.1·10⁻³` | 1.79, 2.33 | 1.49, 2.10 | 3.14, 3.14 | 3.94, 4.48 | 1.30 / 1.44 / 3.14 / 3.45 |
+| 5 | `3.2·10⁻¹²`, `3.2·10⁻⁷` | 1.73, 2.09 | 1.48, 1.89 | 3.14, 3.14 | 3.89, 4.24 | 0.76 / 1.18 / 3.14 / 2.91 |
+| 6 | `8·10⁻¹⁵`, `1.8·10⁻¹¹` | 1.70, 1.98 | 1.47, 1.80 | 3.14, 3.14 | 3.86, 4.14 | 0.31 / 0.37 / 2.94 / 2.63 |
+| 8 | float floor | 0.93, 2.15 | 1.12, 1.62 | 3.26, 3.19 | 3.14, 4.33 | 0.036 / 0.022 / 2.44 / 2.46 |
+
+- On every near-null direction of ζ, the other sheet is positive of order 1, for each of the four characters at each
+  level. The sheets do not hide in the same place: ζ's near-null cluster is covered by `L(χ)`'s form.
+- The Dedekind form's own small direction is elsewhere: its minimum is below `W_χ` on ζ's states, so it is a direction where
+  neither sheet alone is small. That is why these forms have room (the `ℚ(i)` and golden ladders).
+- For χ₋₂₃ the other sheet is `3.136` on ζ's low states at levels 4–6, and the `ℚ(√−23)` form's minimum is `3.1358, 3.1355`
+  at levels 4, 5, against `log 23 = 3.1355`. Measured, not explained.
+- What it is not: the covering gives the Dedekind ladder its room. RH for ζ still needs `W_ζ ≥ 0` itself, and `W_K ≥ 0`
+  at every level is RH for ζ and GRH for `L(χ)` together.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
