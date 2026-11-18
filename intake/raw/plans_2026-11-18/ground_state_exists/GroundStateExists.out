@@ -1,3 +1,7 @@
 'RH.GroundExists.groundState_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GroundExists.groundState_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GroundExists.riemannHypothesis_of_compact_cut_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GroundExists.minimizingCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GroundExists.groundState_exists_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GroundExists.riemannHypothesis_of_ground_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GroundExists.widen_core_ge_three_of_ground_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
