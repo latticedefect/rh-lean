@@ -197,4 +197,49 @@ Near hits (sum lags within `2δ` of other prime powers, all included): 38, 813 a
 - The Lean form would be: at every level, code-basis dominance after the payment gives `PFLevel`, hence RH through the
   sealed `riemannHypothesis_of_pfLevel_ge_four`.
 
+## Quick test: the code basis on broad windows (`scratch/code_broad.py`, `scratch/code_broad.out`; Tom: "Yes, broad windows")
+
+**The sweep.** The same divisor cubes, with the bump half-width `δ` swept from narrow to broad: 0.01 → 0.5 for
+2·3·5, and 0.005 → 0.5 for 2·3·5·7. At large `δ` neighbouring windows overlap and low frequencies dominate, where the
+archimedean kernel is negative (`k(0) = −5.37`). Margins are taken against the windows' own `L²` Gram `G`.
+
+**A first run's error.** At 64 nodes it counted rounding at the `1e−13` scale as three extra negative directions of
+`A` on the broadest 4-prime cell. It was rerun at 96 nodes with a step four times smaller, with stable results, and the
+signature is now counted with a relative tolerance of `1e−9`.
+
+| primes | `δ` | photon-free margin of `W` | `W` min (rel. `G`) | negative dirs of `A` (its eigenvalue) | `W` off-diagonal: code / random labellings | photon-paid dominance in the code basis | negative code-basis diagonal entries of `A` |
+|---|---|---|---|---|---|---|---|
+| 2, 3, 5 | 0.01 | 1.96 | 1.33 | 0 | 0.092 / 0.264 | holds (1.48 vs 0.55) | none |
+| | 0.05 | 0.51 | 0.32 | 1 (−3.2) | 0.259 / 0.415 | fails (0.35 vs 0.83) | `a = 0` |
+| | 0.2 | 9.9e−3 | 4.2e−4 | 1 (−14.6) | 0.310 / 0.818 | fails | 0 and the one-prime twists 1, 2, 4 |
+| | 0.5 | 9.8e−10 | 2.7e−11 | 1 (−33.8) | 0.328 / 0.853 | fails | all but `a = 7` |
+| 2, 3, 5, 7 | 0.005 | 1.83 | 1.37 | 1 (−0.8) | 0.083 / 0.288 | holds (1.43 vs 0.78) | `a = 0` |
+| | 0.05 | 0.14 | 0.11 | 1 (−24.9) | 0.324 / 0.588 | fails | 0, 1, 2, 4, 8 |
+| | 0.2 | 6.0e−7 | 5.9e−7 | 1 (−97.8) | 0.334 / 0.890 | fails | weights ≤ 2 mostly |
+| | 0.5 | 1.5e−13 | 1.5e−13 | 1 (−215.9) | 0.287 / 0.913 | fails | all but `a = 15` |
+
+**Reading, as measured.**
+- The Hodge index is 1 at every width: exactly one negative direction of the pole-free form.
+- On broad windows the full form is nearly null: `1e−11` to `1e−13` relative to `G`, the regime where positivity is
+  delicate.
+- The code basis stays far better than every other labelling there (0.29–0.33 against 0.85–0.91). But its diagonal
+  collapses toward 0, so the photon-paid dominance certificate fails from `δ = 0.05` (3 primes) and `δ = 0.02`
+  (4 primes) on.
+- The negative code-basis diagonal entries spread from the trivial character outward by Hamming weight: first the
+  twists at one prime, then at two primes, and so on.
+- So the code organises the form at every width, but it does not certify it where it matters. The near-null directions
+  are spread across characters of every weight, and a float diagonal-dominance test cannot resolve `1e−13`.
+
+**Tom's reading** ("it folds and unfolds from 2, 4, 8, 16, 24, 32 … with the Fricke involution it swaps").
+- The cells here are the `2ᵐ` cubes, 4, 8, 16, 32.
+- On the cube, the flip `d ↔ pd` is the move of the Atkin–Lehner involution `W_p` on divisors of `N`, and `d ↔ N/d`
+  (adding the all-ones codeword) is the move of the Fricke involution.
+- The code basis is their joint eigenbasis: character `a` has sign `(−1)^{a_p}` under the flip at `p`, and Fricke sign
+  `(−1)^{|a|}`.
+- The photon sits on the character with every sign `+`, Fricke-even, as the record's photon is
+  (`RH.HornWick.Shed.Level.photon_fr_even`). The spread above is by the number of minus signs.
+- These moves are combinatorial on the cube. They are not exact symmetries of the Weil form (they move the windows),
+  and that was not checked.
+- Not tested: 24 (Leech, not a cube) and level 167.
+
 Intake, not built, nothing sealed. No route: the scratch theorems are a no-go on the home, and no door applies them.

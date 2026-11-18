@@ -105,6 +105,13 @@ says `no route`.
     - with the record's payment `2M₀²` the code-basis diagonal dominates on all three cells.
     - Caveats: partly built in (one-prime edges, archimedean term near the identity), narrow windows only, and a cell
       certificate, not a level one.
+  - Quick test, broad windows (`hamming_hodge/scratch/code_broad.py`), bump width swept from 0.01 to 0.5:
+    - the Hodge index stays 1 at every width;
+    - the form turns nearly null (smallest eigenvalue `1e−11` to `1e−13` relative to the windows' Gram);
+    - the code basis stays far better than other labellings (0.29–0.33 against 0.85–0.91);
+    - but the photon-paid dominance fails from width 0.02–0.05 on, and the negative code-basis entries spread from the
+      trivial character outward by Hamming weight (the number of Atkin–Lehner minus signs).
+    - The code organises the form; it does not certify it in the delicate regime.
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.
