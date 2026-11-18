@@ -155,9 +155,9 @@ door's form in both parities, 80 basis functions, levels 2 to 70, on `F_c = ((1+
 
 ## 6. The chain in Lean (`LocalisedLimit.lean`; Tom: "Yes, try it")
 
-`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 27 theorems,
-14 definitions, seven doors (this section, §7 and §8), `lake env lean` exit 0, every theorem within `[propext,
-Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 27 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
+`LocalisedLimit.lean`: namespace `RH.Connections.NullWindow` (area `RH.Connections` in `scripts/viewer.py`), 26 theorems,
+14 definitions, seven doors (this section and §7), `lake env lean` exit 0, every theorem within `[propext,
+Classical.choice, Quot.sound]` (`LocalisedLimit.out`, 26 lines). Imports the frozen `Def_RH_Connections_NullWindow` and the frozen statements
 `weilForm_eq_of_le`, `allLevels_iff_rh`, `stability_iff_rh`, `thesisRH_iff_rh`. Intake, not sealed. It is §5 over the
 record's form `RH.Thesis.weilForm` (pole term included, every window of the level).
 
@@ -303,27 +303,26 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
   sealed `Vendor/Whole/Nov05/EFBridge.lean` (the solution of `stability_of_rh`), with public forms
   `RH.EFBridge.weilForm_eq_onLine_add_offLine` and `offLineSum_eq`: for a window `g` of level `x`,
   `W_x(g) = Σ_{on the line} m_ρ ĝ(γ)² + Σ_{off the line} m_ρ (A_g(ρ)² − B_g(ρ)²)`, `A`, `B` the public `coshPart`,
-  `sinhPart`. Restated here in public names: `weilForm_eq_zeroSide`.
+  `sinhPart`. Restated in public names: `weilForm_eq_zeroSide` (`ZeroSidePolar.lean`).
 * `RH.Thesis.Xi.xiZeros_summable_divisor_inv_sq` (`Σ m_ρ/‖ρ‖² < ∞`, frozen), `RH.ConnectWeil.cosTransform_decay`,
   `RH.EFBridge.integrable_boundaryMeasure` (the on-line sum converges), `abs_sinhPart_le`;
   `RH.ConnectWeil.weilForm_combo_all` (the form on finite combinations of windows, which gives the polarisation).
-* Not public: the summability of the off-line part (`zeroSum_summable` is private in the sealed file).
+* Not public: the summability of the off-line part (`zeroSum_summable` is private in the sealed file). Re-derived in
+  step 1 below (`offLineSummable_window`).
 
-**Proved in this pass** (`LocalisedLimit.lean`, last section):
+**Proved in the first pass** (`LocalisedLimit.lean`, last section):
 
 * `xiKernelTerm`, `xiKernel` (definitions): Riemann's kernel as a series.
 * `xiKernel_even`; `xiKernelTerm_abs_le`, `xiKernelTerm_summable`: the series converges at every `u`.
 * `xiKernelConst`, `xiKernelConst_summable`, `xiKernelTerm_abs_le_decay`, `xiKernel_abs_le`: the kernel decays doubly
   exponentially, `|Φ(u)| ≤ 2 (2π² e^{9|u|/2} + 3π e^{5|u|/2}) e^{−π e^{2|u|}} · Σ_n (n+1)⁴ e^{−πn}`.
-* `weilForm_eq_zeroSide`: the sealed explicit formula in public names.
 * Stated, not proved: `KernelTransform` (`∫ Φ(u) e^{zu} du = ξ(½ + z)`), `KernelNull`.
 
 **The route, by hand, and what each step still needs:**
 
 1. *Polarise the sealed formula.* For windows `g`, `h` of a level: `B_x(g, h) = Σ m_ρ ĝ(γ) ĥ(γ)` on the line plus
-   `Σ m_ρ (A_g A_h − B_g B_h)` off it. Needs the summability of the off-line part for windows in public form (to be
-   re-derived: a decay bound for `coshPart`, `sinhPart` at the zeros and `xiZeros_summable_divisor_inv_sq`), and the
-   linearity of the parts. The cheapest step; not done.
+   `Σ m_ρ (A_g A_h − B_g B_h)` off it. **Proved** (`ZeroSidePolar.lean`, below), with no hypothesis beyond `1 < x` and
+   the two windows.
 2. *The kernel.* Decay: done. Then continuity and integrability of `Φ e^{c|u|}` for every `c` (from the decay, with
    measurability of the series), and `KernelTransform`. The last is Riemann's formula: from Mathlib's completed zeta as
    a Mellin transform of the theta kernel, through `ξ = ½ (1 + s(s − 1) Λ₀(s))` and two integrations by parts. The
@@ -336,7 +335,35 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
 5. *Conclude* `KernelNull`; then `NearNull` for the cut with an explicit `ε`, which asks the pairing of the tail
    against `L²` functions and not only windows.
 
-Nothing in steps 1 to 5 is proved beyond what is listed above; this is a start, and step 2's formula is several
+Step 1 is proved. Nothing in steps 2 to 5 is proved beyond what is listed above, and step 2's formula is several
 sessions of work on its own. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
 digits).
+
+**Step 1, proved** (`ZeroSidePolar.lean`; Tom: "Yes, continue"). Namespace `RH.Connections.NullWindow`, 20 theorems,
+2 definitions, no door, `lake env lean` exit 0, every theorem within `[propext, Classical.choice, Quot.sound]`
+(`ZeroSidePolar.out`, 20 lines). Imports the frozen `Def_RH_Connections_NullWindow`, `Def_RH_Thesis_Hadamard`, the
+sealed `Vendor.Whole.Nov05.EFBridge` and the frozen statements `xiZeros_summable_divisor_inv_sq`, `xiDivisor_nonneg`,
+`xi_zero_iff`. Intake, not sealed.
+
+* `weilForm_eq_zeroSide` (moved here from `LocalisedLimit.lean`): the sealed formula for one window, in public names.
+* `isWindow_sub_fun`, `cosTransform_sub_fun`, `coshPart_add_fun`, `coshPart_sub_fun`, `sinhPart_add_fun`,
+  `sinhPart_sub_fun`: differences of windows are windows, and the transform and its two parts are additive on them.
+* `weilForm_polar`: `W_x(g + h) − W_x(g − h) = 4 B_x(g, h)` for windows, `B_x` the sealed `RH.ConnectWeil.weilBilin`
+  (from the vendored `weilForm_combo_all_vendored` on the pair). `weilB_eq_weilBilin`: on even functions the form of
+  §6, `NullWindow.weilB`, is `weilBilin`.
+* `onLine_summable`: the on-line sum of a window converges (from the sealed `integrable_boundaryMeasure`).
+* `OffLineSummable g` (definition: the off-line sum of `g` converges), `offLineSummable_of_bound` (it does when the
+  off-line term is at most `K/‖ρ‖²`, by the frozen `Σ m_ρ/‖ρ‖² < ∞`), `weilBilin_eq_zeroSide_of_summable` (the
+  polarised formula given the off-line convergence for `g + h` and `g − h`).
+* The off-line convergence, re-derived: `cTransform f z = ∫ f(t) e^{zt} dt` (definition), `deriv_zero_of_support`,
+  `norm_cTransform_le` (`‖cTransform f z‖ ≤ e^{a/2} ∫|f|` for `f` continuous with support in `[−a, a]` and
+  `|Re z| ≤ ½`), `cTransform_eq_deriv` (one integration by parts), `cTransform_eq_deriv2`
+  (`cTransform g z = z⁻² cTransform g'' z` for a window), `parts_decay` (for a window of level `x` there is `K` with
+  `|A_g(ρ)² − B_g(ρ)²| ≤ K/‖ρ‖²` at every zero of `ξ`), `offLineSummable_window`.
+* `weilBilin_eq_zeroSide`, `weilB_eq_zeroSide`: the polarised explicit formula for two windows of a level `x > 1`,
+  `B_x(g, h) = Σ_{on the line} m_ρ ĝ(γ) ĥ(γ) + Σ_{off the line} m_ρ (A_g(ρ) A_h(ρ) − B_g(ρ) B_h(ρ))`.
+
+What step 1 does not give: anything for a pair in which one function is not a window (the kernel of `ξ` is not one;
+that is steps 3 and 4), and no bound on `K` in `parts_decay` in terms of the window (step 3 needs it uniform in the
+cut `X`, for `Φ_X`).
 

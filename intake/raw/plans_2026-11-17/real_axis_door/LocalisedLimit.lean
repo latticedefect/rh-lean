@@ -18,8 +18,6 @@ import Theorems.Thm_RH_Thesis_Transfer_weilForm_eq_of_le
 import Theorems.Thm_RH_Connections_allLevels_iff_rh
 import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
 import Theorems.Thm_RH_Connections_thesisRH_iff_rh
-import Vendor.Whole.Nov05.EFBridge
-import Definitions.Def_RH_Thesis_Hadamard
 
 namespace RH.Connections.NullWindow
 
@@ -359,8 +357,8 @@ theorem riemannHypothesis_of_nearNull_overlap_rate (x : ℕ → ℝ) (hx : Tends
 
 Riemann's kernel `Φ`, with `ξ(½ + z) = ∫ Φ(u) e^{zu} du`. By hand it is a null vector of the whole-line form
 (`NOTES.md` §7, §8); the receipt `2026-11-17_kernel_null_overlap` measures that to 35 digits. This section defines it,
-proves its first properties, states the two targets, and restates the sealed explicit formula on windows in public
-names, which is what a proof of the nullity runs on. -/
+proves its first properties and states the two targets. The sealed explicit formula on windows, restated and
+polarised, is in `ZeroSidePolar.lean`. -/
 
 /-- The term of index `n + 1` of Riemann's kernel:
 `2 (2π²(n+1)⁴ e^{9|u|/2} − 3π(n+1)² e^{5|u|/2}) e^{−π(n+1)² e^{2|u|}}`. -/
@@ -515,20 +513,6 @@ def KernelTransform : Prop :=
 def KernelNull : Prop :=
   ∀ (y : ℝ) (h : ℝ → ℝ), 1 < y → IsWindow y h → weilBInf xiKernel h = 0
 
-/-- **The sealed explicit formula on windows, in public names.** For a window `g` of level `x`,
-`W_x(g) = Σ_{ρ on the line} m_ρ ĝ(γ)² + Σ_{ρ off the line} m_ρ (A_g(ρ)² − B_g(ρ)²)`, with `A`, `B` the cosh and sinh
-parts of the transform at `ρ` (`RH.EFBridge.coshPart`, `sinhPart`). On the route: the formula a proof of `KernelNull`
-polarises and passes to the kernel. -/
-theorem weilForm_eq_zeroSide {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
-    weilForm x g =
-      (∑' u : RH.Thesis.Xi.XiZeros, (if u.val.re = 1 / 2 then (RH.Thesis.Xi.xiDivisor u.val : ℝ) else 0) *
-          cosTransform g u.val.im ^ 2)
-        + ∑' u : RH.Thesis.Xi.XiZeros, if u.val.re = 1 / 2 then 0 else
-            (RH.Thesis.Xi.xiDivisor u.val : ℝ) * (RH.EFBridge.coshPart g u.val ^ 2 - RH.EFBridge.sinhPart g u.val ^ 2) := by
-  have h := RH.EFBridge.weilForm_eq_onLine_add_offLine hx hg
-  rw [RH.EFBridge.offLineSum_eq hg] at h
-  exact h
-
 end RH.Connections.NullWindow
 
 #print axioms RH.Connections.NullWindow.lowerAt_mono
@@ -554,7 +538,6 @@ end RH.Connections.NullWindow
 #print axioms RH.Connections.NullWindow.xiKernel_even
 #print axioms RH.Connections.NullWindow.xiKernelTerm_abs_le
 #print axioms RH.Connections.NullWindow.xiKernelTerm_summable
-#print axioms RH.Connections.NullWindow.weilForm_eq_zeroSide
 #print axioms RH.Connections.NullWindow.xiKernelConst_summable
 #print axioms RH.Connections.NullWindow.xiKernelTerm_abs_le_decay
 #print axioms RH.Connections.NullWindow.xiKernel_abs_le
