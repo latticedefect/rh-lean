@@ -334,15 +334,14 @@ Target: `KernelNull`, `B_∞(Φ, h) = 0` for every window `h`, with `Φ = xiKern
    the two windows.
 2. *The kernel.* Decay, integrability against every exponential, and `KernelTransform`. **Proved**
    (`LocalisedLimit.lean`, below), from the sealed `RH.Thesis.Polya.H_zero`.
-3. *Cut the kernel.* `Φ_X = Φ · (smooth cutoff)` is a window (Mathlib's `Real.smoothTransition` gives the cutoff). At
-   each zero the parts of `Φ_X` tend to those of `Φ`, which vanish by step 2; with a bound uniform in `X` and the decay
-   of `h`'s parts, the zero side of `B(Φ_X, h)` tends to 0.
+3. *Cut the kernel.* `Φ_X = Φ · (smooth cutoff)` is a window, and the zero side of `B(Φ_X, h)` tends to 0.
+   **Proved** (`KernelCut.lean`, below).
 4. *The other side.* `B(Φ_X, h) → B_∞(Φ, h)` term by term: pole moments and the archimedean pairing by dominated
    convergence with the decay; the comb is an infinite sum for `Φ`, convergent by the decay.
 5. *Conclude* `KernelNull`; then `NearNull` for the cut with an explicit `ε`, which asks the pairing of the tail
    against `L²` functions and not only windows.
 
-Steps 1 and 2 are proved. Nothing in steps 3 to 5 is proved. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
+Steps 1, 2 and 3 are proved. Steps 4 and 5 are not. The measured side of the same statement is `2026-11-17_kernel_null_overlap` (HN, to 35
 digits).
 
 **Step 1, proved** (`ZeroSidePolar.lean`; Tom: "Yes, continue"). Namespace `RH.Connections.NullWindow`, 20 theorems,
@@ -370,8 +369,8 @@ sealed `Vendor.Whole.Nov05.EFBridge` and the frozen statements `xiZeros_summable
   `B_x(g, h) = Σ_{on the line} m_ρ ĝ(γ) ĥ(γ) + Σ_{off the line} m_ρ (A_g(ρ) A_h(ρ) − B_g(ρ) B_h(ρ))`.
 
 What step 1 does not give: anything for a pair in which one function is not a window (the kernel of `ξ` is not one;
-that is steps 3 and 4), and no bound on `K` in `parts_decay` in terms of the window (step 3 needs it uniform in the
-cut `X`, for `Φ_X`).
+that is steps 3 and 4), and no bound on `K` in `parts_decay` in terms of the window. (The route asked for that bound
+uniform in the cut `X`; step 3 did not need it, see below.)
 
 **Step 2, proved** (`LocalisedLimit.lean`, the kernel section; Tom: "Yes, start step 2"). Nine theorems, standard
 axioms; the file imports in addition the frozen `Thm_RH_Thesis_Polya_H_zero`, `Thm_RH_Thesis_Polya_HZero_polya_even`
@@ -389,6 +388,43 @@ and the vendored `Vendor.Nov01.Polya`.
 * `kernelTransform_eq_zero`: `∫ Φ(u) e^{(ρ − ½)u} du = 0` at every zero `ρ` of `ξ`.
 
 What step 2 does not give: the smoothness of `Φ`, which step 3 needs for the cut `Φ · (cutoff)` to be a window
-(`IsWindow` asks `C^∞`). The record has it in another form, not applied here: `Phi` is the restriction of the
-analytic `RH.Hardy.PhiC` (`PhiC_eq_Phi`, `analyticOnNhd_PhiC`). Continuity of `Φ` is not proved separately;
-the transform needs only measurability.
+(`IsWindow` asks `C^∞`). The record has it in another form: `Phi` is the restriction of the analytic
+`RH.Hardy.PhiC` (`PhiC_eq_Phi`, `analyticOnNhd_PhiC`); applied in step 3 (`xiKernel_contDiff`). The transform needs
+only measurability.
+
+**Step 3, proved** (`KernelCut.lean`; Tom: "Yes, step 3"). Namespace `RH.Connections.NullWindow`, 24 theorems,
+2 definitions, no door, exit 0, every theorem within `[propext, Classical.choice, Quot.sound]` (`KernelCut.out`,
+24 reports). It imports `LocalisedLimit` and `ZeroSidePolar` by stem, so the folder's files are compiled as modules:
+`sh intake/raw/plans_2026-11-17/real_axis_door/test.sh <Module>` builds one into `.lake/intake_build/` (the folder
+`scripts/intake_graph.py` uses), in the order `LocalisedLimit`, `ZeroSidePolar`, `KernelCut`; the three have rows in
+`scripts/intake_modules.tsv`. It imports also the sealed `Vendor.Whole.Nov08.Cutoff` and the frozen
+`Thm_RH_Hardy_analyticOnNhd_PhiC`, `Thm_RH_Hardy_PhiC_eq_Phi`.
+
+* `xiKernel_contDiff`: the kernel is `C^∞` (twice the real part, on the line, of the sealed analytic `RH.Hardy.PhiC`).
+* `xiCut X` (definition): `Φ_X(u) = Φ(u) χ(u)`, `χ = RH.LevelThree.cutoff (X + 1) X`, the record's sealed cutoff.
+  `xiCut_isWindow` (a window of level `e^{2(X+1)}` for `X ≥ 0`, by the sealed `isWindow_mul_cutoff`), `xiCut_eq`
+  (`Φ_X = Φ` on `|u| ≤ X`), `abs_xiCut_le` (`|Φ_X| ≤ |Φ|`), `xiCut_measurable`, `xiCut_tendsto`.
+* The transforms of the cuts: `xiKernel_abs_integrable`, `xiKernelMass` (definition: `∫ |Φ(u)| e^{|u|/2} du`),
+  `xiKernelMass_nonneg`, `norm_cut_term_le`, `cTransform_xiCut_tendsto` (the transform of the cut tends to that of the
+  kernel at every complex `z`; dominated convergence), `norm_cTransform_xiCut_le` (on `|Re z| ≤ ½` it is at most
+  `xiKernelMass`, for every `X`).
+* At the zeros: `coshPart_eq_re`, `sinhPart_eq_im` (for a window the two parts are the real and imaginary parts of the
+  transform at `ρ − ½`; the sealed `mellinWindow_re`, `mellinWindow_im`), `cosTransform_eq_coshPart` (on the line),
+  `xiZero_re_abs`, `transform_decay` (for a window, `‖transform at ρ − ½‖ ≤ K/‖ρ‖²` at every zero of `ξ`),
+  `cTransform_xiCut_zero_tendsto` (the cut's transform at a zero tends to 0, by step 2), `coshPart_xiCut_tendsto`,
+  `sinhPart_xiCut_tendsto`, `abs_coshPart_xiCut_le`, `abs_sinhPart_xiCut_le`.
+* `tsum_tendsto_zero_of_dominated`: Mathlib's dominated convergence for sums, over the zeros, with limit 0.
+* `weilB_xiCut_tendsto_zero`: for every window `h`, `B_x(Φ_X, h) → 0` as `X → ∞`, `x = e^{2(X+1)}`. Each term of the
+  two sums of step 1's formula tends to 0 and is at most `2 · xiKernelMass · K_h · m_ρ/‖ρ‖²`, summable by the frozen
+  `xiZeros_summable_divisor_inv_sq`.
+* `weilBInf_xiCut_tendsto_zero`: for every window `h` of a level `y > 1`, `B_∞(Φ_X, h) → 0` as `X → ∞` (the previous
+  line with `weilBInf_eq_weilB`).
+
+What step 3 did not need: a decay constant for the cut uniform in `X`. The cut's transform is only bounded on the
+strip, uniformly in `X`; the decay `1/‖ρ‖²` is taken from the window `h`.
+
+What is left for `KernelNull` is step 4, `B_∞(Φ_X, h) → B_∞(Φ, h)`, three limits, none written:
+the pole moments (dominated by `|Φ| e^{|w|/2}`, integrable by `xiKernel_abs_integrable`); the archimedean pairing
+(`|Φ̂_X| ≤ ∫ |Φ|` for every `X`, so it needs `ĥ · archKernel` integrable on `(0, ∞)`; the record has not been
+searched for that yet); the comb, an infinite sum for `Φ` (it needs a bound for `∫ Φ(w) h(w + log n) dw` summable
+against `Λ(n)/√n`, from the kernel's decay). Step 5 is then the uniqueness of the limit.
