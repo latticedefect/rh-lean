@@ -362,3 +362,25 @@ Integer counts, theta coefficients by norm:
   no second sheet, no swap and no Golay code are on the Weil-form side. In the record Golay is only in the thesis intake
   (`SpherePacking/Dim24/Uniqueness/BS81/CodingTheory`, not sealed); the Leech items (`LeechLock`, `Gross23`, `MonsterFlip`
   at 23) use the theta series and the Brandt module, not the code.
+
+## In Lean: `TwoSheets.lean` (`TwoSheets.out`; Tom: "did you just put it in notes ?", "vs. in lean and use it")
+
+`RH.TwoSheets`, 31 theorems, the printed ten on `[propext, Classical.choice, Quot.sound]` (the kernel checks by
+`decide +kernel`; masks from `scratch/two_sheets_masks.py`). Over any code read as supports `Finset (Fin n)`:
+- `sheet0`, `sheetA`, `sheetB` as above; `sheetA_sq_sum` (doubly even ⇒ `Σ yᵢ² ≡ 0 mod 4` on Construction A);
+  `sheetB_sq_sum` (`Σ xᵢ² ≡ n + 8 mod 16` on the odd sheet, `n ≡ 0 mod 8`); `sheetB_even_iff` (even ⟺ `n/8` odd, with
+  the witness `sVec = (−3, 1, …, 1)`).
+- Uses the frozen `RH.AttackCurves.eis_multiplier_sign`: `rung_negative_iff` (`eisMult m < 0` on the whole line ⟺ `m`
+  odd) and `sheetB_even_iff_rung_negative`: the odd sheet is even exactly at the negative rungs. The two conditions of the
+  quick test are one theorem now (still the same parity, not a shared mechanism).
+- Roots: `sheetA_root` (`2eᵢ`), `sheet0_rootless` (no weight-4 word), `sheetB_rootless` (`n > 16`).
+- Codes: `golay_enumerator` (`1, 759, 2576, 759, 1` over 4096 words of the QR code mod 23), `golay_weights`,
+  `golay_swap_invariant` (`x ↦ −1/x` maps the basis into the code), `qr7_enumerator`; uses the sealed
+  `RH.CodeHodge.codeMat`: `qr7_eq_cube` (relabelled by `[0,1,2,4,6,3,7,5]`, the QR code mod 7 is the code of the cube
+  characters `{x : a·x odd}` and complements) and `codeMat_eq_neg_one_iff`.
+- Assembled: `golay_swap` (shared and odd sheet even and rootless, `eisMult 3 < 0`, Construction A's second sheet has
+  roots) and `hamming_swap` (odd sheet even with the root `sVec`).
+- Route: none onto `RiemannHypothesis`. The doors that would take a Leech lattice are the intake `LeechLock`
+  (`riemannHypothesis_iff_lockSum` on the form `E₁₂ − (65520/691)Δ`; identifying that form with the theta series of
+  `sheet0 ∪ sheetB` needs the modularity of a lattice theta series, not in Mathlib) and the open Leech rung of the
+  sealed `DimCascade` (a Gram matrix of `sheet0 ∪ sheetB` and its positivity).
