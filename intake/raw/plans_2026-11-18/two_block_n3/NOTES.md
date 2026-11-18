@@ -302,6 +302,37 @@ Quick test `scratch/d_levels.py` (output `scratch/d_levels.out`): ζ (exact cach
   a basis, as `hamming_hodge` does with the Reed–Muller cells, not through the form at `x = (D − 1)/2`. Not tested: a
   Golay-code cell, the 24-point analogue of the divisor cube.
 
+## The Golay cell (Tom: "Build the Golay cell")
+Quick tests `scratch/golay_basis.sage.py` (`golay_basis.json`) and `scratch/golay_cell.py` (`golay_cell.out`).
+- **The code.** Turyn's construction `{(a + x, b + x, a + b + x) : a, b ∈ H, x ∈ H′}` on three extended Hamming codes. `H` is
+  RM(1, 3) on the divisor cube of 30, and `H′` a relabelling with `H ∩ H′ = {0, 1}`. Sage gives `[24, 12, 8]`, the Golay code:
+  the code side of `E₈³ → Leech`.
+- **The basis.** The Paley Hadamard matrix of order 24 (quadratic residues mod 23, rows spanning the extended QR code, also
+  `[24, 12, 8]`), carried onto the Turyn coordinates by a permutation equivalence. All 24 rows are Turyn codewords, and
+  `M Mᵀ = 24 I`, so this is an orthonormal basis of Golay codewords.
+- **The cell.** 24 windows: three divisor cubes of `2·3·5` at bases 1, 7, 11 (`b` at `±log(βd)`, `hamming_hodge`'s bump).
+  Inside a block the primes 2, 3, 5 flip coordinates, as in the Hamming cell. Between blocks the prime 7 couples 0 and 1,
+  and 11 couples 0 and 2.
+
+| form, δ | margin | Golay basis off-diag / three-Hamming / random relabellings | paid dominance: Golay | three-Hamming |
+|---|---|---|---|---|
+| ζ, 0.005 | 1.55 | 0.318 / 0.236 / 0.322 | fails (1.29 vs 3.02) | holds (2.02 vs 1.74) |
+| ζ, 0.02 | 0.56 | 0.475 / 0.362 / 0.478 | fails | fails |
+| ζ, 0.2 | `4.4·10⁻⁹` | 0.884 / 0.724 / 0.906 | fails | fails |
+| ℚ(i), 0.005 | 6.48 | 0.171 / 0.069 / 0.172 | holds (7.95 vs 2.79) | holds (6.86 vs 1.25) |
+| ℚ(i), 0.02 | 3.41 | 0.272 / 0.170 / 0.277 | holds | holds |
+| ℚ(i), 0.05 | 1.30 | 0.422 / 0.346 / 0.439 | fails | fails |
+
+- The Golay basis does not organise the form. Its off-diagonal share equals the median over random relabellings of the
+  24 points at every width, while the block-diagonal basis of three Hamming codes is better at every width. Paid dominance
+  in the Golay basis fails for ζ at every width, even the narrowest, where the three-Hamming basis holds.
+- Why, as measured: the form's structure is the prime flips, one coordinate at a time inside each cube. The Hamming
+  characters diagonalise that. The Golay codewords mix the three blocks symmetrically, and the primes do not (7 couples
+  blocks 0 and 1, 11 couples 0 and 2, nothing couples 1 and 2).
+- What this does not settle: other gluings (other block primes, a cell where the primes act as Golay automorphisms, the
+  quadratic-residue labelling on `P¹(F₂₃)` with windows chosen by the residues), and the near-null broad windows, where
+  every basis fails.
+
 ## Not in git
 `scratch/cache{40,60,80}.json` (`widen_budget.py polys 40|60|80 <cache>`, 22 s, 210 s, 1380 s) and `scratch/mats*.json`
 (`two_block_n3.py mats`, 9 s each), regenerable; except `scratch/mats80_dps100.json`, which is in git because
