@@ -2,9 +2,9 @@
 The Ramanujan door on windows: the Weil form's Ramanujan bound at every dilation gives Mathlib's `RiemannHypothesis`.
 
 On the finite side the count "at most one negative direction" rests on a field of `RH.BrandtTower`, `ramanujan`: off the
-photon, `‖⟪w, T_ℓ w⟫‖ ≤ 2√ℓ ⟪w, w⟫`. On windows the record has the bound `RH.Plans.FillM3M7.RamanujanBound`,
-`W(T_p v) ≤ 4 p W(v)` on pole-free windows, from RH only. Here the same bound, at every dilation `t > 0` in place of
-`t = log p`, is a door:
+photon, `‖⟪w, T_ℓ w⟫‖ ≤ 2√ℓ ⟪w, w⟫`. On windows the bound is `RH.Plans.FillM3M7.RamanujanBound`,
+`W(T_p v) ≤ 4 p W(v)` on pole-free windows, which `ramanujanBound_of_rh` derives from RH. Here the same bound, at every
+dilation `t > 0` in place of `t = log p`, is a door:
 
   `DilationRamanujan`:  `weilForm y (g(· + t) + g(· − t)) ≤ 4 · weilForm y g`  on pole-free windows.
 
@@ -24,8 +24,8 @@ photon, `‖⟪w, T_ℓ w⟫‖ ≤ 2√ℓ ⟪w, w⟫`. On windows the record h
   `weilForm_heckeW_le_of_RH` with a real dilation) and the equivalence.
 
 The far-pairing door asks for its bound at every large distance `S = log x + a + 1/8`, `x ≥ 1`, so the proof uses the
-hypothesis at every dilation `t = S/2`: a half-line of dilations, starting below `1/8`. The bound at the dilations
-`log p` alone (the record's `RamanujanBound`) is not shown to give RH here.
+hypothesis at every dilation `t = S/2`: a half-line of dilations, starting below `1/8`. The dilations `log p` enter
+through `ramanujanBound_of_dilationRamanujan` alone.
 -/
 import Vendor.Whole.Nov15.PhotonFreeDoor
 import Vendor.Whole.Nov03.FillM3M7
