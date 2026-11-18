@@ -1,3 +1,5 @@
+-- rh-lean intake 2026-11-17, changed from new-physics thesis_final @ 2a0272348 to compile at v4.33.1 / Mathlib 0df444a:
+-- `import YMClosure.BrandtAsAutomorphicForm` (FLT) dropped; its one use, an `example : Type`, and that example's doc comment commented out. Each change is marked `pin` at its line; the diff is intake/raw/thesis_final_2026-11-17/pin/YMClosure_YangMillsExistence.diff.
 import YMClosure.YangMillsMeasure
 import YMClosure.RicciFlowSurgery
 -- pin (rh-lean intake, 2026-11-17): `import YMClosure.BrandtAsAutomorphicForm` dropped (needs FLT); its one use, the

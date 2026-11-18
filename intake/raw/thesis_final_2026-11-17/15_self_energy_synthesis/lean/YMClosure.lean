@@ -1,3 +1,5 @@
+-- rh-lean intake 2026-11-17, changed from new-physics thesis_final @ 2a0272348 to compile at v4.33.1 / Mathlib 0df444a:
+-- one import dropped (`YMClosure.BrandtAsAutomorphicForm`, needs FLT). Each change is marked `pin` at its line; the diff is intake/raw/thesis_final_2026-11-17/pin/YMClosure.diff.
 /-
 Copyright (c) 2026 Brandt-FCC-Kerr Framework.
 Released under Apache 2.0 license.

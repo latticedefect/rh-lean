@@ -1,8 +1,14 @@
 diff --git a/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean b/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean
-index b88fcfa9d..6b938ca4c 100644
+index b88fcfa9d..9a92e5b4d 100644
 --- a/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean
 +++ b/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean
-@@ -80,7 +80,7 @@ section slash_action
+@@ -1,3 +1,5 @@
++-- rh-lean 2026-11-17: line `open ModularForm hiding E₄ E₆` -> `open ModularForm` (this file does not import
++-- `ModularForm.E₄`, so the `hiding` failed); see ../../../../PORT_LOG.md, 2026-11-17.
+ module
+ public import Mathlib.Algebra.Field.ZMod
+ public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+@@ -80,7 +82,7 @@ section slash_action
  
  variable (f : ℍ → ℂ) (k : ℤ) (z : ℍ)
  

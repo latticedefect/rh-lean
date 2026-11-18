@@ -1,3 +1,5 @@
+-- rh-lean intake 2026-11-17, changed from new-physics thesis_final @ 2a0272348 to compile at v4.33.1 / Mathlib 0df444a:
+-- `import OSforGFF.OS.Axioms` dropped (named only in comments). Each change is marked `pin` at its line; the diff is intake/raw/thesis_final_2026-11-17/pin/YMClosure_NissimDeligneComposition.diff.
 import YMClosure.Theorem_YM1
 import YMClosure.Theorem_YM2
 import YMClosure.Theorem_YM3

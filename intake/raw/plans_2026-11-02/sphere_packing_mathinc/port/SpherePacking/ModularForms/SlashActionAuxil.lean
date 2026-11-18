@@ -1,3 +1,5 @@
+-- rh-lean 2026-11-17: line `open ModularForm hiding E₄ E₆` -> `open ModularForm` (this file does not import
+-- `ModularForm.E₄`, so the `hiding` failed); see ../../../../PORT_LOG.md, 2026-11-17.
 module
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices

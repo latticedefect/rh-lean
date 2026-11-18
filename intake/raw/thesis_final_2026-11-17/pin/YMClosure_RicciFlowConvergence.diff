@@ -1,6 +1,12 @@
 --- a/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean
 +++ b/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean
-@@ -245,7 +245,8 @@
+@@ -1,3 +1,5 @@
++-- rh-lean intake 2026-11-17, changed from new-physics thesis_final @ 2a0272348 to compile at v4.33.1 / Mathlib 0df444a:
++-- a doc comment with no declaration after it made a module comment; `phi_minus_inv_phi`, `orbitA_laplacian_prod` re-proved, same statements. Each change is marked `pin` at its line; the diff is intake/raw/thesis_final_2026-11-17/pin/YMClosure_RicciFlowConvergence.diff.
+ import YMClosure.RicciFlowSurgery
+ import YMClosure.Theorem_YM1
+ import Mathlib.Topology.MetricSpace.Contracting
+@@ -245,7 +247,8 @@
  -- §6b. The orbit-a Laplacian golden algebra — b and β₀ from φ
  -- ══════════════════════════════════════════════════════════════════════
  
@@ -10,7 +16,7 @@
  
      The orbit-a eigenvalues of B₂(167) are {1/φ, -φ}. The corresponding
      eigenvalues of the graph Laplacian L = 3I - B are {3 - 1/φ, 3 + φ}.
-@@ -270,14 +271,12 @@
+@@ -270,14 +273,12 @@
  
  /-- The golden identity: φ - 1/φ = 1. -/
  theorem phi_minus_inv_phi : φ - 1 / φ = 1 := by
@@ -31,7 +37,7 @@
  
  /-- The orbit-a Laplacian trace: (3 - 1/φ) + (3 + φ) = 6 + (φ - 1/φ) = 7 = b.
      PROVED from phi_minus_inv_phi. -/
-@@ -288,15 +287,11 @@
+@@ -288,15 +289,11 @@
  /-- The orbit-a Laplacian determinant: (3 - 1/φ)(3 + φ) = 11 = β₀.
      PROVED from φ² = φ + 1 and φ - 1/φ = 1. -/
  theorem orbitA_laplacian_prod : (3 - 1 / φ) * (3 + φ) = 11 := by
