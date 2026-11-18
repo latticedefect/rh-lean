@@ -64,6 +64,38 @@ to all printed digits; `∫u²` on the basis equals `∫h²` to `10⁻¹¹`.
   weight on the second state only as `(R − mu₀)/(mu₁ − mu₀)`. An overlap proof for `ζ` has to bound the projection on
   the second state some other way.
 
+## Quick test: the gap above the lowest `k` states (`scratch/cluster_gap.py`, `.out`, `.table`)
+
+Tom 2026-11-18: "what if the forth order is degenerate". Same form, basis and cut, all 80 (and 64) eigenpairs at dps
+100; `w_j` the cut's weight on state `j`, `r_k = (R − mu₀)/(mu_k − mu₀)`. If the lowest `k` states were one eigenspace
+at the bottom, the door could take the cut's normalised projection on it as its ground state, and the gap bound would
+give the cut's weight in it as at least `1 − r_k`.
+
+| level | smallest `k` with `r_k < 1` (J = 80; J = 64) | `r_k` | `mu_{k−1}` | `R` | `mu_k` | weight outside the `k` states |
+|---|---|---|---|---|---|---|
+| 2 | 1; 1 | 0.022 | `1.3·10⁻³` | `1.6·10⁻²` | 0.66 | 0.013 |
+| 3 | 1; 1 | 0.29 | `5.5·10⁻⁸` | `4.2·10⁻⁴` | `1.5·10⁻³` | 0.013 |
+| 4 | 2; 2 | 0.0076 | `1.5·10⁻⁷` | `1.9·10⁻⁵` | `2.6·10⁻³` | `4.0·10⁻⁵` |
+| 6 | 3; 3 | 0.011 | `2.3·10⁻¹¹` | `7.2·10⁻⁹` | `6.3·10⁻⁷` | `5.3·10⁻⁸` |
+| 8 | 4; 4 | 0.11 | `3.4·10⁻¹⁵` | `1.7·10⁻¹¹` | `1.4·10⁻¹⁰` | `3.5·10⁻¹¹` |
+| 12 | 7; 7 | `4·10⁻⁴` | `4.8·10⁻¹⁸` | `5.1·10⁻¹⁷` | `1.3·10⁻¹³` | `2.5·10⁻¹⁷` |
+| 16 | 9; 8 | `1.5·10⁻³` | `2.5·10⁻²³` | `5.9·10⁻²²` | `4.1·10⁻¹⁹` | `2.2·10⁻²²` |
+| 24 | 10; 9 | 0.34 | `2.0·10⁻³⁴` | `3.3·10⁻³¹` | `9.8·10⁻³¹` | `3.1·10⁻³¹` |
+
+- At level 8 the cluster is exactly the lowest four: `mu₀ … mu₃ = 4·10⁻³³, 2·10⁻²⁶, 2·10⁻²⁰, 3·10⁻¹⁵` lie below the cut's
+  energy `1.7·10⁻¹¹` and `mu₄ = 1.4·10⁻¹⁰` above it; the gap above the four gives the cut's weight in them at least
+  0.89 from energy alone (measured: all but `3.5·10⁻¹¹`). The size of the cluster needed grows with the level, about
+  half the level up to 16; at 24 it is 9 or 10 and the basis is not converged (J = 64 and 80 differ).
+- These states are not degenerate: the four at level 8 are separated by factors `10⁵` to `10⁶`. They are degenerate
+  only on the scale of the cut's energy. `Σ_j w_j = 1` and `Σ_j mu_j w_j = R` to 12 digits at every level.
+- In Lean: `riemannHypothesis_of_cut_overlap` and `riemannHypothesis_of_nearNull_overlap` take one chosen ground state
+  per level, so an exactly degenerate bottom costs nothing (choose the cut's projection on the eigenspace).
+  `riemannHypothesis_of_gap` here asks `GapForm` of every ground state, which a degenerate bottom violates. For the
+  real, non-degenerate cluster the projection is not an eigenvector. The doors use the eigen-equation only through
+  `groundState_pairing` (`m ∫θh = B_∞(h, θ)`, giving `|m| δ ≤ |B_∞(h, θ)|`). An eigen-equation that holds up to the
+  cluster's width `η_k = mu_{k−1} − mu₀` (below `R`, so tending to 0 here) would give `|m| δ ≤ |B_∞(h, ψ)| + η_k ‖h‖`
+  by the same argument: a door with approximate ground states, not written.
+
 ## The dropped proofs (read, not used)
 
 - `~/Developer/new-physics/ym_gap` (the YM repository) and its `OAI` drop, the OpenAI Wilson Yang–Mills source
@@ -78,5 +110,7 @@ to all printed digits; `∫u²` on the basis equals `∫h²` to `10⁻¹¹`.
 
 - `GapForm` at a sequence of levels with one `Δ > 0`, and the cut kernel's energy above the bottom at most
   `Δ (∫Φ_k² − δ²)`. Of RH's strength (with the overlap it gives RH). For `ζ` both halves fail on the computed levels: the
-  gap falls with the level, and the cut kernel's energy exceeds it from level 4 (quick test above).
+  gap falls with the level, and the cut kernel's energy exceeds it from level 4 (quick test above). The gap above the
+  lowest `k` states, `k` growing with the level, does exceed it (second quick test); using that needs a door that takes
+  approximate ground states.
 - Not sealed.
