@@ -862,7 +862,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="cap" id="etor-cap" style="margin-top:6px"></div></div>
   </div>
   <div class="grid-sp" style="margin-top:14px">
-    <div class="chart"><h4>The same loop, unrolled</h4><div class="cap">r against the angle: from the equator to the pole at real angles, then from the pole into imaginary angles up to the touch. The flip is the mirror in the line r = M.</div><div id="c-ergo2"></div></div>
+    <div class="chart"><h4>The same loop, unrolled: the cycle forth and back</h4><div class="cap" id="ergo2-cap"></div><div id="c-ergo2"></div>
+      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere</span><span><span class="chip" style="background:var(--c2)"></span>inner ergosphere</span><span><span class="chip" style="background:var(--live)"></span>the cycle</span><span><span class="chip" style="background:var(--ink)"></span>the touches, r = M</span></div></div>
     <div class="stats" id="ergo-stats"></div>
   </div>
   <p class="note" id="ergo-note"></p>
@@ -2363,10 +2364,25 @@ function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCa
   $('egdv').textContent = EGD.toFixed(1); $('eguv').textContent = Math.round(100 * EGU) + '%';
   $('ergo-stats').innerHTML = [[k.rp.toFixed(3), 'outer horizon r₊'], [k.rm.toFixed(3), 'inner horizon r₋'], [k.M.toFixed(3), 'r = M: the radius the flip fixes, where the two surfaces touch'], [E.ys.toFixed(4), 'the imaginary angle of the touch, ½ log(r₊/r₋)'], [(k.rp / k.rm).toFixed(2), 'r₊/r₋ = D − 1: the level whose window has that half-width']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
-  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 260, m = {l: 40, r: 12, t: 10, b: 30}, f = frame(W2, H2, m, [0, 2], [0, 2 * k.M * 1.04], {xt: [0, 1, 2], xfmt: v => ['equator', 'pole', 'touch'][v]});
-  b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + `<rect x="${f.sx(1)}" y="${m.t}" width="${f.sx(2) - f.sx(1)}" height="${H2 - m.t - m.b}" style="fill:var(--muted);fill-opacity:.08"/><line x1="${m.l}" x2="${W2 - m.r}" y1="${f.sy(k.M)}" y2="${f.sy(k.M)}" style="stroke:var(--muted);stroke-dasharray:4 3"/>`
-    + `<text x="${m.l + 6}" y="${f.sy(k.M) - 5}" class="lbl muted" style="font-size:10.5px">r = M, fixed by the flip</text><text x="${f.sx(1.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">imaginary angles</text><text x="${f.sx(0.5)}" y="${m.t + 12}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">real angles</text>`
-    + E.out.map((C, w) => `<path d="${path(C.map(p => [p[3], p[4]]), f.sx, f.sy)}" style="fill:none;stroke:var(--c${w + 1});stroke-width:2.2"/>`).join('') + `<circle cx="${f.sx(2)}" cy="${f.sy(k.M)}" r="5" style="fill:var(--ink)"/></svg>`;
+  // the cycle unrolled: EGK windings of four legs (outer north forth, inner north back, inner south forth, outer south back, as drawErgoTorus's loop),
+  // two units a leg (real angle 0..1, imaginary 1..2). A leg run back is drawn mirrored, so each leg is a wedge whose edges are the two surfaces at that angle:
+  // forth ▷ and back ◁, meeting at the touches (x ≡ 2 mod 4) and at the equators (x ≡ 0 mod 4). The cycle runs on one edge of each wedge.
+  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 260, m = {l: 40, r: 12, t: 22, b: 30}, NL = 4 * EGK, X1 = 2 * NL, ppu = (W2 - m.l - m.r) / X1;
+  const LEGS = [[0, 1], [1, -1], [1, 1], [0, -1]], xs = (j, s) => 2 * j + (LEGS[j % 4][1] > 0 ? s : 2 - s), NAMES = ['equator', 'pole', 'touch', 'pole'];
+  const xt = []; for (let v = 0; v <= X1; v++) if (ppu >= 34 || (ppu >= 17 ? v % 2 === 0 : v % 4 === 2)) xt.push(v);
+  const f = frame(W2, H2, m, [0, X1], [0, 2 * k.M * 1.04], {xt, xfmt: v => NAMES[v % 4]}), yM = f.sy(k.M);
+  let sv = '';
+  for (let i = 0; i < EGK * 2; i++) sv += `<rect x="${f.sx(1 + 4 * i)}" y="${m.t}" width="${f.sx(3 + 4 * i) - f.sx(1 + 4 * i)}" height="${H2 - m.t - m.b}" style="fill:var(--muted);fill-opacity:.07"/>`;
+  for (let j = 0; j < NL; j++) E.out.forEach((C, w) => { const d = path(C.map(p => [xs(j, p[3]), p[4]]), f.sx, f.sy);
+    sv += `<path d="${d}L${f.sx(xs(j, 0)).toFixed(1)},${yM.toFixed(1)}Z" style="fill:var(--c${w + 1});fill-opacity:.16;stroke:none"/><path d="${d}" style="fill:none;stroke:var(--c${w + 1});stroke-width:1.3"/>`; });
+  { const r0 = E.out[0][0][4], r1 = E.out[1][0][4]; for (let i = 0; i <= NL / 2; i++) sv += `<line x1="${f.sx(4 * i)}" x2="${f.sx(4 * i)}" y1="${f.sy(r0)}" y2="${f.sy(r1)}" style="stroke:var(--ink);stroke-opacity:.45;stroke-width:1.2"/>`; }   // the wedges' bases: the equator, ring to outer equator
+  sv += `<line x1="${m.l}" x2="${W2 - m.r}" y1="${yM}" y2="${yM}" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="${m.l + 6}" y="${yM - 5}" class="lbl muted" style="font-size:10.5px">r = M, fixed by the flip</text>`;
+  if (ppu >= 40) sv += `<text x="${f.sx(0.5)}" y="${m.t - 6}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">real</text><text x="${f.sx(2)}" y="${m.t - 6}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">imaginary</text>`;
+  const cyc = []; for (let j = 0; j < NL; j++){ const C = E.out[LEGS[j % 4][0]], seq = LEGS[j % 4][1] > 0 ? C : C.slice().reverse(); for (const p of seq) cyc.push([xs(j, p[3]), p[4]]); }
+  sv += `<path d="${path(cyc, f.sx, f.sy)}" style="fill:none;stroke:var(--live);stroke-width:2.6;stroke-linejoin:round"/>`;
+  for (let i = 0; i < 2 * EGK; i++) sv += `<circle cx="${f.sx(2 + 4 * i)}" cy="${yM}" r="4.5" style="fill:var(--ink)"/>`;
+  b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + sv + `</svg>`;
+  $('ergo2-cap').textContent = `r against the angle travelled by the cycle wound ${EGK} time${EGK > 1 ? 's' : ''} round the loop: ${NL} legs, each from the equator through the pole (real angles) into imaginary angles up to the touch, or back. A leg run back is drawn mirrored, so each leg is a wedge, forth ▷ then back ◁, whose two edges are the two ergospheres at that angle; the wedges meet at the ${2 * EGK} touches and at the equators. The thick line is the cycle: it changes surface at every touch and keeps it at every equator. The flip is the mirror in r = M: halfway it lays every wedge flat on the line, and at the end it has put the cycle on the other edges, the same cycle moved half a winding.`;
   $('ergo-note').innerHTML = `Rung D = ${EGD.toFixed(1)}: M = D/4 = ${k.M.toFixed(3)}, a = √(D − 1)/2 = ${k.a.toFixed(3)}. At real angles the outer surface runs from r = 2M at the equator to r₊ at the pole and the inner one from the ring at r = 0 to r₋; past the pole, at the angle iy, both move toward r = M and meet at y = ${E.ys.toFixed(4)} = ½ log ${(k.rp / k.rm).toFixed(2)}.
     The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; drawErgoTorus(E); }
 // the torus as a schematic: across the tube is r (measured from r = M), up the tube is the angle travelled (real, then imaginary), round the axis is φ
