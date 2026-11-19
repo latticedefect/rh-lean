@@ -696,7 +696,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <div class="chart" style="margin-top:14px"><h4>The E series as a stack, in 3D</h4>
     <div class="cap">one layer per group, E8 at the bottom up to E0 = P² at the top, each group's roots in its own Coxeter plane (turned to sit over the
     group below); a thread follows each root up through every layer that contains it, coloured by the layer where it drops out; drag to turn</div>
-    <div class="controls" style="margin:4px 0 8px"><button class="btn" id="es3spin" type="button">Stop turning</button><button class="btn" id="es3thr" type="button">Hide threads</button><button class="btn" id="es3climb" type="button">Climb the stack</button><button class="btn" id="es3flip" type="button">Flip in node 0's mirror</button><button class="btn" id="es3floop" type="button">Keep flipping</button><button class="btn" id="es3flow" type="button">Show the flow</button></div>
+    <div class="controls" style="margin:4px 0 8px"><div class="ctl"><label for="es3fu">the flip in node 0's mirror: <b id="es3fuv">0%</b> of the way</label><input id="es3fu" type="range" min="0" max="1" step="0.01" value="0"></div><button class="btn" id="es3spin" type="button">Stop turning</button><button class="btn" id="es3thr" type="button">Hide threads</button><button class="btn" id="es3climb" type="button">Climb the stack</button><button class="btn" id="es3flip" type="button">Flip in node 0's mirror</button><button class="btn" id="es3floop" type="button">Keep flipping</button><button class="btn" id="es3flow" type="button">Show the flow</button></div>
     <div class="grid-sp"><div id="w-es3"><canvas id="c-es3" style="display:block;touch-action:none;cursor:grab"></canvas></div>
       <div><div class="stats" id="es3-stats"></div><p class="note" id="es3-note"></p></div></div>
   </div>
@@ -866,6 +866,10 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="legend"><span><span class="chip" style="background:var(--live)"></span>walker A, home at the outer equator</span><span><span class="chip" style="background:var(--equiv)"></span>walker B, home at the ring</span><span><span class="chip" style="background:var(--c1);opacity:.45"></span>outer ergosphere side</span><span><span class="chip" style="background:var(--c2);opacity:.45"></span>inner side</span><span><span class="chip" style="background:var(--ink)"></span>the touches, where the flip acts</span></div></div>
     <div class="stats" id="ergo-stats"></div>
   </div>
+  <div class="chart" style="margin-top:14px"><h4>How they touch, as D grows</h4><div class="cap" id="etch-cap"></div>
+    <div class="grid2"><div><div id="c-etz"></div>
+        <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere past the pole</span><span><span class="chip" style="background:var(--c2)"></span>inner</span><span><span class="chip" style="background:var(--live)"></span>their common tangent at the touch</span><span><span class="chip" style="background:var(--muted)"></span>osculating circle</span></div></div>
+      <div><div id="c-etd1"></div><div id="c-etd2"></div></div></div></div>
   <p class="note" id="ergo-note"></p>
 </section>
 
@@ -2086,6 +2090,7 @@ function drawEs3(){
       const h = (tnow + (i * 0.618034) % 1 * (last + 1)) % (last + 1), k = Math.min(Math.floor(h), last), f = h - k;
       const a = at(k, i), b = k < last ? at(k + 1, i) : a, xy = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], p = P(xy[0], xy[1], Z(k + (k < last ? f : 0)));
       g.beginPath(); g.arc(p[0], p[1], 3.6, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = ES3COL[ES3LAST[i]]; g.lineWidth = 2; g.stroke(); } }
+  $('es3fu').value = ES3.fu; $('es3fuv').textContent = Math.round(100 * ES3.fu) + '%';   // the slider follows the buttons
   const T = CH[top];
   $('es3-stats').innerHTML = [[T.name, T.tri ? 'triangle ' + T.tri + (T.comp ? ' · ' + T.comp : '') : (T.comp || '')], [String(T.idx.length), 'roots in the top layer'],
     [T.W.toLocaleString('en-US'), '|W|, the Weyl group order'], [T.h ? String(T.h) : '—', 'Coxeter number h (|Φ| = n·h)']]
@@ -2100,6 +2105,7 @@ function es3Loop(now){ if (!document.hidden){ if (ES3.spin && !ES3.drag){ ES3.ya
 function es3Flip(){ ES3.floop = false; $('es3floop').textContent = 'Keep flipping'; const from = ES3.fu, to = from > 0.5 ? 0 : 1, t0 = performance.now();
   const step = now => { const a = Math.min(1, (now - t0) / 1600); ES3.fu = from + (to - from) * a; ES3.dirty = true; if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 $('es3flip').addEventListener('click', es3Flip);
+$('es3fu').addEventListener('input', e => { ES3.floop = false; $('es3floop').textContent = 'Keep flipping'; ES3.fu = +e.target.value; ES3.dirty = true; });
 $('es3floop').addEventListener('click', () => { ES3.floop = !ES3.floop; $('es3floop').textContent = ES3.floop ? 'Stop flipping' : 'Keep flipping'; ES3.ft0 = performance.now() - ES3.fu * 1600; });
 $('es3flow').addEventListener('click', () => { ES3.flow = !ES3.flow; $('es3flow').textContent = ES3.flow ? 'Stop the flow' : 'Show the flow'; ES3.dirty = true; });
 $('es3spin').addEventListener('click', () => { ES3.spin = !ES3.spin; $('es3spin').textContent = ES3.spin ? 'Stop turning' : 'Turn'; });
@@ -2391,7 +2397,41 @@ function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCa
   b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + sv + `</svg>`; EGW.R = {A: RA, B: RB}; placeWalkers();
   $('ergo2-cap').textContent = `r against the angle travelled, wound ${EGK} time${EGK > 1 ? 's' : ''} round the loop. Walker A starts at its home, the outer equator (r = 2M); walker B at its home, the ring (r = 0). Both run from the equator through the pole (real angles) into imaginary angles (shaded) up to the touch. There they meet at r = M and the flip trades their surfaces, so each comes back along the other's surface and arrives at the other's home. At the equator the reflection takes north to south, and the next passage brings each walker home. The steps alternate, flip at every touch and reflection at every equator, and since a leg run back is drawn mirrored, the two paths cross into a chain of triangles, forth ▷ and back ◁. A's way to B's home, followed by B's way to A's home reflected through the equator, is one turn of the cycle on the torus. The flip slider applies the same flip to everything: halfway it lays the triangles flat on r = M, and at the end A starts from B's home.`;
   $('ergo-note').innerHTML = `Rung D = ${EGD.toFixed(1)}: M = D/4 = ${k.M.toFixed(3)}, a = √(D − 1)/2 = ${k.a.toFixed(3)}. At real angles the outer surface runs from r = 2M at the equator to r₊ at the pole and the inner one from the ring at r = 0 to r₋; past the pole, at the angle iy, both move toward r = M and meet at y = ${E.ys.toFixed(4)} = ½ log ${(k.rp / k.rm).toFixed(2)}.
-    The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; drawErgoTorus(E); }
+    The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; drawErgoTorus(E); renderTouchD(); }
+// how the two ergospheres touch: the bridge past the pole (imaginary angles) in the drawing plane (Im ρ, z) = (√(r² + a²) sinh y, r cosh y), with y = ys − t²,
+// the outer surface for t > 0 and the inner for t < 0; the common tangent and the osculating circle at the touch (finite differences in t), and the tangent's
+// angle and the bend κ·M against D. The same formulas as the quick test intake/raw/plans_2026-11-07/kerr_complex_time/scratch/touch_vs_D.py.
+function touchGeom(D){ const k = kerrOf(D), M = k.M, a = k.a, ys = Math.acosh(M / a);
+  const X = t => { const y = ys - t * t, r = M + (t < 0 ? -1 : 1) * Math.sqrt(Math.max(0, M * M - a * a * Math.cosh(y) ** 2)); return [Math.sqrt(r * r + a * a) * Math.sinh(y), r * Math.cosh(y)]; };
+  const H = 1e-3, q0 = X(-H), q1 = X(0), q2 = X(H), x1 = [(q2[0] - q0[0]) / (2 * H), (q2[1] - q0[1]) / (2 * H)], x2 = [(q2[0] - 2 * q1[0] + q0[0]) / H ** 2, (q2[1] - 2 * q1[1] + q0[1]) / H ** 2];
+  const L = Math.hypot(x1[0], x1[1]), kap = Math.abs(x1[0] * x2[1] - x1[1] * x2[0]) / L ** 3, T = [x1[0] / L, x1[1] / L], dn = x2[0] * T[0] + x2[1] * T[1], Nv = [x2[0] - dn * T[0], x2[1] - dn * T[1]], Nl = Math.hypot(Nv[0], Nv[1]);
+  return {k, M, a, ys, X, P: q1, T, N: [Nv[0] / Nl, Nv[1] / Nl], kap, phi: Math.atan2(T[0], T[1]) * 180 / Math.PI}; }
+const TOUCHD = (() => { const out = []; for (let D = 2.2; D <= 32.0001; D += 0.05){ const g = touchGeom(D); out.push([D, g.phi, Math.log10(g.kap * g.M)]); } return out; })();
+function renderTouchD(){ const G = touchGeom(EGD), {M, ys} = G, k = G.k;
+  const box = $('c-etz'), W = Math.max(260, box.clientWidth), H = Math.round(Math.min(W, 380)), pad = 34, n = 120;
+  const outer = [], inner = []; for (let i = 0; i <= n; i++){ const t = Math.sqrt(ys) * i / n; outer.push(G.X(t)); inner.push(G.X(-t)); }
+  const pts = outer.concat(inner), xs = pts.map(p => p[0]), zs = pts.map(p => p[1]), x0 = Math.min(0, ...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+  const S = Math.min((W - 2 * pad) / Math.max(1e-9, x1 - x0), (H - 2 * pad) / Math.max(1e-9, z1 - z0)), cx = (W - S * (x1 - x0)) / 2, cz = (H + S * (z1 - z0)) / 2;
+  const sx = v => cx + S * (v - x0), sz = v => cz - S * (v - z0), pl = A => A.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sz(p[1]).toFixed(1)).join('');
+  const P = G.P, Lt = 0.6 * Math.max(x1 - x0, z1 - z0), R = 1 / G.kap, C = [P[0] + R * G.N[0], P[1] + R * G.N[1]];
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="etzc"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#etzc)">`
+    + `<line x1="${sx(0)}" x2="${sx(0)}" y1="${pad / 2}" y2="${H - pad / 2}" style="stroke:var(--muted);stroke-opacity:.5;stroke-dasharray:3 4"/>`
+    + `<circle cx="${sx(C[0])}" cy="${sz(C[1])}" r="${S * R}" style="fill:none;stroke:var(--muted);stroke-dasharray:4 4;stroke-opacity:.8"/>`
+    + `<line x1="${sx(P[0] - Lt * G.T[0])}" y1="${sz(P[1] - Lt * G.T[1])}" x2="${sx(P[0] + Lt * G.T[0])}" y2="${sz(P[1] + Lt * G.T[1])}" style="stroke:var(--live);stroke-width:1.6"/>`
+    + `<path d="${pl(outer)}" style="fill:none;stroke:var(--c1);stroke-width:2.4"/><path d="${pl(inner)}" style="fill:none;stroke:var(--c2);stroke-width:2.4"/>`
+    + `<circle cx="${sx(P[0])}" cy="${sz(P[1])}" r="5" style="fill:var(--ink)"/></g>`
+    + `<text x="${sx(0) + 6}" y="${sz(outer[n][1]) - 6}" class="lbl muted" style="font-size:10.5px">pole, r₊ = ${k.rp.toFixed(2)}</text><text x="${sx(0) + 6}" y="${sz(inner[n][1]) + 14}" class="lbl muted" style="font-size:10.5px">pole, r₋ = ${k.rm.toFixed(2)}</text>`
+    + `<text x="${sx(P[0]) + 8}" y="${sz(P[1]) - 8}" class="lbl" style="font-size:11px;font-weight:600">touch, r = M</text></svg>`;
+  const mini = (id, idx, yr, yt, label, mark) => { const b = $(id), W2 = Math.max(240, b.clientWidth), H2 = 165, m = {l: 40, r: 10, t: 18, b: 26};
+    const f = frame(W2, H2, m, [2.2, 32], yr, {yt, xt: [4, 8, 12, 16, 20, 24, 28, 32]}), cur = idx === 1 ? G.phi : Math.log10(G.kap * M);
+    b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + (mark || '') + `<text x="${m.l + 4}" y="${m.t - 6}" class="lbl muted" style="font-size:10.5px">${label}</text>`
+      + `<path d="${path(TOUCHD.map(r => [r[0], r[idx]]), f.sx, f.sy)}" style="fill:none;stroke:var(--accent);stroke-width:2"/>`
+      + `<line x1="${f.sx(EGD)}" x2="${f.sx(EGD)}" y1="${m.t}" y2="${H2 - m.b}" style="stroke:var(--muted);stroke-dasharray:3 3"/><circle cx="${f.sx(EGD)}" cy="${f.sy(cur)}" r="4.5" style="fill:var(--live)"/></svg>`; return f; };
+  { const f = mini('c-etd1', 1, [0, 48], [0, 15, 30, 45], 'φ: the common tangent\'s angle from the axis, degrees, against D', '');
+    $('c-etd1').querySelector('svg').insertAdjacentHTML('afterbegin', `<line x1="40" x2="${f.sx(32)}" y1="${f.sy(45)}" y2="${f.sy(45)}" style="stroke:var(--muted);stroke-dasharray:5 4"/>`); }
+  mini('c-etd2', 2, [-2, 1.5], [-2, -1, 0, 1], 'log₁₀ κM: how sharply the joined loop bends at the touch, against D', '');
+  const c = Math.sqrt(EGD * (EGD - 2) / 8);
+  $('etch-cap').textContent = `Left, at rung D = ${EGD.toFixed(1)}: the two ergospheres past the pole, from the poles (r₊ = ${k.rp.toFixed(2)} and r₋ = ${k.rm.toFixed(2)}, at y = 0) to the touch (r = M at y = ${ys.toFixed(4)} = ½ log(D − 1)), in the drawing plane (Im ρ, z) of the loop above. They arrive with one tangent: the two surfaces kiss, they do not cross at an angle. Near the touch r± − M ≈ ± c √(y* − y) with c = √(D(D − 2)/8) = ${c.toFixed(3)}, so they close in on each other like the two halves of a parabola on its side. The common tangent is at φ = ${G.phi.toFixed(2)}° from the axis (tan φ = (D − 2)/√(D² + 4D − 4)), and the joined loop bends there with radius ${(1 / G.kap).toFixed(3)} = ${(1 / (G.kap * M)).toFixed(2)} M. Right, against D: as D grows the gap at the pole r₊ − r₋ = (D − 2)/2 opens (r₋ stays at ½), the tangent turns from the axis toward 45°, and the join flattens, κM falling from 15 at D = 2.2 through 1.5 at D = 4 to 0.022 at D = 32. Computed here from the formulas of ergo_mirror and ergo_touch (intake); the curvature and the angle belong to this drawing plane, the kiss (one tangent) to the surfaces. A picture of the definitions and a quick test, not a receipt.`; }
 // the torus as a schematic: across the tube is r (measured from r = M), up the tube is the angle travelled (real, then imaginary), round the axis is φ
 const EGT = {yaw: 0.6, pitch: 0.8}; let EGK = 2, EGDRUN = 0;
 function drawErgoTorus(E){ const M = E.k.M, {g, W} = setupCanvas('w-etor', 'c-etor', ergoCap()), c = W / 2, P = proj3(EGT), hz = 0.8, R0 = 2.2, top = Math.PI / 2 + E.ys;
