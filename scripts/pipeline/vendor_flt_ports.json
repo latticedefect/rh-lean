@@ -5,6 +5,16 @@
    "      erw [IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue] -- PORT: rw motive no longer type-correct at implicit transparency (Place vs comap subring)\n"
   ]
  ],
+ "Definitions/Def_CohCarrier_Level.lean": [
+  [
+   "  apply Matrix.SpecialLinearGroup.ext\n  intro i j\n  fin_cases i <;> fin_cases j <;>\n    simp [conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]\n",
+   "  apply Matrix.SpecialLinearGroup.ext\n  intro i j\n  rw [Matrix.SpecialLinearGroup.coe_mul] -- PORT: Mathlib 0df444a: `simp` no longer unfolds the coercion of a product in SL(2, ℤ)\n  fin_cases i <;> fin_cases j <;>\n    simp [conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]\n"
+  ],
+  [
+   "  apply Matrix.SpecialLinearGroup.ext\n  intro i j\n  fin_cases i <;> fin_cases j <;>\n    simp [conjLowerMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]\n",
+   "  apply Matrix.SpecialLinearGroup.ext\n  intro i j\n  rw [Matrix.SpecialLinearGroup.coe_mul] -- PORT: Mathlib 0df444a: `simp` no longer unfolds the coercion of a product in SL(2, ℤ)\n  fin_cases i <;> fin_cases j <;>\n    simp [conjLowerMat, Matrix.mul_apply, Fin.sum_univ_two, hmul, h2]\n"
+  ]
+ ],
  "Definitions/Def_DedekindDomain_AdicValuation_InlineSpecific.lean": [
   [
    "  rw [← hk, Int.neg_neg]\n  rfl\n",
