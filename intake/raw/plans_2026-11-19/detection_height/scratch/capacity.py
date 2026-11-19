@@ -42,7 +42,8 @@ def lam_min(x, rho, J):
     return min(mp.eigsy(M)[0])
 
 
-for rho in (0.3, 0.5, 0.8):
+if __name__ == "__main__":
+  for rho in (0.3, 0.5, 0.8):
     out = []
     for c in (0.6, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0):
         x = math.exp(2 * math.pi * rho * c)
