@@ -35,6 +35,7 @@ namespace RH.LevinsonReflection
 def toep (N : ℕ) (t : ℕ → ℝ) : Matrix (Fin N) (Fin N) ℝ :=
   fun i j => t ((i : ℕ) - j + ((j : ℕ) - i))
 
+/-- The Toeplitz matrix `toep N t` is symmetric. A step of the reflection route. -/
 lemma toep_isHermitian (N : ℕ) (t : ℕ → ℝ) : (toep N t).IsHermitian := by
   ext i j
   simp only [conjTranspose_apply, star_trivial, toep]
@@ -79,6 +80,7 @@ theorem posDef_fromBlocks₁₁ {m n : Type*} [Fintype m] [Fintype n] [Decidable
       rw [dotProduct_mulVec] at h2
       linarith
 
+/-- A `1 × 1` real matrix is positive definite exactly when its entry is positive. The first step of the reflection recursion. -/
 lemma posDef_fin_one {S : Matrix (Fin 1) (Fin 1) ℝ} : S.PosDef ↔ 0 < S 0 0 := by
   rw [posDef_iff_dotProduct_mulVec]
   constructor
@@ -95,6 +97,8 @@ lemma posDef_fin_one {S : Matrix (Fin 1) (Fin 1) ℝ} : S.PosDef ↔ 0 < S 0 0 :
       have : 0 < x 0 * x 0 := mul_self_pos.mpr hx0
       nlinarith
 
+/-- A symmetric `2 × 2` real matrix is positive definite exactly when its first diagonal entry is positive and the square of
+its off-diagonal entry is less than the product of the diagonal entries. The Schur-complement step of the reflection recursion. -/
 lemma posDef_fin_two {S : Matrix (Fin 2) (Fin 2) ℝ} (hS : S 1 0 = S 0 1) :
     S.PosDef ↔ 0 < S 0 0 ∧ S 0 1 ^ 2 < S 0 0 * S 1 1 := by
   rw [posDef_iff_dotProduct_mulVec]
@@ -138,6 +142,8 @@ def endsFun (k : ℕ) : Fin k ⊕ Fin 2 → Fin (k + 2)
   | Sum.inl i => ⟨(i : ℕ) + 1, by omega⟩
   | Sum.inr j => ⟨if (j : ℕ) = 0 then 0 else k + 1, by split <;> omega⟩
 
+/-- The map sending the middle `k` indices and the two ends into `Fin (k + 2)` is injective. It builds the reindexing `ends`
+of the reflection recursion. -/
 lemma endsFun_injective (k : ℕ) : Function.Injective (endsFun k) := by
   intro a b h
   rcases a with i | i <;> rcases b with j | j <;> simp only [endsFun, Fin.mk.injEq] at h
@@ -156,6 +162,8 @@ def leftFun (k : ℕ) : Fin k ⊕ Fin 1 → Fin (k + 1)
   | Sum.inl i => ⟨(i : ℕ) + 1, by omega⟩
   | Sum.inr _ => ⟨0, by omega⟩
 
+/-- The map sending the last `k` indices and the first one into `Fin (k + 1)` is injective. It builds the reindexing `left`
+of the reflection recursion. -/
 lemma leftFun_injective (k : ℕ) : Function.Injective (leftFun k) := by
   intro a b h
   rcases a with i | i <;> rcases b with j | j <;> simp only [leftFun, Fin.mk.injEq] at h
@@ -164,6 +172,7 @@ lemma leftFun_injective (k : ℕ) : Function.Injective (leftFun k) := by
   · omega
   · exact congrArg _ (Subsingleton.elim i j)
 
+/-- The reindexing of `Fin (k + 1)` into the last `k` indices and the first one. A step of the reflection route. -/
 noncomputable def left (k : ℕ) : Fin k ⊕ Fin 1 ≃ Fin (k + 1) :=
   Equiv.ofBijective _ ((Fintype.bijective_iff_injective_and_card _).2 ⟨leftFun_injective k, by simp⟩)
 
@@ -181,6 +190,9 @@ def col (k : ℕ) (t : ℕ → ℝ) : Matrix (Fin k) (Fin 1) ℝ := fun i _ => t
 /-- The first end against itself. -/
 def cornerOne (t : ℕ → ℝ) : Matrix (Fin 1) (Fin 1) ℝ := fun _ _ => t 0
 
+/-- Reindexed into the middle `k` indices and the two ends, the `(k + 2) × (k + 2)` Toeplitz matrix is the block matrix of the
+`k × k` Toeplitz matrix, the border `bord k t` and the corner `corner k t`: the Schur complement over the middle of the
+reflection recursion. -/
 lemma toep_ends (k : ℕ) (t : ℕ → ℝ) :
     (toep (k + 2) t).submatrix (ends k) (ends k)
       = fromBlocks (toep k t) (bord k t) (bord k t)ᴴ (corner k t) := by
@@ -194,6 +206,8 @@ lemma toep_ends (k : ℕ) (t : ℕ → ℝ) :
   · have := i.isLt; split_ifs <;> (congr 1 <;> omega)
   · fin_cases i <;> fin_cases j <;> simp
 
+/-- Reindexed into the last `k` indices and the first one, the `(k + 1) × (k + 1)` Toeplitz matrix is the block matrix of the
+`k × k` Toeplitz matrix, the column `col k t` and the corner `cornerOne t`. A step of the reflection route. -/
 lemma toep_left (k : ℕ) (t : ℕ → ℝ) :
     (toep (k + 1) t).submatrix (left k) (left k)
       = fromBlocks (toep k t) (col k t) (col k t)ᴴ (cornerOne t) := by
@@ -219,17 +233,20 @@ noncomputable def innov (k : ℕ) (t : ℕ → ℝ) : ℝ := t (k + 1) - pred k 
 translates between them, `(t(k + 1) − uᵀA⁻¹v)/(t(0) − uᵀA⁻¹u)`. -/
 noncomputable def refl (k : ℕ) (t : ℕ → ℝ) : ℝ := innov k t / err k t
 
+/-- Entry `(a, b)` of `Bᴴ X B` is `Σ_i Σ_j B i a · X i j · B j b`. A step of the reflection route. -/
 lemma quad_apply {m n : Type*} [Fintype m] (B : Matrix m n ℝ) (X : Matrix m m ℝ) (a b : n) :
     (Bᴴ * X * B) a b = ∑ i, ∑ j, B i a * X i j * B j b := by
   simp only [mul_apply, conjTranspose_apply, star_trivial, Finset.sum_mul]
   rw [Finset.sum_comm]
 
+/-- Reversing the order of the indices leaves a Toeplitz matrix unchanged. A step of the reflection route. -/
 lemma toep_rev (k : ℕ) (t : ℕ → ℝ) : (toep k t).submatrix Fin.revPerm Fin.revPerm = toep k t := by
   ext i j
   simp only [submatrix_apply, Fin.revPerm_apply, toep, Fin.val_rev]
   congr 1
   omega
 
+/-- The inverse of a Toeplitz matrix is unchanged when both of its indices are reversed. A step of the reflection route. -/
 lemma toep_inv_rev (k : ℕ) (t : ℕ → ℝ) (i j : Fin k) :
     (toep k t)⁻¹ (Fin.rev i) (Fin.rev j) = (toep k t)⁻¹ i j := by
   have h := inv_submatrix_equiv (toep k t) Fin.revPerm Fin.revPerm
@@ -237,6 +254,7 @@ lemma toep_inv_rev (k : ℕ) (t : ℕ → ℝ) (i j : Fin k) :
   have := congrFun (congrFun h i) j
   simpa [submatrix_apply] using this.symm
 
+/-- The prediction matrix `pred k t` is symmetric. A step of the reflection route. -/
 lemma pred_symm (k : ℕ) (t : ℕ → ℝ) : pred k t 1 0 = pred k t 0 1 := by
   have hX := (toep_isHermitian k t).inv
   unfold pred
@@ -247,6 +265,8 @@ lemma pred_symm (k : ℕ) (t : ℕ → ℝ) : pred k t 1 0 = pred k t 0 1 := by
   rw [h]
   ring
 
+/-- The prediction matrix `pred k t` has equal diagonal entries: the middle `k` translates predict the two ends equally
+well. A step of the reflection route. -/
 lemma pred_persymm (k : ℕ) (t : ℕ → ℝ) : pred k t 1 1 = pred k t 0 0 := by
   unfold pred
   rw [quad_apply, quad_apply]
@@ -260,6 +280,7 @@ lemma pred_persymm (k : ℕ) (t : ℕ → ℝ) : pred k t 1 1 = pred k t 0 0 := 
     one_ne_zero, if_false]
   rw [show k - (k - (i + 1)) = (i : ℕ) + 1 by omega, show k - (k - (j + 1)) = (j : ℕ) + 1 by omega]
 
+/-- Reindexing a matrix along one equivalence on both sides does not change whether it is positive definite. A step of the reflection route. -/
 lemma posDef_submatrix_equiv' {m n : Type*} [Fintype m] [Fintype n] {M : Matrix n n ℝ} (e : m ≃ n) :
     (M.submatrix e e).PosDef ↔ M.PosDef :=
   ⟨fun h => by simpa using h.submatrix e.symm.injective, fun h => h.submatrix e.injective⟩
@@ -294,11 +315,14 @@ theorem posDef_toep_two_iff (k : ℕ) (t : ℕ → ℝ) (hA : (toep k t).PosDef)
     simp [corner, err]
   rw [posDef_fin_two (by rw [e10, e01]), e00, e01, e11, sq (err k t)]
 
+/-- The leading `n × n` block of the `(n + 1) × (n + 1)` Toeplitz matrix is the `n × n` Toeplitz matrix. A step of the reflection route. -/
 lemma toep_castSucc (n : ℕ) (t : ℕ → ℝ) :
     (toep (n + 1) t).submatrix Fin.castSucc Fin.castSucc = toep n t := by
   ext i j
   simp [toep]
 
+/-- If the `(n + 1) × (n + 1)` Toeplitz matrix is positive definite, so is the `n × n` one: positivity on more translates
+gives it on fewer. A step of the reflection route. -/
 lemma posDef_toep_restrict {n : ℕ} {t : ℕ → ℝ} (h : (toep (n + 1) t).PosDef) : (toep n t).PosDef := by
   have := h.submatrix (Fin.castSucc_injective n)
   rwa [toep_castSucc] at this
@@ -345,29 +369,35 @@ open RH.Thesis RH.LevinsonStep
 
 variable {a b : ℝ}
 
+/-- The zero function is a bump on every interval `[a, b]`. A step of the reflection route. -/
 lemma isBump_zero (a b : ℝ) : IsBump a b (fun _ => (0 : ℝ)) := ⟨contDiff_const, fun _ _ => rfl⟩
 
+/-- The stationary Weil form of the zero function is zero. A step of the reflection route. -/
 lemma weilS_zero : weilS (fun _ => (0 : ℝ)) = 0 := by
   have h := weilS_quad (isBump_zero 0 1) (isBump_zero 0 1) 2
   simp only [mul_zero, add_zero] at h
   linarith
 
+/-- For a bump `v`, the stationary Weil form of `t · v` is `t² · weilS v`. A step of the reflection route. -/
 lemma weilS_smul {v : ℝ → ℝ} (hv : IsBump a b v) (t : ℝ) : weilS (fun w => t * v w) = t ^ 2 * weilS v := by
   have h := weilS_quad (isBump_zero a b) hv t
   simp only [zero_add] at h
   rw [h, weilS_zero]
   ring
 
+/-- The stationary Weil pairing is symmetric: `weilSB u v = weilSB v u`. A step of the reflection route. -/
 lemma weilSB_comm (u v : ℝ → ℝ) : weilSB u v = weilSB v u := by
   unfold weilSB
   rw [show (fun w => u w + v w) = (fun w => v w + u w) from funext fun w => add_comm _ _]
   ring
 
+/-- For a bump `u`, the pairing of `u` with itself is its stationary Weil form: `weilSB u u = weilS u`. A step of the reflection route. -/
 lemma weilSB_self {u : ℝ → ℝ} (hu : IsBump a b u) : weilSB u u = weilS u := by
   unfold weilSB
   rw [show (fun w => u w + u w) = (fun w => 2 * u w) from funext fun w => by ring, weilS_smul hu]
   ring
 
+/-- For bumps `u` and `x` on one interval, `weilSB (t · u) x = t · weilSB u x`. A step of the reflection route. -/
 lemma weilSB_smul_left {u x : ℝ → ℝ} (hu : IsBump a b u) (hx : IsBump a b x) (t : ℝ) :
     weilSB (fun w => t * u w) x = t * weilSB u x := by
   have h := weilS_add_smul hx hu t
@@ -391,10 +421,12 @@ lemma weilSB_add_right {u v x : ℝ → ℝ} (hu : IsBump a b u) (hv : IsBump a 
   beta_reduce
   linarith
 
+/-- For bumps `u`, `v` and `x` on one interval, the pairing is additive in its first argument. A step of the reflection route. -/
 lemma weilSB_add_left {u v x : ℝ → ℝ} (hu : IsBump a b u) (hv : IsBump a b v) (hx : IsBump a b x) :
     weilSB (fun w => u w + v w) x = weilSB u x + weilSB v x := by
   rw [weilSB_comm, weilSB_add_right hx hu hv, weilSB_comm x u, weilSB_comm x v]
 
+/-- A finite linear combination of bumps on `[a, b]` is a bump on `[a, b]`. A step of the reflection route. -/
 lemma isBump_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) {e : ι → ℝ → ℝ} (he : ∀ i, IsBump a b (e i)) :
     IsBump a b (fun w => ∑ i ∈ s, c i * e i w) := by
   classical
@@ -404,6 +436,7 @@ lemma isBump_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) {e : ι → ℝ �
     have := ((he j).const_mul (c j)).add ih
     simpa [Finset.sum_insert hj] using this
 
+/-- For bumps on one interval, the pairing of a finite linear combination `Σ c i · e i` with `x` is `Σ c i · weilSB (e i) x`. A step of the reflection route. -/
 lemma weilSB_sum_left {ι : Type*} (s : Finset ι) (c : ι → ℝ) {e : ι → ℝ → ℝ} (he : ∀ i, IsBump a b (e i))
     {x : ℝ → ℝ} (hx : IsBump a b x) :
     weilSB (fun w => ∑ i ∈ s, c i * e i w) x = ∑ i ∈ s, c i * weilSB (e i) x := by
@@ -443,12 +476,14 @@ theorem weilS_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) {e : ι → ℝ 
     rw [hrow, hcol, hself]
     ring
 
+/-- For bumps `u` and `v`, shifting both by the same `s` does not change their pairing: the pairing is stationary. A step of the reflection route. -/
 lemma weilSB_shift {u v : ℝ → ℝ} (hu : IsBump a b u) (hv : IsBump a b v) (s : ℝ) :
     weilSB (shift s u) (shift s v) = weilSB u v := by
   unfold weilSB
   rw [show (fun w => shift s u w + shift s v w) = shift s (fun w => u w + v w) from rfl, weilS_shift (hu.add hv),
     weilS_shift hu, weilS_shift hv]
 
+/-- Shifting by `r` and then by `s` is shifting by `s + r`. A step of the reflection route. -/
 lemma shift_shift (s r : ℝ) (u : ℝ → ℝ) : shift s (shift r u) = shift (s + r) u := by
   funext w
   simp only [shift]
@@ -461,6 +496,8 @@ def trans (g : ℝ → ℝ) (δ : ℝ) (i : ℕ) : ℝ → ℝ := shift ((i : �
 /-- The pairing of the generator with its `m`-th translate: the Toeplitz symbol of the stationary form on translate spans. -/
 noncomputable def tseq (g : ℝ → ℝ) (δ : ℝ) (m : ℕ) : ℝ := weilSB g (trans g δ m)
 
+/-- If `g` is a bump on `[0, W]` and `δ ≥ 0`, its `i`-th translate with `i ≤ N` is a bump on `[0, W + N δ]`: the
+translates of one span sit on one interval. A step of the reflection route. -/
 lemma isBump_trans {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ : 0 ≤ δ) {N : ℕ} (i : ℕ) (hi : i ≤ N) :
     IsBump 0 (W + N * δ) (trans g δ i) := by
   have h := hg.shift ((i : ℝ) * δ)
@@ -468,6 +505,8 @@ lemma isBump_trans {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ : 0 �
   have : (i : ℝ) * δ ≤ N * δ := mul_le_mul_of_nonneg_right (by exact_mod_cast hi) hδ
   linarith
 
+/-- For `i ≤ j`, the pairing of the `i`-th and the `j`-th translates of a bump `g` is `tseq g δ (j − i)`: it depends only on
+the lag. A step of the reflection route. -/
 lemma weilSB_trans_le {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ : 0 ≤ δ) {i j : ℕ} (hij : i ≤ j) :
     weilSB (trans g δ i) (trans g δ j) = tseq g δ (j - i) := by
   have hm : IsBump 0 (W + ((j - i : ℕ) : ℝ) * δ) (trans g δ (j - i)) := isBump_trans hg hδ (N := j - i) (j - i) le_rfl
@@ -481,6 +520,8 @@ lemma weilSB_trans_le {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ : 
   rw [e, trans, weilSB_shift hg' hm]
   rfl
 
+/-- The pairing of the `i`-th and the `j`-th translates of a bump `g` is entry `(i, j)` of the Toeplitz matrix of
+`tseq g δ`. A step of the reflection route. -/
 lemma weilSB_trans {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ : 0 ≤ δ) (N : ℕ) (i j : Fin N) :
     weilSB (trans g δ i) (trans g δ j) = toep N (tseq g δ) i j := by
   unfold toep
@@ -527,6 +568,9 @@ theorem spanPos_succ_iff {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ
     · exact h.2 k hlt
     · exact hN
 
+/-- If the `N × N` Toeplitz matrix of `tseq g δ` is positive definite, the stationary Weil form is nonnegative on every
+combination of the first `N` translates of the bump `g`. It takes the reflection bounds to positivity on a translate span, for
+the door `riemannHypothesis_of_reflections`. -/
 lemma weilS_span_nonneg {g : ℝ → ℝ} {W δ : ℝ} (hg : IsBump 0 W g) (hδ : 0 ≤ δ) (N : ℕ) (c : Fin N → ℝ)
     (hpd : (toep N (tseq g δ)).PosDef) : 0 ≤ weilS (fun w => ∑ i : Fin N, c i * trans g δ i w) := by
   rw [weilS_span hg hδ]
@@ -560,7 +604,7 @@ theorem statPos_of_reflections (gen : ℝ → ℝ → ℝ) (hgen : ∀ δ, 0 < �
   exact absurd hc (not_lt.2 (weilS_span_nonneg hW hδ.le (N + 1) c hpd))
 
 /-- **The reflection door.** A family of generators with `SpanDetects`, whose translate spans have, at every lag, `tseq > 0` and
-every reflection coefficient in `(−1, 1)`, gives Mathlib's `RiemannHypothesis`, through the sealed `stability_of_statPos` and
+every reflection coefficient in `(−1, 1)`, gives Mathlib's `RiemannHypothesis`, through `stability_of_statPos` and
 `stability_iff_rh`. On the proof path it is the stationary Weil form's positivity read one lag at a time: each new translate is
 one scalar inequality whose data are the pairings of the generator with its translates and the inverse of the matrix below. -/
 theorem riemannHypothesis_of_reflections (gen : ℝ → ℝ → ℝ) (hgen : ∀ δ, 0 < δ → ∃ W, IsBump 0 W (gen δ))
