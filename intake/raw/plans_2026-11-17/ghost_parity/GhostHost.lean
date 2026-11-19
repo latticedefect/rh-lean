@@ -1,43 +1,3 @@
-/-
-`RH.GhostParity` — hosts for the Weil form in which reflection in the critical line is manifest (Tom: "try building the
-host where the reflection is manifest"), after Bateman–Turok's hidden ghost parity (arXiv:2607.00096, as read in the
-thesis's note on it).
-
-**The zero-side host.** `ZeroHost ι` is a Krein space on coordinates indexed by zeros. The reflection is a
-permutation `σ` of the index, the Krein form is `[u, v] = Σ m_i u_i conj(v_{σ i})`, and the ghost parity is `κ u = u ∘ σ`.
-* `krein_kappa_self`: `[u, κu] = Σ m_i |u_i|² ≥ 0`, so κ is a fundamental symmetry. `krein_conj_symm`: the form is
-  Hermitian.
-* `D u = λ u`, the multiplication by the zeros' spectral parameters (`λ ∘ σ = conj λ`). `krein_D`: D is κ-self-adjoint.
-  `krein_null_of_eigen`: an eigenvector of D at a non-real value is null.
-* `IsReal u` (`u ∘ σ = conj u`) is what a window's vector satisfies (`window_vector_reflect`). For such `u`,
-  `krein_self_of_isReal`: `[u, u] = Σ m (Re u)² − Σ m (Im u)²`. The canonical split is `u = evenPart u + ghostPart u`,
-  with `evenPart` κ-even, `ghostPart` κ-odd, the two orthogonal (`krein_even_ghost`), and `[ghostPart u, ghostPart u] =
-  −Σ m (Im u)²` (`krein_ghost_self`). `weakGhost_nonneg`: Turok's (8) in the host.
-* For `ζ`, the coordinates of a window `g` at a zero `ρ` are `coshPart g ρ + i sinhPart g ρ`. The reflection
-  `ρ ↦ 1 − ρ̄` fixes `coshPart` and negates `sinhPart` (`coshPart_reflect`, `sinhPart_reflect`), and the zero's term in
-  the sealed explicit formula (`RH.EFBridge.offLineSum_eq`) is `Re u² = coshPart² − sinhPart²` (`re_sq_window_vector`).
-
-**The prime-side host.** Schwartz functions on `ℝ`, with ghost parity the Fourier transform `𝓕`.
-* `fourier_dilate`, `poisson_dilate`: `Σ_n f(c n) = c⁻¹ Σ_n 𝓕f(n / c)` (Poisson summation for a dilate).
-* `theta f w = e^{w/2} Σ_n f(n e^w)`. `theta_fourier`: `theta (𝓕 f) w = theta f (−w)`: the theta map carries the
-  host's `𝓕` to the reflection `w ↦ −w` of the log line. `theta_fourier_fourier`: on the theta image, `𝓕` twice is the
-  identity.
-* `theta_even_of_fourier_eq`, `theta_odd_of_fourier_eq_neg`: κ-even host vectors (`𝓕 f = f`) give even functions of
-  `w`, κ-odd ones odd functions.
-
-**The host in the record's own pieces.**
-* `sinhPart_reflect'`, `windowVector_reflect'`: the ghost parity is the record's `RH.Thesis.Reflection.reflect`
-  (fixed set the critical line, sealed `reflect_fixed_iff`). `rh_iff_ghost_free`: Mathlib's RH iff the ghost parity
-  fixes every nontrivial zero (sealed `rh_iff_reflect_fixed`).
-* `qHyp_real`, `payment_eq_qHyp`: an off-line zero's payment `coshPart² − sinhPart²` is the record's hyperbolic form
-  `RH.DoorCascade.qHyp` on the pair `(coshPart, sinhPart)`.
-* `sinhPart_eq_zero_of_helicity`: the ghost coordinate vanishes wherever the record's `RH.Helicity.helicity` does.
-* `sinhPart_one`, `coshPart_one`, `windowVector_one`, `reflect_one`, `poleMoment_eq_zero_iff`: the photon is the real
-  reflection pair `{0, 1}`. A window's coordinate there is its pole moment, so the Gupta–Bleuler gauge condition of
-  `RH.Paths.Krein` (`poleMoment g = 0`) is the vanishing of that coordinate.
-* `physicalPositive_iff_zeroSide`: the Gupta–Bleuler physical positivity at a level (`RH.Paths.Krein.PhysicalPositive`)
-  is the zero-side Krein square: the on-line squares plus `qHyp` at the off-line zeros.
--/
 import Mathlib
 import Vendor.Whole.Nov05.EFBridge
 import Vendor.Whole.Nov01.KreinGuptaBleuler
@@ -48,15 +8,31 @@ import Theorems.Thm_RH_Thesis_Reflection_rh_iff_reflect_fixed
 import Theorems.Thm_RH_Hub_leaf_iff_thesisRH
 import Theorems.Thm_RH_Hub_leaf_iff_mathlibRH
 
+/-!
+# Hosts for the Weil form in which the reflection in the critical line is manifest
+
+After Bateman–Turok's hidden ghost parity, two hosts in which the reflection `ρ ↦ 1 − ρ̄` acts as a ghost parity.
+In the zero-side host the coordinates are indexed by the zeros, the Krein form is `[u, v] = Σ m_i u_i conj(v_{σ i})`
+and the ghost parity is `κ u = u ∘ σ`. A window's coordinate at a zero is `coshPart + i · sinhPart`, and its ghost
+part has Krein square `−Σ m (Im u)²`. In the prime-side host the Schwartz functions on `ℝ` carry the Fourier transform
+as ghost parity, and the theta map `theta f w = e^{w/2} Σ_n f(n e^w)` turns it into the reflection `w ↦ −w`
+(`theta_fourier`). The door `rh_iff_ghost_free` says that the Riemann hypothesis holds exactly when the ghost parity
+fixes every nontrivial zero.
+-/
+
 namespace RH.GhostParity
 
 open ComplexConjugate
 
-/-! ## The zero-side host -/
+/-! ## The zero-side host
 
-/-- **The zero-side host.** Coordinates indexed by `ι` (the zeros), an involution `σ` of the index (reflection in the
-critical line), weights `m ≥ 0` (multiplicities) invariant under `σ`, and spectral parameters `lam` with
-`lam (σ i) = conj (lam i)`. On the Weil form's route it is the space in which the ghost parity is manifest. -/
+A Krein space on coordinates indexed by the zeros, in which the reflection in the critical line is a permutation of
+the index and the ghost parity is the map it induces on coordinates.
+-/
+
+/-- A zero-side host: an index type `ι` for the zeros, an involution `σ` of the index (the reflection in the critical
+line), weights `m ≥ 0` (multiplicities) with `m (σ i) = m i`, and spectral parameters `lam` with
+`lam (σ i) = conj (lam i)`. It is the space of the ghost-parity route in which the reflection is manifest. -/
 structure ZeroHost (ι : Type*) [Fintype ι] where
   σ : ι → ι
   σσ : ∀ i, σ (σ i) = i
@@ -70,40 +46,47 @@ namespace ZeroHost
 
 variable {ι : Type*} [Fintype ι] (Z : ZeroHost ι)
 
-/-- The Krein form `[u, v] = Σ m_i u_i conj(v_{σ i})`. -/
+/-- The Krein form of the host, `[u, v] = Σ_i m_i u_i conj(v_{σ i})`. Part of the zero-side host, on the ghost-parity
+route. -/
 noncomputable def krein (u v : ι → ℂ) : ℂ := ∑ i, (Z.m i : ℂ) * u i * conj (v (Z.σ i))
 
-/-- The ghost parity `κ u = u ∘ σ`. -/
+/-- The ghost parity `κ u = u ∘ σ`, which permutes the coordinates by the reflection. Part of the zero-side host, on
+the ghost-parity route. -/
 def kappa (u : ι → ℂ) : ι → ℂ := fun i => u (Z.σ i)
 
-/-- The generator `D u = lam · u`. -/
+/-- The generator `D u = lam · u`, which multiplies each coordinate by its spectral parameter. Part of the zero-side
+host, on the ghost-parity route. -/
 def D (u : ι → ℂ) : ι → ℂ := fun i => Z.lam i * u i
 
-/-- `σ` as a permutation. -/
+/-- The involution `σ` of the index, as a permutation. Part of the zero-side host, on the ghost-parity route. -/
 def σPerm : Equiv.Perm ι := Function.Involutive.toPerm Z.σ Z.σσ
 
+/-- The permutation `σPerm` sends `i` to `σ i`. Part of the zero-side host, on the ghost-parity route. -/
 theorem σPerm_apply (i : ι) : Z.σPerm i = Z.σ i := rfl
 
-/-- `κ` is an involution. -/
+/-- The ghost parity is an involution: `κ (κ u) = u`. Part of the zero-side host, on the ghost-parity route. -/
 theorem kappa_kappa (u : ι → ℂ) : Z.kappa (Z.kappa u) = u := by
   funext i; simp [kappa, Z.σσ]
 
-/-- `[u, κ v] = Σ m_i u_i conj(v_i)`. -/
+/-- Pairing with a ghost-parity image removes the reflection from the Krein form: `[u, κ v] = Σ_i m_i u_i conj(v_i)`.
+Part of the zero-side host, on the ghost-parity route. -/
 theorem krein_kappa (u v : ι → ℂ) : Z.krein u (Z.kappa v) = ∑ i, (Z.m i : ℂ) * u i * conj (v i) := by
   simp [krein, kappa, Z.σσ]
 
-/-- **κ is a fundamental symmetry:** `[u, κu] = Σ m_i |u_i|²`, a nonnegative real. -/
+/-- The ghost parity is a fundamental symmetry of the Krein form: `[u, κ u]` is the real number `Σ_i m_i |u_i|²`. Part
+of the zero-side host, on the ghost-parity route. -/
 theorem krein_kappa_self (u : ι → ℂ) :
     Z.krein u (Z.kappa u) = ((∑ i, Z.m i * Complex.normSq (u i) : ℝ) : ℂ) := by
   rw [krein_kappa]; push_cast
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [mul_assoc, Complex.mul_conj]
 
-/-- The κ-norm is nonnegative. -/
+/-- The κ-norm `Σ_i m_i |u_i|²` is nonnegative, since the weights are. Part of the zero-side host, on the ghost-parity
+route. -/
 theorem kappaNorm_nonneg (u : ι → ℂ) : 0 ≤ ∑ i, Z.m i * Complex.normSq (u i) :=
   Finset.sum_nonneg fun i _ => mul_nonneg (Z.m_nonneg i) (Complex.normSq_nonneg _)
 
-/-- The Krein form is Hermitian: `[v, u] = conj [u, v]`. -/
+/-- The Krein form is Hermitian: `[v, u] = conj [u, v]`. Part of the zero-side host, on the ghost-parity route. -/
 theorem krein_conj_symm (u v : ι → ℂ) : Z.krein v u = conj (Z.krein u v) := by
   unfold krein
   rw [map_sum]
@@ -111,22 +94,27 @@ theorem krein_conj_symm (u v : ι → ℂ) : Z.krein v u = conj (Z.krein u v) :=
   simp only [σPerm_apply, Z.σσ, Z.m_σ, map_mul, Complex.conj_ofReal, Complex.conj_conj]
   ring
 
+/-- The Krein form is additive in its first argument: `[u + u', v] = [u, v] + [u', v]`. Part of the zero-side host, on
+the ghost-parity route. -/
 theorem krein_add_left (u u' v : ι → ℂ) : Z.krein (u + u') v = Z.krein u v + Z.krein u' v := by
   unfold krein; rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_; simp only [Pi.add_apply]; ring
 
+/-- The Krein form is additive in its second argument: `[u, v + v'] = [u, v] + [u, v']`. Part of the zero-side host,
+on the ghost-parity route. -/
 theorem krein_add_right (u v v' : ι → ℂ) : Z.krein u (v + v') = Z.krein u v + Z.krein u v' := by
   unfold krein; rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_; simp only [Pi.add_apply, map_add]; ring
 
-/-- **The generator is κ-self-adjoint:** `[D u, v] = [u, D v]`. -/
+/-- The generator is self-adjoint for the Krein form: `[D u, v] = [u, D v]`. Part of the zero-side host, on the
+ghost-parity route. -/
 theorem krein_D (u v : ι → ℂ) : Z.krein (Z.D u) v = Z.krein u (Z.D v) := by
   unfold krein D
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_mul, Z.lam_σ, Complex.conj_conj]; ring
 
-/-- **An eigenvector of `D` at a non-real value is null** (the Krein-space fact behind Turok's null part): if
-`D u = μ u` and `Im μ ≠ 0` then `[u, u] = 0`. -/
+/-- An eigenvector of the generator at a non-real value is null, the Krein-space fact behind Turok's null part: if
+`D u = μ u` and `Im μ ≠ 0`, then `[u, u] = 0`. Part of the zero-side host, on the ghost-parity route. -/
 theorem krein_null_of_eigen {u : ι → ℂ} {μ : ℂ} (hu : Z.D u = μ • u) (hμ : μ.im ≠ 0) : Z.krein u u = 0 := by
   have h1 : Z.krein (Z.D u) u = μ * Z.krein u u := by
     rw [hu]; unfold krein; rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_
@@ -144,26 +132,36 @@ theorem krein_null_of_eigen {u : ι → ℂ} {μ : ℂ} (hu : Z.D u = μ • u) 
     linarith
   · exact h
 
-/-- A vector is **real** if `u (σ i) = conj (u i)`: the condition a window's vector satisfies. -/
+/-- A vector `u` is real when `u (σ i) = conj (u i)` for every index `i`, the condition a window's vector satisfies.
+Part of the zero-side host, on the ghost-parity route. -/
 def IsReal (u : ι → ℂ) : Prop := ∀ i, u (Z.σ i) = conj (u i)
 
-/-- The κ-even part `Re u`. -/
+/-- The even part of a vector: its real part `Re u`, coordinate by coordinate. Part of the zero-side host, on the
+ghost-parity route. -/
 noncomputable def evenPart (u : ι → ℂ) : ι → ℂ := fun i => ((u i).re : ℂ)
 
-/-- The κ-odd (ghost) part `i Im u`. -/
+/-- The ghost part of a vector: `i · Im u`, coordinate by coordinate. Part of the zero-side host, on the ghost-parity
+route. -/
 noncomputable def ghostPart (u : ι → ℂ) : ι → ℂ := fun i => ((u i).im : ℂ) * Complex.I
 
 omit [Fintype ι] in
+/-- Every vector is the sum of its even part and its ghost part: `evenPart u + ghostPart u = u`. Part of the zero-side
+host, on the ghost-parity route. -/
 theorem even_add_ghost (u : ι → ℂ) : evenPart u + ghostPart u = u := by
   funext i; simp [evenPart, ghostPart, Complex.re_add_im]
 
+/-- For a real vector the ghost parity fixes the even part: `κ (evenPart u) = evenPart u`. Part of the zero-side host,
+on the ghost-parity route. -/
 theorem kappa_evenPart {u : ι → ℂ} (hu : Z.IsReal u) : Z.kappa (evenPart u) = evenPart u := by
   funext i; simp [kappa, evenPart, hu i]
 
+/-- For a real vector the ghost parity negates the ghost part: `κ (ghostPart u) = −ghostPart u`. Part of the zero-side
+host, on the ghost-parity route. -/
 theorem kappa_ghostPart {u : ι → ℂ} (hu : Z.IsReal u) : Z.kappa (ghostPart u) = -ghostPart u := by
   funext i; simp [kappa, ghostPart, hu i]
 
-/-- `Σ m (Re u)(Im u) = 0` for a real vector: the pair `i, σ i` cancels. -/
+/-- For a real vector `Σ_i m_i (Re u_i)(Im u_i) = 0`, because the terms at `i` and at `σ i` cancel. Part of the
+zero-side host, on the ghost-parity route. -/
 theorem sum_re_im_eq_zero {u : ι → ℂ} (hu : Z.IsReal u) : ∑ i, Z.m i * ((u i).re * (u i).im) = 0 := by
   have h : ∑ i, Z.m i * ((u i).re * (u i).im) = -∑ i, Z.m i * ((u i).re * (u i).im) := by
     conv_lhs => rw [← Fintype.sum_equiv Z.σPerm (fun i => Z.m (Z.σPerm i) * ((u (Z.σPerm i)).re *
@@ -173,7 +171,8 @@ theorem sum_re_im_eq_zero {u : ι → ℂ} (hu : Z.IsReal u) : ∑ i, Z.m i * ((
     simp only [σPerm_apply, Z.m_σ, hu i, Complex.conj_re, Complex.conj_im]; ring
   linarith
 
-/-- **The Krein square of a real vector:** `[u, u] = Σ m (Re u)² − Σ m (Im u)²`. -/
+/-- The Krein square of a real vector is `[u, u] = Σ_i m_i ((Re u_i)² − (Im u_i)²)`. Part of the zero-side host, on
+the ghost-parity route. -/
 theorem krein_self_of_isReal {u : ι → ℂ} (hu : Z.IsReal u) :
     Z.krein u u = ((∑ i, Z.m i * ((u i).re ^ 2 - (u i).im ^ 2) : ℝ) : ℂ) := by
   have e : Z.krein u u = ∑ i, (Z.m i : ℂ) * u i ^ 2 := by
@@ -190,7 +189,8 @@ theorem krein_self_of_isReal {u : ι → ℂ} (hu : Z.IsReal u) :
       simp [Complex.mul_im, sq]; ring
     rw [this, h0, mul_zero]
 
-/-- **The ghost part's Krein square is `−Σ m (Im u)²`.** It is null exactly when `Im u` vanishes wherever `m ≠ 0`. -/
+/-- For a real vector the ghost part has Krein square `[ghostPart u, ghostPart u] = −Σ_i m_i (Im u_i)²`. Part of the
+zero-side host, on the ghost-parity route. -/
 theorem krein_ghost_self {u : ι → ℂ} (hu : Z.IsReal u) :
     Z.krein (ghostPart u) (ghostPart u) = ((-∑ i, Z.m i * (u i).im ^ 2 : ℝ) : ℂ) := by
   unfold krein ghostPart
@@ -203,7 +203,8 @@ theorem krein_ghost_self {u : ι → ℂ} (hu : Z.IsReal u) :
   ring_nf
   rw [Complex.I_sq]; ring
 
-/-- **The even and ghost parts are orthogonal** for a real vector. -/
+/-- For a real vector the even part and the ghost part are orthogonal: `[evenPart u, ghostPart u] = 0`. Part of the
+zero-side host, on the ghost-parity route. -/
 theorem krein_even_ghost {u : ι → ℂ} (hu : Z.IsReal u) : Z.krein (evenPart u) (ghostPart u) = 0 := by
   have e : Z.krein (evenPart u) (ghostPart u) =
       Complex.I * ((∑ i, Z.m i * ((u i).re * (u i).im) : ℝ) : ℂ) := by
@@ -216,8 +217,9 @@ theorem krein_even_ghost {u : ι → ℂ} (hu : Z.IsReal u) : Z.krein (evenPart 
     push_cast; ring
   rw [e, Z.sum_re_im_eq_zero hu]; simp
 
-/-- **Turok's (8) in the host.** If `u = b + c` with `b` κ-even, `c` null and orthogonal to `b`, then `[u, u]` is
-`[b, b] = Σ m |b|²`, a nonnegative real. -/
+/-- Turok's weak ghost symmetry in the host: if `u = b + c` with `b` fixed by the ghost parity, `c` null and
+`[b, c] = 0`, then `[u, u]` is the real number `Σ_i m_i |b_i|²`. Part of the zero-side host, on the ghost-parity
+route. -/
 theorem weakGhost_nonneg {u b c : ι → ℂ} (huc : u = b + c) (hb : Z.kappa b = b)
     (hcc : Z.krein c c = 0) (hbc : Z.krein b c = 0) :
     Z.krein u u = ((∑ i, Z.m i * Complex.normSq (b i) : ℝ) : ℂ) := by
@@ -228,11 +230,16 @@ theorem weakGhost_nonneg {u b c : ι → ℂ} (huc : u = b + c) (hb : Z.kappa b 
 
 end ZeroHost
 
-/-! ## The ζ instance of the zero-side coordinates -/
+/-! ## The zero-side coordinates of a window
+
+For `ζ`, a window's coordinate at a zero `ρ` is `coshPart g ρ + i · sinhPart g ρ`. The reflection `ρ ↦ 1 − ρ̄` fixes
+the first part and negates the second, so a window's vector is real for the host.
+-/
 
 open RH.EFBridge
 
-/-- Reflection in the critical line fixes `coshPart`. -/
+/-- Reflection in the critical line, `ρ ↦ 1 − ρ̄`, fixes `coshPart g ρ`. Part of the zero-side coordinates of a
+window, on the ghost-parity route. -/
 theorem coshPart_reflect (g : ℝ → ℝ) (ρ : ℂ) : coshPart g (1 - conj ρ) = coshPart g ρ := by
   unfold coshPart
   congr 1; funext t
@@ -240,7 +247,8 @@ theorem coshPart_reflect (g : ℝ → ℝ) (ρ : ℂ) : coshPart g (1 - conj ρ)
   have h2 : (1 - conj ρ).im = ρ.im := by simp
   rw [h1, h2, neg_mul, Real.cosh_neg]
 
-/-- Reflection in the critical line negates `sinhPart`. -/
+/-- Reflection in the critical line, `ρ ↦ 1 − ρ̄`, negates `sinhPart g ρ`. Part of the zero-side coordinates of a
+window, on the ghost-parity route. -/
 theorem sinhPart_reflect (g : ℝ → ℝ) (ρ : ℂ) : sinhPart g (1 - conj ρ) = -sinhPart g ρ := by
   unfold sinhPart
   rw [← MeasureTheory.integral_neg]
@@ -250,30 +258,37 @@ theorem sinhPart_reflect (g : ℝ → ℝ) (ρ : ℂ) : sinhPart g (1 - conj ρ)
   rw [h1, h2, neg_mul, Real.sinh_neg]
   ring
 
-/-- A window's coordinate at a zero: `coshPart g ρ + i · sinhPart g ρ`. -/
+/-- A window's coordinate at a zero `ρ`: `coshPart g ρ + i · sinhPart g ρ`. Part of the zero-side coordinates of a
+window, on the ghost-parity route. -/
 noncomputable def windowVector (g : ℝ → ℝ) (ρ : ℂ) : ℂ := (coshPart g ρ : ℂ) + (sinhPart g ρ : ℂ) * Complex.I
 
-/-- **A window's vector is real for the reflection:** its coordinate at `1 − ρ̄` is the conjugate of its coordinate
-at `ρ`. -/
+/-- A window's vector is real for the reflection: its coordinate at `1 − ρ̄` is the conjugate of its coordinate at
+`ρ`. Part of the zero-side coordinates of a window, on the ghost-parity route. -/
 theorem window_vector_reflect (g : ℝ → ℝ) (ρ : ℂ) : windowVector g (1 - conj ρ) = conj (windowVector g ρ) := by
   unfold windowVector
   rw [coshPart_reflect, sinhPart_reflect]
   simp only [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast; ring
 
-/-- **The zero's term is the coordinate's real square:** `Re (u_ρ²) = coshPart² − sinhPart²`, the payment of an
-off-line zero in the sealed `RH.EFBridge.offLineSum_eq`. The ghost coordinate is `sinhPart`. -/
+/-- The real part of the square of a window's coordinate at `ρ` is `coshPart g ρ ^ 2 − sinhPart g ρ ^ 2`, the term
+with which an off-line zero enters the Weil explicit formula; the ghost coordinate is `sinhPart`. Part of the
+zero-side coordinates of a window, on the ghost-parity route. -/
 theorem re_sq_window_vector (g : ℝ → ℝ) (ρ : ℂ) :
     (windowVector g ρ ^ 2).re = coshPart g ρ ^ 2 - sinhPart g ρ ^ 2 := by
   unfold windowVector
   simp [sq, Complex.mul_re]
 
-/-! ## The prime-side host: Poisson summation carries `𝓕` to the reflection -/
+/-! ## The prime-side host: Poisson summation carries `𝓕` to the reflection
+
+Schwartz functions on `ℝ`, with the Fourier transform as ghost parity. The theta map sends them to functions of the
+log coordinate, and Poisson summation turns the Fourier transform into the reflection `w ↦ −w`.
+-/
 
 open FourierTransform
 open scoped SchwartzMap
 
-/-- The Fourier transform of a dilate: `𝓕 (f(c ·)) ξ = c⁻¹ 𝓕 f (ξ / c)` for `c > 0`. -/
+/-- The Fourier transform of a dilate: for `c > 0`, `𝓕 (f (c ·)) ξ = c⁻¹ 𝓕 f (c⁻¹ ξ)`. Part of the prime-side host, on
+the ghost-parity route. -/
 theorem fourier_dilate (f : ℝ → ℂ) {c : ℝ} (hc : 0 < c) (ξ : ℝ) :
     𝓕 (fun t => f (c * t)) ξ = ((c⁻¹ : ℝ) : ℂ) * 𝓕 f (c⁻¹ * ξ) := by
   rw [Real.fourier_real_eq, Real.fourier_real_eq]
@@ -284,6 +299,8 @@ theorem fourier_dilate (f : ℝ → ℂ) {c : ℝ} (hc : 0 < c) (ξ : ℝ) :
     funext v; congr 2; field_simp
   rw [e, h, abs_of_pos (inv_pos.mpr hc), Complex.real_smul]
 
+/-- A dilate by `c > 0` keeps the decay at infinity: if `g = O(|x| ^ (−b))` there, so is `t ↦ g (c t)`. Part of the
+prime-side host, on the ghost-parity route. -/
 theorem isBigO_dilate {g : ℝ → ℂ} {c : ℝ} (hc : 0 < c) {b : ℝ}
     (hg : g =O[Filter.cocompact ℝ] fun x => |x| ^ (-b)) :
     (fun t => g (c * t)) =O[Filter.cocompact ℝ] fun x => |x| ^ (-b) := by
@@ -297,11 +314,13 @@ theorem isBigO_dilate {g : ℝ → ℂ} {c : ℝ} (hc : 0 < c) {b : ℝ}
     Real.norm_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _), abs_mul, abs_of_pos hc,
     Real.mul_rpow hc.le (abs_nonneg x)]
 
+/-- A Schwartz function is `O(|x| ^ (−2))` at infinity. Part of the prime-side host, on the ghost-parity route. -/
 theorem isBigO_rpow_neg_two (f : 𝓢(ℝ, ℂ)) :
     (f : ℝ → ℂ) =O[Filter.cocompact ℝ] fun x => |x| ^ (-(2 : ℝ)) := by
   simpa [Real.norm_eq_abs] using f.isBigO_cocompact_rpow (-2)
 
-/-- **Poisson summation for a dilate:** `Σ_n f(c n) = c⁻¹ Σ_n 𝓕f(n / c)` for a Schwartz function and `c > 0`. -/
+/-- Poisson summation for a dilate: for a Schwartz function `f` and `c > 0`,
+`Σ_{n ∈ ℤ} f(c n) = c⁻¹ Σ_{n ∈ ℤ} 𝓕f(n / c)`. Part of the prime-side host, on the ghost-parity route. -/
 theorem poisson_dilate (f : 𝓢(ℝ, ℂ)) {c : ℝ} (hc : 0 < c) :
     ∑' n : ℤ, f (c * n) = ((c⁻¹ : ℝ) : ℂ) * ∑' n : ℤ, 𝓕 (f : ℝ → ℂ) (c⁻¹ * n) := by
   have hcont : Continuous fun t : ℝ => f (c * t) := f.continuous.comp (continuous_const.mul continuous_id)
@@ -322,12 +341,14 @@ theorem poisson_dilate (f : 𝓢(ℝ, ℂ)) {c : ℝ} (hc : 0 < c) :
   rw [fourier_dilate f hc]
   simp
 
-/-- **The theta map** `theta f w = e^{w/2} Σ_{n ∈ ℤ} f(n e^w)`: a function on `ℝ` sent to a function of the log
-coordinate. The term `n = 0` is `e^{w/2} f(0)`, the photon. -/
+/-- The theta map `theta f w = e^{w/2} Σ_{n ∈ ℤ} f(n e^w)`, which sends a function on `ℝ` to a function of the log
+coordinate `w`. Its term `n = 0` is `e^{w/2} f(0)`, the photon. Part of the prime-side host, on the ghost-parity
+route. -/
 noncomputable def theta (f : ℝ → ℂ) (w : ℝ) : ℂ := (Real.exp (w / 2) : ℂ) * ∑' n : ℤ, f (n * Real.exp w)
 
-/-- **The reflection is manifest in the host:** `theta (𝓕 f) w = theta f (−w)`. The theta map carries the Fourier
-transform of the Schwartz space to the reflection `w ↦ −w` of the log line, on which the Weil form's windows live. -/
+/-- The reflection is manifest in the prime-side host: `theta (𝓕 f) w = theta f (−w)` for a Schwartz function `f`. The
+theta map carries the Fourier transform to the reflection `w ↦ −w` of the log line, on which the Weil form's windows
+live. Part of the prime-side host, on the ghost-parity route. -/
 theorem theta_fourier (f : 𝓢(ℝ, ℂ)) (w : ℝ) : theta (𝓕 (f : ℝ → ℂ)) w = theta f (-w) := by
   have hc : 0 < Real.exp (-w) := Real.exp_pos _
   have hP := poisson_dilate f hc
@@ -342,56 +363,68 @@ theorem theta_fourier (f : 𝓢(ℝ, ℂ)) (w : ℝ) : theta (𝓕 (f : ℝ → 
   rw [e1, ← mul_assoc, ← Complex.ofReal_mul, ← Real.exp_add]
   congr 3; ring
 
-/-- **On the theta image the Fourier transform is an involution:** `theta (𝓕 (𝓕 f)) = theta f`. -/
+/-- On the theta image the Fourier transform is an involution: `theta (𝓕 (𝓕 f)) w = theta f w`. Part of the prime-side
+host, on the ghost-parity route. -/
 theorem theta_fourier_fourier (f : 𝓢(ℝ, ℂ)) (w : ℝ) : theta (𝓕 (𝓕 (f : ℝ → ℂ))) w = theta f w := by
   have h := theta_fourier (𝓕 f) w
   rw [SchwartzMap.fourier_coe] at h
   rw [h, theta_fourier f (-w), neg_neg]
 
-/-- **κ-even host vectors give even functions of the log coordinate:** if `𝓕 f = f` then `theta f` is even. The
-windows of the Weil form (even) sit in the κ-even part of the host. -/
+/-- A Schwartz function fixed by the Fourier transform has an even theta image: if `𝓕 f = f`, then
+`theta f (−w) = theta f w`. The Weil form's windows are even, so they sit in this κ-even part. Part of the prime-side
+host, on the ghost-parity route. -/
 theorem theta_even_of_fourier_eq (f : 𝓢(ℝ, ℂ)) (hf : 𝓕 (f : ℝ → ℂ) = f) (w : ℝ) : theta f (-w) = theta f w := by
   rw [← theta_fourier f w, hf]
 
-/-- **κ-odd host vectors give odd functions of the log coordinate:** if `𝓕 f = −f` then `theta f` is odd. -/
+/-- A Schwartz function negated by the Fourier transform has an odd theta image: if `𝓕 f = −f`, then
+`theta f (−w) = −theta f w`. Part of the prime-side host, on the ghost-parity route. -/
 theorem theta_odd_of_fourier_eq_neg (f : 𝓢(ℝ, ℂ)) (hf : 𝓕 (f : ℝ → ℂ) = -(f : ℝ → ℂ)) (w : ℝ) :
     theta f (-w) = -theta f w := by
   rw [← theta_fourier f w, hf]
   unfold theta
   simp only [Pi.neg_apply, tsum_neg, mul_neg]
 
-/-! ## The host in the record's own pieces -/
+/-! ## The host and the Riemann hypothesis
+
+The ghost parity is the reflection `reflect s = 1 − s̄`, and the Riemann hypothesis is that it fixes every nontrivial
+zero. An off-line zero pays the hyperbolic form `qHyp`, the photon is the reflection pair `{0, 1}`, and Gupta–Bleuler
+physical positivity is the zero-side Krein square.
+-/
 
 open RH.Thesis RH.Thesis.Xi
 
-/-- The ghost parity is the record's reflection `RH.Thesis.Reflection.reflect`: it negates `sinhPart`. -/
+/-- The ghost parity is the reflection `reflect ρ = 1 − ρ̄`: it negates `sinhPart g ρ`. Part of the host read against
+the Riemann hypothesis, on the ghost-parity route. -/
 theorem sinhPart_reflect' (g : ℝ → ℝ) (ρ : ℂ) :
     sinhPart g (RH.Thesis.Reflection.reflect ρ) = -sinhPart g ρ := by
   unfold RH.Thesis.Reflection.reflect; exact sinhPart_reflect g ρ
 
-/-- The ghost parity is the record's reflection: a window's coordinate at `reflect ρ` is the conjugate of its
-coordinate at `ρ`. -/
+/-- The ghost parity is the reflection `reflect`: a window's coordinate at `reflect ρ` is the conjugate of its
+coordinate at `ρ`. Part of the host read against the Riemann hypothesis, on the ghost-parity route. -/
 theorem windowVector_reflect' (g : ℝ → ℝ) (ρ : ℂ) :
     windowVector g (RH.Thesis.Reflection.reflect ρ) = conj (windowVector g ρ) := by
   unfold RH.Thesis.Reflection.reflect; exact window_vector_reflect g ρ
 
-/-- **No ghost sector is RH:** Mathlib's `RiemannHypothesis` holds iff the ghost parity `reflect` fixes every
-nontrivial zero. From the sealed `rh_iff_reflect_fixed` and the hub. -/
+/-- Mathlib's `RiemannHypothesis` holds if and only if the reflection `reflect s = 1 − s̄` fixes every nontrivial zero
+`s`. This is the door of the ghost-parity route: the Riemann hypothesis as the absence of a ghost sector. -/
 theorem rh_iff_ghost_free :
     _root_.RiemannHypothesis ↔ ∀ s : ℂ, IsNontrivialZero s → RH.Thesis.Reflection.reflect s = s :=
   (RH.Hub.leaf_iff_mathlibRH.symm.trans RH.Hub.leaf_iff_thesisRH).trans RH.Thesis.Reflection.rh_iff_reflect_fixed
 
-/-- The record's hyperbolic form `qHyp` on a real pair: `qHyp (a, b) = a² − b²`. -/
+/-- The hyperbolic form `qHyp` on a real pair is `qHyp (a, b) = a ^ 2 − b ^ 2`. Part of the host read against the
+Riemann hypothesis, on the ghost-parity route. -/
 theorem qHyp_real (a b : ℝ) : RH.DoorCascade.qHyp ((a, b) : ℝ × ℝ) = a ^ 2 - b ^ 2 := by
   simp [RH.DoorCascade.qHyp, Real.norm_eq_abs, sq_abs]
 
-/-- **An off-line zero pays the record's hyperbolic form:** `coshPart² − sinhPart² = qHyp (coshPart, sinhPart)`. -/
+/-- An off-line zero pays the hyperbolic form:
+`coshPart g ρ ^ 2 − sinhPart g ρ ^ 2 = qHyp (coshPart g ρ, sinhPart g ρ)`. Part of the host read against the Riemann
+hypothesis, on the ghost-parity route. -/
 theorem payment_eq_qHyp (g : ℝ → ℝ) (ρ : ℂ) :
     coshPart g ρ ^ 2 - sinhPart g ρ ^ 2 = RH.DoorCascade.qHyp ((coshPart g ρ, sinhPart g ρ) : ℝ × ℝ) :=
   (qHyp_real _ _).symm
 
-/-- **The ghost coordinate vanishes where the helicity does:** if `RH.Helicity.helicity ρ = 0` (`ρ` on the line, or
-real) then `sinhPart g ρ = 0`. -/
+/-- The ghost coordinate vanishes where the helicity does: if `helicity ρ = 0` (`ρ` on the critical line, or real),
+then `sinhPart g ρ = 0`. Part of the host read against the Riemann hypothesis, on the ghost-parity route. -/
 theorem sinhPart_eq_zero_of_helicity (g : ℝ → ℝ) {ρ : ℂ} (h : RH.Helicity.helicity ρ = 0) :
     sinhPart g ρ = 0 := by
   unfold RH.Helicity.helicity at h
@@ -401,15 +434,18 @@ theorem sinhPart_eq_zero_of_helicity (g : ℝ → ℝ) {ρ : ℂ} (h : RH.Helici
     simp_rw [h', zero_mul, Real.sinh_zero, zero_mul, mul_zero, MeasureTheory.integral_zero]
   · simp [h]
 
-/-- The photon pair: `reflect 1 = 0`. -/
+/-- The photon pair: the reflection sends `1` to `0`. Part of the host read against the Riemann hypothesis, on the
+ghost-parity route. -/
 theorem reflect_one : RH.Thesis.Reflection.reflect 1 = 0 := by
   simp [RH.Thesis.Reflection.reflect]
 
-/-- The ghost coordinate at the photon vanishes: `sinhPart g 1 = 0`. -/
+/-- The ghost coordinate of a window at `1` vanishes: `sinhPart g 1 = 0`. Part of the host read against the Riemann
+hypothesis, on the ghost-parity route. -/
 theorem sinhPart_one (g : ℝ → ℝ) : sinhPart g 1 = 0 := by
   unfold sinhPart; simp
 
-/-- **A window's coordinate at the photon is its pole moment:** `coshPart g 1 = poleMoment g`. -/
+/-- A window's even coordinate at `1` is its pole moment: `coshPart g 1 = poleMoment g`. Part of the host read against
+the Riemann hypothesis, on the ghost-parity route. -/
 theorem coshPart_one {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : coshPart g 1 = poleMoment g := by
   have h1 : ∫ t, g t * Real.exp (t / 2) = ∫ t, g t * Real.exp (-t / 2) := by
     rw [← MeasureTheory.integral_neg_eq_self (fun t => g t * Real.exp (t / 2)) MeasureTheory.volume]
@@ -423,18 +459,21 @@ theorem coshPart_one {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : coshPart 
     (window_integrable_mul hg (by fun_prop)), h1]
   ring
 
-/-- A window's full coordinate at the photon is its pole moment. -/
+/-- A window's full coordinate at `1` is its pole moment: `windowVector g 1 = poleMoment g`. Part of the host read
+against the Riemann hypothesis, on the ghost-parity route. -/
 theorem windowVector_one {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : windowVector g 1 = (poleMoment g : ℂ) := by
   unfold windowVector; rw [coshPart_one hg, sinhPart_one]; simp
 
-/-- **The Gupta–Bleuler gauge condition is the photon coordinate's vanishing:** `poleMoment g = 0` iff the window's
-coordinate at the reflection pair `{0, 1}` is `0`. -/
+/-- The Gupta–Bleuler gauge condition is the vanishing of the photon coordinate: for a window `g`, `poleMoment g = 0`
+if and only if the window's coordinate at `1`, of the reflection pair `{0, 1}`, is `0`. Part of the host read against
+the Riemann hypothesis, on the ghost-parity route. -/
 theorem poleMoment_eq_zero_iff {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : poleMoment g = 0 ↔ windowVector g 1 = 0 := by
   rw [windowVector_one hg]; exact_mod_cast Iff.rfl
 
-/-- **Gupta–Bleuler physical positivity is the zero-side Krein square:** at a level `x > 1`,
-`RH.Paths.Krein.PhysicalPositive x` holds iff on every pole-free window the on-line squares plus the hyperbolic form
-`qHyp (coshPart, sinhPart)` at the off-line zeros (with multiplicities) is nonnegative. -/
+/-- Gupta–Bleuler physical positivity is the zero-side Krein square: at a level `x > 1`, `PhysicalPositive x` holds if
+and only if, for every window `g` at level `x` with `poleMoment g = 0`, the sum over the zeros on the critical line of
+`m_ρ · cosTransform g (Im ρ) ^ 2` plus the sum over the off-line zeros of `m_ρ · qHyp (coshPart g ρ, sinhPart g ρ)` is
+nonnegative. Part of the host read against the Riemann hypothesis, on the ghost-parity route. -/
 theorem physicalPositive_iff_zeroSide {x : ℝ} (hx : 1 < x) :
     RH.Paths.Krein.PhysicalPositive x ↔ ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
       0 ≤ (∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) * cosTransform g u.val.im ^ 2)

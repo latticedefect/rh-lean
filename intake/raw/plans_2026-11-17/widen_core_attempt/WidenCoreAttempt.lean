@@ -4,22 +4,37 @@ import Theorems.Thm_RH_ConnectLeeYang_widen_core_iff_riemannHypothesis
 import Theorems.Thm_RH_LevelThree_Band_Wire_riemannHypothesis_of_pfLevel_ge_four
 import Theorems.Thm_RH_LevelThree_Band_Wire_pfLevel_of_le_seven_halves
 
+/-!
+# The widening step from photon-free positivity at arbitrarily large levels
+
+`PFCofinal` says that photon-free positivity `PFLevel n` holds at arbitrarily large integer levels `n`. Since
+positivity passes down from a higher level to a lower one, it then holds at every integer level `n ≥ 2`
+(`pfLevel_of_cofinal`), and the widening step follows at every integer level `n ≥ 3`: every window `g` at level
+`n + 1` with pole moment zero has `weilForm n g ≥ 0` (`widen_core_ge_three_of_cofinal`). The Riemann hypothesis gives
+photon-free positivity at every integer level `m ≥ 3` (`pfLevel_of_rh`), so `PFCofinal` is equivalent to the Riemann
+hypothesis (`cofinal_iff_riemannHypothesis`), and the widening step at every level `n ≥ 3` gives `PFCofinal` back
+(`cofinal_of_target`).
+-/
+
 namespace RH.WidenCoreAttempt
 
 open RH.Thesis RH.Thesis.Transfer
 
-/-- Photon-free positivity at arbitrarily large integer levels. -/
+/-- `PFCofinal` says that for every `N` there is an integer level `n ≥ N` at which photon-free positivity `PFLevel n`
+holds. It is the input of the widening-step route. -/
 def PFCofinal : Prop := ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ PFLevel (n : ℝ)
 
-/-- `PFCofinal` gives photon-free positivity at every integer level `n ≥ 2`, by `pfLevel_mono`. -/
+/-- If `PFCofinal` holds, then photon-free positivity `PFLevel n` holds at every integer level `n ≥ 2`, because
+positivity at a higher level gives it at every lower level above `1`. Part of the widening-step route. -/
 theorem pfLevel_of_cofinal (hX : PFCofinal) :
     ∀ n : ℕ, 2 ≤ n → PFLevel (n : ℝ) := by
   intro n hn
   obtain ⟨m, hm, hP⟩ := hX n
   exact pfLevel_mono (by exact_mod_cast (show 1 < n by omega)) (by exact_mod_cast hm) hP
 
-/-- The door: `PFCofinal` gives the exact statement of `widen_core_ge_three`
-(its hypothesis `PFLevel n` is not used). -/
+/-- If `PFCofinal` holds, then for every integer `n ≥ 3` with `PFLevel n` (a hypothesis the proof does not use),
+every window `g` at level `n + 1` with `poleMoment g = 0` has `0 ≤ weilForm n g`. This is the door of the
+widening-step route: its conclusion is the widening step `widen_core_ge_three`. -/
 theorem widen_core_ge_three_of_cofinal (hX : PFCofinal) (n : ℕ) (hn : 3 ≤ n)
     (_h : PFLevel (n : ℝ)) :
     ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g := by
@@ -28,8 +43,9 @@ theorem widen_core_ge_three_of_cofinal (hX : PFCofinal) (n : ℕ) (hn : 3 ≤ n)
     simpa using this
   exact (RH.Stitch.TransferStep.widen_core_iff (by omega : 2 ≤ n)).mpr hP
 
-/-- From RH, photon-free positivity at every integer level `m ≥ 3`
-(base: the sealed level `≤ 7/2`; step: the sealed widening step from RH). -/
+/-- The Riemann hypothesis gives photon-free positivity `PFLevel m` at every integer level `m ≥ 3`, by induction on
+`m`: the base is positivity at levels up to `7/2`, and each step is the widening step, which the Riemann hypothesis
+gives. On the widening-step route it is the converse of `pfLevel_of_cofinal`. -/
 theorem pfLevel_of_rh (hRH : _root_.RiemannHypothesis) :
     ∀ m : ℕ, 3 ≤ m → PFLevel (m : ℝ) := by
   have hstep := RH.ConnectLeeYang.widen_core_iff_riemannHypothesis.mpr hRH
@@ -40,7 +56,8 @@ theorem pfLevel_of_rh (hRH : _root_.RiemannHypothesis) :
     have := (RH.Stitch.TransferStep.widen_core_iff (by omega : 2 ≤ k)).mp (hstep k (by omega) ih)
     simpa using this
 
-/-- The check that `PFCofinal` is RH in disguise: both directions from sealed statements. -/
+/-- `PFCofinal` holds if and only if the Riemann hypothesis holds. On the widening-step route it shows that the
+route's input is the Riemann hypothesis itself. -/
 theorem cofinal_iff_riemannHypothesis : PFCofinal ↔ _root_.RiemannHypothesis := by
   constructor
   · intro hX
@@ -49,8 +66,9 @@ theorem cofinal_iff_riemannHypothesis : PFCofinal ↔ _root_.RiemannHypothesis :
   · intro hRH N
     exact ⟨N + 3, by omega, pfLevel_of_rh hRH (N + 3) (by omega)⟩
 
-/-- The target itself is RH-strength: it gives `PFCofinal` (with the sealed `widen_core_two`
-handled inside `riemannHypothesis_of_widen_core`). -/
+/-- If the widening step holds at every integer level `n ≥ 3`, that is every window `g` at level `n + 1` with
+`poleMoment g = 0` has `0 ≤ weilForm n g` whenever `PFLevel n` holds, then `PFCofinal` holds. On the widening-step
+route it shows that the widening step is as strong as the route's input. -/
 theorem cofinal_of_target
     (hT : ∀ n : ℕ, 3 ≤ n → PFLevel (n : ℝ) →
       ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) :

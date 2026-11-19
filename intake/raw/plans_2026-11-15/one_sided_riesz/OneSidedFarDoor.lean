@@ -1,10 +1,18 @@
--- rh-lean's own (2026-11-15; Tom: "Yes, write it"). The one-sided far-range door as one theorem: the weakest form of
--- Levinson's cross term that gives RH on this route. Hypothesis: for every nonnegative piece `φ` of length `a ≤ 1/8`,
--- one sign of the pairing of `φ` with its translate far to the right, `weilSB φ (shift (log x + a + 1/8) φ)`, is bounded
--- by `C x^e` for large `x`, for every `e > 0`. No positivity of the form, no level, no overlap of the two copies, and
--- the bound may grow. `dilMult_self_ne_zero` is the multiplier's non-vanishing for a nonnegative piece paired with
--- itself, stated once. Compile against `.lake/intake_build`. Intake only: not built, not in the DAG.
 import MultiplierCover
+
+/-!
+# The one-sided far-range door
+
+One sign of Levinson's cross term between a nonnegative piece and its translate far to the right gives the Riemann
+hypothesis. Fix a sign `σ = ±1`. The hypothesis asks that for every nonnegative piece `φ` on `[0, a]` with
+`0 < a ≤ 1/8` and every `e > 0`, `σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for all large `x`. It asks for no
+positivity of the Weil form, no level and no overlap of the two copies, and the bound may grow like `x^e`.
+
+* `dilMult_self_ne_zero`: the multiplier of a nonnegative piece paired with itself does not vanish at `s ≠ 0` when
+  `a · |Im s| ≤ 1`.
+* `zeta_ne_zero_of_oneSided_far_self`: one sign at one exponent `e` gives `ζ(s) ≠ 0` on `Re s > ½ + e`.
+* `riemannHypothesis_of_oneSided_far`: one sign at every exponent `e > 0` gives the Riemann hypothesis.
+-/
 
 set_option autoImplicit false
 noncomputable section
@@ -14,9 +22,10 @@ namespace RH.OneSided
 open MeasureTheory Set Filter Topology
 open RH.CrossPairing RH.LevinsonStep
 
-/-- **The multiplier of a nonnegative piece paired with itself does not vanish** at `s ≠ 0`, when the piece on `[0, a]`
-is short against `1/|Im s|` (`a · |Im s| ≤ 1`).
-Proof path: the multiplier hypothesis of the far-pairing door, discharged for the pairs the one-sided door uses. -/
+/-- Let `φ` be a nonnegative piece on `[0, a]`, not identically zero, let `δ > 0`, and let `s ≠ 0` with
+`a · |Im s| ≤ 1`. Then the multiplier `dilMult` of the weight `kap` built from the cross-correlations of `φ` with
+itself and with its derivative, at `a + δ` and `exp (2a + 2δ)`, does not vanish at `s`. On the one-sided route it
+supplies the multiplier hypothesis of the far-pairing door for a piece paired with its own translate. -/
 theorem dilMult_self_ne_zero {a δ : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) (hδ : 0 < δ)
     (hnn : ∀ w, 0 ≤ φ w) {w₀ : ℝ} (h0 : φ w₀ ≠ 0) {s : ℂ} (hs0 : s ≠ 0) (hz : a * |s.im| ≤ 1) :
     dilMult (kap (crossCorr φ φ) (crossCorr φ (deriv φ)) (a + δ)) (Real.exp (a + a + 2 * δ)) s ≠ 0 := by
@@ -39,11 +48,10 @@ theorem dilMult_self_ne_zero {a δ : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a �
   · exact crossCorr_zero_right hφ hφ h
   · exact crossCorr_zero_left hφ hφ (by linarith)
 
-/-- **One sign of the far pairing at one exponent gives a zero-free half-plane.** If for one sign `σ = ±1` and one
-`e > 0`, for every nonnegative piece `φ` on `[0, a]` with `a ≤ 1/8`, the pairing of `φ` with its translate satisfies
-`σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for all large `x`, then `ζ(s) ≠ 0` on `Re s > ½ + e`.
-Proof path: the far-pairing door with its multiplier hypothesis discharged; Levinson's cross term between copies that
-do not overlap, one sign, with growth allowed. -/
+/-- Fix a sign `σ = ±1` and an exponent `e > 0`. Suppose that for every nonnegative piece `φ` on `[0, a]` with
+`0 < a ≤ 1/8` there are `C` and `X0` with `σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for every `x ≥ X0`.
+Then `ζ(s) ≠ 0` whenever `Re s > ½ + e`. On the one-sided route it is the far-pairing door applied to a piece and its
+own translate, with Levinson's cross term bounded on one side only. -/
 theorem zeta_ne_zero_of_oneSided_far_self (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (e : ℝ) (he : 0 < e)
     (H : ∀ a : ℝ, 0 < a → a ≤ 1 / 8 → ∀ φ : ℝ → ℝ, IsBump 0 a φ → (∀ w, 0 ≤ φ w) →
       ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * weilSB φ (shift (Real.log x + (a + 1 / 8)) φ) ≤ C * x ^ e)
@@ -75,10 +83,10 @@ theorem zeta_ne_zero_of_oneSided_far_self (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) 
     (H a ha ha8 φ hφ hnn) s hs
     (dilMult_self_ne_zero hφ ha (by norm_num : (0 : ℝ) < 1 / 8) hnn hmid0 hs0 haim)
 
-/-- **The one-sided far-range door.** If for one sign `σ = ±1`, for every nonnegative piece `φ` on `[0, a]` with
-`a ≤ 1/8` and every `e > 0`, `σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for all large `x`, then RH.
-Proof path: what the route needs of Levinson's cross term: copies that do not overlap, one sign, growth `x^e` allowed;
-stationary positivity at every length gives it with a constant. -/
+/-- Fix a sign `σ = ±1`. Suppose that for every nonnegative piece `φ` on `[0, a]` with `0 < a ≤ 1/8` and every
+`e > 0` there are `C` and `X0` with `σ · weilSB φ (shift (log x + a + 1/8) φ) ≤ C x^e` for every `x ≥ X0`. Then the
+Riemann hypothesis holds. This is the door of the one-sided route: one sign of Levinson's cross term between two
+copies that do not overlap, with growth `x^e` allowed. -/
 theorem riemannHypothesis_of_oneSided_far (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (H : ∀ a : ℝ, 0 < a → a ≤ 1 / 8 → ∀ φ : ℝ → ℝ, IsBump 0 a φ → (∀ w, 0 ≤ φ w) → ∀ e : ℝ, 0 < e →
       ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → σ * weilSB φ (shift (Real.log x + (a + 1 / 8)) φ) ≤ C * x ^ e) :
