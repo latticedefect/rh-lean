@@ -292,7 +292,7 @@ function renderCodes(){ let bi = 0; CODES.forEach((x, i) => { if (Math.abs(x.D -
   $('bits-cap').textContent = `the generator matrix of ${x.name} (${x.k} × ${n}), nearest to D = ${dLabel(DV)}`; }
 
 // ---------------------------------------------------------------- the jitterbug
-let JU = 0, JROT = 0.6, JRUN = 0;
+let JU = 0, JROT = 0.6, JRUN = 0, JTILT = 0.45, JDRAG = null;
 const jx = $('jx'); jx.addEventListener('input', () => { JU = +jx.value; renderJit(); });
 $('jico').addEventListener('click', () => { JU = 1 - 1 / Math.SQRT2; jx.value = JU; renderJit(); });
 $('jplay').addEventListener('click', () => { if (JRUN){ cancelAnimationFrame(JRUN); JRUN = 0; $('jplay').textContent = 'Jitter'; return; } $('jplay').textContent = 'Stop'; const t0 = performance.now();
@@ -352,7 +352,12 @@ let JLAST = null, JM111 = true, JM100 = false;
 const GAUGE = ['#e0453a', '#2f9e44', '#3b6fe0'];   // the plane a point lies in: yz, zx, xy (icoPoints pushes them in that order)
 $('jm111').addEventListener('click', () => { JM111 = !JM111; $('jm111').classList.toggle('on', JM111); renderJit(); });
 $('jm100').addEventListener('click', () => { JM100 = !JM100; $('jm100').classList.toggle('on', JM100); renderJit(); });
-let JEDGE = true, JTRACE = false, JTR = null;
+let JEDGE = true, JTRACE = false, JTR = null, JSHEET = false;
+$('jsheet').addEventListener('click', () => { JSHEET = !JSHEET; $('jsheet').classList.toggle('on', JSHEET); renderJit(); });
+{ const cv = $('c-jit'); cv.style.cursor = 'grab'; cv.style.touchAction = 'none';   // drag to turn the picture in 3D
+  cv.addEventListener('pointerdown', e => { JDRAG = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => { if (!JDRAG) return; JROT += (e.clientX - JDRAG[0]) * 0.01; JTILT = Math.max(-1.55, Math.min(1.55, JTILT + (e.clientY - JDRAG[1]) * 0.01)); JDRAG = [e.clientX, e.clientY]; renderJit(); });
+  const up = () => { JDRAG = null; cv.style.cursor = 'grab'; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
 $('jedge').addEventListener('click', () => { JEDGE = !JEDGE; $('jedge').classList.toggle('on', JEDGE); renderJit(); });
 $('jtrace').addEventListener('click', () => { JTRACE = !JTRACE; $('jtrace').classList.toggle('on', JTRACE); renderJit(); });
 // the trace: the 12 corners (corner c of each odd triangle e; at twist 0 to 1 the formula, from 1 to 3 the shut-joint path, from 3 to 6 the
@@ -376,7 +381,7 @@ function renderJit(){
   const x = 1 - JU, y = (x + Math.sqrt(4 - 3 * x * x)) / 2, P = icoPoints(x, y), A = adjOf(P, 2), deg = A[0].reduce((s, v) => s + v, 0);
   const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
   g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
-  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
+  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(JTILT), sb = Math.sin(JTILT);
   const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
   const Q = P.map(pr);
   drawTrace(g, pr, -1);
@@ -386,6 +391,20 @@ function renderJit(){
   if (JM111){ // the 8 rigid triangles, one in each {111} plane: (0, e2 x, e3 y), (e1 y, 0, e3 x), (e1 x, e2 y, 0)
     [-1, 1].forEach(e1 => [-1, 1].forEach(e2 => [-1, 1].forEach(e3 => { const T = [[0, e2 * x, e3 * y], [e1 * y, 0, e3 * x], [e1 * x, e2 * y, 0]].map(pr);
       const depth = (T[0][2] + T[1][2] + T[2][2]) / 3; poly(T, cssv('--ink'), 0.06 + 0.1 * (depth + 1.2) / 2.4); }))); }
+  let sheetFact = '';
+  if (JSHEET){ // the other root of x² − xy + y² = 1 over this x, y₋ = x − y (the swap of sheet_swap.py), gold and dashed
+    const y2 = x - y, P2 = icoPoints(x, y2), Q2 = P2.map(pr), gold = cssv('--live');
+    if (JM100) [0, 1, 2].forEach(c => { const idx = [0, 1, 2, 3].map(q => 3 * q + c), ord = [idx[0], idx[1], idx[3], idx[2]]; g.setLineDash([4, 3]); g.strokeStyle = GAUGE[c]; g.lineWidth = 1.2; g.globalAlpha = 0.8;
+      g.beginPath(); ord.forEach((i, k) => k ? g.lineTo(Q2[i][0], Q2[i][1]) : g.moveTo(Q2[i][0], Q2[i][1])); g.closePath(); g.stroke(); g.globalAlpha = 1; g.setLineDash([]); });
+    [-1, 1].forEach(e1 => [-1, 1].forEach(e2 => [-1, 1].forEach(e3 => { const T = [[0, e2 * x, e3 * y2], [e1 * y2, 0, e3 * x], [e1 * x, e2 * y2, 0]].map(pr);
+      g.globalAlpha = 0.08; g.fillStyle = gold; g.beginPath(); T.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill();
+      if (JEDGE){ g.globalAlpha = 0.85; g.strokeStyle = gold; g.lineWidth = 1.2; g.setLineDash([5, 3]); g.stroke(); g.setLineDash([]); } g.globalAlpha = 1; })));
+    Q2.forEach((q, i) => { g.strokeStyle = GAUGE[i % 3]; g.lineWidth = 1.6; g.beginPath(); g.arc(q[0], q[1], 4.5, 0, 2 * Math.PI); g.stroke(); });
+    const dist = (i, j) => Math.hypot(...P2[i].map((v, k) => v - P2[j][k])), ds = [];
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (dist(i, j) > 1e-9) ds.push(dist(i, j));
+    const d1 = Math.min(...ds), As = Array.from({length: 12}, (_, i) => Array.from({length: 12}, (_, j) => i !== j && Math.abs(dist(i, j) - Math.SQRT2) < 2e-3 ? 1 : 0));
+    const dg = As.map(r => r.reduce((s, v) => s + v, 0)), weS = enumerate(genIB(As)), dS = weS.findIndex((v, i) => i > 0 && v > 0), golS = weS.join() === GOLAY_WE.join(), ratio = Math.SQRT2 / d1;
+    sheetFact = `<span>drawn: the other sheet</span><b>gold and dashed, at y₋ = ${y2.toFixed(4)}: 12 points at radius ${Math.hypot(x, y2).toFixed(4)} (this sheet ${Math.hypot(x, y).toFixed(4)}). Its nearest pair is ${d1.toFixed(4)} apart and its rigid triangles have sides √2 = ${ratio.toFixed(4)} × that${Math.abs(ratio - PHI) < 2e-3 ? ' = φ: they join second neighbours, faces of the great icosahedron' : Math.abs(ratio - 1) < 1e-6 ? ': they join nearest neighbours' : ''}. Its strut graph (pairs √2 apart, to 2·10⁻³ as the page reads the icosahedron) is ${Math.min(...dg) === Math.max(...dg) ? dg[0] + '-regular' : 'irregular, degrees ' + Math.min(...dg) + ' to ' + Math.max(...dg)}, and [I | J − A] built from it is [24, 12, ${dS}]: ${golS ? 'the Golay code' : 'not the Golay code'}.</b>`; }
   if (JEDGE) for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (A[i][j]){ const d = P[i].reduce((s, v, k) => s + (v - P[j][k]) ** 2, 0), strut = Math.abs(d - 2) < 1e-6;
     g.strokeStyle = strut ? cssv('--ink') : cssv('--accent'); g.lineWidth = strut ? 1.4 : 2.2; g.globalAlpha = 0.45 + 0.4 * ((Q[i][2] + Q[j][2]) / 4 + 0.5); g.beginPath(); g.moveTo(Q[i][0], Q[i][1]); g.lineTo(Q[j][0], Q[j][1]); g.stroke(); }
   g.globalAlpha = 1; Q.forEach((q, i) => { g.fillStyle = GAUGE[i % 3]; g.beginPath(); g.arc(q[0], q[1], 5, 0, 2 * Math.PI); g.fill(); });
@@ -400,14 +419,14 @@ function renderJit(){
     <span>is it the Golay code?</span><b class="${JLAST.golay ? 'okc' : 'warn'}">${JLAST.golay ? 'yes' : 'no'}</b>${JLAST.ev ? `<span>eigenvalues of B = J − A</span><b style="font-size:11.5px">${JLAST.ev}</b>` : ''}</div>
     <div class="kv" style="margin-top:6px"><span>{111} planes</span><b>each rigid triangle is fixed by the cyclic shift of coordinates, so it stays in a {111} plane, at distance (x + y)/√3 = ${((x + y) / Math.sqrt(3)).toFixed(4)} from the centre (2/√3 at the cuboctahedron, 1/√3 at the octahedron, whose faces they become)</b>
       <span>{100} planes</span><b>each colour’s 4 points span a 2x × 2y rectangle in a coordinate plane; side ratio y/x = ${x > 1e-6 ? (y / x).toFixed(4) : '∞'}${atIco ? ', golden: the three golden rectangles of the icosahedron' : ''}</b>
-      <span>the other sheet</span><b>x² − xy + y² = 1 is the Eisenstein norm (RH.Lattice.ThermoPacking.enorm; its integer points are the 6 units, Thermo47.eunits_card: the cuboctahedron (1, 1) and the octahedron (0, 1) are two). Over this x its other root is y₋ = x − y = ${(x - y).toFixed(4)}. The swap (x, y) ↦ (x, x − y) keeps the norm and moves the 4 corners (0, ±x, ±y) to (0, ±x, ±(x − y)): the rectangle 2x × 2y becomes 2x × ${(2 * Math.abs(x - y)).toFixed(4)}${x > 1e-6 ? `, side ratio ${(Math.abs(x - y) / x).toFixed(4)}` : ''}.${atIco ? ' Here the two roots are φ/√2 and φ′/√2, so the swap is √5 ↦ −√5, the sigma of RH.SheetSwap (up to sign they are the roots of X·X = 1 − X, sheetPair). The golden rectangle turns from tall to wide, and on the other sheet the 8 rigid triangles are faces of the great icosahedron.' : ''} The two roots meet only at x = 2/√3, beyond the cuboctahedron (quick test sheet_swap.py).</b></div>
+      <span>the other sheet</span><b>x² − xy + y² = 1 is the Eisenstein norm (RH.Lattice.ThermoPacking.enorm; its integer points are the 6 units, Thermo47.eunits_card: the cuboctahedron (1, 1) and the octahedron (0, 1) are two). Over this x its other root is y₋ = x − y = ${(x - y).toFixed(4)}. The swap (x, y) ↦ (x, x − y) keeps the norm and moves the 4 corners (0, ±x, ±y) to (0, ±x, ±(x − y)): the rectangle 2x × 2y becomes 2x × ${(2 * Math.abs(x - y)).toFixed(4)}${x > 1e-6 ? `, side ratio ${(Math.abs(x - y) / x).toFixed(4)}` : ''}.${atIco ? ' Here the two roots are φ/√2 and φ′/√2, so the swap is √5 ↦ −√5, the sigma of RH.SheetSwap (up to sign they are the roots of X·X = 1 − X, sheetPair). The golden rectangle turns from tall to wide, and on the other sheet the 8 rigid triangles are faces of the great icosahedron.' : ''} The two roots meet only at x = 2/√3, beyond the cuboctahedron (quick test sheet_swap.py).</b>${sheetFact}</div>
     <p class="note">B has 144 entries, and its row weight and top eigenvalue (on the all-ones vector) are both ${deg === 5 ? 7 : 12 - deg}. You read 144 − 7 = 137 as the count of coupling modes, the electromagnetic coupling. No Lean statement or receipt in the record ties this count to α. The page shows the count only.</p>`;
 }
 const GOLAY_WE = enumerate(GOLAY);
 function renderJitLate(){
   const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
   g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
-  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
+  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(JTILT), sb = Math.sin(JTILT);
   const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
   drawTrace(g, pr, -1);
   const L = lateTriangles(JU), tris = L.tris.map(t => ({...t, Q: t.T.map(pr)})).sort((a, b) => (a.Q[0][2] + a.Q[1][2] + a.Q[2][2]) - (b.Q[0][2] + b.Q[1][2] + b.Q[2][2]));
@@ -430,7 +449,7 @@ function renderJitLate(){
     <span>stage 2 path</span><b>${esc(FOLD.s2.result)}; ${FOLD.s2.kept} of ${FOLD.s2.computed} keyframes kept; joint residual after each step ≤ ${FOLD.s2.residual.toExponential(1)}</b>
     <span>{111} planes</span><b>the tetrahedron’s 4 faces lie in {111} planes; the final triangle is its bottom face</b>
     <span>{100} corners</span><b>each colour’s 4 points (corner c of the 4 odd triangles, each a shut joint) spanned a flat 2x × 2y rectangle up to twist 1. Here they are ${Math.max(...skew) < 1e-9 ? 'flat' : 'out of a plane'}: the 4th lies ${skew.map(v => v.toFixed(4)).join(', ')} from the plane of the other 3 (red, green, blue); their widest spans are ${span.map(v => v.toFixed(4)).join(', ')}. At the tetrahedron every colour’s 4 points are its 4 vertices; at the stack each colour’s 4 meet in one corner.</b>
-    <span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>`;
+    <span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>${JSHEET ? '<p class="note">Other sheet: drawn for twist 0 to 1, where the corners lie on the curve x² − xy + y² = 1.</p>' : ''}`;
 }
 
 // ---------------------------------------------------------------- twist 3 to 6: the walk's Ricci flow, then the swap
@@ -453,20 +472,28 @@ function flowState(u){
   const base = v3.sub(G, v3.mul(v, fh / 3));
   return {L, G, t, fh, fb, stage, nrm: v3.cross(v3.sub(A, C), v3.sub(B, C)), P: [v3.add(base, v3.mul(a, fb)), v3.add(G, v3.mul(v, 2 * fh / 3)), v3.sub(base, v3.mul(a, fb))]}; }
 // the Fano plane on the triangle: corners 100, 010, 001, midpoints 110, 011, 101, centroid 111; 3 sides, 3 medians and the inscribed ellipse
-const FANO_PTS = ['100', '010', '001', '110', '011', '101', '111'], FANO_LINES = [[0, 3, 1], [1, 4, 2], [0, 5, 2], [0, 4, 6], [1, 5, 6], [2, 3, 6], [3, 4, 5]];
+const FANO_PTS = ['100', '010', '001', '110', '011', '101', '111'];   // corners; a midpoint is the sum of its corners, the centroid of all three
 const popc = x => { let c = 0; while (x){ x &= x - 1; c++; } return c; };
-const FANO = (() => { const lab = FANO_PTS.map(b => parseInt(b, 2)), xor = FANO_LINES.filter(l => (lab[l[0]] ^ lab[l[1]] ^ lab[l[2]]) === 0).length, basis = [];
-  FANO_LINES.map(l => l.reduce((w, i) => w | (1 << i), 0)).forEach(w => { let x = w; basis.forEach(b => { x = Math.min(x, x ^ b); }); if (x){ basis.push(x); basis.sort((p, q) => q - p); } });
+function fanoGeom(pts, G, e1, e2){ // the incidence read off the coordinates: collinear triples, and the points on the inscribed ellipse
+  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2], sc = Math.max(1e-12, ...pts.map(p => Math.hypot(...v3.sub(p, G)))), tri = [];
+  for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) for (let c = b + 1; c < 7; c++) tri.push([a, b, c]);
+  const col = tri.filter(([a, b, c]) => Math.hypot(...v3.cross(v3.sub(pts[b], pts[a]), v3.sub(pts[c], pts[a]))) < 1e-9 * sc * sc + 1e-15);
+  const g11 = dot(e1, e1), g12 = dot(e1, e2), g22 = dot(e2, e2), det = g11 * g22 - g12 * g12;
+  const conic = det > 1e-12 * sc ** 4 ? pts.map((p, i) => { const d = v3.sub(p, G), b1 = dot(d, e1), b2 = dot(d, e2), al = (g22 * b1 - g12 * b2) / det, be = (g11 * b2 - g12 * b1) / det;
+    return Math.hypot(...v3.sub(d, v3.add(v3.mul(e1, al), v3.mul(e2, be)))) < 1e-9 * sc && Math.abs(al * al + be * be - 1) < 1e-9 ? i : -1; }).filter(i => i >= 0) : [];
+  const lines = col.concat(conic.length === 3 ? [conic] : []), lab = FANO_PTS.map(b => parseInt(b, 2));
+  const pairsOk = [...Array(7).keys()].every(a => [...Array(7).keys()].every(b => a === b || lines.filter(l => l.includes(a) && l.includes(b)).length === 1));
+  const xor = lines.filter(l => (lab[l[0]] ^ lab[l[1]] ^ lab[l[2]]) === 0).length, basis = [];
+  lines.map(l => l.reduce((w, i) => w | (1 << i), 0)).forEach(w => { let x = w; basis.forEach(b => { x = Math.min(x, x ^ b); }); if (x){ basis.push(x); basis.sort((p, q) => q - p); } });
   const we = new Array(8).fill(0), we8 = new Array(9).fill(0);
   for (let m = 0; m < (1 << basis.length); m++){ let c = 0; basis.forEach((b, i) => { if (m >> i & 1) c ^= b; }); const w = popc(c); we[w]++; we8[w + (w & 1)]++; }
-  const rm13 = enumerate(CODES[2].c); return {xor, k: basis.length, we, we8, rm: we8.join() === rm13.join()}; })();
+  return {nCol: col.length, conic: conic.length, lines: lines.length, pairsOk, xor, k: basis.length, we, we8, rm: we8.join() === enumerate(CODES[2].c).join(), flat: col.length !== 6 || conic.length !== 3}; }
 function walkAngles(n){ const l = Math.hypot(...n); return [0, 1, 2].map(c => Math.acos(Math.abs(n[c]) / l)); }
-function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle: base along x, apex up
-  const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2 + 22, S = 140;
+function renderJitFlow(){ // in the same 3D view as twist 0 to 3, so the triangle carries on from where the stack left it
+  const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
   g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
-  const [A0, B0, C0] = stackTri(), G0 = [0, 1, 2].map(i => (A0[i] + B0[i] + C0[i]) / 3), unit = w => v3.mul(w, 1 / Math.hypot(...w)), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-  const ex = unit(v3.sub(A0, C0)), ey = unit(v3.sub(B0, v3.mul(v3.add(A0, C0), 0.5)));
-  const pr = p => { const d = v3.sub(p, G0); return [cx + S * dot(d, ex), cy - S * dot(d, ey), 0]; };
+  const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(JTILT), sb = Math.sin(JTILT);
+  const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
   drawTrace(g, pr, 3);
   const F = flowState(JU), L = F.L, [P0, P1, P2] = F.P, G = F.G, mid = (p, q) => v3.mul(v3.add(p, q), 0.5);
   const pts = [P0, P1, P2, mid(P0, P1), mid(P1, P2), mid(P0, P2), G], Q = pts.map(pr);
@@ -474,6 +501,7 @@ function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle
   // the hole: the Steiner inellipse G + cos θ (apex − G)/2 + sin θ (P0 − P2)/(2√3), through the three midpoints, the incircle when the
   // triangle is equilateral, Fano's seventh line; inside it the inner horizon at r₋/r₊ of its size
   const e1 = v3.mul(v3.sub(P1, G), 0.5), e2 = v3.mul(v3.sub(P0, P2), 1 / (2 * Math.sqrt(3)));
+  const FG = fanoGeom(pts, G, e1, e2);
   const ring = k => Array.from({length: 97}, (_, i) => { const th = 2 * Math.PI * i / 96; return pr(v3.add(G, v3.add(v3.mul(e1, k * Math.cos(th)), v3.mul(e2, k * Math.sin(th))))); });
   const path = (P, close) => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); if (close) g.closePath(); };
   const outer = ring(1); g.fillStyle = '#05060a'; path(outer, true); g.fill();
@@ -498,7 +526,7 @@ function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle
     <span>flow time, amplitudes</span><b>t = ${tt}; apex ${F.fh.toFixed(4)}, base ${F.fb.toFixed(4)}</b>
     <span>rate at this level</span><b class="${L.lam1 >= RIC.gap ? 'okc' : 'warn'}">λ₁ = ${L.lam1} ${L.lam1 >= RIC.gap ? '≥' : '<'} 3 − 2√2 = ${RIC.gap.toFixed(6)}; ${RIC.N} steps at dt = 1/18 end ${L.dist.toExponential(2)} from c·photon, bound ${L.bound.toExponential(2)}</b>
     <span>the fold read on the corners</span><b>D = ${Dk.toFixed(4)}: r₊ = ${rp.toFixed(4)}, r₋ = ${rm.toFixed(4)}, M = D/4 = ${M.toFixed(4)}, r₋/r₊ = ${(rm / rp).toFixed(4)}${F.stage === 5 ? '; the spinAxis corner now sits where ½ was' : ''}</b>
-    <span>Fano plane over F₂</span><b class="${FANO.xor === 7 && FANO.k === 4 && FANO.rm ? 'okc' : 'warn'}">${FANO.xor} of 7 lines add to 0; the 7 lines span [7, ${FANO.k}, 3] with weights ${esc(weStr(FANO.we))}; with a parity bit ${esc(weStr(FANO.we8))}, ${FANO.rm ? 'equal to' : 'not'} RM(1, 3) at D = 8</b>
+    <span>Fano plane, read off the coordinates</span><b class="${!FG.flat && FG.pairsOk && FG.xor === 7 && FG.k === 4 && FG.rm ? 'okc' : 'warn'}">${FG.flat ? `the triangle is flat here: ${FG.nCol} of the 35 triples of the 7 points are collinear${FG.conic === 3 ? '' : ' and the inscribed ellipse has closed up'}, so the coordinates no longer pick out 7 lines` : `${FG.nCol} collinear triples (the sides and medians) and ${FG.conic} points on the inscribed ellipse (the midpoints) make ${FG.lines} lines, with every pair of the 7 points on exactly one: ${FG.pairsOk ? 'yes' : 'no'}. Labelling the corners 100, 010, 001 and giving each midpoint the sum of its corners and the centroid the sum of all three, ${FG.xor} of ${FG.lines} lines add to 0 over F₂. The lines span [7, ${FG.k}, 3] with weights ${esc(weStr(FG.we))}; with a parity bit ${esc(weStr(FG.we8))}, ${FG.rm ? 'equal to' : 'not'} RM(1, 3) at D = 8`}</b>
     <span>walk angle</span><b>the triangle's normal makes ${ang.map(x => x.toFixed(4) + '°').join(', ')} with the x, y, z axes; arccos(1/√3) = ${(Math.acos(1 / Math.sqrt(3)) * 180 / Math.PI).toFixed(4)}°, and tan(θ − π/4) = ${Math.tan(ang[0] * Math.PI / 180 - Math.PI / 4).toFixed(6)} = (√2 − 1)²</b></div>
     ${JM100 ? '<p class="note">Miller {100}: each colour’s 4 corners met in one corner of this triangle at twist 3 (red, green and blue are its corners), so there is no rectangle left to draw.</p>' : ''}
     <p class="note">The flow is the record's (proved at 167, measured at every level). Putting its modes on the triangle's corners, the Fano labels and the Kerr reading of the corners are this page's picture.</p>`;

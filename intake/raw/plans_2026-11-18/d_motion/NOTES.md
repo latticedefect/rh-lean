@@ -158,8 +158,12 @@ of the level picked in the Brandt section:
 
 Drawn on the triangle is the Fano plane. Its points are the 3 corners (100, 010, 001), the 3 midpoints (110, 011, 101) and the centroid
 (111). Its lines are the 3 sides, the 3 medians, and the inscribed Steiner ellipse through the midpoints, which is the incircle while
-the triangle is equilateral. The page checks that all 7 lines add to 0 over F₂, that they span [7, 4, 3] with weights 1 + 7y³ + 7y⁴ + y⁷,
-and that adding a parity bit gives 1 + 14y⁴ + y⁸, the RM(1, 3) row of the code ladder at D = 8. The record has the Fano plane's 168
+the triangle is equilateral. The page reads the lines off the coordinates on every frame. It takes the collinear triples among the 35
+(6: the sides and medians) and the points on the inscribed ellipse (3: the midpoints), and checks that every pair of the 7 points is on
+exactly one line. The labels come from the corners: a midpoint gets the sum of its two corners, the centroid the sum of all three. It
+then checks that all 7 lines add to 0 over F₂, that they span [7, 4, 3] with weights 1 + 7y³ + 7y⁴ + y⁷, and that adding a parity bit
+gives 1 + 14y⁴ + y⁸, the RM(1, 3) row of the code ladder at D = 8. Once the triangle is flat (from twist 4 on, all 35 triples collinear)
+the page says so instead. The record has the Fano plane's 168
 automorphisms (`RH.Connect.Octavians.fano_aut_card`) and the octonion products on its lines (`product_on_lines`).
 
 The incircle is filled as the hole, with the inner horizon dashed inside at r₋/r₊ of its size. The corners are labelled with the fold's
@@ -214,3 +218,24 @@ on a cusp mode of T₂ at a level the flow's rate is κ = 3 − λ (exactly so f
 the curve X₀(q) over F₂ (Weil) is |λ| ≤ 2√2, the record's Ramanujan certificates. So, mode by mode, Weil's bound is the band
 3 − 2√2 ≤ κ ≤ 3 + 2√2, with lower edge the walk angle's (√2 − 1)². That is a renaming, κ := 3 − λ. Reading the sheet swap or the
 {100} corners as that curvature is Tom's reading, with no statement or receipt behind it.
+
+### Page options and the low end (Tom: "let me hide the shape edges ... and give me a trace of the vertexs", "Yes, add it" (the other
+sheet), "I don't think your animation is correct with teh geomtry on the low end where are you drawing that?", "maybe let me also move
+it in 3d", "is the hamming codes generating from the geometry like the matrix of the sheets?", "how are you compressing the tetrathedral
+to flat?")
+
+- Twist 3 to 6 had been drawn face-on in the triangle's own plane, with another scale and centre, so the picture jumped at twist 3. It is
+  now drawn in the same 3D view as twist 0 to 3: the drawn corners move by 0.014 px across twist 3. Dragging the picture turns it in 3D
+  (yaw and tilt) at every twist.
+- Edges and Trace toggles (each corner's path, sampled once over 701 frames).
+- Other sheet (twist 0 to 1) draws y₋ = x − y in gold. At the icosahedron its strut graph (pairs √2 apart, to the page's 2·10⁻³) is
+  5-regular, and [I | J − A] built from it is the Golay code [24, 12, 8], as on this sheet. So the swap carries the Golay code to the
+  great icosahedron. Away from the icosahedron (twist 0.5, say) that graph is 4-regular and the code is [24, 12, 4].
+- Which codes come from the geometry. The Golay test (twist 0 to 1) builds [I | J − A] from the pair graph of the coordinates, on both
+  sheets, and the Fano code is now read off the coordinates. The code ladder rows (RM(1, m) and the two sheets of two_sheets.out) are
+  built from their definitions and checked against the record, not from the jitterbug.
+- How the tetrahedron goes flat (twist 2 to 3): no formula. jitterbug_fold.py walks the configurations with rigid triangles and all
+  12 joints shut, toward the target where every triangle's corner c sits on corner c of the bottom face's odd triangle (−, −, −). Each
+  step takes the part of (target − current) in the kernel of the joint Jacobian, and Gauss–Newton then shuts the joints. The linkage has 6
+  internal degrees of freedom at a generic point, so this is one path among many. It keeps no symmetry, nothing stops triangles passing
+  through each other, and it is not a hinge fold of the tetrahedron's faces onto its base.
