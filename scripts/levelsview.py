@@ -514,8 +514,9 @@ def main():
     <div class="chart"><h4>The jitterbug</h4><div class="cap" id="cap-jit"></div><canvas class="cv" id="c-jit"></canvas>
       <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jx">twist: <b id="jxv"></b></label><input id="jx" type="range" min="0" max="6" step="0.001" value="0"></div>
         <button class="btn" id="jplay" type="button">Jitter</button><button class="btn" id="jico" type="button">Stop at the icosahedron</button>
-        <button class="btn on" id="jm111" type="button">Miller {{111}}</button><button class="btn" id="jm100" type="button">Miller {{100}}</button></div>
-      <div class="legend"><span><i style="background:#e0453a"></i>red: the 4 points in the yz-plane</span><span><i style="background:#2f9e44"></i>green: zx-plane</span><span><i style="background:#3b6fe0"></i>blue: xy-plane</span><span>(a colouring by plane, not a Lean statement)</span></div>
+        <button class="btn on" id="jm111" type="button">Miller {{111}}</button><button class="btn" id="jm100" type="button">Miller {{100}}</button>
+        <button class="btn on" id="jedge" type="button">Edges</button><button class="btn" id="jtrace" type="button">Trace</button></div>
+      <div class="legend"><span><i style="background:#e0453a"></i>red: the 4 points in the yz-plane</span><span><i style="background:#2f9e44"></i>green: zx-plane</span><span><i style="background:#3b6fe0"></i>blue: xy-plane</span><span>(a colouring by plane, not a Lean statement)</span><span>Trace: each of the 12 corners’ path from twist 0 to this frame, in its colour</span></div>
       <div class="card" id="jit-facts" style="margin:8px 0 0"></div></div></div>
   {card('codes')}
 </section>

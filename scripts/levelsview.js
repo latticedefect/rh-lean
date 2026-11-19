@@ -352,6 +352,24 @@ let JLAST = null, JM111 = true, JM100 = false;
 const GAUGE = ['#e0453a', '#2f9e44', '#3b6fe0'];   // the plane a point lies in: yz, zx, xy (icoPoints pushes them in that order)
 $('jm111').addEventListener('click', () => { JM111 = !JM111; $('jm111').classList.toggle('on', JM111); renderJit(); });
 $('jm100').addEventListener('click', () => { JM100 = !JM100; $('jm100').classList.toggle('on', JM100); renderJit(); });
+let JEDGE = true, JTRACE = false, JTR = null;
+$('jedge').addEventListener('click', () => { JEDGE = !JEDGE; $('jedge').classList.toggle('on', JEDGE); renderJit(); });
+$('jtrace').addEventListener('click', () => { JTRACE = !JTRACE; $('jtrace').classList.toggle('on', JTRACE); renderJit(); });
+// the trace: the 12 corners (corner c of each odd triangle e; at twist 0 to 1 the formula, from 1 to 3 the shut-joint path, from 3 to 6 the
+// flow, where each colour's 4 corners are one corner of the triangle), sampled once in 3D and projected with the frame's own view
+function traceData(){
+  if (JTR && JTR.q === BQ) return JTR;
+  const odd = SIGNS.filter(e => e[0] * e[1] * e[2] < 0), us = [], P = Array.from({length: 12}, () => []), push = (u, pos) => { us.push(u); pos.forEach((p, k) => P[k].push(p)); };
+  for (let i = 0; i <= 200; i++){ const u = i / 200, x = 1 - u, y = (x + Math.sqrt(4 - 3 * x * x)) / 2; push(u, odd.flatMap(e => [[0, e[1] * x, e[2] * y], [e[0] * y, 0, e[2] * x], [e[0] * x, e[1] * y, 0]])); }
+  for (let i = 1; i <= 200; i++){ const u = 1 + i / 100, L = lateTriangles(u); push(u, odd.flatMap(e => L.tris.find(t => t.e.join() === e.join()).T)); }
+  for (let i = 1; i <= 300; i++){ const u = 3 + i / 100, F = flowState(u); push(u, odd.flatMap(() => F.P)); }
+  return (JTR = {q: BQ, us, P}); }
+function drawTrace(g, pr, faintBelow){
+  if (!JTRACE) return; const T = traceData(); let n = 0; while (n < T.us.length && T.us[n] <= JU + 1e-9) n++; if (n < 2) return;
+  g.lineWidth = 1.3; T.P.forEach((pts, k) => { g.strokeStyle = GAUGE[k % 3];
+    [[0, T.us.findIndex(u => u > faintBelow), 0.22], [Math.max(0, T.us.findIndex(u => u > faintBelow) - 1), n, 0.7]].forEach(([a, b, al]) => { if (b < 0) b = n; b = Math.min(b, n); if (b - a < 2) return;
+      g.globalAlpha = al; g.beginPath(); for (let i = a; i < b; i++){ const q = pr(pts[i]); i > a ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }); });
+  g.globalAlpha = 1; }
 function renderJit(){
   if (JU > 3 + 1e-9) return renderJitFlow();
   if (JU > 1 + 1e-9) return renderJitLate();
@@ -361,13 +379,14 @@ function renderJit(){
   const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
   const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
   const Q = P.map(pr);
+  drawTrace(g, pr, -1);
   const poly = (pts, fill, alpha) => { g.globalAlpha = alpha; g.fillStyle = fill; g.beginPath(); pts.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.globalAlpha = 1; };
   if (JM100) [0, 1, 2].forEach(c => { // the colour rectangle: the 4 points of one plane, in order round the rectangle
     const idx = [0, 1, 2, 3].map(q => 3 * q + c), ord = [idx[0], idx[1], idx[3], idx[2]]; poly(ord.map(i => Q[i]), GAUGE[c], 0.16); });
   if (JM111){ // the 8 rigid triangles, one in each {111} plane: (0, e2 x, e3 y), (e1 y, 0, e3 x), (e1 x, e2 y, 0)
     [-1, 1].forEach(e1 => [-1, 1].forEach(e2 => [-1, 1].forEach(e3 => { const T = [[0, e2 * x, e3 * y], [e1 * y, 0, e3 * x], [e1 * x, e2 * y, 0]].map(pr);
       const depth = (T[0][2] + T[1][2] + T[2][2]) / 3; poly(T, cssv('--ink'), 0.06 + 0.1 * (depth + 1.2) / 2.4); }))); }
-  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (A[i][j]){ const d = P[i].reduce((s, v, k) => s + (v - P[j][k]) ** 2, 0), strut = Math.abs(d - 2) < 1e-6;
+  if (JEDGE) for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (A[i][j]){ const d = P[i].reduce((s, v, k) => s + (v - P[j][k]) ** 2, 0), strut = Math.abs(d - 2) < 1e-6;
     g.strokeStyle = strut ? cssv('--ink') : cssv('--accent'); g.lineWidth = strut ? 1.4 : 2.2; g.globalAlpha = 0.45 + 0.4 * ((Q[i][2] + Q[j][2]) / 4 + 0.5); g.beginPath(); g.moveTo(Q[i][0], Q[i][1]); g.lineTo(Q[j][0], Q[j][1]); g.stroke(); }
   g.globalAlpha = 1; Q.forEach((q, i) => { g.fillStyle = GAUGE[i % 3]; g.beginPath(); g.arc(q[0], q[1], 5, 0, 2 * Math.PI); g.fill(); });
   const key = deg + ':' + (x < 1e-9 ? 'o' : '');
@@ -390,6 +409,7 @@ function renderJitLate(){
   g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
   const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
   const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
+  drawTrace(g, pr, -1);
   const L = lateTriangles(JU), tris = L.tris.map(t => ({...t, Q: t.T.map(pr)})).sort((a, b) => (a.Q[0][2] + a.Q[1][2] + a.Q[2][2]) - (b.Q[0][2] + b.Q[1][2] + b.Q[2][2]));
   // each colour's 4 points: corner c of the 4 odd triangles (each is a shut joint with an even one), in the order of the {100} rectangle
   // they span at twist 0 to 1; skew = distance of the 4th from the plane of the other 3
@@ -400,7 +420,7 @@ function renderJitLate(){
   if (JM100) quads.forEach((qd, c) => { const Qd = qd.map(pr); g.globalAlpha = 0.16; g.fillStyle = GAUGE[c]; g.beginPath(); Qd.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill();
     g.globalAlpha = 0.85; g.strokeStyle = GAUGE[c]; g.lineWidth = 1.3; g.setLineDash([5, 3]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; });
   tris.forEach(t => { const odd = t.e[0] * t.e[1] * t.e[2] < 0; if (JM111){ g.globalAlpha = 0.16; g.fillStyle = odd ? cssv('--accent') : cssv('--ink'); g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.globalAlpha = 1; }
-    g.strokeStyle = cssv('--ink'); g.lineWidth = 1.4; g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke();
+    if (JEDGE){ g.strokeStyle = cssv('--ink'); g.lineWidth = 1.4; g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke(); }
     t.Q.forEach((q, ci) => { g.fillStyle = GAUGE[ci]; g.beginPath(); g.arc(q[0], q[1], 4.5, 0, 2 * Math.PI); g.fill(); }); });
   const s = JU, shape = s < 1.999 ? 'folding to the tetrahedron' : s < 2.001 ? 'the tetrahedron, each face two deep' : s < 2.999 ? 'folding into one triangle' : 'one triangle, eight deep';
   $('jxv').textContent = `${JU.toFixed(3)} — ${shape}`;
@@ -447,6 +467,7 @@ function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle
   const [A0, B0, C0] = stackTri(), G0 = [0, 1, 2].map(i => (A0[i] + B0[i] + C0[i]) / 3), unit = w => v3.mul(w, 1 / Math.hypot(...w)), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
   const ex = unit(v3.sub(A0, C0)), ey = unit(v3.sub(B0, v3.mul(v3.add(A0, C0), 0.5)));
   const pr = p => { const d = v3.sub(p, G0); return [cx + S * dot(d, ex), cy - S * dot(d, ey), 0]; };
+  drawTrace(g, pr, 3);
   const F = flowState(JU), L = F.L, [P0, P1, P2] = F.P, G = F.G, mid = (p, q) => v3.mul(v3.add(p, q), 0.5);
   const pts = [P0, P1, P2, mid(P0, P1), mid(P1, P2), mid(P0, P2), G], Q = pts.map(pr);
   const Dk = 2 + (L.q - 1) * Math.abs(F.fb), rp = Math.max(0.5, (Dk - 1) / 2), rm = Math.min(0.5, (Dk - 1) / 2), M = Dk / 4;
@@ -459,8 +480,8 @@ function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle
   g.strokeStyle = cssv('--live'); g.lineWidth = 1.6; path(outer, true); g.stroke();
   g.setLineDash([3, 3]); g.strokeStyle = '#9aa0aa'; g.lineWidth = 1.2; path(ring(rm / rp), true); g.stroke(); g.setLineDash([]);
   if (JM111){ g.globalAlpha = 0.14; g.fillStyle = cssv('--accent'); path(Q.slice(0, 3), true); g.fill(); g.globalAlpha = 1; }
-  g.strokeStyle = cssv('--ink'); g.lineWidth = 1.5; path(Q.slice(0, 3), true); g.stroke();
-  g.setLineDash([4, 4]); g.strokeStyle = cssv('--muted'); g.lineWidth = 1; [[0, 4], [1, 5], [2, 3]].forEach(([i, j]) => { path([Q[i], Q[j]]); g.stroke(); }); g.setLineDash([]);
+  if (JEDGE){ g.strokeStyle = cssv('--ink'); g.lineWidth = 1.5; path(Q.slice(0, 3), true); g.stroke();
+    g.setLineDash([4, 4]); g.strokeStyle = cssv('--muted'); g.lineWidth = 1; [[0, 4], [1, 5], [2, 3]].forEach(([i, j]) => { path([Q[i], Q[j]]); g.stroke(); }); g.setLineDash([]); }
   [3, 4, 5].forEach(i => { g.fillStyle = cssv('--muted'); g.beginPath(); g.arc(Q[i][0], Q[i][1], 3.2, 0, 2 * Math.PI); g.fill(); });
   g.fillStyle = cssv('--live'); g.beginPath(); g.arc(Q[6][0], Q[6][1], 5, 0, 2 * Math.PI); g.fill();
   [0, 1, 2].forEach(i => { g.fillStyle = GAUGE[i]; g.beginPath(); g.arc(Q[i][0], Q[i][1], 5.5, 0, 2 * Math.PI); g.fill(); });
