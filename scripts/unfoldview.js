@@ -13,6 +13,11 @@ const dotN = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 const mmul = (A, B) => A.map(row => B[0].map((_, j) => row.reduce((s, v, k) => s + v * B[k][j], 0)));
 const mvec = (A, x) => A.map(row => row.reduce((s, v, k) => s + v * x[k], 0));
 const eye = n => Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) => +(i === j)));
+function nullOrtho(A0){ const A = A0.map(r => r.slice()), n = A[0].length, piv = []; let rr = 0;
+  for (let col = 0; col < n && rr < A.length; col++){ let p = rr; for (let i = rr + 1; i < A.length; i++) if (Math.abs(A[i][col]) > Math.abs(A[p][col])) p = i; if (Math.abs(A[p][col]) < 1e-9) continue;
+    [A[rr], A[p]] = [A[p], A[rr]]; const d = A[rr][col]; A[rr] = A[rr].map(v => v / d); for (let i = 0; i < A.length; i++) if (i !== rr){ const gg = A[i][col]; if (gg) A[i] = A[i].map((v, j) => v - gg * A[rr][j]); } piv.push(col); rr++; }
+  const out = []; [...Array(n).keys()].filter(c => !piv.includes(c)).map(fc => { const v = new Array(n).fill(0); v[fc] = 1; piv.forEach((pc, i) => { v[pc] = -A[i][fc]; }); return v; })
+    .forEach(b => { let v = b.slice(); out.forEach(o => { const d = dotN(v, o); v = v.map((x, i) => x - d * o[i]); }); const l = Math.hypot(...v); out.push(v.map(x => x / l)); }); return out; }
 
 // a 3D canvas that turns by dragging, zooms by the wheel, resets by double-click
 function view3(id, W, H, S, yaw0, pitch0){
@@ -35,12 +40,25 @@ function view3(id, W, H, S, yaw0, pitch0){
 const SIGNS8 = []; for (const a of [1, -1]) for (const b of [1, -1]) for (const c of [1, -1]) SIGNS8.push([a, b, c]);
 const curvePt = t => [Math.cos(t) + Math.sin(t) / R3, 2 * Math.sin(t) / R3];
 const jtris = (x, y) => SIGNS8.map(e => ({e, T: [[0, e[1] * x, e[2] * y], [e[0] * y, 0, e[2] * x], [e[0] * x, e[1] * y, 0]]}));
+// with tetrahedral symmetry the whole jitterbug comes from the corner P of triangle (+,+,+): that triangle is (P, CP, C²P) with C the cyclic shift,
+// triangle (−,−,−) is (Q, CQ, C²Q) with Q = (P₁, −P₂, −P₃), and the other six are sign flips of these two. Every joint is shut by this symmetry;
+// the sides are √2 exactly when P lies on the cylinders of radius √(2/3) around (1,1,1) and (1,−1,−1): P₁ (P₂ + P₃) = 0, two ellipses.
+const Cyc = p => [p[2], p[0], p[1]];
+function tris8(P){ const Q = [P[0], -P[1], -P[2]], A0 = [P, Cyc(P), Cyc(Cyc(P))], B0 = [Q, Cyc(Q), Cyc(Cyc(Q))];
+  return SIGNS8.map(e => { const par = e[0] * e[1] * e[2], S = par > 0 ? e : e.map(v => -v); return {e, T: (par > 0 ? A0 : B0).map(v => v.map((c, i) => c * S[i]))}; }); }
+const E2 = u => [Math.cos(u * DEG), Math.sin(u * DEG) / R3, -Math.sin(u * DEG) / R3];
+const sideErr = tr => Math.max(...tr.flatMap(o => [[0, 1], [1, 2], [0, 2]].map(([a, b]) => Math.abs(v3.norm(v3.sub(o.T[a], o.T[b])) - Math.SQRT2))));
+const jointErr = tr => Math.max(...tr.flatMap(o => [0, 1, 2].map(j => { const f = o.e.slice(); f[j] = -f[j]; const q = tr.find(r => r.e.join() === f.join()); return v3.norm(v3.sub(o.T[j], q.T[j])); })));
 const SPECIAL = [];
 [[0, 'octahedron (1, 0)'], [60, 'cuboctahedron (1, 1)'], [120, 'octahedron (0, 1)'], [180, 'octahedron (−1, 0)'], [240, 'cuboctahedron (−1, −1)'], [300, 'octahedron (0, −1)']].forEach(([d, n]) => SPECIAL.push({t: d, name: n, kind: 'unit'}));
 [30, 210].forEach(d => SPECIAL.push({t: d, name: `the roots meet (${d}°)`, kind: 'branch'}));
+[[150, 270], [330, 90]].forEach(([d, u]) => SPECIAL.push({t: d, name: `all through the centre (${d}°): meets the other ellipse at ${u}°`, kind: 'centre', other: u}));
 [[PHI, 'icosahedron, y/x = φ'], [1 / PHI, 'icosahedron, y/x = 1/φ'], [-1 / PHI, 'great icosahedron, y/x = −1/φ'], [-PHI, 'great icosahedron, y/x = −φ']].forEach(([r, n]) => {
   let t = Math.atan(R3 * r / (2 - r)) / DEG; t = ((t % 180) + 180) % 180; SPECIAL.push({t, name: n, kind: 'golden'}, {t: t + 180, name: n, kind: 'golden'}); });
 SPECIAL.sort((a, b) => a.t - b.t);
+const TSPECIAL = [[0, 'four doubled faces of the octahedron (0°)', 'unit'], [60, 'doubled tetrahedron (60°)', 'unit'], [90, 'all through the centre (90°): meets the twist at 330°', 'centre', 330],
+  [120, 'doubled tetrahedron (120°)', 'unit'], [180, 'the other four doubled faces (180°)', 'unit'], [240, 'doubled tetrahedron (240°)', 'unit'],
+  [270, 'all through the centre (270°): meets the twist at 150°', 'centre', 150], [300, 'doubled tetrahedron (300°)', 'unit']].map(([t, name, kind, other]) => ({t, name, kind, other}));
 // do two triangles' interiors cross? (they meet in a segment whose midpoint lies inside both by a margin; touching at an edge does not count)
 function triCross(T1, T2){ const n1 = v3.cross(v3.sub(T1[1], T1[0]), v3.sub(T1[2], T1[0])), n2 = v3.cross(v3.sub(T2[1], T2[0]), v3.sub(T2[2], T2[0])), L = v3.cross(n1, n2);
   if (v3.norm(L) < 1e-9) return false;
@@ -55,37 +73,52 @@ function triCross(T1, T2){ const n1 = v3.cross(v3.sub(T1[1], T1[0]), v3.sub(T1[2
 let JT = 60, JSW = false, JRUN = 0, W8F = false;
 const J3 = view3('j3', 560, 420, 120, 0.55, 0.42);
 const rootSide = (x, y) => { const d = y - x / 2; return Math.abs(d) < 1e-9 ? 'where the two roots meet' : d > 0 ? 'y₊ = (x + √(4 − 3x²))/2' : 'y₋ = (x − √(4 − 3x²))/2'; };
+let JBR = 'twist';
+const jitP = (br, t) => br === 'twist' ? [0, ...curvePt(t * DEG)] : E2(t);
+const partnerT = (br, t) => br === 'twist' ? ((60 - t) % 360 + 360) % 360 : ((360 - t) % 360 + 360) % 360;
 function drawJit(){
-  const V = J3, g = V.g, t = JT * DEG, [x, y] = curvePt(t), tris = jtris(x, y), ink = cssv('--ink'), accent = cssv('--accent'), live = cssv('--live'); V.clear();
-  const tp = ((60 - JT) % 360 + 360) % 360, [xp, yp] = curvePt(tp * DEG);
-  if (JSW) jtris(xp, yp).forEach(tr => { g.setLineDash([5, 3]); g.strokeStyle = live; g.lineWidth = 1.2; V.path(tr.T.map(V.pr), true); g.stroke(); g.setLineDash([]); });
+  const V = J3, g = V.g, P = jitP(JBR, JT), tris = tris8(P), ink = cssv('--ink'), accent = cssv('--accent'), live = cssv('--live'); V.clear();
+  const tp = partnerT(JBR, JT), Pp = jitP(JBR, tp), twist = JBR === 'twist', [x, y] = [P[1], P[2]];
+  if (JSW) tris8(Pp).forEach(tr => { g.setLineDash([5, 3]); g.strokeStyle = live; g.lineWidth = 1.2; V.path(tr.T.map(V.pr), true); g.stroke(); g.setLineDash([]); });
   tris.map(tr => ({...tr, Q: tr.T.map(V.pr)})).sort((a, b) => a.Q.reduce((s, q) => s + q[2], 0) - b.Q.reduce((s, q) => s + q[2], 0)).forEach(tr => {
     const odd = tr.e[0] * tr.e[1] * tr.e[2] < 0; g.globalAlpha = 0.16; g.fillStyle = odd ? accent : ink; V.path(tr.Q, true); g.fill(); g.globalAlpha = 1;
     g.strokeStyle = ink; g.lineWidth = 1.3; V.path(tr.Q, true); g.stroke(); tr.Q.forEach((q, c) => V.dot(q, 4, GAUGE[c])); });
-  const strut = Math.max(...tris.flatMap(tr => [[0, 1], [1, 2], [0, 2]].map(([a, b]) => Math.abs(v3.norm(v3.sub(tr.T[a], tr.T[b])) - Math.SQRT2))));
   let cross = 0; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (triCross(tris[i].T, tris[j].T)) cross++;
-  const near = SPECIAL.reduce((b, s) => { const d = Math.abs(((JT - s.t + 540) % 360) - 180); return d < b.d ? {d, s} : b; }, {d: 1e9});
-  $('jtv').textContent = `${JT.toFixed(2)}°`;
-  $('jfacts').innerHTML = `<div class="kv"><span>point</span><b>(x, y) = (${x.toFixed(5)}, ${y.toFixed(5)}); x² − xy + y² − 1 = ${(x * x - x * y + y * y - 1).toExponential(1)}</b>
-    <span>triangles</span><b>8, sides √2 to ${strut.toExponential(1)}; ${cross ? `${cross} pair${cross > 1 ? 's' : ''} pass through each other` : 'none pass through each other'}</b>
-    <span>root</span><b>${rootSide(x, y)}</b>
-    <span>swap partner</span><b>t′ = 60° − t = ${tp.toFixed(2)}°: (x, x − y) = (${xp.toFixed(5)}, ${yp.toFixed(5)})${JSW ? ', drawn dashed' : ''}</b>
-    <span>nearest named point</span><b>${near.d < 0.06 ? esc(near.s.name) + ' (here)' : `${esc(near.s.name)} at t = ${near.s.t.toFixed(2)}°`}</b></div>`;
-  const arc = (a, b) => Array.from({length: 181}, (_, i) => curvePt((a + (b - a) * i / 180) * DEG));
-  plot($('jcurve'), {w: 420, h: 400, x: {min: -1.4, max: 1.4, label: 'x'}, y: {min: -1.4, max: 1.4, label: 'y'},
-    series: [{pts: arc(30, 210), line: true, r: 0, color: 'var(--accent)'}, {pts: arc(210, 390), line: true, r: 0, color: 'var(--open)'},
-      {pts: SPECIAL.filter(s => s.kind === 'unit').map(s => [...curvePt(s.t * DEG), `${s.name}, t = ${s.t}°`]), color: 'var(--ink)', r: 4},
-      {pts: SPECIAL.filter(s => s.kind === 'golden').map(s => [...curvePt(s.t * DEG), `${s.name}, t = ${s.t.toFixed(2)}°`]), color: 'var(--live)', r: 3.5},
-      {pts: SPECIAL.filter(s => s.kind === 'branch').map(s => [...curvePt(s.t * DEG), s.name]), color: 'var(--muted)', r: 5, open: true},
-      ...(JSW ? [{pts: [[xp, yp, `swap partner, t′ = ${tp.toFixed(2)}°`]], color: 'var(--live)', r: 6, open: true}] : []), {pts: [[x, y, `t = ${JT.toFixed(2)}°`]], color: '#e0453a', r: 6}]});
-  renderQuads(x, y); if (W8F) drawE8(); }
+  const SP = twist ? SPECIAL : TSPECIAL, near = SP.reduce((b, s) => { const d = Math.abs(((JT - s.t + 540) % 360) - 180); return d < b.d ? {d, s} : b; }, {d: 1e9});
+  const cyl = v => dotN(v, v) - dotN(v, [1, 1, 1]) ** 2 / 3 - 2 / 3, Dp = [P[0], -P[1], -P[2]];
+  $('jtv').textContent = `${twist ? 't' : 'u'} = ${JT.toFixed(2)}°`;
+  $('jfacts').innerHTML = `<div class="kv"><span>corner P</span><b>(${P.map(v => v.toFixed(5)).join(', ')}); on both cylinders to ${Math.max(Math.abs(cyl(P)), Math.abs(cyl(Dp))).toExponential(1)}</b>
+    <span>triangles</span><b>8, sides √2 to ${sideErr(tris).toExponential(1)}, joints shut to ${jointErr(tris).toExponential(1)}; ${cross ? `${cross} pair${cross > 1 ? 's' : ''} pass through each other` : 'none pass through each other'}</b>
+    ${twist ? `<span>root</span><b>${rootSide(x, y)}</b><span>swap partner</span><b>t′ = 60° − t = ${tp.toFixed(2)}°: (x, x − y) = (${Pp[1].toFixed(5)}, ${Pp[2].toFixed(5)})${JSW ? ', drawn dashed' : ''}</b>`
+      : `<span>ellipse</span><b>P = (cos u, sin u/√3, −sin u/√3): p² + 3s² = 1 with P = (p, s, −s)</b><span>swap partner</span><b>u′ = −u = ${tp.toFixed(2)}°: the two classes of triangles exchange${JSW ? ', drawn dashed' : ''}</b>`}
+    <span>nearest named point</span><b>${near.d < 0.06 ? esc(near.s.name) + ' (here)' : `${esc(near.s.name)}`}</b>
+    ${near.d < 0.06 && near.s.kind === 'centre' ? `<span>here</span><b>the same configuration lies on the other ellipse: choose it above to go on there</b>` : ''}</div>`;
+  if (twist){ const arc = (a, b) => Array.from({length: 181}, (_, i) => curvePt((a + (b - a) * i / 180) * DEG));
+    plot($('jcurve'), {w: 420, h: 400, x: {min: -1.4, max: 1.4, label: 'x'}, y: {min: -1.4, max: 1.4, label: 'y'},
+      series: [{pts: arc(30, 210), line: true, r: 0, color: 'var(--accent)'}, {pts: arc(210, 390), line: true, r: 0, color: 'var(--open)'},
+        {pts: SPECIAL.filter(s => s.kind === 'unit').map(s => [...curvePt(s.t * DEG), `${s.name}, t = ${s.t}°`]), color: 'var(--ink)', r: 4},
+        {pts: SPECIAL.filter(s => s.kind === 'golden').map(s => [...curvePt(s.t * DEG), `${s.name}, t = ${s.t.toFixed(2)}°`]), color: 'var(--live)', r: 3.5},
+        {pts: SPECIAL.filter(s => s.kind === 'branch').map(s => [...curvePt(s.t * DEG), s.name]), color: 'var(--muted)', r: 5, open: true},
+        {pts: SPECIAL.filter(s => s.kind === 'centre').map(s => [...curvePt(s.t * DEG), s.name]), color: '#2f9e44', r: 5},
+        ...(JSW ? [{pts: [[Pp[1], Pp[2], `swap partner, t′ = ${tp.toFixed(2)}°`]], color: 'var(--live)', r: 6, open: true}] : []), {pts: [[x, y, `t = ${JT.toFixed(2)}°`]], color: '#e0453a', r: 6}]});
+    renderQuads(x, y); }
+  else { const ell = Array.from({length: 361}, (_, i) => { const q = E2(i); return [q[0], q[1]]; });
+    plot($('jcurve'), {w: 420, h: 400, x: {min: -1.4, max: 1.4, label: 'p'}, y: {min: -1.4, max: 1.4, label: 's'},
+      series: [{pts: ell, line: true, r: 0, color: 'var(--accent)'}, {pts: TSPECIAL.filter(s => s.kind === 'unit').map(s => { const q = E2(s.t); return [q[0], q[1], s.name]; }), color: 'var(--ink)', r: 4},
+        {pts: TSPECIAL.filter(s => s.kind === 'centre').map(s => { const q = E2(s.t); return [q[0], q[1], s.name]; }), color: '#2f9e44', r: 5},
+        ...(JSW ? [{pts: [[Pp[0], Pp[1], `swap partner, u′ = ${tp.toFixed(2)}°`]], color: 'var(--live)', r: 6, open: true}] : []), {pts: [[P[0], P[1], `u = ${JT.toFixed(2)}°`]], color: '#e0453a', r: 6}]}); }
+  if (W8F) drawE8(); }
 J3.draw = drawJit;
 $('jt').addEventListener('input', e => { JT = +e.target.value; drawJit(); });
 $('jsw').addEventListener('click', () => { JSW = !JSW; $('jsw').classList.toggle('on', JSW); drawJit(); });
 $('jplay').addEventListener('click', () => { if (JRUN){ cancelAnimationFrame(JRUN); JRUN = 0; $('jplay').textContent = 'Turn'; return; } $('jplay').textContent = 'Stop'; let last = performance.now();
   const step = now => { JT = (JT + (now - last) / 1000 * 20) % 360; last = now; $('jt').value = JT; drawJit(); JRUN = requestAnimationFrame(step); }; JRUN = requestAnimationFrame(step); });
-$('jstops').innerHTML = SPECIAL.filter((s, i, a) => a.findIndex(o => o.name === s.name) === i).map(s => `<button class="btn" type="button" data-t="${s.t}" title="t = ${s.t.toFixed(2)}°">${esc(s.name)}</button>`).join('');
-document.querySelectorAll('#jstops button').forEach(b => b.addEventListener('click', () => { JT = +b.dataset.t; $('jt').value = JT; drawJit(); }));
+function renderStops(){ const SP = JBR === 'twist' ? SPECIAL : TSPECIAL;
+  $('jstops').innerHTML = SP.filter((s, i, a) => a.findIndex(o => o.name === s.name) === i).map(s => `<button class="btn" type="button" data-t="${s.t}" title="${s.t.toFixed(2)}°">${esc(s.name)}</button>`).join('');
+  document.querySelectorAll('#jstops button').forEach(b => b.addEventListener('click', () => { JT = +b.dataset.t; $('jt').value = JT; drawJit(); })); }
+renderStops();
+$('jbr').addEventListener('change', e => { const SP = JBR === 'twist' ? SPECIAL : TSPECIAL, here = SP.find(s => s.kind === 'centre' && Math.abs(((JT - s.t + 540) % 360) - 180) < 0.06);
+  JBR = e.target.value; JT = here ? here.other : 60; $('jt').value = JT; renderStops(); drawJit(); });
 
 // ================================================================ 2. the swap of the roots, three times
 let QD = 8;
@@ -130,6 +163,7 @@ const E8 = (() => {
     free.map(fc => { const v = new Array(8).fill(0); v[fc] = 1; piv.forEach((pc, i) => { v[pc] = -A[i][fc]; }); return v; })
       .forEach(b => { let v = b.slice(); out.forEach(o => { const d = dotN(v, o); v = v.map((x, i) => x - d * o[i]); }); const l = Math.hypot(...v); out.push(v.map(x => x / l)); }); return out; };
   const EXP = [1, 7, 11, 13, 17, 19, 23, 29], planes = {}; [1, 7, 11, 13].forEach(m => { planes[m] = plane(m); planes[30 - m] = planes[m]; });
+  const PO = {}; [1, 7, 11, 13].forEach(m => { let [a, b] = planes[m]; if (dotN(mvec(W, a), b) * Math.sin(2 * Math.PI * m / 30) < 0) b = b.map(x => -x); PO[m] = [a, b]; });
   const dims = [1, 7, 11, 13].map(m => planes[m].length), gOn = u => dotN(mvec(Gm, u), u), gval = {}; EXP.forEach(m => { gval[m] = gOn(planes[m][0]); });
   const par = EXP.filter(m => Math.abs(gval[m] - 1 / PHI) < 1e-6), perp = EXP.filter(m => Math.abs(gval[m] + PHI) < 1e-6);
   const seven = par.every(m => perp.includes(7 * m % 30)) && perp.every(m => par.includes(7 * m % 30));
@@ -144,7 +178,7 @@ const E8 = (() => {
       do { seen.add(idx.get(key(v))); n++; v = mvec(Wp[p], v); } while (key(v) !== key(r) && n < 40); sizes.add(n); count++; }); return {sizes: [...sizes], count}; };
   const ringIsOrbit = radU.every((_, k) => { const i0 = ringU.indexOf(k); let v = ROOTS[i0], n = 0; do { if (ringU[idx.get(key(v))] !== k) return false; n++; v = mvec(W, v); } while (key(v) !== key(ROOTS[i0])); return n === 30; });
   const P11 = planes[11], shells = [...new Set(ROOTS.map(r => (dotN(r, P1[0]) ** 2 + dotN(r, P1[1]) ** 2 + dotN(r, P11[0]) ** 2 + dotN(r, P11[1]) ** 2).toFixed(6)))].map(Number).sort((a, b) => a - b);
-  return {simple: simple.length, W, Wp, ordErr, firstOrder, Gres, dims, gval, par, perp, seven, P1, P7, d1, d7, radU, radW, ringU, ringW, perm, ringSize, ringIsOrbit, orbits, shells, pr2}; })();
+  return {PO, simple: simple.length, W, Wp, ordErr, firstOrder, Gres, dims, gval, par, perp, seven, P1, P7, d1, d7, radU, radW, ringU, ringW, perm, ringSize, ringIsOrbit, orbits, shells, pr2}; })();
 const ORB = {5: E8.orbits(5), 6: E8.orbits(6), 10: E8.orbits(10), 15: E8.orbits(15)};
 let WK = 0, WRING = 'all';
 const TOR = view3('tor', 560, 420, 130, 0.3, 0.9);
@@ -203,6 +237,76 @@ $('wring').innerHTML += RING8.map((_, k) => `<option value="${k}">ring ${k + 1} 
 $('wring').addEventListener('change', e => { WRING = e.target.value; drawE8(); });
 $('wk').addEventListener('input', e => { WK = +e.target.value; W8F = false; $('wfollow').classList.remove('on'); drawE8(); });
 $('wfollow').addEventListener('click', () => { W8F = !W8F; $('wfollow').classList.toggle('on', W8F); drawE8(); });
+
+// ================================================================ 0. one picture: the D-ladder is the jitterbug's turn
+// Rung D is the Kerr hole M = D/4, a² = (D − 1)/4 with horizons ½ and (D − 1)/2 (foldKerr_horizons). Its two points (2M, r) = (D/2, ½) and (D/2, (D − 1)/2)
+// have Eisenstein norm x² − xy + y² = (D² − D + 1)/4. Scaled by 2/√(D² − D + 1) they lie on the jitterbug's curve: the ½-horizon at t(D) = atan2(√3/2, D − ½),
+// the other at the swap partner 60° − t(D). So D runs the jitterbug: D = 0 at 120°, D = 1/φ at the icosahedron, D = 1 at 60°, D = 2 at 30°, D → ∞ towards 0°.
+const NE = D => Math.sqrt(D * D - D + 1), tOf = D => Math.atan2(R3 / 2, D - 0.5) / DEG, DOf = t => 0.5 + (R3 / 2) * Math.cos(t * DEG) / Math.sin(t * DEG);
+const T_MIN = tOf(32), GOLD_D = (5 + Math.sqrt(5)) / 2;
+const LSTOPS = [[0, 'D = 0: octahedron'], [1 / PHI, 'D = 1/φ: icosahedron'], [1, 'D = 1: cuboctahedron'], [2, 'D = 2: the horizons meet'], [GOLD_D, 'D = (5 + √5)/2: κ₋/κ₊ = φ²'],
+  [4, 'D = 4: photon rung'], [8, 'D = 8: E₈'], [16, 'D = 16'], [24, 'D = 24'], [32, 'D = 32']];
+let LT = 120, LRUN = 0, LSW = true;
+const LJ = view3('lj', 460, 380, 105, 0.55, 0.42);
+const ringPts = (() => { const inner = new Set(ROOTS.map((r, i) => i).filter(i => [0, 2, 3, 4].includes(E8.ringU[i]))); return ROOTS.map((r, i) => { const p = E8.pr2(E8.P1, r); return [p[0] / E8.radU[7], p[1] / E8.radU[7], inner.has(i)]; }); })();
+function drawLadder(full){
+  const t = LT, D = DOf(t), N = NE(D), lam = 2 / N, [x, y] = curvePt(t * DEG), tp = 60 - t, [xp, yp] = curvePt(tp * DEG), tris = jtris(x, y);
+  { const V = LJ, g = V.g, ink = cssv('--ink'), accent = cssv('--accent'), live = cssv('--live'); V.clear();
+    if (LSW) jtris(xp, yp).forEach(tr => { g.setLineDash([5, 3]); g.strokeStyle = live; g.lineWidth = 1.1; V.path(tr.T.map(V.pr), true); g.stroke(); g.setLineDash([]); });
+    tris.map(tr => ({...tr, Q: tr.T.map(V.pr)})).sort((a, b) => a.Q.reduce((s, q) => s + q[2], 0) - b.Q.reduce((s, q) => s + q[2], 0)).forEach(tr => {
+      const odd = tr.e[0] * tr.e[1] * tr.e[2] < 0; g.globalAlpha = 0.16; g.fillStyle = odd ? accent : ink; V.path(tr.Q, true); g.fill(); g.globalAlpha = 1;
+      g.strokeStyle = ink; g.lineWidth = 1.3; V.path(tr.Q, true); g.stroke(); tr.Q.forEach((q, c) => V.dot(q, 4, GAUGE[c])); }); }
+  $('ltv').textContent = `D = ${D.toFixed(D < 10 ? 4 : 3)}, t = ${t.toFixed(3)}°`;
+  if (!full) return;
+  const arc = (a, b) => Array.from({length: 121}, (_, i) => curvePt((a + (b - a) * i / 120) * DEG));
+  plot($('lclock'), {w: 420, h: 400, x: {min: -1.4, max: 1.4, label: 'x = D/√(D² − D + 1)'}, y: {min: -1.4, max: 1.4, label: 'y'},
+    series: [{pts: arc(120, 180), line: true, r: 0, color: 'var(--line)'}, {pts: arc(180, 360), line: true, r: 0, color: 'var(--line)'}, {pts: arc(0, 60), line: true, r: 0, color: 'var(--accent)'},
+      {pts: arc(60, 120), line: true, r: 0, color: '#2f9e44'},
+      {pts: LSTOPS.map(([d, n]) => [...curvePt(tOf(d) * DEG), `${n}, t = ${tOf(d).toFixed(3)}°`]), color: 'var(--ink)', r: 3.5},
+      {pts: [[0, 0], [x, y]], line: true, r: 0, color: '#e0453a'}, ...(LSW ? [{pts: [[0, 0], [xp, yp]], line: true, r: 0, color: 'var(--live)', dash: true}, {pts: [[xp, yp, `the other horizon, t = ${tp.toFixed(3)}°`]], color: 'var(--live)', r: 5, open: true}] : []),
+      {pts: [[x, y, `the ½-horizon of rung D = ${D.toFixed(4)}, t = ${t.toFixed(3)}°`]], color: '#e0453a', r: 6}]});
+  const rp = (D - 1) / 2, M = D / 4, hi = Math.max(2, rp + 0.6, M + 0.6), lo = Math.min(-0.4, rp - 0.4);
+  plot($('lkerr'), {w: 420, h: 150, x: {min: lo, max: hi, label: 'r'}, y: {min: -1, max: 1, label: '', ticks: []},
+    series: [{pts: [[lo, 0], [hi, 0]], line: true, r: 0, color: 'var(--line)'}, {pts: [[M, 0, `M = D/4 = ${M.toFixed(4)}, fixed by r ↦ 2M − r`]], color: 'var(--muted)', r: 5, open: true},
+      {pts: [[0.5, 0, 'r = ½']], color: '#e0453a', r: 6}, {pts: [[rp, 0, `r = (D − 1)/2 = ${rp.toFixed(4)}`]], color: 'var(--live)', r: 6}]});
+  const near8 = Math.abs(D - 8) < 0.02;
+  if (near8) plot($('le8'), {w: 420, h: 300, x: {min: -1.1, max: 1.1, label: ''}, y: {min: -1.1, max: 1.1, label: ''},
+    series: [{pts: ringPts.filter(p => p[2]).map(p => [p[0], p[1], 'inner 600-cell']), color: '#3b6fe0', r: 2.6}, {pts: ringPts.filter(p => !p[2]).map(p => [p[0], p[1], 'outer 600-cell']), color: '#f58231', r: 2.6}]});
+  else $('le8').innerHTML = `<p class="note" style="margin:8px 0">E₈ is the object of rung 8 only. Move to D = 8 to see it: its 240 roots in the Coxeter plane, the two 600-cells of the golden sheet.</p>`;
+  let cross = 0; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (triCross(tris[i].T, tris[j].T)) cross++;
+  const errJ = Math.hypot(lam * D / 2 - x, lam * 0.5 - y), errP = Math.hypot(lam * D / 2 - xp, lam * rp - yp), normErr = Math.max(Math.abs((D / 2) ** 2 - D / 4 + 0.25 - N * N / 4), Math.abs((D / 2) ** 2 - D / 2 * rp + rp * rp - N * N / 4));
+  const a2 = (D - 1) / 4, km = (D - 2) / D, kp = (D - 2) / (D * (D - 1)), Dsw = D / (D - 1);
+  const near = LSTOPS.reduce((b, [d, n]) => { const e = Math.abs(tOf(d) - t); return e < b.e ? {e, n} : b; }, {e: 1e9}), obj = Math.abs(D - 8) < 0.02 ? 'E₈: its theta series is E₄, the Eisenstein series of weight 4, and its L-function is this rung, ζ(w)ζ(w − 3)'
+    : Math.abs(D - 16) < 0.02 ? 'E₈ ⊕ E₈ and D₁₆⁺: their theta series is E₄² = E₈, and its L-function is this rung, ζ(w)ζ(w − 7)'
+    : Math.abs(D - 24) < 0.02 ? 'the 24 Niemeier lattices, Leech among them; their theta series are E₁₂ plus multiples of Δ'
+    : Math.abs(D - 32) < 0.02 ? 'BW₃₂ in the record\'s cascade; the horizon gap (D − 2)/2 = 15 is the dimension of the level-167 model' : '';
+  $('lfacts').innerHTML = `<div class="kv"><span>rung D</span><b>D = ${D.toFixed(6)}; M_D(w) = ζ(w) ζ(w − D/2 + 1), the L-function of the Eisenstein series of weight D/2 (rungM_eq_eisL); axes ½, D/4 = ${(D / 4).toFixed(4)}, (D − 1)/2 = ${rp.toFixed(4)}</b>
+    <span>the reflection</span><b>w ↦ D/2 − w, two quarter turns w ↦ D/4 + i(w − D/4) about the centre; it exchanges the axes ½ and (D − 1)/2 (rungRefl_axes)</b>
+    <span>Kerr</span><b>M = ${M.toFixed(4)}, a² = (D − 1)/4 = ${a2.toFixed(4)}: ${Math.abs(a2) < 1e-9 ? 'no spin (Schwarzschild)' : a2 > 0 ? 'real spin' : 'imaginary spin, the Wick-rotated spin (the green arc, 0 < D < 1)'}; horizons r = ½ and r = (D − 1)/2${D < 2 && D > 1 ? ' (below D = 2 the ½-horizon is the outer one)' : ''}${Math.abs(D - 2) < 1e-6 ? ': they meet, the hole is extremal' : ''}</b>
+    <span>the clock</span><b>${D > 2 + 1e-9 ? `κ₋ = (D − 2)/D = ${km.toFixed(5)}, κ₊ = (D − 2)/(D(D − 1)) = ${kp.toFixed(5)}, κ₋/κ₊ = D − 1 = ${(D - 1).toFixed(4)} (foldKerr_kappa, foldKerr_ratio). In complex time t = iτ the boost is the rotation e^(iκτ), period 2π/κ (rotation_periodic): ${(2 * Math.PI / km).toFixed(3)} at the ½-side... ${(2 * Math.PI / kp).toFixed(3)} at the other` : Math.abs(D - 2) < 1e-6 ? 'κ = 0 at D = 2: the period 2π/κ is infinite, the clock stops at the swap point' : 'the record states κ for D > 2 (foldKerr_kappa); here the hole is below the extremal point'}</b>
+    <span>the jitterbug</span><b>(D/2, ½) and (D/2, (D − 1)/2) have Eisenstein norm (D² − D + 1)/4 (to ${normErr.toExponential(1)}). Scaled by 2/√(D² − D + 1) = ${lam.toFixed(5)} they are the jitterbug at t = ${t.toFixed(4)}° (to ${errJ.toExponential(1)}) and its swap partner at 60° − t = ${tp.toFixed(4)}° (to ${errP.toExponential(1)}): vertex (0, D, 1)/√(D² − D + 1) and (0, D, D − 1)/√(D² − D + 1)</b>
+    <span>the swap on the ladder</span><b>the jitterbug's swap y ↦ x − y is the rung's reflection; it takes rung D to rung D/(D − 1) = ${isFinite(Dsw) ? Dsw.toFixed(4) : '∞'} (fixed at D = 2 and 0; 1/φ ↔ −φ, the icosahedron to the great icosahedron)</b>
+    <span>doubling</span><b>2D = ${(2 * D).toFixed(4)} at t = ${tOf(2 * D).toFixed(4)}°. The doubling w ↦ 2w carries the centre D/4 to (2D)/4 and the reflection of rung D to that of rung 2D (Doubling.lean: double_corner_point, rungRefl_double)</b>
+    <span>triangles</span><b>8, sides √2; ${cross ? `${cross} pairs pass through each other` : 'none pass through each other'}</b>
+    <span>nearest named rung</span><b>${esc(near.n)}${near.e < 0.01 ? ' (here)' : ''}</b>
+    ${obj ? `<span>object of this rung</span><b>${obj}</b>` : ''}</div>`; }
+LJ.draw = () => drawLadder(false);
+const lSet = t => { LT = Math.max(T_MIN, Math.min(120, t)); $('lt').value = 120 - LT; drawLadder(true); };
+const lStop = () => { if (LRUN){ cancelAnimationFrame(LRUN); LRUN = 0; } $('lplay').textContent = 'Play: D from 0 to 32'; };
+$('lt').min = 0; $('lt').max = (120 - T_MIN).toFixed(4); $('lt').step = 0.001;
+$('lt').addEventListener('input', e => { lStop(); lSet(120 - +e.target.value); });
+$('lplay').addEventListener('click', () => { if (LRUN){ lStop(); return; } if (LT <= T_MIN + 1e-9) LT = 120; $('lplay').textContent = 'Pause'; let last = performance.now(), lastF = 0;
+  const step = now => { LT = Math.max(T_MIN, LT - (now - last) / 1000 * 7); last = now; $('lt').value = 120 - LT; const full = now - lastF > 120; if (full) lastF = now; drawLadder(full);
+    if (LT <= T_MIN){ lStop(); drawLadder(true); return; } LRUN = requestAnimationFrame(step); }; LRUN = requestAnimationFrame(step); });
+const lGo = target => { lStop(); const from = LT, t0 = performance.now(), dur = 1600;
+  const step = now => { const f = Math.min(1, (now - t0) / dur), e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f); LT = from + (target - from) * e; $('lt').value = 120 - LT; drawLadder(f >= 1 || ((now / 120) | 0) % 2 === 0);
+    if (f < 1) LRUN = requestAnimationFrame(step); else { LRUN = 0; drawLadder(true); } }; LRUN = requestAnimationFrame(step); };
+$('lx2').addEventListener('click', () => { const D = DOf(LT); lGo(Math.max(T_MIN, tOf(D <= 0.0001 ? 1 / 32 : 2 * D))); });
+$('lh2').addEventListener('click', () => lGo(Math.min(120, tOf(DOf(LT) / 2))));
+$('lswp').addEventListener('click', () => { const tp = 60 - LT; lGo(Math.max(T_MIN, Math.min(120, tp < 0 ? tp + 180 : tp))); });
+$('lsw').addEventListener('click', () => { LSW = !LSW; $('lsw').classList.toggle('on', LSW); drawLadder(true); });
+$('lstops').innerHTML = LSTOPS.map(([d, n]) => `<button class="btn" type="button" data-d="${d}">${esc(n)}</button>`).join('');
+document.querySelectorAll('#lstops button').forEach(b => b.addEventListener('click', () => lGo(tOf(+b.dataset.d))));
 
 // ================================================================ 4. the spheres
 const EIS = [0, 1, 2, 3, 4, 5].map(k => [Math.cos(k * Math.PI / 3), Math.sin(k * Math.PI / 3), 0]);
@@ -296,4 +400,4 @@ const flev = $('flev'); flev.innerHTML = D.levels.map(l => `<option value="${l.q
 flev.addEventListener('change', () => drawFlow(+flev.value));
 
 // ================================================================ start
-drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
+lSet(120); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
