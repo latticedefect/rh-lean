@@ -296,7 +296,7 @@ let JU = 0, JROT = 0.6, JRUN = 0;
 const jx = $('jx'); jx.addEventListener('input', () => { JU = +jx.value; renderJit(); });
 $('jico').addEventListener('click', () => { JU = 1 - 1 / Math.SQRT2; jx.value = JU; renderJit(); });
 $('jplay').addEventListener('click', () => { if (JRUN){ cancelAnimationFrame(JRUN); JRUN = 0; $('jplay').textContent = 'Jitter'; return; } $('jplay').textContent = 'Stop'; const t0 = performance.now();
-  const st = now => { const s = ((now - t0) / 16000) % 2; JU = 3 * (0.5 - 0.5 * Math.cos(Math.PI * s)); jx.value = JU; JROT += 0.006; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
+  const st = now => { const s = ((now - t0) / 30000) % 2; JU = 6 * (0.5 - 0.5 * Math.cos(Math.PI * s)); jx.value = JU; JROT += 0.006; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
 
 // past the octahedron (twist 1 to 3): a path found numerically by intake/raw/plans_2026-11-18/d_motion/scratch/jitterbug_fold.py on
 // the configurations where the 8 triangles stay rigid and all 12 joints stay shut. Triangle e has corners on the z-, x-, y-axis at the
@@ -353,6 +353,7 @@ const GAUGE = ['#e0453a', '#2f9e44', '#3b6fe0'];   // the plane a point lies in:
 $('jm111').addEventListener('click', () => { JM111 = !JM111; $('jm111').classList.toggle('on', JM111); renderJit(); });
 $('jm100').addEventListener('click', () => { JM100 = !JM100; $('jm100').classList.toggle('on', JM100); renderJit(); });
 function renderJit(){
+  if (JU > 3 + 1e-9) return renderJitFlow();
   if (JU > 1 + 1e-9) return renderJitLate();
   const x = 1 - JU, y = (x + Math.sqrt(4 - 3 * x * x)) / 2, P = icoPoints(x, y), A = adjOf(P, 2), deg = A[0].reduce((s, v) => s + v, 0);
   const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
@@ -400,6 +401,91 @@ function renderJitLate(){
     <span>stage 2 path</span><b>${esc(FOLD.s2.result)}; ${FOLD.s2.kept} of ${FOLD.s2.computed} keyframes kept; joint residual after each step ≤ ${FOLD.s2.residual.toExponential(1)}</b>
     <span>{111} planes</span><b>the tetrahedron’s 4 faces lie in {111} planes; the final triangle is its bottom face</b><span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>`;
 }
+
+// ---------------------------------------------------------------- twist 3 to 6: the walk's Ricci flow, then the swap
+// The record's flow x ↦ x − dt·H x, H = (3I − B)D (RH.Thesis.RicciClip.flowMap; rate 3 − 2√2 proved at 167 by ricci_flow_gap_167, measured
+// at every level by d_motion/scratch/ricci_levels.py) fixes the photon and shrinks each cusp mode at its own rate. Here the stacked
+// triangle's centroid carries the photon, its apex height the level's second slowest mode (λ₂) and its base the slowest (λ₁). Twist 3 to 4
+// is the flow divided by the slowest mode's decay (the apex falls onto the base); 4 to 5 the slowest mode itself (the base closes on the
+// centroid); 5 to 6 the swap r ↦ 2M − r, run as 4 to 5 backwards with the base reversed, so the two ends come out exchanged.
+const RIC = D.ricci, JT = 1;   // flow time is measured in units of the slowest mode's time 1/λ₁
+let JSTACK = null;
+function stackTri(){ if (!JSTACK) JSTACK = lateTriangles(3).tris.find(t => t.e.every(v => v < 0)).T; return JSTACK; }
+function flowLevel(){ return RIC.levels.find(l => l.q === BQ && l.lam2 !== null) || RIC.levels.find(l => l.q === 167); }
+function flowState(u){
+  const L = flowLevel(), [A, B, C] = stackTri(), G = [0, 1, 2].map(i => (A[i] + B[i] + C[i]) / 3), a = v3.mul(v3.sub(A, C), 0.5), v = v3.sub(B, v3.mul(v3.add(A, C), 0.5));
+  const dl = Math.max(L.lam2 - L.lam1, 1e-12), clock = s => s >= 1 ? Infinity : JT * s / (1 - s) / L.lam1;
+  let fh = 1, fb = 1, t, stage;
+  if (u <= 4){ t = clock(u - 3); fh = Math.exp(-dl * t); stage = 3; }
+  else if (u <= 5){ t = clock(u - 4); fh = 0; fb = Math.exp(-L.lam1 * t); stage = 4; }
+  else { t = clock(6 - u); fh = 0; fb = -Math.exp(-L.lam1 * t); stage = 5; }
+  const base = v3.sub(G, v3.mul(v, fh / 3));
+  return {L, G, t, fh, fb, stage, nrm: v3.cross(v3.sub(A, C), v3.sub(B, C)), P: [v3.add(base, v3.mul(a, fb)), v3.add(G, v3.mul(v, 2 * fh / 3)), v3.sub(base, v3.mul(a, fb))]}; }
+// the Fano plane on the triangle: corners 100, 010, 001, midpoints 110, 011, 101, centroid 111; 3 sides, 3 medians and the inscribed ellipse
+const FANO_PTS = ['100', '010', '001', '110', '011', '101', '111'], FANO_LINES = [[0, 3, 1], [1, 4, 2], [0, 5, 2], [0, 4, 6], [1, 5, 6], [2, 3, 6], [3, 4, 5]];
+const popc = x => { let c = 0; while (x){ x &= x - 1; c++; } return c; };
+const FANO = (() => { const lab = FANO_PTS.map(b => parseInt(b, 2)), xor = FANO_LINES.filter(l => (lab[l[0]] ^ lab[l[1]] ^ lab[l[2]]) === 0).length, basis = [];
+  FANO_LINES.map(l => l.reduce((w, i) => w | (1 << i), 0)).forEach(w => { let x = w; basis.forEach(b => { x = Math.min(x, x ^ b); }); if (x){ basis.push(x); basis.sort((p, q) => q - p); } });
+  const we = new Array(8).fill(0), we8 = new Array(9).fill(0);
+  for (let m = 0; m < (1 << basis.length); m++){ let c = 0; basis.forEach((b, i) => { if (m >> i & 1) c ^= b; }); const w = popc(c); we[w]++; we8[w + (w & 1)]++; }
+  const rm13 = enumerate(CODES[2].c); return {xor, k: basis.length, we, we8, rm: we8.join() === rm13.join()}; })();
+function walkAngles(n){ const l = Math.hypot(...n); return [0, 1, 2].map(c => Math.acos(Math.abs(n[c]) / l)); }
+function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle: base along x, apex up
+  const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2 + 22, S = 140;
+  g.fillStyle = cssv('--panel'); g.fillRect(0, 0, Wd, Hd);
+  const [A0, B0, C0] = stackTri(), G0 = [0, 1, 2].map(i => (A0[i] + B0[i] + C0[i]) / 3), unit = w => v3.mul(w, 1 / Math.hypot(...w)), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const ex = unit(v3.sub(A0, C0)), ey = unit(v3.sub(B0, v3.mul(v3.add(A0, C0), 0.5)));
+  const pr = p => { const d = v3.sub(p, G0); return [cx + S * dot(d, ex), cy - S * dot(d, ey), 0]; };
+  const F = flowState(JU), L = F.L, [P0, P1, P2] = F.P, G = F.G, mid = (p, q) => v3.mul(v3.add(p, q), 0.5);
+  const pts = [P0, P1, P2, mid(P0, P1), mid(P1, P2), mid(P0, P2), G], Q = pts.map(pr);
+  const Dk = 2 + (L.q - 1) * Math.abs(F.fb), rp = Math.max(0.5, (Dk - 1) / 2), rm = Math.min(0.5, (Dk - 1) / 2), M = Dk / 4;
+  // the hole: the Steiner inellipse G + cos θ (apex − G)/2 + sin θ (P0 − P2)/(2√3), through the three midpoints, the incircle when the
+  // triangle is equilateral, Fano's seventh line; inside it the inner horizon at r₋/r₊ of its size
+  const e1 = v3.mul(v3.sub(P1, G), 0.5), e2 = v3.mul(v3.sub(P0, P2), 1 / (2 * Math.sqrt(3)));
+  const ring = k => Array.from({length: 97}, (_, i) => { const th = 2 * Math.PI * i / 96; return pr(v3.add(G, v3.add(v3.mul(e1, k * Math.cos(th)), v3.mul(e2, k * Math.sin(th))))); });
+  const path = (P, close) => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); if (close) g.closePath(); };
+  const outer = ring(1); g.fillStyle = '#05060a'; path(outer, true); g.fill();
+  g.strokeStyle = cssv('--live'); g.lineWidth = 1.6; path(outer, true); g.stroke();
+  g.setLineDash([3, 3]); g.strokeStyle = '#9aa0aa'; g.lineWidth = 1.2; path(ring(rm / rp), true); g.stroke(); g.setLineDash([]);
+  if (JM111){ g.globalAlpha = 0.14; g.fillStyle = cssv('--accent'); path(Q.slice(0, 3), true); g.fill(); g.globalAlpha = 1; }
+  g.strokeStyle = cssv('--ink'); g.lineWidth = 1.5; path(Q.slice(0, 3), true); g.stroke();
+  g.setLineDash([4, 4]); g.strokeStyle = cssv('--muted'); g.lineWidth = 1; [[0, 4], [1, 5], [2, 3]].forEach(([i, j]) => { path([Q[i], Q[j]]); g.stroke(); }); g.setLineDash([]);
+  [3, 4, 5].forEach(i => { g.fillStyle = cssv('--muted'); g.beginPath(); g.arc(Q[i][0], Q[i][1], 3.2, 0, 2 * Math.PI); g.fill(); });
+  g.fillStyle = cssv('--live'); g.beginPath(); g.arc(Q[6][0], Q[6][1], 5, 0, 2 * Math.PI); g.fill();
+  [0, 1, 2].forEach(i => { g.fillStyle = GAUGE[i]; g.beginPath(); g.arc(Q[i][0], Q[i][1], 5.5, 0, 2 * Math.PI); g.fill(); });
+  const gs = pr(G), names = ['spinAxis D', 'D/4', '½'];
+  g.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  Q.forEach((q, i) => { let dx = q[0] - gs[0], dy = q[1] - gs[1], l = Math.hypot(dx, dy); if (l < 1){ dx = i < 3 ? 0 : -0.6; dy = i < 3 ? -1 : 0.8; l = 1; }
+    const off = i < 3 ? 26 : 15, x = i === 6 ? q[0] + 22 : q[0] + dx / l * off, y = i === 6 ? q[1] + 12 : q[1] + dy / l * off;
+    g.fillStyle = i === 6 ? cssv('--live') : cssv('--muted'); g.fillText(FANO_PTS[i], x, y - (i < 3 ? 7 : 0)); if (i < 3){ g.fillStyle = GAUGE[i]; g.fillText(names[i], x, y + 7); } });
+  const shape = F.stage === 3 ? (JU > 3.999 ? 'a line' : 'the flow at the slowest mode: triangle to line') : F.stage === 4 ? (JU > 4.999 ? 'a dot: the photon' : 'the slowest mode: line to dot') : (JU > 5.999 ? 'the line, its ends exchanged' : 'the swap: through the dot');
+  $('jxv').textContent = `${JU.toFixed(3)} — ${shape}`;
+  const tt = isFinite(F.t) ? `${F.t.toFixed(3)} (λ₁t = ${(F.t * L.lam1).toFixed(3)})` : '∞', ang = walkAngles(F.nrm).map(x => x * 180 / Math.PI);
+  $('cap-jit').innerHTML = `Twist 3 to 6: the walk's Ricci flow at level q = ${L.q}, the level chosen in the Brandt section below. The record's flow x ↦ x − dt·H x with H = (3I − B)D fixes the photon and shrinks each cusp mode at its own rate. Here the triangle's centroid (gold) carries the photon, its apex height the second slowest mode (λ₂ = ${L.lam2}) and its base the slowest (λ₁ = ${L.lam1}); the slider runs in units of the slowest mode's time 1/λ₁, so what changes from level to level is how much faster the apex falls, λ₂/λ₁ = ${(L.lam2 / L.lam1).toFixed(3)}. From 3 to 4 the flow is divided by the slowest mode's decay, the frame of ricci_flow_gap_167, and the apex falls onto the base. From 4 to 5 the slowest mode decays and the base closes on the centroid: the limit c·photon of ricci_flow_tendsto_167. From 5 to 6 comes the swap r ↦ 2M − r: the two ends pass through the dot and come out exchanged. Drawn on the triangle is the Fano plane: 3 corners, 3 midpoints and the centroid; 3 sides, 3 medians, and as the seventh line the ellipse through the midpoints, which is the incircle while the triangle is equilateral. That ellipse is filled as the hole, with the inner horizon dashed inside. The corners are read as the fold's three axes spinAxis D, D/4 and ½ at D = 2 + (q − 1)·|base|. The fold proves r₊ = spinAxis D, r₋ = ½ and M = D/4 (foldKerr_horizons), and the three meet exactly at D = 2 (threeAxes_merge_iff). That reading, and which mode goes to which corner, are this page's picture, not Lean statements.`;
+  $('jit-facts').innerHTML = `<div class="kv"><span>stage</span><b>${esc(shape)}</b><span>level</span><b>q = ${L.q}, ${L.n} classes; λ₁ = ${L.lam1}, λ₂ = ${L.lam2}, largest ${L.lammax}</b>
+    <span>flow time, amplitudes</span><b>t = ${tt}; apex ${F.fh.toFixed(4)}, base ${F.fb.toFixed(4)}</b>
+    <span>rate at this level</span><b class="${L.lam1 >= RIC.gap ? 'okc' : 'warn'}">λ₁ = ${L.lam1} ${L.lam1 >= RIC.gap ? '≥' : '<'} 3 − 2√2 = ${RIC.gap.toFixed(6)}; ${RIC.N} steps at dt = 1/18 end ${L.dist.toExponential(2)} from c·photon, bound ${L.bound.toExponential(2)}</b>
+    <span>the fold read on the corners</span><b>D = ${Dk.toFixed(4)}: r₊ = ${rp.toFixed(4)}, r₋ = ${rm.toFixed(4)}, M = D/4 = ${M.toFixed(4)}, r₋/r₊ = ${(rm / rp).toFixed(4)}${F.stage === 5 ? '; the spinAxis corner now sits where ½ was' : ''}</b>
+    <span>Fano plane over F₂</span><b class="${FANO.xor === 7 && FANO.k === 4 && FANO.rm ? 'okc' : 'warn'}">${FANO.xor} of 7 lines add to 0; the 7 lines span [7, ${FANO.k}, 3] with weights ${esc(weStr(FANO.we))}; with a parity bit ${esc(weStr(FANO.we8))}, ${FANO.rm ? 'equal to' : 'not'} RM(1, 3) at D = 8</b>
+    <span>walk angle</span><b>the triangle's normal makes ${ang.map(x => x.toFixed(4) + '°').join(', ')} with the x, y, z axes; arccos(1/√3) = ${(Math.acos(1 / Math.sqrt(3)) * 180 / Math.PI).toFixed(4)}°, and tan(θ − π/4) = ${Math.tan(ang[0] * Math.PI / 180 - Math.PI / 4).toFixed(6)} = (√2 − 1)²</b></div>
+    <p class="note">The flow is the record's (proved at 167, measured at every level). Putting its modes on the triangle's corners, the Fano labels and the Kerr reading of the corners are this page's picture.</p>`;
+}
+// the flow at every level (Brandt section)
+function renderRicci(){
+  const lv = RIC.levels.filter(l => l.lam1 !== null), cur = lv.find(l => l.q === BQ), mn = lv.reduce((a, b) => (b.lam1 < a.lam1 ? b : a)), l167 = lv.find(l => l.q === 167);
+  const tip = (l, k) => `q = ${l.q}, ${l.n} classes: λ₁ = ${l.lam1}${l.lam2 !== null ? `, λ₂ = ${l.lam2}` : ''}, largest ${l.lammax} (${k})`;
+  plot($('c-bricci'), {w: 560, h: 300, x: {min: 0, max: 300, label: 'level q'}, y: {min: 0.1, max: 20, log: true, label: 'eigenvalue of H = (3I − B)D'},
+    hlines: [{y: RIC.gap, label: '3 − 2√2', color: 'var(--live)'}],
+    series: [{pts: lv.filter(l => l.lam2 !== null).map(l => [l.q, l.lam2, tip(l, 'λ₂')]), color: 'var(--open)', r: 2.6},
+      {pts: lv.map(l => [l.q, l.lam1, tip(l, 'λ₁')]), color: 'var(--accent)', r: 3},
+      ...(cur ? [{pts: [[cur.q, cur.lam1, tip(cur, 'chosen level')]], color: 'var(--ink)', open: true, r: 7}] : [])]});
+  $('cap-bricci').innerHTML = `${lv.length} levels have a cusp mode (q = 13 has one class and none). At every one H is symmetric, kills the photon 1/w and nothing else, has λ₁ ≥ 3 − 2√2 and largest eigenvalue ≤ 18 (here at most ${Math.max(...lv.map(l => l.lammax))}): what the 167 proof uses for the rate at dt ≤ 1/18 holds at each level, numerically (${RIC.allok ? 'yes, at all' : 'NOT at all'}). The smallest λ₁ is ${mn.lam1} at q = ${mn.q}, the level nearest the Ramanujan edge; at 167 it is ${l167.lam1}. ${cur ? `Level ${cur.q}: λ₁ = ${cur.lam1}${cur.lam2 !== null ? `, λ₂ = ${cur.lam2}` : ' (one cusp mode)'}; ${RIC.N} steps at dt = 1/18 end ${cur.dist.toExponential(2)} from c·photon, inside the bound ${cur.bound.toExponential(2)}.` : ''}`;
+  const n = [-1, -1, -1], ang = walkAngles(n)[0], th = Math.acos(1 / Math.sqrt(3));
+  $('b-walk').innerHTML = `<div class="kv"><span>a backward step</span><b>On the 3-regular tree of T₂ a step goes back with probability 1/3 = cos² θ, so θ = arccos(1/√3) = ${(th * 180 / Math.PI).toFixed(4)}° (gap_eq_angle at q = 2)</b>
+    <span>the gap</span><b>tan(θ − π/4) = ${Math.tan(th - Math.PI / 4).toFixed(6)} = (√2 − 1)² = 3 − 2√2 (magic_angle), the rate of ricci_flow_gap_167</b>
+    <span>on the jitterbug</span><b>Each rigid triangle lies in a {111} plane, with normal a cube diagonal (±1, ±1, ±1)/√3. Its angle with each coordinate axis is ${(ang * 180 / Math.PI).toFixed(4)}°, the same θ. At the octahedron every corner sits on a coordinate axis, the axis of one of the three half-turns the fold keeps.</b></div>
+    <p class="note">The two angles agree because both cosines are 1/√3. No Lean statement ties the jitterbug to the walk.</p>`;
+  if (JU > 3 + 1e-9) renderJit(); }
 
 // ---------------------------------------------------------------- Kerr
 function renderKerr(){
@@ -495,6 +581,7 @@ function renderBrandt(){
       {pts: tn.filter(p => !issq(p[0])), color: 'var(--accent)', r: 2.6}, {pts: tn.filter(p => issq(p[0])), color: 'var(--live)', r: 4}]});
   $('cap-btr').innerHTML = `level ${BTQ}, genus ${gg}: at the squares t(n) = ${tn.filter(p => issq(p[0])).map(p => p[1].toFixed(3)).join(', ')}; off them at most ${off.toFixed(3)}.
     Σ t(n)/n to n = 100 is ${s1.toFixed(4)} against ζ(2) truncated alike ${z1.toFixed(4)}; Σ t(n)/n² is ${s2.toFixed(4)} against ${z2.toFixed(4)}. The reflected trace reaches ${rmax.toFixed(3)}: the two Fricke sectors each carry it with opposite signs, and their sum drops it. Points beyond the frame are not drawn.`;
+  renderRicci();
 }
 
 // ---------------------------------------------------------------- all
