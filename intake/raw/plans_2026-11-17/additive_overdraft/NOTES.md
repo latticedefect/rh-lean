@@ -127,11 +127,12 @@ to 2. The far frequencies are the positive extension of the level's own form; th
 | **`weilForm_ge_of_grass_completion`** | for `x > 1`: frequencies `s_j > log x`, weights `d_j`, photon weight `c` making `archKernel τ − 2 Re (eulerDet'/eulerDet)(½ + iτ) + Σ d_j cos(τ s_j) + c·photonK(log x) τ ≥ 0` for `τ > 0` give `(2 − c)·poleMoment g² ≤ weilForm x g` on every level-`x` window, photon-free or not |
 | `two_sub_le_weight_of_grass_completion` | under the same hypothesis, `2 − weilForm x g / poleMoment g² ≤ c` for every level-`x` window with `poleMoment g ≠ 0` |
 | `fullLevel_of_grass_completion` | under the same hypothesis with `c ≤ 2`, `FullLevel x` (the whole form, pole term included, `≥ 0` on every level-`x` window) |
+| **`riemannHypothesis_of_grass_ladder`** | the grass ladder door: one such completion with `c ≤ 2` at an integer level `n₀ ≥ 2`, and at every integer `n ≥ n₀` the domination of the frozen `fullLevel_succ_of_domination` (the stretched level-`n` kernel under the level-`(n + 1)` kernel up to far cosines), give RH: `FullLevel` climbs from `n₀`, gives `PFLevel` at every level above, `pfLevel_mono` carries it down to `4`, and the frozen `riemannHypothesis_of_pfLevel_ge_four` closes |
 
 A composition of sealed statements (`weilForm_eq_kernel_photon`, `integral_sq_Ex`, `photon_reads_pole`, `spectral_cossum_far`,
 the integrability lemmas) with the intake `Ex_eq_archKernel_sub_logDeriv`. They are the even half of the measured `κ` interval:
 any window with a small Weil form against its pole moment bounds every completion's weight from below. The door they apply to
-is the intake `RH.Sections.pfLevel_of_grass_completion`: they constrain its input, and they are not a door to RH. Not in Lean:
+is `RH.Sections.pfLevel_of_grass_completion`: they constrain its input. At weight `c ≤ 2` the input gives the whole level, and that is the base of the domination ladder: `riemannHypothesis_of_grass_ladder` (2026-11-19, written and compiled with `test.sh`, standard axioms) needs one completion at one level and a domination at every level above it, where the sealed `riemannHypothesis_of_pinned_completions` needs a completion at every level. Not in Lean:
 the odd half (`κ ≤ κ_max`) needs the sine-transform forms of `photon_reads_pole`, `integral_sq_Ex` and `spectral_cossum_far` for
 odd windows, which the record does not have; and the converse (Krein's extension).
 
@@ -165,8 +166,8 @@ All three doors go onto the sealed photon-free route (`zeta_ne_zero_of_photonFre
 `lean_minimal_hypotheses` on `weilForm_ge_of_Ex_completion`: every explicit hypothesis is load-bearing (`1 < x` for
 `integral_sq_Ex`, the far frequencies beyond `log x`, the kernel inequality, the window).
 
-Seal (not run; Tom has not asked): `/usr/bin/python3 scripts/seal_whole.py seal SquareDoor`. `PoleWeight.lean` would need
-`Sections SectionsGrassmann SectionsLevel PoleWeight` together; `SquareDoor` carries its content on the sealed kernel.
+Sealed whole by `scripts/seal_whole.py`: `SquareDoor`, and `PoleWeight` with its door `riemannHypothesis_of_grass_ladder` (2026-11-19, on the
+`Sections`, `SectionsGrassmann`, `SectionsLevel` modules of unit 63).
 
 ## What it does not say
 
