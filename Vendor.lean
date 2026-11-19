@@ -3258,6 +3258,7 @@ import Vendor.Whole.Nov18.JitterbugStates
 import Vendor.Whole.Nov18.KernelOverlap
 import Vendor.Whole.Nov18.OverlapGap
 import Vendor.Whole.Nov18.RamanujanDoor
+import Vendor.Whole.Nov18.Reflection
 import Vendor.Whole.Nov18.SheetIdentity
 import Vendor.Whole.Nov18.TwoSheets
 import Vendor.Whole.Oct30.Lucas
