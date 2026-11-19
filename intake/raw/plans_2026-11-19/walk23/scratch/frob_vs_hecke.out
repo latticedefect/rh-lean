@@ -1,0 +1,9 @@
+closed walks N_k: [6, 2, 0, 11, 16, 42, 75, 86, 256, 587] ; photon 2^k + 1 off, scaled: c(k) = [np.float64(4.0), np.float64(-0.7071), np.float64(-2.5), np.float64(0.7071), np.float64(-0.25), np.float64(1.591)]
+zero side 2cos(k theta) summed: [np.float64(4.0), np.float64(-0.7071), np.float64(-2.5), np.float64(0.7071), np.float64(-0.25), np.float64(1.591)]
+L  2: d(Frobenius Gram = Weil form, best scalar times Hecke Gram) = 0.454 (scalar +2.309);  Weil form min eig +1.15e+00, rank 3;  Hecke Gram min eig +5.07e-16, rank 2
+L  3: d(Frobenius Gram = Weil form, best scalar times Hecke Gram) = 0.561 (scalar +2.024);  Weil form min eig +7.16e-01, rank 4;  Hecke Gram min eig -5.84e-17, rank 2
+L  4: d(Frobenius Gram = Weil form, best scalar times Hecke Gram) = 0.634 (scalar +1.590);  Weil form min eig +5.68e-16, rank 4;  Hecke Gram min eig -8.32e-16, rank 2
+L  6: d(Frobenius Gram = Weil form, best scalar times Hecke Gram) = 0.720 (scalar +1.542);  Weil form min eig -1.57e-15, rank 4;  Hecke Gram min eig -3.04e-16, rank 2
+L  8: d(Frobenius Gram = Weil form, best scalar times Hecke Gram) = 0.669 (scalar +1.542);  Weil form min eig -2.95e-15, rank 4;  Hecke Gram min eig -5.60e-16, rank 2
+L 12: d(Frobenius Gram = Weil form, best scalar times Hecke Gram) = 0.694 (scalar +1.558);  Weil form min eig -1.07e-15, rank 4;  Hecke Gram min eig -1.31e-15, rank 2
+U_5(cos theta) = 0.5978527751  = sum_i e^{i(5-2i)theta} = 0.5978527751
