@@ -98,3 +98,13 @@ Tom, 2026-11-19: "fix this", "its pretty obvious how it bring the heat back", "t
   when every zero is within the bound at every prime (the `⇐` takes a prime past `e^{1/(β − ½)}`).
 * What it is: an equivalence. The open input of the window door is `RamanujanAt q` at one prime, RH-strength
   (`rh_iff_ramanujanAt`); at the zero level any infinite set of primes decides, and the bands `1/log p` shrink with `p`.
+
+## Quick test: the finite side of the one-prime door (not a receipt)
+
+`scratch/stein_inertia.py` (`.out` beside it): on the Brandt modules of levels 23, 37, 101, 103, 131, 199, `B(2)/√8` has
+one eigenvalue outside the unit disk (the photon, `3/√8`; the largest cusp eigenvalue is 1.618 … 2.782 against
+`2√2 = 2.828`), and every form `G` with `8G − B(2)ᵀ G B(2)` positive definite (5 random right sides per level) has exactly
+one negative direction. This is the Stein inertia theorem (classical, not in Lean): with Ramanujan at 2, a Brandt form whose
+`T₂`-deficit is positive has the Hodge shape, one negative direction. So the deficit forms of `RamanujanAt 2` and the
+no-negative-plane forms of the Hodge-index limit doors are, at each Brandt level, the same forms; what neither door has is
+their convergence to `ζ`'s Weil form on windows.
