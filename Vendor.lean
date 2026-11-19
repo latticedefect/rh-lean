@@ -9,7 +9,6 @@ import Vendor.FLT.Definitions.Def_AlgebraicCurve_IsCurveOver
 import Vendor.FLT.Definitions.Def_AlgebraicCurve_PlaceEvaluation
 import Vendor.FLT.Definitions.Def_AlgebraicCurve_PlacesOverDVR
 import Vendor.FLT.Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Vendor.FLT.Definitions.Def_AlgebraicCurve_Repartitions
 import Vendor.FLT.Definitions.Def_CerednikDrinfeld_ClassSetGraph
 import Vendor.FLT.Definitions.Def_CerednikDrinfeld_Ribbon
 import Vendor.FLT.Definitions.Def_CohCarrier_Level

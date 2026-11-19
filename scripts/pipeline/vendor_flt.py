@@ -26,7 +26,8 @@
 # in both folders must be empty in <mod-dir>. Vendor/FLT/ is rewritten from scratch on each run (except with --record).
 # 2026-11-19: <mod-dir> rebuilt from the upstream files of the 1217 (plus the five DUP bundles and P2M/Util.lean), and
 # --extra holds the 20 files that state brandt_ramanujan's FLT inputs (Tom: "Statements only (20 files)"); the run
-# reproduces the 1217 byte for byte (intake/raw/plans_2026-11-16/brandt_ramanujan/NOTES.md).
+# reproduces the 1217 byte for byte (intake/raw/plans_2026-11-16/brandt_ramanujan/NOTES.md). One of the 20,
+# Def_AlgebraicCurve_Repartitions, is P2MDUP (below): 19 are written, 1236 files in all.
 import os, re, shutil, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -43,6 +44,10 @@ PORTS_JSON = os.path.join(REPO, 'scripts/pipeline/vendor_flt_ports.json')
 # hash-identical; one theorem's proof term differs (QuaternionAlgebra.ClassSet.mk_mul_of_mem), its statement identical).
 DUP = {'Def_QuaternionAlgebra_ReducedNorm', 'Def_QuaternionAlgebra_Order', 'Def_QuaternionAlgebra_ClassSetHecke',
        'Def_Submodule_FiniteAdeleBox', 'Def_FLTPrelim_GaloisRep'}
+# FLT Definitions files Vendor/P2M already carries (unit 31, 063da8fd3; the same upstream file up to P2M's three set_option
+# lines): not vendored here, their importers point at the Vendor/P2M copy, so Vendor.lean does not declare them twice
+# (2026-11-19: Vendor/FLT's copy, from --extra, clashed on AlgebraicCurve.riemannRochSpace).
+P2MDUP = {'Def_AlgebraicCurve_Repartitions'}
 
 PORTED = json.load(open(PORTS_JSON, encoding='utf-8')) if os.path.exists(PORTS_JSON) else {}
 INST = re.compile(rb"((?<![\w'])inst[\w']*)_definitions\b")
@@ -77,6 +82,8 @@ for p in files:   # every import of the closure resolves inside it (or is Mathli
         assert m.replace('.', '/') + '.lean' in where, ('import outside the closure', p, m)
 for b in DUP:
     assert os.path.exists(os.path.join(REPO, 'Definitions', b + '.lean')), ('bundle missing', b)
+for b in P2MDUP:
+    assert os.path.exists(os.path.join(REPO, 'Vendor', 'P2M', 'Definitions', b + '.lean')), ('Vendor/P2M copy missing', b)
 
 IMP = re.compile(rb'^import (Definitions|Theorems|P2M\.Sol)\.(\S+)(.*)$')
 def rewrite(t):
@@ -91,7 +98,9 @@ def rewrite(t):
                 m = IMP.match(ln.rstrip(b'\r\n'))
                 if m:
                     kind, rest, tail = m.group(1), m.group(2), m.group(3)
-                    if not (kind == b'Definitions' and rest.decode() in DUP):
+                    if kind == b'Definitions' and rest.decode() in P2MDUP:
+                        ln = b'import Vendor.P2M.Definitions.' + rest + tail + ln[len(ln.rstrip(b'\r\n')):]; n += 1
+                    elif not (kind == b'Definitions' and rest.decode() in DUP):
                         ln = b'import Vendor.FLT.' + kind + b'.' + rest + tail + ln[len(ln.rstrip(b'\r\n')):]; n += 1
             else: header = False
         out.append(ln)
@@ -112,8 +121,8 @@ def generate(p):
     return t, n, k
 
 dst = os.path.join(REPO, 'Vendor', 'FLT')
-todo = [p for p in files if p != 'P2M/Util.lean' and not (p.startswith('Definitions/') and p[len('Definitions/'):-5] in DUP)]
-skipped = [p for p in files if p.startswith('Definitions/') and p[len('Definitions/'):-5] in DUP]
+todo = [p for p in files if p != 'P2M/Util.lean' and not (p.startswith('Definitions/') and p[len('Definitions/'):-5] in DUP | P2MDUP)]
+skipped = [p for p in files if p.startswith('Definitions/') and p[len('Definitions/'):-5] in DUP | P2MDUP]
 
 def hunks(a, b):   # minimal [old, new] pairs turning a into b, each old block unique in a (context lines added until it is)
     A = a.splitlines(keepends=True); B = b.splitlines(keepends=True); out = []

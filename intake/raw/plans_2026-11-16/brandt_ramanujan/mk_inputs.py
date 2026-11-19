@@ -6,7 +6,8 @@
 # For each FLT theorem file Theorems/Thm_<Stem>.lean in <cache-dir> (anthropics/fermats-last-theorem @ 6e837e753555,
 # read as data) listed in STEMS, writes <out-dir>/<Stem>.lean:
 #   * its import lines, rewritten as scripts/pipeline/vendor_flt.py rewrites them (Definitions./Theorems./P2M.Sol. ->
-#     Vendor.FLT.…, the five frozen bundles -> our Definitions.…), its own P2M.Sol import dropped (the proof);
+#     Vendor.FLT.…, the five frozen bundles -> our Definitions.…, P2MDUP -> Vendor.P2M.Definitions.…), its own P2M.Sol
+#     import dropped (the proof);
 #   * its `attribute [-instance]` / `[-simp]` lines, one name per line, rule INST applied (`inst…_definitions` ->
 #     `inst…_vendor`), less the names in --drop (names absent from the statement-only environment, found by compiling);
 #   * its `set_option` / `open` lines, verbatim, and `open` of the theorem name's namespace prefixes (a `theorem A.B.c`
@@ -56,6 +57,7 @@ STEMS = {   # stem -> role on the proof path (the docstring's second sentence)
 }
 DUP = {'Def_QuaternionAlgebra_ReducedNorm', 'Def_QuaternionAlgebra_Order', 'Def_QuaternionAlgebra_ClassSetHecke',
        'Def_Submodule_FiniteAdeleBox', 'Def_FLTPrelim_GaloisRep'}
+P2MDUP = {'Def_AlgebraicCurve_Repartitions'}   # as scripts/pipeline/vendor_flt.py: the Vendor/P2M copy is the one imported
 INST = re.compile(r"((?<![\w'])inst[\w']*)_definitions\b")
 OPEN = '([{⦃'; CLOSE = ')]}⦄'
 
@@ -85,7 +87,9 @@ def convert(stem, text, drop):
             if l.strip() == 'import ' + own: continue
             if m:
                 kind, rest = m.group(1), m.group(2)
-                l = ('import Definitions.' + rest) if (kind == 'Definitions' and rest in DUP) else ('import Vendor.FLT.' + kind + '.' + rest)
+                l = ('import Definitions.' + rest) if (kind == 'Definitions' and rest in DUP) else \
+                    ('import Vendor.P2M.Definitions.' + rest) if (kind == 'Definitions' and rest in P2MDUP) else \
+                    ('import Vendor.FLT.' + kind + '.' + rest)
             out_imp.append(l)
         elif l.startswith('attribute [-'):
             kind = l[len('attribute [-'):l.index(']')]
