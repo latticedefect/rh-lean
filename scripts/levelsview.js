@@ -414,7 +414,69 @@ function renderKerr(){
   bars($('c-tri'), {w: 520, h: 260, y: {max: 0.2, label: '|1/n − 1/6|'}, cats: ns.map(n => ({label: `${n}${name[n] ? '\n' + name[n] : ''}`, bars: [{v: Math.abs(1 / n - 1 / 6), color: 1 / n - 1 / 6 > 1e-12 ? 'var(--accent)' : Math.abs(1 / n - 1 / 6) < 1e-12 ? 'var(--muted)' : 'var(--open)', text: (1 / n - 1 / 6).toFixed(3), tip: `(2,3,${n}): ${1 / n - 1 / 6 > 1e-12 ? 'sphere' : Math.abs(1 / n - 1 / 6) < 1e-12 ? 'flat' : 'hyperbolic'}`}]}))});
 }
 
+// ---------------------------------------------------------------- Brandt levels
+const BR = D.brandt, BRQ = BR.levels.map(l => l.q), R2B = 2 * Math.SQRT2;
+let BQ = 23, BTQ = '9973', BLASTD = null;
+const bsel = $('bq'), btsel = $('btq');
+bsel.innerHTML = BR.levels.map(l => `<option value="${l.q}">${l.q}: genus ${l.genus}${l.monster ? ', Ogg prime' : ''}${l.q % 8 === 7 ? ', QR code prime' : ''}</option>`).join('');
+btsel.innerHTML = Object.keys(BR.traces).sort((a, b) => +a - +b).map(q => `<option value="${q}">${q}</option>`).join('');
+bsel.value = BQ; btsel.value = BTQ;
+bsel.addEventListener('change', () => { BQ = +bsel.value; renderBrandt(); });
+btsel.addEventListener('change', () => { BTQ = btsel.value; renderBrandt(); });
+document.querySelectorAll('[data-bq]').forEach(b => b.addEventListener('click', () => { BQ = +b.dataset.bq; bsel.value = BQ; renderBrandt(); }));
+function curvePoints(lams, rmax){ // N_r = 2^r + 1 − Σ (α^r + ᾱ^r), α ᾱ = 2, α + ᾱ = λ; |λ| ≤ 2√2 so α = √2 e^{iθ}
+  const out = []; for (let r = 1; r <= rmax; r++){ let s = 0; lams.forEach(l => { const th = Math.acos(Math.max(-1, Math.min(1, l / R2B))); s += 2 * Math.pow(Math.SQRT2, r) * Math.cos(r * th); }); out.push(Math.pow(2, r) + 1 - s); } return out; }
+function polyStr(c){ const n = c.length - 1, sup = d => String(d).split('').map(x => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+x]).join(''); if (n === 0) return '1';
+  return c.map((a, i) => { const d = n - i; if (a === 0) return ''; const mag = Math.abs(a), co = (mag === 1 && d > 0) ? '' : String(mag); return `${a < 0 ? ' − ' : (i ? ' + ' : '')}${co}${d > 0 ? 'x' + (d > 1 ? sup(d) : '') : ''}`; }).join('').trim(); }
+function renderBrandt(){
+  const q1 = Math.round(DV - 1), onRung = Math.abs(DV - 1 - q1) < 0.006 && BRQ.includes(q1);
+  if (onRung && BLASTD !== DV){ BQ = q1; bsel.value = BQ; }
+  BLASTD = DV;
+  $('bq-follow').innerHTML = onRung ? `following the slider: D = ${dLabel(DV)} is the rung of level ${q1}` : `the slider follows level q at D = q + 1 (now D = ${dLabel(DV)}, the rung of q = ${(DV - 1).toFixed(2)})`;
+  const L = BR.levels.find(l => l.q === BQ), cusp = L.even.concat(L.odd);
+  // Kerr modes on the circle
+  const circ = Array.from({length: 73}, (_, i) => { const t = Math.PI * i / 72; return [Math.cos(t), Math.sin(t)]; });
+  const mode = (l, sg) => { const c = l / R2B, t = Math.acos(Math.max(-1, Math.min(1, c))); return [Math.cos(t), Math.sin(t), `λ = ${l.toFixed(5)} (${sg}): λ/2√2 = ${c.toFixed(4)}, ω = ${(t / Math.LN2).toFixed(4)}, real`]; };
+  plot($('c-bkerr'), {w: 380, h: 240, x: {min: -1.2, max: 1.2, label: 'λ / 2√2 = cos(ω log 2)'}, y: {min: 0, max: 1.1, label: 'sin(ω log 2)'},
+    series: [{pts: circ, line: true, r: 0, color: 'var(--muted)'}, {pts: L.even.map(l => mode(l, 'Fricke-even')), color: 'var(--accent)', r: 4}, {pts: L.odd.map(l => mode(l, 'Fricke-odd')), color: 'var(--open)', r: 4},
+      {pts: [[3 / R2B, 0.02, 'photon λ = 3: ρ = 1, ω = −i/2 (RH.KerrModeMap.omega_photon)']], color: 'var(--live)', r: 5}]});
+  const mx = Math.max(0, ...cusp.map(Math.abs)) / R2B;
+  $('cap-bkerr').innerHTML = `${cusp.length} cusp modes at level ${BQ}, all on the circle: the largest |λ|/2√2 is ${mx.toFixed(4)}. ${L.golden.length ? 'Golden block: ' + esc(L.golden.join(', ')) + '.' : ''}`;
+  // the curve
+  const N = curvePoints(cusp, 6), g = L.genus, mg = 2 * g * Math.SQRT2 - Math.abs(N[0] - 3), ok = N.every(x => Math.abs(x - Math.round(x)) < 1e-6 && x > -1e-9);
+  $('b-curve').innerHTML = `<div class="kv"><span>genus</span><b>${g}</b><span>N₁ … N₆</span><b>${N.map(x => Math.round(x)).join(', ')}</b>
+    <span>whole and ≥ 0</span><b class="${ok ? 'okc' : 'warn'}">${ok ? 'yes' : 'no'}</b><span>Hasse–Weil margin 2g√2 − |N₁ − 3|</span><b class="${mg >= -1e-9 ? 'okc' : 'warn'}">${mg.toFixed(3)}</b>
+    <span>tr T₂ on cusp forms</span><b>${Math.round(cusp.reduce((a, b) => a + b, 0))}</b><span>Fricke fixes every class</span><b>${L.fricke_trivial ? 'yes' : 'no'}${L.monster ? ' (Ogg prime)' : ''}</b>
+    <span>q ≡ −1 mod 8 (a QR code)</span><b>${BQ % 8 === 7 ? 'yes: extended QR code of length ' + (BQ + 1) : 'no'}</b>
+    <span>Fricke-even T₂</span><b style="font-size:11px">${esc(polyStr(L.evenPoly))}</b><span>Fricke-odd T₂</span><b style="font-size:11px">${esc(polyStr(L.oddPoly))}</b></div>
+    <div class="cap" style="margin-top:6px">Z(t) of X₀(${BQ}) over F₂ from the eigenvalues; the even polynomial includes the photon factor x − 3.</div>`;
+  // the joins
+  const fm = BR.forms, fr = k => fm[k];
+  $('b-joins').innerHTML = `<div class="tbl" style="margin:0"><table class="lv"><thead><tr><th>join</th><th>forms (LMFDB)</th><th>a₂ traces</th><th>a₃ traces</th></tr></thead><tbody>${BR.joins.map(([a, b, fa, fb]) => {
+    const A = fr(fa)[3], Bb = fr(fb)[3], cur = a === BQ || b === BQ; return `<tr${cur ? ' class="cur"' : ''}><td class="n">${a} → ${b}</td><td class="mono" style="font-size:11px">${fa}, ${fb}</td><td class="n okc">${A[0]} = ${Bb[0]}</td><td class="n warn">${A[1]} ≠ ${Bb[1]}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="cap" style="margin-top:6px">A join moves every T₂ block of q, with its Fricke sign, into q′ (exact division, recomputed here; the five of LIVE_PROOF 2026-11-07). The forms agree at 2 and part at 3, so the primes connect through 2 alone. The tower that keeps every prime goes up through the 167·N Eichler levels (RH.FillM8.Deg501.map167_501).</div>`;
+  // every level
+  const ev = [], od = [], og = [], cur = [];
+  BR.levels.forEach(l => { l.even.forEach(x => ev.push([l.q, x / R2B, `q = ${l.q}: λ = ${x.toFixed(4)} (Fricke-even)`])); l.odd.forEach(x => od.push([l.q, x / R2B, `q = ${l.q}: λ = ${x.toFixed(4)} (Fricke-odd)`])); if (l.monster) og.push([l.q, -1.12, `q = ${l.q}: Ogg prime, Fricke fixes every class`]); });
+  L.even.concat(L.odd).forEach(x => cur.push([BQ, x / R2B]));
+  plot($('c-ball'), {w: 560, h: 300, x: {min: 0, max: 300, label: 'level q'}, y: {min: -1.18, max: 1.12, label: 'λ / 2√2'},
+    hlines: [{y: 1, label: '+1', color: 'var(--open)'}, {y: -1, label: '−1', color: 'var(--open)'}, {y: 3 / R2B, label: 'photon', color: 'var(--live)'}],
+    series: [{pts: ev, color: 'var(--accent)', r: 1.9}, {pts: od, color: 'var(--open)', r: 1.9}, {pts: og, color: 'var(--sealed)', r: 3}, {pts: cur, color: 'var(--live)', r: 3.6}]});
+  // the trace and its reflection
+  const T = BR.traces[BTQ], tot = T['-1'].map((v, i) => v + T['1'][i]), refl = T['-1'].map((v, i) => T['1'][i] - v), gg = tot[0], issq = n => Number.isInteger(Math.sqrt(n));
+  const tn = tot.map((v, i) => [i + 1, v / gg, `n = ${i + 1}: tr T_n / g = ${(v / gg).toFixed(3)} (sectors w = −1: ${T['-1'][i]}, w = +1: ${T['1'][i]})`]);
+  const s1 = tn.reduce((a, p) => a + p[1] / p[0], 0), s2 = tn.reduce((a, p) => a + p[1] / (p[0] * p[0]), 0);
+  let z1 = 0, z2 = 0; for (let m = 1; m <= 10; m++){ z1 += 1 / (m * m); z2 += 1 / Math.pow(m, 4); }
+  const off = Math.max(...tn.filter(p => !issq(p[0])).map(p => Math.abs(p[1]))), rmax = Math.max(...refl.map(v => Math.abs(v))) / gg;
+  plot($('c-btr'), {w: 560, h: 300, x: {min: 0, max: 101, label: 'n'}, y: {min: -1.6, max: 1.8, label: 'trace / genus'},
+    hlines: [{y: 1, label: 'ζ(2s): 1 at squares', color: 'var(--live)'}, {y: 0, label: '0', color: 'var(--muted)'}],
+    series: [{pts: refl.map((v, i) => [i + 1, v / gg, `n = ${i + 1}: reflected trace tr(W T_n) / g = ${(v / gg).toFixed(3)}`]), color: 'var(--open)', open: true, r: 2.6},
+      {pts: tn.filter(p => !issq(p[0])), color: 'var(--accent)', r: 2.6}, {pts: tn.filter(p => issq(p[0])), color: 'var(--live)', r: 4}]});
+  $('cap-btr').innerHTML = `level ${BTQ}, genus ${gg}: at the squares t(n) = ${tn.filter(p => issq(p[0])).map(p => p[1].toFixed(3)).join(', ')}; off them at most ${off.toFixed(3)}.
+    Σ t(n)/n to n = 100 is ${s1.toFixed(4)} against ζ(2) truncated alike ${z1.toFixed(4)}; Σ t(n)/n² is ${s2.toFixed(4)} against ${z2.toFixed(4)}. The reflected trace reaches ${rmax.toFixed(3)}: the two Fricke sectors each carry it with opposite signs, and their sum drops it. Points beyond the frame are not drawn.`;
+}
+
 // ---------------------------------------------------------------- all
-function renderAll(fast){ renderNow(); renderTable(); renderProof(); renderLine(); renderStrip(fast); renderSat(); renderCodes(); renderKerr(); }
+function renderAll(fast){ renderNow(); renderTable(); renderProof(); renderLine(); renderStrip(fast); renderSat(); renderCodes(); renderKerr(); renderBrandt(); }
 renderAll(); renderHodge(); renderJit();
 setTimeout(() => { d2check(); computeLineMap(); renderLine(); }, 30);

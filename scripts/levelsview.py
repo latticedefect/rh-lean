@@ -237,7 +237,64 @@ def widen():
     return sorted(rows, key=lambda r: r['n'])
 
 
+BRANDT_DIR = 'intake/raw/plans_2026-11-18/brandt_primes'
+# The LMFDB forms that carry each join's T₂ block (same a₂ trace and Fricke eigenvalue at both ends; brandt_primes quick test).
+JOIN_FORMS = {(17, 113): ('17.2.a.a', '113.2.a.a'), (19, 37): ('19.2.a.a', '37.2.a.b'), (23, 67): ('23.2.a.a', '67.2.a.c'),
+              (23, 199): ('23.2.a.a', '199.2.a.a'), (31, 211): ('31.2.a.a', '211.2.a.a')}
+
+
+def brandt():
+    """The 58 prime levels of Definitions/Def_RH_Tower_FillM8.lean (parsed and re-checked by cuspview.levels, Fricke sectors by
+    brandtview.sectors), the record's monsterPrimes, the joins by exact division of the sector polynomials, and the LMFDB data of
+    the brandt_primes quick tests (a₂, a₃ of the join forms; Hecke traces by Fricke sign at six large prime levels)."""
+    import cuspview, brandtview
+    L, bad, _ = cuspview.levels()
+    if bad:
+        sys.exit(f'levelsview: Brandt levels failing the integer checks: {[b["q"] for b in bad]}')
+    m = re.search(r'def monsterPrimes : Finset ℕ := \{([\d,\s]+)\}', open(P('Definitions', 'Def_RH_Lattice_MassFormula.lean'), encoding='utf-8').read())
+    monster = sorted(int(x) for x in m.group(1).split(','))
+    gold = {'x² + x − 1': [1, 1, -1], 'x² − x − 1': [1, -1, -1]}
+    lv, secs = [], {}
+    for l in L:
+        sec = brandtview.sectors(l)
+        secs[l['q']] = sec
+        ev = list(sec[1]['roots'])
+        i3 = min(range(len(ev)), key=lambda i: abs(ev[i] - 3))
+        if abs(ev[i3] - 3) > 1e-8:
+            sys.exit(f'levelsview: no photon eigenvalue 3 at level {l["q"]}')
+        ev.pop(i3)
+        lv.append({'q': l['q'], 'genus': l['n'] - 1, 'even': [round(x, 9) for x in ev], 'odd': [round(x, 9) for x in sec[-1]['roots']],
+                   'fricke_trivial': all(l['fr'][i] == i for i in range(l['n'])), 'monster': l['q'] in monster,
+                   'evenPoly': sec[1]['poly'], 'oddPoly': sec[-1]['poly'],
+                   'golden': [f'{k} ({"Fricke-even" if sg == 1 else "Fricke-odd"})' for k, d in gold.items() for sg in (1, -1)
+                              if brandtview.pdiv(sec[sg]['poly'], d) is not None]})
+    qs = [l['q'] for l in L]
+    joins = [(a, b) for a in qs for b in qs if a < b and a != 13
+             and all(brandtview.pdiv(secs[b][sg]['poly'], secs[a][sg]['poly']) is not None for sg in (1, -1))]
+    if sorted(joins) != sorted(JOIN_FORMS):
+        sys.exit(f'levelsview: the joins {joins} differ from the five of LIVE_PROOF 2026-11-07')
+    F = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'lmfdb_2026-11-18.json'), encoding='utf-8'))
+    tr = {}
+    for line in open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'traces_2026-11-18.txt'), encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        q, w, *kv = line.split()
+        tr.setdefault(q, {})[w] = [int(b) for a, b in sorted(((int(a), b) for a, b in (x.split(':') for x in kv)))]
+    for (a, b), (fa, fb) in JOIN_FORMS.items():   # the LMFDB a₂ at both ends must be the same, as the block says
+        if F['forms'][fa][3][0] != F['forms'][fb][3][0]:
+            sys.exit(f'levelsview: LMFDB a₂ differs on the join {a} → {b}')
+    return {'levels': lv, 'monster': monster, 'joins': [[a, b, *JOIN_FORMS[(a, b)]] for a, b in sorted(joins)],
+            'forms': F['forms'], 'formCols': F['forms_columns'], 'traces': tr, 'dir': BRANDT_DIR, 'lmfdbSource': F['source']}
+
+
 GROUPS = {
+    'brandt': ['RH.FillM8.tower_levels', 'RH.FillM8.ram23', 'RH.Thesis.Cert41.brandt_ihara_rh', 'RH.Thesis.Ramanujan167.brandt167_ramanujan',
+               'RH.Thesis.Ramanujan167.ihara_root_on_circle', 'RH.KerrModeMap.hecke_eq_cos', 'RH.KerrModeMap.omega_real_iff',
+               'RH.KerrModeMap.omega_photon', 'RH.Bootstrap.Kerr.rung_horizons', 'RH.Thesis.PackingMass.ogg_membership',
+               'RH.FillM8.Map23.map23_67', 'RH.FillM8.Deg501.map167_501', 'RH.Thesis.HeckeLOperator.heckeL_photon_zeta',
+               'RH.BrandtSeries.photon_hasSum', 'RH.BrandtSeries.rh_iff_eisEigen_zeros', 'RH.Paths.Scattering.rh_iff_zeta_two_mul',
+               'RH.TowerLimit.Wire.rh_of_brandtSystem_windowMap', 'RH.DoorCascade.rh_of_curveTowerLimit',
+               'RH.WiringPass.riemannHypothesis_of_brandt_hilbertPolya'],
     'spine': ['RH.riemann_hypothesis', 'RH.Stitch.riemannHypothesis_of_widen_core', 'RH.Stitch.TransferStep.widen_core_ge_three',
               'RH.ConnectLeeYang.widen_core_iff_riemannHypothesis', 'RH.Connections.Wire.widen_core_iff_weilHodgeIndex',
               'RH.Stitch.B2.photonFree_le_two'],
@@ -315,6 +372,7 @@ def main():
         'klein': lean_counts('klein'), 'bolza': lean_counts('bolza'), 'widen': W, 'sealedTop': top,
         'lmfdbSource': L['source'], 'twoSheets': two_sheets(), 'fold': fold(),
     }
+    B = blob['brandt'] = brandt()
     stops = [['2', 2], ['2√2', 2 * 2 ** 0.5], ['3', 3], ['4', 4], ['5', 5], ['6', 6], ['8', 8], ['12', 12], ['16', 16], ['24', 24],
              ['32', 32], ['36', 36]]
     blob['stops'] = stops
@@ -442,13 +500,47 @@ def main():
     <div class="chart"><h4>The (2, 3, n) ladder: 1/2 + 1/3 + 1/n − 1</h4><div id="c-tri"></div><div class="cap">positive: sphere; zero: flat torus; negative: hyperbolic. Lean: (2,3,5) not hyperbolic, (2,3,7) and (2,3,8) hyperbolic; Riemann–Hurwitz gives genus 0, 3, 2 from orders 60, 168, 48.</div></div></div>
   {card('kerr')}
 </section>
+
+<section id="brandt-s">
+  <h2>The primes through the Brandt towers: curves, Kerr modes, codes and ζ</h2>
+  <p class="lede">The record has T₂ on the supersingular classes mod q for {len(B['levels'])} prime levels 11 ≤ q ≤ 293
+  (RH.FillM8.tower_levels; the integers are checked again here). Each level is the curve X₀(q) of genus g = classes − 1. Its cusp eigenvalues λ
+  give the curve's zeta over F₂, Z(t) = ∏(1 − λt + 2t²)/((1 − t)(1 − 2t)), so the point counts N_r are computed on this page. RH for the
+  curve is |λ| ≤ 2√2, the record's Ramanujan certificates. Read through the sealed mode map (RH.KerrModeMap.hecke_eq_cos), λ = 2√2 cos(ω log 2)
+  makes each eigenvalue a Kerr mode ω. It is real exactly when RH holds for that mode (omega_real_iff). The photon λ = 3 is ρ = 1 with
+  ω = −i/2, the one mode off the circle (omega_photon). The level follows the slider: rung D = q + 1 is the Kerr fold r₊/r₋ = q
+  (RH.Bootstrap.Kerr.rung_horizons).</p>
+  <p class="lede">The codes: the levels whose Fricke involution fixes every class are exactly the record's monsterPrimes (Ogg's primes). Every
+  join between levels starts at one of them. The QR primes of the code ladder are 7, 23 and 31, at D = 8, 24 and 32. Level 7 has genus 0, the
+  Golay prime 23 carries the golden pair x² + x − 1, and 31 carries x² − x − 1. The joins agree at the prime 2 only: by LMFDB the forms at the
+  two ends already differ at a₃. As the level grows, the trace of the tower, tr T_n / g, goes to 1 at squares and to 0 elsewhere. The tower
+  traces out ζ(2s), the ζ(2s) of the sealed RH.Paths.Scattering.rh_iff_zeta_two_mul. The reflection, the Fricke involution that sets each
+  curve's root number, splits each non-square trace into two equal and opposite halves. The checks are quick tests, not receipts
+  (<span class="mono">{B['dir']}/</span>). The doors from the towers to RH are at the end of the Lean card. Each has an open input of RH strength.</p>
+  <div class="controls"><div class="ctl"><label for="bq">level q</label><select id="bq" class="btn"></select></div>
+    <button class="btn" type="button" data-bq="23">23, Golay</button><button class="btn" type="button" data-bq="31">31</button>
+    <button class="btn" type="button" data-bq="41">41</button><button class="btn" type="button" data-bq="167">167</button>
+    <button class="btn" type="button" data-bq="251">251, nearest the edge</button><span class="note" id="bq-follow" style="margin:0"></span></div>
+  <div class="grid3"><div class="chart"><h4>T₂ at level q as Kerr modes</h4><div class="cap" id="cap-bkerr"></div><div id="c-bkerr"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Fricke-even mode</span><span><i style="background:var(--open)"></i>Fricke-odd mode</span><span><i style="background:var(--live)"></i>photon, off the circle</span></div></div>
+    <div class="chart"><h4>The curve X₀(q) over F₂^r</h4><div id="b-curve"></div></div>
+    <div class="chart"><h4>The joins, and where they part</h4><div id="b-joins"></div></div></div>
+  <div class="grid2"><div class="chart"><h4>Every level at once: λ / 2√2</h4><div class="cap">Each column is one level. The dashed lines ±1 are RH for the curve; the photon is at 3 / 2√2 ≈ 1.061. Green marks below the axis are Ogg's primes, the levels where every join starts.</div><div id="c-ball"></div></div>
+    <div class="chart"><h4>The trace of the tower, and its reflection</h4><div class="cap" id="cap-btr"></div><div id="c-btr"></div>
+      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="btq">level (LMFDB)</label><select id="btq" class="btn"></select></div></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>t(n) = tr T_n / g</span><span><i style="background:var(--live)"></i>n a square: ζ(2s) has coefficient 1</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 2px var(--open)"></i>the reflected trace tr(W T_n) / g</span></div></div></div>
+  {card('brandt')}
+</section>
 '''
     footer = (f'Generated by <span class="mono">scripts/levelsview.py</span>. Statuses: <span class="mono">dag/routes.jsonl</span> (sealed) and '
               f'<span class="mono">dag/intake_graph.jsonl</span> (intake). λ(n): receipt <span class="mono">2026-11-01_widen_budget</span>. LMFDB: '
               f'{html.escape(L["source"])} (<span class="mono">intake/raw/plans_2026-11-18/d_motion/lmfdb/</span>). The Epstein zeros, Satake pairs, '
-              f'Gram matrices, codes, jitterbug and Kerr curves are computed in the browser from their definitions: pictures, not receipts, not statuses.')
+              f'Gram matrices, codes, jitterbug and Kerr curves are computed in the browser from their definitions: pictures, not receipts, not statuses. '
+              f'Brandt levels: <span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span> and '
+              f'<span class="mono">scripts/brandtview.py</span>; their LMFDB data and quick tests in <span class="mono">{B["dir"]}/</span>.')
     out = RL.page('levels.html', 'One motion: D from 2 to 36', [('top-s', 'Motion'), ('tab-s', 'Levels'), ('proof-s', 'Proof'), ('zero-s', 'Zeros'),
-                                                                    ('sat-s', 'Photon'), ('hodge-s', 'Hodge'), ('code-s', 'Codes'), ('kerr-s', 'Kerr')],
+                                                                    ('sat-s', 'Photon'), ('hodge-s', 'Hodge'), ('code-s', 'Codes'), ('kerr-s', 'Kerr'),
+                                                                    ('brandt-s', 'Brandt')],
                   body, footer, blob, open(P('scripts', 'levelsview.js'), encoding='utf-8').read())
     with open(P('dag', 'viewer', 'levels.html'), 'w', encoding='utf-8') as f:
         f.write(out)
