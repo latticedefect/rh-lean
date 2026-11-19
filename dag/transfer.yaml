@@ -29677,3 +29677,35 @@ transfers:
     node: whole:Vendor.Whole.Nov17.GroundStateRepair
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.GroundStateRepair by lake build Vendor.Whole.Nov17.GroundStateRepair, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/gross_keating/GrossKeatingHeight.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov17.GrossKeatingHeight
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.GrossKeatingHeight by lake build Vendor.Whole.Nov17.GrossKeatingHeight, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/hecke_reality/HeckeReality.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov17.HeckeReality
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.HeckeReality by lake build Vendor.Whole.Nov17.HeckeReality, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/leeyang_opening/LeeYangOpening.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov17.LeeYangOpening
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.LeeYangOpening by lake build Vendor.Whole.Nov17.LeeYangOpening, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/soft_lower/SoftLower.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov17.SoftLower
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.SoftLower by lake build Vendor.Whole.Nov17.SoftLower, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/zero_model/ZeroModel.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov17.ZeroModel
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.ZeroModel by lake build Vendor.Whole.Nov17.ZeroModel, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/overlap_gap/ApproxGround.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov18.ApproxGround
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.ApproxGround by lake build Vendor.Whole.Nov18.ApproxGround, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/overlap_gap/KernelOverlap.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov18.KernelOverlap
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.KernelOverlap by lake build Vendor.Whole.Nov18.KernelOverlap, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/overlap_gap/OverlapGap.lean@8e09fae48 (whole file)"
+    node: whole:Vendor.Whole.Nov18.OverlapGap
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.OverlapGap by lake build Vendor.Whole.Nov18.OverlapGap, hashed in statements.lock; no statement file per theorem"
