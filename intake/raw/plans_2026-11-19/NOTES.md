@@ -43,7 +43,20 @@ the minimum of `Σ 2ĝ(γ)²` over windows with `‖g‖ = 1`, at capacity `log 
 
 Below capacity every window pays exactly `2πρ‖g‖²` (the points are a tight frame: nothing can hide); above it the window hides
 and the price collapses; the switch is at `c = 1`, `x = e^{2πρ}`. This is Landau's sampling density, here as the ladder's law.
-So the step `n → n + 1` is the band of zeros between heights `≈ 2πn` and `≈ 2π(n + 1)`. The record's Davenport–Heilbronn control
+So the step `n → n + 1` is the band of zeros between heights `≈ 2πn` and `≈ 2π(n + 1)`.
+
+Height, not speed (`velocity.py`; ym_gap's `ZeroPair`: a pair's velocity is `tanh((β − ½) log x)`, zero on the line, the
+extremal hole): the first level `x*` that sees a pair planted at offset `δ = β − ½`:
+
+| `δ` | 0.4 | 0.2 | 0.1 | 0.05 | 0.02 | 0.01 | 0.005 |
+|---|---|---|---|---|---|---|---|
+| `x*` at 27.6 | 4.88 | 5.16 | 5.35 | 5.53 | 5.77 | 5.92 | 6.07 |
+| `x*` at 46.2 | 6.23 | 6.66 | 6.84 | 7.05 | 7.28 | 7.43 | 7.62 |
+| velocity at `x*` (46.2) | 0.62 | 0.36 | 0.19 | 0.097 | 0.040 | 0.020 | 0.010 |
+
+The level is set by the height (`2πx*/γ₀ = 0.85 … 1.38`); an eightyfold slower pair is seen about `0.55` levels later per tenfold in
+`δ`. The velocity at detection falls with `δ`: the ladder does not wait for a pair to move fast, it resolves non-extremal pairs
+down to an offset that shrinks about tenfold every two levels at their band. The record's Davenport–Heilbronn control
 (`2026-10-25_dh_control`: its pair at 85.7, conductor 5, seen between levels 46 and 100) fits the same rule with the conductor in
 the rate (`5T/2π ≈ 68`).
 
