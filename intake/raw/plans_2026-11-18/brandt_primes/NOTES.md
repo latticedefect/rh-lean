@@ -236,7 +236,36 @@ a defect a colour defect", "and it sits right inbetween 191 and 199".
 - **Cross-level** (the thesis's `defect_picture`): ℚ(√−197) splits at 167, so 197's CM points reach the 167 level as
   Heegner points, not cells. Here (−197 | 167) = +1 was rechecked.
 - **On the page:** `dag/viewer/levels.html`, the Brandt section, has buttons 191, "197, electron" and 199. Every level has
-  a row for its cells, and 197 has an electron card. No Lean is new here, and there is no route.
+  a row for its cells, and 197 has an electron card.
+- **Lean: the cells at 167, 191, 193, 197, 199 and 23, 29, 31** (`ColourCells.lean`, namespace `RH.ColourCells`; Tom:
+  "fine do the color cells"). It imports only `Definitions.Def_RH_Tower_FillM8` and reads the cells off the `c<q>` data
+  there. Its 9 theorems are on [propext, Classical.choice, Quot.sound] (`scratch/colour_cells_lean.out`, 4 s).
+  - `CellRule c q`:
+    - each cell is present exactly when x² + d ≡ 0 (mod q) has no root, with d = 3 for ω, 1 for i, 7 for √−7 and 2 for √−2;
+    - there is at most one class of each kind, and the ω cell has no loop;
+    - every self-loop sits at the i, √−7 or √−2 cell;
+    - tr B = [i] + 2·[√−7] + [√−2].
+  - `Residues q`: the four no-root conditions are q ≡ 2 (mod 3), q ≡ 3 (mod 4), q ≡ 3, 5, 6 (mod 7) and q ≡ 5, 7 (mod 8).
+  - `cells167` … `cells31`: `CellRule` and `Residues` at each of the eight levels, with the level's pattern (ω, i, √−7,
+    √−2) and tr B:
+
+    | level | cells | tr B |
+    |---|---|---|
+    | 167 | all four | 4 |
+    | 191 | ω, i, √−2 | 2 |
+    | 193 | none | 0 |
+    | 197 | ω, √−2 | 1 |
+    | 199 | i, √−7, √−2 | 4 |
+    | 23 | ω, i, √−2 | 2 |
+    | 29 | ω, √−2 | 1 |
+    | 31 | i, √−7, √−2 | 4 |
+  - `parallel168`: 191, 197 and 199 are ≡ 23, 29 and 31 (mod 168), and each has the same pattern and tr B as its
+    residue.
+  - Not proved:
+    - that the cells are the CM classes j = 0, 1728, −3375, 8000 (Deuring);
+    - the rule at the other 48 levels (the quick test checks those);
+    - that the pattern depends only on q mod 168 for every q (quadratic reciprocity).
+  - No door applies it (backlog: no route).
 
 ## Where this meets the zeta function in the record (Lean)
 
