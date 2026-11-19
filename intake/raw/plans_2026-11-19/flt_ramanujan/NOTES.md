@@ -43,6 +43,25 @@ piece on which `T_ℓ` is the supersingular matrix on `X_Σ`, so every eigenvalu
 lattice lies in `[−2√ℓ, 2√ℓ]`, at every prime level `p` (`L = 1`) and every prime `ℓ ≠ p`. With 1 this is the Brandt
 matrix `B_ℓ(p)` on its cusp space.
 
+## The door (compiled; `RamanujanFromWeil.lean`, `sh test.sh RamanujanFromWeil`, axioms in `AxiomsCheck.out`)
+
+`RH.FLTRamanujan`, 14 theorems, all on `[propext, Classical.choice, Quot.sound]`, no FLT import:
+
+* `realPoly P ℓ` is the resultant in `X` of `P(X)` and `X² − YX + ℓ`; `realPoly_root`: every complex root of `P` of norm
+  `√ℓ` ⇒ every complex root of `realPoly P ℓ` real, `|y| ≤ 2√ℓ`.
+* `realPoly_aeval_eq_zero`: on any abelian group, `σ` onto, `σ² − Tσ + ℓ = 0`, `P(σ) = 0` ⇒ `realPoly P ℓ (T) = 0`.
+* `norm_sq_le_of_aeval_eq_zero`, `ramanujan_of_aeval`: a self-adjoint (mass-balanced) operator killed by such a
+  polynomial on a vector satisfies `‖Au‖² ≤ 4q‖u‖²` there.
+* **`ramanujan_of_weil`** `(F : YangMills.HalfStepFamily ι) (P) (hP : P.Monic) (hq) (hroots) (hkill) : F.Ramanujan`.
+* **`ramanujan_of_eichlerShimura_weil`**: the same from `σ, T` on any abelian group with `hES` (FLT step 3), `hPσ` and
+  `hroots` (FLT steps 4, 4′ and the bridge), and `htransfer` (FLT steps 1 and 2: every integer polynomial killing `T`
+  kills the family's count on the mass-zero vectors).
+
+What it still needs: the FLT theorems brought in and applied to `JZero p` (`G` its `r`-power torsion, `r ∉ {p, ℓ}`),
+and `htransfer` written from step 2 (the toric part's `r`-power torsion is `Hom(X_Σ, μ_{r^∞})`, which separates the
+lattice) with step 1 and the masses of the class set. The statements of the nine FLT theorems need 63 definition
+modules from Prove2me (540 KB; `scratch/def_closure.json`); the proofs' closure is being fetched.
+
 ## Where ym's code goes in
 
 `ym_gap_newer/LatticeClasses.lean`: `HalfStepFamily` (`q`, `count`, `mass`, `ward`, `balance`) and
