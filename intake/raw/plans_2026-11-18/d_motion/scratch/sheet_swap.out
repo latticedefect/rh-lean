@@ -1,0 +1,15 @@
+1. Q(s(x, y)) - Q(x, y) = 0
+   s maps y+ to y-: x - y+ - y- = 0; y+ * y- = x**2 - 1
+   fixed points of s on the curve: [(-2*sqrt(3)/3, -sqrt(3)/3), (2*sqrt(3)/3, sqrt(3)/3)] (where 4 - 3x^2 = 0, the two sheets meet)
+2. integer points of Q = 1 (the Eisenstein units): [(-1, -1), (-1, 0), (0, -1), (0, 1), (1, 0), (1, 1)]
+   s on them: (-1, -1) -> (-1, 0), (-1, 0) -> (-1, -1), (0, -1) -> (0, 1), (0, 1) -> (0, -1), (1, 0) -> (1, 1), (1, 1) -> (1, 0); all land on units: True
+   on the jitterbug (x = 1 - twist): (1, 1) is the cuboctahedron, (0, 1) the octahedron; s(1, 1) = (1, 0), s(0, 1) = (0, -1)
+3. at x = 1/sqrt 2: y+ = (1/2 + sqrt(5)/2)/sqrt 2, y- = (1/2 - sqrt(5)/2)/sqrt 2
+   y+ * sqrt 2 - phi = 0, y- * sqrt 2 - phi' = 0: the sheets are phi and phi', exchanged by sqrt 5 -> -sqrt 5
+   roots of X*X = 1 - X (RH.SheetSwap.sheetPair): [-1/2 + sqrt(5)/2, -sqrt(5)/2 - 1/2]; minus the sheets: [-sqrt(5)/2 - 1/2, -1/2 + sqrt(5)/2]; equal as sets: True
+4. {100} rectangle, sheet +: 1.414214 x 2.288246 (ratio 1.618034 = phi); sheet -: 1.414214 x 0.874032 (ratio 0.618034 = 1/phi)
+   the swap keeps the side 2x and turns the golden rectangle from tall to wide: the 4 corners (0, ±x, ±y) move to (0, ±x, ±(x - y))
+5. sheet +: 12 points, radius 1.344997; pair distances [1.414214, 2.288246, 2.689994] with counts [30, 30, 6]; rigid triangle sides [1.414214]
+   ratio of the second distance to the first: 1.618034 (phi = 1.618034); the triangles use the first distance: faces of the icosahedron
+5. sheet -: 12 points, radius 0.831254; pair distances [0.874032, 1.414214, 1.662508] with counts [30, 30, 6]; rigid triangle sides [1.414214]
+   ratio of the second distance to the first: 1.618035 (phi = 1.618034); the triangles use the second distance: faces of the great icosahedron

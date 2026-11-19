@@ -17,6 +17,7 @@ Hodge index on E × E, the code ladder, the jitterbug and the Kerr fold. What is
 | `scratch/epstein_track.py`, `.out`, `.json` | quick test: zeros of Λ_D on and off the centre line as D moves (sage -python, mpmath 40 digits, 584 s) |
 | `scratch/jitterbug_fold.py`, `.out`, `.json` | quick test: the jitterbug past the octahedron with the 12 joints shut (pure Python, about 2 min) |
 | `scratch/ricci_levels.py`, `.out`, `.json` | quick test: the record's Ricci flow H = (3I − B)D built at all 58 Brandt levels (sage -python, under a second) |
+| `scratch/sheet_swap.py`, `.out` | quick test: the jitterbug's two sheets y± and the swap (x, y) ↦ (x, x − y) (sage -python with sympy) |
 
 The scratch runs are quick tests, not receipts. No Lean in this folder, so no door and no route (backlog: no route).
 
@@ -171,3 +172,45 @@ statements. Tom's readings ("the line of sight is the strong force coupling", th
 receipt in the record. Measured with the page's own rule (pairs no farther apart than a strut, on a grid of twist steps 10⁻⁵): the
 pair graph is 4-regular from the cuboctahedron up to the icosahedron, 5-regular from the icosahedron (twist 1 − 1/√2 = 0.292893) up to
 the octahedron, and at the octahedron (twist 1) the points coincide in pairs.
+
+## The sheet swap on the jitterbug (sheet_swap)
+
+Tom, 2026-11-18: "I know what the sheet swaps are now.. that are the 4 corners the miller planes changing in the jitterbug", "and by the
+way they disapear in the animation past octohedron", "omg its the wieil the curvature".
+
+The jitterbug's equation x² − xy + y² = 1 is the record's Eisenstein norm (`RH.Lattice.ThermoPacking.enorm z = z₁² − z₁z₂ + z₂²`). Its
+integer points are the 6 units (`Thermo47.eunits_card`), and two of them are on the page's path: the cuboctahedron (1, 1) and the
+octahedron (0, 1). Over each x the curve has two sheets y± = (x ± √(4 − 3x²))/2, with y₊ + y₋ = x and y₊y₋ = x² − 1. Measured exactly
+(sheet_swap.out):
+
+1. The swap s(x, y) = (x, x − y) keeps the norm and exchanges y₊ and y₋. Its only fixed points are ±(2/√3, 1/√3), where 4 − 3x² = 0
+   and the two sheets meet. That is past the cuboctahedron, off the page's path (x runs from 1 to 0).
+2. s permutes the 6 units: (1, 1) ↔ (1, 0), (0, 1) ↔ (0, −1), (−1, −1) ↔ (−1, 0). The cuboctahedron goes to the octahedron's other
+   copy.
+3. At the icosahedron x = 1/√2 the sheets are φ/√2 and φ′/√2, so s is the Galois swap √5 ↦ −√5. Up to sign the two are the roots of
+   X·X = 1 − X, the record's sheet pair (`RH.SheetSwap.sheetPair`: eigenvalues gold5⁻¹ and −gold5, exchanged by sigma).
+4. The swap keeps each {100} rectangle's side 2x and moves its 4 corners (0, ±x, ±y) to (0, ±x, ±(x − y)). At the icosahedron the
+   rectangle goes from 2x × 2y₊ = 1.414214 × 2.288246 (tall, ratio φ) to 1.414214 × 0.874032 (wide, ratio 1/φ).
+5. On the other sheet at the icosahedron the 12 points form a smaller icosahedron (radius 0.831254 against 1.344997). Its pair
+   distances are 0.874032, 1.414214 and 1.662508, in 30, 30 and 6 pairs. The rigid triangles (sides √2) join second neighbours (ratio φ),
+   so they are 8 faces of the great icosahedron.
+
+Past the octahedron (measured on the page, twist 1 to 3): each colour's 4 points are corner c of the 4 odd triangles, each a shut joint.
+They were a flat 2x × 2y rectangle up to twist 1 and leave the plane after it:
+
+| twist | distance of the 4th point from the plane of the other 3 (red, green, blue) | widest span |
+|---|---|---|
+| 1.001 | 0, 0, 0 (the rectangle is still flat) | about 2 |
+| 1.5 | 0.9673 each (the half-turns keep the three equal) | 1.7221 |
+| 2 | 1.1547 = 2/√3 each: every colour's 4 points are the 4 vertices of the tetrahedron | 1.4142 = √2 |
+| 2.5 | 0.0684, 0.2330, 0.6900 (the symmetry is broken) | about 1.49 |
+| 2.999 | 0.0006, 0.0012, 0.0006: the 4 points of each colour meet in one corner of the stack | 0.0044 |
+
+The page used to drop the {100} rectangles past twist 1. It now draws each colour's 4 points as a dashed quadrilateral from 1 to 3,
+lists the distances above in the facts, and says that from 3 on they are the triangle's three corners.
+
+"The curvature": no statement in the record uses the word. What it has: RicciClip's flow lifts the scalar step w ↦ (1 − dt·κ)·w, and
+on a cusp mode of T₂ at a level the flow's rate is κ = 3 − λ (exactly so for S = D^−½(3I − B)D^½, which is similar to 3I − B). RH for
+the curve X₀(q) over F₂ (Weil) is |λ| ≤ 2√2, the record's Ramanujan certificates. So, mode by mode, Weil's bound is the band
+3 − 2√2 ≤ κ ≤ 3 + 2√2, with lower edge the walk angle's (√2 − 1)². That is a renaming, κ := 3 − λ. Reading the sheet swap or the
+{100} corners as that curvature is Tom's reading, with no statement or receipt behind it.

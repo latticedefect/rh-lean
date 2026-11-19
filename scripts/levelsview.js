@@ -380,7 +380,8 @@ function renderJit(){
   $('jit-facts').innerHTML = `<div class="kv"><span>graph</span><b>${deg}-regular, ${deg * 6} pairs</b><span>code [I | J − A]</span><b>[24, 12, ${JLAST.d}]</b><span>weight enumerator</span><b style="font-size:11.5px">${esc(weStr(JLAST.we))}</b>
     <span>is it the Golay code?</span><b class="${JLAST.golay ? 'okc' : 'warn'}">${JLAST.golay ? 'yes' : 'no'}</b>${JLAST.ev ? `<span>eigenvalues of B = J − A</span><b style="font-size:11.5px">${JLAST.ev}</b>` : ''}</div>
     <div class="kv" style="margin-top:6px"><span>{111} planes</span><b>each rigid triangle is fixed by the cyclic shift of coordinates, so it stays in a {111} plane, at distance (x + y)/√3 = ${((x + y) / Math.sqrt(3)).toFixed(4)} from the centre (2/√3 at the cuboctahedron, 1/√3 at the octahedron, whose faces they become)</b>
-      <span>{100} planes</span><b>each colour’s 4 points span a 2x × 2y rectangle in a coordinate plane; side ratio y/x = ${x > 1e-6 ? (y / x).toFixed(4) : '∞'}${atIco ? ', golden: the three golden rectangles of the icosahedron' : ''}</b></div>
+      <span>{100} planes</span><b>each colour’s 4 points span a 2x × 2y rectangle in a coordinate plane; side ratio y/x = ${x > 1e-6 ? (y / x).toFixed(4) : '∞'}${atIco ? ', golden: the three golden rectangles of the icosahedron' : ''}</b>
+      <span>the other sheet</span><b>x² − xy + y² = 1 is the Eisenstein norm (RH.Lattice.ThermoPacking.enorm; its integer points are the 6 units, Thermo47.eunits_card: the cuboctahedron (1, 1) and the octahedron (0, 1) are two). Over this x its other root is y₋ = x − y = ${(x - y).toFixed(4)}. The swap (x, y) ↦ (x, x − y) keeps the norm and moves the 4 corners (0, ±x, ±y) to (0, ±x, ±(x − y)): the rectangle 2x × 2y becomes 2x × ${(2 * Math.abs(x - y)).toFixed(4)}${x > 1e-6 ? `, side ratio ${(Math.abs(x - y) / x).toFixed(4)}` : ''}.${atIco ? ' Here the two roots are φ/√2 and φ′/√2, so the swap is √5 ↦ −√5, the sigma of RH.SheetSwap (up to sign they are the roots of X·X = 1 − X, sheetPair). The golden rectangle turns from tall to wide, and on the other sheet the 8 rigid triangles are faces of the great icosahedron.' : ''} The two roots meet only at x = 2/√3, beyond the cuboctahedron (quick test sheet_swap.py).</b></div>
     <p class="note">B has 144 entries, and its row weight and top eigenvalue (on the all-ones vector) are both ${deg === 5 ? 7 : 12 - deg}. You read 144 − 7 = 137 as the count of coupling modes, the electromagnetic coupling. No Lean statement or receipt in the record ties this count to α. The page shows the count only.</p>`;
 }
 const GOLAY_WE = enumerate(GOLAY);
@@ -390,6 +391,14 @@ function renderJitLate(){
   const ca = Math.cos(JROT), sa = Math.sin(JROT), cb = Math.cos(0.45), sb = Math.sin(0.45);
   const pr = p => { const X1 = ca * p[0] + sa * p[2], Z1 = -sa * p[0] + ca * p[2], Y2 = cb * p[1] - sb * Z1, Z2 = sb * p[1] + cb * Z1; return [cx + S * X1, cy - S * Y2, Z2]; };
   const L = lateTriangles(JU), tris = L.tris.map(t => ({...t, Q: t.T.map(pr)})).sort((a, b) => (a.Q[0][2] + a.Q[1][2] + a.Q[2][2]) - (b.Q[0][2] + b.Q[1][2] + b.Q[2][2]));
+  // each colour's 4 points: corner c of the 4 odd triangles (each is a shut joint with an even one), in the order of the {100} rectangle
+  // they span at twist 0 to 1; skew = distance of the 4th from the plane of the other 3
+  const quads = [0, 1, 2].map(c => { const o = [0, 1, 2].filter(k => k !== c);
+    return [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s1, s2]) => L.tris.find(t => t.e[o[0]] === s1 && t.e[o[1]] === s2 && t.e[0] * t.e[1] * t.e[2] < 0).T[c]); });
+  const skew = quads.map(([a, b, c, d]) => { const n = v3.cross(v3.sub(b, a), v3.sub(c, a)), l = Math.hypot(...n); return l < 1e-9 ? 0 : Math.abs(v3.sub(d, a).reduce((s, v, i) => s + v * n[i], 0)) / l; });
+  const span = quads.map(qd => Math.max(...qd.map(p => Math.max(...qd.map(q => Math.hypot(...v3.sub(p, q)))))));
+  if (JM100) quads.forEach((qd, c) => { const Qd = qd.map(pr); g.globalAlpha = 0.16; g.fillStyle = GAUGE[c]; g.beginPath(); Qd.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill();
+    g.globalAlpha = 0.85; g.strokeStyle = GAUGE[c]; g.lineWidth = 1.3; g.setLineDash([5, 3]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; });
   tris.forEach(t => { const odd = t.e[0] * t.e[1] * t.e[2] < 0; if (JM111){ g.globalAlpha = 0.16; g.fillStyle = odd ? cssv('--accent') : cssv('--ink'); g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.globalAlpha = 1; }
     g.strokeStyle = cssv('--ink'); g.lineWidth = 1.4; g.beginPath(); t.Q.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.stroke();
     t.Q.forEach((q, ci) => { g.fillStyle = GAUGE[ci]; g.beginPath(); g.arc(q[0], q[1], 4.5, 0, 2 * Math.PI); g.fill(); }); });
@@ -399,7 +408,9 @@ function renderJitLate(){
   $('jit-facts').innerHTML = `<div class="kv"><span>stage</span><b>${esc(shape)}</b><span>largest joint gap, this frame</span><b>${L.gap.toExponential(1)} (struts √2)</b>
     <span>stage 1 path</span><b>${esc(FOLD.s1.result)}; ${FOLD.s1.kept} keyframes; joint residual after each step ≤ ${FOLD.s1.residual.toExponential(1)}</b>
     <span>stage 2 path</span><b>${esc(FOLD.s2.result)}; ${FOLD.s2.kept} of ${FOLD.s2.computed} keyframes kept; joint residual after each step ≤ ${FOLD.s2.residual.toExponential(1)}</b>
-    <span>{111} planes</span><b>the tetrahedron’s 4 faces lie in {111} planes; the final triangle is its bottom face</b><span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>`;
+    <span>{111} planes</span><b>the tetrahedron’s 4 faces lie in {111} planes; the final triangle is its bottom face</b>
+    <span>{100} corners</span><b>each colour’s 4 points (corner c of the 4 odd triangles, each a shut joint) spanned a flat 2x × 2y rectangle up to twist 1. Here they are ${Math.max(...skew) < 1e-9 ? 'flat' : 'out of a plane'}: the 4th lies ${skew.map(v => v.toFixed(4)).join(', ')} from the plane of the other 3 (red, green, blue); their widest spans are ${span.map(v => v.toFixed(4)).join(', ')}. At the tetrahedron every colour’s 4 points are its 4 vertices; at the stack each colour’s 4 meet in one corner.</b>
+    <span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>`;
 }
 
 // ---------------------------------------------------------------- twist 3 to 6: the walk's Ricci flow, then the swap
@@ -468,6 +479,7 @@ function renderJitFlow(){ // drawn face-on, in the plane of the stacked triangle
     <span>the fold read on the corners</span><b>D = ${Dk.toFixed(4)}: r₊ = ${rp.toFixed(4)}, r₋ = ${rm.toFixed(4)}, M = D/4 = ${M.toFixed(4)}, r₋/r₊ = ${(rm / rp).toFixed(4)}${F.stage === 5 ? '; the spinAxis corner now sits where ½ was' : ''}</b>
     <span>Fano plane over F₂</span><b class="${FANO.xor === 7 && FANO.k === 4 && FANO.rm ? 'okc' : 'warn'}">${FANO.xor} of 7 lines add to 0; the 7 lines span [7, ${FANO.k}, 3] with weights ${esc(weStr(FANO.we))}; with a parity bit ${esc(weStr(FANO.we8))}, ${FANO.rm ? 'equal to' : 'not'} RM(1, 3) at D = 8</b>
     <span>walk angle</span><b>the triangle's normal makes ${ang.map(x => x.toFixed(4) + '°').join(', ')} with the x, y, z axes; arccos(1/√3) = ${(Math.acos(1 / Math.sqrt(3)) * 180 / Math.PI).toFixed(4)}°, and tan(θ − π/4) = ${Math.tan(ang[0] * Math.PI / 180 - Math.PI / 4).toFixed(6)} = (√2 − 1)²</b></div>
+    ${JM100 ? '<p class="note">Miller {100}: each colour’s 4 corners met in one corner of this triangle at twist 3 (red, green and blue are its corners), so there is no rectangle left to draw.</p>' : ''}
     <p class="note">The flow is the record's (proved at 167, measured at every level). Putting its modes on the triangle's corners, the Fano labels and the Kerr reading of the corners are this page's picture.</p>`;
 }
 // the flow at every level (Brandt section)
