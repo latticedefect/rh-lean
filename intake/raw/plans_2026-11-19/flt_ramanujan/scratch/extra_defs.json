@@ -1,0 +1,7 @@
+{
+ "ModularCurve_ToricMonodromyPart": {
+  "definition_id": "bfd86e66-2b36-5026-bead-8fac3c01fc55",
+  "definition_name": "ModularCurve_ToricMonodromyPart",
+  "code": "import Mathlib\nimport Definitions.Def_HeckeGalois_EichlerShimura\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\n\nnoncomputable section\n\nnamespace ModularCurve\n\nvariable {G : Type*} [Group G]\n  {J : Type*} [AddCommGroup J] [Module HeckeAlg J] [DistribMulAction G J]\n\ndef toricMonodromyPart (q : \u2115) (I : Subgroup G) : Submodule HeckeAlg J :=\n  Submodule.span HeckeAlg\n    {y : J | \u2203 \u03c3 \u2208 I, \u2203 x : J, (\u2203 m : \u2115, 0 < m \u2227 m.Coprime q \u2227 m \u2022 x = 0) \u2227 y = \u03c3 \u2022 x - x}\n\ntheorem smul_sub_self_mem_toricMonodromyPart {q : \u2115} {I : Subgroup G} {\u03c3 : G} (h\u03c3 : \u03c3 \u2208 I) {x : J}\n    {m : \u2115} (hm : 0 < m) (hmq : m.Coprime q) (hx : m \u2022 x = 0) :\n    \u03c3 \u2022 x - x \u2208 toricMonodromyPart (J := J) q I :=\n  Submodule.subset_span \u27e8\u03c3, h\u03c3, x, \u27e8m, hm, hmq, hx\u27e9, rfl\u27e9\n\nend ModularCurve\n\nend\n"
+ }
+}

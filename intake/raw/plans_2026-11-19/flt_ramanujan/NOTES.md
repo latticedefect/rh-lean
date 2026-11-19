@@ -111,3 +111,16 @@ change their open inputs: the Brandt-tower and Brandt-site doors still need `hco
 (keyword searches: `ramanujan`, `two_mul_sqrt`, `heckeEigenvalue`, `deligne_bound`, `ramanujanPetersson`, `brandt`,
 `hasse_bound`, `characterLattice`, `RPLib`, `Wt2RP`, …; no composed bound for `J₀` or a Brandt matrix was found;
 `RamanujanPetersson.*` there is a separate project with open statements; the `RPLib_*` definitions were not read).
+
+## Composed on the FLT statements (2026-11-19, `FLTRamanujanLevels.lean`, `sh test_flt.sh FLTRamanujanLevels`)
+
+`RH.FLTRamanujan.Levels`, compiled, 0 errors, no `sorry` of its own (axioms in `AxiomsCheckFLT.out`):
+`ramanujan_every_level` (every prime `p`, every prime `ℓ ≠ p`: the half-step family of FLT's supersingular `α_*β^*`
+matrix, count `(T ℓ)ᵀ`, mass `1/placeWidthChar`, satisfies `HalfStepFamily.Ramanujan`) and `rh_of_flt_sites` (the
+Brandt-sites door at every odd prime level through the sealed `RH.ConnectLeeYang.rh_of_siteProd_approximants`; open input
+`hconv`). The glue lemmas `hF_top`, `weil_jZero`, `realPoly_kills_jZero`, `lattice_kill_of_toric`,
+`correspondence_single_nonneg`, `lam_sq_le_of_ramanujan`; the last three are on standard axioms. The 19 FLT theorems
+enter as imported statement modules (`.lake/fltram_build/`, each with its one `sorry`), so `sorryAx` appears in the
+theorems that apply them. To do: take them instead as the named propositions of `plans_2026-11-16/brandt_ramanujan/FLTInputs/`
+(`RHIntake.FLTInputs.<Stem>`, the sibling session's form), so the doors are on standard axioms with FLT as hypotheses.
+The fetched proof closure (3995 theorems, 429 definitions) is `.lake/fltram_crawl_state.json` (gitignored).
