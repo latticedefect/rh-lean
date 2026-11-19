@@ -3233,6 +3233,7 @@ import Vendor.Whole.Nov17.SquareDoor
 import Vendor.Whole.Nov17.ZeroSidePolar
 import Vendor.Whole.Nov18.CodeHodge
 import Vendor.Whole.Nov18.GroundStateExists
+import Vendor.Whole.Nov18.JitterbugStates
 import Vendor.Whole.Nov18.RamanujanDoor
 import Vendor.Whole.Nov18.SheetIdentity
 import Vendor.Whole.Nov18.TwoSheets
