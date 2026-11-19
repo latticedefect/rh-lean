@@ -506,12 +506,12 @@ def main():
   Thermo47.D3_min_eq_cuboct) through the icosahedron to the octahedron (Z³'s first shell, Thermo47.octahedron_card). At each moment the
   page builds [I | J − A] from the pairs no farther apart than the rigid struts and tests whether it is the Golay code. Past the octahedron
   the twist goes on: to the tetrahedron, to one triangle eight deep (a numerically found path), then from 3 to 5 the walk's Ricci flow at the
-  Brandt level chosen below takes the triangle to a line and the line to a dot, and from 5 to 6 the two ends pass through the dot and come
-  out exchanged.</p>
+  Brandt level chosen below takes the triangle to a line and the line to a dot, where the motion ends. The labels lose a dimension with
+  the shape (F₂³, F₂², F₂), and the code they carry steps down the ladder's RM(1, m) rows at D = 8, 4, 2.</p>
   <div class="tbl"><table class="lv" id="sheettab"></table></div><p class="note" id="sheet-note"></p>
   <div class="grid2"><div class="chart"><h4>RM(1, m): the cube characters of RH.CodeHodge at D = 2^m</h4><div class="tbl" style="margin:0"><table class="lv" id="codetab"></table></div><div class="bits" id="bits"></div><div class="cap" id="bits-cap"></div></div>
     <div class="chart"><h4>The jitterbug</h4><div class="cap" id="cap-jit"></div><canvas class="cv" id="c-jit"></canvas>
-      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jx">twist: <b id="jxv"></b></label><input id="jx" type="range" min="0" max="6" step="0.001" value="0"></div>
+      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jx">twist: <b id="jxv"></b></label><input id="jx" type="range" min="0" max="5" step="0.001" value="0"></div>
         <button class="btn" id="jplay" type="button">Jitter</button><button class="btn" id="jico" type="button">Stop at the icosahedron</button>
         <button class="btn on" id="jm111" type="button">Miller {{111}}</button><button class="btn" id="jm100" type="button">Miller {{100}}</button>
         <button class="btn on" id="jedge" type="button">Edges</button><button class="btn" id="jtrace" type="button">Trace</button>

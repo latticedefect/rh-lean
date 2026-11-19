@@ -153,8 +153,8 @@ of the level picked in the Brandt section:
   runs in units of 1/λ₁, so the level shows through λ₂/λ₁: 1.77 at 167, 2.12 at 23. At 271 (1.017) the triangle keeps its shape almost
   to twist 4.
 - Twist 4 to 5 is the slowest mode itself, and the base closes on the centroid (c·photon).
-- Twist 5 to 6 is the swap r ↦ 2M − r. It runs 4 to 5 backwards with the base reversed, so the two ends pass through the dot and come
-  out exchanged.
+- The motion ends at the dot (twist 5). A swap stage from 5 to 6, with the ends passing through the dot and coming out exchanged, was taken
+  out at Tom's word ("End at the dot").
 - Largest corner move per 0.001 of twist at 167: 0.0012.
 
 Drawn on the triangle is the Fano plane. Its points are the 3 corners (100, 010, 001), the 3 midpoints (110, 011, 101) and the centroid
@@ -286,3 +286,16 @@ Smoothness. Play used to move the twist at a cosine pace, while the corners move
 per unit of twist just before the stack), so the speed jumped. Play now gives each stage 4 s and moves the 12 corners equal distances in
 eased steps, coming to rest at each named shape. Over a full run at 60 frames a second, the largest change of a corner's step from one
 frame to the next is 0.0045, against 0.068 before. The slider keeps its own twist parameter.
+
+### The code of the shape (Tom: "and the code planes should be the dot should be binary right the codes change and the dimensions change",
+"is the whole thing a computed path?")
+
+From twist 3 the page counts the independent directions of the triangle's corners on each frame: a plane, a line or a point. It labels
+the points obtained by adding corners in F₂³, F₂² or F₂: the Fano plane's 7 points, the line's two ends 10, 01 and middle 11, or the
+dot's one bit. The lines {a, b, a ⊕ b} span the Hamming codes [7, 4, 3], [3, 1, 3] and the zero code [1, 0]. With a parity bit, their
+duals have the weights of RM(1, 3) = [8, 4, 4], RM(1, 2) = [4, 3, 2] and RM(1, 1) = all of F₂², the code ladder's rows at D = 8, 4 and
+2, checked on the page. So as the shape drops from 2 dimensions to 0, the code steps down the ladder to the binary row at the dot. Those
+D = 2^m are ladder rows, not the Kerr reading's D, which runs from q + 1 down to 2; the two meet only at the dot.
+
+The whole motion is not one computed path. Twist 0 to 1 is Fuller's formula, and 3 to 5 is the flow's closed form e^(−λt) on the two
+modes. Only 1 to 3 (octahedron, tetrahedron, stack) is the numerically found joint-shut path.

@@ -296,14 +296,14 @@ let JU = 0, JROT = 0.6, JRUN = 0, JTILT = 0.45, JDRAG = null;
 const jx = $('jx'); jx.addEventListener('input', () => { JU = +jx.value; renderJit(); });
 $('jico').addEventListener('click', () => { JU = 1 - 1 / Math.SQRT2; jx.value = JU; renderJit(); });
 $('jplay').addEventListener('click', () => { if (JRUN){ cancelAnimationFrame(JRUN); JRUN = 0; $('jplay').textContent = 'Jitter'; return; } $('jplay').textContent = 'Stop'; const t0 = performance.now();
-  const st = now => { const g = ((now - t0) / 4000) % 12; JU = playU(g < 6 ? g : 12 - g); jx.value = JU; JROT += 0.004; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
-// Play: each stage (cuboctahedron, octahedron, tetrahedron, stack, line, dot, swapped line) gets 4 s; inside a stage the 12 corners travel
+  const st = now => { const g = ((now - t0) / 4000) % 10; JU = playU(g < 5 ? g : 10 - g); jx.value = JU; JROT += 0.004; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
+// Play: each stage (cuboctahedron, octahedron, tetrahedron, stack, line, dot) gets 4 s; inside a stage the 12 corners travel
 // equal distances in equal eased steps, and the motion comes to rest at each named shape, so the speed never jumps. The slider keeps its
 // own twist parameter.
 function playCurve(){ const T = traceData(); if (T.A) return T; const A = [0];
   for (let i = 1; i < T.us.length; i++){ let d = 0; for (let k = 0; k < 12; k++) d += Math.hypot(...T.P[k][i].map((v, j) => v - T.P[k][i - 1][j])); A.push(A[i - 1] + d); }
-  T.A = A; T.bound = [0, 1, 2, 3, 4, 5, 6].map(s => T.us.findIndex(u => u >= s - 1e-9)); return T; }
-function playU(gs){ const T = playCurve(), k = Math.min(5, Math.floor(gs)), w = gs - k, e = w * w * (3 - 2 * w), i0 = T.bound[k], i1 = T.bound[k + 1], a = T.A[i0] + e * (T.A[i1] - T.A[i0]);
+  T.A = A; T.bound = [0, 1, 2, 3, 4, 5].map(s => T.us.findIndex(u => u >= s - 1e-9)); return T; }
+function playU(gs){ const T = playCurve(), k = Math.min(4, Math.floor(gs)), w = gs - k, e = w * w * (3 - 2 * w), i0 = T.bound[k], i1 = T.bound[k + 1], a = T.A[i0] + e * (T.A[i1] - T.A[i0]);
   let lo = i0, hi = i1; while (hi - lo > 1){ const m = (lo + hi) >> 1; if (T.A[m] <= a) lo = m; else hi = m; }
   const da = T.A[hi] - T.A[lo]; return T.us[lo] + (da > 1e-15 ? (a - T.A[lo]) / da : 0) * (T.us[hi] - T.us[lo]); }
 
@@ -376,7 +376,7 @@ function traceData(){
   const odd = SIGNS.filter(e => e[0] * e[1] * e[2] < 0), us = [], P = Array.from({length: 12}, () => []), push = (u, pos) => { us.push(u); pos.forEach((p, k) => P[k].push(p)); };
   for (let i = 0; i <= 200; i++){ const u = i / 200, x = 1 - u, y = (x + Math.sqrt(4 - 3 * x * x)) / 2; push(u, odd.flatMap(e => [[0, e[1] * x, e[2] * y], [e[0] * y, 0, e[2] * x], [e[0] * x, e[1] * y, 0]])); }
   for (let i = 1; i <= 200; i++){ const u = 1 + i / 100, L = lateTriangles(u); push(u, odd.flatMap(e => L.tris.find(t => t.e.join() === e.join()).T)); }
-  for (let i = 1; i <= 300; i++){ const u = 3 + i / 100, F = flowState(u); push(u, odd.flatMap(() => F.P)); }
+  for (let i = 1; i <= 200; i++){ const u = 3 + i / 100, F = flowState(u); push(u, odd.flatMap(() => F.P)); }
   return (JTR = {q: BQ, us, P}); }
 function drawTrace(g, pr, faintBelow){
   if (!JTRACE) return; const T = traceData(); let n = 0; while (n < T.us.length && T.us[n] <= JU + 1e-9) n++; if (n < 2) return;
@@ -461,12 +461,12 @@ function renderJitLate(){
     <span>code test</span><b>only on the symmetric part (twist 0 to 1), where the 12 points are distinct</b></div>${JSHEET ? '<p class="note">Other sheet: drawn for twist 0 to 1, where the corners lie on the curve x² − xy + y² = 1.</p>' : ''}`;
 }
 
-// ---------------------------------------------------------------- twist 3 to 6: the walk's Ricci flow, then the swap
+// ---------------------------------------------------------------- twist 3 to 5: the walk's Ricci flow, to the dot
 // The record's flow x ↦ x − dt·H x, H = (3I − B)D (RH.Thesis.RicciClip.flowMap; rate 3 − 2√2 proved at 167 by ricci_flow_gap_167, measured
 // at every level by d_motion/scratch/ricci_levels.py) fixes the photon and shrinks each cusp mode at its own rate. Here the stacked
 // triangle's centroid carries the photon, its apex height the level's second slowest mode (λ₂) and its base the slowest (λ₁). Twist 3 to 4
 // is the flow divided by the slowest mode's decay (the apex falls onto the base); 4 to 5 the slowest mode itself (the base closes on the
-// centroid); 5 to 6 the swap r ↦ 2M − r, run as 4 to 5 backwards with the base reversed, so the two ends come out exchanged.
+// centroid, the dot).
 const RIC = D.ricci, JT = 1;   // flow time is measured in units of the slowest mode's time 1/λ₁
 let JSTACK = null;
 function stackTri(){ if (!JSTACK) JSTACK = lateTriangles(3).tris.find(t => t.e.every(v => v < 0)).T; return JSTACK; }
@@ -476,8 +476,7 @@ function flowState(u){
   const dl = Math.max(L.lam2 - L.lam1, 1e-12), clock = s => s >= 1 ? Infinity : JT * s / (1 - s) / L.lam1;
   let fh = 1, fb = 1, t, stage;
   if (u <= 4){ t = clock(u - 3); fh = Math.exp(-dl * t); stage = 3; }
-  else if (u <= 5){ t = clock(u - 4); fh = 0; fb = Math.exp(-L.lam1 * t); stage = 4; }
-  else { t = clock(6 - u); fh = 0; fb = -Math.exp(-L.lam1 * t); stage = 5; }
+  else { t = clock(Math.min(1, u - 4)); fh = 0; fb = Math.exp(-L.lam1 * t); stage = 4; }
   const base = v3.sub(G, v3.mul(v, fh / 3));
   return {L, G, t, fh, fb, stage, nrm: v3.cross(v3.sub(A, C), v3.sub(B, C)), P: [v3.add(base, v3.mul(a, fb)), v3.add(G, v3.mul(v, 2 * fh / 3)), v3.sub(base, v3.mul(a, fb))]}; }
 // the Fano plane on the triangle: corners 100, 010, 001, midpoints 110, 011, 101, centroid 111; 3 sides, 3 medians and the inscribed ellipse
@@ -497,6 +496,15 @@ function fanoGeom(pts, G, e1, e2){ // the incidence read off the coordinates: co
   const we = new Array(8).fill(0), we8 = new Array(9).fill(0);
   for (let m = 0; m < (1 << basis.length); m++){ let c = 0; basis.forEach((b, i) => { if (m >> i & 1) c ^= b; }); const w = popc(c); we[w]++; we8[w + (w & 1)]++; }
   return {nCol: col.length, conic: conic.length, lines: lines.length, pairsOk, xor, k: basis.length, we, we8, rm: we8.join() === enumerate(CODES[2].c).join(), flat: col.length !== 6 || conic.length !== 3}; }
+function dimCode(m){ // F₂^m minus 0 = the points of PG(m − 1, 2); its lines {a, b, a ⊕ b}; their code, a parity bit, and its dual
+  const n = (1 << m) - 1, lines = [], basis = [];
+  for (let a = 1; a <= n; a++) for (let b = a + 1; b <= n; b++){ const c = a ^ b; if (c > b) lines.push([a, b, c]); }
+  lines.map(l => l.reduce((w, p) => w | (1 << (p - 1)), 0)).forEach(w => { let x = w; basis.forEach(bb => { x = Math.min(x, x ^ bb); }); if (x){ basis.push(x); basis.sort((p, q) => q - p); } });
+  const words = []; for (let msk = 0; msk < (1 << basis.length); msk++){ let c = 0; basis.forEach((bb, i) => { if (msk >> i & 1) c ^= bb; }); words.push(c | ((popc(c) & 1) << n)); }
+  const we = new Array(n + 1).fill(0), dual = new Array(n + 2).fill(0); words.forEach(w => we[popc(w & ((1 << n) - 1))]++);
+  for (let x = 0; x < (1 << (n + 1)); x++) if (words.every(w => (popc(w & x) & 1) === 0)) dual[popc(x)]++;
+  return {m, n, lines: lines.length, k: basis.length, we, dual, rm: dual.join() === enumerate(CODES[m - 1].c).join()}; }
+const DIMCODE = [1, 2, 3].map(dimCode);
 function walkAngles(n){ const l = Math.hypot(...n); return [0, 1, 2].map(c => Math.acos(Math.abs(n[c]) / l)); }
 function renderJitFlow(){ // in the same 3D view as twist 0 to 3, so the triangle carries on from where the stack left it
   const cv = $('c-jit'), Wd = 520, Hd = 360, g = setupCanvas(cv, Wd, Hd), cx = Wd / 2, cy = Hd / 2, S = 100;
@@ -523,19 +531,23 @@ function renderJitFlow(){ // in the same 3D view as twist 0 to 3, so the triangl
   g.fillStyle = cssv('--live'); g.beginPath(); g.arc(Q[6][0], Q[6][1], 5, 0, 2 * Math.PI); g.fill();
   [0, 1, 2].forEach(i => { g.fillStyle = GAUGE[i]; g.beginPath(); g.arc(Q[i][0], Q[i][1], 5.5, 0, 2 * Math.PI); g.fill(); });
   const gs = pr(G), names = ['spinAxis D', 'D/4', '½'];
+  // how many independent directions the corners span: a triangle (labels in F₂³), a line (F₂²) or the dot (F₂)
+  const area = Math.hypot(...v3.cross(v3.sub(P1, P0), v3.sub(P2, P0))), ext = Math.max(Math.hypot(...v3.sub(P0, P2)), Math.hypot(...v3.sub(P0, P1)), Math.hypot(...v3.sub(P1, P2)));
+  const dimM = area > 1e-9 ? 3 : ext > 1e-9 ? 2 : 1, DC = DIMCODE[dimM - 1], LABS = dimM === 3 ? FANO_PTS : dimM === 2 ? ['10', '', '01', '', '', '', '11'] : ['', '', '', '', '', '', '1'];
   g.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
   Q.forEach((q, i) => { let dx = q[0] - gs[0], dy = q[1] - gs[1], l = Math.hypot(dx, dy); if (l < 1){ dx = i < 3 ? 0 : -0.6; dy = i < 3 ? -1 : 0.8; l = 1; }
     const off = i < 3 ? 26 : 15, x = i === 6 ? q[0] + 22 : q[0] + dx / l * off, y = i === 6 ? q[1] + 12 : q[1] + dy / l * off;
-    g.fillStyle = i === 6 ? cssv('--live') : cssv('--muted'); g.fillText(FANO_PTS[i], x, y - (i < 3 ? 7 : 0)); if (i < 3){ g.fillStyle = GAUGE[i]; g.fillText(names[i], x, y + 7); } });
-  const shape = F.stage === 3 ? (JU > 3.999 ? 'a line' : 'the flow at the slowest mode: triangle to line') : F.stage === 4 ? (JU > 4.999 ? 'a dot: the photon' : 'the slowest mode: line to dot') : (JU > 5.999 ? 'the line, its ends exchanged' : 'the swap: through the dot');
+    g.fillStyle = i === 6 ? cssv('--live') : cssv('--muted'); g.fillText(LABS[i], x, y - (i < 3 ? 7 : 0)); if (i < 3){ g.fillStyle = GAUGE[i]; g.fillText(names[i], x, y + 7); } });
+  const shape = F.stage === 3 ? (JU > 3.999 ? 'a line' : 'the flow at the slowest mode: triangle to line') : (JU > 4.999 ? 'a dot: the photon' : 'the slowest mode: line to dot');
   $('jxv').textContent = `${JU.toFixed(3)} — ${shape}`;
   const tt = isFinite(F.t) ? `${F.t.toFixed(3)} (λ₁t = ${(F.t * L.lam1).toFixed(3)})` : '∞', ang = walkAngles(F.nrm).map(x => x * 180 / Math.PI);
-  $('cap-jit').innerHTML = `Twist 3 to 6: the walk's Ricci flow at level q = ${L.q}, the level chosen in the Brandt section below. The record's flow x ↦ x − dt·H x with H = (3I − B)D fixes the photon and shrinks each cusp mode at its own rate. Here the triangle's centroid (gold) carries the photon, its apex height the second slowest mode (λ₂ = ${L.lam2}) and its base the slowest (λ₁ = ${L.lam1}); the slider runs in units of the slowest mode's time 1/λ₁, so what changes from level to level is how much faster the apex falls, λ₂/λ₁ = ${(L.lam2 / L.lam1).toFixed(3)}. From 3 to 4 the flow is divided by the slowest mode's decay, the frame of ricci_flow_gap_167, and the apex falls onto the base. From 4 to 5 the slowest mode decays and the base closes on the centroid: the limit c·photon of ricci_flow_tendsto_167. From 5 to 6 comes the swap r ↦ 2M − r: the two ends pass through the dot and come out exchanged. Drawn on the triangle is the Fano plane: 3 corners, 3 midpoints and the centroid; 3 sides, 3 medians, and as the seventh line the ellipse through the midpoints, which is the incircle while the triangle is equilateral. That ellipse is filled as the hole, with the inner horizon dashed inside. The corners are read as the fold's three axes spinAxis D, D/4 and ½ at D = 2 + (q − 1)·|base|. The fold proves r₊ = spinAxis D, r₋ = ½ and M = D/4 (foldKerr_horizons), and the three meet exactly at D = 2 (threeAxes_merge_iff). That reading, and which mode goes to which corner, are this page's picture, not Lean statements.`;
+  $('cap-jit').innerHTML = `Twist 3 to 5: the walk's Ricci flow at level q = ${L.q}, the level chosen in the Brandt section below. The record's flow x ↦ x − dt·H x with H = (3I − B)D fixes the photon and shrinks each cusp mode at its own rate. Here the triangle's centroid (gold) carries the photon, its apex height the second slowest mode (λ₂ = ${L.lam2}) and its base the slowest (λ₁ = ${L.lam1}); the slider runs in units of the slowest mode's time 1/λ₁, so what changes from level to level is how much faster the apex falls, λ₂/λ₁ = ${(L.lam2 / L.lam1).toFixed(3)}. From 3 to 4 the flow is divided by the slowest mode's decay, the frame of ricci_flow_gap_167, and the apex falls onto the base. From 4 to 5 the slowest mode decays and the base closes on the centroid: the limit c·photon of ricci_flow_tendsto_167. The motion ends at the dot. As the corners lose a dimension the labels lose one. Three independent corners label the 7 points of the Fano plane in F₂³; the line's two ends and middle are 10, 01, 11 in F₂²; the dot is one bit. The code carried is, with a parity bit and dualised, the code ladder's RM(1, m) at D = 8, 4, 2 (computed on each frame). Those D = 2^m are ladder rows, not the D of the Kerr reading below, which runs from q + 1 down to 2; the two agree only at the dot. Drawn on the triangle is the Fano plane: 3 corners, 3 midpoints and the centroid; 3 sides, 3 medians, and as the seventh line the ellipse through the midpoints, which is the incircle while the triangle is equilateral. That ellipse is filled as the hole, with the inner horizon dashed inside. The corners are read as the fold's three axes spinAxis D, D/4 and ½ at D = 2 + (q − 1)·|base|. The fold proves r₊ = spinAxis D, r₋ = ½ and M = D/4 (foldKerr_horizons), and the three meet exactly at D = 2 (threeAxes_merge_iff). That reading, and which mode goes to which corner, are this page's picture, not Lean statements.`;
   $('jit-facts').innerHTML = `<div class="kv"><span>stage</span><b>${esc(shape)}</b><span>level</span><b>q = ${L.q}, ${L.n} classes; λ₁ = ${L.lam1}, λ₂ = ${L.lam2}, largest ${L.lammax}</b>
     <span>flow time, amplitudes</span><b>t = ${tt}; apex ${F.fh.toFixed(4)}, base ${F.fb.toFixed(4)}</b>
     <span>rate at this level</span><b class="${L.lam1 >= RIC.gap ? 'okc' : 'warn'}">λ₁ = ${L.lam1} ${L.lam1 >= RIC.gap ? '≥' : '<'} 3 − 2√2 = ${RIC.gap.toFixed(6)}; ${RIC.N} steps at dt = 1/18 end ${L.dist.toExponential(2)} from c·photon, bound ${L.bound.toExponential(2)}</b>
-    <span>the fold read on the corners</span><b>D = ${Dk.toFixed(4)}: r₊ = ${rp.toFixed(4)}, r₋ = ${rm.toFixed(4)}, M = D/4 = ${M.toFixed(4)}, r₋/r₊ = ${(rm / rp).toFixed(4)}${F.stage === 5 ? '; the spinAxis corner now sits where ½ was' : ''}</b>
+    <span>the fold read on the corners</span><b>D = ${Dk.toFixed(4)}: r₊ = ${rp.toFixed(4)}, r₋ = ${rm.toFixed(4)}, M = D/4 = ${M.toFixed(4)}, r₋/r₊ = ${(rm / rp).toFixed(4)}</b>
     <span>Fano plane, read off the coordinates</span><b class="${!FG.flat && FG.pairsOk && FG.xor === 7 && FG.k === 4 && FG.rm ? 'okc' : 'warn'}">${FG.flat ? `the triangle is flat here: ${FG.nCol} of the 35 triples of the 7 points are collinear${FG.conic === 3 ? '' : ' and the inscribed ellipse has closed up'}, so the coordinates no longer pick out 7 lines` : `${FG.nCol} collinear triples (the sides and medians) and ${FG.conic} points on the inscribed ellipse (the midpoints) make ${FG.lines} lines, with every pair of the 7 points on exactly one: ${FG.pairsOk ? 'yes' : 'no'}. Labelling the corners 100, 010, 001 and giving each midpoint the sum of its corners and the centroid the sum of all three, ${FG.xor} of ${FG.lines} lines add to 0 over F₂. The lines span [7, ${FG.k}, 3] with weights ${esc(weStr(FG.we))}; with a parity bit ${esc(weStr(FG.we8))}, ${FG.rm ? 'equal to' : 'not'} RM(1, 3) at D = 8`}</b>
+    <span>the code of the shape</span><b class="${DC.rm ? 'okc' : 'warn'}">the corners span ${dimM === 3 ? 'a plane' : dimM === 2 ? 'a line' : 'a point'}, so the labels live in F₂${dimM === 3 ? '³' : dimM === 2 ? '²' : ''}: adding corners gives the ${DC.n} point${DC.n > 1 ? 's' : ''} of PG(${dimM - 1}, 2) (${dimM === 3 ? 'the 3 corners, 3 midpoints and the centroid' : dimM === 2 ? 'the two ends 10, 01 and the middle 11' : 'the dot, 1: one bit'}). Its ${DC.lines} line${DC.lines === 1 ? ' spans' : 's span'} [${DC.n}, ${DC.k}]${DC.k ? ` with weights ${esc(weStr(DC.we))}` : ', the zero code'}; with a parity bit the dual code has weights ${esc(weStr(DC.dual))}, ${DC.rm ? 'equal to' : 'not'} RM(1, ${dimM}), the code ladder's row at D = ${1 << dimM}${dimM === 1 ? ': every binary word of length 2' : ''}</b>
     <span>walk angle</span><b>the triangle's normal makes ${ang.map(x => x.toFixed(4) + '°').join(', ')} with the x, y, z axes; arccos(1/√3) = ${(Math.acos(1 / Math.sqrt(3)) * 180 / Math.PI).toFixed(4)}°, and tan(θ − π/4) = ${Math.tan(ang[0] * Math.PI / 180 - Math.PI / 4).toFixed(6)} = (√2 − 1)²</b></div>
     ${JM100 ? '<p class="note">Miller {100}: each colour’s 4 corners met in one corner of this triangle at twist 3 (red, green and blue are its corners), so there is no rectangle left to draw.</p>' : ''}
     <p class="note">The flow is the record's (proved at 167, measured at every level). Putting its modes on the triangle's corners, the Fano labels and the Kerr reading of the corners are this page's picture.</p>`;
