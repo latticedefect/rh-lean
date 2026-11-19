@@ -146,11 +146,19 @@ const E8 = (() => {
   const P11 = planes[11], shells = [...new Set(ROOTS.map(r => (dotN(r, P1[0]) ** 2 + dotN(r, P1[1]) ** 2 + dotN(r, P11[0]) ** 2 + dotN(r, P11[1]) ** 2).toFixed(6)))].map(Number).sort((a, b) => a - b);
   return {simple: simple.length, W, Wp, ordErr, firstOrder, Gres, dims, gval, par, perp, seven, P1, P7, d1, d7, radU, radW, ringU, ringW, perm, ringSize, ringIsOrbit, orbits, shells, pr2}; })();
 const ORB = {5: E8.orbits(5), 6: E8.orbits(6), 10: E8.orbits(10), 15: E8.orbits(15)};
-let WK = 0, WRING = '7';
+let WK = 0, WRING = 'all';
 const TOR = view3('tor', 560, 420, 130, 0.3, 0.9);
 const rot2 = (p, deg) => { const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG); return [c * p[0] - s * p[1], s * p[0] + c * p[1]]; };
 // the roots after k steps: W^k exactly at integer k; between, the turn by k·d₁ in plane 1 and k·d₇ in plane 7 (what W does on these two planes)
 const e8At = k => ROOTS.map(r => [rot2(E8.pr2(E8.P1, r), k * E8.d1), rot2(E8.pr2(E8.P7, r), k * E8.d7)]);
+// the torus of the two angles θ (plane 1) and ψ (plane 7): along a W-orbit θ moves by d₁ and ψ by d₇ = 7d₁, so ψ − 7θ (its phase) is fixed.
+// Roots with the same two angles land on the same point of the torus (they differ only in their radii in the two planes).
+const TORUS = (() => { const s7 = E8.d7 / E8.d1, P = e8At(0), ang = v => Math.atan2(v[1], v[0]) / DEG, wrap = x => ((x % 360) + 360) % 360, key = x => Math.round(wrap(x) * 1000) % 360000;
+  const phase = P.map(p => key(ang(p[1]) - s7 * ang(p[0]))), phases = [...new Set(phase)].sort((a, b) => a - b);
+  const ringPhase = RING8.map((_, k) => phases.indexOf(phase[E8.ringU.indexOf(k)])), ringOneCurve = RING8.every((_, k) => phase.every((c, i) => E8.ringU[i] !== k || c === phases[ringPhase[k]]));
+  const pos = new Map(); P.forEach((p, i) => { const kk = key(ang(p[0])) + ',' + key(ang(p[1])); if (!pos.has(kk)) pos.set(kk, []); pos.get(kk).push(i); });
+  const groups = [...pos.values()], share = [...new Set(groups.map(gr => [...new Set(gr.map(i => E8.ringU[i] + 1))].sort((x, y) => x - y).join(' & ')))];
+  return {s7, phases: phases.map(v => v / 1000), ringPhase, ringOneCurve, groups, share, perPoint: [...new Set(groups.map(gr => gr.length))]}; })();
 function drawE8(){
   if (W8F){ WK = (JT / Math.abs(E8.d1)) % 30; $('wk').value = WK; }
   const P = e8At(WK), mU = E8.radU[7], mW = E8.radW[7], circ = (r0, m) => Array.from({length: 97}, (_, i) => [r0 / m * Math.cos(2 * Math.PI * i / 96), r0 / m * Math.sin(2 * Math.PI * i / 96)]);
@@ -159,16 +167,22 @@ function drawE8(){
     series: rads.map(r0 => ({pts: circ(r0, m), line: true, r: 0, color: 'var(--line)'})).concat(RING8.map((col, k) => ({pts: P.map((p, i) => [p[which][0] / m, p[which][1] / m,
       `root ${i}: ring ${E8.ringU[i] + 1} in plane 1, ring ${E8.ringW[i] + 1} in plane 7`]).filter((_, i) => E8.ringU[i] === k), color: col, r: sel === null || sel === k ? 2.8 : 1.5})))});
   panel('e8u', 0, E8.radU, mU); panel('e8w', 1, E8.radW, mW);
-  // the torus: the angle in plane 1 goes around the core, the angle in plane 7 through the tube; each ring gets its own torus,
-  // core radius from its radius in plane 1 and tube radius from its radius in plane 7 (how the tori sit in space is the picture's choice)
-  const V = TOR, g = V.g, s7 = E8.d7 / E8.d1; V.clear();
-  const tpt = (th, ps, iu, iw) => { const R = 0.55 + 0.55 * E8.radU[iu] / mU, r = 0.1 + 0.32 * E8.radW[iw] / mW; return [(R + r * Math.cos(ps)) * Math.cos(th), r * Math.sin(ps), (R + r * Math.cos(ps)) * Math.sin(th)]; };
-  if (sel !== null){ const iw = E8.ringW[E8.ringU.indexOf(sel)]; g.strokeStyle = cssv('--muted'); g.lineWidth = 0.6; g.globalAlpha = 0.35;
-    for (let a = 0; a < 36; a++){ const th = 2 * Math.PI * a / 36; V.path(Array.from({length: 49}, (_, j) => V.pr(tpt(th, 2 * Math.PI * j / 48, sel, iw)))); g.stroke(); }
-    for (let b = 0; b < 12; b++){ const ps = 2 * Math.PI * b / 12; V.path(Array.from({length: 97}, (_, j) => V.pr(tpt(2 * Math.PI * j / 96, ps, sel, iw)))); g.stroke(); } g.globalAlpha = 1; }
-  for (let k = 0; k < 8; k++){ if (sel !== null && sel !== k) continue; const i0 = E8.ringU.indexOf(k), iw = E8.ringW[i0], a0 = Math.atan2(P[i0][0][1], P[i0][0][0]), b0 = Math.atan2(P[i0][1][1], P[i0][1][0]);
-    g.globalAlpha = sel === null ? 0.5 : 0.9; g.strokeStyle = RING8[k]; g.lineWidth = sel === null ? 1.2 : 1.8; V.path(Array.from({length: 1441}, (_, j) => { const a = 2 * Math.PI * j / 1440; return V.pr(tpt(a0 + a, b0 + s7 * a, k, iw)); })); g.stroke(); g.globalAlpha = 1; }
-  P.forEach((p, i) => { if (show(i)) V.dot(V.pr(tpt(Math.atan2(p[0][1], p[0][0]), Math.atan2(p[1][1], p[1][0]), E8.ringU[i], E8.ringW[i])), 2.8, RING8[E8.ringU[i]]); });
+  // one torus of the two angles: θ (plane 1) around the core, ψ (plane 7) through the tube; its two radii are the picture's choice
+  const V = TOR, g = V.g, s7 = TORUS.s7, R0 = 1, r0 = 0.45, line = cssv('--line'), ink = cssv('--ink'); V.clear();
+  const tpt = (th, ps) => [(R0 + r0 * Math.cos(ps)) * Math.cos(th), r0 * Math.sin(ps), (R0 + r0 * Math.cos(ps)) * Math.sin(th)];
+  g.strokeStyle = cssv('--muted'); g.lineWidth = 0.6; g.globalAlpha = 0.3;
+  for (let a = 0; a < 36; a++){ const th = 2 * Math.PI * a / 36; V.path(Array.from({length: 49}, (_, j) => V.pr(tpt(th, 2 * Math.PI * j / 48)))); g.stroke(); }
+  for (let b = 0; b < 12; b++){ const ps = 2 * Math.PI * b / 12; V.path(Array.from({length: 97}, (_, j) => V.pr(tpt(2 * Math.PI * j / 96, ps)))); g.stroke(); }
+  // the orbits as sets: ψ = s₇θ + c for each phase c (fixed by W, so the curves stand still while the roots move along them)
+  TORUS.phases.forEach((c, n) => { const mine = sel !== null && TORUS.ringPhase[sel] === n; g.globalAlpha = sel === null ? 0.55 : mine ? 0.95 : 0.25;
+    g.strokeStyle = mine ? RING8[sel] : sel === null ? ink : line; g.lineWidth = mine ? 2 : 1.3;
+    V.path(Array.from({length: 1441}, (_, j) => { const a = 2 * Math.PI * j / 1440; return V.pr(tpt(a, s7 * a + c * DEG)); })); g.stroke(); });
+  g.globalAlpha = 1;
+  // the roots: one dot per point of the torus, split between the roots that land on it
+  TORUS.groups.map(gr => { const p = P[gr[0]]; return {gr, q: V.pr(tpt(Math.atan2(p[0][1], p[0][0]), Math.atan2(p[1][1], p[1][0])))}; }).sort((a, b) => a.q[2] - b.q[2]).forEach(({gr, q}) => {
+    const n = gr.length, on = gr.some(show); g.globalAlpha = 0.35 + 0.65 * Math.max(0, Math.min(1, (q[2] + R0 + r0) / (2 * (R0 + r0))));
+    gr.forEach((i, m) => { g.fillStyle = show(i) ? RING8[E8.ringU[i]] : line; g.beginPath(); g.moveTo(q[0], q[1]); g.arc(q[0], q[1], on ? 4 : 2.6, -Math.PI / 2 + 2 * Math.PI * m / n, -Math.PI / 2 + 2 * Math.PI * (m + 1) / n); g.closePath(); g.fill(); }); });
+  g.globalAlpha = 1;
   const kint = Math.abs(WK - Math.round(WK)) < 1e-6, k0 = Math.round(WK) % 30;
   let err = 0; if (kint) ROOTS.forEach((r, i) => { const w = mvec(E8.Wp[k0], r), a = E8.pr2(E8.P1, w), b = E8.pr2(E8.P7, w); err = Math.max(err, Math.hypot(a[0] - P[i][0][0], a[1] - P[i][0][1]), Math.hypot(b[0] - P[i][1][0], b[1] - P[i][1][1])); });
   const okPar = E8.par.join() === '1,11,19,29' && E8.perp.join() === '7,13,17,23';
@@ -182,7 +196,8 @@ function drawE8(){
     <span>powers of W</span><b>W⁵: ${ORB[5].count} orbits of ${ORB[5].sizes}; W⁶: ${ORB[6].count} of ${ORB[6].sizes}; W¹⁰: ${ORB[10].count} of ${ORB[10].sizes}; W¹⁵: ${ORB[15].count} of ${ORB[15].sizes} (the record's c5, c6, c10, c15 orbits: 40 of 6, 48 of 5, 80 of 3, 120 of 2)</b>
     <span>two shells</span><b>projected to the 1/φ sheet (planes 1 and 11) the roots have squared lengths ${E8.shells.map(v => v.toFixed(6)).join(' and ')} (1 ± √5/5 = ${(1 - Math.sqrt(5) / 5).toFixed(6)}, ${(1 + Math.sqrt(5) / 5).toFixed(6)}), ratio ${(E8.shells[E8.shells.length - 1] / E8.shells[0]).toFixed(6)}; φ² = ${(PHI * PHI).toFixed(6)} (two_shells)</b>
     <span>this frame</span><b>k = ${WK.toFixed(2)}${kint ? `: W^${k0} exactly (drawn points against W^${k0} applied to the roots: ${err.toExponential(1)})` : ': between steps, the turn of the two planes, not an element of the Weyl group'}${W8F ? `; following the jitterbug, k = t/12° at t = ${JT.toFixed(2)}°` : ''}</b>
-    <span>the torus</span><b>an orbit read in plane 1 (around) and plane 7 (through) winds once around and ${Math.round(Math.abs(s7))} times through: a (1, ${Math.round(Math.abs(s7))}) curve. How each torus sits in space is a choice.</b></div>`; }
+    <span>the torus</span><b>on one torus of the two angles (plane 1 around, plane 7 through) each W-orbit winds once around and ${Math.round(Math.abs(s7))} times through: a (1, ${Math.round(Math.abs(s7))}) curve ψ = ${Math.round(s7)}θ + c, each ring on one curve: ${TORUS.ringOneCurve ? 'yes' : 'no'}. The phase c takes ${TORUS.phases.length} values, ${TORUS.phases.length === 2 ? `${wrap360(TORUS.phases[1] - TORUS.phases[0]).toFixed(4)}° apart` : TORUS.phases.map(v => v.toFixed(3) + '°').join(', ')}: ${TORUS.phases.map((_, n) => `rings ${RING8.map((_, k) => k).filter(k => TORUS.ringPhase[k] === n).map(k => k + 1).join(', ')} on one curve`).join('; ')}. The 240 roots land on ${TORUS.groups.length} points, ${TORUS.perPoint.join(' or ')} at each (the dots are split between them): rings ${TORUS.share.join(', ')} share points. The angle in each plane is measured from an axis the page chose, which shifts every c by the same amount; the two radii of the torus are the picture's choice.</b></div>`; }
+const wrap360 = x => ((x % 360) + 360) % 360;
 TOR.draw = drawE8;
 $('wring').innerHTML += RING8.map((_, k) => `<option value="${k}">ring ${k + 1} of plane 1</option>`).join(''); $('wring').value = WRING;
 $('wring').addEventListener('change', e => { WRING = e.target.value; drawE8(); });

@@ -379,9 +379,12 @@ from its definition. Where a picture needs a choice, the panel names it. Panels 
 
    The step slider is W^k exactly at integer k: the drawn points match W^k applied to the roots to 1e−15. Between integers it is the turn
    of the two planes, which is not a Weyl group element, and the panel says so. "Follow the jitterbug" sets k = t/12°, so the roots move with
-   panel 1's turn. It is exact only at t = 12k°. **The torus:** read in plane 1 (around) and plane 7 (through), each W-orbit winds once
-   around and 7 times through, a (1, 7) curve. How each ring's torus sits in space (core radius from its plane-1 ring, tube from its plane-7
-   ring) is the picture's choice. The page shows one ring with its torus surface by default; all 8 at once nest into a tangle.
+   panel 1's turn. It is exact only at t = 12k°. **The torus** (Tom: "show me all 8 rings on the torus at once") is the torus of the two
+   angles, θ in plane 1 around and ψ in plane 7 through. Along a W-orbit θ moves 12° and ψ moves 84°, so ψ − 7θ is fixed. Each orbit is
+   therefore a (1, 7) curve ψ = 7θ + c, with a single c for each ring. On one torus the 8 rings fall on just two such curves, 180° apart:
+   rings 1, 3, 5, 7 on one and 2, 4, 6, 8 on the other. The 240 roots land on 120 points, two at each, which differ only in their radii.
+   The rings that share points are 1 & 5, 2 & 8, 3 & 7 and 4 & 6; each dot is drawn split between its two rings. The axis from which each
+   plane's angle is measured shifts every c by the same amount, and the torus's two radii are the picture's choice.
 4. **The spheres.**
    - S¹: the 6 Eisenstein units; z ↦ z², 3 base points.
    - S²: the 12 cuboctahedron vertices, D₃'s minimal vectors.
