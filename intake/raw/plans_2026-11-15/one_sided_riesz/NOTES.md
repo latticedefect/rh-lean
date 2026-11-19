@@ -62,6 +62,7 @@ Built (`OneSidedWire.lean`, compiled against `.lake/intake_build`, no errors, st
 | `zeta_ne_zero_of_oneSided_exponent`: one sign, one exponent `e > 0`, any order: `σ · errK k x ≤ C x^(k+½+e)` for large `x` ⇒ `ζ ≠ 0` on `Re s > ½ + e` | every statement whose hypothesis is a zero-free half-plane |
 | `zeroFreeAbove_of_oneSided`, `foldStepAt_four_of_oneSided` (`e < ½`), `rungs_definite_of_oneSided` (rungs `(2 + 4e, 4]`) | the fold route (`plans_2026-11-08/fold_step/`, sealed `rh_of_foldStep`): the exponent of the bound is the rung, `D = 2 + 4e` |
 | `realRooted_of_oneSided`: the bound at `e = 3/8` ⇒ `H_t` real-rooted for every `t ≥ 9/128` | the sealed de Bruijn statements `realRooted_of_sevenEighths`, `lambdaT_le_of_sevenEighths` |
+| `rungs_all_of_oneSided`: the bound at every `e > 0` ⇒ every rung `2 < D ≤ 4` definite (rung `D` from `e = (D − 2)/8`); its doors **`widen_core_of_oneSided`** (the widening step at every level `n ≥ 2`, the live path's open statement, through the frozen `widen_core_iff_rungDefinite_all`) and **`riemannHypothesis_of_oneSided_rungs`** (through the frozen `rh_of_rungDefinite`) (2026-11-19) | the live path and the fold route's door: one sign of Riesz's error at every exponent closes both |
 
 Not built (readings, each named in `dag/STATE.md`):
 
