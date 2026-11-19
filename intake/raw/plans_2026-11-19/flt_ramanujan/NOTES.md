@@ -62,6 +62,24 @@ and `htransfer` written from step 2 (the toric part's `r`-power torsion is `Hom(
 lattice) with step 1 and the masses of the class set. The statements of the nine FLT theorems need 63 definition
 modules from Prove2me (540 KB; `scratch/def_closure.json`); the proofs' closure is being fetched.
 
+## The instantiation (Tom: "prove it"): what each hypothesis becomes
+
+Target: for every prime `p` (`M = 1`, `q' = p`, an auxiliary prime `s ≠ p`) and every prime `ℓ ≠ p`,
+`(familyOf ℓ (T₂ ℓ) … wV …).Ramanujan`, with `T₂ ℓ y x` the `α_*β^*` correspondence on the supersingular places.
+
+| hypothesis | supplied by (Prove2me, Proved, `0df444a`) |
+|---|---|
+| `hsymm`, `hcol`, the toric `ε₂` | the degeneracy duality theorem above |
+| its `HeckeInputsAll`, `HeckeOperatorsCommuteBar` | `ModularCurve.heckeInputsAlong_of_prime` (any field, level, prime), `ModularCurve.heckeOperatorsCommuteBar` |
+| its `Fintype (ssPlaces …)` | `ModularCurve.ssPlaces_finite` |
+| `hES` on `G` = the `r`-power torsion of `J₀(p)`, `r ∉ {p, ℓ}` | `ModularCurve.frobeniusQuadratic_JZero` (`FrobeniusQuadratic`: `σσx − T_ℓσx + ℓx = 0` on `r`-power torsion, `ℓ ∤ N r`), with `smulCommClass_JZero_of_heckeOperatorsCommuteBar` |
+| `hPσ`, `hroots` | step 4 (Weil for `X_H` mod `ℓ`), 4′ (reduction), the `JH ⊤ ≃ JZero` bridge: its `hF : xHFunctionFieldBar M ⊤ = modularFunctionFieldBar M` not yet found |
+| `htransfer` | `ε₂` and `exists_hom_ne_zero` (here); `κ̄` algebraically closed: `ModularCurve.inertiaField_comap_incl_and_surjective_and_isAlgClosed_residueField` (to read) |
+| a Frobenius `σ` at `ℓ`, a valuation ring over `p` | `FrobeniusDensity.exists_isFrobeniusAt_conj_mem_of_le_ker`, `ExtCitation.exists_isFrobeniusAt_apply_primeLocalToGlobal` (to read: the `ExtCitation` namespace may be a cited input); a valuation ring over `p`: not yet found |
+| `hT` (entries `≥ 0`) | the correspondence of a single place is effective: not yet looked for |
+
+The masses are Eichler's: `ModularCurve.sum_inv_placeWidth_eq_eichlerMass_of_ssPlaces`.
+
 ## Where ym's code goes in
 
 `ym_gap_newer/LatticeClasses.lean`: `HalfStepFamily` (`q`, `count`, `mass`, `ward`, `balance`) and
