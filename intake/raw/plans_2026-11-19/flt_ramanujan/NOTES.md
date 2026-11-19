@@ -122,7 +122,7 @@ algebraically closed residue fields, Kronecker, the two legs integral), and five
 `mk_width_inputs.py` from the Prove2me statements in `scratch/width_src.json`:
 `placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime` and
 `placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime` (the balance),
-`one_le_placeWidthChar_of_mem_ssPlaces` (the masses), `Divisor.correspondence_single`, `hasPrincipalDivisors_charLDegeneracyRoof`.
+`one_le_placeWidthChar_of_mem_ssPlaces` (the masses), `Divisor.correspondence_single`, `hasPrincipalDivisors_charLDegeneracyRoof`; a sixth, `ssPlaces_nonempty`, is used by the cascade levels below.
 Their one definition not under `Vendor/FLT` is `FLTDefs/Def_ModularCurve_PlaceWidthChar.lean` (the Prove2me copy, imports
 rewritten as `vendor_flt.py` does); it goes under `Vendor/FLT/Definitions` when vendored. The big duality theorem is no
 longer used.
@@ -148,6 +148,22 @@ is Perron–Frobenius (no Ramanujan); the `RH.BrandtTower` doors (Eichler Gram s
 lemmas that use Ramanujan (`BrandtCert.pencil_hodge`, `lap_gap_two`, `ihara_rh`, `BrandtTower.pairing_bound_prime`,
 `prime_pow_norm_bound`, `KreinLanger.ham_cusp_bounds`) are used by no door. Not read: the body of
 `rh_of_brandtSystem_windowMap`, the `RicciHorth` clip doors in full.
+
+## Cascade levels at every odd prime (2026-11-19, `FLTCascadeLevels.lean`, `sh test_inputs.sh FLTCascadeLevels`)
+
+Tom: "Yes, build them". 7 declarations on `[propext, Classical.choice, Quot.sound]` (`AxiomsCheckCascade.out`). The eleven
+FLT statements the levels need are one hypothesis, `FLTLevelInputs` (toric part, Kronecker, the two legs integral,
+algebraically closed residue fields, the correspondence on a point, the two width statements, positive widths,
+principal divisors, and `ssPlaces_nonempty`, the sixth statement of `FLTWidthInputs/`). No Ramanujan bound enters.
+
+* `ssHeckeMatrixC_col_sum`: the column sums of `B(ℓ)` are `ℓ + 1` for every prime `ℓ ≠ p` (the toric part).
+* `fltBrandtFacts`, `fltLevelData`: `RH.EsTower.LevelData` on the supersingular places mod an odd prime `p`, masses
+  `1/placeWidthChar`, the one Hecke prime `2` with matrix `B(2)ᵀ`, `fr` the identity (no door here reads `F`).
+* `fltLevel`: its `toCascadeLevel` (`hodge` by Perron–Frobenius, as for the certified levels).
+* `photonPerp`, `photonPerp_orth`: vectors projected off the photon meet the door's `horth`.
+* `rh_of_flt_banach`: the sealed `RH.Plans.DoorWiden.rh_of_brandt_banach` on the FLT levels with projected vectors;
+  `rh_of_flt_banach_heckeClip`: the sealed `RH.RicciHorth.rh_of_brandt_banach_heckeClip` with Hecke prime `2`. Open
+  input of both: `hbanach`, the contraction of `−B_k(U, U) − weilForm n g` along the levels.
 
 Whether each proposition is FLT's elaborated type is checked only when they are discharged (the full kernel check).
 The earlier form, on the FLT statement modules imported with their `sorry`, is `FLTRamanujanLevels_onStatements.lean`

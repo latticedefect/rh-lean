@@ -30,6 +30,8 @@ ROLE = {
    'principal divisors on the degeneracy curve, the instance the correspondence statements are stated under',
  'AlgebraicCurve_Divisor_correspondence_single':
    'the correspondence on a point, which reads the supersingular Hecke matrix as the correspondence',
+ 'ModularCurve_ssPlaces_nonempty':
+   'there is a supersingular place, so the cascade level built on the supersingular places is not empty',
 }
 OPEN = '([{⦃'; CLOSE = ')]}⦄'
 

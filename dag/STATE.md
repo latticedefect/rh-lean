@@ -166,7 +166,7 @@ the door `RH.Flips.riemannHypothesis_of_dilation_galerkin` onto the sealed `riem
   By Eichler `ζ` sits only on the photon of a level (sealed `RH.CascadeBridge.photon_carries_zeta`, `RH.EisensteinRung.poleMoment_heckeW_eisenstein`;
   the photon's Gram is the pole term, intake `RH.PhotonPole.tendsto_photonFunctional`); the cusp part carries the newforms' `L(f)`. A level's Hecke-Laplacian flow clips exactly that photon: its clip is
   `B`-orthogonal to it at every cascade level and every time (sealed `RH.RicciHorth.B_heckeClip_H`, `Vendor/Whole/Nov16/RicciHorth.lean`), with the gap `3 − 2√2` on
-  it at the 58 certified levels `11 ≤ q ≤ 293` (`heckeClip_gap_cert`), and the flow converges to the photon
+  it at the 58 certified levels `11 ≤ q ≤ 293` (`heckeClip_gap_cert`); cascade levels exist at every odd prime from the FLT tree (`RH.FLTRamanujan.Levels.fltLevel`, intake `plans_2026-11-19/flt_ramanujan/FLTCascadeLevels.lean`, eleven FLT statements as hypotheses, standard axioms) and the Brandt–Banach doors run on them (`rh_of_flt_banach`, `rh_of_flt_banach_heckeClip`, `hbanach` open), and the flow converges to the photon
   component `(∑ x/∑ m) · m` at every Eichler level and, with no assumption, at those 58 (`heckeFlow_tendsto_photon`, `_cert`); receipt 367's step `1/4` converges there at rate `(1 + 2√2)/4`
   (`quarterFlow_tendsto_cert`, Ramanujan on both sides), and the step `1/(ℓ + 1)` at rate `2√ℓ/(ℓ + 1)` at every Eichler
   level (`ramFlow_tendsto_eichler`); `RicciClip`'s Euclidean flow at 167 does not

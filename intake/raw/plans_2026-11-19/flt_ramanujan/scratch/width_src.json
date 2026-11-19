@@ -40,6 +40,14 @@
    "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
    "preamble": "import Definitions.Def_AlgebraicCurve_Correspondence\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen AlgebraicCurve AlgebraicCurve.SemilinearAut",
    "formal_statement": "theorem AlgebraicCurve.Divisor.correspondence_single {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [HasPrincipalDivisors K F'] (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (v : Place K F) (n : ℤ) : Divisor.correspondence φ ψ hφ hψ (Finsupp.single v n) = ∑ w ∈ Place.fiberAlong φ hφ v, Finsupp.single (w.restrictAlong ψ hψ) (n * (w.ramificationIndexAlong φ : ℤ) * (w.inertiaDegAlong ψ hψ : ℤ)) := by sorry"
+  },
+  {
+   "theorem_id": "431a20b1-dc13-5a57-b974-dfaeb5591fde",
+   "theorem_name": "ModularCurve.ssPlaces_nonempty",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "preamble": "import Mathlib\nimport Definitions.Def_ModularCurve_SupersingularNodePlaces\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen AlgebraicCurve ModularCurve",
+   "formal_statement": "theorem ModularCurve.ssPlaces_nonempty\n    (q N : ℕ) [Fact q.Prime] [NeZero N] (hqN : ¬ q ∣ N)\n    (k : Type*) [Field k] [CharP k q] [IsAlgClosed k] [DecidableEq k] :\n    (ssPlaces q N k).Nonempty := by sorry"
   }
  ],
  "definitions": [
