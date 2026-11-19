@@ -151,6 +151,10 @@ flip. The record's `completedRung` (with `Γ(w)`) keeps it (`Γ(5)` finite where
 removes it, and then every rung above 12 is definite outright, so the pullback is RH with nothing carried: the duality is not a
 symmetry of the zeros. The zeros' only symmetries are `s ↦ 1 − s` (`rungDefinite_reflect`, `D ↦ 4 − D`) and `s ↦ s̄`.
 
+## 9. Heat per step (`heat_step/`, Lean)
+
+ym_gap's `ZeroPair`: a pair's velocity `tanh((β − ½) log x)` is `4π r₊ T`, zero on the line (the extremal hole); the walk's bound of Ramanujan is exactly that each averaged half-step gives up at least its pair's squared velocity (`ramanujan_iff_heat`). On `ζ`'s side each zero pays `coshPart² − sinhPart²` (`RH.EFBridge.offLineSum_eq`): its cold and its heat. `RH.HeatStep.rh_iff_paysHeat`: RH iff at every integer level `n ≥ 4` every off-line pair pays its heat with its own cold on every photon-free window; `riemannHypothesis_of_paysHeat` the door. The Ramanujan bound at every level is already the input of sealed doors (`RH.Companion.RamanujanBound`: `W(T_p v) ≤ 4p·W(v)`, doors `WiringAuto.door_68`, `72`, `316`; `RH.OneSided.DilationRamanujan`); no Lean joins them to the heat yet (`heat_step/NOTES.md`).
+
 ## What the compression says
 
 * The steps of the ladder are bands of the source, read at the channel's capacity (§1); the price of each band is set by the
