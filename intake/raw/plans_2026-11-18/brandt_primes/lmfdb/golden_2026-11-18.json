@@ -1,0 +1,66 @@
+{
+ "source": "LMFDB (www.lmfdb.org) read-only SQL mirror through the LMFDB MCP connector, queried 2026-11-18; values copied from the results",
+ "query": "SELECT fricke_eigenval, analytic_rank, COUNT(*), string_agg(level) FROM mf_newforms WHERE weight = 2 AND char_orbit_index = 1 AND dim = 2 AND nf_label = '2.2.5.1' AND traces[2] = -1 AND level_is_prime GROUP BY fricke_eigenval, analytic_rank",
+ "meaning": "prime levels with a 2-dimensional newform orbit over Q(sqrt 5) whose a_2 is (-1 \u00b1 sqrt 5)/2, the T2 block x^2 + x - 1 of the Golay prime 23 (a_2 trace -1 forces it: the other choice breaks |a_2| <= 2 sqrt 2); orbits of higher dimension that contain the block (as at 251) are not counted",
+ "same_reflection_as_23": {
+  "fricke": -1,
+  "rank0": [
+   23,
+   67,
+   199,
+   1061,
+   1319,
+   2039
+  ],
+  "rank2": [
+   2293,
+   2617,
+   2861,
+   3089,
+   3463,
+   3583,
+   3911,
+   4027,
+   4483,
+   4951,
+   5351,
+   5477,
+   6007,
+   6337,
+   7639,
+   7933,
+   9907
+  ]
+ },
+ "reflected": {
+  "fricke": 1,
+  "rank1": [
+   107,
+   167,
+   191,
+   383,
+   461,
+   499,
+   677,
+   1459,
+   1657,
+   1811,
+   1831,
+   2633,
+   2777,
+   2777,
+   3049,
+   3229,
+   3929,
+   4483,
+   5333,
+   5381,
+   6379,
+   6967,
+   7103,
+   7877,
+   8377
+  ]
+ },
+ "above_10000": "LMFDB also lists 238 (Fricke -1) and 223 (Fricke +1) such levels between 10103 and 994871 with analytic rank not stored; its coverage there is not complete"
+}

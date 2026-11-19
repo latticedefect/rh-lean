@@ -66,6 +66,29 @@ What is missing for a door: these are coefficient limits at finite n. A door nee
 something that holds at every level. The level averages `(1/g) Σ_f L(f, s)` are not zero-free, so the sealed Hurwitz doors
 do not apply as they stand.
 
+## Quick test: more pairs from the Golay prime, and Hamming (`scratch/golay_pairs.py`, `.out`; `lmfdb/golden_2026-11-18.json`)
+
+Tom: "isn't there more pairs from the golay code", "and hamming".
+
+**On the 58 record levels:**
+- **Rules for a pair.** The five joins require each T₂ block and its Fricke sign to divide. Ignoring the sign (a map commuting
+  with T₂ but not with Fricke) gives 23 pairs. Sharing at least one block gives 122 pairs.
+- **The Golay prime 23.** Its one block `x² + x − 1` (Fricke-even) is at:
+  - 67 and 199, Fricke-even: the joins;
+  - 107, 167, 191 and 251, Fricke-odd: the reflected partners, the same eigenvalues with the opposite root number.
+- **Hamming.** The QR code mod 7 at D = 8 sits over level 7. That level is not among the record's levels: `X₀(7)` has genus 0,
+  so its Brandt module is the photon alone, like level 13, and it has no cusp pairs. The code's group is PSL₂(7), order 168
+  (`RH.RHCurves.card_PSL2_7`, sealed). Through Riemann–Hurwitz this is the Klein curve of genus 3
+  (`RH.TriangleFamily.klein_riemann_hurwitz`), whose counts the levels page shows. Hamming's partner is a curve, not a
+  Brandt level. That the Hamming code's group is GL₃(𝔽₂) ≅ PSL₂(7) is classical.
+
+**In LMFDB up to level 10000** (2-dimensional golden orbits only; levels ≤ 10000 have stored ranks):
+- 23's exact block sits at 22 more prime levels with 23's reflection (Fricke −1): rank 0 at 67, 199, 1061, 1319, 2039, and
+  rank 2 at 17 levels from 2293 to 9907.
+- It sits at 24 levels (25 forms) with the opposite reflection, all of rank 1, from 107 to 8377.
+- The reflection is the parity of the rank throughout.
+- All these pairs share `a₂` only: they are pairs through the prime 2.
+
 ## Where this meets the zeta function in the record (Lean)
 
 - **Every prime at once.** `RH.BrandtSeries` (intake, `plans_2026-11-16/thesis_holonomy/`) builds the series
