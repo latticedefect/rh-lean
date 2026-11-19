@@ -1,0 +1,22 @@
+N  3: lambda(no primes) +1.5586e-01; solo cost per prime 2: +1.487e-01;  additive prediction +7.1400e-03;  true lambda(all) +7.1400e-03
+       at g*: Arch +1.8257e-01, comb 2: +1.754e-01;  overlap of each solo minimiser with g*: 2: 1.000
+N  4: lambda(no primes) -8.9654e-02; solo cost per prime 2: -6.796e-02, 3: +2.676e-01;  additive prediction -2.8929e-01;  true lambda(all) +2.2939e-06
+       at g*: Arch +1.0067e-01, comb 2: +9.083e-02, 3: +9.837e-03;  overlap of each solo minimiser with g*: 2: 0.970, 3: 0.661
+N  5: lambda(no primes) -2.4801e-01; solo cost per prime 2: +2.561e-02, 3: +2.486e-01;  additive prediction -5.2222e-01;  true lambda(all) +9.7206e-08
+       at g*: Arch +8.0483e-02, comb 2: +6.199e-02, 3: +1.849e-02;  overlap of each solo minimiser with g*: 2: 0.662, 3: 0.678
+N  6: lambda(no primes) -3.6248e-01; solo cost per prime 2: +4.971e-02, 3: +1.465e-01, 5: +9.407e-02;  additive prediction -6.5279e-01;  true lambda(all) +8.8367e-10
+       at g*: Arch +7.8562e-02, comb 2: +5.892e-02, 3: +1.965e-02, 5: +4.672e-08;  overlap of each solo minimiser with g*: 2: 0.549, 3: 0.693, 5: 0.474
+N  8: lambda(no primes) -5.2353e-01; solo cost per prime 2: -8.543e-02, 3: +2.129e-02, 5: +3.171e-01, 7: +1.080e-02;  additive prediction -7.8733e-01;  true lambda(all) -6.2989e-14
+       at g*: Arch +5.2359e-02, comb 2: +1.889e-02, 3: +3.347e-02, 5: -4.428e-08, 7: +1.025e-13;  overlap of each solo minimiser with g*: 2: 0.539, 3: 0.707, 5: 0.292, 7: 0.447
+N 10: lambda(no primes) -6.3605e-01; solo cost per prime 2: -1.142e-02, 3: +2.136e-02, 5: +2.794e-01, 7: +2.523e-01;  additive prediction -1.1777e+00;  true lambda(all) -6.6839e-14
+       at g*: Arch +6.0785e-02, comb 2: +3.297e-02, 3: +2.781e-02, 5: +4.639e-07, 7: -1.554e-11;  overlap of each solo minimiser with g*: 2: 0.615, 3: 0.714, 5: 0.291, 7: 0.219
+N 12: lambda(no primes) -7.2172e-01; solo cost per prime 2: +3.375e-02, 3: +1.595e-01, 5: +2.049e-01, 7: +3.168e-01, 11: +6.674e-05;  additive prediction -1.4367e+00;  true lambda(all) -7.4291e-14
+       at g*: Arch +3.5644e-01, comb 2: +5.016e-01, 3: -1.467e-01, 5: +1.558e-03, 7: +1.759e-09, 11: +1.548e-18;  overlap of each solo minimiser with g*: 2: 0.737, 3: 0.370, 5: 0.067, 7: 0.040, 11: 0.014
+
+leave one prime out (all the others kept):
+N  4: all +2.294e-06 | without 2: -3.573e-01, 3: -2.169e-02 | one prime doubled 2: -4.497e-01, 3: -3.962e-01
+N  5: all +9.721e-08 | without 2: -4.966e-01, 3: -2.736e-01 | one prime doubled 2: -6.943e-01, 3: -5.151e-01
+N  6: all +8.837e-10 | without 2: -5.155e-01, 3: -4.929e-01, 5: -7.649e-03 | one prime doubled 2: -7.607e-01, 3: -6.037e-01, 5: -4.136e-01
+N  8: all -6.299e-14 | without 2: -5.345e-01, 3: -6.315e-01, 5: -3.542e-01, 7: -3.379e-10 | one prime doubled 2: -8.408e-01, 3: -6.319e-01, 5: -5.785e-01, 7: -1.812e-02
+N 10: all -6.684e-14 | without 2: -5.349e-01, 3: -6.334e-01, 5: -5.865e-01, 7: -3.214e-01 | one prime doubled 2: -1.080e+00, 3: -6.340e-01, 5: -6.562e-01, 7: -5.565e-01
+N 12: all -7.429e-14 | without 2: -5.384e-01, 3: -6.723e-01, 5: -7.072e-01, 7: -4.983e-01, 11: -7.442e-14 | one prime doubled 2: -1.115e+00, 3: -9.725e-01, 5: -6.861e-01, 7: -6.466e-01, 11: -7.426e-14
