@@ -73,9 +73,16 @@ KERR = ['Vendor/Whole/Nov16/Bootstrap.lean']
 LETTER = ['intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean']
 TOUCH = ['intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean']
 SHELL = ['intake/raw/plans_2026-11-16/shell_ladder/ShellLadder.lean']
+YMN = 'intake/raw/plans_2026-11-17/ym_gap_newer/'   # the Yang–Mills intake: the Hurwitz half-steps and their letters
+HSL, HSO, HUR = [YMN + 'HalfStepLetters.lean'], [YMN + 'HalfStepOperators.lean'], [YMN + 'HurwitzOrder.lean']
 HAWK = ['Vendor/Whole/Nov16/HawkingPage.lean', 'intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean']
 MIDPT = ['intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean']
 LOCATE = {
+    **{'YangMills.HalfStepLetters.' + t: HSL for t in ['symTr_scale', 'counts', 'low_spins', 'spin_three', 'spin_four', 'spin_five', 'spin_six', 'spin_seven',
+                                                    'odd_spins', 'sum_zero', 'letter_values', 'ramanujan_checked']},
+    **{'YangMills.HalfStepOperators.' + t: HSO for t in ['design', 'spin_five_zero', 'units_projection', 'units_trace', 'hecke_spin_three', 'hecke_spin_four',
+                                                      'hecke_spin_six', 'hecke_spin_seven', 'trace_link']},
+    **{'YangMills.HurwitzOrder.Hur.' + t: HUR for t in ['halfSteps', 'length_two', 'length_three', 'halfSteps_three_oneClass']},
     **{'RH.ShellLadder.' + t: SHELL for t in ['sum_of_neighbours', 'sum_of_neighbours_ladder', 'shells_are_rungs', 'fcc_shell_of_neighbours']},
     'RH.Bootstrap.StepThree.Ex_low': STEP3, 'RH.Bootstrap.StepThree.Ex_eq_three': STEP3, 'RH.Bootstrap.StepThree.Ex_low_wick': STEP3,
     'RH.Bootstrap.StepThree.flip_decouple_four': STEP3, 'RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops': STEP3,
@@ -670,7 +677,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#touch-s">Touch angle</a><a href="#hp-s">Phases</a><a href="#tw-s">Twist</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#touch-s">Touch angle</a><a href="#hp-s">Phases</a><a href="#tw-s">Twist</a><a href="#hs-s">Half-steps</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -1004,6 +1011,30 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="stats" id="tw-stats"></div>
   </div>
   <p class="note" id="tw-note"></p>
+</section>
+
+<section id="hs-s">
+  <h2>The Hurwitz half-steps on SU(2): their letters by spin</h2>
+  <p class="lede">From the Yang–Mills folder. A Hurwitz quaternion α of norm p, divided by √p, is a unit quaternion, an element of SU(2): the half-steps of
+  norm p are a finite set of points of the gauge group, 24, 24 and 96 of them at p = 1, 2, 3, and the uniform measure on them is a one-link weight. Its
+  letter on the representation of spin n/2 is the mean over the half-steps of the normalised character, sin((n + 1)φ)/((n + 1) sin φ) with 2cos φ = tr α/√p.
+  Up to spin 5/2 the mean is zero, as it is for the Haar measure, and so is the summed operator, not only its trace. From spin 3 on, the half-steps of norm p
+  act as a whole number times the projection on the vectors the 24 units fix: −8 and 12 at spin 3, 16 and −156 at spin 4, the coefficients a₂, a₃ that
+  LMFDB lists for the newforms of level 2 and weight n + 2. The Lean proves those numbers as eigenvalues; that they are coefficients of modular forms is
+  Eichler and Jacquet–Langlands, classical and not proved there. The half-step weight is not Wilson's weight, it is invariant under the 24 units only,
+  and no door applies these statements.</p>
+  <div class="card facts" id="hs-facts" style="margin-bottom:14px"></div>
+  <div class="card stick"><div class="controls">
+    <div class="ctl"><label for="hsn">spin n/2 with n = <b id="hsnv"></b></label><input id="hsn" type="range" min="0" max="16" step="1" value="6"></div>
+    <div><button class="btn" id="hsp1" type="button">norm 1: the 24 units</button> <button class="btn" id="hsp2" type="button">norm 2</button> <button class="btn" id="hsp3" type="button">norm 3</button></div>
+  </div></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>The half-steps of norm p, as points of SU(2)</h4>
+      <div class="cvwrap" id="w-hs3" style="cursor:grab;touch-action:none"><canvas class="pc" id="c-hs3"></canvas></div><div class="legend" id="hs3-leg"></div><div class="cap" id="hs3-cap" style="margin-top:6px"></div></div>
+    <div class="chart"><h4>The half-steps on the character of spin n/2</h4><div class="cap" id="hsc-cap"></div><div id="c-hsc"></div></div>
+  </div>
+  <div class="chart" style="margin-top:14px"><h4>The letters by spin</h4><div class="cap" id="hsl-cap"></div><div id="c-hsl"></div><div id="hs-tab" style="overflow-x:auto;margin-top:8px"></div></div>
+  <p class="note" id="hs-note"></p>
 </section>
 
 <section id="yt-s">
@@ -2836,6 +2867,70 @@ $('prplay').addEventListener('click', () => { if (PRRUN){ clearInterval(PRRUN); 
 const tsVM = n => { for (let p = 2; p <= n; p++) if (n % p === 0){ let m = n; while (m % p === 0) m /= p; return m === 1 ? Math.log(p) : 0; } return 0; };
 const tsSig3 = n => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += d ** 3; return s; };
 const tsPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+// ---------- the Hurwitz half-steps on SU(2): their letters by spin ----------
+// A Hurwitz quaternion doubled is (x₀, x₁, x₂, x₃), all even or all odd (HurwitzOrder.Hur.double), of norm Σx²/4 and trace x₀; the half-steps of norm p
+// (Hur.halfSteps) are enumerated here. On spin n/2 the character of α/√p is p^(−n/2)·symTr n (tr α) p (HalfStepLetters.symTr_scale), and the letter is
+// heckeTr n p / ((n + 1) · #steps · p^(n/2)) (HalfStepLetters.letter). Exact integers below 2^53 throughout (n ≤ 16, p ≤ 3).
+const HS = {p: 3, n: 6, view: {yaw: 0.6, pitch: 0.35}, drag: null, cache: {}};
+function hsSteps(p){ if (HS.cache[p]) return HS.cache[p]; const out = [], r = Math.ceil(2 * Math.sqrt(p)), par = x => ((x % 2) + 2) % 2;
+  for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) for (let d = -r; d <= r; d++)
+    if (par(b) === par(a) && par(c) === par(a) && par(d) === par(a) && a * a + b * b + c * c + d * d === 4 * p) out.push([a, b, c, d]);
+  return HS.cache[p] = out; }
+const hsSym = (n, T, p) => { if (n === 0) return 1; let s0 = 1, s1 = T; for (let k = 2; k <= n; k++){ const s2 = T * s1 - p * s0; s0 = s1; s1 = s2; } return s1; };
+const hsHecke = (n, p) => hsSteps(p).reduce((acc, x) => acc + hsSym(n, x[0], p), 0);
+const hsGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b){ [a, b] = [b, a % b]; } return a || 1; };
+function hsLetter(n, p){ if (n % 2) return {num: hsHecke(n, p), den: 1, v: 0}; const num = hsHecke(n, p), den = (n + 1) * hsSteps(p).length * p ** (n / 2), g = hsGcd(num, den);
+  return {num: num / g, den: den / g, v: num / den}; }
+const hsFrac = L => L.num === 0 ? '0' : L.den === 1 ? String(L.num) : `${L.num}/${L.den}`;
+const HSCOL = ['--c1', '--live', '--sealed', '--c2', '--equiv', '--open', '--ink'];
+function renderHS(){ const p = HS.p, n = HS.n, St = hsSteps(p), N = St.length, sq = Math.sqrt(p);
+  ['1', '2', '3'].forEach(k => { $('hsp' + k).style.fontWeight = +k === p ? '700' : '400'; }); $('hsn').value = n; $('hsnv').textContent = n + (n % 2 ? ` (spin ${n}/2)` : ` (spin ${n / 2})`);
+  const traces = [...new Set(St.map(x => x[0]))].sort((a, b) => b - a), cnt = t => St.filter(x => x[0] === t).length, col = t => css(HSCOL[traces.indexOf(t) % HSCOL.length]);
+  // in SU(2): u = α/√p = cos ψ + sin ψ · axis, drawn at ψ/π along its axis inside the unit ball (ψ = 0 the identity at the centre; ψ = π, −1, the whole boundary sphere)
+  { const {g, W} = setupCanvas('w-hs3', 'c-hs3', 440), c = W / 2, S = c - 22, P = proj3(HS.view), to = (x, y, z) => { const q = P(x, y, z); return [c + S * q[0], c - S * q[1], q[2]]; };
+    g.lineWidth = 1; g.strokeStyle = css('--muted'); g.globalAlpha = 0.35;
+    for (const [ax, ay] of [[0, 1], [0, 2], [1, 2]]){ g.beginPath(); for (let j = 0; j <= 72; j++){ const f = TAU * j / 72, v = [0, 0, 0]; v[ax] = Math.cos(f); v[ay] = Math.sin(f); const q = to(...v); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }
+    g.globalAlpha = 1; g.beginPath(); g.arc(c, c, S, 0, TAU); g.strokeStyle = css('--muted'); g.setLineDash([4, 4]); g.stroke(); g.setLineDash([]);
+    const pts = St.map(x => { const u = x.map(t => t / (2 * sq)), psi = Math.acos(Math.max(-1, Math.min(1, u[0]))), s3 = Math.hypot(u[1], u[2], u[3]);
+      const v = s3 < 1e-12 ? [0, 0, 0] : [u[1] / s3, u[2] / s3, u[3] / s3].map(t => t * psi / Math.PI); return {x, q: to(...v), minus: s3 < 1e-12 && u[0] < 0}; });
+    pts.sort((A, B) => A.q[2] - B.q[2]).forEach(({x, q, minus}) => { if (minus) return; g.beginPath(); g.arc(q[0], q[1], 5, 0, TAU); g.fillStyle = col(x[0]); g.fill(); g.lineWidth = 1.2; g.strokeStyle = css('--panel'); g.stroke(); });
+    $('hs3-leg').innerHTML = traces.map(t => `<span><span class="chip" style="background:${col(t)}"></span>tr α = ${t}: ${cnt(t)}${t === -2 && p === 1 ? ' (−1, the boundary sphere)' : ''}</span>`).join('');
+    $('hs3-cap').textContent = `The ${N} half-steps of norm ${p}, each α/√${p} = cos ψ + sin ψ·(axis) drawn at the point ψ/π along its axis: the identity would sit at the centre and −1 is the whole dashed sphere. Coloured by the trace tr α, which fixes ψ (cos ψ = tr α/(2√${p})) and so the value of every character. Drag to turn.`; }
+  // the character of spin n/2 against φ, with the half-steps' angles on it: their weighted mean is the letter
+  { const b = $('c-hsc'), W2 = Math.max(260, b.clientWidth), H2 = 300, m = {l: 44, r: 14, t: 14, b: 32}, chi = f => Math.abs(Math.sin(f)) < 1e-9 ? (Math.cos(f) > 0 ? 1 : (n % 2 ? -1 : 1)) : Math.sin((n + 1) * f) / ((n + 1) * Math.sin(f));
+    const f = frame(W2, H2, m, [0, Math.PI], [-1.05, 1.05], {xt: [0, Math.PI / 3, Math.PI / 2, 2 * Math.PI / 3, Math.PI], xfmt: v => ['0', 'π/3', 'π/2', '2π/3', 'π'][[0, Math.PI / 3, Math.PI / 2, 2 * Math.PI / 3, Math.PI].findIndex(w => Math.abs(w - v) < 1e-9)], yt: [-1, -0.5, 0, 0.5, 1]});
+    const curve = []; for (let i = 0; i <= 400; i++){ const x = Math.PI * i / 400; curve.push([x, chi(x)]); }
+    const L = hsLetter(n, p), mx = Math.max(...traces.map(cnt));
+    let sv = `<path d="${path(curve, f.sx, f.sy)}" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>`;
+    for (const t of traces){ const ph = Math.acos(Math.max(-1, Math.min(1, t / (2 * sq)))), y = chi(ph);
+      sv += `<line x1="${f.sx(ph)}" x2="${f.sx(ph)}" y1="${f.sy(0)}" y2="${f.sy(y)}" style="stroke:${col(t)};stroke-width:2"/><circle cx="${f.sx(ph)}" cy="${f.sy(y)}" r="${(3 + 6 * Math.sqrt(cnt(t) / mx)).toFixed(1)}" style="fill:${col(t)};fill-opacity:.85"/>`
+        + `<text x="${f.sx(ph) + 8}" y="${f.sy(y) + (y >= 0 ? -6 : 14)}" class="lbl" style="font-size:10.5px">${cnt(t)}</text>`; }
+    sv += `<line x1="${m.l}" x2="${W2 - m.r}" y1="${f.sy(L.v)}" y2="${f.sy(L.v)}" style="stroke:var(--live);stroke-width:2;stroke-dasharray:6 4"/><text x="${W2 - m.r - 4}" y="${f.sy(L.v) - 6}" text-anchor="end" class="lbl" style="font-size:11px;font-weight:700;fill:var(--live)">the letter: ${hsFrac(L)}</text>`;
+    b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + sv + `</svg>`;
+    $('hsc-cap').textContent = `The normalised character of spin ${n}/2 = ${(n / 2).toString()}, sin((n + 1)φ)/((n + 1) sin φ), against the angle φ of an element of SU(2) (2cos φ = tr α/√p). Each class of half-steps of norm ${p} sits at its angle, with its count; the letter is their weighted mean, ${hsFrac(L)}, computed here exactly from the half-steps.${n >= 1 && n <= 5 ? ' Up to spin 5/2 the counts balance the character exactly and the mean is 0.' : ''}`; }
+  // the letters by spin at norms 2 and 3, against ± d(n) · 2√p/((p + 1)(n + 1)), the bound Deligne's theorem puts on them (d(n) = heckeTr n 1 / 24, the rank of the units' projection)
+  { const b = $('c-hsl'), W2 = Math.max(300, b.clientWidth), H2 = 260, m = {l: 48, r: 14, t: 14, b: 34}, NS = 16, f = frame(W2, H2, m, [-0.7, NS + 0.7], [-0.2, 0.2], {xt: [...Array(NS + 1).keys()], yt: [-0.2, -0.1, 0, 0.1, 0.2]});
+    const bw = Math.max(3, (f.sx(1) - f.sx(0)) * 0.32), clip = v => Math.max(-0.2, Math.min(0.2, v)); let sv = '';
+    for (let k = 0; k <= NS; k++){ const d = hsHecke(k, 1) / 24;
+      [2, 3].forEach((q, j) => { const L = hsLetter(k, q), x = f.sx(k) + (j ? 0.55 : -1.55) * bw, y0 = f.sy(0), y1 = f.sy(clip(L.v));
+        sv += `<rect x="${x.toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0.6, Math.abs(y1 - y0)).toFixed(1)}" style="fill:var(${j ? '--c1' : '--c2'})${k === n ? ';stroke:var(--ink);stroke-width:1.5' : ''}"><title>n = ${k}, norm ${q}: letter ${hsFrac(L)}</title></rect>`;
+        if (k && k % 2 === 0 && d > 0){ const B = d * 2 * Math.sqrt(q) / ((q + 1) * (k + 1)); for (const sg of [1, -1]) sv += `<line x1="${x - 1}" x2="${x + bw + 1}" y1="${f.sy(clip(sg * B))}" y2="${f.sy(clip(sg * B))}" style="stroke:var(--ink);stroke-width:1.2;stroke-opacity:.6"/>`; } }); }
+    sv += `<text x="${f.sx(0) + 2 * bw + 6}" y="${m.t + 10}" class="lbl muted" style="font-size:10.5px">n = 0: 1 at every norm (off the scale)</text>`;
+    b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + sv + `</svg>`;
+    $('hsl-cap').innerHTML = `The letter at every spin n/2 up to 8, at norm 2 (<span style="color:var(--c2)">left bar</span>) and norm 3 (<span style="color:var(--c1)">right bar</span>), computed here exactly; the ticks are ± d(n)·2√p/((p + 1)(n + 1)), where d(n) = heckeTr n 1/24 is the rank of the projection the units fix. Inside the ticks is what Deligne's bound |a<sub>p</sub>| ≤ 2p<sup>(n+1)/2</sup> on each of the d(n) eigenvalues allows; the Lean checks it at three values only (ramanujan_checked). Odd n and n = 2, 4, 10 are zero.`;
+    const rows = []; for (let k = 0; k <= NS; k += 2){ const d = hsHecke(k, 1) / 24, a2 = hsHecke(k, 2) / 24, a3 = hsHecke(k, 3) / 24; rows.push(`<tr${k === n ? ' style="font-weight:700"' : ''}><td>${k}</td><td>${k / 2}</td><td>${k + 2}</td><td>${d}</td><td>${a2}</td><td>${a3}</td><td>${hsFrac(hsLetter(k, 2))}</td><td>${hsFrac(hsLetter(k, 3))}</td></tr>`); }
+    $('hs-tab').innerHTML = `<table class="tab" style="font-size:12px;border-collapse:collapse;width:100%"><thead><tr><th>n</th><th>spin</th><th>weight n + 2</th><th>d(n)</th><th>heckeTr n 2 / 24</th><th>heckeTr n 3 / 24</th><th>letter at 2</th><th>letter at 3</th></tr></thead><tbody>${rows.join('')}</tbody></table>`; }
+  $('hs-note').innerHTML = `Everything drawn is computed in the browser from the half-steps, enumerated from the definition of Hur.halfSteps (all-even or all-odd doubled quaternions of norm p), and agrees with the Lean where the Lean states a value: the counts 24, 24, 96, zero up to spin 5/2 and at spin 5, 24·(1, −8, 12) at spin 3, 24·(1, 16, −156) at spin 4, 24·(2, 0, −600) at spin 6, 24·(1, −128, 6252) at spin 7, the letters 1/63, −1/7, −13/243, 1/9. Spin 8 (n = 16) is beyond what the Lean states. The three files are intake in intake/raw/plans_2026-11-17/ym_gap_newer and are not committed yet; HalfStepOperators has no recorded lake env lean output beside it (its .out is empty).`; }
+function renderHSFacts(){ const L = n => lref('YangMills.' + n, 1);
+  $('hs-facts').innerHTML = `<div>${L('HurwitzOrder.Hur.halfSteps')} the Hurwitz quaternions of norm p; ${L('HurwitzOrder.Hur.length_two')}, ${L('HurwitzOrder.Hur.length_three')} 24 and 96 of them; ${L('HurwitzOrder.Hur.halfSteps_three_oneClass')} the 96 of norm 3 are 24 times the q + 1 of the one class.</div>
+    <div>${L('HalfStepLetters.symTr_scale')} the trace on the n-th symmetric power is homogeneous of degree n, so p^(−n/2)·symTr is the character at α/√p; ${L('HalfStepLetters.counts')} 24, 24, 96; ${L('HalfStepLetters.low_spins')} and ${L('HalfStepLetters.odd_spins')} the sums vanish up to spin 5/2 and at the half-integer spins to 13/2; ${L('HalfStepLetters.spin_three')}, ${L('HalfStepLetters.spin_four')}, ${L('HalfStepLetters.spin_five')}, ${L('HalfStepLetters.spin_six')}, ${L('HalfStepLetters.spin_seven')} the sums at spins 3 to 7; ${L('HalfStepLetters.sum_zero')} the half-steps of each norm add to zero; ${L('HalfStepLetters.letter_values')} 1/63, −1/7, −13/243, 1/9; ${L('HalfStepLetters.ramanujan_checked')} three values satisfy a<sub>p</sub>² ≤ 4p<sup>n+1</sup>.</div>
+    <div>${L('HalfStepOperators.design')} and ${L('HalfStepOperators.spin_five_zero')} the summed operator is zero on spins 1/2 … 5/2 and 5; ${L('HalfStepOperators.units_projection')} and ${L('HalfStepOperators.units_trace')} the units sum to 2ⁿ·24 times a projection of rank 1, 1, 2, 1 at n = 6, 8, 12, 14; ${L('HalfStepOperators.hecke_spin_three')}, ${L('HalfStepOperators.hecke_spin_four')}, ${L('HalfStepOperators.hecke_spin_seven')} norm 2 and 3 act as −8, 12; 16, −156; −128, 6252 times it; ${L('HalfStepOperators.hecke_spin_six')} at spin 6, eigenvalues ±64 and −1836, 1236; ${L('HalfStepOperators.trace_link')} the operators' traces are 2ⁿ times the sums.</div>`; }
+$('hsn').addEventListener('input', e => { HS.n = +e.target.value; renderHS(); });
+['1', '2', '3'].forEach(k => $('hsp' + k).addEventListener('click', () => { HS.p = +k; renderHS(); }));
+{ const wrap = $('w-hs3');
+  wrap.addEventListener('pointerdown', e => { HS.drag = {x: e.clientX, y: e.clientY, yaw: HS.view.yaw, pitch: HS.view.pitch}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!HS.drag) return; HS.view.yaw = HS.drag.yaw + (e.clientX - HS.drag.x) * 0.01; HS.view.pitch = Math.max(-1.5, Math.min(1.5, HS.drag.pitch + (e.clientY - HS.drag.y) * 0.01)); renderHS(); });
+  wrap.addEventListener('pointerup', () => { HS.drag = null; wrap.style.cursor = 'grab'; }); }
 // ---------- the shells tree: the two-step walk from the origin onto the shells, counted from the lattice ----------
 // fcc = D3, D4, E8 in standard coordinates, doubled so E8's half-integers stay integers (norm = Σ X²/4); every vector of norm ≤ 8 is enumerated,
 // the roots are those of norm 2, and every two-step path origin → v → v + w (v, w roots) is counted by where it lands.
@@ -3021,10 +3116,10 @@ function renderTW(){ const p = TWP, tw = TWT, r = 1 / Math.sqrt(p), P = (rr, th)
 $('twp').addEventListener('input', () => { TWP = +$('twp').value; renderTW(); });
 $('twt').addEventListener('input', () => { TWT = +$('twt').value; renderTW(); });
 
-function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderTouch(); renderStree(); renderHP(); renderTW(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderTouch(); renderStree(); renderHP(); renderTW(); renderHS(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
 requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 
-renderWLFacts(); renderPRFacts(); renderTouchFacts(); renderHPFacts(); renderTWFacts();
+renderWLFacts(); renderPRFacts(); renderTouchFacts(); renderHPFacts(); renderTWFacts(); renderHSFacts();
 const setHdr = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
 document.addEventListener('click', e => { const d = document.querySelector('header details'); if (d.open && !d.contains(e.target)) d.open = false; });
 document.querySelectorAll('header details nav a').forEach(a => a.addEventListener('click', () => { a.closest('details').open = false; }));
