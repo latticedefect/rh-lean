@@ -44,7 +44,26 @@ Open input: `PaysHeatAt n` for `n ≥ 4`, every off-line pair paying its heat wi
   - Brandt-tower doors (a `BrandtTower` with a Gram realisation of the Weil form): `RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors`
     and its `Wire` variant, `RH.WiringAuto.door_505`, `door_506`, `door_521`, `door_522`, `TestA.rh_of_eichlerGram_even`,
     `RH.WiringPass.riemannHypothesis_of_brandt_hilbertPolya`.
-* Not in Lean: a statement joining `PaysHeatAt` to `RamanujanBound` or `DilationRamanujan` (the heat of each pair against the
-  Hecke or dilation step's heat); the Brandt doors' Gram realisation (the record's `2026-11-14_linear_gram`, NEG; this day's
-  `twisted_gram/` tests, a Gram multiplies over primes where the form adds); Connes's thermodynamic route (named by Tom, not
-  read here for a door).
+* Not in Lean: a statement joining `PaysHeatAt` to `DilationRamanujan`; `RamanujanBound` giving `PaysHeatAt` back; the Brandt
+  doors' Gram realisation (the record's `2026-11-14_linear_gram`, NEG; this day's `twisted_gram/` tests, a Gram multiplies over
+  primes where the form adds); Connes's thermodynamic route (named by Tom, not read here for a door).
+
+## The join with the Ramanujan bound: `HeatRamanujan.lean` (`RH.HeatRamanujan`)
+
+Tom, 2026-11-19: "okay join it prove it", "make it public". Compiled with `lake env lean`; no errors, no warnings; sealed whole
+(`Vendor/Whole/Nov19/HeatRamanujan.lean`, 7 theorems, none outside `[propext, Classical.choice, Quot.sound]`); it loads with the
+other 173 whole-file modules.
+
+* `explicitFormula_windows`: EFBridge's explicit formula (`RH.Thesis.Assembly.explicit_formula_windows_weighted`, private in
+  the sealed file) restated publicly here through `open private … from Vendor.Whole.Nov05.EFBridge`; the sealed file is unchanged.
+  `summable_onLine`: the zeros on the line, `m_ρ ĝ(γ)²`, are summable on every window.
+* **Window join.** `ramanujanBound_of_rh`: under RH every zero pays `ĝ(γ)²`, and the Hecke step multiplies it by
+  `4p cos²(γ log p) ≤ 4p` (`cosTransform_heckeW`), so `W(T_p v) ≤ 4p · W(v)` at every prime `p` and level `y > 1`: this is
+  `RH.Companion.RamanujanBound`. **`ramanujanBound_of_paysHeat`**: `PaysHeatAt n` at every `n ≥ 4` gives it (through
+  `riemannHypothesis_of_paysHeat`). It is the input of `WiringAuto.door_68`, `72`, `316`, which also take `PhotonFreePositivity`
+  and `WeilTriangle`.
+* **Zero-level join.** `pairSum q β = q^β + q^{1−β}`; `pairSum_sq_le_iff`: for `q > 0`, `q ≠ 1`,
+  `(q^β + q^{1−β})² ≤ 4q ↔ β = ½`, from `(q^β + q^{1−β})² = 4q + (q^β − q^{1−β})²`; `heat_eq_zero_of_onLine`; **`rh_iff_ramanujan_pairs`**:
+  RH holds exactly when every zero's pair is within the bound at every prime.
+* What it does not give: the window join runs one way (heat ⇒ RH ⇒ bound). The zero-level door is decided by one prime: the
+  proof of `⇐` uses only `p = 2`, so it restates RH zero by zero and does not add an input.
