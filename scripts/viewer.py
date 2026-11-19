@@ -195,7 +195,7 @@ AREA_OF_PREFIX = {
     'RH.YMDictionary': 4, 'RH.Thesis.Ward': 4,
     # modular forms, CM and FLT data
     'RHIntake.EichlerRam': 5, 'RHIntake.EichlerAll': 5, 'RHIntake.FLTLink': 5, 'RHIntake.BrandtEmbed': 5,
-    'RHIntake.FrSurj': 5, 'HeckeMatch': 5, 'RH.Thesis.Remainder': 5,
+    'RHIntake.FrSurj': 5, 'HeckeMatch': 5, 'RH.Thesis.Remainder': 5, 'RHIntake.BrandtRamanujan': 5,
     # Hodge, Gram and Krein-Langer: realisations of the Weil form
     'RH.NaturalHodgeWiring': 6, 'RH.RealisationNoGo': 6, 'RH.TowerLimit': 6, 'RH.TowerLimitRealisation': 6,
     'RH.YMPositivity': 6, 'RH.Thesis.BornHeight': 6, 'RH.GrossKeatingHeight': 6, 'RH.GhostParity': 6,
