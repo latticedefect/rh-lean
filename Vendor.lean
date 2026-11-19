@@ -3210,8 +3210,11 @@ import Vendor.Whole.Nov16.DkExact
 import Vendor.Whole.Nov16.ECriterion
 import Vendor.Whole.Nov16.EFarPairing
 import Vendor.Whole.Nov16.GenDoor
+import Vendor.Whole.Nov16.GoldenChain
 import Vendor.Whole.Nov16.HawkingPage
+import Vendor.Whole.Nov16.HorizonWindow
 import Vendor.Whole.Nov16.KValues
+import Vendor.Whole.Nov16.LightCone
 import Vendor.Whole.Nov16.Odd3
 import Vendor.Whole.Nov16.OddSectorThree
 import Vendor.Whole.Nov16.QiCriterion
@@ -3219,9 +3222,14 @@ import Vendor.Whole.Nov16.QiDoor
 import Vendor.Whole.Nov16.RicciHorth
 import Vendor.Whole.Nov16.StepThree
 import Vendor.Whole.Nov16.ThreeForm
+import Vendor.Whole.Nov16.TouchStep
+import Vendor.Whole.Nov16.TwelveFold
 import Vendor.Whole.Nov16.Winding
+import Vendor.Whole.Nov17.CriticalDuality
 import Vendor.Whole.Nov17.CutOverlap
 import Vendor.Whole.Nov17.EisensteinIndex
+import Vendor.Whole.Nov17.GalerkinRepair
+import Vendor.Whole.Nov17.GroundStateRepair
 import Vendor.Whole.Nov17.KernelCut
 import Vendor.Whole.Nov17.KernelLimit
 import Vendor.Whole.Nov17.KernelTail

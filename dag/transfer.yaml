@@ -29645,3 +29645,35 @@ transfers:
     node: whole:Vendor.Whole.Nov18.JitterbugStates
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.JitterbugStates by lake build Vendor.Whole.Nov18.JitterbugStates, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/modular_bootstrap/GoldenChain.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov16.GoldenChain
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.GoldenChain by lake build Vendor.Whole.Nov16.GoldenChain, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/thesis_holonomy/HorizonWindow.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov16.HorizonWindow
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.HorizonWindow by lake build Vendor.Whole.Nov16.HorizonWindow, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/thesis_holonomy/LightCone.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov16.LightCone
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.LightCone by lake build Vendor.Whole.Nov16.LightCone, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov16.TouchStep
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.TouchStep by lake build Vendor.Whole.Nov16.TouchStep, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/shell_ladder/TwelveFold.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov16.TwelveFold
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.TwelveFold by lake build Vendor.Whole.Nov16.TwelveFold, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/critical_duality/CriticalDuality.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov17.CriticalDuality
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.CriticalDuality by lake build Vendor.Whole.Nov17.CriticalDuality, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/door_repairs/GalerkinRepair.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov17.GalerkinRepair
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.GalerkinRepair by lake build Vendor.Whole.Nov17.GalerkinRepair, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/door_repairs/GroundStateRepair.lean@1493f853f (whole file)"
+    node: whole:Vendor.Whole.Nov17.GroundStateRepair
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.GroundStateRepair by lake build Vendor.Whole.Nov17.GroundStateRepair, hashed in statements.lock; no statement file per theorem"
