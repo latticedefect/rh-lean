@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes: Hamming, Fano, Golay</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Codes: Hamming, Fano, Golay</h1>
+  <nav class="sec"><a href="#top-s">Codes</a><a href="#ham-s">Hamming</a><a href="#fano-s">Fano planes</a><a href="#golay-s">Golay</a><a href="#not-s">Not here</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<style>
+:root{--c1:#2a5bd7;--c2:#c2410c;--c3:#2f7d4f;--c4:#7c3aed;--c5:#b7791f;--c6:#0f766e}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--c1:#7aa2ff;--c2:#ff9b6a;--c3:#6fcf97;--c4:#b794f6;--c5:#f2c35b;--c6:#5eead4}
+}
+:root[data-theme="dark"]{--c1:#7aa2ff;--c2:#ff9b6a;--c3:#6fcf97;--c4:#b794f6;--c5:#f2c35b;--c6:#5eead4}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+.chart{margin:0 0 14px} .grid2 .chart{margin:0} .grid2>.card,.grid2>.chart,.grid2>div{min-width:0}
+.legend i{background:currentColor}
+.src-note{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 12px;max-width:920px}
+.card.lean h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.card.lean h4 code{text-transform:none;letter-spacing:0}
+.say{color:var(--ink);font-size:13.5px;margin:1px 0 2px}
+.b-ym{color:var(--muted);border-color:var(--line);border-style:dashed}
+.axl{margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+.lnk{color:var(--accent);cursor:pointer}
+details.wr p{max-width:none}
+#selcard th{width:34%}
+</style>
+
+<section id="top-s">
+<h2>Codes: the Hamming code, thirty Fano planes, the Golay code</h2>
+<p class="lede">The code drawings of the sister project ym_gap (its code page, sections 3, 4 and 10), carried into rh-lean. The extended
+Hamming code <span class="mono">[8, 4, 4]</span> is the sixteen rows named <code>Hamming</code> in appendix B of J. G. Moxness,
+<i>The 3D Visualization of E8 using an H4 Folding Matrix</i> (2014): one row for each of the <span class="mono">2⁸ = 256</span> words of
+eight binary digits, with the vector of <span class="mono">E₈</span> it labels, which ym_gap's <code>YMGap/E8Names.lean</code> carries as
+the table <code>rows</code>. Delete one digit and it is the thesis's <span class="mono">[7, 4, 3]</span> on its Fano plane. The thirty
+Fano planes of the paper's eq. (16) carry the 480 octonions of the table. The extended binary Golay code <span class="mono">[24, 12, 8]</span>
+is built from the squares mod 11 and, relabelled, from the squares mod 23.</p>
+<p class="src-note">The data are ym_gap's files copied unchanged to <code>intake/raw/plans_2026-11-19/ym_gap_codes/</code> from ym_gap commit
+<code>a010cb5d64f4</code> (its <code>NOTES.md</code> lists each file, its ym_gap path and its sha256, which this page's script checks), read
+when the page is written. ym_gap's Lean names are in neither <code>dag/routes.jsonl</code> nor <code>dag/intake_graph.jsonl</code>: each is
+shown as <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span> with its statement as written in the copied source and its line of ym_gap's <code>#print axioms</code> output, copied, as
+written (or a note that there is none). rh-lean's own statements on the same codes carry their status from <code>dag/routes.jsonl</code>.
+Everything the browser counts or draws is a picture computed from the definitions named beside it: a picture, not a receipt and not a status.
+The codes along rh-lean's ladder (RM(1, m), the extended QR codes mod 7, 23 and 31 with their two lattice sheets, the jitterbug's
+<span class="mono">[I | J − A]</span>) are on <a href="levels.html#code-s">levels.html, "The codes along the ladder"</a>; this page does not repeat them.</p>
+<p class="note">One row of appendix B is selected at a time: click a row of a table or a cell of a picture in sections 1 and 2.</p>
+<div class="card" id="selcard"></div>
+</section>
+
+<section id="ham-s">
+<h2>1 · The Hamming code, and the thesis's</h2>
+<p class="lede">ym_gap's <code>hamming_code</code> states that the 16 rows named <code>Hamming</code> are an <span class="mono">[8, 4, 4]</span> code:
+sixteen words containing zero, closed under addition, any two at distance at least four (<code>IsCode</code>, below); <code>hamming_half</code>,
+that they are exactly the half-integer roots whose sign word is in the code. <code>hamming_puncture</code>: delete the axis
+<span class="mono">0</span> and the code is the thesis's <span class="mono">[7, 4, 3]</span> Hamming code (Ch 8 §8.5.3b), the row span of
+the incidence matrix of its Fano plane, with no relabelling: the axes <span class="mono">1, …, 7</span>, in order, are the points
+<span class="mono">0, …, 6</span>; <code>hamming_extend</code>: the axis <span class="mono">0</span> is a parity digit.
+<code>codeLabellings_length</code>: exactly 168 of the 5040 orderings of the seven points carry the one code to the other, the thesis's
+<span class="mono">168 = |GL(3, 2)|</span>. <code>support_relabel</code>: the fourteen supports of <code>ProjectedAreas</code>, with the empty
+set and the whole, are the same code once the axes 3 and 4 are exchanged. <code>idempot_code</code>, <code>hamming_idempot</code>: the rows
+named <code>Idempot</code> are a second <span class="mono">[8, 4, 4]</span> code, with four words in common.</p>
+<div class="controls"><button class="btn on" data-cw="Hamming">the rows named Hamming</button><button class="btn" data-cw="Idempot">the rows named Idempot</button></div>
+<div class="grid2">
+<div class="chart"><h4 id="h4a">The sixteen words</h4><div class="cap">Read from <code>rows</code>. Click a row to select it. The digits are the
+axes <span class="mono">0 … 7</span>; the axis 0 is shaded. "On the Fano plane": the other seven digits as a set of points of the thesis's
+plane (the browser's reading).</div><div id="t4"></div></div>
+<div class="chart"><h4>The thesis's Fano plane, and the selected word on it</h4><div class="cap">The lines of <code>thesisFano</code> (the first
+of the paper's thirty, <code>thesisFano_eq</code>); point <span class="mono">p</span> is the axis <span class="mono">p + 1</span>. Filled: the
+points of the selected word with the axis 0 deleted. A word of weight 3 there is a line, of weight 4 the complement of a line. Drawn in the
+browser on the usual figure by a relabelling it finds.</div><div id="c4"></div><div class="stats" id="st4"></div></div>
+</div>
+<h3>Decoding</h3>
+<p class="lede">Set any word of eight digits. The browser finds the nearest words of the code. Since any two words of the code differ in at
+least four digits (<code>hamming_code</code>), a word with one digit changed has exactly one nearest word of the code and a word with two
+changed has none at distance one: one change is corrected, two are seen. That consequence, the syndrome and the cosets below are computed
+in the browser; they are not statements of ym_gap's Lean.</p>
+<div class="controls" id="dec"></div>
+<div class="controls"><button class="btn" id="dsel">take the selected word</button><button class="btn" id="dflip">change one digit at random</button><button class="btn" id="dflip2">change two digits at random</button></div>
+<div class="grid2">
+<div class="chart"><h4>Distance to each word of the code</h4><div class="cap">The sixteen words of the rows named Hamming, in the order of
+<code>rows</code>; counted in the browser.</div><div id="c5"></div></div>
+<div class="card" id="decout"></div>
+</div>
+<div class="chart"><h4>The 128 half-integer roots as eight cosets of the code</h4><div class="cap">A word of even weight is the sign word of
+exactly one half-integer root. The 128 split into the code and seven cosets of sixteen, one for each point of the Fano plane (its syndrome is
+that point's column). Counted in the browser from <code>rows</code> and <code>thesisFano</code>: a picture, not a statement of ym_gap's Lean.
+</div><div id="c6"></div></div>
+<div class="grid2">
+<div class="card" id="perm168"></div>
+<div class="chart"><h4>The supports of ProjectedAreas are the code</h4><div class="cap">Each support of <code>ProjectedAreas.supports</code> (a
+set of four axes; with the empty set and the whole), its word, and the word with the axes 3 and 4 exchanged (<code>swap34</code>), which is a
+row named Hamming (as <code>support_relabel</code> states; the table is the browser's).</div><div id="t7"></div></div>
+</div>
+<div class="card lean"><h4>The code and the parity digit (definitions, as written in ym_gap's <code>YMGap/E8Names.lean</code>, copied; a definition has no status)</h4><pre class="cc">/-- An `[8, 4, 4]` code: sixteen words of eight digits, containing zero, closed under addition (exclusive or),
+any two at distance at least four. -/
+def IsCode (W : List ℕ) : Prop :=
+  W.length = 16 ∧ W.Nodup ∧ 0 ∈ W ∧ (∀ a ∈ W, ∀ b ∈ W, a ^^^ b ∈ W) ∧
+    ∀ a ∈ W, ∀ b ∈ W, a ≠ b → 4 ≤ popcount (a ^^^ b)
+
+/-- A word of eight digits with the axis `0` deleted: the axes `1, …, 7` become the points `0, …, 6`. -/
+def puncture0 (w : ℕ) : ℕ :=
+  ((List.finRange 7).map fun p =&gt; if w.testBit (6 - p.val) then 2 ^ p.val else 0).sum
+
+/-- A word of seven digits put on the axes `1, …, 7`, with the parity of its weight as the digit of the axis `0`. -/
+def extendParity (x : ℕ) : ℕ :=
+  (if popcount x % 2 = 1 then 128 else 0) +
+    ((List.finRange 7).map fun p =&gt; if x.testBit p.val then 2 ^ (6 - p.val) else 0).sum</pre></div>
+<div class="card lean"><h4>ym_gap&#x27;s Lean: the two codes and the thesis&#x27;s (E8Names)</h4><p class="note" style="margin:0 0 6px">Statements as written in ym_gap's <code>YMGap/E8Names.lean</code> (copied to <code>intake/raw/plans_2026-11-19/ym_gap_codes/</code>), without their proofs.</p><div class="ctx"><span class="mono">E8Names.hamming_code</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The rows named `Hamming` are the extended Hamming code.** -/
+theorem hamming_code : IsCode hammingWords</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.hamming_code&#x27; depends on axioms: [propext, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.hamming_half</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **They are the half-integer roots whose sign word is in the code.** -/
+theorem hamming_half :
+    ∀ r ∈ rows, has r .Hamming = (isHalf r.v &amp;&amp; hammingWords.contains (signWord r.v))</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.idempot_code</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- The rows named `Idempot` are a second `[8, 4, 4]` code. -/
+theorem idempot_code : IsCode idempotWords</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.hamming_idempot</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem hamming_idempot : (hammingWords.filter (idempotWords.contains ·)).length = 4</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.support_code</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The supports of `ProjectedAreas` are an `[8, 4, 4]` code.** -/
+theorem support_code : IsCode supportCode</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.support_relabel</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **It is the appendix&#x27;s Hamming code, with the axes 3 and 4 exchanged.** -/
+theorem support_relabel :
+    (∀ w ∈ supportCode, relabel swap34 w ∈ hammingWords) ∧
+      ∀ w ∈ hammingWords, ∃ u ∈ supportCode, relabel swap34 u = w</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.support_relabel&#x27; depends on axioms: [propext, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.thesisFano_eq</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The thesis&#x27;s Fano plane is the first of the paper&#x27;s thirty** (eq. (16), `fpi = 1`). -/
+theorem thesisFano_eq : thesisFano = fanoTable[0]!</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.thesisFano_eq&#x27; depends on axioms: [propext, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.thesisCode_weights</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The thesis&#x27;s numbers for the code** (§8.5.3b): sixteen words, closed under addition, with weight enumerator
+`1 + 7z³ + 7z⁴ + z⁷`: the `[7, 4, 3]` Hamming code. -/
+theorem thesisCode_weights :
+    thesisCode.length = 16 ∧ thesisCode.Nodup ∧ (∀ a ∈ thesisCode, ∀ b ∈ thesisCode, a ^^^ b ∈ thesisCode) ∧
+      (thesisCode.map popcount).count 0 = 1 ∧ (thesisCode.map popcount).count 3 = 7 ∧
+        (thesisCode.map popcount).count 4 = 7 ∧ (thesisCode.map popcount).count 7 = 1</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.thesisCode_weights&#x27; depends on axioms: [propext, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.thesisKernel</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The thesis&#x27;s numbers for the kernel** (§8.5.3b): the simplex code, eight words with weight enumerator
+`1 + 7z⁴`; and the row span is exactly the words orthogonal to it (the thesis&#x27;s `ker H = rowspan M`). -/
+theorem thesisKernel :
+    (incidenceKernel thesisFano).length = 8 ∧
+      ((incidenceKernel thesisFano).map popcount).count 0 = 1 ∧
+        ((incidenceKernel thesisFano).map popcount).count 4 = 7 ∧
+          ∀ x &lt; 128, x ∈ thesisCode ↔ (incidenceKernel thesisFano).all fun k =&gt; popcount (x &amp;&amp;&amp; k) % 2 == 0</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.thesisKernel&#x27; depends on axioms: [propext, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.hamming_puncture</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The appendix&#x27;s Hamming code with the axis `0` deleted is the thesis&#x27;s code**, with no relabelling: the axes
+`1, …, 7`, in order, are the points `0, …, 6` of the thesis&#x27;s Fano plane. -/
+theorem hamming_puncture : (hammingWords.map puncture0).Perm thesisCode</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.hamming_puncture&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.hamming_extend</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The appendix&#x27;s Hamming code is the thesis&#x27;s code with one parity digit**: each word of the thesis&#x27;s code with
+the parity of its weight written on the axis `0`. The `[8, 4, 4]` of the appendix is the `[7, 4, 3]` of §8.5.3b
+extended. -/
+theorem hamming_extend : hammingWords.Perm (thesisCode.map extendParity)</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.hamming_extend&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.mem_codeLabellings</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- Every ordering of the seven points is listed once (`List.mem_permutations&#x27;`, `List.nodup_permutations`). -/
+theorem mem_codeLabellings (σ : List (Fin 7)) :
+    σ ∈ codeLabellings ↔ σ.Perm (List.finRange 7) ∧ carriesCode σ = true</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.mem_codeLabellings&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.codeLabellings_nodup</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem codeLabellings_nodup : codeLabellings.Nodup</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.codeLabellings_nodup&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.codeLabellings_length</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **168 of the 5040 relabellings carry the appendix&#x27;s code to the thesis&#x27;s**, the identity among them: the
+automorphisms of the code, `168 = |GL(3, 2)|`, the count of the thesis&#x27;s eq. (fano-aut-168) in §8.5.3. The
+thesis&#x27;s `FanoOctonion.lean` takes 168 as a defined number (`fanoAutOrder`) and checks the group order in Sage;
+here the count is made by the kernel. -/
+theorem codeLabellings_length : codeLabellings.length = 168 ∧ List.finRange 7 ∈ codeLabellings</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.codeLabellings_length&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div></div>
+<p class="note">rh-lean has its own Lean on the same code and on the number 168, written separately from ym_gap's; this page draws ym_gap's and
+does not compare the two in Lean. The QR code mod 7 and its lattice sheets are drawn on <a href="levels.html#code-s">levels.html, "The codes along the ladder"</a>.</p>
+<div class="card lean"><h4>rh-lean&#x27;s Lean on the [8, 4, 4] and on 168</h4><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.qr7_enumerator">RH.TwoSheets.qr7_enumerator</a> <span class="badge b-sealed">sealed</span><div class="say">The sixteen words <code>qr7Words</code>: weight 0 once, weight 4 fourteen times, weight 8 once.</div><pre class="cc">List.count 0 (List.map (RH.TwoSheets.wt 8) RH.TwoSheets.qr7Words) = 1 ∧
+  List.count 4 (List.map (RH.TwoSheets.wt 8) RH.TwoSheets.qr7Words) = 14 ∧
+    List.count 8 (List.map (RH.TwoSheets.wt 8) RH.TwoSheets.qr7Words) = 1 ∧ RH.TwoSheets.qr7Words.length = 16</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.qr7_doublyEven">RH.TwoSheets.qr7_doublyEven</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.TwoSheets.DoublyEven (RH.TwoSheets.codeOf 8 RH.TwoSheets.qr7Words)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.qr7_eq_cube">RH.TwoSheets.qr7_eq_cube</a> <span class="badge b-sealed">sealed</span><div class="say">Relabelled by <code>perm7</code>, they are exactly the words <code>cubeWord a</code> and their complements <code>255 ^^^ cubeWord a</code>.</div><pre class="cc">(∀ w ∈ RH.TwoSheets.qr7Words,
+    ∃ a,
+      RH.TwoSheets.permMask RH.TwoSheets.perm7 8 w = RH.TwoSheets.cubeWord a ∨
+        RH.TwoSheets.permMask RH.TwoSheets.perm7 8 w = 255 ^^^ RH.TwoSheets.cubeWord a) ∧
+  ∀ (a : RH.CodeHodge.Cube 3),
+    RH.TwoSheets.cubeWord a ∈ List.map (RH.TwoSheets.permMask RH.TwoSheets.perm7 8) RH.TwoSheets.qr7Words ∧
+      255 ^^^ RH.TwoSheets.cubeWord a ∈ List.map (RH.TwoSheets.permMask RH.TwoSheets.perm7 8) RH.TwoSheets.qr7Words</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Connect.Octavians.fano_aut_card">RH.Connect.Octavians.fano_aut_card</a> <span class="badge b-sealed">sealed</span><div class="say">168 permutations of the seven points keep the lines <code>lineSets</code>.</div><pre class="cc">{σ | ∀ l ∈ RH.Connect.Octavians.lineSets, Finset.map (Equiv.toEmbedding σ) l ∈ RH.Connect.Octavians.lineSets}.card = 168</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.RHCurves.card_PSL2_7">RH.RHCurves.card_PSL2_7</a> <span class="badge b-sealed">sealed</span><div class="say"><code>PSL₂(7)</code> has 168 elements.</div><pre class="cc">Nat.card (RH.RHCurves.PSL2 7) = 168</pre></div></div>
+</section>
+
+<section id="fano-s">
+<h2>2 · Thirty Fano planes and 480 octonions</h2>
+<p class="lede">Eq. (16) of the paper lists thirty Fano planes on the points <span class="mono">1, …, 7</span>, ym_gap's <code>fanoTable</code>;
+<code>fanoTable_fano</code> and <code>fanoTable_nodup</code> state that each is a Fano plane and that they are different. The eleventh is the
+octonion of eq. (15) and Fig. 13, the Fano plane of ym_gap's <code>PlaquetteCell</code> (<code>fanoTable_eleven</code>,
+<code>paperFano_eq</code>); the seventh is <code>ProjectedAreas.supports</code> through the axis 0 (<code>fanoTable_seven</code>); the first is
+the thesis's (<code>thesisFano_eq</code>). Each root of the table carries two octonions, a Fano plane and a sign mask for each value of the
+flip bit: <code>slots_nodup</code>, <code>slots_per_plane</code> and <code>no_octonion_iff</code> state that the 480 pairs are all different,
+sixteen to each plane, and that the 16 words left out have none; <code>nine_bits</code>: with the flip bit as a ninth digit,
+<span class="mono">2⁹ = 512 = 480 + 32</span>.</p>
+<div class="controls"><div class="ctl"><label>Fano plane of eq. (16): <b id="fkv"></b></label><input type="range" id="fk" min="1" max="30" step="1" value="11"></div>
+<button class="btn" data-fk="1">1 · the thesis's</button><button class="btn" data-fk="7">7 · ProjectedAreas</button><button class="btn" data-fk="11">11 · eq. (15), PlaquetteCell</button></div>
+<div class="grid2">
+<div class="chart"><h4 id="h8">The plane</h4><div class="cap">Read from <code>fanoTable</code>; drawn on the usual figure by a relabelling the
+browser finds. The labels are the paper's points 1 … 7.</div><div id="c8"></div><div class="note" id="n8"></div></div>
+<div class="chart"><h4>The sixteen octonions on this plane</h4><div class="cap">Read from the octonion columns of <code>rows</code>: root, its
+word, the flip bit, and the sign mask (in hexadecimal, as in eq. (17)). Click to select.</div><div id="t8"></div></div>
+</div>
+<div class="chart"><h4>All 480: thirty planes, sixteen octonions each</h4><div class="cap">Row: the plane; column: its sixteen sign masks in
+increasing order (sorted in the browser). Colour: the flip bit. The two of the selected root are ringed.</div><div id="c9"></div>
+<div class="legend"><span style="color:var(--c4)"><i></i>flipped (the first of the row's two)</span><span style="color:var(--c6)"><i></i>not flipped (the second)</span></div></div>
+<div class="card lean"><h4>ym_gap&#x27;s Lean: the Fano planes and the octonion columns (E8Names)</h4><p class="note" style="margin:0 0 6px">Statements as written in ym_gap's <code>YMGap/E8Names.lean</code> (copied to <code>intake/raw/plans_2026-11-19/ym_gap_codes/</code>), without their proofs.</p><div class="ctx"><span class="mono">E8Names.paperFano_eq</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The paper&#x27;s octonion is the Fano plane of `PlaquetteCell`**: the same seven lines. -/
+theorem paperFano_eq :
+    (∀ i : Fin 7, ∃ t ∈ paperFano, PlaquetteCell.fanoLine i = t.toFinset) ∧
+      ∀ t ∈ paperFano, ∃ i : Fin 7, PlaquetteCell.fanoLine i = t.toFinset</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.paperFano_eq&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">E8Names.paperFano_code</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- Its lines are the triples of links whose codes add to zero (`PlaquetteCell.line_iff_sum`). -/
+theorem paperFano_code : ∀ t ∈ paperFano, (t.map PlaquetteCell.code).sum = 0</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.fanoTable_fano</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem fanoTable_fano : fanoTable.all isFano = true</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.fanoTable_nodup</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem fanoTable_nodup : fanoTable.length = 30 ∧ fanoTable.Nodup</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.fanoTable_eleven</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- The eleventh Fano plane of eq. (16) is the paper&#x27;s octonion, `PlaquetteCell`&#x27;s. -/
+theorem fanoTable_eleven : fanoTable[10]! = paperFano</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.fanoTable_seven</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The seventh Fano plane of eq. (16) is `ProjectedAreas.supports` through the axis `0`.** -/
+theorem fanoTable_seven :
+    fanoTable[6]! = (ProjectedAreas.supports.filter fun s =&gt; s.contains 0).map fun s =&gt; (s.erase 0).map toFin7</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.slots_length</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem slots_length : slots.length = 480</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.slots_nodup</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **Each of the 480 octonions is given to exactly one root and one value of the flip bit.** -/
+theorem slots_nodup : slots.Nodup</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_e8_appendix/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.E8Names.slots_nodup&#x27; does not depend on any axioms</pre></div></div><div class="ctx"><span class="mono">E8Names.slots_per_plane</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem slots_per_plane :
+    (List.range&#x27; 1 30).map (fun k =&gt; (slots.filter (·.1 == k)).length) = List.replicate 30 16</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.no_octonion_iff</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem no_octonion_iff : ∀ r ∈ rows, r.fpi = [] ↔ has r .ortho8 = true</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">E8Names.nine_bits</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The ninth bit.** With the flip bit as a ninth digit there are `2⁹ = 512` words: the 480 of the 240 roots
+with either value of the flip bit carry 480 different octonions, and the 32 of the 16 words left out carry
+none (the paper, §V: `512 = 480 + 32`). -/
+theorem nine_bits :
+    2 * (rows.filter isRoot).length = 480 ∧ 2 * (rows.filter (fun r =&gt; !isRoot r)).length = 32 ∧
+      slots.length = 2 * (rows.filter isRoot).length ∧ slots.Nodup</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div></div>
+<div class="card lean"><h4>rh-lean&#x27;s Lean on a Fano plane and the octavians</h4><div class="ctx"><a class="mono" href="index.html#/node/RH.Connect.Octavians.fano_pairs">RH.Connect.Octavians.fano_pairs</a> <span class="badge b-sealed">sealed</span><div class="say">Any two distinct points lie on exactly one line of <code>fanoLines</code>.</div><pre class="cc">(i : Fin 7)
+(j : Fin 7)
+(_ : i ≠ j)
+⊢ (List.filter (fun l =&gt; decide (i ∈ l ∧ j ∈ l)) RH.Connect.Octavians.fanoLines).length = 1</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Connect.Octavians.product_on_lines">RH.Connect.Octavians.product_on_lines</a> <span class="badge b-sealed">sealed</span><div class="say">For distinct points <code>i</code>, <code>j</code> with <code>thirdPoint i j = some k</code>: <code>eI i · eI j = ± eI k</code>.</div><pre class="cc">(i : Fin 7)
+(j : Fin 7)
+(_ : i ≠ j)
+(k : Fin 7)
+(_ : RH.Connect.Octavians.thirdPoint i j = some k)
+⊢ (RH.Connect.Octavians.eI i).mul (RH.Connect.Octavians.eI j) = RH.Connect.Octavians.eI k ∨
+  (RH.Connect.Octavians.eI i).mul (RH.Connect.Octavians.eI j) = (RH.Connect.Octavians.eI k).neg</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.Connect.Octavians.Omega_length">RH.Connect.Octavians.Omega_length</a> <span class="badge b-sealed">sealed</span><div class="say">The list <code>Omega</code> has 240 entries.</div><pre class="cc">RH.Connect.Octavians.Omega.length = 240</pre></div></div>
+</section>
+
+<section id="golay-s">
+<h2>3 · The next rung: the Golay code</h2>
+<p class="lede">The extended binary Golay code <span class="mono">[24, 12, 8]</span> has the rate of the <span class="mono">[8, 4, 4]</span>
+(half the letters carry the message) at three times the length, and minimum distance <span class="mono">8</span> against
+<span class="mono">4</span>: it corrects three errors where the <span class="mono">[8, 4, 4]</span> corrects one. In the ladder
+<span class="mono">[7, 4, 3]</span>, <span class="mono">[8, 4, 4]</span> (<span class="mono">E₈</span>), <span class="mono">[24, 12, 8]</span>
+(Leech) it is the next rung. Three ym_gap modules carry it. <code>GolayCode.lean</code> is the sphere-packing project's construction (from
+rh-lean's <code>intake/raw/thesis_rh/lean_rh_final/SpherePacking/</code>, its docstring says): the systematic encoder
+<span class="mono">m ↦ (m | m X)</span>, with <span class="mono">X</span> the <span class="mono">12 × 12</span> matrix of the Paley biplane
+<span class="mono">2-(11, 5, 2)</span> on <span class="mono">ℤ/11</span>, whose blocks are the translates of the nonzero squares mod 11.
+<code>GolayQR.lean</code> states that the code built from the squares mod 23, extended by a parity digit and relabelled by
+<code>sigma</code>, is the same code. <code>GolayOctads.lean</code> states the 759 words of weight 8, counted chunk by chunk. Their docstrings
+say what they do not join (at the end of the page).</p>
+<h3>The ladder</h3>
+<p class="lede">Each rung's length, number of words, minimum distance and weights are counted in the browser from the words: the
+<span class="mono">[7, 4, 3]</span> from the row span of <code>thesisFano</code> (section 1), the <span class="mono">[8, 4, 4]</span> from the
+rows named <code>Hamming</code>, the <span class="mono">[24, 12, 8]</span> from the matrix <span class="mono">X</span> below. ym_gap's Lean
+states each code; rh-lean's own Lean states the weights of its QR codes mod 7 and 23 (last column). The rate
+<span class="mono">k/n</span> and the number of errors corrected, <span class="mono">⌊(d − 1)/2⌋</span>, are arithmetic on those numbers.</p>
+<div class="tbl"><table><thead><tr><th>rung</th><th>length n</th><th>words 2^k</th><th>minimum distance d</th><th>rate k/n</th>
+<th>errors corrected</th><th>weights (browser)</th><th>ym_gap's Lean</th><th>rh-lean's Lean</th></tr></thead><tbody>
+<tr><td>the thesis's Hamming code (Ch 8 §8.5.3b)</td><td class="n" id="gl0n"></td><td class="n" id="gl0k"></td><td class="n" id="gl0d"></td><td class="n" id="gl0r"></td><td class="n" id="gl0e"></td><td class="n" id="gl0w"></td><td><span class="mono">E8Names.thesisCode_weights</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span></td><td>—</td></tr>
+<tr><td>the code of <span class="mono">E₈</span> (the rows named Hamming)</td><td class="n" id="gl1n"></td><td class="n" id="gl1k"></td><td class="n" id="gl1d"></td><td class="n" id="gl1r"></td><td class="n" id="gl1e"></td><td class="n" id="gl1w"></td><td><span class="mono">E8Names.hamming_code</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><br><span class="mono">E8Names.hamming_extend</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span></td><td><a class="mono" href="index.html#/node/RH.TwoSheets.qr7_enumerator">RH.TwoSheets.qr7_enumerator</a> <span class="badge b-sealed">sealed</span></td></tr>
+<tr><td>the extended binary Golay code (Leech)</td><td class="n" id="gl2n"></td><td class="n" id="gl2k"></td><td class="n" id="gl2d"></td><td class="n" id="gl2r"></td><td class="n" id="gl2e"></td><td class="n" id="gl2w"></td><td><span class="mono">GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span></td><td><a class="mono" href="index.html#/node/RH.TwoSheets.golay_enumerator">RH.TwoSheets.golay_enumerator</a> <span class="badge b-sealed">sealed</span></td></tr>
+</tbody></table></div>
+<div class="chart"><h4>The weight enumerators of the three rungs</h4><div class="cap">The number of words of each weight, against the weight as
+a share of the length. Counted in the browser from the words: a picture, not a statement. Each enumerator is symmetric: the all-ones word is
+in each code.</div><div id="c10a"></div>
+<div class="legend"><span style="color:var(--c4)"><i></i>[7, 4, 3]</span><span style="color:var(--c1)"><i></i>[8, 4, 4]</span><span style="color:var(--c2)"><i></i>[24, 12, 8]</span></div></div>
+<h3>The matrix X, from the squares mod 11</h3>
+<p class="lede"><code>squareSet</code> is <span class="mono">{1, 3, 4, 5, 9}</span> in <code>ZMod 11</code>, read from
+<code>GolayCode.lean</code>; <code>squareSet_eq_squares</code> states that it is the set of nonzero squares mod 11. The block
+<span class="mono">i</span> of the biplane is <span class="mono">squareSet + i</span> (<code>biplaneIncidence</code>), and
+<span class="mono">X = (0 1ᵀ ; 1 (J − B))</span>: a zero and eleven ones on top, and below a leading one and the complement of the block. The
+browser computes <span class="mono">X</span> from those definitions; select a row to see its block.</p>
+<div class="controls"><div class="ctl"><label>row of <span class="mono">X</span>: <b id="gxv"></b></label><input type="range" id="gx" min="0" max="11" step="1" value="1"></div></div>
+<div class="grid2">
+<div class="chart"><h4>X (12 × 12, over 𝔽₂)</h4><div class="cap">Computed in the browser from the definitions. Filled: 1. The first row and
+column are the border <span class="mono">(0 1ᵀ ; 1 ·)</span>; the selected row is ringed and its block of the biplane (the zeros of its last
+eleven letters) marked below it.</div><div id="c10b"></div></div>
+<div><div class="stats" id="st10b"></div>
+<div class="card lean"><h4>The biplane, X and the encoder (definitions, as written in ym_gap's <code>YMGap/GolayCode.lean</code>, copied; a definition has no status)</h4><pre class="cc">/-- The set of nonzero squares `{1,3,4,5,9}` in `ZMod 11`. -/
+def squareSet : Finset (ZMod 11) :=
+  { (1 : ZMod 11), 3, 4, 5, 9 }
+
+/-- The biplane incidence matrix, encoded as a function `Fin 11 → Fin 11 → ZMod 2`. -/
+def biplaneIncidence (i j : Fin 11) : ZMod 2 :=
+  -- `j ∈ {1,3,4,5,9} + i` ↔ `j - i ∈ {1,3,4,5,9}`.
+  if ((j : ZMod 11) - (i : ZMod 11)) ∈ squareSet then (1 : ZMod 2) else 0
+
+/-- The `12×12` matrix `X` defining the right half of the systematic generator `(I | X)`. -/
+def X (i j : Fin 12) : ZMod 2 :=
+  Fin.cases
+    (Fin.cases (0 : ZMod 2) (fun _ =&gt; (1 : ZMod 2)) j)
+    (fun i&#x27; : Fin 11 =&gt;
+      Fin.cases (1 : ZMod 2) (fun j&#x27; : Fin 11 =&gt; (1 : ZMod 2) + biplaneIncidence i&#x27; j&#x27;) j)
+    i
+
+/-- Parity bits for a message `m`, given by multiplying `m` against the columns of `X`. -/
+def parity (m : Msg) (j : Fin 12) : ZMod 2 :=
+  ∑ i : Fin 12, m i * X i j
+
+/-- The systematic encoder associated to the generator matrix `(I | X)`. -/
+def encode (m : Msg) : Word :=
+  fun k : Fin 24 =&gt;
+    if hk : (k.1 &lt; 12) then
+      m ⟨k.1, hk⟩
+    else
+      parity m ⟨k.1 - 12, by
+        have hk&#x27; : 12 ≤ k.1 := Nat.le_of_not_gt hk
+        omega⟩</pre></div></div>
+</div>
+<h3>The encoder</h3>
+<p class="lede">Set the twelve letters of a message; the browser applies <code>encode</code>: the message, then its twelve parities
+<span class="mono">Σᵢ mᵢ X i j</span>. That every nonzero message gives a word of weight at least 8 is what <code>minWeight_eq_eight</code>
+states (with <code>minDist_eq_minWeight</code>); here it is only recounted.</p>
+<div class="controls" id="gm"></div>
+<div class="controls"><button class="btn" id="gmr">a random message</button><button class="btn" id="gm0">the unit message e₀</button><button class="btn" id="gmz">clear</button></div>
+<div class="card" id="gmo"></div>
+<h3>The weights and the 759 octads</h3>
+<div class="grid2">
+<div class="chart"><h4>The weight distribution</h4><div class="cap">ym_gap's script output <code>scratch_golay/weights.out</code> (copied; not
+an rh-lean receipt) and the browser's count of the 4096 encoded messages. ym_gap's Lean states the 759 of weight 8
+(<code>weight8Words_card</code>, <code>octads_card</code>) and the minimum 8; the weights 12, 16 and 24 are the script's and the browser's
+only.</div><div id="c10c"></div>
+<div class="legend"><span style="color:var(--c1)"><i></i>scratch_golay/weights.out</span><span style="color:var(--c3)"><i></i>the browser</span></div></div>
+<div class="chart"><h4>The sixteen chunks of the 759</h4><div class="cap">The messages numbered by <span class="mono">ℕ</span> (bit
+<span class="mono">i</span> of <span class="mono">n</span> is letter <span class="mono">i</span>, <code>msgOfNat</code>), in chunks of 256: the
+counts the theorems <code>chunk0</code> … <code>chunk15</code> state, read from their statements as written in the copied
+<code>GolayOctads.lean</code>, and the browser's recount.</div><div id="c10d"></div>
+<div class="legend"><span style="color:var(--c2)"><i></i>stated (chunk0 … chunk15)</span><span style="color:var(--c3)"><i></i>the browser</span></div></div>
+</div>
+<div class="stats" id="st10c"></div>
+<h3>From the prime 23: the quadratic-residue code and the relabelling</h3>
+<p class="lede"><code>qrSet</code>, read from <code>GolayQR.lean</code>, is the set of nonzero squares mod 23 (as <code>qrSet_eq_squares</code>
+states). <code>qrShift k</code> is the indicator of <span class="mono">qrSet + k</span>; the twenty-three shifts span the quadratic-residue code
+of length 23. <code>extendL</code> adds the parity digit at index 23, and <code>sigma</code>, a bijection of the 24 coordinates found by Sage
+(its docstring says), relabels them: <code>phiFun w k = extendFun w (sigma k)</code>. <code>shift_mem</code> states that each relabelled shift
+is <code>encode</code> of its own first twelve letters, so it is a Golay word; <code>basis_eq</code>, that each Golay generator is the
+relabelled sum of the shifts in <code>basisK i</code>. The browser repeats both on the definitions read from the source. So the prime 23
+gives the code of length <span class="mono">23 + 1</span> directly. rh-lean builds its own extended QR code mod 23 and its two lattice sheets
+on <a href="levels.html#code-s">levels.html, "The codes along the ladder"</a>.</p>
+<div class="controls"><div class="ctl"><label>the shift <span class="mono">k</span> = <b id="gqv"></b></label><input type="range" id="gq" min="0" max="22" step="1" value="0"></div></div>
+<div class="chart"><h4>sigma, read from the Lean source</h4><div class="cap">Top: the 24 letters of the extended shift (index 23 the parity
+digit). Bottom: the 24 coordinates of the Golay code. A line joins the letter <span class="mono">sigma k</span> above to the coordinate
+<span class="mono">k</span> below. Filled: the letters equal to 1 of the selected shift, before and after the relabelling; the bottom twelve on
+the left are the message. Computed in the browser.</div><div id="c10e"></div></div>
+<div class="stats" id="st10e"></div>
+<div class="card lean"><h4>ym_gap&#x27;s Lean: the Golay code (GolayCode, GolayQR, GolayOctads)</h4><p class="note" style="margin:0 0 6px">Statements as written in ym_gap's <code>YMGap/GolayCode.lean</code>, <code>YMGap/GolayOctads.lean</code>, <code>YMGap/GolayQR.lean</code> (copied to <code>intake/raw/plans_2026-11-19/ym_gap_codes/</code>), without their proofs.</p><div class="ctx"><span class="mono">GolayCode.squareSet_eq_squares</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The biplane&#x27;s set is the squares mod `11`** (added here): `{1, 3, 4, 5, 9}` is the set of nonzero squares in
+`ZMod 11`, so the blocks of `biplaneIncidence` are the translates of the quadratic residues. -/
+theorem squareSet_eq_squares :
+    squareSet = (Finset.univ.filter (fun x : ZMod 11 =&gt; x ≠ 0)).image (fun x =&gt; x ^ 2)</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.squareSet_eq_squares&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.extendedBinaryGolayConcrete_linear</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- The concrete code `extendedBinaryGolayConcrete` is a linear code. -/
+lemma extendedBinaryGolayConcrete_linear : IsLinearCode extendedBinaryGolayConcrete</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">GolayCode.extendedBinaryGolayConcrete_card</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- The concrete code `extendedBinaryGolayConcrete` has `2^12` codewords. -/
+lemma extendedBinaryGolayConcrete_card :
+    Set.ncard extendedBinaryGolayConcrete = 2 ^ 12</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.extendedBinaryGolayConcrete_card&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.minWeight_eq_eight</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">lemma minWeight_eq_eight : minWeight = 8</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.minWeight_eq_eight&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.minDist_eq_minWeight</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">lemma minDist_eq_minWeight :
+    minDist extendedBinaryGolayConcrete = minWeight</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.minDist_eq_minWeight&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- The concrete code `extendedBinaryGolayConcrete` satisfies `IsExtendedBinaryGolayCode`. -/
+theorem isExtendedBinaryGolayCode_extendedBinaryGolayConcrete :
+    IsExtendedBinaryGolayCode extendedBinaryGolayConcrete</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete&#x27; depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.qrSet_eq_squares</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The set is the squares mod `23`.** -/
+theorem qrSet_eq_squares :
+    qrSet = (Finset.univ.filter (fun x : ZMod 23 =&gt; x ≠ 0)).image (fun x =&gt; x ^ 2)</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.qrSet_eq_squares&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.sigma_bijective</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- `sigma` is a bijection. -/
+theorem sigma_bijective : Function.Bijective sigma</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.sigma_bijective&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.shift_mem</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **Each shift is a Golay word**: `phi (qrShift k)` is `encode` of its own first twelve letters. -/
+theorem shift_mem :
+    ∀ k : ZMod 23,
+      encode (fun i : Fin 12 =&gt; phiFun (qrShift k) ⟨i.1, by omega⟩) = phiFun (qrShift k)</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.shift_mem&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.basis_eq</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **Each Golay generator is a sum of shifts**: for the unit message `eᵢ`. -/
+theorem basis_eq :
+    ∀ i : Fin 12,
+      phiFun (∑ k ∈ basisK i, qrShift k) = encode (fun j : Fin 12 =&gt; if i = j then (1 : ZMod 2) else 0)</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.basis_eq&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.extQRCode_eq_golay</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The equality of the two codes**, as submodules of `BinWord 24`. -/
+theorem extQRCode_eq_golay : extQRCode = LinearMap.range encodeL</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.extQRCode_eq_golay&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.golay_eq_extendedQR</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The Golay code of `GolayCode` is the extended quadratic-residue code mod `23`**, with the coordinates
+relabelled by `sigma`. -/
+theorem golay_eq_extendedQR : (extQRCode : Set (BinWord 24)) = extendedBinaryGolayConcrete</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.golay_eq_extendedQR&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayQR.isExtendedBinaryGolayCode_extQR</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- So the extended quadratic-residue code mod `23`, relabelled by `sigma`, is an extended binary Golay code. -/
+theorem isExtendedBinaryGolayCode_extQR : IsExtendedBinaryGolayCode (extQRCode : Set (BinWord 24))</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_qr.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayQR.isExtendedBinaryGolayCode_extQR&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.chunk0</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem chunk0 : countFrom 0 256 = 130</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">GolayCode.chunk15</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">theorem chunk15 : countFrom 3840 256 = 5</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">GolayCode.count_total</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The count**: `759` of the `2¹²` messages encode to a word of weight `8`. The chunks are taken off one at a
+time and the sum is left nested, so the kernel only ever adds numerals (comparing regrouped sums would make it
+evaluate `countFrom` itself). -/
+theorem count_total : countFrom 0 4096 = 759</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_octads.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.count_total&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.weight8Words_card</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The concrete Golay code has exactly `759` words of weight `8`.** -/
+theorem weight8Words_card : Set.ncard (weight8Words extendedBinaryGolayConcrete) = 759</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_octads.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.weight8Words_card&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.support_injective</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- A binary word is determined by its support. -/
+theorem support_injective {n : ℕ} : Function.Injective (support (n := n))</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div><div class="ctx"><span class="mono">GolayCode.octads_card</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/-- **The 759 octads**: the weight-8 words of the concrete Golay code have `759` different supports. -/
+theorem octads_card : Set.ncard (octadsFromCode extendedBinaryGolayConcrete) = 759</pre><div class="axl">#print axioms, as written in ym_gap's <code>scratch_golay/axioms_octads.out</code> (copied):<pre class="cc">&#x27;YangMills.GolayCode.octads_card&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></div></div><div class="ctx"><span class="mono">GolayCode.IsExtendedBinaryGolayCode</span> <span class="badge b-ym">ym_gap statement · not in rh-lean's DAG</span><pre class="cc">/--
+Predicate characterizing an extended binary Golay code: linear, of size `2^12`, and with minimum
+distance `8`.
+-/
+structure IsExtendedBinaryGolayCode (C : Code 24) : Prop where
+  linear : IsLinearCode C
+  card_eq : Set.ncard C = 2 ^ 12
+  minDist_eq : minDist C = 8</pre><div class="axl">no recorded <code>#print axioms</code> output for this name in the copied files</div></div></div>
+<div class="card lean"><h4>rh-lean&#x27;s Lean on its Golay code (TwoSheets)</h4><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.golay_enumerator">RH.TwoSheets.golay_enumerator</a> <span class="badge b-sealed">sealed</span><div class="say">The words <code>golayWords</code>: 4096, of weights 0, 8, 12, 16, 24 in numbers 1, 759, 2576, 759, 1.</div><pre class="cc">List.count 0 (List.map (RH.TwoSheets.wt 24) RH.TwoSheets.golayWords) = 1 ∧
+  List.count 8 (List.map (RH.TwoSheets.wt 24) RH.TwoSheets.golayWords) = 759 ∧
+    List.count 12 (List.map (RH.TwoSheets.wt 24) RH.TwoSheets.golayWords) = 2576 ∧
+      List.count 16 (List.map (RH.TwoSheets.wt 24) RH.TwoSheets.golayWords) = 759 ∧
+        List.count 24 (List.map (RH.TwoSheets.wt 24) RH.TwoSheets.golayWords) = 1 ∧
+          RH.TwoSheets.golayWords.length = 4096</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.golay_doublyEven">RH.TwoSheets.golay_doublyEven</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.TwoSheets.DoublyEven (RH.TwoSheets.codeOf 24 RH.TwoSheets.golayWords)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.golay_swap_invariant">RH.TwoSheets.golay_swap_invariant</a> <span class="badge b-sealed">sealed</span><div class="say"><code>permMask swap23</code> carries each generator in <code>golayGens</code> into <code>golayWords</code>.</div><pre class="cc">(g : ℕ)
+(_ : g ∈ RH.TwoSheets.golayGens)
+⊢ RH.TwoSheets.permMask RH.TwoSheets.swap23 24 g ∈ RH.TwoSheets.golayWords</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.TwoSheets.golay_theta_eq_leech">RH.TwoSheets.golay_theta_eq_leech</a> <span class="badge b-sealed">sealed</span><div class="say">A modular form of weight 12 whose q-coefficients are <code>golayShell n</code> is <code>ThetaLeech</code>; its <code>ModularForm.L</code> is <code>ZLeech</code>; and <code>golayShell n = 65520/691 · (σ₁₁(n) − τ(n))</code> for <code>n ≠ 0</code>.</div><pre class="cc">(Θ : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 12)
+(hΘ : ∀ (n : ℕ), (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑Θ) = ↑(RH.TwoSheets.golayShell n))
+⊢ Θ = RH.LeechLock.ThetaLeech ∧
+  ModularForm.L ⋯ Θ = RH.LeechLock.ZLeech ∧
+    ∀ (n : ℕ),
+      n ≠ 0 → ↑(RH.TwoSheets.golayShell n) = 65520 / 691 * (↑((ArithmeticFunction.sigma 11) n) - RH.LeechLock.tau n)</pre></div></div>
+</section>
+
+<section id="not-s">
+<h2>What the ym_gap modules say they do not settle</h2>
+<p class="lede">The parts of the module docstrings of the copied files on what they settle and what they do not, as written there. They
+speak of ym_gap's own routes and modules.</p>
+<details class="wr" open><summary>ym_gap's <code>YMGap/E8Names.lean</code>, as written: What this settles and what it does not</summary><p class="">Settled: the structures the appendix names are, as finite sets, the codes, the Fano plane, the cells and the <code>D₈</code> split that <code>PlaquetteCell</code>, <code>ProjectedAreas</code>, <code>NormTwo</code> and <code>HurwitzOrder</code> already use, as stated above, with the one relabelling of axes for the code; and the appendix's code is the thesis's Hamming code of Ch 8 §8.5.3b with one parity digit, with no relabelling at all. The thesis's dictionary for that code (gauge = parity, matter = data, and its audit: the three lines through a point cannot be the parity digits) is not used or tested here. The table is the paper's, read from its text; every statement here is checked by the kernel on that table.</p><p class="">Not settled: anything about gauge fields or the Yang–Mills construction. The particle assignments of the appendix (Lisi's model) are not used. That the 240 rows are all the roots is the count 112 + 128 together with <code>vecs_nodup</code> and <code>root_shapes</code>; the Weyl group is not used.</p></details>
+<details class="wr" open><summary>ym_gap's <code>YMGap/GolayCode.lean</code>, as written: What is not here</summary><p class="">The number <code>759</code> of words of weight <code>8</code> (the octads) (since: <code>weight8Words_card</code>, <code>octads_card</code>, in <code>GolayOctads.lean</code>), the Steiner system <code>S(5, 8, 24)</code>, the uniqueness of the code, and the Leech lattice built from it: in the same rh-lean folder (<code>GolayUniqueness/Weight8Count.lean</code>, <code>WittDesignUniqueTheory/</code>, <code>ClassicalRH/Confluence/GolayLeechChain.lean</code>), not ported. The classical construction as the extended quadratic-residue code of length <code>23 + 1</code> is not stated; the one here is by the squares mod <code>11</code> (since: <code>GolayQR.golay_eq_extendedQR</code>). No link to the gauge field, to the classes at <code>23</code>, or to <code>E8Names</code> is made. Not on a route.</p></details>
+<details class="wr" open><summary>ym_gap's <code>YMGap/GolayQR.lean</code>, as written: What is not here</summary><p class="">That the span of the shifts is the quadratic-residue code in the sense of a generator polynomial or of an idempotent (Sage's identification, not Lean's). The automorphisms of the code (<code>PSL₂(23)</code> acting on <code>𝔽₂₃ ∪ {∞}</code>, inside <code>M₂₄</code>). The <code>759</code> octads as a theorem, the Leech lattice. Any link to the three supersingular classes at <code>23</code> of <code>Level23</code>: both are built from the prime <code>23</code>, and nothing here joins them. Not on a route.</p></details>
+<details class="wr" open><summary>ym_gap's <code>YMGap/GolayOctads.lean</code>, as written: What is not here</summary><p class="">That every five of the twenty-four points lie in exactly one octad (the Steiner system <code>S(5, 8, 24)</code>), and the other weights (<code>2576</code> words of weight <code>12</code>, <code>759</code> of weight <code>16</code>: <code>scratch_golay/weights.out</code>, a script). rh-lean derives <code>759</code> for every extended binary Golay code from the Steiner count (<code>GolayUniqueness/Weight8Count.lean</code>); here it is counted for the one code. Not on a route.</p></details>
+</section>
+
+<footer>Generated by <span class="mono">scripts/codesview.py</span>, a port of sections 3, 4 and 10 of ym_gap's <span class="mono">scripts/codeview.py</span>. Data: ym_gap's files copied to <span class="mono">intake/raw/plans_2026-11-19/ym_gap_codes/</span> (ym_gap commit <span class="mono">a010cb5d64f4</span>; 10 files, each checked against the sha256 in its <span class="mono">NOTES.md</span>). ym_gap's 45 Lean names here are not in rh-lean's DAG; 27 have a line in the copied <span class="mono">#print axioms</span> outputs, shown as written. rh-lean's 12 names carry their status from <span class="mono">dag/routes.jsonl</span> (sealed) or <span class="mono">dag/intake_graph.jsonl</span> (intake). The decoder, the cosets, the 168, the Fano drawings, the matrix X, the encoder, the enumerators, the chunk recount and the relabelling are computed in the browser from the definitions: pictures, not receipts, not statuses.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"names":["BC8","E7","H4","H4F","D8","snub24","altSnub24","dualSnub24","snub24E8","snub24H4","snub24H4F","D7","E6","cube6","D6","D4","E5","D5","C4","cell24","cell24H4","cell24E8F","F4s","D3","cell24H4F","F4","E4","cell8","Hamming","Idempot","ortho8","cellE8","cube3","cell16","cell16H4","cell16E8F","cell16H4F","cell16E8","G2s","B2C2","D2"],"rows":[[1,0,84,[-1,-1,-1,-1,-1,-1,-1,-1],[0,0,0,0,1,0,0,0],1,[0,1,2,6,8,12,13,16,18,19,20,26,27,28,29,32,39],[7,4],[27,27]],[2,128,128,[0,0,0,0,0,0,0,-2],[],23,[30],[],[]],[3,64,132,[0,0,0,0,0,0,-2,0],[],0,[30],[],[]],[4,32,136,[0,0,0,0,0,-2,0,0],[],1,[30],[],[]],[5,16,140,[0,0,0,0,-2,0,0,0],[],2,[30],[],[]],[6,8,192,[0,0,0,-2,0,0,0,0],[],3,[19,30,33],[],[]],[7,4,196,[0,0,-2,0,0,0,0,0],[],4,[19,30,33],[],[]],[8,2,200,[0,-2,0,0,0,0,0,0],[],5,[19,30,33],[],[]],[9,1,204,[-2,0,0,0,0,0,0,0],[],6,[19,30,33],[],[]],[10,192,80,[1,1,-1,-1,-1,-1,-1,-1],[1,2,2,2,1,1,2,1],12,[0,1,2,6,8,9,12,13,16,18,19,26,27,32,39],[7,4],[5,5]],[11,160,92,[1,-1,1,-1,-1,-1,-1,-1],[1,1,2,2,1,1,2,1],11,[0,1,2,6,8,9,12,13,16,18,19,26,27,32,39],[7,4],[54,54]],[12,144,28,[1,-1,-1,1,-1,-1,-1,-1],[1,1,1,2,1,1,2,1],10,[0,1,2,6,8,9,12,13,16,18,19,27,32],[4,7],[49,49]],[13,136,176,[1,-1,-1,-1,1,-1,-1,-1],[1,1,1,1,1,1,2,1],9,[0,1,2,6,8,12,13,18,19,20,27],[23,24],[126,125]],[14,132,177,[1,-1,-1,-1,-1,1,-1,-1],[1,1,1,1,1,1,1,1],8,[0,1,3,7,10,13,18,21],[26,25],[116,119]],[15,130,178,[1,-1,-1,-1,-1,-1,1,-1],[1,1,1,1,1,1,1,0],7,[0,3,7,10,13,21],[29,27],[117,124]],[16,129,179,[1,-1,-1,-1,-1,-1,-1,1],[0,-1,-2,-3,-1,-3,-4,-2],16,[0,3,7,10,21],[28,30],[125,118]],[17,96,88,[-1,1,1,-1,-1,-1,-1,-1],[0,1,2,2,1,1,2,1],10,[0,1,2,6,9,12,13,16,18,19,26,27,31,32,39],[7,4],[40,40]],[18,80,24,[-1,1,-1,1,-1,-1,-1,-1],[0,1,1,2,1,1,2,1],9,[0,1,2,6,8,9,12,13,16,18,19,27,32],[4,7],[47,47]],[19,72,180,[-1,1,-1,-1,1,-1,-1,-1],[0,1,1,1,1,1,2,1],8,[0,1,2,6,8,9,12,13,18,19,27],[23,24],[96,99]],[20,68,181,[-1,1,-1,-1,-1,1,-1,-1],[0,1,1,1,1,1,1,1],7,[0,1,2,5,6,8,13,18,20],[26,25],[106,105]],[21,66,182,[-1,1,-1,-1,-1,-1,1,-1],[0,1,1,1,1,1,1,0],6,[0,3,7,10,13],[29,27],[107,98]],[22,65,183,[-1,1,-1,-1,-1,-1,-1,1],[-1,-1,-2,-3,-1,-3,-4,-2],17,[0,2,5,6,9,31],[28,30],[99,104]],[23,48,20,[-1,-1,1,1,-1,-1,-1,-1],[0,0,1,2,1,1,2,1],8,[0,1,2,6,8,9,12,13,16,18,19,27,32],[4,7],[28,28]],[24,40,184,[-1,-1,1,-1,1,-1,-1,-1],[0,0,1,1,1,1,2,1],7,[0,1,2,6,8,9,12,13,18,19,27],[23,24],[83,80]],[25,36,185,[-1,-1,1,-1,-1,1,-1,-1],[0,0,1,1,1,1,1,1],6,[0,1,2,5,6,8,9,13,18],[26,25],[89,90]],[26,34,186,[-1,-1,1,-1,-1,-1,1,-1],[0,0,1,1,1,1,1,0],5,[0,2,5,6,8,13,20],[29,27],[88,81]],[27,33,187,[-1,-1,1,-1,-1,-1,-1,1],[-1,-2,-2,-3,-1,-3,-4,-2],18,[0,3,7,10],[28,30],[80,91]],[28,24,188,[-1,-1,-1,1,1,-1,-1,-1],[0,0,0,1,1,1,2,1],6,[0,1,2,6,8,9,12,13,18,19,27],[23,24],[77,78]],[29,20,189,[-1,-1,-1,1,-1,1,-1,-1],[0,0,0,1,1,1,1,1],5,[0,1,3,7,10,13,18],[26,25],[71,68]],[30,18,190,[-1,-1,-1,1,-1,-1,1,-1],[0,0,0,1,1,1,1,0],4,[0,2,5,6,8,9,13],[29,27],[70,79]],[31,17,191,[-1,-1,-1,1,-1,-1,-1,1],[-1,-2,-3,-3,-1,-3,-4,-2],19,[0,2,5,6,20,31],[28,30],[78,69]],[32,12,145,[-1,-1,-1,-1,1,1,-1,-1],[0,0,0,0,1,1,1,1],4,[0,1,3,7,10,13,18,21],[10,8],[119,126]],[33,10,146,[-1,-1,-1,-1,1,-1,1,-1],[0,0,0,0,1,1,1,0],3,[0,3,7,10,13,21],[12,11],[124,127]],[34,9,147,[-1,-1,-1,-1,1,-1,-1,1],[-1,-2,-3,-4,-1,-3,-4,-2],20,[0,3,7,10,21],[13,14],[118,117]],[35,6,87,[-1,-1,-1,-1,-1,1,1,-1],[0,0,0,0,1,1,0,0],2,[0,3,7,10,13,21],[13,14],[16,19]],[36,5,86,[-1,-1,-1,-1,-1,1,-1,1],[-1,-2,-3,-4,-1,-3,-5,-2],21,[0,3,7,10,21],[12,11],[26,25]],[37,3,85,[-1,-1,-1,-1,-1,-1,1,1],[-1,-2,-3,-4,-1,-3,-5,-3],22,[0,1,3,7,10,21],[10,8],[17,24]],[38,224,207,[-2,-2,0,0,0,0,0,0],[-1,-2,-2,-2,0,-1,-2,-1],11,[1,3,4,10,11,12,14,15,16,17,22,23,26,40],[6,9],[66,66]],[39,208,201,[-2,0,-2,0,0,0,0,0],[-1,-1,-2,-2,0,-1,-2,-1],10,[1,3,4,10,11,12,14,15,16,17,22,23,26],[1,2],[93,94]],[40,200,195,[-2,0,0,-2,0,0,0,0],[-1,-1,-1,-2,0,-1,-2,-1],9,[1,3,4,10,11,12,14,15,16,17,22],[6,9],[113,113]],[41,196,232,[-2,0,0,0,-2,0,0,0],[-1,-1,-1,-1,0,-1,-2,-1],8,[1,2,4,5,6,8,11,12,14,17,20,34],[16,15],[87,87]],[42,194,45,[-2,0,0,0,0,-2,0,0],[-1,-1,-1,-1,0,-1,-1,-1],7,[1,3,4,7,10,11,14,21,35],[17,19],[56,49]],[43,193,46,[-2,0,0,0,0,0,-2,0],[-1,-1,-1,-1,0,-1,-1,0],6,[3,4,7,10,11,21,35],[18,20],[58,51]],[44,176,47,[-2,0,0,0,0,0,0,-2],[0,1,2,3,2,3,4,2],17,[3,4,7,10,21,35],[22,21],[58,58]],[45,168,235,[-2,0,0,0,0,0,0,2],[-2,-3,-4,-5,-2,-4,-6,-3],29,[3,4,7,10],[22,21],[92,92]],[46,164,234,[-2,0,0,0,0,0,2,0],[-1,-1,-1,-1,0,0,-1,-1],6,[3,4,7,10,11],[18,20],[92,85]],[47,162,233,[-2,0,0,0,0,2,0,0],[-1,-1,-1,-1,0,0,-1,0],5,[1,3,4,7,10,11,14],[17,19],[94,87]],[48,161,44,[-2,0,0,0,2,0,0,0],[-1,-1,-1,-1,0,0,0,0],4,[1,3,4,7,11,12,14,17,24,36],[16,15],[49,49]],[49,152,71,[-2,0,0,2,0,0,0,0],[-1,-1,-1,0,0,0,0,0],3,[1,3,4,10,11,12,14,15,16,17,22],[9,6],[16,16]],[50,148,194,[-2,0,2,0,0,0,0,0],[-1,-1,0,0,0,0,0,0],2,[1,3,4,10,11,12,14,15,16,17,22,23,26],[3,5],[123,114]],[51,146,78,[-2,2,0,0,0,0,0,0],[-1,0,0,0,0,0,0,0],1,[1,3,4,10,11,12,14,15,16,17,22,23,26,40],[5,3],[62,55]],[52,145,198,[0,-2,-2,0,0,0,0,0],[0,-1,-2,-2,0,-1,-2,-1],9,[1,3,4,10,11,12,14,15,16,17,22,23,26],[3,5],[101,108]],[53,140,193,[0,-2,0,-2,0,0,0,0],[0,-1,-1,-2,0,-1,-2,-1],8,[1,3,4,10,11,12,14,15,16,17,22],[1,2],[112,115]],[54,138,168,[0,-2,0,0,-2,0,0,0],[0,-1,-1,-1,0,-1,-2,-1],7,[1,2,4,5,6,8,9,11,12,14,17],[15,16],[80,80]],[55,137,109,[0,-2,0,0,0,-2,0,0],[0,-1,-1,-1,0,-1,-1,-1],6,[1,2,4,5,6,8,11,14,20,34],[19,17],[54,63]],[56,134,110,[0,-2,0,0,0,0,-2,0],[0,-1,-1,-1,0,-1,-1,0],5,[3,4,7,10,11],[20,18],[52,61]],[57,133,111,[0,-2,0,0,0,0,0,-2],[1,1,2,3,2,3,4,2],18,[2,4,5,6,9,37],[21,22],[61,61]],[58,131,171,[0,-2,0,0,0,0,0,2],[-1,-3,-4,-5,-2,-4,-6,-3],28,[3,4,7,10,21,35],[21,22],[91,91]],[59,112,170,[0,-2,0,0,0,0,2,0],[0,-1,-1,-1,0,0,-1,-1],5,[2,4,5,6,8,9,11],[20,18],[82,91]],[60,104,169,[0,-2,0,0,0,2,0,0],[0,-1,-1,-1,0,0,-1,0],4,[1,3,4,7,11,14,21,24,35,36],[19,17],[80,89]],[61,100,108,[0,-2,0,0,2,0,0,0],[0,-1,-1,-1,0,0,0,0],3,[1,2,4,5,6,8,9,11,12,14,17],[15,16],[54,54]],[62,98,197,[0,-2,0,2,0,0,0,0],[0,-1,-1,0,0,0,0,0],2,[1,2,4,5,6,8,9,11,12,14,15,16,17,22],[1,2],[110,109]],[63,97,202,[0,-2,2,0,0,0,0,0],[0,-1,0,0,0,0,0,0],1,[1,2,4,5,6,8,9,11,12,14,15,16,17,22,23,26],[3,5],[86,95]],[64,88,205,[0,0,-2,-2,0,0,0,0],[0,0,-1,-2,0,-1,-2,-1],7,[1,3,4,10,11,12,14,15,16,17,22],[1,2],[67,64]],[65,84,164,[0,0,-2,0,-2,0,0,0],[0,0,-1,-1,0,-1,-2,-1],6,[1,2,4,5,6,8,9,11,12,14,17],[15,16],[99,99]],[66,82,97,[0,0,-2,0,0,-2,0,0],[0,0,-1,-1,0,-1,-1,-1],5,[1,2,4,5,6,8,9,11,14],[19,17],[5,12]],[67,81,98,[0,0,-2,0,0,0,-2,0],[0,0,-1,-1,0,-1,-1,0],4,[2,4,5,6,8,11,20,34],[20,18],[7,14]],[68,76,99,[0,0,-2,0,0,0,0,-2],[1,2,2,3,2,3,4,2],19,[3,4,7,10],[21,22],[14,14]],[69,74,167,[0,0,-2,0,0,0,0,2],[-1,-2,-4,-5,-2,-4,-6,-3],27,[2,4,5,6,8,9],[21,22],[104,104]],[70,73,166,[0,0,-2,0,0,0,2,0],[0,0,-1,-1,0,0,-1,-1],4,[3,4,7,11,24,36],[20,18],[97,104]],[71,70,165,[0,0,-2,0,0,2,0,0],[0,0,-1,-1,0,0,-1,0],3,[1,3,4,7,10,11,14],[19,17],[99,106]],[72,69,96,[0,0,-2,0,2,0,0,0],[0,0,-1,-1,0,0,0,0],2,[1,2,4,5,6,8,9,11,12,14,17],[15,16],[5,5]],[73,67,75,[0,0,-2,2,0,0,0,0],[0,0,-1,0,0,0,0,0],1,[1,2,4,5,6,8,9,11,12,14,15,16,17,22],[9,6],[35,35]],[74,56,160,[0,0,0,-2,-2,0,0,0],[0,0,0,-1,0,-1,-2,-1],5,[1,2,4,5,6,9,11,12,14,17,37],[15,16],[125,125]],[75,52,101,[0,0,0,-2,0,-2,0,0],[0,0,0,-1,0,-1,-1,-1],4,[1,3,4,7,10,11,14],[19,17],[27,18]],[76,50,102,[0,0,0,-2,0,0,-2,0],[0,0,0,-1,0,-1,-1,0],3,[2,4,5,6,9,11,37],[20,18],[25,16]],[77,49,103,[0,0,0,-2,0,0,0,-2],[1,2,3,3,2,3,4,2],20,[2,4,5,6,20,34,37],[21,22],[16,16]],[78,44,163,[0,0,0,-2,0,0,0,2],[-1,-2,-3,-5,-2,-4,-6,-3],26,[3,4,7,24,36],[21,22],[118,118]],[79,42,162,[0,0,0,-2,0,0,2,0],[0,0,0,-1,0,0,-1,-1],3,[3,4,7,10,11],[20,18],[127,118]],[80,41,161,[0,0,0,-2,0,2,0,0],[0,0,0,-1,0,0,-1,0],2,[1,2,4,5,6,8,9,11,14],[19,17],[125,116]],[81,38,100,[0,0,0,-2,2,0,0,0],[0,0,0,-1,0,0,0,0],1,[1,2,4,5,6,8,9,11,12,14,17],[15,16],[27,27]],[82,37,137,[0,0,0,0,-2,-2,0,0],[0,0,0,0,0,-1,-1,-1],3,[1,2,4,5,8,9,11,14,15,25],[2,1],[89,90]],[83,35,138,[0,0,0,0,-2,0,-2,0],[0,0,0,0,0,-1,-1,0],2,[2,4,5,8,9,11,15,25],[5,3],[88,81]],[84,28,139,[0,0,0,0,-2,0,0,-2],[1,2,3,4,2,3,4,2],21,[2,4,5,8,9,15,25],[9,6],[91,91]],[85,26,3,[0,0,0,0,-2,0,0,2],[-1,-2,-3,-4,-2,-4,-6,-3],25,[2,4,5,8,9,15,25],[6,9],[9,9]],[86,25,2,[0,0,0,0,-2,0,2,0],[0,0,0,0,0,0,-1,-1],2,[2,4,5,8,9,11,15,25],[3,5],[3,10]],[87,22,1,[0,0,0,0,-2,2,0,0],[0,0,0,0,0,0,-1,0],1,[1,2,4,5,8,9,11,14,15,25],[1,2],[8,11]],[88,21,7,[0,0,0,0,0,-2,-2,0],[0,0,0,0,0,-1,0,0],1,[2,4,5,8,9,11,15,25],[6,9],[23,23]],[89,19,6,[0,0,0,0,0,-2,0,-2],[1,2,3,4,2,3,5,2],22,[2,4,5,8,9,15,25],[3,5],[29,20]],[90,14,15,[0,0,0,0,0,-2,0,2],[-1,-2,-3,-4,-2,-4,-5,-3],24,[3,4,7,10,15,25,38],[6,9],[58,58]],[91,13,14,[0,0,0,0,0,-2,2,0],[0,0,0,0,0,0,0,-1],1,[3,4,7,10,11,15,25,38],[3,5],[48,57]],[92,11,5,[0,0,0,0,0,0,-2,-2],[1,2,3,4,2,3,5,3],23,[1,2,4,5,8,9,15,25],[1,2],[22,21]],[93,7,13,[0,0,0,0,0,0,-2,2],[-1,-2,-3,-4,-2,-4,-5,-2],23,[3,4,7,10,15,25,38],[1,2],[59,56]],[94,240,16,[1,1,1,1,-1,-1,-1,-1],[1,2,3,4,1,2,4,2],19,[0,1,3,7,12,13,16,18,19,21,24,27,28,32],[4,7],[2,2]],[95,232,248,[1,1,1,-1,1,-1,-1,-1],[1,2,3,3,1,2,4,2],18,[0,1,2,6,9,12,13,18,19,27,31],[24,23],[87,84]],[96,228,249,[1,1,1,-1,-1,1,-1,-1],[1,2,3,3,1,2,3,2],17,[0,1,2,5,6,9,13,18,31],[25,26],[93,94]],[97,226,250,[1,1,1,-1,-1,-1,1,-1],[1,2,3,3,1,2,3,1],16,[0,3,7,10,13,29],[27,29],[86,95]],[98,225,251,[1,1,1,-1,-1,-1,-1,1],[0,0,0,-1,-1,-2,-2,-1],7,[0,3,7,24],[30,28],[92,87]],[99,216,252,[1,1,-1,1,1,-1,-1,-1],[1,2,2,3,1,2,4,2],17,[0,1,2,6,8,9,12,13,18,19,27,29],[24,23],[73,74]],[100,212,253,[1,1,-1,1,-1,1,-1,-1],[1,2,2,3,1,2,3,2],16,[0,1,3,7,10,13,18],[25,26],[67,64]],[101,210,254,[1,1,-1,1,-1,-1,1,-1],[1,2,2,3,1,2,3,1],15,[0,3,7,13,24],[27,29],[72,65]],[102,209,255,[1,1,-1,1,-1,-1,-1,1],[0,0,-1,-1,-1,-2,-2,-1],8,[0,2,5,6,9,31],[30,28],[66,73]],[103,204,149,[1,1,-1,-1,1,1,-1,-1],[1,2,2,2,1,2,3,2],15,[0,1,2,5,6,8,13,18,20,28],[10,8],[105,96]],[104,202,150,[1,1,-1,-1,1,-1,1,-1],[1,2,2,2,1,2,3,1],14,[0,3,7,10,13],[12,11],[98,97]],[105,201,151,[1,1,-1,-1,1,-1,-1,1],[0,0,-1,-2,-1,-2,-2,-1],9,[0,2,5,6,9,31],[13,14],[104,107]],[106,198,83,[1,1,-1,-1,-1,1,1,-1],[1,2,2,2,1,2,2,1],13,[0,3,7,10,13],[13,14],[14,13]],[107,197,82,[1,1,-1,-1,-1,1,-1,1],[0,0,-1,-2,-1,-2,-3,-1],10,[0,2,5,6,8,9,29],[12,11],[4,7]],[108,195,81,[1,1,-1,-1,-1,-1,1,1],[0,0,-1,-2,-1,-2,-3,-2],11,[0,1,3,7,24,28],[10,8],[15,6]],[109,184,240,[1,-1,1,1,1,-1,-1,-1],[1,1,2,3,1,2,4,2],16,[0,1,2,6,8,9,12,13,18,19,27],[24,23],[122,121]],[110,180,241,[1,-1,1,1,-1,1,-1,-1],[1,1,2,3,1,2,3,2],15,[0,1,3,7,13,18,24],[25,26],[112,115]],[111,178,242,[1,-1,1,1,-1,-1,1,-1],[1,1,2,3,1,2,3,1],14,[0,2,5,6,8,9,13],[27,29],[123,114]],[112,177,243,[1,-1,1,1,-1,-1,-1,1],[0,-1,-1,-1,-1,-2,-2,-1],9,[0,3,7,10,29],[30,28],[113,122]],[113,172,153,[1,-1,1,-1,1,1,-1,-1],[1,1,2,2,1,2,3,2],14,[0,1,2,5,6,8,9,13,18,29],[10,8],[90,83]],[114,170,154,[1,-1,1,-1,1,-1,1,-1],[1,1,2,2,1,2,3,1],13,[0,2,5,6,8,13,20,28],[12,11],[81,82]],[115,169,155,[1,-1,1,-1,1,-1,-1,1],[0,-1,-1,-2,-1,-2,-2,-1],10,[0,3,7,10],[13,14],[91,88]],[116,166,95,[1,-1,1,-1,-1,1,1,-1],[1,1,2,2,1,2,2,1],12,[0,2,5,6,8,9,13],[13,14],[61,62]],[117,165,94,[1,-1,1,-1,-1,1,-1,1],[0,-1,-1,-2,-1,-2,-3,-1],11,[0,3,7,24,28],[12,11],[55,52]],[118,163,93,[1,-1,1,-1,-1,-1,1,1],[0,-1,-1,-2,-1,-2,-3,-2],12,[0,1,3,7,10],[10,8],[60,53]],[119,156,217,[1,-1,-1,1,1,1,-1,-1],[1,1,1,2,1,2,3,2],13,[0,1,3,7,10,13,18],[8,10],[84,93]],[120,154,218,[1,-1,-1,1,1,-1,1,-1],[1,1,1,2,1,2,3,1],12,[0,2,5,6,8,9,13],[11,12],[85,86]],[121,153,219,[1,-1,-1,1,1,-1,-1,1],[0,-1,-2,-2,-1,-2,-2,-1],11,[0,2,5,6,20,28,31],[14,13],[95,92]],[122,150,31,[1,-1,-1,1,-1,1,1,-1],[1,1,1,2,1,2,2,1],11,[0,3,7,13,24,28,29],[14,13],[57,58]],[123,149,30,[1,-1,-1,1,-1,1,-1,1],[0,-1,-2,-2,-1,-2,-3,-1],12,[0,3,7,10],[11,12],[51,48]],[124,147,29,[1,-1,-1,1,-1,-1,1,1],[0,-1,-2,-2,-1,-2,-3,-2],13,[0,1,2,5,6,8,9],[8,10],[50,59]],[125,142,119,[1,-1,-1,-1,1,1,1,-1],[1,1,1,1,1,2,2,1],10,[0,3,7,10,13,21],[28,30],[27,16]],[126,141,118,[1,-1,-1,-1,1,1,-1,1],[0,-1,-2,-3,-1,-2,-3,-1],13,[0,3,7,10,21],[29,27],[19,26]],[127,139,117,[1,-1,-1,-1,1,-1,1,1],[0,-1,-2,-3,-1,-2,-3,-2],14,[0,1,3,7,10,21,29],[26,25],[18,17]],[128,135,116,[1,-1,-1,-1,-1,1,1,1],[0,-1,-2,-3,-1,-2,-4,-2],15,[0,1,3,7,12,21,24],[23,24],[24,27]],[129,120,244,[-1,1,1,1,1,-1,-1,-1],[0,1,2,3,1,2,4,2],15,[0,1,3,7,12,13,18,19,21,24,27],[24,23],[100,103]],[130,116,245,[-1,1,1,1,-1,1,-1,-1],[0,1,2,3,1,2,3,2],14,[0,1,3,7,10,13,18,29],[25,26],[110,109]],[131,114,246,[-1,1,1,1,-1,-1,1,-1],[0,1,2,3,1,2,3,1],13,[0,3,7,10,13],[27,29],[101,108]],[132,113,247,[-1,1,1,1,-1,-1,-1,1],[-1,-1,-1,-1,-1,-2,-2,-1],10,[0,3,7,10],[30,28],[111,100]],[133,108,157,[-1,1,1,-1,1,1,-1,-1],[0,1,2,2,1,2,3,2],13,[0,1,2,5,6,9,13,18,31],[10,8],[68,77]],[134,106,158,[-1,1,1,-1,1,-1,1,-1],[0,1,2,2,1,2,3,1],12,[0,3,7,10,13],[12,11],[79,76]],[135,105,159,[-1,1,1,-1,1,-1,-1,1],[-1,-1,-1,-2,-1,-2,-2,-1],11,[0,3,7,24,28,29],[13,14],[69,70]],[136,102,91,[-1,1,1,-1,-1,1,1,-1],[0,1,2,2,1,2,2,1],11,[0,2,5,6,13,20,28,31],[13,14],[35,32]],[137,101,90,[-1,1,1,-1,-1,1,-1,1],[-1,-1,-1,-2,-1,-2,-3,-1],12,[0,2,5,6,9,31],[12,11],[41,42]],[138,99,89,[-1,1,1,-1,-1,-1,1,1],[-1,-1,-1,-2,-1,-2,-3,-2],13,[0,1,3,7,10],[10,8],[34,43]],[139,92,221,[-1,1,-1,1,1,1,-1,-1],[0,1,1,2,1,2,3,2],12,[0,1,3,7,10,13,18],[8,10],[74,67]],[140,90,222,[-1,1,-1,1,1,-1,1,-1],[0,1,1,2,1,2,3,1],11,[0,3,7,13,24,28],[11,12],[75,72]],[141,89,223,[-1,1,-1,1,1,-1,-1,1],[-1,-1,-2,-2,-1,-2,-2,-1],12,[0,2,5,6,9,31],[14,13],[65,66]],[142,86,27,[-1,1,-1,1,-1,1,1,-1],[0,1,1,2,1,2,2,1],10,[0,3,7,10,13],[14,13],[39,36]],[143,85,26,[-1,1,-1,1,-1,1,-1,1],[-1,-1,-2,-2,-1,-2,-3,-1],13,[0,2,5,6,8,20,28],[11,12],[45,46]],[144,83,25,[-1,1,-1,1,-1,-1,1,1],[-1,-1,-2,-2,-1,-2,-3,-2],14,[0,1,2,5,6,8,9,29],[8,10],[44,37]],[145,78,115,[-1,1,-1,-1,1,1,1,-1],[0,1,1,1,1,2,2,1],9,[0,3,7,10,13,29],[28,30],[5,14]],[146,77,114,[-1,1,-1,-1,1,1,-1,1],[-1,-1,-2,-3,-1,-2,-3,-1],14,[0,2,5,6,8,9],[29,27],[13,4]],[147,75,113,[-1,1,-1,-1,1,-1,1,1],[-1,-1,-2,-3,-1,-2,-3,-2],15,[0,1,3,7,24],[26,25],[12,15]],[148,71,112,[-1,1,-1,-1,-1,1,1,1],[-1,-1,-2,-3,-1,-2,-4,-2],16,[0,1,2,5,6,8,9,12],[23,24],[6,5]],[149,60,209,[-1,-1,1,1,1,1,-1,-1],[0,0,1,2,1,2,3,2],11,[0,1,3,7,13,18,24,28],[8,10],[121,112]],[150,58,210,[-1,-1,1,1,1,-1,1,-1],[0,0,1,2,1,2,3,1],10,[0,2,5,6,8,9,13,29],[11,12],[120,123]],[151,57,211,[-1,-1,1,1,1,-1,-1,1],[-1,-2,-2,-2,-1,-2,-2,-1],13,[0,3,7,10],[14,13],[114,113]],[152,54,23,[-1,-1,1,1,-1,1,1,-1],[0,0,1,2,1,2,2,1],9,[0,2,5,6,8,9,13],[14,13],[20,23]],[153,53,22,[-1,-1,1,1,-1,1,-1,1],[-1,-2,-2,-2,-1,-2,-3,-1],14,[0,3,7,10],[11,12],[30,29]],[154,51,21,[-1,-1,1,1,-1,-1,1,1],[-1,-2,-2,-2,-1,-2,-3,-2],15,[0,1,2,5,6,8,20,28],[8,10],[31,22]],[155,46,127,[-1,-1,1,-1,1,1,1,-1],[0,0,1,1,1,2,2,1],8,[0,2,5,6,8,9,13],[28,30],[54,61]],[156,45,126,[-1,-1,1,-1,1,1,-1,1],[-1,-2,-2,-3,-1,-2,-3,-1],15,[0,3,7,24],[29,27],[62,55]],[157,43,125,[-1,-1,1,-1,1,-1,1,1],[-1,-2,-2,-3,-1,-2,-3,-2],16,[0,1,3,7,10],[26,25],[63,60]],[158,39,124,[-1,-1,1,-1,-1,1,1,1],[-1,-2,-2,-3,-1,-2,-4,-2],17,[0,1,2,5,6,8,9,12,29],[23,24],[53,54]],[159,30,123,[-1,-1,-1,1,1,1,1,-1],[0,0,0,1,1,2,2,1],7,[0,3,7,13,24],[28,30],[40,35]],[160,29,122,[-1,-1,-1,1,1,1,-1,1],[-1,-2,-3,-3,-1,-2,-3,-1],16,[0,3,7,10,29],[29,27],[32,41]],[161,27,121,[-1,-1,-1,1,1,-1,1,1],[-1,-2,-3,-3,-1,-2,-3,-2],17,[0,1,2,5,6,8,9],[26,25],[33,34]],[162,23,120,[-1,-1,-1,1,-1,1,1,1],[-1,-2,-3,-3,-1,-2,-4,-2],18,[0,1,2,5,6,8,9,12],[23,24],[43,40]],[163,15,144,[-1,-1,-1,-1,1,1,1,1],[-1,-2,-3,-4,-1,-2,-4,-2],19,[0,1,3,7,12,16,21,24,28],[7,4],[125,125]],[164,248,141,[0,0,0,0,0,0,2,-2],[1,2,3,4,2,4,5,2],23,[3,4,7,10,15,25,38],[2,1],[71,68]],[165,244,133,[0,0,0,0,0,0,2,2],[-1,-2,-3,-4,-2,-3,-5,-3],23,[1,2,4,5,8,9,15,25],[2,1],[106,105]],[166,242,142,[0,0,0,0,0,2,-2,0],[0,0,0,0,0,0,0,1],1,[3,4,7,10,11,15,25,38],[5,3],[70,79]],[167,241,143,[0,0,0,0,0,2,0,-2],[1,2,3,4,2,4,5,3],24,[3,4,7,10,15,25,38],[9,6],[69,69]],[168,236,134,[0,0,0,0,0,2,0,2],[-1,-2,-3,-4,-2,-3,-5,-2],22,[2,4,5,8,9,15,25],[5,3],[107,98]],[169,234,135,[0,0,0,0,0,2,2,0],[0,0,0,0,0,1,0,0],1,[2,4,5,8,9,11,15,25],[9,6],[104,104]],[170,233,129,[0,0,0,0,2,-2,0,0],[0,0,0,0,0,0,1,0],1,[1,2,4,5,8,9,11,14,15,25],[2,1],[116,119]],[171,230,130,[0,0,0,0,2,0,-2,0],[0,0,0,0,0,0,1,1],2,[2,4,5,8,9,11,15,25],[5,3],[117,124]],[172,229,131,[0,0,0,0,2,0,0,-2],[1,2,3,4,2,4,6,3],25,[2,4,5,8,9,15,25],[9,6],[118,118]],[173,227,11,[0,0,0,0,2,0,0,2],[-1,-2,-3,-4,-2,-3,-4,-2],21,[2,4,5,8,9,15,25],[6,9],[36,36]],[174,220,10,[0,0,0,0,2,0,2,0],[0,0,0,0,0,1,1,0],2,[2,4,5,8,9,11,15,25],[3,5],[46,39]],[175,218,9,[0,0,0,0,2,2,0,0],[0,0,0,0,0,1,1,1],3,[1,2,4,5,8,9,11,14,15,25],[1,2],[37,38]],[176,217,228,[0,0,0,2,-2,0,0,0],[0,0,0,1,0,0,0,0],1,[1,2,4,6,8,9,11,12,14,17,19,33],[16,15],[100,100]],[177,214,33,[0,0,0,2,0,-2,0,0],[0,0,0,1,0,0,1,0],2,[1,2,4,5,6,8,9,11,14],[17,19],[11,2]],[178,213,34,[0,0,0,2,0,0,-2,0],[0,0,0,1,0,0,1,1],3,[3,4,7,10,11],[18,20],[9,0]],[179,211,35,[0,0,0,2,0,0,0,-2],[1,2,3,5,2,4,6,3],26,[3,4,7,24,36],[22,21],[9,9]],[180,206,231,[0,0,0,2,0,0,0,2],[-1,-2,-3,-3,-2,-3,-4,-2],20,[2,4,5,6,20,34,37],[22,21],[111,111]],[181,205,230,[0,0,0,2,0,0,2,0],[0,0,0,1,0,1,1,0],3,[2,4,5,6,9,11,37],[18,20],[111,102]],[182,203,229,[0,0,0,2,0,2,0,0],[0,0,0,1,0,1,1,1],4,[1,3,4,7,10,11,14],[17,19],[109,100]],[183,199,32,[0,0,0,2,2,0,0,0],[0,0,0,1,0,1,2,1],5,[1,2,4,5,6,9,11,12,14,17,37],[16,15],[2,2]],[184,188,203,[0,0,2,-2,0,0,0,0],[0,0,1,0,0,0,0,0],1,[1,2,4,5,6,8,9,11,12,14,15,16,17,22],[6,9],[92,92]],[185,186,224,[0,0,2,0,-2,0,0,0],[0,0,1,1,0,0,0,0],2,[1,2,4,6,8,9,11,12,14,17,19,33],[16,15],[122,122]],[186,185,37,[0,0,2,0,0,-2,0,0],[0,0,1,1,0,0,1,0],3,[1,3,4,7,10,11,14,21,35],[17,19],[21,28]],[187,182,38,[0,0,2,0,0,0,-2,0],[0,0,1,1,0,0,1,1],4,[3,4,7,11,24,36],[18,20],[23,30]],[188,181,39,[0,0,2,0,0,0,0,-2],[1,2,4,5,2,4,6,3],27,[2,4,5,6,8,9],[22,21],[23,23]],[189,179,227,[0,0,2,0,0,0,0,2],[-1,-2,-2,-3,-2,-3,-4,-2],19,[3,4,7,10],[22,21],[113,113]],[190,174,226,[0,0,2,0,0,0,2,0],[0,0,1,1,0,1,1,0],4,[2,4,5,6,8,11,20,34],[18,20],[113,120]],[191,173,225,[0,0,2,0,0,2,0,0],[0,0,1,1,0,1,1,1],5,[1,2,4,5,6,8,9,11,14],[17,19],[115,122]],[192,171,36,[0,0,2,0,2,0,0,0],[0,0,1,1,0,1,2,1],6,[1,2,4,5,6,8,9,11,12,14,17],[16,15],[28,28]],[193,167,77,[0,0,2,2,0,0,0,0],[0,0,1,2,0,1,2,1],7,[1,3,4,10,11,12,14,15,16,17,22],[2,1],[63,60]],[194,158,74,[0,2,-2,0,0,0,0,0],[0,1,0,0,0,0,0,0],1,[1,2,4,5,6,8,9,11,12,14,15,16,17,22,23,26],[5,3],[32,41]],[195,157,69,[0,2,0,-2,0,0,0,0],[0,1,1,0,0,0,0,0],2,[1,2,4,5,6,8,9,11,12,14,15,16,17,22],[2,1],[18,17]],[196,155,236,[0,2,0,0,-2,0,0,0],[0,1,1,1,0,0,0,0],3,[1,2,4,6,8,9,11,12,14,17,19,33],[16,15],[73,73]],[197,151,41,[0,2,0,0,0,-2,0,0],[0,1,1,1,0,0,1,0],4,[1,3,4,7,11,14,21,24,35,36],[17,19],[38,47]],[198,143,42,[0,2,0,0,0,0,-2,0],[0,1,1,1,0,0,1,1],5,[2,4,5,6,8,9,11],[18,20],[36,45]],[199,124,43,[0,2,0,0,0,0,0,-2],[1,3,4,5,2,4,6,3],28,[3,4,7,10],[22,21],[36,36]],[200,122,239,[0,2,0,0,0,0,0,2],[-1,-1,-2,-3,-2,-3,-4,-2],18,[2,4,5,6,9,37],[22,21],[66,66]],[201,121,238,[0,2,0,0,0,0,2,0],[0,1,1,1,0,1,1,0],5,[3,4,7,10,11],[18,20],[66,75]],[202,118,237,[0,2,0,0,0,2,0,0],[0,1,1,1,0,1,1,1],6,[1,2,4,5,6,8,11,14,20,34],[17,19],[64,73]],[203,117,40,[0,2,0,0,2,0,0,0],[0,1,1,1,0,1,2,1],7,[1,2,4,5,6,8,9,11,12,14,17],[16,15],[47,47]],[204,115,65,[0,2,0,2,0,0,0,0],[0,1,1,2,0,1,2,1],8,[1,3,4,10,11,12,14,15,16,17,22],[2,1],[12,15]],[205,110,70,[0,2,2,0,0,0,0,0],[0,1,2,2,0,1,2,1],9,[1,3,4,10,11,12,14,15,16,17,22,23,26],[5,3],[19,26]],[206,109,206,[2,-2,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],1,[1,3,4,10,11,12,14,15,16,17,22,23,26,40],[3,5],[72,65]],[207,107,66,[2,0,-2,0,0,0,0,0],[1,1,0,0,0,0,0,0],2,[1,3,4,10,11,12,14,15,16,17,22,23,26],[5,3],[13,4]],[208,103,199,[2,0,0,-2,0,0,0,0],[1,1,1,0,0,0,0,0],3,[1,3,4,10,11,12,14,15,16,17,22],[6,9],[111,111]],[209,94,172,[2,0,0,0,-2,0,0,0],[1,1,1,1,0,0,0,0],4,[1,3,4,7,11,12,14,17,19,24,33,36],[15,16],[78,78]],[210,93,105,[2,0,0,0,0,-2,0,0],[1,1,1,1,0,0,1,0],5,[1,3,4,7,10,11,14,21,35],[19,17],[40,33]],[211,91,106,[2,0,0,0,0,0,-2,0],[1,1,1,1,0,0,1,1],6,[3,4,7,10,11],[20,18],[42,35]],[212,87,107,[2,0,0,0,0,0,0,-2],[2,3,4,5,2,4,6,3],29,[3,4,7,10],[21,22],[35,35]],[213,79,175,[2,0,0,0,0,0,0,2],[0,-1,-2,-3,-2,-3,-4,-2],17,[3,4,7,10],[21,22],[69,69]],[214,62,174,[2,0,0,0,0,0,2,0],[1,1,1,1,0,1,1,0],6,[3,4,7,10,11],[20,18],[76,69]],[215,61,173,[2,0,0,0,0,2,0,0],[1,1,1,1,0,1,1,1],7,[1,3,4,7,10,11,14],[19,17],[78,71]],[216,59,104,[2,0,0,0,2,0,0,0],[1,1,1,1,0,1,2,1],8,[1,2,4,5,6,8,11,12,14,17,20,34],[15,16],[40,40]],[217,55,67,[2,0,0,2,0,0,0,0],[1,1,1,2,0,1,2,1],9,[1,3,4,10,11,12,14,15,16,17,22],[9,6],[14,14]],[218,47,73,[2,0,2,0,0,0,0,0],[1,1,2,2,0,1,2,1],10,[1,3,4,10,11,12,14,15,16,17,22,23,26],[2,1],[33,34]],[219,31,79,[2,2,0,0,0,0,0,0],[1,2,2,2,0,1,2,1],11,[1,3,4,10,11,12,14,15,16,17,22,23,26,40],[9,6],[61,61]],[220,252,213,[1,1,1,1,1,1,-1,-1],[1,2,3,4,1,3,5,3],22,[0,1,3,7,10,13,18],[8,10],[103,110]],[221,250,214,[1,1,1,1,1,-1,1,-1],[1,2,3,4,1,3,5,2],21,[0,3,7,10,13],[11,12],[102,101]],[222,249,215,[1,1,1,1,1,-1,-1,1],[0,0,0,0,-1,-1,0,0],2,[0,3,7,10],[14,13],[108,111]],[223,246,19,[1,1,1,1,-1,1,1,-1],[1,2,3,4,1,3,4,2],20,[0,3,7,10,13],[14,13],[10,9]],[224,245,18,[1,1,1,1,-1,1,-1,1],[0,0,0,0,-1,-1,-1,0],3,[0,3,7,10],[11,12],[0,3]],[225,243,17,[1,1,1,1,-1,-1,1,1],[0,0,0,0,-1,-1,-1,-1],4,[0,1,3,7,10],[8,10],[1,8]],[226,238,63,[1,1,1,-1,1,1,1,-1],[1,2,3,3,1,3,4,2],19,[0,2,5,6,13,20,31],[30,28],[58,49]],[227,237,62,[1,1,1,-1,1,1,-1,1],[0,0,0,-1,-1,-1,-1,0],4,[0,2,5,6,9,31],[27,29],[48,57]],[228,235,61,[1,1,1,-1,1,-1,1,1],[0,0,0,-1,-1,-1,-1,-1],5,[0,1,3,7,10],[25,26],[59,56]],[229,231,60,[1,1,1,-1,-1,1,1,1],[0,0,0,-1,-1,-1,-2,-1],6,[0,1,2,5,6,9,12,31],[24,23],[49,50]],[230,222,59,[1,1,-1,1,1,1,1,-1],[1,2,2,3,1,3,4,2],18,[0,3,7,10,13],[30,28],[36,47]],[231,221,58,[1,1,-1,1,1,1,-1,1],[0,0,-1,-1,-1,-1,-1,0],5,[0,2,5,6,8,20],[27,29],[46,39]],[232,219,57,[1,1,-1,1,1,-1,1,1],[0,0,-1,-1,-1,-1,-1,-1],6,[0,1,2,5,6,8,9],[25,26],[37,38]],[233,215,56,[1,1,-1,1,-1,1,1,1],[0,0,-1,-1,-1,-1,-2,-1],7,[0,1,2,5,6,8,9,12],[24,23],[47,44]],[234,207,148,[1,1,-1,-1,1,1,1,1],[0,0,-1,-2,-1,-1,-2,-1],8,[0,1,2,5,6,8,9,12,16],[7,4],[99,99]],[235,190,55,[1,-1,1,1,1,1,1,-1],[1,1,2,3,1,3,4,2],17,[0,2,5,6,8,9,13],[30,28],[23,28]],[236,189,54,[1,-1,1,1,1,1,-1,1],[0,-1,-1,-1,-1,-1,-1,0],6,[0,3,7,10],[27,29],[29,20]],[237,187,53,[1,-1,1,1,1,-1,1,1],[0,-1,-1,-1,-1,-1,-1,-1],7,[0,1,2,5,6,8,20],[25,26],[22,21]],[238,183,52,[1,-1,1,1,-1,1,1,1],[0,-1,-1,-1,-1,-1,-2,-1],8,[0,1,2,5,6,8,9,12],[24,23],[28,31]],[239,175,152,[1,-1,1,-1,1,1,1,1],[0,-1,-1,-2,-1,-1,-2,-1],9,[0,1,2,5,6,8,9,12,16],[7,4],[80,80]],[240,159,216,[1,-1,-1,1,1,1,1,1],[0,-1,-2,-2,-1,-1,-2,-1],10,[0,1,2,5,6,8,9,12,16,26],[4,7],[87,87]],[241,126,51,[-1,1,1,1,1,1,1,-1],[0,1,2,3,1,3,4,2],16,[0,3,7,10,13],[30,28],[9,2]],[242,125,50,[-1,1,1,1,1,1,-1,1],[-1,-1,-1,-1,-1,-1,-1,0],7,[0,3,7,10],[27,29],[3,10]],[243,123,49,[-1,1,1,1,1,-1,1,1],[-1,-1,-1,-1,-1,-1,-1,-1],8,[0,1,3,7,10],[25,26],[8,11]],[244,119,48,[-1,1,1,1,-1,1,1,1],[-1,-1,-1,-1,-1,-1,-2,-1],9,[0,1,2,5,6,8,12,20],[24,23],[2,1]],[245,111,156,[-1,1,1,-1,1,1,1,1],[-1,-1,-1,-2,-1,-1,-2,-1],10,[0,1,2,5,6,9,12,16,31],[7,4],[78,78]],[246,95,220,[-1,1,-1,1,1,1,1,1],[-1,-1,-2,-2,-1,-1,-2,-1],11,[0,1,2,5,6,8,9,12,16,26],[4,7],[73,73]],[247,63,208,[-1,-1,1,1,1,1,1,1],[-1,-2,-2,-2,-1,-1,-2,-1],12,[0,1,2,5,6,8,9,12,16,26],[4,7],[122,122]],[248,254,76,[2,0,0,0,0,0,0,0],[],6,[30],[],[]],[249,253,72,[0,2,0,0,0,0,0,0],[],5,[30],[],[]],[250,251,68,[0,0,2,0,0,0,0,0],[],4,[30],[],[]],[251,247,64,[0,0,0,2,0,0,0,0],[],3,[30],[],[]],[252,239,12,[0,0,0,0,2,0,0,0],[],2,[30],[],[]],[253,223,8,[0,0,0,0,0,2,0,0],[],1,[30],[],[]],[254,191,4,[0,0,0,0,0,0,2,0],[],0,[30],[],[]],[255,127,0,[0,0,0,0,0,0,0,2],[],23,[30],[],[]],[256,255,212,[1,1,1,1,1,1,1,1],[0,0,0,0,-1,0,0,0],1,[0,1,2,5,6,8,12,16,20,26,28,29],[4,7],[100,100]]],"fano":[[[0,1,2],[0,3,4],[0,5,6],[1,3,5],[1,4,6],[2,3,6],[2,4,5]],[[0,1,2],[0,3,4],[0,5,6],[1,3,6],[1,4,5],[2,3,5],[2,4,6]],[[0,1,2],[0,3,5],[0,4,6],[1,3,4],[1,5,6],[2,3,6],[2,4,5]],[[0,1,2],[0,3,5],[0,4,6],[1,3,6],[1,4,5],[2,3,4],[2,5,6]],[[0,1,2],[0,3,6],[0,4,5],[1,3,4],[1,5,6],[2,3,5],[2,4,6]],[[0,1,2],[0,3,6],[0,4,5],[1,3,5],[1,4,6],[2,3,4],[2,5,6]],[[0,1,3],[0,2,4],[0,5,6],[1,2,5],[1,4,6],[2,3,6],[3,4,5]],[[0,1,3],[0,2,4],[0,5,6],[1,2,6],[1,4,5],[2,3,5],[3,4,6]],[[0,1,3],[0,2,5],[0,4,6],[1,2,4],[1,5,6],[2,3,6],[3,4,5]],[[0,1,3],[0,2,5],[0,4,6],[1,2,6],[1,4,5],[2,3,4],[3,5,6]],[[0,1,3],[0,2,6],[0,4,5],[1,2,4],[1,5,6],[2,3,5],[3,4,6]],[[0,1,3],[0,2,6],[0,4,5],[1,2,5],[1,4,6],[2,3,4],[3,5,6]],[[0,1,4],[0,2,3],[0,5,6],[1,2,5],[1,3,6],[2,4,6],[3,4,5]],[[0,1,4],[0,2,3],[0,5,6],[1,2,6],[1,3,5],[2,4,5],[3,4,6]],[[0,1,4],[0,2,5],[0,3,6],[1,2,3],[1,5,6],[2,4,6],[3,4,5]],[[0,1,4],[0,2,5],[0,3,6],[1,2,6],[1,3,5],[2,3,4],[4,5,6]],[[0,1,4],[0,2,6],[0,3,5],[1,2,3],[1,5,6],[2,4,5],[3,4,6]],[[0,1,4],[0,2,6],[0,3,5],[1,2,5],[1,3,6],[2,3,4],[4,5,6]],[[0,1,5],[0,2,3],[0,4,6],[1,2,4],[1,3,6],[2,5,6],[3,4,5]],[[0,1,5],[0,2,3],[0,4,6],[1,2,6],[1,3,4],[2,4,5],[3,5,6]],[[0,1,5],[0,2,4],[0,3,6],[1,2,3],[1,4,6],[2,5,6],[3,4,5]],[[0,1,5],[0,2,4],[0,3,6],[1,2,6],[1,3,4],[2,3,5],[4,5,6]],[[0,1,5],[0,2,6],[0,3,4],[1,2,3],[1,4,6],[2,4,5],[3,5,6]],[[0,1,5],[0,2,6],[0,3,4],[1,2,4],[1,3,6],[2,3,5],[4,5,6]],[[0,1,6],[0,2,3],[0,4,5],[1,2,4],[1,3,5],[2,5,6],[3,4,6]],[[0,1,6],[0,2,3],[0,4,5],[1,2,5],[1,3,4],[2,4,6],[3,5,6]],[[0,1,6],[0,2,4],[0,3,5],[1,2,3],[1,4,5],[2,5,6],[3,4,6]],[[0,1,6],[0,2,4],[0,3,5],[1,2,5],[1,3,4],[2,3,6],[4,5,6]],[[0,1,6],[0,2,5],[0,3,4],[1,2,3],[1,4,5],[2,4,6],[3,5,6]],[[0,1,6],[0,2,5],[0,3,4],[1,2,4],[1,3,5],[2,3,6],[4,5,6]]],"thesisFano":[[0,1,2],[0,3,4],[0,5,6],[1,3,5],[1,4,6],[2,3,6],[2,4,5]],"supports":[[0,1,2,4],[0,1,3,5],[0,1,6,7],[0,2,3,6],[0,2,5,7],[0,3,4,7],[0,4,5,6],[1,2,3,7],[1,2,5,6],[1,3,4,6],[1,4,5,7],[2,3,4,5],[2,4,6,7],[3,5,6,7]],"golay":{"squares":[1,3,4,5,9],"qr":[1,2,3,4,6,8,9,12,13,16,18],"sigma":[0,1,2,3,4,5,12,18,13,10,7,19,6,22,15,14,17,23,8,16,20,11,21,9],"basisK":[[0,2,3,4,8,9,10],[0,3,6,9,10,11],[3,5,7,8,10,11],[0,2,9,10,11],[0,2,3,5,9,11],[0,1,6],[0,8,9],[1,5,9,10],[0,1,3,5,6,7,9],[0,2,3,6,9],[2,4,5,6,7,8,9],[0,1,4,7,9,11]],"receipt":{"dist":{"0":1,"8":759,"12":2576,"16":759,"24":1},"rowWeights":[11,7,7,7,7,7,7,7,7,7,7,7],"minWeight":8,"words":4096},"chunks":[130,80,80,40,80,40,40,16,80,40,40,16,40,16,16,5],"total":759,"w8":759,"octads":759,"minWeight":8}};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const C =k => 'var(--c' + k + ')';
+const stat = (b, s) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`;
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+function frame(W, H, x0, x1, y0, y1, pad = 14){ const X = v => pad + (v - x0) / (x1 - x0) * (W - 2 * pad), Y = v => H - pad - (v - y0) / (y1 - y0) * (H - 2 * pad); return {X, Y, W, H}; }
+const R = D.rows, NM = D.names;           // R[i] = [seq, bits, qbits, v (doubled), rt, ht, name indices, fpi, mask], from E8Names.rows
+const sq = v => v.reduce((s, x) => s + x * x, 0);
+const pop = b => { let c = 0; for (; b; b >>>= 1) c += b & 1; return c; };
+const bin = (b, n = 8) => b.toString(2).padStart(n, '0');
+const hex = m => m.toString(16).toUpperCase().padStart(2, '0');
+const minus = s => String(s).replace(/-/g, '−');
+const isRoot = r => sq(r[3]) === 8;
+const isHalf = r => r[3].every(x => x === 1 || x === -1);
+const kindOf = r => !isRoot(r) ? 'ortho' : isHalf(r) ? 'half' : 'd8';
+const KIND = {half: ['half-integer root', C(1)], d8: ['root of D₈', C(3)], ortho: ['±eᵢ, not a root (8Ortho)', C(5)]};
+const has = (r, k) => r[6].includes(k);
+const HAM = NM.indexOf('Hamming'), IDE = NM.indexOf('Idempot');
+const BYBITS = []; R.forEach((r, i) => { BYBITS[r[1]] = i; });
+const halfS = x => minus(x % 2 === 0 ? String(x / 2) : (x < 0 ? '-' : '') + '½');
+const vecS = v => '(' + v.map(halfS).join(', ') + ')';
+const listS = v => '(' + v.map(minus).join(', ') + ')';
+let SEL = 0, CW = 'Hamming', DEC = 0, FK = 11;
+
+// ---- the selection: one row of appendix B
+function setSel(i){ SEL = i; drawAll(); }
+document.addEventListener('click', ev => { const el = ev.target.closest && ev.target.closest('[data-row]'); if (el) setSel(+el.getAttribute('data-row')); });
+function rowTip(i){ const r = R[i]; return `row ${r[0]} · word ${bin(r[1])} · ${KIND[kindOf(r)][0]}<br>vector ${vecS(r[3])}` + (isRoot(r) ? `<br>root ${listS(r[4])}, height ${r[5]}` : ''); }
+function drawSel(){ const r = R[SEL], k = kindOf(r), oct = r[7].map((f, j) => `plane ${f}, mask ${hex(r[8][j])} (${j ? 'not flipped' : 'flipped'})`).join('; ');
+  $('selcard').innerHTML = `<h4 style="margin:0 0 6px">Selected: row ${r[0]} of appendix B</h4><div class="tbl" style="margin:0"><table><tbody>
+<tr><th>word (Bn8), axes 0 … 7</th><td class="n">${bin(r[1])} &nbsp;(weight ${pop(r[1])})</td></tr>
+<tr><th>vector of E₈</th><td class="n">${vecS(r[3])} &nbsp;— ${KIND[k][0]}</td></tr>
+<tr><th>root, simple-root coordinates</th><td class="n">${isRoot(r) ? listS(r[4]) + ' &nbsp;height ' + r[5] + (r[4].every(x => x >= 0) ? ', positive' : ', negative') : 'none (not a root)'}</td></tr>
+<tr><th>octonions (plane of eq. (16), sign mask)</th><td>${oct || 'none'}</td></tr>
+<tr><th>named Hamming, named Idempot</th><td>${has(r, HAM) ? 'yes' : 'no'}, ${has(r, IDE) ? 'yes' : 'no'}</td></tr>
+</tbody></table></div>`; }
+
+// ---- 1 · the code (E8Names: thesisFano, rows; the browser's rowSpan, kernel, syndrome, cosets)
+const pointWord = t => t.reduce((s, p) => s + (1 << p), 0);
+const puncture0 = w => { let x = 0; for (let p = 0; p < 7; p++) if ((w >> (6 - p)) & 1) x |= 1 << p; return x; };
+const rowSpan = L => L.map(pointWord).reduce((S, r) => [...new Set([...S, ...S.map(s => s ^ r)])], [0]);
+const TCODE = rowSpan(D.thesisFano), TSET = new Set(TCODE);
+const KER = [...Array(128).keys()].filter(x => D.thesisFano.every(t => pop(x & pointWord(t)) % 2 === 0));
+const KB = []; KER.forEach(k => { const span = rowSpan(KB.map(b => [...Array(7).keys()].filter(p => (b >> p) & 1))); if (k && !span.includes(k)) KB.push(k); });
+const COL = [...Array(7).keys()].map(q => KB.map(b => (b >> q) & 1).reduce((s, x, j) => s | (x << j), 0));
+const syn = w => { const x = puncture0(w); return KB.map(b => pop(x & b) % 2).reduce((s, x2, j) => s | (x2 << j), 0); };
+const codeWords = which => R.map((r, i) => [i, r]).filter(([i, r]) => has(r, which === 'Hamming' ? HAM : IDE));
+const HW = codeWords('Hamming').map(([i, r]) => r[1]), HSET = new Set(HW);
+function fanoLayout(L){ const STD = [[0, 3, 1], [1, 4, 2], [2, 5, 0], [0, 6, 4], [1, 6, 5], [2, 6, 3], [3, 4, 5]];
+  const key = t => t.slice().sort((a, b) => a - b).join(','), LS = new Set(L.map(key)), p = [], used = Array(7).fill(false);
+  const ok = () => STD.every(t => t.some(s => p[s] === undefined) || LS.has(key(t.map(s => p[s]))));
+  const go = s => { if (s === 7) return true; for (let q = 0; q < 7; q++) if (!used[q]){ used[q] = true; p[s] = q; if (ok() && go(s + 1)) return true; used[q] = false; p[s] = undefined; } return false; };
+  go(0); return {p, STD}; }
+const STDPOS = [[0, 1], [-0.866, -0.5], [0.866, -0.5], [-0.433, 0.25], [0, -0.5], [0.433, 0.25], [0, 0]];
+function drawFano(el, L, lab, on){ const {p, STD} = fanoLayout(L), F2 = frame(360, 330, -1.15, 1.15, -0.75, 1.2, 10); let s = '';
+  STD.forEach((t, k) => { const col = C(k % 6 + 1);
+    const tipL = 'line {' + t.map(x => lab(p[x])).sort().join(', ') + '}';
+    if (k === 6) s += `<circle cx="${F2.X(0)}" cy="${F2.Y(0)}" r="${(F2.X(0.5) - F2.X(0)).toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.2" data-tip="${esc(tipL)}"/>`;
+    else { const a = STDPOS[t[0]], b = STDPOS[t[2]]; s += `<line x1="${F2.X(a[0])}" y1="${F2.Y(a[1])}" x2="${F2.X(b[0])}" y2="${F2.Y(b[1])}" stroke="${col}" stroke-width="2.2" data-tip="${esc(tipL)}"/>`; } });
+  STDPOS.forEach((xy, sidx) => { const q = p[sidx], f = on && on.has(q);
+    s += `<circle cx="${F2.X(xy[0])}" cy="${F2.Y(xy[1])}" r="13" fill="${f ? 'var(--ink)' : 'var(--panel)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${F2.X(xy[0])}" y="${F2.Y(xy[1]) + 4}" text-anchor="middle" style="fill:${f ? 'var(--bg)' : 'var(--ink)'};font-size:12px;font-weight:600">${esc(lab(q))}</text>`; });
+  el.innerHTML = `<svg class="pic" viewBox="0 0 360 330">${s}</svg>`; }
+function fanoRead(x){ const w = pop(x), lines = D.thesisFano.map(pointWord);
+  if (w === 0) return 'no point'; if (w === 7) return 'every point';
+  if (w === 3 && lines.includes(x)) return 'a line'; if (w === 4 && lines.includes(127 ^ x)) return 'the complement of a line';
+  return w + ' points, not a line nor the complement of one'; }
+function drawCode(){ const list = codeWords(CW), other = new Set(codeWords(CW === 'Hamming' ? 'Idempot' : 'Hamming').map(([i, r]) => r[1]));
+  $('h4a').textContent = 'The sixteen words of the rows named ' + CW;
+  $('t4').innerHTML = '<div class="tbl"><table><thead><tr><th>row</th><th>axes 0 … 7</th><th>weight</th><th>on the Fano plane</th><th>height</th><th>also ' + (CW === 'Hamming' ? 'Idempot' : 'Hamming') + '</th></tr></thead><tbody>'
+    + list.map(([i, r]) => `<tr data-row="${i}" style="cursor:pointer${i === SEL ? ';background:var(--soft)' : ''}"><td class="n">${r[0]}</td><td class="n"><span style="background:var(--soft);padding:0 2px">${bin(r[1])[0]}</span>${bin(r[1]).slice(1)}</td><td class="n">${pop(r[1])}</td><td>${fanoRead(puncture0(r[1]))}</td><td class="n">${r[5]}</td><td>${other.has(r[1]) ? 'yes' : ''}</td></tr>`).join('') + '</tbody></table></div>';
+  const x = puncture0(R[SEL][1]), on = new Set([...Array(7).keys()].filter(p => (x >> p) & 1));
+  drawFano($('c4'), D.thesisFano, q => String(q), on);
+  $('st4').innerHTML = stat(bin(R[SEL][1]), 'the selected word') + stat(fanoRead(x), 'its last seven digits (browser)') + stat(TSET.has(x) ? 'yes' : 'no', 'in the row span of thesisFano (browser)')
+    + stat(HSET.has(R[SEL][1]) ? 'yes' : 'no', 'among the rows named Hamming');
+  document.querySelectorAll('[data-cw]').forEach(b => b.classList.toggle('on', b.dataset.cw === CW));
+}
+document.querySelectorAll('[data-cw]').forEach(b => b.addEventListener('click', () => { CW = b.dataset.cw; drawCode(); }));
+function drawDecoder(){
+  $('dec').innerHTML = [...Array(8).keys()].map(a => { const on = (DEC >> (7 - a)) & 1; return `<button class="btn${on ? ' on' : ''}" data-ax="${a}" title="axis ${a}">axis ${a}: ${on}</button>`; }).join('');
+  const ds = HW.map(c => pop(DEC ^ c)), m = Math.min(...ds), near = HW.filter((c, j) => ds[j] === m), s = syn(DEC), par = pop(DEC) % 2;
+  bars($('c5'), {w: 560, h: 230, b: 54, y: {max: 8, label: 'digits changed', ticks: [0, 2, 4, 6, 8]}, cats: codeWords('Hamming').map(([i, r], j) => ({label: String(r[0]) + '\n' + bin(r[1]).slice(0, 4) + '…', bars: [{v: ds[j], text: String(ds[j]), color: ds[j] === m ? C(2) : C(1), tip: 'row ' + r[0] + ', word ' + bin(r[1]) + ': ' + ds[j] + ' digits differ'}]}))});
+  let verdict;
+  if (m === 0) verdict = 'a word of the code';
+  else if (m === 1) { const a = 7 - Math.log2(DEC ^ near[0]); verdict = `one digit from exactly one word of the code: corrected to <span class="mono">${bin(near[0])}</span>, the digit of the axis ${a}`; }
+  else verdict = `${m} digits from ${near.length} words of the code: seen, not corrected`;
+  const pos = par ? (s === 0 ? 'the axis 0 (the parity digit)' : 'the axis ' + (COL.indexOf(s) + 1) + ' (the point ' + COL.indexOf(s) + ')') : null;
+  const ri = BYBITS[DEC], rr = R[ri];
+  $('decout').innerHTML = `<h4 style="margin:0 0 6px">The word <span class="mono">${bin(DEC)}</span></h4>
+<p>${verdict}.</p>
+<p>Syndrome against the three checks (a basis of the incidence kernel of <code>thesisFano</code>, on the last seven digits): <span class="mono">${bin(s, 3)}</span>; parity of all eight: <span class="mono">${par}</span>.
+${par ? 'Odd parity: one digit changed, at ' + pos + '.' : s ? 'Even parity and a nonzero syndrome: two digits changed (or more).' : 'Even parity and zero syndrome: a word of the code (or four digits changed).'}</p>
+<p>As a row of appendix B it is row <span class="lnk" data-row="${ri}">${rr[0]}</span>: ${KIND[kindOf(rr)][0]}${isHalf(rr) ? ', whose sign word it is' : ''}${HSET.has(DEC) ? ', named Hamming' : ''}.</p>
+<p class="note">Decoding by nearest word and the syndrome are computed in the browser, a picture of the definitions; ym_gap's Lean states the code (<code>hamming_code</code>) and the incidence kernel (<code>thesisKernel</code>).</p>`;
+  const halfs = R.map((r, i) => [i, r]).filter(([i, r]) => isHalf(r)), cos = [...Array(8).keys()].map(t => halfs.filter(([i, r]) => syn(r[1]) === t));
+  bars($('c6'), {w: 900, h: 230, b: 54, y: {max: 20, label: 'half-integer roots'}, cats: cos.map((cs, t) => ({label: (t ? 'point ' + COL.indexOf(t) : 'the code') + '\nsyndrome ' + bin(t, 3), bars: [{v: cs.length, text: String(cs.length), color: t === syn(R[SEL][1]) && isHalf(R[SEL]) ? C(2) : C(1), tip: (t ? 'the coset of the point ' + COL.indexOf(t) + ': rows ' : 'the code: rows ') + cs.map(([i, r]) => r[0]).join(', ')}]}))});
+}
+document.addEventListener('click', ev => { const el = ev.target.closest && ev.target.closest('[data-ax]'); if (el){ DEC ^= 1 << (7 - +el.dataset.ax); drawDecoder(); } });
+$('dsel').addEventListener('click', () => { DEC = R[SEL][1]; drawDecoder(); });
+let SEED = 7; const rnd = n => { SEED = (SEED * 1103515245 + 12345) % 2147483648; return SEED % n; };
+$('dflip').addEventListener('click', () => { DEC ^= 1 << rnd(8); drawDecoder(); });
+$('dflip2').addEventListener('click', () => { const a = rnd(8); let b = rnd(7); if (b >= a) b++; DEC ^= (1 << a) | (1 << b); drawDecoder(); });
+function perms(n){ const out = [], p = [], u = Array(n).fill(false); (function go(k){ if (k === n){ out.push(p.slice()); return; } for (let q = 0; q < n; q++) if (!u[q]){ u[q] = true; p[k] = q; go(k + 1); u[q] = false; } })(0); return out; }
+function drawStatic(){
+  const PH = HW.map(puncture0), relabel7 = (s, x) => { let y = 0; for (let p = 0; p < 7; p++) if ((x >> p) & 1) y |= 1 << s[p]; return y; };
+  const all = perms(7), good = all.filter(s => { const im = new Set(PH.map(x => relabel7(s, x))); return im.size === 16 && [...im].every(y => TSET.has(y)); });
+  const wts = [0, 3, 4, 7].map(k => TCODE.filter(x => pop(x) === k).length);
+  $('perm168').innerHTML = `<h4 style="margin:0 0 6px">The thesis's numbers, recounted in the browser</h4><div class="stats">${stat(good.length + ' of ' + all.length, 'orderings of the 7 points carrying the code to the thesis\'s')}
+${stat(good.some(s => s.every((q, p) => q === p)) ? 'yes' : 'no', 'the identity among them')}${stat('1 + ' + wts[1] + 'z³ + ' + wts[2] + 'z⁴ + z⁷', 'weights of the row span')}${stat('1 + ' + (KER.length - 1) + 'z⁴', 'weights of the kernel')}</div>
+<p class="note">ym_gap's statements are <code>codeLabellings_length</code>, <code>thesisCode_weights</code> and <code>thesisKernel</code> (the card below); these counts are the browser's, from the same definitions: pictures, not receipts.</p>`;
+  const swap = [0, 1, 2, 4, 3, 5, 6, 7], sword = s => s.reduce((t, i) => t + (1 << (7 - i)), 0), relabel = w => [...Array(8).keys()].reduce((t, i) => t + (((w >> (7 - i)) & 1) << (7 - swap[i])), 0);
+  const sups = [[], ...D.supports, [0, 1, 2, 3, 4, 5, 6, 7]];
+  $('t7').innerHTML = '<div class="tbl"><table><thead><tr><th>support (axes)</th><th>word</th><th>axes 3, 4 exchanged</th><th>row named Hamming</th></tr></thead><tbody>'
+    + sups.map(s => { const w = sword(s), u = relabel(w), i = BYBITS[u]; return `<tr data-row="${i}" style="cursor:pointer"><td class="n">{${s.join(', ')}}</td><td class="n">${bin(w)}</td><td class="n">${bin(u)}</td><td class="n">${HSET.has(u) ? R[i][0] : '—'}</td></tr>`; }).join('') + '</tbody></table></div>';
+}
+
+// ---- 2 · the Fano planes and the octonions (E8Names: fanoTable, the fpi and mask columns of rows)
+const SLOTS = []; R.forEach((r, i) => r[7].forEach((f, j) => SLOTS.push({i, f, m: r[8][j], flip: j})));
+function drawFanoPlanes(){ const L = D.fano[FK - 1]; $('fkv').textContent = FK; $('fk').value = FK;
+  const special = {1: ['the thesis\'s', 'thesisFano_eq'], 7: ['ProjectedAreas.supports through the axis 0', 'fanoTable_seven'], 11: ['the octonion of eq. (15) and Fig. 13, PlaquetteCell\'s', 'fanoTable_eleven, paperFano_eq']};
+  $('h8').textContent = 'Plane ' + FK + ' of eq. (16)' + (special[FK] ? ': ' + special[FK][0] : '');
+  const mine = SLOTS.filter(s => s.i === SEL && s.f === FK);
+  drawFano($('c8'), L, q => String(q + 1), new Set());
+  $('n8').innerHTML = 'Lines: ' + L.map(t => '{' + t.map(q => q + 1).join(', ') + '}').join(' ') + (special[FK] ? '<br>' + esc(special[FK][0]) + ' (' + esc(special[FK][1]) + ').' : '') + (mine.length ? '<br>The selected root has an octonion on this plane.' : '');
+  const here = SLOTS.filter(s => s.f === FK).sort((a, b) => a.m - b.m);
+  $('t8').innerHTML = '<div class="tbl"><table><thead><tr><th>row</th><th>word</th><th>flip</th><th>mask</th><th>kind</th></tr></thead><tbody>' + here.map(s => `<tr data-row="${s.i}" style="cursor:pointer${s.i === SEL ? ';background:var(--soft)' : ''}"><td class="n">${R[s.i][0]}</td><td class="n">${bin(R[s.i][1])}</td><td>${s.flip ? 'not flipped' : 'flipped'}</td><td class="n">${hex(s.m)}</td><td>${KIND[kindOf(R[s.i])][0]}</td></tr>`).join('') + '</tbody></table></div>';
+  const cw = 32, ch = 15, W = 60 + 16 * cw, H = 24 + 30 * ch; let g = '';
+  for (let k = 1; k <= 30; k++){ const row = SLOTS.filter(s => s.f === k).sort((a, b) => a.m - b.m);
+    g += `<text x="52" y="${24 + (k - 1) * ch + 11}" text-anchor="end" style="${k === FK ? 'fill:var(--ink);font-weight:650' : ''}">${k}</text>`;
+    row.forEach((s, j) => { const sel = s.i === SEL; g += `<rect x="${60 + j * cw + 1}" y="${24 + (k - 1) * ch + 1}" width="${cw - 2}" height="${ch - 2}" rx="2" fill="${s.flip ? C(6) : C(4)}" fill-opacity="${k === FK || sel ? 1 : 0.55}" stroke="${sel ? 'var(--ink)' : 'none'}" stroke-width="2" data-row="${s.i}" data-tip="${esc('plane ' + k + ', mask ' + hex(s.m) + ', ' + (s.flip ? 'not flipped' : 'flipped') + '<br>' + rowTip(s.i))}" style="cursor:pointer"/>`; }); }
+  g += `<text x="${60 + 8 * cw}" y="14" text-anchor="middle">the sixteen sign masks of each plane, in increasing order</text>`;
+  $('c9').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  document.querySelectorAll('[data-fk]').forEach(b => b.classList.toggle('on', +b.dataset.fk === FK));
+}
+$('fk').addEventListener('input', () => { FK = +$('fk').value; drawFanoPlanes(); });
+document.querySelectorAll('[data-fk]').forEach(b => b.addEventListener('click', () => { FK = +b.dataset.fk; drawFanoPlanes(); }));
+
+// ---- 3 · the Golay code: GolayCode's definitions (squareSet, biplaneIncidence, X, parity, encode), GolayQR's (qrSet, qrShift,
+// extendFun, sigma, phiFun, basisK) and GolayOctads' msgOfNat, applied in the browser
+const GD = D.golay, SQ11 = new Set(GD.squares), QR23 = new Set(GD.qr);
+const gmod = (a, n) => ((a % n) + n) % n;
+const bip = (i, j) => SQ11.has(gmod(j - i, 11)) ? 1 : 0;
+const GX = [...Array(12).keys()].map(i => [...Array(12).keys()].map(j => i === 0 ? (j === 0 ? 0 : 1) : (j === 0 ? 1 : (1 + bip(i - 1, j - 1)) % 2)));
+const gEncode = m => { const w = m.slice(0, 12); for (let j = 0; j < 12; j++){ let s = 0; for (let i = 0; i < 12; i++) s += m[i] * GX[i][j]; w.push(s % 2); } return w; };
+const msgOfNat = n => [...Array(12).keys()].map(i => Math.floor(n / Math.pow(2, i)) % 2);
+const wsum = w => w.reduce((s, x) => s + x, 0);
+const GWT = [...Array(4096).keys()].map(n => wsum(gEncode(msgOfNat(n))));
+const qrShift = k => [...Array(23).keys()].map(j => QR23.has(gmod(j - k, 23)) ? 1 : 0);
+const extendFun = w => [...w, wsum(w) % 2];
+const phiFun = w => { const e = extendFun(w); return GD.sigma.map(s => e[s]); };
+const sameW = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const enumOf = ws => { const c = {}; ws.forEach(w => { c[w] = (c[w] || 0) + 1; }); return c; };
+const ratS = (k, n) => { const g = gcd(k, n); return (k / g) + '/' + (n / g) + ' = ' + fmt(k / n, 3); };
+let GROW = 1, GMSG = msgOfNat(1), GK = 0;
+function drawGolayStatic(){
+  const rungs = [{n: 7, ws: TCODE.map(pop), col: C(4)}, {n: 8, ws: HW.map(pop), col: C(1)}, {n: 24, ws: GWT, col: C(2)}];
+  rungs.forEach((r, j) => { const N = r.ws.length, k = Math.round(Math.log2(N)), d = Math.min(...r.ws.filter(w => w > 0)), en = enumOf(r.ws);
+    $('gl' + j + 'n').textContent = r.n; $('gl' + j + 'k').textContent = N + ' = 2^' + k; $('gl' + j + 'd').textContent = d;
+    $('gl' + j + 'r').textContent = ratS(k, r.n); $('gl' + j + 'e').textContent = Math.floor((d - 1) / 2);
+    $('gl' + j + 'w').textContent = Object.keys(en).map(Number).sort((a, b) => a - b).map(w => w + ': ' + en[w]).join(', '); r.en = en; });
+  plot($('c10a'), {w: 1100, h: 300, x: {min: -0.02, max: 1.02, label: 'weight / length'}, y: {min: 0.7, max: 5000, log: true, label: 'words of that weight'},
+    series: rungs.map(r => ({pts: Object.keys(r.en).map(Number).map(w => [w / r.n, r.en[w], 'length ' + r.n + ', weight ' + w + ': ' + r.en[w] + ' words']), color: r.col, line: true, r: 4}))});
+  const en = rungs[2].en, ks = [...new Set([...Object.keys(en), ...Object.keys(GD.receipt.dist)].map(Number))].sort((a, b) => a - b);
+  const lab = v => v === undefined || v === null ? 'none' : String(v);
+  bars($('c10c'), {w: 560, h: 270, y: {log: true, min: 0.7, max: 5000, label: 'words'}, cats: ks.map(w => ({label: 'weight ' + w, bars: [
+    {v: GD.receipt.dist[w] ?? null, text: lab(GD.receipt.dist[w]), color: C(1), tip: 'weights.out: ' + lab(GD.receipt.dist[w])}, {v: en[w] ?? null, text: lab(en[w]), color: C(3), tip: 'browser: ' + lab(en[w])}]}))});
+  const chunkB = [...Array(16).keys()].map(c => { let s = 0; for (let n = 256 * c; n < 256 * c + 256; n++) if (GWT[n] === 8) s++; return s; });
+  bars($('c10d'), {w: 560, h: 270, b: 40, y: {max: 140, label: 'words of weight 8', ticks: [0, 40, 80, 120]}, cats: chunkB.map((v, c) => ({label: String(c), bars: [
+    {v: GD.chunks[c], color: C(2), text: '', tip: 'chunk' + c + ' (stated in GolayOctads.lean): ' + GD.chunks[c]}, {v, color: C(3), text: '', tip: 'browser: ' + v}]}))});
+  const agree = chunkB.every((v, c) => v === GD.chunks[c]), sumL = GD.chunks.reduce((a, b) => a + b, 0);
+  $('st10c').innerHTML = stat(GD.w8, 'words of weight 8 (stated: weight8Words_card)') + stat(GD.octads, 'octads (stated: octads_card)') + stat(GD.total + ' = ' + sumL, 'count_total, and the sum of the sixteen stated chunks')
+    + stat(agree ? 'all 16 agree' : 'they differ', 'chunks: the statements and the browser') + stat(GD.minWeight, 'minimum nonzero weight (stated: minWeight_eq_eight)')
+    + stat(Math.min(...GWT.filter((w, n) => n > 0)) + ' and ' + GD.receipt.minWeight, 'the same, the browser and weights.out') + stat('759 = 3·11·23', 'arithmetic');
+  const sys = [...Array(23).keys()].filter(k => { const w = phiFun(qrShift(k)); return sameW(gEncode(w.slice(0, 12)), w); }).length;
+  const bas = GD.basisK.filter((K, i) => { const s = [...Array(23)].map(() => 0); K.forEach(k => qrShift(k).forEach((x, j) => { s[j] = (s[j] + x) % 2; }));
+    const e = [...Array(12)].map((_, j) => j === i ? 1 : 0); return sameW(phiFun(s), gEncode(e)); }).length;
+  const sq23 = new Set([...Array(22).keys()].map(x => (x + 1) * (x + 1) % 23)), sqOk = sq23.size === QR23.size && [...sq23].every(x => QR23.has(x));
+  GD.checks = {sys, bas, sqOk};
+}
+function drawGolayX(){ const r0 = GROW, cs = 26, ox = 30, oy = 22, W = ox + 12 * cs + 10, H = oy + 12 * cs + 44; let s = '';
+  for (let j = 0; j < 12; j++) s += `<text x="${ox + j * cs + cs / 2}" y="${oy - 7}" text-anchor="middle">${j}</text>`;
+  GX.forEach((row, i) => { s += `<text x="${ox - 8}" y="${oy + i * cs + cs / 2 + 4}" text-anchor="end">${i}</text>`;
+    row.forEach((v, j) => { const edge = i === 0 || j === 0;
+      s += `<rect x="${ox + j * cs + 1}" y="${oy + i * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="3" fill="${v ? (edge ? C(5) : C(1)) : 'var(--soft)'}" stroke="${i === r0 ? 'var(--ink)' : 'none'}" stroke-width="1.6" data-tip="X ${i} ${j} = ${v}${i && j ? '; biplaneIncidence ' + (i - 1) + ' ' + (j - 1) + ' = ' + bip(i - 1, j - 1) : ''}"/>`; }); });
+  if (r0 > 0) { const blk = [...Array(11).keys()].filter(j => bip(r0 - 1, j)); blk.forEach(j => { s += `<circle cx="${ox + (j + 1) * cs + cs / 2}" cy="${oy + 12 * cs + 12}" r="5" fill="${C(2)}"/>`; });
+    s += `<text x="${ox}" y="${oy + 12 * cs + 34}">block ${r0 - 1} of the biplane: {${blk.join(', ')}} = squareSet + ${r0 - 1} (mod 11); in row ${r0} these are the zeros after the leading 1</text>`; }
+  else s += `<text x="${ox}" y="${oy + 12 * cs + 34}">row 0: a zero and eleven ones</text>`;
+  $('c10b').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  $('gxv').textContent = r0;
+  const rw = GX.map(wsum), blocks = [...Array(11).keys()].map(i => new Set([...Array(11).keys()].filter(j => bip(i, j))));
+  const meet = new Set(); for (let a = 0; a < 11; a++) for (let b = a + 1; b < 11; b++) meet.add([...blocks[a]].filter(x => blocks[b].has(x)).length);
+  const per = [...Array(11).keys()].map(p => blocks.filter(B => B.has(p)).length), sq11 = new Set([...Array(10).keys()].map(x => (x + 1) * (x + 1) % 11));
+  $('st10b').innerHTML = stat('{' + GD.squares.join(', ') + '}', 'squareSet, read from GolayCode.lean') + stat(sq11.size === SQ11.size && [...sq11].every(x => SQ11.has(x)) ? 'yes' : 'no', 'the nonzero squares mod 11 (browser)')
+    + stat([...meet].join(', '), 'points shared by two blocks (browser): a biplane') + stat([...new Set(per)].join(', '), 'blocks through each point (browser)')
+    + stat(rw.join(' '), 'row weights of X (browser)') + stat(GD.receipt.rowWeights.join(' ') || '—', 'row weights in weights.out');
+}
+function drawGolayMsg(){ const w = gEncode(GMSG), wt = wsum(w);
+  $('gm').innerHTML = GMSG.map((b, i) => `<button class="btn${b ? ' on' : ''}" data-gm="${i}">m${i}: ${b}</button>`).join('');
+  const n = GMSG.reduce((s, b, i) => s + b * Math.pow(2, i), 0);
+  $('gmo').innerHTML = `<p class="mono" style="font-size:15px;margin:0 0 6px">${w.slice(0, 12).join('')} <span style="color:var(--muted)">|</span> ${w.slice(12).join('')}</p>
+<p style="margin:0">The message (left) and its parities (right), computed in the browser from <code>encode</code>: a word of weight <b>${wt}</b>. It is message number ${n} of <code>msgOfNat</code>, in chunk ${Math.floor(n / 256)}.
+${wt === 8 ? 'Its support is an octad.' : wt === 0 ? 'The zero word.' : ''} Over all 4095 nonzero messages the browser finds the least weight ${Math.min(...GWT.filter((x, k) => k > 0))}.</p>`;
+}
+function drawGolayQR(){ const k = GK, e = extendFun(qrShift(k)), w = phiFun(qrShift(k)), W = 1100, H = 190, x0 = 26, dx = (W - 52) / 23, yt = 42, yb = 150; let s = '';
+  GD.sigma.forEach((sg, kk) => { s += `<line x1="${x0 + sg * dx}" y1="${yt}" x2="${x0 + kk * dx}" y2="${yb}" stroke="${e[sg] ? C(2) : 'var(--line)'}" stroke-width="${e[sg] ? 1.8 : 1}"/>`; });
+  for (let j = 0; j < 24; j++){ s += `<circle cx="${x0 + j * dx}" cy="${yt}" r="7" fill="${e[j] ? C(2) : 'var(--panel)'}" stroke="${j === 23 ? C(5) : C(2)}" stroke-width="1.4" data-tip="letter ${j}${j === 23 ? ' (the parity digit)' : ''} of the extended shift ${k}: ${e[j]}"/><text x="${x0 + j * dx}" y="${yt - 12}" text-anchor="middle">${j}</text>`;
+    s += `<circle cx="${x0 + j * dx}" cy="${yb}" r="7" fill="${w[j] ? C(1) : 'var(--panel)'}" stroke="${C(1)}" stroke-width="1.4" data-tip="coordinate ${j} = letter sigma ${j} = ${GD.sigma[j]}: ${w[j]}${j < 12 ? ' (message)' : ' (parity)'}"/><text x="${x0 + j * dx}" y="${yb + 22}" text-anchor="middle">${j}</text>`; }
+  s += `<text x="${x0 + 11.5 * dx}" y="${H - 2}" text-anchor="middle">← message | parity →</text><line x1="${x0 + 11.5 * dx}" y1="${yb - 12}" x2="${x0 + 11.5 * dx}" y2="${yb + 12}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+  $('c10e').innerHTML = `<svg class="pic" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  $('gqv').textContent = k;
+  const ok = sameW(gEncode(w.slice(0, 12)), w), c = GD.checks;
+  $('st10e').innerHTML = stat('{' + GD.qr.join(', ') + '}', 'qrSet, read from GolayQR.lean') + stat(c.sqOk ? 'yes' : 'no', 'the nonzero squares mod 23 (browser)')
+    + stat(wsum(w), 'weight of the relabelled shift ' + k + ' (browser)') + stat(ok ? 'yes' : 'no', 'it is encode of its first twelve letters (browser)')
+    + stat(c.sys + ' of 23', 'shifts that are Golay words (as shift_mem states; browser)') + stat(c.bas + ' of 12', 'generators that are sums of shifts (as basis_eq states; browser)');
+}
+$('gx').addEventListener('input', () => { GROW = +$('gx').value; drawGolayX(); });
+$('gq').addEventListener('input', () => { GK = +$('gq').value; drawGolayQR(); });
+$('gm').addEventListener('click', ev => { const b = ev.target.closest('[data-gm]'); if (!b) return; GMSG[+b.dataset.gm] ^= 1; drawGolayMsg(); });
+$('gmr').addEventListener('click', () => { GMSG = msgOfNat(1 + Math.floor(Math.random() * 4095)); drawGolayMsg(); });
+$('gm0').addEventListener('click', () => { GMSG = msgOfNat(1); drawGolayMsg(); });
+$('gmz').addEventListener('click', () => { GMSG = msgOfNat(0); drawGolayMsg(); });
+function drawGolay(){ drawGolayStatic(); drawGolayX(); drawGolayMsg(); drawGolayQR(); }
+function drawAll(){ drawSel(); drawCode(); drawDecoder(); drawFanoPlanes(); }
+DEC = R[SEL][1] ^ 4; drawStatic(); drawAll(); drawGolay();
+
+</script>
+</body>
+</html>
