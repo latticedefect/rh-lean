@@ -89,6 +89,67 @@ Tom: "isn't there more pairs from the golay code", "and hamming".
 - The reflection is the parity of the rank throughout.
 - All these pairs share `a₂` only: they are pairs through the prime 2.
 
+## The codes in the Lean, and the codes at the other golden levels (`scratch/golden_codes.py`, `.out`)
+
+Tom: "find the codes at the other golden levels in lmfdb", "did you not see in the lean we have hamming codes and golay
+please go and find in rh and ymgap".
+
+### Already in Lean
+
+**rh-lean:**
+- **`Vendor/Whole/Nov18/TwoSheets.lean`** (sealed whole):
+  - the QR code mod 23 has Golay's enumerator, and the swap maps it into itself (`golay_enumerator`, `golay_swap`);
+  - the QR code mod 7, relabelled, is the cube code (`qr7_eq_cube`, `hamming_swap`);
+  - the odd sheet is even iff n/8 is odd (`sheetB_even_iff_rung_negative`);
+  - `golay_theta_eq_leech` and `riemannHypothesis_iff_golayLock`.
+- **`Vendor/Whole/Nov18/CodeHodge.lean`** (sealed whole): RM(1, m) as the cube characters.
+- **`Vendor/Whole/Nov07/MonsterFlip.lean`** (sealed whole):
+  - p = 23, "the Leech prime": three supersingular j's in 𝔽₂₃ and the 2-isogeny table (`fibrePoly_phiTwo_ssJ23`),
+    with the golden identity `brandt23_golden` (B² + B − 1 = 𝟙mᵀ) and `brandt23_eigen_golden`;
+  - p = 167: the golden flip-odd plane (`golden_flipOdd167`);
+  - the primes ≡ −1 mod 24 below 168 are 23, 47, 71, 167 (`primes_minusOne_mod24`; 167 is not a Monster prime).
+- **Thesis intake** `intake/raw/thesis_rh/lean_clean/.../BS81/CodingTheory/`: Golay uniqueness, S(5, 8, 24), the Leech
+  construction.
+
+**new-physics `ym_gap`** (another repository, read only):
+- `YMGap/GolayCode.lean`: [24, 12, 8].
+- `GolayOctads.lean`: 759 octads.
+- **`GolayQR.lean`**: the extended QR code mod 23 is the Golay code (`golay_eq_extendedQR`).
+- `E8Names.lean`: Hamming [8, 4, 4] and [7, 4, 3] with the Fano plane, and 168 labellings.
+- `CoarseFano.lean`: the coarse plaquette is the Fano plane and its code is Hamming.
+- `Level23.lean`: ported from MonsterFlip; the golden walk contracts by (φ/3)², with a holonomy.
+- `Level167Curves.lean`: the 15 supersingular curves; the flip is Frobenius.
+- **`GoldenCurve.lean` / `GoldenJacobian.lean`**: the golden plane at 167 is the Frobenius of the LMFDB genus-2 curve
+  27889.a.27889.1, of conductor 167².
+- `ClassHolonomy.lean`: the holonomy model on the lattice classes.
+
+### Quick test: LMFDB at the other golden levels
+
+LMFDB's `g2c_curves` has, at most golden levels, a genus-2 curve with real multiplication and conductor p² (the Jacobian
+of the golden form, as 27889.a.27889.1 is at 167): 529.a.529.1 (23), 961.a.961.1 (31), 4489.c (67), 11449.a (107),
+27889.a (167), 36481.a (191), 44521.a (211), 97969.a (313), 146689.a (383), 212521.a (461), 249001.a (499),
+458329.a (677). None is listed at 199 or 251.
+
+The surface's analytic rank is 0 at 23's reflection and 2 at the reflected levels.
+
+LMFDB has no codes. Its lattice genera stop at determinant 1000, so the rank-4 genera of determinant p² are there only
+up to 31. At 23 and 31, the 2-neighbour polynomials of the even genus have as roots the products λᵢλⱼ of the Brandt
+eigenvalues (class number 6):
+- at 23: (x − 9)(x + 1)(x² − 3x + 1)(x² + 3x − 9);
+- at 31, the same with x² − x − 1.
+
+### Quick test: the codes at the golden levels, built as GolayQR builds Golay
+
+- **Golay's family.** A doubly-even self-dual extended QR code, invariant under the swap x ↦ −1/x, exists at the golden
+  levels p ≡ 7 mod 8: 23 [24, 12], 31 [32, 16], 167 [168, 84], 191 [192, 96], 199 [200, 100] and 383 [384, 192].
+- **313** (p ≡ 1 mod 8) has [314, 157], swap-invariant but not self-dual.
+- **No binary code.** The other golden levels have none: 2 is not a square mod 67, 107, 211, 251, 461, 499 or 677.
+- **The odd sheet.** By TwoSheets' rule (even iff n/8 odd, i.e. p ≡ 7 mod 16), the odd sheet is even, the Leech-type swap,
+  at 23, 167 and 199. It is odd at 31, 191 and 383.
+- **Where the Leech-type swap sits.** 23 and 199 have 23's reflection (rank 0). 167 is reflected and is ≡ −1 mod 24 like
+  23 (`primes_minusOne_mod24`).
+- **Not computed.** The minimum distances at 167 and up.
+
 ## Where this meets the zeta function in the record (Lean)
 
 - **Every prime at once.** `RH.BrandtSeries` (intake, `plans_2026-11-16/thesis_holonomy/`) builds the series
