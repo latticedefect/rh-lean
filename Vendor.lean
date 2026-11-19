@@ -3264,6 +3264,7 @@ import Vendor.Whole.Nov18.Reflection
 import Vendor.Whole.Nov18.SheetIdentity
 import Vendor.Whole.Nov18.TwoSheets
 import Vendor.Whole.Nov19.CoinDoor
+import Vendor.Whole.Nov19.HeatStep
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite

@@ -29753,3 +29753,7 @@ transfers:
     node: whole:Vendor.Whole.Nov19.CoinDoor
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.CoinDoor by lake build Vendor.Whole.Nov19.CoinDoor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/heat_step/HeatStep.lean@cb334ec3c (whole file)"
+    node: whole:Vendor.Whole.Nov19.HeatStep
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.HeatStep by lake build Vendor.Whole.Nov19.HeatStep, hashed in statements.lock; no statement file per theorem"
