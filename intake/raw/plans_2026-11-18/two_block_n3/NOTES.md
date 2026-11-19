@@ -87,6 +87,27 @@ Today's split does not use the hypothesis `PFLevel n` of `widen_core_ge_three`; 
   ratio (`1.0·10⁻⁴`, `3.2·10⁻⁵`, `2.6·10⁻⁵`). The argument behind it split the level-`(n+1)` ground state into two pole-free
   pieces, which the separate pole constraints do not allow.
 
+
+### The step, direction by direction (`scratch/shell_spectrum.py`, output `scratch/shell_spectrum.out`; Tom: "Yes, the step")
+The same coupling with its whole top printed (`N_i = 40`, `N_s = 30`, dps 60; `shell_coupling.py` with one print added). The slack
+`1 − ρ_j²` of the eight most coupled directions:
+
+| n | j = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 9.37·10⁻³ | 0.697 | 0.870 | 0.901 | 0.916 | 0.929 | 0.941 | 0.959 |
+| 4 | 2.12·10⁻⁴ | 0.0873 | 0.800 | 0.929 | 0.948 | 0.974 | 0.986 | 0.990 |
+| 5 | 1.01·10⁻⁵ | 6.52·10⁻³ | 0.371 | 0.881 | 0.944 | 0.954 | 0.958 | 0.964 |
+
+- Each step turns one more direction tight (slack below 0.5: one direction at `n = 3`, two at 4, three at 5). The directions that are
+  already tight get tighter, by 44 and 21 (`j = 1`) and by 8 and 13 (`j = 2`) per step. So the level below, used through a
+  Cauchy–Schwarz inequality, loses room in a growing number of directions at once.
+- With three points the count of tight directions is not tied to the zeros. It matches the number of zeros below about `6n`
+  (14.1 | 21.0 | 25.0, 30.4); `zero_model`'s reach `13x − 20` does not match it.
+- `n = 6` is not run: the shell and cross blocks are floats, and the interior minimum there (`8·10⁻¹⁷`) is below their error.
+- Levinson's `Cross L L′` (`RH.LevinsonStep`) has no room by its definition: for `u = v` supported in the overlap of the two copies,
+  `weilSB u u² = weilS u · weilS u`, so the ratio 1 is attained at every `n`. The shell's overlap pairs `a = φ, e = −φ` (above) are
+  the same equality. Each of the record's three splittings is a Cauchy–Schwarz inequality whose ratio is 1 or tends to 1.
+
 ## The prime-side sum of squares at n = 2, 3 (Tom: "try the prime side sum of squares at n = 3")
 `scratch/zeta_magicW.py` (outputs `scratch/zeta_magicW_*.json`): the weighted dual certificate of `golden_four_magicW` /
 `qi_four_magicW`, with ζ's own kernel `K = k(τ) − Σ_{m≤n} 2Λ(m)m^{−1/2} cos(τ log m)`, photon `Π_{log(n+1)}`, far frequencies
