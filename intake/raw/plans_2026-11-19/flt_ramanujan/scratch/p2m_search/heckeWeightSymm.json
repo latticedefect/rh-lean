@@ -1,0 +1,27 @@
+{
+ "query": "HeckeWeightSymm",
+ "search": [
+  {
+   "theorem_id": "9f6d4198-62d6-5b38-bca2-81105191a6d0",
+   "theorem_name": "ModularCurve.heckeComponentAction_eq_nsmul_of_offDiagDivides",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude",
+   "preamble": "import Definitions.Def_ModularCurve_ComponentGroupHecke\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen ModularCurve\nnamespace ModularCurve\nvariable {\u03b9 : Type*} [Fintype \u03b9] [DecidableEq \u03b9]",
+   "formal_statement": "theorem heckeComponentAction_eq_nsmul_of_offDiagDivides {e : \u03b9 \u2192 \u2115} {B : Matrix \u03b9 \u03b9 \u2124}\n    {n : \u2124} (he : \u2200 x, 0 < e x) (hrow : HeckeRowSums B n) (hsym : HeckeWeightSymm e B)\n    (hdiv : HeckeOffDiagDivides e B) (x : componentGroup e) :\n    heckeComponentAction e B hrow hsym x = n \u2022 x := by sorry",
+   "natural_language_statement": "Let $\\iota$ be a finite index set with decidable equality, let $e:\\iota\\to\\mathbb{N}$ be a family of widths, let $B$ be an $\\iota\\times\\iota$ matrix of integers and let $n\\in\\mathbb{Z}$. Assume: $e(x)>0$ for every $x$; `HeckeRowSums B n`, i.e. $\\sum_{j}B_{ij}=n$ for every $i$; `HeckeWeightSymm e B`, i.e. $e_j B_{ij}=e_i B_{ji}$ for all $i,j$; and `HeckeOffDiagDivides e B`, i.e. $e_i \\mid B_{ij}$ whenever $i\\neq j$. Here the character lattice `characterLattice \u03b9` is the kernel of the linear map `degreeOn \u03b9` on $\\iota\\to\\mathbb{Z}$, and the component group `componentGroup e` is the quotient of the $\\mathbb{Z}$-dual of that lattice by the image of `gramMap e`, the restriction of the pairing `widthPairing e` to the character lattice regarded as a map into its dual. By the row-sum hypothesis the endomorphism `heckeDivisorAction B` preserves the character lattice, and its dual map descends, by the weighted symmetry hypothesis, to the endomorphism `heckeComponentAction e B hrow hsym` of `componentGroup e`. The assertion is that for every $x$ in `componentGroup e` this endomorphism sends $x$ to $n\\cdot x$.\n\nThis is the combinatorial form of the statement that the Eisenstein difference $T_r-(r+1)$ annihilates the component group of a Jacobian at a bad place, as in Ribet's work on level lowering and Edixhoven's account: the three hypotheses on $B$ are those satisfied by Brandt matrices. It is used in the project to compare Hecke actions on component groups attached to places and models, and in the bounds on Hecke torsion in the component group of a Shimura-curve level datum."
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "f201b4f2-e199-49e5-aab8-dd3173120b06",
+   "definition_name": "FewExperts_hedgeWeights",
+   "definition_title": "Hedge (multiplicative weights) on gain streams, rate $\\sqrt{\\ln n/T}$"
+  },
+  {
+   "definition_id": "d06f1a4b-e535-5fa0-af8f-4b4ae2b419cd",
+   "definition_name": "ModularCurve_ComponentGroupHecke",
+   "definition_title": "Hecke action on divisors, character lattice and component group"
+  }
+ ]
+}

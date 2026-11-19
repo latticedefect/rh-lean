@@ -6,3 +6,4 @@ import RamanujanFromWeil
 #print axioms RH.FLTRamanujan.ramanujan_of_aeval
 #print axioms RH.FLTRamanujan.ramanujan_of_weil
 #print axioms RH.FLTRamanujan.ramanujan_of_eichlerShimura_weil
+#print axioms RH.FLTRamanujan.exists_hom_ne_zero

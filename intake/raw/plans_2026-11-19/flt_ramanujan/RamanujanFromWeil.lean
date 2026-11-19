@@ -288,6 +288,39 @@ theorem ramanujan_of_aeval (q : ℕ) (count : ι → ι → ℕ) (mass : ι → 
 
 end Family
 
+/-- In an algebraically closed field of characteristic not `r`, a nonzero integer vector is seen by a homomorphism into
+the `r`-power roots of unity. On the proof path: FLT's toric part of `J₀(p)` is `Hom(X_Σ, κ̄ˣ)`; this is what lets a
+polynomial that kills `T_ℓ` on its `r`-power torsion kill the supersingular matrix on the lattice `X_Σ` itself. -/
+theorem exists_hom_ne_zero (K : Type*) [Field K] [IsAlgClosed K] (r : ℕ) (hr : 1 < r) (hrK : (r : K) ≠ 0)
+    {ι : Type*} (D : ι → ℤ) (hD : D ≠ 0) :
+    ∃ (n : ℕ) (φ : (ι → ℤ) →+ Additive Kˣ), r ^ n • φ = 0 ∧ φ D ≠ 0 := by
+  obtain ⟨x, hx⟩ : ∃ x, D x ≠ 0 := by
+    by_contra h; push Not at h; exact hD (funext h)
+  set n := (D x).natAbs with hn
+  have hlt : n < r ^ n := Nat.lt_pow_self hr
+  have h0 : r ^ n ≠ 0 := pow_ne_zero _ (by omega)
+  have : NeZero ((r ^ n : ℕ) : K) := ⟨by push_cast; exact pow_ne_zero _ hrK⟩
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot K (r ^ n)
+  obtain ⟨u, hu⟩ : ∃ u : Kˣ, IsPrimitiveRoot u (r ^ n) := ⟨_, hζ.isUnit_unit' h0⟩
+  let φ : (ι → ℤ) →+ Additive Kˣ :=
+    { toFun := fun D' => Additive.ofMul (u ^ (D' x))
+      map_zero' := by simp
+      map_add' := fun a b => by simp [_root_.zpow_add] }
+  refine ⟨n, φ, ?_, ?_⟩
+  · refine AddMonoidHom.ext fun D' => ?_
+    show r ^ n • φ D' = 0
+    apply Additive.toMul.injective
+    rw [toMul_nsmul, toMul_zero]
+    show (u ^ (D' x)) ^ (r ^ n) = 1
+    rw [← zpow_natCast, ← _root_.zpow_mul, mul_comm, _root_.zpow_mul, zpow_natCast, hu.pow_eq_one, _root_.one_zpow]
+  · intro h
+    have h1 : u ^ (D x) = 1 := by
+      have := congrArg Additive.toMul h; simpa [φ] using this
+    rw [hu.zpow_eq_one_iff_dvd] at h1
+    have := Int.natAbs_dvd_natAbs.mpr h1
+    rw [Int.natAbs_natCast] at this
+    exact absurd (Nat.le_of_dvd (Int.natAbs_pos.mpr hx) this) (by omega)
+
 /-- **Door: Weil's polynomial gives Ramanujan for a half-step family.** If a monic `P ∈ ℤ[X]` has every complex root of
 norm `√q` and `realPoly P q` kills the family's count matrix on the mass-zero vectors, the family satisfies
 `HalfStepFamily.Ramanujan`. On the proof path: the step from the FLT chain (Eichler–Shimura and Weil, through
