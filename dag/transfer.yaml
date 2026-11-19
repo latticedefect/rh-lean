@@ -29637,3 +29637,7 @@ transfers:
     node: whole:Vendor.Whole.Nov17.LeechLock
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.LeechLock by lake build Vendor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/hamming_hodge/TwoSheets.lean@9b95956d5 (whole file)"
+    node: whole:Vendor.Whole.Nov18.TwoSheets
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.TwoSheets by lake build Vendor, hashed in statements.lock; no statement file per theorem"
