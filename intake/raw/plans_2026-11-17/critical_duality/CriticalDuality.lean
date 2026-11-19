@@ -19,13 +19,17 @@ namespace RH.Bootstrap.CriticalDuality
 open MeasureTheory Set Filter Topology RH.Thesis RH.Hammer.WeilCohnElkies RH.Connections.NullWindow
   RH.Bootstrap.NullWire
 
-/-- **Tail domination of `W_n` at level `y`:** a frequency `T ≥ 0` and a constant `C` with
-`∫_{τ > T} ĝ² ≤ C · W_n(g)` for every level-`y` window `g` of zero pole moment. -/
+/-- **Tail domination of `W_n` at level `y`.** There are a frequency `T ≥ 0` and a constant `C` with
+`∫_{τ > T} ĝ(τ)² ≤ C · W_n(g)` for every window `g` of level `y` with pole moment zero, where `ĝ` is the cosine
+transform of `g`. On the null-window route (the door `riemannHypothesis_of_steps_or_tail`): it is the door's
+hypothesis at the critical levels. -/
 def TailDom (n y : ℝ) : Prop :=
   ∃ T C : ℝ, 0 ≤ T ∧ ∀ g : ℝ → ℝ, IsWindow y g → poleMoment g = 0 →
     ∫ τ in Ioi T, cosTransform g τ ^ 2 ≤ C * weilForm n g
 
-/-- **Approximate lifts give tail domination**, with `T = max T_S 0` and `C = π / m`. -/
+/-- **Approximate lifts give tail domination.** An approximate lift `S` of `W_n` at level `y` gives `TailDom n y`,
+with `T = max T_S 0` and `C = π/m`, where `T_S` is the lift's frequency and `m` its margin. On the null-window route
+(the door `riemannHypothesis_of_steps_or_tail`): it makes that door contain the door with approximate lifts. -/
 theorem tailDom_of_approxLift {n y : ℝ} (S : ApproxLift n y) : TailDom n y := by
   have hpi : 0 < Real.pi := Real.pi_pos
   have hm : 0 < S.m := S.hm
@@ -90,14 +94,17 @@ theorem tailDom_of_approxLift {n y : ℝ} (S : ApproxLift n y) : TailDom n y := 
   rw [div_mul_eq_mul_div, le_div_iff₀ hm]
   linarith
 
-/-- **Approximate far completions give tail domination** of `W_n` at level `y`, whenever `W_n = W_y` on level-`y`
-windows. -/
+/-- **Approximate far completions give tail domination.** For `y > 1`, an approximate far completion at level `y`
+gives `TailDom n y` whenever `W_n = W_y` on the windows of level `y`. On the null-window route (the door
+`riemannHypothesis_of_steps_or_tail`): it makes that door contain `riemannHypothesis_of_steps_or_critical`. -/
 theorem tailDom_of_approxFar {n y : ℝ} (hy : 1 < y) (C : ApproxFar y)
     (hW : ∀ g : ℝ → ℝ, IsWindow y g → weilForm n g = weilForm y g) : TailDom n y :=
   tailDom_of_approxLift (ApproxLift.ofFar hy C hW)
 
-/-- **Tail domination excludes the null vector.** No `g*` with `∫ g*² = 1` supported in the level-`y` window is an `L²`
-limit of level-`y` windows of zero pole moment whose forms `W_n` tend to `0`, if `W_n` dominates the tail at level `y`. -/
+/-- **Tail domination excludes the null vector.** For `y > 1`, if `W_n` dominates the tail at level `y`, there is no
+square-integrable `g*` with `∫ g*² = 1`, zero for `|w| > ½ log y`, that is an `L²` limit of windows of level `y` with
+pole moment zero whose forms `W_n` tend to 0. On the null-window route (the door
+`riemannHypothesis_of_steps_or_tail`). -/
 theorem no_null_of_tailDom {n y : ℝ} (hy : 1 < y) (hT : TailDom n y) {gs : ℝ → ℝ}
     (hgs : MemLp gs 2 volume) (hsupp : ∀ w, Real.log y / 2 < |w| → gs w = 0)
     (h1 : ∫ w, gs w ^ 2 = 1) {f : ℕ → ℝ → ℝ}
@@ -183,8 +190,10 @@ theorem no_null_of_tailDom {n y : ℝ} (hy : 1 < y) (hT : TailDom n y) {gs : ℝ
     linarith
   linarith
 
-/-- **One step from tail domination at its critical level.** For `n ≥ 2` with `PFLevel n`: if every critical level
-`y* ∈ [n, n + 1]` of `W_n` has tail domination, then `PFLevel (n + 1)`. -/
+/-- **One step from tail domination at the critical levels.** For `n ≥ 2` with `PFLevel n`: if `W_n` dominates the
+tail at every critical level `y*` in `[n, n + 1]`, that is at every `y*` with `PosAt n y*` and with `PosAt n y` false
+for all `y > y*`, then `PFLevel (n + 1)` holds. On the null-window route (the door
+`riemannHypothesis_of_steps_or_tail`). -/
 theorem pfLevel_succ_of_critical_tailDom {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ))
     (H : ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar ≤ (n : ℝ) + 1 → PosAt n ystar →
       (∀ y : ℝ, ystar < y → ¬ PosAt n y) → TailDom (n : ℝ) ystar) :
@@ -199,10 +208,11 @@ theorem pfLevel_succ_of_critical_tailDom {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thes
   exact no_null_of_tailDom hy (H ystar h1 h2 (h3 ystar h1 le_rfl) h4) hnull.1 hnull.2.2.1 hnull.2.2.2.1
     hf hlim hW
 
-/-- **The door with tail domination.** If for every `n ≥ 3` with `PFLevel n` either `PFLevel (n + 1)`, or `W_n`
-dominates the tail at every critical level `y* ∈ [n, n + 1]` (necessarily `y* ≥ 7/2`), then Mathlib's
-`RiemannHypothesis` holds.  `riemannHypothesis_of_steps_or_critical` is the case where the tail domination comes from
-approximate far completions (`tailDom_of_approxFar`). -/
+/-- **The door with tail domination.** If for every `n ≥ 3` with `PFLevel n` either `PFLevel (n + 1)` holds, or `W_n`
+dominates the tail at every critical level `y*` in `[n, n + 1]` with `y* ≥ 7/2`, then Mathlib's `RiemannHypothesis`
+holds. The door of the null-window route at the critical level; `riemannHypothesis_of_steps_or_critical` is its case
+where the tail domination comes from approximate far completions (`tailDom_of_approxFar`). Its open input is tail
+domination at the critical levels, which `step_iff_critical_tailDom` shows is the step itself. -/
 theorem riemannHypothesis_of_steps_or_tail
     (H : ∀ n : ℕ, 3 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →
       RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) ∨
@@ -228,9 +238,11 @@ theorem riemannHypothesis_of_steps_or_tail
 /-! ## The obstruction: at a failing step the critical level has positivity and nothing more -/
 
 /-- **At a failing step, the critical level carries positivity and no tail domination, no approximate lift and no
-approximate far completion.** For `n ≥ 2` with `PFLevel n` and a level-`(n + 1)` window of zero pole moment with
-`W_n < 0`, the critical level `y*` of `W_n` lies in `[n, n + 1)`, `PosAt n y*` holds, `PosAt n y` fails for every
-`y > y*`, and `TailDom n y*`, `ApproxLift n y*`, `ApproxFar y*` all fail. -/
+approximate far completion.** For `n ≥ 2` with `PFLevel n` and a window `g` of level `n + 1` with pole moment zero and
+`W_n(g) < 0`, there is a level `y*` in `[n, n + 1)` with `PosAt n y*`, with `PosAt n y` false for every `y > y*`, with
+no tail domination of `W_n` at `y*`, and with no approximate lift and no approximate far completion at `y*`. On the
+null-window route (the door `riemannHypothesis_of_steps_or_tail`): the door's open input cannot come from positivity
+at the critical level. -/
 theorem critical_obstruction {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) {g : ℝ → ℝ}
     (hg : IsWindow ((n : ℝ) + 1) g) (hgM : poleMoment g = 0) (hneg : weilForm n g < 0) :
     ∃ ystar : ℝ, (n : ℝ) ≤ ystar ∧ ystar < (n : ℝ) + 1 ∧ PosAt n ystar ∧ (∀ y, ystar < y → ¬ PosAt n y) ∧
@@ -253,8 +265,9 @@ theorem critical_obstruction {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.
   refine ⟨ystar, h1, hlt, h3 ystar h1 le_rfl, h4, hnoT, ⟨fun S => hnoT (tailDom_of_approxLift S)⟩,
     ⟨fun C => hnoT (tailDom_of_approxFar hy C hWeq)⟩⟩
 
-/-- **The step is the absence of a critical level below `n + 1`.** For `n ≥ 2` with `PFLevel n`: `PFLevel (n + 1)` holds
-iff no `y* ∈ [n, n + 1)` has `PosAt n y*` and `¬ PosAt n y` for all `y > y*`. -/
+/-- **The step is the absence of a critical level below `n + 1`.** For `n ≥ 2` with `PFLevel n`, `PFLevel (n + 1)`
+holds exactly when no `y*` in `[n, n + 1)` has `PosAt n y*` together with `PosAt n y` false for all `y > y*`. On the
+null-window route (the door `riemannHypothesis_of_steps_or_tail`). -/
 theorem step_iff_no_critical_below {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
     RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) ↔
       ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar < (n : ℝ) + 1 → PosAt n ystar →
@@ -269,8 +282,9 @@ theorem step_iff_no_critical_below {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Tra
     exact H ystar h1 hlt hpos h4
 
 /-- **Approximate far completions at the critical levels below `n + 1` are the step.** For `n ≥ 2` with `PFLevel n`,
-`PFLevel (n + 1)` holds iff every critical level `y* ∈ [n, n + 1)` of `W_n` carries an approximate far completion: the
-duality `PosAt n y* → ApproxFar y*` at a critical level holds exactly when there is no such level. -/
+`PFLevel (n + 1)` holds exactly when every critical level `y*` in `[n, n + 1)` of `W_n` carries an approximate far
+completion: the duality `PosAt n y* → ApproxFar y*` at a critical level holds exactly when there is no such level. On
+the null-window route: the open input of `riemannHypothesis_of_steps_or_critical` is the step itself. -/
 theorem step_iff_critical_approxFar {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
     RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) ↔
       ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar < (n : ℝ) + 1 → PosAt n ystar →
@@ -285,7 +299,9 @@ theorem step_iff_critical_approxFar {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Tr
     obtain ⟨C⟩ := H ystar h1 hlt hpos h4
     exact hE.false C
 
-/-- **Tail domination at the critical levels below `n + 1` is the step.** -/
+/-- **Tail domination at the critical levels below `n + 1` is the step.** For `n ≥ 2` with `PFLevel n`,
+`PFLevel (n + 1)` holds exactly when `W_n` dominates the tail at every critical level `y*` in `[n, n + 1)`. On the
+null-window route: the open input of the door `riemannHypothesis_of_steps_or_tail` is the step itself. -/
 theorem step_iff_critical_tailDom {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
     RH.Thesis.Transfer.PFLevel ((n : ℝ) + 1) ↔
       ∀ ystar : ℝ, (n : ℝ) ≤ ystar → ystar < (n : ℝ) + 1 → PosAt n ystar →
@@ -301,10 +317,12 @@ theorem step_iff_critical_tailDom {n : ℕ} (hn : 2 ≤ n) (hPF : RH.Thesis.Tran
 
 /-! ## The other necessary condition: positivity on the nonnegative part of the span (the Farkas side) -/
 
-/-- **Approximate lifts give the Farkas condition.** For finitely many level-`y` windows `g_i` of zero pole moment and
-real coefficients `c_i` with `Σ c_i ĝ_i² ≥ 0` at every positive frequency, `Σ c_i W_n(g_i) ≥ 0`.  The coefficients may
-be negative: this is positivity of `W_n` on the nonnegative elements of the span of the `ĝ²`, not only on its cone.
-No margin is used. -/
+/-- **Approximate lifts give the Farkas condition.** Given an approximate lift of `W_n` at level `y`, finitely many
+windows `g_i` of level `y` with pole moment zero, and real coefficients `c_i` with `Σ c_i ĝ_i(τ)² ≥ 0` at every
+`τ > 0`, the sum `Σ c_i W_n(g_i)` is non-negative. The coefficients may be negative, so this is positivity of `W_n` on
+the nonnegative elements of the span of the `ĝ_i²`, not only on their cone; the lift's margin is not used. On the
+null-window route: a consequence of an approximate lift that the door `riemannHypothesis_of_steps_or_tail` does not
+use. -/
 theorem farkas_of_approxLift {n y : ℝ} (S : ApproxLift n y) {ι : Type*} (s : Finset ι) (c : ι → ℝ)
     (g : ι → ℝ → ℝ) (hg : ∀ i ∈ s, IsWindow y (g i)) (hM : ∀ i ∈ s, poleMoment (g i) = 0)
     (hpos : ∀ τ, 0 < τ → 0 ≤ ∑ i ∈ s, c i * cosTransform (g i) τ ^ 2) :
@@ -360,7 +378,10 @@ theorem farkas_of_approxLift {n y : ℝ} (S : ApproxLift n y) {ι : Type*} (s : 
     nlinarith
   exact (mul_nonneg_iff_of_pos_left hpi).mp hle
 
-/-- **Approximate far completions give the Farkas condition** for `W_y` at level `y`. -/
+/-- **Approximate far completions give the Farkas condition.** For `y > 1` and an approximate far completion at level
+`y`, with windows and coefficients as in `farkas_of_approxLift`, the sum `Σ c_i W_y(g_i)` is non-negative. On the
+null-window route: a consequence of an approximate far completion that the door
+`riemannHypothesis_of_steps_or_tail` does not use. -/
 theorem farkas_of_approxFar {y : ℝ} (hy : 1 < y) (C : ApproxFar y) {ι : Type*} (s : Finset ι) (c : ι → ℝ)
     (g : ι → ℝ → ℝ) (hg : ∀ i ∈ s, IsWindow y (g i)) (hM : ∀ i ∈ s, poleMoment (g i) = 0)
     (hpos : ∀ τ, 0 < τ → 0 ≤ ∑ i ∈ s, c i * cosTransform (g i) τ ^ 2) :

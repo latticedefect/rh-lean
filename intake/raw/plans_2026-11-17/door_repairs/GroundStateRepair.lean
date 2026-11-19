@@ -16,13 +16,14 @@ namespace RH.ConnesVSQuad.GroundLimit
 open MeasureTheory Filter Topology Matrix RH.ConnesVS
 open scoped ArithmeticFunction ComplexOrder
 
-/-- Mathlib's `RiemannHypothesis` follows from levels `x k > 1` at which the Weil matrix `qWeil (x k)` has a gap `δ k > 0`
-above `lamStar (x k)` on the vectors orthogonal to the ground state `ξ k` (H2) and even unit trial vectors close to `ξ k`
-with energy below `lamStar (x k) + ε` (H3), `ξ k` even and the Fourier coefficients of `g k` on `(0, 1]`, provided
-`c k s · ĝ_k(σ_k · (−i (s − ½)))` (`ĝ = ftOn01 g`, `σ k ≠ 0`, `c k` analytic and zero-free on `Re s > ½`) converges
-locally uniformly on `Re s > ½` to an analytic `L` with `L 2 ≠ 0` that vanishes at every zero of `ζ` there with
-`s ≠ 1`. On the Connes–van Suijlekom route: the ground states' transforms as admissible approximants, with a prefactor
-allowed to vary with `s`. -/
+/-- **The half-plane ground-state door, with a prefactor that may vary with the point.** Take levels `x k > 1` at
+which the Weil matrix `qWeil (x k)` has a gap `δ k > 0` above `lamStar (x k)` on the vectors orthogonal to the ground
+state `ξ k` (`H2`), and even unit trial vectors close to `ξ k` with energy below `lamStar (x k) + ε` (`H3`), with
+`ξ k` even and equal to the Fourier coefficients of `g k` on `(0, 1]`. If `c k s · ĝ_k(σ_k · (−i(s − ½)))`, with
+`ĝ = ftOn01 g`, `σ k ≠ 0` and `c k` holomorphic and zero-free on `Re s > ½`, converges locally uniformly on `Re s > ½`
+to an analytic `L` with `L 2 ≠ 0` that vanishes at every zero of `ζ` there other than `s = 1`, then Mathlib's
+`RiemannHypothesis` holds. A door of the Connes–van Suijlekom route, on the half plane: the ground states' transforms
+as zero-free approximants. Its open inputs are `H2`, `H3` and the convergence `hconv`. -/
 theorem riemannHypothesis_of_weil_ground_states_limit_cfun (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)
@@ -54,10 +55,12 @@ theorem riemannHypothesis_of_weil_ground_states_limit_cfun (x : ℕ → ℝ) (hx
     · exact hσ k h1
     · linarith
 
-/-- The same with the limit `E · ξ`, `E` analytic on `Re s > ½` with `E 2 ≠ 0`: under H2, H3 and even ground states,
-convergence of `c k s · ĝ_k(σ_k · (−i (s − ½)))` to `E · ξ` locally uniformly on `Re s > ½`, with `c k` analytic and
-zero-free there, gives Mathlib's `RiemannHypothesis`. On the Connes–van Suijlekom route: `ξ` times an envelope as the
-limit, with a prefactor allowed to vary with `s`. -/
+/-- **The half-plane ground-state door with the Riemann `ξ` times an envelope as the limit.** Under `H2`, `H3` and
+even ground states as in `riemannHypothesis_of_weil_ground_states_limit_cfun`, if `c k s · ĝ_k(σ_k · (−i(s − ½)))`,
+with `σ k ≠ 0` and `c k` holomorphic and zero-free on `Re s > ½`, converges locally uniformly there to `E · ξ`, where
+`ξ` is the Riemann xi function and `E` is analytic on `Re s > ½` with `E 2 ≠ 0`, then Mathlib's `RiemannHypothesis`
+holds. A door of the Connes–van Suijlekom route, on the half plane; its open inputs are `H2`, `H3` and the
+convergence `hconv`. -/
 theorem riemannHypothesis_of_weil_ground_states_envelope_cfun (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)
@@ -87,12 +90,14 @@ namespace RH.ConnesVSQuad.Wire
 open MeasureTheory Filter Topology Matrix RH.ConnesVS
 open scoped ArithmeticFunction ComplexOrder
 
-/-- Mathlib's `RiemannHypothesis` follows from real kernels `q k` of the special form with truncations bounded below by
-`lam k` (H1), a gap `δ k > 0` above `lam k` on the vectors orthogonal to `ξ k` (H2) and even unit trial vectors close to
-`ξ k` with energy below `lam k + ε` (H3), `ξ k` even and the Fourier coefficients of `g k` on `(0, 1]`, provided
-`c k z · ĝ_k(σ_k z)` (`ĝ = ftOn01 g`, `σ k ≠ 0`, `c k` entire and zero-free) converges locally uniformly to `xiLine`.
-On the Connes–van Suijlekom route: the ground states' transforms as real-rooted approximants of `Ξ`, with a prefactor
-allowed to vary with `z`. -/
+/-- **The whole-plane ground-state door for special-form kernels, with a prefactor that may vary with the point.**
+Take real kernels `q k` of the special form, with truncations bounded below by `lam k` (`H1`), a gap `δ k > 0` above
+`lam k` on the vectors orthogonal to `ξ k` (`H2`), and even unit trial vectors close to `ξ k` with energy below
+`lam k + ε` (`H3`), with `ξ k` even and equal to the Fourier coefficients of `g k` on `(0, 1]`. If
+`c k z · ĝ_k(σ_k z)`, with `ĝ = ftOn01 g`, `σ k ≠ 0` and `c k` entire and zero-free, converges locally uniformly on
+`ℂ` to `xiLine`, the function `t ↦ ξ(½ + it)`, then Mathlib's `RiemannHypothesis` holds. A door of the
+Connes–van Suijlekom route, on the whole plane: the ground states' transforms as real-rooted approximants of `Ξ`. Its
+open inputs are `H1`, `H2`, `H3` and the convergence `hconv`. -/
 theorem riemannHypothesis_of_specialQ_ground_states_cfun (q : ℕ → ℤ → ℤ → ℝ) (a b : ℕ → ℤ → ℝ)
     (hq : ∀ k, SpecialQ (q k) (a k) (b k)) (lam δ : ℕ → ℝ) (hδ : ∀ k, 0 < δ k)
     (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1))) (ξ : ℕ → ℤ → ℝ)
@@ -116,12 +121,13 @@ theorem riemannHypothesis_of_specialQ_ground_states_cfun (q : ℕ → ℤ → �
     simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero] at him
     exact (mul_eq_zero.mp him).resolve_left (hσ k)
 
-/-- Mathlib's `RiemannHypothesis` follows from levels `x k > 1` at which the Weil matrix `qWeil (x k)` has a gap
-`δ k > 0` above `lamStar (x k)` on the vectors orthogonal to `ξ k` (H2) and even unit trial vectors close to `ξ k` with
-energy below `lamStar (x k) + ε` (H3), `ξ k` even and the Fourier coefficients of `g k` on `(0, 1]`, provided
-`c k z · ĝ_k(σ_k z)` (`ĝ = ftOn01 g`, `σ k ≠ 0`, `c k` entire and zero-free) converges locally uniformly to `xiLine`.
-On the Connes–van Suijlekom route: the Weil matrix's ground states as real-rooted approximants of `Ξ`, with a prefactor
-allowed to vary with `z`. -/
+/-- **The whole-plane ground-state door for the Weil matrix, with a prefactor that may vary with the point.** Take
+levels `x k > 1` at which the Weil matrix `qWeil (x k)` has a gap `δ k > 0` above `lamStar (x k)` on the vectors
+orthogonal to `ξ k` (`H2`), and even unit trial vectors close to `ξ k` with energy below `lamStar (x k) + ε` (`H3`),
+with `ξ k` even and equal to the Fourier coefficients of `g k` on `(0, 1]`. If `c k z · ĝ_k(σ_k z)`, with
+`ĝ = ftOn01 g`, `σ k ≠ 0` and `c k` entire and zero-free, converges locally uniformly on `ℂ` to `xiLine`, then
+Mathlib's `RiemannHypothesis` holds. A door of the Connes–van Suijlekom route, on the whole plane: the Weil matrix's
+ground states as real-rooted approximants of `Ξ`. Its open inputs are `H2`, `H3` and the convergence `hconv`. -/
 theorem riemannHypothesis_of_weil_ground_states_cfun (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)
@@ -148,11 +154,12 @@ theorem riemannHypothesis_of_weil_ground_states_cfun (x : ℕ → ℝ) (hx : ∀
     simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero] at him
     exact (mul_eq_zero.mp him).resolve_left (hσ k)
 
-/-- Mathlib's `RiemannHypothesis` follows from Hermitian Toeplitz matrices `T_k = toep (n k) (sym k)` and shifts `lam k`
-with `T_k − lam k · 1` positive semidefinite and its kernel the line through `ξ k ≠ 0`, provided
-`c k t · P_k(e^{iσ_k t})` (`P_k(z) = Σ_j ξ_k j z^j`, `σ k > 0`, `c k` entire and zero-free) converges locally uniformly to
-`xiLine`. On the Connes–van Suijlekom route: Toeplitz ground states as real-rooted approximants of `Ξ`, with a prefactor
-allowed to vary with `t`. -/
+/-- **The Toeplitz ground-state door, with a prefactor that may vary with the point.** Take Toeplitz matrices
+`T_k = toep (n k) (sym k)` and shifts `lam k` with `T_k − lam k · 1` positive semidefinite and its kernel the line
+through `ξ k ≠ 0`. If `c k t · P_k(e^{iσ_k t})`, with `P_k(z) = Σ_j ξ_k(j) z^j`, `σ k > 0` and `c k` entire and
+zero-free, converges locally uniformly on `ℂ` to `xiLine`, then Mathlib's `RiemannHypothesis` holds: the roots of
+`P_k` lie on the unit circle, so the products are real-rooted approximants of `Ξ`. A door of the Connes–van Suijlekom
+route, on the whole plane; its open inputs are the simple kernel and the convergence `hconv`. -/
 theorem rh_of_toeplitz_ground_states_cfun (n : ℕ → ℕ) (sym : ℕ → ℤ → ℂ) (lam : ℕ → ℂ)
     (hT : ∀ k, (toep (n k) (sym k) - lam k • (1 : Matrix (Fin (n k + 1)) (Fin (n k + 1)) ℂ)).PosSemidef)
     (ξ : ∀ k, Fin (n k + 1) → ℂ)
@@ -183,11 +190,13 @@ namespace RH.ConnesVSQuad.QiGround
 open MeasureTheory Filter Topology Matrix RH.ConnesVS
 open scoped ArithmeticFunction ComplexOrder
 
-/-- The general-limit door for special-form kernels (H1, H2, H3, even ground states with coefficients of `g k` on
-`(0, 1]`) with `c k s · ĝ_k(σ_k · (−i (s − ½)))` (`c k` holomorphic and zero-free on `Re s > ½`, `σ k ≠ 0`) converging
-locally uniformly on `Re s > ½` to an analytic `L` with `L 2 ≠ 0` that vanishes at every zero of `ζ` there with `s ≠ 1`.
-On the Connes–van Suijlekom route, for any special-form kernel, the `ℚ(i)` Weil matrix among them: a prefactor allowed to
-vary with `s`. -/
+/-- **The half-plane ground-state door for special-form kernels, with a prefactor that may vary with the point.**
+Under `H1`, `H2`, `H3` for special-form kernels `q k`, with `ξ k` even and equal to the Fourier coefficients of `g k`
+on `(0, 1]`, if `c k s · ĝ_k(σ_k · (−i(s − ½)))`, with `c k` holomorphic and zero-free on `Re s > ½` and `σ k ≠ 0`,
+converges locally uniformly on `Re s > ½` to an analytic `L` with `L 2 ≠ 0` that vanishes at every zero of `ζ` there
+other than `s = 1`, then Mathlib's `RiemannHypothesis` holds. A door of the Connes–van Suijlekom route on the half
+plane, for any special-form kernel, the `ℚ(i)` Weil matrix among them; its open inputs are `H1`, `H2`, `H3` and the
+convergence `hconv`. -/
 theorem riemannHypothesis_of_specialQ_ground_states_limit_cfun (q : ℕ → ℤ → ℤ → ℝ) (a b : ℕ → ℤ → ℝ)
     (hq : ∀ k, SpecialQ (q k) (a k) (b k)) (lam δ : ℕ → ℝ) (hδ : ∀ k, 0 < δ k)
     (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1))) (ξ : ℕ → ℤ → ℝ)
@@ -222,12 +231,14 @@ theorem riemannHypothesis_of_specialQ_ground_states_limit_cfun (q : ℕ → ℤ 
     · exact hσ k h1
     · linarith
 
-/-- Levels `x k > 1` at which the `ℚ(i)` Weil matrix `qWeilK (x k)` has a gap `δ k > 0` above `lamStarK (x k)` on the
-vectors orthogonal to `ξ k` (H2) and even unit trial vectors close to `ξ k` with energy below `lamStarK (x k) + ε` (H3),
-`ξ k` even and the coefficients of `g k` on `(0, 1]`, with `c k s · ĝ_k(σ_k · (−i (s − ½)))` (`c k` holomorphic and
-zero-free on `Re s > ½`, `σ k ≠ 0`) converging locally uniformly on `Re s > ½` to an analytic `L` with `L 2 ≠ 0` that
-vanishes at every zero of `ζ` there with `s ≠ 1`, give Mathlib's `RiemannHypothesis`. On the `ℚ(i)` route: the
-ground-state door with a prefactor allowed to vary with `s`. -/
+/-- **The `ℚ(i)` ground-state door, with a prefactor that may vary with the point.** Take levels `x k > 1` at which
+the `ℚ(i)` Weil matrix `qWeilK (x k)` has a gap `δ k > 0` above `lamStarK (x k)` on the vectors orthogonal to `ξ k`
+(`H2`), and even unit trial vectors close to `ξ k` with energy below `lamStarK (x k) + ε` (`H3`), with `ξ k` even and
+equal to the Fourier coefficients of `g k` on `(0, 1]`. If `c k s · ĝ_k(σ_k · (−i(s − ½)))`, with `c k` holomorphic
+and zero-free on `Re s > ½` and `σ k ≠ 0`, converges locally uniformly on `Re s > ½` to an analytic `L` with
+`L 2 ≠ 0` that vanishes at every zero of `ζ` there other than `s = 1`, then Mathlib's `RiemannHypothesis` holds. A
+door of the `ℚ(i)` ground-state route, on the half plane; its open inputs are `H2`, `H3` and the convergence
+`hconv`. -/
 theorem riemannHypothesis_of_weilK_ground_states_limit_cfun (x : ℕ → ℝ) (hx : ∀ k, 1 < x k) (δ : ℕ → ℝ)
     (hδ : ∀ k, 0 < δ k) (g : ℕ → ℝ → ℂ) (hg : ∀ k, MemLp (g k) 2 (volume.restrict (Set.Ioc 0 1)))
     (ξ : ℕ → ℤ → ℝ) (hcoef : ∀ k j, fourierCoeffOn zero_lt_one (g k) j = ξ k j)

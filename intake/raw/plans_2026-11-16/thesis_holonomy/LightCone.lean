@@ -2,33 +2,36 @@ import Mathlib
 import Theorems.Thm_RH_ConnesVS_theorem_6_1
 
 /-!
-# The light cone of the Hecke factor: boosts, the rest frame, and the theorem that pins zeros to it
+# The light cone of the Hecke factor: boosts, the rest frame, and the zeros of Theorem 6.1
 
 At a prime `p` the Hecke factor of a mode with spectral parameter `s` has the two roots (horizons) `p^(s−1)` and
-`p^(−s)`, with product `1/p`. In light-cone coordinates `u = p^(s−½)`, `v = p^(½−s)`, `uv = 1`: a shift of `Re s` by
-`θ / log p` is the boost `u ↦ e^θ u`, `v ↦ e^(−θ) v`, the invariant mass is `1`, and the energy is
+`p^(−s)`, with product `1/p`. In light-cone coordinates `u = p^(s−½)`, `v = p^(½−s)`, so that `uv = 1`, a shift of
+`Re s` by `θ / log p` is the boost `u ↦ e^θ u`, `v ↦ e^(−θ) v`, the invariant mass is `1`, and the energy is
 `(u + v)/2 = (p^s + p^(1−s)) / (2√p)`.
 
 * For real `σ` the energy is `cosh((σ − ½) log p)`: it is at least the mass, with equality exactly in the rest frame
   `σ = ½` (`lam_real_eq_cosh`, `rest_frame`).
 * For complex `s`, `Re s = ½` exactly when the eigenvalue `p^s + p^(1−s)` is real with square at most `4p`: the mode
-  is confined to the light cone's inside, no boost (`re_half_iff_confined`).
-* The covering step of the mass-gap argument in the plane: a momentum of the closed forward cone, the light cone
+  is confined to the inside of the light cone, with no boost (`re_half_iff_confined`).
+* The covering step of the mass-gap argument, in the plane: a momentum of the closed forward cone, the light cone
   included, with invariant mass below `Δ` is carried by a boost to energy below `Δ` (`lightCone_cover`).
 
-Doors: `rh_iff_zeros_confined` (RH said per zero: every nontrivial zero is confined at the place 2) and
-`connes_zeros_confined` (the sealed `RH.ConnesVS.theorem_6_1` composed with the light cone: under its hypotheses every
-zero of the ground state's transform is confined at every prime). The open input of a route through the second is the
-convergence of those transforms to `Ξ`; nothing here supplies it.
+Doors: `rh_iff_zeros_confined`, on the Kerr / scattering route (RH said per zero: every nontrivial zero is confined at
+the place 2); and `connes_zeros_confined`, on the Connes–van Suijlekom route (`RH.ConnesVS.theorem_6_1` composed with
+the light cone: under its hypotheses every zero of the ground state's transform is confined at every prime).
 -/
 
 namespace RH.LightCone
 
 open Real
 
-/-- The eigenvalue of the mode with spectral parameter `s` at `p`: `p^s + p^(1−s)`. -/
+/-- The eigenvalue `p^s + p^(1−s)` of the mode with spectral parameter `s` at `p`. On the Kerr / scattering and
+Connes–van Suijlekom routes (the doors `rh_iff_zeros_confined` and `connes_zeros_confined`). -/
 noncomputable def lam (p : ℝ) (s : ℂ) : ℂ := (p : ℂ) ^ s + (p : ℂ) ^ (1 - s)
 
+/-- For `p > 0` and `s = σ + iτ`, the real and imaginary parts of `p^s` are `e^(σ log p) cos(τ log p)` and
+`e^(σ log p) sin(τ log p)`. On the Kerr / scattering and Connes–van Suijlekom routes (the doors
+`rh_iff_zeros_confined` and `connes_zeros_confined`). -/
 lemma cpow_re_im {p : ℝ} (hp : 0 < p) (s : ℂ) :
     ((p : ℂ) ^ s).re = Real.exp (Real.log p * s.re) * Real.cos (Real.log p * s.im) ∧
     ((p : ℂ) ^ s).im = Real.exp (Real.log p * s.re) * Real.sin (Real.log p * s.im) := by
@@ -36,8 +39,9 @@ lemma cpow_re_im {p : ℝ} (hp : 0 < p) (s : ℂ) :
   rw [Complex.cpow_def_of_ne_zero hp0, ← Complex.ofReal_log hp.le, Complex.exp_re, Complex.exp_im]
   simp
 
-/-- Real and imaginary parts of the eigenvalue: with `A = p^σ`, `B = p^(1−σ)` and `φ = τ log p`,
-`λ = (A + B) cos φ + i (A − B) sin φ`. -/
+/-- The real and imaginary parts of the eigenvalue: for `p > 0` and `s = σ + iτ`, with `A = p^σ`, `B = p^(1−σ)` and
+`φ = τ log p`, `p^s + p^(1−s) = (A + B) cos φ + i (A − B) sin φ`. On the Kerr / scattering and Connes–van Suijlekom
+routes (the doors `rh_iff_zeros_confined` and `connes_zeros_confined`). -/
 lemma lam_re_im {p : ℝ} (hp : 0 < p) (s : ℂ) :
     (lam p s).re = (Real.exp (Real.log p * s.re) + Real.exp (Real.log p * (1 - s.re))) *
         Real.cos (Real.log p * s.im) ∧
@@ -51,8 +55,9 @@ lemma lam_re_im {p : ℝ} (hp : 0 < p) (s : ℂ) :
   rw [Complex.add_re, Complex.add_im, a1, a2, b1, b2]
   constructor <;> ring
 
-/-- **Confined to the light cone exactly on the critical line.** At a prime (any real `p > 1`), `Re s = ½` iff the
-eigenvalue `p^s + p^(1−s)` is real and its square is at most `4p`. -/
+/-- **Confined to the light cone exactly on the critical line.** For any real `p > 1`, `Re s = ½` iff the eigenvalue
+`p^s + p^(1−s)` is real and its square is at most `4p`. On the Kerr / scattering and Connes–van Suijlekom routes (the
+doors `rh_iff_zeros_confined` and `connes_zeros_confined`). -/
 theorem re_half_iff_confined {p : ℝ} (hp : 1 < p) (s : ℂ) :
     s.re = 1 / 2 ↔ (lam p s).im = 0 ∧ (lam p s).re ^ 2 ≤ 4 * p := by
   have hp0 : 0 < p := by linarith
@@ -93,8 +98,9 @@ theorem re_half_iff_confined {p : ℝ} (hp : 1 < p) (s : ℂ) :
       have h5 : (A - B) ^ 2 = 0 := le_antisymm h4 (sq_nonneg _)
       exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h5)
 
-/-- **RH, per zero, on the light cone**: every nontrivial zero's eigenvalue at the place 2 is real with square at
-most `8`. -/
+/-- **RH, per zero, on the light cone**: RH holds iff every zero `s ≠ 1` of `ζ` that is not a trivial zero
+`−2(n + 1)` has its eigenvalue `2^s + 2^(1−s)` at the place 2 real, with square at most `8`. On the Kerr / scattering
+route: RH said at each zero, as the Hecke value at the place 2. -/
 theorem rh_iff_zeros_confined :
     RiemannHypothesis ↔ ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 →
       (lam 2 s).im = 0 ∧ (lam 2 s).re ^ 2 ≤ 4 * 2 := by
@@ -105,8 +111,9 @@ theorem rh_iff_zeros_confined :
   · intro h s hs hn h1
     exact (re_half_iff_confined (by norm_num) s).mpr (h s hs hn h1)
 
-/-- For a real spectral parameter the energy is the hyperbolic cosine of the rapidity `(σ − ½) log p`:
-`p^σ + p^(1−σ) = 2√p · cosh((σ − ½) log p)`. -/
+/-- For `p > 0` and a real spectral parameter `σ`, the energy is the hyperbolic cosine of the rapidity
+`(σ − ½) log p`: `p^σ + p^(1−σ) = 2√p · cosh((σ − ½) log p)`. On the light-cone reading of the Kerr / scattering
+route (beside the door `rh_iff_zeros_confined`). -/
 theorem lam_real_eq_cosh {p : ℝ} (hp : 0 < p) (σ : ℝ) :
     p ^ σ + p ^ (1 - σ) = 2 * √p * Real.cosh ((σ - 1 / 2) * Real.log p) := by
   have hs : √p = Real.exp (Real.log p / 2) := by
@@ -120,7 +127,8 @@ theorem lam_real_eq_cosh {p : ℝ} (hp : 0 < p) (σ : ℝ) :
   ring
 
 /-- **The rest frame**: for real `σ` and `p > 1` the energy `p^σ + p^(1−σ)` is at least the mass `2√p`, with
-equality exactly at `σ = ½`. -/
+equality exactly at `σ = ½`. On the light-cone reading of the Kerr / scattering route (beside the door
+`rh_iff_zeros_confined`). -/
 theorem rest_frame {p : ℝ} (hp : 1 < p) (σ : ℝ) :
     2 * √p ≤ p ^ σ + p ^ (1 - σ) ∧ (p ^ σ + p ^ (1 - σ) = 2 * √p ↔ σ = 1 / 2) := by
   have hp0 : 0 < p := by linarith
@@ -139,9 +147,10 @@ theorem rest_frame {p : ℝ} (hp : 1 < p) (σ : ℝ) :
       exact absurd hc (ne_of_gt (Real.one_lt_cosh.mpr this))
     · intro h; rw [h]; simp
 
-/-- **The covering step in the plane.** In light-cone coordinates `u, v ≥ 0` (not both zero), energy `(u + v)/2`
-and invariant mass squared `uv`: if `uv < Δ²` then some boost `u ↦ c u`, `v ↦ v / c` brings the energy below `Δ`.
-The light cone `uv = 0` is included. -/
+/-- **The covering step in the plane.** For `Δ > 0` and light-cone coordinates `u, v ≥ 0`, with energy `(u + v)/2`
+and invariant mass squared `uv`: if `uv < Δ²`, some boost `u ↦ c u`, `v ↦ v / c` with `c > 0` brings the energy
+below `Δ`. The light cone `uv = 0` is included. On the light-cone reading of the Connes–van Suijlekom route (beside
+the door `connes_zeros_confined`): the covering step of the mass-gap argument. -/
 theorem lightCone_cover {Δ u v : ℝ} (hΔ : 0 < Δ) (hu : 0 ≤ u) (hv : 0 ≤ v) (h : u * v < Δ ^ 2) :
     ∃ c : ℝ, 0 < c ∧ (c * u + v / c) / 2 < Δ := by
   rcases hu.eq_or_lt with hu0 | hu0
@@ -155,10 +164,13 @@ theorem lightCone_cover {Δ u v : ℝ} (hΔ : 0 < Δ) (hu : 0 ≤ u) (hv : 0 ≤
     linarith
 
 open RH.ConnesVS Finset Matrix in
-/-- **The theorem that pins zeros, on the light cone.** Under the hypotheses of the sealed
-`RH.ConnesVS.theorem_6_1` (a special-form kernel whose lowest eigenvalue is simple with even eigenvector `ξ`), every
-zero `z` of the transform of `ξ` gives a mode `s = ½ + i z` confined to the light cone at every prime: its eigenvalue
-`p^s + p^(1−s)` is real with square at most `4p`. -/
+/-- **Theorem 6.1 on the light cone.** Take the hypotheses of `RH.ConnesVS.theorem_6_1`, Theorem 6.1 of Connes and
+van Suijlekom: a kernel `q` of the special form whose truncations are bounded below by `lam'`, at least `lam' + δ` on
+vectors orthogonal to the even square-summable sequence `ξ`, with `ξ` approached by even unit vectors of the
+truncations of energy near `lam'`, and the transform `ftl2 ξ` nonzero at some point of the upper half plane. Then
+every zero `z` of `ftl2 ξ` gives a mode `s = ½ + i z` confined to the light cone at every `p > 1`: its eigenvalue
+`p^s + p^(1−s)` is real with square at most `4p`. On the Connes–van Suijlekom route: Theorem 6.1 composed with the
+light cone. -/
 theorem connes_zeros_confined {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam' δ : ℝ) (hδ : 0 < δ)
     (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
     (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam' * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)

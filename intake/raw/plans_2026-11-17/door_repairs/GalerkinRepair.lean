@@ -11,18 +11,21 @@ namespace RH.Flips
 
 open Matrix RH.Thesis RH.ConnectWeil
 
-/-- No family of windows meets `NondegAlong` on the empty truncation at any `b ≥ 2`: its pole vector is the only vector
-of `Fin 0 → ℝ`, which is zero, and `NondegAlong` asks it to be nonzero. On the widening step this is why the frozen
-Galerkin door's hypothesis, asked for every `N`, cannot be met. -/
+/-- No family of windows meets `NondegAlong` on the empty truncation at any `b ≥ 2`: the pole vector there is the only
+vector of `Fin 0 → ℝ`, which is zero, and `NondegAlong` asks it to be nonzero. On the Galerkin route into the widening
+step (the door `riemannHypothesis_of_dilation_galerkin`): it is why that door asks nondegeneracy only of the nonempty
+truncations. -/
 theorem not_nondegAlong_zero (ψ : ℕ → ℝ → ℝ) (b : ℝ) (hb : 2 ≤ b) :
     ¬ NondegAlong (fun i : Fin 0 => ψ i) b := by
   intro h
   exact (h 2 ⟨le_rfl, hb⟩).1 (Subsingleton.elim _ _)
 
-/-- For `n ≥ 1` and level-2 windows `ψ k`: if every nonempty truncation `ψ 0, …, ψ (N − 1)` has a continuous,
-nondegenerate dilation path to level `n + 1`, and the dilated windows are dense in the sense of the Galerkin closure
-(`widenCore_of_galerkin_all`), then `WidenCore n`. On the widening step: positivity carried from level 2 to level
-`n + 1` along the dilation path, with no truncation degenerating on the way. -/
+/-- For `n ≥ 1` and windows `ψ k` of level 2: if every nonempty truncation `ψ 0, …, ψ (N − 1)` has a continuous,
+nondegenerate dilation path to level `n + 1`, and the dilated windows are dense in the Galerkin sense (the Weil form
+of every pole-free window of level `n + 1` is a limit of the forms of pole-free combinations of them), then
+`WidenCore n`. On the Galerkin route into the widening step (the door `riemannHypothesis_of_dilation_galerkin`):
+positivity is carried from level 2 to level `n + 1` along the dilation path, with no truncation degenerating on the
+way. -/
 theorem widenCore_of_dilation_galerkin_pos {n : ℕ} (hn : 1 ≤ n) (ψ : ℕ → ℝ → ℝ) (hψ : ∀ k, IsWindow 2 (ψ k))
     (hcont : ∀ N : ℕ, 0 < N → DilationContinuous (fun i : Fin N => ψ i) ((n : ℝ) + 1))
     (hnd : ∀ N : ℕ, 0 < N → NondegAlong (fun i : Fin N => ψ i) ((n : ℝ) + 1))
@@ -48,9 +51,11 @@ theorem widenCore_of_dilation_galerkin_pos {n : ℕ} (hn : 1 ≤ n) (ψ : ℕ �
   have hpd := pdOn_of_dilation_vendored (fun i : Fin N => hψ i) (hcont N hN) (hnd N hN) _ ⟨hb2, le_rfl⟩
   exact (pfMat_succ_iff hn (fun i : Fin N => hφ i)).1 (psdOn_of_pdOn_vendored _ _ hpd)
 
-/-- At every `n ≥ 2`, level-2 windows `ψ n k` whose nonempty truncations have continuous, nondegenerate dilation paths
-to level `n + 1`, and whose dilates are dense, give Mathlib's `RiemannHypothesis` through the widening-step door
-`RH.Stitch.riemannHypothesis_of_widen_core`. Its open input is the nondegeneracy and the density at every level. -/
+/-- **The Galerkin door of the widening step.** If at every `n ≥ 2` the windows `ψ n k` of level 2 have, on every
+nonempty truncation, a continuous, nondegenerate dilation path to level `n + 1`, and their dilates are dense in the
+Galerkin sense, then Mathlib's `RiemannHypothesis` holds, through the widening-step door
+`RH.Stitch.riemannHypothesis_of_widen_core`. Its open input is the continuity, the nondegeneracy and the density at
+every level. -/
 theorem riemannHypothesis_of_dilation_galerkin (ψ : ℕ → ℕ → ℝ → ℝ) (hψ : ∀ n k, IsWindow 2 (ψ n k))
     (hcont : ∀ n : ℕ, 2 ≤ n → ∀ N : ℕ, 0 < N → DilationContinuous (fun i : Fin N => ψ n i) ((n : ℝ) + 1))
     (hnd : ∀ n : ℕ, 2 ≤ n → ∀ N : ℕ, 0 < N → NondegAlong (fun i : Fin N => ψ n i) ((n : ℝ) + 1))

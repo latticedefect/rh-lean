@@ -14,16 +14,42 @@ import Theorems.Thm_RH_Connect_E8Arithmetic_mckay_marks
 import Theorems.Thm_RH_DLadder_rE8_eq
 import Theorems.Thm_GoldenIcosian_nrdRaw_fst
 
+/-!
+# Moxness's E₈ → H₄ folding matrix
+
+Moxness's 8 × 8 folding matrix, written with t for the golden ratio, is symmetric with quaternion quadrants
+[[A, B], [B, A]] (`foldMat_transpose`, `foldMat_blocks`). The rows of `eVec` are its eigenvectors, with eigenvalues
+twice (−1, 1, 1, 1) and 2ϕ times them (`eVec_mul`, `foldMat_eq_conj`); its determinant is 256ϕ⁴ (`det_foldMat`) and
+it is invertible (`det_div_det`); its square is (5 − √5) · 1 + 2ϕ · J, with J the swap of the two quaternion halves
+(`foldMat_sq`).
+
+Its first four rows send the 240 roots of E₈ one to one onto the 120 unit icosians scaled by 2 together with the same
+set scaled by 2ϕ (`fold_image`, `fold_injOn`). Read in the icosian encoding, the fold is the integer map `foldZ`, and
+the halved folds of the roots are a permutation of the icosian roots (`fold_roots_perm`). Through the fold, the E₈
+norm of a lattice vector is the twisted trace of the norms of its icosian at φ and at ψ (`norm_eq_twisted_trace`); the
+nine eigenvalues of the affine E₈ graph are the nine values of 2 Re q on the 600-cell, with the marks as the
+eigenvector of the eigenvalue 2 (`mckay_eigen`, `units_re_count`); and the 2160 vectors with vᵀ E₈ v = 4 split by the
+reduced norm of their icosian as 120 · (1, 5, 6, 5, 1) (`second_shell`).
+
+This is the fold whose E₈ folding clock gives the internal map of the golden-fold route (the E₈ folding clock's door).
+-/
+
 set_option autoImplicit false
 
 namespace RH.Connect.H4Fold
 
 open Matrix CartanMatrix Real
 
-/-! ## 1. The folding matrix (eq. (1)), its eigenvectors (eqs. (5), (6)) and determinant -/
+/-! ## 1. Moxness's folding matrix, its eigenvectors and its determinant
 
-/-- Moxness's matrix, eq. (1), with the big golden ratio `Φ` written `t` and the small one `ϕ = 1/Φ` written `t - 1`;
-eq. (1) is `t = φ`, its Galois conjugate `t = ψ`. -/
+The matrix is symmetric with quaternion quadrants [[A, B], [B, A]]; the rows of `eVec` are its eigenvectors, with
+eigenvalues twice (−1, 1, 1, 1) and 2ϕ times them; its determinant is 256ϕ⁴, so it is invertible; and its square is
+(5 − √5) · 1 + 2ϕ · J, with J the swap of the two halves. On the golden-fold route (the E₈ folding clock's door).
+-/
+
+/-- Moxness's E₈ → H₄ folding matrix as a function of t: an 8 × 8 real matrix with entries 0, ±1, t, ±(t − 1) and
+(t − 1)², where t stands for the big golden ratio Φ and t − 1 for the small one ϕ = 1/Φ. At t = φ it is Moxness's
+matrix; at t = ψ, its Galois conjugate. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 noncomputable def foldMat (t : ℝ) : Matrix (Fin 8) (Fin 8) ℝ :=
   !![t, 0, 0, 0, (t - 1) ^ 2, 0, 0, 0;
      0, t - 1, 1, 0, 0, -(t - 1), 1, 0;
@@ -34,20 +60,25 @@ noncomputable def foldMat (t : ℝ) : Matrix (Fin 8) (Fin 8) ℝ :=
      0, 1, 0, -(t - 1), 0, 1, 0, t - 1;
      0, 0, -(t - 1), 1, 0, 0, t - 1, 1]
 
-/-- Eq. (1). -/
+/-- Moxness's folding matrix at the golden ratio: `H4fold = foldMat φ`. A property of Moxness's fold, on the
+golden-fold route (the E₈ folding clock's door). -/
 noncomputable def H4fold : Matrix (Fin 8) (Fin 8) ℝ := foldMat goldenRatio
 
-/-- `H4fold = H4foldᵀ` (the line under eq. (1)). -/
+/-- The folding matrix is symmetric: `(foldMat t)ᵀ = foldMat t` for every t. A property of Moxness's fold, on the
+golden-fold route (the E₈ folding clock's door). -/
 theorem foldMat_transpose (t : ℝ) : (foldMat t)ᵀ = foldMat t := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
-/-- The quaternion quadrants: `foldMat t = [[A, B], [B, A]]`. -/
+/-- The folding matrix has the block form [[A, B], [B, A]] in 4 × 4 quaternion quadrants: its lower-right quadrant
+equals its upper-left one, and its lower-left quadrant equals its upper-right one. A property of Moxness's fold, on
+the golden-fold route (the E₈ folding clock's door). -/
 theorem foldMat_blocks (t : ℝ) (i j : Fin 4) :
     foldMat t (Fin.natAdd 4 i) (Fin.natAdd 4 j) = foldMat t (Fin.castAdd 4 i) (Fin.castAdd 4 j) ∧
     foldMat t (Fin.natAdd 4 i) (Fin.castAdd 4 j) = foldMat t (Fin.castAdd 4 i) (Fin.natAdd 4 j) := by
   fin_cases i <;> fin_cases j <;> exact ⟨rfl, rfl⟩
 
-/-- Eq. (6). -/
+/-- The integer matrix whose eight rows are Moxness's eigenvectors of the folding matrix. A property of Moxness's
+fold, on the golden-fold route (the E₈ folding clock's door). -/
 def eVec : Matrix (Fin 8) (Fin 8) ℤ :=
   !![0, -1, 1, 0, 0, -1, 1, 0;
      0, 0, 0, 1, 0, 0, 0, 1;
@@ -58,35 +89,47 @@ def eVec : Matrix (Fin 8) (Fin 8) ℤ :=
      0, -1, 0, 0, 0, 1, 0, 0;
      -1, 0, 0, 0, 1, 0, 0, 0]
 
-/-- Eq. (6) over `ℝ`. -/
+/-- The eigenvector matrix `eVec` with its entries read as real numbers. A property of Moxness's fold, on the
+golden-fold route (the E₈ folding clock's door). -/
 noncomputable def eVecR : Matrix (Fin 8) (Fin 8) ℝ := (Int.castRingHom ℝ).mapMatrix eVec
 
-/-- Eq. (5): `eVal = 2 {ST, ϕ ST}`, `ST = {-1, 1, 1, 1}`. -/
+/-- The eigenvalues of the folding matrix as a function of t: twice the signs (−1, 1, 1, 1), followed by 2(t − 1)
+times them; at t = φ the second four are 2ϕ · (−1, 1, 1, 1). A property of Moxness's fold, on the golden-fold route
+(the E₈ folding clock's door). -/
 noncomputable def eVal (t : ℝ) : Fin 8 → ℝ :=
   ![-2, 2, 2, 2, -2 * (t - 1), 2 * (t - 1), 2 * (t - 1), 2 * (t - 1)]
 
-/-- Eqs. (5)–(6): the **rows** of `eVec` are eigenvectors of the fold, with the eigenvalues `eVal`. -/
+/-- For t² = t + 1 the rows of `eVec` are eigenvectors of `foldMat t` with the eigenvalues `eVal t`:
+`eVecR * foldMat t = diagonal (eVal t) * eVecR`. The rows, not the columns, are the eigenvectors. A property of
+Moxness's fold, on the golden-fold route (the E₈ folding clock's door). -/
 theorem eVec_mul (t : ℝ) (ht : t ^ 2 = t + 1) : eVecR * foldMat t = diagonal (eVal t) * eVecR := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [eVecR, eVec, foldMat, eVal, Matrix.mul_apply, Fin.sum_univ_eight] <;>
     first | ring1 | linear_combination ht | linear_combination -ht
 
-/-- The rows of `eVec` are orthogonal. -/
+/-- The rows of `eVec` are orthogonal: `eVec * eVecᵀ` is the diagonal matrix with entries 4, 2, 4, 2, 4, 4, 2, 2. A
+property of Moxness's fold, on the golden-fold route (the E₈ folding clock's door). -/
 theorem eVec_mul_transpose : eVec * eVecᵀ = diagonal ![4, 2, 4, 2, 4, 4, 2, 2] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [eVec, Matrix.mul_apply, Fin.sum_univ_eight, Matrix.diagonal]
 
+/-- The determinant of the integer eigenvector matrix `eVec` is not zero. A property of Moxness's fold, on the
+golden-fold route (the E₈ folding clock's door). -/
 theorem eVec_det_ne_zero : eVec.det ≠ 0 := by
   intro h0
   have h := congrArg Matrix.det eVec_mul_transpose
   rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal, h0] at h
   simp [Fin.prod_univ_eight] at h
 
+/-- The determinant of the real eigenvector matrix `eVecR` is not zero. A property of Moxness's fold, on the
+golden-fold route (the E₈ folding clock's door). -/
 theorem eVecR_det_ne_zero : eVecR.det ≠ 0 := by
   rw [eVecR, ← RingHom.map_det, eq_intCast]
   exact Int.cast_ne_zero.2 eVec_det_ne_zero
 
-/-- The paper's `H4fold = eVecᵀ · Diag(eVal) · (eVecᵀ)⁻¹`. -/
+/-- For t² = t + 1 the folding matrix is diagonalised by the transposed eigenvector matrix:
+`foldMat t = eVecRᵀ * diagonal (eVal t) * (eVecRᵀ)⁻¹`, Moxness's form of the matrix. A property of Moxness's fold,
+on the golden-fold route (the E₈ folding clock's door). -/
 theorem foldMat_eq_conj (t : ℝ) (ht : t ^ 2 = t + 1) :
     foldMat t = eVecRᵀ * diagonal (eVal t) * (eVecRᵀ)⁻¹ := by
   have hu : IsUnit eVecRᵀ.det := by rw [Matrix.det_transpose]; exact isUnit_iff_ne_zero.2 eVecR_det_ne_zero
@@ -95,25 +138,31 @@ theorem foldMat_eq_conj (t : ℝ) (ht : t ^ 2 = t + 1) :
     simpa [Matrix.transpose_mul, foldMat_transpose, Matrix.diagonal_transpose] using this
   rw [← h, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hu, Matrix.mul_one]
 
-/-- `det H4fold`, as a function of `t`: the product of the eigenvalues, `256 ϕ⁴`. -/
+/-- For t² = t + 1 the determinant of `foldMat t` is the product of its eigenvalues, 256 (t − 1)⁴; at t = φ this is
+256 ϕ⁴. A property of Moxness's fold, on the golden-fold route (the E₈ folding clock's door). -/
 theorem det_foldMat (t : ℝ) (ht : t ^ 2 = t + 1) : (foldMat t).det = 256 * (t - 1) ^ 4 := by
   have h := congrArg Matrix.det (eVec_mul t ht)
   rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal] at h
   have h2 : (foldMat t).det = ∏ i, eVal t i := mul_left_cancel₀ eVecR_det_ne_zero (h.trans (mul_comm _ _))
   rw [h2]; simp [eVal, Fin.prod_univ_eight]; ring
 
-/-- The paper's form of the determinant, `(4ϕ)³ (Φ² − ϕ⁴) = 256 ϕ⁴`. -/
+/-- For t² = t + 1, Moxness's expression for the determinant agrees with it: (4(t − 1))³ (t² − (t − 1)⁴) = 256
+(t − 1)⁴, that is (4ϕ)³ (Φ² − ϕ⁴) = 256 ϕ⁴ at t = φ. A property of Moxness's fold, on the golden-fold route (the E₈
+folding clock's door). -/
 theorem paper_det_form (t : ℝ) (ht : t ^ 2 = t + 1) :
     (4 * (t - 1)) ^ 3 * (t ^ 2 - (t - 1) ^ 4) = 256 * (t - 1) ^ 4 := by
   linear_combination (-64 * t ^ 5 + 384 * t ^ 4 - 960 * t ^ 3 + 1216 * t ^ 2 - 768 * t + 192) * ht
 
+/-- The determinant of `H4fold` is not zero. A property of Moxness's fold, on the golden-fold route (the E₈ folding
+clock's door). -/
 theorem det_H4fold_ne_zero : H4fold.det ≠ 0 := by
   rw [H4fold, det_foldMat _ goldenRatio_sq]
   have : goldenRatio - 1 ≠ 0 := by linarith [one_lt_goldenRatio]
   positivity
 
-/-- Against the paper's "`Det(H4fold / Det) ≈ 0`, suggesting the rows and columns … not independent": dividing by the
-determinant `d` gives determinant `d⁻⁷`, which is not `0`; the matrix is invertible. -/
+/-- Dividing `H4fold` by its determinant d gives a matrix of determinant d⁻⁷, which is not zero, and `H4fold` is
+invertible: its rows and its columns are linearly independent. A property of Moxness's fold, on the golden-fold
+route (the E₈ folding clock's door). -/
 theorem det_div_det : (H4fold.det⁻¹ • H4fold).det = H4fold.det⁻¹ ^ 7 ∧
     (H4fold.det⁻¹ • H4fold).det ≠ 0 ∧ IsUnit H4fold := by
   have hd := det_H4fold_ne_zero
@@ -122,11 +171,13 @@ theorem det_div_det : (H4fold.det⁻¹ • H4fold).det = H4fold.det⁻¹ ^ 7 ∧
   exact ⟨h7, by rw [h7]; exact pow_ne_zero _ (inv_ne_zero hd),
     (Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hd)⟩
 
-/-- The swap of the two quaternion halves. -/
+/-- The permutation matrix J that swaps the two quaternion halves of ℝ⁸: its entry (i, j) is 1 when j = i + 4
+modulo 8, and 0 otherwise. A property of Moxness's fold, on the golden-fold route (the E₈ folding clock's door). -/
 def swapHalves : Matrix (Fin 8) (Fin 8) ℝ := Matrix.of fun i j => if (j : ℕ) = ((i : ℕ) + 4) % 8 then 1 else 0
 
-/-- Not in the paper: `foldMat t ² = (6 − 2t)·1 + (2t − 2)·J` for `t² = t + 1`, `J` the swap of the two quaternion
-halves (at `t = Φ`: `(5 − √5)·1 + 2ϕ·J`). -/
+/-- For t² = t + 1 the square of the folding matrix is (6 − 2t) · 1 + (2t − 2) · J, with J the swap of the two
+quaternion halves; at t = Φ it is (5 − √5) · 1 + 2ϕ · J. A property of Moxness's fold, on the golden-fold route
+(the E₈ folding clock's door). -/
 theorem foldMat_sq (t : ℝ) (ht : t ^ 2 = t + 1) :
     foldMat t * foldMat t = (6 - 2 * t) • (1 : Matrix (Fin 8) (Fin 8) ℝ) + (2 * t - 2) • swapHalves := by
   ext i j
@@ -134,9 +185,15 @@ theorem foldMat_sq (t : ℝ) (ht : t ^ 2 = t + 1) :
     simp [foldMat, swapHalves, Matrix.mul_apply, Fin.sum_univ_eight] <;>
     first | ring1 | linear_combination 2 * ht | linear_combination (-2) * ht | linear_combination (2 * t - 2) * ht | linear_combination (t ^ 2 - 3 * t + 5) * ht
 
-/-! ## 2. The simple roots (eqs. (7), (8)) and the root coordinates -/
+/-! ## 2. The simple roots of E₈ and Moxness's root coordinates
 
-/-- `2 · E8srm`, eq. (7). -/
+Moxness's simple roots have the Cartan matrix of E₈ as their Gram matrix, which is Mathlib's `E₈` after renumbering
+the nodes; in his coordinates the 240 roots are the 112 roots of D₈ and the 128 half-integer vectors with an even
+number of plus signs. On the golden-fold route (the E₈ folding clock's door).
+-/
+
+/-- Twice Moxness's matrix of E₈ simple roots: an integer matrix whose rows are the doubled simple roots, in his
+node order. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 def srm2 : Matrix (Fin 8) (Fin 8) ℤ :=
   !![2, -2, 0, 0, 0, 0, 0, 0;
      0, 2, -2, 0, 0, 0, 0, 0;
@@ -147,63 +204,93 @@ def srm2 : Matrix (Fin 8) (Fin 8) ℤ :=
      0, 0, 0, 0, 2, -2, 0, 0;
      0, 0, 0, 0, 0, 2, -2, 0]
 
-/-- Appendix A's Cartan matrix (the paper's node order, Fig. 7). -/
+/-- The Cartan matrix of E₈ in Moxness's node order. A property of Moxness's fold, on the golden-fold route (the E₈
+folding clock's door). -/
 def cartanM : Matrix (Fin 8) (Fin 8) ℤ :=
   !![2, -1, 0, 0, 0, 0, 0, 0; -1, 2, -1, 0, 0, 0, 0, 0; 0, -1, 2, -1, 0, 0, 0, 0; 0, 0, -1, 2, 0, 0, -1, 0;
      0, 0, 0, 0, 2, -1, 0, 0; 0, 0, 0, 0, -1, 2, -1, 0; 0, 0, 0, -1, 0, -1, 2, -1; 0, 0, 0, 0, 0, 0, -1, 2]
 
-/-- Eq. (8): `E8Cartan = E8srm · E8srmᵀ`. -/
+/-- The doubled simple roots give the Cartan matrix: `srm2 * srm2ᵀ = 4 • cartanM`, so the Gram matrix of Moxness's
+simple roots is the Cartan matrix of E₈. A property of Moxness's fold, on the golden-fold route (the E₈ folding
+clock's door). -/
 theorem srm_cartan : srm2 * srm2ᵀ = 4 • cartanM := by decide +kernel
 
-/-- Bourbaki node `i` is the paper's node `nodeMap i`. -/
+/-- The renumbering of the E₈ nodes: Bourbaki's node i is Moxness's node `nodeMap i`. Part of the fold on the
+golden-fold route (the E₈ folding clock's door). -/
 def nodeMap : Fin 8 → Fin 8 := ![4, 7, 5, 6, 3, 2, 1, 0]
 
-/-- The paper's Cartan matrix is Mathlib's `E₈` after renumbering the nodes. -/
+/-- Moxness's Cartan matrix, renumbered by `nodeMap`, is Mathlib's Cartan matrix `E₈`. A property of Moxness's
+fold, on the golden-fold route (the E₈ folding clock's door). -/
 theorem cartanM_eq_E8 : cartanM.submatrix nodeMap nodeMap = E₈ := by decide +kernel
 
-/-- Eq. (9), doubled: the paper's coordinates `2x` of the vector with Bourbaki simple-root coordinates `v`. -/
+/-- The doubled coordinates, in Moxness's basis, of the lattice vector whose Bourbaki simple-root coordinates are
+v: coordinate k is the sum over the nodes i of v i times coordinate k of the doubled simple root of node i. Part of
+the fold on the golden-fold route (the E₈ folding clock's door). -/
 def toSRE (v : Fin 8 → ℤ) : Fin 8 → ℤ := fun k => ∑ i, v i * srm2 (nodeMap i) k
 
+/-- The squared length of the doubled coordinates is four times the E₈ norm: the sum over k of `toSRE v k` squared
+is 4 vᵀ E₈ v. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 theorem toSRE_norm (v : Fin 8 → ℤ) : ∑ k, toSRE v k ^ 2 = 4 * (v ⬝ᵥ (E₈ *ᵥ v)) := by
   simp [toSRE, srm2, nodeMap, E₈, dotProduct, mulVec, Fin.sum_univ_eight]; ring
 
-/-- The paper's real coordinates of the vector with simple-root coordinates `v`. -/
+/-- The real coordinates, in Moxness's basis, of the lattice vector with simple-root coordinates v: half of
+`toSRE v`. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 noncomputable def sreR (v : Fin 8 → ℤ) : Fin 8 → ℝ := fun k => (toSRE v k : ℝ) / 2
 
-/-- The 112 integer roots of `D₈`, doubled. -/
+/-- The 112 roots of D₈, doubled: the integer vectors with two entries ±2 and the others 0. A property of Moxness's
+fold, on the golden-fold route (the E₈ folding clock's door). -/
 def d8Roots : List (Fin 8 → ℤ) :=
   (List.finRange 8).flatMap fun i => (List.finRange 8).flatMap fun j =>
     if i < j then [2, -2].flatMap fun a => [2, -2].map fun b =>
       fun k => if k = i then a else if k = j then b else 0
     else []
 
-/-- The 128 vectors `(±1, …, ±1)` (doubled `(±½)⁸`) with an even number of plus signs. -/
+/-- The 128 vectors (±1, …, ±1), the doubled vectors (±½, …, ±½), with an even number of plus signs. A property of
+Moxness's fold, on the golden-fold route (the E₈ folding clock's door). -/
 def halfRoots : List (Fin 8 → ℤ) :=
   ((List.range 256).map fun m : ℕ => fun k : Fin 8 => if (m / 2 ^ (k : ℕ)) % 2 = 1 then (1 : ℤ) else -1).filter
     fun w => decide (((List.finRange 8).filter fun k => w k = 1).length % 2 = 0)
 
-/-- Sec. II: the roots of `E₈` in the paper's coordinates are `D₈`'s 112 and the 128 half-integer vectors with an even
-number of plus signs. -/
+/-- In Moxness's doubled coordinates the roots of E₈, the list `RH.E8Hodge.rootList`, are, up to order, the 112
+roots of D₈ together with the 128 half-integer vectors with an even number of plus signs. A property of Moxness's
+fold, on the golden-fold route (the E₈ folding clock's door). -/
 theorem sre_roots_perm : (RH.E8Hodge.rootList.map toSRE).Perm (d8Roots ++ halfRoots) := by decide +kernel
 
-/-! ## 3. The fold onto the record's icosians -/
+/-! ## 3. The fold onto the icosians
 
-/-- The first four rows of the fold, as a quaternion. -/
+Read in the icosian encoding (a, b) ↦ (a + bφ)/2, the fold is the integer map `foldZ`. It sends the 240 roots of E₈
+one to one onto the 120 unit icosians and φ times them, and its first four rows send the roots onto two copies of the
+600-cell, of radii 2 and 2ϕ. On the golden-fold route (the E₈ folding clock's door).
+-/
+
+/-- The first four rows of the folding matrix `foldMat t` applied to x, read as a quaternion: the real part from
+row 0 and the i, j and k parts from rows 1, 2 and 3. Part of the fold on the golden-fold route (the E₈ folding
+clock's door). -/
 noncomputable def topQ (t : ℝ) (x : Fin 8 → ℝ) : Quaternion ℝ :=
   ⟨(foldMat t *ᵥ x) 0, (foldMat t *ᵥ x) 1, (foldMat t *ᵥ x) 2, (foldMat t *ᵥ x) 3⟩
 
+/-- The real part of `topQ t x` is row 0 of `foldMat t` applied to x. Part of the fold on the golden-fold route
+(the E₈ folding clock's door). -/
 @[simp] theorem topQ_re (t : ℝ) (x : Fin 8 → ℝ) : (topQ t x).re = (foldMat t *ᵥ x) 0 := rfl
+/-- The i part of `topQ t x` is row 1 of `foldMat t` applied to x. Part of the fold on the golden-fold route (the
+E₈ folding clock's door). -/
 @[simp] theorem topQ_imI (t : ℝ) (x : Fin 8 → ℝ) : (topQ t x).imI = (foldMat t *ᵥ x) 1 := rfl
+/-- The j part of `topQ t x` is row 2 of `foldMat t` applied to x. Part of the fold on the golden-fold route (the
+E₈ folding clock's door). -/
 @[simp] theorem topQ_imJ (t : ℝ) (x : Fin 8 → ℝ) : (topQ t x).imJ = (foldMat t *ᵥ x) 2 := rfl
+/-- The k part of `topQ t x` is row 3 of `foldMat t` applied to x. Part of the fold on the golden-fold route (the
+E₈ folding clock's door). -/
 @[simp] theorem topQ_imK (t : ℝ) (x : Fin 8 → ℝ) : (topQ t x).imK = (foldMat t *ᵥ x) 3 := rfl
 
-/-- The fold on doubled coordinates `w`, in the record's encoding `(a, b) ↦ (a + bφ)/2`: with `s = w₁ + w₂`,
-`d = w₁ − w₂`, coordinate `k` is `(τd)ₖ + φ (σs)ₖ`. -/
+/-- The fold on doubled integer coordinates w, written as a point of `GoldenIcosian.Q8`, whose coordinates are
+pairs (a, b) standing for (a + bφ)/2: with sᵢ = wᵢ + wᵢ₊₄ and dᵢ = wᵢ − wᵢ₊₄, the four quaternion coordinates are
+(d₀, s₀), (d₁, s₂), (d₃, s₁) and (d₂, s₃). Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 def foldZ (w : Fin 8 → ℤ) : GoldenIcosian.Q8 :=
   ⟨(w 0 - w 4, w 0 + w 4), (w 1 - w 5, w 2 + w 6), (w 3 - w 7, w 1 + w 5), (w 2 - w 6, w 3 + w 7)⟩
 
-/-- The fold at any root `t` of `t² = t + 1`, read in the record's icosians: `R t (foldZ w) = (t/2) · topQ t w`. At
-`t = φ` it is Moxness's fold; at `t = ψ` its Galois conjugate. -/
+/-- At either root t of t² = t + 1, the point `foldZ w` read in the quaternions through `GoldenIcosian.R t` is t/2
+times the fold `topQ t` of w. At t = φ this is Moxness's fold; at t = ψ, its Galois conjugate. Part of the fold on
+the golden-fold route (the E₈ folding clock's door). -/
 theorem fold_real (t : ℝ) (ht : t ^ 2 = t + 1) (w : Fin 8 → ℤ) :
     GoldenIcosian.R t (foldZ w) = (t / 2) • topQ t (fun i => (w i : ℝ)) := by
   ext
@@ -216,25 +303,32 @@ theorem fold_real (t : ℝ) (ht : t ^ 2 = t + 1) (w : Fin 8 → ℤ) :
   · simp [GoldenIcosian.R, GoldenIcosian.cv, foldZ, foldMat, Matrix.mulVec, dotProduct, Fin.sum_univ_eight]
     linear_combination (-((w 2 : ℝ) - w 6) / 2) * ht
 
-/-- On every vector of the lattice the fold's coordinates are even: `foldZ (toSRE v)` is twice an icosian. -/
+/-- For every lattice vector v the coordinates of `foldZ (toSRE v)` are even: halving it and doubling again gives
+it back, so it is twice an icosian. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 theorem fold_even (v : Fin 8 → ℤ) : (foldZ (toSRE v)).half.twice = foldZ (toSRE v) := by
   simp only [foldZ, toSRE, GoldenIcosian.Q8.half, GoldenIcosian.Q8.twice, GoldenIcosian.halfZ, Fin.sum_univ_eight,
     srm2, nodeMap, Prod.mk_add_mk, GoldenIcosian.Q8.mk.injEq, Prod.mk.injEq]
   simp
   omega
 
-/-- **The fold sends the 240 roots of `E₈` onto the record's 240 icosian roots** (`GoldenIcosian.roots`, the 120 units
-and `φ ·` the 120 units). -/
+/-- The fold sends the 240 roots of E₈ one to one onto the 240 icosian roots `GoldenIcosian.roots`, the 120 unit
+icosians and φ times them: the halved folds of `RH.E8Hodge.rootList` are a permutation of `GoldenIcosian.roots`.
+Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 theorem fold_roots_perm :
     (RH.E8Hodge.rootList.map fun v => (foldZ (toSRE v)).half).Perm GoldenIcosian.roots := by decide +kernel
 
+/-- The fold is homogeneous: `topQ t (c • x) = c • topQ t x`. Part of the fold on the golden-fold route (the E₈
+folding clock's door). -/
 theorem topQ_smul (t c : ℝ) (x : Fin 8 → ℝ) : topQ t (c • x) = c • topQ t x := by
   ext <;> simp [Matrix.mulVec_smul]
 
+/-- The inverse of the golden ratio is φ − 1. Part of the fold on the golden-fold route (the E₈ folding clock's
+door). -/
 theorem inv_gold_eq : goldenRatio⁻¹ = goldenRatio - 1 := by
   rw [inv_goldenRatio]; linarith [goldenRatio_add_goldenConj]
 
-/-- The fold of a lattice vector is `2ϕ` times its icosian. -/
+/-- The fold of a lattice vector is 2ϕ times its icosian: `topQ φ (sreR v)` is 2(φ − 1) times `GoldenIcosian.R φ`
+of the halved `foldZ (toSRE v)`. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 theorem fold_key (v : Fin 8 → ℤ) :
     topQ goldenRatio (sreR v) = (2 * (goldenRatio - 1)) • GoldenIcosian.R goldenRatio (foldZ (toSRE v)).half := by
   have hφ : goldenRatio ≠ 0 := goldenRatio_ne_zero
@@ -252,9 +346,10 @@ theorem fold_key (v : Fin 8 → ℤ) :
   congr 1
   rw [show (2 : ℝ) * (goldenRatio - 1) = 2 * goldenRatio⁻¹ by rw [inv_gold_eq]]; ring
 
-/-- **Secs. I and VI of the paper.** The first four rows of `H4fold`, applied to the roots of `E₈` (`vᵀ E₈ v = 2`, in the
-paper's coordinates), give exactly the record's unit icosians `Uset φ` scaled by `2` together with `Uset φ` scaled by
-`2ϕ`. -/
+/-- The first four rows of `H4fold`, applied to the roots of E₈ (the vectors v with vᵀ E₈ v = 2, in Moxness's
+coordinates), give exactly the unit icosians `GoldenIcosian.Uset φ` scaled by 2 together with the same set scaled
+by 2ϕ: two copies of the 600-cell, with radii in the ratio Φ. A property of Moxness's fold, on the golden-fold
+route (the E₈ folding clock's door). -/
 theorem fold_image :
     (fun v => topQ goldenRatio (sreR v)) '' {v : Fin 8 → ℤ | v ⬝ᵥ (E₈ *ᵥ v) = 2} =
       (fun u => (2 : ℝ) • u) '' GoldenIcosian.Uset goldenRatio ∪
@@ -284,7 +379,8 @@ theorem fold_image :
       obtain ⟨v, hv, hEq⟩ := List.mem_map.1 (fold_roots_perm.symm.subset hr)
       exact ⟨v, hv, by rw [fold_key, hEq]⟩
 
-/-- The fold is one to one on the roots. -/
+/-- The fold is one to one on the roots of E₈. A property of Moxness's fold, on the golden-fold route (the E₈
+folding clock's door). -/
 theorem fold_injOn : Set.InjOn (fun v => topQ goldenRatio (sreR v)) {v : Fin 8 → ℤ | v ⬝ᵥ (E₈ *ᵥ v) = 2} := by
   rw [RH.E8Hodge.roots_eq_rootList]
   intro v hv v' hv' h
@@ -295,12 +391,20 @@ theorem fold_injOn : Set.InjOn (fun v => topQ goldenRatio (sreR v)) {v : Fin 8 �
   simp only [fold_key] at h
   exact GoldenIcosian.R_injective_phi (smul_right_injective _ hc h)
 
-/-! ## 4. The counting function: `E₈`'s count is the icosian count on a trace slice -/
+/-! ## 4. The counting function: the count of E₈ is the icosian count on a trace slice
 
+The E₈ norm of a lattice vector is the twisted trace of the norms of its icosian read at φ and at ψ, and the
+internal coordinate of the cut-and-project scheme is the Galois conjugate of the fold. On the golden-fold route
+(the E₈ folding clock's door).
+-/
+
+/-- Doubling a point of `GoldenIcosian.Q8` multiplies its `e8norm`, the sum of the squares of its eight integer
+coordinates, by 4. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 theorem e8norm_twice (p : GoldenIcosian.Q8) : GoldenIcosian.e8norm p.twice = 4 * GoldenIcosian.e8norm p := by
   simp [GoldenIcosian.e8norm, GoldenIcosian.Q8.twice]; ring
 
-/-- The icosian of a lattice vector has record norm twice the vector's `E₈` norm. -/
+/-- The icosian of a lattice vector v has `e8norm` twice the E₈ norm of v: the `e8norm` of the halved
+`foldZ (toSRE v)` is 2 vᵀ E₈ v. Part of the fold on the golden-fold route (the E₈ folding clock's door). -/
 theorem e8norm_fold (v : Fin 8 → ℤ) :
     GoldenIcosian.e8norm (foldZ (toSRE v)).half = 2 * (v ⬝ᵥ (E₈ *ᵥ v)) := by
   have h1 := e8norm_twice (foldZ (toSRE v)).half
@@ -310,38 +414,49 @@ theorem e8norm_fold (v : Fin 8 → ℤ) :
   rw [h2, toSRE_norm] at h1
   linarith
 
-/-- **The counting function through the fold.** For every `v : ℤ⁸`, with `p = (foldZ (toSRE v)).half`, `vᵀ E₈ v` is
-twice the sum of the squared norms of `p` at `φ` and at `ψ`, weighted by `2/(5 + √5)` and `2/(5 − √5)` (the sealed
-`GoldenIcosian.e8_twisted_trace` applied to the fold). On the path: this is the identity under which `E₈`'s count
-(`240 σ₃(n)`, `L = ζ(s) ζ(s − 3)`, sealed `ZE8_eq_zeta`) is read as the icosian count on a trace slice. -/
+/-- The E₈ norm through the fold: for every v in ℤ⁸, with p the icosian of v, vᵀ E₈ v is twice the sum of the
+squared norm of p read at φ divided by (5 + √5)/2 and the squared norm of p read at ψ divided by (5 − √5)/2. It is
+`GoldenIcosian.e8_twisted_trace` applied to the fold, the identity under which the count of E₈, 240 σ₃(n) with
+L-function ζ(s) ζ(s − 3), is read as the icosian count on a trace slice. A reading of E₈ through the fold of the
+golden-fold route (the E₈ folding clock's door). -/
 theorem norm_eq_twisted_trace (v : Fin 8 → ℤ) :
     ((v ⬝ᵥ (E₈ *ᵥ v) : ℤ) : ℝ) =
       2 * (Quaternion.normSq (GoldenIcosian.R goldenRatio (foldZ (toSRE v)).half) / ((5 + √5) / 2) +
            Quaternion.normSq (GoldenIcosian.R goldenConj (foldZ (toSRE v)).half) / ((5 - √5) / 2)) := by
   rw [← GoldenIcosian.e8_twisted_trace, e8norm_fold]; push_cast; ring
 
-/-- The internal coordinate of the cut-and-project is the fold's Galois conjugate: the twisted trace reads the icosian
-through `foldMat φ` and `foldMat ψ`. -/
+/-- The internal coordinate of the cut-and-project scheme is the fold's Galois conjugate:
+`GoldenIcosian.R ψ (foldZ w)` is ψ/2 times `topQ ψ` of w, so the twisted trace reads the icosian through
+`foldMat φ` and `foldMat ψ`. A property of Moxness's fold, on the golden-fold route (the E₈ folding clock's door). -/
 theorem fold_real_conj (w : Fin 8 → ℤ) :
     GoldenIcosian.R goldenConj (foldZ w) = (goldenConj / 2) • topQ goldenConj (fun i => (w i : ℝ)) :=
   fold_real goldenConj goldenConj_sq w
 
-/-! ## 5. The ninth eigenvalue: the McKay graph of the 600-cell -/
+/-! ## 5. The ninth eigenvalue: the McKay graph of the 600-cell
+
+The nine eigenvalues of the affine E₈ graph are the nine values of 2 Re q on the 120 unit icosians, and the
+eigenvector of the eigenvalue 2 is the vector of marks, whose squares add up to 120. On the golden-fold route (the
+E₈ folding clock's door).
+-/
 
 open RH.Connect.E8Arithmetic
 
-/-- The McKay graph of the binary icosahedral group, the affine `E₈` diagram (the record's `e8Aff`, node `8` the extra
-node), as an adjacency matrix. -/
+/-- The adjacency matrix of the McKay graph of the binary icosahedral group, the affine E₈ diagram: 2 − `e8Aff`,
+with node 8 the extra node. A reading of E₈ through the fold of the golden-fold route (the E₈ folding clock's
+door). -/
 def mckayAdj : Matrix (Fin 9) (Fin 9) ℤ := 2 - e8Aff
 
-/-- An integer matrix acting on a vector of `ℤ[φ]`, in the record's encoding `(a, b) ↦ a + bφ` of `GoldenIcosian.cm`. -/
+/-- An integer matrix acting on a vector over ℤ[φ], each entry a pair (a, b) standing for a + bφ and multiplied as
+in `GoldenIcosian.cm`. A reading of E₈ through the fold of the golden-fold route (the E₈ folding clock's door). -/
 def actZ2 (A : Matrix (Fin 9) (Fin 9) ℤ) (χ : Fin 9 → GoldenIcosian.Z2) : Fin 9 → GoldenIcosian.Z2 :=
   fun i => ∑ j, A i j • χ j
 
-/-- The nine values `2, Φ, 1, ϕ, 0, −ϕ, −1, −Φ, −2` (encoded `a + bφ`). -/
+/-- The nine values 2, Φ, 1, ϕ, 0, −ϕ, −1, −Φ, −2, each a pair (a, b) standing for a + bφ. A reading of E₈ through
+the fold of the golden-fold route (the E₈ folding clock's door). -/
 def mckayVal : Fin 9 → GoldenIcosian.Z2 := ![(2, 0), (0, 1), (1, 0), (-1, 1), (0, 0), (1, -1), (-1, 0), (0, -1), (-2, 0)]
 
-/-- An eigenvector for each value (columns of the character table of the binary icosahedral group). -/
+/-- An eigenvector for each of the nine values, with entries in ℤ[φ]: the columns of the character table of the
+binary icosahedral group. A reading of E₈ through the fold of the golden-fold route (the E₈ folding clock's door). -/
 def mckayVec : Fin 9 → Fin 9 → GoldenIcosian.Z2 :=
   ![![(6, 0), (3, 0), (4, 0), (2, 0), (5, 0), (4, 0), (3, 0), (2, 0), (1, 0)],
     ![(1, 0), (-1, 1), (1, 0), (-1, 1), (0, 0), (-1, 0), (0, -1), (0, -1), (-1, 0)],
@@ -353,41 +468,54 @@ def mckayVec : Fin 9 → Fin 9 → GoldenIcosian.Z2 :=
     ![(1, 0), (1, -1), (-1, 0), (-1, 1), (0, 0), (-1, 0), (0, 1), (0, -1), (1, 0)],
     ![(6, 0), (-3, 0), (-4, 0), (2, 0), (-5, 0), (4, 0), (-3, 0), (2, 0), (-1, 0)]]
 
-/-- **The nine eigenvalues of the affine `E₈` graph.** For each `k`, `mckayVec k` is a nonzero eigenvector of the
-adjacency `2 − e8Aff` with eigenvalue `mckayVal k`; the nine values are distinct; `mckayVec 0`, for the eigenvalue `2`, is
-the record's marks vector. On the path: the ninth node's eigenvalue and the 600-cell's values below. -/
+/-- The nine eigenvalues of the affine E₈ graph: for each k, `mckayVec k` is a nonzero eigenvector of the adjacency
+matrix 2 − `e8Aff` with eigenvalue `mckayVal k`; the nine values are distinct; and `mckayVec 0`, for the eigenvalue
+2, is the vector of marks `e8Marks`. A reading of E₈ through the fold of the golden-fold route (the E₈ folding
+clock's door). -/
 theorem mckay_eigen :
     (∀ k, actZ2 mckayAdj (mckayVec k) = fun i => GoldenIcosian.cm (mckayVal k) (mckayVec k i)) ∧
     (∀ k, mckayVec k ≠ 0) ∧ Function.Injective mckayVal ∧ (fun i => ((e8Marks i, 0) : GoldenIcosian.Z2)) = mckayVec 0 := by
   decide +kernel
 
-/-- **The same nine numbers on the 600-cell.** Over the record's 120 unit icosians, the coordinate `x0` (that is,
-`2 Re q` as `a + bφ`) takes each value `mckayVal k` exactly `1, 12, 20, 12, 30, 12, 20, 12, 1` times, and no other value. -/
+/-- The same nine numbers on the 600-cell: over the 120 unit icosians `GoldenIcosian.units`, the coordinate x0,
+which is 2 Re q written as a + bφ, takes the value `mckayVal k` exactly 1, 12, 20, 12, 30, 12, 20, 12, 1 times for
+k = 0, …, 8, and no other value. A reading of E₈ through the fold of the golden-fold route (the E₈ folding clock's
+door). -/
 theorem units_re_count :
     (∀ k, (GoldenIcosian.units.filter fun u => u.x0 = mckayVal k).length = ![1, 12, 20, 12, 30, 12, 20, 12, 1] k) ∧
     ∀ u ∈ GoldenIcosian.units, ∃ k, u.x0 = mckayVal k := by
   decide +kernel
 
-/-- The ninth eigenvalue's eigenvector against the 600-cell: `Σ marks² = 120 = #(unit icosians)`, joining the sealed
-`mckay_marks` (`RH.Connect.E8Arithmetic`) and `Uset_ncard` (`GoldenIcosian`). -/
+/-- The squares of the marks of affine E₈ add up to the number of unit icosians: the sum of `e8Marks i` squared is
+the cardinality of `GoldenIcosian.Uset φ`, namely 120. It joins `mckay_marks` and `Uset_ncard`. A reading of E₈
+through the fold of the golden-fold route (the E₈ folding clock's door). -/
 theorem marks_sq_eq_card : ∑ i, e8Marks i ^ 2 = ((GoldenIcosian.Uset goldenRatio).ncard : ℤ) := by
   rw [GoldenIcosian.Uset_ncard]; exact mckay_marks.2.2.2.2.2.2.2
 
-/-! ## 6. The second shell: `r(2) = 2160 = 240 · σ₃(2)`, read through the fold -/
+/-! ## 6. The second shell: `r(2) = 2160 = 240 · σ₃(2)`, read through the fold
 
-/-- The rational part of `4ν`, `ν` the reduced norm of the icosian of `v` (encoding `a + bφ`), is `2 vᵀ E₈ v`: the
-shell `vᵀ E₈ v = 2n` is the slice `ν = n + bφ` (the sealed `nrdRaw_fst` and `e8norm_fold`). -/
+The 2160 vectors of E₈ with vᵀ E₈ v = 4 are listed and shown to be the whole shell; split by the reduced norm ν of
+their icosian they number 120 · (1, 5, 6, 5, 1), where 1, 5, 6, 5, 1 is 1 at a ν of norm one and 1 + N(ν)
+otherwise. On the golden-fold route (the E₈ folding clock's door).
+-/
+
+/-- The rational part of 4ν, with ν the reduced norm of the icosian of v written a + bφ, is 2 vᵀ E₈ v. So the shell
+vᵀ E₈ v = 2n is the slice of reduced norms with rational part n. A reading of E₈ through the fold of the
+golden-fold route (the E₈ folding clock's door). -/
 theorem nrd_fst_fold (v : Fin 8 → ℤ) : ((foldZ (toSRE v)).half.nrdRaw).1 = 2 * RH.DLadder.Qi v := by
   rw [GoldenIcosian.nrdRaw_fst, e8norm_fold]; rfl
 
-/-- Unpack: digit `i` of `c` in base 21, minus 10. -/
+/-- Unpacking a vector from a code: entry i is digit i of c in base 21, minus 10. A reading of E₈ through the fold
+of the golden-fold route (the E₈ folding clock's door). -/
 def decode21 (c : ℕ) : Fin 8 → ℤ := fun i => (((c / 21 ^ (i : ℕ)) % 21 : ℕ) : ℤ) - 10
 
-/-- Pack: `Σᵢ (vᵢ + 10)·21ⁱ`. -/
+/-- Packing a vector into a code: the sum over i of (vᵢ + 10) · 21ⁱ, with each shifted entry cut at 0 by
+`Int.toNat`. A reading of E₈ through the fold of the golden-fold route (the E₈ folding clock's door). -/
 def enc21 (v : Fin 8 → ℤ) : ℕ := ∑ i : Fin 8, (v i + 10).toNat * 21 ^ (i : ℕ)
 
 set_option maxRecDepth 100000 in
-/-- The vectors of `E₈` with `vᵀ E₈ v = 4` (Bourbaki simple-root coordinates), packed, in increasing order. -/
+/-- The packed vectors v of E₈ with vᵀ E₈ v = 4, in Bourbaki simple-root coordinates, in increasing order. A
+reading of E₈ through the fold of the golden-fold route (the E₈ folding clock's door). -/
 def shell2Codes : List ℕ := [
   14940031854, 14940031855, 14940032296, 14940041557, 14940041578, 14940236038, 14940236059, 14940245320, 14940245761, 14940245762, 14944320139, 14944320160,
   14944329421, 14944329862, 14944329863, 14944523902, 14944524343, 14944524344, 14944533604, 14944533605, 14944533625, 14944533626, 14944534046, 14944534067,
@@ -571,22 +699,30 @@ def shell2Codes : List ℕ := [
   22878539200, 22878539221, 22882613598, 22882613599, 22882614040, 22882623301, 22882623322, 22882817782, 22882817803, 22882827064, 22882827505, 22882827506
 ]
 
-/-- The second shell, decoded. -/
+/-- The second shell of E₈: the codes `shell2Codes`, decoded. A reading of E₈ through the fold of the golden-fold
+route (the E₈ folding clock's door). -/
 def shell2 : List (Fin 8 → ℤ) := shell2Codes.map decode21
 
 set_option maxRecDepth 100000 in
+/-- The codes are strictly increasing, the decoded list has 2160 entries, each with vᵀ E₈ v = 4, and packing the
+decoded list gives the codes back. A reading of E₈ through the fold of the golden-fold route (the E₈ folding
+clock's door). -/
 theorem shell2_spec :
     shell2Codes.IsChain (· < ·) ∧ shell2.length = 2160 ∧ (∀ v ∈ shell2, RH.DLadder.Qi v = 4) ∧
       shell2.map enc21 = shell2Codes := by
   decide +kernel
 
+/-- The decoded second shell has no repeated vector. A reading of E₈ through the fold of the golden-fold route (the
+E₈ folding clock's door). -/
 theorem shell2_nodup : shell2.Nodup := by
   obtain ⟨hc, -, -, he⟩ := shell2_spec
   apply List.Nodup.of_map enc21
   rw [he]
   exact (List.isChain_iff_pairwise.mp hc).imp (fun h => ne_of_lt h)
 
-/-- **The list is the whole second shell**, by the sealed count `rE8 2 = 240 σ₃(2)`. -/
+/-- The list is the whole second shell: the set of v in ℤ⁸ with vᵀ E₈ v = 4 is the set of entries of `shell2`, by
+the count `RH.DLadder.rE8_eq`, which gives 240 σ₃(2) = 2160 such vectors. A reading of E₈ through the fold of the
+golden-fold route (the E₈ folding clock's door). -/
 theorem shell2_eq : {v : Fin 8 → ℤ | RH.DLadder.Qi v = 4} = {v | v ∈ shell2} := by
   have hS : ({v : Fin 8 → ℤ | RH.DLadder.Qi v = 4}).ncard = 2160 := by
     have h := RH.DLadder.rE8_eq 2 (by norm_num)
@@ -602,15 +738,18 @@ theorem shell2_eq : {v : Fin 8 → ℤ | RH.DLadder.Qi v = 4} = {v | v ∈ shell
   · rw [hS, hT, Set.ncard_coe_finset, List.toFinset_card_of_nodup shell2_nodup, shell2_spec.2.1]
   · exact Set.finite_of_ncard_ne_zero (by rw [hS]; norm_num)
 
-/-- `4ν` for the five reduced norms met on the second shell, `ν = φ⁻², 2, φ + 2, 2φ + 2, 3φ + 2` (`= 2 + bφ`,
-`b = −1, …, 3`). -/
+/-- The values 4ν for the five reduced norms met on the second shell, ν = φ⁻², 2, φ + 2, 2φ + 2, 3φ + 2, that is
+ν = 2 + bφ for b = −1, …, 3; each a pair (a, b) standing for a + bφ. A reading of E₈ through the fold of the
+golden-fold route (the E₈ folding clock's door). -/
 def shell2Nu : Fin 5 → GoldenIcosian.Z2 := ![(8, -4), (8, 0), (8, 4), (8, 8), (8, 12)]
 
-/-- The norm `N(a + bφ) = a² + ab − b²` (the sealed `norm_form_real`, on integers). -/
+/-- The norm from ℚ(√5) on ℤ[φ]: N(a + bφ) = a² + ab − b², in the pair encoding. A reading of E₈ through the fold
+of the golden-fold route (the E₈ folding clock's door). -/
 def normZ (z : GoldenIcosian.Z2) : ℤ := z.1 ^ 2 + z.1 * z.2 - z.2 ^ 2
 
-/-- The five `ν` have norms `1, 4, 5, 4, 1`; the numbers `1, 5, 6, 5, 1` are `1` at a norm-one `ν` and `1 + N(ν)`
-otherwise; twice `σ₃(2)` is their sum. -/
+/-- The five values of ν have norms 1, 4, 5, 4, 1; the numbers 1, 5, 6, 5, 1 are 1 where the norm is one and
+1 + N(ν) otherwise; and twice σ₃(2) is their sum, 18. A reading of E₈ through the fold of the golden-fold route
+(the E₈ folding clock's door). -/
 theorem shell2_hecke :
     (∀ k, normZ ((shell2Nu k).1 / 4, (shell2Nu k).2 / 4) = ![1, 4, 5, 4, 1] k) ∧
     (∀ k, (![1, 5, 6, 5, 1] k : ℤ) =
@@ -620,16 +759,19 @@ theorem shell2_hecke :
   refine ⟨by decide, by decide, by decide⟩
 
 set_option maxRecDepth 100000 in
-/-- On the list, the icosians' norms take the five values `shell2Nu`, `120 · (1, 5, 6, 5, 1)` times. -/
+/-- On the second shell the reduced norms of the icosians take the five values of `shell2Nu`, the k-th exactly 120
+times the k-th of (1, 5, 6, 5, 1), and no other value. A reading of E₈ through the fold of the golden-fold route
+(the E₈ folding clock's door). -/
 theorem shell2_split :
     (∀ k, (shell2.filter fun v => (foldZ (toSRE v)).half.nrdRaw = shell2Nu k).length = 120 * ![1, 5, 6, 5, 1] k) ∧
     ∀ v ∈ shell2, ∃ k, (foldZ (toSRE v)).half.nrdRaw = shell2Nu k := by
   decide +kernel
 
-/-- **`r(2) = 2160 = 240 · 9`, through the fold.** The vectors of `E₈` with `vᵀ E₈ v = 4` number `240 σ₃(2)`,
-`σ₃(2) = 9` (the sealed `rE8_eq`); split by the reduced norm `ν` of their icosian they number `120 · (1, 5, 6, 5, 1)`
-over `ν = φ⁻², 2, φ + 2, 2φ + 2, 3φ + 2`, and every one has its `ν` among the five. On the path: `E₈`'s counting
-function (`L = ζ(s) ζ(s − 3)`, the E8-lines door) against the golden one (`ζ_{ℚ(√5)} = ζ · L(χ₅)`). -/
+/-- The second shell through the fold: the vectors of E₈ with vᵀ E₈ v = 4 number 240 σ₃(2), with σ₃(2) = 9; split
+by the reduced norm ν of their icosian they number 120 · (1, 5, 6, 5, 1) over ν = φ⁻², 2, φ + 2, 2φ + 2, 3φ + 2;
+and every one has its ν among the five. It sets the counting function of E₈, with L-function ζ(s) ζ(s − 3), against
+that of the golden field, whose zeta function is ζ · L(·, χ₅). A reading of E₈ through the fold of the golden-fold
+route (the E₈ folding clock's door). -/
 theorem second_shell :
     {v : Fin 8 → ℤ | RH.DLadder.Qi v = 4}.ncard = 240 * ArithmeticFunction.sigma 3 2 ∧
     ArithmeticFunction.sigma 3 2 = 9 ∧
@@ -650,7 +792,7 @@ theorem second_shell :
 
 end RH.Connect.H4Fold
 
-/-! Axiom check (no `sorry`, no axiom beyond the standard three). -/
+/-! The main statements, each printed with what it depends on. -/
 #print axioms RH.Connect.H4Fold.det_foldMat
 #print axioms RH.Connect.H4Fold.det_div_det
 #print axioms RH.Connect.H4Fold.foldMat_eq_conj
