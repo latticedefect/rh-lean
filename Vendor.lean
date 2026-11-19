@@ -3190,6 +3190,7 @@ import Vendor.Whole.Nov15.FarPairingDoor
 import Vendor.Whole.Nov15.GoldenDoor
 import Vendor.Whole.Nov15.KFarPairing
 import Vendor.Whole.Nov15.MultiplierCover
+import Vendor.Whole.Nov15.OneSidedFarDoor
 import Vendor.Whole.Nov15.PhotonFreeDoor
 import Vendor.Whole.Nov15.PieceTransform
 import Vendor.Whole.Nov15.PositivityDoor
@@ -3232,6 +3233,7 @@ import Vendor.Whole.Nov17.CriticalDuality
 import Vendor.Whole.Nov17.CutOverlap
 import Vendor.Whole.Nov17.EisensteinIndex
 import Vendor.Whole.Nov17.GalerkinRepair
+import Vendor.Whole.Nov17.GhostHost
 import Vendor.Whole.Nov17.GrossKeatingHeight
 import Vendor.Whole.Nov17.GroundStateRepair
 import Vendor.Whole.Nov17.HeckeReality
@@ -3246,6 +3248,7 @@ import Vendor.Whole.Nov17.Mollify
 import Vendor.Whole.Nov17.RealAxisDoor
 import Vendor.Whole.Nov17.SoftLower
 import Vendor.Whole.Nov17.SquareDoor
+import Vendor.Whole.Nov17.WidenCoreAttempt
 import Vendor.Whole.Nov17.ZeroModel
 import Vendor.Whole.Nov17.ZeroSidePolar
 import Vendor.Whole.Nov18.ApproxGround

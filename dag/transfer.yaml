@@ -29725,3 +29725,15 @@ transfers:
     node: whole:Vendor.Whole.Nov17.RealAxisDoor
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.RealAxisDoor by lake build Vendor.Whole.Nov17.RealAxisDoor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedFarDoor.lean@eae8e1d3b (whole file)"
+    node: whole:Vendor.Whole.Nov15.OneSidedFarDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.OneSidedFarDoor by lake build Vendor.Whole.Nov15.OneSidedFarDoor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/ghost_parity/GhostHost.lean@eae8e1d3b (whole file)"
+    node: whole:Vendor.Whole.Nov17.GhostHost
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.GhostHost by lake build Vendor.Whole.Nov17.GhostHost, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/widen_core_attempt/WidenCoreAttempt.lean@eae8e1d3b (whole file)"
+    node: whole:Vendor.Whole.Nov17.WidenCoreAttempt
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.WidenCoreAttempt by lake build Vendor.Whole.Nov17.WidenCoreAttempt, hashed in statements.lock; no statement file per theorem"
