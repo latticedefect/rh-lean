@@ -849,7 +849,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="ctl"><label for="egd">rung D = <b id="egdv"></b></label><input id="egd" type="range" min="2.2" max="32" step="0.1" value="8"></div>
     <div class="ctl"><label for="egu">the flip r ↦ 2M − r: <b id="eguv"></b> of the way</label><input id="egu" type="range" min="0" max="1" step="0.01" value="0"></div>
     <div class="ctl"><label for="egk">the cycle winds <b id="egkv"></b> times round the loop</label><input id="egk" type="range" min="1" max="6" step="1" value="2"></div>
-    <div><button class="btn" id="egplay" type="button">Flip</button> <button class="btn" id="egdplay" type="button">Play the dimension</button></div>
+    <div><button class="btn" id="egplay" type="button">Flip</button> <button class="btn" id="egdplay" type="button">Play the dimension</button> <button class="btn" id="egwalk" type="button">Walk</button></div>
   </div></div>
   <div class="grid2" style="margin-top:14px">
     <div class="chart"><h4>The loop in space</h4>
@@ -862,8 +862,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div class="cap" id="etor-cap" style="margin-top:6px"></div></div>
   </div>
   <div class="grid-sp" style="margin-top:14px">
-    <div class="chart"><h4>The same loop, unrolled: the cycle forth and back</h4><div class="cap" id="ergo2-cap"></div><div id="c-ergo2"></div>
-      <div class="legend"><span><span class="chip" style="background:var(--c1)"></span>outer ergosphere</span><span><span class="chip" style="background:var(--c2)"></span>inner ergosphere</span><span><span class="chip" style="background:var(--live)"></span>the cycle</span><span><span class="chip" style="background:var(--ink)"></span>the touches, r = M</span></div></div>
+    <div class="chart"><h4>The same loop, unrolled: two walkers, flip and reflection</h4><div class="cap" id="ergo2-cap"></div><div id="c-ergo2"></div>
+      <div class="legend"><span><span class="chip" style="background:var(--live)"></span>walker A, home at the outer equator</span><span><span class="chip" style="background:var(--equiv)"></span>walker B, home at the ring</span><span><span class="chip" style="background:var(--c1);opacity:.45"></span>outer ergosphere side</span><span><span class="chip" style="background:var(--c2);opacity:.45"></span>inner side</span><span><span class="chip" style="background:var(--ink)"></span>the touches, where the flip acts</span></div></div>
     <div class="stats" id="ergo-stats"></div>
   </div>
   <p class="note" id="ergo-note"></p>
@@ -2343,6 +2343,10 @@ $('spplay').addEventListener('click', () => { if (SPRUN){ cancelAnimationFrame(S
 // ---------- where the two ergospheres touch ----------
 // r_E±(θ) = M ± √(M² − a²cos²θ); at θ = iy, cos θ = cosh y, and both reach r = M at y* = arcosh(M/a) = ½ log(r₊/r₋). Drawn in (Re ρ, Im ρ, z), ρ = √(r² + a²) sin θ, z = r cos θ.
 const EGV = {yaw: 0.85, pitch: 0.3}; let EGD = 8, EGU = 0, EGRUN = 0;
+const EGW = {T: 0, run: 0, R: null};   // the two walkers on the unrolled loop: T legs travelled, the animation frame, their routes in pixels
+function placeWalkers(){ if (!EGW.R) return; const NL = EGW.R.A.length, T = EGW.T % NL, j = Math.floor(T), fr = T - j;
+  for (const w of ['A', 'B']){ const L = EGW.R[w][j], q = L[Math.round(fr * (L.length - 1))], c = $('egw' + w), t = $('egw' + w + 't'); if (!c) continue;
+    c.setAttribute('cx', q[0]); c.setAttribute('cy', q[1]); t.setAttribute('x', q[0] + 10); t.setAttribute('y', q[1] + 4); } }
 function ergoCurves(D, u){ const k = kerrOf(D), M = k.M, a = k.a, ys = Math.acosh(M / a), fl = r => (1 - u) * r + u * (2 * M - r), out = [[], []];
   for (const sg of [1, -1]){ const P = out[sg > 0 ? 0 : 1];
     for (let i = 0; i <= 90; i++){ const th = Math.PI / 2 * (1 - i / 90), r = fl(M + sg * Math.sqrt(Math.max(0, M * M - a * a * Math.cos(th) ** 2))); P.push([Math.sqrt(r * r + a * a) * Math.sin(th), 0, r * Math.cos(th), i / 90, r, 0]); }
@@ -2364,25 +2368,28 @@ function renderErgo(){ const E = ergoCurves(EGD, EGU), k = E.k, {g, W} = setupCa
   $('egdv').textContent = EGD.toFixed(1); $('eguv').textContent = Math.round(100 * EGU) + '%';
   $('ergo-stats').innerHTML = [[k.rp.toFixed(3), 'outer horizon r₊'], [k.rm.toFixed(3), 'inner horizon r₋'], [k.M.toFixed(3), 'r = M: the radius the flip fixes, where the two surfaces touch'], [E.ys.toFixed(4), 'the imaginary angle of the touch, ½ log(r₊/r₋)'], [(k.rp / k.rm).toFixed(2), 'r₊/r₋ = D − 1: the level whose window has that half-width']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
-  // the cycle unrolled: EGK windings of four legs (outer north forth, inner north back, inner south forth, outer south back, as drawErgoTorus's loop),
-  // two units a leg (real angle 0..1, imaginary 1..2). A leg run back is drawn mirrored, so each leg is a wedge whose edges are the two surfaces at that angle:
-  // forth ▷ and back ◁, meeting at the touches (x ≡ 2 mod 4) and at the equators (x ≡ 0 mod 4). The cycle runs on one edge of each wedge.
-  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 260, m = {l: 40, r: 12, t: 22, b: 30}, NL = 4 * EGK, X1 = 2 * NL, ppu = (W2 - m.l - m.r) / X1;
-  const LEGS = [[0, 1], [1, -1], [1, 1], [0, -1]], xs = (j, s) => 2 * j + (LEGS[j % 4][1] > 0 ? s : 2 - s), NAMES = ['equator', 'pole', 'touch', 'pole'];
+  // the two walkers unrolled: EGK windings of four legs, two units a leg (real angle 0..1, imaginary 1..2), a leg run back drawn mirrored.
+  // A starts at its home, the outer equator, and runs drawErgoTorus's loop (outer north forth, inner north back, inner south forth, outer south back);
+  // B starts at its home, the ring, and runs the flip of it (inner, outer, outer, inner). At every touch (x ≡ 2 mod 4) they meet at r = M and the flip
+  // trades their surfaces; at every equator (x ≡ 0 mod 4) the reflection takes north to south. So each arrives at the other's home, then at its own.
+  const b = $('c-ergo2'), W2 = Math.max(260, b.clientWidth), H2 = 270, m = {l: 40, r: 12, t: 24, b: 30}, NL = 4 * EGK, X1 = 2 * NL, ppu = (W2 - m.l - m.r) / X1;
+  const xs = (j, s) => 2 * j + (j % 2 ? 2 - s : s), SURF_A = [0, 1, 1, 0], tick = v => v % 4 === 0 ? ((v / 4) % 2 ? 'swapped' : 'home') : v % 4 === 2 ? 'touch' : 'pole';
   const xt = []; for (let v = 0; v <= X1; v++) if (ppu >= 34 || (ppu >= 17 ? v % 2 === 0 : v % 4 === 2)) xt.push(v);
-  const f = frame(W2, H2, m, [0, X1], [0, 2 * k.M * 1.04], {xt, xfmt: v => NAMES[v % 4]}), yM = f.sy(k.M);
+  const f = frame(W2, H2, m, [0, X1], [0, 2 * k.M * 1.04], {xt, xfmt: tick}), yM = f.sy(k.M), small = 'class="lbl muted" style="font-size:10.5px"';
   let sv = '';
   for (let i = 0; i < EGK * 2; i++) sv += `<rect x="${f.sx(1 + 4 * i)}" y="${m.t}" width="${f.sx(3 + 4 * i) - f.sx(1 + 4 * i)}" height="${H2 - m.t - m.b}" style="fill:var(--muted);fill-opacity:.07"/>`;
   for (let j = 0; j < NL; j++) E.out.forEach((C, w) => { const d = path(C.map(p => [xs(j, p[3]), p[4]]), f.sx, f.sy);
-    sv += `<path d="${d}L${f.sx(xs(j, 0)).toFixed(1)},${yM.toFixed(1)}Z" style="fill:var(--c${w + 1});fill-opacity:.16;stroke:none"/><path d="${d}" style="fill:none;stroke:var(--c${w + 1});stroke-width:1.3"/>`; });
-  { const r0 = E.out[0][0][4], r1 = E.out[1][0][4]; for (let i = 0; i <= NL / 2; i++) sv += `<line x1="${f.sx(4 * i)}" x2="${f.sx(4 * i)}" y1="${f.sy(r0)}" y2="${f.sy(r1)}" style="stroke:var(--ink);stroke-opacity:.45;stroke-width:1.2"/>`; }   // the wedges' bases: the equator, ring to outer equator
-  sv += `<line x1="${m.l}" x2="${W2 - m.r}" y1="${yM}" y2="${yM}" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="${m.l + 6}" y="${yM - 5}" class="lbl muted" style="font-size:10.5px">r = M, fixed by the flip</text>`;
-  if (ppu >= 40) sv += `<text x="${f.sx(0.5)}" y="${m.t - 6}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">real</text><text x="${f.sx(2)}" y="${m.t - 6}" text-anchor="middle" class="lbl muted" style="font-size:10.5px">imaginary</text>`;
-  const cyc = []; for (let j = 0; j < NL; j++){ const C = E.out[LEGS[j % 4][0]], seq = LEGS[j % 4][1] > 0 ? C : C.slice().reverse(); for (const p of seq) cyc.push([xs(j, p[3]), p[4]]); }
-  sv += `<path d="${path(cyc, f.sx, f.sy)}" style="fill:none;stroke:var(--live);stroke-width:2.6;stroke-linejoin:round"/>`;
-  for (let i = 0; i < 2 * EGK; i++) sv += `<circle cx="${f.sx(2 + 4 * i)}" cy="${yM}" r="4.5" style="fill:var(--ink)"/>`;
-  b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + sv + `</svg>`;
-  $('ergo2-cap').textContent = `r against the angle travelled by the cycle wound ${EGK} time${EGK > 1 ? 's' : ''} round the loop: ${NL} legs, each from the equator through the pole (real angles) into imaginary angles up to the touch, or back. A leg run back is drawn mirrored, so each leg is a wedge, forth ▷ then back ◁, whose two edges are the two ergospheres at that angle; the wedges meet at the ${2 * EGK} touches and at the equators. The thick line is the cycle: it changes surface at every touch and keeps it at every equator. The flip is the mirror in r = M: halfway it lays every wedge flat on the line, and at the end it has put the cycle on the other edges, the same cycle moved half a winding.`;
+    sv += `<path d="${d}L${f.sx(xs(j, 0)).toFixed(1)},${yM.toFixed(1)}Z" style="fill:var(--c${w + 1});fill-opacity:.16;stroke:none"/>`; });
+  { const r0 = E.out[0][0][4], r1 = E.out[1][0][4]; for (let i = 0; i <= NL / 2; i++) sv += `<line x1="${f.sx(4 * i)}" x2="${f.sx(4 * i)}" y1="${f.sy(r0)}" y2="${f.sy(r1)}" style="stroke:var(--ink);stroke-opacity:.45;stroke-width:1.2"/>`; }   // the equator, ring to outer equator: where the reflection acts
+  sv += `<line x1="${m.l}" x2="${W2 - m.r}" y1="${yM}" y2="${yM}" style="stroke:var(--muted);stroke-dasharray:4 3"/><text x="${m.l + 6}" y="${yM - 5}" ${small}>r = M, fixed by the flip</text>`;
+  for (let i = 0; i < 2 * EGK; i++){ if (4 * ppu >= 24) sv += `<text x="${f.sx(2 + 4 * i)}" y="${m.t - 8}" text-anchor="middle" ${small}>flip</text>`; if (i && 4 * ppu >= 40) sv += `<text x="${f.sx(4 * i)}" y="${m.t - 8}" text-anchor="middle" ${small}>reflect</text>`; }
+  const route = sa => { const out = []; for (let j = 0; j < NL; j++){ const C = E.out[sa ? SURF_A[j % 4] : 1 - SURF_A[j % 4]], seq = j % 2 ? C.slice().reverse() : C; out.push(seq.map(p => [f.sx(xs(j, p[3])), f.sy(p[4])])); } return out; };
+  const RA = route(1), RB = route(0), pd = R => R.flat().map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('');
+  sv += `<path d="${pd(RB)}" style="fill:none;stroke:var(--equiv);stroke-width:2.4;stroke-linejoin:round"/><path d="${pd(RA)}" style="fill:none;stroke:var(--live);stroke-width:2.4;stroke-linejoin:round"/>`;
+  for (let i = 0; i < 2 * EGK; i++) sv += `<circle cx="${f.sx(2 + 4 * i)}" cy="${yM}" r="4" style="fill:var(--ink)"/>`;
+  sv += ['A', 'B'].map(w => `<circle id="egw${w}" r="6.5" style="fill:var(${w === 'A' ? '--live' : '--equiv'});stroke:var(--panel);stroke-width:2"/><text id="egw${w}t" class="lbl" style="font-size:12px;font-weight:700;fill:var(${w === 'A' ? '--live' : '--equiv'});paint-order:stroke;stroke:var(--panel);stroke-width:3">${w}</text>`).join('');
+  b.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}">` + f.s + sv + `</svg>`; EGW.R = {A: RA, B: RB}; placeWalkers();
+  $('ergo2-cap').textContent = `r against the angle travelled, wound ${EGK} time${EGK > 1 ? 's' : ''} round the loop. Walker A starts at its home, the outer equator (r = 2M); walker B at its home, the ring (r = 0). Both run from the equator through the pole (real angles) into imaginary angles (shaded) up to the touch. There they meet at r = M and the flip trades their surfaces, so each comes back along the other's surface and arrives at the other's home. At the equator the reflection takes north to south, and the next passage brings each walker home. The steps alternate, flip at every touch and reflection at every equator, and since a leg run back is drawn mirrored, the two paths cross into a chain of triangles, forth ▷ and back ◁. A's way to B's home, followed by B's way to A's home reflected through the equator, is one turn of the cycle on the torus. The flip slider applies the same flip to everything: halfway it lays the triangles flat on r = M, and at the end A starts from B's home.`;
   $('ergo-note').innerHTML = `Rung D = ${EGD.toFixed(1)}: M = D/4 = ${k.M.toFixed(3)}, a = √(D − 1)/2 = ${k.a.toFixed(3)}. At real angles the outer surface runs from r = 2M at the equator to r₊ at the pole and the inner one from the ring at r = 0 to r₋; past the pole, at the angle iy, both move toward r = M and meet at y = ${E.ys.toFixed(4)} = ½ log ${(k.rp / k.rm).toFixed(2)}.
     The drawing puts the imaginary part of ρ = √(r² + a²) sin θ on its own axis. An illustration computed here from the formulas in the intake notes, not a receipt.`; drawErgoTorus(E); }
 // the torus as a schematic: across the tube is r (measured from r = M), up the tube is the angle travelled (real, then imaginary), round the axis is φ
@@ -2399,6 +2406,8 @@ function drawErgoTorus(E){ const M = E.k.M, {g, W} = setupCanvas('w-etor', 'c-et
   const lg = Math.log(E.k.rp / E.k.rm); $('egkv').textContent = EGK;
   $('etor-cap').textContent = `A schematic. Across the tube is r, with the outer ergosphere on the outside, the inner on the inside and r = M on the top and bottom circles; up the tube is the angle, real and then imaginary; round the axis is the Kerr angle φ. The flip turns the tube inside out about the two fixed circles. Raising D lengthens the imaginary part, so the torus grows taller. The cycle passes a pole ${2 * EGK} times. Each passage, out along one surface's bridge and back along the other's, covers the imaginary angle log(D − 1) = ${lg.toFixed(4)}, the full width of a window of level D − 1; over the whole cycle that is ${(2 * EGK * lg).toFixed(4)}.`; }
 $('egk').addEventListener('input', e => { EGK = +e.target.value; renderErgo(); });
+$('egwalk').addEventListener('click', () => { if (EGW.run){ cancelAnimationFrame(EGW.run); EGW.run = 0; $('egwalk').textContent = 'Walk'; return; } $('egwalk').textContent = 'Stop'; const t0 = performance.now(), T0 = EGW.T;
+  const step = now => { EGW.T = T0 + (now - t0) / 1400; placeWalkers(); EGW.run = requestAnimationFrame(step); }; EGW.run = requestAnimationFrame(step); });
 $('egdplay').addEventListener('click', () => { if (EGDRUN){ cancelAnimationFrame(EGDRUN); EGDRUN = 0; $('egdplay').textContent = 'Play the dimension'; return; } $('egdplay').textContent = 'Stop'; const t0 = performance.now();
   const step = now => { const s = ((now - t0) / 9000) % 2, e = 0.5 - 0.5 * Math.cos(Math.PI * s); EGD = Math.round((2.2 + 29.8 * e * e) * 10) / 10; $('egd').value = EGD; renderErgo(); EGDRUN = requestAnimationFrame(step); }; EGDRUN = requestAnimationFrame(step); });
 { const wrap = $('w-etor'); let drag = null;
