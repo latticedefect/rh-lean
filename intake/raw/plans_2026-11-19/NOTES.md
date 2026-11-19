@@ -32,6 +32,17 @@ formula, photon-free: the first level `x*` at which a window goes negative. Rate
 | `x*` | 5.0 | 5.5 | 6.45 | 7.0 | 7.8 |
 | `2πx*/γ₀` | 1.14 | 1.25 | 0.88 | 0.96 | 0.78 |
 
+The channel by itself (`capacity.py`, no `ζ`): evenly spaced points of density `ρ` to height 200 with the density `ρ` above,
+the minimum of `Σ 2ĝ(γ)²` over windows with `‖g‖ = 1`, at capacity `log x/(2π) = c·ρ`:
+
+| `ρ` | `c` = 0.6, 0.8, 0.9, 1.0 | `c` = 1.1 | 1.25 | 1.5 |
+|---|---|---|---|---|
+| 0.3 | 1.885, 1.885, 1.885, 1.885 (= 2π·0.3) | 5.4e−8 | 1.0e−22 | 1.1e−46 |
+| 0.5 | 3.142 at every `c ≤ 1` (= 2π·0.5) | 3.8e−13 | 3.0e−35 | at the floor |
+| 0.8 | 5.027, 5.027, 5.026 (= 2π·0.8); 2.553 at `c = 1` | 2.0e−20 | 2.5e−53 | — |
+
+Below capacity every window pays exactly `2πρ‖g‖²` (the points are a tight frame: nothing can hide); above it the window hides
+and the price collapses; the switch is at `c = 1`, `x = e^{2πρ}`. This is Landau's sampling density, here as the ladder's law.
 So the step `n → n + 1` is the band of zeros between heights `≈ 2πn` and `≈ 2π(n + 1)`. The record's Davenport–Heilbronn control
 (`2026-10-25_dh_control`: its pair at 85.7, conductor 5, seen between levels 46 and 100) fits the same rule with the conductor in
 the rate (`5T/2π ≈ 68`).
@@ -140,7 +151,7 @@ symmetry of the zeros. The zeros' only symmetries are `s ↦ 1 − s` (`rungDefi
 
 ## Not shown
 
-The capacity and rate are a reading of measured numbers (the Beurling density rule), not a theorem in Lean; the window bases
+The capacity law is measured (§1, `capacity.py`; Landau's sampling density) and not a theorem in Lean; the window bases
 are finite (16-function cosine span; Fourier sums of `cos⁴`-tapered cosines), and minima past level 6 on the 16-function span
 sit at the float floor; the zero-side models use zeros to height 600 or 1500 with a smooth density above; Gram distances use
 linear_gram's spans and its one free scalar.

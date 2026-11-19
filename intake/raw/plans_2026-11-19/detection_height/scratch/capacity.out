@@ -1,0 +1,30 @@
+rho 0.3: c 0.60 (x     3.10, J 25): 1.885e+00  (2s)
+rho 0.3: c 0.80 (x     4.52, J 30): 1.885e+00  (2s)
+rho 0.3: c 0.90 (x     5.45, J 33): 1.885e+00  (2s)
+rho 0.3: c 1.00 (x     6.59, J 35): 1.885e+00  (2s)
+rho 0.3: c 1.10 (x     7.95, J 38): 5.423e-08  (2s)
+rho 0.3: c 1.25 (x    10.55, J 42): 1.020e-22  (3s)
+rho 0.3: c 1.50 (x    16.90, J 49): 1.054e-46  (3s)
+rho 0.3: c 2.00 (x    43.38, J 62): -7.418e-58  (4s)
+rho 0.5: c 0.60 (x     6.59, J 35): 3.142e+00  (2s)
+rho 0.5: c 0.80 (x    12.35, J 44): 3.142e+00  (3s)
+rho 0.5: c 0.90 (x    16.90, J 49): 3.142e+00  (3s)
+rho 0.5: c 1.00 (x    23.14, J 53): 3.142e+00  (3s)
+rho 0.5: c 1.10 (x    31.68, J 58): 3.844e-13  (4s)
+rho 0.5: c 1.25 (x    50.75, J 65): 3.037e-35  (5s)
+rho 0.5: c 1.50 (x   111.32, J 76): -1.093e-58  (7s)
+rho 0.5: c 2.00 (x   535.49, J 98): -3.588e-45  (11s)
+rho 0.8: c 0.60 (x    20.41, J 52): 5.027e+00  (4s)
+rho 0.8: c 0.80 (x    55.77, J 66): 5.027e+00  (5s)
+rho 0.8: c 0.90 (x    92.19, J 73): 5.026e+00  (6s)
+rho 0.8: c 1.00 (x   152.41, J 80): 2.553e+00  (7s)
+rho 0.8: c 1.10 (x   251.94, J 88): 2.028e-20  (9s)
+rho 0.8: c 1.25 (x   535.49, J 98): 2.516e-53  (12s)
+Traceback (most recent call last):
+  File "/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-19/detection_height/scratch/capacity.py", line 52, in <module>
+    lv = lam_min(mp.mpf(x), mp.mpf(rho), J)
+  File "/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-19/detection_height/scratch/capacity.py", line 40, in lam_min
+    L = mp.cholesky(G); Li = mp.inverse(L)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 488, in cholesky
+    raise ValueError('matrix is not positive-definite')
+ValueError: matrix is not positive-definite
