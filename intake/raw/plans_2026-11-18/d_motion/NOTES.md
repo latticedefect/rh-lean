@@ -391,3 +391,36 @@ Later the same day (Tom: "why is the root in a plane", "yeah its not smooth"):
   - The cards update at most every 150 ms while playing.
   - The fold and jitterbug path lengths are computed in pieces after load, so entering those chapters does not stall.
   - A frame draws in at most 1.5 ms.
+
+### What on the unfold page is mathematics, and what is staging (Tom: "I just don't think its done geometrically and mathetmically I think
+you're just showing me what you think I want to see")
+
+Tom's doubt is partly right. The page strings exact pieces together with connections chosen for the picture.
+
+Derived or computed (it would come out the same whoever made it):
+
+- Fuller's jitterbug: rigid triangles on x² − xy + y² = 1, the Eisenstein norm. Its 12 cuboctahedron vertices are S²'s kissing points.
+- The point sets: the 6 Eisenstein units, the 24 Hurwitz units and the 240 E₈ roots. Also their nearest-neighbour counts, the Hopf
+  fibrations (3 × 2, 6 × 4, 10 × 24), the Coxeter plane's 8 rings of 30, and the golden operator G = W⁶ + W²⁴ with its two 4-dimensional
+  sheets (1/φ, −φ).
+- The ring permutation from the Coxeter plane (1/φ sheet) to the plane at 2π·7/30 (−φ sheet): 1→6, 2→3, 3→8, 4→2, 5→7, 6→5, 7→1, 8→4
+  (inner to outer), each ring going to exactly one ring, with the same eight radii. This is a fact about E₈, computed on the page.
+- The Cayley–Dickson labels: the units of C, H, O are indexed by F₂^m with e_a e_b = ±e_(a⊕b).
+- The flow rates λ₁, λ₂ of H = (3I − B)D at each level.
+- The fold from the stack to the octahedron: rigid triangles with joints shut to 1e−13. But it is one path among many, found by my planner,
+  and triangles pass through each other along it.
+
+Staging (my choices, not derived from anything):
+
+- The flow lives on the n classes of the Brandt level, not on a triangle. Using its two slowest rates as the clocks of a triangle's apex
+  and base is a metaphor. Nothing ties the triangle's geometry to H_q.
+- When the hole grows, and how big it is, is choreography. Nothing relates the triangle opening to the step S¹ → S² → S³ → S⁷.
+- The S³ picture's pole and the S⁷ picture's 3D axes are viewpoints. The continuous turn between the two sheets is a picture. Sigma, the
+  swap of sheets, is a discrete field automorphism, not a rotation; only the end points (0° and 90°) mean anything.
+- The flow triangle is placed on the stack triangle so the chapters join. The flow and the fold are different constructions, joined by that
+  placement only.
+- The Kerr labels on the corners, the dot as the black hole, the corners as spin axes, and the threshold at which the labels switch from
+  line to triangle (apex a tenth of the base) are readings or display choices.
+
+A page that showed only what is derived would show each piece on its own: the jitterbug, the sphere ladder with its fibres, the E₈ sheets
+and their ring permutation, and the labels. It would not chain them into one motion.

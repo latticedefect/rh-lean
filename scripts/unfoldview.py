@@ -82,8 +82,13 @@ def main():
   <div class="toggles"><button class="btn on" id="t-edge" type="button">Edges</button><button class="btn on" id="t-lab" type="button">Labels</button>
     <button class="btn on" id="t-hole" type="button">Hole</button><button class="btn on" id="t-fib" type="button">Hopf fibres</button>
     <button class="btn" id="t-trace" type="button">Trace</button><button class="btn on" id="t-rot" type="button">Turn</button>
-    <label class="note" style="margin:0 0 0 8px">flow at level <select id="lev" class="btn"></select></label>
-    <span class="note" style="margin:0 0 0 8px">keys: space plays, ← → step, 1–7 chapters</span></div>
+    <label class="note" style="margin:0 0 0 8px">flow at level <select id="lev" class="btn"></select></label></div>
+  <div class="toggles" style="margin-top:6px"><label class="note" style="margin:0">hole <select id="holesel" class="btn"><option value="auto" selected>auto (follows the chapters)</option>
+      <option value="S1">S¹: 6 Eisenstein units</option><option value="S2">S²: the octahedron, the Hopf base</option><option value="S3">S³: 24 Hurwitz units</option><option value="S7">S⁷: 240 roots of E₈</option></select></label>
+    <label class="note" style="margin:0 0 0 8px">roots coloured by <select id="colsel" class="btn"><option value="rings" selected>their ring in the 1/φ sheet</option><option value="fibres">their Hopf fibre</option><option value="plain">one colour</option></select></label>
+    <label class="note" style="margin:0 0 0 8px">swap angle β <input id="beta" type="range" min="0" max="360" step="1" value="0" style="vertical-align:middle;accent-color:var(--ink)"> <b id="betav" class="mono">0°</b></label>
+    <span class="note" style="margin:0 0 0 8px">0° and 180°: the 1/φ sheet; 90° and 270°: the −φ sheet</span></div>
+  <p class="note" style="margin:4px 0 0">keys: space plays, ← → step, 1–6 chapters</p>
   <div class="grid2" style="margin-top:12px"><div class="card" id="facts"></div><div class="card" id="hole"></div></div>
 </section>
 <section id="lean-s">
