@@ -8,8 +8,11 @@ renamed, no definition lifted. Only its import lines change, each mapped to the 
   * an intake file sealed by a unit        -> its definition bundles, its vendored module and the frozen statements of its nodes
   * a frozen statement, Mathlib            -> kept
 Comment lines that spell a word the forbidden scan reads are dropped; such a word anywhere else stops the file.
-`lake build Vendor` compiles the modules and the root Vendor.lean, which imports every vendored module, so a name declared
-twice shows there. scripts/whole_axioms.lean checks every theorem of the whole-file modules for the standard axioms.
+Only the modules of this run are built and checked (Tom 2026-11-18: "I can't take 2 hours to seal a fucking lean", "I don't
+need to do full rebuild ever seal anymore"): `lake build <their modules>` compiles them and what they import, and
+.lake/seal_axioms.lean (written here) imports just them and checks every theorem they declare for the standard axioms. The
+root Vendor.lean is regenerated, not built; `lake build Vendor` and scripts/whole_axioms.lean (every whole-file module
+together, which also catches a name declared twice) run on request, with `lake build FinalCheck`.
 scripts/lock-update.sh hashes Vendor/Whole/ with Theorems/ in statements.lock; scripts/routes.lean reads their doors.
 
   /usr/bin/python3 scripts/seal_whole.py seal <Stem> [<Stem> ...]   write the modules (module-list order), build, and take
@@ -175,17 +178,54 @@ def lay_out(m, whole, ids):
             "-- Generator: scripts/seal_whole.py. Do not edit; regenerate.\n")
     return head + '\n'.join(body), None
 
+AXIOMS = '''open Lean Meta
+def selfWritten (env : Environment) (n : Name) : Bool :=
+  match n with
+  | .str p s =>
+    s == "eq_def" || s == "eq_unfold" || s == "congr_simp" || s == "injEq" || s == "sizeOf_spec"
+      || (s == "inj" && env.contains (.str p "injEq"))
+      || (s.startsWith "eq_" && s.length > 3 && (s.toList.drop 3).all Char.isDigit)
+  | _ => false
+run_meta do
+  let env ← getEnv
+  let mods := env.header.moduleNames
+  let want : List Name := [WANT]
+  let mut bad : Array String := #[]
+  let mut n : Nat := 0
+  let mut gen : Nat := 0
+  let mut files : NameSet := {}
+  for (c, ci) in env.constants.toList do
+    if c.isInternal then continue
+    let some i := env.getModuleIdxFor? c | continue
+    let some m := mods[i.toNat]? | continue
+    unless want.contains m do continue
+    if let .thmInfo _ := ci then
+      if selfWritten env c then gen := gen + 1 else n := n + 1
+      files := files.insert m
+      let ax ← collectAxioms c
+      for a in ax do
+        unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+          bad := bad.push s!"{c} depends on {a}"
+  logInfo s!"whole-file modules: {files.size} modules, {n} theorems (and {gen} lemmas Lean wrote for their definitions), {bad.size} outside [propext, Classical.choice, Quot.sound]"
+  for b in bad do logInfo b
+  if bad.size > 0 then throwError "a whole-file theorem depends on a non-standard axiom"
+'''
+
 def build():
     subprocess.run(['sh', 'scripts/mk_roots.sh'], check=True, capture_output=True)
-    r = subprocess.run(['lake', 'build', 'Vendor'], capture_output=True, text=True); out = r.stdout + r.stderr
+    targets = sorted(m for m in NEW if os.path.exists(path(m)))
+    if not targets: return 0, {}, 'whole-file modules: 0 modules, 0 theorems'
+    r = subprocess.run(['lake', 'build'] + targets, capture_output=True, text=True); out = r.stdout + r.stderr
     failed = {}
     for mm in re.finditer(r'^✖ \[\d+/\d+\] (?:Building|Running) (Vendor\.Whole\.\S+)', out, re.M):
         e = re.search(r'^error: ' + re.escape(path(mm.group(1))) + r':\d+:\d+: (.*)$', out, re.M)
         failed[mm.group(1)] = e.group(1)[:160] if e else 'did not compile'
     for mm in re.finditer(r"import (Vendor\.Whole\.\S+) failed, environment already contains '([^']+)' from (\S+)", out):
-        failed[mm.group(1)] = f"declares {mm.group(2)}, which the build already has ({mm.group(3)})"   # seen at the root import
-    if r.returncode == 0:   # every frozen statement and every vendored module in one environment, and the axioms
-        r = subprocess.run(['lake', 'env', 'lean', 'scripts/whole_axioms.lean'], capture_output=True, text=True); out = r.stdout + r.stderr
+        failed[mm.group(1)] = f"declares {mm.group(2)}, which the build already has ({mm.group(3)})"
+    if r.returncode == 0:   # the modules of this run in one environment, and the axioms of every theorem they declare
+        chk = ''.join(f'import {m}\n' for m in targets) + AXIOMS.replace('[WANT]', '[' + ', '.join('`' + m for m in targets) + ']')
+        os.makedirs('.lake', exist_ok=True); open('.lake/seal_axioms.lean', 'w', encoding='utf-8').write(chk)
+        r = subprocess.run(['lake', 'env', 'lean', '.lake/seal_axioms.lean'], capture_output=True, text=True); out = r.stdout + r.stderr
         if r.returncode != 0:
             mm = re.search(r"environment already contains '([^']+)' from (\S+)", out)
             if mm:   # a name declared twice: the whole-file module that declares it comes out
@@ -215,7 +255,7 @@ if sys.argv[1] == 'seal':
     print(f'{len(written)} modules written; not written: {held}', flush=True)
     for it in range(60):
         rc, failed, out = build()
-        if rc == 0: print('lake build Vendor: passes; ' + [l for l in out.split('\n') if 'whole-file modules:' in l][-1]); break
+        if rc == 0: print('lake build (the modules of this run): passes; ' + [l for l in out.split('\n') if 'whole-file modules:' in l][-1]); break
         if not failed: print('the build or the all-together check failed outside the modules of this run:'); print(out[-1500:]); break
         bad = set(failed)
         ch = True
@@ -239,7 +279,7 @@ elif sys.argv[1] == 'record':
         mod = p[:-5].replace('/', '.'); srcs[m.group(1)] = mod
         if f'node: whole:{mod}\n' in led: continue
         rows.append(f"  - source: \"{m.group(1)}@{m.group(2)} (whole file)\"\n    node: whole:{mod}\n    stage: verified\n"
-                    f"    note: \"sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module {mod} by lake build Vendor, hashed in statements.lock; no statement file per theorem\"\n")
+                    f"    note: \"sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module {mod} by lake build {mod}, hashed in statements.lock; no statement file per theorem\"\n")
     open('dag/transfer.yaml', 'a', encoding='utf-8').write(''.join(rows))
     bl = open('dag/backlog.tsv', encoding='utf-8').read().split('\n'); n = 0
     for i, l in enumerate(bl):
