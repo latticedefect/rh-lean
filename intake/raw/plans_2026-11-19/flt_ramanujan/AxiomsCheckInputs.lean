@@ -9,3 +9,5 @@ import FLTRamanujanLevels
 #print axioms RH.FLTRamanujan.Levels.ramanujan_every_level
 #print axioms RH.FLTRamanujan.Levels.lam_sq_le_of_ramanujan
 #print axioms RH.FLTRamanujan.Levels.rh_of_flt_sites
+#print axioms RH.FLTRamanujan.Levels.flt_site_sq_le_four
+#print axioms RH.FLTRamanujan.Levels.rh_of_flt_sites_vitali

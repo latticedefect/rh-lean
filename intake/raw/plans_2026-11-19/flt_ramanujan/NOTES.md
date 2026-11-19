@@ -114,7 +114,7 @@ change their open inputs: the Brandt-tower and Brandt-site doors still need `hco
 
 ## On the FLT statements as hypotheses (2026-11-19, `FLTRamanujanLevels.lean`; `sh build_inputs.sh`, then `sh test_inputs.sh FLTRamanujanLevels`)
 
-`RH.FLTRamanujan.Levels`, 9 theorems, all on `[propext, Classical.choice, Quot.sound]` (`AxiomsCheckInputs.out`). Every
+`RH.FLTRamanujan.Levels`, 11 theorems, all on `[propext, Classical.choice, Quot.sound]` (`AxiomsCheckInputs.out`). Every
 FLT theorem is a hypothesis, a proposition `RHIntake.FLTInputs.<Stem>` stating it:
 fifteen from `plans_2026-11-16/brandt_ramanujan/FLTInputs/` (toric part, Hecke commutativity, Galois–Hecke commutation,
 Eichler–Shimura, Weil mod `ℓ` with its three reduction statements and the field of `X₀(p)`, a Frobenius over each prime,
@@ -133,8 +133,21 @@ longer used.
   satisfies `HalfStepFamily.Ramanujan` (the toric kill through `RHIntake.BrandtRamanujan.weil_jZero_of_flt`,
   `aeval_normPoly_eq_zero_of_torsion`, `aeval_eq_zero_on_lattice`; the family through `familyOf`, `familyOf_kill` and
   `ramanujan_of_normPoly`).
+* `flt_site_sq_le_four`: the site bound `(λ/√2)² ≤ 4` for an eigenvector of `B(2)ᵀ` at every odd prime level.
 * `rh_of_flt_sites`: the Brandt-sites door at every odd prime level through the sealed
   `RH.ConnectLeeYang.rh_of_siteProd_approximants`; open input `hconv` (not RH-free: it is the convergence to `Ξ`).
+* `rh_of_flt_sites_vitali`: the same through the sealed `RH.VitaliLeeYang.rh_of_siteProd_approximants_vitali`; open
+  inputs `hbd` and `hseg`, as in `RH.BrandtSites.rh_of_brandtCert_sites_vitali`.
+
+Which other doors take this (read from the Lean, 2026-11-19): in `dag/routes.jsonl` the only doors whose proofs use a
+Ramanujan bound are `RH.BrandtSites.rh_of_brandtCert_sites` and `_vitali` (through `RH.FillM8.BrandtCert.ramanujan_sq`);
+both now run at every odd prime level here. The ferromagnet doors need only nonnegative symmetric couplings; the Banach
+doors (`rh_of_brandt_banach`, `rh_of_congruence_banach`) take `CascadeLevel`s from `RH.EsTower.LevelData`, whose `hodge`
+is Perron–Frobenius (no Ramanujan); the `RH.BrandtTower` doors (Eichler Gram sectors, `WiringAuto.door_505/506/521/522`,
+`rh_of_brandt_hilbertPolya`, `rh_of_brandt_realisations`) use the tower only as a positive or self-adjoint form. The
+lemmas that use Ramanujan (`BrandtCert.pencil_hodge`, `lap_gap_two`, `ihara_rh`, `BrandtTower.pairing_bound_prime`,
+`prime_pow_norm_bound`, `KreinLanger.ham_cusp_bounds`) are used by no door. Not read: the body of
+`rh_of_brandtSystem_windowMap`, the `RicciHorth` clip doors in full.
 
 Whether each proposition is FLT's elaborated type is checked only when they are discharged (the full kernel check).
 The earlier form, on the FLT statement modules imported with their `sorry`, is `FLTRamanujanLevels_onStatements.lean`

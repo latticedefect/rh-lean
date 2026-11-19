@@ -6,6 +6,7 @@ import FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces
 import FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
 import FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single
 import Theorems.Thm_RH_ConnectLeeYang_rh_of_siteProd_approximants
+import Theorems.Thm_RH_VitaliLeeYang_rh_of_siteProd_approximants_vitali
 
 /-!
 # Ramanujan at every prime level from the FLT tree, and the Brandt sites at every odd prime level (2026-11-19)
@@ -22,7 +23,9 @@ the half-step family through `RamanujanFromWeil.lean` (`familyOf`, `familyOf_kil
 * `ssHeckeMatrixC_balance`: weighted by the place widths it is symmetric (FLT's two width statements).
 * `ramanujan_every_level`: for every prime `p` and every prime `ℓ ≠ p`, the half-step family with count the transposed
   supersingular Hecke matrix and mass `1/placeWidthChar` satisfies `HalfStepFamily.Ramanujan`.
+* `flt_site_sq_le_four`: the site bound `(λ/√2)² ≤ 4` at every odd prime level.
 * `rh_of_flt_sites`: the Brandt-sites door at every odd prime level, its open input `hconv`.
+* `rh_of_flt_sites_vitali`: the same by Vitali, its open inputs `hbd` and `hseg`.
 -/
 
 set_option autoImplicit false
@@ -295,6 +298,56 @@ theorem lam_sq_le_of_ramanujan {ι : Type*} [Fintype ι] (F : YangMills.HalfStep
   exact le_of_mul_le_mul_right h2 hpos
 
 open RHIntake.FLTInputs in
+/-- **The site bound at an odd prime level, from the FLT tree.** For an odd prime `p`, a valuation ring `A` over it, and
+an eigenvector `v ≠ 0` (mass-zero for the place widths) of the transposed supersingular Hecke matrix `B(2)` with
+eigenvalue `λ`: `(λ/√2)² ≤ 4`, given the twenty FLT statements of `ramanujan_every_level` as hypotheses. On the proof
+path: the site hypothesis `c² ≤ 4` of the Lee–Yang site-product doors, at every odd prime level. -/
+theorem flt_site_sq_le_four
+    (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
+    (hComm : ModularCurve_heckeOperatorsCommuteBar)
+    (hES : ModularCurve_frobeniusQuadratic_JZero)
+    (hSMul : ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar)
+    (hWeil : ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0})
+    (hRedSmul : ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt)
+    (hRedInj : ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero)
+    (hRedIn : ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd)
+    (hField : ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull)
+    (hFrob : ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure)
+    (hAlgCl : ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0})
+    (hKr : ModularCurve_kroneckerCongruence)
+    (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0})
+    (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0})
+    (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (hWpos : ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0})
+    (hPD : ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0})
+    (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
+    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
+    [DecidableEq (IsLocalRing.ResidueField A)]
+    [Fintype ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))]
+    [DecidableEq ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))]
+    (v : ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) → ℝ) (lam : ℝ)
+    (hv : ∀ a, ∑ b, (ssHeckeMatrixC p (IsLocalRing.ResidueField A) 1 2 (hα _ 1 2) (hβ _ 1 2) b a : ℝ) * v b =
+      lam * v a)
+    (hperp : ∑ a, v a / (placeWidthChar p 1 a.1 : ℝ) = 0) (hne : v ≠ 0) :
+    (lam / Real.sqrt 2) ^ 2 ≤ 4 := by
+  obtain ⟨Fm, hq, hcount, hmass, hram⟩ := ramanujan_every_level hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn
+    hField hFrob hAlgCl hKr hα hβ hCorr hWcomm hWexch hWpos hPD p hp A hA ⟨2, Nat.prime_two⟩
+    hp2.symm (hα _ 1 2) (hβ _ 1 2)
+  have hl := lam_sq_le_of_ramanujan Fm hram v lam
+    (fun a => by
+      rw [← hv a]; refine Finset.sum_congr rfl fun b _ => ?_
+      rw [show ((Fm.count a b : ℕ) : ℝ) = ((Fm.count a b : ℤ) : ℝ) by push_cast; rfl, hcount])
+    (by rw [← hperp]; refine Finset.sum_congr rfl fun a _ => ?_
+        rw [hmass]; ring)
+    hne
+  rw [hq] at hl
+  have h8 : lam ^ 2 ≤ 8 := by norm_num at hl; linarith
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  rw [div_pow, hs]; linarith
+
+open RHIntake.FLTInputs in
 /-- **Door: the Brandt sites at every odd prime level, Ramanujan from the FLT tree.** For odd primes `p k`, valuation
 rings `A k` over them, eigenvectors `v k i` (mass-zero for the place widths) of the transposed supersingular Hecke
 matrix `B(2)` at level `p k` with eigenvalues `lam k i`, and the Lee–Yang site products of `lam k i / √2` converging to
@@ -339,19 +392,59 @@ theorem rh_of_flt_sites
     RiemannHypothesis := by
   refine RH.ConnectLeeYang.rh_of_siteProd_approximants F (fun k i => lam k i / Real.sqrt 2) ?_ σ hσ C hC hconv
   intro k i hi
-  obtain ⟨Fm, hq, hcount, hmass, hram⟩ := ramanujan_every_level hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn
-    hField hFrob hAlgCl hKr hα hβ hCorr hWcomm hWexch hWpos hPD (p k) (hp k) (A k) (hA k) ⟨2, Nat.prime_two⟩
-    (hp2 k).symm (hα _ 1 2) (hβ _ 1 2)
-  have hl := lam_sq_le_of_ramanujan Fm hram (v k i) (lam k i)
-    (fun a => by
-      rw [← hv k i hi a]; refine Finset.sum_congr rfl fun b _ => ?_
-      rw [show ((Fm.count a b : ℕ) : ℝ) = ((Fm.count a b : ℤ) : ℝ) by push_cast; rfl, hcount])
-    (by rw [← hperp k i hi]; refine Finset.sum_congr rfl fun a _ => ?_
-        rw [hmass]; ring)
-    (hne k i hi)
-  rw [hq] at hl
-  have h8 : lam k i ^ 2 ≤ 8 := by norm_num at hl; linarith
-  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  rw [div_pow, hs]; linarith
+  exact flt_site_sq_le_four hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn hField hFrob hAlgCl hKr hα hβ hCorr
+    hWcomm hWexch hWpos hPD (p k) (hp k) (hp2 k) (A k) (hA k) (v k i) (lam k i) (hv k i hi) (hperp k i hi) (hne k i hi)
+
+open RHIntake.FLTInputs in
+/-- **Door: the Brandt sites at every odd prime level, by Vitali.** As `rh_of_flt_sites`, with the locally uniform
+convergence replaced by `hbd` (the site products bounded near each point, eventually) and `hseg` (their convergence to
+`Ξ` on one segment `(a, b)` of the line). On the proof path: the Brandt-sites route by Vitali
+(`RH.BrandtSites.rh_of_brandtCert_sites_vitali`) with its certified levels replaced by every odd prime level; its open
+inputs are `hbd` and `hseg`, as there. -/
+theorem rh_of_flt_sites_vitali
+    (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
+    (hComm : ModularCurve_heckeOperatorsCommuteBar)
+    (hES : ModularCurve_frobeniusQuadratic_JZero)
+    (hSMul : ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar)
+    (hWeil : ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0})
+    (hRedSmul : ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt)
+    (hRedInj : ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero)
+    (hRedIn : ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd)
+    (hField : ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull)
+    (hFrob : ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure)
+    (hAlgCl : ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0})
+    (hKr : ModularCurve_kroneckerCongruence)
+    (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0})
+    (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0})
+    (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (hWpos : ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0})
+    (hPD : ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0})
+    (p : ℕ → ℕ) (hp : ∀ k, (p k).Prime) (hp2 : ∀ k, p k ≠ 2)
+    (A : ℕ → ValuationSubring (AlgebraicClosure ℚ)) (hA : ∀ k, (A k).LiesOverPrime (p k))
+    [∀ k, DecidableEq (IsLocalRing.ResidueField (A k))]
+    [∀ k, Fintype ↥(ssPlaces (p k) 1 (IsLocalRing.ResidueField (A k)))]
+    [∀ k, DecidableEq ↥(ssPlaces (p k) 1 (IsLocalRing.ResidueField (A k)))]
+    (F : ℕ → Finset ℕ) (lam : ℕ → ℕ → ℝ)
+    (v : ∀ k, ℕ → ↥(ssPlaces (p k) 1 (IsLocalRing.ResidueField (A k))) → ℝ)
+    (hv : ∀ k, ∀ i ∈ F k, ∀ a, ∑ b, (ssHeckeMatrixC (p k) (IsLocalRing.ResidueField (A k)) 1 2
+      (hα _ 1 2) (hβ _ 1 2) b a : ℝ) * v k i b = lam k i * v k i a)
+    (hperp : ∀ k, ∀ i ∈ F k, ∑ a, v k i a / (placeWidthChar (p k) 1 a.1 : ℝ) = 0)
+    (hne : ∀ k, ∀ i ∈ F k, v k i ≠ 0)
+    (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (C : ℕ → ℂ) (hC : ∀ k, C k ≠ 0)
+    (hbd : ∀ x : ℂ, ∃ r : ℝ, 0 < r ∧ ∃ D : ℝ, ∀ᶠ k in Filter.atTop, ∀ z ∈ Metric.ball x r,
+      ‖C k * RH.ConnectLeeYang.siteProd (F k) (fun i => lam k i / Real.sqrt 2)
+        (Complex.exp (Complex.I * (σ k : ℂ) * z))‖ ≤ D)
+    {a b : ℝ} (hab : a < b)
+    (hseg : ∀ t ∈ Set.Ioo a b, Filter.Tendsto
+      (fun k => C k * RH.ConnectLeeYang.siteProd (F k) (fun i => lam k i / Real.sqrt 2)
+        (Complex.exp (Complex.I * (σ k : ℂ) * (t : ℂ)))) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine t))) :
+    RiemannHypothesis :=
+  RH.VitaliLeeYang.rh_of_siteProd_approximants_vitali F (fun k i => lam k i / Real.sqrt 2)
+    (fun k i hi => flt_site_sq_le_four hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn hField hFrob hAlgCl hKr hα
+      hβ hCorr hWcomm hWexch hWpos hPD (p k) (hp k) (hp2 k) (A k) (hA k) (v k i) (lam k i) (hv k i hi) (hperp k i hi)
+      (hne k i hi))
+    σ hσ C hC hbd hab hseg
 
 end RH.FLTRamanujan.Levels
