@@ -3200,6 +3200,7 @@ import Vendor.Whole.Nov15.WiringPass3
 import Vendor.Whole.Nov15.WiringPass4
 import Vendor.Whole.Nov15.WiringPass5
 import Vendor.Whole.Nov16.Bootstrap
+import Vendor.Whole.Nov16.BrandtSeries
 import Vendor.Whole.Nov16.Cert3
 import Vendor.Whole.Nov16.ChiGen
 import Vendor.Whole.Nov16.ChiL
@@ -3214,9 +3215,11 @@ import Vendor.Whole.Nov16.GoldenChain
 import Vendor.Whole.Nov16.HawkingPage
 import Vendor.Whole.Nov16.HorizonWindow
 import Vendor.Whole.Nov16.KValues
+import Vendor.Whole.Nov16.LetterConvergence
 import Vendor.Whole.Nov16.LightCone
 import Vendor.Whole.Nov16.Odd3
 import Vendor.Whole.Nov16.OddSectorThree
+import Vendor.Whole.Nov16.PrimeFixedPoint
 import Vendor.Whole.Nov16.QiCriterion
 import Vendor.Whole.Nov16.QiDoor
 import Vendor.Whole.Nov16.RicciHorth
@@ -3240,6 +3243,7 @@ import Vendor.Whole.Nov17.LeechLock
 import Vendor.Whole.Nov17.LocalisedLimit
 import Vendor.Whole.Nov17.MollifiedCut
 import Vendor.Whole.Nov17.Mollify
+import Vendor.Whole.Nov17.RealAxisDoor
 import Vendor.Whole.Nov17.SoftLower
 import Vendor.Whole.Nov17.SquareDoor
 import Vendor.Whole.Nov17.ZeroModel

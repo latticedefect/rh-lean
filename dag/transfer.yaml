@@ -29709,3 +29709,19 @@ transfers:
     node: whole:Vendor.Whole.Nov18.OverlapGap
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.OverlapGap by lake build Vendor.Whole.Nov18.OverlapGap, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/thesis_holonomy/BrandtSeries.lean@c44ec74e4 (whole file)"
+    node: whole:Vendor.Whole.Nov16.BrandtSeries
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.BrandtSeries by lake build Vendor.Whole.Nov16.BrandtSeries, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean@c44ec74e4 (whole file)"
+    node: whole:Vendor.Whole.Nov16.LetterConvergence
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.LetterConvergence by lake build Vendor.Whole.Nov16.LetterConvergence, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean@c44ec74e4 (whole file)"
+    node: whole:Vendor.Whole.Nov16.PrimeFixedPoint
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.PrimeFixedPoint by lake build Vendor.Whole.Nov16.PrimeFixedPoint, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-17/real_axis_door/RealAxisDoor.lean@c44ec74e4 (whole file)"
+    node: whole:Vendor.Whole.Nov17.RealAxisDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov17.RealAxisDoor by lake build Vendor.Whole.Nov17.RealAxisDoor, hashed in statements.lock; no statement file per theorem"
