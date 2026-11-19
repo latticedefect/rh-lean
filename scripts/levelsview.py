@@ -224,6 +224,17 @@ def fold():
                    'kept': len(s2), 'computed': len(F['stage2']['frames'])}}
 
 
+RICCI = 'intake/raw/plans_2026-11-18/d_motion/scratch/ricci_levels.json'
+
+
+def ricci():
+    """The quick test ricci_levels.json: the record's Ricci flow H = (3I − B)D (RH.Thesis.RicciClip, its gap proved at 167 only)
+    built at every prime level of FillM8. The page drives the jitterbug's last stages with the chosen level's two slowest modes."""
+    R = json.load(open(P(*RICCI.split('/')), encoding='utf-8'))
+    return {'path': RICCI, 'gap': R['gap'], 'dt': R['dt'], 'N': R['N'], 'allok': R['allok'],
+            'levels': [{k: L[k] for k in ('q', 'n', 'lam1', 'lam2', 'lammax', 'ram', 'dist', 'bound')} for L in R['levels']]}
+
+
 def widen():
     rows, seen = [], set()
     for l in open(P(*WIDEN.split('/')), encoding='utf-8'):
@@ -263,7 +274,11 @@ def brandt():
         if abs(ev[i3] - 3) > 1e-8:
             sys.exit(f'levelsview: no photon eigenvalue 3 at level {l["q"]}')
         ev.pop(i3)
+        evp = brandtview.pdiv(sec[1]['poly'], [1, -3])   # the Fricke-even sector without the photon factor x − 3
+        blocks = [{'c': b['c'], 's': sg} for sg, p, rs in ((1, evp, ev), (-1, sec[-1]['poly'], sec[-1]['roots']))
+                  for b in brandtview.blocks_of(p, rs)]
         lv.append({'q': l['q'], 'genus': l['n'] - 1, 'even': [round(x, 9) for x in ev], 'odd': [round(x, 9) for x in sec[-1]['roots']],
+                   'blocks': blocks, 'cuspPoly': pmul_int(evp, sec[-1]['poly']),
                    'fricke_trivial': all(l['fr'][i] == i for i in range(l['n'])), 'monster': l['q'] in monster,
                    'evenPoly': sec[1]['poly'], 'oddPoly': sec[-1]['poly'],
                    'golden': [f'{k} ({"Fricke-even" if sg == 1 else "Fricke-odd"})' for k, d in gold.items() for sg in (1, -1)
@@ -273,6 +288,8 @@ def brandt():
              and all(brandtview.pdiv(secs[b][sg]['poly'], secs[a][sg]['poly']) is not None for sg in (1, -1))]
     if sorted(joins) != sorted(JOIN_FORMS):
         sys.exit(f'levelsview: the joins {joins} differ from the five of LIVE_PROOF 2026-11-07')
+    cp = {l['q']: l['cuspPoly'] for l in lv}
+    unsigned = [[a, b] for a in qs for b in qs if a < b and a != 13 and brandtview.pdiv(cp[b], cp[a]) is not None]
     F = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'lmfdb_2026-11-18.json'), encoding='utf-8'))
     tr = {}
     for line in open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'traces_2026-11-18.txt'), encoding='utf-8'):
@@ -283,8 +300,18 @@ def brandt():
     for (a, b), (fa, fb) in JOIN_FORMS.items():   # the LMFDB a₂ at both ends must be the same, as the block says
         if F['forms'][fa][3][0] != F['forms'][fb][3][0]:
             sys.exit(f'levelsview: LMFDB a₂ differs on the join {a} → {b}')
-    return {'levels': lv, 'monster': monster, 'joins': [[a, b, *JOIN_FORMS[(a, b)]] for a, b in sorted(joins)],
+    G = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'golden_2026-11-18.json'), encoding='utf-8'))
+    return {'levels': lv, 'monster': monster, 'joins': [[a, b, *JOIN_FORMS[(a, b)]] for a, b in sorted(joins)], 'unsigned': unsigned,
+            'golden': {'same': G['same_reflection_as_23'], 'reflected': G['reflected'], 'meaning': G['meaning']},
             'forms': F['forms'], 'formCols': F['forms_columns'], 'traces': tr, 'dir': BRANDT_DIR, 'lmfdbSource': F['source']}
+
+
+def pmul_int(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    return out
 
 
 GROUPS = {
@@ -315,6 +342,10 @@ GROUPS = {
     'codes': ['RH.CodeHodge.codeMat_mul_self', 'RH.CodeHodge.widenCore_of_code_cells', 'RH.CodeHodge.riemannHypothesis_of_code_cells',
               'Thermo47.octahedron_card', 'Thermo47.D3_min_eq_cuboct', 'Thermo47.cuboct_card', 'Thermo47.ico_norm',
               'RH.Connect.H4Fold.foldHom_range', 'RH.Connect.H4Fold.fold_image'],
+    'walk': ['RH.Thesis.RicciBrandt167.ricci_flow_gap_167', 'RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167', 'RH.FillM8.BrandtCert.ramanujan_abs',
+             'RH.WalkAngle.gap_eq_angle', 'RH.WalkAngle.magic_angle', 'RH.FoldOrbits.threeAxes_equidistant', 'RH.FoldOrbits.threeAxes_merge_iff',
+             'RH.FoldOrbits.rungRefl_axes', 'RH.KerrComplexTime.foldKerr_horizons', 'RH.Connect.Octavians.fano_aut_card',
+             'RH.Connect.Octavians.product_on_lines'],
     'kerr': ['RH.KerrComplexTime.ergo_touch', 'RH.KerrComplexTime.foldKerr_corner', 'RH.KerrComplexTime.foldKerr_horizons',
              'RH.Bootstrap.Kerr.rung_horizons', 'RH.Bootstrap.Kerr.Ex_eq_kerr', 'RH.Thesis.Kerr.rsTheta_hasDerivAt',
              'RH.HornWick.Wick.weilForm_wick', 'RH.HornWick.Wick.flipForm_nonneg', 'RH.Thesis.Kerr.gammaFactor_polar',
@@ -370,7 +401,7 @@ def main():
     blob = {
         'forms': forms, 'curves': curves, 'primes': PR, 'zeta': lz['zeta'], 'chi4': lz['L(s, chi_4)'],
         'klein': lean_counts('klein'), 'bolza': lean_counts('bolza'), 'widen': W, 'sealedTop': top,
-        'lmfdbSource': L['source'], 'twoSheets': two_sheets(), 'fold': fold(),
+        'lmfdbSource': L['source'], 'twoSheets': two_sheets(), 'fold': fold(), 'ricci': ricci(),
     }
     B = blob['brandt'] = brandt()
     stops = [['2', 2], ['2√2', 2 * 2 ** 0.5], ['3', 3], ['4', 4], ['5', 5], ['6', 6], ['8', 8], ['12', 12], ['16', 16], ['24', 24],
@@ -478,7 +509,7 @@ def main():
   <div class="tbl"><table class="lv" id="sheettab"></table></div><p class="note" id="sheet-note"></p>
   <div class="grid2"><div class="chart"><h4>RM(1, m): the cube characters of RH.CodeHodge at D = 2^m</h4><div class="tbl" style="margin:0"><table class="lv" id="codetab"></table></div><div class="bits" id="bits"></div><div class="cap" id="bits-cap"></div></div>
     <div class="chart"><h4>The jitterbug</h4><div class="cap" id="cap-jit"></div><canvas class="cv" id="c-jit"></canvas>
-      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jx">twist: <b id="jxv"></b></label><input id="jx" type="range" min="0" max="3" step="0.001" value="0"></div>
+      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jx">twist: <b id="jxv"></b></label><input id="jx" type="range" min="0" max="6" step="0.001" value="0"></div>
         <button class="btn" id="jplay" type="button">Jitter</button><button class="btn" id="jico" type="button">Stop at the icosahedron</button>
         <button class="btn on" id="jm111" type="button">Miller {{111}}</button><button class="btn" id="jm100" type="button">Miller {{100}}</button></div>
       <div class="legend"><span><i style="background:#e0453a"></i>red: the 4 points in the yz-plane</span><span><i style="background:#2f9e44"></i>green: zx-plane</span><span><i style="background:#3b6fe0"></i>blue: xy-plane</span><span>(a colouring by plane, not a Lean statement)</span></div>
@@ -525,10 +556,21 @@ def main():
       <div class="legend"><span><i style="background:var(--accent)"></i>Fricke-even mode</span><span><i style="background:var(--open)"></i>Fricke-odd mode</span><span><i style="background:var(--live)"></i>photon, off the circle</span></div></div>
     <div class="chart"><h4>The curve X₀(q) over F₂^r</h4><div id="b-curve"></div></div>
     <div class="chart"><h4>The joins, and where they part</h4><div id="b-joins"></div></div></div>
-  <div class="grid2"><div class="chart"><h4>Every level at once: λ / 2√2</h4><div class="cap">Each column is one level. The dashed lines ±1 are RH for the curve; the photon is at 3 / 2√2 ≈ 1.061. Green marks below the axis are Ogg's primes, the levels where every join starts.</div><div id="c-ball"></div></div>
+  <div class="grid2"><div class="chart"><h4>Every level at once: λ / 2√2</h4><div class="cap">Each column is one level. The dashed lines ±1 are RH for the curve; the photon is at 3 / 2√2 ≈ 1.061. Green marks below the axis are Ogg's primes, the levels where every join starts. Rings along the top mark the levels that share a T₂ block with the chosen level: green with the same reflection, orange reflected.</div><div id="c-ball"></div></div>
     <div class="chart"><h4>The trace of the tower, and its reflection</h4><div class="cap" id="cap-btr"></div><div id="c-btr"></div>
       <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="btq">level (LMFDB)</label><select id="btq" class="btn"></select></div></div>
       <div class="legend"><span><i style="background:var(--accent)"></i>t(n) = tr T_n / g</span><span><i style="background:var(--live)"></i>n a square: ζ(2s) has coefficient 1</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 2px var(--open)"></i>the reflected trace tr(W T_n) / g</span></div></div></div>
+  <h3>The walk's Ricci flow at every level</h3>
+  <p class="lede">The record's Ricci flow is x ↦ x − dt·H x with H = (3I − B)D, B the walk T₂ on the classes and D the Eichler weights
+  (RH.Thesis.RicciClip.flowMap). It fixes the photon 1/w and shrinks every cusp mode. Lean proves the rate 3 − 2√2 = (√2 − 1)² at level 167 only
+  (ricci_flow_gap_167, for dt ≤ 1/18). That number is the walk angle: on the 3-regular tree a backward step has probability cos² θ = 1/3, and
+  tan(θ − π/4) = (√2 − 1)² at θ = arccos(1/√3) (RH.WalkAngle.gap_eq_angle, magic_angle). The same H is built here at every level, and the
+  chosen level's two slowest modes drive the jitterbug past twist 3, above. A quick test (<span class="mono">{RICCI}</span> with its .py), not a
+  receipt and not a Lean statement for the other levels.</p>
+  <div class="grid2"><div class="chart"><h4>The two slowest cusp modes of H at each level</h4><div class="cap" id="cap-bricci"></div><div id="c-bricci"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>λ₁, the slowest</span><span><i style="background:var(--open)"></i>λ₂, the next</span><span><i class="ln" style="color:var(--live)"></i>3 − 2√2, the rate proved at 167</span></div></div>
+    <div class="chart"><h4>The walk angle on the jitterbug</h4><div class="card" id="b-walk" style="margin:0"></div></div></div>
+  {card('walk')}
   {card('brandt')}
 </section>
 '''

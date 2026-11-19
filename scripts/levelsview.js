@@ -428,6 +428,24 @@ function curvePoints(lams, rmax){ // N_r = 2^r + 1 − Σ (α^r + ᾱ^r), α ᾱ
   const out = []; for (let r = 1; r <= rmax; r++){ let s = 0; lams.forEach(l => { const th = Math.acos(Math.max(-1, Math.min(1, l / R2B))); s += 2 * Math.pow(Math.SQRT2, r) * Math.cos(r * th); }); out.push(Math.pow(2, r) + 1 - s); } return out; }
 function polyStr(c){ const n = c.length - 1, sup = d => String(d).split('').map(x => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+x]).join(''); if (n === 0) return '1';
   return c.map((a, i) => { const d = n - i; if (a === 0) return ''; const mag = Math.abs(a), co = (mag === 1 && d > 0) ? '' : String(mag); return `${a < 0 ? ' − ' : (i ? ' + ' : '')}${co}${d > 0 ? 'x' + (d > 1 ? sup(d) : '') : ''}`; }).join('').trim(); }
+const bkey = b => b.c.join(',');
+function partnersOf(L){ // levels sharing a T₂ block with L: with the same Fricke sign (same reflection) or the opposite one (reflected)
+  const same = [], refl = [];
+  BR.levels.forEach(m => { if (m.q === L.q) return; let s = false, r = false;
+    L.blocks.forEach(b => m.blocks.forEach(c => { if (bkey(b) === bkey(c)){ if (b.s === c.s) s = true; else r = true; } }));
+    if (s) same.push(m.q); if (r) refl.push(m.q); });
+  return {same, refl}; }
+function partnersHTML(L){
+  const P = partnersOf(L), uns = BR.unsigned.filter(([a, b]) => a === L.q || b === L.q).map(([a, b]) => a === L.q ? b : a);
+  const golden = L.blocks.some(b => bkey(b) === '1,1,-1'), G = BR.golden;
+  const lst = a => a.length ? a.join(', ') : 'none';
+  return `<div class="kv" style="margin-top:10px"><span>levels sharing a T₂ block with ${L.q}, same reflection</span><b class="okc">${lst(P.same)}</b>
+    <span>sharing a block, reflected (opposite Fricke sign, opposite root number)</span><b style="color:var(--open)">${lst(P.refl)}</b>
+    <span>maps from ${L.q} commuting with T₂ when the Fricke sign is dropped</span><b>${uns.length ? uns.join(', ') : 'none'} <span style="font-weight:400;color:var(--muted)">(${BR.unsigned.length} such pairs among all levels, against ${BR.joins.length} joins)</span></b></div>
+    ${golden ? `<div class="cap" style="margin-top:8px">The golden block x² + x − 1 of the Golay prime, in LMFDB up to level 10000 (2-dimensional orbits; ${esc(G.meaning.split(';')[0])}):
+      with 23's reflection (Fricke −1) at rank 0: ${G.same.rank0.join(', ')}; at rank 2: ${G.same.rank2.join(', ')}.
+      Reflected (Fricke +1), every one at rank 1: ${[...new Set(G.reflected.rank1)].join(', ')}. The reflection is the parity of the rank. All share a₂ only.</div>` : ''}
+    <div class="cap" style="margin-top:6px">Hamming: the QR code mod 7 at D = 8 sits over level 7, where X₀(7) has genus 0 and the Brandt module is the photon alone (like level 13 here), so it has no cusp partners. Its group PSL₂(7) of order 168 (RH.RHCurves.card_PSL2_7) is the Klein curve's (RH.TriangleFamily.klein_riemann_hurwitz), in the Hodge panel.</div>`; }
 function renderBrandt(){
   const q1 = Math.round(DV - 1), onRung = Math.abs(DV - 1 - q1) < 0.006 && BRQ.includes(q1);
   if (onRung && BLASTD !== DV){ BQ = q1; bsel.value = BQ; }
@@ -454,14 +472,17 @@ function renderBrandt(){
   const fm = BR.forms, fr = k => fm[k];
   $('b-joins').innerHTML = `<div class="tbl" style="margin:0"><table class="lv"><thead><tr><th>join</th><th>forms (LMFDB)</th><th>a₂ traces</th><th>a₃ traces</th></tr></thead><tbody>${BR.joins.map(([a, b, fa, fb]) => {
     const A = fr(fa)[3], Bb = fr(fb)[3], cur = a === BQ || b === BQ; return `<tr${cur ? ' class="cur"' : ''}><td class="n">${a} → ${b}</td><td class="mono" style="font-size:11px">${fa}, ${fb}</td><td class="n okc">${A[0]} = ${Bb[0]}</td><td class="n warn">${A[1]} ≠ ${Bb[1]}</td></tr>`; }).join('')}</tbody></table></div>
-    <div class="cap" style="margin-top:6px">A join moves every T₂ block of q, with its Fricke sign, into q′ (exact division, recomputed here; the five of LIVE_PROOF 2026-11-07). The forms agree at 2 and part at 3, so the primes connect through 2 alone. The tower that keeps every prime goes up through the 167·N Eichler levels (RH.FillM8.Deg501.map167_501).</div>`;
+    <div class="cap" style="margin-top:6px">A join moves every T₂ block of q, with its Fricke sign, into q′ (exact division, recomputed here; the five of LIVE_PROOF 2026-11-07). The forms agree at 2 and part at 3, so the primes connect through 2 alone. The tower that keeps every prime goes up through the 167·N Eichler levels (RH.FillM8.Deg501.map167_501).</div>${partnersHTML(L)}`;
   // every level
   const ev = [], od = [], og = [], cur = [];
   BR.levels.forEach(l => { l.even.forEach(x => ev.push([l.q, x / R2B, `q = ${l.q}: λ = ${x.toFixed(4)} (Fricke-even)`])); l.odd.forEach(x => od.push([l.q, x / R2B, `q = ${l.q}: λ = ${x.toFixed(4)} (Fricke-odd)`])); if (l.monster) og.push([l.q, -1.12, `q = ${l.q}: Ogg prime, Fricke fixes every class`]); });
   L.even.concat(L.odd).forEach(x => cur.push([BQ, x / R2B]));
-  plot($('c-ball'), {w: 560, h: 300, x: {min: 0, max: 300, label: 'level q'}, y: {min: -1.18, max: 1.12, label: 'λ / 2√2'},
+  const PP = partnersOf(L);
+  plot($('c-ball'), {w: 560, h: 300, x: {min: 0, max: 300, label: 'level q'}, y: {min: -1.18, max: 1.18, label: 'λ / 2√2'},
     hlines: [{y: 1, label: '+1', color: 'var(--open)'}, {y: -1, label: '−1', color: 'var(--open)'}, {y: 3 / R2B, label: 'photon', color: 'var(--live)'}],
-    series: [{pts: ev, color: 'var(--accent)', r: 1.9}, {pts: od, color: 'var(--open)', r: 1.9}, {pts: og, color: 'var(--sealed)', r: 3}, {pts: cur, color: 'var(--live)', r: 3.6}]});
+    series: [{pts: ev, color: 'var(--accent)', r: 1.9}, {pts: od, color: 'var(--open)', r: 1.9}, {pts: og, color: 'var(--sealed)', r: 3}, {pts: cur, color: 'var(--live)', r: 3.6},
+      {pts: PP.same.map(q => [q, 1.13, `q = ${q}: shares a block with ${BQ}, same reflection`]), color: 'var(--sealed)', open: true, r: 4},
+      {pts: PP.refl.map(q => [q, 1.13, `q = ${q}: shares a block with ${BQ}, reflected`]), color: 'var(--open)', open: true, r: 4}]});
   // the trace and its reflection
   const T = BR.traces[BTQ], tot = T['-1'].map((v, i) => v + T['1'][i]), refl = T['-1'].map((v, i) => T['1'][i] - v), gg = tot[0], issq = n => Number.isInteger(Math.sqrt(n));
   const tn = tot.map((v, i) => [i + 1, v / gg, `n = ${i + 1}: tr T_n / g = ${(v / gg).toFixed(3)} (sectors w = −1: ${T['-1'][i]}, w = +1: ${T['1'][i]})`]);
