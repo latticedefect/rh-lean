@@ -365,7 +365,7 @@ Integer counts, theta coefficients by norm:
 
 ## In Lean: `TwoSheets.lean` (`TwoSheets.out`; Tom: "did you just put it in notes ?", "vs. in lean and use it")
 
-`RH.TwoSheets`, 31 theorems, the printed ten on `[propext, Classical.choice, Quot.sound]` (the kernel checks by
+`RH.TwoSheets`, 38 theorems, sealed whole as `Vendor.Whole.Nov18.TwoSheets`, the printed 16 on `[propext, Classical.choice, Quot.sound]` (the kernel checks by
 `decide +kernel`; masks from `scratch/two_sheets_masks.py`). Over any code read as supports `Finset (Fin n)`:
 - `sheet0`, `sheetA`, `sheetB` as above; `sheetA_sq_sum` (doubly even ⇒ `Σ yᵢ² ≡ 0 mod 4` on Construction A);
   `sheetB_sq_sum` (`Σ xᵢ² ≡ n + 8 mod 16` on the odd sheet, `n ≡ 0 mod 8`); `sheetB_even_iff` (even ⟺ `n/8` odd, with
@@ -385,8 +385,7 @@ Integer counts, theta coefficients by norm:
   the rootless theorems); `golay_theta_eq_leech`: a level-one weight-12 form with these coefficients is the sealed
   `RH.LeechLock.ThetaLeech`, its `L`-series `ZLeech`, its shells `(65520/691)(σ₁₁(n) − τ(n))`; `golayShell_two` (196560,
   the count `two_sheets.py` measures); `riemannHypothesis_iff_golayLock` (`RiemannHypothesis ↔ GolayLockSumOnLine Θ`,
-  through the sealed `riemannHypothesis_iff_leechLockSum`) and `riemannHypothesis_iff_golayLock_of_modular`. 38 theorems,
-  the printed 16 on the standard axioms. The one input, `GolayThetaModular` (the pair's theta series is a level-one
+  through the sealed `riemannHypothesis_iff_leechLockSum`) and `riemannHypothesis_iff_golayLock_of_modular`. The one input, `GolayThetaModular` (the pair's theta series is a level-one
   weight-12 form), is cited: the thesis's `thetaSeries_is_modularForm_weight12` (`lean_rh_final/SpherePacking/Dim24/
   Uniqueness/Rigidity/Classify/Niemeier/RootlessCase/ThetaMF.lean`, Lean v4.28, not ported), which also asks that the
   pair be a unimodular `ℤ`-lattice, not proved here. The lock itself (`LeechLockSumOnLine`) is RH-equivalent.

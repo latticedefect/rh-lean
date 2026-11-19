@@ -125,12 +125,13 @@ says `no route`.
         restatements were dropped;
       - open input: certified dense families at `n ≥ 3`.
     - Sealed whole (`0dcc7de8e`).
-  - **The two sheets in Lean** (`hamming_hodge/TwoSheets.lean`, 31 theorems, standard axioms; Tom: "vs. in lean and use
+  - **The two sheets in Lean** (`hamming_hodge/TwoSheets.lean`, 38 theorems, standard axioms; Tom: "vs. in lean and use
     it"): Construction A vs the odd (Leech) sheet over any doubly-even code; the odd sheet even exactly at the negative
     rungs of the frozen `eis_multiplier_sign`; Golay as the QR code mod 23 and the sealed cube code as the QR code mod 7,
     by the kernel. LeechLock sealed (`dbedef23e`), and the door written: `riemannHypothesis_iff_golayLock`, RH iff
     the lock on the Golay pair's theta series, through the sealed `riemannHypothesis_iff_leechLockSum`; the pair's
     theta modularity is cited (the thesis's `thetaSeries_is_modularForm_weight12`, not ported).
+    - Sealed whole (`18442a4ae`).
   - On the YM side, `ym_gap/YMGap/HodgeIndex.lean`'s `FamilyHodge` (the pole-paid sum of squares
     `P + c·φ² = Σ aₖ lₖ²`) is open. The code's parity checks as the `lₖ` are not tested; that is the ym_gap
     sessions' work, outside this repository.
