@@ -1,6 +1,3 @@
--- rh-lean's own. Ward convergence where it is true unconditionally (`Re s > 1`, the top rung `D = 4`), with the actual Ward
--- factor `exp(li(P^{1−s})) = exp(−∫_P^∞ u^{−s}/log u du)`, and the rung ladder in Ward coordinates: Ward convergence on
--- `Re s > θ` gives every rung `D ∈ (4θ, 4]` (through the sealed `rungs_definite_iff_zeroFree`).
 import Mathlib
 import Sections
 import SectionsLevel
@@ -8,6 +5,17 @@ import Definitions.Def_FoldStep
 import Definitions.Def_RH_Triangle_FoldOrbits
 import Theorems.Thm_RH_FoldStepChase_rungs_definite_iff_zeroFree
 import Theorems.Thm_RH_FoldStepChase_rh_iff_abscissa
+import Theorems.Thm_RH_FoldOrbits_rh_of_rungDefinite
+
+/-!
+# Ward convergence and the rung ladder
+
+Ward's corrected Euler product `ζ(s) · ∏_{p ≤ P}(1 − p^{−s}) · exp(li(P^{1−s}))`, with the Ward factor in its `Re s > 1`
+form `exp(−∫_P^∞ u^{−s}/log u du)`, tends to `1` on `Re s > 1` (`ward_tendsto_of_one_lt_re`): the top rung `D = 4`. Any
+correction `W` with `ζ · ∏ · W → 1` on `θ < Re s < 1` makes `ζ` zero-free on `Re s > θ` (`zeroFreeAbove_of_corrected_tendsto`)
+and every rung `D ∈ (4θ, 4]` definite (`rungs_of_corrected_tendsto`). At `θ = ½` it gives the Riemann hypothesis through the
+rungs (`riemannHypothesis_of_ward_convergence`).
+-/
 
 set_option autoImplicit false
 noncomputable section
@@ -97,7 +105,7 @@ theorem zeroFreeAbove_of_corrected_tendsto {θ : ℝ} (W : ℕ → ℂ → ℂ)
   · exact riemannZeta_ne_zero_of_one_le_re h1
 
 /-- **The rungs in Ward coordinates:** Ward convergence (any correction `W`) on `θ < Re s < 1`, `θ ≥ ½`, makes every rung
-`D ∈ (4θ, 4]` definite. Proof path: each rung below the top is Ward convergence down to `Re s = D/4`; through the sealed
+`D ∈ (4θ, 4]` definite. Proof path: each rung below the top is Ward convergence down to `Re s = D/4`; through
 `rungs_definite_iff_zeroFree`. -/
 theorem rungs_of_corrected_tendsto {θ : ℝ} (hθ : 1 / 2 ≤ θ) (W : ℕ → ℂ → ℂ)
     (h : ∀ s : ℂ, θ < s.re → s.re < 1 → Tendsto (fun P : ℕ => riemannZeta s * partialDet P s * W P s) atTop (𝓝 1)) :
@@ -108,6 +116,16 @@ theorem rungs_of_corrected_tendsto {θ : ℝ} (hθ : 1 / 2 ≤ θ) (W : ℕ → 
 Proof path: the base case of the rung ladder read as Ward convergence. -/
 theorem zeroFreeAbove_one_of_ward : ZeroFreeAbove 1 := fun _ hs => riemannZeta_ne_zero_of_one_lt_re hs
 
+/-- **The Ward door.** If some correction `W` makes `ζ(s) · ∏_{p ≤ P}(1 − p^{−s}) · W P s → 1` at every `s` with
+`½ < Re s < 1`, then Mathlib's `RiemannHypothesis` holds.
+Proof path: Ward convergence down to `Re s = ½` makes every rung `2 < D ≤ 4` definite (`rungs_of_corrected_tendsto`), and the
+fold route's door `rh_of_rungDefinite` closes. The open input is the convergence on the critical strip's right half. -/
+theorem riemannHypothesis_of_ward_convergence (W : ℕ → ℂ → ℂ)
+    (h : ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
+      Tendsto (fun P : ℕ => riemannZeta s * partialDet P s * W P s) atTop (𝓝 1)) :
+    RiemannHypothesis :=
+  rh_of_rungDefinite fun D hD h4 => rungs_of_corrected_tendsto le_rfl W h D (by linarith) h4
+
 end RH.BlowupReader
 
 #print axioms RH.BlowupReader.euler_part_tendsto
@@ -115,3 +133,4 @@ end RH.BlowupReader
 #print axioms RH.BlowupReader.ward_tendsto_of_one_lt_re
 #print axioms RH.BlowupReader.zeroFreeAbove_of_corrected_tendsto
 #print axioms RH.BlowupReader.rungs_of_corrected_tendsto
+#print axioms RH.BlowupReader.riemannHypothesis_of_ward_convergence

@@ -46,6 +46,7 @@ together; a merge keeps one.)
 | **`ward_tendsto_of_one_lt_re`** | **Ward convergence at the top rung:** `Re s > 1`: `ζ(s)·∏_{p≤P}(1 − p^{−s})·exp(li(P^{1−s})) → 1`, with the actual Ward factor |
 | `zeroFreeAbove_of_corrected_tendsto` | any correction with `ζ·∏·W → 1` on `θ < Re s < 1` gives the sealed `ZeroFreeAbove θ` |
 | **`rungs_of_corrected_tendsto`** | `θ ≥ ½`: the same gives `RungDefinite D` for every `D ∈ (4θ, 4]` (through the sealed `rungs_definite_iff_zeroFree`) |
+| **`riemannHypothesis_of_ward_convergence`** | the Ward door (2026-11-19): the input of `riemannHypothesis_of_corrected_tendsto` (`ζ·∏·W → 1` on `½ < Re s < 1`) gives RH through the rungs, `rungs_of_corrected_tendsto` at `θ = ½` and the frozen `rh_of_rungDefinite`; same input, the fold route's door in place of `riemann_hypothesis_of_zeta_ne_zero` |
 
 The rung ladder in Ward coordinates: rung `D` is Ward convergence down to `Re s = D/4`. Proved: the top (`D = 4`, `Re s > 1`), with
 the true counterterm. Open: every rung `D < 4`, i.e. Ward convergence on `Re s > θ` for some `θ < 1`, which is a zero-free
