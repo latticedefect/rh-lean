@@ -161,7 +161,7 @@ AREA_OF_PREFIX = {
     'RH.WilsonPencil': 6, 'RH.KreinLanger': 6, 'RH.NaturalOfMeasure': 6, 'RH.Flips': 1, 'RH.DualCancel': 6,
     'RH.SymmetricLevels': 6, 'RH.DimensionCollapse': 6, 'RH.MaximalLam1': 4,
     # zero counting, Hardy, argument principle
-    'RH.Counting': 7, 'RH.Hardy': 7, 'RH.LineCount': 7, 'RH.ArgumentPrinciple': 7, 'RH.StepanovChase': 7,
+    'RH.Counting': 7, 'RH.Hardy': 7, 'RH.LineCount': 7, 'RH.ArgumentPrinciple': 7, 'RH.StepanovChase': 7, 'RH.CoinDoor': 7,
     # special functions
     'RH.Bessel': 8, 'RH.DigammaSeries': 8, 'RH.GoldenDigamma': 8, 'RH.GhostDigamma': 8, 'RH.Screw': 8,
     'RH.Theta': 8, 'RH.Mellin': 8,
