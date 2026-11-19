@@ -9,37 +9,44 @@ import Theorems.Thm_RH_FoldOrbits_rungDefinite_four
 /-!
 # The Brandt series of a level: all primes at once
 
-For a Brandt tower `B` at a prime level `p` (the Hecke matrices `B.T n` for every `n`), the Brandt series is
-`∑ n, n^(−s) • B.T n`. This file proves that the photon (the constant vector) is an eigenvector of that series for
-`Re s > 2`, with eigenvalue
+For a Brandt tower `B` at a prime level `p`, with a Hecke matrix `B.T n` for every `n`, the Brandt series is
+`∑ n, n^(−s) • B.T n`. For `Re s > 2` the photon, the constant vector, is an eigenvector of the series with eigenvalue
 
     (1 − p^(1−s)) · ζ(s) ζ(s − 1) = (1 − p^(1−s)) · rungM 4 s,
 
-the rung function of the photon rung times the level's factor; every row of the series sums to it. A simultaneous
-eigenvector of the `B.T n` is an eigenvector of the series with its own Dirichlet series as eigenvalue.
+the rung function at `D = 4` times the level's factor, and every row of the series sums to it (`photon_hasSum`,
+`photon_hasSum_rung`, `rowSum_hasSum`). More generally a simultaneous eigenvector of the `B.T n` is an eigenvector of
+the series, with the Dirichlet series of its eigenvalues as eigenvalue (`hasSum_of_eigen`, `eigen_hasSum`).
 
-Door: `rh_iff_eisEigen_zeros`. In the strip `0 < Re s < 2` the function `(1 − p^(1−s)) · rungM 4 s` vanishes only on the
-lines `Re s = ½`, `1`, `3/2` exactly when RH holds. It stands on the sealed `RH.FoldOrbits.rh_iff_strip`,
-`rungDefinite_of_gt_four` and `rungDefinite_iff`. The series is proved equal to that function for `Re s > 2` only; the
-door is about the function, and the open input is the place of its zeros with `0 < Re s < 1`, which is RH.
+The door is `rh_iff_eisEigen_zeros`: the Riemann hypothesis holds exactly when, in the strip `0 < Re s < 2`, the
+function `(1 − p^(1−s)) · rungM 4 s` vanishes only on the lines `Re s = ½`, `1` and `3/2`. It applies
+`RH.FoldOrbits.rh_iff_strip`, `RH.FoldOrbits.rungDefinite_of_gt_four` and `RH.FoldOrbits.rungDefinite_iff`. The series
+equals that function for `Re s > 2`; the door speaks of the function, and its input is the place of the function's
+zeros with `0 < Re s < 1`.
 -/
 
 namespace RH.BrandtSeries
 
 open Complex Matrix RH.BrandtTower
 
-/-! ### The Dirichlet series of `n ↦ n·[q ∤ n]` -/
+/-! ### The Dirichlet series of `n ↦ n` away from the multiples of `q` -/
 
-/-- `n` if `q ∤ n`, `0` if `q ∣ n`. -/
+/-- The sequence `n ↦ n` with the multiples of `q` removed: `n` when `q ∤ n`, and `0` when `q ∣ n`. On the Brandt
+series route: its Dirichlet series is the level's factor times `ζ(s − 1)`. -/
 noncomputable def awayFrom (q n : ℕ) : ℂ := if q ∣ n then 0 else (n : ℂ)
 
-/-- `n` if `q ∣ n`, `0` otherwise. -/
+/-- The sequence `n ↦ n` on the multiples of `q`: `n` when `q ∣ n`, and `0` otherwise. On the Brandt series route: the
+part taken out of `n ↦ n` to leave `awayFrom q`. -/
 noncomputable def onMult (q n : ℕ) : ℂ := if q ∣ n then (n : ℂ) else 0
 
+/-- The Dirichlet series of `n ↦ n` converges absolutely for `Re s > 2`. On the Brandt series route: the series behind
+the factor `ζ(s − 1)`. -/
 lemma LSeriesSummable_id {s : ℂ} (hs : 2 < s.re) : LSeriesSummable (fun n : ℕ => (n : ℂ)) s := by
   refine LSeriesSummable_of_le_const_mul_rpow (x := 2) hs ⟨1, fun n _ => ?_⟩
   simp [show (2 : ℝ) - 1 = ((1 : ℕ) : ℝ) by norm_num]
 
+/-- For `Re s > 2` the Dirichlet series of `n ↦ n` is `ζ(s − 1)`. On the Brandt series route: the factor `ζ(s − 1)` of
+the photon's eigenvalue. -/
 lemma LSeries_id_eq_riemannZeta {s : ℂ} (hs : 2 < s.re) :
     LSeries (fun n : ℕ => (n : ℂ)) s = riemannZeta (s - 1) := by
   have hs1 : 1 < (s - 1).re := by rw [Complex.sub_re]; norm_num; linarith
@@ -55,11 +62,15 @@ lemma LSeries_id_eq_riemannZeta {s : ℂ} (hs : 2 < s.re) :
     have h5 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
     field_simp
 
+/-- For `Re s > 2` the terms `n · n^(−s)` sum to `ζ(s − 1)`. On the Brandt series route: the factor `ζ(s − 1)` of the
+photon's eigenvalue. -/
 lemma hasSum_term_id {s : ℂ} (hs : 2 < s.re) :
     HasSum (LSeries.term (fun n : ℕ => (n : ℂ)) s) (riemannZeta (s - 1)) := by
   have := (LSeriesSummable_id hs).LSeriesHasSum
   rwa [LSeries_id_eq_riemannZeta hs] at this
 
+/-- For `q > 0` the term of `onMult q` at `q m` is `q^(1−s)` times the term of `n ↦ n` at `m`. On the Brandt series
+route: the multiples of the level in the series of `n ↦ n`. -/
 lemma term_onMult_mul {q : ℕ} (hq : 0 < q) {s : ℂ} (m : ℕ) :
     LSeries.term (onMult q) s (q * m) = (q : ℂ) ^ (1 - s) * LSeries.term (fun n : ℕ => (n : ℂ)) s m := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -79,6 +90,8 @@ lemma term_onMult_mul {q : ℕ} (hq : 0 < q) {s : ℂ} (m : ℕ) :
       rw [Ne, Complex.cpow_eq_zero_iff]; push Not; intro h; exact absurd h (Nat.cast_ne_zero.mpr hm)
     field_simp
 
+/-- For `q > 0` and `Re s > 2` the Dirichlet series of `onMult q` sums to `q^(1−s) ζ(s − 1)`. On the Brandt series
+route: the multiples of the level in the series of `n ↦ n`. -/
 lemma hasSum_term_onMult {q : ℕ} (hq : 0 < q) {s : ℂ} (hs : 2 < s.re) :
     HasSum (LSeries.term (onMult q) s) ((q : ℂ) ^ (1 - s) * riemannZeta (s - 1)) := by
   have h1 := (hasSum_term_id hs).mul_left ((q : ℂ) ^ (1 - s))
@@ -95,7 +108,8 @@ lemma hasSum_term_onMult {q : ℕ} (hq : 0 < q) {s : ℂ} (hs : 2 < s.re) :
     · rw [LSeries.term_of_ne_zero h0]
       simp [onMult, this]
 
-/-- `L(n ↦ n·[q ∤ n], s) = (1 − q^(1−s)) ζ(s − 1)` for `Re s > 2`. -/
+/-- For `q > 0` and `Re s > 2` the Dirichlet series of `awayFrom q` sums to `(1 − q^(1−s)) ζ(s − 1)`. On the Brandt
+series route: the level's factor of the photon's eigenvalue. -/
 theorem hasSum_term_awayFrom {q : ℕ} (hq : 0 < q) {s : ℂ} (hs : 2 < s.re) :
     LSeriesHasSum (awayFrom q) s ((1 - (q : ℂ) ^ (1 - s)) * riemannZeta (s - 1)) := by
   have h := (hasSum_term_id hs).sub (hasSum_term_onMult hq hs)
@@ -117,9 +131,12 @@ theorem hasSum_term_awayFrom {q : ℕ} (hq : 0 < q) {s : ℂ} (hs : 2 < s.re) :
 
 /-! ### The photon's eigenvalue at every `n` -/
 
-/-- The sum of the divisors of `n` prime to `p`: the row sum of the Brandt matrix `B(n)` at level `p`. -/
+/-- The sum of the divisors of `n` that are prime to `p`: the photon's eigenvalue under the Brandt matrix `B.T n` at
+level `p` (`T_photon_all`). On the Brandt series route: the coefficients of the photon's Dirichlet series. -/
 def photonCoeff (p n : ℕ) : ℕ := ∑ d ∈ n.divisors.filter (fun d => ¬ p ∣ d), d
 
+/-- The Dirichlet convolution of the constant sequence `1` with `awayFrom p` is `photonCoeff p`. On the Brandt series
+route: the photon's coefficients as the product of `ζ(s)` with the series of `awayFrom p`. -/
 lemma conv_eq (p n : ℕ) :
     LSeries.convolution (1 : ℕ → ℂ) (awayFrom p) n = ((photonCoeff p n : ℕ) : ℂ) := by
   rw [LSeries.convolution_def]
@@ -131,7 +148,8 @@ lemma conv_eq (p n : ℕ) :
   refine Finset.sum_congr rfl fun d _ => ?_
   simp [awayFrom]
 
-/-- The divisors of `p^e · m` prime to `p` are the divisors of `m`, when `p` is prime and `p ∤ m`. -/
+/-- For a prime `p` and `p ∤ m`, the sum of the divisors of `p^e · m` prime to `p` is the divisor sum `σ₁(m)`. On the
+Brandt series route: the photon's eigenvalue at a power of the level times a coprime `m`. -/
 lemma photonCoeff_pow_mul {p : ℕ} (hp : p.Prime) (e : ℕ) {m : ℕ} (hm : ¬ p ∣ m) :
     photonCoeff p (p ^ e * m) = ArithmeticFunction.sigma 1 m := by
   have hm0 : m ≠ 0 := fun h => hm (h ▸ dvd_zero p)
@@ -148,14 +166,17 @@ lemma photonCoeff_pow_mul {p : ℕ} (hp : p.Prime) (e : ℕ) {m : ℕ} (hm : ¬ 
   · rintro ⟨hd, _⟩
     exact ⟨⟨hd.mul_left _, Nat.mul_ne_zero (pow_ne_zero e hp.ne_zero) hm0⟩, fun hpd => hm (hpd.trans hd)⟩
 
+/-- Every power of the level's Hecke matrix `B.T p` fixes the photon. On the Brandt series route: the level's
+multiples in the photon law. -/
 lemma level_pow_photon {p : ℕ} (B : BrandtTower p) (e : ℕ) :
     B.T p ^ e *ᵥ photon B.H = photon B.H := by
   induction e with
   | zero => simp
   | succ k ih => rw [pow_succ, ← Matrix.mulVec_mulVec, B.photon_level, ih]
 
-/-- **The photon law at every `n ≥ 1`**: the photon is an eigenvector of every Hecke matrix of the tower, the level's
-multiples included, with eigenvalue the sum of the divisors prime to the level. -/
+/-- For every `n ≠ 0` the photon is an eigenvector of the Hecke matrix `B.T n`, the level's multiples included, with
+eigenvalue the sum of the divisors of `n` prime to the level. On the Brandt series route: the photon law at every `n`,
+which the series sums. -/
 theorem T_photon_all {p : ℕ} (B : BrandtTower p) {n : ℕ} (hn : n ≠ 0) :
     B.T n *ᵥ photon B.H = ((photonCoeff p n : ℕ) : ℂ) • photon B.H := by
   have hp := B.level_prime
@@ -167,8 +188,9 @@ theorem T_photon_all {p : ℕ} (B : BrandtTower p) {n : ℕ} (hn : n ≠ 0) :
 
 /-! ### The series on an eigenvector -/
 
-/-- A simultaneous eigenvector of the Hecke matrices is an eigenvector of the Brandt series, with eigenvalue the
-Dirichlet series of its eigenvalues. -/
+/-- If `v` is an eigenvector of every `B.T n`, `n ≠ 0`, with eigenvalue `a n`, and the Dirichlet series of `a` sums to
+`A` at `s ≠ 0`, then the Brandt series applied to `v` sums to `A • v`. On the Brandt series route: the series on a
+simultaneous eigenvector. -/
 theorem hasSum_of_eigen {p : ℕ} (B : BrandtTower p) {v : Fin B.H → ℂ} {a : ℕ → ℂ}
     (hv : ∀ n, n ≠ 0 → B.T n *ᵥ v = a n • v) {s : ℂ} (hs0 : s ≠ 0) {A : ℂ} (h : LSeriesHasSum a s A) :
     HasSum (fun n : ℕ => ((n : ℂ) ^ (-s)) • (B.T n *ᵥ v)) (A • v) := by
@@ -179,14 +201,15 @@ theorem hasSum_of_eigen {p : ℕ} (B : BrandtTower p) {v : Fin B.H → ℂ} {a :
     simp [LSeries.term_zero, Complex.zero_cpow this]
   · rw [LSeries.term_of_ne_zero hn, hv n hn, smul_smul, Complex.cpow_neg, div_eq_mul_inv, mul_comm]
 
-/-- The same for a summable eigenvalue sequence: the eigenvalue of the series is `LSeries a s`. -/
+/-- The same for a summable eigenvalue sequence: the Brandt series applied to `v` sums to `LSeries a s • v`. On the
+Brandt series route: the series on a simultaneous eigenvector. -/
 theorem eigen_hasSum {p : ℕ} (B : BrandtTower p) {v : Fin B.H → ℂ} {a : ℕ → ℂ}
     (hv : ∀ n, n ≠ 0 → B.T n *ᵥ v = a n • v) {s : ℂ} (hs0 : s ≠ 0) (ha : LSeriesSummable a s) :
     HasSum (fun n : ℕ => ((n : ℂ) ^ (-s)) • (B.T n *ᵥ v)) (LSeries a s • v) :=
   hasSum_of_eigen B hv hs0 ha.LSeriesHasSum
 
-/-- **The photon is an eigenvector of the Brandt series**, with eigenvalue `ζ(s) (1 − p^(1−s)) ζ(s − 1)`, for
-`Re s > 2`. -/
+/-- For `Re s > 2` the Brandt series applied to the photon sums to `ζ(s) (1 − p^(1−s)) ζ(s − 1)` times the photon. On
+the Brandt series route: the photon's eigenvalue under the series. -/
 theorem photon_hasSum {p : ℕ} (B : BrandtTower p) {s : ℂ} (hs : 2 < s.re) :
     HasSum (fun n : ℕ => ((n : ℂ) ^ (-s)) • (B.T n *ᵥ photon B.H))
       ((riemannZeta s * ((1 - (p : ℂ) ^ (1 - s)) * riemannZeta (s - 1))) • photon B.H) := by
@@ -199,7 +222,8 @@ theorem photon_hasSum {p : ℕ} (B : BrandtTower p) {s : ℂ} (hs : 2 < s.re) :
   rw [hf] at h2
   exact hasSum_of_eigen B (fun n hn => T_photon_all B hn) hs0 h2
 
-/-- **Every row of the Brandt series sums to the same function**, `ζ(s) (1 − p^(1−s)) ζ(s − 1)`. -/
+/-- For `Re s > 2` every row of the Brandt series, the sum over `n` of `n^(−s)` times the row sum of `B.T n`, sums to
+`ζ(s) (1 − p^(1−s)) ζ(s − 1)`. On the Brandt series route: the photon's eigenvalue read row by row. -/
 theorem rowSum_hasSum {p : ℕ} (B : BrandtTower p) {s : ℂ} (hs : 2 < s.re) (i : Fin B.H) :
     HasSum (fun n : ℕ => (n : ℂ) ^ (-s) * ∑ j, B.T n i j)
       (riemannZeta s * ((1 - (p : ℂ) ^ (1 - s)) * riemannZeta (s - 1))) := by
@@ -213,26 +237,33 @@ theorem rowSum_hasSum {p : ℕ} (B : BrandtTower p) {s : ℂ} (hs : 2 < s.re) (i
 
 /-! ### The eigenvalue is the photon rung's function times the level's factor -/
 
-/-- The Eisenstein eigenvalue of the Brandt series at level `p`, as a function on the plane. -/
+/-- The Eisenstein eigenvalue at level `p` as a function on the whole plane: `(1 − p^(1−s)) · rungM 4 s`. On the
+Brandt series route: the function whose zeros the door `rh_iff_eisEigen_zeros` places. -/
 noncomputable def eisEigen (p : ℕ) (s : ℂ) : ℂ := (1 - (p : ℂ) ^ (1 - s)) * RH.FoldOrbits.rungM 4 s
 
+/-- At every `s` the Eisenstein eigenvalue is `ζ(s) · ((1 − p^(1−s)) ζ(s − 1))`. On the Brandt series route: it
+identifies the door's function with the photon's eigenvalue. -/
 theorem eisEigen_eq (p : ℕ) (s : ℂ) :
     eisEigen p s = riemannZeta s * ((1 - (p : ℂ) ^ (1 - s)) * riemannZeta (s - 1)) := by
   unfold eisEigen RH.FoldOrbits.rungM
   rw [show s - ((4 : ℝ) : ℂ) / 2 + 1 = s - 1 by push_cast; ring]
   ring
 
-/-- The photon's eigenvalue under the Brandt series is the rung function at `D = 4` times the level's factor. -/
+/-- For `Re s > 2` the Brandt series applied to the photon sums to `eisEigen p s` times the photon: the rung function
+at `D = 4` times the level's factor. On the Brandt series route: the series meets the door's function. -/
 theorem photon_hasSum_rung {p : ℕ} (B : BrandtTower p) {s : ℂ} (hs : 2 < s.re) :
     HasSum (fun n : ℕ => ((n : ℂ) ^ (-s)) • (B.T n *ᵥ photon B.H)) (eisEigen p s • photon B.H) := by
   rw [eisEigen_eq]; exact photon_hasSum B hs
 
-/-- At the sealed towers of levels 11 and 167. -/
+/-- The same at the Brandt tower `RH.CertTower.tower11` of level 11. On the Brandt series route: the photon's
+eigenvalue at a constructed tower. -/
 theorem photon_hasSum_tower11 {s : ℂ} (hs : 2 < s.re) :
     HasSum (fun n : ℕ => ((n : ℂ) ^ (-s)) • (RH.CertTower.tower11.T n *ᵥ photon RH.CertTower.tower11.H))
       (eisEigen 11 s • photon RH.CertTower.tower11.H) :=
   photon_hasSum_rung RH.CertTower.tower11 hs
 
+/-- The same at the Brandt tower `RH.CertTower.tower167` of level 167. On the Brandt series route: the photon's
+eigenvalue at a constructed tower. -/
 theorem photon_hasSum_tower167 {s : ℂ} (hs : 2 < s.re) :
     HasSum (fun n : ℕ => ((n : ℂ) ^ (-s)) • (RH.CertTower.tower167.T n *ᵥ photon RH.CertTower.tower167.H))
       (eisEigen 167 s • photon RH.CertTower.tower167.H) :=
@@ -240,7 +271,8 @@ theorem photon_hasSum_tower167 {s : ℂ} (hs : 2 < s.re) :
 
 /-! ### The door -/
 
-/-- `ζ` has no zero with real part strictly between `−1` and `0`. -/
+/-- `ζ` has no zero with real part strictly between `−1` and `0`, by the definiteness of the rungs with `D > 4`. On
+the Brandt series route: in the door it rules out zeros of `ζ(s − 1)` with `0 < Re s < 1`. -/
 lemma zeta_ne_zero_of_neg {w : ℂ} (h1 : -1 < w.re) (h0 : w.re < 0) : riemannZeta w ≠ 0 := by
   have hD : (4 : ℝ) < 4 * (1 - w.re) := by linarith
   have hdef := RH.FoldOrbits.rungDefinite_of_gt_four hD (fun n => by
@@ -251,7 +283,8 @@ lemma zeta_ne_zero_of_neg {w : ℂ} (h1 : -1 < w.re) (h0 : w.re < 0) : riemannZe
     apply Complex.ext <;> simp
   rwa [e] at h
 
-/-- The level's factor vanishes only on `Re s = 1`. -/
+/-- For a prime `p` the level's factor `1 − p^(1−s)` vanishes only on the line `Re s = 1`. On the Brandt series route:
+the middle line of the door. -/
 lemma levelFactor_zero {p : ℕ} (hp : p.Prime) {s : ℂ} (h : 1 - (p : ℂ) ^ (1 - s) = 0) : s.re = 1 := by
   have h1 : (p : ℂ) ^ (1 - s) = 1 := (sub_eq_zero.mp h).symm
   have hn : ‖(p : ℂ) ^ (1 - s)‖ = 1 := by rw [h1]; simp
@@ -263,9 +296,9 @@ lemma levelFactor_zero {p : ℕ} (hp : p.Prime) {s : ℂ} (h : 1 - (p : ℂ) ^ (
   simp only [Complex.sub_re, Complex.one_re] at a b
   linarith
 
-/-- **RH, on the Eisenstein eigenvalue of the Brandt series**: in the strip `0 < Re s < 2` the function
-`(1 − p^(1−s)) · rungM 4 s` vanishes only on the lines `Re s = ½` (the zeros of `ζ(s)`), `Re s = 1` (the level's
-factor) and `Re s = 3/2` (the zeros of `ζ(s − 1)`), exactly when RH holds. -/
+/-- For a prime `p` the Riemann hypothesis holds exactly when every zero of `(1 − p^(1−s)) · rungM 4 s` in the strip
+`0 < Re s < 2` lies on `Re s = ½` (the zeros of `ζ(s)`), on `Re s = 1` (the level's factor) or on `Re s = 3/2` (the
+zeros of `ζ(s − 1)`). The door of the Brandt series route. -/
 theorem rh_iff_eisEigen_zeros {p : ℕ} (hp : p.Prime) :
     RiemannHypothesis ↔ ∀ s : ℂ, 0 < s.re → s.re < 2 → eisEigen p s = 0 →
       s.re = 1 / 2 ∨ s.re = 1 ∨ s.re = 3 / 2 := by

@@ -5,6 +5,19 @@ import Mathlib
 import Sections
 import SectionsLevel
 
+/-!
+# One prime's fixed point and the corrected-blow-up door
+
+For `p ≥ 1` the dilation `f ↦ f(p·)` contracts the weighted square norm of the strip `(a, b)` by `p^{−2a}`
+(`normSq_comp_mul_le`), so the per-prime map `f ↦ h + f(p·)` contracts geometrically (`primeMap_contracts`). A fixed
+point `F = h + F(p·)` has the local Euler factor as Mellin multiplier: `(1 − p^{−s}) 𝓜F(s) = 𝓜h(s)`
+(`mellin_fixedPoint`).
+
+The door is `riemannHypothesis_of_corrected_tendsto`: if a correction `W` of the partial Euler products makes
+`ζ(s) · ∏_{p≤P}(1 − p^{−s}) · W P s` tend to `1` at every `s` with `½ < Re s < 1`, the Riemann hypothesis holds. It
+applies `RH.riemann_hypothesis_of_zeta_ne_zero`.
+-/
+
 set_option autoImplicit false
 noncomputable section
 
@@ -14,8 +27,8 @@ open MeasureTheory Set Filter Topology RH.Sections
 
 /-! ### One prime's map contracts in the strip norm -/
 
-/-- For `p ≥ 1` and `a ≤ b`, the strip weight read at `v/p` is at most `p^{1−2a}` times the weight at `v`.
-Proof path: the change of variables `v = pu` in the strip norm of `f(p·)`. -/
+/-- For `p ≥ 1`, `a ≤ b` and `v > 0`, the strip weight at `v/p` is at most `p^{1−2a}` times the weight at `v`. On the
+blow-up route: the change of variables `v = pu` in the strip norm of `f(p·)`. -/
 lemma wt_div_le {a b p v : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) (hv : 0 < v) :
     wt a b (v / p) ≤ p ^ (1 - 2 * a) * wt a b v := by
   have hp0 : 0 < p := by linarith
@@ -35,10 +48,8 @@ lemma wt_div_le {a b p v : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) (hv : 0 < v) :
       exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le hp (by linarith))
         (Real.rpow_nonneg hv.le _)
 
-/-- **One prime's dilation contracts:** for `p ≥ 1`, `a ≤ b` and `f` of finite strip norm,
-`‖f(p·)‖² ≤ p^{−2a} ‖f‖²` in the weighted square norm of the strip `(a, b)`.
-Proof path: the per-prime map `f ↦ h + f(p·)` is a contraction by `p^{−a}`, so its iterates converge to the fixed point
-whose Mellin transform carries the local Euler factor. -/
+/-- For `p ≥ 1`, `a ≤ b` and `f` of finite strip norm, `‖f(p·)‖² ≤ p^{−2a} ‖f‖²` in the weighted square norm of the
+strip `(a, b)`. On the blow-up route: one prime's dilation contracts, so the per-prime map contracts. -/
 theorem normSq_comp_mul_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) {f : ℝ → ℝ} (hf : FiniteNorm a b f) :
     normSq a b (fun u => f (p * u)) ≤ p ^ (-2 * a) * normSq a b f := by
   have hp0 : 0 < p := by linarith
@@ -69,11 +80,12 @@ theorem normSq_comp_mul_le {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) {f : ℝ
     _ = p ^ (-2 * a) * ∫ v in Ioi (0 : ℝ), f v ^ 2 * wt a b v := by
         rw [← mul_assoc, ← Real.rpow_neg_one, ← Real.rpow_add hp0]; ring_nf
 
-/-- The per-prime map `T_p h f = h + f(p·)`, whose fixed point is `Σ_k h(p^k ·)`. -/
+/-- The per-prime map `T_p h f = h + f(p·)`, whose fixed point is `Σ_k h(p^k ·)`. On the blow-up route: the map whose
+fixed point carries one prime's Euler factor. -/
 def primeMap (p : ℝ) (h f : ℝ → ℝ) : ℝ → ℝ := fun u => h u + f (p * u)
 
-/-- The difference of `k` steps of the per-prime map is the difference of the starts, dilated by `p^k`.
-Proof path: the iterates of `T_p` contract geometrically, by `normSq_comp_mul_le` at `p^k`. -/
+/-- After `k` steps of the per-prime map, the difference of two starts `f` and `g` is `f − g` dilated by `p^k`. On the
+blow-up route: the iterates of `T_p` contract geometrically. -/
 lemma primeMap_iterate_sub (p : ℝ) (h f g : ℝ → ℝ) (k : ℕ) :
     (primeMap p h)^[k] f - (primeMap p h)^[k] g = fun u => (f - g) (p ^ k * u) := by
   induction k with
@@ -87,9 +99,9 @@ lemma primeMap_iterate_sub (p : ℝ) (h f g : ℝ → ℝ) (k : ℕ) :
     rw [show p ^ (k + 1) * u = p ^ k * (p * u) by ring]
     linarith
 
-/-- **The per-prime map is a geometric contraction:** for `p ≥ 1`, `a ≤ b` and starts at finite strip distance,
-`‖T_p^k f − T_p^k g‖² ≤ (p^k)^{−2a} ‖f − g‖²`.
-Proof path: the Banach fixed point of one prime in the strip norm; its limit is `Σ_k h(p^k ·)`. -/
+/-- For `p ≥ 1`, `a ≤ b` and starts `f`, `g` at finite strip distance, `‖T_p^k f − T_p^k g‖² ≤ (p^k)^{−2a} ‖f − g‖²`.
+On the blow-up route: as in Banach's fixed point theorem, the per-prime map is a geometric contraction in the strip
+norm. -/
 theorem primeMap_contracts {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) (h f g : ℝ → ℝ) (hfg : FiniteNorm a b (f - g))
     (k : ℕ) :
     normSq a b ((primeMap p h)^[k] f - (primeMap p h)^[k] g) ≤ (p ^ k) ^ (-2 * a) * normSq a b (f - g) := by
@@ -98,9 +110,8 @@ theorem primeMap_contracts {a b p : ℝ} (hab : a ≤ b) (hp : 1 ≤ p) (h f g :
 
 /-! ### The fixed point's closed form -/
 
-/-- **The fixed point carries the local Euler factor:** if `F = h + F(p·)` on `(0, ∞)` and both have convergent Mellin
-transforms at `s`, then `(1 − p^{−s}) 𝓜F(s) = 𝓜h(s)`.
-Proof path: the closed form of one prime's Banach fixed point; over the primes of `S` it is `eulerDet S s`'s inverse. -/
+/-- If `F = h + F(p·)` on `(0, ∞)` and both have convergent Mellin transforms at `s`, then `(1 − p^{−s}) 𝓜F(s) =
+𝓜h(s)`. On the blow-up route: one prime's fixed point carries the local Euler factor. -/
 theorem mellin_fixedPoint {p : ℝ} (hp : 0 < p) {F h : ℝ → ℂ} {s : ℂ}
     (hfix : ∀ u, 0 < u → F u = h u + F (p * u)) (hF : MellinConvergent F s) (hh : MellinConvergent h s) :
     (1 - (p : ℂ) ^ (-s)) * mellin F s = mellin h s := by
@@ -115,13 +126,14 @@ theorem mellin_fixedPoint {p : ℝ} (hp : 0 < p) {F h : ℝ → ℂ} {s : ℂ}
 
 /-! ### The door -/
 
-/-- The partial Euler product over the primes `≤ P`, as the sections' `eulerDet`. -/
+/-- The partial Euler product `∏_{p ≤ P}(1 − p^{−s})` over the primes `≤ P`, as `RH.Sections.eulerDet` of those
+primes. On the blow-up route: the products whose blow-ups the correction `W` removes. -/
 def partialDet (P : ℕ) (s : ℂ) : ℂ := RH.Sections.eulerDet ((Finset.range (P + 1)).filter Nat.Prime) s
 
-/-- **The corrected-blow-up door:** for any correction `W` (the Ward term `exp(li(P^{1−s}))` among them), if
-`ζ(s) · ∏_{p≤P}(1 − p^{−s}) · W P s → 1` as `P → ∞` at every `s` with `½ < Re s < 1`, then RH.
-Proof path: the open input of the blow-up route: what is left of the partial Euler products after their explicit blow-ups
-are removed converges on the strip right of the line; through the sealed `riemann_hypothesis_of_zeta_ne_zero`. -/
+/-- For any correction `W`, the Ward term `exp(li(P^{1−s}))` among them: if `ζ(s) · ∏_{p≤P}(1 − p^{−s}) · W P s → 1`
+as `P → ∞` at every `s` with `½ < Re s < 1`, the Riemann hypothesis holds. The door of the blow-up route, through
+`RH.riemann_hypothesis_of_zeta_ne_zero`: its input is that what is left of the partial Euler products after their
+blow-ups are removed converges on the strip right of the line. -/
 theorem riemannHypothesis_of_corrected_tendsto (W : ℕ → ℂ → ℂ)
     (h : ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
       Tendsto (fun P : ℕ => riemannZeta s * partialDet P s * W P s) atTop (𝓝 1)) :
