@@ -1,0 +1,247 @@
+{
+ "query": "hasse_bound",
+ "search": [
+  {
+   "theorem_id": "90a1d303-dac6-5f42-af42-eaca23a31f95",
+   "theorem_name": "AlgebraicCurve.finite_and_card_torsion_le_pow_finrank",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "24533886-f936-5c86-8ea5-130014339e5a",
+   "theorem_name": "ModularCurve.MultCovering.hasseExp_le_modulusExp",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "b1632276-08a0-497f-b4ef-ead812322a71",
+   "theorem_name": "ECDLP.hasse_bound",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "LG"
+  },
+  {
+   "theorem_id": "fc377003-b26e-4f80-b8d8-f7198be84783",
+   "theorem_name": "PolyTimeFactorization.hasse_bound",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "LG"
+  },
+  {
+   "theorem_id": "f5a20786-addf-51b6-a30e-74f3bccf2cbd",
+   "theorem_name": "MvFormalGroup.exists_coeff_mem_span_pow_sub_log_of_isNilpotent_hasseWitt",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a54a4338-b355-4190-a281-094f84e2544a",
+   "theorem_name": "BSD.abs_lFunction_prime_pow_le",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "korbonits"
+  },
+  {
+   "theorem_id": "81f09cda-6671-503e-b273-2336fbf71868",
+   "theorem_name": "ModularCurve.MultCovering.abv_evalAt_goodFamily_le_pow_hasseExp_of_mem_zeroChart_dom",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9233f380-fefd-5de6-b1d4-1d931a1ed9c0",
+   "theorem_name": "ModularCurve.MultCovering.neg_hasseExp_div_jWidth_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9a968de2-844d-57be-94c8-dad78578e33c",
+   "theorem_name": "ModularCurve.MultCovering.crossComparison_annIn_annIn_of_outer_of_lt_hasseExp",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a2fad3d0-dc19-4f9e-8a83-8fda896da70a",
+   "theorem_name": "BSD.hasse_bound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "korbonits"
+  },
+  {
+   "theorem_id": "844678d7-9986-4515-8a1b-8bd27605923d",
+   "theorem_name": "PrescribedPointCount.exists_isElliptic_natCard_point_eq",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "LG"
+  },
+  {
+   "theorem_id": "ea509098-dc43-47f7-84df-369f6234940a",
+   "theorem_name": "PrescribedPointCount.exists_isElliptic_trace_eq_of_not_dvd",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "LG"
+  },
+  {
+   "theorem_id": "f13673cc-1068-4ddd-9b7f-74be8596a2e8",
+   "theorem_name": "EntangledPIR.Supplement.theorem_8_2",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "c0a4b4a9-f189-43bb-b499-71a50f641287",
+   "theorem_name": "BilatMatch.Supplement.theorem_4_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "eda8d741-e8e7-4f40-86e3-33cf44bbc392",
+   "theorem_name": "BenignDegen.Supplement.theorem_6_3",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "ddf935c8-6c2f-4c65-89d0-db44262af1dd",
+   "theorem_name": "SNPTreedepth.Supplement.theorem_42",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "d1566356-5325-45bb-8651-3889441cdb9d",
+   "theorem_name": "APFPaper1.RecordOccupant.spoken_of_of_hasSide",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "FiniteUniverse"
+  },
+  {
+   "theorem_id": "1c5ff580-12bc-45b4-bbfc-96b4b6325cd3",
+   "theorem_name": "APFPaper1.RecordOccupant.relation_and_one_side_fix_the_other",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "FiniteUniverse"
+  },
+  {
+   "theorem_id": "04b4bb88-8fbb-4553-8b2b-ba951e0e2f34",
+   "theorem_name": "APFPaper1.RecordOccupant.not_hasSide_of_noSide",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "FiniteUniverse"
+  },
+  {
+   "theorem_id": "6a65f662-a11f-4116-b01a-76f101bb2909",
+   "theorem_name": "MatMulDS.Supplement.theorem_5_8",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "9c328e39-9b0d-48ea-9318-d91b118b044f",
+   "definition_name": "RPLib_S2_HasseA",
+   "definition_title": "Frobenius on $E[n]$ and the Hasse bound"
+  },
+  {
+   "definition_id": "23df9bc7-6bb5-4b7b-a466-45c82f18bf19",
+   "definition_name": "RPLib_S3_Wt2RPCFC",
+   "definition_title": "Weight-two Ramanujan-Petersson library: the Hasse-Weil bound for an arbitrary constant field"
+  },
+  {
+   "definition_id": "5671dd4d-da13-41d4-a2fe-392af9002c6c",
+   "definition_name": "RPLib_S3_HasseWeilB",
+   "definition_title": "Weight-two Ramanujan-Petersson library: S3-ZetaSB, O6b part B: `\u03b4 = 1`, `|\u03b1_i| \u2264 \u221aq` and the Hasse-Weil bound"
+  },
+  {
+   "definition_id": "6f07600f-f06c-4134-b5f6-ec0898991c67",
+   "definition_name": "RPLib_S3_HasseWeilA",
+   "definition_title": "Weight-two Ramanujan-Petersson library: S3-ZetaSB, O6b part A: the two-sided bound along a progression"
+  },
+  {
+   "definition_id": "e39494d5-487c-49a1-b453-3bf39b699e42",
+   "definition_name": "RPLib_F2_071",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 071 (part 1 of file 028 of 70)"
+  },
+  {
+   "definition_id": "d994def8-9908-40a2-88b2-66af8e1cb2e2",
+   "definition_name": "RPLib_F2_002",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 002 of 70"
+  },
+  {
+   "definition_id": "63a39175-b586-49d9-9a59-fe3570a929eb",
+   "definition_name": "RPLib_S4_CDPack02",
+   "definition_title": "Curve-duality library (Poincar\u00e9 duality on curves over finite fields), part 2 of 71"
+  },
+  {
+   "definition_id": "c3d1525c-b538-4fb7-8f27-5ef0d42a7b41",
+   "definition_name": "ArtinKPB015",
+   "definition_title": "Definitions bundle ArtinKPB015 of the split of the Kazhdan\u2013Patterson leaf of Artin's primitive root conjecture (a twisted Voronoi identity for the cubic theta function)"
+  },
+  {
+   "definition_id": "8848f4c3-c11b-44f2-a4af-ddc99e292270",
+   "definition_name": "RSCapacity_Supplement_Defs",
+   "definition_title": "Mutual correlated agreement $\\mathrm{Bad}^{(\\ell)}_{C,\\rho}$, $\\mathrm{err}_{\\mathrm{MCA}}$ (Definition 3.3) and the parametric solution locus $\\mathrm{Sol}_d(Q)$"
+  },
+  {
+   "definition_id": "6d14c4c3-25f2-491a-af09-34d8e9327e95",
+   "definition_name": "RPLib_S3_KHCor",
+   "definition_title": "Ramanujan-Petersson in weight two for every level and character, conditional on Tate's isogeny theorem"
+  },
+  {
+   "definition_id": "acdbe36c-5ef0-4fa1-b7b4-a77843df0dc4",
+   "definition_name": "RPLib_S3_Wt2RP",
+   "definition_title": "Weight-two Ramanujan-Petersson library: Ramanujan-Petersson for weight 2 on `\u0393\u2081(L)`, all characters"
+  },
+  {
+   "definition_id": "2e462a0d-5f16-4e3d-812e-3c6672c71e88",
+   "definition_name": "RPLib_S3_Matching",
+   "definition_title": "Weight-two Ramanujan-Petersson library: identity (I') (conditional on Tate and Kronecker-Hurwitz)"
+  },
+  {
+   "definition_id": "e86e6968-77fc-4e0a-b3f0-ecf516b3ee23",
+   "definition_name": "RPLib_S3_DWSOrdinary",
+   "definition_title": "Weight-two Ramanujan-Petersson library: `DWSOrdinary`, conditional on Tate and Kronecker-Hurwitz"
+  },
+  {
+   "definition_id": "b445783c-383a-43bd-8078-531499ab139c",
+   "definition_name": "RPLib_S3_DWSODB",
+   "definition_title": "Weight-two Ramanujan-Petersson library: the per-trace deficit (A2, A3), conditional on Tate"
+  },
+  {
+   "definition_id": "cb8007e9-b439-4d02-b0d0-a99b725f726f",
+   "definition_name": "RPLib_S3_DWSOFB",
+   "definition_title": "Weight-two Ramanujan-Petersson library: the ordinary mass lower bound (D, part 2)"
+  },
+  {
+   "definition_id": "bf049d8d-7cc4-4ecb-9c30-3b0ac9312ded",
+   "definition_name": "RPLib_S3_DWSOFA",
+   "definition_title": "Weight-two Ramanujan-Petersson library: Schwartz-Zippel counts of Weierstrass curves (D, part 1)"
+  },
+  {
+   "definition_id": "ce36a2f6-0b2d-496d-af88-29f40ab0be18",
+   "definition_name": "RPLib_S3_DWSODA",
+   "definition_title": "Weight-two Ramanujan-Petersson library: the double count (A1) and `#PtOrd = L_f` (A1')"
+  },
+  {
+   "definition_id": "1f140e68-09f8-473e-a284-da46a1cb9581",
+   "definition_name": "RPLib_S3_DWSOCC",
+   "definition_title": "Weight-two Ramanujan-Petersson library: DWSOrdinary (i) conditional on `TateIsogenyPrimeToP`"
+  },
+  {
+   "definition_id": "7b2e9910-312e-4a57-8636-d03701f88164",
+   "definition_name": "RPLib_S3_DWSOCB",
+   "definition_title": "Weight-two Ramanujan-Petersson library: the ordinary upper bound (O3 + O9(i)), conditional on Tate"
+  },
+  {
+   "definition_id": "11344439-ef78-47e7-8969-aeb8afc22702",
+   "definition_name": "RPLib_S3_DWSTateY",
+   "definition_title": "Weight-two Ramanujan-Petersson library: parts (a) and (b7) conditional on Tate"
+  }
+ ]
+}

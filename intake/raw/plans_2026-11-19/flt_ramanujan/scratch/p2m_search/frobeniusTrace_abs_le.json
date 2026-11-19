@@ -1,0 +1,128 @@
+{
+ "query": "frobeniusTrace_abs_le",
+ "search": [
+  {
+   "theorem_id": "d4ea1286-fdf5-5f9e-96b2-9c4757075988",
+   "theorem_name": "WeierstrassCurve.residualGaloisRepOf_isOdd",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "de024700-f262-5982-a0be-d75722d3f332",
+   "theorem_name": "WeierstrassCurve.det_galoisRep_surjOn_inertia",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "69e1fc84-c1c5-56ab-9a2a-baa552fc398f",
+   "theorem_name": "ModularCurve.exists_width_comp_sp",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "b51bb987-e593-4e16-9f65-937cba2d68d2",
+   "definition_name": "OAIQ031A131",
+   "definition_title": "Definitions bundle OAIQ031A131 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "a0112ab6-fc31-45f2-887c-d7e8b66d93e7",
+   "definition_name": "OAIQ031A120",
+   "definition_title": "Definitions bundle OAIQ031A120 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "67c4292d-83cb-4ff0-b23e-687684dcb8d3",
+   "definition_name": "OAIQ031A096",
+   "definition_title": "Definitions bundle OAIQ031A096 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "2c853745-da59-43b9-b88b-84eac840a185",
+   "definition_name": "OAIQ031A083",
+   "definition_title": "Definitions bundle OAIQ031A083 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "51a3cafa-da3a-4ee4-b5af-465ef526f2b4",
+   "definition_name": "OAIQ031A052",
+   "definition_title": "Definitions bundle OAIQ031A052 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "65924791-07cc-4700-b57e-89e34b002efc",
+   "definition_name": "OAIQ031A034",
+   "definition_title": "Definitions bundle OAIQ031A034 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "974cf4a9-932c-472b-9d14-e3815c06c594",
+   "definition_name": "OAIQ031A030",
+   "definition_title": "Definitions bundle OAIQ031A030 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "1832ece9-dee7-4f9e-9243-8234d93a5ffa",
+   "definition_name": "OAIQ031A028",
+   "definition_title": "Definitions bundle OAIQ031A028 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "db7154d4-cba1-4ccb-bf0e-4c04cc14ac20",
+   "definition_name": "OAIQ031A035",
+   "definition_title": "Definitions bundle OAIQ031A035 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "4a648c48-a78b-4aaa-bf1a-18a00cc567fb",
+   "definition_name": "OAIQ031A003",
+   "definition_title": "Definitions bundle OAIQ031A003 of the split of OpenAI, An explicit counterexample to the Auslander-Reiten conjecture (result family 199)"
+  },
+  {
+   "definition_id": "2219bbcb-5d49-4f1e-b19a-35f0313f0c1b",
+   "definition_name": "MIPRE_Foundations_LowDegree_BinaryTrace",
+   "definition_title": "Definitions of BinaryTrace: Effective Frobenius iteration and trace A fixed-width loop squares its current field element and adds it to a trace\u2026"
+  },
+  {
+   "definition_id": "e2cd9420-da53-55d9-8b94-88ab082b5377",
+   "definition_name": "ModularCurve_ResidualRealization",
+   "definition_title": "Residual two-dimensional realizations and the Frobenius determinant condition"
+  },
+  {
+   "definition_id": "2182c6e0-629a-59cd-b0d3-24713a2ed475",
+   "definition_name": "ModularCurve_EigenformIdeal",
+   "definition_title": "Eigenform ideals of the free Hecke algebra"
+  },
+  {
+   "definition_id": "28138531-f989-5a43-8bb7-173e1e802a25",
+   "definition_name": "LanglandsTunnell_IsGaloisAttachmentOf",
+   "definition_title": "Attachment of an octahedral datum to a mod 3 representation"
+  },
+  {
+   "definition_id": "d7a3a7f7-e52e-5eb1-826e-ccd1d0b9d74b",
+   "definition_name": "LanglandsTunnell_IsAttached",
+   "definition_title": "Mod-3 Frobenius-trace attachment predicates, up to quadratic twist"
+  },
+  {
+   "definition_id": "760d2cff-8cea-54be-b9e2-54b55f8b9fea",
+   "definition_name": "GaloisRep_FrobeniusPowerDense",
+   "definition_title": "Frobenius-power density outside a finite set of primes"
+  },
+  {
+   "definition_id": "04a88731-703e-5988-9faf-466dbdddef9e",
+   "definition_name": "FreyPackage_EigenformResidualAttachment",
+   "definition_title": "Residual Galois representations attached to eigenforms of level M"
+  },
+  {
+   "definition_id": "24a2f15b-2cf2-5904-8e5f-610b1a1c02ec",
+   "definition_name": "ExtCitation_LocalLevelResidues",
+   "definition_title": "Local Galois action at q: valuation ring, residues, Frobenius"
+  },
+  {
+   "definition_id": "a1ca1b69-152b-5d32-9250-96e0c0aac230",
+   "definition_name": "EllipticCurve_FrobeniusTrace",
+   "definition_title": "Mod-n Galois trace on torsion; Frobenius at a place"
+  },
+  {
+   "definition_id": "fef99313-1bd1-566e-ab53-16f1b1e49200",
+   "definition_name": "ExtCitation_InertiaKummerCharacter",
+   "definition_title": "Kummer character on pulled-back inertia at a prime q"
+  }
+ ]
+}

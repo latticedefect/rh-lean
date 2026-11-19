@@ -1,0 +1,68 @@
+# Ramanujan at every prime from the FLT tree on Prove2me (2026-11-19)
+
+Tom: "since we have the FLT at the same pin.. can we use the Shimura–Taniyama–Weil conjecture"; "yeah ramamjan at any
+prime and psotitivty"; "serach FLT ... more caefully ... its often called something"; "with the family groups from ym
+and the codes we could prove it".
+
+## What was looked up, and where
+
+- Local copies first, by every name in the chain and their stems (`toricMonodromyPart`, `cartierAnchor`,
+  `ssHeckeFamilyC`, `frobeniusQuadratic`, `heckeOperatorsCommuteBar`, `qExpFrobeniusPushforwardModL`,
+  `reductionQExpModL`, `reductionInputsQExpModL`), in `Vendor/FLT`, `intake/raw/prove2me_fetch`, the thesis copies and
+  every other file of the repository. Here: step 1 (`Vendor/FLT`, `HeckeMatch.lean`), step 4
+  (`prove2me_fetch/ModularCurve/`), and the definition `frobeniusQuadratic` (`Def_HeckeGalois_EichlerShimura`).
+  Not here: steps 2, 3, 4′.
+- Then Prove2me by exact name and by keyword (`scratch/fetch_names.py`, GET only; records in `scratch/p2m/`,
+  searches in `scratch/p2m_search/`). Every theorem below is there, status Proved, Mathlib `0df444a`. Their axioms were
+  not printed here (they are not imported).
+
+## The chain, as the Lean statements say it
+
+| step | theorem (Prove2me, Proved) | what it states | hypotheses still to supply |
+|---|---|---|---|
+| 1 | `CerednikDrinfeld.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_forall_toValuationSubring_eq_comap_moduliPlace` (also in `Vendor/FLT`) | the supersingular Hecke matrix is the class-set (Brandt) matrix | its `forall_toValuationSubring_eq_comap_moduliPlace` (not read this pass); Deuring at level one is `CerednikDrinfeld.exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` (not read) |
+| 2 | `ModularCurve.exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` | for `Lp = L·p`, `p ∤ L`: the toric part of `JZero Lp` at `p` is, Hecke-equivariantly, `Hom(X_Σ, κ̄ˣ)` with `X_Σ` the degree-zero lattice on the supersingular places; `T_ℓ` acts through the transpose of `ssHeckeFamilyC`, whose row sums are `ℓ + 1` for `ℓ ∤ Lp`. This is `φ` of `dag/plans/2026-11-07_weil_eichler_chain.md` | `ModularPolynomialData p` with `KroneckerCongruence`; integrality of both degeneracy maps at every `ℓ` (`hlegs`); `Fintype (ssPlaces p L κ)`; a valuation subring over `p` with residue characteristic `p` (none looked for yet) |
+| 3 | `ModularCurve.frobeniusQuadratic_tateModule_jZero` | `σ² − T_ℓ σ + ℓ = 0` on the `r`-adic Tate module of `JZero N`, `σ` a Frobenius at `ℓ ∤ N r` | `HeckeOperatorsCommuteBar N`, proved: `ModularCurve.heckeOperatorsCommuteBar` |
+| 3′ | `ModularCurve.frobeniusQuadratic_tateModule_jH` | the same on `JH M H`, with the diamond operator | `HeckeDiamondInputsHAll M H`, proved: `ModularCurve.heckeDiamondInputsHAll` |
+| 4 | `ModularCurve.exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` | over `K = K̄` of characteristic `ℓ`: a monic `P ∈ ℤ[X]` of degree `2g`, `P(0) = ℓ^g`, kills Frobenius on the prime-to-`ℓ` power torsion of `Pic⁰`, every complex root has `‖z‖ = √ℓ` | `hF` (a separating transcendental): supplied by 4′c; `IsAlgClosed`, `CharP` for the residue field (not looked for) |
+| 4′a | `ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt` | reduction of `JH M H` mod `ℓ` takes `σ` to Frobenius | `ReductionInputsQExpModL`: 4′c |
+| 4′b | `ModularCurve.eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` | reduction is injective on torsion prime to `ℓ` | the same |
+| 4′c | `ModularCurve.exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd` | `hF` and `ReductionInputsQExpModL` for every `ℓ ∤ M` | — |
+| bridge | `ModularCurve.pic0Congr_jH_top_jZero_galois_hecke_diamond_compat` | `JH M ⊤ ≃ JZero M` (by `Pic0.congr`) commutes with Galois, takes `T_ℓ` to `T_ℓ`, kills the diamonds | `heckeDiamondInputsHAll` (proved), `heckeInputsAlong_of_prime` (proved), `hF : xHFunctionFieldBar M ⊤ = modularFunctionFieldBar M` (not found under `xHFunctionFieldBar_top`; not searched further) |
+
+Caveat read off `heckeOperatorsCommuteBar`'s statement: `heckeOperatorAlong` is `α_* β^*` when its input package
+`HeckeInputsAlong` exists and the zero map otherwise. Step 2 rules the zero map out on the toric part (it ties `T_ℓ` to a
+matrix with row sums `ℓ + 1`), and `heckeInputsAlong_of_prime` supplies the package.
+
+## The finish (not on Prove2me; to be written)
+
+From 3: `T_ℓ = σ + ℓσ⁻¹` on the Tate module, so `T_ℓ` commutes with `σ` and every eigenvalue of `T_ℓ` is `α + ℓ/α`
+with `α` an eigenvalue of `σ`. From 4 + 4′ + bridge: `P(σ) = 0` there, so `|α| = √ℓ` in every complex embedding,
+`ℓ/α = ᾱ`, and the eigenvalue is `2 Re α ∈ [−2√ℓ, 2√ℓ]`. From 2: the Tate module of the toric part is a `T_ℓ`-stable
+piece on which `T_ℓ` is the supersingular matrix on `X_Σ`, so every eigenvalue of that matrix on the degree-zero
+lattice lies in `[−2√ℓ, 2√ℓ]`, at every prime level `p` (`L = 1`) and every prime `ℓ ≠ p`. With 1 this is the Brandt
+matrix `B_ℓ(p)` on its cusp space.
+
+## Where ym's code goes in
+
+`ym_gap_newer/LatticeClasses.lean`: `HalfStepFamily` (`q`, `count`, `mass`, `ward`, `balance`) and
+`HalfStepFamily.Ramanujan` (`Σ mᵢ (Σⱼ countᵢⱼ uⱼ)² ≤ 4q Σ mᵢ uᵢ²` on mass-zero `u`), with `contracts`, `poincare`,
+`dissipation_ge` from it. The finish gives the spectral bound; `balance` makes `count` self-adjoint for the masses, so the
+quadratic form is the square of that bound: that is the step from the finish to `HalfStepFamily.Ramanujan` at every
+`(p, q)`. `ward` is step 2's row sums. Masses and `balance` at a general level are not in the FLT tree (not found).
+`Level167Curves.lean` identifies the supersingular `Φ₂` correspondence at 167 with `B₂(167)` by computation: a
+check of step 1 at one level and one prime.
+
+## What it reaches
+
+Ramanujan at every prime and every prime level, so the pencil and walk positivity of every level (`poincare`, the
+sealed `ramanujan_of_metric`). It removes the "58 certified levels" restriction from the Brandt routes. It does not
+change their open inputs: the Brandt-tower and Brandt-site doors still need `hconv` (`dag/STATE.md` §4, kind 3), and
+`ζ` sits on the photon line of each level, not in the cusp space this bound is about.
+
+## Files
+
+`scratch/fetch_names.py` (read-only lookup), `scratch/p2m/*.json` (the records above), `scratch/p2m_search/*.json`
+(keyword searches: `ramanujan`, `two_mul_sqrt`, `heckeEigenvalue`, `deligne_bound`, `ramanujanPetersson`, `brandt`,
+`hasse_bound`, `characterLattice`, `RPLib`, `Wt2RP`, …; no composed bound for `J₀` or a Brandt matrix was found;
+`RamanujanPetersson.*` there is a separate project with open statements; the `RPLib_*` definitions were not read).

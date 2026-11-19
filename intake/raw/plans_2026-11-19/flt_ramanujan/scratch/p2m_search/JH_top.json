@@ -1,0 +1,247 @@
+{
+ "query": "JH_top",
+ "search": [
+  {
+   "theorem_id": "74a17a4b-31e9-5e26-951a-56c0814b755b",
+   "theorem_name": "ModularCurve.pic0Congr_jH_top_jZero_galois_hecke_diamond_compat",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "ad4e2705-0378-512b-8c4f-d0646ec5ccd5",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.toPic0Pair_ptsSp_symm_hecke_U_eq_blockOp",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c0a3248d-7100-5bdf-95c9-e85e36f26a3e",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_section_toPic0Pair_eq_mk_of_mem_finPts_of_forall_dvd_ord_tauFree",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "f9785f2f-c5e2-5f4c-a8e2-8f03c55e6869",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_linearMap_finiteSubmodule_tateModule_jH_toPic0Pair_of_ne",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "8864bb0f-2c93-5811-abc7-cafde3366c7b",
+   "theorem_name": "ModularCurve.map_finPts_jHNeronObjectAtP_top_eq_and_map_toricPts_eq_of_pic0Congr_of_bridge",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c0cca5ca-11d3-53e0-99b2-ba97ec1da3d0",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.toPic0Pair_ptsSp_symm_atkinLehner_fst_eq_zero_iff_exists_point_reducesToOne_of_mem_corner_of_mem_finPts_bridgePins",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9fb56cbf-20a1-551b-9eb6-668c43123335",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_configured_rep_pic0Mk_eq_toPic0Pair_mk_of_mem_finPts_of_forall_dvd_ord_tauFree",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "555a187e-ce67-51da-a83d-326654aebe72",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.toPic0Pair_ptsSp_symm_section_atkinLehner_fst_eq_zero_iff_snd_eq_zero_of_mem_finPts",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "0d3d7524-71e4-5869-89bd-41a8f133f0d3",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_mem_finPts_toPic0Pair_ptsSp_symm_eq_and_eq_zero_iff_and_of_mem_toricPts_of_not_sq_dvd",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "2f7668f5-a1bf-5804-b9d1-c17a11cb76c9",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.ptsSp_symm_section_eq_zero_of_toPic0Pair_snd_eq_zero_of_mem_corner_of_mem_finPts_bridgePins",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "76c31d66-b672-4a07-a70b-405869599858",
+   "theorem_name": "JHolomorphic.eLpNorm_restrict_ne_top_of_forall_norm_le",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Mazecto"
+  },
+  {
+   "theorem_id": "e4180a1a-3fd9-5b6b-a401-c5dd4f1410e3",
+   "theorem_name": "HeckeCohomology.commute_heckeH1_cTop_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "09adf573-c105-5226-8a14-ecd1b3919b30",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.extendsToPlace_pts_of_isGoodClass_of_abelJacobiPin_offDiag",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "8d6dffd5-6930-56b0-b77e-460da1b2d3a7",
+   "theorem_name": "HeckeCohomology.commute_of_forall_eq_heckeH1_cTop_or_eq_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "be12acf1-0e8e-588d-b53b-54b9df99c8ee",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_addSubgroup_extendsToPlace_addMonoidHom_gluedPic0_eq_ptsSp_symm",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "57078f96-e81c-5d5a-85dc-a6b2282d08cc",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_configured_rep_and_isUnit_mul_pow_of_extendsToPlace_pts_of_smul_eq_zero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "33eb749c-69d6-50d2-8a13-1b5c46e83695",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.extendsToPlace_pts_of_forall_dvd_ord_residue_of_abelJacobiPin_offDiag_of_wgen",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a60e50b1-0d02-54b0-9571-afa043357c2f",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_configured_rep_ord_mul_pow_eq_of_extendsToPlace_pts_of_smul_eq_zero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "8bd49556-5c47-56a1-a2f3-d40a1ba70c7c",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_schemeHomOver_barPt_comp_eq_pts_and_iterate_mul_eq_one_of_extendsToPlace_of_nsmul_eq_zero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "36306a53-d23b-40dc-b320-5671cb2f7e8a",
+   "theorem_name": "SemisimpleQFT.standard_gt_exists",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Shuze Chen"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "ab6c5057-e1b5-4f9c-8e25-dd33ddd2a4e7",
+   "definition_name": "SourceProof_9ba9941dfe7d03e124bfe576",
+   "definition_title": "LevyStochCalc source module: SourceProof_9ba9941dfe7d03e124bfe576"
+  },
+  {
+   "definition_id": "91e71fb3-5893-4196-b76f-2b56bb95089a",
+   "definition_name": "SourceProof_ed1669131e7bfacd70789378",
+   "definition_title": "LevyStochCalc source module: SourceProof_ed1669131e7bfacd70789378"
+  },
+  {
+   "definition_id": "8131657c-3f2f-44e8-b8f2-b4ac72992e3e",
+   "definition_name": "SemisimpleQFT_Chains",
+   "definition_title": "Bratteli diagrams, subalgebra adapted bases and the orthogonal form for the chains of $B_n(d)$, $B_{r,s}(d)$, $P_n(d)$"
+  },
+  {
+   "definition_id": "87dccc76-881e-4792-806f-d4f6e254f82f",
+   "definition_name": "SemisimpleQFT_Diagram",
+   "definition_title": "Partition diagrams, the diagram algebras $P_n(d)$, $P_{n-1/2}(d)$, $B_n(d)$, $B_{r,s}(d)$ and the Schur representation"
+  },
+  {
+   "definition_id": "b6c13891-5ae1-4609-b786-6fb0e1f8b22e",
+   "definition_name": "RPLib_F2_048",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 048 of 70"
+  },
+  {
+   "definition_id": "4dba2270-6ab7-47e9-8322-5a883b5f890a",
+   "definition_name": "RPLib_F2_036",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 036 of 70"
+  },
+  {
+   "definition_id": "0b6a72c6-d0b4-497b-bdc6-24073187dd96",
+   "definition_name": "RPLib_F2_027",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 027 of 70"
+  },
+  {
+   "definition_id": "6cf2dabf-02dd-4b90-888d-0185d54062ce",
+   "definition_name": "LinearSetReconciliation327_Main_DecoderProgram",
+   "definition_title": "Pinsketch decoder III: address layout, workspace views, readiness predicates and the four stage procedures"
+  },
+  {
+   "definition_id": "f4b84d4e-599d-4c3a-981d-36bfe8f78dd3",
+   "definition_name": "RPLib_F2_022",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 022 of 70"
+  },
+  {
+   "definition_id": "4046fce3-d374-4a4d-8082-7c9128b97cfa",
+   "definition_name": "RPLib_F2_016",
+   "definition_title": "Ramanujan-Petersson curve library, flat edition, file 016 of 70"
+  },
+  {
+   "definition_id": "9b6a6060-df54-4cd6-b983-7e2a701b1ccf",
+   "definition_name": "SourceProof_aa709884346500393cc5eed1",
+   "definition_title": "LevyStochCalc source module: SourceProof_aa709884346500393cc5eed1"
+  },
+  {
+   "definition_id": "daed6813-74e2-43e3-ba01-1547ab81f0e4",
+   "definition_name": "BrownianMotion_Auxiliary_Topology_F001",
+   "definition_title": "Source declarations: BrownianMotion.Auxiliary.Topology"
+  },
+  {
+   "definition_id": "ef6a946e-3896-4c5e-9c3a-c05452609ea4",
+   "definition_name": "BrownianMotion_Auxiliary_Topology_F000",
+   "definition_title": "Source declarations: BrownianMotion.Auxiliary.Topology"
+  },
+  {
+   "definition_id": "88095b94-f065-4efa-9b53-f749ab58e1ff",
+   "definition_name": "TenChallenges_TopologicalMinor",
+   "definition_title": "Topological minor (subdivision) of a simple graph"
+  },
+  {
+   "definition_id": "ca0e53a7-c085-4f09-87ff-1c5cb2c5b25b",
+   "definition_name": "DiestelGraphTheory_PolygonalArc",
+   "definition_title": "Polygonal arcs, polygons and regions in $\\mathbb R^2$ (Diestel \u00a74.1)"
+  },
+  {
+   "definition_id": "6053fe05-3a9b-46e4-9d61-11afa1188e26",
+   "definition_name": "RPLib_S4_CDBridge",
+   "definition_title": "Curve-duality library: the duality theorem on cochains"
+  },
+  {
+   "definition_id": "19f431e1-4d9a-46bc-8e5c-29b02c1e5d75",
+   "definition_name": "RPLib_S4_CDPack07",
+   "definition_title": "Curve-duality library (Poincar\u00e9 duality on curves over finite fields), part 7 of 71"
+  },
+  {
+   "definition_id": "ab510589-a308-4767-b913-153beb01c609",
+   "definition_name": "RPLib_S4_CDPack06b",
+   "definition_title": "Curve-duality library (Poincar\u00e9 duality on curves over finite fields), part 6b of 71"
+  },
+  {
+   "definition_id": "8936d604-2dbb-4e61-af32-152f6a6260c0",
+   "definition_name": "RPLib_S4_CDPack06",
+   "definition_title": "Curve-duality library (Poincar\u00e9 duality on curves over finite fields), part 6 of 71"
+  },
+  {
+   "definition_id": "81336518-da86-4aea-842c-37eb5256d799",
+   "definition_name": "RPLib_S4_CDPack45",
+   "definition_title": "Curve-duality library (Poincar\u00e9 duality on curves over finite fields), part 45 of 71"
+  }
+ ]
+}

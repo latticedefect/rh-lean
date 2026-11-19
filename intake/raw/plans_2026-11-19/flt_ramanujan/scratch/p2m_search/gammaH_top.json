@@ -1,0 +1,172 @@
+{
+ "query": "GammaH_top",
+ "search": [
+  {
+   "theorem_id": "4143b90b-2fde-52a5-9b1f-c3df95248d3a",
+   "theorem_name": "ModularCurve.exists_iso_igusaScheme_xHDRLevel_X_gammaH_top",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c4c5ef0e-e422-5ef8-9667-6694c7d3a792",
+   "theorem_name": "CohCarrier.mem_adjoin_heckeT_parabolicHoms_gammaH_top_of_finite",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "cfe5925d-3b0a-578e-93ce-a97bad4a1633",
+   "theorem_name": "ModularCurve.XHDRLevel.sup_sup_span_jInvChartInf_eq_top_of_mem_minimalPrimes_gammaH",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "ef3105c0-de26-5f19-a8dc-15171893f956",
+   "theorem_name": "CohCarrier.exists_mvPolynomial_heckeT_eigenvalue_of_mem_parabolicHoms_gammaH_top",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "b306b4dc-45ce-5ee2-acc8-2496590d96f8",
+   "theorem_name": "WeierstrassCurve.exists_H1_bot_ne_zero_parabolic_diamondRaw_eq_heckeT_eq_smul_of_isEigensystemH1_one",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "17282873-d513-5a1a-beb4-f590b30cace1",
+   "theorem_name": "ModularCurve.xHTopFunctionFieldC_mul_eq_xHFunctionField_comap_unitsMap",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9fc98e7e-5371-5fb0-818b-6072e62321d3",
+   "theorem_name": "ModularCurve.periodMap_rescaleLin_apply",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a8bd8e6b-5de2-5c28-8cc7-cad7243138a9",
+   "theorem_name": "ModularCurve.pow_finrank_range_corner_ssPolarDifferentials_mul_ncard_reducesToOne_eq_of_abelJacobiPin_of_representsRelSubPicLevel_raynaud_bridgePins_noKTransport_bridgePins4_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "3b32e2e7-b460-5e33-b196-26877ac297dd",
+   "theorem_name": "ModularCurve.isPrime_span_algebraMap_chartAlgFin_xHFunctionField_top_of_natCast_ne_zero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c9aa318a-24bf-5483-baf5-6cade76e767b",
+   "theorem_name": "ModularCurve.exists_section_toPic0Pair_reduction_eq_mk_and_mul_eq_ord_reducedRootFunction_of_mem_finPts_tauFree",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "2fb73027-9ef2-5017-92b1-5c86d9287ceb",
+   "theorem_name": "ModularCurve.exists_linearMap_H1_top_periodLattice_hom_heckeTL_eq_comp_of_mem_parabolicHoms",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "d040e574-3359-5042-b7c5-538c52a8e4a7",
+   "theorem_name": "ModularCurve.exists_eq_diamondPullbackModL_of_forall_coe_mem_gamma0_apply_eq",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "ad791066-588e-5b27-90b9-8db555693cd6",
+   "theorem_name": "ModularCurve.diffQExp_sum_smul_apply_tmul_intTwoCuspReduce_eq_ofPowerSeries_map_of_isInfReductionMap",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "5b67459c-78ac-565e-8ec4-63d49b4ef6af",
+   "theorem_name": "ModularCurve.XHDRModelAtP.isFinite_flat_finrank_curveChange_heckeDegeneracy_rat",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "187c70ea-6df8-517e-8b13-6f1c164e5d0f",
+   "theorem_name": "ModularCurve.XHDRModelAtP.exists_heckeDegeneracyPair_chartPin_flat",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "58aaaa3a-8740-549d-8c28-582dcb7abfca",
+   "theorem_name": "ModularCurve.XHDRModelAtP.exists_mem_integers_algebraMap_mul_smul_norm_heckeBetaHBar_and_coe_residue_eq_C_mul_coeffMap_frobenius_coe_residue_of_mem_integers_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "7bb6f4db-c3ab-5a4a-9129-c4bbed1896e1",
+   "theorem_name": "ModularCurve.XHDRModelAtP.exists_etaEmb_eq_diamondAutHBar_and_etaRes_eq_diamondActionModL",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "ced2891c-7c92-5a46-a4e9-f950360e9d9a",
+   "theorem_name": "ModularCurve.XHDRLevel.exists_retraction_of_ringHom_laurentSeries_chartAlgFin_gammaH",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "1396b136-d331-53d0-bbf6-c39dd34a50f3",
+   "theorem_name": "ModularCurve.FullLevel.AuxLevel.map_eq_span_and_comap_pow_drinfeldChartWitness_chartAlgFin",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "217cb56a-5263-51b1-9225-d7168d380c0a",
+   "theorem_name": "ModularCurve.FullLevel.AuxLevel.exists_ringEquiv_adicCompletion_stalk_drinfeldChart_baseChange_of_cyclotomicWitness_of_isAlgClosed",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "91bd3829-31f7-4f9b-b063-096dabe7d7be",
+   "definition_name": "OAIQ095D003",
+   "definition_title": "Definitions bundle OAIQ095D003 of the split of OpenAI, The additive indecomposability of the primes (Ostmann's inverse Goldbach conjecture)"
+  },
+  {
+   "definition_id": "f4e764c3-3bd9-585d-b076-7f9256cec3ad",
+   "definition_name": "ModularCurve_XH",
+   "definition_title": "Function fields and Jacobians of the modular curves XH\u200b(M)"
+  },
+  {
+   "definition_id": "32c9c326-d43d-5e3e-a16f-6be5ac751868",
+   "definition_name": "ModularCurve_JHNeronObjectAtP",
+   "definition_title": "N\u00e9ron interface for JH\u200b(M) at a prime dividing M"
+  },
+  {
+   "definition_id": "1b29c7e9-b966-5859-9b65-7b2c28fdd890",
+   "definition_name": "GroupCohomology_DClassCoeff",
+   "definition_title": "Determinant-class coefficients and transfer Hecke operators for \u0393H\u200b(M)"
+  },
+  {
+   "definition_id": "a81e38ff-e817-5e31-ba92-6a8b5747d478",
+   "definition_name": "CuspForm_AuxLevelHeckeModuleMid",
+   "definition_title": "Intermediate-level Hecke datum and its localised module"
+  }
+ ]
+}

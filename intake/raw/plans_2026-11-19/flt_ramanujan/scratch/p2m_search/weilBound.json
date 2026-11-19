@@ -1,0 +1,247 @@
+{
+ "query": "weilBound",
+ "search": [
+  {
+   "theorem_id": "ab6cf790-d7d6-4b76-aa71-f3fb3ab1efad",
+   "theorem_name": "QuantumParallelRepetition.not_hasExponentialBound_iff",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "b5289660-d803-4941-b9e4-e078c4547415",
+   "theorem_name": "MIPRE.Introspection.SourceCompiler.originalBound_eq",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "thomasvidick"
+  },
+  {
+   "theorem_id": "a9d32b8f-51c7-4df9-986f-147b3c09cc90",
+   "theorem_name": "SoficGroups.KunThomFiberCoarea.first_zero_mass_le_diagonalBoundary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "81ab4048-9796-4d9d-a3e8-7012a879da78",
+   "theorem_name": "BookProof.FockWeightedSchur.wCol_oscCol",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "f29ab172-3ecd-4e60-883b-d85c0d7280d1",
+   "theorem_name": "SoficGroups.KunThomFiberCoarea.first_excess_mass_le_diagonalBoundary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "8ec71554-5de8-4178-bac0-c81c1c970e18",
+   "theorem_name": "SoficGroups.KunThomFiberCoarea.second_excess_mass_le_diagonalBoundary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "a8b60bfb-aa8b-438a-9454-96f52228c4b3",
+   "theorem_name": "MIPRE.Introspection.PauliSamplerParameters.originalBound_three_le_registerBits",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "thomasvidick"
+  },
+  {
+   "theorem_id": "e1f5a7da-643c-4367-93e0-402b04d0a710",
+   "theorem_name": "QuantumParallelRepetition.pdfFixedExponentialBound_of_sourceEquationTwentyNine",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "544639cb-f2be-46e3-b943-e75260c7187f",
+   "theorem_name": "QuantumParallelRepetition.arbitrarily_large_witness_of_not_hasExponentialBound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "592c6c22-6572-4389-a0cf-5d0c35509580",
+   "theorem_name": "SoficGroups.KunThomFiberCoarea.firstMultiplicity_totalVariation_le_twice_diagonalBoundary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "c9c0e1aa-e5e0-4c34-88a7-af8a5ea5386a",
+   "theorem_name": "SoficGroups.KunThomFiberCoarea.secondMultiplicity_totalVariation_le_twice_diagonalBoundary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "eb1ee342-403a-4279-97de-6cbcdcfb67fc",
+   "theorem_name": "BookProof.KatoRellich.norm_le_of_relBound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "3c5db5fb-bdb5-4e3c-8a3f-cb165f90ac81",
+   "theorem_name": "BookProof.HermiteRelative.le_relBound_of_sq_le",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "c3edba73-6185-435a-aece-79fc947d9a13",
+   "theorem_name": "BookProof.KatoRellich.dense_range_add_relBounded",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "712515ed-5d4b-4b10-8500-9bc5ffa941c0",
+   "theorem_name": "BookProof.NavierStokesFlow.LagrangianKatoRellich.lowOrder_relBound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "5596344b-24a3-4c8c-bb8e-bf855876750c",
+   "theorem_name": "BookProof.KatoRellich.essentiallySelfAdjointOn_add_relBounded",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "6cc13507-60e3-4b32-bcca-479ec5895f75",
+   "theorem_name": "OAI.StrictHotSpots.PlaneGreen.fullBoundaryR_symm",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "dbenbenn"
+  },
+  {
+   "theorem_id": "4bd76190-e904-40d8-8d25-fa77e7f361d8",
+   "theorem_name": "BookProof.KernelBound.kernel_row_bound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "a0130ebc-5501-4ffb-8daa-9a7c31b7d107",
+   "theorem_name": "BookProof.KernelBound.kernel_hs_sq_bound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  },
+  {
+   "theorem_id": "18a2e93d-27c3-4e9b-8617-082abd4e8e63",
+   "theorem_name": "BookProof.KernelBound.kernel_contraction",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "leonardopedro"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "39ae6896-7355-4877-8118-18b31d8400ed",
+   "definition_name": "DiscreteConvex_EconomicEquilibriumB_LBoundJ",
+   "definition_title": "LBoundJ"
+  },
+  {
+   "definition_id": "d6639078-b0f3-4c2c-a0a9-6294fc2f537b",
+   "definition_name": "ChapterKernelBound",
+   "definition_title": "Chapter KernelBound"
+  },
+  {
+   "definition_id": "2c69b070-62df-4edf-b961-6c2052b6086f",
+   "definition_name": "WeightedCache3SUMRefinement_e1ae71d_Submission_Weighted_Global_TernaryArenaFinalBounds",
+   "definition_title": "TernaryArenaFinalBounds"
+  },
+  {
+   "definition_id": "3443d446-5b38-450b-b5f7-d6feec37e1f1",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds"
+  },
+  {
+   "definition_id": "c62f4f00-d592-470d-8928-e77b49980c1d",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds07",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds07"
+  },
+  {
+   "definition_id": "de6f6d70-8e97-449c-99be-27779e6cb110",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds08",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds08"
+  },
+  {
+   "definition_id": "ac8eb352-0605-4727-809d-db4df05231a7",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds09",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds09"
+  },
+  {
+   "definition_id": "218c3826-fb40-484d-9d3e-1707afc483e2",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds01",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds01"
+  },
+  {
+   "definition_id": "7ad3f5d1-3faf-40b4-aab7-254c3f153744",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds06",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds06"
+  },
+  {
+   "definition_id": "e3d60fdf-d666-49a2-b682-b5d877dd4bdb",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds05",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds05"
+  },
+  {
+   "definition_id": "980d8b7f-977e-4805-889b-f45be5dba32a",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds02",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds02"
+  },
+  {
+   "definition_id": "31cb69e2-1a4f-49a7-86f1-627bdf1daf99",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds04",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds04"
+  },
+  {
+   "definition_id": "0373086f-9291-4da9-bb49-c545a427be35",
+   "definition_name": "Freiman_lowerEarlyTerminalBounds03",
+   "definition_title": "Freiman.lowerEarlyTerminalBounds03"
+  },
+  {
+   "definition_id": "ba48b3f5-fd17-4eb5-a90d-94669ee143c6",
+   "definition_name": "row23_rh_supp_RHLegendreCellBounds",
+   "definition_title": "Row 23 RH support: RHLegendreCellBounds"
+  },
+  {
+   "definition_id": "87301926-b9d1-49c8-8070-c9ab52085e51",
+   "definition_name": "MarkovProcessModule_MarkovProcess_Semigroup_ExponentialBounds",
+   "definition_title": "MarkovProcess.Semigroup.ExponentialBounds"
+  },
+  {
+   "definition_id": "004877db-80a6-4186-befd-3aaa9ee26d9a",
+   "definition_name": "KLSModular_FunctionalInequalities_Probability_Stein_DualBound",
+   "definition_title": "Import context: Probability/Stein/DualBound"
+  },
+  {
+   "definition_id": "205ca023-4637-4c3c-8da3-5cd441798375",
+   "definition_name": "KLSModular_FunctionalInequalities_Probability_Stein_SourceDualBound",
+   "definition_title": "Import context: Probability/Stein/SourceDualBound"
+  },
+  {
+   "definition_id": "6a968138-b6f5-4ddd-922e-6d513d0abb40",
+   "definition_name": "liuyao_ca_fd889115_k1_Analysis_MonotoneIntegralBounds",
+   "definition_title": "Computable analysis \u00b7 MonotoneIntegralBounds \u00b7 fd889115 k1"
+  },
+  {
+   "definition_id": "b2f93640-37e8-48b5-8ac5-d5358612c613",
+   "definition_name": "liuyao_ca_fd889115_k1_Analysis_LipschitzIntegralBounds",
+   "definition_title": "Computable analysis \u00b7 LipschitzIntegralBounds \u00b7 fd889115 k1"
+  },
+  {
+   "definition_id": "199abcbf-3fe0-4722-8a3a-bf69edd9e964",
+   "definition_name": "liuyao_ca_fd889115_k1_Analysis_IntegralBoundsComparison",
+   "definition_title": "Computable analysis \u00b7 IntegralBoundsComparison \u00b7 fd889115 k1"
+  }
+ ]
+}

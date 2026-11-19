@@ -1,0 +1,247 @@
+{
+ "query": "norm_le_two_mul_sqrt",
+ "search": [
+  {
+   "theorem_id": "5666eaa9-3253-4094-b8ec-af9198e29374",
+   "theorem_name": "ComplexNorms.norm_add_le_two_mul_sqrt",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "cm_beta"
+  },
+  {
+   "theorem_id": "ecd138cc-8a53-4dda-9a48-a038c9bb8a86",
+   "theorem_name": "PrivPCP.Supplement.theorem_4_12",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "c5456128-58db-4680-9a21-1d2139c5491c",
+   "theorem_name": "QPSpinProfile.Supplement.theorem_4_16",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "06dd14ac-853c-4343-a8d5-55c083a24bcb",
+   "theorem_name": "HindsightGain.Uniform.Supplement.theorem_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "61cbf29f-2b75-4b2f-8bce-589bcc73f042",
+   "theorem_name": "ZigZagStrong.ZigZag.Supplement.limiting_law_and_atypicality",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "e82f15f1-825f-498d-bb20-61228641c5c8",
+   "theorem_name": "SpectralSharpness.NormalWindow.Supplement.theorem_7_2",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "822df267-1b75-4452-9664-7c3c39e7defd",
+   "theorem_name": "SpectralSharpness.NormalWindow.Supplement.theorem_7_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "5d3c84ce-e1a1-4d28-86b9-f6e2bb45ac50",
+   "theorem_name": "PQNormIPM1352.Main.theorem_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "5a8b978f-19f7-430d-8f26-9dd077ae90f5",
+   "theorem_name": "SparsestCutOracle.Main.balsep_unweighted",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "83564b60-f27a-4d7a-bae6-7fcd4642e13b",
+   "theorem_name": "ApproxSyzygies.Smoothed.lemma_4_4",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Shuze Chen"
+  },
+  {
+   "theorem_id": "5dcf77af-725d-4cc6-b90c-768b00b4ab2c",
+   "theorem_name": "CyclotomicRankTwoSVP.Main.cancellation_bound",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "a86377ee-66f8-4380-b2c7-c919f422df88",
+   "theorem_name": "CyclotomicRankTwoSVP.Main.strict_separation",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "1ff1a19c-733f-40b7-9a18-a7acc3c62549",
+   "theorem_name": "RemovingTrees.Main.tree_removal_polytime",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "377e6dbd-9b3a-41a9-ab29-dad30fcbcc49",
+   "theorem_name": "RandomDimReduction.Channel.theorem_1_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "311941c8-0052-432d-a595-210c6fc9cf35",
+   "theorem_name": "PrivateAgnosticHalfspace.Gaussian.lemma_C_2",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "e43edf4e-bf27-4f60-bf71-89f769fe9d8d",
+   "theorem_name": "SublinearChoresMMS.Disposal.lemma_a_2",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "ab0a90ab-5945-4da9-9313-41fdd1ef46f8",
+   "theorem_name": "CEPolytopeHard.eq_14",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "755c6400-c57b-4db2-801e-2a95dcea3efa",
+   "theorem_name": "SuperactivatedCheating.StateConversion.gameSC_witness",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "988d8688-8158-4c1d-ad43-ed2c84ff23b6",
+   "theorem_name": "SuperactivatedCheating.StateConversion.conversion_criterion",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  },
+  {
+   "theorem_id": "f469cf78-8cd1-488f-aad2-bba9f7020780",
+   "theorem_name": "HolonomicPositivity.Robust.theorem_3_1",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "mikedeng1"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "23d234de-ec78-431a-b5e0-0c52e3364d19",
+   "definition_name": "a166944_window_core",
+   "definition_title": "OEIS A166944 - the quiet-window condition without division atoms"
+  },
+  {
+   "definition_id": "6af9c7f4-f089-4420-ad6d-e168583437a7",
+   "definition_name": "STOC2027BoolCSP_Approximation_Supplement_TwoHub",
+   "definition_title": "The two-hub matrix $A^*$, independent Gaussian columns and the two-hub acceptance $L_0$"
+  },
+  {
+   "definition_id": "aa79548a-3cdd-4470-aa6f-84e9f5fb9f76",
+   "definition_name": "Q238L001",
+   "definition_title": "Definitions bundle Q238L001 of the split of OpenAI, Single-Exponential Recovery and Bounded-Price Strictness for Metric k-Median"
+  },
+  {
+   "definition_id": "1ab91cad-4b5a-4fa0-898a-285538aaa636",
+   "definition_name": "LindbladQueryOptimal_Simulation_Histories",
+   "definition_title": "Chronological history rotations and independent private-path kernels"
+  },
+  {
+   "definition_id": "409c47ba-2b5d-4ea0-a602-bca474645fa2",
+   "definition_name": "GaussPolyReg_Approx_Tensors",
+   "definition_title": "Hermite coefficient tensors, flattenings, matchings and tensor networks"
+  },
+  {
+   "definition_id": "8721386f-a80e-4c71-8cdd-0efc7b820536",
+   "definition_name": "DeMorganApprox_Main_Extraction",
+   "definition_title": "Lemma 4.1 proof objects \u2014 the symbolic matrix M(x) and the Chebyshev filter \u03a8"
+  },
+  {
+   "definition_id": "1ffd49fe-7bf0-49f4-a8c5-b6d4b69727c0",
+   "definition_name": "BQPNotInIP_OracleSep_Analysis",
+   "definition_title": "Coordinate derivatives, Gaussian laws, and smoothed signs"
+  },
+  {
+   "definition_id": "68944c4c-61f6-48b5-859f-5c7480f323f4",
+   "definition_name": "QuadPTFLearn_Gaussian",
+   "definition_title": "Gaussian space, polynomials, Hermite features $\\Phi_2$, randomized error $\\mathrm{Rand}_f(v)$, boundary operator $M_v$ and jump points"
+  },
+  {
+   "definition_id": "da4e7997-6b7f-4c0b-91fa-6c643a4573b7",
+   "definition_name": "HyperCheeger_Hypergraph_nu2",
+   "definition_title": "Matrices $A_H$, $D_H$, $L_H$, $\\mathcal L_H$ and the eigenvalue $\\nu_2(H)$"
+  },
+  {
+   "definition_id": "21a9f314-8e0e-444d-b72d-cc918609bc5c",
+   "definition_name": "PathRecording_Gamma",
+   "definition_title": "The EPR isometry $E_t$ and the partial isometry $\\Gamma_t$"
+  },
+  {
+   "definition_id": "d047df8e-5b45-48de-ab04-753697511ba3",
+   "definition_name": "BianchiIX_AxisAndOrbitData",
+   "definition_title": "Physical axis charts, core flight times and the Brehm attractor input"
+  },
+  {
+   "definition_id": "a3ae7cd2-a346-4fc1-bca2-781f8da888ac",
+   "definition_name": "BianchiIX_TerminalConeData",
+   "definition_title": "Terminal variations, reciprocal phases and natural cone maps"
+  },
+  {
+   "definition_id": "6f2f5d4c-e0d7-46bb-b323-c9da08f2428d",
+   "definition_name": "BianchiIX_CompactPhaseExpansionData",
+   "definition_title": "Stable boundary projection and finite connection phase"
+  },
+  {
+   "definition_id": "51bc4a6f-e3e0-4354-a595-86f7d5680811",
+   "definition_name": "StrongConv",
+   "definition_title": "Random permutation matrices, the free-group model, and compactly supported distributions (Chen\u2013Garza-Vargas\u2013Tropp\u2013van Handel 2026)"
+  },
+  {
+   "definition_id": "8242e7f8-726d-4cb2-894d-a78522c79b5e",
+   "definition_name": "QAlgorithms_Papers_Independent_Intakethird100_P30",
+   "definition_title": "Definitions for Numerical evidence for bound secrecy from two-way post-processing in quantum key distribution"
+  },
+  {
+   "definition_id": "ffc18c46-ff12-4e4b-b66d-793c51acbddb",
+   "definition_name": "QAlgorithms_Papers_Independent_Intakenext100_P85",
+   "definition_title": "Definitions for Quantum Illumination with Gaussian States"
+  },
+  {
+   "definition_id": "df9bf7f1-caf0-4c9c-9900-679eeface4fa",
+   "definition_name": "QAlgorithms_Papers_Independent_Intakenext100_P65",
+   "definition_title": "Definitions for Performance and structure of single-mode bosonic codes"
+  },
+  {
+   "definition_id": "c51fed3f-c287-4e5c-888c-2fa1f6390b4a",
+   "definition_name": "MarkovCLTRate_Basic",
+   "definition_title": "Euclidean space $\\Re^d$, operator norm, matrix square roots, Hessian, Laplacian and the Wasserstein distance $d_{\\mathcal W}$"
+  },
+  {
+   "definition_id": "13767382-5119-40bf-b6d1-6f23aac89724",
+   "definition_name": "QAlgorithms_Papers_Independent_Intakenext100_P02",
+   "definition_title": "Definitions for Correlation measures of a quantum state and information characteristics of a quantum channel"
+  },
+  {
+   "definition_id": "981947bf-6a48-4f53-9af3-463ce5f54e2c",
+   "definition_name": "QAlgorithms_Papers_Independent_Intakenext100_P12",
+   "definition_title": "Definitions for Encoding a qubit in an oscillator"
+  }
+ ]
+}

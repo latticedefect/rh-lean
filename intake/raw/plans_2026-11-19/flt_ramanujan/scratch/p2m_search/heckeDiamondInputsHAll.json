@@ -1,0 +1,152 @@
+{
+ "query": "HeckeDiamondInputsHAll",
+ "search": [
+  {
+   "theorem_id": "6da4db63-3f58-560b-b808-48782355d4ab",
+   "theorem_name": "ModularCurve.heckeDiamondInputsHAll",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "3ec03007-d634-57aa-a001-f1f2d322be46",
+   "theorem_name": "ModularCurve.sq_ne_add_one_sq_mul_of_joint_eigenvector_tateGenOpH_T_dia",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "5add10bd-eb95-559b-b199-e5750f6da020",
+   "theorem_name": "ModularCurve.tateGaloisRep_smul_sub_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_cornerSubmodule_tateModule_jH_of_ordinary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "f5c7ee6a-ecc9-57df-8d30-c48d7e31eba6",
+   "theorem_name": "ModularCurve.span_image_corner_le_range_of_addMonoidHom_torsion_ssPolarDifferentials",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "7d39d536-f23a-5080-846c-bd3ab4355b2f",
+   "theorem_name": "ModularCurve.reducedRootFunction_genOpH_T_eq_smul_pow_mul_norm_heckeBetaModLH_of_abelJacobiPin_tauFree_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "8ca5a072-e1a2-55ff-8baa-48c211208473",
+   "theorem_name": "ModularCurve.reducedRootFunction_genOpH_U_self_eq_smul_pow_mul_of_coe_eq_coeffMap_frobenius_of_abelJacobiPin_tauFree_of_mem_infSubgroup_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9f71550d-a3d0-5fea-9260-31be0ece4eb8",
+   "theorem_name": "ModularCurve.qExpand_norm_heckeBetaHBar",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c6ff0b69-323a-594b-b533-75481c5afd9e",
+   "theorem_name": "ModularCurve.reducedRootFunction_genOpH_dia_eq_smul_pow_mul_diamondActionModL_of_abelJacobiPin_tauFree",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c99814af-3f47-5dd5-9338-e10ad7314020",
+   "theorem_name": "ModularCurve.reductionQExpModL_gammaH_heckeOperatorHAlong",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "74a17a4b-31e9-5e26-951a-56c0814b755b",
+   "theorem_name": "ModularCurve.pic0Congr_jH_top_jZero_galois_hecke_diamond_compat",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a8bd8e6b-5de2-5c28-8cc7-cad7243138a9",
+   "theorem_name": "ModularCurve.pow_finrank_range_corner_ssPolarDifferentials_mul_ncard_reducesToOne_eq_of_abelJacobiPin_of_representsRelSubPicLevel_raynaud_bridgePins_noKTransport_bridgePins4_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c1904878-05d4-580e-92cd-bdb117abf106",
+   "theorem_name": "ModularCurve.pic0Congr_jOne_jH_bot_compat",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "d067e27c-c355-5b40-9c47-2d210e6a6cf4",
+   "theorem_name": "ModularCurve.principal_le_closure_divisor_laurentIntegral_diamondAutHBar",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "db4774ed-0f00-591b-9c54-3077ac2ca8c2",
+   "theorem_name": "ModularCurve.pow_finrank_map_corner_regularDifferentials_mul_ncard_reducesToOne_eq_ncard_finPts_of_abelJacobiPin_of_representsRelSubPicLevel_raynaud_bridgePins_noKTransport_bridgePins4_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "f33e9ff6-33b3-55b3-b1d0-7e0a03f797e0",
+   "theorem_name": "ModularCurve.pow_finrank_map_residue_range_corner_mul_ncard_finPts_eq_natCard_corner_of_abelJacobiPin_of_representsRelSubPicLevel_raynaud_bridgePins_noKTransport_bridgePins4_of_algEquiv",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "82d5f132-923b-5291-b0cf-a9908de829e4",
+   "theorem_name": "ModularCurve.natCard_torsion_eq_pow_card_ssPlacesQExp_sub_one_mul_natCard_finPts_of_abelJacobiPin_tauFree",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a561acb0-ff8f-545f-8251-35b2ec5cc448",
+   "theorem_name": "ModularCurve.nonempty_basis_fin_two_rationalTateModule_jH",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "c54e2e83-6642-59d0-9b1b-eb0062a8db24",
+   "theorem_name": "ModularCurve.ncard_inertiaCyclotomic_sq_eq_ncard_map_proj_cornerSubmodule_tateModule_jH_of_ordinary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "dc54c921-1f8f-5672-9ecf-de738879836e",
+   "theorem_name": "ModularCurve.natCard_torsion_eq_pow_height_add_toricRank_of_abelJacobiPin_tauFree",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "0531e3db-3214-5894-acee-7f43e9e57e47",
+   "theorem_name": "ModularCurve.mem_map_proj_multiplicativeSubmodule_iff_inertia_cyclotomic_and_map_proj_le_finPts_of_ordinary",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "9e409a1e-6e1b-5565-80f8-3563a0a43927",
+   "definition_name": "ModularCurve_XHOperators",
+   "definition_title": "Diamond operators and Hecke generators on the Jacobian JH\u200b"
+  }
+ ]
+}

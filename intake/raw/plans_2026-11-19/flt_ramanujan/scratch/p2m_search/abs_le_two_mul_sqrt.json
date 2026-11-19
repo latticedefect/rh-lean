@@ -1,0 +1,247 @@
+{
+ "query": "abs_le_two_mul_sqrt",
+ "search": [
+  {
+   "theorem_id": "cab7b7d0-45e7-4617-aaac-ddfba7461bca",
+   "theorem_name": "QEC.Coding.TannerLiftedProduct.abs_le_two_mul_sqrt_of_lpsHeckePolynomial_even_isBigO",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "c19593a6-efab-4640-92a8-510ddc9757dd",
+   "theorem_name": "QEC.Coding.TannerLiftedProduct.abs_lpsCenteredEigenvalue_le_two_mul_sqrt_of_residual_bound",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "19b7ea7b-7396-4448-a9a6-5e91a027fe38",
+   "theorem_name": "QEC.Coding.TannerLiftedProduct.abs_le_two_mul_r_mul_sqrt_of_lpsHeckePolynomial_even_isBigO",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "178eeac3-bc0a-4501-96f9-09a3e2d4721b",
+   "theorem_name": "QEC.Coding.TannerLiftedProduct.abs_lpsCenteredEigenvalue_le_two_mul_sqrt_of_evenHecke_isBigO",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "marwahaha"
+  },
+  {
+   "theorem_id": "ecf0d300-3728-4432-978b-005fb658f46a",
+   "theorem_name": "SparseDisc.Supplement.theorem_8_37",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "ffb19a2f-51c7-424a-8a22-c25ce43658ec",
+   "theorem_name": "SparseDisc.Supplement.theorem_1_10",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "9c27ba63-08a2-49dd-b04b-b90b1a4f5ccc",
+   "theorem_name": "DataValidation.Supplement.theorem_2",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "5504f369-c48c-490d-a529-6c2bf98fe9ca",
+   "theorem_name": "AdaptiveSparsify.Supplement.theorem_2",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "96343286-4bcd-49a8-9aab-c60415bcc6cb",
+   "theorem_name": "HighConfRobust.Supplement.theorem_6_5",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "38cf3a19-000d-46bd-ad52-ba4e33c4b799",
+   "theorem_name": "QCollLB.Supplement.theorem_1_3",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "879b46a4-abab-43e5-b80b-3984ca62b33d",
+   "theorem_name": "FourierEntropyApprox.Supplement.theorem_5_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "706c4a4c-1a11-4964-a2a6-9e358a007fc4",
+   "theorem_name": "PrivGaussMS.Supplement.theorem_C_1",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "ca8fcf93-d333-45f3-9e89-f4f5c0549118",
+   "theorem_name": "ArgmaxDeFinetti.Supplement.theorem_5_2",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "438e244c-2504-4073-b161-5c9c702ff404",
+   "theorem_name": "RandLatEnum.Supplement.theorem_1_2",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "b9b76efe-4fed-4b54-81b2-cbe22af3049f",
+   "theorem_name": "IntQuotHNP.Supplement.theorem_3_4",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "278725f2-e67b-4837-8f17-f5e763bfde34",
+   "theorem_name": "GlobalSinkhorn.Supplement.theorem_4_6",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "736272a9-cf28-404b-8562-92d4c969661c",
+   "theorem_name": "PrivOptTest.Supplement.theorem_E_4",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "631898dc-e364-4eef-a9f6-e0967f1c9c21",
+   "theorem_name": "SubexpPrimes.Supplement.theorem_3_arithmetic_search",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "1fc8f3a1-71ee-40c6-a491-c9af19d57022",
+   "theorem_name": "ContractionLemma.Supplement.theorem_2_total_search",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  },
+  {
+   "theorem_id": "4cdeec38-1e05-455c-9c5a-2ba9c6199dde",
+   "theorem_name": "GoldProxGap.Supplement.theorem_4_5",
+   "status": "Open",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "iris"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "23d234de-ec78-431a-b5e0-0c52e3364d19",
+   "definition_name": "a166944_window_core",
+   "definition_title": "OEIS A166944 - the quiet-window condition without division atoms"
+  },
+  {
+   "definition_id": "8f9f38fb-fb72-4bf7-a6a8-c58308923e8c",
+   "definition_name": "PathCount2k_Supplement_CircuitAlgorithm",
+   "definition_title": "\u00a74 \u2014 the multilinear-monomial counting algorithm with Clifford-algebra exterior products as a charged program"
+  },
+  {
+   "definition_id": "bf383193-614d-4868-8f73-cc67f13c4256",
+   "definition_name": "ContractionLemma_Supplement_Common",
+   "definition_title": "Supplement conventions: $f(u)=u/\\sqrt{\\log_2(u+2)}$, runs within a time bound, output words, fan-in-two circuits, ETH"
+  },
+  {
+   "definition_id": "9ff69a43-58db-43f4-bc2e-3a6720f7f0ce",
+   "definition_name": "DecodablePOMDP_Supplement_SlowForgetting",
+   "definition_title": "The slow-forgetting family of App. C.1 and the expected filter distance $D_h=\\mathbb E_{b_0}\\|b_h-\\widehat b_h\\|_1$"
+  },
+  {
+   "definition_id": "66801f43-4503-471b-853c-8b9866f77b0e",
+   "definition_name": "FlexRigidity_Supplement_CopyProtection",
+   "definition_title": "Point functions $P_{y,v}$, Protocol 5, and the copy-protection experiment (Definition 6.3)"
+  },
+  {
+   "definition_id": "5adaa58b-31b6-485a-bb88-65056a55256d",
+   "definition_name": "ZLIPPadding_Padding_Supplement_Counting",
+   "definition_title": "Executable shell counting with integer arithmetic traces"
+  },
+  {
+   "definition_id": "c25bb521-e676-4232-9a16-896e06088333",
+   "definition_name": "QuantumFunctionalEstimation_Master_Supplement_Rates",
+   "definition_title": "Explicit rates and operational sample and query lower bounds"
+  },
+  {
+   "definition_id": "6af9c7f4-f089-4420-ad6d-e168583437a7",
+   "definition_name": "STOC2027BoolCSP_Approximation_Supplement_TwoHub",
+   "definition_title": "The two-hub matrix $A^*$, independent Gaussian columns and the two-hub acceptance $L_0$"
+  },
+  {
+   "definition_id": "037e5be9-f8ff-4bce-a500-143ae84cf824",
+   "definition_name": "STCSublinear1377_Main_Supplement_Section2",
+   "definition_title": "The Section 2 algorithm: hubs, regions, sub-regions and runs"
+  },
+  {
+   "definition_id": "ec2c1bf8-2537-4a7c-aa04-f6ea41b01357",
+   "definition_name": "FourWayStream_ARHM_Supplement_BlockXOR",
+   "definition_title": "Definitions 7.5, D.1 \u2014 Block Hidden XOR, its Fourier encoding, Distributional Hidden XOR on the multi-block graph"
+  },
+  {
+   "definition_id": "a31a1432-02e3-4d81-bacd-67766aefe553",
+   "definition_name": "ConsistentSubmodular_MainStatements",
+   "definition_title": "Model, window instances, certificates and the paper's numbered results (Theorems 1-7, Lemmas 1-6, B.1-B.7, Proposition 1, Main Results 1-2)"
+  },
+  {
+   "definition_id": "078d932c-db7b-4077-b7ee-ddafc31c5e89",
+   "definition_name": "SubcubicBA_PlainPKI_Graphs",
+   "definition_title": "Dispersers, bipartite Ramanujan graphs, fault-tolerant expanders and explicit graph families"
+  },
+  {
+   "definition_id": "aa79548a-3cdd-4470-aa6f-84e9f5fb9f76",
+   "definition_name": "Q238L001",
+   "definition_title": "Definitions bundle Q238L001 of the split of OpenAI, Single-Exponential Recovery and Bounded-Price Strictness for Metric k-Median"
+  },
+  {
+   "definition_id": "691daafc-4043-454b-b1fa-95bdbfaa593c",
+   "definition_name": "DictatorsCK_Main_Information",
+   "definition_title": "Sign entropy $\\Phi$, mean, conditional entropy $E_\\rho$, information $A_\\rho$ (nats), gap $G_f$, $M_\\rho$, $\\mathrm{QLP}$ and $\\mathrm{KKh}$"
+  },
+  {
+   "definition_id": "1ab91cad-4b5a-4fa0-898a-285538aaa636",
+   "definition_name": "LindbladQueryOptimal_Simulation_Histories",
+   "definition_title": "Chronological history rotations and independent private-path kernels"
+  },
+  {
+   "definition_id": "29a401b6-f7f1-4610-9585-87c69bcf6efc",
+   "definition_name": "DetSpectralSparsify_Dense_Machine",
+   "definition_title": "Closed real RAM, input/output layouts, achievable matrix multiplication exponents, the sequence \u03d5_n"
+  },
+  {
+   "definition_id": "409c47ba-2b5d-4ea0-a602-bca474645fa2",
+   "definition_name": "GaussPolyReg_Approx_Tensors",
+   "definition_title": "Hermite coefficient tensors, flattenings, matchings and tensor networks"
+  },
+  {
+   "definition_id": "d606ebd5-279b-415d-88fb-d7d8892034e9",
+   "definition_name": "PSPACEOracleSynth_Main_GateSet",
+   "definition_title": "The gate set $G=\\{H,T,T^\\dagger,\\mathrm{CNOT}\\}$, circuits over $G$, the gates of Lemma 4.3, and words over $\\{H,T,T^\\dagger\\}$"
+  },
+  {
+   "definition_id": "2e732d8b-df6e-4c5f-bee6-4c5a1aa2b41b",
+   "definition_name": "PriceCapacities_LowerBound_HardInstance",
+   "definition_title": "The hard instance of \u00a710.1 with the parameter choices of \u00a710.3: groups $P_{aij}$, $Q_{\\rm far}$, $Q_{aij}$, $E_{aij}(\\theta)$"
+  },
+  {
+   "definition_id": "a31a7216-faba-4a05-84d8-ad09292e507c",
+   "definition_name": "HuffmanMPC_Main_Coding",
+   "definition_title": "\u00a72 and \u00a7\u00a73.1, 4 \u2014 prefix codes, the optimum $\\mu$, depths, bounded-ratio inputs and the threshold stopping state"
+  }
+ ]
+}

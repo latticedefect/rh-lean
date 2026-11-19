@@ -1,0 +1,162 @@
+{
+ "query": "tateModule_jZero",
+ "search": [
+  {
+   "theorem_id": "935a557f-9fe4-5e15-923e-7f74def4c1fa",
+   "theorem_name": "ModularCurve.JZero.nonempty_tateModule_basis_of_abelJacobiCard",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "af0e0ee7-bbcc-5ee3-b6df-36845a23c9c9",
+   "theorem_name": "ModularCurve.rep_tateModule_jZero_comm",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "cab0d2a7-80c3-52ce-8751-eea8f8ab5b16",
+   "theorem_name": "ModularCurve.rep_tateModule_jZero_eq_self_of_mem_inertiaSubgroupIn",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "238fd593-328d-54d9-b419-0d71309be329",
+   "theorem_name": "CuspForm.exists_eigenPlane_tateModule_jZero_of_point",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "ae3cbaa5-73e6-57d6-ab77-e34a8c7d74f3",
+   "theorem_name": "ModularCurve.exists_module_padicInt_tateModule_jZero_galoisRep_isAdicContinuous_heckeRep",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "96e8b63b-6880-590d-bd78-b262d20b1d2c",
+   "theorem_name": "CuspForm.IsNewform.frobeniusTrace_of_eigenPlane_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "af16f96a-9993-5077-9c34-4ff1f67983a8",
+   "theorem_name": "ModularCurve.JZero.exists_tateModule_pairing_rep_eq_cyclotomicCharacter_mul",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "1eeb3669-2b16-5f9f-afee-7fc9bddc0f36",
+   "theorem_name": "CuspForm.IsNewform.exists_ordLine_eigenPlane_tateModule_jZero_of_not_dvd",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "0a442f5b-4cdd-51a3-9f45-bef53a15ee3c",
+   "theorem_name": "CuspForm.IsNewform.heckeU_eq_intCast_smul_of_mem_heckeEigenspace_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "79517741-a3b0-500a-9e10-25241ee77865",
+   "theorem_name": "CuspForm.IsNewform.exists_torLine_of_eigenPlane_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "1408c767-5005-50cf-ab82-eb6e749e38c8",
+   "theorem_name": "ModularCurve.exists_heckeEquivariant_linearEquiv_tateModule_jZero_padicInt_tensor_periodLattice",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "e20649e6-0ee6-5224-bad9-bd27e81d29d5",
+   "theorem_name": "CuspForm.IsNewform.exists_mem_inertiaSubgroupIn_baseChange_apply_ne_of_eigenPlane_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "da726a7e-702a-5ec0-b448-167638e050f5",
+   "theorem_name": "CuspForm.IsNewform.exists_ne_zero_frobenius_eq_prime_smul_heckeU_of_eigenPlane_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9b4f8efd-b58f-5e99-9062-1ea6304476cc",
+   "theorem_name": "ModularCurve.moduleFinite_padicInt_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "2113c71c-18a0-5733-8664-55b16f19a948",
+   "theorem_name": "CuspForm.IsNewform.finrank_monodromySpan_eigenPlane_tateModule_jZero_le_one_of_dvd",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "330465ef-c1a1-501b-aaf4-450db82770cc",
+   "theorem_name": "CuspForm.IsNewform.exists_eigenPlane_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "7687016e-357d-59a2-a16d-a93677b2d16d",
+   "theorem_name": "CuspForm.IsNewform.heckeU_smul_of_mem_heckeEigenspace_tateModule_jZero",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "8b850768-72fe-5b50-8c2a-f92b4671ca43",
+   "theorem_name": "CuspForm.IsNewform.frobenius_sub_heckeU_smul_mem_monodromySpan_eigenPlane_tateModule_jZero_of_dvd",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a548c124-4a6a-5da9-8b83-481c4f716bc7",
+   "theorem_name": "CuspForm.exists_galoisRep_of_point_tateModule_jZero_quotient",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "60f8b8d2-7cbc-578c-9c41-6dab1b072624",
+   "theorem_name": "CuspForm.IsNewform.exists_ordLine_eigenPlane_tateModule_jZero_of_dvd",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "942e53fb-3055-526e-884e-7034fc31c653",
+   "definition_name": "ModularCurve_JZeroTateModule",
+   "definition_title": "Rational Tate module, Hecke action, rank-two cyclotomic predicate"
+  },
+  {
+   "definition_id": "fc864617-6f38-576e-a732-d436e3826ee4",
+   "definition_name": "ModularCurve_JZeroOrdConn",
+   "definition_title": "Specialisation kernel and ordinary-connectedness for J0\u200b(N)"
+  },
+  {
+   "definition_id": "2f01e48c-10b8-5fb7-8a79-1a0c3a28c632",
+   "definition_name": "ModularCurve_DegeneracyVp",
+   "definition_title": "p-adic degeneracy maps and old/new parts of the Jacobian"
+  }
+ ]
+}

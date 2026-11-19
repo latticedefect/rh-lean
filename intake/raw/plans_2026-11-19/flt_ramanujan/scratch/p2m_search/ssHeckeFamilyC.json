@@ -1,0 +1,40 @@
+{
+ "query": "ssHeckeFamilyC",
+ "search": [
+  {
+   "theorem_id": "911469e3-eee6-56a1-9e15-34a0c26b7593",
+   "theorem_name": "ModularCurve.exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "90e33b06-c89a-57e1-881d-b13576a9e4c4",
+   "theorem_name": "ModularCurve.exists_perm_ssPlaces_correspondence_heckeBetaC_heckeAlphaC_perm_eq_correspondence_heckeAlphaC_heckeBetaC",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "460e3d22-71ec-5100-bda7-0d68fe2f59b3",
+   "theorem_name": "ModularCurve.SSLevelDatum.degeneracyMatrix_mulVec_padj_eq_smul_and_eq_vertexHecke_mulVec",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "204c3767-9ca0-52cb-9c9c-27d523c9a582",
+   "theorem_name": "CerednikDrinfeld.exists_cartierAnchors_degeneracyDuality_jZero_ssPlaces_correspondence_arithFrobC_restrictAlong_placeWidthChar",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "9640a586-2b47-50ca-b555-b686d01e5208",
+   "definition_name": "ModularCurve_SSDegeneracyHecke",
+   "definition_title": "Supersingular degeneracy legs, Hecke matrices, level datum"
+  }
+ ]
+}

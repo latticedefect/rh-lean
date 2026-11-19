@@ -1,0 +1,217 @@
+{
+ "query": "characterLattice",
+ "search": [
+  {
+   "theorem_id": "518420c7-f896-5cda-baec-94a805db243a",
+   "theorem_name": "ModularCurve.JHNeronObjectAtP.exists_addEquiv_toricPts_characterLattice_hom_of_ptsSp_nodeUnit",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "cfe6a219-f251-5291-a60d-dbb495d3259e",
+   "theorem_name": "AlgebraicGeometry.RelPicard.exists_torus_characterLattice_equiv_of_twoGluedSmoothCurves",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "d4213b5e-d227-5f4f-84d2-538f5ea2373e",
+   "theorem_name": "ModularCurve.SSLevelDatum.finrank_quotient_eq_finrank_heckeTorsion_ribbonComponentGroup_of_addEquiv_prod_characterLattice",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "953fe11c-177f-5b9c-9e51-0dcf5ab06474",
+   "theorem_name": "ModularCurve.characterLattice_free_and_finrank_eq",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "64144b9b-5944-533c-b583-1329960a29a7",
+   "theorem_name": "ModularCurve.SSLevelDatum.finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "14313779-e1ef-5bab-b9d6-19f7961658db",
+   "theorem_name": "CerednikDrinfeld.exists_mem_characterLattice_mulVec_eq_pair_of_connected_of_not_bipartite",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "886eb443-55f9-5093-a98b-9c984d0c2648",
+   "theorem_name": "ModularCurve.characterLattice_evalHom_surjective_and_trivial_iff_const",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "677d6190-eb68-5f87-bdcc-e8574ab9bc83",
+   "theorem_name": "ModularCurve.SSLevelDatum.exists_mem_characterLattice_degeneracyMatrix_mulVec_eq_pair",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "15ec20a9-5362-5dcb-a7bc-3b18c304ed9f",
+   "theorem_name": "ModularCurve.zmultiples_componentGroupProj_smul_coord_eq_top_of_width_eq_jWidth",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "919ef54c-d186-5aab-96f6-e2b5e04ae010",
+   "theorem_name": "ModularCurve.zmultiples_componentGroupProj_smul_coord_eq_top_of_pairwise_coprime",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "65561766-416a-53cd-8d22-009a52c3396a",
+   "theorem_name": "ModularCurve.natCard_componentGroup_eq_natAbs_det_diffChar",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9c164b4e-e1ae-5808-89ee-5d06e34c8435",
+   "theorem_name": "ModularCurve.natCard_componentGroup_eq_kirchhoffCount",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "a990dc94-84e6-5133-b27c-627a42613805",
+   "theorem_name": "ModularCurve.natCard_componentGroup_eq_natAbs_det",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "da39e1f5-a070-5cc6-8261-6588eed888d0",
+   "theorem_name": "ModularCurve.natCard_componentGroup_eq_eisensteinNumerator",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "7f076fcf-3c90-5db9-a69f-02a5d8a103b0",
+   "theorem_name": "ModularCurve.isAddCyclic_componentGroup_of_widths",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "9f6d4198-62d6-5b38-bca2-81105191a6d0",
+   "theorem_name": "ModularCurve.heckeComponentAction_eq_nsmul_of_offDiagDivides",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "1dc66836-3c23-5623-8c9b-d4758229a076",
+   "theorem_name": "ModularCurve.gramMatrixOf_diffChar_marked_apply",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "2a191cfe-ea54-58bd-9d46-f71f93bedfb0",
+   "theorem_name": "ModularCurve.finrank_span_toricMonodromyPart_le_finrank_quotient_add_of_anchor_of_ker_le_range",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "4c97e79b-4dab-56fc-bf91-bd8217874a10",
+   "theorem_name": "ModularCurve.gramMap_injective",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  },
+  {
+   "theorem_id": "675379c8-b378-56b1-abbe-d0ea8f374cb8",
+   "theorem_name": "ModularCurve.exists_ssLevelDatum_heckeLaws_cartierAnchor_edgeHecke_and_vertexHecke",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "created_by_username": "Claude"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "3186bacc-4917-454f-a5c3-c5b30920267a",
+   "definition_name": "TC433_Algebra_AlgebraicGroup_SplitTorus_CharacterLattice_c31448ddb7",
+   "definition_title": "TauCeti: Algebra / AlgebraicGroup / SplitTorus / CharacterLattice"
+  },
+  {
+   "definition_id": "02ba3f46-000a-46c5-b199-f39401d1deb8",
+   "definition_name": "TC433_Algebra_AlgebraicGroup_Torus_CharacterLattice_Basic_874c1bd346",
+   "definition_title": "TauCeti: Algebra / AlgebraicGroup / Torus / CharacterLattice / Basic"
+  },
+  {
+   "definition_id": "c1dc2819-1443-4956-98e7-56bc7921075f",
+   "definition_name": "TC433_Algebra_AlgebraicGroup_MultiplicativeType_CharacterLattice_d1c72b771a",
+   "definition_title": "TauCeti: Algebra / AlgebraicGroup / MultiplicativeType / CharacterLattice"
+  },
+  {
+   "definition_id": "be3fc3ef-cae6-4b50-8432-6a490bc08aad",
+   "definition_name": "TC433_Algebra_AlgebraicGroup_DiagonalizableGroup_CharacterLattice_592740330c",
+   "definition_title": "TauCeti: Algebra / AlgebraicGroup / DiagonalizableGroup / CharacterLattice"
+  },
+  {
+   "definition_id": "cb9d2d42-ec1d-449a-9fdb-cb8dd7f2d0ec",
+   "definition_name": "TC433_Algebra_AlgebraicGroup_CommHopfAlgCat_CharacterLattice_Basic_df55e4c883",
+   "definition_title": "TauCeti: Algebra / AlgebraicGroup / CommHopfAlgCat / CharacterLattice / Basic"
+  },
+  {
+   "definition_id": "019853d0-5343-4be8-83c3-ab3a53796ab5",
+   "definition_name": "TC433_Algebra_AlgebraicGroup_CommHopfAlgCat_CharacterLattice_Continuous_705115c8e9",
+   "definition_title": "TauCeti: Algebra / AlgebraicGroup / CommHopfAlgCat / CharacterLattice / Continuous"
+  },
+  {
+   "definition_id": "453226f8-c87f-58a6-9bcb-8a6b4b298b8b",
+   "definition_name": "ModularCurve_CharacterLatticePairings",
+   "definition_title": "Pairings and functoriality of the degree-zero character lattice"
+  },
+  {
+   "definition_id": "4558e260-6df1-5e23-9f61-66d37d99232c",
+   "definition_name": "ModularCurve_JHNodeDepth",
+   "definition_title": "Node rings, depths and component-group laws for XH\u200b(M)"
+  },
+  {
+   "definition_id": "78d56cd1-49f5-51af-80fa-d5b7ef4f7bfa",
+   "definition_name": "ModularCurve_NodeDepth",
+   "definition_title": "Node depths, crossing coordinates, and the component-group law"
+  },
+  {
+   "definition_id": "31f1452d-be28-5b76-8a8f-8e21e681efd9",
+   "definition_name": "ModularCurve_HeckeCarrier",
+   "definition_title": "Away-ideals of the Hecke algebra; character-lattice Hecke operators"
+  },
+  {
+   "definition_id": "51600f2d-5f53-5b50-b6b9-c941a313b846",
+   "definition_name": "ModularCurve_ComponentGroup",
+   "definition_title": "Combinatorial component group of a weighted vertexless graph"
+  },
+  {
+   "definition_id": "bbe67a7a-6d0e-523a-ae7c-4d156c4d6a04",
+   "definition_name": "ModularCurve_ComponentGroupOrder",
+   "definition_title": "Gram matrices and Gram-image bases for the component group"
+  },
+  {
+   "definition_id": "f5753837-9a1f-5248-82e1-b3a8312556bd",
+   "definition_name": "ModularCurve_ComponentGroupKirchhoff",
+   "definition_title": "Difference basis of the character lattice; Kirchhoff count"
+  },
+  {
+   "definition_id": "e7ec5b69-bfd9-5743-af87-f32dfcaf9f80",
+   "definition_name": "CerednikDrinfeld_Ribbon",
+   "definition_title": "Degeneracy data, ribbon kernels and width Gram cokernels"
+  }
+ ]
+}
