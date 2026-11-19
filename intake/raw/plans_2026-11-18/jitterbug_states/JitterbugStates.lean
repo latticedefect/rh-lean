@@ -9,48 +9,45 @@ import Theorems.Thm_RH_PhotonSector_Leta0_differentiableAt
 import Theorems.Thm_RH_PhotonSector_chiNeg3_ne_one
 
 /-!
-# The jitterbug's states: one motion on the unit circle of `ℤ[ω]`
+# The jitterbug's states: one motion on the unit circle of the Eisenstein integers
 
-The jitterbug's 12 points are `(0, ±x, ±y)` and their cyclic shifts with `x² − xy + y² = 1`, the norm of `x + yω` in
-`ℤ[ω]` (`normSq_eis`). Its 8 triangles stay equilateral with side `√(2(x² − xy + y²))` at every stage (`triangle_rigid`).
-The face twist (the angle of a triangle about its `[111]` axis from the cuboctahedron, resp. the octahedron) is the angle of
-`1 + tω` from the unit `1 + ω`, resp. `1` (`faceTwist_cub`, `faceTwist_oct`, `t = y/x`), so the motion is the rotation of
-the unit circle of `ℤ[ω]`, and its integer states are the record's six Eisenstein units (`int_states`, `eunits_eq`): the
-two with `xy ≠ 0` are cuboctahedra, the four with `xy = 0` octahedra.
+The jitterbug's twelve points are (0, ±x, ±y) and their cyclic shifts with x² − xy + y² = 1, which is the norm of x + yω,
+so the curve is the unit circle of the Eisenstein integers (`normSq_eis`). Its eight triangles keep their shape at every
+stage (`triangle_rigid`). The face twist, the angle by which a triangle has turned about its axis, is the angle of 1 + tω
+from a unit (`faceTwist_cub`, `faceTwist_oct`, with t = y/x), so the motion is a rotation of that unit circle. Its integer
+states are the six Eisenstein units (`int_states`, `eunits_eq`): two cuboctahedra and four octahedra.
 
-Each colour (a `{100}` plane) holds a rectangle `2x × 2y`. Along the motion (stage `t > 0`, `stageX`, `stageY`) its shape
-is `t`, its action `log t` (`action`) and its area `4t/(t² − t + 1)` (`area_eq`). The mirror `t ↦ 1/t` (the `{110}`
-reflection, `config_mirror`) reverses the action and keeps the area (`action_inv`, `area_inv`); the cuboctahedron
-`t = 1` is its fixed point, where the area is largest (`area_le`). At the two ends the action runs to `±∞` and the area to
-`0` (`action_atTop`, `action_zero`, `area_atTop`, `area_zero`), and the two end states are one octahedron (`ends_meet`).
-The golden states: `faceTwist_golden`, `faceTwist_golden_oct`, `area_golden`.
+Each colour plane holds a rectangle with sides 2x and 2y. Along the motion its shape is t, its action log t and its area
+4t/(t² − t + 1) (`stage_shape`, `action`, `area_eq`). The mirror t ↦ 1/t reverses the action and keeps the area
+(`config_mirror`, `action_inv`, `area_inv`); its fixed state is the cuboctahedron, where the area is largest (`area_le`).
+At the two ends the action runs to plus and minus infinity and the area to zero, and the two end states are one
+octahedron (`action_atTop`, `action_zero`, `area_atTop`, `area_zero`, `ends_meet`).
 
-The door (§5): at the cuboctahedron the colour rectangle is the square lattice `2ℤ × 2ℤ`, whose regularised theta is the
-record's `D = 2` spectrum at `2u` (`colourSpectrum_cub`), so its Mellin transform is `2^{−s}` times the `D = 2` one
-(`mellin_colourSpectrum_cub`), and the sealed `RH.DLadder.Low.grh_strip_of_d2_lines` gives
-`riemannHypothesis_of_cuboct_lines`: if the cuboctahedron state's spectrum has its zeros in `0 < Re s < 2` on `Re s = 1`,
-RH holds. With the sealed `d2_lines_of_rh` this is an equivalence with RH and GRH for `L(χ₋₄)` (`cuboct_lines_iff`).
-
-The ρ door (§0, §6): the triangles are equilateral at every stage, so their lattice is `ℤ[ω]` with the jitterbug's norm.
-`Hex.r_eq` counts its points of each norm, `#{a + bω : a² − ab + b² = n} = 6 ∑_{d ∣ n} χ₋₃(d)` for every `n ≥ 1` (the
-record had `n ≤ 13`, `Thermo47.theta_A2_dirichlet`), so the triangle state's spectrum `∑ r(n) n^{−s}` is `6 L(η₀)` for
-`Re s > 1` (`triSpectrum_eq`), `L(η₀) = ζ · L(·, χ₋₃)` the record's photon target. `triangle_state_iff`: a zero-free
-continuation of that spectrum to `Re s > 1/2` (off `1`) exists exactly when `L(η₀)` has no zeros on `Re s > 1/2`; and
-`riemannHypothesis_of_triangle_state` closes through the sealed `RH.EisChain.riemannHypothesis_of_Leta0_ne_zero`. So the
-two corner states of the motion carry the record's two imaginary-quadratic routes: the square (`τ = i`) the `D = 2` rung,
-`4 ζ · L(·, χ₋₄)` of `ℚ(i)`; the triangles (`τ = ρ`) `ℚ(√−3)`'s photon target.
+The two corner states carry two routes to the Riemann hypothesis.
+* The square state, the ℚ(i) route (§5): at the cuboctahedron the colour rectangle is the square lattice, whose regularised
+  theta is the D = 2 spectrum at 2u (`colourSpectrum_cub`). So if the square state's spectrum has its zeros in
+  0 < Re s < 2 on Re s = 1, the Riemann hypothesis holds (`riemannHypothesis_of_cuboct_lines`, through
+  `RH.DLadder.Low.grh_strip_of_d2_lines`); this condition is equivalent to the Riemann hypothesis together with that for
+  L(s, χ₋₄) (`cuboct_lines_iff`).
+* The triangle state, the ℚ(√−3) route (§0, §6): the triangles' lattice is the Eisenstein integers, and the number of its
+  points of norm n is 6 times the divisor sum of χ₋₃ (`Hex.r_eq`). So the triangle state's spectrum is 6·L(η₀) with
+  L(η₀) = ζ · L(·, χ₋₃) (`triSpectrum_eq`). It continues to Re s > 1/2 without zeros exactly when L(η₀) has no zeros there
+  (`triangle_state_iff`), and then the Riemann hypothesis holds (`riemannHypothesis_of_triangle_state`, through
+  `RH.EisChain.riemannHypothesis_of_Leta0_ne_zero`).
 -/
 
 /-! ## 0. The hexagonal count (`RH.JitterbugStates.Hex`)
 
-`ℤ[ω]` as pairs `a + bω` with `ω² = −1 − ω`, its norm `a² − ab + b²` (the jitterbug's), a Euclidean domain by rounded
-division; then `r_eq`: `#{a + bω : a² − ab + b² = n} = 6 ∑_{d ∣ n} χ₋₃(d)` for `n ≥ 1`, by the route of the record's
-two-square count (`RH.DLadder.Low.r_eq`): `3` ramified, `p ≡ 2 (mod 3)` inert, `p ≡ 1 (mod 3)` split, coprime
-multiplicativity. -/
+The Eisenstein integers a + bω, with ω² = −1 − ω and norm a² − ab + b², form a Euclidean domain by rounded division. The
+number of them of norm n is 6 times the divisor sum of χ₋₃ (`r_eq`): 3 is ramified, primes p ≡ 2 (mod 3) are inert,
+primes p ≡ 1 (mod 3) split, and the count is multiplicative on coprime norms. The argument follows the two-square count
+`RH.DLadder.Low.r_eq`.
+-/
 
 namespace RH.JitterbugStates.Hex
 
-/-- `a + bω` with `ω² = −1 − ω`. -/
+/-- A number a + bω of the Eisenstein integers, stored as the pair of integers (a, b), with ω² = −1 − ω. Part of the
+hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 @[ext] structure EZ where
   re : ℤ
   im : ℤ
@@ -58,23 +55,52 @@ deriving DecidableEq
 
 namespace EZ
 
+/-- Zero is 0 + 0ω. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 instance : Zero EZ := ⟨⟨0, 0⟩⟩
+/-- One is 1 + 0ω. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 instance : One EZ := ⟨⟨1, 0⟩⟩
+/-- Addition adds the two coordinates. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 instance : Add EZ := ⟨fun z w => ⟨z.re + w.re, z.im + w.im⟩⟩
+/-- Negation negates both coordinates. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 instance : Neg EZ := ⟨fun z => ⟨-z.re, -z.im⟩⟩
+/-- Multiplication: (a + bω)(c + dω) = (ac − bd) + (ad + bc − bd)ω, from ω² = −1 − ω. Part of the hexagonal count, on
+the ℚ(√−3) route (the triangle state's door). -/
 instance : Mul EZ := ⟨fun z w => ⟨z.re * w.re - z.im * w.im, z.re * w.im + z.im * w.re - z.im * w.im⟩⟩
 
+/-- The first coordinate of zero is 0. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 @[simp] lemma zero_re : (0 : EZ).re = 0 := rfl
+/-- The second coordinate of zero is 0. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 @[simp] lemma zero_im : (0 : EZ).im = 0 := rfl
+/-- The first coordinate of one is 1. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 @[simp] lemma one_re : (1 : EZ).re = 1 := rfl
+/-- The second coordinate of one is 0. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 @[simp] lemma one_im : (1 : EZ).im = 0 := rfl
+/-- The first coordinate of a sum is the sum of the first coordinates. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 @[simp] lemma add_re (z w : EZ) : (z + w).re = z.re + w.re := rfl
+/-- The second coordinate of a sum is the sum of the second coordinates. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 @[simp] lemma add_im (z w : EZ) : (z + w).im = z.im + w.im := rfl
+/-- The first coordinate of −z is minus that of z. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma neg_re (z : EZ) : (-z).re = -z.re := rfl
+/-- The second coordinate of −z is minus that of z. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma neg_im (z : EZ) : (-z).im = -z.im := rfl
+/-- The first coordinate of a product: ac − bd. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 @[simp] lemma mul_re (z w : EZ) : (z * w).re = z.re * w.re - z.im * w.im := rfl
+/-- The second coordinate of a product: ad + bc − bd. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma mul_im (z w : EZ) : (z * w).im = z.re * w.im + z.im * w.re - z.im * w.im := rfl
 
+/-- The Eisenstein integers form a commutative group under addition. Part of the hexagonal count, on the ℚ(√−3) route
+(the triangle state's door). -/
 instance addCommGroup : AddCommGroup EZ := by
   refine
   { sub := fun a b => a + -b
@@ -89,9 +115,15 @@ instance addCommGroup : AddCommGroup EZ := by
   ext <;>
   simp [add_comm, add_left_comm]
 
+/-- The first coordinate of a difference is the difference of the first coordinates. Part of the hexagonal count, on
+the ℚ(√−3) route (the triangle state's door). -/
 @[simp] lemma sub_re (z w : EZ) : (z - w).re = z.re - w.re := rfl
+/-- The second coordinate of a difference is the difference of the second coordinates. Part of the hexagonal count, on
+the ℚ(√−3) route (the triangle state's door). -/
 @[simp] lemma sub_im (z w : EZ) : (z - w).im = z.im - w.im := rfl
 
+/-- A whole number n sits in the Eisenstein integers as n + 0ω. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 instance addGroupWithOne : AddGroupWithOne EZ :=
   { EZ.addCommGroup with
     natCast := fun n => ⟨n, 0⟩
@@ -101,6 +133,8 @@ instance addGroupWithOne : AddGroupWithOne EZ :=
     intCast_ofNat := fun n => by ext <;> rfl
     intCast_negSucc := fun n => by ext <;> rfl }
 
+/-- The Eisenstein integers form a commutative ring. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 instance commRing : CommRing EZ := by
   refine
   { EZ.addGroupWithOne with
@@ -119,43 +153,79 @@ instance commRing : CommRing EZ := by
   simp <;>
   ring
 
+/-- The first coordinate of a whole number n is n. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma natCast_re (n : ℕ) : (n : EZ).re = n := rfl
+/-- The second coordinate of a whole number is 0. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma natCast_im (n : ℕ) : (n : EZ).im = 0 := rfl
+/-- The first coordinate of an integer n is n. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 @[simp] lemma intCast_re (n : ℤ) : (n : EZ).re = n := rfl
+/-- The second coordinate of an integer is 0. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 @[simp] lemma intCast_im (n : ℤ) : (n : EZ).im = 0 := rfl
 
-/-- The conjugate `a + bω̄ = (a − b) − bω`. -/
+/-- The conjugate of a + bω, which replaces ω by its conjugate ω² = −1 − ω: the number (a − b) − bω. Part of the
+hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 def cj (z : EZ) : EZ := ⟨z.re - z.im, -z.im⟩
 
+/-- The first coordinate of the conjugate is a − b. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma cj_re (z : EZ) : (cj z).re = z.re - z.im := rfl
+/-- The second coordinate of the conjugate is −b. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 @[simp] lemma cj_im (z : EZ) : (cj z).im = -z.im := rfl
 
+/-- The conjugate of a product is the product of the conjugates. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma cj_mul (z w : EZ) : cj (z * w) = cj z * cj w := by ext <;> simp <;> ring
+/-- Conjugating twice gives the number back. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma cj_cj (z : EZ) : cj (cj z) = z := by ext <;> simp
+/-- A whole number is its own conjugate. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 lemma cj_natCast (n : ℕ) : cj (n : EZ) = n := by ext <;> simp
 
-/-- The norm `a² − ab + b²`. -/
+/-- The norm of a + bω: a² − ab + b², the jitterbug's norm. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 def norm (z : EZ) : ℤ := z.re ^ 2 - z.re * z.im + z.im ^ 2
 
+/-- The norm of the pair (a, b) is a² − ab + b². Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma norm_mk (a b : ℤ) : norm ⟨a, b⟩ = a ^ 2 - a * b + b ^ 2 := rfl
 
+/-- A number times its conjugate is its norm. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma mul_cj (z : EZ) : z * cj z = (norm z : EZ) := by
   ext <;> simp only [mul_re, mul_im, cj_re, cj_im, intCast_re, intCast_im, norm] <;> ring
 
+/-- The norm of a product is the product of the norms. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma norm_mul (z w : EZ) : norm (z * w) = norm z * norm w := by simp [norm]; ring
 
+/-- A number and its conjugate have the same norm. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma norm_cj (z : EZ) : norm (cj z) = norm z := by simp [norm]; ring
 
+/-- The norm of a whole number n is n². Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 lemma norm_natCast (n : ℕ) : norm (n : EZ) = (n : ℤ) ^ 2 := by simp [norm]
 
+/-- The norm of an integer n is n². Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma norm_intCast (n : ℤ) : norm (n : EZ) = n ^ 2 := by simp [norm]
 
+/-- Four times the norm of a + bω is (2a − b)² + 3b², a sum of squares. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma four_norm (z : EZ) : 4 * norm z = (2 * z.re - z.im) ^ 2 + 3 * z.im ^ 2 := by simp [norm]; ring
 
+/-- The norm is never negative. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma norm_nonneg (z : EZ) : 0 ≤ norm z := by
   have := four_norm z
   nlinarith [sq_nonneg (2 * z.re - z.im), sq_nonneg z.im]
 
+/-- The norm is zero only for the number zero. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma norm_eq_zero {z : EZ} : norm z = 0 ↔ z = 0 := by
   constructor
   · intro h
@@ -166,8 +236,12 @@ lemma norm_eq_zero {z : EZ} : norm z = 0 ↔ z = 0 := by
     ext <;> simp [hre, him]
   · rintro rfl; rfl
 
+/-- Zero and one are different Eisenstein integers. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 instance : Nontrivial EZ := ⟨⟨0, 1, by decide⟩⟩
 
+/-- A product of two nonzero Eisenstein integers is nonzero, because norms multiply. Part of the hexagonal count, on
+the ℚ(√−3) route (the triangle state's door). -/
 instance : NoZeroDivisors EZ where
   eq_zero_or_eq_zero_of_mul_eq_zero {z w} h := by
     have := congrArg norm h
@@ -176,8 +250,12 @@ instance : NoZeroDivisors EZ where
     · exact Or.inl (norm_eq_zero.mp h)
     · exact Or.inr (norm_eq_zero.mp h)
 
+/-- The Eisenstein integers form an integral domain. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 instance : IsDomain EZ := NoZeroDivisors.to_isDomain EZ
 
+/-- For integers m and n, m divides n among the Eisenstein integers exactly when it does among the integers. Part of
+the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma intCast_dvd_intCast {m n : ℤ} : (m : EZ) ∣ (n : EZ) ↔ m ∣ n := by
   constructor
   · rintro ⟨c, hc⟩
@@ -190,6 +268,8 @@ lemma intCast_dvd_intCast {m n : ℤ} : (m : EZ) ∣ (n : EZ) ↔ m ∣ n := by
   · rintro ⟨c, rfl⟩
     exact ⟨(c : EZ), by ext <;> simp⟩
 
+/-- Multiplying by a nonzero number does not lower the norm. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma norm_le_norm_mul_left (a : EZ) {b : EZ} (hb : b ≠ 0) : norm a ≤ norm (a * b) := by
   rw [norm_mul]
   have h1 : 0 < norm b := lt_of_le_of_ne (norm_nonneg b) (fun h => hb (norm_eq_zero.mp h.symm))
@@ -197,9 +277,12 @@ lemma norm_le_norm_mul_left (a : EZ) {b : EZ} (hb : b ≠ 0) : norm a ≤ norm (
 
 /-! ### Division with rounding -/
 
-/-- Rounded division `round(A/n)` for `n > 0`. -/
+/-- Division of A by n rounded to the nearest integer, for n > 0. Part of the hexagonal count, on the ℚ(√−3) route
+(the triangle state's door). -/
 def rdiv (A n : ℤ) : ℤ := (2 * A + n) / (2 * n)
 
+/-- Rounded division misses by at most half: 2(A − n·round(A/n)) lies between −n and n. Part of the hexagonal count,
+on the ℚ(√−3) route (the triangle state's door). -/
 lemma rdiv_bound (A n : ℤ) (hn : 0 < n) : -n ≤ 2 * (A - n * rdiv A n) ∧ 2 * (A - n * rdiv A n) ≤ n := by
   have h2n : 0 < 2 * n := by positivity
   have hq := Int.mul_ediv_add_emod (2 * A + n) (2 * n)
@@ -208,15 +291,23 @@ lemma rdiv_bound (A n : ℤ) (hn : 0 < n) : -n ≤ 2 * (A - n * rdiv A n) ∧ 2 
   unfold rdiv
   constructor <;> nlinarith
 
-/-- The quotient: round `x · ȳ / N(y)` coordinatewise. -/
+/-- The Euclidean quotient of x by y: x times the conjugate of y, divided by the norm of y and rounded in each
+coordinate. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 def div (x y : EZ) : EZ := ⟨rdiv (x * cj y).re (norm y), rdiv (x * cj y).im (norm y)⟩
 
+/-- Division is the rounded quotient. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 instance : Div EZ := ⟨div⟩
 
+/-- The remainder is x minus y times the rounded quotient. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 instance : Mod EZ := ⟨fun x y => x - y * (x / y)⟩
 
+/-- The remainder of x by y is x − y·(x / y). Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma mod_def (x y : EZ) : x % y = x - y * (x / y) := rfl
 
+/-- The remainder has smaller norm than the divisor (at most three quarters of it): the division step of the Euclidean
+algorithm. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma norm_mod_lt (x : EZ) {y : EZ} (hy : y ≠ 0) : norm (x % y) < norm y := by
   set n := norm y with hn
   have hn0 : 0 < n := lt_of_le_of_ne (norm_nonneg y) (fun h => hy (norm_eq_zero.mp h.symm))
@@ -248,10 +339,13 @@ lemma norm_mod_lt (x : EZ) {y : EZ} (hy : y ≠ 0) : norm (x % y) < norm y := by
   have h4 : 4 * (norm (x % y) * n) ≤ 3 * n ^ 2 := by rw [hnorm, e]; exact hab
   nlinarith [norm_nonneg (x % y)]
 
+/-- Dividing by zero gives zero. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma div_zero' (x : EZ) : x / 0 = 0 := by
   show div x 0 = 0
   ext <;> simp [div, rdiv, norm]
 
+/-- The Eisenstein integers form a Euclidean domain, so factorisation into primes is unique. Part of the hexagonal
+count, on the ℚ(√−3) route (the triangle state's door). -/
 instance : EuclideanDomain EZ :=
   { EZ.commRing, (inferInstance : Nontrivial EZ) with
     quotient := (· / ·)
@@ -271,6 +365,8 @@ instance : EuclideanDomain EZ :=
       show ¬ (norm (a * b)).natAbs < (norm a).natAbs
       omega }
 
+/-- A number is a unit (has an inverse) exactly when its norm is 1. Part of the hexagonal count, on the ℚ(√−3) route
+(the triangle state's door). -/
 lemma isUnit_iff_norm_eq_one {z : EZ} : IsUnit z ↔ norm z = 1 := by
   constructor
   · rintro ⟨u, rfl⟩
@@ -289,13 +385,18 @@ end EZ
 
 open EZ
 
-/-- Additivity of the conjugate. -/
+/-- The conjugate of a sum is the sum of the conjugates. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma cj_add (z w : EZ) : cj (z + w) = cj z + cj w := by ext <;> simp <;> ring
 
+/-- If x divides y then the norm of x divides the norm of y. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma norm_dvd_norm {x y : EZ} (h : x ∣ y) : norm x ∣ norm y := by
   obtain ⟨c, rfl⟩ := h
   exact ⟨norm c, norm_mul _ _⟩
 
+/-- a divides the conjugate of z exactly when the conjugate of a divides z. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma cj_dvd_iff {a z : EZ} : a ∣ cj z ↔ cj a ∣ z := by
   constructor
   · rintro ⟨w, h⟩
@@ -303,17 +404,22 @@ lemma cj_dvd_iff {a z : EZ} : a ∣ cj z ↔ cj a ∣ z := by
   · rintro ⟨w, h⟩
     exact ⟨cj w, by rw [h, cj_mul, cj_cj]⟩
 
+/-- A prime that divides the norm of z divides z or the conjugate of z. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma dvd_or_cj_dvd {a z : EZ} (ha : Prime a) (h : a ∣ ((norm z : ℤ) : EZ)) : a ∣ z ∨ cj a ∣ z := by
   rw [← mul_cj] at h
   rcases ha.dvd_or_dvd h with h | h
   · exact Or.inl h
   · exact Or.inr (cj_dvd_iff.mp h)
 
-/-- The elements of norm `k` (a finite box of lattice points). -/
+/-- The Eisenstein integers of norm k, as a finite set. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 noncomputable def S (k : ℕ) : Finset EZ :=
   ((Finset.Icc (-(2 * k : ℤ)) (2 * k) ×ˢ Finset.Icc (-(2 * k : ℤ)) (2 * k)).filter
     (fun p : ℤ × ℤ => p.1 ^ 2 - p.1 * p.2 + p.2 ^ 2 = (k : ℤ))).image (fun p => (⟨p.1, p.2⟩ : EZ))
 
+/-- A number is in the set of norm k exactly when its norm is k. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma mem_S {k : ℕ} {z : EZ} : z ∈ S k ↔ norm z = k := by
   unfold S
   simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_product, Finset.mem_Icc]
@@ -326,12 +432,16 @@ lemma mem_S {k : ℕ} {z : EZ} : z ∈ S k ↔ norm z = k := by
     refine ⟨(z.re, z.im), ⟨⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩, h'⟩, rfl⟩ <;>
       nlinarith [sq_nonneg (2 * z.re - z.im), sq_nonneg (2 * z.im - z.re)]
 
-/-- `r k = #{z ∈ ℤ[ω] : N z = k} = #{(a, b) ∈ ℤ² : a² − ab + b² = k}`. -/
+/-- The number of Eisenstein integers of norm k, which is the number of integer pairs (a, b) with a² − ab + b² = k.
+Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 noncomputable def r (k : ℕ) : ℕ := (S k).card
 
-/-- The six units `±1, ±ω, ±ω²` (`ω² = −1 − ω`). -/
+/-- The six units ±1, ±ω, ±ω² (ω² = −1 − ω). Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 def U6 : Finset EZ := {⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 1⟩, ⟨-1, -1⟩}
 
+/-- The numbers of norm 1 are exactly the six units. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma S_one : S 1 = U6 := by
   ext z
   rw [mem_S]
@@ -349,9 +459,12 @@ lemma S_one : S 1 = U6 := by
     interval_cases a <;> interval_cases b <;> simp_all [EZ.ext_iff]
   · rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> rfl
 
+/-- There are six numbers of norm 1. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma r_one : r 1 = 6 := by
   unfold r; rw [S_one]; rfl
 
+/-- If every number of norm dk is divisible by a fixed number of norm d, there are as many numbers of norm dk as of
+norm k. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma card_S_of_dvd {c : EZ} {d k : ℕ} (hc : norm c = d) (hd : 0 < d)
     (h : ∀ z ∈ S (d * k), c ∣ z) : r (d * k) = r k := by
   have hc0 : c ≠ 0 := by
@@ -373,9 +486,12 @@ lemma card_S_of_dvd {c : EZ} {d k : ℕ} (hc : norm c = d) (hd : 0 < d)
   rw [e]
   exact Finset.card_image_of_injective _ (mul_right_injective₀ hc0)
 
+/-- Modulo 3, if x² − xy + y² is 0 then x + y is 0 (checked over all nine pairs). Part of the hexagonal count, on the
+ℚ(√−3) route (the triangle state's door). -/
 lemma zmod3_sum : ∀ x y : ZMod 3, x ^ 2 - x * y + y ^ 2 = 0 → x + y = 0 := by decide
 
-/-- `r(3k) = r(k)`: every element of norm `3k` is divisible by `1 − ω` (norm 3). -/
+/-- There are as many numbers of norm 3k as of norm k: each is divisible by 1 − ω, of norm 3 (3 is ramified). Part of
+the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma r_three_mul (k : ℕ) : r (3 * k) = r k := by
   refine card_S_of_dvd (c := ⟨1, -1⟩) (d := 3) rfl (by norm_num) ?_
   intro z hz
@@ -394,20 +510,28 @@ lemma r_three_mul (k : ℕ) : r (3 * k) = r k := by
   · simp
   · simp; linarith
 
+/-- There are six numbers of each norm 3^e. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma r_three_pow (e : ℕ) : r (3 ^ e) = 6 := by
   induction e with
   | zero => simpa using r_one
   | succ e ih => rw [pow_succ, mul_comm, r_three_mul, ih]
 
+/-- A nonzero whole number stays nonzero among the Eisenstein integers. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma natCast_ne_zero {p : ℕ} (hp : p ≠ 0) : (p : EZ) ≠ 0 := fun h => hp (by
   have := congrArg EZ.re h
   simpa using this)
 
+/-- A product p·x with p ≥ 2 and x ≥ 0 is never 1. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma aux_one {p x : ℤ} (hp : 2 ≤ p) (hx : 0 ≤ x) (h : p * x = 1) : False := by
   rcases hx.eq_or_lt with h0 | h0
   · rw [← h0] at h; simp at h
   · nlinarith
 
+/-- A prime number is not a unit among the Eisenstein integers. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma not_isUnit_natCast {p : ℕ} (hp : p.Prime) : ¬ IsUnit (p : EZ) := by
   rw [isUnit_iff_norm_eq_one, norm_natCast]
   have := hp.two_le
@@ -415,7 +539,8 @@ lemma not_isUnit_natCast {p : ℕ} (hp : p.Prime) : ¬ IsUnit (p : EZ) := by
   have h2 : (2 : ℤ) ≤ p := by exact_mod_cast this
   nlinarith
 
-/-- A norm dividing `p²` is `1`, `p` or `p²`. -/
+/-- A norm that divides p² (p prime) is 1, p or p². Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma norm_dvd_sq {p : ℕ} (hp : p.Prime) {a : EZ} (h : norm a ∣ (p : ℤ) ^ 2) :
     norm a = 1 ∨ norm a = p ∨ norm a = (p : ℤ) ^ 2 := by
   have hpI : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
@@ -427,6 +552,8 @@ lemma norm_dvd_sq {p : ℕ} (hp : p.Prime) {a : EZ} (h : norm a ∣ (p : ℤ) ^ 
     have : (0 : ℤ) < (p : ℤ) ^ i := by have := hp.pos; positivity
     linarith
 
+/-- A number whose norm is a prime number is a prime Eisenstein integer. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma prime_of_norm {p : ℕ} (hp : p.Prime) {x : EZ} (hx : norm x = p) : Prime x := by
   refine Irreducible.prime ⟨?_, ?_⟩
   · rw [isUnit_iff_norm_eq_one, hx]
@@ -447,8 +574,12 @@ lemma prime_of_norm {p : ℕ} (hp : p.Prime) {x : EZ} (hx : norm x = p) : Prime 
 
 /-! ### `p ≡ 2 mod 3`: inert -/
 
+/-- Modulo 3, x² − xy + y² is never 2 (checked over all nine pairs). Part of the hexagonal count, on the ℚ(√−3) route
+(the triangle state's door). -/
 lemma zmod3_ne_two : ∀ x y : ZMod 3, x ^ 2 - x * y + y ^ 2 ≠ 2 := by decide
 
+/-- No Eisenstein integer has norm p when p ≡ 2 (mod 3). Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma norm_ne_of_two {p : ℕ} (hp2 : p % 3 = 2) (z : EZ) : norm z ≠ p := by
   intro h
   have h0 : ((norm z : ℤ) : ZMod 3) = 2 := by
@@ -457,6 +588,8 @@ lemma norm_ne_of_two {p : ℕ} (hp2 : p % 3 = 2) (z : EZ) : norm z ≠ p := by
   push_cast at h0
   exact zmod3_ne_two _ _ h0
 
+/-- A prime p ≡ 2 (mod 3) stays prime among the Eisenstein integers (it is inert). Part of the hexagonal count, on the
+ℚ(√−3) route (the triangle state's door). -/
 lemma prime_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) : Prime (p : EZ) := by
   refine Irreducible.prime ⟨not_isUnit_natCast hp, ?_⟩
   intro a b hab
@@ -470,6 +603,8 @@ lemma prime_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) : Prime (p : EZ) := b
     have hp0 : (p : ℤ) ^ 2 ≠ 0 := by have := hp.pos; positivity
     exact mul_left_cancel₀ hp0 (by rw [hn, mul_one])
 
+/-- For p ≡ 2 (mod 3), every number of norm p·k is divisible by p. Part of the hexagonal count, on the ℚ(√−3) route
+(the triangle state's door). -/
 lemma dvd_two {p k : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) {z : EZ} (hz : z ∈ S (p * k)) :
     (p : EZ) ∣ z := by
   have hpr := prime_two hp hp2
@@ -479,6 +614,8 @@ lemma dvd_two {p k : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) {z : EZ} (hz : z ∈ 
   · exact h
   · simpa [cj_natCast] using h
 
+/-- For p ≡ 2 (mod 3), there are as many numbers of norm p²k as of norm k. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma r_sq_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) (k : ℕ) : r (p * p * k) = r k := by
   refine card_S_of_dvd (c := (p : EZ)) (d := p * p) ?_ (Nat.mul_pos hp.pos hp.pos) ?_
   · rw [norm_natCast]; push_cast; ring
@@ -486,6 +623,8 @@ lemma r_sq_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) (k : ℕ) : r (p * p *
     rw [mul_assoc] at hz
     exact dvd_two hp hp2 hz
 
+/-- For p ≡ 2 (mod 3), no number has norm p. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma r_prime_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) : r p = 0 := by
   unfold r
   rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
@@ -499,6 +638,8 @@ lemma r_prime_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) : r p = 0 := by
   have : (p : ℤ) * ((p : ℤ) * norm w) = p * 1 := by rw [mul_one]; linear_combination hn
   exact (aux_one h2 hw (mul_left_cancel₀ hp0 this)).elim
 
+/-- For p ≡ 2 (mod 3): six numbers of norm p^(2e), none of norm p^(2e+1). Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma r_pow_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) (e : ℕ) :
     r (p ^ (2 * e)) = 6 ∧ r (p ^ (2 * e + 1)) = 0 := by
   induction e with
@@ -511,6 +652,8 @@ lemma r_pow_two {p : ℕ} (hp : p.Prime) (hp2 : p % 3 = 2) (e : ℕ) :
 
 /-! ### `p ≡ 1 mod 3`: split -/
 
+/-- For a prime p ≡ 1 (mod 3) there is an integer a with p dividing a² + a + 1 (a cube root of unity mod p). Part of
+the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma exists_cube_root {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) :
     ∃ a : ℤ, (p : ℤ) ∣ a ^ 2 + a + 1 := by
   have h3 : 3 ∣ Fintype.card (ZMod p)ˣ := by
@@ -535,6 +678,8 @@ lemma exists_cube_root {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) :
   rw [ZMod.natCast_zmod_val]
   exact hxx
 
+/-- A prime p ≡ 1 (mod 3) is the norm of an Eisenstein integer (it splits). Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma exists_pi {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) : ∃ π : EZ, norm π = p := by
   obtain ⟨a, c, hc⟩ := exists_cube_root hp1
   have hp := hpf.out
@@ -577,13 +722,19 @@ variable {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) {π : EZ} (hπ : norm 
 
 omit hpf in
 include hπ in
+/-- The conjugate of a number of norm p also has norm p. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma cj_norm : norm (cj π) = p := by rw [norm_cj, hπ]
 
 omit hpf in
 include hπ in
+/-- A number of norm p times its conjugate is p. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma mul_cj_eq : π * cj π = (p : EZ) := by rw [mul_cj, hπ]; rfl
 
 include hp1 hπ in
+/-- For p ≡ 1 (mod 3), a number π of norm p is not divisible by its conjugate: the two primes over p differ. Part of
+the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma not_cj_dvd : ¬ cj π ∣ π := by
   intro h
   have hpI : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hpf.out
@@ -636,6 +787,8 @@ lemma not_cj_dvd : ¬ cj π ∣ π := by
   exact aux_one hp0 hnn (mul_left_cancel₀ hp00 hq)
 
 include hp1 hπ in
+/-- If the conjugate of π divides π·w then it divides w. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma dvd_of_cj_dvd_mul {w : EZ} (h : cj π ∣ π * w) : cj π ∣ w := by
   have hpr : Prime (cj π) := prime_of_norm hpf.out (cj_norm hπ)
   rcases hpr.dvd_or_dvd h with h | h
@@ -644,13 +797,19 @@ lemma dvd_of_cj_dvd_mul {w : EZ} (h : cj π ∣ π * w) : cj π ∣ w := by
 
 omit hpf in
 include hπ in
+/-- Multiplying by π multiplies the norm by p. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma norm_mul_eq (w : EZ) : norm (π * w) = p * norm w := by rw [norm_mul, hπ]
 
 omit hpf in
 include hπ in
+/-- Multiplying by the conjugate of π multiplies the norm by p. Part of the hexagonal count, on the ℚ(√−3) route (the
+triangle state's door). -/
 lemma norm_cj_mul_eq (w : EZ) : norm (cj π * w) = p * norm w := by rw [norm_mul, cj_norm hπ]
 
 include hπ in
+/-- Each number of norm p·k is π or its conjugate times a number of norm k. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma S_pk (k : ℕ) :
     S (p * k) = (S k).image (fun w => π * w) ∪ (S k).image (fun w => cj π * w) := by
   have hpr : Prime π := prime_of_norm hpf.out hπ
@@ -674,6 +833,8 @@ lemma S_pk (k : ℕ) :
     · rw [norm_cj_mul_eq hπ, hw]; push_cast; rfl
 
 include hp1 hπ in
+/-- The numbers of norm p·(p·k) reached both ways are p times the numbers of norm k. Part of the hexagonal count, on
+the ℚ(√−3) route (the triangle state's door). -/
 lemma inter_pk (k : ℕ) :
     (S (p * k)).image (fun w => π * w) ∩ (S (p * k)).image (fun w => cj π * w) =
       (S k).image (fun y => (p : EZ) * y) := by
@@ -695,6 +856,8 @@ lemma inter_pk (k : ℕ) :
     · rw [← mul_assoc, mul_comm (cj π), mul_cj_eq hπ]
 
 include hp1 hπ in
+/-- No number of norm p is both π times a unit and its conjugate times a unit. Part of the hexagonal count, on the
+ℚ(√−3) route (the triangle state's door). -/
 lemma inter_one_empty :
     (S 1).image (fun w => π * w) ∩ (S 1).image (fun w => cj π * w) = ∅ := by
   rw [Finset.eq_empty_iff_forall_notMem]
@@ -709,6 +872,8 @@ lemma inter_one_empty :
 
 end PrimeOne
 
+/-- For p ≡ 1 (mod 3): r(p²k) + r(k) = 2·r(pk). Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma r_rec_one {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) (k : ℕ) :
     r (p * (p * k)) + r k = 2 * r (p * k) := by
   obtain ⟨π, hπ⟩ := exists_pi hp1
@@ -724,6 +889,8 @@ lemma r_rec_one {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) (k : ℕ) :
   unfold r
   omega
 
+/-- For p ≡ 1 (mod 3), twelve numbers have norm p. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma r_prime_one {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) : r p = 12 := by
   obtain ⟨π, hπ⟩ := exists_pi hp1
   have hπ0 : π ≠ 0 := by rintro rfl; rw [show EZ.norm (0 : EZ) = 0 from rfl] at hπ; have := hpf.out.pos; omega
@@ -738,6 +905,8 @@ lemma r_prime_one {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) : r p = 12 :=
   have : r (p * 1) = 12 := by unfold r at h6 ⊢; simp at h ⊢; omega
   simpa using this
 
+/-- For p ≡ 1 (mod 3), 6(e + 1) numbers have norm p^e. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma r_pow_one {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) (e : ℕ) :
     r (p ^ e) = 6 * (e + 1) ∧ r (p ^ (e + 1)) = 6 * (e + 2) := by
   induction e with
@@ -752,9 +921,12 @@ lemma r_pow_one {p : ℕ} [hpf : Fact p.Prime] (hp1 : p % 3 = 1) (e : ℕ) :
 
 /-! ### Multiplicativity -/
 
+/-- A unit times its conjugate is 1. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma mul_cj_one {c : EZ} (hc : c ∈ S 1) : c * cj c = 1 := by
   rw [mul_cj, mem_S.mp hc]; rfl
 
+/-- For coprime m and n, a number of norm mn is a product of a number of norm m and a number of norm n. Part of the
+hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma exists_factor {m n : ℕ} (hm : 0 < m) (hmn : Nat.Coprime m n) {z : EZ} (hz : z ∈ S (m * n)) :
     ∃ a ∈ S m, ∃ b ∈ S n, a * b = z := by
   set g := EuclideanDomain.gcd z (m : EZ) with hg
@@ -794,6 +966,8 @@ lemma exists_factor {m n : ℕ} (hm : 0 < m) (hmn : Nat.Coprime m n) {z : EZ} (h
   have := mul_left_cancel₀ hm0 (show (m : ℤ) * norm w = m * n by linarith)
   exact_mod_cast this
 
+/-- For coprime m and n, two such factorisations differ by a unit. Part of the hexagonal count, on the ℚ(√−3) route
+(the triangle state's door). -/
 lemma fiber_unique {m n : ℕ} (hm : 0 < m) (hmn : Nat.Coprime m n) {a b a' b' : EZ}
     (ha : a ∈ S m) (hb' : b' ∈ S n) (ha' : a' ∈ S m)
     (h : a * b = a' * b') : ∃ c ∈ S 1, a' = a * c ∧ b = c * b' := by
@@ -822,6 +996,8 @@ lemma fiber_unique {m n : ℕ} (hm : 0 < m) (hmn : Nat.Coprime m n) {a b a' b' :
   · apply mul_left_cancel₀ ha0
     rw [h]; ring
 
+/-- For coprime m and n, r(m)·r(n) = 6·r(mn). Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's
+door). -/
 lemma r_mul {m n : ℕ} (hm : 0 < m) (hmn : Nat.Coprime m n) : r m * r n = 6 * r (m * n) := by
   have hfib : ∀ z ∈ S (m * n),
       ((S m ×ˢ S n).filter (fun x : EZ × EZ => x.1 * x.2 = z)).card = 6 := by
@@ -866,9 +1042,11 @@ section Assemble
 
 open ArithmeticFunction
 
-/-- `χ₋₃`, the record's `Thermo47.chi3`: `0, 1, −1` for `d ≡ 0, 1, 2 (mod 3)`. -/
+/-- The character χ₋₃: 0, 1 or −1 as d is 0, 1 or 2 modulo 3 (the same function as `Thermo47.chi3`). Part of the
+hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 def chi3 (d : ℕ) : ℤ := if d % 3 = 0 then 0 else if d % 3 = 1 then 1 else -1
 
+/-- χ₋₃ is multiplicative. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma chi3_mul (m n : ℕ) : chi3 (m * n) = chi3 m * chi3 n := by
   unfold chi3
   have hm : m % 3 = 0 ∨ m % 3 = 1 ∨ m % 3 = 2 := by omega
@@ -876,27 +1054,37 @@ lemma chi3_mul (m n : ℕ) : chi3 (m * n) = chi3 m * chi3 n := by
   rw [Nat.mul_mod]
   rcases hm with hm | hm | hm <;> rcases hn with hn | hn | hn <;> simp [hm, hn]
 
+/-- χ₋₃ of a power is the power of χ₋₃. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door).
+-/
 lemma chi3_pow (p j : ℕ) : chi3 (p ^ j) = chi3 p ^ j := by
   induction j with
   | zero => simp [chi3]
   | succ j ih => rw [pow_succ, chi3_mul, ih, pow_succ]
 
-/-- `χ₋₃` as an arithmetic function with values in `ℚ`. -/
+/-- χ₋₃ as an arithmetic function with rational values. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 def chi3A : ArithmeticFunction ℚ := ⟨fun n => (chi3 n : ℚ), by simp [chi3]⟩
 
+/-- The arithmetic function χ₋₃ takes the value χ₋₃(n). Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma chi3A_apply (n : ℕ) : chi3A n = (chi3 n : ℚ) := rfl
 
+/-- The arithmetic function χ₋₃ is multiplicative. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma chi3A_mult : chi3A.IsMultiplicative := by
   refine ⟨by simp [chi3A_apply, chi3], fun {m n} _ => ?_⟩
   simp [chi3A_apply, chi3_mul]
 
-/-- `r n / 6` as an arithmetic function. -/
+/-- r(n)/6 as an arithmetic function. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 noncomputable def g6 : ArithmeticFunction ℚ :=
   ⟨fun n => if n = 0 then 0 else (r n : ℚ) / 6, by simp⟩
 
+/-- The arithmetic function r/6 at n ≠ 0 is r(n)/6. Part of the hexagonal count, on the ℚ(√−3) route (the triangle
+state's door). -/
 lemma g6_apply {n : ℕ} (hn : n ≠ 0) : g6 n = (r n : ℚ) / 6 := by
   simp [g6, hn]
 
+/-- r/6 is multiplicative. Part of the hexagonal count, on the ℚ(√−3) route (the triangle state's door). -/
 lemma g6_mult : g6.IsMultiplicative := by
   refine ⟨by simp [g6_apply, r_one], fun {m n} hmn => ?_⟩
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -908,6 +1096,8 @@ lemma g6_mult : g6.IsMultiplicative := by
   have h : (r m : ℚ) * r n = 6 * r (m * n) := by exact_mod_cast this
   linarith
 
+/-- The alternating sum 1 − 1 + 1 − … over an even number of terms is 0. Part of the hexagonal count, on the ℚ(√−3)
+route (the triangle state's door). -/
 lemma sum_neg_one_pow (e : ℕ) : ∑ j ∈ Finset.range (2 * e), (-1 : ℚ) ^ j = 0 := by
   induction e with
   | zero => simp
@@ -915,6 +1105,8 @@ lemma sum_neg_one_pow (e : ℕ) : ∑ j ∈ Finset.range (2 * e), (-1 : ℚ) ^ j
     rw [show 2 * (e + 1) = 2 * e + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih]
     simp [pow_succ, pow_mul]
 
+/-- The divisor sum of χ₋₃ at a prime power p^e is 1 + χ₋₃(p) + … + χ₋₃(p)^e. Part of the hexagonal count, on the
+ℚ(√−3) route (the triangle state's door). -/
 lemma F_prime_pow (p e : ℕ) (hp : p.Prime) :
     ((↑(ArithmeticFunction.zeta) : ArithmeticFunction ℚ) * chi3A) (p ^ e) =
       ∑ j ∈ Finset.range (e + 1), (chi3 p : ℚ) ^ j := by
@@ -924,6 +1116,8 @@ lemma F_prime_pow (p e : ℕ) (hp : p.Prime) :
   push_cast
   rfl
 
+/-- r/6 is the divisor sum of χ₋₃: both are multiplicative and agree on prime powers. Part of the hexagonal count, on
+the ℚ(√−3) route (the triangle state's door). -/
 lemma g6_eq : g6 = (↑(ArithmeticFunction.zeta) : ArithmeticFunction ℚ) * chi3A := by
   rw [ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_prime_powers _ g6_mult _
     (isMultiplicative_zeta.natCast.mul chi3A_mult)]
@@ -955,7 +1149,9 @@ lemma g6_eq : g6 = (↑(ArithmeticFunction.zeta) : ArithmeticFunction ℚ) * chi
       · rw [(r_pow_two hp h2 e).2, Finset.sum_range_succ, Finset.sum_range_succ, sum_neg_one_pow]
         simp [pow_succ, pow_mul]
 
-/-- **The hexagonal count.** For `n ≥ 1`, `#{(a, b) ∈ ℤ² : a² − ab + b² = n} = 6 ∑_{d ∣ n} χ₋₃(d)`. -/
+/-- The hexagonal count: for n ≥ 1 the number of integer pairs (a, b) with a² − ab + b² = n is 6 times the sum of
+χ₋₃(d) over the divisors d of n. On the ℚ(√−3) route (the triangle state's door, the photon target L(η₀)). It makes
+the triangle state's spectrum six times L(η₀). -/
 theorem r_eq (n : ℕ) (hn : 0 < n) : (r n : ℤ) = 6 * ∑ d ∈ n.divisors, chi3 d := by
   have h := DFunLike.congr_fun g6_eq n
   rw [g6_apply hn.ne', coe_zeta_mul_apply] at h
@@ -975,39 +1171,42 @@ open scoped goldenRatio
 
 /-! ## 1. The motion -/
 
-/-- `ω = e^{2πi/3} = −1/2 + i√3/2`. -/
+/-- The complex number ω = e^(2πi/3) = −1/2 + i√3/2. On the jitterbug-states route. -/
 noncomputable def ω : ℂ := ⟨-1 / 2, Real.sqrt 3 / 2⟩
 
-/-- The point `x + yω` of the plane of `ℤ[ω]`. -/
+/-- The complex number x + yω. On the jitterbug-states route. -/
 noncomputable def eis (x y : ℝ) : ℂ := (x : ℂ) + (y : ℂ) * ω
 
-/-- The jitterbug's norm `x² − xy + y²`, the record's `Thermo47.enorm` read over `ℝ`. -/
+/-- The jitterbug's norm x² − xy + y², the norm of x + yω (the same form as `Thermo47.enorm`, over the reals). On the
+jitterbug-states route. -/
 def jnorm (x y : ℝ) : ℝ := x ^ 2 - x * y + y ^ 2
 
+/-- (√3)² = 3. On the jitterbug-states route. -/
 lemma sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
 
+/-- t² − t + 1 is positive for every real t. On the jitterbug-states route. -/
 lemma den_pos (t : ℝ) : 0 < t ^ 2 - t + 1 := by nlinarith [sq_nonneg (t - 1 / 2)]
 
-/-- `|x + yω|² = x² − xy + y²`: the jitterbug's curve `x² − xy + y² = 1` is the unit circle of `ℤ[ω]`. On the jitterbug
-route this puts the motion on the record's Eisenstein norm. -/
+/-- The squared length of x + yω is x² − xy + y², so the jitterbug's curve x² − xy + y² = 1 is the unit circle of the
+Eisenstein integers. On the jitterbug-states route. It puts the motion on the Eisenstein norm. -/
 theorem normSq_eis (x y : ℝ) : Complex.normSq (eis x y) = jnorm x y := by
   have h3 := sqrt3_sq
   simp only [eis, ω, Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
     Complex.ofReal_re, Complex.ofReal_im, jnorm]
   linear_combination (y ^ 2 / 4) * h3
 
-/-- Squared distance in `ℝ³`. -/
+/-- Squared distance between two points of space. On the jitterbug-states route. -/
 def d2 (p q : Fin 3 → ℝ) : ℝ := ∑ i, (p i - q i) ^ 2
 
-/-- Corner on the `x`-free axis pair of the triangle with signs `e₁, e₂, e₃`: `(0, e₂x, e₃y)`. -/
+/-- The corner (0, e₂x, e₃y) of the triangle with signs e₁, e₂, e₃. On the jitterbug-states route. -/
 def cornerA (x y e₂ e₃ : ℝ) : Fin 3 → ℝ := ![0, e₂ * x, e₃ * y]
-/-- `(e₁y, 0, e₃x)`. -/
+/-- The corner (e₁y, 0, e₃x) of that triangle. On the jitterbug-states route. -/
 def cornerB (x y e₁ e₃ : ℝ) : Fin 3 → ℝ := ![e₁ * y, 0, e₃ * x]
-/-- `(e₁x, e₂y, 0)`. -/
+/-- The corner (e₁x, e₂y, 0) of that triangle. On the jitterbug-states route. -/
 def cornerC (x y e₁ e₂ : ℝ) : Fin 3 → ℝ := ![e₁ * x, e₂ * y, 0]
 
-/-- Each of the 8 triangles `(0, e₂x, e₃y), (e₁y, 0, e₃x), (e₁x, e₂y, 0)` (`eᵢ = ±1`) has all three sides of square length
-`2(x² − xy + y²)`: on the curve every triangle is rigid. On the jitterbug route this is why the motion is one parameter. -/
+/-- Each of the eight jitterbug triangles has all three sides of squared length 2(x² − xy + y²), so on the curve every
+triangle keeps its shape. On the jitterbug-states route. It is why the motion has one parameter. -/
 theorem triangle_rigid (x y e₁ e₂ e₃ : ℝ) (h₁ : e₁ ^ 2 = 1) (h₂ : e₂ ^ 2 = 1) (h₃ : e₃ ^ 2 = 1) :
     d2 (cornerA x y e₂ e₃) (cornerB x y e₁ e₃) = 2 * jnorm x y ∧
       d2 (cornerB x y e₁ e₃) (cornerC x y e₁ e₂) = 2 * jnorm x y ∧
@@ -1019,21 +1218,23 @@ theorem triangle_rigid (x y e₁ e₂ e₃ : ℝ) (h₁ : e₁ ^ 2 = 1) (h₂ : 
   · linear_combination (y - x) ^ 2 * h₁ + y ^ 2 * h₂ + x ^ 2 * h₃
   · linear_combination x ^ 2 * h₁ + (y - x) ^ 2 * h₂ + y ^ 2 * h₃
 
+/-- The real part of (1 + tω) times the conjugate of 1 + ω is (1 + t)/2. On the jitterbug-states route. -/
 lemma re_twist_cub (t : ℝ) : (eis 1 t * (starRingEnd ℂ) (eis 1 1)).re = (1 + t) / 2 := by
   have h3 := sqrt3_sq
   simp only [eis, ω, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, Complex.conj_re,
     Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_one, Complex.one_re, Complex.one_im]
   linear_combination (t / 4) * h3
 
+/-- The real part of (1 + tω) times the conjugate of 1 is (2 − t)/2. On the jitterbug-states route. -/
 lemma re_twist_oct (t : ℝ) : (eis 1 t * (starRingEnd ℂ) (eis 1 0)).re = (2 - t) / 2 := by
   simp only [eis, ω, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, Complex.conj_re,
     Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_one, Complex.one_re, Complex.one_im,
     Complex.ofReal_zero, Complex.zero_re, Complex.zero_im]
   ring
 
-/-- The face twist from the cuboctahedron: `cos²` of the angle of `1 + tω` from the unit `1 + ω` is
-`(1 + t)²/(4(t² − t + 1))`, the thesis's face-twist formula for the triangle `(1, t, 0), (t, 0, 1), (0, 1, t)`. On the
-jitterbug route: the twist is the rotation of `ℤ[ω]`'s unit circle. -/
+/-- The squared cosine of the angle between 1 + tω and the unit 1 + ω is (1 + t)²/(4(t² − t + 1)), the face-twist
+formula for the triangle (1, t, 0), (t, 0, 1), (0, 1, t) measured from the cuboctahedron. On the jitterbug-states
+route. It shows the twist is a rotation of the Eisenstein unit circle. -/
 theorem faceTwist_cub (t : ℝ) :
     (eis 1 t * (starRingEnd ℂ) (eis 1 1)).re ^ 2 / (Complex.normSq (eis 1 t) * Complex.normSq (eis 1 1)) =
       (1 + t) ^ 2 / (4 * (t ^ 2 - t + 1)) := by
@@ -1044,7 +1245,8 @@ theorem faceTwist_cub (t : ℝ) :
   field_simp
   ring
 
-/-- The face twist from the octahedron: the angle of `1 + tω` from the unit `1` has `cos² = (2 − t)²/(4(t² − t + 1))`. -/
+/-- The squared cosine of the angle between 1 + tω and the unit 1 is (2 − t)²/(4(t² − t + 1)), the face twist measured
+from the octahedron. On the jitterbug-states route. -/
 theorem faceTwist_oct (t : ℝ) :
     (eis 1 t * (starRingEnd ℂ) (eis 1 0)).re ^ 2 / (Complex.normSq (eis 1 t) * Complex.normSq (eis 1 0)) =
       (2 - t) ^ 2 / (4 * (t ^ 2 - t + 1)) := by
@@ -1056,11 +1258,13 @@ theorem faceTwist_oct (t : ℝ) :
   field_simp
   ring
 
+/-- 1/φ = φ − 1. On the jitterbug-states route. -/
 lemma inv_gold_eq : φ⁻¹ = φ - 1 := by
   rw [Real.inv_goldenRatio]
   linarith [Real.goldenRatio_add_goldenConj]
 
-/-- At the golden stage `t = φ` (the icosahedron) the twist from the cuboctahedron has `cos² = (7 + 3√5)/16`. -/
+/-- At the icosahedron, t = φ, the twist from the cuboctahedron has squared cosine (7 + 3√5)/16. On the
+jitterbug-states route. -/
 theorem faceTwist_golden : (1 + φ) ^ 2 / (4 * (φ ^ 2 - φ + 1)) = (7 + 3 * Real.sqrt 5) / 16 := by
   have h := Real.goldenRatio_sq
   have h2 : φ ^ 2 - φ + 1 = 2 := by rw [h]; ring
@@ -1069,7 +1273,7 @@ theorem faceTwist_golden : (1 + φ) ^ 2 / (4 * (φ ^ 2 - φ + 1)) = (7 + 3 * Rea
   rw [Real.goldenRatio]
   linear_combination (1 / 32) * h5
 
-/-- At the other golden stage `t = 1/φ` the twist from the octahedron has `cos² = 5/8`. -/
+/-- At t = 1/φ, the twist from the octahedron has squared cosine 5/8. On the jitterbug-states route. -/
 theorem faceTwist_golden_oct : (2 - φ⁻¹) ^ 2 / (4 * (φ⁻¹ ^ 2 - φ⁻¹ + 1)) = 5 / 8 := by
   have h := Real.goldenRatio_sq
   have hlt : φ < 2 := by
@@ -1085,26 +1289,27 @@ theorem faceTwist_golden_oct : (2 - φ⁻¹) ^ 2 / (4 * (φ⁻¹ ^ 2 - φ⁻¹ +
 
 /-! ## 2. The integer states -/
 
-/-- The integer stages of the motion are the record's Eisenstein units: `x² − xy + y² = 1` over `ℤ` exactly on
-`Thermo47.eunits`. On the jitterbug route: the resting states are the units. -/
+/-- The integer points of the jitterbug's curve are exactly the six Eisenstein units of `Thermo47.eunits`. On the
+jitterbug-states route. They are the motion's resting states. -/
 theorem int_states (z : ℤ × ℤ) : jnorm z.1 z.2 = 1 ↔ z ∈ Thermo47.eunits := by
   rw [Thermo47.eunits_mem, Thermo47.enorm, jnorm]
   constructor <;> intro h <;> exact_mod_cast h
 
-/-- The six units: `(1,1), (−1,−1)` (the cuboctahedron, `xy ≠ 0`) and `(1,0), (0,1), (−1,0), (0,−1)` (the octahedron). -/
+/-- The six units: (1, 1) and (−1, −1), where the stage is the cuboctahedron, and (1, 0), (0, 1), (−1, 0), (0, −1),
+where it is the octahedron. On the jitterbug-states route. -/
 theorem eunits_eq : Thermo47.eunits = {(1, 0), (1, 1), (0, 1), (-1, 0), (-1, -1), (0, -1)} := by decide
 
-/-- There are six integer states (the record's `Thermo47.eunits_card`). -/
+/-- There are six integer states. On the jitterbug-states route. -/
 theorem six_states : Thermo47.eunits.card = 6 := Thermo47.eunits_card
 
 /-! ## 3. Configurations, the mirror and the two ends -/
 
-/-- The 12 points `(0, ±x, ±y)` and their cyclic shifts. -/
+/-- The jitterbug's twelve points: (0, ±x, ±y) and their cyclic shifts. On the jitterbug-states route. -/
 def config (x y : ℝ) : Set (Fin 3 → ℝ) :=
   {v | ∃ a b : ℝ, (a = x ∨ a = -x) ∧ (b = y ∨ b = -y) ∧ (v = ![0, a, b] ∨ v = ![b, 0, a] ∨ v = ![a, b, 0])}
 
-/-- The mirror: exchanging `x` and `y` is the reflection swapping the second and third coordinates (a `{110}`
-reflection). On the jitterbug route: the mirror is the twist run backwards. -/
+/-- Exchanging x and y gives the mirror image of the twelve points under the reflection that swaps two coordinates. On
+the jitterbug-states route. The mirror is the twist run backwards. -/
 theorem config_mirror (x y : ℝ) (v : Fin 3 → ℝ) : v ∈ config y x ↔ ![v 0, v 2, v 1] ∈ config x y := by
   have key : ∀ p q r : ℝ, v = ![p, q, r] ↔ ![v 0, v 2, v 1] = ![p, r, q] := by
     intro p q r
@@ -1131,8 +1336,8 @@ theorem config_mirror (x y : ℝ) (v : Fin 3 → ℝ) : v ∈ config y x ↔ ![v
     · exact Or.inr (Or.inr ((key b a 0).2 hw))
     · exact Or.inr (Or.inl ((key a 0 b).2 hw))
 
-/-- The two ends of the motion are one state: the configuration at `(1, 0)` equals the one at `(0, 1)` (the
-octahedron). On the jitterbug route: the far ends of the action (`±∞`) meet. -/
+/-- The two ends of the motion are the same set of points, the octahedron: the stage (1, 0) and the stage (0, 1)
+coincide. On the jitterbug-states route. The ends of the action, at plus and minus infinity, meet in one state. -/
 theorem ends_meet : config 1 0 = config 0 1 := by
   ext v
   simp only [config, Set.mem_ofPred_eq, neg_zero, or_self]
@@ -1152,83 +1357,88 @@ theorem ends_meet : config 1 0 = config 0 1 := by
 
 /-! ## 4. Shape, action and area along the motion -/
 
-/-- The stage with shape `t`: `x = 1/√(t² − t + 1)`. -/
+/-- The first coordinate of the stage with shape t: x = 1/√(t² − t + 1). On the jitterbug-states route. -/
 noncomputable def stageX (t : ℝ) : ℝ := 1 / Real.sqrt (t ^ 2 - t + 1)
-/-- `y = t/√(t² − t + 1)`. -/
+/-- The second coordinate of the stage with shape t: y = t/√(t² − t + 1). On the jitterbug-states route. -/
 noncomputable def stageY (t : ℝ) : ℝ := t / Real.sqrt (t ^ 2 - t + 1)
 
-/-- Every stage is on the curve: `x² − xy + y² = 1`. -/
+/-- Names √(t² − t + 1), with its square and that it is nonzero. On the jitterbug-states route. -/
 lemma sqrtDen (t : ℝ) :
     ∃ s : ℝ, s = Real.sqrt (t ^ 2 - t + 1) ∧ s ^ 2 = t ^ 2 - t + 1 ∧ s ≠ 0 :=
   ⟨_, rfl, Real.sq_sqrt (den_pos t).le, (Real.sqrt_pos.2 (den_pos t)).ne'⟩
 
+/-- Every stage lies on the curve x² − xy + y² = 1. On the jitterbug-states route. -/
 theorem stage_on_curve (t : ℝ) : jnorm (stageX t) (stageY t) = 1 := by
   obtain ⟨s, hsd, hs, hne⟩ := sqrtDen t
   simp only [jnorm, stageX, stageY, ← hsd]
   field_simp
   linear_combination -hs
 
-/-- The shape of the stage's colour rectangle: `y/x = t`. -/
+/-- The shape of a stage's colour rectangle, its side ratio y/x, is t. On the jitterbug-states route. -/
 theorem stage_shape (t : ℝ) : stageY t / stageX t = t := by
   obtain ⟨s, hsd, -, hne⟩ := sqrtDen t
   simp only [stageX, stageY, ← hsd]
   field_simp
 
-/-- The action of the stage: the hyperbolic length `log t` of the colour rectangle's path from the square. -/
+/-- The action of the stage with shape t: log t, the hyperbolic length of the colour rectangle's path from the square.
+On the jitterbug-states route. -/
 noncomputable def action (t : ℝ) : ℝ := Real.log t
 
-/-- The mirror reverses the action. -/
+/-- The mirror t ↦ 1/t reverses the action. On the jitterbug-states route. -/
 theorem action_inv (t : ℝ) : action t⁻¹ = -action t := Real.log_inv t
 
-/-- The action vanishes at the cuboctahedron. -/
+/-- The action is zero at the cuboctahedron. On the jitterbug-states route. -/
 theorem action_one : action 1 = 0 := Real.log_one
 
-/-- One end of the motion: the action runs to `+∞` (UV). -/
+/-- At one end of the motion the action runs to plus infinity. On the jitterbug-states route. -/
 theorem action_atTop : Tendsto action atTop atTop := Real.tendsto_log_atTop
 
-/-- The other end: the action runs to `−∞` (IR). -/
+/-- At the other end the action runs to minus infinity. On the jitterbug-states route. -/
 theorem action_zero : Tendsto action (𝓝[>] 0) atBot :=
   Real.tendsto_log_nhdsNE_zero.mono_left (nhdsWithin_mono _ fun _ hx => (Set.mem_Ioi.1 hx).ne')
 
-/-- The area `2x · 2y` of the stage's colour rectangle. -/
+/-- The area 2x · 2y of a stage's colour rectangle. On the jitterbug-states route. -/
 noncomputable def area (t : ℝ) : ℝ := 4 * stageX t * stageY t
 
+/-- The colour rectangle's area is 4t/(t² − t + 1). On the jitterbug-states route. -/
 theorem area_eq (t : ℝ) : area t = 4 * t / (t ^ 2 - t + 1) := by
   obtain ⟨s, hsd, hs, hne⟩ := sqrtDen t
   simp only [area, stageX, stageY, ← hsd]
   rw [← hs]
   field_simp
 
-/-- The area is at most 4, its value at the cuboctahedron: the square is the most expanded state. -/
+/-- The area is at most 4. On the jitterbug-states route. The cuboctahedron is the most expanded state. -/
 theorem area_le (t : ℝ) : area t ≤ 4 := by
   rw [area_eq, div_le_iff₀ (den_pos t)]
   nlinarith [sq_nonneg (t - 1)]
 
+/-- At the cuboctahedron the area is 4. On the jitterbug-states route. -/
 theorem area_one : area 1 = 4 := by rw [area_eq]; norm_num
 
-/-- The mirror keeps the area. -/
+/-- The mirror t ↦ 1/t keeps the area. On the jitterbug-states route. -/
 theorem area_inv (t : ℝ) (ht : 0 < t) : area t⁻¹ = area t := by
   rw [area_eq, area_eq]
   have := den_pos t
   field_simp
   ring
 
-/-- At the icosahedron `t = φ` the area is `2φ`. -/
+/-- At the icosahedron, t = φ, the area is 2φ. On the jitterbug-states route. -/
 theorem area_golden : area φ = 2 * φ := by
   rw [area_eq, show φ ^ 2 - φ + 1 = 2 by rw [Real.goldenRatio_sq]; ring]
   ring
 
+/-- 4t/(t² − t + 1) is continuous. On the jitterbug-states route. -/
 lemma area_cont : Continuous fun t : ℝ => 4 * t / (t ^ 2 - t + 1) :=
   (continuous_const.mul continuous_id).div (by fun_prop) fun t => (den_pos t).ne'
 
-/-- The area collapses at the IR end. -/
+/-- The area shrinks to 0 at the end where t goes to 0. On the jitterbug-states route. -/
 theorem area_zero : Tendsto area (𝓝[>] 0) (𝓝 0) := by
   have h := area_cont.tendsto 0
   simp only [mul_zero, zero_div] at h
   rw [show area = fun t => 4 * t / (t ^ 2 - t + 1) from funext area_eq]
   exact h.mono_left nhdsWithin_le_nhds
 
-/-- The area collapses at the UV end. -/
+/-- The area shrinks to 0 at the end where t goes to infinity. On the jitterbug-states route. -/
 theorem area_atTop : Tendsto area atTop (𝓝 0) := by
   have h := (area_cont.tendsto 0).comp tendsto_inv_atTop_zero
   simp only [mul_zero, zero_div] at h
@@ -1237,8 +1447,8 @@ theorem area_atTop : Tendsto area atTop (𝓝 0) := by
   simp only [Function.comp]
   rw [← area_eq, area_inv t ht]
 
-/-- The branch point of the record's sheet swap `s(x, y) = (x, x − y)`: `(2/√3, 1/√3)` is on the curve, the two sheets
-meet there (`4 − 3x² = 0`) and `s` fixes it; its shape is `t = 1/2`. -/
+/-- The point (2/√3, 1/√3) is on the curve, the two sheets y = (x ± √(4 − 3x²))/2 meet there, and the sheet swap (x,
+y) ↦ (x, x − y) fixes it; its shape is t = 1/2. On the jitterbug-states route. -/
 theorem branch_point :
     jnorm (2 / Real.sqrt 3) (1 / Real.sqrt 3) = 1 ∧ 4 - 3 * (2 / Real.sqrt 3) ^ 2 = 0 ∧
       2 / Real.sqrt 3 - 1 / Real.sqrt 3 = 1 / Real.sqrt 3 := by
@@ -1248,22 +1458,29 @@ theorem branch_point :
   · simp only [jnorm]; field_simp; linarith
   · field_simp; linarith
 
-/-- Turok's modulus `j(X) = 256 (X − 3)³/(X − 4)` (the thesis's chapter 4) at the states: `0` and `9/2` (the square,
-`j = 1728`), `3` (the isotropic triangles, `j = 0`), `36` (the `1 : 2` rectangle, `j = 287496 = 66³`). -/
+/-- Turok's modulus j(X) = 256(X − 3)³/(X − 4) for his family of cosmologies. On the jitterbug-states route. It reads
+the states: on no door. -/
 noncomputable def turokJ (X : ℝ) : ℝ := 256 * (X - 3) ^ 3 / (X - 4)
 
+/-- Turok's modulus is 1728 at X = 0 and at X = 9/2, 0 at X = 3, and 287496 = 66³ at X = 36. On the jitterbug-states
+route. A reading of the states, on no door. -/
 theorem turokJ_values :
     turokJ 0 = 1728 ∧ turokJ (9 / 2) = 1728 ∧ turokJ 3 = 0 ∧ turokJ 36 = 287496 ∧ (287496 : ℝ) = 66 ^ 3 := by
   refine ⟨?_, ?_, ?_, ?_, by norm_num⟩ <;> norm_num [turokJ]
 
-/-- Hartnoll–Yang's scale factors in their eq. (3): `β₁ = e^T x/(√2 y)`, `β₂ = e^T (1 − x)/(√2 y)`,
-`β₃ = e^T (x(x − 1) + y²)/(√2 y)` at `τ = x + iy`. -/
+/-- Hartnoll and Yang's first scale factor e^T x/(√2 y) at τ = x + iy. On the jitterbug-states route. A reading of the
+states, on no door. -/
 noncomputable def beta1 (T x y : ℝ) : ℝ := Real.exp T * x / (Real.sqrt 2 * y)
+/-- Hartnoll and Yang's second scale factor e^T (1 − x)/(√2 y). On the jitterbug-states route. A reading of the
+states, on no door. -/
 noncomputable def beta2 (T x y : ℝ) : ℝ := Real.exp T * (1 - x) / (Real.sqrt 2 * y)
+/-- Hartnoll and Yang's third scale factor e^T (x(x − 1) + y²)/(√2 y). On the jitterbug-states route. A reading of the
+states, on no door. -/
 noncomputable def beta3 (T x y : ℝ) : ℝ := Real.exp T * (x * (x - 1) + y ^ 2) / (Real.sqrt 2 * y)
 
-/-- On the curvature wall `Re τ = 0`: `β₁ = 0` and `β₂/β₃ = 1/y²`. With `τ = it` the colour rectangle's shape, the
-rectangle's sides squared are Hartnoll–Yang's two nonzero scale factors' ratio. -/
+/-- On the wall Re τ = 0 the first scale factor is 0 and the second over the third is 1/y². On the jitterbug-states
+route. With τ = it read as a colour rectangle's shape, the ratio of its squared sides is the ratio of the two nonzero
+scale factors; a reading, on no door. -/
 theorem hartnoll_wall (T y : ℝ) (hy : 0 < y) : beta1 T 0 y = 0 ∧ beta2 T 0 y / beta3 T 0 y = 1 / y ^ 2 := by
   have he := Real.exp_pos T
   have h2 : Real.sqrt 2 ≠ 0 := by positivity
@@ -1272,20 +1489,21 @@ theorem hartnoll_wall (T y : ℝ) (hy : 0 < y) : beta1 T 0 y = 0 ∧ beta2 T 0 y
   field_simp
   ring
 
-/-! ## 5. The door: the cuboctahedron state carries the `D = 2` rung -/
+/-! ## 5. The square door (ℚ(i)): the cuboctahedron state carries the D = 2 rung -/
 
 open RH.DLadder.Low
 
-/-- The colour rectangle's form on its lattice `2xℤ × 2yℤ`: `(a, b) ↦ 4x²a² + 4y²b²`. -/
+/-- The quadratic form of a colour rectangle's lattice, spanned by its sides 2x and 2y: (a, b) ↦ 4x²a² + 4y²b². On the
+ℚ(i) route (the square state's door, the D = 2 rung). -/
 def rectForm (x y : ℝ) (v : Z2Nz) : ℝ := 4 * x ^ 2 * (v.1.1 : ℝ) ^ 2 + 4 * y ^ 2 * (v.1.2 : ℝ) ^ 2
 
-/-- The colour rectangle's regularised spectrum: `∑_{v ≠ 0} e^{−π u² Q(v)}` minus its pole `1/(4xy u²)` (`4xy` is the
-area). -/
+/-- The colour rectangle's regularised theta: the sum of e^(−π u² Q(v)) over the nonzero lattice points, minus its
+pole 1/(4xy u²) (4xy is the area). On the ℚ(i) route (the square state's door, the D = 2 rung). -/
 noncomputable def colourSpectrum (x y u : ℝ) : ℝ :=
   RH.E8Absorption.periodized (rectForm x y) u - (4 * x * y * u ^ 2)⁻¹
 
-/-- At the cuboctahedron (`x = y = 1`, the square `2ℤ × 2ℤ`) the colour spectrum is the record's `D = 2` spectrum at `2u`.
-On the jitterbug route: this is the state the `D = 2` door reads. -/
+/-- At the cuboctahedron, where the colour rectangle is the square 2ℤ × 2ℤ, the colour spectrum at u is the D = 2
+spectrum at 2u. On the ℚ(i) route (the square state's door, the D = 2 rung). -/
 theorem colourSpectrum_cub (u : ℝ) : colourSpectrum 1 1 u = P2reg (2 * u) := by
   unfold colourSpectrum P2reg periodizedReg RH.E8Absorption.periodized RH.E8Absorption.thetaP rectForm Q2 N2
   congr 1
@@ -1295,29 +1513,32 @@ theorem colourSpectrum_cub (u : ℝ) : colourSpectrum 1 1 u = P2reg (2 * u) := b
     ring
   · ring
 
-/-- Its Mellin transform is `2^{−s}` times the `D = 2` one. -/
+/-- The Mellin transform of the square state's spectrum is 2^(−s) times that of the D = 2 spectrum. On the ℚ(i) route
+(the square state's door, the D = 2 rung). -/
 theorem mellin_colourSpectrum_cub (s : ℂ) :
     mellin (fun u => ((colourSpectrum 1 1 u : ℝ) : ℂ)) s =
       ((2 : ℝ) : ℂ) ^ (-s) • mellin (fun u => ((P2reg u : ℝ) : ℂ)) s := by
   simp only [colourSpectrum_cub]
   exact mellin_comp_mul_left (fun u => ((P2reg u : ℝ) : ℂ)) s two_pos
 
-/-- The cuboctahedron state's lines give the `D = 2` lines. -/
+/-- If the square state's spectrum has its zeros in the strip 0 < Re s < 2 on the line Re s = 1, so does the D = 2
+spectrum. On the ℚ(i) route (the square state's door, the D = 2 rung). -/
 theorem d2_lines_of_cuboct_lines
     (h : ∀ s : ℂ, 0 < s.re → s.re < 2 → mellin (fun u => ((colourSpectrum 1 1 u : ℝ) : ℂ)) s = 0 → s.re = 1) :
     ∀ s : ℂ, 0 < s.re → s.re < 2 → mellin (fun u => ((P2reg u : ℝ) : ℂ)) s = 0 → s.re = 1 :=
   fun s h0 h1 hz => h s h0 h1 (by rw [mellin_colourSpectrum_cub, hz, smul_zero])
 
-/-- **The door.** If the cuboctahedron state's spectrum has every zero in `0 < Re s < 2` on `Re s = 1`, then RH. Through
-the sealed `RH.DLadder.Low.grh_strip_of_d2_lines` and `RH.DimensionCollapse.rh_of_strip`; its open input is the
-cuboctahedron state's lines. -/
+/-- The square door: if the square state's spectrum has every zero in 0 < Re s < 2 on Re s = 1, the Riemann hypothesis
+holds, through `RH.DLadder.Low.grh_strip_of_d2_lines` and `RH.DimensionCollapse.rh_of_strip`. On the ℚ(i) route (the
+square state's door, the D = 2 rung). Its open input is that line condition. -/
 theorem riemannHypothesis_of_cuboct_lines
     (h : ∀ s : ℂ, 0 < s.re → s.re < 2 → mellin (fun u => ((colourSpectrum 1 1 u : ℝ) : ℂ)) s = 0 → s.re = 1) :
     RiemannHypothesis := by
   have hz := (grh_strip_of_d2_lines (d2_lines_of_cuboct_lines h)).1
   exact RH.DimensionCollapse.rh_of_strip fun ρ hζ h0 h1 => hz ρ h0 h1 hζ
 
-/-- RH and GRH for `L(χ₋₄)` give the cuboctahedron state's lines (the sealed `d2_lines_of_rh`). -/
+/-- The Riemann hypothesis together with the Riemann hypothesis for L(s, χ₋₄) puts the square state's zeros on the
+line, through `RH.DLadder.Low.d2_lines_of_rh`. On the ℚ(i) route (the square state's door, the D = 2 rung). -/
 theorem cuboct_lines_of_rh (hRH : RiemannHypothesis)
     (hL : ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction chiC ρ = 0 → ρ.re = 1 / 2) :
     ∀ s : ℂ, 0 < s.re → s.re < 2 → mellin (fun u => ((colourSpectrum 1 1 u : ℝ) : ℂ)) s = 0 → s.re = 1 := by
@@ -1328,7 +1549,8 @@ theorem cuboct_lines_of_rh (hRH : RiemannHypothesis)
     exact Complex.exp_ne_zero _
   exact d2_lines_of_rh hRH hL h0 h1 ((smul_eq_zero.mp hz).resolve_left h2)
 
-/-- RH together with GRH for `L(χ₋₄)` is equivalent to the cuboctahedron state's lines. -/
+/-- The Riemann hypothesis together with the Riemann hypothesis for L(s, χ₋₄) is equivalent to the square state's
+zeros lying on the line. On the ℚ(i) route (the square state's door, the D = 2 rung). -/
 theorem cuboct_lines_iff :
     (RiemannHypothesis ∧
         ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction chiC ρ = 0 → ρ.re = 1 / 2) ↔
@@ -1336,9 +1558,10 @@ theorem cuboct_lines_iff :
   ⟨fun h => cuboct_lines_of_rh h.1 h.2,
     fun h => ⟨riemannHypothesis_of_cuboct_lines h, (grh_strip_of_d2_lines (d2_lines_of_cuboct_lines h)).2⟩⟩
 
-/-! ## 6. The ρ door: the triangles' lattice carries the photon target `L(η₀)` -/
+/-! ## 6. The triangle door (ℚ(√−3)): the triangles' lattice carries the photon target L(η₀) -/
 
-/-- The record's `χ₋₃` (`RH.PhotonSector.chiNeg3`) at `n` is `Hex.chi3 n`. -/
+/-- The character `RH.PhotonSector.chiNeg3` at a whole number n equals χ₋₃(n). On the ℚ(√−3) route (the triangle
+state's door, the photon target L(η₀)). -/
 lemma chiNeg3_natCast (n : ℕ) : RH.PhotonSector.chiNeg3 (n : ZMod 3) = (Hex.chi3 n : ℂ) := by
   have hmod : (n : ZMod 3) = ((n % 3 : ℕ) : ZMod 3) := (ZMod.natCast_mod n 3).symm
   have h2 : quadraticChar (ZMod 3) 2 = -1 := by decide
@@ -1348,12 +1571,13 @@ lemma chiNeg3_natCast (n : ℕ) : RH.PhotonSector.chiNeg3 (n : ZMod 3) = (Hex.ch
   have h : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
   rcases h with h | h | h <;> rw [h] <;> simp [h2]
 
-/-- The triangle state's spectrum: the shell counts `r(n) = #{a + bω : a² − ab + b² = n}` of the lattice of the
-jitterbug's norm (its equilateral triangles' lattice, `τ = ρ`) as a Dirichlet series `∑_{n ≥ 1} r(n) n^{−s}`. -/
+/-- The triangle state's spectrum: the sum over n ≥ 1 of r(n)/n^s, where r(n) counts the points of norm n of the
+lattice of the jitterbug's equilateral triangles (the Eisenstein integers). On the ℚ(√−3) route (the triangle state's
+door, the photon target L(η₀)). -/
 noncomputable def triSpectrum (s : ℂ) : ℂ := LSeries (fun n => (Hex.r n : ℂ)) s
 
-/-- For `Re s > 1` the triangle state's spectrum is `6 L(η₀) = 6 ζ(s) L(s, χ₋₃)`, by the hexagonal count `Hex.r_eq`.
-On the `ℚ(√−3)` route: the ρ state's spectrum is the record's photon target. -/
+/-- For Re s > 1 the triangle state's spectrum is 6·L(η₀) = 6·ζ(s)·L(s, χ₋₃), by the hexagonal count. On the ℚ(√−3)
+route (the triangle state's door, the photon target L(η₀)). The triangle state's spectrum is the photon target. -/
 theorem triSpectrum_eq {s : ℂ} (hs : 1 < s.re) : triSpectrum s = 6 * RH.PhotonSector.Leta0 s := by
   have hconv : ∀ {n : ℕ}, n ≠ 0 → (Hex.r n : ℂ) =
       ((6 : ℂ) • LSeries.convolution 1 (fun n : ℕ => RH.PhotonSector.chiNeg3 (n : ZMod 3))) n := by
@@ -1375,14 +1599,16 @@ theorem triSpectrum_eq {s : ℂ} (hs : 1 < s.re) : triSpectrum s = 6 * RH.Photon
   unfold RH.PhotonSector.Leta0
   ring
 
-/-- `L(η₀)` does not vanish at `s = 1` (Mathlib's `ζ(1) ≠ 0` and `L(1, χ₋₃) ≠ 0`). -/
+/-- L(η₀) is not zero at s = 1, because neither ζ(1) nor L(1, χ₋₃) is. On the ℚ(√−3) route (the triangle state's door,
+the photon target L(η₀)). -/
 lemma Leta0_one_ne_zero : RH.PhotonSector.Leta0 1 ≠ 0 := by
   unfold RH.PhotonSector.Leta0
   exact mul_ne_zero riemannZeta_one_ne_zero
     (DirichletCharacter.LFunction_apply_one_ne_zero RH.PhotonSector.chiNeg3_ne_one)
 
-/-- A continuation `F` of the triangle state's spectrum, differentiable on `Re s > 1/2` off `s = 1`, is `6 L(η₀)`
-there (the identity theorem on three convex half-strips). -/
+/-- If F agrees with the triangle state's spectrum on Re s > 1 and is differentiable on Re s > 1/2 away from s = 1,
+then F is 6·L(η₀) there (by the identity theorem on three convex half-strips). On the ℚ(√−3) route (the triangle
+state's door, the photon target L(η₀)). -/
 theorem triangle_continuation_eq (F : ℂ → ℂ)
     (hF : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → DifferentiableAt ℂ F s)
     (hFeq : ∀ s : ℂ, 1 < s.re → F s = triSpectrum s) :
@@ -1432,9 +1658,9 @@ theorem triangle_continuation_eq (F : ℂ → ℂ)
       exact h₃ ⟨hs, hlt⟩
     · exact h₁ ⟨hs, him⟩
 
-/-- **The ρ door, as an equivalence.** The triangle state's spectrum has a continuation to `Re s > 1/2` (off `s = 1`)
-with no zeros there exactly when `L(η₀) = ζ · L(·, χ₋₃)` has no zeros on `Re s > 1/2`. On the `ℚ(√−3)` route: the
-right side is the input of the sealed `RH.EisChain.riemannHypothesis_of_Leta0_ne_zero`. -/
+/-- The triangle state's spectrum continues to Re s > 1/2 (away from s = 1) with no zeros exactly when L(η₀) has no
+zeros on Re s > 1/2. On the ℚ(√−3) route (the triangle state's door, the photon target L(η₀)). The right side is the
+input of `RH.EisChain.riemannHypothesis_of_Leta0_ne_zero`. -/
 theorem triangle_state_iff :
     (∃ F : ℂ → ℂ, (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → DifferentiableAt ℂ F s) ∧
         (∀ s : ℂ, 1 < s.re → F s = triSpectrum s) ∧ (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → F s ≠ 0)) ↔
@@ -1452,9 +1678,10 @@ theorem triangle_state_iff :
       fun s hs => (triSpectrum_eq hs).symm,
       fun s hs _ => mul_ne_zero (by norm_num) (h s hs)⟩
 
-/-- **The ρ door.** If the triangle state's spectrum continues to `Re s > 1/2` (off `s = 1`) with no zeros there, RH.
-Through `triangle_state_iff` and the sealed `RH.EisChain.riemannHypothesis_of_Leta0_ne_zero` (the `ℚ(√−3)` route's
-close onto `RH.riemann_hypothesis_of_zeta_ne_zero`); its open input is that continuation's zero-freeness. -/
+/-- The triangle door: if the triangle state's spectrum continues to Re s > 1/2 (away from s = 1) with no zeros there,
+the Riemann hypothesis holds, through `triangle_state_iff` and `RH.EisChain.riemannHypothesis_of_Leta0_ne_zero`. On
+the ℚ(√−3) route (the triangle state's door, the photon target L(η₀)). Its open input is that zero-free continuation.
+-/
 theorem riemannHypothesis_of_triangle_state (F : ℂ → ℂ)
     (hF : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → DifferentiableAt ℂ F s)
     (hFeq : ∀ s : ℂ, 1 < s.re → F s = triSpectrum s)
