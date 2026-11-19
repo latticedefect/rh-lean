@@ -3191,6 +3191,7 @@ import Vendor.Whole.Nov15.GoldenDoor
 import Vendor.Whole.Nov15.KFarPairing
 import Vendor.Whole.Nov15.MultiplierCover
 import Vendor.Whole.Nov15.OneSidedFarDoor
+import Vendor.Whole.Nov15.OneSidedWire
 import Vendor.Whole.Nov15.PhotonFreeDoor
 import Vendor.Whole.Nov15.PieceTransform
 import Vendor.Whole.Nov15.PositivityDoor
