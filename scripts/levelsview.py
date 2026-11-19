@@ -215,8 +215,7 @@ def fold():
     joints back exactly with Newton steps between keyframes)."""
     F = json.load(open(P(*FOLD.split('/')), encoding='utf-8'))
     r = lambda fr, d: [[round(v, d) for v in tri] for tri in fr]
-    s2 = F['stage2']['frames']
-    s2 = s2[::2] + ([s2[-1]] if (len(s2) - 1) % 2 else [])
+    s2 = F['stage2']['frames']   # all keyframes: fewer made the motion kink between them
     return {'path': FOLD, 'signs': F['signs'],
             's1': {'free': F['stage1']['free'], 'frames': [r(fr, 6) for fr in F['stage1']['frames']], 'result': F['stage1']['result'],
                    'residual': F['stage1']['residual'], 'kept': len(F['stage1']['frames'])},

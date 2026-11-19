@@ -18,6 +18,7 @@ Hodge index on E × E, the code ladder, the jitterbug and the Kerr fold. What is
 | `scratch/jitterbug_fold.py`, `.out`, `.json` | quick test: the jitterbug past the octahedron with the 12 joints shut (pure Python, about 2 min) |
 | `scratch/ricci_levels.py`, `.out`, `.json` | quick test: the record's Ricci flow H = (3I − B)D built at all 58 Brandt levels (sage -python, under a second) |
 | `scratch/sheet_swap.py`, `.out` | quick test: the jitterbug's two sheets y± and the swap (x, y) ↦ (x, x − y) (sage -python with sympy) |
+| `scratch/fold_check.py`, `.out` | quick test: crossings, {111} planes and the jitterbug mode along twist 0 to 3 (sage -python, about 15 s) |
 
 The scratch runs are quick tests, not receipts. No Lean in this folder, so no door and no route (backlog: no route).
 
@@ -102,7 +103,7 @@ Two earlier attempts failed and were replaced:
 - Projecting that path onto the joint-shut set (smallest correction from the plain path) jumped branches at s ≈ 0.85: one step of
   1/800 moved a corner by 1.55.
 
-On the page, stage 1 keeps all 43 keyframes and stage 2 every other one (50), both to 6 decimals. Between keyframes the turn is
+On the page both stages keep all their keyframes (43 and 99), to 6 decimals. Stage 2 first kept every other one (50), which made the motion kink. Between keyframes the turn is
 slerped and the centre moved straight. Then up to 6 damped Gauss–Newton steps shut the joints; a step is kept only if it lowers the
 largest gap, because the eight-deep stack is a singular configuration where plain steps diverged. Measured in the browser over 400
 samples of twist 1 to 3:
@@ -239,3 +240,49 @@ to flat?")
   step takes the part of (target − current) in the kernel of the joint Jacobian, and Gauss–Newton then shuts the joints. The linkage has 6
   internal degrees of freedom at a generic point, so this is one path among many. It keeps no symmetry, nothing stops triangles passing
   through each other, and it is not a hinge fold of the tetrahedron's faces onto its base.
+
+### Crossings, planes and the mode along the fold (fold_check)
+
+Tom: "yes and are the assembeling the miller planes and follwoing the moding", "yeah I'm wondering if the lean has anything to say about
+that trasition", "like are you doing this mathematically or just illustartive", "like the tranansitions are not smooth they are choppy".
+
+The keyframes of jitterbug_fold.json are filled in 10 frames per interval, as the page does: slerp, then Gauss–Newton to shut the joints.
+Twist 0 to 1 (the formula) is the control. Measured (fold_check.out):
+
+| twist | triangles passing through each other | largest angle of a normal from a cube diagonal | share of motion in the jitterbug mode |
+|---|---|---|---|
+| 0 to 1 (control, 201 frames) | none | 0° | 1.0000 in every step |
+| 1 to 2 (stage 1, 421 frames) | in 162 frames (twist 1.0 to about 1.77), depth up to 0.33 (two even triangles) | 0° | 1.0000 in every step |
+| 2 to 3 (stage 2, 981 frames) | in 979 frames, depth up to 0.33 (the pairs stacked on one face tilt apart through each other) | 54.4°, 34.2° midway, 0° at both ends | mean 0.2474 (least 0.0844, most 0.3411) |
+
+How the measures work. Depth is the smallest barycentric coordinate of the meeting segment's midpoint, inside both triangles. Contact
+(a shared corner or edge, or an edge on a face) has depth about 0, and the threshold is 1e-4. The jitterbug mode is the turn about the
+triangle's own normal plus the slide along it, weighted by the circumradius √(2/3).
+
+So stage 1 stays in the {111} planes, and all of its motion is the jitterbug's own mode carried on past the octahedron. Each odd triangle
+twists and slides back toward the centre, and each even triangle twists and slides through the centre to the opposite face. That is
+where the even triangles pass through each other. Stage 2 leaves the {111} planes and is mostly tilting, and its triangles pass through
+each other almost throughout. So the fold past the octahedron is not a self-avoiding physical motion, and nothing on the page claims one.
+
+What the page is, by stretch:
+
+- Twist 0 to 1: exact (the formula; rigid triangles on the Eisenstein curve).
+- Twist 1 to 3: a computed path, with rigid triangles and joints shut to about 1e-13. It is one path among many, with crossings as
+  above, and no Lean.
+- Twist 3 to 6: the flow's rates are computed from H_q. Putting its modes on the triangle's corners, and the Kerr labels, is illustration.
+
+What Lean has on the transition:
+
+- The endpoints: the cuboctahedron is D₃'s minimal shell (`Thermo47.D3_min_eq_cuboct`), the octahedron is Z³'s first shell
+  (`Thermo47.octahedron_card`), and the icosahedron has its golden identities (`Thermo47.ico_*`).
+- The curve: the Eisenstein norm and its 6 units (`enorm`, `Thermo47.eunits_card`).
+- The 2D square-to-hexagonal family x² + t·xy + y²: class number one at t = 0, 1, and the golden t = φ − 1 irrational. This is
+  `thermo_47/Jitter.lean`, sealed in unit 40, with receipt `2026-10-30_jitterbug` (POS).
+- The order ladder s = t²/d = 4cos²(kπ/n) (`RH.HornWick.Ladder.order_ladder`, rungs 2 to 6, `hyperbolic_not_torsion`). Its docstring
+  calls "the jitterbug's stages (tetra, octa/cubocta, icosa: orders 3, 4, 5) as the rungs s = 1, 2, φ^{±2}" a reading, not proved.
+- Nothing about the linkage past the octahedron: its joints, its planes or its modes.
+
+Smoothness. Play used to move the twist at a cosine pace, while the corners moved at very different speeds from stage to stage (up to 7.4
+per unit of twist just before the stack), so the speed jumped. Play now gives each stage 4 s and moves the 12 corners equal distances in
+eased steps, coming to rest at each named shape. Over a full run at 60 frames a second, the largest change of a corner's step from one
+frame to the next is 0.0045, against 0.068 before. The slider keeps its own twist parameter.

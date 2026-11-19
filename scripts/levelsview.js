@@ -296,7 +296,16 @@ let JU = 0, JROT = 0.6, JRUN = 0, JTILT = 0.45, JDRAG = null;
 const jx = $('jx'); jx.addEventListener('input', () => { JU = +jx.value; renderJit(); });
 $('jico').addEventListener('click', () => { JU = 1 - 1 / Math.SQRT2; jx.value = JU; renderJit(); });
 $('jplay').addEventListener('click', () => { if (JRUN){ cancelAnimationFrame(JRUN); JRUN = 0; $('jplay').textContent = 'Jitter'; return; } $('jplay').textContent = 'Stop'; const t0 = performance.now();
-  const st = now => { const s = ((now - t0) / 30000) % 2; JU = 6 * (0.5 - 0.5 * Math.cos(Math.PI * s)); jx.value = JU; JROT += 0.006; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
+  const st = now => { const g = ((now - t0) / 4000) % 12; JU = playU(g < 6 ? g : 12 - g); jx.value = JU; JROT += 0.004; renderJit(); JRUN = requestAnimationFrame(st); }; JRUN = requestAnimationFrame(st); });
+// Play: each stage (cuboctahedron, octahedron, tetrahedron, stack, line, dot, swapped line) gets 4 s; inside a stage the 12 corners travel
+// equal distances in equal eased steps, and the motion comes to rest at each named shape, so the speed never jumps. The slider keeps its
+// own twist parameter.
+function playCurve(){ const T = traceData(); if (T.A) return T; const A = [0];
+  for (let i = 1; i < T.us.length; i++){ let d = 0; for (let k = 0; k < 12; k++) d += Math.hypot(...T.P[k][i].map((v, j) => v - T.P[k][i - 1][j])); A.push(A[i - 1] + d); }
+  T.A = A; T.bound = [0, 1, 2, 3, 4, 5, 6].map(s => T.us.findIndex(u => u >= s - 1e-9)); return T; }
+function playU(gs){ const T = playCurve(), k = Math.min(5, Math.floor(gs)), w = gs - k, e = w * w * (3 - 2 * w), i0 = T.bound[k], i1 = T.bound[k + 1], a = T.A[i0] + e * (T.A[i1] - T.A[i0]);
+  let lo = i0, hi = i1; while (hi - lo > 1){ const m = (lo + hi) >> 1; if (T.A[m] <= a) lo = m; else hi = m; }
+  const da = T.A[hi] - T.A[lo]; return T.us[lo] + (da > 1e-15 ? (a - T.A[lo]) / da : 0) * (T.us[hi] - T.us[lo]); }
 
 // past the octahedron (twist 1 to 3): a path found numerically by intake/raw/plans_2026-11-18/d_motion/scratch/jitterbug_fold.py on
 // the configurations where the 8 triangles stay rigid and all 12 joints stay shut. Triangle e has corners on the z-, x-, y-axis at the
