@@ -150,6 +150,43 @@ eigenvalues (class number 6):
   23 (`primes_minusOne_mod24`).
 - **Not computed.** The minimum distances at 167 and up.
 
+### Lean: the codes at 167, 191, 199 (`GoldenCodes.lean`, namespace `RH.GoldenCodes`; Tom: "Yes, prove them")
+
+The file has 44 theorems and imports only the sealed `Vendor.Whole.Nov18.TwoSheets`. `lake env lean` takes 5 min. Every
+theorem uses `[propext, Classical.choice, Quot.sound]`; the `swap*_neg_inv` checks use `[propext]`
+(`scratch/golden_codes_lean.out`).
+
+- **The code.** Bit `x` stands for `x ∈ 𝔽_p` and bit `p` for ∞. `qrShift p k` is the nonzero squares shifted by `k`,
+  with the bit at ∞ set. The code is `spanCode`: `∅`, the masks, and their symmetric differences.
+- **`code167`, `code191`, `code199`** (each a `QRFacts`):
+  - the span of the first (p + 1)/2 shifts is the span of all p shifts;
+  - the code is doubly even, and any two of its words meet in an even number of places;
+  - it contains `∅`;
+  - `x ↦ −1/x` (with 0 ↔ ∞) maps the whole code into itself, not only the generators.
+- **How the codes are checked.** The general theorem `qr_facts` reduces each `QRFacts` to six kernel checks
+  (`decide +kernel`):
+  - the generators are the first shifts;
+  - their weights are divisible by 4;
+  - they meet pairwise evenly (`pairsEven`, later pairs only);
+  - every other shift is a sum of generators;
+  - every generator's swap image is a sum of generators;
+  - the swap is an involution.
+  `swapP p x · x ≡ −1` is also checked, so `swapP` is `−1/x`. The certificates come from Gaussian elimination in
+  `scratch/gen_golden_codes.py`, which writes section 4 of the file. A wrong certificate would fail the Lean.
+  `gen_golden_codes.py --test 23 OUT` writes the same file at p = 23. It runs in seconds and was used to test the general
+  part.
+- **The sheets** (through the sealed `sheetB_even_iff`, `rung_negative_iff` and `sheetB_rootless`):
+  - `sheets167` and `sheets199`: the odd sheet is even and has no vector of norm 2, and `eisMult m` is negative on the
+    whole line (m = 21, 25);
+  - `sheets191`: the odd sheet is not even, and `eisMult 24` is not negative on the whole line.
+- **Not proved:**
+  - that the generators are independent, which would give 2^((p+1)/2) words and self-duality;
+  - the minimum weight, which would show `sheet0` has no roots;
+  - the rest of PSL₂(p);
+  - the theta series of the rank-168 and rank-200 sheet pairs.
+- **Route.** None. `dag/backlog.tsv` says `no route`. A door would be what `golayShell` is at 23: the pair's theta
+  series, then a lock on its L-series.
+
 ## Where this meets the zeta function in the record (Lean)
 
 - **Every prime at once.** `RH.BrandtSeries` (intake, `plans_2026-11-16/thesis_holonomy/`) builds the series

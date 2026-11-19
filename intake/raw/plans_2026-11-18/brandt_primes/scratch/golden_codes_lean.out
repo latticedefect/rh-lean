@@ -1,0 +1,10 @@
+'RH.GoldenCodes.code167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenCodes.code191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenCodes.code199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenCodes.sheets167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenCodes.sheets199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenCodes.sheets191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenCodes.swap167_neg_inv' depends on axioms: [propext]
+'RH.GoldenCodes.swap191_neg_inv' depends on axioms: [propext]
+'RH.GoldenCodes.swap199_neg_inv' depends on axioms: [propext]
+lake env lean $D/GoldenCodesAxioms.lean  241.65s user 57.96s system 98% cpu 5:03.60 total
