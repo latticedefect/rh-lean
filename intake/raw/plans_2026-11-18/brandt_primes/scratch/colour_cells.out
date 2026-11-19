@@ -1,0 +1,22 @@
+levels [11, 13] left out (the CM j-invariants collide mod q). 56 levels: the ω cell (mass 2), the i cell (mass 3, one loop), the √−7 cell (two loops) and the √−2 cell (mass 6, one loop) are present exactly by the congruences (p mod 3, 4, 7, 8), and tr T₂ = loops, at every level.
+  {ω, i, √−7}: [47, 59, 83, 131, 167, 227, 251]
+  {i, √−7}: [19, 31, 103, 139, 199, 223, 271, 283]
+  {ω, i}: [23, 71, 107, 179, 191, 239, 263]
+  {ω, √−7}: [17, 41, 89, 101, 173, 257, 269, 293]
+  {i}: [43, 67, 79, 127, 151, 163, 211]
+  {ω}: [29, 53, 113, 137, 149, 197, 233, 281]
+  {√−7}: [61, 73, 97, 157, 181, 229, 241]
+  {—}: [37, 109, 193, 277]
+
+| q | classes | q mod 168 | force-ring cells (ω, i, √−7) | √−2 cell | tr T₂ |
+| 23 | 3 | 23 | ω, i | yes | 2 |
+| 29 | 3 | 29 | ω | yes | 1 |
+| 31 | 3 | 31 | i, √−7 | yes | 4 |
+| 163 | 14 | 163 | i |  | 1 |
+| 167 | 15 | 167 | ω, i, √−7 | yes | 4 |
+| 191 | 17 | 23 | ω, i | yes | 2 |
+| 193 | 16 | 25 | none |  | 0 |
+| 197 | 17 | 29 | ω | yes | 1 |
+| 199 | 17 | 31 | i, √−7 | yes | 4 |
+| 211 | 18 | 43 | i |  | 1 |
+| 263 | 23 | 95 | ω, i | yes | 2 |

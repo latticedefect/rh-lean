@@ -614,6 +614,22 @@ function partnersHTML(L){
       with 23's reflection (Fricke −1) at rank 0: ${G.same.rank0.join(', ')}; at rank 2: ${G.same.rank2.join(', ')}.
       Reflected (Fricke +1), every one at rank 1: ${[...new Set(G.reflected.rank1)].join(', ')}. The reflection is the parity of the rank. All share a₂ only.</div>` : ''}
     <div class="cap" style="margin-top:6px">Hamming: the QR code mod 7 at D = 8 sits over level 7, where X₀(7) has genus 0 and the Brandt module is the photon alone (like level 13 here), so it has no cusp partners. Its group PSL₂(7) of order 168 (RH.RHCurves.card_PSL2_7) is the Klein curve's (RH.TriangleFamily.klein_riemann_hurwitz), in the Hodge panel.</div>`; }
+function cellsStr(L){
+  if (!L.cells) return 'not read (q ≤ 13: the CM j-invariants coincide)';
+  const ring = ['ω', 'i', '√−7'].filter(k => L.cells[k] !== null), low = BR.levels.find(m => m.q === L.q - 168);
+  return `${ring.length ? ring.join(', ') : 'none'}${ring.length === 3 ? ' (all three: the thesis\'s balanced vacuum shed)' : ''}${L.cells['√−2'] !== null ? ', plus the √−2 cell' : ''}${low ? ` <span style="font-weight:400;color:var(--muted)">(the cells of ${low.q} = ${L.q} − 168)</span>` : ''}`; }
+function electronHTML(L){
+  const E = BR.electron; if (!E || L.q !== E.q) return '';
+  const f = E.forms, lam = -2, t = Math.acos(lam / R2B) / Math.LN2;
+  return `<div class="cap" style="margin-top:8px"><b>The record's electron level.</b> Its curve is the thesis's E₁₉₇ = 197a1, y² + y = x³ − 5x + 4
+    (RH.Connect.OrderLadder.E197_galois_cases_vendored; LMFDB ${esc(E.curve.label)}, rank ${E.curve.rank}). On the Brandt module it is the Fricke-odd line x + 2
+    (a₂ = −2), beside the quintic x⁵ − 5x³ + x² + 3x − 1; LMFDB 197.2.a.a and 197.2.a.b (dimensions ${f['197.2.a.a'][0]}, ${f['197.2.a.b'][0]}), both Fricke +1, root number −1, rank 1.
+    The Fricke-even cusp forms are one block of degree 10 (197.2.a.c, rank ${f['197.2.a.c'][2]}). Not golden: no block x² ± x − 1, and 197 ≡ 5 mod 8, so no binary QR code.
+    The electron line's mode: λ/2√2 = −1/√2, ω = 3π/(4 log 2) = ${t.toFixed(4)}; the Frobenius at 2 is −1 ± i, and mod 2 the curve is y² + y = x³ + x, supersingular.
+    The colour defect, in the thesis's reading (Ch. 4, colour balance and the shed, receipt 132): of the three force-ring cells the vacuum 167 has all three
+    and 197 the ω cell alone. 191 and 199, on either side, have ω and i, and i and √−7. 191, 197 and 199 are 23, 29 and 31 mod 168 and have the cells of those
+    levels: the three levels with 17 classes repeat the three with 3. ℚ(√−197) splits at 167, so 197's CM points reach the 167 level as Heegner points, not
+    cells (thesis defect_picture). Quick tests, not receipts (<span class="mono">${esc(BR.dir)}/scratch/colour_cells.py</span>, <span class="mono">lmfdb/electron197_2026-11-18.json</span>).</div>`; }
 function renderBrandt(){
   const q1 = Math.round(DV - 1), onRung = Math.abs(DV - 1 - q1) < 0.006 && BRQ.includes(q1);
   if (onRung && BLASTD !== DV){ BQ = q1; bsel.value = BQ; }
@@ -634,8 +650,10 @@ function renderBrandt(){
     <span>whole and ≥ 0</span><b class="${ok ? 'okc' : 'warn'}">${ok ? 'yes' : 'no'}</b><span>Hasse–Weil margin 2g√2 − |N₁ − 3|</span><b class="${mg >= -1e-9 ? 'okc' : 'warn'}">${mg.toFixed(3)}</b>
     <span>tr T₂ on cusp forms</span><b>${Math.round(cusp.reduce((a, b) => a + b, 0))}</b><span>Fricke fixes every class</span><b>${L.fricke_trivial ? 'yes' : 'no'}${L.monster ? ' (Ogg prime)' : ''}</b>
     <span>q ≡ −1 mod 8 (a QR code)</span><b>${BQ % 8 === 7 ? 'yes: extended QR code of length ' + (BQ + 1) : 'no'}</b>
-    <span>Fricke-even T₂</span><b style="font-size:11px">${esc(polyStr(L.evenPoly))}</b><span>Fricke-odd T₂</span><b style="font-size:11px">${esc(polyStr(L.oddPoly))}</b></div>
-    <div class="cap" style="margin-top:6px">Z(t) of X₀(${BQ}) over F₂ from the eigenvalues; the even polynomial includes the photon factor x − 3.</div>`;
+    <span>Fricke-even T₂</span><b style="font-size:11px">${esc(polyStr(L.evenPoly))}</b><span>Fricke-odd T₂</span><b style="font-size:11px">${esc(polyStr(L.oddPoly))}</b>
+    <span>CM cells ω, i, √−7 (the thesis's force rings)</span><b>${cellsStr(L)}</b></div>
+    <div class="cap" style="margin-top:6px">Z(t) of X₀(${BQ}) over F₂ from the eigenvalues; the even polynomial includes the photon factor x − 3.
+    The cells are read off the Lean data: ω is the class of mass 2 (j = 0), i the class of mass 3 (j = 1728, one self-loop of T₂), √−7 the class with two self-loops. The pattern repeats with q mod 168, and q + 168 has 14 more classes.</div>${electronHTML(L)}`;
   // the joins
   const fm = BR.forms, fr = k => fm[k];
   $('b-joins').innerHTML = `<div class="tbl" style="margin:0"><table class="lv"><thead><tr><th>join</th><th>forms (LMFDB)</th><th>a₂ traces</th><th>a₃ traces</th></tr></thead><tbody>${BR.joins.map(([a, b, fa, fb]) => {

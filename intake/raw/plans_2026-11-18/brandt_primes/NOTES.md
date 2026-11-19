@@ -191,6 +191,53 @@ theorem uses `[propext, Classical.choice, Quot.sound]`; the `swap*_neg_inv` chec
 - **Route.** None. `dag/backlog.tsv` says `no route`. A door would be what `golayShell` is at 23: the pair's theta
   series, then a lock on its L-series.
 
+## Level 197, the electron, and its colour defect (quick tests: `scratch/colour_cells.py`, `.out`; `lmfdb/electron197_2026-11-18.json`)
+
+Tom: "show me a 197 level as well please it shouldn't be golden but I think its the electron", "but the electron should have
+a defect a colour defect", "and it sits right inbetween 191 and 199".
+
+- **The record already calls 197 the electron.**
+  - `RH.Connect.OrderLadder` (`Vendor/Nov01/OrderLadder.lean`, the section on E₁₉₇) has the thesis's electron curve
+    197a1, y² + y = x³ − 5x + 4.
+  - The thesis framework has `primeOf_electron` and `classNumber_electron_eq_H_197`.
+  - LIVE_PROOF §7.5 has "the electron line and the quintic at 197".
+  - The thesis's `defect_picture` README reads 197 as "a defect living on the photonic vacuum B₂(167)".
+- **T₂ at 197 (Lean data `c197`, factored by Sage).**
+  - Fricke-even: the photon x − 3 and one irreducible block of degree 10.
+  - Fricke-odd: x + 2 (the electron line) and the quintic x⁵ − 5x³ + x² + 3x − 1.
+  - No block x² ± x − 1, so the level is not golden, as Tom said. 197 ≡ 5 mod 8, so there is no binary QR code.
+- **LMFDB.** Each block is one newform: the same dimension, a₂ trace and sign, with Brandt Fricke-odd = LMFDB Fricke +1.
+  The levels page's generator checks this.
+  - 197.2.a.a: dimension 1, a₂ = −2, rank 1. It is 197.a1, the curve above.
+  - 197.2.a.b: the quintic, rank 1.
+  - 197.2.a.c: dimension 10, rank 0.
+  - The Fricke-odd side is root number −1.
+- **The electron line as a Kerr mode.** λ/2√2 = −1/√2 and ω = 3π/(4 log 2) = 3.3993. The Frobenius at 2 is −1 ± i,
+  which lies in ℤ[i]. Mod 2 the curve is y² + y = x³ + x, which is supersingular.
+- **The colour defect.** This is thesis Ch. 4, "Colour balance and the shed", receipt 132. The thesis reads ω, i and √−7 as
+  the three force rings: the vacuum 167 sheds one cell of each (balanced), and 197 sheds the ω cell alone ("the colour ring
+  alone"). In the Lean data (all 56 levels with q > 13), the cells are:
+  - the ω cell: the class of mass 2 (j = 0);
+  - the i cell: the class of mass 3 (j = 1728, one T₂ self-loop);
+  - the √−7 cell: the class with two self-loops;
+  - the √−2 cell: a mass-6 class with one loop.
+  Each is present exactly by its congruence (ω iff q ≡ 2 mod 3, i iff q ≡ 3 mod 4, √−7 iff (−7|q) = −1, √−2 iff
+  (−2|q) = −1), and tr T₂ = i + 2·√−7 + √−2. So the pattern depends only on q mod 168, and q + 168 has 14 more classes.
+  - 167: ω, i and √−7, all three.
+  - 197: ω alone. Its one loop is the √−2 cell.
+  - 191: ω and i. 199: i and √−7.
+- **"Right in between 191 and 199."** 191, 197 and 199 all have 17 classes (genus 16). They are ≡ 23, 29, 31 (mod 168)
+  and carry exactly the cells of 23, 29 and 31, which are the three levels with 3 classes. 191 and 199 are golden, with
+  Fricke-odd and Fricke-even blocks respectively; their codes are proved in `GoldenCodes.lean`. 197 sits between them
+  with the colour cell alone.
+  - 193 also lies between them. It has no special cell at all (16 classes, tr T₂ = 0).
+  - The ω-alone levels are 29, 53, 113, 137, 149, 197, 233, 281. So, as the thesis says itself, the cells classify the
+    levels but do not single out 197.
+- **Cross-level** (the thesis's `defect_picture`): ℚ(√−197) splits at 167, so 197's CM points reach the 167 level as
+  Heegner points, not cells. Here (−197 | 167) = +1 was rechecked.
+- **On the page:** `dag/viewer/levels.html`, the Brandt section, has buttons 191, "197, electron" and 199. Every level has
+  a row for its cells, and 197 has an electron card. No Lean is new here, and there is no route.
+
 ## Where this meets the zeta function in the record (Lean)
 
 - **Every prime at once.** `RH.BrandtSeries` (intake, `plans_2026-11-16/thesis_holonomy/`) builds the series

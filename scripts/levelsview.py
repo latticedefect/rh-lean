@@ -276,7 +276,8 @@ def brandt():
         evp = brandtview.pdiv(sec[1]['poly'], [1, -3])   # the Fricke-even sector without the photon factor x − 3
         blocks = [{'c': b['c'], 's': sg} for sg, p, rs in ((1, evp, ev), (-1, sec[-1]['poly'], sec[-1]['roots']))
                   for b in brandtview.blocks_of(p, rs)]
-        lv.append({'q': l['q'], 'genus': l['n'] - 1, 'even': [round(x, 9) for x in ev], 'odd': [round(x, 9) for x in sec[-1]['roots']],
+        cells = special_cells(l)
+        lv.append({'q': l['q'], 'genus': l['n'] - 1, 'cells': cells, 'even': [round(x, 9) for x in ev], 'odd': [round(x, 9) for x in sec[-1]['roots']],
                    'blocks': blocks, 'cuspPoly': pmul_int(evp, sec[-1]['poly']),
                    'fricke_trivial': all(l['fr'][i] == i for i in range(l['n'])), 'monster': l['q'] in monster,
                    'evenPoly': sec[1]['poly'], 'oddPoly': sec[-1]['poly'],
@@ -300,9 +301,35 @@ def brandt():
         if F['forms'][fa][3][0] != F['forms'][fb][3][0]:
             sys.exit(f'levelsview: LMFDB a₂ differs on the join {a} → {b}')
     G = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'golden_2026-11-18.json'), encoding='utf-8'))
-    return {'levels': lv, 'monster': monster, 'joins': [[a, b, *JOIN_FORMS[(a, b)]] for a, b in sorted(joins)], 'unsigned': unsigned,
+    E = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'electron197_2026-11-18.json'), encoding='utf-8'))
+    e = next(l for l in lv if l['q'] == 197)
+    if sorted(b['c'] for b in e['blocks'] if b['s'] == -1) != [[1, 0, -5, 1, 3, -1], [1, 2]] or \
+            [len(b['c']) - 1 for b in e['blocks'] if b['s'] == 1] != [10]:
+        sys.exit('levelsview: the T₂ blocks at 197 are not the electron line, the quintic and the degree-10 block')
+    for b in e['blocks']:   # each block is one LMFDB form: same dimension, a₂ trace, and Fricke sign (Brandt odd = LMFDB +1)
+        if not any(f[0] == len(b['c']) - 1 and f[3] == -b['c'][1] and f[1] == -b['s'] for f in E['forms'].values()):
+            sys.exit(f'levelsview: no LMFDB form at 197 matches the block {b}')
+    if e['cells'] is None or [k for k in ('ω', 'i', '√−7') if e['cells'][k] is not None] != ['ω']:
+        sys.exit('levelsview: level 197 does not have the ω cell alone')
+    return {'electron': {'q': 197, 'forms': E['forms'], 'curve': E['curve'], 'source': E['source']},'levels': lv, 'monster': monster, 'joins': [[a, b, *JOIN_FORMS[(a, b)]] for a, b in sorted(joins)], 'unsigned': unsigned,
             'golden': {'same': G['same_reflection_as_23'], 'reflected': G['reflected'], 'meaning': G['meaning']},
             'forms': F['forms'], 'formCols': F['forms_columns'], 'traces': tr, 'dir': BRANDT_DIR, 'lmfdbSource': F['source']}
+
+
+def special_cells(l):
+    """The CM cells of a level from its Lean data (masses m = 6/|Aut/±1|, loops = the diagonal of T₂): ω (mass 2), i (mass 3, one
+    loop), √−7 (two loops), √−2 (mass 6, one loop); None at q ≤ 13, where these j-invariants collide. Each is checked against the
+    congruence that makes its j supersingular (brandt_primes quick test colour_cells)."""
+    q, n, m, B = l['q'], l['n'], l['m'], l['B']
+    if q <= 13:
+        return None
+    one = lambda xs: xs[0] if len(xs) == 1 else (None if not xs else sys.exit(f'levelsview: two such cells at {q}'))
+    c = {'ω': one([i for i in range(n) if m[i] == 2]), 'i': one([i for i in range(n) if m[i] == 3]),
+         '√−7': one([i for i in range(n) if B[i][i] == 2]), '√−2': one([i for i in range(n) if B[i][i] == 1 and m[i] == 6])}
+    leg = lambda a: pow(a % q, (q - 1) // 2, q) == q - 1
+    if {k: v is not None for k, v in c.items()} != {'ω': q % 3 == 2, 'i': q % 4 == 3, '√−7': leg(-7), '√−2': leg(-2)}:
+        sys.exit(f'levelsview: the CM cells at {q} disagree with the congruences')
+    return c
 
 
 def pmul_int(a, b):
@@ -555,6 +582,7 @@ def main():
   <div class="controls"><div class="ctl"><label for="bq">level q</label><select id="bq" class="btn"></select></div>
     <button class="btn" type="button" data-bq="23">23, Golay</button><button class="btn" type="button" data-bq="31">31</button>
     <button class="btn" type="button" data-bq="41">41</button><button class="btn" type="button" data-bq="167">167</button>
+    <button class="btn" type="button" data-bq="191">191</button><button class="btn" type="button" data-bq="197">197, electron</button><button class="btn" type="button" data-bq="199">199</button>
     <button class="btn" type="button" data-bq="251">251, nearest the edge</button><span class="note" id="bq-follow" style="margin:0"></span></div>
   <div class="grid3"><div class="chart"><h4>T₂ at level q as Kerr modes</h4><div class="cap" id="cap-bkerr"></div><div id="c-bkerr"></div>
       <div class="legend"><span><i style="background:var(--accent)"></i>Fricke-even mode</span><span><i style="background:var(--open)"></i>Fricke-odd mode</span><span><i style="background:var(--live)"></i>photon, off the circle</span></div></div>
