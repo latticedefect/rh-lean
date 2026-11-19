@@ -55,12 +55,60 @@ def solver(gens):
     return express
 
 
+def rref_on(gens, n, cols):
+    """Reduced rows with pivots only in `cols`: {col: (row, combo)} with row & colmask = 1 << col."""
+    rows = []
+    for i, g in enumerate(gens):
+        rows.append([g, 1 << i])
+    piv = {}
+    r = 0
+    for c in cols:
+        sel = next((j for j in range(r, len(rows)) if (rows[j][0] >> c) & 1), None)
+        if sel is None:
+            continue
+        rows[r], rows[sel] = rows[sel], rows[r]
+        for j in range(len(rows)):
+            if j != r and (rows[j][0] >> c) & 1:
+                rows[j][0] ^= rows[r][0]
+                rows[j][1] ^= rows[r][1]
+        piv[c] = r
+        r += 1
+    assert r == len(gens), f'{len(cols)} columns give rank {r} < {len(gens)}'
+    out = {c: (rows[j][0], rows[j][1]) for c, j in piv.items()}
+    pivmask = sum(1 << c for c in out)
+    for c, (row, _) in out.items():
+        assert row & pivmask == 1 << c
+    return out
+
+
+def dual_cert(gens, n):
+    """Two complementary information sets T (pivots of the first elimination) and S = the rest, and for every
+    coordinate i a sum of generators u_i with u_i & (S if i in S else T) = 1 << i."""
+    k = len(gens)
+    tcols = list(rref_on(gens, n, list(range(n))).keys())
+    scols = [c for c in range(n) if c not in tcols]
+    assert len(tcols) == k and len(scols) == n - k
+    rt, rs = rref_on(gens, n, tcols), rref_on(gens, n, scols)
+    mS, mT = sum(1 << c for c in scols), sum(1 << c for c in tcols)
+    cert = []
+    for i in range(n):
+        row, combo = (rs if i in rs else rt)[i]
+        idx = [j for j in range(k) if (combo >> j) & 1]
+        acc = 0
+        for j in idx:
+            acc ^= gens[j]
+        assert acc == row and acc & (mS if (mS >> i) & 1 else mT) == 1 << i
+        cert.append(idx)
+    return mS, mT, cert
+
+
 def block(p):
     k = (p + 1) // 2
     gens = [shift(p, j) for j in range(k)]
     ex = solver(gens)
     shiftCert = [ex(shift(p, j)) for j in range(k, p)]
     swapCert = [ex(swap_img(p, g)) for g in gens]
+    mS, mT, dcert = dual_cert(gens, p + 1)
     assert all(c is not None for c in shiftCert + swapCert)
     for j, c in zip(range(k, p), shiftCert):      # re-check the certificates
         acc = 0
@@ -74,7 +122,13 @@ def block(p):
            f'/-- For `j = {k} … {p - 1}`: the generators whose sum is shift `j`. -/\n'
            f'def shiftCert{p} : List (List ℕ) :=\n  [' + ',\n   '.join(lst(c) for c in shiftCert) + ']\n\n'
            f'/-- For each generator: the generators whose sum is its image under `swapP {p}`. -/\n'
-           f'def swapCert{p} : List (List ℕ) :=\n  [' + ',\n   '.join(lst(c) for c in swapCert) + ']\n\n')
+           f'def swapCert{p} : List (List ℕ) :=\n  [' + ',\n   '.join(lst(c) for c in swapCert) + ']\n\n'
+           f'/-- Two information sets: `infoS{p}` and its complement `infoT{p}`. -/\n'
+           f'def infoS{p} : ℕ := {mS}\n\n'
+           f'def infoT{p} : ℕ := {mT}\n\n'
+           f'set_option maxRecDepth 100000 in\n'
+           f'/-- For each coordinate `i`: the generators whose sum meets the information set of `i` in `i` alone. -/\n'
+           f'def dualCert{p} : List (List ℕ) :=\n  [' + ',\n   '.join(lst(c) for c in dcert) + ']\n\n')
     out += f'''theorem gens{p}_eq : gens{p} = (List.range {k}).map (qrShift {p}) := by decide +kernel
 
 set_option maxRecDepth 100000 in
@@ -102,6 +156,19 @@ theorem swap{p}_neg_inv : ∀ x ∈ List.range {p}, 0 < x → x * swapP {p} x % 
 any two words meet evenly, and the swap `x ↦ −1/x` maps it into itself. On the sheet route: the code `TwoSheets` needs
 at `D = {q}`. -/
 theorem code{p} : QRFacts {p} gens{p} := qr_facts gens{p}_eq (by norm_num) w{p} o{p} sc{p} sw{p} inv{p}
+
+set_option maxRecDepth 100000 in
+theorem cov{p} : ∀ i ∈ List.range ({p} + 1), infoS{p}.testBit i = true ∨ infoT{p}.testBit i = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem dual{p} : ∀ i ∈ List.range ({p} + 1), (∀ t ∈ dualCert{p}.getD i [], t < {k}) ∧
+    xorOf gens{p} (dualCert{p}.getD i []) &&& (if infoS{p}.testBit i then infoS{p} else infoT{p}) = 1 <<< i := by
+  decide +kernel
+
+/-- At `p = {p}`: the extended quadratic-residue code is self-dual: a word lies in it exactly when it meets every word of
+the code evenly. On the sheet route: the code `TwoSheets` needs at `D = {q}` is doubly even and self-dual. -/
+theorem selfDual{p} : SelfDual (spanCode ({p} + 1) gens{p}) :=
+  selfDual_of_masks (by rw [gens{p}_eq, List.length_map, List.length_range]) code{p}.2.2.1 cov{p} dual{p}
 '''
     return out
 
@@ -115,7 +182,7 @@ if __name__ == '__main__':
     b = lean.index('-- END GENERATED')
     if len(sys.argv) == 4 and sys.argv[1] == '--test':
         p = int(sys.argv[2])
-        body = lean[:a] + block(p) + lean[b:lean.index('/-! ## 5. The sheets -/')] + 'end RH.GoldenCodes\n'
+        body = lean[:a] + block(p) + lean[b:lean.index('The sheets -/') - len('/-! ## 6. ')] + 'end RH.GoldenCodes\n'
         with open(sys.argv[3], 'w') as f:
             f.write(body)
         print(f'wrote {sys.argv[3]} (test, p = {p})')

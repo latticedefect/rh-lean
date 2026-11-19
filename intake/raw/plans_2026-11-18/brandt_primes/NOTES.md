@@ -152,7 +152,7 @@ eigenvalues (class number 6):
 
 ### Lean: the codes at 167, 191, 199 (`GoldenCodes.lean`, namespace `RH.GoldenCodes`; Tom: "Yes, prove them")
 
-The file has 44 theorems and imports only the sealed `Vendor.Whole.Nov18.TwoSheets`. `lake env lean` takes 5 min. Every
+The file has 57 theorems and imports only the sealed `Vendor.Whole.Nov18.TwoSheets`. `lake env lean` takes 8 min. Every
 theorem uses `[propext, Classical.choice, Quot.sound]`; the `swap*_neg_inv` checks use `[propext]`
 (`scratch/golden_codes_lean.out`).
 
@@ -163,6 +163,10 @@ theorem uses `[propext, Classical.choice, Quot.sound]`; the `swap*_neg_inv` chec
   - the code is doubly even, and any two of its words meet in an even number of places;
   - it contains `∅`;
   - `x ↦ −1/x` (with 0 ↔ ∞) maps the whole code into itself, not only the generators.
+- **`selfDual167`, `selfDual191`, `selfDual199`** (Tom: "Yes, prove it"): a word is in the code exactly when it meets
+  every word evenly. The proof (`selfDual_of_cert`) uses two complementary information sets S and T: T is the first
+  (p + 1)/2 coordinates, the pivots of the elimination, and S is the rest. Every coordinate i gets a sum of generators
+  that meets i's set in i alone. These are p + 1 kernel checks (`cov*`, `dual*`); they replace a dimension count.
 - **How the codes are checked.** The general theorem `qr_facts` reduces each `QRFacts` to six kernel checks
   (`decide +kernel`):
   - the generators are the first shifts;
@@ -180,7 +184,7 @@ theorem uses `[propext, Classical.choice, Quot.sound]`; the `swap*_neg_inv` chec
     whole line (m = 21, 25);
   - `sheets191`: the odd sheet is not even, and `eisMult 24` is not negative on the whole line.
 - **Not proved:**
-  - that the generators are independent, which would give 2^((p+1)/2) words and self-duality;
+  - the number of words, 2^((p+1)/2);
   - the minimum weight, which would show `sheet0` has no roots;
   - the rest of PSL₂(p);
   - the theta series of the rank-168 and rank-200 sheet pairs.
