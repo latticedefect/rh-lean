@@ -72,9 +72,11 @@ STEP3 = ['Vendor/Whole/Nov16/StepThree.lean', 'intake/raw/plans_2026-11-16/modul
 KERR = ['Vendor/Whole/Nov16/Bootstrap.lean']
 LETTER = ['intake/raw/plans_2026-11-16/thesis_holonomy/LetterConvergence.lean']
 TOUCH = ['intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean']
+SHELL = ['intake/raw/plans_2026-11-16/shell_ladder/ShellLadder.lean']
 HAWK = ['Vendor/Whole/Nov16/HawkingPage.lean', 'intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean']
 MIDPT = ['intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean']
 LOCATE = {
+    **{'RH.ShellLadder.' + t: SHELL for t in ['sum_of_neighbours', 'sum_of_neighbours_ladder', 'shells_are_rungs', 'fcc_shell_of_neighbours']},
     'RH.Bootstrap.StepThree.Ex_low': STEP3, 'RH.Bootstrap.StepThree.Ex_eq_three': STEP3, 'RH.Bootstrap.StepThree.Ex_low_wick': STEP3,
     'RH.Bootstrap.StepThree.flip_decouple_four': STEP3, 'RH.Bootstrap.StepThree.pfLevel_four_of_wilson_loops': STEP3,
     'RH.Bootstrap.StepThree.widen_three_of_wilson_loops': STEP3,
@@ -955,6 +957,10 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div class="chart"><h4>One root's view of E8</h4><div class="cap" id="tsr-cap"></div><div id="c-tsr"></div></div>
     <div class="chart"><h4>The shells against the touch formula</h4><div class="cap" id="tss-cap"></div><div id="c-tss"></div></div>
   </div>
+  <div class="chart" style="margin-top:14px"><h4>The shells tree: two steps from the origin</h4><div class="cap" id="str-cap"></div>
+    <div class="controls" style="margin:6px 0 8px"><button class="btn" id="strl-fcc" type="button">fcc (D3), 12 roots</button><button class="btn" id="strl-D4" type="button">D4, 24 roots</button><button class="btn" id="strl-E8" type="button">E8, 240 roots</button></div>
+    <div class="grid2"><div><h4 style="margin:0 0 4px">In the plane of v and w</h4><div id="c-strp"></div></div><div><h4 style="margin:0 0 4px">The tree, with every path counted</h4><div id="c-strt"></div></div></div>
+    <div class="facts" id="str-facts" style="margin-top:8px"></div></div>
   <p class="note" id="touch-note"></p>
 </section>
 
@@ -2830,6 +2836,47 @@ $('prplay').addEventListener('click', () => { if (PRRUN){ clearInterval(PRRUN); 
 const tsVM = n => { for (let p = 2; p <= n; p++) if (n % p === 0){ let m = n; while (m % p === 0) m /= p; return m === 1 ? Math.log(p) : 0; } return 0; };
 const tsSig3 = n => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += d ** 3; return s; };
 const tsPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+// ---------- the shells tree: the two-step walk from the origin onto the shells, counted from the lattice ----------
+// fcc = D3, D4, E8 in standard coordinates, doubled so E8's half-integers stay integers (norm = Σ X²/4); every vector of norm ≤ 8 is enumerated,
+// the roots are those of norm 2, and every two-step path origin → v → v + w (v, w roots) is counted by where it lands.
+const STREE = {lat: 'E8', cache: {}};
+function streeData(lat){ if (STREE.cache[lat]) return STREE.cache[lat];
+  const n = lat === 'fcc' ? 3 : lat === 'D4' ? 4 : 8, vecs = [], X = new Array(n);
+  const walk = (i, sq, vals, half) => { if (sq > 32) return; if (i === n){ const sum = X.reduce((a, b) => a + b, 0); if (half ? sum % 4 === 0 : (sum / 2) % 2 === 0) vecs.push(X.slice()); return; }
+    for (const v of vals){ X[i] = v; walk(i + 1, sq + v * v, vals, half); } };
+  walk(0, 0, [-4, -2, 0, 2, 4], false); if (lat === 'E8') walk(0, 0, [-5, -3, -1, 1, 3, 5], true);   // half-integers up to ±5/2: (±5/2, ±1/2, …) has norm 8
+  const nrm = x => x.reduce((a, b) => a + b * b, 0) / 4, ip = (x, y) => x.reduce((a, b, i) => a + b * y[i], 0) / 4;
+  const size = [0, 0, 0, 0, 0]; for (const x of vecs){ const m = nrm(x); if (m <= 8 && m % 2 === 0) size[m / 2]++; }
+  const R = vecs.filter(x => nrm(x) === 2), N = R.length, v = R[0], c = [0, 0, 0, 0, 0]; for (const w of R) c[ip(v, w) + 2]++;
+  const hits = [new Map(), new Map(), new Map(), new Map(), new Map()];
+  for (const a of R) for (const b of R){ const s = ip(a, b) + 2, key = a.map((t, i) => t + b[i]).join(','); hits[s].set(key, (hits[s].get(key) || 0) + 1); }
+  const reached = hits.map(h => h.size), ways = hits.map(h => { const k = [...h.values()]; return [Math.min(...k), Math.max(...k)]; });
+  return STREE.cache[lat] = {lat, n, N, size, c, paths: c.map(x => N * x), reached, ways}; }
+function renderStree(){ const S = streeData(STREE.lat), ANG = [180, 120, 90, 60, 0], ORD = ['2', '3', '4', '6', '∞'], small = 'class="lbl muted" style="font-size:10.5px"';
+  ['fcc', 'D4', 'E8'].forEach(l => { $('strl-' + l).style.fontWeight = l === STREE.lat ? '700' : '400'; });
+  { const b = $('c-strp'), W = Math.max(260, b.clientWidth), rho = Math.max(40, Math.min((W - 150) / 4, 120)), H = Math.round(2.25 * rho + 46), ox = W / 2, oy = H - 30;
+    let sv = `<line x1="${ox - 2.1 * rho}" x2="${ox + 2.1 * rho}" y1="${oy}" y2="${oy}" style="stroke:var(--muted);stroke-opacity:.5"/>`;
+    for (let k = 1; k <= 4; k++){ const r = rho * Math.sqrt(k); sv += `<path d="M${ox - r},${oy}A${r},${r} 0 0 1 ${ox + r},${oy}" style="fill:none;stroke:var(--muted);stroke-opacity:.45;stroke-dasharray:${k === 4 ? '2 4' : '5 4'}"/><text x="${ox - r - 3}" y="${oy + 14}" text-anchor="middle" ${small}>${k === 1 ? '√2' : k === 2 ? '2' : k === 3 ? '√6' : '√8'}</text>`; }
+    const vx = ox + rho, mx = Math.max(...S.c);
+    for (let s = 0; s <= 4; s++){ const th = ANG[s] * Math.PI / 180, tx = vx + rho * Math.cos(th), ty = oy - rho * Math.sin(th), wdt = 1.2 + 6 * Math.sqrt(S.c[s] / mx);
+      sv += `<line x1="${vx}" y1="${oy}" x2="${tx}" y2="${ty}" style="stroke:var(--c${s % 2 ? 1 : 2});stroke-width:${wdt.toFixed(1)};stroke-linecap:round;stroke-opacity:.85"/><circle cx="${tx}" cy="${ty}" r="4" style="fill:var(--ink)"/>`
+        + (() => { const dx = s === 1 ? -9 : s === 3 ? 9 : s === 4 ? 6 : s === 0 ? -6 : 0, an = s === 1 || s === 0 ? 'end' : s === 3 || s === 4 ? 'start' : 'middle', y1 = s === 2 ? ty - 22 : s === 0 || s === 4 ? ty - 9 : ty + 4, y2 = s === 2 ? ty - 9 : s === 0 || s === 4 ? ty + 16 : ty + 17;
+          return `<text x="${tx + dx}" y="${y1}" text-anchor="${an}" class="lbl" style="font-size:11px;font-weight:600">${S.c[s]} at ${ANG[s]}°</text><text x="${tx + dx}" y="${y2}" text-anchor="${an}" ${small}>n = ${ORD[s]}, rung ${s}</text>`; })(); }
+    sv += `<line x1="${ox}" y1="${oy}" x2="${vx}" y2="${oy}" style="stroke:var(--live);stroke-width:3"/><circle cx="${ox}" cy="${oy}" r="5" style="fill:var(--live)"/><circle cx="${vx}" cy="${oy}" r="5" style="fill:var(--live)"/><text x="${(ox + vx) / 2}" y="${oy - 6}" text-anchor="middle" class="lbl" style="font-size:11px;fill:var(--live);font-weight:700">v</text>`;
+    b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${sv}</svg>`; }
+  { const b = $('c-strt'), W = Math.max(260, b.clientWidth), H = 300, x0 = 26, x1 = W * 0.3, x2 = W * 0.52, yO = H / 2, ys = s => 24 + (4 - s) * (H - 48) / 4, mp = Math.max(...S.paths);
+    const node = (x, y, cnt, lab, anchor) => `<circle cx="${x}" cy="${y}" r="${(3 + 2.2 * Math.log10(cnt + 1)).toFixed(1)}" style="fill:var(--panel);stroke:var(--ink);stroke-width:1.6"/>` + (lab ? `<text x="${x + (anchor === 'end' ? -10 : 10)}" y="${y + 4}" text-anchor="${anchor || 'start'}" class="lbl" style="font-size:11px">${lab}</text>` : '');
+    let sv = `<line x1="${x0}" y1="${yO}" x2="${x1}" y2="${yO}" style="stroke:var(--live);stroke-width:${(1.2 + 6 * Math.sqrt(S.N / mp)).toFixed(1)}"/><text x="${(x0 + x1) / 2}" y="${yO - 8}" text-anchor="middle" ${small}>${S.N} steps</text>`;
+    for (let s = 0; s <= 4; s++) sv += `<path d="M${x1},${yO} C${(x1 + x2) / 2},${yO} ${(x1 + x2) / 2},${ys(s)} ${x2},${ys(s)}" style="fill:none;stroke:var(--c${s % 2 ? 1 : 2});stroke-width:${(1.2 + 6 * Math.sqrt(S.paths[s] / mp)).toFixed(1)};stroke-opacity:.8"/>`;
+    sv += node(x0, yO, 1, '') + `<text x="${x0}" y="${yO + 22}" text-anchor="middle" ${small}>origin</text>` + node(x1, yO, S.N, '') + `<text x="${x1}" y="${yO + 24}" text-anchor="middle" ${small}>shell 1: ${S.N}</text>`;
+    for (let s = 0; s <= 4; s++){ const w = S.ways[s], k = w[0] === w[1] ? String(w[0]) : w[0] + '–' + w[1], name = s ? `shell ${s} (${S.size[s].toLocaleString('en-US')})` : 'origin';
+      sv += node(x2, ys(s), S.reached[s], `${name}: ${S.reached[s].toLocaleString('en-US')} reached, ${k} way${k === '1' ? '' : 's'} each`); }
+    b.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${sv}</svg>`; }
+  const k = s => S.ways[s][0] === S.ways[s][1] ? S.ways[s][0] : S.ways[s].join('–');
+  $('str-cap').textContent = `From the origin the first step reaches the ${S.N} roots, shell 1. From a root v the second step w lands on the shell fixed by the angle between them: neighbours at angle 2x sum to 4cos²x times the squared length, so at 180°, 120°, 90°, 60° and 0°, the orders n = 2, 3, 4, 6 and v itself, the sum lands at 0, 1, 2, 3, 4 times |v|²: the origin and the shells at radius √2, 2, √6, √8, the rungs of the torsion ladder. That geometry is the same for every lattice of norm-2 roots. Only the counts change, and for ${S.lat} they are ${S.c.join(', ')} from one root. Counted here over all ${S.N}² = ${(S.N * S.N).toLocaleString('en-US')} two-step paths: the origin is reached ${k(0)} ways, each root ${k(1)} ways, each of the ${S.size[2].toLocaleString('en-US')} vectors of shell 2 in ${k(2)} ways (${S.reached[2] === S.size[2] ? 'all of them' : S.reached[2] + ' of them'}), each of the ${S.size[3].toLocaleString('en-US')} of shell 3 in ${k(3)} (${S.reached[3] === S.size[3] ? 'all of them' : S.reached[3] + ' of them'}), and of shell 4's ${S.size[4].toLocaleString('en-US')} only the ${S.reached[4]} vectors 2v, once each.${S.lat === 'E8' ? ' For E8 that is roots_to_shells: 240 · 126 = 2160 · 14 and 240 · 56 = 6720 · 2, so the divisors 14 and 2 are the number of ways a vector of shell 2 or 3 splits into two roots at 90° or 60°.' : ''} The counts are a computation in the browser over the lattice vectors, not a Lean statement.`;
+  $('str-facts').innerHTML = `<div>${lref('RH.ShellLadder.sum_of_neighbours_ladder', 1)} two vectors of one length at angle 2π/n sum to ladderS n times the squared length; ${lref('RH.ShellLadder.shells_are_rungs', 1)} at 120°, 90°, 60° that is 1, 2, 3 times; ${lref('RH.ShellLadder.fcc_shell_of_neighbours', 1)} in fcc the sum of two roots has norm 2, 4, 6, 8 as their inner product is −1, 0, 1, 2.</div>
+    <div>${lref('RH.TouchStep.root_interactions', 1)} an E8 root meets 126 roots at 90° and 56 at 60°; ${lref('RH.TouchStep.roots_to_shells', 1)} r(1) = 240, r(2) · 14 = 240 · 126, r(3) · 2 = 240 · 56; ${lref('RH.TouchStep.chain_two_three', 1)} 126/14 and 56/2 are the touch cubic at p = 2 and 3.</div>`; }
+['fcc', 'D4', 'E8'].forEach(l => $('strl-' + l).addEventListener('click', () => { STREE.lat = l; renderStree(); }));
 let TSN = 7, TSRUN = 0;
 function renderTouchFacts(){
   $('touch-facts').innerHTML = `<div>${lref('RH.TouchStep.touch_eq', 1)} touch D = ½ log(D − 1); ${lref('RH.TouchStep.ergospheres_touch', 1)} √(D − 1)/2 · cosh(touch D) = D/4: the two ergosurfaces meet there, at the radius M the flip fixes.</div>
@@ -2837,7 +2884,7 @@ function renderTouchFacts(){
     <div>${lref('RH.TouchStep.touch_ratio', 1)} touch(n + 2)/touch(n + 1) = log(n + 1)/log n; ${lref('RH.TouchStep.top_point_at_edge', 1)} log(n + 1)/λ = 2 · touch(n + 1); ${lref('RH.TouchStep.weilForm_eq_stretch_residual', 1)} on a pole-free window of level n + 1, weilForm n g = λ · stepResidual λ n g.</div>
     <div>Doors that say RH again: ${lref('RH.TouchStep.rh_iff_touch_step', 1)} (the step from each rung to the next) and ${lref('RH.TouchStep.rh_iff_stretch_residual', 1)} (the residual is non-negative at every stretch). Open input: that step, which is <span class="mono">widen_core_ge_three</span>.</div>
     <div>${lref('RH.TouchStep.touch_equation', 1)} (√p/2) cosh(touch(p + 1)) = (p + 1)/4; ${lref('RH.TouchStep.e8_hecke_frequency', 1)} σ₃(p) = e<sup>3τ</sup> · 2cosh 3τ; ${lref('RH.TouchStep.e8_hecke_cubic', 1)} = e<sup>3τ</sup>(x³ − 3x), x = 2cosh τ; ${lref('RH.TouchStep.e8_shell_touch', 1)} r<sub>E8</sub>(p) = 240 · e<sup>3τ</sup> · 2cosh 3τ, p prime; ${lref('RH.TouchStep.rung8_gap', 1)} the horizons of rung 8 are 7/2 and ½, three apart.</div>
-    <div>${lref('RH.TouchStep.root_interactions', 1)} a root meets 126 roots at 90° and 56 at 60°; ${lref('RH.TouchStep.roots_to_shells', 1)} r(1) = 240, r(2) · 14 = 240 · 126, r(3) · 2 = 240 · 56; ${lref('RH.TouchStep.chain_two_three', 1)} 126/14 and 56/2 are the cubic at p = 2 and 3. The divisors 14 and 2 are arithmetic; they are not derived from the roots.</div>`;
+    <div>${lref('RH.TouchStep.root_interactions', 1)} a root meets 126 roots at 90° and 56 at 60°; ${lref('RH.TouchStep.roots_to_shells', 1)} r(1) = 240, r(2) · 14 = 240 · 126, r(3) · 2 = 240 · 56; ${lref('RH.TouchStep.chain_two_three', 1)} 126/14 and 56/2 are the cubic at p = 2 and 3. No Lean statement derives the divisors 14 and 2 from the roots; the shells tree below counts them in the browser, as the number of ways a vector of shell 2 or 3 splits into two roots at 90° or 60°.</div>`;
   $('touch-note').innerHTML = `Pictures of the definitions evaluated in the browser. The root counts are computed by the page's generator from Mathlib's E8 Cartan matrix (each of the 240 roots sees the same counts); the shells r(n) = 240σ₃(n) are the sealed <span class="mono">rE8_eq</span>. TouchStep is intake with no recorded <span class="mono">lake env lean</span> output beside it; its commits record exit 0 and the standard axioms.`; }
 function renderTouch(){ const n = TSN, lam = Math.log(n + 1) / Math.log(n), tau = Math.log(n) / 2, x = 2 * Math.cosh(tau);
   $('tsn').value = n; $('tsnv').textContent = n;
@@ -2974,7 +3021,7 @@ function renderTW(){ const p = TWP, tw = TWT, r = 1 / Math.sqrt(p), P = (rr, th)
 $('twp').addEventListener('input', () => { TWP = +$('twp').value; renderTW(); });
 $('twt').addEventListener('input', () => { TWT = +$('twt').value; renderTW(); });
 
-function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderTouch(); renderHP(); renderTW(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
+function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderTouch(); renderStree(); renderHP(); renderTW(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
 requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
 
 renderWLFacts(); renderPRFacts(); renderTouchFacts(); renderHPFacts(); renderTWFacts();
