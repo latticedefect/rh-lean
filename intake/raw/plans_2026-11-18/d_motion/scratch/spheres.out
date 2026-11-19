@@ -1,0 +1,15 @@
+S1: the 6 Eisenstein units x + yω: (+1.0000, +0.0000), (-0.5000, +0.8660), (+0.5000, +0.8660), (-1.0000, +0.0000), (+0.5000, -0.8660), (-0.5000, -0.8660)
+S1: radius 1, pair distances [1.0, 1.732050808, 2.0]: nearest 1, each point has 2 neighbours at distance 1 (kissing number 6 in 2D)
+S2 (cuboctahedron, D3 minimal vectors): 12 points in R^3, distinct True, all of squared radius 2 (True); nearest squared distance 2 (= radius^2: True); each point has 4 nearest neighbours; inner products ['-2', '-1', '0', '1']
+S3 (Hurwitz units, D4 roots / sqrt 2): 24 points in R^4, distinct True, all of squared radius 1 (True); nearest squared distance 1 (= radius^2: True); each point has 8 nearest neighbours; inner products ['-1', '-1/2', '0', '1/2']
+S3: the 24 units are closed under the Hamilton product (a group, the binary tetrahedral group)
+S7 (E8 roots as Hurwitz pairs): 240 points in R^8, distinct True, all of squared radius 2 (True); nearest squared distance 2 (= radius^2: True); each point has 56 nearest neighbours; inner products ['-2', '-1', '0', '1']
+S7: of them 48 are (x, 0) or (0, x) with N(x) = 2 and 192 are unit pairs (u, v) with N(u - v) even
+Hopf S0 -> S1 -> S1 (z -> z^2): 3 base points, fibres of [2] (the pairs ±z), base [(-0.5, -0.866025404), (-0.5, 0.866025404), (1.0, 0.0)]: the 3 cube roots of unity
+Hopf S1 -> S3 -> S2 (q -> q i q-bar): 6 base points on S2, fibres of [4], each fibre closed under right multiplication by 1, i, -1, -i: True; base [('-1', '0', '0'), ('0', '-1', '0'), ('0', '0', '-1'), ('0', '0', '1'), ('0', '1', '0'), ('1', '0', '0')]
+Hopf S3 -> S7 -> S4 ((a, b) -> (N(a) - N(b), 2 a b-bar)): 10 base points, fibres of [24], each fibre closed under the 24 units: True; base points [('-2', '0', '0', '0', '0'), ('0', '-2', '0', '0', '0'), ('0', '0', '-2', '0', '0'), ('0', '0', '0', '-2', '0'), ('0', '0', '0', '0', '-2'), ('0', '0', '0', '0', '2'), ('0', '0', '0', '2', '0'), ('0', '0', '2', '0', '0'), ('0', '2', '0', '0', '0'), ('2', '0', '0', '0', '0')]
+   the 10 base points all have |h| = 2.0000; their inner products are ['-4', '0']: the 10 vertices ±2e_i of the cross-polytope in R^5
+stereographic S3 -> R3 from a pole p off the units (cos 0.3, 0.6 sin 0.3, 0.8 sin 0.3, 0): the largest blow-up 1/(1 - u.p) over the 24 units is 22.390, so all 24 land at finite points; each S1 fibre of the S2 Hopf map lands on a circle
+Cayley-Dickson, dimension 2 (C): e_a e_b = ± e_(a xor b) for all a, b: True; 1 imaginary units (the points of PG(0, 2)); 0 lines {a, b, a xor b}, each spanning an associative copy of H with 1: none; the whole algebra associative: True; unit sphere S^1
+Cayley-Dickson, dimension 4 (H): e_a e_b = ± e_(a xor b) for all a, b: True; 3 imaginary units (the points of PG(1, 2)); 1 lines {a, b, a xor b}, each spanning an associative copy of H with 1: True; the whole algebra associative: True; unit sphere S^3
+Cayley-Dickson, dimension 8 (O): e_a e_b = ± e_(a xor b) for all a, b: True; 7 imaginary units (the points of PG(2, 2)); 7 lines {a, b, a xor b}, each spanning an associative copy of H with 1: True; the whole algebra associative: False; unit sphere S^7

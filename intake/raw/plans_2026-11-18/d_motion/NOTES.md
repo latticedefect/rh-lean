@@ -19,6 +19,7 @@ Hodge index on E × E, the code ladder, the jitterbug and the Kerr fold. What is
 | `scratch/ricci_levels.py`, `.out`, `.json` | quick test: the record's Ricci flow H = (3I − B)D built at all 58 Brandt levels (sage -python, under a second) |
 | `scratch/sheet_swap.py`, `.out` | quick test: the jitterbug's two sheets y± and the swap (x, y) ↦ (x, x − y) (sage -python with sympy) |
 | `scratch/fold_check.py`, `.out` | quick test: crossings, {111} planes and the jitterbug mode along twist 0 to 3 (sage -python, about 15 s) |
+| `scratch/spheres.py`, `.out` | quick test: the spheres S¹, S², S³, S⁷ with their kissing points, the Hopf fibrations on them and the Cayley–Dickson units (exact, pure Python) |
 
 The scratch runs are quick tests, not receipts. No Lean in this folder, so no door and no route (backlog: no route).
 
@@ -299,3 +300,43 @@ D = 2^m are ladder rows, not the Kerr reading's D, which runs from q + 1 down to
 
 The whole motion is not one computed path. Twist 0 to 1 is Fuller's formula, and 3 to 5 is the flow's closed form e^(−λt) on the two
 modes. Only 1 to 3 (octahedron, tetrahedron, stack) is the numerically found joint-shut path.
+
+## The spheres (spheres)
+
+Tom, 2026-11-18: "can you have the cricle in the middle and have it start to become a sphere and sphere 3 sphere 7 etc as well you might
+also want to make this a fully featured antimation", "why can't you numerically calucate it", "we also have the e's esries routes", "it
+and swapping of the roots", "it the black hole/1 and the dimensions the spin axies and they at the edges that emerge and unfold".
+
+They can be computed exactly. Only the screen needs a projection (stereographic, or along the Hopf maps). Measured (spheres.out):
+
+| sphere | points (kissing configuration) | nearest neighbours | inner products | Hopf fibration on them |
+|---|---|---|---|---|
+| S¹ ⊂ ℝ² | the 6 Eisenstein units (Thermo47.eunits_card; the jitterbug curve's integer points) | 2 | A₂ | S⁰ → S¹ → S¹, z ↦ z²: 3 base points (the cube roots of 1), fibres {±z} |
+| S² ⊂ ℝ³ | the 12 cuboctahedron vertices (Thermo47.D3_min_eq_cuboct; the jitterbug's start) | 4 | −2, −1, 0, 1 (radius² 2) | none (S² is no Hopf total space) |
+| S³ ⊂ ℝ⁴ | the 24 Hurwitz units, closed under the product | 8 | −1, −½, 0, ½ | S¹ → S³ → S², q ↦ q i q̄: 6 base points (the octahedron ±e_i), fibres of 4 |
+| S⁷ ⊂ ℝ⁸ | the 240 roots of E₈ as Hurwitz pairs: 48 of the form (x, 0) or (0, x), N(x) = 2, and 192 unit pairs (u, v) with N(u − v) even | 56 | −2, −1, 0, 1 (radius² 2) | S³ → S⁷ → S⁴, (a, b) ↦ (N(a) − N(b), 2ab̄): 10 base points (the cross-polytope ±2e_i in ℝ⁵), fibres of 24 |
+
+These are hopf_e8/HopfE8.lean's results (intake), recomputed. The record also has the same pairings for E₈
+(`RH.Connect.Octavians.Omega_e8_distribution`: 1, 56, 126, 56, 1). A stereographic projection of S³ from a pole off the units sends all 24 to
+finite points (largest blow-up 22.39); each S¹ fibre goes to a circle.
+
+The spin axes. Measured by doubling (Cayley–Dickson):
+
+- In C, H and O, with basis e_a for a in F₂^m, the product of two basis units is ±e_(a ⊕ b), for every a and b.
+- So the imaginary units are the 2^m − 1 points of PG(m − 1, 2): 1 for C, 3 for H, 7 for O.
+- Each line {a, b, a ⊕ b} spans, with 1, an associative copy of H; O itself is not associative.
+
+These are the labels the page already computes for the shape. The dot's one bit is i, the spin axis of C. The line's 10, 01, 11 are i, j,
+k of H, the jitterbug's three half-turn axes. The triangle's Fano points are the 7 octonion units (`RH.Connect.Octavians.product_on_lines`:
+the product of two of them is ± the unit at the third point of their line). The real unit 1 is the point every label grows from. The unit
+spheres of C, H and O are S¹, S³ and S⁷. Read from the dot outward (Tom's "emerge and unfold"), the ladder is 1 → C → H → O, with 1, 3 and 7
+spin axes and 6, 24 and 240 integral units. That reading, and the black hole as 1, are Tom's; the equalities above are computed.
+
+The E-series routes in the record that touch this:
+
+- The fold rung's function is an Eisenstein L-function: rungM D w = eisL (D/4) (w − D/4 + ½) (`RH.EisensteinPoint.rungM_eq_eisL`).
+- E₈'s theta is E₄ (`RH.DLadder.thetaE8MF_eq_E4`), its shells are 240σ₃(n) (`rE8_eq`), and Δ = (θ_E8³ − E₆²)/1728
+  (`RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq`).
+
+The swap on the roots: the golden operator on E₈ has two 4-dimensional sheets, for 1/φ and −φ (`RH.Connect.E8Fold.golden_split`), and
+sigma exchanges them (`RH.SheetSwap.sheets_goldE8`). The 24 Hurwitz units act on the 240 roots (HopfE8, `act_mem`).
