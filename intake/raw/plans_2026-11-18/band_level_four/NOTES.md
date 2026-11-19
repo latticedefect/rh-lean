@@ -39,8 +39,55 @@ primes 2, 3, a 70 × 70 block; builds in 7 min 51 s. For `Block4`: `x = 4, T = 1
 entries), a minorant on `(0, 130]`, higher moments and Taylor orders, and a margin 260× smaller than 7/2's (`3.29·10⁻¹³` against
 `8.65·10⁻¹¹`), so finer rounding. Not started.
 
-## Not all levels (quick test `scratch/t_of_x.py`; Tom: "its not all levels")
-The reduction is uniform in `x`, but its far floor `μ = k(T) − 2S(x)` charges every tooth `n ≤ x` its full weight, and
+## Not all levels: what the far floor would need (quick tests `scratch/t_of_x.py`, `far_need.py`, `comb_norm.py`, `local_norm.py`, outputs `*.out`; Tom: "its not all levels", "look at what the far floor bound would need")
+The reduction uses its far floor once: `μ ≤ m_x(τ)` on `(T, ∞)` (`collapsedMultiplier_ge_farFloor` inside
+`weilForm_ge_headForm`), `m_x = k − 2D_x`, `D_x(τ) = Σ_{2≤n≤x} Λ(n)n^{−1/2} cos(τ log n)`. The thesis takes `μ = k(T) − 2S(x)`, and
 `k(T) ≈ log(T/2π)`, so `μ > 0` needs `T ≳ 2π e^{2S(x)}` with `S(x) ≈ 2√x`. Smallest `T` with `μ > 0`: 60 (7/2), 119 (4), 502 (5, 6),
 2187 (7), 3571 (8), 7427 (10), 3.2·10⁴ (12), 2.8·10⁶ (20), 1.1·10⁸ (30); the edge-free count (`n < x`) shifts this by one tooth, not
 the law. `hJ` alone needs `J ≳ T·log x/(2√2)`, so the block grows like `e^{4√x}`: one certificate per level, never the step.
+
+- **As a bound on the multiplier it is nearly sharp** (`far_need.py` part 1: scan of `[0, T_min]`, step 0.02–0.04, low minima
+  refined). The last `τ` where `m_x` itself is negative: 45.6 (7/2), 108.7 (4), 308 (5, 6), 1550 (7), 2448 (8), 5548 (10),
+  1.99·10⁴ (12), 1.33·10⁵ (16), 1.42·10⁶ (20), that is 0.5–0.9 of the thesis's `T`: the teeth's cosines do line up at those
+  heights, so charging each tooth its full weight costs at most a factor 2 in `T`. The photon at its weight 2
+  (`m_x + 2 photonK(log x)`, equal to `m_x` against every pole-free window) moves none of these by more than 0.05. At a fixed
+  `T = 70` the infimum over `[70, 470]` falls with the level: −0.09 (4), −2.14 (8), −3.17 (16), −5.58 (32), −6.21 (64), −6.51 (128),
+  −7.57 (256), −8.59 (512), −8.25 (1024), −9.83 (4096) (part 2). No fixed `T` serves every level with a bound on `m_x`.
+- **The reading** (the explicit formula with `Re ζ′/ζ(½ + iτ) = −k(τ)/2`):
+  `m_x(τ) + 2 photonK(log x, τ) = 2 Σ_ρ sin((γ − τ) log x)/(γ − τ) + 2 Re[x^{−½+iτ}/(−½ + iτ)]`. On pole-free windows the far
+  multiplier is the zeros seen through the Dirichlet kernel of width `1/log x`. Checked with the first 1000 zeros on `[20, 120]`:
+  to 0.0031 at `x = 10` and 0.0070 at `x = 100` (part 3). The dips of `m_x` are the kernel's side lobes. A window does not see them:
+  the kernel's transform is constant on `[−log x, log x]`, which carries `ĝ²`'s transform, so against `ĝ²` the sum is
+  `Σ_ρ ĝ(γ)²`. A far floor that is a bound on `m_x` throws away exactly this.
+- **What a window can take from the teeth** (`comb_norm.py`). For `g` on an interval of length `L = log x`,
+  `Σ_n w_n A_g(log n) = ⟨g, C_x g⟩` (`w_n = Λ(n)n^{−1/2}`), `C_x` the shifts by `±log n` compressed to the interval. So the comb is at
+  most `λ(x)‖g‖²`, `λ(x)` the top eigenvalue of `C_x`, against `S(x)‖g‖²` from `|A_g| ≤ ‖g‖²`. Measured `λ(x)/S(x)`: 0.40 (7/2), 0.31 (4),
+  0.28–0.36 (5 to 50), 0.33 (100), 0.29 (1000), 0.27 (10⁴). At level 4 in closed form (the orbit argument, by hand): the shifts by
+  `log 2` and `log 3` cut the interval into orbits, the longest the path `log 2 — 0 — log 3 — log(3/2)` (shifted) with weights
+  `(w₂, w₃, w₂)/2`, so `λ(4) = w₃/4 + √(w₃²/16 + w₂²/4) = 0.45046` (measured 0.4505). The tooth 4 on the edge adds nothing:
+  `λ(7/2) = λ(4)`. A far bound through the norm needs `k(T) > 2λ(x)`: `T` = 15.5 (4), 21 (5), 29 (6), 37 (7), 49 (8), 77 (10), 117 (12),
+  239 (16), 453 (20), 1642 (30), 1.2·10⁴ (50), 4.1·10⁵ (100). That is about `e^{(4/3)√x}`: a large gain, still one level at a time.
+  In the two-block complement bound of `../two_block_n3/` the prime constant `C = 2.2488` (`2S` without the edge tooth) can be
+  replaced by `2λ(4) = 0.9009`. That raises its layer-cake bound (b) by 1.348, to 1.21, 1.42, 1.59, 1.80, 2.07 at
+  `N = 16, 20, 24, 30, 40`, against `γ = 0.42, 0.40, 0.37, 0.29, 0.23` (arithmetic on that table, not rerun). The `n = 2` receipt's
+  rule `γ ≤ μ/2` then holds from `N = 16` instead of 40.
+- **Per height** (`local_norm.py`: 160 cells, step 0.05 on `[10, 3000]`). A window at height `τ`, `g = Re(φ e^{iτu})`, takes from the
+  comb at most `λ(x; τ)` per unit mass, `λ(x; τ)` the top eigenvalue of the twisted comb `Σ_n w_n (e^{iτ log n} S_{log n} + h.c.)/2` on
+  the interval, and pays about `k(τ)`. So the far part at height `τ` is about `F(x, τ) = k(τ) − 2λ(x; τ)`. The last `τ` with `F < 0`:
+  15.5 (4), 45 (8), 113 (16), 158 (32), 280 (64), 416 (128), against `2πx` = 25, 50, 100, 201, 402, 804. The margin starts at heights of
+  order `x`, about where the zeros' density `log(τ/2π)/2π` passes the window's resolution `log x/2π`. At a fixed height the margin
+  goes to zero as the level grows: the minimum of `F` on `[2500, 3000]` is 5.09, 4.05, 2.70, 1.59, 0.63, 0.27 at `x = 4, …, 128`
+  (the window resolves more zeros there and can sit between them). `F` is a symbol: it drops the spread of `ĝ` in frequency and the
+  pole term `2M₀²`. Its sign near the threshold is therefore not a measurement of `W`; its fall at a fixed height is large compared
+  with that.
+
+**What the far floor would need.**
+- **For one level:** a reduction that bounds the comb as an operator, not as a multiplier. The Lean reduction is diagonal in
+  frequency, and `comb ≤ λ‖g‖²` does not split at `T`. The two-block split (a complement of time modes) takes the bound as it is.
+  With it the split moves to `T ≈ 15` at level 4, against 130 now.
+- **For all levels:** no fixed split has room. At a fixed height the far margin goes to zero as the level grows (measured above).
+  The shell coupling in `../two_block_n3/` shows the same from the other side: `CrossBound n` is saturated to `1 − 9.8·10⁻⁶` at
+  `n = 5`. So the all-levels step cannot be a far floor plus a block of fixed size. Below height of order `x` the form's room is the
+  zeros themselves. The step has to carry the positivity it is given: the hypothesis `PFLevel n` of `widen_core_ge_three`, which the
+  band reduction never uses. The other way is a completion built at the step: the sealed `riemannHypothesis_of_far_at_critical`
+  asks for a far completion only at the critical pairs, where the lower level's positivity may be used.
