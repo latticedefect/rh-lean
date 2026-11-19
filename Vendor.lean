@@ -3229,6 +3229,7 @@ import Vendor.Whole.Nov16.StepThree
 import Vendor.Whole.Nov16.ThreeForm
 import Vendor.Whole.Nov16.TouchStep
 import Vendor.Whole.Nov16.TwelveFold
+import Vendor.Whole.Nov16.WardBase
 import Vendor.Whole.Nov16.Winding
 import Vendor.Whole.Nov17.CriticalDuality
 import Vendor.Whole.Nov17.CutOverlap
