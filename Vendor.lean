@@ -3245,6 +3245,7 @@ import Vendor.Whole.Nov17.LeechLock
 import Vendor.Whole.Nov17.LocalisedLimit
 import Vendor.Whole.Nov17.MollifiedCut
 import Vendor.Whole.Nov17.Mollify
+import Vendor.Whole.Nov17.PoleWeight
 import Vendor.Whole.Nov17.RealAxisDoor
 import Vendor.Whole.Nov17.SoftLower
 import Vendor.Whole.Nov17.SquareDoor
