@@ -44,8 +44,7 @@ Open input: `PaysHeatAt n` for `n ≥ 4`, every off-line pair paying its heat wi
   - Brandt-tower doors (a `BrandtTower` with a Gram realisation of the Weil form): `RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors`
     and its `Wire` variant, `RH.WiringAuto.door_505`, `door_506`, `door_521`, `door_522`, `TestA.rh_of_eichlerGram_even`,
     `RH.WiringPass.riemannHypothesis_of_brandt_hilbertPolya`.
-* Not in Lean: a statement joining `PaysHeatAt` to `DilationRamanujan`; `RamanujanBound` giving `PaysHeatAt` back; the Brandt
-  doors' Gram realisation (the record's `2026-11-14_linear_gram`, NEG; this day's `twisted_gram/` tests, a Gram multiplies over
+* Not in Lean: the Brandt doors' Gram realisation (the record's `2026-11-14_linear_gram`, NEG; this day's `twisted_gram/` tests, a Gram multiplies over
   primes where the form adds); Connes's thermodynamic route (named by Tom, not read here for a door).
 
 ## The join with the Ramanujan bound: `HeatRamanujan.lean` (`RH.HeatRamanujan`)
@@ -65,5 +64,37 @@ other 173 whole-file modules.
 * **Zero-level join.** `pairSum q β = q^β + q^{1−β}`; `pairSum_sq_le_iff`: for `q > 0`, `q ≠ 1`,
   `(q^β + q^{1−β})² ≤ 4q ↔ β = ½`, from `(q^β + q^{1−β})² = 4q + (q^β − q^{1−β})²`; `heat_eq_zero_of_onLine`; **`rh_iff_ramanujan_pairs`**:
   RH holds exactly when every zero's pair is within the bound at every prime.
-* What it does not give: the window join runs one way (heat ⇒ RH ⇒ bound). The zero-level door is decided by one prime: the
-  proof of `⇐` uses only `p = 2`, so it restates RH zero by zero and does not add an input.
+* The way back and the zero level with every prime are `BoundGivesHeat.lean` (next section). The real-pair door
+  `rh_iff_ramanujan_pairs` is decided by one prime (its `⇐` uses only `p = 2`).
+
+## The bound gives the heat back: `BoundGivesHeat.lean` (`RH.BoundGivesHeat`)
+
+Tom, 2026-11-19: "fix this", "its pretty obvious how it bring the heat back", "thats what I thought". Compiled with
+`lake env lean`; no errors, no warnings; sealed whole (`Vendor/Whole/Nov19/BoundGivesHeat.lean`, 47 theorems, none outside
+`[propext, Classical.choice, Quot.sound]`); it loads with the other 174 whole-file modules.
+
+* The deficit of a Hecke step is the heat: `4q·W(v) − W(T_q v) = q·W(v(·+L) − v(·−L))`, `L = log q`, and on a zero the
+  odd difference carries `2 sinh((ρ − ½)L)`.
+* **Window door.** `RamanujanAt q`: `W(T_q v) ≤ 4q·W(v)` on pole-free windows, at the one prime `q`. Applied to
+  `v = c(·+S/2) + c(·−S/2)` (`c` a centred pole-free piece), whose Hecke image is four translates of `c`, the Gram identity
+  (`weilS_two`, `weilSB_two_two`) gives `pairAt_secondDiff_le`: `Q(S + 2L) + Q(S − 2L) − 2Q(S) ≤ 2(Q(0) − Q(2L))` for the
+  pairing `Q(S)` of `c` with its translate, at every `S`. A second difference bounded along `2L` keeps `Q` below a quadratic
+  (`seq_le_quadratic`), from its values on one compact range (`pairAt_bounded`, the sealed `weilSB_far_eq` with
+  `|ψ(t) − t| ≤ t² + t`): `pairAt_le_sq`, `Q(log x + a + 1/8) ≤ A(log x / 2L + 1)²`, so `≤ C x^e` at every `e > 0`
+  (`pairAt_le_rpow`). That is the one-sided bound of the sealed far-pairing door with `σ = 1`, applied as the dilation
+  door applies it: **`riemannHypothesis_of_ramanujanAt`**. The dilation door used every dilation `S/2` to reach every
+  distance; here one dilation `log q` and every separation of the two copies reach them.
+* Joins: `rh_iff_ramanujanAt` (every prime `q`), `riemannHypothesis_of_ramanujanBound` (through `q = 2`),
+  `rh_iff_ramanujanBound`, **`paysHeat_of_ramanujanBound`** (the bound gives every pair's heat paid at every level),
+  `paysHeat_iff_ramanujanBound`, **`dilationRamanujan_iff_ramanujanBound`**, `dilationRamanujan_iff_ramanujanAt`. The
+  Companion doors `door_68`, `72`, `316` ask `PhotonFreePositivity` and `WeilTriangle` beside `RamanujanBound`; the bound
+  alone is now a door.
+* **Zero level, every prime.** `lap_heckeW`: the Hecke step multiplies the transform of a piece at `ρ − ½` by
+  `q^ρ + q^{1−ρ}`, the complex pair with the zero's height in it. `normSq_heckePair`:
+  `|q^ρ + q^{1−ρ}|² = 4q(sinh²((β − ½) log q) + cos²(γ log q))`; `pairWithin_iff`: within the bound exactly when
+  `sinh²((β − ½) log q) ≤ sin²(γ log q)`, the pair's heat at the step `log q` paid by its turn. `not_pairWithin_of_band`: the
+  prime `q` clears every zero with `|β − ½| ≥ 1/log q`; `exists_offLine_pairWithin`: at every `q` some point off the line
+  passes (`β − ½ = arsinh 1 / log q`, `γ = π/(2 log q)`), so no single prime decides; **`rh_iff_pairsWithin`**: RH exactly
+  when every zero is within the bound at every prime (the `⇐` takes a prime past `e^{1/(β − ½)}`).
+* What it is: an equivalence. The open input of the window door is `RamanujanAt q` at one prime, RH-strength
+  (`rh_iff_ramanujanAt`); at the zero level any infinite set of primes decides, and the bands `1/log p` shrink with `p`.
