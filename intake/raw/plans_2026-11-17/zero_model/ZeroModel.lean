@@ -1,18 +1,17 @@
 /-
-The zero-side model of `NOTES.md`, on the sealed explicit formula.
+The Weil form from the zero side, on the explicit formula for windows.
 
-The record has the explicit formula on windows, sealed in `Vendor/Whole/Nov05/EFBridge.lean`:
-`W_x(g) = Σ_{ρ on the line} m_ρ ĝ(γ)² + Σ_{ρ off the line} m_ρ (A_g(ρ)² − B_g(ρ)²)`, each zero's payment `A² − B²`, the
-bound `|B_g(ρ)| ≤ sinh(|δ| a) ∫|g|`, and (in `Vendor/Whole/Nov15/PhotonFreeDoor.lean`) that an off-line zero gives a
-window of some level with negative form. What the model's runs (E1, E2, E3) add is stated here on those:
-* the four zeros of a quadruple pay the same amount (the model's `4 Re ĝ(z)²`);
-* under RH the form is the sum of squares at the zeros (E1);
-* a negative form at a level names an off-line zero whose sinh part beats its cosh part on that window (E2), and that
-  zero's distance from the line is bounded below by the window (the dependence on `δ` in E3);
-The single sign change of E2 and E3 is already sealed and is not repeated here: `RH.Connections.NullWindow.critical_level`
-(if RH fails, positivity holds below one level `y*` and fails above it), with `critical_level_closed`,
-`critical_level_no_gap` and `null_vector_critical`. The level at which a given off-line zero is first seen (E3's table)
-is not proved here.
+The explicit formula on windows (`RH.EFBridge`) writes
+`W_x(g) = Σ_{ρ on the line} m_ρ ĝ(γ)² + Σ_{ρ off the line} m_ρ (A_g(ρ)² − B_g(ρ)²)`, where for `ρ = ½ + δ + iγ` the
+cosh part is `A_g(ρ) = ∫ g cosh(δt) cos(γt)` and the sinh part is `B_g(ρ) = ∫ g sinh(δt) sin(γt)`, and it bounds
+`|B_g(ρ)| ≤ sinh(|δ| a) ∫|g|` for a window of half-width `a`. On that formula:
+* the four zeros `ρ, ρ̄, 1 − ρ, 1 − ρ̄` of a quadruple pay the same amount `A² − B²` (`payment_quadruple`);
+* under the Riemann hypothesis the form is the sum of squares at the zeros (`weilForm_eq_onLine_of_rh`);
+* a negative form names an off-line zero whose sinh part beats its cosh part on that window
+  (`exists_offLine_of_weilForm_neg`), and that zero's cosh part is smaller than `sinh(|δ| a) ∫|g|`
+  (`exists_offLine_cosh_small_of_weilForm_neg`);
+* if at every integer level `n ≥ 4` no off-line zero's sinh part beats its cosh part on a window of zero pole moment,
+  the Riemann hypothesis holds (`riemannHypothesis_of_parts`).
 -/
 import Vendor.Whole.Nov05.EFBridge
 import Definitions.Def_RH_Thesis_Transfer
@@ -26,20 +25,23 @@ open MeasureTheory RH.Thesis RH.Thesis.Xi RH.EFBridge RH.Thesis.Transfer
 
 /-! ### The quadruple of an off-line zero -/
 
-/-- The cosh part of a window at `ρ̄` is its cosh part at `ρ`. -/
+/-- The cosh part of a window at `ρ̄` equals its cosh part at `ρ`. On the level-certificate route (the zero-side door
+`riemannHypothesis_of_parts`). -/
 theorem coshPart_conj (g : ℝ → ℝ) (ρ : ℂ) : coshPart g ((starRingEnd ℂ) ρ) = coshPart g ρ := by
   unfold coshPart
   refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
   simp [Real.cos_neg]
 
-/-- The sinh part of a window at `ρ̄` is minus its sinh part at `ρ`. -/
+/-- The sinh part of a window at `ρ̄` is minus its sinh part at `ρ`. On the level-certificate route (the zero-side
+door `riemannHypothesis_of_parts`). -/
 theorem sinhPart_conj (g : ℝ → ℝ) (ρ : ℂ) : sinhPart g ((starRingEnd ℂ) ρ) = -sinhPart g ρ := by
   unfold sinhPart
   rw [← integral_neg]
   refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
   simp [Real.sin_neg]
 
-/-- The cosh part of a window at `1 − ρ` is its cosh part at `ρ`. -/
+/-- The cosh part of a window at `1 − ρ` equals its cosh part at `ρ`. On the level-certificate route (the zero-side
+door `riemannHypothesis_of_parts`). -/
 theorem coshPart_one_sub (g : ℝ → ℝ) (ρ : ℂ) : coshPart g (1 - ρ) = coshPart g ρ := by
   unfold coshPart
   refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
@@ -47,7 +49,8 @@ theorem coshPart_one_sub (g : ℝ → ℝ) (ρ : ℂ) : coshPart g (1 - ρ) = co
   have h2 : (1 - ρ).im * t = -(ρ.im * t) := by simp
   simp only [h1, h2, Real.cosh_neg, Real.cos_neg]
 
-/-- The sinh part of a window at `1 − ρ` is its sinh part at `ρ`. -/
+/-- The sinh part of a window at `1 − ρ` equals its sinh part at `ρ`. On the level-certificate route (the zero-side
+door `riemannHypothesis_of_parts`). -/
 theorem sinhPart_one_sub (g : ℝ → ℝ) (ρ : ℂ) : sinhPart g (1 - ρ) = sinhPart g ρ := by
   unfold sinhPart
   refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
@@ -55,8 +58,9 @@ theorem sinhPart_one_sub (g : ℝ → ℝ) (ρ : ℂ) : sinhPart g (1 - ρ) = si
   have h2 : (1 - ρ).im * t = -(ρ.im * t) := by simp
   simp only [h1, h2, Real.sinh_neg, Real.sin_neg, neg_mul_neg]
 
-/-- **The four zeros of a quadruple pay the same amount**: `A² − B²` takes the same value at `ρ`, `ρ̄`, `1 − ρ` and
-`1 − ρ̄`. On the route: the model's off-line term `4 Re ĝ(z)²` is four equal terms of the sealed explicit formula. -/
+/-- The four zeros of a quadruple pay the same amount: `A_g² − B_g²` takes the same value at `ρ`, `ρ̄`, `1 − ρ` and
+`1 − ρ̄`, where `A_g` and `B_g` are the cosh and sinh parts of the window `g`. On the level-certificate route: an
+off-line quadruple enters the explicit formula as four equal terms, `4 Re ĝ(ρ)²` in all. -/
 theorem payment_quadruple (g : ℝ → ℝ) (ρ : ℂ) :
     coshPart g ((starRingEnd ℂ) ρ) ^ 2 - sinhPart g ((starRingEnd ℂ) ρ) ^ 2 = coshPart g ρ ^ 2 - sinhPart g ρ ^ 2 ∧
     coshPart g (1 - ρ) ^ 2 - sinhPart g (1 - ρ) ^ 2 = coshPart g ρ ^ 2 - sinhPart g ρ ^ 2 ∧
@@ -69,9 +73,10 @@ theorem payment_quadruple (g : ℝ → ℝ) (ρ : ℂ) :
 
 /-! ### The form from the zeros -/
 
-/-- **Under RH the Weil form of a window is the sum of squares of its transform at the zeros**:
-`W_x(g) = Σ_ρ m_ρ ĝ(γ)²`. On the route: the identity run E1 checks against the zeros stored by LMFDB; from the sealed
-explicit formula and `offLine_zero_of_rh`. -/
+/-- Under Mathlib's `RiemannHypothesis`, for every window `g` of a level `x > 1` the Weil form is the sum over the
+zeros of `ξ` of their multiplicity times the square of the window's cosine transform at their height:
+`W_x(g) = Σ_ρ m_ρ ĝ(γ)²`. On the level-certificate route: the form from the zero side when every zero is on the line,
+from the explicit formula and `offLine_zero_of_rh`. -/
 theorem weilForm_eq_onLine_of_rh (hRH : _root_.RiemannHypothesis) {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ}
     (hg : IsWindow x g) :
     weilForm x g = ∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) *
@@ -80,8 +85,9 @@ theorem weilForm_eq_onLine_of_rh (hRH : _root_.RiemannHypothesis) {x : ℝ} (hx 
   rw [offLine_zero_of_rh hRH g, add_zero] at h
   exact h
 
-/-- **A window on which no off-line zero's sinh part beats its cosh part has non-negative Weil form.** On the route:
-positivity at a level from a condition on the zeros alone; from the sealed explicit formula in real form. -/
+/-- If on a window `g` of a level `x > 1` no off-line zero of `ξ` has sinh part larger in square than its cosh part,
+the Weil form `W_x(g)` is nonnegative. On the level-certificate route (the zero-side door
+`riemannHypothesis_of_parts`). Positivity at a level from a condition on the zeros alone. -/
 theorem weilForm_nonneg_of_parts {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g)
     (h : ∀ u : XiZeros, u.val.re ≠ 1 / 2 → sinhPart g u.val ^ 2 ≤ coshPart g u.val ^ 2) :
     0 ≤ weilForm x g := by
@@ -94,8 +100,9 @@ theorem weilForm_nonneg_of_parts {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : 
     · exact le_rfl
     · exact mul_nonneg (RH.RungRoute.xiDivisor_nonneg u) (sub_nonneg.mpr (h u hu))
 
-/-- **A negative Weil form names an off-line zero**: if `W_x(g) < 0` for a window `g`, some zero `ρ` of `ξ` off the
-line has `A_g(ρ)² < B_g(ρ)²`. On the route: what a level "sees" in runs E2 and E3 is such a zero. -/
+/-- If `W_x(g) < 0` for a window `g` of a level `x > 1`, some zero `ρ` of `ξ` off the line has `A_g(ρ)² < B_g(ρ)²`:
+its sinh part beats its cosh part. On the level-certificate route (the zero-side door `riemannHypothesis_of_parts`). A
+level whose form is negative names such a zero. -/
 theorem exists_offLine_of_weilForm_neg {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g)
     (hneg : weilForm x g < 0) :
     ∃ u : XiZeros, u.val.re ≠ 1 / 2 ∧ coshPart g u.val ^ 2 < sinhPart g u.val ^ 2 := by
@@ -103,10 +110,10 @@ theorem exists_offLine_of_weilForm_neg {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} 
   push Not at hno
   exact absurd (weilForm_nonneg_of_parts hx hg hno) (not_le.mpr hneg)
 
-/-- **The zero a negative form names is at a distance the window bounds below**: if `W_x(g) < 0`, some off-line zero
-`ρ = ½ + δ + iγ` has `|A_g(ρ)| < sinh(|δ| a) ∫|g|`, `a = (log x)/2`. On the route: the dependence on the distance `δ` in
-run E3; a zero close to the line is seen only by a window whose cosh part nearly vanishes at it. From the sealed
-`abs_sinhPart_le`. -/
+/-- If `W_x(g) < 0` for a window `g` of a level `x > 1`, some off-line zero `ρ = ½ + δ + iγ` of `ξ` has
+`|A_g(ρ)| < sinh(|δ| a) ∫|g|`, `a = (log x)/2`, by the bound on the sinh part (`abs_sinhPart_le`). On the
+level-certificate route (the zero-side door `riemannHypothesis_of_parts`). A zero close to the line is seen only by a
+window whose cosh part nearly vanishes at it. -/
 theorem exists_offLine_cosh_small_of_weilForm_neg {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g)
     (hneg : weilForm x g < 0) :
     ∃ u : XiZeros, u.val.re ≠ 1 / 2 ∧
@@ -117,18 +124,19 @@ theorem exists_offLine_cosh_small_of_weilForm_neg {x : ℝ} (hx : 1 < x) {g : �
 
 /-! ### Positivity at a level -/
 
-/-- **Positivity at level `x` from the zeros**: if on every window of level `x` with zero pole moment no off-line
-zero's sinh part beats its cosh part, then `PFLevel x`. On the route: the level statement of the live path, from the
-zero side. -/
+/-- If on every window of level `x > 1` with zero pole moment no off-line zero of `ξ` has sinh part larger in square
+than its cosh part, then photon-free positivity holds at level `x` (`PFLevel x`). On the level-certificate route (the
+zero-side door `riemannHypothesis_of_parts`). The level statement from the zero side. -/
 theorem pfLevel_of_parts {x : ℝ} (hx : 1 < x)
     (h : ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
       ∀ u : XiZeros, u.val.re ≠ 1 / 2 → sinhPart g u.val ^ 2 ≤ coshPart g u.val ^ 2) :
     PFLevel x :=
   fun g hg hM => weilForm_nonneg_of_parts hx hg (h g hg hM)
 
-/-- **Door: RH from the parts of the off-line zeros at the integer levels.** If at every integer level `n ≥ 4`, on
-every window with zero pole moment, no off-line zero's sinh part beats its cosh part, then Mathlib's
-`RiemannHypothesis`. On the sealed `riemannHypothesis_of_pfLevel_ge_four`. -/
+/-- The zero-side door: if at every integer level `n ≥ 4`, on every window of level `n` with zero pole moment, no
+off-line zero of `ξ` has sinh part larger in square than its cosh part, then Mathlib's `RiemannHypothesis` holds,
+through `RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four`. On the level-certificate route: the levels
+`n ≥ 4` from a condition on the zeros. -/
 theorem riemannHypothesis_of_parts
     (h : ∀ n : ℕ, 4 ≤ n → ∀ g : ℝ → ℝ, IsWindow (n : ℝ) g → poleMoment g = 0 →
       ∀ u : XiZeros, u.val.re ≠ 1 / 2 → sinhPart g u.val ^ 2 ≤ coshPart g u.val ^ 2) :

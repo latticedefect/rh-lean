@@ -1,9 +1,10 @@
 /-
 The soft door: a lower bound for the Weil form that may grow like a power of the level.
 
-The sealed `RH.OneSided.zeta_ne_zero_of_photonFreePos` (`Vendor/Whole/Nov15/PhotonFreeDoor.lean`) proves `ζ(s) ≠ 0` for
+`RH.OneSided.zeta_ne_zero_of_photonFreePos` gives `ζ(s) ≠ 0` for
 `Re s > ½` from `0 ≤ weilForm x g` on every even window of zero pole moment, through the far-pairing door
-`zeta_ne_zero_of_oneSided_far`, which accepts a one-sided bound growing like `x^e` and returns no zero right of `½ + e`.
+`zeta_ne_zero_of_oneSided_far`, which accepts a one-sided bound growing like `x^e` and returns no zero right of
+`½ + e`.
 Positivity is used there once, on the mirror window of a pole-free piece. Here the same argument is run with
 
   `SoftLower e C`:  `−C · x^e · ∫ g² ≤ weilForm x g`  on every pole-free window `g` of every level `x > 1`.
@@ -40,14 +41,16 @@ open MeasureTheory Set Filter Topology
 open RH.CrossPairing RH.LevinsonStep RH.Thesis RH.Thesis.PhotonFree
 
 /-- The Weil form is bounded below on pole-free windows by a power of the level: for every level `x > 1` and every
-window `g` of level `x` with zero pole moment, `−C · x^e · ∫ g² ≤ weilForm x g`. Proof path: the one-sided route; the
-hypothesis of the soft door, positivity with a loss that may grow with the level. -/
+window `g` of level `x` with zero pole moment, `−C · x^e · ∫ g² ≤ weilForm x g`. On the one-sided route (the soft door
+`riemannHypothesis_of_softLower`). It is the soft door's hypothesis: positivity with a loss that may grow with the
+level. -/
 def SoftLower (e C : ℝ) : Prop :=
   ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
     -(C * x ^ e * ∫ w, g w ^ 2) ≤ weilForm x g
 
-/-- The mirror window of a piece `p` on `[0, a]` has `∫ (mirror)² ≤ 4 ∫ p²`, at every distance `S`. Proof path: the
-one-sided route; it keeps the `L²` size in `SoftLower` independent of the distance between the two pieces. -/
+/-- For a piece `p` supported in `[0, a]`, `a > 0`, and every distance `S > a`, its mirror window satisfies
+`∫ (mirror)² ≤ 4 ∫ p²`. On the one-sided route (the soft door `riemannHypothesis_of_softLower`). It keeps the `L²`
+size in `SoftLower` independent of the distance between the two pieces. -/
 lemma integral_mirrorWin_sq_le {a S : ℝ} {p : ℝ → ℝ} (hp : IsBump 0 a p) (ha : 0 < a) (hS : a < S) :
     ∫ w, mirrorWin a S p w ^ 2 ≤ 4 * ∫ w, p w ^ 2 := by
   have hpt : ∀ w, mirrorWin a S p w = p ((a - S) / 2 - w) + p (w - (S - a) / 2) := by
@@ -92,10 +95,10 @@ lemma integral_mirrorWin_sq_le {a S : ℝ} {p : ℝ → ℝ} (hp : IsBump 0 a p)
         rw [hsplit, e1, e2]
         ring
 
-/-- **The soft bound gives the one-sided bound, with a loss.** If `SoftLower e C` holds with `C ≥ 0`, then for a piece
-`φ` on `[0, a]` with pole-free piece `p = φ″ − φ/4`, and every `S > a`:
-`−weilSB (p(a − ·)) (shift S p) ≤ (weilS (p(a − ·)) + weilS p)/2 + C · e^{(S+a)e} · 2 ∫ p²`. Proof path: the one-sided
-route; the hypothesis of the far-pairing door, with the growth `x^e` that door allows. -/
+/-- If `SoftLower e C` holds with `C ≥ 0`, then for a piece `φ` on `[0, a]` with pole-free piece `p = φ″ − φ/4` and
+every `S > a`, `−weilSB (p(a − ·)) (shift S p) ≤ (weilS (p(a − ·)) + weilS p)/2 + C · (e^{S+a})^e · 2 ∫ p²`: the soft
+bound gives the one-sided bound of the far pairing, with a loss. On the one-sided route (the soft door
+`riemannHypothesis_of_softLower`). It is the far-pairing door's hypothesis, with the growth `x^e` that door allows. -/
 theorem neg_weilSB_le_of_softLower {e C : ℝ} (hC : 0 ≤ C) (h : SoftLower e C) {a : ℝ} {φ : ℝ → ℝ}
     (hφ : IsBump 0 a φ) (ha : 0 < a) {S : ℝ} (hS : a < S) :
     -weilSB (fun w => polePiece φ (a - w)) (shift S (polePiece φ))
@@ -121,10 +124,9 @@ theorem neg_weilSB_le_of_softLower {e C : ℝ} (hC : 0 ≤ C) (h : SoftLower e C
   rw [hsp]
   linarith
 
-/-- **The soft door, graded.** If the Weil form is bounded below on pole-free windows by `−C · x^e · ∫ g²` at every
-level `x`, with `e > 0` and `C ≥ 0`, then `ζ(s) ≠ 0` for every `s` with `Re s > ½ + e`. Proof path: the one-sided
-route; the far-pairing door on a pole-free piece and its mirror image, the exponent of the loss being the width of the
-strip left open. -/
+/-- The soft door, graded: if `SoftLower e C` holds with `e > 0` and `C ≥ 0`, then `ζ(s) ≠ 0` for every `s` with
+`Re s > ½ + e`. On the one-sided route (the soft door `riemannHypothesis_of_softLower`). The far-pairing door is run
+on a pole-free piece and its mirror image, and the exponent of the loss is the width of the strip it leaves. -/
 theorem zeta_ne_zero_of_softLower {e C : ℝ} (he : 0 < e) (hC : 0 ≤ C) (h : SoftLower e C) (s : ℂ)
     (hs : 1 / 2 + e < s.re) : riemannZeta s ≠ 0 := by
   by_cases hs1 : s = 1
@@ -199,9 +201,9 @@ theorem zeta_ne_zero_of_softLower {e C : ℝ} (he : 0 < e) (hC : 0 ≤ C) (h : S
     exact mul_ne_zero (neg_ne_zero.mpr hs0) (mul_ne_zero (Complex.exp_ne_zero _)
       (mul_ne_zero (mul_ne_zero (Complex.exp_ne_zero _) (mul_ne_zero hq hlap)) (mul_ne_zero hq hlap)))
 
-/-- **The soft door.** If for every `e > 0` there is `C ≥ 0` with `−C · x^e · ∫ g² ≤ weilForm x g` on every pole-free
-window of every level `x > 1`, then Mathlib's `RiemannHypothesis` holds. Proof path: a door of the one-sided route; its
-hypothesis is positivity with a loss growing slower than every power of the level. -/
+/-- The soft door: if for every `e > 0` there is `C ≥ 0` with `SoftLower e C`, then Mathlib's `RiemannHypothesis`
+holds. On the one-sided route: its hypothesis is positivity with a loss growing slower than every power of the level.
+-/
 theorem riemannHypothesis_of_softLower (h : ∀ e : ℝ, 0 < e → ∃ C : ℝ, 0 ≤ C ∧ SoftLower e C) :
     _root_.RiemannHypothesis :=
   RH.riemann_hypothesis_of_zeta_ne_zero fun s hs => by
@@ -209,7 +211,8 @@ theorem riemannHypothesis_of_softLower (h : ∀ e : ℝ, 0 < e → ∃ C : ℝ, 
     exact zeta_ne_zero_of_softLower (by linarith) hC hsoft s (by linarith)
 
 /-- Mathlib's `RiemannHypothesis` gives `SoftLower e 0` for every `e`: the Weil form is nonnegative on pole-free
-windows. Proof path: the one-sided route; the converse of the soft door. -/
+windows. On the one-sided route (the soft door `riemannHypothesis_of_softLower`). It is the converse of the soft door.
+-/
 theorem softLower_zero_of_riemannHypothesis (hRH : _root_.RiemannHypothesis) (e : ℝ) : SoftLower e 0 := by
   intro x hx g hg hM
   have hpf : PhotonFreePositivity :=
@@ -217,16 +220,16 @@ theorem softLower_zero_of_riemannHypothesis (hRH : _root_.RiemannHypothesis) (e 
   have := hpf x hx g hg hM
   simpa using this
 
-/-- Mathlib's `RiemannHypothesis` holds exactly when, for every `e > 0`, the Weil form on pole-free windows is bounded
-below by `−C · x^e · ∫ g²` at every level `x`, for some `C ≥ 0`. Proof path: the one-sided route; it states the route's
-open input as a growth bound instead of a sign. -/
+/-- Mathlib's `RiemannHypothesis` holds exactly when, for every `e > 0`, some `C ≥ 0` gives `SoftLower e C`. On the
+one-sided route (the soft door `riemannHypothesis_of_softLower`). It states the route's input as a growth bound
+instead of a sign. -/
 theorem riemannHypothesis_iff_softLower :
     _root_.RiemannHypothesis ↔ ∀ e : ℝ, 0 < e → ∃ C : ℝ, 0 ≤ C ∧ SoftLower e C :=
   ⟨fun hRH e _ => ⟨0, le_rfl, softLower_zero_of_riemannHypothesis hRH e⟩, riemannHypothesis_of_softLower⟩
 
-/-- If one constant `C ≥ 0` bounds the Weil form below at every level, `−C · ∫ g² ≤ weilForm x g` on pole-free
-windows, then Mathlib's `RiemannHypothesis` holds. Proof path: a door of the one-sided route; the soft door with no
-growth at all. -/
+/-- If one constant `C ≥ 0` gives `−C ∫ g² ≤ weilForm x g` on every pole-free window of every level `x > 1`, then
+Mathlib's `RiemannHypothesis` holds. On the one-sided route (the soft door `riemannHypothesis_of_softLower`). It is
+the soft door with no growth at all. -/
 theorem riemannHypothesis_of_bddBelow (C : ℝ) (hC : 0 ≤ C)
     (h : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
       -(C * ∫ w, g w ^ 2) ≤ weilForm x g) : _root_.RiemannHypothesis :=
@@ -238,10 +241,10 @@ theorem riemannHypothesis_of_bddBelow (C : ℝ) (hC : 0 ≤ C)
       mul_le_mul_of_nonneg_left hxe (mul_nonneg hC hI)
     linarith⟩
 
-/-- If for every `e > 0` the full Weil form at every level `x > 1` has the lower bound `−C x^e` against the `L²` norm
-(`LowerAt x (−C x^e)`), for some `C ≥ 0`, then Mathlib's `RiemannHypothesis` holds. Proof path: a door joining the
-one-sided route to the ground-state route; the bottom eigenvalue may be negative if it grows slower than every power of
-the level. -/
+/-- If for every `e > 0` there is `C ≥ 0` such that the full Weil form at every level `x > 1` has the lower bound
+`−C x^e` against the `L²` norm (`LowerAt x (−C x^e)`), then Mathlib's `RiemannHypothesis` holds. On the one-sided
+route, joined to the ground-state route: the bottom of the level's form may be negative if it grows slower than every
+power of the level. -/
 theorem riemannHypothesis_of_lowerAt_rpow
     (h : ∀ e : ℝ, 0 < e → ∃ C : ℝ, 0 ≤ C ∧
       ∀ x : ℝ, 1 < x → RH.Connections.NullWindow.LowerAt x (-(C * x ^ e))) : _root_.RiemannHypothesis :=
@@ -255,8 +258,8 @@ theorem riemannHypothesis_of_lowerAt_rpow
 
 open scoped ArithmeticFunction
 
-/-- `Σ_{n ≤ N} 1/√n ≤ 2 √N`. Proof path: the one-sided route; the size of the prime sum in the crude lower bound of
-the Weil form. -/
+/-- For every `N`, `Σ_{1 ≤ n ≤ N} 1/√n ≤ 2√N`. On the one-sided route (the soft door
+`riemannHypothesis_of_softLower`). It sizes the prime sum in the crude lower bound `weilForm_ge_crude`. -/
 lemma sum_inv_sqrt_le (N : ℕ) : ∑ n ∈ Finset.Icc 1 N, 1 / Real.sqrt (n : ℝ) ≤ 2 * Real.sqrt (N : ℝ) := by
   induction N with
   | zero => simp
@@ -274,8 +277,9 @@ lemma sum_inv_sqrt_le (N : ℕ) : ∑ n ∈ Finset.Icc 1 N, 1 / Real.sqrt (n : �
       nlinarith [sq_nonneg (Real.sqrt ((N + 1 : ℕ) : ℝ) - Real.sqrt (N : ℝ))]
     linarith
 
-/-- `Σ_{n ≤ x} Λ(n)/√n ≤ 2 log x · √x` for `x ≥ 1`. Proof path: the one-sided route; the prime weights of the Weil
-form summed with no cancellation. -/
+/-- For `x ≥ 1`, `Σ_{1 ≤ n ≤ x} Λ(n)/√n ≤ 2 log x · √x`. On the one-sided route (the soft door
+`riemannHypothesis_of_softLower`). It sums the prime weights of the Weil form with no cancellation, for
+`weilForm_ge_crude`. -/
 lemma sum_vonMangoldt_div_sqrt_le {x : ℝ} (hx : 1 ≤ x) :
     ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, Λ n / Real.sqrt (n : ℝ) ≤ 2 * Real.log x * Real.sqrt x := by
   have hN : ((⌊x⌋₊ : ℕ) : ℝ) ≤ x := Nat.floor_le (by linarith)
@@ -298,8 +302,8 @@ lemma sum_vonMangoldt_div_sqrt_le {x : ℝ} (hx : 1 ≤ x) :
         mul_le_mul_of_nonneg_left (by linarith [Real.sqrt_le_sqrt hN]) hlogx
     _ = 2 * Real.log x * Real.sqrt x := by ring
 
-/-- **The crude lower bound.** On every window `g` of a level `x > 1`,
-`−(5.39 + 4 log x √x) ∫ g² ≤ weilForm x g`. Proof path: the one-sided route; the first rung of the soft door, from the
+/-- The crude lower bound: on every window `g` of a level `x > 1`, `−(5.39 + 4 log x · √x) ∫ g² ≤ weilForm x g`. On
+the one-sided route (the soft door `riemannHypothesis_of_softLower`). It is the first rung of the soft door, from the
 size of the three parts of the form with no cancellation between the pole and the primes. -/
 theorem weilForm_ge_crude {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow x g) :
     -((5.39 + 4 * Real.log x * Real.sqrt x) * ∫ w, g w ^ 2) ≤ weilForm x g := by
@@ -323,9 +327,9 @@ theorem weilForm_ge_crude {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindo
   unfold weilForm
   linarith
 
-/-- **The first rung.** For every `e > ½` the Weil form on pole-free windows is bounded below by
-`−(5.39 + 4/(e − ½)) · x^e · ∫ g²` at every level `x > 1`: `SoftLower e C` holds with no hypothesis. Proof path: the
-one-sided route; the input of the soft door at the exponents the crude bound reaches. -/
+/-- The first rung: for every `e > ½` there is `C ≥ 0`, namely `C = 5.39 + 4/(e − ½)`, with `SoftLower e C`. On the
+one-sided route (the soft door `riemannHypothesis_of_softLower`). It is the soft door's input at the exponents the
+crude bound reaches. -/
 theorem softLower_crude {e : ℝ} (he : 1 / 2 < e) : ∃ C : ℝ, 0 ≤ C ∧ SoftLower e C := by
   have hδ : 0 < e - 1 / 2 := by linarith
   have hC : 0 ≤ 5.39 + 4 / (e - 1 / 2) := by
@@ -352,8 +356,9 @@ theorem softLower_crude {e : ℝ} (he : 1 / 2 < e) : ∃ C : ℝ, 0 ≤ C ∧ So
   have h3 := mul_le_mul_of_nonneg_right h2 hI
   linarith
 
-/-- `ζ(s) ≠ 0` for `Re s > 1`, through the soft door with the crude bound as its input. Proof path: the one-sided
-route; the door returns the classical region when fed the bound that uses no cancellation. -/
+/-- `ζ(s) ≠ 0` for `Re s > 1`, through the soft door with the crude bound as its input. On the one-sided route (the
+soft door `riemannHypothesis_of_softLower`). The door returns the classical region when fed the bound that uses no
+cancellation. -/
 theorem zeta_ne_zero_of_one_lt_re_of_softLower (s : ℂ) (hs : 1 < s.re) : riemannZeta s ≠ 0 := by
   obtain ⟨C, hC, h⟩ := softLower_crude (e := s.re / 2) (by linarith)
   exact zeta_ne_zero_of_softLower (by linarith) hC h s (by linarith)

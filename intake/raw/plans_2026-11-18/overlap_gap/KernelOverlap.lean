@@ -1,10 +1,11 @@
 /-
-`RH.OverlapGap` (the kernel itself) — the cut-overlap door with the kernel of `ξ` uncut.
+The ground-state overlap door with the kernel of `ξ` itself, uncut.
 
 A ground state vanishes outside its window, so its overlap with the kernel cut sharply at the window's edge is its
-overlap `∫ θ Φ` with the kernel itself. The overlap with the smooth cut `Φ_X`, `X = (log x)/2 − 1`, differs from it by
-at most `(a + ½) C₀ e^{−3X}` (`abs_overlap_kernel_sub_cut_le`), which tends to 0 with the level, so an overlap `δ`
-with the kernel gives an overlap `δ/2` with the smooth cut from some level on, and the sealed cut door applies.
+overlap `∫ θ Φ` with the kernel itself. Its overlap with the smooth cut `Φ_X`, `X = (log x)/2 − 1`, differs from that
+by at most `(a + ½) C₀ e^{−3X}` (`abs_overlap_kernel_sub_cut_le`), which tends to 0 as the level grows. So an
+overlap of at least `δ` with the kernel gives an overlap of at least `δ/2` with the smooth cut from some level on, and
+the cut door `riemannHypothesis_of_cut_overlap` applies (`riemannHypothesis_of_xiKernel_overlap`).
 -/
 import Vendor.Whole.Nov18.GroundStateExists
 import Vendor.Whole.Nov17.KernelCut
@@ -13,9 +14,10 @@ open MeasureTheory Set Filter Topology RH.Thesis RH.Connections.NullWindow
 
 namespace RH.OverlapGap
 
-/-- For a unit `L²` function `θ` vanishing outside `[−a, a]` and a cut at `X ≥ 0`:
-`|∫ θ Φ − ∫ θ Φ_X| ≤ (a + ½) C₀ e^{−3X}`, where `|Φ(u)| ≤ C₀ e^{−3|u|}`. On the null-window route: the overlap with
-the kernel of `ξ` and the overlap with its cut differ by the kernel's tail beyond the cut. -/
+/-- Let `θ` be an `L²` function with `∫ θ² = 1` that vanishes outside `[−a, a]`, `a ≥ 0`, and let `C₀ ≥ 0` bound the
+kernel of `ξ` as `|Φ(u)| ≤ C₀ e^{−3|u|}`. Then for every cut `X ≥ 0`, `|∫ θ Φ − ∫ θ Φ_X| ≤ (a + ½) C₀ e^{−3X}`, where
+`Φ_X = xiCut X`: the two overlaps differ by at most the kernel's tail beyond the cut. On the ground-state overlap
+route (the uncut-kernel door `riemannHypothesis_of_xiKernel_overlap`). -/
 theorem abs_overlap_kernel_sub_cut_le {θ : ℝ → ℝ} {a : ℝ} (ha : 0 ≤ a) (hL : MemLp θ 2 volume)
     (hsupp : ∀ w, a < |w| → θ w = 0) (hunit : ∫ w, θ w ^ 2 = 1) {C₀ : ℝ} (hC0 : 0 ≤ C₀)
     (hC : ∀ u, |xiKernel u| ≤ C₀ * Real.exp (-(3 * |u|))) {X : ℝ} (hX : 0 ≤ X) :
@@ -52,10 +54,11 @@ theorem abs_overlap_kernel_sub_cut_le {θ : ℝ → ℝ} {a : ℝ} (ha : 0 ≤ a
   calc |∫ w, (θ w * xiKernel w - θ w * xiCut X w)| ≤ (∫ w, |θ w|) * K := key
     _ ≤ (a + 1 / 2) * K := mul_le_mul_of_nonneg_right hN hK0
 
-/-- **Door.** Ground states `θ k` at levels `x k → ∞` whose overlap with the kernel of `ξ` itself, `|∫ θ_k Φ|`, stays
-above one `δ > 0` give Mathlib's `RiemannHypothesis`. On the null-window route: `riemannHypothesis_of_cut_overlap`
-with the kernel uncut, which is the kernel cut sharply at the window's edge, since a ground state vanishes outside its
-window. -/
+/-- The uncut-kernel door. Ground states `θ k` at levels `x k` tending to infinity, with eigenvalues `m k`, whose
+overlap `|∫ θ_k Φ|` with the kernel of `ξ` itself stays at least one `δ > 0`, give Mathlib's `RiemannHypothesis`: from
+some level on the overlap with the cut `xiCut ((log x k)/2 − 1)` is at least `δ/2`, and
+`riemannHypothesis_of_cut_overlap` applies. On the ground-state overlap route: the cut door with no cut in its input.
+-/
 theorem riemannHypothesis_of_xiKernel_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m : ℕ → ℝ)
     (θ : ℕ → ℝ → ℝ) (hgs : ∀ k, IsGroundState (x k) (m k) (θ k)) (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k, δ ≤ |∫ w, θ k w * xiKernel w|) : _root_.RiemannHypothesis := by
@@ -99,9 +102,10 @@ theorem riemannHypothesis_of_xiKernel_overlap (x : ℕ → ℝ) (hx : Tendsto x 
   exact riemannHypothesis_of_cut_overlap (fun k => x (k + k₀)) (hx.comp (tendsto_add_atTop_nat k₀))
     (fun k => m (k + k₀)) (fun k => θ (k + k₀)) (fun k => hgs (k + k₀)) (δ / 2) (by positivity) hov'
 
-/-- **Door at the bottom, with the kernel uncut.** Levels `x k > 1` tending to infinity and a `δ > 0` that every
-ground state at the bottom of each level keeps as its overlap with the kernel of `ξ`, `|∫ θ Φ| ≥ δ`, give Mathlib's
-RH. On the null-window route: `RH.GroundExists.riemannHypothesis_of_ground_overlap` with no cut in its one input. -/
+/-- The uncut-kernel door at the bottom. Levels `x k > 1` tending to infinity and a `δ > 0` such that every ground
+state at the bottom of the form at each level (`RH.GroundExists.bottom`) has `|∫ θ Φ| ≥ δ` give Mathlib's
+`RiemannHypothesis`; the ground states come from `RH.GroundExists.groundState_exists_of_one_lt`. On the ground-state
+overlap route: the input of `RH.GroundExists.riemannHypothesis_of_ground_overlap` with the kernel uncut. -/
 theorem riemannHypothesis_of_ground_xiKernel_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop)
     (hx1 : ∀ k, 1 < x k) (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k θ, IsGroundState (x k) (RH.GroundExists.bottom (x k)) θ → δ ≤ |∫ w, θ w * xiKernel w|) :
@@ -109,11 +113,11 @@ theorem riemannHypothesis_of_ground_xiKernel_overlap (x : ℕ → ℝ) (hx : Ten
   choose θ hθ using fun k => RH.GroundExists.groundState_exists_of_one_lt (hx1 k)
   exact riemannHypothesis_of_xiKernel_overlap x hx _ θ hθ δ hδ fun k => hov k (θ k) (hθ k)
 
-/-- **The widening step from the overlap with the kernel**: with levels and `δ` as in
-`riemannHypothesis_of_ground_xiKernel_overlap`, for every `n ≥ 3` with photon-free positivity at level `n`,
-`0 ≤ W_n(g)` for every window `g` of level `n + 1` with zero pole moment (the statement of
-`RH.Stitch.TransferStep.widen_core_ge_three`). On the route: the hypothesis of `RH.Stitch.riemannHypothesis_of_widen_core`
-at `n ≥ 3`, through `widen_core_iff_riemannHypothesis`. -/
+/-- Under the hypotheses of `riemannHypothesis_of_ground_xiKernel_overlap`, for every `n ≥ 3` with photon-free
+positivity at level `n` (`PFLevel n`), the Weil form at level `n` is nonnegative on every window of level `n + 1` with
+zero pole moment. This is the statement of `RH.Stitch.TransferStep.widen_core_ge_three`, obtained through
+`widen_core_iff_riemannHypothesis`. On the ground-state overlap route: it gives the root's widening step from the
+overlap with the uncut kernel. -/
 theorem widen_core_ge_three_of_ground_xiKernel_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop)
     (hx1 : ∀ k, 1 < x k) (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k θ, IsGroundState (x k) (RH.GroundExists.bottom (x k)) θ → δ ≤ |∫ w, θ w * xiKernel w|)

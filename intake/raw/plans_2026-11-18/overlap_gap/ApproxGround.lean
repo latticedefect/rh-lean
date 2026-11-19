@@ -1,12 +1,12 @@
 /-
-`RH.OverlapGap` (approximate ground states) — the cut-overlap doors with the eigen-equation holding up to a width.
+The ground-state overlap doors with the eigen-equation holding up to a width.
 
-An approximate ground state at level `x` with bottom `m` and width `η` (`IsApproxGround`) is a unit even `L²` function
-of the window whose eigen-equation holds up to `η`: `|B_x(ψ, h) − m ∫ ψ h| ≤ η (∫ h²)^{1/2}`. A ground state is one
-with width 0 (`isApproxGround_of_isGroundState`). The sealed cut-overlap doors use the eigen-equation once, in
-`m ∫ θ h = B_∞(h, θ)`; here it holds up to `η (∫ h²)^{1/2}` (`approxGround_pairing`), and the
-mollified cuts of the kernel are bounded in `L²` uniformly in the cut (`integral_sq_mol_xiCut_le`), so the doors go
-through with widths tending to 0.
+An approximate ground state at level `x` with bottom `m` and width `η` (`IsApproxGround`) is an even unit `L²`
+function in the window whose eigen-equation holds up to `η`: `|B_x(ψ, h) − m ∫ ψ h| ≤ η (∫ h²)^{1/2}` for every
+window `h`. A ground state is one of width 0 (`isApproxGround_of_isGroundState`). The cut-overlap doors use the
+eigen-equation once, as `m ∫ θ h = B_∞(h, θ)`; for an approximate ground state this holds up to `η (∫ h²)^{1/2}`
+(`approxGround_pairing`), and the mollified cuts of the kernel are bounded in `L²` uniformly in the cut
+(`integral_sq_mol_xiCut_le`), so the doors go through when the widths tend to 0.
 -/
 import Vendor.Whole.Nov18.GroundStateExists
 import Vendor.Whole.Nov17.KernelCut
@@ -15,27 +15,29 @@ open MeasureTheory Set Filter Topology RH.Thesis RH.Connections.NullWindow
 
 namespace RH.OverlapGap
 
-/-- **An approximate ground state at level `x`** with bottom `m` and width `η`: `m` is a lower bound of the form at
-level `x`, and `ψ` is an even `L²` function vanishing outside the window, with `∫ ψ² = 1`, such that
-`|B_x(ψ, h) − m ∫ ψ h| ≤ η (∫ h²)^{1/2}` for every window `h` of level `x`. On the null-window route: a unit vector in
-the span of the states of the level whose eigenvalues lie within `η` of `m`, which the cut kernel of `ξ` can overlap
-when the bottom state alone has too small a gap above it. -/
+/-- An approximate ground state at level `x` with bottom `m` and width `η`: `m` is a lower bound of the form at level
+`x` (`LowerAt x m`), and `ψ` is an even `L²` function vanishing outside `[−(log x)/2, (log x)/2]`, with `∫ ψ² = 1`,
+such that `|B_x(ψ, h) − m ∫ ψ h| ≤ η (∫ h²)^{1/2}` for every window `h` of level `x`, where `B_x` is the polarised
+Weil form at level `x` (`weilB x`). On the ground-state overlap route (the approximate ground-state door
+`riemannHypothesis_of_approx_ground_overlap`). The overlap with the cut kernel may be asked of such a vector instead
+of an exact ground state. -/
 def IsApproxGround (x m η : ℝ) (ψ : ℝ → ℝ) : Prop :=
   LowerAt x m ∧ MemLp ψ 2 volume ∧ (∀ w, ψ (-w) = ψ w) ∧ (∀ w, Real.log x / 2 < |w| → ψ w = 0) ∧
     ∫ w, ψ w ^ 2 = 1 ∧
     ∀ h : ℝ → ℝ, IsWindow x h → |weilB x ψ h - m * ∫ w, ψ w * h w| ≤ η * Real.sqrt (∫ w, h w ^ 2)
 
-/-- A ground state is an approximate ground state of width 0. On the null-window route: the doors below contain the
-ground-state doors. -/
+/-- A ground state at level `x` with bottom `m` is an approximate ground state of width 0. On the ground-state overlap
+route: the approximate doors contain the exact ground-state doors. -/
 theorem isApproxGround_of_isGroundState {x m : ℝ} {θ : ℝ → ℝ} (hgs : IsGroundState x m θ) :
     IsApproxGround x m 0 θ := by
   obtain ⟨hlow, hL, hev, hsupp, hunit, heq⟩ := hgs
   refine ⟨hlow, hL, hev, hsupp, hunit, fun h hh => ?_⟩
   rw [(heq h hh).2, sub_self, abs_zero, zero_mul]
 
-/-- For an approximate ground state `ψ` of level `x` with bottom `m` and width `η`, and a window `h` of level
-`1 < y ≤ x`: `|m ∫ ψ h − B_∞(h, ψ)| ≤ η (∫ h²)^{1/2}`. On the null-window route: the bottom times the overlap with a
-window is the form's pairing of that window with the state, up to the width. -/
+/-- For an approximate ground state `ψ` at level `x` with bottom `m` and width `η`, and a window `h` of a level `y`
+with `1 < y ≤ x`, `|m ∫ ψ h − B_∞(h, ψ)| ≤ η (∫ h²)^{1/2}`, where `B_∞` is the whole-line polarised Weil form
+(`weilBInf`): the bottom times the overlap with `h` is the form's pairing of `h` with `ψ`, up to the width. On the
+ground-state overlap route (the approximate ground-state doors). -/
 theorem approxGround_pairing {x m η : ℝ} {ψ : ℝ → ℝ} (hag : IsApproxGround x m η ψ) {y : ℝ} {h : ℝ → ℝ}
     (hy : 1 < y) (hyx : y ≤ x) (hh : IsWindow y h) :
     |m * (∫ w, ψ w * h w) - weilBInf h ψ| ≤ η * Real.sqrt (∫ w, h w ^ 2) := by
@@ -45,9 +47,11 @@ theorem approxGround_pairing {x m η : ℝ} {ψ : ℝ → ℝ} (hag : IsApproxGr
   rw [weilBInf_comm, weilBInf_eq_weilB hy hyx hsupp hh.support, abs_sub_comm]
   exact heq h hhx
 
-/-- **Door.** Approximate ground states `ψ k` at levels `x k → ∞` with widths `η k → 0`, windows `h k` of the levels
-with `∫ h_k² ≤ B`, `B_∞(h k, ψ k) → 0` and `|∫ ψ_k h_k| ≥ δ > 0` give Mathlib's `RiemannHypothesis`. On the null-window
-route: `riemannHypothesis_of_overlap` with the eigen-equation holding up to the widths. -/
+/-- Approximate ground states `ψ k` at levels `x k` tending to infinity, with bottoms `m k` and widths `η k` tending
+to 0, together with windows `h k` of levels `y k`, `1 < y k ≤ x k`, with `∫ h_k² ≤ B`, `B_∞(h_k, ψ_k)` tending to 0
+and `|∫ ψ_k h_k| ≥ δ > 0`, give Mathlib's `RiemannHypothesis`: the bottoms tend to 0, and
+`riemannHypothesis_of_lowerAt_tendsto` applies. On the ground-state overlap route: `riemannHypothesis_of_overlap` with
+the eigen-equation holding up to the widths. -/
 theorem riemannHypothesis_of_approx_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m η : ℕ → ℝ)
     (hη : Tendsto η atTop (𝓝 0)) (ψ : ℕ → ℝ → ℝ) (hag : ∀ k, IsApproxGround (x k) (m k) (η k) (ψ k))
     (y : ℕ → ℝ) (hy : ∀ k, 1 < y k) (hyx : ∀ k, y k ≤ x k) (h : ℕ → ℝ → ℝ) (hh : ∀ k, IsWindow (y k) (h k))
@@ -74,9 +78,11 @@ theorem riemannHypothesis_of_approx_overlap (x : ℕ → ℝ) (hx : Tendsto x at
     linarith
   exact riemannHypothesis_of_lowerAt_tendsto x hx m hm fun k => (hag k).1
 
-/-- **Door.** Approximate ground states `ψ k` at levels `x k → ∞` with widths `η k → 0`, windows `h k` of the levels
-with `∫ h_k² ≤ B` that are null up to `ε k → 0`, and `|∫ ψ_k h_k| ≥ δ > 0` give Mathlib's `RiemannHypothesis`. On the
-null-window route: `riemannHypothesis_of_nearNull_overlap` with the eigen-equation holding up to the widths. -/
+/-- Approximate ground states `ψ k` at levels `x k` tending to infinity, with bottoms `m k` and widths `η k` tending
+to 0, together with windows `h k` of levels `y k`, `1 < y k ≤ x k`, with `∫ h_k² ≤ B` that are null up to `ε k`
+against every even unit `L²` function in the window of level `x k` (`NearNull`), with `ε k` tending to 0, and
+`|∫ ψ_k h_k| ≥ δ > 0`, give Mathlib's `RiemannHypothesis`. On the ground-state overlap route:
+`riemannHypothesis_of_nearNull_overlap` with the eigen-equation holding up to the widths. -/
 theorem riemannHypothesis_of_approx_nearNull_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m η : ℕ → ℝ)
     (hη : Tendsto η atTop (𝓝 0)) (ψ : ℕ → ℝ → ℝ) (hag : ∀ k, IsApproxGround (x k) (m k) (η k) (ψ k))
     (y : ℕ → ℝ) (hy : ∀ k, 1 < y k) (hyx : ∀ k, y k ≤ x k) (h : ℕ → ℝ → ℝ) (hh : ∀ k, IsWindow (y k) (h k))
@@ -91,8 +97,10 @@ theorem riemannHypothesis_of_approx_nearNull_overlap (x : ℕ → ℝ) (hx : Ten
 
 /-! ### The mollified cuts are bounded in `L²` -/
 
-/-- The convolution of a normalised bump of radius at most 1 with a cut of the kernel decays like the kernel, at
-every cut. -/
+/-- Let `ρ` be a normalised smooth bump centred at 0 (`φ.normed volume`) of outer radius at most 1, and let `C₀ ≥ 0`
+bound the kernel of `ξ` as `|Φ(u)| ≤ C₀ e^{−3|u|}`. Then at every cut `X` and every point `w`,
+`|(ρ ⋆ Φ_X)(w)| ≤ C₀ e³ e^{−3|w|}`: the mollified cut decays like the kernel. On the ground-state overlap route: the
+pointwise step of the uniform `L²` bound `integral_sq_mol_xiCut_le`. -/
 theorem abs_mol_normed_xiCut_le (φ : ContDiffBump (0 : ℝ)) (hφ1 : φ.rOut ≤ 1) {C₀ : ℝ} (hC0 : 0 ≤ C₀)
     (hC : ∀ u, |xiKernel u| ≤ C₀ * Real.exp (-(3 * |u|))) (X w : ℝ) :
     |mol (φ.normed volume) (xiCut X) w| ≤ C₀ * Real.exp 3 * Real.exp (-(3 * |w|)) := by
@@ -121,9 +129,10 @@ theorem abs_mol_normed_xiCut_le (φ : ContDiffBump (0 : ℝ)) (hφ1 : φ.rOut �
   rw [integral_mul_const, φ.integral_normed, one_mul] at key
   exact key
 
-/-- The mollified cuts of the kernel, for a normalised bump of radius at most 1, are bounded in `L²` by one constant
-at every cut. On the null-window route: the windows of the cut-overlap doors have bounded norm, so a width tending to
-0 makes their eigen-equation error tend to 0. -/
+/-- Under the assumptions of `abs_mol_normed_xiCut_le`, at every cut `X`, `∫ (ρ ⋆ Φ_X)² ≤ ∫ (C₀ e³)² e^{−6|w|} dw`:
+the mollified cuts of the kernel are bounded in `L²` by one constant. On the ground-state overlap route: with widths
+tending to 0, the error in the eigen-equation against these windows tends to 0
+(`riemannHypothesis_of_approx_kernel_overlap`). -/
 theorem integral_sq_mol_xiCut_le (φ : ContDiffBump (0 : ℝ)) (hφ1 : φ.rOut ≤ 1) {C₀ : ℝ} (hC0 : 0 ≤ C₀)
     (hC : ∀ u, |xiKernel u| ≤ C₀ * Real.exp (-(3 * |u|))) (X : ℝ) :
     ∫ w, mol (φ.normed volume) (xiCut X) w ^ 2 ≤ ∫ w, (C₀ * Real.exp 3) ^ 2 * Real.exp (-(6 * |w|)) := by
@@ -141,10 +150,10 @@ theorem integral_sq_mol_xiCut_le (φ : ContDiffBump (0 : ℝ)) (hφ1 : φ.rOut �
 
 /-! ### The doors for the cuts of the kernel -/
 
-/-- **Door.** Let `ρ` be a normalised bump of radius at most 1, a window of level `yρ`. Approximate ground states
-`ψ k` at levels `x k → ∞` with widths `η k → 0` whose overlap with the mollified cut `ρ ⋆ Φ_X`,
-`X = (log x k)/2 − 1 − (log yρ)/2`, stays above one
-`δ > 0` give Mathlib's `RiemannHypothesis`. On the null-window route: `riemannHypothesis_of_kernel_overlap` with the
+/-- Let `ρ` be a normalised smooth bump centred at 0 of outer radius at most 1 that is a window of level `yρ ≥ 1`.
+Approximate ground states `ψ k` at levels `x k ≥ yρ e²` tending to infinity, with widths `η k` tending to 0, whose
+overlap with the mollified cut `ρ ⋆ Φ_X`, `X = (log x k)/2 − 1 − (log yρ)/2`, stays at least one `δ > 0`, give
+Mathlib's `RiemannHypothesis`. On the ground-state overlap route: `riemannHypothesis_of_kernel_overlap` with the
 eigen-equation holding up to the widths. -/
 theorem riemannHypothesis_of_approx_kernel_overlap (φ : ContDiffBump (0 : ℝ)) (hφ1 : φ.rOut ≤ 1) {yρ : ℝ}
     (hyρ : 1 ≤ yρ) (hρ : IsWindow yρ (φ.normed volume))
@@ -199,10 +208,10 @@ theorem riemannHypothesis_of_approx_kernel_overlap (φ : ContDiffBump (0 : ℝ))
     _ (fun k => integral_sq_mol_xiCut_le φ hφ1 hC0 hCk _) _ hε
     (fun k => hC (x k) _ (hx1 k) (hX0 k)) δ hδ hov
 
-/-- **Door.** Approximate ground states `ψ k` at levels `x k → ∞` with widths `η k → 0` whose overlap with the cut
-kernel of `ξ`, `Φ_X` with `X = (log x k)/2 − 1`, stays above one `δ > 0` give Mathlib's `RiemannHypothesis`. On the
-null-window route: `riemannHypothesis_of_cut_overlap` with the eigen-equation holding up to the widths, so that the
-state overlapping the cut may be any unit vector of the states near the bottom. -/
+/-- Approximate ground states `ψ k` at levels `x k` tending to infinity, with widths `η k` tending to 0, whose overlap
+with the cut kernel `Φ_X = xiCut X`, `X = (log x k)/2 − 1`, stays at least one `δ > 0`, give Mathlib's
+`RiemannHypothesis`. On the ground-state overlap route: `riemannHypothesis_of_cut_overlap` with the eigen-equation
+holding up to the widths. -/
 theorem riemannHypothesis_of_approx_cut_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (m η : ℕ → ℝ)
     (hη : Tendsto η atTop (𝓝 0)) (ψ : ℕ → ℝ → ℝ) (hag : ∀ k, IsApproxGround (x k) (m k) (η k) (ψ k))
     (δ : ℝ) (hδ : 0 < δ) (hov : ∀ k, δ ≤ |∫ w, ψ k w * xiCut (Real.log (x k) / 2 - 1) w|) :
@@ -296,11 +305,12 @@ theorem riemannHypothesis_of_approx_cut_overlap (x : ℕ → ℝ) (hx : Tendsto 
     (fun k => m (k + k₀)) (fun k => η (k + k₀)) (hη.comp (tendsto_add_atTop_nat k₀))
     (fun k => ψ (k + k₀)) (fun k => hag (k + k₀)) (δ / 2) (by positivity) hov'
 
-/-- **Door at the bottom.** Levels `x k → ∞`, widths `η k → 0` and a `δ > 0` such that at each level some
-approximate ground state at the bottom of the level's form, of width `η k`, keeps an overlap `|∫ ψ Φ_X| ≥ δ` with the
-cut kernel of `ξ`, `X = (log x k)/2 − 1`, give Mathlib's RH. On the null-window route: the overlap input of
-`RH.GroundExists.riemannHypothesis_of_ground_overlap` asked of one unit vector among the states within `η k` of the
-bottom instead of every ground state. -/
+/-- The approximate ground-state door. Levels `x k` tending to infinity, widths `η k` tending to 0 and a `δ > 0` such
+that at each level some approximate ground state, with the bottom of the form (`RH.GroundExists.bottom`) as its bottom
+and width `η k`, has overlap `|∫ ψ Φ_X| ≥ δ` with the cut kernel at `X = (log x k)/2 − 1`, give Mathlib's
+`RiemannHypothesis`. On the ground-state overlap route: the overlap input of
+`RH.GroundExists.riemannHypothesis_of_ground_overlap`, asked of one vector near the bottom at each level instead of
+every ground state. -/
 theorem riemannHypothesis_of_approx_ground_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (η : ℕ → ℝ)
     (hη : Tendsto η atTop (𝓝 0)) (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k, ∃ ψ : ℝ → ℝ, IsApproxGround (x k) (RH.GroundExists.bottom (x k)) (η k) ψ ∧
@@ -310,11 +320,11 @@ theorem riemannHypothesis_of_approx_ground_overlap (x : ℕ → ℝ) (hx : Tends
   exact riemannHypothesis_of_approx_cut_overlap x hx (fun k => RH.GroundExists.bottom (x k)) η hη ψ
     (fun k => (hψ k).1) δ hδ (fun k => (hψ k).2)
 
-/-- **The widening step from approximate ground states**: with levels, widths and `δ` as in
-`riemannHypothesis_of_approx_ground_overlap`, for every `n ≥ 3` with photon-free positivity at level `n`,
-`0 ≤ W_n(g)` for every window `g` of level `n + 1` with zero pole moment (the statement of
-`RH.Stitch.TransferStep.widen_core_ge_three`). On the route: the hypothesis of `RH.Stitch.riemannHypothesis_of_widen_core`
-at `n ≥ 3`, through `widen_core_iff_riemannHypothesis`. -/
+/-- Under the hypotheses of `riemannHypothesis_of_approx_ground_overlap`, for every `n ≥ 3` with photon-free
+positivity at level `n` (`PFLevel n`), the Weil form at level `n` is nonnegative on every window of level `n + 1` with
+zero pole moment. This is the statement of `RH.Stitch.TransferStep.widen_core_ge_three`, obtained through
+`widen_core_iff_riemannHypothesis`. On the ground-state overlap route: it gives the root's widening step from
+approximate ground states. -/
 theorem widen_core_ge_three_of_approx_ground_overlap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (η : ℕ → ℝ)
     (hη : Tendsto η atTop (𝓝 0)) (δ : ℝ) (hδ : 0 < δ)
     (hov : ∀ k, ∃ ψ : ℝ → ℝ, IsApproxGround (x k) (RH.GroundExists.bottom (x k)) (η k) ψ ∧

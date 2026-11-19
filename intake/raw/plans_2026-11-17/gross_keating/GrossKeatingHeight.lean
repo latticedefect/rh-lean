@@ -1,21 +1,21 @@
 /-
-`RH.GrossKeatingHeight` — what a Gross–Keating-type statement gives the height half of the Born–height door
-(`RH.Thesis.BornHeight.Construction`, sealed `nonempty_construction_iff`).
+What a Gross–Keating-type statement gives the height half of the Born–height door
+(`RH.Thesis.BornHeight.Construction`, `nonempty_construction_iff`).
 
-* `GKType`: the shape of a Gross–Keating statement. Cycles meeting properly, indexed by `Idx`; at each `t` a finite set
-  of primes where they meet; local multiplicities `loc p t ≥ 0`; a coefficient `eisCoeff t = Σ_p loc p t · log p` (the
-  Fourier coefficient at `t` of the weight-2 Siegel–Eisenstein series, its central derivative in Kudla's form).
+* `GKType`: the shape of a Gross–Keating statement. Cycles meeting properly, indexed by `Idx`; at each `t` a finite
+  set of primes where they meet; local multiplicities `loc p t ≥ 0`; a coefficient `eisCoeff t = Σ_p loc p t · log p`
+  (the Fourier coefficient at `t` of the weight-2 Siegel–Eisenstein series, its central derivative in Kudla's form).
   `GKType.eisCoeff_nonneg` is the only sign it carries.
 * `GKHeight G`, `GKHeight.toConstruction`, `riemannHypothesis_of_gkHeight`: a Born half and, on every pole-free
-  window, the Weil form written as the Born square plus a nonnegative combination of `G`'s coefficients, wired through
-  the sealed `RH.Thesis.BornHeight.riemannHypothesis_of_construction`. The Gross–Keating sign is used once, to take
+  window, the Weil form written as the Born square plus a nonnegative combination of `G`'s coefficients, through
+  `RH.Thesis.BornHeight.riemannHypothesis_of_construction`. The Gross–Keating sign is used once, to take
   the square root of the height term.
 * `nonempty_gkHeight_iff`: for every `G`, a `GKHeight G` exists iff RH. `gkSplit_noBorn_iff`: with no Born half and
   one positive coefficient, writing the Weil form as a nonnegative combination of `G`'s coefficients on every window
   is RH.
 * `HeightHalf b`, `heightHalf_iff`, `riemannHypothesis_of_heightHalf`: for any Born half `b`, a height half
   completing it exists iff `‖b x g‖² ≤ weilForm x g` on every pole-free window. `heightHalf_zero_iff`,
-  `heightHalf_zero_iff_rh`: with `b = 0` that is the sealed `WeilHodgeIndex`, so RH.
+  `heightHalf_zero_iff_rh`: with `b = 0` that is the Hodge index condition `WeilHodgeIndex`, so RH.
 * `hyp`, `hyp_basis_nonneg`, `hyp_hodge`: nonnegative local intersection numbers with an indefinite form (the
   hyperbolic plane, the Hodge index signature `(1, 1)`).
 * `pointCount_nonneg`, `eq_sqrt_of_castelnuovo_one`: the function-field model. Every fixed-point count is
@@ -33,9 +33,11 @@ open RH.Thesis
 
 /-! ## The Gross–Keating-type statement -/
 
-/-- **A Gross–Keating-type statement.** Properly meeting cycles indexed by `Idx`; for each `t` a finite set `supp t`
-of primes where they meet; local multiplicities `loc p t ≥ 0`; and the coefficient `eisCoeff t`, equal to
-`Σ_{p ∈ supp t} loc p t · log p`. On the Born–height route it is the candidate source of the height half's sign. -/
+/-- A Gross–Keating-type statement: properly meeting cycles indexed by `Idx`; for each `t` a finite set `supp t` of
+primes where they meet; local multiplicities `loc p t ≥ 0`; and a coefficient `eisCoeff t` equal to
+`Σ_{p ∈ supp t} loc p t · log p`, the shape of the Gross–Keating formula for the Fourier coefficient at `t` of the
+weight-2 Siegel–Eisenstein series. On the Born–height route (the Gross–Keating door `riemannHypothesis_of_gkHeight`).
+It is the candidate source of the height half's sign. -/
 structure GKType where
   Idx : Type
   supp : Idx → Finset ℕ
@@ -45,8 +47,9 @@ structure GKType where
   eisCoeff : Idx → ℝ
   coeff_eq : ∀ t, eisCoeff t = ∑ p ∈ supp t, loc p t * Real.log p
 
-/-- **Every coefficient of a Gross–Keating-type statement is nonnegative.** It is the sign of the height term in
-`GKHeight.toConstruction`. -/
+/-- Every coefficient `eisCoeff t` of a Gross–Keating-type statement is nonnegative, being a sum of nonnegative
+multiplicities times `log p` over primes `p`. On the Born–height route (the Gross–Keating door
+`riemannHypothesis_of_gkHeight`). It is the sign of the height term in `GKHeight.toConstruction`. -/
 theorem GKType.eisCoeff_nonneg (G : GKType) (t : G.Idx) : 0 ≤ G.eisCoeff t := by
   rw [G.coeff_eq t]
   refine Finset.sum_nonneg fun p hp => mul_nonneg (G.loc_nonneg p t) ?_
@@ -54,10 +57,11 @@ theorem GKType.eisCoeff_nonneg (G : GKType) (t : G.Idx) : 0 ≤ G.eisCoeff t := 
 
 /-! ## The height half from Gross–Keating coefficients, through the Born–height door -/
 
-/-- **A Gross–Keating height.** A Born half `bornVec` into a real inner product space and, on every window of zero
-pole moment at every level `x > 1`, the Weil form equal to `‖bornVec x g‖²` plus a nonnegative combination of the
-coefficients of `G` over a finite set of cycles. It is the Born–height construction with its height half taken from
-`G`. -/
+/-- A Gross–Keating height for `G`: a Born half `bornVec` into a real inner product space and, for each level `x` and
+window `g`, a finite set of cycles with nonnegative weights, such that on every window of zero pole moment at every
+level `x > 1` the Weil form equals `‖bornVec x g‖²` plus the weighted sum of the coefficients of `G` over those
+cycles. On the Born–height route (the Gross–Keating door `riemannHypothesis_of_gkHeight`). It is the Born–height
+construction with its height half taken from `G`. -/
 structure GKHeight (G : GKType) where
   E : Type
   [nacg : NormedAddCommGroup E]
@@ -71,16 +75,19 @@ structure GKHeight (G : GKType) where
 
 attribute [instance] GKHeight.nacg GKHeight.ips
 
-/-- The height term of a window: `Σ_{t ∈ cycles x g} weight x g t · eisCoeff t`. -/
+/-- The height term of a window `g` at level `x`: `Σ_{t ∈ cycles x g} weight x g t · eisCoeff t`. On the Born–height
+route (the Gross–Keating door `riemannHypothesis_of_gkHeight`). -/
 noncomputable def GKHeight.height {G : GKType} (H : GKHeight G) (x : ℝ) (g : ℝ → ℝ) : ℝ :=
   ∑ t ∈ H.cycles x g, H.weight x g t * G.eisCoeff t
 
-/-- The height term is nonnegative, by the Gross–Keating sign and the nonnegative weights. -/
+/-- The height term is nonnegative, by the sign of the Gross–Keating coefficients and the nonnegative weights. On the
+Born–height route (the Gross–Keating door `riemannHypothesis_of_gkHeight`). -/
 theorem GKHeight.height_nonneg {G : GKType} (H : GKHeight G) (x : ℝ) (g : ℝ → ℝ) : 0 ≤ H.height x g :=
   Finset.sum_nonneg fun t _ => mul_nonneg (H.weight_nonneg x g t) (G.eisCoeff_nonneg t)
 
-/-- **The Born–height construction of a Gross–Keating height:** height space `ℝ`, height form `(y, z) ↦ y z`, height
-vector `√(height term)`. -/
+/-- The Born–height construction of a Gross–Keating height: the Born half of `H`, height space `ℝ`, height form
+`(y, z) ↦ y z`, and height vector the square root of the height term. On the Born–height route (the Gross–Keating door
+`riemannHypothesis_of_gkHeight`). -/
 noncomputable def GKHeight.toConstruction {G : GKType} (H : GKHeight G) :
     RH.Thesis.BornHeight.Construction where
   E := H.E
@@ -94,17 +101,22 @@ noncomputable def GKHeight.toConstruction {G : GKType} (H : GKHeight G) :
     rw [H.split x hx g hg hM, LinearMap.mul_apply', Real.mul_self_sqrt (H.height_nonneg x g)]
     rfl
 
-/-- **Mathlib's `RiemannHypothesis` from a Gross–Keating height**, through the sealed Born–height door
-`RH.Thesis.BornHeight.riemannHypothesis_of_construction`. -/
+/-- The Gross–Keating door: a Gross–Keating height for any `G` gives Mathlib's `RiemannHypothesis`, through
+`RH.Thesis.BornHeight.riemannHypothesis_of_construction`. On the Born–height route: the door whose input is the split
+of the Weil form in `GKHeight`. -/
 theorem riemannHypothesis_of_gkHeight {G : GKType} (H : GKHeight G) : _root_.RiemannHypothesis :=
   RH.Thesis.BornHeight.riemannHypothesis_of_construction H.toConstruction
 
-/-- RH gives photon-free positivity, through the sealed hub. -/
+/-- Mathlib's `RiemannHypothesis` gives photon-free positivity (`PhotonFreePositivity`), through
+`RH.Hub.leaf_iff_mathlibRH` and `RH.Hub.leaf_iff_photonFree`. On the Born–height route: the converse direction of
+`nonempty_gkHeight_iff` and `gkSplit_noBorn_iff`. -/
 theorem photonFree_of_rh (h : _root_.RiemannHypothesis) : RH.Thesis.PhotonFree.PhotonFreePositivity :=
   RH.Hub.leaf_iff_photonFree.mp (RH.Hub.leaf_iff_mathlibRH.mpr h)
 
-/-- **A Gross–Keating height exists, for any `G`, exactly when RH holds.** The converse takes no cycles and the Born
-half `√weilForm`. -/
+/-- For any Gross–Keating-type statement `G`, a Gross–Keating height for `G` exists exactly when Mathlib's
+`RiemannHypothesis` holds; the converse direction takes no cycles and the Born half `√(max (weilForm x g) 0)`. On the
+Born–height route (the Gross–Keating door `riemannHypothesis_of_gkHeight`). The door's input is equivalent to the
+Riemann hypothesis. -/
 theorem nonempty_gkHeight_iff (G : GKType) : Nonempty (GKHeight G) ↔ _root_.RiemannHypothesis := by
   refine ⟨fun ⟨H⟩ => riemannHypothesis_of_gkHeight H, fun h => ?_⟩
   have hpf := photonFree_of_rh h
@@ -114,10 +126,11 @@ theorem nonempty_gkHeight_iff (G : GKType) : Nonempty (GKHeight G) ↔ _root_.Ri
   have h0 := hpf x hx g hg hM
   simp [max_eq_left h0, Real.sq_sqrt h0]
 
-/-- **With no Born half, the Gross–Keating split is RH.** Given one positive coefficient of `G`: maps sending each
-window to finitely many cycles with nonnegative weights, so that on every pole-free window the Weil form is the
-weighted sum of their coefficients, exist if and only if RH holds. It is the Born–height route with the Born half
-zero and the height half taken from `G`. -/
+/-- Given one positive coefficient of `G`, Mathlib's `RiemannHypothesis` holds exactly when there are maps sending
+each level and window to finitely many cycles with nonnegative weights such that, on every window of zero pole moment
+at every level `x > 1`, the Weil form is the weighted sum of the coefficients of those cycles. On the Born–height
+route (the Gross–Keating door `riemannHypothesis_of_gkHeight`). It is the door with the Born half zero and the height
+half taken from `G`. -/
 theorem gkSplit_noBorn_iff (G : GKType) {t₀ : G.Idx} (ht₀ : 0 < G.eisCoeff t₀) :
     (∃ (cycles : ℝ → (ℝ → ℝ) → Finset G.Idx) (weight : ℝ → (ℝ → ℝ) → G.Idx → ℝ),
       (∀ x g t, 0 ≤ weight x g t) ∧
@@ -140,18 +153,19 @@ theorem gkSplit_noBorn_iff (G : GKType) {t₀ : G.Idx} (ht₀ : 0 < G.eisCoeff t
 
 /-! ## The height half's whole job, given a Born half -/
 
-/-- **A height half completing the Born half `b`:** a real inner product space `F`, a bilinear form `h` with
-`h y y ≥ 0` for every `y`, and a vector map `v`, with `weilForm x g = ‖b x g‖² + h (v x g) (v x g)` on every window of
-zero pole moment at every level `x > 1`. With `b` it is a Born–height construction. -/
+/-- A height half completing the Born half `b`: a real inner product space `F`, a bilinear form `h` on `F` with
+`h y y ≥ 0` for every `y`, and a map `v` from levels and windows to `F`, such that
+`weilForm x g = ‖b x g‖² + h (v x g) (v x g)` on every window of zero pole moment at every level `x > 1`. With `b` it
+is a Born–height construction. On the Born–height route (the general door `riemannHypothesis_of_heightHalf`). -/
 def HeightHalf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (b : ℝ → (ℝ → ℝ) → E) : Prop :=
   ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F) (h : F →ₗ[ℝ] F →ₗ[ℝ] ℝ)
     (v : ℝ → (ℝ → ℝ) → F), (∀ y, 0 ≤ h y y) ∧
     ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
       weilForm x g = ‖b x g‖ ^ 2 + h (v x g) (v x g)
 
-/-- **A height half exists exactly when the Born half never exceeds the Weil form:** `HeightHalf b` iff
-`‖b x g‖² ≤ weilForm x g` on every window of zero pole moment at every level `x > 1`. This inequality is what the
-height half has to deliver on the Born–height route. -/
+/-- A height half completing `b` exists exactly when `‖b x g‖² ≤ weilForm x g` on every window of zero pole moment at
+every level `x > 1`. On the Born–height route (the general door `riemannHypothesis_of_heightHalf`). This inequality is
+what the height half has to deliver, whatever the Born half. -/
 theorem heightHalf_iff {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (b : ℝ → (ℝ → ℝ) → E) :
     HeightHalf b ↔
       ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → ‖b x g‖ ^ 2 ≤ weilForm x g := by
@@ -168,44 +182,54 @@ theorem heightHalf_iff {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ 
       rw [LinearMap.mul_apply', Real.mul_self_sqrt (le_max_right _ _), max_eq_left h0]
       ring
 
-/-- **Mathlib's `RiemannHypothesis` from any Born half with a height half**, through the sealed Born–height door. -/
+/-- Any Born half `b` with a height half completing it gives Mathlib's `RiemannHypothesis`, through
+`RH.Thesis.BornHeight.riemannHypothesis_of_construction`. On the Born–height route: the door for an arbitrary Born
+half. -/
 theorem riemannHypothesis_of_heightHalf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (b : ℝ → (ℝ → ℝ) → E) (hb : HeightHalf b) : _root_.RiemannHypothesis := by
   obtain ⟨F, _, _, h, v, hpsd, hs⟩ := hb
   exact RH.Thesis.BornHeight.riemannHypothesis_of_construction
     { E := E, bornVec := b, F := F, heightForm := h, height_psd := hpsd, heightVec := v, split := hs }
 
-/-- **With the Born half `0`, a height half is the Hodge index condition:** `HeightHalf 0 ↔ WeilHodgeIndex`. -/
+/-- With the Born half `0`, a height half exists exactly when the Hodge index condition for the Weil form holds
+(`RH.Paths.WeilHodge.WeilHodgeIndex`: no window of zero pole moment at a level `x > 1` has negative Weil form). On the
+Born–height route (the general door `riemannHypothesis_of_heightHalf`). -/
 theorem heightHalf_zero_iff :
     HeightHalf (fun (_ : ℝ) (_ : ℝ → ℝ) => (0 : ℝ)) ↔ RH.Paths.WeilHodge.WeilHodgeIndex := by
   rw [heightHalf_iff]
   unfold RH.Paths.WeilHodge.WeilHodgeIndex
   simp
 
-/-- **With the Born half `0`, a height half is RH**, through the sealed `rh_iff_weilHodgeIndex`. -/
+/-- With the Born half `0`, a height half exists exactly when Mathlib's `RiemannHypothesis` holds, through
+`RH.Paths.WeilHodge.rh_iff_weilHodgeIndex`. On the Born–height route (the general door
+`riemannHypothesis_of_heightHalf`). -/
 theorem heightHalf_zero_iff_rh :
     HeightHalf (fun (_ : ℝ) (_ : ℝ → ℝ) => (0 : ℝ)) ↔ _root_.RiemannHypothesis :=
   heightHalf_zero_iff.trans RH.Paths.WeilHodge.rh_iff_weilHodgeIndex.symm
 
 /-! ## Local against global -/
 
-/-- The hyperbolic plane's pairing `⟪(a, b), (c, d)⟫ = a d + b c`: two classes of square `0` meeting once (the two
-rulings of `ℙ¹ × ℙ¹`). -/
+/-- The hyperbolic plane's pairing `⟪(a, b), (c, d)⟫ = a d + b c`: two classes of square 0 meeting once, as the two
+rulings of `ℙ¹ × ℙ¹`. On the Born–height route: the model of nonnegative local intersection numbers in an indefinite
+form. -/
 def hyp (u v : ℝ × ℝ) : ℝ := u.1 * v.2 + u.2 * v.1
 
-/-- The pairing's four values on the basis classes, `0, 1, 1, 0`, are nonnegative. -/
+/-- The pairing's four values on the basis classes, `0, 1, 1, 0`, are nonnegative. On the Born–height route: the local
+entries of the model carry a sign. -/
 theorem hyp_basis_nonneg :
     0 ≤ hyp (1, 0) (1, 0) ∧ 0 ≤ hyp (1, 0) (0, 1) ∧ 0 ≤ hyp (0, 1) (1, 0) ∧ 0 ≤ hyp (0, 1) (0, 1) := by
   norm_num [hyp]
 
-/-- **Nonnegative entries, indefinite form.** The class `(1, 1)` has square `2 > 0`; the class `(1, −1)` is orthogonal
-to it and has square `−2 < 0`. This is the Hodge index shape (positive on the ample class, negative on its
-orthogonal complement); `WeilHodgeIndex` asks for the same sign of `−weilForm` on the photon-orthogonal windows. -/
+/-- Nonnegative entries, indefinite form: the class `(1, 1)` has square `2 > 0`, the class `(1, −1)` is orthogonal to
+it, and it has square `−2 < 0`. This is the Hodge index shape (positive on the ample class, negative on its orthogonal
+complement), the sign `WeilHodgeIndex` asks of `−weilForm` on the windows of zero pole moment. On the Born–height
+route: local nonnegativity does not give the height half's sign. -/
 theorem hyp_hodge : 0 < hyp (1, 1) (1, 1) ∧ hyp (1, 1) (1, -1) = 0 ∧ hyp (1, -1) (1, -1) < 0 := by
   norm_num [hyp]
 
-/-- **Every fixed-point count is nonnegative off the line.** For `1 ≤ a ≤ q`, the genus-one model with Frobenius
-eigenvalues `a` and `q / a` (product `q`) has `N_n = q^n + 1 − a^n − (q / a)^n ≥ 0` at every `n`. -/
+/-- For `1 ≤ a ≤ q` and every `n`, `qⁿ + 1 − aⁿ − (q/a)ⁿ ≥ 0`: in the genus-one function-field model with Frobenius
+eigenvalues `a` and `q/a`, every fixed-point count is nonnegative, on the line or off it. On the Born–height route:
+local positivity in Weil's setting is weaker than the Riemann hypothesis. -/
 theorem pointCount_nonneg {q a : ℝ} (ha : 1 ≤ a) (haq : a ≤ q) (n : ℕ) :
     0 ≤ q ^ n + 1 - a ^ n - (q / a) ^ n := by
   have ha0 : 0 < a := by linarith
@@ -216,8 +240,9 @@ theorem pointCount_nonneg {q a : ℝ} (ha : 1 ≤ a) (haq : a ≤ q) (n : ℕ) :
   rw [e]
   exact mul_nonneg (sub_nonneg.mpr (one_le_pow₀ ha)) (sub_nonneg.mpr (one_le_pow₀ h1))
 
-/-- **The Castelnuovo–Severi bound at `n = 1` is the line.** For `q > 0` and `a > 0`, `a + q / a ≤ 2 √q` forces
-`a = √q`. -/
+/-- For `q > 0` and `a > 0`, the Castelnuovo–Severi bound at `n = 1`, `a + q/a ≤ 2√q`, forces `a = √q`. On the
+Born–height route: in Weil's setting it is the global Hodge index bound, not the local counts, that puts the
+eigenvalue on the line. -/
 theorem eq_sqrt_of_castelnuovo_one {q a : ℝ} (hq : 0 < q) (ha : 0 < a) (h : a + q / a ≤ 2 * Real.sqrt q) :
     a = Real.sqrt q := by
   have hs : Real.sqrt q ^ 2 = q := Real.sq_sqrt hq.le

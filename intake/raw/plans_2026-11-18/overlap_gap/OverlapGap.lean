@@ -1,8 +1,11 @@
 /-
-`RH.OverlapGap` — the overlap of the ground states with the cut kernel of `ξ` from a spectral gap above the bottom of
-the level's form. A gap form at the bottom `m` with gap `Δ` (`GapForm`) gives, for every window `u` of the level,
-`(∫ θ u)² ≥ ∫ u² − (W_x(u) − m ∫ u²)/Δ` (`overlap_sq_of_gap`); with `u` the cut kernel this is the overlap input of the
-sealed `riemannHypothesis_of_ground_overlap` (`riemannHypothesis_of_gap`).
+The overlap of a ground state with the cut kernel of `ξ`, from a spectral gap above the bottom of the level's form.
+
+A gap `Δ` above the bottom `m` at level `x` (`GapForm`) gives, for every window `u` of level `x`, the lower bound
+`(∫ θ u)² ≥ ∫ u² − (W_x(u) − m ∫ u²)/Δ` (`overlap_sq_of_gap`). With `u` the cut kernel at `X = (log x)/2 − 1`, a
+window of level `x` once `x ≥ e²` (`xiCut_window_of_level`), this is the overlap input of
+`RH.GroundExists.riemannHypothesis_of_ground_overlap`, and so gives the Riemann hypothesis
+(`riemannHypothesis_of_gap`).
 -/
 import Vendor.Whole.Nov18.GroundStateExists
 import Vendor.Whole.Nov17.KernelCut
@@ -11,16 +14,17 @@ open MeasureTheory Set Filter Topology RH.Thesis RH.Connections.NullWindow
 
 namespace RH.OverlapGap
 
-/-- **A gap above the bottom at level `x`**: for every window `u` of level `x`,
-`m ∫ u² + Δ (∫ u² − (∫ θ u)²) ≤ W_x(u)`. For a unit ground state `θ` with eigenvalue `m`, this is the statement that the
-form on the windows orthogonal to `θ` is at least `m + Δ`. On the null-window route: the spectral gap that forces the
-ground state onto the cut kernel of `ξ`. -/
+/-- A spectral gap `Δ` above `m` at level `x`, measured against `θ`: every window `u` of level `x` has
+`m ∫ u² + Δ (∫ u² − (∫ θ u)²) ≤ W_x(u)`, where `W_x` is the Weil form at level `x` (`weilForm x`). On a window
+orthogonal to `θ` it says `(m + Δ) ∫ u² ≤ W_x(u)`: with `θ` a unit ground state of eigenvalue `m`, the form is at
+least `m + Δ` on the windows orthogonal to it. On the ground-state overlap route (the gap door
+`riemannHypothesis_of_gap`). -/
 def GapForm (x m Δ : ℝ) (θ : ℝ → ℝ) : Prop :=
   ∀ u : ℝ → ℝ, IsWindow x u → m * (∫ w, u w ^ 2) + Δ * ((∫ w, u w ^ 2) - (∫ w, θ w * u w) ^ 2) ≤ weilForm x u
 
-/-- **The overlap from the gap**: under `GapForm x m Δ θ` with `Δ > 0`, every window `u` of level `x` has
-`∫ u² − (W_x(u) − m ∫ u²)/Δ ≤ (∫ θ u)²`. On the null-window route: a window of energy close to the bottom keeps an overlap
-with the ground state. -/
+/-- If the gap condition `GapForm x m Δ θ` holds with `Δ > 0`, every window `u` of level `x` has
+`(∫ θ u)² ≥ ∫ u² − (W_x(u) − m ∫ u²)/Δ`: a window whose energy above `m` is small against the gap keeps an overlap
+with `θ`. On the ground-state overlap route (the gap door `riemannHypothesis_of_gap`). -/
 theorem overlap_sq_of_gap {x m Δ : ℝ} {θ u : ℝ → ℝ} (hg : GapForm x m Δ θ) (hΔ : 0 < Δ) (hu : IsWindow x u) :
     (∫ w, u w ^ 2) - (weilForm x u - m * ∫ w, u w ^ 2) / Δ ≤ (∫ w, θ w * u w) ^ 2 := by
   have h := hg u hu
@@ -29,7 +33,8 @@ theorem overlap_sq_of_gap {x m Δ : ℝ} {θ u : ℝ → ℝ} (hg : GapForm x m 
     nlinarith [h]
   linarith
 
-/-- The cut kernel at `X = (log x)/2 − 1` is a window of level `x` when `x ≥ e²`. -/
+/-- For `x ≥ e²`, the cut kernel of `ξ` at `X = (log x)/2 − 1` (`xiCut`) is a window of level `x`. On the ground-state
+overlap route (the gap door `riemannHypothesis_of_gap`). -/
 theorem xiCut_window_of_level {x : ℝ} (hx : Real.exp 2 ≤ x) :
     IsWindow x (xiCut (Real.log x / 2 - 1)) := by
   have hx0 : 0 < x := lt_of_lt_of_le (Real.exp_pos 2) hx
@@ -39,11 +44,11 @@ theorem xiCut_window_of_level {x : ℝ} (hx : Real.exp 2 ≤ x) :
   have h := xiCut_isWindow hX
   rwa [show 2 * (Real.log x / 2 - 1 + 1) = Real.log x by ring, Real.exp_log hx0] at h
 
-/-- **The gap door**: levels `x k ≥ e²` tending to infinity, a gap `Δ > 0` above the bottom of each level for every
-ground state there, and a `δ > 0` with `δ² ≤ ∫ Φ_k² − (W_{x k}(Φ_k) − bottom(x k) ∫ Φ_k²)/Δ` for the cut kernel
-`Φ_k = xiCut ((log x k)/2 − 1)`, give Mathlib's RH. On the null-window route: the sealed
-`riemannHypothesis_of_ground_overlap` with its overlap from a spectral gap above the ground state, so that the route's
-input is the gap at each level against the cut kernel's energy above the bottom. -/
+/-- The gap door. Take levels `x k ≥ e²` tending to infinity, one `Δ > 0` such that every ground state at the bottom
+`m_k` of the form at level `x k` (`RH.GroundExists.bottom`) satisfies `GapForm (x k) m_k Δ θ`, and a `δ > 0` with
+`δ² ≤ ∫ Φ_k² − (W_{x k}(Φ_k) − m_k ∫ Φ_k²)/Δ` for the cut kernel `Φ_k = xiCut ((log x k)/2 − 1)`. Then Mathlib's
+`RiemannHypothesis` holds. On the ground-state overlap route: it supplies the overlap input of
+`RH.GroundExists.riemannHypothesis_of_ground_overlap` from a gap at each level. -/
 theorem riemannHypothesis_of_gap (x : ℕ → ℝ) (hx : Tendsto x atTop atTop) (hxe : ∀ k, Real.exp 2 ≤ x k)
     (Δ δ : ℝ) (hΔ : 0 < Δ) (hδ : 0 < δ)
     (hgap : ∀ k θ, IsGroundState (x k) (RH.GroundExists.bottom (x k)) θ →

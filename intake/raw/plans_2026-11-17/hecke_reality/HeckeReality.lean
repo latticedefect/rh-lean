@@ -24,9 +24,9 @@ import Theorems.Thm_RH_Connections_thesisRH_iff_rh
 
 namespace RH.WalkAngle.TwoPrimes
 
-/-- If `sin (t · log 2) = 0` and `sin (t · log 3) = 0` then `t = 0`. Proof path: the Kerr / scattering route's
-Hecke condition at each zero; this removes the case `sin (Im ρ · log q) = 0` of `tree_real_iff` once two primes are
-used. -/
+/-- If `sin (t log 2) = 0` and `sin (t log 3) = 0` then `t = 0`, because `3^a = 2^b` in natural numbers forces
+`a = b = 0`. On the Kerr / scattering route (the two-prime Hecke door `riemannHypothesis_of_real_hecke_two_three`). It
+removes the case `sin (Im ρ · log q) = 0` of `RH.WalkAngle.tree_real_iff` once two primes are used. -/
 theorem im_eq_zero_of_sin_log_two_three (t : ℝ) (h2 : Real.sin (t * Real.log 2) = 0)
     (h3 : Real.sin (t * Real.log 3) = 0) : t = 0 := by
   obtain ⟨k, hk⟩ := Real.sin_eq_zero_iff.mp h2
@@ -63,9 +63,9 @@ theorem im_eq_zero_of_sin_log_two_three (t : ℝ) (h2 : Real.sin (t * Real.log 2
   · exact h
   · exact absurd h hl2.ne'
 
-/-- A nontrivial zero `ρ` of `ζ` for which `2^ρ + 2^(1 − ρ)` and `3^ρ + 3^(1 − ρ)` are both real has `Re ρ = ½`.
-Proof path: the Kerr / scattering route; the Hecke condition at one zero, with reality at two primes in place of
-reality and the band `2√ℓ` at one. -/
+/-- A nontrivial zero `ρ` of `ζ` whose Hecke values `2^ρ + 2^(1 − ρ)` and `3^ρ + 3^(1 − ρ)` are both real has
+`Re ρ = ½`. On the Kerr / scattering route (the two-prime Hecke door `riemannHypothesis_of_real_hecke_two_three`).
+Reality at two primes replaces reality together with the band `2√ℓ` at one prime. -/
 theorem re_eq_half_of_real_two_three {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ)
     (h2 : (((2 : ℝ) : ℂ) ^ ρ + ((2 : ℝ) : ℂ) ^ (1 - ρ)).im = 0)
     (h3 : (((3 : ℝ) : ℂ) ^ ρ + ((3 : ℝ) : ℂ) ^ (1 - ρ)).im = 0) : ρ.re = 1 / 2 := by
@@ -80,9 +80,9 @@ theorem re_eq_half_of_real_two_three {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZer
   rw [hre] at hz
   exact RH.Thesis.riemannZeta_ne_zero_of_mem_Ioo (h0 := h0) (h1 := h1) hz
 
-/-- If for every nontrivial zero `ρ` of `ζ` the Hecke values `2^ρ + 2^(1 − ρ)` and `3^ρ + 3^(1 − ρ)` are real, then
-Mathlib's `RiemannHypothesis` holds. Proof path: a door of the Kerr / scattering route; its hypothesis is that route's
-Hecke condition at each zero with no bound on the size of the value. -/
+/-- The two-prime Hecke door: if for every nontrivial zero `ρ` of `ζ` the Hecke values `2^ρ + 2^(1 − ρ)` and
+`3^ρ + 3^(1 − ρ)` are real, then Mathlib's `RiemannHypothesis` holds. No bound on the size of the values is asked. On
+the Kerr / scattering route: its hypothesis is that route's Hecke condition at each zero. -/
 theorem riemannHypothesis_of_real_hecke_two_three
     (h : ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ →
       (((2 : ℝ) : ℂ) ^ ρ + ((2 : ℝ) : ℂ) ^ (1 - ρ)).im = 0 ∧
@@ -92,15 +92,17 @@ theorem riemannHypothesis_of_real_hecke_two_three
   intro ρ hρ
   exact re_eq_half_of_real_two_three hρ (h ρ hρ).1 (h ρ hρ).2
 
-/-- For real `q > 1` and `Re s = ½` the Hecke value `q^s + q^(1 − s)` is real. Proof path: the converse half of the
-door `riemannHypothesis_of_real_hecke_two_three`, so that its hypothesis is equivalent to the Riemann hypothesis. -/
+/-- For real `q > 1` and `Re s = ½` the Hecke value `q^s + q^(1 − s)` is real. On the Kerr / scattering route (the
+two-prime Hecke door `riemannHypothesis_of_real_hecke_two_three`). It is the converse half, which makes the door's
+hypothesis equivalent to the Riemann hypothesis. -/
 theorem real_hecke_of_re_eq_half {q : ℝ} (hq : 1 < q) {s : ℂ} (hs : s.re = 1 / 2) :
     (((q : ℝ) : ℂ) ^ s + ((q : ℝ) : ℂ) ^ (1 - s)).im = 0 :=
   (RH.WalkAngle.tree_real_iff (q := q) (hq := hq) (s := s)).mpr (Or.inl hs)
 
 /-- Mathlib's `RiemannHypothesis` holds exactly when, for every nontrivial zero `ρ` of `ζ`, the Hecke values
-`2^ρ + 2^(1 − ρ)` and `3^ρ + 3^(1 − ρ)` are real. Proof path: the Kerr / scattering route; it states that route's open
-input (the Hecke condition at each zero) as reality at two primes. -/
+`2^ρ + 2^(1 − ρ)` and `3^ρ + 3^(1 − ρ)` are real. On the Kerr / scattering route (the two-prime Hecke door
+`riemannHypothesis_of_real_hecke_two_three`). It states the route's Hecke condition at each zero as reality at two
+primes. -/
 theorem riemannHypothesis_iff_real_hecke_two_three :
     _root_.RiemannHypothesis ↔ ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ →
       (((2 : ℝ) : ℂ) ^ ρ + ((2 : ℝ) : ℂ) ^ (1 - ρ)).im = 0 ∧
