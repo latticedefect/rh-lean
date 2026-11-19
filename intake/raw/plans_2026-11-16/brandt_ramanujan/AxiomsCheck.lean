@@ -1,0 +1,12 @@
+import RamanujanOfToric
+import BrandtRamanujanFLT
+
+#print axioms RHIntake.BrandtRamanujan.ramanujan_of_toric
+#print axioms RHIntake.BrandtRamanujan.aeval_eq_zero_on_lattice
+#print axioms RHIntake.BrandtRamanujan.aeval_normPoly_eq_zero_of_torsion
+#print axioms RHIntake.BrandtRamanujan.norm_le_of_aeval_normPoly_eq_zero
+#print axioms RHIntake.BrandtRamanujan.inv_eq_conj_iff_norm_eq_one
+#print axioms RHIntake.BrandtRamanujan.eq_conj_iff_norm_eq_sqrt
+#print axioms RHIntake.BrandtRamanujan.eigen_reindex
+#print axioms RHIntake.BrandtRamanujan.weil_jZero_of_flt
+#print axioms RHIntake.BrandtRamanujan.brandt_ramanujan_of_flt

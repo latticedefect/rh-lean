@@ -24,6 +24,9 @@
 # --extra <dir>: files fetched later from the same upstream commit (raw.githubusercontent.com; the GitHub contents API
 # returns no content above 1 MB, so three P2M/Sol files came empty, and their imports were missing from the closure). A path
 # in both folders must be empty in <mod-dir>. Vendor/FLT/ is rewritten from scratch on each run (except with --record).
+# 2026-11-19: <mod-dir> rebuilt from the upstream files of the 1217 (plus the five DUP bundles and P2M/Util.lean), and
+# --extra holds the 20 files that state brandt_ramanujan's FLT inputs (Tom: "Statements only (20 files)"); the run
+# reproduces the 1217 byte for byte (intake/raw/plans_2026-11-16/brandt_ramanujan/NOTES.md).
 import os, re, shutil, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
