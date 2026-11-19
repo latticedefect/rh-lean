@@ -29749,10 +29749,6 @@ transfers:
     node: whole:Vendor.Whole.Nov15.OneSidedWire
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov15.OneSidedWire by lake build Vendor.Whole.Nov15.OneSidedWire, hashed in statements.lock; no statement file per theorem"
-  - source: "intake/raw/plans_2026-11-16/blowup_reader/WardBase.lean@4b16eef1d (whole file)"
-    node: whole:Vendor.Whole.Nov16.WardBase
-    stage: verified
-    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov16.WardBase by lake build Vendor.Whole.Nov16.WardBase, hashed in statements.lock; no statement file per theorem"
   - source: "intake/raw/plans_2026-11-19/coin_door/CoinDoor.lean@d43ab88ef (whole file)"
     node: whole:Vendor.Whole.Nov19.CoinDoor
     stage: verified

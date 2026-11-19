@@ -540,7 +540,7 @@ SEALED(whole file)	28	0	intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean
 SEALED(whole file)	14	0	intake/raw/plans_2026-11-16/shell_ladder/TwelveFold.lean
 SEALED(whole file)	6	0	intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean
 SEALED(whole file)	58	0	intake/raw/plans_2026-11-16/ricci_clip_horth/RicciHorth.lean
-SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/blowup_reader/WardBase.lean
+UNFILED(unsealed 2026-11-19, Tom: "Yes, unseal it": it declares RH.BlowupReader.partialDet, which the sealed PrimeFixedPoint already declares, so lake build Vendor failed; its door riemannHypothesis_of_ward_convergence has the input of the sealed riemannHypothesis_of_corrected_tendsto, through the rungs; ward_tendsto_of_one_lt_re and rungs_of_corrected_tendsto stay intake)	5	0	intake/raw/plans_2026-11-16/blowup_reader/WardBase.lean
 SEALED(whole file)	2	0	intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean
 SEALED(whole file)	4	0	intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean
 SEALED(whole file)	5	0	intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean
