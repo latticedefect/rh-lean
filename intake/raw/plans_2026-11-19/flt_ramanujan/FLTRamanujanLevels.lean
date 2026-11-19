@@ -1,366 +1,282 @@
-import FLTRam.Theorems.Thm_ModularCurve_pic0Congr_jH_top_jZero_galois_hecke_diamond_compat
-import FLTRam.Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
-import FLTRam.Theorems.Thm_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
-import FLTRam.Theorems.Thm_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
-import FLTRam.Theorems.Thm_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
-import FLTRam.Theorems.Thm_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
-import FLTRam.Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import FLTRam.Theorems.Thm_ModularCurve_heckeInputsAlong_of_prime
-import FLTRam.Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import FLTRam.Definitions.Def_WeierstrassCurve_ReductionMap
-import FLTRam.Theorems.Thm_ModularCurve_frobeniusQuadratic_JZero
-import FLTRam.Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import FLTRam.Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import FLTRam.Theorems.Thm_CerednikDrinfeld_exists_cartierAnchors_degeneracyDuality_jZero_ssPlaces_correspondence_arithFrobC_restrictAlong_placeWidthChar
-import FLTRam.Theorems.Thm_ModularCurve_ssPlaces_finite
-import FLTRam.Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import FLTRam.Theorems.Thm_ModularCurve_heckeAlphaCIntegral_unconditional
-import FLTRam.Theorems.Thm_ModularCurve_heckeBetaCIntegral_unconditional
-import FLTRam.Theorems.Thm_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
 import RamanujanFromWeil
+import BrandtRamanujanFLT
+import FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime
+import FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime
+import FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces
+import FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
+import FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single
 import Theorems.Thm_RH_ConnectLeeYang_rh_of_siteProd_approximants
+
 /-!
 # Ramanujan at every prime level from the FLT tree, and the Brandt sites at every odd prime level (2026-11-19)
 
-The FLT theorems enter as named statements (Prove2me, Proved at Mathlib `0df444a`, laid out by `scratch/layout.py` in
-`stmt` mode and built by `scratch/build.py` into `.lake/fltram_build/`; `sh test_flt.sh FLTRamanujanLevels`). Each such
-statement module carries exactly one `sorry`, which the full kernel check (their proofs compiled here) removes; this file
-has none of its own. The algebra is `RamanujanFromWeil.lean`.
+The FLT theorems enter as hypotheses, each a proposition `RHIntake.FLTInputs.<Stem>` stating one FLT theorem (Prove2me,
+Proved at Mathlib `0df444a`): fifteen from `plans_2026-11-16/brandt_ramanujan/FLTInputs/` (its `mk_inputs.py`), five from
+this folder's `FLTWidthInputs/` (`mk_width_inputs.py`), whose one definition not yet under `Vendor/FLT` is
+`FLTDefs/Def_ModularCurve_PlaceWidthChar.lean`. Built by `build_inputs.sh`, then `sh test_inputs.sh FLTRamanujanLevels`.
+The Weil polynomial on `J₀(p)`, Eichler–Shimura and the toric part come through `RHIntake.BrandtRamanujan`
+(`weil_jZero_of_flt`, `aeval_normPoly_eq_zero_of_torsion`, `aeval_eq_zero_on_lattice`, `norm_le_of_aeval_normPoly_eq_zero`);
+the half-step family through `RamanujanFromWeil.lean` (`familyOf`, `familyOf_kill`, `ramanujan_of_aeval`).
 
-* `weil_jZero`: Weil for `X₀(N)` mod `ℓ` carried to the `r`-power torsion of `J₀(N)` (reduction mod `ℓ`, injective on
-  prime-to-`ℓ` torsion, and the `JH ⊤ ≃ JZero` bridge with `hF_top`).
-* `realPoly_kills_jZero`: with Eichler–Shimura (`frobeniusQuadratic_JZero`), `realPoly P ℓ` kills `T_ℓ` there.
-* `lattice_kill_of_toric`: through the toric part `≃ Hom(X_Σ, κ̄ˣ)`, it kills the supersingular matrix on `X_Σ`.
-* `correspondence_single_nonneg`: the correspondence of one place is effective.
-* `ramanujan_every_level`: for every prime `p` and every prime `ℓ ≠ p`, the half-step family of the supersingular
-  `α_*β^*` correspondence (count `(T ℓ)ᵀ`, mass `1/placeWidth`) satisfies `HalfStepFamily.Ramanujan`.
+* `ssHeckeMatrixC_apply`: the supersingular Hecke matrix is the `β^*α_*` correspondence on points.
+* `ssHeckeMatrixC_balance`: weighted by the place widths it is symmetric (FLT's two width statements).
+* `ramanujan_every_level`: for every prime `p` and every prime `ℓ ≠ p`, the half-step family with count the transposed
+  supersingular Hecke matrix and mass `1/placeWidthChar` satisfies `HalfStepFamily.Ramanujan`.
 * `rh_of_flt_sites`: the Brandt-sites door at every odd prime level, its open input `hconv`.
 -/
 
+set_option autoImplicit false
 set_option maxHeartbeats 4000000
-set_option synthInstance.maxHeartbeats 400000
-set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 1600000
 
-open ModularCurve Polynomial
+open ModularCurve CerednikDrinfeld Polynomial
+open scoped Matrix
 
 namespace RH.FLTRamanujan.Levels
 
-theorem pow_intertwine {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A →+ B)
-    (a : Module.End ℤ A) (b : Module.End ℤ B) (h : ∀ x, f (a x) = b (f x)) (n : ℕ) (x : A) :
-    f ((a ^ n) x) = (b ^ n) (f x) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, h, ih]
+/-- If `Bx` acts on the character lattice as `B` does on its vectors, then so does every integer polynomial in it. On the
+proof path: it reads the toric kill `R(Bx) = 0` as `R(B) D = 0` for every degree-zero vector `D`. -/
+theorem coe_aeval_lattice {S : Type*} [Fintype S] [DecidableEq S] (B : Matrix S S ℤ)
+    (Bx : Module.End ℤ (characterLattice S)) (hBx : ∀ x, (Bx x : S → ℤ) = B *ᵥ (x : S → ℤ))
+    (R : ℤ[X]) (x : characterLattice S) :
+    ((aeval Bx R x : characterLattice S) : S → ℤ) = aeval B R *ᵥ (x : S → ℤ) := by
+  have hpow : ∀ (k : ℕ) (y : characterLattice S),
+      (((Bx ^ k) y : characterLattice S) : S → ℤ) = (B ^ k) *ᵥ (y : S → ℤ) := by
+    intro k
+    induction k with
+    | zero => intro y; simp
+    | succ k ih =>
+      intro y
+      rw [pow_succ, Module.End.mul_apply, ih, hBx, pow_succ, Matrix.mulVec_mulVec]
+  induction R using Polynomial.induction_on' with
+  | add p q hp hq => simp only [map_add, LinearMap.add_apply, Submodule.coe_add, hp, hq, Matrix.add_mulVec]
+  | monomial n a =>
+    rw [aeval_monomial, aeval_monomial, Module.End.mul_apply, Module.algebraMap_end_apply, Submodule.coe_smul, hpow,
+      Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, Matrix.smul_mulVec]
 
-theorem aeval_intertwine {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A →+ B)
-    (a : Module.End ℤ A) (b : Module.End ℤ B) (h : ∀ x, f (a x) = b (f x)) (Q : ℤ[X]) (x : A) :
-    f (aeval a Q x) = aeval b Q (f x) := by
-  induction Q using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add, LinearMap.add_apply, hp, hq]
-  | monomial n c =>
-    simp only [aeval_monomial, Module.End.mul_apply, Module.algebraMap_end_apply, map_zsmul,
-      pow_intertwine f a b h]
+/-- A real root of an integer polynomial is a complex root. -/
+theorem aeval_ofReal_eq_zero (R : ℤ[X]) (μ : ℝ) (hμ : (R.map (Int.castRingHom ℝ)).IsRoot μ) :
+    aeval (μ : ℂ) R = 0 := by
+  have : (Int.castRingHom ℂ) = (Complex.ofRealHom).comp (Int.castRingHom ℝ) := RingHom.ext_int _ _
+  rw [aeval_def, algebraMap_int_eq, eval₂_eq_eval_map, this, ← Polynomial.map_map, ← Complex.ofRealHom_eq_coe,
+    eval_map, eval₂_at_apply, IsRoot.def.mp hμ, map_zero]
 
-theorem gammaH_top (M : ℕ) [NeZero M] : CohCarrier.GammaH M ⊤ = CongruenceSubgroup.Gamma0 M := by
-  ext A; simp [CohCarrier.mem_GammaH_iff]
+/-- If `P ∈ ℤ[X]` has every complex root of norm `√q` and its norm polynomial `normPoly q P` kills a half-step family's
+count matrix on the mass-zero vectors, the family satisfies `HalfStepFamily.Ramanujan`. On the proof path: the step
+from the toric kill of FLT's Weil and Eichler–Shimura into ym's family. -/
+theorem ramanujan_of_normPoly {ι : Type*} [Fintype ι] [DecidableEq ι] (F : YangMills.HalfStepFamily ι)
+    (P : ℤ[X]) (hq : 0 < F.q)
+    (hroots : ∀ z : ℂ, (P.map (Int.castRingHom ℂ)).IsRoot z → ‖z‖ = Real.sqrt F.q)
+    (hkill : ∀ u : ι → ℝ, ∑ i, F.mass i * u i = 0 →
+      aeval (Matrix.of fun i j => (F.count i j : ℝ))
+        ((RHIntake.BrandtRamanujan.normPoly F.q P).map (Int.castRingHom ℝ)) *ᵥ u = 0) :
+    F.Ramanujan := by
+  intro u hu
+  refine RH.FLTRamanujan.ramanujan_of_aeval F.q F.count F.mass F.mass_pos F.balance _ ?_ hkill u hu
+  intro μ hμ
+  have hb := RHIntake.BrandtRamanujan.norm_le_of_aeval_normPoly_eq_zero F.q hq P hroots μ
+    (aeval_ofReal_eq_zero _ μ hμ)
+  rw [Complex.norm_real, Real.norm_eq_abs] at hb
+  have hs : Real.sqrt (F.q : ℝ) ^ 2 = F.q := Real.sq_sqrt (by positivity)
+  nlinarith [abs_nonneg μ, sq_abs μ, Real.sqrt_nonneg (F.q : ℝ)]
 
-theorem hF_top (M : ℕ) [NeZero M] : xHFunctionFieldBar M ⊤ = modularFunctionFieldBar M := by
-  show laurentBaseChange (AlgebraicClosure ℚ) (qExpFunctionFieldC ℚ (CohCarrier.GammaH M ⊤)) =
-    laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull M)
-  rw [gammaH_top, qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull]
-
-/-- The action of a Galois element on an abelian group with a distributive action, as a `ℤ`-linear endomorphism. -/
-noncomputable def galEnd {J : Type*} [AddCommGroup J]
-    [DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) J]
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) : Module.End ℤ J :=
-  (DistribSMul.toAddMonoidHom J σ).toIntLinearMap
-
-/-- **Weil on the `r`-power torsion of `J₀(N)`.** For a Frobenius `σ` at `ℓ ∤ N` and a prime `r ≠ ℓ` there is a monic
-`P ∈ ℤ[X]` with every complex root of norm `√ℓ` that kills `σ` on the `r`-power torsion of `J₀(N)`. -/
-theorem weil_jZero (N : ℕ) [NeZero N] {ℓ r : ℕ} (hℓ : ℓ.Prime) (hr : r.Prime) (hℓN : ¬ ℓ ∣ N)
-    (hrℓ : r ≠ ℓ) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime ℓ)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : A.IsFrobeniusAt σ ℓ) :
-    ∃ P : ℤ[X], P.Monic ∧ (∀ z : ℂ, (P.map (Int.castRingHom ℂ)).IsRoot z → ‖z‖ = Real.sqrt ℓ) ∧
-      ∀ x : JZero N, (∃ n : ℕ, r ^ n • x = 0) → aeval (galEnd σ) P x = 0 := by
-  have : Fact ℓ.Prime := ⟨hℓ⟩
-  have : Fact r.Prime := ⟨hr⟩
-  have : CharP (IsLocalRing.ResidueField A) ℓ := ValuationSubring.charP_residueField_of_liesOverPrime_def hℓ hA
-  have : IsAlgClosed (IsLocalRing.ResidueField A) := ValuationSubring.isAlgClosed_residueField A
-  obtain ⟨hFtr, hred⟩ := exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd N ⊤ hℓN A hA
-  obtain ⟨P, hPm, -, -, hkill, hroots⟩ :=
-    exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
-      (IsLocalRing.ResidueField A) (CohCarrier.GammaH N ⊤) hFtr
-  refine ⟨P, hPm, hroots, ?_⟩
-  set e : JH N ⊤ ≃+ JZero N := AlgebraicCurve.Pic0.congr (IntermediateField.equivOfEq (hF_top N)).toRingEquiv
-    (fun a => (IntermediateField.equivOfEq (hF_top N)).commutes a) with he
-  obtain ⟨hgal, -, -⟩ := pic0Congr_jH_top_jZero_galois_hecke_diamond_compat N (heckeDiamondInputsHAll N ⊤)
-    (fun ℓ' hℓ' => by haveI : Fact ℓ'.Prime := ⟨hℓ'⟩; exact heckeInputsAlong_of_prime _ N ℓ') (hF_top N) e
-    (fun x => rfl)
-  let red : JH N ⊤ →+ AlgebraicCurve.Pic0 (IsLocalRing.ResidueField A)
-      ↥(qExpFunctionFieldC (IsLocalRing.ResidueField A) (CohCarrier.GammaH N ⊤)) :=
-    reductionQExpModL A (CohCarrier.GammaH N ⊤)
-  set Fr : Module.End ℤ _ := (qExpFrobeniusPushforwardModL (IsLocalRing.ResidueField A) (CohCarrier.GammaH N ⊤) ℓ).toIntLinearMap
-  have hrK : ((r : ℕ) : IsLocalRing.ResidueField A) ≠ 0 := by
-    intro h
-    rw [CharP.cast_eq_zero_iff _ ℓ] at h
-    exact hrℓ ((Nat.prime_dvd_prime_iff_eq hℓ hr).mp h).symm
-  rintro x ⟨n, hn⟩
-  set z := e.symm x
-  have hz : r ^ n • z = 0 := by rw [← map_nsmul, hn, map_zero]
-  have hint : ∀ w : JH N ⊤, red (galEnd σ w) = Fr (red w) :=
-    fun w => reductionQExpModL_gammaH_smul_of_isFrobeniusAt N ⊤ hℓN A hA hred σ hσ w
-  have h1 : red (aeval (galEnd σ) P z) = 0 := by
-    rw [aeval_intertwine red _ Fr hint]
-    apply hkill r hrK n (red z)
-    have hz2 : red (r ^ n • z) = red 0 := congrArg red hz
-    rw [map_nsmul, map_zero] at hz2
-    rw [AlgebraicCurve.Pic0.mem_torsion, natCast_zsmul]
-    exact hz2
-  have h2 : r ^ n • aeval (galEnd σ) P z = 0 := by
-    rw [← LinearMap.map_smul_of_tower, hz, map_zero]
-  have h3 : aeval (galEnd σ) P z = 0 :=
-    eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero N ⊤ hℓN A hA hred (r ^ n)
-      (fun h => hrℓ ((Nat.prime_dvd_prime_iff_eq hℓ hr).mp (hℓ.dvd_of_dvd_pow h)).symm) _ h2 h1
-  have hgalE : ∀ w : JH N ⊤, e (galEnd σ w) = galEnd σ (e w) := fun w => hgal σ w
-  have := aeval_intertwine e.toAddMonoidHom (galEnd σ) (galEnd σ) hgalE P z
-  simp only [AddEquiv.coe_toAddMonoidHom, h3, map_zero, z, AddEquiv.apply_symm_apply] at this
-  exact this.symm
-
-
-/-- The `r`-power torsion of an abelian group. -/
-def rTors (J : Type*) [AddCommGroup J] (r : ℕ) : AddSubgroup J where
-  carrier := {x | ∃ n : ℕ, r ^ n • x = 0}
-  zero_mem' := ⟨0, by simp⟩
-  add_mem' := by
-    rintro a b ⟨m, hm⟩ ⟨n, hn⟩
-    refine ⟨m + n, ?_⟩
-    rw [smul_add, pow_add, mul_comm, mul_smul, hm, smul_zero, zero_add, mul_comm, mul_smul, hn, smul_zero]
-  neg_mem' := by
-    rintro a ⟨n, hn⟩; exact ⟨n, by rw [smul_neg, hn, neg_zero]⟩
-
-/-- An additive endomorphism that commutes with `ℕ`-scaling restricted to the `r`-power torsion. -/
-def restrictTors {J : Type*} [AddCommGroup J] (r : ℕ) (f : Module.End ℤ J) : Module.End ℤ (rTors J r) where
-  toFun x := ⟨f x.1, by obtain ⟨n, hn⟩ := x.2; exact ⟨n, by rw [← map_nsmul, hn, map_zero]⟩⟩
-  map_add' a b := Subtype.ext (map_add f a.1 b.1)
-  map_smul' c a := Subtype.ext (map_zsmul f c a.1)
-
-theorem restrictTors_coe {J : Type*} [AddCommGroup J] (r : ℕ) (f : Module.End ℤ J) (x : rTors J r) :
-    ((restrictTors r f x : rTors J r) : J) = f x.1 := rfl
-
-/-- The Hecke operator `T_ℓ` on `J₀(N)` as a `ℤ`-linear endomorphism. -/
-noncomputable def heckeEnd (N : ℕ) [NeZero N] (ℓ : Nat.Primes) : Module.End ℤ (JZero N) :=
-  letI := heckeModuleBar N
-  (DistribSMul.toAddMonoidHom (JZero N) (heckeGen ℓ)).toIntLinearMap
-
-/-- **Eichler–Shimura and Weil kill `T_ℓ` by `realPoly P ℓ` on the `r`-power torsion of `J₀(N)`.** -/
-theorem realPoly_kills_jZero (N : ℕ) [NeZero N] {ℓ r : ℕ} (hℓ : ℓ.Prime) (hr : r.Prime)
-    (hℓNr : ¬ ℓ ∣ N * r) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime ℓ)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : A.IsFrobeniusAt σ ℓ) (P : ℤ[X])
-    (hP : ∀ x : JZero N, (∃ n : ℕ, r ^ n • x = 0) → aeval (galEnd σ) P x = 0) :
-    ∀ x : JZero N, (∃ n : ℕ, r ^ n • x = 0) →
-      aeval (heckeEnd N ⟨ℓ, hℓ⟩) (RH.FLTRamanujan.realPoly P ℓ) x = 0 := by
-  letI := heckeModuleBar N
-  haveI := smulCommClass_JZero_of_heckeOperatorsCommuteBar N (heckeOperatorsCommuteBar N)
-  have hFQ := frobeniusQuadratic_JZero N r (heckeOperatorsCommuteBar N) inferInstance
-  set σG := restrictTors r (galEnd (J := JZero N) σ)
-  set TG := restrictTors r (heckeEnd N ⟨ℓ, hℓ⟩)
-  have hsurj : Function.Surjective σG := by
-    rintro ⟨y, n, hn⟩
-    refine ⟨⟨σ⁻¹ • y, n, ?_⟩, Subtype.ext ?_⟩
-    · rw [smul_comm, hn]; exact smul_zero (A := JZero N) σ⁻¹
-    · show σ • σ⁻¹ • y = y; exact smul_inv_smul σ y
-  have hES : ∀ x : rTors (JZero N) r, σG (σG x) - TG (σG x) + ℓ • x = 0 := by
-    intro x; apply Subtype.ext
-    have := hFQ ℓ hℓ hℓNr A hA σ hσ x x.2
-    simpa [σG, TG, restrictTors_coe, galEnd, heckeEnd] using this
-  have hPG : ∀ x : rTors (JZero N) r, aeval σG P x = 0 := by
-    intro x; apply Subtype.ext
-    rw [show ((aeval σG P x : rTors (JZero N) r) : JZero N) = aeval (galEnd σ) P (x : JZero N) from
-      aeval_intertwine (rTors (JZero N) r).subtype σG (galEnd σ) (fun _ => rfl) P x]
-    exact hP x x.2
-  have key := RH.FLTRamanujan.realPoly_aeval_eq_zero P ℓ σG TG hsurj hES hPG
-  intro x hx
-  have := aeval_intertwine (rTors (JZero N) r).subtype TG (heckeEnd N ⟨ℓ, hℓ⟩) (fun _ => rfl)
-    (RH.FLTRamanujan.realPoly P ℓ) ⟨x, hx⟩
-  rw [key, map_zero] at this
-  exact this.symm
-
-
-theorem eps_pow {Y L M : Type*} [AddCommGroup Y] [AddCommGroup L] [AddCommGroup M]
-    (ε : Y ≃+ (L →+ M)) (a : Module.End ℤ Y) (c : Module.End ℤ L)
-    (h : ∀ y x, ε (a y) x = ε y (c x)) (n : ℕ) (y : Y) (x : L) :
-    ε ((a ^ n) y) x = ε y ((c ^ n) x) := by
-  induction n generalizing y with
-  | zero => simp
-  | succ n ih => rw [pow_succ, Module.End.mul_apply, ih, h, pow_succ', Module.End.mul_apply]
-
-theorem eps_aeval {Y L M : Type*} [AddCommGroup Y] [AddCommGroup L] [AddCommGroup M]
-    (ε : Y ≃+ (L →+ M)) (a : Module.End ℤ Y) (c : Module.End ℤ L)
-    (h : ∀ y x, ε (a y) x = ε y (c x)) (Q : ℤ[X]) (y : Y) (x : L) :
-    ε (aeval a Q y) x = ε y (aeval c Q x) := by
-  induction Q using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add, LinearMap.add_apply, AddMonoidHom.add_apply, hp, hq]
-  | monomial n c' =>
-    simp only [aeval_monomial, Module.End.mul_apply, Module.algebraMap_end_apply, map_zsmul,
-      AddMonoidHom.smul_apply, eps_pow ε a c h]
-
-/-- **From the toric part to the lattice.** If `Y ≃+ Hom(X_Σ, Kˣ)` intertwines `a` with the action of a matrix `B` on
-the degree-zero lattice `X_Σ` (`K` algebraically closed, `r ≠ char K`), every integer polynomial killing `a` on the
-`r`-power torsion of `Y` kills `B` on `X_Σ`. -/
-theorem lattice_kill_of_toric {ι : Type*} [Fintype ι] [DecidableEq ι] (K : Type*) [Field K] [IsAlgClosed K]
-    (r : ℕ) (hr : 1 < r) (hrK : (r : K) ≠ 0) {Y : Type*} [AddCommGroup Y]
-    (ε : Y ≃+ (characterLattice ι →+ Additive Kˣ)) (a : Module.End ℤ Y) (B : Matrix ι ι ℤ) {n : ℤ}
-    (hB : HeckeRowSums B.transpose n)
-    (hε : ∀ y x, ε (a y) x = ε y (heckeCharacterAction B.transpose hB x)) (R : ℤ[X])
-    (hR : ∀ y : Y, (∃ m : ℕ, r ^ m • y = 0) → aeval a R y = 0) :
-    ∀ D : ι → ℤ, ∑ i, D i = 0 → (aeval B R).mulVec D = 0 := by
-  set C : Module.End ℤ (characterLattice ι) := heckeCharacterAction B.transpose hB
-  have h0 : ∀ y : Y, (∃ m : ℕ, r ^ m • y = 0) → ∀ x, ε y (aeval C R x) = 0 := by
-    intro y hy x
-    rw [← eps_aeval ε a C hε R y x, hR y hy, map_zero, AddMonoidHom.zero_apply]
-  have hcoe : ∀ x : characterLattice ι, ((C x : characterLattice ι) : ι → ℤ) = B.mulVec (x : ι → ℤ) := by
-    intro x; funext j
-    simp [C, heckeCharacterAction_coe, heckeDivisorAction_apply, Matrix.mulVec, dotProduct, mul_comm]
-  intro D hD
-  have hDmem : D ∈ characterLattice ι := mem_characterLattice.mpr hD
-  set x : characterLattice ι := ⟨D, hDmem⟩
-  have hE : ((aeval C R x : characterLattice ι) : ι → ℤ) = (aeval B R).mulVec D := by
-    have h1 := aeval_intertwine (characterLattice ι).subtype.toAddMonoidHom C
-      (Matrix.toLinAlgEquiv' (R := ℤ) (n := ι) B) (fun x => by simpa [Matrix.toLinAlgEquiv'_apply] using hcoe x) R x
-    rw [Polynomial.aeval_algEquiv, AlgHom.comp_apply] at h1
-    simpa [Matrix.toLinAlgEquiv'_apply] using h1
-  rw [← hE]
-  by_contra hne
-  obtain ⟨m, φ, hφ, hφE⟩ := RH.FLTRamanujan.exists_hom_ne_zero K r hr hrK _ hne
-  set ψ : characterLattice ι →+ Additive Kˣ := φ.comp (characterLattice ι).subtype.toAddMonoidHom
-  have hy : r ^ m • ε.symm ψ = 0 := by
-    apply ε.injective
-    rw [map_nsmul, AddEquiv.apply_symm_apply, map_zero]
-    refine AddMonoidHom.ext fun x' => ?_
-    exact congrArg (fun f : (ι → ℤ) →+ Additive Kˣ => f (x' : ι → ℤ)) hφ
-  have := h0 (ε.symm ψ) ⟨m, hy⟩ x
-  rw [AddEquiv.apply_symm_apply] at this
-  exact hφE this
-
-
-/-- The correspondence of one place is effective: every coefficient of `ψ_* φ^* [x]` is `≥ 0`. -/
-theorem correspondence_single_nonneg {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F]
-    [Algebra K F'] [AlgebraicCurve.HasPrincipalDivisors K F'] (φ ψ : F →ₐ[K] F')
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (x y : AlgebraicCurve.Place K F) :
-    0 ≤ AlgebraicCurve.Divisor.correspondence φ ψ hφ hψ (Finsupp.single x 1) y := by
-  rw [AlgebraicCurve.Divisor.correspondence_apply]
-  unfold AlgebraicCurve.Divisor.pushforwardAlong AlgebraicCurve.Divisor.pullbackAlong
-  simp only [AlgebraicCurve.Divisor.pullback_single, map_sum, AlgebraicCurve.Divisor.pushforward_single,
-    Finsupp.coe_finset_sum, Finset.sum_apply]
-  apply Finset.sum_nonneg; intro w _
+open RHIntake.FLTInputs in
+/-- The supersingular Hecke matrix at level `N` is the `β^*α_*` correspondence on points: entry `(y, x)` is the
+coefficient of `y` in the correspondence `(heckeBetaC, heckeAlphaC)` applied to `[x]`, given FLT's correspondence on a
+point. On the proof path: it lets FLT's width statements, stated for correspondences, act on the matrix of the toric
+part. -/
+theorem ssHeckeMatrixC_apply (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (p : ℕ) {K : Type} [Field K] [DecidableEq K] (N ℓ : ℕ) [NeZero N] [NeZero ℓ]
+    [AlgebraicCurve.HasPrincipalDivisors K ↥(charLDegeneracyRoof K N ℓ)]
+    (hα : (heckeAlphaC K N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC K N ℓ).toRingHom.IsIntegral)
+    (y x : ↥(ssPlaces p N K)) :
+    ssHeckeMatrixC p K N ℓ hα hβ y x =
+      AlgebraicCurve.Divisor.correspondence (heckeBetaC K N ℓ) (heckeAlphaC K N ℓ) hβ hα
+        (Finsupp.single x.1 1) y.1 := by
   classical
-  rw [Finsupp.single_apply]
-  split_ifs <;> positivity
+  rw [hCorr, Finsupp.finsetSum_apply]
+  simp only [ssHeckeMatrixC, Matrix.of_apply, one_mul, Finsupp.single_apply]
+  rw [finsum_eq_sum_of_support_subset _ (s := AlgebraicCurve.Place.fiberAlong (heckeBetaC K N ℓ) hβ x.1)]
+  · refine Finset.sum_congr rfl fun W hW => ?_
+    rw [AlgebraicCurve.Place.mem_fiberAlong] at hW
+    simp only [hW, true_and]
+  · intro W hW
+    rw [Function.mem_support] at hW
+    rw [Finset.mem_coe, AlgebraicCurve.Place.mem_fiberAlong]
+    by_contra h
+    exact hW (if_neg fun h' => h h'.1)
 
+open RHIntake.FLTInputs in
+/-- Weighted by the place widths, the supersingular Hecke matrix at level one is symmetric:
+`w(y) B(y, x) = w(x) B(x, y)`, given FLT's correspondence on a point and its two width statements (the width-weighted
+symmetry of the `α_*β^*` correspondence, and the width-weighted exchange of its two legs). On the proof path: the
+`balance` field of the half-step family. -/
+theorem ssHeckeMatrixC_balance (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (p : ℕ) [Fact p.Prime] {K : Type} [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K]
+    (ℓ : ℕ) [NeZero ℓ] (hℓ : ℓ.Prime) (hℓp : ℓ ≠ p)
+    [AlgebraicCurve.HasPrincipalDivisors K ↥(charLDegeneracyRoof K 1 ℓ)]
+    (hα : (heckeAlphaC K 1 ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC K 1 ℓ).toRingHom.IsIntegral)
+    (y x : ↥(ssPlaces p 1 K)) :
+    (placeWidthChar p 1 y.1 : ℤ) * ssHeckeMatrixC p K 1 ℓ hα hβ y x =
+      (placeWidthChar p 1 x.1 : ℤ) * ssHeckeMatrixC p K 1 ℓ hα hβ x y := by
+  have hp1 : ¬ p ∣ 1 := (Fact.out : p.Prime).not_dvd_one
+  have hℓ1 : ¬ ℓ ∣ 1 := hℓ.not_dvd_one
+  rw [ssHeckeMatrixC_apply hCorr, ssHeckeMatrixC_apply hCorr,
+    hWexch 1 ℓ p hℓ hℓp hp1 hℓ1 hα hβ x.1 y.1, hWexch 1 ℓ p hℓ hℓp hp1 hℓ1 hα hβ y.1 x.1]
+  exact hWcomm 1 ℓ p hℓ hℓp hp1 hℓ1 hα hβ x.1 y.1
 
-theorem exists_prime_ne (a b : ℕ) : ∃ r : ℕ, r.Prime ∧ r ≠ a ∧ r ≠ b := by
-  obtain ⟨r, hr, hrp⟩ := Nat.exists_infinite_primes (max a b + 1)
-  exact ⟨r, hrp, by omega, by omega⟩
+/-- The entries of the supersingular Hecke matrix are nonnegative. -/
+theorem ssHeckeMatrixC_nonneg (p : ℕ) {K : Type} [Field K] [DecidableEq K] (N ℓ : ℕ) [NeZero N] [NeZero ℓ]
+    (hα : (heckeAlphaC K N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC K N ℓ).toRingHom.IsIntegral)
+    (y x : ↥(ssPlaces p N K)) : 0 ≤ ssHeckeMatrixC p K N ℓ hα hβ y x := by
+  simp only [ssHeckeMatrixC, Matrix.of_apply]
+  exact finsum_nonneg fun W => by split_ifs <;> positivity
 
+open RHIntake.FLTInputs in
 /-- **Ramanujan for the supersingular Hecke family at every prime level, from the FLT tree.** For a prime `p` and a
-valuation ring `A` of `ℚ̄` over `p` (residue field `κ`, supersingular places `Σ` of `X₀(1)` over `κ`): there are
-matrices `T ℓ` on `Σ`, the `α_*β^*` correspondence of the level-`ℓ` degeneracy roof for every prime `ℓ ≠ p`, and weights
-`w` = the place widths, such that for every prime `ℓ ≠ p` the half-step family with count `(T ℓ)ᵀ` and mass `1/w`
-satisfies `HalfStepFamily.Ramanujan`. On the proof path: the Brandt side of the Brandt routes (sites, tower, the
-Brandt–Banach door) at every level, where the record has it at the certified levels only. -/
-theorem ramanujan_every_level (p : ℕ) (hp : p.Prime) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField A)]
+valuation ring `A` of `ℚ̄` over `p` (residue field `κ`, supersingular places `Σ` of `X₀(1)` over `κ`), and every prime
+`ℓ ≠ p`: the half-step family on `Σ` with count the transposed supersingular Hecke matrix `B(ℓ)` and mass
+`1/placeWidthChar` satisfies `HalfStepFamily.Ramanujan`, given twenty statements of the FLT tree as hypotheses (the
+toric part of `J₀(p)` at `p`; Hecke commutativity, Galois–Hecke commutation and Eichler–Shimura on `J₀(p)`; the Weil
+polynomial of `X₀(p)` mod `ℓ` with its reduction and the field of `X₀(p)`; a Frobenius over each prime; algebraically
+closed residue fields; Kronecker's congruence; the two degeneracy maps integral; the correspondence on a point, the two
+width statements, positive widths, principal divisors on the degeneracy curve). On the proof path: the Brandt side of
+the Brandt routes (sites, tower, the Brandt–Banach door) at every level, where the record has it at the certified
+levels only. -/
+theorem ramanujan_every_level
+    (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
+    (hComm : ModularCurve_heckeOperatorsCommuteBar)
+    (hES : ModularCurve_frobeniusQuadratic_JZero)
+    (hSMul : ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar)
+    (hWeil : ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0})
+    (hRedSmul : ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt)
+    (hRedInj : ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero)
+    (hRedIn : ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd)
+    (hField : ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull)
+    (hFrob : ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure)
+    (hAlgCl : ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0})
+    (hKr : ModularCurve_kroneckerCongruence)
+    (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0})
+    (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0})
+    (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (hWpos : ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0})
+    (hPD : ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0})
+    (p : ℕ) (hp : p.Prime) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
+    [DecidableEq (IsLocalRing.ResidueField A)]
     [Fintype ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))]
-    [DecidableEq ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))] :
-    ∃ (T : Nat.Primes → Matrix ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))
-        ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) ℤ)
-      (w : ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) → ℕ+),
-      (∀ v, (w v : ℕ) = placeWidthChar p 1 v.1) ∧
-      (∀ ℓ : Nat.Primes, (ℓ : ℕ) ≠ p →
-          (haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
-            ∀ [AlgebraicCurve.HasPrincipalDivisors (IsLocalRing.ResidueField A)
-                (ModularCurve.charLDegeneracyRoof (IsLocalRing.ResidueField A) 1 ℓ)]
-              (hαc : ModularCurve.HeckeAlphaCIntegral (IsLocalRing.ResidueField A) 1 ℓ)
-              (hβc : ModularCurve.HeckeBetaCIntegral (IsLocalRing.ResidueField A) 1 ℓ)
-              (y x : ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))),
-              T ℓ y x = AlgebraicCurve.Divisor.correspondence
-                (ModularCurve.heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ)
-                (ModularCurve.heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ) hαc hβc
-                (Finsupp.single x.1 1) y.1)) ∧
-      ∀ ℓ : Nat.Primes, (ℓ : ℕ) ≠ p →
-        ∃ F : YangMills.HalfStepFamily ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)),
-          F.q = ℓ ∧ (∀ i j, (F.count i j : ℤ) = T ℓ j i) ∧ (∀ i, F.mass i = 1 / ((w i : ℕ) : ℝ)) ∧
-            F.Ramanujan := by
-  classical
+    [DecidableEq ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))]
+    (ℓ : Nat.Primes) (hℓp : (ℓ : ℕ) ≠ p) [NeZero (ℓ : ℕ)]
+    (hαc : (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral)
+    (hβc : (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral) :
+    ∃ F : YangMills.HalfStepFamily ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)),
+      F.q = ℓ ∧ (∀ i j, (F.count i j : ℤ) = ssHeckeMatrixC p (IsLocalRing.ResidueField A) 1 ℓ hαc hβc j i) ∧
+      (∀ i, F.mass i = 1 / (placeWidthChar p 1 i.1 : ℝ)) ∧ F.Ramanujan := by
   have : Fact p.Prime := ⟨hp⟩
   have : NeZero p := ⟨hp.ne_zero⟩
-  have hκ : IsAlgClosed (IsLocalRing.ResidueField A) := ValuationSubring.isAlgClosed_residueField A
-  have hch : CharP (IsLocalRing.ResidueField A) p := ValuationSubring.charP_residueField_of_liesOverPrime_def hp hA
-  obtain ⟨s, hs, hsp, -⟩ := exists_prime_ne p p
-  have : NeZero s := ⟨hs.ne_zero⟩
-  have hsM : ¬ s ∣ 1 := hs.not_dvd_one
-  have hpM : ¬ p ∣ 1 := hp.not_dvd_one
-  have : Fintype ↥(ssPlaces p (1 * s) (IsLocalRing.ResidueField A)) :=
-    (ssPlaces_finite p (1 * s) (IsLocalRing.ResidueField A)).fintype
-  have hin : ∀ (N : ℕ) [NeZero N], HeckeInputsAll N := fun N _ ℓ => by
-    have : Fact (ℓ : ℕ).Prime := ⟨ℓ.2⟩
-    exact heckeInputsAlong_of_prime _ N ℓ
-  obtain ⟨T₁, n₁, hcol₁, ε₁, T₂, n₂, hcol₂, ε₂, ab, w, wV, padj, hres, hlat, -, hε₂, -, -, -, -, -, hsym₂, -,
-      hn₂, -, -, -, -, -, hcorr₂, -, -, -, -, -, -, hwV⟩ :=
-    CerednikDrinfeld.exists_cartierAnchors_degeneracyDuality_jZero_ssPlaces_correspondence_arithFrobC_restrictAlong_placeWidthChar
-      1 s p hs hp hsp hpM hsM (hin _) (heckeOperatorsCommuteBar _) (hin _) (heckeOperatorsCommuteBar _) A hA
-  refine ⟨T₂, wV, hwV, fun ℓ hℓ => hcorr₂ ℓ hℓ, ?_⟩
-  intro ℓ hℓ
-  have hℓpr : (ℓ : ℕ).Prime := ℓ.2
-  have hℓN : ¬ (ℓ : ℕ) ∣ 1 * p := by
-    rw [one_mul]; intro h; exact hℓ ((Nat.prime_dvd_prime_iff_eq hℓpr hp).mp h)
-  obtain ⟨r, hr, hrp, hrℓ⟩ := exists_prime_ne p ℓ
-  have hℓNr : ¬ (ℓ : ℕ) ∣ 1 * p * r := by
+  have hℓ : (ℓ : ℕ).Prime := ℓ.2
+  have : Fact (ℓ : ℕ).Prime := ⟨hℓ⟩
+  have hℓp' : ¬ (ℓ : ℕ) ∣ p := fun h => hℓp ((Nat.prime_dvd_prime_iff_eq hℓ hp).mp h)
+  have : CharP (IsLocalRing.ResidueField A) p := ValuationSubring.charP_residueField_of_liesOverPrime_def hp hA
+  have : IsAlgClosed (IsLocalRing.ResidueField A) := hAlgCl A
+  -- an auxiliary prime `r` outside `{p, ℓ}`
+  obtain ⟨r, hr1, hr⟩ := Nat.exists_infinite_primes (p + ℓ + 1)
+  have : Fact r.Prime := ⟨hr⟩
+  have hrℓ : r ≠ ℓ := by omega
+  have hrp : r ≠ p := by omega
+  -- the supersingular Hecke matrix `B = B(ℓ)` and its column sums, from the toric part of `J₀(p)` at `p`
+  have hlegs : ∀ (m : ℕ) [NeZero m], (heckeAlphaC (IsLocalRing.ResidueField A) 1 m).toRingHom.IsIntegral ∧
+      (heckeBetaC (IsLocalRing.ResidueField A) 1 m).toRingHom.IsIntegral :=
+    fun m _ => ⟨hα (IsLocalRing.ResidueField A) 1 m, hβ (IsLocalRing.ResidueField A) 1 m⟩
+  obtain ⟨data⟩ := ModularCurve.nonempty_modularPolynomialData p
+  have hKr' := hKr p data
+  let := heckeModuleBar p
+  obtain ⟨n, hcol, ε, hε, hn⟩ := hToric p 1 p (one_mul p).symm hp.not_dvd_one A hA data hKr' hlegs
+  set B : Matrix ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) ℤ :=
+    ssHeckeMatrixC p (IsLocalRing.ResidueField A) 1 ℓ hαc hβc with hBdef
+  have hfam : ssHeckeFamilyC p (IsLocalRing.ResidueField A) 1 data hKr' hlegs ℓ = B := by
+    simp only [ssHeckeFamilyC]
+    rw [if_neg hℓp]
+  have hcol' : ∀ i, ∑ j, B j i = (ℓ : ℤ) + 1 := by
+    intro i
+    have h := hcol ℓ i
+    rw [hn ℓ hℓp', hfam] at h
+    simpa only [Matrix.transpose_apply] using h
+  let Bx := heckeCharacterAction (ssHeckeFamilyC p (IsLocalRing.ResidueField A) 1 data hKr' hlegs ℓ).transpose
+    (hcol ℓ)
+  have hBx : ∀ x, (Bx x : _ → ℤ) = B *ᵥ (x : _ → ℤ) := by
+    intro x
+    funext j
+    rw [heckeCharacterAction_coe, heckeDivisorAction_apply, hfam]
+    simp only [Matrix.transpose_apply, Matrix.mulVec, dotProduct]
+  -- `J₀(p)`, `T_ℓ`, the toric part inside it
+  let T : JZero p →+ JZero p := (heckeOperatorBar p ℓ).toAddMonoidHom
+  let Tor := toricMonodromyPart (J := JZero p) p (A.inertiaSubgroupIn ℚ)
+  let ι : Tor →+ JZero p := Tor.subtype.toAddMonoidHom
+  have hι : Function.Injective ι := Subtype.val_injective
+  let Tℓ : Tor →+ Tor := DistribSMul.toAddMonoidHom Tor (heckeGen ℓ)
+  have hTℓ : ∀ y, ι (Tℓ y) = T (ι y) := fun y =>
+    heckeModuleBar_heckeGen_smul (hComm p) ℓ (y : JZero p)
+  have hε' : ∀ y x, ε (Tℓ y) x = ε y (Bx x) := fun y x => hε ℓ y x
+  -- `κˣ` has elements of every order `r ^ n`
+  have hG : ∀ m : ℕ, ∃ ζ : (IsLocalRing.ResidueField A)ˣ, IsPrimitiveRoot ζ (r ^ m) := by
+    intro m
+    have : NeZero ((r : ℕ) : IsLocalRing.ResidueField A) :=
+      ⟨(CharP.cast_eq_zero_iff (IsLocalRing.ResidueField A) p r).not.mpr
+        fun h => hrp ((Nat.prime_dvd_prime_iff_eq hp hr).mp h).symm⟩
+    obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (IsLocalRing.ResidueField A) (r ^ m)
+    exact ⟨(hζ.isUnit (pow_pos hr.pos m).ne').unit, IsPrimitiveRoot.coe_units_iff.mp hζ⟩
+  -- a Frobenius at `ℓ`, and Eichler–Shimura on the `r`-power torsion
+  obtain ⟨A', σ, hA', hσ⟩ := hFrob ℓ
+  set σJ : JZero p ≃+ JZero p := DistribMulAction.toAddEquiv (JZero p) σ
+  have hndvd : ¬ (ℓ : ℕ) ∣ p * r := fun h => (hℓ.dvd_mul.mp h).elim hℓp'
+    fun h => hrℓ ((Nat.prime_dvd_prime_iff_eq hℓ hr).mp h).symm
+  have hESr : ∀ (m : ℕ) (z : JZero p), (r ^ m) • z = 0 → σJ (σJ z) - T (σJ z) + (ℓ : ℕ) • z = 0 := by
+    intro m z hz
+    have h := hES p r (hComm p) (hSMul p (hComm p)) ℓ hℓ hndvd A' hA' σ hσ z ⟨m, hz⟩
+    have e : (heckeOperatorBar p ℓ) (σ • z) = heckeGen ℓ • (σ • z) :=
+      (heckeModuleBar_heckeGen_smul (hComm p) ℓ (σ • z)).symm
+    show σ • σ • z - heckeOperatorBar p ℓ (σ • z) + (ℓ : ℕ) • z = 0
+    rw [e]
+    exact h
+  -- the Weil polynomial of `X₀(p)` mod `ℓ`, on the `r`-power torsion of `J₀(p)`
+  obtain ⟨P, hroots, hW0⟩ :=
+    RHIntake.BrandtRamanujan.weil_jZero_of_flt hWeil hRedSmul hRedInj hRedIn hField hAlgCl p hℓ hℓp' hr hrℓ A' hA' σ hσ
+  have hW : ∀ (m : ℕ) (z : JZero p), (r ^ m) • z = 0 →
+      aeval (σJ : JZero p →+ JZero p).toIntLinearMap P z = 0 := hW0
+  -- the norm polynomial kills `B` on the degree-zero vectors
+  have hR : ∀ (m : ℕ) (z : JZero p), (r ^ m) • z = 0 →
+      aeval T.toIntLinearMap (RHIntake.BrandtRamanujan.normPoly (ℓ : ℕ) P) z = 0 :=
+    fun m z hz => RHIntake.BrandtRamanujan.aeval_normPoly_eq_zero_of_torsion (ℓ : ℕ) P (r ^ m) σJ T (hESr m) (hW m) z hz
+  have hX := RHIntake.BrandtRamanujan.aeval_eq_zero_on_lattice (RHIntake.BrandtRamanujan.normPoly (ℓ : ℕ) P) r
+    hr.two_le T hR ι hι Tℓ hTℓ hG ε Bx hε'
+  have hkillB : ∀ D : ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) → ℤ, ∑ i, D i = 0 →
+      aeval B (RHIntake.BrandtRamanujan.normPoly (ℓ : ℕ) P) *ᵥ D = 0 := by
+    intro D hD
+    have h := coe_aeval_lattice B Bx hBx (RHIntake.BrandtRamanujan.normPoly (ℓ : ℕ) P) ⟨D, mem_characterLattice.mpr hD⟩
+    rw [hX] at h
+    exact h.symm
+  -- widths, principal divisors on the degeneracy curve, balance
+  let w : ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) → ℕ+ := fun i => ⟨placeWidthChar p 1 i.1, hWpos hp.not_dvd_one i.2⟩
+  have hℓκ : ((ℓ : ℕ) : IsLocalRing.ResidueField A) ≠ 0 := by
     intro h
-    rcases (Nat.Prime.dvd_mul hℓpr).mp h with h | h
-    · exact hℓN h
-    · exact hrℓ ((Nat.prime_dvd_prime_iff_eq hℓpr hr).mp h).symm
-  obtain ⟨Aℓ, hAℓ, σ, hσ⟩ := ValuationSubring.exists_isFrobeniusAt_rat ℓ hℓpr
-  obtain ⟨P, hPm, hroots, hPk⟩ := weil_jZero (1 * p) hℓpr hr hℓN hrℓ Aℓ hAℓ σ hσ
-  have hRk := realPoly_kills_jZero (1 * p) hℓpr hr hℓNr Aℓ hAℓ σ hσ P hPk
-  letI := heckeModuleBar (1 * p)
-  let a : Module.End ℤ ↥(toricMonodromyPart (J := JZero (1 * p)) p (A.inertiaSubgroupIn ℚ)) :=
-    (DistribSMul.toAddMonoidHom _ (heckeGen ℓ)).toIntLinearMap
-  have hrK : ((r : ℕ) : IsLocalRing.ResidueField A) ≠ 0 := by
-    intro h; rw [CharP.cast_eq_zero_iff _ p] at h
-    exact hrp ((Nat.prime_dvd_prime_iff_eq hp hr).mp h).symm
-  have hkillT := lattice_kill_of_toric (IsLocalRing.ResidueField A) r hr.one_lt hrK ε₂ a (T₂ ℓ) (hcol₂ ℓ)
-    (fun y x => hε₂ ℓ y x) (RH.FLTRamanujan.realPoly P ℓ) (by
-      rintro y ⟨m, hm⟩
-      apply Subtype.ext
-      have h1 := aeval_intertwine
-        (toricMonodromyPart (J := JZero (1 * p)) p (A.inertiaSubgroupIn ℚ)).subtype.toAddMonoidHom a
-        (heckeEnd (1 * p) ℓ) (fun _ => rfl) (RH.FLTRamanujan.realPoly P ℓ) y
-      simp only [LinearMap.toAddMonoidHom_coe, Submodule.subtype_apply] at h1
-      rw [h1]
-      exact hRk y ⟨m, by simpa using congrArg Subtype.val hm⟩)
-  have hℓK : ((ℓ : ℕ) : IsLocalRing.ResidueField A) ≠ 0 := by
-    intro h; rw [CharP.cast_eq_zero_iff _ p] at h
-    exact hℓ ((Nat.prime_dvd_prime_iff_eq hp hℓpr).mp h).symm
-  have : NeZero (ℓ : ℕ) := ⟨hℓpr.ne_zero⟩
-  have : Fact (ℓ : ℕ).Prime := ⟨hℓpr⟩
-  have : AlgebraicCurve.HasPrincipalDivisors (IsLocalRing.ResidueField A)
-      (ModularCurve.charLDegeneracyRoof (IsLocalRing.ResidueField A) 1 ℓ) :=
-    hasPrincipalDivisors_charLDegeneracyRoof _ 1 ℓ (by simp) hℓK
-  have hT : ∀ i j, 0 ≤ T₂ ℓ i j := by
-    intro i j
-    rw [hcorr₂ ℓ hℓ (heckeAlphaCIntegral_unconditional _ 1 ℓ) (heckeBetaCIntegral_unconditional _ 1 ℓ) i j]
-    exact correspondence_single_nonneg _ _ _ _ _ _
-  have hsymm := hsym₂ ℓ hℓN
-  have hcol : ∀ i, ∑ j, T₂ ℓ j i = ((ℓ : ℕ) : ℤ) + 1 := by
-    intro i; have := hcol₂ ℓ i; rw [hn₂ ℓ hℓN] at this; simpa [Matrix.transpose_apply] using this
-  refine ⟨RH.FLTRamanujan.familyOf ℓ (T₂ ℓ) hT wV hsymm hcol, rfl, ?_, fun i => rfl, ?_⟩
-  · intro i j; simp [RH.FLTRamanujan.familyOf, Int.toNat_of_nonneg (hT j i)]
-  · exact RH.FLTRamanujan.familyOf_ramanujan ℓ (T₂ ℓ) hT wV hsymm hcol hℓpr.pos P hPm hroots hkillT
+    rw [CharP.cast_eq_zero_iff _ p] at h
+    exact hℓp ((Nat.prime_dvd_prime_iff_eq hp hℓ).mp h).symm
+  have := hPD (IsLocalRing.ResidueField A) 1 ℓ (by simp) hℓκ
+  have hsymm : ∀ i j, (w i : ℤ) * B i j = (w j : ℤ) * B j i := fun i j =>
+    ssHeckeMatrixC_balance hCorr hWcomm hWexch p ℓ hℓ hℓp hαc hβc i j
+  have hT : ∀ i j, 0 ≤ B i j := fun i j => ssHeckeMatrixC_nonneg p 1 ℓ hαc hβc i j
+  refine ⟨RH.FLTRamanujan.familyOf ℓ B hT w hsymm hcol', rfl, fun i j => ?_, fun i => rfl, ?_⟩
+  · show (((B j i).toNat : ℕ) : ℤ) = B j i
+    exact Int.toNat_of_nonneg (hT j i)
+  · exact ramanujan_of_normPoly _ P hℓ.pos hroots
+      (RH.FLTRamanujan.familyOf_kill ℓ B hT w hsymm hcol' _ hkillB)
 
-
-/-- An eigenvector of a half-step family's count on the mass-zero vectors has eigenvalue of square at most `4q` when the
-family satisfies `Ramanujan`. -/
+/-- An eigenvector `v ≠ 0`, mass-orthogonal to the constants, of a Ramanujan half-step family's count matrix has
+eigenvalue `λ` with `λ² ≤ 4q`. On the proof path: the site bound `λ²/2 ≤ 4` at `q = 2`. -/
 theorem lam_sq_le_of_ramanujan {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (hram : F.Ramanujan)
     (v : ι → ℝ) (lam : ℝ) (hv : ∀ a, ∑ b, (F.count a b : ℝ) * v b = lam * v a)
     (hperp : ∑ a, F.mass a * v a = 0) (hne : v ≠ 0) : lam ^ 2 ≤ 4 * F.q := by
@@ -378,35 +294,42 @@ theorem lam_sq_le_of_ramanujan {ι : Type*} [Fintype ι] (F : YangMills.HalfStep
       _ ≤ _ := h
   exact le_of_mul_le_mul_right h2 hpos
 
-/-- The supersingular `ℓ`-correspondence matrix at level `p`: entry `(y, x)` is the coefficient of `y` in the
-`α_*β^*` correspondence of the degeneracy roof applied to `[x]`, over the residue field `κ` of `A`. -/
-noncomputable def ssCorr (p : ℕ) (hp : p.Prime) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [DecidableEq (IsLocalRing.ResidueField A)] (ℓ : Nat.Primes) (hℓ : (ℓ : ℕ) ≠ p) :
-    Matrix ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) ↥(ssPlaces p 1 (IsLocalRing.ResidueField A)) ℤ :=
-  haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
-  haveI : Fact (ℓ : ℕ).Prime := ⟨ℓ.2⟩
-  haveI : CharP (IsLocalRing.ResidueField A) p := ValuationSubring.charP_residueField_of_liesOverPrime_def hp hA
-  haveI := hasPrincipalDivisors_charLDegeneracyRoof (IsLocalRing.ResidueField A) 1 ℓ (by simp) (by
-    intro h; rw [CharP.cast_eq_zero_iff _ p] at h
-    exact hℓ ((Nat.prime_dvd_prime_iff_eq hp ℓ.2).mp h).symm)
-  Matrix.of fun y x => AlgebraicCurve.Divisor.correspondence
-    (ModularCurve.heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ) (ModularCurve.heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ)
-    (heckeAlphaCIntegral_unconditional _ 1 ℓ) (heckeBetaCIntegral_unconditional _ 1 ℓ) (Finsupp.single x.1 1) y.1
-
+open RHIntake.FLTInputs in
 /-- **Door: the Brandt sites at every odd prime level, Ramanujan from the FLT tree.** For odd primes `p k`, valuation
-rings `A k` over them, eigenvectors `v k i` (mass-zero for the place widths) of the transposed supersingular
-`2`-correspondence with eigenvalues `lam k i`, and the Lee–Yang site products of `lam k i / √2` converging to `Ξ` on
-the line: RH. On the proof path: the Brandt-sites route (`RH.BrandtSites.rh_of_brandtCert_sites`) with its
-certified levels replaced by every odd prime level; its open input is `hconv`, as there. -/
-theorem rh_of_flt_sites (p : ℕ → ℕ) (hp : ∀ k, (p k).Prime) (hp2 : ∀ k, p k ≠ 2)
+rings `A k` over them, eigenvectors `v k i` (mass-zero for the place widths) of the transposed supersingular Hecke
+matrix `B(2)` at level `p k` with eigenvalues `lam k i`, and the Lee–Yang site products of `lam k i / √2` converging to
+`Ξ` on the line: RH, given the twenty FLT statements of `ramanujan_every_level` as hypotheses. On the proof path: the
+Brandt-sites route (`RH.BrandtSites.rh_of_brandtCert_sites`) with its certified levels replaced by every odd prime
+level; its open input is `hconv`, as there. -/
+theorem rh_of_flt_sites
+    (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC)
+    (hComm : ModularCurve_heckeOperatorsCommuteBar)
+    (hES : ModularCurve_frobeniusQuadratic_JZero)
+    (hSMul : ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar)
+    (hWeil : ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0})
+    (hRedSmul : ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt)
+    (hRedInj : ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero)
+    (hRedIn : ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd)
+    (hField : ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull)
+    (hFrob : ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure)
+    (hAlgCl : ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0})
+    (hKr : ModularCurve_kroneckerCongruence)
+    (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0})
+    (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0})
+    (hCorr : AlgebraicCurve_Divisor_correspondence_single.{0, 0, 0})
+    (hWcomm : ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{0})
+    (hWexch : ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{0})
+    (hWpos : ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0})
+    (hPD : ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0})
+    (p : ℕ → ℕ) (hp : ∀ k, (p k).Prime) (hp2 : ∀ k, p k ≠ 2)
     (A : ℕ → ValuationSubring (AlgebraicClosure ℚ)) (hA : ∀ k, (A k).LiesOverPrime (p k))
     [∀ k, DecidableEq (IsLocalRing.ResidueField (A k))]
     [∀ k, Fintype ↥(ssPlaces (p k) 1 (IsLocalRing.ResidueField (A k)))]
     [∀ k, DecidableEq ↥(ssPlaces (p k) 1 (IsLocalRing.ResidueField (A k)))]
     (F : ℕ → Finset ℕ) (lam : ℕ → ℕ → ℝ)
     (v : ∀ k, ℕ → ↥(ssPlaces (p k) 1 (IsLocalRing.ResidueField (A k))) → ℝ)
-    (hv : ∀ k, ∀ i ∈ F k, ∀ a, ∑ b, (ssCorr (p k) (hp k) (A k) (hA k) ⟨2, Nat.prime_two⟩ (hp2 k).symm b a : ℝ) *
-      v k i b = lam k i * v k i a)
+    (hv : ∀ k, ∀ i ∈ F k, ∀ a, ∑ b, (ssHeckeMatrixC (p k) (IsLocalRing.ResidueField (A k)) 1 2
+      (hα _ 1 2) (hβ _ 1 2) b a : ℝ) * v k i b = lam k i * v k i a)
     (hperp : ∀ k, ∀ i ∈ F k, ∑ a, v k i a / (placeWidthChar (p k) 1 a.1 : ℝ) = 0)
     (hne : ∀ k, ∀ i ∈ F k, v k i ≠ 0)
     (σ : ℕ → ℝ) (hσ : ∀ k, 0 < σ k) (C : ℕ → ℂ) (hC : ∀ k, C k ≠ 0)
@@ -416,26 +339,15 @@ theorem rh_of_flt_sites (p : ℕ → ℕ) (hp : ∀ k, (p k).Prime) (hp2 : ∀ k
     RiemannHypothesis := by
   refine RH.ConnectLeeYang.rh_of_siteProd_approximants F (fun k i => lam k i / Real.sqrt 2) ?_ σ hσ C hC hconv
   intro k i hi
-  obtain ⟨T, w, hw, hcorr, hfam⟩ := ramanujan_every_level (p k) (hp k) (A k) (hA k)
-  obtain ⟨Fm, hq, hcount, hmass, hram⟩ := hfam ⟨2, Nat.prime_two⟩ (hp2 k).symm
-  have hT : ∀ y x, T ⟨2, Nat.prime_two⟩ y x = ssCorr (p k) (hp k) (A k) (hA k) ⟨2, Nat.prime_two⟩ (hp2 k).symm y x := by
-    intro y x
-    have : CharP (IsLocalRing.ResidueField (A k)) (p k) :=
-      ValuationSubring.charP_residueField_of_liesOverPrime_def (hp k) (hA k)
-    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    have h2 : ((2 : ℕ) : IsLocalRing.ResidueField (A k)) ≠ 0 := by
-      intro h; rw [CharP.cast_eq_zero_iff _ (p k)] at h
-      exact hp2 k ((Nat.prime_dvd_prime_iff_eq (hp k) Nat.prime_two).mp h)
-    have := hasPrincipalDivisors_charLDegeneracyRoof (IsLocalRing.ResidueField (A k)) 1 2 (by simp) h2
-    unfold ssCorr
-    exact hcorr ⟨2, Nat.prime_two⟩ (hp2 k).symm (heckeAlphaCIntegral_unconditional _ 1 2)
-      (heckeBetaCIntegral_unconditional _ 1 2) y x
+  obtain ⟨Fm, hq, hcount, hmass, hram⟩ := ramanujan_every_level hToric hComm hES hSMul hWeil hRedSmul hRedInj hRedIn
+    hField hFrob hAlgCl hKr hα hβ hCorr hWcomm hWexch hWpos hPD (p k) (hp k) (A k) (hA k) ⟨2, Nat.prime_two⟩
+    (hp2 k).symm (hα _ 1 2) (hβ _ 1 2)
   have hl := lam_sq_le_of_ramanujan Fm hram (v k i) (lam k i)
     (fun a => by
       rw [← hv k i hi a]; refine Finset.sum_congr rfl fun b _ => ?_
-      rw [show ((Fm.count a b : ℕ) : ℝ) = ((Fm.count a b : ℤ) : ℝ) by push_cast; rfl, hcount, hT])
+      rw [show ((Fm.count a b : ℕ) : ℝ) = ((Fm.count a b : ℤ) : ℝ) by push_cast; rfl, hcount])
     (by rw [← hperp k i hi]; refine Finset.sum_congr rfl fun a _ => ?_
-        rw [hmass, hw]; ring)
+        rw [hmass]; ring)
     (hne k i hi)
   rw [hq] at hl
   have h8 : lam k i ^ 2 ≤ 8 := by norm_num at hl; linarith

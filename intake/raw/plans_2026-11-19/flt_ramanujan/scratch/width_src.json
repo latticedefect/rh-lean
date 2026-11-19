@@ -1,0 +1,52 @@
+{
+ "source": "Prove2me https://prove2.me/api/v1 (FLT tree, mathlib_rev 0df444a), fetched 2026-11-19 by scratch/fetch_names.py and scratch/crawl_closure.py",
+ "theorems": [
+  {
+   "theorem_id": "230af521-5d37-5abd-8ca4-06c07bb28fdb",
+   "theorem_name": "ModularCurve.placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "preamble": "import Definitions.Def_ModularCurve_CharLDegeneracyHecke\nimport Definitions.Def_ModularCurve_PlaceWidthChar\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\nopen AlgebraicCurve ModularCurve",
+   "formal_statement": "theorem ModularCurve.placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime\n    (M s q' : ℕ) [NeZero M] [NeZero s] (hs : s.Prime) [Fact q'.Prime]\n    (hsq' : s ≠ q') (hq'M : ¬ q' ∣ M) (hsM : ¬ s ∣ M)\n    {k : Type*} [Field k] [CharP k q'] [IsAlgClosed k] [DecidableEq k]\n    [HasPrincipalDivisors k ↥(charLDegeneracyRoof k M s)]\n    (hα : HeckeAlphaCIntegral k M s) (hβ : HeckeBetaCIntegral k M s)\n    (v t : Place k ↥(modularFunctionFieldC k M)) :\n    (placeWidthChar q' M v : ℤ)\n        * Divisor.correspondence (heckeAlphaC k M s) (heckeBetaC k M s) hα hβ (Finsupp.single t 1) v\n      = (placeWidthChar q' M t : ℤ)\n        * Divisor.correspondence (heckeAlphaC k M s) (heckeBetaC k M s) hα hβ (Finsupp.single v 1) t := by sorry"
+  },
+  {
+   "theorem_id": "f9cda06a-3a31-500e-8de5-1cbf03b09697",
+   "theorem_name": "ModularCurve.placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "preamble": "import Definitions.Def_ModularCurve_CharLDegeneracyHecke\nimport Definitions.Def_ModularCurve_PlaceWidthChar\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\nopen AlgebraicCurve\nopen ModularCurve",
+   "formal_statement": "theorem ModularCurve.placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime\n    (M s q' : ℕ) [NeZero M] [NeZero s] (hs : s.Prime) [Fact q'.Prime]\n    (hsq' : s ≠ q') (hq'M : ¬ q' ∣ M) (hsM : ¬ s ∣ M)\n    {k : Type*} [Field k] [CharP k q'] [IsAlgClosed k] [DecidableEq k]\n    [HasPrincipalDivisors k (charLDegeneracyRoof k M s)]\n    (hα : HeckeAlphaCIntegral k M s) (hβ : HeckeBetaCIntegral k M s)\n    (w₀ w' : Place k (modularFunctionFieldC k M)) :\n    (placeWidthChar q' M w' : ℤ) *\n        Divisor.correspondence (heckeBetaC k M s) (heckeAlphaC k M s) hβ hα (Finsupp.single w₀ 1) w' =\n      (placeWidthChar q' M w₀ : ℤ) *\n        Divisor.correspondence (heckeAlphaC k M s) (heckeBetaC k M s) hα hβ (Finsupp.single w' 1) w₀ := by sorry"
+  },
+  {
+   "theorem_id": "ee00dcab-45c3-523c-a3f2-20ca789fcbc2",
+   "theorem_name": "ModularCurve.one_le_placeWidthChar_of_mem_ssPlaces",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "preamble": "import Mathlib\nimport Definitions.Def_ModularCurve_PlaceWidthChar\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\n\nopen AlgebraicCurve\nopen ModularCurve",
+   "formal_statement": "theorem ModularCurve.one_le_placeWidthChar_of_mem_ssPlaces\n    {q : ℕ} [Fact q.Prime] {N : ℕ} [NeZero N]\n    {K : Type*} [Field K] [CharP K q] [IsAlgClosed K] [DecidableEq K]\n    (hqN : ¬ q ∣ N)\n    {w : Place K (modularFunctionFieldC K N)} (hw : w ∈ ssPlaces q N K) :\n    1 ≤ placeWidthChar q N w := by sorry"
+  },
+  {
+   "theorem_id": "1da51625-4b73-5414-8abc-96d8e19466d3",
+   "theorem_name": "ModularCurve.hasPrincipalDivisors_charLDegeneracyRoof",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "preamble": "import Definitions.Def_ModularCurve_CharLDegeneracyHecke\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen ModularCurve AlgebraicCurve in",
+   "formal_statement": "theorem ModularCurve.hasPrincipalDivisors_charLDegeneracyRoof (k : Type*)\n    [Field k] (N q : ℕ) [NeZero N] [NeZero q] [Fact q.Prime]\n    (hN : (N : k) ≠ 0) (hq : (q : k) ≠ 0) :\n    HasPrincipalDivisors k (charLDegeneracyRoof k N q) := by sorry"
+  },
+  {
+   "theorem_id": "010db077-0875-5e9f-8c17-aaf058f72671",
+   "theorem_name": "AlgebraicCurve.Divisor.correspondence_single",
+   "status": "Proved",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "preamble": "import Definitions.Def_AlgebraicCurve_Correspondence\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen AlgebraicCurve AlgebraicCurve.SemilinearAut",
+   "formal_statement": "theorem AlgebraicCurve.Divisor.correspondence_single {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [HasPrincipalDivisors K F'] (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (v : Place K F) (n : ℤ) : Divisor.correspondence φ ψ hφ hψ (Finsupp.single v n) = ∑ w ∈ Place.fiberAlong φ hφ v, Finsupp.single (w.restrictAlong ψ hψ) (n * (w.ramificationIndexAlong φ : ℤ) * (w.inertiaDegAlong ψ hψ : ℤ)) := by sorry"
+  }
+ ],
+ "definitions": [
+  {
+   "definition_id": "b53028c8-6a0d-5192-8a9e-18c6a13b4dfd",
+   "definition_name": "ModularCurve_PlaceWidthChar",
+   "code": "import Definitions.Def_ModularCurve_PlaceWidth\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\n\nnoncomputable section\n\nopen AlgebraicCurve\n\nnamespace ModularCurve\n\ndef jWidthChar {K : Type*} [Field K] [DecidableEq K] (q : ℕ) (j : K) : ℕ :=\n  if q = 2 then (if j = 0 then 12 else 1)\n  else if q = 3 then (if j = 0 then 6 else 1)\n  else jWidth j\n\ndef placeWidthChar {K : Type*} [Field K] [DecidableEq K] (q N : ℕ) [NeZero N]\n    (w : Place K (modularFunctionFieldC K N)) : ℕ :=\n  jWidthChar q (w.evalAt (jGeomGen K N)) / placeRamificationJ N w\n\ntheorem jWidthChar_of_ne {K : Type*} [Field K] [DecidableEq K] {q : ℕ}\n    (h2 : q ≠ 2) (h3 : q ≠ 3) (j : K) : jWidthChar q j = jWidth j := by\n  unfold jWidthChar\n  rw [if_neg h2, if_neg h3]\n\ntheorem jWidthChar_of_five_le {K : Type*} [Field K] [DecidableEq K] {q : ℕ} (hq : 5 ≤ q) (j : K) :\n    jWidthChar q j = jWidth j :=\n  jWidthChar_of_ne (by omega) (by omega) j\n\ntheorem jWidthChar_zero_char {K : Type*} [Field K] [DecidableEq K] (j : K) :\n    jWidthChar 0 j = jWidth j :=\n  jWidthChar_of_ne (by decide) (by decide) j\n\ntheorem jWidthChar_two_of_eq_zero {K : Type*} [Field K] [DecidableEq K] {j : K} (h : j = 0) :\n    jWidthChar 2 j = 12 := by\n  unfold jWidthChar\n  rw [if_pos rfl, if_pos h]\n\ntheorem jWidthChar_three_of_eq_zero {K : Type*} [Field K] [DecidableEq K] {j : K} (h : j = 0) :\n    jWidthChar 3 j = 6 := by\n  unfold jWidthChar\n  rw [if_neg (by decide), if_pos rfl, if_pos h]\n\ntheorem jWidthChar_two_of_ne_zero {K : Type*} [Field K] [DecidableEq K] {j : K} (h : j ≠ 0) :\n    jWidthChar 2 j = 1 := by\n  unfold jWidthChar\n  rw [if_pos rfl, if_neg h]\n\ntheorem jWidthChar_three_of_ne_zero {K : Type*} [Field K] [DecidableEq K] {j : K} (h : j ≠ 0) :\n    jWidthChar 3 j = 1 := by\n  unfold jWidthChar\n  rw [if_neg (by decide), if_pos rfl, if_neg h]\n\ntheorem jWidthChar_eq_or {K : Type*} [Field K] [DecidableEq K] (q : ℕ) (j : K) :\n    jWidthChar q j = jWidth j ∨ jWidthChar q j = 1 ∨ jWidthChar q j = 6 ∨ jWidthChar q j = 12 := by\n  unfold jWidthChar\n  split_ifs <;> simp\n\ntheorem jWidthChar_pos {K : Type*} [Field K] [DecidableEq K] (q : ℕ) (j : K) : 0 < jWidthChar q j := by\n  rcases jWidthChar_eq_or q j with h | h | h | h <;> rw [h]\n  · exact jWidth_pos j\n  · exact (by decide : (0 : ℕ) < 1)\n  · exact (by decide : (0 : ℕ) < 6)\n  · exact (by decide : (0 : ℕ) < 12)\n\ntheorem jWidthChar_dvd_twelve {K : Type*} [Field K] [DecidableEq K] (q : ℕ) (j : K) :\n    jWidthChar q j ∣ 12 := by\n  rcases jWidthChar_eq_or q j with h | h | h | h\n  · rw [h]\n    exact (jWidth_dvd_six j).trans (by decide)\n  · rw [h]\n    exact (by decide : (1 : ℕ) ∣ 12)\n  · rw [h]\n    exact (by decide : (6 : ℕ) ∣ 12)\n  · rw [h]\n\ntheorem jWidthChar_map {K L : Type*} [Field K] [DecidableEq K] [Field L] [DecidableEq L]\n    (f : K →+* L) (q : ℕ) (j : K) : jWidthChar q (f j) = jWidthChar q j := by\n  unfold jWidthChar\n  rw [jWidth_map f j]\n  by_cases hj0 : j = 0\n  · subst hj0\n    simp\n  · have hne : f j ≠ 0 := (map_ne_zero_iff f f.injective).mpr hj0\n    simp only [if_neg hj0, if_neg hne]\n\ntheorem placeWidthChar_of_ne {K : Type*} [Field K] [DecidableEq K] {q : ℕ}\n    (h2 : q ≠ 2) (h3 : q ≠ 3) (N : ℕ) [NeZero N] (w : Place K (modularFunctionFieldC K N)) :\n    placeWidthChar q N w = placeWidth N w := by\n  unfold placeWidthChar placeWidth\n  rw [jWidthChar_of_ne h2 h3]\n\ntheorem placeWidthChar_of_five_le {K : Type*} [Field K] [DecidableEq K] {q : ℕ} (hq : 5 ≤ q)\n    (N : ℕ) [NeZero N] (w : Place K (modularFunctionFieldC K N)) :\n    placeWidthChar q N w = placeWidth N w :=\n  placeWidthChar_of_ne (by omega) (by omega) N w\n\ntheorem placeWidthChar_eq_div {K : Type*} [Field K] [DecidableEq K] (q N : ℕ) [NeZero N]\n    (w : Place K (modularFunctionFieldC K N)) :\n    placeWidthChar q N w = jWidthChar q (w.evalAt (jGeomGen K N)) / placeRamificationJ N w :=\n  rfl\n\ntheorem placeWidthChar_of_placeRamificationJ_eq_zero {K : Type*} [Field K] [DecidableEq K] (q N : ℕ)\n    [NeZero N] {w : Place K (modularFunctionFieldC K N)} (h : placeRamificationJ N w = 0) :\n    placeWidthChar q N w = 0 := by\n  unfold placeWidthChar\n  rw [h, Nat.div_zero]\n\nexample : jWidthChar 2 (0 : ZMod 2) = 12 := jWidthChar_two_of_eq_zero rfl\nexample : jWidthChar 3 (0 : ZMod 3) = 6 := jWidthChar_three_of_eq_zero rfl\nexample : jWidthChar 3 (1 : ZMod 3) = 1 := jWidthChar_three_of_ne_zero one_ne_zero\nexample (j : ℚ) : jWidthChar 0 j = jWidth j := jWidthChar_zero_char j\n\nend ModularCurve\n\nend\n"
+  }
+ ]
+}
