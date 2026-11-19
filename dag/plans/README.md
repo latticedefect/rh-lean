@@ -51,3 +51,4 @@ The current state is `dag/STATE.md`; the current build plan for the routes in in
 | `2026-11-07_weil_eichler_chain.md` | The Weil–Eichler chain: AxiomMath's Weil conjectures, FLT's Eichler–Shimura, the Brandt tower (2026-11-07) |
 | `2026-11-09_intake_proof_path.md` | The intake of 7–8 November on the proof path: every door, every open statement (2026-11-09) |
 | `2026-11-10_wire_routes.md` | The routes, wired in intake (2026-11-10) |
+| `2026-11-19_flt_brandt_two_agents.md` | FLT inputs to the Brandt doors: what is left, and the split between two sessions (2026-11-19) |
