@@ -68,7 +68,15 @@ modules from Prove2me (540 KB; `scratch/def_closure.json`); the proofs' closure 
 `HalfStepFamily.Ramanujan` (`Σ mᵢ (Σⱼ countᵢⱼ uⱼ)² ≤ 4q Σ mᵢ uᵢ²` on mass-zero `u`), with `contracts`, `poincare`,
 `dissipation_ge` from it. The finish gives the spectral bound; `balance` makes `count` self-adjoint for the masses, so the
 quadratic form is the square of that bound: that is the step from the finish to `HalfStepFamily.Ramanujan` at every
-`(p, q)`. `ward` is step 2's row sums. Masses and `balance` at a general level are not in the FLT tree (not found).
+`(p, q)`. `ward` is step 2's row sums. Masses and `balance` at every level are in the FLT tree (Tom: "isn't the
+reflection"): `CerednikDrinfeld.exists_cartierAnchors_degeneracyDuality_jZero_ssPlaces_correspondence_arithFrobC_restrictAlong_placeWidthChar`
+(Proved, `0df444a`) gives, at level `M q'` (`q'` prime, `q' ∤ M`), the supersingular matrices `T₂ ℓ` (the `α_*β^*`
+correspondence) with `wV i · T₂ ℓ i j = wV j · T₂ ℓ j i` for `ℓ ∤ M q'` (`wV = placeWidthChar`, positive), column sums
+`ℓ + 1`, `T₂ q'` the Frobenius permutation (an involution on the supersingular places: the flip), all `T₂ ℓ` commuting
+(ym's `Flip167` at every level), and the toric part of `J₀(M q')` as `Hom(X_Σ, κ̄ˣ)` Hecke-equivariantly. Its inputs
+`HeckeInputsAll`, `HeckeOperatorsCommuteBar` and the finiteness of the supersingular places are still to be supplied.
+In Lean here: `familyOf ℓ T hT w hsymm hcol` (count `Tᵀ`, mass `1/w`) and `familyOf_ramanujan` (Weil's polynomial
+killing `T` on the degree-zero lattice ⇒ `(familyOf …).Ramanujan`), compiled, standard axioms.
 `Level167Curves.lean` identifies the supersingular `Φ₂` correspondence at 167 with `B₂(167)` by computation: a
 check of step 1 at one level and one prime.
 

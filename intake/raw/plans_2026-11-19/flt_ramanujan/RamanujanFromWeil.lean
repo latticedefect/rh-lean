@@ -361,4 +361,106 @@ theorem ramanujan_of_eichlerShimura_weil {ι : Type*} [Fintype ι] [DecidableEq 
   ramanujan_of_weil F P hP hq hroots
     (htransfer _ (realPoly_aeval_eq_zero P F.q σ T hσ hES hPσ))
 
+section Weighted
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- An integer matrix that kills every sum-zero integer vector kills every sum-zero real vector. -/
+theorem real_kill_of_int_kill (N : Matrix ι ι ℤ) (hN : ∀ D : ι → ℤ, ∑ i, D i = 0 → N *ᵥ D = 0)
+    (v : ι → ℝ) (hv : ∑ i, v i = 0) : (N.map (Int.castRingHom ℝ)) *ᵥ v = 0 := by
+  have hcol : ∀ k i j, N k i = N k j := by
+    intro k i j
+    have := congrFun (hN (Pi.single i 1 - Pi.single j 1) (by simp [Finset.sum_sub_distrib])) k
+    simp [Matrix.mulVec_sub, Matrix.mulVec_single] at this
+    linarith
+  ext k
+  rcases isEmpty_or_nonempty ι with h | ⟨⟨i₀⟩⟩
+  · simp [Matrix.mulVec, dotProduct]
+  · simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Pi.zero_apply]
+    rw [show ∑ i, (Int.castRingHom ℝ) (N k i) * v i = (N k i₀ : ℝ) * ∑ i, v i by
+      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by rw [hcol k i i₀]; rfl]
+    rw [hv, mul_zero]
+
+theorem aeval_map_int (T : Matrix ι ι ℤ) (R : ℤ[X]) :
+    (aeval T R).map (Int.castRingHom ℝ) = aeval (T.map (Int.castRingHom ℝ)) (R.map (Int.castRingHom ℝ)) := by
+  have h : (algebraMap ℝ (Matrix ι ι ℝ)).comp (Int.castRingHom ℝ) =
+      ((Int.castRingHom ℝ).mapMatrix (m := ι)).comp (algebraMap ℤ (Matrix ι ι ℤ)) := RingHom.ext_int _ _
+  have := Polynomial.map_aeval_eq_aeval_map h R T
+  simpa using this
+
+/-- **The half-step family of a weighted-symmetric Hecke matrix.** A nonnegative integer matrix `T` with column sums
+`ℓ + 1` and `w i T i j = w j T j i` for positive weights `w`: count `Tᵀ`, mass `1/w`. On the proof path: FLT's
+supersingular matrices `T₂ ℓ` at level `M q'` with the place widths `wV`
+(`CerednikDrinfeld.exists_cartierAnchors_degeneracyDuality_jZero_ssPlaces_correspondence_arithFrobC_restrictAlong_placeWidthChar`)
+are such a matrix at every prime `ℓ ∤ M q'`. -/
+noncomputable def familyOf (ℓ : ℕ) (T : Matrix ι ι ℤ) (hT : ∀ i j, 0 ≤ T i j) (w : ι → ℕ+)
+    (hsymm : ∀ i j, (w i : ℤ) * T i j = (w j : ℤ) * T j i) (hcol : ∀ i, ∑ j, T j i = (ℓ : ℤ) + 1) :
+    YangMills.HalfStepFamily ι where
+  q := ℓ
+  count i j := (T j i).toNat
+  mass i := 1 / ((w i : ℕ) : ℝ)
+  mass_pos i := by positivity
+  ward i := by
+    have h := hcol i
+    have e : ((∑ j, (T j i).toNat : ℕ) : ℤ) = ∑ j, T j i := by
+      push_cast; exact Finset.sum_congr rfl fun j _ => Int.toNat_of_nonneg (hT j i)
+    omega
+  balance i j := by
+    have e1 : (((T j i).toNat : ℕ) : ℝ) = (T j i : ℝ) := by exact_mod_cast Int.toNat_of_nonneg (hT j i)
+    have e2 : (((T i j).toNat : ℕ) : ℝ) = (T i j : ℝ) := by exact_mod_cast Int.toNat_of_nonneg (hT i j)
+    rw [e1, e2]
+    have hs : ((w i : ℕ) : ℝ) * (T i j : ℝ) = ((w j : ℕ) : ℝ) * (T j i : ℝ) := by exact_mod_cast hsymm i j
+    have hwi : (0 : ℝ) < ((w i : ℕ) : ℝ) := by positivity
+    have hwj : (0 : ℝ) < ((w j : ℕ) : ℝ) := by positivity
+    field_simp
+    linarith
+
+/-- If a polynomial kills `T` on the sum-zero integer vectors, it kills the family's count on the mass-zero vectors. -/
+theorem familyOf_kill (ℓ : ℕ) (T : Matrix ι ι ℤ) (hT : ∀ i j, 0 ≤ T i j) (w : ι → ℕ+)
+    (hsymm : ∀ i j, (w i : ℤ) * T i j = (w j : ℤ) * T j i) (hcol : ∀ i, ∑ j, T j i = (ℓ : ℤ) + 1)
+    (R : ℤ[X]) (hR : ∀ D : ι → ℤ, ∑ i, D i = 0 → aeval T R *ᵥ D = 0)
+    (u : ι → ℝ) (hu : ∑ i, (familyOf ℓ T hT w hsymm hcol).mass i * u i = 0) :
+    aeval (Matrix.of fun i j => ((familyOf ℓ T hT w hsymm hcol).count i j : ℝ))
+      (R.map (Int.castRingHom ℝ)) *ᵥ u = 0 := by
+  set Tr : Matrix ι ι ℝ := T.map (Int.castRingHom ℝ)
+  have hC : (Matrix.of fun i j => ((familyOf ℓ T hT w hsymm hcol).count i j : ℝ)) = Trᵀ := by
+    ext i j
+    simp only [familyOf, Matrix.of_apply, Matrix.transpose_apply, Tr, Matrix.map_apply, eq_intCast]
+    exact_mod_cast Int.toNat_of_nonneg (hT j i)
+  set M : Matrix ι ι ℝ := Matrix.diagonal fun i => 1 / ((w i : ℕ) : ℝ)
+  set Mi : Matrix ι ι ℝ := Matrix.diagonal fun i => ((w i : ℕ) : ℝ)
+  have hw : ∀ i, (0 : ℝ) < ((w i : ℕ) : ℝ) := fun i => by positivity
+  have h1 : M * Mi = 1 := by
+    rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; ext i
+    field_simp [(hw i).ne']
+  have h2 : Mi * M = 1 := by
+    rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; ext i
+    field_simp [(hw i).ne']
+  have hTt : Trᵀ = Mi * Tr * M := by
+    ext i j
+    simp only [Matrix.transpose_apply, Tr, Mi, M, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.map_apply,
+      eq_intCast]
+    have hs : ((w i : ℕ) : ℝ) * (T i j : ℝ) = ((w j : ℕ) : ℝ) * (T j i : ℝ) := by exact_mod_cast hsymm i j
+    field_simp [(hw j).ne']
+    linarith
+  rw [hC, hTt, conj_aeval_eq Mi M Tr h1 h2, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    ← aeval_map_int]
+  have hv : ∑ i, (M *ᵥ u) i = 0 := by
+    rw [← hu]; refine Finset.sum_congr rfl fun i _ => ?_
+    simp [M, Matrix.mulVec_diagonal, familyOf]
+  rw [real_kill_of_int_kill _ hR _ hv, Matrix.mulVec_zero]
+
+/-- **Door: Weil's polynomial killing a weighted-symmetric Hecke matrix on the degree-zero lattice gives Ramanujan for
+its family.** On the proof path: with FLT's degeneracy duality (`T₂ ℓ`, `wV`) and Eichler–Shimura and Weil on the toric
+part of `J₀(M q')`, this is `HalfStepFamily.Ramanujan` at every level `M q'` and every prime `ℓ ∤ M q'`. -/
+theorem familyOf_ramanujan (ℓ : ℕ) (T : Matrix ι ι ℤ) (hT : ∀ i j, 0 ≤ T i j) (w : ι → ℕ+)
+    (hsymm : ∀ i j, (w i : ℤ) * T i j = (w j : ℤ) * T j i) (hcol : ∀ i, ∑ j, T j i = (ℓ : ℤ) + 1)
+    (hℓ : 0 < ℓ) (P : ℤ[X]) (hP : P.Monic)
+    (hroots : ∀ z : ℂ, (P.map (Int.castRingHom ℂ)).IsRoot z → ‖z‖ = Real.sqrt ℓ)
+    (hkillT : ∀ D : ι → ℤ, ∑ i, D i = 0 → aeval T (realPoly P ℓ) *ᵥ D = 0) :
+    (familyOf ℓ T hT w hsymm hcol).Ramanujan :=
+  ramanujan_of_weil _ P hP hℓ hroots (familyOf_kill ℓ T hT w hsymm hcol _ hkillT)
+
+end Weighted
+
 end RH.FLTRamanujan

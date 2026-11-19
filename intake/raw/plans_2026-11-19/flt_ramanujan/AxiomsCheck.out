@@ -5,3 +5,5 @@
 'RH.FLTRamanujan.ramanujan_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FLTRamanujan.ramanujan_of_eichlerShimura_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FLTRamanujan.exists_hom_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FLTRamanujan.familyOf_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FLTRamanujan.familyOf_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
