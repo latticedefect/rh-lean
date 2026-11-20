@@ -206,6 +206,37 @@ levels.
 
 So `LatchClose`'s open input `hlow` is not met by `phi4Lower` at scale 1 on this evidence; the door stands as wiring.
 
+## The `√x` scale (quick tests `scratch/sqrt_scale.py`, `scratch/sqrt_memory.py`, `.out`; not receipts)
+
+Tom: "what does alopoe's say it shoul dbe", "sqrt(x)", "we have the memory flips as well and counting the signs". What the
+outside tree asks (`plans_2026-11-20/alpo_remark/scratch/sign_side.md`, from their Lean as text): an upper bound at the
+`√x` scale, `Gm x ≤ x^{1/2 + (eD + eL + 7)ε}` on windows `[Y, Y^{3/2}]`, from `ASK ≤ MAIN + error`, `ASK` the tails count
+(`2 log p · (a/p^i − w)⁺` over the windings of the inert primes that land outside `Φ`). The φ⁴ form has no `x` in it; the
+objects of ours at that scale are the Riesz level sums of `FamilyJoin.lean`. Measured to `10⁷` (49 points, `x ≥ 10⁴`, exact
+main terms, `L′/L(1, χ)` from PARI), each over `√x`:
+
+| quantity | min | max | sign changes |
+|---|---|---|---|
+| `Gz` | −0.018 | 0.030 | 24 |
+| `levelFluct` (dimension minus mass, all windings) | −0.027 | 0.037 | |
+| `traceFluct` (`tr B₂`, all windings) | −0.19 | 0.26 | |
+| `Gm(3, 4) = 15·Gz − 24·levelFluct` | −0.63 | 0.79 | |
+| `Gm(1, 2, 1) = 9·Gz − 4·traceFluct` | −0.98 | 0.72 | |
+| `ζ` on the prime letters only (first windings) | 2.11 | 2.36 | 0 |
+| a coin on the prime letters only (`χ₋₄`; `χ₋₃`) | 1.86; 1.84 | 2.07; 2.03 | 0 |
+| tails of `χ₋₄` on the prime letters only | 0.085 | 0.45 | 0 |
+| heads of `χ₋₄` on the prime letters only | 4.06 | 4.30 | 0 |
+| the Brandt level count `¼ tails₋₄ + ⅓ tails₋₃` on the prime letters only | 0.05 | 0.28 | 0 |
+
+So on this range the family sums of `FamilyJoin`'s doors stay within `±√x`, which is what the outside tree's bound asks and
+what the Riemann hypothesis for these coins predicts; it is a measurement to `10⁷`, not a bound. The memory
+(`LettersCharacters.coin_memory`: a coin's second winding is always heads) puts a definite `+2√x` on every sum over the prime
+letters only, `ζ`'s and each coin's (`C x − Q(x)`, the proper prime powers' part: `2.11 … 2.33` for `ζ`). It doubles in the
+heads (`≈ 4√x`), which is what the icosian and Hurwitz levels count, and cancels in the tails, which is what the Brandt levels
+over `ℚ` count: there only the third windings are left, a positive term of size `x^{1/3}` (`0.45` down to `0.085` in `√x`
+units), which the oscillation overtakes at larger `x`. `Gz` itself changes sign 24 times on the range; the prime-letter sums
+do not change sign at all.
+
 Being written: `FirstRung.lean` (`ζ`'s deficit at 2 on every pole-free window below level 5, where the φ⁴ form vanishes).
 
 ## Quick tests (`scratch/`, not receipts)

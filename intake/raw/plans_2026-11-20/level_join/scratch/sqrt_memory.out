@@ -1,0 +1,9 @@
+over sqrt(x), x in [1e4, 1e+07], 49 points
+Gz (all n)                                                             min  -0.0176  max   0.0295  mean   0.0052  sign changes 24
+memory term C x - Q(x), zeta                                           min   2.1071  max   2.3331  mean   2.2032  sign changes  0
+zeta, prime letters only                                               min   2.1082  max   2.3577  mean   2.2083  sign changes  0
+coin -4, prime letters only                                            min   1.8641  max   2.0706  mean   1.9603  sign changes  0
+coin -3, prime letters only                                            min   1.8371  max   2.0286  mean   1.9546  sign changes  0
+tails -4, prime letters only                                           min   0.0847  max   0.4532  mean   0.2481  sign changes  0
+heads -4, prime letters only                                           min   4.0562  max   4.3016  mean   4.1686  sign changes  0
+Brandt level count (1/4 tails_-4 + 1/3 tails_-3), prime letters only   min   0.0515  max   0.2758  mean   0.1466  sign changes  0
