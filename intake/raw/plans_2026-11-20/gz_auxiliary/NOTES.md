@@ -10,7 +10,7 @@ Tom: "GzDoor.lean … StepanovM5.lean … can you try", "read what we have and t
 * **`riemannHypothesis_of_gzAux`**: such integers with `E = C x^{1/2+ε}` at every large `x`, for every `ε`, give
   `RiemannHypothesis` (`riemannHypothesis_of_Gz_bound`, the sign from above).
 
-## The first auxiliary: the factorial (by hand; its Lean is being written into the same file)
+## The first auxiliary: the factorial (in Lean, same file: `factorialAux`, `Gz_le_factorial`, `Gz_eq_sawtooth`; standard axioms)
 
 `N = ⌊x⌋!`, `S` the primes up to `x`, `mult p = v_p(⌊x⌋!) = Σ_k ⌊x/p^k⌋ ≥ Σ_{p^k ≤ x} (x/p^k − 1)`, so the count holds; and
 `log ⌊x⌋! ≤ x log x − x + log x + 1`. So the factorial is an auxiliary with excess `E = γ x + log x + 1`: `Gz x ≤ γ x + log x + 1`.
