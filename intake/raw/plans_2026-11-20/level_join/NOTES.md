@@ -132,8 +132,28 @@ Here the count is `1 + χ` (the level is not ramified in the algebra), where the
 cyclotomic tower. Not in Lean: the projective line over the residue field and the reduction of the units to it, so the
 fixed-point counts `f_k = 1 + χ_k` are hypotheses of `orbits_sub_mass`; they are measured below.
 
-Being measured: `scratch/phi4_lower.*`. Being written: `FamilyJoin.lean` (the Riesz level sum joined to the other session's
-family door, built with `build.sh` and no seal).
+`FamilyJoin.lean` (namespace `RH.LevelJoin.Family`; Tom: "no dirchet L function vanishes >1/2", "no more sealing just
+commits please"; written by an Opus agent; built here with `sh intake/raw/plans_2026-11-20/level_join/build.sh` from the
+repository root, 28 s: it compiles the other session's `family_door/FamilyDoor.lean` and our `HeckeTwoTrace.lean` to
+`.lake/level_join_scratch/` (gitignored) and imports them from there, with the sealed `Vendor.Whole.Nov16.ChiL` and
+`ChiNeg3`; no error, no warning; `FamilyJoin.out`: six printed theorems on `[propext, Classical.choice, Quot.sound]`;
+31 theorems, 20 definitions).
+
+| statement | what it says |
+|---|---|
+| `χ4D`, `χ3D`, `χ4D_apply`, `χ3D_apply` | the record's `chiL` and `chiNeg3` as Dirichlet characters mod 4 and 3, nontrivial, equal on naturals to the real coins `chi4R`, `chi3R` |
+| `tailsRiesz`, `levelTails`, `powersTails`, `levelTails_eq` | `levelTails x = ¼T₄ + ⅓T₃` (the tails Riesz sums over all `n`) is the Riesz-weighted sum over the prime levels of the Brandt level's dimension minus mass, plus the proper prime powers |
+| `levelFluct`, **`Gm_eq_level`** | with weights 3 on `χ₋₄` and 4 on `χ₋₃`: `Gm = (a₀ + 14)·Gz − 24·levelFluct`, `levelFluct = levelTails − (7/12)(x log x − (1 + γ)x) − (ℓ₄/4 + ℓ₃/3)x`, `ℓ_d = Re L′(1, χ_d)/L(1, χ_d)` |
+| **`zeroFree_of_level_bound`**, `zeroFree_of_levelSum_bound` | door: for `a₀ ≥ 1` and `σ = ±1`, a one-sided bound `σ((a₀ + 14)Gz − 24·levelFluct) ≤ C x^{½+ε}` gives `RiemannHypothesis` and no zero of `L(χ₋₄)`, `L(χ₋₃)` right of `½` (through the family door's `riemannHypothesis_of_Gm_bound`); the second form has the level sum written out |
+| `Gm_eq_trace`, `traceTails_eq`, `zeroFree_of_trace_bound`, `zeroFree_of_traceSum_bound` | the Hecke-2 twin: with weights 1, 2, 1 on `χ₋₈`, `χ₋₇`, `χ₋₄`, `Gm = (a₀ + 8)·Gz − 4·traceFluct`, `traceTails` the Riesz level sum of `tr B₂` plus prime powers; the same door for the three `L`-functions |
+
+No real-axis hypothesis is left: `χ₋₄` and `χ₋₃` from the sealed `LFunction_chiL_ne_zero_of_real`,
+`LFunction_chiNeg3_ne_zero_of_real`; `χ₋₈` and `χ₋₇` proved in the file through the sealed
+`RH.ChiGen.LFunction_ne_zero_of_real` (partial sums of the coin between 0 and 2). The doors' one open input is the
+one-sided comparison between `ζ`'s sum and the Brandt level count. It reaches four Dirichlet `L`-functions, not
+`EveryCharacter`.
+
+Being measured: `scratch/phi4_lower.*`.
 
 ## Quick tests (`scratch/`, not receipts)
 
