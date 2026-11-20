@@ -1,0 +1,15 @@
+piece: a = 0.125, pole moments of p: 1.78e-11, 1.71e-11; int A e^(r/2) = -4.55e-13
+Q(0) = weilS p = 1058392.503251;  prime powers up to 3e+07; S up to 14.88
+Q(2 log 2) = -113651.649606 (the prime power 4 sits at its centre);  D = 2(Q(0) - Q(2 log 2)) = 2344088.305713
+max |Q(S)| / Q(0) over bands of S (RH: <= 1):
+  S in [ 0.15,  2.00): max |Q|/Q(0) = 0.2209, mean Q = -249.95240
+  S in [ 2.00,  5.00): max |Q|/Q(0) = 0.2864, mean Q = +61.33271
+  S in [ 5.00,  8.00): max |Q|/Q(0) = 0.1729, mean Q = -1299.58448
+  S in [ 8.00, 11.00): max |Q|/Q(0) = 0.1690, mean Q = -668.55085
+  S in [11.00, 14.00): max |Q|/Q(0) = 0.1453, mean Q = -775.90294
+  S in [14.00, 14.88): max |Q|/Q(0) = 0.1563, mean Q = -797.94765
+h = 2 log 2: max second difference = +675484.88814 at S = 2.95, / D = +0.2882; min = -482142.15905; by band (max / D): [0,6): +0.288, [6,11): +0.199, [11,30): +0.173
+h = 2 log 3: max second difference = +626579.93265 at S = 2.84, / 4Q(0) = +0.1480; min = -510022.41748; by band (max / 4Q(0)): [0,6): +0.148, [6,11): +0.118, [11,30): +0.106
+h = 1      : max second difference = +510915.35667 at S = 2.84, / 4Q(0) = +0.1207; min = -428508.84942; by band (max / 4Q(0)): [0,6): +0.121, [6,11): +0.104, [11,30): +0.082
+h = 0.5    : max second difference = +645580.39122 at S = 2.95, / 4Q(0) = +0.1525; min = -555492.23657; by band (max / 4Q(0)): [0,6): +0.152, [6,11): +0.119, [11,30): +0.086
+h = 0.1    : max second difference = +709289.73953 at S = 2.95, / 4Q(0) = +0.1675; min = -590620.36886; by band (max / 4Q(0)): [0,6): +0.168, [6,11): +0.134, [11,30): +0.094

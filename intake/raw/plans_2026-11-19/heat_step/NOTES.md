@@ -194,3 +194,21 @@ pairing `Q(S)` (of a short symmetric pole-free piece with its translate by `S`) 
   `4 sinh²((ρ − ½)h/2)`, the heat at the step `h/2`; an off-line zero makes it grow like `e^{(β − ½)S}` with a turning sign,
   an on-line zero keeps it bounded. By the far-pairing formula `Q(S)` is a localized `x^{−1/2}(ψ(x) − x)` near `x = e^S`, so
   the input is a one-sided bound on second differences of that prime count along the multiplicative step `e^h`.
+
+## Quick test: the second-difference input on primes (not a receipt)
+
+Tom, 2026-11-19: "Measure on primes". `scratch/secondDiff_primes.py` (`.out` beside it): one piece,
+`φ(w) = exp(1 − (a/2)²/(w(a − w)))` on `[0, a]`, `a = 1/8`, `p = φ″ − φ/4` (pole moments of `p` at `1.7·10⁻¹¹`,
+`∫A e^{r/2} = −4.6·10⁻¹³`); `Q(S)` from the sealed kernel formula (trivial-zero term and the prime-power sum) with every prime
+power up to `3·10⁷`, so `S ≤ 14.88` (`x` up to about `3·10⁶`); `Q(0) = weilS p = (1/π)∫|p̂|²k` from the archimedean integral
+(`1.058·10⁶`, the scale of `p`). As measured:
+
+* `max |Q(S)|/Q(0)` (RH bound 1): 0.221 on `S ∈ [0.15, 2)`, 0.286 on `[2, 5)`, 0.173 on `[5, 8)`, 0.169 on `[8, 11)`, 0.145 on
+  `[11, 14)`, 0.156 on `[14, 14.88)`.
+* Step `2 log 2`: `max (Q(S + 2L) + Q(S − 2L) − 2Q(S)) / D = 0.288` (at `S = 2.95`), `D = 2(Q(0) − Q(2 log 2))`; by band
+  0.288, 0.199, 0.173 on `[0, 6)`, `[6, 11)`, `[11, ·)`. `Q(2 log 2)` has the prime power 4 at its centre.
+* Steps `2 log 3`, 1, 0.5, 0.1: `max / 4Q(0)` = 0.148, 0.121, 0.153, 0.168, every one largest near `S = 2.84 … 2.95`
+  (`x ≈ 17 … 19`) and falling by band (0.106, 0.082, 0.086, 0.094 past `S = 11`).
+* Reading (by hand): under RH `Q(S) = Σ_γ m_γ |p̂(γ)|² cos(γS)` up to the trivial-zero term, an almost periodic function, so
+  its sup over all `S` is `Q(0)` (approached only over very long ranges) and the band maxima above do not mean a uniform
+  margin. What the data show is no growth in `S` up to `3·10⁶`: an off-line zero would show as `e^{(β − ½)S}` growth.
