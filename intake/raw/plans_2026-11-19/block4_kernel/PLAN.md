@@ -26,10 +26,11 @@ level-3 kernel certificate (`plans_2026-11-08/level_three/kernel_block/`, `pfLev
   (no errors, no warnings): `Defs` (`nJ = 150`, `blockX` on `[0, 130]`), `Glue` (`hK_of_block` at `x = 4`, `T = 130`, `J = 150`),
   `FarFloor` (`farFloor_onethirty_ge : 0.08768139331384 ≤ farFloor 4 130`, the head `n < 8000` of `Σ termK n 130` by
   `decide +kernel`, the tail at `u = 65²`, slack `7.6·10⁻¹⁵` against `μ`, `farfloor4_constants.py`), `HalfWidth`
-  (`a = halfWidth 4 = log 2 ∈ [aLo, aHi]` on the `2⁻⁴²⁰` grid, `halfwidth4_constants.py`), `Expand`, `XExpand` (cutoff 130). Next:
-  `MinorantData`/`Minorant`, `Moments`, `Cert`/`CertData`/`CertTest`/`CertReal`. Was: Lean modules at the new constants (`KernelBlock/`: `HalfWidth` for `log 2`, `FarFloor` at `T = 130` with three teeth,
-  `Minorant`/`MinorantData` from A, `Moments`, `XExpand` at the higher Taylor order, `Cert`/`CertData`/`CertTest`/`CertReal` at 150);
-  kernel checks timed module by module (level 3: `CertTest` 244 s, `CertData` 81 s at 70).
+  (`a = halfWidth 4 = log 2 ∈ [aLo, aHi]` on the `2⁻⁴²⁰` grid, `halfwidth4_constants.py`), `Expand`, `XExpand` (cutoff 130),
+  `Poly` (pieces in `τ/130`), `MinorantData` (written by `write_minorant4_lean.py` from `minorant4.json`: 302 global coefficients,
+  11 pieces of 30, the teeth's constants on `2⁻⁹⁶`), `Minorant` (**`ell_le : ∀ τ ∈ (0, 130], ell τ ≤ collapsedMultiplier 4 τ −
+  farFloor 4 130`**, standard axioms; the 11 `headCheck`s and the 302-coefficient `globCheck` by `decide +kernel`, the whole module
+  45 s). Next: `Moments`, `Cert`/`CertData`/`CertTest`/`CertReal` (level 3: `CertTest` 244 s, `CertData` 81 s at 70).
 - **D. Glue:** `Block4` from the certificate; `widen_core_three_of_block` then gives `widen_core` at `n = 3` with no hypothesis.
 
 ## Not done by this folder
