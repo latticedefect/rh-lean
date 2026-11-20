@@ -42,3 +42,15 @@ Layer 3, the family. `χ i : DirichletCharacter ℂ (N i)`, `[∀ i, NeZero (N i
 - Zero-freeness of `L(χᵢ)` comes only for `aᵢ ≠ 0`. A character with weight 0 is not a factor of `Z`.
 - The weights are natural numbers, as in the brief. Real weights would need `Z` with complex powers.
 - Not sealed, and no door row was written in the DAG or backlog. That was outside this brief.
+
+## AlpoClose's input from the family door
+Imports `Vendor.Whole.Nov20.AlpoClose` (plus Mathlib's `DirichletCharacter.Orthogonality`, `LSeries.DirichletContinuation`).
+- `everyCharacter_of_char_bounds`: hypotheses, for every modulus `N` and every `χ ≠ 1` mod `N`: (1) the bound from above
+  `Gz x + 2 Re gChi(χ, x) ≤ C x^{1/2+ε}` for all large `x`, every `ε > 0`; (2) `L(χ, t) ≠ 0` on `(1/2, 1)`. Conclusion:
+  `RH.AlpoClose.EveryCharacter`. Nontrivial `χ`: `riemannHypothesis_of_one_char_bound` with `a0 = a1 = 1`, `σ = 1`.
+  Trivial `χ`, `s ≠ 1`: `LFunctionTrivChar_eq_mul_riemannZeta`, Euler factors nonzero for `Re s > 0`, and `ζ(s) ≠ 0` from RH,
+  where RH comes from the same hypotheses at one nontrivial character mod 3 (`exists_ne_one_mod_three`); no extra `Gz` hypothesis.
+- `widen_core_ge_three_of_char_bounds`: the same hypotheses give `widen_core_ge_three`'s conclusion at every `n ≥ 3`, through
+  `RH.AlpoClose.widen_core_ge_three_of_everyCharacter`.
+- Helpers: `one_sub_prime_cpow_ne_zero_of_re_pos`, `riemannZeta_ne_zero_of_rh`.
+- `#print axioms` (`scratch/AxiomsEvery.lean`): `[propext, Classical.choice, Quot.sound]` for both. Not sealed, not committed.

@@ -1,4 +1,7 @@
 import Vendor.Whole.Nov20.GzDoor
+import Vendor.Whole.Nov20.AlpoClose
+import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Theorems.Thm_RH_OneSided_landau_core_Z
 import Theorems.Thm_RH_OneSided_zetaReg_ne_zero_of_real
 import Mathlib.NumberTheory.LSeries.Nonvanishing
@@ -800,5 +803,83 @@ theorem riemannHypothesis_of_one_char_bound {n : ℕ} [NeZero n] (ψ : Dirichlet
   obtain ⟨hRH, hL⟩ := riemannHypothesis_of_Gm_bound (N := fun _ : Unit => n) (χ := fun _ => ψ) a0 (fun _ => a1)
     (fun _ => hψ) ha0 σ hσ (fun ε hε => by simpa only [hGm] using hbound ε hε) (fun _ => hreal)
   exact ⟨hRH, fun h1 => hL () h1⟩
+
+/-! ## Every character from the one-character bounds -/
+
+section EveryCharacter
+
+open DirichletCharacter
+
+/-- A nontrivial Dirichlet character modulo 3 exists. -/
+theorem exists_ne_one_mod_three : ∃ χ : DirichletCharacter ℂ 3, χ ≠ 1 := by
+  have h2 : IsUnit (2 : ZMod 3) := IsUnit.of_mul_eq_one (2 : ZMod 3) (by decide)
+  obtain ⟨χ, hχ⟩ := DirichletCharacter.exists_apply_ne_one_of_hasEnoughRootsOfUnity ℂ (n := 3)
+    (a := (2 : ZMod 3)) (by decide)
+  exact ⟨χ, fun h => hχ (by rw [h, MulChar.one_apply h2])⟩
+
+/-- An Euler factor `1 − p^{−s}` is nonzero for `Re s > 0`. -/
+theorem one_sub_prime_cpow_ne_zero_of_re_pos {s : ℂ} (hs : 0 < s.re) {p : ℕ} (hp : p.Prime) :
+    1 - (p : ℂ) ^ (-s) ≠ 0 := by
+  intro h
+  have h1 : ‖(p : ℂ) ^ (-s)‖ = 1 := by rw [← (sub_eq_zero.mp h)]; simp
+  rw [Complex.norm_natCast_cpow_of_pos hp.pos] at h1
+  have : (p : ℝ) ^ (-s).re < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hp.one_lt) (by simp; linarith)
+  linarith
+
+/-- Under Mathlib's `RiemannHypothesis`, `ζ(s) ≠ 0` for `Re s > 1/2`, `s ≠ 1`. -/
+theorem riemannZeta_ne_zero_of_rh (h : RiemannHypothesis) {s : ℂ} (hs : 1 / 2 < s.re) (hs1 : s ≠ 1) :
+    riemannZeta s ≠ 0 := by
+  intro hz
+  have := h s hz (by
+    rintro ⟨n, rfl⟩
+    simp at hs
+    have : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith) hs1
+  linarith
+
+/-- **`EveryCharacter` from the one-sided bounds.** If for every modulus `N` and every nontrivial
+`χ : DirichletCharacter ℂ N`, `Gz(x) + 2 Re gChi(χ, x) ≤ C x^{1/2+ε}` for all large `x` and every `ε > 0`, and `L(χ)` has
+no zero on `(1/2, 1)`, then every Dirichlet `L`-function is zero-free on `Re s > 1/2` except the pole of a trivial
+character at `s = 1`. On the proof path it supplies the input of the sealed `AlpoClose` doors from the family door. -/
+theorem everyCharacter_of_char_bounds
+    (hbound : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
+      ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → Gz x + 2 * (gChi χ x).re ≤ C * x ^ (1 / 2 + ε))
+    (hreal : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
+      ∀ t : ℝ, 1 / 2 < t → t < 1 → LFunction χ (t : ℂ) ≠ 0) :
+    RH.AlpoClose.EveryCharacter := by
+  have door : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
+      RiemannHypothesis ∧ ∀ s : ℂ, 1 / 2 < s.re → LFunction χ s ≠ 0 := by
+    intro N _ χ hχ
+    obtain ⟨hRH, hL⟩ := riemannHypothesis_of_one_char_bound χ hχ 1 1 le_rfl 1 (Or.inl rfl)
+      (fun ε hε => by simpa only [one_mul, Nat.cast_one] using hbound N χ hχ ε hε) (hreal N χ hχ)
+    exact ⟨hRH, hL one_ne_zero⟩
+  obtain ⟨χ3, hχ3⟩ := exists_ne_one_mod_three
+  have hRH := (door 3 χ3 hχ3).1
+  intro N _ χ s hs hχs
+  by_cases hχ : χ = 1
+  · subst hχ
+    have hs1 : s ≠ 1 := hχs.resolve_left (not_not.2 rfl)
+    change LFunctionTrivChar N s ≠ 0
+    rw [LFunctionTrivChar_eq_mul_riemannZeta hs1]
+    refine mul_ne_zero (Finset.prod_ne_zero_iff.2 fun p hp => ?_) (riemannZeta_ne_zero_of_rh hRH hs hs1)
+    exact one_sub_prime_cpow_ne_zero_of_re_pos (by linarith) (Nat.prime_of_mem_primeFactors hp)
+  · exact (door N χ hχ).2 s hs
+
+/-- **The live path's open statement from the one-sided bounds.** Under the hypotheses of
+`everyCharacter_of_char_bounds`, for every `n ≥ 3` with `PFLevel n`, every window `g` of `IsWindow (n+1)` with
+`poleMoment g = 0` has `0 ≤ weilForm n g`. On the proof path it is `widen_core_ge_three` reached through the family door
+and the sealed `AlpoClose` door. -/
+theorem widen_core_ge_three_of_char_bounds
+    (hbound : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
+      ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → Gz x + 2 * (gChi χ x).re ≤ C * x ^ (1 / 2 + ε))
+    (hreal : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 →
+      ∀ t : ℝ, 1 / 2 < t → t < 1 → LFunction χ (t : ℂ) ≠ 0)
+    (n : ℕ) (hn : 3 ≤ n) (hpf : RH.Thesis.Transfer.PFLevel (n : ℝ)) :
+    ∀ g : ℝ → ℝ, RH.Thesis.IsWindow ((n : ℝ) + 1) g → RH.Thesis.poleMoment g = 0 →
+      0 ≤ RH.Thesis.weilForm (n : ℝ) g :=
+  RH.AlpoClose.widen_core_ge_three_of_everyCharacter (everyCharacter_of_char_bounds hbound hreal) n hn hpf
+
+end EveryCharacter
 
 end RH.FamilyDoor
