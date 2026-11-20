@@ -92,10 +92,31 @@ energy `R = cᵀA⁻¹c` of the pole vector on a Gram of windows, the same kind 
 unfiled `plans_2026-11-18/levinson_reflection/scratch/PartD1.lean` (continuity of `weilS` along bumps, `weilS_tendsto`) does
 not compile as it stands: one error at its line 284, the Lipschitz constant `Λ` shadowing the von Mangoldt `Λ`.
 
+`LatchClose.lean` (namespace `RH.LatchClose`; Tom: "sum the phi^4 witness over the levels and join int latchclose", "this
+should close brandtlatch with coin lfipping", "try it phi to deal solve brandt latch as the lower bound"; written by an Opus
+agent, compiled here in 5.4 s: no error, no warning; `LatchClose.out`: the printed theorems on
+`[propext, Classical.choice, Quot.sound]`; 19 theorems, 4 private lemmas; imports the sealed `BrandtLatch`, `CoinDoor`,
+`BornFloor`).
+
+| statement | what it says |
+|---|---|
+| `Side q y v` | the latch's side conditions: `y > 1`, `v` and `heckeW q v` windows of level `y`, pole moment 0 |
+| `ramanujanAt_of_deficit_approx`, `ramanujanAt_of_deficit_lower`, `ramanujanAt_of_deficit_lower_eps` | the latch with a lower bound in place of a limit: if `ζ`'s deficit at `q` is, on every such window, at least a nonnegative number (or within every `ε` of one from above), then `RamanujanAt q` |
+| `riemannHypothesis_of_deficit_lower`, `riemannHypothesis_of_deficit_approx`, `coin_pays_of_deficit_lower` | then `RiemannHypothesis` (sealed one-prime door) and the coin pays at every height (sealed `rh_iff_coin_pays`) |
+| `BrandtLevel` (the sealed `RH.BornFloor` copy), `cCoef`, `Zmat`, `eCoef`, `specOp`, `sgnR`, `signOp`, `Q5`, `goldenSector`, `goldenProj`, `G`, `QE`, `phi4Witness`, `phi4Lower` | the thesis's φ⁴ sector on our pin, as it wrote it: `Z = Σ_{m ≤ x} Λ(m) m^{−1/2} g(log m) T_m`, `QE = (12/(p − 1))(Tr Z² − e²)`, `G = (12/(p − 1)) Tr((PZP)²)` on the golden sector of `T₂`, `phi4Witness = Q₅ + ¾QE + 2G`, `phi4Lower = ¾QE + 2G` |
+| `G_nonneg`, `QE_nonneg`, `phi4Lower_nonneg`, `phi4Witness_sub_Q5` | `G ≥ 0` for `p > 1`; `QE ≥ 0` for `p > 1` when the photon is an eigenvector of `Z` with eigenvalue `e` (`hZ`); so `phi4Lower ≥ 0`, and `phi4Witness − Q₅ = phi4Lower` |
+| `phi4LevelSum`, `phi4LevelSum_nonneg`, `primesUpTo`, `rieszWeight`, `rieszWeight_nonneg`, `phi4PrimeSum`, `phi4PrimeSum_nonneg` | `Σ_i w_i · phi4Lower(level i) ≥ 0` for nonnegative weights; the instance over the primes `p ≤ X` with the Riesz weight `log p (X/p − 1) ≥ 0` |
+| **`riemannHypothesis_of_phi4_lower`**, `coin_pays_of_phi4_lower`, and the `_single` forms | door: for `q` prime, if on every pole-free window some weighted φ⁴ level sum is at most `ζ`'s deficit at `q` (plus any `ε`), then `RiemannHypothesis`, and the coin pays |
+
+Its inputs, all named: `hw` (weights `≥ 0`), `hp` (`p > 1`), `hZ` (the photon relation for `Z` at every level used; the
+`BrandtLevel` structure gives it only for `T₂`, so it needs the photon's eigenvalue `σ₁(m)/√m` under every `T_m`, `m ≤ x`),
+and `hlow`, the bound itself. What the door does and does not do: nonnegativity of the level sum is proved, so it survives
+any sum over levels with nonnegative weights. But a lower-bound door is exactly as strong as its bound: with the empty
+family `hlow` reads `0 ≤ zetaDeficit + ε`, the one-prime bound itself. The content is whether a named, nonzero φ⁴ level sum
+is below `ζ`'s deficit, which is what `scratch/phi4_lower.*` measures.
+
 Being written: `IcosianJoin.lean` (the icosian levels, where the count is `1 + χ` over the cyclotomic fields
-`F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`, and the towers), `LatchClose.lean` (the latch from a lower bound, the φ⁴ witness of
-`thesis_rh/.../Phi4Scalar.lean` summed over the levels as that bound, ending at the coin door) and the test
-`scratch/phi4_lower.*`.
+`F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`, and the towers) and the test `scratch/phi4_lower.*`.
 
 ## Quick tests (`scratch/`, not receipts)
 
