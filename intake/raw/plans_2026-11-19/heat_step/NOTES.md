@@ -125,8 +125,7 @@ outside `[propext, Classical.choice, Quot.sound]`); it loads with the other 175 
   (proved at every level on the FLT tree; here the towers carry it as their field, as every `RH.BrandtTower` does).
 * `riemannHypothesis_of_intertwining_limit`: realisations at one prime, `Φ(T_q v) = T_q Φ(v)`, cusp-valued on pole-free
   windows, with `Re⟪Φv, Φv⟫ → W(v)` on windows, give the pencils and so RH.
-* Open input: the convergence. Not in Lean: the general Stein lemma of the quick test above (any Brandt form with positive
-  `T₂`-deficit has one negative direction); the record proves it for the pencil itself (`pen_noNegPlane`).
+* Open input: the convergence. The general Stein lemma of the quick test above is `PinnedReading.stein_cusp_nonneg`.
 
 ## The latch with its map pinned: `PinnedLatch.lean` (`RH.PinnedLatch`)
 
@@ -145,8 +144,31 @@ other 176 whole-file modules.
   `4q·form(v) − form(T_q v)`; **`riemannHypothesis_of_pinned_limit`**: those deficits converging to `ζ`'s deficit at `q` on
   pole-free windows give RH, the Ramanujan bound used on the whole image.
 * **What a pinned map reads.** `pinned_pow`, `pinned_aeval`: it carries a real polynomial in the Hecke step to the same
-  polynomial in `T q`; `pinned_kills`: it vanishes on the image of `minpoly ℝ (T q)` in the Hecke step. By hand, not in Lean:
-  on windows that image is the windows whose transform vanishes where `minpoly(2√q cos(τ log q)) = 0`; with Ramanujan those
-  `τ` are real, the Satake points `(±θ_f + 2πk)/log q`. So a pinned map reads a window only through its transform at the
+  polynomial in `T q`; `pinned_kills`: it vanishes on the image of `minpoly ℝ (T q)` in the Hecke step. The reading at the
+  Satake points is in `PinnedReading.lean` (next section); not in Lean: that the image of `minpoly(T_q)` on windows is
+  exactly the windows whose transform vanishes at those points (a Paley–Wiener division). So a pinned map reads a window only through its transform at the
   Satake points, the reading of the Brandt-sites route (row "Brandt sites and couplings"): the pinned latch's open input is
   that route's, the Satake points and weights approaching `ζ`'s zero heights, chosen without the zeros.
+
+## The finite side in Lean: `PinnedReading.lean` (`RH.PinnedReading`)
+
+Tom, 2026-11-19: "bring it in", "we have the satake angle". Compiled with `lake env lean`; no errors, no warnings; sealed whole
+(`Vendor/Whole/Nov19/PinnedReading.lean`, 19 theorems, none outside `[propext, Classical.choice, Quot.sound]`); it loads with
+the other 177 whole-file modules.
+
+* **Stein** (`stein_cusp_nonneg`): on a Brandt tower at a prime `q` prime to the level, a function `G` with
+  `|G x| ≤ K‖x‖²` and `c‖x‖² ≤ 4q·G(x) − G(T_q x)` on the cusp space (`c > 0`) is nonnegative there. Proof: iterate
+  `T_q`, `‖T_q x‖² ≤ 4q‖x‖²` on the cusp space (`T_cusp_sq_le`, from the record's `cusp_norm_bound`), and sum the deficits;
+  past `k ≥ K·4q/c` steps the sum beats the bound. The finite counterpart of `RamanujanAt q ⇒ RH`, and the quick test
+  `scratch/stein_inertia.py` as a theorem (cusp positivity, so at most the photon negative).
+* **The Satake reading.** `heckeL_cos`: `T_q cos(τ·) = 2√q cos(τ log q)·cos(τ·)`; `heckeL_cosh_half`:
+  `T_q cosh(·/2) = (q + 1)·cosh(·/2)`. `pinned_eigen`: a pinned map sends eigenfunctions to eigenvectors; `eigen_cusp`: an
+  eigenvalue other than `q + 1` has its eigenvector off the photon; `eigen_le`: a cusp eigenvalue has `|μ| ≤ 2√q` (the
+  Ramanujan field). Hence `pinned_reads_satake` (`Φ(cos(τ·))` is a cusp eigenvector with eigenvalue `2√q cos(τ log q)`, or
+  zero), **`pinned_reads_at_satakeAngle`** (if it is not zero, `τ log q = ±satakeAngle q μ + 2πk`, the record's
+  `RH.BornFloor.satakeAngle`), **`pinned_reads_pole`** (`Φ(cosh(·/2))` is a multiple of the photon).
+* **Where the points sit.** `heckePair_line`: `q^{½+iz} + q^{½−iz} = 2√q cos(z log q)`; `im_heckePair`; **`satake_on_line`**:
+  a real pair within the bound puts `ρ` on the line; **`photon_point_iff`**: `q^β + q^{1−β} = q + 1` exactly at `β = 0, 1`, the
+  pole. On the finite side every Satake point is on the line and the photon sits at the pole.
+* Not in Lean: the Paley–Wiener step (a pinned map's values on windows from its values at the Satake points), which needs
+  a continuity of the map the door does not assume.

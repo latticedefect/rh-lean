@@ -216,7 +216,7 @@ AREA_OF_PREFIX = {
     'RH.QiCheck': 11, 'RH.QiCheck5': 11, 'RH.QiLift': 11, 'RH.QiLift5': 11, 'RH.LevelThree.KernelBlock': 11,
     # namespaces of the whole-file modules sealed 2026-11-15 (Vendor/Whole/)
     'DesertOctavian': 0, 'DesertTransfer': 0, 'QuadraticAlgebra': 0, 'lucas': 0,
-    'AttackThermal': 1, 'RH.EFBridge': 1, 'RH.HeatStep': 1, 'RH.HeatRamanujan': 1, 'RH.BoundGivesHeat': 1, 'RH.BrandtLatch': 1, 'RH.PinnedLatch': 1, 'RH.Thesis.ArchKernel': 1, 'RH.Thesis.ArchWeld': 1, 'RH.Thesis.Assembly': 1,
+    'AttackThermal': 1, 'RH.EFBridge': 1, 'RH.HeatStep': 1, 'RH.HeatRamanujan': 1, 'RH.BoundGivesHeat': 1, 'RH.BrandtLatch': 1, 'RH.PinnedLatch': 1, 'RH.PinnedReading': 1, 'RH.Thesis.ArchKernel': 1, 'RH.Thesis.ArchWeld': 1, 'RH.Thesis.Assembly': 1,
     'RH.Thesis.ExplicitFormulaWindows': 1, 'RH.Thesis.GuinandWeil': 1, 'RH.Thesis.PoleTerms': 1, 'RH.Thesis.PinningLemma': 1,
     'RH.Thesis.SonnetGrind': 1,
     'RH.Thesis.PrimonGasLeeYang': 2,
