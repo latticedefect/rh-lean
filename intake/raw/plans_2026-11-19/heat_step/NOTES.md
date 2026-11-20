@@ -172,3 +172,25 @@ the other 177 whole-file modules.
   pole. On the finite side every Satake point is on the line and the photon sits at the pole.
 * Not in Lean: the Paley–Wiener step (a pinned map's values on windows from its values at the Satake points), which needs
   a continuity of the map the door does not assume.
+
+## One step, no prime: `SecondDiffDoor.lean` (`RH.SecondDiffDoor`)
+
+Tom, 2026-11-19: "okay keep going". Compiled with `lake env lean`; no errors, no warnings; sealed whole
+(`Vendor/Whole/Nov19/SecondDiffDoor.lean`, 8 theorems, none outside `[propext, Classical.choice, Quot.sound]`); it loads with
+the other 178 whole-file modules.
+
+The proof of `riemannHypothesis_of_ramanujanAt` used the prime only to produce one step `2 log q` along which the far
+pairing `Q(S)` (of a short symmetric pole-free piece with its translate by `S`) has a bounded second difference.
+`SecondDiffBounded h`: for every such piece, `Q(S + h) + Q(S − h) − 2Q(S) ≤ D` beyond some distance.
+
+* `pairAt_le_sq_of_secondDiff`, `pairAt_le_rpow_of_secondDiff`: a bounded second difference along `h` keeps `Q` below
+  `A(log x / h + 1)²`, so below `C x^e` at every `e > 0`; `zeta_ne_zero_of_secondDiff`; **`riemannHypothesis_of_secondDiff`**:
+  any one step `h > 0` gives RH.
+* `abs_pairAt_le_of_rh`: under RH `|Q(S)| ≤ (weilS p + weilS p)/2` beyond the piece's width (above by the dilation door's
+  `weilSB_le_of_dilationRamanujan`, below by the photon-free door's `neg_weilSB_le_of_photonFree`); `secondDiff_of_rh`;
+  **`rh_iff_secondDiff`**: RH holds exactly when the second difference along one step is bounded above.
+* `secondDiff_of_ramanujanAt`: the one-prime door is the step `2 log q`.
+* On the zero side (by hand): the second difference along `h` multiplies a zero's term `e^{(ρ − ½)S}` by
+  `4 sinh²((ρ − ½)h/2)`, the heat at the step `h/2`; an off-line zero makes it grow like `e^{(β − ½)S}` with a turning sign,
+  an on-line zero keeps it bounded. By the far-pairing formula `Q(S)` is a localized `x^{−1/2}(ψ(x) − x)` near `x = e^S`, so
+  the input is a one-sided bound on second differences of that prime count along the multiplicative step `e^h`.
