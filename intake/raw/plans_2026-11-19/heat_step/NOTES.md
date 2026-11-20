@@ -108,3 +108,22 @@ one negative direction. This is the Stein inertia theorem (classical, not in Lea
 `T₂`-deficit is positive has the Hodge shape, one negative direction. So the deficit forms of `RamanujanAt 2` and the
 no-negative-plane forms of the Hodge-index limit doors are, at each Brandt level, the same forms; what neither door has is
 their convergence to `ζ`'s Weil form on windows.
+
+## The Brandt latch: `BrandtLatch.lean` (`RH.BrandtLatch`)
+
+Tom, 2026-11-19: "brand rmamajunan is new it works it sjust a heavy load but proven", and the latch paragraph pasted back.
+Compiled with `lake env lean`; no errors, no warnings; sealed whole (`Vendor/Whole/Nov19/BrandtLatch.lean`, 5 theorems, none
+outside `[propext, Classical.choice, Quot.sound]`); it loads with the other 175 whole-file modules.
+
+* `zetaDeficit q y v = 4q·W(v) − W(T_q v)`, the input of `riemannHypothesis_of_ramanujanAt`. Its Brandt counterpart is the
+  record's pencil `RH.BrandtTower.pen q u v = 4q⟪u, v⟫ − ⟪T_q u, T_q v⟫` (`pencil_eq_deficit`), nonnegative on cusp vectors
+  by the tower's Ramanujan field (`pen_cusp_nonneg`) and with exactly one negative direction, the photon (`pen_noNegPlane`).
+* `ramanujanAt_of_deficit_limit`, `riemannHypothesis_of_deficit_limit`: forms nonnegative on pole-free windows converging
+  to `ζ`'s deficit give `RamanujanAt q`, so RH.
+* **`riemannHypothesis_of_pencil_limit`**: Brandt towers at levels prime to `q`, maps sending pole-free windows to cusp
+  vectors, and the towers' pencils there converging to `ζ`'s deficit: RH. The Ramanujan field is where FLT's bound enters
+  (proved at every level on the FLT tree; here the towers carry it as their field, as every `RH.BrandtTower` does).
+* `riemannHypothesis_of_intertwining_limit`: realisations at one prime, `Φ(T_q v) = T_q Φ(v)`, cusp-valued on pole-free
+  windows, with `Re⟪Φv, Φv⟫ → W(v)` on windows, give the pencils and so RH.
+* Open input: the convergence. Not in Lean: the general Stein lemma of the quick test above (any Brandt form with positive
+  `T₂`-deficit has one negative direction); the record proves it for the pencil itself (`pen_noNegPlane`).
