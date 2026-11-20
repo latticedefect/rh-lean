@@ -1,3 +1,5 @@
+'RH.ForcedSums.restSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ForcedSums.forcedSumCM' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ForcedSums.twoTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ForcedSums.classSum_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ForcedSums.forcedSumIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
