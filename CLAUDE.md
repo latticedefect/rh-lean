@@ -100,7 +100,8 @@ manual-only for now.
 
 ## Never
 `sorry` in a Solution; `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`,
-`debug.skipKernelTC` anywhere; editing a committed `Theorems/` or `Definitions/`
+`debug.skipKernelTC` anywhere in the built tree or in a Lean file filed as a proof (a `#eval` in a `scratch/` snippet is a quick
+test like Sage or Python, Tom 2026-11-20: "why is #eval banned for a test"; `scripts/forbidden-scan.sh` never scanned `intake/`); editing a committed `Theorems/` or `Definitions/`
 file beyond the closing line; a Solution importing its own statement; `import Mathlib` in a Solution (targeted imports);
 force pushes; work left uncommitted or on a side branch; a status written by hand; Fable agents
 (every agent call names Opus or Sonnet); uploading to Prove2me without Tom's yes.
