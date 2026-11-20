@@ -1,0 +1,15 @@
+p   11 dim   2  Tr B_p(m), m = 1..12: 2 1 3 9 7 14 6 15 11 16 26
+p   23 dim   3  Tr B_p(m), m = 1..12: 3 2 4 6 4 7 10 15 17 24 6 33
+p   37 dim   3  Tr B_p(m), m = 1..12: 3 1 2 7 4 18 6 15 17 22 10 20
+p   59 dim   6  Tr B_p(m), m = 1..12: 6 3 2 15 8 8 10 9 18 10 10 6
+p  101 dim   9  Tr B_p(m), m = 1..12: 9 3 6 17 2 6 8 9 23 14 18 28
+p  167 dim  15  Tr B_p(m), m = 1..12: 15 4 6 20 8 4 14 18 27 16 12 30
+trace formula against Sage: 71 of 71 agree
+m 2 x  200: sum over levels of traces      1352.8332   sum over coins of class number x tails count      1352.8332   coins: [(-4, 1), (-7, 2), (-8, 1)]  sigma_1(m) = 3
+m 2 x  800: sum over levels of traces      7563.1436   sum over coins of class number x tails count      7563.1436   coins: [(-4, 1), (-7, 2), (-8, 1)]  sigma_1(m) = 3
+m 3 x  200: sum over levels of traces      1684.8631   sum over coins of class number x tails count      1684.8631   coins: [(-3, 1), (-8, 2), (-11, 2), (-12, 1)]  sigma_1(m) = 4
+m 3 x  800: sum over levels of traces      9975.1326   sum over coins of class number x tails count      9975.1326   coins: [(-3, 1), (-8, 2), (-11, 2), (-12, 1)]  sigma_1(m) = 4
+m 5 x  200: sum over levels of traces      2847.7230   sum over coins of class number x tails count      2847.7230   coins: [(-4, 2), (-11, 2), (-16, 2), (-19, 2), (-20, 2)]  sigma_1(m) = 6
+m 5 x  800: sum over levels of traces     16817.7505   sum over coins of class number x tails count     16817.7505   coins: [(-4, 2), (-11, 2), (-16, 2), (-19, 2), (-20, 2)]  sigma_1(m) = 6
+m 6 x  200: sum over levels of traces      5268.9485   sum over coins of class number x tails count      5268.9485   coins: [(-8, 2), (-15, 4), (-20, 4), (-23, 6), (-24, 2)]  sigma_1(m) = 12
+m 6 x  800: sum over levels of traces     30731.8181   sum over coins of class number x tails count     30731.8181   coins: [(-8, 2), (-15, 4), (-20, 4), (-23, 6), (-24, 2)]  sigma_1(m) = 12
