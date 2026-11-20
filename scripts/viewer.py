@@ -178,7 +178,7 @@ AREA_OF_PREFIX = {
     # zeta and xi, analytic: the fold rungs and their primes, the golden residue
     'RH.RungRoute': 0, 'RH.EisensteinPoint': 0, 'RH.PrimePath': 0, 'RH.FoldStepChase': 0, 'RH.GoldenResidue': 0,
     'RH.Thesis.SigmaLocalization': 0, 'NumberField': 0, 'IntervalIntegrable': 0,
-    'RH.OneSided': 0, 'RH.ChiGen': 0, 'DesertTargetAudit': 0,
+    'RH.OneSided': 0, 'RH.Remark': 0, 'RH.ChiGen': 0, 'DesertTargetAudit': 0,
     # explicit formula and Weil positivity: the widening step in its forms, the level ladders of ζ, ℚ(i), ℚ(√−3)
     'RH.ZQSwitch': 1, 'RH.Connections': 1, 'RH.BandHM': 1, 'RH.LevelThree': 1, 'RH.LevelFour': 1, 'RH.Thesis.TheSwing': 1,
     'RH.LevinsonStep': 1, 'RH.LevinsonReflection': 1, 'RH.OddSectorTwo': 1, 'RH.CrossPairing': 1, 'RH.LevinsonEquiv': 1, 'RH.OddPrimeTwo': 1, 'RH.OddThree': 1,
@@ -213,7 +213,7 @@ AREA_OF_PREFIX = {
     # doors
     'RH.PhotonDoors': 10,
     # computation certificates
-    'RH.QiCheck': 11, 'RH.QiCheck5': 11, 'RH.QiLift': 11, 'RH.QiLift5': 11, 'RH.LevelThree.KernelBlock': 11, 'RH.LevelFour.KernelBlock': 11, 'RH.AlpoClose': 1,
+    'RH.QiCheck': 11, 'RH.QiCheck5': 11, 'RH.QiLift': 11, 'RH.QiLift5': 11, 'RH.LevelThree.KernelBlock': 11, 'RH.LevelFour.KernelBlock': 11, 'RH.AlpoClose': 1, 'RH.StepanovM5': 1,
     # namespaces of the whole-file modules sealed 2026-11-15 (Vendor/Whole/)
     'DesertOctavian': 0, 'DesertTransfer': 0, 'QuadraticAlgebra': 0, 'lucas': 0,
     'AttackThermal': 1, 'RH.EFBridge': 1, 'RH.HeatStep': 1, 'RH.HeatRamanujan': 1, 'RH.BoundGivesHeat': 1, 'RH.BrandtLatch': 1, 'RH.PinnedLatch': 1, 'RH.PinnedReading': 1, 'RH.SecondDiffDoor': 1, 'RH.Thesis.ArchKernel': 1, 'RH.Thesis.ArchWeld': 1, 'RH.Thesis.Assembly': 1,

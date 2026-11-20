@@ -30157,3 +30157,7 @@ transfers:
     node: whole:Vendor.Whole.Nov20.AlpoClose
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov20.AlpoClose by lake build Vendor.Whole.Nov20.AlpoClose, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-20/stepanov_m5/StepanovM5.lean@643a10f99 (whole file)"
+    node: whole:Vendor.Whole.Nov20.StepanovM5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov20.StepanovM5 by lake build Vendor.Whole.Nov20.StepanovM5, hashed in statements.lock; no statement file per theorem"

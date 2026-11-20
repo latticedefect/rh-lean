@@ -3384,6 +3384,7 @@ import Vendor.Whole.Nov19.PinnedLatch
 import Vendor.Whole.Nov19.PinnedReading
 import Vendor.Whole.Nov19.SecondDiffDoor
 import Vendor.Whole.Nov20.AlpoClose
+import Vendor.Whole.Nov20.StepanovM5
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite
