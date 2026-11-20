@@ -26,7 +26,7 @@ level-3 kernel certificate (`plans_2026-11-08/level_three/kernel_block/`, `pfLev
   (no errors, no warnings): `Defs` (`nJ = 150`, `blockX` on `[0, 130]`), `Glue` (`hK_of_block` at `x = 4`, `T = 130`, `J = 150`),
   `FarFloor` (`farFloor_onethirty_ge : 0.08768139331384 ≤ farFloor 4 130`, the head `n < 8000` of `Σ termK n 130` by
   `decide +kernel`, the tail at `u = 65²`, slack `7.6·10⁻¹⁵` against `μ`, `farfloor4_constants.py`), `HalfWidth`
-  (`a = halfWidth 4 = log 2 ∈ [aLo, aHi]` on the `2⁻⁴²⁰` grid, `halfwidth4_constants.py`). Next: `Expand`, `XExpand`,
+  (`a = halfWidth 4 = log 2 ∈ [aLo, aHi]` on the `2⁻⁴²⁰` grid, `halfwidth4_constants.py`), `Expand`, `XExpand` (cutoff 130). Next:
   `MinorantData`/`Minorant`, `Moments`, `Cert`/`CertData`/`CertTest`/`CertReal`. Was: Lean modules at the new constants (`KernelBlock/`: `HalfWidth` for `log 2`, `FarFloor` at `T = 130` with three teeth,
   `Minorant`/`MinorantData` from A, `Moments`, `XExpand` at the higher Taylor order, `Cert`/`CertData`/`CertTest`/`CertReal` at 150);
   kernel checks timed module by module (level 3: `CertTest` 244 s, `CertData` 81 s at 70).
