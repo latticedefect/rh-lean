@@ -1,0 +1,9 @@
+'RH.LevelJoin.Icosian.burnside_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelJoin.Icosian.burnside_icosian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelJoin.Icosian.burnside_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelJoin.Icosian.burnside_octahedral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelJoin.Icosian.count_sub_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelJoin.Icosian.orbits_sub_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelJoin.Icosian.units_profile' depends on axioms: [propext]
+'RH.LevelJoin.Icosian.level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

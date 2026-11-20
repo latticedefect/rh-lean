@@ -116,8 +116,24 @@ any sum over levels with nonnegative weights. But a lower-bound door is exactly 
 family `hlow` reads `0 ≤ zetaDeficit + ε`, the one-prime bound itself. The content is whether a named, nonzero φ⁴ level sum
 is below `ζ`'s deficit, which is what `scratch/phi4_lower.*` measures.
 
-Being written: `IcosianJoin.lean` (the icosian levels, where the count is `1 + χ` over the cyclotomic fields
-`F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`, and the towers) and the test `scratch/phi4_lower.*`.
+`IcosianJoin.lean` (namespace `RH.LevelJoin.Icosian`; Tom: "why are we not using the iscosian and the issaoware towers";
+written by an Opus agent, compiled here in 12 s: no error, no warning; `IcosianJoin.out`: `units_profile` on `[propext]`,
+the rest on `[propext, Classical.choice, Quot.sound]`; 8 theorems; imports `Definitions.Def_RH_Lattice_IcosianGroup`).
+
+| statement | what it says |
+|---|---|
+| `burnside_profile`, `burnside_icosian`, `burnside_hurwitz`, `burnside_octahedral` | Burnside with a profile: a group that is `{1}` and three (or four) sets of given sizes, each element of a set fixing a given number of points, has `|G| · (orbits) = |X| + Σ sizes · fixed points`; the profiles `(1, 15, 20, 24)` of order 60, `(1, 3, 8)` of order 12, `(1, 9, 8, 6)` of order 24 |
+| `count_sub_mass`, `orbits_sub_mass` | if `60h = (N + 1) + 15f₂ + 20f₃ + 24f₅` with `f_k = 1 + χ_k`: `h − (N + 1)/60 = (1 + χ₄)/4 + (1 + χ₃)/3 + (2/5)(1 + χ₅)`; the same for the number of orbits of an action with the icosian profile on `N + 1` points |
+| `neg8`, `powO`, `ordPM`, **`units_profile`** | on the record's own list `GoldenIcosian.units`, by `decide +kernel`: 120 distinct units, `2, 30, 40, 48` of order `1, 2, 3, 5` modulo `±1`, negation a fixed-point-free map of the list keeping the order: modulo `±1` the profile is `1, 15, 20, 24` |
+| `level_sum` | for any weight on a finite set of levels with that count: `Σ w (h − (N + 1)/60) = ¼ Σ w(1 + χ₄) + ⅓ Σ w(1 + χ₃) + ⅖ Σ w(1 + χ₅)` |
+
+Here the count is `1 + χ` (the level is not ramified in the algebra), where the Brandt level `p` over `ℚ` has `1 − χ`; `χ₄`,
+`χ₃`, `χ₅` say how the level splits in `F(i)`, `F(ω)`, `ℚ(ζ₅)` over `F = ℚ(√5)`, the last the bottom of the 5-power
+cyclotomic tower. Not in Lean: the projective line over the residue field and the reduction of the units to it, so the
+fixed-point counts `f_k = 1 + χ_k` are hypotheses of `orbits_sub_mass`; they are measured below.
+
+Being measured: `scratch/phi4_lower.*`. Being written: `FamilyJoin.lean` (the Riesz level sum joined to the other session's
+family door, built with `build.sh` and no seal).
 
 ## Quick tests (`scratch/`, not receipts)
 
@@ -134,6 +150,21 @@ Being written: `IcosianJoin.lean` (the icosian levels, where the count is `1 + �
   no failure; least value 0 (at `q = 13`, where there is no cusp form).
 - The icosian levels of `plans_2026-11-20/icosian_latch/` (`l = 47 … 257`, `h = 38 … 1102`): `h − (l² + 1)/60 = 7/6` at all
   seven, by hand from its `.out`.
+- `icosian_levels.py`, `.out` (Sage, 123 s): 69 levels of the icosian ring, the 62 primes of `ℤ[φ]` of norm `≤ 300` (both
+  primes over every split `l`, the inert `2, 3, 7, 13, 17`, and `√5`) and the seven inert levels above. Four counts agree at
+  all 69: the orbits of the units on the projective line of the residue field, Burnside from the measured fixed points, the
+  right ideal classes of the Eichler order (by neighbours, mass `(N + 1)/60` exact; at `97 … 257` the class numbers of
+  `icosian_latch.out`), and the formula. Each element of order `k` fixes `1 + χ_k` points at every level, the primes over
+  2, 3, 5 included. `h − (N + 1)/60` is `7/6` at the inert levels, `11/12` at `(2)`, `5/6` at `(3)`, `9/10` at `(√5)`, and
+  from `0` to `59/30` at split levels.
+- `towers.py`, `.out` (Sage): the Hurwitz order over `ℚ`, 61 odd `p < 300`: orbits of `A₄` on `P¹(F_p)` = Burnside =
+  `(1/12)[(p + 1) + 3(1 + χ₋₄) + 8(1 + χ₋₃)]` = `BrandtModule(2, p).dimension()` at all 61. The octahedral order over
+  `ℚ(√2)`, 61 primes of norm `≤ 300`: agrees at 60, **fails at `(√2)`** (measured 1, formula `3/4`: the three elements of
+  the Klein subgroup fix all three points of `P¹(F₂)`, not `1 + χ`; with their true count the sum is 1); no independent
+  class count there. The Hecke powers over `ℚ`: `tr B_p(2^k)`, `k = 1 … 8`, at `p = 11, 23, 37, 59, 101` against the trace
+  formula, 40 of 40; in each of ten fields the class number of the order of conductor `2^j` is
+  `h(d₀)·2^{j−1}(2 − χ(2))/u`, doubling at each step from `j = 2`, 90 of 90: the stack in the Hecke powers is the tower of
+  ring class fields.
 - The same join in the Riesz weight, with the coins and letters, and the fluctuation of the level-summed cusp traces to
   `10⁷`, is another session's `plans_2026-11-20/latch_levels/`.
 

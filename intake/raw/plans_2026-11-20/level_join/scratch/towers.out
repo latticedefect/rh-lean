@@ -1,0 +1,115 @@
+== T2 Hurwitz order over Q: orbits of A4 on P^1(F_p), odd p < 300
+p   3 | chi-4 -1 chi-3 +0 | orbits   1 | Burnside 1 | 1:1x4 2:3x0 3:8x1 | Brandt(2,p) dim   1 | predicted 1 | True
+p   5 | chi-4 +1 chi-3 -1 | orbits   1 | Burnside 1 | 1:1x6 2:3x2 3:8x0 | Brandt(2,p) dim   1 | predicted 1 | True
+p   7 | chi-4 -1 chi-3 +1 | orbits   2 | Burnside 2 | 1:1x8 2:3x0 3:8x2 | Brandt(2,p) dim   2 | predicted 2 | True
+p  11 | chi-4 -1 chi-3 -1 | orbits   1 | Burnside 1 | 1:1x12 2:3x0 3:8x0 | Brandt(2,p) dim   1 | predicted 1 | True
+p  13 | chi-4 +1 chi-3 +1 | orbits   3 | Burnside 3 | 1:1x14 2:3x2 3:8x2 | Brandt(2,p) dim   3 | predicted 3 | True
+p  17 | chi-4 +1 chi-3 -1 | orbits   2 | Burnside 2 | 1:1x18 2:3x2 3:8x0 | Brandt(2,p) dim   2 | predicted 2 | True
+p  19 | chi-4 -1 chi-3 +1 | orbits   3 | Burnside 3 | 1:1x20 2:3x0 3:8x2 | Brandt(2,p) dim   3 | predicted 3 | True
+p  23 | chi-4 -1 chi-3 -1 | orbits   2 | Burnside 2 | 1:1x24 2:3x0 3:8x0 | Brandt(2,p) dim   2 | predicted 2 | True
+p  29 | chi-4 +1 chi-3 -1 | orbits   3 | Burnside 3 | 1:1x30 2:3x2 3:8x0 | Brandt(2,p) dim   3 | predicted 3 | True
+p  31 | chi-4 -1 chi-3 +1 | orbits   4 | Burnside 4 | 1:1x32 2:3x0 3:8x2 | Brandt(2,p) dim   4 | predicted 4 | True
+p  37 | chi-4 +1 chi-3 +1 | orbits   5 | Burnside 5 | 1:1x38 2:3x2 3:8x2 | Brandt(2,p) dim   5 | predicted 5 | True
+p  41 | chi-4 +1 chi-3 -1 | orbits   4 | Burnside 4 | 1:1x42 2:3x2 3:8x0 | Brandt(2,p) dim   4 | predicted 4 | True
+p  43 | chi-4 -1 chi-3 +1 | orbits   5 | Burnside 5 | 1:1x44 2:3x0 3:8x2 | Brandt(2,p) dim   5 | predicted 5 | True
+p  47 | chi-4 -1 chi-3 -1 | orbits   4 | Burnside 4 | 1:1x48 2:3x0 3:8x0 | Brandt(2,p) dim   4 | predicted 4 | True
+p  53 | chi-4 +1 chi-3 -1 | orbits   5 | Burnside 5 | 1:1x54 2:3x2 3:8x0 | Brandt(2,p) dim   5 | predicted 5 | True
+p  59 | chi-4 -1 chi-3 -1 | orbits   5 | Burnside 5 | 1:1x60 2:3x0 3:8x0 | Brandt(2,p) dim   5 | predicted 5 | True
+T2: 61 odd primes p < 300; orbits = Burnside = formula = BrandtModule(2,p).dimension() at 61; failures []
+
+== T3 octahedral order over Q(sqrt2): orbits of S4 on P^1(Z[sqrt2]/P), N(P) <= 300
+orders mod +-1 of the 24: {1: 1, 2: 9, 3: 8, 4: 6}
+l   2 N   2 | chi4 +0 chi3 -1 chi8 +0 | orbits   1 | Burnside 1 | 1:1x3 2:6x1 2:3x3 3:8x0 4:6x1 | predicted 3/4 | False | h - (N+1)/24 = 5/8
+l   3 N   9 | chi4 +1 chi3 +0 chi8 +1 | orbits   2 | Burnside 2 | 1:1x10 2:9x2 3:8x1 4:6x2 | predicted 2 | True | h - (N+1)/24 = 19/12
+l   5 N  25 | chi4 +1 chi3 +1 chi8 +1 | orbits   3 | Burnside 3 | 1:1x26 2:9x2 3:8x2 4:6x2 | predicted 3 | True | h - (N+1)/24 = 23/12
+l   7 N   7 | chi4 -1 chi3 +1 chi8 -1 | orbits   1 | Burnside 1 | 1:1x8 2:9x0 3:8x2 4:6x0 | predicted 1 | True | h - (N+1)/24 = 2/3
+l   7 N   7 | chi4 -1 chi3 +1 chi8 -1 | orbits   1 | Burnside 1 | 1:1x8 2:9x0 3:8x2 4:6x0 | predicted 1 | True | h - (N+1)/24 = 2/3
+l  11 N 121 | chi4 +1 chi3 +1 chi8 +1 | orbits   7 | Burnside 7 | 1:1x122 2:9x2 3:8x2 4:6x2 | predicted 7 | True | h - (N+1)/24 = 23/12
+l  13 N 169 | chi4 +1 chi3 +1 chi8 +1 | orbits   9 | Burnside 9 | 1:1x170 2:9x2 3:8x2 4:6x2 | predicted 9 | True | h - (N+1)/24 = 23/12
+l  17 N  17 | chi4 +1 chi3 -1 chi8 +1 | orbits   2 | Burnside 2 | 1:1x18 2:9x2 3:8x0 4:6x2 | predicted 2 | True | h - (N+1)/24 = 5/4
+l  17 N  17 | chi4 +1 chi3 -1 chi8 +1 | orbits   2 | Burnside 2 | 1:1x18 2:9x2 3:8x0 4:6x2 | predicted 2 | True | h - (N+1)/24 = 5/4
+l  23 N  23 | chi4 -1 chi3 -1 chi8 -1 | orbits   1 | Burnside 1 | 1:1x24 2:9x0 3:8x0 4:6x0 | predicted 1 | True | h - (N+1)/24 = 0
+l  23 N  23 | chi4 -1 chi3 -1 chi8 -1 | orbits   1 | Burnside 1 | 1:1x24 2:9x0 3:8x0 4:6x0 | predicted 1 | True | h - (N+1)/24 = 0
+l  31 N  31 | chi4 -1 chi3 +1 chi8 -1 | orbits   2 | Burnside 2 | 1:1x32 2:9x0 3:8x2 4:6x0 | predicted 2 | True | h - (N+1)/24 = 2/3
+l  31 N  31 | chi4 -1 chi3 +1 chi8 -1 | orbits   2 | Burnside 2 | 1:1x32 2:9x0 3:8x2 4:6x0 | predicted 2 | True | h - (N+1)/24 = 2/3
+l  41 N  41 | chi4 +1 chi3 -1 chi8 +1 | orbits   3 | Burnside 3 | 1:1x42 2:9x2 3:8x0 4:6x2 | predicted 3 | True | h - (N+1)/24 = 5/4
+l  41 N  41 | chi4 +1 chi3 -1 chi8 +1 | orbits   3 | Burnside 3 | 1:1x42 2:9x2 3:8x0 4:6x2 | predicted 3 | True | h - (N+1)/24 = 5/4
+l  47 N  47 | chi4 -1 chi3 -1 chi8 -1 | orbits   2 | Burnside 2 | 1:1x48 2:9x0 3:8x0 4:6x0 | predicted 2 | True | h - (N+1)/24 = 0
+l  47 N  47 | chi4 -1 chi3 -1 chi8 -1 | orbits   2 | Burnside 2 | 1:1x48 2:9x0 3:8x0 4:6x0 | predicted 2 | True | h - (N+1)/24 = 0
+l  71 N  71 | chi4 -1 chi3 -1 chi8 -1 | orbits   3 | Burnside 3 | 1:1x72 2:9x0 3:8x0 4:6x0 | predicted 3 | True | h - (N+1)/24 = 0
+l  71 N  71 | chi4 -1 chi3 -1 chi8 -1 | orbits   3 | Burnside 3 | 1:1x72 2:9x0 3:8x0 4:6x0 | predicted 3 | True | h - (N+1)/24 = 0
+l  73 N  73 | chi4 +1 chi3 +1 chi8 +1 | orbits   5 | Burnside 5 | 1:1x74 2:9x2 3:8x2 4:6x2 | predicted 5 | True | h - (N+1)/24 = 23/12
+l  73 N  73 | chi4 +1 chi3 +1 chi8 +1 | orbits   5 | Burnside 5 | 1:1x74 2:9x2 3:8x2 4:6x2 | predicted 5 | True | h - (N+1)/24 = 23/12
+l  79 N  79 | chi4 -1 chi3 +1 chi8 -1 | orbits   4 | Burnside 4 | 1:1x80 2:9x0 3:8x2 4:6x0 | predicted 4 | True | h - (N+1)/24 = 2/3
+l  79 N  79 | chi4 -1 chi3 +1 chi8 -1 | orbits   4 | Burnside 4 | 1:1x80 2:9x0 3:8x2 4:6x0 | predicted 4 | True | h - (N+1)/24 = 2/3
+l  89 N  89 | chi4 +1 chi3 -1 chi8 +1 | orbits   5 | Burnside 5 | 1:1x90 2:9x2 3:8x0 4:6x2 | predicted 5 | True | h - (N+1)/24 = 5/4
+l  89 N  89 | chi4 +1 chi3 -1 chi8 +1 | orbits   5 | Burnside 5 | 1:1x90 2:9x2 3:8x0 4:6x2 | predicted 5 | True | h - (N+1)/24 = 5/4
+l  97 N  97 | chi4 +1 chi3 +1 chi8 +1 | orbits   6 | Burnside 6 | 1:1x98 2:9x2 3:8x2 4:6x2 | predicted 6 | True | h - (N+1)/24 = 23/12
+l  97 N  97 | chi4 +1 chi3 +1 chi8 +1 | orbits   6 | Burnside 6 | 1:1x98 2:9x2 3:8x2 4:6x2 | predicted 6 | True | h - (N+1)/24 = 23/12
+l 103 N 103 | chi4 -1 chi3 +1 chi8 -1 | orbits   5 | Burnside 5 | 1:1x104 2:9x0 3:8x2 4:6x0 | predicted 5 | True | h - (N+1)/24 = 2/3
+l 103 N 103 | chi4 -1 chi3 +1 chi8 -1 | orbits   5 | Burnside 5 | 1:1x104 2:9x0 3:8x2 4:6x0 | predicted 5 | True | h - (N+1)/24 = 2/3
+l 113 N 113 | chi4 +1 chi3 -1 chi8 +1 | orbits   6 | Burnside 6 | 1:1x114 2:9x2 3:8x0 4:6x2 | predicted 6 | True | h - (N+1)/24 = 5/4
+l 113 N 113 | chi4 +1 chi3 -1 chi8 +1 | orbits   6 | Burnside 6 | 1:1x114 2:9x2 3:8x0 4:6x2 | predicted 6 | True | h - (N+1)/24 = 5/4
+l 127 N 127 | chi4 -1 chi3 +1 chi8 -1 | orbits   6 | Burnside 6 | 1:1x128 2:9x0 3:8x2 4:6x0 | predicted 6 | True | h - (N+1)/24 = 2/3
+l 127 N 127 | chi4 -1 chi3 +1 chi8 -1 | orbits   6 | Burnside 6 | 1:1x128 2:9x0 3:8x2 4:6x0 | predicted 6 | True | h - (N+1)/24 = 2/3
+l 137 N 137 | chi4 +1 chi3 -1 chi8 +1 | orbits   7 | Burnside 7 | 1:1x138 2:9x2 3:8x0 4:6x2 | predicted 7 | True | h - (N+1)/24 = 5/4
+l 137 N 137 | chi4 +1 chi3 -1 chi8 +1 | orbits   7 | Burnside 7 | 1:1x138 2:9x2 3:8x0 4:6x2 | predicted 7 | True | h - (N+1)/24 = 5/4
+l 151 N 151 | chi4 -1 chi3 +1 chi8 -1 | orbits   7 | Burnside 7 | 1:1x152 2:9x0 3:8x2 4:6x0 | predicted 7 | True | h - (N+1)/24 = 2/3
+l 151 N 151 | chi4 -1 chi3 +1 chi8 -1 | orbits   7 | Burnside 7 | 1:1x152 2:9x0 3:8x2 4:6x0 | predicted 7 | True | h - (N+1)/24 = 2/3
+l 167 N 167 | chi4 -1 chi3 -1 chi8 -1 | orbits   7 | Burnside 7 | 1:1x168 2:9x0 3:8x0 4:6x0 | predicted 7 | True | h - (N+1)/24 = 0
+l 167 N 167 | chi4 -1 chi3 -1 chi8 -1 | orbits   7 | Burnside 7 | 1:1x168 2:9x0 3:8x0 4:6x0 | predicted 7 | True | h - (N+1)/24 = 0
+l 191 N 191 | chi4 -1 chi3 -1 chi8 -1 | orbits   8 | Burnside 8 | 1:1x192 2:9x0 3:8x0 4:6x0 | predicted 8 | True | h - (N+1)/24 = 0
+l 191 N 191 | chi4 -1 chi3 -1 chi8 -1 | orbits   8 | Burnside 8 | 1:1x192 2:9x0 3:8x0 4:6x0 | predicted 8 | True | h - (N+1)/24 = 0
+l 193 N 193 | chi4 +1 chi3 +1 chi8 +1 | orbits  10 | Burnside 10 | 1:1x194 2:9x2 3:8x2 4:6x2 | predicted 10 | True | h - (N+1)/24 = 23/12
+l 193 N 193 | chi4 +1 chi3 +1 chi8 +1 | orbits  10 | Burnside 10 | 1:1x194 2:9x2 3:8x2 4:6x2 | predicted 10 | True | h - (N+1)/24 = 23/12
+l 199 N 199 | chi4 -1 chi3 +1 chi8 -1 | orbits   9 | Burnside 9 | 1:1x200 2:9x0 3:8x2 4:6x0 | predicted 9 | True | h - (N+1)/24 = 2/3
+l 199 N 199 | chi4 -1 chi3 +1 chi8 -1 | orbits   9 | Burnside 9 | 1:1x200 2:9x0 3:8x2 4:6x0 | predicted 9 | True | h - (N+1)/24 = 2/3
+l 223 N 223 | chi4 -1 chi3 +1 chi8 -1 | orbits  10 | Burnside 10 | 1:1x224 2:9x0 3:8x2 4:6x0 | predicted 10 | True | h - (N+1)/24 = 2/3
+l 223 N 223 | chi4 -1 chi3 +1 chi8 -1 | orbits  10 | Burnside 10 | 1:1x224 2:9x0 3:8x2 4:6x0 | predicted 10 | True | h - (N+1)/24 = 2/3
+l 233 N 233 | chi4 +1 chi3 -1 chi8 +1 | orbits  11 | Burnside 11 | 1:1x234 2:9x2 3:8x0 4:6x2 | predicted 11 | True | h - (N+1)/24 = 5/4
+l 233 N 233 | chi4 +1 chi3 -1 chi8 +1 | orbits  11 | Burnside 11 | 1:1x234 2:9x2 3:8x0 4:6x2 | predicted 11 | True | h - (N+1)/24 = 5/4
+l 239 N 239 | chi4 -1 chi3 -1 chi8 -1 | orbits  10 | Burnside 10 | 1:1x240 2:9x0 3:8x0 4:6x0 | predicted 10 | True | h - (N+1)/24 = 0
+l 239 N 239 | chi4 -1 chi3 -1 chi8 -1 | orbits  10 | Burnside 10 | 1:1x240 2:9x0 3:8x0 4:6x0 | predicted 10 | True | h - (N+1)/24 = 0
+l 241 N 241 | chi4 +1 chi3 +1 chi8 +1 | orbits  12 | Burnside 12 | 1:1x242 2:9x2 3:8x2 4:6x2 | predicted 12 | True | h - (N+1)/24 = 23/12
+l 241 N 241 | chi4 +1 chi3 +1 chi8 +1 | orbits  12 | Burnside 12 | 1:1x242 2:9x2 3:8x2 4:6x2 | predicted 12 | True | h - (N+1)/24 = 23/12
+l 257 N 257 | chi4 +1 chi3 -1 chi8 +1 | orbits  12 | Burnside 12 | 1:1x258 2:9x2 3:8x0 4:6x2 | predicted 12 | True | h - (N+1)/24 = 5/4
+l 257 N 257 | chi4 +1 chi3 -1 chi8 +1 | orbits  12 | Burnside 12 | 1:1x258 2:9x2 3:8x0 4:6x2 | predicted 12 | True | h - (N+1)/24 = 5/4
+l 263 N 263 | chi4 -1 chi3 -1 chi8 -1 | orbits  11 | Burnside 11 | 1:1x264 2:9x0 3:8x0 4:6x0 | predicted 11 | True | h - (N+1)/24 = 0
+l 263 N 263 | chi4 -1 chi3 -1 chi8 -1 | orbits  11 | Burnside 11 | 1:1x264 2:9x0 3:8x0 4:6x0 | predicted 11 | True | h - (N+1)/24 = 0
+l 271 N 271 | chi4 -1 chi3 +1 chi8 -1 | orbits  12 | Burnside 12 | 1:1x272 2:9x0 3:8x2 4:6x0 | predicted 12 | True | h - (N+1)/24 = 2/3
+l 271 N 271 | chi4 -1 chi3 +1 chi8 -1 | orbits  12 | Burnside 12 | 1:1x272 2:9x0 3:8x2 4:6x0 | predicted 12 | True | h - (N+1)/24 = 2/3
+l 281 N 281 | chi4 +1 chi3 -1 chi8 +1 | orbits  13 | Burnside 13 | 1:1x282 2:9x2 3:8x0 4:6x2 | predicted 13 | True | h - (N+1)/24 = 5/4
+l 281 N 281 | chi4 +1 chi3 -1 chi8 +1 | orbits  13 | Burnside 13 | 1:1x282 2:9x2 3:8x0 4:6x2 | predicted 13 | True | h - (N+1)/24 = 5/4
+T3: 61 primes of Z[sqrt2] with norm <= 300; orbits = Burnside = formula at 60; failures [(2, 2)]
+
+== T4 Hecke powers over Q: tr B_p(2^k), k = 1..8, Sage against Eichler's trace formula
+p  11 dim  2 | tr B_p(2^k), k = 1..8: 1 9 15 27 71 119 255 527
+p  23 dim  3 | tr B_p(2^k), k = 1..8: 2 6 15 28 72 131 230 518
+p  37 dim  3 | tr B_p(2^k), k = 1..8: 1 7 15 31 71 111 255 543
+p  59 dim  6 | tr B_p(2^k), k = 1..8: 3 15 9 41 61 145 209 485
+p 101 dim  9 | tr B_p(2^k), k = 1..8: 3 17 9 57 61 185 265 633
+T4: 40 traces; Sage = trace formula at 40
+
+orders O containing a root of x^2 - s x + 2^k (disc s^2 - 2^(k+2)), by field d0 and conductor c, with h(O) and the number of (s, O) with that (d0, c) [s counted with sign]:
+k 1 (m = 2): Q(sqrt-4) c1:h1x2; Q(sqrt-7) c1:h1x2; Q(sqrt-8) c1:h1x1
+k 2 (m = 4): Q(sqrt-3) c1:h1x2 c2:h1x2; Q(sqrt-4) c1:h1x1 c2:h1x1; Q(sqrt-7) c1:h1x2; Q(sqrt-15) c1:h2x2
+k 3 (m = 8): Q(sqrt-4) c1:h1x2 c2:h1x2; Q(sqrt-7) c1:h1x4 c2:h1x2; Q(sqrt-8) c1:h1x1 c2:h2x1; Q(sqrt-23) c1:h3x2; Q(sqrt-31) c1:h3x2
+k 4 (m = 16): Q(sqrt-3) c1:h1x2 c2:h1x2 c4:h2x2; Q(sqrt-4) c1:h1x1 c2:h1x1 c4:h2x1; Q(sqrt-7) c1:h1x4 c2:h1x2 c3:h4x2; Q(sqrt-15) c1:h2x4 c2:h2x2; Q(sqrt-39) c1:h4x2; Q(sqrt-55) c1:h4x2
+k 5 (m = 32): Q(sqrt-4) c1:h1x2 c2:h1x2 c4:h2x2; Q(sqrt-7) c1:h1x6 c2:h1x4 c4:h2x2; Q(sqrt-8) c1:h1x1 c2:h2x1 c4:h4x1; Q(sqrt-23) c1:h3x2 c2:h3x2; Q(sqrt-31) c1:h3x2 c2:h3x2; Q(sqrt-47) c1:h5x2; Q(sqrt-79) c1:h5x2; Q(sqrt-103) c1:h5x2; Q(sqrt-119) c1:h10x2; Q(sqrt-127) c1:h5x2
+k 6 (m = 64): Q(sqrt-3) c1:h1x2 c2:h1x2 c4:h2x2 c8:h4x2; Q(sqrt-4) c1:h1x1 c2:h1x1 c4:h2x1 c8:h4x1; Q(sqrt-7) c1:h1x6 c2:h1x4 c3:h4x2 c4:h2x2 c5:h6x2 c6:h4x2; Q(sqrt-15) c1:h2x6 c2:h2x4 c3:h6x2 c4:h4x2; Q(sqrt-23) c1:h3x2 c3:h6x2; Q(sqrt-31) c1:h3x2; Q(sqrt-39) c1:h4x2 c2:h4x2; Q(sqrt-55) c1:h4x2 c2:h4x2; Q(sqrt-87) c1:h6x2; Q(sqrt-231) c1:h12x2; Q(sqrt-247) c1:h6x2; Q(sqrt-255) c1:h12x2
+k 7 (m = 128): Q(sqrt-4) c1:h1x2 c2:h1x2 c4:h2x2 c8:h4x2; Q(sqrt-7) c1:h1x8 c2:h1x6 c4:h2x4 c7:h7x2 c8:h4x2; Q(sqrt-8) c1:h1x1 c2:h2x1 c4:h4x1 c8:h8x1; Q(sqrt-23) c1:h3x2 c2:h3x2 c4:h6x2; Q(sqrt-31) c1:h3x2 c2:h3x2 c4:h6x2; Q(sqrt-47) c1:h5x2 c2:h5x2; Q(sqrt-71) c1:h7x2; Q(sqrt-79) c1:h5x2 c2:h5x2; Q(sqrt-103) c1:h5x2 c2:h5x2; Q(sqrt-119) c1:h10x2 c2:h10x2; Q(sqrt-127) c1:h5x2 c2:h5x2; Q(sqrt-151) c1:h7x2; Q(sqrt-223) c1:h7x2; Q(sqrt-287) c1:h14x2; Q(sqrt-391) c1:h14x2; Q(sqrt-431) c1:h21x2; Q(sqrt-463) c1:h7x2; Q(sqrt-487) c1:h7x2; Q(sqrt-503) c1:h21x2; Q(sqrt-511) c1:h14x2
+k 8 (m = 256): Q(sqrt-3) c1:h1x2 c2:h1x2 c4:h2x2 c8:h4x2 c16:h8x2; Q(sqrt-4) c1:h1x1 c2:h1x1 c4:h2x1 c8:h4x1 c16:h8x1; Q(sqrt-7) c1:h1x8 c2:h1x6 c3:h4x4 c4:h2x4 c5:h6x2 c6:h4x2 c8:h4x2 c10:h6x2 c12:h8x2; Q(sqrt-15) c1:h2x8 c2:h2x6 c3:h6x2 c4:h4x4 c6:h6x2 c7:h16x2 c8:h8x2; Q(sqrt-23) c1:h3x2 c2:h3x2 c3:h6x2 c6:h6x2; Q(sqrt-31) c1:h3x2 c2:h3x2; Q(sqrt-39) c1:h4x4 c2:h4x2 c4:h8x2 c5:h16x2; Q(sqrt-55) c1:h4x4 c2:h4x2 c3:h16x2 c4:h8x2; Q(sqrt-87) c1:h6x2 c2:h6x2; Q(sqrt-95) c1:h8x2 c3:h16x2; Q(sqrt-111) c1:h8x2 c3:h24x2; Q(sqrt-183) c1:h8x2; Q(sqrt-231) c1:h12x2 c2:h12x2; Q(sqrt-247) c1:h6x2 c2:h6x2; Q(sqrt-255) c1:h12x2 c2:h12x2; Q(sqrt-295) c1:h8x2; Q(sqrt-399) c1:h16x2; Q(sqrt-583) c1:h8x2; Q(sqrt-663) c1:h16x2; Q(sqrt-799) c1:h16x2; Q(sqrt-903) c1:h16x2; Q(sqrt-943) c1:h16x2; Q(sqrt-1015) c1:h16x2; Q(sqrt-1023) c1:h16x2
+
+the tower of orders of conductor 2^j in a fixed field: h(4^j d0), j = 0..8, and the ratio to h(d0)
+d0   -3 (2 is inert, u = 3): h = [1, 1, 2, 4, 8, 16, 32, 64, 128]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['1', '1', '2', '4', '8', '16', '32', '64', '128']; agree 9/9
+d0   -4 (2 ramifies, u = 2): h = [1, 1, 2, 4, 8, 16, 32, 64, 128]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['1', '1', '2', '4', '8', '16', '32', '64', '128']; agree 9/9
+d0   -7 (2 splits, u = 1): h = [1, 1, 2, 4, 8, 16, 32, 64, 128]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['1', '1', '2', '4', '8', '16', '32', '64', '128']; agree 9/9
+d0   -8 (2 ramifies, u = 1): h = [1, 2, 4, 8, 16, 32, 64, 128, 256]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['1', '2', '4', '8', '16', '32', '64', '128', '256']; agree 9/9
+d0  -15 (2 splits, u = 1): h = [2, 2, 4, 8, 16, 32, 64, 128, 256]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['2', '2', '4', '8', '16', '32', '64', '128', '256']; agree 9/9
+d0  -20 (2 ramifies, u = 1): h = [2, 4, 8, 16, 32, 64, 128, 256, 512]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['2', '4', '8', '16', '32', '64', '128', '256', '512']; agree 9/9
+d0  -23 (2 splits, u = 1): h = [3, 3, 6, 12, 24, 48, 96, 192, 384]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['3', '3', '6', '12', '24', '48', '96', '192', '384']; agree 9/9
+d0  -24 (2 ramifies, u = 1): h = [2, 4, 8, 16, 32, 64, 128, 256, 512]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['2', '4', '8', '16', '32', '64', '128', '256', '512']; agree 9/9
+d0  -31 (2 splits, u = 1): h = [3, 3, 6, 12, 24, 48, 96, 192, 384]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['3', '3', '6', '12', '24', '48', '96', '192', '384']; agree 9/9
+d0  -39 (2 splits, u = 1): h = [4, 4, 8, 16, 32, 64, 128, 256, 512]; h(d0) 2^(j-1) (2 - chi(2)) / u = ['4', '4', '8', '16', '32', '64', '128', '256', '512']; agree 9/9
+elapsed 3 s
+rc=0
