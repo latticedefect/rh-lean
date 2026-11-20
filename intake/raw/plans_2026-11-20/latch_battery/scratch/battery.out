@@ -1,0 +1,14 @@
+windows [2.0, 2.5, 3.0, 4.0, 5.0, 7.0, 11.0, 17.0]; D_zeta/1: 1.35e+04 5386 2540 1181 386.6 216.9 81.77 27.22
+p   101 dim    9 rational   1 [T2,T3] 0e+00:  W0 spread   8.509  W1 spread   2.106  W2 spread   8.397  W3 spread   9.539  W4 spread   8.330
+p   263 dim   23 rational   0 [T2,T3] 0e+00:  W0 spread   7.758  W1 spread   2.049  W2 spread   7.671  W3 spread   8.479  W4 spread     inf
+p   503 dim   43 rational   3 [T2,T3] 0e+00:  W0 spread   7.954  W1 spread   2.079  W2 spread   7.881  W3 spread   8.701  W4 spread   9.012
+p  1009 dim   84 rational   0 [T2,T3] 0e+00:  W0 spread   7.964  W1 spread   2.069  W2 spread   7.961  W3 spread   8.668  W4 spread     inf
+p  2003 dim  168 rational   0 [T2,T3] 0e+00:  W0 spread   7.999  W1 spread   2.079  W2 spread   8.001  W3 spread   8.784  W4 spread     inf
+
+per window, the largest level (D_B/D_zeta normalised to its mean over the windows):
+  W0:  0.353  0.383  0.472  0.507  0.644  1.242  1.579  2.820
+  W1:  0.887  0.794  0.853  0.805  0.835  1.075  1.100  1.651
+  W2:  0.353  0.383  0.472  0.507  0.647  1.240  1.577  2.821
+  W3:  0.366  0.349  0.455  0.512  0.761  1.188  1.304  3.066
+  W4:    nan    nan    nan    nan    nan    nan    nan    nan
+elapsed 1148 s
