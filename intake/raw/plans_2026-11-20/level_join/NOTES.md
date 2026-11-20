@@ -69,9 +69,31 @@ theorems on `[propext, Classical.choice, Quot.sound]`; 245 theorems; generator `
 | **`riemannHypothesis_of_levelRiesz`** | door: a one-sided bound `≤ C x^{½+ε}` on that right side gives `RiemannHypothesis`, through the sealed `RH.GzDoor.riemannHypothesis_of_Gz_bound` |
 
 The traces are checked on the 58 certificates; at other levels `levelSum_of_traces` takes the trace formula as its
-hypothesis. Being written: `IcosianJoin.lean` (the icosian levels, where the count is `1 + χ` over the cyclotomic fields
-`F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`, and the towers), `LevinsonEnergy.lean` (the Hecke deficit as Levinson's energy times
-`1 −` the next reflection coefficient), `LatchClose.lean` (the latch from a lower bound, the φ⁴ witness of
+hypothesis.
+
+`LevinsonEnergy.lean` (namespace `RH.LevelJoin.Levinson`; Tom: "or levinson energy didn't we have some more recent work
+here"; written by an Opus agent, compiled here in 4.5 s: no error, no warning; `LevinsonEnergy.out`: 13 printed theorems on
+`[propext, Classical.choice, Quot.sound]`; 20 theorems and lemmas). It joins the sealed reflection route
+(`RH.LevinsonReflection`: `toep`, `err`, `innov`, `refl`, `tseq`) to the sealed one-prime door (`RamanujanAt`, `zetaDeficit`).
+
+| statement | what it says |
+|---|---|
+| `err_one`, `innov_one`, `sub_two_eq_err_mul`, `abs_two_lt_of_posDef` | for any sequence `t`: `err 1 t = t 0 − (t 1)²/t 0`, `innov 1 t = t 2 − (t 1)²/t 0`, `t 0 − t 2 = err 1 t · (1 − refl 1 t)` when `err 1 t ≠ 0`; `toep 3 t` positive definite gives `|t 2| < t 0` |
+| `deficit_eq_tseq` | for a bump `v` and any `q`, `t = tseq v (log q)`: `4q·weilS v − weilS (heckeW q v) = 2q (t 0 − t 2)` (the record's Hecke step is `√q` times the translates by `± log q`: lag two at spacing `log q`) |
+| `zetaDeficit_eq_pairAt` | on windows: `zetaDeficit q y v = 2q (pairAt v 0 − pairAt v (2 log q))` |
+| **`deficit_eq_err_mul`** | the Hecke deficit at `q` is `2q · err 1 t · (1 − refl 1 t)`: Levinson's energy after one step times one minus the second reflection coefficient |
+| `deficit_pos_of_spanPos`, `refl_le_one_of_deficit` | positivity on three translates gives a positive deficit; a nonnegative deficit with `err 1 t > 0` gives `refl 1 t ≤ 1` |
+| `ThreeTranslatesNonneg q`, `ramanujanAt_of_threeTranslates`, `secondDiff_of_threeTranslates`, `threeTranslates_of_statPos` | the stationary form nonnegative on every combination of three translates at spacing `log q` of every bump gives `RamanujanAt q` and the second-difference door's input at `2 log q`; `StatPos` at every length gives it |
+| **`riemannHypothesis_of_threeTranslates`** | door: for a prime `q`, `ThreeTranslatesNonneg q` gives `RiemannHypothesis`, through `riemannHypothesis_of_ramanujanAt` |
+
+Only the combination `(1, 0, −1)` is used: the window bound at `q` is `weilS(u − u(· − 2 log q)) ≥ 0`, and the deficit is `q`
+times that. The agent's reading of the other "energy" in the record: `energy_mono` and `mathlibRH_iff_energy` are the photon
+energy `R = cᵀA⁻¹c` of the pole vector on a Gram of windows, the same kind of Schur complement as `err` but not `err`. The
+unfiled `plans_2026-11-18/levinson_reflection/scratch/PartD1.lean` (continuity of `weilS` along bumps, `weilS_tendsto`) does
+not compile as it stands: one error at its line 284, the Lipschitz constant `Λ` shadowing the von Mangoldt `Λ`.
+
+Being written: `IcosianJoin.lean` (the icosian levels, where the count is `1 + χ` over the cyclotomic fields
+`F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`, and the towers), `LatchClose.lean` (the latch from a lower bound, the φ⁴ witness of
 `thesis_rh/.../Phi4Scalar.lean` summed over the levels as that bound, ending at the coin door) and the test
 `scratch/phi4_lower.*`.
 
