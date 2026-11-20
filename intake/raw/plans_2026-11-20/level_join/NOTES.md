@@ -153,7 +153,60 @@ No real-axis hypothesis is left: `χ₋₄` and `χ₋₃` from the sealed `LFun
 one-sided comparison between `ζ`'s sum and the Brandt level count. It reaches four Dirichlet `L`-functions, not
 `EveryCharacter`.
 
-Being measured: `scratch/phi4_lower.*`.
+`Phi4Cert.lean` (namespace `RH.LevelJoin.Phi4Cert`; Tom: "can you test it in lean directly"; written by an Opus agent,
+compiled here in 59 s: no error, no warning; 14 printed theorems on `[propext, Classical.choice, Quot.sound]`; 377
+theorems, almost all per-level kernel checks; generator `scratch/phi4cert_gen.py`). The Brandt side of the φ⁴ lower form on
+the 58 certificates, exactly.
+
+| statement | what it says |
+|---|---|
+| `gold_mulVec_eq_zero`, `noGolden_of_inv` | a real eigenvector of `B` at a root of `T² + T − 1` is killed by `B² + B − 1`; if `(B² + B − 1)·N = d·1` with `d ≠ 0` there is none |
+| `noGolden_q` (51 levels) | at every certificate level except the seven below, `B₂` has no eigenvalue `φ⁻¹` or `−φ`: the golden sector is `{0}` (integer inverse certificates, largest `d = 3201605` at level 269) |
+| `goldenSectorSpan_of_cert`, `finrank_goldenSector`, `goldenSector_q` | at `q = 23, 67, 107, 167, 191, 199` the kernel of `B² + B − 1` has dimension 2 and at `251` dimension 4, with integer basis vectors (kernel vectors by `decide +kernel`, the dimension bounded above by a left-inverse certificate) |
+| `trace_symm_sq`, `qeTwo_eq` | `tr(S²) = tr(B²)` for the mass-symmetrised `S`; with `Z = a·S/√2`, `e = 3a/√2`: `Tr Z² − e² = (a²/2)(tr(B²) − 9)` |
+| `qeTwo_nonneg_q` (58), `qeTwo_13`, `qeTwo_19` | the Hecke-2 part of `QE` is `≥ 0` at every certificate level, `0` exactly at 13 and 19, positive at the other 56 |
+
+## The φ⁴ lower bound, measured (quick test, `scratch/phi4_lower.py`, `.out`, `.extra.out`, `.json`, `.md`; not a receipt)
+
+Tom: "sum the phi^4 witness over the levels", "try it phi to deal solve brandt latch as the lower bound", "we ran the born
+witness but not the phi^4", "does it change with D?", "or it cycles". Same place as last night's latch tests
+(`plans_2026-11-19/heat_step/scratch/born_deficit.*`, `born_floor_sage.*`; `plans_2026-11-20/latch_battery/`): `ζ`'s deficit
+`D_ζ = 8W(v) − W(T₂v)` on the battery's windows (its values reproduced: `13503, 5386, 2540, 1181, 386.6, 216.9, 81.77,
+27.22` at `x = 2 … 17`; zero side equal to prime side), Brandt modules at the 427 prime levels `11 … 3001`, the trace formula
+(216 of 216 `Tr B(m)B(n)` against Sage) for sums to `10⁷`; `T_m = B(m)/√m`, which makes the photon relation `hZ` hold.
+**Verdict: negative.** The φ⁴ forms are not a lower bound of `D_ζ` with any one constant, at one level or summed over the
+levels.
+
+- One level, the eight windows: `(¾QE + 2G)/D_ζ = 0, 0, 0, 0, 0.44–0.48, 0.011, 0.77–0.88, 0.045–0.055` at
+  `x = 2, 2.5, 3, 4, 5, 7, 11, 17`, the same at levels 101 to 2003. The four zeros are windows that do not reach `log 2`
+  (`c_m` takes the window's own value at `log m`). `QE` alone exceeds `D_ζ` at `x = 11` (1.03–1.17). `G = 0` at the five
+  battery levels (no golden sector); at golden levels it is nonnegative and small. Beside the Born witness of last night
+  (difference version, exact angles: `0.034, 0.35, 3.0, 11` at level 101 to `0.87, 8.8, 74, 244` at 2003 on `x = 2, 3, 5,
+  11`), the φ⁴ form does not grow with the level.
+- On spaces of `N` localized pole-free windows at level `y` (the deciding test), the least `c` with `¾QE + 2G ≤ c·D_ζ`, level
+  101: `y = 5`: `0.90, 4.3, 3.9, 11.1` at `N = 4, 8, 16, 32`; `y = 11`: `4.1, 9.1, 7.3, 27.4`; `y = 17`: `50.9, 20.1, 19.3,
+  10.9`. At scale 1 the form exceeds `D_ζ` on windows of the span, and the constant is not stable as the space grows.
+  `phi4Witness` itself goes negative on the full space (`−0.034` at 2003, `−0.447` at 101). Every difference version
+  `8F(v) − F(T₂v)` is negative on six of the eight windows.
+- Summed over the levels (Riesz weight and equal weights, `X` to `10⁷`): the normalised sum of `QE` converges to the fixed
+  mass form, ratios `0.573, 0.0141, 1.00, 0.0587` on `x = 5 … 17` (limit `0.61, 0.015, 1.06, 0.061`), still 0 for `x ≤ 4`: the
+  shape does not flatten. The mass-subtracted sum (the coins' part) is `≤ 0` on these windows.
+- Control: a planted pair `½ ± 0.4 + 11.5i` makes the zero side negative (`−33.5` on the battery window `x = 17`, `−98.8` on
+  its worst window) while the candidates stay `≥ 0`: the bound is violated there, so the test can fail. The candidates are
+  built from the Brandt data and the window's values at `log m`; they never see `ζ`'s zeros.
+- The rung `D` (`D_ζ^{(D)} = rungTemp(D)²·W − W∘T₂ = D_ζ + (rungTemp(D)² − 8)·W`): `W > 0` on every tested space, so the
+  constant falls steadily as `D` goes from 2 to 8, equals its value at `4 − D`, and never repeats: it changes with `D`, it
+  does not cycle in `D`. Only the smallest space (`y = 5`, `N = 4`) reaches `c ≤ 1` for `D ≤ 4`; nothing is stable in `N` at
+  `D = 3` or `D = 4`. At `D = 3` planted pairs inside the strip (`δ = 0.1, 0.2, 0.24`) and outside it (`0.26, 0.3, 0.4`) both
+  make `D^{(3)}` negative: nothing changes at `δ = ¼`.
+- Cycling: along the window level `y` the constant is jagged and rising (`0.04` at `y = 4.2`, `153` at `y = 40`) with no
+  period near `log 2`, `2 log 2` or `log 3`; the battery's alternation is the bump's value at `log 2`. Along the height it
+  does cycle: for windows moved to centre frequency `τ₀`, the ratio peaks at `τ₀ ≈ 18, 23, 28, 32, 36`, period
+  `π/log 2 ≈ 4.53`, where `sin²(τ log 2)` in `D_ζ` vanishes: the cycle is the deficit's, not the witness's.
+
+So `LatchClose`'s open input `hlow` is not met by `phi4Lower` at scale 1 on this evidence; the door stands as wiring.
+
+Being written: `FirstRung.lean` (`ζ`'s deficit at 2 on every pole-free window below level 5, where the φ⁴ form vanishes).
 
 ## Quick tests (`scratch/`, not receipts)
 
