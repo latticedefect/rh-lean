@@ -30161,3 +30161,7 @@ transfers:
     node: whole:Vendor.Whole.Nov20.StepanovM5
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov20.StepanovM5 by lake build Vendor.Whole.Nov20.StepanovM5, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-20/gz_door/GzDoor.lean@af0d118fb (whole file)"
+    node: whole:Vendor.Whole.Nov20.GzDoor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov20.GzDoor by lake build Vendor.Whole.Nov20.GzDoor, hashed in statements.lock; no statement file per theorem"
