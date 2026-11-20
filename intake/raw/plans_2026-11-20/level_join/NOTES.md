@@ -237,7 +237,25 @@ over `ℚ` count: there only the third windings are left, a positive term of siz
 units), which the oscillation overtakes at larger `x`. `Gz` itself changes sign 24 times on the range; the prime-letter sums
 do not change sign at all.
 
-Being written: `FirstRung.lean` (`ζ`'s deficit at 2 on every pole-free window below level 5, where the φ⁴ form vanishes).
+`FirstRung.lean` (namespace `RH.LatchClose.FirstRung`; Tom chose it as the Lean test; written by an Opus agent; built here
+with `sh intake/raw/plans_2026-11-20/level_join/scratch/firstrung_build.sh` from the repository root, 19 s, which compiles
+`LatchClose.lean` to `.lake/level_join_scratch/` and imports it; no error, no warning; `FirstRung.out`: eight printed theorems
+on `[propext, Classical.choice, Quot.sound]`; 28 theorems and lemmas). The first rung of the one-prime bound at `q = 2`,
+with no hypothesis.
+
+| statement | what it says |
+|---|---|
+| `eq_zero_of_le_four`, `zetaDeficit_two_eq_zero_of_le_four` | for `y ≤ 4` the side conditions at `q = 2` (`v` and `T₂v` windows of level `y`) force `v = 0`, so the deficit is 0 |
+| `zetaDeficit_two_eq` | for `4 < y < 5`: `zetaDeficit 2 y v = (8/π) ∫₀^∞ v̂(τ)² sin²(τ log 2) k(τ) dτ + 2 log 2 · ∫v²` (the pole terms vanish, `v` meets no prime power, `T₂v` meets only 4) |
+| **`zetaDeficit_two_ge`** | for `4 < y < 5`: `½ ∫v² ≤ zetaDeficit 2 y v` (the prime power 4 pays `2 log 2 ∫v²`, the archimedean term costs at most `0.741 ∫v²` since the half-width is at most `1/8`) |
+| `zetaDeficit_two_nonneg_of_lt_five`, **`ramanujanAt_two_of_lt_five`** | `RamanujanAt 2` restricted to levels below 5: `W(T₂v) ≤ 8 W(v)` for every pole-free window of level `1 < y < 5` whose Hecke image is a window of that level |
+| `cCoef_eq_zero_first_rung`, `Zmat_eq_zero_first_rung`, `phi4Lower_eq_zero_first_rung`, `phi4Lower_le_zetaDeficit_first_rung` | there the φ⁴ form is identically 0 (the window does not reach `log 2`; this part holds for `y < 16`), so `LatchClose`'s inequality `hlow` holds below level 5 |
+
+Sealed kernel bounds used: `archKernel_ge_zero_val` (`k > −5.39`), `kappaq_le` (at 5 and 13/2), `archKernel_mono`,
+`integrableOn_sq_arch`, `poleMoment_heckeW`, `cosTransform_heckeW`. Sanity check `scratch/firstrung_check.gp`, `.out`: on
+pole-free polynomial windows at `y = 4.19 … 4.79` the deficit is `14.8, 12.0, 10.5, 9.5` times `∫v²`, far above the proved
+`½`. What stops the rung at 5: at `y ≥ 5` the prime 5 enters `T₂v`'s comb through an autocorrelation at lag `log(5/4)`, whose
+sign is not fixed; the proof also uses `3y < 16`.
 
 ## Quick tests (`scratch/`, not receipts)
 
