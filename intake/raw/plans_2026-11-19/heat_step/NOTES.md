@@ -218,3 +218,18 @@ power up to `3·10⁷`, so `S ≤ 14.88` (`x` up to about `3·10⁶`); `Q(0) = w
 * Reading (by hand): under RH `Q(S) = Σ_γ m_γ |p̂(γ)|² cos(γS)` up to the trivial-zero term, an almost periodic function, so
   its sup over all `S` is `Q(0)` (approached only over very long ranges) and the band maxima above do not mean a uniform
   margin. What the data show is no growth in `S` up to `3·10⁶`: an off-line zero would show as `e^{(β − ½)S}` growth.
+
+## Quick test: the Born witness's difference version (not a receipt)
+
+Tom, 2026-11-19: "born neg for what? diff did you try it". `2026-11-12_born_exact` (negative) tested the Born witness
+`B = 2Σ ĝ(θᵢ/log 2)²` over the cusp Satake angles against `W`: it grows with the Brandt dimension. `scratch/born_deficit.py`
+(`.out`, `.json`; imports `compute/sage/born_exact/born_exact.py` unchanged; same windows `x = 2, 3, 5, 11` and levels
+`p = 101 … 3001`) tests the deficit at `q = 2`, the input of the one-prime door and the latch: `ζ`'s
+`D_ζ = 8W(g) − W(T₂g)` against `D_exact = 2Σ_cusp (8 − tᵢ²) ĝ(θᵢ/log 2)²` and `D_per` (every lift `(±θᵢ + 2πk)/log 2`). As
+measured:
+* `D_ζ` = `1.350·10⁴`, `2.540·10³`, `386.6`, `81.77` at `x = 2, 3, 5, 11` (positive; `D_ζ/W` = 4.63, 4.47, 3.54, 4.14).
+* `D_B/D_ζ` grows linearly with the dimension (`D_exact/D_ζ/dim` at `x = 2`: 0.0052 from `p = 263` to 3001).
+* The shape is frozen: the spread `max/min` of `D_B/D_ζ` over the four windows is 279 (exact angles) and 4.5 (all lifts) at every
+  level from `p = 263` to 3001. One scale per level (what the pencil latch allows) would need the spread to fall to 1.
+* Reading: normalized by the dimension the Brandt deficit tends to the Plancherel average of `(8 − t²)ĝ²`, a fixed functional
+  of the window with no zeros in it, as the Born witness itself does. The difference version fails like the witness.

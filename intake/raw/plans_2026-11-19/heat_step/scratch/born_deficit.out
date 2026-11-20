@@ -1,0 +1,16 @@
+window x = 2: D_zeta = 1.350327e+04  (W = 2.913646e+03, D_zeta/W = 4.6345)
+window x = 3: D_zeta = 2.540201e+03  (W = 5.683302e+02, D_zeta/W = 4.4696)
+window x = 5: D_zeta = 3.866013e+02  (W = 1.092165e+02, D_zeta/W = 3.5398)
+window x = 11: D_zeta = 8.177497e+01  (W = 1.976514e+01, D_zeta/W = 4.1373)
+
+ratios R = D_B(p)/D_zeta at each window, and their spread max/min over the four windows (1 = one scale fits all):
+p   101 dim    9: exact   0.03432    0.3518     3.028     11.25  spread 327.852 | per      7.52     9.932     12.76     30.64  spread   4.075 | exact/dim at x=2 0.003813
+p   167 dim   15: exact   0.07328    0.7469     6.275     20.51  spread 279.848 | per     14.05      18.8     26.01     63.94  spread   4.551 | exact/dim at x=2 0.004885
+p   263 dim   23: exact    0.1219     1.239     10.35      33.4  spread 273.945 | per     22.36     30.12     41.21     105.2  spread   4.704 | exact/dim at x=2 0.005301
+p   389 dim   33: exact    0.1718     1.746     14.57     46.65  spread 271.500 | per     31.66     42.61     58.48     146.1  spread   4.614 | exact/dim at x=2 0.005207
+p   503 dim   43: exact    0.2174     2.216     18.64     61.68  spread 283.761 | per     41.75     55.92     76.04     188.8  spread   4.523 | exact/dim at x=2 0.005055
+p   701 dim   59: exact    0.3026     3.076     25.74     84.51  spread 279.282 | per     57.39     76.93     104.8     258.5  spread   4.505 | exact/dim at x=2 0.005129
+p  1009 dim   84: exact    0.4425     4.499     37.64       123  spread 278.050 | per     83.31     111.8       152       377  spread   4.525 | exact/dim at x=2 0.005268
+p  1511 dim  127: exact    0.6522     6.629     55.44     182.1  spread 279.156 | per     124.1     166.2     227.1       557  spread   4.489 | exact/dim at x=2 0.005136
+p  2003 dim  168: exact    0.8702     8.841     73.93     243.5  spread 279.780 | per     165.8     222.1     303.1     742.8  spread   4.479 | exact/dim at x=2 0.00518
+p  3001 dim  250: exact     1.302     13.22     110.5     363.1  spread 278.970 | per     247.2     331.2     452.1      1110  spread   4.491 | exact/dim at x=2 0.005206
