@@ -76,3 +76,59 @@ the prime letters only (first windings), and a coin's second winding is always h
 (`V_d(x) − a_d x = 2√x + √x Σ_γ x^{iγ}/(¼ + γ²)` when the coin's zeros are on the line; the band is the zeros' sum). This is
 what the Riemann hypothesis for the coins `χ_d` predicts, seen to `10⁷`; it is a measurement of those coins' prime sums, not
 a proof of the bound, and it says nothing beyond `10⁷`.
+
+## The latch summed over the levels, on windows (`scratch/level_sum_windows.py`, `.out`; quick test, not a receipt)
+
+Question: summed over the levels with the window's own weights, does the Brandt side carry the prime-sum part of ζ's deficit
+that one level misses? Windows: `battery.py`'s eight, `x = 2 … 17`, `g = h/4 − h″`, all pole-free (`|M₀(g)|`, `|M₀(T₂g)|` at most
+`2·10⁻¹³ ‖g‖₁`); `q = 2`; 853 s.
+
+**Split.** `A_{T_q g}(t) = q(2A(t) + A(t + 2l) + A(t − 2l))`, `l = log q`, so `D_ζ = Arch − Prime`, `Arch = 4q(1/π)∫ĝ² sin²(τl) k`,
+`Prime = Σ_n Λ(n) n^{−1/2} K_g(log n)`, `K_g(t) = 2q(2A(t) − A(t + 2l) − A(t − 2l))` (minus the second difference along `2l`).
+Against `D = 8W(g) − W(T₂g)` with `T₂g` on its own nodes: relative difference `5·10⁻¹⁵ … 2·10⁻¹³` (spectral `A`), `≤ 2·10⁻¹²`
+(`A` in space); `D` matches `battery.json`. The windows reach the letters `n < 4x`, so the levels are the primes `3 … 67` only.
+
+**Across the levels.** With `w_p = (log p/√p) K_g(log p)`, `p ∤ 2m`: `Σ_p w_p Tr B_p(m) = Σ_d c_m(d)·½Σ_p w_p(1 − χ_d(p))` at every
+window for `m = 2` (coins `−4, −7, −8`; `1, 2, 1`) and `m = 3` (`−3, −8, −11, −12`; `1, 2, 2, 1`), difference `≤ 1.1·10⁻¹³`,
+Brandt and formula traces identical; hence exactly `P₁ = E_m + (2/N_m)·LT_m + (1/N_m)·TC_m = E_m − (2LC_m + TC_m)/λ(m)`
+(`P₁` the prime letters, `E_m` the letters dividing `2m`, `LT`/`LC` the level sums of the traces / cusp traces, `TC` the coins'
+twisted combs, `N_m = 2σ₁ − λ`): both forms equal `P₁` to every printed digit.
+
+| `x` | `D_ζ` | `Arch` | `P₁` | `P₂` (powers) | `LC₂` | `TC₂` | `LC₃` | `TC₃` |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 13503.3 | 11656.7 | 825.5 (+0.06) | −2672.1 (−0.20) | 0 | −1651.0 (−0.12) | 0 | −1290.3 (−0.10) |
+| 2.5 | 5385.7 | 4118.0 | 205.6 (+0.04) | −1473.3 (−0.27) | 0 | −1106.9 (−0.21) | 0 | −890.4 (−0.17) |
+| 3 | 2540.2 | 2043.8 | −39.0 (−0.02) | −457.4 (−0.18) | 406.8 (+0.16) | −975.8 (−0.38) | 203.4 (+0.08) | −402.4 (−0.16) |
+| 4 | 1181.3 | 841.0 | −47.2 (−0.04) | −293.1 (−0.25) | −306.0 (−0.26) | 660.0 (+0.56) | −153.0 (−0.13) | 132.2 (+0.11) |
+| 5 | 386.6 | 246.3 | −45.0 (−0.12) | −95.3 (−0.25) | 33.0 (+0.09) | 0.5 (+0.00) | −56.6 (−0.15) | −29.5 (−0.08) |
+| 7 | 216.9 | 144.6 | 82.0 (+0.38) | −154.3 (−0.71) | −4.2 (−0.02) | −170.3 (−0.79) | −63.0 (−0.29) | −79.5 (−0.37) |
+| 11 | 81.8 | 19.0 | −61.0 (−0.75) | −1.8 (−0.02) | −53.3 (−0.65) | 153.7 (+1.88) | 24.2 (+0.30) | −5.1 (−0.06) |
+| 17 | 27.2 | −7.4 | 33.3 (+1.22) | −67.9 (−2.49) | −100.7 (−3.70) | 153.1 (+5.62) | −55.3 (−2.03) | −1.8 (−0.07) |
+
+(brackets: the term over `D_ζ`; `P₁`, `P₂` are the values inside `Prime`, so they enter `D` with a minus sign; `LC = 0` at
+`x ≤ 2.5`: the levels `3, 5, 7` have no cusp form.) Signs over the windows: `Arch` `+++++++−` (negative at `x = 17`), `P₁`
+`++−−−+−+`, `P₂` all `−`, `LC₂` `−0+−+−−−`, `TC₂` `−−−++−++`, `LC₃` `00+−−−+−`, `TC₃` `−−−+−−−−`. No term has a fixed sign but
+`P₂`; at the widest windows the cusp level sums and the twisted combs are each several times `D_ζ` and cancel.
+
+**The latch.** `W1` at `p = 2003` recomputed with `battery.py`'s own `task` (matches `battery.json` to `2·10⁻¹³`).
+
+| | 7 windows `x ≤ 11` | 8 windows `x ≤ 17` |
+|---|---|---|
+| before, `W1/D` | **1.385** (reproduces 1.39) | 2.079 |
+| `W1` against `Arch` alone (`s` by least squares, `s = 0.0215`) | 4.61 (`sW1/Arch` 1.00 … 4.60) | — (`Arch < 0` at 17, `W1 > 0`) |
+| after: `(sW1 − P₁ − P₂)/D`, `s` fitted to `Arch` | 1.84 | 2.88 |
+| after: the same, `s` minimising the spread | 1.385 at `s → ∞` (the before value) | 2.079 at `s → ∞` |
+| after with the prime letters only, `(sW1 − P₁)/D`, best `s` | 1.385 at `s → ∞` | 1.670 (`s = 0.079`) |
+
+Controls: (a) random ±1 in place of `χ_d(p)`: the identity fails at every window (for example `m = 2`, `x = 2`: 1459.0 against
+2476.5); (b) Eichler's formula against `BrandtModule(p).hecke_matrix(m).trace()`, `p = 3 … 67`, `m = 2 … 12` non-square, `p ∤ m`:
+155 of 155; (c) the split as above, and `(Arch − P₁ − P₂)/D = 1` to `2·10⁻¹²`.
+
+Reading. The across-levels identity is exact, and it is a rewriting: the level-summed traces plus the coins' twisted combs are the
+prime letters' sum itself, so adding "the level-summed prime part" to the Brandt side is adding `Prime` by hand, and the
+remaining question is only whether one level's `W1` matches `Arch`. It does not: `sW1/Arch` drifts from 1.00 to 4.60 over
+`x = 2 … 11` and `Arch` changes sign at `x = 17` while `W1` cannot, so with the exact prime part added the spread gets worse
+(1.385 → 1.84, 2.08 → 2.88), and no scale improves on leaving it out, except the 1.67 at 8 windows from subtracting the prime
+letters without the powers, which is not the deficit and fits one scale to the one outlying window. On these windows the levels
+reached are only `3 … 67`; the level sum adds no information the prime sum did not already hold, and the single level's miss is
+in its smooth part as much as in the prime part.
