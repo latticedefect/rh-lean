@@ -1,0 +1,84 @@
+m = 2: coins [(-4, 1.0), (-7, 2.0), (-8, 1.0)], sigma_1 = 3, lambda = 2, 2 sigma_1 - lambda = 4; excluded letters [2]
+   control x = 800: sum over levels of traces = 7563.1436
+   x =       800   F_m =         -2264.01   fluct =     -103.25   fluct/sqrt(x) =   -3.650
+   x =      1000   F_m =         -3030.83   fluct =     -117.14   fluct/sqrt(x) =   -3.704
+   x =      1778   F_m =         -6323.40   fluct =     -154.70   fluct/sqrt(x) =   -3.669
+   x =      3162   F_m =        -12944.43   fluct =     -202.50   fluct/sqrt(x) =   -3.601
+   x =      5623   F_m =        -26121.18   fluct =     -291.13   fluct/sqrt(x) =   -3.882
+   x =     10000   F_m =        -51992.35   fluct =     -381.69   fluct/sqrt(x) =   -3.817
+   x =     17783   F_m =       -102411.10   fluct =     -503.51   fluct/sqrt(x) =   -3.776
+   x =     31623   F_m =       -199962.54   fluct =     -684.93   fluct/sqrt(x) =   -3.852
+   x =     56234   F_m =       -387476.67   fluct =     -929.14   fluct/sqrt(x) =   -3.918
+   x =    100000   F_m =       -745922.11   fluct =    -1204.09   fluct/sqrt(x) =   -3.808
+   x =    177828   F_m =      -1428002.23   fluct =    -1647.25   fluct/sqrt(x) =   -3.906
+   x =    316228   F_m =      -2720358.56   fluct =    -2301.99   fluct/sqrt(x) =   -4.094
+   x =    562341   F_m =      -5159398.85   fluct =    -2775.01   fluct/sqrt(x) =   -3.701
+   x =   1000000   F_m =      -9748927.03   fluct =    -4092.91   fluct/sqrt(x) =   -4.093
+   x =   1778279   F_m =     -18356986.75   fluct =    -5303.58   fluct/sqrt(x) =   -3.977
+   x =   3162278   F_m =     -34460216.41   fluct =    -6736.12   fluct/sqrt(x) =   -3.788
+   x =   5623413   F_m =     -64513118.74   fluct =    -9753.01   fluct/sqrt(x) =   -4.113
+   x =  10000000   F_m =    -120471329.87   fluct =   -12182.38   fluct/sqrt(x) =   -3.852
+   fluct/sqrt(x) over x >= 10^4: min -4.113, max -3.701, mean -3.900; -(2 sigma_1 - lambda) = -4
+m = 3: coins [(-3, 1.0), (-8, 2.0), (-11, 2.0), (-12, 1.0)], sigma_1 = 4, lambda = 2, 2 sigma_1 - lambda = 6; excluded letters [2, 3]
+   control x = 800: sum over levels of traces = 9975.1326
+   x =       800   F_m =         -1960.28   fluct =     -147.29   fluct/sqrt(x) =   -5.208
+   x =      1000   F_m =         -2650.79   fluct =     -172.09   fluct/sqrt(x) =   -5.442
+   x =      1778   F_m =         -5637.37   fluct =     -242.95   fluct/sqrt(x) =   -5.762
+   x =      3162   F_m =        -11671.93   fluct =     -307.82   fluct/sqrt(x) =   -5.474
+   x =      5623   F_m =        -23795.16   fluct =     -416.15   fluct/sqrt(x) =   -5.550
+   x =     10000   F_m =        -47813.74   fluct =     -562.90   fluct/sqrt(x) =   -5.629
+   x =     17783   F_m =        -94908.68   fluct =     -755.02   fluct/sqrt(x) =   -5.662
+   x =     31623   F_m =       -186583.83   fluct =    -1095.67   fluct/sqrt(x) =   -6.161
+   x =     56234   F_m =       -363388.00   fluct =    -1362.60   fluct/sqrt(x) =   -5.746
+   x =    100000   F_m =       -702772.97   fluct =    -1663.11   fluct/sqrt(x) =   -5.259
+   x =    177828   F_m =      -1351345.83   fluct =    -2539.22   fluct/sqrt(x) =   -6.021
+   x =    316228   F_m =      -2583690.40   fluct =    -3537.42   fluct/sqrt(x) =   -6.291
+   x =    562341   F_m =      -4915791.99   fluct =    -4399.79   fluct/sqrt(x) =   -5.867
+   x =   1000000   F_m =      -9314512.55   fluct =    -5769.92   fluct/sqrt(x) =   -5.770
+   x =   1778279   F_m =     -17584013.33   fluct =    -7823.35   fluct/sqrt(x) =   -5.867
+   x =   3162278   F_m =     -33085160.89   fluct =   -10725.48   fluct/sqrt(x) =   -6.031
+   x =   5623413   F_m =     -62065913.77   fluct =   -14875.66   fluct/sqrt(x) =   -6.273
+   x =  10000000   F_m =    -116116594.32   fluct =   -18371.60   fluct/sqrt(x) =   -5.810
+   fluct/sqrt(x) over x >= 10^4: min -6.291, max -5.259, mean -5.876; -(2 sigma_1 - lambda) = -6
+m = 5: coins [(-4, 2.0), (-11, 2.0), (-16, 2.0), (-19, 2.0), (-20, 2.0)], sigma_1 = 6, lambda = 2, 2 sigma_1 - lambda = 10; excluded letters [2, 5]
+   control x = 800: sum over levels of traces = 16817.7505
+   x =       800   F_m =         -1301.15   fluct =     -221.81   fluct/sqrt(x) =   -7.842
+   x =      1000   F_m =         -1825.54   fluct =     -264.03   fluct/sqrt(x) =   -8.349
+   x =      1778   F_m =         -4174.38   fluct =     -411.11   fluct/sqrt(x) =   -9.750
+   x =      3162   F_m =         -9061.86   fluct =     -599.00   fluct/sqrt(x) =  -10.652
+   x =      5623   F_m =        -18954.25   fluct =     -734.96   fluct/sqrt(x) =   -9.801
+   x =     10000   F_m =        -39020.69   fluct =     -946.33   fluct/sqrt(x) =   -9.463
+   x =     17783   F_m =        -79029.63   fluct =    -1194.91   fluct/sqrt(x) =   -8.961
+   x =     31623   F_m =       -158171.72   fluct =    -1703.46   fluct/sqrt(x) =   -9.579
+   x =     56234   F_m =       -312606.36   fluct =    -2186.35   fluct/sqrt(x) =   -9.220
+   x =    100000   F_m =       -612346.83   fluct =    -3006.39   fluct/sqrt(x) =   -9.507
+   x =    177828   F_m =      -1189890.07   fluct =    -4275.58   fluct/sqrt(x) =  -10.139
+   x =    316228   F_m =      -2296114.51   fluct =    -6163.21   fluct/sqrt(x) =  -10.960
+   x =    562341   F_m =      -4403118.06   fluct =    -7785.26   fluct/sqrt(x) =  -10.382
+   x =   1000000   F_m =      -8400347.40   fluct =    -9303.51   fluct/sqrt(x) =   -9.304
+   x =   1778279   F_m =     -15955678.29   fluct =   -11413.11   fluct/sqrt(x) =   -8.559
+   x =   3162278   F_m =     -30189131.20   fluct =   -16715.44   fluct/sqrt(x) =   -9.400
+   x =   5623413   F_m =     -56914583.41   fluct =   -24146.68   fluct/sqrt(x) =  -10.183
+   x =  10000000   F_m =    -106955145.87   fluct =   -33915.14   fluct/sqrt(x) =  -10.725
+   fluct/sqrt(x) over x >= 10^4: min -10.960, max -8.559, mean -9.722; -(2 sigma_1 - lambda) = -10
+m = 6: coins [(-8, 2.0), (-15, 4.0), (-20, 4.0), (-23, 6.0), (-24, 2.0)], sigma_1 = 12, lambda = 6, 2 sigma_1 - lambda = 18; excluded letters [2, 3]
+   control x = 800: sum over levels of traces = 30731.8181
+   x =       800   F_m =         -5074.41   fluct =     -473.91   fluct/sqrt(x) =  -16.755
+   x =      1000   F_m =         -6907.81   fluct =     -519.79   fluct/sqrt(x) =  -16.437
+   x =      1778   F_m =        -14991.49   fluct =     -671.69   fluct/sqrt(x) =  -15.929
+   x =      3162   F_m =        -31710.03   fluct =     -931.71   fluct/sqrt(x) =  -16.569
+   x =      5623   F_m =        -65576.96   fluct =    -1333.27   fluct/sqrt(x) =  -17.780
+   x =     10000   F_m =       -133002.50   fluct =    -1730.74   fluct/sqrt(x) =  -17.307
+   x =     17783   F_m =       -265965.57   fluct =    -2142.50   fluct/sqrt(x) =  -16.066
+   x =     31623   F_m =       -526678.30   fluct =    -3357.06   fluct/sqrt(x) =  -18.878
+   x =     56234   F_m =      -1031401.29   fluct =    -4262.46   fluct/sqrt(x) =  -17.975
+   x =    100000   F_m =      -2003598.88   fluct =    -5076.64   fluct/sqrt(x) =  -16.054
+   x =    177828   F_m =      -3867433.16   fluct =    -7390.15   fluct/sqrt(x) =  -17.525
+   x =    316228   F_m =      -7419077.79   fluct =   -10049.01   fluct/sqrt(x) =  -17.870
+   x =    562341   F_m =     -14159028.92   fluct =   -14226.99   fluct/sqrt(x) =  -18.972
+   x =   1000000   F_m =     -26895489.93   fluct =   -17335.48   fluct/sqrt(x) =  -17.335
+   x =   1778279   F_m =     -50886886.43   fluct =   -22083.48   fluct/sqrt(x) =  -16.560
+   x =   3162278   F_m =     -95940747.12   fluct =   -31740.50   fluct/sqrt(x) =  -17.849
+   x =   5623413   F_m =    -180302583.99   fluct =   -43219.51   fluct/sqrt(x) =  -18.226
+   x =  10000000   F_m =    -337874554.42   fluct =   -60620.71   fluct/sqrt(x) =  -19.170
+   fluct/sqrt(x) over x >= 10^4: min -19.170, max -16.054, mean -17.676; -(2 sigma_1 - lambda) = -18

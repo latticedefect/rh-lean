@@ -54,3 +54,25 @@ checked at `m = 2, 3, 5, 6`, `x = 200, 800` to every printed digit (for example 
   is of the strength of the Riemann hypothesis for the coins `χ_d`; it is the latch's open input said across the levels.
 * Not in Lean: the trace formula itself (the record's `RH.BrandtTower` is abstract; its `T` is not tied to class numbers).
 * Not read: whether new-physics' H-283 (Gross's trace formula with Serre's equidistribution) sums over the levels anywhere.
+
+## The fluctuation against `√x` (`scratch/fluct.py`, `scratch/fluct.out`; quick test)
+
+Tom: "measure the fluctuation against √x". `F_m(x) = Σ_{p ≤ x, p ∤ 2m} log p (x/p − 1) · cuspTr_p(m)`, levels to `10⁷`. The traces
+at those levels are computed from the coins through the trace formula above (exact against Sage's Brandt modules at six
+levels; control: the level sums at `x = 800` reproduce `trace_coins.out`, `7563.1436`, `9975.1326`, `16817.7505`,
+`30731.8181`), not from Brandt modules at each level. `fluct = F_m + (λ(m)/2) S¹ − (linear term)`, the linear term from
+`L′/L(1, χ_d)` (PARI) and the prime powers, with no fit.
+
+| `m` | coins `d` (multiplicity) | `fluct/√x` over `10⁴ ≤ x ≤ 10⁷` (13 points): min, max, mean | `−(2σ₁(m) − λ(m))` |
+|---|---|---|---|
+| 2 | −4 (1), −7 (2), −8 (1) | −4.113, −3.701, −3.900 | −4 |
+| 3 | −3 (1), −8 (2), −11 (2), −12 (1) | −6.291, −5.259, −5.876 | −6 |
+| 5 | −4 (2), −11 (2), −16 (2), −19 (2), −20 (2) | −10.960, −8.559, −9.722 | −10 |
+| 6 | −8 (2), −15 (4), −20 (4), −23 (6), −24 (2) | −19.170, −16.054, −17.676 | −18 |
+
+So on this range the fluctuation is of size `√x` and no more: `fluct/√x` stays in a band of about ±10 % round a constant, and
+the constant is `−(2σ₁(m) − λ(m))`, minus the sum of the coins' multiplicities. That constant is the squares: the sum runs over
+the prime letters only (first windings), and a coin's second winding is always heads, which leaves `2√x` per coin
+(`V_d(x) − a_d x = 2√x + √x Σ_γ x^{iγ}/(¼ + γ²)` when the coin's zeros are on the line; the band is the zeros' sum). This is
+what the Riemann hypothesis for the coins `χ_d` predicts, seen to `10⁷`; it is a measurement of those coins' prime sums, not
+a proof of the bound, and it says nothing beyond `10⁷`.
