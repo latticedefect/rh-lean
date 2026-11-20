@@ -195,7 +195,11 @@ pairing `Q(S)` (of a short symmetric pole-free piece with its translate by `S`) 
   an on-line zero keeps it bounded. By the far-pairing formula `Q(S)` is a localized `x^{−1/2}(ψ(x) − x)` near `x = e^S`, so
   the input is a one-sided bound on second differences of that prime count along the multiplicative step `e^h`.
 
-## Quick test: the second-difference input on primes (not a receipt)
+## Quick test: the second-difference input on primes (repeated as receipt `2026-11-19_secondDiff_primes`)
+
+Repeated under the receipt (run a equal to this test at every printed digit; runs to `10⁸` and a second piece `a = 1/16`; a planted
+off-line control): verdict inconclusive by its registered rule (every ratio at most 0.29, no band growth; the control grew
+the step-`2 log 2` maximum 1.58 times, below the registered factor 2). The numbers below are the quick test's.
 
 Tom, 2026-11-19: "Measure on primes". `scratch/secondDiff_primes.py` (`.out` beside it): one piece,
 `φ(w) = exp(1 − (a/2)²/(w(a − w)))` on `[0, a]`, `a = 1/8`, `p = φ″ − φ/4` (pole moments of `p` at `1.7·10⁻¹¹`,
