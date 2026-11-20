@@ -1,0 +1,10 @@
+sum 1/|rho|^2 = 0.046191
+X = m + 0.0: max |E - log 2pi|/sqrt X = 0.02268 (X >= 10^4: 0.02268), min -0.02268, max +0.01837
+X = m + 0.5: max |E - log 2pi|/sqrt X = 0.02268 (X >= 10^4: 0.02268), min -0.02268, max +0.01837
+X = m + 0.999: max |E - log 2pi|/sqrt X = 0.02268 (X >= 10^4: 0.02268), min -0.02268, max +0.01837
+E(1e+03) = +1.5309,  (E - log 2pi)/sqrt X = -0.00971
+E(1e+04) = +1.7493,  (E - log 2pi)/sqrt X = -0.00089
+E(1e+05) = +3.6715,  (E - log 2pi)/sqrt X = +0.00580
+E(1e+06) = +11.0404,  (E - log 2pi)/sqrt X = +0.00920
+E(1e+07) = +35.2709,  (E - log 2pi)/sqrt X = +0.01063
+control, constant 1 not 1+gamma: (E - log 2pi)/sqrt X at 1e7 = -1825.31
