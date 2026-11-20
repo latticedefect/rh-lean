@@ -289,6 +289,8 @@ upper triangle of the rounded normalised block `Ã` and the row of the rounded f
 over modules so that they compile in parallel; `CertData` joins them.
 -/
 
+set_option maxHeartbeats 0
+
 namespace RH.LevelFour.KernelBlock.CertData
 
 open RH.LevelFour.KernelBlock
@@ -316,6 +318,8 @@ constants `(2n)!` and a common multiple of the `2j + 2n + 1`, `j < {J}`; the rou
 bounds. Also the exact moments `mu` and the bound `sup` the tables were computed from, which the moment check and the global
 check read. Every check it feeds is mirrored in the generator and passes there.
 -/
+
+set_option maxHeartbeats 0
 
 namespace RH.LevelFour.KernelBlock.CertData
 

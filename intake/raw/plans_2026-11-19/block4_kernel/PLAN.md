@@ -30,8 +30,9 @@ level-3 kernel certificate (`plans_2026-11-08/level_three/kernel_block/`, `pfLev
   `Poly` (pieces in `τ/130`), `MinorantData` (written by `write_minorant4_lean.py` from `minorant4.json`: 302 global coefficients,
   11 pieces of 30, the teeth's constants on `2⁻⁹⁶`), `Minorant` (**`ell_le : ∀ τ ∈ (0, 130], ell τ ≤ collapsedMultiplier 4 τ −
   farFloor 4 130`**, standard axioms; the 11 `headCheck`s and the 302-coefficient `globCheck` by `decide +kernel`, the whole module
-  45 s). Next: `Moments`, `Cert`/`CertData`/`CertTest`/`CertReal` (level 3: `CertTest` 244 s, `CertData` 81 s at 70).
-- **D. Glue:** `Block4` from the certificate; `widen_core_three_of_block` then gives `widen_core` at `n = 3` with no hypothesis.
+  45 s). `Moments`, `Cert`, the tables (`certificate4.py`: `CertData`, `CertRows0` … `14`), the kernel checks (`CertTestG`, `CertTest{A,Y,E,D}0` … `14`, one declaration per row, `CertMinorant`), `CertTest`, `CertReal`: **done** (`NOTES.md`).
+- **D. Glue:** **done.** `Block4Kernel.block4_kernel : Block4` and `widen_core_three` (`widen_core_three_of_block block4_kernel`),
+  standard axioms. Not sealed.
 
 ## Not done by this folder
 `widen_core_ge_three` at `n ≥ 4`: the block grows like `e^{4√x}` (`band_level_four/NOTES.md`); one certificate per level, never the
