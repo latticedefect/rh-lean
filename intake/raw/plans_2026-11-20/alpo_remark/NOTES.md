@@ -6,7 +6,8 @@ Iwasawa towers".
 ## The source
 
 Four pages, an announcement: a proof of RH and GRH found with Claude and formalized in Lean, the Lean at
-`https://alpo.ge/lean.tar.gz.part01` … `part14` (about 239 MB; not downloaded, not read). The mathematics in the PDF is a
+`https://alpo.ge/lean.tar.gz.part01` … `part14` (about 239 MB; not read in this folder: its static audit and its top
+layers are `plans_2026-11-20/alpo_links/`, and its closing step is wired by the sealed `AlpoClose`). The mathematics in the PDF is a
 20-item timeline and footnote 3; nothing in it is precise enough to compile. What follows compares shapes: each item against
 the doors of `dag/ROUTES.md` and the five open statements. Every door, with its family and the items that would feed it, is
 in `scratch/doors_vs_remark.tsv` (rule-based on the hypotheses' Lean names, `scratch/classify.py`; the 53 doors no rule
@@ -17,7 +18,7 @@ placed were read and placed by hand).
 | open statement | its hypotheses / conclusion | against remark.pdf |
 |---|---|---|
 | `RH.Stitch.TransferStep.widen_core_ge_three` (live) | `3 ≤ n`, `PFLevel n`, `IsWindow (n+1) g`, `poleMoment g = 0` ⊢ `0 ≤ weilForm n g` | items 4 and 6 are positivity of the Weil functional too, but on indicators (`1_S`; `1_(0,1] + X^η·1_(0,1/X]`): not windows, not smooth, no pole-moment condition, no positivity at the level below. Same kind, different test class; no hypothesis matches |
-| `RH.Golden.goldenRH` | `ζ(s)·L(χ₅, s) ≠ 0` for `Re s > 1/2` (Mathlib's `riemannZeta`, `DirichletCharacter.LFunction`) | item 20 ("GRH") contains it: RH with GRH for `χ₅`. Sealed doors `RH.Golden.zeta_ne_zero_of_goldenRH`, `RH.WiringAuto.door_69` take it to RH. If the tarball's final theorem is GRH for Mathlib's Dirichlet `L`-functions, this closes by application. `ζ·L(χ₅) = ζ_{ℚ(√5)}`, the icosian field's zeta |
+| `RH.Golden.goldenRH` | `ζ(s)·L(χ₅, s) ≠ 0` for `Re s > 1/2` (Mathlib's `riemannZeta`, `DirichletCharacter.LFunction`) | item 20 ("GRH") contains it: RH with GRH for `χ₅`. Sealed doors `RH.Golden.zeta_ne_zero_of_goldenRH`, `RH.WiringAuto.door_69` take it to RH. The tarball's top statement, as `alpo_links/AlpoClose.lean` states it (`EveryCharacter`: `L(χ, s) ≠ 0` for every Dirichlet `χ` on `Re s > ½`, Mathlib objects), contains it: `χ₅` at modulus 5 with the leaf for `ζ`; that implication is not written in Lean. `ζ·L(χ₅) = ζ_{ℚ(√5)}`, the icosian field's zeta |
 | `RH.NaturalHodgeWiring.windowRealisation_tower` | a window realisation on a tower of Brandt levels | false as frozen (refuted in the sealed DAG). A tower of levels, not of fields; nothing to compare |
 | `RH.Thesis.CC.Skel.sonin_trace_identity`, `eps_form_bound` | Connes–Consani Theorems 7 and 11 | nothing in the remark on the prolate / Sonin side |
 
@@ -29,7 +30,7 @@ placed were read and placed by hand).
 | 2 | `D^p ≡ 0` on a CM curve, `p`-divisibility of `D^a θ(0)/Ω^a` | nothing (no Chowla–Selberg periods; CM points only in `jitterbug_heegner`) |
 | 3 | `qN = M^k + R`, the path quadric `x₁x₂ + ⋯ + x_{k−1}x_k`, Gauss sums, `θ` on covers of `GL₂`, `GL₅` | nothing; Weil for curves is sealed (`RH.P2M.WeilConjectures.weil_conjectures_curves`), the iterated-Parseval proof of footnote 3 is not in the record |
 | 4 | `W(1_S) ≥ 0` via a determinant; bootstrap | positivity family (274 doors), `RH.OneSided.riemannHypothesis_of_bddBelow`; the bootstrap is the fold family (30 doors: `FoldStepChase.ZeroFreeAbove`, `FoldStepAt`, rungs) |
-| 5 | the reader `E(X) = Σ_{n≤X} Λ(n)(X/n − 1)₊ − X log X + (1+γ)X` | one-sided family (29 doors); `RH.OneSided.riemannHypothesis_of_oneSided_riesz` is for `k`-fold integrals of `Σ(Λ − 1)`. `E(X)` itself (weights `Λ(n)/n`, multiplier `1/(s(s−1))`) has no door; `zetaReg_ne_zero_of_oneSided_general` (intake, `one_sided_riesz/`) is the form that would take it. Quick test `scratch/riesz_check`: the formula as parsed is right (`\|E − log 2π\|/√X ≤ 0.0227` to `10⁷`, RH bound `0.0462`; control with `1` for `1+γ`: `−1825`) |
+| 5 | the reader `E(X) = Σ_{n≤X} Λ(n)(X/n − 1)₊ − X log X + (1+γ)X` | one-sided family (29 doors); `RH.OneSided.riemannHypothesis_of_oneSided_riesz` is for `k`-fold integrals of `Σ(Λ − 1)`. `E(X)` itself (weights `Λ(n)/n`, multiplier `1/(s(s−1))`) now has its door, `RemarkReader.lean` (section below). Quick test `scratch/riesz_check`: the formula as parsed is right (`\|E − log 2π\|/√X ≤ 0.0227` to `10⁷`, RH bound `0.0462`; control with `1` for `1+γ`: `−1825`) |
 | 6 | `W(1_(0,1] + X^η·1_(0,1/X]) ≥ 0` gives no zeros right of `1 − η` | `RH.OneSided.zeta_ne_zero_of_statPos_pair` (positivity of `u + v_T` gives one side of the far pairing, `neg_weilSB_le_of_statPos`), `zeta_ne_zero_of_oneSided_far_self` (one sign, growth `x^e` ⇒ `ζ ≠ 0` on `Re s > ½ + e`), `zeta_ne_zero_of_oneSided_exponent`. Their pieces are indicators at scales `1` and `1/X` with weight `X^η`; ours are smooth pieces of length `≤ 1/8` at distance `log x` |
 | 7 | determinants for `W`'s containing GGP periods | nothing (no GGP or Bessel periods); the record's determinants for `W` are numeric certificates (`Block4`, magic certificates) |
 | 8 | iterated theta lifts `U(X₀) → ⋯ → U(X_m)` between totally definite unitary groups, `m ≈ √X` | one lift, no chain: the icosian ring's Hilbert theta series (`golden_icosian/` L11–L13); Brandt matrices of definite quaternion orders (`brandt_tower/`, `icosian_167`); lattice theta doors (`E8Lines`, which is the icosian ring, `D4Lines`, `D2Lines`: `RH.WiringPass.riemannHypothesis_of_e8Lines_explicit`, `d4`, `d2`, `RH.WiringAuto.door_293`–`295`) |
@@ -71,6 +72,53 @@ at `ℓ = 5`, `e = 2` there are no classes of item 17 to kill in these layers. T
 What this is not: no theta lift, no chain of lifts, nothing in Lean; the class numbers `h_{K_n}` (needed for the full mass
 above `n = 0`) are not computed.
 
+## The door for item 5's reader (`RemarkReader.lean`)
+
+Tom: "Yes, build it". Compiled with `lake env lean intake/raw/plans_2026-11-20/alpo_remark/RemarkReader.lean` against the
+built `Theorems/` (sealed statements only: `RH.OneSided.zetaReg_ne_zero_of_oneSided_general`, `tail_primitive`,
+`locallyIntegrableOn_of_bound`, `RH.Collab.Mellin` Abel summation and `zetaReg` facts, V305's `tailFun` lemmas,
+`RH.riemann_hypothesis_of_zeta_ne_zero`); no errors, no warnings; `RemarkReader.out`:
+`[propext, Classical.choice, Quot.sound]` for all three.
+
+| statement | what it says |
+|---|---|
+| `remarkErr x` | `Σ_{n ≤ x} Λ(n)(x/n − 1) − x log x + (1 + γ)x` (Mathlib's `Real.eulerMascheroniConstant`) |
+| `remark_rel` | for `Re s > 4`, `s · zetaReg(s) · ∫₁^∞ x^(−s−½)(E(x)/√x) dx = zetaSing(s) · zetaReg′(s) + remarkE(s) · zetaReg(s)` |
+| `zeta_ne_zero_of_oneSided_remark_exponent` | one sign `σ`, one `e > 0`, `σ · E(x) ≤ C x^(½+e)` for `x ≥ X0` ⇒ `ζ(s) ≠ 0` for `Re s > ½ + e` (item 6's "no zero right of `1 − η`" with `e = ½ − η`) |
+| `riemannHypothesis_of_oneSided_remark` | the same bound at every `e > 0` ⇒ `RiemannHypothesis` |
+
+How. The transform is `L(Λ, s)/(s(s−1)) − 1/(s−1)² + (1+γ)/(s−1)` (two Abel summations: `Σ Λ(n)/n` read at `s − 1`,
+`Σ Λ(n)` at `s`; the log term through `tail_primitive` with `log x = ∫₁^x dt/t`). The weight's multiplier has a pole at `1`
+that the constant `1 + γ` cancels, so `D = s(s−1)` would vanish at the real point `1`; the relation is taken with `D = s`,
+`N = −zetaSing` and `E = dslope((1+γ)z − 1 − zetaReg′ z) 1`, entire because `zetaReg′(1) = γ` (`deriv_zetaReg_one`, from
+Mathlib's `tendsto_riemannZeta_sub_one_div`). At a zero of `ζ` off `1`, `zetaSing = −1/(s − 1) ≠ 0`, so the general door's
+multiplier condition holds wherever it is used.
+
+What it is not: a bound on `E`. The open input, one sign of `E(X) ≤ C X^{½+e}` at every `e`, is RH-strength (RH gives it;
+not in Lean). Intake only, not sealed; `dag/backlog.tsv` row; `dag/STATE.md` one-sided row.
+
+## Their spine against our record (Tom: "keep mapping", "may not be named blocks, windows and l functions")
+
+Theirs read from the alpo.ge tree's statement files (`Formalism/Statement{,OC,CM,FL,U}.lean`, `DefsOC.lean`,
+`CharacterBoxes/MainConclusion.lean`, `ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean`, `GradedWeylDivisibility/*`,
+`TorsionBlocks/SelmerWindowSums.lean`); nothing of theirs built or imported. Ours from two read-only searches of the record
+(our Lean; notes, `new-physics`, FLT material). `RemarkReader` and the sealed `GzDoor` (`Vendor/Whole/Nov20/GzDoor.lean`,
+another session, same `Gz`) are two proofs of the same door.
+
+| layer | theirs | ours |
+|---|---|---|
+| 1. analytic end | `ZetaLandau(Eps)`: one sign of `Gz` ⇒ `ζ ≠ 0` right of `θ`; `RHofG`, `LandauStep` for `ζ·L(χ)`; `FamilyLandauC(W3)` for `Gz − Σ c_i G_{χ_i}`; `MellinSgen` (Mellin of `Σ a(n)(x/n−1)` for any `a ≤ KΛ`); `LandauEq`; `Gzbar` and its sample/Riemann-sum approximations | `GzDoor` (sealed), `RemarkReader` (intake); `landau_core`, `landau_core_Z`, `ne_zero_of_oneSided_general_Z`, Seth's `nonnegative_mellin_integrable_of_entire_relation`; `GenDoor`, `QiDoor`/`QiCriterion` (χ₋₄), `ECriterion` (χ₋₃), `GoldenChain`/`GoldenDoor` (χ₅); `DilationDoor` (`dilAvg` over `u ∈ [1, w]`), `ChiGen` (`psiGen`, `transform_psiGen`, `partS`). Gap: `MellinSgen` for general `a` (we have `Λ`, `Λ − 1`, real twists); `ForcedSumIdentity` |
+| 2. forced sums | `ForcedSumCM`: for a prime `l` and a CM type `Φ` of `ℚ(ζ_l)`, `b·Sz(a/b) = W(Φ) + W(Φ*) + R`, `0 ≤ R ≤` small; `ForcedSumIdentity`; `TwoTypes`, `HalfTypes`; `WeightedVonMangoldtSumInClasses` | none abstract. Residue classes: `WeakPNT_character`, `WeakPNT_AP` (PNT+ copy in `intake/raw/thesis_rh/lean_rh_final/PrimeNumberTheoremAnd/Wiener.lean`: `Λ` on a class is `(1/φ(q)) Σ_χ χ̄(a)(−L′/L)`); `LSeries_vonMangoldt_one_add_char` (`Vendor/Whole/Nov08/KnotsPrimes.lean`). CM types: one concrete, `place24` of `ℚ(ζ₂₄)` (`lattice_collab/.../Cayley24.lean`) |
+| 3. the sign | point counts of CM motives of type `Φ` are `≥ 0`; multiplicity from theta lifts | Gauss/Jacobi: `gauss_cube`, `jacobi_norm_sq`, `motive_roots_on_circle` (`openai_bridge/lean/OAI/Bridge/MotiveLocal.lean`: the cubic CM motive, roots on the circle); Klein/Bolza counts and their Hasse–Weil checks; `riemann_hypothesis_hec`; `weil_stepanov` (P2M); `StepanovM5`; `pointCount_nonneg` (`GrossKeatingHeight`); Weil conjectures for curves (P2M); étale-cohomology Weil forms (`intake/raw/axiommath_weil`). Multiplicity: none |
+| 4. size of the count | `VWin`; `TorsLenLe`: torsion lengths of Bloch–Kato Selmer groups of Tate twists over the 2-power cyclotomic tower | none. Nearest: mod-`ℓ` Galois representations on `E[ℓ]` (`RH.Wiring`); `GaloisRepAdic` (`prove2me_fetch/GaloisRep`); torsion-cardinality statements (`prove2me_fetch/TateModule`, `sorry`); étale/Galois cohomology comparison and Kummer theory (`axiommath_weil`); icosian `ℤ₅`-tower in Sage |
+| 5. divisibility | `GradedWeylDivisibility`: Weyl and dual Weyl modules of `GL_r` over `ℤ`, bideterminants, Fischer pairing | none; a Fischer inner product in 24 variables only (`SpherePacking/.../Fischer.lean`) |
+| 6. theta lifts | `TLiftK` (unitary dual pairs over a CM field), Siegel mass, seesaw, Rallis | Eichler mass at 41, 83, 167 (`PackingMass`); quaternion orders (`Vendor/FLT`, `MaximalLam1`); icosian group; `Θ_{E₈} = E₄`. No theta lift (`openai_bridge/.../Metaplectic.lean` is `axiom`s with `True` placeholders) |
+| 7. published inputs | about 80 (`OpenLiteratureStatements`: Caraiani, local Langlands, Bhatt–Scholze, Bloch–Kato, Clozel purity, Deligne–Ribet, Chebotarev, CM main theorem, doubling method, …) | Mathlib's Dirichlet `L` basics; Weil conjectures for curves (P2M) |
+
+The first gap is layer 2. With the residue-class formula, `W(l, Φ)` is a fixed combination of the twisted readers over the
+characters mod `l`, i.e. their `famComb`, which our layer-1 doors already take; the elementary parts of `ForcedSumCM`
+(`ForcedSumIdentity`, `TwoTypes`, `HalfTypes`, `0 ≤ R`) are provable here.
+
 ## What fits
 
 The remark's last steps are doors we have: a one-sided ("sign-only") bound on a smoothed prime sum gives a zero-free
@@ -109,7 +157,7 @@ statement on its own hypotheses.
 
 ## Not read
 
-- the Lean tarball (14 parts, about 239 MB, not downloaded);
+- the Lean tarball, in this folder (read statically in `plans_2026-11-20/alpo_links/`);
 - of the record: `dag/viewer/` data, `dag/triage/`, `dag/INVENTORY.md` beyond a search, `LIVE_PROOF.md` beyond its Stepanov,
   icosian and Bost lines; the families are rule-based, so a door's family is a reading of its hypothesis names, not of its
   proof.
