@@ -199,7 +199,9 @@ pairing `Q(S)` (of a short symmetric pole-free piece with its translate by `S`) 
 
 Repeated under the receipt (run a equal to this test at every printed digit; runs to `10⁸` and a second piece `a = 1/16`; a planted
 off-line control): verdict inconclusive by its registered rule (every ratio at most 0.29, no band growth; the control grew
-the step-`2 log 2` maximum 1.58 times, below the registered factor 2). The numbers below are the quick test's.
+the step-`2 log 2` maximum 1.58 times, below the registered factor 2). The control rerun `2026-11-19_secondDiff_control` is
+positive: the planted term shows as band growth (`G > 1`) wherever it grows at least 2.5 times on its own (`δ ≥ 0.10`, `γ = 20, 30`),
+not at `δ = 0`, and is hidden by `ζ`'s background at `δ = 0.05`. The numbers below are the quick test's.
 
 Tom, 2026-11-19: "Measure on primes". `scratch/secondDiff_primes.py` (`.out` beside it): one piece,
 `φ(w) = exp(1 − (a/2)²/(w(a − w)))` on `[0, a]`, `a = 1/8`, `p = φ″ − φ/4` (pole moments of `p` at `1.7·10⁻¹¹`,

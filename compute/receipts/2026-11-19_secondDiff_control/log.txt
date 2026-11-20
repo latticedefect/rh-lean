@@ -1,0 +1,16 @@
+a = 0.125, N = 1e+08, Q(0) = 1058392.503251, S2 in [1.53, 16.09]
+zeta only: band max [.,6) 0.2882, [11,.) 0.2133, G = 0.7400
+gamma   20 delta 0.00: band max [.,6) 0.3342, [11,.) 0.2456, G = 0.7349 (planted alone G_P = 1.000)
+gamma   20 delta 0.05: band max [.,6) 0.3410, [11,.) 0.3376, G = 0.9899 (planted alone G_P = 1.654)
+gamma   20 delta 0.10: band max [.,6) 0.3490, [11,.) 0.5510, G = 1.5788 (planted alone G_P = 2.730)
+gamma   20 delta 0.15: band max [.,6) 0.3582, [11,.) 1.0273, G = 2.8677 (planted alone G_P = 4.508)
+gamma   20 delta 0.20: band max [.,6) 0.3690, [11,.) 2.0918, G = 5.6695 (planted alone G_P = 7.441)
+gamma   20 delta 0.30: band max [.,6) 0.5124, [11,.) 9.8173, G = 19.1584 (planted alone G_P = 20.408)
+gamma   30 delta 0.00: band max [.,6) 0.2979, [11,.) 0.2187, G = 0.7341 (planted alone G_P = 1.000)
+gamma   30 delta 0.05: band max [.,6) 0.3080, [11,.) 0.2829, G = 0.9187 (planted alone G_P = 1.650)
+gamma   30 delta 0.10: band max [.,6) 0.3197, [11,.) 0.4436, G = 1.3874 (planted alone G_P = 2.714)
+gamma   30 delta 0.15: band max [.,6) 0.3363, [11,.) 0.8683, G = 2.5822 (planted alone G_P = 4.479)
+gamma   30 delta 0.20: band max [.,6) 0.3957, [11,.) 1.8545, G = 4.6865 (planted alone G_P = 7.422)
+gamma   30 delta 0.30: band max [.,6) 0.5879, [11,.) 9.4259, G = 16.0344 (planted alone G_P = 20.377)
+wall 65.0 s
+sage -python compute/sage/secondDiff_control/secondDiff_control.py 1 8    65.18s user 0.64s system 99% cpu 1:06.12 total
