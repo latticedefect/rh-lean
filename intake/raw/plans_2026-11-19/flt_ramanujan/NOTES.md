@@ -169,3 +169,18 @@ Whether each proposition is FLT's elaborated type is checked only when they are 
 The earlier form, on the FLT statement modules imported with their `sorry`, is `FLTRamanujanLevels_onStatements.lean`
 (with `test_flt.sh`). The fetched proof closure (3995 theorems, 429 definitions) is `.lake/fltram_crawl_state.json`
 (gitignored).
+
+## The FLT pencil on the one-prime deficit door (2026-11-19, `FLTDeficitLatch.lean`, `sh test_inputs.sh FLTDeficitLatch`)
+
+Tom: "Yes, build it". The other session's sealed `RH.BrandtLatch.riemannHypothesis_of_deficit_limit`
+(`Vendor/Whole/Nov19/BrandtLatch.lean`) takes any forms nonnegative on pole-free windows converging to `ζ`'s deficit at one
+prime `q`, `4q·W(v) − W(T_q v)`, and gives `RamanujanAt q`, then RH (`RH.BoundGivesHeat.riemannHypothesis_of_ramanujanAt`).
+2 theorems on `[propext, Classical.choice, Quot.sound]` (`AxiomsCheckDeficit.out`):
+
+* `fltPencil hα hβ p q A u = 4q·Σ u(a)²/w(a) − Σ (Σ_b B(q)(b, a) u(b))²/w(a)`, `w = placeWidthChar p 1`, `B(q)` FLT's
+  supersingular Hecke matrix on the supersingular places mod `p`.
+* `fltPencil_nonneg`: `0 ≤ fltPencil` when `Σ u/w = 0` and `q ≠ p` (it is `HalfStepFamily.Ramanujan` of
+  `ramanujan_every_level` at `q`, rewritten with its masses and counts).
+* `rh_of_flt_deficit_limit`: odd primes `p k ≠ q`, maps `Φ k y` from windows to mass-zero vectors on the supersingular places
+  mod `p k`, and the FLT pencils at `q` converging to `ζ`'s deficit at `q` on pole-free windows: RH. No Brandt tower is
+  used (the latch's `riemannHypothesis_of_pencil_limit` needs one). Open input: `hconv`, the convergence, as in the latch.
