@@ -2,7 +2,8 @@
 
 **Status.** Done in intake. `KernelBlock4/Block4Kernel.lean`: `block4_kernel : RH.LevelFour.Band.Block4` and
 `widen_core_three` (`weilForm 3 ≥ 0` on pole-free windows of level 4, the case `n = 3` of
-`RH.Stitch.TransferStep.widen_core_ge_three`), no hypothesis, axioms `[propext, Classical.choice, Quot.sound]`. Not sealed.
+`RH.Stitch.TransferStep.widen_core_ge_three`), no hypothesis, axioms `[propext, Classical.choice, Quot.sound]`. Sealed whole with `BandFour` (`Vendor.Whole.Nov19.KernelBlock4.*`, 93 modules,
+976 theorems, 14.5 min with `LEAN_NUM_THREADS=4`, which caps lake's workers).
 Build: `build.sh` (one module after another) and `build_par.sh` (independent modules in parallel processes, 4 wide), into
 `.lake/block4_scratch`, on top of the built `Vendor.Nov08.Lvl3*`; the 62 kernel-check modules take 10 min 4 wide (2214 s CPU; the
 longest `CertMinorant` 116 s, the heaviest row chunk 70 s).

@@ -29781,3 +29781,375 @@ transfers:
     node: whole:Vendor.Whole.Nov19.SecondDiffDoor
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.SecondDiffDoor by lake build Vendor.Whole.Nov19.SecondDiffDoor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-18/band_level_four/BandFour.lean@0ceb44604 (whole file)"
+    node: whole:Vendor.Whole.Nov18.BandFour
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov18.BandFour by lake build Vendor.Whole.Nov18.BandFour, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Block4Kernel.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Block4Kernel
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Block4Kernel by lake build Vendor.Whole.Nov19.KernelBlock4.Block4Kernel, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Cert.lean@0cd4e515e (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Cert
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Cert by lake build Vendor.Whole.Nov19.KernelBlock4.Cert, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertData.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertData
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertData by lake build Vendor.Whole.Nov19.KernelBlock4.CertData, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertMinorant.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertMinorant
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertMinorant by lake build Vendor.Whole.Nov19.KernelBlock4.CertMinorant, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertReal.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertReal
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertReal by lake build Vendor.Whole.Nov19.KernelBlock4.CertReal, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows0.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows0
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows0 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows0, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows1.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows1
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows1 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows1, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows10.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows10
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows10 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows10, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows11.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows11
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows11 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows11, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows12.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows12
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows12 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows12, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows13.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows13
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows13 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows13, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows14.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows14
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows14 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows14, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows2.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows2
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows2 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows2, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows3.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows3 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows3, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows4.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows4
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows4 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows4, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows5.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows5 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows5, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows6.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows6
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows6 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows6, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows7.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows7
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows7 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows7, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows8.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows8
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows8 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows8, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows9.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertRows9
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertRows9 by lake build Vendor.Whole.Nov19.KernelBlock4.CertRows9, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTest.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTest
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTest by lake build Vendor.Whole.Nov19.KernelBlock4.CertTest, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA0.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA0
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA0 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA0, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA1.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA1
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA1 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA1, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA10.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA10
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA10 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA10, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA11.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA11
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA11 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA11, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA12.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA12
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA12 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA12, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA13.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA13
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA13 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA13, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA14.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA14
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA14 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA14, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA2.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA2
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA2 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA2, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA3.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA3 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA3, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA4.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA4
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA4 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA4, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA5.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA5 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA5, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA6.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA6
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA6 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA6, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA7.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA7
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA7 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA7, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA8.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA8
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA8 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA8, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA9.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestA9
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestA9 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestA9, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD0.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD0
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD0 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD0, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD1.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD1
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD1 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD1, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD10.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD10
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD10 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD10, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD11.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD11
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD11 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD11, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD12.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD12
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD12 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD12, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD13.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD13
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD13 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD13, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD14.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD14
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD14 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD14, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD2.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD2
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD2 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD2, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD3.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD3 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD3, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD4.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD4
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD4 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD4, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD5.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD5 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD5, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD6.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD6
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD6 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD6, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD7.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD7
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD7 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD7, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD8.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD8
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD8 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD8, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD9.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestD9
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestD9 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestD9, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE0.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE0
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE0 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE0, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE1.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE1
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE1 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE1, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE10.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE10
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE10 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE10, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE11.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE11
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE11 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE11, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE12.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE12
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE12 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE12, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE13.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE13
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE13 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE13, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE14.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE14
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE14 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE14, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE2.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE2
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE2 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE2, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE3.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE3 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE3, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE4.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE4
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE4 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE4, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE5.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE5 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE5, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE6.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE6
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE6 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE6, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE7.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE7
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE7 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE7, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE8.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE8
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE8 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE8, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE9.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestE9
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestE9 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestE9, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestG.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestG
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestG by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestG, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY0.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY0
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY0 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY0, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY1.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY1
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY1 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY1, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY10.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY10
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY10 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY10, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY11.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY11
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY11 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY11, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY12.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY12
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY12 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY12, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY13.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY13
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY13 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY13, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY14.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY14
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY14 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY14, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY2.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY2
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY2 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY2, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY3.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY3
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY3 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY3, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY4.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY4
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY4 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY4, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY5.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY5
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY5 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY5, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY6.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY6
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY6 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY6, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY7.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY7
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY7 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY7, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY8.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY8
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY8 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY8, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY9.lean@f154a590d (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.CertTestY9
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.CertTestY9 by lake build Vendor.Whole.Nov19.KernelBlock4.CertTestY9, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Defs.lean@1c28f3156 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Defs
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Defs by lake build Vendor.Whole.Nov19.KernelBlock4.Defs, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Expand.lean@ed6cca6b5 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Expand
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Expand by lake build Vendor.Whole.Nov19.KernelBlock4.Expand, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/FarFloor.lean@b0b596db5 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.FarFloor
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.FarFloor by lake build Vendor.Whole.Nov19.KernelBlock4.FarFloor, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Glue.lean@1c28f3156 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Glue
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Glue by lake build Vendor.Whole.Nov19.KernelBlock4.Glue, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/HalfWidth.lean@b0b596db5 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.HalfWidth
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.HalfWidth by lake build Vendor.Whole.Nov19.KernelBlock4.HalfWidth, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Minorant.lean@1f8fab275 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Minorant
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Minorant by lake build Vendor.Whole.Nov19.KernelBlock4.Minorant, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/MinorantData.lean@1f8fab275 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.MinorantData
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.MinorantData by lake build Vendor.Whole.Nov19.KernelBlock4.MinorantData, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Moments.lean@0cd4e515e (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Moments
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Moments by lake build Vendor.Whole.Nov19.KernelBlock4.Moments, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Poly.lean@1f8fab275 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.Poly
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.Poly by lake build Vendor.Whole.Nov19.KernelBlock4.Poly, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/XExpand.lean@ed6cca6b5 (whole file)"
+    node: whole:Vendor.Whole.Nov19.KernelBlock4.XExpand
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.KernelBlock4.XExpand by lake build Vendor.Whole.Nov19.KernelBlock4.XExpand, hashed in statements.lock; no statement file per theorem"
