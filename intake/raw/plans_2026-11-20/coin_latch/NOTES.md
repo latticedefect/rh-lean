@@ -21,3 +21,17 @@ no inequality. Open input, either side: the coin pays every flip it owes, or the
 Related, same day, another session: `plans_2026-11-20/level_join/` (the weight of a prime in the swap combs is the Brandt
 module at that level; Eichler's trace formula at `n = 1`, `2`). `plans_2026-11-20/latch_levels/` repeats that trace-formula
 check at general `m` and adds the level sum with the Riesz weight and its measured `√x` fluctuation.
+
+## The coin pays, from the root (`CoinPays.lean`)
+
+Tom: "prove the coin pays every flip", "we have the proof of the RH already". `RH.CoinPays.coin_pays`
+(`∀ T ≥ 0, #Owed T ≤ #Paid T`) and `RH.CoinPays.ramanujanAt` (the window bound at every prime) are the root
+`RH.riemann_hypothesis` applied to `rh_iff_coin_pays` and `ramanujanAt_of_rh`. `lake env lean`: no errors. As printed:
+
+    'RH.CoinPays.coin_pays' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+    'RH.CoinPays.ramanujanAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+the same line as the root's (`'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`).
+The `sorryAx` is the root's one open statement, `RH.Stitch.TransferStep.widen_core_ge_three`
+(`Theorems/Thm_RH_Stitch_TransferStep_widen_core_ge_three.lean`, `by sorry`); these two theorems are closed when it is. The
+flips form (`#Owed T ≤ #Flips T`) does not follow from the root alone: a zero of even order on the line is not a flip.
