@@ -1,0 +1,12 @@
+levels [101, 167, 263, 389, 503, 701, 1009, 1511, 2003, 3001], windows [2, 3, 5, 11], wall 11.4 s
+p   101 dim    9 max|t_cusp| 2.7626: B/W  0.05756   0.4912    2.494    6.884  (B/W/dim at x=2: 0.00640) | D/D_zeta  0.03432   0.3518    3.028    11.25  spread 327.852 | max ball radius 8.5e-34
+p   167 dim   15 max|t_cusp| 2.6393: B/W  0.08158   0.7518    4.391    13.03  (B/W/dim at x=2: 0.00544) | D/D_zeta  0.07328   0.7469    6.275    20.51  spread 279.848 | max ball radius 1.8e-33
+p   263 dim   23 max|t_cusp| 2.5708: B/W   0.1356    1.249    7.269    21.05  (B/W/dim at x=2: 0.00590) | D/D_zeta   0.1219    1.239    10.35     33.4  spread 273.945 | max ball radius 3.1e-33
+p   389 dim   33 max|t_cusp| 2.7761: B/W   0.2096    1.888    10.59    29.76  (B/W/dim at x=2: 0.00635) | D/D_zeta   0.1718    1.746    14.57    46.65  spread 271.500 | max ball radius 4.5e-33
+p   503 dim   43 max|t_cusp| 2.7307: B/W   0.2594    2.353    13.38    38.93  (B/W/dim at x=2: 0.00603) | D/D_zeta   0.2174    2.216    18.64    61.68  spread 283.761 | max ball radius 5.8e-33
+p   701 dim   59 max|t_cusp| 2.8025: B/W   0.3766    3.383    18.89    53.53  (B/W/dim at x=2: 0.00638) | D/D_zeta   0.3026    3.076    25.74    84.51  spread 279.282 | max ball radius 8.8e-33
+p  1009 dim   84 max|t_cusp| 2.8110: B/W    0.527    4.777    27.12    77.98  (B/W/dim at x=2: 0.00627) | D/D_zeta   0.4425    4.499    37.64      123  spread 278.050 | max ball radius 1.3e-32
+p  1511 dim  127 max|t_cusp| 2.8119: B/W   0.7951    7.178    40.44    115.4  (B/W/dim at x=2: 0.00626) | D/D_zeta   0.6522    6.629    55.44    182.1  spread 279.156 | max ball radius 2.2e-32
+p  2003 dim  168 max|t_cusp| 2.8209: B/W     1.06    9.572    53.96    154.1  (B/W/dim at x=2: 0.00631) | D/D_zeta   0.8702    8.841    73.93    243.5  spread 279.780 | max ball radius 3.1e-32
+p  3001 dim  250 max|t_cusp| 2.8127: B/W    1.565    14.18    80.34    229.7  (B/W/dim at x=2: 0.00626) | D/D_zeta    1.302    13.22    110.5    363.1  spread 278.970 | max ball radius 5.9e-32
+sage -python $F  30.57s user 0.63s system 213% cpu 14.595 total

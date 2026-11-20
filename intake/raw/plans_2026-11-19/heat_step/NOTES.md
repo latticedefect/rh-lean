@@ -233,3 +233,14 @@ measured:
   level from `p = 263` to 3001. One scale per level (what the pencil latch allows) would need the spread to fall to 1.
 * Reading: normalized by the dimension the Brandt deficit tends to the Plancherel average of `(8 − t²)ĝ²`, a fixed functional
   of the window with no zeros in it, as the Born witness itself does. The difference version fails like the witness.
+
+## Quick test: the Born floor redone in Sage, rigorous (not a receipt)
+
+Tom, 2026-11-19: "retest the born floor now in sage", "Yes, rerun it". `scratch/born_floor_sage.py` (`.out`, `.json`): the
+Hecke-2 eigenvalues of `BrandtModule(p)` from its characteristic polynomial factored over `ℤ`, roots isolated in
+`RealIntervalField(300)` (multiplicities kept, the photon the root 3); `ĝ` at each Satake point by arb's integrator with the
+bump's end segments bounded (`≈ e^{−99}`); same windows and levels as `born_exact` and `born_deficit`; 11 s on 15 processes.
+Every printed ratio equals the float64 runs': `B/W` at `x = 2` from 0.05756 (`p = 101`) to 1.565 (`p = 3001`), `B/W/dim` 0.0063
+throughout; `D/D_ζ` spread over the four windows 328 → 279, frozen from `p = 263`; ball radii at most `6·10⁻³²`. The largest cusp
+eigenvalue is 2.8209 against `2√2 = 2.8284` at every level (Ramanujan, from the balls). The negative of `2026-11-12_born_exact`
+and of the difference version stands with rigorous arithmetic.
