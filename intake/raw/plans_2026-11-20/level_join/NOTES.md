@@ -107,6 +107,7 @@ agent, compiled here in 5.4 s: no error, no warning; `LatchClose.out`: the print
 | `G_nonneg`, `QE_nonneg`, `phi4Lower_nonneg`, `phi4Witness_sub_Q5` | `G ≥ 0` for `p > 1`; `QE ≥ 0` for `p > 1` when the photon is an eigenvector of `Z` with eigenvalue `e` (`hZ`); so `phi4Lower ≥ 0`, and `phi4Witness − Q₅ = phi4Lower` |
 | `phi4LevelSum`, `phi4LevelSum_nonneg`, `primesUpTo`, `rieszWeight`, `rieszWeight_nonneg`, `phi4PrimeSum`, `phi4PrimeSum_nonneg` | `Σ_i w_i · phi4Lower(level i) ≥ 0` for nonnegative weights; the instance over the primes `p ≤ X` with the Riesz weight `log p (X/p − 1) ≥ 0` |
 | **`riemannHypothesis_of_phi4_lower`**, `coin_pays_of_phi4_lower`, and the `_single` forms | door: for `q` prime, if on every pole-free window some weighted φ⁴ level sum is at most `ζ`'s deficit at `q` (plus any `ε`), then `RiemannHypothesis`, and the coin pays |
+| `pairsWithin_of_deficit_lower`, `pairsWithin_of_phi4_lower`, `zetaDeficit_nonneg_of_pairsWithin` | the close at the zero pairs (Tom: "zeropair"; added here, compiled, 22 theorems now): the lower bound at one prime `q` puts every zero of `ξ` within the bound at every prime, `|p^ρ + p^{1−ρ}|² ≤ 4p` (sealed `rh_iff_pairsWithin`); conversely the zero pairs' bound makes `ζ`'s deficit nonnegative at every prime, so the door asks exactly the zero pairs' bound |
 
 Its inputs, all named: `hw` (weights `≥ 0`), `hp` (`p > 1`), `hZ` (the photon relation for `Z` at every level used; the
 `BrandtLevel` structure gives it only for `T₂`, so it needs the photon's eigenvalue `σ₁(m)/√m` under every `T_m`, `m ≤ x`),

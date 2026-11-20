@@ -384,7 +384,50 @@ theorem coin_pays_of_phi4_lower_single {q : ℕ} (hq : q.Prime) {ι : Type*}
     ∀ T : ℝ, 0 ≤ T → (Owed T).encard ≤ (Paid T).encard :=
   rh_iff_coin_pays.1 (riemannHypothesis_of_phi4_lower_single hq s w bl xw Γ hw hp hZ hlow)
 
+/-! ## §5 The close at the zero pairs -/
+
+/-- The lower-bound door ending at the zero pairs: a nonnegative number at most `ζ`'s deficit at one prime `q` on every
+pole-free window puts every zero of `ξ` within the Ramanujan bound at every prime, `|p^ρ + p^{1−ρ}|² ≤ 4p`. On the proof
+path it is the latch's close read zero by zero. -/
+theorem pairsWithin_of_deficit_lower {q : ℕ} (hq : q.Prime) (D : ℝ → (ℝ → ℝ) → ℝ)
+    (hD : ∀ y v, 1 < y → IsWindow y v → IsWindow y (RH.NaturalHodge.heckeW q v) → poleMoment v = 0 → 0 ≤ D y v)
+    (hle : ∀ y v, 1 < y → IsWindow y v → IsWindow y (RH.NaturalHodge.heckeW q v) → poleMoment v = 0 →
+      D y v ≤ zetaDeficit q y v) :
+    ∀ u : RH.Thesis.Xi.XiZeros, ∀ p : ℕ, p.Prime → RH.BoundGivesHeat.PairWithin p u.val :=
+  RH.BoundGivesHeat.rh_iff_pairsWithin.1 (riemannHypothesis_of_deficit_lower hq D hD hle)
+
+/-- The φ⁴ close ending at the zero pairs: under the hypotheses of `riemannHypothesis_of_phi4_lower`, every zero of `ξ` has
+its pair `p^ρ + p^{1−ρ}` within the Ramanujan bound at every prime. On the proof path it is the φ⁴ lower bound at one prime
+read as the bound on every zero pair. -/
+theorem pairsWithin_of_phi4_lower {q : ℕ} (hq : q.Prime) {ι : Type*}
+    (s : ℝ → (ℝ → ℝ) → ℕ → Finset ι) (w : ℝ → (ℝ → ℝ) → ℕ → ι → ℝ)
+    (bl : ℝ → (ℝ → ℝ) → ℕ → ι → BrandtLevel) (xw : ℝ → (ℝ → ℝ) → ℕ → ℝ) (Γ : ℝ → (ℝ → ℝ) → ℝ → ℝ)
+    (hw : ∀ y v, Side q y v → ∀ N, ∀ i ∈ s y v N, 0 ≤ w y v N i)
+    (hp : ∀ y v, Side q y v → ∀ N, ∀ i ∈ s y v N, 1 < (bl y v N i).p)
+    (hZ : ∀ y v, Side q y v → ∀ N, ∀ i ∈ s y v N,
+      (Zmat (bl y v N i) (xw y v N) (Γ y v)).mulVec (bl y v N i).photonVec
+        = eCoef (bl y v N i) (xw y v N) (Γ y v) • (bl y v N i).photonVec)
+    (hlow : ∀ y v, Side q y v → ∀ ε : ℝ, 0 < ε → ∃ N,
+      phi4LevelSum (s y v N) (w y v N) (bl y v N) (xw y v N) (Γ y v) ≤ zetaDeficit q y v + ε) :
+    ∀ u : RH.Thesis.Xi.XiZeros, ∀ p : ℕ, p.Prime → RH.BoundGivesHeat.PairWithin p u.val :=
+  RH.BoundGivesHeat.rh_iff_pairsWithin.1 (riemannHypothesis_of_phi4_lower hq s w bl xw Γ hw hp hZ hlow)
+
+/-- The converse at the zero pairs: if every zero of `ξ` has its pair within the Ramanujan bound at every prime, `ζ`'s
+deficit at any prime `q` is nonnegative on every pole-free window, so the zero function is a lower bound of the latch. On
+the proof path it shows the lower-bound door asks exactly the zero pairs' bound. -/
+theorem zetaDeficit_nonneg_of_pairsWithin
+    (h : ∀ u : RH.Thesis.Xi.XiZeros, ∀ p : ℕ, p.Prime → RH.BoundGivesHeat.PairWithin p u.val)
+    {q : ℕ} (hq : q.Prime) {y : ℝ} {v : ℝ → ℝ} (hs : Side q y v) : 0 ≤ zetaDeficit q y v := by
+  obtain ⟨hy, hv, hTv, hm⟩ := hs
+  have hR := RH.BoundGivesHeat.ramanujanAt_of_rh (RH.BoundGivesHeat.rh_iff_pairsWithin.2 h) hq y hy v hv hTv hm
+  unfold zetaDeficit
+  linarith
+
 end RH.LatchClose
+
+#print axioms RH.LatchClose.pairsWithin_of_deficit_lower
+#print axioms RH.LatchClose.pairsWithin_of_phi4_lower
+#print axioms RH.LatchClose.zetaDeficit_nonneg_of_pairsWithin
 
 #print axioms RH.LatchClose.ramanujanAt_of_deficit_lower
 #print axioms RH.LatchClose.ramanujanAt_of_deficit_lower_eps
