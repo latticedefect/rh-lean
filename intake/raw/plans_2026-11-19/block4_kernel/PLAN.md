@@ -13,9 +13,14 @@ level-3 kernel certificate (`plans_2026-11-08/level_three/kernel_block/`, `pfLev
   **done, feasible.** With `P = 384`, `D = 300`, `N1 = 200`, `K = 24`, `N = 8000`, `MC = 30`, `LBITS = 96`, 11 pieces: sampled defect on
   6022 points in `[2.4·10⁻¹⁸, 1.7·10⁻¹⁵]` (target `≲ 10⁻¹⁴` against `λ_cert = 3.3·10⁻¹³`); `N = 2000` gives a uniform `1.56·10⁻¹³` (the
   tail cut at `u = 65²`); the defect check needs 260 digits (global coefficients to `2^639`). Output `gen_minorant4.out`.
-- **B. Block certificate in Python:** `entries.py` / `certificate.py` at `J = 150`, `T = 130`, `a = log 2`, `μ = k(130) − 2S`
-  (`S = 1.4710`, `μ = 0.08768`): exact minorant moments `∫₀^130 τ^{2s} ℓ`, the entries' enclosures, the rounded `L̃ D̃ L̃ᵀ` and the
-  diagonal-dominance slack; feasible if the certified `λ_min` stays above `10⁻⁴⁰` with the entry radius well below `3·10⁻¹³/150`.
+- **B. Block in Sage, from the minorant's exact data** (`block4_arb.py`; Tom: "use sage please instead of handrolling"):
+  **done, feasible.** Moments `∫₀^130 τ^{2s}ℓ` (`s < 639`) exact in `QQ` from `minorant4.json` (written by `gen_minorant4.py`); the
+  block `B̂ = D^{−1/2}(2a mmᵀ + (μ − 10⁻⁴⁰)G′ + (a/π)X)D^{−1/2}`, `X = (KA)H(KA)ᵀ`, in arb balls (`ComplexBallField(1400)`
+  matrices), the Legendre series truncated at `NSER = 320` with its tail (`≤ 2.4·10⁻²⁴³`) added as a radius,
+  `μ = k(130) − 2S = 0.0876813933138…` from arb's digamma. At `J = 150` (51 s): **all 150 LDL pivots positive in balls** (smallest
+  0.00211), entry radius `9·10⁻⁷⁷`, `λ_min(B̂) ∈ [3.13·10⁻¹³, 3.41·10⁻¹³]` by inertia on the midpoint (receipt arb `λ_cert = 3.29·10⁻¹³`).
+  Output `block4_arb_J150.json`, `block4_arb.out`. (`entries4.py`, the mpmath copy of `entries.py`, is superseded: its
+  row-parallel product lost precision in the workers, `X₀₀` 7.8·10⁵⁶ against −26.4549 serial and by quadrature.)
 - **C. Lean modules** at the new constants (`KernelBlock/`: `HalfWidth` for `log 2`, `FarFloor` at `T = 130` with three teeth,
   `Minorant`/`MinorantData` from A, `Moments`, `XExpand` at the higher Taylor order, `Cert`/`CertData`/`CertTest`/`CertReal` at 150);
   kernel checks timed module by module (level 3: `CertTest` 244 s, `CertData` 81 s at 70).

@@ -218,6 +218,10 @@ def main():
     assert all(pieces[i]["T1"] == pieces[i + 1]["T0"] for i in range(len(pieces) - 1))
     evens = glob_fl(cs)
     print(f"built  ({time.time() - t_start:.1f} s)")
+    import json
+    json.dump(dict(P=P, DEN=DEN, T=T, MC=MC, evens=[str(e) for e in evens],
+                   pieces=[dict(T0=pc["T0"], T1=pc["T1"], C=pc["C"], W=pc["W"], Pi=[str(x) for x in pc["Pi"]]) for pc in pieces]),
+              open(os.path.join(HERE, "minorant4.json"), "w"))
     print("pieces:", [str(t) for t in ts])
     print("max |Pi_m| bits:", max(abs(x).bit_length() for p in pieces for x in p["Pi"]),
           " max |e_k| bits:", max(abs(x).bit_length() for x in evens))
