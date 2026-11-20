@@ -58,3 +58,23 @@ and the door's `C x^{1/2+ε}` is out of reach of any of them. An auxiliary that 
 in total (`GzAux.count` asks only that), with exponents that fall below `x/p − 1` at some primes and rise above it at
 others; after the fact any integer in `[e^{Sz x}, e^{Sz x + E}]` does (the logarithms of the primes are independent over ℚ),
 so the content of such a construction is a size known without knowing `Sz x`. Not a receipt; not in `LIVE_PROOF.md` §8.
+
+## The multiplicity door (in Lean, same file; `lake env lean`, no errors; standard axioms, checked on a scratch copy `scratch/Mult_test.lean`)
+
+* `GzAuxM x m E`: as `GzAux`, with the count `m · Sz x ≤ Σ mult p · log p` and the size `log |N| ≤ m (x log x − (1 + γ) x) + E`.
+* `Gz_le_of_auxM` (`0 < m`): `Gz x ≤ E / m` (the Stepanov count, divided by `m`).
+* **`riemannHypothesis_of_gzAuxM`**: if for every `ε > 0` there are `C, X0` with, at every `x ≥ X0`, an `m : ℕ`, `x^{1/2−ε} ≤ m`,
+  and a `GzAuxM x m (C x^{1+ε})`, then `RiemannHypothesis` (`Gz x ≤ max C 0 · x^{1/2+2ε}` for `x ≥ max X0 1`, then
+  `riemannHypothesis_of_Gz_bound 1` at `ε/2`).
+* `GzAux.toM`: a `GzAux x E` is a `GzAuxM x 1 E` (the old door's input is the new door's at `m = 1`).
+* `GzAux.pow`: the `m`-th power of a `GzAux x E` is a `GzAuxM x m (m E)`; `factorialAuxM`: `(⌊x⌋!)^m` is a
+  `GzAuxM x m (m (γ x + log x + 1))`, so it gives `E / m = γ x + log x + 1` again: the power pays the rounding `m` times.
+* `Sz_eq_sum_primes`: `Sz x = Σ_{p ≤ x} log p · s_p`, `s_p = Σ_{n ≤ x, IsPrimePow n, minFac n = p} (x/n − 1)`.
+* `exists_aux_rounding_once` (`x ≥ 0`, any `m`): with `mult p = ⌈m s_p⌉₊` and `N = ∏_{p ≤ x} p^{mult p}`,
+  `log |N| = Σ mult p log p` and `m · Sz x ≤ Σ mult p log p ≤ m · Sz x + θ(x)`: an integer of multiplicity `m` whose excess over
+  `m · Sz x` is `θ(x)` in total, not `m` times the rounding. Its size is stated only through `Sz x`, so it does not feed the door
+  by itself: `Sz x` is what the door bounds.
+
+What the door now asks: an integer of multiplicity `m ≥ x^{1/2−ε}` whose divisibility dominates `m · Sz x` and whose size is
+`m` times the main term `x log x − (1 + γ) x` plus `O(x^{1+ε})`, the size known without knowing `Sz x`. The rounding of
+`exists_aux_rounding_once` (`θ(x) ≈ x`) fits inside the allowed `x^{1+ε}`; the open part is the size bound independent of `Sz x`.
