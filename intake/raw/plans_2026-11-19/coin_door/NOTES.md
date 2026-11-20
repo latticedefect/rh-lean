@@ -50,3 +50,15 @@ them, the level that sees it is flat in the phase (`x* = 4.50 … 4.54` for heig
 `plans_2026-11-19/walk23/scratch/walk23.py`: the 2-isogeny walk at 23 (`B₂(23)`, charpoly `(x − 3)(x² + x − 1)`): closed walks
 minus the photon `2^k + 1` equal the golden pair's angles exactly; its window ladder is `4, 3.29, 1.15, 0.716`, then exactly 0
 from length 4 on (four atoms); any eigenvalue past `2√2` (down to `r = 1.0072`) shows at length 3.
+
+## Quick test: does the memory stack? Gram points (2026-11-20, not a receipt)
+
+Tom, 2026-11-20: "yeah its the memory and they stack". The phase `θ` passes `nπ` at the Gram point `g_n`; Gram's law
+(`(−1)ⁿ Z(g_n) > 0`) puts one flip in each Gram interval, so the flips would stack to `θ(T)/π + 1 ≈ N(T)`, the owed count.
+`scratch/gram_stack.py` (`.out`; mpmath `siegelz`, `grampoint`; 15 processes, 5 min 44 s), the first 20000 Gram points:
+Gram's law holds at 90.8%; 18161 Rosser blocks (runs between good Gram points), the longest 4 intervals; 5 blocks show
+fewer sign changes than intervals, and 19990 sign changes against 20000 intervals. Eight sign samples per interval miss
+close pairs of zeros, so these 5 and 10 are likely sampling, not failures (Rosser's rule is known to hold over the first
+~1.4·10⁷ blocks). Reading: the stacking pays on average, block by block. Gram's law and Rosser's rule are both known to fail
+infinitely often (Titchmarsh; Lehman), and the correction is `S(T)`, which is unbounded; the door needs every owed zero paid
+at every height, so the stacking alone is a proportion (like Hardy–Littlewood, Selberg, Levinson), not the whole count.
