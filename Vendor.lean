@@ -3287,6 +3287,7 @@ import Vendor.Whole.Nov19.BrandtLatch
 import Vendor.Whole.Nov19.CoinDoor
 import Vendor.Whole.Nov19.HeatRamanujan
 import Vendor.Whole.Nov19.HeatStep
+import Vendor.Whole.Nov19.PinnedLatch
 import Vendor.Whole.Oct30.Lucas
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Oct31.Finite

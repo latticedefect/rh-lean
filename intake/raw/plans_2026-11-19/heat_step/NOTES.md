@@ -127,3 +127,26 @@ outside `[propext, Classical.choice, Quot.sound]`); it loads with the other 175 
   windows, with `Re⟪Φv, Φv⟫ → W(v)` on windows, give the pencils and so RH.
 * Open input: the convergence. Not in Lean: the general Stein lemma of the quick test above (any Brandt form with positive
   `T₂`-deficit has one negative direction); the record proves it for the pencil itself (`pen_noNegPlane`).
+
+## The latch with its map pinned: `PinnedLatch.lean` (`RH.PinnedLatch`)
+
+Tom, 2026-11-19: "Yes, pin it"; "every odd prime is all of the except 2" (with the Hecke prime `q = 2`, FLT's levels, every
+odd prime, are every level the latch can use). Compiled with `lake env lean`; no errors, no warnings; sealed whole
+(`Vendor/Whole/Nov19/PinnedLatch.lean`, 8 theorems, none outside `[propext, Classical.choice, Quot.sound]`); it loads with the
+other 176 whole-file modules.
+
+* **The map free is RH.** `exists_free_pencil_limit_of_rh`: under RH, one cusp vector `u` with a positive pencil, scaled
+  by `√(max(deficit, 0)/pen(u))` for each window, meets the hypotheses of `riemannHypothesis_of_pencil_limit` exactly;
+  `free_pencil_limit_iff_rh`. The Ramanujan bound is then used on one vector only. The other session's
+  `flt_ramanujan/FLTDeficitLatch.lean` (`rh_of_flt_deficit_limit`, standard axioms, committed by it as 005824475) has its map
+  free in the same way.
+* **Pinned.** `heckeL q`, the Hecke step as an `ℝ`-linear map; `Pinned B q`: an `ℝ`-linear map to the tower with
+  `Φ(T_q v) = T_q Φ(v)`; `Pinned.form v = Re⟪Φ v, Φ v⟫`; `pinned_pencil`: the pencil on the image is
+  `4q·form(v) − form(T_q v)`; **`riemannHypothesis_of_pinned_limit`**: those deficits converging to `ζ`'s deficit at `q` on
+  pole-free windows give RH, the Ramanujan bound used on the whole image.
+* **What a pinned map reads.** `pinned_pow`, `pinned_aeval`: it carries a real polynomial in the Hecke step to the same
+  polynomial in `T q`; `pinned_kills`: it vanishes on the image of `minpoly ℝ (T q)` in the Hecke step. By hand, not in Lean:
+  on windows that image is the windows whose transform vanishes where `minpoly(2√q cos(τ log q)) = 0`; with Ramanujan those
+  `τ` are real, the Satake points `(±θ_f + 2πk)/log q`. So a pinned map reads a window only through its transform at the
+  Satake points, the reading of the Brandt-sites route (row "Brandt sites and couplings"): the pinned latch's open input is
+  that route's, the Satake points and weights approaching `ζ`'s zero heights, chosen without the zeros.

@@ -29769,3 +29769,7 @@ transfers:
     node: whole:Vendor.Whole.Nov19.BrandtLatch
     stage: verified
     note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.BrandtLatch by lake build Vendor.Whole.Nov19.BrandtLatch, hashed in statements.lock; no statement file per theorem"
+  - source: "intake/raw/plans_2026-11-19/heat_step/PinnedLatch.lean@3e0c393dc (whole file)"
+    node: whole:Vendor.Whole.Nov19.PinnedLatch
+    stage: verified
+    note: "sealed as it is by scripts/seal_whole.py (Tom 2026-11-15: 'Yes, switch'): compiled once in module Vendor.Whole.Nov19.PinnedLatch by lake build Vendor.Whole.Nov19.PinnedLatch, hashed in statements.lock; no statement file per theorem"
