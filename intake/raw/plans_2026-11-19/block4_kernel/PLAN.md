@@ -21,7 +21,10 @@ level-3 kernel certificate (`plans_2026-11-08/level_three/kernel_block/`, `pfLev
   0.00211), entry radius `9·10⁻⁷⁷`, `λ_min(B̂) ∈ [3.13·10⁻¹³, 3.41·10⁻¹³]` by inertia on the midpoint (receipt arb `λ_cert = 3.29·10⁻¹³`).
   Output `block4_arb_J150.json`, `block4_arb.out`. (`entries4.py`, the mpmath copy of `entries.py`, is superseded: its
   row-parallel product lost precision in the workers, `X₀₀` 7.8·10⁵⁶ against −26.4549 serial and by quadrature.)
-- **C. Lean modules** at the new constants (`KernelBlock/`: `HalfWidth` for `log 2`, `FarFloor` at `T = 130` with three teeth,
+- **C. Lean modules** (`KernelBlock4/`, namespace `RH.LevelFour.KernelBlock`, built by `build.sh` into `.lake/block4_scratch` on
+  top of the built `Vendor.Nov08.Lvl3*`; the generic `MatrixBlock`, `Series`, `Ball`, `Poly` imported as built). Ported and compiled
+  (no errors, no warnings): `Defs` (`nJ = 150`, `blockX` on `[0, 130]`), `Glue` (`hK_of_block` at `x = 4`, `T = 130`, `J = 150`). Next:
+  `Expand`, `XExpand`, `HalfWidth`, `FarFloor`, `MinorantData`/`Minorant`, `Moments`, `Cert`/`CertData`/`CertTest`/`CertReal`. Was: Lean modules at the new constants (`KernelBlock/`: `HalfWidth` for `log 2`, `FarFloor` at `T = 130` with three teeth,
   `Minorant`/`MinorantData` from A, `Moments`, `XExpand` at the higher Taylor order, `Cert`/`CertData`/`CertTest`/`CertReal` at 150);
   kernel checks timed module by module (level 3: `CertTest` 244 s, `CertData` 81 s at 70).
 - **D. Glue:** `Block4` from the certificate; `widen_core_three_of_block` then gives `widen_core` at `n = 3` with no hypothesis.
