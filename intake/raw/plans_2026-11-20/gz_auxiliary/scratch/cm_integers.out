@@ -1,0 +1,19 @@
+d1      -7 d2      -8  sqrt(D)       7.5  primes dividing:     3 (largest 13)  log N        18.68  control: formula = resultant^2: True
+      X_eff     21.00   T(X_eff)      10.62   excess log N - T =        8.06   excess/X =    0.384   restricted factorial: excess/X =  0.201   share of log N on primes <= X_eff: 1.000
+d1      -7 d2     -11  sqrt(D)       8.8  primes dividing:     4 (largest 19)  log N        20.58  control: formula = resultant^2: True
+      X_eff     21.00   T(X_eff)       6.45   excess log N - T =       14.13   excess/X =    0.673   restricted factorial: excess/X =  0.368   share of log N on primes <= X_eff: 1.000
+d1     -11 d2     -19  sqrt(D)      14.5  primes dividing:     2 (largest 13)  log N        27.31  control: formula = resultant^2: True
+      X_eff     19.00   T(X_eff)      10.76   excess log N - T =       16.55   excess/X =    0.871   restricted factorial: excess/X =  0.307   share of log N on primes <= X_eff: 1.000
+d1     -23 d2     -31  sqrt(D)      26.7  primes dividing:    10 (largest 89)  log N       234.63  control: formula = resultant^2: True
+      X_eff    115.00   T(X_eff)      78.75   excess log N - T =      155.88   excess/X =    1.355   restricted factorial: excess/X =  0.188   share of log N on primes <= X_eff: 1.000
+d1     -47 d2     -59  sqrt(D)      52.7  primes dividing:    16 (largest 691)  log N       476.46  control: formula = resultant^2: True
+      X_eff    109.00   T(X_eff)      76.27   excess log N - T =      400.19   excess/X =    3.671   restricted factorial: excess/X =  0.157   share of log N on primes <= X_eff: 0.719
+d1    -103 d2    -107  sqrt(D)     105.0  primes dividing:    28 (largest 2753)  log N       665.30
+      X_eff    157.00   T(X_eff)     104.99   excess log N - T =      560.31   excess/X =    3.569   restricted factorial: excess/X =  0.217   share of log N on primes <= X_eff: 0.571
+d1   -1019 d2   -1031  sqrt(D)    1025.0  primes dividing:   246 (largest 262627)  log N     25891.03
+      X_eff    911.00   T(X_eff)     961.54   excess log N - T =    24929.49   excess/X =   27.365   restricted factorial: excess/X =  0.160   share of log N on primes <= X_eff: 0.576
+d1  -10007 d2  -10039  sqrt(D)   10023.0  primes dividing:  2490 (largest 12557429)  log N    445151.01
+      X_eff   5419.00   T(X_eff)    6405.95   excess log N - T =   438745.06   excess/X =   80.964   restricted factorial: excess/X =  0.153   share of log N on primes <= X_eff: 0.420
+x    100000: forced rounding over sqrt(x) < p <= x: R(x)/x = 0.57375   gamma = 0.57722   (gamma x - R)/sqrt(x) =    1.094
+x   1000000: forced rounding over sqrt(x) < p <= x: R(x)/x = 0.57606   gamma = 0.57722   (gamma x - R)/sqrt(x) =    1.157
+x  10000000: forced rounding over sqrt(x) < p <= x: R(x)/x = 0.57688   gamma = 0.57722   (gamma x - R)/sqrt(x) =    1.055
