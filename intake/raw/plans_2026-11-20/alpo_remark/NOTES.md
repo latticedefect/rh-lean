@@ -161,3 +161,35 @@ statement on its own hypotheses.
 - of the record: `dag/viewer/` data, `dag/triage/`, `dag/INVENTORY.md` beyond a search, `LIVE_PROOF.md` beyond its Stepanov,
   icosian and Bost lines; the families are rule-based, so a door's family is a reading of its hypothesis names, not of its
   proof.
+
+## Layer 3, the sign: which side theirs is, and what ours is (2026-11-20)
+
+Tom: "Yes, map the sign", then "the goal is to prove it in our framework with a elegant mechanism we have". Two Opus agents read,
+one their tree as text (`scratch/sign_side.md`, file:line throughout; nothing built or run), one our record from Lean
+(`scratch/ours_vs_one_type.md`). Their notes are reports; the Lean cited is what counts.
+
+Theirs (`sign_side.md`):
+- The first inequality on a prime sum on their path is an **upper** bound, `ch_top`: `ASK ≤ Main + error`, with
+  `ASK = Σ over inert p of 2 log p · Σ_i (a/p^i − w)⁺`: only prime powers whose Frobenius lies outside an index-2 subgroup, the
+  primes inert in `ℚ(√−d)`. It comes from divisibility: nonnegative gains and module lengths at the inert places, held under the
+  height of a nonzero auxiliary section. A proved identity turns `ASK − MAIN` into twisted Riesz sums with `Gz` at a plus
+  sign, so it lands on an upper bound of `Gm = Gz + Σ_χ (3o + 1)⁻¹ Re gChi`, and a windowed Landau lemma (the bound asked only
+  on windows `[Y, Y^{3/2}]`) gives no zero right of the line.
+- `ForcedSumCM` and `ForcedSumIdentity` are stated and never proved or applied; no statement of theirs bounds one CM type
+  alone. The host on the path has two primes (`q ≡ 3 (8)`, `d ≡ 7 (16)`, `q ∣ d + 1`), not the triquadratic one.
+- The multiplicity at an inert prime is a field `gain` with `0 ≤ gain ≤ 4|TT| a/p`; "Stepanov" occurs nowhere in the tree.
+- Not read by the agent: the proofs of the windowed Landau lemma, `colour_balance`, the `link_*` lemmas, the Ш bounds, `TLiftK`.
+
+Ours (`ours_vs_one_type.md`, and what was built from it):
+- Their `ASK` is our swap comb: the sealed sheet identity `RH.Connect.SheetIdentity`,
+  `weilFormK = 2·weilForm − 2·poleMoment² + flipFormChi + log 4·mass + 2·swapComb`, `swapComb` the primes that do not split in
+  `ℚ(i)` with weight `1 − χ₋₄(n)`. Only the flip term has a proved sign (`flipFormChi_nonneg`); the swap comb has none
+  (`autocorr` takes both signs). The door is `riemannHypothesis_of_sheetExcess`, equivalent to `PFLevel`.
+- No door of ours takes a one-sided bound on one CM type, or on one odd character without `ζ`. The latch doors ask their
+  convergence as a limit but their proofs use only that the limit is `≥ 0`.
+- The join of the inert primes to the Brandt modules level by level, the Hecke-2 trace as a count of coins at the level, and
+  the landing on `GzDoor` are `plans_2026-11-20/level_join/` (`LevelJoin.lean`, `HeckeTwoTrace.lean`); the one-type test is
+  `plans_2026-11-20/forced_sums/NOTES.md`. The same join in the Riesz weight with the coins and letters, and its fluctuation
+  to `10⁷`, is `plans_2026-11-20/latch_levels/`.
+- So the map's row 3 reads: their sign is an upper bound on the tails count of a CM field, from divisibility at the inert
+  primes; ours has the same tails count as an identity over the Brandt levels, and no inequality for it yet.

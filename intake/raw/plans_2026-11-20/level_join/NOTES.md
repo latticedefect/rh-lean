@@ -52,8 +52,28 @@ is equivalent to `PFLevel`, so it moves the open input and does not close it.
 | `LevelExcess`, `pfLevel_iff_levelExcess` | `PFLevel x` is the two CM forms covering the flip term, the conductors, the level comb and the prime powers |
 | **`riemannHypothesis_of_levelExcess`** | door: `LevelExcess n` at every integer `n ≥ 4` gives `RiemannHypothesis`, through the sealed `riemannHypothesis_of_pfLevel_ge_four` |
 
-`HeckeTwoTrace.lean` (the case `m = 2` and the pencil's trace on the 58 certificates) and `IcosianJoin.lean` (the icosian
-levels, where the count is `1 + χ` over the cyclotomic fields `F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`) are being written.
+`HeckeTwoTrace.lean` (namespace `RH.LevelJoin.HeckeTwo`; Tom: "put the Hecke-2 trace in Lean too", "gzdoor"; written by an
+Opus agent to a fixed statement list, compiled here in 17 s: no error, no warning; `HeckeTwoTrace.out`: the 16 printed
+theorems on `[propext, Classical.choice, Quot.sound]`; 245 theorems; generator `scratch/gen_hecke_two.py`).
+
+| statement | what it says |
+|---|---|
+| `chi4Z`, `chi3Z`, `chi8mZ`, `chi7mZ`, `chi15mZ`, `chi4_eq_chi4Z` | the five coins as integer functions of the residue; the record's `chi4` is the cast of `chi4Z` |
+| `traceTwo_q` (58) | at each frozen certificate `c_q`, `11 ≤ q ≤ 293`: `2·tr B₂ = (1 − χ₋₈(q)) + 2(1 − χ₋₇(q)) + (1 − χ₋₄(q))`, by `decide +kernel` |
+| `traceSq_q` (58) | `12·tr(B₂²) = (q − 1) + 9(1 − χ₋₄) + 24(1 − χ₋₁₅) + 16(1 − χ₋₃) + 12(1 − χ₋₇) + 24n` |
+| `pencilTrace_q`, `pencilTrace_nonneg_q` (58 each) | the cusp trace of the pencil `8 − T₂²`: `12·[8(n − 1) − (tr(B₂²) − 9)] = 5(q − 1) + 12 + 9(1 − χ₋₄) + 8(1 − χ₋₃) − 24(1 − χ₋₁₅) − 12(1 − χ₋₇)`, and it is `≥ 0` |
+| `levelSum`, `tails`, `levelSum_traceTwo`, `levelSum_of_traces` | for any weight `w` on the levels: `Σ_p w(p)·tr B₂(p) = ½·tails(χ₋₈) + tails(χ₋₇) + ½·tails(χ₋₄)`, `tails(χ) = Σ_p w(p)(1 − χ(p))` |
+| `levelSum_cuspTraceTwo` | the cusp trace `tr − 3` summed over the levels: `−Σ w − ½(Σ wχ₋₈ + 2Σ wχ₋₇ + Σ wχ₋₄)` |
+| `levelSum_traceTwo_window`, `levelSum_traceTwo_riesz` | the same with the window's weight and with the Riesz weight `log p (x/p − 1)` |
+| `dimSubMass_eq_prime`, `levelSum_dimSubMass`, `Sz_eq_levelSum`, `Gz_eq_levels` | in the Riesz weight: `Gz x = (12/7)(Σ_p w·(dim − mass) + ¼ Σ_p w χ₋₄ + ⅓ Σ_p w χ₋₃) + (prime powers) − x log x + (1 + γ)x` |
+| **`riemannHypothesis_of_levelRiesz`** | door: a one-sided bound `≤ C x^{½+ε}` on that right side gives `RiemannHypothesis`, through the sealed `RH.GzDoor.riemannHypothesis_of_Gz_bound` |
+
+The traces are checked on the 58 certificates; at other levels `levelSum_of_traces` takes the trace formula as its
+hypothesis. Being written: `IcosianJoin.lean` (the icosian levels, where the count is `1 + χ` over the cyclotomic fields
+`F(i)`, `F(ω)`, `ℚ(ζ₅)` of `F = ℚ(√5)`, and the towers), `LevinsonEnergy.lean` (the Hecke deficit as Levinson's energy times
+`1 −` the next reflection coefficient), `LatchClose.lean` (the latch from a lower bound, the φ⁴ witness of
+`thesis_rh/.../Phi4Scalar.lean` summed over the levels as that bound, ending at the coin door) and the test
+`scratch/phi4_lower.*`.
 
 ## Quick tests (`scratch/`, not receipts)
 

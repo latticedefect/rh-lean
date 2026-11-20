@@ -1,0 +1,235 @@
+theorem traceTwo_11 : 2 * trB c11 = traceTwoZ 11 := by decide +kernel
+theorem traceTwo_13 : 2 * trB c13 = traceTwoZ 13 := by decide +kernel
+theorem traceTwo_17 : 2 * trB c17 = traceTwoZ 17 := by decide +kernel
+theorem traceTwo_19 : 2 * trB c19 = traceTwoZ 19 := by decide +kernel
+theorem traceTwo_23 : 2 * trB c23 = traceTwoZ 23 := by decide +kernel
+theorem traceTwo_29 : 2 * trB c29 = traceTwoZ 29 := by decide +kernel
+theorem traceTwo_31 : 2 * trB c31 = traceTwoZ 31 := by decide +kernel
+theorem traceTwo_37 : 2 * trB c37 = traceTwoZ 37 := by decide +kernel
+theorem traceTwo_41 : 2 * trB c41 = traceTwoZ 41 := by decide +kernel
+theorem traceTwo_43 : 2 * trB c43 = traceTwoZ 43 := by decide +kernel
+theorem traceTwo_47 : 2 * trB c47 = traceTwoZ 47 := by decide +kernel
+theorem traceTwo_53 : 2 * trB c53 = traceTwoZ 53 := by decide +kernel
+theorem traceTwo_59 : 2 * trB c59 = traceTwoZ 59 := by decide +kernel
+theorem traceTwo_61 : 2 * trB c61 = traceTwoZ 61 := by decide +kernel
+theorem traceTwo_67 : 2 * trB c67 = traceTwoZ 67 := by decide +kernel
+theorem traceTwo_71 : 2 * trB c71 = traceTwoZ 71 := by decide +kernel
+theorem traceTwo_73 : 2 * trB c73 = traceTwoZ 73 := by decide +kernel
+theorem traceTwo_79 : 2 * trB c79 = traceTwoZ 79 := by decide +kernel
+theorem traceTwo_83 : 2 * trB c83 = traceTwoZ 83 := by decide +kernel
+theorem traceTwo_89 : 2 * trB c89 = traceTwoZ 89 := by decide +kernel
+theorem traceTwo_97 : 2 * trB c97 = traceTwoZ 97 := by decide +kernel
+theorem traceTwo_101 : 2 * trB c101 = traceTwoZ 101 := by decide +kernel
+theorem traceTwo_103 : 2 * trB c103 = traceTwoZ 103 := by decide +kernel
+theorem traceTwo_107 : 2 * trB c107 = traceTwoZ 107 := by decide +kernel
+theorem traceTwo_109 : 2 * trB c109 = traceTwoZ 109 := by decide +kernel
+theorem traceTwo_113 : 2 * trB c113 = traceTwoZ 113 := by decide +kernel
+theorem traceTwo_127 : 2 * trB c127 = traceTwoZ 127 := by decide +kernel
+theorem traceTwo_131 : 2 * trB c131 = traceTwoZ 131 := by decide +kernel
+theorem traceTwo_137 : 2 * trB c137 = traceTwoZ 137 := by decide +kernel
+theorem traceTwo_139 : 2 * trB c139 = traceTwoZ 139 := by decide +kernel
+theorem traceTwo_149 : 2 * trB c149 = traceTwoZ 149 := by decide +kernel
+theorem traceTwo_151 : 2 * trB c151 = traceTwoZ 151 := by decide +kernel
+theorem traceTwo_157 : 2 * trB c157 = traceTwoZ 157 := by decide +kernel
+theorem traceTwo_163 : 2 * trB c163 = traceTwoZ 163 := by decide +kernel
+theorem traceTwo_167 : 2 * trB c167 = traceTwoZ 167 := by decide +kernel
+theorem traceTwo_173 : 2 * trB c173 = traceTwoZ 173 := by decide +kernel
+theorem traceTwo_179 : 2 * trB c179 = traceTwoZ 179 := by decide +kernel
+theorem traceTwo_181 : 2 * trB c181 = traceTwoZ 181 := by decide +kernel
+theorem traceTwo_191 : 2 * trB c191 = traceTwoZ 191 := by decide +kernel
+theorem traceTwo_193 : 2 * trB c193 = traceTwoZ 193 := by decide +kernel
+theorem traceTwo_197 : 2 * trB c197 = traceTwoZ 197 := by decide +kernel
+theorem traceTwo_199 : 2 * trB c199 = traceTwoZ 199 := by decide +kernel
+theorem traceTwo_211 : 2 * trB c211 = traceTwoZ 211 := by decide +kernel
+theorem traceTwo_223 : 2 * trB c223 = traceTwoZ 223 := by decide +kernel
+theorem traceTwo_227 : 2 * trB c227 = traceTwoZ 227 := by decide +kernel
+theorem traceTwo_229 : 2 * trB c229 = traceTwoZ 229 := by decide +kernel
+theorem traceTwo_233 : 2 * trB c233 = traceTwoZ 233 := by decide +kernel
+theorem traceTwo_239 : 2 * trB c239 = traceTwoZ 239 := by decide +kernel
+theorem traceTwo_241 : 2 * trB c241 = traceTwoZ 241 := by decide +kernel
+theorem traceTwo_251 : 2 * trB c251 = traceTwoZ 251 := by decide +kernel
+theorem traceTwo_257 : 2 * trB c257 = traceTwoZ 257 := by decide +kernel
+theorem traceTwo_263 : 2 * trB c263 = traceTwoZ 263 := by decide +kernel
+theorem traceTwo_269 : 2 * trB c269 = traceTwoZ 269 := by decide +kernel
+theorem traceTwo_271 : 2 * trB c271 = traceTwoZ 271 := by decide +kernel
+theorem traceTwo_277 : 2 * trB c277 = traceTwoZ 277 := by decide +kernel
+theorem traceTwo_281 : 2 * trB c281 = traceTwoZ 281 := by decide +kernel
+theorem traceTwo_283 : 2 * trB c283 = traceTwoZ 283 := by decide +kernel
+theorem traceTwo_293 : 2 * trB c293 = traceTwoZ 293 := by decide +kernel
+
+theorem traceSq_11 : 12 * trBSq c11 = traceSqZ 11 2 := by decide +kernel
+theorem traceSq_13 : 12 * trBSq c13 = traceSqZ 13 1 := by decide +kernel
+theorem traceSq_17 : 12 * trBSq c17 = traceSqZ 17 2 := by decide +kernel
+theorem traceSq_19 : 12 * trBSq c19 = traceSqZ 19 2 := by decide +kernel
+theorem traceSq_23 : 12 * trBSq c23 = traceSqZ 23 3 := by decide +kernel
+theorem traceSq_29 : 12 * trBSq c29 = traceSqZ 29 3 := by decide +kernel
+theorem traceSq_31 : 12 * trBSq c31 = traceSqZ 31 3 := by decide +kernel
+theorem traceSq_37 : 12 * trBSq c37 = traceSqZ 37 3 := by decide +kernel
+theorem traceSq_41 : 12 * trBSq c41 = traceSqZ 41 4 := by decide +kernel
+theorem traceSq_43 : 12 * trBSq c43 = traceSqZ 43 4 := by decide +kernel
+theorem traceSq_47 : 12 * trBSq c47 = traceSqZ 47 5 := by decide +kernel
+theorem traceSq_53 : 12 * trBSq c53 = traceSqZ 53 5 := by decide +kernel
+theorem traceSq_59 : 12 * trBSq c59 = traceSqZ 59 6 := by decide +kernel
+theorem traceSq_61 : 12 * trBSq c61 = traceSqZ 61 5 := by decide +kernel
+theorem traceSq_67 : 12 * trBSq c67 = traceSqZ 67 6 := by decide +kernel
+theorem traceSq_71 : 12 * trBSq c71 = traceSqZ 71 7 := by decide +kernel
+theorem traceSq_73 : 12 * trBSq c73 = traceSqZ 73 6 := by decide +kernel
+theorem traceSq_79 : 12 * trBSq c79 = traceSqZ 79 7 := by decide +kernel
+theorem traceSq_83 : 12 * trBSq c83 = traceSqZ 83 8 := by decide +kernel
+theorem traceSq_89 : 12 * trBSq c89 = traceSqZ 89 8 := by decide +kernel
+theorem traceSq_97 : 12 * trBSq c97 = traceSqZ 97 8 := by decide +kernel
+theorem traceSq_101 : 12 * trBSq c101 = traceSqZ 101 9 := by decide +kernel
+theorem traceSq_103 : 12 * trBSq c103 = traceSqZ 103 9 := by decide +kernel
+theorem traceSq_107 : 12 * trBSq c107 = traceSqZ 107 10 := by decide +kernel
+theorem traceSq_109 : 12 * trBSq c109 = traceSqZ 109 9 := by decide +kernel
+theorem traceSq_113 : 12 * trBSq c113 = traceSqZ 113 10 := by decide +kernel
+theorem traceSq_127 : 12 * trBSq c127 = traceSqZ 127 11 := by decide +kernel
+theorem traceSq_131 : 12 * trBSq c131 = traceSqZ 131 12 := by decide +kernel
+theorem traceSq_137 : 12 * trBSq c137 = traceSqZ 137 12 := by decide +kernel
+theorem traceSq_139 : 12 * trBSq c139 = traceSqZ 139 12 := by decide +kernel
+theorem traceSq_149 : 12 * trBSq c149 = traceSqZ 149 13 := by decide +kernel
+theorem traceSq_151 : 12 * trBSq c151 = traceSqZ 151 13 := by decide +kernel
+theorem traceSq_157 : 12 * trBSq c157 = traceSqZ 157 13 := by decide +kernel
+theorem traceSq_163 : 12 * trBSq c163 = traceSqZ 163 14 := by decide +kernel
+theorem traceSq_167 : 12 * trBSq c167 = traceSqZ 167 15 := by decide +kernel
+theorem traceSq_173 : 12 * trBSq c173 = traceSqZ 173 15 := by decide +kernel
+theorem traceSq_179 : 12 * trBSq c179 = traceSqZ 179 16 := by decide +kernel
+theorem traceSq_181 : 12 * trBSq c181 = traceSqZ 181 15 := by decide +kernel
+theorem traceSq_191 : 12 * trBSq c191 = traceSqZ 191 17 := by decide +kernel
+theorem traceSq_193 : 12 * trBSq c193 = traceSqZ 193 16 := by decide +kernel
+theorem traceSq_197 : 12 * trBSq c197 = traceSqZ 197 17 := by decide +kernel
+theorem traceSq_199 : 12 * trBSq c199 = traceSqZ 199 17 := by decide +kernel
+theorem traceSq_211 : 12 * trBSq c211 = traceSqZ 211 18 := by decide +kernel
+theorem traceSq_223 : 12 * trBSq c223 = traceSqZ 223 19 := by decide +kernel
+theorem traceSq_227 : 12 * trBSq c227 = traceSqZ 227 20 := by decide +kernel
+theorem traceSq_229 : 12 * trBSq c229 = traceSqZ 229 19 := by decide +kernel
+theorem traceSq_233 : 12 * trBSq c233 = traceSqZ 233 20 := by decide +kernel
+theorem traceSq_239 : 12 * trBSq c239 = traceSqZ 239 21 := by decide +kernel
+theorem traceSq_241 : 12 * trBSq c241 = traceSqZ 241 20 := by decide +kernel
+theorem traceSq_251 : 12 * trBSq c251 = traceSqZ 251 22 := by decide +kernel
+theorem traceSq_257 : 12 * trBSq c257 = traceSqZ 257 22 := by decide +kernel
+theorem traceSq_263 : 12 * trBSq c263 = traceSqZ 263 23 := by decide +kernel
+theorem traceSq_269 : 12 * trBSq c269 = traceSqZ 269 23 := by decide +kernel
+theorem traceSq_271 : 12 * trBSq c271 = traceSqZ 271 23 := by decide +kernel
+theorem traceSq_277 : 12 * trBSq c277 = traceSqZ 277 23 := by decide +kernel
+theorem traceSq_281 : 12 * trBSq c281 = traceSqZ 281 24 := by decide +kernel
+theorem traceSq_283 : 12 * trBSq c283 = traceSqZ 283 24 := by decide +kernel
+theorem traceSq_293 : 12 * trBSq c293 = traceSqZ 293 25 := by decide +kernel
+
+theorem pencilTrace_11 : 12 * pencilZ c11 = pencilRHSZ 11 := by decide +kernel
+theorem pencilTrace_13 : 12 * pencilZ c13 = pencilRHSZ 13 := by decide +kernel
+theorem pencilTrace_17 : 12 * pencilZ c17 = pencilRHSZ 17 := by decide +kernel
+theorem pencilTrace_19 : 12 * pencilZ c19 = pencilRHSZ 19 := by decide +kernel
+theorem pencilTrace_23 : 12 * pencilZ c23 = pencilRHSZ 23 := by decide +kernel
+theorem pencilTrace_29 : 12 * pencilZ c29 = pencilRHSZ 29 := by decide +kernel
+theorem pencilTrace_31 : 12 * pencilZ c31 = pencilRHSZ 31 := by decide +kernel
+theorem pencilTrace_37 : 12 * pencilZ c37 = pencilRHSZ 37 := by decide +kernel
+theorem pencilTrace_41 : 12 * pencilZ c41 = pencilRHSZ 41 := by decide +kernel
+theorem pencilTrace_43 : 12 * pencilZ c43 = pencilRHSZ 43 := by decide +kernel
+theorem pencilTrace_47 : 12 * pencilZ c47 = pencilRHSZ 47 := by decide +kernel
+theorem pencilTrace_53 : 12 * pencilZ c53 = pencilRHSZ 53 := by decide +kernel
+theorem pencilTrace_59 : 12 * pencilZ c59 = pencilRHSZ 59 := by decide +kernel
+theorem pencilTrace_61 : 12 * pencilZ c61 = pencilRHSZ 61 := by decide +kernel
+theorem pencilTrace_67 : 12 * pencilZ c67 = pencilRHSZ 67 := by decide +kernel
+theorem pencilTrace_71 : 12 * pencilZ c71 = pencilRHSZ 71 := by decide +kernel
+theorem pencilTrace_73 : 12 * pencilZ c73 = pencilRHSZ 73 := by decide +kernel
+theorem pencilTrace_79 : 12 * pencilZ c79 = pencilRHSZ 79 := by decide +kernel
+theorem pencilTrace_83 : 12 * pencilZ c83 = pencilRHSZ 83 := by decide +kernel
+theorem pencilTrace_89 : 12 * pencilZ c89 = pencilRHSZ 89 := by decide +kernel
+theorem pencilTrace_97 : 12 * pencilZ c97 = pencilRHSZ 97 := by decide +kernel
+theorem pencilTrace_101 : 12 * pencilZ c101 = pencilRHSZ 101 := by decide +kernel
+theorem pencilTrace_103 : 12 * pencilZ c103 = pencilRHSZ 103 := by decide +kernel
+theorem pencilTrace_107 : 12 * pencilZ c107 = pencilRHSZ 107 := by decide +kernel
+theorem pencilTrace_109 : 12 * pencilZ c109 = pencilRHSZ 109 := by decide +kernel
+theorem pencilTrace_113 : 12 * pencilZ c113 = pencilRHSZ 113 := by decide +kernel
+theorem pencilTrace_127 : 12 * pencilZ c127 = pencilRHSZ 127 := by decide +kernel
+theorem pencilTrace_131 : 12 * pencilZ c131 = pencilRHSZ 131 := by decide +kernel
+theorem pencilTrace_137 : 12 * pencilZ c137 = pencilRHSZ 137 := by decide +kernel
+theorem pencilTrace_139 : 12 * pencilZ c139 = pencilRHSZ 139 := by decide +kernel
+theorem pencilTrace_149 : 12 * pencilZ c149 = pencilRHSZ 149 := by decide +kernel
+theorem pencilTrace_151 : 12 * pencilZ c151 = pencilRHSZ 151 := by decide +kernel
+theorem pencilTrace_157 : 12 * pencilZ c157 = pencilRHSZ 157 := by decide +kernel
+theorem pencilTrace_163 : 12 * pencilZ c163 = pencilRHSZ 163 := by decide +kernel
+theorem pencilTrace_167 : 12 * pencilZ c167 = pencilRHSZ 167 := by decide +kernel
+theorem pencilTrace_173 : 12 * pencilZ c173 = pencilRHSZ 173 := by decide +kernel
+theorem pencilTrace_179 : 12 * pencilZ c179 = pencilRHSZ 179 := by decide +kernel
+theorem pencilTrace_181 : 12 * pencilZ c181 = pencilRHSZ 181 := by decide +kernel
+theorem pencilTrace_191 : 12 * pencilZ c191 = pencilRHSZ 191 := by decide +kernel
+theorem pencilTrace_193 : 12 * pencilZ c193 = pencilRHSZ 193 := by decide +kernel
+theorem pencilTrace_197 : 12 * pencilZ c197 = pencilRHSZ 197 := by decide +kernel
+theorem pencilTrace_199 : 12 * pencilZ c199 = pencilRHSZ 199 := by decide +kernel
+theorem pencilTrace_211 : 12 * pencilZ c211 = pencilRHSZ 211 := by decide +kernel
+theorem pencilTrace_223 : 12 * pencilZ c223 = pencilRHSZ 223 := by decide +kernel
+theorem pencilTrace_227 : 12 * pencilZ c227 = pencilRHSZ 227 := by decide +kernel
+theorem pencilTrace_229 : 12 * pencilZ c229 = pencilRHSZ 229 := by decide +kernel
+theorem pencilTrace_233 : 12 * pencilZ c233 = pencilRHSZ 233 := by decide +kernel
+theorem pencilTrace_239 : 12 * pencilZ c239 = pencilRHSZ 239 := by decide +kernel
+theorem pencilTrace_241 : 12 * pencilZ c241 = pencilRHSZ 241 := by decide +kernel
+theorem pencilTrace_251 : 12 * pencilZ c251 = pencilRHSZ 251 := by decide +kernel
+theorem pencilTrace_257 : 12 * pencilZ c257 = pencilRHSZ 257 := by decide +kernel
+theorem pencilTrace_263 : 12 * pencilZ c263 = pencilRHSZ 263 := by decide +kernel
+theorem pencilTrace_269 : 12 * pencilZ c269 = pencilRHSZ 269 := by decide +kernel
+theorem pencilTrace_271 : 12 * pencilZ c271 = pencilRHSZ 271 := by decide +kernel
+theorem pencilTrace_277 : 12 * pencilZ c277 = pencilRHSZ 277 := by decide +kernel
+theorem pencilTrace_281 : 12 * pencilZ c281 = pencilRHSZ 281 := by decide +kernel
+theorem pencilTrace_283 : 12 * pencilZ c283 = pencilRHSZ 283 := by decide +kernel
+theorem pencilTrace_293 : 12 * pencilZ c293 = pencilRHSZ 293 := by decide +kernel
+
+theorem pencilTrace_nonneg_11 : 0 ≤ pencilZ c11 := by decide +kernel
+theorem pencilTrace_nonneg_13 : 0 ≤ pencilZ c13 := by decide +kernel
+theorem pencilTrace_nonneg_17 : 0 ≤ pencilZ c17 := by decide +kernel
+theorem pencilTrace_nonneg_19 : 0 ≤ pencilZ c19 := by decide +kernel
+theorem pencilTrace_nonneg_23 : 0 ≤ pencilZ c23 := by decide +kernel
+theorem pencilTrace_nonneg_29 : 0 ≤ pencilZ c29 := by decide +kernel
+theorem pencilTrace_nonneg_31 : 0 ≤ pencilZ c31 := by decide +kernel
+theorem pencilTrace_nonneg_37 : 0 ≤ pencilZ c37 := by decide +kernel
+theorem pencilTrace_nonneg_41 : 0 ≤ pencilZ c41 := by decide +kernel
+theorem pencilTrace_nonneg_43 : 0 ≤ pencilZ c43 := by decide +kernel
+theorem pencilTrace_nonneg_47 : 0 ≤ pencilZ c47 := by decide +kernel
+theorem pencilTrace_nonneg_53 : 0 ≤ pencilZ c53 := by decide +kernel
+theorem pencilTrace_nonneg_59 : 0 ≤ pencilZ c59 := by decide +kernel
+theorem pencilTrace_nonneg_61 : 0 ≤ pencilZ c61 := by decide +kernel
+theorem pencilTrace_nonneg_67 : 0 ≤ pencilZ c67 := by decide +kernel
+theorem pencilTrace_nonneg_71 : 0 ≤ pencilZ c71 := by decide +kernel
+theorem pencilTrace_nonneg_73 : 0 ≤ pencilZ c73 := by decide +kernel
+theorem pencilTrace_nonneg_79 : 0 ≤ pencilZ c79 := by decide +kernel
+theorem pencilTrace_nonneg_83 : 0 ≤ pencilZ c83 := by decide +kernel
+theorem pencilTrace_nonneg_89 : 0 ≤ pencilZ c89 := by decide +kernel
+theorem pencilTrace_nonneg_97 : 0 ≤ pencilZ c97 := by decide +kernel
+theorem pencilTrace_nonneg_101 : 0 ≤ pencilZ c101 := by decide +kernel
+theorem pencilTrace_nonneg_103 : 0 ≤ pencilZ c103 := by decide +kernel
+theorem pencilTrace_nonneg_107 : 0 ≤ pencilZ c107 := by decide +kernel
+theorem pencilTrace_nonneg_109 : 0 ≤ pencilZ c109 := by decide +kernel
+theorem pencilTrace_nonneg_113 : 0 ≤ pencilZ c113 := by decide +kernel
+theorem pencilTrace_nonneg_127 : 0 ≤ pencilZ c127 := by decide +kernel
+theorem pencilTrace_nonneg_131 : 0 ≤ pencilZ c131 := by decide +kernel
+theorem pencilTrace_nonneg_137 : 0 ≤ pencilZ c137 := by decide +kernel
+theorem pencilTrace_nonneg_139 : 0 ≤ pencilZ c139 := by decide +kernel
+theorem pencilTrace_nonneg_149 : 0 ≤ pencilZ c149 := by decide +kernel
+theorem pencilTrace_nonneg_151 : 0 ≤ pencilZ c151 := by decide +kernel
+theorem pencilTrace_nonneg_157 : 0 ≤ pencilZ c157 := by decide +kernel
+theorem pencilTrace_nonneg_163 : 0 ≤ pencilZ c163 := by decide +kernel
+theorem pencilTrace_nonneg_167 : 0 ≤ pencilZ c167 := by decide +kernel
+theorem pencilTrace_nonneg_173 : 0 ≤ pencilZ c173 := by decide +kernel
+theorem pencilTrace_nonneg_179 : 0 ≤ pencilZ c179 := by decide +kernel
+theorem pencilTrace_nonneg_181 : 0 ≤ pencilZ c181 := by decide +kernel
+theorem pencilTrace_nonneg_191 : 0 ≤ pencilZ c191 := by decide +kernel
+theorem pencilTrace_nonneg_193 : 0 ≤ pencilZ c193 := by decide +kernel
+theorem pencilTrace_nonneg_197 : 0 ≤ pencilZ c197 := by decide +kernel
+theorem pencilTrace_nonneg_199 : 0 ≤ pencilZ c199 := by decide +kernel
+theorem pencilTrace_nonneg_211 : 0 ≤ pencilZ c211 := by decide +kernel
+theorem pencilTrace_nonneg_223 : 0 ≤ pencilZ c223 := by decide +kernel
+theorem pencilTrace_nonneg_227 : 0 ≤ pencilZ c227 := by decide +kernel
+theorem pencilTrace_nonneg_229 : 0 ≤ pencilZ c229 := by decide +kernel
+theorem pencilTrace_nonneg_233 : 0 ≤ pencilZ c233 := by decide +kernel
+theorem pencilTrace_nonneg_239 : 0 ≤ pencilZ c239 := by decide +kernel
+theorem pencilTrace_nonneg_241 : 0 ≤ pencilZ c241 := by decide +kernel
+theorem pencilTrace_nonneg_251 : 0 ≤ pencilZ c251 := by decide +kernel
+theorem pencilTrace_nonneg_257 : 0 ≤ pencilZ c257 := by decide +kernel
+theorem pencilTrace_nonneg_263 : 0 ≤ pencilZ c263 := by decide +kernel
+theorem pencilTrace_nonneg_269 : 0 ≤ pencilZ c269 := by decide +kernel
+theorem pencilTrace_nonneg_271 : 0 ≤ pencilZ c271 := by decide +kernel
+theorem pencilTrace_nonneg_277 : 0 ≤ pencilZ c277 := by decide +kernel
+theorem pencilTrace_nonneg_281 : 0 ≤ pencilZ c281 := by decide +kernel
+theorem pencilTrace_nonneg_283 : 0 ≤ pencilZ c283 := by decide +kernel
+theorem pencilTrace_nonneg_293 : 0 ≤ pencilZ c293 := by decide +kernel
