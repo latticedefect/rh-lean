@@ -44,5 +44,18 @@ the count from Galois-cohomology lengths over the 2-power cyclotomic tower (abse
 "theta lift" 1 hit).
 
 ## Not read
-Below these layers: `ExplicitFormulaErrorOfHostConditions`, the Ш bounds' proofs, `TLiftK`'s proof, `PublishedInputs` (475
+Below these layers: the Ш bounds' proofs, `TLiftK`'s proof, `PublishedInputs` (475
 files), the Stepanov determinant itself. Nothing here is built or run.
+
+## Read 2026-11-21: where the tree's cancellation enters (Tom: "we shoud really change the brandt towers to Iwasawa towers", "via the iconsin")
+Text only, `.lake/alpo/x/lean/src`. `Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean`
+(168 lines): `EAtH` (`:144`) has the field `bdG : H.BoundedCharsPointwise Λ.KEPT x eps`, the host characters' sums
+`‖GP ψ x‖ ≤ x^{1/2+ε}` (GRH strength for the host; our `RH.AlpoSkeleton.Core.host_on_windows`), and
+`EAtH.explicit_formula_error_of_host_conditions` (`:155`) only repackages `HostConditions`, taking `bdG` from its field `c1`.
+`HostConditions` (`TotientGaloisClasses/Analytic.lean`; also `QuadraticCharacters/A0InfStabilizerTrivial.lean`) has
+`c : Q.BoundedCharsPointwise ∨ Q.BoundedCharsMeanSquare`, where `BoundedCharsMeanSquare` (`QuadraticCharacters/ExceptionalCharacterCondition.lean:41`
+ff.) is `Σ_{ψ ∈ bounded} ∫_{X^{1/J}}^{X} ‖GP ψ y‖² y^{−1−2ε} dy/y ≤ 1`: a mean square over the family of host characters, the
+large-sieve type of cancellation across a family. Reading: the tree's cross-family cancellation is that mean square (a good host
+at each `x`), and the level's bound then rests on the per-unit inequality, which `VWin` (Ш lengths over the 2-power cyclotomic
+tower) is meant to supply. Not read: who proves `c` (the `supplyChi` chain, `QH.pairEx`, `MeanSquareBounds/pairEx.lean:112`) and the
+Ш-length proofs.
