@@ -10,7 +10,10 @@ dag/routes.jsonl (the sealed statements). The modules are those whose source lie
 plans_2026-11-21/. A theorem is counted as proved when its axiom line has no sorryAx. The scope badge (every level / finite)
 is scripts/viewer.py's scope_of, a reading of the statement's text. Nothing on the page is a number from a computation;
 files that are not on the intake map (they need build paths scripts/intake_graph.py does not supply) are listed by name
-with their own recorded axiom lines. No library: HTML, CSS and JS inline (scripts/receiptlib.py). Run from the repo root
+with their own recorded axiom lines. The first section draws the cusp forms of the 58 certified levels and the zeros of zeta
+on the torus of Satake angles at 2 and 3 and in the cube of the angles at 2, 3, 5, from
+intake/raw/plans_2026-11-21/exponent_torus/scratch/torus_data.json (Sage's Brandt matrices, checked at 2 against the Lean
+certificates; PARI's zeros), computed in the browser: pictures of the definitions. No library: HTML, CSS and JS inline (scripts/receiptlib.py). Run from the repo root
 with /usr/bin/python3."""
 import html, json, os, re, sys
 from collections import Counter, defaultdict
@@ -20,6 +23,9 @@ import receiptlib as L  # noqa: E402
 from viewer import scope_of  # noqa: E402
 
 DATES = ('plans_2026-11-20', 'plans_2026-11-21')
+TORUS = ('intake', 'raw', 'plans_2026-11-21', 'exponent_torus', 'scratch', 'torus_data.json')
+GEO_NAMES = ['RH.KerrModeMap.hecke_eq_cos', 'RH.ExponentLadder.pw_double_norm', 'RH.ExponentDeficit.deficit_eq',
+             'RH.HconvCore.hconv_iff_coin_pays']
 
 # the statements shown in full, by what they are about; each is looked up in Lean's output (a missing one is said so)
 GROUPS = [
@@ -52,6 +58,77 @@ OFF_MAP = [('intake/raw/plans_2026-11-21/closed_polynomial/ExponentEveryLevel.le
            ('intake/raw/plans_2026-11-20/level_join/FamilyJoin.lean', 'intake/raw/plans_2026-11-20/level_join/FamilyJoin.out'),
            ('intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean', None), ('intake/raw/plans_2026-11-20/alpo_skeleton/Core.lean', None),
            ('intake/raw/plans_2026-11-20/alpo_formalism/ChebyshevAverage.lean', None), ('intake/raw/plans_2026-11-20/alpo_formalism/FamilyW3.lean', None)]
+
+
+GEO_SCRIPT = r'''
+const T = D.T, PI = Math.PI, LG = [Math.log(2), Math.log(3), Math.log(5)];
+const fold = a => Math.acos(Math.max(-1, Math.min(1, Math.cos(a))));
+const QS = T.levels.map(l => l.q), QMIN = Math.min(...QS), QMAX = Math.max(...QS);
+const hue = q => 215 - 190 * (Math.log(q) - Math.log(QMIN)) / (Math.log(QMAX) - Math.log(QMIN));
+const ST = {x: 1, lev: 'all', zeros: true, H: 60, rot: {tor: [0.7, 0.55], cell: [0.75, 0.45]}};
+const ZS = () => T.zeros.filter(z => z <= ST.H), ZC = () => cssv('--equiv');
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function forms(){ const out = []; for (const l of T.levels) if (ST.lev === 'all' || +ST.lev === l.q) for (const f of l.forms) out.push({q: l.q, th: [f[0], f[1], f[2]]}); return out; }
+function canvas(id, ratio){ const cv = $(id), W = Math.max(260, cv.parentElement.clientWidth - 28), H = Math.round(W * ratio), dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, W, H]; }
+function dot(g, x, y, r, col){ g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 2 * PI); g.fill(); }
+// the flat cell [0, pi]^2 of the angles at 2 and 3
+function drawSquare(){ const [g, W, H] = canvas('sq', 1), m = 46, S = Math.min(W, H) - 2 * m, X = a => m + S * a / PI, Y = b => m + S - S * b / PI;
+  g.clearRect(0, 0, W, H); g.strokeStyle = cssv('--line'); g.lineWidth = 1; g.strokeRect(m, m, S, S);
+  g.fillStyle = cssv('--muted'); g.font = '12px system-ui'; g.textAlign = 'center';
+  [[0, '0'], [PI / 2, 'π/2'], [PI, 'π']].forEach(([v, t]) => { g.fillText(t, X(v), m + S + 16); g.textAlign = 'right'; g.fillText(t, m - 6, Y(v) + 4); g.textAlign = 'center';
+    g.strokeStyle = cssv('--grid'); g.beginPath(); g.moveTo(X(v), m); g.lineTo(X(v), m + S); g.moveTo(m, Y(v)); g.lineTo(m + S, Y(v)); g.stroke(); });
+  g.fillText('θ at 2', m + S / 2, m + S + 30); g.save(); g.translate(10, m + S / 2); g.rotate(-PI / 2); g.fillText('θ at 3', 0, 0); g.restore();
+  const F = forms();
+  for (const f of F) dot(g, X(fold(ST.x * f.th[0])), Y(fold(ST.x * f.th[1])), 2.4, `hsla(${hue(f.q)},70%,48%,0.75)`);
+  if (ST.zeros){ const Tm = ST.H * ST.x, zc = ZC(); g.strokeStyle = zc; g.globalAlpha = 0.45; g.lineWidth = 1; g.beginPath();
+    for (let t = 0, k = 0; t <= Tm; t += 0.005, k++){ const px = X(fold(t * LG[0])), py = Y(fold(t * LG[1])); k ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); g.globalAlpha = 1;
+    for (const z of ZS()){ dot(g, X(fold(ST.x * z * LG[0])), Y(fold(ST.x * z * LG[1])), 4, cssv('--panel')); dot(g, X(fold(ST.x * z * LG[0])), Y(fold(ST.x * z * LG[1])), 3, zc); } }
+  $('sq-stats').textContent = `${F.length} cusp forms${ST.lev === 'all' ? ' of the 58 certified levels' : ' of level ' + ST.lev}` + (ST.zeros ? `; ${ZS().length} zeros of ζ with 0 < γ ≤ ${ST.H}, on the line drawn up to height ${ST.H * ST.x}` : '') + `; rung x = ${ST.x}`; }
+// 3D: orthographic view, rotation by dragging
+function proj(p, rot){ const [a, b] = rot, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+  const x1 = ca * p[0] - sa * p[1], y1 = sa * p[0] + ca * p[1]; return [x1, cb * p[2] - sb * y1, sb * p[2] + cb * y1]; }
+function drag(id, key, redraw){ const cv = $(id); let last = null;
+  cv.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!last) return; ST.rot[key][0] += (e.clientX - last[0]) * 0.01; ST.rot[key][1] += (e.clientY - last[1]) * 0.01; last = [e.clientX, e.clientY]; redraw(); });
+  cv.addEventListener('pointerup', () => { last = null; }); }
+// the torus: the full angle at 2 around, the full angle at 3 through; a form is the four points (±θ2, ±θ3)
+function drawTorus(){ const [g, W, H] = canvas('tor', 0.78), R = 1, r = 0.45, sc = Math.min(W, H) * 0.32, cx = W / 2, cy = H / 2, rot = ST.rot.tor;
+  const P = (u, v) => proj([(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)], rot);
+  g.clearRect(0, 0, W, H); g.strokeStyle = cssv('--grid'); g.lineWidth = 1;
+  for (let i = 0; i < 24; i++){ g.beginPath(); for (let j = 0; j <= 48; j++){ const q = P(2 * PI * i / 24, 2 * PI * j / 48); j ? g.lineTo(cx + sc * q[0], cy - sc * q[1]) : g.moveTo(cx + sc * q[0], cy - sc * q[1]); } g.stroke(); }
+  for (let j = 0; j < 12; j++){ g.beginPath(); for (let i = 0; i <= 96; i++){ const q = P(2 * PI * i / 96, 2 * PI * j / 12); i ? g.lineTo(cx + sc * q[0], cy - sc * q[1]) : g.moveTo(cx + sc * q[0], cy - sc * q[1]); } g.stroke(); }
+  const pts = [];
+  for (const f of forms()) for (const s2 of [1, -1]) for (const s3 of [1, -1]) pts.push([P(s2 * ST.x * f.th[0], s3 * ST.x * f.th[1]), `hsla(${hue(f.q)},70%,48%,`, 2.2]);
+  if (ST.zeros){ const Tm = ST.H * ST.x, zc = ZC(); g.strokeStyle = zc; g.globalAlpha = 0.4; g.beginPath();
+    for (let t = -Tm, k = 0; t <= Tm; t += 0.01, k++){ const q = P(t * LG[0], t * LG[1]); k ? g.lineTo(cx + sc * q[0], cy - sc * q[1]) : g.moveTo(cx + sc * q[0], cy - sc * q[1]); } g.stroke(); g.globalAlpha = 1;
+    for (const z of ZS()) for (const s of [1, -1]) pts.push([P(s * ST.x * z * LG[0], s * ST.x * z * LG[1]), zc, 3.4]); }
+  pts.sort((a, b) => a[0][2] - b[0][2]);
+  for (const [q, c, rr] of pts){ const al = 0.35 + 0.6 * (q[2] + 1.5) / 3; dot(g, cx + sc * q[0], cy - sc * q[1], rr, c.endsWith(',') ? c + al.toFixed(2) + ')' : c); } }
+// the cell [0, pi]^3 of the angles at 2, 3, 5
+function drawCell(){ const [g, W, H] = canvas('cell', 0.78), sc = Math.min(W, H) * 0.52, cx = W / 2, cy = H / 2, rot = ST.rot.cell;
+  const P = c => proj([c[0] / PI - 0.5, c[1] / PI - 0.5, c[2] / PI - 0.5], rot), sx = q => cx + sc * q[0], sy = q => cy - sc * q[1];
+  g.clearRect(0, 0, W, H); g.strokeStyle = cssv('--muted'); g.lineWidth = 1;
+  const V = [0, 1].flatMap(a => [0, 1].flatMap(b => [0, 1].map(c => [a * PI, b * PI, c * PI])));
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++){ const d = V[i].filter((v, k) => v !== V[j][k]).length; if (d !== 1) continue;
+    const a = P(V[i]), b = P(V[j]); g.beginPath(); g.moveTo(sx(a), sy(a)); g.lineTo(sx(b), sy(b)); g.stroke(); }
+  g.fillStyle = cssv('--ink'); g.font = '12px system-ui';
+  [[[PI * 1.08, 0, 0], 'θ at 2'], [[0, PI * 1.08, 0], 'θ at 3'], [[0, 0, PI * 1.08], 'θ at 5']].forEach(([c, t]) => { const q = P(c); g.fillText(t, sx(q) - 14, sy(q)); });
+  const pts = [];
+  for (const f of forms()) pts.push([P([fold(ST.x * f.th[0]), fold(ST.x * f.th[1]), fold(ST.x * f.th[2])]), `hsla(${hue(f.q)},70%,48%,`, 2.3]);
+  if (ST.zeros){ const Tm = ST.H * ST.x, zc = ZC(); g.strokeStyle = zc; g.globalAlpha = 0.4; g.beginPath();
+    for (let t = 0, k = 0; t <= Tm; t += 0.005, k++){ const q = P([fold(t * LG[0]), fold(t * LG[1]), fold(t * LG[2])]); k ? g.lineTo(sx(q), sy(q)) : g.moveTo(sx(q), sy(q)); } g.stroke(); g.globalAlpha = 1;
+    for (const z of ZS()) pts.push([P([fold(ST.x * z * LG[0]), fold(ST.x * z * LG[1]), fold(ST.x * z * LG[2])]), zc, 3.4]); }
+  pts.sort((a, b) => a[0][2] - b[0][2]);
+  for (const [q, c, rr] of pts){ const al = 0.35 + 0.6 * (q[2] + 0.9) / 1.8; dot(g, sx(q), sy(q), rr, c.endsWith(',') ? c + al.toFixed(2) + ')' : c); } }
+function drawAll(){ drawSquare(); drawTorus(); drawCell(); }
+{ const sel = $('glev'); T.levels.forEach(l => { const o = document.createElement('option'); o.value = l.q; o.textContent = `level ${l.q} (${l.forms.length} forms)`; sel.appendChild(o); });
+  sel.addEventListener('change', () => { ST.lev = sel.value; drawAll(); });
+  $('grung').addEventListener('input', e => { ST.x = +e.target.value; $('grung-v').textContent = ST.x; drawAll(); });
+  $('gH').addEventListener('input', e => { ST.H = +e.target.value; $('gH-v').textContent = ST.H; drawAll(); });
+  $('gzeros').addEventListener('click', e => { ST.zeros = !ST.zeros; e.target.classList.toggle('on', ST.zeros); drawAll(); });
+  drag('tor', 'tor', drawTorus); drag('cell', 'cell', drawCell); addEventListener('resize', drawAll); drawAll(); }
+'''
 
 
 def esc(s):
@@ -194,7 +271,57 @@ def main():
     groups = ''.join(
         f'<section id="{gid}"><h2>{esc(title)}</h2><p class="lede">{esc(lede)}</p>{L.lean_card(names)}</section>'
         for gid, title, lede, names in GROUPS)
-    body = f'''
+    T = json.load(open(L.P(*TORUS), encoding='utf-8'))
+    chk = T['checks']
+    geo = f'''
+<section id="geo">
+  <h2>On the torus and in the Kerr cell</h2>
+  <p class="lede">An eigenvalue of a Hecke operator T<sub>ℓ</sub> on a cusp form is 2√ℓ·cos θ<sub>ℓ</sub>, the identity
+  ℓ<sup>ρ</sup> + ℓ<sup>1−ρ</sup> = 2√ℓ·cos(ω(ρ) log ℓ) with ω(ρ) = −i(ρ − ½), so 2√ℓ·cos(γ log ℓ) for ρ = ½ + iγ, is
+  <span class="mono">RH.KerrModeMap.hecke_eq_cos</span>, and in
+  exponents the rung x of either is 2ℓ<sup>x/2</sup>·cos(xθ): a rung multiplies the angle. So every cusp form of a level is a
+  point of a torus of angles, one angle per prime, and every zero ½ + iγ of ζ is the point (γ log 2, γ log 3, …): all of ζ's
+  zeros lie on one straight line through the origin, of slope log 3 / log 2 on the torus of 2 and 3. A rung x sends a form's
+  angles θ to xθ, and moves ζ's points along that same line, to height xγ.</p>
+  <div class="controls">
+    <div class="ctl"><label>rung x = <b id="grung-v">1</b></label><input id="grung" type="range" min="1" max="8" step="1" value="1"></div>
+    <div class="ctl" style="flex:0 0 auto;min-width:0"><label for="glev">levels</label><select id="glev" class="btn"><option value="all">all 58 certified levels</option></select></div>
+    <div class="ctl"><label>ζ's zeros up to height <b id="gH-v">60</b></label><input id="gH" type="range" min="15" max="300" step="5" value="60"></div>
+    <button class="btn on" id="gzeros">ζ's zeros</button>
+  </div>
+  <div class="grid2">
+    <div class="chart"><h4>The cell of the angles at 2 and 3</h4><div class="cap">each dot a cusp form (colour: its level, blue 11 to
+      orange 293); purple: ζ's zeros at (γ log 2, γ log 3) on their line, each angle folded into [0, π] (θ and −θ give one eigenvalue), so ζ's line
+      becomes a billiard path</div><canvas id="sq"></canvas><p class="note" id="sq-stats"></p></div>
+    <div class="chart"><h4>The torus of the angles at 2 and 3 (drag to turn)</h4><div class="cap">the full angle at 2 around, at 3
+      through; a form is the four points (±θ₂, ±θ₃), a zero the two points ±(γ log 2, γ log 3); ζ's line winds round the torus without
+      closing, since log 3 / log 2 is irrational</div><canvas id="tor"></canvas></div>
+  </div>
+  <div class="grid2">
+    <div class="chart"><h4>The Kerr cell: the angles at 2, 3, 5 (drag to turn)</h4><div class="cap">the cube [0, π]³ of the angles
+      at the three primes of the Kerr page's cell {{2, 3, 5}}; the same forms and the same zeros, ζ's line folded into the cube</div>
+      <canvas id="cell"></canvas></div>
+    <div class="chart"><h4>What is checked, and what is drawn</h4>
+      <ul class="note">
+        <li>The angles at 2 are those of the Lean certificates <span class="mono">c11 … c293</span>: Sage's B(2) has the same
+          spectrum at all {chk['levels']} levels (largest difference {chk['max |spectrum(Sage B2) - spectrum(Lean certificate)|']:.1e}).</li>
+        <li>The angles at 3 and 5 are computed (Sage's Brandt matrices, diagonalised with B(2); residual
+          {chk['max |B_l v - lambda v| after joint diagonalisation']:.1e}); they are not in Lean. Every one is real: the largest
+          |λ<sub>ℓ</sub>|/2√ℓ over the {chk['forms']} forms is {chk['max over forms of |lambda_l| / 2 sqrt l, l = 2, 3, 5']:.4f}, as FLT's
+          bound at every level (<span class="mono">RH.FLTRamanujan.Levels.ramanujan_every_level</span>) says.</li>
+        <li>Spot checks against the elliptic curves of those conductors: level 11 gives (a₂, a₃, a₅) = (−2, −1, 1), level 37 gives
+          (−2, −3, −2) and (0, 1, 0).</li>
+        <li>ζ's zeros: PARI's <span class="mono">lfunzeros</span>, {chk['zeros up to 300']} zeros with 0 &lt; γ ≤ 300. They are
+          found on the critical line, so this draws the line; it does not test it.</li>
+        <li>A zero off the line, ½ + δ + iγ with δ ≠ 0, has the complex angle (γ − iδ) log ℓ: it is not a point of the torus or
+          the cell. The forms of every level are points of the cell at every rung: <span class="mono">rung_every_level</span>, on
+          <span class="mono">ramanujan_every_level</span>, given the twenty FLT statements it takes as hypotheses (axiom lines in
+          <span class="mono">ExponentEveryLevel.out</span>; not on the intake map).</li>
+      </ul></div>
+  </div>
+  {L.lean_card(GEO_NAMES)}
+</section>'''
+    body = geo + f'''
 <section id="landed">
   <h2>What is in Lean</h2>
   <p class="lede">The intake modules of 20 and 21 November that compile on the intake map, read off Lean: each theorem's
@@ -230,12 +357,14 @@ def main():
 '''
     footer = ('Generated by <span class="mono">scripts/newview.py</span>. Every row, count, arrow and badge: <span class="mono">dag/intake_graph.jsonl</span> '
               '(Lean\'s output for the compiled intake modules) and <span class="mono">dag/routes.jsonl</span>; the scope badge is a reading of the '
-              'statement\'s text (<span class="mono">scripts/viewer.py</span>, <span class="mono">scope_of</span>). No number on this page comes from a computation.')
+              'statement\'s text (<span class="mono">scripts/viewer.py</span>, <span class="mono">scope_of</span>). The torus and the cell: the angles from '
+              '<span class="mono">intake/raw/plans_2026-11-21/exponent_torus/scratch/torus_data.json</span> (Sage and PARI, checked against the Lean '
+              'certificates at 2), drawn in this browser; pictures of the definitions, not statuses. No other number on this page comes from a computation.')
     short = {'exp': 'Exponents', 'closed': 'Closed polynomial', 'pencil': 'Pencils', 'hconv': 'hconv', 'hodge': 'Kernel of ξ', 'rungs': 'Rungs'}
-    anchors = [('landed', 'In Lean'), ('doors-s', 'Doors')] + [(g[0], short[g[0]]) for g in GROUPS]
+    anchors = [('geo', 'Torus and cell'), ('landed', 'In Lean'), ('doors-s', 'Doors')] + [(g[0], short[g[0]]) for g in GROUPS]
     out = L.P('dag', 'viewer', 'new.html')
     with open(out, 'w', encoding='utf-8') as f:
-        f.write(L.page('new.html', 'New in Lean: 20 and 21 November', anchors, body, footer, {}, ''))
+        f.write(L.page('new.html', 'New in Lean: 20 and 21 November', anchors, body, footer, {'T': T}, GEO_SCRIPT))
     missing = [n for _g, _t, _l, ns in GROUPS for n in ns if n not in L.lean()['R'] and n not in L.lean()['I']]
     print(f'newview: {len(mods)} modules, {tot} theorems ({proved} with no sorryAx), {len(doors)} doors or equivalences, '
           f'{ev} every level, {fi} finite, {ne} module arrows; named statements missing: {missing or "none"}; '
