@@ -40,3 +40,30 @@ stepanov").
 - the trivial systems fail (c): the factorial (`m = 1`) misses by `γx` (`RH.GzAuxiliary.Gz_le_factorial`), the rounding auxiliary
   (`exists_aux_rounding_once`) has its size only through the count, the CM-point integers miss by more
   (`gz_auxiliary/scratch/cm_integers.out`).
+
+## Quick test: the Vandermonde as the candidate `Z` (Tom: "Yes, try one"; scratch, not a receipt)
+At the trivial character (the `Gz` door, `x = N`): Stepanov's interpolation determinant on integer points,
+`V_N = Π_{1≤i<j≤N} (j − i)`, with multiplicity `m = N/2`. Divisibility for a reason: for every modulus `q`,
+`D_q := Σ_{i<j, q | j−i} 1 = m (N/q − 1) + r(q − r)/(2q)`, `r = N mod q`, so `v_p(V_N) ≥ m s_p` at every prime power with no
+knowledge of the primes, and the count condition holds. Size from the construction: `log V_N = Σ_{d<N} (N − d) log d`.
+- `scratch/vandermonde.py`, `.out` (`N = 50 … 20000`): the count holds at every `N`; `Σ_p v_p log p = log V_N` to rounding; the
+  excess per copy is `E/m = (γ − ½) N + log 2π` to three decimals (`1546.151` at `N = 20000`), against the factorial's `γN`
+  (`11550.2`); `E/m = Gz(N) + surplus/m` exactly, with `Gz(N)` between `1.5` and `2.0` (near `log 2π`). An unconditional bound
+  `Gz(N) ≤ (γ − ½)N + log 2π + o(1)`, linear.
+- Weighted (confluent) Vandermonde `Z_k = Π_{a<b} (b − a)^{k_a k_b}`, integer weights `k_a ≥ 0`: for every `q`,
+  `D_q = m (x/q − 1) + ½ Σ_c (K_c − K/q)²` with `m = Σk²/2`, `x = (Σk)²/Σk²`, `K_c` the class sums mod `q`; so every weight
+  vector is a valid auxiliary, and its excess per copy is `Gz(x)` plus the residue-class variance.
+  `scratch/weighted_vandermonde.py`, `_K0.py`, `.out`: smooth weights cut the coefficient of `x` (`sin`: `E/m = 0.00858 x + 1.84`
+  at `x = 405 … 3242`, independent of the weights' integer resolution `K0 = 12 … 1000`; `t(1−t)` and `sin²` slightly worse;
+  arcsine weights `0.74 … 0.87`).
+- In the continuum the coefficient is a functional of the weights' shape `μ` (a probability density):
+  `c(μ) = F(μ) + 1 + γ`, `F(μ) = ∫∫ log|s − t| dμ dμ + log ∫ μ²` (scale invariant; flat `F = −3/2`, `c = γ − ½`; `sin`
+  `F = −1.56863`, `c = 0.00859`). PNT (`Gz = o(x)`) forces `F ≥ −(1 + γ) = −1.57722` for every shape. `scratch/min_shape.py`,
+  `.out` (sage python, `M = 50 … 800` bins, exact bin-averaged log kernel): `inf F = −1.568927`, converged in `M`, so the best
+  coefficient is `c* = 0.008289 > 0` (shape `scratch/min_shape_M800.txt`, close to `sin`: `μ(½) ≈ 1.649`, `μ(¼) ≈ 1.097`,
+  `→ 0` at the ends).
+- Reading: the integer-point Vandermonde family meets (a) and (b) by construction and (c) only linearly,
+  `E/m = c(μ) x + log 2π + o(1)` with `c(μ) ≥ 0.00829` for every shape. That is about 70 times below the factorial's `γ`, but
+  not `x^{1/2+ε}`. The excess is the variance of the residue-class sums `Σ_q Λ(q) · ½ Σ_c (K_c − K/q)²`, which no shape on an
+  interval removes at the moduli `q` comparable to `x`. A construction that fills (c) needs points or values whose classes
+  modulo every prime power up to `x` balance beyond what an interval allows.
