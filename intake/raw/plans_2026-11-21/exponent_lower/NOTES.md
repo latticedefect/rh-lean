@@ -101,8 +101,12 @@ At a prime the two forms are the same operator. At every centre the ratio grows 
 - `deficitTrace_eq_points`, `weil_lower_iff_deficit`: on a certificate with n curves, the trace of `8 − B₂²` off the
   photon is `#X₀(q)(𝔽₄) − (5 − 4(n−1))`; `deficit_167`: `71 = 20 − (−51)` by the kernel.
 
-So on a level the deficit in exponents is a lower bound already in the record's hands: each term is nonnegative by the
-frozen `RH.FillM8.BrandtCert.ramanujan_sq` at the certified levels, and from a point count by intake
-`RH.EsTower.WireStacks.ramanujan_of_pointCount_le`. For ζ the same deficit is `Σ_ρ 4·2^x sin²(x γ log 2)|v̂(γ)|²` on the
-zeros, nonnegative exactly when the zeros are on the line; there is no curve whose points it counts. That is the open
-input of `RH.BrandtLatch.riemannHypothesis_of_pencil_limit` (the levels' pencils converging to ζ's deficit), unchanged.
+So on a level the deficit in exponents is a lower bound already in the record's hands, at every level: the record's
+`RH.FLTRamanujan.Levels.ramanujan_every_level` (from the FLT tree) gives `λ² ≤ 4ℓ` at every prime level and every Hecke
+prime, and `closed_polynomial/ExponentEveryLevel.lean` (`RH.ExponentEveryLevel`, 6 theorems, no `sorry`, standard axioms,
+`build_every_level.sh`) carries it to every rung: `rung_every_level`, each eigenvalue off the constants is `2√ℓ cos θ`,
+its rung `x` is `2ℓ^{x/2} cos(xθ)`, and the rung's deficit is `4ℓ^x sin²(xθ)`. (The certificates' `ramanujan_sq` and the
+point-count route `RH.EsTower.WireStacks.ramanujan_of_pointCount_le` are the same bound at the certified levels.) For ζ the same deficit is `Σ_ρ 4·2^x sin²(x γ log 2)|v̂(γ)|²` on the
+zeros, nonnegative exactly when the zeros are on the line: the same expression as a level's, with `θ = γ log 2`. What is
+open is the convergence `hconv` of `RH.FLTRamanujan.Levels.rh_of_flt_deficit_limit` (the levels' pencils converging to
+ζ's deficit), unchanged.
