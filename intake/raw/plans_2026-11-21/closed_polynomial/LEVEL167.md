@@ -40,3 +40,19 @@ The sum of the exponent-form quantities over the 15 curves is a point count:
 On the golden pair the second rung (`λ² − 2`) exchanges the two eigenvalues: `φ⁻¹ ↦ −φ`, `−φ ↦ φ⁻¹`.
 
 Not established: anything about the sum over levels; this is one level over a growing field.
+
+## In Lean: `ExponentLadder.lean` (namespace `RH.ExponentLadder`)
+
+Written in this session after Tom's "yes exactly"; built with
+`sh intake/raw/plans_2026-11-21/closed_polynomial/build_exponent.sh` (6 s, after `build.sh` has compiled `HeckeTwoTrace`):
+no error, no `sorry`; `ExponentLadder.out`: 15 printed theorems on `[propext, Classical.choice, Quot.sound]` or fewer.
+
+| statement | what it says |
+|---|---|
+| `pw`, `hk` | for a pair `a, b` (`a + b` an eigenvalue of `T₂`, `ab = 2`): the power sum `a^k + b^k` (the rung in exponents) and the Hecke combination `Σ_{i≤k} a^i b^{k−i}` (the eigenvalue of `T_{2^k}`) |
+| `pw_double`, `pw_double_norm` | `pw (2k) = (pw k)² − 2(ab)^k`; with `r² = ab`: `pw (2k)/r^{2k} = (pw k / r^k)² − 2`, the ladder's doubling at every rung |
+| `pw_two`, `pw_three`, `hk_two`, `hk_three`, `hk_sub_pw_two`, `hk_sub_pw_three` | in exponents `λ² − 2ab`, `λ³ − 3abλ`; under Hecke `λ² − ab`, `λ³ − 2abλ`; they differ by `ab` and by `ab·λ` |
+| `pw_photon`, `hk_photon`, `photon_three` | the photon (`a = 2`, `b = 1`): `2^k + 1` in exponents, `2^{k+1} − 1` under Hecke; at the third rung 9 and 15 |
+| `traces_167`, `hecke_traces_167`, `power_sums_167`, `point_counts_167` | on the frozen certificate `c167`, by the kernel: `tr B₂, B₂², B₂³ = 4, 50, 34`; `tr B₂, B₄, B₈ = 4, 20, 18`; the power sums over the 15 curves `4, −10, 10`; the points of `X₀(167)` over `𝔽₂, 𝔽₄, 𝔽₈`: `2, 20, 8` |
+
+The kernel's numbers at 167 are the PARI numbers of the table above for `k = 1, 2, 3`.
