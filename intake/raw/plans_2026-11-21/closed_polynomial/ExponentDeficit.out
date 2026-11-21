@@ -1,0 +1,6 @@
+'RH.ExponentDeficit.deficit_eq' depends on axioms: [propext]
+'RH.ExponentDeficit.sum_deficit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExponentDeficit.sum_deficit_eq_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExponentDeficit.deficitTrace_eq_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExponentDeficit.weil_lower_iff_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExponentDeficit.deficit_167' depends on axioms: [propext, Classical.choice, Quot.sound]

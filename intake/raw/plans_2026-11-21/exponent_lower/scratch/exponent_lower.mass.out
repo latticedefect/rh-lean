@@ -1,0 +1,24 @@
+limit form over the levels, entries at m, n in (2, 4, 8, 16), times m n:
+Hecke:
+[[ 3.  0.  3.  0.]
+ [ 0.  7.  0.  7.]
+ [ 3.  0. 15.  0.]
+ [ 0.  7.  0. 31.]]
+exponents:
+[[ 3.  0. -3.  0.]
+ [ 0.  7.  0. -5.]
+ [-3.  0. 15.  0.]
+ [ 0. -5.  0. 31.]]
+battery window, x = [5.0, 7.0, 11.0, 17.0, 25.0, 40.0, 70.0, 100.0]: limit QE / D_zeta
+   Hecke    :      0.61     0.015      1.06    0.0614      1.76      1.81      5.02      2.79
+   exponents:      0.61     0.015      1.06    0.0614      1.76      1.81      5.02      3.26
+   y 17 N  8: [c_min, c_max] of (limit QE, D_zeta): Hecke [-1.71e-15, 22.7], exponents [-1.71e-15, 22.7]  (105 s)
+   y 17 N 16: [c_min, c_max] of (limit QE, D_zeta): Hecke [-6.91e-15, 24.2], exponents [-6.91e-15, 24.2]  (127 s)
+   y 17 N 32: [c_min, c_max] of (limit QE, D_zeta): Hecke [-1.13e-15, 13.1], exponents [-1.13e-15, 13.1]  (150 s)
+   y 40 N  8: [c_min, c_max] of (limit QE, D_zeta): Hecke [-6.03e-15, 203], exponents [-6.03e-15, 203]  (172 s)
+   y 40 N 16: [c_min, c_max] of (limit QE, D_zeta): Hecke [-1.6e-14, 96.6], exponents [-1.6e-14, 96.6]  (195 s)
+   y 40 N 32: [c_min, c_max] of (limit QE, D_zeta): Hecke [-5.94e-15, 33.7], exponents [-5.94e-15, 33.7]  (217 s)
+   y 100 N  8: [c_min, c_max] of (limit QE, D_zeta): Hecke [1.22e-15, 170], exponents [-1.11e-15, 145]  (239 s)
+   y 100 N 16: [c_min, c_max] of (limit QE, D_zeta): Hecke [-8.12e-15, 82.3], exponents [-9.95e-15, 84.8]  (263 s)
+   y 100 N 32: [c_min, c_max] of (limit QE, D_zeta): Hecke [-1.43e-14, 73.4], exponents [-1.71e-14, 76.8]  (287 s)
+exit 0
