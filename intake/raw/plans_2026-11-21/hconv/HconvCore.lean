@@ -1,5 +1,6 @@
 import FirstRung
 import Theorems.Thm_RH_Connections_thesisRH_iff_rh
+import Vendor.Whole.Nov19.CoinDoor
 
 /-!
 # HconvCore: what the deficit doors' convergence `hconv` is
@@ -19,6 +20,8 @@ every level by `ramanujan_every_level`) and ask them to converge to `ζ`'s defic
   witness coefficients `cCoef` do, cannot converge to `ζ`'s deficit at `q = 2` on any nonzero side window of level
   `4 < y < 5`: those values are all `0` there (`cCoef_eq_zero_first_rung`) while the deficit is at least `½ ∫ v²`
   (`zetaDeficit_two_ge`).
+* `hconv_iff_coin_pays`: the convergence is the coin door's input: at every height the coin `Λ(½ + it)` pays every zero
+  the phase owes (`RH.CoinDoor.rh_iff_coin_pays`).
 * `intertwining_hconv_rh`: the realisation door's convergence alone (inner products, nonnegative, converging to `W` on
   every window) gives RH; its intertwining and cusp hypotheses are not used.
 
@@ -60,6 +63,13 @@ theorem hconv_iff_ramanujanAt (q : ℕ) : DeficitLimit q ↔ RamanujanAt q := by
 /-- **The convergence is RH.** At any prime `q`. -/
 theorem hconv_iff_rh {q : ℕ} (hq : q.Prime) : DeficitLimit q ↔ _root_.RiemannHypothesis :=
   (hconv_iff_ramanujanAt q).trans (rh_iff_ramanujanAt hq).symm
+
+/-- **The convergence is the coin paying.** At any prime `q`, forms nonnegative on the side conditions converge to `ζ`'s
+deficit exactly when at every height `T ≥ 0` the zeros of `ζ` in the strip up to `T` are no more in number than the zeros
+of the coin `Λ(½ + it)` in `[−T, T]`. -/
+theorem hconv_iff_coin_pays {q : ℕ} (hq : q.Prime) :
+    DeficitLimit q ↔ ∀ T : ℝ, 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Paid T).encard :=
+  (hconv_iff_rh hq).trans RH.CoinDoor.rh_iff_coin_pays
 
 /-- **The first rung of the convergence.** At `q = 2`, on the side conditions at level `1 < y < 5`, the deficit is
 nonnegative, so the constant forms converge: the record's first rung supplies `hconv` there. -/

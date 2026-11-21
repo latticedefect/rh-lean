@@ -1,5 +1,6 @@
 'RH.HconvCore.hconv_iff_ramanujanAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HconvCore.hconv_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvCore.hconv_iff_coin_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HconvCore.hconv_two_of_lt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HconvCore.pointValue_not_hconv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HconvCore.intertwining_hconv_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
