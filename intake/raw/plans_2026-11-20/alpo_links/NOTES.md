@@ -59,3 +59,25 @@ large-sieve type of cancellation across a family. Reading: the tree's cross-fami
 at each `x`), and the level's bound then rests on the per-unit inequality, which `VWin` (Ш lengths over the 2-power cyclotomic
 tower) is meant to supply. Not read: who proves `c` (the `supplyChi` chain, `QH.pairEx`, `MeanSquareBounds/pairEx.lean:112`) and the
 Ш-length proofs.
+
+## Read 2026-11-21: the UnitLink side and the top of the tree (Tom: "Read their UnitLink"; text only)
+- The top (`Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean`, 14 lines): `everyCharacter_of_row h :=
+  every_character_of_literature_of_vWin ⟨h, recTExists, h⟩ (vwin_of_row h)`, with `h = galoisLocalGlobalStrong_recParameter`.
+- `OpenLiteratureStatements` (`ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean:215`) has
+  three fields only (`caraianiLocalGlobalDual : Row`, `localLanglandsExists : RecTExists`, `galoisRepOfPolarizedPairLit : Row`);
+  the eighty "published" statements (Bloch–Kato local, Bhatt–Scholze, Caraiani, local Langlands, Deligne–Ribet, …,
+  `:219–295`) are theorems derived from it, and `every_character_of_literature_of_vWin` (`:810`) feeds `VWin` into
+  `every_character_of_theta_integrals_local_matching`. So the literature layer and `VWin` both rest on one statement.
+- That statement, `Row0b` (`Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean:69`): for every CM field `E`,
+  prime `l`, `a ≥ 1`, every regular algebraic polarized cuspidal `π` of `GL_a` over `E` has a continuous `l`-adic Galois
+  representation with the properties `PropsB` (semisimple, local–global compatible away from `l`, weights, crystalline with
+  Hodge–Tate weights). In the literature this is Harris–Taylor, Shin, Chenevier–Harris, Caraiani, proved through Shimura varieties.
+  Here: `galoisRepresentations_of_thetaLift (up : TLiftK) := galoisLocalGlobalStrong_of_geometry_lift geoOne_holds up`
+  (`…/IntegralStructures/GaloisRepresentationsOfThetaLift.lean:6`), with `TLiftK` (`…/ThetaParseval/HalfIndexLattices/TLiftK.lean:12`:
+  theta lifts of automorphic representations of unitary groups from rank `n` to every large `d`) proved as `tLift_holds_k`.
+- The objects are not empty by definition: `CuspSub` (`AbelianVarietyTheory/Definitions/GlobalTwisting/DifferentiableAtChart.lean:382`)
+  is a nonzero irreducible stable subspace of cusp forms; `IsRegAlg` (`:687`), `PolarizedPair` (`GaloisGeometry/DualIsConjByOne.lean:53`)
+  are the standard conditions. Whether `Row0b` holds rests on `tLift_holds_k` and `geoOne_holds`, not read.
+- Reading: the whole claim funnels through the construction of Galois representations from automorphic forms over CM fields,
+  obtained here from theta lifts and one geometric input; that is the place an audit (or a build with `#print axioms` on
+  `Row0b`, `TLiftK`, `geoOne_holds`) has to look first.
