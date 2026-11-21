@@ -153,3 +153,27 @@ count prime by prime carries `γx − O(√x log x)` and that the CM-point integ
 
 Not read for this: `FILL2.md` §1 in full; `RankBound.lean` beyond its header and main statement; the intake graph predates
 some 11-20 and 11-21 files (those were read as Lean text instead).
+
+## Pass 4 (2026-11-21): `Slope.lean`, `FILL4.md`
+
+Tom: "start going through their work and see if you can fill it elegantly and reduced", "but still keep our kerr framework".
+
+Below Core's `unit_bound_on_windows`, their `each_unit_bound_statement` (`LevelOfCongruence.lean:175`, on the eleven
+conjuncts of `SizeData₂`) is reduced in `Slope.lean` to a slope chain with four links:
+1. count ≤ gains + loss (their `Losses`);
+2. the gains raise the kernel's slope (`SlopesN`);
+3. the slope inequality for the auxiliary map (`SlopeIneq`);
+4. the height against the main term (`DIV`, with `Count`, `EComp`, `Slopes` folded in).
+
+`SlopeChain.ask_le` is the deduction. At rank one over `ℤ` the slope inequality is the sealed M5 count
+(`slopeIneq_rank_one`), so their engine there is our auxiliary integer.
+
+Core's node is narrowed to an object, `InertAuxM` (a nonzero integer dominating `m · ask`, of size `m · main + E`). Doors:
+`unitBoundOnWindows_of_inertAux`, `windowBound_of_inertAux`, `everyCharacter_of_inertAux`, `riemannHypothesis_of_inertAux`,
+all on standard axioms. New node `inert_aux_on_windows`; the route's two `sorry`s are now `host_on_windows` and
+`inert_aux_on_windows`.
+
+Kerr: `inert_pair_kerr` (an inert prime's prograde and retrograde holes multiply to the Kerr hole of `p²` at the doubled
+angle), `kap_inert_pow` (the count's weight is twice the class weight at the odd powers of an inert prime and `0` at the
+even ones), `kap_split_pow`. Build: `build_slope.sh`; output `Slope.out` (11 of 13 printed declarations on standard axioms;
+`windowBound_slope` and `riemannHypothesis_slope` carry `sorryAx` through the two nodes).
