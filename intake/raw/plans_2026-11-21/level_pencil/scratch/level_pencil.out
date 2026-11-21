@@ -1,0 +1,12 @@
+pencil count at primes 2..1e7: min 0 (at p = 3), zeros at p = [3, 5, 7, 13]; min of pen - (5p - 65): 0
+        x        Gz(x)  Gz/sqrt x    bound R/7  (R/7)/x^2      x log x  levelSum pencil     5 S(p-1)
+    1e+02        1.722     0.1722         2533     0.2533        460.5          17719.4      19350.8
+    1e+03        1.531    0.04841    3.288e+05     0.3288         6908      2.30192e+06   2.3354e+06
+    1e+04        1.749    0.01749      3.5e+07       0.35     9.21e+04      2.44969e+08  2.45468e+08
+    1e+05        3.671    0.01161    3.552e+09     0.3552    1.151e+06      2.48655e+10  2.48722e+10
+    1e+06        11.04    0.01104    3.566e+11     0.3566    1.382e+07      2.49616e+12  2.49624e+12
+    1e+07        27.86   0.008811     3.57e+13      0.357    1.612e+08      2.49885e+14  2.49886e+14
+identity levelSum_pencil_gz checked at every x (7 Gz = R - levelSum pencil)
+odd m <= 15 (8 operators): mass form A, eigenvalues min 0.9172, max 24
+odd m <= 45 (23 operators): mass form A, eigenvalues min 0.8894, max 78.5
+odd m <= 105 (53 operators): mass form A, eigenvalues min 0.8753, max 192
