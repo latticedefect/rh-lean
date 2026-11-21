@@ -1,0 +1,26 @@
+.lake/hodge_kernel_scratch/HodgeKernelAxioms.lean:55:8: warning: declaration uses `sorry`
+.lake/hodge_kernel_scratch/HodgeKernelAxioms.lean:97:8: warning: declaration uses `sorry`
+.lake/hodge_kernel_scratch/HodgeKernelAxioms.lean:158:8: warning: declaration uses `sorry`
+.lake/hodge_kernel_scratch/HodgeKernelAxioms.lean:167:8: warning: declaration uses `sorry`
+.lake/hodge_kernel_scratch/HodgeKernelAxioms.lean:184:8: warning: declaration uses `sorry`
+.lake/hodge_kernel_scratch/HodgeKernelAxioms.lean:191:8: warning: declaration uses `sorry`
+'RH.HodgeKernel.H0_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HodgeKernel.poleMoment_xiKernel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.poleMoment_eq_neg_H0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.photonFree_iff_orth' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.weilBInf_eq_H0_add' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.weilForm_eq_weilBInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HodgeKernel.weilForm_eq_H0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.H0_kernel_self' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.hodgeIndex_iff_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.riemannHypothesis_of_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HodgeKernel.riemannHypothesis_of_hodgeIndex' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.bottom_mul_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HodgeKernel.bottom_mul_cut_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HodgeKernel.rel_null' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.crossAutocorr_rel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.relArch_nonneg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.weilBInf_split_rel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.weilForm_eq_rel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.relPositive_iff_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.HodgeKernel.riemannHypothesis_of_relPositive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
