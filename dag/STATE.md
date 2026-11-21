@@ -61,6 +61,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       Kerr time flow at rate log φ, turn n: w ↦ g(φⁿw) at level x^{φ^{−n}}) takes every window to the proved base (turned_nonneg);
       the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh); asked one half step
       (rate log φ / 2) at a time it chains to the base and is still equivalent to RH (halfStepTransport_iff_rh)
+    ← RH.CrossThread.rh_iff_two_threads (intake, standard axioms): RH iff every nontrivial zero's eigenvalue p^ρ + p^(1−ρ) is
+      real at 2 and at 3, with no bound (beside RH.LightCone.rh_iff_zeros_confined, one prime with the cone bound): real at
+      both exactly when the Casimir is real (two_threads_iff_casimir); a twisting mode real at both is on the line
+      (twisting_pinned), one that twists and advances is cross-threaded at 2 or 3; the photon's deficit is a pure boost,
+      −4ℓ^x sinh²(x log ℓ / 2) (photon_deficit); open input: the zeros' reality at 2 and 3, which is RH
     ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
       pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
