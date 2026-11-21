@@ -236,6 +236,22 @@ AREA_OF_PREFIX = {
 AREA_OF_EXACT = {'RH': 10, 'RH.Connect': 10, 'RH.Hammer': 2, 'RH.Thesis': 1}
 
 
+_FINITE_NAME = re.compile(r'_(1[1-9]|[2-9]\d|\d{3,4})$')   # a level number (11 or more) at the end of the name
+_CERT = re.compile(r'(?<![A-Za-z0-9_])(?:RH\.FillM8\.)?c\d{2,4}(?![A-Za-z0-9_])')
+_LEVEL_BINDER = re.compile(r'\.Prime\b|Nat\.Primes|Fact \(?\w+\.Prime|\((?:p|q|ℓ)\s*:\s*ℕ\)')   # a prime, or a level p, q, ℓ : ℕ
+
+
+def scope_of(name, hyps, concl):
+    """'every level' for a statement with a prime binder among its hypotheses; else 'finite' for one at named levels (a
+    certificate `c<level>` or a name ending in a level number); '' otherwise (Tom 2026-11-21: "lable as well finite and every level")."""
+    text = ' '.join(hyps or []) + ' ' + (concl or '')
+    if _LEVEL_BINDER.search(' '.join(hyps or [])):
+        return 'every level'
+    if _FINITE_NAME.search(name.rsplit('.', 1)[-1]) or _CERT.search(text):
+        return 'finite'
+    return ''
+
+
 def area_of(namespace):
     if namespace in AREA_OF_EXACT:
         return AREAS[AREA_OF_EXACT[namespace]]
@@ -303,6 +319,7 @@ def main():
             'ro': ix(r['reaches_open']), 'ub': ix(r['used_by_doors']),
             'dp': ix(g['deps']), 'tw': ix(g['twins']), 'df': g['defs'],
             'ar': area_of(g['namespace']), 'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
+            'sc': scope_of(n, r['hyps'], r['concl']),
         })
     # an intake theorem is used by the intake doors that reach it through intake edges
     IB = {x['name']: x for x in IG}
@@ -324,7 +341,7 @@ def main():
             'ro': ix(x['reaches_open']), 'ub': ix(ub_of.get(x['name'], [])),
             'dp': ix(x['deps'] + x['intake_deps']), 'tw': ix(x['twins']), 'df': [],
             'ar': area_of(x['namespace']), 'en': '', 'rt': '', 'ti': 'intake', 'bp': '', 'src': '',
-            'it': 1, 'ax': x['axioms'],
+            'it': 1, 'ax': x['axioms'], 'sc': scope_of(x['name'], x['hyps'], x['concl']),
         })
     area_report(nodes)
     sealed_nodes = nodes[:len(by)]
@@ -415,6 +432,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0;line-height:1.45}
 .b-door{color:var(--door);border-color:var(--door)}
 .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
 .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-scope{color:var(--muted,inherit);border-color:currentColor;border-style:dotted}
 .b-loose{color:var(--loose);border-color:var(--loose)}
 .b-rests{color:var(--open);border-color:var(--open)}
 .b-intake{color:var(--intake);background:var(--intake-bg);border-color:var(--intake);border-style:dashed}
@@ -618,6 +636,7 @@ function badges(x){
   if (x.d) b += '<span class="badge b-door">door</span>';
   if (x.e) b += '<span class="badge b-equiv">≡ RH</span>';
   if (x.l) b += '<span class="badge b-live">live</span>';
+  if (x.sc) b += `<span class="badge b-scope">${x.sc}</span>`;
   if (!x.o && (x.d || x.e) && x.ro.filter(j => j !== BY.get(x.n)).length) b += '<span class="badge b-rests">rests on open</span>';
   if (isLoose(x)) b += '<span class="badge b-loose">loose</span>';
   return b;
@@ -946,7 +965,7 @@ function vLoose(){
 function vSearch(q){
   qEl.value = q;
   const ql = q.toLowerCase();
-  const hits = N.map((x, i) => i).filter(i => inArea(i) && N[i].n.toLowerCase().includes(ql));
+  const hits = N.map((x, i) => i).filter(i => inArea(i) && (N[i].n.toLowerCase().includes(ql) || N[i].sc === ql));
   hits.sort((a, b) => { const sa = short(N[a].n).toLowerCase().startsWith(ql) ? 0 : 1, sb = short(N[b].n).toLowerCase().startsWith(ql) ? 0 : 1; return sa - sb || (N[a].n < N[b].n ? -1 : 1); });
   M().innerHTML = `<h2>Search: <code>${esc(q)}</code></h2><p class="sub">${hits.length} statement${hits.length === 1 ? '' : 's'} whose name contains it${hits.length > 300 ? ' (first 300 shown)' : ''}.</p>
     ${hits.slice(0, 300).map(i => `<div class="card" style="padding:8px 12px"><div>${chip(i, {full: true})} ${badges(N[i])}</div><div class="note mono" style="margin-top:2px">⊢ ${esc(cut(N[i].c, 200))}</div></div>`).join('')}`;
