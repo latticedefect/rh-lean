@@ -116,3 +116,40 @@ The next layer of their chain below the bound is in `Core.lean` (namespace `RH.A
 `unit_bound_on_windows` (their `each_unit_bound_statement` with `ChainTied`); `riemannHypothesis_of_nodes` gives RH from
 them and the windowed Landau step. `unitBoundAt_of_le` is the converse of `core_gm` at one host: the new node is the bound
 in the form of an upper bound on an inert-prime count, not a smaller statement.
+
+## What N4 needs (2026-11-21, after N3)
+
+Tom: "something in our repo proves it.. explain to me what n4 needs".
+
+**The statement.** `WindowBound`: for every primitive `ψ` and every `θ > ½`, `{x | Gm x ≤ x^θ}` has windows `[Y, Y^{3/2}]`
+beyond every point, where at the cyclic level of `ψ`, `Gm = Gz + (3o + 1)⁻¹ Σ_{χ ∈ ⟨ψ⟩, χ ≠ 1} Re gChiL(χ)` and
+`Gz(x) = Σ_{n ≤ x} Λ(n)(x/n − 1) − x log x + (1 + γ)x`. One side (from above) and only on windows.
+
+**Quick tests** (`scratch/n4_one_gz.lean`, `scratch/n4_one.lean`, compiled against the skeleton's scratch modules, standard
+axioms, no `sorry`): `cyc_one_Gm`: at the trivial character the level's `Gm` is `Gz`. `rh_of_windowBound_one`: N4 at the trivial
+character alone, with the proved N3, gives `RiemannHypothesis` (`'rh_of_windowBound_one' depends on axioms: [propext,
+Classical.choice, Quot.sound]`). So N4 is not smaller than RH; GRH gives N4 (under GRH the Riesz sums are `O(x^{1/2})`;
+classical, not in Lean), so N4 is GRH for the characters of `⟨ψ⟩`, written as a one-sided prime-sum bound on windows.
+
+**Searched for a proof of N4, N4s or the nodes below them:** `dag/intake_graph.jsonl` (the 30 theorems whose conclusion names
+`Gz`, `Gm`, `Sz`, `err0`, `errK`); the Lean text of `plans_2026-11-20/`, `plans_2026-11-21/` and `Vendor/Whole/` for a
+hypothesis-free `WindowBound`, `ZeroFreeAll`, `EveryCharacter`, `StepanovOnWindows`, `HostOnWindows`, `UnitBoundOnWindows`,
+`GzOnWindows`, `BrandtCountLower`, `CoinTailsUpper` (none outside the `sorry` nodes); the candidate tables of `FILL2.md` §3 and
+`FILL3.md`; `rank_bound/RankBound.lean` and `level_pencil/LevelPencil.lean` (headers and main statements). Found:
+- unconditional upper bounds, all too large: `RH.GzAuxiliary.Gz_le_factorial` (`Gz x ≤ γx + log x + 1`: the factorial is the
+  auxiliary integer with multiplicity one, and misses by `γx`), `RH.LevelPencil.gz_le_of_pencils` (size about `x²/2`),
+  `RH.OneSided.abs_err0_le` (`x²`), the letters' positivity (`|Re Schi| ≤ Sz`, size `x log x`), `levelFluct_ge_main` (the Brandt
+  count's lower side, size `x log x`);
+- conditional bounds, each on an open input: `Gz_le_of_aux` (`GzAux`), `RH.RankBound` (`RankAux`), `Gm_le_of_levelAuxM`
+  (`LevelAuxM`), the coin doors (`GzOnWindows`, `BrandtCountLower`, `CoinTailsUpper`), Core's `host_on_windows` (a two-sided
+  bound `x^{1/2+ε}` on a host character's sum and its twists, GRH-strength for that host) and `unit_bound_on_windows`.
+None proves N4.
+
+**What would prove it** (N4s, `StepanovAt`): at window points `x`, auxiliary data whose divisibility dominates the level's
+weighted prime count with multiplicity about `√x` and whose size exceeds the main term by at most `x^{1/2+ε}`. The record has
+the shape at every level (`StepanovAt`, `SizeWindows`, `LevelAuxM`, `GzAuxM`, `RankAux`, the sealed M5 count
+`sum_mult_log_le_log_abs`) and no construction; the quick tests in `gz_auxiliary/scratch/` found that an integer dominating the
+count prime by prime carries `γx − O(√x log x)` and that the CM-point integers miss by more.
+
+Not read for this: `FILL2.md` §1 in full; `RankBound.lean` beyond its header and main statement; the intake graph predates
+some 11-20 and 11-21 files (those were read as Lean text instead).
