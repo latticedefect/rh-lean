@@ -104,3 +104,13 @@ equivalent to N4 and filled at `χ₋₄`, `χ₋₃` from three smaller nodes; 
 
 Not done: N4 could not be split into N4a (`core_gm`) / N4b / N4c (`TopG`) without the structures in item 2. `ch_core`'s
 construction of `hW` and `lemmaL`'s proof were not read.
+
+## Pass 3 (2026-11-21): `Core.lean`, `FILL3.md`
+
+The next layer of their chain below the bound is in `Core.lean` (namespace `RH.AlpoSkeleton.Core`, built by
+`build_core.sh` on the compiled `Skeleton`), written up in `FILL3.md`: their `core_gm` on our objects is proved
+(`core_gm`: a host good at `x` and the per-unit inequality give `Gm x ≤ x^{1/2+(C+4)ε}`), from the balance
+`ask − main = w·(Gm − Tw)` (`ask_sub_main`) and `Tw_le`. Two nodes with `sorry`: `host_on_windows` (their `EAtH`) and
+`unit_bound_on_windows` (their `each_unit_bound_statement` with `ChainTied`); `riemannHypothesis_of_nodes` gives RH from
+them and the windowed Landau step. `unitBoundAt_of_le` is the converse of `core_gm` at one host: the new node is the bound
+in the form of an upper bound on an inert-prime count, not a smaller statement.

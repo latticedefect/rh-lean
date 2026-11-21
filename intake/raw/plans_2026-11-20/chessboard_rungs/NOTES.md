@@ -112,3 +112,31 @@ to level 10000, traces by Fricke sign), `plans_2026-11-18/d_motion/lmfdb/` (`a_p
 - Not tried: the Eichler–Selberg formula for rungs 3 to 5 in coins (which discriminants `t² − 2^{k+2}` enter, and whether
   the LMFDB traces confirm it); a carry of Weil positivity along the doubling of the level in the manner of ym_gap's
   `rungAt_carry`.
+
+## 7. "thermo is always positive": `THERMAL.md` and `ThermalChessboard.lean` (2026-11-21)
+
+Tom, told that the chessboard needs a Schwarz inequality across a wall and that on our side this is Weil positivity:
+"thermo is always positive". The test of that is the standalone file `THERMAL.md` in this folder (written by an Opus agent;
+what was searched, which thermal objects are positive and in which sense, the split of the Weil form measured on levels 3
+to 48, the chessboard on the thermal form, the doubling carry). `ThermalChessboard.lean` (namespace `RH.ThermalChessboard`)
+was built here with `sh intake/raw/plans_2026-11-20/chessboard_rungs/build_thermal.sh`, 19 s: no error, no `sorry`;
+`ThermalChessboard.out`: 16 printed theorems on `[propext, Classical.choice, Quot.sound]`; 21 theorems.
+
+| statement | what it says |
+|---|---|
+| `thermal_hankel_det_neg`, `thermal_not_reflectionPositive` | for every `h > 0` and `a ≠ b`: `thermal h (2a) · thermal h (2b) < thermal h (a+b)²`, so the reflected kernel `K(u+v)` is not positive semidefinite already on two points: the thermal kernel is not reflection positive across a wall |
+| `thermal_translation_two_nonneg`, `schwarz_of_gram`, `chessboard_of_gram`, `tpair_schwarz`, `oneCoin_thermal_chessboard` | the translation kernel `K(u−v)` is positive (from the sealed `throat_posDef`), and the chessboard on that positive form returns the Cauchy–Schwarz inequality of the form itself |
+| `stability_of_rungs`, **`riemannHypothesis_of_rungs`**, `rung_three` | door: Weil positivity on all windows of the levels `3·2^{k+1}` (6, 12, 24, 48, …) gives `RiemannHypothesis`; the rung 3 is the sealed base |
+| `weilForm_double`, `carry_split`, `riemannHypothesis_of_splitCarry` | `weilForm (2x) g = weilForm x g − 2(primeComb (2x) g − primeComb x g)`; a carry from `x` to `2x` from a lower bound `α‖g‖²` at `x` and the new primes at most `β‖g‖²`, `β ≤ α`; the carry on every rung gives RH |
+
+What the write-up found (quick tests, as measured; details and scripts in `THERMAL.md`):
+- In the record's sealed `weilForm_eq_ground_state`, `W_x = 2M₀² + E + C_x − (2S_x − k(0))‖g‖²`: the thermal jump energy `E`
+  and the primes' jump energy `C_x` are both positive forms, and what is negative is a mass term, `k(0) = −5.372`. That is
+  the sense in which the thermal side is always positive.
+- The thermal term inside `weilForm` on pole-free windows is not positive: its smallest eigenvalue is `+0.0825` at level 3
+  and negative from level 3.30 (`−0.051` at 3.5, `−1.317` at 48).
+- Weil positivity holds on every space tested, with a margin `1 − (mass)/(positive part)` of `1.5·10⁻⁴` at level 3,
+  `8.4·10⁻¹⁸` at 6, at most `2.9·10⁻⁴⁶` at 12, `2.3·10⁻⁶⁵` at 24, `8.1·10⁻⁸¹` at 48 (from 12 up, upper bounds still falling
+  with the basis).
+- The carry's hypothesis fails at every rung with the wrong sign: the form of level `x` is already negative on the wider
+  windows of level `2x`, so the new primes restore positivity; they do not cost it.
