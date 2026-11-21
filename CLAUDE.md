@@ -39,8 +39,9 @@ are the check, not a merge. Every step that adds work also files it: into the DA
      every route's open input is named in `dag/STATE.md` as an attack point. Do not filter work by whether it reaches
      `widen_core_ge_three`; do not decide on Tom's behalf which routes matter.
   3. Freezing is retired (Tom 2026-11-18: "we have the proof prerty much mapped out so I don't need frozen"): no new
-     `Theorems/` stubs or units; the frozen statements already there stay as they are; a route's files go in by
-     `seal_whole.py` (next bullet).
+     `Theorems/` stubs or units; a statement already frozen or sealed is not untouchable: when a test or a correction needs
+     it changed, change it and test (Tom 2026-11-21: "unseal and change and test no more frozen bullshit", "we may have errors
+     forzen which is killing us"); a route's files go in by `seal_whole.py` (next bullet).
   4. When asked "is it wired", answer from Lean (the route's doors and what they apply), not from the pipeline's steps.
 - **A file goes in with its route (Tom 2026-11-15: "did you even wire any of these into it", "you have no fucking routing or wiring while
   you are doing that").** Before a file is sealed, name from Lean the door that applies its results: an existing door, or one written and
@@ -102,7 +103,6 @@ manual-only for now.
 ## Never
 `sorry` in a Solution; `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`,
 `debug.skipKernelTC` anywhere in the built tree or in a Lean file filed as a proof (a `#eval` in a `scratch/` snippet is a quick
-test like Sage or Python, Tom 2026-11-20: "why is #eval banned for a test"; `scripts/forbidden-scan.sh` never scanned `intake/`); editing a committed `Theorems/` or `Definitions/`
-file beyond the closing line; a Solution importing its own statement; `import Mathlib` in a Solution (targeted imports);
+test like Sage or Python, Tom 2026-11-20: "why is #eval banned for a test"; `scripts/forbidden-scan.sh` never scanned `intake/`); a Solution importing its own statement; `import Mathlib` in a Solution (targeted imports);
 force pushes; work left uncommitted or on a side branch; a status written by hand; Fable agents
 (every agent call names Opus or Sonnet); uploading to Prove2me without Tom's yes.
