@@ -1,0 +1,21 @@
+  ***   Warning: new stack size = 800000000 (762.939 Mbytes).
+Phi_2(X,X) = -x^4 + 2978*x^3 + 40449375*x^2 + 17496000000*x - 157464000000000
+factor: [x - 8000, 1; x - 1728, 1; x + 3375, 2]
+deg Phi_4(X,X) = 9
+factor: [x - 287496, 1; x - 54000, 2; x + 3375, 2; x^2 + 191025*x - 121287375, 2]
+deg Phi_8(X,X) = 20
+factor: [x - 16581375, 2; x - 287496, 2; x + 3375, 2; x^2 - 52250000*x + 12167000000, 1; x^3 + 3491750*x^2 - 5151296875*x + 12771880859375, 2; x^3 + 39491307*x^2 - 58682638134*x + 1566028350940383, 2]
+q=5  dim=1  rung1: ss roots 3 trace 3   rung2: ss roots + dim 9 trace 7   rung3: ss roots + tr B_2 15 trace 15
+q=7  dim=1  rung1: ss roots 4 trace 3   rung2: ss roots + dim 8 trace 7   rung3: ss roots + tr B_2 17 trace 15
+q=11  dim=2  rung1: ss roots 1 trace 1   rung2: ss roots + dim 9 trace 9   rung3: ss roots + tr B_2 15 trace 15
+q=13  dim=1  rung1: ss roots 3 trace 3   rung2: ss roots + dim 7 trace 7   rung3: ss roots + tr B_2 15 trace 15
+q=17  dim=2  rung1: ss roots 2 trace 2   rung2: ss roots + dim 6 trace 6   rung3: ss roots + tr B_2 18 trace 18
+q=19  dim=2  rung1: ss roots 3 trace 3   rung2: ss roots + dim 5 trace 5   rung3: ss roots + tr B_2 15 trace 15
+q=23  dim=3  rung1: ss roots 2 trace 2   rung2: ss roots + dim 6 trace 6   rung3: ss roots + tr B_2 18 trace 15
+q=29  dim=3  rung1: ss roots 1 trace 1   rung2: ss roots + dim 9 trace 9   rung3: ss roots + tr B_2 9 trace 9
+q=31  dim=3  rung1: ss roots 4 trace 4   rung2: ss roots + dim 6 trace 6   rung3: ss roots + tr B_2 18 trace 15
+levels tested: 667 (primes 5..5000)
+rung 1 (Phi_2(X,X)) mismatches [q, count, trace]: 1  [[7, 4, 3]]
+rung 2 (Phi_4(X,X)) mismatches: 2  [[5, 9, 7], [7, 8, 7]]
+rung 3 (Phi_8(X,X)) mismatches: 3  [[7, 17, 15], [23, 18, 15], [31, 18, 15]]
+rung 3 coin formula tr B_8 - tr B_2 = (1-chi_{-4}) + (1-chi_{-8}) + 2(1-chi_{-7}) + 3(1-chi_{-23}) + 3(1-chi_{-31}), and rung 1: levels 667, mismatches 0  []
