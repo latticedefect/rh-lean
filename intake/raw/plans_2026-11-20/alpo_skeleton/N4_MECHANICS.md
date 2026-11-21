@@ -102,3 +102,29 @@ Nothing in the record builds such a `Z`; the closest objects are the factorial (
   collapse); (b) `Z ≠ 0` (the integer form of `stepanov_constructed_nonzero`); (c) the bookkeeping `log |Z| ≤ m · levelMain ψ x +
   m x^{1/2+ε}` from Siegel's bound, with `m ≈ √x`. With (a)–(c) a term of `LevelAuxM` follows, and `windowBound_of_levelAux`,
   `everyCharacter_of_stepanov` take it to the GRH root's statement.
+
+## 7. Stepanov through the Ihara determinant (Tom: "the walks should give it to you", "the ihara determinate is zeta so see if you can use the stepanov")
+- **The walks give the determinant (in the record, no `sorry`).** `RH.WalkCounts.elemList_getLast`
+  (`plans_2026-11-15/wilson_cycles/NewtonBridge.lean`): the Faddeev–LeVerrier recursion on the walk counts `Tr M, …, Tr M^n`
+  returns the characteristic polynomial's coefficients and, last, `det M`; `RH.IharaKM.trace_W_pow`, `cycle_expansion`: the Ihara
+  determinant as a product over closed reduced paths.
+- **The Ihara determinant is a zeta of a curve over `𝔽₂`.** On the Brandt module at a prime level `p`, `det(1 − T₂ u + 2u²)` is
+  `(1 − u)(1 − 2u)` (the photon, the zeta of `P¹/𝔽₂`) times the L-polynomial of `X₀(p)/𝔽₂` (Eichler–Shimura; not in Lean).
+- **Stepanov on it is in the record, wired.** `RH.P2M.WeilConjectures.weil_conjectures_curves` (sealed: RH for every smooth
+  projective curve over a finite field; `weil_stepanov` is Stepanov's count for `y² = f(x)`) → `ramanujan_of_pointCount_le` →
+  `RH.EsTower.WireStacks.eichlerCorrespondence_of_pointCountLe` (`plans_2026-11-12/weil_eichler_stacks/`): every photon-free
+  Brandt eigenvalue has `|λ| ≤ 2√ℓ` at every Hecke prime `ℓ`; `RH.Thesis.Ihara.cuspidal_on_critical_circle` (sealed): then the
+  Ihara roots lie on `|u| = 1/√ℓ`. Open input: `EichlerShimuraPointCountLe` (the Brandt eigenvalues are Frobenius eigenvalues of a
+  curve over `𝔽_ℓ`), Eichler–Shimura, published, not formalized. The certified levels `11 ≤ q ≤ 293` have it by certificate.
+- **What it gives in N4's slot.** Per level, an absolute bound on each eigenvalue. N4 is one sum over all levels `p ≤ x`, and the
+  record's trace identities say how the levels enter it (`RH.LevelJoin.HeckeTwo`, `level_join/HeckeTwoTrace.lean`): the first walk
+  moment `2 tr B₂ = traceTwoZ q` is a combination of the coins' values at `q` (bounded in `q`), so summed over `p ≤ x` it is the
+  coins' twisted prime sums, the unknown of N4 itself; the second moment `12 tr B₂² = traceSqZ q n` carries the dimension `n`, so
+  the positivity Stepanov gives (`8 − T₂² ≥ 0`) sums to the main term `5 Σ_{p≤x} w(p)(p − 1) ≈ x²/2` (`gz_le_of_pencils`). An
+  absolute per-level bound adds up over the levels (genus `≈ p/12` at level `p`); N4 needs the levels' errors to cancel to
+  `x^{1/2+ε}`, which is the record's "the tower AVERAGE is Serre equidistribution; the POINTWISE upgrade = RH" (`247`), and the
+  Banach contraction across the levels converges to Serre's `μ₂` average, not to `ζ`'s form (`2026-11-12_born_exact`, NEG).
+- **Where a Stepanov count could still enter N4.** Not as the per-level Ramanujan bound, but as the integer `Z` of §2: a product or
+  determinant over the levels `p ≤ x` whose divisibility by each `p` comes from the level's supersingular structure (the CM curve's
+  `D^p ≡ 0` at inert `p`, the remark's item 2) and whose size comes from its degree; the CM-point integers tried for this miss by
+  more than the factorial (`gz_auxiliary/scratch/cm_integers.out`).
