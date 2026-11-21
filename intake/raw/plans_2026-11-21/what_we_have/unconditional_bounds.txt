@@ -1,0 +1,217 @@
+216 unconditional statements bounding a prime/level/character sum (hyp names screened for open inputs)
+     h=0 [routes] DesertTargetAudit.V265.abs_sum_vonMangoldt_sub_one_div_le :: ∃ B, ∀ (N : ℕ), |∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.vonMangoldt n - 1) / ↑n| ≤ B
+     h=0 [intake] RH.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg :: RiemannHypothesis ↔ ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ ((∫ (y : ℝ) in 0..Real.log ↑n, 2 * Real.cosh (y / 2) * 
+     h=0 [routes] RH.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg :: RiemannHypothesis ↔ ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ ((∫ (y : ℝ) in 0..Real.log ↑n, 2 * Real.cosh (y / 2) * 
+     h=0 [intake] RH.FoldStepChase.foldStepAt_four_iff_quasiRH :: RH.FoldStepChase.FoldStepAt 4 ↔ ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ
+     h=0 [routes] RH.FoldStepChase.foldStepAt_four_iff_quasiRH :: RH.FoldStepChase.FoldStepAt 4 ↔ ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ
+     h=0 [intake] RH.FoldStepChase.foldStep_iff_abscissa :: RH.FoldOrbits.FoldStep ↔ ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+     h=0 [routes] RH.FoldStepChase.foldStep_iff_abscissa :: RH.FoldOrbits.FoldStep ↔ ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+     h=0 [intake] RH.FoldStepChase.rh_iff_abscissa :: RiemannHypothesis ↔ ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+     h=0 [routes] RH.FoldStepChase.rh_iff_abscissa :: RiemannHypothesis ↔ ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+     h=0 [intake] RH.OneSided.err0_eq_re :: RH.OneSided.err0 = fun x => (RH.Collab.Mellin.psum (RH.Collab.Mellin.vonM - 1) x).re
+     h=0 [routes] RH.OneSided.err0_eq_re :: RH.OneSided.err0 = fun x => (RH.Collab.Mellin.psum (RH.Collab.Mellin.vonM - 1) x).re
+     h=1 [routes] DesertTargetAudit.V265.abs_sum_vonMangoldt_sub_one_div_le_explicit :: |∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.vonMangoldt n - 1) / ↑n| ≤ Real.log 4 + 4
+     h=1 [routes] DesertTargetAudit.V265.abs_sum_vonMangoldt_sub_one_div_le_paper :: |∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.vonMangoldt n - 1) / ↑n| ≤ Real.log 4 + 6
+     h=1 [routes] DesertTargetAudit.V265.mul_sum_div_sub_log_factorial_bounds :: 0 ≤ ↑N * ∑ d ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt d / ↑d - Real.log ↑N.factorial ∧ ↑N * ∑ d ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt d / ↑d - Real.log
+     h=1 [routes] DesertTargetAudit.V265.sum_vonMangoldt_Icc_le :: ∑ d ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt d ≤ (Real.log 4 + 4) * ↑N
+     h=1 [routes] DesertTargetAudit.V265.sum_vonMangoldt_sub_one_div_bounds :: -2 ≤ ∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.vonMangoldt n - 1) / ↑n ∧ ∑ n ∈ Finset.Icc 1 N, (ArithmeticFunction.vonMangoldt n - 1) / ↑n ≤ Real.log 4 + 4
+     h=1 [routes] RH.Connections.SethWindow.edge_tendsto :: Filter.Tendsto (fun t => ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ArithmeticFunction.vonMangoldt n * ↑n ^ (-1 / 2) * Real.sin (t * (Real.log X - Real.log ↑n)) / (t * Real.log X)) Filter.
+     h=1 [intake] RH.ConnesVSQuad.specialQ_pole_primeComb :: RH.ConnesVS.SpecialQ (fun m n => RH.ConnesVSQuad.qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) m n + RH.ConnesVSQuad.qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun
+     h=1 [routes] RH.ConnesVSQuad.specialQ_pole_primeComb :: RH.ConnesVS.SpecialQ (fun m n => RH.ConnesVSQuad.qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) m n + RH.ConnesVSQuad.qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun
+     h=1 [intake] RH.ConnesVSQuad.specialQ_primeComb :: RH.ConnesVS.SpecialQ (RH.ConnesVSQuad.qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(ArithmeticFunction.vonMangoldt k / √↑k)) fun k => Real.log ↑k) (fun n => deriv (
+     h=1 [routes] RH.ConnesVSQuad.specialQ_primeComb :: RH.ConnesVS.SpecialQ (RH.ConnesVSQuad.qDirac (Real.log x) (Finset.Icc 1 ⌊x⌋₊) (fun k => -(ArithmeticFunction.vonMangoldt k / √↑k)) fun k => Real.log ↑k) (fun n => deriv (
+     h=1 [intake] RH.ConnesVSQuad.specialQ_weilKernel :: RH.ConnesVS.SpecialQ (fun m n => RH.ConnesVSQuad.qArch (Real.log x) m n + (RH.ConnesVSQuad.qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) m n + RH.ConnesVSQuad.qD
+     h=1 [routes] RH.ConnesVSQuad.specialQ_weilKernel :: RH.ConnesVS.SpecialQ (fun m n => RH.ConnesVSQuad.qArch (Real.log x) m n + (RH.ConnesVSQuad.qDensity (Real.log x) (fun y => 2 * Real.cosh (y / 2)) m n + RH.ConnesVSQuad.qD
+     h=1 [intake] RH.EisChain.weightE_nonneg :: 0 ≤ ArithmeticFunction.vonMangoldt n * (1 + RH.EisChain.chi3 n)
+     h=1 [routes] RH.EisChain.weightE_nonneg :: 0 ≤ ArithmeticFunction.vonMangoldt n * (1 + RH.EisChain.chi3 n)
+     h=1 [intake] RH.FoldStepChase.rungs_definite_iff_zeroFree :: (∀ (D : ℝ), 4 * θ < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D) ↔ RH.FoldStepChase.ZeroFreeAbove θ
+     h=1 [routes] RH.FoldStepChase.rungs_definite_iff_zeroFree :: (∀ (D : ℝ), 4 * θ < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D) ↔ RH.FoldStepChase.ZeroFreeAbove θ
+     h=1 [intake] RH.GzAuxiliary.Gz_le_factorial :: RH.GzDoor.Gz x ≤ Real.eulerMascheroniConstant * x + Real.log x + 1
+     h=1 [routes] RH.HawkingPage.density_nonneg_iff :: (∀ (θ : ℝ), 0 ≤ 1 + 2 * u * Real.cos θ) ↔ |u| ≤ 1 / 2
+     h=1 [routes] RH.HawkingPage.e8_two_copies :: -(deriv (RH.FoldOrbits.rungM 8) w / RH.FoldOrbits.rungM 8 w) = LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) w + LSeries (fun n => ↑(ArithmeticFunction.vonMangol
+     h=1 [routes] RH.Horn.prime_sum_squares :: ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n / ↑n * G (2 * Real.log ↑n) = ∑' (m : ℕ), (Set.range fun n => n ^ 2).indicator (fun m => ArithmeticFunction.vonMangoldt m / √↑
+     h=1 [intake] RH.KnotsPrimes.golden_logDeriv :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (1 + RH.Golden.chi5 ↑n)) s = -deriv (fun z => riemannZeta z * DirichletCharacter.LFunction RH.Golden.chi5 z) s / (
+     h=1 [routes] RH.KnotsPrimes.golden_logDeriv :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (1 + RH.Golden.chi5 ↑n)) s = -deriv (fun z => riemannZeta z * DirichletCharacter.LFunction RH.Golden.chi5 z) s / (
+     h=1 [intake] RH.KnotsPrimes.photon_logDeriv :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (1 + RH.PhotonSector.chiNeg3 ↑n)) s = -deriv RH.PhotonSector.Leta0 s / RH.PhotonSector.Leta0 s
+     h=1 [routes] RH.KnotsPrimes.photon_logDeriv :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (1 + RH.PhotonSector.chiNeg3 ↑n)) s = -deriv RH.PhotonSector.Leta0 s / RH.PhotonSector.Leta0 s
+     h=1 [routes] RH.LPMargin.logDeriv_phi :: logDeriv RH.LPMargin.phi s = (s - 1 / 2).digamma - s.digamma - 2 * (LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) (2 * s - 1) - LSeries (fun n => ↑(ArithmeticFun
+     h=1 [routes] RH.LPMargin.logDeriv_phi_hasSum :: HasSum (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (↑n - 1) / ↑n ^ (2 * s)) (((s - 1 / 2).digamma - s.digamma - logDeriv RH.LPMargin.phi s) / 2)
+     h=1 [intake] RH.LevelJoin.HeckeTwo.Sz_eq_levelSum :: RH.GzDoor.Sz x = (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun x => 1) + RH.LevelJoin.HeckeTwo.powersRiesz x
+     h=1 [intake] RH.LevelJoin.HeckeTwo.levelSum_dimSubMass :: RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.dimSubMass = (7 / 12 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rie
+     h=1 [intake] RH.LevelJoin.HeckeTwo.levelSum_traceTwo_riesz :: RH.LevelJoin.HeckeTwo.levelSum x (fun p => Real.log ↑p * (x / ↑p - 1)) RH.LevelJoin.HeckeTwo.traceTwo = 1 / 2 * RH.LevelJoin.HeckeTwo.tails x (fun p => Real.log ↑p * (x /
+     h=1 [intake] RH.LevelPencil.gz_le_of_pencils :: 7 * RH.GzDoor.Gz x ≤ (5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p => ↑p - 1) - 9 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo
+     h=1 [intake] RH.LevelPencil.levelSum_one_eq_gz :: (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun x => 1) = RH.GzDoor.Gz x - RH.LevelJoin.HeckeTwo.powersRiesz x + x * Real.log x - (1 + Real.eulerMa
+     h=1 [intake] RH.LevelPencil.levelSum_pencil :: RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.pencilR = ((5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p =
+     h=1 [intake] RH.LevelPencil.levelSum_pencil_gz :: RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.pencilR = (5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p =>
+     h=1 [intake] RH.LevelPencil.levelSum_pencil_nonneg :: 0 ≤ RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.pencilR
+     h=1 [routes] RH.OneSided.sum_vonMangoldt_div_sqrt_le :: ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n ≤ 2 * Real.log x * √x
+     h=1 [intake] RH.Plans.DedekindGaussian.weightK_nonneg :: 0 ≤ ArithmeticFunction.vonMangoldt n * (1 + RH.Plans.DedekindGaussian.chi4 n)
+     h=1 [routes] RH.Plans.DedekindGaussian.weightK_nonneg :: 0 ≤ ArithmeticFunction.vonMangoldt n * (1 + RH.Plans.DedekindGaussian.chi4 n)
+     h=1 [routes] RH.Plans.FillM3M7.summable_prime :: Summable fun n => ArithmeticFunction.vonMangoldt n / √↑n * (h (Real.log ↑n) + h (-Real.log ↑n))
+     h=1 [intake] RH.PrimePath.first_copy_summable_iff :: (Summable fun n => ArithmeticFunction.vonMangoldt n * ↑n ^ (-(D / 4))) ↔ 4 < D
+     h=1 [routes] RH.PrimePath.first_copy_summable_iff :: (Summable fun n => ArithmeticFunction.vonMangoldt n * ↑n ^ (-(D / 4))) ↔ 4 < D
+     h=1 [intake] RH.PrimePath.neg_logDeriv_rungM_two :: -logDeriv (RH.FoldOrbits.rungM 2) w = 2 * LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) w
+     h=1 [routes] RH.PrimePath.neg_logDeriv_rungM_two :: -logDeriv (RH.FoldOrbits.rungM 2) w = 2 * LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) w
+     h=1 [intake] RH.PrimePath.second_copy_not_summable :: ¬Summable fun n => ArithmeticFunction.vonMangoldt n * ↑n ^ (-(1 - D / 4))
+     h=1 [routes] RH.PrimePath.second_copy_not_summable :: ¬Summable fun n => ArithmeticFunction.vonMangoldt n * ↑n ^ (-(1 - D / 4))
+     h=1 [intake] RH.PrimePath.summable_vonMangoldt_rpow_iff :: (Summable fun n => ArithmeticFunction.vonMangoldt n * ↑n ^ (-σ)) ↔ 1 < σ
+     h=1 [routes] RH.PrimePath.summable_vonMangoldt_rpow_iff :: (Summable fun n => ArithmeticFunction.vonMangoldt n * ↑n ^ (-σ)) ↔ 1 < σ
+     h=1 [routes] RH.QiCriterion.abs_sum_twist_le :: |∑ k ∈ Finset.Icc 1 n, ArithmeticFunction.vonMangoldt k * RH.QiCriterion.chiR k| ≤ ↑n ^ 2
+     h=1 [routes] RH.QiCriterion.sum_twist_eq :: ∑ k ∈ Finset.Icc 1 n, ((fun m => RH.QiCriterion.chiL ↑m) * fun m => ↑(ArithmeticFunction.vonMangoldt m)) k = ↑(∑ k ∈ Finset.Icc 1 n, ArithmeticFunction.vonMangoldt k * RH
+     h=1 [intake] RH.Sections.SquareDoor.weight_nonneg :: 0 ≤ ArithmeticFunction.vonMangoldt n / √↑n
+     h=1 [routes] RH.Sections.SquareDoor.weight_nonneg :: 0 ≤ ArithmeticFunction.vonMangoldt n / √↑n
+     h=1 [routes] RH.Shot.logDeriv_xi_of_one_lt_re :: logDeriv RH.Shot.xi s = 1 / s + 1 / (s - 1) + logDeriv Complex.Gammaℝ s - LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) s
+     h=1 [routes] RH.Thesis.MoebiusDoor.moebiusIntegral_eq_LSeries :: RH.Thesis.MoebiusDoor.moebiusIntegral s = LSeries (fun n => ↑(ArithmeticFunction.moebius n)) s
+     h=1 [routes] RH.WeilParity.primeSummable :: Summable fun n => ArithmeticFunction.vonMangoldt n / √↑n * (f (Real.log ↑n) + f (-Real.log ↑n))
+     h=2 [routes] RH.Bootstrap.Duality.poissonK_prime_range :: RH.HawkingPage.yRung (p + 1) ≤ RH.Hammer.WeilCohnElkies.poissonK (1 / √p) θ ∧ RH.Hammer.WeilCohnElkies.poissonK (1 / √p) θ ≤ (√p + 1) / (√p - 1)
+     h=2 [routes] RH.Collab.Mellin.norm_psum_le :: ‖RH.Collab.Mellin.psum g x‖ ≤ ∑ k ∈ Finset.Icc 1 ⌊R⌋₊, ‖g k‖
+     h=2 [intake] RH.Connections.NullWindow.abs_integral_mul_le_sqrt :: |∫ (x : ℝ), f x * h x ∂μ| ≤ √(∫ (x : ℝ), f x ^ 2 ∂μ) * √(∫ (x : ℝ), h x ^ 2 ∂μ)
+     h=2 [routes] RH.Connections.NullWindow.abs_poleMoment_le_of_support :: |RH.Thesis.poleMoment θ| ≤ Real.exp (a / 2) * ∫ (u : ℝ), |θ u|
+     h=2 [routes] RH.Connections.NullWindow.integrable_mul_exp_neg_half :: MeasureTheory.Integrable (fun u => θ u * Real.exp (-u / 2)) MeasureTheory.volume
+     h=2 [intake] RH.Connections.NullWindow.integrable_mul_of_memLp :: MeasureTheory.Integrable (fun x => f x * h x) μ
+     h=2 [routes] RH.Connections.SethWindow.abs_gate_le :: |DesertOctavian.originalMangoldtGate X t| ≤ ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ArithmeticFunction.vonMangoldt n / √↑n
+     h=2 [intake] RH.ConnesVSQuad.QiGround.hasDerivAt_psiChi :: HasDerivAt (RH.ConnesVSQuad.QiGround.psiChi x) (deriv (RH.ConnesVSQuad.QiGround.psiArchChi (Real.log x)) t + deriv (RH.ConnesVSQuad.psiDiracComb (Real.log x) (Finset.Icc 
+     h=2 [routes] RH.ConnesVSQuad.QiGround.hasDerivAt_psiChi :: HasDerivAt (RH.ConnesVSQuad.QiGround.psiChi x) (deriv (RH.ConnesVSQuad.QiGround.psiArchChi (Real.log x)) t + deriv (RH.ConnesVSQuad.psiDiracComb (Real.log x) (Finset.Icc 
+     h=2 [routes] RH.DLadder.Four.hasMellin_P4reg :: HasMellin (fun u => ↑(RH.DLadder.Four.P4reg u)) s (RH.DLadder.Four.Λ4 s)
+     h=2 [routes] RH.DLadder.Low.hasMellin_P2reg :: HasMellin (fun u => ↑(RH.DLadder.Low.P2reg u)) s (RH.DLadder.Low.Λ2 s)
+     h=2 [intake] RH.Door4.moment_zero_explicit :: RH.Thesis.CasimirMoments.moment (a * (1 - a)) 0 = (logDeriv RH.Door4.archFactor ↑a - LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) ↑a) / (2 * ↑a - 1)
+     h=2 [routes] RH.E8Absorption.hasMellin_P8reg :: HasMellin (fun u => ↑(RH.E8Absorption.P8reg u)) s (RH.E8Absorption.Λ8 s)
+     h=2 [routes] RH.E8Absorption.mellin_P8reg_eq_zero_iff :: mellin (fun u => ↑(RH.E8Absorption.P8reg u)) s = 0 ↔ RH.E8Absorption.E8FE.Λ (s / 2) = 0
+     h=2 [routes] RH.FLTLaws.localBox_mono :: Λ'.localBox v ≤ Λ.localBox v
+     h=2 [intake] RH.FamilyDoor.LSeries_twist_eq_neg_logDeriv :: LSeries (fun k => ψ ↑k * ↑(ArithmeticFunction.vonMangoldt k)) s = -logDeriv (DirichletCharacter.LFunction ψ) s
+     h=2 [intake] RH.FoldStepChase.foldStepAt_iff_abscissa :: RH.FoldStepChase.FoldStepAt D ↔ RH.FoldStepChase.ZeroFreeAbove (D / 4) → ∃ θ < D / 4, RH.FoldStepChase.ZeroFreeAbove θ
+     h=2 [routes] RH.FoldStepChase.foldStepAt_iff_abscissa :: RH.FoldStepChase.FoldStepAt D ↔ RH.FoldStepChase.ZeroFreeAbove (D / 4) → ∃ θ < D / 4, RH.FoldStepChase.ZeroFreeAbove θ
+     h=2 [routes] RH.Hammer.WeilCohnElkies.abs_primeSumK_le :: |∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n * Real.cos (τ * Real.log ↑n)| ≤ ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n
+     h=2 [routes] RH.Hammer.WeilCohnElkies.vonMangoldt_regroup :: ∑ n ∈ Finset.Icc 1 M, ArithmeticFunction.vonMangoldt n * F n = ∑ p ∈ Finset.Icc 1 M with Nat.Prime p, ∑ k ∈ Finset.Icc 1 M, if p ^ k ≤ M then Real.log ↑p * F (p ^ k) else
+     h=2 [routes] RH.HawkingPage.primeEnergy :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) s = -deriv riemannZeta s / riemannZeta s
+     h=2 [routes] RH.HawkingPage.rung_logDeriv :: -(deriv (RH.FoldOrbits.rungM D) w / RH.FoldOrbits.rungM D w) = LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) w + LSeries (fun n => ↑(ArithmeticFunction.vonMangol
+     h=2 [intake] RH.KnotsPrimes.LSeries_vonMangoldt_one_add_char :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (1 + χ ↑n)) s = -deriv (fun z => riemannZeta z * DirichletCharacter.LFunction χ z) s / (riemannZeta s * DirichletC
+     h=2 [routes] RH.KnotsPrimes.LSeries_vonMangoldt_one_add_char :: LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) * (1 + χ ↑n)) s = -deriv (fun z => riemannZeta z * DirichletCharacter.LFunction χ z) s / (riemannZeta s * DirichletC
+     h=2 [intake] RH.LettersCharacters.inertCount_nonneg :: 0 ≤ RH.GzDoor.Sz x - (RH.LettersCharacters.Schi χ x).re
+     h=2 [intake] RH.LettersCharacters.neg_Sz_le_re_Schi :: -RH.GzDoor.Sz x ≤ (RH.LettersCharacters.Schi χ x).re
+     h=2 [intake] RH.LettersCharacters.re_Schi_le :: (RH.LettersCharacters.Schi χ x).re ≤ RH.GzDoor.Sz x
+     h=2 [intake] RH.LettersCharacters.splitCount_nonneg :: 0 ≤ RH.GzDoor.Sz x + (RH.LettersCharacters.Schi χ x).re
+     h=2 [intake] RH.LevelJoin.HeckeTwo.levelSum_cuspTraceTwo :: RH.LevelJoin.HeckeTwo.levelSum x w RH.LevelJoin.HeckeTwo.cuspTraceTwo = (-RH.LevelJoin.HeckeTwo.levelSum x w fun x => 1) - 1 / 2 * (RH.LevelJoin.HeckeTwo.levelSum x w RH.
+     h=2 [intake] RH.LevelJoin.HeckeTwo.levelSum_traceTwo_window :: RH.LevelJoin.HeckeTwo.levelSum x (fun p => Real.log ↑p / √↑p * RH.Thesis.autocorr g (Real.log ↑p)) RH.LevelJoin.HeckeTwo.traceTwo = 1 / 2 * RH.LevelJoin.HeckeTwo.tails x 
+     h=2 [intake] RH.OneSided.abs_term_le :: |ArithmeticFunction.vonMangoldt k - 1| ≤ ↑k
+     h=2 [routes] RH.OneSided.abs_term_le :: |ArithmeticFunction.vonMangoldt k - 1| ≤ ↑k
+     h=2 [intake] RH.RungRoute.norm_cay_lt_one :: ‖RH.RungRoute.cayD θ s‖ < 1
+     h=2 [routes] RH.RungRoute.norm_cay_lt_one :: ‖RH.RungRoute.cayD θ s‖ < 1
+     h=2 [intake] RH.RungTwo.quad_nonneg :: 0 ≤ μ * S ^ 2 + c * R ^ 2 - X * S * R
+     h=2 [routes] RH.RungTwo.quad_nonneg :: 0 ≤ μ * S ^ 2 + c * R ^ 2 - X * S * R
+     h=2 [routes] RH.SquareWave.squareWaveConverges :: Filter.Tendsto (fun N => RH.SquareWave.squareWavePartialSum N θ) Filter.atTop (nhds (if 0 < Real.cos θ then 1 else -1))
+     h=2 [routes] RH.Thesis.PinningLemma.odds_lt_odds :: RH.Thesis.PinningLemma.odds ν < RH.Thesis.PinningLemma.odds μ
+     h=3 [intake] HeckeMatch.finiteIdeleStabilizer_le :: R.finiteIdeleStabilizer ≤ Λ.finiteIdeleStabilizer
+     h=3 [routes] RH.BerryKeating.Theta.hasMellin_strip :: HasMellin (fun x => P.f x - P.f₀ - P.ε * ↑(x ^ (-P.k)) * P.g₀) s (P.Λ s)
+     h=3 [routes] RH.Bootstrap.Kerr.kerr_term_neg_iff :: 1 - RH.Hammer.WeilCohnElkies.poissonK (a / RH.KerrComplexTime.rp M a) θ < 0 ↔ RH.KerrComplexTime.rm M a < a * Real.cos θ
+     h=3 [routes] RH.ChiGen.abs_sum_twistGen_le :: |∑ k ∈ Finset.Icc 1 n, ArithmeticFunction.vonMangoldt k * c k| ≤ ↑n ^ 2
+     h=3 [intake] RH.FamilyDoor.gC_cfam :: RH.FamilyDoor.gC (RH.FamilyDoor.cfam χ a0 a) = ↑a0 • RH.Collab.Mellin.vonM + ∑ i, ↑(a i) • ((fun k => (χ i) ↑k * ↑(ArithmeticFunction.vonMangoldt k)) + fun k => (χ i)⁻¹ ↑
+     h=3 [routes] RH.Hammer.WeilCohnElkies.hasSum_tower :: HasSum (fun k => r ^ (k + 1) * Real.cos (↑(k + 1) * θ)) ((RH.Hammer.WeilCohnElkies.poissonK r θ - 1) / 2)
+     h=3 [routes] RH.Hammer.WeilCohnElkies.poissonK_le :: RH.Hammer.WeilCohnElkies.poissonK r θ ≤ (1 + r) / (1 - r)
+     h=3 [routes] RH.Hammer.WeilCohnElkies.poisson_denom_pos :: 0 < 1 - 2 * r * Real.cos θ + r ^ 2
+     h=3 [routes] RH.Hammer.WidenEps.abs_primeCos_le :: |RH.Thesis.GoldenNotEventually.primeCos lam y τ| ≤ ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, ArithmeticFunction.vonMangoldt n / √↑n
+     h=3 [intake] RH.HodgeKernel.comb_term_le :: |ArithmeticFunction.vonMangoldt n / √↑n * (A (Real.log ↑n) + B (Real.log ↑n))| ≤ 2 * K * (1 / ↑n ^ 2)
+     h=3 [intake] RH.PrimePath.neg_logDeriv_rungM :: -logDeriv (RH.FoldOrbits.rungM D) w = LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) w + LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) (w - ↑D / 2 + 1)
+     h=3 [routes] RH.PrimePath.neg_logDeriv_rungM :: -logDeriv (RH.FoldOrbits.rungM D) w = LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) w + LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) (w - ↑D / 2 + 1)
+     h=3 [intake] RH.Sections.hasSum_pow_mul_cos :: HasSum (fun k => r ^ (k + 1) * Real.cos (↑(k + 1) * θ)) ((r * Real.cos θ - r ^ 2) / (1 - 2 * r * Real.cos θ + r ^ 2))
+     h=3 [routes] RH.Sections.hasSum_pow_mul_cos :: HasSum (fun k => r ^ (k + 1) * Real.cos (↑(k + 1) * θ)) ((r * Real.cos θ - r ^ 2) / (1 - 2 * r * Real.cos θ + r ^ 2))
+     h=3 [routes] RH.Thesis.Andreief.andreief :: (Matrix.of fun i j => ∫ (x : α), f i x * g j x ∂μ).det = 1 / ↑n.factorial * ∫ (x : Fin n → α), (Matrix.of fun i j => f i (x j)).det * (Matrix.of fun i j => g i (x j)).det
+     h=3 [routes] RH.Thesis.PinningLemma.rapidity_lt_rapidity :: RH.Thesis.PinningLemma.rapidity ν < RH.Thesis.PinningLemma.rapidity μ
+     h=3 [routes] RH.Theta.ThetaAux.theta_bound :: ‖RH.Theta.theta a q t‖ ≤ (6 * Real.exp (2 * Real.pi / √q) * ∑' (n : ℕ), ↑n ^ 2 * Real.exp (-(2 * Real.pi / √q) * ↑n)) * Real.exp (-(2 * Real.pi / √q) * t)
+     h=4 [routes] RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq :: MellinConvergent (fun x => RH.Bessel.ArchBessel.besselKernel μ x * RH.Bessel.ArchBessel.besselKernel ν x) s ∧ mellin (fun x => RH.Bessel.ArchBessel.besselKernel μ x * RH.
+     h=4 [routes] RH.ChiGen.sum_twistGen_eq :: ∑ k ∈ Finset.Icc 1 n, ((fun m => χ ↑m) * fun m => ↑(ArithmeticFunction.vonMangoldt m)) k = ↑(∑ k ∈ Finset.Icc 1 n, ArithmeticFunction.vonMangoldt k * c k)
+     h=4 [routes] RH.Connections.NullWindow.integral_abs_le_of_unit :: ∫ (w : ℝ), |θ w| ≤ a + 1 / 2
+     h=4 [routes] RH.FLTLaws.localBox_le_of_unit :: Λ.localBox v ≤ Λ'.localBox v
+     h=4 [routes] RH.FillM8.Deg501.lap_pull :: (RH.EsTower.lap m3 μ B3).mulVec ((RH.FillM8.Deg501.pull a m1 m3) x) = fun c => (RH.EsTower.lap m1 μ B1).mulVec x (a c)
+     h=4 [routes] RH.Thesis.PinningLemma.odds_ge_of_ratio :: K * RH.Thesis.PinningLemma.odds ν ≤ RH.Thesis.PinningLemma.odds μ
+     h=4 [routes] RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal :: RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal Λ j ≤ QuaternionAlgebra.normIdeal Λ p
+     h=4 [intake] Stacks.EtaleCohomology.norm_le_pow_of_eventually_re_sum_pow_sub_sum_pow_ge :: (∀ (m : μ), ‖g m‖ ≤ R ^ d) ∧ ∀ (k : κ), ‖b k ^ d‖ ≤ R ^ d
+     h=5 [intake] RH.Connections.NullWindow.fatou_real :: MeasureTheory.Integrable G μ ∧ ∫ (x : ℝ), G x ∂μ ≤ C
+     h=5 [routes] RH.EsTower.symA_s :: ((RH.EsTower.symA m B).mulVec fun i => √(m i)) = μ • fun i => √(m i)
+     h=5 [routes] RH.RicciHorth.wip_BT_le :: RH.RicciHorth.wip m (B.transpose.mulVec x) (B.transpose.mulVec x) ≤ μ ^ 2 * RH.RicciHorth.wip m x x
+     h=5 [routes] RH.RicciHorth.wip_dLap_le :: RH.RicciHorth.wip m (RH.RicciHorth.dLap μ B x) (RH.RicciHorth.dLap μ B x) ≤ 4 * μ ^ 2 * RH.RicciHorth.wip m x x
+     h=5 [routes] RH.Thesis.PinningLemma.rapidity_gap_ge_log :: Real.log K / Real.pi ≤ RH.Thesis.PinningLemma.rapidity μ - RH.Thesis.PinningLemma.rapidity ν
+     h=6 [routes] RH.BandHM.sum_blockF_mono :: ∑ j, ∑ k, c j * c k * RH.BandHM.blockF μ ℓ T a ↑j ↑k ≤ ∑ j, ∑ k, c j * c k * RH.BandHM.blockF μ f T a ↑j ↑k
+     h=6 [intake] RH.Letter.gap_closeness :: δ * ‖v - inner ℝ θ v • θ‖ ^ 2 ≤ (B v) v - ε * ‖v‖ ^ 2
+     h=6 [routes] RH.Letter.gap_closeness :: δ * ‖v - inner ℝ θ v • θ‖ ^ 2 ≤ (B v) v - ε * ‖v‖ ^ 2
+     h=8 [intake] RH.Letter.trial_close :: ‖v - inner ℝ θ v • θ‖ ≤ √(η / δ) * ‖v‖
+     h=8 [routes] RH.Letter.trial_close :: ‖v - inner ℝ θ v • θ‖ ≤ √(η / δ) * ‖v‖
+     h=8 [routes] RH.LevelFour.KernelBlock.blockX_expand :: |RH.LevelFour.KernelBlock.blockX ℓ a i k - ∑ n ∈ Finset.range N, ∑ m ∈ Finset.range N, (-1) ^ n * ↑(RH.LevelFour.KernelBlock.kc i n) * ((-1) ^ m * ↑(RH.LevelFour.KernelBl
+     h=8 [routes] RH.RicciHorth.ramFlow_tendsto :: Filter.Tendsto (fun N => RH.RicciHorth.dIter μ dt B N x) Filter.atTop (nhds (((∑ i, x i) / ∑ i, m i) • m)) ∧ ∀ (N : ℕ), RH.RicciHorth.wip m (RH.RicciHorth.dIter μ dt B N 
+     h=10 [routes] RH.EsTower.hodgeLap_negdef :: ((RH.EsTower.hodgeLap m μ B) D) D ≤ -((μ - b) * ∑ i, D i ^ 2 / m i)
+     h=10 [routes] RH.EsTower.lap_gap :: (μ - b) * ∑ i, x i ^ 2 / m i ≤ x ⬝ᵥ (RH.EsTower.lap m μ B).mulVec x
+     h=11 [routes] RH.Thesis.CC.cumulative_bathtub :: φ J * T + (∑ i ∈ Finset.range J, min 0 (φ i - φ (i + 1)) * θ (i + 1)) * T ≤ ∫ (τ : ℝ) in Set.Ioi 0, W τ * e τ
+COND h=1 [routes] RH.Connections.NullWindow.comb_xiCut_tendsto :: Filter.Tendsto (fun X => ∑' (n : ℕ), ArithmeticFunction.vonMangoldt n / √↑n * (RH.ConnectWeil.crossAutocorr (RH.Connections.NullWindow.xiCut X) h (Real.log ↑n) + RH.Conne
+COND h=1 [routes] RH.Counting.B.integrableOn_sq_thetaDeriv :: MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * deriv RH.Counting.B.theta τ) (Set.Ioi 0) MeasureTheory.volume
+COND h=1 [intake] RH.GroundExists.primeComb_le :: RH.Thesis.primeComb x g ≤ (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n) * ∫ (w : ℝ), g w ^ 2
+COND h=1 [routes] RH.GroundExists.primeComb_le :: RH.Thesis.primeComb x g ≤ (∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n) * ∫ (w : ℝ), g w ^ 2
+COND h=1 [intake] RH.GzAuxiliary.GzAux.count :: RH.GzDoor.Sz x ≤ ∑ p ∈ self.S, ↑(self.mult p) * Real.log ↑p
+COND h=1 [intake] RH.GzAuxiliary.Gz_le_of_aux :: RH.GzDoor.Gz x ≤ E
+COND h=1 [intake] RH.HodgeKernel.comb_kernel_summable :: Summable fun n => ArithmeticFunction.vonMangoldt n / √↑n * (RH.ConnectWeil.crossAutocorr h RH.Connections.NullWindow.xiKernel (Real.log ↑n) + RH.ConnectWeil.crossAutocorr
+COND h=1 [routes] RH.HornWick.Shed.Level.photon_eigen :: (L.B.mulVec fun x => 1) = L.μ • fun x => 1
+COND h=1 [routes] RH.HornWick.Shed.Level.photon_s_gt_four :: 4 < L.μ ^ 2 / ↑L.ℓ
+COND h=1 [routes] RH.Thesis.MoebiusDoor.moebiusIntegral_differentiableOn :: DifferentiableOn ℂ RH.Thesis.MoebiusDoor.moebiusIntegral {s | 1 / 2 < s.re}
+COND h=2 [routes] RH.Bridge.DeBruijn.near_line_of_zero_free :: |ρ.re - 1 / 2| ≤ θ - 1 / 2
+COND h=2 [routes] RH.Bridge.DeBruijn.near_line_of_zero_free' :: |ρ.re - 1 / 2| ≤ θ - 1 / 2
+COND h=2 [routes] RH.Bridge.DeBruijn.stripAt_zero_of_zero_free :: |z.im| ≤ θ - 1 / 2
+COND h=2 [intake] RH.ConnesVSQuad.QiGround.primesChi_phiV_ge :: -RH.Thesis.LevyEnergy.combMass x * RH.ConnesVSQuad.phiV (Real.log x) v 0 ≤ ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, -(ArithmeticFunction.vonMangoldt k * RH.Plans.DedekindGaussian.chi4 k 
+COND h=2 [routes] RH.ConnesVSQuad.QiGround.primesChi_phiV_ge :: -RH.Thesis.LevyEnergy.combMass x * RH.ConnesVSQuad.phiV (Real.log x) v 0 ≤ ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, -(ArithmeticFunction.vonMangoldt k * RH.Plans.DedekindGaussian.chi4 k 
+COND h=2 [intake] RH.ConnesVSQuad.primes_phiV_ge :: -RH.Thesis.LevyEnergy.combMass x * RH.ConnesVSQuad.phiV (Real.log x) v 0 ≤ ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, -(ArithmeticFunction.vonMangoldt k / √↑k) * RH.ConnesVSQuad.phiV (Real
+COND h=2 [routes] RH.ConnesVSQuad.primes_phiV_ge :: -RH.Thesis.LevyEnergy.combMass x * RH.ConnesVSQuad.phiV (Real.log x) v 0 ≤ ∑ k ∈ Finset.Icc 1 ⌊x⌋₊, -(ArithmeticFunction.vonMangoldt k / √↑k) * RH.ConnesVSQuad.phiV (Real
+COND h=2 [intake] RH.ConnesVSQuad.weilForm_eq_pairing :: RH.Thesis.weilForm x g = ((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (2 * RH.Thesis.autocorr g y)) + RH.ConnesVSQuad.archPair (Real.log x) fun y => 2 * RH.Thesi
+COND h=2 [routes] RH.ConnesVSQuad.weilForm_eq_pairing :: RH.Thesis.weilForm x g = ((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (2 * RH.Thesis.autocorr g y)) + RH.ConnesVSQuad.archPair (Real.log x) fun y => 2 * RH.Thesi
+COND h=2 [intake] RH.ConnesVSQuad.weilForm_eq_pairing_convStar :: RH.Thesis.weilForm x g = ((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y + RH.ConnesVSQuad.convStar 
+COND h=2 [routes] RH.ConnesVSQuad.weilForm_eq_pairing_convStar :: RH.Thesis.weilForm x g = ((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y + RH.ConnesVSQuad.convStar 
+COND h=2 [intake] RH.GroundExists.archEnergy_le :: RH.GroundExists.archEnergy g ≤ Real.pi * (RH.Thesis.weilForm x g + 2 * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n - RH.Thesis.archKernel 0)
+COND h=2 [routes] RH.GroundExists.archEnergy_le :: RH.GroundExists.archEnergy g ≤ Real.pi * (RH.Thesis.weilForm x g + 2 * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n / √↑n - RH.Thesis.archKernel 0)
+COND h=2 [routes] RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.near_line_of_zero_free :: |ρ.re - 1 / 2| ≤ θ - 1 / 2
+COND h=2 [routes] RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_le_of_zero_free_filled :: RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ (θ - 1 / 2) ^ 2 / 2
+COND h=2 [routes] RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_squeeze :: 0 ≤ RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ∧ RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ (θ - 1 / 2) ^ 2 / 2
+COND h=2 [routes] RH.Hammer.DeBruijnWired.RH.Plans.FillM13.near_line_of_zero_free :: |ρ.re - 1 / 2| ≤ θ - 1 / 2
+COND h=2 [routes] RH.Paths.Scattering.LaxPhillips.eigen_re_nonpos :: μ.re ≤ 0
+COND h=2 [routes] RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay :: RiemannHypothesis ↔ ∀ (μ : ℂ), ∀ x ∈ L.K, x ≠ 0 → (∀ (t : ℝ), 0 ≤ t → L.Z t x = Complex.exp (μ * ↑t) • x) → ∀ (t : ℝ), 0 ≤ t → ‖L.Z t x‖ ≤ Real.exp (-t / 4) * ‖x‖
+COND h=2 [routes] RH.Plans.FillDeBruijn.near_line_of_zero_free :: |ρ.re - 1 / 2| ≤ θ - 1 / 2
+COND h=3 [intake] RH.ConnesVSQuad.QiGround.qFormChi_eq_pairing :: v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.QiGround.qChi x) N).mulVec v = (((RH.ConnesVSQuad.archPair (Real.log x) fun y => (RH.ConnesVSQuad.convStar (RH.ConnesVSQuad.fV (R
+COND h=3 [routes] RH.ConnesVSQuad.QiGround.qFormChi_eq_pairing :: v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.QiGround.qChi x) N).mulVec v = (((RH.ConnesVSQuad.archPair (Real.log x) fun y => (RH.ConnesVSQuad.convStar (RH.ConnesVSQuad.fV (R
+COND h=3 [intake] RH.ConnesVSQuad.QiGround.qFormK_eq_pairing :: v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.QiGround.qWeilK x) N).mulVec v = ((((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (RH.ConnesVSQu
+COND h=3 [routes] RH.ConnesVSQuad.QiGround.qFormK_eq_pairing :: v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.QiGround.qWeilK x) N).mulVec v = ((((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (RH.ConnesVSQu
+COND h=3 [intake] RH.ConnesVSQuad.Wire.qForm_eq_pairing :: v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qWeil x) N).mulVec v = ((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (RH.ConnesVSQuad.fV (Real.
+COND h=3 [routes] RH.ConnesVSQuad.Wire.qForm_eq_pairing :: v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qWeil x) N).mulVec v = ((∫ (y : ℝ) in 0..Real.log x, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (RH.ConnesVSQuad.fV (Real.
+COND h=3 [routes] RH.Hammer.DeBruijnWired.RH.Plans.FillM13.chain_ends_at_rh :: (0 ≤ RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ∧ RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaBound θ) ∧ (RH.H
+COND h=3 [routes] RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambda_cnv_le_of_zero_free :: DeBruijnNewman.Lambda ≤ 2 * (θ - 1 / 2) ^ 2
+COND h=3 [routes] RH.JacobianSpecZ.vonMangoldt_eq_period :: ArithmeticFunction.vonMangoldt n = Real.log ↑p ∧ ∃ k, 0 < k ∧ Real.log ↑n = ↑k * Real.log ↑p
+COND h=3 [intake] RH.OverlapGap.overlap_sq_of_gap :: (∫ (w : ℝ), u w ^ 2) - (RH.Thesis.weilForm x u - m * ∫ (w : ℝ), u w ^ 2) / Δ ≤ (∫ (w : ℝ), θ w * u w) ^ 2
+COND h=3 [routes] RH.OverlapGap.overlap_sq_of_gap :: (∫ (w : ℝ), u w ^ 2) - (RH.Thesis.weilForm x u - m * ∫ (w : ℝ), u w ^ 2) / Δ ≤ (∫ (w : ℝ), θ w * u w) ^ 2
+COND h=3 [routes] RH.RicciHorth.wip_dStep_le_ram :: RH.RicciHorth.wip m (RH.RicciHorth.dStep μ dt B x) (RH.RicciHorth.dStep μ dt B x) ≤ (|1 - dt * μ| + dt * b) ^ 2 * RH.RicciHorth.wip m x x
+COND h=4 [routes] RH.CMStrip.StripLevel.exists_level_explicit_formula :: ∃ T, T₀ ≤ T ∧ T ≤ T₀ + 1 ∧ ∀ (h : ℂ → ℂ), (∀ x ∈ RH.ArgumentPrinciple.rect (RH.CMStrip.StripLevel.llc a T) (RH.CMStrip.StripLevel.urc b T), DifferentiableAt ℂ h x) → 2 * 
+COND h=4 [routes] RH.Connections.NullWindow.groundState_wholeLine :: (Summable fun n => ArithmeticFunction.vonMangoldt n / √↑n * (RH.ConnectWeil.crossAutocorr θ h (Real.log ↑n) + RH.ConnectWeil.crossAutocorr h θ (Real.log ↑n))) ∧ MeasureTh
+COND h=4 [routes] RH.HornWick.Door.spectrum :: lam = (D.levels k).μ ∧ 4 < lam ^ 2 / ↑(D.levels k).ℓ ∨ lam ^ 2 / ↑(D.levels k).ℓ ≤ 4
+COND h=4 [routes] RH.HornWick.Shed.Level.only_photon_hyperbolic :: lam = L.μ ∨ lam ^ 2 / ↑L.ℓ ≤ 4
+COND h=4 [routes] RH.Thesis.CC.Skel.Fill.sonTr_family_le :: ∑ i, ENNReal.ofReal (∫ (x : ℝ), ‖RH.Thesis.CC.Skel.theta g (⇑(ξ i)) x‖ ^ 2) ≤ RH.Thesis.CC.Skel.sonTr g
+COND h=4 [routes] RH.Thesis.PinningLemma.lt_of_rapidity_lt :: μ < ν
+COND h=4 [routes] RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal :: QuaternionAlgebra.normIdeal Λ p ≤ RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal Λ j
+COND h=5 [routes] RH.CMStrip.logDeriv_F_eq_vonMangoldt_window :: logDeriv L.F s = -∑ n ∈ Finset.range L.N, LSeries.term (⇑(RH.WeilWindow.vonMangoldtOf (RH.WeilWindow.etaCoeff T) e')) s n - LSeries (fun n => if L.N ≤ n then (RH.WeilWind
+COND h=5 [routes] RH.LevelFour.KernelBlock.psumT_map :: RH.LevelFour.KernelBlock.psumT (List.map (RH.LevelFour.KernelBlock.pieceTab E) ps) (List.map (List.drop n) (List.map (RH.LevelFour.KernelBlock.pieceA E K) ps)) m = (List.
+COND h=5 [routes] RH.OneSided.pfK_far_bound :: ∃ C, ∀ (x : ℝ), 1 ≤ x → -(x ^ (-(1 / 2)) * (RH.OneSided.dilAvgP (RH.OneSided.kap (RH.CrossPairing.crossCorr (fun w => RH.OneSided.polePiece φ (a - w)) (RH.OneSided.polePi
+COND h=6 [routes] RH.CMStrip.norm_theta_le :: ‖RH.Theta.theta b q t‖ ≤ 160 * B * RH.CMStrip.scale q ^ 3 * Real.exp (-(↑N * t / (2 * RH.CMStrip.scale q)))
+COND h=6 [routes] RH.CMStrip.strip_zeroFree_iff_at :: (∀ (s : ℂ), θ < s.re → T.L s ≠ 0) ↔ ∀ K ⊆ {s | θ < s.re}, IsCompact K → ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ K, (levels k).F z ≠ 0
+COND h=6 [routes] RH.Connections.WidenShell.primeComb_shell :: |RH.Thesis.primeComb (↑n) g| ≤ ArithmeticFunction.vonMangoldt n / √↑n * ∫ (w : ℝ), g w ^ 2
+COND h=6 [routes] RH.OneSided.comb_mirrorWin :: ∑ n ∈ Finset.Icc 1 ⌊Real.exp (S + a)⌋₊, ArithmeticFunction.vonMangoldt n * c n / √↑n * RH.Thesis.autocorr (RH.OneSided.mirrorWin a S p) (Real.log ↑n) = ∑ k ∈ Finset.Icc 1
+COND h=6 [intake] RH.ZQSwitch.GoldenStep.golden_quotient_mono :: μ * ∫ (w : ℝ), g w ^ 2 ≤ RH.Thesis.weilForm (x ^ Real.goldenRatio) g
+COND h=6 [routes] RH.ZQSwitch.GoldenStep.golden_quotient_mono :: μ * ∫ (w : ℝ), g w ^ 2 ≤ RH.Thesis.weilForm (x ^ Real.goldenRatio) g
+COND h=7 [routes] RH.CMStrip.norm_theta_cpow_le :: ‖RH.Theta.theta b q t * ↑t ^ w‖ ≤ 160 * B * RH.CMStrip.scale q ^ 3 * (t ^ m * Real.exp (-(↑N / (2 * RH.CMStrip.scale q)) * t))
+COND h=7 [intake] RH.OverlapGap.abs_overlap_kernel_sub_cut_le :: |(∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiKernel w) - ∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiCut X w| ≤ (a + 1 / 2) * (C₀ * Real.exp (-(3 * X)))
+COND h=7 [routes] RH.OverlapGap.abs_overlap_kernel_sub_cut_le :: |(∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiKernel w) - ∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiCut X w| ≤ (a + 1 / 2) * (C₀ * Real.exp (-(3 * X)))
+COND h=7 [routes] RH.RicciHorth.dIter_tendsto_of_step :: Filter.Tendsto (fun N => RH.RicciHorth.dIter μ dt B N x) Filter.atTop (nhds (((∑ i, x i) / ∑ i, m i) • m)) ∧ ∀ (N : ℕ), RH.RicciHorth.wip m (RH.RicciHorth.dIter μ dt B N 
+COND h=7 [routes] RH.RicciHorth.wip_dStep_le :: RH.RicciHorth.wip m (RH.RicciHorth.dStep μ dt B x) (RH.RicciHorth.dStep μ dt B x) ≤ (1 - 2 * dt * g + 4 * dt ^ 2 * μ ^ 2) * RH.RicciHorth.wip m x x
+COND h=8 [routes] RH.LevelFour.KernelBlock.sum_piece_moments :: (List.map (fun Q => ∫ (τ : ℝ) in ↑Q.t₀..↑Q.t₁, τ ^ n * RH.LevelFour.KernelBlock.polyEval Q.coeffs ((τ - ↑Q.c) / ↑Q.w)) ps).sum = ↑(RH.LevelFour.KernelBlock.psumT (List.ma
+COND h=8 [routes] RH.PinnedReading.eigen_le :: |μ| ≤ 2 * √↑q
+COND h=8 [routes] RH.RicciHorth.dIter_tendsto :: Filter.Tendsto (fun N => RH.RicciHorth.dIter μ (g / (4 * μ ^ 2)) B N x) Filter.atTop (nhds (((∑ i, x i) / ∑ i, m i) • m))
+COND h=9 [routes] RH.RicciHorth.wip_dIter_le :: RH.RicciHorth.wip m (RH.RicciHorth.dIter μ dt B N y) (RH.RicciHorth.dIter μ dt B N y) ≤ (1 - 2 * dt * g + 4 * dt ^ 2 * μ ^ 2) ^ N * RH.RicciHorth.wip m y y
+COND h=10 [routes] RH.Connections.WidenShell.weilForm_shell :: (-5.39 + 1 / 2 * Real.log (T / 2) - 1 / 2 * Real.log (T / 2) * T * (2 * (R - r)) / Real.pi - 2 * (ArithmeticFunction.vonMangoldt n / √↑n)) * ∫ (w : ℝ), e w ^ 2 ≤ RH.Thesi
+COND h=10 [routes] RH.Connections.WidenShell.weilForm_shell_margin :: (1 / 2 * (Real.log (1 / (2 * (R - r))) - Real.log (Real.log (1 / (2 * (R - r))))) - 5.39 - 1 / Real.pi - 2 * (ArithmeticFunction.vonMangoldt n / √↑n)) * ∫ (w : ℝ), e w ^ 
+COND h=12 [routes] RH.BrandtProbe.brandt_rows_zeroFree_iff :: ∃ levels, (∀ (k : ℕ), (levels k).c = 6 ∧ (levels k).N = (Fk k).N ∧ (levels k).q = (Dk k).q ∧ ∀ (n : ℕ), (levels k).coeff n = (Fk k).coeff (Fk k).principal n) ∧ ((∀ (s : ℂ
+COND h=13 [routes] RH.Connections.NullWindow.abs_overlap_sub_le :: |(∫ (w : ℝ), θ w * RH.Connections.NullWindow.mol (φ.normed MeasureTheory.volume) (RH.Connections.NullWindow.xiCut X') w) - ∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiCu
+COND h=15 [routes] RH.CMStrip.StripLevel.level_explicit_formula_edges_conductor :: 2 * ↑Real.pi * Complex.I * ∑ ρ ∈ L.zerosIn a b T, ↑(analyticOrderNatAt L.Lam ρ) * h ρ = (L.hEdge a b (-T) h - L.hEdge a b T h + Complex.I * ∫ (y : ℝ) in -T..T, h (↑b + ↑y
+COND h=16 [intake] RH.WCK.far_key_bound_of_strip :: (1 + ρ.im ^ 2) * |(RiemannHypothesis.ExplicitFormulaWindows.zeroTransform (RiemannHypothesis.Annihilator.annihilatorOp rs (RiemannHypothesis.taperWindow a μ (RiemannHypot
+COND h=17 [intake] RH.WCK.far_term_le_of_strip :: |↑m * (RiemannHypothesis.ExplicitFormulaWindows.zeroTransform (RiemannHypothesis.Annihilator.annihilatorOp rs (RiemannHypothesis.taperWindow a μ (RiemannHypothesis.window
