@@ -59,6 +59,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       along the tower); tower_input_iff_rh: the input is a DeficitLimit q, as strong as RH and no stronger
       (beside it, intake RH.IcosianTower, from ym_gap 266746aa1: the cyclotomic ℤ₅-tower over ℚ(√5), 2 inert up the tower,
       Ramanujan at every layer from the levels' bound, tower_of_level_bound; IwasawaZero ⇒ μ = λ = ν = 0; per level)
+    ← RH.TowerDilation.riemannHypothesis_of_tower_pairsWithin (intake, standard axioms): the icosian tower joined to the
+      dilation doors; heckePair_layer: ζ's pair N^ρ + N^{1−ρ} at the layer norm N = 2^{2·5ⁿ} is the tower rung of its pair at 2,
+      the recursion the levels' eigenvalue runs; rh_iff_tower_pairsWithin: RH ⇔ every ξ-zero within 4N at every layer, OPEN
+      (as strong as RH); rh_iff_secondDiff_layer: the window door at each layer's dilation 2·5ⁿ log 2; level_within_layer: the
+      levels' side, proved from λ² ≤ 8
 ```
 
 `lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):

@@ -29,9 +29,39 @@ Against the record:
   Brandt towers, it does not by itself say how the levels add in N4's sum (`what_we_have/SURVEY.md` §3).
 - The dilation: a layer multiplies the angle at 2 by 5 (`dk_cos`), so layer `n` is the dilation `log N(𝔭₂) = 2·5ⁿ log 2`; for
   `ζ`'s zero `γ` the same angle is `γ · 2·5ⁿ log 2`. The record's dilation doors ask the same inequality of `ζ`'s Weil form on
-  windows: `RH.OneSided.riemannHypothesis_iff_dilationRamanujan` (sealed, every dilation `t > 0`), `RH.BoundGivesHeat.
+  windows: `RH.OneSided.riemannHypothesis_iff_dilationRamanujan` (every dilation `t > 0`), `RH.BoundGivesHeat.
   riemannHypothesis_of_ramanujanAt` (one prime, the dilation `log q`), `RH.SecondDiffDoor.rh_iff_secondDiff` (one step `h`).
-  The tower supplies the levels' side at the dilations `2·5ⁿ log 2`; `ζ`'s side at those dilations is the open input.
-- The Ricci flow: `RH.RicciHorth` (sealed whole `Vendor/Whole/Nov16/RicciHorth.lean`: the flow on each Brandt level tends to the
+  The tower supplies the levels' side at the dilations `2·5ⁿ log 2`; `ζ`'s side at those dilations is the open input
+  (joined in `TowerDilation.lean`, below).
+- The Ricci flow: `RH.RicciHorth` (`Vendor/Whole/Nov16/RicciHorth.lean`: the flow on each Brandt level tends to the
   photon, `ramFlow_tendsto_eichler`; gap `3 − 2√2`), a per-level statement; the transfer to `ζ` was tested and negative
   (`2026-10-29_flow_entropy`, `2026-10-31_ricci_levels`, LIVE_PROOF §8). Not joined to the tower here.
+
+## TowerDilation.lean: the tower joined to the dilation doors
+
+Tom: "Join tower to dilation". `TowerDilation.lean` (namespace `RH.TowerDilation`) imports `IcosianTower` (compiled to
+`.lake/icosian_tower_scratch/IcosianTower.olean` by `build.sh`) and the Vendor modules `Vendor.Whole.Nov19.BoundGivesHeat`,
+`Vendor.Whole.Nov19.SecondDiffDoor`; `sh intake/raw/plans_2026-11-21/icosian_tower/build.sh` (10 s), output `TowerDilation.out`:
+five theorems, no `sorry`, each on `[propext, Classical.choice, Quot.sound]`.
+
+- `layerNorm n = 2^{2·5ⁿ}` (the norm of the inert prime above 2 in layer `n`), `layerDilation n = log layerNorm n`,
+  `layerDilation_eq` (`= 2·5ⁿ · log 2`).
+- `heckePair_layer`: for every `ρ : ℂ`, `heckePair (layerNorm n) ρ = dk (heckePair 2 ρ) 2 (2·5ⁿ)`. `ζ`'s pair `N^ρ + N^{1−ρ}`
+  at the layer is the tower rung of its pair at 2, by the recursion `RH.IcosianTower.towerRung` runs on the levels' eigenvalue
+  (`pw_eq_dk` with `a = 2^ρ`, `b = 2^{1−ρ}`, `ab = 2`). The zero and the level go up the tower by the same map.
+- `riemannHypothesis_of_tower_pairsWithin`, `rh_iff_tower_pairsWithin`: `RiemannHypothesis ↔ ∀ ξ-zero ρ, ∀ n,
+  PairWithin (layerNorm n) ρ` (`|N^ρ + N^{1−ρ}|² ≤ 4N`). Layer `n` clears the zeros with `|Re ρ − ½| ≥ 1/(2·5ⁿ log 2)`
+  (`not_pairWithin_of_band`); no one layer decides (`exists_offLine_pairWithin`). The record's `rh_iff_pairsWithin` asks it at
+  every prime; the tower's norms alone suffice, because the dilations `2·5ⁿ log 2` go to infinity.
+- `rh_iff_secondDiff_layer n`: `RiemannHypothesis ↔ SecondDiffBounded (layerDilation n)`, the window door at each layer's step.
+- `level_within_layer`: `λ² ≤ 8 ⇒ towerRung λ n ² ≤ 4·layerNorm n`, the levels' side in the same units.
+
+What it says: at every layer the tower puts the levels' eigenvalue and `ζ`'s zero under the same recursion and the same bound
+`4N`. The levels' side is proved from `λ² ≤ 8`; `ζ`'s side at every layer is RH (`rh_iff_tower_pairsWithin`). The join names
+the open input as one statement on the tower, `∀ ρ ∀ n, PairWithin (2^{2·5ⁿ}) ρ`, and does not prove it. A level's bound does
+not carry to `ζ`'s pair: for `Re ρ ≠ ½`, `heckePair 2 ρ` lies outside `[−2√2, 2√2]`, the interval the levels' `λ` lie in
+(its imaginary part is `(2^β − 2^{1−β}) sin(γ log 2)`, and when that vanishes `|heckePair 2 ρ| = 2^β + 2^{1−β} > 2√2`). From the
+layer with `|Re ρ − ½| · 2·5ⁿ log 2 ≥ 1` on, its rung is outside the disk `4N` (`not_pairWithin_of_band`). Nothing on the
+levels' side constrains which `ρ` occur.
+Beside it: `RH.TowerDoors` (`../tower_doors/`, another session) pages the icosian levels `𝔭ⁿ⁺¹` as half-step families at a
+split prime; its input is a `DeficitLimit q`, also as strong as RH (`tower_input_iff_rh`).
