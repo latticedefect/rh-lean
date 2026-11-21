@@ -1,0 +1,133 @@
+prime powers m = [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19]; Brandt modules at [101, 167, 2003] (18 s); golden dims 101: 0, 167: 2, 2003: 0
+largest |eigenvalue|/sqrt(m) off the photon at m = 4, 8, 9, 16 (exponent form: bound 2; Hecke: x + 1 = 3, 4, 3, 5):
+   p   101: Hecke 4: 2.8161 8: 3.5477 9: 2.0225 16: 4.1142  |  exponents 4: 2.0000 8: 1.9999 9: 1.7136 16: 2.0000
+   p   167: Hecke 4: 2.4830 8: 2.7677 9: 2.7735 16: 2.6824  |  exponents 4: 1.9977 8: 1.9887 9: 1.9928 16: 1.9907
+   p  2003: Hecke 4: 2.9789 8: 3.9472 9: 2.9756 16: 4.8947  |  exponents 4: 1.9997 8: 2.0000 9: 1.9999 16: 2.0000
+
+== T1: the battery window (qbump) at levels x = [5.0, 7.0, 11.0, 17.0, 25.0, 40.0, 70.0, 100.0]; grids nq = 6000, tau <= 1500 ==
+rung 1 deficit D_zeta: 386.6 216.88 81.775 27.223 5.9835 11.22 2.1665 2.1352   (20 Nov: 386.6 216.9 81.77 27.22 at x = 5, 7, 11, 17)
+   same from this file's kernel at q = 2: 386.6 216.88 81.775 27.223 5.9835 11.22 2.1665 2.1352
+rung 2 deficit D^(2) (q = 4): 867.13 433.14 173.7 25.41 20.852 20.232 2.6128 8.0497
+a-vectors a_m = Lambda(m) v(log m):
+   x =     5: 2:-17.7
+   x =     7: 2:2.08
+   x =    11: 2:2.08 3:-13.7
+   x =    17: 2:1.37 3:-0.757 4:-5.65e-05
+   x =    25: 2:1.01 3:1.63 4:-4.42
+   x =    40: 2:0.745 3:1.5 4:0.18 5:-8.86
+   x =    70: 2:0.567 3:1.11 4:0.696 5:0.169 7:-7.77 8:-1.9e-05
+   x =   100: 2:0.494 3:0.937 4:0.641 5:1.12 7:-4.75 8:-2.7 9:-0.364
+-- ratio witness / deficit, target rung 1 --
+   QE+G  p   101 Hecke    :     0.476    0.0117     0.876    0.0546      1.74         1       3.6      2.24 | max 3.6
+   QE+G  p   101 exponents:     0.476    0.0117     0.876    0.0546      1.66     0.992      3.57      2.42 | max 3.57
+   QE+G  p   167 Hecke    :      0.54    0.0133      1.01    0.0634      1.19      1.68      5.55      3.13 | max 5.55
+   QE+G  p   167 exponents:      0.54    0.0133      1.01    0.0634      1.54      1.68      5.45      3.46 | max 5.45
+   QE+G  p  2003 Hecke    :     0.455    0.0112     0.799    0.0465      1.32      1.35      3.81      2.15 | max 3.81
+   QE+G  p  2003 exponents:     0.455    0.0112     0.799    0.0465      1.32      1.35      3.81      2.48 | max 3.81
+   QE    p   101 Hecke    :     0.634    0.0156      1.17    0.0728      2.32      1.34       4.8      2.99 | max 4.8
+   QE    p   101 exponents:     0.634    0.0156      1.17    0.0728      2.22      1.32      4.76      3.22 | max 4.76
+   QE    p   167 Hecke    :     0.602    0.0148      1.14    0.0682      1.49      2.18      6.02       3.9 | max 6.02
+   QE    p   167 exponents:     0.602    0.0148      1.14    0.0682      1.64      2.19      6.15       4.5 | max 6.15
+   QE    p  2003 Hecke    :     0.607    0.0149      1.07     0.062      1.76      1.79      5.08      2.87 | max 5.08
+   QE    p  2003 exponents:     0.607    0.0149      1.07     0.062      1.76       1.8      5.08       3.3 | max 5.08
+-- ratio witness / deficit, target rung 2 --
+   QE+G  p   101 Hecke    :     0.212   0.00585     0.412    0.0585     0.498     0.557      2.98     0.594 | max 2.98
+   QE+G  p   101 exponents:     0.212   0.00585     0.412    0.0585     0.477      0.55      2.96     0.641 | max 2.96
+   QE+G  p   167 Hecke    :     0.241   0.00664     0.474    0.0679     0.341     0.933       4.6     0.829 | max 4.6
+   QE+G  p   167 exponents:     0.241   0.00664     0.474    0.0679     0.442     0.931      4.52     0.917 | max 4.52
+   QE+G  p  2003 Hecke    :     0.203   0.00559     0.376    0.0498     0.379     0.747      3.16      0.57 | max 3.16
+   QE+G  p  2003 exponents:     0.203   0.00559     0.376    0.0498      0.38     0.747      3.16     0.657 | max 3.16
+   QE    p   101 Hecke    :     0.283   0.00779      0.55     0.078     0.665     0.742      3.98     0.792 | max 3.98
+   QE    p   101 exponents:     0.283   0.00779      0.55     0.078     0.636     0.734      3.95     0.854 | max 3.95
+   QE    p   167 Hecke    :     0.269    0.0074     0.537    0.0731     0.428      1.21      4.99      1.04 | max 4.99
+   QE    p   167 exponents:     0.269    0.0074     0.537    0.0731      0.47      1.21       5.1      1.19 | max 5.1
+   QE    p  2003 Hecke    :      0.27   0.00746     0.501    0.0664     0.505     0.995      4.21     0.761 | max 4.21
+   QE    p  2003 exponents:      0.27   0.00746     0.501    0.0664     0.506     0.995      4.21     0.875 | max 4.21
+-- difference version 8 F(v) - F(T_2 v) over D_zeta (rung 1) --
+   QE+G  p   101 Hecke    :      2.99    -0.161      6.91        -3      7.05      6.19      19.6      6.86 | min -3
+   QE+G  p   101 exponents:      3.02     -0.14      6.92        -3      9.75       6.2      19.8      12.3 | min -3
+   QE+G  p   167 Hecke    :      3.75    -0.235      7.95     -5.29      1.03      11.6        31      18.4 | min -5.29
+   QE+G  p   167 exponents:      3.57    -0.234      7.93     -5.21      7.07      11.6      31.4      22.3 | min -5.21
+   QE+G  p  2003 Hecke    :      3.02    -0.187       6.3     -3.51      3.75      8.76      18.7      9.79 | min -3.51
+   QE+G  p  2003 exponents:      3.02    -0.187      6.29     -3.51      6.72      8.76      19.1      14.5 | min -3.51
+
+== T2: [c_min, c_max] of (witness, deficit) on N localized pole-free windows at level y (loc_space of the 20 Nov test) ==
+y 5 N  8: rung 1 deficit Gram eigenvalues [0.0561, 13.3], rung 2 [0.182, 33.5]  (116 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-6.87e-18,    4.84] vs rung 2 [-2.65e-17,    3.62] diff-version min    -27.8  expon: vs rung 1 [-6.87e-18,    4.84] vs rung 2 [-2.65e-17,    3.62] diff-version min    -27.9
+   QE+G  p  2003:  Hecke: vs rung 1 [-8.33e-18,    4.08] vs rung 2 [-9.25e-18,    3.05] diff-version min    -19.6  expon: vs rung 1 [-8.33e-18,    4.08] vs rung 2 [-9.25e-18,    3.05] diff-version min    -19.6
+   QE    p   167:  Hecke: vs rung 1 [-2.54e-17,     5.4] vs rung 2 [-1.47e-16,    4.04] diff-version min    -30.1  expon: vs rung 1 [-2.54e-17,     5.4] vs rung 2 [-1.47e-16,    4.04] diff-version min    -30.2
+   QE    p  2003:  Hecke: vs rung 1 [-7.02e-16,    5.44] vs rung 2 [-2.5e-18,    4.07] diff-version min    -26.2  expon: vs rung 1 [-7.02e-16,    5.44] vs rung 2 [-2.5e-18,    4.07] diff-version min    -26.2
+y 5 N 16: rung 1 deficit Gram eigenvalues [0.114, 14.5], rung 2 [0.176, 36.7]  (134 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-1.55e-17,    4.43] vs rung 2 [-2.75e-16,    3.18] diff-version min    -20.4  expon: vs rung 1 [-1.55e-17,    4.43] vs rung 2 [-2.75e-16,    3.18] diff-version min    -20.4
+   QE+G  p  2003:  Hecke: vs rung 1 [-1.99e-16,    3.73] vs rung 2 [-6.28e-16,    2.68] diff-version min    -14.7  expon: vs rung 1 [-1.99e-16,    3.73] vs rung 2 [-6.28e-16,    2.68] diff-version min    -14.7
+   QE    p   167:  Hecke: vs rung 1 [-2.07e-16,    4.94] vs rung 2 [-3.08e-16,    3.54] diff-version min    -21.8  expon: vs rung 1 [-2.07e-16,    4.94] vs rung 2 [-3.08e-16,    3.54] diff-version min    -21.8
+   QE    p  2003:  Hecke: vs rung 1 [-4.81e-16,    4.98] vs rung 2 [-3.88e-16,    3.57] diff-version min    -19.6  expon: vs rung 1 [-4.81e-16,    4.98] vs rung 2 [-3.88e-16,    3.57] diff-version min    -19.6
+y 5 N 32: rung 1 deficit Gram eigenvalues [0.131, 22.5], rung 2 [0.262, 38.4]  (154 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-1.1e-15,    12.7] vs rung 2 [-4.6e-16,    4.69] diff-version min    -19.7  expon: vs rung 1 [-1.1e-15,    12.7] vs rung 2 [-4.6e-16,    4.69] diff-version min    -19.7
+   QE+G  p  2003:  Hecke: vs rung 1 [-1.14e-15,    10.7] vs rung 2 [-2.34e-16,    3.95] diff-version min    -13.9  expon: vs rung 1 [-1.14e-15,    10.7] vs rung 2 [-2.34e-16,    3.95] diff-version min    -13.9
+   QE    p   167:  Hecke: vs rung 1 [-2.06e-15,    14.1] vs rung 2 [-3.4e-16,    5.23] diff-version min    -21.1  expon: vs rung 1 [-2.06e-15,    14.1] vs rung 2 [-3.4e-16,    5.23] diff-version min    -21.1
+   QE    p  2003:  Hecke: vs rung 1 [-6.51e-16,    14.2] vs rung 2 [-6.3e-17,    5.26] diff-version min    -18.6  expon: vs rung 1 [-6.51e-16,    14.2] vs rung 2 [-6.3e-17,    5.26] diff-version min    -18.6
+y 17 N  8: rung 1 deficit Gram eigenvalues [0.0222, 6.48], rung 2 [0.0513, 21.2]  (173 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-3.09e-15,    23.4] vs rung 2 [-1.7e-15,    17.3] diff-version min    -78.1  expon: vs rung 1 [-9.58e-16,    23.4] vs rung 2 [-1.21e-15,    17.3] diff-version min    -78.1
+   QE+G  p  2003:  Hecke: vs rung 1 [-5.17e-16,    17.2] vs rung 2 [-4.46e-16,    12.2] diff-version min    -77.6  expon: vs rung 1 [-2.17e-15,    17.2] vs rung 2 [-1.49e-15,    12.2] diff-version min    -77.7
+   QE    p   167:  Hecke: vs rung 1 [-5.86e-16,    25.7] vs rung 2 [-5.69e-16,    18.7] diff-version min     -103  expon: vs rung 1 [-8.64e-16,    25.7] vs rung 2 [-9.53e-16,    18.7] diff-version min     -103
+   QE    p  2003:  Hecke: vs rung 1 [-5.85e-16,    22.9] vs rung 2 [-2.44e-15,    16.3] diff-version min     -103  expon: vs rung 1 [-9.58e-16,    22.9] vs rung 2 [-5.61e-16,    16.3] diff-version min     -104
+y 17 N 16: rung 1 deficit Gram eigenvalues [0.0171, 21.1], rung 2 [0.0258, 45.7]  (193 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-3.2e-15,    22.3] vs rung 2 [-1.46e-15,    22.1] diff-version min     -111  expon: vs rung 1 [-2.59e-15,    22.4] vs rung 2 [-1.34e-15,    22.1] diff-version min     -105
+   QE+G  p  2003:  Hecke: vs rung 1 [-9.56e-16,    18.1] vs rung 2 [-2.55e-15,    15.8] diff-version min    -68.3  expon: vs rung 1 [-1.6e-15,    18.1] vs rung 2 [-1.52e-15,    15.8] diff-version min    -65.8
+   QE    p   167:  Hecke: vs rung 1 [-3.79e-15,    25.2] vs rung 2 [-9.92e-16,    24.1] diff-version min     -138  expon: vs rung 1 [-4.79e-15,    25.1] vs rung 2 [-1.79e-15,    24.2] diff-version min     -134
+   QE    p  2003:  Hecke: vs rung 1 [-2.04e-15,    24.1] vs rung 2 [-4.05e-16,    21.1] diff-version min    -91.1  expon: vs rung 1 [-1.71e-15,    24.1] vs rung 2 [-7.76e-16,    21.1] diff-version min    -87.7
+y 17 N 32: rung 1 deficit Gram eigenvalues [0.0405, 24.2], rung 2 [0.0926, 47.2]  (215 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-1.16e-15,    12.4] vs rung 2 [-4.13e-15,    12.7] diff-version min    -83.3  expon: vs rung 1 [-2.04e-15,    12.4] vs rung 2 [-9.62e-16,    12.7] diff-version min    -85.3
+   QE+G  p  2003:  Hecke: vs rung 1 [-2.03e-15,    9.83] vs rung 2 [-1.04e-15,    8.98] diff-version min    -64.2  expon: vs rung 1 [-8.32e-16,    9.82] vs rung 2 [-2.07e-15,    8.98] diff-version min    -66.3
+   QE    p   167:  Hecke: vs rung 1 [-1.66e-15,    14.1] vs rung 2 [-1.19e-15,    13.6] diff-version min     -102  expon: vs rung 1 [-1.74e-15,    14.2] vs rung 2 [-1.44e-15,    13.6] diff-version min     -106
+   QE    p  2003:  Hecke: vs rung 1 [-1.55e-15,    13.1] vs rung 2 [-1.59e-15,      12] diff-version min    -85.6  expon: vs rung 1 [-9.94e-16,    13.1] vs rung 2 [-1.68e-15,      12] diff-version min    -88.4
+y 40 N  8: rung 1 deficit Gram eigenvalues [0.0025, 2.48], rung 2 [0.00219, 17.2]  (237 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-5.71e-15,     196] vs rung 2 [-1.18e-14,     169] diff-version min     -405  expon: vs rung 1 [-1.33e-14,     207] vs rung 2 [-3.73e-15,     182] diff-version min     -190
+   QE+G  p  2003:  Hecke: vs rung 1 [-1.92e-15,     153] vs rung 2 [-2.04e-14,     150] diff-version min     -192  expon: vs rung 1 [1.25e-17,     153] vs rung 2 [-4.14e-16,     150] diff-version min    -98.7
+   QE    p   167:  Hecke: vs rung 1 [-1.35e-14,     236] vs rung 2 [-1.16e-14,     218] diff-version min     -398  expon: vs rung 1 [-2.1e-14,     241] vs rung 2 [-6.96e-15,     217] diff-version min     -223
+   QE    p  2003:  Hecke: vs rung 1 [-1.78e-14,     204] vs rung 2 [-1.1e-14,     200] diff-version min     -256  expon: vs rung 1 [-1.02e-14,     204] vs rung 2 [-7.48e-15,     200] diff-version min     -132
+y 40 N 16: rung 1 deficit Gram eigenvalues [0.00661, 23.8], rung 2 [0.0174, 38.2]  (260 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-6.78e-15,    88.7] vs rung 2 [-6.61e-15,    38.8] diff-version min     -311  expon: vs rung 1 [-6.2e-15,    95.6] vs rung 2 [-3.72e-15,    42.1] diff-version min     -195
+   QE+G  p  2003:  Hecke: vs rung 1 [-5.45e-15,    71.5] vs rung 2 [-3.41e-15,    30.9] diff-version min     -279  expon: vs rung 1 [-1.31e-14,    71.7] vs rung 2 [-2.99e-15,      31] diff-version min     -190
+   QE    p   167:  Hecke: vs rung 1 [-7.14e-15,     103] vs rung 2 [-3.86e-15,    45.5] diff-version min     -379  expon: vs rung 1 [-8.56e-15,     101] vs rung 2 [-8.74e-15,      45] diff-version min     -264
+   QE    p  2003:  Hecke: vs rung 1 [-9.19e-15,    95.3] vs rung 2 [-4.78e-15,    41.2] diff-version min     -373  expon: vs rung 1 [-3.34e-15,    95.6] vs rung 2 [-5.32e-15,    41.4] diff-version min     -253
+y 40 N 32: rung 1 deficit Gram eigenvalues [0.0265, 30.7], rung 2 [0.0533, 67]  (283 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-3.84e-15,    26.7] vs rung 2 [-3.23e-15,    21.1] diff-version min     -202  expon: vs rung 1 [-5.37e-15,    26.7] vs rung 2 [-4.34e-15,    21.7] diff-version min     -180
+   QE+G  p  2003:  Hecke: vs rung 1 [-4.38e-15,    24.8] vs rung 2 [-4.44e-15,    19.3] diff-version min     -140  expon: vs rung 1 [-2.56e-15,    24.8] vs rung 2 [-4.11e-15,    19.3] diff-version min     -131
+   QE    p   167:  Hecke: vs rung 1 [-7.58e-15,    32.5] vs rung 2 [-4.42e-15,    26.6] diff-version min     -225  expon: vs rung 1 [-7.38e-15,    32.4] vs rung 2 [-5.74e-15,    26.5] diff-version min     -202
+   QE    p  2003:  Hecke: vs rung 1 [-4.66e-15,    33.1] vs rung 2 [-4.25e-15,    25.8] diff-version min     -187  expon: vs rung 1 [-4.36e-15,    33.1] vs rung 2 [  -8e-15,    25.8] diff-version min     -175
+y 100 N  8: rung 1 deficit Gram eigenvalues [0.00401, 10.1], rung 2 [0.00536, 9.92]  (305 s)
+   QE+G  p   167:  Hecke: vs rung 1 [9.09e-16,     190] vs rung 2 [1.67e-16,     145] diff-version min     -169  expon: vs rung 1 [-3.59e-15,     163] vs rung 2 [1.11e-15,     121] diff-version min     -145
+   QE+G  p  2003:  Hecke: vs rung 1 [-1.33e-15,     132] vs rung 2 [-1.39e-16,    94.9] diff-version min     -116  expon: vs rung 1 [-1.78e-15,     112] vs rung 2 [2.61e-16,    82.2] diff-version min      -94
+   QE    p   167:  Hecke: vs rung 1 [2.84e-15,     206] vs rung 2 [1.01e-16,     157] diff-version min     -210  expon: vs rung 1 [-5.52e-15,     181] vs rung 2 [ 6.3e-16,     141] diff-version min     -166
+   QE    p  2003:  Hecke: vs rung 1 [4.54e-16,     176] vs rung 2 [-1.87e-16,     127] diff-version min     -154  expon: vs rung 1 [-3.24e-15,     150] vs rung 2 [-3.45e-16,     110] diff-version min     -125
+y 100 N 16: rung 1 deficit Gram eigenvalues [0.0113, 21.4], rung 2 [0.00438, 31.2]  (328 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-1.43e-14,    82.9] vs rung 2 [-3.03e-15,     125] diff-version min     -144  expon: vs rung 1 [  -9e-15,    80.6] vs rung 2 [-1.02e-14,     147] diff-version min     -147
+   QE+G  p  2003:  Hecke: vs rung 1 [-4.37e-15,    62.5] vs rung 2 [-1.5e-15,    86.9] diff-version min    -93.4  expon: vs rung 1 [-7.03e-15,    64.2] vs rung 2 [-2.84e-15,    99.9] diff-version min    -96.9
+   QE    p   167:  Hecke: vs rung 1 [-3.3e-15,    92.9] vs rung 2 [-1.16e-14,     148] diff-version min     -156  expon: vs rung 1 [-1.39e-14,      97] vs rung 2 [-3.86e-15,     169] diff-version min     -163
+   QE    p  2003:  Hecke: vs rung 1 [-8.26e-15,    83.4] vs rung 2 [-1.97e-15,     116] diff-version min     -124  expon: vs rung 1 [-6.47e-15,    85.7] vs rung 2 [-8.16e-15,     133] diff-version min     -129
+y 100 N 32: rung 1 deficit Gram eigenvalues [0.00871, 35], rung 2 [0.0159, 66.4]  (351 s)
+   QE+G  p   167:  Hecke: vs rung 1 [-6.15e-15,    75.7] vs rung 2 [-5.96e-15,    52.9] diff-version min     -182  expon: vs rung 1 [-9.7e-15,    76.5] vs rung 2 [-5.42e-15,    52.4] diff-version min     -169
+   QE+G  p  2003:  Hecke: vs rung 1 [-4.86e-15,    55.2] vs rung 2 [-5.81e-15,    36.3] diff-version min     -151  expon: vs rung 1 [-8.57e-15,    57.5] vs rung 2 [-9.39e-15,    36.4] diff-version min     -132
+   QE    p   167:  Hecke: vs rung 1 [-1.28e-14,    93.6] vs rung 2 [-1.16e-14,    65.2] diff-version min     -238  expon: vs rung 1 [-2.24e-14,    95.8] vs rung 2 [-5.77e-15,    65.9] diff-version min     -226
+   QE    p  2003:  Hecke: vs rung 1 [-9.93e-15,    73.5] vs rung 2 [-9.29e-15,    48.4] diff-version min     -201  expon: vs rung 1 [-9.86e-15,    76.7] vs rung 2 [-6.13e-15,    48.5] diff-version min     -177
+
+== T3: v_r = b((w - c)/r) + b((w + c)/r) - k bump(w/L) (pole-free), y = 40: ratio QE / D_zeta at p = 2003 ==
+   c = log 2, r =  0.2000: D_zeta =     0.1392 | Hecke     1.802 | exponents     1.801
+   c = log 2, r =  0.1000: D_zeta =     0.2397 | Hecke      1.25 | exponents      1.25
+   c = log 2, r =  0.0500: D_zeta =     0.2214 | Hecke     1.481 | exponents     1.481
+   c = log 2, r =  0.0250: D_zeta =     0.1794 | Hecke     1.912 | exponents     1.912
+   c = log 2, r =  0.0125: D_zeta =     0.1258 | Hecke     2.787 | exponents     2.787
+   c = log 4, r =  0.2000: D_zeta =    0.09861 | Hecke     2.138 | exponents     2.147
+   c = log 4, r =  0.1000: D_zeta =     0.5568 | Hecke    0.3638 | exponents    0.3665
+   c = log 4, r =  0.0500: D_zeta =     0.5598 | Hecke    0.3639 | exponents    0.3672
+   c = log 4, r =  0.0250: D_zeta =     0.4089 | Hecke    0.5029 | exponents    0.5077
+   c = log 4, r =  0.0125: D_zeta =     0.2748 | Hecke     0.753 | exponents    0.7606
+   c = log 5, r =  0.2000: D_zeta =     0.1298 | Hecke     4.907 | exponents     4.908
+   c = log 5, r =  0.1000: D_zeta =     0.5855 | Hecke     1.056 | exponents     1.056
+   c = log 5, r =  0.0500: D_zeta =     0.5773 | Hecke     1.066 | exponents     1.066
+   c = log 5, r =  0.0250: D_zeta =     0.3823 | Hecke     1.609 | exponents     1.609
+   c = log 5, r =  0.0125: D_zeta =     0.2481 | Hecke      2.48 | exponents      2.48
+elapsed 647 s
+exit 0

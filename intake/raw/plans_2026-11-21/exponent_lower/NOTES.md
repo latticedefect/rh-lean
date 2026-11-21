@@ -69,12 +69,17 @@ exponents. Battery window, limit QE / `D_ζ`: 0.61, 0.015, 1.06, 0.0614, 1.76, 1
 (exponents) at x = 100. c_max of (limit QE, `D_ζ`): y = 17: 22.7, 24.2, 13.1; y = 40: 203, 96.6, 33.7 (both forms the
 same); y = 100: 170, 82.3, 73.4 (Hecke), 145, 84.8, 76.8 (exponents).
 
-## T3 windows concentrating at a point (y = 40, QE at 2003 over `D_ζ`)
+## T3 windows concentrating at a point (y = 40, QE at 2003 over `D_ζ`), radius 0.2, 0.1, 0.05, 0.025, 0.0125
 
-At log 2, radius 0.2, 0.1, 0.05, 0.025, 0.0125: 1.80, 1.25, 1.48, 1.91, 2.79 in both forms (a prime: the two forms are
-the same operator); it grows as the radius shrinks, as on 20 Nov. At log 4, radius 0.2, 0.1, 0.05: 2.138, 0.3638, 0.3639
-(Hecke) and 2.147, 0.3665, 0.3672 (exponents). The smaller radii at log 4 and the lines at log 5 were still running when
-this was written; they are in `scratch/exponent_lower.out`.
+| centre | Hecke | exponents |
+|---|---|---|
+| log 2 | 1.802, 1.250, 1.481, 1.912, 2.787 | 1.801, 1.250, 1.481, 1.912, 2.787 |
+| log 4 | 2.138, 0.3638, 0.3639, 0.5029, 0.7530 | 2.147, 0.3665, 0.3672, 0.5077, 0.7606 |
+| log 5 | 4.907, 1.056, 1.066, 1.609, 2.480 | 4.908, 1.056, 1.066, 1.609, 2.480 |
+
+At a prime the two forms are the same operator. At every centre the ratio grows as the radius shrinks below 0.05
+(by about 1.5 per halving), as on 20 Nov at log 2: no bound is visible in either form. At log 4 the exponent form is
+1 % above the Hecke form.
 
 ## Verdict (tested: battery windows x ≤ 100, loc_space y = 5, 17, 40, 100, N ≤ 32, levels 101, 167, 2003, and the limit form)
 
