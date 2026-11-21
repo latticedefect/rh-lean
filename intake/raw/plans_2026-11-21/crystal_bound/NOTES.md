@@ -21,6 +21,11 @@ the linear form `Tr(8 − T₂²) ≥ 0`, which summed over the levels has main 
   `U(r) = ∫ log |t − r| dμ₂(t)` is `0.1438` at `r = 0`, `0.1733` at `±1`, `log 2` at `±2√2`; so every integer `P` has
   `J(P) ≥ 0.1438 · deg`.
 
+**Already in the record** (Tom: "yes and we have that"): the average this restriction controls is the record's Serre
+equidistribution, `LIVE_PROOF.md` item `247_finite_explicit_formula.sage` ("the tower AVERAGE is Serre equidistribution; the
+POINTWISE upgrade = RH") and the 2026-11-12 entries (`2026-11-12_born_exact`, `breathing_ladder_2`: the Hecke-2 eigenvalues
+follow Serre's `μ₂`, `D_PL(2) = 0.007`). This test adds only the integrality form and its gap.
+
 **Reading.** The integrality restriction is a real constraint at every level (it is what forces the levels' eigenvalues to
 spread, Serre's argument), but at `q = 2` it carries a positive arithmetic gap: no integer polynomial makes it tight, the least
 main term is about `0.144` per eigenvalue per degree, so summed over the levels up to `x` it is a dimension-size inequality
