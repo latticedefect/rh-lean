@@ -16,7 +16,9 @@ needs `patch`, `cargo`). Not runnable on this Mac as written.
   solution side (the tree has no deep-RH root); in the other direction they are doors: intake
   `RH.DRHDoors.riemannHypothesis_of_deepRHZeta` (the `ζ` form gives `RiemannHypothesis`, proved) and
   `everyCharacter_of_deepRH` (both forms give the GRH root's statement, proved, standard axioms: Conrad's step,
-  the nonvanishing of `L(s, χ)` right of the line, and a point of the line where `L(½ + it, χ) ≠ 0`). `Solution.lean` proves `RH_for_comparator` from the root
+  the nonvanishing of `L(s, χ)` right of the line, and a point of the line where `L(½ + it, χ) ≠ 0`); for characters one
+  point of the line is enough: `RH.ClockSum.everyCharacter_of_clockSums` asks, per character, one height where the clock sum
+  `Σ_p (z_p + z_p²/2)`, `z_p = χ(p) p^{−(½+it)}`, converges, and `clockSum_of_deepRHChar` derives that from the deep form. `Solution.lean` proves `RH_for_comparator` from the root
   `RH.riemann_hypothesis`, `GRH_for_comparator` from the second root `RH.generalized_riemann_hypothesis`, and the two strip
   forms from that one (`GRHStrip.zeros_of_grh`: change of level to the primitive character, nonvanishing Euler and gamma
   factors for `Re s > 0`, the functional equation of the inverse primitive character). `run.sh` fetches leanprover/comparator and lean4export at

@@ -92,6 +92,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       lFunction_ne_zero_of_primeSeriesRight, and exists_LFunction_ne_zero_on_line: a non-principal L is not zero on the whole line;
       each Euler factor on the line is its prime's Kerr hole and never vanishes, intake RH.KerrFactor.euler_factor_normSq,
       euler_factor_ge, which does not decide the limit of the infinite product)
+      (one point of the line per character is enough, intake RH.ClockSum.everyCharacter_of_clockSums, standard axioms: if the
+      clock sum Σ_{p≤x} (z_p + z_p²/2), z_p = χ(p)p^{−it}/√p (the coin times the clock over the horizon), converges at one height
+      t, the products at ½ + it converge to a nonzero limit (tendsto_prod_of_clockSum; the cubic remainders are proved
+      absolutely summable) and L(s, χ) ≠ 0 on Re s > ½ (lFunction_ne_zero_of_clockSum); DeepRHChar gives the clock sums
+      (clockSum_of_deepRHChar); OPEN for characters: one height per χ where the clock sum converges)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
