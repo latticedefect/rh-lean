@@ -550,7 +550,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>New results</h1>
   <nav class="sec"><a href="#now-s">Where it stands</a><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#mod12-s">Mod 12</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 <p class="lede">Where the proof stands on 2026-11-17 first: the routes that reduce RH to levels of a positivity criterion, how far
