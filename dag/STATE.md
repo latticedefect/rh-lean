@@ -76,7 +76,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (on the Iwasawa tower the convergence is free, intake RH.IwasawaHconv, standard axioms: averaging down a layer does not
       raise the Gram form, gram_avg_le, so along a family compatible with the degeneracy maps the Gram forms normalised by N𝔭ⁿ
       increase, ngram_mono, and converge when bounded; an old form's stays flat, ngram_pullback; riemannHypothesis_of_iwasawa:
-      linear compatible maps whose normalised Gram forms reach the Weil form in the supremum give RH; OPEN that identification)
+      linear compatible maps whose normalised Gram forms reach the Weil form in the supremum give RH; OPEN that identification;
+      beyond RH it is exactly reach, zero_meets_all_but_reach; with T_q intertwined every page fills only measures on
+      [−2√q, 2√q], localized_moment_nonneg; quick test hconv/scratch/iwasawa_fill.py: ζ's T_q-moment matrices meet those
+      conditions on every span tested (q = 2, 3, levels 5, 11, 4 and 8 windows), and they catch a fake off-line zero at height 30
+      that W alone does not)
     ← RH.SpiralTime.riemannHypothesis_of_spiralTransport (intake, standard axioms): an external golden-spiral time field (the
       Kerr time flow at rate log φ, turn n: w ↦ g(φⁿw) at level x^{φ^{−n}}) takes every window to the proved base (turned_nonneg);
       the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh); asked one half step

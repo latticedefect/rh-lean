@@ -63,3 +63,41 @@ Which part is open (`HconvIwasawa.lean`, 9 theorems printed): `riemannHypothesis
 Gram forms below the Weil form) already gives RH; `zero_meets_all_but_reach`: under RH the zero map is linear, a martingale,
 intertwines `T_q`, is mass-zero and stays below. So what the Iwasawa `hconv` asks beyond RH is exactly `reach`: that the
 tower's normalised Gram forms rise all the way to the Weil form.
+
+## The fill test on finite spans (Tom: "see if you can run the lean kernal and figure out what the linear algrebra is that fills it", "Yes, run it")
+
+What fills `reach` on a finite span. A realisation that intertwines `T_q` with the pages' Hecke matrices makes the `T_q`-moments
+of the limit form those of the pages' Hecke matrices on mass-zero vectors, whose spectrum is in `[−2√q, 2√q]`. So on a span of
+windows `g_a` the moment matrices `C_k[a,b] = W(g_a, T_q^k g_b)` must be those of a positive measure on that interval:
+`H_K = [C_{i+j}] ⪰ 0` and `L_K = [4q C_{i+j} − C_{i+j+2}] ⪰ 0` (for a measure on an interval these, at every order, are also
+enough). The linear algebra that fills it is that moment (spectral) factorisation of `ζ`'s Weil form under `T_q`.
+
+**Lean (exact, every page, every order)**, in `HconvIwasawa.lean` (12 theorems printed, standard axioms):
+`heckeApply_massZero` (the Hecke matrix keeps mass zero, from Eichler's balance and Ward's count), `heckePow_massZero`,
+`localized_moment_nonneg` (on a Ramanujan page every `w = Σ_{k≤K} cₖ Bᵏ u`, `u` mass-zero, has `4q‖w‖² − ‖Bw‖² ≥ 0`).
+
+**Quick test, `ζ`'s side** (`scratch/iwasawa_fill.py`, `sage -python`, 242 s, output `scratch/iwasawa_fill.out`; not a receipt).
+The record's localized pole-free windows (`plans_2026-11-20/level_join/scratch/phi4_lower.loc_space`, imported unchanged),
+`T_q g = √q (g(· + log q) + g(· − log q))`, so `T_q` multiplies `ĝ` by `2√q cos(τ log q)`. Prime side: the Weil kernel
+`archK − 2 Σ_{n ≤ y q^k} Λ(n) n^{−½} cos(τ log n)` on the τ-grid to 3000. Zero side: the 2469 zeros to height 3000. Fake: the
+zero side with the zero nearest `γ₀` (30.425 at level 5, 59.347 at level 11) replaced by an off-line quartet `γ₀ ± 0.25 i`.
+The prime and zero sides agree to `1.2e−14` at every setting, with normalisation exactly `2` (the zeros' two signs), so the
+prime-side numbers are `ζ`'s. Smallest eigenvalue over largest:
+
+| q | y | N | W = C₀ | H₁ | H₂ | L₀ | L₁ | fake: W, H₁, H₂, L₀, L₁ |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 5 | 4 | 1.30e−2 | 3.51e−4 | 1.46e−5 | 1.76e−2 | 5.63e−4 | +1.0e−2, +3.1e−4, **−6.1e−4**, +1.3e−2, +3.9e−4 |
+| 2 | 5 | 8 | 8.74e−3 | 5.82e−4 | 2.06e−5 | 4.23e−3 | 5.54e−4 | +5.6e−3, **−6.0e−3**, **−9.7e−3**, +2.9e−3, **−5.7e−3** |
+| 2 | 11 | 4 | 4.98e−3 | 1.05e−4 | 9.87e−6 | 4.43e−3 | 1.79e−4 | all as `ζ` |
+| 2 | 11 | 8 | 1.41e−3 | 1.25e−4 | 4.99e−6 | 1.35e−3 | 1.00e−4 | all as `ζ` |
+| 3 | 5 | 4 | 1.30e−2 | 2.35e−4 | 3.88e−6 | 5.44e−3 | 8.25e−4 | +1.0e−2, +2.4e−4, **−5.3e−3**, +4.1e−3, +5.0e−4 |
+| 3 | 11 | 4 | 4.98e−3 | 6.20e−5 | 8.24e−6 | 5.12e−3 | 5.56e−5 | all as `ζ` |
+
+Reading. On every span tested `ζ`'s `T_q`-moments meet the tower's fill conditions (all positive, smallest `3.9e−6` relative),
+so on these spans a Hecke-equivariant realisation is not ruled out: the moment factorisation exists. The test has power: one
+zero moved `0.25` off the line at height 30 is caught at level 5 by the Hecke moments `H₁, H₂, L₁` while `W` itself stays
+positive on the same span, so the Hecke structure sees what the Weil form alone misses there. At level 11 the fake at height
+59 is not caught (these windows do not resolve that height). The kernel certifies the tower side exactly (above); `ζ`'s side
+is quadrature, checked against the zeros to `1e−14` but not certified, and a kernel certificate of it needs certified entries
+(about ten digits near the edge, `compute/receipts/2026-10-30_band_sweep/`). Not tested: whether the icosian pages' spectra
+fill `[−2√q, 2√q]` up the tower (no tower data in the record).

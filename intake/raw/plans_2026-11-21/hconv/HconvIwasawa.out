@@ -31,3 +31,6 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 'RH.IwasawaHconv.riemannHypothesis_of_iwasawa' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.IwasawaHconv.riemannHypothesis_of_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.IwasawaHconv.zero_meets_all_but_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.heckeApply_massZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.heckePow_massZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IwasawaHconv.localized_moment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]

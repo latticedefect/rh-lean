@@ -182,4 +182,56 @@ theorem zero_meets_all_but_reach (hRH : _root_.RiemannHypothesis) :
   rw [ngram_zero]
   exact hst y hy v hv
 
+/-! ## The tower side of the fill, exact
+
+A realisation intertwining `T_q` with the pages' Hecke matrices makes the `T_q`-moments of the limit form those of the pages'
+Hecke matrices on mass-zero vectors. Every page allows only measures on the Ramanujan interval, at every order: the Hecke
+matrix keeps mass zero, so every polynomial combination `w = Σ cₖ Bᵏ u` of a mass-zero `u` is mass-zero, and its pencil
+`4q‖w‖² − ‖Bw‖²` (the localized moment form) is `≥ 0`. -/
+
+/-- The page's Hecke matrix applied to a vector. -/
+def heckeApply {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (u : ι → ℝ) : ι → ℝ :=
+  fun i => ∑ j, (F.count i j : ℝ) * u j
+
+/-- **The Hecke matrix keeps mass zero** (Eichler's balance and Ward's count). -/
+theorem heckeApply_massZero {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (u : ι → ℝ)
+    (hu : ∑ i, F.mass i * u i = 0) : ∑ i, F.mass i * heckeApply F u i = 0 := by
+  unfold heckeApply
+  have hw : ∀ j, ∑ i, (F.count j i : ℝ) = (F.q : ℝ) + 1 := fun j => by
+    rw [← Nat.cast_sum, F.ward j]; push_cast; ring
+  calc ∑ i, F.mass i * ∑ j, (F.count i j : ℝ) * u j = ∑ i, ∑ j, F.mass i * (F.count i j : ℝ) * u j := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+    _ = ∑ i, ∑ j, F.mass j * (F.count j i : ℝ) * u j :=
+        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [F.balance i j]
+    _ = ∑ j, ∑ i, F.mass j * (F.count j i : ℝ) * u j := Finset.sum_comm
+    _ = ∑ j, F.mass j * u j * ((F.q : ℝ) + 1) := by
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← hw j, Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+    _ = ((F.q : ℝ) + 1) * ∑ j, F.mass j * u j := by rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+    _ = 0 := by rw [hu, mul_zero]
+
+/-- `Bᵏ u`. -/
+def heckePow {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) : ℕ → (ι → ℝ) → ι → ℝ
+  | 0, u => u
+  | k + 1, u => heckeApply F (heckePow F k u)
+
+theorem heckePow_massZero {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (u : ι → ℝ)
+    (hu : ∑ i, F.mass i * u i = 0) (k : ℕ) : ∑ i, F.mass i * heckePow F k u i = 0 := by
+  induction k with
+  | zero => exact hu
+  | succ k ih => exact heckeApply_massZero F _ ih
+
+/-- **Every page fills only measures on the Ramanujan interval, at every order.** For a Ramanujan page, a mass-zero `u` and
+any coefficients, `w = Σ_{k ≤ K} cₖ Bᵏ u` has `4q‖w‖² − ‖Bw‖² ≥ 0` (the localized moment form of order `K`) and `‖w‖² ≥ 0`. -/
+theorem localized_moment_nonneg {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (hram : F.Ramanujan)
+    (u : ι → ℝ) (hu : ∑ i, F.mass i * u i = 0) (K : ℕ) (c : ℕ → ℝ) :
+    0 ≤ familyPencil F (fun i => ∑ k ∈ Finset.range (K + 1), c k * heckePow F k u i) := by
+  apply familyPencil_nonneg F hram
+  calc ∑ i, F.mass i * ∑ k ∈ Finset.range (K + 1), c k * heckePow F k u i
+      = ∑ k ∈ Finset.range (K + 1), c k * ∑ i, F.mass i * heckePow F k u i := by
+        simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by ring
+    _ = 0 := Finset.sum_eq_zero fun k _ => by rw [heckePow_massZero F u hu k, mul_zero]
+
 end RH.IwasawaHconv
