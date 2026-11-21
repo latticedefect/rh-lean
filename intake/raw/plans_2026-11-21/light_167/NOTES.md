@@ -84,3 +84,30 @@ The 13 controls range from 0.421 (71) to 0.958 (683), the same spread (all in th
 **Verdict (quick test, negative for ½).** Up the golden primes the CM light covers a vanishing fraction of the lattice, and
 the share left after the photon cancels goes to 1. ½ is not approached; the lowest values (0.24 at 23, 0.60 at 191) sit at
 levels where the class number is large against the number of classes.
+
+## The √p is the residue (Tom: "sqtx which is what we need for the residue")
+
+The class number formula for `p ≡ 3 (4)`, `p > 3`, is `h(−p) = (√p/π)·L(1, χ_{−p})`: the residue of `ζ_{ℚ(√−p)}` at `s = 1` is
+`π·h(−p)/√p = L(1, χ_{−p})`. So the CM light's `√p` growth is the residue, and its size at each level is `L(1, χ_{−p})`.
+The table below is computed from the class numbers above:
+
+| p | h(−p) | h/√p | L(1, χ_{−p}) = πh/√p | share |
+|---|---|---|---|---|
+| 163 | 1 | 0.078 | 0.246 | 0.963 |
+| 67 | 1 | 0.122 | 0.384 | 0.909 |
+| 499 | 3 | 0.134 | 0.422 | 0.967 |
+| 1459 | 11 | 0.288 | 0.905 | 0.956 |
+| 107 | 3 | 0.290 | 0.911 | 0.843 |
+| 167 | 11 | 0.851 | 2.674 | 0.611 |
+| 383 | 17 | 0.869 | 2.729 | 0.737 |
+| 191 | 13 | 0.941 | 2.955 | 0.597 |
+| 1319 | 45 | 1.239 | 3.893 | 0.796 |
+
+- The share falls as the residue `L(1, χ_{−p})` rises. The light covers more of the lattice where the residue is large
+  (167, 191, 1319) and stays on few classes where it is small (163, the last Heegner number, smallest of all).
+- The other side of the same identity is Gross's formula, a theorem (the `2026-10-26_gross_waldspurger` receipt): the cusp
+  part of the CM vector is a sum of central values `L(f, ½)·L(f ⊗ χ_{−p}, ½)` over the level's forms. So the share left after
+  the photon cancels weighs the central values at `½` against the residue at `1`, with `√p` on both sides.
+- Where it meets our roots: how big the residue is, `L(1, χ_{−p}) ≫ 1/log p`, is the exceptional-zero question for `χ_{−p}`.
+  It is part of GRH right of `½`, the second root `RH.generalized_riemann_hypothesis`. Unconditionally there is only Siegel's
+  `L(1, χ_{−p}) ≫_ε p^{−ε}`, which is ineffective. The test reads the residue level by level; it bounds nothing.
