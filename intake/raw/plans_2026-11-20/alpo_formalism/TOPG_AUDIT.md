@@ -18,7 +18,9 @@ properties come from `HypsAlt`. `HypsAlt`'s class is **defined** as "the familie
 actual hosts (gains at inert places, a nonzero auxiliary map `Bk`, the slope inequalities). That proof is inside a 79,669-module
 development I did not read. On the lines read nothing is vacuous or degenerate in a way that could make the chain say less than it
 appears to: the counted objects are genuine, the windows and size constraints are jointly satisfiable, no type is empty.
-Not settled: where `Bk u ≠ 0` is discharged, and whether the constructed `D7` objects are genuine or toy-filled records.
+`Bk u ≠ 0` is nowhere proved and is not needed as a statement: it is only the gate of the height clause, carried up to a slope
+theorem whose hypothesis is gated the same way; the non-degeneracy comes from the Gram bounds of `LinkS` through `BesselId` (Q3b).
+Not settled: whether the constructed `D7` objects are genuine or toy-filled records.
 
 (Written incrementally; sections follow in order.)
 
@@ -149,7 +151,7 @@ records, constrained to windows; their meaning depends on how the family is cons
 - **Is `Bk u ≠ 0` ever discharged?** Not on any line I read. The gated clause is passed on as a hypothesis
   (`frameReal_at_of … (hht : ∀ u, D.div.Bk u ≠ 0 → htMap … ≤ D.div.h u)`, `Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean:681`)
   into `FrameReal_at`. Whether the slope step (`SlopeIneq`, via `FrameReal`) needs `Bk u` injective or nonzero, and where that is
-  proved, I did **not** settle. This is the first place to look next (see "Not read").
+  proved, was not settled in the first pass. Settled in Q3b below: it is a gate that is never discharged, and the slope theorem takes it gated.
 
 ### Vacuity checks (Q3)
 - `Fm.Ix x` empty? `ChainTied` itself asserts `∃ i0 : Fm.Ix x`; `linkCore` produces `i0` from `LossFS`. Not vacuous.
@@ -169,6 +171,120 @@ records, constrained to windows; their meaning depends on how the family is cons
   `exp(z')`, so primes `d` in the progression in that range exist by Linnik/PNT in progressions. `(−d/p) = 1` for small odd `p`
   (a `Host` field) is then automatic since `−d ≡ 1 (mod p)`. No contradiction found. (Whether the tree proves the existence is
   `QH.pairEx`, `MeanSquareBounds/pairEx.lean:112`, per TRACE_TOPDOWN; I did not reread it.)
+
+## Q3b. Where the nonzero map `Bk` is supplied (follow-up, 2026-11-20)
+
+Tom: "check where the nonzero map Bk is supplied". Read as text by the same method; nothing checked by Lean.
+
+**Answer.** Nowhere, and the chain does not need it as a statement. `Bk u ≠ 0` occurs only as the gate of the height clause.
+That gate is carried unchanged from the package at the bottom to the slope theorem at the top, and the slope theorem's own
+hypothesis is gated the same way, so no step ever has to prove a map nonzero. What makes the maps non-degenerate is a
+different input: Gram (frame) bounds on the maps `Pu u` of the family's `SData`, which reach `Bk` through `BesselId`. Both
+inputs are `HypsAlt` fields, so (Q4) they hold by construction of the class; their substance is again in the unread family
+construction.
+
+### The gate, bottom to top
+
+| # | where | what happens to `Bk u ≠ 0` |
+|---|---|---|
+| 1 | `wordFacts_of_clauses`, `Formalism/LocalToGlobal/Divisibility/RecBridge.lean:179–202` | the package's clause `hcl.2.1` (in `DivClausesR`) and `hPos : P.cols.col.B (wU u) ≠ 0 → ∀ v, 0 < opNormAt … (P.cols.col.B (wU u))` give the height bound through `htMap_le_of_bound` (l.161), **under `hne : B ≠ 0`** (l.201–202: `intro hne; exact htMap_le_of_bound _ _ _ _ _ hcl.2.1 (hPos hne)`) |
+| 2 | `wordFacts_of`, `RecBridge.lean:135–153` | takes `c2 : B ≠ 0 → ht ≤ hu - kap`; `ne_zero_of_coord` (l.52–60) turns `Bk u ≠ 0` into `B ≠ 0` (`B` is `Bk u` in coordinates, `hB : D.div.Bk u (eN x) (eR y) = B x y`). Output `WordFacts` (l.128), second clause: `D.div.Bk u ≠ 0 → htMap … (D.div.Bk u) ≤ D.div.h u` |
+| 3 | `linkDIV_at_words`, `RecBridge.lean:327–339` | copies it (`fun u hu => (hW u).2.1 hu`) into the sixth conjunct of `LinkDIV_at` (`Formalism/SharpRestriction/GlobalTheoremInputs.lean:80`) |
+| 4 | `frameRealF_of`, `Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean:695–717` | `obtain ⟨hOne, -, -, -, hRR, hht, -⟩ := lD x e0 i`, then `frameReal_at_of … hOne hht …` (l.679–690), which stores `hht` as a field of `LatGeom` |
+| 5 | `LatGeom`, `Formalism/SizeWindowBrackets/FrameTraceRatioFinEquiv.lean:59–77` | the field at l.74: `∀ i, B i ≠ 0 → htMap (b i) (X i) b' X' (B i) ≤ h i` |
+| 6 | `joint_a_ramified_holds : JointARam`, `Formalism/SizeWindowBrackets/ChainSlopeWindows/JointDModelAppliesUnitLattice.lean:254` → `ramification_condition_holds` (l.215–252) → `flat_lattice_theorem_holds : TheoremFLat` (l.187) | consume `LatGeom` as a whole |
+| 7 | `TheoremF`, `Formalism/HarderNarasimhan/StatementFrameF.lean:26`; proved as `theoremF : TheoremF := frame_theorem_log_ideal` (`Formalism/HarderNarasimhan/ShiftInvariance.lean:61`), `frame_theorem_log_ideal := theoremF_of_sharp frame_theorem_sharp` (`Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean:400`) | **its hypothesis is the gated clause itself** (`StatementFrameF.lean:42`: `(∀ i, B i ≠ 0 → htMap (b i) (X i) b' X' (B i) ≤ h i) →`) |
+
+The clause the first pass found at `TopDensityNGeSixteen.lean:681` is row 4.
+
+### What the slope theorem asks in place of a nonzero map
+
+`TheoremF` (`StatementFrameF.lean:26–60`; the same content as `LatGeom` + `LatNum` + two frame conditions) takes: maps
+`B i : V i →ₗ[K] W` with `(N i).map (B i) ≤ cc`; the gated height bound; `0 ≤ δ < 1` and
+`(1 − δ) · card (κ ⊕ κ₁) ≤ card κ`; matrices `Ball i : Matrix (κ ⊕ κ₁) (ι i) ℂ` whose `κ` rows are `B i` at one infinite
+place in changed bases (`Ball i (Sum.inl k) j = (Y'⁻¹ * (LinearMap.toMatrix (b i) b' (B i)).map v.embedding * Y i) k j`) and
+whose `κ₁` rows are free; weights `γ i > 0`; and two frame conditions on `Ball`:
+- deviation: `∑ i, hs2 (frK (γ i) (Ball i) − id) ≤ e · ∑ i, card (ι i)` with `0 ≤ e ≤ 1/4`. By `BridgeHS` and `KdG`
+  (`FrameTraceRatioFinEquiv.lean:19–21, 92–95`) the summand is `‖γ_i · (Ball i)ᴴ (Ball i) − 1‖²_HS`.
+- trace ratio: `tr (Q ∘ Q) ≤ (1 + η) (tr Q)² / card (κ ⊕ κ₁)` with `Q = frQ γ Ball`, by `QmG` (l.23)
+  `Q = ∑ i, γ_i · (Ball i)(Ball i)ᴴ`.
+
+**(inference, mine, not in their text)** These two conditions are what exclude degenerate maps. A zero `Ball i` costs
+`card (ι i)` in the deviation sum, so with `e ≤ 1/4` at most a quarter of the total dimension can sit on zero blocks. If
+every `B i` were zero, every `Ball i` would live on the `κ₁` rows, so `Q` would be supported on a block of size `card κ₁`
+and Cauchy–Schwarz gives `tr Q² ≥ (tr Q)² / card κ₁`; with the trace ratio that forces
+`card (κ ⊕ κ₁) ≤ (1 + η) card κ₁`, i.e. `card κ ≤ η · card κ₁ ≤ η δ/(1 − δ) · card κ`, impossible for small `η`, `δ`
+unless `tr Q = 0`, which the deviation bound forbids. So the hypotheses force the `κ` rows (the `B i`) to carry about a
+`1 − δ` share of the mass in aggregate, while leaving any single `B i` free to vanish; for such an `i` the theorem asks no
+height bound. Not checked: how the proof of `TheoremF` treats an index with `B i = 0` (`frame_theorem_sharp`,
+`TheoremFSharp.lean`, 402 lines plus its imports, not read; `grep` finds no case split on `B i = 0` there or in
+`ChainSlopeWindows/`).
+
+### Where the frame data comes from: `matKF_of`
+
+`linkCore`'s input `hFr : FrameF Fm CH` is assembled in `LinkMin.lean:705–720` from `matKF_of`. `matKF_of`
+(`TopDensityNGeSixteen.lean:1348–1390`) proves `MatKF Fm` (l.854: for large `x` and every member, `MatK_at (Fm.D x i) η0 e0`,
+l.807–820, with `η0 ≤ exp (−x^(eps/8))` and `√e0 ≤ exp (−x^(eps/8))`) from three family inputs
+`lS : LinkS Fm C0`, `cPr : ChosenProviso Fm C0`, `lD : LinkDIV Fm Cabs CH`:
+- `hBes : BesselId (Fm.D x i) := (lD x e2' i).2.2.2.1`, used as `blockReal_at_of _ hBes`: the block identity (the `κ` rows
+  of `Ball` are `Bk`), by `block_eq` (l.1245–1262).
+- `obtain ⟨s1, s2, -⟩ := hS hP` from `LinkS_at`: `s1` the off-diagonal Gram bound, `s2 : ∀ u, hsDiagFull D u ≤ e0 * duS u`
+  the diagonal one; `unfolding_constant_pos_of_diagonal _ u e0 he1 (hdu u) (s2 u)` gives `0 < γ u` from it.
+Then `matSF_of` (l.862) adds `Dall ≤ (1 + η1) · Dstar` (third clause of `LinkS_at`) and the ramified share (`RamShareF`,
+l.858), and `matRealF_of` (l.750), `frameRealF_of` (l.695) assemble `FrameReal_at` (l.519–532), whose last clause is
+`InputSG Bf γ D.what₂.Dstar η0 η1 e0` (`FrameTraceRatioFinEquiv.lean:30–35`: off-diagonal
+`hsSq (KpG B ga i j) ≤ (1 + η0) · card (ι i) · card (ι j) / Dstar`, diagonal `hsSq (KdG B ga i − 1) ≤ e0 · card (ι i)`,
+`card α ≤ (1 + η1) · Dstar`). `RamLin`/`CorLin` (same file, l.141–165) turn `InputSG` into the two frame conditions above.
+
+### The two inputs, as defined
+
+- **`LinkS_at`** (`GlobalTheoremInputs.lean:145–148`): under `C0⁻¹ ≤ duS u · Gam² / Dstar ≤ C0`, the three Gram clauses.
+  `hsDiagFull D u = S.hsNormSq (S.KD D u u − id)` (l.142); `S.KD D u u' = Kmat D.s u u' : D.s.Cu u' →L[ℂ] D.s.Cu u`
+  (`Formalism/SharpRestriction/CuspSpanNormBounds/RelevantZeroGramTerms.lean:339, 509`), built from the maps
+  `Pu u : Cu u →L[ℂ] HH`, a field of the record `SData` (`…/CuspSpanNormBounds/DataS.lean:43`; `HH` has dimension `Dall`
+  by `D7.s_HH`). `Kmat`'s body was read only as far as its type; that it vanishes when `Pu u` does is their `dall_pos`
+  (`TopDensityNGeSixteen.lean:1402ff.`: if `Pu u = 0` then `S.KD D u u = 0` and `hsDiagFull D u = duS u`, contradicting
+  the diagonal bound with `e0 < 1`). **This diagonal bound is the per-word non-degeneracy statement of the chain: the
+  normalised Gram operator of `Pu u` is the identity up to `e0 · duS u` in Hilbert–Schmidt norm squared, with
+  `√e0 ≤ exp (−x^(eps/8))`.**
+- **`BesselId D`** (`GlobalTheoremInputs.lean:65–67`) `= D.BuRational ∧ adm13 D` (assembled as `⟨hBR, h13⟩` in
+  `linkDIV_at_words`, `RecBridge.lean:331`).
+  `BuRational` (`Formalism/LocalRingCardinality/RhoDetPrimeEqMuTildeMulChiPow.lean:364`):
+  `D.what₂.Bu u (D.jN u φ) (D.jEE x) = D.what₂.embLL (D.div.Bk u φ x)`.
+  `adm13` (`Formalism/SharpRestriction/Divisibility/LocalQuadraticParts.lean:330`): an isometry `V` of `EE` and, for each
+  `u`, a scalar `a ≠ 0` and an isometry `U` of `Mu u` with `D.what₂.Bu u φ F = a * D.besS u (U φ) (V F)`.
+  `besS u φ F = inner ℂ (D.sEE F) (D.s.Pu u ((D.s_Cu u).symm ⟨(D.eMu u φ).1, _⟩))` (`RhoDet…lean:353`).
+  So `Bk u`, read through `embLL` on the rational points `jN`, `jEE`, is a nonzero multiple of the matrix coefficients of
+  `Pu u` after two isometries: `Bk u = 0` exactly when those coefficients vanish on the rational points.
+
+### Who supplies them for the family (`TopShape.lean:33–55`)
+
+| input | supplied by | from which `HypsAlt` fields |
+|---|---|---|
+| gated height clause, `OneMapIntoCC` | `DivisionPackageFace.wordFacts` (`RecBridge.lean:633`) inside `linkDIVt_of_rowsF` (l.656–693), from the package `B.pkg` | `bRest`, `wire_sel_alt` (TopShape l.36, 46); `oneMap` from `hRB … .oneMap` (l.38–39) |
+| `BuRational` | `BridgeRowsF.bu` (`RecBridge.lean:652`), passed as `hb x … i` | `(r hc hT hD).bu` (TopShape l.46), `r` from `bRest := link_brest_alt 𝒜 sel selS selP selDH selC selB hRB hPA hDivG hDcPtG rRows tie` (l.36) |
+| `adm13` | `BridgeRowsF.c5 : ComplementCountFamily Fm` (`RecBridge.lean:651`), passed as `h5 x … i` (l.691, in the position of `linkDIV_at_words`'s hypothesis `h13 : adm13 D`) | `hC5 := selection_closed_of_wu_decay_alt 𝒜 sel selS selP selDH selC selB hWu hRF selJ jOn rRows` (TopShape l.42) |
+| `LinkS` (Gram bounds) | `topDesWin`'s argument `hS : Closed (Des 𝒞 C0) fun Fm _ => TuSize Fm → LinkS Fm C0` (`DesWin.lean:21`), used as `aS hT` (l.30) | `link_alt_alt_bis 𝒜 sel selS hWu hRF hTF c30 hc30 sTy sNG sM sLp sO h30 hInstR` (TopShape l.55) |
+| `δ = delp < 1` | `LinkIRR` (`GlobalTheoremInputs.lean:57–59`: `delp ≤ exp (−x^(ez/7))`) | `closed_linkIRR_of_join_count hGreen 𝒜 sel cIc hcI irrC` (TopShape l.54) |
+
+So the non-degeneracy rests on `hWu : WuDecayOfGap`, `hRF : RowsFinDim`, `hTF` and the counting fields (`c30 hc30 h30`,
+`sTy sNG sM sLp sO`, `hInstR`), which give the Gram bounds on `Pu`, and on the selection fields that give `adm13` and
+`BuRational`. `Pu`, `besS`, `Bu`, `jN`, `jEE` are data fields of `D7`/`SData`: whether the main-path family fills them with
+a genuine period map or with a toy record (Q5) decides whether these bounds carry content, and that is in the unread
+construction.
+
+### Verdict for this question
+
+| item | status | evidence |
+|---|---|---|
+| a proof of `Bk u ≠ 0` | none on the path, none needed | rows 1–7 above |
+| gate carried unchanged from package to slope theorem | yes | `RecBridge.lean:128, 135–153, 179–202, 327–339`; `TopDensityNGeSixteen.lean:679–717`; `FrameTraceRatioFinEquiv.lean:74`; `StatementFrameF.lean:42` |
+| non-degeneracy supplied by frame bounds (`InputSG`) and the block identity | yes, as hypotheses of `TheoremF` | `StatementFrameF.lean:26–60`; `FrameTraceRatioFinEquiv.lean:30–35, 141–165` |
+| frame bounds for the family | from `LinkS` (diagonal Gram bound on `Pu u`) | `GlobalTheoremInputs.lean:142–148`; `TopDensityNGeSixteen.lean:1348–1390` |
+| `Bk` tied to `Pu` | by `BesselId = BuRational ∧ adm13` | `GlobalTheoremInputs.lean:65`; `RhoDet…lean:353, 364`; `LocalQuadraticParts.lean:330` |
+| all `B i` zero contradicts the frame hypotheses | inference (Cauchy–Schwarz on the `κ₁` block) | above |
+| a single `B i` zero is allowed and handled by the proof of `TheoremF` | not checked | `TheoremFSharp.lean` not read |
+| the Gram bounds hold for a genuine `Pu` | undecided | `link_alt_alt_bis` and the family construction not read |
 
 ## Q4. `HypsAlt` and how it is shown nonempty; the first deep input
 
@@ -266,7 +382,7 @@ Module counts (`cone.py`, import lines only): `TopShape` 16,991 (155 MB); `Hypot
 | `ArithData.frob` | `FirstPrimeNeSecondPrime.lean:38` | free in isolation; on the path `cftData … (recOf H)` | **genuine**: the Artin map of an abelian field inside ℚ(ζ_N), pinned by `HostRaw.art_spec` |
 | `ASK`, `MAIN`, `ell` | `FirstPrimeNeSecondPrime.lean:84,88`; `TieGlobal.lean:92` | prime-power sum over actual primes; `ell = L'/L(1,χ)` | genuine |
 | `htMap` (height) | `Formalism/HarderNarasimhan/StatementPl.lean:60` | average over infinite places of `log ‖φ‖_v²` | genuine archimedean height; `htMap 0 = 0` since `log 0 = 0` |
-| `D.div.Bk` (the section) | `DataArith.lean:145` | a free `K`-linear map field; on the path tied by `hBk` to a package's column pairing | data; nonzeroness not seen discharged |
+| `D.div.Bk` (the section) | `DataArith.lean:145` | a free `K`-linear map field; on the path tied by `hBk` to a package's column pairing | data; `Bk u ≠ 0` occurs only as a gate, never proved and not needed (Q3b) |
 | `D.div.h` | `DataArith.lean:147` | free field, pinned by `FamP.h_eq` to `hExpl6` | tied |
 | Ш length (`ShaFinOdd`) | `Formalism/GaloisCohomology/Statement.lean:78` | `Module.length ℤ_[l] (Sha D e)`, `Sha` = kernel of localisation on `H¹` | genuine |
 | Ш length in `LinkN`/`vvTerm` | `Formalism/LocalRingCardinality/DataRows.lean:166` | `D.what₂.shaLen : ℕ → ℕ → ℚ`, a **free nonnegative field** of `Rows.Data` | free data; ties to the genuine `shaLen` exist as Props (`Formalism/SharpRestriction/ValuationFrobeniusEpsilon/InstLocalRingSymplecticCoefficients.lean:1409, 1808`) but I did not see them applied on the path. Larger `shaLen` only weakens `LinkN`, so this cannot help a false bound. |
@@ -298,7 +414,7 @@ I could not follow.** Exactly:
   and `member_exists_baseLattice_alt` in `member_bundles_large_unramified_exponents_alt`) together with the `RowL` rows (`allRows_of_open0_alt`)
   is where a `D7`/`SizeData₂` with gains, a nonzero `Bk` and the slope inequalities would have to be constructed for the actual host
   field. That is inside the 79,669-module cone of `HypothesesNonemptyOfUnramifiedExponents` and was not read. I also did not see where
-  `Bk u ≠ 0` is discharged or where `SlopeIneq`/`SlopesN` are proved for the constructed family (`linkCore`'s inputs `hSN`, `hFr`, `hLat`
+  `SlopeIneq`/`SlopesN` are proved (for `Bk u ≠ 0` see Q3b) for the constructed family (`linkCore`'s inputs `hSN`, `hFr`, `hLat`
   come from `slopesNF_of`, `frameF_of`, `latF`, `LinkMin.lean:705–720`, not opened).
 - **(inference)** Because `ASK` is tied to the actual primes and the endpoint is Mathlib's `RiemannHypothesis`, a degenerate witness
   anywhere in the family cannot make the chain vacuous: if every term compiled with standard axioms, the chain would prove RH. A
@@ -313,7 +429,7 @@ I could not follow.** Exactly:
 | weights `w`, scale `a` | data of the family, window-constrained | `TieGlobal.lean:88–91`; `DataParams₂.lean:73, 79, 150–162` |
 | `h` (height budget) | tied to an explicit formula | `ParConsts.lean:73`; `KernelPlaceMeanBound.lean:25` |
 | `gain`, `tau`, `E`, `F` (local orders) | free data, constrained by `LinkG_at` and `SlopesN`/`Losses` | `DataParams₂.lean:91–96`; `GlobalTheoremInputs.lean:122`; `MeanBoundSecondForm.lean:143, 148` |
-| `Bk` (auxiliary section) | free field, tied to a package pairing; `Bk ≠ 0` not seen discharged | `DataArith.lean:145`; `RecBridge.lean:613`; `TopDensityNGeSixteen.lean:681` |
+| `Bk` (auxiliary section) | free field, tied to a package pairing and, by `BesselId`, to the maps `Pu u`; `Bk ≠ 0` only a gate, never proved, not needed (Q3b) | `DataArith.lean:145`; `RecBridge.lean:613`; `TopDensityNGeSixteen.lean:681` |
 | `D7` | data record, inhabited by toy examples elsewhere | `RhoDetPrimeEqMuTildeMulChiPow.lean:76`; `HypOver.lean:182` |
 | `𝒜` (class) | tautological (defined by the required properties) | `ClassSel.lean:20`; `NonemptyHypsOfAllRows.lean` |
 | vacuity by empty `Ix`, `TT`, `Word`, `m = 0`, empty class | not vacuous | `TieGlobal.lean:13, 98`; `SChain.lean:53`; `ExS.lean:10`; `DesignExistsOfChoices.lean:22` |
@@ -328,8 +444,8 @@ I could not follow.** Exactly:
 - `linkCore` past l.140 (`Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean`, ~460 lines; cone 840 modules, 9 MB): how `Dd`'s
   fields are filled and which input gives `Losses`/`SlopesN`.
 - `slopesNF_of`, `frameF_of`, `frameRealF_of''`, `latF`, `matKF_of`, `rrRankF_of`, `muRank_min` (named in `LinkMin.lean:693–721`).
-- `FrameReal_at`, `MatReal_at` and their use of `hht` (`TopDensityNGeSixteen.lean`, around l.660–720): **first place to check whether
-  `Bk u ≠ 0` is needed and supplied.**
+- `FrameReal_at`, `MatReal_at` and their use of `hht` (`TopDensityNGeSixteen.lean`, around l.660–720): read in the follow-up, see Q3b (was: first place to check whether
+  `Bk u ≠ 0` is needed and supplied).
 - `GlobalTheory.Top.link_brest_alt`, `wire_sel_alt`, `toRows_alt`, `closed_family_admissible_twist_link_alt`, `selection_closed_of_wu_decay_alt`,
   `designExists_of_tuSize_aux4n_litThin`, `link_alt_alt_alt`, `link_alt_alt_bis`, `closed_linkEta_of_duty`, `closed_linkIRR_of_join_count`
   (all applied in `TopShape.lean:35–55`; files in `…/ThirdPlaceSeries/` and `Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/`).
@@ -344,3 +460,7 @@ I could not follow.** Exactly:
 - The other 58 `…_of_literature` targets in `EveryCharacterOfLiteratureOfVWin.lean` and their definitions (only `GreenRegularCharacters`,
   `SiegelWeilUnitaryConvergent`, `GlobalArtinReciprocity` definitions were read; `GreenCuspidal := GlobalTheory.GLq.Green`).
 - `QH.pairEx`, `lemmaL` (already listed as unread in TRACE_TOPDOWN).
+- After Q3b: the proof of `TheoremF` (`frame_theorem_sharp`, `Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean`, 402 lines, and
+  its imports): how an index with `B i = 0` is treated. `GlobalTheory.Top.link_alt_alt_bis` (the Gram bounds `LinkS` on `Pu`) and
+  `selection_closed_of_wu_decay_alt` (`adm13`): **the next place to look, since the non-degeneracy now rests on them.** The bodies of
+  `blockReal_at_of`, `matK_at_of`, `matSF_of`, `matRealF_of`, `ramification_condition_holds` and `Kmat` (read as statements only).

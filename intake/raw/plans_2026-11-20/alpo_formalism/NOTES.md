@@ -88,8 +88,13 @@ What it found, in its own terms:
 - Those properties come from `HypsAlt`, whose class is defined as the families having all the required properties
   (`ClassSel.lean:20`), so its fields hold by construction. The substance is the proof that such families exist for the
   actual hosts: inside a 79,669-module cone (539 MB), not read.
-- Not settled: where `Bk u ≠ 0` (the auxiliary map of the slope inequality) is discharged, and whether the `D7` records on
-  the main path are genuine or toy-filled (toy records exist elsewhere in their tree).
+- `Bk u ≠ 0` (the auxiliary map of the slope inequality) is nowhere proved and is not needed as a statement (section Q3b of
+  the audit, Tom: "check where the nonzero map Bk is supplied"): it is only the gate of the height clause, carried from the
+  package up to a slope theorem (`TheoremF`) whose hypothesis is gated the same way. The non-degeneracy comes from frame
+  bounds: the diagonal Gram bound of `LinkS` on the family's maps `Pu u` (identity up to `exp(−x^{ε/8})`), tied to `Bk` by
+  `BesselId`. Both are `HypsAlt` fields; the next place to look is `link_alt_alt_bis`, which supplies the Gram bounds.
+- Not settled: whether the `D7` records on the main path are genuine or toy-filled (toy records exist elsewhere in their
+  tree).
 - The mechanism, as far as read, is a slope inequality (gains at inert places paid for by the height of a map between
   Hermitian lattices), with multiplicity `m ≈ x^{1/2−ε/16}`; the deep inputs are global Artin reciprocity (305 modules) and
   Galois representations for regular algebraic polarized cuspidal `π` over CM fields (66,168 modules), both proved terms in
