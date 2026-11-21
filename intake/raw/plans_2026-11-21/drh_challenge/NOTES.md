@@ -35,3 +35,21 @@ and is implied by deep RH (`clockSum_of_deepRHChar`); whether it follows from GR
 came from": the logarithm of the partial product is fixed step by step from the previous one
 (`RH.DRHDoors.exists_tendsto_of_tendsto_exp`: each new prime moves it by less than `1`, so it never jumps by `2πi`), and the
 partial product at `x` uses only the primes behind `x`; counting behind `x` also makes the next prime (`prime_ahead`).
+
+## "okay so provie it" (Tom, 2026-11-21): what proving the clock sum would prove
+
+Not proved, and not provable here. By the file's own door `lFunction_ne_zero_of_clockSum`, the clock sum of `χ` converging at
+any single height `t` gives `L(s, χ) ≠ 0` on all of `Re s > ½`, which is GRH for `χ`. GRH is open for every non-principal
+character, so a proof of the clock sum at even one height would be a proof of GRH for that character. In counting terms
+(Conrad), convergence of the Euler product at `½ + it` is `ψ(x, χ·n^{−it}) = o(√x log x)`, below the `O(√x log² x)` that GRH
+itself gives, so it asks for cancellation among the zeros beyond GRH. The `ζ` side, `DeepRHZeta`, is equivalent to RH (von Koch).
+
+What is proved around it, with no hypothesis: everything past second order (`summable_rem`), the products' limit is nonzero
+once the clock sum converges (`tendsto_prod_of_clockSum`), and each Euler factor on the line is nonzero (`one_sub_zc_ne_zero`,
+`RH.KerrFactor.euler_factor_ge`). The second-order sum `½ Σ_p χ(p)² p^{−1−2it}` converges for `t ≠ 0` or `χ²` non-principal by
+the prime number theorem for `χ²` (from `L(1 + 2it, χ²) ≠ 0`, which Mathlib has, `LFunction_ne_zero_of_re_eq_one`, plus a
+Tauberian theorem, which this Mathlib does not have); so the open part is the first-order sum `Σ_p χ(p) p^{−it}/√p` alone.
+
+Earlier run of the idea (numbers, not proof): `compute/receipts/2026-10-30_deep_bridge/` (A), the partial Euler products of
+`L(η)` on `σ = ½` to `x = 10^8` at 8 heights: the error to `log L` falls like `(log x)^{−0.73}` with O(1) fluctuation, not
+monotone; random phases and Cramér primes do not settle. That is the clock sum's behaviour, measured; it is not repeated here.
