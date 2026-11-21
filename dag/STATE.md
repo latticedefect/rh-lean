@@ -62,6 +62,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
       (DRH_for_comparator) everyCharacter_of_deepRH gives the GRH root's statement, OPEN (the deep forms; two named steps of
       Conrad's argument, primeSeriesRight_of_deepRHChar and lFunction_ne_zero_of_primeSeriesRight)
+      (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
+      the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
+      and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
       (beside it, intake RH.IcosianTower, from ym_gap 266746aa1: the cyclotomic ℤ₅-tower over ℚ(√5), 2 inert up the tower,
       Ramanujan at every layer from the levels' bound, tower_of_level_bound; IwasawaZero ⇒ μ = λ = ν = 0; per level)
     ← RH.TowerDilation.riemannHypothesis_of_tower_pairsWithin (intake, standard axioms): the icosian tower joined to the
