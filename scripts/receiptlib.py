@@ -13,7 +13,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 # the pages of dag/viewer/, in the order of every header
 PAGES = [('math.html', 'RH as mathematics'), ('routes.html', 'Routes'), ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'),
          ('holes.html', 'Holes'), ('brandt.html', 'Brandt joins'), ('geometry.html', 'Geometry'), ('kerr.html', 'Kerr'),
-         ('flow.html', 'Flow'), ('results.html', 'New results'), ('loops.html', 'Loops'), ('orbits.html', 'Orbits'), ('step.html', 'Step'),
+         ('flow.html', 'Flow'), ('new.html', 'New in Lean'), ('results.html', 'New results'), ('loops.html', 'Loops'), ('orbits.html', 'Orbits'), ('step.html', 'Step'),
          ('levels.html', 'Levels'), ('unfold.html', 'Unfold'), ('codes.html', 'Codes'), ('index.html#/live', 'Statement graph →')]
 
 _ROW = re.compile(r'^\| (\d{4}-\d\d-\d\d) \| ([^|]+?) \| (.*) \| \*\*([^*]+)\*\* \| (.*) \| \[([^\]]+)\]\(receipts/[^)]+\) \|$')

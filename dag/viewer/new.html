@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New in Lean: 20 and 21 November</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>New in Lean: 20 and 21 November</h1>
+  <nav class="sec"><a href="#landed">In Lean</a><a href="#doors-s">Doors</a><a href="#exp">Exponents</a><a href="#closed">Closed polynomial</a><a href="#pencil">Pencils</a><a href="#hconv">hconv</a><a href="#hodge">Kernel of ξ</a><a href="#rungs">Rungs</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<section id="landed">
+  <h2>What is in Lean</h2>
+  <p class="lede">The intake modules of 20 and 21 November that compile on the intake map, read off Lean: each theorem's
+  axiom line as Lean prints it, its dependencies, and whether Lean marks it a door or an equivalence with RH.</p>
+  <div class="stats">
+    <div class="stat"><b>22</b><span>modules</span></div>
+    <div class="stat"><b>1304</b><span>theorems</span></div>
+    <div class="stat"><b>1299</b><span>with no sorryAx</span></div>
+    <div class="stat"><b>5</b><span>on sorryAx</span></div>
+    <div class="stat"><b>16</b><span>doors or equivalences</span></div>
+    <div class="stat"><b>53</b><span>every level</span></div>
+    <div class="stat"><b>878</b><span>finite</span></div>
+  </div>
+  <div class="grid2">
+    <div class="chart"><h4>Theorems per module</h4><div class="cap">bar length ∝ √(number of theorems); green every level, amber
+      finite (a certificate or a level number in the name), grey neither; the count, and how many rest on sorryAx</div><svg viewBox="0 0 760 510" role="img" aria-label="theorems per module"><text x="162" y="29" text-anchor="end" font-size="12" fill="var(--ink)">ChessboardRungs</text><rect x="170.0" y="18" width="118.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>ChessboardRungs: 26 neither</title></rect><text x="294.4" y="29" font-size="11.5" fill="var(--muted)">26</text><text x="162" y="51" text-anchor="end" font-size="12" fill="var(--ink)">ThermalChessboard</text><rect x="170.0" y="40" width="106.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>ThermalChessboard: 21 neither</title></rect><text x="282.4" y="51" font-size="11.5" fill="var(--muted)">21</text><text x="162" y="73" text-anchor="end" font-size="12" fill="var(--ink)">CoinLatch</text><rect x="170.0" y="62" width="46.4" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>CoinLatch: 4 every level</title></rect><text x="222.4" y="73" font-size="11.5" fill="var(--muted)">4</text><text x="162" y="95" text-anchor="end" font-size="12" fill="var(--ink)">CoinPays</text><rect x="170.0" y="84" width="16.4" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>CoinPays: 1 every level</title></rect><rect x="186.4" y="84" width="16.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>CoinPays: 1 neither</title></rect><text x="208.8" y="95" font-size="11.5" fill="var(--muted)">2 · 2 sorryAx</text><text x="162" y="117" text-anchor="end" font-size="12" fill="var(--ink)">CyclicCode</text><rect x="170.0" y="106" width="7.3" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>CyclicCode: 2 every level</title></rect><rect x="177.3" y="106" width="139.5" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>CyclicCode: 38 neither</title></rect><text x="322.9" y="117" font-size="11.5" fill="var(--muted)">40</text><text x="162" y="139" text-anchor="end" font-size="12" fill="var(--ink)">FamilyDoor</text><rect x="170.0" y="128" width="3.2" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>FamilyDoor: 1 every level</title></rect><rect x="173.2" y="128" width="167.5" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>FamilyDoor: 53 neither</title></rect><text x="346.6" y="139" font-size="11.5" fill="var(--muted)">54</text><text x="162" y="161" text-anchor="end" font-size="12" fill="var(--ink)">FamilyUpper</text><rect x="170.0" y="150" width="61.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>FamilyUpper: 7 neither</title></rect><text x="237.4" y="161" font-size="11.5" fill="var(--muted)">7</text><text x="162" y="183" text-anchor="end" font-size="12" fill="var(--ink)">GzAuxiliary</text><rect x="170.0" y="172" width="23.2" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>GzAuxiliary: 4 every level</title></rect><rect x="193.2" y="172" width="69.7" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>GzAuxiliary: 12 neither</title></rect><text x="268.9" y="183" font-size="11.5" fill="var(--muted)">16</text><text x="162" y="205" text-anchor="end" font-size="12" fill="var(--ink)">LettersCharacters</text><rect x="170.0" y="194" width="7.8" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>LettersCharacters: 2 every level</title></rect><rect x="177.8" y="194" width="129.5" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>LettersCharacters: 33 neither</title></rect><text x="313.4" y="205" font-size="11.5" fill="var(--muted)">35</text><text x="162" y="227" text-anchor="end" font-size="12" fill="var(--ink)">FirstRung</text><rect x="170.0" y="216" width="122.9" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>FirstRung: 28 neither</title></rect><text x="298.9" y="227" font-size="11.5" fill="var(--muted)">28</text><text x="162" y="249" text-anchor="end" font-size="12" fill="var(--ink)">HeckeTwoTrace</text><rect x="170.0" y="238" width="4.5" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>HeckeTwoTrace: 3 every level</title></rect><rect x="174.5" y="238" width="344.2" height="14" rx="2" fill="var(--live)" opacity="0.85"><title>HeckeTwoTrace: 232 finite</title></rect><rect x="518.6" y="238" width="14.8" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>HeckeTwoTrace: 10 neither</title></rect><text x="539.4" y="249" font-size="11.5" fill="var(--muted)">245</text><text x="162" y="271" text-anchor="end" font-size="12" fill="var(--ink)">LatchClose</text><rect x="170.0" y="260" width="49.5" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>LatchClose: 10 every level</title></rect><rect x="219.5" y="260" width="59.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>LatchClose: 12 neither</title></rect><text x="284.9" y="271" font-size="11.5" fill="var(--muted)">22</text><text x="162" y="293" text-anchor="end" font-size="12" fill="var(--ink)">UpperLandau</text><rect x="170.0" y="282" width="51.9" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>UpperLandau: 5 neither</title></rect><text x="227.9" y="293" font-size="11.5" fill="var(--muted)">5</text><text x="162" y="315" text-anchor="end" font-size="12" fill="var(--ink)">StepanovWindows</text><rect x="170.0" y="304" width="65.7" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>StepanovWindows: 8 neither</title></rect><text x="241.7" y="315" font-size="11.5" fill="var(--muted)">8</text><text x="162" y="337" text-anchor="end" font-size="12" fill="var(--ink)">ClosedCerts</text><rect x="170.0" y="326" width="530.0" height="14" rx="2" fill="var(--live)" opacity="0.85"><title>ClosedCerts: 521 finite</title></rect><text x="706.0" y="337" font-size="11.5" fill="var(--muted)">521</text><text x="162" y="359" text-anchor="end" font-size="12" fill="var(--ink)">ClosedPolynomial</text><rect x="170.0" y="348" width="60.9" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>ClosedPolynomial: 17 every level</title></rect><rect x="230.9" y="348" width="14.3" height="14" rx="2" fill="var(--live)" opacity="0.85"><title>ClosedPolynomial: 4 finite</title></rect><rect x="245.2" y="348" width="75.2" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>ClosedPolynomial: 21 neither</title></rect><text x="326.5" y="359" font-size="11.5" fill="var(--muted)">42 · 3 sorryAx</text><text x="162" y="381" text-anchor="end" font-size="12" fill="var(--ink)">ExponentDeficit</text><rect x="170.0" y="370" width="9.5" height="14" rx="2" fill="var(--live)" opacity="0.85"><title>ExponentDeficit: 1 finite</title></rect><rect x="179.5" y="370" width="47.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>ExponentDeficit: 5 neither</title></rect><text x="232.9" y="381" font-size="11.5" fill="var(--muted)">6</text><text x="162" y="403" text-anchor="end" font-size="12" fill="var(--ink)">ExponentLadder</text><rect x="170.0" y="392" width="22.5" height="14" rx="2" fill="var(--live)" opacity="0.85"><title>ExponentLadder: 4 finite</title></rect><rect x="192.5" y="392" width="73.2" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>ExponentLadder: 13 neither</title></rect><text x="271.7" y="403" font-size="11.5" fill="var(--muted)">17</text><text x="162" y="425" text-anchor="end" font-size="12" fill="var(--ink)">ExponentLevels</text><rect x="170.0" y="414" width="4.3" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>ExponentLevels: 2 every level</title></rect><rect x="174.3" y="414" width="248.0" height="14" rx="2" fill="var(--live)" opacity="0.85"><title>ExponentLevels: 116 finite</title></rect><text x="428.2" y="425" font-size="11.5" fill="var(--muted)">118</text><text x="162" y="447" text-anchor="end" font-size="12" fill="var(--ink)">HconvCore</text><rect x="170.0" y="436" width="28.4" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>HconvCore: 3 every level</title></rect><rect x="198.4" y="436" width="28.4" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>HconvCore: 3 neither</title></rect><text x="232.9" y="447" font-size="11.5" fill="var(--muted)">6</text><text x="162" y="469" text-anchor="end" font-size="12" fill="var(--ink)">HodgeKernel</text><rect x="170.0" y="458" width="191.5" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>HodgeKernel: 68 neither</title></rect><text x="367.5" y="469" font-size="11.5" fill="var(--muted)">68</text><text x="162" y="491" text-anchor="end" font-size="12" fill="var(--ink)">LevelPencil</text><rect x="170.0" y="480" width="25.8" height="14" rx="2" fill="var(--sealed)" opacity="0.85"><title>LevelPencil: 4 every level</title></rect><rect x="195.8" y="480" width="58.0" height="14" rx="2" fill="var(--muted)" opacity="0.85"><title>LevelPencil: 9 neither</title></rect><text x="259.7" y="491" font-size="11.5" fill="var(--muted)">13</text></svg>
+      <div class="legend"><span>■ <b style="color:var(--sealed)">every level</b></span><span>■ <b style="color:var(--live)">finite</b></span><span>■ neither</span></div></div>
+    <div class="chart"><h4>Which module uses which</h4><div class="cap">an arrow A → B when a theorem of A uses a theorem of B
+      (10 arrows); green frame: no theorem on sorryAx, orange: some</div><svg viewBox="0 0 900 346" role="img" aria-label="module dependencies"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/></marker></defs><line x1="450.0" y1="36.0" x2="114.0" y2="66.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>ClosedCerts uses ClosedPolynomial</title></line><line x1="450.0" y1="36.0" x2="618.0" y2="234.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>ClosedCerts uses HeckeTwoTrace</title></line><line x1="114.0" y1="92.0" x2="618.0" y2="234.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>ClosedPolynomial uses HeckeTwoTrace</title></line><line x1="282.0" y1="92.0" x2="786.0" y2="178.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>ExponentDeficit uses ExponentLadder</title></line><line x1="450.0" y1="92.0" x2="618.0" y2="234.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>ExponentLevels uses HeckeTwoTrace</title></line><line x1="618.0" y1="92.0" x2="114.0" y2="234.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>FamilyUpper uses FamilyDoor</title></line><line x1="618.0" y1="92.0" x2="702.0" y2="290.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>FamilyUpper uses UpperLandau</title></line><line x1="786.0" y1="92.0" x2="282.0" y2="234.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>HconvCore uses FirstRung</title></line><line x1="366.0" y1="148.0" x2="618.0" y2="234.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>LevelPencil uses HeckeTwoTrace</title></line><line x1="534.0" y1="148.0" x2="114.0" y2="178.0" stroke="var(--muted)" stroke-width="1.1" opacity="0.7" marker-end="url(#ah)"><title>ThermalChessboard uses ChessboardRungs</title></line><g><rect x="375.0" y="10.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="450.0" y="27.0" text-anchor="middle" font-size="12" fill="var(--ink)">ClosedCerts</text><title>ClosedCerts: 521 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="39.0" y="66.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--open)" stroke-width="1.6"/><text x="114.0" y="83.0" text-anchor="middle" font-size="12" fill="var(--ink)">ClosedPolynomial</text><title>ClosedPolynomial: 42 theorems, 3 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="207.0" y="66.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="282.0" y="83.0" text-anchor="middle" font-size="12" fill="var(--ink)">ExponentDeficit</text><title>ExponentDeficit: 6 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="375.0" y="66.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="450.0" y="83.0" text-anchor="middle" font-size="12" fill="var(--ink)">ExponentLevels</text><title>ExponentLevels: 118 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="543.0" y="66.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="618.0" y="83.0" text-anchor="middle" font-size="12" fill="var(--ink)">FamilyUpper</text><title>FamilyUpper: 7 theorems, 0 on sorryAx, 0 doors, 5 sealed statements used</title></g><g><rect x="711.0" y="66.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="786.0" y="83.0" text-anchor="middle" font-size="12" fill="var(--ink)">HconvCore</text><title>HconvCore: 6 theorems, 0 on sorryAx, 1 doors, 48 sealed statements used</title></g><g><rect x="291.0" y="122.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="366.0" y="139.0" text-anchor="middle" font-size="12" fill="var(--ink)">LevelPencil</text><title>LevelPencil: 13 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="459.0" y="122.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="534.0" y="139.0" text-anchor="middle" font-size="12" fill="var(--ink)">ThermalChessboard</text><title>ThermalChessboard: 21 theorems, 0 on sorryAx, 2 doors, 6 sealed statements used</title></g><g><rect x="39.0" y="178.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="114.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--ink)">ChessboardRungs</text><title>ChessboardRungs: 26 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="207.0" y="178.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="282.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--ink)">CoinLatch</text><title>CoinLatch: 4 theorems, 0 on sorryAx, 0 doors, 46 sealed statements used</title></g><g><rect x="375.0" y="178.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--open)" stroke-width="1.6"/><text x="450.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--ink)">CoinPays</text><title>CoinPays: 2 theorems, 2 on sorryAx, 0 doors, 7 sealed statements used</title></g><g><rect x="543.0" y="178.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="618.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--ink)">CyclicCode</text><title>CyclicCode: 40 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="711.0" y="178.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="786.0" y="195.0" text-anchor="middle" font-size="12" fill="var(--ink)">ExponentLadder</text><title>ExponentLadder: 17 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="39.0" y="234.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="114.0" y="251.0" text-anchor="middle" font-size="12" fill="var(--ink)">FamilyDoor</text><title>FamilyDoor: 54 theorems, 0 on sorryAx, 1 doors, 13 sealed statements used</title></g><g><rect x="207.0" y="234.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="282.0" y="251.0" text-anchor="middle" font-size="12" fill="var(--ink)">FirstRung</text><title>FirstRung: 28 theorems, 0 on sorryAx, 0 doors, 6 sealed statements used</title></g><g><rect x="375.0" y="234.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="450.0" y="251.0" text-anchor="middle" font-size="12" fill="var(--ink)">GzAuxiliary</text><title>GzAuxiliary: 16 theorems, 0 on sorryAx, 1 doors, 10 sealed statements used</title></g><g><rect x="543.0" y="234.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="618.0" y="251.0" text-anchor="middle" font-size="12" fill="var(--ink)">HeckeTwoTrace</text><title>HeckeTwoTrace: 245 theorems, 0 on sorryAx, 1 doors, 10 sealed statements used</title></g><g><rect x="711.0" y="234.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="786.0" y="251.0" text-anchor="middle" font-size="12" fill="var(--ink)">HodgeKernel</text><title>HodgeKernel: 68 theorems, 0 on sorryAx, 3 doors, 25 sealed statements used</title></g><g><rect x="123.0" y="290.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="198.0" y="307.0" text-anchor="middle" font-size="12" fill="var(--ink)">LatchClose</text><title>LatchClose: 22 theorems, 0 on sorryAx, 4 doors, 46 sealed statements used</title></g><g><rect x="291.0" y="290.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="366.0" y="307.0" text-anchor="middle" font-size="12" fill="var(--ink)">LettersCharacters</text><title>LettersCharacters: 35 theorems, 0 on sorryAx, 0 doors, 0 sealed statements used</title></g><g><rect x="459.0" y="290.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="534.0" y="307.0" text-anchor="middle" font-size="12" fill="var(--ink)">StepanovWindows</text><title>StepanovWindows: 8 theorems, 0 on sorryAx, 1 doors, 10 sealed statements used</title></g><g><rect x="627.0" y="290.0" width="150" height="26" rx="6" fill="var(--panel)" stroke="var(--sealed)" stroke-width="1.6"/><text x="702.0" y="307.0" text-anchor="middle" font-size="12" fill="var(--ink)">UpperLandau</text><title>UpperLandau: 5 theorems, 0 on sorryAx, 1 doors, 9 sealed statements used</title></g></svg></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>date</th><th>folder</th><th>module</th><th>theorems</th><th>no sorryAx</th><th>sorryAx</th>
+    <th>doors</th><th>every level</th><th>finite</th><th>sealed statements used</th></tr></thead><tbody><tr><td>2026-11-20</td><td class="mono">chessboard_rungs</td><td class="mono">ChessboardRungs</td><td>26</td><td>26</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-20</td><td class="mono">chessboard_rungs</td><td class="mono">ThermalChessboard</td><td>21</td><td>21</td><td></td><td>2</td><td></td><td></td><td>6</td></tr><tr><td>2026-11-20</td><td class="mono">coin_latch</td><td class="mono">CoinLatch</td><td>4</td><td>4</td><td></td><td></td><td>4</td><td></td><td>46</td></tr><tr><td>2026-11-20</td><td class="mono">coin_latch</td><td class="mono">CoinPays</td><td>2</td><td>0</td><td>2</td><td></td><td>1</td><td></td><td>7</td></tr><tr><td>2026-11-20</td><td class="mono">cyclic_code</td><td class="mono">CyclicCode</td><td>40</td><td>40</td><td></td><td></td><td>2</td><td></td><td>0</td></tr><tr><td>2026-11-20</td><td class="mono">family_door</td><td class="mono">FamilyDoor</td><td>54</td><td>54</td><td></td><td>1</td><td>1</td><td></td><td>13</td></tr><tr><td>2026-11-20</td><td class="mono">family_upper</td><td class="mono">FamilyUpper</td><td>7</td><td>7</td><td></td><td></td><td></td><td></td><td>5</td></tr><tr><td>2026-11-20</td><td class="mono">gz_auxiliary</td><td class="mono">GzAuxiliary</td><td>16</td><td>16</td><td></td><td>1</td><td>4</td><td></td><td>10</td></tr><tr><td>2026-11-20</td><td class="mono">letters_characters</td><td class="mono">LettersCharacters</td><td>35</td><td>35</td><td></td><td></td><td>2</td><td></td><td>0</td></tr><tr><td>2026-11-20</td><td class="mono">level_join</td><td class="mono">FirstRung</td><td>28</td><td>28</td><td></td><td></td><td></td><td></td><td>6</td></tr><tr><td>2026-11-20</td><td class="mono">level_join</td><td class="mono">HeckeTwoTrace</td><td>245</td><td>245</td><td></td><td>1</td><td>3</td><td>232</td><td>10</td></tr><tr><td>2026-11-20</td><td class="mono">level_join</td><td class="mono">LatchClose</td><td>22</td><td>22</td><td></td><td>4</td><td>10</td><td></td><td>46</td></tr><tr><td>2026-11-20</td><td class="mono">real_zeros</td><td class="mono">UpperLandau</td><td>5</td><td>5</td><td></td><td>1</td><td></td><td></td><td>9</td></tr><tr><td>2026-11-20</td><td class="mono">stepanov_windows</td><td class="mono">StepanovWindows</td><td>8</td><td>8</td><td></td><td>1</td><td></td><td></td><td>10</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ClosedCerts</td><td>521</td><td>521</td><td></td><td></td><td></td><td>521</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ClosedPolynomial</td><td>42</td><td>39</td><td>3</td><td></td><td>17</td><td>4</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ExponentDeficit</td><td>6</td><td>6</td><td></td><td></td><td></td><td>1</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ExponentLadder</td><td>17</td><td>17</td><td></td><td></td><td></td><td>4</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ExponentLevels</td><td>118</td><td>118</td><td></td><td></td><td>2</td><td>116</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">hconv</td><td class="mono">HconvCore</td><td>6</td><td>6</td><td></td><td>1</td><td>3</td><td></td><td>48</td></tr><tr><td>2026-11-21</td><td class="mono">hodge_kernel</td><td class="mono">HodgeKernel</td><td>68</td><td>68</td><td></td><td>3</td><td></td><td></td><td>25</td></tr><tr><td>2026-11-21</td><td class="mono">level_pencil</td><td class="mono">LevelPencil</td><td>13</td><td>13</td><td></td><td></td><td>4</td><td></td><td>0</td></tr></tbody></table></div>
+  <p class="note">On sorryAx (the open nodes these modules name):</p><ul class="note"><li><a class="mono" href="index.html#/search/coin_pays">RH.CoinPays.coin_pays</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li><li><a class="mono" href="index.html#/search/ramanujanAt">RH.CoinPays.ramanujanAt</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li><li><a class="mono" href="index.html#/search/hasse_3375">RH.ClosedPolynomial.hasse_3375</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li><li><a class="mono" href="index.html#/search/hasse_8000">RH.ClosedPolynomial.hasse_8000</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li><li><a class="mono" href="index.html#/search/ssRootsTwo_eq_coins">RH.ClosedPolynomial.ssRootsTwo_eq_coins</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li></ul>
+  <p class="note">Files of these dates not on the intake map (they need build paths the map's script does not supply):</p><ul class="note"><li><span class="mono">intake/raw/plans_2026-11-21/closed_polynomial/ExponentEveryLevel.lean</span>: 6 axiom lines in <span class="mono">ExponentEveryLevel.out</span>, 0 with sorryAx</li><li><span class="mono">intake/raw/plans_2026-11-20/level_join/FamilyJoin.lean</span>: 6 axiom lines in <span class="mono">FamilyJoin.out</span>, 0 with sorryAx</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean</span>: no recorded output file read here</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_skeleton/Core.lean</span>: no recorded output file read here</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_formalism/ChebyshevAverage.lean</span>: no recorded output file read here</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_formalism/FamilyW3.lean</span>: no recorded output file read here</li></ul>
+</section>
+<section id="doors-s">
+  <h2>Doors and equivalences</h2>
+  <p class="lede">Every theorem of these modules that Lean marks as a door to RH or an equivalence with it, with its hypotheses
+  and conclusion as Lean prints them.</p>
+  <div class="card"><div class="ctx"><a class="mono" href="index.html#/door/RH.FamilyDoor.riemannZeta_ne_zero_of_rh">RH.FamilyDoor.riemannZeta_ne_zero_of_rh</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(h : RiemannHypothesis)
+(hs : 1 / 2 &lt; s.re)
+(hs1 : s ≠ 1)
+⊢ riemannZeta s ≠ 0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.GzAuxiliary.riemannHypothesis_of_gzAux">RH.GzAuxiliary.riemannHypothesis_of_gzAux</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(h : ∀ (ε : ℝ), 0 &lt; ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → Nonempty (RH.GzAuxiliary.GzAux x (C * x ^ (1 / 2 + ε))))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.hconv_iff_rh">RH.HconvCore.hconv_iff_rh</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RH.HconvCore.DeficitLimit q ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.intertwining_hconv_rh">RH.HconvCore.intertwining_hconv_rh</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(N : ℕ → ℝ → (ℝ → ℝ) → ℝ)
+(hN : ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 0 ≤ N k y v)
+(hconv : ∀ (y : ℝ) (v : ℝ → ℝ),
+  1 &lt; y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun k =&gt; N k y v) Filter.atTop (nhds (RH.Thesis.weilForm y v)))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_hodgeIndex">RH.HodgeKernel.riemannHypothesis_of_hodgeIndex</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.HodgeIndex)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_relPositive">RH.HodgeKernel.riemannHypothesis_of_relPositive</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.RelPositive)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_stability">RH.HodgeKernel.riemannHypothesis_of_stability</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(h : RH.Thesis.StabilityHypothesis)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_deficit_approx">RH.LatchClose.riemannHypothesis_of_deficit_approx</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+(h : ∀ (y : ℝ) (v : ℝ → ℝ),
+  RH.LatchClose.Side q y v → ∀ (ε : ℝ), 0 &lt; ε → ∃ d, 0 ≤ d ∧ d ≤ RH.BrandtLatch.zetaDeficit q y v + ε)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_deficit_lower">RH.LatchClose.riemannHypothesis_of_deficit_lower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+(D : ℝ → (ℝ → ℝ) → ℝ)
+(hD : ∀ (y : ℝ) (v : ℝ → ℝ),
+  1 &lt; y →
+    RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → 0 ≤ D y v)
+(hle : ∀ (y : ℝ) (v : ℝ → ℝ),
+  1 &lt; y →
+    RH.Thesis.IsWindow y v →
+      RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) →
+        RH.Thesis.poleMoment v = 0 → D y v ≤ RH.BrandtLatch.zetaDeficit q y v)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_phi4_lower">RH.LatchClose.riemannHypothesis_of_phi4_lower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+(s : ℝ → (ℝ → ℝ) → ℕ → Finset ι)
+(w : ℝ → (ℝ → ℝ) → ℕ → ι → ℝ)
+(bl : ℝ → (ℝ → ℝ) → ℕ → ι → RH.LatchClose.BrandtLevel)
+(xw : ℝ → (ℝ → ℝ) → ℕ → ℝ)
+(Γ : ℝ → (ℝ → ℝ) → ℝ → ℝ)
+(hw : ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (N : ℕ), ∀ i ∈ s y v N, 0 ≤ w y v N i)
+(hp : ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (N : ℕ), ∀ i ∈ s y v N, 1 &lt; (bl y v N i).p)
+(hZ : ∀ (y : ℝ) (v : ℝ → ℝ),
+  RH.LatchClose.Side q y v →
+    ∀ (N : ℕ),
+      ∀ i ∈ s y v N,
+        (RH.LatchClose.Zmat (bl y v N i) (xw y v N) (Γ y v)).mulVec (bl y v N i).photonVec =
+          RH.LatchClose.eCoef (bl y v N i) (xw y v N) (Γ y v) • (bl y v N i).photonVec)
+(hlow : ∀ (y : ℝ) (v : ℝ → ℝ),
+  RH.LatchClose.Side q y v →
+    ∀ (ε : ℝ),
+      0 &lt; ε →
+        ∃ N,
+          RH.LatchClose.phi4LevelSum (s y v N) (w y v N) (bl y v N) (xw y v N) (Γ y v) ≤
+            RH.BrandtLatch.zetaDeficit q y v + ε)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_phi4_lower_single">RH.LatchClose.riemannHypothesis_of_phi4_lower_single</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+(s : ℝ → (ℝ → ℝ) → Finset ι)
+(w : ℝ → (ℝ → ℝ) → ι → ℝ)
+(bl : ℝ → (ℝ → ℝ) → ι → RH.LatchClose.BrandtLevel)
+(xw : ℝ → (ℝ → ℝ) → ℝ)
+(Γ : ℝ → (ℝ → ℝ) → ℝ → ℝ)
+(hw : ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ i ∈ s y v, 0 ≤ w y v i)
+(hp : ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ i ∈ s y v, 1 &lt; (bl y v i).p)
+(hZ : ∀ (y : ℝ) (v : ℝ → ℝ),
+  RH.LatchClose.Side q y v →
+    ∀ i ∈ s y v,
+      (RH.LatchClose.Zmat (bl y v i) (xw y v) (Γ y v)).mulVec (bl y v i).photonVec =
+        RH.LatchClose.eCoef (bl y v i) (xw y v) (Γ y v) • (bl y v i).photonVec)
+(hlow : ∀ (y : ℝ) (v : ℝ → ℝ),
+  RH.LatchClose.Side q y v →
+    RH.LatchClose.phi4LevelSum (s y v) (w y v) (bl y v) (xw y v) (Γ y v) ≤ RH.BrandtLatch.zetaDeficit q y v)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz">RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(σ : ℝ)
+(hσ : σ = 1 ∨ σ = -1)
+(hbound : ∀ (ε : ℝ),
+  0 &lt; ε →
+    ∃ C X0,
+      ∀ (x : ℝ),
+        X0 ≤ x →
+          σ *
+              (12 / 7 *
+                      (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x)
+                            RH.LevelJoin.HeckeTwo.dimSubMass +
+                          1 / 4 *
+                            RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x)
+                              RH.LevelJoin.HeckeTwo.chi4R +
+                        1 / 3 *
+                          RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x)
+                            RH.LevelJoin.HeckeTwo.chi3R) +
+                    RH.LevelJoin.HeckeTwo.powersRiesz x -
+                  x * Real.log x +
+                (1 + Real.eulerMascheroniConstant) * x) ≤
+            C * x ^ (1 / 2 + ε))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.StepanovWindows.riemannHypothesis_of_stepanov_windows">RH.StepanovWindows.riemannHypothesis_of_stepanov_windows</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(C : ℝ)
+(ε₁ : ℝ)
+(hC : 0 ≤ C)
+(hε₁ : 0 &lt; ε₁)
+(h : ∀ (ε : ℝ),
+  0 &lt; ε →
+    ε &lt; ε₁ →
+      ∃ x₀,
+        ∀ (x : ℝ),
+          x₀ ≤ x →
+            ∃ n nT nT2 m b k aE Err,
+              RH.StepanovWindows.SizeWindows C ε x n nT nT2 m b k aE Err ∧
+                ↑nT * ↑m * b * (↑nT2 / ↑n / 2) * (RH.GzDoor.Gz x - 4 * x ^ (1 / 2 + ε)) ≤ Err + 2 * ↑nT * ↑m * b / x)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ThermalChessboard.riemannHypothesis_of_rungs">RH.ThermalChessboard.riemannHypothesis_of_rungs</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ThermalChessboard.riemannHypothesis_of_splitCarry">RH.ThermalChessboard.riemannHypothesis_of_splitCarry</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ), RH.ThermalChessboard.SplitCarryAt (3 * 2 ^ k))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.UpperLandau.riemannHypothesis_of_Gz_upper">RH.UpperLandau.riemannHypothesis_of_Gz_upper</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hbound : ∀ (ε : ℝ), 0 &lt; ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x ≤ C * x ^ (1 / 2 + ε))
+⊢ RiemannHypothesis</pre></div></div>
+</section>
+<section id="exp"><h2>The exponent form</h2><p class="lede">An eigenvalue of T_p is a + b with ab = p; the rung x carries aˣ + bˣ, and the ladder doubles by t ↦ t² − 2.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/pw_double_norm">RH.ExponentLadder.pw_double_norm</a> <span class="badge b-intake">intake</span><pre class="cc">(a : F)
+(b : F)
+(r : F)
+(hr : r ^ 2 = a * b)
+(hr0 : r ≠ 0)
+(k : ℕ)
+⊢ RH.ExponentLadder.pw a b (2 * k) / r ^ (2 * k) = (RH.ExponentLadder.pw a b k / r ^ k) ^ 2 - 2</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hk_sub_pw_three">RH.ExponentLadder.hk_sub_pw_three</a> <span class="badge b-intake">intake</span><pre class="cc">(a : R)
+(b : R)
+⊢ RH.ExponentLadder.hk a b 3 - RH.ExponentLadder.pw a b 3 = a * b * (a + b)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/point_counts_167">RH.ExponentLadder.point_counts_167</a> <span class="badge b-intake">intake</span><pre class="cc">2 * (2 + 1) - RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 = 2 ∧
+  2 * (4 + 1) - (RH.LevelJoin.HeckeTwo.trBSq RH.FillM8.c167 - 4 * 15) = 20 ∧
+    2 * (8 + 1) - (RH.ExponentLadder.trCube RH.FillM8.c167 - 6 * RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167) = 8</pre></div><div class="ctx"><a class="mono" href="index.html#/search/deficit_eq">RH.ExponentDeficit.deficit_eq</a> <span class="badge b-intake">intake</span><pre class="cc">(a : R)
+(b : R)
+(x : ℕ)
+⊢ 4 * (a * b) ^ x - RH.ExponentLadder.pw a b x ^ 2 = 2 * (a * b) ^ x - RH.ExponentLadder.pw a b (2 * x)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/sum_deficit_eq_points">RH.ExponentDeficit.sum_deficit_eq_points</a> <span class="badge b-intake">intake</span><pre class="cc">(s : Finset ι)
+(a : ι → R)
+(b : ι → R)
+(P : R)
+(x : ℕ)
+(h : ∀ i ∈ s, a i * b i = P)
+(N : R)
+(hN : N = P ^ (2 * x) + 1 - ∑ i ∈ s, RH.ExponentLadder.pw (a i) (b i) (2 * x))
+⊢ ∑ i ∈ s, (4 * P ^ x - RH.ExponentLadder.pw (a i) (b i) x ^ 2) = N - (P ^ (2 * x) + 1 - 2 * ↑s.card * P ^ x)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/deficitTrace_eq_points">RH.ExponentDeficit.deficitTrace_eq_points</a> <span class="badge b-intake">intake</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
+⊢ RH.ExponentDeficit.deficitTrace c = RH.ExponentLevels.pointsF4 c - RH.ExponentDeficit.weilLowerF4 (↑n - 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/deficit_167">RH.ExponentDeficit.deficit_167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.ExponentDeficit.deficitTrace RH.FillM8.c167 = 71 ∧
+  RH.ExponentLevels.pointsF4 RH.FillM8.c167 = 20 ∧ RH.ExponentDeficit.weilLowerF4 (15 - 1) = -51</pre></div><div class="ctx"><a class="mono" href="index.html#/search/pointsF2_eq">RH.ExponentLevels.pointsF2_eq</a> <span class="badge b-intake">intake</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
+(q : ℕ)
+(h : 2 * RH.LevelJoin.HeckeTwo.trB c = RH.LevelJoin.HeckeTwo.traceTwoZ q)
+⊢ 2 * RH.ExponentLevels.pointsF2 c =
+  8 + RH.LevelJoin.HeckeTwo.chi8mZ q + 2 * RH.LevelJoin.HeckeTwo.chi7mZ q + RH.LevelJoin.HeckeTwo.chi4Z q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/pointsF4_eq">RH.ExponentLevels.pointsF4_eq</a> <span class="badge b-intake">intake</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
+(q : ℕ)
+(h : 12 * RH.LevelJoin.HeckeTwo.trBSq c = RH.LevelJoin.HeckeTwo.traceSqZ q n)
+⊢ 12 * RH.ExponentLevels.pointsF4 c =
+  120 + 24 * ↑n - (↑q - 1) - 9 * (1 - RH.LevelJoin.HeckeTwo.chi4Z q) - 24 * (1 - RH.LevelJoin.HeckeTwo.chi15mZ q) -
+      16 * (1 - RH.LevelJoin.HeckeTwo.chi3Z q) -
+    12 * (1 - RH.LevelJoin.HeckeTwo.chi7mZ q)</pre></div></div></section><section id="closed"><h2>The closed polynomial</h2><p class="lede">The diagonal of the modular polynomial at each rung, and its supersingular roots as the coins of the level.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/phi2_diag">RH.ClosedPolynomial.phi2_diag</a> <span class="badge b-intake">intake</span><pre class="cc">(x : R)
+⊢ RH.ClosedPolynomial.phi2 x x = -((x - 8000) * (x - 1728) * (x + 3375) ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/phi4_diag">RH.ClosedPolynomial.phi4_diag</a> <span class="badge b-intake">intake</span><pre class="cc">(x : R)
+⊢ RH.ClosedPolynomial.phi4 x x = 2 * RH.ClosedPolynomial.phi4diag x</pre></div><div class="ctx"><a class="mono" href="index.html#/search/phi4_of_phi2">RH.ClosedPolynomial.phi4_of_phi2</a> <span class="badge b-intake">intake</span><pre class="cc">(x : R)
+(y : R)
+(z : R)
+(h1 : RH.ClosedPolynomial.phi2 x z = 0)
+(h2 : RH.ClosedPolynomial.phi2 z y = 0)
+⊢ RH.ClosedPolynomial.phi4 x y * (x - y) ^ 3 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasse_1728">RH.ClosedPolynomial.hasse_1728</a> <span class="badge b-intake">intake</span><pre class="cc">(q : ℕ)
+(hq : 5 ≤ q)
+⊢ RH.ClosedPolynomial.hasse q (RH.ClosedPolynomial.f1728 q) = 0 ↔ RH.LevelJoin.HeckeTwo.chi4Z q = -1</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasse_8000">RH.ClosedPolynomial.hasse_8000</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span><pre class="cc">(q : ℕ)
+(hq : 5 ≤ q)
+⊢ RH.ClosedPolynomial.hasse q (RH.ClosedPolynomial.f8000 q) = 0 ↔ RH.LevelJoin.HeckeTwo.chi8mZ q = -1</pre></div><div class="ctx"><a class="mono" href="index.html#/search/ssRootsTwo_eq_coins">RH.ClosedPolynomial.ssRootsTwo_eq_coins</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span><pre class="cc">(q : ℕ)
+(hq : 5 ≤ q)
+(h7 : q ≠ 7)
+⊢ 2 * RH.ClosedPolynomial.ssRootsTwo q = RH.LevelJoin.HeckeTwo.traceTwoZ q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/traceSqZ_ssCount">RH.ClosedPolynomial.traceSqZ_ssCount</a> <span class="badge b-intake">intake</span><pre class="cc">(p : ℕ)
+(hp : Nat.Prime p)
+⊢ RH.LevelJoin.HeckeTwo.traceSqZ p (RH.FillM8.ssCount p) =
+  6 * RH.ClosedPolynomial.traceFourZ p + 36 * ↑(RH.FillM8.ssCount p)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/trace_eq_ssRoots_167">RH.ClosedPolynomial.trace_eq_ssRoots_167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 = RH.ClosedPolynomial.ssRootsTwo 167</pre></div><div class="ctx"><a class="mono" href="index.html#/search/traceEight_167">RH.ClosedPolynomial.traceEight_167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.ClosedPolynomial.trBCube RH.FillM8.c167 - 5 * RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 =
+  RH.ClosedPolynomial.traceEightZ 167</pre></div></div></section><section id="pencil"><h2>The levels&#x27; pencils</h2><p class="lede">The cusp trace of the pencil 8 − T₂² at each prime level as a count of coins, and its sum over the levels.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/pencilTrace_167">RH.LevelJoin.HeckeTwo.pencilTrace_167</a> <span class="badge b-intake">intake</span><pre class="cc">12 * RH.LevelJoin.HeckeTwo.pencilZ RH.FillM8.c167 = RH.LevelJoin.HeckeTwo.pencilRHSZ 167</pre></div><div class="ctx"><a class="mono" href="index.html#/search/pencilRHSZ_nonneg">RH.LevelPencil.pencilRHSZ_nonneg</a> <span class="badge b-intake">intake</span><pre class="cc">(q : ℕ)
+(hq : 2 ≤ q)
+⊢ 0 ≤ RH.LevelJoin.HeckeTwo.pencilRHSZ q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/levelSum_pencil_gz">RH.LevelPencil.levelSum_pencil_gz</a> <span class="badge b-intake">intake</span><pre class="cc">(x : ℝ)
+⊢ RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.pencilR =
+  (5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p =&gt; ↑p - 1) -
+            7 *
+              (RH.GzDoor.Gz x - RH.LevelJoin.HeckeTwo.powersRiesz x + x * Real.log x -
+                (1 + Real.eulerMascheroniConstant) * x) -
+          9 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi4R -
+        8 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi3R +
+      24 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.chi15R +
+    12 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi7m</pre></div><div class="ctx"><a class="mono" href="index.html#/search/gz_le_of_pencils">RH.LevelPencil.gz_le_of_pencils</a> <span class="badge b-intake">intake</span><pre class="cc">(x : ℝ)
+⊢ 7 * RH.GzDoor.Gz x ≤
+  (5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p =&gt; ↑p - 1) -
+                9 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi4R -
+              8 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi3R +
+            24 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.chi15R +
+          12 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi7m +
+        7 * RH.LevelJoin.HeckeTwo.powersRiesz x -
+      7 * (x * Real.log x) +
+    7 * ((1 + Real.eulerMascheroniConstant) * x)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/Gz_eq_levels">RH.LevelJoin.HeckeTwo.Gz_eq_levels</a> <span class="badge b-intake">intake</span><pre class="cc">(x : ℝ)
+⊢ RH.GzDoor.Gz x =
+  12 / 7 *
+          (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.dimSubMass +
+              1 / 4 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi4R +
+            1 / 3 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi3R) +
+        RH.LevelJoin.HeckeTwo.powersRiesz x -
+      x * Real.log x +
+    (1 + Real.eulerMascheroniConstant) * x</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz">RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(σ : ℝ)
+(hσ : σ = 1 ∨ σ = -1)
+(hbound : ∀ (ε : ℝ),
+  0 &lt; ε →
+    ∃ C X0,
+      ∀ (x : ℝ),
+        X0 ≤ x →
+          σ *
+              (12 / 7 *
+                      (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x)
+                            RH.LevelJoin.HeckeTwo.dimSubMass +
+                          1 / 4 *
+                            RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x)
+                              RH.LevelJoin.HeckeTwo.chi4R +
+                        1 / 3 *
+                          RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x)
+                            RH.LevelJoin.HeckeTwo.chi3R) +
+                    RH.LevelJoin.HeckeTwo.powersRiesz x -
+                  x * Real.log x +
+                (1 + Real.eulerMascheroniConstant) * x) ≤
+            C * x ^ (1 / 2 + ε))
+⊢ RiemannHypothesis</pre></div></div></section><section id="hconv"><h2>The convergence the deficit doors ask for</h2><p class="lede">What hconv is, where it holds, and which maps cannot supply it.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/hconv_iff_ramanujanAt">RH.HconvCore.hconv_iff_ramanujanAt</a> <span class="badge b-intake">intake</span><pre class="cc">(q : ℕ)
+⊢ RH.HconvCore.DeficitLimit q ↔ RH.BoundGivesHeat.RamanujanAt q</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.hconv_iff_rh">RH.HconvCore.hconv_iff_rh</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RH.HconvCore.DeficitLimit q ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hconv_iff_coin_pays">RH.HconvCore.hconv_iff_coin_pays</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RH.HconvCore.DeficitLimit q ↔ ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Paid T).encard</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hconv_two_of_lt_five">RH.HconvCore.hconv_two_of_lt_five</a> <span class="badge b-intake">intake</span><pre class="cc">∃ D,
+  (∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), y &lt; 5 → RH.LatchClose.Side 2 y v → 0 ≤ D k y v) ∧
+    ∀ (y : ℝ) (v : ℝ → ℝ),
+      y &lt; 5 →
+        RH.LatchClose.Side 2 y v →
+          Filter.Tendsto (fun k =&gt; D k y v) Filter.atTop (nhds (RH.BrandtLatch.zetaDeficit 2 y v))</pre></div><div class="ctx"><a class="mono" href="index.html#/search/pointValue_not_hconv">RH.HconvCore.pointValue_not_hconv</a> <span class="badge b-intake">intake</span><pre class="cc">(D : ℕ → ℝ → (ℝ → ℝ) → ℝ)
+(hfac : ∀ (k : ℕ) (y : ℝ) (v v&#x27; : ℝ → ℝ), (∀ (m : ℕ), 2 ≤ m → v (Real.log ↑m) = v&#x27; (Real.log ↑m)) → D k y v = D k y v&#x27;)
+(h0 : ∀ (k : ℕ) (y : ℝ), (D k y fun x =&gt; 0) = 0)
+(hy4 : 4 &lt; y)
+(hy5 : y &lt; 5)
+(h : RH.LatchClose.Side 2 y v)
+(hconv : Filter.Tendsto (fun k =&gt; D k y v) Filter.atTop (nhds (RH.BrandtLatch.zetaDeficit 2 y v)))
+⊢ ∫ (w : ℝ), v w ^ 2 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.intertwining_hconv_rh">RH.HconvCore.intertwining_hconv_rh</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(N : ℕ → ℝ → (ℝ → ℝ) → ℝ)
+(hN : ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 0 ≤ N k y v)
+(hconv : ∀ (y : ℝ) (v : ℝ → ℝ),
+  1 &lt; y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun k =&gt; N k y v) Filter.atTop (nhds (RH.Thesis.weilForm y v)))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/zetaDeficit_two_ge">RH.LatchClose.FirstRung.zetaDeficit_two_ge</a> <span class="badge b-intake">intake</span><pre class="cc">(hy4 : 4 &lt; y)
+(hy5 : y &lt; 5)
+(h : RH.LatchClose.Side 2 y v)
+⊢ 1 / 2 * ∫ (w : ℝ), v w ^ 2 ≤ RH.BrandtLatch.zetaDeficit 2 y v</pre></div><div class="ctx"><a class="mono" href="index.html#/search/ramanujanAt_two_of_lt_five">RH.LatchClose.FirstRung.ramanujanAt_two_of_lt_five</a> <span class="badge b-intake">intake</span><pre class="cc">(y : ℝ)
+(_ : 1 &lt; y)
+(_ : y &lt; 5)
+(v : ℝ → ℝ)
+(_ : RH.Thesis.IsWindow y v)
+(_ : RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW 2 v))
+(_ : RH.Thesis.poleMoment v = 0)
+⊢ RH.Thesis.weilForm y (RH.NaturalHodge.heckeW 2 v) ≤ 4 * ↑2 * RH.Thesis.weilForm y v</pre></div></div></section><section id="hodge"><h2>The kernel of ξ removed</h2><p class="lede">The Weil form as the pole-free form with the kernel of ξ taken out, and its two open inputs.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/H0_kernel_self">RH.HodgeKernel.H0_kernel_self</a> <span class="badge b-intake">intake</span><pre class="cc">RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel RH.Connections.NullWindow.xiKernel = -(1 / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/weilForm_eq_H0">RH.HodgeKernel.weilForm_eq_H0</a> <span class="badge b-intake">intake</span><pre class="cc">(hx : 1 &lt; x)
+(hg : RH.Thesis.IsWindow x g)
+⊢ RH.Thesis.weilForm x g = RH.HodgeKernel.H0 g g + 2 * RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel g ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hodgeIndex_iff_stability">RH.HodgeKernel.hodgeIndex_iff_stability</a> <span class="badge b-intake">intake</span><pre class="cc">RH.HodgeKernel.HodgeIndex ↔ RH.Thesis.StabilityHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_hodgeIndex">RH.HodgeKernel.riemannHypothesis_of_hodgeIndex</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.HodgeIndex)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_relPositive">RH.HodgeKernel.riemannHypothesis_of_relPositive</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.RelPositive)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/gram_mulVec_eq_poleVec_iff">RH.HodgeKernel.gram_mulVec_eq_poleVec_iff</a> <span class="badge b-intake">intake</span><pre class="cc">(hy : 1 &lt; y)
+(hyx : y ≤ x)
+(hφ : ∀ (i : ι), RH.Thesis.IsWindow y (φ i))
+(x₀ : ι → ℝ)
+⊢ (RH.ConnectWeil.gram x φ).mulVec x₀ = RH.ConnectWeil.poleVec φ ↔
+  ∀ (i : ι), ∑ j, x₀ j * RH.HodgeKernel.H0 (φ i) (φ j) + RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel (φ i) = 0</pre></div></div></section><section id="rungs"><h2>Rungs, chessboard, heat</h2><p class="lede">The chessboard estimate and the rung doubling on our objects, and what thermal positivity does not give.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/chessboard">RH.ChessboardRungs.chessboard</a> <span class="badge b-intake">intake</span><pre class="cc">(walls : List (RH.ChessboardRungs.Wall W))
+(z : (W → Bool) → ℝ)
+(hz : ∀ (B : W → Bool), 0 ≤ z B)
+(hc : 0 &lt; c)
+(hS : ∀ h ∈ walls, ∀ (B : W → Bool), z B ^ 2 ≤ z (B ∘ h.foldP) * z (B ∘ h.foldM))
+(e : W)
+(hreach : ∀ (w : W), RH.ChessboardRungs.comp walls w = e)
+(h0 : (z fun x =&gt; false) ≤ 1)
+(h1 : (z fun x =&gt; true) ≤ c)
+(B : W → Bool)
+⊢ z B ^ Fintype.card W ≤ c ^ RH.ChessboardRungs.count B</pre></div><div class="ctx"><a class="mono" href="index.html#/search/onRung_iterate">RH.ChessboardRungs.onRung_iterate</a> <span class="badge b-intake">intake</span><pre class="cc">(hx : 0 &lt; x)
+(h : RH.ChessboardRungs.OnRung β x m)
+(j : ℕ)
+⊢ RH.ChessboardRungs.OnRung β (x ^ 2 ^ j) (2 ^ j * m)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/thermal_not_reflectionPositive">RH.ThermalChessboard.thermal_not_reflectionPositive</a> <span class="badge b-intake">intake</span><pre class="cc">(hh : 0 &lt; h)
+(hab : a ≠ b)
+⊢ ∃ c₀ c₁,
+  RH.Counting.A.thermal h (2 * a) * c₀ ^ 2 + 2 * RH.Counting.A.thermal h (a + b) * c₀ * c₁ +
+      RH.Counting.A.thermal h (2 * b) * c₁ ^ 2 &lt;
+    0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ThermalChessboard.riemannHypothesis_of_rungs">RH.ThermalChessboard.riemannHypothesis_of_rungs</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/weilForm_double">RH.ThermalChessboard.weilForm_double</a> <span class="badge b-intake">intake</span><pre class="cc">(x : ℝ)
+(g : ℝ → ℝ)
+⊢ RH.Thesis.weilForm (2 * x) g = RH.Thesis.weilForm x g - 2 * (RH.Thesis.primeComb (2 * x) g - RH.Thesis.primeComb x g)</pre></div></div></section>
+
+<footer>Generated by <span class="mono">scripts/newview.py</span>. Every row, count, arrow and badge: <span class="mono">dag/intake_graph.jsonl</span> (Lean's output for the compiled intake modules) and <span class="mono">dag/routes.jsonl</span>; the scope badge is a reading of the statement's text (<span class="mono">scripts/viewer.py</span>, <span class="mono">scope_of</span>). No number on this page comes from a computation.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+</script>
+</body>
+</html>
