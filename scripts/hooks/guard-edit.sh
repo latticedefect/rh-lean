@@ -1,5 +1,7 @@
 #!/bin/sh
-# PreToolUse hook (Edit/Write/MultiEdit): block edits to frozen paths and writes outside the repository.
+# PreToolUse hook (Edit/Write/MultiEdit): block writes outside the repository and edits to committed statements.
+# The frozen-path block (pin, FLT tooling, lock, verification, CODEOWNERS; "bump/ or replan/ branch") is removed
+# (Tom 2026-11-21: "remove the frozen bullshit").
 # Exit 2 = block, message on stderr.
 # One permitted edit to a committed statement (ARCHITECTURE principle 2, Gate B): its closing line, `by sorry` ->
 # `by p2m_exact_reverting @P2MW.S_<id>.solution`, and the two imports that line needs (`P2M.Util`, `Solutions.S_<id>`),
@@ -22,8 +24,6 @@ case "$ABS" in
   *) echo "BLOCKED: write outside the repository ($ABS). Lean and notes are written only inside rh-lean." >&2; exit 2 ;;
 esac
 case "$REL" in
-  lean-toolchain|lakefile.lean|lake-manifest.json|P2M/Util.lean|statements.lock|verification/*|.github/CODEOWNERS)
-    echo "BLOCKED: $REL is frozen (pin, FLT tooling, lock, verification, CODEOWNERS). Change it only on a bump/ or replan/ branch with Tom's explicit yes." >&2; exit 2 ;;
   Theorems/*.lean|Definitions/*.lean)
     if git -C "$ROOT" ls-files --error-unmatch "$REL" >/dev/null 2>&1; then
       if printf '%s' "$INPUT" | REL="$REL" /usr/bin/python3 -c '

@@ -5,8 +5,11 @@ these folders are the contract. Scripts and patches are from anthropics/fermats-
 `LICENSE.flt-tools`), with only the theorem names changed. Linux only (bash, git, python3, GNU coreutils; nanoda also
 needs `patch`, `cargo`). Not runnable on this Mac as written.
 
-- `comparator/`: `Challenge.lean` states `RiemannHypothesis` with Mathlib only (`sorry` by design);
-  `Solution.lean` proves the same statement from the tree. `run.sh` fetches leanprover/comparator and lean4export at
+- `comparator/`: `Challenge.lean` states, with Mathlib only (`sorry` by design), `RiemannHypothesis` and GRH for
+  Dirichlet `L`-functions as the alpo.ge tree states it (`GRH_for_comparator`: `L(χ, s) ≠ 0` on `Re s > ½`;
+  `GRH_zeros_for_comparator`, `GRH_primitive_zeros_for_comparator`: zeros in `0 < Re s < 1` on the line, all and
+  primitive characters); `config.json` names all four. `Solution.lean` proves `RH_for_comparator` from the tree's
+  root; the tree has no GRH root, so the three GRH names have no solution side yet. `run.sh` fetches leanprover/comparator and lean4export at
   the toolchain's tag, replays the whole proof, Mathlib included, through the Lean kernel, and checks the statement and
   every constant it mentions are identical to the challenge. Verdict: last line of `.verify-work/wrapper/comparator.log`.
 - `nanoda/`: an independent kernel in Rust re-checks the exported environment. `patches/` are FLT's four performance

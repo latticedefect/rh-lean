@@ -11,11 +11,11 @@ What is trusted, what checks what, and what no tool can check.
 ## Checked mechanically
 | Claim | Check |
 |---|---|
-| the root is Mathlib's `RiemannHypothesis` | `FinalCheck.lean`: `#guard_msgs` on `#print axioms`; comparator `Challenge.lean` states it with Mathlib only |
+| the root is Mathlib's `RiemannHypothesis` | `FinalCheck.lean`: `#guard_msgs` on `#print axioms`; comparator `Challenge.lean` states it with Mathlib only, with GRH for Dirichlet `L` (alpo.ge's three statements, no tree root yet) |
 | a solution proves exactly its statement | `p2m_exact_reverting` closes the statement from the solution (binder for binder); `#p2m_type_eq` in CI |
 | no `sorry`, `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`, `debug.skipKernelTC` | `scripts/forbidden-scan.sh` after every `.lean` write and in CI; `#print axioms` on the root |
 | statements and definitions unchanged since confirmed | `statements.lock` + `scripts/lock-check.sh` after every shell command and in CI |
-| one node per change, no edits to frozen paths, no pushes to main, no machine changes by the agent | `.claude/settings.json` hooks; CODEOWNERS |
+| no writes outside the repository, committed statements changed only at their closing line, no pushes to main, no machine changes by the agent | `.claude/settings.json` hooks; CODEOWNERS |
 | what each node depends on | the import list of its solution; LeanArchitect's inferred `\uses`; the Stage 1 declaration graph |
 | the status of every node | `FinalCheck`'s `sorryAx` list, blueprint `\leanok`, declaration graph; never a stored field |
 | a computed fact | `Certificates/` by `decide`/`rfl`, with its receipt folder named in the header |
