@@ -75,3 +75,43 @@ content is in classes up to an equivalence under which powers acquire sections.
 What the record has near (i): Connes–Consani's Riemann–Roch for `ℤ` at the level of the curve
 (`plans_2026-11-14/s_count/`: `dim H⁰ − dim H¹ = ⌈deg₂ D⌉′ + 1`); OpenAI's surface cohomology and the outside tree's Hodge
 cohomology of §1, both for complex varieties.
+
+## 4. The stack, the Weil conjectures in Lean, and which upper bound they give (2026-11-21)
+
+Tom: "and the elipitcal curves curves is that our upper bound issue", "can't we use the e8 MCP and the data now and the map
+of the plaqueet actions and the stack to prove the upper bound here".
+
+What these are, as found:
+- **The stack**: `intake/raw/axiommath_stacks/` (`StacksCore`, `StacksFrontier`; 1,888 Lean files), the Stacks Project in
+  Lean, with étale cohomology and `ℓ`-adic sheaves. On it, `intake/raw/axiommath_weil/` (980 Lean files, Lean
+  `v4.34.0-rc2`; ours is `v4.33.1`): a formalization of the Weil conjectures after Freitag–Kiehl, with the Riemann
+  hypothesis (Deligne): `Weil.satisfiesWeilEstimate`, `Weil.exists_zetaSeries_mul_prod_even_eq_prod_odd` (for a smooth
+  proper geometrically irreducible `X` of dimension `d` over a finite field of `q` elements, integer polynomials `P_j`
+  whose inverse roots have absolute value `q^{j/2}`), `weil_conjectures`; its README says every proof is on
+  `[propext, Classical.choice, Quot.sound]`, with Deligne's theorem from the Stacks Project's `LAdicSheaf.weightBound`.
+  Read: the README only; nothing built here. `dag/STATE.md` does not mention either folder: nothing in the record uses them.
+- **The E8 MCP and the data**: the data connection in this session is LMFDB (the pulls in
+  `plans_2026-11-18/brandt_primes/lmfdb/` and `plans_2026-11-20/chessboard_rungs/scratch/lmfdb_rungs.*`); no MCP named E8
+  is configured in this repository (`.mcp.json` has `lean-lsp` only).
+- **The map of the plaquette actions**: ym_gap's cube action on the links and plaquettes of a time slice
+  (`YMGap/CubeAction.lean`, `CubeInvariance.lean`, `CubePlaquettes.lean`), read by their headers only.
+
+The coins are the elliptic curves over `𝔽₂`: five curves, traces `0, ±1, ±2`, discriminants `−8, −7, −4`; a prime `q` is
+heads for a curve when the curve has a rational `q`-isogeny; so
+`#X₀(q)(𝔽₂) = 4 + ½χ₋₈(q) + χ₋₇(q) + ½χ₋₄(q)` (from `RH.LevelJoin.HeckeTwo.traceTwo_q` and Eichler–Shimura,
+`#X₀(q)(𝔽₂) = 3 − tr a₂`; it gives 5 at `q = 11` and 4 at `q = 23`, the counts in `brandt_primes/NOTES.md`).
+
+Which upper bound each direction is:
+- **One level, growing field** (`X₀(q)` over `𝔽₂, 𝔽₄, 𝔽₈, …`, the rungs): Weil's bound, `|#X₀(q)(𝔽_{2^k}) − 2^k − 1| ≤
+  2g·2^{k/2}`. This is the Ramanujan bound of the Brandt module at level `q`. In the record it is certified at 58 levels and
+  open in general (`brandt_ramanujan`, `plans_2026-11-16/brandt_ramanujan/`: reduced to 18 statements of the FLT tree, one
+  of them the Weil polynomial of `X₀(q)` mod `ℓ`). The formalization above proves Weil's bound for every smooth proper
+  curve over a finite field, so it is a second source for that input. Not done: matching its statement (Frobenius on étale
+  cohomology) to the FLT statement's shape (a monic polynomial killing Frobenius on torsion of the Jacobian), and the
+  toolchain difference.
+- **One coin, all levels** (the closing node: a coin's tails or heads summed over primes `q ≤ x` to within
+  `x^{1/2+ε}`): at one level the count is between 2 and 6, so the bound above says nothing; the statement is the cancellation
+  across the levels. Weil's theorem counts the points of one variety over the extensions of one finite field; the levels
+  are different primes of `ℤ`, and no variety over a finite field in the record has that sum as a point count. The same
+  sum over the irreducible polynomials of `𝔽_p[t]` in place of the primes of `ℤ` is a point count, and there the bound is
+  what the formalization proves.
