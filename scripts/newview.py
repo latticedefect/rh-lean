@@ -30,7 +30,7 @@ IWASAWA = ('intake', 'raw', 'plans_2026-11-21', 'iwasawa_node')
 TOWER_NAMES = ['RH.TowerDoors.familyPencil_nonneg', 'RH.TowerDoors.riemannHypothesis_of_tower',
                'RH.TowerDoors.tower_input_iff_rh', 'RH.TowerDoors.IcosianIwasawa.totalMass_eq',
                'RH.TowerDoors.riemannHypothesis_of_icosian_tower']
-GEO_NAMES = ['RH.KerrModeMap.hecke_eq_cos', 'RH.ExponentLadder.pw_double_norm', 'RH.ExponentDeficit.deficit_eq',
+GEO_NAMES = ['RH.PrimeDimensions.log_primes_independent', 'RH.PrimeDimensions.line_never_closes', 'RH.KerrModeMap.hecke_eq_cos', 'RH.ExponentLadder.pw_double_norm', 'RH.ExponentDeficit.deficit_eq',
              'RH.HconvCore.hconv_iff_coin_pays']
 
 # the statements shown in full, by what they are about; each is looked up in Lean's output (a missing one is said so)
@@ -67,14 +67,16 @@ OFF_MAP = [('intake/raw/plans_2026-11-21/closed_polynomial/ExponentEveryLevel.le
 
 
 GEO_SCRIPT = r'''
-const T = D.T, PI = Math.PI, LG = [Math.log(2), Math.log(3), Math.log(5)];
+const T = D.T, PI = Math.PI;
+let SEL = [0, 1, 2], LG = SEL.map(i => Math.log(T.primes[i]));
+const PN = k => T.primes[SEL[k]];
 const fold = a => Math.acos(Math.max(-1, Math.min(1, Math.cos(a))));
 const QS = T.levels.map(l => l.q), QMIN = Math.min(...QS), QMAX = Math.max(...QS);
 const hue = q => 215 - 190 * (Math.log(q) - Math.log(QMIN)) / (Math.log(QMAX) - Math.log(QMIN));
 const ST = {x: 1, lev: 'all', zeros: true, H: 60, rot: {tor: [0.7, 0.55], cell: [0.75, 0.45]}};
 const ZS = () => T.zeros.filter(z => z <= ST.H), ZC = () => cssv('--equiv');
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-function forms(){ const out = []; for (const l of T.levels) if (ST.lev === 'all' || +ST.lev === l.q) for (const f of l.forms) out.push({q: l.q, th: [f[0], f[1], f[2]]}); return out; }
+function forms(){ const out = []; for (const l of T.levels) if (ST.lev === 'all' || +ST.lev === l.q) for (const f of l.forms){ const th = SEL.map(i => f[i]); if (th.some(v => v === null)) continue; out.push({q: l.q, th}); } return out; }
 function canvas(id, ratio){ const cv = $(id), W = Math.max(260, cv.parentElement.clientWidth - 28), H = Math.round(W * ratio), dpr = devicePixelRatio || 1;
   cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, W, H]; }
 function dot(g, x, y, r, col){ g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 2 * PI); g.fill(); }
@@ -84,13 +86,13 @@ function drawSquare(){ const [g, W, H] = canvas('sq', 1), m = 46, S = Math.min(W
   g.fillStyle = cssv('--muted'); g.font = '12px system-ui'; g.textAlign = 'center';
   [[0, '0'], [PI / 2, 'π/2'], [PI, 'π']].forEach(([v, t]) => { g.fillText(t, X(v), m + S + 16); g.textAlign = 'right'; g.fillText(t, m - 6, Y(v) + 4); g.textAlign = 'center';
     g.strokeStyle = cssv('--grid'); g.beginPath(); g.moveTo(X(v), m); g.lineTo(X(v), m + S); g.moveTo(m, Y(v)); g.lineTo(m + S, Y(v)); g.stroke(); });
-  g.fillText('θ at 2', m + S / 2, m + S + 30); g.save(); g.translate(10, m + S / 2); g.rotate(-PI / 2); g.fillText('θ at 3', 0, 0); g.restore();
+  g.fillText(`θ at ${PN(0)}`, m + S / 2, m + S + 30); g.save(); g.translate(10, m + S / 2); g.rotate(-PI / 2); g.fillText(`θ at ${PN(1)}`, 0, 0); g.restore();
   const F = forms();
   for (const f of F) dot(g, X(fold(ST.x * f.th[0])), Y(fold(ST.x * f.th[1])), 2.4, `hsla(${hue(f.q)},70%,48%,0.75)`);
   if (ST.zeros){ const Tm = ST.H * ST.x, zc = ZC(); g.strokeStyle = zc; g.globalAlpha = 0.45; g.lineWidth = 1; g.beginPath();
     for (let t = 0, k = 0; t <= Tm; t += 0.005, k++){ const px = X(fold(t * LG[0])), py = Y(fold(t * LG[1])); k ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); g.globalAlpha = 1;
     for (const z of ZS()){ dot(g, X(fold(ST.x * z * LG[0])), Y(fold(ST.x * z * LG[1])), 4, cssv('--panel')); dot(g, X(fold(ST.x * z * LG[0])), Y(fold(ST.x * z * LG[1])), 3, zc); } }
-  $('sq-stats').textContent = `${F.length} cusp forms${ST.lev === 'all' ? ' of the 58 certified levels' : ' of level ' + ST.lev}` + (ST.zeros ? `; ${ZS().length} zeros of ζ with 0 < γ ≤ ${ST.H}, on the line drawn up to height ${ST.H * ST.x}` : '') + `; rung x = ${ST.x}`; }
+  $('sq-stats').textContent = `primes ${PN(0)}, ${PN(1)} (cell: ${PN(0)}, ${PN(1)}, ${PN(2)}); ${F.length} cusp forms${ST.lev === 'all' ? ' of the 58 certified levels' : ' of level ' + ST.lev}` + (ST.zeros ? `; ${ZS().length} zeros of ζ with 0 < γ ≤ ${ST.H}, on the line drawn up to height ${ST.H * ST.x}` : '') + `; rung x = ${ST.x}`; }
 // 3D: orthographic view, rotation by dragging
 function proj(p, rot){ const [a, b] = rot, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
   const x1 = ca * p[0] - sa * p[1], y1 = sa * p[0] + ca * p[1]; return [x1, cb * p[2] - sb * y1, sb * p[2] + cb * y1]; }
@@ -119,7 +121,7 @@ function drawCell(){ const [g, W, H] = canvas('cell', 0.78), sc = Math.min(W, H)
   for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++){ const d = V[i].filter((v, k) => v !== V[j][k]).length; if (d !== 1) continue;
     const a = P(V[i]), b = P(V[j]); g.beginPath(); g.moveTo(sx(a), sy(a)); g.lineTo(sx(b), sy(b)); g.stroke(); }
   g.fillStyle = cssv('--ink'); g.font = '12px system-ui';
-  [[[PI * 1.08, 0, 0], 'θ at 2'], [[0, PI * 1.08, 0], 'θ at 3'], [[0, 0, PI * 1.08], 'θ at 5']].forEach(([c, t]) => { const q = P(c); g.fillText(t, sx(q) - 14, sy(q)); });
+  [[[PI * 1.08, 0, 0], `θ at ${PN(0)}`], [[0, PI * 1.08, 0], `θ at ${PN(1)}`], [[0, 0, PI * 1.08], `θ at ${PN(2)}`]].forEach(([c, t]) => { const q = P(c); g.fillText(t, sx(q) - 14, sy(q)); });
   const pts = [];
   for (const f of forms()) pts.push([P([fold(ST.x * f.th[0]), fold(ST.x * f.th[1]), fold(ST.x * f.th[2])]), `hsla(${hue(f.q)},70%,48%,`, 2.3]);
   if (ST.zeros){ const Tm = ST.H * ST.x, zc = ZC(); g.strokeStyle = zc; g.globalAlpha = 0.4; g.beginPath();
@@ -157,6 +159,8 @@ function drawAll(){ drawSquare(); drawTorus(); drawCell(); drawLadder(); }
   $('grung').addEventListener('input', e => { ST.x = +e.target.value; $('grung-v').textContent = ST.x; drawAll(); });
   $('gH').addEventListener('input', e => { ST.H = +e.target.value; $('gH-v').textContent = ST.H; drawAll(); });
   $('gzeros').addEventListener('click', e => { ST.zeros = !ST.zeros; e.target.classList.toggle('on', ST.zeros); drawAll(); });
+  for (let k = 0; k < 3; k++){ const sp = $('gp' + k); T.primes.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p; if (i === SEL[k]) o.selected = true; sp.appendChild(o); });
+    sp.addEventListener('change', () => { const v = +sp.value; if (SEL.some((x, j) => j !== k && x === v)){ sp.value = SEL[k]; return; } SEL[k] = v; LG = SEL.map(i => Math.log(T.primes[i])); drawAll(); }); }
   drag('tor', 'tor', drawTorus); drag('cell', 'cell', drawCell); addEventListener('resize', drawAll); drawAll(); }
 '''
 
@@ -332,17 +336,23 @@ def main():
     <div class="ctl" style="flex:0 0 auto;min-width:0"><label for="glev">levels</label><select id="glev" class="btn"><option value="all">all 58 certified levels</option></select></div>
     <div class="ctl"><label>ζ's zeros up to height <b id="gH-v">60</b></label><input id="gH" type="range" min="15" max="300" step="5" value="60"></div>
     <button class="btn on" id="gzeros">ζ's zeros</button>
+    <div class="ctl" style="flex:0 0 auto;min-width:0"><label>the primes (one dimension each)</label><span><select id="gp0" class="btn"></select>
+      <select id="gp1" class="btn"></select> <select id="gp2" class="btn"></select></span></div>
   </div>
+  <p class="note">More primes, more dimensions: the angles at 2, 3, 5, 7, 11, 13 are computed for every form; the torus uses the first two
+    primes chosen, the cell all three. The directions are independent: Σ c<sub>p</sub> log p = 0 with integers forces every c<sub>p</sub> = 0
+    (<span class="mono">RH.PrimeDimensions.log_primes_independent</span>), so each prime adds a dimension, and ζ's line t ↦ (t log p)<sub>p</sub>
+    returns to the origin of no torus of two primes (<span class="mono">line_never_closes</span>).</p>
   <div class="grid2">
-    <div class="chart"><h4>The cell of the angles at 2 and 3</h4><div class="cap">each dot a cusp form (colour: its level, blue 11 to
+    <div class="chart"><h4>The cell of the angles at two primes (2 and 3 at first)</h4><div class="cap">each dot a cusp form (colour: its level, blue 11 to
       orange 293); purple: ζ's zeros at (γ log 2, γ log 3) on their line, each angle folded into [0, π] (θ and −θ give one eigenvalue), so ζ's line
       becomes a billiard path</div><canvas id="sq"></canvas><p class="note" id="sq-stats"></p></div>
-    <div class="chart"><h4>The torus of the angles at 2 and 3 (drag to turn)</h4><div class="cap">the full angle at 2 around, at 3
+    <div class="chart"><h4>The torus of the angles at two primes (drag to turn)</h4><div class="cap">the full angle at 2 around, at 3
       through; a form is the four points (±θ₂, ±θ₃), a zero the two points ±(γ log 2, γ log 3); ζ's line winds round the torus without
       closing, since log 3 / log 2 is irrational</div><canvas id="tor"></canvas></div>
   </div>
   <div class="grid2">
-    <div class="chart"><h4>The Kerr cell: the angles at 2, 3, 5 (drag to turn)</h4><div class="cap">the cube [0, π]³ of the angles
+    <div class="chart"><h4>The cell of three primes; at 2, 3, 5 the Kerr cell (drag to turn)</h4><div class="cap">the cube [0, π]³ of the angles
       at the three primes of the Kerr page's cell {{2, 3, 5}}; the same forms and the same zeros, ζ's line folded into the cube</div>
       <canvas id="cell"></canvas></div>
     <div class="chart"><h4>What is checked, and what is drawn</h4>
@@ -350,8 +360,8 @@ def main():
         <li>The angles at 2 are those of the Lean certificates <span class="mono">c11 … c293</span>: Sage's B(2) has the same
           spectrum at all {chk['levels']} levels (largest difference {chk['max |spectrum(Sage B2) - spectrum(Lean certificate)|']:.1e}).</li>
         <li>The angles at 3 and 5 are computed (Sage's Brandt matrices, diagonalised with B(2); residual
-          {chk['max |B_l v - lambda v| after joint diagonalisation']:.1e}); they are not in Lean. Every one is real: the largest
-          |λ<sub>ℓ</sub>|/2√ℓ over the {chk['forms']} forms is {chk['max over forms of |lambda_l| / 2 sqrt l, l = 2, 3, 5']:.4f}, as FLT's
+          {chk['max |B_l v - lambda v| after joint diagonalisation']:.1e}); they are not in Lean, nor are those at 7, 11, 13 (omitted at the level equal to the prime). Every one is real: the largest
+          |λ<sub>ℓ</sub>|/2√ℓ over the {chk['forms']} forms is {chk['max over forms of |lambda_l| / 2 sqrt l']:.4f}, as FLT's
           bound at every level (<span class="mono">RH.FLTRamanujan.Levels.ramanujan_every_level</span>) says.</li>
         <li>Spot checks against the elliptic curves of those conductors: level 11 gives (a₂, a₃, a₅) = (−2, −1, 1), level 37 gives
           (−2, −3, −2) and (0, 1, 0).</li>

@@ -65,6 +65,8 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
+      (one dimension per prime: intake RH.PrimeDimensions.log_primes_independent, the logs of distinct primes independent over ℤ,
+      and line_never_closes, ζ's line t ↦ (t log p)_p returns to the origin of no torus of two primes; no sorry)
       (beside it, intake RH.IcosianTower, from ym_gap 266746aa1: the cyclotomic ℤ₅-tower over ℚ(√5), 2 inert up the tower,
       Ramanujan at every layer from the levels' bound, tower_of_level_bound; IwasawaZero ⇒ μ = λ = ν = 0; per level)
     ← RH.TowerDilation.riemannHypothesis_of_tower_pairsWithin (intake, standard axioms): the icosian tower joined to the
