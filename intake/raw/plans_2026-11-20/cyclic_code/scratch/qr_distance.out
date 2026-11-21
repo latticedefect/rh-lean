@@ -1,0 +1,8 @@
+p  p%8  dim  d  d_ext  sqrt(p)  d/sqrt(p)  d^2>=p  d^2-d+1>=p  lo(0.1) hi(0.1) inwin(0.1)  lo(0.25) hi(0.25) inwin(0.25)  |G|^2  G^2=chi(-1)p  maxPV  sqrt(p)log p  t_s
+7 7 4 3 4 2.646 1.134 True True 2.18 2.92 False 1.63 3.37 True 7.0000 True 2 5.15 0.5
+17 1 9 5 6 4.123 1.213 True - 3.11 4.75 False 2.03 5.88 True 17.0000 True 2 11.68 0.0
+23 7 12 7 8 4.796 1.460 True True 3.51 5.61 False 2.19 7.10 True 23.0000 True 5 15.04 0.0
+31 7 16 7 8 5.568 1.257 True True 3.95 6.61 False 2.36 8.55 True 31.0000 True 6 19.12 0.0
+41 1 21 9 10 6.403 1.406 True - 4.42 7.71 False 2.53 10.19 True 41.0000 True 4 23.78 0.0
+47 7 24 11 12 6.856 1.605 True True 4.66 8.31 False 2.62 11.09 True 47.0000 True 8 26.40 0.3
+timeout 590 sage qr_distance.sage 200  0.12s user 0.01s system 0% cpu 9:50.01 total
