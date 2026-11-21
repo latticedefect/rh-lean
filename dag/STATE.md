@@ -60,8 +60,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
       pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
-      (DRH_for_comparator) everyCharacter_of_deepRH gives the GRH root's statement, OPEN (the deep forms; two named steps of
-      Conrad's argument, primeSeriesRight_of_deepRHChar and lFunction_ne_zero_of_primeSeriesRight)
+      (DRH_for_comparator) everyCharacter_of_deepRH gives the GRH root's statement, OPEN (the deep forms, and one node,
+      exists_ne_zero_limit: the products' limit is nonzero at some point of the line, which DRH_for_comparator allows to be 0;
+      Conrad's step from such a point, primeSeriesRight_of_ne_zero_limit, and lFunction_ne_zero_of_primeSeriesRight are proved)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)

@@ -1,6 +1,8 @@
-.lake/drh_scratch/DRHDoorsAxioms.lean:65:8: warning: declaration uses `sorry`
-.lake/drh_scratch/DRHDoorsAxioms.lean:71:8: warning: declaration uses `sorry`
+.lake/drh_scratch/DRHDoorsAxioms.lean:137:8: warning: declaration uses `sorry`
 'RH.DRHDoors.riemannHypothesis_of_deepRHZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DRHDoors.primeSeriesRight_of_ne_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DRHDoors.primeSeriesRight_of_deepRHChar' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.DRHDoors.lFunction_ne_zero_of_primeSeriesRight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DRHDoors.one_sub_prime_cpow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DRHDoors.trivChar_ne_zero_of_deepRHZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DRHDoors.everyCharacter_of_deepRH' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
