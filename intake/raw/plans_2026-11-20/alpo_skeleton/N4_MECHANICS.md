@@ -101,7 +101,8 @@ Nothing in the record builds such a `Z`; the closest objects are the factorial (
   such that a number `Z` built from it is divisible by `p^{≈ m·weight}` for every prime `p ≤ x` the level counts (from the Adams
   collapse); (b) `Z ≠ 0` (the integer form of `stepanov_constructed_nonzero`); (c) the bookkeeping `log |Z| ≤ m · levelMain ψ x +
   m x^{1/2+ε}` from Siegel's bound, with `m ≈ √x`. With (a)–(c) a term of `LevelAuxM` follows, and `windowBound_of_levelAux`,
-  `everyCharacter_of_stepanov` take it to the GRH root's statement.
+  `everyCharacter_of_stepanov` take it to the GRH root's statement. Skeleton: `RH.LevelZ` (`plans_2026-11-21/level_z/`):
+  `IntSystem` with (a)–(c) as `Collapse`, `Nonzero`, `Size`, Siegel's lemma and the doors proved, one node `system_on_windows`.
 
 ## 7. Stepanov through the Ihara determinant (Tom: "the walks should give it to you", "the ihara determinate is zeta so see if you can use the stepanov")
 - **The walks give the determinant (in the record, no `sorry`).** `RH.WalkCounts.elemList_getLast`

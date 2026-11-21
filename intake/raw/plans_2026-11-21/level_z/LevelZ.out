@@ -1,0 +1,10 @@
+intake/raw/plans_2026-11-21/level_z/LevelZ.lean:200:8: warning: declaration uses `sorry`
+'RH.LevelZ.IntSystem.exists_siegel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.IntSystem.levelAuxM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.windowBound_of_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.everyCharacter_of_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.riemannHypothesis_of_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.ofAux_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.ofAux_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.ofAux_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelZ.everyCharacter_levelZ' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
