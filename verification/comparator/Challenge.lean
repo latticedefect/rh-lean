@@ -26,3 +26,13 @@ theorem GRH_zeros_for_comparator : ∀ (N : ℕ) [NeZero N] (χ : DirichletChara
 theorem GRH_primitive_zeros_for_comparator : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
     ∀ s : ℂ, 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2 :=
   sorry
+
+/-- The deep Riemann hypothesis for Dirichlet `L`-functions, in its convergence form: for every non-principal Dirichlet
+character `χ` and every real `t`, the partial Euler products `∏_{p ≤ x} (1 − χ(p) p^{−(1/2 + it)})⁻¹` converge as `x → ∞`.
+(Conrad, "Partial Euler products on the critical line", 2005: convergence at one point of the critical line already gives
+GRH for `L(s, χ)`; Kuo–Koyama state the conjecture with its limit and rate, which this form does not fix.) Only Mathlib
+constants appear. Proof deliberately `sorry`. -/
+theorem DRH_for_comparator : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 → ∀ t : ℝ,
+    ∃ L : ℂ, Filter.Tendsto (fun x : ℕ => ∏ p ∈ Finset.filter Nat.Prime (Finset.range (x + 1)),
+      (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L) :=
+  sorry

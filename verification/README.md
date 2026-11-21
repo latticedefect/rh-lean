@@ -8,7 +8,10 @@ needs `patch`, `cargo`). Not runnable on this Mac as written.
 - `comparator/`: `Challenge.lean` states, with Mathlib only (`sorry` by design), `RiemannHypothesis` and GRH for
   Dirichlet `L`-functions as the alpo.ge tree states it (`GRH_for_comparator`: `L(χ, s) ≠ 0` on `Re s > ½`;
   `GRH_zeros_for_comparator`, `GRH_primitive_zeros_for_comparator`: zeros in `0 < Re s < 1` on the line, all and
-  primitive characters); `config.json` names all four. `Solution.lean` proves `RH_for_comparator` from the root
+  primitive characters), and the deep Riemann hypothesis in its convergence form (`DRH_for_comparator`, Tom 2026-11-21:
+  for every non-principal `χ` and real `t`, the partial Euler products `∏_{p ≤ x} (1 − χ(p) p^{−(1/2+it)})⁻¹` converge;
+  stronger than GRH for those `L(s, χ)` by Conrad 2005); `config.json` names all five. `DRH_for_comparator` has no solution
+  side: the tree has no deep-RH root. `Solution.lean` proves `RH_for_comparator` from the root
   `RH.riemann_hypothesis`, `GRH_for_comparator` from the second root `RH.generalized_riemann_hypothesis`, and the two strip
   forms from that one (`GRHStrip.zeros_of_grh`: change of level to the primitive character, nonvanishing Euler and gamma
   factors for `Re s > 0`, the functional equation of the inverse primitive character). `run.sh` fetches leanprover/comparator and lean4export at
