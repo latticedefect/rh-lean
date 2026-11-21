@@ -47,6 +47,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (a) collapse p^{mult p} ∣ Z, (b) Z ≠ 0, (c) log|Z| ≤ m·main + m x^{1/2+ε}), OPEN (system_on_windows); N4 in its one slot
       quick tests (level_z/NOTES.md): integer and Gaussian Vandermondes have linear excess (best 0.0083 x, 0.047 x); a smooth
       distance profile Π d^{R(d)} reaches ≈ 0.03 √(s x) at knot spacing s, and the optimal profile is the Möbius profile
+    ← RH.ProfileZ.everyCharacter_of_profiles (intake, standard axioms): natural-number distance profiles with the level's
+      twisted inequalities on windows, OPEN (profile_on_windows); exact by sz_eq_sum_moebius (Sz = Σ μ(j) Sl(x/j)), and
+      riemannHypothesis_of_moebius_bound: a one-sided bound on that smoothed Möbius sum gives RH through the sealed GzDoor
 ```
 
 `lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):

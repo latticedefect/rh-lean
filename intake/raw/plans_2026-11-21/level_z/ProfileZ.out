@@ -1,0 +1,13 @@
+intake/raw/plans_2026-11-21/level_z/ProfileZ.lean:281:8: warning: declaration uses `sorry`
+'RH.ProfileZ.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.count_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.gz_le_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.levelAuxM_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.windowBound_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.everyCharacter_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.riemannHypothesis_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.vonMangoldt_eq_sum_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.sz_eq_sum_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.gz_eq_moebius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.riemannHypothesis_of_moebius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ProfileZ.everyCharacter_profileZ' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

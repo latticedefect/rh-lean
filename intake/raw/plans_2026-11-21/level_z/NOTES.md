@@ -113,3 +113,37 @@ repair costs `E − Gz ≈ 7.5`. Reading: a smooth auxiliary at resolution `s` i
 to `x ≈ 10⁴`), and the profile that achieves it carries `μ(j)` for `j` up to about `√(x/s)`; bounding its size for all large
 `x` without the primes is bounding the Möbius profile, of the strength of N4 itself. The auxiliary slot is not where the loss
 is; the open input is the same `Gz` bound, now in the form of a bound on a smoothed Möbius profile.
+
+## Precision check (Tom: "precssion error"; scratch, not a receipt)
+`scratch/verify_precision.py`, `.out`: every saved profile re-evaluated at 50 digits (the hats are exact rationals, the
+coefficients exact binary floats). `E` agrees with the float run to six digits or better (`9.802110588` against `9.802` at
+`s = 20`, `x = 4800`; `17.838578297` against `17.839` at `s = 40`, `x = 9600`); the least slack of `D_q − (x/q − 1)⁺` over all
+`q` is `−5e−15 … −3e−13` (float rounding of the program's solution) and once `−9.3e−8` (the solver's default tolerance), so
+raising `R` by `1e−7` everywhere makes each profile exactly valid at a cost of about `0.01` in `E`; re-solving with tolerance
+`1e−10` gives the same `E = 9.802111`. No precision error in these numbers. Not re-checked: the shape minima (`min_shape*.py`)
+from other starting shapes.
+
+## ProfileZ.lean: the profile door wired in Lean (Tom: "yes we have twist and mobius everyhwere already in the lean wire it up")
+`ProfileZ.lean` (namespace `RH.ProfileZ`, compiled by `build.sh` after `LevelZ`, 4 s; `ProfileZ.out`: one `sorry`, the node).
+Proved, standard axioms:
+- `size_eq`: `Σ_{d≤D} R d log d = Σ_{q≤D} Λ q · Dq R D q` (Mathlib's `vonMangoldt_sum`).
+- `count_le_size` (the door, for any weight `c`): `m c(q)(x/q − 1)⁺ ≤ Dq R D q` for every `2 ≤ q ≤ D`, `x ≤ D`, gives
+  `m · SC c x ≤ size R D` (`RH.FamilyDoor.SC`); `gz_le_of_profile` (`c = 1`): `Gz x ≤ size/m − x log x + (1 + γ)x`.
+- The twisted form at every cyclic level: `levelWeight ψ` (the level's characters, `RH.FamilyDoor.cfam`), `levelCount_eq`;
+  `levelAuxM_of_profile`: a natural-number profile with the level's inequalities is `LevelAuxM` with `Z = Π d^{R d}`
+  (`Zof`, `log_Zof`, `mult = Z.factorization`); `windowBound_of_profiles`, `everyCharacter_of_profiles`,
+  `riemannHypothesis_of_profiles`.
+- The Möbius identity: `vonMangoldt_eq_sum_moebius` (`Λ(n) = Σ_{b∣n} log(n/b) μ(b)`, Mathlib's `log * μ = Λ`),
+  `sz_eq_sum_moebius`: `Sz x = Σ_{j≤x} μ(j) Sl(x/j)`, `Sl y = Σ_{d≤y} log d (y/d − 1)`; `gz_eq_moebius`; and
+  `riemannHypothesis_of_moebius_bound`: a one-sided bound `Σ_{j≤x} μ(j) Sl(x/j) − x log x + (1 + γ)x ≤ C x^{1/2+ε}` at all large
+  `x` gives RH, through the sealed `RH.GzDoor.riemannHypothesis_of_Gz_bound` (beside the sealed Mertens door
+  `RH.OneSided.riemannHypothesis_of_oneSided_mertens`).
+- Node (`sorry`): `profile_on_windows` (natural-number profiles with the level's inequalities and size at most
+  `m(levelMain + x^{1/2+ε})` on windows); `everyCharacter_profileZ` from it.
+Reading: by `sz_eq_sum_moebius` the Möbius profile meets the door with equality, so the node is exactly N4, now as a one-sided
+bound on a smoothed Möbius sum; the quick tests above say a profile at knot spacing `s` sits `≈ 0.03 √(s x)` above it.
+
+## The rung (Tom: "and it saturates so it jumps and goes to the next rung"; not tested)
+The optimal profile at `x` carries `μ(j)` for `j` up to about `√(x/s)`: the information of the rung below, since squaring the
+scale (`RH.ChessboardRungs.pairLadder_sq`, `t ↦ t² − 2`) takes `√x` to `x`. A test of the saturation: the program's slack as `x`
+crosses squares, and whether the profile at `x²` built from the bound at `x` keeps the constant. Not run.
