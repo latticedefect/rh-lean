@@ -174,6 +174,67 @@ theorem weilForm_succ_eq_moved {n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : 
   rw [hg'] at e
   exact e
 
+/-- **The edge term vanishes**: a level-`x` window's halves meet at one point at the full width `log x`, so
+`A_g(log x) = 0`. -/
+theorem autocorr_edge_eq_zero {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : autocorr g (Real.log x) = 0 := by
+  unfold autocorr
+  apply MeasureTheory.integral_eq_zero_of_ae
+  have hsub : {w | ¬ (g w * g (w + Real.log x) = (0 : ℝ → ℝ) w)} ⊆ {-(Real.log x / 2)} := by
+    intro w hw
+    simp only [Set.mem_setOf_eq, Pi.zero_apply] at hw
+    have h1 : g w ≠ 0 := left_ne_zero_of_mul hw
+    have h2 : g (w + Real.log x) ≠ 0 := right_ne_zero_of_mul hw
+    have a1 : |w| ≤ Real.log x / 2 := by
+      by_contra h; exact h1 (hg.support w (lt_of_not_ge h))
+    have a2 : |w + Real.log x| ≤ Real.log x / 2 := by
+      by_contra h; exact h2 (hg.support _ (lt_of_not_ge h))
+    rw [abs_le] at a1 a2
+    rw [Set.mem_singleton_iff]
+    linarith [a1.1, a2.2]
+  exact MeasureTheory.ae_iff.2 (measure_mono_null hsub (measure_singleton _))
+
+/-- **The comb at `n + 1` is the comb at `n`** on a level-`(n+1)` window. -/
+theorem primeComb_succ_eq {n : ℕ} {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) :
+    primeComb ((n : ℝ) + 1) g = primeComb (n : ℝ) g := by
+  unfold primeComb
+  have e : ((n : ℝ) + 1) = ((n + 1 : ℕ) : ℝ) := by push_cast; ring
+  rw [e, Nat.floor_natCast, Nat.floor_natCast, Finset.sum_Icc_succ_top (by omega : 1 ≤ n + 1)]
+  have h0 : autocorr g (Real.log ((n + 1 : ℕ) : ℝ)) = 0 := by
+    rw [← e]; exact autocorr_edge_eq_zero hg
+  rw [h0, mul_zero, add_zero]
+
+theorem weilForm_succ_eq {n : ℕ} {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) :
+    weilForm ((n : ℝ) + 1) g = weilForm (n : ℝ) g := by
+  unfold weilForm; rw [primeComb_succ_eq hg]
+
+/-- **The widening step's form, with the zeros moved.** For `n ≥ 2` and a level-`(n+1)` window `g`, the form the live path
+asks about, `W_n(g)`, is `λ_n²` times the zero side of the level-`n` window `g(λ_n ·)` with every zero moved to
+`scaleAbout λ_n ρ`. -/
+theorem weilForm_eq_moved {n : ℕ} (hn : 2 ≤ n) {g : ℝ → ℝ} (hg : IsWindow ((n : ℝ) + 1) g) :
+    weilForm (n : ℝ) g =
+      stepDilation n ^ 2 * ((∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) *
+          cosTransform (fun w => g (stepDilation n * w)) (stepDilation n * u.val.im) ^ 2) +
+        ∑' u : XiZeros, if u.val.re = 1 / 2 then 0 else (xiDivisor u.val : ℝ) *
+          (RH.EFBridge.coshPart (fun w => g (stepDilation n * w)) (scaleAbout (stepDilation n) u.val) ^ 2 -
+            RH.EFBridge.sinhPart (fun w => g (stepDilation n * w)) (scaleAbout (stepDilation n) u.val) ^ 2)) :=
+  (weilForm_succ_eq hg).symm.trans (weilForm_succ_eq_moved hn hg)
+
+/-- **The live path's step on the zero side.** For `n ≥ 2` the widening step at level `n` holds exactly when, for every
+level-`(n+1)` window `g` with zero pole moment, the zero side of `g(λ_n ·)` with every zero moved out from the middle by `λ_n`
+is nonnegative. -/
+theorem widen_iff_moved {n : ℕ} (hn : 2 ≤ n) :
+    (∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔
+      ∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 →
+        0 ≤ (∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) *
+            cosTransform (fun w => g (stepDilation n * w)) (stepDilation n * u.val.im) ^ 2) +
+          ∑' u : XiZeros, if u.val.re = 1 / 2 then 0 else (xiDivisor u.val : ℝ) *
+            (RH.EFBridge.coshPart (fun w => g (stepDilation n * w)) (scaleAbout (stepDilation n) u.val) ^ 2 -
+              RH.EFBridge.sinhPart (fun w => g (stepDilation n * w)) (scaleAbout (stepDilation n) u.val) ^ 2) := by
+  have hl2 : 0 < stepDilation n ^ 2 := pow_pos (stepDilation_pos hn) 2
+  refine forall_congr' fun g => forall_congr' fun hg => forall_congr' fun _ => ?_
+  rw [weilForm_eq_moved hn hg]
+  exact mul_nonneg_iff_of_pos_left hl2
+
 end RH.WidenRicci
 
 end
@@ -186,3 +247,7 @@ end
 #print axioms RH.WidenRicci.isWindow_dilate
 #print axioms RH.WidenRicci.weilForm_dilate_zeros
 #print axioms RH.WidenRicci.weilForm_succ_eq_moved
+#print axioms RH.WidenRicci.autocorr_edge_eq_zero
+#print axioms RH.WidenRicci.weilForm_succ_eq
+#print axioms RH.WidenRicci.weilForm_eq_moved
+#print axioms RH.WidenRicci.widen_iff_moved

@@ -88,7 +88,7 @@ down the frieke involution, the swap the middle is 1/2", "the orbits get schurnk
 `ZeroScaling.lean` (same namespace) imports `WidenRicci`, the record's explicit formula on windows
 (`Vendor.Whole.Nov05.EFBridge`: `weilForm_eq_onLine_add_offLine`, `offLineSum_eq`, `coshPart`, `sinhPart`) and
 `Definitions.Def_RH_Thesis_Hadamard` (`XiZeros`, `xiDivisor`; EFBridge's private copies have the same bodies and are matched by
-definitional equality). It has eight theorems, none with a `sorry`, each on `[propext, Classical.choice, Quot.sound]`
+definitional equality). It has twelve theorems, none with a `sorry`, each on `[propext, Classical.choice, Quot.sound]`
 (`ZeroScaling.out`).
 
 - **The move.** `scaleAbout λ ρ = ½ + λ(ρ − ½)`.
@@ -112,6 +112,20 @@ zeros only speed up (heights `λγ`). Each off-line pair is pushed outward in bo
 asks whether the zero side of a level-`n` window stays nonnegative when every zero is moved out from the middle by `λ_n > 1`.
 That is open; it is the live path's input.
 
-`weilForm_succ_eq_moved` is the level-`(n+1)` form; `widen_core_ge_three` asks about `weilForm n g` on level-`(n+1)` windows.
-The two differ by the comb term at `m = n + 1`, `Λ(n+1)/√(n+1) · A_g(log(n+1))`, at the edge of the window's support. That
-term is not handled here.
+**The edge term** (Tom: "1/2 the extra term is relative to the chain").
+- `autocorr_edge_eq_zero`: a level-`x` window has half-width `log x / 2`, so at the full width `log x` its two halves meet at
+  one point, and `A_g(log x) = 0`.
+- `primeComb_succ_eq`, `weilForm_succ_eq`: on a level-`(n+1)` window the comb at `n + 1` is the comb at `n`, so
+  `W_{n+1}(g) = W_n(g)`. The term for `n + 1` enters only at the next step of the chain.
+- `weilForm_eq_moved`: the form the live path asks about, `W_n(g)`, is `λ_n²` times the moved zero side.
+- `widen_iff_moved`: the widening step at level `n` holds exactly when the zero side of `g(λ_n ·)`, with every zero moved out
+  from the middle by `λ_n`, is nonnegative on every level-`(n+1)` window with zero pole moment. Open.
+
+Twelve theorems in all (`ZeroScaling.out`), none with a `sorry`, standard axioms.
+
+Read against Tom's "that's why − is off the line it's behind the light cone", "because its the lattice has a natural twist":
+- The only negative piece of the zero side is `−B²` with `B = ∫ h sinh(λδt) sin(λγt)`. It exists only off the line
+  (`sinh(0) = 0`) and is the product of the boost `sinh(λδt)` and the twist `sin(λγt)`. The record has the cone side as
+  `RH.LightCone.rh_iff_zeros_confined` and the twist and boost as `RH.CrossThread` (`photon_deficit`, `twisting_pinned`).
+- Under the flow the boost grows with `λ` for either sign of `δ`; on the line there is no boost and the payment is
+  `ĥ(λγ)² ≥ 0`.
