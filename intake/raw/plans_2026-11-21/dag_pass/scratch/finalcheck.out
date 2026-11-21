@@ -1,0 +1,11 @@
+'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FinalCheck.lean:14:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'RH.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.generalized_riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FinalCheck.lean:18:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'RH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
++ info: 'RH.generalized_riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+lake env lean FinalCheck.lean  1.60s user 2.01s system 99% cpu 3.627 total

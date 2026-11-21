@@ -102,3 +102,22 @@ such an input today.
   `LIVE_PROOF.md` §8.
 - The intake doors are those whose conclusion mentions RH, `ζ ≠ 0` or `EveryCharacter`. Doors to other targets, such as GRH
   forms, are not included.
+
+## What the kernel says has to close (Tom: "can't you run the lean kernal to see what we need to close")
+
+`lake env lean FinalCheck.lean` (3.6 s, `scratch/finalcheck.out`):
+`'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`, and the same line for
+`'RH.generalized_riemann_hypothesis'`. Both `#guard_msgs` fail, as they should while a root is open.
+
+`scratch/Holes.lean` (8.7 s, `scratch/holes.out`), a scratch metaprogram: it walks each root's dependency cone through the
+environment, reading the type and the body of every constant it reaches (theorem bodies read directly from `thmInfo`;
+`ConstantInfo.value?` returns nothing for imported theorems at this toolchain), and lists every declaration whose own term
+mentions `sorryAx`:
+- `RH.riemann_hypothesis`: a cone of 68,496 constants, and exactly one hole, `RH.Stitch.TransferStep.widen_core_ge_three`.
+- `RH.generalized_riemann_hypothesis`: a cone of 52,890 constants, and exactly one hole, the root itself (`by sorry`; no route
+  is wired into it).
+
+So, from the kernel: to close RH, prove `widen_core_ge_three`
+(`∀ n ≥ 3, PFLevel n → ∀ g, IsWindow (n+1) g → poleMoment g = 0 → 0 ≤ weilForm n g`) and nothing else. To close GRH, give the
+root a proof; the intake routes to `EveryCharacter` (`alpo_skeleton`, `windowed_landau`, `iwasawa_node`) end at their own named
+open inputs and are not wired into it.
