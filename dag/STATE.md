@@ -50,6 +50,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.ProfileZ.everyCharacter_of_profiles (intake, standard axioms): natural-number distance profiles with the level's
       twisted inequalities on windows, OPEN (profile_on_windows); exact by sz_eq_sum_moebius (Sz = Σ μ(j) Sl(x/j)), and
       riemannHypothesis_of_moebius_bound: a one-sided bound on that smoothed Möbius sum gives RH through the sealed GzDoor
+    ← RH.IwasawaNode.everyCharacter_of_iwasawa (intake, standard axioms): the outside tree's Iwasawa-tower count VWin (Ш lengths
+      of Tate twists over the 2-power cyclotomic pages, an input here) with UnitLink and HostSupply, OPEN; through the icosian
+      field VWinIcosian (√5 ∈ E, the golden level); iwasawaCount_zero: with the lengths abstract the count is free
 ```
 
 `lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):
