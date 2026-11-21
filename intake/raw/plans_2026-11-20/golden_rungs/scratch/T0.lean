@@ -1,0 +1,17 @@
+import H4FoldClock
+import Vendor.Whole.Nov08.GoldenResidue
+import Definitions.Def_RH_Tower_FillM8
+import Definitions.Def_RH_Thesis_Hadamard
+import Theorems.Thm_RH_Thesis_Xi_xi_zero_iff
+import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
+import Theorems.Thm_RH_LevelThree_Band_Wire_weilForm_nonneg_of_le_seven_halves
+open RH.Connect.H4Fold
+#check @clock_boost
+#check @RH.GoldenResidue.unit_eq
+#check @RH.Thesis.Xi.XiZeros
+#check @RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves
+#check @Matrix.det_nonsing_inv
+#check @Ring.inverse_eq_inv'
+#check @Quaternion.norm_coe
+#check RH.FillM8.c23
+#check @GoldenIcosian.mulPhiZ
