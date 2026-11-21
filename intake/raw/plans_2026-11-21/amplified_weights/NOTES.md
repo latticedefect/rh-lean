@@ -89,12 +89,74 @@ windows and 3.01 on 37. With the odd primes' terms removed the floor is 1.48 and
   the deficit reads two numbers of the window, `a_x(0)` and `a_x(log 4)`.
 - **On the route.** `hconv` (`RH.HconvCore.hconv_iff_rh`) asks for deficits converging to ζ's on every pole-free window. On this
   lift realisation, weights on forms cannot meet it, at any levels and averaged over any levels. The one knob the realisation
-  leaves is a lift weight that depends on the form and on the lift's height. An example is `w_f(τ) = |Σ c_𝔫 λ_f(𝔫) N𝔫^{−iτ}|²`,
-  still a square. It is not tested. In the level limit its cross terms survive only where `𝔫𝔪` is a square, so the primes' own
-  frequency `log N𝔭` still averages out at fixed `c`.
+  leaves is a lift weight that depends on the form and on the lift's height. That is tested below.
+
+## The amplifier at the lift's height (Tom: "Yes, test it")
+
+`scratch/lift_amplifier.py` (`.out`, `.json`; 505 s, Hecke data from `icosian_hecke.json`). Each lift `τ` of a form carries
+`W_f(τ) = |Σ c_𝔫 λ_f(𝔫) N𝔫^{−iτ}|²`, still a square. Over the 16 ideals of norm `≤ 64` (the twelve above with `(8)`, `(6)`,
+`(2)·11a`, `(2)·11b`), `D_B = cᵀ M_x c` with `M_x(𝔫, 𝔪) = Σ_f (16 − t_f²) λ_f(𝔫) λ_f(𝔪) F_x(θ_f, log(N𝔫/N𝔪))`, where
+`F_x(θ, ℓ)` is the lift sum of `r ĝ_x² cos(ℓτ)` (44 frequencies). The lifts now carry `log 9`, `log 11`, …. An SDP (cvxopt) gives
+the least spread over every sum of squares, plain (`C_plain ⪰ 0`) and at the lift's height (`C_lift ⪰ 0`).
+
+Controls: Poisson at four frequencies, `F = 2L Σ_m cos(mθ) (a(mL − ℓ) + a(mL + ℓ))/2`, 1.3·10⁻⁷; the plain amplifiers from the
+quadratic forms against the per-level spreads above, 7.5·10⁻¹⁵; the quadratic form against the same weight lift by lift, 1.5·10⁻⁹.
+
+| named weight at the lift's height (r1) | per level | average over levels, 7 windows |
+|---|---|---|
+| L1 `c = 1` | 1.280 … 1.329 | 1.297 |
+| L2 `Λ_K/√N` | 1.281 … 1.328 | 1.296 |
+| L4 `N^{−1/2}`: `|partial L(f, ½ + iτ)|²` | 1.282 … 1.307 | 1.295 |
+| L3 Iwaniec | 1.288 … 1.370 | 1.306 |
+| L5 `|L_P(f, ½ + iτ)|²`, Euler product over the ten primes | 1.281 … 1.360 | 1.300 |
+| L6 `|1/L_P(f, ½ + iτ)|²`, the mollifier | 1.239 … 1.417 | 1.293 |
+| L7, L8: L5, L6 without `(2)` | 1.248 … 1.401 | 1.304, 1.298 |
+
+Equal weights give 1.295.
+
+| least spread, every sum of squares (r1, 7 windows, against `D_K`) | plain | at the lift's height | both |
+|---|---|---|---|
+| level 47 (`h = 38`) | 1.2839 | 1.1777 | 1.1760 |
+| level 67 (76) | 1.2839 | 1.2336 | 1.2336 |
+| level 97 (158) | 1.2841 | 1.2668 | 1.2663 |
+| level 127 (270) | 1.2842 | 1.2745 | 1.2612 |
+| level 167 (466) | 1.2841 | 1.2733 | 1.2703 (solver status unknown) |
+| level 227 (860) | 1.2841 | 1.2858 | 1.2779 |
+| level 257 (1102) | 1.2842 | 1.2878 | 1.2808 |
+| average over the seven levels, `Σ_l D_B/h_l` | 1.2842 | 1.2635 | 1.2592 |
+| the same against `D_two` / `D_arch` | 1.0546 / 1.0378 | 1.0613 / 1.0257 | 1.0369 / 1.0246 |
+
+On 30 windows the average gives 1.442, 1.474 and 1.429 (against `D_two`, 1.04 for both). With `r0` the both-blocks floor is
+2.448 (plain 2.489).
+
+The largest cross term between ideals with different odd parts, relative to the diagonal (`x = 11`, r1), by level:
+0.183, 0.115, 0.053, 0.019, 0.012, 0.005, 0.006. That is between `4/h` and `9/h` (`(h − 1)` times it: 6.8, 8.6, 8.3, 5.1, 5.6,
+4.3, 6.6).
+
+Reading:
+
+- **It reaches the other primes only at small levels, and less as the level grows.** Squares at the lift's height bring the
+  floor to 1.176 at `h = 38`, below what any weight on forms reaches (1.284). It climbs back as the level grows: 1.234, 1.266,
+  1.261, 1.270, 1.278, 1.281 at `h = 1102`. The named choices made without the zeros sit at 1.29 to 1.31 on average, the same
+  as equal weights. That includes `|partial L(f, ½ + iτ)|²`, the Euler product at the lift and its mollifier.
+- **The reason is the one predicted.** A frequency `log(N𝔫/N𝔪)` other than a multiple of `log 4` comes with
+  `Σ_f λ_f(𝔫') λ_f(𝔪')` for different odd parts `𝔫' ≠ 𝔪'`. That sum is the cusp trace of a Brandt matrix at a non-square ideal,
+  with no mass term. So it stays bounded while `h` grows, and relative to the diagonal it falls like `1/h` (measured 4/h to 9/h).
+  As the level grows the forms' angles at different primes become independent, and the odd moments of each `λ(𝔭)` vanish.
+  Only the multiples of `log 4` survive, which the plain weights already reach.
+- **Averaging over levels does not keep it.** `Σ_l D_B/h_l` gives 1.259 because the small levels' cross terms are in it. Any
+  average that gives the large levels their share tends to 1.284. What a cross term carries is the elliptic part of the trace
+  formula: class numbers with the level's local symbols, the coins of `latch_levels`. Keeping it means cancelling the mass term,
+  and `level_pencil` found the mass part strictly positive for every Hecke combination. So nonnegative level weights cannot
+  cancel it.
+- **The gap is the same as for the plain weights.** Against `D_two` (other primes removed) the floor is 1.04; against `D_K` it is
+  1.26 to 1.28. With the ten primes and norms to 64, the squares at the lift's height do not put the other primes' terms back in
+  at large level.
 
 ## Not done
 
 - `(√5)`: no Hecke matrix there, so no ideal of norm 5, 20, 25 in A1 and A4.
-- Only the record's seven levels. Amplifier length `N𝔫 ≤ 31` (A6 to norm 64). Windows `x ≤ 11` as in `icosian_latch`.
+- Only the record's seven levels. Amplifier length `N𝔫 ≤ 31` (A6 to norm 64; the lift-height SDP to norm 64). Windows `x ≤ 11` as
+  in `icosian_latch`.
+- The lift-height SDP's dictionary is 16 ideals. Longer amplifiers, and level weights other than `1/h_l`, are not tried.
 - A quick test. Before it is cited it is repeated as an experiment (proposal, receipt).
