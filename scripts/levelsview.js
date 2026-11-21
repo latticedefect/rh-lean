@@ -156,14 +156,17 @@ function renderStrip(fast){
   g.save(); const cx = X(DV / 4); g.translate(cx, 0); g.scale(1 - 2 * u, 1); g.translate(-cx, 0); g.drawImage(off, m.l, m.t, Wd - m.l - m.r, Hd - m.t - m.b); g.restore();
   const line = (s, col, dash) => { g.strokeStyle = col; g.setLineDash(dash || []); g.lineWidth = 1.4; g.beginPath(); g.moveTo(X(s), m.t); g.lineTo(X(s), Hd - m.b); g.stroke(); g.setLineDash([]); };
   line(DV / 4, cssv('--ink')); line(0.5, cssv('--accent'), [5, 4]); line(DV / 2 - 0.5, cssv('--accent'), [5, 4]); line(0, cssv('--muted'), [2, 3]); line(DV / 2, cssv('--muted'), [2, 3]);
-  const ring = (s, t, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(X(s), Y(t), 6, 0, 2 * Math.PI); g.stroke(); };
+  // ζ's zeros are zeros of Λ_D on the copy lines only where Λ_D factors through ζ: D = 4 (8(1 − 4^(1−s)) ζ(s) ζ(s − 1)), D = 8
+  // (16(1 − 2^(1−s) + 2^(4−2s)) ζ(s) ζ(s − 3)) and, on Re s = ½, D = 2 (4 ζ(s) L(s, χ₄)); elsewhere the rings are dashed: positions only
+  const onZ = [2, 4, 8].some(d => Math.abs(DV - d) < 0.03);
+  const ring = (s, t, col) => { g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(onZ ? [] : [3, 3]); g.globalAlpha = onZ ? 1 : 0.6; g.beginPath(); g.arc(X(s), Y(t), 6, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; };
   D.zeta.filter(t => t < TMAX).forEach(t => { const a = 0.5 + u * (DV / 2 - 1), b = DV / 2 - 0.5 - u * (DV / 2 - 1); ring(a, t, cssv('--accent')); ring(b, t, cssv('--accent')); });
   if (Math.abs(DV - 2) < 0.03) D.chi4.filter(t => t < TMAX).forEach(t => ring(0.5, t, cssv('--live')));
   g.strokeStyle = cssv('--line'); g.strokeRect(m.l, m.t, Wd - m.l - m.r, Hd - m.t - m.b);
   g.fillStyle = cssv('--muted'); g.font = '11px sans-serif'; g.textAlign = 'center';
   ticks(s0, s1, 6).forEach(s => g.fillText(String(s), X(s), Hd - m.b + 13)); g.fillText('Re s  (Lean’s w = 2s)', (m.l + Wd - m.r) / 2, Hd - 6);
   g.textAlign = 'right'; [0, 4, 8, 12, 16].forEach(t => g.fillText(String(t), m.l - 6, Y(t) + 4));
-  $('cap-strip').innerHTML = `D = ${dLabel(DV)}: strip 0 ≤ Re s ≤ D/2 = ${fmt(DV / 2, 4)} (dotted), centre ${fmt(DV / 4, 4)}, copy lines ½ and ${fmt(DV / 2 - 0.5, 4)}${Math.abs(DV - 2) < 0.03 ? '; at D = 2 the copy lines and the centre are one line, and L(s, χ₄)’s zeros are ringed' : ''}${fast ? ' (coarse while playing)' : `; real zeros in the strip: ${realZeros(DV).map(s => s.toFixed(3)).join(', ') || 'none'}`}`;
+  $('cap-strip').innerHTML = `D = ${dLabel(DV)}: strip 0 ≤ Re s ≤ D/2 = ${fmt(DV / 2, 4)} (dotted), centre ${fmt(DV / 4, 4)}, copy lines ½ and ${fmt(DV / 2 - 0.5, 4)}${Math.abs(DV - 2) < 0.03 ? '; at D = 2 the copy lines and the centre are one line, and L(s, χ₄)’s zeros are ringed' : ''}${Math.abs(DV - 4) < 0.03 ? '; Λ₄ = 8(1 − 4^(1−s)) ζ(s) ζ(s − 1) up to its Γ-factor: ζ’s zeros are zeros on both copy lines, and the zeros on the centre line are those of 1 − 4^(1−s), at 1 + 2πik/log 4' : Math.abs(DV - 8) < 0.03 ? '; Λ₈ = 16(1 − 2^(1−s) + 2^(4−2s)) ζ(s) ζ(s − 3) up to its Γ-factor: ζ’s zeros are zeros on both copy lines, and the zeros on the centre line are those of the factor at 2' : Math.abs(DV - 2) < 0.03 ? '' : '; at this D, Λ_D does not factor through ζ, and ζ’s zeros are not in general its zeros (at D = 36, |Λ_D| ≈ 6·10⁴ at the first one): the dashed rings only mark where they would be copied'}${fast ? ' (coarse while playing)' : `; real zeros in the strip: ${realZeros(DV).map(s => s.toFixed(3)).join(', ') || 'none'}`}`;
 }
 $('swapb').addEventListener('click', () => { const t0 = performance.now(), from = SWAP, to = SWAP > 0.5 ? 0 : 1;
   const st = now => { const u = Math.min(1, (now - t0) / 1400); SWAP = from + (to - from) * (0.5 - 0.5 * Math.cos(Math.PI * u)); renderStrip(true); if (u < 1) requestAnimationFrame(st); else { SWAP = to; renderStrip(false); } }; requestAnimationFrame(st); });

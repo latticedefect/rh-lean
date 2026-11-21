@@ -484,7 +484,7 @@ def main():
       <div class="legend"><span><i style="background:var(--ink)"></i>a zero of Λ_D(D/4 + it)</span><span><i style="background:var(--open)"></i>a pair joins or leaves the line here</span><span><i class="ln" style="color:var(--live)"></i>current D</span></div></div>
     <div class="chart"><h4>The strip at D, coloured by arg Λ_D(s)</h4><div class="cap" id="cap-strip"></div><canvas class="cv" id="c-strip"></canvas>
       <div class="controls" style="margin:8px 0 0"><button class="btn" id="swapb" type="button">Swap: s ↦ D/2 − s</button></div>
-      <div class="legend"><span><i class="ln" style="color:var(--ink)"></i>centre Re s = D/4</span><span><i class="ln" style="color:var(--accent)"></i>copy lines Re s = ½, D/2 − ½</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 2px var(--accent)"></i>ζ's zeros copied onto them (LMFDB)</span></div></div>
+      <div class="legend"><span><i class="ln" style="color:var(--ink)"></i>centre Re s = D/4</span><span><i class="ln" style="color:var(--accent)"></i>copy lines Re s = ½, D/2 − ½</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 2px var(--accent)"></i>ζ's zeros on the copy lines (LMFDB): zeros of Λ_D at D = 4 and 8 (at D = 2 on Re s = ½); dashed at every other D, where they are not</span></div></div>
   </div>
   <p class="note" id="zero-note"></p>
   {card('ladder')}
