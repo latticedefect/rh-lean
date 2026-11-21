@@ -57,6 +57,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (pages the icosian levels 𝔭ⁿ⁺¹ as half-step families at a split prime q, the bound of Ramanujan an input, degeneracy maps
       with totalMass_eq: the pages' mass grows as N𝔭ⁿ), and on any tower of families (riemannHypothesis_of_tower), OPEN (hconv
       along the tower); tower_input_iff_rh: the input is a DeficitLimit q, as strong as RH and no stronger
+    ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
+      pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
+      RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
+      (DRH_for_comparator) everyCharacter_of_deepRH gives the GRH root's statement, OPEN (the deep forms; two named steps of
+      Conrad's argument, primeSeriesRight_of_deepRHChar and lFunction_ne_zero_of_primeSeriesRight)
       (beside it, intake RH.IcosianTower, from ym_gap 266746aa1: the cyclotomic ℤ₅-tower over ℚ(√5), 2 inert up the tower,
       Ramanujan at every layer from the levels' bound, tower_of_level_bound; IwasawaZero ⇒ μ = λ = ν = 0; per level)
     ← RH.TowerDilation.riemannHypothesis_of_tower_pairsWithin (intake, standard axioms): the icosian tower joined to the

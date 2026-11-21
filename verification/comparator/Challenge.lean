@@ -36,3 +36,15 @@ theorem DRH_for_comparator : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter �
     ∃ L : ℂ, Filter.Tendsto (fun x : ℕ => ∏ p ∈ Finset.filter Nat.Prime (Finset.range (x + 1)),
       (1 - χ (p : ZMod N) * (p : ℂ) ^ (-((1 / 2 : ℂ) + (t : ℂ) * Complex.I)))⁻¹) Filter.atTop (nhds L) :=
   sorry
+
+open MeasureTheory in
+/-- The deep Riemann hypothesis for `ζ` in the record's form: the pole-corrected partial Euler products
+`∏_{p < N} (1 − p^{−s}) · exp(∫₁ᴺ t^{−s} (1 − 1/t)/log t dt)` converge locally uniformly on `Re s > 1/2`. The hypothesis of the
+record's sealed `RH.DeepRH.zeta_pole_corrected_door`, which with `RH.riemann_hypothesis_of_zeta_ne_zero` gives
+`RiemannHypothesis` (intake `RH.DRHDoors.riemannHypothesis_of_deepRHZeta`). Only Mathlib constants appear. Proof deliberately
+`sorry`. -/
+theorem DRH_zeta_for_comparator : ∃ g : ℂ → ℂ, TendstoLocallyUniformlyOn
+    (fun (N : ℕ) (s : ℂ) => (∏ p ∈ N.primesBelow, (1 - (p : ℂ) ^ (-s))) *
+      Complex.exp (∫ t in Set.Ioc (1 : ℝ) N, (t : ℂ) ^ (-s) * (((1 - t⁻¹) / Real.log t : ℝ) : ℂ)))
+    g Filter.atTop {s : ℂ | 1 / 2 < s.re} :=
+  sorry
