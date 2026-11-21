@@ -58,3 +58,8 @@ Iwasawa tower the convergence is free for every compatible family, so the input 
 normalised Gram forms up the tower is the Weil form. It is still at least RH (the door), its converse from RH is not known,
 and the linearity matters: without it a single old form, scaled, would meet the conditions under RH (`ngram_pullback`). The
 intertwining and the pages' Ramanujan are carried but not used by the door, as in `riemannHypothesis_of_gram`.
+
+Which part is open (`HconvIwasawa.lean`, 9 theorems printed): `riemannHypothesis_of_below`: the inequality half (normalised
+Gram forms below the Weil form) already gives RH; `zero_meets_all_but_reach`: under RH the zero map is linear, a martingale,
+intertwines `T_q`, is mass-zero and stays below. So what the Iwasawa `hconv` asks beyond RH is exactly `reach`: that the
+tower's normalised Gram forms rise all the way to the Weil form.

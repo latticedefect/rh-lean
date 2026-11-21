@@ -11,3 +11,8 @@
 'RH.ModeClock.wick_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ModeClock.wick_real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ModeClock.wick_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ModeClock.flow_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ModeClock.pair_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ModeClock.pair_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ModeClock.pair_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ModeClock.offLine_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

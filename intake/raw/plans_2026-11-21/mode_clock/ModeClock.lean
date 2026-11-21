@@ -164,4 +164,58 @@ theorem wick_real_iff (s : ℂ) : (wick s).im = 0 ↔ s.re = 1 / 2 := by
 theorem wick_photon : wick 1 = 1 / 2 + Complex.I / 2 := by
   unfold wick; ring
 
+/-! ## Two snakes swap homes
+
+Tom, 2026-11-21: "the birds flys away bbut the snake always finds it way home", "could be two snakes and swap homes".
+
+A mode `s` and its functional-equation partner `1 − s̄` have the same twist `γ` and opposite boosts `±(σ − ½)`. -/
+
+/-- The functional-equation partner `1 − s̄`. -/
+def partner (s : ℂ) : ℂ := 1 - starRingEnd ℂ s
+
+theorem partner_re (s : ℂ) : (partner s).re = 1 - s.re := by simp [partner]
+theorem partner_im (s : ℂ) : (partner s).im = s.im := by simp [partner]
+theorem partner_partner (s : ℂ) : partner (partner s) = s := by simp [partner]
+
+/-- **The partner lives where the mode came from**: its flow at `t` is the mirror of the mode's flow at `−t`. -/
+theorem flow_partner (s : ℂ) (t : ℝ) : flow (partner s) t = starRingEnd ℂ (flow s (-t)) := by
+  unfold flow partner
+  rw [← Complex.exp_conj]
+  congr 1
+  simp only [map_mul, map_sub, map_neg, map_div₀, map_one, map_ofNat, Complex.conj_ofReal, Complex.ofReal_neg]
+  ring
+
+/-- **Together they are a pure twist**: `flow s t · flow (1 − s̄) t = e^{2iγt}`, whatever `σ`. -/
+theorem pair_flow (s : ℂ) (t : ℝ) : flow s t * flow (partner s) t = Complex.exp (2 * Complex.I * s.im * t) := by
+  unfold flow partner
+  rw [← Complex.exp_add]
+  congr 1
+  have h : s - starRingEnd ℂ s = 2 * (s.im : ℂ) * Complex.I := by rw [Complex.sub_conj]; push_cast; ring
+  linear_combination (t : ℂ) * h
+
+/-- **The pair always comes home**: its flow keeps size one ... -/
+theorem pair_unit (s : ℂ) (t : ℝ) : ‖flow s t * flow (partner s) t‖ = 1 := by
+  rw [pair_flow, show (2 * Complex.I * s.im * t : ℂ) = ((2 * s.im * t : ℝ) : ℂ) * Complex.I by push_cast; ring]
+  exact Complex.norm_exp_ofReal_mul_I _
+
+/-- ... and comes back with period `π/γ`. -/
+theorem pair_periodic (s : ℂ) (hγ : s.im ≠ 0) :
+    Function.Periodic (fun t : ℝ => flow s t * flow (partner s) t) (Real.pi / s.im) := by
+  intro t
+  have hγ' : (s.im : ℂ) ≠ 0 := by exact_mod_cast hγ
+  simp only [pair_flow]
+  push_cast
+  rw [show 2 * Complex.I * s.im * (t + Real.pi / s.im) = 2 * Complex.I * s.im * t + 2 * Real.pi * Complex.I by
+    field_simp, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+
+/-- **Off the line each snake alone never comes home, the pair always does.** -/
+theorem offLine_pair {s : ℂ} (hs : s.re ≠ 1 / 2) :
+    Function.Injective (flow s) ∧ Function.Injective (flow (partner s)) ∧
+      ∀ t : ℝ, ‖flow s t * flow (partner s) t‖ = 1 := by
+  refine ⟨offLine_injective hs, offLine_injective ?_, pair_unit s⟩
+  rw [partner_re]
+  intro h
+  apply hs
+  linarith
+
 end RH.ModeClock

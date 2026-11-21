@@ -34,3 +34,11 @@ goes straight out along the ray, and at the prime it is the horizon `√p`. In i
 mode on the line at height `½`, matter becomes a ray. That is the record's Kerr statement (the boost is a rotation in complex
 time) on the modes. As a door, `rh_iff_zeros_clocks` is RH said per zero: its open input is that every zero's flow comes back,
 which is the line itself.
+
+## Two snakes swap homes (Tom: "the birds flys away bbut the snake always finds it way home", "could be two snakes and swap homes")
+
+`partner s = 1 − s̄`, the functional-equation partner: the same twist `γ`, the opposite boost (`partner_re`, `partner_im`,
+`partner_partner`). `flow_partner`: the partner's flow at `t` is the mirror of the mode's at `−t`: it lives where the mode came
+from. `pair_flow`: together they are a pure twist, `flow s t · flow (1 − s̄) t = e^{2iγt}`, whatever `σ`; `pair_unit`,
+`pair_periodic`: the pair keeps size one and comes back with period `π/γ`. `offLine_pair`: off the line each one alone never
+repeats, the pair always comes home. 18 theorems printed in `ModeClock.out`, no `sorry`, standard axioms.

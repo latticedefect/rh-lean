@@ -154,4 +154,32 @@ theorem riemannHypothesis_of_iwasawa (R : IwasawaRealisation T) : _root_.Riemann
   RH.HconvCore.intertwining_hconv_rh (fun n y v => ngram T n (R.Φ n y v)) (fun n y v => ngram_nonneg T n _)
     fun y v hy hv => tendsto_weilForm T R hy hv
 
+/-! ## Which part is open -/
+
+/-- **The inequality half is RH.** Maps whose normalised Gram forms stay below the Weil form on every window give RH (page 0
+already: `0 ≤ ngram 0 ≤ W`). -/
+theorem riemannHypothesis_of_below (Φ : ∀ n, ℝ → (ℝ → ℝ) → T.ι n → ℝ)
+    (below : ∀ y v, 1 < y → IsWindow y v → ∀ n, ngram T n (Φ n y v) ≤ weilForm y v) : _root_.RiemannHypothesis :=
+  RH.Connections.thesisRH_iff_rh.1 <| RH.Thesis.TheSwing.stability_iff_rh.1 fun x hx g hg =>
+    (ngram_nonneg T 0 _).trans (below x g hx hg 0)
+
+theorem avg_zero (n : ℕ) : avg T n (fun _ => 0) = fun _ => 0 := by
+  funext i; simp [avg]
+
+theorem ngram_zero (n : ℕ) : ngram T n (fun _ => 0) = 0 := by
+  simp [ngram, gram]
+
+/-- **Under RH the zero map meets every condition but the last.** It is linear, a martingale, intertwines `T_q`, is mass-zero,
+and its normalised Gram forms (all `0`) stay below the Weil form. So beyond RH the Iwasawa `hconv` asks exactly `reach`: that
+the normalised Gram forms rise all the way to the Weil form. -/
+theorem zero_meets_all_but_reach (hRH : _root_.RiemannHypothesis) :
+    (IsMartingale T fun _ => fun _ => (0 : ℝ)) ∧
+    (∀ n (i : T.ι n), (0 : ℝ) = ∑ j, ((T.page n).count i j : ℝ) * 0) ∧
+    (∀ n, ∑ i, (T.page n).mass i * (0 : ℝ) = 0) ∧
+    (∀ y v, 1 < y → IsWindow y v → ∀ n, ngram T n (fun _ => 0) ≤ weilForm y v) := by
+  have hst := RH.Thesis.TheSwing.stability_iff_rh.2 (RH.Connections.thesisRH_iff_rh.2 hRH)
+  refine ⟨fun n => (avg_zero T n).symm, fun n i => by simp, fun n => by simp, fun y v hy hv n => ?_⟩
+  rw [ngram_zero]
+  exact hst y hy v hv
+
 end RH.IwasawaHconv
