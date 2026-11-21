@@ -1,0 +1,5 @@
+mu_2: mass = 1.000000000000; I = int log(8 - t^2) dmu_2 = 1.386294361125; int (8 - t^2) dmu_2 = 5.000000000001
+q = 2: int log(4q - t^2) dmu_q = 1.386294361125,  log q = 0.693147180560,  ratio to log q = 2.000000000
+q = 3: int log(4q - t^2) dmu_q = 1.909542504887,  log q = 1.098612288668,  ratio to log q = 1.738140493
+q = 5: int log(4q - t^2) dmu_q = 2.502012117693,  log q = 1.609437912434,  ratio to log q = 1.554587535
+q = 7: int log(4q - t^2) dmu_q = 2.870814228022,  log q = 1.945910149055,  ratio to log q = 1.475306673
