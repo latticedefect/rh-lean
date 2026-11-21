@@ -1,0 +1,15 @@
+x = 4800, B = 250: corr(LP profile, projected Moebius profile) = 0.999920, relative L2 difference = 0.0074
+  d =     1:  LP R =       1.9961   projected R* =       1.9909   R* =       1.2963
+  d =     2:  LP R =       1.9921   projected R* =       1.9917   R* =       2.4720
+  d =     5:  LP R =       1.9804   projected R* =       1.9943   R* =       2.2218
+  d =    10:  LP R =       1.9607   projected R* =       1.9986   R* =       1.8600
+  d =    50:  LP R =       1.9794   projected R* =       2.0017   R* =       1.9783
+  d =   100:  LP R =       2.0141   projected R* =       2.0062   R* =       2.0155
+  d =   200:  LP R =       1.9721   projected R* =       1.9770   R* =       1.9731
+  d =   500:  LP R =       1.9148   projected R* =       1.9086   R* =       1.9086
+  d =  1000:  LP R =       1.7999   projected R* =       1.7999   R* =       1.8000
+  d =  2000:  LP R =       1.1999   projected R* =       1.2000   R* =       1.2000
+  d =  3000:  LP R =       0.6001   projected R* =       0.6000   R* =       0.6000
+  d =  4000:  LP R =       0.2001   projected R* =       0.2000   R* =       0.2000
+  d =  4700:  LP R =       0.0218   projected R* =       0.0213   R* =       0.0213
+LP profile: E = 9.802;  projected Moebius: E = 1.912, min slack over q = -0.1355 (negative = infeasible at 2054 of 4999 q)

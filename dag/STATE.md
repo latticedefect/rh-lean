@@ -45,6 +45,8 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.FamilyUpper.everyCharacter_of_char_upper (intake): from Gz + 2 Re gChi(χ) ≤ C x^{1/2+ε} at all large x, OPEN
     ← RH.LevelZ.everyCharacter_of_systems (intake, standard axioms): from integer Stepanov systems on windows (Siegel's lemma;
       (a) collapse p^{mult p} ∣ Z, (b) Z ≠ 0, (c) log|Z| ≤ m·main + m x^{1/2+ε}), OPEN (system_on_windows); N4 in its one slot
+      quick tests (level_z/NOTES.md): integer and Gaussian Vandermondes have linear excess (best 0.0083 x, 0.047 x); a smooth
+      distance profile Π d^{R(d)} reaches ≈ 0.03 √(s x) at knot spacing s, and the optimal profile is the Möbius profile
 ```
 
 `lake build FinalCheck` (run 2026-11-13; `lake build` passes, 16689 jobs):

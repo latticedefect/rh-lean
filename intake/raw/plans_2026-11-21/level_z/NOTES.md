@@ -84,3 +84,32 @@ every ideal `D_𝔮 = m(X/N𝔮 − 1) + ½ Σ_c (K_c − K/N𝔮)²` (`m = Σk�
   density is about `0.74, 0.49, 0.29, 0.13` at `r² = 0, ¼, ½, ¾`.
 - Reading: the lattice structure of `ℤ[i]` does not balance the residue classes better than an interval; the best Gaussian
   coefficient `0.0468` is about six times the integer points' `0.0083`, still linear. Non-radial shapes not tried.
+
+## Quick test: the plaquette readings as distance profiles (Tom: "you're missing something on the plaquette", "try all 3, they might be the same things to be honest"; scratch, not a receipt)
+**They are one thing.** Every product of integer differences is `Z = Π_d d^{R(d)}` for a distance profile `R(d)` (the sum of
+the exponents of the pairs at distance `d`), and only `R` matters: `log Z = Σ_d R(d) log d`, `v_p(Z) = Σ_k D_{p^k}` with
+`D_q = Σ_{j≥1} R(jq)`, and `Z` is an auxiliary for the `Gz` door with no knowledge of the primes when `D_q ≥ m(x/q − 1)⁺` for
+every integer `q ≥ 2` (then every `v_p ≥ 0`, so `Z` is an integer even when `R` has signs). The three readings are choices of
+`R`: reduced cycles on `ℤ` are straight segments, so the reduced-walk product is the Vandermonde (`R = k⋆k`, tested above);
+link phases twist `R(d)` by a phase; a signed pair of products is `R = k⋆k − l⋆l`.
+
+**Unrestricted, the profile problem is exact and circular.** As a linear program in `R` (minimise `log Z − m·main` subject to
+the `D_q` inequalities for all `q`), its dual constraints `Σ_{q | d, q ≥ 2} y_q = log d` have the unique solution `y = Λ`, so the
+optimum is the Möbius profile `R*(d) = m Σ_j μ(j)(x/(jd) − 1)⁺` with `E = m·Gz(x)` exactly: the method loses nothing, and the
+optimal profile is the primes.
+
+**Restricted to a smooth basis** (piecewise-linear hats on `B` knots spaced `s` integers apart, too coarse to see individual
+integers; `log Z` then a smooth sum): `scratch/profile_lp.py`, `.out` (`L = 3000`, `x ≈ 3400 … 3600`): `c = E/x = 0.0763,
+0.0210, 0.0097, 0.0062, 0.0042` at `B = 5, 10, 20, 40, 80`, below the Vandermonde family's `0.00829` from `B = 40`; the signed
+and the `R ≥ 0` programs give the same optimum (signs are not used). `scratch/profile_lp_scaling.py`, `.out` (fixed spacing):
+`E/√x = 0.198, 0.185, 0.173, 0.182` at `s = 40`, `x = 1175 … 9600`, and `0.158, 0.148, 0.142` at `s = 20`, `x = 1150 … 4800`;
+so `E ≈ 0.03 √(s x)` on this range, with the true `Gz(x)` between `0.8` and `2.5`. Each value is a valid upper bound on
+`Gz(x)` at its `x`.
+
+**What the optimal profile is.** `scratch/profile_vs_mobius.py`, `.out` (`s = 20`, `x = 4800`): the program's profile is the
+Möbius profile seen through the knots (correlation `0.99992` with the least-squares projection of `R*`, relative difference
+`0.74%`); the projection itself fails the `D_q` inequalities at 2,054 of 4,999 moduli (least slack `−0.136`), and the program's
+repair costs `E − Gz ≈ 7.5`. Reading: a smooth auxiliary at resolution `s` is `Gz` plus a slack of order `√(s x)` (measured
+to `x ≈ 10⁴`), and the profile that achieves it carries `μ(j)` for `j` up to about `√(x/s)`; bounding its size for all large
+`x` without the primes is bounding the Möbius profile, of the strength of N4 itself. The auxiliary slot is not where the loss
+is; the open input is the same `Gz` bound, now in the form of a bound on a smoothed Möbius profile.
