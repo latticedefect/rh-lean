@@ -1,0 +1,6 @@
+import Theorems.Thm_RH_riemann_hypothesis
+import Theorems.Thm_RH_generalized_riemann_hypothesis
+import Theorems.Thm_RH_KerrModeMap_hecke_eq_cos
+#print axioms RH.riemann_hypothesis
+#print axioms RH.generalized_riemann_hypothesis
+#print axioms RH.KerrModeMap.hecke_eq_cos
