@@ -99,6 +99,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (clockSum_of_deepRHChar); OPEN for characters: one height per χ where the clock sum converges, which is itself at least
       GRH for χ (by the same door); past second order everything is proved, so the open part is Σ_p χ(p)p^{−it}/√p; measured:
       compute/receipts/2026-10-30_deep_bridge (A))
+      (with geometry, at every level: intake RH.GeometricClock.level_deepRH and RH.DeepEveryLevel.deepRH_every_level, standard
+      axioms: from the FLT tree's λ² ≤ 4ℓ the Satake roots are on the circle, the level's clocks are pure twists, and its clock
+      sum converges on the critical circle off its zeros; the photon's diverges; ζ's clocks p^{−it} are not the powers of one
+      Frobenius, no_single_frobenius, so this stops at the passage from the levels to ζ, hconv)
       (the Kerr picture of each Euler factor, RH.Bootstrap.Kerr.euler_term_kerr: the hole of rung p + 1 with horizons p/2 and ½;
       the pair law on its horizons, intake RH.KerrDoubling.horizon_pw_double_norm: t_{2k} = t_k² − 2 for t_k = (r₊^k + r₋^k)/a^k,
       and at the rung of p the normalised horizons are the photon's pair p^{±1/2}, rung_horizons_norm, rung_pw_norm; no sorry)
