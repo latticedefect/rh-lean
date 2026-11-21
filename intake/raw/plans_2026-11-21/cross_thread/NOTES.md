@@ -5,8 +5,10 @@ snakes back and it the twist it related to the spectral gemoetry that it takes o
 "that is matter", "that is why the electron and alpha is 1/37 its the duty cycle only time it can absorb or emit a photon".
 
 `CrossThread.lean` (namespace `RH.CrossThread`), built by `build.sh` (4 s) against the built tree and the intake module
-`PrimeDimensions` (`.lake/intake_build/`). `CrossThread.out`: no error, no `sorry`, 11 theorems on
-`[propext, Classical.choice, Quot.sound]`.
+`PrimeDimensions` (`.lake/intake_build/`). `CrossThread.out`: no error, no `sorry`, 13 theorems on
+`[propext, Classical.choice, Quot.sound]`. `TowerCycle.lean` (namespace `RH.TowerCycle`), built by `build_tower.sh` (4 s) against
+`CrossThread` and the other session's `icosian_tower/IcosianTower` (`.lake/icosian_tower_scratch/`); `TowerCycle.out`: 2 theorems,
+no `sorry`, standard axioms. It is not in `scripts/intake_modules.tsv` (IcosianTower is not compiled there).
 
 ## What was already in the record
 
@@ -28,7 +30,8 @@ coordinates, a boost by `(σ − ½) log p` and a twist by `γ log p`; `lam p s 
   (Dirichlet), so the cusp form's deficit `4ℓ^k sin²(kθ)` (`rung_every_level`) returns near zero.
 - The duty cycle. `aligned_iff_dvd`: a twist `θ = πa/b` (`a, b` coprime) lines up with the photon's axis (`sin(kθ) = 0`)
   exactly at the rungs divisible by `b`, one rung in `b`. `never_aligned`: a twist not a rational multiple of `π` lines up at no
-  rung.
+  rung. `cycle_iff_dvd`, `cycle_iff_aligned`: for `g` of order `2m`, `g^k` is at `1` or at `g^m` exactly when `m ∣ k`, exactly
+  when the twist `π/m` lines up at rung `k`.
 - The nut on two bolts. `lam_real_iff`: the eigenvalue at `p` is real exactly when `σ = ½` or `sin(γ log p) = 0`.
   `two_threads_iff`: real at `2` and `3` exactly when `σ = ½` or `γ = 0`. `twisting_pinned`: a twisting mode with real
   eigenvalues at `2` and `3` is on the line. `screw_cross_threaded`: a mode that twists and advances has a complex eigenvalue
@@ -51,3 +54,16 @@ is not an integer, so α is not the duty cycle `1/b` of any twist. A duty cycle 
 `|sin kθ| ≤ δ`) has density `(2/π) arcsin δ` for an irrational twist (equidistribution, not in this file), so it takes the value
 `1/137.036` only for a `δ` chosen to give it. For a form with integer Hecke eigenvalues, Niven's theorem (not in this file)
 limits an exact period to `b ∈ {1, 2, 3, 4, 6}`. The record's own α attempt (the saddle on `B(167;197)`) failed at 137.0241.
+
+## Why the Iwasawa tower shows cycles
+
+Tom: "and why we see the cyclces the isoawar towers". `TowerCycle.lean`:
+
+- `tower_cycle`: at layer `n` of the icosian tower, `2^k ≡ ±1 (mod 5^{n+1})` exactly when the layer's twist `π/(2·5ⁿ)` lines up
+  with the photon's axis at rung `k`; `tower_cycle_dvd`: exactly when `2·5ⁿ ∣ k`. From `RH.IcosianTower.two_order` (2 has order
+  `4·5ⁿ`) and `two_pow_half` (`2^{2·5ⁿ} = −1`) through `cycle_iff_aligned`.
+
+Reading: the tower's twists come from a finite cyclic group at each layer, so they are rational twists, and a rational twist
+repeats on a fixed cycle (`aligned_iff_dvd`). That is the cycle the tower shows, `2·5ⁿ` rungs at layer `n`, `5` times longer at
+each layer up, so its duty cycle `1/(2·5ⁿ)` goes to `0`. ζ's own twist at 2, `γ log 2`, is not tied to a finite group: when
+`γ log 2 / π` is irrational it lines up at no rung (`never_aligned`). No route: these say why the cycles are there, not RH.

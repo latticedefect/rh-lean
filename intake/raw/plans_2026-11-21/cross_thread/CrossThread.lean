@@ -24,7 +24,8 @@ light-cone coordinates, the motion `p^(s−½)`: a boost by `(σ − ½) log p` 
   mode with real eigenvalues at two primes cannot advance (`twisting_pinned`); one that both twists and advances is
   cross-threaded at `2` or `3` (`screw_cross_threaded`).
 * The duty cycle: a twist `πa/b` lines up with the photon's axis exactly once every `b` rungs (`aligned_iff_dvd`); a twist not
-  a rational multiple of `π` never does (`never_aligned`).
+  a rational multiple of `π` never does (`never_aligned`). A cycle of order `2m` is back at `1` or at its half-way point exactly when the twist
+  `π/m` lines up (`cycle_iff_dvd`, `cycle_iff_aligned`).
 * The two threads are the spectral geometry: real at `2` and `3` exactly when the Casimir `s(1 − s)` is real
   (`two_threads_iff_casimir`), and RH is: every nontrivial zero has real eigenvalues at `2` and at `3`
   (`rh_iff_two_threads`), with no bound on their size (the record's `rh_iff_zeros_confined` asks the bound at one prime).
@@ -126,6 +127,36 @@ theorem never_aligned {θ : ℝ} (hθ : Irrational (θ / π)) {k : ℕ} (hk : 1 
   push_cast
   rw [div_eq_div_iff hk' hπ]
   linear_combination hn
+
+/-- **A cycle of finite order is a duty cycle.** For `g` of order `2m`, `g^k` is back at `1` or at the half-way point `g^m`
+exactly when `m ∣ k`. -/
+theorem cycle_iff_dvd {G : Type*} [Monoid G] {g : G} {m : ℕ} (hg : orderOf g = 2 * m) (k : ℕ) :
+    (g ^ k = 1 ∨ g ^ k = g ^ m) ↔ m ∣ k := by
+  have hm2 : m ∣ 2 * m := Dvd.intro_left 2 rfl
+  constructor
+  · rintro (h | h)
+    · have := orderOf_dvd_of_pow_eq_one h
+      rw [hg] at this
+      exact hm2.trans this
+    · have h2 : g ^ (m + k) = 1 := by
+        rw [pow_add, h, ← pow_add, ← two_mul, ← hg, pow_orderOf_eq_one]
+      have := orderOf_dvd_of_pow_eq_one h2
+      rw [hg] at this
+      exact (Nat.dvd_add_right (dvd_refl m)).1 (hm2.trans this)
+  · rintro ⟨c, rfl⟩
+    rcases Nat.even_or_odd c with ⟨d, rfl⟩ | ⟨d, rfl⟩
+    · left
+      rw [show m * (d + d) = 2 * m * d by ring, pow_mul, ← hg, pow_orderOf_eq_one, one_pow]
+    · right
+      rw [show m * (2 * d + 1) = 2 * m * d + m by ring, pow_add, pow_mul, ← hg, pow_orderOf_eq_one, one_pow, one_mul]
+
+/-- **The cycle is the alignment.** For `g` of order `2m` (`m > 0`), `g^k` is at `1` or at `g^m` exactly at the rungs where the
+twist `π/m` lines up with the photon's axis. -/
+theorem cycle_iff_aligned {G : Type*} [Monoid G] {g : G} {m : ℕ} (hm : 0 < m) (hg : orderOf g = 2 * m) (k : ℕ) :
+    (g ^ k = 1 ∨ g ^ k = g ^ m) ↔ Real.sin (k * (π / m)) = 0 := by
+  have h := aligned_iff_dvd (a := 1) hm isCoprime_one_left k
+  simp only [Int.cast_one, mul_one] at h
+  rw [cycle_iff_dvd hg, h, Int.natCast_dvd_natCast]
 
 /-! ## The nut on two bolts -/
 

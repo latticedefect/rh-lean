@@ -65,7 +65,8 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       real at 2 and at 3, with no bound (beside RH.LightCone.rh_iff_zeros_confined, one prime with the cone bound): real at
       both exactly when the Casimir is real (two_threads_iff_casimir); a twisting mode real at both is on the line
       (twisting_pinned), one that twists and advances is cross-threaded at 2 or 3; the photon's deficit is a pure boost,
-      −4ℓ^x sinh²(x log ℓ / 2) (photon_deficit); open input: the zeros' reality at 2 and 3, which is RH
+      −4ℓ^x sinh²(x log ℓ / 2) (photon_deficit); open input: the zeros' reality at 2 and 3, which is RH; the icosian tower's
+      cycles are duty cycles (intake RH.TowerCycle.tower_cycle: 2^k ≡ ±1 mod 5^{n+1} iff the twist π/(2·5ⁿ) lines up at rung k)
     ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
       pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
