@@ -72,3 +72,25 @@ How it goes: for `Re s > 2`, `s · zetaReg · Π L(χᵢ) · (transform) = famR`
 prime letters are the Brandt level counts of `plans_2026-11-20/level_join/` (dimension minus mass for `χ₋₄`, `χ₋₃`).
 
 The doors' open inputs: the lower bounds on the tails, and that the family has no common zero right of `½`.
+
+## `TOPG_AUDIT.md`: where their square-root bound is proved
+
+Tom: "And the audit write it up as a file not just vanishing context". The audit of their `UpperTheory.Top.TopG` (the
+statement behind the Stepanov count, node N4s of `alpo_skeleton/`) is the standalone file `TOPG_AUDIT.md` in this folder:
+written by an Opus agent reading their tree as text only (nothing built, imported or run), every link with file:line, a
+genuine / degenerate / undecided table, and a "Not read" list saying where to resume. Nothing in it was checked by Lean.
+
+What it found, in its own terms:
+- Their inequality "inert-prime count `ASK ≤ MAIN + x^{1/2+ε}·(scale)`" is stated for the actual primes and the actual Artin
+  symbol of an abelian field inside `ℚ(ζ_N)` (`Ident`, `cftData`, `HostRaw.art_spec`); `MAIN` carries the actual `L′/L(1, χ)`.
+- It follows by real-number algebra (`each_unit_bound_statement`) from the `SizeData₂` part of `ChainTied`, which `linkCore`
+  produces at each scale from properties of a family of `D7` records.
+- Those properties come from `HypsAlt`, whose class is defined as the families having all the required properties
+  (`ClassSel.lean:20`), so its fields hold by construction. The substance is the proof that such families exist for the
+  actual hosts: inside a 79,669-module cone (539 MB), not read.
+- Not settled: where `Bk u ≠ 0` (the auxiliary map of the slope inequality) is discharged, and whether the `D7` records on
+  the main path are genuine or toy-filled (toy records exist elsewhere in their tree).
+- The mechanism, as far as read, is a slope inequality (gains at inert places paid for by the height of a map between
+  Hermitian lattices), with multiplicity `m ≈ x^{1/2−ε/16}`; the deep inputs are global Artin reciprocity (305 modules) and
+  Galois representations for regular algebraic polarized cuspidal `π` over CM fields (66,168 modules), both proved terms in
+  their text, neither read.
