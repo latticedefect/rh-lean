@@ -27,6 +27,9 @@ TORUS = ('intake', 'raw', 'plans_2026-11-21', 'exponent_torus', 'scratch', 'toru
 LADDER_NAMES = ['RH.ChessboardRungs.pairLadder_of_onRung', 'RH.ChessboardRungs.onRung_zero_iff', 'RH.ChessboardRungs.onRung_double',
                 'RH.ChessboardRungs.rungs', 'RH.ChessboardRungs.pairLadder_eq_two_iff']
 IWASAWA = ('intake', 'raw', 'plans_2026-11-21', 'iwasawa_node')
+TOWER_NAMES = ['RH.TowerDoors.familyPencil_nonneg', 'RH.TowerDoors.riemannHypothesis_of_tower',
+               'RH.TowerDoors.tower_input_iff_rh', 'RH.TowerDoors.IcosianIwasawa.totalMass_eq',
+               'RH.TowerDoors.riemannHypothesis_of_icosian_tower']
 GEO_NAMES = ['RH.KerrModeMap.hecke_eq_cos', 'RH.ExponentLadder.pw_double_norm', 'RH.ExponentDeficit.deficit_eq',
              'RH.HconvCore.hconv_iff_coin_pays']
 
@@ -391,6 +394,12 @@ def main():
   <span class="mono">intake/raw/plans_2026-11-21/iwasawa_node/</span>) states the outside tree's count over the pages of the 2-power
   cyclotomic tower, with the pages through the icosian field (√5 in the page, the golden level) beside it.</p>
   {iwasawa_html}
+  <p class="lede">The tower doors rewritten on such towers (<span class="mono">intake/raw/plans_2026-11-21/tower_doors/</span>): what a door
+  uses of a level is a half-step family at one prime with the bound of Ramanujan, so it runs on any tower of them, the icosian levels
+  𝔭ⁿ⁺¹ over ℤ[φ] included (their bound of Ramanujan, Blasius's for Hilbert modular forms over ℚ(√5), is an input). The pages' mass
+  grows as N𝔭ⁿ, proved from the degeneracy maps. The door's input is still a convergence to ζ's deficit, as strong as RH and no
+  stronger (<span class="mono">tower_input_iff_rh</span>): a different tower changes which pages carry the limit, not what the limit must be.</p>
+  {L.lean_card(TOWER_NAMES)}
 </section>'''
     body = geo + f'''
 <section id="landed">

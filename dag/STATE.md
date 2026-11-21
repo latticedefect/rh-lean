@@ -53,6 +53,10 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.IwasawaNode.everyCharacter_of_iwasawa (intake, standard axioms): the outside tree's Iwasawa-tower count VWin (Ш lengths
       of Tate twists over the 2-power cyclotomic pages, an input here) with UnitLink and HostSupply, OPEN; through the icosian
       field VWinIcosian (√5 ∈ E, the golden level); iwasawaCount_zero: with the lengths abstract the count is free
+    ← RH.TowerDoors.riemannHypothesis_of_icosian_tower (intake, standard axioms): the tower door on the icosian Iwasawa tower
+      (pages the icosian levels 𝔭ⁿ⁺¹ as half-step families at a split prime q, the bound of Ramanujan an input, degeneracy maps
+      with totalMass_eq: the pages' mass grows as N𝔭ⁿ), and on any tower of families (riemannHypothesis_of_tower), OPEN (hconv
+      along the tower); tower_input_iff_rh: the input is a DeficitLimit q, as strong as RH and no stronger
       (beside it, intake RH.IcosianTower, from ym_gap 266746aa1: the cyclotomic ℤ₅-tower over ℚ(√5), 2 inert up the tower,
       Ramanujan at every layer from the levels' bound, tower_of_level_bound; IwasawaZero ⇒ μ = λ = ν = 0; per level)
 ```
