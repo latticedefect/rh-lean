@@ -1,0 +1,15 @@
+Result of scratch/lmfdb_rungs.sql (one row, as returned 2026-11-20):
+levels 1224, qmin 11, qmax 9973
+rung1_mismatch 0
+rung2_mismatch 0
+largest |trace| / (dim * (k+1) * 2^(k/2)): r1 0.7071 (k=1), r2 0.3333, r3 0.2652, r4 0.2167, r5 0.2848
+sums over the 1224 levels: s1 = sum tr a_2 = -1202; s2c = sum (tr a_4 - dim) = -1807; s3 = sum tr a_8 = -3498;
+  s4c = sum (tr a_16 - dim) = -5249; s5 = sum tr a_32 = -7648
+ranges over the levels: tr a_2 in [-3, 1]; tr a_4 - dim in [-6, 3]; tr a_8 in [-15, 9]; tr a_16 - dim in [-30, 21]; tr a_32 in [-56, 42]
+
+Sample rows (level, dim, tr a_2, tr a_4, tr a_8, tr a_16, tr a_32), same table:
+11, 1, -2, 2, 0, -4, 8
+23, 2, -1, -1, 0, -3, 9
+37, 2, -2, 0, 0, 0, 8
+251, 21, 0, 24, 6, 34, 22
+9973, 830, 0, 830, 6, 834, 2
