@@ -78,3 +78,27 @@ Nothing in the record builds such a `Z`; the closest objects are the factorial (
   primes are added, toward a bound with error `x^{1/2+ε}`, not on the Weil form at a fixed level; the tree's Ramanujan bound on
   its quotients is a per-level size (item 2 of §2), not the divisibility (item 1) and not the sum over the levels up to `x`
   (the pencils' `x²/2`).
+
+## 6. "It takes all the primes below it", and the determinant from Stepanov (Tom, 2026-11-21)
+- **All the primes.** In N4's slot every prime `p ≤ x` enters: `levelCount ψ x` sums over `n ∈ [1, ⌊x⌋]`, so `Z` must carry
+  every prime below `x` to about `m` times its weight (the factorial `⌊x⌋!` is that product with `m = 1`). On the Weil-form side
+  the Banach run says the same (`compute/receipts/2026-11-16_grassmann_banach/RESULTS.md` §1): the least value of the form with
+  the Euler determinant over a set `S` of primes is negative for **every proper subset** of the primes `≤ n` at every
+  `n = 3 … 8`, and positive only for all of them (`W_n`: `9.85e−8, 3.13e−12, 8.18e−17, 1.05e−21, 1.37e−26, 1.28e−31` at
+  `n = 3 … 8`). No prime-by-prime path stays nonnegative; only the complete determinant does.
+- **Stepanov's determinant over `𝔽_q`, in the record (sealed, `Vendor/Nov01/Stepanov*.lean`, `Vendor/P2M/.../WeilStepanov`).** The
+  auxiliary is a nonzero solution of a linear system with fewer constraints than unknowns
+  (`exists_nonzero_solution_of_finrank_lt`, `stepanov_system_has_solution`, `stepanov_constructed_nonzero`), vanishing to
+  order `ℓ` at every rational point by the collapse `hasseDeriv b (X^q) = 0`, so `ℓ · #points ≤ degree` (Hasse–Weil).
+- **Over `ℤ`, all primes at once (in the record, `Vendor/Nov03/StepanovChase.lean`).** The collapse is false in characteristic 0
+  (`hasseDeriv_X_pow_ne_zero_charZero`), but the Adams operation `ψ^p = expand p` lifts Frobenius mod every prime
+  (`adams_lifts_frobenius`) and the collapse holds mod `p` (`adams_collapse_mod_p`: `hasseDeriv b (X^{p^n}) ≡ 0 mod p` for
+  `0 < b < p^n`). This is item 1 of §2 (divisibility for a reason) at every prime at once.
+- **The size over `ℤ` (Mathlib at the pin).** Siegel's lemma, `Int.exists_ne_zero_int_vec_norm_le`: an integer matrix `A` with
+  more columns `n` than rows `m` has an integer `t ≠ 0` with `A t = 0` and `‖t‖ ≤ (n · max 1 ‖A‖)^{m/(n−m)}`. It is the integer
+  form of `exists_nonzero_solution_of_finrank_lt` with a bound: item 2 of §2 (size from the construction).
+- **Missing, as Lean statements:** (a) the integer system whose Siegel solution is an auxiliary `P ∈ ℤ[X]` (or a matrix of values)
+  such that a number `Z` built from it is divisible by `p^{≈ m·weight}` for every prime `p ≤ x` the level counts (from the Adams
+  collapse); (b) `Z ≠ 0` (the integer form of `stepanov_constructed_nonzero`); (c) the bookkeeping `log |Z| ≤ m · levelMain ψ x +
+  m x^{1/2+ε}` from Siegel's bound, with `m ≈ √x`. With (a)–(c) a term of `LevelAuxM` follows, and `windowBound_of_levelAux`,
+  `everyCharacter_of_stepanov` take it to the GRH root's statement.
