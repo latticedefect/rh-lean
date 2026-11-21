@@ -75,6 +75,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       (twisting_pinned), one that twists and advances is cross-threaded at 2 or 3; the photon's deficit is a pure boost,
       −4ℓ^x sinh²(x log ℓ / 2) (photon_deficit); open input: the zeros' reality at 2 and 3, which is RH; the icosian tower's
       cycles are duty cycles (intake RH.TowerCycle.tower_cycle: 2^k ≡ ±1 mod 5^{n+1} iff the twist π/(2·5ⁿ) lines up at rung k)
+    ← RH.ModeClock.rh_iff_zeros_clocks (intake, standard axioms): RH iff every nontrivial zero's flow t ↦ e^{(ρ−½)t} (at t = log p
+      the light-cone coordinate p^(ρ−½)) comes back; a flow comes back exactly on the line (periodic_iff_line), off it it never
+      repeats, the photon's goes straight along the ray to √p (real_iff_ray, photon_at_prime); in imaginary time Wick rotation
+      swaps the real modes and the line (flow_wick, wick_photon: the photon is ½ + i/2); open input: the zeros' flows come back,
+      which is RH
     ← RH.DRHDoors.riemannHypothesis_of_deepRHZeta (intake, standard axioms): the deep RH for ζ in the record's form (the
       pole-corrected Euler products converge locally uniformly on Re s > ½, the comparator's DRH_zeta_for_comparator) gives
       RH through the sealed RH.DeepRH.zeta_pole_corrected_door; with the deep RH for characters on the critical line
