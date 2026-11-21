@@ -12,12 +12,12 @@ the specification; the definitions and proofs here are ours.
 | `StatementOC.lean`: `Sz`, `Gz` | `Sz x = Σ Λ(n)(x/n − 1)`, `Gz = Sz − x log x + (1 + γ)x` | sealed `RH.GzDoor.Sz`, `Gz` (the same) |
 | `StatementU.lean`: `ZetaLandau`, `ZetaLandauEps` | a one-sided bound `s₀ Gz ≤ C x^θ` gives `ζ ≠ 0` right of `θ` | sealed `RH.GzDoor.riemannHypothesis_of_Gz_bound`; intake `RH.Remark` (with an exponent) |
 | `StatementU.lean`: `Gzbar`, `wavg`, `GzLipschitz`, `SampleAverageApprox`, `RiemannSumApprox`, `ZetaLandauBar`, `ZetaLandauBarEps` | the dilation average `Gzbar x = ∫₁² u·Gz(x/u) du`, its Riemann-sum quadrature, Landau for the average | **`GzbarQuadrature.lean`** (below) |
-| `StatementOC.lean`: `OCStep`, `OCStepUpper`, `OCAvg`, `OCAvgUpper`, `RiemannHypothesisOfLowerBounds` | Landau for the tails `Gz − Gchi(χ)` (coefficients `Λ(n)(1 − χ(n)) ≥ 0`): a one-sided bound makes the zeros of `ζ` and `L(χ)` agree with multiplicity; RH from lower bounds for a family with no common zero | `TailsLandau.lean`, being written |
+| `StatementOC.lean`: `OCStep`, `OCStepUpper`, `OCAvg`, `OCAvgUpper`, `RiemannHypothesisOfLowerBounds` | Landau for the tails `Gz − Gchi(χ)` (coefficients `Λ(n)(1 − χ(n)) ≥ 0`): a one-sided bound makes the zeros of `ζ` and `L(χ)` agree with multiplicity; RH from lower bounds for a family with no common zero | **`TailsLandau.lean`** (below) |
 | `Statement.lean`: `LandauStep`, `LandauStepEps`, `RHofG` | Landau for the heads `S χ` (coefficients `Λ(n)(1 + χ(n))`) | sealed `GenDoor`, `QiDoor`; the other session's `family_door/FamilyDoor.lean` |
 | `StatementFL.lean`: `FamilyLandauC` | a complex family combination `Gz − Re Σ cᵢ GchiC(χᵢ)` | `family_door/FamilyDoor.lean` (natural weights) |
 | `StatementFL.lean`: `FamilyLandauCW3` | the same asked only of a weighted average over `m ≥ x^{1−θ−ε}` sample points | not yet; needs the two rows above |
 | `StatementCM.lean` | CM types, the forced sums | `plans_2026-11-20/forced_sums/ForcedSums.lean` |
-| `DefsOC.lean`: `MellinSgen`, `LSeriesTwistRe`, `LandauEq`, `LogDerivResidue`, `OrderLogDeriv` | the lemmas behind the tails step | with `TailsLandau.lean` |
+| `DefsOC.lean`: `MellinSgen`, `LSeriesTwistRe`, `LandauEq`, `LogDerivResidue`, `OrderLogDeriv` | the lemmas behind the tails step | inside `TailsLandau.lean` (`landau_cont`, the residue lemma, `orders_of_bound`) |
 
 ## `GzbarQuadrature.lean` (namespace `RH.GzBar`)
 
@@ -45,3 +45,30 @@ about `x m²`, so it is a different average from `Gzbar`'s. Not done: their door
 Chebyshev-weighted average; `FamilyLandauCW3`.
 
 The doors' open input is the one-sided bound itself; nothing here supplies it.
+
+## `TailsLandau.lean` (namespace `RH.TailsLandau`)
+
+Written by an Opus agent to their statements; built here with `sh intake/raw/plans_2026-11-20/alpo_formalism/build_tails.sh`
+from the repository root, 24 s (it compiles the other session's `family_door/FamilyDoor.lean` to
+`.lake/alpo_formalism_scratch/` and imports it, with the sealed `ChiL`, `ChiNeg3`); no error, no warning; `TailsLandau.out`:
+the fourteen printed theorems on `[propext, Classical.choice, Quot.sound]`; 52 theorems. Their tree states `OCStep`, `OCAvg`
+and `RiemannHypothesisOfLowerBounds` and (by grep) proves none of them; it proves only the `ζ` case. The argument here is ours.
+
+| statement | what it says |
+|---|---|
+| `Schi`, `Gchi`, `tailsFluct`, `tailsCoeff`, `tailsCoeff_nonneg`, `tailsFluct_eq` | `tailsFluct χ x = Gz x − Gchi χ x` is the Riesz sum of `Λ(n)(1 − Re χ(n)) ≥ 0` less its `x log x` and linear terms: the tails count of the coin |
+| `oc_avg` (their `OCAvg`), `oc_step` (their `OCStep`) | for real `χᵢ ≠ 1`, weights `wᵢ ≥ 0`, `θ > 0`: if `Σ wᵢ (Gz − Gchi χᵢ) ≥ −C x^θ` on `x ≥ 1`, no `L(χᵢ)` with `wᵢ > 0` has a real zero `t > θ`, and at every `s ≠ 1`, `Re s > θ`: `(Σ wᵢ)·ord_s ζ = Σ wᵢ·ord_s L(χᵢ)`; one coin: `ord_s ζ = ord_s L(χ)` |
+| `oc_avg_upper`, `oc_step_upper` | the upper-bound twins, with no real zero of the `L(χᵢ)` on `(θ, 1)` as a hypothesis |
+| `order_eq_of_tails_lower`, `LFunction_eq_zero_of_tails_lower` | one coin with the bound at `½ + ε` for every `ε`: every zero of `ζ` right of `½` is a zero of `L(χ)` of the same order |
+| **`riemannHypothesis_of_tails_lower`** (their `RiemannHypothesisOfLowerBounds`) | door: lower bounds `Gz − Gchi χᵢ ≥ −C x^{½+ε}` for a family (any index type) of real `χᵢ ≠ 1` such that at every `s` right of `½` some `L(χᵢ, s) ≠ 0` give `RiemannHypothesis` |
+| `order_eq_chiL_of_tails_lower`, `order_eq_chiNeg3_of_tails_lower`, **`riemannHypothesis_of_coin_tails_lower`** | on our coins: lower bounds on the tails of `χ₋₄` and of `χ₋₃`, with no common zero of `L(χ₋₄)`, `L(χ₋₃)` right of `½`, give `RiemannHypothesis` |
+
+What differs from theirs: `θ < 1` and `0 < Σ wᵢ` are dropped (unused); in the lower-bound forms "no real zero" holds for
+every real `t > θ`. `scratch/tails_spec.lean` restates their five `Prop`s on our objects and closes each from these.
+How it goes: for `Re s > 2`, `s · zetaReg · Π L(χᵢ) · (transform) = famR` with `famR` entire (the pole at 1 cancels because
+`L′/L(1, χ)` is real for real `χ`); the Landau step is the sealed
+`nonnegative_mellin_integrable_of_entire_relation_vendored` on `C x^θ − σ·(reader)`; the residue of the continued transform at
+`ρ` is `−W·ord ζ + Σ wᵢ·ord L(χᵢ)`, which must vanish; at the largest real zero the sign is wrong. The tails of a coin on the
+prime letters are the Brandt level counts of `plans_2026-11-20/level_join/` (dimension minus mass for `χ₋₄`, `χ₋₃`).
+
+The doors' open inputs: the lower bounds on the tails, and that the family has no common zero right of `½`.
