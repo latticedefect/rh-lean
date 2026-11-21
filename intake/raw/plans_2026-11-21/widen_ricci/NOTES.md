@@ -52,6 +52,30 @@ every `n ≥ 3`. It is the live path's `widen_core_ge_three`, as strong as RH (`
 
 The door is `widen_iff_ricci`. It restates the live path's widening step (`RH.Stitch.riemannHypothesis_of_widen_core` through
 `RH.Hammer.WidenHammer.widen_iff_dilation`) at Ricci time. What it still needs is the bracket's sign, the open
-`widen_core_ge_three`. Not joined: the Ricci-scaling door `riemannHypothesis_of_ricciScaling_approx`, whose input is a family
-`Q` contracting toward `W_n` along Ricci time. A family `Q n k` flowing the primes as well, at times `t_k → ricciTime λ_n`,
-would be a candidate, not built.
+`widen_core_ge_three`. The Ricci-scaling door is joined in `FlowedPrimes.lean` (next section).
+
+## FlowedPrimes.lean: the Ricci-scaling door on the flow from the flowed primes
+
+Tom: "Yes, build it". `FlowedPrimes.lean` (same namespace) imports `WidenRicci` (compiled by `build.sh` to
+`.lake/widen_ricci_scratch/WidenRicci.olean`) and the record's `RH.Thesis.BanachWiden` door. It has six theorems, none with a
+`sorry`, each on `[propext, Classical.choice, Quot.sound]` (`FlowedPrimes.out`).
+
+- **Any family.** `widen_of_ricciScaling`: for any family `Q`, the door's two hypotheses (`hpos`: `Q n k g ≥ 0` at every `k`
+  given photon-free positivity at `n`; `hscale`: the distance to `W_n(g)` contracts by `e^{−Δ_k}`, `Δ_k ≥ δ > 0`) give the
+  widening step at every `n ≥ 2` with photon-free positivity at `n`. The distance contracts to 0
+  (`contraction_of_ricciScaling`), so `W_n(g)` is a limit of nonnegative numbers. The door can never be weaker than the step.
+- **The flowed primes.** `flowedStart φ n g` is the level-`n` form of the compressed window `h = g(λ_n ·)` with its photon leg
+  removed along a level-`n` window `φ n` (`poleMoment (φ n) ≠ 0`). Every part is flowed together: the primes at `log m` in
+  the compressed frame, the kernel at `u`. `flowedStart_nonneg`: it is nonnegative under photon-free positivity at level `n`
+  (with `integrable_pole`, the photon leg of a window is integrable).
+- **The flow.** `flowFamily Q0 n k g = W_n(g) + e^{−k t_n}(Q0 n g − W_n(g))`, `t_n = ricciTime λ_n`, runs along Ricci time from
+  the start to the level-`n` form with the primes rigid.
+  - `flowFamily_scale`: it meets `hscale` with `Δ_k = t_n`.
+  - `flowFamily_pos_iff`: from a nonnegative start it stays nonnegative at every `k` exactly when `W_n(g) ≥ 0`.
+- **The door.** `riemannHypothesis_of_flowedPrimes`: the Ricci-scaling door on this flow; its one input is `hpos`.
+  `flowedPrimes_input_iff`: that input holds exactly when the widening step holds at every level `n ≥ 2` with photon-free
+  positivity at `n`, the live path's open input, no weaker and no stronger.
+
+What it says: the flow from the flowed primes (positive by the level below) to the rigid primes (the step) is a Ricci flow
+that the door accepts, and `hscale` is free. The whole content sits at the end of the flow, at `k → ∞`, where the primes are
+rigid. The door moves no part of the step to the start; it is a restatement.

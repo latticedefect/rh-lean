@@ -38,6 +38,10 @@ RiemannHypothesis (Mathlib)
                   time t = (λ_n² − 1)/2, λ_n = log(n+1)/log n (the archimedean kernel at u/√(1+2t), the primes rigid at
                   log m/λ); the steps multiply to log N/log 3 (prod_stepDilation); poleOp_dilate: the dilated photon leg is
                   the Ricci-flowed one plus the mass (1 − λ⁻²)/4
+                ≡ RH.WidenRicci.flowedPrimes_input_iff (intake, standard axioms): the record's Ricci-scaling door
+                  (RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx) on the flow from the flowed primes
+                  (flowedStart ≥ 0 by the level below) to the rigid ones: hscale free, hpos exactly the step;
+                  widen_of_ricciScaling: for any family the door's hypotheses force the step
 
 GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the comparator's GRH_for_comparator)
  └ RH.generalized_riemann_hypothesis   OPEN (by sorry), the second root (Tom 2026-11-21)
