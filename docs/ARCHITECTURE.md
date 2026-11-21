@@ -1,6 +1,6 @@
 # Architecture
 
-One repository with one job: a kernel-checked Lean 4 proof of Mathlib's `RiemannHypothesis`, grown as a DAG of frozen
+One repository with one job: a kernel-checked Lean 4 proof of Mathlib's `RiemannHypothesis`, grown as a DAG of
 statements and generated solutions, with nothing trusted beyond Lean's three standard axioms. The layout is Prove2me's
 workspace; the operating shape is the one anthropics/fermats-last-theorem used on top of it; the receipt and ledger
 disciplines are this project's own.
@@ -10,8 +10,8 @@ disciplines are this project's own.
    `theorem RH.riemann_hypothesis : RiemannHypothesis` and nothing else; no file may restate or weaken it. The second root,
    `Theorems/Thm_RH_generalized_riemann_hypothesis.lean` (Tom 2026-11-21), states GRH for Dirichlet `L`-functions right of the
    critical line with Mathlib's `DirichletCharacter.LFunction`, as the comparator challenge's `GRH_for_comparator` does.
-2. **Statements live apart from proofs, and are frozen.** `Theorems/Thm_<id>.lean` holds one theorem; once committed
-   the only later edit is the closing line that proves it from its solution (the edit hook enforces it).
+2. **Statements live apart from proofs.** `Theorems/Thm_<id>.lean` holds one theorem. Nothing is frozen: a statement is
+   edited and retested when a test or a correction needs it (Tom 2026-11-21: "no more frozen bullshit").
 3. **Solutions are generated, never typed.** `Solutions/S_<id>.lean` is produced from a source project by the
    Prove2me pipeline (declaration graph, proof-span oracle, skeleton subtraction) and carries a provenance header.
 4. **Lean is the only status.** Open, reduced, proved is read off the build: `FinalCheck`'s axiom list, the
@@ -29,7 +29,7 @@ disciplines are this project's own.
 | `Vendor/<X>/<M>.lean` | a plan module laid out at Gate A, compiled once (`scripts/pipeline/vendor.py`, Tom 2026-11-01: "yeah please here"): minus the declarations frozen in `Definitions/`, node theorems renamed `<name>_vendored`; a vendored solution is `theorem solution : type_of% @<name>_vendored := @<name>_vendored`; scanned like `Solutions/`; every proof still kernel-checked, once; a later-wave bundle that imports a sealed statement (rule J2) cannot be imported by its own source module, so the declarations depending on it move to `Vendor/<X>/<M>_wave<k>.lean` (`vendor.py <unit> <stage> --wave k`) |
 | `Vendor/FLT/...` | Anthropic FLT's Frobenius↔Hecke closure (the 1217 files behind `CerednikDrinfeld.ssFrobMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_forall_toValuationSubring_eq_comap_moduliPlace`, axioms the trio; and, by `--extra`, the 20 files that state the FLT inputs of `brandt_ramanujan` but not their proofs, Tom 2026-11-19: "Statements only (20 files)", `intake/raw/plans_2026-11-16/brandt_ramanujan/`, less `Def_AlgebraicCurve_Repartitions`, which `Vendor/P2M` already carries (rule P2MDUP: not vendored, importers point at the `Vendor/P2M` copy); 1236 files), anthropics/fermats-last-theorem @ 6e837e753555 (Apache-2.0), library code, Tom 2026-11-01 (relayed): "download and fix this". `scripts/pipeline/vendor_flt.py <layout> --extra <fetched>` places FLT's `Definitions/`, `Theorems/`, `P2M/Sol/` under `Vendor/FLT/` with the import lines rewritten; FLT's five Definitions files frozen here as unit-17 bundles are not duplicated (their importers import our `Definitions.*`); FLT names and namespaces as upstream (not under `RH.`). Every other change is marked `-- PORT:`: rule INST (anonymous instance names follow the module root, `_definitions` → `_vendor`) and the minimal Mathlib-drift fixes (FLT pins Mathlib db584cd) recorded in `scripts/pipeline/vendor_flt_ports.json` (the script re-applies them and `--record` rebuilds the file from the tree); proofs only, never a statement or data. Unit 17's `Vendor/Oct31/GaloisDickson` imports `Vendor.FLT`'s copies of the four FLT files it had pasted (`vendor.py`, config `vendor_drop`); scanned like `Solutions/` |
 | `Vendor/P2M/...` | the platform-verified Prove2me sources fetched 2026-11-02 (`intake/raw/prove2me_fetch`, Mathlib `0df444a`), library code, Tom: "sure run it". `scripts/pipeline/vendor_p2m.py <fetch-dir>` places the import closure of the Proved theorems of the research namespaces (ConnesRZ, ConnesGreen, Zeta23, Bochner, DeBruijnNewman, Poisson, WeilConjectures, ...) under `Vendor/P2M/{Definitions,Theorems,Sol}` with import lines rewritten, each platform statement closed by its solution (`p2m_exact_reverting`), raw solutions laid under `namespace P2MW.S_<key>` (rule WRAP; a compile-driven exception list, rule PRIV), files already in `Vendor/FLT` or `Definitions/` redirected (DUP, checked), 96 prose comments respelled for the scan (rule SCAN), one hand fix in `vendor_p2m_ports.json`; Open statements and the Hasse closure (it redeclares constants of `Vendor/FLT`) are not vendored. Platform names and namespaces as upstream; its 26 headline nodes are `RH.P2M.<platform name>` (`scripts/pipeline/nodes_p2m.py`). Scanned like `Solutions/` |
-| `Definitions/Def_<name>.lean` | defs, structures, instances, trivial simp lemmas; frozen once a statement uses them |
+| `Definitions/Def_<name>.lean` | defs, structures, instances, trivial simp lemmas |
 | `Certificates/Cert_<name>.lean` | data from `compute/`, checked by `decide`/`rfl`; never `native_decide` |
 | `Refutations/` | `theorem <id>.refutation : ¬ <statement>`; a disproof is a first-class outcome |
 | `ForMathlib/` | general lemmas in Mathlib's layout, upstream candidates |
@@ -47,10 +47,10 @@ disciplines are this project's own.
 | `.github/` | CODEOWNERS; workflows |
 
 ## The flow (where work stops)
-Since 2026-11-10 (Tom: "why do we freeze things in the first place"): routes are built and wired in `intake/` first (each
-chain tested in Lean, each route's open input named in `dag/STATE.md`); a route is frozen in one pass when it is assembled and
-Tom says so. Freezing is the record, not the work (`CLAUDE.md`, "Wiring first, freezing last"). Branches are no longer used
-(2026-11-06); the gates below are the freezing steps on `main`.
+Since 2026-11-21 (Tom: "remove all the fucking lock and frozen shit", "no more sealing bullshit"): routes are built, wired
+and committed in `intake/` (each chain tested in Lean, each route's open input named in `dag/STATE.md`); there is no freezing,
+sealing or statement lock, and no branches (2026-11-06). The gates below are the earlier pipeline, kept only for Prove2me
+nodes on Tom's word.
 ```
 exp/<name>       Sage run → receipt folder → verdict; negative ⇒ LIVE_PROOF §8 the same day → PR (data only)
 replan/<topic>   STATEMENTS ONLY: Thm_ stub + nodes.yaml entry + @[blueprint] + blind read-back

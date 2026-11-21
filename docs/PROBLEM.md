@@ -31,7 +31,7 @@ open until proved in Lean here or upstream.
 
 `lake build FinalCheck` passes: `#print axioms RH.riemann_hypothesis` prints exactly `[propext, Classical.choice,
 Quot.sound]`; the comparator restates the root with Mathlib alone and closes it from our theorem on a Linux box (Gate C).
-Until then the repository is a DAG of frozen statements and generated solutions whose frontier (the `sorryAx` leaves
+Until then the repository is a DAG of statements and generated solutions whose frontier (the `sorryAx` leaves
 FinalCheck lists) is the exact, honest list of what is still open.
 
 Partial results count only as nodes: a proved reduction of the root to named inputs is a node; a proved theorem about
