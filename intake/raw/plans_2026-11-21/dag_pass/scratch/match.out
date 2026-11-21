@@ -1,0 +1,1130 @@
+doors: 808 (frozen 601 , intake 207 )
+closed proved statements: 3639
+
+== doors with every Prop hypothesis discharged by a closed proved statement: 6
+  frozen RH.Shot.riemannZeta_ne_zero_of_real | hyps: []
+  frozen RH.OneSided.zeta_ne_zero_of_one_lt_re_of_softLower | hyps: []
+  frozen riemannZeta_ne_zero_re_zero | hyps: []
+  frozen RH.P2M.riemannZeta_neg_odd_ne_zero | hyps: []
+  intake RH.Door4.casimirTransfer_iff_rh | hyps: []
+  intake RH.WardSpectral.spectral_iff_rh | hyps: []
+
+== doors with exactly one hypothesis left: 304
+  frozen RH.RiemannRochAttack.rh_of_weilRR | left: (x : ℝ) → 1 < x → RH.RiemannRochAttack.WeilRR x
+  frozen RH.RiemannRochAttack.rh_of_weilRRQ | left: (x : ℝ) → 1 < x → RH.RiemannRochAttack.WeilRRQ x
+  frozen RH.WiringAuto.door_106 | left: (∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0) ∧ ∀ (s : ℂ), 1 / 2 < s.re → DirichletCharacter.LFunction RH.Golden.chi5 s ≠ 0
+  frozen riemannHypothesis_of_collapseRung_two | left: CollapseRung 2
+  frozen DesertTargetAudit.V265.riemannHypothesis_of_twoWidthBound | left: DesertTargetAudit.V265.TwoWidthBound
+  frozen RH.AlpoClose.riemannHypothesis_of_everyCharacter | left: RH.AlpoClose.EveryCharacter
+  frozen RH.AlpoClose.leaf_of_everyCharacter | left: RH.AlpoClose.EveryCharacter
+  frozen RH.Plans.Stitches.cascade_imp_leaf | left: RH.CascadeBridge.CascadeBridge
+  frozen RH.CascadeBridge.rh_of_cascadeBridge | left: RH.CascadeBridge.CascadeBridge
+  frozen RH.Companion.companionUnitary_imp_mathlibRH | left: RH.Companion.CompanionUnitary
+  frozen RH.Companion.companionUnitary_imp_leaf | left: RH.Companion.CompanionUnitary
+  frozen RH.WiringAuto.door_408 | left: RH.Companion.CompanionUnitary
+  frozen RH.Companion.companionUnitary_imp_thesisRH | left: RH.Companion.CompanionUnitary
+  frozen RH.BoundGivesHeat.riemannHypothesis_of_ramanujanBound | left: RH.Companion.RamanujanBound
+  frozen RH.ConnectRuelle.rh_of_xiIsLeeYangLimit | left: RH.ConnectRuelle.XiIsLeeYangLimit
+  intake RH.DRHDoors.riemannHypothesis_of_deepRHZeta | left: RH.DRHDoors.DeepRHZeta
+  frozen RH.DimCascade.rh_of_dimCascade | left: RH.DimCascade.DimCascade
+  frozen RH.WiringAuto.door_295 | left: RH.DimensionCollapse.D2Lines
+  frozen RH.WiringPass.riemannHypothesis_of_d2Lines_explicit | left: RH.DimensionCollapse.D2Lines
+  frozen RH.WiringAuto.door_294 | left: RH.DimensionCollapse.D4Lines
+  frozen RH.WiringPass.riemannHypothesis_of_d4Lines_explicit | left: RH.DimensionCollapse.D4Lines
+  frozen RH.WiringAuto.door_293 | left: RH.DimensionCollapse.E8Lines
+  frozen RH.WiringPass.riemannHypothesis_of_e8Lines_explicit | left: RH.DimensionCollapse.E8Lines
+  intake RH.Door3.rh_of_leeYangFamilyConverges | left: RH.Door3.LeeYangFamilyConverges
+  intake RH.Door4.rh_of_casimirTransfer | left: RH.Door4.CasimirTransfer
+  intake RH.Door4.rh_of_casimirTransfer_mathlib | left: RH.Door4.CasimirTransfer
+  frozen RH.DoorCascade.rh_of_curveTowerLimit | left: RH.DoorCascade.CurveTowerLimit
+  frozen RH.FoldOrbits.rh_of_foldStep | left: RH.FoldOrbits.FoldStep
+  frozen RH.WiringPass.riemannHypothesis_of_orbitFoldStep | left: RH.FoldOrbits.OrbitFoldStep
+  frozen RH.WiringAuto.door_11 | left: RH.FoldOrbits.OrbitFoldStep
+  frozen RH.Golden.zeta_ne_zero_of_goldenRH | left: RH.Golden.GoldenRH
+  frozen RH.WiringAuto.door_69 | left: RH.Golden.GoldenRH
+  frozen RH.GoldenFold.zeta_ne_zero_of_linearGoldenFold | left: RH.GoldenFold.LinearGoldenFold Hp Hm
+  frozen RH.GrossKeatingHeight.riemannHypothesis_of_gkHeight | left: RH.GrossKeatingHeight.GKHeight G
+  intake RH.HodgeKernel.riemannHypothesis_of_hodgeIndex | left: RH.HodgeKernel.HodgeIndex
+  intake RH.HodgeKernel.riemannHypothesis_of_relPositive | left: RH.HodgeKernel.RelPositive
+  frozen RH.HodgeRealisation.rh_of_hodgeRealisation | left: RH.HodgeRealisation.HodgeRealisation
+  frozen RH.HornWick.rh_of_door | left: RH.HornWick.Door
+  frozen RH.HornWick.rh_of_shedIsWeil | left: RH.HornWick.ShedIsWeil L
+  frozen RH.Plans.Stitches.even_imp_leaf | left: RH.NaturalHodge.EvenNaturalRealisation
+  frozen RH.NaturalHodge.rh_of_natural_even | left: RH.NaturalHodge.EvenNaturalRealisation
+  frozen RH.Plans.Stitches.natural_imp_leaf | left: RH.NaturalHodge.NaturalHodgeRealisation
+  frozen RH.NaturalHodge.rh_of_natural | left: RH.NaturalHodge.NaturalHodgeRealisation
+  frozen RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower | left: RH.NaturalHodgeWiring.windowRealisation_tower_statement
+  intake RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower | left: RH.NaturalHodgeWiring.windowRealisation_tower_statement
+  frozen RH.OneSided.zeta_ne_zero_of_dilationRamanujan | left: RH.OneSided.DilationRamanujan
+  frozen RH.OneSided.riemannHypothesis_of_dilationRamanujan | left: RH.OneSided.DilationRamanujan
+  intake RH.OneSided.riemannHypothesis_of_dilationRamanujan | left: RH.OneSided.DilationRamanujan
+  intake RH.OneSided.zeta_ne_zero_of_dilationRamanujan | left: RH.OneSided.DilationRamanujan
+  frozen RH.Paths.SpecZ.rh_of_specZCohomology | left: RH.Paths.SpecZ.SpecZCohomology
+  frozen RH.WiringAuto.door_413 | left: RH.Paths.WeilHodge.WeilHodgeIndex
+  frozen RH.WiringAuto.door_403 | left: RH.Plans.FillM3M7.CompanionUnitary
+  frozen RH.Connections.Wire.riemannHypothesis_of_rungMap_two | left: RH.RungRoute.RungMap 2
+  frozen RH.WiringAuto.door_334 | left: RH.RungRoute.RungMap 2
+  intake RH.Connections.Wire.riemannHypothesis_of_rungMap_two | left: RH.RungRoute.RungMap 2
+  intake RH.SpiralTime.riemannHypothesis_of_halfStepTransport | left: RH.SpiralTime.HalfStepTransport
+  intake RH.SpiralTime.riemannHypothesis_of_spiralTransport | left: RH.SpiralTime.SpiralTransport
+  frozen RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels | left: RH.SymmetricLevels.SymmetricLevelTower
+  frozen RH.Thesis.BornHeight.riemannHypothesis_of_construction | left: RH.Thesis.BornHeight.Construction
+  frozen RH.Thesis.MoebiusDoor.rh_of_mertensSqrt | left: RH.Thesis.MoebiusDoor.MertensSqrt
+  intake RH.Door4.rh_of_mertensSqrt_mathlib | left: RH.Thesis.MoebiusDoor.MertensSqrt
+  frozen RH.OneSided.zeta_ne_zero_of_photonFreePos | left: RH.Thesis.PhotonFree.PhotonFreePositivity
+  frozen RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree | left: RH.Thesis.PhotonFree.PhotonFreePositivity
+  frozen RH.OneSided.riemannHypothesis_of_photonFreePos | left: RH.Thesis.PhotonFree.PhotonFreePositivity
+  intake RH.OneSided.riemannHypothesis_of_photonFreePos | left: RH.Thesis.PhotonFree.PhotonFreePositivity
+  intake RH.OneSided.zeta_ne_zero_of_photonFreePos | left: RH.Thesis.PhotonFree.PhotonFreePositivity
+  frozen RH.WiringAuto.door_402 | left: RH.Thesis.RiemannHypothesis
+  frozen RH.Window.leaf_of_thesisRH | left: RH.Thesis.RiemannHypothesis
+  frozen RH.WiringAuto.door_330 | left: RH.Thesis.RiemannHypothesis
+  intake RH.Door4.rh_of_thesisRH | left: RH.Thesis.RiemannHypothesis
+  intake RH.HodgeKernel.riemannHypothesis_of_stability | left: RH.Thesis.StabilityHypothesis
+  frozen RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation_wire | left: RH.TowerLimitRealisation.limitWindowRealisation_statement
+  frozen RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation | left: RH.TowerLimitRealisation.limitWindowRealisation_statement
+  intake RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation | left: RH.TowerLimitRealisation.limitWindowRealisation_statement
+  intake RH.TowerLimitRealisation.riemannHypothesis_of_limitWindowRealisation_wire | left: RH.TowerLimitRealisation.limitWindowRealisation_statement
+  frozen RH.WLevel.rh_of_wCascade | left: RH.WLevel.WCascade
+  frozen RH.WardSpectral.rh_of_spectral | left: RH.WardSpectral.SpectralPositivity
+  intake RH.WardSpectral.rh_of_spectral | left: RH.WardSpectral.SpectralPositivity
+  frozen RH.ConnectLeeYang.riemannHypothesis_of_evenSector' | left: RH.WeilParity.EvenSectorPositive
+  frozen RH.WiringAuto.door_422 | left: RiemannHypothesis
+  frozen RH.Hub.mathlibRH_imp_thesisRH | left: RiemannHypothesis
+  frozen RH.WiringAuto.door_10 | left: RiemannHypothesis
+  frozen ZetaPoleDoor.zeta_pole_corrected_door | left: TendstoLocallyUniformlyOn (fun N s => (∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s))) * Complex.exp (∫ (t : ℝ) in Set.Ioc 1 ↑N, ↑t ^ (-s) * ↑((1 - t⁻¹) / Real.log t))) g Filter.atTop {s | 1 / 2 < s.re}
+  frozen RH.DeepRH.zeta_pole_corrected_door | left: TendstoLocallyUniformlyOn (fun N s => (∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s))) * Complex.exp (∫ (t : ℝ) in Set.Ioc 1 ↑N, ↑t ^ (-s) * ↑((1 - t⁻¹) / Real.log t))) g Filter.atTop {s | 1 / 2 < s.re}
+  frozen RH.DeepRH.zeta_ne_zero_of_primeSum | left: TendstoLocallyUniformlyOn (fun N s => RH.DeepRH.primeSum N s - RH.DeepRH.EN N s) D Filter.atTop {s | 1 / 2 < s.re}
+  frozen RH.Shot.zeta_ne_zero_of_goldenEulerProduct | left: TendstoLocallyUniformlyOn (fun N s => ∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s)) * (1 - RH.Golden.chi5 ↑p * ↑p ^ (-s))) g Filter.atTop {s | 1 / 2 < s.re}
+  frozen RH.Shot.zeta_ne_zero_of_eulerProduct_converges | left: TendstoLocallyUniformlyOn (fun N s => ∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s))) g Filter.atTop {s | 1 / 2 < s.re}
+  frozen RH.WiringAuto.door_427 | left: TestE.WeilHodgeIndex
+  frozen RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton | left: ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y < ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∀ (y : ℝ), RH.Connections
+  intake RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_route1_skeleton | left: ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y < ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∀ (y : ℝ), RH.Connections
+  frozen RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector | left: ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∃ gs, MeasureTheory.MemLp
+  intake RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_euler_lagrange_null_vector | left: ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∃ gs, MeasureTheory.MemLp
+  frozen RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector | left: ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∃ gs, MeasureTheory.MemLp
+  intake RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_critical_null_vector | left: ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∃ gs, MeasureTheory.MemLp
+  frozen RH.WiringAuto.door_9 | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.NoSplit D
+  frozen RH.FoldOrbits.rh_of_rungDefinite | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D
+  frozen RH.WiringAuto.door_8 | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldStepChase.FoldStepAt D
+  frozen RH.RungRoute.riemannHypothesis_of_rungMaps | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D
+  intake RH.RungRoute.riemannHypothesis_of_rungMaps | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D
+  frozen RH.WiringPass.riemannHypothesis_of_rungDefiniteUpTo | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → ∀ (T : ℝ), RH.FoldStepChase.RungDefiniteUpTo D T
+  frozen RH.WiringPass.riemannHypothesis_of_completedRung | left: ∀ (D : ℝ), 2 < D → D ≤ 4 → ∀ (t : ℝ), RH.FoldOrbits.completedRung D (↑D / 4 + ↑t * Complex.I) ≠ 0
+  frozen RH.HawkingPage.riemannHypothesis_of_confined_rungs | left: ∀ (D : ℝ), 2 < D → RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D
+  frozen RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners | left: ∀ (D : ℝ), 2 < D → RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) / (2 * Real.pi) ≤ RH.KerrComplexTime.km (4 / 4) (√(4 - 1) / 2) / (2 * Real.pi) → RH.FoldOrbits.RungDefinite D
+  intake RH.KerrComplexTime.Wire.riemannHypothesis_of_cool_corners | left: ∀ (D : ℝ), 2 < D → RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) / (2 * Real.pi) ≤ RH.KerrComplexTime.km (4 / 4) (√(4 - 1) / 2) / (2 * Real.pi) → RH.FoldOrbits.RungDefinite D
+  frozen RH.WiringAuto.door_118 | left: ∀ (D T : ℝ), RH.FoldStepChase.RungDefiniteUpTo D T
+  frozen RH.WiringAuto.door_117 | left: ∀ (D t : ℝ), RH.EisensteinPoint.eisL (↑D / 4) (1 / 2 + ↑t * Complex.I) ≠ 0
+  frozen RH.WiringAuto.door_114 | left: ∀ (D t : ℝ), riemannZeta (↑D / 4 + ↑t * Complex.I) ≠ 0 ∧ riemannZeta (1 - ↑D / 4 + ↑t * Complex.I) ≠ 0
+  frozen riemannHypothesis_of_all_rungs | left: ∀ (D' : ℝ), 2 < D' → D' ≤ 4 → RungDefinite D'
+  frozen RH.WiringAuto.door_335 | left: ∀ (D' : ℝ), 2 < D' → D' ≤ 4 → RungDefinite D'
+  frozen RH.OneSided.zeta_ne_zero_of_statPos | left: ∀ (L : ℝ), 0 < L → RH.LevinsonStep.StatPos L
+  frozen RH.WiringAuto.door_401 | left: ∀ (L : ℝ), 0 < L → RH.LevinsonStep.StatPos L
+  frozen RH.OneSided.riemannHypothesis_of_statPos | left: ∀ (L : ℝ), 0 < L → RH.LevinsonStep.StatPos L
+  intake RH.OneSided.riemannHypothesis_of_statPos | left: ∀ (L : ℝ), 0 < L → RH.LevinsonStep.StatPos L
+  intake RH.OneSided.zeta_ne_zero_of_statPos | left: ∀ (L : ℝ), 0 < L → RH.LevinsonStep.StatPos L
+  intake RH.FamilyUpper.everyCharacter_of_char_upper | left: ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 → ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x + 2 * (RH.FamilyDoor.gChi χ x).re ≤ C * x ^ (1 / 2 + ε)
+  frozen RH.CoinDoor.riemannHypothesis_of_flips_pay | left: ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Flips T).encard
+  frozen RH.Sections.riemannHypothesis_of_approx_xi | left: ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → RH.Sections.Approx a b RH.Thesis.Throat.xi
+  intake RH.Sections.riemannHypothesis_of_approx_xi | left: ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → RH.Sections.Approx a b RH.Thesis.Throat.xi
+  frozen RH.Sections.riemannHypothesis_of_dist_xi | left: ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → ∀ (ε : ℝ), 0 < ε → ∃ S ∈ RH.Sections.sections, (RH.Sections.normSq a b fun u => S u - RH.Thesis.Throat.xi u) < ε
+  intake RH.Sections.riemannHypothesis_of_dist_xi | left: ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → ∀ (ε : ℝ), 0 < ε → ∃ S ∈ RH.Sections.sections, (RH.Sections.normSq a b fun u => S u - RH.Thesis.Throat.xi u) < ε
+  frozen RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_subexp_lower | left: ∀ (b : ℝ), 1 < b → ∃ C, ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+  frozen RH.DoorDeBruijn.LiXi.thesisRH_of_li_subexp_lower | left: ∀ (b : ℝ), 1 < b → ∃ C, ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+  frozen RH.WiringAuto.door_7 | left: ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+  frozen RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic | left: ∀ (d : ℕ), 1 ≤ d → RH.Hammer.JensenClosed.RH.Jensen.Hyperbolic (RH.Hammer.JensenClosed.RH.Jensen.jensenPoly d 0)
+  frozen RH.OneSided.riemannHypothesis_of_softLower | left: ∀ (e : ℝ), 0 < e → ∃ C, 0 ≤ C ∧ RH.OneSided.SoftLower e C
+  frozen RH.OneSided.riemannHypothesis_of_lowerAt_rpow | left: ∀ (e : ℝ), 0 < e → ∃ C, 0 ≤ C ∧ ∀ (x : ℝ), 1 < x → RH.Connections.NullWindow.LowerAt x (-(C * x ^ e))
+  intake RH.ThermalChessboard.riemannHypothesis_of_rungs | left: ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g
+  intake RH.ThermalChessboard.riemannHypothesis_of_splitCarry | left: ∀ (k : ℕ), RH.ThermalChessboard.SplitCarryAt (3 * 2 ^ k)
+  frozen RH.WiringAuto.door_484 | left: ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg (↑n) τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Be
+  frozen RH.WiringAuto.door_169 | left: ∀ (n : ℕ) (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → ℝ), ¬RH.Connections.NullWindow.IsNullVector
+  frozen RH.WiringPass.riemannHypothesis_of_magic | left: ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagic ↑n)
+  frozen RH.WiringPass.riemannHypothesis_of_magicD | left: ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicD ↑n)
+  frozen RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic | left: ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.ZQSwitch.Rung.RungMagic n)
+  intake RH.ZQSwitch.Rung.riemannHypothesis_of_rungMagic | left: ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.ZQSwitch.Rung.RungMagic n)
+  frozen RH.WiringPass.riemannHypothesis_of_dilationStep | left: ∀ (n : ℕ), 2 ≤ n → RH.Hammer.WidenHammer.DilationStep n
+  frozen RH.OddSectorTwo.riemannHypothesis_of_cross_two | left: ∀ (n : ℕ), 2 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  intake RH.OddSectorTwo.riemannHypothesis_of_cross_two | left: ∀ (n : ℕ), 2 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  frozen RH.WiringPass.riemannHypothesis_of_statPos | left: ∀ (n : ℕ), 2 ≤ n → RH.LevinsonStep.StatPos (Real.log ↑n)
+  frozen RH.WiringPass.riemannHypothesis_of_pfl_one | left: ∀ (n : ℕ), 2 ≤ n → RH.Plans.DoorWiden.PFL 1 ↑n
+  frozen RH.Paths.FirstFailure.rh_of_allLevels | left: ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+  frozen RH.Stitch.riemannHypothesis_of_widen_core | left: ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+  frozen RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector | left: ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → 
+  intake RH.Connections.NullWindow.riemannHypothesis_of_no_null_vector | left: ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → 
+  frozen RH.ConnectWeil.riemannHypothesis_of_matrices | left: ∀ (n : ℕ), 2 ≤ n → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ (i : Fin N), RH.Thesis.IsWindow (↑n + 1) (φ i)) → RH.ConnectWeil.PFMat (↑n) φ
+  frozen RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare | left: ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤ RH.ZQSwitch.MagicMap.nearEnergy (Real.log (↑n + 1)) g + RH.Thesis.Lev
+  intake RH.ZQSwitch.MagicMap.riemannHypothesis_of_poincare | left: ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤ RH.ZQSwitch.MagicMap.nearEnergy (Real.log (↑n + 1)) g + RH.Thesis.Lev
+  intake RH.Door3.rh_of_gram_banach_approx | left: ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |∑ i, L n (k + 1) i g ^ 2 - RH.Thesis.weilForm (↑n) g| ≤ κ * |∑ i, L n k i g ^ 2 - RH.Thesis.
+  frozen RH.WiringPass.riemannHypothesis_of_bostConnes_dominance | left: ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 2 * RH.BostConnes.lamSum ↑n * RH.Thesis.autocorr g 0 ≤ 2 * RH.Thesis.poleMoment g ^ 2 + RH.BostConnes.arch g + RH.BostConnes.diri
+  frozen RH.WiringPass.riemannHypothesis_of_kernel_domination | left: ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg (↑n) τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ 
+  frozen RH.WiringPass.riemannHypothesis_of_all_cuts | left: ∀ (n : ℕ), 2 ≤ n → ∀ (x : ℝ), ↑n ≤ x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_approx_far_at_critical | left: ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Bootstrap.NullWire.ApproxFar ys
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_approxLifts | left: ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Bootstrap.NullWire.ApproxLift (
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_lifts | left: ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Bootstrap.NullWire.Lift (↑n) ys
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_at_critical | left: ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagic
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_far_at_critical | left: ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∃ C, Measurable C.F ∧ ∃ B, ∀ (τ : ℝ), 0 < τ 
+  frozen RH.WiringPass.riemannHypothesis_of_S3_above_cut | left: ∀ (n : ℕ), 2 ≤ n → ∃ T, RH.Bet.Tcut ↑n ≤ T ∧ RH.Bet.S3 (↑n) T
+  frozen RH.WiringPass.riemannHypothesis_of_IR_nonneg | left: ∀ (n : ℕ), 2 ≤ n → ∃ T, RH.Bet.Tcut ↑n ≤ T ∧ ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Bet.IR (↑n) T g
+  frozen RH.WiringPass.riemannHypothesis_of_domination | left: ∀ (n : ℕ), 2 ≤ n → ∃ ε M J d s, ε ≤ 1 ∧ (∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * M τ) (Set.Ioi 0) MeasureTheory.volume ∧ 0 ≤ ∫ (τ : ℝ) in Set.Ioi 0
+  frozen RH.WiringPass.riemannHypothesis_of_dilation_galerkin | left: ∀ (n : ℕ), 2 ≤ n → ∃ ψ, (∀ (k : ℕ), RH.Thesis.IsWindow 2 (ψ k)) ∧ (∀ (N : ℕ), RH.Flips.DilationContinuous (fun i => ψ ↑i) (↑n + 1)) ∧ (∀ (N : ℕ), RH.Flips.NondegAlong (fun i => ψ ↑i) (↑n + 1)) ∧ ∀ (g : ℝ → ℝ), RH.Thesis.
+  frozen RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.Bootstrap.GoldenChain.PFLevelG ↑n
+  frozen RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three_levels | left: ∀ (n : ℕ), 3 ≤ n → RH.Bootstrap.GoldenChain.PFLevelG ↑n
+  intake RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.Bootstrap.GoldenChain.PFLevelG ↑n
+  intake RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_ge_three_levels | left: ∀ (n : ℕ), 3 ≤ n → RH.Bootstrap.GoldenChain.PFLevelG ↑n
+  frozen RH.EisChain.riemannHypothesis_of_pfLevelE_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.EisChain.PFLevelE ↑n
+  frozen RH.EisCriterion.riemannHypothesis_of_pfLevelE_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.EisChain.PFLevelE ↑n
+  intake RH.EisChain.riemannHypothesis_of_pfLevelE_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.EisChain.PFLevelE ↑n
+  frozen RH.WiringAuto.door_320 | left: ∀ (n : ℕ), 3 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  frozen RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross | left: ∀ (n : ℕ), 3 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  frozen RH.OddThree.riemannHypothesis_of_cross_three | left: ∀ (n : ℕ), 3 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  intake RH.LevinsonStep.riemannHypothesis_of_oddPos_three_of_cross | left: ∀ (n : ℕ), 3 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  frozen RH.Connections.Wire.riemannHypothesis_of_mixed_steps | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → (RH.Connections.WidenShell.CrossBound n ∧ ∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e) ∨ RH.LevinsonStep.StatPos (Real.log (
+  intake RH.Connections.Wire.riemannHypothesis_of_mixed_steps | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → (RH.Connections.WidenShell.CrossBound n ∧ ∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e) ∨ RH.LevinsonStep.StatPos (Real.log (
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_magicP_or_critical | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP (↑n + 1)) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y
+  frozen RH.Bootstrap.NullWire.riemannHypothesis_of_steps_or_critical | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Thesis.Transfer.PFLevel (↑n + 1) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬
+  frozen RH.Bootstrap.CriticalDuality.riemannHypothesis_of_steps_or_tail | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Thesis.Transfer.PFLevel (↑n + 1) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬
+  intake RH.Bootstrap.CriticalDuality.riemannHypothesis_of_steps_or_tail | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Thesis.Transfer.PFLevel (↑n + 1) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬
+  frozen RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤ RH.ZQSwitch.MagicMap.nearEnergy (Real
+  intake RH.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤ RH.ZQSwitch.MagicMap.nearEnergy (Real
+  frozen RH.WiringAuto.door_163 | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+  frozen RH.Connections.NullWindow.Wire.riemannHypothesis_of_no_null_vector_ge_three | left: ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → 
+  frozen RH.Bootstrap.riemannHypothesis_of_far | left: ∀ (n : ℕ), 4 ≤ n → Nonempty (RH.Bootstrap.FarCompletion ↑n)
+  frozen RH.Connect.SheetIdentity.riemannHypothesis_of_sheetExcess | left: ∀ (n : ℕ), 4 ≤ n → RH.Connect.SheetIdentity.SheetExcess ↑n
+  frozen RH.HeatStep.riemannHypothesis_of_paysHeat | left: ∀ (n : ℕ), 4 ≤ n → RH.HeatStep.PaysHeatAt ↑n
+  frozen RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_four | left: ∀ (n : ℕ), 4 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  frozen RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four | left: ∀ (n : ℕ), 4 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  intake RH.QiChain.riemannHypothesis_of_pfLevelK_ge_four | left: ∀ (n : ℕ), 4 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  frozen RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four | left: ∀ (n : ℕ), 4 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+  intake RH.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four | left: ∀ (n : ℕ), 4 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+  frozen RH.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four | left: ∀ (n : ℕ), 4 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ ((∫ (y : ℝ) in 0..Real.log ↑n, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y + RH.C
+  intake RH.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four | left: ∀ (n : ℕ), 4 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ ((∫ (y : ℝ) in 0..Real.log ↑n, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y + RH.C
+  frozen RH.ZeroModel.riemannHypothesis_of_parts | left: ∀ (n : ℕ), 4 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≠ 1 / 2 → RH.EFBridge.sinhPart g ↑u ^ 2 ≤ RH.EFBridge.coshPart g ↑u ^ 2
+  intake RH.ZeroModel.riemannHypothesis_of_parts | left: ∀ (n : ℕ), 4 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≠ 1 / 2 → RH.EFBridge.sinhPart g ↑u ^ 2 ≤ RH.EFBridge.coshPart g ↑u ^ 2
+  intake RH.QiCheck.riemannHypothesis_of_pfLevelK_ge_five | left: ∀ (n : ℕ), 5 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  intake RH.QiCheck5.riemannHypothesis_of_pfLevelK_ge_six | left: ∀ (n : ℕ), 6 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  intake RH.QiCriterion.riemannHypothesis_of_pfLevelK_ge_six | left: ∀ (n : ℕ), 6 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  frozen RH.WiringAuto.door_461 | left: ∀ (n : ℕ), Nonempty (RH.RiemannRochAttack.WeilRRQ ↑n)
+  frozen RH.WiringAuto.door_472 | left: ∀ (n : ℕ), RH.Plans.DoorWiden.PFL 1 ↑n
+  frozen RH.KerrComplexTime.Wire.riemannHypothesis_of_photon_rung_inner_horizon | left: ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.FoldOrbits.rungM 4 (2 * s) = 0 → (2 * s).re = RH.KerrComplexTime.rm (4 / 4) (√(4 - 1) / 2)
+  intake RH.KerrComplexTime.Wire.riemannHypothesis_of_photon_rung_inner_horizon | left: ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.FoldOrbits.rungM 4 (2 * s) = 0 → (2 * s).re = RH.KerrComplexTime.rm (4 / 4) (√(4 - 1) / 2)
+  frozen RH.JitterbugStates.riemannHypothesis_of_cuboct_lines | left: ∀ (s : ℂ), 0 < s.re → s.re < 2 → mellin (fun u => ↑(RH.JitterbugStates.colourSpectrum 1 1 u)) s = 0 → s.re = 1
+  frozen RH.WiringAuto.door_343 | left: ∀ (s : ℂ), 1 - 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+  frozen RH.WiringAuto.door_104 | left: ∀ (s : ℂ), 1 / 2 < s.re → RH.GoldenResidue.goldenReg s ≠ 0
+  frozen RH.EisChain.riemannHypothesis_of_Leta0_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → RH.PhotonSector.Leta0 s ≠ 0
+  intake RH.EisChain.riemannHypothesis_of_Leta0_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → RH.PhotonSector.Leta0 s ≠ 0
+  frozen riemannHypothesis_of_re_logDeriv_xi_nonneg | left: ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+  frozen RH.TwelveFold.riemannHypothesis_of_Z12_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → RH.TwelveFold.Z12 s ≠ 0
+  intake RH.TwelveFold.riemannHypothesis_of_Z12_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → RH.TwelveFold.Z12 s ≠ 0
+  frozen RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s * DirichletCharacter.LFunction RH.Plans.DedekindGaussian.chiC s ≠ 0
+  intake RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s * DirichletCharacter.LFunction RH.Plans.DedekindGaussian.chiC s ≠ 0
+  frozen RH.riemann_hypothesis_of_zeta_ne_zero | left: ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0
+  frozen RH.BlowupReader.riemannHypothesis_of_corrected_tendsto | left: ∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → Filter.Tendsto (fun P => riemannZeta s * RH.BlowupReader.partialDet P s * W P s) Filter.atTop (nhds 1)
+  intake RH.BlowupReader.riemannHypothesis_of_corrected_tendsto | left: ∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → Filter.Tendsto (fun P => riemannZeta s * RH.BlowupReader.partialDet P s * W P s) Filter.atTop (nhds 1)
+  frozen RH.WiringAuto.door_2 | left: ∀ (s : ℂ), 1 < s.re
+  frozen RH.WiringAuto.door_107 | left: ∀ (s : ℂ), 1 ≤ s.re
+  frozen RH.WiringAuto.door_500 | left: ∀ (s : ℂ), 1 ≤ s.re
+  frozen RH.WiringAuto.door_337 | left: ∀ (s : ℂ), 2 / 4 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+  frozen RH.Shot.zeta_ne_zero_of_weil_positivity | left: ∀ (s : ℂ), RH.Shot.xi s = 0 → 1 / 2 < s.re → ∃ z w, z.re ≤ w.re ∧ z.im ≤ w.im ∧ s ∈ RH.ArgumentPrinciple.rect z w ∧ (∀ u ∈ RH.ArgumentPrinciple.bdry z w, RH.Shot.xi u ≠ 0) ∧ (∀ ρ ∈ RH.ArgumentPrinciple.rect z w, RH.Shot.
+  frozen RH.Shot.rh_of_selfAdjoint | left: ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0
+  frozen RH.Shot.zeta_ne_zero_of_selfAdjoint | left: ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0
+  frozen RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le | left: ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≤ 2 / 4
+  intake RH.Connections.Wire.riemannHypothesis_of_xiZeros_re_le | left: ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≤ 2 / 4
+  frozen RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP_hodge | left: ∀ (x : ℝ), 1 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP x)
+  frozen RH.WiringAuto.door_426 | left: ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x)
+  frozen RH.WiringPass.riemannHypothesis_of_S3 | left: ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x)
+  frozen RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG | left: ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  frozen RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_levels | left: ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  frozen RH.Bootstrap.GoldenChain.thesisRH_of_pfLevelG | left: ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  intake RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG | left: ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  intake RH.Bootstrap.GoldenChain.riemannHypothesis_of_pfLevelG_levels | left: ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  intake RH.Bootstrap.GoldenChain.thesisRH_of_pfLevelG | left: ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  frozen RH.EisCriterion.riemannHypothesis_of_pfLevelE | left: ∀ (x : ℝ), 1 < x → RH.EisChain.PFLevelE x
+  frozen RH.EisChain.thesisRH_of_pfLevelE | left: ∀ (x : ℝ), 1 < x → RH.EisChain.PFLevelE x
+  frozen RH.EisChain.riemannHypothesis_of_pfLevelE | left: ∀ (x : ℝ), 1 < x → RH.EisChain.PFLevelE x
+  intake RH.EisChain.riemannHypothesis_of_pfLevelE | left: ∀ (x : ℝ), 1 < x → RH.EisChain.PFLevelE x
+  intake RH.EisChain.thesisRH_of_pfLevelE | left: ∀ (x : ℝ), 1 < x → RH.EisChain.PFLevelE x
+  frozen RH.QiChain.riemannHypothesis_of_pfLevelK | left: ∀ (x : ℝ), 1 < x → RH.Plans.DedekindGaussian.PFLevelK x
+  frozen RH.QiChain.thesisRH_of_pfLevelK | left: ∀ (x : ℝ), 1 < x → RH.Plans.DedekindGaussian.PFLevelK x
+  frozen RH.QiCriterion.riemannHypothesis_of_pfLevelK | left: ∀ (x : ℝ), 1 < x → RH.Plans.DedekindGaussian.PFLevelK x
+  intake RH.QiChain.riemannHypothesis_of_pfLevelK | left: ∀ (x : ℝ), 1 < x → RH.Plans.DedekindGaussian.PFLevelK x
+  intake RH.QiChain.thesisRH_of_pfLevelK | left: ∀ (x : ℝ), 1 < x → RH.Plans.DedekindGaussian.PFLevelK x
+  frozen RH.StepanovM5.riemannHypothesis_of_auxiliaries | left: ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → Nonempty (RH.StepanovM5.Auxiliary x g)
+  frozen RH.EFBridge.riemannHypothesis_of_offLine_zero | left: ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.EFBridge.offLineSum g = 0
+  frozen RH.Wire.riemannHypothesis_of_weil_eq_onLine | left: ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Thesis.weilForm x g = ∑' (u : RH.Thesis.Xi.XiZeros), (if (↑u).re = 1 / 2 then ↑(RH.Thesis.Xi.xiDivisor ↑u) else 0) * RH.Thesis.co
+  intake RH.YMGapNewer.zeta_ne_zero_of_tree_fold | left: ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖A x g‖ ^ 2 - ‖(YangMills.GoldenTree.internal YangMills.GoldenTree.goldenWeight) (A x g)‖ ^ 2
+  frozen RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magic2 | left: ∀ (x : ℝ), 2 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagic2 x)
+  frozen RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicE | left: ∀ (x : ℝ), 2 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicE x)
+  frozen RH.Hammer.WeilCohnElkies.riemannHypothesis_of_magicP | left: ∀ (x : ℝ), 2 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP x)
+  frozen RH.Sections.SquareDoor.riemannHypothesis_of_squareResiduals | left: ∀ (x : ℝ), 2 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Sections.SquareDoor.squareResidual x g
+  intake RH.Sections.SquareDoor.riemannHypothesis_of_squareResiduals | left: ∀ (x : ℝ), 2 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Sections.SquareDoor.squareResidual x g
+  frozen RH.Sections.SquareDoor.riemannHypothesis_of_pinned_completions | left: ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ c ≤ 2 ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Hammer.WeilCohnElkies.Ex x τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ
+  intake RH.Sections.SquareDoor.riemannHypothesis_of_pinned_completions | left: ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ c ≤ 2 ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Hammer.WeilCohnElkies.Ex x τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ
+  frozen RH.Sections.riemannHypothesis_of_grass_completions | left: ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * (logDeriv (RH.Sections.eulerDet (RH.Sections.primesLe x)) (1 / 2 + ↑τ * Complex.I)).re + ∑ j, d j * Re
+  intake RH.Sections.riemannHypothesis_of_grass_completions | left: ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * (logDeriv (RH.Sections.eulerDet (RH.Sections.primesLe x)) (1 / 2 + ↑τ * Complex.I)).re + ∑ j, d j * Re
+  frozen RH.Sections.riemannHypothesis_of_loop_completions | left: ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Rea
+  intake RH.Sections.riemannHypothesis_of_loop_completions | left: ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Rea
+  frozen RH.Sections.SquareDoor.riemannHypothesis_of_shared_diagonals | left: ∀ (x : ℝ), 2 < x → ∃ δ, (∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 2 * RH.Thesis.primeComb x g ≤ δ * ∫ (w : ℝ), g w ^ 2) ∧ ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → δ
+  intake RH.Sections.SquareDoor.riemannHypothesis_of_shared_diagonals | left: ∀ (x : ℝ), 2 < x → ∃ δ, (∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 2 * RH.Thesis.primeComb x g ≤ δ * ∫ (w : ℝ), g w ^ 2) ∧ ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → δ
+  frozen RH.WiringAuto.door_243 | left: ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+  frozen RH.WiringAuto.door_158 | left: ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+  frozen RH.WiringPass.riemannHypothesis_of_real_step | left: ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+  frozen RH.WiringAuto.door_404 | left: ∀ (x : ℝ), RH.LevinsonStep.StatPos (Real.log x)
+  frozen RH.WiringAuto.door_405 | left: ∀ (x : ℝ), Real.log x ≤ 0.337
+  frozen RH.WiringAuto.door_424 | left: ∀ (x : ℝ), x ≤ 17 / 10
+  frozen RH.WiringAuto.door_410 | left: ∀ (x : ℝ), x ≤ 2
+  frozen RH.WiringAuto.door_71 | left: ∀ (x : ℝ), x ≤ 2
+  frozen RH.WiringAuto.door_333 | left: ∀ (x : ℝ), x ≤ 2
+  frozen RH.WiringAuto.door_412 | left: ∀ (x : ℝ), x ≤ 7 / 2
+  frozen RH.WiringAuto.door_418 | left: ∀ (x : ℝ), x ≤ 7 / 5
+  frozen RH.WiringAuto.door_400 | left: ∀ (x : ℝ), x ≤ 8 / 5
+  frozen RH.WiringAuto.door_407 | left: ∀ (x : ℝ), ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm x g
+  intake RH.Door1.riemannHypothesis_of_noNegPlane | left: ∀ (y : ℝ), 1 < y → RH.Door1.NoNegPlane y y
+  intake RH.Door1.riemannHypothesis_of_noNegPlane_of_farGhost | left: ∀ (y : ℝ), 1 < y → RH.Door1.NoNegPlane y y
+  intake RH.Door1.riemannHypothesis_of_spectrum_limit | left: ∀ (y : ℝ), 1 < y → ∃ Qk Pk ℓk, (∀ (k : ℕ) (u v : ℝ → ℝ), ((Pk k) u) v = ((Pk k) v) u) ∧ (∀ (k : ℕ) (w : ℝ → ℝ), 0 ≤ ((Pk k) w) w) ∧ (∀ (k : ℕ) (u v : ℝ → ℝ), ((Qk k) u) v = ((Pk k) u) v - (ℓk k) u * (ℓk k) v) ∧ ∀ (g h : 
+  intake RH.Door1.riemannHypothesis_of_count_limit | left: ∀ (y : ℝ), 1 < y → ∃ Qk, (∀ (k : ℕ) (u v : ℝ → ℝ), ((Qk k) u) v = ((Qk k) v) u) ∧ (∀ (k : ℕ), RH.Door1.NoNegPlaneForm (Qk k)) ∧ ∀ (g h : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.IsWindow y h → Filter.Tendsto (fun k => 
+  frozen RH.Collab.Mellin.riemannHypothesis_of_twisted_bound | left: ∀ (ε : ℝ), 0 < ε → RH.Collab.Mellin.psum (RH.Collab.Mellin.symTwist (RH.Collab.Mellin.vonM - 1) t) =O[Filter.atTop] fun x => x ^ ε
+  intake RH.GzAuxiliary.riemannHypothesis_of_gzAux | left: ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → Nonempty (RH.GzAuxiliary.GzAux x (C * x ^ (1 / 2 + ε)))
+  intake RH.UpperLandau.riemannHypothesis_of_Gz_upper | left: ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x ≤ C * x ^ (1 / 2 + ε)
+  frozen RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader | left: ∀ (ε : ℝ), 0 < ε → ∃ r D N E r1 σ C, Differentiable ℂ D ∧ Differentiable ℂ N ∧ Differentiable ℂ E ∧ (∀ (t : ℝ), 1 / 2 < t → D ↑t ≠ 0) ∧ MeasureTheory.LocallyIntegrableOn r (Set.Ioi 1) MeasureTheory.volume ∧ MeasureTheory
+  intake RH.Bootstrap.GoldenChain.riemannHypothesis_of_oneSided_golden_reader | left: ∀ (ε : ℝ), 0 < ε → ∃ r D N E r1 σ C, Differentiable ℂ D ∧ Differentiable ℂ N ∧ Differentiable ℂ E ∧ (∀ (t : ℝ), 1 / 2 < t → D ↑t ≠ 0) ∧ MeasureTheory.LocallyIntegrableOn r (Set.Ioi 1) MeasureTheory.volume ∧ MeasureTheory
+  frozen RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_gap | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (RH.Bootstrap.Kerr.slitVar ρ).im = 0 ∧ Real.exp (-(2 * Real.arsinh 1)) ≤ (RH.Bootstrap.Kerr.slitVar ρ).re ∧ (RH.Bootstrap.Kerr.slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1)
+  frozen RH.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (↑2 ^ ρ + ↑2 ^ (1 - ρ)).im = 0 ∧ (↑3 ^ ρ + ↑3 ^ (1 - ρ)).im = 0
+  intake RH.WalkAngle.TwoPrimes.riemannHypothesis_of_real_hecke_two_three | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (↑2 ^ ρ + ↑2 ^ (1 - ρ)).im = 0 ∧ (↑3 ^ ρ + ↑3 ^ (1 - ρ)).im = 0
+  frozen RH.Bootstrap.Kerr.riemannHypothesis_of_zeros_in_kerr_range | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ (↑ℓ + 1 - (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ))).im = 0 ∧ (√ℓ - 1) ^ 2 ≤ (↑ℓ + 1 - (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ))).re ∧ (↑ℓ + 1 - (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ))).re ≤ (√ℓ + 1) ^ 2
+  frozen RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ)).im = 0 ∧ |(↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ)).re| ≤ 2 * √ℓ
+  intake RH.KerrModeMap.Wire.riemannHypothesis_of_hecke_bound | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ)).im = 0 ∧ |(↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ)).re| ≤ 2 * √ℓ
+  frozen RH.Bootstrap.Winding.riemannHypothesis_of_winding_bound | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ ∃ C, ∀ (k : ℕ), ‖(↑ℓ ^ ρ) ^ k + (↑ℓ ^ (1 - ρ)) ^ k‖ ≤ C * √ℓ ^ k
+  frozen RH.Bootstrap.Winding.riemannHypothesis_of_power_levels_hecke | left: ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ ∃ C, ∀ (k : ℕ), ‖↑(ℓ ^ k) ^ ρ + ↑(ℓ ^ k) ^ (1 - ρ)‖ ≤ C * √ℓ ^ k
+  frozen RH.DimensionCollapse.rh_of_strip | left: ∀ (ρ : ℂ), riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → ρ.re = 1 / 2
+  frozen RH.ConnesVSQuad.GroundLimit.rh_of_xi_ne_zero_rightStrip | left: ∀ s ∈ RH.ConnesVSQuad.GroundLimit.rightStrip, RH.Thesis.Xi.xi s ≠ 0
+  intake RH.ConnesVSQuad.GroundLimit.rh_of_xi_ne_zero_rightStrip | left: ∀ s ∈ RH.ConnesVSQuad.GroundLimit.rightStrip, RH.Thesis.Xi.xi s ≠ 0
+  frozen RH.Letter.rh_of_xi_ne_zero_halfStrip | left: ∀ s ∈ RH.Letter.halfStrip, RH.Thesis.Xi.xi s ≠ 0
+  intake RH.Letter.rh_of_xi_ne_zero_halfStrip | left: ∀ s ∈ RH.Letter.halfStrip, RH.Thesis.Xi.xi s ≠ 0
+  frozen RH.Letter.rh_of_zeta_ne_zero_halfStrip | left: ∀ s ∈ RH.Letter.halfStrip, riemannZeta s ≠ 0
+  intake RH.Letter.rh_of_zeta_ne_zero_halfStrip | left: ∀ s ∈ RH.Letter.halfStrip, riemannZeta s ≠ 0
+  frozen RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized | left: ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0
+  frozen RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero | left: ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0
+  intake RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero | left: ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0
+  intake RH.Connections.Wire.riemannHypothesis_of_regularizedL_ne_zero_renormalized | left: ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0
+  frozen RH.Thesis.Polya.rh_of_realRooted_near_zero | left: ∀ ε > 0, ∃ t, 0 ≤ t ∧ t < ε ∧ RH.Thesis.Polya.RealRooted t
+  frozen RH.DoorDeBruijn.LiXi.riemannHypothesis_of_li_poly_lower | left: ∃ C K, ∀ (n : ℕ), -C * (↑n + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+  frozen RH.DoorDeBruijn.LiXi.thesisRH_of_li_poly_lower | left: ∃ C K, ∀ (n : ℕ), -C * (↑n + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+  frozen RH.GoldenResidue.riemannHypothesis_of_dedekindGolden | left: ∃ G, DifferentiableOn ℂ G {s | 1 / 2 < s.re} ∧ (∀ (s : ℂ), 1 < s.re → G s = (s - 1) * NumberField.dedekindZeta RH.GoldenResidue.K s) ∧ ∀ (s : ℂ), 1 / 2 < s.re → G s ≠ 0
+  frozen RH.WiringAuto.door_105 | left: ∃ G, DifferentiableOn ℂ G {s | 1 / 2 < s.re} ∧ (∀ (s : ℂ), 1 < s.re → G s = (s - 1) * NumberField.dedekindZeta RH.GoldenResidue.K s) ∧ ∀ (s : ℂ), 1 / 2 < s.re → G s ≠ 0
+  intake RH.GoldenResidue.riemannHypothesis_of_dedekindGolden | left: ∃ G, DifferentiableOn ℂ G {s | 1 / 2 < s.re} ∧ (∀ (s : ℂ), 1 < s.re → G s = (s - 1) * NumberField.dedekindZeta RH.GoldenResidue.K s) ∧ ∀ (s : ℂ), 1 / 2 < s.re → G s ≠ 0
+
+== distinct inputs left: 811  of which the record has as equivalent to RH: 30
+== every input left (doors needing it, RH-equivalent in the record?, input):
+  62 | - | 1 < x₀
+  44 | - | ∀ (k : ℕ), 0 < δ k
+  40 | - | ∀ (k : ℕ) (j : ℤ), ξ k (-j) = ξ k j
+  40 | - | ∀ (k : ℕ), σ k ≠ 0
+  38 | - | ∀ (k : ℕ), MeasureTheory.MemLp (g k) 2 (MeasureTheory.volume.restrict (Set.Ioc 0 1))
+  38 | - | ∀ (k : ℕ) (j : ℤ), fourierCoeffOn ⋯ (g k) j = ↑(ξ k j)
+  35 | - | ∀ (k : ℕ), 1 < x k
+  33 | - | ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+  31 | - | AnalyticOnNhd ℂ L {s | 1 / 2 < s.re}
+  31 | - | L 2 ≠ 0
+  30 | - | 0 < δ
+  29 | - | ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0
+  29 | - | Filter.Tendsto x Filter.atTop Filter.atTop
+  29 | - | ∀ (k : ℕ), 0 < σ k
+  27 | - | ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x
+  26 | - | σ = 1 ∨ σ = -1
+  24 | - | ∀ (k : ℕ), c k ≠ 0
+  23 | - | RH.Thesis.Fib.PFLevel x₀
+  22 | - | ∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)
+  20 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), ∑ i, v i * ξ k ↑i = 0 → (RH.ConnesVSQuad.lamStar (x k) + δ k) * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qWeil (x k)) N).mulVec v
+  20 | - | ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ N u, (∀ (i : RH.ConnesVS.Idx N), u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧ ∑' (j : ℤ), (RH.ConnesVS.extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qWeil (x k)) N).mulVec u < RH.ConnesVSQuad.lamStar
+  20 | - | ∀ (n : ℕ), 2 ≤ n
+  19 | - | ∀ (x : ℝ), 1 < x ^ Real.goldenRatio
+  18 | - | RH.Horn.HornLimit adm Dn Dc
+  18 | - | RH.Horn.PositivityDescends adm Dn Dc
+  18 | - | ∀ (y : ℝ), 1 < y
+  17 | - | ∀ (k : ℕ), DifferentiableOn ℂ (c k) {s | 1 / 2 < s.re}
+  17 | - | ∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → c k s ≠ 0
+  17 | - | 1 / 2 < u
+  17 | - | u < v
+  16 | - | a < b
+  15 | - | RiemannHypothesis
+  15 | - | Nat.Prime q
+  15 | - | ∀ (k : ℕ), C k ≠ 0
+  14 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g
+  14 | - | RH.WeilParity.WeilCriterion
+  14 | - | ∀ (n : ℕ), RH.LevinsonStep.StatPos (Real.log ↑n)
+  13 | - | 0 < e
+  13 | - | ∀ (k : ℕ), 0 < β k
+  12 | EQUIV | ∀ (L : ℝ), 0 < L → RH.LevinsonStep.StatPos L
+  11 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → RH.WeilParity.ArchIntegrable (RH.WeilParity.conv g g)
+  11 | - | ∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k
+  11 | - | ∀ (k : ℕ), Differentiable ℂ (c k)
+  10 | - | TendstoLocallyUniformlyOn (fun k s => c k s * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (s - 1 / 2)))) L Filter.atTop {s | 1 / 2 < s.re}
+  10 | - | ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Connections.WidenShell.CrossBound n
+  10 | - | Filter.Tendsto η Filter.atTop (nhds 0)
+  10 | - | ∀ (k : ℕ), RH.ConnesVS.SpecialQ (q k) (a k) (b k)
+  9 | - | ∀ (n : ℕ), RH.Thesis.Transfer.PFLevel ↑n
+  9 | EQUIV | RH.WeilParity.EvenSectorPositive
+  9 | - | ∀ (n : ℕ), RH.LevinsonStep.StatPos (Real.log (↑n + 1))
+  9 | - | RH.Companion.CompanionUnitary
+  9 | - | ∀ (k : ℕ), (c k).Good (q k)
+  9 | - | ∀ (k : ℕ), RH.Connections.NullWindow.IsGroundState (x k) (m k) (θ k)
+  9 | - | ∀ (k : ℕ) (i j : Fin (n k)), 0 ≤ J k i j
+  9 | - | ∀ (k : ℕ) (i j : Fin (n k)), J k i j = J k j i
+  9 | - | E →L[ℂ] E
+  9 | - | RH.BrandtTower p
+  9 | EQUIV | RH.Thesis.RiemannHypothesis
+  8 | - | E
+  8 | - | ∀ (x : ℝ), 1 < x → RH.Plans.DedekindGaussian.PFLevelK x
+  8 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑(n - 1) + 1) g
+  8 | - | RH.Thesis.PhotonFree.PhotonFreePositivity
+  8 | - | (k : ℕ) → RH.FillM8.BrandtCert (n k)
+  8 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), lam k * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (q k) N).mulVec v
+  8 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), ∑ i, v i * ξ k ↑i = 0 → (lam k + δ k) * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (q k) N).mulVec v
+  8 | - | ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ N u, (∀ (i : RH.ConnesVS.Idx N), u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧ ∑' (j : ℤ), (RH.ConnesVS.extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ (RH.ConnesVS.trunc (q k) N).mulVec u < lam k + ε
+  8 | - | ∀ (k : ℕ) (z : ℂ), c k z ≠ 0
+  8 | - | TendstoLocallyUniformly (fun k z => c k z * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * z)) RH.ConnectLeeYang.xiLine Filter.atTop
+  8 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → (∀ (u : ℝ), g (-u) = g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = (B.ip (ve g) (ve g)).re
+  8 | - | 2 ≤ m
+  8 | - | ∀ (k : ℕ), 1 < y k
+  8 | - | ∀ (k : ℕ), y k ≤ x k
+  8 | - | ∀ (k : ℕ), RH.Thesis.IsWindow (y k) (h k)
+  8 | - | ∀ (k : ℕ), ∀ t ∈ Set.Ioc 0 1, g k t = ↑‖g k t‖
+  8 | - | ∀ (k : ℕ), RH.OverlapGap.IsApproxGround (x k) (m k) (η k) (ψ k)
+  8 | - | a < s.re
+  8 | - | s.re < b
+  8 | - | 0 < a
+  7 | - | ℕ → Finset ℕ
+  6 | - | Type u_1
+  6 | - | RH.Thesis.CC.BandHyp
+  6 | - | ∀ (n : ℕ), 2 ≤ n → ¬IsPrimePow n → RH.Plans.WidenPrime.FreeStep n
+  6 | - | ∀ (n : ℕ), 2 ≤ n - 1
+  6 | - | ∀ (x : ℝ), x ≤ 17 / 10
+  6 | - | ∀ (n : ℕ), 3 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  6 | - | AnalyticOnNhd ℂ E {s | 1 / 2 < s.re}
+  6 | - | E 2 ≠ 0
+  6 | EQUIV | RH.Plans.FillM3M7.CompanionUnitary
+  6 | - | ∀ (x : ℝ), 1 < x → RH.Bootstrap.GoldenChain.PFLevelG x
+  6 | - | RH.Letter.ConvergesOnSubstrips G
+  6 | - | Filter.Tendsto lam Filter.atTop Filter.atTop
+  6 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → (∀ (u : ℝ), g (-u) = g u) → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.WeilParity.weil (RH.WeilParity.conv g g)
+  6 | - | ∀ (n : ℕ), Real.log ↑n ≤ Real.log (↑n + 1)
+  6 | - | ∀ (k : ℕ), ξ k ≠ 0
+  6 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), ∑ i, v i * ξ k ↑i = 0 → (RH.ConnesVSQuad.QiGround.lamStarK (x k) + δ k) * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.QiGround.qWeilK (x k)) N).mulVec v
+  6 | - | ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ N u, (∀ (i : RH.ConnesVS.Idx N), u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧ ∑' (j : ℤ), (RH.ConnesVS.extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.QiGround.qWeilK (x k)) N).mulVec u < RH.ConnesVSQu
+  6 | - | ∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}
+  6 | - | ∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0
+  6 | - | ∀ (n : ℕ), 3 ≤ n → n < 10 ^ 10 → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+  6 | - | RH.LevinsonStep.StatPos (Real.log ↑m)
+  5 | - | ∀ (n : ℕ) (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e
+  5 | - | ∀ (n : ℕ), RH.Connections.WidenShell.CrossBound n
+  5 | - | RH.WeilParity.OddSectorPositive
+  5 | - | ∀ (n : ℕ), RH.Thesis.Transfer.PFLevel ↑(n - 1)
+  5 | - | ∀ (x : ℝ), 1 < x → RH.EisChain.PFLevelE x
+  5 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+  5 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.OneSided.errK k x ≤ C * x ^ (↑k + 1 / 2 + ε)
+  5 | - | ∀ (p : ℕ), Nat.Prime p → a p ^ 2 ≤ 4 * ↑p
+  5 | - | ∀ (n : ℕ), RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  5 | - | RH.BrandtTower q
+  5 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → (∀ (u : ℝ), g (-u) = -g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = (B'.ip (vo g) (vo g)).re
+  4 | - | E →ₗ[ℝ] ℂ
+  4 | - | ∀ (g : E), ‖T g‖ ≤ Mbar * ‖g‖
+  4 | - | T v + τ = riemannZeta s * M
+  4 | - | ∀ (n : ℕ) (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → ℝ), ¬RH.Connections.NullWindow.IsNullVector (↑n) ystar gs
+  4 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ a e, RH.Thesis.IsWindow (↑n) a ∧ RH.Thesis.poleMoment a = 0 ∧ RH.Thesis.IsWindow (↑n + 1) e ∧ RH.Thesis.poleMoment e = 0 ∧ (∀ (w : ℝ), |w| < Real.log (↑n 
+  4 | - | ℝ → (ℝ → ℝ) → H
+  4 | - | ∀ (x : ℝ), x ≤ 2
+  4 | EQUIV | RH.Companion.RamanujanBound
+  4 | - | ∀ (n : ℕ), 1 ≤ n
+  4 | - | ∀ (k : ℕ) (θ : ℝ → ℝ), RH.Connections.NullWindow.IsGroundState (x k) (RH.GroundExists.bottom (x k)) θ → δ ≤ |∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1) w|
+  4 | - | ∀ (k : ℕ), DifferentiableOn ℂ (F k) RH.Letter.halfStrip
+  4 | - | ∀ (k : ℕ), ∀ s ∈ RH.Letter.halfStrip, F k s ≠ 0
+  4 | - | ∀ (ε : ℝ), 0 < ε → ∃ r D N E r1 σ C, Differentiable ℂ D ∧ Differentiable ℂ N ∧ Differentiable ℂ E ∧ (∀ (t : ℝ), 1 / 2 < t → D ↑t ≠ 0) ∧ MeasureTheory.LocallyIntegrableOn r (Set.Ioi 1) MeasureTheory.volume ∧ MeasureTheory.IntegrableOn (Deser
+  4 | - | ∀ (n : ℕ), 4 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  4 | - | ∀ (k : ℕ), Differentiable ℂ (P k)
+  4 | - | ∀ (k : ℕ) (z : ℂ), ‖z‖ < 1 → P k z ≠ 0
+  4 | - | ∀ (k : ℕ) (z : ℂ), z ≠ 0 → P k z = 0 → P k ((starRingEnd ℂ) z)⁻¹ = 0
+  4 | EQUIV | RH.OneSided.DilationRamanujan
+  4 | - | (k : ℕ) → RH.FillM8.RamCert (n k)
+  4 | - | ∀ (k : ℕ), (r k).Good (c k)
+  4 | - | ∀ (k i : ℕ), i ∈ F k → ((Matrix.of (c k).B).map Int.cast).mulVec (v k i) = lam k i • v k i
+  4 | - | ∀ (k i : ℕ), i ∈ F k → (fun j => ↑((c k).mass j)) ⬝ᵥ v k i = 0
+  4 | - | ∀ (k i : ℕ), i ∈ F k → v k i ≠ 0
+  4 | - | ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → ∀ (x : E), x - RH.RungRoute.cayD (1 / 2) s • W x = v → logDeriv RH.Thesis.Xi.xi s = 2 * inner ℂ v x - inner ℂ v v + ↑c * Complex.I
+  4 | - | ∀ (k : ℕ), (RH.ConnesVSQuad.toep (n k) (sym k) - lam k • 1).PosSemidef
+  4 | - | ∀ (k : ℕ), (RH.ConnesVSQuad.toep (n k) (sym k) - lam k • 1).mulVec (ξ k) = 0
+  4 | - | ∀ (k : ℕ) (v : Fin (n k + 1) → ℂ), (RH.ConnesVSQuad.toep (n k) (sym k) - lam k • 1).mulVec v = 0 → ∃ a, v = a • ξ k
+  4 | - | ∀ s ∈ RH.PhotonSector.U, RH.PhotonSector.regularizedL s ≠ 0
+  4 | - | ∀ (x x_1 : ℝ), x ≤ x_1 → RH.Thesis.Fib.PFLevel x_1 → RH.Thesis.Fib.PFLevel (x_1 ^ Real.goldenRatio)
+  4 | - | ∀ (n : ℕ), m ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  4 | - | ∀ (n : ℕ), 3 ≤ n → RH.Bootstrap.GoldenChain.PFLevelG ↑n
+  4 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun k => F k ↑t) Filter.atTop (nhds (L ↑t))
+  4 | - | ∀ (k : ℕ), ∫ (w : ℝ), h k w ^ 2 ≤ B
+  4 | - | ∀ (k : ℕ), RH.Connections.NullWindow.NearNull (x k) (ε k) (h k)
+  4 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), ψ k w * h k w|
+  4 | - | ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ
+  4 | - | RH.TowerLimitRealisation.limitWindowRealisation_statement
+  4 | - | (i : ι) → E i
+  4 | - | 0 ≤ a
+  4 | - | b ≤ 1
+  4 | - | Continuous k
+  4 | - | 1 < w
+  4 | - | w < 2
+  4 | - | S ∈ RH.Sections.sections
+  4 | - | RH.LevinsonStep.IsBump 0 a u
+  4 | - | RH.LevinsonStep.IsBump 0 b v
+  4 | - | 0 < b
+  4 | - | a + b + 2 * δ < Real.log 2
+  4 | - | b < 1
+  4 | - | ∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → ‖c k s‖ ≤ ‖c k ↑s.re‖
+  4 | - | ∀ (a b : ℝ), 1 / 2 < a → a ≤ b → ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ t ∈ Set.Icc a b, ‖c k ↑t * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (↑t - 1 / 2)))‖ ≤ C
+  4 | - | c ≠ 0
+  4 | - | (k : ℕ) → E k
+  4 | - | TendstoLocallyUniformlyOn (fun k s => c k * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (s - 1 / 2)))) L Filter.atTop {s | 1 / 2 < s.re}
+  4 | - | TendstoLocallyUniformly (fun k z => c k * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * z)) RH.ConnectLeeYang.xiLine Filter.atTop
+  3 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest (RH.WeilParity.conv g g)
+  3 | - | ∀ (x : ℝ), ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm x g
+  3 | - | RH.Companion.WeilTriangle
+  3 | EQUIV | RH.FoldOrbits.FoldStep
+  3 | - | TendstoLocallyUniformlyOn (fun k s => c k s * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (s - 1 / 2)))) (fun s => E s * RH.Thesis.Xi.xi s) Filter.atTop {s | 1 / 2 < s.re}
+  3 | - | ∃ G, DifferentiableOn ℂ G {s | 1 / 2 < s.re} ∧ (∀ (s : ℂ), 1 < s.re → G s = (s - 1) * NumberField.dedekindZeta RH.GoldenResidue.K s) ∧ ∀ (s : ℂ), 1 / 2 < s.re → G s ≠ 0
+  3 | - | (k : ℕ) → RH.BrandtTower (p k)
+  3 | - | ∀ (k : ℕ), q.Coprime (p k)
+  3 | - | ∀ (ρ : ℂ), RH.Thesis.Xi.xi ρ = 0 → ρ.re ≠ 1 / 2 → ρ.im ≠ 0 → ∃ x, 1 < x ∧ ∃ G, RH.Thesis.IsWindow x G ∧ RH.Thesis.poleMoment G = 0 ∧ RH.Plans.DedekindGaussian.weilFormK x G < 0
+  3 | - | ∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0
+  3 | - | ℕ → RH.CascadeBridge.CascadeLevel
+  3 | - | ℕ → (k : ℕ) → (ℝ → ℝ) → (L k).V
+  3 | - | ∀ (x : ℝ), x ≤ 7 / 2
+  3 | - | ℕ → Polynomial ℂ
+  3 | - | ∀ (k : ℕ) (z : ℂ), Polynomial.eval z (p k) = 0 → z.im = 0
+  3 | - | ∀ (x : ℝ), Real.log x ≤ 0.337
+  3 | - | ∀ (x : ℝ), x ≤ 7 / 5
+  3 | - | ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∀ (k : ℕ), 0 ≤ Q n k g
+  3 | - | IsSelfAdjoint A
+  3 | - | ∀ (k : ℕ) (i : Fin (n k)), 0 < ω k i
+  3 | - | ∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D
+  3 | - | RH.NaturalHodge.EvenNaturalRealisation
+  3 | - | ∀ (k : ℕ) (i : Fin (n k)), 1 < p k i
+  3 | - | 0 ≤ C
+  3 | - | ∀ (k i : ℕ), i ∈ F k → c k i ^ 2 ≤ 4
+  3 | - | ∀ (k : ℕ) (t : ℂ), c k t ≠ 0
+  3 | - | TendstoLocallyUniformly (fun k t => c k t * ∑ j, ξ k j * Complex.exp (Complex.I * ↑(σ k) * t) ^ ↑j) RH.ConnectLeeYang.xiLine Filter.atTop
+  3 | - | ∀ (x : ℝ), RH.LevinsonStep.StatPos (Real.log x)
+  3 | - | ∀ (n : ℕ), 10 ^ 10 ≤ n
+  3 | - | ∀ x ∈ {s | 1 / 2 < s.re}, ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (N : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖RH.LeeYangHurwitz.stage a N z‖ ≤ C
+  3 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun N => RH.LeeYangHurwitz.stage a N ↑t) Filter.atTop (nhds (L ↑t))
+  3 | - | ∀ (x : ℝ), x ≤ 8 / 5
+  3 | - | ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0
+  3 | - | ∀ (n : ℕ), Real.log (↑n + 1) - Real.log ↑n < Real.log ↑n
+  3 | - | ∀ (D : ℝ), D ≤ 4
+  3 | - | ∀ (D : ℝ), 4 < D
+  3 | - | ∀ (x : ℝ), RH.Thesis.Fib.PFLevel x
+  3 | - | ∀ (n : ℕ), 3 ≤ n → RH.EisChain.PFLevelE ↑n
+  3 | - | 1 ≤ yρ
+  3 | - | ∀ (k : ℕ), yρ * Real.exp 2 ≤ x k
+  3 | - | Filter.Tendsto ε Filter.atTop (nhds 0)
+  3 | - | ∀ (n : ℕ), ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (↑n) g
+  3 | - | TendstoLocallyUniformly (fun k t => c k * ∑ j, ξ k j * Complex.exp (Complex.I * ↑(σ k) * t) ^ ↑j) RH.ConnectLeeYang.xiLine Filter.atTop
+  3 | - | ∀ (n : ℕ), RH.Connections.NullWindow.PosAt (↑n) (↑n + 1)
+  3 | - | ∀ (n : ℕ), (∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → 0 ≤ RH.Thesis.weilForm (↑n + 1) g) ∧ RH.LevinsonStep.OddPos (↑n + 1)
+  3 | - | RH.RungRoute.RungMap 2
+  3 | - | ∀ (c : ℝ), 1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+  3 | - | 1 / 2 ≤ θ
+  3 | - | 1 / 2 < s.re
+  3 | - | RH.Thesis.MoebiusDoor.MertensSqrt
+  3 | - | ∀ (x : ℝ), Differentiable ℂ (H x)
+  3 | - | ∀ (k : ℕ) (z : ℂ), H (t k) z = 0 → z.im = 0
+  3 | - | RH.DRHDoors.DeepRHZeta
+  3 | - | RH.TowerDoors.Tower q
+  3 | - | RH.TowerDoors.IcosianIwasawa q
+  2 | - | Mbar * ‖v - a • θ‖ + ‖τ‖ < ‖↑a * T θ‖
+  2 | - | RH.HornWick.ShedIsWeil L
+  2 | - | ∀ (D : ℝ), 0 < D
+  2 | - | ∃ B U, (∀ (v : ℝ), (B v) v ≤ 0) ∧ ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → (∀ (u : ℝ), g (-u) = -g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = -(B (U g)) (U g)
+  2 | - | T.LocallyZeroFree
+  2 | - | ∀ (y : ℝ), y ≤ 17 / 10
+  2 | - | OAIZeroFree
+  2 | - | RH.DimensionCollapse.D2Lines
+  2 | - | ∀ (s : ℂ), 1 / 2 < s.re → RH.PhotonSector.Leta0 s ≠ 0
+  2 | - | ∀ (n : ℕ), 2 ≤ n → RH.LevinsonStep.Cross (Real.log ↑n) (Real.log (↑n + 1))
+  2 | - | ∀ (n : ℕ), RH.Connections.WidenShell.CrossBound (n - 1)
+  2 | - | ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∃ gs, MeasureTheory.MemLp gs 2 MeasureTheory.
+  2 | - | ∀ (n : ℕ), 4 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ ((∫ (y : ℝ) in 0..Real.log ↑n, 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y + RH.ConnesVSQuad.convStar
+  2 | - | ∀ (D' : ℝ), 2 < D' → D' ≤ 4 → RungDefinite D'
+  2 | - | ∀ (n : ℕ), 10 ^ 10 ≤ n - 1
+  2 | - | RH.NaturalHodgeWiring.windowRealisation_tower_statement
+  2 | - | ∀ (k : ℕ), ∃ ψ, RH.OverlapGap.IsApproxGround (x k) (RH.GroundExists.bottom (x k)) (η k) ψ ∧ δ ≤ |∫ (w : ℝ), ψ w * RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1) w|
+  2 | - | RH.NaturalHodge.NaturalHodgeRealisation
+  2 | - | ∀ (τ : ℝ), 0 < τ → 0 ≤ ρ τ
+  2 | - | MeasureTheory.AEStronglyMeasurable ρ (MeasureTheory.volume.restrict (Set.Ioi 0))
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * ρ τ) (Set.Ioi 0) MeasureTheory.volume
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Thesis.weilForm x g = 1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * ρ τ
+  2 | - | TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop RH.Letter.halfStrip
+  2 | - | ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * ↑(RH.Thesis.MoebiusDoor.mertens x) ≤ C * x ^ (1 / 2 + e)
+  2 | - | ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → ℝ), ¬RH.Connections.
+  2 | - | ∀ s ∈ RH.Letter.halfStrip, riemannZeta s ≠ 0
+  2 | EQUIV | RH.DimensionCollapse.E8Lines
+  2 | - | ∀ (t : ℝ), 1 / 2 < t → t < 1 → DirichletCharacter.LFunction RH.Golden.chi5 ↑t ≠ 0
+  2 | - | RH.CascadeBridge.CascadeBridge
+  2 | - | ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.OneSided.errK k x ≤ C * x ^ (↑k + 1 / 2 + e)
+  2 | - | s.re < 1
+  2 | - | TendstoLocallyUniformly (fun k t => c k * RH.LeeYangOpening.unitRootProd (n k) (φ k) (Complex.exp (Complex.I * ↑(σ k) * t))) RH.ConnectLeeYang.xiLine Filter.atTop
+  2 | - | ∀ (s : ℂ), 1 / 2 < s.re → RH.TwelveFold.Z12 s ≠ 0
+  2 | - | E →ₗ[ℝ] E →ₗ[ℝ] ℝ
+  2 | - | ∀ (x y : E), (B x) y = (B y) x
+  2 | - | ‖θ‖ = 1
+  2 | - | 0 ≤ η
+  2 | - | ∀ (w : E), (B θ) w = ε * inner ℝ θ w
+  2 | - | ∀ (w : E), inner ℝ θ w = 0 → (ε + δ) * ‖w‖ ^ 2 ≤ (B w) w
+  2 | - | (B v) v ≤ (ε + η) * ‖v‖ ^ 2
+  2 | - | 0 ≤ Mbar
+  2 | - | Mbar * (√(η / δ) * ‖v‖) + ‖τ‖ < ‖↑(inner ℝ θ v) * T θ‖
+  2 | - | ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.poleMoment v = 0 → (B k).ip (RH.BrandtTower.photon (B k).H) (Φ k y v) = 0
+  2 | - | ∀ (x : ℂ), ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖c k * P k (Complex.exp (Complex.I * ↑(σ k) * z))‖ ≤ C
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => c k * P k (Complex.exp (Complex.I * ↑(σ k) * ↑t))) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | TendstoLocallyUniformlyOn (fun N s => (∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s))) * Complex.exp (∫ (t : ℝ) in Set.Ioc 1 ↑N, ↑t ^ (-s) * ↑((1 - t⁻¹) / Real.log t))) g Filter.atTop {s | 1 / 2 < s.re}
+  2 | - | ∀ (D : ℝ), 7 / 2 < D
+  2 | - | ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+  2 | - | RH.AlpoClose.EveryCharacter
+  2 | - | RH.Golden.GoldenRH
+  2 | - | TendstoLocallyUniformly (fun k t => RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) t) RH.ConnectLeeYang.xiLine Filter.atTop
+  2 | EQUIV | ∀ (D : ℝ), 2 < D → RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) / (2 * Real.pi) ≤ RH.KerrComplexTime.km (4 / 4) (√(4 - 1) / 2) / (2 * Real.pi) → RH.FoldOrbits.RungDefinite D
+  2 | - | S = riemannZeta s * M
+  2 | - | ‖F - S‖ < ‖F‖
+  2 | - | TendstoLocallyUniformlyOn (RH.LeeYangHurwitz.stage a) L Filter.atTop {s | 1 / 2 < s.re}
+  2 | - | ∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → Filter.Tendsto (fun P => riemannZeta s * RH.BlowupReader.partialDet P s * W P s) Filter.atTop (nhds 1)
+  2 | - | ∀ (x : ℂ), ∃ ρ, 0 < ρ ∧ ∃ D, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x ρ, ‖C k * RH.ConnectLeeYang.siteProd (F k) (fun i => lam k i / √2) (Complex.exp (Complex.I * ↑(σ k) * z))‖ ≤ D
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => C k * RH.ConnectLeeYang.siteProd (F k) (fun i => lam k i / √2) (Complex.exp (Complex.I * ↑(σ k) * ↑t))) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), θ k w * RH.Connections.NullWindow.xiKernel w|
+  2 | - | ∀ (k : ℕ), Summable fun j => ξ k j ^ 2
+  2 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), lamStar k * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (q k) N).mulVec v
+  2 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), ∑ i, v i * ξ k ↑i = 0 → (lamStar k + δ k) * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (q k) N).mulVec v
+  2 | - | ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ N u, (∀ (i : RH.ConnesVS.Idx N), u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧ ∑' (j : ℤ), (RH.ConnesVS.extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ (RH.ConnesVS.trunc (q k) N).mulVec u < lamStar k + ε
+  2 | - | ∀ (k : ℕ), ∃ z₁, 0 < z₁.im ∧ RH.ConnesVS.ftl2 (ξ k) z₁ ≠ 0
+  2 | - | ∀ (k : ℕ), ∀ s ∈ RH.Letter.halfStrip, c k s ≠ 0
+  2 | - | ∀ (k : ℕ), DifferentiableOn ℂ (fun s => c k s * RH.ConnesVS.ftl2 (ξ k) (↑(σ k) * (-Complex.I * (s - 1 / 2)))) RH.Letter.halfStrip
+  2 | - | TendstoLocallyUniformlyOn (fun k s => c k s * RH.ConnesVS.ftl2 (ξ k) (↑(σ k) * (-Complex.I * (s - 1 / 2))) - G (lam k) (-Complex.I * (s - 1 / 2))) 0 Filter.atTop RH.Letter.halfStrip
+  2 | - | RH.Bootstrap.GoldenChain.MagicGW
+  2 | - | ∀ (n : ℕ), 5 ≤ n → RH.Bootstrap.GoldenChain.PFLevelG ↑n
+  2 | - | ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * (logDeriv (RH.Sections.eulerDet (RH.Sections.primesLe x)) (1 / 2 + ↑τ * Complex.I)).re + ∑ j, d j * Real.cos (τ * s j) + c
+  2 | - | ∀ (x : ℂ), ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (ω k) (c k) z‖ ≤ C
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (ω k) (c k) ↑t) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | RH.FoldStepChase.FoldStepAt 4
+  2 | - | ∀ (x y : E), inner ℂ (W x) (W y) = inner ℂ x y
+  2 | - | ∀ (x : ℂ), ∃ r, 0 < r ∧ ∃ D, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖C k * RH.ConnectLeeYang.siteProd (F k) (c k) (Complex.exp (Complex.I * ↑(σ k) * z))‖ ≤ D
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => C k * RH.ConnectLeeYang.siteProd (F k) (c k) (Complex.exp (Complex.I * ↑(σ k) * ↑t))) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | ∀ (s : ℂ), 1 / 2 < s.re → s.re < 1 → mellin (fun u => ↑(f u)) s ≠ 0
+  2 | - | ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → RH.Sections.Approx a b f
+  2 | - | ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 17 / 10
+  2 | - | ∀ (k : ℕ), Real.exp 2 ≤ x k
+  2 | - | 0 < Δ
+  2 | - | ∀ (k : ℕ) (θ : ℝ → ℝ), RH.Connections.NullWindow.IsGroundState (x k) (RH.GroundExists.bottom (x k)) θ → RH.OverlapGap.GapForm (x k) (RH.GroundExists.bottom (x k)) Δ θ
+  2 | - | ∀ (k : ℕ), δ ^ 2 ≤ (∫ (w : ℝ), RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1) w ^ 2) - (RH.Thesis.weilForm (x k) (RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1)) - RH.GroundExists.bottom (x k) * ∫ (w : ℝ), RH.Connections
+  2 | - | ∀ s ∈ RH.ConnesVSQuad.GroundLimit.rightStrip, RH.Thesis.Xi.xi s ≠ 0
+  2 | EQUIV | ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (↑2 ^ ρ + ↑2 ^ (1 - ρ)).im = 0 ∧ (↑3 ^ ρ + ↑3 ^ (1 - ρ)).im = 0
+  2 | - | ∀ (s : ℂ), 1 ≤ s.re
+  2 | - | ∃ C K, ∀ (n : ℕ), -C * (↑n + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+  2 | - | ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → ∃ v, v ≠ 0 ∧ A v = (s * (1 - s)) • v
+  2 | - | ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.ZQSwitch.Rung.RungMagic n)
+  2 | EQUIV | RH.BoundGivesHeat.RamanujanAt q
+  2 | EQUIV | RH.DimensionCollapse.D4Lines
+  2 | - | Type u_2
+  2 | - | ℝ → (ℝ → ℝ) → Hp
+  2 | - | ℝ → Hp → Hm
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖A x g‖ ^ 2 - ‖K x (A x g)‖ ^ 2
+  2 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n g
+  2 | - | 0 < h
+  2 | EQUIV | RH.SecondDiffDoor.SecondDiffBounded h
+  2 | - | ∀ (k : ℕ), δ k ≤ |∫ (w : ℝ), θ k w * h k w|
+  2 | - | ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D
+  2 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.OneSided.err0 x ≤ C * x ^ (1 / 2 + ε)
+  2 | - | ∀ (D D' : ℝ), D < D' → D' ≤ 4 + 1 → RH.FoldOrbits.RungDefinite D'
+  2 | - | ∃ M, ∀ᶠ (k : ℕ) in Filter.atTop, |C k| * RH.ConnesVSQuad.GroundLimit.realMoment (g k) (α k) (σ k) (1 / 2) ≤ M
+  2 | - | ∃ M, ∀ᶠ (k : ℕ) in Filter.atTop, |C k| * RH.ConnesVSQuad.GroundLimit.realMoment (g k) (α k) (σ k) 1 ≤ M
+  2 | - | v < 1
+  2 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun k => ↑(C k) * Complex.exp (↑(α k) * (↑t - 1 / 2)) * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (↑t - 1 / 2)))) Filter.atTop (nhds (RH.Thesis.Xi.xi ↑t))
+  2 | - | ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → ∀ (ε : ℝ), 0 < ε → ∃ S ∈ RH.Sections.sections, (RH.Sections.normSq a b fun u => S u - RH.Thesis.Throat.xi u) < ε
+  2 | - | ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∃ gs, MeasureTheory.MemLp gs 2 MeasureTheory.
+  2 | - | ∀ x ∈ {s | 1 / 2 < s.re}, ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖F k z‖ ≤ C
+  2 | - | ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * RH.Sections.loopKernel x τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ
+  2 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → (RH.Connections.WidenShell.CrossBound n ∧ ∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e) ∨ RH.LevinsonStep.StatPos (Real.log (↑n + 1)) ∨ (∃ M d s 
+  2 | - | RH.Connections.NullWindow.WholeLineUniqueness
+  2 | - | ∀ (k : ℕ), RH.Connections.NullWindow.LowerAt (x k) (m k)
+  2 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g
+  2 | - | ∀ (n : ℕ) (g : ℝ → ℝ), 2 * RH.BostConnes.lamSum ↑n * RH.Thesis.autocorr g 0 ≤ 2 * RH.Thesis.poleMoment g ^ 2 + RH.BostConnes.arch g + RH.BostConnes.dirichlet (↑n) g
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (k : ℕ), RH.Thesis.IsWindow (↑n + 1) (φ n k)
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (m : ℕ), RH.ConnectWeil.PFMat (↑n) (RH.CodeHodge.cell (φ n) m)
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ N v, (∀ (k : ℕ), RH.Thesis.poleMoment (RH.ConnectWeil.combo (fun i => φ n ↑i) (v k)) = 0) ∧ Filter.Tendsto (fun k => RH.Thesis.weilForm (↑n) (R
+  2 | - | ∀ (a b : ℝ), 1 / 2 < a → a < b → b < 1 → RH.Sections.Approx a b RH.Thesis.Throat.xi
+  2 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), ψ k w * RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1) w|
+  2 | - | ∀ (k : ℕ), RH.GroundExists.MinimizingCompact (x k)
+  2 | - | ContDiffBump 0
+  2 | - | φ.rOut ≤ 1
+  2 | - | RH.Thesis.IsWindow yρ (φ.normed MeasureTheory.volume)
+  2 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), ψ k w * RH.Connections.NullWindow.mol (φ.normed MeasureTheory.volume) (RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1 - Real.log yρ / 2)) w|
+  2 | - | ∀ (k : ℕ), (RH.ConnesVSQuad.toep (n k) (sym k)).PosSemidef
+  2 | - | ∀ (k : ℕ), (RH.ConnesVSQuad.toep (n k) (sym k)).mulVec (ξ k) = 0
+  2 | - | ∀ (k : ℕ) (v : Fin (n k + 1) → ℂ), (RH.ConnesVSQuad.toep (n k) (sym k)).mulVec v = 0 → ∃ a, v = a • ξ k
+  2 | - | ∀ (x : ℂ), ∃ ρ, 0 < ρ ∧ ∃ D, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x ρ, ‖RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) z‖ ≤ D
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => RH.ConnectRuelle.wZ (n k) (RH.BrandtSites.certJ (c k)) (β k) (σ k) (fun x => 1) (C k) ↑t) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ)).im = 0 ∧ |(↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ)).re| ≤ 2 * √ℓ
+  2 | - | (i : ι) → E i →ₗ[ℝ] E i
+  2 | - | ∀ (i : ι) (x y : E i), inner ℝ ((A i) x) y = inner ℝ x ((A i) y)
+  2 | - | ∀ (i : ι), ‖θ i‖ = 1
+  2 | - | ∀ (i : ι), (A i) (θ i) = ε₁ i • θ i
+  2 | - | ∀ (i : ι), ε₁ i ≤ ε₂ i
+  2 | - | ∀ (i : ι) (w : E i), inner ℝ (θ i) w = 0 → ε₂ i * ‖w‖ ^ 2 ≤ inner ℝ ((A i) w) w
+  2 | - | ∀ (i : ι), inner ℝ ((A i) (v i)) (v i) < ε₂ i * ‖v i‖ ^ 2
+  2 | - | ∀ (i : ι), ‖(A i) (v i)‖ ^ 2 ≤ ε₂ i * inner ℝ ((A i) (v i)) (v i)
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → ∀ (η : ℝ), 0 < η → ∃ i u, inner ℝ ((A i) u) u ≤ RH.Thesis.weilForm x g + η
+  2 | - | ∀ (x : ℂ), ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖Polynomial.eval z (p k)‖ ≤ C
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => Polynomial.eval (↑t) (p k)) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | x₀ ≤ 17 / 10
+  2 | - | RH.WardSpectral.SpectralPositivity
+  2 | - | ∀ (x : ℝ), 2 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Sections.SquareDoor.squareResidual x g
+  2 | - | ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≤ 2 / 4
+  2 | - | mellin (fun u => ↑(f u)) s ≠ 0
+  2 | - | RH.Sections.Approx a b f
+  2 | - | ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.OneSided.dilAvg k w x ≤ C * x ^ (1 / 2 + e)
+  2 | - | ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → riemannZeta s * DirichletCharacter.LFunction RH.Plans.DedekindGaussian.chiC s = 0 → L s = 0
+  2 | - | ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.FoldOrbits.rungM 4 (2 * s) = 0 → (2 * s).re = RH.KerrComplexTime.rm (4 / 4) (√(4 - 1) / 2)
+  2 | - | 4 * θ < D
+  2 | - | D ≤ 4
+  2 | - | Filter.Tendsto (fun k => RH.Connections.NullWindow.weilBInf (h k) (ψ k)) Filter.atTop (nhds 0)
+  2 | - | ∀ (k : ℕ), 0 < L k
+  2 | - | ∀ (k : ℕ), ContinuousOn (D k) (Set.Icc 0 (L k))
+  2 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), lam k * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qDensity (L k) (D k)) N).mulVec v
+  2 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), ∑ i, v i * ξ k ↑i = 0 → (lam k + δ k) * v ⬝ᵥ v ≤ v ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qDensity (L k) (D k)) N).mulVec v
+  2 | - | ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ N u, (∀ (i : RH.ConnesVS.Idx N), u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧ ∑' (j : ℤ), (RH.ConnesVS.extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ (RH.ConnesVS.trunc (RH.ConnesVSQuad.qDensity (L k) (D k)) N).mulVec u < lam k + ε
+  2 | - | RH.Sections.FiniteNorm a b fun u => S u - f u
+  2 | - | (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => S u - f u) < ‖mellin (fun u => ↑(f u)) s‖ ^ 2
+  2 | - | ∀ (x : ℝ), 2 < x → ∃ M d s c, (∀ (j : Fin M), Real.log x < s j) ∧ c ≤ 2 ∧ ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Hammer.WeilCohnElkies.Ex x τ + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Real.log x) τ
+  2 | - | MeasureTheory.Measure ℝ
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → MeasureTheory.Integrable (fun τ => RH.Thesis.cosTransform g τ ^ 2) μ
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Thesis.weilForm x g = 1 / Real.pi * ∫ (τ : ℝ), RH.Thesis.cosTransform g τ ^ 2 ∂μ
+  2 | - | RH.FoldOrbits.OrbitFoldStep
+  2 | - | ∀ (t : ℝ), 1 / 2 < t → ∃ M, ∀ᶠ (k : ℕ) in Filter.atTop, ‖↑(C k) * Complex.exp (↑(α k) * (↑t - 1 / 2)) * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (↑t - 1 / 2)))‖ ≤ M
+  2 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun k => ↑(C k) * Complex.exp (↑(α k) * (↑t - 1 / 2)) * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (↑t - 1 / 2)))) Filter.atTop (nhds (L ↑t))
+  2 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * ↑(RH.Thesis.MoebiusDoor.mertens x) ≤ C * x ^ (1 / 2 + ε)
+  2 | - | ∀ (b : ℝ), 1 < b → ∃ C, ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+  2 | - | ∀ (n : ℕ), 4 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re ≠ 1 / 2 → RH.EFBridge.sinhPart g ↑u ^ 2 ≤ RH.EFBridge.coshPart g ↑u ^ 2
+  2 | - | ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s * DirichletCharacter.LFunction RH.Plans.DedekindGaussian.chiC s ≠ 0
+  2 | - | ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.LevinsonStep.weilSB u (RH.LevinsonStep.shift (Real.log x + (a + δ)) v) ≤ C * x ^ e
+  2 | - | ∀ (k : ℕ) (θ : ℝ → ℝ), RH.Connections.NullWindow.IsGroundState (x k) (RH.GroundExists.bottom (x k)) θ → δ ≤ |∫ (w : ℝ), θ w * RH.Connections.NullWindow.xiKernel w|
+  2 | - | ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x)
+  2 | - | ∀ (a : ℝ), 0 < a → a ≤ 1 / 8 → ∀ (φ : ℝ → ℝ), RH.LevinsonStep.IsBump 0 a φ → (∀ (w : ℝ), 0 ≤ φ w) → ∀ (e : ℝ), 0 < e → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.LevinsonStep.weilSB φ (RH.LevinsonStep.shift (Real.log x + (a + 1 / 8)) φ) ≤ C * x ^ e
+  2 | - | ∀ p ∈ S, Nat.Prime p
+  2 | - | (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => RH.Sections.grass S RH.BerryKeating.Theta.periodizedReg u - RH.Thesis.Throat.xi u) < ‖↑(2 ^ (1 / 4)) * (s.Gammaℝ / 2)‖ ^ 2
+  2 | - | ∀ (n k : ℕ), RH.Thesis.IsWindow 2 (ψ n k)
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (N : ℕ), 0 < N → RH.Flips.DilationContinuous (fun i => ψ n ↑i) (↑n + 1)
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (N : ℕ), 0 < N → RH.Flips.NondegAlong (fun i => ψ n ↑i) (↑n + 1)
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ N v, (∀ (k : ℕ), RH.Thesis.poleMoment (RH.ConnectWeil.combo (fun i => RH.Flips.dilate (RH.Flips.σ (↑n + 1)) (ψ n ↑i)) (v k)) = 0) ∧ Filter.Tend
+  2 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun k => c k ↑t * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (↑t - 1 / 2)))) Filter.atTop (nhds (E ↑t * RH.Thesis.Xi.xi ↑t))
+  2 | - | TendstoLocallyUniformlyOn (fun k s => F k s - G (lam k) (-Complex.I * (s - 1 / 2))) 0 Filter.atTop RH.Letter.halfStrip
+  2 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun k => c k ↑t * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (↑t - 1 / 2)))) Filter.atTop (nhds (L ↑t))
+  2 | - | 3 ≤ k
+  2 | - | Even k
+  2 | - | 4 ∣ k
+  2 | - | CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range ↑k
+  2 | - | RH.LeechLock.lockConst k ≠ 0
+  2 | - | RH.LeechLock.EulerNonvanishing hk f
+  2 | EQUIV | RH.LeechLock.LockOnLine hk f
+  2 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), θ k w * h k w|
+  2 | - | RH.LeechLock.DeltaEulerNonvanishing
+  2 | EQUIV | RH.LeechLock.LeechLockOnLine
+  2 | - | ∀ (x : ℂ), ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖H (t k) z‖ ≤ C
+  2 | - | ∀ τ ∈ Set.Ioo a b, Filter.Tendsto (fun k => H (t k) ↑τ) Filter.atTop (nhds (c * RH.ConnectLeeYang.xiLine ↑τ))
+  2 | - | ∀ s ∈ RH.Letter.halfStrip, RH.Thesis.Xi.xi s ≠ 0
+  2 | - | ∀ (x : ℂ), ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (fun x => 1) (c k) z‖ ≤ C
+  2 | - | ∀ t ∈ Set.Ioo a b, Filter.Tendsto (fun k => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (fun x => 1) (c k) ↑t) Filter.atTop (nhds (RH.ConnectLeeYang.xiLine ↑t))
+  2 | - | (k : ℕ) → E k →ₗ[ℝ] E k →ₗ[ℝ] ℝ
+  2 | - | ∀ (k : ℕ) (x y : E k), ((B k) x) y = ((B k) y) x
+  2 | - | ∀ (k : ℕ), ‖θ k‖ = 1
+  2 | - | ∀ (k : ℕ), 0 ≤ η k
+  2 | - | ∀ (k : ℕ) (w : E k), ((B k) (θ k)) w = ε k * inner ℝ (θ k) w
+  2 | - | ∀ (k : ℕ) (w : E k), inner ℝ (θ k) w = 0 → (ε k + δ k) * ‖w‖ ^ 2 ≤ ((B k) w) w
+  2 | - | ∀ (k : ℕ), ((B k) (v k)) (v k) ≤ (ε k + η k) * ‖v k‖ ^ 2
+  2 | - | ∀ (k : ℕ), inner ℝ (θ k) (v k) ≠ 0
+  2 | - | (k : ℕ) → ℂ → E k →ₗ[ℝ] ℂ
+  2 | - | ∀ (k : ℕ), 0 ≤ Mbar k
+  2 | - | ∀ (k : ℕ), ∀ s ∈ RH.Letter.halfStrip, ∀ (g : E k), ‖(T k s) g‖ ≤ Mbar k * ‖g‖
+  2 | - | ∀ (k : ℕ), DifferentiableOn ℂ (fun s => (T k s) (θ k)) RH.Letter.halfStrip
+  2 | - | ∀ (k : ℕ), ∀ s ∈ RH.Letter.halfStrip, (T k s) (θ k) ≠ 0
+  2 | - | ∀ (k : ℕ), ∀ s ∈ RH.Letter.halfStrip, (T k s) (v k) = G (lam k) (-Complex.I * (s - 1 / 2))
+  2 | - | Filter.Tendsto (fun k => Mbar k * (√(η k / δ k) * ‖v k‖)) Filter.atTop (nhds 0)
+  2 | - | (RH.Sections.mass a b s.re * RH.Sections.normSq a b fun u => S u - RH.Thesis.Throat.xi u) < ‖↑(2 ^ (1 / 4)) * (s.Gammaℝ / 2)‖ ^ 2
+  2 | - | RH.TowerLimit.BrandtSystem p ι
+  2 | - | ℝ → (ℝ → ℝ) →ₗ[ℝ] S.Lim
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → (S.limForm ((U x) g)) S.photonLim = 0
+  2 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Thesis.weilForm x g = -(S.limForm ((U x) g)) ((U x) g)
+  2 | - | ∀ (s : ℂ), 3 < s.re → RH.OneSided.Dk k s * RH.Collab.Mellin.zetaReg s * DesertTargetAudit.V305.tailMellin (RH.OneSided.reader k) s = -deriv RH.Collab.Mellin.zetaReg s - RH.Collab.Mellin.zetaSing s * RH.Collab.Mellin.zetaReg s
+  2 | - | ∀ (k N : ℕ) (v : RH.ConnesVS.Idx N → ℝ), ∑ i, v i * ξ k ↑i = 0 → (RH.ConnesVSQuad.lamStar (x k) + δ k) * v ⬝ᵥ v ≤ ((∫ (y : ℝ) in 0..Real.log (x k), 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (RH.ConnesVSQuad.fV (Real.log (x k)) v) (R
+  2 | - | ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ N u, (∀ (i : RH.ConnesVS.Idx N), u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧ ∑' (j : ℤ), (RH.ConnesVS.extZ u j - ξ k j) ^ 2 < ε ^ 2 ∧ ((∫ (y : ℝ) in 0..Real.log (x k), 2 * Real.cosh (y / 2) * (RH.ConnesVSQuad.convStar (RH.Con
+  2 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤ RH.ZQSwitch.MagicMap.nearEnergy (Real.log (↑n + 1)) g + RH.Thesis.LevyEnergy.combEnergy (
+  2 | - | ∀ x ∈ {s | 1 / 2 < s.re}, ∃ r, 0 < r ∧ ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ Metric.ball x r, ‖RH.Ruelle.PrimonFerromagnet.primonZ (n k) (J k) (β k) (p k) z‖ ≤ C
+  2 | - | ∀ t ∈ Set.Ioo u v, Filter.Tendsto (fun k => RH.Ruelle.PrimonFerromagnet.primonZ (n k) (J k) (β k) (p k) ↑t) Filter.atTop (nhds (L ↑t))
+  2 | - | ∀ (n : ℕ), 3 ≤ n → ∀ (k : ℕ), RH.Thesis.IsWindow (↑n + 1) (φ n k)
+  2 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (m : ℕ), RH.ConnectWeil.PFMat (↑n) (RH.CodeHodge.cell (φ n) m)
+  2 | - | ∀ (n : ℕ), 3 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ N v, (∀ (k : ℕ), RH.Thesis.poleMoment (RH.ConnectWeil.combo (fun i => φ n ↑i) (v k)) = 0) ∧ Filter.Tendsto (fun k => RH.Thesis.weilForm (↑n) (R
+  2 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Thesis.Transfer.PFLevel (↑n + 1) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullW
+  2 | - | ∀ (x y : E), inner ℂ (Dw x) (Dw y) = inner ℂ x y - inner ℂ (W x) (W y)
+  2 | - | ∀ (n : ℕ), 4 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+  2 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤ RH.ZQSwitch.MagicMap.nearEnergy (Real.log (↑n + 1)) g + R
+  2 | - | TendstoLocallyUniformly (fun k t => C k * RH.ConnectLeeYang.siteProd (F k) (fun i => lam k i / √2) (Complex.exp (Complex.I * ↑(σ k) * t))) RH.ConnectLeeYang.xiLine Filter.atTop
+  2 | - | ¬∃ n, 2 ≤ n ∧ ∃ ystar, ↑n ≤ ystar ∧ ystar ≤ ↑n + 1 ∧ (∀ (y : ℝ), ↑n ≤ y → y < ystar → RH.Connections.NullWindow.PosAt (↑n) y) ∧ (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) ∧ ∀ (y : ℝ), RH.Connections.NullWindow.PosAt (↑
+  2 | - | ℝ → H
+  2 | - | ∀ (x : ℝ), 1 < x → ‖u x‖ ≤ 1
+  2 | - | ∀ (x : ℝ), 2 < x → ∃ δ, (∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 2 * RH.Thesis.primeComb x g ≤ δ * ∫ (w : ℝ), g w ^ 2) ∧ ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → δ * ∫ (w : ℝ), g w ^ 
+  2 | - | ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.OneSided.dilAvgP k w x ≤ C * x ^ (1 / 2 + e)
+  2 | - | ∀ (a : ℝ), 0 < a → a ≤ 1 / 8 → ∀ (φ : ℝ → ℝ), RH.LevinsonStep.IsBump 0 a φ → (∀ (w : ℝ), 0 ≤ φ w) → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.LevinsonStep.weilSB φ (RH.LevinsonStep.shift (Real.log x + (a + 1 / 8)) φ) ≤ C * x ^ e
+  2 | - | ∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → ‖F k s‖ ≤ ‖F k ↑s.re‖
+  2 | - | ∀ (a b : ℝ), 1 / 2 < a → a ≤ b → ∃ C, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ t ∈ Set.Icc a b, ‖F k ↑t‖ ≤ C
+  2 | EQUIV | ∀ (y : ℝ), 1 < y → RH.Door1.NoNegPlane y y
+  2 | - | ∀ (k : ℕ), Differentiable ℂ (F k)
+  2 | - | ∀ (k : ℕ) (z : ℂ), F k z = 0 → z.im = 0
+  2 | - | RH.Door4.CasimirTransfer
+  2 | - | ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 → ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x + 2 * (RH.FamilyDoor.gChi χ x).re ≤ C * x ^ (1 / 2 + ε)
+  2 | - | ∀ (n : ℕ), 6 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  2 | - | ∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.poleMoment v = 0 → ∑ i, (T.page n).mass i * Φ n y v i = 0
+  2 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → Filter.Tendsto (fun n => RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop (nhds (RH.Brandt
+  1 | - | RH.ConnectRuelle.XiIsLeeYangLimit
+  1 | - | 0 < σ
+  1 | - | σ < 1
+  1 | - | ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldStepChase.FoldStepAt D
+  1 | - | TendstoLocallyUniformlyOn (fun N s => RH.DeepRH.primeSum N s - RH.DeepRH.EN N s) D Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | κ → RH.HornWick.Shed.Level
+  1 | - | ∀ (k : κ), (L k).PhotonShedLadder
+  1 | EQUIV | ∀ (D : ℝ), 2 < D → RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D
+  1 | - | RH.Thesis.Transfer.PFLevel 2
+  1 | - | ∀ (D : ℝ), D ≤ 5
+  1 | - | ∀ (D : ℝ), RH.FoldOrbits.OrbitDefinite D
+  1 | - | ∀ (D : ℝ), 2 < D → D ≤ 4 → ∀ (t : ℝ), RH.FoldOrbits.completedRung D (↑D / 4 + ↑t * Complex.I) ≠ 0
+  1 | - | RH.PhotonSector.PhotonTower
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖V x g‖ ^ 2
+  1 | - | ∀ (s : ℂ), 41999 / 48000 ≤ s.re
+  1 | - | ∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → ∃ c, RH.Plans.WidenPrime.PrimeCert p k c
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → 0 ≤ R x g
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖V x g‖ ^ 2 + R x g
+  1 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑(n - 1) + 1) g → RH.Thesis.poleMoment g = 0 → ∃ a e, RH.Thesis.IsWindow (↑(n - 1)) a ∧ RH.Thesis.poleMoment a = 0 ∧ RH.Thesis.IsWindow (↑(n - 1) + 1) e ∧ RH.Thesis.poleMoment e = 0 ∧ (∀ (w : ℝ), |
+  1 | - | ∀ (n : ℕ) (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow (n - 1) e → 0 ≤ RH.Thesis.weilForm (↑(n - 1)) e
+  1 | - | ∀ (x : ℝ), 1 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP x)
+  1 | - | ∀ (g : ℝ → ℝ), RH.LevinsonStep.IsBump 0 (Real.log 2) g
+  1 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∀ (gs : ℝ → ℝ), ¬RH.Connections.
+  1 | - | ∀ (n : ℕ), RH.Plans.WidenPrime.WidenCore n
+  1 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP (↑n + 1)) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬
+  1 | - | ∀ (y : ℝ), RH.Plans.DoorWiden.PFL 1 y
+  1 | - | ∀ (n : ℕ), Nonempty (RH.RiemannRochAttack.WeilRRQ ↑n)
+  1 | - | ∀ (y : ℝ) (g : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg y τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kpos y τ
+  1 | - | (x : ℝ) → 1 < x → RH.RiemannRochAttack.WeilRR x
+  1 | - | ∀ (x : ℝ), RH.Plans.DoorWiden.PFL 1 x
+  1 | - | TendstoLocallyUniformlyOn (fun N s => ∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s)) * (1 - RH.Golden.chi5 ↑p * ↑p ^ (-s))) g Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | 2 ≤ k
+  1 | - | 0 < s.re
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → ∃ C, Measurable C.F ∧ ∃ B, ∀ (τ : ℝ), 0 < τ → -B ≤ C.F τ
+  1 | - | ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), Φ k y (RH.NaturalHodge.heckeW q v) = ((B k).T q).mulVec (Φ k y v)
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun k => ((B k).ip (Φ k y v) (Φ k y v)).re) Filter.atTop (nhds (RH.Thesis.weilForm y v))
+  1 | - | ∀ (y x : ℝ), y ≤ x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP ystar)
+  1 | - | ∀ (y : ℝ), y ≤ 7 / 5
+  1 | - | (k : ℕ) → (L k).V →ₗ[ℝ] (L k).V
+  1 | - | ∀ (k : ℕ) (a b : (L k).V), ((L k).B ((A k) a)) b = ((L k).B a) ((A k) b)
+  1 | - | ∀ (k : ℕ), (A k) (L k).H = 0
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |-((L (k + 1)).B (RH.RicciHorth.clip (L (k + 1)) (A (k + 1)) (dt (k + 1)) (N (k + 1)) (X n (k + 1) g))) (RH.Ricci
+  1 | - | ∀ (x : ℝ), RH.Thesis.Transfer.PFLevel (x + 1)
+  1 | - | ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → DifferentiableAt ℂ F s
+  1 | - | ∀ (s : ℂ), 1 < s.re → F s = RH.JitterbugStates.triSpectrum s
+  1 | - | ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → F s ≠ 0
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∀ (k : ℕ), ((L k).B (U n k g)) (L k).H = 0
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |-((L (k + 1)).B (U n (k + 1) g)) (U n (k + 1) g) - RH.Thesis.weilForm (↑n) g| ≤ κ * |-((L k).B (U n k g)) (U n k
+  1 | - | RH.Horn.HornBridge adm Dc
+  1 | - | TendstoLocallyUniformly (fun k z => Polynomial.eval z (p k)) RH.ConnectLeeYang.xiLine Filter.atTop
+  1 | - | ∀ (y : ℝ), Real.log y ≤ 0.337
+  1 | - | ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Flips T).encard
+  1 | - | x₀ ≤ 7 / 5
+  1 | - | s.re ≤ 0
+  1 | - | ¬∃ n, s = -2 * (↑n + 1)
+  1 | - | ∀ (x : ℝ), 2 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagic2 x)
+  1 | - | ∀ (y : ℝ), ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm y g
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ (i : Fin N), RH.Thesis.IsWindow (↑n + 1) (φ i)) → RH.ConnectWeil.PFMat (↑n) φ
+  1 | - | ∀ (D : ℝ), 2 < D → D ≤ 7 / 2 → RH.FoldOrbits.RungDefinite D
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg (↑n) τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kpos (↑
+  1 | - | DesertTargetAudit.V265.TwoWidthBound
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ K T, ContractingWith K T ∧ T 0 = 0 ∧ ∀ (k : ℕ), Q n (k + 1) g - RH.Thesis.weilForm (↑n) g = T (Q n k g - RH.Thesis.weilForm (↑n) g)
+  1 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg (↑n) τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kpos (↑n) τ
+  1 | - | ∀ (y : ℝ), y ≤ 2
+  1 | - | ∀ (n : ℕ) (g : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow (n - 1) g
+  1 | - | ∀ (n : ℕ), 2 ≤ n → RH.LevinsonStep.StatPos (Real.log ↑n)
+  1 | - | ∀ (ε : ℝ), 0 < ε → RH.Collab.Mellin.psum (RH.Collab.Mellin.symTwist (RH.Collab.Mellin.vonM - 1) t) =O[Filter.atTop] fun x => x ^ ε
+  1 | - | E →ₗ.[ℂ] E
+  1 | - | ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → ∃ v, ↑v ≠ 0 ∧ ↑A v = (-Complex.I * (s - 1 / 2)) • ↑v
+  1 | - | 2 ≤ n₀
+  1 | - | ∀ (j : Fin M), Real.log ↑n₀ < s j
+  1 | - | c ≤ 2
+  1 | - | ∀ (τ : ℝ), 0 < τ → 0 ≤ RH.Thesis.archKernel τ - 2 * (logDeriv (RH.Sections.eulerDet (RH.Sections.primesLe ↑n₀)) (1 / 2 + ↑τ * Complex.I)).re + ∑ j, d j * Real.cos (τ * s j) + c * RH.Hammer.WeilCohnElkies.photonK (Real.log ↑n₀) τ
+  1 | - | ∀ (n : ℕ), n₀ ≤ n → ∃ ε ≤ 1, ∃ J e r, (∀ (j : Fin J), Real.log (↑n + 1) < r j) ∧ ∀ (τ : ℝ), 0 < τ → (1 - ε) * (RH.Hammer.WeilCohnElkies.Kx (↑n) (Real.log (↑n + 1) / Real.log ↑n * τ) + 2 * RH.Hammer.WeilCohnElkies.photonK (Real.log ↑n) (Real
+  1 | - | ∀ (x : ℝ), RH.Plans.DoorWiden.PFL 1 (x ^ Real.goldenRatio)
+  1 | - | ∀ (n : ℕ) (ystar : ℝ), ↑(n - 1) ≤ ystar → ystar ≤ ↑(n - 1) + 1 → RH.Connections.NullWindow.PosAt (↑(n - 1)) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑(n - 1)) y) → ∀ (gs : ℝ → ℝ), ¬RH.Connections.NullWindow.IsNullVe
+  1 | - | ∀ (ρ : ℂ), riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → ρ.re = 1 / 2
+  1 | - | ℕ → E →L[ℂ] E
+  1 | - | Filter.Tendsto A Filter.atTop (nhds Alim)
+  1 | - | ∀ (n : ℕ), IsSelfAdjoint (A n)
+  1 | - | ∀ (n : ℕ) (v : E), 1 / 4 * ‖v‖ ^ 2 ≤ (inner ℂ v ((A n) v)).re
+  1 | - | ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → ∃ v, v ≠ 0 ∧ Alim v = (s * (1 - s)) • v
+  1 | - | TendstoLocallyUniformlyOn (fun k s => RH.Ruelle.PrimonFerromagnet.primonZ (n k) (J k) (β k) (p k) s) L Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → -(C * ∫ (w : ℝ), g w ^ 2) ≤ RH.Thesis.weilForm x g
+  1 | - | ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → ∃ k v, v ≠ 0 ∧ ((RH.PencilGaps.brandtTower B f).A k) v = (s * (1 - s)) • v
+  1 | - | ∀ (x : ℝ), x₀ ≤ x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x₀ g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g
+  1 | - | ∀ (x x_1 : ℝ), x ≤ x_1 → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x_1 g
+  1 | - | ∀ (D : ℝ), 2 < D → D ≤ 4 → ∀ (T : ℝ), RH.FoldStepChase.RungDefiniteUpTo D T
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Bootstrap.NullWire.ApproxFar ystar)
+  1 | - | ∀ (s : ℂ), 0 < s.re → s.re < 2 → mellin (fun u => ↑(RH.JitterbugStates.colourSpectrum 1 1 u)) s = 0 → s.re = 1
+  1 | - | ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.NoSplit D
+  1 | EQUIV | RH.DoorCascade.CurveTowerLimit
+  1 | - | (∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0) ∧ ∀ (s : ℂ), 1 / 2 < s.re → DirichletCharacter.LFunction RH.Golden.chi5 s ≠ 0
+  1 | - | ∀ (n : ℕ), 0 ≤ m n
+  1 | - | RH.Plans.DoorWiden.QPF (m 2) 2
+  1 | - | ∀ (n : ℕ), 2 ≤ n → RH.Plans.DoorWiden.QPF (m n) ↑n → RH.Plans.DoorWiden.QPF (m (n + 1)) (↑n + 1)
+  1 | - | x₀ ≤ 2
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Bootstrap.NullWire.ApproxLift (↑n) ystar)
+  1 | EQUIV | ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |Q n (k + 1) g - RH.Thesis.weilForm (↑n) g| ≤ κ * |Q n k g - RH.Thesis.weilForm (↑n) g|
+  1 | - | ∃ s, RH.Thesis.Polya.RealRooted s
+  1 | EQUIV | RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ 0
+  1 | - | x₀ ≤ x₀
+  1 | - | RH.Thesis.Transfer.PFLevel x₀
+  1 | - | ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagic ↑n)
+  1 | - | x₀ ≤ 7 / 2
+  1 | - | ∀ (s : ℂ), 1 < s.re
+  1 | EQUIV | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.EFBridge.offLineSum g = 0
+  1 | - | ∀ (x x_1 : ℝ), x ^ Real.goldenRatio ≤ x_1 → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (x ^ Real.goldenRatio) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x_1 g
+  1 | EQUIV | RH.Paths.WeilHodge.WeilHodgeIndex
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (v : Hp), ‖K x v‖ ≤ Real.goldenRatio⁻¹ * ‖v‖
+  1 | - | ∀ (x : ℝ), 2 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicE x)
+  1 | - | ∀ (p k : ℕ), RH.Thesis.Transfer.PFLevel (↑(p ^ k) + 1)
+  1 | - | ∀ (x : ℝ), 1 < x
+  1 | - | ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 7 / 5
+  1 | - | ∀ (D' : ℝ), 4 * (41999 / 48000) < D'
+  1 | - | ∀ (u : ℝ → ℝ), RH.LevinsonStep.IsBump 0 (Real.log 2) u
+  1 | - | ∀ (x : ℝ), ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (x ^ Real.goldenRatio) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (x ^ Real.goldenRatio) g
+  1 | - | RH.OneSided.SoftLower e C
+  1 | - | ∀ (σ : ℝ), 1 / 2 < σ → σ < 1 → riemannZeta ↑σ ≠ 0
+  1 | - | ∀ (n : ℕ), 4 ≤ n → Nonempty (RH.Bootstrap.FarCompletion ↑n)
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∃ T, RH.Bet.Tcut ↑n ≤ T ∧ ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Bet.IR (↑n) T g
+  1 | - | Filter.Tendsto (fun k => |RH.Connections.NullWindow.weilBInf (h k) (θ k)| / δ k) Filter.atTop (nhds 0)
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∃ ψ, (∀ (k : ℕ), RH.Thesis.IsWindow 2 (ψ k)) ∧ (∀ (N : ℕ), RH.Flips.DilationContinuous (fun i => ψ ↑i) (↑n + 1)) ∧ (∀ (N : ℕ), RH.Flips.NondegAlong (fun i => ψ ↑i) (↑n + 1)) ∧ ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g 
+  1 | - | ∀ (s : ℂ), RH.Shot.xi s = 0 → 1 / 2 < s.re → ∃ z w, z.re ≤ w.re ∧ z.im ≤ w.im ∧ s ∈ RH.ArgumentPrinciple.rect z w ∧ (∀ u ∈ RH.ArgumentPrinciple.bdry z w, RH.Shot.xi u ≠ 0) ∧ (∀ ρ ∈ RH.ArgumentPrinciple.rect z w, RH.Shot.xi ρ = 0 → 1 - (star
+  1 | - | (k : ℕ) → ℝ → RH.PinnedLatch.Pinned (B k) q
+  1 | - | ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.poleMoment v = 0 → (B k).ip (RH.BrandtTower.photon (B k).H) ((P k y).Φ v) = 0
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → Filter.Tendsto (fun k => 4 * ↑q * (P k y).form v - (P k y).form ((RH.PinnedLatch.heckeL q) v)) Filter.a
+  1 | - | RH.HornWick.Door
+  1 | - | ∀ (D : ℝ), D < 12
+  1 | - | RH.Paths.SpecZ.SpecZCohomology
+  1 | - | ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x₀ g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg x₀ τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kpos x₀ τ
+  1 | - | ∀ (y : ℝ), y ≤ 7 / 2
+  1 | - | ∀ (x : ℝ) (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg x τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kpos x τ
+  1 | EQUIV | ∀ (e : ℝ), 0 < e → ∃ C, 0 ≤ C ∧ RH.OneSided.SoftLower e C
+  1 | - | ∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Thesis.Transfer.PFLevel (RH.Bootstrap.Winding.kerrRung (↑p) (2 * ↑k))
+  1 | - | Filter.Tendsto m Filter.atTop (nhds mInf)
+  1 | - | RH.Connections.NullWindow.IsLocalisedEigen mInf p
+  1 | - | (k : ℕ) → RH.FillM8.BrandtCert (nk k)
+  1 | - | ∀ (k : ℕ), Nat.Prime (q k)
+  1 | - | ∀ (k : ℕ), q k ≠ 2
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |-((RH.FillM8.BrandtCert.Eisenstein.congrLevels nk c q hq hq2 hg (k + 1)).B (RH.FillM8.BrandtCert.Eisenstein.cong
+  1 | - | ∀ (x : ℝ), 2 < x → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicP x)
+  1 | - | ∀ (k : ℕ), p k ∈ (L k).primes
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |-((L (k + 1)).B (RH.RicciHorth.clip (L (k + 1)) (RH.RicciHorth.heckeLap (L (k + 1)) (p (k + 1))) (dt (k + 1)) (N
+  1 | EQUIV | ∀ (n : ℕ), 4 ≤ n → RH.HeatStep.PaysHeatAt ↑n
+  1 | - | TendstoLocallyUniformly (fun k t => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (ω k) (c k) t) RH.ConnectLeeYang.xiLine Filter.atTop
+  1 | - | ∀ (v : E), 1 / 4 * ‖v‖ ^ 2 ≤ (inner ℂ v (A v)).re
+  1 | - | ∀ (x : ℝ), Real.log (x ^ Real.goldenRatio) ≤ 0.337
+  1 | - | ℝ → (ℝ → ℝ) → E
+  1 | - | RH.GrossKeatingHeight.HeightHalf b
+  1 | - | ∀ (e : ℝ), 0 < e → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.OneSided.errK k x ≤ C * x ^ (↑k + 1 / 2 + e)
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ δ, 0 < δ ∧ ∃ Δ, (∀ (k : ℕ), δ ≤ Δ k) ∧ ∀ (k : ℕ), Q n (k + 1) g - RH.Thesis.weilForm (↑n) g = Real.exp (-Δ k) * (Q n k g - RH.Thesis.weilForm (
+  1 | - | ∀ (n : ℕ), RH.LevinsonStep.StatPos (Real.log ↑(n - 1))
+  1 | - | ∀ (n : ℕ), RH.LevinsonStep.Cross (Real.log ↑(n - 1)) (Real.log (↑(n - 1) + 1))
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (D : E.N x), (E.nat.F x) D = -D → ((E.B x) D) D ≤ 0
+  1 | - | Filter.Tendsto (fun k => ε k / δ k) Filter.atTop (nhds 0)
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∃ ε M J d s, ε ≤ 1 ∧ (∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * M τ) (Set.Ioi 0) MeasureTheory.volume ∧ 0 ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTrans
+  1 | - | ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0
+  1 | - | ∀ (D t : ℝ), riemannZeta (↑D / 4 + ↑t * Complex.I) ≠ 0 ∧ riemannZeta (1 - ↑D / 4 + ↑t * Complex.I) ≠ 0
+  1 | - | RH.SymmetricLevels.SymmetricLevelTower
+  1 | - | ∀ (x : ℝ) (g : ℝ → ℝ), RH.Thesis.IsWindow (x ^ Real.goldenRatio) g → RH.Thesis.poleMoment g = 0 → ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Bet.Kneg (x ^ Real.goldenRatio) τ ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform
+  1 | - | RH.Thesis.IsWindow yρ ρ
+  1 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), θ k w * RH.Connections.NullWindow.mol ρ (RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1 - Real.log yρ / 2)) w|
+  1 | - | TendstoLocallyUniformly (fun k t => RH.ConnectRuelle.wZ (n k) (J k) (β k) (σ k) (fun x => 1) (c k) t) RH.ConnectLeeYang.xiLine Filter.atTop
+  1 | - | ∀ (n : ℕ), 3 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Thesis.Transfer.PFLevel (↑n + 1) ∨ ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → 7 / 2 ≤ ystar → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullW
+  1 | EQUIV | ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D
+  1 | - | RH.FoldStepChase.ZeroFreeAbove θ
+  1 | - | ∀ (D : ℝ), D ≤ 4 + 1
+  1 | - | ∀ (s : ℂ), 2 / 4 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+  1 | - | q ≠ 2
+  1 | - | c.Good q
+  1 | - | RH.FillM8.RamCert n
+  1 | - | r.Good c
+  1 | - | Nat.Prime q'
+  1 | - | q' ≠ 2
+  1 | - | c'.Good q'
+  1 | - | RH.FillM8.RamCert n'
+  1 | - | r'.Good c'
+  1 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → (∀ (u : ℝ), g (-u) = g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = ((RH.CertTower.tower hq hq2 hc r hr).ip (ve g) (ve g)).re
+  1 | - | ∀ (g : ℝ → ℝ), RH.WeilParity.IsTest g → (∀ (u : ℝ), g (-u) = -g u) → RH.WeilParity.weil (RH.WeilParity.conv g g) = ((RH.CertTower.tower hq' hq2' hc' r' hr').ip (vo g) (vo g)).re
+  1 | - | ∀ (D' : ℝ), 2 ≤ D'
+  1 | - | ∀ (D' : ℝ), RH.RungRoute.RungMap D'
+  1 | - | ∀ (D' : ℝ), D' < D'
+  1 | - | ∀ (x : ℝ), Nonempty (RH.RiemannRochAttack.WeilRRQ (x ^ Real.goldenRatio))
+  1 | - | CollapseRung 2
+  1 | - | ∀ (n : ℕ), 4 ≤ n → RH.Connect.SheetIdentity.SheetExcess ↑n
+  1 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * RH.GzDoor.Gz x ≤ C * x ^ (1 / 2 + ε)
+  1 | - | Nonempty (RH.RiemannRochAttack.WeilRRQ x₀)
+  1 | - | ∀ (x : ℝ), RH.Thesis.Fib.PFLevel (x + 1)
+  1 | - | TendstoLocallyUniformlyOn ZetaPoleDoor.CC g Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | ∀ (D t : ℝ), RH.EisensteinPoint.eisL (↑D / 4) (1 / 2 + ↑t * Complex.I) ≠ 0
+  1 | - | Real.log x₀ ≤ 0.337
+  1 | - | RH.GoldenFold.LinearGoldenFold Hp Hm
+  1 | - | RH.HilbertPolya.Tower E
+  1 | - | ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → ∃ k v, v ≠ 0 ∧ (Tw.A k) v = (s * (1 - s)) • v
+  1 | - | ∀ (D t : ℝ), RH.FoldOrbits.completedRung D (↑D / 4 + ↑t * Complex.I) ≠ 0
+  1 | - | x₀ ≤ 8 / 5
+  1 | - | ∀ (g : ℝ → ℝ), RH.OddPrimeTwo.IsOddWindow 2 g
+  1 | - | TendstoLocallyUniformly (fun k t => C k * RH.ConnectLeeYang.siteProd (F k) (c k) (Complex.exp (Complex.I * ↑(σ k) * t))) RH.ConnectLeeYang.xiLine Filter.atTop
+  1 | - | ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → 0 ≤ D k y v
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → Filter.Tendsto (fun k => D k y v) Filter.atTop (nhds (RH.BrandtLatch.zetaDeficit q y v))
+  1 | - | RH.GrossKeatingHeight.GKHeight G
+  1 | - | RH.Connections.NullWindow.LocalisedCompactness
+  1 | - | RH.Connections.NullWindow.UniformlyLocalised θ
+  1 | - | ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 2
+  1 | - | ∀ (s : ℂ), 1 / 2 < s.re → RH.GoldenResidue.goldenReg s ≠ 0
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → Filter.Tendsto (fun k => ((B k).pen q (Φ k y v) (Φ k y v)).re) Filter.atTop (nhds (RH.BrandtLatch.zetaD
+  1 | - | ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+  1 | - | ∀ (y : ℝ), RH.LevinsonStep.StatPos (Real.log y)
+  1 | - | ∀ (n : ℕ), 2 ≤ n → RH.Hammer.WidenHammer.DilationStep n
+  1 | - | RH.LevinsonStep.StatPos (Real.log x₀)
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (v : Hp), ‖K x v‖ ≤ ‖v‖
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∃ T, RH.Bet.Tcut ↑n ≤ T ∧ RH.Bet.S3 (↑n) T
+  1 | - | ∀ (n : ℕ), RH.Plans.DoorWiden.PFL 1 ↑n
+  1 | - | Filter.Tendsto m Filter.atTop (nhds 0)
+  1 | - | 0 ≤ s.re
+  1 | - | s.re ≠ 1 / 2
+  1 | - | ∀ (x : ℝ), Nonempty (RH.RiemannRochAttack.WeilRRQ x)
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → Nonempty (RH.StepanovM5.Auxiliary x g)
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (ystar : ℝ), ↑n ≤ ystar → ystar ≤ ↑n + 1 → RH.Connections.NullWindow.PosAt (↑n) ystar → (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) → Nonempty (RH.Bootstrap.NullWire.Lift (↑n) ystar)
+  1 | EQUIV | ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (RH.Bootstrap.Kerr.slitVar ρ).im = 0 ∧ Real.exp (-(2 * Real.arsinh 1)) ≤ (RH.Bootstrap.Kerr.slitVar ρ).re ∧ (RH.Bootstrap.Kerr.slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1)
+  1 | - | RH.NaturalHodge.OddLinearRealisation
+  1 | - | ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ ∃ C, ∀ (k : ℕ), ‖↑(ℓ ^ k) ^ ρ + ↑(ℓ ^ k) ^ (1 - ρ)‖ ≤ C * √ℓ ^ k
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Thesis.weilForm x g = ∑' (u : RH.Thesis.Xi.XiZeros), (if (↑u).re = 1 / 2 then ↑(RH.Thesis.Xi.xiDivisor ↑u) else 0) * RH.Thesis.cosTransform g (↑u).im
+  1 | - | ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ (↑ℓ + 1 - (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ))).im = 0 ∧ (√ℓ - 1) ^ 2 ≤ (↑ℓ + 1 - (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ))).re ∧ (↑ℓ + 1 - (↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ))).re ≤ (√ℓ + 1) ^ 2
+  1 | - | ∀ (δ : ℝ), 0 < δ → ∃ W, RH.LevinsonStep.IsBump 0 W (gen δ)
+  1 | - | RH.LevinsonReflection.SpanDetects gen
+  1 | - | ∀ (δ : ℝ), 0 < δ → 0 < RH.LevinsonReflection.tseq (gen δ) δ 0 ∧ ∀ (k : ℕ), |RH.LevinsonReflection.refl k (RH.LevinsonReflection.tseq (gen δ) δ)| < 1
+  1 | - | ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 8 / 5
+  1 | - | -1 < w.re
+  1 | - | w.re < 0
+  1 | - | ∀ (d : ℕ), 1 ≤ d → RH.Hammer.JensenClosed.RH.Jensen.Hyperbolic (RH.Hammer.JensenClosed.RH.Jensen.jensenPoly d 0)
+  1 | - | ∀ (e : ℝ), 0 < e → ∃ C, 0 ≤ C ∧ ∀ (x : ℝ), 1 < x → RH.Connections.NullWindow.LowerAt x (-(C * x ^ e))
+  1 | - | RH.Thesis.BornHeight.Construction
+  1 | - | ∀ (x : ℝ), x ^ Real.goldenRatio ≤ x
+  1 | EQUIV | ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+  1 | - | ∀ (y : ℝ), Nonempty (RH.RiemannRochAttack.WeilRRQ y)
+  1 | - | ∀ (D T : ℝ), RH.FoldStepChase.RungDefiniteUpTo D T
+  1 | - | TendstoLocallyUniformly (fun k t => c k * P k (Complex.exp (Complex.I * ↑(σ k) * t))) RH.ConnectLeeYang.xiLine Filter.atTop
+  1 | - | ∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Thesis.Transfer.PFLevel (↑(p ^ k) + 1)
+  1 | - | ∀ (n : ℕ), RH.Thesis.Transfer.PFLevel (↑n + 1)
+  1 | EQUIV | ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ ∃ C, ∀ (k : ℕ), ‖(↑ℓ ^ ρ) ^ k + (↑ℓ ^ (1 - ρ)) ^ k‖ ≤ C * √ℓ ^ k
+  1 | - | ∀ (y : ℝ), y ≤ 8 / 5
+  1 | - | ∀ (x : ℝ), x ^ Real.goldenRatio ≤ 7 / 2
+  1 | - | RH.PhotonRenorm.RenormalizedTower
+  1 | - | TendstoLocallyUniformly (fun k z => H (t k) z) (fun z => c * RH.ConnectLeeYang.xiLine z) Filter.atTop
+  1 | - | (x : ℝ) → 1 < x → RH.RiemannRochAttack.WeilRRQ x
+  1 | - | ∀ (k : ℕ), δ ≤ |∫ (w : ℝ), θ k w * RH.Connections.NullWindow.xiCut (Real.log (x k) / 2 - 1) w|
+  1 | - | ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x₀ g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm x₀ g
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 2 * RH.BostConnes.lamSum ↑n * RH.Thesis.autocorr g 0 ≤ 2 * RH.Thesis.poleMoment g ^ 2 + RH.BostConnes.arch g + RH.BostConnes.dirichlet (↑n) g
+  1 | - | RH.WLevel.WCascade
+  1 | - | ∀ (s : ℂ), 1 - 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (x : ℝ), ↑n ≤ x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g
+  1 | - | Filter.Tendsto (fun k => RH.Connections.NullWindow.weilBInf (h k) (θ k)) Filter.atTop (nhds 0)
+  1 | - | TendstoLocallyUniformlyOn F L Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | ∀ (n : ℕ), 2 ≤ n → Nonempty (RH.Hammer.WeilCohnElkies.WeilMagicD ↑n)
+  1 | - | RH.DimCascade.DimCascade
+  1 | - | ∀ (x : ℝ), RH.LevinsonStep.StatPos (Real.log (x ^ Real.goldenRatio))
+  1 | - | RH.PhotonSector.regularizedL 2 ≠ 0
+  1 | - | ∃ T, T.LocallyZeroFree
+  1 | - | ∀ (u : ℝ → ℝ), RH.OddPrimeTwo.IsOddWindow 2 u
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosTransform g τ ^ 2 * RH.Thesis.Throat.kPos τ) (Set.Ioi 0) MeasureTheory.volume ∧ MeasureTheory.IntegrableOn (fun τ => RH.Thesis.cosT
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → 2 * RH.Thesis.poleMoment g ^ 2 + 1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Thesis.Throat.kPos τ = ‖A x g‖ ^ 2
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → (1 / Real.pi * ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Thesis.Throat.kNeg τ) + 2 * RH.Thesis.primeComb x g ≤ inner ℝ (u x) (A x g) ^ 2
+  1 | - | TendstoLocallyUniformlyOn (fun N s => ∏ p ∈ N.primesBelow, (1 - ↑p ^ (-s))) g Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | ∀ (D : ℝ), 4 * θ < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D
+  1 | - | RH.Thesis.Fib.PFLevel 2
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖A x g‖ ^ 2 - inner ℝ (u x) (A x g) ^ 2
+  1 | - | ∀ (n : ℕ), 2 ≤ n → RH.Plans.DoorWiden.PFL 1 ↑n
+  1 | - | ∀ (D : ℝ) (n : ℕ), D ≠ 8 * ↑n + 12
+  1 | - | RH.Plans.DoorWiden.PFL 1 x₀
+  1 | - | ∀ ε > 0, ∃ t, 0 ≤ t ∧ t < ε ∧ RH.Thesis.Polya.RealRooted t
+  1 | - | (2 * RH.Hammer.JensenClosed.RH.Jensen.b 1 * RH.Hammer.JensenClosed.RH.Jensen.b 2 / 3 - 2 * RH.Hammer.JensenClosed.RH.Jensen.b 0 * RH.Hammer.JensenClosed.RH.Jensen.b 3 / 15) ^ 2 ≤ 4 * (4 * RH.Hammer.JensenClosed.RH.Jensen.b 1 ^ 2 - 4 * RH.Ha
+  1 | - | ∀ (z : ℂ), (Polynomial.aeval z) (RH.Hammer.JensenClosed.RH.Jensen.jensenPoly 3 0) = 0
+  1 | - | ∀ (n : ℕ), ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑(n - 1) + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (↑(n - 1)) g
+  1 | - | ∀ (n : ℕ), 1 ≤ n - 1
+  1 | - | RH.HodgeRealisation.HodgeRealisation
+  1 | - | TestE.WeilHodgeIndex
+  1 | - | ∀ (p k : ℕ), RH.Plans.WidenPrime.WidenCore (p ^ k)
+  1 | - | RH.ClockSum.ClockSumsAtOnePoint
+  1 | - | ℝ → (ℝ → ℝ) → Quaternion ℝ
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖A x g‖ ^ 2 - ‖RH.Connect.H4Fold.clockInternal (A x g)‖ ^ 2
+  1 | - | TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | TendstoLocallyUniformlyOn (fun k s => c k * RH.ConnesVS.ftOn01 (g k) (↑(σ k) * (-Complex.I * (s - 1 / 2)))) (fun s => E s * RH.Thesis.Xi.xi s) Filter.atTop {s | 1 / 2 < s.re}
+  1 | - | RH.DRHDoors.DeepRHChar
+  1 | - | ∀ (y : ℝ), 1 < y → ∃ Qk, (∀ (k : ℕ) (u v : ℝ → ℝ), ((Qk k) u) v = ((Qk k) v) u) ∧ (∀ (k : ℕ), RH.Door1.NoNegPlaneForm (Qk k)) ∧ ∀ (g h : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.IsWindow y h → Filter.Tendsto (fun k => ((Qk k) g) h) Filter
+  1 | - | ∀ (y : ℝ), 1 < y → ∃ Qk Pk ℓk, (∀ (k : ℕ) (u v : ℝ → ℝ), ((Pk k) u) v = ((Pk k) v) u) ∧ (∀ (k : ℕ) (w : ℝ → ℝ), 0 ≤ ((Pk k) w) w) ∧ (∀ (k : ℕ) (u v : ℝ → ℝ), ((Qk k) u) v = ((Pk k) u) v - (ℓk k) u * (ℓk k) v) ∧ ∀ (g h : ℝ → ℝ), RH.Thesis.Is
+  1 | - | ∀ (n : ℕ), 2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → ∃ κ, 0 ≤ κ ∧ κ < 1 ∧ ∀ (k : ℕ), |∑ i, L n (k + 1) i g ^ 2 - RH.Thesis.weilForm (↑n) g| ≤ κ * |∑ i, L n k i g ^ 2 - RH.Thesis.weilForm (↑n) g|
+  1 | - | RH.Door3.LeeYangFamilyConverges
+  1 | - | TendstoLocallyUniformly (fun k t => c k * P k (Complex.exp (Complex.I * ↑(σ k) * t))) RH.Door3.xiLine Filter.atTop
+  1 | - | TendstoLocallyUniformly F RH.Door3.xiLine Filter.atTop
+  1 | - | TendstoLocallyUniformly F (fun z => c * RH.Door3.xiLine z) Filter.atTop
+  1 | - | ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N), χ ≠ 1 → ∀ (t : ℝ), 1 / 2 < t → t < 1 → DirichletCharacter.LFunction χ ↑t ≠ 0
+  1 | - | s ≠ 1
+  1 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → Nonempty (RH.GzAuxiliary.GzAux x (C * x ^ (1 / 2 + ε)))
+  1 | - | ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 0 ≤ N k y v
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun k => N k y v) Filter.atTop (nhds (RH.Thesis.weilForm y v))
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun n => ∑ i, (T.page n).mass i * Φ n y v i ^ 2) Filter.atTop (nhds (RH.Thesis.weilForm y v))
+  1 | - | RH.HconvLevels.Realisation T
+  1 | - | RH.HodgeKernel.HodgeIndex
+  1 | - | RH.HodgeKernel.RelPositive
+  1 | - | RH.Thesis.StabilityHypothesis
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → ∀ (n : ℕ), RH.IwasawaHconv.ngram T n (Φ n y v) ≤ RH.Thesis.weilForm y v
+  1 | - | RH.IwasawaHconv.IwasawaRealisation T
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (ε : ℝ), 0 < ε → ∃ d, 0 ≤ d ∧ d ≤ RH.BrandtLatch.zetaDeficit q y v + ε
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → 0 ≤ D y v
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) → RH.Thesis.poleMoment v = 0 → D y v ≤ RH.BrandtLatch.zetaDeficit q y v
+  1 | - | ℝ → (ℝ → ℝ) → ℕ → Finset ι
+  1 | - | ℝ → (ℝ → ℝ) → ℕ → ι → RH.LatchClose.BrandtLevel
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (N : ℕ), ∀ i ∈ s y v N, 0 ≤ w y v N i
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (N : ℕ), ∀ i ∈ s y v N, 1 < (bl y v N i).p
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (N : ℕ), ∀ i ∈ s y v N, (RH.LatchClose.Zmat (bl y v N i) (xw y v N) (Γ y v)).mulVec (bl y v N i).photonVec = RH.LatchClose.eCoef (bl y v N i) (xw y v N) (Γ y v) • (bl y v N i).photonVec
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ (ε : ℝ), 0 < ε → ∃ N, RH.LatchClose.phi4LevelSum (s y v N) (w y v N) (bl y v N) (xw y v N) (Γ y v) ≤ RH.BrandtLatch.zetaDeficit q y v + ε
+  1 | - | ℝ → (ℝ → ℝ) → Finset ι
+  1 | - | ℝ → (ℝ → ℝ) → ι → RH.LatchClose.BrandtLevel
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ i ∈ s y v, 0 ≤ w y v i
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ i ∈ s y v, 1 < (bl y v i).p
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → ∀ i ∈ s y v, (RH.LatchClose.Zmat (bl y v i) (xw y v) (Γ y v)).mulVec (bl y v i).photonVec = RH.LatchClose.eCoef (bl y v i) (xw y v) (Γ y v) • (bl y v i).photonVec
+  1 | - | ∀ (y : ℝ) (v : ℝ → ℝ), RH.LatchClose.Side q y v → RH.LatchClose.phi4LevelSum (s y v) (w y v) (bl y v) (xw y v) (Γ y v) ≤ RH.BrandtLatch.zetaDeficit q y v
+  1 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → σ * (12 / 7 * (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.dimSubMass + 1 / 4 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.
+  1 | - | ∀ (n : ℕ), 5 ≤ n → RH.Plans.DedekindGaussian.PFLevelK ↑n
+  1 | EQUIV | RH.SpiralTime.HalfStepTransport
+  1 | EQUIV | RH.SpiralTime.SpiralTransport
+  1 | - | 0 < ε₁
+  1 | - | ∀ (ε : ℝ), 0 < ε → ε < ε₁ → ∃ x₀, ∀ (x : ℝ), x₀ ≤ x → ∃ n nT nT2 m b k aE Err, RH.StepanovWindows.SizeWindows C ε x n nT nT2 m b k aE Err ∧ ↑nT * ↑m * b * (↑nT2 / ↑n / 2) * (RH.GzDoor.Gz x - 4 * x ^ (1 / 2 + ε)) ≤ Err + 2 * ↑nT * ↑m * b / x
+  1 | - | ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g
+  1 | - | ∀ (k : ℕ), RH.ThermalChessboard.SplitCarryAt (3 * 2 ^ k)
+  1 | - | ∃ T Φ, (∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.poleMoment v = 0 → ∑ i, (T.page n).mass i * Φ n y v i = 0) ∧ ∀ (y : ℝ) (v : ℝ → ℝ), 1 < y → RH.Thesis.IsWindow y v → RH.Thesis.IsWindow y (RH.NaturalHodge.hec
+  1 | - | ∀ (ε : ℝ), 0 < ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x ≤ C * x ^ (1 / 2 + ε)
+  1 | - | RH.WCK.ExplicitFormulaChi
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖A x g‖ ^ 2 - ‖(YangMills.GoldenTree.internal YangMills.GoldenTree.goldenWeight) (A x g)‖ ^ 2
+  1 | - | (n : ℕ) → RH.BrandtTower (p n)
+  1 | - | ∀ (x : ℝ), 7 / 2 < x → ∀ (g h : RH.YMPositivity.Win x), Filter.Tendsto (fun n => (B n).ip (V x n g) (V x n h)) Filter.atTop (nhds (RH.YMPositivity.weilKernel x g h))
+  1 | - | ℝ → ℕ → Type
+  1 | - | (x : ℝ) → (n : ℕ) → RH.YMPositivity.Win x → E x n
+  1 | - | ∀ (x : ℝ), 7 / 2 < x → ∀ (g h : RH.YMPositivity.Win x), Filter.Tendsto (fun n => inner ℂ (V x n g) (V x n h)) Filter.atTop (nhds (RH.YMPositivity.weilKernel x g h))
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (n : ℕ), YM.Analysis.NNKernel (k x n)
+  1 | - | ∀ (x : ℝ), 1 < x → ∀ (g h : RH.YMPositivity.Win x), Filter.Tendsto (fun n => k x n g h) Filter.atTop (nhds (RH.YMPositivity.weilKernel x g h))
