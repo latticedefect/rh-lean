@@ -100,9 +100,11 @@ since `cos` is even. It does not test the tower; the levels here are prime level
 | 5 | 1 (1) | 4 (4) | 0 | 0 | 0 |
 
 - In all 15 (target, layer) rows, the base changes that fit `𝔮` also fit `𝔮̄`: their count at `k = 2` equals `k = 1`,
-  `k = 4` equals `k = 3`, and `k = 6` equals `k = 5`. The other forms keep only 14% to 26% at the partner prime.
+  `k = 4` equals `k = 3`, and `k = 6` equals `k = 5`. The other forms keep 1% to 26% at the partner prime (`k = 1 → 2`,
+  median 13%).
 - At `k = 4`, 46 of the 68 fits over all 15 rows are base changes (68%), against 3.7% of the pool.
-- The first level fitting both primes of a pair is mostly a Galois-stable level: 36, 100, 121, 289, 784, 1156, 1849.
+- At `k = 2`, 12 of the 15 first levels are Galois-stable ideals (norms 36, 80, 100, 121, 180, 289, 784); the other three
+  are 31, 55 and 431.
 
 **Verdict (quick test).**
 - Up the tower at the inert primes: no layer effect.
