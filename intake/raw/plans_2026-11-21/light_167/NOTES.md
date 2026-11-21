@@ -47,3 +47,40 @@ All 28 levels are in the `.out` file.
 **Verdict (quick test).** 167 is where the CM light first spreads. It is the first level after the last Heegner number where
 the photon cancels a large share and leaves the rest on the cusp forms. Everything measured follows from the class number
 `h(−167) = 11` and equidistribution. It is a fact about one level and does not touch the chain (`widen_iff_moved`).
+
+## The golden primes, higher up (quick test, Tom: "okay so if we take the golden primes tto it go to 0.5 the hgiher you go")
+
+**Setup.** `scratch/golden_share.sage` (output `scratch/golden_share.out`; Gross's lattice and the share in
+`scratch/gross_lib.sage`, the same computation as `gross_points.sage`).
+- Strict golden primes, the record's `phi_spiral` definition: `T_2` on the Brandt module has the factor `x² + x − 1`.
+- Below 1600 they are 23, 67, 107, 167, 191, 199, 251, 383, 461, 499, 677, 1061, 1319, 1459. Three of them (461, 677, 1061)
+  are `≡ 1 (4)`; for those, `−p` is not a fundamental discriminant, so they were not run.
+- Each golden prime is run with the next non-golden prime `≡ 3 (4)` as a control.
+
+| p | golden? | h(−p) | classes | lit | share left after the photon cancels | 1 − lit/classes |
+|---|---|---|---|---|---|---|
+| 23 | golden | 3 | 3 | 2 | 0.242 | 0.333 |
+| 67 | golden | 1 | 6 | 1 | 0.909 | 0.833 |
+| 107 | golden | 3 | 10 | 2 | 0.843 | 0.800 |
+| 167 | golden | 11 | 15 | 6 | 0.611 | 0.600 |
+| 191 | golden | 13 | 17 | 7 | 0.597 | 0.588 |
+| 199 | golden | 9 | 17 | 5 | 0.735 | 0.706 |
+| 251 | golden | 7 | 22 | 4 | 0.838 | 0.818 |
+| 383 | golden | 17 | 33 | 9 | 0.737 | 0.727 |
+| 499 | golden | 3 | 42 | 2 | 0.967 | 0.952 |
+| 1319 | golden | 45 | 111 | 23 | 0.796 | 0.793 |
+| 1459 | golden | 11 | 122 | 6 | 0.956 | 0.951 |
+
+The 13 controls range from 0.421 (71) to 0.958 (683), the same spread (all in the `.out` file).
+
+**What it shows.**
+- At every level, golden or not, the share is `1 − lit/classes` to within 0.1 (within 0.01 from 167 on).
+- `lit = (h(−p)+1)/2`, while the classes grow like `p/12` and `h(−p)` like `√p`. So the share tends to 1, not to ½. It
+  dips where the class number is large for its level (167, 191, 1319) and stays near 1 where it is small (67, 499, 1459).
+- The golden primes follow the same law as the controls; being golden does not move the share.
+- The share would sit at ½ only if half the classes were lit, `h(−p) ≈ p/12`. That cannot hold as `p` grows, since
+  `h(−p) ≪ √p log p`.
+
+**Verdict (quick test, negative for ½).** Up the golden primes the CM light covers a vanishing fraction of the lattice, and
+the share left after the photon cancels goes to 1. ½ is not approached; the lowest values (0.24 at 23, 0.60 at 191) sit at
+levels where the class number is large against the number of classes.
