@@ -34,6 +34,10 @@ RiemannHypothesis (Mathlib)
     └ RH.Stitch.riemannHypothesis_of_widen_core        the widening step at every n ≥ 2 gives RH
        ├ n = 2  RH.Stitch.TransferStep.widen_core_two   from level 3
        └ n ≥ 3  RH.Stitch.TransferStep.widen_core_ge_three   OPEN, the one statement the root reaches
+                ≡ RH.WidenRicci.widen_iff_ricci (intake, standard axioms): the step is the sign of the flowed bracket at Ricci
+                  time t = (λ_n² − 1)/2, λ_n = log(n+1)/log n (the archimedean kernel at u/√(1+2t), the primes rigid at
+                  log m/λ); the steps multiply to log N/log 3 (prod_stepDilation); poleOp_dilate: the dilated photon leg is
+                  the Ricci-flowed one plus the mass (1 − λ⁻²)/4
 
 GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the comparator's GRH_for_comparator)
  └ RH.generalized_riemann_hypothesis   OPEN (by sorry), the second root (Tom 2026-11-21)
