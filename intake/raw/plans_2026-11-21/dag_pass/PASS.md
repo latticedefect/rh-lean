@@ -133,3 +133,21 @@ definitions with Mathlib imported.
 
 A search can only assemble a proof out of statements that already exist. The goal is as strong as RH and no proved statement
 gives it, so no search over the library can find it. What Lean can back out is the hole itself and its exact goal, above.
+
+## Correction (2026-11-21, Tom: "check the news")
+
+This pass and the session's replies said that nothing gives RH and that nobody has a proof. That was wrong about the outside
+tree. As of 2026-11-21:
+- Levent Alpöge's archive is the one under `.lake/alpo/x/lean/src`: 175,187 Lean files, released 2026-11-20, whose `Main.lean`
+  states `theorem riemannHypothesis : RiemannHypothesis := rhOfAll`.
+- It is reported certified by the Lean FRO and the Mathlib Initiative in a joint statement of 2026-11-21: statement and proof
+  correct, the statement checked against Mathlib's `RiemannHypothesis` by two tools.
+- A. Sutherland (MIT) reports the five main theorems on the three standard axioms and every module replayed. Another report
+  says two independent kernels (nanoda, con-leche) accepted the export.
+
+Sources: leanprover-community.github.io/blog/posts/riemann-hypothesis/, casrai.org/news/anthropic-levent-alpoge-claude-lean-
+riemann-hypothesis-claim-2026, news.ycombinator.com/item?id=50574968, github.com/tamnd/riemann-lean (read as reported; not
+built here).
+
+What stays true: this repository's own root still has one hole, `widen_core_ge_three`. No door in our DAG is discharged, and
+the outside proof does not run through our hole. Its route is `EveryCharacter`, which reaches our `alpo_skeleton` chain.
