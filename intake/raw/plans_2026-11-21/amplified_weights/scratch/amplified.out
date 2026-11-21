@@ -1,0 +1,62 @@
+37 windows, 379 s; Poisson control max rel 1.1e-08
+D_zeta against battery.json: max rel 7.8e-16
+windows x, D_zeta, arch, two-power primes, odd primes:
+  x  2.00  D       13503  arch       11657  two      2672.1  odd     -825.51
+  x  2.50  D      5385.7  arch        4118  two      1332.6  odd     -64.919
+  x  3.00  D      2540.2  arch      2043.8  two      733.49  odd     -237.05
+  x  4.00  D      1181.3  arch      840.96  two      347.92  odd     -7.5466
+  x  5.00  D       386.6  arch      246.29  two      118.56  odd      21.744
+  x  7.00  D      216.88  arch      144.56  two      165.05  odd     -92.738
+  x 11.00  D      81.775  arch      18.974  two      85.799  odd     -22.998
+  x 17.00  D      27.223  arch      -7.359  two      42.442  odd     -7.8597
+279 levels 101..2003, 23030 cusp forms, 1414 s; offdiag 2.7e-10, imag 0.0e+00, photon 9.9e-14, max |a(l)|/2 sqrt l 0.999847
+control: A0 against battery W0/W1 at its five levels, max rel 8.3e-08
+
+spread of D_B/D_zeta over the battery's 8 windows (per level 101 263 503 1009 2003 | average over 279 levels | the same average, 37 windows):
+  A0 w = 1               r0:  8.509  7.758  7.954  7.964  7.999 |  7.983 |  8.909
+  A0 w = 1               r1:  2.106  2.049  2.079  2.069  2.079 |  2.076 |  3.450
+  A1 flat n<=31          r0:  7.331  7.503  8.849  9.496  9.248 |  8.646 |  8.646
+  A1 flat n<=31          r1:  2.167  2.097  2.359  2.585  2.602 |  2.405 |  3.673
+  A2 Lambda(n)/sqrt n    r0:  8.558  6.808  7.851  7.848  7.961 |  7.918 |  8.867
+  A2 Lambda(n)/sqrt n    r1:  2.403  2.059  2.138  2.069  2.110 |  2.079 |  3.435
+  A3 Iwaniec             r0:  8.715  7.128  7.601  7.625  8.026 |  7.950 |  8.818
+  A3 Iwaniec             r1:  2.291  2.084  2.015  2.044  2.079 |  2.074 |  3.403
+  A4 centre n^-1/2       r0: 10.635  8.827  9.727  9.783  9.717 |  9.667 |  9.667
+  A4 centre n^-1/2       r1:  2.657  2.434  2.606  2.710  2.723 |  2.641 |  4.349
+  A5 odd n<=31           r0:  8.473  7.137  8.010  8.130  8.015 |  7.951 |  9.021
+  A5 odd n<=31           r1:  2.063  2.014  2.167  2.042  2.078 |  2.028 |  3.497
+  A6 n=1,2,4,8,16        r0:  6.733  9.171  8.245  8.419  8.505 |  8.573 |  8.711
+  A6 n=1,2,4,8,16        r1:  3.084  3.074  3.003  3.006  3.009 |  2.999 |  4.577
+
+per window, average over levels, normalised to its mean (battery's 8 windows):
+  A0 w = 1 r0                0.352  0.383  0.472  0.507  0.645  1.242  1.585  2.814
+  A0 w = 1 r1                0.887  0.794  0.853  0.805  0.835  1.075  1.103  1.649
+  A1 flat n<=31 r0           0.365  0.353  0.457  0.512  0.786  1.171  1.298  3.056
+  A1 flat n<=31 r1           0.865  0.725  0.855  0.794  1.006  1.067  0.947  1.743
+  A2 Lambda(n)/sqrt n r0     0.353  0.383  0.473  0.508  0.657  1.235  1.595  2.796
+  A2 Lambda(n)/sqrt n r1     0.884  0.791  0.850  0.801  0.848  1.071  1.112  1.644
+  A3 Iwaniec r0              0.353  0.386  0.474  0.508  0.677  1.223  1.577  2.803
+  A3 Iwaniec r1              0.883  0.794  0.848  0.795  0.869  1.066  1.099  1.646
+  A4 centre n^-1/2 r0        0.374  0.331  0.446  0.515  0.844  1.146  1.139  3.203
+  A4 centre n^-1/2 r1        0.854  0.681  0.859  0.795  1.077  1.069  0.867  1.798
+  A5 odd n<=31 r0            0.350  0.389  0.475  0.506  0.622  1.252  1.623  2.783
+  A5 odd n<=31 r1            0.891  0.808  0.853  0.806  0.806  1.076  1.123  1.635
+  A6 n=1,2,4,8,16 r0         0.404  0.302  0.441  0.540  1.324  0.919  1.476  2.593
+  A6 n=1,2,4,8,16 r1         0.764  0.554  0.793  0.691  1.445  0.954  1.137  1.662
+
+least spread over every positive measure nu on theta_2 (LP on a 4097-point grid):
+  r0 D_zeta                       8 windows: floor 4.9327, atoms at theta/pi = 0.000 0.842 0.842
+  r0 D_zeta                       37 windows: floor 6.4270, atoms at theta/pi = 0.001 0.222 0.832 1.000
+  r0 D_two (odd primes removed)   8 windows: floor 4.1844, atoms at theta/pi = 0.000 0.515 0.736 0.915
+  r0 D_two (odd primes removed)   37 windows: floor 4.2980, atoms at theta/pi = 0.001 0.248 0.522 0.841
+  r0 D_arch (smooth part)         8 windows: target not positive at x = [17.0]
+  r0 D_arch (smooth part)         37 windows: target not positive at x = [14.739667, 15.82954, 17.0]
+  r1 D_zeta                       8 windows: floor 1.7838, atoms at theta/pi = 1.000
+  r1 D_zeta                       37 windows: floor 3.0071, atoms at theta/pi = 0.001 0.529 0.530 1.000
+  r1 D_two (odd primes removed)   8 windows: floor 1.4832, atoms at theta/pi = 1.000
+  r1 D_two (odd primes removed)   37 windows: floor 1.5595, atoms at theta/pi = 0.000 0.506 0.506 0.797 0.797
+  r1 D_arch (smooth part)         8 windows: target not positive at x = [17.0]
+  r1 D_arch (smooth part)         37 windows: target not positive at x = [14.739667, 15.82954, 17.0]
+  r0 any weights on the 168 forms of level 2003, 8 windows: floor 4.9612
+  r1 any weights on the 168 forms of level 2003, 8 windows: floor 1.7865
+elapsed 1416 s

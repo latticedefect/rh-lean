@@ -1,0 +1,67 @@
+Hecke matrices at 10 primes on 7 levels, 1118 s (longest task 483 s)
+  level   47 h    38: mass True, row sums True, Eichler 0e+00, commutators 7e-15, offdiag 1e-13, least gap of C 7.9e-03, photon 1e-14, max |a(P)|/2 sqrt N 0.998223
+  level   67 h    76: mass True, row sums True, Eichler 0e+00, commutators 4e-15, offdiag 5e-13, least gap of C 2.3e-03, photon 3e-14, max |a(P)|/2 sqrt N 0.993948
+  level   97 h   158: mass True, row sums True, Eichler 0e+00, commutators 2e-15, offdiag 2e-11, least gap of C 1.2e-05, photon 8e-14, max |a(P)|/2 sqrt N 0.999958
+  level  127 h   270: mass True, row sums True, Eichler 0e+00, commutators 4e-16, offdiag 1e-11, least gap of C 1.7e-04, photon 1e-13, max |a(P)|/2 sqrt N 0.999294
+  level  167 h   466: mass True, row sums True, Eichler 0e+00, commutators 4e-16, offdiag 5e-12, least gap of C 1.2e-04, photon 3e-13, max |a(P)|/2 sqrt N 0.999996
+  level  227 h   860: mass True, row sums True, Eichler 0e+00, commutators 4e-16, offdiag 1e-11, least gap of C 1.3e-05, photon 3e-13, max |a(P)|/2 sqrt N 0.999825
+  level  257 h  1102: mass True, row sums True, Eichler 0e+00, commutators 4e-16, offdiag 7e-10, least gap of C 1.4e-05, photon 4e-14, max |a(P)|/2 sqrt N 0.999994
+30 windows, 1378 s; Poisson control 1.2e-07; moments read by r0 at x <= 11: 2; D_K against icosian_latch.json 1.4e-16
+  x  2.00  D_K       79909  arch       71436  (2)-terms      5344.1  other primes        3129
+  x  2.50  D_K       24616  arch       27214  (2)-terms      2317.4  other primes     -4914.6
+  x  3.00  D_K       15233  arch       14388  (2)-terms      1346.9  other primes     -500.99
+  x  4.00  D_K        6014  arch      6264.1  (2)-terms      672.67  other primes     -922.77
+  x  5.00  D_K      3158.2  arch      3633.5  (2)-terms      225.37  other primes     -700.72
+  x  7.00  D_K      1590.4  arch        1788  (2)-terms      322.81  other primes      -520.4
+  x 11.00  D_K      746.67  arch      798.83  (2)-terms      150.32  other primes     -202.48
+ideals of norm <= 31 used: 12 (1, 2^1, 2^2, 3^1, 11a^1, 11b^1, 19a^1, 19b^1, 29a^1, 29b^1, 31a^1, 31b^1)
+control: A0 against icosian_latch W0/W1 at its seven levels, max rel 6.4e-09
+
+spread of D_B/D_K over the 7 windows (levels 47 67 97 127 167 227 257 | average over the levels | the same average, 30 windows):
+  A0 w = 1             r0:  2.656  2.656  2.654  2.652  2.654  2.654  2.653 |  2.654 |  2.654
+  A0 w = 1             r1:  1.291  1.291  1.295  1.298  1.295  1.296  1.296 |  1.295 |  1.501
+  A1 flat N<=31        r0:  2.568  2.597  2.604  2.597  2.596  2.597  2.597 |  2.594 |  2.594
+  A1 flat N<=31        r1:  1.457  1.402  1.389  1.402  1.405  1.402  1.402 |  1.408 |  1.447
+  A2 Lambda_K/sqrt N   r0:  2.609  2.645  2.645  2.638  2.636  2.639  2.639 |  2.636 |  2.636
+  A2 Lambda_K/sqrt N   r1:  1.380  1.311  1.312  1.325  1.329  1.323  1.323 |  1.329 |  1.481
+  A3 Iwaniec           r0:  2.664  2.659  2.651  2.624  2.651  2.653  2.651 |  2.651 |  2.651
+  A3 Iwaniec           r1:  1.287  1.286  1.300  1.351  1.301  1.297  1.300 |  1.301 |  1.497
+  A4 centre N^-1/2     r0:  2.512  2.524  2.529  2.524  2.523  2.524  2.524 |  2.523 |  2.523
+  A4 centre N^-1/2     r1:  1.563  1.540  1.532  1.541  1.543  1.541  1.541 |  1.543 |  1.603
+  A5 prime to (2)      r0:  2.639  2.647  2.662  2.652  2.651  2.652  2.652 |  2.650 |  2.650
+  A5 prime to (2)      r1:  1.323  1.309  1.287  1.300  1.301  1.299  1.299 |  1.302 |  1.497
+  A6 (2)-powers        r0:  2.914  2.880  2.857  2.897  2.897  2.899  2.901 |  2.892 |  2.892
+  A6 (2)-powers        r1:  1.900  1.877  1.860  1.888  1.888  1.889  1.891 |  1.884 |  2.135
+
+per window, average over the levels, normalised to its mean (7 windows x = 2 2.5 3 4 5 7 11):
+  A0 w = 1 r0              0.564  0.794  0.746  0.944  1.151  1.303  1.498
+  A0 w = 1 r1              0.843  1.043  0.891  0.986  1.091  1.081  1.065
+  A1 flat N<=31 r0         0.565  0.795  0.747  0.945  1.246  1.236  1.466
+  A1 flat N<=31 r1         0.835  1.033  0.883  0.967  1.176  1.043  1.062
+  A2 Lambda_K/sqrt N r0    0.565  0.795  0.746  0.944  1.180  1.283  1.488
+  A2 Lambda_K/sqrt N r1    0.841  1.040  0.889  0.980  1.117  1.069  1.064
+  A3 Iwaniec r0            0.564  0.794  0.746  0.944  1.156  1.299  1.496
+  A3 Iwaniec r1            0.843  1.042  0.891  0.985  1.097  1.079  1.065
+  A4 centre N^-1/2 r0      0.566  0.797  0.748  0.947  1.358  1.156  1.428
+  A4 centre N^-1/2 r1      0.826  1.022  0.872  0.946  1.275  0.999  1.060
+  A5 prime to (2) r0       0.564  0.794  0.746  0.944  1.157  1.299  1.496
+  A5 prime to (2) r1       0.842  1.042  0.891  0.984  1.097  1.078  1.066
+  A6 (2)-powers r0         0.569  0.800  0.752  0.951  1.644  0.952  1.332
+  A6 (2)-powers r1         0.805  0.995  0.848  0.896  1.517  0.892  1.047
+
+least spread over every positive measure nu on theta_(2) (LP, 4097-point grid):
+  r0 D_K                            7 windows: floor 2.4894, atoms at theta/pi 0.000 0.388
+  r0 D_K                            30 windows: floor 2.4894, atoms at theta/pi 0.001 0.389
+  r0 D_two (other primes removed)   7 windows: floor 1.9014, atoms at theta/pi 0.000 0.407
+  r0 D_two (other primes removed)   30 windows: floor 1.9014, atoms at theta/pi 0.032 0.527
+  r0 D_arch                         7 windows: floor 2.0389, atoms at theta/pi 1.000
+  r0 D_arch                         30 windows: floor 2.0389, atoms at theta/pi 0.032 0.479
+  r1 D_K                            7 windows: floor 1.2824, atoms at theta/pi 0.001 0.760
+  r1 D_K                            30 windows: floor 1.4413, atoms at theta/pi 0.000 0.760
+  r1 D_two (other primes removed)   7 windows: floor 1.0529, atoms at theta/pi 1.000
+  r1 D_two (other primes removed)   30 windows: floor 1.0608, atoms at theta/pi 1.000
+  r1 D_arch                         7 windows: floor 1.0310, atoms at theta/pi 1.000
+  r1 D_arch                         30 windows: floor 1.0319, atoms at theta/pi 0.000 0.829 0.830
+  r0 any weights on the 1101 cusp forms of level 257, 7 windows: floor 2.4894
+  r1 any weights on the 1101 cusp forms of level 257, 7 windows: floor 1.2824
+elapsed 1378 s
