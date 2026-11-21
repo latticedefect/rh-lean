@@ -68,7 +68,11 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
     ← RH.TowerDoors.riemannHypothesis_of_icosian_tower (intake, standard axioms): the tower door on the icosian Iwasawa tower
       (pages the icosian levels 𝔭ⁿ⁺¹ as half-step families at a split prime q, the bound of Ramanujan an input, degeneracy maps
       with totalMass_eq: the pages' mass grows as N𝔭ⁿ), and on any tower of families (riemannHypothesis_of_tower), OPEN (hconv
-      along the tower); tower_input_iff_rh: the input is a DeficitLimit q, as strong as RH and no stronger
+      along the tower); tower_input_iff_rh: the input is a DeficitLimit q, as strong as RH and no stronger; with its maps free it
+      says nothing about the tower (intake RH.HconvLevels.tower_door_says_nothing: under RH every tower with a mass-zero vector
+      of positive pencil per page meets it with Φ a multiple of that vector); hconv on the levels' own maps (Realisation: linear,
+      Hecke-intertwining, mass-zero, Gram forms → W) gives the deficit doors' convergence (deficitLimit_of_realisation) and RH,
+      but RH already follows from the Gram forms alone (riemannHypothesis_of_gram): the pages' Ramanujan is never used
     ← RH.SpiralTime.riemannHypothesis_of_spiralTransport (intake, standard axioms): an external golden-spiral time field (the
       Kerr time flow at rate log φ, turn n: w ↦ g(φⁿw) at level x^{φ^{−n}}) takes every window to the proved base (turned_nonneg);
       the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh); asked one half step

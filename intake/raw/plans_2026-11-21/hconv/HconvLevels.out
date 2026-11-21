@@ -1,0 +1,21 @@
+.lake/hconv_scratch/HconvLevelsAxioms.lean:148:11: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.lake/hconv_scratch/HconvLevelsAxioms.lean:148:13: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RH.HconvLevels.photon_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.photon_factor_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.familyPencil_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.tower_hypotheses_of_ramanujanAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.tower_door_says_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.familyPencil_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.deficitLimit_of_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.riemannHypothesis_of_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HconvLevels.riemannHypothesis_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
