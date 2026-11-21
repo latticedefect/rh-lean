@@ -177,3 +177,23 @@ Kerr: `inert_pair_kerr` (an inert prime's prograde and retrograde holes multiply
 angle), `kap_inert_pow` (the count's weight is twice the class weight at the odd powers of an inert prime and `0` at the
 even ones), `kap_split_pow`. Build: `build_slope.sh`; output `Slope.out` (11 of 13 printed declarations on standard axioms;
 `windowBound_slope` and `riemannHypothesis_slope` carry `sorryAx` through the two nodes).
+
+## Pass 5 (2026-11-21): `Lift.lean`, `FILL5.md`
+
+Tom: "Yes, next layer". Their record `D7` (auxiliary map `Bk` = Bessel periods of the lifted forms) and its inputs
+`LinkS`, `LinkG`, `LinkDIV` are reduced over `ℤ` to `LiftAux`: an integer square matrix with
+- nearly orthogonal rows (`nearOrth`, for `LinkS`);
+- row depths at the primes (`dvd_row`, for `LinkG`'s `LocLe`), covering `m · ask` (`count`);
+- rows' lengths bounded by `m · main + E` (`height`, for `LinkDIV`).
+
+Hadamard (`abs_det_le_rowNorm`, from Mathlib's `abs_volumeForm_apply_le`) stands in for their slope theorem.
+`pow_sum_dvd_det` and `det_ne_zero_of_nearOrth` are proved. `LiftAux.inertAux` makes `det A` an `InertAuxM`.
+
+Doors: `inertAuxOnWindows_of_lift`, `everyCharacter_of_lift`, `riemannHypothesis_of_lift`. New node `lift_on_windows`; the
+route's two `sorry`s are `host_on_windows` and `lift_on_windows`.
+
+Quick test `scratch/lift_vandermonde.py`: Vandermonde rows fail near-orthogonality astronomically, and Hadamard loses about
+`0.44 N² log N`. So a polynomial (Stepanov) auxiliary cannot pass through this layer; near-orthogonality of the lifts is what
+lets their size be read from their lengths.
+
+Build: `build_lift.sh`. Output `Lift.out`: 8 of 9 printed declarations on standard axioms.
