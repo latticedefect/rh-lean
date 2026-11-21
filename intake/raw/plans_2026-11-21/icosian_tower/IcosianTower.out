@@ -1,0 +1,40 @@
+intake/raw/plans_2026-11-21/icosian_tower/IcosianTower.lean:91:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-11-21/icosian_tower/IcosianTower.lean:99:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-11-21/icosian_tower/IcosianTower.lean:126:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-11-21/icosian_tower/IcosianTower.lean:150:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RH.IcosianTower.icosian_definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.two_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.two_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.dk_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.towerRung_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.towerRung_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.tower_of_level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.iwasawa_invariants_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
