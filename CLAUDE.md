@@ -33,6 +33,14 @@ New Lean lives in `intake/` and is committed on `main` as it goes. Joins across 
 build scripts (modules under `.lake/<name>_scratch/` on `LEAN_PATH`), never by sealing or copying into `Vendor/`. Files in
 `Theorems/`, `Definitions/`, `Vendor/` are edited and retested like any other file when a test or a correction needs it. The
 Lean kernel and `lake build FinalCheck` are the check. Every step that adds work also files it in `dag/backlog.tsv`.
+- **Nothing is sealed (Tom 2026-11-21: "nothing is sealed anymore you here me put it in the calude MD", "you can change
+  anything you want", "questions everything").** Any file in this repository, statements and definitions included
+  (`Theorems/`, `Definitions/`, `Vendor/`, `Solutions/`, an intake definition such as `RH.HconvCore.DeficitLimit`), is changed
+  when it is wrong or a test needs it, and retested; a `Do not edit; regenerate` header is not a rule. Never call a file,
+  module or theorem "sealed" or "frozen" in a docstring, note or report: say where it is (the built `X`, `Vendor/Whole/…`).
+  Question everything: the record's own statements, doors, definitions and docstrings are checked against the Lean before
+  they are relied on (2026-11-21: `DeficitLimit` named no level, and the tower door's maps were free, so its input said
+  nothing about the tower; `RH.HconvLevels`).
 - **Wiring is the work (Tom 2026-11-10: "why do we freeze things in the first place").** Lean that composes results so a
   route uses them.
   1. Build each route's chain in `intake/`: every result the folder's notes name is stated, and a door or equivalence applies

@@ -12,7 +12,7 @@ needs `patch`, `cargo`). Not runnable on this Mac as written.
   real `t`, the partial Euler products `∏_{p ≤ x} (1 − χ(p) p^{−(1/2+it)})⁻¹` converge, to a nonzero limit wherever
   `L(1/2 + it, χ) ≠ 0`; stronger than GRH for those `L(s, χ)` by Conrad 2005), and the deep Riemann hypothesis for `ζ` in the record's form
   (`DRH_zeta_for_comparator`: the pole-corrected partial Euler products converge locally uniformly on `Re s > ½`, the
-  hypothesis of the sealed `RH.DeepRH.zeta_pole_corrected_door`); `config.json` names all six. The two deep forms have no
+  hypothesis of the record's `RH.DeepRH.zeta_pole_corrected_door`); `config.json` names all six. The two deep forms have no
   solution side (the tree has no deep-RH root); in the other direction they are doors: intake
   `RH.DRHDoors.riemannHypothesis_of_deepRHZeta` (the `ζ` form gives `RiemannHypothesis`, proved) and
   `everyCharacter_of_deepRH` (both forms give the GRH root's statement, proved, standard axioms: Conrad's step,

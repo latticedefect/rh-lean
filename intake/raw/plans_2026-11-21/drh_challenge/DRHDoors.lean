@@ -20,8 +20,8 @@ Tom, 2026-11-21: "can we solve the deep rh", "like can we make that the challeng
 
 * `DeepRHZeta`: the record's deep RH for `ζ`, the pole-corrected Euler product
   `∏_{p<N} (1 − p^{−s}) · exp(∫₁ᴺ t^{−s}(1 − 1/t)/log t dt)` converging locally uniformly on `Re s > ½` (the hypothesis of the
-  sealed `RH.DeepRH.zeta_pole_corrected_door`); the challenge's `DRH_zeta_for_comparator`, verbatim.
-* `riemannHypothesis_of_deepRHZeta`: it gives Mathlib's `RiemannHypothesis` (the sealed door, then the sealed
+  record's `RH.DeepRH.zeta_pole_corrected_door`); the challenge's `DRH_zeta_for_comparator`, verbatim.
+* `riemannHypothesis_of_deepRHZeta`: it gives Mathlib's `RiemannHypothesis` (the record's door, then the record's
   `RH.riemann_hypothesis_of_zeta_ne_zero`). Proved.
 * `DeepRHChar`: the challenge's `DRH_for_comparator`, verbatim: for every non-principal `χ` and real `t` the partial Euler
   products `∏_{p ≤ x} (1 − χ(p) p^{−(½+it)})⁻¹` converge, to a nonzero limit wherever `L(½ + it, χ) ≠ 0` (Tom 2026-11-21: "yup
@@ -56,7 +56,7 @@ def DeepRHZeta : Prop :=
       Complex.exp (∫ t in Set.Ioc (1 : ℝ) N, (t : ℂ) ^ (-s) * (((1 - t⁻¹) / Real.log t : ℝ) : ℂ)))
     g Filter.atTop {s : ℂ | 1 / 2 < s.re}
 
-/-- **The record's deep RH for `ζ` gives RH**, through the sealed Euler-product door. -/
+/-- **The record's deep RH for `ζ` gives RH**, through the record's Euler-product door. -/
 theorem riemannHypothesis_of_deepRHZeta (h : DeepRHZeta) : RiemannHypothesis := by
   obtain ⟨g, hg⟩ := h
   exact RH.riemann_hypothesis_of_zeta_ne_zero (RH.DeepRH.zeta_pole_corrected_door g hg)

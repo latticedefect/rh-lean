@@ -14,7 +14,7 @@ Tom: "and now you see where the codes come from the letters".
 - The codes, `RH.CyclicCode` (`plans_2026-11-20/cyclic_code/`): the coin `coin p` (the quadratic character mod `p`), the
   transform `ev ψ k c = Σ_x c(x) ψ(kx)` of a binary word in characteristic 2, the QR code `QR ψ` (transform zero at every
   nonzero square), `ev_mult`, `mult_mem_NR`, `const_of_ev`, `sqrt_bound`, `sq_dOdd` (`p ≤ d²`); the Hamming and Golay
-  minima. Its quick-test table lists only `p ≡ 1, 7 mod 8`. `RH.TwoSheets` (sealed): the extended QR codes mod 7 and 23.
+  minima. Its quick-test table lists only `p ≡ 1, 7 mod 8`. `RH.TwoSheets` (`Vendor/Whole/Nov18/TwoSheets.lean`): the extended QR codes mod 7 and 23.
 - `RH.TowerCycle` (11-21): the letter 2's cycle up the icosian tower, `2^k ≡ ±1 mod 5^{n+1}` iff `2·5ⁿ ∣ k`.
 
 ## What is new, in Lean

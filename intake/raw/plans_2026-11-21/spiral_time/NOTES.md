@@ -8,7 +8,7 @@ The record's Kerr time flow rescales a window by `e^{κT}` (`RH.KerrComplexTime.
 
 - `turn_window`: turn `n` of a window is a window, of level `x^{φ^{−n}}`.
 - `turned_nonneg`: once `φⁿ ≥ log x / log 2` the turned window is at level `≤ 2`, below every prime, and its Weil form is nonnegative
-  (the sealed `weilForm_nonneg_of_le_seven_halves`). Along the spiral every window reaches the proved base.
+  (the record's `weilForm_nonneg_of_le_seven_halves`). Along the spiral every window reaches the proved base.
 - `SpiralTransport`: the assumption that the time field carries that positivity back to the window at its own level.
 - `riemannHypothesis_of_spiralTransport`: the assumption gives RH; `spiralTransport_iff_rh`: it is equivalent to RH.
 

@@ -16,7 +16,7 @@ Said earlier: the photon's eigenvalue under `T₂, T₄, T₈` is `σ = 3, 7, 15
 `3, 7, 18`. The number 15 is also the number of curves of this level, and at this level `tr B₈ = 18` (photon 15, the rest
 3). The value 18 occurs at other levels too (17), so that coincidence is not used below.
 
-In exponents (the sealed `RH.KerrModeMap.hecke_eq_cos`): every eigenvalue of `T₂` is `λ = 2^ρ + 2^{1−ρ}`; the photon is
+In exponents (the record's `RH.KerrModeMap.hecke_eq_cos`): every eigenvalue of `T₂` is `λ = 2^ρ + 2^{1−ρ}`; the photon is
 `ρ = 1`; the other 14 have `Re ρ = ½`, `ρ = ½ + iθ/log 2`. A rung multiplies the exponent: the rung-`k` quantity is
 `2^{kρ} + 2^{k(1−ρ)}`. Divided by `2^{k/2}` it is `2cos(kθ)` (for the photon `2^{k/2} + 2^{−k/2}`), and it obeys the
 ladder's doubling `t ↦ t² − 2` at every rung, exactly. The Hecke operators `T_{2^k}` are a different combination

@@ -14,7 +14,7 @@ level to the power `φ^{−n}`.
 
 * `turn_window`: turn `n` of a window of level `x` is a window of level `x^{φ^{−n}}`.
 * `turned_nonneg`: once `φⁿ ≥ log x / log 2` the turned window lies at level `≤ 2`, where every window's Weil form is
-  nonnegative (the sealed `weilForm_nonneg_of_le_seven_halves`): along the spiral every window reaches the proved base.
+  nonnegative (the record's `weilForm_nonneg_of_le_seven_halves`): along the spiral every window reaches the proved base.
 * `SpiralTransport`: the assumption that the time field carries that positivity back: if the turned window is nonnegative at
   its level, so is the window at its own.
 * `riemannHypothesis_of_spiralTransport`: the assumption gives RH (with `turned_nonneg`, then `stability_iff_rh`).

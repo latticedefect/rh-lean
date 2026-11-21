@@ -17,7 +17,7 @@ such families too; their bound of Ramanujan is the Ramanujan–Petersson bound f
 ## In Lean
 - `familyPencil`, `familyPencil_nonneg`: the pencil `4q Σ m u² − Σ m (Σ count·u)²`, nonnegative on mass-zero vectors.
 - `Tower q`: pages `n ↦` a family at `q`, each with the bound of Ramanujan.
-- `riemannHypothesis_of_tower`: the tower door on any such tower (onto the sealed `riemannHypothesis_of_deficit_limit`).
+- `riemannHypothesis_of_tower`: the tower door on any such tower (onto the record's `riemannHypothesis_of_deficit_limit`).
 - `deficitLimit_of_tower`, `tower_input_iff_rh`: the door's input is a `RH.HconvCore.DeficitLimit q`, so by `hconv_iff_rh` it is as
   strong as RH and no stronger: a different tower changes which pages carry the limit, not what the limit must be.
 - `IcosianIwasawa q`: page `n` the icosian level `𝔭ⁿ⁺¹`, the norm `N𝔭`, degeneracy maps `page (n+1) → page n` with the masses over a

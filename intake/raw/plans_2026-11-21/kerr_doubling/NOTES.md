@@ -5,7 +5,7 @@ Tom: "build the doubling law in kerrs horizons it's already there". `KerrDoublin
 `[propext, Classical.choice, Quot.sound]`.
 
 What was already there: the horizons `r± = M ± √(M² − a²)` with `r₊ + r₋ = 2M`, `r₊ r₋ = a²` (`RH.KerrComplexTime.rp_add_rm`,
-`rp_mul_rm`; sealed copy `Vendor/Whole/Nov07/KerrComplexTime.lean`); each prime's Euler term as the Kerr black hole of rung
+`rp_mul_rm`; copy `Vendor/Whole/Nov07/KerrComplexTime.lean`); each prime's Euler term as the Kerr black hole of rung
 `p + 1`, `M = (p + 1)/4`, `a = √p/2`, `r₊ = p/2`, `r₋ = ½` (`RH.Bootstrap.Kerr.euler_term_kerr`, `rung_horizons`, `Ex_eq_kerr`,
 `plans_2026-11-16/modular_bootstrap/Bootstrap.lean`); the pair law (`RH.ExponentLadder.pw_double`, `pw_double_norm`).
 

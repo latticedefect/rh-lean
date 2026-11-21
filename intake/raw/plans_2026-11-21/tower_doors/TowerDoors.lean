@@ -19,7 +19,7 @@ Ramanujan–Petersson bound for Hilbert modular forms of parallel weight 2 over 
   with `Σ m u = 0` under the bound of Ramanujan.
 * `Tower q`: a tower of families at one prime `q`, page `n` on its own classes, each with the bound of Ramanujan.
 * `riemannHypothesis_of_tower`: maps from pole-free windows to mass-zero vectors on the pages whose pencils converge to `ζ`'s
-  deficit at `q` give RH (onto the sealed `riemannHypothesis_of_deficit_limit`).
+  deficit at `q` give RH (onto the record's `riemannHypothesis_of_deficit_limit`).
 * `deficitLimit_of_tower`, `tower_input_iff_rh`: the tower door's input is a `DeficitLimit q`, so by
   `RH.HconvCore.hconv_iff_rh` it is exactly as strong as RH; the tower changes which pages carry the limit, not what the
   limit must be.
@@ -66,7 +66,7 @@ attribute [instance] Tower.fin
 
 /-- **Door: the tower door on any tower of families.** Maps `Φ n y` from windows to the pages, sending pole-free windows to
 vectors of mass zero, whose pencils at `q` converge to `ζ`'s deficit at `q` on every pole-free window `v` with `T_q v` a
-window: RH. On the proof path: the sealed `riemannHypothesis_of_deficit_limit` with its forms the pages' pencils. -/
+window: RH. On the proof path: the record's `riemannHypothesis_of_deficit_limit` with its forms the pages' pencils. -/
 theorem riemannHypothesis_of_tower {q : ℕ} (hq : q.Prime) (T : Tower q) (Φ : ∀ n, ℝ → (ℝ → ℝ) → T.ι n → ℝ)
     (hcusp : ∀ n y v, 1 < y → IsWindow y v → poleMoment v = 0 → ∑ i, (T.page n).mass i * Φ n y v i = 0)
     (hconv : ∀ y v, 1 < y → IsWindow y v → IsWindow y (RH.NaturalHodge.heckeW q v) → poleMoment v = 0 →
