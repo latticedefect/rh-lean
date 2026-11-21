@@ -101,3 +101,33 @@ positive on the same span, so the Hecke structure sees what the Weil form alone 
 is quadrature, checked against the zeros to `1e−14` but not certified, and a kernel certificate of it needs certified entries
 (about ten digits near the edge, `compute/receipts/2026-10-30_band_sweep/`). Not tested: whether the icosian pages' spectra
 fill `[−2√q, 2√q]` up the tower (no tower data in the record).
+
+## Do the tower's pages fill the interval (Tom: "well test it now to see if it fill")
+
+Quick test `scratch/tower_fill.py` (`sage -python`, output `scratch/tower_fill.out`, spectra `scratch/tower_fill_spec_n.npy`; not a
+receipt). The pages: icosian Eichler orders `I ∩ πⁿ I π⁻ⁿ` of level `3ⁿ` (3 inert in `ℤ[φ]`, norm 9; `π` of reduced norm 3 and
+reduced trace 2, a unit mod 3, so `πⁿ` is primitive), classes by `(2)`-neighbours, with `compute/sage/icosian_167/ic_core.py` and
+the class builder of `plans_2026-11-21/amplified_weights/scratch/icosian_amplified.py` (`πⁿ` in place of `π`; functions
+imported unchanged). The mass `Σ 1/eᵢ = (9ⁿ + 9ⁿ⁻¹)/60` checks at every page. Hecke primes `(2)` (`N = 4`) and `11a` (`N = 11`,
+generator `3 + φ`); eigenvalues of `E^{−½} B E^{½}`, the photon `N + 1` removed, `x = λ/(2√N)`.
+
+| page | level | classes | `(2)`: max `|x|` | largest gap | distance to Kesten–McKay | `11a`: max `|x|` | largest gap | distance |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | 1 | – | 2.000 | – | – | 2.000 | – |
+| 2 | 9 | 2 | 0.250 | 1.250 | 0.628 | 0.000 | 1.000 | 0.500 |
+| 3 | 27 | 14 | 1.000 | 0.750 | 0.243 | 0.905 | 0.452 | 0.269 |
+| 4 | 81 | 122 | 1.000 | 0.198 | 0.091 | 0.949 | 0.083 | 0.070 |
+| 5 | 243 | 1094 | 1.000 | 0.043 | 0.034 | 0.990 | 0.019 | 0.036 |
+
+(Largest gap: the longest stretch of `[−1, 1]` with no cusp eigenvalue, endpoints included. Distance: Kolmogorov, to the
+Kesten–McKay law of the `(N + 1)`-regular tree.) No eigenvalue leaves the bound: at `(2)` some sit exactly on it, `λ = ±4`
+(1, 2, 5 of them at pages 3, 4, 5; `max |x| − 1 ≤ 1.2e−14`), allowed because `N = 4` is a square; at `11a` the largest is
+`0.990`. At page 5 the largest gaps are inside the interval (`[0.114, 0.156]` at `(2)`, `[0.954, 0.973]` at `11a`).
+
+Reading. Yes: up the tower the pages' cusp spectra fill `[−2√q, 2√q]`. The largest gap falls by 3.8 to 5.4 per layer and the
+spectra approach Kesten–McKay, at both Hecke primes. So the tower has the spectral room the fill test asked for: any measure
+on the interval, `ζ`'s moment measures on the tested spans among them, is approximated by vectors on a high enough page. With
+the fill test, both necessary conditions hold where they were tested: `ζ`'s side (its `T_q`-moments are those of measures on
+the interval) and the tower's (its spectra fill the interval). What is left of `reach` is one linear family, compatible with the
+degeneracy maps and intertwining `T_q`, realising those measures for all windows at once. The filling is the level-aspect law,
+the same for every such tower, and carries nothing of `ζ`: the identification has to come from the maps.

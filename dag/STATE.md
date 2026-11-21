@@ -80,7 +80,9 @@ GRH for Dirichlet L right of ½ (Mathlib's DirichletCharacter.LFunction; the com
       beyond RH it is exactly reach, zero_meets_all_but_reach; with T_q intertwined every page fills only measures on
       [−2√q, 2√q], localized_moment_nonneg; quick test hconv/scratch/iwasawa_fill.py: ζ's T_q-moment matrices meet those
       conditions on every span tested (q = 2, 3, levels 5, 11, 4 and 8 windows), and they catch a fake off-line zero at height 30
-      that W alone does not)
+      that W alone does not; quick test hconv/scratch/tower_fill.py: the icosian pages of level 3ⁿ fill the interval up the
+      tower, largest gap 0.043 at (2) and 0.019 at 11a at level 243, Kesten–McKay distance 0.034 and 0.036; left of reach: one
+      linear compatible Hecke-intertwining family realising ζ's measures for all windows at once)
     ← RH.SpiralTime.riemannHypothesis_of_spiralTransport (intake, standard axioms): an external golden-spiral time field (the
       Kerr time flow at rate log φ, turn n: w ↦ g(φⁿw) at level x^{φ^{−n}}) takes every window to the proved base (turned_nonneg);
       the door's input, the spiral carrying positivity back, is equivalent to RH (spiralTransport_iff_rh); asked one half step
