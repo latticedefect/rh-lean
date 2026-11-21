@@ -24,6 +24,9 @@ from viewer import scope_of  # noqa: E402
 
 DATES = ('plans_2026-11-20', 'plans_2026-11-21')
 TORUS = ('intake', 'raw', 'plans_2026-11-21', 'exponent_torus', 'scratch', 'torus_data.json')
+LADDER_NAMES = ['RH.ChessboardRungs.pairLadder_of_onRung', 'RH.ChessboardRungs.onRung_zero_iff', 'RH.ChessboardRungs.onRung_double',
+                'RH.ChessboardRungs.rungs', 'RH.ChessboardRungs.pairLadder_eq_two_iff']
+IWASAWA = ('intake', 'raw', 'plans_2026-11-21', 'iwasawa_node')
 GEO_NAMES = ['RH.KerrModeMap.hecke_eq_cos', 'RH.ExponentLadder.pw_double_norm', 'RH.ExponentDeficit.deficit_eq',
              'RH.HconvCore.hconv_iff_coin_pays']
 
@@ -121,7 +124,31 @@ function drawCell(){ const [g, W, H] = canvas('cell', 0.78), sc = Math.min(W, H)
     for (const z of ZS()) pts.push([P([fold(ST.x * z * LG[0]), fold(ST.x * z * LG[1]), fold(ST.x * z * LG[2])]), zc, 3.4]); }
   pts.sort((a, b) => a[0][2] - b[0][2]);
   for (const [q, c, rr] of pts){ const al = 0.35 + 0.6 * (q[2] + 0.9) / 1.8; dot(g, sx(q), sy(q), rr, c.endsWith(',') ? c + al.toFixed(2) + ')' : c); } }
-function drawAll(){ drawSquare(); drawTorus(); drawCell(); }
+// the φ ladder: a pair with ratio x^(2β−1) = φ^(2m) is on rung m at the scale x (RH.ChessboardRungs.OnRung); x → x² doubles m
+const PHI = (1 + Math.sqrt(5)) / 2, LPHI = Math.log(PHI);
+const LD = {beta: 0.75, x0: 20, J: 4};
+function mOf(beta, x){ return (2 * beta - 1) * Math.log(x) / (2 * LPHI); }
+function drawLadder(){ const [g, W, H] = canvas('lad', 0.62), m = {l: 52, r: 16, t: 14, b: 40}, J = LD.J;
+  const rows = [['photon (β = 1)', 1, cssv('--open')], [`a pair at β = ${LD.beta.toFixed(2)}`, LD.beta, cssv('--equiv')]];
+  const top = Math.max(1, ...rows.map(r => mOf(r[1], LD.x0) * 2 ** J)) * 1.08;
+  const X = j => m.l + (W - m.l - m.r) * j / J, Y = v => H - m.b - (H - m.t - m.b) * v / top;
+  g.clearRect(0, 0, W, H); g.strokeStyle = cssv('--line'); g.strokeRect(m.l, m.t, W - m.l - m.r, H - m.t - m.b);
+  g.fillStyle = cssv('--muted'); g.font = '12px system-ui'; g.textAlign = 'center';
+  for (let j = 0; j <= J; j++){ g.fillText(j ? `x^${2 ** j}` : 'x', X(j), H - m.b + 16); }
+  g.fillText(`the scale, from x = ${LD.x0} (each step squares it)`, (m.l + W - m.r) / 2, H - 6);
+  g.textAlign = 'right'; for (let k = 0; k <= 4; k++){ const v = top * k / 4; g.fillText(v.toFixed(v < 10 ? 1 : 0), m.l - 6, Y(v) + 4);
+    g.strokeStyle = cssv('--grid'); g.beginPath(); g.moveTo(m.l, Y(v)); g.lineTo(W - m.r, Y(v)); g.stroke(); }
+  g.save(); g.translate(14, (m.t + H - m.b) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('φ-exponent m', 0, 0); g.restore();
+  g.strokeStyle = cssv('--sealed'); g.lineWidth = 3; g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(J), Y(0)); g.stroke();
+  g.fillStyle = cssv('--sealed'); g.textAlign = 'left'; g.fillText('m = 0: every zero on the line, every cusp form of every level', X(0) + 6, Y(0) - 7);
+  for (const [lab, beta, col] of rows){ g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath();
+    for (let j = 0; j <= J; j++){ const v = mOf(beta, LD.x0) * 2 ** j; j ? g.lineTo(X(j), Y(v)) : g.moveTo(X(j), Y(v)); } g.stroke();
+    for (let j = 0; j <= J; j++){ const v = mOf(beta, LD.x0) * 2 ** j; dot(g, X(j), Y(v), 3.5, col); if (j === J) g.fillText(`${lab}: m = ${v.toFixed(2)}`, X(j) - 200, Y(v) - 8); } }
+  $('lad-stats').textContent = `at x = ${LD.x0}: photon m = ${mOf(1, LD.x0).toFixed(4)} (x = φ^(2m)), the pair at β = ${LD.beta.toFixed(2)} m = ${mOf(LD.beta, LD.x0).toFixed(4)}; each squaring of the scale doubles m`; }
+function drawAll(){ drawSquare(); drawTorus(); drawCell(); drawLadder(); }
+{ $('lbeta').addEventListener('input', e => { LD.beta = +e.target.value; $('lbeta-v').textContent = LD.beta.toFixed(2); drawLadder(); });
+  $('lx0').addEventListener('input', e => { LD.x0 = +e.target.value; $('lx0-v').textContent = LD.x0; drawLadder(); });
+  $('lrung3').addEventListener('click', () => { const b = 0.5 + 3 * LPHI / Math.log(LD.x0); if (b <= 1){ LD.beta = b; $('lbeta').value = b; $('lbeta-v').textContent = b.toFixed(3); drawLadder(); } }); }
 { const sel = $('glev'); T.levels.forEach(l => { const o = document.createElement('option'); o.value = l.q; o.textContent = `level ${l.q} (${l.forms.length} forms)`; sel.appendChild(o); });
   sel.addEventListener('change', () => { ST.lev = sel.value; drawAll(); });
   $('grung').addEventListener('input', e => { ST.x = +e.target.value; $('grung-v').textContent = ST.x; drawAll(); });
@@ -272,6 +299,20 @@ def main():
         f'<section id="{gid}"><h2>{esc(title)}</h2><p class="lede">{esc(lede)}</p>{L.lean_card(names)}</section>'
         for gid, title, lede, names in GROUPS)
     T = json.load(open(L.P(*TORUS), encoding='utf-8'))
+    iw_out = L.P(*IWASAWA, 'IwasawaNode.out')
+    iw_lines = [l.strip() for l in open(iw_out, encoding='utf-8') if 'depends on axioms' in l] if os.path.exists(iw_out) else []
+    iw_desc = {'windowBound_of_iwasawa': 'the count with UnitLink and HostSupply gives the bound on windows',
+               'everyCharacter_of_iwasawa': 'and so the GRH root\'s statement, through the proved windowed Landau step',
+               'riemannHypothesis_of_iwasawa': 'and RH', 'vWinIcosian_of_vWin': 'the count over all pages gives the count over the icosian pages',
+               'iwasawaCount_zero': 'with the lengths abstract, the count holds for zero lengths: the split has content only for the true lengths',
+               'VVle.mono': 'the length bound is monotone'}
+    iw_rows = ''.join(f'<li><span class="mono">{esc(m.group(1))}</span> {esc(m.group(2))}: {esc(iw_desc.get(m.group(1).split("IwasawaNode.")[-1], ""))}</li>'
+                      for m in (re.match(r"'([^']+)' depends on axioms: (.*)", l) for l in iw_lines) if m)
+    iwasawa_html = (f'<div class="card"><h4>In Lean (axiom lines from <span class="mono">IwasawaNode.out</span>; the file is not on the intake map)</h4>'
+                    f'<ul class="note">{iw_rows}</ul><p class="note">Open, as its NOTES say: the lengths themselves (the Tate–Shafarevich groups of '
+                    f'Tate twists over the pages, not in Mathlib; an input here), <span class="mono">UnitLink</span> (the count to the per-unit '
+                    f'inequality; of N4\'s strength for any other input) and <span class="mono">HostSupply</span>. Not done: an Iwasawa growth law '
+                    f'(μ, λ, ν along the pages) as a statement, and the tower doors rewritten on the icosian levels 𝔭ⁿ.</p></div>')
     chk = T['checks']
     geo = f'''
 <section id="geo">
@@ -320,6 +361,36 @@ def main():
       </ul></div>
   </div>
   {L.lean_card(GEO_NAMES)}
+</section>
+<section id="phi">
+  <h2>The φ exponents</h2>
+  <p class="lede">The same objects with the golden ratio as the base. A pair whose ratio is x<sup>2β−1</sup> at the scale x is on rung
+  m when x<sup>2β−1</sup> = φ<sup>2m</sup> (<span class="mono">RH.ChessboardRungs.OnRung</span>); its ladder value is φ<sup>2m</sup> +
+  φ<sup>−2m</sup>, and squaring the scale doubles the rung (<span class="mono">onRung_double</span>: the record's rungs 3, 6, 12, 24, 48,
+  <span class="mono">rungs</span>). Rung 0 is the critical line: for x &gt; 1 a pair is on rung 0 exactly when β = ½
+  (<span class="mono">onRung_zero_iff</span>), and its ladder value is then 2, its least (<span class="mono">pairLadder_eq_two_iff</span>).
+  Every zero of ζ on the line, and every cusp form of every level (its Satake pair has ratio of modulus 1, by FLT's bound at every level, given its twenty statements),
+  sits on rung 0 at every scale; the photon (β = 1) sits on rung log x / (2 log φ) and climbs; a zero off the line would climb with it.
+  φ is the fundamental unit of ℤ[φ], the ring of the icosians' field ℚ(√5).</p>
+  <div class="controls">
+    <div class="ctl"><label>a pair at β = <b id="lbeta-v">0.75</b></label><input id="lbeta" type="range" min="0.5" max="1" step="0.005" value="0.75"></div>
+    <div class="ctl"><label>starting scale x = <b id="lx0-v">20</b></label><input id="lx0" type="range" min="2" max="200" step="1" value="20"></div>
+    <button class="btn" id="lrung3">start the pair on rung 3</button>
+  </div>
+  <div class="chart"><h4>The φ ladder: rung against scale</h4><div class="cap">m = (2β − 1) log x / (2 log φ); green, rung 0;
+    orange, the photon; purple, a pair off the line at the β of the slider; each step to the right squares the scale and doubles m</div>
+    <canvas id="lad"></canvas><p class="note" id="lad-stats"></p></div>
+  {L.lean_card(LADDER_NAMES)}
+</section>
+<section id="iwasawa">
+  <h2>From finite towers to the Iwasawa tower</h2>
+  <p class="lede">The 58 certified levels above are a finite tower: each prime level is a new spectrum, positive by FLT's bound, and
+  the record's tower doors need the levels' forms to tend to ζ's, which they do not (they tend to Serre's average law; the
+  <span class="mono">born_exact</span> negatives, and §4.1 of <span class="mono">paper/path_2026-11-21.md</span>). An Iwasawa tower is one
+  structure, governed at every page by finitely many invariants. The record's Iwasawa node (another session, 21 November,
+  <span class="mono">intake/raw/plans_2026-11-21/iwasawa_node/</span>) states the outside tree's count over the pages of the 2-power
+  cyclotomic tower, with the pages through the icosian field (√5 in the page, the golden level) beside it.</p>
+  {iwasawa_html}
 </section>'''
     body = geo + f'''
 <section id="landed">
@@ -360,8 +431,8 @@ def main():
               'statement\'s text (<span class="mono">scripts/viewer.py</span>, <span class="mono">scope_of</span>). The torus and the cell: the angles from '
               '<span class="mono">intake/raw/plans_2026-11-21/exponent_torus/scratch/torus_data.json</span> (Sage and PARI, checked against the Lean '
               'certificates at 2), drawn in this browser; pictures of the definitions, not statuses. No other number on this page comes from a computation.')
-    short = {'exp': 'Exponents', 'closed': 'Closed polynomial', 'pencil': 'Pencils', 'hconv': 'hconv', 'hodge': 'Kernel of ξ', 'rungs': 'Rungs'}
-    anchors = [('geo', 'Torus and cell'), ('landed', 'In Lean'), ('doors-s', 'Doors')] + [(g[0], short[g[0]]) for g in GROUPS]
+    short = {'phi': 'φ exponents', 'iwasawa': 'Iwasawa', 'exp': 'Exponents', 'closed': 'Closed polynomial', 'pencil': 'Pencils', 'hconv': 'hconv', 'hodge': 'Kernel of ξ', 'rungs': 'Rungs'}
+    anchors = [('geo', 'Torus and cell'), ('phi', 'φ exponents'), ('iwasawa', 'Iwasawa'), ('landed', 'In Lean'), ('doors-s', 'Doors')] + [(g[0], short[g[0]]) for g in GROUPS]
     out = L.P('dag', 'viewer', 'new.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(L.page('new.html', 'New in Lean: 20 and 21 November', anchors, body, footer, {'T': T}, GEO_SCRIPT))

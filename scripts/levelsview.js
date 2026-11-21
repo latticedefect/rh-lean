@@ -24,7 +24,7 @@ function renderNow(){
   $('dval').textContent = 'D = ' + dLabel(DV);
   const st = nearestStop(DV);
   $('stops').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', D.stops[i] === st && Math.abs(st[1] - DV) < 0.006));
-  $('now').innerHTML = `weight <b>k = ${fmt(k, 4)}</b> · window level <b>x = D − 1 = ${fmt(x, 4)}</b> · photon pair at p = 2: <b>2^(±${fmt((DV - 2) / 4, 3)})</b>
+  $('now').innerHTML = `weight <b>k = ${fmt(k, 4)}</b> · window level <b>x = D − 1 = ${fmt(x, 4)}</b> · photon pair at p = 2: <b>2^(±${fmt((DV - 2) / 4, 3)})</b>, ratio φ^(2m) with φ-exponent <b>m = ${fmt((DV - 2) * Math.log(2) / (4 * Math.log((1 + Math.sqrt(5)) / 2)), 4)}</b>
     · Kerr a/M = <b>${fmt(a / M, 4)}</b>, touch at imaginary angle <b>y = ½ log(D − 1) = ${fmt(y, 4)}</b> · centre line <b>Re s = D/4 = ${fmt(DV / 4, 4)}</b>`;
 }
 
