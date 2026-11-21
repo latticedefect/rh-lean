@@ -3,6 +3,7 @@ import StepanovWindows
 import Vendor.Whole.Nov20.AlpoClose
 import Vendor.Whole.Nov20.StepanovM5
 import FamilyJoin
+import WindowedLandau
 import Mathlib.NumberTheory.LSeries.Dirichlet
 
 /-!
@@ -11,12 +12,13 @@ import Mathlib.NumberTheory.LSeries.Dirichlet
 Top down: `riemannHypothesis` (N0) from `everyCharacter` (N1) by the sealed `AlpoClose` door; N1 from `zeroFreeAll` (N2,
 every primitive character zero-free right of ½) by `imprimitive` (N1b, proved here); N2 from the windowed Landau step on
 the strip `½ < θ < Re s < 1` at the cyclic level of a primitive character (N3, `formB_strip_cyc`; the outside tree's
-statement `FormBCyc` contains it) and the bound on windows (N4); N4 from the Stepanov-type count at the level (N4s) by
-`RH.StepanovWindows.size_bound`, and N4s from N4 by explicit witnesses (`windowBound_iff_stepanov`). The nodes proved by
-`sorry` are `formB_strip_cyc` (N3), `stepanov_on_windows` (N4s) and `pairEx` (N4b, the twists' square-root bound, which no
-door here applies). Doors from our record: N2 from a bound at all large `x` (`RH.FamilyUpper`, no windowed step); N4 from
-auxiliary integers at the level (`windowBound_of_levelAux`); N4s at the real coins `χ₋₄`, `χ₋₃` from `Gz`, the Brandt level
-count and the other coin's tails (`stepanovOnWindows_coin4_of_nodes`, `stepanovOnWindows_coin3_of_nodes`).
+statement `FormBCyc` contains it; proved from `RH.WindowedLandau.lFunction_ne_zero_of_windows`) and the bound on windows
+(N4); N4 from the Stepanov-type count at the level (N4s) by `RH.StepanovWindows.size_bound`, and N4s from N4 by explicit
+witnesses (`windowBound_iff_stepanov`). The nodes proved by `sorry` are `stepanov_on_windows` (N4s) and `pairEx` (N4b, the
+twists' square-root bound, which no door here applies). Doors from our record: N2 from a bound at all large `x`
+(`RH.FamilyUpper`, no windowed step); N4 from auxiliary integers at the level (`windowBound_of_levelAux`); N4s at the real
+coins `χ₋₄`, `χ₋₃` from `Gz`, the Brandt level count and the other coin's tails (`stepanovOnWindows_coin4_of_nodes`,
+`stepanovOnWindows_coin3_of_nodes`).
 -/
 
 set_option autoImplicit false
@@ -272,10 +274,67 @@ theorem PChar.ne_zero_of_one_le_re (ψ : PChar) {s : ℂ} (hs : 1 ≤ s.re) :
     · exact DirichletCharacter.LFunction_ne_zero_of_one_le_re _ (Or.inr hs1) hs
   · exact DirichletCharacter.LFunction_ne_zero_of_one_le_re _ (Or.inl (PChar.chi_ne_one h1)) hs
 
+/-- For a nontrivial character and `x ≥ 0`, `gChiL` is our `RH.FamilyDoor.gChi`. -/
+theorem gChiL_eq {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : ℝ} (hx : 0 ≤ x) :
+    gChiL χ x = RH.FamilyDoor.gChi χ x := by
+  classical
+  simp only [gChiL, if_neg hχ, RH.FamilyDoor.gChi, RH.FamilyDoor.Schi, sumLamChi, logDerivativeAtOne]
+  congr 1
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hk1 : 1 ≤ k := (Finset.mem_Icc.1 hk).1
+  have hkx : (k : ℝ) ≤ x := (Nat.cast_le.2 (Finset.mem_Icc.1 hk).2).trans (Nat.floor_le hx)
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk1
+  have : max (x / k - 1) 0 = x / k - 1 := max_eq_left (sub_nonneg.2 ((one_le_div hk0).2 hkx))
+  rw [this]
+
+/-- `2(3o + 1) · Gm` at the cyclic level is our family sum `RH.FamilyDoor.Gm` over its nontrivial characters with
+`a₀ = 6o + 2` and every `aᵢ = 1`. -/
+theorem famGm_eq (ψ : PChar) {x : ℝ} (hx : 0 ≤ x) :
+    RH.FamilyDoor.Gm (N := fun i : (Level.cyc ψ).Nt => i.1.N) (fun i => i.1.χ) (6 * (Level.cyc ψ).o + 2) (fun _ => 1) x
+      = (6 * ((Level.cyc ψ).o : ℝ) + 2) * (Level.cyc ψ).Gm x := by
+  classical
+  set Λ := Level.cyc ψ
+  have hne : ∀ φ ∈ Λ.Nt, φ.χ ≠ 1 := fun φ hφ => PChar.chi_ne_one (Finset.ne_of_mem_erase hφ)
+  have ho : (0 : ℝ) < 3 * (Λ.o : ℝ) + 1 := by positivity
+  unfold RH.FamilyDoor.Gm Level.Gm
+  rw [Finset.sum_coe_sort Λ.Nt (fun φ : PChar => ((1 : ℕ) : ℝ) * (2 * (RH.FamilyDoor.gChi φ.χ x).re)), mul_add,
+    Finset.mul_sum]
+  push_cast
+  congr 1
+  refine Finset.sum_congr rfl fun φ hφ => ?_
+  rw [Level.wt_cyc, gChiL_eq _ (hne φ hφ) hx]
+  field_simp
+  ring
+
 /-- **N3 (strip).** Windowed Landau on the strip at the cyclic level of a primitive character, windows `[Y, Y^{3/2}]`:
 for `½ < θ < 1`, if `{x | Gm x ≤ x^θ}` has such windows, no character of the level vanishes on `θ < Re s < 1`. On the
 proof path it turns the bound on windows into zero-freeness. -/
-theorem formB_strip_cyc (ψ : PChar) : (Level.cyc ψ).FormBStrip (3 / 2) := sorry
+theorem formB_strip_cyc (ψ : PChar) : (Level.cyc ψ).FormBStrip (3 / 2) := by
+  classical
+  intro θ hθ hθ1 hW φ hφ s hs hs1
+  set Λ := Level.cyc ψ
+  have hne : ∀ i : Λ.Nt, i.1.χ ≠ 1 := fun i => PChar.chi_ne_one (Finset.ne_of_mem_erase i.2)
+  have hwin : ∀ Y₀ : ℝ, ∃ Y : ℝ, Y₀ ≤ Y ∧ ∀ y ∈ Set.Icc Y (Y ^ (1 + 1 / 2 : ℝ)),
+      RH.FamilyDoor.Gm (N := fun i : Λ.Nt => i.1.N) (fun i => i.1.χ) (6 * Λ.o + 2) (fun _ => 1) y
+        ≤ (6 * (Λ.o : ℝ) + 2) * y ^ θ := by
+    intro Y₀
+    obtain ⟨Y, hY, hY'⟩ := hW (max Y₀ 0)
+    refine ⟨Y, (le_max_left _ _).trans hY, fun y hy => ?_⟩
+    have hy0 : 0 ≤ y := (le_max_right _ _).trans (hY.trans hy.1)
+    have hy2 : y ≤ Y ^ ((3 : ℝ) / 2) := by
+      have h2 := hy.2
+      rwa [show (1 : ℝ) + 1 / 2 = 3 / 2 by norm_num] at h2
+    have hb : Λ.Gm y ≤ y ^ θ := hY' y hy.1 hy2
+    rw [famGm_eq ψ hy0]
+    exact mul_le_mul_of_nonneg_left hb (by positivity)
+  obtain ⟨hζ, hL⟩ := RH.WindowedLandau.lFunction_ne_zero_of_windows (N := fun i : Λ.Nt => i.1.N)
+    (χ := fun i => i.1.χ) (6 * Λ.o + 2) (fun _ => 1) hne (by linarith) hθ1 (by norm_num) hwin
+  by_cases h1 : φ = PChar.one
+  · subst h1
+    show DirichletCharacter.LFunction (1 : DirichletCharacter ℂ 1) s ≠ 0
+    rw [DirichletCharacter.LFunction_modOne_eq]
+    exact hζ (by omega) s hs fun h => by rw [h] at hs1; norm_num at hs1
+  · exact hL ⟨φ, Finset.mem_erase.2 ⟨h1, hφ⟩⟩ one_ne_zero s hs
 
 /-- The bound on windows: at the cyclic level of every primitive character and for every `θ > ½`, `{x | Gm x ≤ x^θ}` has
 windows `[Y, Y^{3/2}]`. On the proof path it is the input of the windowed Landau step. -/
@@ -429,38 +488,6 @@ our family door from above needs in place of N3 and N4. -/
 def AllLargeBound : Prop :=
   ∀ ψ : PChar, ∀ ε : ℝ, 0 < ε → ∃ C X0 : ℝ, ∀ x : ℝ, X0 ≤ x → (Level.cyc ψ).Gm x ≤ C * x ^ (1 / 2 + ε)
 
-/-- For a nontrivial character and `x ≥ 0`, `gChiL` is our `RH.FamilyDoor.gChi`. -/
-theorem gChiL_eq {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) {x : ℝ} (hx : 0 ≤ x) :
-    gChiL χ x = RH.FamilyDoor.gChi χ x := by
-  classical
-  simp only [gChiL, if_neg hχ, RH.FamilyDoor.gChi, RH.FamilyDoor.Schi, sumLamChi, logDerivativeAtOne]
-  congr 1
-  refine Finset.sum_congr rfl fun k hk => ?_
-  have hk1 : 1 ≤ k := (Finset.mem_Icc.1 hk).1
-  have hkx : (k : ℝ) ≤ x := (Nat.cast_le.2 (Finset.mem_Icc.1 hk).2).trans (Nat.floor_le hx)
-  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk1
-  have : max (x / k - 1) 0 = x / k - 1 := max_eq_left (sub_nonneg.2 ((one_le_div hk0).2 hkx))
-  rw [this]
-
-/-- `2(3o + 1) · Gm` at the cyclic level is our family sum `RH.FamilyDoor.Gm` over its nontrivial characters with
-`a₀ = 6o + 2` and every `aᵢ = 1`. -/
-theorem famGm_eq (ψ : PChar) {x : ℝ} (hx : 0 ≤ x) :
-    RH.FamilyDoor.Gm (N := fun i : (Level.cyc ψ).Nt => i.1.N) (fun i => i.1.χ) (6 * (Level.cyc ψ).o + 2) (fun _ => 1) x
-      = (6 * ((Level.cyc ψ).o : ℝ) + 2) * (Level.cyc ψ).Gm x := by
-  classical
-  set Λ := Level.cyc ψ
-  have hne : ∀ φ ∈ Λ.Nt, φ.χ ≠ 1 := fun φ hφ => PChar.chi_ne_one (Finset.ne_of_mem_erase hφ)
-  have ho : (0 : ℝ) < 3 * (Λ.o : ℝ) + 1 := by positivity
-  unfold RH.FamilyDoor.Gm Level.Gm
-  rw [Finset.sum_coe_sort Λ.Nt (fun φ : PChar => ((1 : ℕ) : ℝ) * (2 * (RH.FamilyDoor.gChi φ.χ x).re)), mul_add,
-    Finset.mul_sum]
-  push_cast
-  congr 1
-  refine Finset.sum_congr rfl fun φ hφ => ?_
-  rw [Level.wt_cyc, gChiL_eq _ (hne φ hφ) hx]
-  field_simp
-  ring
-
 /-- **Door: N2 from the bound at all large `x`.** By our `RH.FamilyUpper.riemannHypothesis_of_Gm_upper` applied to
 `2(3o + 1) · Gm` at each cyclic level. On the proof path it replaces N3 and N4 by `AllLargeBound`. -/
 theorem zeroFreeAll_of_allLarge (h : AllLargeBound) : ZeroFreeAll := by
@@ -594,6 +621,12 @@ theorem stepanov_on_windows_of_windowBound (h : WindowBound) (ψ : PChar) : Step
 /-- **N4s is N4.** -/
 theorem windowBound_iff_stepanov : WindowBound ↔ ∀ ψ : PChar, StepanovOnWindows ψ :=
   ⟨stepanov_on_windows_of_windowBound, windowBound_of_stepanov⟩
+
+/-- **N1 from N4s alone.** The Stepanov count on windows at the cyclic level of every primitive character gives
+`EveryCharacter`, through the windowed Landau step `formB_strip_cyc` and `windowBound_of_stepanov`. On the proof path
+`EveryCharacter` is the GRH root's statement, so this is that root from one open input. -/
+theorem everyCharacter_of_stepanov (h : ∀ ψ : PChar, StepanovOnWindows ψ) : RH.AlpoClose.EveryCharacter :=
+  imprimitive (zeroFreeAll_of_windows formB_strip_cyc (windowBound_of_stepanov h))
 
 /-! ## N4s at a real coin, from the Brandt side -/
 
@@ -919,11 +952,13 @@ end RH.AlpoSkeleton
 
 #print axioms RH.AlpoSkeleton.riemannHypothesis
 #print axioms RH.AlpoSkeleton.everyCharacter
+#print axioms RH.AlpoSkeleton.everyCharacter_of_stepanov
 #print axioms RH.AlpoSkeleton.widen_core_ge_three
 #print axioms RH.AlpoSkeleton.zeroFreeAll
 #print axioms RH.AlpoSkeleton.windowBound
 #print axioms RH.AlpoSkeleton.imprimitive
 #print axioms RH.AlpoSkeleton.zeroFreeAll_of_windows
+#print axioms RH.AlpoSkeleton.formB_strip_cyc
 #print axioms RH.AlpoSkeleton.le_of_stepanovAt
 #print axioms RH.AlpoSkeleton.windowBound_of_stepanov
 #print axioms RH.AlpoSkeleton.zeroFreeAll_of_allLarge

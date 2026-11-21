@@ -1,13 +1,14 @@
-intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean:278:8: warning: declaration uses `sorry`
-intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean:311:8: warning: declaration uses `sorry`
-intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean:423:8: warning: declaration uses `sorry`
+intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean:370:8: warning: declaration uses `sorry`
+intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean:482:8: warning: declaration uses `sorry`
 'RH.AlpoSkeleton.riemannHypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.everyCharacter' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RH.AlpoSkeleton.everyCharacter_of_stepanov' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.widen_core_ge_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.zeroFreeAll' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.windowBound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.imprimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.zeroFreeAll_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpoSkeleton.formB_strip_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.le_of_stepanovAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.windowBound_of_stepanov' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlpoSkeleton.zeroFreeAll_of_allLarge' depends on axioms: [propext, Classical.choice, Quot.sound]

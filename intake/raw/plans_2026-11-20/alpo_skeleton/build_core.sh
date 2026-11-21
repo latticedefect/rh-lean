@@ -2,7 +2,7 @@
 # Compiles Skeleton.lean into .lake/alpo_skeleton_scratch/Skeleton.olean (module `Skeleton`), then Core.lean, with
 # `lake env lean` (no `lake build`, no seal). Core's output goes to Core.out.
 # Usage (repository root): sh intake/raw/plans_2026-11-20/alpo_skeleton/build_core.sh [deps]
-#   `deps` first runs `build.sh deps` (the six modules Skeleton imports).
+#   `deps` first runs `build.sh deps` (the seven modules Skeleton imports).
 set -e
 cd "$(dirname "$0")/../../../.."
 B=.lake/alpo_skeleton_scratch
