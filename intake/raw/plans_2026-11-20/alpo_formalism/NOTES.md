@@ -14,8 +14,9 @@ the specification; the definitions and proofs here are ours.
 | `StatementU.lean`: `Gzbar`, `wavg`, `GzLipschitz`, `SampleAverageApprox`, `RiemannSumApprox`, `ZetaLandauBar`, `ZetaLandauBarEps` | the dilation average `Gzbar x = ∫₁² u·Gz(x/u) du`, its Riemann-sum quadrature, Landau for the average | **`GzbarQuadrature.lean`** (below) |
 | `StatementOC.lean`: `OCStep`, `OCStepUpper`, `OCAvg`, `OCAvgUpper`, `RiemannHypothesisOfLowerBounds` | Landau for the tails `Gz − Gchi(χ)` (coefficients `Λ(n)(1 − χ(n)) ≥ 0`): a one-sided bound makes the zeros of `ζ` and `L(χ)` agree with multiplicity; RH from lower bounds for a family with no common zero | **`TailsLandau.lean`** (below) |
 | `Statement.lean`: `LandauStep`, `LandauStepEps`, `RHofG` | Landau for the heads `S χ` (coefficients `Λ(n)(1 + χ(n))`) | sealed `GenDoor`, `QiDoor`; the other session's `family_door/FamilyDoor.lean` |
-| `StatementFL.lean`: `FamilyLandauC` | a complex family combination `Gz − Re Σ cᵢ GchiC(χᵢ)` | `family_door/FamilyDoor.lean` (natural weights) |
-| `StatementFL.lean`: `FamilyLandauCW3` | the same asked only of a weighted average over `m ≥ x^{1−θ−ε}` sample points | not yet; needs the two rows above |
+| `StatementFL.lean`: `FamilyLandauC` | a complex family combination `Gz − Re Σ cᵢ GchiC(χᵢ)` | `family_door/FamilyDoor.lean` (natural weights); with complex coefficients **`FamilyW3.lean`** (below) |
+| `StatementFL.lean`: `FamilyLandauCW3` | the same asked only of a weighted average over `m ≥ x^{1−θ−ε}` sample points | **`FamilyW3.lean`** (below) |
+| `ZetaNonvanishingChebyshevWeights.lean`: `chebNode`, `chebyshevWeightedAverage`, `Gcheb`, `ChebyshevWeightApproximation`, `ZetaNonvanishingChebyshevWeights` | the average of `Gz` at the nodes `x / sin²((2j − 1)π/(4m))`, its integral form, the quadrature error, Landau for the average | **`ChebyshevAverage.lean`** (below) |
 | `StatementCM.lean` | CM types, the forced sums | `plans_2026-11-20/forced_sums/ForcedSums.lean` |
 | `DefsOC.lean`: `MellinSgen`, `LSeriesTwistRe`, `LandauEq`, `LogDerivResidue`, `OrderLogDeriv` | the lemmas behind the tails step | inside `TailsLandau.lean` (`landau_cont`, the residue lemma, `orders_of_bound`) |
 
@@ -41,8 +42,8 @@ What differs from theirs: for `θ < ½` their doors conclude `ζ ≠ 0` right of
 `W(s) = ∫₁² u^{1−s} du = (2^{2−s} − 1)/(2 − s)`, entire with no zero for `Re s < 2`; `rbar` is `Gzbar(x) x^{−1/2}` for
 `x > 2`. Their `chebyshevWeightedAverage` (the average `FamilyLandauCW3` uses) is `wavg` with samples
 `x / sin²((2j + 1)π/(4m))` and weights `1/m`, approximating `(1/π) ∫₀^π sin²(φ/2) Gz(x / sin²(φ/2)) dφ`; its samples reach
-about `x m²`, so it is a different average from `Gzbar`'s. Not done: their doors for `θ < ½`; a door for the
-Chebyshev-weighted average; `FamilyLandauCW3`.
+about `x m²`, so it is a different average from `Gzbar`'s; it is done in `ChebyshevAverage.lean` below, and `FamilyLandauCW3` in
+`FamilyW3.lean`. Not done: `Gzbar`'s doors for `θ < ½`.
 
 The doors' open input is the one-sided bound itself; nothing here supplies it.
 
@@ -99,3 +100,42 @@ What it found, in its own terms:
   Hermitian lattices), with multiplicity `m ≈ x^{1/2−ε/16}`; the deep inputs are global Artin reciprocity (305 modules) and
   Galois representations for regular algebraic polarized cuspidal `π` over CM fields (66,168 modules), both proved terms in
   their text, neither read.
+
+## `ChebyshevAverage.lean` (namespace `RH.GzCheb`) and `FamilyW3.lean` (namespace `RH.FamilyW3`)
+
+Tom: "okay now do the chebyshev average and FamilyLandauCW3", with the reading "the average of the path is the frieken swap
+invoultion its 1/2", "a probabilistic back and forth", "like a metronome", "with dialation". Written by an Opus agent to
+their statements (`Formalism/ZetaNonvanishingChebyshevWeights.lean`, `Formalism/StatementFL.lean`); built here with
+`sh intake/raw/plans_2026-11-20/alpo_formalism/build_cheb.sh` from the repository root (it compiles `GzbarQuadrature`,
+the other session's `FamilyDoor` and `TailsLandau` to `.lake/alpo_formalism_scratch/`, then the two files: 16 s and 7 s);
+no error, no warning, no `sorry`; `ChebyshevAverage.out` (18 printed theorems) and `FamilyW3.out` (10) all on
+`[propext, Classical.choice, Quot.sound]`; 74 and 36 theorems. `scratch/cheb_spec.lean` restates their six `Prop`s on our
+objects and closes each from these (no output). In their `Formalism/` directory the three statements
+`ChebyshevWeightApproximation`, `ZetaNonvanishingChebyshevWeights`, `FamilyLandauCW3` occur only in the two statement files
+(grep; `Development/` not searched): stated, not proved or used there. The arguments here are ours.
+
+| statement | what it says |
+|---|---|
+| `chebNode`, `chebAverage`, `Gcheb` | `chebNode m j = sin²((2(j + 1) − 1)π/(4m))`; `chebAverage m x f = (1/m) Σ_j v_j f(x/v_j)` at the nodes `v_j`; `Gcheb x = (1/π) ∫₀^π sin²(φ/2) · Gz(x / sin²(φ/2)) dφ` |
+| `chebNode_eq`, `rev_involutive`, `chebNode_rev`, `chebNode_mean` | the node is `(1 − cos φ_j)/2`; reversing the index is an involution sending a node `v` to `1 − v`; so the nodes have mean exactly `½` for every `m > 0` |
+| `sin_half_sq_mean`, `semicircle_mass`, `Gcheb_half_angle` | the weight `sin²(φ/2)` has mean `½` over `[0, π]`; the same in the half-angle variable |
+| `cheb_approx_gen`, `cheb_weight_approx` (their `ChebyshevWeightApproximation`) | `|chebAverage m x Gz − Gcheb x| ≤ 480 · x (1 + log m)/m` for `m > 0`, `x ≥ 1`; in general, for `f` locally Lipschitz with an `x^δ` loss, the error is `20 K x^{1+δ} m^{2δ} (1 + log m)/m` |
+| `Wc`, `Wint_eq_Wc` | the multiplier of the average: `W(s) = Γ(3/2 − s) Γ(1/2) / (π Γ(2 − s))`, equal to `(1/π) ∫₀^π sin(φ/2)^{2 − 2s} dφ` by Mathlib's Beta integral; holomorphic and without zeros for `Re s < 3/2` |
+| `nonneg_mellin_integrable_of_strip`, `cheb_landau` | Landau's step on a strip: the transform of the average is `W` times the transform of the function, less a correction holomorphic for `Re s < 3/2`, and the relation is only available on `5/4 < Re s < 21/16`; a strip form of the sealed Landau lemma handles that |
+| `zeta_ne_zero_of_Gcheb_bound`, `zetaLandauCheb`, `zetaLandauChebEps` | a one-sided bound `σ · Gcheb x ≤ C x^e`, `e > 0`, gives `ζ(s) ≠ 0` for `Re s > e` (no `max` with `½`: it uses the frozen `riemannZeta_ne_zero_of_mem_Ioo`, `ζ ≠ 0` on the real interval `(0, 1)`) |
+| `zeta_ne_zero_of_chebAverage` (their `ZetaNonvanishingChebyshevWeights`) | for `0 ≤ θ < 1`: if for every `ε` and all large `x` some `m ≥ x^{1 − θ − ε}` has `s₀ · chebAverage m x Gz ≤ C x^{θ + ε}`, then `ζ(s) ≠ 0` for `Re s > θ` |
+| **`riemannHypothesis_of_chebAverage`**, **`riemannHypothesis_of_Gcheb_bound`** | doors: the same at `θ = ½` (about `√x` nodes), and for the integral average, give `RiemannHypothesis` |
+| `famComb`, `ccoef`, `im_coeff_zero` | `famComb x = Gz x − Re Σ_i c_i gChi(χ_i, x)` for characters `χ_i ≠ 1` and complex `c_i` (their `famComb`, `SchiC`, `GchiC` are this with `FamilyDoor`'s `Schi`, `gChi`); if the sum is real on `x ≥ 1` its coefficients `Λ(n) Σ c_i χ_i(n)` are real |
+| `family_landau_c` (their `FamilyLandauC`) | for `0 < θ < 1`, with no real zero of the `L(χ_i)`, `c_i ≠ 0`, on `(θ, 1)`: a one-sided bound `s₀ · famComb x ≤ C x^θ` gives `ζ(ρ) ≠ 0` at every `ρ ≠ 1`, `Re ρ > θ`, where those `L(χ_i)` do not vanish |
+| `famComb_lip`, `famComb_growth`, `famComb_approx` | `famComb` is Lipschitz on `[t, t′]` with constant `(6 cM + 1 + |A|)(1 + log t′)`, `cM = 1 + Σ‖c_i‖`; so its Chebyshev average is within `A x^{1+δ} m^{2δ} (1 + log m)/m` of its integral average |
+| **`family_landau_c_w3`** (their `FamilyLandauCW3`) | the same conclusion for `0 ≤ θ < 1` from the bound asked only of `chebAverage m x famComb` with `m ≥ x^{1 − θ − ε}` nodes |
+
+What differs from theirs: nothing in the final statements. Inside, there is no global Lipschitz constant for the twisted
+sums by elementary means, so the quadrature error for `famComb` carries an `x^δ` loss, which `avg_transfer` absorbs into
+`ε`. On Tom's reading: `chebNode_rev` and `chebNode_mean` are the swap `v ↦ 1 − v` and its mean `½` as theorems (the nodes
+are the positions of a point moving back and forth at uniform angle, weighted by the arcsine law, and each sample is `Gz`
+at the dilated scale `x/v`); they are statements about the weights, and this `½` is the mean of the nodes, not the exponent
+in the bound. The exponent `½` enters only through the hypothesis `m ≥ x^{1/2 − ε}` and the bound `C x^{1/2 + ε}`.
+
+The doors' open input is the one-sided bound on the average; nothing here supplies it. `family_landau_c_w3` has no door
+to `RiemannHypothesis` by itself: it needs a family with no common zero, as `TailsLandau`'s doors do.
