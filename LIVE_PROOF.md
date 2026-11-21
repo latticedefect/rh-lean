@@ -5041,3 +5041,41 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Mellin transform 0 at every zero (the Sections route), so its null vectors carry no ghost component. Weak ghost symmetry of
   a window is `W(g) ≥ 0` itself (`scratch/WeakGhost.lean`, `weakGhost_iff`), and an off-line zero gives a negative pole-free
   window (sealed `RH.OneSided.exists_photonFree_window_neg_of_offLine`). No door.
+
+### 2026-11-20 and 11-21 — the exponent form, hconv, the levels' pencils, the kernel of ξ (Lean results, quick tests marked TEST; the full list read off Lean: `dag/viewer/new.html`)
+
+- DECISION (2026-11-21; Tom: "unseal and change and test no more frozen bullshit", "please remove all the fucking lock and frozen
+  shit please", "no more sealing bullshit"): no freezing, sealing or statement lock. New Lean stays in `intake/` and is committed;
+  files in `Theorems/`, `Definitions/`, `Vendor/` are edited and retested like any file (`CLAUDE.md`; the edit hook's block on
+  committed statements, `.github/CODEOWNERS` and `scripts/seal_whole.py` removed).
+- PROVED (2026-11-21, intake `RH.HconvCore`, `plans_2026-11-21/hconv/`; no `sorry`, standard axioms): **the deficit doors'
+  convergence is RH and nothing less.** Forms nonnegative on the side conditions converging to `ζ`'s deficit exist exactly when
+  `RamanujanAt q` holds, so exactly when RH holds and the coin pays (`hconv_iff_ramanujanAt`, `hconv_iff_rh`,
+  `hconv_iff_coin_pays`); at `q = 2` it holds on levels `1 < y < 5` (`hconv_two_of_lt_five`, from `FirstRung`); the realisation
+  door's convergence alone gives RH, its intertwining and cusp hypotheses unused (`intertwining_hconv_rh`).
+- NEG (2026-11-21, same file): **a map that sees a window only at the points `log m` cannot converge to `ζ`'s deficit** on any
+  nonzero side window of level `4 < y < 5` (`pointValue_not_hconv`): the thesis's `cCoef` witnesses, the φ⁴ form and its exponent
+  form, are `0` there (`FirstRung.cCoef_eq_zero_first_rung`) while the deficit is at least `½ ∫ v²` (`zetaDeficit_two_ge`).
+- NEG + TEST (2026-11-21, intake `RH.LevelPencil`, `plans_2026-11-21/level_pencil/`; no `sorry`, standard axioms; quick test
+  `scratch/level_pencil.py`): **the levels' pencils, traced and summed over the levels, bound `ζ`'s prime sum only by about `x²`.**
+  The cusp trace of `8 − T₂²` is `≥ 5p − 65` and `≥ 0` at every `p ≥ 2` from the characters alone (`pencilRHSZ_nonneg`: no bound of
+  Ramanujan used). Summed with the Riesz weight, `7·Gz(x) ≤ 5 Σ_{p≤x} log p (x/p − 1)(p − 1) + …` (`gz_le_of_pencils`), measured
+  `0.357 x²` against `Gz(10⁷) = 27.9` and the level door's `x^{1/2+ε}`. The mass form of every odd Hecke combination is positive
+  definite (least eigenvalue 0.875 for odd `m ≤ 105`), so every traced pencil has that leading term.
+- TEST (2026-11-21, `plans_2026-11-21/exponent_lower/`): **the level witness in exponent form is not a lower bound of `ζ`'s
+  deficit.** At rung 1 it is the Hecke form; where prime powers enter the two differ by at most 30 %; the ratio to the deficit is
+  1.3 … 5.5 on single windows from `x = 25`, `c_max` 2.7 … 153 and unstable in `N`, the difference version negative.
+- PROVED (2026-11-21, intake `RH.ExponentLadder`, `RH.ExponentLevels`, `RH.ExponentDeficit`, `RH.ExponentEveryLevel`,
+  `plans_2026-11-21/closed_polynomial/`; no `sorry`, standard axioms): **the exponent form.** For any pair `a, b` the ladder's
+  doubling `t ↦ t² − 2` is a law of the exponents (`pw_double_norm`); the Hecke deficit at rung `x` is the rung `2x` (`deficit_eq`),
+  and summed over a level it is the number of points over the field with `P^{2x}` elements minus Weil's lower bound
+  (`sum_deficit_eq_points`, `deficitTrace_eq_points`; level 167: `71 = 20 − (−51)`); at every prime level, every Hecke prime and
+  every rung, given the twenty FLT statements of `ramanujan_every_level`, each eigenvalue is `2√ℓ cos θ` and its rung
+  `2ℓ^{x/2} cos(xθ)` (`rung_every_level`). Drawn on the torus of the angles at 2 and 3 and in the cube of the angles at 2, 3, 5 with
+  every cusp form of the 58 certified levels and `ζ`'s zeros on their one line (`dag/viewer/new.html`).
+- PROVED + COND (2026-11-21, intake `RH.ClosedPolynomial`, `ClosedCerts.lean`): `Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)²` and
+  `Φ₄(X, X)` by `ring`; the Hasse criterion of `j = 1728` at every prime `≥ 5`; those of `j = 8000`, `−3375` are `sorry` for all
+  primes (each needs Deuring's criterion) and kernel-checked at the 58 certified levels, as are the coin formulas of rungs 1 to 3.
+- PROVED (2026-11-21, intake `RH.HodgeKernel`, `plans_2026-11-21/hodge_kernel/`; no `sorry`, standard axioms): the Weil form is the
+  pole-free form with the kernel of `ξ` removed (`weilForm_eq_H0`, `H0_kernel_self = −½`); its open inputs `HodgeIndex` and
+  `RelPositive` are each equivalent to Weil positivity (`hodgeIndex_iff_stability`).
